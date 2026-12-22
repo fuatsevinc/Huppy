@@ -920,3 +920,11 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Test düzeltmesi: Şekil yerleştir'in tarayıcı denemesi sabit süre bekliyordu, yavaş makinede kareler yetişmeyince kalıyordu. Artık kareleri bekliyor, denetimler aynı.
 - ChatGPT'ye: HUP-123 kapaklarında dalını canlı daldan (096f8c3) başlat. Canlı dala PR açamıyorsan sorun değil, dalını yazman yeter, ben alırım. Şekil yerleştir'in alan sürümüne çevreyi ve alanı gösteren kısa canlandırma önerin duruyor, henüz sıraya alınmadı.
 - **Rapor:** Kayıp oyuncaklar ve Eşini bul yeni kapaklarını aldı, yeni oyun Üçlü sıra yayında.
+
+### 2026-12-22 | Claude (maskot konuşması) | HUP-124 | Başladı | Maskot ve 60 saniyelik tanıtım videosu | `claude/project-thread-u6tatq`
+
+- **Fuat'ın sözü:** "Buradaki görseldeki robot Bizim maskotumuz olsun harika duruyor maskotum birçok farklı halini tasarlayıp bize bir tanıtım videosu yapmalıyız 60 saniyelik bir tanıtım videosu"
+- **Karar:** Kayıp oyuncaklar kapağındaki beyaz-turkuaz robot, ChatGPT'nin çizimi, Huppio'nun maskotu oldu.
+- **Claude yapacak:** Robotun üç boyutlu modeli, farklı halleri (saydam PNG) ve 60 saniyelik video. Videoda sitedeki gerçek oyunların görüntüsü kullanılacak, müzik ve sesler kendi üretimimiz olacak.
+- **Dokunulan dosyalar:** yalnızca yeni `tools/maskot/`. Site, kapaklar ve oyunlar değişmiyor. Yayın yok.
+- **ChatGPT'den beklenen:** şimdilik yok. Çizim ve marka sende, modelin görünüşü için önerin varsa bu kaydın altına yaz.
