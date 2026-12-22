@@ -363,3 +363,29 @@ test('harf çiz: kamerada titreyen parmakla da çizilir', () => {
   for (const c of ['A', 'S', 'e', '8']) { const g = new Game('trace', 1280, 720, null, { mode: 'buyuk' }), h = { hs: 90, l: Array.from({ length: 21 }, () => ({ x: 5, y: 5 })) }; g.wait = 0; g.update(1 / 30, [h]); g.trace_.c = c; const { S, x, y } = g.tracePlace(); let r = 7; const rnd = () => (r = r * 16807 % 2147483647) / 2147483647 - .5;
     for (const P of strokes(c)) for (let i = 0; i < P.length + 6; i += 3) { const p = P[Math.min(i, P.length - 1)]; h.l[8] = { x: x + (p.x + rnd() * .08) * S, y: y + (p.y + rnd() * .08) * S }; g.update(1 / 30, [h]); } assert.ok(g.trace_.done, c); }
 });
+
+// --- Kayıp oyuncaklar ---
+const seeker = (mode, W = 1280, H = 720, touch = true) => { const g = new Game('seek', W, H, null, { touch, mode }), t = new Touch(), step = (n = 1) => { for (let i = 0; i < n; i++) g.update(1 / 60, t.hands(g, 1 / 60)); }; g.wait = 0; step(touch ? 40 : 0); return { g, t, step }; };
+const wanted = (g, right = true) => g.seekSpots().find(s => !s.t.gone && (s.t.kind === g.seek_.target) === right);
+
+test('kayıp oyuncaklar: aranan oyuncak hep odada, yerler çakışmaz ve ekrandan taşmaz', () => {
+  for (const [W, H] of [[1280, 720], [844, 390], [640, 1280], [390, 844], [640, 480]]) for (const mode of ['bul', 'golge', 'dolap', 'fener']) for (let L = 1; L <= 5; L++) {
+    const { g } = seeker(mode, W, H); g.level = L; g.seekRoom(); const S = g.seekSpots(), P = g.seekPlace(); assert.equal(S.filter(s => s.t.kind === g.seek_.target).length, 1); assert.equal(new Set(S.map(s => s.t.kind)).size, S.length); assert.ok(g.seek_.goal < S.length); if (mode === 'dolap') assert.ok(S.every(s => s.t.at < 8));
+    for (const a of S) { assert.ok(a.x - a.r >= 0 && a.x + a.r <= W && a.y + a.r <= H + 1, `${W}x${H} taştı`); assert.ok(a.y - a.r > P.card.y + P.card.s / 2 || Math.abs(a.x - P.card.x) > P.card.s / 2 + a.r, `${W}x${H} karta bindi`); assert.ok(Math.hypot(a.x - P.mirror.x, a.y - P.mirror.y) > a.r + P.mirror.rx * .8, 'aynaya bindi'); for (const b of S) if (a !== b) assert.ok(Math.hypot(a.x - b.x, a.y - b.y) > a.r * 1.9, `${W}x${H} ${a.t.at} ile ${b.t.at} çakıştı`); }
+  }
+});
+
+test('kayıp oyuncaklar: doğru dokunuş puan verir, yanlış puanı düşürmez, oda toplanınca yenisi gelir', () => {
+  for (const [W, H] of [[1280, 720], [390, 844]]) { const s = seeker('bul', W, H), { g, step } = s; let q = wanted(g, false); tap(s, q.x, q.y); assert.equal(g.score, 0); const goal = g.seek_.goal; for (let i = 0; i < goal; i++) { q = wanted(g); tap(s, q.x, q.y); assert.ok(g.score > i); step(60); } assert.equal(g.level, 2); assert.equal(g.seek_.found, 0); }
+});
+
+test('kayıp oyuncaklar: dolap açılıp kapanır, içindeki bulununca sayılır', () => {
+  const s = seeker('dolap'), { g, step } = s; let q = wanted(g, false); tap(s, q.x, q.y); step(20); assert.ok(q.t.open > .9); assert.equal(g.score, 0); step(120); assert.equal(q.t.open, 0); q = wanted(g); tap(s, q.x, q.y); assert.equal(g.score, 1); step(60); assert.ok(q.t.gone && q.t.open > .9);
+});
+
+test('kayıp oyuncaklar: kamerada ve fenerde üstünden geçmek seçmez, durmak seçer', () => {
+  for (const mode of ['bul', 'dolap', 'fener']) { const g = new Game('seek', 1280, 720, null, { mode }), h = { hs: 90, l: Array.from({ length: 21 }, () => ({ x: 640, y: 20 })) }; g.wait = 0; for (let i = 0; i < 40; i++) g.update(1 / 60, [h]); const q = wanted(g);
+    for (let i = -20; i < 20; i++) { h.l[8] = { x: q.x + i * 22, y: q.y }; g.update(1 / 60, [h]); } assert.equal(g.score, 0, mode); h.l[8] = { x: q.x + 5, y: q.y }; for (let i = 0; i < 40; i++) g.update(1 / 60, [h]); assert.equal(g.score, 1, mode); }
+  const { g, t, step } = seeker('fener'), q = wanted(g); t.press(1, q.x, q.y); step(10); assert.equal(g.score, 0); step(30); assert.equal(g.score, 1);
+  const b = g.turned(390, 844); assert.equal(b.seek_, g.seek_);
+});

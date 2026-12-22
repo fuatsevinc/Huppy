@@ -61,6 +61,7 @@ export default {
       pong: 'Beweeg het batje met je vinger of de pijltjestoetsen',
       quiz: 'Tik op de ballon met het goede antwoord',
       trace: 'Begin bij de stip en volg de lijn zonder je vinger op te tillen',
+      seek: 'Zoek het speelgoed van de kaart in de kamer en tik erop',
       simon: 'Tik de kleuren in dezelfde volgorde aan',
       rps: 'Tik op steen, papier of schaar',
       beat: 'Tik op de ring als de bal er is',
@@ -90,6 +91,7 @@ export default {
     songs: { jingle: 'Jingle Bells', nese: 'Ode aan de vreugde', yildiz: 'Altijd is Kortjakje ziek', saints: 'When the Saints', elise: 'Für Elise', turk: 'Turkse mars', cancan: 'Cancan', jacques: 'Vader Jacob' },
     alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
     versions: {
+      seek: { bul: 'Zoeken', golge: 'Schaduw', dolap: 'Deuren openen', fener: 'Zaklamp' },
       trace: { yol: 'Paden', buyuk: 'ABC', kucuk: 'abc', rakam: '123' },
       quiz: { say: 'Tellen', topla: 'Optellen', cikar: 'Aftrekken', carp: 'Vermenigvuldigen' },
       aim: { kolay: 'Makkelijk', orta: 'Gemiddeld', zor: 'Moeilijk' },
@@ -261,6 +263,12 @@ export default {
       about: 'Er staat een grote letter op het scherm. Breng je vinger naar de gele stip en volg de lijn in de richting van de pijl. Eerst komen makkelijke paden, daarna letters en cijfers.',
       steps: ['Kies wat je wilt tekenen: paden, hoofdletters, kleine letters of cijfers.', 'Breng je wijsvinger naar de gele stip.', 'Volg de lijn in de richting van de pijl. Zonder camera houd je je vinger of de muisknop ingedrukt.', 'Maak vijf tekeningen af en verzamel je sterren.'],
       tips: ['Naast de lijn verlies je niets: ga terug naar de gele stip en ga verder.', 'Blijf midden op de lijn voor drie sterren.', 'De volgende ronde gaat verder bij de letter waar je was.', 'Je kunt ook tekenen met de pijltjestoetsen.'],
+    },
+    seek: {
+      name: 'Verloren speelgoed', how: 'Zoek het speelgoed van de kaart in de kamer',
+      about: 'In de kinderkamer is speelgoed kwijt. Kijk naar de kaart bovenaan en zoek dat speelgoed in de kamer. Je kunt het ook herkennen aan de schaduw, kasten openen of in het donker zoeken met een zaklamp.',
+      steps: ['Kies hoe je zoekt: zoeken, schaduw, deuren openen of zaklamp.', 'Kijk op de kaart bovenaan welk speelgoed kwijt is.', 'Houd je wijsvinger even op het speelgoed. Zonder camera is tikken genoeg; bij de zaklamp houd je je vinger ingedrukt.', 'Vind zoveel mogelijk speelgoed in 60 seconden.'],
+      tips: ['Verkeerd speelgoed kost geen punten.', 'Onthoud wat je achter elke deur zag, dat helpt je later.', 'De kamer wordt elke keer een beetje voller.', 'Met de camera zie je jezelf in de spiegel aan de muur.'],
     },
     simon: {
       name: 'Kleuren onthouden', how: 'Herhaal de kleuren in dezelfde volgorde',
