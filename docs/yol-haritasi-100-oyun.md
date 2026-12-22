@@ -196,7 +196,7 @@ Bir kalıp bir kez yazılır, dilleri ve testleri paylaşılır. Yeni oyun çoğ
 | 48 | pH renkleri | 10–15 | Sanal sıvıları asitten baza doğru sırala | B | 1 | 3 |
 | 49 | Katı, sıvı, gaz | 8–12 | Isıyı elinle ayarla, taneciklerin değişimini izle | H | 1 | 4 |
 | 50 | Karışımı ayır | 9–13 | Mıknatıs, süzgeç ya da buharlaştırmadan doğrusunu seç | B | 1 | 3 |
-| 51 | Güvenli laboratuvar | 8–14 | Sanal laboratuvardaki tehlikeli durumları bul | E | 1 | 4 |
+| 51 | Mikrop avı | 4–10 | Mercekle sanal elindeki komik mikropları bul, köpükle yıka | D | 1 | 4 |
 
 Kimya oyunlarında evde denenebilecek tarif, miktar ya da tehlikeli tepkime anlatılmaz.
 
@@ -204,8 +204,8 @@ Kimya oyunlarında evde denenebilecek tarif, miktar ya da tehlikeli tepkime anla
 
 | No | Oyun | Yaş | Nasıl oynanır? | Kalıp | Kişi | Aşama |
 |---|---|---|---|---|---|---|
-| 52 | Vücut haritası | 6–11 | Kalp, akciğer ve mideyi kendi görüntünde yerine koy | B | 1 | 2 |
-| 53 | İskelet yapbozu | 7–12 | Kemikleri doğru yerlerine diz | B | 1 | 3 |
+| 52 | İçimde ne var? | 5–11 | Merceği gövdende gezdir, atan kalbi, nefes alan akciğeri ve guruldayan mideyi bul | D | 1, 2 | 2 |
+| 53 | Röntgen merceği | 4–12 | İki elinle mercek aç, elinin ve kolunun sevimli kemiklerini gör, söylenen kemiği bul | D | 1, 2 | 3 |
 | 54 | Hayvanı evine götür | 2–6 | Hayvanı tut, yuvasına bırak | B | 1 | 2 |
 | 55 | Besin zinciri | 8–12 | Canlıları kim kimi yer sırasına diz | F | 1 | 3 |
 | 56 | Geri dönüşüm | 4–9 | Atığı doğru kutuya at. Ülkeye göre kutu renkleri değişir | B | 1, 2 | 2 |
@@ -241,7 +241,7 @@ Bu bölümün içeriği her dil için ayrı hazırlanır, çeviri yetmez.
 | 74 | Dinozor kazısı | 5–10 | Elinle toprağı süpür, fosili ortaya çıkar | C | 1 | 3 |
 | 75 | Sihirli fener | 5–11 | Karanlık sahnede elin fener olur, saklananları bul | E | 1 | 3 |
 | 76 | Zaman yolcusu | 8–14 | O çağa ait olmayan nesneyi yakala | E | 1 | 4 |
-| 77 | Mini müze | 8–14 | Eserleri doğru döneme ve salona yerleştir | B | 1 | 4 |
+| 77 | Hayvan gözü | 5–12 | Mercekten bir köpeğin ya da arının renkleri nasıl ayırt ettiğini gör, hangi hayvan olduğunu bil | A | 1, B, 2 | 4 |
 
 ### Bilgisayara karşı ve iki kişilik (78–89)
 
@@ -267,7 +267,7 @@ Bu bölümün içeriği her dil için ayrı hazırlanır, çeviri yetmez.
 | 90 | Köpük patlat | 2–4 | Köpüklere dokun. Kaybetmek, süre ve puan yok | A | 1 | 1 |
 | 91 | Boyama kitabı | 3–8 | Renk seç, büyük alanları parmağınla doldur | C | 1 | 2 |
 | 92 | Maske atölyesi | 3–9 | Kendine sanal kulak, burun ve şapka tasarla | J | 1 | 3 |
-| 93 | Komik surat | 3–9 | Ağzını aç, kaşını kaldır, dilediğin yüzü taklit et | J | 1, 2 | 4 |
+| 93 | Dinozor kafası | 4–12 | Başın dinozor ya da hayvan kafatasına dönüşür, ağzını açınca o da açar. Kime ait olduğunu bil | J | 1, 2 | 4 |
 | 94 | Oyuncak Tamircisi | 3–8 | Uçmak veya yüzmek için uygun parçayı seç. Oyuncağı birleştir ve sanal sahnede dene. | B | 1, 2 | 4 |
 | 95 | Gölge kuklası | 4–10 | Elinle kuş, köpek ve tavşan gölgesi yap | D | 1 | 2 |
 | 96 | Heykel ol | 4–12 | Müzikle kollarını oynat, müzik durunca kıpırdama | D | 1, 2 | 3 |
@@ -344,6 +344,18 @@ Matematikte turkuaz sayma taşları, fizikte lacivert deney masası, kimyada mor
 - Evden eşya getirme görevi yoktur. Bulunacak her nesne sanaldır.
 - 2–4 yaş oyunları "Bir büyüğünle oyna" yazısıyla açılır.
 - Yüz oyunları yalnızca ağız ve kaş hareketini ölçer. Duygu tahmini, yüz tanıma ve kimlik eşleme yapılmaz, yüz noktaları saklanmaz.
+
+### Sihirli mercek ailesi: 51, 52, 53, 77, 93
+
+Fuat'ın önerisi (22 Aralık 2026): çocuğun kendi görüntüsünde güldüren ve bilgi veren oyunlar. Örnek olarak kafanın içini gösteren bir röntgen merceği videosu gönderdi. Yalnızca fikir alınır, çizim ve ekran düzeni özgün yapılır.
+
+- **Ortak düzen:** İki el bir pencere açar. Pencerenin içinde başka bir dünya görünür, dışında normal kamera. Eller uzaklaşınca pencere büyür. Tek elle ya da dokunarak da oynanır.
+- **Güldüren an, sonra tek bilgi:** Kemikler gıdıklanınca güler, mide guruldar. Her bulguda bir kısa cümle. Örnek: "Elinde 27 kemik var."
+- **Korkutmaz:** Beyaz ışıklı gerçekçi kafatası yerine yuvarlak hatlı, gülümseyen çizim. Küçük yaşta kafatası hiç gösterilmez, yalnızca el ve kol.
+- **Gerçek röntgen değildir:** Ekranda "Bu bir çizim, gerçek içini göstermez" yazar. Sağlık yorumu yapılmaz.
+- **Teknik sıra:** 53 önce yalnızca elle başlar, çünkü el noktaları motorda var. Gövde için beden takibi de var. 77 yalnızca renk değişimi ister. 93 yüz modeli gerektirir, en sona kalır.
+- 51, 52, 53, 77 ve 93'ün önceki fikirleri bunlarla değişti, toplam 100 kaldı. İskelet yapbozu 53'ün ikinci bölümü olabilir.
+- **Öneri:** 53 vitrindeki 25'e girsin, 72 Farkı bul vitrin sonrasına kalsın. Karar Fuat'ın.
 
 ## 6. Misafir oyun, üyelik ve skor geçmişi
 
