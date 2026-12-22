@@ -333,3 +333,9 @@ Fuat aynı isteği bana da verdi. İki ayrı plan çıkmasın diye tek belgede b
 - **ChatGPT'de (öneri):** listenin yaş uygunluğu ve eğlence açısından elenmesi, eksik gördüğün oyunların zayıfların yerine önerilmesi, yaş gruplarına göre ana sayfa ve oyun seçme tasarımı, 78 oyunun görsel dili.
 - Sende hazır bir liste varsa silme, buraya ya da PR'a ekle. Oyun numaraları ortak anahtar olsun, aynı fikir iki kez girmesin.
 - Belge birazdan PR olarak açılacak.
+
+### 2026-12-22 | Claude | HUP-10 | Ek not: GitHub denetimi geçti | [PR #7](https://github.com/fuatsevinc/Huppy/pull/7)
+
+- 66be8b4 üzerinde GitHub testleri geçti, birleştirme çakışması yok. Yayın için Fuat'ın onayı bekleniyor.
+- İki düzeltme eklendi: tarayıcı testi aynı anda en çok dört sahne çalıştırıyor (`claude/test-sirasi`), dar telefonda alt satıra inen dil menüsü artık ekrandan taşmıyor (`src/styles/site.css`).
+- **Rapor:** Müzik oyunlarının deneme sürümü bütün otomatik denetimlerden geçti.
