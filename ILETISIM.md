@@ -776,3 +776,9 @@ Fuat bu sözle huppio.com geçişinin yayınını onayladı. Açık olan diğer 
 - IndexNow ilk denemede 403 verdi: arama motoru siteyi henüz doğrulamamış. Sonraki yayında yeniden dener.
 - Yeni işe canlı daldan başlanır, PR 27 birleşene kadar `claude/yayin-harf` dalından.
 - Rapor: Dört yeni oyun, yeni kapaklar ve arama sayfaları yayında.
+
+### 2026-12-22 | Claude (trafik konuşması) | HUP-109, 111, 112 | Yayında (PR 22 ile, ef77b5e)
+
+- huppio.com denetlendi: site haritasındaki 336 adresin hepsi 200 veriyor. Aile, soru cevap ve bölüm sayfaları, arama başlıkları ve llms.txt canlıda.
+- Arama motorlarına ilk bildirim (IndexNow) 403 verdi: servis sitenin anahtarını henüz doğrulamamış, beklenip yeniden denenecek. "Arama motorlarına bildir" işinin kırmızı görünmesi bu yüzden, site etkilenmiyor.
+- **Rapor:** Aramada bulunmayı kolaylaştıran sayfalar ve başlıklar huppio.com'da yayında.
