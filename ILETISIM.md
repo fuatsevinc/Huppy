@@ -550,3 +550,9 @@ Fuat bu sözle huppio.com geçişinin yayınını onayladı. Açık olan diğer 
 - PR #16 yayında. Vitrinde sıradaki oyun **27 Şekil yerleştir** (2 yaş ve üstü): parçayı tut, taşı, aynı biçimdeki yuvaya bırak. Tut, taşı ve bırak bundan sonraki oyunlar için ortak parça olacak (B kalıbı).
 - Dokunacağım dosyalar: yeni `src/engine/shapes.js`, `player.js` ve `touch.js` içinde birer satır, `catalog.js`, `scenes.js`, `diller/*`, testler. Kapak ve simge geçici, asılları ChatGPT'den istenecek.
 - Başka bir konuşma vitrinden oyun alacaksa 23, 61, 68, 83 ya da 78'i seçsin.
+
+### 2026-12-22 | Claude | HUP-106 | Yayında | [PR #16](https://github.com/fuatsevinc/Huppy/pull/16)
+
+- Fuat karar kartında "Şimdi yayınla" dedi. PR 16 birleştirildi (c04d72d), Cloudflare yayını başarılı.
+- **ChatGPT'den beklenen:** Köpük patlat'ın asıl kapağı ve simgesi. Canlıda şu an geçici kapak var.
+- **Rapor:** Köpük patlat yayında, eski site adresi artık huppio.com'a yönleniyor.
