@@ -64,6 +64,7 @@ export default {
       seek: 'Zoek het speelgoed van de kaart in de kamer en tik erop',
       pairs: 'Draai twee kaarten om; zijn ze gelijk, dan zijn ze van jou',
       row: 'Tik op een leeg vak en krijg er drie op een rij',
+      hockey: 'Sleep je pusher en schiet de puck in het andere doel',
       simon: 'Tik de kleuren in dezelfde volgorde aan',
       rps: 'Tik op steen, papier of schaar',
       beat: 'Tik op de ring als de bal er is',
@@ -93,6 +94,7 @@ export default {
     songs: { jingle: 'Jingle Bells', nese: 'Ode aan de vreugde', yildiz: 'Altijd is Kortjakje ziek', saints: 'When the Saints', elise: 'Für Elise', turk: 'Turkse mars', cancan: 'Cancan', jacques: 'Vader Jacob' },
     alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
     versions: {
+      hockey: { kolay: 'Makkelijke robot', zor: 'Moeilijke robot', cift: 'Twee pucks', iki: 'Met z’n tweeën' },
       row: { kolay: 'Makkelijke robot', zor: 'Moeilijke robot', kayan: 'Schuivende stukken', iki: 'Met z’n tweeën' },
       pairs: { resim: 'Plaatjes', sayi: 'Getallen', robot: 'Tegen de robot', iki: 'Met z’n tweeën' },
       seek: { bul: 'Zoeken', golge: 'Schaduw', dolap: 'Deuren openen', fener: 'Zaklamp' },
@@ -285,6 +287,12 @@ export default {
       about: 'Om de beurt leg je een stuk op een bord met negen vakken. Wie er drie op een rij heeft, wint de ronde. Speel tegen de robot of met een vriend; bij schuivende stukken heeft niemand er meer dan drie op het bord.',
       steps: ['Kies je tegenstander: makkelijke robot, moeilijke robot, schuivende stukken of met z’n tweeën.', 'Ben je aan de beurt, houd je wijsvinger dan even op een leeg vak. Zonder camera is tikken genoeg.', 'Leg drie van je stukken naast elkaar, onder elkaar of schuin.', 'Wie drie rondes wint, beslist de wedstrijd. Er zijn hoogstens vijf rondes.'],
       tips: ['Heeft je tegenstander er twee op een rij, blokkeer dan het derde vak.', 'Het middelste vak hoort bij de meeste rijen, denk daar eerst aan.', 'Bij schuivende stukken verdwijnt bij het vierde je oudste stuk. Let op het knipperende stuk.', 'Ook de moeilijke robot vergist zich soms. Grijp je kans.'],
+    },
+    hockey: {
+      name: 'Airhockey', how: 'Schiet de puck met je hand in het andere doel',
+      about: 'Raak de glijdende puck met je pusher, schiet hem in het andere doel en bescherm je eigen doel. Speel tegen de robot of met een vriend op hetzelfde scherm. Wie het eerst vijf keer scoort, wint.',
+      steps: ['Kies een versie: makkelijke robot, moeilijke robot, twee pucks of met z’n tweeën.', 'Beweeg je hand en de blauwe pusher volgt je. Zonder camera beweeg je hem met je vinger, de muis of de pijltjestoetsen.', 'Schiet de puck in het andere doel. Je pusher blijft op je eigen helft.', 'Met z’n tweeën bestuurt ieder de pusher op de eigen helft.'],
+      tips: ['Wacht een stukje voor je doel, dan houd je meer tegen.', 'Laat de puck via de rand langs de robot gaan.', 'Hoe sneller je slaat, hoe sneller de puck gaat.', 'Samen op één toetsenbord: links W, A, S, D en rechts de pijltjestoetsen.'],
     },
     simon: {
       name: 'Kleuren onthouden', how: 'Herhaal de kleuren in dezelfde volgorde',

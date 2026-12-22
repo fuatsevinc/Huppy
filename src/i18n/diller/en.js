@@ -64,6 +64,7 @@ export default {
       seek: 'Find the toy on the card in the room and tap it',
       pairs: 'Turn over two cards; if they match, you keep them',
       row: 'Tap an empty square and get three in a row',
+      hockey: 'Drag your mallet and send the puck into the other goal',
       simon: 'Tap the colors in the same order',
       rps: 'Tap rock, paper or scissors',
       beat: 'Tap the ring when the ball reaches it',
@@ -93,6 +94,7 @@ export default {
     songs: { jingle: 'Jingle Bells', nese: 'Ode to Joy', yildiz: 'Twinkle, Twinkle, Little Star', saints: 'When the Saints', elise: 'Für Elise', turk: 'Turkish March', cancan: 'Can-can', jacques: 'Frère Jacques' },
     alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
     versions: {
+      hockey: { kolay: 'Easy robot', zor: 'Hard robot', cift: 'Two pucks', iki: 'Two players' },
       row: { kolay: 'Easy robot', zor: 'Hard robot', kayan: 'Moving pieces', iki: 'Two players' },
       pairs: { resim: 'Pictures', sayi: 'Numbers', robot: 'Play the robot', iki: 'Two players' },
       seek: { bul: 'Find it', golge: 'Find by shadow', dolap: 'Open the doors', fener: 'Torch' },
@@ -285,6 +287,12 @@ export default {
       about: 'Players take turns placing pieces on a board of nine squares. Whoever lines up three wins the round. Play against the robot or a friend; with moving pieces, nobody has more than three on the board.',
       steps: ['Choose your opponent: easy robot, hard robot, moving pieces or two players.', 'When it is your turn, hold your index finger on an empty square for a moment. Without a camera, just tap.', 'Line up three of your pieces across, down or diagonally.', 'The first to win three rounds ends the match; there are five rounds at most.'],
       tips: ['If your opponent has two in a line, block the third square.', 'The middle square is part of the most lines, so think of it first.', 'With moving pieces, placing a fourth removes your oldest one. Watch for the blinking piece.', 'Even the hard robot slips up now and then, so be ready.'],
+    },
+    hockey: {
+      name: 'Air hockey', how: 'Use your hand to send the puck into the other goal',
+      about: 'Hit the sliding puck with your mallet, get it into the other goal and protect your own. Play against the robot or with a friend on the same screen. The first to score five goals wins.',
+      steps: ['Choose a version: easy robot, hard robot, two pucks or two players.', 'Move your hand and the blue mallet follows. Without a camera, move it with your finger, the mouse or the arrow keys.', 'Hit the puck into the other goal. Your mallet stays in your own half.', 'With two players, each one controls the mallet in their own half.'],
+      tips: ['Wait a little in front of your goal to keep the puck out.', 'Bounce the puck off the side to get it past the robot.', 'The faster you hit, the faster the puck goes.', 'Two players on one keyboard: W, A, S, D on the left, arrow keys on the right.'],
     },
     simon: {
       name: 'Colour memory', how: 'Repeat the colours in the same order',

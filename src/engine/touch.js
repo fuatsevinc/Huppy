@@ -4,9 +4,9 @@ import { handAt } from './hand.js';
 const TAU = Math.PI * 2, clamp = (v, a, b) => Math.min(b, Math.max(a, v)), RPS = { taş: 'point', kağıt: 'open', makas: 'scissors' };
 
 // Kamerasız oynanan oyunlar. Fuat'ın kararı: her oyun kamerasız da oynanır, yeni oyun bu listeye de eklenir (testi var).
-export const TOUCH = new Set(['catch', 'pop', 'quiz', 'trace', 'seek', 'pairs', 'row', 'slice', 'ball', 'mole', 'pong', 'simon', 'rps', 'beat', 'drums', 'piano', 'wave', 'kick', 'keeper', 'dodge', 'fight', 'foam', 'sax', 'trumpet', 'guitar', 'violin', 'pose', 'free', 'shapes', 'slime', 'aim']);
+export const TOUCH = new Set(['catch', 'pop', 'quiz', 'trace', 'seek', 'pairs', 'row', 'hockey', 'slice', 'ball', 'mole', 'pong', 'simon', 'rps', 'beat', 'drums', 'piano', 'wave', 'kick', 'keeper', 'dodge', 'fight', 'foam', 'sax', 'trumpet', 'guitar', 'violin', 'pose', 'free', 'shapes', 'slime', 'aim']);
 // Farenin basmadan da el sayıldığı oyunlar. Ötekilerde tıklamak gerekir, yoksa üstünden geçmek vuruş olurdu.
-const HOVER = new Set(['catch', 'aim', 'seek', 'slice', 'ball', 'pong', 'kick', 'keeper', 'foam']);
+const HOVER = new Set(['catch', 'aim', 'seek', 'slice', 'ball', 'pong', 'kick', 'keeper', 'foam', 'hockey']);
 const ARROWS = { ArrowUp: [0, -1], ArrowDown: [0, 1], ArrowLeft: [-1, 0], ArrowRight: [1, 0], w: [0, -1], s: [0, 1], a: [-1, 0], d: [1, 0] };
 // Sayı tuşlarıyla doğrudan vurulan yerler.
 const spots = g => ({ row: () => g.rowSpots(), pairs: () => g.pairsSpots(), seek: () => g.seekSpots(), quiz: () => g.quizSpots(), simon: () => g.pads(), mole: () => g.holes().map(h => ({ x: h.x, y: h.y - h.r * .5 })), piano: () => g.keys().map(k => ({ x: k.x + k.w / 2, y: k.y + k.h / 2 })), drums: () => g.drumSet(), beat: () => g.rings(), rps: () => g.choices(), shapes: () => g.board?.slots ? [...g.board.pieces, ...g.board.slots] : [], sax: () => g.touchKeys(), trumpet: () => g.touchKeys(), guitar: () => g.touchKeys(), violin: () => g.touchKeys() })[g.id]?.() || [];
@@ -29,6 +29,8 @@ export class Touch {
   key(k, down, g) {
     if (k.length === 1) k = k.toLowerCase(); const arrow = ARROWS[k], hit = k === ' ' || k === 'Enter', n = '1234567890'.indexOf(k);
     if (!down) { this.held.delete(k); if (hit && this.cur) { this.cur.tapped = this.cur.on; this.cur.on = false; } return !!arrow || hit; }
+    // Hokeyde tuşlar imleci değil, doğrudan tokmağı götürür: W A S D soldaki, oklar sağdaki oyuncunun.
+    if (g.id === 'hockey' && (arrow || hit)) { this.held.add(k); return true; }
     if (arrow) { if (g.id === 'dodge' && !this.held.has(k)) this.act(...arrow); else if (g.id !== 'dodge') this.cur ||= { x: g.W / 2, y: g.H * (g.id === 'ball' || g.id === 'kick' ? .8 : .55) }; this.held.add(k); return true; }
     if (hit) { if (g.id === 'dodge') { if (!this.held.has(k)) this.act(0, -1); } else if (!this.held.has(k)) { this.cur ||= { x: g.W / 2, y: g.H * .55 }; Object.assign(this.cur, { on: true, fresh: true, track: null }); } this.held.add(k); return true; }
     if (n >= 0) { const s = spots(g)[n]; if (!s) return false; if (!this.held.has(k)) { this.held.add(k); this.taps.push({ x: s.x, y: s.y }); } return true; }
@@ -54,6 +56,7 @@ export class Touch {
     if (g.id === 'aim') { g.pts = pts; return []; }
     // Harf çizerken ok tuşları imleci değil, çizginin üstündeki kalemi yürütür.
     if (g.id === 'trace') { const a = [...this.held].map(k => ARROWS[k]).filter(Boolean), x = a.reduce((s, v) => s + v[0], 0), y = a.reduce((s, v) => s + v[1], 0), l = Math.hypot(x, y); g.arrow = l ? { x: x / l, y: y / l } : null; if (l && this.cur) pts.splice(0, pts.length, ...pts.filter(p => p !== this.cur)); }
+    if (g.id === 'hockey') { const sum = ks => ks.filter(k => this.held.has(k)).reduce((s, k) => ({ x: s.x + ARROWS[k][0], y: s.y + ARROWS[k][1] }), { x: 0, y: 0 }); g.pushed = [sum(['w', 'a', 's', 'd']), sum(['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'])]; }
     if (g.id === 'rps') { for (const p of [...pts, ...taps]) if (p.hit) for (const c of g.choices()) if (Math.hypot(p.x - c.x, p.y - c.y) < c.r * 1.25) this.pick = c.n; const t = this.fist ||= {}; t.l = handAt(RPS[this.pick], g.W / 2, g.H * 2, U * .3); t.hs = U * .3; return [t]; }
     return [...pts, ...taps].map(p => {
       const t = p.track ||= { tap: p.hit }; let { x, y } = p; if (!p.hit) t.tap = false;

@@ -25,6 +25,7 @@ export const scenes = {
   shapes: ['#3fe0c8','#0b7a72',''],
   foam:   ['#5fd3ff','#1b6fb0','kopuk yildiz elma'],
   slime:  ['#8a5cff','#2f1470',''],
+  hockey: ['#4db4ff','#0b4f94',''],
   row:    ['#ff8a66','#a8321a','ordek ayi'],
   pairs:  ['#8f6bff','#3d1fa8','ayi ordek yildiz'],
   seek:   ['#ffd9a8','#c98652','ayi ordek araba'],
@@ -314,6 +315,16 @@ export function paint(ctx, id, time, target) {
       x.arc(r,y,14,-tau/4,tau/4); x.bezierCurveTo(r-15,y+14,50+8,y+thin,50,y+thin); x.bezierCurveTo(50-8,y+thin,l+15,y+14,l,y+14);
       x.arc(l,y,14,tau/4,-tau/4); x.closePath(); x.fill(); oval('#3fd52a',50,dv,3.2,4.4);
       oval('#ffffffcc',l-4,y-7,4.5,2.4); oval('#ffffffcc',r-4,y-7,4.5,2.4); oval('#ffffff80',50,y-thin*.45,6,1.4);
+      break;
+    }
+    case 'hockey': {
+      // Disk iki tokmak arasında gidip gelir, sonunda karşı kaleye girer.
+      box('#ffcb2e',12,6,76,70,7); box('#f1f8ff',16,10,68,62,5); box('#ff3d5a',38,6,24,4,1); box('#1e7bff',38,72,24,4,1); box('#ff5a7a',16,40.3,68,1.4,0);
+      const seg=[[50,56],[78,40],[60,24],[22,42],[40,56],[50,4]], s=Math.min(4.999,t*5.6), i=s|0, f=s-i, u=seg[i][0]+(seg[i+1][0]-seg[i][0])*f, v=seg[i][1]+(seg[i+1][1]-seg[i][1])*f;
+      const top=i<2?50+10*Math.min(1,s/2):60-22*Math.min(1,(s-2)/2), low=i<1?50:50-10*Math.min(1,(s-1)/3);
+      const pad=(c,k,X,Y)=>{ oval('#1c1430',X,Y,9.6,9.6); oval(c,X,Y,8.4,8.4); oval(k,X,Y-.6,4.4,4.4); };
+      pad('#ff3d5a','#ff9aaa',top,17); pad('#1e7bff','#8cc4ff',low,65);
+      if(t<.89){ oval('#1c1430',u,v,5.6,5.6); oval('#ffcb2e',u,v,4.7,4.7); } else spark(50,10,(t-.89)*90);
       break;
     }
     case 'row': {

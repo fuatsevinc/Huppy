@@ -64,6 +64,7 @@ export default {
       seek: 'Encontre no quarto o brinquedo do cartão e toque nele',
       pairs: 'Vire duas cartas; se forem iguais, são suas',
       row: 'Toque em uma casa vazia e forme três em linha',
+      hockey: 'Arraste seu rebatedor e mande o disco para o outro gol',
       simon: 'Toque nas cores na mesma ordem',
       rps: 'Toque em pedra, papel ou tesoura',
       beat: 'Toque no anel quando a bola chegar',
@@ -93,6 +94,7 @@ export default {
     songs: { jingle: 'Jingle Bells', nese: 'Ode à Alegria', yildiz: 'Brilha, brilha, estrelinha', saints: 'When the Saints', elise: 'Für Elise', turk: 'Marcha turca', cancan: 'Cancã', jacques: 'Frère Jacques' },
     alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
     versions: {
+      hockey: { kolay: 'Robô fácil', zor: 'Robô difícil', cift: 'Dois discos', iki: 'Dois jogadores' },
       row: { kolay: 'Robô fácil', zor: 'Robô difícil', kayan: 'Peças que somem', iki: 'Dois jogadores' },
       pairs: { resim: 'Figuras', sayi: 'Números', robot: 'Contra o robô', iki: 'Dois jogadores' },
       seek: { bul: 'Procurar', golge: 'Pela sombra', dolap: 'Abrir portas', fener: 'Lanterna' },
@@ -285,6 +287,12 @@ export default {
       about: 'Os jogadores colocam peças em turnos em um tabuleiro de nove casas. Quem alinha três vence a rodada. Jogue contra o robô ou com um amigo; com peças que somem, ninguém tem mais de três no tabuleiro.',
       steps: ['Escolha o adversário: robô fácil, robô difícil, peças que somem ou dois jogadores.', 'Na sua vez, mantenha o indicador por um instante em uma casa vazia. Sem câmera, basta tocar.', 'Alinhe três peças suas na horizontal, na vertical ou na diagonal.', 'Quem vencer três rodadas encerra a partida; são no máximo cinco rodadas.'],
       tips: ['Se o adversário tem duas em linha, bloqueie a terceira casa.', 'A casa do meio faz parte de mais linhas: pense nela primeiro.', 'Com peças que somem, a quarta tira a sua mais antiga. Repare na peça que pisca.', 'Até o robô difícil erra às vezes: aproveite.'],
+    },
+    hockey: {
+      name: 'Hóquei de ar', how: 'Mande o disco para o outro gol com a mão',
+      about: 'Acerte com o rebatedor o disco que desliza, coloque-o no outro gol e proteja o seu. Jogue contra o robô ou com um amigo na mesma tela. Quem fizer cinco gols primeiro vence.',
+      steps: ['Escolha uma versão: robô fácil, robô difícil, dois discos ou dois jogadores.', 'Mova a mão e o rebatedor azul segue você. Sem câmera, mova-o com o dedo, o mouse ou as setas.', 'Mande o disco para o outro gol. Seu rebatedor fica na sua metade.', 'Com dois jogadores, cada um controla o rebatedor da sua metade.'],
+      tips: ['Espere um pouco à frente do gol para defender melhor.', 'Faça o disco bater na borda para passar pelo robô.', 'Quanto mais rápido você bater, mais rápido o disco vai.', 'Dois jogadores em um teclado: W, A, S, D à esquerda e as setas à direita.'],
     },
     simon: {
       name: 'Memória das cores', how: 'Repita as cores na mesma ordem',
