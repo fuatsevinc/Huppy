@@ -1,5 +1,4 @@
 // Elle oynanan oyunlar. Koordinatlar video pikseli, süreler saniyedir.
-import { handAt, drawHand } from './hand.js';
 const TAU = Math.PI * 2, rnd = (a, b) => a + Math.random() * (b - a), pickOne = a => a[Math.random() * a.length | 0], clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 const segD = (p, a, b) => { const dx = b.x - a.x, dy = b.y - a.y, t = clamp(((p.x - a.x) * dx + (p.y - a.y) * dy) / (dx * dx + dy * dy || 1), 0, 1); return Math.hypot(p.x - a.x - t * dx, p.y - a.y - t * dy); };
 const INK = '#1c1430', TIPS = [4, 8, 12, 16, 20];
@@ -24,52 +23,25 @@ const FRUIT = {
 };
 const BALLOON = ['#ff3d5a', '#1e7bff', '#1fc24a', '#ff8a14', '#b14bff'];
 
-// Şekiller 200x200'lük alana, merkez 100,100 ve yarıçap 80 olacak biçimde çizilir.
+// Resimler public/sprites içindedir, tools/art ile üretilir: 200 birimlik kare, orta 100,100, yarıçap 80.
+export const spriteFile = name => 'sprites/' + name.toLocaleLowerCase('tr').replace(/[çğıöşü]/g, c => 'cgiosu'['çğıöşü'.indexOf(c)]) + '.webp';
 const cache = {};
-export const SPRITES = {};
-export function sprite(name) {
-  if (cache[name]) return cache[name];
-  const c = document.createElement('canvas'); c.width = c.height = 200; const x = c.getContext('2d'); x.lineWidth = 7; x.strokeStyle = INK; x.lineJoin = x.lineCap = 'round';
-  const circ = (X, Y, r) => { x.beginPath(); x.arc(X, Y, r, 0, TAU); }, shine = (X, Y, rx, ry) => { x.fillStyle = '#ffffffa0'; x.beginPath(); x.ellipse(X, Y, rx, ry, -.6, 0, TAU); x.fill(); };
-  if (SPRITES[name]) SPRITES[name](x, circ, shine);
-  else if (name.startsWith('iç-')) {
-    const f = FRUIT[name.slice(3)]; circ(100, 100, 78); x.fillStyle = f.skin; x.fill(); x.stroke(); circ(100, 100, 66); x.fillStyle = '#fffbe8'; x.fill(); circ(100, 100, 60); x.fillStyle = f.flesh; x.fill();
-    x.fillStyle = f.seed; for (let i = 0; i < 8; i++) { x.save(); x.translate(100, 100); x.rotate(i / 8 * TAU + .2); x.beginPath(); x.ellipse(0, -34, 4, 8, 0, 0, TAU); x.fill(); x.restore(); }
-  } else if (FRUIT[name]) {
-    const f = FRUIT[name], g = x.createRadialGradient(75, 70, 10, 100, 100, 85); g.addColorStop(0, f.skin); g.addColorStop(.6, f.skin); g.addColorStop(1, f.dark); x.fillStyle = g; x.beginPath();
-    if (name === 'elma') { x.moveTo(100, 48); x.bezierCurveTo(140, 20, 185, 50, 176, 105); x.bezierCurveTo(168, 160, 130, 188, 100, 172); x.bezierCurveTo(70, 188, 32, 160, 24, 105); x.bezierCurveTo(15, 50, 60, 20, 100, 48); }
-    else if (name === 'limon') { x.moveTo(14, 100); x.bezierCurveTo(40, 88, 50, 40, 100, 40); x.bezierCurveTo(150, 40, 160, 88, 186, 100); x.bezierCurveTo(160, 112, 150, 160, 100, 160); x.bezierCurveTo(50, 160, 40, 112, 14, 100); }
-    else x.arc(100, 100, 78, 0, TAU);
-    x.fill();
-    if (name === 'karpuz') { x.save(); x.clip(); x.strokeStyle = f.dark; x.lineWidth = 12; for (const k of [-60, -30, 0, 30, 60]) { x.beginPath(); x.moveTo(100, 20); x.quadraticCurveTo(100 + k * 1.8, 100, 100, 180); x.stroke(); } x.restore(); x.lineWidth = 7; x.strokeStyle = INK; x.beginPath(); x.arc(100, 100, 78, 0, TAU); }
-    x.stroke(); shine(68, 72, 20, 11);
-    if (name === 'elma' || name === 'erik' || name === 'portakal') { const y = name === 'elma' ? 48 : 24; x.beginPath(); x.moveTo(100, y); x.quadraticCurveTo(102, y - 20, 112, y - 28 + (y < 30 ? 8 : 0)); x.stroke(); x.fillStyle = '#35b34a'; x.beginPath(); x.moveTo(106, y - 8); x.quadraticCurveTo(132, y - 34 + (y < 30 ? 14 : 0), 150, y - 12); x.quadraticCurveTo(126, y + 6, 106, y - 8); x.fill(); x.lineWidth = 5; x.stroke(); }
-  } else if (name === 'bomba') {
-    circ(96, 112, 66); x.fillStyle = '#2b2838'; x.fill(); x.strokeStyle = '#fff'; x.stroke(); shine(72, 88, 18, 10); x.fillStyle = '#55506a'; x.fillRect(118, 42, 32, 22); x.strokeRect(118, 42, 32, 22);
-    x.strokeStyle = '#d8b26a'; x.beginPath(); x.moveTo(136, 42); x.quadraticCurveTo(142, 14, 166, 24); x.stroke(); x.fillStyle = '#ff5a1e'; circ(168, 26, 15); x.fill(); x.fillStyle = '#ffe14a'; circ(168, 26, 8); x.fill();
-    x.strokeStyle = '#ff3d5a'; x.lineWidth = 13; x.beginPath(); x.moveTo(74, 92); x.lineTo(118, 134); x.moveTo(118, 92); x.lineTo(74, 134); x.stroke();
-  } else if (name === 'yıldız') {
-    x.beginPath(); for (let i = 0; i < 10; i++) { const r = i % 2 ? 40 : 84, a = i / 10 * TAU - Math.PI / 2; x.lineTo(100 + Math.cos(a) * r, 104 + Math.sin(a) * r); } x.closePath(); x.fillStyle = '#ffcb2e'; x.fill(); x.stroke(); shine(82, 84, 12, 7);
-  } else if (name.startsWith('balon')) {
-    const k = +name[5], col = k === 9 ? '#ffcb2e' : BALLOON[k]; x.lineWidth = 4; x.beginPath(); x.moveTo(100, 168); x.quadraticCurveTo(86, 182, 104, 198); x.stroke();
-    x.strokeStyle = INK; x.lineWidth = 6; x.fillStyle = col; x.beginPath(); x.moveTo(100, 156); x.lineTo(88, 172); x.lineTo(112, 172); x.closePath(); x.fill(); x.stroke();
-    x.beginPath(); x.ellipse(100, 86, 66, 76, 0, 0, TAU); x.fill(); x.stroke(); shine(76, 54, 20, 11);
-    if (k === 9) { x.fillStyle = '#fff'; x.font = '700 58px Rubik,system-ui,sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.lineWidth = 9; x.strokeText('+5', 100, 92); x.fillText('+5', 100, 92); }
-  } else if (name === 'top') {
-    circ(100, 100, 80); x.save(); x.clip(); ['#ff3d5a', '#fff', '#1e7bff', '#fff', '#ffcb2e', '#fff'].forEach((c, i) => { x.fillStyle = c; x.beginPath(); x.moveTo(84, 80); x.arc(84, 80, 160, i / 6 * TAU, (i + 1) / 6 * TAU); x.fill(); }); x.restore(); circ(100, 100, 80); x.stroke(); circ(84, 80, 13); x.fillStyle = '#fff'; x.fill(); x.stroke(); shine(62, 56, 16, 8);
-  } else if (name === 'tel') {
-    x.strokeStyle = '#7a3cff'; x.lineWidth = 9; for (const [a, b, d] of [[60, 40, '#7a3cff'], [104, 96, '#00a6c8'], [140, 160, '#ff3d5a']]) { x.strokeStyle = d; x.beginPath(); x.moveTo(22, a); x.quadraticCurveTo(100, (a + b) / 2 + 22, 178, b); x.stroke(); x.fillStyle = '#fff'; for (const [X, Y] of [[22, a], [178, b]]) { circ(X, Y, 10); x.fill(); x.stroke(); } }
-  }
-  return cache[name] = c;
+export const SPRITES = ['bomba', 'yıldız', 'top', 'el', ...Object.keys(FRUIT).flatMap(f => [f, 'iç-' + f]), ...[0, 1, 2, 3, 4, 9].map(k => 'balon' + k), 'tel'];
+// İnmeyen resim oyunu durdurmaz; yerine renkli bir daire çizilir.
+export async function loadSprites(root, names = SPRITES) {
+  await Promise.all(names.filter(n => !cache[n]).map(async n => { const i = new Image(); i.src = root + spriteFile(n); try { await i.decode(); cache[n] = i; } catch { console.warn('resim inmedi: ' + n); } }));
 }
+let blank; const none = () => { if (!blank) { blank = document.createElement('canvas'); blank.width = blank.height = 200; const x = blank.getContext('2d'); x.fillStyle = '#ffcb2e'; x.beginPath(); x.arc(100, 100, 80, 0, TAU); x.fill(); } return blank; };
+export const sprite = name => cache[name] || none();
 
 // Oyun içindeki resimler beyaz kenarlı ve gölgelidir; karışık kamera görüntüsünün önünde seçilsinler diye.
 const stickers = {};
 export function sticker(name) {
   if (stickers[name]) return stickers[name];
-  const s = sprite(name), c = document.createElement('canvas'), white = document.createElement('canvas'); c.width = c.height = white.width = white.height = 240; const x = c.getContext('2d'), w = white.getContext('2d');
-  for (let i = 0; i < 24; i++) w.drawImage(s, 20 + Math.cos(i / 24 * TAU) * 7, 20 + Math.sin(i / 24 * TAU) * 7); w.globalCompositeOperation = 'source-in'; w.fillStyle = '#fff'; w.fillRect(0, 0, 240, 240);
-  x.shadowColor = '#0d0a1690'; x.shadowBlur = 10; x.shadowOffsetY = 6; x.drawImage(white, 0, 0); x.shadowColor = 'transparent'; x.drawImage(s, 20, 20); return stickers[name] = c;
+  if (!cache[name]) return none();
+  const N = 384, s = cache[name], c = document.createElement('canvas'), white = document.createElement('canvas'); c.width = c.height = white.width = white.height = N; const x = c.getContext('2d'), w = white.getContext('2d'), m = N / 12, d = N - m * 2;
+  for (let i = 0; i < 24; i++) w.drawImage(s, m + Math.cos(i / 24 * TAU) * 8, m + Math.sin(i / 24 * TAU) * 8, d, d); w.globalCompositeOperation = 'source-in'; w.fillStyle = '#fff'; w.fillRect(0, 0, N, N);
+  x.shadowColor = '#0d0a16a0'; x.shadowBlur = 16; x.shadowOffsetY = 9; x.drawImage(white, 0, 0); x.shadowColor = 'transparent'; x.drawImage(s, m, m, d, d); return stickers[name] = c;
 }
 
 export class Game {
@@ -220,7 +192,7 @@ export class Game {
     x.restore();
   }
   handAsk(x, text) {
-    const { U, W, H } = this, s = U * .3, a = Math.sin(this.clock * 3) * .18, h = handAt('open', W / 2 - Math.sin(a) * s * .5, H * .62, s, a); x.save(); x.beginPath(); x.rect(0, 0, W, H * .62 + s * .25); x.clip(); drawHand(x, h, s, a); x.restore();
+    const { U, W, H } = this, s = U * .3, a = Math.sin(this.clock * 3) * .18; x.save(); x.translate(W / 2, H * .62 + s * .25); x.rotate(a); x.drawImage(sprite('el'), -s * .75, -s * 1.5, s * 1.5, s * 1.5); x.restore();
     text(this.ask, W / 2, H * .62 + s * .25 + U * .08, Math.min(U * .075, W / this.ask.length * 1.6), '#ffcb2e');
   }
   result(x, text) {

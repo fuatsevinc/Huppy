@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
 import { CATALOG, CATEGORIES } from '../src/data/catalog.js';
-import { Game } from '../src/engine/games.js';
+import { Game, GAMES, SPRITES, spriteFile } from '../src/engine/games.js';
 import { handAt } from '../src/engine/hand.js';
 import { bodyAt } from '../src/engine/body.js';
 
@@ -15,6 +15,8 @@ test('her oyunun içeriği ve kapağı var', () => {
     assert.ok(existsSync(new URL(`../public/thumbs/${g.slug}.webp`, import.meta.url)), `${g.slug} kapağı yok: npm run thumbs`);
   }
 });
+
+test('oyunların kullandığı bütün resimler var', () => { for (const n of [...SPRITES, ...GAMES.map(g => g.icon)]) assert.ok(existsSync(new URL('../public/' + spriteFile(n), import.meta.url)), `${n} yok: npm run thumbs`); });
 
 for (const g of CATALOG.filter(g => g.id !== 'free' && g.category !== 'beden')) for (const [W, H] of [[1280, 720], [720, 1280]]) test(`${g.name} ${W}x${H} hatasız çalışır`, () => {
   const game = new Game(g.id, W, H, null), U = Math.min(W, H), t = [{ l: null, hs: 0 }, { l: null, hs: 0 }];

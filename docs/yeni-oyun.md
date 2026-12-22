@@ -6,8 +6,8 @@ Bir oyun dört parçadan oluşur. Örnek: `kaleci`.
    `{ id: 'keeper', name: 'Kaleci', how: 'Topları ellerinle kurtar', icon: 'top', lives: 3 }`.
    `time` süreli, `lives` canlı, `free` serbest oyundur. `tips: true` parmak uçlarını sarı noktayla gösterir.
 2. **Kural.** `Game.prototype` nesnesine `keeper(dt, hands)` yöntemi ekle. `dt` saniyedir. Her elde `l` şimdiki, `p` önceki 21 nokta, `hs` el boyu, `c` avuç ortasıdır. Ölçüleri piksel değil `this.U` (ekranın kısa kenarı) cinsinden yaz. Puan `this.gain()`, can kaybı `this.lose()`, ses `this.say()`, peş peşe isabet `this.streak(x, y)`. Alana vuruş `this.strikes()` ile bulunur. Elin görünmesini bekleme, geri sayım ve sonuç ekranı kendiliğinden çalışır; yıldız eşiklerini `src/engine/games.js` içindeki `STARS` listesine yaz.
-3. **Çizim.** Gerekirse `keeperDraw(x)`. `this.items` listesindekiler kendiliğinden çizilir. Yeni resimler `SPRITES` içine, 200x200 alana.
-4. **Sayfa.** `src/data/catalog.js` içine anlatımı, `tools/thumbs.html` içindeki `ART` listesine kapağı ekle ve `npm run thumbs` çalıştır.
+3. **Çizim.** Gerekirse `keeperDraw(x)`. `this.items` listesindekiler kendiliğinden çizilir. Yeni resim `tools/art/props.js` içindeki `PROPS` listesinde 3B kurulur (200 birimlik kare, yarıçap 80), adı `SPRITES` listesine eklenir, `npm run thumbs -- ad` ile üretilir.
+4. **Sayfa.** `src/data/catalog.js` içine anlatımı, `tools/art/scenes.js` içindeki `ART` listesine kapağı ekle ve `npm run thumbs -- kimlik` çalıştır.
 
 **Vücut oyunu** için tanıma `body: true` yaz ve `src/engine/body.js` içine ekle. `hands` boş gelir; 33 nokta `this.body.p`, boy birimi `this.S`, ayakta duruş ölçüsü `this.base` içindedir. Oyuncu tam görünmeden kural çalışmaz.
 

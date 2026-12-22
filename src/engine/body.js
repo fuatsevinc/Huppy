@@ -1,5 +1,5 @@
 // Tüm vücutla oynanan oyunlar. this.body: { p: 33 nokta (x, y, v), prev: önceki kare }. Ölçü birimi this.S: burundan ayak bileğine boy.
-import { GAMES, Game, SPRITES, sticker } from './games.js';
+import { GAMES, Game, SPRITES, sprite, sticker } from './games.js';
 const TAU = Math.PI * 2, INK = '#1c1430', clamp = (v, a, b) => Math.min(b, Math.max(a, v)), rnd = (a, b) => a + Math.random() * (b - a), mid = (a, b) => ({ x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 });
 const seg = (p, a, b) => { const dx = b.x - a.x, dy = b.y - a.y, t = clamp(((p.x - a.x) * dx + (p.y - a.y) * dy) / (dx * dx + dy * dy || 1), 0, 1); return Math.hypot(p.x - a.x - t * dx, p.y - a.y - t * dy); };
 // Ayna görüntüsünde 11, 13, 15… ekranın sağında, 12, 14, 16… solundadır.
@@ -142,7 +142,7 @@ Object.assign(Game.prototype, {
     }
     this.pads_ = this.pads_.filter(t => !t.dead);
   },
-  fightDraw(x) { for (const t of this.pads_ || []) { const k = Math.min(1, t.age * 7), r = t.r * k, left = 1 - t.age / t.life; for (const [q, c] of [[1, t.foot ? '#1e7bff' : '#e5263c'], [.72, '#fff'], [.44, t.foot ? '#1e7bff' : '#e5263c']]) { x.fillStyle = c; x.beginPath(); x.arc(t.x, t.y, r * q, 0, TAU); x.fill(); } x.lineWidth = this.S * .012; x.strokeStyle = INK; x.beginPath(); x.arc(t.x, t.y, r, 0, TAU); x.stroke(); x.strokeStyle = '#ffcb2e'; x.lineWidth = this.S * .018; x.beginPath(); x.arc(t.x, t.y, r * 1.2, -Math.PI / 2, -Math.PI / 2 + TAU * left); x.stroke(); this.label(x, t.foot ? 'Tekme' : 'Yumruk', t.x, t.y + r * 1.65, this.S * .042); } },
+  fightDraw(x) { for (const t of this.pads_ || []) { const k = Math.min(1, t.age * 7), r = t.r * k, left = 1 - t.age / t.life; const s = r * 2.5; x.drawImage(sprite(t.foot ? 'hedef1' : 'hedef0'), t.x - s / 2, t.y - s / 2, s, s); x.strokeStyle = '#ffcb2e'; x.lineWidth = this.S * .018; x.beginPath(); x.arc(t.x, t.y, r * 1.2, -Math.PI / 2, -Math.PI / 2 + TAU * left); x.stroke(); this.label(x, t.foot ? 'Tekme' : 'Yumruk', t.x, t.y + r * 1.65, this.S * .042); } },
 
   // ---- poz ver
   pose(dt) {
@@ -161,11 +161,4 @@ Object.assign(Game.prototype, {
 });
 export const ballAt = (x, X, Y, r, a = 0) => { x.save(); x.translate(X, Y); x.rotate(a); const s = r * 2.5; x.drawImage(sticker('futbol'), -s * .6, -s * .6, s * 1.2, s * 1.2); x.restore(); };
 
-const poly = (x, n, cx, cy, r, a0) => { x.beginPath(); for (let i = 0; i < n; i++) x.lineTo(cx + Math.cos(a0 + i / n * TAU) * r, cy + Math.sin(a0 + i / n * TAU) * r); x.closePath(); };
-Object.assign(SPRITES, {
-  futbol(x, circ) { circ(100, 100, 80); x.fillStyle = '#fff'; x.fill(); x.save(); x.clip(); x.fillStyle = INK; poly(x, 5, 100, 100, 28, -Math.PI / 2); x.fill(); x.lineWidth = 6; for (let i = 0; i < 5; i++) { const a = -Math.PI / 2 + i / 5 * TAU, c = Math.cos(a), s = Math.sin(a); x.beginPath(); x.moveTo(100 + c * 28, 100 + s * 28); x.lineTo(100 + c * 58, 100 + s * 58); x.stroke(); poly(x, 5, 100 + c * 78, 100 + s * 78, 27, a + Math.PI); x.fill(); } x.restore(); circ(100, 100, 80); x.lineWidth = 7; x.stroke(); },
-  eldiven(x) { x.fillStyle = '#ffcb2e'; x.beginPath(); x.moveTo(52, 172); x.lineTo(46, 100); for (const [X, y] of [[46, 52], [74, 28], [102, 28], [130, 48]]) { x.lineTo(X, y + 12); x.arc(X + 13, y + 12, 13, Math.PI, 0); x.lineTo(X + 27, 92); } x.lineTo(172, 84); x.arc(172, 98, 14, -Math.PI / 2, Math.PI / 2.4); x.lineTo(146, 172); x.closePath(); x.fill(); x.stroke(); x.fillStyle = '#e5263c'; x.beginPath(); x.roundRect(46, 150, 106, 34, 8); x.fill(); x.stroke(); },
-  engel(x) { for (const X of [44, 156]) { x.lineWidth = 16; x.beginPath(); x.moveTo(X, 70); x.lineTo(X, 180); x.stroke(); } x.lineWidth = 7; x.fillStyle = '#fff'; x.beginPath(); x.roundRect(14, 60, 172, 52, 10); x.fill(); x.save(); x.clip(); x.fillStyle = '#ff8a14'; for (let i = 0; i < 5; i++) { x.beginPath(); x.moveTo(10 + i * 44, 114); x.lineTo(32 + i * 44, 114); x.lineTo(56 + i * 44, 58); x.lineTo(34 + i * 44, 58); x.fill(); } x.restore(); x.beginPath(); x.roundRect(14, 60, 172, 52, 10); x.stroke(); },
-  boks(x) { x.fillStyle = '#e5263c'; x.beginPath(); x.moveTo(58, 140); x.bezierCurveTo(10, 110, 22, 28, 96, 24); x.bezierCurveTo(168, 20, 186, 74, 170, 112); x.bezierCurveTo(164, 130, 150, 136, 146, 142); x.closePath(); x.fill(); x.stroke(); x.beginPath(); x.moveTo(60, 100); x.bezierCurveTo(30, 60, 74, 46, 96, 78); x.bezierCurveTo(106, 94, 96, 112, 78, 108); x.fill(); x.stroke(); x.fillStyle = '#fff'; x.beginPath(); x.roundRect(52, 138, 100, 42, 10); x.fill(); x.stroke(); },
-  poz(x) { x.save(); drawBody(x, bodyAt({ ar: 145, fr: 145, al: 145, fl: 145, tr: 20, sr: 20, tl: 20, sl: 20 }, 100, 110, 138), 138, { fill: '#7a3cff', bones: false }); x.restore(); },
-});
+SPRITES.push('futbol', 'eldiven', 'engel', 'boks', 'poz', 'hedef0', 'hedef1');

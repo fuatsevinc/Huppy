@@ -57,17 +57,11 @@ Object.assign(Game.prototype, {
   drumsDraw(x) {
     const { U } = this; x.lineJoin = x.lineCap = 'round';
     for (const d of this.drumSet()) {
-      const h = d.hit, { rx, ry } = d; x.save(); x.translate(d.x, d.y + h * U * .012); x.lineWidth = U * .007; x.strokeStyle = INK;
-      const el = (a, b, y = 0) => { x.beginPath(); x.ellipse(0, y, a, b, 0, 0, TAU); };
-      if (CYM.has(d.n)) {
-        x.strokeStyle = '#d5d5de'; x.lineWidth = U * .01; x.beginPath(); x.moveTo(0, 0); x.lineTo(0, U * .17); x.stroke(); x.strokeStyle = INK; x.lineWidth = U * .006; x.rotate(Math.sin(this.clock * 32) * h * .16 + (d.n === 'crash' ? -.12 : d.n === 'ride' ? .1 : 0));
-        const g = x.createLinearGradient(-rx, 0, rx, 0); g.addColorStop(0, '#b87d12'); g.addColorStop(.35, '#ffe27a'); g.addColorStop(.6, '#e2a622'); g.addColorStop(1, '#ffd95a'); x.fillStyle = g; if (d.n === 'hat') { el(rx, ry * .62, U * .018); x.fill(); x.stroke(); } el(rx, ry * .62); x.fill(); x.stroke(); x.strokeStyle = '#8a5c0a90'; x.lineWidth = U * .003; for (const k of [.8, .6, .4]) { el(rx * k, ry * .62 * k); x.stroke(); } x.fillStyle = '#ffeeb0'; el(rx * .17, ry * .2); x.fill();
-      } else if (d.n === 'kick') {
-        const s = 1 + h * .06; x.scale(s, s); x.fillStyle = DRUM.kick; el(rx, ry); x.fill(); x.stroke(); x.fillStyle = '#f6f2e8'; el(rx * .83, ry * .83); x.fill(); x.stroke(); this.label(x, 'BAM', 0, 0, rx * .42, DRUM.kick);
-      } else {
-        const dep = rx * .62; x.fillStyle = DRUM[d.n]; x.beginPath(); x.moveTo(-rx, 0); x.lineTo(-rx * .94, dep); x.ellipse(0, dep, rx * .94, ry * .9, 0, Math.PI, 0, true); x.lineTo(rx, 0); x.closePath(); x.fill(); x.stroke();
-        x.strokeStyle = '#ffffffb0'; x.beginPath(); for (const k of [-.72, -.25, .25, .72]) { const y = Math.sqrt(1 - k * k) * ry; x.moveTo(rx * k, y + dep * .2); x.lineTo(rx * k * .95, y + dep * .8); } x.stroke(); x.strokeStyle = INK; x.fillStyle = '#d5d5de'; el(rx, ry); x.fill(); x.stroke(); x.fillStyle = '#fbf8f0'; el(rx * .88, ry * .86); x.fill();
-      }
+      const h = d.hit, { rx, ry } = d; x.save(); x.translate(d.x, d.y + h * U * .012); 
+      const el = (a, b, y = 0) => { x.beginPath(); x.ellipse(0, y, a, b, 0, 0, TAU); }, s = rx * 2.5;
+      if (CYM.has(d.n)) { x.lineCap = 'round'; for (const [c, w] of [[INK, .016], ['#d5d5de', .009]]) { x.strokeStyle = c; x.lineWidth = U * w; x.beginPath(); x.moveTo(0, 0); x.lineTo(0, U * .17); x.stroke(); } x.rotate(Math.sin(this.clock * 32) * h * .16 + (d.n === 'crash' ? -.12 : d.n === 'ride' ? .1 : 0)); }
+      else if (d.n === 'kick') x.scale(1 + h * .06, .9 * (1 + h * .06)); else x.scale(1, 1 - h * .06);
+      x.drawImage(sprite('d-' + d.n), -s / 2, -s / 2, s, s);
       if (h > .02) { x.globalAlpha = h; x.strokeStyle = '#fff'; x.lineWidth = U * .012; el(rx * (1.05 + (1 - h) * .35), ry * (1.05 + (1 - h) * .35)); x.stroke(); } x.restore();
     }
   },
@@ -79,7 +73,7 @@ Object.assign(Game.prototype, {
     for (const k of this.keys()) k.hit = Math.max(0, k.hit - dt * 3);
   },
   pianoDraw(x) {
-    const { U } = this; for (const k of this.keys()) { const d = k.hit * U * .012; x.globalAlpha = .82; x.fillStyle = '#fff'; x.beginPath(); x.roundRect(k.x + 2, k.y + d, k.w - 4, k.h, U * .018); x.fill(); x.globalAlpha = Math.min(1, .35 + k.hit); x.fillStyle = KEYC[k.i % 7]; x.fill(); x.globalAlpha = 1; x.lineWidth = U * .006; x.strokeStyle = INK; x.stroke(); this.label(x, ['Do', 'Re', 'Mi', 'Fa', 'Sol', 'La', 'Si'][k.i % 7], k.x + k.w / 2, k.y + k.h * .8 + d, Math.min(U * .05, k.w * .36)); }
+    const { U } = this; for (const k of this.keys()) { const d = k.hit * U * .012; const c = KEYC[k.i % 7], r = U * .022, face = (o, f) => { x.fillStyle = f; x.beginPath(); x.roundRect(k.x + 2, k.y + o, k.w - 4, k.h, r); x.fill(); }, g = x.createLinearGradient(0, k.y, 0, k.y + k.h); g.addColorStop(0, '#ffffffb0'); g.addColorStop(.12, '#ffffff38'); g.addColorStop(.75, '#ffffff00'); g.addColorStop(1, '#1c143050'); face(U * .02, '#1c1430a0'); x.globalAlpha = .8 + .2 * k.hit; face(d, c); face(d, g); if (k.hit > .02) { x.globalAlpha = k.hit * .5; face(d, '#fff'); } x.globalAlpha = 1; this.label(x, ['Do', 'Re', 'Mi', 'Fa', 'Sol', 'La', 'Si'][k.i % 7], k.x + k.w / 2, k.y + k.h * .8 + d, Math.min(U * .05, k.w * .36)); }
   },
 
   // ---- sihirli ses: her el ayrı bir ses, yükseklik notayı, parmak açıklığı gücü belirler
@@ -113,7 +107,7 @@ Object.assign(Game.prototype, {
       light(p); this.burst(p.x, p.y, p.c, 12, .7); if (++this.at === this.seq.length) { this.gain(this.seq.length, p.x, p.y); this.seq.push(Math.random() * 4 | 0); this.show = 0; this.next = 1.1; this.phase = 'Bravo!'; return; }
     }
   },
-  simonDraw(x) { const { U, W, H } = this; for (const p of this.pads()) { const r = p.r * (1 + p.hit * .1); x.globalAlpha = .5 + p.hit * .5; x.fillStyle = p.c; x.beginPath(); x.arc(p.x, p.y, r, 0, TAU); x.fill(); x.globalAlpha = 1; x.lineWidth = U * (.008 + p.hit * .014); x.strokeStyle = '#fff'; x.stroke(); if (p.hit > .1) { x.globalAlpha = p.hit * .5; x.fillStyle = '#fff'; x.fill(); x.globalAlpha = 1; } } if (this.wait <= 0 && !this.over) this.label(x, this.phase || '', W / 2, H * (W > H ? .57 : .53), U * .07); },
+  simonDraw(x) { const { U, W, H } = this; for (const p of this.pads()) { const r = p.r * (1 + p.hit * .1), s = r * 2.5; if (p.hit > .02) { x.globalAlpha = p.hit; const g = x.createRadialGradient(p.x, p.y, r * .8, p.x, p.y, r * 1.6); g.addColorStop(0, p.c); g.addColorStop(1, p.c + '00'); x.fillStyle = g; x.beginPath(); x.arc(p.x, p.y, r * 1.6, 0, TAU); x.fill(); } x.globalAlpha = .72 + p.hit * .28; x.drawImage(sprite('renk' + p.i), p.x - s / 2, p.y - s / 2, s, s); x.globalAlpha = 1; if (p.hit > .1) { x.globalAlpha = p.hit * .55; x.fillStyle = '#fff'; x.beginPath(); x.arc(p.x, p.y, r * .92, 0, TAU); x.fill(); x.globalAlpha = 1; } } if (this.wait <= 0 && !this.over) this.label(x, this.phase || '', W / 2, H * (W > H ? .57 : .53), U * .07); },
 
   // ---- köstebek
   holes() { const { U, W, H } = this, wide = W > H, c = wide ? 3 : 2; return this.set ||= Array.from({ length: 6 }, (_, i) => ({ x: W * (wide ? [.2, .5, .8] : [.27, .73])[i % c], y: H * (wide ? [.5, .8] : [.34, .53, .72])[i / c | 0], r: U * .12, up: 0, t: 0, life: 0 })); },
@@ -126,8 +120,8 @@ Object.assign(Game.prototype, {
   },
   moleDraw(x) {
     const { U } = this; for (const a of this.holes()) {
-      const { r } = a; x.lineWidth = U * .007; x.strokeStyle = INK; x.fillStyle = '#6b4022'; x.beginPath(); x.ellipse(a.x, a.y, r * 1.12, r * .42, 0, 0, TAU); x.fill(); x.stroke(); x.fillStyle = '#23130a'; x.beginPath(); x.ellipse(a.x, a.y, r * .92, r * .29, 0, 0, TAU); x.fill();
-      if (a.up > .03) { x.save(); x.beginPath(); x.rect(a.x - r * 1.6, a.y - r * 3, r * 3.2, r * 3); x.ellipse(a.x, a.y, r * .92, r * .29, 0, 0, Math.PI); x.clip(); const s = r * 2.1; x.drawImage(sprite(a.bad ? 'kirpi' : a.gold ? 'altınköstebek' : 'köstebek'), a.x - s / 2, a.y + r * .15 - s * .92 * a.up, s, s); x.restore(); }
+      const { r } = a, q = r * 1.12 * 2.5; x.drawImage(sprite('çukur'), a.x - q / 2, a.y - q / 2, q, q);
+      if (a.up > .03) { x.save(); x.beginPath(); x.rect(a.x - r * 1.6, a.y - r * 3, r * 3.2, r * 3); x.ellipse(a.x, a.y, r * .9, r * .34, 0, 0, Math.PI); x.clip(); const s = r * 2.1; x.drawImage(sprite(a.bad ? 'kirpi' : a.gold ? 'altınköstebek' : 'köstebek'), a.x - s / 2, a.y + r * .15 - s * .92 * a.up, s, s); x.restore(); }
     }
   },
 
@@ -146,8 +140,8 @@ Object.assign(Game.prototype, {
   },
   pongDraw(x) {
     const { U, W, H } = this, pw = U * .17; x.strokeStyle = '#ffffff70'; x.lineWidth = U * .006; x.setLineDash([U * .03, U * .03]); x.beginPath(); x.moveTo(0, H / 2); x.lineTo(W, H / 2); x.stroke(); x.setLineDash([]);
-    for (const [px, y, c] of [[this.me ?? W / 2, H * .8, '#ffcb2e'], [this.foe ?? W / 2, H * .2, '#ff3d5a']]) { x.fillStyle = c; x.strokeStyle = INK; x.lineWidth = U * .007; x.beginPath(); x.roundRect(px - pw, y - U * .018, pw * 2, U * .036, U * .018); x.fill(); x.stroke(); }
-    if (this.bl) { x.fillStyle = '#d9ff3a'; x.strokeStyle = INK; x.beginPath(); x.arc(this.bl.x, this.bl.y, U * .035, 0, TAU); x.fill(); x.stroke(); }
+    for (const [px, y, c] of [[this.me ?? W / 2, H * .8, '#ffcb2e'], [this.foe ?? W / 2, H * .2, '#ff3d5a']]) { const g = x.createLinearGradient(0, y - U * .02, 0, y + U * .02); g.addColorStop(0, '#fff'); g.addColorStop(.35, c); g.addColorStop(1, c); for (const [f, e, o] of [['#0d0a1670', .006, .012], ['#fff', .006, 0], [g, 0, 0]]) { x.fillStyle = f; x.beginPath(); x.roundRect(px - pw - U * e, y - U * (.018 + e - o), pw * 2 + U * e * 2, U * (.036 + e * 2), U * .024); x.fill(); } }
+    if (this.bl) { const s = U * .035 / 80 * 240; x.save(); x.translate(this.bl.x, this.bl.y); x.rotate(this.clock * 6); x.drawImage(sticker('tenis'), -s / 2, -s / 2, s, s); x.restore(); }
   },
 
   // ---- taş kağıt makas
@@ -169,18 +163,4 @@ Object.assign(Game.prototype, {
   },
 });
 const CYM = new Set(['crash', 'ride', 'hat']), DRUM = { kick: '#e5263c', snare: '#1e7bff', tom1: '#ff8a14', tom2: '#1fc24a', floor: '#7a3cff' }, KEYC = ['#ff3d5a', '#ff8a14', '#ffd000', '#1fc24a', '#00c4c8', '#1e6bff', '#a03cff'];
-
-// ---- resimler (200x200)
-const face = (x, circ, body, belly) => { x.fillStyle = body; x.beginPath(); x.moveTo(30, 196); x.bezierCurveTo(26, 60, 50, 20, 100, 20); x.bezierCurveTo(150, 20, 174, 60, 170, 196); x.closePath(); x.fill(); x.stroke(); x.fillStyle = belly; x.beginPath(); x.ellipse(100, 122, 40, 32, 0, 0, TAU); x.fill(); x.fillStyle = INK; circ(72, 74, 9); x.fill(); circ(128, 74, 9); x.fill(); x.fillStyle = '#fff'; circ(75, 71, 3); x.fill(); circ(131, 71, 3); x.fill(); x.fillStyle = '#ff6f8b'; x.beginPath(); x.ellipse(100, 98, 17, 12, 0, 0, TAU); x.fill(); x.stroke(); x.fillStyle = '#fff'; x.fillRect(88, 126, 24, 20); x.strokeRect(88, 126, 12, 20); x.strokeRect(100, 126, 12, 20); };
-Object.assign(SPRITES, {
-  davul(x) { for (const [a, b, c, d] of [[150, 14, 92, 74], [50, 14, 112, 74]]) { x.strokeStyle = INK; x.lineWidth = 17; x.beginPath(); x.moveTo(a, b); x.lineTo(c, d); x.stroke(); x.strokeStyle = '#e8b56a'; x.lineWidth = 8; x.stroke(); } x.strokeStyle = INK; x.lineWidth = 7; x.fillStyle = '#e5263c'; x.beginPath(); x.moveTo(22, 90); x.lineTo(30, 158); x.ellipse(100, 158, 70, 28, 0, Math.PI, 0, true); x.lineTo(178, 90); x.fill(); x.stroke(); x.fillStyle = '#fbf8f0'; x.beginPath(); x.ellipse(100, 90, 78, 32, 0, 0, TAU); x.fill(); x.stroke(); x.strokeStyle = '#ffcb2e'; x.beginPath(); x.moveTo(40, 122); x.lineTo(62, 172); x.lineTo(86, 132); x.lineTo(108, 180); x.lineTo(130, 131); x.lineTo(150, 168); x.lineTo(166, 116); x.stroke(); },
-  piyano(x) { for (let i = 0; i < 4; i++) { x.fillStyle = '#fff'; x.beginPath(); x.roundRect(16 + i * 42, 34, 42, 134, 8); x.fill(); x.stroke(); } x.fillStyle = INK; for (const i of [1, 2, 3]) x.fillRect(16 + i * 42 - 13, 34, 26, 78); },
-  dalga(x) { for (const [c, o] of [['#ff3d5a', 0], ['#7a3cff', 2], ['#00a6c8', 4]]) { x.strokeStyle = c; x.lineWidth = 11; x.beginPath(); for (let i = 0; i <= 40; i++) { const X = 16 + i * 4.2, Y = 100 + Math.sin(i * .32 + o) * 56 * Math.sin(i / 40 * Math.PI); i ? x.lineTo(X, Y) : x.moveTo(X, Y); } x.stroke(); } },
-  renkler(x, circ) { [['#ff3d5a', 58, 58], ['#1e7bff', 142, 58], ['#ffcb2e', 58, 142], ['#1fc24a', 142, 142]].forEach(([c, X, Y]) => { x.fillStyle = c; circ(X, Y, 36); x.fill(); x.stroke(); }); },
-  köstebek(x, circ) { face(x, circ, '#9a6236', '#e6bd8f'); }, altınköstebek(x, circ) { face(x, circ, '#ffcb2e', '#fff3c4'); },
-  kirpi(x, circ) { x.fillStyle = '#4b4560'; x.beginPath(); for (let i = 0; i <= 22; i++) { const a = Math.PI + i / 22 * Math.PI, r = i % 2 ? 94 : 72; x.lineTo(100 + Math.cos(a) * r, 104 + Math.sin(a) * r); } x.lineTo(178, 196); x.lineTo(22, 196); x.closePath(); x.fill(); x.stroke(); x.fillStyle = '#f0cda6'; x.beginPath(); x.ellipse(100, 136, 52, 54, 0, 0, TAU); x.fill(); x.stroke(); x.fillStyle = INK; circ(80, 122, 8); x.fill(); circ(120, 122, 8); x.fill(); circ(100, 146, 10); x.fill(); x.strokeStyle = '#ff3d5a'; x.lineWidth = 9; x.beginPath(); x.moveTo(64, 98); x.lineTo(90, 110); x.moveTo(136, 98); x.lineTo(110, 110); x.stroke(); },
-  raket(x, circ) { x.lineWidth = 24; x.beginPath(); x.moveTo(114, 118); x.lineTo(160, 176); x.stroke(); x.strokeStyle = '#e8b56a'; x.lineWidth = 12; x.stroke(); x.strokeStyle = INK; x.lineWidth = 7; x.fillStyle = '#ff3d5a'; circ(80, 78, 58); x.fill(); x.stroke(); x.fillStyle = '#d9ff3a'; circ(160, 48, 22); x.fill(); x.stroke(); },
-  taş(x, circ, shine) { x.fillStyle = '#9c9aa8'; x.beginPath(); [[30, 130], [44, 66], [92, 34], [150, 52], [176, 108], [152, 160], [70, 170]].forEach(p => x.lineTo(...p)); x.closePath(); x.fill(); x.stroke(); shine(80, 72, 22, 11); },
-  kağıt(x) { x.fillStyle = '#fff'; x.beginPath(); x.moveTo(44, 20); x.lineTo(124, 20); x.lineTo(160, 56); x.lineTo(160, 180); x.lineTo(44, 180); x.closePath(); x.fill(); x.stroke(); x.beginPath(); x.moveTo(124, 20); x.lineTo(124, 56); x.lineTo(160, 56); x.stroke(); x.strokeStyle = '#1e7bff'; x.beginPath(); for (const y of [86, 114, 142]) { x.moveTo(66, y); x.lineTo(138, y); } x.stroke(); },
-  makas(x, circ) { for (const s of [1, -1]) { x.save(); x.translate(100, 104); x.scale(s, 1); x.fillStyle = '#d5d5de'; x.beginPath(); x.moveTo(-10, 12); x.lineTo(40, -88); x.quadraticCurveTo(50, -50, 12, 14); x.closePath(); x.fill(); x.stroke(); x.strokeStyle = INK; x.lineWidth = 24; circ(-32, 48, 22); x.stroke(); x.strokeStyle = '#ff3d5a'; x.lineWidth = 11; x.stroke(); x.restore(); } x.fillStyle = INK; circ(100, 108, 7); x.fill(); },
-});
+SPRITES.push('davul', 'piyano', 'dalga', 'renkler', 'köstebek', 'altınköstebek', 'kirpi', 'raket', 'taş', 'kağıt', 'makas', 'tenis', 'çukur', 'renk0', 'renk1', 'renk2', 'renk3', ...['crash', 'ride', 'hat', 'snare', 'tom1', 'tom2', 'floor', 'kick'].map(n => 'd-' + n));

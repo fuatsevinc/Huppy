@@ -1,6 +1,7 @@
 // Ana sayfadaki tanıtım: gerçek "Balon patlat" kuralları, kamera yerine fareyi ya da parmağı izleyen çizilmiş bir el.
-import { Game } from '../engine/games.js';
-import { handAt, drawHand } from '../engine/hand.js';
+import { Game, loadSprites, sprite } from '../engine/games.js';
+import { handAt } from '../engine/hand.js';
+import { ROOT } from './root.js';
 
 const c = document.getElementById('tanitim'), x = c.getContext('2d'), still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 let W, H, game, pos, target = null, last = 0, seen = true;
@@ -26,7 +27,8 @@ function frame(now) {
   if (game && seen && !document.hidden) { const dt = Math.min(.05, (now - last) / 1000); step(dt); draw(dt); }
   last = now; requestAnimationFrame(frame);
 }
-function draw(dt) { x.clearRect(0, 0, W, H); game.draw(x, dt); drawHand(x, track.l, track.size, track.turn); }
+function draw(dt) { x.clearRect(0, 0, W, H); game.draw(x, dt); const s = track.size, k = s * 200 / 132; x.save(); x.translate(track.l[0].x, track.l[0].y); x.rotate(track.turn); x.drawImage(sprite('el'), -k / 2, -k * .8, k, k); x.restore(); }
+loadSprites(ROOT, ['el', ...[0, 1, 2, 3, 4, 9].map(n => 'balon' + n)]).then(() => { if (game) draw(0); });
 
 const at = e => { const r = c.getBoundingClientRect(); target = { x: (e.clientX - r.left) / r.width * W, y: (e.clientY - r.top) / r.height * H }; if (still && game) { step(.05); draw(.05); } };
 c.addEventListener('pointermove', at); c.addEventListener('pointerdown', at); c.addEventListener('pointerleave', () => { target = null; });

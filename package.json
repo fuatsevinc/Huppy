@@ -23,6 +23,7 @@
     "astro": "^7.5.3"
   },
   "devDependencies": {
-    "playwright": "1.63.0"
+    "playwright": "1.63.0",
+    "three": "^0.188.0"
   }
 }

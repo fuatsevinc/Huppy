@@ -1,12 +1,12 @@
 import { Renderer } from './render.js';
 import { loadHands, loadBody, loadObjects, Segmenter, Flow } from './vision.js';
 import { Strings, Sound, lineDist } from './strings.js';
-import { GAMES, Game, sprite } from './games.js';
+import { GAMES, Game, loadSprites, spriteFile } from './games.js';
 import './more.js';
 import { skeleton } from './body.js';
 import { handAt } from './hand.js';
 import { SITE } from '../config/site.js';
-import { pageUrl } from '../scripts/root.js';
+import { ROOT, pageUrl } from '../scripts/root.js';
 import { adBetweenGames } from '../scripts/ads.js';
 import { moveFocus } from '../scripts/spatial.js';
 
@@ -57,7 +57,7 @@ function showMute() { const b = $('mute'); b.setAttribute('aria-pressed', muted)
 showMute(); $('mute').onclick = () => { muted = !muted; sound?.mute(muted); showMute(); try { localStorage.setItem('ses', muted ? 'kapali' : 'acik'); } catch { /* seçim bu sayfayla sınırlı kalır */ } };
 // Vücut oyunları beden takibiyle, ötekiler el takibiyle oynanır. Televizyonda eller de uzaktan görülsün diye hep beden izlenir.
 const tv = 'tv' in shell.dataset, onTv = g => !g.fingers, usesBody = id => { const g = GAMES.find(g => g.id === id); return !!g.body || tv; };
-async function need(id, progress) { if (usesBody(id)) poser ??= await loadBody(progress); else hands ??= await loadHands(progress); }
+async function need(id, progress) { await loadSprites(ROOT); if (usesBody(id)) poser ??= await loadBody(progress); else hands ??= await loadHands(progress); }
 function openCamera() {
   const md = navigator.mediaDevices; if (!md) throw new Error('kamera yok');
   return md.getUserMedia({ video: { facingMode: 'user', width: { ideal: 1280 }, height: { ideal: 720 }, frameRate: { ideal: 30 } } });
@@ -142,7 +142,7 @@ function menu(open) {
   requestAnimationFrame(() => $('g-' + mode)?.focus());
   $('list').replaceChildren(...GAMES.filter(g => !tv || onTv(g)).map(g => {
     const b = document.createElement('button'), i = document.createElement('img'), n = document.createElement('b'), h = document.createElement('span'); b.dataset.h = ''; b.id = 'g-' + g.id; if (g.id === mode) b.setAttribute('aria-current', 'true');
-    i.src = sprite(g.icon).toDataURL(); i.alt = ''; n.textContent = g.name; const r = Game.best(g.id); h.textContent = g.how + (r ? `. Rekorun ${r}` : ''); b.append(i, n, h); b.onclick = () => next(g.id); return b;
+    i.src = ROOT + spriteFile(g.icon); i.alt = ''; n.textContent = g.name; const r = Game.best(g.id); h.textContent = g.how + (r ? `. Rekorun ${r}` : ''); b.append(i, n, h); b.onclick = () => next(g.id); return b;
   }));
 }
 $('games').onclick = () => { menu(!menuOpen); if (!menuOpen) game?.hold(); }; $('replay').onclick = () => next(mode); $('other').onclick = () => menu(true);

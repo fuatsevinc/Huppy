@@ -9,3 +9,5 @@
   Cache-Control: public, max-age=2592000
 /thumbs/*
   Cache-Control: public, max-age=604800
+/sprites/*
+  Cache-Control: public, max-age=604800
