@@ -59,6 +59,7 @@ export default {
       ball: 'Tap the ball from below and keep it up',
       mole: 'Tap the mole, but not the hedgehog',
       pong: 'Move the paddle with your finger or the arrow keys',
+      quiz: 'Tap the balloon with the right answer',
       simon: 'Tap the colors in the same order',
       rps: 'Tap rock, paper or scissors',
       beat: 'Tap the ring when the ball reaches it',
@@ -87,6 +88,7 @@ export default {
     modes: 'How shall we play?', version: 'Version: {name}', film: 'Play and film it', filmEnd: 'Finish and share video', bothHands: 'Show both hands to hold the instrument', otherHand: 'Show your other hand too', tuneDone: 'Bravo, play it again if you like', perfect: 'Perfect', good: 'Good',
     songs: { jingle: 'Jingle Bells', nese: 'Ode to Joy', yildiz: 'Twinkle, Twinkle, Little Star', saints: 'When the Saints', elise: 'Für Elise', turk: 'Turkish March', cancan: 'Can-can', jacques: 'Frère Jacques' },
     versions: {
+      quiz: { say: 'Count', topla: 'Add', cikar: 'Subtract', carp: 'Multiply' },
       aim: { kolay: 'Easy', orta: 'Medium', zor: 'Hard' },
       sax: { title: 'Your saxophone', alto: 'Gold', soprano: 'Silver, high sound', bariton: 'Purple, low sound', serbest: 'Free play', gercek: 'Real fingering' },
       trumpet: { title: 'Your trumpet', altin: 'Gold', gumus: 'Silver, soft sound', kirmizi: 'Red, bright sound', serbest: 'Free play', gercek: 'Real valves' },
@@ -244,6 +246,12 @@ export default {
       about: 'Slime on your screen that behaves like the real thing. Pull it apart with both hands, spread it with your palm, scoop it up with your fist and throw it. Drop it on your open hand and it slowly oozes between your fingers. No timer, no points, no losing.',
       steps: ['Move your hand over the slime and make a fist. The slime sticks to your hand.', 'Hold it with both hands and move them apart to stretch it. Swing fast and open your hand to throw it.', 'Lift the slime, hold your other hand open below it and let go. It slowly oozes over your hand.'],
       tips: ['Pinch your thumb and index finger together to pull off a smaller piece.', 'Slime thrown at the edge sticks there, then slides down slowly.', 'Stretchy slime pulls into strings, runny slime spreads like water, bouncy slime jumps like a ball.'],
+    },
+    quiz: {
+      name: 'Number balloons', how: 'Pop the balloon that carries the answer',
+      about: 'A question appears at the top and balloons rise with numbers on them. Find the right number and pop that balloon. Younger children count fruit, older ones add, subtract or multiply.',
+      steps: ['Choose what to practise: count, add, subtract or multiply.', 'Look at the question at the top and work out the answer.', 'Hold your index finger on the right balloon for a moment and it pops when the ring is full. Without a camera, just tap.', 'Answer as many questions as you can in 60 seconds.'],
+      tips: ['Take your time: the balloons don’t escape, they come back from below.', 'A wrong balloon costs no points, and you get to see the right answer.', 'The questions get a little harder after every five right answers.', 'Five right answers in a row add 2 points.'],
     },
     simon: {
       name: 'Colour memory', how: 'Repeat the colours in the same order',

@@ -25,6 +25,7 @@ export const scenes = {
   shapes: ['#3fe0c8','#0b7a72',''],
   foam:   ['#5fd3ff','#1b6fb0','kopuk yildiz elma'],
   slime:  ['#8a5cff','#2f1470',''],
+  quiz:   ['#ffa14a','#b83a12','sayi balon0 balon2'],
   simon:  ['#6159c6','#191343','renk0 renk1 renk2 renk3'],
   rps:    ['#45d0ff','#2852b6','tas kagit makas'],
   free:   ['#704ced','#241154','']
@@ -309,6 +310,13 @@ export function paint(ctx, id, time, target) {
       x.arc(r,y,14,-tau/4,tau/4); x.bezierCurveTo(r-15,y+14,50+8,y+thin,50,y+thin); x.bezierCurveTo(50-8,y+thin,l+15,y+14,l,y+14);
       x.arc(l,y,14,tau/4,-tau/4); x.closePath(); x.fill(); oval('#3fd52a',50,dv,3.2,4.4);
       oval('#ffffffcc',l-4,y-7,4.5,2.4); oval('#ffffffcc',r-4,y-7,4.5,2.4); oval('#ffffff80',50,y-thin*.45,6,1.4);
+      break;
+    }
+    case 'quiz': {
+      const digit=(s,u,v,c='#fff')=>{ x.font='800 15px Rubik,system-ui'; x.textAlign='center'; x.textBaseline='middle'; x.fillStyle=c; x.fillText(s,u,v); }, hit=t>.7, v=78-46*Math.min(1,t/.7);
+      box('#fff',18,6,64,20,5); digit(hit?'3+4=7':'3+4=?',50,17,hit?'#12803a':'#1c1430');
+      draw('balon0',20,v+8,34); digit('5',20,v+6); draw('balon2',80,v+6,34); digit('9',80,v+4);
+      if(!hit) draw('sayi',50,v+8,38); else spark(50,v+8,(t-.7)*60);
       break;
     }
     case 'simon':

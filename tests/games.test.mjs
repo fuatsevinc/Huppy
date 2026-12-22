@@ -9,6 +9,7 @@ import { bodyAt } from '../src/engine/body.js';
 import { Touch, TOUCH } from '../src/engine/touch.js';
 import '../src/engine/handsfree.js';
 import { sameColor, loose } from '../src/engine/aim.js';
+import { newQuestion } from '../src/engine/quiz.js';
 import { LANGS, texts } from '../src/i18n/index.js';
 import { SONGS, Fingers, bend, chart, fingering } from '../src/engine/music.js';
 
@@ -297,3 +298,34 @@ test('balon atışı: atıcıya dokunmak balonları değiştirir, çizgiyi geçi
   const before = shown(s), b = g.turned(640, 1280, {}); assert.deepEqual(b.board.rows.map(r => r.map(k => k ?? '.').join('')), before);
 });
 test('balon atışı: klavyeyle nişan alınır ve atılır', () => { const s = aimer('kolay'), g = s.g; s.t.key('ArrowRight', true, g); s.step(20); s.t.key('ArrowRight', false, g); assert.ok(g.angle > .2, `açı ${g.angle}`); s.t.key('Enter', true, g); s.step(3); assert.equal(g.ball_ ?? null, null); s.t.key('Enter', false, g); s.step(1); assert.ok(g.ball_); });
+
+// --- Sayı balonları ---
+const quizzer = (mode, W = 1280, H = 720) => { const g = new Game('quiz', W, H, null, { touch: true, mode }), t = new Touch(), step = (n = 1) => { for (let i = 0; i < n; i++) g.update(1 / 60, t.hands(g, 1 / 60)); }; g.wait = 0; step(60); return { g, t, step }; };
+const answer = (s, right) => { const { g, t, step } = s, { b, x, y } = g.quizSpots().find(({ b }) => (b.n === g.quiz_.n) === right); tap(s, x, y); step(2); return b.n; };
+
+test('sayı balonları: her sorunun tek doğru cevabı var, sayılar düzeye uygun', () => {
+  const top = { say: [3, 5, 7, 10, 10], topla: [5, 8, 10, 15, 20], cikar: [5, 8, 10, 15, 20], carp: [50, 100, 50, 70, 90] };
+  for (const mode of Object.keys(top)) for (let L = 1; L <= 5; L++) { let last; for (let i = 0; i < 300; i++) {
+    const q = newQuestion(mode, L, last), all = q.balloons.map(b => b.n); assert.equal(all.length, mode === 'say' ? 3 : 4); assert.equal(new Set(all).size, all.length); assert.equal(all.filter(n => n === q.n).length, 1); assert.ok(all.every(n => n >= 0 && Number.isInteger(n)));
+    assert.ok(q.n <= top[mode][L - 1], `${mode} ${L}: ${q.n}`); assert.notEqual(q.key, last); last = q.key;
+    if (q.text) { const [a, op, b] = q.text.split(' '); assert.equal({ '+': +a + +b, '−': a - b, '×': a * b }[op], q.n); }
+  } }
+});
+
+test('sayı balonları: doğru dokunuş puan verir, yanlış dokunuş puanı düşürmez ve cevabı gösterir', () => {
+  for (const [W, H] of [[1280, 720], [390, 844], [844, 390]]) { const s = quizzer('topla', W, H), { g } = s; const first = g.quiz_.key; answer(s, true); assert.equal(g.score, 1); assert.ok(g.quiz_.right); s.step(80); assert.notEqual(g.quiz_.key, first); s.step(60); const n = answer(s, false); assert.equal(g.score, 1); assert.equal(g.quiz_.wrong, n); assert.equal(g.series, 0); assert.ok(g.quiz_.done > 1.5); }
+});
+
+test('sayı balonları: balonlar soru kutusuna binmez, ekrandan taşmaz, cevap hep geri gelir', () => {
+  for (const [W, H] of [[1280, 720], [390, 844], [844, 390], [640, 480]]) for (const mode of ['say', 'carp']) { const { g, step } = quizzer(mode, W, H), P = g.quizPlace(); let seen = 0; for (let i = 0; i < 60 * 40; i++) { step(); for (const { b, x, y, r } of g.quizSpots()) { assert.ok(x - r >= 0 && x + r <= W, `${W} yatay taştı`); if (y < H) assert.ok(y - r * 1.2 > P.y + P.h / 2, `${W}x${H} kutuya bindi`); if (b.n === g.quiz_.n && y < H - r) seen++; } } assert.ok(seen > 60 * 28, `${W}x${H}: doğru balon az göründü ${seen}`); }
+});
+
+test('sayı balonları: kamerada yanından geçen parmak cevap vermez, duran parmak verir', () => {
+  const g = new Game('quiz', 1280, 720, null, { mode: 'topla' }), h = { hs: 90, l: Array.from({ length: 21 }, () => ({ x: 0, y: 700 })) }; g.wait = 0; for (let i = 0; i < 60; i++) g.update(1 / 60, [h]);
+  const at = s => { h.l[8] = { x: s.x, y: s.y - s.r * .14 }; }; for (let i = 0; i < 60; i++) { h.l[8] = { x: i * 21, y: g.quizSpots()[0].y }; g.update(1 / 60, [h]); } assert.ok(!g.quiz_.done, 'geçerken cevap verdi');
+  for (let i = 0; i < 60 && !g.quiz_.done; i++) { at(g.quizSpots().find(s => s.b.n === g.quiz_.n)); g.update(1 / 60, [h]); } assert.equal(g.score, 1);
+});
+
+test('sayı balonları: telefon dönünce soru ve düzey sürer', () => {
+  const s = quizzer('carp', 390, 844), key = s.g.quiz_.key; const g = s.g.turned(844, 390); assert.equal(g.quiz_.key, key); g.update(1 / 60, []); assert.equal(g.quiz_.key, key);
+});

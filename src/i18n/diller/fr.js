@@ -59,6 +59,7 @@ export default {
       ball: 'Touche le ballon par en dessous, ne le laisse pas tomber',
       mole: 'Touche la taupe, mais pas le hérisson',
       pong: 'Déplace la raquette avec ton doigt ou les flèches du clavier',
+      quiz: 'Touche le ballon qui porte la bonne réponse',
       simon: 'Touche les couleurs dans le même ordre',
       rps: 'Touche pierre, feuille ou ciseaux',
       beat: 'Touche l’anneau quand la boule arrive',
@@ -87,6 +88,7 @@ export default {
     modes: 'Comment veux-tu jouer ?', version: 'Version : {name}', film: 'Jouer et filmer', filmEnd: 'Terminer et partager', bothHands: 'Montre tes deux mains pour tenir l’instrument', otherHand: 'Montre aussi l’autre main', tuneDone: 'Bravo, tu peux recommencer', perfect: 'Parfait', good: 'Bien',
     songs: { jingle: 'Jingle Bells', nese: 'Hymne à la joie', yildiz: 'Ah ! vous dirai-je, maman', saints: 'When the Saints', elise: 'La Lettre à Élise', turk: 'Marche turque', cancan: 'Cancan', jacques: 'Frère Jacques' },
     versions: {
+      quiz: { say: 'Compter', topla: 'Additionner', cikar: 'Soustraire', carp: 'Multiplier' },
       aim: { kolay: 'Facile', orta: 'Moyen', zor: 'Difficile' },
       sax: { title: 'Ton saxophone', alto: 'Doré', soprano: 'Argenté, son aigu', bariton: 'Violet, son grave', serbest: 'Jeu libre', gercek: 'Vrais doigtés' },
       trumpet: { title: 'Ta trompette', altin: 'Dorée', gumus: 'Argentée, son doux', kirmizi: 'Rouge, son éclatant', serbest: 'Jeu libre', gercek: 'Vrais pistons' },
@@ -244,6 +246,12 @@ export default {
       about: 'Un slime à l’écran qui se comporte comme un vrai. Étire-le à deux mains, étale-le avec la paume, ramasse-le avec le poing et lance-le. Posé sur ta main ouverte, il coule doucement entre tes doigts. Pas de temps, pas de points, on ne perd jamais.',
       steps: ['Place ta main sur le slime et ferme le poing. Le slime colle à ta main.', 'Tiens-le à deux mains et écarte-les pour l’étirer. Fais un geste rapide et ouvre la main pour le lancer.', 'Soulève le slime, garde l’autre main ouverte en dessous et lâche. Il coule doucement sur ta main.'],
       tips: ['Pince le pouce et l’index pour en tirer un petit morceau.', 'Lancé contre le bord, le slime y reste collé puis glisse lentement.', 'Le slime élastique fait des fils, le coulant s’étale comme de l’eau, le rebondissant saute comme une balle.'],
+    },
+    quiz: {
+      name: 'Ballons à calcul', how: 'Éclate le ballon qui porte la réponse',
+      about: 'Une question apparaît en haut et des ballons montent avec des nombres. Trouve le bon nombre et éclate ce ballon. Les petits comptent des fruits, les plus grands additionnent, soustraient ou multiplient.',
+      steps: ['Choisis ton exercice : compter, additionner, soustraire ou multiplier.', 'Regarde la question en haut et cherche la réponse.', 'Garde l’index un instant sur le bon ballon : il éclate quand l’anneau est plein. Sans caméra, il suffit de le toucher.', 'Réponds au plus de questions possible en 60 secondes.'],
+      tips: ['Prends ton temps : les ballons ne se sauvent pas, ils reviennent par le bas.', 'Un mauvais ballon n’enlève pas de points et tu vois la bonne réponse.', 'Les questions deviennent un peu plus difficiles toutes les cinq bonnes réponses.', 'Cinq bonnes réponses de suite ajoutent 2 points.'],
     },
     simon: {
       name: 'Mémoire des couleurs', how: 'Répète les couleurs dans le même ordre',

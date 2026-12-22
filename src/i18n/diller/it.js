@@ -59,6 +59,7 @@ export default {
       ball: 'Tocca la palla da sotto e non farla cadere',
       mole: 'Tocca la talpa, ma non il riccio',
       pong: 'Muovi la racchetta con il dito o con le frecce',
+      quiz: 'Tocca il palloncino con la risposta giusta',
       simon: 'Tocca i colori nello stesso ordine',
       rps: 'Tocca sasso, carta o forbici',
       beat: 'Tocca l’anello quando arriva la pallina',
@@ -87,6 +88,7 @@ export default {
     modes: 'Come vuoi giocare?', version: 'Versione: {name}', film: 'Gioca e filma', filmEnd: 'Termina e condividi', bothHands: 'Mostra le due mani per tenere lo strumento', otherHand: 'Mostra anche l’altra mano', tuneDone: 'Bravo, puoi suonarla di nuovo', perfect: 'Perfetto', good: 'Bene',
     songs: { jingle: 'Jingle Bells', nese: 'Inno alla gioia', yildiz: 'Brilla, brilla la stellina', saints: 'When the Saints', elise: 'Per Elisa', turk: 'Marcia turca', cancan: 'Can-can', jacques: 'Fra Martino' },
     versions: {
+      quiz: { say: 'Conta', topla: 'Somma', cikar: 'Sottrai', carp: 'Moltiplica' },
       aim: { kolay: 'Facile', orta: 'Media', zor: 'Difficile' },
       sax: { title: 'Il tuo sassofono', alto: 'Dorato', soprano: 'Argentato, suono acuto', bariton: 'Viola, suono grave', serbest: 'Suona libero', gercek: 'Diteggiatura vera' },
       trumpet: { title: 'La tua tromba', altin: 'Dorata', gumus: 'Argentata, suono morbido', kirmizi: 'Rossa, suono brillante', serbest: 'Suona libero', gercek: 'Pistoni veri' },
@@ -244,6 +246,12 @@ export default {
       about: 'Uno slime sullo schermo che si comporta come quello vero. Allungalo con due mani, stendilo con il palmo, raccoglilo con il pugno e lancialo. Sulla mano aperta cola piano tra le dita. Senza tempo, senza punti e senza perdere.',
       steps: ['Porta la mano sullo slime e chiudi il pugno. Lo slime si attacca alla mano.', 'Tienilo con due mani e allontanale per allungarlo. Muovila veloce e aprila per lanciarlo.', 'Solleva lo slime, tieni l’altra mano aperta sotto e lascialo. Cola piano sulla tua mano.'],
       tips: ['Unisci pollice e indice per staccarne un pezzetto.', 'Lo slime lanciato contro il bordo resta attaccato e poi scivola giù piano.', 'Quello elastico fa i fili, quello fluido si stende come acqua, quello saltellante rimbalza come una palla.'],
+    },
+    quiz: {
+      name: 'Palloncini dei numeri', how: 'Fai scoppiare il palloncino con la risposta',
+      about: 'In alto appare una domanda e salgono palloncini con i numeri. Trova il numero giusto e fai scoppiare quel palloncino. I più piccoli contano la frutta, i più grandi sommano, sottraggono o moltiplicano.',
+      steps: ['Scegli che cosa esercitare: contare, sommare, sottrarre o moltiplicare.', 'Guarda la domanda in alto e pensa alla risposta.', 'Tieni l’indice per un momento sul palloncino giusto: scoppia quando l’anello è pieno. Senza fotocamera basta toccarlo.', 'Rispondi a più domande che puoi in 60 secondi.'],
+      tips: ['Non avere fretta: i palloncini non scappano, tornano dal basso.', 'Un palloncino sbagliato non toglie punti e ti mostra la risposta giusta.', 'Ogni cinque risposte giuste le domande diventano un po’ più difficili.', 'Cinque risposte giuste di fila aggiungono 2 punti.'],
     },
     simon: {
       name: 'Memoria dei colori', how: 'Ripeti i colori nello stesso ordine',
