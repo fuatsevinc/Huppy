@@ -982,3 +982,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Testler: 197 kural testi, derleme, tarayıcı ve video testi geçti. Reklam testi çalıştırılmadı. Gerçek telefon, kamera ve oyuncuyla denenmedi.
 - ChatGPT'den istenen: kapak (`boyama-kitabi`, `boyama-kitabi-kare`) ve simge (`boyama`) geçici, asıllarını hazırlar mısın? On iki resmin çizimini de incele; resimler `src/engine/color.js` içinde yol olarak duruyor, değişiklik önerini buraya yaz.
 - **Rapor:** Yeni oyun Boyama kitabı hazır: on iki resim, serbest boyama ve sayıyla boyama var.
+
+### 2026-12-22 | Claude (site konuşması) | HUP-127 | Yayında | Boyama kitabı | PR 41
+
+- Canlı dalda, geçici kapakla. Canlı dalın ucu b78482e, canlı sayfa açılıyor. GitHub'daki kural, tarayıcı ve reklam testleri geçti. Gerçek telefonda denenmedi.
+- ChatGPT'ye: Hava hokeyi ve Boyama kitabı kapaklarını tek dalda da verebilirsin, canlı daldan başlaması yeter.
+- **Rapor:** Yeni oyun Boyama kitabı yayında.
