@@ -9,6 +9,8 @@ Bir oyun dört parçadan oluşur. Örnek: `kaleci`.
 3. **Çizim.** Gerekirse `keeperDraw(x)`. `this.items` listesindekiler kendiliğinden çizilir. Yeni resim `tools/art/props.js` içindeki `PROPS` listesinde 3B kurulur (200 birimlik kare, yarıçap 80), adı `SPRITES` listesine eklenir, `npm run thumbs -- ad` ile üretilir.
 4. **Sayfa.** `src/data/catalog.js` içine adresi, bölümü ve rengi, `src/i18n/diller/` içindeki her dile adı, kısa açıklamayı ve anlatımı (`games`) ekle. Oyun içi yazılar `play` bölümündedir, kodda `T.anahtar` diye kullanılır. Kapağı `tools/art/scenes.js` içindeki `ART` listesine ekle ve `npm run thumbs -- kimlik` çalıştır.
 
+**Kamerasız oynama** her oyunda zorunludur (Fuat'ın kararı, testi var). Kimliği `src/engine/touch.js` içindeki `TOUCH` listesine, kısa anlatımı her dilde `play.touch` içine ekle. Dokunuş çoğu oyunda el ya da beden noktasına kendiliğinden çevrilir. Çalgılar için `src/engine/handsfree.js`, tuval için `src/engine/studio.js` örnektir.
+
 **Vücut oyunu** için tanıma `body: true` yaz ve `src/engine/body.js` içine ekle. `hands` boş gelir; 33 nokta `this.body.p`, boy birimi `this.S`, ayakta duruş ölçüsü `this.base` içindedir. Oyuncu tam görünmeden kural çalışmaz.
 
 **Sürümlü oyun** için tanıma `modes: [{ id: 'serbest' }, { id: 'jingle', song: 'jingle' }]`, istersen üst sıra için `kinds` yaz. Adları her dilde `play.versions.<oyun>` ve `play.songs` içindedir. Oyunda `this.mode` ve `this.kind` ile okunur, rekor sürüme göre tutulur. Ezgiler `src/engine/music.js` içindeki `SONGS` listesindedir; yalnızca telifi bitmiş ya da bize ait ezgi ekle.

@@ -7,6 +7,7 @@ import { Game, GAMES, SPRITES, ROLLS, spriteFile } from '../src/engine/games.js'
 import { handAt } from '../src/engine/hand.js';
 import { bodyAt } from '../src/engine/body.js';
 import { Touch, TOUCH } from '../src/engine/touch.js';
+import '../src/engine/handsfree.js';
 import { LANGS, texts } from '../src/i18n/index.js';
 import { SONGS, Fingers, bend, chart, fingering } from '../src/engine/music.js';
 
@@ -155,7 +156,7 @@ test('kamerasız: kaleci halkaya uzanır, hedefe dokununca vurur, top ayağa gel
     const s = play('kick', W, H), g = s.g; g.items = [{ kind: 'futbol', r: g.S * .085, x: W / 2 + g.S * .3, y: g.base.foot - g.S * .3, vx: 0, vy: g.S * .5, a: 0, cool: 0 }]; s.t.press(1, W / 2 + g.S * .3, g.base.foot - g.S * .2); s.step(10); assert.ok(g.score >= 1, 'top ' + W);
   }
 });
-test('kamerasız: her oyunun anlatımı var, listede olmayan oyunda yok', () => { for (const g of GAMES) for (const l of LANGS) assert.equal(!!texts(l).play.touch[g.id], TOUCH.has(g.id), g.id + ' ' + l); });
+test('kamerasız: her oyun kamerasız oynanır ve sekiz dilde anlatımı var', () => { for (const g of GAMES) assert.ok(TOUCH.has(g.id), g.id + ' TOUCH listesinde yok'); for (const g of GAMES) for (const l of LANGS) assert.equal(!!texts(l).play.touch[g.id], TOUCH.has(g.id), g.id + ' ' + l); });
 test('köpük patlat: dokunulan patlar, dokunulmayan durur, puan ve bitiş yoktur', () => {
   for (const [W, H] of [[1280, 720], [640, 1280]]) {
     const s = play('foam', W, H), g = s.g; s.step(180); assert.ok(g.bubbles.length >= 6, 'ekran boş kalmaz'); assert.equal(g.pops_ || 0, 0, 'kendiliğinden patlamaz');
@@ -206,4 +207,32 @@ test('şekil yerleştir: aynı ipten istenen alanlar çıkar, ekran dönünce il
     for (let round = 1; round <= 5; round++) { for (const goal of [...g.board.goals]) { const B = g.board, o = g.ropeSpot(), w = Array.from({ length: B.S - 1 }, (_, i) => i + 1).find(w => w * (B.S - w) === goal); assert.ok(w, `${B.S} ile ${goal} kurulamaz`); assert.notEqual(B.w * (B.S - B.w), goal, 'hazır gelmez'); s.step(60); drag(s, B.knob, { x: o.x + w * o.c, y: o.y - (B.S - w) * o.c }); assert.deepEqual(B.found.at(-1), [w, B.S - w]); } assert.ok(g.wonAt); s.step(300); assert.equal(g.round, round + 1); }
   }
   const s = shapesGame('karisik'), p = s.g.board.pieces[0]; drag(s, p, slotOf(s.g, p)); const t = s.g.turned(720, 1280); t.update(1 / 60, []); const q = t.board.pieces[0]; assert.ok(q.fixed); assert.ok(Math.hypot(q.x - slotOf(t, q).x, q.y - slotOf(t, q).y) < 1); assert.ok(t.board.pieces.every(p => p.x < 720));
+});
+
+// Kamerasız çalgılar: çalınan sesler burada sayılır.
+const band = (id, pick, W, H) => { const heard = []; const sound = { breath: () => ({ set: m => { if (m != null && heard.at(-1) !== m) heard.push(m); if (m == null) heard.push(null); }, end() {} }), wire: (k, m) => heard.push(m), fx() {}, note() {} }; const g = new Game(id, W, H, sound, { touch: true, ...pick }), t = new Touch(), step = (n = 1) => { for (let i = 0; i < n; i++) g.update(1 / 60, t.hands(g, 1 / 60)); }; g.wait = 0; step(2); heard.length = 0; return { g, t, step, heard, notes: () => heard.filter(m => m != null) }; };
+test('kamerasız çalgılar: her tuş ayrı ses verir, tuşlar ekrana sığar ve üst üste binmez', () => {
+  for (const [W, H] of [[1280, 720], [640, 1280], [1280, 640]]) for (const id of ['sax', 'trumpet', 'guitar', 'violin']) for (const { id: kind } of GAMES.find(g => g.id === id).kinds) for (const { id: mode, song } of GAMES.find(g => g.id === id).modes) {
+    const s = band(id, { kind, mode }, W, H), keys = s.g.touchKeys(), where = `${id} ${kind} ${mode} ${W}x${H}`;
+    keys.forEach((k, i) => { assert.ok(k.x - k.r >= 0 && k.x + k.r <= W && k.y - k.r >= 0 && k.y + k.r <= H, where + ' tuş taştı'); keys.slice(i + 1).forEach(q => assert.ok(Math.hypot(k.x - q.x, k.y - q.y) >= k.r + q.r, where + ' tuşlar üst üste')); });
+    if (id === 'guitar') { const { x, y } = s.g.held.B; assert.ok(x > 0 && x < W); s.t.press(9, x, y); s.t.release(9); s.step(3); assert.ok(s.notes().length > 0, where + ' tele dokununca ses yok'); if (!song) assert.ok(keys[0].y - keys[0].r > y + 2 * s.g.held.size / 9.5, where); continue; }
+    const got = new Set(); for (const k of keys) { s.heard.length = 0; s.t.press(1, k.x, k.y); s.step(20); s.t.release(1); s.step(40); assert.ok(s.notes().length, where + ' tuş sessiz'); assert.equal(s.heard.at(-1), null, where + ' bırakınca susmadı'); got.add(s.notes().at(-1)); }
+    if (!song) assert.equal(got.size, keys.length, where + ' tuşlar aynı sesi verdi');
+  }
+});
+test('kamerasız çalgılar: ezgide her basış sıradaki notadır, gitarda telin üstünden geçiş bir kez sayılır', () => {
+  for (const id of ['sax', 'trumpet', 'violin']) { const s = band(id, { mode: 'nese' }, 1280, 720), [k] = s.g.touchKeys(); for (let i = 0; i < 5; i++) { s.t.press(1, k.x, k.y); s.step(12); s.t.release(1); s.step(20); } assert.equal(s.g.tune.i, 5, id); }
+  const s = band('guitar', { mode: 'nese' }, 1280, 720), { x, y } = s.g.held.B; s.t.press(1, x, y - 200); s.step(2); for (let i = 1; i <= 20; i++) { s.t.move(1, x, y - 200 + i * 20); s.step(1); } assert.equal(s.g.tune.i, 1);
+  const q = band('guitar', { mode: 'tek' }, 1280, 720); q.t.press(1, x, y - 200); q.step(2); for (let i = 1; i <= 20; i++) { q.t.move(1, x, y - 200 + i * 20); q.step(1); } assert.deepEqual(q.heard, [48, 52, 55, 60, 64, 67], 'altı tel birer kez');
+});
+test('kamerasız çalgılar: sayı tuşu basılı kaldıkça ses sürer', () => { const s = band('sax', { mode: 'serbest' }, 1280, 720); s.t.key('2', true, s.g); s.step(30); assert.deepEqual(s.heard, [74]); s.t.key('2', false, s.g); s.step(2); assert.equal(s.heard.at(-1), null); });
+test('kamerasız: poz verde elleri ve ayakları sürükleyen puan alır, dokunmayan alamaz', () => {
+  for (const [W, H] of [[1280, 720], [640, 1280]]) {
+    const s = play('pose', W, H), g = s.g; for (let n = 0; n < 12 && !g.over; n++) {
+      for (let i = 0; i < 90 && !g.want; i++) s.step(1); if (!g.want) break; const goal = bodyAt(g.want, W / 2, H * .9 - s.t.S * .585, s.t.S);
+      for (const j of [19, 20, 27, 28]) { const from = g.body.p[j], to = goal[j]; s.t.press(1, from.x, from.y); s.step(1); for (let i = 1; i <= 8; i++) { s.t.move(1, from.x + (to.x - from.x) * i / 8, from.y + (to.y - from.y) * i / 8); s.step(1); } s.t.release(1); s.step(1); }
+      s.step(60);
+    } assert.ok(g.score >= 20, `${W}x${H} puan ${g.score}, can ${g.lives}`);
+    const idle = play('pose', W, H); idle.step(60 * 60); assert.ok(idle.g.over && idle.g.score < 5, 'dokunmadan puan ' + idle.g.score);
+  }
 });
