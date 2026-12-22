@@ -62,8 +62,8 @@ const jobs = {
     await p.keyboard.press('Escape'); await p.waitForSelector('#menu:not([hidden])'); await p.keyboard.press('Escape'); await p.click('#go'); await p.waitForSelector('#menu:not([hidden])', { timeout: 60000 });
   },
   async 'televizyon kumandayla kullanılır'() {
-    const p = await open('/tv/', { width: 1920, height: 1080 }); await p.keyboard.press('Enter'); await p.waitForSelector('#menu:not([hidden])', { timeout: 60000 }); await person(p); await p.waitForTimeout(400); await shot(p, 'tv'); assert.ok(await p.isHidden('#g-rps'));
-    await p.evaluate(() => { window.__app.poser.detectForVideo = () => ({ landmarks: [] }); });   // bekleyen el, kumandadan önce başka oyun seçmesin
+    // Kimse görünmez: havada bekleyen bir el, kumandadan önce başka oyun seçmesin.
+    const p = await open('/tv/', { width: 1920, height: 1080 }); await p.keyboard.press('Enter'); await p.waitForSelector('#menu:not([hidden])', { timeout: 60000 }); await p.evaluate(() => { window.__app.poser.detectForVideo = () => ({ landmarks: [] }); }); await p.waitForTimeout(400); await shot(p, 'tv'); assert.ok(await p.isHidden('#g-rps'));
     await p.keyboard.press('ArrowDown'); const id = await p.evaluate(() => document.activeElement.id); await p.keyboard.press('Enter'); await p.waitForFunction(i => window.__app.game?.id === i || i === 'free', id.slice(2));
     await p.keyboard.press('Escape'); await p.waitForSelector('#menu:not([hidden])'); await p.keyboard.press('Escape'); assert.ok(await p.isHidden('#cam'));
   },

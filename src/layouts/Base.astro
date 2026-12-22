@@ -6,7 +6,7 @@ import '@fontsource/rubik/latin-800.css'; import '@fontsource/rubik/latin-ext-80
 import '../styles/site.css';
 import { SITE, ADS } from '../config/site.js';
 import Logo from '../components/Logo.astro';
-const { title, description = SITE.description, image = '/og.png', wide = false, schema = null, noindex = false } = Astro.props;
+const { title, description = SITE.description, image = '/og.jpg', wide = false, schema = null, noindex = false } = Astro.props;
 const full = title ? `${title} | ${SITE.name}` : `${SITE.name}: kamerayla oynanan oyunlar`;
 const abs = p => SITE.url ? new URL(p, SITE.url).href : null;
 const here = Astro.url.pathname;

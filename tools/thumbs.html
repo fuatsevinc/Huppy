@@ -17,7 +17,7 @@ window.run = async (want = window.names) => {
     const g = CATALOG.find(g => g.id === n);
     if (g) { const c = cover(n, prop), [ox, side] = SQUARE[n] || [600, 800]; out[`kapaklar/${g.slug}.webp`] = fit(c, 720, 480).toDataURL('image/webp', .86); out[`kapaklar/${g.slug}-kare.webp`] = fit(c, 640, 640, ox - side / 2, 800 - side, side, side).toDataURL('image/webp', .84); }
     else if (PROPS[n]) out[spriteFile(n)] = fit(prop(n, 3.2), 320, 320).toDataURL('image/webp', .88);
-    else if (n === 'og') out['og.png'] = poster(SITE.name).toDataURL('image/png');
+    else if (n === 'og') out['og.jpg'] = poster(SITE.name).toDataURL('image/jpeg', .85);
     else { const i = new Image(); i.src = '/public/favicon.svg'; await i.decode(); for (const s of [192, 512]) { const [c, x] = cv(s, s); x.fillStyle = '#1c1430'; x.fillRect(0, 0, s, s); x.drawImage(i, 0, 0, s, s); out[`icon-${s}.png`] = c.toDataURL('image/png'); } }
   }
   return out;
