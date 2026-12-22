@@ -63,3 +63,20 @@ footer.end .logo {width:fit-content;background:white;padding:6px 14px;border-rad
 .logo img {height:auto}
 .sq canvas[data-scene] {position:absolute;inset:0;pointer-events:none}
 .still canvas[data-scene]{display:none}
+
+/* Başlığa yer bırak, seçili kartta oyunu tam boy göster. */
+.sq canvas[data-scene],.sq #tanitim {
+  position:absolute; inset:0; transform-origin:top right;
+  transform:translate(-5%,var(--inset-y,5%)) scale(.32);
+  box-shadow:0 0 0 5px white,0 6px 16px #21103966;
+  transition:transform .24s ease, box-shadow .24s ease;
+}
+.sq:focus-visible canvas,.sq:hover canvas {
+  transform:none;box-shadow:none;
+}
+.still #tanitim {display:none}
+/* Top ve hedef sağ üstteyse küçük pencereyi diğer kenara taşı. */
+.sq canvas:is([data-scene="fight"],[data-scene="ball"],[data-scene="kick"],[data-scene="free"],[data-scene="catch"],[data-scene="pop"]),.sq #tanitim {
+  transform-origin:bottom right;
+  --inset-y:-21%;
+}
