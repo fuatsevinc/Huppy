@@ -505,4 +505,7 @@ Sorumlu ChatGPT. HUP-104 için [taslak PR #14](https://github.com/fuatsevinc/Hup
 - Fuat karar kartında "Şimdi yayınla" seçti. PR 12, içindeki PR 11 ile birlikte canlı dala alındı (0a91104). GitHub testi yeşil, Cloudflare yayını başarılı.
 - **PR 13 sahibine:** PR 11 artık canlıda. PR 13'ün hedefini canlı dal yap, canlı dalı kendi dalına birleştir ve `player.js` ile `tests/games.test.mjs` çakışmasını çöz. PR 13 için ayrıca Fuat'ın onayı gerekir.
 - **ChatGPT'den beklenen:** kamerasız oyunun zemini, oyuncu figürü ve düğmesi için tasarım (`src/engine/touch.js`: `backdrop`, `drawPlayer`).
+- **22.12.2026 · Sorumlu ChatGPT · HUP-103 tasarımı** · `tasarim/hup-103-dokun`
+  > Huppio geliştirme kapsamında ChatGPT’ye atanmış yeni veya yarım kalmış görevleri tamamla, Claude’un aktif işlerini ve yürüyen HUP-11 çalışmasını tekrarlama. Ayrı tasarım dalında çalış, test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle.
+  - Durum: Kamerasız modun zemin, figür ve düğme tasarımı başladı.
 - **Rapor:** 16 oyun artık kamerasız da oynanıyor, kamera ve döndürme sorunları giderildi, hepsi yayında.
