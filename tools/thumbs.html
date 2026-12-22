@@ -32,7 +32,7 @@ async function shareCard(lang) {
   return canvas;
 }
 // Bu oyunların özel kapakları public/kapaklar altında tutuluyor.
-const customCovers = new Set(["sax","trumpet","guitar","violin","beat","kick","keeper","dodge","fight","pose","pop","catch","slice","mole","ball","pong","drums","piano","wave","simon","rps","free"]);
+const customCovers = new Set(["sax","trumpet","guitar","violin","beat","kick","keeper","dodge","fight","pose","pop","catch","slice","mole","ball","pong","drums","piano","wave","simon","rps","free","xray"]);
 window.names = [...CATALOG.map(g => g.id), ...Object.keys(PROPS), ...Object.keys(ROLL).map(n => n + '-tur'), 'og', 'simge'];
 window.run = async (want = window.names) => {
   await Promise.all(['700', '800'].map(w => document.fonts.load(w + ' 40px Rubik', 'Sığ+5'))); const out = {};

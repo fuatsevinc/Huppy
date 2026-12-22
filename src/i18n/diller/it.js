@@ -56,6 +56,8 @@ export default {
     goal: 'Gol!', hit: 'Colpito!', jump: 'Salta', duck: 'Abbassati', goRight: 'A destra', goLeft: 'A sinistra', punch: 'Pugno', kick: 'Calcio',
     modes: 'Come vuoi giocare?', version: 'Versione: {name}', film: 'Gioca e filma', filmEnd: 'Termina e condividi', bothHands: 'Mostra le due mani per tenere lo strumento', otherHand: 'Mostra anche l’altra mano', tuneDone: 'Bravo, puoi suonarla di nuovo', perfect: 'Perfetto', good: 'Bene',
     songs: { jingle: 'Jingle Bells', nese: 'Inno alla gioia', yildiz: 'Brilla, brilla la stellina', saints: 'When the Saints', elise: 'Per Elisa', turk: 'Marcia turca', cancan: 'Can-can', jacques: 'Fra Martino' },
+    xrayParts: ['Pollice', 'Indice', 'Medio', 'Anulare', 'Mignolo', 'Polso', 'Palmo'], xrayAsk: 'Tocca la stella: {part}', xrayTickle: 'Hi hi! {part}', xrayNote: 'È un disegno, non una vera radiografia. Metti la mano nella lente!',
+    xrayFacts: ['La tua mano ha 27 ossa.', 'Il pollice ha 2 ossa, ogni altro dito ne ha 3.', 'Il tuo polso ha 8 piccole ossa.', 'Il tuo palmo ha 5 ossa lunghe.', 'Più della metà delle tue ossa è nelle mani e nei piedi.', 'I neonati hanno più ossa degli adulti. Alcune si uniscono crescendo.', 'Il tuo osso più piccolo è dentro l’orecchio.'],
     versions: {
       sax: { title: 'Il tuo sassofono', alto: 'Dorato', soprano: 'Argentato, suono acuto', bariton: 'Viola, suono grave', serbest: 'Suona libero', gercek: 'Diteggiatura vera' },
       trumpet: { title: 'La tua tromba', altin: 'Dorata', gumus: 'Argentata, suono morbido', kirmizi: 'Rossa, suono brillante', serbest: 'Suona libero', gercek: 'Pistoni veri' },
@@ -199,6 +201,12 @@ export default {
       about: 'Il classico sasso carta forbici contro il computer. Si conta fino a tre e la fotocamera riconosce la forma della tua mano.',
       steps: ['Tieni la mano davanti alla fotocamera.', 'Alla fine del conto fai sasso, carta o forbici.', 'Ogni turno vinto vale 1 punto. Se perdi tre volte, la partita finisce.'],
       tips: ['La piccola immagine in basso mostra cosa vede la fotocamera nella tua mano in quel momento.', 'Per le forbici apri solo due dita e chiudi bene le altre.', 'Il pareggio non costa vite.'],
+    },
+    xray: {
+      name: 'Lente a raggi X', how: 'Metti la mano nella lente e tocca la stella con l’osso indicato',
+      about: 'Metti la mano nella lente e vedrai le tue ossa ridere. Tocca la stella con il dito indicato e impara ogni volta qualcosa di nuovo sulla tua mano. Le ossa sono disegnate, non è una vera radiografia.',
+      steps: ['Apri la mano e mettila nella lente.', 'Trova il dito nominato nel testo.', 'Tocca la stella con la punta di quel dito e aspetta un attimo.'],
+      tips: ['Se non lo trovi, aspetta tre secondi: l’osso cercato brilla di giallo.', 'Se lo trovi prima, ottieni 2 punti.', 'Pizzica il bordo della lente per spostarla sull’altra mano.'],
     },
     free: {
       name: 'Corde e colori', how: 'Tendi corde nell’aria, colora gli oggetti',

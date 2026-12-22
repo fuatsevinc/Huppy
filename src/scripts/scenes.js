@@ -1,5 +1,7 @@
 // Kart koordinatları 100 × 100. Tüm hareketler zamana bağlı, kamera ve ses kullanılmaz.
 import { sprite } from '../engine/games.js';
+import { drawBones, drawLens } from '../engine/lens.js';
+import { handAt } from '../engine/hand.js';
 
 export const scenes = {
   sax: ['#ad57ea','#311261','saksafon'],
@@ -23,6 +25,7 @@ export const scenes = {
   wave:   ['#1766ad','#19093c','el'],
   simon:  ['#6159c6','#191343','renk0 renk1 renk2 renk3'],
   rps:    ['#45d0ff','#2852b6','tas kagit makas'],
+  xray:   ['#2f8fd0','#101a4a','yildiz'],
   free:   ['#704ced','#241154','']
 };
 const tau = Math.PI * 2;
@@ -136,6 +139,11 @@ export function paint(ctx, id, time, target) {
         note(j===1?10+3*swing:79+6*sin(6*f),68-60*f,j===1?'white':'#ffed68');
       }
       x.globalAlpha=1;
+      break;
+    }
+    case 'xray': {
+      const l=handAt('open',50+7*swing,88+3*beat,62,.1*swing);
+      drawLens(x,50,48,38,()=>{ drawBones(x,l,{t:time,hot:(phase|0)%5,laugh:lift>.8?1:0}); draw('yildiz',74,30,15,swing*.3); });
       break;
     }
     case 'beat': {

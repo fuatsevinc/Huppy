@@ -127,3 +127,14 @@ test('ekran dönünce her oyunda puan, can ve süre korunur, oyun sürer', () =>
     if (a.over) { assert.ok(b.over); continue; } if (!b.def.free) assert.ok(b.wait > 0, id + ' geri sayım'); play(b, 9); assert.ok(b.t > a.t || b.over, id + ' sürmedi'); assert.ok(Number.isFinite(b.score)); b.stop();
   }
 });
+
+test('röntgen merceği: söylenen parmak puan alır, yanlış parmak ceza vermez, bilgi okunurken süre durur', () => {
+  const g = new Game('xray', 1280, 720, null), h = { hs: 130, l: handAt('open', 640, 700, 260) }, tip = [4, 8, 12, 16, 20, 0], bring = part => { const s = g.star(), l = handAt('open', 0, 0, 260), p = l[tip[part]]; h.l = l.map(q => ({ x: q.x + s.x - p.x, y: q.y + s.y - p.y })); };
+  const step = s => { for (let i = 0; i < s * 30; i++) g.update(1 / 30, [h]); }; step(3.3); const left = g.left; step(2); assert.ok(Math.abs(g.left - left) < .1, 'bilgi okunurken süre durmalı'); step(1.5); assert.ok(g.quest);
+  const part = g.quest.part; bring((part + 1) % 5); step(1); assert.equal(g.score, 0); assert.ok(g.laugh > 0, 'yanlış kemik gülmeli'); bring(part); step(.4); assert.equal(g.score, 2); assert.match(g.fact, /27/);
+  step(3); assert.notEqual(g.quest.part, part); step(3.2); bring(g.quest.part); step(.4); assert.equal(g.score, 3, 'parlayınca 1 puan');
+});
+test('röntgen merceği kenarından çimdiklenince taşınır', () => {
+  const g = new Game('xray', 1280, 720, null), h = { hs: 100, l: handAt('open', 200, 600, 200) }; for (let i = 0; i < 100; i++) g.update(1 / 30, [h]); const L = g.glass(), x0 = L.x, put = (x, y, open) => { h.l = handAt('open', x, y + 150, 200); h.l[4] = { x: x - open, y }; h.l[8] = { x: x + open, y }; g.update(1 / 30, [h]); };
+  put(x0 - L.r, L.y, 8); for (let i = 0; i <= 10; i++) put(x0 - L.r - i * 12, L.y, 8); assert.ok(Math.abs(L.x - (x0 - 120)) < 3, `x ${L.x}`); put(x0 - L.r - 120, L.y, 60); put(x0, L.y, 60); assert.ok(L.x < x0 - 100, 'bırakılınca yerinde kalmalı');
+});

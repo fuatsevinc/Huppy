@@ -56,6 +56,8 @@ export default {
     goal: 'But !', hit: 'Touché !', jump: 'Saute', duck: 'Baisse-toi', goRight: 'À droite', goLeft: 'À gauche', punch: 'Poing', kick: 'Pied',
     modes: 'Comment veux-tu jouer ?', version: 'Version : {name}', film: 'Jouer et filmer', filmEnd: 'Terminer et partager', bothHands: 'Montre tes deux mains pour tenir l’instrument', otherHand: 'Montre aussi l’autre main', tuneDone: 'Bravo, tu peux recommencer', perfect: 'Parfait', good: 'Bien',
     songs: { jingle: 'Jingle Bells', nese: 'Hymne à la joie', yildiz: 'Ah ! vous dirai-je, maman', saints: 'When the Saints', elise: 'La Lettre à Élise', turk: 'Marche turque', cancan: 'Cancan', jacques: 'Frère Jacques' },
+    xrayParts: ['Pouce', 'Index', 'Majeur', 'Annulaire', 'Auriculaire', 'Poignet', 'Paume'], xrayAsk: 'Touche l’étoile : {part}', xrayTickle: 'Hi hi ! {part}', xrayNote: 'C’est un dessin, pas une vraie radio. Mets ta main dans la loupe !',
+    xrayFacts: ['Ta main a 27 os.', 'Ton pouce a 2 os, chaque autre doigt en a 3.', 'Ton poignet a 8 petits os.', 'Ta paume a 5 os longs.', 'Plus de la moitié de tes os sont dans tes mains et tes pieds.', 'Les bébés ont plus d’os que les adultes. Certains se soudent en grandissant.', 'Ton plus petit os est dans ton oreille.'],
     versions: {
       sax: { title: 'Ton saxophone', alto: 'Doré', soprano: 'Argenté, son aigu', bariton: 'Violet, son grave', serbest: 'Jeu libre', gercek: 'Vrais doigtés' },
       trumpet: { title: 'Ta trompette', altin: 'Dorée', gumus: 'Argentée, son doux', kirmizi: 'Rouge, son éclatant', serbest: 'Jeu libre', gercek: 'Vrais pistons' },
@@ -199,6 +201,12 @@ export default {
       about: 'Le célèbre pierre feuille ciseaux, contre l’ordinateur. On compte jusqu’à trois et la caméra reconnaît la forme de ta main.',
       steps: ['Tends ta main vers la caméra.', 'À la fin du compte, fais pierre, feuille ou ciseaux.', 'Chaque manche gagnée vaut 1 point. Au bout de trois défaites, la partie est finie.'],
       tips: ['La petite image en bas montre ce que la caméra voit dans ta main en ce moment.', 'Pour les ciseaux, ouvre seulement deux doigts et ferme bien les autres.', 'Une égalité ne coûte pas de vie.'],
+    },
+    xray: {
+      name: 'Loupe à rayons X', how: 'Mets ta main dans la loupe et touche l’étoile avec l’os demandé',
+      about: 'Mets ta main dans la loupe et découvre tes os qui rient. Touche l’étoile avec le doigt demandé et apprends chaque fois quelque chose sur ta main. Les os sont dessinés, ce n’est pas une vraie radio.',
+      steps: ['Ouvre la main et mets-la dans la loupe.', 'Trouve le doigt nommé dans le texte.', 'Touche l’étoile avec le bout de ce doigt et attends un instant.'],
+      tips: ['Si tu ne trouves pas, attends trois secondes : l’os cherché brille en jaune.', 'Si tu le trouves avant, tu gagnes 2 points.', 'Pince le bord de la loupe pour la déplacer sur ton autre main.'],
     },
     free: {
       name: 'Cordes et couleurs', how: 'Tends des cordes dans l’air, colorie des objets',

@@ -58,6 +58,8 @@ export default {
     goal: 'Gol!', hit: 'Çarptın!', jump: 'Zıpla', duck: 'Eğil', goRight: 'Sağa geç', goLeft: 'Sola geç', punch: 'Yumruk', kick: 'Tekme',
     modes: 'Nasıl oynayalım?', version: 'Sürüm: {name}', film: 'Videoya çekerek oyna', filmEnd: 'Videoyu bitir ve paylaş', bothHands: 'İki elini göster, çalgıyı tut', otherHand: 'Öbür elini de göster', tuneDone: 'Bravo, baştan çalabilirsin', perfect: 'Harika', good: 'Güzel',
     songs: { jingle: 'Jingle Bells', nese: 'Neşeye övgü', yildiz: 'Küçük yıldız', saints: 'When the Saints', elise: 'Für Elise', turk: 'Türk Marşı', cancan: 'Kankan', jacques: 'Frère Jacques' },
+    xrayParts: ['Başparmak', 'İşaret parmağı', 'Orta parmak', 'Yüzük parmağı', 'Serçe parmak', 'Bilek', 'Avuç'], xrayAsk: 'Yıldıza dokun: {part}', xrayTickle: 'Hihi! {part}', xrayNote: 'Bu bir çizim, gerçek röntgen değil. Elini merceğin içine sok!',
+    xrayFacts: ['Bir elinde 27 kemik var.', 'Başparmağında 2, öbür parmaklarında 3 kemik var.', 'Bileğinde 8 küçük kemik var.', 'Avucunun içinde 5 uzun kemik var.', 'Kemiklerinin yarısından fazlası ellerinde ve ayaklarındadır.', 'Bebeklerin kemikleri büyüklerden fazladır. Büyürken bazıları birleşir.', 'En küçük kemiğin kulağının içindedir.'],
     versions: {
       sax: { title: 'Saksafonun', alto: 'Altın', soprano: 'Gümüş, ince ses', bariton: 'Mor, kalın ses', serbest: 'Serbest çal', gercek: 'Gerçek parmaklar' },
       trumpet: { title: 'Trompetin', altin: 'Altın', gumus: 'Gümüş, yumuşak ses', kirmizi: 'Kırmızı, parlak ses', serbest: 'Serbest çal', gercek: 'Gerçek pistonlar' },
@@ -201,6 +203,12 @@ export default {
       about: 'Bildiğin taş kağıt makas, rakibin bilgisayar. Üçe kadar sayılır ve kamera elinin şeklini tanır.',
       steps: ['Elini kameraya tut.', 'Sayım bitince taş, kağıt ya da makas yap.', 'Kazandığın her tur 1 puan. Üç kez kaybedersen oyun biter.'],
       tips: ['Alttaki küçük resim, kameranın elini şu an ne gördüğünü gösterir.', 'Makasta yalnızca iki parmağını aç, ötekileri iyice kapat.', 'Berabere biten tur can götürmez.'],
+    },
+    xray: {
+      name: 'Röntgen merceği', how: 'Elini merceğe sok, söylenen kemikle yıldıza dokun',
+      about: 'Elini büyütecin içine sokunca gülen kemiklerin görünür. Söylenen parmağın kemiğiyle yıldıza dokun, her doğruda elinle ilgili yeni bir şey öğren. Kemikler çizimdir, gerçek röntgen değildir.',
+      steps: ['Elini açıp büyütecin içine sok.', 'Yazıda adı geçen parmağı bul.', 'O parmağın ucunu yıldıza değdir ve kısa bir an bekle.'],
+      tips: ['Bulamazsan üç saniye bekle, aranan kemik sarı parlar.', 'Parlamadan bulursan 2 puan alırsın.', 'Merceğin kenarını çimdikleyip öbür elinin üstüne taşıyabilirsin.'],
     },
     free: {
       name: 'Tel ve boya', how: 'Havada tel çiz, nesneleri boya',

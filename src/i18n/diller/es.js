@@ -56,6 +56,8 @@ export default {
     goal: '¡Gol!', hit: '¡Te dio!', jump: 'Salta', duck: 'Agáchate', goRight: 'A la derecha', goLeft: 'A la izquierda', punch: 'Puño', kick: 'Patada',
     modes: '¿Cómo quieres jugar?', version: 'Versión: {name}', film: 'Jugar y grabar', filmEnd: 'Terminar y compartir', bothHands: 'Enseña las dos manos para coger el instrumento', otherHand: 'Enseña también la otra mano', tuneDone: '¡Bravo! Puedes tocarla otra vez', perfect: 'Perfecto', good: 'Bien',
     songs: { jingle: 'Jingle Bells', nese: 'Himno de la alegría', yildiz: 'Estrellita', saints: 'When the Saints', elise: 'Para Elisa', turk: 'Marcha turca', cancan: 'Cancán', jacques: 'Frère Jacques' },
+    xrayParts: ['Pulgar', 'Índice', 'Dedo corazón', 'Anular', 'Meñique', 'Muñeca', 'Palma'], xrayAsk: 'Toca la estrella: {part}', xrayTickle: '¡Ji, ji! {part}', xrayNote: 'Es un dibujo, no una radiografía real. ¡Mete la mano en la lupa!',
+    xrayFacts: ['Tu mano tiene 27 huesos.', 'Tu pulgar tiene 2 huesos y cada uno de los otros dedos tiene 3.', 'Tu muñeca tiene 8 huesos pequeños.', 'Tu palma tiene 5 huesos largos.', 'Más de la mitad de tus huesos están en las manos y los pies.', 'Los bebés tienen más huesos que los adultos. Algunos se unen al crecer.', 'Tu hueso más pequeño está dentro del oído.'],
     versions: {
       sax: { title: 'Tu saxofón', alto: 'Dorado', soprano: 'Plateado, sonido agudo', bariton: 'Morado, sonido grave', serbest: 'Tocar libre', gercek: 'Digitación real' },
       trumpet: { title: 'Tu trompeta', altin: 'Dorada', gumus: 'Plateada, sonido suave', kirmizi: 'Roja, sonido brillante', serbest: 'Tocar libre', gercek: 'Pistones reales' },
@@ -199,6 +201,12 @@ export default {
       about: 'El clásico piedra, papel o tijera contra el ordenador. Se cuenta hasta tres y la cámara reconoce la forma de tu mano.',
       steps: ['Pon la mano delante de la cámara.', 'Al acabar la cuenta, haz piedra, papel o tijera.', 'Cada ronda ganada vale 1 punto. Si pierdes tres, se acaba el juego.'],
       tips: ['La imagen pequeña de abajo muestra lo que la cámara ve ahora en tu mano.', 'Para la tijera, abre solo dos dedos y cierra bien los demás.', 'Un empate no quita vidas.'],
+    },
+    xray: {
+      name: 'Lupa de rayos X', how: 'Mete la mano en la lupa y toca la estrella con el hueso indicado',
+      about: 'Mete la mano en la lupa y verás tus huesos riéndose. Toca la estrella con el dedo indicado y aprende cada vez algo nuevo sobre tu mano. Los huesos son un dibujo, no una radiografía real.',
+      steps: ['Abre la mano y métela en la lupa.', 'Busca el dedo que aparece en el texto.', 'Toca la estrella con la punta de ese dedo y espera un momento.'],
+      tips: ['Si no lo encuentras, espera tres segundos: el hueso buscado brilla en amarillo.', 'Si lo encuentras antes, ganas 2 puntos.', 'Pellizca el borde de la lupa para moverla sobre tu otra mano.'],
     },
     free: {
       name: 'Cuerdas y colores', how: 'Crea cuerdas en el aire, pinta objetos',

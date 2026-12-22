@@ -56,6 +56,8 @@ export default {
     goal: 'Tor!', hit: 'Getroffen!', jump: 'Spring', duck: 'Duck dich', goRight: 'Nach rechts', goLeft: 'Nach links', punch: 'Schlag', kick: 'Tritt',
     modes: 'Wie spielen wir?', version: 'Version: {name}', film: 'Spielen und filmen', filmEnd: 'Video beenden und teilen', bothHands: 'Zeig beide Hände und nimm das Instrument', otherHand: 'Zeig auch die andere Hand', tuneDone: 'Bravo, gern noch mal von vorn', perfect: 'Perfekt', good: 'Gut',
     songs: { jingle: 'Jingle Bells', nese: 'Ode an die Freude', yildiz: 'Funkel, funkel, kleiner Stern', saints: 'When the Saints', elise: 'Für Elise', turk: 'Türkischer Marsch', cancan: 'Cancan', jacques: 'Bruder Jakob' },
+    xrayParts: ['Daumen', 'Zeigefinger', 'Mittelfinger', 'Ringfinger', 'Kleiner Finger', 'Handgelenk', 'Handfläche'], xrayAsk: 'Berühre den Stern: {part}', xrayTickle: 'Hihi! {part}', xrayNote: 'Das ist eine Zeichnung, kein echtes Röntgenbild. Halte deine Hand in die Lupe!',
+    xrayFacts: ['Deine Hand hat 27 Knochen.', 'Dein Daumen hat 2 Knochen, jeder andere Finger hat 3.', 'In deinem Handgelenk sind 8 kleine Knochen.', 'In deiner Handfläche sind 5 lange Knochen.', 'Mehr als die Hälfte deiner Knochen sind in Händen und Füßen.', 'Babys haben mehr Knochen als Erwachsene. Beim Wachsen verbinden sich manche.', 'Dein kleinster Knochen ist im Ohr.'],
     versions: {
       sax: { title: 'Dein Saxofon', alto: 'Gold', soprano: 'Silber, hoher Klang', bariton: 'Lila, tiefer Klang', serbest: 'Frei spielen', gercek: 'Echte Griffe' },
       trumpet: { title: 'Deine Trompete', altin: 'Gold', gumus: 'Silber, weicher Klang', kirmizi: 'Rot, heller Klang', serbest: 'Frei spielen', gercek: 'Echte Ventile' },
@@ -199,6 +201,12 @@ export default {
       about: 'Das bekannte Schere, Stein, Papier gegen den Computer. Es wird bis drei gezählt und die Kamera erkennt die Form deiner Hand.',
       steps: ['Halt deine Hand vor die Kamera.', 'Mach nach dem Zählen Schere, Stein oder Papier.', 'Jede gewonnene Runde gibt 1 Punkt. Verlierst du dreimal, ist das Spiel vorbei.'],
       tips: ['Das kleine Bild unten zeigt, was die Kamera gerade in deiner Hand sieht.', 'Streck bei Schere nur zwei Finger aus und schließ die anderen fest.', 'Unentschieden kostet kein Leben.'],
+    },
+    xray: {
+      name: 'Röntgenlupe', how: 'Halte die Hand in die Lupe und berühre den Stern mit dem genannten Knochen',
+      about: 'Hältst du die Hand in die Lupe, siehst du lachende Knochen. Berühre den Stern mit dem genannten Finger und lerne jedes Mal etwas Neues über deine Hand. Die Knochen sind gezeichnet, es ist kein echtes Röntgenbild.',
+      steps: ['Öffne die Hand und halte sie in die Lupe.', 'Finde den Finger, der im Text steht.', 'Berühre mit seiner Spitze den Stern und warte einen Moment.'],
+      tips: ['Findest du ihn nicht, warte drei Sekunden: Der gesuchte Knochen leuchtet gelb.', 'Findest du ihn vorher, bekommst du 2 Punkte.', 'Kneife den Rand der Lupe und schiebe sie über deine andere Hand.'],
     },
     free: {
       name: 'Saiten und Farbe', how: 'Zieh Saiten in die Luft, mal Gegenstände an',

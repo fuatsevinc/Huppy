@@ -56,6 +56,8 @@ export default {
     goal: 'Goal!', hit: 'You got hit!', jump: 'Jump', duck: 'Duck', goRight: 'Go right', goLeft: 'Go left', punch: 'Punch', kick: 'Kick',
     modes: 'How shall we play?', version: 'Version: {name}', film: 'Play and film it', filmEnd: 'Finish and share video', bothHands: 'Show both hands to hold the instrument', otherHand: 'Show your other hand too', tuneDone: 'Bravo, play it again if you like', perfect: 'Perfect', good: 'Good',
     songs: { jingle: 'Jingle Bells', nese: 'Ode to Joy', yildiz: 'Twinkle, Twinkle, Little Star', saints: 'When the Saints', elise: 'Für Elise', turk: 'Turkish March', cancan: 'Can-can', jacques: 'Frère Jacques' },
+    xrayParts: ['Thumb', 'Index finger', 'Middle finger', 'Ring finger', 'Little finger', 'Wrist', 'Palm'], xrayAsk: 'Touch the star: {part}', xrayTickle: 'Hee hee! {part}', xrayNote: 'This is a drawing, not a real X-ray. Put your hand in the lens!',
+    xrayFacts: ['Your hand has 27 bones.', 'Your thumb has 2 bones, every other finger has 3.', 'Your wrist has 8 small bones.', 'Your palm has 5 long bones.', 'More than half of your bones are in your hands and feet.', 'Babies have more bones than adults. Some join together as they grow.', 'Your smallest bone is inside your ear.'],
     versions: {
       sax: { title: 'Your saxophone', alto: 'Gold', soprano: 'Silver, high sound', bariton: 'Purple, low sound', serbest: 'Free play', gercek: 'Real fingering' },
       trumpet: { title: 'Your trumpet', altin: 'Gold', gumus: 'Silver, soft sound', kirmizi: 'Red, bright sound', serbest: 'Free play', gercek: 'Real valves' },
@@ -199,6 +201,12 @@ export default {
       about: 'The classic rock paper scissors against the computer. It counts to three and the camera recognises the shape of your hand.',
       steps: ['Hold your hand up to the camera.', 'After the count, make rock, paper or scissors.', 'Each round you win is 1 point. Lose three times and the game is over.'],
       tips: ['The small picture at the bottom shows what the camera sees in your hand right now.', 'For scissors, open only two fingers and close the others tightly.', 'A draw doesn’t cost a life.'],
+    },
+    xray: {
+      name: 'X-ray lens', how: 'Put your hand in the lens and touch the star with the named bone',
+      about: 'Put your hand in the magnifying glass and see your laughing bones. Touch the star with the named finger and learn something new about your hand each time. The bones are drawn, this is not a real X-ray.',
+      steps: ['Open your hand and put it in the lens.', 'Find the finger named in the text.', 'Touch the star with its tip and wait a moment.'],
+      tips: ['Stuck? Wait three seconds and the bone you need glows yellow.', 'Find it before it glows to score 2 points.', 'Pinch the rim of the lens to move it over your other hand.'],
     },
     free: {
       name: 'Strings and paint', how: 'Draw strings in the air, paint objects',

@@ -56,6 +56,8 @@ export default {
     goal: 'Gol!', hit: 'Bateu!', jump: 'Pule', duck: 'Abaixe', goRight: 'Para a direita', goLeft: 'Para a esquerda', punch: 'Soco', kick: 'Chute',
     modes: 'Como você quer jogar?', version: 'Versão: {name}', film: 'Jogar e filmar', filmEnd: 'Terminar e compartilhar', bothHands: 'Mostre as duas mãos para segurar o instrumento', otherHand: 'Mostre a outra mão também', tuneDone: 'Bravo, pode tocar de novo', perfect: 'Perfeito', good: 'Bom',
     songs: { jingle: 'Jingle Bells', nese: 'Ode à Alegria', yildiz: 'Brilha, brilha, estrelinha', saints: 'When the Saints', elise: 'Für Elise', turk: 'Marcha turca', cancan: 'Cancã', jacques: 'Frère Jacques' },
+    xrayParts: ['Polegar', 'Indicador', 'Dedo médio', 'Anelar', 'Mindinho', 'Pulso', 'Palma'], xrayAsk: 'Toque na estrela: {part}', xrayTickle: 'Hihi! {part}', xrayNote: 'É um desenho, não um raio X de verdade. Coloque a mão na lente!',
+    xrayFacts: ['Sua mão tem 27 ossos.', 'Seu polegar tem 2 ossos, cada um dos outros dedos tem 3.', 'Seu pulso tem 8 ossos pequenos.', 'Sua palma tem 5 ossos longos.', 'Mais da metade dos seus ossos está nas mãos e nos pés.', 'Os bebês têm mais ossos que os adultos. Alguns se juntam quando eles crescem.', 'Seu menor osso fica dentro do ouvido.'],
     versions: {
       sax: { title: 'Seu saxofone', alto: 'Dourado', soprano: 'Prateado, som agudo', bariton: 'Roxo, som grave', serbest: 'Tocar livre', gercek: 'Dedilhado real' },
       trumpet: { title: 'Seu trompete', altin: 'Dourado', gumus: 'Prateado, som suave', kirmizi: 'Vermelho, som brilhante', serbest: 'Tocar livre', gercek: 'Pistões reais' },
@@ -199,6 +201,12 @@ export default {
       about: 'O clássico pedra, papel e tesoura contra o computador. Conta-se até três e a câmera reconhece a forma da sua mão.',
       steps: ['Deixe a mão na frente da câmera.', 'No fim da contagem, faça pedra, papel ou tesoura.', 'Cada rodada vencida vale 1 ponto. Se perder três, o jogo acaba.'],
       tips: ['A imagem pequena embaixo mostra o que a câmera vê na sua mão agora.', 'Na tesoura, abra só dois dedos e feche bem os outros.', 'Empate não custa vida.'],
+    },
+    xray: {
+      name: 'Lente de raio X', how: 'Coloque a mão na lente e toque na estrela com o osso indicado',
+      about: 'Coloque a mão na lente e veja seus ossos dando risada. Toque na estrela com o dedo indicado e aprenda algo novo sobre a sua mão a cada acerto. Os ossos são um desenho, não um raio X de verdade.',
+      steps: ['Abra a mão e coloque-a na lente.', 'Encontre o dedo citado no texto.', 'Toque na estrela com a ponta desse dedo e espere um instante.'],
+      tips: ['Se não achar, espere três segundos: o osso procurado brilha em amarelo.', 'Se achar antes, você ganha 2 pontos.', 'Aperte a borda da lente com dois dedos para levá-la até a outra mão.'],
     },
     free: {
       name: 'Cordas e cores', how: 'Crie cordas no ar, pinte objetos',

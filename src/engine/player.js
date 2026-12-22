@@ -4,6 +4,7 @@ import { Strings, Sound, lineDist } from './strings.js';
 import { GAMES, Game, loadSprites, spriteUrl, ROLLS } from './games.js';
 import './more.js';
 import './music.js';
+import './lens.js';
 import { skeleton } from './body.js';
 import { handAt } from './hand.js';
 import { SITE } from '../config/site.js';
@@ -154,12 +155,12 @@ function playGame(now, dt) {
   if (!menuOpen && !choosing && !waiting && !trouble) { game.body = body; game.update(Math.min(dt, .12), game.def.body ? [] : tracks); }
   ox.drawImage(frame, 0, 0); if (body && game.def.body) skeleton(ox, body.p, U * .006);
   // El çizgileri oyunun altında kalır, yazıların ve resimlerin üstünü örtmez.
-  if (game.def.held) hx.clearRect(0, 0, W, H); else { drawHud(now, dt); if (hudInVideo) ox.drawImage(hud, 0, 0); } if (!choosing) game.draw(ox, dt);
+  if (game.def.held || game.def.bare) { hx.clearRect(0, 0, W, H); if (now > toastUntil) hint(''); } else { drawHud(now, dt); if (hudInVideo) ox.drawImage(hud, 0, 0); } if (!choosing) game.draw(ox, dt);
   // Oyun biterken havada olan el düğmeye yanlışlıkla basmasın diye düğmeler biraz sonra çıkar.
   $('film').textContent = rec ? T.filmEnd : T.film; $('again2').hidden = !game.over || menuOpen || choosing || game.clock - game.endAt < 1.3; finishFrame(now);
 }
 function play(id) {
-  game?.stop(); mode = id; body = null; if (ROLLS[id]) loadSprites(ROOT, [ROLLS[id]]); menu(false); clearAll(); tracks = []; toastUntil = 0; choose(false); game = id === 'free' ? null : new Game(id, W, H, sound, picks[id]); if (game) game.view = { frame, get stage() { return stage; } }; $('hudbtn').style.visibility = game?.def.held ? 'hidden' : ''; versionButton(); if (!game) { try { paintReady(); } catch (e) { console.error(e); toast(T.paintFail); } } $('clear').style.visibility = game ? 'hidden' : ''; $('again2').hidden = true;
+  game?.stop(); mode = id; body = null; if (ROLLS[id]) loadSprites(ROOT, [ROLLS[id]]); menu(false); clearAll(); tracks = []; toastUntil = 0; choose(false); game = id === 'free' ? null : new Game(id, W, H, sound, picks[id]); if (game) game.view = { frame, get stage() { return stage; } }; $('hudbtn').style.visibility = game?.def.held || game?.def.bare ? 'hidden' : ''; versionButton(); if (!game) { try { paintReady(); } catch (e) { console.error(e); toast(T.paintFail); } } $('clear').style.visibility = game ? 'hidden' : ''; $('again2').hidden = true;
 }
 // ---- sürümler: üst sırada çalgı ya da zorluk, altında oyunun sürümleri. Seçim bu açılış boyunca hatırlanır.
 const picks = {}; let choosing = false;

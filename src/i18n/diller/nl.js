@@ -56,6 +56,8 @@ export default {
     goal: 'Doelpunt!', hit: 'Geraakt!', jump: 'Spring', duck: 'Buk', goRight: 'Naar rechts', goLeft: 'Naar links', punch: 'Stoot', kick: 'Trap',
     modes: 'Hoe wil je spelen?', version: 'Versie: {name}', film: 'Spelen en filmen', filmEnd: 'Video stoppen en delen', bothHands: 'Laat beide handen zien en pak het instrument', otherHand: 'Laat ook je andere hand zien', tuneDone: 'Bravo, speel het gerust nog eens', perfect: 'Perfect', good: 'Goed',
     songs: { jingle: 'Jingle Bells', nese: 'Ode aan de vreugde', yildiz: 'Altijd is Kortjakje ziek', saints: 'When the Saints', elise: 'Für Elise', turk: 'Turkse mars', cancan: 'Cancan', jacques: 'Vader Jacob' },
+    xrayParts: ['Duim', 'Wijsvinger', 'Middelvinger', 'Ringvinger', 'Pink', 'Pols', 'Handpalm'], xrayAsk: 'Raak de ster aan: {part}', xrayTickle: 'Hihi! {part}', xrayNote: 'Dit is een tekening, geen echte röntgenfoto. Houd je hand in de lens!',
+    xrayFacts: ['Je hand heeft 27 botjes.', 'Je duim heeft 2 botjes, elke andere vinger heeft er 3.', 'Je pols heeft 8 kleine botjes.', 'Je handpalm heeft 5 lange botten.', 'Meer dan de helft van je botten zit in je handen en voeten.', 'Baby’s hebben meer botten dan volwassenen. Sommige groeien aan elkaar.', 'Je kleinste botje zit in je oor.'],
     versions: {
       sax: { title: 'Jouw saxofoon', alto: 'Goud', soprano: 'Zilver, hoge klank', bariton: 'Paars, lage klank', serbest: 'Vrij spelen', gercek: 'Echte grepen' },
       trumpet: { title: 'Jouw trompet', altin: 'Goud', gumus: 'Zilver, zachte klank', kirmizi: 'Rood, heldere klank', serbest: 'Vrij spelen', gercek: 'Echte ventielen' },
@@ -199,6 +201,12 @@ export default {
       about: 'Het bekende steen papier schaar tegen de computer. Er wordt tot drie geteld en de camera herkent de vorm van je hand.',
       steps: ['Houd je hand voor de camera.', 'Maak na het tellen steen, papier of schaar.', 'Elke gewonnen ronde is 1 punt. Verlies je drie keer, dan is het spel afgelopen.'],
       tips: ['Het kleine plaatje onderaan laat zien wat de camera nu in je hand ziet.', 'Steek bij schaar maar twee vingers uit en houd de andere goed dicht.', 'Gelijkspel kost geen leven.'],
+    },
+    xray: {
+      name: 'Röntgenlens', how: 'Houd je hand in de lens en raak de ster aan met het genoemde botje',
+      about: 'Houd je hand in de lens en je ziet je lachende botjes. Raak de ster aan met de genoemde vinger en leer telkens iets nieuws over je hand. De botjes zijn getekend, het is geen echte röntgenfoto.',
+      steps: ['Open je hand en houd die in de lens.', 'Zoek de vinger die in de tekst staat.', 'Raak de ster aan met de top van die vinger en wacht even.'],
+      tips: ['Lukt het niet? Wacht drie seconden, dan licht het gezochte botje geel op.', 'Vind je het eerder, dan krijg je 2 punten.', 'Knijp in de rand van de lens om die over je andere hand te schuiven.'],
     },
     free: {
       name: 'Snaren en kleuren', how: 'Span snaren in de lucht, kleur voorwerpen',

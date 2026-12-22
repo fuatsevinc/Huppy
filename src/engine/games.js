@@ -16,7 +16,7 @@ export const GAMES = [
 // Sonuç ekranındaki 1, 2 ve 3 yıldızın puan eşikleri. Gerçek oyuncularla ayarlanmadı.
 const STARS = {
   catch: [15, 40, 70], pop: [15, 40, 70], slice: [10, 30, 60], ball: [5, 15, 30], mole: [8, 20, 35], pong: [10, 25, 50], simon: [3, 10, 21], rps: [1, 3, 6],
-  kick: [5, 15, 30], keeper: [5, 12, 25], dodge: [5, 12, 25], fight: [12, 30, 55], pose: [6, 14, 26],
+  kick: [5, 15, 30], keeper: [5, 12, 25], dodge: [5, 12, 25], fight: [12, 30, 55], pose: [6, 14, 26], xray: [4, 10, 18],
 };
 // Süre ilerledikçe zorlaşan oyunlarda her 15 saniyede bir seviye yazısı çıkar.
 const LEVELS = new Set(['catch', 'pop', 'slice', 'mole', 'keeper', 'dodge', 'fight']);
