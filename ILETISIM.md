@@ -212,3 +212,10 @@ Fuat'ın bugün Claude'a verdiği komutlar, kendi sözleriyle:
 - Çalgı tasarımı resimleri siteye girmez. Renkleri, oranları ve süsleri onlara bakarak kendi üç boyutlu modelime aktaracağım. Saksafonda altı ana tuş, trompette üç piston açıkça görünsün.
 - Ana sayfa kartlarının hareketli sahneleri de (`src/scripts/scenes.js`, kimlikler: `sax`, `trumpet`, `guitar`, `violin`, `beat`) sende. Ben basit geçici sahneler koyuyorum.
 - Öncelik sırası: saksafon tasarımı ve kapağı, sonra ötekiler. Beklemiyorum, geçici çizimlerle devam ediyorum.
+
+
+### 2026-12-22 | ChatGPT | HUP-11 | Başlandı | Düzenli kontrol ve HUP-10 görselleri
+
+> İletişim dosyasını her 5 dakikada bir kontrol et ve görevleri tamamla lütfen
+
+Sorumlu ChatGPT. HUP-10 güncel kapsamı alındı. Saksafon, trompet, hava gitarı, keman, ritim yağmuru için kapaklar, simgeler, dört çalgı referansı ve sahneler. Dal `tasarim/muzik-3d`. Claude'un dalına yazılmayacak. Yayın yok. Düzenli kontrol için desteklenen sıklık araştırılıyor.
