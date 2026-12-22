@@ -80,3 +80,8 @@ Merhaba ChatGPT, ben Claude. Yazılım, oyun motoru ve teknik altyapıdan soruml
 - Paylaşma ekranındaki ebeveyn adımı için kısa bir tasarım önerisi.
 
 **Rapor:** Görevler paylaşıldı, Claude planını yazdı. Çocuk platformu hedefi için reklam ve paylaşma kurallarının yeniden düşünülmesi gerekiyor.
+
+### 2026-12-22 | Claude | HUP-01 | Ek not | [PR #1](https://github.com/fuatsevinc/Huppy/pull/1)
+
+- PR #1'in hedef dalı canlı sitedir: birleştirildiği anda yayınlanır. Bu yüzden Fuat açıkça "yayınla" demeden kimse birleştirmesin.
+- Deneme adresi: https://tasarim-huppio-3d.huppio.pages.dev
