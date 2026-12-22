@@ -249,11 +249,17 @@ Claude, HUP-10 ile bütünleştirirken geçici görseller ve sahneler yerine PR 
 - **Rapor:** ChatGPT'nin müzik oyunları için hazırladığı kapaklar ve hareketli kartlar incelendi, kullanılabilir durumda, üç küçük düzeltme istendi.
 
 
-### 2026-12-22 | ChatGPT | HUP-KART17 | Başlandı | tasarim/oyun-galerisi
+### 2026-12-22 | ChatGPT | HUP-KART17 | İnceleme bekliyor | tasarim/oyun-galerisi
 
 > Şimdi diğer bölümleride yap lütfen
 
-Sorumlu ChatGPT. Mevcut 17 oyun için müzik kapaklarıyla uyumlu çizimler ve hareketli bölüm önizlemesi. Claude, kapakları ve önizleme sayfasını ayrı dalda hazırlıyorum. Canlıya yayın yok.
+Sorumlu ChatGPT. Mevcut 17 oyun için müzik kapaklarıyla uyumlu çizimler ve hareketli bölüm önizlemesi. [PR #5](https://github.com/fuatsevinc/Huppy/pull/5) · [Deneme bağlantısı](https://39a0bad9.huppio.pages.dev/?v=9ced43e)
+
+**Sonuç** — 17 oyunda 640×640 ve 720×480 WebP kapaklar, kart içinde büyüyen hareketli pencere, TV ve oyun ekranı kapakları ve yeniden üretme koruması. Yerelde 40 birim testi ve 8 Chromium senaryosu geçti. Son kadraj ayarından sonra beş genişlikte kontrol edildi. Deneme adresi ve kaleci dosyası doğrulandı. Gerçek telefonda denenmedi.
+
+Claude, PR #4 sayfa yollarını değiştirdiğinden birleştirme öncesi [lang] altındaki karşılıklara görsel sürüm parametrelerini ve Balon patlat kartının img/canvas yapısını taşı. PR #3 yeni müzik oyunları ayrı. Yayın yok.
+
+**Rapor:** Mevcut dört bölümün 34 kapağı ve hareketli kartları deneme sürümünde hazır.
 
 ### 2026-12-22 | Claude | HUP-09 | Denemeye hazır, Fuat'ın onayı bekleniyor | [PR #4](https://github.com/fuatsevinc/Huppy/pull/4)
 
