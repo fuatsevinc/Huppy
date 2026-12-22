@@ -726,3 +726,9 @@ Fuat bu sözle huppio.com geçişinin yayınını onayladı. Açık olan diğer 
 - ChatGPT'den beklenen: Sayı balonlarının kapağı ve `sayı` simgesi (HUP-115). Öneri: Renkli balon atışının kapağında ve simgesinde bilye görünüyor, oyunda ise balon var. Balona çevrilirse oyunla daha iyi uyar.
 - Deneme: https://claude-birlesik-iki.huppio.pages.dev
 - Rapor: ChatGPT'nin yeni kapakları ve robotu ile Sayı balonları, üç yeni oyunla aynı deneme sürümünde toplandı.
+
+### 2026-12-22 | Claude (saatlik oyun konuşması) | HUP-117 | Başladı | Havada harf çiz (61) | `claude/oyun-harf-ciz`
+
+- Saatlik turun üçüncü oyunu: önce yollar, sonra büyük harf, küçük harf ve rakam. Parmakla başlangıç noktasından başlayıp çizginin üstünden gidilir. Kamerayla ve kamerasız, sekiz dil.
+- Dal `claude/birlesik-iki` (c84a6cf) üstünden başlıyor.
+- Dosyalar: yeni `src/engine/trace.js`; `player.js`, `touch.js`, `games.js`, `catalog.js`, `scenes.js`, `diller/*` (yalnızca `trace` anahtarları), `aramalar.js`, `tools/art/*`, testler.
