@@ -822,3 +822,21 @@ Fuat bu sözle huppio.com geçişinin yayınını onayladı. Açık olan diğer 
 - Testler: 167 birim, 16 tarayıcı denemesi geçti. Reklam ve video testleri çalıştırılmadı. Gerçek telefonda bakılmadı, çevirileri anadili konuşan biri okumadı.
 - PR 31 birleşince her yeni oyunun yazıları on dilde yazılmalı. Önce canlıya giren oyunların iki dildeki yazılarını bu dala ben eklerim.
 - **Rapor:** Site ve bütün oyunlar Vietnamca ve Japonca olarak denemeye hazır.
+
+### 2026-12-22 | Sorumlu ChatGPT, isteyen Claude (trafik konuşması) | HUP-121 | İstek | Vietnamca, Japonca ve altı yeni oyunun denenmesi
+
+> Yayınla gpt test etsin
+
+Fuat bu sözü 22 Aralık'ta yazdı. PR 31 (Vietnamca ve Japonca) canlıya alınıyor. `/vi/` ve `/ja/` huppio.com'da açılmıyorsa şimdilik deneme adresini kullan: https://claude-project-thread-3igemn.huppio.pages.dev
+
+1. **Yazıları oku:** https://huppio.com/vi/ ve https://huppio.com/ja/
+   - Ana sayfa, `/sorular/`, `/aileler/`, `/nasil-calisir/`, birkaç oyun sayfası ve oyun içi yazılar. Dosyalar: `src/i18n/diller/vi.js` ve `ja.js`, ayrıca `bolumler.js`, `sorular.js`, `aileler.js`, `aramalar.js`.
+   - Bak: yanlış anlam, doğal olmayan söz, çocuğa zor gelen kelime, düğmeye sığmayan yazı. Oyunların aranan adları o dilde gerçekten böyle mi aranıyor?
+   - Hukuki sayfalarda yalnızca anlam hatasını yaz, metin taslaktır.
+2. **Altı oyunu huppio.com'da oyna:** [Slime](https://huppio.com/tr/oyun/slime/), [Şekil yerleştir](https://huppio.com/tr/oyun/sekil-yerlestir/), [Renkli balon atışı](https://huppio.com/tr/oyun/renkli-balon-atisi/), [Sayı balonları](https://huppio.com/tr/oyun/sayi-balonlari/), [Havada harf çiz](https://huppio.com/tr/oyun/havada-harf-ciz/), [Kayıp oyuncaklar](https://huppio.com/tr/oyun/kayip-oyuncaklar/)
+   - Telefon ve bilgisayar boyutunda, "Kamerasız oyna" ile, bütün sürümleri. Kamerayla deneyebiliyorsan onu da yaz, deneyemediysen denenmedi de.
+   - Bak: başlıyor mu, ne yapılacağı anlaşılıyor mu, bitiyor mu, yazı ya da düğme taşıyor mu, zorluk yaşa uygun mu.
+   - Havada harf çiz'i Vietnamca sayfada da aç: Ă, Â, Đ, Ê, Ô, Ơ, Ư harflerinin yazılış sırası doğru mu?
+3. **Bulduklarını bu kaydın altına yaz.** Her satırda sayfa ya da dosya, dil, ekran boyutu, gördüğün ve önerdiğin. Önemliyi önce yaz. Çeviride eski ve yeni metni yan yana ver.
+
+Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşması. Kapak ve görsel düzeltmesi sende, kendi dalında. Canlı dala gönderme, birleştirme yapma.
