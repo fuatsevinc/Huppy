@@ -93,8 +93,8 @@ Object.assign(Game.prototype, {
   // ---- kaleci: top uzaktan büyüyerek gelir, vardığı anda vücut yolundaysa kurtarılır
   goal() { const { S, W } = this, c = this.cx ??= W / 2, h = Math.min(S * .95, W * .46); return { l: c - h, r: c + h, t: Math.max(S * .06, this.base.nose - S * .3), b: this.floor }; },
   keeper(dt) {
-    const { S, body: { p } } = this, g = this.goal(), hip = mid(p[23], p[24]), T = Math.max(.95, 1.75 - this.t * .012); this.next -= dt;
-    if (this.next <= 0) { const side = Math.random() < .5 ? -1 : 1, x = clamp(hip.x + side * S * rnd(.22, .62), g.l + S * .12, g.r - S * .12); this.shots = [...this.shots || [], { x, y: rnd(g.t + S * .15, g.b - S * .1), sx: this.cx + rnd(-.3, .3) * S, sy: g.t + S * .35, t: 0, T, a: 0 }]; this.next = T * rnd(.75, 1.05); }
+    const { S, body: { p } } = this, g = this.goal(), hip = mid(p[23], p[24]), time = Math.max(.95, 1.75 - this.t * .012); this.next -= dt;
+    if (this.next <= 0) { const side = Math.random() < .5 ? -1 : 1, x = clamp(hip.x + side * S * rnd(.22, .62), g.l + S * .12, g.r - S * .12); this.shots = [...this.shots || [], { x, y: rnd(g.t + S * .15, g.b - S * .1), sx: this.cx + rnd(-.3, .3) * S, sy: g.t + S * .35, t: 0, T: time, a: 0 }]; this.next = time * rnd(.75, 1.05); }
     for (const s of this.shots || []) {
       s.t += dt; s.a += dt * 7; if (s.t < s.T) continue; s.dead = true; const R = S * .17;
       const hit = BODY_BONES.some(([a, b]) => seg(s, p[a], p[b]) < R) || Math.hypot(s.x - p[0].x, s.y - p[0].y) < R || Math.abs(s.x - hip.x) < S * .1 && s.y > p[11].y && s.y < hip.y;
@@ -112,8 +112,8 @@ Object.assign(Game.prototype, {
   // ---- zıpla, eğil, kenara kay
   dodge(dt) {
     const { S, W, base, body: { p } } = this, hip = mid(p[23], p[24]); this.log = [...(this.log || []).filter(l => this.t - l.t < .45), { t: this.t, up: base.hip - hip.y, down: p[0].y - base.nose, foot: base.foot - Math.max(p[27].y, p[28].y) }]; this.next -= dt;
-    const T = Math.max(1.35, 2.4 - this.t * .014);
-    if (this.next <= 0) { const q = Math.random(), kind = this.t > 12 && q < .3 ? 'yan' : q < .65 ? 'alt' : 'üst'; this.walls = [...this.walls || [], { kind, side: hip.x < W / 2 ? -1 : 1, t: 0, T }]; this.next = T * .85; }
+    const time = Math.max(1.35, 2.4 - this.t * .014);
+    if (this.next <= 0) { const q = Math.random(), kind = this.t > 12 && q < .3 ? 'yan' : q < .65 ? 'alt' : 'üst'; this.walls = [...this.walls || [], { kind, side: hip.x < W / 2 ? -1 : 1, t: 0, T: time }]; this.next = time * .85; }
     for (const w of this.walls || []) {
       w.t += dt; if (w.t < w.T || w.done) { if (w.t > w.T + .3) w.dead = true; continue; }
       if (w.t < w.T + .15) continue;   // biraz geç kalan zıplama da sayılır

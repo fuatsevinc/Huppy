@@ -250,17 +250,17 @@ export function chart(song, level) {
 Object.assign(Game.prototype, {
   rings() { const { U, W, H } = this, wide = W > H, r = U * (wide ? .115 : .11); return this.set ||= [0, 1, 2, 3].map(i => ({ i, x: W * (wide ? .2 + i * .2 : .13 + i * .247), y: H * (wide ? .64 : .66), r, hit: 0, in: -9 })); },
   beat(dt, hands) {
-    const C = this.chart ||= chart(SONGS[this.mode.song], this.kind.id), S = SONGS[this.mode.song], R = this.rings(), T = this.t - C.fall - .4, ahead = .15, lag = this.touch ? .02 : .09;   // lag: kameranın ve el takibinin gecikmesi
-    this.stars ||= (n => [n * .5, n * 1.1, n * 1.7].map(Math.round))(C.notes.filter(n => n.lane >= 0).length); this.T = T; const play = (f, at) => { try { f(Math.max(0, at)); } catch (e) { console.warn(e); } };
+    const C = this.chart ||= chart(SONGS[this.mode.song], this.kind.id), S = SONGS[this.mode.song], R = this.rings(), now = this.t - C.fall - .4, ahead = .15, lag = this.touch ? .02 : .09;   // lag: kameranın ve el takibinin gecikmesi
+    this.stars ||= (n => [n * .5, n * 1.1, n * 1.7].map(Math.round))(C.notes.filter(n => n.lane >= 0).length); this.T = now; const play = (f, at) => { try { f(Math.max(0, at)); } catch (e) { console.warn(e); } };
     // Eşlik ve oyuncuya düşmeyen notalar, kare hızından etkilenmesin diye az önceden sıraya konur.
-    this.b8 ??= 0; for (let t; (t = this.b8 * C.beat / 2) < T + ahead && t < C.end - 1.2; this.b8++) { const i = this.b8, b = i / 2, bar = b / S.bar | 0, a = S.acc[bar]; if (t < T - .1) continue; play(at => { const s = this.sound; if (!s) return; if (i % 2 === 0) s.drum(b % S.bar === 0 || S.bar === 4 && b % 4 === 2 ? 'kick' : 'hat', b % S.bar === 0 ? .45 : .28, 'rock', at); if (a && a !== '-') { const c = chordNotes(a); if (b % S.bar === 0) s.note(hz(c[0] - 12), .55, 1.1, at); else if (i % 2 === 0) for (const m of c) s.note(hz(m), .16, .5, at); } }, t - T); }
-    for (const n of C.notes) { if (n.lane < 0 && !n.done && n.t < T + ahead) { n.done = true; play(at => this.sound?.note(hz(n.m), .4, Math.max(.5, n.d * 1.4), at), n.t - T); } }
+    this.b8 ??= 0; for (let t; (t = this.b8 * C.beat / 2) < now + ahead && t < C.end - 1.2; this.b8++) { const i = this.b8, b = i / 2, bar = b / S.bar | 0, a = S.acc[bar]; if (t < now - .1) continue; play(at => { const s = this.sound; if (!s) return; if (i % 2 === 0) s.drum(b % S.bar === 0 || S.bar === 4 && b % 4 === 2 ? 'kick' : 'hat', b % S.bar === 0 ? .45 : .28, 'rock', at); if (a && a !== '-') { const c = chordNotes(a); if (b % S.bar === 0) s.note(hz(c[0] - 12), .55, 1.1, at); else if (i % 2 === 0) for (const m of c) s.note(hz(m), .16, .5, at); } }, t - now); }
+    for (const n of C.notes) { if (n.lane < 0 && !n.done && n.t < now + ahead) { n.done = true; play(at => this.sound?.note(hz(n.m), .4, Math.max(.5, n.d * 1.4), at), n.t - now); } }
     const tap = this.strikes(hands, R, dt, (a, p, q) => { const dx = q.x - p.x, dy = q.y - p.y, k = clamp(((a.x - p.x) * dx + (a.y - p.y) * dy) / (dx * dx + dy * dy || 1), 0, 1); return Math.hypot(p.x + dx * k - a.x, p.y + dy * k - a.y) < a.r; });
     for (const r of R) r.hit = Math.max(0, r.hit - dt * 3.5);
     const score = (n, r, k) => { n.done = n.ok = true; r.hit = 1; this.gain(k, r.x, r.y - r.r); this.burst(r.x, r.y, COLORS[r.i], k > 1 ? 22 : 10); this.streak(r.x, r.y - r.r * .8); this.pops.push({ t: k > 1 ? T.perfect : T.good, x: r.x, y: r.y + r.r * 1.35, age: 0, c: k > 1 ? '#7dff9b' : '#fff' }); play(() => this.sound?.note(hz(n.m), .95, Math.max(.6, n.d * 1.5)), 0); };
-    for (const [r] of tap) { r.in = T; r.hit = Math.max(r.hit, .4); const n = C.notes.find(n => n.lane === r.i && !n.done && Math.abs(n.t + lag - T) < .3); if (n) score(n, r, Math.abs(n.t + lag - T) < .14 ? 2 : 1); }
-    for (const n of C.notes) if (n.lane >= 0 && !n.done && T > n.t + lag + .3) { const r = R[n.lane]; n.done = true; if (this.kind.id === 'kolay' && T - r.in < 1) score(n, r, 1); else { this.series = 0; this.pops.push({ t: T.missed, x: r.x, y: r.y + r.r * 1.35, age: 0, c: '#ff8a9a' }); } }
-    if (T > C.end) this.finish();
+    for (const [r] of tap) { r.in = now; r.hit = Math.max(r.hit, .4); const n = C.notes.find(n => n.lane === r.i && !n.done && Math.abs(n.t + lag - now) < .3); if (n) score(n, r, Math.abs(n.t + lag - now) < .14 ? 2 : 1); }
+    for (const n of C.notes) if (n.lane >= 0 && !n.done && now > n.t + lag + .3) { const r = R[n.lane]; n.done = true; if (this.kind.id === 'kolay' && now - r.in < 1) score(n, r, 1); else { this.series = 0; this.pops.push({ t: T.missed, x: r.x, y: r.y + r.r * 1.35, age: 0, c: '#ff8a9a' }); } }
+    if (now > C.end) this.finish();
   },
   beatDraw(x) {
     if (this.over) return; const { U, W, H } = this, R = this.rings(), C = this.chart, T = this.T ?? -9;
