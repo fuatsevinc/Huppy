@@ -1,4 +1,4 @@
-# Huppy
+# Huppio
 
 Ön kamerayla, elle oynanan tarayıcı oyunları platformu. El takibi cihazda çalışır, kamera görüntüsü sunucuya gitmez.
 

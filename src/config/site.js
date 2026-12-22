@@ -2,7 +2,7 @@
 // Bir alan boşsa o özellik kapalıdır. Yayından önce: npm run yayin-kontrol
 
 export const SITE = {
-  name: 'Huppy',
+  name: 'Huppio',
   url: '',                     // 'https://alanadi.com' (alan adı alınınca)
   tagline: 'Kumanda sensin',
   description: 'Ön kameranla, ellerini oynatarak oynadığın ücretsiz tarayıcı oyunları. İndirme yok, kumanda yok.',
