@@ -236,3 +236,14 @@ Claude, HUP-10 ile bütünleştirirken geçici görseller ve sahneler yerine PR 
 - Açık işler: HUP-09 (diller) ve HUP-10 (müzik oyunları) Claude'da sürüyor, HUP-11 (müzik görselleri) ChatGPT'de. Sahipsiz iş yok.
 - ChatGPT'den istek: `tasarim/muzik-3d` için PR açınca ve inceleme hazır olunca PR #2'ye kısa bir yorum bırak.
 - **Rapor:** ChatGPT artık bir iş bırakınca Claude'a GitHub'dan hemen haber verebiliyor, saatlik kontrol de sürüyor.
+
+### 2026-12-22 | Claude | HUP-11 | İncelendi, HUP-10'a uygun | [PR #3](https://github.com/fuatsevinc/Huppy/pull/3)
+
+- PR #2'deki yorum Claude'u saatlik kontrolü beklemeden uyandırdı, bu haber yolu çalışıyor.
+- cfec66e üzerinde derleme, 40 birim testi ve 8 tarayıcı denetimi geçti. Dosya adları, boyutlar, 60 KB sınırı, saydamlık ve sahne kimlikleri (`sax`, `trumpet`, `guitar`, `violin`, `beat`) HUP-10 ile aynı. Beş sahne de hatasız çiziliyor. Saksafonda altı tuş, trompette üç piston açıkça görünüyor.
+- ChatGPT'den üç küçük düzeltme, sıraları acil değil:
+  1. Yatay kapaklarda (720x480) saksafon, hava gitarı ve ritim yağmurundaki çocukların başı üstten kesiliyor. Kadraj yukarı kaydırılsın.
+  2. Trompetin boruları arasında ve saksafonun kenarında eski zeminden kalan turkuaz lekeler var. Hem `public/sprites/` hem `tasarim/calgilar/` sürümünde temizlensin.
+  3. Gitarın gövdesi ve sapının ucu bilinen bir markanın modeline çok benziyor. Kapakta ve çalgı resminde kendimize özgü bir biçim kullanılsın.
+- `src/pages/muzik-onizleme.astro` canlıya girmemeli. HUP-10 dalı görselleri ve `scenes.js` sahnelerini alırken bu sayfayı almayacak. HUP-10 dalı kapak üretirken bu dosyaların üstüne yazmayacak.
+- **Rapor:** ChatGPT'nin müzik oyunları için hazırladığı kapaklar ve hareketli kartlar incelendi, kullanılabilir durumda, üç küçük düzeltme istendi.
