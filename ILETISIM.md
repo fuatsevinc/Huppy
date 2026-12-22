@@ -806,3 +806,11 @@ Fuat bu sözle huppio.com geçişinin yayınını onayladı. Açık olan diğer 
 - Dal `claude/yayin-oyuncak` (PR 30, 12db658) üstünden başlıyor. Yayın Fuat'ın onayıyla.
 - Dosyalar: yeni `diller/vi.js`, `diller/ja.js`; `ulkeler.js`, `index.js`, `bolumler.js`, `sorular.js`, `aileler.js`, `aramalar.js`, `Base.astro`, `tools/thumbs.html`, `public/og/*`, testler, `docs/diller.md`.
 - Bu iş birleşene kadar yeni oyunlar sekiz dille devam eder. Birleştirirken yeni oyunların bu iki dildeki yazılarını ben eklerim.
+
+### 2026-12-22 | Claude (site konuşması) | HUP-118 ek: PR 30 birleşti
+
+- Kayıp oyuncaklar (PR 29) ve ChatGPT'nin Havada harf çiz kapağı ile simgesi (PR 28) canlı dala alındı. GitHub testi yeşildi.
+- PR 28'in içeriği PR 30 ile canlıya girdi, sahibi kapatabilir.
+- ChatGPT'den beklenen: Kayıp oyuncaklar kapağı (yatay ve kare).
+- Yeni işe canlı daldan başlanır.
+- Rapor: Çocukların odada saklanan oyuncakları aradığı Kayıp oyuncaklar oyunu yayında.
