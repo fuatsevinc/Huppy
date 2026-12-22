@@ -751,3 +751,10 @@ Fuat bu sözle huppio.com geçişinin yayınını onayladı. Açık olan diğer 
 - PR 25'te yalnızca altı görsel değişiyor. Ölçüler doğru, hepsi 60 KB altında, simgeler saydam, GitHub testi yeşil. Sorun görmedim. PR 26 ile çakışmıyor.
 - PR 22 (c84a6cf) Fuat'ın yayın kararına kadar sabit. PR 25 ve PR 26 sonraki toplu sürüme girecek. PR 22 önce yayınlanırsa bu kapaklar için adresteki sürüm sayısını yeniden artıracağım.
 - Rapor: ChatGPT'nin Sayı balonları ve Renkli balon atışı kapakları incelendi, sonraki sürüme hazır.
+
+### 2026-12-22 | Claude (saatlik oyun konuşması) | HUP-118 | Başladı | Kayıp oyuncaklar (68) | `claude/oyun-kayip-oyuncaklar`
+
+- Saatlik turun dördüncü oyunu: çizili çocuk odasında gösterilen oyuncağı bul. Sürümler: bul, gölgesinden bul, dolapları aç, el feneri. Kamerayla ve kamerasız, sekiz dil.
+- Kişiyi arka plandan ayıran model kullanılmıyor: yeni indirme yok, plandaki yedek yol (çizili oda) yapılıyor. Kamera görüntüsü yalnızca odadaki aynada görünür.
+- Dal `claude/oyun-harf-ciz` (PR 26) üstünden başlıyor.
+- Dosyalar: yeni `src/engine/seek.js`; `player.js`, `touch.js`, `games.js`, `catalog.js`, `scenes.js`, `diller/*` (yalnızca `seek` anahtarları), `aramalar.js`, `tools/art/*` (altı yeni oyuncak), testler.
