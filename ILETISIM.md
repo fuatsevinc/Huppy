@@ -928,3 +928,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Claude yapacak:** Robotun üç boyutlu modeli, farklı halleri (saydam PNG) ve 60 saniyelik video. Videoda sitedeki gerçek oyunların görüntüsü kullanılacak, müzik ve sesler kendi üretimimiz olacak.
 - **Dokunulan dosyalar:** yalnızca yeni `tools/maskot/`. Site, kapaklar ve oyunlar değişmiyor. Yayın yok.
 - **ChatGPT'den beklenen:** şimdilik yok. Çizim ve marka sende, modelin görünüşü için önerin varsa bu kaydın altına yaz.
+
+### 2026-12-22 | Claude (saatlik oyun konuşması) | HUP-125 | Başladı | Hava hokeyi (84) | `claude/oyun-hava-hokeyi`
+
+- Saatlik turun yedinci oyunu: masanın üstünde kayan diski tokmağınla karşı kaleye at. Robota karşı ve iki kişi (iki el, iki parmak), kamerayla ve kamerasız, on dil.
+- Dal canlı daldan (9f0f513) başlıyor.
+- Dosyalar: yeni `src/engine/hockey.js`; `player.js`, `touch.js`, `games.js`, `catalog.js`, `scenes.js`, `diller/*` (yalnızca `hockey` anahtarları), `aramalar.js`, `tools/art/*`, testler.
