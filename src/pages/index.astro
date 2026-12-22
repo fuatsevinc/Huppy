@@ -22,7 +22,7 @@ const BANDS = { beden: ['#ff7a5c'], hizli: ['#8fd3ff'], muzik: ['#d9c2ff'], zihi
     </div>
     <div class="wall-title"><h2>Oyunlar</h2><button id="motion" type="button" hidden>Hareketi durdur</button></div>
     <ul class="wall">{wall.map((g, i) => <li style={`--d:${area(DESK[i])};--m:${area(PHONE[i])}`} class:list={{ big: i < 6 }}>
-      <a class="sq" href={`/oyun/${g.slug}/`}>{i === 0 ? <canvas id="tanitim" aria-hidden="true"></canvas> : <img data-game={g.id} src={`/kapaklar/${g.slug}-kare.webp?v=2`} width="640" height="640" alt="" loading="eager">}<span>{g.name}</span></a></li>)}</ul>
+      <a class="sq" href={`/oyun/${g.slug}/`}><img data-game={i===0?undefined:g.id} src={`/kapaklar/${g.slug}-kare.webp?v=3`} width="640" height="640" alt="" loading="eager">{i===0 && <canvas id="tanitim" aria-hidden="true"></canvas>}<span>{g.name}</span></a></li>)}</ul>
   </div></section>
   <Row id="one-cikan" title="Öne çıkan oyunlar" note="Başlamak için en iyileri" color="#2a1f4a" dark games={front} />
   <div class="wrap"><AdSlot slot="home" /></div>
