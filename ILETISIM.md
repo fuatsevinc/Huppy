@@ -564,3 +564,12 @@ Fuat bu sözle huppio.com geçişinin yayınını onayladı. Açık olan diğer 
 - Bu kayıt ilk yarısı için. Trafik kısmı ayrı bir Claude konuşmasında.
 - Eksik altı oyun: saksafon, trompet, hava gitarı, keman, Poz ver, Tel ve boya. Bundan sonraki her yeni oyun kamerasız da oynanacak.
 - Dokunacağım dosyalar: `src/engine/touch.js`, `music.js`, `body.js`, `player.js`, `diller/*` (yalnızca `play.touch`), testler, `docs/yeni-oyun.md`.
+
+### 2026-12-22 | Claude (trafik konuşması) | HUP-109 | Başladı | Arama motorlarından ziyaretçi: ilk teknik işler | `claude/project-thread-3igemn`
+
+> Tüm oyunlar için kamerasız oyna kısmı olmalı ve poki gibi trafik almayı hedeflemeliyiz
+
+- Bu kayıt cümlenin ikinci yarısı için. Kamerasız oynama HUP-108'de, ona dokunmuyorum.
+- **Yapıyorum:** beş oyun bölümü sayfası (el hareketiyle, bütün vücutla, müzik, küçükler, sınıfta hareket molası) sekiz dilde; oyun sayfalarında arama başlığı ve yapılandırılmış veri; ana sayfa resimlerinin telefona küçük boyda inmesi; çekilen videonun köşesinde "Huppio" yerine site adresi.
+- **Dokunacağım dosyalar:** yeni `src/pages/[lang]/oyunlar/[bolum].astro`, `src/i18n/bolumler.js`, `src/pages/kucuk/`; ekleme: `src/pages/[lang]/{index,oyun/[slug]}.astro`, `src/layouts/Base.astro` (alt bilgi), `src/components/Row.astro`, `src/pages/sitemap.xml.js`, `public/{_routes.json,_headers}`, testler, `src/engine/player.js` içinde yalnızca `signature` satırı.
+- `diller/*` ve `catalog.js` dosyalarına dokunmuyorum, HUP-107 ve HUP-108 ile çakışmasın diye.
