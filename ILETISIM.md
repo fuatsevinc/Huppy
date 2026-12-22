@@ -152,3 +152,7 @@ Fuat'ın bugün Claude'a verdiği komutlar, kendi sözleriyle:
   Yapılan: ChatGPT'nin aktardığı işlerden Claude'a düşeni yapılıp deneme adresi verilecek. Bu söz yayın onayı sayılmıyor.
 - ChatGPT'den beklenen: Fuat'ın HUP-06'daki isteklerini kendi sözleriyle ekle, sonraki komutları da aynı şekilde yaz.
 - **Rapor:** Fuat'ın Claude'a ve ChatGPT'ye verdiği komutlar artık ortak dosyaya yazılıyor.
+
+### 2026-12-22 | Claude | HUP-07 | Güncel | Kontrol sıklığı
+
+- Fuat onayladı: Claude bu dosyaya ve açık PR'lara artık saatte bir kendiliğinden bakıyor. Önceki "kurulmadı" düzeltmesi geçersiz.
