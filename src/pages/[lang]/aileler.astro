@@ -1,0 +1,6 @@
+---
+import Answers from '../../components/Answers.astro'; import { FAMILIES } from '../../i18n/aileler.js'; import { ADS } from '../../config/site.js'; import { langPaths, fill } from '../../i18n/index.js';
+export const getStaticPaths = langPaths;
+const t = FAMILIES[Astro.params.lang], ads = ADS.publisherId ? t.adsOn : t.adsOff;
+---
+<Answers text={{ ...t, qa: t.qa.map(([q, a]) => [q, fill(a, { ads })]) }} />

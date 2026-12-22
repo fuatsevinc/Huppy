@@ -1,0 +1,10 @@
+---
+// Oyun bölümlerine bağlantılar.
+import { groups, TEXTS } from '../i18n/bolumler.js';
+const { lang } = Astro.params, { current } = Astro.props;
+---
+<nav aria-label={TEXTS[lang].more}><ul>{groups(lang).filter(g => g.id !== current).map(g => <li><a href={g.url}>{g.name}</a></li>)}</ul></nav>
+<style>
+ul{display:flex;flex-wrap:wrap;gap:10px;margin:0;padding:0;list-style:none}
+a{display:flex;align-items:center;min-height:44px;padding:6px 18px;border-radius:22px;background:var(--ink);color:#fff;font-weight:600;font-size:16px;line-height:1.25;text-decoration:none}a:hover{background:#52219e}
+</style>

@@ -4,7 +4,7 @@ import '@fontsource/rubik/latin-600.css'; import '@fontsource/rubik/latin-ext-60
 import '@fontsource/rubik/latin-700.css'; import '@fontsource/rubik/latin-ext-700.css';
 import '@fontsource/rubik/latin-800.css'; import '@fontsource/rubik/latin-ext-800.css';
 import '../styles/site.css';
-import { SITE, ADS } from '../config/site.js'; import Languages from '../components/Languages.astro'; import { texts, bare, LANGS, INFO } from '../i18n/index.js';
+import { SITE, ADS } from '../config/site.js'; import Languages from '../components/Languages.astro'; import { texts, bare, LANGS, INFO } from '../i18n/index.js'; import { groups, TEXTS } from '../i18n/bolumler.js'; import { QUESTIONS } from '../i18n/sorular.js'; import { FAMILIES } from '../i18n/aileler.js';
 const { lang } = Astro.params, { site, ui } = texts(lang), to = p => `/${lang}${p}`;
 const { title, description = site.description, image = `/og/${lang}.jpg`, wide = false, schema = null, noindex = false } = Astro.props;
 const full = title ? `${title} | ${SITE.name}` : `${SITE.name}: ${site.title}`;
@@ -41,7 +41,8 @@ const nav = [[to('/'), ui.games], [to('/tv/'), ui.tv], [to('/nasil-calisir/'), u
 <slot />
 {!wide && <footer class="end"><div class="wrap">
   <div class="first"><a class="logo" href={to('/')}><img src="/huppio/logo.webp" width="144" height="48" alt={SITE.name} /></a><p>{ui.footNote}</p></div>
-  <ul><li><a href={to('/#oyunlar')}>{ui.allGames}</a></li><li><a href={to('/tv/')}>{ui.playOnTv}</a></li><li><a href={to('/nasil-calisir/')}>{ui.how}</a></li><li><a href={to('/hakkinda/')}>{ui.about}</a></li></ul>
+  <ul><li><a href={to('/#oyunlar')}>{ui.allGames}</a></li><li><a href={to('/tv/')}>{ui.playOnTv}</a></li><li><a href={to('/nasil-calisir/')}>{ui.how}</a></li><li><a href={to('/sorular/')}>{QUESTIONS[lang].title}</a></li><li><a href={to('/aileler/')}>{FAMILIES[lang].name}</a></li><li><a href={to('/hakkinda/')}>{ui.about}</a></li></ul>
+  <ul aria-label={TEXTS[lang].more}>{groups(lang).map(g => <li><a href={g.url}>{g.name}</a></li>)}</ul>
   <ul><li><a href={to('/impressum/')}>{ui.imprint}</a></li><li><a href={to('/gizlilik/')}>{ui.privacy}</a></li><li><a href={to('/cerezler/')}>{ui.cookies}</a></li><li><a href={to('/kosullar/')}>{ui.terms}</a></li>{showConsent && <li><button data-izin-ac>{ui.cookiePrefs}</button></li>}</ul>
 </div></footer>}
 {showConsent && !wide && <section id="izin" aria-label={ui.consent} hidden>

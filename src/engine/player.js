@@ -165,7 +165,8 @@ function finishFrame(now) {
   if (!touch) handButtons(now);
 }
 // Paylaşılan videolarda sitenin adı görünür.
-function signature() { ox.font = `700 ${U * .036}px Rubik,system-ui,sans-serif`; ox.textAlign = 'right'; ox.textBaseline = 'alphabetic'; ox.lineJoin = 'round'; ox.lineWidth = U * .008; ox.strokeStyle = '#1c1430'; ox.strokeText(SITE.name, W - U * .03, H - U * .03); ox.fillStyle = '#ffcb2e'; ox.fillText(SITE.name, W - U * .03, H - U * .03); }
+const ADDRESS = SITE.url ? new URL(SITE.url).host : SITE.name;   // videoyu gören siteyi bulsun
+function signature() { ox.font = `700 ${U * .036}px Rubik,system-ui,sans-serif`; ox.textAlign = 'right'; ox.textBaseline = 'alphabetic'; ox.lineJoin = 'round'; ox.lineWidth = U * .008; ox.strokeStyle = '#1c1430'; ox.strokeText(ADDRESS, W - U * .03, H - U * .03); ox.fillStyle = '#ffcb2e'; ox.fillText(ADDRESS, W - U * .03, H - U * .03); }
 const clock = ms => { const s = ms / 1000 | 0; return (s / 60 | 0) + ':' + String(s % 60).padStart(2, '0'); };
 
 // Kamerasız "Tel ve boya".
