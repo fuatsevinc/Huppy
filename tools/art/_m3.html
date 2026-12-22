@@ -1,4 +1,0 @@
-<!doctype html><meta charset=utf-8><script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script><body style="margin:0;background:#8d8f95"><script type="module">
-import {Stage} from '/src/engine/stage3d.js';
-window.go=(list)=>{document.body.innerHTML='';const c=document.createElement('canvas');c.width=1500;c.height=Math.ceil(list.length/3)*620;const x=c.getContext('2d');x.fillStyle='#8d8f95';x.fillRect(0,0,c.width,c.height);document.body.append(c);const S=new Stage(500,620);list.forEach(([n,k,a,b,s,yaw,pit,pr],i)=>{S.use(n,k);S.pose(a,b,s,yaw,pit);S.press(pr||[],1);x.drawImage(S.render(),i%3*500,(i/3|0)*620)});return c.toDataURL('image/jpeg',.9)}
-</script>

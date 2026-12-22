@@ -1,0 +1,5 @@
+{
+  "version": 1,
+  "include": ["/", "/tv/*", "/oyun/*", "/nasil-calisir/*", "/hakkinda/*", "/impressum/*", "/gizlilik/*", "/cerezler/*", "/kosullar/*"],
+  "exclude": []
+}

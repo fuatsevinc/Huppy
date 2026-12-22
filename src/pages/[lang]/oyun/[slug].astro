@@ -1,0 +1,36 @@
+---
+import Base from '../../../layouts/Base.astro'; import GameTile from '../../../components/GameTile.astro'; import AdSlot from '../../../components/AdSlot.astro'; import Player from '../../../components/Player.astro'; import Start from '../../../components/Start.astro';
+import { catalog, CATALOG } from '../../../data/catalog.js'; import { SITE } from '../../../config/site.js'; import { texts, fill, LANGS } from '../../../i18n/index.js';
+export const getStaticPaths = () => LANGS.flatMap(lang => CATALOG.map(({ slug }) => ({ params: { lang, slug } })));
+const { lang, slug } = Astro.params, { ui } = texts(lang), games = catalog(lang), game = games.find(g => g.slug === slug);
+const others = games.filter(g => g !== game).sort((a, b) => (b.category === game.category) - (a.category === game.category)).slice(0, 6);
+const schema = { '@context': 'https://schema.org', '@type': 'VideoGame', name: game.name, description: game.about, inLanguage: lang, gamePlatform: ui.platform, applicationCategory: 'Game', operatingSystem: 'Web', offers: { '@type': 'Offer', price: 0, priceCurrency: 'EUR' }, ...(SITE.url && { url: `${SITE.url}/${lang}/oyun/${game.slug}/`, image: `${SITE.url}/kapaklar/${game.slug}.webp?v=2` }) };
+---
+<Base title={fill(ui.playName, { name: game.name })} description={`${game.how}. ${game.about}`} image={`/kapaklar/${game.slug}.webp?v=2`} schema={schema}>
+<main id="icerik">
+  <section class="stage" style={`--c:${game.color}`}><div class="wrap">
+    <img src={`/kapaklar/${game.slug}.webp?v=2`} width="720" height="480" alt="">
+    <div><h1>{game.name}</h1><p class="how">{game.how}.</p><p class="goal">{game.goal}{game.category === 'beden' && ` · ${ui.wholeBody}`}</p><Start />
+      <p class="safe">{ui.safe}</p></div>
+  </div></section>
+  <div class="wrap cols">
+    <article class="prose"><p class="lead">{game.about}</p>
+      <h2>{ui.howTo}</h2><ol>{game.steps.map(s => <li>{s}</li>)}</ol>
+      <h2>{ui.tips}</h2><ul>{game.tips.map(s => <li>{s}</li>)}</ul>
+      <h2>{ui.unseen}</h2><p>{game.category === 'beden' ? ui.unseenBody : ui.unseenHand} <a href={`/${lang}/nasil-calisir/`}>{ui.moreHelp}</a></p></article>
+    <AdSlot slot="game" kule />
+  </div>
+  <section class="wrap"><h2>{ui.nextGame}</h2><ul class="tiles">{others.map(g => <li><GameTile game={g} /></li>)}</ul></section>
+  <div class="wrap"><AdSlot slot="gameEnd" /></div>
+</main>
+<Player game={game.id} />
+</Base>
+<style>
+.stage{background:var(--c);color:#fff}
+.stage .wrap{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:20px 48px;align-items:center;padding-block:clamp(16px,3vw,40px)}
+.stage img{width:100%;height:auto;border-radius:24px;border:5px solid #fff}
+.how{font-size:20px;line-height:1.45;margin:12px 0}.goal{width:fit-content;background:#0004;border-radius:14px;padding:4px 14px;font-weight:600;margin-bottom:22px}
+.safe{font-size:15px;margin-top:16px}.stage :global(.btn){background:var(--sun);color:var(--ink);min-height:60px;border-radius:30px;font-size:19px}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 60px;padding-block:44px}.cols :global(.kule){width:300px;margin:110px 0 0;align-self:start}/* oyun düğmesinden en az 150 px uzak */.lead{font-size:20px;line-height:1.5}
+@media(max-width:820px){.stage .wrap,.cols{grid-template-columns:minmax(0,1fr)}.cols :global(.kule){width:100%;margin-top:28px}}
+</style>

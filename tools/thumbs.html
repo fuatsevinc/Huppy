@@ -5,13 +5,13 @@
 // Kapakları, oyun resimlerini, paylaşım görselini ve simgeleri üretir. Çizimler: tools/art/
 import { CATALOG } from '/src/data/catalog.js';
 import { spriteFile } from '/src/engine/games.js';
-import { SITE } from '/src/config/site.js';
+import { LANGS, texts } from '/src/i18n/index.js';
 import { cv } from './art/kit.js';
 import { PROPS, prop, ROLL, roll } from './art/props.js';
 import { cover, SQUARE } from './art/scenes.js';
 const fit = (c, w, h, sx = 0, sy = 0, sw = c.width, sh = c.height) => { const [k, x] = cv(w, h); x.imageSmoothingQuality = 'high'; x.drawImage(c, sx, sy, sw, sh, 0, 0, w, h); return k; };
 // Görsel ve metin ana sayfayla aynı kaynaklardan gelir.
-async function shareCard() {
+async function shareCard(lang) {
   const [canvas, x] = cv(1200, 630);
   const [logo, child] = await Promise.all(['logo', 'hero'].map(async name => {
     const img = new Image();
@@ -27,7 +27,7 @@ async function shareCard() {
   x.drawImage(logo, 42, 170, 492, 164);
   x.fillStyle = '#27114b';
   x.font = '800 48px Rubik';
-  x.fillText(SITE.tagline + '!', 48, 410, 485);
+  x.fillText(texts(lang).site.tagline + '!', 48, 410, 485);
   x.drawImage(child, 535, 95, 660, 440);
   return canvas;
 }
@@ -40,7 +40,7 @@ window.run = async (want = window.names) => {
     if (g) { const c = cover(n, prop), [ox, side] = SQUARE[n] || [600, 800]; out[`kapaklar/${g.slug}.webp`] = fit(c, 720, 480).toDataURL('image/webp', .86); out[`kapaklar/${g.slug}-kare.webp`] = fit(c, 640, 640, ox - side / 2, 800 - side, side, side).toDataURL('image/webp', .84); }
     else if (PROPS[n]) out[spriteFile(n)] = fit(prop(n, 4), 400, 400).toDataURL('image/webp', .88);
     else if (ROLL[n.slice(0, -4)] && n.endsWith('-tur')) out[spriteFile(n)] = roll(n.slice(0, -4)).toDataURL('image/webp', .86);
-    else if (n === 'og') out['og.jpg'] = (await shareCard()).toDataURL('image/jpeg', .85);
+    else if (n === 'og') for (const l of LANGS) out[`og/${l}.jpg`] = (await shareCard(l)).toDataURL('image/jpeg', .85);
     else { const i = new Image(); i.src = '/public/favicon.svg'; await i.decode(); for (const s of [192, 512]) { const [c, x] = cv(s, s); x.fillStyle = '#1c1430'; x.fillRect(0, 0, s, s); x.drawImage(i, 0, 0, s, s); out[`icon-${s}.png`] = c.toDataURL('image/png'); } }
   }
   return out;

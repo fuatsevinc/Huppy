@@ -1,0 +1,286 @@
+// Fransızca metinler. Anahtarların açıklaması tr.js içindedir.
+export default {
+  site: {
+    tagline: 'La manette, c’est toi',
+    title: 'des jeux à la caméra',
+    description: 'Des jeux gratuits dans ton navigateur, à jouer avec tes mains devant la caméra. Rien à télécharger, pas de manette.',
+  },
+  ui: {
+    skip: 'Aller au contenu', mainMenu: 'Menu principal', language: 'Langue',
+    games: 'Jeux', tv: 'Télé', how: 'Comment ça marche',
+    footNote: 'L’image de ta caméra ne quitte pas ton appareil. Le suivi des mains se fait dans ton navigateur.',
+    allGames: 'Tous les jeux', playOnTv: 'Jouer sur la télé', about: 'À propos et contact',
+    imprint: 'Mentions légales', privacy: 'Confidentialité', cookies: 'Cookies', terms: 'Conditions d’utilisation', cookiePrefs: 'Réglages des cookies',
+    consent: 'Consentement aux cookies', consentText: 'Les jeux sont gratuits et financés par la publicité. Si tu acceptes, Google utilise des cookies pour afficher des annonces. Si tu refuses, aucune publicité n’est chargée et les jeux marchent tout aussi bien. Si tu as moins de 16 ans, c’est à tes parents de choisir.',
+    consentMore: 'Détails', reject: 'Refuser', accept: 'Accepter',
+    ad: 'Publicité', ads: 'Publicités', adSample: 'Exemple : une annonce s’affichera ici',
+    hero: 'Allume ta caméra et joue avec les mains ou avec tout ton corps. Gratuit, rien à télécharger.',
+    motionStop: 'Arrêter l’animation', motionStart: 'Lancer l’animation',
+    featured: 'Jeux à découvrir', featuredNote: 'Les meilleurs pour commencer', back: 'Faire défiler en arrière', forward: 'Faire défiler en avant',
+    tvBand: 'Joue avec tout ton corps devant la télé', tvBandText: 'Branche un ordinateur avec caméra sur ta télé et recule. Tu choisis les jeux à distance avec la main ou avec les flèches du clavier.', tvBandButton: 'Affichage télé',
+    start: 'Allumer la caméra et jouer', playName: 'Jouer à {name}', free: 'Jeu libre', seconds: '{n} secondes', lives: '{n} vies', wholeBody: 'Tout ton corps doit être visible',
+    safe: 'Ton image reste sur ton appareil, elle ne nous est pas envoyée.', howTo: 'Comment jouer', tips: 'Astuces', unseen: 'Si la caméra ne te voit pas',
+    unseenBody: 'Place la caméra à hauteur de hanches et recule de deux ou trois mètres. Ta tête et tes pieds doivent être dans l’image. La lumière doit venir de devant, pas de derrière.',
+    unseenHand: 'Place la lumière devant toi, pas derrière, et reste à une longueur de bras de la caméra. Ta main doit être dans l’image.',
+    moreHelp: 'Plus d’aide', nextGame: 'Jeu suivant', platform: 'Navigateur web',
+    lost: 'Page introuvable', lostHead: 'Cette page n’existe pas', lostText: 'L’adresse a peut-être changé. Essaie plutôt :',
+  },
+  tv: {
+    description: 'Joue aux jeux à la caméra sur ta télé, à distance, avec la main ou la télécommande.',
+    head: 'Lève-toi et recule', lead: 'Place-toi à deux ou trois mètres pour qu’on voie tout ton corps. Appuie sur une image pour lancer le jeu. Tu peux aussi allumer la caméra et choisir à distance avec la main.',
+    open: 'Allumer la caméra', far: 'À jouer de loin', near: 'À jouer près de la caméra', connect: 'Comment brancher ma télé ?',
+    steps: ['Branche un ordinateur avec caméra sur la télé avec un câble HDMI.', 'Ouvre cette page dans le navigateur et passe en plein écran.', 'Pose la caméra au-dessus ou en dessous de la télé, tournée vers toi.'],
+    note: 'Sur la plupart des télés, le navigateur intégré ne peut pas ouvrir de caméra.',
+  },
+  play: {
+    again: 'Rejouer', other: 'Autre jeu', clear: 'Effacer', recStart: 'Commencer l’enregistrement', recStop: 'Arrêter l’enregistrement',
+    linesOn: 'Lignes dans la vidéo', linesOff: 'Lignes cachées', linesOnNote: 'Les lignes des mains et les échelles apparaissent aussi dans la vidéo.', linesOffNote: 'Les lignes des mains et les échelles ne sont visibles que pour toi.',
+    pick: 'Choisis un jeu', pickNote: 'Touche, utilise la télécommande ou garde ton doigt sur un jeu.', games: 'Jeux', close: 'Fermer', best: 'Ton record : {n}',
+    mute: 'Couper le son', unmute: 'Activer le son', full: 'Plein écran', exit: 'Quitter le jeu',
+    share: 'Partager', save: 'Télécharger la vidéo', back: 'Retour au jeu', social: 'Partager sur les réseaux sociaux', upload: 'Publier ici :',
+    camAsk: 'Demande d’accès à la caméra…', camNone: 'Aucune caméra trouvée sur cet appareil. Essaie avec un téléphone, une tablette ou un ordinateur qui en a une.', camBusy: 'Une autre application utilise la caméra. Ferme-la et réessaie.',
+    camFail: 'Impossible d’ouvrir la caméra. Autorise-la dans la barre d’adresse du navigateur. Si tu as ouvert le lien dans une application, ouvre-le dans Safari ou Chrome.',
+    trackFirst: 'Chargement du suivi des mouvements (la première fois seulement)…', preparing: 'Préparation…', trackFail: 'Le suivi des mouvements n’a pas pu être chargé. Vérifie ta connexion et réessaie.', trackWait: 'Chargement du suivi des mouvements…', loadFail: 'Échec du chargement. Vérifie ta connexion et choisis à nouveau le jeu.',
+    objFail: 'La reconnaissance d’objets n’a pas pu être chargée. Tu peux quand même tendre des cordes.', paintFail: 'Colorier des objets ne marche pas sur cet appareil, mais tu peux tendre des cordes.', objWait: 'La reconnaissance d’objets se charge, réessaie dans un instant.', objMiss: 'Je n’ai pas pu isoler l’objet. Rapproche-le et montre son milieu.', objGone: 'L’objet est sorti de l’image.', sizeSet: 'Taille fixée.',
+    hintPoint: 'Montre un objet avec l’index et attends', hintPinch: 'Pince avec les deux mains, écarte-les et lâche : une corde reste en l’air', hintScale: 'Choisis la couleur à droite et la taille à gauche', hintString: 'Touche les cordes du doigt ; montre un objet ou une corde pour voir les échelles', percent: '{n} %',
+    noRec: 'Ce navigateur ne permet pas d’enregistrer des vidéos.', permit: 'S’il y a d’autres personnes dans la vidéo, demande-leur avant de la partager.', webm: 'Ce navigateur enregistre en WebM, un format refusé par certains réseaux sociaux. Avec une version récente de Safari ou Chrome, tu auras du MP4.',
+    shareFail: 'L’écran de partage ne s’est pas ouvert, la vidéo a été téléchargée. Tu peux la choisir depuis l’application pour la partager.', saved: 'Vidéo téléchargée.', savedOpen: 'Vidéo téléchargée. {name} s’est ouvert dans un nouvel onglet. Choisis-y la vidéo du dossier Téléchargements.',
+    adBreak: 'Exemple : la publicité plein écran entre deux jeux s’affichera ici', adGo: 'Continuer',
+    handShow: 'Montre ta main à la caméra', handWait: 'Montre ta main, le jeu t’attend', level: 'Niveau {n}', missed: 'Raté', series: '{n} d’affilée !',
+    record: 'Nouveau record !', over: 'Partie terminée', toStar: 'Encore {p} pour l’étoile {n}', allStars: 'Les trois étoiles sont à toi', longest: 'Meilleure série : {n}',
+    notes: ['Do', 'Ré', 'Mi', 'Fa', 'Sol', 'La', 'Si'],
+    watch: 'Regarde', turn: 'À toi', rewatch: 'Regarde encore', bravo: 'Bravo !',
+    rpsCount: ['Pierre', 'Feuille', 'Ciseaux', 'Montre !'], rpsResult: ['Égalité', 'Gagné !', 'Perdu'], rpsHand: 'Montre ta main', you: 'Toi', computer: 'Ordinateur',
+    bodyLost: 'Je ne te vois plus, reviens', bodyFront: 'Place-toi devant la caméra', bodyFeet: 'Recule, on doit voir tes pieds', bodyHead: 'Recule, on doit voir ta tête', bodyRight: 'Un peu à droite', bodyLeft: 'Un peu à gauche', bodyNear: 'Approche-toi un peu', bodyGood: 'Parfait, reste comme ça',
+    goal: 'But !', hit: 'Touché !', jump: 'Saute', duck: 'Baisse-toi', goRight: 'À droite', goLeft: 'À gauche', punch: 'Poing', kick: 'Pied',
+    modes: 'Comment veux-tu jouer ?', version: 'Version : {name}', film: 'Jouer et filmer', filmEnd: 'Terminer et partager', bothHands: 'Montre tes deux mains pour tenir l’instrument', otherHand: 'Montre aussi l’autre main', tuneDone: 'Bravo, tu peux recommencer', perfect: 'Parfait', good: 'Bien',
+    songs: { jingle: 'Jingle Bells', nese: 'Hymne à la joie', yildiz: 'Ah ! vous dirai-je, maman', saints: 'When the Saints', elise: 'La Lettre à Élise', turk: 'Marche turque', cancan: 'Cancan', jacques: 'Frère Jacques' },
+    versions: {
+      sax: { title: 'Ton saxophone', alto: 'Doré', soprano: 'Argenté, son aigu', bariton: 'Violet, son grave', serbest: 'Jeu libre', gercek: 'Vrais doigtés' },
+      trumpet: { title: 'Ta trompette', altin: 'Dorée', gumus: 'Argentée, son doux', kirmizi: 'Rouge, son éclatant', serbest: 'Jeu libre', gercek: 'Vrais pistons' },
+      guitar: { title: 'Ton instrument', akustik: 'Guitare acoustique', elektro: 'Guitare électrique', baglama: 'Baglama', ukulele: 'Ukulélé', serbest: 'Jouer des accords', tek: 'Corde par corde' },
+      violin: { title: 'Ton violon', klasik: 'Classique', elektro: 'Électrique', cocuk: 'Rose, son aigu', neseli: 'Notes joyeuses', duygulu: 'Notes tendres', dogu: 'Notes orientales' },
+      beat: { title: 'Difficulté', kolay: 'Facile', orta: 'Moyen', zor: 'Difficile' },
+      drums: { rock: 'Rock', elektronik: 'Électronique', dunya: 'Darbouka et tambourin' },
+      piano: { piyano: 'Piano', kutu: 'Boîte à musique', org: 'Orgue', marimba: 'Marimba', ogren: 'Apprendre la petite étoile' },
+      wave: { sihir: 'Magique', flut: 'Flûte', uzay: 'Espace', koro: 'Chœur' },
+    },
+  },
+  categories: {
+    beden: { name: 'Avec tout ton corps', note: 'Lève-toi et recule de deux ou trois mètres' },
+    hizli: { name: 'Jeux rapides', note: 'Contre la montre, garde tes vies' },
+    muzik: { name: 'Musique dans les airs', note: 'Joue sans rien toucher' },
+    zihin: { name: 'Réfléchis et crée', note: 'Mémorise, devine, dessine dans l’air' },
+  },
+  games: {
+    kick: {
+      name: 'Jongles au pied', how: 'Garde le ballon en l’air avec les pieds, les genoux et la tête',
+      about: 'Le ballon tombe et tu le gardes en l’air avec le pied, le genou ou la tête. Chaque rebond vaut 1 point, une tête en vaut 2. S’il touche le sol trois fois, la partie est finie.',
+      steps: ['Recule jusqu’à ce qu’on te voie de la tête aux pieds.', 'Quand le ballon descend, lève le pied pour passer dessous.', 'Continue à jongler sans laisser tomber le ballon.'],
+      tips: ['Lever doucement le pied suffit, pas besoin de frapper fort.', 'Fais un pas vers l’endroit où le ballon tombe.', 'Un pied immobile donne un rebond faible et aucun point.'],
+    },
+    keeper: {
+      name: 'Gardien de but', how: 'Arrête les ballons avec les mains, les pieds et le corps',
+      about: 'Tu es dans le but et les ballons arrivent sur toi. Tends la main, le pied ou le corps vers l’anneau et arrête le tir. Au troisième but encaissé, la partie est finie.',
+      steps: ['Place-toi au milieu du but.', 'Regarde l’anneau : il montre où le ballon va arriver.', 'Tends le bras ou la jambe avant que l’anneau se referme.'],
+      tips: ['Quand l’anneau devient rouge, le ballon arrive.', 'Reviens au milieu après chaque arrêt.', 'Pour les ballons bas, tends le pied au lieu de te pencher.'],
+    },
+    dodge: {
+      name: 'Saute et baisse-toi', how: 'Saute l’obstacle bas, passe sous l’obstacle haut',
+      about: 'Des obstacles arrivent sur toi. L’orange est bas, tu sautes. Le bleu est haut, tu te baisses. Quand un mur violet arrive, va du côté libre.',
+      steps: ['Suis les mots à l’écran : Saute, Baisse-toi, À droite, À gauche.', 'Fais le mouvement quand l’obstacle est juste devant toi.', 'Si tu es touché trois fois, la partie est finie.'],
+      tips: ['Pas trop tôt : saute quand l’obstacle devient grand.', 'Pour te baisser, plie les genoux, pas le dos.', 'Joue avec des chaussures, sur un sol qui ne glisse pas.'],
+    },
+    fight: {
+      name: 'Poings et pieds', how: 'Frappe les cibles rouges du poing, les bleues du pied',
+      about: 'Des cibles apparaissent autour de toi. Frappe les rouges avec le poing et les bleues avec le pied. Combien en toucheras-tu en 60 secondes ?',
+      steps: ['Frappe vite la cible rouge avec la main.', 'Frappe la cible bleue avec le pied.', 'Arrive avant la fin du cercle jaune.'],
+      tips: ['Une cible touchée vite vaut 2 points. Chaque cinquième coup d’affilée ajoute 3 points.', 'Un geste lent ne compte pas.', 'Range ce qui est devant toi et garde une longueur de bras de libre tout autour.'],
+    },
+    pose: {
+      name: 'Prends la pose', how: 'Imite la pose du personnage à l’écran',
+      about: 'Le personnage sur le côté montre une pose et tu l’imites. Chaque bras ou jambe bien placé devient vert. Quand tout est vert, tu marques.',
+      steps: ['Regarde la pose du personnage.', 'Pense à un miroir : le bras à droite du personnage est celui que tu vois à droite de l’écran.', 'Quand tout est vert, reste ainsi une demi-seconde.'],
+      tips: ['Si tu trouves vite, tu gagnes 3 points.', 'Cherche la partie qui n’est pas verte et corrige seulement celle-là.', 'Tends bien les bras.'],
+    },
+    pop: {
+      name: 'Éclate-ballons', how: 'Touche les ballons du bout des doigts',
+      about: 'Les ballons montent du bas de l’écran et tu les fais éclater du bout des doigts. Tu as 45 secondes et ils vont de plus en plus vite.',
+      steps: ['Place-toi devant la caméra, les mains dans l’image.', 'Touche un ballon avec le bout de n’importe quel doigt.', 'Éclates-en le plus possible avant la fin du temps.'],
+      tips: ['Les ballons dorés marqués +5 filent plus vite, vise-les d’abord.', 'Chaque cinquième ballon éclaté sans pause ajoute 3 points.', 'Tes cinq doigts comptent : main ouverte, tu couvres plus de place.', 'Utilise les deux mains, une pour chaque moitié de l’écran.'],
+    },
+    catch: {
+      name: 'Attrape-fruits', how: 'Attrape les fruits qui tombent, évite les bombes',
+      about: 'Il pleut des fruits et tu les attrapes en l’air avec les mains. Des bombes tombent aussi : si tu en touches une, tu perds 5 points.',
+      steps: ['Montre tes deux mains à la caméra.', 'Touche les fruits qui tombent, 1 point chacun.', 'Retire ta main quand une bombe arrive.'],
+      tips: ['Une étoile vaut 5 points. Chaque cinquième prise sans pause ajoute 3 points.', 'Le jeu accélère pendant 60 secondes ; vers la fin, attends au milieu de l’écran.', 'Ta paume compte aussi, pas seulement le bout des doigts.'],
+    },
+    slice: {
+      name: 'Coupe-fruits', how: 'Passe vite le doigt et coupe les fruits en deux',
+      about: 'Les fruits s’envolent et tu les coupes en deux avec l’index, comme avec une épée. Chaque fruit manqué coûte une vie, tu en as trois.',
+      steps: ['Tends l’index.', 'Passe sur le fruit d’un geste rapide. Un geste lent ne coupe pas.', 'Ne touche pas la bombe, elle coûte aussi une vie.'],
+      tips: ['Les fruits coupés l’un après l’autre valent 2 points.', 'Tout en haut, le fruit s’arrête presque : c’est le moment le plus facile.', 'Bouge le poignet plutôt que le bras, tu te fatigueras moins.'],
+    },
+    mole: {
+      name: 'Tape-taupes', how: 'Tape les taupes, laisse le hérisson tranquille',
+      about: 'Une taupe sort de l’un des six trous et se cache aussitôt. Touche-la du doigt avant qu’elle disparaisse, mais pas le hérisson.',
+      steps: ['Garde les mains prêtes au-dessus des trous.', 'Touche la taupe du bout du doigt, 1 point.', 'Le hérisson fait perdre 3 points : si tu le vois, attends.'],
+      tips: ['Une taupe dorée vaut 5 points. Chaque cinquième taupe touchée sans pause ajoute 3 points.', 'Ne laisse pas la main dans un trou : le coup compte quand elle y entre.', 'Vers la fin des 45 secondes, les taupes restent moins longtemps.'],
+    },
+    ball: {
+      name: 'Balle en l’air', how: 'Garde la balle en l’air du bout des doigts',
+      about: 'La balle tombe et tu la gardes en l’air en la frappant par-dessous avec les doigts. Chaque rebond vaut 1 point. Si elle tombe trois fois, la partie est finie.',
+      steps: ['Place ta main sous la balle.', 'Touche-la du bout des doigts, par-dessous ou sur le côté.', 'Rattrape-la avant qu’elle touche le sol.'],
+      tips: ['Place-toi bien dessous : touchée sur le côté, la balle s’échappe.', 'Un coup rapide vers le haut l’envoie plus haut et te donne du temps.', 'Plus tu as de points, plus la balle tombe vite.'],
+    },
+    pong: {
+      name: 'Tennis aérien', how: 'Déplace la raquette avec la main, ne rate pas la balle',
+      about: 'La raquette suit ta main. Renvoie la balle, vise le coin et passe la raquette de l’ordinateur.',
+      steps: ['Bouge la main à gauche et à droite, la raquette jaune te suit.', 'Chaque renvoi vaut 1 point.', 'Si la balle passe l’adversaire, tu gagnes 5 points.'],
+      tips: ['Avec le bord de la raquette, la balle part plus en biais.', 'Fais glisser la main en frappant pour diriger la balle.', 'La balle accélère à chaque coup, pense à revenir au milieu.'],
+    },
+    sax: {
+      name: 'Saxophone', how: 'Tiens le saxophone à deux mains et plie les doigts pour appuyer sur les clés',
+      about: 'Un saxophone en 3D se place entre tes mains, tourne et s’incline avec elles. Plie un doigt : la clé dessous s’abaisse et le son sort.',
+      steps: ['Place-toi à une longueur de bras de la caméra, une main au-dessus de l’autre. La main du haut joue les clés du haut, celle du bas les clés du bas.', 'Plie l’index, le majeur et l’annulaire un par un. Chaque doigt est une clé.', 'Avec le bouton de version, choisis le jeu libre, les vrais doigtés ou une mélodie.'],
+      tips: ['Dans les mélodies, peu importe le doigt : chaque appui joue la note suivante.', 'Plie bien le doigt jusqu’au bout, un doigt à moitié plié n’est pas toujours détecté.', 'Garde le doigt plié pour tenir la note.'],
+    },
+    trumpet: {
+      name: 'Trompette', how: 'Tiens la trompette à deux mains et appuie sur les pistons avec trois doigts',
+      about: 'Tu tiens une trompette en 3D à deux mains. Trois doigts de la main à gauche appuient sur les trois pistons, et lever le pavillon rend le son plus aigu.',
+      steps: ['Montre tes deux mains côte à côte, la trompette se place entre elles.', 'Plie l’index, le majeur et l’annulaire de la main à gauche pour appuyer sur les pistons.', 'Lève la main à droite : le pavillon monte et le son devient plus aigu.'],
+      tips: ['En jeu libre, sept combinaisons de doigts donnent sept notes.', 'Avec les vrais pistons, ferme le poing à droite pour souffler.', 'Dans les mélodies, peu importe le doigt utilisé.'],
+    },
+    guitar: {
+      name: 'Guitare imaginaire', how: 'Tiens le manche d’une main et passe l’autre sur les cordes',
+      about: 'Choisis une guitare acoustique, une guitare électrique, un baglama ou un ukulélé. Une main glisse sur le manche pour choisir l’accord, l’autre gratte les cordes.',
+      steps: ['Montre tes deux mains, l’instrument se place entre elles.', 'Fais glisser la main à gauche le long du manche, des points de couleur montrent l’accord.', 'Passe la main à droite de haut en bas sur les cordes.'],
+      tips: ['Un geste rapide sonne plus fort.', 'Dans les mélodies, chaque geste joue la note suivante.', 'Pour jouer corde par corde, choisis cette version et bouge la main lentement.'],
+    },
+    violin: {
+      name: 'Violon', how: 'Tiens le manche d’une main et tire l’archet de l’autre',
+      about: 'Le violon est dans la main à gauche, l’archet dans la main à droite. Il sonne quand l’archet bouge, et plus fort quand tu vas vite. Les doigts sur le manche changent la note.',
+      steps: ['Lève la main à gauche, le violon s’y installe.', 'Fais aller et venir la main à droite, l’archet glisse sur les cordes.', 'Plie un par un les doigts de la main à gauche pour changer de note.'],
+      tips: ['Si l’archet s’arrête, le son s’arrête.', 'Dans les mélodies, chaque changement de sens de l’archet joue la note suivante.', 'Les longs coups d’archet réguliers sonnent le mieux.'],
+    },
+    beat: {
+      name: 'Pluie de rythmes', how: 'Frappe l’anneau quand la balle arrive',
+      about: 'Des balles tombent en musique sur quatre anneaux. Frappe l’anneau juste quand la balle arrive et la note de la mélodie sonne. Il y a huit mélodies et trois niveaux.',
+      steps: ['Choisis ta mélodie et la difficulté.', 'Regarde vers quel anneau tombe la balle.', 'Frappe quand la balle est dans l’anneau. Pile au bon moment : 2 points, presque : 1 point.'],
+      tips: ['Garde la main hors de l’anneau, le coup compte quand elle y entre.', 'Écoute la musique, les balles tombent sur le rythme.', 'Chaque cinquième coup réussi d’affilée ajoute 3 points.'],
+    },
+    drums: {
+      name: 'Batterie', how: 'Frappe les tambours et les cymbales avec les doigts',
+      about: 'Caisse claire, toms, grosse caisse et cymbales flottent devant toi. Pas besoin de baguettes, tu joues avec les doigts.',
+      steps: ['Éloigne-toi un peu de la caméra pour bouger librement les deux mains.', 'Abaisse les doigts sur un tambour ou une cymbale.', 'Appuie sur le bouton d’enregistrement et filme ce que tu joues.'],
+      tips: ['Un coup rapide sonne plus fort.', 'Commence simplement : grosse caisse, cymbale, caisse claire, cymbale.', 'Pour frapper encore le même tambour, relève un peu la main puis abaisse-la.'],
+    },
+    piano: {
+      name: 'Piano', how: 'Touche les touches du bout des doigts',
+      about: 'Des touches colorées s’alignent à l’écran et sonnent quand ton doigt les touche. Tourne ton téléphone à l’horizontale pour avoir dix touches au lieu de sept.',
+      steps: ['Tiens ta main au-dessus des touches.', 'Abaisse un doigt sur une touche.', 'Le nom des notes est écrit sur les touches.'],
+      tips: ['Commence avec un doigt, puis ajoute l’autre main.', 'Ta première mélodie : Do Do Sol Sol La La Sol.', 'Tu peux aussi glisser d’une touche à l’autre.'],
+    },
+    wave: {
+      name: 'Son magique', how: 'Lève la main pour les aigus, écarte les doigts pour le volume',
+      about: 'La hauteur de ta main donne la note, l’écart entre le pouce et l’index donne le volume. Avec deux mains, tu produis deux sons.',
+      steps: ['Montre une main à la caméra.', 'Monte-la pour un son aigu, descends-la pour un son grave.', 'Écarte le pouce et l’index pour jouer plus fort. Rapproche-les pour le silence.'],
+      tips: ['Les notes vont toujours ensemble, difficile de jouer faux.', 'Tiens une longue note d’une main et joue une mélodie de l’autre.', 'Les gestes lents sonnent mieux.'],
+    },
+    simon: {
+      name: 'Mémoire des couleurs', how: 'Répète les couleurs dans le même ordre',
+      about: 'Quatre couleurs s’allument l’une après l’autre et tu répètes l’ordre avec les mains. À chaque tour, une couleur s’ajoute.',
+      steps: ['Regarde les couleurs s’allumer et retiens l’ordre.', 'Quand « À toi » s’affiche, touche les couleurs dans le même ordre.', 'Chaque tour réussi rapporte autant de points que la suite a de couleurs.'],
+      tips: ['Chaque couleur a son propre son : retiens la suite comme une mélodie.', 'Répète les couleurs dans ta tête.', 'Si tu attends 7 secondes, le tour est perdu.'],
+    },
+    rps: {
+      name: 'Pierre feuille ciseaux', how: 'Compte jusqu’à trois, montre ta main, bats l’ordinateur',
+      about: 'Le célèbre pierre feuille ciseaux, contre l’ordinateur. On compte jusqu’à trois et la caméra reconnaît la forme de ta main.',
+      steps: ['Tends ta main vers la caméra.', 'À la fin du compte, fais pierre, feuille ou ciseaux.', 'Chaque manche gagnée vaut 1 point. Au bout de trois défaites, la partie est finie.'],
+      tips: ['La petite image en bas montre ce que la caméra voit dans ta main en ce moment.', 'Pour les ciseaux, ouvre seulement deux doigts et ferme bien les autres.', 'Une égalité ne coûte pas de vie.'],
+    },
+    free: {
+      name: 'Cordes et couleurs', how: 'Tends des cordes dans l’air, colorie des objets',
+      about: 'Tends des cordes lumineuses dans l’air avec les deux mains et joue-en du doigt. Tu peux aussi montrer un objet de la pièce pour changer sa couleur et sa taille.',
+      steps: ['Pince avec les deux mains, écarte-les et lâche : une corde reste en l’air.', 'Touche la corde du doigt pour la faire sonner.', 'Montre un objet avec l’index et attends. L’échelle de droite change sa couleur, celle de gauche sa taille.'],
+      tips: ['Une corde courte sonne aigu, une longue sonne grave.', 'Les objets d’une seule couleur, bien visibles sur le fond, marchent le mieux : tasse, coussin, balle.', 'Le fichier de reconnaissance d’objets se télécharge la première fois, cela peut prendre quelques secondes.'],
+    },
+  },
+  pages: {
+    how: {
+      title: 'Comment ça marche', description: 'Comment fonctionnent les jeux à la caméra, sur quels appareils, et que faire si la caméra ne s’ouvre pas.',
+      html: `<p>Tu choisis un jeu et tu allumes ta caméra. Le navigateur repère dans l’image 21 points sur ta main et tes doigts, ou 33 points sur ton corps dans les jeux où tu bouges tout entier, et le jeu suit ces points. Tout se passe sur ton appareil. L’image de la caméra n’est pas envoyée sur Internet.</p>
+<h2>Avant de commencer</h2>
+<ul><li>Éclaire ton visage et tes mains, sans fenêtre lumineuse derrière toi.</li><li>Pose ton téléphone contre quelque chose, ne le tiens pas.</li><li>Pour les jeux de mains, reste entre une longueur de bras et un mètre de la caméra.</li><li>Pour les jeux avec tout le corps et sur la télé, recule de deux ou trois mètres. Ta tête et tes pieds doivent être visibles.</li><li>Vérifie qu’il n’y a rien autour de toi que tes bras pourraient heurter.</li></ul>
+<h2>Sur quels appareils</h2>
+<p>Sur les téléphones, tablettes et ordinateurs avec caméra frontale, dans une version récente de Safari, Chrome ou Edge. Le premier jeu télécharge environ 19 Mo pour le suivi des mouvements, les suivants s’ouvrent tout de suite.</p>
+<h2>Si la caméra ne s’ouvre pas</h2>
+<ul><li><strong>Si tu ne l’as pas autorisée :</strong> touche le cadenas ou l’icône de réglages dans la barre d’adresse, autorise la caméra et recharge la page.</li><li><strong>Si tu as ouvert le lien dans une autre application :</strong> le navigateur intégré des réseaux sociaux ne peut souvent pas ouvrir la caméra. Copie le lien et ouvre-le dans Safari ou Chrome.</li><li><strong>Si un autre programme utilise la caméra :</strong> ferme ton application d’appel vidéo.</li></ul>
+<h2>Filmer une vidéo</h2>
+<p>Pendant le jeu, appuie sur le bouton rouge. Au premier enregistrement, l’accès au micro est demandé. Si tu refuses, la vidéo ne contient que le son du jeu. Elle reste sur ton appareil tant que tu ne la partages pas. Dans les jeux de musique, le micro reste coupé.</p>
+<h2>Partager la vidéo sur les réseaux sociaux</h2>
+<ul><li><strong>Sur un téléphone :</strong> appuie sur Partager et choisis une application installée comme Instagram, TikTok ou WhatsApp.</li><li><strong>Sur un ordinateur :</strong> appuie sur le nom du site. La vidéo se télécharge et le site s’ouvre dans un nouvel onglet. Choisis la vidéo téléchargée pour la publier.</li></ul>
+<h2>Pour les enfants</h2>
+<p>Les jeunes enfants doivent jouer près d’un adulte. Le visage de l’enfant peut être visible dans la vidéo, pensez-y avant de la partager.</p>`,
+    },
+    about: {
+      title: 'À propos', description: 'Qui fait ce site et comment nous joindre.',
+      html: `<p>{site} crée des jeux de navigateur qui se jouent sans manette ni clavier. Ce sont tes mains et ton corps qui jouent, la caméra te suit.</p>
+<p>Sur ton téléphone, tu joues avec les doigts ; devant la télé, avec tout ton corps. Notre but est de transformer les salons en terrains de jeu.</p>
+<h2>Contact</h2>
+<p>Pour les idées, les erreurs à signaler et les partenariats : {email}</p>
+<p>Les coordonnées complètes de l’exploitant figurent dans les <a href="/impressum/">mentions légales</a>.</p>`,
+    },
+    imprint: {
+      title: 'Mentions légales (Impressum)', description: 'Nom, adresse et coordonnées de l’exploitant du site.', intro: 'Identité et coordonnées de l’exploitant du site.',
+      rows: { owner: 'Exploitant', address: 'Adresse', email: 'E-mail', representative: 'Représenté par', phone: 'Téléphone', register: 'Inscription au registre', vat: 'Numéro de TVA ou d’entreprise' },
+    },
+    privacy: {
+      title: 'Confidentialité', description: 'Ce que devient l’image de ta caméra, quelles données sont traitées et comment exercer tes droits.',
+      html: `<p>Dernière mise à jour : {updated}</p>
+<p><strong>En bref :</strong> l’image de ta caméra, les points de tes mains et de ton corps, ta voix et tes vidéos ne quittent pas ton appareil. Il n’y a pas de compte, et nous ne demandons ni ton nom ni ton adresse e-mail.</p>
+<h2>Qui exploite ce site</h2>
+<p>Responsable du traitement : {owner}. Contact : {email}. L’adresse complète figure dans les <a href="/impressum/">mentions légales</a>.</p>
+<h2>Caméra et suivi des mouvements</h2>
+<p>La caméra s’ouvre seulement quand tu lances un jeu et que tu l’autorises, et elle se ferme quand tu quittes le jeu. À partir de l’image, 21 points de ta main, ou 33 points de ton corps dans les jeux avec tout le corps, sont repérés et utilisés dans le jeu. Cela se passe dans ton navigateur. L’image et les points ne sont ni enregistrés, ni envoyés à nous ou à d’autres, ni utilisés pour t’identifier ou pour la reconnaissance faciale.</p>
+<h2>Micro et vidéos</h2>
+<p>Le micro n’est demandé que lorsque tu commences un enregistrement. La vidéo est créée sur ton appareil. C’est toi qui choisis de la garder ou de la partager. Si tu la partages, elle ne passe pas par nous : tu la donnes toi-même à l’application ou au site choisi. À partir de là, leurs règles de confidentialité s’appliquent.</p>
+<h2>Langue du site</h2>
+<p>Le site s’ouvre dans la langue du pays où tu te trouves. Pour cela, le serveur utilise le code du pays déduit de ton adresse IP et, dans les pays qui ont plusieurs langues officielles, la langue réglée dans ton navigateur. Nous n’enregistrons pas ces informations. Si tu choisis toi-même la langue dans le menu, ton choix est conservé un an dans un cookie nommé « dil ». La base légale est notre intérêt légitime à proposer le site dans une langue que tu comprends (art. 6, par. 1, point f du RGPD). Le cookie est nécessaire à la fonction que tu as demandée (§ 25 al. 2 n° 2 TDDDG).</p>
+<h2>Ce qui est enregistré sur ton appareil</h2>
+<p>Tes records, ton réglage du son et ton choix de cookies se trouvent dans le stockage local de ton navigateur. Un record n’est écrit que lorsque tu termines une partie, les choix du son et des cookies seulement quand tu les fais. Aucun ne contient de numéro permettant de t’identifier. Ils sont nécessaires aux fonctions que tu as demandées (§ 25 al. 2 n° 2 TDDDG). Si tu effaces les données de ton navigateur, ils sont effacés aussi.</p>
+<h2>Journaux du serveur</h2>
+<p>Le site est diffusé par les serveurs de Cloudflare, Inc. (États-Unis). Pour la sécurité et la recherche d’erreurs, Cloudflare peut conserver brièvement des données techniques comme l’adresse IP et le type de navigateur. La base légale est notre intérêt légitime à faire fonctionner le site en sécurité (art. 6, par. 1, point f du RGPD). Détails : <a href="https://www.cloudflare.com/privacypolicy/">politique de confidentialité de Cloudflare</a>.</p>
+<h2>Publicité</h2>
+{ads}
+<h2>Enfants</h2>
+<p>En Allemagne, les enfants de moins de 16 ans ne peuvent pas accepter seuls les cookies publicitaires, ce choix revient à leurs parents. Nous ne recueillons pas sciemment d’informations personnelles auprès d’enfants. Si vous pensez que votre enfant nous en a envoyé, écrivez-nous et nous les supprimerons.</p>
+<h2>Tes droits</h2>
+<p>Selon le RGPD (DSGVO en Allemagne), tu as le droit d’accéder à tes données, de les faire corriger ou effacer, d’en limiter le traitement, de les transférer et de t’opposer à leur traitement. Envoie ta demande à l’adresse de contact ci-dessus. Tu peux aussi porter plainte auprès de l’autorité de protection des données de ton lieu de résidence. Si tu habites en Turquie, les droits de l’article 11 de la KVKK s’appliquent aussi.</p>`,
+      adsOn: `<p>Si tu acceptes les cookies, Google AdSense affiche des annonces. Google peut pour cela utiliser des cookies, ton adresse IP et des informations sur ton appareil. Les annonces ne sont pas personnalisées selon tes intérêts et sont signalées comme adaptées aux enfants. La base légale est ton consentement (art. 6, par. 1, point a du RGPD et § 25 al. 1 TDDDG), que tu peux retirer à tout moment. Google peut aussi traiter des données aux États-Unis. Sans consentement, le code publicitaire n’est pas chargé. Détails : <a href="/cerezler/">Cookies</a> et <a href="https://policies.google.com/technologies/partner-sites?hl={lang}">comment Google utilise les données</a>. L’image de la caméra n’est pas utilisée pour la publicité.</p><p>Google et d’autres régies peuvent utiliser des cookies pour afficher des annonces selon des visites précédentes sur ce site ou d’autres. Nous demandons à Google uniquement des annonces non personnalisées. Tu peux aussi désactiver la personnalisation pour ton compte et ton navigateur dans les <a href="https://adssettings.google.com/">paramètres des annonces Google</a> et sur <a href="https://www.aboutads.info/choices/">aboutads.info</a>.</p>`,
+      adsOff: '<p>Il n’y a pas de publicité sur le site pour le moment.</p>',
+    },
+    cookies: {
+      title: 'Cookies', description: 'Les cookies et le stockage local utilisés sur ce site.',
+      html: `<p>Dernière mise à jour : {updated}</p>
+<h2>Toujours utilisés</h2>
+<p>Ce ne sont pas des cookies, mais des données dans le stockage local de ton navigateur. Elles ne nous sont pas envoyées.</p>
+<ul><li><strong>rekor-…</strong> Ton meilleur score dans chaque jeu.</li><li><strong>ses</strong> Ton choix si tu as coupé ou activé le son.</li><li><strong>reklam-izni</strong> Ton choix pour les cookies publicitaires.</li></ul>
+<h2>Si tu choisis toi-même la langue</h2>
+<ul><li><strong>dil</strong> La langue choisie dans le menu. C’est un cookie. Il reste un an et est envoyé à notre serveur pour que le site s’ouvre dans la même langue la prochaine fois.</li></ul>
+<h2>Utilisés si tu acceptes</h2>
+{ads}`,
+      adsOn: `<p>Google AdSense utilise des cookies pour afficher des annonces, éviter de montrer trop souvent la même et empêcher les faux clics. Liste à jour : <a href="https://policies.google.com/technologies/cookies?hl={lang}">cookies de Google</a>. Tu peux changer ton choix à tout moment avec le bouton « Réglages des cookies » en bas de la page.</p>`,
+      adsOff: '<p>Pour le moment, nous n’utilisons aucun cookie qui demande un consentement.</p>',
+    },
+    terms: {
+      title: 'Conditions d’utilisation', description: 'Les règles à suivre pour utiliser les jeux.',
+      html: `<p>Dernière mise à jour : {updated}</p>
+<h2>Jeux</h2><p>Tu peux jouer gratuitement aux jeux de {site}. Les droits sur les jeux, les images et le site appartiennent à leurs propriétaires. Tu ne peux pas les copier ni les publier ailleurs sans autorisation.</p>
+<h2>Joue sans danger</h2><p>Fais de la place autour de toi avant les jeux où l’on bouge. Arrête-toi si tu as mal, si la tête te tourne ou si tu te sens fatigué. Dans certains jeux, les couleurs changent vite : fais attention si tu es sensible à la lumière.</p>
+<h2>Tes vidéos</h2><p>Les vidéos t’appartiennent. Si quelqu’un d’autre est dans l’image, demande-lui avant de la partager, ou à ses parents si c’est un enfant.</p>
+<h2>Enfants</h2><p>Les moins de 18 ans doivent utiliser le site avec l’accord de leurs parents.</p>
+<h2>Responsabilité</h2><p>Nous faisons de notre mieux pour que le site fonctionne sans interruption ni erreur, mais nous ne pouvons pas le garantir. Dans la mesure permise par la loi, nous ne sommes pas responsables des dommages indirects liés à son utilisation.</p>`,
+    },
+  },
+};

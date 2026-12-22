@@ -4,16 +4,17 @@ import '@fontsource/rubik/latin-600.css'; import '@fontsource/rubik/latin-ext-60
 import '@fontsource/rubik/latin-700.css'; import '@fontsource/rubik/latin-ext-700.css';
 import '@fontsource/rubik/latin-800.css'; import '@fontsource/rubik/latin-ext-800.css';
 import '../styles/site.css';
-import { SITE, ADS } from '../config/site.js';
-const { title, description = SITE.description, image = '/og.jpg', wide = false, schema = null, noindex = false } = Astro.props;
-const full = title ? `${title} | ${SITE.name}` : `${SITE.name}: kamerayla oynanan oyunlar`;
+import { SITE, ADS } from '../config/site.js'; import Languages from '../components/Languages.astro'; import { texts, bare, LANGS, INFO } from '../i18n/index.js';
+const { lang } = Astro.params, { site, ui } = texts(lang), to = p => `/${lang}${p}`;
+const { title, description = site.description, image = `/og/${lang}.jpg`, wide = false, schema = null, noindex = false } = Astro.props;
+const full = title ? `${title} | ${SITE.name}` : `${SITE.name}: ${site.title}`;
 const abs = p => SITE.url ? new URL(p, SITE.url).href : null;
 const here = Astro.url.pathname;
 const showConsent = !!ADS.publisherId || !!import.meta.env.PUBLIC_REKLAM_ONIZLEME;
-const nav = [['/', 'Oyunlar'], ['/tv/', 'Televizyon'], ['/nasil-calisir/', 'Nasıl çalışır']];
+const nav = [[to('/'), ui.games], [to('/tv/'), ui.tv], [to('/nasil-calisir/'), ui.how]];
 ---
 <!doctype html>
-<html lang="tr">
+<html lang={lang} dir={INFO[lang].dir}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -23,27 +24,29 @@ const nav = [['/', 'Oyunlar'], ['/tv/', 'Televizyon'], ['/nasil-calisir/', 'Nas�
 {(noindex || !SITE.url) && <meta name="robots" content="noindex">}
 {ADS.publisherId && <meta name="google-adsense-account" content={ADS.publisherId}>}
 {abs(here) && <link rel="canonical" href={abs(here)}>}
-<meta property="og:type" content="website"><meta property="og:locale" content="tr_TR"><meta property="og:site_name" content={SITE.name}>
+{!noindex && abs(here) && <>{LANGS.map(l => <link rel="alternate" hreflang={l} href={abs(`/${l}${bare(here)}`)}>)}<link rel="alternate" hreflang="x-default" href={abs(bare(here))}></>}
+<meta property="og:type" content="website"><meta property="og:locale" content={INFO[lang].locale}><meta property="og:site_name" content={SITE.name}>
 <meta property="og:title" content={full}><meta property="og:description" content={description}>
 {abs(image) && <><meta property="og:image" content={abs(image)}><meta property="og:url" content={abs(here)}><meta name="twitter:card" content="summary_large_image"></>}
-<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/icon-192.png"><link rel="manifest" href="/site.webmanifest">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/icon-192.png"><link rel="manifest" href={to('/site.webmanifest')}>
 {schema && <script is:inline type="application/ld+json" set:html={JSON.stringify(schema).replace(/</g, '\\u003c')} />}
 </head>
 <body>
-{!wide && <a class="skip" href="#icerik">İçeriğe geç</a>
+{!wide && <a class="skip" href="#icerik">{ui.skip}</a>
 <header class="top"><div class="wrap">
-  <a class="logo" href="/"><img src="/huppio/logo.webp" width="144" height="48" alt={SITE.name} /></a>
-  <nav aria-label="Ana menü">{nav.map(([u, t]) => <a href={u} aria-current={u === here ? 'page' : undefined}>{t}</a>)}</nav>
+  <a class="logo" href={to('/')}><img src="/huppio/logo.webp" width="144" height="48" alt={SITE.name} /></a>
+  <nav aria-label={ui.mainMenu}>{nav.map(([u, t]) => <a href={u} aria-current={u === here ? 'page' : undefined}>{t}</a>)}</nav>
+  <Languages />
 </div></header>}
 <slot />
 {!wide && <footer class="end"><div class="wrap">
-  <div class="first"><a class="logo" href="/"><img src="/huppio/logo.webp" width="144" height="48" alt={SITE.name} /></a><p>Kameranın görüntüsü cihazından çıkmaz. El takibi tarayıcının içinde yapılır.</p></div>
-  <ul><li><a href="/#oyunlar">Bütün oyunlar</a></li><li><a href="/tv/">Televizyonda oyna</a></li><li><a href="/nasil-calisir/">Nasıl çalışır</a></li><li><a href="/hakkinda/">Hakkında ve iletişim</a></li></ul>
-  <ul><li><a href="/impressum/">Impressum</a></li><li><a href="/gizlilik/">Gizlilik</a></li><li><a href="/cerezler/">Çerezler</a></li><li><a href="/kosullar/">Kullanım koşulları</a></li>{showConsent && <li><button data-izin-ac>Çerez tercihleri</button></li>}</ul>
+  <div class="first"><a class="logo" href={to('/')}><img src="/huppio/logo.webp" width="144" height="48" alt={SITE.name} /></a><p>{ui.footNote}</p></div>
+  <ul><li><a href={to('/#oyunlar')}>{ui.allGames}</a></li><li><a href={to('/tv/')}>{ui.playOnTv}</a></li><li><a href={to('/nasil-calisir/')}>{ui.how}</a></li><li><a href={to('/hakkinda/')}>{ui.about}</a></li></ul>
+  <ul><li><a href={to('/impressum/')}>{ui.imprint}</a></li><li><a href={to('/gizlilik/')}>{ui.privacy}</a></li><li><a href={to('/cerezler/')}>{ui.cookies}</a></li><li><a href={to('/kosullar/')}>{ui.terms}</a></li>{showConsent && <li><button data-izin-ac>{ui.cookiePrefs}</button></li>}</ul>
 </div></footer>}
-{showConsent && !wide && <section id="izin" aria-label="Çerez izni" hidden>
-  <p>Oyunlar ücretsiz, geliri reklamdan geliyor. Kabul edersen Google reklam göstermek için çerez kullanır. Reddedersen reklam yüklenmez, oyunlar aynen çalışır. 16 yaşından küçüksen bu seçimi ailen yapmalı. <a href="/cerezler/">Ayrıntılar</a></p>
-  <div><button class="btn" value="hayir">Reddet</button><button class="btn" value="evet">Kabul et</button></div>
+{showConsent && !wide && <section id="izin" aria-label={ui.consent} hidden>
+  <p>{ui.consentText} <a href={to('/cerezler/')}>{ui.consentMore}</a></p>
+  <div><button class="btn" value="hayir">{ui.reject}</button><button class="btn" value="evet">{ui.accept}</button></div>
 </section>}
 {showConsent && <script>import '../scripts/consent.js';</script>}
 </body>

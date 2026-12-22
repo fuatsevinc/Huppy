@@ -8,7 +8,7 @@ const open = [handAt('open', .35, .7, .3), handAt('open', .65, .8, .3)].map(l =>
 async function one(g) {
   const ctx = await browser.newContext({ viewport: { width: 1280, height: 720 }, permissions: ['camera', 'microphone'] }), p = await ctx.newPage(), errors = []; p.on('pageerror', e => errors.push(e.message));
   try {
-    await p.goto(`http://localhost:${srv.port}/oyun/${g.slug}/`); await p.click('#go'); await p.waitForSelector('#cam:not([hidden])', { timeout: 90000 }); if (await p.isVisible('#pick')) await p.click('#modes button');
+    await p.goto(`http://localhost:${srv.port}/tr/oyun/${g.slug}/`); await p.click('#go'); await p.waitForSelector('#cam:not([hidden])', { timeout: 90000 }); if (await p.isVisible('#pick')) await p.click('#modes button');
     await p.evaluate(([o, b]) => { const a = window.__app; if (a.hands) a.hands.detectForVideo = () => { const s = Math.sin(performance.now() / 170) * .12; return { landmarks: o.map((l, i) => l.map(q => ({ x: q.x, y: q.y + (i ? s : 0), z: 0 }))) }; }; if (a.poser) a.poser.detectForVideo = () => ({ landmarks: [b[(performance.now() / 500 | 0) % 2]] }); }, [open, body]);
     await p.waitForTimeout(700); await p.click('#rec'); await p.waitForSelector('#rec.on'); await p.waitForTimeout(3500); await p.click('#rec'); await p.waitForSelector('#done:not([hidden])'); await p.waitForFunction(() => document.getElementById('play').readyState > 1, null, { timeout: 20000 });
     const r = await p.evaluate(async () => {

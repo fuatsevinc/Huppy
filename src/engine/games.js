@@ -1,15 +1,17 @@
 // Elle oynanan oyunlar. Koordinatlar video pikseli, süreler saniyedir.
+// Yazılar src/i18n/diller/ içindedir; T, sayfanın dilindeki metindir.
+import { T, fill, nameOf, howOf } from '../i18n/oyun.js';
 const ROLL_KINDS = new Set(['top', 'futbol', 'tenis']);
 const TAU = Math.PI * 2, rnd = (a, b) => a + Math.random() * (b - a), pickOne = a => a[Math.random() * a.length | 0], clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 const segD = (p, a, b) => { const dx = b.x - a.x, dy = b.y - a.y, t = clamp(((p.x - a.x) * dx + (p.y - a.y) * dy) / (dx * dx + dy * dy || 1), 0, 1); return Math.hypot(p.x - a.x - t * dx, p.y - a.y - t * dy); };
 const INK = '#1c1430', TIPS = [4, 8, 12, 16, 20];
 
 export const GAMES = [
-  { id: 'free', name: 'Tel ve boya', how: 'Havada tel çiz, nesneleri boya', icon: 'tel', fingers: true },
-  { id: 'catch', name: 'Yakala', how: 'Düşen meyveleri elinle yakala, bombaya dokunma', icon: 'elma', time: 60 },
-  { id: 'pop', name: 'Balon patlat', how: 'Balonlara parmak uçlarınla dokun', icon: 'balon1', time: 45 },
-  { id: 'slice', name: 'Meyve kes', how: 'Parmağını hızla savurup meyveleri ikiye böl', icon: 'karpuz', lives: 3 },
-  { id: 'ball', name: 'Top sektir', how: 'Topu parmak uçlarınla havada tut, yere düşürme', icon: 'top', lives: 3, tips: true },
+  { id: 'free', icon: 'tel', fingers: true },
+  { id: 'catch', icon: 'elma', time: 60 },
+  { id: 'pop', icon: 'balon1', time: 45 },
+  { id: 'slice', icon: 'karpuz', lives: 3 },
+  { id: 'ball', icon: 'top', lives: 3, tips: true },
 ];
 // Sonuç ekranındaki 1, 2 ve 3 yıldızın puan eşikleri. Gerçek oyuncularla ayarlanmadı.
 const STARS = {
@@ -90,15 +92,15 @@ export class Game {
   // Peş peşe isabet: iki saniye boş geçerse seri biter, her beşincisi 3 puan ekler. Döndürdüğü sayı ses perdesidir.
   streak(x, y) {
     this.series = this.clock - this.lastGood < 2 ? this.series + 1 : 1; this.lastGood = this.clock; this.bestSeries = Math.max(this.bestSeries, this.series);
-    if (this.series % 5 === 0) { this.score += 3; this.pops.push({ t: `${this.series} seri! +3`, x, y: y - this.U * .1, age: 0, c: '#7dff9b' }); this.burst(x, y, '#7dff9b', 20, 1.2); this.say('level'); }
+    if (this.series % 5 === 0) { this.score += 3; this.pops.push({ t: fill(T.series, { n: this.series }) + ' +3', x, y: y - this.U * .1, age: 0, c: '#7dff9b' }); this.burst(x, y, '#7dff9b', 20, 1.2); this.say('level'); }
     return 1 + Math.min(10, this.series) * .04;
   }
   // Oyun el görünmeden başlamaz; oyuncu ellerini indirirse bekler. false "oyunu ilerletme" demektir.
   ready(dt, n) {
     if (this.over || this.demo || this.def.free) return true;
     this.away = n ? 0 : this.away + dt; this.met ||= n > 0;
-    if (!this.met) { this.ask = 'Elini kameraya göster'; return false; }
-    if (this.away > 1.5) { this.ask = 'Elini göster, oyun seni bekliyor'; return false; }
+    if (!this.met) { this.ask = T.handShow; return false; }
+    if (this.away > 1.5) { this.ask = T.handWait; return false; }
     if (this.ask) { this.ask = ''; if (this.t > 0) this.hold(1); }
     return true;
   }
@@ -118,7 +120,7 @@ export class Game {
     if (this.wait > 0) { this.wait -= dt; const n = Math.ceil(this.wait); if (n < this.beep && n >= 0) { this.beep = n; this.say(n ? 'tick' : 'go'); } return; }
     if (this.over) return; if (this.ending > 0 && (this.ending -= dt) <= 0) { this.finish(); return; }
     this.t += dt; if (this.def.time) { const s = Math.ceil(this.left); this.left -= dt; if (this.left <= 0) { this.left = 0; this.finish(); return; } if (this.left < 5 && Math.ceil(this.left) < s) this.say('tick'); }
-    if (LEVELS.has(this.id) && !this.demo) { const n = Math.min(5, 1 + (this.t / 15 | 0)); if (n > this.level) { this.level = n; this.banner = { t: 'Seviye ' + n, at: this.clock }; this.say('level'); } }
+    if (LEVELS.has(this.id) && !this.demo) { const n = Math.min(5, 1 + (this.t / 15 | 0)); if (n > this.level) { this.level = n; this.banner = { t: fill(T.level, { n }), at: this.clock }; this.say('level'); } }
     this[this.id](dt, hs); this.items = this.items.filter(i => !i.dead);
   }
   confetti() { const { U, W, H } = this, x = rnd(W * .15, W * .85), y = rnd(H * .12, H * .4); for (let i = 0; i < 34; i++) { const a = Math.random() * TAU, v = U * rnd(.2, .9); this.bits.push({ paper: true, x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - U * .3, r: U * rnd(.008, .016), c: pickOne(['#ff3d5a', '#1e7bff', '#ffcb2e', '#1fc24a', '#b14bff']), a: rnd(0, 6), spin: rnd(-9, 9), age: 0, life: rnd(1.2, 2.2) }); } }
@@ -151,7 +153,7 @@ export class Game {
     for (const h of hands) { const a = h.p[8], b = h.l[8], v = Math.hypot(b.x - a.x, b.y - a.y) / Math.max(dt, .001); h.fast = v > U * .9; if (h.fast) this.trails.push({ a: { ...a }, b: { ...b }, age: 0 }); }
     for (const i of this.items) {
       i.vy += G * dt; i.x += i.vx * dt; i.y += i.vy * dt; i.a += i.spin * dt;
-      if (i.y > H + i.r && i.vy > 0) { i.dead = true; if (i.kind !== 'bomba') { this.pops.push({ t: 'Kaçtı', x: clamp(i.x, U * .1, W - U * .1), y: H - U * .06, age: 0, c: '#ff5a6e' }); this.say('miss'); this.lose(); if (this.over) return; } continue; }
+      if (i.y > H + i.r && i.vy > 0) { i.dead = true; if (i.kind !== 'bomba') { this.pops.push({ t: T.missed, x: clamp(i.x, U * .1, W - U * .1), y: H - U * .06, age: 0, c: '#ff5a6e' }); this.say('miss'); this.lose(); if (this.over) return; } continue; }
       const h = hands.find(h => h.fast && segD(i, h.p[8], h.l[8]) < i.r); if (!h) continue; i.dead = true;
       if (i.kind === 'bomba') { this.hurt(i.x, i.y); this.lose(); if (this.over) return; continue; }
       const ang = Math.atan2(h.l[8].y - h.p[8].y, h.l[8].x - h.p[8].x), nx = -Math.sin(ang), ny = Math.cos(ang);
@@ -206,7 +208,7 @@ export class Game {
     for (const p of this.pops) { x.globalAlpha = 1 - p.age / .9; text(p.t, p.x, p.y - p.age * U * .14, U * .07, p.c); } x.globalAlpha = 1;
     if (this.flash > .02) { const e = x.createRadialGradient(W / 2, H / 2, Math.min(W, H) * .35, W / 2, H / 2, Math.hypot(W, H) * .55); e.addColorStop(0, '#ff1e3c00'); e.addColorStop(1, '#ff1e3cc0'); x.globalAlpha = this.flash; x.fillStyle = e; x.fillRect(0, 0, W, H); x.globalAlpha = 1; }
     if (this.demo) { x.restore(); return; }   // tanıtım: puan ve süre çizilmez
-    if (this.def.free) { if (this.clock < 4) { x.globalAlpha = Math.min(1, 4 - this.clock); text(this.def.how, W / 2, H * .1 + U * (this.mode?.song ? .2 : .06) + (H > W && this.def.modes ? U * .1 : 0), Math.min(U * .045, W / this.def.how.length * 1.65)); } x.restore(); return; }
+    if (this.def.free) { if (this.clock < 4) { x.globalAlpha = Math.min(1, 4 - this.clock); const how = howOf(this.id); text(how, W / 2, H * .1 + U * (this.mode?.song ? .2 : .06) + (H > W && this.def.modes ? U * .1 : 0), Math.min(U * .045, W / how.length * 1.65)); } x.restore(); return; }
     const intro = this.wait > 0 && !this.ask, result = this.over && !this.demo;
     if (intro || this.ask || result) { x.fillStyle = result ? '#0d0a16b8' : '#0d0a1670'; x.fillRect(-U * .1, -U * .1, W + U * .2, H + U * .2); }
     if (result) { this.result(x, text); bits(); x.restore(); return; }
@@ -217,7 +219,7 @@ export class Game {
     const age = this.banner ? this.clock - this.banner.at : 9; if (age < 1.4) { x.globalAlpha = Math.min(1, (1.4 - age) * 3); text(this.banner.t, W / 2, H * .2, U * .1 * Math.min(1, .5 + age * 4), '#7dff9b'); x.globalAlpha = 1; }
     if (this.ask) this.def.body ? this.bodyAsk(x) : this.handAsk(x, text);
     else if (intro) {
-      const n = Math.ceil(this.wait), f = n - this.wait; if (!this.t) { put(this.def.icon, W / 2, H * .3 - U * .16, U * .075); text(this.def.name, W / 2, H * .3, U * .09); text(this.def.how, W / 2, H * .3 + U * .08, Math.min(U * .042, W / this.def.how.length * 1.65)); }
+      const n = Math.ceil(this.wait), f = n - this.wait; if (!this.t) { put(this.def.icon, W / 2, H * .3 - U * .16, U * .075); const name = nameOf(this.id), how = howOf(this.id); text(name, W / 2, H * .3, Math.min(U * .09, W / name.length * 1.6)); text(how, W / 2, H * .3 + U * .08, Math.min(U * .042, W / how.length * 1.65)); }
       if (n <= 3) text(n, W / 2, H * .3 + U * .29, U * .26 * (1.25 - .25 * Math.min(1, f * 4)), '#ffcb2e');
     }
     x.restore();
@@ -228,11 +230,11 @@ export class Game {
   }
   result(x, text) {
     const { U, W, H } = this, e = this.clock - this.endAt, y = H * .5 - U * .3, S = this.stars || STARS[this.id], n = S.filter(v => this.score >= v).length;
-    text(this.record ? 'Yeni rekor!' : 'Oyun bitti', W / 2, y, U * .085, this.record ? '#7dff9b' : '#fff');
+    text(this.record ? T.record : T.over, W / 2, y, U * .085, this.record ? '#7dff9b' : '#fff');
     for (let i = 0; i < 3; i++) { const k = clamp((e - .25 - i * .25) * 4, 0, 1), r = U * (i === 1 ? .068 : .055), X = W / 2 + (i - 1) * U * .155, Y = y + U * (i === 1 ? .125 : .14); star(x, X, Y, r, '#ffffff30'); if (i < n && k > 0) star(x, X, Y, r * (1 + .5 * Math.sin(k * Math.PI)) * k, '#ffcb2e'); }
     text(Math.round(this.score * clamp(e / .8, 0, 1)), W / 2, y + U * .315, U * .2, '#ffcb2e');
-    const next = S[n], lines = [n < 3 ? `${next - this.score} puan daha: ${n + 1} yıldız` : 'Üç yıldızın üçü de senin', [this.record || !this.best ? '' : 'Rekorun ' + this.best, this.bestSeries > 2 ? 'En uzun seri ' + this.bestSeries : ''].filter(Boolean).join('  ·  ')];
-    lines.forEach((t, i) => t && text(t, W / 2, y + U * (.45 + i * .06), U * .042));
+    const next = S[n], lines = [n < 3 ? fill(T.toStar, { p: next - this.score, n: n + 1 }) : T.allStars, [this.record || !this.best ? '' : fill(T.best, { n: this.best }), this.bestSeries > 2 ? fill(T.longest, { n: this.bestSeries }) : ''].filter(Boolean).join('  ·  ')];
+    lines.forEach((t, i) => t && text(t, W / 2, y + U * (.45 + i * .06), Math.min(U * .042, W / t.length * 1.65)));
   }
 }
 function star(x, X, Y, r, c) { x.fillStyle = c; x.strokeStyle = INK; x.lineWidth = r * .16; x.lineJoin = 'round'; x.beginPath(); for (let i = 0; i < 10; i++) { const q = i % 2 ? r * .48 : r, a = i / 10 * TAU - Math.PI / 2; x.lineTo(X + Math.cos(a) * q, Y + Math.sin(a) * q); } x.closePath(); x.stroke(); x.fill(); }
