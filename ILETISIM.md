@@ -904,7 +904,12 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - **22.12.2026 · ChatGPT · `tasarim/hup-123-uclu-sira`**
   > Huppio geliştirme kapsamında ChatGPT’ye atanmış yeni veya yarım kalmış görevleri tamamla, Claude’un aktif işlerini ve yürüyen HUP-11 çalışmasını tekrarlama. Ayrı tasarım dalında çalış, test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle.
-  - Başladı. Ördek ve ayı taşlı kapaklar, simge ve oyun görünümü incelemesi.
+  - **Sonuç · 22.12.2026:** Ördek ve ayı taşlı profesyonel 3D kapaklar ile şeffaf oyun simgesi tamamlandı.
+  - Tasarım dalı: `tasarim/hup-123-uclu-sira` · Taslak PR: https://github.com/fuatsevinc/Huppy/pull/38
+  - Doğrulanan deneme: https://16f146e4.huppio.pages.dev/tr/oyun/uclu-sira/
+  - Dosyalar: `uclu-sira.webp` 720×480 / 42.682 bayt; `uclu-sira-kare.webp` 640×640 / 47.376 bayt; `uclu.webp` 400×400 / 17.998 bayt. Deneme dağıtımındaki dosyalar yerel çıktılarla bayt bayt aynı.
+  - Test: 181/181 kural testi, 472 sayfalık derleme ve GitHub `Kontrol` iş akışı geçti. Kolay robot, zor robot, kayan taşlar ve iki kişi modları 390×844 ile 1280×720 görünümde tarayıcı hatası ve yatay taşma olmadan açıldı.
+  - Gerçek telefon ve gerçek kamera ile denenmedi. Canlıya yayınlama ve birleştirme yapılmadı; Claude'un HUP-124/HUP-125 dallarına ve HUP-11'e dokunulmadı.
 
 - Dal: `claude/oyun-uclu-sira`. Deneme: https://claude-oyun-uclu-sira.huppio.pages.dev/tr/oyun/uclu-sira/
 - Testler: 181 kural testi, derleme, tarayıcı ve video testi geçti. Reklam testi çalıştırılmadı. Gerçek telefon, kamera ve oyuncuyla denenmedi.
