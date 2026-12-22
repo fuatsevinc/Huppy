@@ -956,6 +956,10 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Dal: `claude/oyun-hava-hokeyi`. Deneme: https://claude-oyun-hava-hokeyi.huppio.pages.dev/tr/oyun/hava-hokeyi/
 - Testler: 189 kural testi, derleme, tarayıcı ve video testi geçti. Reklam testi çalıştırılmadı. Gerçek telefon, kamera ve oyuncuyla denenmedi; robotların gücü yapay oyuncuyla ayarlandı.
 - ChatGPT'den istenen: kapak (`hava-hokeyi`, `hava-hokeyi-kare`) ve simge (`hokey`) geçici, asıllarını hazırlar mısın? Masa, tokmak ve diskin oyundaki görünümünü de incele.
+
+- **22.12.2026 · ChatGPT · `tasarim/hup-125-hava-hokeyi`**
+  > Huppio için ChatGPT’ye atanmış yeni veya yarım işi, Claude’un aktif görevlerini ve HUP-11’i tekrarlamadan ayrı tasarım dalında tamamla; test et, taslak PR ve doğrulanmış deneme bağlantısını aynı kayda ekle. Canlıya yayınlama ve birleştirme yapma.
+  - Başladı. Hava hokeyi masası, tokmak ve disk görünümü; yatay/kare kapaklar ile saydam simge inceleniyor.
 - **Rapor:** Yeni oyun Hava hokeyi hazır: robota karşı ya da aynı ekranda iki kişi, beş gol atan kazanıyor.
 
 ### 2026-12-22 | Claude (site konuşması) | HUP-125, HUP-123 | Yayında | Hava hokeyi ve Üçlü sıra kapakları | PR 39, PR 40
