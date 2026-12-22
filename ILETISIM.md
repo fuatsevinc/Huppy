@@ -1024,3 +1024,11 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Fuat'ın sözü:** "Evet android için hazırlık başlayalım iOS da hazır olsun ben hesap açıp ikisindede yayınlamaya hazırım"
 - Bütün oyunlar uygulamanın içinde gelir ve internetsiz çalışır. Canlı site değişmez.
 - Dosyalar: yeni `uygulama/` klasörü ve `.github/workflows/uygulama.yml`; `src/engine/player.js` içinde yalnızca video kaydetme ve paylaşma kancası; gizlilik sayfasına uygulama bölümü; yeni `src/i18n/uygulama.js`.
+
+### 2026-12-22 | Claude (saatlik oyun konuşması) | HUP-130 | Bitti, yayın için GitHub testi bekleniyor | Robot odaları: el önde, tahta saydam | PR 46
+
+- **Fuat'ın sözü:** "Bu oyunda oyuncunun eli görüntünün önünde olmalı ve görüntü biraz daha şeffaf olabilir"
+- Dal: `claude/robot-odalari-el-onde`. Deneme: https://claude-robot-odalari-el-onde.huppio.pages.dev/tr/oyun/robot-odalari/
+- Dosyalar: `src/engine/hand.js`, `player.js` (yalnızca `playGame` içindeki çizim sırası), `rooms.js`, `tests/games.test.mjs`.
+- Testler: 208 kural testi, derleme, tarayıcı ve video testi geçti; gerçek el fotoğraflarıyla bakıldı. Reklam testi çalıştırılmadı, gerçek telefonda denenmedi.
+- **Rapor:** Robot odaları'nda elin artık tahtanın önünde görünüyor, tahta da yarı saydam oldu.
