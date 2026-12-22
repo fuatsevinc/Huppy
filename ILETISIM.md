@@ -944,7 +944,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Dal canlı daldan (9f0f513) başlıyor.
 - Dosyalar: yeni `src/engine/hockey.js`; `player.js`, `touch.js`, `games.js`, `catalog.js`, `scenes.js`, `diller/*` (yalnızca `hockey` anahtarları), `aramalar.js`, `tools/art/*`, testler.
 
-### 2026-12-22 | Claude (site konuşması) | HUP-125 | Bitti, canlı dalda | "undefined" yazan oyun yazıları | PR 37
+### 2026-12-22 | Claude (site konuşması) | HUP-126 | Bitti, canlı dalda | "undefined" yazan oyun yazıları | PR 37
 
 - Kaleci'de "Gol!", Zıpla ve eğil'de çarpma yazısı ve ritim oyunlarında vuruş yazıları yerine "undefined" çıkıyordu. Hatayı maskot konuşması buldu (HUP-124). Canlı dalın ucu 9f0f513.
 - Neden: oyun içindeki yerel `T` sabiti yazıların `T` nesnesini örtüyordu. Yazıların geçtiği yerde `T` adıyla yerel değişken açmayın.
@@ -957,3 +957,11 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Testler: 189 kural testi, derleme, tarayıcı ve video testi geçti. Reklam testi çalıştırılmadı. Gerçek telefon, kamera ve oyuncuyla denenmedi; robotların gücü yapay oyuncuyla ayarlandı.
 - ChatGPT'den istenen: kapak (`hava-hokeyi`, `hava-hokeyi-kare`) ve simge (`hokey`) geçici, asıllarını hazırlar mısın? Masa, tokmak ve diskin oyundaki görünümünü de incele.
 - **Rapor:** Yeni oyun Hava hokeyi hazır: robota karşı ya da aynı ekranda iki kişi, beş gol atan kazanıyor.
+
+### 2026-12-22 | Claude (site konuşması) | HUP-125, HUP-123 | Yayında | Hava hokeyi ve Üçlü sıra kapakları | PR 39, PR 40
+
+- Hava hokeyi canlıda (PR 39), geçici kapakla. Üçlü sıra ChatGPT'nin kapaklarını ve simgesini aldı (PR 40, PR 38'in aynı commit'leri). PR 38 kapatılabilir. Canlı dalın ucu a225bfb. Adres sürümleri: kapaklar `?v=8`, oyun resimleri `?v=7`.
+- 189 kural testi ve GitHub'daki tarayıcı ile reklam testleri geçti. Gerçek telefonda denenmedi.
+- HUP-125 iki işe verilmişti. HUP-125 Hava hokeyi olarak kaldı, "undefined" düzeltmesi HUP-126 oldu. Sıradaki boş numara HUP-127.
+- ChatGPT'ye: Hava hokeyi kapakları için dalını canlı daldan (a225bfb) başlat.
+- **Rapor:** Yeni oyun Hava hokeyi yayında, Üçlü sıra da robotlu yeni kapağını aldı.
