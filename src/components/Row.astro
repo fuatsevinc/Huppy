@@ -5,7 +5,7 @@ const { id, title, note, color, games, dark = false } = Astro.props, { lang } = 
 ---
 <section class:list={['band', { dark }]} style={`--b:${color}`} id={id} aria-label={title}><div class="wrap">
   <div class="head"><h2>{title}</h2><p>{note}</p><div class="arrows"><button aria-label={ui.back} data-yon="-1"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" /></svg></button><button aria-label={ui.forward} data-yon="1"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" /></svg></button></div></div>
-  <ul>{games.map(g => <li><a class="sq" href={`/${lang}/oyun/${g.slug}/`}><img data-game={g.id} src={`/kapaklar/${g.slug}-kare.webp?v=2`} width="640" height="640" alt="" loading="lazy"><b>{g.name}</b></a></li>)}</ul>
+  <ul>{games.map(g => <li><a class="sq" href={`/${lang}/oyun/${g.slug}/`}><img data-game={g.id} src={`/kapaklar/${g.slug}-kare.webp?v=3`} width="640" height="640" alt="" loading="lazy"><b>{g.name}</b></a></li>)}</ul>
 </div></section>
 <style>
 .band{background:var(--b);padding-block:30px 34px}.dark{color:#fff}
