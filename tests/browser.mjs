@@ -100,6 +100,8 @@ const jobs = {
     const p = await open('/tr/oyun/ayakla-top-sektir/'); await start(p); await p.waitForTimeout(500); await shot(p, 'vucut-bekle'); await person(p);
     for (const id of ['kick', 'keeper', 'dodge', 'fight', 'pose']) { await p.evaluate(i => window.__app.play(i), id); await p.waitForFunction(() => window.__app.game.t > 2.2 || window.__app.game.over, null, { timeout: 40000 }); await shot(p, 'vucut-' + id); }
     assert.ok(!(await p.evaluate(() => performance.getEntriesByType('resource').some(r => r.name.includes('hand_landmarker')))), 'el modeli gereksiz indi');
+    // Kişi çekilir: yavaş makinede havada duran eli menüdeki başka oyunu seçiyordu.
+    await p.evaluate(() => { window.__app.poser.detectForVideo = () => ({ landmarks: [] }); });
     await p.click('#games'); await p.click('#g-pop'); await p.waitForFunction(() => window.__app.hands, null, { timeout: 40000 }); assert.equal(await p.evaluate(() => window.__app.game.id), 'pop');
   },
   async 'televizyon sayfasında bütün oyunlar var, resme basınca o oyun başlar'() {
