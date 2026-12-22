@@ -3,7 +3,7 @@
 
 export const SITE = {
   name: 'Huppio',
-  url: 'https://huppio.pages.dev', // Alan adı alınınca değiştir: 'https://alanadi.com'
+  url: 'https://huppio.com', // Sitenin tek resmi adresi: sonda / olmadan
   // Slogan ve açıklama her dilde ayrıdır: src/i18n/diller/
 };
 
