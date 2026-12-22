@@ -65,6 +65,7 @@ export default {
       pairs: 'Retourne deux cartes : si elles sont pareilles, elles sont à toi',
       row: 'Touche une case vide et aligne trois pions',
       hockey: 'Fais glisser ton maillet et envoie le palet dans l’autre but',
+      color: 'Choisis une couleur et touche l’endroit à colorier',
       simon: 'Touche les couleurs dans le même ordre',
       rps: 'Touche pierre, feuille ou ciseaux',
       beat: 'Touche l’anneau quand la boule arrive',
@@ -94,6 +95,7 @@ export default {
     songs: { jingle: 'Jingle Bells', nese: 'Hymne à la joie', yildiz: 'Ah ! vous dirai-je, maman', saints: 'When the Saints', elise: 'La Lettre à Élise', turk: 'Marche turque', cancan: 'Cancan', jacques: 'Frère Jacques' },
     alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
     versions: {
+      color: { hayvan: 'Animaux', tasit: 'Véhicules', doga: 'Nature', sayi: 'Coloriage par numéros' },
       hockey: { kolay: 'Robot facile', zor: 'Robot difficile', cift: 'Deux palets', iki: 'À deux' },
       row: { kolay: 'Robot facile', zor: 'Robot difficile', kayan: 'Pions mobiles', iki: 'À deux' },
       pairs: { resim: 'Images', sayi: 'Nombres', robot: 'Contre le robot', iki: 'À deux' },
@@ -293,6 +295,12 @@ export default {
       about: 'Frappe le palet qui glisse avec ton maillet, mets-le dans l’autre but et protège le tien. Joue contre le robot ou avec un ami sur le même écran. Le premier à marquer cinq buts gagne.',
       steps: ['Choisis une version : robot facile, robot difficile, deux palets ou à deux.', 'Bouge la main, le maillet bleu te suit. Sans caméra, déplace-le avec le doigt, la souris ou les flèches.', 'Envoie le palet dans l’autre but. Ton maillet reste dans ta moitié.', 'À deux, chacun dirige le maillet de sa moitié.'],
       tips: ['Attends un peu devant ton but pour mieux le protéger.', 'Fais rebondir le palet sur le bord pour passer le robot.', 'Plus tu frappes vite, plus le palet va vite.', 'À deux sur un clavier : W, A, S, D à gauche, les flèches à droite.'],
+    },
+    color: {
+      name: 'Livre de coloriage', how: 'Choisis une couleur et remplis le dessin avec ton doigt',
+      about: 'Colorie douze dessins avec les couleurs que tu veux. La peinture s’étale depuis ton doigt sans dépasser. Il n’y a ni chrono ni erreur ; dans le coloriage par numéros, tu trouves la couleur de chaque numéro.',
+      steps: ['Choisis tes dessins : animaux, véhicules, nature ou coloriage par numéros.', 'Garde le doigt un instant sur une couleur. Sans caméra, il suffit de la toucher.', 'Montre ensuite de la même façon la zone à colorier, et la peinture s’y étale.', 'Touche la flèche pour changer de dessin. Tes coloriages restent tant que le jeu est ouvert.'],
+      tips: ['La couleur ne te plaît pas ? Repeins la même zone.', 'Le blanc sert de gomme.', 'Sur un écran tactile, fais glisser le doigt sans le lever pour remplir les zones vides à la suite.', 'Dans le coloriage par numéros, les couleurs vives sont celles du dessin.'],
     },
     simon: {
       name: 'Mémoire des couleurs', how: 'Répète les couleurs dans le même ordre',

@@ -65,6 +65,7 @@ export default {
       pairs: 'Gira due carte: se sono uguali, sono tue',
       row: 'Tocca una casella vuota e metti tre pedine in fila',
       hockey: 'Trascina la tua manopola e manda il disco nell’altra porta',
+      color: 'Scegli un colore e tocca dove vuoi colorare',
       simon: 'Tocca i colori nello stesso ordine',
       rps: 'Tocca sasso, carta o forbici',
       beat: 'Tocca l’anello quando arriva la pallina',
@@ -94,6 +95,7 @@ export default {
     songs: { jingle: 'Jingle Bells', nese: 'Inno alla gioia', yildiz: 'Brilla, brilla la stellina', saints: 'When the Saints', elise: 'Per Elisa', turk: 'Marcia turca', cancan: 'Can-can', jacques: 'Fra Martino' },
     alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
     versions: {
+      color: { hayvan: 'Animali', tasit: 'Veicoli', doga: 'Natura', sayi: 'Colora con i numeri' },
       hockey: { kolay: 'Robot facile', zor: 'Robot difficile', cift: 'Due dischi', iki: 'In due' },
       row: { kolay: 'Robot facile', zor: 'Robot difficile', kayan: 'Pedine mobili', iki: 'In due' },
       pairs: { resim: 'Figure', sayi: 'Numeri', robot: 'Contro il robot', iki: 'In due' },
@@ -293,6 +295,12 @@ export default {
       about: 'Colpisci con la tua manopola il disco che scivola, mandalo nell’altra porta e proteggi la tua. Gioca contro il robot o con un amico sullo stesso schermo. Vince chi segna per primo cinque gol.',
       steps: ['Scegli una versione: robot facile, robot difficile, due dischi o in due.', 'Muovi la mano e la manopola blu ti segue. Senza fotocamera, spostala con il dito, il mouse o le frecce.', 'Manda il disco nell’altra porta. La tua manopola resta nella tua metà.', 'In due, ognuno guida la manopola della propria metà.'],
       tips: ['Aspetta un po’ davanti alla porta per difenderla meglio.', 'Fai rimbalzare il disco sul bordo per superare il robot.', 'Più colpisci veloce, più il disco corre.', 'In due su una tastiera: W, A, S, D a sinistra, le frecce a destra.'],
+    },
+    color: {
+      name: 'Libro da colorare', how: 'Scegli un colore e riempi il disegno con il dito',
+      about: 'Colora dodici disegni con i colori che vuoi. Il colore si allarga dal tuo dito e resta dentro le linee. Non c’è tempo e non si sbaglia; in Colora con i numeri trovi il colore di ogni numero.',
+      steps: ['Scegli i disegni: animali, veicoli, natura o colora con i numeri.', 'Tieni il dito per un momento su un colore. Senza fotocamera basta toccarlo.', 'Poi indica allo stesso modo la zona da colorare e il colore si allarga.', 'Tocca la freccia per un nuovo disegno. I tuoi disegni restano finché il gioco è aperto.'],
+      tips: ['Il colore non ti piace? Ricolora la stessa zona.', 'Il bianco funziona come una gomma.', 'Sul touchscreen fai scorrere il dito senza alzarlo per riempire più zone vuote.', 'In Colora con i numeri, i colori accesi sono quelli del disegno.'],
     },
     simon: {
       name: 'Memoria dei colori', how: 'Ripeti i colori nello stesso ordine',

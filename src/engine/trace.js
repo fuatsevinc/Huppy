@@ -32,7 +32,7 @@ const MARKED = { Ä: ['A', .22, 1, twoDots(.04)], Ö: ['O', .22, 1, twoDots(.04)
   Ă: ['A', .22, 1, breve(.02)], Â: ['A', .22, 1, hat(0)], Ê: ['E', .22, 1, hat(0)], Ô: ['O', .22, 1, hat(0)], Đ: ['D', 0, 1, ['M.06 .5L.42 .5']], Ơ: ['O', .1, 1, ['M.77 .23C.9 .22 .95 .12 .9 .02']], Ư: ['U', .1, 1, ['M.8 .2C.93 .19 .98 .1 .93 0']],
   ă: ['a', 0, 1, breve(.14)], â: ['a', 0, 1, hat(.13)], ê: ['e', 0, 1, hat(.13)], ô: ['o', 0, 1, hat(.13)], đ: ['d', 0, 1, ['M.54 .14L.82 .14']], ơ: ['o', 0, 1, ['M.64 .4C.75 .4 .8 .33 .76 .25']], ư: ['u', 0, 1, ['M.68 .42C.79 .42 .84 .34 .8 .26']] };
 
-function sample(d, y0 = 0, y1 = 1) {
+export function sample(d, y0 = 0, y1 = 1) {
   const raw = []; for (const [, c, args] of d.matchAll(/([MLCE])([^MLCE]*)/g)) {
     const n = args.match(/-?\d*\.?\d+/g).map(Number), last = raw.at(-1);
     if (c === 'E') { const [x, y, rx, ry, a, b] = n; for (let i = 0; i <= 60; i++) { const t = (a + (b - a) * i / 60) / 360 * TAU; raw.push({ x: x + Math.cos(t) * rx, y: y + Math.sin(t) * ry }); } }

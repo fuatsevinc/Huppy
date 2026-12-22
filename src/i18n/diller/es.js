@@ -65,6 +65,7 @@ export default {
       pairs: 'Da la vuelta a dos cartas; si son iguales, son tuyas',
       row: 'Toca una casilla vacía y pon tres en línea',
       hockey: 'Arrastra tu mazo y manda el disco a la otra portería',
+      color: 'Elige un color y toca donde quieras pintar',
       simon: 'Toca los colores en el mismo orden',
       rps: 'Toca piedra, papel o tijera',
       beat: 'Toca el aro cuando llegue la bola',
@@ -94,6 +95,7 @@ export default {
     songs: { jingle: 'Jingle Bells', nese: 'Himno de la alegría', yildiz: 'Estrellita', saints: 'When the Saints', elise: 'Para Elisa', turk: 'Marcha turca', cancan: 'Cancán', jacques: 'Frère Jacques' },
     alphabet: 'ABCDEFGHIJKLMNÑOPQRSTUVWXYZ',
     versions: {
+      color: { hayvan: 'Animales', tasit: 'Vehículos', doga: 'Naturaleza', sayi: 'Colorear por números' },
       hockey: { kolay: 'Robot fácil', zor: 'Robot difícil', cift: 'Dos discos', iki: 'Dos jugadores' },
       row: { kolay: 'Robot fácil', zor: 'Robot difícil', kayan: 'Fichas que se mueven', iki: 'Dos jugadores' },
       pairs: { resim: 'Dibujos', sayi: 'Números', robot: 'Contra el robot', iki: 'Dos jugadores' },
@@ -293,6 +295,12 @@ export default {
       about: 'Golpea con tu mazo el disco que se desliza, mételo en la otra portería y protege la tuya. Juega contra el robot o con un amigo en la misma pantalla. Gana quien marque primero cinco goles.',
       steps: ['Elige una versión: robot fácil, robot difícil, dos discos o dos jugadores.', 'Mueve la mano y el mazo azul te sigue. Sin cámara, muévelo con el dedo, el ratón o las flechas.', 'Mete el disco en la otra portería. Tu mazo no sale de tu mitad.', 'Con dos jugadores, cada uno controla el mazo de su mitad.'],
       tips: ['Espera un poco por delante de tu portería para defenderla mejor.', 'Haz rebotar el disco en el borde para superar al robot.', 'Cuanto más rápido golpees, más rápido irá el disco.', 'Dos jugadores en un teclado: W, A, S, D a la izquierda y las flechas a la derecha.'],
+    },
+    color: {
+      name: 'Libro para colorear', how: 'Elige un color y rellena el dibujo con el dedo',
+      about: 'Pinta doce dibujos con los colores que quieras. La pintura se extiende desde tu dedo y no se sale de las líneas. No hay tiempo ni errores; al colorear por números, buscas el color de cada número.',
+      steps: ['Elige tus dibujos: animales, vehículos, naturaleza o colorear por números.', 'Deja el dedo un momento sobre un color. Sin cámara basta con tocarlo.', 'Después señala igual la zona que quieras y la pintura se extiende.', 'Toca la flecha para pasar a otro dibujo. Tus dibujos se guardan mientras el juego esté abierto.'],
+      tips: ['¿No te gusta el color? Pinta la misma zona con otro.', 'El blanco funciona como goma.', 'En una pantalla táctil, desliza el dedo sin levantarlo para rellenar varias zonas vacías.', 'Al colorear por números, los colores vivos son los de ese dibujo.'],
     },
     simon: {
       name: 'Memoria de colores', how: 'Repite los colores en el mismo orden',

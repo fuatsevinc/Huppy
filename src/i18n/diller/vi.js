@@ -65,6 +65,7 @@ export default {
       pairs: 'Lật hai thẻ, nếu giống nhau thì là của bạn',
       row: 'Chạm vào ô trống và xếp ba quân thẳng hàng',
       hockey: 'Kéo tay cầm của bạn và đưa đĩa vào khung thành bên kia',
+      color: 'Chọn một màu rồi chạm vào chỗ muốn tô',
       simon: 'Chạm vào các màu theo đúng thứ tự',
       rps: 'Chạm vào búa, bao hoặc kéo',
       beat: 'Chạm vào vòng tròn khi bóng rơi tới',
@@ -94,6 +95,7 @@ export default {
     songs: { jingle: 'Jingle Bells', nese: 'Khúc hoan ca', yildiz: 'Twinkle, Twinkle, Little Star', saints: 'When the Saints', elise: 'Für Elise', turk: 'Hành khúc Thổ Nhĩ Kỳ', cancan: 'Can-can', jacques: 'Frère Jacques' },
     alphabet: 'AĂÂBCDĐEÊGHIKLMNOÔƠPQRSTUƯVXY',
     versions: {
+      color: { hayvan: 'Động vật', tasit: 'Xe cộ', doga: 'Thiên nhiên', sayi: 'Tô màu theo số' },
       hockey: { kolay: 'Robot dễ', zor: 'Robot khó', cift: 'Hai đĩa', iki: 'Hai người' },
       row: { kolay: 'Robot dễ', zor: 'Robot khó', kayan: 'Quân di chuyển', iki: 'Hai người' },
       pairs: { resim: 'Hình ảnh', sayi: 'Số', robot: 'Đấu với robot', iki: 'Hai người' },
@@ -293,6 +295,12 @@ export default {
       about: 'Dùng tay cầm đánh chiếc đĩa đang trượt vào khung thành bên kia và bảo vệ khung thành của mình. Hãy đấu với robot hoặc chơi với bạn trên cùng một màn hình. Ai ghi năm bàn trước sẽ thắng.',
       steps: ['Chọn kiểu chơi: robot dễ, robot khó, hai đĩa hoặc hai người.', 'Di chuyển bàn tay, tay cầm màu xanh sẽ đi theo. Khi không dùng camera, hãy di chuyển bằng ngón tay, chuột hoặc phím mũi tên.', 'Đánh đĩa vào khung thành bên kia. Tay cầm của bạn chỉ ở trong nửa bàn của mình.', 'Khi chơi hai người, mỗi người điều khiển tay cầm ở nửa bàn của mình.'],
       tips: ['Hãy đứng chờ phía trước khung thành một chút để giữ tốt hơn.', 'Cho đĩa bật vào thành bàn để vượt qua robot.', 'Bạn đánh càng nhanh thì đĩa đi càng nhanh.', 'Hai người chung một bàn phím: bên trái dùng W, A, S, D, bên phải dùng phím mũi tên.'],
+    },
+    color: {
+      name: 'Sách tô màu', how: 'Chọn màu và tô kín bức tranh bằng ngón tay',
+      about: 'Tô mười hai bức tranh bằng những màu bạn thích. Màu lan ra từ ngón tay và không tràn ra ngoài nét vẽ. Không tính giờ và không có gì là sai; ở phần tô màu theo số, bạn tìm màu cho từng số.',
+      steps: ['Chọn loại tranh: động vật, xe cộ, thiên nhiên hoặc tô màu theo số.', 'Giữ ngón tay trên một màu trong giây lát. Khi không dùng camera, chỉ cần chạm.', 'Sau đó chỉ vào vùng muốn tô theo cách tương tự, màu sẽ lan ra ở đó.', 'Chạm vào mũi tên để sang tranh mới. Tranh đã tô vẫn còn khi trò chơi đang mở.'],
+      tips: ['Không thích màu đó? Hãy tô lại bằng màu khác.', 'Màu trắng dùng như cục tẩy.', 'Trên màn hình cảm ứng, hãy lướt ngón tay mà không nhấc lên để tô liên tiếp các vùng trống.', 'Khi tô theo số, những màu sáng rõ là màu dùng trong tranh đó.'],
     },
     simon: {
       name: 'Nhớ màu sắc', how: 'Lặp lại các màu theo đúng thứ tự',

@@ -25,6 +25,7 @@ export const scenes = {
   shapes: ['#3fe0c8','#0b7a72',''],
   foam:   ['#5fd3ff','#1b6fb0','kopuk yildiz elma'],
   slime:  ['#8a5cff','#2f1470',''],
+  color:  ['#ff86c0','#8f1d5c',''],
   hockey: ['#4db4ff','#0b4f94',''],
   row:    ['#ff8a66','#a8321a','ordek ayi'],
   pairs:  ['#8f6bff','#3d1fa8','ayi ordek yildiz'],
@@ -315,6 +316,14 @@ export function paint(ctx, id, time, target) {
       x.arc(r,y,14,-tau/4,tau/4); x.bezierCurveTo(r-15,y+14,50+8,y+thin,50,y+thin); x.bezierCurveTo(50-8,y+thin,l+15,y+14,l,y+14);
       x.arc(l,y,14,tau/4,-tau/4); x.closePath(); x.fill(); oval('#3fd52a',50,dv,3.2,4.4);
       oval('#ffffffcc',l-4,y-7,4.5,2.4); oval('#ffffffcc',r-4,y-7,4.5,2.4); oval('#ffffff80',50,y-thin*.45,6,1.4);
+      break;
+    }
+    case 'color': {
+      // Çiçeğin alanları sırayla boyanır.
+      box('#fff',14,5,72,72,6); const f=i=>Math.max(0,Math.min(1,(t-.08-i*.11)*9)), part=(c,i,u,v,w,h)=>{ oval('#1c1430',u,v,w+1,h+1); oval('#fff',u,v,w,h); if(f(i)>0) oval(c,u,v,w*f(i),h*f(i)); };
+      box('#1c1430',47,45,6,30,1); box(f(6)>.5?'#3cc24a':'#fff',48,46,4,28,1); part('#3cc24a',6,37,63,9,4.5); part('#3cc24a',6,63,63,9,4.5);
+      for(let i=0;i<6;i++){ const b=(i+.5)/6*tau; part(i%2?'#ff7ac0':'#8d4bff',i,50+Math.sin(b)*14,31-Math.cos(b)*14,8.6,8.6); } part('#ffd21f',7,50,31,9,9);
+      oval('#1c1430',47,30,1.4,1.4); oval('#1c1430',53,30,1.4,1.4); if(t>.9) spark(50,31,(t-.9)*90);
       break;
     }
     case 'hockey': {
