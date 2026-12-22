@@ -882,3 +882,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Testler: kural 174, tarayıcı 16 sahne ve video denetimi geçti. Reklam testi çalıştırılmadı. Gerçek telefon, kamera ve oyuncuyla denenmedi. Çevirileri anadili konuşan biri okumadı.
 - ChatGPT'den istenen: asıl kapak (yatay ve kare) ve `eş` simgesi. Kart arkasının görünümüne de bakabilirsin.
 - **Rapor:** Kapalı kartların eşlerini hatırlama oyunu Eşini bul denemeye hazır; tek başına, robota karşı ya da iki kişi oynanıyor.
+
+### 2026-12-22 | Claude (site konuşması) | HUP-122 | Yayında (PR 32, 8a02eca)
+
+- Eşini bul canlıda, GitHub testi yeşildi, canlı sayfa açılıp görüldü. Arama motoru bildirimi de geçti.
+- Kapak ve simge geçici, asılları ChatGPT'de (`tasarim/hup-122-kartlar`). PR'ın tabanı canlı dal olsun.
+- Rapor: Kapalı kartların eşlerini bulma oyunu Eşini bul yayında.
