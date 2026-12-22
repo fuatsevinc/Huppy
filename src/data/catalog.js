@@ -1,6 +1,7 @@
 // Oyunların site içeriği. Ad ve kısa açıklama motordan gelir (src/engine), burada tekrarlanmaz.
 import { GAMES } from '../engine/games.js';
 import '../engine/more.js';
+import '../engine/music.js';
 import '../engine/body.js';
 
 export const CATEGORIES = [
@@ -79,6 +80,36 @@ const CONTENT = {
     about: 'Raketin elini izler. Topu karşıla, köşeye yolla ve bilgisayarın raketini geç.',
     steps: ['Elini sağa sola götür, sarı raket seni izler.', 'Topu her karşılayışın 1 puan.', 'Top rakibi geçerse 5 puan alırsın.'],
     tips: ['Raketin kenarıyla vurursan top daha açılı gider.', 'Vururken elini kaydır, topa yön verirsin.', 'Her vuruşta top hızlanır, ortaya dönmeyi unutma.'],
+  },
+  sax: {
+    slug: 'saksafon', category: 'muzik', color: '#b3541e',
+    about: 'Üç boyutlu saksafon iki elinin arasında durur, ellerinle birlikte döner ve eğilir. Parmağını kapatınca altındaki tuş iner ve ses çıkar.',
+    steps: ['Kameradan bir kol boyu uzakta dur, iki elini üst üste tut. Üstteki el üst tuşlarda, alttaki el alt tuşlarda.', 'İşaret, orta ve yüzük parmaklarını tek tek kapat. Her parmak bir tuştur.', 'Sürüm düğmesinden serbest çalmayı, gerçek parmak düzenini ya da bir ezgiyi seç.'],
+    tips: ['Ezgi sürümlerinde hangi parmağı kapattığın önemli değil: her basış sıradaki notayı çalar.', 'Parmağını sonuna kadar kapat, yarım kapanan parmak her zaman algılanmaz.', 'Parmağını kapalı tutarsan nota uzar.'],
+  },
+  trumpet: {
+    slug: 'trompet', category: 'muzik', color: '#1a5fc0',
+    about: 'Üç boyutlu trompeti iki elinle tutarsın. Soldaki elinin üç parmağı üç pistona basar, boruyu yukarı kaldırınca ses incelir.',
+    steps: ['İki elini yan yana göster, trompet aralarına yerleşir.', 'Soldaki elinin işaret, orta ve yüzük parmağını kapatarak pistonlara bas.', 'Sağdaki elini kaldır, boru yukarı baksın ve ses incelsin.'],
+    tips: ['Serbest sürümde parmakların yedi farklı birleşimi yedi nota verir.', 'Gerçek pistonlar sürümünde üflemek için sağdaki elini yumruk yap.', 'Ezgi sürümlerinde hangi parmakla bastığın önemli değil.'],
+  },
+  guitar: {
+    slug: 'hava-gitari', category: 'muzik', color: '#6a22c0',
+    about: 'Akustik gitar, elektro gitar, bağlama ya da ukulele seç. Bir elin sapta kayarak akoru seçer, öbür elin tellere vurur.',
+    steps: ['İki elini göster, çalgı aralarına yerleşir.', 'Soldaki elini sap boyunca kaydır, renkli noktalar hangi akorda olduğunu gösterir.', 'Sağdaki elini tellerin üstünden aşağı yukarı geçir.'],
+    tips: ['Hızlı vuruş daha gür ses çıkarır.', 'Ezgi sürümlerinde her vuruş sıradaki notayı çalar.', 'Telleri tek tek çalmak için o sürümü seç ve elini yavaş geçir.'],
+  },
+  violin: {
+    slug: 'keman', category: 'muzik', color: '#0b7a72',
+    about: 'Keman soldaki elinde, yay sağdaki elinde durur. Yayı çektikçe ses çıkar, hızlandıkça gürleşir. Saptaki parmakların notayı değiştirir.',
+    steps: ['Soldaki elini kaldır, keman eline yerleşir.', 'Sağdaki elini ileri geri götür, yay tellerin üstünde kayar.', 'Soldaki elinin parmaklarını tek tek kapat, nota değişsin.'],
+    tips: ['Yayı durdurursan ses kesilir.', 'Ezgi sürümlerinde yayın her yön değiştirişi sıradaki notayı çalar.', 'Uzun ve düzgün yay hareketi en güzel sesi verir.'],
+  },
+  beat: {
+    slug: 'ritim-yagmuru', category: 'muzik', color: '#b81a6b',
+    about: 'Toplar müzikle birlikte dört halkaya düşer. Top halkaya vardığı anda elinle vurursan ezginin notası çalar. Sekiz ezgi ve üç zorluk var.',
+    steps: ['Ezgini ve zorluğu seç.', 'Topun hangi halkaya düştüğünü izle.', 'Top halkanın içine girince halkaya vur. Tam zamanında vuruş 2, yakın vuruş 1 puan.'],
+    tips: ['Elini halkanın dışında tut, vuruş el halkaya girince sayılır.', 'Müziği dinle, toplar vuruşlara denk gelir.', 'Ara vermeden beşinci isabet 3 puan ekler.'],
   },
   drums: {
     slug: 'bateri', category: 'muzik', color: '#e5263c',

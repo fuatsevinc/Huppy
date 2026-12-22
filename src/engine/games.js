@@ -67,13 +67,16 @@ function string(x, X, Y, r, a, w) {
 }
 
 export class Game {
-  constructor(id, W, H, sound) {
-    this.def = GAMES.find(g => g.id === id); this.id = id; this.W = W; this.H = H; this.U = Math.min(W, H); this.sound = sound; this.key = 'rekor-' + id;
+  constructor(id, W, H, sound, pick = {}) {
+    this.def = GAMES.find(g => g.id === id); this.kind = Game.choose(this.def.kinds, pick.kind); this.mode = Game.choose(this.def.modes, pick.mode); this.id = id; this.W = W; this.H = H; this.U = Math.min(W, H); this.sound = sound; this.key = Game.key(id, this.kind, this.mode);
     this.items = []; this.bits = []; this.pops = []; this.trails = []; this.score = 0; this.lives = this.def.lives || 0; this.left = this.def.time || 0; this.t = 0; this.wait = this.def.free ? 0 : 3.2; this.clock = 0; this.next = 0; this.over = false; this.combo = 0; this.lastHit = -9; this.shake = 0; this.prev = new Map(); this.beep = 4; this.ids = new WeakMap(); this.nextId = 0;
     this.away = 0; this.met = false; this.ask = ''; this.series = 0; this.bestSeries = 0; this.lastGood = -9; this.level = 1; this.flash = 0; this.ending = 0; this.endAt = 0;
-    this.best = Game.best(id);
+    this.best = Game.best(this.key);
   }
-  static best(id) { try { return +localStorage.getItem('rekor-' + id) || 0; } catch { return 0; } }
+  // Sürümlü oyunlarda her sürümün rekoru ayrıdır.
+  static choose(list, id) { return list ? list.find(v => v.id === id) || list[0] : null; }
+  static key(id, kind, mode) { return ['rekor', id, kind?.id, mode?.id].filter(Boolean).join('-'); }
+  static best(key) { try { return +localStorage.getItem(key) || 0; } catch { return 0; } }
   say(name, v) { try { this.sound?.fx(name, v); } catch (e) { console.warn(e); } }
   gain(n, x, y) { this.score = Math.max(0, this.score + n); this.pops.push({ t: (n > 0 ? '+' : '') + n, x, y, age: 0, c: n > 0 ? '#ffcb2e' : '#ff5a6e' }); }
   burst(x, y, c, n = 16, p = 1) { for (let i = 0; i < n; i++) { const a = Math.random() * TAU, v = this.U * rnd(.15, .8) * p; this.bits.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - this.U * .2, r: this.U * rnd(.004, .013), c, age: 0, life: rnd(.4, .9) }); } if (this.bits.length > 260) this.bits.splice(0, this.bits.length - 260); }
@@ -203,7 +206,7 @@ export class Game {
     for (const p of this.pops) { x.globalAlpha = 1 - p.age / .9; text(p.t, p.x, p.y - p.age * U * .14, U * .07, p.c); } x.globalAlpha = 1;
     if (this.flash > .02) { const e = x.createRadialGradient(W / 2, H / 2, Math.min(W, H) * .35, W / 2, H / 2, Math.hypot(W, H) * .55); e.addColorStop(0, '#ff1e3c00'); e.addColorStop(1, '#ff1e3cc0'); x.globalAlpha = this.flash; x.fillStyle = e; x.fillRect(0, 0, W, H); x.globalAlpha = 1; }
     if (this.demo) { x.restore(); return; }   // tanıtım: puan ve süre çizilmez
-    if (this.def.free) { if (this.clock < 4) { x.globalAlpha = Math.min(1, 4 - this.clock); text(this.def.how, W / 2, H * .1 + U * .06, Math.min(U * .045, W / this.def.how.length * 1.65)); } x.restore(); return; }
+    if (this.def.free) { if (this.clock < 4) { x.globalAlpha = Math.min(1, 4 - this.clock); text(this.def.how, W / 2, H * .1 + U * (this.mode?.song ? .2 : .06) + (H > W && this.def.modes ? U * .1 : 0), Math.min(U * .045, W / this.def.how.length * 1.65)); } x.restore(); return; }
     const intro = this.wait > 0 && !this.ask, result = this.over && !this.demo;
     if (intro || this.ask || result) { x.fillStyle = result ? '#0d0a16b8' : '#0d0a1670'; x.fillRect(-U * .1, -U * .1, W + U * .2, H + U * .2); }
     if (result) { this.result(x, text); bits(); x.restore(); return; }
@@ -224,7 +227,7 @@ export class Game {
     text(this.ask, W / 2, H * .62 + s * .25 + U * .08, Math.min(U * .075, W / this.ask.length * 1.6), '#ffcb2e');
   }
   result(x, text) {
-    const { U, W, H } = this, e = this.clock - this.endAt, y = H * .5 - U * .3, S = STARS[this.id], n = S.filter(v => this.score >= v).length;
+    const { U, W, H } = this, e = this.clock - this.endAt, y = H * .5 - U * .3, S = this.stars || STARS[this.id], n = S.filter(v => this.score >= v).length;
     text(this.record ? 'Yeni rekor!' : 'Oyun bitti', W / 2, y, U * .085, this.record ? '#7dff9b' : '#fff');
     for (let i = 0; i < 3; i++) { const k = clamp((e - .25 - i * .25) * 4, 0, 1), r = U * (i === 1 ? .068 : .055), X = W / 2 + (i - 1) * U * .155, Y = y + U * (i === 1 ? .125 : .14); star(x, X, Y, r, '#ffffff30'); if (i < n && k > 0) star(x, X, Y, r * (1 + .5 * Math.sin(k * Math.PI)) * k, '#ffcb2e'); }
     text(Math.round(this.score * clamp(e / .8, 0, 1)), W / 2, y + U * .315, U * .2, '#ffcb2e');
