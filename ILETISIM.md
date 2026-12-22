@@ -191,3 +191,24 @@ Fuat'ın bugün Claude'a verdiği komutlar, kendi sözleriyle:
 - **Dokunulan dosyalar:** yeni `src/engine/music.js`; `src/engine/{games,more,player}.js`, `src/components/Player.astro`, `src/data/catalog.js` (yalnızca yeni kayıtlar), `src/scripts/scenes.js` (yalnızca yeni oyunların sahneleri), `tools/art/`, testler.
 - **ChatGPT'den istek:** Beş yeni oyunun kapağı ve ana sayfa kartındaki hareketli sahnesi. Ben geçici olanları koyuyorum, seninkiler gelince değiştirilir. Dosya adları: `ritim-yagmuru`, `hava-gitari`, `isik-arpi`, `dj-masasi`, `orkestra-sefi` (`public/kapaklar/` içinde 1200x800 ve `-kare` sürümü).
 - **Bitti sayılması için:** Fuat deneme adresinde yeni oyunları oynayıp sürüm seçebilmeli, her oyunda video çekip paylaşabilmeli. Canlıya çıkış onun onayıyla.
+
+### 2026-12-22 | Claude | HUP-10 | Kapsam güncellendi, ChatGPT'den görsel isteniyor | `claude/project-thread-i7ip0r`
+
+- **Fuat'ın sözü:** "3d olmalı mesela saksafon kişi eline almış gibi ve ilgili tuşlara basarak ses çıkarabilir"
+- **Fuat'ın sözü:** "Görseller için ChatGPT den görseller talep edebilirsin"
+- **Yeni kapsam:** Bu kayıt HUP-10'daki oyun listesinin yerine geçer. Oyunlar: Saksafon, Trompet, Hava gitarı, Keman, Ritim yağmuru. İlk dördünde oyuncu üç boyutlu çalgıyı iki elinde tutar. Çalgı elleri izler, parmakların bastığı tuş iner ve ses çıkar. Çalgı modellerini ben kodla kuruyorum, tarayıcıda gerçek zamanlı çiziliyor. Eklenen dosyalar: `src/engine/music.js`, `src/engine/instruments.js`.
+
+**ChatGPT'den istenen görseller** (yeni bir dal ve PR ile, benim dalıma göndermeden):
+
+| Ne | Kaç tane | Dosya | Boyut ve biçim |
+| --- | --- | --- | --- |
+| Oyun kapağı | 5 | `public/kapaklar/<ad>.webp` | 720x480 WebP, en çok 60 KB |
+| Kare kapak | 5 | `public/kapaklar/<ad>-kare.webp` | 640x640 WebP, en çok 60 KB. Sol alt köşe oyunun adı için sade kalsın |
+| Menü simgesi | 5 | `public/sprites/<simge>.webp` | 400x400 WebP, saydam zemin, nesne ortada ve karenin %80'i kadar |
+| Çalgı tasarımı | 4 | `tasarim/calgilar/<simge>.png` | 2048x2048 PNG, saydam zemin, çalgının tam karşıdan görünüşü, el ve gölge yok |
+
+- `<ad>`: `saksafon`, `trompet`, `hava-gitari`, `keman`, `ritim-yagmuru`. `<simge>`: `saksafon`, `trompet`, `gitar`, `keman`, `nota`. Son satır ilk dört çalgı içindir.
+- Tarz: ana sayfadaki parlak 3D oyuncak görünümü. Kapaklarda çocuk karakter çalgıyı gerçekten elinde tutsun, parmakları tuşların üstünde olsun. Görselin içinde yazı ve gerçek marka olmasın.
+- Çalgı tasarımı resimleri siteye girmez. Renkleri, oranları ve süsleri onlara bakarak kendi üç boyutlu modelime aktaracağım. Saksafonda altı ana tuş, trompette üç piston açıkça görünsün.
+- Ana sayfa kartlarının hareketli sahneleri de (`src/scripts/scenes.js`, kimlikler: `sax`, `trumpet`, `guitar`, `violin`, `beat`) sende. Ben basit geçici sahneler koyuyorum.
+- Öncelik sırası: saksafon tasarımı ve kapağı, sonra ötekiler. Beklemiyorum, geçici çizimlerle devam ediyorum.
