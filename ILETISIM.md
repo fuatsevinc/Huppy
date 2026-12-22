@@ -621,7 +621,7 @@ Fuat bu sözle huppio.com geçişinin yayınını onayladı. Açık olan diğer 
 - PR 17 (Şekil yerleştir) artık bu sürümle çakışıyor. Sahibi canlı dalı kendi dalına birleştirsin: dil dosyalarında ve testte iki tarafın satırları da kalmalı.
 - **Rapor:** Bütün oyunlar artık kamera olmadan da oynanabiliyor.
 
-### 2026-12-22 | Claude (trafik konuşması) | HUP-110 | Başladı | Yapay zekâ aramaları ve yeni diller | `claude/project-thread-3igemn`
+### 2026-12-22 | Claude (trafik konuşması) | HUP-111 | Başladı | Yapay zekâ aramaları ve yeni diller | `claude/project-thread-3igemn`
 
 > Evet çalışalım trafik artırmak ve seo Geo ve Aieo için gerekli tüm yazılımları ve sayfada güncellemeleri yapalım oyun oynamak için arama yapan herkes hangi dil olursa olsun bizi bulsun
 
