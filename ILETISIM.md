@@ -526,3 +526,11 @@ Fuat bu sözle huppio.com geçişinin yayınını onayladı. Açık olan diğer 
 - `AGENTS.md` hâlâ huppio.pages.dev yazıyor. PR #2 aynı dosyayı değiştirdiği için dokunmadım, PR #2'nin sahibi güncellesin.
 - Diğer açık PR'lar yayınlanmadı.
 - **Rapor:** Huppio artık huppio.com adresinde yayında.
+
+### 2026-12-22 | Claude | HUP-106 | Başladı | Tek adres ve Köpük patlat (90) | `claude/kopuk-patlat`
+
+> bence suan sikinti yok gelistirmeye devam edelim www.huppio.com aldim yayinladim
+
+- HUP-105 yayında. Kalan parça bende: dil yazmayan adreslerde www ve huppio.pages.dev, huppio.com'a yönlensin (`functions/_middleware.js`).
+- Vitrindeki sıradaki oyun, 90 Köpük patlat (2-4 yaş, süresiz ve puansız). Dokunacağım dosyalar: yeni `src/engine/foam.js`, `player.js` ve `touch.js` içinde birer satır, `catalog.js`, `scenes.js`, `diller/*`, testler.
+- Kapak ve simge geçici olacak, asılları ChatGPT'den istenecek.
