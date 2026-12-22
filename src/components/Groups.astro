@@ -3,8 +3,10 @@
 import { groups, TEXTS } from '../i18n/bolumler.js';
 const { lang } = Astro.params, { current } = Astro.props;
 ---
-<nav aria-label={TEXTS[lang].more}><ul>{groups(lang).filter(g => g.id !== current).map(g => <li><a href={g.url}>{g.name}</a></li>)}</ul></nav>
+<nav aria-label={TEXTS[lang].more}><ul>{groups(lang).filter(g => g.id !== current).map(g => <li><a href={g.url} style={`--accent:${g.color}`}>{g.name}</a></li>)}</ul></nav>
 <style>
 ul{display:flex;flex-wrap:wrap;gap:10px;margin:0;padding:0;list-style:none}
-a{display:flex;align-items:center;min-height:44px;padding:6px 18px;border-radius:22px;background:var(--ink);color:#fff;font-weight:600;font-size:16px;line-height:1.25;text-decoration:none}a:hover{background:#52219e}
+a{display:flex;align-items:center;min-height:44px;padding:6px 18px;border-radius:22px;gap:10px;background:white;color:var(--ink);box-shadow:0 3px 0 #30105420;border:2px solid #e6dffa;overflow-wrap:anywhere;font-weight:600;font-size:16px;line-height:1.25;text-decoration:none}li{max-width:100%}
+a::before{content:"";flex:none;width:15px;height:15px;border-radius:50%;background:radial-gradient(circle at 32% 24%,white 4%,transparent 35%),var(--accent);box-shadow:inset 0 -3px #19094833}
+a:is(:hover,:focus-visible){border-color:var(--accent);background:#f8f6ff}
 </style>

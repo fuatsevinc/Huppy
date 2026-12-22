@@ -2,10 +2,10 @@
 import { texts } from '../i18n/index.js';
 const { ui } = texts(Astro.params.lang), { label = ui.start, touch = true } = Astro.props;   // touch: oyun kamerasız da oynanabiliyor mu
 ---
-<button id="go" class="btn" data-ilk>{label}</button>{touch && <button id="go2" class="btn">{ui.startTouch}</button>}
+<button id="go" class="btn" data-ilk>{label}</button>{touch && <button id="go2" class="btn"><svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8a6 6 0 1 1 12 0M9 14V8a2 2 0 0 1 4 0v4l6 1q2 1 1 4l-2 5h-8l-6-7q-1-3 2-2l3 2"/></svg>{ui.startTouch}</button>}
 <div id="bar" hidden><i></i></div><p id="msg" role="status"></p>
 <style>
-#go{margin:0 12px 12px 0}.btn#go2{background:#fff;color:var(--ink)}
+#go{margin:0 12px 12px 0}.btn#go2{background:linear-gradient(#ddfff9,#67f4dc);color:var(--ink);box-shadow:inset 0 -4px #28b6ae;max-width:100%;padding:8px 18px;line-height:1.2}.btn#go2 svg{flex:none}.btn#go2:active{box-shadow:inset 0 3px #28b6ae}
 #bar{height:10px;border-radius:5px;background:#0003;overflow:hidden;margin-top:16px;max-width:360px}#bar i{display:block;height:100%;width:0;background:var(--sun)}
 #msg{margin-top:12px;font-weight:600}#msg:empty{display:none}
 </style>

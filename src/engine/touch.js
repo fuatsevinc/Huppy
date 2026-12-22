@@ -107,11 +107,26 @@ export class Touch {
 
   // ---- çizim
   drawPlayer(x, p, S) {
-    drawBody(x, p, S, { fill: '#ffcb2e', bones: false }); const { x: X, y: Y } = p[0], r = S * .075; x.fillStyle = x.strokeStyle = '#1c1430'; x.lineWidth = r * .16; x.lineCap = 'round';
-    for (const s of [-1, 1]) { x.beginPath(); x.arc(X + s * r * .36, Y - r * .1, r * .13, 0, TAU); x.fill(); } x.beginPath(); x.arc(X, Y + r * .1, r * .42, .35, Math.PI - .35); x.stroke();
+    x.save();
+    const { x: X, y: Y } = p[0], r = S * .075;
+    const suit = x.createLinearGradient(0, Y - r, 0, Y + S);
+    suit.addColorStop(0, '#f4ffff'); suit.addColorStop(.4, '#41f9de'); suit.addColorStop(1, '#249ef4');
+    drawBody(x, p, S, { fill: suit, bones: false });
+    // Vizör, gözler ve göğüs ışığı aynı eklem noktalarını izler.
+    const oval = (a, b, w, h, color) => {
+      x.fillStyle = color; x.beginPath(); x.ellipse(a, b, w, h, 0, 0, TAU); x.fill();
+    };
+    oval(X, Y, r * .88, r * .68, '#19183f');
+    for (const side of [-1, 1]) oval(X + side * r * .36, Y - r * .1, r * .12, r * .22, '#79fff4');
+    x.strokeStyle = '#fff'; x.lineWidth = r * .09; x.lineCap = 'round';
+    x.beginPath(); x.arc(X, Y + r * .09, r * .28, .4, Math.PI - .4); x.stroke();
+    const cx = (p[11].x + p[12].x) / 2, cy = (p[11].y + p[12].y) / 2 + r * .68;
+    oval(cx, cy, r * .63, r * .63, '#35246c');
+    oval(cx, cy, r * .43, r * .43, '#ffcb2e');
+    oval(cx - r * .13, cy - r * .14, r * .15, r * .11, '#fff');
+    x.restore();
   }
-  // Kuklanın tutulacak yerleri.
-  drawGrips(x, p, S) { for (const j of JOINTS) { const t = p[j.tip], held = [...this.points.values(), this.cur].some(q => q && q.limb != null && JOINTS[q.limb] === j && (q === this.cur || q.on)); x.fillStyle = held ? '#fff' : '#ff3d5a'; x.strokeStyle = '#fff'; x.lineWidth = S * .014; x.beginPath(); x.arc(t.x, t.y, S * (held ? .06 : .048), 0, TAU); x.fill(); x.stroke(); } }
+  drawGrips(x, p, S) { for (const j of JOINTS) { const t = p[j.tip], held = [...this.points.values(), this.cur].some(q => q && q.limb != null && JOINTS[q.limb] === j && (q === this.cur || q.on)); x.fillStyle = held ? '#ffca28' : '#ff4275'; x.strokeStyle = held ? '#211748' : '#fff'; x.lineWidth = S * .014; x.beginPath(); x.arc(t.x, t.y, S * (held ? .06 : .048), 0, TAU); x.fill(); x.stroke(); } }
   drawPoints(x, tracks, U) { for (const t of tracks) { const p = t.l[8]; for (const [c, w] of [['#1c1430', .014], ['#ffcb2e', .008]]) { x.strokeStyle = c; x.lineWidth = U * w; x.beginPath(); x.arc(p.x, p.y, U * .032, 0, TAU); x.stroke(); } }
     this.drawCursor(x, U); }
   drawCursor(x, U) { const c = this.cur; if (c) for (const [k, w] of [['#1c1430', .016], ['#fff', .009]]) { x.strokeStyle = k; x.lineWidth = U * w; x.beginPath(); x.moveTo(c.x - U * .045, c.y); x.lineTo(c.x + U * .045, c.y); x.moveTo(c.x, c.y - U * .045); x.lineTo(c.x, c.y + U * .045); x.stroke(); } }
@@ -127,6 +142,22 @@ function reach(p, side, leg, x, y, S) {
 
 // Kameranın yerine geçen zemin. Bir kez çizilir.
 export function backdrop(x, W, H) {
-  const g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#3a1c8f'); g.addColorStop(.6, '#6a35d8'); g.addColorStop(1, '#2b1670'); x.setTransform(1, 0, 0, 1, 0, 0); x.fillStyle = g; x.fillRect(0, 0, W, H);
-  const U = Math.min(W, H); for (const [a, b, r] of [[.12, .2, .22], [.85, .12, .16], [.7, .55, .3], [.2, .72, .2], [.95, .85, .24]]) { x.fillStyle = '#ffffff0d'; x.beginPath(); x.arc(W * a, H * b, U * r, 0, TAU); x.fill(); }
+  x.setTransform(1, 0, 0, 1, 0, 0);
+  const sky = x.createLinearGradient(0, 0, 0, H);
+  sky.addColorStop(0, '#19124b'); sky.addColorStop(.68, '#5932af'); sky.addColorStop(1, '#256799');
+  x.fillStyle = sky; x.fillRect(0, 0, W, H);
+  // Ortayı hedeflere ayır, ışığı kenarlarda tut.
+  const U = Math.min(W, H);
+  for (const [a, b, tint] of [[0, .35, '#36eaff52'], [1, .6, '#ff73c955']]) {
+    const light = x.createRadialGradient(W * a, H * b, 0, W * a, H * b, U * .5);
+    light.addColorStop(0, tint); light.addColorStop(1, '#ffffff00');
+    x.fillStyle = light; x.fillRect(0, 0, W, H);
+  }
+  x.fillStyle = '#ffffff52';
+  for (let i = 1; i <= 56; i++) {
+    x.beginPath(); x.arc(W * ((i * .618) % 1), H * ((i * i * .137) % .84), U * (.001 + i % 3 * .0007), 0, TAU); x.fill();
+  }
+  for (const y of [1.32, 1.37, 1.45]) {
+    x.fillStyle = '#10074740'; x.beginPath(); x.ellipse(W / 2, H * y, W, H * .52, 0, 0, TAU); x.fill();
+  }
 }
