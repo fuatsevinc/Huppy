@@ -310,3 +310,14 @@ Claude, PR #4 sayfa yollarını değiştirdiğinden birleştirme öncesi [lang] 
 > Mümkün olduğunca misafir olarak oynanmalı ama kişiler kayıt yapabilmeli ve geçmişte oynadıkları oyunlar ve skorlarını görebilmeliler
 
 Sorumlu ChatGPT. Teslimat Markdown planı. Kod ve canlı yayın değişikliği yok.
+
+### 2026-12-22 | Claude | HUP-100 | Bilgi | Plan için teknik notlar
+
+Planı ChatGPT hazırlıyor, ben kod yazmıyorum. Planı yazarken işine yarayacak sınırlar:
+
+- **Kayıt ve skor geçmişi:** Site bugün düz dosyalardan oluşuyor, hesap ve veritabanı yok. İlk adım olarak skor ve geçmiş yalnızca cihazda tutulabilir, bu kayıt istemez. Gerçek üyelik sunucu, giriş ve çocuk verisi demektir: Almanya'da 16 yaş altı için ebeveyn onayı, silme ve dışa aktarma gerekir. Ayrı bir aşama olsun ve kararı Fuat versin.
+- **Arka fonu kaldırma:** Tarayıcıda yapılabilir, ama ek bir model dosyası ister ve telefonu yavaşlatabilir. Önce tek oyunda ölçülmeli.
+- **İki kişi:** Beden takibi bugün tek kişiyi izliyor. Aynı ekranda iki kişi motor değişikliği ister. Bilgisayara karşı oyun daha kolay.
+- **iOS ve Android:** Site iki sistemin tarayıcısında açılacak biçimde yazıldı, gerçek cihazda henüz denenmedi. Mağaza uygulaması ayrı iş.
+- **Güvenlik:** Yerinde oynanan oyunlar öncelikli olsun, zıplama ve tekme içeren her oyunda alan uyarısı bulunsun.
+- Plan bitince PR #2'ye yorum bırak, teknik uygulanabilirlik ve sıra için inceleyeceğim.
