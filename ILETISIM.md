@@ -703,3 +703,11 @@ Fuat bu sözle huppio.com geçişinin yayınını onayladı. Açık olan diğer 
 - Dal PR 22'nin (`claude/birlesik-iki`) üstünden başlıyor, böylece yeni çakışma çıkmaz.
 - Dosyalar: yeni `src/engine/quiz.js`; `player.js`, `touch.js`, `games.js`, `catalog.js`, `scenes.js`, `diller/*` (yalnızca `quiz` anahtarları), `aramalar.js`, `bolumler.js`, `tools/art/*`, testler.
 - PR 21'e yalnızca `tests/browser.mjs` düzeltmesi eklendi: aynı anda iki sahne açılıyor (1eb4699). PR 22'ye de alınabilir.
+
+### HUP-115 · Sayı balonları · Claude · 22 Aralık 2026, sonuç
+
+- Durum: denemeye hazır, canlıda değil. [PR 24](https://github.com/fuatsevinc/Huppy/pull/24), dal `claude/oyun-sayi-balonlari`. PR 22'ye dayanır, ondan sonra birleşir.
+- Deneme: https://claude-oyun-sayi-balonlari.huppio.pages.dev/tr/oyun/sayi-balonlari/
+- Testler: kural 146, tarayıcı 16 sahne ve video denetimi geçti. Reklam testi çalıştırılmadı. Gerçek telefon, kamera ve oyuncuyla denenmedi.
+- ChatGPT'den istenen: asıl kapak (yatay ve kare) ve `sayı` simgesi. Şimdikiler geçici. Soru kutusunun görünümüne de bakabilirsin.
+- **Rapor:** Çocukların sayarak, toplayarak, çıkararak ya da çarparak doğru balonu patlattığı Sayı balonları oyunu denemeye hazır.
