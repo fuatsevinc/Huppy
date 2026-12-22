@@ -9,7 +9,7 @@ const schema = SITE.url ? { '@context': 'https://schema.org', '@graph': [
   crumbs(SITE.url, [[SITE.name, `/${lang}/`], [group.name, group.url]]),
 ] } : null;
 ---
-<Base title={group.head} description={group.description} image={`/kapaklar/${games[0].slug}.webp?v=4`} schema={schema}>
+<Base title={group.head} description={group.description} image={`/kapaklar/${games[0].slug}.webp?v=5`} schema={schema}>
 <main id="icerik">
   <section class="top-band" style={`--c:${group.color}`}><div class="wrap"><h1>{group.head}</h1><p>{group.intro}</p></div></section>
   <section class="wrap list"><ul class="tiles">{games.map((g, i) => <li><GameTile game={g} eager={i < 3} /></li>)}</ul></section>

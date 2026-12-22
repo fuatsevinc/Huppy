@@ -60,6 +60,7 @@ export default {
       mole: 'Tap the mole, but not the hedgehog',
       pong: 'Move the paddle with your finger or the arrow keys',
       quiz: 'Tap the balloon with the right answer',
+      trace: 'Start at the dot and follow the line without lifting your finger',
       simon: 'Tap the colors in the same order',
       rps: 'Tap rock, paper or scissors',
       beat: 'Tap the ring when the ball reaches it',
@@ -87,7 +88,9 @@ export default {
     pullCorner: 'Grab the red corner and pull to find the right area', withAdult: 'Play with a grown-up', makeArea: 'Make the area {n} squares', area: 'Area {n}', edge: 'Perimeter {n}', sameEdge: 'Same perimeter, different area!',
     modes: 'How shall we play?', version: 'Version: {name}', film: 'Play and film it', filmEnd: 'Finish and share video', bothHands: 'Show both hands to hold the instrument', otherHand: 'Show your other hand too', tuneDone: 'Bravo, play it again if you like', perfect: 'Perfect', good: 'Good',
     songs: { jingle: 'Jingle Bells', nese: 'Ode to Joy', yildiz: 'Twinkle, Twinkle, Little Star', saints: 'When the Saints', elise: 'Für Elise', turk: 'Turkish March', cancan: 'Can-can', jacques: 'Frère Jacques' },
+    alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
     versions: {
+      trace: { yol: 'Paths', buyuk: 'ABC', kucuk: 'abc', rakam: '123' },
       quiz: { say: 'Count', topla: 'Add', cikar: 'Subtract', carp: 'Multiply' },
       aim: { kolay: 'Easy', orta: 'Medium', zor: 'Hard' },
       sax: { title: 'Your saxophone', alto: 'Gold', soprano: 'Silver, high sound', bariton: 'Purple, low sound', serbest: 'Free play', gercek: 'Real fingering' },
@@ -252,6 +255,12 @@ export default {
       about: 'A question appears at the top and balloons rise with numbers on them. Find the right number and pop that balloon. Younger children count fruit, older ones add, subtract or multiply.',
       steps: ['Choose what to practise: count, add, subtract or multiply.', 'Look at the question at the top and work out the answer.', 'Hold your index finger on the right balloon for a moment and it pops when the ring is full. Without a camera, just tap.', 'Answer as many questions as you can in 60 seconds.'],
       tips: ['Take your time: the balloons don’t escape, they come back from below.', 'A wrong balloon costs no points, and you get to see the right answer.', 'The questions get a little harder after every five right answers.', 'Five right answers in a row add 2 points.'],
+    },
+    trace: {
+      name: 'Air letters', how: 'Trace the letter with your finger along the line',
+      about: 'A big letter waits on the screen. Move your finger to the yellow dot and follow the line in the direction of the arrow. Start with easy paths, then go on to letters and numbers.',
+      steps: ['Choose what to draw: paths, capital letters, small letters or numbers.', 'Move your index finger to the yellow dot.', 'Follow the line in the direction of the arrow. Without a camera, keep your finger or the mouse button pressed.', 'Finish five drawings and collect your stars.'],
+      tips: ['Leaving the line costs nothing: go back to the yellow dot and carry on.', 'Stay in the middle of the line to earn three stars.', 'The next round continues with the letter where you stopped.', 'You can also draw with the arrow keys on a keyboard.'],
     },
     simon: {
       name: 'Colour memory', how: 'Repeat the colours in the same order',

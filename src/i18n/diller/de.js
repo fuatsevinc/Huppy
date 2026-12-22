@@ -60,6 +60,7 @@ export default {
       mole: 'Tippe auf den Maulwurf, aber nicht auf den Igel',
       pong: 'Bewege den Schläger mit dem Finger oder den Pfeiltasten',
       quiz: 'Tippe auf den Ballon mit der richtigen Antwort',
+      trace: 'Starte am Punkt und folge der Linie, ohne den Finger abzuheben',
       simon: 'Tippe die Farben in derselben Reihenfolge an',
       rps: 'Tippe auf Stein, Papier oder Schere',
       beat: 'Tippe auf den Ring, wenn die Kugel ankommt',
@@ -87,7 +88,9 @@ export default {
     pullCorner: 'Greif die rote Ecke und zieh, bis die Fläche stimmt', withAdult: 'Spiel mit einem Erwachsenen', makeArea: 'Mach die Fläche {n} Quadrate groß', area: 'Fläche {n}', edge: 'Umfang {n}', sameEdge: 'Gleicher Umfang, andere Fläche!',
     modes: 'Wie spielen wir?', version: 'Version: {name}', film: 'Spielen und filmen', filmEnd: 'Video beenden und teilen', bothHands: 'Zeig beide Hände und nimm das Instrument', otherHand: 'Zeig auch die andere Hand', tuneDone: 'Bravo, gern noch mal von vorn', perfect: 'Perfekt', good: 'Gut',
     songs: { jingle: 'Jingle Bells', nese: 'Ode an die Freude', yildiz: 'Funkel, funkel, kleiner Stern', saints: 'When the Saints', elise: 'Für Elise', turk: 'Türkischer Marsch', cancan: 'Cancan', jacques: 'Bruder Jakob' },
+    alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZÄÖÜ',
     versions: {
+      trace: { yol: 'Wege', buyuk: 'ABC', kucuk: 'abc', rakam: '123' },
       quiz: { say: 'Zählen', topla: 'Plus', cikar: 'Minus', carp: 'Mal' },
       aim: { kolay: 'Leicht', orta: 'Mittel', zor: 'Schwer' },
       sax: { title: 'Dein Saxofon', alto: 'Gold', soprano: 'Silber, hoher Klang', bariton: 'Lila, tiefer Klang', serbest: 'Frei spielen', gercek: 'Echte Griffe' },
@@ -252,6 +255,12 @@ export default {
       about: 'Oben steht eine Aufgabe und Ballons mit Zahlen steigen auf. Finde die richtige Zahl und lass diesen Ballon platzen. Kleinere Kinder zählen Obst, größere rechnen plus, minus oder mal.',
       steps: ['Wähle, was du üben willst: zählen, plus, minus oder mal.', 'Schau dir die Aufgabe oben an und rechne im Kopf.', 'Halte den Zeigefinger kurz auf den richtigen Ballon. Ist der Ring voll, platzt er. Ohne Kamera reicht ein Tippen.', 'Löse in 60 Sekunden so viele Aufgaben, wie du kannst.'],
       tips: ['Lass dir Zeit: Die Ballons verschwinden nicht, sie kommen von unten wieder.', 'Ein falscher Ballon kostet keine Punkte und du siehst die richtige Antwort.', 'Nach je fünf richtigen Antworten werden die Aufgaben etwas schwerer.', 'Fünf richtige Antworten in Folge bringen 2 Punkte extra.'],
+    },
+    trace: {
+      name: 'Buchstaben in der Luft', how: 'Fahre den Buchstaben mit dem Finger nach',
+      about: 'Auf dem Bildschirm steht ein großer Buchstabe. Führe den Finger zum gelben Punkt und folge der Linie in Pfeilrichtung. Erst kommen leichte Wege, dann Buchstaben und Zahlen.',
+      steps: ['Wähle, was du malen willst: Wege, Großbuchstaben, Kleinbuchstaben oder Zahlen.', 'Führe den Zeigefinger zum gelben Punkt.', 'Folge der Linie in Pfeilrichtung. Ohne Kamera hältst du den Finger oder die Maustaste gedrückt.', 'Schaffe fünf Bilder und sammle deine Sterne.'],
+      tips: ['Neben der Linie verlierst du nichts: Geh zurück zum gelben Punkt und mach weiter.', 'Bleib in der Mitte der Linie, dann bekommst du drei Sterne.', 'Die nächste Runde geht mit dem nächsten Buchstaben weiter.', 'Mit den Pfeiltasten der Tastatur geht es auch.'],
     },
     simon: {
       name: 'Farben merken', how: 'Wiederhol die Farben in der gleichen Reihenfolge',

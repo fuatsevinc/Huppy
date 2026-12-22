@@ -60,6 +60,7 @@ export default {
       mole: 'Tocca la talpa, ma non il riccio',
       pong: 'Muovi la racchetta con il dito o con le frecce',
       quiz: 'Tocca il palloncino con la risposta giusta',
+      trace: 'Parti dal punto e segui la linea senza alzare il dito',
       simon: 'Tocca i colori nello stesso ordine',
       rps: 'Tocca sasso, carta o forbici',
       beat: 'Tocca l’anello quando arriva la pallina',
@@ -87,7 +88,9 @@ export default {
     pullCorner: 'Afferra l’angolo rosso e tira per trovare l’area giusta', withAdult: 'Gioca con un adulto', makeArea: 'Forma un’area di {n} quadrati', area: 'Area {n}', edge: 'Perimetro {n}', sameEdge: 'Stesso perimetro, area diversa!',
     modes: 'Come vuoi giocare?', version: 'Versione: {name}', film: 'Gioca e filma', filmEnd: 'Termina e condividi', bothHands: 'Mostra le due mani per tenere lo strumento', otherHand: 'Mostra anche l’altra mano', tuneDone: 'Bravo, puoi suonarla di nuovo', perfect: 'Perfetto', good: 'Bene',
     songs: { jingle: 'Jingle Bells', nese: 'Inno alla gioia', yildiz: 'Brilla, brilla la stellina', saints: 'When the Saints', elise: 'Per Elisa', turk: 'Marcia turca', cancan: 'Can-can', jacques: 'Fra Martino' },
+    alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
     versions: {
+      trace: { yol: 'Percorsi', buyuk: 'ABC', kucuk: 'abc', rakam: '123' },
       quiz: { say: 'Conta', topla: 'Somma', cikar: 'Sottrai', carp: 'Moltiplica' },
       aim: { kolay: 'Facile', orta: 'Media', zor: 'Difficile' },
       sax: { title: 'Il tuo sassofono', alto: 'Dorato', soprano: 'Argentato, suono acuto', bariton: 'Viola, suono grave', serbest: 'Suona libero', gercek: 'Diteggiatura vera' },
@@ -252,6 +255,12 @@ export default {
       about: 'In alto appare una domanda e salgono palloncini con i numeri. Trova il numero giusto e fai scoppiare quel palloncino. I più piccoli contano la frutta, i più grandi sommano, sottraggono o moltiplicano.',
       steps: ['Scegli che cosa esercitare: contare, sommare, sottrarre o moltiplicare.', 'Guarda la domanda in alto e pensa alla risposta.', 'Tieni l’indice per un momento sul palloncino giusto: scoppia quando l’anello è pieno. Senza fotocamera basta toccarlo.', 'Rispondi a più domande che puoi in 60 secondi.'],
       tips: ['Non avere fretta: i palloncini non scappano, tornano dal basso.', 'Un palloncino sbagliato non toglie punti e ti mostra la risposta giusta.', 'Ogni cinque risposte giuste le domande diventano un po’ più difficili.', 'Cinque risposte giuste di fila aggiungono 2 punti.'],
+    },
+    trace: {
+      name: 'Lettere nell’aria', how: 'Traccia la lettera con il dito seguendo la linea',
+      about: 'Una grande lettera aspetta sullo schermo. Porta il dito sul punto giallo e segui la linea nella direzione della freccia. Prima ci sono percorsi facili, poi lettere e numeri.',
+      steps: ['Scegli che cosa tracciare: percorsi, maiuscole, minuscole o numeri.', 'Porta l’indice sul punto giallo.', 'Segui la linea nella direzione della freccia. Senza fotocamera tieni premuto il dito o il tasto del mouse.', 'Completa cinque disegni e raccogli le stelle.'],
+      tips: ['Se esci dalla linea non perdi nulla: torna al punto giallo e continua.', 'Resta al centro della linea per avere tre stelle.', 'Il turno dopo riprende dalla lettera in cui ti sei fermato.', 'Puoi tracciare anche con le frecce della tastiera.'],
     },
     simon: {
       name: 'Memoria dei colori', how: 'Ripeti i colori nello stesso ordine',

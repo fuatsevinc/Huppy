@@ -83,6 +83,7 @@ export const PROPS = {
   şekiller: [() => G(at(ball(40, mat('#1fd6cf', { roughness: .2, clearcoat: 1 })), -36, -30, 10, 0, 0, 0, [1, 1, .5]), at(box(68, 68, 30, 9, mat('#ff7a14', { roughness: .2, clearcoat: 1 })), 40, -28, 8, 0, 0, .12), at(slab([[0, -40], [46, 36], [-46, 36]], 26, 7, mat('#b14bff', { roughness: .2, clearcoat: 1 })), 0, 44, 14))],
   köpük: [() => G(at(star(), 0, 4, -10, 0, 0, 0, .55), ball(82, mat('#8fdcff', { transparent: true, opacity: .42, roughness: .04, clearcoat: 1, depthWrite: false }), 64))],
   jöle: [() => blob([egg(V(0, -8, 0), 62, 44, 34), cap(V(-46, 0, 0), V(-48, 40, 0), 17, 13), cap(V(-8, 10, 6), V(-6, 62, 6), 17, 12), cap(V(32, 6, 0), V(34, 34, 0), 16, 13), cap(V(56, 0, 0), V(57, 16, 0), 13, 12)], 16, mat('#46d92c', { roughness: .08, clearcoat: 1 }))],
+  harf: [() => G(at(text('A', 150, 0), -8, 4, 40), at(ball(20, mat('#ffcb2e')), 52, 58, 90))],
   sayı: [() => G(balloon('#1f78ff'), at(text('7', 84, 0), 0, -12, 72))],
   atış: [() => G(...[['#ff3151', -40, -34], ['#ff3151', 40, -34], ['#1f78ff', 0, 36]].map(([c, x, y]) => at(balloon(c), x, y, y > 0 ? 30 : 0, 0, 0, 0, .52)))],
   hedef0: [() => target('#e5203a')], hedef1: [() => target('#1f78ff')], çukur: [hole, { tilt: .4 }],

@@ -60,6 +60,7 @@ export default {
       mole: 'Toque na toupeira, mas não no ouriço',
       pong: 'Mova a raquete com o dedo ou com as setas',
       quiz: 'Toque no balão com a resposta certa',
+      trace: 'Comece no ponto e siga a linha sem levantar o dedo',
       simon: 'Toque nas cores na mesma ordem',
       rps: 'Toque em pedra, papel ou tesoura',
       beat: 'Toque no anel quando a bola chegar',
@@ -87,7 +88,9 @@ export default {
     pullCorner: 'Segure o canto vermelho e puxe até achar a área', withAdult: 'Brinque com um adulto', makeArea: 'Faça uma área de {n} quadrados', area: 'Área {n}', edge: 'Perímetro {n}', sameEdge: 'Mesmo perímetro, área diferente!',
     modes: 'Como você quer jogar?', version: 'Versão: {name}', film: 'Jogar e filmar', filmEnd: 'Terminar e compartilhar', bothHands: 'Mostre as duas mãos para segurar o instrumento', otherHand: 'Mostre a outra mão também', tuneDone: 'Bravo, pode tocar de novo', perfect: 'Perfeito', good: 'Bom',
     songs: { jingle: 'Jingle Bells', nese: 'Ode à Alegria', yildiz: 'Brilha, brilha, estrelinha', saints: 'When the Saints', elise: 'Für Elise', turk: 'Marcha turca', cancan: 'Cancã', jacques: 'Frère Jacques' },
+    alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
     versions: {
+      trace: { yol: 'Caminhos', buyuk: 'ABC', kucuk: 'abc', rakam: '123' },
       quiz: { say: 'Contar', topla: 'Somar', cikar: 'Subtrair', carp: 'Multiplicar' },
       aim: { kolay: 'Fácil', orta: 'Média', zor: 'Difícil' },
       sax: { title: 'Seu saxofone', alto: 'Dourado', soprano: 'Prateado, som agudo', bariton: 'Roxo, som grave', serbest: 'Tocar livre', gercek: 'Dedilhado real' },
@@ -252,6 +255,12 @@ export default {
       about: 'Uma pergunta aparece no alto e balões sobem com números. Encontre o número certo e estoure esse balão. Os menores contam frutas, os maiores somam, subtraem ou multiplicam.',
       steps: ['Escolha o que quer praticar: contar, somar, subtrair ou multiplicar.', 'Olhe a pergunta no alto e pense na resposta.', 'Mantenha o indicador por um instante no balão certo: ele estoura quando o anel enche. Sem câmera, basta tocar.', 'Responda ao máximo de perguntas em 60 segundos.'],
       tips: ['Sem pressa: os balões não fogem, eles voltam por baixo.', 'Um balão errado não tira pontos e mostra a resposta certa.', 'A cada cinco respostas certas, as perguntas ficam um pouco mais difíceis.', 'Cinco respostas certas seguidas somam 2 pontos.'],
+    },
+    trace: {
+      name: 'Letras no ar', how: 'Trace a letra com o dedo seguindo a linha',
+      about: 'Uma letra grande espera na tela. Leve o dedo ao ponto amarelo e siga a linha na direção da seta. Primeiro vêm caminhos fáceis, depois letras e números.',
+      steps: ['Escolha o que quer traçar: caminhos, maiúsculas, minúsculas ou números.', 'Leve o indicador ao ponto amarelo.', 'Siga a linha na direção da seta. Sem câmera, mantenha o dedo ou o botão do mouse pressionado.', 'Termine cinco traçados e junte suas estrelas.'],
+      tips: ['Sair da linha não custa nada: volte ao ponto amarelo e continue.', 'Fique no meio da linha para ganhar três estrelas.', 'A próxima rodada continua na letra em que você parou.', 'Também dá para traçar com as setas do teclado.'],
     },
     simon: {
       name: 'Memória das cores', how: 'Repita as cores na mesma ordem',
