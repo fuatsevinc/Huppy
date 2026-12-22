@@ -146,7 +146,7 @@ Bir kalıp bir kez yazılır, dilleri ve testleri paylaşılır. Yeni oyun çoğ
 | 24 | Kaç parmak? | 3–6 | Ekrandaki nesneleri say, o kadar parmak göster | D | 1 | 1 |
 | 25 | Terazi | 7–11 | İki kefeyi eşitleyecek ağırlıkları seçip koy | B | 1 | 2 |
 | 26 | Pizza kesirleri | 7–11 | Siparişteki kesir kadar dilimi tabağa taşı | B | 1 | 2 |
-| 27 | Şekil yerleştir | 2–5 | Daire, kare ve üçgeni kendi boşluğuna bırak | B | 1 | 1 |
+| 27 | Şekil yerleştir | 2–12 | Parçayı seçip aynı biçime bırak. 8 yaşından itibaren aynı çevreyle iki farklı alan yap. | B | 1, 2 | 1 |
 | 28 | Küçük kasiyer | 7–10 | Doğru para üstünü madeni paralarla hazırla | B | 1 | 3 |
 | 29 | Saati kur | 6–9 | Akrep ve yelkovanı tutup söylenen saate getir | B | 1 | 2 |
 | 30 | Açı ustası | 10–14 | İki parmağınla istenen açıyı oluştur | D | 1, 2 | 4 |
@@ -206,7 +206,7 @@ Kimya oyunlarında evde denenebilecek tarif, miktar ya da tehlikeli tepkime anla
 | 62 | Kelime kur | 6–11 | Harfleri tutup resmin adını oluştur | B | 1 | 2 |
 | 63 | İlk ses | 4–7 | Söylenen sesle başlayan resme dokun | A | 1 | 3 |
 | 64 | Sözcük eşleri | 7–16 | Yabancı dildeki sözcüğü resmiyle ya da çevirisiyle eşle | A | 1, B, 2 | 3 |
-| 65 | Uzay gemisi | 8–14 | Harf tahmin et, kelimeyi bul, gemiyi kaldır | G | 1, 2 | 4 |
+| 65 | Hece Vagonu | 6–10 | Avuç merkezini iki veya üç alandan birinde beklet. Yaklaşan heceleri sırayla topla. | F | 1, 2 | 4 |
 | 66 | Hikâye sırala | 4–8 | Üç ile beş resmi olay sırasına koy | F | 1 | 4 |
 | 67 | Yazım avcısı | 8–13 | Cümledeki yanlış yazılmış sözcüğü yakala | A | 1 | 4 |
 
@@ -221,7 +221,7 @@ Bu bölümün içeriği her dil için ayrı hazırlanır, çeviri yetmez.
 | 70 | Dedektif odası | 9–16 | İpuçlarını topla, kilitli çekmecenin şifresini çöz | E | 1, 2 | 3 |
 | 71 | Gölgenin eşi | 3–6 | Nesneyi kendi gölgesinin üstüne bırak | B | 1 | 2 |
 | 72 | Farkı bul | 6–14 | İki sahne arasındaki farklara dokun | E | 1, 2 | 2 |
-| 73 | Uzay istasyonu | 8–13 | Arızalı parçayı bul ve doğru aletle onar | E | 1 | 4 |
+| 73 | Uzay istasyonu | 8–13 | Sanal sahnede eksik modülü bul. Yükü çekim noktasına bağla ve hedef hizasında bırak. | E + H | 1, 2 | 4 |
 | 74 | Dinozor kazısı | 5–10 | Elinle toprağı süpür, fosili ortaya çıkar | C | 1 | 3 |
 | 75 | Sihirli fener | 5–11 | Karanlık sahnede elin fener olur, saklananları bul | E | 1 | 3 |
 | 76 | Zaman yolcusu | 8–14 | O çağa ait olmayan nesneyi yakala | E | 1 | 4 |
@@ -232,17 +232,17 @@ Bu bölümün içeriği her dil için ayrı hazırlanır, çeviri yetmez.
 | No | Oyun | Yaş | Nasıl oynanır? | Kalıp | Kişi | Aşama |
 |---|---|---|---|---|---|---|
 | 78 | Üçlü sıra | 5–12 | Üç işaretini yan yana getir | G | B, 2 | 1 |
-| 79 | Dörtlü sıra | 6–16 | Pulları bırak, dördünü hizala | G | B, 2 | 2 |
+| 79 | Labirent Mimarı | 8–16 | Sırayla bir yol karosunu çevir. Kendi fenerine kesintisiz rota kur. | G | 1, B, 2 | 2 |
 | 80 | Dama | 8–16 | Taşı çimdikle tut ve oyna | G | B, 2 | 4 |
 | 81 | Satranç | 7–16 | Beş güç seviyesi, taş hareketlerini gösteren yardım | G | B, 2 | 4 |
 | 82 | Nokta ve kutu | 7–14 | Çizgi çek, kutuyu kapatan puanı alır | G | B, 2 | 3 |
 | 83 | Eşini bul | 4–12 | Kapalı kartların eşlerini hatırla | F | 1, B, 2 | 1 |
 | 84 | Hava hokeyi | 6–16 | Elinle diski karşı kaleye yolla | H | B, 2 | 2 |
-| 85 | Refleks düellosu | 7–16 | Işık yeşil olunca ilk sen dokun | A | B, 2 | 2 |
+| 85 | Pusula Kaptanı | 7–16 | İbre doğru yönü gösterince onay alanına gir. Gemiyi üç şamandıradan geçir. | A | 1, B, 2 | 2 |
 | 86 | Bilgi düellosu | 8–16 | Doğru cevaba rakipten önce dokun | A | B, 2 | 3 |
-| 87 | Balon yarışı | 4–10 | Ekranın kendi yarısındaki balonları patlat | A | B, 2 | 1 |
+| 87 | Işık Pası | 4–10 | İki sanal denizaltı arasında ışık halkası aktar. Her oyuncu yalnız kendi panelinden yön seçer. | A | 1, B, 2 | 1 |
 | 88 | Ayna dansı | 5–12 | Biri kol duruşu yapar, öteki aynısını tekrarlar | D | B, 2 | 4 |
-| 89 | Gizli filo | 8–16 | Bilgisayarın sakladığı gemileri koordinatla bul | G | B | 4 |
+| 89 | Robot Deposu | 7–14 | Sipariş simgesine göre ürünü raftan seç ve doğru teslim alanına bırak. | B + G | 1, B, 2 | 4 |
 
 ### Küçükler, sanat ve sakin oyunlar (90–100)
 
@@ -252,13 +252,73 @@ Bu bölümün içeriği her dil için ayrı hazırlanır, çeviri yetmez.
 | 91 | Boyama kitabı | 3–8 | Renk seç, büyük alanları parmağınla doldur | C | 1 | 2 |
 | 92 | Maske atölyesi | 3–9 | Kendine sanal kulak, burun ve şapka tasarla | J | 1 | 3 |
 | 93 | Komik surat | 3–9 | Ağzını aç, kaşını kaldır, dilediğin yüzü taklit et | J | 1, 2 | 4 |
-| 94 | Meyve kapan | 3–8 | Ağzını açınca sanal meyveyi kap | J | 1 | 4 |
+| 94 | Oyuncak Tamircisi | 3–8 | Uçmak veya yüzmek için uygun parçayı seç. Oyuncağı birleştir ve sanal sahnede dene. | B | 1, 2 | 4 |
 | 95 | Gölge kuklası | 4–10 | Elinle kuş, köpek ve tavşan gölgesi yap | D | 1 | 2 |
 | 96 | Heykel ol | 4–12 | Müzikle kollarını oynat, müzik durunca kıpırdama | D | 1, 2 | 3 |
 | 97 | Nefes balonu | 4–16 | Balon büyürken nefes al, küçülürken ver | C | 1 | 4 |
 | 98 | Orkestra şefi | 7–14 | Elinle tempoyu ve çalgıların gücünü yönet | I | 1 | 4 |
 | 99 | Ritmi tekrarla | 5–12 | Duyduğun vuruşları aynı sırayla çal | I | 1, B, 2 | 2 |
-| 100 | Robotun yolu | 6–13 | İleri, sağa, sola komutlarını diz, robotu hedefe ulaştır | B | 1 | 2 |
+| 100 | Robotun yolu | 6–13 | Yön komutlarını diz. İkinci turda işaretli yol değişince bir komutu düzelt. | B + F | 1, 2 | 2 |
+
+### Oyun seçimi ve uyarlama kararları
+
+Bu öneride numaralar PR #8'e aittir. PR #9'un bağımsız sıra numaraları uygulamada kullanılmaz. [Poki incelemesindeki](https://poki.com/en/popular) temel etkileşimler yukarıdaki satırlara işlendi. Kaynak isimleri yalnız inceleme içindir. Huppio'nun sahneleri, karakterleri, sesleri ve bölümleri özgün hazırlanır.
+
+| Ortak no | Önceki satır → öneri | Kaynak | Karar ve ikinci oyuncu |
+|---|---|---|---|
+| 27 | Şekil yerleştir korunuyor | [Blocky Blast Puzzle](https://poki.com/en/g/blocky-blast-puzzle) | Temel eşleme korunur. İleri turda 1×5 ve 2×4 dikdörtgenleri karşılaştır. İki çocuk birer çözüm kurar. |
+| 65 | Uzay gemisi → Hece Vagonu | [Subway Surfers](https://poki.com/en/g/subway-surfers) | Harf tahmini yerine sesleri birleştir. KA ve LEM ile başla. Arkadaş ikinci heceyi seçer. Her dil için ayrı sözcük havuzu gerekir. |
+| 73 | Uzay istasyonu korunuyor | [Stickman Hook](https://poki.com/en/g/stickman-hook) | Onarım hedefi korunur. Bir oyuncu bağlantıyı açar, diğeri yükü bırakır. Öngörü çizgisi ve geri alma bulunur. |
+| 79 | Dörtlü sıra → Labirent Mimarı | [Chess Pro](https://poki.com/en/g/chess-pro) | 78 ile benzer hizalama hedefini kaldır. Rakip iki hamle sonrasını hesaplayabilir. Çıkmazda son hamleyi geri al. |
+| 85 | Refleks düellosu → Pusula Kaptanı | [Drift Boss](https://poki.com/en/g/drift-boss) | Tepki yarışı yerine tek seçimle yön bul. Arkadaş rota çizer, bilgisayar aynı rotayı oynar. İbre hızı ayarlanır. |
+| 87 | Balon yarışı → Işık Pası | [Tag](https://poki.com/en/g/tag) | 6 ve 23 ile çakışan balon temasını değiştir. Her aktarımda roller değişir. 4 yaşta süre ve rakip yok, yetişkin eşlik eder. |
+| 89 | Gizli filo → Robot Deposu | [Monkey Mart](https://poki.com/en/g/monkey-mart) | 31 ile ortak koordinat alıştırmasını stok bulmacasına dönüştür. Biri raf doldurur, diğeri sipariş hazırlar. Üç siparişte stok hatası sayılır. |
+| 94 | Meyve kapan → Oyuncak Tamircisi | [Vortella’s Dress Up](https://poki.com/en/g/vortellas-dress-up) | Ağız takibi yerine katmanlı tasarım. Küçük çocuk iki şekilden seçer, yetişkin örnek gösterir. İleri turda rol değişir. |
+| 100 | Robotun yolu korunuyor | [Level Devil](https://poki.com/en/g/level-devil) | İlk rota korunur. İkinci oyuncu değişen hücreyi belirler. Kural değişimi önceden gösterilir, ani korkutma ve hak kaybı yok. |
+
+Her görev yerinde ve küçük bir el alanında bitirilebilmeli. Kamerasız eşdeğerler seçim için dokunma veya Enter, taşıma için önce nesneye sonra hedefe dokunma, sıralama için ok tuşlarıdır. El kaybolursa süre ve hareket durur. Tek kişi seçeneğinde yardımcı örnek gösterir, yarış modunda bilgisayar yalnız açık durumu kullanır. Ekran darsa iki kişi sırayla oynar. Kamera iki farklı eli otomatik olarak iki kişi saymaz.
+
+**27 için aşama sınırı:** İlk aşamada yalnız şekil eşleme çıkar. Çevre karşılaştırması sonraki ders paketinde açılır ve ayrı oyun sayılmaz. Her iki örnekte de çevre 12 birimdir, alanlar 5 ve 8 birimkaredir.
+
+**Yaş uygunluğu:** 24'te el işaretine alternatif sayılabilir taşlar, 61'de önce düz yol sonra harf, 68'de kamera yerine çizili oda, 90'da bitişi çocuğun belirlediği serbest oyun sunulur. 96 oturarak tek el işaretiyle oynanabilir. 97 yalnız görsel ritim izleme sunar, soluk tutma veya nefesi ölçme görevi verilmez.
+
+### Dört yaş görünümü ve oyun kitaplığı
+
+| Yaş | Ana sayfada ilk görünüm | Oyun seçimi ve geri bildirim |
+|---|---|---|
+| 2–4 | Yetişkin eşliğinde iki büyük resim, 27 ve 90. Okuma ve kamera gerektirmez. | Bir eylemi sesli örnekle. Süre, sıralama, kayıp ve otomatik sonraki tur yok. |
+| 5–7 | Dört resim. Say, çiz, bul ve sırala. | İki seçenekli örnek. İpuçları tekrar dinlenebilir. Dokunma ve el işareti eşdeğer. |
+| 8–11 | Son oyun, ders ve birlikte oyna satırları. | Önce bir örnek, sonra bağımsız deneme. Yanıt gerekçesi ve kişisel ilerleme. |
+| 12–16 | Arama, strateji ve deney kartları. | Zorluk, kontrol yöntemi ve rakip seçimi. Yalnız aynı kural sürümündeki kendi skorlarını karşılaştır. |
+
+**Akış:** Misafir oyna → yaş görünümünü seç veya geç → kart → kontrol seçimi → örnek → oyun. Filtreler yaş, ders, oturarak, kamerasız, bilgisayar ve iki kişi. Boş sonuçta tek dokunuşla filtreleri temizle. Geri dönüşte son seçilen kart ve kaydırma konumu korunur. İlk ekran için üyelik ve kamera izni gerekmez.
+
+**Menü kabul ölçütleri**
+
+- H1: 844×390 yatayda başlık ve ilk dört oyun üstten erişilebilir olmalı. İlk ve son kart klavyeyle seçilebilmeli. Kaydırma alanı güvenli ekran kenarlarını hesaba katar.
+- H6: Çocuk modunda sosyal ağ bağlantılarını gösterme. Sonuçta önce “Tekrar oyna” ve “Bitir”. Kayıt ve paylaşım yetişkin alanından ayrı ayrı yönetilir.
+- H12: Menü açılırken hedef üzerinde duran el seçim başlatmaz. Elin çıkıp geri girmesi gerekir. Seçim halkası 1,5 saniyede dolar, hedef dışına çıkınca sıfırlanır.
+- H15: Kayıt denetimi oyun alanı dışında, güvenli köşede ve erişilebilir boyutta kalır. 320 piksel genişlikte ve yatay telefonda hedeflerin üstüne binmez.
+- Müzik sürümü seçimi: Başlık, kısa örnek ve seçili durumu tek kartta. Dokunma ve klavye aynı tercihi yapar. Geri dönüldüğünde son tercih korunur. Uzun Almanca metinde başlatma düğmesi erişilebilir kalır.
+
+### 78 oyun için görsel sistem ve ilk on kapak
+
+Kare kapak 640×640, yatay kapak 720×480 WebP. Her dosya en fazla 60 KB. Kare ve yatay kadraj ayrı kontrol edilir. Sol alt başlık alanı sakin, ana nesne ortada ve eller kesilmemiş olmalı. Metin resme gömülmez. 120 pikselden dar kartlarda küçük pencere gösterilmez. Hareketi azalt ayarında ilk kare sabit kalır.
+
+Matematikte turkuaz sayma taşları, fizikte lacivert deney masası, kimyada mor tanecik modelleri, doğada yeşil keşif sahnesi, dilde mercan harf blokları, sanal aramada mavi derinlik katmanları, ikili oyunlarda karşılıklı iki simge, küçüklerde sade sıcak fon kullanılır. Her grubun ayrımı şekille de yapılır. Başarı ekranında eşit büyüklükte tekrar ve çıkış seçenekleri yer alır.
+
+| No | Kapak odağı | Hareketli tanıtım |
+|---|---|---|
+| 23 | İki yıldızlı balon ve iki taş | Taşlar doğru balona akar |
+| 24 | Açık el ve üç küp | Parmaklar birer birer aydınlanır |
+| 27 | Turkuaz daire ve geniş oyuk | Daire yavaşça yuvasına oturur |
+| 36 | Simgesel devre panosu ve lamba | Bağlantı tamamlanınca lamba yanar |
+| 61 | İz noktaları ve parmak | Çizgi soldan sağa ilerler |
+| 68 | Çizili oda ve oyuncak ördek | Ördek perdenin ardından belirir |
+| 78 | İki simgeli oyun tahtası | Üçüncü taş yerleşir |
+| 83 | İki eş deniz kabuğu | Bir çift sırayla açılır |
+| 87 | İki denizaltı arasında parlak halka | Işık iki araç arasında el değiştirir |
+| 90 | Pastel köpükler ve gülümseyen robot | Tek kabarcık sessizce kaybolur |
 
 ### Yeni oyunlar için güvenlik kuralları
 
@@ -372,11 +432,4 @@ Aşama 1'deki on oyun bilerek seçildi: matematik, fizik, dil, sanal arka plan, 
 | Ders içeriği | Birinci kontrol | İkinci kontrol | Bir öğretmene gösterir |
 | Üyelik | Veritabanı, giriş, silme | Ekranlar ve sade metinler | Avukatla görüşür |
 
-**ChatGPT için ilk adımlar**
-
-1. Kendi oyun listen varsa numaralarla karşılaştır. Aynı fikir varsa mevcut numarayı kullan, daha iyi bir fikir varsa hangi numaranın yerine geçeceğini yaz. Toplam 100 kalsın.
-2. Poki incelemesinden (HUP-100-P) çıkan fikirleri aynı listeye işle. Yalnızca oynanış fikri alınsın; ad, karakter, bölüm ve görsel özgün olsun. Yerinde oynama kuralına uymayan fikir girmesin.
-3. Dört yaş grubu için ana sayfa ve oyun kitaplığı tasarımı öner.
-4. Aşama 1'deki on oyunun kapak listesini çıkar.
-
-Bu belge plandır. Fuat onaylamadan kod yazılmaz, canlı site değişmez.
+**Tasarım incelemesi:** Dokuz uyarlama, yaş görünümleri ve ilk on kapak tarifi bölüm 5 içinde değerlendirmeye sunuldu. Bu belge plandır. Fuat onaylamadan kod yazılmaz, canlı site değişmez.
