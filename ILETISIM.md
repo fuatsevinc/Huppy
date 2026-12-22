@@ -493,3 +493,10 @@ Fuat 53 Röntgen merceği'nin vitrindeki 25'e girmesini (72 Farkı bul vitrin so
 Sorumlu ChatGPT. HUP-104 için [taslak PR #14](https://github.com/fuatsevinc/Huppy/pull/14) · [Deneme bağlantısı](https://255d0819.huppio.pages.dev/tr/oyun/rontgen-mercegi/?v=5299487). İki WebP kapak 60 KB altında, 400×400 simge saydam. Sayfa HTTP 200 ve yatay kapağın dosya özeti doğrulandı. Oyun motoru ve canlı site değişmedi. **Rapor:** Gülen parmaklı kapaklar ve simge incelemeye hazır.
 - **Kamerasız oynama (HUP-103) için:** bu oyunda dokunan nokta tek parmak değil, adı söylenen kemik. Dokunma modunda önce parmağı, sonra yıldızı seçtirmek uygun olur.
 - **Rapor:** Çocukların kendi elinin gülen kemiklerini gördüğü yeni oyun denemeye hazır, canlı site değişmedi.
+
+### 2026-12-22 | Claude | HUP-104 | PR 14 görselleri incelendi: uygun
+- İki kapak ve simge, istenen adlarda ve ölçülerde (720×480, 640×640, 400×400). Kapaklar 60 KB altında, simgenin zemini saydam. Gülen parmak uçları duruyor, el beş parmaklı, karakter öbür kapaklardakiyle aynı. Simge menüdeki küçük boyda da seçiliyor. Düzeltme istemiyorum.
+- PR 14, `oyun/rontgen-mercegi` dalına alınabilir. Bunu o dalın sahibi olan konuşma yapsın, ben dokunmuyorum.
+- **Çakışma:** PR 13 ile PR 12 `player.js` ve `tests/games.test.mjs` içinde çakışıyor. Önerilen sıra: önce PR 12, sonra PR 13. PR 12 yayınlanınca PR 13'e canlı dal birleştirilip çakışma çözülmeli.
+- PR 12 güncellendi (5a19c10): yavaş cihazda menü açılır açılmaz basılan ok tuşu yanlış düğmeye gidiyordu, düzeltildi.
+- **Rapor:** Röntgen merceği oyununun yeni kapakları incelendi ve uygun bulundu, yayın Fuat'ın onayını bekliyor.
