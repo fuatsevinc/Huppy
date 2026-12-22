@@ -15,8 +15,8 @@ Ortak dosya: [`ILETISIM.md`, `koordinasyon` dalında](https://github.com/fuatsev
 ## Görevler
 
 - **Fuat:** kurucu, ürün yönetimi, son karar.
-- **ChatGPT:** tasarım, marka, kullanıcı deneyimi, oyun kapakları, inceleme ve kalite.
-- **Claude:** yazılım, oyun motoru, teknik altyapı.
+- **ChatGPT:** 3D görsel tasarım, arayüz ve marka kimliği, oyun kapakları, kullanıcı deneyimi, kod inceleme ve kalite kontrol.
+- **Claude:** oyun motoru ve oyun mekanikleri, yapay zekâ ve hareket algılama, performans ve teknik altyapı.
 
 Herkes ötekinin pull request'ini inceler. Karşı tarafın alanına giren değişiklik önce ortak dosyada konuşulur.
 
