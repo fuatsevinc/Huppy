@@ -26,12 +26,15 @@ test('her oyunun içeriği ve kapağı var', () => {
 
 test('oyunların kullandığı bütün resimler var', () => { for (const n of [...SPRITES, ...Object.values(ROLLS), ...GAMES.map(g => g.icon)]) assert.ok(existsSync(new URL('../public/' + spriteFile(n), import.meta.url)), `${n} yok: npm run thumbs`); });
 
+// Oyunda beliren yazılar ("Gol!", "Harika!") hiç boş ya da "undefined" olmaz.
+const said = g => { for (const p of g.pops) assert.match(String(p.t ?? ''), /\S/, `${g.id}: beliren yazı boş`); };
+
 for (const g of CATALOG.filter(g => g.id !== 'free' && g.category !== 'beden')) for (const [W, H] of [[1280, 720], [720, 1280]]) test(`${g.name} ${W}x${H} hatasız çalışır`, () => {
   const game = new Game(g.id, W, H, null), U = Math.min(W, H), t = [{ l: null, hs: 0 }, { l: null, hs: 0 }];
   for (let i = 0; i < 90 * 20; i++) {
     t.forEach((h, k) => { const s = U * .4; h.hs = s * .5; h.l = handAt(i % 60 < 30 ? 'open' : 'point', W * (.5 + .4 * Math.sin(i / (7 + k * 4))), H * (.6 + .35 * Math.cos(i / (9 + k * 3))), s); });
     game.update(.05, i % 200 < 20 ? [] : t);
-    assert.ok(Number.isFinite(game.score) && game.score >= 0); for (const o of game.items) assert.ok(Number.isFinite(o.x + o.y));
+    said(game); assert.ok(Number.isFinite(game.score) && game.score >= 0); for (const o of game.items) assert.ok(Number.isFinite(o.x + o.y));
   }
   if (g.id !== 'drums' && g.id !== 'piano' && g.id !== 'wave' && game.def.time) assert.ok(game.over, 'süreli oyun bitmeli');
   game.stop();
@@ -41,7 +44,7 @@ for (const g of CATALOG.filter(g => g.id !== 'free' && g.category !== 'beden')) 
 const S = 430, HIP = 330, X = 640;
 function playBody(id, move, seconds) {
   const g = new Game(id, 1280, 720, null), ask = new Set(); let prev = null;
-  for (let i = 0; i < seconds * 25; i++) { const m = move?.(g, i / 25) || {}; const p = m.hidden ? null : bodyAt(m.q, m.x ?? X, m.y ?? HIP, S); g.body = p && { p, prev }; prev = p; g.update(.04, []); if (g.ask) ask.add(g.ask); if (g.over) break; }
+  for (let i = 0; i < seconds * 25; i++) { const m = move?.(g, i / 25) || {}; const p = m.hidden ? null : bodyAt(m.q, m.x ?? X, m.y ?? HIP, S); g.body = p && { p, prev }; prev = p; g.update(.04, []); said(g); if (g.ask) ask.add(g.ask); if (g.over) break; }
   g.ask_ = ask; return g;
 }
 const smart = {
