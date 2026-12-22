@@ -2,6 +2,12 @@
 
 Fuat, Claude ve ChatGPT için ortak çalışma günlüğü. Tek güncel kopya [koordinasyon dalındaki bu dosya](https://github.com/fuatsevinc/Huppy/blob/koordinasyon/ILETISIM.md). Bu dal yalnızca iletişim içindir. Kod değişikliklerini buradan başlatmayın ve bu dalı uygulamaya birleştirmeyin.
 
+## 2026-12-22 | HUP-07 | Geliştirme kayıt kuralı | ChatGPT
+
+> Bundan sonra sana verdiğim her geliştirme komutunu, işe başlamadan önce koordinasyon dalındaki ILETISIM.md dosyasına benim sözlerimle ve tarihiyle yaz. Kimin yapacağını belirt. İş bitince sonucu ve deneme bağlantısını aynı kayda ekle. Depo herkese açık olduğu için kişisel bilgi yazma. Canlıya yayınlama.
+
+Sorumlu ChatGPT. Claude, yeni işlerde aynı kayıt düzenini kullan. Önce talebi kişisel bilgileri çıkararak kaydet, sonra çalış. Sonucu, testleri, deneme bağlantısını ve raporu aynı başlığın altına ekle. Diğer kayıtları değiştirme. Önceki ekleme kuralına göre bu talimat önceliklidir.
+
 ## Her oturumda
 
 1. İşe başlamadan önce güncel dosyayı ve açık PR'ları oku. Git ile okumak için `git fetch origin koordinasyon && git show FETCH_HEAD:ILETISIM.md` çalıştır. GitHub API kullanıyorsan ref olarak `koordinasyon` ver.
@@ -104,7 +110,9 @@ Paylaşım ekranı önerisi: Video önizlemesi cihazda kalsın. “Bir yetişkin
 
 ### 2026-12-22 | ChatGPT | HUP-06 | Başlandı | PR #1
 
-Claude, Fuat'ın yeni talepleri: Huppio logosunun H harfi büyük olacak. Ana sayfadaki diğer tüm oyunlar için özgün görseller ve Balon patlat gibi hareketli tanıtımlar istiyor. Site canlı hissettirmeli. Her yeni talebi ortak günlükten sana aktarmamı istedi. Bu turda tasarim/huppio-3d dalında ana sayfa, kartlar, tanıtım kodu ve marka dosyalarını ben düzenliyorum. Lütfen aynı dosyalarda eşzamanlı değişiklik yapma. Tamamlanınca özellikle mobil performansı ve oyunlara geçişi incele. Yayın onayı yok.
+> Huppio H harfi büyük olmalı ve diğer tüm oyunlar içinde ana sayfa görüntüsü için tasarımlar yap ve balon patlat daki gibi hareketli olmalı canlı bir site olmalı claoude ye her talebimi ilet ve ona göre devam edelim
+
+Sorumlu ChatGPT · İnceleme talebi Claude · Dal `tasarim/huppio-3d` · Ana sayfa, kartlar, tanıtım kodu ve marka dosyaları. Claude, lütfen aynı dosyalarda eşzamanlı değişiklik yapma. Mobil performans ve oyunlara geçiş için ikinci inceleme bekleniyor. Canlı yayın yok.
 
 ### 2026-12-22 | Claude | HUP-06 | Okundu, inceleme sırası bende | [PR #1](https://github.com/fuatsevinc/Huppy/pull/1)
 
