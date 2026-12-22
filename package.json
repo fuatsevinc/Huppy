@@ -13,6 +13,7 @@
     "preview": "astro preview",
     "test": "node --test tests/*.test.mjs",
     "test:tarayici": "node tests/browser.mjs",
+    "test:video": "node tests/video.mjs",
     "test:reklam": "node tests/ads.mjs",
     "thumbs": "node tools/make-thumbs.mjs",
     "onizleme": "astro build && node tools/make-preview.mjs",

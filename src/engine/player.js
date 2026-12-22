@@ -133,7 +133,7 @@ function playGame(now, dt) {
   if (!menuOpen && !choosing && !waiting) { game.body = body; game.update(Math.min(dt, .12), game.def.body ? [] : tracks); }
   ox.drawImage(frame, 0, 0); if (body && game.def.body) skeleton(ox, body.p, U * .006);
   // El çizgileri oyunun altında kalır, yazıların ve resimlerin üstünü örtmez.
-  if (game.def.held) hx.clearRect(0, 0, W, H); else { drawHud(now, dt); if (hudInVideo) ox.drawImage(hud, 0, 0); } game.draw(ox, dt);
+  if (game.def.held) hx.clearRect(0, 0, W, H); else { drawHud(now, dt); if (hudInVideo) ox.drawImage(hud, 0, 0); } if (!choosing) game.draw(ox, dt);
   // Oyun biterken havada olan el düğmeye yanlışlıkla basmasın diye düğmeler biraz sonra çıkar.
   $('film').textContent = rec ? 'Videoyu bitir ve paylaş' : 'Videoya çekerek oyna'; $('again2').hidden = !game.over || menuOpen || choosing || game.clock - game.endAt < 1.3; finishFrame(now);
 }
@@ -189,7 +189,7 @@ function handButtons(now) {
   for (const t of tracks) { const p = { x: r.left + t.l[8].x / W * r.width, y: r.top + t.l[8].y / H * r.height }, e = document.elementFromPoint(p.x, p.y)?.closest('[data-h]'); tip ||= p; if (e) { el = e; tip = p; break; } }
   cur.hidden = !(menuOpen || choosing || el) || !tip; if (tip) cur.style.transform = `translate(${tip.x}px,${tip.y}px)`;
   if (el !== press.el) { press.el?.style.removeProperty('--p'); press = { el, t: now }; return; }
-  if (!el) return; const need = el.id === 'games' ? 1500 : 1100, p = (now - press.t) / need; el.style.setProperty('--p', Math.min(1, p));
+  if (!el) return; const need = el.id === 'games' ? 1500 : choosing ? 2000 : 1100, p = (now - press.t) / need; el.style.setProperty('--p', Math.min(1, p));
   if (p >= 1) { el.style.removeProperty('--p'); press = { el, t: now + 1500 }; el.click(); }
 }
 

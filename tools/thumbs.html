@@ -31,7 +31,8 @@ async function shareCard() {
   x.drawImage(child, 535, 95, 660, 440);
   return canvas;
 }
-window.names = [...CATALOG.map(g => g.id), ...Object.keys(PROPS), ...Object.keys(ROLL).map(n => n + '-tur'), 'og', 'simge'];
+window.names = [...CATALOG.map(g => g.id).filter(id => ART[id]),   // ART'ta olmayan kapaklar ayrı çizilmiştir, üstlerine yazılmaz
+   ...Object.keys(PROPS), ...Object.keys(ROLL).map(n => n + '-tur'), 'og', 'simge'];
 window.run = async (want = window.names) => {
   await Promise.all(['700', '800'].map(w => document.fonts.load(w + ' 40px Rubik', 'Sığ+5'))); const out = {};
   for (const n of want) {
