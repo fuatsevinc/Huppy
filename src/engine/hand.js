@@ -26,3 +26,19 @@ export function drawHand(x, l, size, turn = 0) {
   x.strokeStyle = '#1fc24a'; x.lineWidth = size * .022; x.beginPath(); for (const [a, b] of BONES) { x.moveTo(l[a].x, l[a].y); x.lineTo(l[b].x, l[b].y); } x.stroke();
   x.fillStyle = '#ff3d5a'; for (const p of l) { x.beginPath(); x.arc(p.x, p.y, size * .026, 0, 7); x.fill(); }
 }
+
+// Kameradaki gerçek eli oyunun önüne alır: elin olduğu yer görüntüden kesilip çizilenlerin üstüne konur.
+// Kenar iki kat çizilerek yumuşatılır (Safari tuvalde bulanıklaştırmayı desteklemez).
+const FINGERS = [[1, 2, 3, 4], [5, 6, 7, 8], [9, 10, 11, 12], [13, 14, 15, 16], [17, 18, 19, 20]], PALM = [0, 1, 2, 5, 9, 13, 17];
+let cut = null;
+export function drawFront(x, frame, hands, W, H) {
+  if (!hands.length) return; cut ||= document.createElement('canvas'); if (cut.width !== W || cut.height !== H) { cut.width = W; cut.height = H; } const z = cut.getContext('2d');
+  for (const { l, hs } of hands) {
+    const xs = l.map(p => p.x), ys = l.map(p => p.y), pad = hs * .35, X = Math.max(0, Math.min(...xs) - pad | 0), Y = Math.max(0, Math.min(...ys) - pad | 0), w = Math.min(W, Math.max(...xs) + pad) - X | 0, h = Math.min(H, Math.max(...ys) + pad) - Y | 0; if (!(w > 1 && h > 1)) continue;
+    z.save(); z.beginPath(); z.rect(X, Y, w, h); z.clip(); z.clearRect(X, Y, w, h); z.lineCap = z.lineJoin = 'round'; z.strokeStyle = z.fillStyle = '#fff';
+    z.beginPath(); for (const f of FINGERS) f.forEach((i, j) => z[j ? 'lineTo' : 'moveTo'](l[i].x, l[i].y)); PALM.forEach((i, j) => z[j ? 'lineTo' : 'moveTo'](l[i].x, l[i].y)); z.closePath();
+    for (const [a, lw] of [[.4, .3], [1, .235]]) { z.globalAlpha = a; z.lineWidth = hs * lw; z.stroke(); }
+    z.beginPath(); PALM.forEach((i, j) => z[j ? 'lineTo' : 'moveTo'](l[i].x, l[i].y)); z.closePath(); z.fill();
+    z.globalCompositeOperation = 'source-in'; z.drawImage(frame, X, Y, w, h, X, Y, w, h); z.restore(); x.drawImage(cut, X, Y, w, h, X, Y, w, h);
+  }
+}
