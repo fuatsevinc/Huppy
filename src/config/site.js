@@ -10,7 +10,14 @@ export const SITE = {
 
 export const ADS = {
   publisherId: '',             // AdSense yayıncı kimliği: 'ca-pub-…'
-  slots: { home: '', game: '' }, // AdSense panelinde açılan reklam birimi numaraları
+  // AdSense panelinde açılan reklam birimi numaraları. Boş kalan yer sayfada görünmez.
+  slots: {
+    home: '',                  // Ana sayfa: öne çıkan oyunların altı
+    homeEnd: '',               // Ana sayfa: son oyun şeridinin altı
+    game: '',                  // Oyun sayfası: anlatımın yanı (telefonda altı)
+    gameEnd: '',               // Oyun sayfası: sıradaki oyunların altı
+    info: '',                  // Nasıl çalışır sayfasının sonu
+  },
   h5Games: false,              // Google "H5 Games Ads" başvurusu onaylanınca true
   minGapSeconds: 180,          // Oyunlar arası tam ekran reklamlar arasındaki en kısa süre
   // 1: çocuklara uygun reklam. Siteyi çocuklar da kullanabildiği için varsayılan budur.
@@ -19,10 +26,13 @@ export const ADS = {
 
 // Almanya'da § 5 DDG gereği künye (Impressum) sayfasında herkese açık görünür.
 export const LEGAL = {
-  owner: '',                   // Siteyi işleten kişinin adı soyadı ya da şirketin tam unvanı
+  owner: 'Fuat Sevinc',                 // Siteyi işleten kişinin adı soyadı ya da şirketin tam unvanı
+  form: 'Einzelunternehmer',   // Hukuki biçim
   representative: '',          // Yalnızca şirketse: temsile yetkili kişi
-  address: '',                 // Açık posta adresi: sokak, numara, posta kodu, şehir, ülke (posta kutusu olmaz)
-  email: '',                   // Herkese açık e-posta adresi
+  street: 'Weg beim Jäger 9',  // Sokak ve numara (posta kutusu olmaz)
+  city: '',                    // Posta kodu ve şehir: '12345 Berlin'
+  country: 'Deutschland',
+  email: 'f.sevinc@deutlichnetz.de', // Herkese açık e-posta adresi
   phone: '',                   // İsteğe bağlı
   register: '',                // Varsa: 'Amtsgericht Berlin, HRB 12345'
   vatId: '',                   // Varsa: USt-IdNr. ya da W-IdNr. (vergi numarası, Steuernummer, yazılmaz)

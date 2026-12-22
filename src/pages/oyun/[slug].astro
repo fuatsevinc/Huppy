@@ -4,7 +4,7 @@ import { CATALOG } from '../../data/catalog.js'; import { SITE } from '../../con
 export const getStaticPaths = () => CATALOG.map(game => ({ params: { slug: game.slug }, props: { game } }));
 const { game } = Astro.props;
 const others = CATALOG.filter(g => g !== game).sort((a, b) => (b.category === game.category) - (a.category === game.category)).slice(0, 6);
-const schema = { '@context': 'https://schema.org', '@type': 'VideoGame', name: game.name, description: game.about, inLanguage: 'tr', gamePlatform: 'Web tarayıcısı', applicationCategory: 'Game', operatingSystem: 'Web', offers: { '@type': 'Offer', price: 0, priceCurrency: 'TRY' }, ...(SITE.url && { url: `${SITE.url}/oyun/${game.slug}/`, image: `${SITE.url}/thumbs/${game.slug}.webp` }) };
+const schema = { '@context': 'https://schema.org', '@type': 'VideoGame', name: game.name, description: game.about, inLanguage: 'tr', gamePlatform: 'Web tarayıcısı', applicationCategory: 'Game', operatingSystem: 'Web', offers: { '@type': 'Offer', price: 0, priceCurrency: 'EUR' }, ...(SITE.url && { url: `${SITE.url}/oyun/${game.slug}/`, image: `${SITE.url}/thumbs/${game.slug}.webp` }) };
 ---
 <Base title={`${game.name} oyna`} description={`${game.how}. ${game.about}`} image={`/thumbs/${game.slug}.webp`} schema={schema}>
 <main id="icerik">
@@ -21,6 +21,7 @@ const schema = { '@context': 'https://schema.org', '@type': 'VideoGame', name: g
     <AdSlot slot="game" kule />
   </div>
   <section class="wrap"><h2>Sıradaki oyun</h2><ul class="tiles">{others.map(g => <li><GameTile game={g} /></li>)}</ul></section>
+  <div class="wrap"><AdSlot slot="gameEnd" /></div>
 </main>
 <Player game={game.id} />
 </Base>
@@ -30,6 +31,6 @@ const schema = { '@context': 'https://schema.org', '@type': 'VideoGame', name: g
 .stage img{width:100%;height:auto;border-radius:24px;border:5px solid #fff}
 .how{font-size:20px;line-height:1.45;margin:12px 0}.goal{width:fit-content;background:#0004;border-radius:14px;padding:4px 14px;font-weight:600;margin-bottom:22px}
 .safe{font-size:15px;margin-top:16px}.stage :global(.btn){background:var(--sun);color:var(--ink);min-height:60px;border-radius:30px;font-size:19px}
-.cols{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 60px;padding-block:44px}.cols :global(.kule){width:300px;margin:0}.lead{font-size:20px;line-height:1.5}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 60px;padding-block:44px}.cols :global(.kule){width:300px;margin:110px 0 0;align-self:start}/* oyun düğmesinden en az 150 px uzak */.lead{font-size:20px;line-height:1.5}
 @media(max-width:820px){.stage .wrap,.cols{grid-template-columns:minmax(0,1fr)}.cols :global(.kule){width:100%;margin-top:28px}}
 </style>

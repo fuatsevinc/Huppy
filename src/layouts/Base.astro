@@ -22,6 +22,7 @@ const nav = [['/', 'Oyunlar'], ['/tv/', 'Televizyon'], ['/nasil-calisir/', 'NasÄ
 <meta name="description" content={description}>
 <meta name="theme-color" content="#ffcb2e">
 {(noindex || !SITE.url) && <meta name="robots" content="noindex">}
+{ADS.publisherId && <meta name="google-adsense-account" content={ADS.publisherId}>}
 {abs(here) && <link rel="canonical" href={abs(here)}>}
 <meta property="og:type" content="website"><meta property="og:locale" content="tr_TR"><meta property="og:site_name" content={SITE.name}>
 <meta property="og:title" content={full}><meta property="og:description" content={description}>

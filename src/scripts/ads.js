@@ -39,6 +39,7 @@ export function loadAds() {
 
 // İki oyun arasında tam ekran reklam. Reklam çıkmasa da her durumda sonuçlanır.
 export function adBetweenGames({ pause, resume }) {
+  if (import.meta.env.PUBLIC_REKLAM_ONIZLEME) return sampleBreak({ pause, resume });
   if (!ready || Date.now() - lastBreak < ADS.minGapSeconds * 1000) return Promise.resolve();
   return new Promise(done => {
     let started = false; const late = setTimeout(() => { if (!started) done(); }, 2500);
@@ -48,5 +49,16 @@ export function adBetweenGames({ pause, resume }) {
       afterAd: resume,
       adBreakDone: () => { clearTimeout(late); done(); },
     });
+  });
+}
+
+// Yalnızca reklam yerleri önizlenirken: tam ekran reklamın çıkacağı anı örnek bir ekranla gösterir.
+function sampleBreak({ pause, resume }) {
+  pause();
+  return new Promise(done => {
+    const box = document.createElement('div'), text = document.createElement('p'), go = document.createElement('button');
+    box.className = 'reklam-ornek'; text.textContent = 'Örnek: oyunlar arasındaki tam ekran reklam burada görünecek'; go.textContent = 'Devam et';
+    go.onclick = () => { box.remove(); resume(); done(); };
+    box.append(text, go); document.getElementById('cam').append(box); go.focus();
   });
 }

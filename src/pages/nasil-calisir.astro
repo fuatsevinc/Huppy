@@ -1,5 +1,5 @@
 ---
-import Base from '../layouts/Base.astro';
+import Base from '../layouts/Base.astro'; import AdSlot from '../components/AdSlot.astro';
 ---
 <Base title="Nasıl çalışır" description="Kameralı oyunlar nasıl çalışır, hangi cihazlarda oynanır, kamera açılmazsa ne yapılır.">
 <main id="icerik" class="wrap page"><article class="prose">
@@ -15,4 +15,4 @@ import Base from '../layouts/Base.astro';
 <p>Oyundayken kırmızı düğmeye bas. İlk kayıtta mikrofon izni istenir. İzin vermezsen video yalnızca oyunun sesiyle çekilir. Video cihazında kalır, istersen sen paylaşırsın.</p>
 <h2>Çocuklar için</h2>
 <p>Küçük çocuklar bir yetişkinin yanında oynamalı. Çekilen videoda çocuğun yüzü görünebilir, paylaşmadan önce buna dikkat et.</p>
-</article></main></Base>
+</article><AdSlot slot="info" /></main></Base>

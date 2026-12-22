@@ -5,5 +5,5 @@ const { slot, kule = false } = Astro.props;
 const id = ADS.publisherId && ADS.slots[slot], preview = import.meta.env.PUBLIC_REKLAM_ONIZLEME;
 ---
 {(id || preview) && <aside class:list={['reklam', { kule }]} aria-label="Reklam" data-ad-slot-id={id || undefined} hidden={!preview}>
-  <small>Reklam</small>{!id && <div class="ornek">Reklam burada görünecek</div>}
+  <small>Reklamlar</small>{!id && <div class="ornek">Örnek: reklam burada görünecek</div>}
 </aside>}
