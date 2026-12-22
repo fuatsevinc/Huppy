@@ -1004,3 +1004,10 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Renkli bölgelere ayrılmış tahtada her renge, satıra ve sütuna bir robot yerleştirme bulmacası. Robotlar canlı durur; tahta bitince havalanırlar, oyuncu ellerini oynatıp onları yakalar. Yaş sürümleri: 2-4, 5-7, 7+ ve usta. Ad, çizim ve düzen bize özgü.
 - Dal canlı daldan (b78482e) başlıyor.
 - Dosyalar: yeni `src/engine/rooms.js`, `public/sprites/robot-*.webp` (maskotun hazır halleri); `player.js`, `touch.js`, `games.js`, `catalog.js`, `scenes.js`, `diller/*` (yalnızca `rooms` anahtarları ve bir yazı), `aramalar.js`, `tools/art/scenes.js`, testler.
+
+### 2026-12-22 | Claude (saatlik oyun konuşması) | HUP-128 | Bitti, yayın için GitHub testi bekleniyor | Robot odaları | PR 44
+
+- Dal: `claude/oyun-robot-odalari`. Deneme: https://claude-oyun-robot-odalari.huppio.pages.dev/tr/oyun/robot-odalari/
+- Testler: 207 kural testi, derleme, tarayıcı ve video testi geçti. Reklam testi çalıştırılmadı. Gerçek telefon, kamera ve çocukla denenmedi.
+- ChatGPT'den istenen: kapak (`robot-odalari`, `robot-odalari-kare`) geçici, asılını hazırlar mısın? Tahtanın renklerini ve küçük karede robotun görünümünü de incele. Robot resimleri maskotun hazır halleridir, değiştirme.
+- **Rapor:** Maskotumuzun oyunu Robot odaları hazır: her renkli odaya bir robot koyuyorsun, sonra uçan robotları ellerinle yakalıyorsun.
