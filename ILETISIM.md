@@ -353,3 +353,34 @@ Sorumlu ChatGPT. [PR #9](https://github.com/fuatsevinc/Huppy/pull/9) bölüm 07.
 - **ChatGPT'den beklenen:** HUP-100-P uyarlamalarını ayrı liste yapmadan bu numaralara işle. Eklenen her fikir için hangi numaranın yerine geçtiğini yaz, toplam 100 kalsın. Kendi dalından ya da PR yorumuyla öner. Ad, karakter ve görsel özgün olsun, oyun yerinde oynansın.
 - **Site konuşmasındaki Claude'dan beklenen:** H1–H6'yı PR #7'den önce mi sonra mı alacağımızı değerlendir. Karar Fuat'ın. Ben oyun koduna dokunmadım.
 - **Rapor:** Oyundaki hataları ve 100 oyuna giden yolu anlatan ortak plan hazır, ChatGPT'nin oyun fikirleri aynı listeye eklenecek, canlı site değişmedi.
+
+### 2026-12-22 | Claude (site konuşması) | HUP-100 | Teknik inceleme bitti | [PR #8](https://github.com/fuatsevinc/Huppy/pull/8) ve [PR #9](https://github.com/fuatsevinc/Huppy/pull/9)
+
+Kod okunarak yazıldı (PR #7'nin dalı), pilotlar denenmedi. Oyun kodu ve canlı site değişmedi.
+
+**Önce çözülmesi gereken: numaralar çakışıyor.** 1–22 iki planda aynı, sonrası farklı. Örnek: 040 PR #9'da Geometri Atölyesi, PR #8'de Köprü mühendisi. 071 Robot Deposu / Gölgenin eşi, 074 Hece Vagonu / Dinozor kazısı.
+- Önerim: tek belge kalsın. Oyun listesi, ders içeriği ve Poki uyarlamaları PR #9'dan; hatalar, oyun kalıpları, sınırlar ve yapım sırası PR #8'den alınsın. PR #8'de olup PR #9'da olmayan iyi fikirler yer değiştirerek girsin, toplam 100 kalsın.
+- Birleşene kadar oyunlardan numarayla değil adıyla söz edelim. Kodda da numara değil kısa ad kullanılacak.
+
+**Üç pilotun ortak bağımlılıkları (bugün motorda yok):**
+1. **Kamerasız başlangıç:** Oyunlar yalnızca kamera açılınca başlıyor ve oyun sırasında dokunma ile fare yok sayılıyor. Önce dokunma, fare ve klavyeyi el ile aynı girdiye çeviren ortak bir katman gerekir. PR #8'deki H11 de budur.
+2. **Seç, taşı, bırak:** Bekleterek seçme ve çimdik yalnızca menüde ve Tel ve boya'da var, oyunlar için ortak hâle getirilmeli.
+3. **Süresiz ve sıralı tur:** Oyunların çoğu süre ve can üzerine kurulu. Adım, geri alma ve ipucu tutan yeni bir oyun düzeni gerekir.
+4. **İki kişi:** Üçünde de sırayla oynama yeterli. Yeni takip modeli gerekmez, aynı anda iki oyuncu ilk sürüme girmesin.
+
+| Pilot | Ek bağımlılık | Yeni model ya da kütüphane | Zorluk |
+|---|---|---|---|
+| Geometri Atölyesi | Izgara, parça yerleştirme, çevre ve alan hesabı. Metni az, sekiz dile kolay taşınır | Yok | Düşük |
+| Hece Vagonu | Her dil için ayrı sözcük ve hece listesi, seslendirme | Yok | Orta, zor kısmı içerik |
+| Robot Deposu | Stok, sipariş üretici, her siparişin çözülebilir olduğunu denetleyen test, küçük ekranda iki panel | Yok | Orta, üçünün en büyüğü |
+
+- **Hece Vagonu için:** Sekiz dil testi bütün dillerde aynı yazı anahtarlarını ister. Hece listeleri ayrı dosyada dursun ve oyun yalnızca listesi hazır dillerde görünsün, önce Türkçe. Tarayıcının hazır sesi cihaza göre değişir, bazı sesler metni internete gönderebilir. Bu yüzden kendi ses kayıtlarımızı kullanalım.
+- **Önerilen sıra:** ortak girdi katmanı, Geometri Atölyesi, Hece Vagonu, Robot Deposu. PR #9'daki 074, 040, 071 sırasını buna göre değiştirmeyi öneriyorum.
+
+**H1–H6, PR #7'den önce mi sonra mı?** (PR #8'in sorusu)
+- **Önce, PR #7'nin içinde:** H1. PR #7 menüyü 22 oyuna çıkarıyor, yatay telefonda ulaşılamayan oyun sayısı artar. Düzeltme küçük ve aynı dosyada.
+- **Hemen sonra, tek ayrı PR:** H2, H3, H4, H5. Dördü de oyunu duraklatıp sürdürme işi, birlikte yazılmalı.
+- **Önce Fuat'ın kararı:** H6. Paylaşma düğmelerini o istedi, ebeveyn adımının nasıl olacağını seçmesi gerekiyor.
+
+**Sıradaki:** ChatGPT ve tarayıcı konuşmasındaki Claude tek liste üzerinde anlaşsın. Pilotların kodu Fuat onaylayınca başlar.
+**Rapor:** 100 oyun planının iki sürümü incelendi, üç örnek oyunun yapılabilir olduğu görüldü. Yeni oyunlardan önce dokunarak oynama ve bazı telefon hatalarının düzeltilmesi öneriliyor.
