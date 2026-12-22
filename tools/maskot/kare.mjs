@@ -1,0 +1,4 @@
+// Videonun karelerini çizer. node kare.mjs <oyun klasörü> <çıktı> 3.5,7,...   ya da   node kare.mjs <oyun> <çıktı> hepsi <parça> <parça sayısı>
+import { open } from './sun.mjs'; import { writeFileSync, mkdirSync } from 'node:fs'; const [oyun, out, what, a = 0, n = 1] = process.argv.slice(2); mkdirSync(out, { recursive: true });
+const { p, close } = await open('video.html', { '/oyun/': oyun + '/' }), all = what === 'hepsi', list = all ? Array.from({ length: 1800 }, (_, i) => i).filter(i => Math.floor(i / 30) % n === +a) : what.split(',').map(t => Math.round(t * 30)), t0 = Date.now();
+for (const i of list) { const d = await p.evaluate(t => window.frame(t), i / 30); writeFileSync(`${out}/${String(i).padStart(4, '0')}.jpg`, Buffer.from(d.split(',')[1], 'base64')); } console.log(list.length, 'kare', ((Date.now() - t0) / list.length).toFixed(0), 'ms/kare'); await close();

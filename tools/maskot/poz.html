@@ -1,0 +1,8 @@
+<!doctype html><meta charset="utf8"><script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js"}}</script><script type="module">
+import { Robot, light, pose, THREE } from './robot.js'; import { room } from './oda.js'; import { POSES } from './pozlar.js';
+const r = new THREE.WebGLRenderer({ alpha: true, antialias: true, preserveDrawingBuffer: true }); r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFSoftShadowMap; r.toneMapping = THREE.NeutralToneMapping; r.toneMappingExposure = 1.0;
+const s = new THREE.Scene(), cam = new THREE.PerspectiveCamera(24, 1, .1, 60); light(r, s); const bot = new Robot(); s.add(bot.root);
+const game = new Image(); game.src = '/public/kapaklar/esini-bul.webp'; await game.decode();
+window.shot = (name, size, bg, view) => { const q = POSES[name]; r.setSize(size, size, false); r.setClearColor(bg || '#000', bg ? 1 : 0); const d = q.prop?.includes('parti') ? 11 : 9.4; cam.position.set(0, .4, d); cam.lookAt(0, d > 10 ? .55 : .31, 0); if (view) { cam.position.set(...view); cam.lookAt(0, .13, 0); } bot.wear(...(q.prop || [])); if (q.prop?.includes('tablet')) { bot.screen.getContext('2d').drawImage(game, 0, 20, 720, 450, 0, 0, 1024, 640); bot.stex.needsUpdate = true; } bot.set(pose(q), .4, { blink: q.blink || 0 }); r.render(s, cam); return r.domElement.toDataURL('image/png'); };
+window.oda = (w, h, b) => room(r, w, h, { blur: b }).toDataURL('image/jpeg', .9); window.names = Object.keys(POSES); window.ready = true;
+</script>

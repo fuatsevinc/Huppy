@@ -1,0 +1,2 @@
+import { open } from './sun.mjs'; import { writeFileSync } from 'node:fs';
+const { p, close } = await open('poz.html'), [names, size = 800, out = '/tmp/v', bg = '#5a2ea0'] = process.argv.slice(2); for (const n of names === 'hepsi' ? await p.evaluate(() => window.names) : names.split(',')) { const t = Date.now(), d = await p.evaluate(([n, s, b]) => window.shot(n, s, b), [n, +size, bg === 'yok' ? null : bg]); writeFileSync(`${out}/${n}.png`, Buffer.from(d.split(',')[1], 'base64')); console.log(n, Date.now() - t, 'ms'); } await close();

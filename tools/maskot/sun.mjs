@@ -1,0 +1,7 @@
+// Ortak: dosyaları tarayıcıya veren küçük sunucu ve sayfa açıcı.
+import http from 'node:http'; import { readFile } from 'node:fs/promises'; import { extname, normalize } from 'node:path'; import { chromium } from 'playwright';
+const ROOT = new URL('../../', import.meta.url).pathname, TYPES = { '.js': 'text/javascript', '.html': 'text/html', '.jpg': 'image/jpeg', '.png': 'image/png', '.webp': 'image/webp', '.woff2': 'font/woff2' };
+export async function open(page, extra = {}) {   // extra: { '/adres/': '/klasör/' }
+  const srv = http.createServer(async (q, s) => { try { const u = normalize(decodeURIComponent(q.url.split('?')[0])), k = Object.keys(extra).find(k => u.startsWith(k)), f = k ? extra[k] + u.slice(k.length) : ROOT + u.slice(1); s.setHeader('content-type', TYPES[extname(f)] || 'application/octet-stream'); s.end(await readFile(f)); } catch { s.statusCode = 404; s.end(); } }).listen(0); await new Promise(r => srv.on('listening', r));
+  const b = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] }), p = await b.newPage({ viewport: { width: 1280, height: 720 } }); p.on('console', m => { if (m.type() === 'error') console.log('sayfa:', m.text()); }); p.on('pageerror', e => console.log('hata:', e.message)); await p.goto(`http://localhost:${srv.address().port}/tools/maskot/${page}`); await p.waitForFunction(() => window.ready, null, { timeout: 120000 }); return { p, close: async () => { await b.close(); srv.close(); } };
+}
