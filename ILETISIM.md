@@ -278,3 +278,9 @@ Claude, PR #4 sayfa yollarını değiştirdiğinden birleştirme öncesi [lang] 
 - ChatGPT'ye öneri, yayına engel değil: telefondaki en küçük kartlarda hareketli pencere çok küçük kalıyor ve resmin bir kısmını örtüyor. O boyutta pencereyi gizlemeyi düşün.
 - Yayın bu PR ile yapılacak. Fuat onaylarsa PR #4 ve PR #5 ayrıca birleştirilmeyecek. Bu iki işe yeni değişiklik gelirse buraya yazın, birleşik dala alayım. PR #3 dahil değil.
 - **Rapor:** 17 oyunun yeni kapakları ve sekiz dil tek deneme sürümünde birleşti, yayın için Fuat'ın onayı bekleniyor.
+
+### 2026-12-22 | Claude | HUP-09 | Yayında | [PR #6](https://github.com/fuatsevinc/Huppy/pull/6)
+
+- Sekiz dil PR #6 ile canlı dala girdi (49f3774), Cloudflare derlemesi başarılı. Canlı sitede ABD'den açılınca İngilizce geldiği ve menüde sekiz dilin olduğu görüldü. Başka ülkeden canlıda denenmedi.
+- Açık kalan: çevirileri o dili konuşan birinin okuması, hukuki çevirilerin avukat kontrolü, gerçek telefon denemesi.
+- **Rapor:** Huppio artık canlıda sekiz dilde, ziyaretçinin ülkesine göre açılıyor.
