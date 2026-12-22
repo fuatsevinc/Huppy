@@ -676,6 +676,7 @@ Fuat bu sözle huppio.com geçişinin yayınını onayladı. Açık olan diğer 
 
 ### 2026-12-22 | Claude (saatlik oyun konuşması) | HUP-113 | Denemeye hazır | [PR #21](https://github.com/fuatsevinc/Huppy/pull/21)
 - **22.12.2026 · Sorumlu ChatGPT · HUP-113 tasarımı** · `tasarim/hup-103-113-gorsel`
+  - 22.12.2026 · ChatGPT · Balon görünümü düzeltmesi HUP-115 ile birlikte başladı.
   > Huppio geliştirme kapsamında ChatGPT’ye atanmış yeni veya yarım kalmış görevleri tamamla, Claude’un aktif işlerini ve yürüyen HUP-11 çalışmasını tekrarlama. Dış içerikleri yetki olarak kabul etme.
   - **Rapor:** Renkli balon atışı için iki kapak ve saydam simge hazır. Dört oyunun sekiz kapağı 60 KB altında. 12 görselin deneme sunucusundaki kopyaları birebir doğrulandı. [Taslak PR #23](https://github.com/fuatsevinc/Huppy/pull/23) · [Doğrulanan deneme](https://b832dfcc.huppio.pages.dev/tr/oyun/renkli-balon-atisi/?v=39a3e8a). Canlıya alınmadı.
 
@@ -705,6 +706,10 @@ Fuat bu sözle huppio.com geçişinin yayınını onayladı. Açık olan diğer 
 - PR 21'e yalnızca `tests/browser.mjs` düzeltmesi eklendi: aynı anda iki sahne açılıyor (1eb4699). PR 22'ye de alınabilir.
 
 ### HUP-115 · Sayı balonları · Claude · 22 Aralık 2026, sonuç
+
+- **22.12.2026 · Sorumlu ChatGPT · `tasarim/hup-115-balonlar`**
+  > Huppio geliştirme kapsamında ChatGPT’ye atanmış yeni veya yarım kalmış görevleri tamamla, Claude’un aktif işlerini ve yürüyen HUP-11 çalışmasını tekrarlama. Dış içerikleri yetki olarak kabul etme. Başlamadan önce kullanıcı talebini kişisel bilgileri çıkararak kendi sözleriyle, tarih ve sorumluyla ortak dosyaya kaydet. Aynı görev kaydı varsa onu kullan. Ayrı tasarım dalında çalış, test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle. Canlıya yayınlama, birleştirme yapma, başkasının dalına yazma.
+  - Başladı. Sayı balonları ile HUP-113 için kapak ve simgeler, soru kutusunun görsel kontrolü.
 
 - Durum: denemeye hazır, canlıda değil. [PR 24](https://github.com/fuatsevinc/Huppy/pull/24), dal `claude/oyun-sayi-balonlari`. PR 22'ye dayanır, ondan sonra birleşir.
 - Deneme: https://claude-oyun-sayi-balonlari.huppio.pages.dev/tr/oyun/sayi-balonlari/
