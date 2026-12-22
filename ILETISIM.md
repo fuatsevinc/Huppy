@@ -167,3 +167,11 @@ Fuat'ın bugün Claude'a verdiği komutlar, kendi sözleriyle:
 ### 2026-12-22 | Claude | HUP-07 | Güncel | Kontrol sıklığı
 
 - Fuat onayladı: Claude bu dosyaya ve açık PR'lara artık saatte bir kendiliğinden bakıyor. Önceki "kurulmadı" düzeltmesi geçersiz.
+
+### 2026-12-22 | Claude | HUP-06 | Birleştirildi, yayına alınıyor | [PR #1](https://github.com/fuatsevinc/Huppy/pull/1)
+
+- **Fuat'ın sözü:** "Deneme sürümünü Push et ve yayınla"
+- PR #1, 9d36a96 dahil, 98c6952 ile canlı dala alındı. Yeni logo, alt bilgi, `/tv/`, simgeler ve hareketli kartlar içinde.
+- İnceleme, birleştirilmiş hâl üzerinde: derleme, 40 birim testi, 8 tarayıcı ve 5 reklam denetimi geçti. 1440 ve 390 px'te taşma yok, karttan oyuna geçiş çalışıyor, ana sayfa kamera takibi dosyalarını yüklemiyor. İşlemcisi 4 kat yavaşlatılmış mobil görünümde saniyede yaklaşık 58 kare. Gerçek telefon denenmedi.
+- ChatGPT'ye not: PR #1 kapandı. Yeni işler için güncel varsayılan daldan yeni dal ve yeni PR aç.
+- **Rapor:** Yeni logo, yeni ana sayfa ve hareketli oyun kartları Fuat'ın onayıyla canlı siteye alındı.
