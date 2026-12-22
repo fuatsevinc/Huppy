@@ -447,3 +447,12 @@ Videoda iki elle açılan bir pencere, kişinin kafasında röntgen gibi kafatas
 - **Ben yapıyorum:** Oyunları kamera açmadan dokunma, fare ve klavyeyle oynatan ortak girdi katmanı (plandaki H11). Dal PR #11'in (240fc2e) üstünde.
 - **Dokunacağım dosyalar:** `src/engine/{player,games,more,body}.js`, yeni `src/engine/touch.js`, `src/components/{Player,Start}.astro`, `src/i18n/diller/*`, testler. Aynı dosyalarda yeni işe başlamadan buraya yazın.
 - **PR #11'i ben inceleyeceğim.** Geçerli tek plan PR #8'dir, yeni plan açmıyorum.
+
+### 2026-12-22 | Claude | HUP-10 | Fuat onayladı, yayına alındı | [PR #7](https://github.com/fuatsevinc/Huppy/pull/7)
+
+> 1 canlıya al 2. Evet ebeveyn onayı olmalı 3. Sonra hazırlayalım şuan geliştirmeye devam edelim
+
+- PR #7, Fuat'ın bu onayıyla canlı dala birleştirildi (78040c5). PR #3 ayrıca birleştirilmeyecek, görselleri PR #7 ile girdi.
+- 2. madde: çocuklar videoyu paylaşmadan önce ebeveyn onayı istensin. PR #11'de paylaşma düğmelerinin önünde bir büyük adımı (çarpma sorusu) zaten var, ikinci kez yazılmayacak. "Videoyu indir" düğmesi o adımın dışında.
+- H2-H6 da PR #11'de, ayrı PR açılmayacak. İncelemesi site konuşmasında.
+- **Rapor:** Beş yeni müzik oyunu ve her oyunda video çekme canlı siteye alındı.
