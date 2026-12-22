@@ -20,8 +20,9 @@ const BANDS = { beden: ['#ff7a5c'], hizli: ['#8fd3ff'], muzik: ['#d9c2ff'], zihi
       </div>
       <img src="/huppio/hero.webp" alt="" width="1536" height="1024" fetchpriority="high" />
     </div>
+    <div class="wall-title"><h2>Oyunlar</h2><button id="motion" type="button" hidden>Hareketi durdur</button></div>
     <ul class="wall">{wall.map((g, i) => <li style={`--d:${area(DESK[i])};--m:${area(PHONE[i])}`} class:list={{ big: i < 6 }}>
-      <a class="sq" href={`/oyun/${g.slug}/`}>{i === 0 ? <canvas id="tanitim" aria-hidden="true"></canvas> : <img src={`/kapaklar/${g.slug}-kare.webp?v=2`} width="640" height="640" alt="" loading="eager">}<span>{g.name}</span></a></li>)}</ul>
+      <a class="sq" href={`/oyun/${g.slug}/`}>{i === 0 ? <canvas id="tanitim" aria-hidden="true"></canvas> : <img data-game={g.id} src={`/kapaklar/${g.slug}-kare.webp?v=2`} width="640" height="640" alt="" loading="eager">}<span>{g.name}</span></a></li>)}</ul>
   </div></section>
   <Row id="one-cikan" title="Öne çıkan oyunlar" note="Başlamak için en iyileri" color="#2a1f4a" dark games={front} />
   <div class="wrap"><AdSlot slot="home" /></div>
@@ -32,7 +33,7 @@ const BANDS = { beden: ['#ff7a5c'], hizli: ['#8fd3ff'], muzik: ['#d9c2ff'], zihi
   <section class="tv"><div class="wrap"><div><h2>Televizyonun karşısında bütün vücudunla oyna</h2><p>Kameralı bilgisayarını televizyona bağla, geriye çekil. Oyunları uzaktan elinle ya da ok tuşlarıyla seçersin.</p></div><a class="btn light" href="/tv/">Televizyon görünümü</a></div></section>
 </main>
 </Base>
-<script>import '../scripts/demo.js'; import '../scripts/rows.js';</script>
+<script>import '../scripts/demo.js'; import '../scripts/previews.js'; import '../scripts/rows.js';</script>
 <style>
 .hero{background:radial-gradient(circle at 92% 8%,#ffe07a 0 17%,transparent 17.2%),radial-gradient(circle at 92% 8%,#ffd650 0 34%,transparent 34.2%),radial-gradient(circle at 4% 100%,#ffbd12 0 24%,transparent 24.2%),var(--sun);padding-block:10px 40px}
 .say {
@@ -58,6 +59,9 @@ const BANDS = { beden: ['#ff7a5c'], hizli: ['#8fd3ff'], muzik: ['#d9c2ff'], zihi
   .say p {margin:10px auto 14px}
   .say img {max-width:330px;justify-self:center}
 }
+.wall-title{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+#motion{border:0;border-radius:22px;background:#28134d;color:white;min-height:44px;padding:8px 16px;font:600 14px Rubik,system-ui;cursor:pointer}
+#motion:hover{background:#52219e}
 .wall{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:clamp(8px,1.1vw,14px)}
 .wall li{grid-area:var(--d)}
 canvas{display:block;width:100%;aspect-ratio:1;background:#2a1f4a}

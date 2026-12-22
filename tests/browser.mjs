@@ -22,6 +22,26 @@ const person = p => p.evaluate(([a, b]) => { window.__app.poser.detectForVideo =
 const shot = (p, n) => SHOTS && p.screenshot({ path: `${SHOTS}/${n}.jpg`, type: 'jpeg', quality: 80 });
 
 const jobs = {
+  async 'ana sayfa kartları hareket eder, durur ve hareket azaltma ayarını izler'() {
+    const p = await open('/', {width: 1200, height: 1100});
+    await p.emulateMedia({ reducedMotion: 'no-preference' });
+    await p.waitForSelector('#motion:visible');
+    assert.equal(await p.locator('.wall canvas').count(), CATALOG.length);
+    await p.locator('.wall').scrollIntoViewIfNeeded();
+    const card = p.locator('.wall [data-scene="kick"]');
+    await p.waitForFunction(() => document.querySelector('.wall [data-scene="kick"]').getContext('2d').getImageData(1,1,1,1).data[3] > 0);
+    const frame = () => card.evaluate(c => c.toDataURL());
+    const before = await frame();
+    await p.waitForFunction(old => document.querySelector('.wall [data-scene="kick"]').toDataURL() !== old, before);
+    await p.click('#motion');
+    assert.equal(await p.locator('[data-scene]:visible').count(), 0);
+    await p.click('#motion');
+    assert.equal(await card.isVisible(), true);
+    await p.emulateMedia({ reducedMotion: 'reduce' });
+    await card.waitFor({state:'hidden'});
+    assert.deepEqual(p.outside, []);
+    await p.context().close();
+  },
   async 'sayfalar açılır ve bağlantılar sağlam'() {
     const p = await open('/'), seen = new Set(['/']), queue = ['/'];
     while (queue.length) { const u = queue.pop(), r = await p.request.get(URL_ + u); assert.equal(r.status(), 200, u); for (const [, h] of (await r.text()).matchAll(/(?:href|src)="(\/[^"#]*)/g)) if (!seen.has(h)) { seen.add(h); if (h.endsWith('/')) queue.push(h); else assert.equal((await p.request.get(URL_ + h)).status(), 200, h); } }

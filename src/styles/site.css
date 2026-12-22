@@ -58,3 +58,8 @@ body.oyunda{overflow:hidden}
   header.top nav a{font-size:14px;padding:8px}
   html{scroll-padding-top:128px}
 }
+
+footer.end .logo {width:fit-content;background:white;padding:6px 14px;border-radius:16px}
+.logo img {height:auto}
+.sq canvas[data-scene] {position:absolute;inset:0;pointer-events:none}
+.still canvas[data-scene]{display:none}
