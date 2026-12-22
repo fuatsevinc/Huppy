@@ -61,6 +61,7 @@ export default {
       pong: 'Mueve la raqueta con el dedo o con las flechas',
       quiz: 'Toca el globo con la respuesta correcta',
       trace: 'Empieza en el punto y sigue la línea sin levantar el dedo',
+      seek: 'Busca en la habitación el juguete de la tarjeta y tócalo',
       simon: 'Toca los colores en el mismo orden',
       rps: 'Toca piedra, papel o tijera',
       beat: 'Toca el aro cuando llegue la bola',
@@ -90,6 +91,7 @@ export default {
     songs: { jingle: 'Jingle Bells', nese: 'Himno de la alegría', yildiz: 'Estrellita', saints: 'When the Saints', elise: 'Para Elisa', turk: 'Marcha turca', cancan: 'Cancán', jacques: 'Frère Jacques' },
     alphabet: 'ABCDEFGHIJKLMNÑOPQRSTUVWXYZ',
     versions: {
+      seek: { bul: 'Buscar', golge: 'Por su sombra', dolap: 'Abrir puertas', fener: 'Linterna' },
       trace: { yol: 'Caminos', buyuk: 'ABC', kucuk: 'abc', rakam: '123' },
       quiz: { say: 'Contar', topla: 'Sumar', cikar: 'Restar', carp: 'Multiplicar' },
       aim: { kolay: 'Fácil', orta: 'Media', zor: 'Difícil' },
@@ -261,6 +263,12 @@ export default {
       about: 'Una letra grande espera en la pantalla. Lleva el dedo al punto amarillo y sigue la línea en la dirección de la flecha. Primero hay caminos fáciles, después letras y números.',
       steps: ['Elige qué quieres trazar: caminos, mayúsculas, minúsculas o números.', 'Lleva el índice al punto amarillo.', 'Sigue la línea en la dirección de la flecha. Sin cámara, mantén pulsado el dedo o el botón del ratón.', 'Termina cinco trazos y consigue tus estrellas.'],
       tips: ['Salirte de la línea no quita nada: vuelve al punto amarillo y sigue.', 'Ve por el centro de la línea para ganar tres estrellas.', 'La siguiente ronda continúa en la letra donde lo dejaste.', 'También puedes trazar con las flechas del teclado.'],
+    },
+    seek: {
+      name: 'Juguetes perdidos', how: 'Busca en la habitación el juguete de la tarjeta',
+      about: 'En la habitación se han perdido los juguetes. Mira la tarjeta de arriba y busca ese juguete. También puedes reconocerlo por su sombra, abrir los armarios o buscar a oscuras con una linterna.',
+      steps: ['Elige cómo buscar: buscar, por su sombra, abrir puertas o linterna.', 'Mira la tarjeta de arriba para saber qué juguete falta.', 'Deja el índice un momento sobre el juguete. Sin cámara basta con tocarlo; con la linterna, mantén el dedo pulsado.', 'Encuentra todos los juguetes que puedas en 60 segundos.'],
+      tips: ['Tocar un juguete equivocado no quita puntos.', 'Recuerda qué viste detrás de cada puerta, te servirá después.', 'La habitación se llena un poco más cada vez que la ordenas.', 'Con la cámara puedes verte en el espejo de la pared.'],
     },
     simon: {
       name: 'Memoria de colores', how: 'Repite los colores en el mismo orden',

@@ -61,6 +61,7 @@ export default {
       pong: 'Bewege den Schläger mit dem Finger oder den Pfeiltasten',
       quiz: 'Tippe auf den Ballon mit der richtigen Antwort',
       trace: 'Starte am Punkt und folge der Linie, ohne den Finger abzuheben',
+      seek: 'Finde das Spielzeug auf der Karte im Zimmer und tippe darauf',
       simon: 'Tippe die Farben in derselben Reihenfolge an',
       rps: 'Tippe auf Stein, Papier oder Schere',
       beat: 'Tippe auf den Ring, wenn die Kugel ankommt',
@@ -90,6 +91,7 @@ export default {
     songs: { jingle: 'Jingle Bells', nese: 'Ode an die Freude', yildiz: 'Funkel, funkel, kleiner Stern', saints: 'When the Saints', elise: 'Für Elise', turk: 'Türkischer Marsch', cancan: 'Cancan', jacques: 'Bruder Jakob' },
     alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZÄÖÜ',
     versions: {
+      seek: { bul: 'Suchen', golge: 'Schatten', dolap: 'Türen öffnen', fener: 'Taschenlampe' },
       trace: { yol: 'Wege', buyuk: 'ABC', kucuk: 'abc', rakam: '123' },
       quiz: { say: 'Zählen', topla: 'Plus', cikar: 'Minus', carp: 'Mal' },
       aim: { kolay: 'Leicht', orta: 'Mittel', zor: 'Schwer' },
@@ -261,6 +263,12 @@ export default {
       about: 'Auf dem Bildschirm steht ein großer Buchstabe. Führe den Finger zum gelben Punkt und folge der Linie in Pfeilrichtung. Erst kommen leichte Wege, dann Buchstaben und Zahlen.',
       steps: ['Wähle, was du malen willst: Wege, Großbuchstaben, Kleinbuchstaben oder Zahlen.', 'Führe den Zeigefinger zum gelben Punkt.', 'Folge der Linie in Pfeilrichtung. Ohne Kamera hältst du den Finger oder die Maustaste gedrückt.', 'Schaffe fünf Bilder und sammle deine Sterne.'],
       tips: ['Neben der Linie verlierst du nichts: Geh zurück zum gelben Punkt und mach weiter.', 'Bleib in der Mitte der Linie, dann bekommst du drei Sterne.', 'Die nächste Runde geht mit dem nächsten Buchstaben weiter.', 'Mit den Pfeiltasten der Tastatur geht es auch.'],
+    },
+    seek: {
+      name: 'Verlorenes Spielzeug', how: 'Finde das Spielzeug von der Karte im Zimmer',
+      about: 'Im Kinderzimmer ist Spielzeug verloren gegangen. Oben auf der Karte siehst du, was du suchen sollst. Du kannst es auch am Schatten erkennen, Schränke öffnen oder im Dunkeln mit der Taschenlampe suchen.',
+      steps: ['Wähle, wie du suchst: Suchen, Schatten, Türen öffnen oder Taschenlampe.', 'Schau auf die Karte oben, welches Spielzeug fehlt.', 'Halte den Zeigefinger kurz auf das Spielzeug. Ohne Kamera reicht ein Tippen, bei der Taschenlampe hältst du den Finger gedrückt.', 'Finde in 60 Sekunden so viel Spielzeug, wie du kannst.'],
+      tips: ['Ein falsches Spielzeug kostet keine Punkte.', 'Merk dir, was hinter jeder Tür war. Das hilft dir später.', 'Nach jedem Aufräumen wird das Zimmer etwas voller.', 'Mit Kamera siehst du dich im Spiegel an der Wand.'],
     },
     simon: {
       name: 'Farben merken', how: 'Wiederhol die Farben in der gleichen Reihenfolge',

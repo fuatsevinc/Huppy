@@ -25,6 +25,7 @@ export const scenes = {
   shapes: ['#3fe0c8','#0b7a72',''],
   foam:   ['#5fd3ff','#1b6fb0','kopuk yildiz elma'],
   slime:  ['#8a5cff','#2f1470',''],
+  seek:   ['#ffd9a8','#c98652','ayi ordek araba'],
   trace:  ['#2dd4bf','#0b5d57','yildiz'],
   quiz:   ['#ffa14a','#b83a12','sayi balon0 balon2'],
   simon:  ['#6159c6','#191343','renk0 renk1 renk2 renk3'],
@@ -311,6 +312,12 @@ export function paint(ctx, id, time, target) {
       x.arc(r,y,14,-tau/4,tau/4); x.bezierCurveTo(r-15,y+14,50+8,y+thin,50,y+thin); x.bezierCurveTo(50-8,y+thin,l+15,y+14,l,y+14);
       x.arc(l,y,14,tau/4,-tau/4); x.closePath(); x.fill(); oval('#3fd52a',50,dv,3.2,4.4);
       oval('#ffffffcc',l-4,y-7,4.5,2.4); oval('#ffffffcc',r-4,y-7,4.5,2.4); oval('#ffffff80',50,y-thin*.45,6,1.4);
+      break;
+    }
+    case 'seek': {
+      const o=t<.35?0:Math.min(1,(t-.35)*5), door=26*(1-.75*o);
+      box('#fff',36,3,28,24,5); draw('ayi',50,15,21); box('#1f7a70',24,32,52,52,3); if(o) draw('ayi',50,59,44+4*Math.sin(Math.max(0,t-.55)*12)*(t>.55?1:0));
+      box('#2fc4b2',24,32,door,52,3); box('#2fc4b2',76-door,32,door,52,3); draw('ordek',13,82,24,.06*Math.sin(p*Math.PI*2)); draw('araba',88,84,24); if(t>.55) spark(50,59,(t-.55)*50);
       break;
     }
     case 'trace': {

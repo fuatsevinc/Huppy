@@ -9,6 +9,7 @@ import '../engine/slime.js';
 import '../engine/aim.js';
 import '../engine/quiz.js';
 import '../engine/trace.js';
+import '../engine/seek.js';
 import { texts, playTexts, fill } from '../i18n/index.js';
 import { setTexts } from '../i18n/oyun.js';
 
@@ -47,6 +48,7 @@ const CONTENT = {
   slime: { slug: 'slime', category: 'zihin', color: '#2f9e1b' },
   quiz: { slug: 'sayi-balonlari', category: 'zihin', color: '#c2410c' },
   trace: { slug: 'havada-harf-ciz', category: 'zihin', color: '#0f766e' },
+  seek: { slug: 'kayip-oyuncaklar', category: 'zihin', color: '#b45309' },
   simon: { slug: 'renk-hafizasi', category: 'zihin', color: '#4b2a8c' },
   rps: { slug: 'tas-kagit-makas', category: 'zihin', color: '#ff3d5a' },
   free: { slug: 'tel-ve-boya', category: 'zihin', color: '#241a4d' },
