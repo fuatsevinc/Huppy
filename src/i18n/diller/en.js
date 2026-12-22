@@ -65,6 +65,7 @@ export default {
       pairs: 'Turn over two cards; if they match, you keep them',
       row: 'Tap an empty square and get three in a row',
       hockey: 'Drag your mallet and send the puck into the other goal',
+      color: 'Pick a color and tap where you want to paint',
       simon: 'Tap the colors in the same order',
       rps: 'Tap rock, paper or scissors',
       beat: 'Tap the ring when the ball reaches it',
@@ -94,6 +95,7 @@ export default {
     songs: { jingle: 'Jingle Bells', nese: 'Ode to Joy', yildiz: 'Twinkle, Twinkle, Little Star', saints: 'When the Saints', elise: 'Für Elise', turk: 'Turkish March', cancan: 'Can-can', jacques: 'Frère Jacques' },
     alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
     versions: {
+      color: { hayvan: 'Animals', tasit: 'Vehicles', doga: 'Nature', sayi: 'Color by number' },
       hockey: { kolay: 'Easy robot', zor: 'Hard robot', cift: 'Two pucks', iki: 'Two players' },
       row: { kolay: 'Easy robot', zor: 'Hard robot', kayan: 'Moving pieces', iki: 'Two players' },
       pairs: { resim: 'Pictures', sayi: 'Numbers', robot: 'Play the robot', iki: 'Two players' },
@@ -293,6 +295,12 @@ export default {
       about: 'Hit the sliding puck with your mallet, get it into the other goal and protect your own. Play against the robot or with a friend on the same screen. The first to score five goals wins.',
       steps: ['Choose a version: easy robot, hard robot, two pucks or two players.', 'Move your hand and the blue mallet follows. Without a camera, move it with your finger, the mouse or the arrow keys.', 'Hit the puck into the other goal. Your mallet stays in your own half.', 'With two players, each one controls the mallet in their own half.'],
       tips: ['Wait a little in front of your goal to keep the puck out.', 'Bounce the puck off the side to get it past the robot.', 'The faster you hit, the faster the puck goes.', 'Two players on one keyboard: W, A, S, D on the left, arrow keys on the right.'],
+    },
+    color: {
+      name: 'Coloring book', how: 'Pick a color and fill the picture with your finger',
+      about: 'Paint twelve pictures in any colors you like. The paint spreads from your finger and stays inside the lines. There is no timer and no wrong answer; in color by number, you find the color for each number.',
+      steps: ['Choose your pictures: animals, vehicles, nature or color by number.', 'Hold your finger over a color for a moment. Without a camera, just tap.', 'Then point at the area you want in the same way, and the paint spreads there.', 'Tap the arrow for a new picture. Your painted pictures stay while the game is open.'],
+      tips: ['Changed your mind? Paint the same area with another color.', 'White works like an eraser.', 'On a touchscreen, slide your finger without lifting it to fill empty areas one after another.', 'In color by number, the bright colors are the ones used in that picture.'],
     },
     simon: {
       name: 'Colour memory', how: 'Repeat the colours in the same order',

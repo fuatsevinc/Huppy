@@ -65,6 +65,7 @@ export default {
       pairs: 'Vire duas cartas; se forem iguais, são suas',
       row: 'Toque em uma casa vazia e forme três em linha',
       hockey: 'Arraste seu rebatedor e mande o disco para o outro gol',
+      color: 'Escolha uma cor e toque onde quer pintar',
       simon: 'Toque nas cores na mesma ordem',
       rps: 'Toque em pedra, papel ou tesoura',
       beat: 'Toque no anel quando a bola chegar',
@@ -94,6 +95,7 @@ export default {
     songs: { jingle: 'Jingle Bells', nese: 'Ode à Alegria', yildiz: 'Brilha, brilha, estrelinha', saints: 'When the Saints', elise: 'Für Elise', turk: 'Marcha turca', cancan: 'Cancã', jacques: 'Frère Jacques' },
     alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
     versions: {
+      color: { hayvan: 'Animais', tasit: 'Veículos', doga: 'Natureza', sayi: 'Pintar por números' },
       hockey: { kolay: 'Robô fácil', zor: 'Robô difícil', cift: 'Dois discos', iki: 'Dois jogadores' },
       row: { kolay: 'Robô fácil', zor: 'Robô difícil', kayan: 'Peças que somem', iki: 'Dois jogadores' },
       pairs: { resim: 'Figuras', sayi: 'Números', robot: 'Contra o robô', iki: 'Dois jogadores' },
@@ -293,6 +295,12 @@ export default {
       about: 'Acerte com o rebatedor o disco que desliza, coloque-o no outro gol e proteja o seu. Jogue contra o robô ou com um amigo na mesma tela. Quem fizer cinco gols primeiro vence.',
       steps: ['Escolha uma versão: robô fácil, robô difícil, dois discos ou dois jogadores.', 'Mova a mão e o rebatedor azul segue você. Sem câmera, mova-o com o dedo, o mouse ou as setas.', 'Mande o disco para o outro gol. Seu rebatedor fica na sua metade.', 'Com dois jogadores, cada um controla o rebatedor da sua metade.'],
       tips: ['Espere um pouco à frente do gol para defender melhor.', 'Faça o disco bater na borda para passar pelo robô.', 'Quanto mais rápido você bater, mais rápido o disco vai.', 'Dois jogadores em um teclado: W, A, S, D à esquerda e as setas à direita.'],
+    },
+    color: {
+      name: 'Livro de colorir', how: 'Escolha uma cor e preencha o desenho com o dedo',
+      about: 'Pinte doze desenhos com as cores que quiser. A tinta se espalha a partir do dedo e não sai das linhas. Não há tempo nem erro; em Pintar por números, você encontra a cor de cada número.',
+      steps: ['Escolha os desenhos: animais, veículos, natureza ou pintar por números.', 'Mantenha o dedo por um instante sobre uma cor. Sem câmera, basta tocar.', 'Depois aponte do mesmo jeito a área que quer pintar, e a tinta se espalha.', 'Toque na seta para um novo desenho. Seus desenhos ficam enquanto o jogo estiver aberto.'],
+      tips: ['Não gostou da cor? Pinte a mesma área de novo.', 'O branco funciona como borracha.', 'Na tela sensível ao toque, deslize o dedo sem levantar para preencher várias áreas vazias.', 'Em Pintar por números, as cores vivas são as usadas naquele desenho.'],
     },
     simon: {
       name: 'Memória das cores', how: 'Repita as cores na mesma ordem',

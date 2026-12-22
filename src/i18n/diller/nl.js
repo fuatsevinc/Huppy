@@ -65,6 +65,7 @@ export default {
       pairs: 'Draai twee kaarten om; zijn ze gelijk, dan zijn ze van jou',
       row: 'Tik op een leeg vak en krijg er drie op een rij',
       hockey: 'Sleep je pusher en schiet de puck in het andere doel',
+      color: 'Kies een kleur en tik waar je wilt kleuren',
       simon: 'Tik de kleuren in dezelfde volgorde aan',
       rps: 'Tik op steen, papier of schaar',
       beat: 'Tik op de ring als de bal er is',
@@ -94,6 +95,7 @@ export default {
     songs: { jingle: 'Jingle Bells', nese: 'Ode aan de vreugde', yildiz: 'Altijd is Kortjakje ziek', saints: 'When the Saints', elise: 'Für Elise', turk: 'Turkse mars', cancan: 'Cancan', jacques: 'Vader Jacob' },
     alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
     versions: {
+      color: { hayvan: 'Dieren', tasit: 'Voertuigen', doga: 'Natuur', sayi: 'Kleuren op nummer' },
       hockey: { kolay: 'Makkelijke robot', zor: 'Moeilijke robot', cift: 'Twee pucks', iki: 'Met z’n tweeën' },
       row: { kolay: 'Makkelijke robot', zor: 'Moeilijke robot', kayan: 'Schuivende stukken', iki: 'Met z’n tweeën' },
       pairs: { resim: 'Plaatjes', sayi: 'Getallen', robot: 'Tegen de robot', iki: 'Met z’n tweeën' },
@@ -293,6 +295,12 @@ export default {
       about: 'Raak de glijdende puck met je pusher, schiet hem in het andere doel en bescherm je eigen doel. Speel tegen de robot of met een vriend op hetzelfde scherm. Wie het eerst vijf keer scoort, wint.',
       steps: ['Kies een versie: makkelijke robot, moeilijke robot, twee pucks of met z’n tweeën.', 'Beweeg je hand en de blauwe pusher volgt je. Zonder camera beweeg je hem met je vinger, de muis of de pijltjestoetsen.', 'Schiet de puck in het andere doel. Je pusher blijft op je eigen helft.', 'Met z’n tweeën bestuurt ieder de pusher op de eigen helft.'],
       tips: ['Wacht een stukje voor je doel, dan houd je meer tegen.', 'Laat de puck via de rand langs de robot gaan.', 'Hoe sneller je slaat, hoe sneller de puck gaat.', 'Samen op één toetsenbord: links W, A, S, D en rechts de pijltjestoetsen.'],
+    },
+    color: {
+      name: 'Kleurboek', how: 'Kies een kleur en vul de tekening met je vinger',
+      about: 'Kleur twaalf tekeningen in de kleuren die jij wilt. De verf spreidt zich uit vanaf je vinger en blijft binnen de lijnen. Er is geen tijd en niets is fout; bij kleuren op nummer zoek je de kleur bij elk nummer.',
+      steps: ['Kies je tekeningen: dieren, voertuigen, natuur of kleuren op nummer.', 'Houd je vinger even op een kleur. Zonder camera is tikken genoeg.', 'Wijs daarna op dezelfde manier een vlak aan en de verf spreidt zich uit.', 'Tik op de pijl voor een nieuwe tekening. Je tekeningen blijven staan zolang het spel open is.'],
+      tips: ['Niet blij met de kleur? Kleur hetzelfde vlak opnieuw.', 'Wit werkt als een gum.', 'Schuif op een aanraakscherm met je vinger zonder hem op te tillen om lege vlakken na elkaar te vullen.', 'Bij kleuren op nummer zijn de felle kleuren de kleuren van die tekening.'],
     },
     simon: {
       name: 'Kleuren onthouden', how: 'Herhaal de kleuren in dezelfde volgorde',

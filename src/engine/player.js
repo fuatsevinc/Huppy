@@ -14,6 +14,7 @@ import './seek.js';
 import './pairs.js';
 import './row.js';
 import './hockey.js';
+import './color.js';
 import './handsfree.js';
 import { Studio } from './studio.js';
 import { skeleton } from './body.js';

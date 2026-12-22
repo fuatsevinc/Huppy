@@ -65,6 +65,7 @@ export default {
       pairs: 'Decke zwei Karten auf, gleiche Karten gehören dir',
       row: 'Tippe auf ein freies Feld und bringe drei in eine Reihe',
       hockey: 'Zieh deinen Schläger und schieß den Puck ins andere Tor',
+      color: 'Wähle eine Farbe und tippe auf die Stelle zum Ausmalen',
       simon: 'Tippe die Farben in derselben Reihenfolge an',
       rps: 'Tippe auf Stein, Papier oder Schere',
       beat: 'Tippe auf den Ring, wenn die Kugel ankommt',
@@ -94,6 +95,7 @@ export default {
     songs: { jingle: 'Jingle Bells', nese: 'Ode an die Freude', yildiz: 'Funkel, funkel, kleiner Stern', saints: 'When the Saints', elise: 'Für Elise', turk: 'Türkischer Marsch', cancan: 'Cancan', jacques: 'Bruder Jakob' },
     alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZÄÖÜ',
     versions: {
+      color: { hayvan: 'Tiere', tasit: 'Fahrzeuge', doga: 'Natur', sayi: 'Malen nach Zahlen' },
       hockey: { kolay: 'Leichter Roboter', zor: 'Schwerer Roboter', cift: 'Zwei Pucks', iki: 'Zu zweit' },
       row: { kolay: 'Leichter Roboter', zor: 'Schwerer Roboter', kayan: 'Wandernde Steine', iki: 'Zu zweit' },
       pairs: { resim: 'Bilder', sayi: 'Zahlen', robot: 'Gegen den Roboter', iki: 'Zu zweit' },
@@ -293,6 +295,12 @@ export default {
       about: 'Triff den gleitenden Puck mit deinem Schläger, bring ihn ins andere Tor und schütze dein eigenes. Spiel gegen den Roboter oder zu zweit auf einem Bildschirm. Wer zuerst fünf Tore schießt, gewinnt.',
       steps: ['Wähle eine Variante: leichter Roboter, schwerer Roboter, zwei Pucks oder zu zweit.', 'Beweg deine Hand, der blaue Schläger folgt dir. Ohne Kamera bewegst du ihn mit Finger, Maus oder Pfeiltasten.', 'Schieß den Puck ins andere Tor. Dein Schläger bleibt in deiner Hälfte.', 'Zu zweit steuert jeder den Schläger in der eigenen Hälfte.'],
       tips: ['Warte ein Stück vor deinem Tor, dann hältst du mehr.', 'Spiel den Puck über die Bande am Roboter vorbei.', 'Je schneller du schlägst, desto schneller ist der Puck.', 'Zu zweit an einer Tastatur: links W, A, S, D, rechts die Pfeiltasten.'],
+    },
+    color: {
+      name: 'Malbuch', how: 'Wähle eine Farbe und fülle das Bild mit dem Finger',
+      about: 'Male zwölf Bilder in deinen Lieblingsfarben aus. Die Farbe breitet sich von deinem Finger aus und bleibt in den Linien. Es gibt keine Uhr und kein Falsch; beim Malen nach Zahlen findest du zu jeder Zahl die Farbe.',
+      steps: ['Wähle deine Bilder: Tiere, Fahrzeuge, Natur oder Malen nach Zahlen.', 'Halte den Finger kurz über eine Farbe. Ohne Kamera reicht ein Tippen.', 'Zeig dann genauso auf eine Fläche, und die Farbe breitet sich dort aus.', 'Tippe auf den Pfeil für ein neues Bild. Deine Bilder bleiben, solange das Spiel offen ist.'],
+      tips: ['Gefällt dir die Farbe nicht? Male die Fläche einfach neu aus.', 'Weiß wirkt wie ein Radiergummi.', 'Auf dem Touchscreen kannst du den Finger liegen lassen und leere Flächen nacheinander füllen.', 'Beim Malen nach Zahlen sind die leuchtenden Farben die richtigen für das Bild.'],
     },
     simon: {
       name: 'Farben merken', how: 'Wiederhol die Farben in der gleichen Reihenfolge',
