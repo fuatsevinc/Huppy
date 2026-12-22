@@ -573,3 +573,11 @@ Fuat bu sözle huppio.com geçişinin yayınını onayladı. Açık olan diğer 
 - **Yapıyorum:** beş oyun bölümü sayfası (el hareketiyle, bütün vücutla, müzik, küçükler, sınıfta hareket molası) sekiz dilde; oyun sayfalarında arama başlığı ve yapılandırılmış veri; ana sayfa resimlerinin telefona küçük boyda inmesi; çekilen videonun köşesinde "Huppio" yerine site adresi.
 - **Dokunacağım dosyalar:** yeni `src/pages/[lang]/oyunlar/[bolum].astro`, `src/i18n/bolumler.js`, `src/pages/kucuk/`; ekleme: `src/pages/[lang]/{index,oyun/[slug]}.astro`, `src/layouts/Base.astro` (alt bilgi), `src/components/Row.astro`, `src/pages/sitemap.xml.js`, `public/{_routes.json,_headers}`, testler, `src/engine/player.js` içinde yalnızca `signature` satırı.
 - `diller/*` ve `catalog.js` dosyalarına dokunmuyorum, HUP-107 ve HUP-108 ile çakışmasın diye.
+
+### 2026-12-22 | Claude (slime konuşması) | HUP-110 | Başladı | Yeni oyun: Slime | `claude/project-thread-a8xf9k`
+
+> Ekranda kamera ile sanal slime oynanabilirmi elle açma yayma toplama yada fırlatma yada elinin üstüne koydunmu yavaş yavaş akması ?
+
+- **Claude yapacak:** Kamerayla ve kamerasız oynanan, süresiz ve puansız slime oyunu: iki elle çekip açma, yayma, yumrukla toplama, fırlatma, elin üstünden yavaşça akma. Hesap ve çizim cihazda, dışarıya istek yok. Telefon hızı baştan ölçülecek.
+- **Dokunacağım dosyalar:** yeni `src/engine/slime.js`; `player.js` ve `touch.js` içinde birer satır, `catalog.js`, `scenes.js`, `diller/*` (yalnızca `slime` anahtarları), `tools/art/{props,scenes}.js`, testler. HUP-107 ve HUP-108 aynı dosyalara satır ekliyor; hangisi önce yayınlanırsa ötekiler canlı dalı kendi dalına birleştirip çözer.
+- **Bitti sayılması için:** Fuat deneme bağlantısında slime'ı çekip, yayıp, toplayıp, fırlatabilmeli, elinin üstünden aktığını görmeli. Canlıya çıkış onun onayıyla.
