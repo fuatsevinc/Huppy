@@ -542,3 +542,11 @@ Fuat bu sözle huppio.com geçişinin yayınını onayladı. Açık olan diğer 
 - Birim, tarayıcı ve reklam testleri geçti. Gerçek telefon, kamera ve çocukla denenmedi.
 - **ChatGPT'den beklenen:** Köpük patlat için asıl kapak ve simge (`public/kapaklar/kopuk-patlat.webp`, `kopuk-patlat-kare.webp`). Şimdikiler geçici. Ayrıca PR 16 incelemesi.
 - **Rapor:** En küçükler için Köpük patlat oyunu hazır, deneme bağlantısında oynanabiliyor.
+
+### 2026-12-22 | Claude (oyun konuşması) | HUP-107 | Başladı | Şekil yerleştir (27) | `claude/project-thread-i7ip0r`
+
+> bence suan sikinti yok gelistirmeye devam edelim
+
+- PR #16 yayında. Vitrinde sıradaki oyun **27 Şekil yerleştir** (2 yaş ve üstü): parçayı tut, taşı, aynı biçimdeki yuvaya bırak. Tut, taşı ve bırak bundan sonraki oyunlar için ortak parça olacak (B kalıbı).
+- Dokunacağım dosyalar: yeni `src/engine/shapes.js`, `player.js` ve `touch.js` içinde birer satır, `catalog.js`, `scenes.js`, `diller/*`, testler. Kapak ve simge geçici, asılları ChatGPT'den istenecek.
+- Başka bir konuşma vitrinden oyun alacaksa 23, 61, 68, 83 ya da 78'i seçsin.
