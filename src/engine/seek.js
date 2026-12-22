@@ -47,8 +47,23 @@ Object.assign(Game.prototype, {
     const toy = (kind, X, Y, R, a = 0) => { const s = R / 80 * 240; x.save(); x.translate(X, Y); x.rotate(a); x.drawImage(sticker(kind), -s / 2, -s / 2, s, s); x.restore(); };
     x.save(); x.lineJoin = x.lineCap = 'round'; x.strokeStyle = INK; x.lineWidth = U * .006;
     // Duvar ve yer; kamerada aynanın içi boş bırakılır, arkadaki görüntü oradan görünür.
-    const hole = () => { x.beginPath(); x.rect(0, 0, W, H); if (!this.touch) x.ellipse(M.x, M.y, M.rx, M.ry, 0, 0, TAU); }; hole(); x.fillStyle = '#ffd9a8'; x.fill('evenodd'); x.save(); hole(); x.clip('evenodd');
-    x.fillStyle = '#ffcf94'; for (let i = 0; i < W; i += U * .16) x.fillRect(i, 0, U * .08, P.floor); x.fillStyle = '#c98652'; x.fillRect(0, P.floor, W, H - P.floor); x.fillStyle = '#b87544'; for (let y = P.floor + U * .09, i = 0; y < H; y += U * .1, i++) x.fillRect(0, y, W, U * .006); x.fillStyle = '#fff4e2'; x.fillRect(0, P.floor - U * .02, W, U * .026); x.restore();
+    const hole = () => { x.beginPath(); x.rect(0, 0, W, H); if (!this.touch) x.ellipse(M.x, M.y, M.rx, M.ry, 0, 0, TAU); }; hole();
+    // Aynanın içini boş bırak. Işık ve ahşap çizgileri yalnızca odada kalır.
+    const wall = x.createLinearGradient(0, 0, 0, P.floor);
+    wall.addColorStop(0, '#9683df'); wall.addColorStop(.48, '#c6b5f7'); wall.addColorStop(1, '#9685cf');
+    x.fillStyle = wall; x.fill('evenodd'); x.save(); hole(); x.clip('evenodd');
+    x.fillStyle = '#ffffff19';
+    for (let i = 0; i < W; i += U * .16) x.fillRect(i, 0, U * .08, P.floor);
+    const floor = x.createLinearGradient(0, P.floor, 0, H);
+    floor.addColorStop(0, '#995b48'); floor.addColorStop(.2, '#e99c65'); floor.addColorStop(1, '#ffc58f');
+    x.fillStyle = floor; x.fillRect(0, P.floor, W, H - P.floor);
+    for (let y = P.floor + U * .09, i = 0; y < H; y += U * .1, i++) {
+      x.fillStyle = '#783e3044'; x.fillRect(0, y, W, U * .005);
+      for (let j = (i % 2) * U * .32; j < W; j += U * .64) x.fillRect(j, y - U * .1, U * .004, U * .1);
+      x.fillStyle = '#fff9df66'; x.fillRect(0, y + U * .005, W, U * .003);
+    }
+    x.fillStyle = '#fff4e2'; x.fillRect(0, P.floor - U * .02, W, U * .026);
+    x.restore();
     if (this.touch) { const g = x.createLinearGradient(M.x - M.rx, M.y - M.ry, M.x + M.rx, M.y + M.ry); g.addColorStop(0, '#e8fbff'); g.addColorStop(.5, '#a9dff0'); g.addColorStop(1, '#d8f5ff'); x.fillStyle = g; x.beginPath(); x.ellipse(M.x, M.y, M.rx, M.ry, 0, 0, TAU); x.fill(); }
     for (const [c, w] of [[INK, .034], ['#ffcb2e', .022]]) { x.strokeStyle = c; x.lineWidth = U * w; x.beginPath(); x.ellipse(M.x, M.y, M.rx, M.ry, 0, 0, TAU); x.stroke(); } x.strokeStyle = INK; x.lineWidth = U * .006;
 
