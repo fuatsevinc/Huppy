@@ -62,6 +62,7 @@ export default {
       quiz: 'Tap the balloon with the right answer',
       trace: 'Start at the dot and follow the line without lifting your finger',
       seek: 'Find the toy on the card in the room and tap it',
+      pairs: 'Turn over two cards; if they match, you keep them',
       simon: 'Tap the colors in the same order',
       rps: 'Tap rock, paper or scissors',
       beat: 'Tap the ring when the ball reaches it',
@@ -91,6 +92,7 @@ export default {
     songs: { jingle: 'Jingle Bells', nese: 'Ode to Joy', yildiz: 'Twinkle, Twinkle, Little Star', saints: 'When the Saints', elise: 'Für Elise', turk: 'Turkish March', cancan: 'Can-can', jacques: 'Frère Jacques' },
     alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
     versions: {
+      pairs: { resim: 'Pictures', sayi: 'Numbers', robot: 'Play the robot', iki: 'Two players' },
       seek: { bul: 'Find it', golge: 'Find by shadow', dolap: 'Open the doors', fener: 'Torch' },
       trace: { yol: 'Paths', buyuk: 'ABC', kucuk: 'abc', rakam: '123' },
       quiz: { say: 'Count', topla: 'Add', cikar: 'Subtract', carp: 'Multiply' },
@@ -269,6 +271,12 @@ export default {
       about: 'The toys in the children’s room are lost. Look at the card at the top and find that toy in the room. You can also recognise it by its shadow, open the cupboards or search in the dark with a torch.',
       steps: ['Choose how to search: find it, find by shadow, open the doors or torch.', 'Look at the card at the top to see which toy is missing.', 'Hold your index finger on the toy for a moment. Without a camera, just tap; with the torch, keep your finger pressed.', 'Find as many toys as you can in 60 seconds.'],
       tips: ['Touching the wrong toy costs no points.', 'Remember what you saw behind each door, it helps later.', 'The room gets a little fuller each time you clear it.', 'With the camera on, you can see yourself in the mirror on the wall.'],
+    },
+    pairs: {
+      name: 'Find the pair', how: 'Find two matching cards among the hidden ones',
+      about: 'The cards lie face down. Turn over two at a time, and if they are the same you have found a pair. Remember what is where, and play alone, against the robot or in turns with a friend.',
+      steps: ['Choose how to play: pictures, numbers, play the robot or two players.', 'Hold your index finger on a card for a moment to turn it over. Without a camera, just tap.', 'Turn over a second card. If they match, the pair is yours; if not, both turn back.', 'Find all the pairs.'],
+      tips: ['When you play alone, the cards are shown for a moment at the start, so look closely.', 'In the numbers version, match each number with the card that has that many apples.', 'Finishing a table with few mistakes gives more points.', 'With two players, whoever finds a pair plays again.'],
     },
     simon: {
       name: 'Colour memory', how: 'Repeat the colours in the same order',

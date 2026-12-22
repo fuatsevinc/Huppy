@@ -62,6 +62,7 @@ export default {
       quiz: 'Tocca il palloncino con la risposta giusta',
       trace: 'Parti dal punto e segui la linea senza alzare il dito',
       seek: 'Trova nella stanza il giocattolo della carta e toccalo',
+      pairs: 'Gira due carte: se sono uguali, sono tue',
       simon: 'Tocca i colori nello stesso ordine',
       rps: 'Tocca sasso, carta o forbici',
       beat: 'Tocca l’anello quando arriva la pallina',
@@ -91,6 +92,7 @@ export default {
     songs: { jingle: 'Jingle Bells', nese: 'Inno alla gioia', yildiz: 'Brilla, brilla la stellina', saints: 'When the Saints', elise: 'Per Elisa', turk: 'Marcia turca', cancan: 'Can-can', jacques: 'Fra Martino' },
     alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
     versions: {
+      pairs: { resim: 'Figure', sayi: 'Numeri', robot: 'Contro il robot', iki: 'In due' },
       seek: { bul: 'Cerca', golge: 'Dall’ombra', dolap: 'Apri le ante', fener: 'Torcia' },
       trace: { yol: 'Percorsi', buyuk: 'ABC', kucuk: 'abc', rakam: '123' },
       quiz: { say: 'Conta', topla: 'Somma', cikar: 'Sottrai', carp: 'Moltiplica' },
@@ -269,6 +271,12 @@ export default {
       about: 'Nella cameretta si sono persi i giocattoli. Guarda la carta in alto e trova quel giocattolo nella stanza. Puoi anche riconoscerlo dall’ombra, aprire gli armadi o cercare al buio con la torcia.',
       steps: ['Scegli come cercare: cerca, dall’ombra, apri le ante o torcia.', 'Guarda la carta in alto per sapere quale giocattolo manca.', 'Tieni l’indice per un momento sul giocattolo. Senza fotocamera basta toccarlo; con la torcia tieni premuto il dito.', 'Trova più giocattoli che puoi in 60 secondi.'],
       tips: ['Un giocattolo sbagliato non toglie punti.', 'Ricorda che cosa hai visto dietro ogni anta: ti servirà dopo.', 'La stanza si riempie un po’ di più ogni volta che la riordini.', 'Con la fotocamera ti vedi nello specchio sulla parete.'],
+    },
+    pairs: {
+      name: 'Trova la coppia', how: 'Trova due carte uguali tra quelle coperte',
+      about: 'Le carte sono coperte. Ne giri due alla volta e, se sono uguali, hai trovato una coppia. Ricorda dove si trovano e gioca da solo, contro il robot o a turno con un amico.',
+      steps: ['Scegli come giocare: figure, numeri, contro il robot o in due.', 'Tieni l’indice per un momento su una carta per girarla. Senza fotocamera basta toccarla.', 'Gira una seconda carta. Se sono uguali, la coppia è tua, altrimenti si coprono di nuovo.', 'Trova tutte le coppie.'],
+      tips: ['Da solo, all’inizio vedi per un attimo tutte le carte: guarda bene.', 'Nella versione numeri, abbina ogni numero alla carta con altrettante mele.', 'Finire un tavolo con pochi errori dà più punti.', 'In due, chi trova una coppia gioca ancora.'],
     },
     simon: {
       name: 'Memoria dei colori', how: 'Ripeti i colori nello stesso ordine',

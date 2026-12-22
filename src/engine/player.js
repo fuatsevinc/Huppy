@@ -11,6 +11,7 @@ import './aim.js';
 import './quiz.js';
 import './trace.js';
 import './seek.js';
+import './pairs.js';
 import './handsfree.js';
 import { Studio } from './studio.js';
 import { skeleton } from './body.js';

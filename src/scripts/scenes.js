@@ -25,6 +25,7 @@ export const scenes = {
   shapes: ['#3fe0c8','#0b7a72',''],
   foam:   ['#5fd3ff','#1b6fb0','kopuk yildiz elma'],
   slime:  ['#8a5cff','#2f1470',''],
+  pairs:  ['#8f6bff','#3d1fa8','ayi ordek yildiz'],
   seek:   ['#ffd9a8','#c98652','ayi ordek araba'],
   trace:  ['#2dd4bf','#0b5d57','yildiz'],
   quiz:   ['#ffa14a','#b83a12','sayi balon0 balon2'],
@@ -312,6 +313,12 @@ export function paint(ctx, id, time, target) {
       x.arc(r,y,14,-tau/4,tau/4); x.bezierCurveTo(r-15,y+14,50+8,y+thin,50,y+thin); x.bezierCurveTo(50-8,y+thin,l+15,y+14,l,y+14);
       x.arc(l,y,14,tau/4,-tau/4); x.closePath(); x.fill(); oval('#3fd52a',50,dv,3.2,4.4);
       oval('#ffffffcc',l-4,y-7,4.5,2.4); oval('#ffffffcc',r-4,y-7,4.5,2.4); oval('#ffffff80',50,y-thin*.45,6,1.4);
+      break;
+    }
+    case 'pairs': {
+      const card=(u,v,up,key)=>{ const w=27*Math.max(.05,Math.abs(cos(up*Math.PI))); if(up>.5){ box('#fff',u-w/2,v-17,w,34,4); if(w>20) draw(key,u,v,25); } else { box('#6a3cff',u-w/2,v-17,w,34,4); if(w>20) draw('yildiz',u,v,15); } }, o=d=>Math.max(0,Math.min(1,(t-d)*7))*(1-Math.max(0,Math.min(1,(t-.88)*8)));
+      card(20,29,0,'ordek'); card(50,29,o(.12),'ayi'); card(80,29,0,'ordek'); card(20,69,0,'ordek'); card(50,69,0,'ordek'); card(80,69,o(.38),'ayi');
+      if(t>.55&&t<.85){ spark(50,29,(t-.55)*50); spark(80,69,(t-.55)*50); }
       break;
     }
     case 'seek': {

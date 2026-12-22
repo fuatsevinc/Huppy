@@ -64,6 +64,7 @@ export default {
       quiz: 'Doğru cevabı taşıyan balona dokun',
       trace: 'Noktadan başla, parmağını kaldırmadan çizginin üstünden git',
       seek: 'Karttaki oyuncağı odada bul ve ona dokun',
+      pairs: 'İki kart aç, aynıysa senin olur',
       simon: 'Yanan renklere aynı sırayla dokun',
       rps: 'Taşa, kağıda ya da makasa dokun',
       beat: 'Top halkaya gelince halkaya dokun',
@@ -93,6 +94,7 @@ export default {
     songs: { jingle: 'Jingle Bells', nese: 'Neşeye övgü', yildiz: 'Küçük yıldız', saints: 'When the Saints', elise: 'Für Elise', turk: 'Türk Marşı', cancan: 'Kankan', jacques: 'Frère Jacques' },
     alphabet: 'ABCÇDEFGĞHIİJKLMNOÖPRSŞTUÜVYZ',
     versions: {
+      pairs: { resim: 'Resimler', sayi: 'Sayılar', robot: 'Robota karşı', iki: 'İki kişi' },
       seek: { bul: 'Bul', golge: 'Gölgesinden bul', dolap: 'Dolapları aç', fener: 'El feneri' },
       trace: { yol: 'Yollar', buyuk: 'ABC', kucuk: 'abc', rakam: '123' },
       quiz: { say: 'Say', topla: 'Topla', cikar: 'Çıkar', carp: 'Çarp' },
@@ -271,6 +273,12 @@ export default {
       about: 'Çocuk odasında oyuncaklar kaybolmuş. Üstteki kartta hangi oyuncak varsa onu odada bulursun. İstersen gölgesinden tanır, dolapları açar ya da karanlıkta el feneriyle ararsın.',
       steps: ['Nasıl arayacağını seç: bul, gölgesinden bul, dolapları aç ya da el feneri.', 'Üstteki karta bak, aranan oyuncağı tanı.', 'İşaret parmağını oyuncağın üstünde kısa süre tut. Kamerasız oynarken dokunman yeter, el fenerinde parmağını basılı tut.', '60 saniye dolmadan olabildiğince çok oyuncak bul.'],
       tips: ['Yanlış oyuncağa dokunursan puanın gitmez.', 'Dolapları açarken nerede ne gördüğünü aklında tut, sonra işine yarar.', 'Oda her toplandığında biraz daha kalabalıklaşır.', 'Kamerayla oynarken duvardaki aynada kendini görürsün.'],
+    },
+    pairs: {
+      name: 'Eşini bul', how: 'Kapalı kartlardan aynı olan ikisini bul',
+      about: 'Kartlar kapalı durur. Her seferinde iki kart açarsın, aynı çıkarsa eşi bulmuş olursun. Neyin nerede olduğunu aklında tut; tek başına, robota karşı ya da bir arkadaşınla sırayla oyna.',
+      steps: ['Nasıl oynayacağını seç: resimler, sayılar, robota karşı ya da iki kişi.', 'İşaret parmağını bir kartın üstünde kısa süre tut, kart açılır. Kamerasız oynarken dokunman yeter.', 'İkinci kartı aç. Aynıysa eş senin olur, değilse ikisi de kapanır.', 'Bütün eşleri bul.'],
+      tips: ['Tek başına oynarken kartlar başta kısa süre açık durur, iyi bak.', 'Sayılar sürümünde rakamı, o kadar elma olan kartla eşleştir.', 'Az yanlışla bitirdiğin masa daha çok puan verir.', 'İki kişi oynarken eş bulan bir kez daha oynar.'],
     },
     simon: {
       name: 'Renk hafızası', how: 'Yanan renkleri aynı sırayla tekrarla',

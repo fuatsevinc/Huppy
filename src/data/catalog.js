@@ -10,6 +10,7 @@ import '../engine/aim.js';
 import '../engine/quiz.js';
 import '../engine/trace.js';
 import '../engine/seek.js';
+import '../engine/pairs.js';
 import { texts, playTexts, fill } from '../i18n/index.js';
 import { setTexts } from '../i18n/oyun.js';
 
@@ -49,6 +50,7 @@ const CONTENT = {
   quiz: { slug: 'sayi-balonlari', category: 'zihin', color: '#c2410c' },
   trace: { slug: 'havada-harf-ciz', category: 'zihin', color: '#0f766e' },
   seek: { slug: 'kayip-oyuncaklar', category: 'zihin', color: '#b45309' },
+  pairs: { slug: 'esini-bul', category: 'zihin', color: '#6d3bff' },
   simon: { slug: 'renk-hafizasi', category: 'zihin', color: '#4b2a8c' },
   rps: { slug: 'tas-kagit-makas', category: 'zihin', color: '#ff3d5a' },
   free: { slug: 'tel-ve-boya', category: 'zihin', color: '#241a4d' },

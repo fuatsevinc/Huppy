@@ -62,6 +62,7 @@ export default {
       quiz: 'Tippe auf den Ballon mit der richtigen Antwort',
       trace: 'Starte am Punkt und folge der Linie, ohne den Finger abzuheben',
       seek: 'Finde das Spielzeug auf der Karte im Zimmer und tippe darauf',
+      pairs: 'Decke zwei Karten auf, gleiche Karten gehören dir',
       simon: 'Tippe die Farben in derselben Reihenfolge an',
       rps: 'Tippe auf Stein, Papier oder Schere',
       beat: 'Tippe auf den Ring, wenn die Kugel ankommt',
@@ -91,6 +92,7 @@ export default {
     songs: { jingle: 'Jingle Bells', nese: 'Ode an die Freude', yildiz: 'Funkel, funkel, kleiner Stern', saints: 'When the Saints', elise: 'Für Elise', turk: 'Türkischer Marsch', cancan: 'Cancan', jacques: 'Bruder Jakob' },
     alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZÄÖÜ',
     versions: {
+      pairs: { resim: 'Bilder', sayi: 'Zahlen', robot: 'Gegen den Roboter', iki: 'Zu zweit' },
       seek: { bul: 'Suchen', golge: 'Schatten', dolap: 'Türen öffnen', fener: 'Taschenlampe' },
       trace: { yol: 'Wege', buyuk: 'ABC', kucuk: 'abc', rakam: '123' },
       quiz: { say: 'Zählen', topla: 'Plus', cikar: 'Minus', carp: 'Mal' },
@@ -269,6 +271,12 @@ export default {
       about: 'Im Kinderzimmer ist Spielzeug verloren gegangen. Oben auf der Karte siehst du, was du suchen sollst. Du kannst es auch am Schatten erkennen, Schränke öffnen oder im Dunkeln mit der Taschenlampe suchen.',
       steps: ['Wähle, wie du suchst: Suchen, Schatten, Türen öffnen oder Taschenlampe.', 'Schau auf die Karte oben, welches Spielzeug fehlt.', 'Halte den Zeigefinger kurz auf das Spielzeug. Ohne Kamera reicht ein Tippen, bei der Taschenlampe hältst du den Finger gedrückt.', 'Finde in 60 Sekunden so viel Spielzeug, wie du kannst.'],
       tips: ['Ein falsches Spielzeug kostet keine Punkte.', 'Merk dir, was hinter jeder Tür war. Das hilft dir später.', 'Nach jedem Aufräumen wird das Zimmer etwas voller.', 'Mit Kamera siehst du dich im Spiegel an der Wand.'],
+    },
+    pairs: {
+      name: 'Paare finden', how: 'Finde zwei gleiche unter den verdeckten Karten',
+      about: 'Die Karten liegen verdeckt. Du deckst immer zwei auf, und wenn sie gleich sind, hast du ein Paar gefunden. Merk dir, was wo liegt, und spiel allein, gegen den Roboter oder abwechselnd zu zweit.',
+      steps: ['Wähle, wie du spielst: Bilder, Zahlen, gegen den Roboter oder zu zweit.', 'Halte den Zeigefinger kurz auf eine Karte, dann dreht sie sich um. Ohne Kamera reicht ein Tippen.', 'Decke eine zweite Karte auf. Sind beide gleich, gehört dir das Paar, sonst drehen sie sich zurück.', 'Finde alle Paare.'],
+      tips: ['Allein siehst du am Anfang kurz alle Karten. Schau gut hin.', 'Bei den Zahlen gehört zu jeder Zahl die Karte mit genauso vielen Äpfeln.', 'Wenige Fehler bringen am Ende eines Tisches mehr Punkte.', 'Zu zweit darf noch einmal, wer ein Paar gefunden hat.'],
     },
     simon: {
       name: 'Farben merken', how: 'Wiederhol die Farben in der gleichen Reihenfolge',

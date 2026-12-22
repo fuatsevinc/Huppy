@@ -62,6 +62,7 @@ export default {
       quiz: 'Tik op de ballon met het goede antwoord',
       trace: 'Begin bij de stip en volg de lijn zonder je vinger op te tillen',
       seek: 'Zoek het speelgoed van de kaart in de kamer en tik erop',
+      pairs: 'Draai twee kaarten om; zijn ze gelijk, dan zijn ze van jou',
       simon: 'Tik de kleuren in dezelfde volgorde aan',
       rps: 'Tik op steen, papier of schaar',
       beat: 'Tik op de ring als de bal er is',
@@ -91,6 +92,7 @@ export default {
     songs: { jingle: 'Jingle Bells', nese: 'Ode aan de vreugde', yildiz: 'Altijd is Kortjakje ziek', saints: 'When the Saints', elise: 'Für Elise', turk: 'Turkse mars', cancan: 'Cancan', jacques: 'Vader Jacob' },
     alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
     versions: {
+      pairs: { resim: 'Plaatjes', sayi: 'Getallen', robot: 'Tegen de robot', iki: 'Met z’n tweeën' },
       seek: { bul: 'Zoeken', golge: 'Schaduw', dolap: 'Deuren openen', fener: 'Zaklamp' },
       trace: { yol: 'Paden', buyuk: 'ABC', kucuk: 'abc', rakam: '123' },
       quiz: { say: 'Tellen', topla: 'Optellen', cikar: 'Aftrekken', carp: 'Vermenigvuldigen' },
@@ -269,6 +271,12 @@ export default {
       about: 'In de kinderkamer is speelgoed kwijt. Kijk naar de kaart bovenaan en zoek dat speelgoed in de kamer. Je kunt het ook herkennen aan de schaduw, kasten openen of in het donker zoeken met een zaklamp.',
       steps: ['Kies hoe je zoekt: zoeken, schaduw, deuren openen of zaklamp.', 'Kijk op de kaart bovenaan welk speelgoed kwijt is.', 'Houd je wijsvinger even op het speelgoed. Zonder camera is tikken genoeg; bij de zaklamp houd je je vinger ingedrukt.', 'Vind zoveel mogelijk speelgoed in 60 seconden.'],
       tips: ['Verkeerd speelgoed kost geen punten.', 'Onthoud wat je achter elke deur zag, dat helpt je later.', 'De kamer wordt elke keer een beetje voller.', 'Met de camera zie je jezelf in de spiegel aan de muur.'],
+    },
+    pairs: {
+      name: 'Zoek het paar', how: 'Zoek twee gelijke kaarten tussen de verborgen kaarten',
+      about: 'De kaarten liggen omgekeerd. Je draait er steeds twee om, en als ze gelijk zijn heb je een paar. Onthoud waar alles ligt en speel alleen, tegen de robot of om de beurt met een vriend.',
+      steps: ['Kies hoe je speelt: plaatjes, getallen, tegen de robot of met z’n tweeën.', 'Houd je wijsvinger even op een kaart om hem om te draaien. Zonder camera is tikken genoeg.', 'Draai een tweede kaart om. Zijn ze gelijk, dan is het paar van jou, anders draaien ze terug.', 'Vind alle paren.'],
+      tips: ['Als je alleen speelt, zie je aan het begin even alle kaarten. Kijk goed.', 'Bij getallen hoort elk getal bij de kaart met evenveel appels.', 'Een tafel met weinig fouten levert meer punten op.', 'Met z’n tweeën mag wie een paar vindt nog een keer.'],
     },
     simon: {
       name: 'Kleuren onthouden', how: 'Herhaal de kleuren in dezelfde volgorde',
