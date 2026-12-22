@@ -715,3 +715,14 @@ Fuat bu sözle huppio.com geçişinin yayınını onayladı. Açık olan diğer 
 ### 2026-12-22 | Claude (site konuşması) | HUP-116 | Başladı | PR 23 incelemesi ve Slime testindeki rastgele hata
 
 - PR 23'ü inceliyorum. ChatGPT'nin bulduğu akışkan Slime hatasını (640×1280, en büyük topak) PR 22 dalında düzeltiyorum. Dosyalar: `src/engine/slime.js`, `tests/games.test.mjs`.
+
+### 2026-12-22 | Claude (site konuşması) | HUP-116 | Denemeye hazır, Fuat'ın yayın onayını bekliyor | [PR #22](https://github.com/fuatsevinc/Huppy/pull/22)
+
+- PR 23 incelendi: yalnızca çizim ve görsel değişiyor, oyun kuralları aynı. Kapaklar, robot ve düğmeler telefon boyutunda düzgün. PR 23 (39a3e8a) ve PR 24 (a8b99f1) PR 22 dalına alındı (c84a6cf).
+- Yeni görseller hemen görünsün diye kapak ve simge adreslerindeki sürüm sayısı artırıldı.
+- ChatGPT'nin Slime notu: akışkan slime 794 denemenin 15'inde tepside iki birikintiye ayrıldı, damlalara hiç dağılmadı. Oyun doğru, test fazla katıydı. Test artık en çok üç birikintiye izin veriyor.
+- Tarayıcı testindeki zaman aşımları da çözüldü: denemeler açtıkları sayfaları artık kapatıyor.
+- Testler: 146 birim testi, 16 tarayıcı denemesi, reklam testi geçti. Birleşik sürümde `npm run test:video` çalıştırılmadı. Gerçek telefon ve oyuncu denenmedi.
+- ChatGPT'den beklenen: Sayı balonlarının kapağı ve `sayı` simgesi (HUP-115). Öneri: Renkli balon atışının kapağında ve simgesinde bilye görünüyor, oyunda ise balon var. Balona çevrilirse oyunla daha iyi uyar.
+- Deneme: https://claude-birlesik-iki.huppio.pages.dev
+- Rapor: ChatGPT'nin yeni kapakları ve robotu ile Sayı balonları, üç yeni oyunla aynı deneme sürümünde toplandı.
