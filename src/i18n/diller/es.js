@@ -67,6 +67,7 @@ export default {
       hockey: 'Arrastra tu mazo y manda el disco a la otra portería',
       color: 'Elige un color y toca donde quieras pintar',
       rooms: 'Pon un robot en cada cuarto de color',
+      count: 'Cuenta los objetos y toca ese número de dedos',
       simon: 'Toca los colores en el mismo orden',
       rps: 'Toca piedra, papel o tijera',
       beat: 'Toca el aro cuando llegue la bola',
@@ -97,6 +98,7 @@ export default {
     songs: { jingle: 'Jingle Bells', nese: 'Himno de la alegría', yildiz: 'Estrellita', saints: 'When the Saints', elise: 'Para Elisa', turk: 'Marcha turca', cancan: 'Cancán', jacques: 'Frère Jacques' },
     alphabet: 'ABCDEFGHIJKLMNÑOPQRSTUVWXYZ',
     versions: {
+      count: { bes: 'Del 1 al 5: 3–4 años', on: 'Del 1 al 10: 5–6 años', topla: 'Sumar', cikar: 'Restar' },
       rooms: { minik: 'Fácil: 2–4 años', kolay: 'Fácil: 5–7 años', zor: 'Difícil: más de 7', usta: 'Experto' },
       color: { hayvan: 'Animales', tasit: 'Vehículos', doga: 'Naturaleza', sayi: 'Colorear por números' },
       hockey: { kolay: 'Robot fácil', zor: 'Robot difícil', cift: 'Dos discos', iki: 'Dos jugadores' },
@@ -310,6 +312,12 @@ export default {
       about: 'El tablero está dividido en cuartos de colores y en cada uno vive un robot. Los pequeños solo llenan los cuartos; los mayores ponen un único robot en cada fila y columna, y los robots nunca se tocan. Al terminar, los robots despegan y los atrapas moviendo las manos.',
       steps: ['Elige la versión de tu edad.', 'Deja el dedo un momento sobre una casilla y un robot volará hasta ella. Sin cámara basta con tocarla.', 'Desde los 5 años hay un solo robot por fila, columna y color, y no se tocan ni en diagonal.', 'Cuando todos los cuartos estén llenos, los robots volarán. Tócalos todos antes de que acabe el tiempo.'],
       tips: ['Empieza por el cuarto más pequeño: tiene menos opciones.', 'En una casilla con cruz no va ningún robot.', 'En la versión difícil, usa el botón de la cruz para poner tus marcas.', '¿No sabes seguir? Toca la bombilla y se iluminará una casilla correcta.'],
+    },
+    count: {
+      name: '¿Cuántos dedos?', how: 'Cuenta lo que ves y muestra ese número de dedos',
+      about: 'El robot te enseña manzanas, patos y coches. Cuéntalos y levanta ese número de dedos. La cámara cuenta los dedos de tus dos manos y el robot te dice el número que ve. Un número equivocado no termina el juego y no hay reloj. Los mayores responden sumas y restas con los dedos.',
+      steps: ['Elige la versión de tu edad.', 'Cuenta los objetos de la tarjeta blanca.', 'Levanta ese número de dedos y deja la mano quieta un momento. Sin cámara, toca los dedos dibujados.', 'Si el número es correcto, los objetos saltan uno a uno y se cuentan. Hay diez preguntas.'],
+      tips: ['Gira la palma hacia la cámara y separa los dedos.', 'Para números mayores que cinco, muestra las dos manos juntas.', '¿No sabes seguir? Espera un poco y los objetos se contarán solos.', 'No importa qué dedos levantes, solo cuántos.'],
     },
     simon: {
       name: 'Memoria de colores', how: 'Repite los colores en el mismo orden',

@@ -15,6 +15,7 @@ import '../engine/row.js';
 import '../engine/hockey.js';
 import '../engine/color.js';
 import '../engine/rooms.js';
+import '../engine/count.js';
 import { texts, playTexts, fill } from '../i18n/index.js';
 import { setTexts } from '../i18n/oyun.js';
 
@@ -58,6 +59,7 @@ const CONTENT = {
   row: { slug: 'uclu-sira', category: 'zihin', color: '#c2410c' },
   hockey: { slug: 'hava-hokeyi', category: 'hizli', color: '#0b5fa5' },
   color: { slug: 'boyama-kitabi', category: 'zihin', color: '#b4236f' },
+  count: { slug: 'kac-parmak', category: 'zihin', color: '#0b7a5b' },
   rooms: { slug: 'robot-odalari', category: 'zihin', color: '#4b2fb8' },
   simon: { slug: 'renk-hafizasi', category: 'zihin', color: '#4b2a8c' },
   rps: { slug: 'tas-kagit-makas', category: 'zihin', color: '#ff3d5a' },

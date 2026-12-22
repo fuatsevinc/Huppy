@@ -67,6 +67,7 @@ export default {
       hockey: 'Drag your mallet and send the puck into the other goal',
       color: 'Pick a color and tap where you want to paint',
       rooms: 'Put one robot in every colored room',
+      count: 'Count the things, then tap that many fingers',
       simon: 'Tap the colors in the same order',
       rps: 'Tap rock, paper or scissors',
       beat: 'Tap the ring when the ball reaches it',
@@ -97,6 +98,7 @@ export default {
     songs: { jingle: 'Jingle Bells', nese: 'Ode to Joy', yildiz: 'Twinkle, Twinkle, Little Star', saints: 'When the Saints', elise: 'Für Elise', turk: 'Turkish March', cancan: 'Can-can', jacques: 'Frère Jacques' },
     alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
     versions: {
+      count: { bes: '1 to 5: ages 3–4', on: '1 to 10: ages 5–6', topla: 'Adding', cikar: 'Taking away' },
       rooms: { minik: 'Easy: ages 2–4', kolay: 'Easy: ages 5–7', zor: 'Hard: over 7', usta: 'Expert' },
       color: { hayvan: 'Animals', tasit: 'Vehicles', doga: 'Nature', sayi: 'Color by number' },
       hockey: { kolay: 'Easy robot', zor: 'Hard robot', cift: 'Two pucks', iki: 'Two players' },
@@ -310,6 +312,12 @@ export default {
       about: 'The board is split into colored rooms, and one robot lives in each. Little ones just fill the rooms; older players put a single robot in each row and column, and robots never touch. When the board is done, the robots take off and you move your hands to catch them.',
       steps: ['Choose the version for your age.', 'Hold your finger over a square for a moment and a robot flies there. Without a camera, just tap.', 'From age 5, each row, column and color has one robot, and robots cannot touch, not even diagonally.', 'When every room is full, the robots fly. Touch them all with your hands before time runs out.'],
       tips: ['Start with the smallest room, it has the fewest choices.', 'A robot cannot go on a square with a cross.', 'In the hard version, use the cross button to add your own marks.', 'Stuck? Tap the light bulb and a correct square lights up.'],
+    },
+    count: {
+      name: 'How many fingers?', how: 'Count what you see, then hold up that many fingers',
+      about: 'The robot shows you apples, ducks and cars. Count them and hold up that many fingers. The camera counts the fingers on both your hands, and the robot tells you the number it sees. A wrong number never ends the game and there is no timer. Older children answer adding and taking away questions with their fingers.',
+      steps: ['Choose the version for your age.', 'Count the things on the white card.', 'Hold up that many fingers and keep your hand still for a moment. Without a camera, tap the drawn fingers.', 'When the number is right, the things jump one by one and get counted. There are ten questions.'],
+      tips: ['Turn your palm to the camera and spread your fingers.', 'For numbers above five, show both hands together.', 'Stuck? Just wait, and the things start counting themselves.', 'It does not matter which fingers you hold up, only how many.'],
     },
     simon: {
       name: 'Colour memory', how: 'Repeat the colours in the same order',

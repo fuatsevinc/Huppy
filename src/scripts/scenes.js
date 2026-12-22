@@ -25,6 +25,7 @@ export const scenes = {
   shapes: ['#3fe0c8','#0b7a72',''],
   foam:   ['#5fd3ff','#1b6fb0','kopuk yildiz elma'],
   slime:  ['#8a5cff','#2f1470',''],
+  count:  ['#2fd6a2','#0a6b50','ordek robot-sevinc robot-dusun'],
   rooms:  ['#8d78ff','#35208f','robot-merhaba robot-sevinc robot-tamam'],
   color:  ['#ff86c0','#8f1d5c',''],
   hockey: ['#4db4ff','#0b4f94',''],
@@ -317,6 +318,15 @@ export function paint(ctx, id, time, target) {
       x.arc(r,y,14,-tau/4,tau/4); x.bezierCurveTo(r-15,y+14,50+8,y+thin,50,y+thin); x.bezierCurveTo(50-8,y+thin,l+15,y+14,l,y+14);
       x.arc(l,y,14,tau/4,-tau/4); x.closePath(); x.fill(); oval('#3fd52a',50,dv,3.2,4.4);
       oval('#ffffffcc',l-4,y-7,4.5,2.4); oval('#ffffffcc',r-4,y-7,4.5,2.4); oval('#ffffff80',50,y-thin*.45,6,1.4);
+      break;
+    }
+    case 'count': {
+      // Ördekler sırayla gelir, parmaklar birer birer kalkar, robot sevinir.
+      box('#1c1430',9,2,82,29,6); box('#fff',11,4,78,25,5); const n=Math.min(3,Math.max(0,Math.floor((t-.08)*7))), up=[1,2,3].map(i=>Math.max(0,Math.min(1,(t-.42-i*.09)*12))), won=t>.8;
+      for(let i=0;i<3;i++) if(i<n) draw('ordek',26+i*24,16.5-(won?Math.abs(sin(a*4+i))*3:0),21,.05*sin(a*2+i));
+      const finger=(u,v,h,k,c)=>{ box('#1c1430',u-4.6,v-h-1.2,9.2,h+8,4.6); box('#fff',u-3.4,v-h,6.8,h+8,3.4); if(k>.5) oval(c,u,v-h+3.2,3,3); };
+      up.forEach((k,i)=>finger(60+i*9,56,4+20*k,k,['#ff3d5a','#ff8a14','#1fc24a'][i])); finger(87,57,3,0); box('#1c1430',54.5,52,38,24,8); box('#fff',56,53.5,35,21,7);
+      draw(won?'robot-sevinc':'robot-dusun',28,51-(won?Math.abs(sin(a*4))*4:0),36,.06*sin(a*2));
       break;
     }
     case 'rooms': {

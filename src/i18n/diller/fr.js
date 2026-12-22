@@ -67,6 +67,7 @@ export default {
       hockey: 'Fais glisser ton maillet et envoie le palet dans l’autre but',
       color: 'Choisis une couleur et touche l’endroit à colorier',
       rooms: 'Mets un robot dans chaque pièce de couleur',
+      count: 'Compte les objets et touche autant de doigts',
       simon: 'Touche les couleurs dans le même ordre',
       rps: 'Touche pierre, feuille ou ciseaux',
       beat: 'Touche l’anneau quand la boule arrive',
@@ -97,6 +98,7 @@ export default {
     songs: { jingle: 'Jingle Bells', nese: 'Hymne à la joie', yildiz: 'Ah ! vous dirai-je, maman', saints: 'When the Saints', elise: 'La Lettre à Élise', turk: 'Marche turque', cancan: 'Cancan', jacques: 'Frère Jacques' },
     alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
     versions: {
+      count: { bes: 'De 1 à 5 : 3–4 ans', on: 'De 1 à 10 : 5–6 ans', topla: 'Addition', cikar: 'Soustraction' },
       rooms: { minik: 'Facile : 2–4 ans', kolay: 'Facile : 5–7 ans', zor: 'Difficile : plus de 7 ans', usta: 'Expert' },
       color: { hayvan: 'Animaux', tasit: 'Véhicules', doga: 'Nature', sayi: 'Coloriage par numéros' },
       hockey: { kolay: 'Robot facile', zor: 'Robot difficile', cift: 'Deux palets', iki: 'À deux' },
@@ -310,6 +312,12 @@ export default {
       about: 'Le plateau est divisé en pièces de couleur, avec un robot dans chacune. Les petits remplissent simplement les pièces ; les plus grands placent un seul robot par ligne et par colonne, sans que les robots se touchent. Quand tout est rempli, les robots s’envolent et tu les attrapes avec tes mains.',
       steps: ['Choisis la version de ton âge.', 'Garde le doigt un instant sur une case et un robot y vole. Sans caméra, il suffit de la toucher.', 'À partir de 5 ans, il y a un seul robot par ligne, par colonne et par couleur, et ils ne se touchent pas, même en diagonale.', 'Quand toutes les pièces sont remplies, les robots s’envolent. Touche-les tous avant la fin du temps.'],
       tips: ['Commence par la plus petite pièce : il y a moins de choix.', 'Un robot ne va pas sur une case barrée.', 'Dans la version difficile, le bouton croix sert à poser tes propres marques.', 'Bloqué ? Touche l’ampoule et une bonne case s’allume.'],
+    },
+    count: {
+      name: 'Combien de doigts ?', how: 'Compte ce que tu vois et montre autant de doigts',
+      about: 'Le robot te montre des pommes, des canards et des voitures. Compte-les et lève autant de doigts. La caméra compte les doigts de tes deux mains, et le robot te dit le nombre qu’il voit. Un mauvais nombre n’arrête pas le jeu et il n’y a pas de chronomètre. Les plus grands répondent à des additions et des soustractions avec leurs doigts.',
+      steps: ['Choisis la version de ton âge.', 'Compte les objets sur la carte blanche.', 'Lève autant de doigts et garde la main immobile un instant. Sans caméra, touche les doigts dessinés.', 'Si le nombre est bon, les objets sautent un par un et on les compte. Il y a dix questions.'],
+      tips: ['Tourne la paume vers la caméra et écarte les doigts.', 'Au-dessus de cinq, montre tes deux mains ensemble.', 'Bloqué ? Attends un peu : les objets se comptent tout seuls.', 'Peu importe quels doigts tu lèves, seul leur nombre compte.'],
     },
     simon: {
       name: 'Mémoire des couleurs', how: 'Répète les couleurs dans le même ordre',
