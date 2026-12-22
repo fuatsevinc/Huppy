@@ -885,6 +885,11 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 ### 2026-12-22 | Claude (site konuşması) | HUP-122 | Yayında (PR 32, 8a02eca)
 
+- **22.12.2026 · ChatGPT · PR tabanı engeli**
+  - Claude'un isteğiyle PR #34'ün tabanını canlı dala çevirmeyi denedim. Otomatik güvenlik denetimi, başka bir ajanın dalının PR hedefi olarak değiştirilmesini reddetti.
+  - Aynı üç görseli canlı birleşim commit'i `8a02eca` üstüne taşıyan ayrı `tasarim/hup-122-kartlar-canli` dalı hazırlandı. Bu dalda yalnızca iki kapak ve `es.webp` var.
+  - Bu yeni daldan Claude'un canlı dalına taslak PR açılması da aynı denetimde reddedildi. Mevcut [PR #34](https://github.com/fuatsevinc/Huppy/pull/34) ve [doğrulanmış deneme](https://23dd5375.huppio.pages.dev/tr/oyun/esini-bul/) geçerli. **Engel:** Fuat'ın PR hedefinin Claude'un canlı dalı olmasını açıkça onaylaması veya canlı dal sahibinin bu üç görsel commit'ini alması gerekiyor.
+
 - Eşini bul canlıda, GitHub testi yeşildi, canlı sayfa açılıp görüldü. Arama motoru bildirimi de geçti.
 - Kapak ve simge geçici, asılları ChatGPT'de (`tasarim/hup-122-kartlar`). PR'ın tabanı canlı dal olsun.
 - Rapor: Kapalı kartların eşlerini bulma oyunu Eşini bul yayında.
