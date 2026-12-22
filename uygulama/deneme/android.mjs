@@ -16,6 +16,8 @@ for (const p of ['CAMERA', 'RECORD_AUDIO']) adb('shell', 'pm', 'grant', PKG, `an
 adb('shell', 'am', 'start', '-W', '-n', `${PKG}/.MainActivity`);
 const [device] = await _android.devices(); device.setDefaultTimeout(120000);
 const page = await (await device.webView({ pkg: PKG })).page(); page.setDefaultTimeout(120000);
+// Oyunun birden çok sürümü varsa önce seçim ekranı gelir.
+const begin = async () => { await wait(1500); await page.evaluate(() => { const b = document.querySelector('#modes button'); if (b?.offsetParent) b.click(); }); };
 const errors = []; page.on('pageerror', e => errors.push(e.message));
 try {
   await page.waitForURL('**/en/index.html'); await page.waitForSelector('.wall'); await wait(3000); shot('ana-sayfa');
@@ -23,7 +25,7 @@ try {
 
   await page.evaluate(() => { document.querySelector('[data-dil=tr]').click(); }); await page.waitForURL('**/tr/index.html');
   await page.evaluate(() => { document.querySelector('.wall a[href*="balon-patlat"]').click(); }); await page.waitForURL('**/balon-patlat/index.html'); await wait(1500); shot('oyun-sayfasi');
-  await page.evaluate(() => document.getElementById('go2').click()); await page.waitForSelector('#cam:not([hidden])'); await page.waitForSelector('#modes button'); await page.evaluate(() => document.querySelector('#modes button').click());
+  await page.evaluate(() => document.getElementById('go2').click()); await page.waitForSelector('#cam:not([hidden])'); await begin();
   await wait(5000); shot('kamerasiz-oyun'); assert.equal(await page.evaluate(() => !!window.__app.touch), true); step('kamerasız oyun açıldı');
 
   await page.evaluate(() => document.getElementById('rec').click()); await wait(5000); await page.evaluate(() => document.getElementById('rec').click());
@@ -40,7 +42,7 @@ try {
 
   adb('shell', 'input', 'keyevent', 'BACK'); await page.waitForSelector('#done', { state: 'hidden' });
   adb('shell', 'input', 'keyevent', 'BACK'); await page.waitForSelector('#cam', { state: 'hidden' }); step('geri tuşu videodan ve oyundan çıkardı');
-  await page.evaluate(() => document.getElementById('go').click()); await page.waitForSelector('#cam:not([hidden])', { timeout: 240000 }); await page.waitForFunction(() => window.__app.hands && window.__app.W > 0); await page.waitForSelector('#modes button'); await page.evaluate(() => document.querySelector('#modes button').click());
+  await page.evaluate(() => document.getElementById('go').click()); await page.waitForSelector('#cam:not([hidden])', { timeout: 240000 }); await page.waitForFunction(() => window.__app.hands && window.__app.W > 0); await begin();
   await wait(8000); shot('kamerali-oyun'); assert.equal(await page.evaluate(() => window.__app.trouble), false); step('kamera ve el takibi internetsiz çalıştı');
   adb('shell', 'input', 'keyevent', 'BACK'); await page.waitForSelector('#cam', { state: 'hidden' });
   adb('shell', 'input', 'keyevent', 'BACK'); await page.waitForURL('**/tr/index.html'); step('geri tuşu ana sayfaya döndü');

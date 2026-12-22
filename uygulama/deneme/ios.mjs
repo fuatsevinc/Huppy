@@ -25,7 +25,7 @@ const inGame = body => `
   const until = async (t, ok) => { for (let i = 0; i < 240; i++) { if (ok()) return; await wait(250); } throw new Error(t + ' olmadı: ' + $('msg').textContent + ' ' + $('smsg').textContent); };
   w.huppioApp = window.huppioApp; await wait(500); ${body}`;
 const game = await run('kamerasiz-oyun', inGame(`
-  $('go2').click(); await until('oyun', () => !$('cam').hidden && $('modes').children.length); $('modes').firstElementChild.click(); await wait(4000);
+  $('go2').click(); await until('oyun', () => !$('cam').hidden); await wait(1500); const b = d.querySelector('#modes button'); if (b?.offsetParent) b.click(); await wait(4000);
   const seen = { touch: !!w.__app.touch, W: w.__app.W }; $('rec').click(); await wait(5000); $('rec').click(); await until('kayıt', () => !$('done').hidden);
   $('save').click(); await until('kaydetme', () => $('smsg').textContent); seen.said = $('smsg').textContent; $('again').click(); await wait(2000); return JSON.stringify(seen);`));
 assert.equal(game.touch, true); assert.ok(game.W > 0); assert.equal(game.said, 'Video indirildi.');
