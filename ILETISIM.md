@@ -1032,3 +1032,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Dosyalar: `src/engine/hand.js`, `player.js` (yalnızca `playGame` içindeki çizim sırası), `rooms.js`, `tests/games.test.mjs`.
 - Testler: 208 kural testi, derleme, tarayıcı ve video testi geçti; gerçek el fotoğraflarıyla bakıldı. Reklam testi çalıştırılmadı, gerçek telefonda denenmedi.
 - **Rapor:** Robot odaları'nda elin artık tahtanın önünde görünüyor, tahta da yarı saydam oldu.
+
+### 2026-12-22 | Claude (saatlik oyun konuşması) | HUP-131 | Başladı | Kaç parmak? (plandaki 24) | `claude/oyun-kac-parmak`
+
+- Oyuncu ekrandaki nesneleri sayar ve o kadar parmak gösterir. Kamerasız oyunda parmak yerine sayılabilir taşlara dokunur.
+- Dosyalar: yeni `src/engine/fingers.js`; `player.js`, `games.js`, `touch.js`, `catalog.js`, dil dosyaları, `aramalar.js`, `tools/art/`, `src/scripts/scenes.js`, testler. Dal HUP-130'un üstünden başlar.
