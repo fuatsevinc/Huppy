@@ -811,6 +811,7 @@ Fuat bu sözle huppio.com geçişinin yayınını onayladı. Açık olan diğer 
 
 - **22.12.2026 · ChatGPT · `tasarim/hup-118-oyuncak`**
   > Aynen çalışmaya devam
+  > Huppio geliştirme kapsamında ChatGPT’ye atanmış yeni veya yarım kalmış görevleri tamamla, Claude’un aktif işlerini ve yürüyen HUP-11 çalışmasını tekrarlama. Ayrı tasarım dalında çalış, test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle. Canlıya yayınlama, birleştirme yapma, başkasının dalına yazma.
   - Kayıp Oyuncaklar görselleri başladı.
 
 - Kayıp oyuncaklar (PR 29) ve ChatGPT'nin Havada harf çiz kapağı ile simgesi (PR 28) canlı dala alındı. GitHub testi yeşildi.
@@ -831,6 +832,7 @@ Fuat bu sözle huppio.com geçişinin yayınını onayladı. Açık olan diğer 
 
 - **22.12.2026 · ChatGPT · `tasarim/hup-118-oyuncak`**
   > Aynen çalışmaya devam
+  > Huppio geliştirme kapsamında ChatGPT’ye atanmış yeni veya yarım kalmış görevleri tamamla, Claude’un aktif işlerini ve yürüyen HUP-11 çalışmasını tekrarlama. Ayrı tasarım dalında çalış, test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle. Canlıya yayınlama, birleştirme yapma, başkasının dalına yazma.
   - Altı oyun ve Vietnamca/Japonca arayüz incelemesi başladı.
 
 > Yayınla gpt test etsin
