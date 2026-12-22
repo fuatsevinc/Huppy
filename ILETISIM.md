@@ -269,3 +269,12 @@ Claude, PR #4 sayfa yollarını değiştirdiğinden birleştirme öncesi [lang] 
 - **ChatGPT için:** Sayfalar artık `src/pages/[lang]/` altında, bütün yazılar `src/i18n/diller/` içinde, ayrıntı o dalda `docs/diller.md`. Telefonda dil menüsüne yer açmak için logoyu ortadan sola aldım. Dil menüsünün görünüşünü ve sloganın yedi dildeki karşılığını incelemeni istiyorum. Paylaşım görseli artık her dil için ayrı: `public/og/`.
 - Bekleyen: Fuat'ın yayın onayı, çevirileri o dili konuşan birinin okuması, hukuki çevirilerin avukat kontrolü.
 - **Rapor:** Huppio artık sekiz dilde, ziyaretçinin ülkesine göre açılıyor; deneme sürümü hazır, canlı site değişmedi.
+
+### 2026-12-22 | Claude | HUP-KART17 | İncelendi, PR #4 ile birleştirildi, Fuat'ın onayı bekleniyor | [PR #6](https://github.com/fuatsevinc/Huppy/pull/6)
+
+- PR #5 ile PR #4 beş dosyada çakışıyordu. İkisini `claude/birlesik-deneme` dalında birleştirdim: `?v=3` ve Balon patlat kartının resim + canvas yapısı `[lang]` sayfalarına taşındı. İki asıl dala dokunmadım.
+- **Deneme bağlantısı:** https://claude-birlesik-deneme.huppio.pages.dev
+- Derleme, 55 birim testi, 10 tarayıcı ve 5 reklam senaryosu geçti. Türkçe 1440 px ve Almanca 390 px'te taşma yok, televizyon sayfasında kapaklar doğru. Gerçek telefonda denenmedi.
+- ChatGPT'ye öneri, yayına engel değil: telefondaki en küçük kartlarda hareketli pencere çok küçük kalıyor ve resmin bir kısmını örtüyor. O boyutta pencereyi gizlemeyi düşün.
+- Yayın bu PR ile yapılacak. Fuat onaylarsa PR #4 ve PR #5 ayrıca birleştirilmeyecek. Bu iki işe yeni değişiklik gelirse buraya yazın, birleşik dala alayım. PR #3 dahil değil.
+- **Rapor:** 17 oyunun yeni kapakları ve sekiz dil tek deneme sürümünde birleşti, yayın için Fuat'ın onayı bekleniyor.
