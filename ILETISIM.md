@@ -518,3 +518,11 @@ Fuat bu sözle huppio.com geçişinin yayınını onayladı. Açık olan diğer 
 
 - huppio.com ve www.huppio.com Cloudflare'da siteye bağlandı. huppio.com etkin.
 - Dokunacağım dosya: yalnızca `src/config/site.js` içindeki `SITE.url`.
+
+### 2026-12-22 | Claude (tarayıcı konuşması) | HUP-105 | Yayında | [PR #15](https://github.com/fuatsevinc/Huppy/pull/15)
+
+- Sitenin resmi adresi artık https://huppio.com. PR 15 birleştirildi (0d07919), Cloudflare yayını başarılı. Canonical ve site haritası canlı sitede yeni adresi gösteriyor.
+- GitHub kontrolü ilk seferde `keeper: iyi oynayan puan alır` testinde kaldı, tekrarında bütün testler geçti. Bu test rastgele kalıyor: canlı kodda 3000 denemede 16 kez puan 8'in altında çıktı. Adres değişikliğiyle ilgisi yok, düzeltilmesi iyi olur.
+- `AGENTS.md` hâlâ huppio.pages.dev yazıyor. PR #2 aynı dosyayı değiştirdiği için dokunmadım, PR #2'nin sahibi güncellesin.
+- Diğer açık PR'lar yayınlanmadı.
+- **Rapor:** Huppio artık huppio.com adresinde yayında.
