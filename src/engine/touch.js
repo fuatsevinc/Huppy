@@ -4,12 +4,12 @@ import { handAt } from './hand.js';
 const TAU = Math.PI * 2, clamp = (v, a, b) => Math.min(b, Math.max(a, v)), RPS = { taş: 'point', kağıt: 'open', makas: 'scissors' };
 
 // Çalgı tutmak, poz vermek ve odadaki nesneleri boyamak kamerasız olmaz; bu listede olmayan oyunlarda düğme çıkmaz.
-export const TOUCH = new Set(['catch', 'pop', 'slice', 'ball', 'mole', 'pong', 'simon', 'rps', 'beat', 'drums', 'piano', 'wave', 'kick', 'keeper', 'dodge', 'fight', 'foam']);
+export const TOUCH = new Set(['catch', 'pop', 'slice', 'ball', 'mole', 'pong', 'simon', 'rps', 'beat', 'drums', 'piano', 'wave', 'kick', 'keeper', 'dodge', 'fight', 'foam', 'shapes']);
 // Farenin basmadan da el sayıldığı oyunlar. Ötekilerde tıklamak gerekir, yoksa üstünden geçmek vuruş olurdu.
 const HOVER = new Set(['catch', 'slice', 'ball', 'pong', 'kick', 'keeper', 'foam']);
 const ARROWS = { ArrowUp: [0, -1], ArrowDown: [0, 1], ArrowLeft: [-1, 0], ArrowRight: [1, 0], w: [0, -1], s: [0, 1], a: [-1, 0], d: [1, 0] };
 // Sayı tuşlarıyla doğrudan vurulan yerler.
-const spots = g => ({ simon: () => g.pads(), mole: () => g.holes().map(h => ({ x: h.x, y: h.y - h.r * .5 })), piano: () => g.keys().map(k => ({ x: k.x + k.w / 2, y: k.y + k.h / 2 })), drums: () => g.drumSet(), beat: () => g.rings(), rps: () => g.choices() })[g.id]?.() || [];
+const spots = g => ({ simon: () => g.pads(), mole: () => g.holes().map(h => ({ x: h.x, y: h.y - h.r * .5 })), piano: () => g.keys().map(k => ({ x: k.x + k.w / 2, y: k.y + k.h / 2 })), drums: () => g.drumSet(), beat: () => g.rings(), rps: () => g.choices(), shapes: () => g.board?.slots ? [...g.board.pieces, ...g.board.slots] : [] })[g.id]?.() || [];
 
 export class Touch {
   constructor() { this.clear(); }
@@ -47,6 +47,8 @@ export class Touch {
     if (g.id === 'rps') { for (const p of [...pts, ...taps]) if (p.hit) for (const c of g.choices()) if (Math.hypot(p.x - c.x, p.y - c.y) < c.r * 1.25) this.pick = c.n; const t = this.fist ||= {}; t.l = handAt(RPS[this.pick], g.W / 2, g.H * 2, U * .3); t.hs = U * .3; return [t]; }
     return [...pts, ...taps].map(p => {
       const t = p.track ||= { tap: p.hit }; let { x, y } = p; if (!p.hit) t.tap = false;
+      // Sürüklemede tutuş, parmağın bastığı yerdedir; bir karede uzağa kaysa da parça elden kaçmaz.
+      if (p.hit && g.id === 'shapes' && p.x0 != null) { x = p.x0; y = p.y0; }
       // Topa dokunan parmak nereye basarsa bassın topu alttan iter.
       const b = g.id === 'ball' && g.items[0]; if (b && Math.hypot(x - b.x, y - b.y) < b.r * 1.5) { x = b.x + clamp(x - b.x, -b.r * .5, b.r * .5); y = b.y + b.r * .8; }
       return at(t, x, y);

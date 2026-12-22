@@ -69,11 +69,13 @@ export default {
       dodge: 'Swipe up, down, right or left; arrow keys work too',
       fight: 'Tap the targets before the yellow circle runs out',
       foam: 'Tap the bubbles',
+      shapes: 'Drag each shape to its matching hole',
     },
     watch: 'Watch', turn: 'Your turn', rewatch: 'Watch again', bravo: 'Well done!',
     rpsCount: ['Rock', 'Paper', 'Scissors', 'Show!'], rpsResult: ['Draw', 'You win!', 'You lose'], rpsHand: 'Show your hand', you: 'You', computer: 'Computer',
     bodyLost: 'I can’t see you, come back', bodyFront: 'Stand in front of the camera', bodyFeet: 'Step back to show your feet', bodyHead: 'Step back to show your head', bodyRight: 'Move a little to the right', bodyLeft: 'Move a little to the left', bodyNear: 'Come a little closer', bodyGood: 'Great, stay there',
     goal: 'Goal!', hit: 'You got hit!', jump: 'Jump', duck: 'Duck', goRight: 'Go right', goLeft: 'Go left', punch: 'Punch', kick: 'Kick',
+    pullCorner: 'Grab the red corner and pull to find the right area', withAdult: 'Play with a grown-up', makeArea: 'Make the area {n} squares', area: 'Area {n}', edge: 'Perimeter {n}', sameEdge: 'Same perimeter, different area!',
     modes: 'How shall we play?', version: 'Version: {name}', film: 'Play and film it', filmEnd: 'Finish and share video', bothHands: 'Show both hands to hold the instrument', otherHand: 'Show your other hand too', tuneDone: 'Bravo, play it again if you like', perfect: 'Perfect', good: 'Good',
     songs: { jingle: 'Jingle Bells', nese: 'Ode to Joy', yildiz: 'Twinkle, Twinkle, Little Star', saints: 'When the Saints', elise: 'Für Elise', turk: 'Turkish March', cancan: 'Can-can', jacques: 'Frère Jacques' },
     versions: {
@@ -85,6 +87,7 @@ export default {
       drums: { rock: 'Rock', elektronik: 'Electronic', dunya: 'Darbuka and frame drum' },
       piano: { piyano: 'Piano', kutu: 'Music box', org: 'Organ', marimba: 'Marimba', ogren: 'Learn Little Star' },
       wave: { sihir: 'Magic', flut: 'Flute', uzay: 'Space', koro: 'Choir' },
+      shapes: { ilk: 'First shapes', karisik: 'Mixed shapes', benzer: 'Look-alikes', alan: 'Same perimeter, different area' },
     },
   },
   categories: {
@@ -213,6 +216,12 @@ export default {
       about: 'A calm game for the youngest. Big bubbles drift slowly and pop with a chime, and some of them hide a surprise. No timer, no points, no losing.',
       steps: ['Show your hand to the camera or play without a camera.', 'Touch a bubble with your hand.', 'Watch the surprise float out, then pop the next one.'],
       tips: ['Every bubble makes its own sound, so the more you pop, the longer the tune gets.', 'After every twelfth bubble, tiny bubbles rain down.', 'Sit with young children and take turns popping.'],
+    },
+    shapes: {
+      name: 'Shape match', how: 'Grab a shape and drop it into the matching hole',
+      about: 'Grab colourful shapes in the air, carry them and fit them into their holes. The youngest start with two big shapes, older children tell look-alikes apart and build different areas with the same rope. No timer, no points, no losing.',
+      steps: ['Pinch your fingers together over a shape to pick it up.', 'Move your hand over the hole with the same shape.', 'Open your fingers and the shape drops in.'],
+      tips: ['If pinching is hard, just hold your hand over the shape for a moment.', 'A shape in the wrong hole goes back to its place, so try again.', 'For ages eight and up, choose "Same perimeter, different area".'],
     },
     simon: {
       name: 'Colour memory', how: 'Repeat the colours in the same order',

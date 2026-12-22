@@ -69,11 +69,13 @@ export default {
       dodge: 'Scorri in alto, in basso, a destra o a sinistra; vanno bene anche le frecce',
       fight: 'Tocca i bersagli prima che finisca il cerchio giallo',
       foam: 'Tocca le bolle',
+      shapes: 'Trascina la forma nel suo spazio',
     },
     watch: 'Guarda', turn: 'Tocca a te', rewatch: 'Guarda ancora', bravo: 'Ottimo!',
     rpsCount: ['Sasso', 'Carta', 'Forbici', 'Mostra!'], rpsResult: ['Pareggio', 'Hai vinto!', 'Hai perso'], rpsHand: 'Mostra la mano', you: 'Tu', computer: 'Computer',
     bodyLost: 'Non ti vedo, torna davanti', bodyFront: 'Mettiti davanti alla fotocamera', bodyFeet: 'Vai indietro, mostra i piedi', bodyHead: 'Vai indietro, mostra la testa', bodyRight: 'Un po’ a destra', bodyLeft: 'Un po’ a sinistra', bodyNear: 'Avvicinati un po’', bodyGood: 'Perfetto, resta così',
     goal: 'Gol!', hit: 'Colpito!', jump: 'Salta', duck: 'Abbassati', goRight: 'A destra', goLeft: 'A sinistra', punch: 'Pugno', kick: 'Calcio',
+    pullCorner: 'Afferra l’angolo rosso e tira per trovare l’area giusta', withAdult: 'Gioca con un adulto', makeArea: 'Forma un’area di {n} quadrati', area: 'Area {n}', edge: 'Perimetro {n}', sameEdge: 'Stesso perimetro, area diversa!',
     modes: 'Come vuoi giocare?', version: 'Versione: {name}', film: 'Gioca e filma', filmEnd: 'Termina e condividi', bothHands: 'Mostra le due mani per tenere lo strumento', otherHand: 'Mostra anche l’altra mano', tuneDone: 'Bravo, puoi suonarla di nuovo', perfect: 'Perfetto', good: 'Bene',
     songs: { jingle: 'Jingle Bells', nese: 'Inno alla gioia', yildiz: 'Brilla, brilla la stellina', saints: 'When the Saints', elise: 'Per Elisa', turk: 'Marcia turca', cancan: 'Can-can', jacques: 'Fra Martino' },
     versions: {
@@ -85,6 +87,7 @@ export default {
       drums: { rock: 'Rock', elektronik: 'Elettronica', dunya: 'Darbuka e tamburello' },
       piano: { piyano: 'Pianoforte', kutu: 'Carillon', org: 'Organo', marimba: 'Marimba', ogren: 'Impara la stellina' },
       wave: { sihir: 'Magico', flut: 'Flauto', uzay: 'Spazio', koro: 'Coro' },
+      shapes: { ilk: 'Prime forme', karisik: 'Forme miste', benzer: 'Forme simili', alan: 'Stesso perimetro, area diversa' },
     },
   },
   categories: {
@@ -213,6 +216,12 @@ export default {
       about: 'Un gioco tranquillo per i più piccoli. Grandi bolle fluttuano piano e scoppiano tintinnando, e alcune nascondono una sorpresa. Senza tempo, senza punti e senza perdere.',
       steps: ['Mostra la mano alla fotocamera o gioca senza fotocamera.', 'Tocca una bolla con la mano.', 'Guarda la sorpresa che esce, poi scoppia la prossima.'],
       tips: ['Ogni bolla ha il suo suono: più ne scoppi, più lunga diventa la melodia.', 'Ogni dodici bolle piovono bolle piccole.', 'Siediti con i più piccoli e scoppiate le bolle a turno.'],
+    },
+    shapes: {
+      name: 'Incastra le forme', how: 'Afferra una forma e lasciala nello spazio giusto',
+      about: 'Afferra forme colorate in aria, spostale e incastrale al loro posto. I più piccoli iniziano con due forme grandi, i più grandi distinguono quelle simili e costruiscono aree diverse con la stessa corda. Senza tempo, senza punti, senza perdere.',
+      steps: ['Unisci le dita sopra una forma per afferrarla.', 'Porta la mano sopra lo spazio con la stessa forma.', 'Apri le dita e la forma va al suo posto.'],
+      tips: ['Se unire le dita è difficile, tieni la mano ferma un attimo sulla forma.', 'Una forma nello spazio sbagliato torna indietro, riprova.', 'Dagli otto anni in su scegli «Stesso perimetro, area diversa».'],
     },
     simon: {
       name: 'Memoria dei colori', how: 'Ripeti i colori nello stesso ordine',

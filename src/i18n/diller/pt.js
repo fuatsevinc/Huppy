@@ -69,11 +69,13 @@ export default {
       dodge: 'Deslize para cima, para baixo, para a direita ou para a esquerda; as setas também servem',
       fight: 'Toque nos alvos antes que o círculo amarelo acabe',
       foam: 'Toque nas bolhas',
+      shapes: 'Arraste a forma até o encaixe igual',
     },
     watch: 'Observe', turn: 'Sua vez', rewatch: 'Observe de novo', bravo: 'Muito bem!',
     rpsCount: ['Pedra', 'Papel', 'Tesoura', 'Já!'], rpsResult: ['Empate', 'Você ganhou!', 'Você perdeu'], rpsHand: 'Mostre a mão', you: 'Você', computer: 'Computador',
     bodyLost: 'Não vejo você, volte para a tela', bodyFront: 'Fique na frente da câmera', bodyFeet: 'Afaste-se para mostrar os pés', bodyHead: 'Afaste-se para mostrar a cabeça', bodyRight: 'Um pouco para a direita', bodyLeft: 'Um pouco para a esquerda', bodyNear: 'Chegue um pouco mais perto', bodyGood: 'Ótimo, fique assim',
     goal: 'Gol!', hit: 'Bateu!', jump: 'Pule', duck: 'Abaixe', goRight: 'Para a direita', goLeft: 'Para a esquerda', punch: 'Soco', kick: 'Chute',
+    pullCorner: 'Segure o canto vermelho e puxe até achar a área', withAdult: 'Brinque com um adulto', makeArea: 'Faça uma área de {n} quadrados', area: 'Área {n}', edge: 'Perímetro {n}', sameEdge: 'Mesmo perímetro, área diferente!',
     modes: 'Como você quer jogar?', version: 'Versão: {name}', film: 'Jogar e filmar', filmEnd: 'Terminar e compartilhar', bothHands: 'Mostre as duas mãos para segurar o instrumento', otherHand: 'Mostre a outra mão também', tuneDone: 'Bravo, pode tocar de novo', perfect: 'Perfeito', good: 'Bom',
     songs: { jingle: 'Jingle Bells', nese: 'Ode à Alegria', yildiz: 'Brilha, brilha, estrelinha', saints: 'When the Saints', elise: 'Für Elise', turk: 'Marcha turca', cancan: 'Cancã', jacques: 'Frère Jacques' },
     versions: {
@@ -85,6 +87,7 @@ export default {
       drums: { rock: 'Rock', elektronik: 'Eletrônica', dunya: 'Darbuka e pandeiro' },
       piano: { piyano: 'Piano', kutu: 'Caixinha de música', org: 'Órgão', marimba: 'Marimba', ogren: 'Aprenda Estrelinha' },
       wave: { sihir: 'Mágico', flut: 'Flauta', uzay: 'Espaço', koro: 'Coral' },
+      shapes: { ilk: 'Primeiras formas', karisik: 'Formas misturadas', benzer: 'Formas parecidas', alan: 'Mesmo perímetro, área diferente' },
     },
   },
   categories: {
@@ -213,6 +216,12 @@ export default {
       about: 'Um jogo calmo para os menores. Bolhas grandes flutuam devagar e estouram com um som suave, e algumas escondem uma surpresa. Sem tempo, sem pontos e sem perder.',
       steps: ['Mostre a mão para a câmera ou jogue sem câmera.', 'Toque em uma bolha com a mão.', 'Veja a surpresa sair e estoure a próxima.'],
       tips: ['Cada bolha tem o próprio som: quanto mais você estoura, mais longa fica a melodia.', 'A cada doze bolhas chovem bolhas pequenas.', 'Sente-se com as crianças pequenas e estourem as bolhas uma de cada vez.'],
+    },
+    shapes: {
+      name: 'Encaixe as formas', how: 'Pegue uma forma e solte no encaixe igual',
+      about: 'Pegue formas coloridas no ar, leve e encaixe cada uma no seu lugar. Os menores começam com duas formas grandes, os maiores separam as que se parecem e montam áreas diferentes com a mesma corda. Sem tempo, sem pontos e sem perder.',
+      steps: ['Junte os dedos sobre uma forma para pegá-la.', 'Leve a mão até o encaixe com a mesma forma.', 'Abra os dedos e a forma se encaixa.'],
+      tips: ['Se for difícil juntar os dedos, deixe a mão parada um instante sobre a forma.', 'Uma forma no encaixe errado volta ao lugar, tente de novo.', 'A partir de oito anos, escolha “Mesmo perímetro, área diferente”.'],
     },
     simon: {
       name: 'Memória das cores', how: 'Repita as cores na mesma ordem',

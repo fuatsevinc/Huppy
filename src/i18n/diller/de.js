@@ -69,11 +69,13 @@ export default {
       dodge: 'Wische nach oben, unten, rechts oder links; Pfeiltasten gehen auch',
       fight: 'Tippe auf die Ziele, bevor der gelbe Kreis abläuft',
       foam: 'Tippe auf die Seifenblasen',
+      shapes: 'Zieh die Form in die passende Lücke',
     },
     watch: 'Schau zu', turn: 'Du bist dran', rewatch: 'Schau noch mal', bravo: 'Super!',
     rpsCount: ['Schere', 'Stein', 'Papier', 'Zeig!'], rpsResult: ['Unentschieden', 'Gewonnen!', 'Verloren'], rpsHand: 'Zeig deine Hand', you: 'Du', computer: 'Computer',
     bodyLost: 'Ich sehe dich nicht, komm zurück', bodyFront: 'Stell dich vor die Kamera', bodyFeet: 'Geh zurück, bis man deine Füße sieht', bodyHead: 'Geh zurück, bis man deinen Kopf sieht', bodyRight: 'Etwas nach rechts', bodyLeft: 'Etwas nach links', bodyNear: 'Komm etwas näher', bodyGood: 'Super, bleib so',
     goal: 'Tor!', hit: 'Getroffen!', jump: 'Spring', duck: 'Duck dich', goRight: 'Nach rechts', goLeft: 'Nach links', punch: 'Schlag', kick: 'Tritt',
+    pullCorner: 'Greif die rote Ecke und zieh, bis die Fläche stimmt', withAdult: 'Spiel mit einem Erwachsenen', makeArea: 'Mach die Fläche {n} Quadrate groß', area: 'Fläche {n}', edge: 'Umfang {n}', sameEdge: 'Gleicher Umfang, andere Fläche!',
     modes: 'Wie spielen wir?', version: 'Version: {name}', film: 'Spielen und filmen', filmEnd: 'Video beenden und teilen', bothHands: 'Zeig beide Hände und nimm das Instrument', otherHand: 'Zeig auch die andere Hand', tuneDone: 'Bravo, gern noch mal von vorn', perfect: 'Perfekt', good: 'Gut',
     songs: { jingle: 'Jingle Bells', nese: 'Ode an die Freude', yildiz: 'Funkel, funkel, kleiner Stern', saints: 'When the Saints', elise: 'Für Elise', turk: 'Türkischer Marsch', cancan: 'Cancan', jacques: 'Bruder Jakob' },
     versions: {
@@ -85,6 +87,7 @@ export default {
       drums: { rock: 'Rock', elektronik: 'Elektronisch', dunya: 'Darbuka und Rahmentrommel' },
       piano: { piyano: 'Klavier', kutu: 'Spieluhr', org: 'Orgel', marimba: 'Marimba', ogren: 'Kleiner Stern lernen' },
       wave: { sihir: 'Zauberhaft', flut: 'Flöte', uzay: 'Weltraum', koro: 'Chor' },
+      shapes: { ilk: 'Erste Formen', karisik: 'Gemischte Formen', benzer: 'Zum Verwechseln ähnlich', alan: 'Gleicher Umfang, andere Fläche' },
     },
   },
   categories: {
@@ -213,6 +216,12 @@ export default {
       about: 'Ein ruhiges Spiel für die Kleinsten. Große Seifenblasen schweben langsam, platzen mit einem Klang, und in manchen steckt eine Überraschung. Ohne Zeit, ohne Punkte, ohne Verlieren.',
       steps: ['Zeige der Kamera deine Hand oder spiele ohne Kamera.', 'Berühre eine Seifenblase mit der Hand.', 'Schau dir die Überraschung an und lass die nächste platzen.'],
       tips: ['Jede Seifenblase klingt anders. Je mehr platzen, desto länger wird die Melodie.', 'Nach jeder zwölften Blase regnet es kleine Seifenblasen.', 'Setz dich zu kleinen Kindern dazu und lasst die Blasen abwechselnd platzen.'],
+    },
+    shapes: {
+      name: 'Formen einsetzen', how: 'Greif eine Form und leg sie in die passende Lücke',
+      about: 'Greif bunte Formen in der Luft, trag sie und setz sie in ihre Lücke. Die Kleinsten beginnen mit zwei großen Formen, Ältere unterscheiden ähnliche Formen und bauen mit demselben Seil verschiedene Flächen. Ohne Zeit, ohne Punkte, ohne Verlieren.',
+      steps: ['Führ über einer Form Daumen und Zeigefinger zusammen, um sie zu greifen.', 'Beweg deine Hand über die Lücke mit derselben Form.', 'Öffne die Finger und die Form fällt hinein.'],
+      tips: ['Wenn das Greifen schwerfällt, halt die Hand einfach kurz über die Form.', 'Eine Form in der falschen Lücke kehrt zurück, versuch es einfach noch einmal.', 'Ab acht Jahren passt „Gleicher Umfang, andere Fläche“.'],
     },
     simon: {
       name: 'Farben merken', how: 'Wiederhol die Farben in der gleichen Reihenfolge',

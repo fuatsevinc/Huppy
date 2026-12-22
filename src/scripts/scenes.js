@@ -21,6 +21,7 @@ export const scenes = {
   drums:  ['#ff52bc','#471694','d-snare d-tom1 d-kick d-hat'],
   piano:  ['#9e7bff','#34297d',''],
   wave:   ['#1766ad','#19093c','el'],
+  shapes: ['#3fe0c8','#0b7a72',''],
   foam:   ['#5fd3ff','#1b6fb0','kopuk yildiz elma'],
   simon:  ['#6159c6','#191343','renk0 renk1 renk2 renk3'],
   rps:    ['#45d0ff','#2852b6','tas kagit makas'],
@@ -279,6 +280,13 @@ export function paint(ctx, id, time, target) {
         else draw('kopuk',u,v,r);
       }
       break;
+    case 'shapes': {
+      // Daire yavaşça kendi yuvasına oturur, sonra kare.
+      const form=(k,u,v,r,c,hole)=>{ x.beginPath(); k?x.roundRect(u-r*.86,v-r*.86,r*1.72,r*1.72,r*.16):x.arc(u,v,r,0,tau); x.fillStyle=c; x.fill(); x.lineWidth=hole?2.4:1.4; x.strokeStyle=hole?'white':'#ffffff99'; x.stroke(); };
+      const f=k=>{ const q=Math.max(0,Math.min(1,(t-.08-k*.36)/.26)); return q*q*(3-2*q); }, out=t>.93?(1-t)/.07:1;
+      for(let k=0;k<2;k++) form(k,k?72:28,30,17,'#0a4f57',true);
+      x.save(); x.globalAlpha*=out; for(let k=0;k<2;k++) { const q=f(k); form(k,k?72-44*(1-q):28+44*(1-q),30+44*(1-q),16,k?'#ff7a14':'#1fd6cf'); if(q===1&&t<.62+k*.3) spark(k?72:28,30,14+20*Math.max(0,t-.34-k*.36)); } x.restore();
+      break; }
     case 'simon':
       for(let i=0;i<4;i++) {
         const u=32+i%2*36,v=27+Math.floor(i/2)*36;

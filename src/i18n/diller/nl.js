@@ -69,11 +69,13 @@ export default {
       dodge: 'Veeg omhoog, omlaag, naar rechts of links; pijltjestoetsen werken ook',
       fight: 'Tik op de doelen voordat de gele cirkel op is',
       foam: 'Tik op de bellen',
+      shapes: 'Sleep de vorm naar het juiste gat',
     },
     watch: 'Kijk', turn: 'Jouw beurt', rewatch: 'Kijk nog eens', bravo: 'Goed zo!',
     rpsCount: ['Steen', 'Papier', 'Schaar', 'Nu!'], rpsResult: ['Gelijk', 'Gewonnen!', 'Verloren'], rpsHand: 'Laat je hand zien', you: 'Jij', computer: 'Computer',
     bodyLost: 'Ik zie je niet, kom terug', bodyFront: 'Ga voor de camera staan', bodyFeet: 'Ga achteruit, laat je voeten zien', bodyHead: 'Ga achteruit, laat je hoofd zien', bodyRight: 'Iets naar rechts', bodyLeft: 'Iets naar links', bodyNear: 'Kom iets dichterbij', bodyGood: 'Mooi, blijf zo staan',
     goal: 'Doelpunt!', hit: 'Geraakt!', jump: 'Spring', duck: 'Buk', goRight: 'Naar rechts', goLeft: 'Naar links', punch: 'Stoot', kick: 'Trap',
+    pullCorner: 'Pak de rode hoek en trek tot de oppervlakte klopt', withAdult: 'Speel samen met een volwassene', makeArea: 'Maak een oppervlakte van {n} vierkantjes', area: 'Oppervlakte {n}', edge: 'Omtrek {n}', sameEdge: 'Zelfde omtrek, andere oppervlakte!',
     modes: 'Hoe wil je spelen?', version: 'Versie: {name}', film: 'Spelen en filmen', filmEnd: 'Video stoppen en delen', bothHands: 'Laat beide handen zien en pak het instrument', otherHand: 'Laat ook je andere hand zien', tuneDone: 'Bravo, speel het gerust nog eens', perfect: 'Perfect', good: 'Goed',
     songs: { jingle: 'Jingle Bells', nese: 'Ode aan de vreugde', yildiz: 'Altijd is Kortjakje ziek', saints: 'When the Saints', elise: 'Für Elise', turk: 'Turkse mars', cancan: 'Cancan', jacques: 'Vader Jacob' },
     versions: {
@@ -85,6 +87,7 @@ export default {
       drums: { rock: 'Rock', elektronik: 'Elektronisch', dunya: 'Darboeka en lijsttrommel' },
       piano: { piyano: 'Piano', kutu: 'Speeldoos', org: 'Orgel', marimba: 'Marimba', ogren: 'Leer Kortjakje' },
       wave: { sihir: 'Magisch', flut: 'Fluit', uzay: 'Ruimte', koro: 'Koor' },
+      shapes: { ilk: 'Eerste vormen', karisik: 'Gemengde vormen', benzer: 'Vormen die op elkaar lijken', alan: 'Zelfde omtrek, andere oppervlakte' },
     },
   },
   categories: {
@@ -213,6 +216,12 @@ export default {
       about: 'Een rustig spel voor de kleinsten. Grote bellen zweven langzaam en knappen met een klankje, en in sommige zit een verrassing. Geen tijd, geen punten, niet verliezen.',
       steps: ['Laat je hand aan de camera zien of speel zonder camera.', 'Raak een bel aan met je hand.', 'Kijk naar de verrassing en laat de volgende knappen.'],
       tips: ['Elke bel heeft een eigen klank: hoe meer je er laat knappen, hoe langer het wijsje.', 'Na elke twaalfde bel regent het kleine belletjes.', 'Ga bij kleine kinderen zitten en laat om de beurt een bel knappen.'],
+    },
+    shapes: {
+      name: 'Vormen passen', how: 'Pak een vorm en laat hem los in het juiste gat',
+      about: 'Pak kleurige vormen in de lucht, draag ze en leg ze in hun eigen gat. De kleinsten beginnen met twee grote vormen, oudere kinderen houden vormen uit elkaar die op elkaar lijken en maken met hetzelfde touw verschillende oppervlaktes. Geen tijd, geen punten, geen verliezen.',
+      steps: ['Breng je vingers boven een vorm bij elkaar om hem te pakken.', 'Beweeg je hand naar het gat met dezelfde vorm.', 'Open je vingers en de vorm valt op zijn plek.'],
+      tips: ['Lukt knijpen niet goed, houd je hand dan even stil boven de vorm.', 'Een vorm in het verkeerde gat gaat terug, probeer het gewoon opnieuw.', 'Kies vanaf acht jaar ‘Zelfde omtrek, andere oppervlakte’.'],
     },
     simon: {
       name: 'Kleuren onthouden', how: 'Herhaal de kleuren in dezelfde volgorde',

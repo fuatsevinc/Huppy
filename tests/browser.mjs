@@ -135,6 +135,21 @@ const jobs = {
       assert.equal(await p.evaluate(() => window.asked), 0, 'kamera istendi'); assert.deepEqual(got.filter(u => /\.task|vision_|wasm/.test(u) || /^http/.test(u) && !u.startsWith(URL_)), []); await ctx.close();
     }
   },
+  async 'şekil yerleştir: gerçek sürüklemeyle dört sürüm de oynanır'() {
+    for (const [name, viewport] of [['dikey', { width: 390, height: 844 }], ['yatay', { width: 844, height: 390 }], ['genis', { width: 1280, height: 720 }]]) {
+      const ctx = await browser.newContext({ viewport }), p = await ctx.newPage(); p.on('pageerror', e => errors.push('şekil ' + e.message)); await p.goto(URL_ + '/tr/oyun/sekil-yerlestir/'); await p.click('#go2'); await p.waitForSelector('#cam:not([hidden])');
+      for (const mode of ['ilk', 'karisik', 'benzer', 'alan']) {
+        if (await p.locator('#pick').isHidden()) await p.click('#ver'); await shot(p, `sekil-secim-${name}`); await p.click(`#modes [data-v="${mode}"]`); await p.waitForFunction(m => window.__app.game.mode.id === m && window.__app.game.board && window.__app.game.clock > .3, mode); await shot(p, `sekil-${name}-${mode}-bas`);
+        const plan = await p.evaluate(() => { const g = window.__app.game, B = g.board, r = document.getElementById('out').getBoundingClientRect(), at = q => [r.left + q.x / g.W * r.width, r.top + q.y / g.H * r.height]; if (!B.slots) { const o = g.ropeSpot(), w = [1, 2, 3, 4, 5].find(w => w * (B.S - w) === B.goals[0]); return [[at(B.knob), at({ x: o.x + w * o.c, y: o.y - (B.S - w) * o.c })]]; } return B.pieces.map(q => [at(q), at(B.slots.find(s => s.s === q.s))]); });
+        for (const [i, [a, b]] of plan.entries()) {
+          const top = await p.evaluate(([x, y]) => document.elementFromPoint(x, y)?.closest('button')?.id, a); assert.equal(top, undefined, `${name} ${mode}: parçanın üstünde ${top} düğmesi var`);
+          await p.mouse.move(...a); await p.mouse.down(); await p.mouse.move((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, { steps: 4 }); if (!i) { await p.waitForTimeout(150); await shot(p, `sekil-${name}-${mode}-orta`); } await p.mouse.move(...b, { steps: 4 }); await p.waitForTimeout(250); await p.mouse.up(); await p.waitForTimeout(120);
+        }
+        assert.ok(await p.evaluate(() => { const B = window.__app.game.board; return B.slots ? B.pieces.every(q => q.fixed) : B.found.length === 1; }), `${name} ${mode} bitmedi`); if (mode === 'ilk') await p.waitForTimeout(1000); await shot(p, `sekil-${name}-${mode}-son`);
+      }
+      await ctx.close();
+    }
+  },
   async 'telefon dönünce puan korunur'() {
     const p = await open('/tr/oyun/balon-patlat/'); await start(p); await hands(p); await p.waitForFunction(() => window.__app.game.t > 1, null, { timeout: 60000 });
     const [t, left] = await p.evaluate(() => { const g = window.__app.game, v = document.getElementById('src'), [w, h] = [v.videoWidth, v.videoHeight]; g.score = 37; Object.defineProperty(v, 'videoWidth', { get: () => h }); Object.defineProperty(v, 'videoHeight', { get: () => w }); return [g.t, g.left]; });

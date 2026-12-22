@@ -69,11 +69,13 @@ export default {
       dodge: 'Glisse vers le haut, le bas, la droite ou la gauche ; les flèches marchent aussi',
       fight: 'Touche les cibles avant la fin du cercle jaune',
       foam: 'Touche les bulles',
+      shapes: 'Glisse la forme dans le bon trou',
     },
     watch: 'Regarde', turn: 'À toi', rewatch: 'Regarde encore', bravo: 'Bravo !',
     rpsCount: ['Pierre', 'Feuille', 'Ciseaux', 'Montre !'], rpsResult: ['Égalité', 'Gagné !', 'Perdu'], rpsHand: 'Montre ta main', you: 'Toi', computer: 'Ordinateur',
     bodyLost: 'Je ne te vois plus, reviens', bodyFront: 'Place-toi devant la caméra', bodyFeet: 'Recule, on doit voir tes pieds', bodyHead: 'Recule, on doit voir ta tête', bodyRight: 'Un peu à droite', bodyLeft: 'Un peu à gauche', bodyNear: 'Approche-toi un peu', bodyGood: 'Parfait, reste comme ça',
     goal: 'But !', hit: 'Touché !', jump: 'Saute', duck: 'Baisse-toi', goRight: 'À droite', goLeft: 'À gauche', punch: 'Poing', kick: 'Pied',
+    pullCorner: 'Attrape le coin rouge et tire pour trouver la bonne aire', withAdult: 'Joue avec un adulte', makeArea: 'Fais une aire de {n} carrés', area: 'Aire {n}', edge: 'Périmètre {n}', sameEdge: 'Même périmètre, aire différente !',
     modes: 'Comment veux-tu jouer ?', version: 'Version : {name}', film: 'Jouer et filmer', filmEnd: 'Terminer et partager', bothHands: 'Montre tes deux mains pour tenir l’instrument', otherHand: 'Montre aussi l’autre main', tuneDone: 'Bravo, tu peux recommencer', perfect: 'Parfait', good: 'Bien',
     songs: { jingle: 'Jingle Bells', nese: 'Hymne à la joie', yildiz: 'Ah ! vous dirai-je, maman', saints: 'When the Saints', elise: 'La Lettre à Élise', turk: 'Marche turque', cancan: 'Cancan', jacques: 'Frère Jacques' },
     versions: {
@@ -85,6 +87,7 @@ export default {
       drums: { rock: 'Rock', elektronik: 'Électronique', dunya: 'Darbouka et tambourin' },
       piano: { piyano: 'Piano', kutu: 'Boîte à musique', org: 'Orgue', marimba: 'Marimba', ogren: 'Apprendre la petite étoile' },
       wave: { sihir: 'Magique', flut: 'Flûte', uzay: 'Espace', koro: 'Chœur' },
+      shapes: { ilk: 'Premières formes', karisik: 'Formes mélangées', benzer: 'Formes qui se ressemblent', alan: 'Même périmètre, aire différente' },
     },
   },
   categories: {
@@ -213,6 +216,12 @@ export default {
       about: 'Un jeu calme pour les plus petits. De grosses bulles flottent doucement et éclatent en tintant, et certaines cachent une surprise. Pas de temps, pas de points, on ne perd jamais.',
       steps: ['Montre ta main à la caméra ou joue sans caméra.', 'Touche une bulle avec ta main.', 'Regarde la surprise s’envoler, puis éclate la suivante.'],
       tips: ['Chaque bulle a son propre son : plus tu en éclates, plus la mélodie est longue.', 'Toutes les douze bulles, il pleut des petites bulles.', 'Assieds-toi avec les plus petits et éclatez les bulles chacun votre tour.'],
+    },
+    shapes: {
+      name: 'Place les formes', how: 'Attrape une forme et pose-la dans le bon trou',
+      about: 'Attrape des formes colorées dans l’air, déplace-les et pose-les dans leur trou. Les plus petits commencent avec deux grandes formes, les plus grands distinguent celles qui se ressemblent et construisent des aires différentes avec la même corde. Sans chrono, sans points, sans perdre.',
+      steps: ['Pince les doigts au-dessus d’une forme pour l’attraper.', 'Déplace ta main au-dessus du trou de la même forme.', 'Ouvre les doigts et la forme se pose.'],
+      tips: ['Si pincer est difficile, garde simplement la main un instant au-dessus de la forme.', 'Une forme dans le mauvais trou revient à sa place, essaie encore.', 'À partir de huit ans, choisis « Même périmètre, aire différente ».'],
     },
     simon: {
       name: 'Mémoire des couleurs', how: 'Répète les couleurs dans le même ordre',

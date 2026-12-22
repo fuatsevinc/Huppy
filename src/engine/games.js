@@ -78,10 +78,10 @@ export class Game {
   // Ekran dönünce aynı oyunun yeni ölçülerdeki hâli. Konumlar yeniden kurulur, ilerleme taşınır.
   turned(W, H, pick) {
     const g = new Game(this.id, W, H, this.sound, { ...pick, kind: this.kind?.id, mode: this.mode?.id, touch: this.touch });
-    for (const k of ['score', 'lives', 'left', 't', 'clock', 'level', 'series', 'bestSeries', 'lastGood', 'met', 'over', 'endAt', 'record', 'best', 'party', 'ending', 'seq', 'chart', 'stars', 'tune', 'lesson']) if (this[k] !== undefined) g[k] = this[k];
+    for (const k of ['score', 'lives', 'left', 't', 'clock', 'level', 'series', 'bestSeries', 'lastGood', 'met', 'over', 'endAt', 'record', 'best', 'party', 'ending', 'seq', 'chart', 'stars', 'tune', 'lesson', 'board', 'round', 'wonAt', 'idle']) if (this[k] !== undefined) g[k] = this[k];
     if (g.seq) { g.show = 0; g.at = 0; g.next = .6; } g.demo = this.demo; if (g.t) { g.wait = 0; g.hold(); } return g;
   }
-  how() { return this.touch && T.touch[this.id] || howOf(this.id); }
+  how() { return this.mode?.how ? T[this.mode.how] : this.touch && T.touch[this.id] || howOf(this.id); }
   // Sürümlü oyunlarda her sürümün rekoru ayrıdır; dokunarak oynamanın rekoru da kameralınınkine karışmaz.
   static choose(list, id) { return list ? list.find(v => v.id === id) || list[0] : null; }
   static key(id, kind, mode, touch) { return ['rekor', id, kind?.id, mode?.id, touch && 'dokun'].filter(Boolean).join('-'); }
@@ -215,7 +215,8 @@ export class Game {
     for (const p of this.pops) { x.globalAlpha = 1 - p.age / .9; text(p.t, p.x, p.y - p.age * U * .14, U * .07, p.c); } x.globalAlpha = 1;
     if (this.flash > .02) { const e = x.createRadialGradient(W / 2, H / 2, Math.min(W, H) * .35, W / 2, H / 2, Math.hypot(W, H) * .55); e.addColorStop(0, '#ff1e3c00'); e.addColorStop(1, '#ff1e3cc0'); x.globalAlpha = this.flash; x.fillStyle = e; x.fillRect(0, 0, W, H); x.globalAlpha = 1; }
     if (this.demo) { x.restore(); return; }   // tanıtım: puan ve süre çizilmez
-    if (this.def.free) { if (this.clock < 4) { x.globalAlpha = Math.min(1, 4 - this.clock); const how = this.how(); text(how, W / 2, H * .1 + U * (this.mode?.song ? .2 : .06) + (H > W && this.def.modes ? U * .1 : 0), Math.min(U * .045, W / how.length * 1.65)); } x.restore(); return; }
+    if (this.def.free) { if (this.clock < 4) { x.globalAlpha = Math.min(1, 4 - this.clock); // Yatay ekranda sağ üstte sürüm düğmesi durur; yazı onun soluna sığar.
+      const how = this.how(), side = W > H && this.def.modes && !this.mode?.song; text(how, W * (side ? .35 : .5), H * .1 + U * (this.mode?.song ? .2 : .06) + (H > W && this.def.modes ? U * .1 : 0), Math.min(U * .045, W / how.length * (side ? 1.05 : 1.65))); } x.restore(); return; }
     const intro = this.wait > 0 && !this.ask, result = this.over && !this.demo;
     if (intro || this.ask || result) { x.fillStyle = result ? '#0d0a16b8' : '#0d0a1670'; x.fillRect(-U * .1, -U * .1, W + U * .2, H + U * .2); }
     if (result) { this.result(x, text); bits(); x.restore(); return; }

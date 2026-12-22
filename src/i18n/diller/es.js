@@ -69,11 +69,13 @@ export default {
       dodge: 'Desliza hacia arriba, abajo, derecha o izquierda; también valen las flechas',
       fight: 'Toca los blancos antes de que acabe el círculo amarillo',
       foam: 'Toca las burbujas',
+      shapes: 'Arrastra la figura a su hueco',
     },
     watch: 'Mira', turn: 'Te toca', rewatch: 'Mira otra vez', bravo: '¡Bravo!',
     rpsCount: ['Piedra', 'Papel', 'Tijera', '¡Ya!'], rpsResult: ['Empate', '¡Ganaste!', 'Perdiste'], rpsHand: 'Enseña la mano', you: 'Tú', computer: 'Ordenador',
     bodyLost: 'No te veo, vuelve a la pantalla', bodyFront: 'Ponte delante de la cámara', bodyFeet: 'Aléjate, se deben ver tus pies', bodyHead: 'Aléjate, se debe ver tu cabeza', bodyRight: 'Un poco a la derecha', bodyLeft: 'Un poco a la izquierda', bodyNear: 'Acércate un poco', bodyGood: 'Perfecto, quédate así',
     goal: '¡Gol!', hit: '¡Te dio!', jump: 'Salta', duck: 'Agáchate', goRight: 'A la derecha', goLeft: 'A la izquierda', punch: 'Puño', kick: 'Patada',
+    pullCorner: 'Agarra la esquina roja y tira hasta encontrar el área', withAdult: 'Juega con una persona adulta', makeArea: 'Haz un área de {n} cuadrados', area: 'Área {n}', edge: 'Perímetro {n}', sameEdge: '¡Mismo perímetro, distinta área!',
     modes: '¿Cómo quieres jugar?', version: 'Versión: {name}', film: 'Jugar y grabar', filmEnd: 'Terminar y compartir', bothHands: 'Enseña las dos manos para coger el instrumento', otherHand: 'Enseña también la otra mano', tuneDone: '¡Bravo! Puedes tocarla otra vez', perfect: 'Perfecto', good: 'Bien',
     songs: { jingle: 'Jingle Bells', nese: 'Himno de la alegría', yildiz: 'Estrellita', saints: 'When the Saints', elise: 'Para Elisa', turk: 'Marcha turca', cancan: 'Cancán', jacques: 'Frère Jacques' },
     versions: {
@@ -85,6 +87,7 @@ export default {
       drums: { rock: 'Rock', elektronik: 'Electrónica', dunya: 'Darbuka y pandero' },
       piano: { piyano: 'Piano', kutu: 'Caja de música', org: 'Órgano', marimba: 'Marimba', ogren: 'Aprende Estrellita' },
       wave: { sihir: 'Mágico', flut: 'Flauta', uzay: 'Espacio', koro: 'Coro' },
+      shapes: { ilk: 'Primeras figuras', karisik: 'Figuras mezcladas', benzer: 'Figuras parecidas', alan: 'Mismo perímetro, distinta área' },
     },
   },
   categories: {
@@ -213,6 +216,12 @@ export default {
       about: 'Un juego tranquilo para los más pequeños. Burbujas grandes flotan despacio y explotan con un tintineo, y algunas esconden una sorpresa. Sin tiempo, sin puntos y sin perder.',
       steps: ['Enseña la mano a la cámara o juega sin cámara.', 'Toca una burbuja con la mano.', 'Mira cómo sale la sorpresa y explota la siguiente.'],
       tips: ['Cada burbuja tiene su propio sonido: cuantas más explotes, más larga será la melodía.', 'Cada doce burbujas llueven burbujas pequeñas.', 'Siéntate con los más pequeños y explotad burbujas por turnos.'],
+    },
+    shapes: {
+      name: 'Encaja las figuras', how: 'Agarra una figura y suéltala en su hueco',
+      about: 'Agarra figuras de colores en el aire, llévalas y encájalas en su hueco. Los más pequeños empiezan con dos figuras grandes, los mayores distinguen las que se parecen y forman áreas distintas con la misma cuerda. Sin tiempo, sin puntos y sin perder.',
+      steps: ['Junta los dedos sobre una figura para agarrarla.', 'Lleva la mano al hueco con la misma forma.', 'Abre los dedos y la figura encaja.'],
+      tips: ['Si cuesta juntar los dedos, deja la mano un momento sobre la figura.', 'Una figura en el hueco equivocado vuelve a su sitio, inténtalo otra vez.', 'A partir de ocho años, elige «Mismo perímetro, distinta área».'],
     },
     simon: {
       name: 'Memoria de colores', how: 'Repite los colores en el mismo orden',

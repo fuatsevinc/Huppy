@@ -71,11 +71,13 @@ export default {
       dodge: 'Yukarı, aşağı, sağa ya da sola kaydır; ok tuşları da olur',
       fight: 'Hedeflere sarı çember bitmeden dokun',
       foam: 'Köpüklere dokun',
+      shapes: 'Şekli aynı biçimdeki yuvaya sürükle',
     },
     watch: 'İzle', turn: 'Sıra sende', rewatch: 'Tekrar izle', bravo: 'Bravo!',
     rpsCount: ['Taş', 'Kağıt', 'Makas', 'Göster!'], rpsResult: ['Berabere', 'Kazandın!', 'Kaybettin'], rpsHand: 'Elini göster', you: 'Sen', computer: 'Bilgisayar',
     bodyLost: 'Seni göremiyorum, ekrana dön', bodyFront: 'Kameranın karşısına geç', bodyFeet: 'Geri çekil, ayakların görünsün', bodyHead: 'Geri çekil, başın görünsün', bodyRight: 'Biraz sağa gel', bodyLeft: 'Biraz sola gel', bodyNear: 'Biraz yaklaş', bodyGood: 'Harika, öyle kal',
     goal: 'Gol!', hit: 'Çarptın!', jump: 'Zıpla', duck: 'Eğil', goRight: 'Sağa geç', goLeft: 'Sola geç', punch: 'Yumruk', kick: 'Tekme',
+    pullCorner: 'Kırmızı köşeyi tut ve çek, istenen alanı bul', withAdult: 'Bir büyüğünle oyna', makeArea: 'Alanı {n} kare yap', area: 'Alan {n}', edge: 'Çevre {n}', sameEdge: 'Çevre aynı, alan farklı!',
     modes: 'Nasıl oynayalım?', version: 'Sürüm: {name}', film: 'Videoya çekerek oyna', filmEnd: 'Videoyu bitir ve paylaş', bothHands: 'İki elini göster, çalgıyı tut', otherHand: 'Öbür elini de göster', tuneDone: 'Bravo, baştan çalabilirsin', perfect: 'Harika', good: 'Güzel',
     songs: { jingle: 'Jingle Bells', nese: 'Neşeye övgü', yildiz: 'Küçük yıldız', saints: 'When the Saints', elise: 'Für Elise', turk: 'Türk Marşı', cancan: 'Kankan', jacques: 'Frère Jacques' },
     versions: {
@@ -87,6 +89,7 @@ export default {
       drums: { rock: 'Rock', elektronik: 'Elektronik', dunya: 'Darbuka ve def' },
       piano: { piyano: 'Piyano', kutu: 'Müzik kutusu', org: 'Org', marimba: 'Marimba', ogren: 'Küçük yıldızı öğren' },
       wave: { sihir: 'Sihirli', flut: 'Flüt', uzay: 'Uzay', koro: 'Koro' },
+      shapes: { ilk: 'İlk şekiller', karisik: 'Karışık şekiller', benzer: 'Birbirine benzeyenler', alan: 'Aynı çevre, farklı alan' },
     },
   },
   categories: {
@@ -215,6 +218,12 @@ export default {
       about: 'En küçükler için sakin bir oyun. Kocaman köpükler yavaşça süzülür, dokununca çınlayarak patlar, bazılarının içinden sürpriz çıkar. Süre, puan ve kaybetmek yok.',
       steps: ['Elini kameraya göster ya da kamerasız oyna.', 'Bir köpüğe elinle dokun.', 'İçinden çıkan sürprizi izle, sonra yenisini patlat.'],
       tips: ['Her köpük ayrı bir ses çıkarır, ne kadar patlatırsan o kadar uzun bir ezgi olur.', 'On iki köpükte bir küçük köpükler yağar.', 'Çocuğun küçükse yanında otur, sırayla patlatın.'],
+    },
+    shapes: {
+      name: 'Şekil yerleştir', how: 'Şekli tut, aynı biçimdeki yuvaya bırak',
+      about: 'Renkli şekilleri havada tut, taşı ve kendi yuvasına oturt. En küçükler iki kocaman şekille başlar, büyükler birbirine benzeyen şekilleri ayırır ve aynı iple farklı alanlar kurar. Süre, puan ve kaybetmek yok.',
+      steps: ['Bir şeklin üstünde parmaklarını birleştir, şekil eline gelsin.', 'Elini aynı biçimdeki yuvanın üstüne götür.', 'Parmaklarını aç, şekil yerine otursun.'],
+      tips: ['Parmaklarını birleştirmek zor geliyorsa elini şeklin üstünde biraz beklet.', 'Şekil yanlış yuvadaysa yerine döner, yeniden dene.', 'Sekiz yaş ve üstü için "Aynı çevre, farklı alan" sürümünü seç.'],
     },
     simon: {
       name: 'Renk hafızası', how: 'Yanan renkleri aynı sırayla tekrarla',
