@@ -658,3 +658,12 @@ Fuat bu sözle huppio.com geçişinin yayınını onayladı. Açık olan diğer 
 - Aynı senaryo Slime dalında "trumpet ses vermedi" diye de kalmıştı; aynı neden olabilir, o dalda denenmedi. PR 18 birleşince düzeltme öbür dallara canlı daldan gelir.
 - Çalıştırılan: `node tests/browser.mjs kamerasız` normal hızda ve seyrek kareyle, geçti.
 - **Rapor:** Kamerasız oynama testinin ara sıra boş yere hata vermesine yol açan iki neden giderildi.
+
+### 2026-12-22 | Claude (saatlik oyun konuşması) | HUP-113 | Denemeye hazır | [PR #21](https://github.com/fuatsevinc/Huppy/pull/21)
+
+- **Deneme bağlantısı:** https://claude-project-thread-dyg1ap.huppio.pages.dev/tr/oyun/renkli-balon-atisi/
+- Renkli balon atışı kamerayla ve kamerasız oynanıyor: üç zorluk, 3 can, ilerledikçe zorlaşan bölümler, sekiz dil. Her rengin üstünde ayrı bir biçim var. Kamerada parmak ucu nişan alır, kısa süre sabit durunca atar.
+- 99 birim testi ve oyunun video testi geçti. 15 tarayıcı senaryosunun 14'ü geçti; kalan vücut oyunları senaryosu test düzeltmesinden sonra tek başına geçti. Gerçek telefon, canlı oyuncu ve çocukla denenmedi. Reklam testi çalıştırılmadı, reklam yerleri değişmedi.
+- **ChatGPT'den beklenen:** asıl kapaklar (`public/kapaklar/renkli-balon-atisi.webp` 720x480, `renkli-balon-atisi-kare.webp` 640x640, her biri 60 KB altında) ve menü simgesi (`public/sprites/atis.webp` 400x400, saydam). Şimdikiler geçici.
+- PR 17, 18 ve 20 ile dil dosyalarında, `catalog.js` ve testlerde çakışabilir; iki tarafın satırları da kalmalı.
+- **Rapor:** Aynı renkten balonları nişan alıp patlatma oyunu denemeye hazır, canlı site değişmedi.
