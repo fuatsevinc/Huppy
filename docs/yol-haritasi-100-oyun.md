@@ -96,9 +96,9 @@ Sitede ziyaret ölçülmüyor, yani neyin sevildiğini henüz bilmiyoruz. Bu ilk
 |---|---|---|
 | Mevcut 15 | 6 Balon patlat, 8 Meyve kes, 7 Yakala, 9 Köstebek, 2 Kaleci, 11 Hava tenisi, 10 Top sektir, 1 Ayakla top sektir, 3 Zıpla ve eğil, 5 Poz ver, 12 Bateri, 13 Piyano, 22 Ritim yağmuru, 15 Renk hafızası, 16 Taş kağıt makas | Telefonda ve çocuklarla dene, zorluk ve ilk 10 saniyeyi düzelt |
 | Yeni, birinci 7 | 90 Köpük patlat, 27 Şekil yerleştir, 23 Sayı balonları, 61 Havada harf çiz, 68 Kayıp oyuncaklar, 83 Eşini bul, 78 Üçlü sıra | Yaz, aynı denemeden geçir |
-| Yeni, ikinci 3 | 84 Hava hokeyi, 91 Boyama kitabı, 72 Farkı bul | Yaz, aynı denemeden geçir |
+| Yeni, ikinci 3 | 53 Röntgen merceği (deneme sürümü hazır), 84 Hava hokeyi, 91 Boyama kitabı | Yaz, aynı denemeden geçir |
 
-- 24, 36 ve 87 aşama 1'den vitrin sonrasına kalır.
+- 24, 36, 72 ve 87 vitrin sonrasına kalır.
 - Bir vitrin oyunu denemede sevilmezse yerine başka bir numara girer, vitrin 25 kalır.
 - Vitrin bitmeden yeni oyun ailesine başlanmaz. İçerik, resim ve çeviri hazırlığı sürebilir.
 
@@ -355,7 +355,7 @@ Fuat'ın önerisi (22 Aralık 2026): çocuğun kendi görüntüsünde güldüren
 - **Gerçek röntgen değildir:** Ekranda "Bu bir çizim, gerçek içini göstermez" yazar. Sağlık yorumu yapılmaz.
 - **Teknik sıra:** 53 önce yalnızca elle başlar, çünkü el noktaları motorda var. Gövde için beden takibi de var. 77 yalnızca renk değişimi ister. 93 yüz modeli gerektirir, en sona kalır.
 - 51, 52, 53, 77 ve 93'ün önceki fikirleri bunlarla değişti, toplam 100 kaldı. İskelet yapbozu 53'ün ikinci bölümü olabilir.
-- **Öneri:** 53 vitrindeki 25'e girsin, 72 Farkı bul vitrin sonrasına kalsın. Karar Fuat'ın.
+- **Fuat onayladı (22 Aralık 2026):** 53 vitrindeki 25'e girdi, 72 Farkı bul vitrin sonrasına kaldı.
 
 ## 6. Misafir oyun, üyelik ve skor geçmişi
 
