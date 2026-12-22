@@ -59,6 +59,7 @@ export default {
       ball: 'Tippe von unten an den Ball, er darf nicht fallen',
       mole: 'Tippe auf den Maulwurf, aber nicht auf den Igel',
       pong: 'Bewege den Schläger mit dem Finger oder den Pfeiltasten',
+      quiz: 'Tippe auf den Ballon mit der richtigen Antwort',
       simon: 'Tippe die Farben in derselben Reihenfolge an',
       rps: 'Tippe auf Stein, Papier oder Schere',
       beat: 'Tippe auf den Ring, wenn die Kugel ankommt',
@@ -87,6 +88,7 @@ export default {
     modes: 'Wie spielen wir?', version: 'Version: {name}', film: 'Spielen und filmen', filmEnd: 'Video beenden und teilen', bothHands: 'Zeig beide Hände und nimm das Instrument', otherHand: 'Zeig auch die andere Hand', tuneDone: 'Bravo, gern noch mal von vorn', perfect: 'Perfekt', good: 'Gut',
     songs: { jingle: 'Jingle Bells', nese: 'Ode an die Freude', yildiz: 'Funkel, funkel, kleiner Stern', saints: 'When the Saints', elise: 'Für Elise', turk: 'Türkischer Marsch', cancan: 'Cancan', jacques: 'Bruder Jakob' },
     versions: {
+      quiz: { say: 'Zählen', topla: 'Plus', cikar: 'Minus', carp: 'Mal' },
       aim: { kolay: 'Leicht', orta: 'Mittel', zor: 'Schwer' },
       sax: { title: 'Dein Saxofon', alto: 'Gold', soprano: 'Silber, hoher Klang', bariton: 'Lila, tiefer Klang', serbest: 'Frei spielen', gercek: 'Echte Griffe' },
       trumpet: { title: 'Deine Trompete', altin: 'Gold', gumus: 'Silber, weicher Klang', kirmizi: 'Rot, heller Klang', serbest: 'Frei spielen', gercek: 'Echte Ventile' },
@@ -244,6 +246,12 @@ export default {
       about: 'Schleim auf dem Bildschirm, der sich wie echter verhält. Zieh ihn mit beiden Händen auseinander, verteil ihn mit der Handfläche, sammle ihn mit der Faust ein und wirf ihn. Auf deiner offenen Hand fließt er langsam zwischen den Fingern durch. Ohne Zeit, ohne Punkte, ohne Verlieren.',
       steps: ['Halte die Hand über den Schleim und mach eine Faust. Der Schleim klebt an deiner Hand.', 'Halte ihn mit beiden Händen und zieh sie auseinander, dann dehnt er sich. Hol schnell aus und öffne die Hand, dann fliegt er.', 'Heb den Schleim hoch, halte die andere Hand offen darunter und lass los. Er fließt langsam über deine Hand.'],
       tips: ['Mit Daumen und Zeigefinger kannst du auch ein kleines Stück herausziehen.', 'An den Rand geworfener Schleim bleibt kleben und rutscht dann langsam herunter.', 'Dehnbarer Schleim zieht Fäden, flüssiger verteilt sich wie Wasser, hüpfender springt wie ein Ball.'],
+    },
+    quiz: {
+      name: 'Zahlenballons', how: 'Lass den Ballon mit der richtigen Antwort platzen',
+      about: 'Oben steht eine Aufgabe und Ballons mit Zahlen steigen auf. Finde die richtige Zahl und lass diesen Ballon platzen. Kleinere Kinder zählen Obst, größere rechnen plus, minus oder mal.',
+      steps: ['Wähle, was du üben willst: zählen, plus, minus oder mal.', 'Schau dir die Aufgabe oben an und rechne im Kopf.', 'Halte den Zeigefinger kurz auf den richtigen Ballon. Ist der Ring voll, platzt er. Ohne Kamera reicht ein Tippen.', 'Löse in 60 Sekunden so viele Aufgaben, wie du kannst.'],
+      tips: ['Lass dir Zeit: Die Ballons verschwinden nicht, sie kommen von unten wieder.', 'Ein falscher Ballon kostet keine Punkte und du siehst die richtige Antwort.', 'Nach je fünf richtigen Antworten werden die Aufgaben etwas schwerer.', 'Fünf richtige Antworten in Folge bringen 2 Punkte extra.'],
     },
     simon: {
       name: 'Farben merken', how: 'Wiederhol die Farben in der gleichen Reihenfolge',

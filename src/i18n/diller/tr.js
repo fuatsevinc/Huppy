@@ -61,6 +61,7 @@ export default {
       ball: 'Topa alttan dokun, yere düşürme',
       mole: 'Çıkan köstebeğe dokun, kirpiye dokunma',
       pong: 'Raketi parmağınla ya da ok tuşlarıyla götür',
+      quiz: 'Doğru cevabı taşıyan balona dokun',
       simon: 'Yanan renklere aynı sırayla dokun',
       rps: 'Taşa, kağıda ya da makasa dokun',
       beat: 'Top halkaya gelince halkaya dokun',
@@ -89,6 +90,7 @@ export default {
     modes: 'Nasıl oynayalım?', version: 'Sürüm: {name}', film: 'Videoya çekerek oyna', filmEnd: 'Videoyu bitir ve paylaş', bothHands: 'İki elini göster, çalgıyı tut', otherHand: 'Öbür elini de göster', tuneDone: 'Bravo, baştan çalabilirsin', perfect: 'Harika', good: 'Güzel',
     songs: { jingle: 'Jingle Bells', nese: 'Neşeye övgü', yildiz: 'Küçük yıldız', saints: 'When the Saints', elise: 'Für Elise', turk: 'Türk Marşı', cancan: 'Kankan', jacques: 'Frère Jacques' },
     versions: {
+      quiz: { say: 'Say', topla: 'Topla', cikar: 'Çıkar', carp: 'Çarp' },
       aim: { kolay: 'Kolay', orta: 'Orta', zor: 'Zor' },
       sax: { title: 'Saksafonun', alto: 'Altın', soprano: 'Gümüş, ince ses', bariton: 'Mor, kalın ses', serbest: 'Serbest çal', gercek: 'Gerçek parmaklar' },
       trumpet: { title: 'Trompetin', altin: 'Altın', gumus: 'Gümüş, yumuşak ses', kirmizi: 'Kırmızı, parlak ses', serbest: 'Serbest çal', gercek: 'Gerçek pistonlar' },
@@ -246,6 +248,12 @@ export default {
       about: 'Ekranda gerçek gibi davranan bir slime. İki elinle çekip uzat, avucunla yay, yumruğunla topla, havaya fırlat. Açık elinin üstüne bırakırsan parmaklarının arasından yavaş yavaş akar. Süre, puan ve kaybetmek yok.',
       steps: ['Elini slime’ın üstüne getir ve yumruğunu kapat, slime eline yapışır.', 'İki elinle tutup ellerini ayır, slime uzar. Hızlı savurup elini açarsan uçar.', 'Slime’ı kaldır, öbür elini altında açık tut ve bırak. Elinin üstünden yavaşça akar.'],
       tips: ['Başparmağınla işaret parmağını birleştirirsen küçük bir parça da çekebilirsin.', 'Kenara fırlattığın slime orada yapışır, sonra ağır ağır aşağı kayar.', 'Sünen slime ip gibi uzar, akışkan olan su gibi yayılır, zıplayan top gibi seker.'],
+    },
+    quiz: {
+      name: 'Sayı balonları', how: 'Sorunun cevabını taşıyan balonu patlat',
+      about: 'Yukarıda bir soru çıkar, balonlar sayılarla yükselir. Doğru sayıyı bulup o balonu patlatırsın. Küçükler meyveleri sayar, büyükler toplar, çıkarır ya da çarpar.',
+      steps: ['Ne yapmak istediğini seç: say, topla, çıkar ya da çarp.', 'Yukarıdaki soruya bak, cevabı aklından bul.', 'İşaret parmağını doğru balonun üstünde kısa süre tut, halka dolunca patlar. Kamerasız oynarken dokunman yeter.', '60 saniye dolmadan olabildiğince çok soruyu bil.'],
+      tips: ['Acele etme: balonlar kaçmaz, tepeye varan alttan yeniden gelir.', 'Yanlış balona dokunursan puanın gitmez, doğru cevabı görürsün.', 'Her beş doğru cevapta sorular biraz zorlaşır.', 'Üst üste beş doğru cevap 2 puan ekler.'],
     },
     simon: {
       name: 'Renk hafızası', how: 'Yanan renkleri aynı sırayla tekrarla',

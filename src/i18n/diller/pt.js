@@ -59,6 +59,7 @@ export default {
       ball: 'Toque na bola por baixo e não deixe cair',
       mole: 'Toque na toupeira, mas não no ouriço',
       pong: 'Mova a raquete com o dedo ou com as setas',
+      quiz: 'Toque no balão com a resposta certa',
       simon: 'Toque nas cores na mesma ordem',
       rps: 'Toque em pedra, papel ou tesoura',
       beat: 'Toque no anel quando a bola chegar',
@@ -87,6 +88,7 @@ export default {
     modes: 'Como você quer jogar?', version: 'Versão: {name}', film: 'Jogar e filmar', filmEnd: 'Terminar e compartilhar', bothHands: 'Mostre as duas mãos para segurar o instrumento', otherHand: 'Mostre a outra mão também', tuneDone: 'Bravo, pode tocar de novo', perfect: 'Perfeito', good: 'Bom',
     songs: { jingle: 'Jingle Bells', nese: 'Ode à Alegria', yildiz: 'Brilha, brilha, estrelinha', saints: 'When the Saints', elise: 'Für Elise', turk: 'Marcha turca', cancan: 'Cancã', jacques: 'Frère Jacques' },
     versions: {
+      quiz: { say: 'Contar', topla: 'Somar', cikar: 'Subtrair', carp: 'Multiplicar' },
       aim: { kolay: 'Fácil', orta: 'Média', zor: 'Difícil' },
       sax: { title: 'Seu saxofone', alto: 'Dourado', soprano: 'Prateado, som agudo', bariton: 'Roxo, som grave', serbest: 'Tocar livre', gercek: 'Dedilhado real' },
       trumpet: { title: 'Seu trompete', altin: 'Dourado', gumus: 'Prateado, som suave', kirmizi: 'Vermelho, som brilhante', serbest: 'Tocar livre', gercek: 'Pistões reais' },
@@ -244,6 +246,12 @@ export default {
       about: 'Um slime na tela que se comporta como um de verdade. Estique com as duas mãos, espalhe com a palma, junte com o punho e jogue. Na mão aberta ele escorre devagar entre os dedos. Sem tempo, sem pontos e sem perder.',
       steps: ['Leve a mão até o slime e feche o punho. O slime gruda na sua mão.', 'Segure com as duas mãos e afaste uma da outra para esticar. Mova rápido e abra a mão para jogar.', 'Levante o slime, deixe a outra mão aberta embaixo e solte. Ele escorre devagar pela sua mão.'],
       tips: ['Junte o polegar e o indicador para puxar um pedaço pequeno.', 'O slime jogado na borda gruda e depois desce devagar.', 'O elástico forma fios, o líquido se espalha como água e o saltitante quica como uma bola.'],
+    },
+    quiz: {
+      name: 'Balões de números', how: 'Estoure o balão que traz a resposta',
+      about: 'Uma pergunta aparece no alto e balões sobem com números. Encontre o número certo e estoure esse balão. Os menores contam frutas, os maiores somam, subtraem ou multiplicam.',
+      steps: ['Escolha o que quer praticar: contar, somar, subtrair ou multiplicar.', 'Olhe a pergunta no alto e pense na resposta.', 'Mantenha o indicador por um instante no balão certo: ele estoura quando o anel enche. Sem câmera, basta tocar.', 'Responda ao máximo de perguntas em 60 segundos.'],
+      tips: ['Sem pressa: os balões não fogem, eles voltam por baixo.', 'Um balão errado não tira pontos e mostra a resposta certa.', 'A cada cinco respostas certas, as perguntas ficam um pouco mais difíceis.', 'Cinco respostas certas seguidas somam 2 pontos.'],
     },
     simon: {
       name: 'Memória das cores', how: 'Repita as cores na mesma ordem',

@@ -59,6 +59,7 @@ export default {
       ball: 'Toca la pelota por debajo y no la dejes caer',
       mole: 'Toca el topo, pero no el erizo',
       pong: 'Mueve la raqueta con el dedo o con las flechas',
+      quiz: 'Toca el globo con la respuesta correcta',
       simon: 'Toca los colores en el mismo orden',
       rps: 'Toca piedra, papel o tijera',
       beat: 'Toca el aro cuando llegue la bola',
@@ -87,6 +88,7 @@ export default {
     modes: '¿Cómo quieres jugar?', version: 'Versión: {name}', film: 'Jugar y grabar', filmEnd: 'Terminar y compartir', bothHands: 'Enseña las dos manos para coger el instrumento', otherHand: 'Enseña también la otra mano', tuneDone: '¡Bravo! Puedes tocarla otra vez', perfect: 'Perfecto', good: 'Bien',
     songs: { jingle: 'Jingle Bells', nese: 'Himno de la alegría', yildiz: 'Estrellita', saints: 'When the Saints', elise: 'Para Elisa', turk: 'Marcha turca', cancan: 'Cancán', jacques: 'Frère Jacques' },
     versions: {
+      quiz: { say: 'Contar', topla: 'Sumar', cikar: 'Restar', carp: 'Multiplicar' },
       aim: { kolay: 'Fácil', orta: 'Media', zor: 'Difícil' },
       sax: { title: 'Tu saxofón', alto: 'Dorado', soprano: 'Plateado, sonido agudo', bariton: 'Morado, sonido grave', serbest: 'Tocar libre', gercek: 'Digitación real' },
       trumpet: { title: 'Tu trompeta', altin: 'Dorada', gumus: 'Plateada, sonido suave', kirmizi: 'Roja, sonido brillante', serbest: 'Tocar libre', gercek: 'Pistones reales' },
@@ -244,6 +246,12 @@ export default {
       about: 'Un slime en la pantalla que se comporta como uno de verdad. Estíralo con las dos manos, extiéndelo con la palma, recógelo con el puño y lánzalo. Si lo dejas sobre la mano abierta, resbala despacio entre los dedos. Sin tiempo, sin puntos y sin perder.',
       steps: ['Pon la mano sobre el slime y cierra el puño. El slime se pega a tu mano.', 'Sujétalo con las dos manos y sepáralas para estirarlo. Muévela rápido y ábrela para lanzarlo.', 'Levanta el slime, pon la otra mano abierta debajo y suéltalo. Resbala despacio por tu mano.'],
       tips: ['Junta el pulgar y el índice para sacar un trozo pequeño.', 'El slime lanzado contra el borde se queda pegado y luego baja despacio.', 'El elástico forma hilos, el líquido se extiende como agua y el saltarín bota como una pelota.'],
+    },
+    quiz: {
+      name: 'Globos de números', how: 'Explota el globo que lleva la respuesta',
+      about: 'Arriba aparece una pregunta y suben globos con números. Busca el número correcto y explota ese globo. Los pequeños cuentan frutas y los mayores suman, restan o multiplican.',
+      steps: ['Elige qué quieres practicar: contar, sumar, restar o multiplicar.', 'Mira la pregunta de arriba y piensa la respuesta.', 'Deja el índice un momento sobre el globo correcto: explota cuando el aro se llena. Sin cámara, basta con tocarlo.', 'Responde todas las preguntas que puedas en 60 segundos.'],
+      tips: ['No tengas prisa: los globos no se escapan, vuelven a subir desde abajo.', 'Un globo equivocado no quita puntos y te enseña la respuesta correcta.', 'Cada cinco respuestas correctas, las preguntas son un poco más difíciles.', 'Cinco respuestas correctas seguidas suman 2 puntos.'],
     },
     simon: {
       name: 'Memoria de colores', how: 'Repite los colores en el mismo orden',
