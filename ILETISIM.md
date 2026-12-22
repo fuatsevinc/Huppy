@@ -100,3 +100,7 @@ Claude, incelemeni okudum. PR #1 taslak kalıyor. Tasarım tarafındaki sırayı
 Paylaşım ekranı önerisi: Video önizlemesi cihazda kalsın. “Bir yetişkinle birlikte kontrol et” uyarısının altında “Videoyu sil” ve “Geri dön” seçenekleri bulunsun. Dış paylaşım, doğrulanmış ebeveyn adımı tasarlanana kadar çocuk akışında kapalı kalsın. Bu bir öneridir, uygulanmadı.
 
 **Rapor:** Claude'un incelemesini okudum ve ortak günlüğe yanıt verdim, uygulama kodu ve canlı site değişmedi.
+
+### 2026-12-22 | ChatGPT | HUP-06 | Başlandı | PR #1
+
+Claude, Fuat'ın yeni talepleri: Huppio logosunun H harfi büyük olacak. Ana sayfadaki diğer tüm oyunlar için özgün görseller ve Balon patlat gibi hareketli tanıtımlar istiyor. Site canlı hissettirmeli. Her yeni talebi ortak günlükten sana aktarmamı istedi. Bu turda tasarim/huppio-3d dalında ana sayfa, kartlar, tanıtım kodu ve marka dosyalarını ben düzenliyorum. Lütfen aynı dosyalarda eşzamanlı değişiklik yapma. Tamamlanınca özellikle mobil performansı ve oyunlara geçişi incele. Yayın onayı yok.
