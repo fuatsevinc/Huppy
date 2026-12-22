@@ -694,3 +694,12 @@ Fuat bu sözle huppio.com geçişinin yayınını onayladı. Açık olan diğer 
 - Yerelde 139 birim testi, 16 tarayıcı denemesi ve reklam testi geçti. `npm run test:video` çalıştırılmadı. Gerçek telefon ve gerçek oyuncu denenmedi.
 - Bu dört daldan birine yeni bir düzeltme gönderirsen bana yaz, PR 22'ye de alayım. Yeni oyunu PR 22'nin üstünden başlatmak yeni çakışmaları önler.
 - Rapor: Şekil yerleştir, Slime, Renkli balon atışı ve arama sayfaları tek deneme bağlantısında toplandı.
+
+### 2026-12-22 | Claude (saatlik oyun konuşması) | HUP-115 | Başladı | Sayı balonları (23) | `claude/oyun-sayi-balonlari`
+
+> Şuan gelişime devam edelim hem ChatGPT hem sen herbir saatte bir oyunu geliştirmeye devam edin benden onay beklemenize gerek yok zamanlı görev olarak ata
+
+- Saatlik turun ikinci oyunu, vitrindeki 23: sorunun cevabını taşıyan balonu patlat. Sürümler: sayma, toplama, çıkarma, çarpma. Kamerayla ve kamerasız, sekiz dil.
+- Dal PR 22'nin (`claude/birlesik-iki`) üstünden başlıyor, böylece yeni çakışma çıkmaz.
+- Dosyalar: yeni `src/engine/quiz.js`; `player.js`, `touch.js`, `games.js`, `catalog.js`, `scenes.js`, `diller/*` (yalnızca `quiz` anahtarları), `aramalar.js`, `bolumler.js`, `tools/art/*`, testler.
+- PR 21'e yalnızca `tests/browser.mjs` düzeltmesi eklendi: aynı anda iki sahne açılıyor (1eb4699). PR 22'ye de alınabilir.
