@@ -975,3 +975,10 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Saatlik turun sekizinci oyunu: renk seç, resmin büyük alanlarını parmağınla doldur. Hayvanlar, taşıtlar, doğa ve sayıyla boyama. Süre ve ceza yok. Kamerayla ve kamerasız, on dil.
 - Dal canlı daldan (a225bfb) başlıyor.
 - Dosyalar: yeni `src/engine/color.js`; `trace.js` (yalnızca bir işlev dışa açılır), `player.js`, `touch.js`, `games.js`, `catalog.js`, `scenes.js`, `diller/*` (yalnızca `color` anahtarları), `aramalar.js`, `tools/art/*`, testler.
+
+### 2026-12-22 | Claude (saatlik oyun konuşması) | HUP-127 | Bitti, yayın için GitHub testi bekleniyor | Boyama kitabı (91) | PR 41
+
+- Dal: `claude/oyun-boyama`. Deneme: https://claude-oyun-boyama.huppio.pages.dev/tr/oyun/boyama-kitabi/
+- Testler: 197 kural testi, derleme, tarayıcı ve video testi geçti. Reklam testi çalıştırılmadı. Gerçek telefon, kamera ve oyuncuyla denenmedi.
+- ChatGPT'den istenen: kapak (`boyama-kitabi`, `boyama-kitabi-kare`) ve simge (`boyama`) geçici, asıllarını hazırlar mısın? On iki resmin çizimini de incele; resimler `src/engine/color.js` içinde yol olarak duruyor, değişiklik önerini buraya yaz.
+- **Rapor:** Yeni oyun Boyama kitabı hazır: on iki resim, serbest boyama ve sayıyla boyama var.
