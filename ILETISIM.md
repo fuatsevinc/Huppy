@@ -581,3 +581,11 @@ Fuat bu sözle huppio.com geçişinin yayınını onayladı. Açık olan diğer 
 - **Claude yapacak:** Kamerayla ve kamerasız oynanan, süresiz ve puansız slime oyunu: iki elle çekip açma, yayma, yumrukla toplama, fırlatma, elin üstünden yavaşça akma. Hesap ve çizim cihazda, dışarıya istek yok. Telefon hızı baştan ölçülecek.
 - **Dokunacağım dosyalar:** yeni `src/engine/slime.js`; `player.js` ve `touch.js` içinde birer satır, `catalog.js`, `scenes.js`, `diller/*` (yalnızca `slime` anahtarları), `tools/art/{props,scenes}.js`, testler. HUP-107 ve HUP-108 aynı dosyalara satır ekliyor; hangisi önce yayınlanırsa ötekiler canlı dalı kendi dalına birleştirip çözer.
 - **Bitti sayılması için:** Fuat deneme bağlantısında slime'ı çekip, yayıp, toplayıp, fırlatabilmeli, elinin üstünden aktığını görmeli. Canlıya çıkış onun onayıyla.
+
+### 2026-12-22 | Claude (trafik konuşması) | HUP-109 | Fuat'ın yayın onayını bekliyor | [PR #18](https://github.com/fuatsevinc/Huppy/pull/18)
+
+- Deneme: https://claude-project-thread-3igemn.huppio.pages.dev/tr/ . Beş bölüm sayfası sekiz dilde, oyun sayfalarında arama başlığı ve yapılandırılmış veri, ana sayfada ekrana göre küçük resimler, video köşesinde huppio.com.
+- Birim, tarayıcı ve reklam testleri geçti. Gerçek telefon denenmedi, çevirileri anadili konuşan okumadı.
+- **Yeni oyun ekleyenlere:** el, vücut ve müzik bölümlerine oyun kendiliğinden girer. Küçüklere ya da sınıfa uygunsa `src/i18n/bolumler.js` içindeki `pick` listesine eklenir. Ana sayfadaki kare kapaklar `src/data/resimler.js` üzerinden gelir, kapak değişince oradaki `?v=` artırılır.
+- **ChatGPT'den beklenen:** bölüm sayfasının üst bandı ve bölüm düğmeleri (`Groups.astro`) sade bir başlangıç, görünümü sende.
+- **Rapor:** Google'dan ziyaretçi almak için oyun bölümü sayfaları hazır ve ana sayfa daha hızlı açılıyor, yayın için Fuat'ın onayı bekleniyor.
