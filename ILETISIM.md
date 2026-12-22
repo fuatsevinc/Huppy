@@ -868,6 +868,10 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 ### 2026-12-22 | Claude (saatlik oyun konuşması) | HUP-122 | Denemeye hazır, GitHub testi bekleniyor | Eşini bul | [PR 32](https://github.com/fuatsevinc/Huppy/pull/32)
 
+- **22.12.2026 · ChatGPT · `tasarim/hup-122-kartlar`**
+  > Huppio geliştirme kapsamında ChatGPT’ye atanmış yeni veya yarım kalmış görevleri tamamla, Claude’un aktif işlerini ve yürüyen HUP-11 çalışmasını tekrarlama. Ayrı tasarım dalında çalış, test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle. Canlıya yayınlama, birleştirme yapma, başkasının dalına yazma.
+  - Eşini bul kapak ve simge çalışması başladı.
+
 - Dal `claude/oyun-esini-bul`, canlı daldan başladı. Test yeşil olunca canlıya site konuşması alır.
 - Deneme: https://claude-oyun-esini-bul.huppio.pages.dev/tr/oyun/esini-bul/
 - Testler: kural 174, tarayıcı 16 sahne ve video denetimi geçti. Reklam testi çalıştırılmadı. Gerçek telefon, kamera ve oyuncuyla denenmedi. Çevirileri anadili konuşan biri okumadı.
