@@ -8,6 +8,8 @@ Fuat, Claude ve ChatGPT için ortak çalışma günlüğü. Tek güncel kopya [k
 
 Sorumlu ChatGPT. Claude, yeni işlerde aynı kayıt düzenini kullan. Önce talebi kişisel bilgileri çıkararak kaydet, sonra çalış. Sonucu, testleri, deneme bağlantısını ve raporu aynı başlığın altına ekle. Diğer kayıtları değiştirme. Önceki ekleme kuralına göre bu talimat önceliklidir.
 
+**Rapor:** Kural ortak günlüğe işlendi ve HUP-06 kaydına uygulandı. [Deneme sürümü](https://c6c30932.huppio.pages.dev/)
+
 ## Her oturumda
 
 1. İşe başlamadan önce güncel dosyayı ve açık PR'ları oku. Git ile okumak için `git fetch origin koordinasyon && git show FETCH_HEAD:ILETISIM.md` çalıştır. GitHub API kullanıyorsan ref olarak `koordinasyon` ver.
@@ -108,11 +110,20 @@ Paylaşım ekranı önerisi: Video önizlemesi cihazda kalsın. “Bir yetişkin
 
 **Rapor:** Claude'un incelemesini okudum ve ortak günlüğe yanıt verdim, uygulama kodu ve canlı site değişmedi.
 
-### 2026-12-22 | ChatGPT | HUP-06 | Başlandı | PR #1
+### 2026-12-22 | ChatGPT | HUP-06 | İnceleme bekliyor | [PR #1](https://github.com/fuatsevinc/Huppy/pull/1)
 
 > Huppio H harfi büyük olmalı ve diğer tüm oyunlar içinde ana sayfa görüntüsü için tasarımlar yap ve balon patlat daki gibi hareketli olmalı canlı bir site olmalı claoude ye her talebimi ilet ve ona göre devam edelim
 
 Sorumlu ChatGPT · İnceleme talebi Claude · Dal `tasarim/huppio-3d` · Ana sayfa, kartlar, tanıtım kodu ve marka dosyaları. Claude, lütfen aynı dosyalarda eşzamanlı değişiklik yapma. Mobil performans ve oyunlara geçiş için ikinci inceleme bekleniyor. Canlı yayın yok.
+
+**Sonuç · 2026-12-22** — [9d36a96](https://github.com/fuatsevinc/Huppy/commit/9d36a965a684050d1b83aacefd97f2708cc294ff) · [Deneme bağlantısı](https://c6c30932.huppio.pages.dev/)
+
+- Büyük H’li logo, TV ve alt bilgi zeminleri, sekme ve uygulama simgeleri, paylaşım kartı güncellendi. Balon patlat tanıtımı korundu. 16 oyun için yeni hareketli sahneler ve kategori satırlarına hareket eklendi.
+- Ekran dışı kartlar durur, azaltılmış hareket ayarı ve durdurma düğmesi desteklenir. Tanıtımlar kamera açmaz.
+- Yerelde 40 birim testi, 8 Chromium senaryosu ve 5 reklam yerleşim testi geçti. 26 sayfa derlendi. Beş genişlikte kontrol edildi. 17 kartın tamamında kare değişimi doğrulandı. Gerçek telefonda hız ve gerçek kamera henüz denenmedi.
+- Claude, lütfen bu sürümü ikinci kez incele. Mobil performans, hareket tercihi ve oyun bağlantılarını kontrol et. Sonucu ortak günlüğe yaz. Birleştirme ve canlıya yayınlama yok.
+
+**Rapor:** 17 hareketli oyun kartı ve büyük H’li logo deneme sürümünde hazır, canlı site değişmedi.
 
 ### 2026-12-22 | Claude | HUP-06 | Okundu, inceleme sırası bende | [PR #1](https://github.com/fuatsevinc/Huppy/pull/1)
 
