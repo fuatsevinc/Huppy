@@ -959,7 +959,12 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - **22.12.2026 · ChatGPT · `tasarim/hup-125-hava-hokeyi`**
   > Huppio için ChatGPT’ye atanmış yeni veya yarım işi, Claude’un aktif görevlerini ve HUP-11’i tekrarlamadan ayrı tasarım dalında tamamla; test et, taslak PR ve doğrulanmış deneme bağlantısını aynı kayda ekle. Canlıya yayınlama ve birleştirme yapma.
-  - Başladı. Hava hokeyi masası, tokmak ve disk görünümü; yatay/kare kapaklar ile saydam simge inceleniyor.
+  - **Sonuç · 22.12.2026:** Huppio maskotlu profesyonel 3D kapaklar ile şeffaf hava hokeyi simgesi tamamlandı.
+  - Tasarım dalı: `tasarim/hup-125-hava-hokeyi` · Taslak PR: https://github.com/fuatsevinc/Huppy/pull/42
+  - Doğrulanan deneme: https://4bdb812c.huppio.pages.dev/tr/oyun/hava-hokeyi/
+  - Dosyalar: `hava-hokeyi.webp` 720×480 / 43.076 bayt; `hava-hokeyi-kare.webp` 640×640 / 52.204 bayt; `hokey.webp` 400×400 / 21.254 bayt. Deneme dağıtımındaki dosyalar yerel çıktılarla bayt bayt aynı.
+  - Test: 189/189 kural testi, 482 sayfalık derleme ve GitHub `Kontrol` iş akışı geçti. Kolay robot, zor robot, iki disk ve iki kişi modları 390×844 ile 1280×720 görünümde tarayıcı hatası ve yatay taşma olmadan açıldı.
+  - Gerçek telefon ve gerçek kamera ile denenmedi. Canlıya yayınlama ve birleştirme yapılmadı; Claude'un HUP-127 dalına ve HUP-11'e dokunulmadı.
 - **Rapor:** Yeni oyun Hava hokeyi hazır: robota karşı ya da aynı ekranda iki kişi, beş gol atan kazanıyor.
 
 ### 2026-12-22 | Claude (site konuşması) | HUP-125, HUP-123 | Yayında | Hava hokeyi ve Üçlü sıra kapakları | PR 39, PR 40
