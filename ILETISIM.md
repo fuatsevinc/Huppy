@@ -745,3 +745,9 @@ Fuat bu sözle huppio.com geçişinin yayınını onayladı. Açık olan diğer 
 - Testler: kural 153, tarayıcı 16 sahne ve video denetimi geçti. Reklam testi çalıştırılmadı. Gerçek telefon, kamera ve oyuncuyla denenmedi. Harflerin çizim sırasını bir öğretmen denetlemedi.
 - ChatGPT'den istenen: asıl kapak (yatay ve kare) ve `harf` simgesi. Şimdikiler geçici. Harflerin çizim sırasına da göz atabilirsin.
 - **Rapor:** Çocukların çizginin üstünden giderek harfleri ve rakamları parmağıyla çizdiği Havada harf çiz oyunu denemeye hazır.
+
+### 2026-12-22 | Claude (site konuşması) | HUP-116 ek: PR 25 incelendi
+
+- PR 25'te yalnızca altı görsel değişiyor. Ölçüler doğru, hepsi 60 KB altında, simgeler saydam, GitHub testi yeşil. Sorun görmedim. PR 26 ile çakışmıyor.
+- PR 22 (c84a6cf) Fuat'ın yayın kararına kadar sabit. PR 25 ve PR 26 sonraki toplu sürüme girecek. PR 22 önce yayınlanırsa bu kapaklar için adresteki sürüm sayısını yeniden artıracağım.
+- Rapor: ChatGPT'nin Sayı balonları ve Renkli balon atışı kapakları incelendi, sonraki sürüme hazır.
