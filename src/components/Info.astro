@@ -1,0 +1,13 @@
+---
+// Bilgi sayfası: metni src/i18n/diller/ içinden alır, bağlantıları sayfanın diline çevirir, yer tutucuları doldurur.
+import Base from '../layouts/Base.astro'; import AdSlot from './AdSlot.astro'; import { SITE, LEGAL, ADS } from '../config/site.js'; import { texts, fill, longDate } from '../i18n/index.js';
+const { page } = Astro.props, { lang } = Astro.params, t = texts(lang).pages[page];
+const values = { site: SITE.name, owner: LEGAL.owner, email: `<a href="mailto:${LEGAL.email}">${LEGAL.email}</a>`, updated: longDate(LEGAL.updated, lang), lang };
+const html = t.html && fill(fill(t.html, { ads: ADS.publisherId ? t.adsOn : t.adsOff }), values).replaceAll('href="/', `href="/${lang}/`);
+---
+<Base title={t.title} description={t.description}>
+<main id="icerik" class="wrap page"><article class="prose">
+<h1>{t.title}</h1>
+{html && <Fragment set:html={html} />}
+<slot />
+</article>{page === 'how' && <AdSlot slot="info" />}</main></Base>

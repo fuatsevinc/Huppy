@@ -24,7 +24,9 @@ Kamera yalnızca `localhost` ya da `https` adreslerde açılır.
 | Yer | İçinde ne var |
 |---|---|
 | `src/config/site.js` | Sitenin adı, adresi, reklam ve işletme bilgileri. İsim yalnızca burada değişir. |
-| `src/data/catalog.js` | Oyunların sayfa içeriği: adres, bölüm, anlatım, ipuçları |
+| `src/data/catalog.js` | Oyunların adresi, bölümü, rengi ve sırası |
+| `src/i18n/` | Sitenin ve oyunların bütün yazıları, dil dil; ülkeye göre dil seçimi |
+| `functions/` | Cloudflare'de çalışan dil yönlendirmesi |
 | `src/engine/` | Oyun motoru: kamera ve ekran (`player.js`), el takibi (`vision.js`), oyunlar (`games.js`, `more.js`), ses (`strings.js`), nesne boyama (`render.js`) |
 | `src/scripts/` | Reklam, çerez izni, kumandayla gezinme, ana sayfadaki tanıtım |
 | `src/pages/`, `src/components/` | Sayfalar ve ortak parçalar (Astro) |
@@ -32,6 +34,7 @@ Kamera yalnızca `localhost` ya da `https` adreslerde açılır.
 
 ## Belgeler
 
+- [Diller ve çeviri](docs/diller.md)
 - [Yeni oyun ekleme](docs/yeni-oyun.md)
 - [Yayınlama, reklam ve gizlilik](docs/yayin-ve-reklam.md)
 - [Televizyon yol haritası](docs/televizyon.md)

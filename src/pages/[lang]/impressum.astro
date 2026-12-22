@@ -1,0 +1,15 @@
+---
+// Almanya'da zorunlu künye. Alanlar: src/config/site.js. Boş alan yazılmaz; zorunlu olanları npm run yayin-kontrol denetler.
+import Info from '../../components/Info.astro'; import { LEGAL } from '../../config/site.js'; import { texts, langPaths } from '../../i18n/index.js';
+export const getStaticPaths = langPaths;
+const { lang } = Astro.params, t = texts(lang).pages.imprint, lines = (...a) => a.filter(Boolean).join('\n');
+const rows = [
+  ['Diensteanbieter', t.rows.owner, lines(LEGAL.owner, LEGAL.form)], ['Anschrift', t.rows.address, lines(LEGAL.street, LEGAL.city, LEGAL.country)], ['E-Mail', t.rows.email, LEGAL.email],
+  ['Vertreten durch', t.rows.representative, LEGAL.representative], ['Telefon', t.rows.phone, LEGAL.phone], ['Registereintrag', t.rows.register, LEGAL.register], ['USt-IdNr. / W-IdNr.', t.rows.vat, LEGAL.vatId],
+].filter(r => r[2]);
+---
+<Info page="imprint">
+<p><span lang="de">Angaben gemäß § 5 DDG.</span> {t.intro}</p>
+<dl>{rows.map(([de, own, v]) => <><dt><span lang="de">{de}</span>{de !== own && ` (${own})`}</dt><dd>{v.includes('@') ? <a href={`mailto:${v}`}>{v}</a> : v}</dd></>)}</dl>
+</Info>
+<style>dt{font-weight:600;margin-top:16px}dd{margin:2px 0 0;white-space:pre-line}</style>

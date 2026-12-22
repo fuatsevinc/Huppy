@@ -1,0 +1,6 @@
+---
+// Oyun motorunun yazıları, sayfanın dilinde. Okuyan: src/i18n/oyun.js
+import { playTexts } from '../i18n/index.js';
+const json = JSON.stringify(playTexts(Astro.params.lang)).replace(/</g, '\\u003c');
+---
+<script is:inline type="application/json" id="metinler" set:html={json} />

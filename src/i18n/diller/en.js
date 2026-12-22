@@ -1,0 +1,244 @@
+// İngilizce metinler. Anahtarların açıklaması tr.js içindedir.
+export default {
+  site: {
+    tagline: 'You are the controller',
+    title: 'games you play with your camera',
+    description: 'Free browser games you play by moving your hands in front of your camera. No download, no controller.',
+  },
+  ui: {
+    skip: 'Skip to content', mainMenu: 'Main menu', language: 'Language',
+    games: 'Games', tv: 'TV', how: 'How it works',
+    footNote: 'Your camera picture never leaves your device. Hand tracking runs inside your browser.',
+    allGames: 'All games', playOnTv: 'Play on TV', about: 'About and contact',
+    imprint: 'Legal notice', privacy: 'Privacy', cookies: 'Cookies', terms: 'Terms of use', cookiePrefs: 'Cookie settings',
+    consent: 'Cookie consent', consentText: 'The games are free and paid for by ads. If you accept, Google uses cookies to show ads. If you decline, no ads are loaded and the games work just the same. If you are under 16, a parent should make this choice.',
+    consentMore: 'Details', reject: 'Decline', accept: 'Accept',
+    ad: 'Advertisement', ads: 'Advertisements', adSample: 'Sample: an ad will appear here',
+    hero: 'Turn on your camera and play with your hands or your whole body. Free, nothing to download.',
+    motionStop: 'Stop motion', motionStart: 'Start motion',
+    featured: 'Featured games', featuredNote: 'The best ones to start with', back: 'Scroll back', forward: 'Scroll forward',
+    tvBand: 'Play with your whole body in front of the TV', tvBandText: 'Connect a computer with a camera to your TV and step back. Choose games from a distance with your hand or with the arrow keys.', tvBandButton: 'TV view',
+    start: 'Turn on camera and play', playName: 'Play {name}', free: 'Free play', seconds: '{n} seconds', lives: '{n} lives', wholeBody: 'Your whole body must be visible',
+    safe: 'Your picture stays on your device and is never sent to us.', howTo: 'How to play', tips: 'Tips', unseen: 'If the camera can’t see you',
+    unseenBody: 'Put the camera at hip height and step back two or three metres. Your head and feet must be in the picture. Light should come from in front of you, not from behind.',
+    unseenHand: 'Have the light in front of you, not behind you, and stay about an arm’s length from the camera. Your hand must be in the picture.',
+    moreHelp: 'More help', nextGame: 'Next game', platform: 'Web browser',
+    lost: 'Page not found', lostHead: 'This page doesn’t exist', lostText: 'The address may have changed. Try one of these:',
+  },
+  tv: {
+    description: 'Play camera games on your TV screen, from a distance with your hand or with the remote.',
+    head: 'Stand up, step back', lead: 'Stand two or three metres away so your whole body is visible. Press a picture to start that game. You can also turn on the camera and choose with your hand from a distance.',
+    open: 'Turn on camera', far: 'Played from a distance', near: 'Played close to the camera', connect: 'How do I connect my TV?',
+    steps: ['Connect a computer with a camera to your TV with an HDMI cable.', 'Open this page in the browser and make it full screen.', 'Place the camera above or below the TV so that it faces you.'],
+    note: 'On most TVs, the built-in browser can’t use a camera.',
+  },
+  play: {
+    again: 'Play again', other: 'Other game', clear: 'Clear', recStart: 'Start recording', recStop: 'Stop recording',
+    linesOn: 'Lines in video', linesOff: 'Lines hidden', linesOnNote: 'The hand lines and scales are also shown in the video.', linesOffNote: 'Only you can see the hand lines and scales.',
+    pick: 'Choose a game', pickNote: 'Tap, use the remote, or hold your finger over a game.', games: 'Games', close: 'Close', best: 'Your best: {n}',
+    mute: 'Mute sound', unmute: 'Turn sound on', full: 'Full screen', exit: 'Leave game',
+    share: 'Share', save: 'Download video', back: 'Back to game', social: 'Share on social media', upload: 'Upload here:',
+    camAsk: 'Asking for camera permission…', camNone: 'No camera was found on this device. Try a phone, tablet or computer with a camera.', camBusy: 'Another app is using the camera. Close it and try again.',
+    camFail: 'The camera could not be opened. Allow the camera from the address bar of your browser. If you opened the link inside an app, open it in Safari or Chrome.',
+    trackFirst: 'Loading motion tracking (first time only)…', preparing: 'Getting ready…', trackFail: 'Motion tracking could not be loaded. Check your connection and try again.', trackWait: 'Loading motion tracking…', loadFail: 'Could not load. Check your connection and choose the game again.',
+    objFail: 'Object recognition could not be loaded. You can still draw strings.', paintFail: 'Painting objects doesn’t work on this device, but you can draw strings.', objWait: 'Object recognition is loading, try again in a moment.', objMiss: 'I couldn’t pick out the object. Bring it closer and point at its middle.', objGone: 'The object left the picture.', sizeSet: 'Size locked.',
+    hintPoint: 'Point at an object with your index finger and wait', hintPinch: 'Pinch with both hands, pull apart and let go: draw a string in the air', hintScale: 'Choose the colour on the right and the size on the left', hintString: 'Tap the strings with your finger; point at an object or string for the scales', percent: '{n}%',
+    noRec: 'This browser doesn’t support video recording.', permit: 'If other people are in the video, ask them before you share it.', webm: 'This browser records WebM video, which some social media sites don’t accept. An up-to-date Safari or Chrome records MP4.',
+    shareFail: 'The share screen could not be opened, so the video was downloaded. You can pick it from inside the app to share it.', saved: 'Video downloaded.', savedOpen: 'Video downloaded. {name} opened in a new tab. Choose the video from your Downloads folder there.',
+    adBreak: 'Sample: the full-screen ad between games will appear here', adGo: 'Continue',
+    handShow: 'Show your hand to the camera', handWait: 'Show your hand, the game is waiting', level: 'Level {n}', missed: 'Missed', series: '{n} in a row!',
+    record: 'New record!', over: 'Game over', toStar: '{p} more for star {n}', allStars: 'All three stars are yours', longest: 'Longest streak: {n}',
+    notes: ['C', 'D', 'E', 'F', 'G', 'A', 'B'],
+    watch: 'Watch', turn: 'Your turn', rewatch: 'Watch again', bravo: 'Well done!',
+    rpsCount: ['Rock', 'Paper', 'Scissors', 'Show!'], rpsResult: ['Draw', 'You win!', 'You lose'], rpsHand: 'Show your hand', you: 'You', computer: 'Computer',
+    bodyLost: 'I can’t see you, come back', bodyFront: 'Stand in front of the camera', bodyFeet: 'Step back to show your feet', bodyHead: 'Step back to show your head', bodyRight: 'Move a little to the right', bodyLeft: 'Move a little to the left', bodyNear: 'Come a little closer', bodyGood: 'Great, stay there',
+    goal: 'Goal!', hit: 'You got hit!', jump: 'Jump', duck: 'Duck', goRight: 'Go right', goLeft: 'Go left', punch: 'Punch', kick: 'Kick',
+  },
+  categories: {
+    beden: { name: 'With your whole body', note: 'Stand up and step back two or three metres' },
+    hizli: { name: 'Fast games', note: 'Race the clock and save your lives' },
+    muzik: { name: 'Music in the air', note: 'Play without touching' },
+    zihin: { name: 'Think and create', note: 'Remember, guess, draw in the air' },
+  },
+  games: {
+    kick: {
+      name: 'Keepy-uppy', how: 'Keep the ball in the air with your feet, knees and head',
+      about: 'The ball drops from above and you keep it up with your foot, knee or head. Each bounce is worth 1 point, a header 2. If it hits the ground three times, the game is over.',
+      steps: ['Step back until you can be seen from head to toe.', 'As the ball comes down, lift your foot and get under it.', 'Keep bouncing the ball without letting it hit the ground.'],
+      tips: ['Lifting your foot gently is enough, no need to kick hard.', 'Take a step towards where the ball is falling.', 'A foot that stays still only gives a weak bounce and no points.'],
+    },
+    keeper: {
+      name: 'Goalkeeper', how: 'Save the shots with your hands, feet and body',
+      about: 'You are in goal and the balls are coming at you. Reach for the ring with your hand, foot or body and save the shot. Let in three goals and the game is over.',
+      steps: ['Stand in the middle of the goal.', 'Watch the ring that shows where the ball will arrive.', 'Reach there with your arm or leg before the ring closes.'],
+      tips: ['When the ring turns red, the ball is about to arrive.', 'Go back to the middle after each save.', 'For low balls, stretch out your foot instead of bending down.'],
+    },
+    dodge: {
+      name: 'Jump and duck', how: 'Jump over the low bar, duck under the high one',
+      about: 'Obstacles come towards you. Orange is low, so you jump. Blue is high, so you duck. When a purple wall comes, move to the free side.',
+      steps: ['Watch the words on screen: Jump, Duck, Go right, Go left.', 'Make the move when the obstacle is right in front of you.', 'If you get hit three times, the game is over.'],
+      tips: ['Don’t move too early, jump when the obstacle gets big.', 'Bend your knees when you duck, not your back.', 'Play in shoes on a floor that isn’t slippery.'],
+    },
+    fight: {
+      name: 'Punch and kick', how: 'Punch the red targets, kick the blue ones',
+      about: 'Targets pop up around you. Punch the red ones and kick the blue ones. How many can you hit in 60 seconds?',
+      steps: ['Hit the red target quickly with your hand.', 'Hit the blue target with your foot.', 'Get there before the yellow ring runs out.'],
+      tips: ['A quick hit is worth 2 points. Every fifth hit in a row adds 3 points.', 'A slow touch doesn’t count.', 'Move things out of the way and leave an arm’s length of space around you.'],
+    },
+    pose: {
+      name: 'Strike a pose', how: 'Copy the pose of the figure on screen',
+      about: 'The figure at the side shows a pose and you copy it. Each arm and leg that is right turns green. When everything is green, you score.',
+      steps: ['Look at the pose of the figure.', 'Think of a mirror: the arm on the figure’s right side is the arm you see on the right of the screen.', 'When every part is green, hold still for half a second.'],
+      tips: ['Find it quickly and you get 3 points.', 'Look for the part that isn’t green and fix only that one.', 'Stretch your arms out fully.'],
+    },
+    pop: {
+      name: 'Balloon pop', how: 'Touch the balloons with your fingertips',
+      about: 'Balloons rise from the bottom of the screen and you pop them with your fingertips. You have 45 seconds and the balloons keep getting faster.',
+      steps: ['Stand in front of the camera with your hands in the picture.', 'Touch a rising balloon with the tip of any finger.', 'Pop as many balloons as you can before time runs out.'],
+      tips: ['Golden balloons marked +5 escape faster, so reach for them first.', 'Every fifth balloon you pop without a break adds 3 points.', 'All five fingers count: with an open hand you cover more space.', 'Use both hands and give each one half of the screen.'],
+    },
+    catch: {
+      name: 'Fruit catch', how: 'Catch the falling fruit, don’t touch the bombs',
+      about: 'Fruit rains down and you catch it in the air with your hands. There are bombs in between: touch one and you lose 5 points.',
+      steps: ['Show both hands to the camera.', 'Touch the falling fruit with your hand, 1 point each.', 'Pull your hand away from under the bombs.'],
+      tips: ['A star is worth 5 points. Every fifth catch without a break adds 3 points.', 'The game speeds up over 60 seconds, so wait in the middle of the screen towards the end.', 'Your palm counts too, don’t rely on your fingertips alone.'],
+    },
+    slice: {
+      name: 'Fruit slice', how: 'Swipe your finger fast and cut the fruit in half',
+      about: 'Fruit flies into the air and you cut it in half by swinging your index finger like a sword. Every fruit you miss costs a life, and you have three.',
+      steps: ['Point your index finger.', 'Swipe across the fruit with a fast move. A slow touch doesn’t cut.', 'Don’t touch the bomb, it costs a life too.'],
+      tips: ['Fruit you cut one right after another counts 2 points.', 'At the very top the fruit almost stops, which is the easiest moment to cut.', 'Swing your wrist, not your arm, and you’ll get less tired.'],
+    },
+    mole: {
+      name: 'Whack a mole', how: 'Hit the moles, leave the hedgehog alone',
+      about: 'A mole pops up from one of six holes and hides again at once. Hit it with your finger before it disappears, but don’t touch the hedgehog.',
+      steps: ['Keep your hands ready above the holes.', 'Hit the mole with your fingertip, 1 point.', 'The hedgehog costs 3 points, so wait when you see it.'],
+      tips: ['A golden mole is worth 5 points. Every fifth mole you hit without a break adds 3 points.', 'Don’t leave your hand in a hole, the hit counts when your hand goes in.', 'Towards the end of the 45 seconds the moles stay up for less time.'],
+    },
+    ball: {
+      name: 'Ball bounce', how: 'Keep the ball up with your fingertips, don’t let it fall',
+      about: 'The ball is dropped from above and you keep it in the air by hitting it from below with your fingers. Each bounce is 1 point. If it falls three times, the game is over.',
+      steps: ['Bring your hand under the ball.', 'Touch the ball with your fingertips from below or from the side.', 'Reach it again before it hits the ground.'],
+      tips: ['Get right under the ball, a hit from the side sends it away.', 'A fast upward hit sends the ball higher and gives you time.', 'The more points you have, the faster the ball falls.'],
+    },
+    pong: {
+      name: 'Air tennis', how: 'Move the paddle with your hand, don’t miss the ball',
+      about: 'The paddle follows your hand. Return the ball, aim for the corner and get it past the computer’s paddle.',
+      steps: ['Move your hand left and right, the yellow paddle follows you.', 'Every return is 1 point.', 'If the ball gets past your opponent, you score 5 points.'],
+      tips: ['Hit with the edge of the paddle for a sharper angle.', 'Slide your hand as you hit to steer the ball.', 'The ball gets faster with every hit, so remember to go back to the middle.'],
+    },
+    drums: {
+      name: 'Drums', how: 'Hit the drums and cymbals with your fingers',
+      about: 'Snare, toms, bass drum and cymbals hang in the air in front of you. No sticks needed, you play with your fingers.',
+      steps: ['Move back from the camera a little so both hands can move freely.', 'Bring your fingers down on a drum or cymbal.', 'Press the record button and film yourself playing.'],
+      tips: ['A fast hit sounds louder.', 'Start simple: bass drum, cymbal, snare, cymbal.', 'To hit the same drum again, lift your hand slightly and bring it down.'],
+    },
+    piano: {
+      name: 'Piano', how: 'Touch the keys with your fingertips',
+      about: 'Colourful keys line up on screen and play a note when your fingertip touches them. Turn your phone sideways to get ten keys instead of seven.',
+      steps: ['Hold your hand above the keys.', 'Bring your finger down into a key.', 'The names of the notes are written on the keys.'],
+      tips: ['Start with one finger, then add your other hand.', 'Your first tune: C C G G A A G.', 'You can also play by sliding from key to key.'],
+    },
+    wave: {
+      name: 'Magic sound', how: 'Raise your hand for higher notes, open your fingers for more volume',
+      about: 'The height of your hand sets the note, the gap between thumb and index finger sets the volume. With two hands you make two separate sounds.',
+      steps: ['Show one hand to the camera.', 'Move it up for a higher note, down for a lower one.', 'Open your thumb and index finger to make it louder. Close them for silence.'],
+      tips: ['The notes always fit together, so it’s hard to play a wrong one.', 'Hold a long note with one hand and play a tune with the other.', 'Slow movements sound nicer.'],
+    },
+    simon: {
+      name: 'Colour memory', how: 'Repeat the colours in the same order',
+      about: 'Four colours light up one after another and you repeat the order with your hands. Each round adds one more colour.',
+      steps: ['Watch the colours light up and remember the order.', 'When it says “Your turn”, touch the colours in the same order.', 'Each round you get right gives as many points as the sequence is long.'],
+      tips: ['Each colour has its own sound, so remember the order like a tune.', 'Say the colours to yourself.', 'If you wait 7 seconds, the round counts as wrong.'],
+    },
+    rps: {
+      name: 'Rock paper scissors', how: 'Count to three, show your hand, beat the computer',
+      about: 'The classic rock paper scissors against the computer. It counts to three and the camera recognises the shape of your hand.',
+      steps: ['Hold your hand up to the camera.', 'After the count, make rock, paper or scissors.', 'Each round you win is 1 point. Lose three times and the game is over.'],
+      tips: ['The small picture at the bottom shows what the camera sees in your hand right now.', 'For scissors, open only two fingers and close the others tightly.', 'A draw doesn’t cost a life.'],
+    },
+    free: {
+      name: 'Strings and paint', how: 'Draw strings in the air, paint objects',
+      about: 'Pull glowing strings through the air with both hands and play them with your finger. You can also point at an object in your room and change its colour and size.',
+      steps: ['Pinch with both hands, pull them apart and let go: a string stays in the air.', 'Tap the string with your finger to make a sound.', 'Point at an object with your index finger and wait. The scale on the right changes its colour, the one on the left its size.'],
+      tips: ['A short string sounds high, a long one low.', 'Objects in one colour that stand out from the background work best: a cup, a pillow, a ball.', 'The object recognition file downloads the first time, which can take a few seconds.'],
+    },
+  },
+  pages: {
+    how: {
+      title: 'How it works', description: 'How camera games work, which devices they run on and what to do if the camera doesn’t open.',
+      html: `<p>You choose a game and turn on your camera. Your browser finds 21 points on your hand and fingers in the picture, or 33 points on your body in the whole-body games, and the game follows those points. All of this happens on your own device. The camera picture is not sent over the internet.</p>
+<h2>Before you start</h2>
+<ul><li>Have light on your face and hands, with no bright window behind you.</li><li>Lean your phone against something, don’t hold it.</li><li>For hand games, stay between an arm’s length and one metre from the camera.</li><li>For whole-body games and on TV, step back two or three metres. Your head and feet must be visible.</li><li>Make sure there is nothing around you that your arms could hit.</li></ul>
+<h2>Which devices it works on</h2>
+<p>Phones, tablets and computers with a front camera, in up-to-date versions of Safari, Chrome and Edge. The first game downloads about 19 MB of motion tracking files, after that games open right away.</p>
+<h2>If the camera doesn’t open</h2>
+<ul><li><strong>If you didn’t give permission:</strong> tap the lock or settings icon in the address bar, allow the camera and reload the page.</li><li><strong>If you opened the link inside another app:</strong> the built-in browsers of social media apps often can’t open the camera. Copy the link and open it in Safari or Chrome.</li><li><strong>If another program is using the camera:</strong> close your video call app.</li></ul>
+<h2>Recording a video</h2>
+<p>Press the red button during a game. The first recording asks for permission to use the microphone. If you say no, the video is recorded with the game sound only. The video stays on your device until you share it.</p>
+<h2>Sharing your video on social media</h2>
+<ul><li><strong>On a phone:</strong> press Share and pick an installed app such as Instagram, TikTok or WhatsApp from the list.</li><li><strong>On a computer:</strong> press the name of the site. The video downloads and the site opens in a new tab. Choose the downloaded video to upload it.</li></ul>
+<h2>For children</h2>
+<p>Young children should play with an adult nearby. A child’s face may be visible in the video, so keep that in mind before you share it.</p>`,
+    },
+    about: {
+      title: 'About', description: 'Who makes this site and how to reach us.',
+      html: `<p>{site} makes browser games you play without a controller or keyboard. Your hands and your body play the game while the camera follows you.</p>
+<p>On your phone you play with your fingers, in front of the TV with your whole body. Our goal is to turn living rooms into playgrounds.</p>
+<h2>Contact</h2>
+<p>For ideas, bug reports and partnerships: {email}</p>
+<p>The full details of the site operator are on the <a href="/impressum/">legal notice</a> page.</p>`,
+    },
+    imprint: {
+      title: 'Legal notice (Impressum)', description: 'Name, address and contact details of the site operator.', intro: 'Identity and contact details of the site operator.',
+      rows: { owner: 'Provider', address: 'Address', email: 'Email', representative: 'Represented by', phone: 'Phone', register: 'Register entry', vat: 'VAT or business ID' },
+    },
+    privacy: {
+      title: 'Privacy', description: 'What happens to your camera picture, which data is processed and how to use your rights.',
+      html: `<p>Last updated: {updated}</p>
+<p><strong>In short:</strong> your camera picture, your hand and body points, your voice and the videos you record do not leave your device. There are no accounts, and we don’t ask for your name or email address.</p>
+<h2>Who runs this site</h2>
+<p>Data controller: {owner}. Contact: {email}. The full address is on the <a href="/impressum/">legal notice</a> page.</p>
+<h2>Camera and motion tracking</h2>
+<p>The camera opens only when you start a game and give permission, and it closes when you leave the game. From the picture, 21 points on your hand, or 33 points on your body in whole-body games, are found and used in the game. This happens inside your browser. The picture and the points are not stored, not sent to us or anyone else, and not used for identification or face recognition.</p>
+<h2>Microphone and videos</h2>
+<p>The microphone is requested only when you start recording a video. The video is created on your device. Saving or sharing it is your choice. If you share it, the video does not pass through us: you give it to the app or site you chose. From then on, their privacy rules apply.</p>
+<h2>Language of the site</h2>
+<p>The site opens in the language of the country you are in. To do this, the server uses the country code derived from your IP address and, in countries with several official languages, the language setting of your browser. We do not store this information. If you choose a language yourself from the menu, your choice is kept for one year in a cookie named “dil”. The legal basis is our legitimate interest in offering the site in a language you understand (Art. 6(1)(f) GDPR). The cookie is necessary for the function you asked for (Section 25(2) no. 2 TDDDG).</p>
+<h2>What is stored on your device</h2>
+<p>Your game records, your sound setting and your cookie choice are kept in your browser’s local storage. A record is written only when you finish a game, the sound and cookie choices only when you make them. None of them contains a number that identifies you. They are necessary for the functions you asked for (Section 25(2) no. 2 TDDDG). When you clear your browser data, they are deleted too.</p>
+<h2>Server logs</h2>
+<p>The site is served by Cloudflare, Inc. (USA). For security and troubleshooting, Cloudflare may keep technical records such as IP address and browser type for a short time. The legal basis is our legitimate interest in running the site securely (Art. 6(1)(f) GDPR). Details: <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare privacy policy</a>.</p>
+<h2>Ads</h2>
+{ads}
+<h2>Children</h2>
+<p>In Germany, children under 16 cannot consent to advertising cookies on their own, a parent must make this choice. We do not knowingly collect personal information from children. If you think your child has sent us information, write to us and we will delete it.</p>
+<h2>Your rights</h2>
+<p>Under the GDPR (DSGVO in Germany) you have the right to access, correct, delete, restrict and transfer your data and to object to its processing. Send your request to the contact address above. You can also complain to the data protection authority where you live. If you live in Türkiye, your rights under Article 11 of the KVKK also apply.</p>`,
+      adsOn: `<p>If you consent to cookies, Google AdSense shows ads. Google may use cookies, your IP address and device information for this. Ads are not personalised by interests and are marked as suitable for children. The legal basis is your consent (Art. 6(1)(a) GDPR and Section 25(1) TDDDG), which you can withdraw at any time. Google may also process data in the USA. If you don’t consent, the ad code is not loaded. Details: <a href="/cerezler/">Cookies</a> and <a href="https://policies.google.com/technologies/partner-sites?hl={lang}">how Google uses data</a>. The camera picture is not used for ads.</p><p>Google and other ad vendors may use cookies to show ads based on earlier visits to this or other sites. We only request non-personalised ads from Google. You can also turn off personalisation for your own account and browser in <a href="https://adssettings.google.com/">Google Ads Settings</a> and at <a href="https://www.aboutads.info/choices/">aboutads.info</a>.</p>`,
+      adsOff: '<p>There are no ads on the site at the moment.</p>',
+    },
+    cookies: {
+      title: 'Cookies', description: 'Cookies and local storage used on this site.',
+      html: `<p>Last updated: {updated}</p>
+<h2>Always used</h2>
+<p>These are not cookies but entries in your browser’s local storage, and they are not sent to us.</p>
+<ul><li><strong>rekor-…</strong> Your highest score in each game.</li><li><strong>ses</strong> Your choice if you turned the game sound off or on.</li><li><strong>reklam-izni</strong> Your choice about advertising cookies.</li></ul>
+<h2>If you choose the language yourself</h2>
+<ul><li><strong>dil</strong> The language you chose from the menu. This is a cookie. It stays for one year and is sent to our server so that the site opens in the same language next time.</li></ul>
+<h2>Used if you consent</h2>
+{ads}`,
+      adsOn: `<p>Google AdSense uses cookies to show ads, to avoid showing the same ad too often and to prevent fake clicks. Current list: <a href="https://policies.google.com/technologies/cookies?hl={lang}">Google cookies</a>. You can change your choice at any time with the “Cookie settings” button at the bottom of the page.</p>`,
+      adsOff: '<p>We currently use no cookies that require consent.</p>',
+    },
+    terms: {
+      title: 'Terms of use', description: 'The rules for using the games.',
+      html: `<p>Last updated: {updated}</p>
+<h2>Games</h2><p>You can play {site} games for free. The rights to the games, the pictures and the site belong to their owners. You may not copy and publish them elsewhere without permission.</p>
+<h2>Play safely</h2><p>Clear the space around you before active games. Stop if you feel pain, dizziness or tiredness. In some games colours change quickly, so take care if you are sensitive to light.</p>
+<h2>Videos you record</h2><p>The videos belong to you. If someone else is in the picture, ask them before you share it, or ask their parents if it is a child.</p>
+<h2>Children</h2><p>Anyone under 18 should use the site with their parents’ knowledge.</p>
+<h2>Liability</h2><p>We try to keep the site running without interruptions or errors, but we cannot guarantee it. As far as the law allows, we are not liable for indirect damage arising from its use.</p>`,
+    },
+  },
+};

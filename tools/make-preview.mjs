@@ -7,7 +7,7 @@ for (const f of await readdir(out, { recursive: true })) {
   const u = new URL(f, out); if (!/\.(html|css)$/.test(f)) continue;
   const up = '../'.repeat(f.split('/').length - 1) || './'; let s = await readFile(u, 'utf8');
   if (f.endsWith('.css')) s = s.replace(/url\(\/assets\//g, 'url(./');
-  else s = s.replace(/(href|src|component-url)="\/([^"#]*)(#[^"]*)?"/g, (_, a, p, h = '') => `${a}="${up}${p}${p === '' || p.endsWith('/') ? 'index.html' : ''}${h}"`).replace('<html lang="tr"', `<html lang="tr" data-root="${up}" data-dosya="index.html"`).replace(/url\(\/assets\//g, `url(${up}assets/`).replace('</title>', '</title>' + extra);
+  else s = s.replace(/(href|src|component-url)="\/([^"#]*)(#[^"]*)?"/g, (_, a, p, h = '') => `${a}="${up}${p}${p === '' || p.endsWith('/') ? 'index.html' : ''}${h}"`).replace('<html ', `<html data-root="${up}" data-dosya="index.html" `).replace(/url\(\/assets\//g, `url(${up}assets/`).replace('</title>', '</title>' + extra);
   await writeFile(u, s);
 }
 console.log('onizleme/ hazır');

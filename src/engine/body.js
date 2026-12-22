@@ -1,5 +1,6 @@
 // Tüm vücutla oynanan oyunlar. this.body: { p: 33 nokta (x, y, v), prev: önceki kare }. Ölçü birimi this.S: burundan ayak bileğine boy.
 import { GAMES, Game, SPRITES, sprite, drawBall } from './games.js';
+import { T } from '../i18n/oyun.js';
 const TAU = Math.PI * 2, INK = '#1c1430', clamp = (v, a, b) => Math.min(b, Math.max(a, v)), rnd = (a, b) => a + Math.random() * (b - a), mid = (a, b) => ({ x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 });
 const seg = (p, a, b) => { const dx = b.x - a.x, dy = b.y - a.y, t = clamp(((p.x - a.x) * dx + (p.y - a.y) * dy) / (dx * dx + dy * dy || 1), 0, 1); return Math.hypot(p.x - a.x - t * dx, p.y - a.y - t * dy); };
 // Ayna görüntüsünde 11, 13, 15… ekranın sağında, 12, 14, 16… solundadır.
@@ -7,11 +8,11 @@ export const BODY_BONES = [[11, 12], [11, 13], [13, 15], [15, 19], [12, 14], [14
 const FEET = [[27, 31], [28, 32], [29, 31], [30, 32]];
 
 GAMES.unshift(
-  { id: 'kick', name: 'Ayakla top sektir', how: 'Topu ayağınla, dizinle ve başınla havada tut', icon: 'futbol', lives: 3, body: true },
-  { id: 'keeper', name: 'Kaleci', how: 'Kaleye gelen topları elinle, ayağınla, gövdenle kurtar', icon: 'eldiven', lives: 3, body: true },
-  { id: 'dodge', name: 'Zıpla ve eğil', how: 'Alçak engelden zıpla, yüksek engelin altından eğil', icon: 'engel', lives: 3, body: true },
-  { id: 'fight', name: 'Yumruk ve tekme', how: 'Kırmızı hedefe yumruk, mavi hedefe tekme at', icon: 'boks', time: 60, body: true },
-  { id: 'pose', name: 'Poz ver', how: 'Ekrandaki figürle aynı duruşu yap', icon: 'poz', lives: 3, body: true });
+  { id: 'kick', icon: 'futbol', lives: 3, body: true },
+  { id: 'keeper', icon: 'eldiven', lives: 3, body: true },
+  { id: 'dodge', icon: 'engel', lives: 3, body: true },
+  { id: 'fight', icon: 'boks', time: 60, body: true },
+  { id: 'pose', icon: 'poz', lives: 3, body: true });
 
 // ---- duruştan nokta üretme: hedef figür, kapak resimleri ve testler. Açılar derece: 0 aşağı, 90 yana, 180 yukarı.
 export function bodyAt({ ar = 12, fr = 8, al = 12, fl = 8, tr = 4, sr = 2, tl = 4, sl = 2 } = {}, x, hipY, S) {
@@ -51,10 +52,10 @@ Object.assign(Game.prototype, {
   fit(dt) {
     const b = this.body?.p; if (this.over) { this.ask = ''; return true; }
     const seen = b && b[11].v > .5 && b[12].v > .5 && b[23].v > .5 && b[24].v > .5; this.lost = seen ? 0 : (this.lost || 0) + dt;
-    if (this.base) { const was = this.ask; this.ask = this.lost > .7 ? 'Seni göremiyorum, ekrana dön' : ''; if (was && !this.ask) this.hold(1); if (seen && this.wait > 0) this.measure(b, .1); return !!seen; }
+    if (this.base) { const was = this.ask; this.ask = this.lost > .7 ? T.bodyLost : ''; if (was && !this.ask) this.hold(1); if (seen && this.wait > 0) this.measure(b, .1); return !!seen; }
     const { W, H } = this, head = seen && b[0].y > H * .03, feet = seen && b[27].v > .4 && b[28].v > .4 && Math.max(b[27].y, b[28].y) < H * .985, x = seen ? mid(b[23], b[24]).x : 0;
-    this.ask = !seen ? 'Kameranın karşısına geç' : !feet ? 'Geri çekil, ayakların görünsün' : !head ? 'Geri çekil, başın görünsün' : x < W * .25 ? 'Biraz sağa gel' : x > W * .75 ? 'Biraz sola gel' : Math.max(b[27].y, b[28].y) - b[0].y < H * .3 ? 'Biraz yaklaş' : 'Harika, öyle kal';
-    this.held = this.ask === 'Harika, öyle kal' ? (this.held || 0) + dt : 0; if (this.held > .8) { this.measure(b, 1); this.ask = ''; } return false;
+    this.ask = !seen ? T.bodyFront : !feet ? T.bodyFeet : !head ? T.bodyHead : x < W * .25 ? T.bodyRight : x > W * .75 ? T.bodyLeft : Math.max(b[27].y, b[28].y) - b[0].y < H * .3 ? T.bodyNear : T.bodyGood;
+    this.held = this.ask === T.bodyGood ? (this.held || 0) + dt : 0; if (this.held > .8) { this.measure(b, 1); this.ask = ''; } return false;
   },
   // Ayakta duruşun ölçüsü: boy, bel ve baş yüksekliği, zemin.
   measure(b, k) {
@@ -96,7 +97,7 @@ Object.assign(Game.prototype, {
       s.t += dt; s.a += dt * 7; if (s.t < s.T) continue; s.dead = true; const R = S * .17;
       const hit = BODY_BONES.some(([a, b]) => seg(s, p[a], p[b]) < R) || Math.hypot(s.x - p[0].x, s.y - p[0].y) < R || Math.abs(s.x - hip.x) < S * .1 && s.y > p[11].y && s.y < hip.y;
       if (hit) { this.gain(1, s.x, s.y); this.burst(s.x, s.y, '#ffcb2e', 24); this.say('catch'); this.bits.push({ ball: true, x: s.x, y: s.y, vx: (s.x - hip.x) * 2.5, vy: -S * .7, r: S * .1, age: 0, life: .8, a: 0, spin: 6 }); }
-      else { this.pops.push({ t: 'Gol!', x: s.x, y: s.y, age: 0, c: '#ff5a6e' }); this.lose(); if (this.over) return; }
+      else { this.pops.push({ t: T.goal, x: s.x, y: s.y, age: 0, c: '#ff5a6e' }); this.lose(); if (this.over) return; }
     }
     this.shots = (this.shots || []).filter(s => !s.dead);
   },
@@ -115,7 +116,7 @@ Object.assign(Game.prototype, {
       w.t += dt; if (w.t < w.T || w.done) { if (w.t > w.T + .3) w.dead = true; continue; }
       if (w.t < w.T + .15) continue;   // biraz geç kalan zıplama da sayılır
       w.done = true; const L = this.log, ok = w.kind === 'alt' ? L.some(l => l.up > S * .055 && l.foot > S * .025) : w.kind === 'üst' ? L.some(l => l.down > S * .13) : (hip.x - W / 2) * w.side < -S * .05;
-      if (ok) { this.gain(1, hip.x, base.nose - S * .15); this.say('catch'); } else { this.pops.push({ t: 'Çarptın!', x: hip.x, y: hip.y, age: 0, c: '#ff5a6e' }); this.shake = .35; this.lose(); if (this.over) return; }
+      if (ok) { this.gain(1, hip.x, base.nose - S * .15); this.say('catch'); } else { this.pops.push({ t: T.hit, x: hip.x, y: hip.y, age: 0, c: '#ff5a6e' }); this.shake = .35; this.lose(); if (this.over) return; }
     }
     this.walls = (this.walls || []).filter(w => !w.dead);
   },
@@ -127,7 +128,7 @@ Object.assign(Game.prototype, {
       x.globalAlpha = a * .85; x.fillStyle = c; x.strokeStyle = INK; x.lineWidth = S * .02 * s; x.beginPath(); x.roundRect(px(l), py(t), (r - l) * s, (b - t) * s, S * .04 * s); x.fill(); x.stroke();
       x.save(); x.clip(); x.fillStyle = '#ffffff50'; for (let i = -2; i < 14; i++) { const X = px(l) + i * S * .3 * s, y0 = py(t), y1 = py(b); x.beginPath(); x.moveTo(X, y1); x.lineTo(X + S * .12 * s, y1); x.lineTo(X + S * .27 * s, y0); x.lineTo(X + S * .15 * s, y0); x.fill(); } x.restore(); x.globalAlpha = 1;
     }
-    const w = (this.walls || []).find(w => !w.done); if (w && this.wait <= 0) this.label(x, w.kind === 'alt' ? 'Zıpla' : w.kind === 'üst' ? 'Eğil' : w.side < 0 ? 'Sağa geç' : 'Sola geç', W / 2, Math.max(S * .12, this.H * .12), S * .13, w.kind === 'alt' ? '#ffb45e' : w.kind === 'üst' ? '#8fc0ff' : '#dcb0ff');
+    const w = (this.walls || []).find(w => !w.done); if (w && this.wait <= 0) this.label(x, w.kind === 'alt' ? T.jump : w.kind === 'üst' ? T.duck : w.side < 0 ? T.goRight : T.goLeft, W / 2, Math.max(S * .12, this.H * .12), S * .13, w.kind === 'alt' ? '#ffb45e' : w.kind === 'üst' ? '#8fc0ff' : '#dcb0ff');
   },
 
   // ---- yumruk ve tekme
@@ -143,7 +144,7 @@ Object.assign(Game.prototype, {
     }
     this.pads_ = this.pads_.filter(t => !t.dead);
   },
-  fightDraw(x) { for (const t of this.pads_ || []) { const k = Math.min(1, t.age * 7), r = t.r * k, left = 1 - t.age / t.life; const s = r * 2.5; x.drawImage(sprite(t.foot ? 'hedef1' : 'hedef0'), t.x - s / 2, t.y - s / 2, s, s); x.strokeStyle = '#ffcb2e'; x.lineWidth = this.S * .018; x.beginPath(); x.arc(t.x, t.y, r * 1.2, -Math.PI / 2, -Math.PI / 2 + TAU * left); x.stroke(); this.label(x, t.foot ? 'Tekme' : 'Yumruk', t.x, t.y + r * 1.65, this.S * .042); } },
+  fightDraw(x) { for (const t of this.pads_ || []) { const k = Math.min(1, t.age * 7), r = t.r * k, left = 1 - t.age / t.life; const s = r * 2.5; x.drawImage(sprite(t.foot ? 'hedef1' : 'hedef0'), t.x - s / 2, t.y - s / 2, s, s); x.strokeStyle = '#ffcb2e'; x.lineWidth = this.S * .018; x.beginPath(); x.arc(t.x, t.y, r * 1.2, -Math.PI / 2, -Math.PI / 2 + TAU * left); x.stroke(); this.label(x, t.foot ? T.kick : T.punch, t.x, t.y + r * 1.65, this.S * .042); } },
 
   // ---- poz ver
   pose(dt) {
@@ -158,7 +159,7 @@ Object.assign(Game.prototype, {
     x.fillStyle = '#0d0a16b0'; x.beginPath(); x.roundRect(cx - w / 2, hy - s * .6, w, h, U * .03); x.fill(); x.fillStyle = '#ffcb2e'; x.beginPath(); x.roundRect(cx - w / 2 + U * .02, hy + s * .6, (w - U * .04) * Math.max(0, this.time / this.full), U * .016, U * .008); x.fill();
     drawBody(x, bodyAt(this.want, cx, hy, s), s, { bones: false, good: this.good });
   },
-  bodyAsk(x) { if (!this.ask) return; const { W, H, U } = this, ok = this.ask[0] === 'H'; if (!this.base) { const s = H * .78, p = bodyAt({ ar: 20, fr: 16, al: 20, fl: 16, tr: 5, tl: 5 }, W / 2, H * .1 + s * .45, s); const c = this.ghost ||= document.createElement('canvas'), y = c.getContext('2d'); if (c.width !== W) { c.width = W; c.height = H; } y.clearRect(0, 0, W, H); drawBody(y, p, s, { fill: ok ? '#1fc24a' : '#fff', edge: null, bones: false }); x.globalAlpha = .32; x.drawImage(c, 0, 0); x.globalAlpha = 1; } this.label(x, this.ask, W / 2, H * .5, Math.min(U * .085, W / this.ask.length * 1.6), ok ? '#7dff9b' : '#ffcb2e'); },
+  bodyAsk(x) { if (!this.ask) return; const { W, H, U } = this, ok = this.ask === T.bodyGood; if (!this.base) { const s = H * .78, p = bodyAt({ ar: 20, fr: 16, al: 20, fl: 16, tr: 5, tl: 5 }, W / 2, H * .1 + s * .45, s); const c = this.ghost ||= document.createElement('canvas'), y = c.getContext('2d'); if (c.width !== W) { c.width = W; c.height = H; } y.clearRect(0, 0, W, H); drawBody(y, p, s, { fill: ok ? '#1fc24a' : '#fff', edge: null, bones: false }); x.globalAlpha = .32; x.drawImage(c, 0, 0); x.globalAlpha = 1; } this.label(x, this.ask, W / 2, H * .5, Math.min(U * .085, W / this.ask.length * 1.6), ok ? '#7dff9b' : '#ffcb2e'); },
 });
 
 SPRITES.push('futbol', 'eldiven', 'engel', 'boks', 'poz', 'hedef0', 'hedef1');

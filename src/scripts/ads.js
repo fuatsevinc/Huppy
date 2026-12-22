@@ -1,5 +1,6 @@
 // Reklam ve çerez izni. Yayıncı kimliği yoksa ya da ziyaretçi kabul etmediyse Google'a hiçbir istek gitmez.
 import { ADS } from '../config/site.js';
+import { T } from '../i18n/oyun.js';
 
 const KEY = 'reklam-izni';
 let loading = null, ready = false, lastBreak = Date.now();   // site açılır açılmaz tam ekran reklam çıkmaz
@@ -57,7 +58,7 @@ function sampleBreak({ pause, resume }) {
   pause();
   return new Promise(done => {
     const box = document.createElement('div'), text = document.createElement('p'), go = document.createElement('button');
-    box.className = 'reklam-ornek'; text.textContent = 'Örnek: oyunlar arasındaki tam ekran reklam burada görünecek'; go.textContent = 'Devam et';
+    box.className = 'reklam-ornek'; text.textContent = T.adBreak; go.textContent = T.adGo;
     go.onclick = () => { box.remove(); resume(); done(); };
     box.append(text, go); document.getElementById('cam').append(box); go.focus();
   });
