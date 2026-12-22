@@ -3,7 +3,7 @@
 
 export const SITE = {
   name: 'Huppio',
-  url: '',                     // 'https://alanadi.com' (alan adı alınınca)
+  url: 'https://huppio.pages.dev', // Alan adı alınınca değiştir: 'https://alanadi.com'
   tagline: 'Kumanda sensin',
   description: 'Ön kameranla, ellerini oynatarak oynadığın ücretsiz tarayıcı oyunları. İndirme yok, kumanda yok.',
 };
