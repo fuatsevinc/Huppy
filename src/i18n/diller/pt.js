@@ -63,6 +63,7 @@ export default {
       trace: 'Comece no ponto e siga a linha sem levantar o dedo',
       seek: 'Encontre no quarto o brinquedo do cartão e toque nele',
       pairs: 'Vire duas cartas; se forem iguais, são suas',
+      row: 'Toque em uma casa vazia e forme três em linha',
       simon: 'Toque nas cores na mesma ordem',
       rps: 'Toque em pedra, papel ou tesoura',
       beat: 'Toque no anel quando a bola chegar',
@@ -92,6 +93,7 @@ export default {
     songs: { jingle: 'Jingle Bells', nese: 'Ode à Alegria', yildiz: 'Brilha, brilha, estrelinha', saints: 'When the Saints', elise: 'Für Elise', turk: 'Marcha turca', cancan: 'Cancã', jacques: 'Frère Jacques' },
     alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
     versions: {
+      row: { kolay: 'Robô fácil', zor: 'Robô difícil', kayan: 'Peças que somem', iki: 'Dois jogadores' },
       pairs: { resim: 'Figuras', sayi: 'Números', robot: 'Contra o robô', iki: 'Dois jogadores' },
       seek: { bul: 'Procurar', golge: 'Pela sombra', dolap: 'Abrir portas', fener: 'Lanterna' },
       trace: { yol: 'Caminhos', buyuk: 'ABC', kucuk: 'abc', rakam: '123' },
@@ -277,6 +279,12 @@ export default {
       about: 'As cartas ficam viradas para baixo. Você vira duas por vez e, se forem iguais, encontrou um par. Lembre onde está cada uma e jogue sozinho, contra o robô ou em turnos com um amigo.',
       steps: ['Escolha como jogar: figuras, números, contra o robô ou dois jogadores.', 'Mantenha o indicador por um instante em uma carta para virá-la. Sem câmera, basta tocar.', 'Vire uma segunda carta. Se forem iguais, o par é seu; se não, as duas voltam.', 'Encontre todos os pares.'],
       tips: ['Jogando sozinho, você vê todas as cartas por um instante no começo: olhe bem.', 'Na versão de números, junte cada número à carta com a mesma quantidade de maçãs.', 'Terminar uma mesa com poucos erros dá mais pontos.', 'Com dois jogadores, quem encontra um par joga de novo.'],
+    },
+    row: {
+      name: 'Três em linha', how: 'Alinhe três peças na horizontal, na vertical ou na diagonal',
+      about: 'Os jogadores colocam peças em turnos em um tabuleiro de nove casas. Quem alinha três vence a rodada. Jogue contra o robô ou com um amigo; com peças que somem, ninguém tem mais de três no tabuleiro.',
+      steps: ['Escolha o adversário: robô fácil, robô difícil, peças que somem ou dois jogadores.', 'Na sua vez, mantenha o indicador por um instante em uma casa vazia. Sem câmera, basta tocar.', 'Alinhe três peças suas na horizontal, na vertical ou na diagonal.', 'Quem vencer três rodadas encerra a partida; são no máximo cinco rodadas.'],
+      tips: ['Se o adversário tem duas em linha, bloqueie a terceira casa.', 'A casa do meio faz parte de mais linhas: pense nela primeiro.', 'Com peças que somem, a quarta tira a sua mais antiga. Repare na peça que pisca.', 'Até o robô difícil erra às vezes: aproveite.'],
     },
     simon: {
       name: 'Memória das cores', how: 'Repita as cores na mesma ordem',

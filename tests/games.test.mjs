@@ -11,6 +11,7 @@ import '../src/engine/handsfree.js';
 import { sameColor, loose } from '../src/engine/aim.js';
 import { newQuestion } from '../src/engine/quiz.js';
 import { strokes, symbols } from '../src/engine/trace.js';
+import { LINES, winner } from '../src/engine/row.js';
 import { LANGS, texts } from '../src/i18n/index.js';
 import { SONGS, Fingers, bend, chart, fingering } from '../src/engine/music.js';
 
@@ -413,4 +414,30 @@ test('eşini bul: robot kendi başına oynar, sırası bitince bırakır ve oyun
 
 test('eşini bul: kamerada üstünden geçmek açmaz, durmak açar', () => {
   const g = new Game('pairs', 1280, 720, null, { mode: 'resim' }), h = { hs: 90, l: Array.from({ length: 21 }, () => ({ x: 20, y: 700 })) }; g.wait = 0; for (let i = 0; i < 150; i++) g.update(1 / 60, [h]); const S = g.pairsSpots(); for (let i = 0; i < 50; i++) { h.l[8] = { x: i * 26, y: S[0].y }; g.update(1 / 60, [h]); } assert.equal(g.pairs_.open.length, 0); h.l[8] = { x: S[0].x, y: S[0].y }; for (let i = 0; i < 120; i++) g.update(1 / 60, [h]); assert.deepEqual(g.pairs_.open, [0]);
+});
+
+// --- Üçlü sıra ---
+const rower = (mode, W = 1280, H = 720) => { const g = new Game('row', W, H, null, { touch: true, mode }), t = new Touch(), step = (n = 1) => { for (let i = 0; i < n; i++) g.update(1 / 60, t.hands(g, 1 / 60)); }; g.wait = 0; step(2); return { g, t, step }; };
+const place3 = (s, i) => { const p = s.g.rowSpots()[i]; tap(s, p.x, p.y); };
+
+test('üçlü sıra: sekiz sıra tanınır, tahta ekrana sığar, dolu kareye taş konmaz', () => {
+  assert.equal(LINES.length, 8); for (const l of LINES) { const B = Array(9).fill(null); for (const i of l) B[i] = 1; assert.deepEqual(winner(B), l); } assert.equal(winner(Array(9).fill(null)), null);
+  for (const [W, H] of [[1280, 720], [844, 390], [640, 1280], [390, 844], [640, 480]]) { const s = rower('iki', W, H), { g } = s, P = g.rowPlace(); assert.ok(P.x > 0 && P.x + P.S < W && P.y > P.chips.y + Math.min(W, H) * .066 && P.y + P.S < H, `${W}x${H}`); place3(s, 4); assert.equal(g.row_.turn, 1); place3(s, 4); assert.equal(g.row_.turn, 1); assert.equal(g.row_.B[4], 0); }
+});
+
+test('üçlü sıra: iki kişi sırayla oynar, üç el kazanan maçı bitirir, başlayan değişir', () => {
+  const s = rower('iki'), { g, step } = s; let n = 0; while (!g.over && n++ < 6) { const first = g.row_.turn; assert.equal(first, g.row_.round % 2); for (const i of first === 0 ? [0, 3, 1, 4, 2] : [3, 0, 8, 1, 7, 2]) place3(s, i); assert.deepEqual(g.row_.line, [0, 1, 2]); step(130); } assert.ok(g.over); assert.deepEqual(g.row_.wins, [3, 0]); assert.equal(g.score, 3);
+});
+
+test('üçlü sıra: kayan taşlarda herkesin en çok üç taşı kalır, en eskisi kalkar', () => {
+  const s = rower('kayan'), { g } = s, Q = g.row_, put = (i, who) => { Q.turn = who; g.rowPut(i); }; for (const [i, w] of [[0, 0], [1, 1], [2, 0], [3, 1], [4, 0], [6, 1], [7, 0]]) put(i, w); assert.equal(Q.B[0], null); assert.equal(Q.B.filter(v => v === 0).length, 3); assert.equal(Q.B[7], 0); put(8, 1); assert.equal(Q.B[1], null);
+});
+
+test('üçlü sıra: robot kurala uyar, kolay robot çoğunlukla yenilir, zor robot yenilebilir, maç hep biter', () => {
+  const rate = {}; for (const mode of ['kolay', 'zor', 'kayan']) { let won = 0, all = 0; for (let k = 0; k < 40; k++) { const s = rower(mode), { g, step } = s; let n = 0; while (!g.over && n++ < 900) { const Q = g.row_; if (Q.turn === 0 && !Q.end) { const free = Q.B.map((v, i) => i).filter(i => Q.B[i] === null), can = who => free.find(i => { const C = [...Q.B]; if (mode === 'kayan' && Q.order[who].length === 3) C[Q.order[who][0]] = null; C[i] = who; return winner(C); }); place3(s, can(0) ?? can(1) ?? (free.includes(4) ? 4 : free[Math.random() * free.length | 0])); } step(20); } assert.ok(g.over, mode); won += g.row_.wins[0]; all += g.row_.round + 1; } rate[mode] = won / all; }
+  assert.ok(rate.kolay > .6 && rate.kayan > .5, JSON.stringify(rate)); assert.ok(rate.zor > .05 && rate.zor < rate.kolay, JSON.stringify(rate));
+});
+
+test('üçlü sıra: kamerada üstünden geçmek taş koymaz, durmak koyar; dönünce maç sürer', () => {
+  const g = new Game('row', 1280, 720, null, { mode: 'kolay' }), h = { hs: 90, l: Array.from({ length: 21 }, () => ({ x: 20, y: 700 })) }; g.wait = 0; g.update(1 / 60, [h]); const S = g.rowSpots(); for (let i = 0; i < 50; i++) { h.l[8] = { x: i * 26, y: S[4].y }; g.update(1 / 60, [h]); } assert.ok(g.row_.B.every(v => v === null)); h.l[8] = { x: S[4].x, y: S[4].y }; for (let i = 0; i < 40; i++) g.update(1 / 60, [h]); assert.equal(g.row_.B[4], 0); assert.equal(g.turned(390, 844).row_, g.row_);
 });

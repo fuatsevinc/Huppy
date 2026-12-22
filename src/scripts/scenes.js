@@ -25,6 +25,7 @@ export const scenes = {
   shapes: ['#3fe0c8','#0b7a72',''],
   foam:   ['#5fd3ff','#1b6fb0','kopuk yildiz elma'],
   slime:  ['#8a5cff','#2f1470',''],
+  row:    ['#ff8a66','#a8321a','ordek ayi'],
   pairs:  ['#8f6bff','#3d1fa8','ayi ordek yildiz'],
   seek:   ['#ffd9a8','#c98652','ayi ordek araba'],
   trace:  ['#2dd4bf','#0b5d57','yildiz'],
@@ -313,6 +314,12 @@ export function paint(ctx, id, time, target) {
       x.arc(r,y,14,-tau/4,tau/4); x.bezierCurveTo(r-15,y+14,50+8,y+thin,50,y+thin); x.bezierCurveTo(50-8,y+thin,l+15,y+14,l,y+14);
       x.arc(l,y,14,tau/4,-tau/4); x.closePath(); x.fill(); oval('#3fd52a',50,dv,3.2,4.4);
       oval('#ffffffcc',l-4,y-7,4.5,2.4); oval('#ffffffcc',r-4,y-7,4.5,2.4); oval('#ffffff80',50,y-thin*.45,6,1.4);
+      break;
+    }
+    case 'row': {
+      box('#ffcb2e',17,7,66,66,6); const seq=[[4,0],[2,1],[0,0],[3,1],[8,0]];
+      for(let i=0;i<9;i++){ const u=29+i%3*21, v=19+(i/3|0)*21, k=seq.findIndex(q=>q[0]===i), on=k>=0&&t>.08+k*.13; box(on?seq[k][1]?'#ffd3da':'#cfe6ff':'#fff8e6',u-9.5,v-9.5,19,19,3); if(on) draw(seq[k][1]?'ayi':'ordek',u,v,18*Math.min(1,(t-.08-k*.13)*12)); }
+      if(t>.72){ const f=Math.min(1,(t-.72)*8); x.lineCap='round'; for(const [c,w] of [['#1c1430',4],['#7dff9b',2.4]]){ x.strokeStyle=c; x.lineWidth=w; x.beginPath(); x.moveTo(29,19); x.lineTo(29+42*f,19+42*f); x.stroke(); } }
       break;
     }
     case 'pairs': {

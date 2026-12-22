@@ -63,6 +63,7 @@ export default {
       trace: 'Start at the dot and follow the line without lifting your finger',
       seek: 'Find the toy on the card in the room and tap it',
       pairs: 'Turn over two cards; if they match, you keep them',
+      row: 'Tap an empty square and get three in a row',
       simon: 'Tap the colors in the same order',
       rps: 'Tap rock, paper or scissors',
       beat: 'Tap the ring when the ball reaches it',
@@ -92,6 +93,7 @@ export default {
     songs: { jingle: 'Jingle Bells', nese: 'Ode to Joy', yildiz: 'Twinkle, Twinkle, Little Star', saints: 'When the Saints', elise: 'Für Elise', turk: 'Turkish March', cancan: 'Can-can', jacques: 'Frère Jacques' },
     alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
     versions: {
+      row: { kolay: 'Easy robot', zor: 'Hard robot', kayan: 'Moving pieces', iki: 'Two players' },
       pairs: { resim: 'Pictures', sayi: 'Numbers', robot: 'Play the robot', iki: 'Two players' },
       seek: { bul: 'Find it', golge: 'Find by shadow', dolap: 'Open the doors', fener: 'Torch' },
       trace: { yol: 'Paths', buyuk: 'ABC', kucuk: 'abc', rakam: '123' },
@@ -277,6 +279,12 @@ export default {
       about: 'The cards lie face down. Turn over two at a time, and if they are the same you have found a pair. Remember what is where, and play alone, against the robot or in turns with a friend.',
       steps: ['Choose how to play: pictures, numbers, play the robot or two players.', 'Hold your index finger on a card for a moment to turn it over. Without a camera, just tap.', 'Turn over a second card. If they match, the pair is yours; if not, both turn back.', 'Find all the pairs.'],
       tips: ['When you play alone, the cards are shown for a moment at the start, so look closely.', 'In the numbers version, match each number with the card that has that many apples.', 'Finishing a table with few mistakes gives more points.', 'With two players, whoever finds a pair plays again.'],
+    },
+    row: {
+      name: 'Three in a row', how: 'Line up three pieces across, down or diagonally',
+      about: 'Players take turns placing pieces on a board of nine squares. Whoever lines up three wins the round. Play against the robot or a friend; with moving pieces, nobody has more than three on the board.',
+      steps: ['Choose your opponent: easy robot, hard robot, moving pieces or two players.', 'When it is your turn, hold your index finger on an empty square for a moment. Without a camera, just tap.', 'Line up three of your pieces across, down or diagonally.', 'The first to win three rounds ends the match; there are five rounds at most.'],
+      tips: ['If your opponent has two in a line, block the third square.', 'The middle square is part of the most lines, so think of it first.', 'With moving pieces, placing a fourth removes your oldest one. Watch for the blinking piece.', 'Even the hard robot slips up now and then, so be ready.'],
     },
     simon: {
       name: 'Colour memory', how: 'Repeat the colours in the same order',

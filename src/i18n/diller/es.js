@@ -63,6 +63,7 @@ export default {
       trace: 'Empieza en el punto y sigue la línea sin levantar el dedo',
       seek: 'Busca en la habitación el juguete de la tarjeta y tócalo',
       pairs: 'Da la vuelta a dos cartas; si son iguales, son tuyas',
+      row: 'Toca una casilla vacía y pon tres en línea',
       simon: 'Toca los colores en el mismo orden',
       rps: 'Toca piedra, papel o tijera',
       beat: 'Toca el aro cuando llegue la bola',
@@ -92,6 +93,7 @@ export default {
     songs: { jingle: 'Jingle Bells', nese: 'Himno de la alegría', yildiz: 'Estrellita', saints: 'When the Saints', elise: 'Para Elisa', turk: 'Marcha turca', cancan: 'Cancán', jacques: 'Frère Jacques' },
     alphabet: 'ABCDEFGHIJKLMNÑOPQRSTUVWXYZ',
     versions: {
+      row: { kolay: 'Robot fácil', zor: 'Robot difícil', kayan: 'Fichas que se mueven', iki: 'Dos jugadores' },
       pairs: { resim: 'Dibujos', sayi: 'Números', robot: 'Contra el robot', iki: 'Dos jugadores' },
       seek: { bul: 'Buscar', golge: 'Por su sombra', dolap: 'Abrir puertas', fener: 'Linterna' },
       trace: { yol: 'Caminos', buyuk: 'ABC', kucuk: 'abc', rakam: '123' },
@@ -277,6 +279,12 @@ export default {
       about: 'Las cartas están boca abajo. Das la vuelta a dos cada vez, y si son iguales has encontrado una pareja. Recuerda dónde está cada una y juega solo, contra el robot o por turnos con un amigo.',
       steps: ['Elige cómo jugar: dibujos, números, contra el robot o dos jugadores.', 'Deja el índice un momento sobre una carta para darle la vuelta. Sin cámara basta con tocarla.', 'Da la vuelta a otra carta. Si son iguales, la pareja es tuya; si no, las dos se tapan.', 'Encuentra todas las parejas.'],
       tips: ['Cuando juegas solo, al principio ves todas las cartas un momento: fíjate bien.', 'En la versión de números, une cada número con la carta que tiene esas manzanas.', 'Terminar una mesa con pocos errores da más puntos.', 'Con dos jugadores, quien encuentra una pareja juega otra vez.'],
+    },
+    row: {
+      name: 'Tres en línea', how: 'Coloca tres fichas en fila, en columna o en diagonal',
+      about: 'Los jugadores ponen fichas por turnos en un tablero de nueve casillas. Quien alinea tres gana la ronda. Juega contra el robot o con un amigo; con fichas que se mueven, nadie tiene más de tres en el tablero.',
+      steps: ['Elige rival: robot fácil, robot difícil, fichas que se mueven o dos jugadores.', 'Cuando sea tu turno, deja el índice un momento sobre una casilla vacía. Sin cámara basta con tocarla.', 'Alinea tres fichas en fila, en columna o en diagonal.', 'Quien gane tres rondas termina la partida; hay cinco rondas como máximo.'],
+      tips: ['Si tu rival tiene dos en línea, tapa la tercera casilla.', 'La casilla del centro forma parte de más líneas: piensa primero en ella.', 'Con fichas que se mueven, la cuarta quita la más antigua. Fíjate en la que parpadea.', 'El robot difícil también se equivoca a veces: aprovecha.'],
     },
     simon: {
       name: 'Memoria de colores', how: 'Repite los colores en el mismo orden',

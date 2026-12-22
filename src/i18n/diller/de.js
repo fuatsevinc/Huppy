@@ -63,6 +63,7 @@ export default {
       trace: 'Starte am Punkt und folge der Linie, ohne den Finger abzuheben',
       seek: 'Finde das Spielzeug auf der Karte im Zimmer und tippe darauf',
       pairs: 'Decke zwei Karten auf, gleiche Karten gehören dir',
+      row: 'Tippe auf ein freies Feld und bringe drei in eine Reihe',
       simon: 'Tippe die Farben in derselben Reihenfolge an',
       rps: 'Tippe auf Stein, Papier oder Schere',
       beat: 'Tippe auf den Ring, wenn die Kugel ankommt',
@@ -92,6 +93,7 @@ export default {
     songs: { jingle: 'Jingle Bells', nese: 'Ode an die Freude', yildiz: 'Funkel, funkel, kleiner Stern', saints: 'When the Saints', elise: 'Für Elise', turk: 'Türkischer Marsch', cancan: 'Cancan', jacques: 'Bruder Jakob' },
     alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZÄÖÜ',
     versions: {
+      row: { kolay: 'Leichter Roboter', zor: 'Schwerer Roboter', kayan: 'Wandernde Steine', iki: 'Zu zweit' },
       pairs: { resim: 'Bilder', sayi: 'Zahlen', robot: 'Gegen den Roboter', iki: 'Zu zweit' },
       seek: { bul: 'Suchen', golge: 'Schatten', dolap: 'Türen öffnen', fener: 'Taschenlampe' },
       trace: { yol: 'Wege', buyuk: 'ABC', kucuk: 'abc', rakam: '123' },
@@ -277,6 +279,12 @@ export default {
       about: 'Die Karten liegen verdeckt. Du deckst immer zwei auf, und wenn sie gleich sind, hast du ein Paar gefunden. Merk dir, was wo liegt, und spiel allein, gegen den Roboter oder abwechselnd zu zweit.',
       steps: ['Wähle, wie du spielst: Bilder, Zahlen, gegen den Roboter oder zu zweit.', 'Halte den Zeigefinger kurz auf eine Karte, dann dreht sie sich um. Ohne Kamera reicht ein Tippen.', 'Decke eine zweite Karte auf. Sind beide gleich, gehört dir das Paar, sonst drehen sie sich zurück.', 'Finde alle Paare.'],
       tips: ['Allein siehst du am Anfang kurz alle Karten. Schau gut hin.', 'Bei den Zahlen gehört zu jeder Zahl die Karte mit genauso vielen Äpfeln.', 'Wenige Fehler bringen am Ende eines Tisches mehr Punkte.', 'Zu zweit darf noch einmal, wer ein Paar gefunden hat.'],
+    },
+    row: {
+      name: 'Drei in einer Reihe', how: 'Lege drei Steine waagerecht, senkrecht oder schräg',
+      about: 'Auf neun Felder werden abwechselnd Steine gelegt. Wer drei in eine Reihe bringt, gewinnt die Runde. Spiel gegen den Roboter oder zu zweit; bei wandernden Steinen hat jeder höchstens drei auf dem Brett.',
+      steps: ['Wähle deinen Gegner: leichter Roboter, schwerer Roboter, wandernde Steine oder zu zweit.', 'Bist du dran, halte den Zeigefinger kurz auf ein freies Feld. Ohne Kamera reicht ein Tippen.', 'Bringe drei deiner Steine waagerecht, senkrecht oder schräg in eine Reihe.', 'Wer drei Runden gewinnt, beendet das Spiel. Es gibt höchstens fünf Runden.'],
+      tips: ['Hat dein Gegner zwei in einer Reihe, besetze das dritte Feld.', 'Das mittlere Feld gehört zu den meisten Reihen, denk zuerst daran.', 'Bei wandernden Steinen verschwindet mit dem vierten dein ältester Stein. Achte auf den blinkenden.', 'Auch der schwere Roboter irrt sich manchmal. Nutze die Chance.'],
     },
     simon: {
       name: 'Farben merken', how: 'Wiederhol die Farben in der gleichen Reihenfolge',

@@ -63,6 +63,7 @@ export default {
       trace: 'Begin bij de stip en volg de lijn zonder je vinger op te tillen',
       seek: 'Zoek het speelgoed van de kaart in de kamer en tik erop',
       pairs: 'Draai twee kaarten om; zijn ze gelijk, dan zijn ze van jou',
+      row: 'Tik op een leeg vak en krijg er drie op een rij',
       simon: 'Tik de kleuren in dezelfde volgorde aan',
       rps: 'Tik op steen, papier of schaar',
       beat: 'Tik op de ring als de bal er is',
@@ -92,6 +93,7 @@ export default {
     songs: { jingle: 'Jingle Bells', nese: 'Ode aan de vreugde', yildiz: 'Altijd is Kortjakje ziek', saints: 'When the Saints', elise: 'Für Elise', turk: 'Turkse mars', cancan: 'Cancan', jacques: 'Vader Jacob' },
     alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
     versions: {
+      row: { kolay: 'Makkelijke robot', zor: 'Moeilijke robot', kayan: 'Schuivende stukken', iki: 'Met z’n tweeën' },
       pairs: { resim: 'Plaatjes', sayi: 'Getallen', robot: 'Tegen de robot', iki: 'Met z’n tweeën' },
       seek: { bul: 'Zoeken', golge: 'Schaduw', dolap: 'Deuren openen', fener: 'Zaklamp' },
       trace: { yol: 'Paden', buyuk: 'ABC', kucuk: 'abc', rakam: '123' },
@@ -277,6 +279,12 @@ export default {
       about: 'De kaarten liggen omgekeerd. Je draait er steeds twee om, en als ze gelijk zijn heb je een paar. Onthoud waar alles ligt en speel alleen, tegen de robot of om de beurt met een vriend.',
       steps: ['Kies hoe je speelt: plaatjes, getallen, tegen de robot of met z’n tweeën.', 'Houd je wijsvinger even op een kaart om hem om te draaien. Zonder camera is tikken genoeg.', 'Draai een tweede kaart om. Zijn ze gelijk, dan is het paar van jou, anders draaien ze terug.', 'Vind alle paren.'],
       tips: ['Als je alleen speelt, zie je aan het begin even alle kaarten. Kijk goed.', 'Bij getallen hoort elk getal bij de kaart met evenveel appels.', 'Een tafel met weinig fouten levert meer punten op.', 'Met z’n tweeën mag wie een paar vindt nog een keer.'],
+    },
+    row: {
+      name: 'Drie op een rij', how: 'Leg drie stukken naast elkaar, onder elkaar of schuin',
+      about: 'Om de beurt leg je een stuk op een bord met negen vakken. Wie er drie op een rij heeft, wint de ronde. Speel tegen de robot of met een vriend; bij schuivende stukken heeft niemand er meer dan drie op het bord.',
+      steps: ['Kies je tegenstander: makkelijke robot, moeilijke robot, schuivende stukken of met z’n tweeën.', 'Ben je aan de beurt, houd je wijsvinger dan even op een leeg vak. Zonder camera is tikken genoeg.', 'Leg drie van je stukken naast elkaar, onder elkaar of schuin.', 'Wie drie rondes wint, beslist de wedstrijd. Er zijn hoogstens vijf rondes.'],
+      tips: ['Heeft je tegenstander er twee op een rij, blokkeer dan het derde vak.', 'Het middelste vak hoort bij de meeste rijen, denk daar eerst aan.', 'Bij schuivende stukken verdwijnt bij het vierde je oudste stuk. Let op het knipperende stuk.', 'Ook de moeilijke robot vergist zich soms. Grijp je kans.'],
     },
     simon: {
       name: 'Kleuren onthouden', how: 'Herhaal de kleuren in dezelfde volgorde',

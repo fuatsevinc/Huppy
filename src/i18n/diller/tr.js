@@ -65,6 +65,7 @@ export default {
       trace: 'Noktadan başla, parmağını kaldırmadan çizginin üstünden git',
       seek: 'Karttaki oyuncağı odada bul ve ona dokun',
       pairs: 'İki kart aç, aynıysa senin olur',
+      row: 'Boş bir kareye dokun, üç taşını yan yana getir',
       simon: 'Yanan renklere aynı sırayla dokun',
       rps: 'Taşa, kağıda ya da makasa dokun',
       beat: 'Top halkaya gelince halkaya dokun',
@@ -94,6 +95,7 @@ export default {
     songs: { jingle: 'Jingle Bells', nese: 'Neşeye övgü', yildiz: 'Küçük yıldız', saints: 'When the Saints', elise: 'Für Elise', turk: 'Türk Marşı', cancan: 'Kankan', jacques: 'Frère Jacques' },
     alphabet: 'ABCÇDEFGĞHIİJKLMNOÖPRSŞTUÜVYZ',
     versions: {
+      row: { kolay: 'Kolay robot', zor: 'Zor robot', kayan: 'Kayan taşlar', iki: 'İki kişi' },
       pairs: { resim: 'Resimler', sayi: 'Sayılar', robot: 'Robota karşı', iki: 'İki kişi' },
       seek: { bul: 'Bul', golge: 'Gölgesinden bul', dolap: 'Dolapları aç', fener: 'El feneri' },
       trace: { yol: 'Yollar', buyuk: 'ABC', kucuk: 'abc', rakam: '123' },
@@ -279,6 +281,12 @@ export default {
       about: 'Kartlar kapalı durur. Her seferinde iki kart açarsın, aynı çıkarsa eşi bulmuş olursun. Neyin nerede olduğunu aklında tut; tek başına, robota karşı ya da bir arkadaşınla sırayla oyna.',
       steps: ['Nasıl oynayacağını seç: resimler, sayılar, robota karşı ya da iki kişi.', 'İşaret parmağını bir kartın üstünde kısa süre tut, kart açılır. Kamerasız oynarken dokunman yeter.', 'İkinci kartı aç. Aynıysa eş senin olur, değilse ikisi de kapanır.', 'Bütün eşleri bul.'],
       tips: ['Tek başına oynarken kartlar başta kısa süre açık durur, iyi bak.', 'Sayılar sürümünde rakamı, o kadar elma olan kartla eşleştir.', 'Az yanlışla bitirdiğin masa daha çok puan verir.', 'İki kişi oynarken eş bulan bir kez daha oynar.'],
+    },
+    row: {
+      name: 'Üçlü sıra', how: 'Üç taşını yan yana, alt alta ya da çapraz diz',
+      about: 'Dokuz kareli tahtaya sırayla taş konur. Üç taşını aynı sıraya dizen eli kazanır. Robota karşı ya da bir arkadaşınla oyna; kayan taşlarda herkesin en çok üç taşı olur.',
+      steps: ['Rakibini seç: kolay robot, zor robot, kayan taşlar ya da iki kişi.', 'Sıra sendeyken işaret parmağını boş bir karenin üstünde kısa süre tut. Kamerasız oynarken dokunman yeter.', 'Üç taşını yan yana, alt alta ya da çapraz diz.', 'Üç el kazanan maçı bitirir, en çok beş el oynanır.'],
+      tips: ['Rakibin iki taşı yan yanaysa üçüncü kareyi kapat.', 'Ortadaki kare en çok sıraya girer, boşsa orayı düşün.', 'Kayan taşlarda dördüncü taşı koyunca en eski taşın kalkar; yanıp sönen taşa dikkat et.', 'Zor robot da arada bir yanılır, fırsatı kaçırma.'],
     },
     simon: {
       name: 'Renk hafızası', how: 'Yanan renkleri aynı sırayla tekrarla',
