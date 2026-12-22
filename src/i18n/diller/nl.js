@@ -53,6 +53,18 @@ export default {
     rpsCount: ['Steen', 'Papier', 'Schaar', 'Nu!'], rpsResult: ['Gelijk', 'Gewonnen!', 'Verloren'], rpsHand: 'Laat je hand zien', you: 'Jij', computer: 'Computer',
     bodyLost: 'Ik zie je niet, kom terug', bodyFront: 'Ga voor de camera staan', bodyFeet: 'Ga achteruit, laat je voeten zien', bodyHead: 'Ga achteruit, laat je hoofd zien', bodyRight: 'Iets naar rechts', bodyLeft: 'Iets naar links', bodyNear: 'Kom iets dichterbij', bodyGood: 'Mooi, blijf zo staan',
     goal: 'Doelpunt!', hit: 'Geraakt!', jump: 'Spring', duck: 'Buk', goRight: 'Naar rechts', goLeft: 'Naar links', punch: 'Stoot', kick: 'Trap',
+    modes: 'Hoe wil je spelen?', version: 'Versie: {name}', film: 'Spelen en filmen', filmEnd: 'Video stoppen en delen', bothHands: 'Laat beide handen zien en pak het instrument', otherHand: 'Laat ook je andere hand zien', tuneDone: 'Bravo, speel het gerust nog eens', perfect: 'Perfect', good: 'Goed',
+    songs: { jingle: 'Jingle Bells', nese: 'Ode aan de vreugde', yildiz: 'Altijd is Kortjakje ziek', saints: 'When the Saints', elise: 'Für Elise', turk: 'Turkse mars', cancan: 'Cancan', jacques: 'Vader Jacob' },
+    versions: {
+      sax: { title: 'Jouw saxofoon', alto: 'Goud', soprano: 'Zilver, hoge klank', bariton: 'Paars, lage klank', serbest: 'Vrij spelen', gercek: 'Echte grepen' },
+      trumpet: { title: 'Jouw trompet', altin: 'Goud', gumus: 'Zilver, zachte klank', kirmizi: 'Rood, heldere klank', serbest: 'Vrij spelen', gercek: 'Echte ventielen' },
+      guitar: { title: 'Jouw instrument', akustik: 'Akoestische gitaar', elektro: 'Elektrische gitaar', baglama: 'Baglama', ukulele: 'Ukelele', serbest: 'Akkoorden spelen', tek: 'Snaar voor snaar' },
+      violin: { title: 'Jouw viool', klasik: 'Klassiek', elektro: 'Elektrisch', cocuk: 'Roze, hoge klank', neseli: 'Vrolijke tonen', duygulu: 'Gevoelige tonen', dogu: 'Oosterse tonen' },
+      beat: { title: 'Moeilijkheid', kolay: 'Makkelijk', orta: 'Gemiddeld', zor: 'Moeilijk' },
+      drums: { rock: 'Rock', elektronik: 'Elektronisch', dunya: 'Darboeka en lijsttrommel' },
+      piano: { piyano: 'Piano', kutu: 'Speeldoos', org: 'Orgel', marimba: 'Marimba', ogren: 'Leer Kortjakje' },
+      wave: { sihir: 'Magisch', flut: 'Fluit', uzay: 'Ruimte', koro: 'Koor' },
+    },
   },
   categories: {
     beden: { name: 'Met je hele lichaam', note: 'Sta op en ga twee tot drie meter achteruit' },
@@ -127,6 +139,36 @@ export default {
       steps: ['Beweeg je hand naar links en rechts, het gele racket volgt je.', 'Elke teruggeslagen bal is 1 punt.', 'Gaat de bal voorbij je tegenstander, dan krijg je 5 punten.'],
       tips: ['Met de rand van het racket gaat de bal schuiner.', 'Schuif je hand mee tijdens het slaan om de bal te sturen.', 'De bal gaat bij elke slag sneller, dus ga terug naar het midden.'],
     },
+    sax: {
+      name: 'Saxofoon', how: 'Houd de saxofoon met twee handen vast en druk met je vingers op de kleppen',
+      about: 'Een 3D-saxofoon zit tussen je handen en draait en kantelt met ze mee. Buig je een vinger, dan gaat de klep eronder dicht en hoor je een toon.',
+      steps: ['Sta een armlengte van de camera met je ene hand boven de andere. De bovenste hand speelt de bovenste kleppen, de onderste de onderste.', 'Buig je wijs-, middel- en ringvinger een voor een. Elke vinger is een klep.', 'Kies met de versieknop vrij spelen, echte grepen of een liedje.'],
+      tips: ['Bij de liedjes maakt het niet uit welke vinger je buigt: elke druk speelt de volgende noot.', 'Buig je vinger helemaal, half gebogen vingers worden niet altijd herkend.', 'Houd je vinger gebogen om de toon langer te laten klinken.'],
+    },
+    trumpet: {
+      name: 'Trompet', how: 'Houd de trompet met twee handen vast en druk met drie vingers op de ventielen',
+      about: 'Je houdt een 3D-trompet met twee handen vast. Drie vingers van de linkerhand drukken op de drie ventielen, en met de beker omhoog wordt de toon hoger.',
+      steps: ['Laat je handen naast elkaar zien, de trompet komt ertussen.', 'Buig de wijs-, middel- en ringvinger van de hand links in beeld om de ventielen in te drukken.', 'Til de hand rechts in beeld op, dan wijst de beker omhoog en wordt de toon hoger.'],
+      tips: ['Bij vrij spelen geven zeven vingercombinaties zeven tonen.', 'Bij echte ventielen maak je rechts een vuist om te blazen.', 'Bij de liedjes maakt het niet uit met welke vinger je drukt.'],
+    },
+    guitar: {
+      name: 'Luchtgitaar', how: 'Houd met één hand de hals vast en sla met de andere over de snaren',
+      about: 'Kies een akoestische gitaar, elektrische gitaar, baglama of ukelele. Eén hand schuift langs de hals en kiest het akkoord, de andere slaat de snaren aan.',
+      steps: ['Laat beide handen zien, het instrument komt ertussen.', 'Schuif je linkerhand langs de hals, gekleurde stippen tonen het akkoord.', 'Beweeg je rechterhand op en neer over de snaren.'],
+      tips: ['Een snelle slag klinkt harder.', 'Bij de liedjes speelt elke slag de volgende noot.', 'Wil je snaar voor snaar spelen, kies dan die versie en beweeg je hand langzaam.'],
+    },
+    violin: {
+      name: 'Viool', how: 'Houd met één hand de hals vast en beweeg met de andere de strijkstok',
+      about: 'De viool zit in je linkerhand, de strijkstok in je rechterhand. Zolang je strijkt klinkt hij, en sneller is harder. Je vingers op de hals veranderen de toon.',
+      steps: ['Til je linkerhand op, de viool komt erin te liggen.', 'Beweeg je rechterhand heen en weer, de strijkstok glijdt over de snaren.', 'Buig de vingers van je linkerhand een voor een om de toon te veranderen.'],
+      tips: ['Stop je de strijkstok, dan wordt het stil.', 'Bij de liedjes speelt elke richtingswissel van de strijkstok de volgende noot.', 'Lange, rustige streken klinken het mooist.'],
+    },
+    beat: {
+      name: 'Ritmeregen', how: 'Sla op de ring zodra de bal er is',
+      about: 'Ballen vallen op de maat van de muziek op vier ringen. Raak je de ring precies als de bal aankomt, dan klinkt de noot van het liedje. Er zijn acht liedjes en drie niveaus.',
+      steps: ['Kies je liedje en de moeilijkheid.', 'Kijk op welke ring de bal valt.', 'Sla op de ring als de bal erin zit. Precies op tijd is 2 punten, bijna is 1 punt.'],
+      tips: ['Houd je hand buiten de ring, de slag telt als je hand erin gaat.', 'Luister naar de muziek, de ballen vallen op de maat.', 'Elke vijfde treffer op rij geeft 3 punten extra.'],
+    },
     drums: {
       name: 'Drumstel', how: 'Sla met je vingers op de trommels en bekkens',
       about: 'De snaredrum, toms, basdrum en bekkens zweven voor je in de lucht. Je hebt geen stokken nodig, je speelt met je vingers.',
@@ -175,7 +217,7 @@ export default {
 <h2>Als de camera niet opent</h2>
 <ul><li><strong>Als je geen toestemming gaf:</strong> tik op het slotje of het instellingenpictogram in de adresbalk, sta de camera toe en laad de pagina opnieuw.</li><li><strong>Als je de link in een andere app hebt geopend:</strong> de browser in sociale-media-apps kan de camera vaak niet openen. Kopieer de link en open hem in Safari of Chrome.</li><li><strong>Als een ander programma de camera gebruikt:</strong> sluit de app voor videobellen.</li></ul>
 <h2>Een video opnemen</h2>
-<p>Druk tijdens het spel op de rode knop. Bij de eerste opname wordt toestemming voor de microfoon gevraagd. Geef je die niet, dan heeft de video alleen het geluid van het spel. De video blijft op je apparaat tot je hem deelt.</p>
+<p>Druk tijdens het spel op de rode knop. Bij de eerste opname wordt toestemming voor de microfoon gevraagd. Geef je die niet, dan heeft de video alleen het geluid van het spel. De video blijft op je apparaat tot je hem deelt. Bij muziekspelletjes blijft de microfoon uit.</p>
 <h2>De video delen op sociale media</h2>
 <ul><li><strong>Op je telefoon:</strong> druk op Delen en kies een app die je hebt, zoals Instagram, TikTok of WhatsApp.</li><li><strong>Op de computer:</strong> druk op de naam van de site. De video wordt gedownload en de site opent in een nieuw tabblad. Kies de gedownloade video om hem te uploaden.</li></ul>
 <h2>Voor kinderen</h2>

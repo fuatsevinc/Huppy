@@ -1,6 +1,7 @@
 // Oyunların site içeriği: adres, bölüm, renk ve sıra. Yazıları src/i18n/diller/ içindedir.
 import { GAMES } from '../engine/games.js';
 import '../engine/more.js';
+import '../engine/music.js';
 import '../engine/body.js';
 import { texts, playTexts, fill } from '../i18n/index.js';
 import { setTexts } from '../i18n/oyun.js';
@@ -26,6 +27,11 @@ const CONTENT = {
   mole: { slug: 'kostebek', category: 'hizli', color: '#ff8a14' },
   ball: { slug: 'top-sektir', category: 'hizli', color: '#00a6c8' },
   pong: { slug: 'hava-tenisi', category: 'hizli', color: '#12632b' },
+  sax: { slug: 'saksafon', category: 'muzik', color: '#b3541e' },
+  trumpet: { slug: 'trompet', category: 'muzik', color: '#1a5fc0' },
+  guitar: { slug: 'hava-gitari', category: 'muzik', color: '#6a22c0' },
+  violin: { slug: 'keman', category: 'muzik', color: '#0b7a72' },
+  beat: { slug: 'ritim-yagmuru', category: 'muzik', color: '#b81a6b' },
   drums: { slug: 'bateri', category: 'muzik', color: '#e5263c' },
   piano: { slug: 'piyano', category: 'muzik', color: '#1c1430' },
   wave: { slug: 'sihirli-ses', category: 'muzik', color: '#241a4d' },

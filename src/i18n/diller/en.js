@@ -53,6 +53,18 @@ export default {
     rpsCount: ['Rock', 'Paper', 'Scissors', 'Show!'], rpsResult: ['Draw', 'You win!', 'You lose'], rpsHand: 'Show your hand', you: 'You', computer: 'Computer',
     bodyLost: 'I can’t see you, come back', bodyFront: 'Stand in front of the camera', bodyFeet: 'Step back to show your feet', bodyHead: 'Step back to show your head', bodyRight: 'Move a little to the right', bodyLeft: 'Move a little to the left', bodyNear: 'Come a little closer', bodyGood: 'Great, stay there',
     goal: 'Goal!', hit: 'You got hit!', jump: 'Jump', duck: 'Duck', goRight: 'Go right', goLeft: 'Go left', punch: 'Punch', kick: 'Kick',
+    modes: 'How shall we play?', version: 'Version: {name}', film: 'Play and film it', filmEnd: 'Finish and share video', bothHands: 'Show both hands to hold the instrument', otherHand: 'Show your other hand too', tuneDone: 'Bravo, play it again if you like', perfect: 'Perfect', good: 'Good',
+    songs: { jingle: 'Jingle Bells', nese: 'Ode to Joy', yildiz: 'Twinkle, Twinkle, Little Star', saints: 'When the Saints', elise: 'Für Elise', turk: 'Turkish March', cancan: 'Can-can', jacques: 'Frère Jacques' },
+    versions: {
+      sax: { title: 'Your saxophone', alto: 'Gold', soprano: 'Silver, high sound', bariton: 'Purple, low sound', serbest: 'Free play', gercek: 'Real fingering' },
+      trumpet: { title: 'Your trumpet', altin: 'Gold', gumus: 'Silver, soft sound', kirmizi: 'Red, bright sound', serbest: 'Free play', gercek: 'Real valves' },
+      guitar: { title: 'Your instrument', akustik: 'Acoustic guitar', elektro: 'Electric guitar', baglama: 'Baglama', ukulele: 'Ukulele', serbest: 'Play chords', tek: 'Pick single strings' },
+      violin: { title: 'Your violin', klasik: 'Classic', elektro: 'Electric', cocuk: 'Pink, high sound', neseli: 'Cheerful notes', duygulu: 'Tender notes', dogu: 'Eastern notes' },
+      beat: { title: 'Difficulty', kolay: 'Easy', orta: 'Medium', zor: 'Hard' },
+      drums: { rock: 'Rock', elektronik: 'Electronic', dunya: 'Darbuka and frame drum' },
+      piano: { piyano: 'Piano', kutu: 'Music box', org: 'Organ', marimba: 'Marimba', ogren: 'Learn Little Star' },
+      wave: { sihir: 'Magic', flut: 'Flute', uzay: 'Space', koro: 'Choir' },
+    },
   },
   categories: {
     beden: { name: 'With your whole body', note: 'Stand up and step back two or three metres' },
@@ -127,6 +139,36 @@ export default {
       steps: ['Move your hand left and right, the yellow paddle follows you.', 'Every return is 1 point.', 'If the ball gets past your opponent, you score 5 points.'],
       tips: ['Hit with the edge of the paddle for a sharper angle.', 'Slide your hand as you hit to steer the ball.', 'The ball gets faster with every hit, so remember to go back to the middle.'],
     },
+    sax: {
+      name: 'Saxophone', how: 'Hold the saxophone with both hands and press the keys with your fingers',
+      about: 'A 3D saxophone sits between your hands and turns and tilts with them. Bend a finger and the key under it goes down and makes a sound.',
+      steps: ['Stand an arm’s length from the camera and hold one hand above the other. The top hand plays the upper keys, the bottom hand the lower ones.', 'Bend your index, middle and ring fingers one at a time. Each finger is a key.', 'Use the version button to pick free play, real fingering or a tune.'],
+      tips: ['In the tunes it doesn’t matter which finger you bend: every press plays the next note.', 'Bend your finger all the way, a half-bent finger isn’t always detected.', 'Keep the finger bent to hold the note.'],
+    },
+    trumpet: {
+      name: 'Trumpet', how: 'Hold the trumpet with both hands and press the valves with three fingers',
+      about: 'You hold a 3D trumpet with both hands. Three fingers of the hand on the left press the three valves, and lifting the bell makes the note higher.',
+      steps: ['Show both hands side by side and the trumpet fits between them.', 'Bend the index, middle and ring fingers of the hand on the left to press the valves.', 'Raise the hand on the right so the bell points up and the note gets higher.'],
+      tips: ['In free play, seven finger combinations give you seven notes.', 'With real valves, make a fist with the hand on the right to blow.', 'In the tunes it doesn’t matter which finger you use.'],
+    },
+    guitar: {
+      name: 'Air guitar', how: 'Hold the neck with one hand and sweep the other across the strings',
+      about: 'Choose an acoustic guitar, electric guitar, baglama or ukulele. One hand slides along the neck to pick the chord, the other strums the strings.',
+      steps: ['Show both hands and the instrument fits between them.', 'Slide the hand on the left along the neck, coloured dots show which chord you’re on.', 'Sweep the hand on the right up and down across the strings.'],
+      tips: ['A fast strum sounds louder.', 'In the tunes, every strum plays the next note.', 'To pick single strings, choose that version and move your hand slowly.'],
+    },
+    violin: {
+      name: 'Violin', how: 'Hold the neck with one hand and move the bow with the other',
+      about: 'The violin is in the hand on the left, the bow in the hand on the right. It sounds while you bow, and louder when you go faster. Your fingers on the neck change the note.',
+      steps: ['Raise the hand on the left and the violin settles into it.', 'Move the hand on the right back and forth, the bow glides over the strings.', 'Bend the fingers of the hand on the left one at a time to change the note.'],
+      tips: ['Stop the bow and the sound stops.', 'In the tunes, every change of bow direction plays the next note.', 'Long, steady strokes sound best.'],
+    },
+    beat: {
+      name: 'Rhythm rain', how: 'Hit the ring when the ball gets there',
+      about: 'Balls fall onto four rings in time with the music. Hit the ring just as the ball arrives and the note of the tune plays. There are eight tunes and three levels.',
+      steps: ['Choose your tune and difficulty.', 'Watch which ring the ball is falling to.', 'Hit the ring when the ball is inside it. Right on time is 2 points, close is 1 point.'],
+      tips: ['Keep your hand outside the ring, the hit counts when it goes in.', 'Listen to the music, the balls land on the beat.', 'Every fifth hit without a miss adds 3 points.'],
+    },
     drums: {
       name: 'Drums', how: 'Hit the drums and cymbals with your fingers',
       about: 'Snare, toms, bass drum and cymbals hang in the air in front of you. No sticks needed, you play with your fingers.',
@@ -175,7 +217,7 @@ export default {
 <h2>If the camera doesn’t open</h2>
 <ul><li><strong>If you didn’t give permission:</strong> tap the lock or settings icon in the address bar, allow the camera and reload the page.</li><li><strong>If you opened the link inside another app:</strong> the built-in browsers of social media apps often can’t open the camera. Copy the link and open it in Safari or Chrome.</li><li><strong>If another program is using the camera:</strong> close your video call app.</li></ul>
 <h2>Recording a video</h2>
-<p>Press the red button during a game. The first recording asks for permission to use the microphone. If you say no, the video is recorded with the game sound only. The video stays on your device until you share it.</p>
+<p>Press the red button during a game. The first recording asks for permission to use the microphone. If you say no, the video is recorded with the game sound only. The video stays on your device until you share it. In music games the microphone stays off.</p>
 <h2>Sharing your video on social media</h2>
 <ul><li><strong>On a phone:</strong> press Share and pick an installed app such as Instagram, TikTok or WhatsApp from the list.</li><li><strong>On a computer:</strong> press the name of the site. The video downloads and the site opens in a new tab. Choose the downloaded video to upload it.</li></ul>
 <h2>For children</h2>

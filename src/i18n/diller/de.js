@@ -53,6 +53,18 @@ export default {
     rpsCount: ['Schere', 'Stein', 'Papier', 'Zeig!'], rpsResult: ['Unentschieden', 'Gewonnen!', 'Verloren'], rpsHand: 'Zeig deine Hand', you: 'Du', computer: 'Computer',
     bodyLost: 'Ich sehe dich nicht, komm zurück', bodyFront: 'Stell dich vor die Kamera', bodyFeet: 'Geh zurück, bis man deine Füße sieht', bodyHead: 'Geh zurück, bis man deinen Kopf sieht', bodyRight: 'Etwas nach rechts', bodyLeft: 'Etwas nach links', bodyNear: 'Komm etwas näher', bodyGood: 'Super, bleib so',
     goal: 'Tor!', hit: 'Getroffen!', jump: 'Spring', duck: 'Duck dich', goRight: 'Nach rechts', goLeft: 'Nach links', punch: 'Schlag', kick: 'Tritt',
+    modes: 'Wie spielen wir?', version: 'Version: {name}', film: 'Spielen und filmen', filmEnd: 'Video beenden und teilen', bothHands: 'Zeig beide Hände und nimm das Instrument', otherHand: 'Zeig auch die andere Hand', tuneDone: 'Bravo, gern noch mal von vorn', perfect: 'Perfekt', good: 'Gut',
+    songs: { jingle: 'Jingle Bells', nese: 'Ode an die Freude', yildiz: 'Funkel, funkel, kleiner Stern', saints: 'When the Saints', elise: 'Für Elise', turk: 'Türkischer Marsch', cancan: 'Cancan', jacques: 'Bruder Jakob' },
+    versions: {
+      sax: { title: 'Dein Saxofon', alto: 'Gold', soprano: 'Silber, hoher Klang', bariton: 'Lila, tiefer Klang', serbest: 'Frei spielen', gercek: 'Echte Griffe' },
+      trumpet: { title: 'Deine Trompete', altin: 'Gold', gumus: 'Silber, weicher Klang', kirmizi: 'Rot, heller Klang', serbest: 'Frei spielen', gercek: 'Echte Ventile' },
+      guitar: { title: 'Dein Instrument', akustik: 'Akustikgitarre', elektro: 'E-Gitarre', baglama: 'Baglama', ukulele: 'Ukulele', serbest: 'Akkorde spielen', tek: 'Saiten einzeln zupfen' },
+      violin: { title: 'Deine Geige', klasik: 'Klassisch', elektro: 'Elektrisch', cocuk: 'Rosa, hoher Klang', neseli: 'Fröhliche Töne', duygulu: 'Gefühlvolle Töne', dogu: 'Orientalische Töne' },
+      beat: { title: 'Schwierigkeit', kolay: 'Leicht', orta: 'Mittel', zor: 'Schwer' },
+      drums: { rock: 'Rock', elektronik: 'Elektronisch', dunya: 'Darbuka und Rahmentrommel' },
+      piano: { piyano: 'Klavier', kutu: 'Spieluhr', org: 'Orgel', marimba: 'Marimba', ogren: 'Kleiner Stern lernen' },
+      wave: { sihir: 'Zauberhaft', flut: 'Flöte', uzay: 'Weltraum', koro: 'Chor' },
+    },
   },
   categories: {
     beden: { name: 'Mit dem ganzen Körper', note: 'Steh auf und geh zwei bis drei Meter zurück' },
@@ -127,6 +139,36 @@ export default {
       steps: ['Beweg die Hand nach links und rechts, der gelbe Schläger folgt dir.', 'Jeder zurückgespielte Ball gibt 1 Punkt.', 'Kommt der Ball am Gegner vorbei, bekommst du 5 Punkte.'],
       tips: ['Triffst du mit dem Rand des Schlägers, fliegt der Ball schräger.', 'Zieh die Hand beim Schlagen mit, so lenkst du den Ball.', 'Der Ball wird mit jedem Schlag schneller, geh also zurück in die Mitte.'],
     },
+    sax: {
+      name: 'Saxofon', how: 'Halt das Saxofon mit beiden Händen und drück die Klappen mit den Fingern',
+      about: 'Ein 3D-Saxofon liegt zwischen deinen Händen und dreht und neigt sich mit ihnen. Beugst du einen Finger, geht die Klappe darunter zu und ein Ton erklingt.',
+      steps: ['Steh eine Armlänge von der Kamera entfernt und halt die Hände übereinander. Die obere Hand spielt die oberen Klappen, die untere die unteren.', 'Beug Zeige-, Mittel- und Ringfinger einzeln. Jeder Finger ist eine Klappe.', 'Wähl über den Versionsknopf freies Spiel, echte Griffe oder eine Melodie.'],
+      tips: ['Bei den Melodien ist egal, welchen Finger du beugst: Jeder Druck spielt den nächsten Ton.', 'Beug den Finger ganz, halb gebeugte Finger werden nicht immer erkannt.', 'Bleibt der Finger gebeugt, klingt der Ton länger.'],
+    },
+    trumpet: {
+      name: 'Trompete', how: 'Halt die Trompete mit beiden Händen und drück die Ventile mit drei Fingern',
+      about: 'Du hältst eine 3D-Trompete mit beiden Händen. Drei Finger der linken Hand drücken die drei Ventile, hebst du den Trichter, wird der Ton höher.',
+      steps: ['Zeig beide Hände nebeneinander, die Trompete liegt dann dazwischen.', 'Beug Zeige-, Mittel- und Ringfinger der Hand links im Bild, um die Ventile zu drücken.', 'Heb die Hand rechts im Bild, damit der Trichter nach oben zeigt und der Ton höher wird.'],
+      tips: ['Beim freien Spiel ergeben sieben Fingerkombinationen sieben Töne.', 'Bei den echten Ventilen machst du rechts eine Faust, um zu blasen.', 'Bei den Melodien ist egal, mit welchem Finger du drückst.'],
+    },
+    guitar: {
+      name: 'Luftgitarre', how: 'Halt mit einer Hand den Hals und streich mit der anderen über die Saiten',
+      about: 'Wähl Akustikgitarre, E-Gitarre, Baglama oder Ukulele. Eine Hand gleitet am Hals entlang und wählt den Akkord, die andere schlägt die Saiten an.',
+      steps: ['Zeig beide Hände, das Instrument liegt dann dazwischen.', 'Schieb die linke Hand am Hals entlang, bunte Punkte zeigen dir den Akkord.', 'Streich mit der rechten Hand auf und ab über die Saiten.'],
+      tips: ['Ein schneller Schlag klingt lauter.', 'Bei den Melodien spielt jeder Schlag den nächsten Ton.', 'Willst du die Saiten einzeln zupfen, wähl diese Version und beweg die Hand langsam.'],
+    },
+    violin: {
+      name: 'Geige', how: 'Halt mit einer Hand den Hals und führ mit der anderen den Bogen',
+      about: 'Links hältst du die Geige, rechts den Bogen. Solange du streichst, klingt sie, und schneller wird sie lauter. Die Finger am Hals ändern den Ton.',
+      steps: ['Heb die linke Hand, die Geige liegt dann darin.', 'Beweg die rechte Hand hin und her, der Bogen gleitet über die Saiten.', 'Beug die Finger der linken Hand einzeln, um den Ton zu ändern.'],
+      tips: ['Hältst du den Bogen an, wird es still.', 'Bei den Melodien spielt jeder Richtungswechsel des Bogens den nächsten Ton.', 'Lange, ruhige Striche klingen am schönsten.'],
+    },
+    beat: {
+      name: 'Rhythmusregen', how: 'Schlag auf den Ring, sobald der Ball ankommt',
+      about: 'Bälle fallen im Takt der Musik auf vier Ringe. Triffst du den Ring genau, wenn der Ball ankommt, erklingt der Ton der Melodie. Es gibt acht Melodien und drei Stufen.',
+      steps: ['Wähl Melodie und Schwierigkeit.', 'Schau, auf welchen Ring der Ball fällt.', 'Schlag auf den Ring, wenn der Ball darin ist. Genau im Takt gibt es 2 Punkte, knapp daneben 1 Punkt.'],
+      tips: ['Halt die Hand neben dem Ring, der Schlag zählt beim Hineingehen.', 'Hör auf die Musik, die Bälle kommen im Takt.', 'Jeder fünfte Treffer ohne Pause bringt 3 Punkte extra.'],
+    },
     drums: {
       name: 'Schlagzeug', how: 'Schlag mit den Fingern auf Trommeln und Becken',
       about: 'Snare, Toms, Bassdrum und Becken schweben vor dir in der Luft. Du brauchst keine Stöcke, du spielst mit den Fingern.',
@@ -175,7 +217,7 @@ export default {
 <h2>Wenn die Kamera nicht aufgeht</h2>
 <ul><li><strong>Wenn du sie nicht erlaubt hast:</strong> Tipp auf das Schloss- oder Einstellungssymbol in der Adressleiste, erlaube die Kamera und lade die Seite neu.</li><li><strong>Wenn du den Link in einer anderen App geöffnet hast:</strong> Die Browser in Social-Media-Apps können die Kamera oft nicht öffnen. Kopier den Link und öffne ihn in Safari oder Chrome.</li><li><strong>Wenn ein anderes Programm die Kamera benutzt:</strong> Schließ die App für Videoanrufe.</li></ul>
 <h2>Video aufnehmen</h2>
-<p>Drück im Spiel auf den roten Knopf. Bei der ersten Aufnahme wirst du nach dem Mikrofon gefragt. Erlaubst du es nicht, hat das Video nur den Ton des Spiels. Das Video bleibt auf deinem Gerät, bis du es teilst.</p>
+<p>Drück im Spiel auf den roten Knopf. Bei der ersten Aufnahme wirst du nach dem Mikrofon gefragt. Erlaubst du es nicht, hat das Video nur den Ton des Spiels. Das Video bleibt auf deinem Gerät, bis du es teilst. In Musikspielen bleibt das Mikrofon aus.</p>
 <h2>Video in sozialen Medien teilen</h2>
 <ul><li><strong>Am Handy:</strong> Drück auf Teilen und wähl eine installierte App wie Instagram, TikTok oder WhatsApp.</li><li><strong>Am Computer:</strong> Drück auf den Namen der Seite. Das Video wird gespeichert und die Seite öffnet sich in einem neuen Tab. Wähl dort das gespeicherte Video zum Hochladen aus.</li></ul>
 <h2>Für Kinder</h2>

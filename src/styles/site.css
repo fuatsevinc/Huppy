@@ -53,7 +53,7 @@ body.oyunda{overflow:hidden}
 
 @media(max-width:680px){
   header.top .wrap{flex-wrap:wrap;gap:6px 8px;padding-block:6px}
-  header.top .diller summary{padding:0 8px}
+  header.top .diller{margin-left:auto}header.top .diller summary{padding:0 8px}   /* alt satıra inerse sağda kalır, menüsü ekrandan taşmaz */
   header.top nav{order:1;width:100%;margin:auto;flex-wrap:wrap;justify-content:center}
   header.top nav a{font-size:14px;padding:8px}
   html{scroll-padding-top:128px}

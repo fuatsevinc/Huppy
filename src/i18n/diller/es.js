@@ -53,6 +53,18 @@ export default {
     rpsCount: ['Piedra', 'Papel', 'Tijera', '¡Ya!'], rpsResult: ['Empate', '¡Ganaste!', 'Perdiste'], rpsHand: 'Enseña la mano', you: 'Tú', computer: 'Ordenador',
     bodyLost: 'No te veo, vuelve a la pantalla', bodyFront: 'Ponte delante de la cámara', bodyFeet: 'Aléjate, se deben ver tus pies', bodyHead: 'Aléjate, se debe ver tu cabeza', bodyRight: 'Un poco a la derecha', bodyLeft: 'Un poco a la izquierda', bodyNear: 'Acércate un poco', bodyGood: 'Perfecto, quédate así',
     goal: '¡Gol!', hit: '¡Te dio!', jump: 'Salta', duck: 'Agáchate', goRight: 'A la derecha', goLeft: 'A la izquierda', punch: 'Puño', kick: 'Patada',
+    modes: '¿Cómo quieres jugar?', version: 'Versión: {name}', film: 'Jugar y grabar', filmEnd: 'Terminar y compartir', bothHands: 'Enseña las dos manos para coger el instrumento', otherHand: 'Enseña también la otra mano', tuneDone: '¡Bravo! Puedes tocarla otra vez', perfect: 'Perfecto', good: 'Bien',
+    songs: { jingle: 'Jingle Bells', nese: 'Himno de la alegría', yildiz: 'Estrellita', saints: 'When the Saints', elise: 'Para Elisa', turk: 'Marcha turca', cancan: 'Cancán', jacques: 'Frère Jacques' },
+    versions: {
+      sax: { title: 'Tu saxofón', alto: 'Dorado', soprano: 'Plateado, sonido agudo', bariton: 'Morado, sonido grave', serbest: 'Tocar libre', gercek: 'Digitación real' },
+      trumpet: { title: 'Tu trompeta', altin: 'Dorada', gumus: 'Plateada, sonido suave', kirmizi: 'Roja, sonido brillante', serbest: 'Tocar libre', gercek: 'Pistones reales' },
+      guitar: { title: 'Tu instrumento', akustik: 'Guitarra acústica', elektro: 'Guitarra eléctrica', baglama: 'Baglama', ukulele: 'Ukelele', serbest: 'Tocar acordes', tek: 'Cuerda por cuerda' },
+      violin: { title: 'Tu violín', klasik: 'Clásico', elektro: 'Eléctrico', cocuk: 'Rosa, sonido agudo', neseli: 'Notas alegres', duygulu: 'Notas tiernas', dogu: 'Notas orientales' },
+      beat: { title: 'Dificultad', kolay: 'Fácil', orta: 'Media', zor: 'Difícil' },
+      drums: { rock: 'Rock', elektronik: 'Electrónica', dunya: 'Darbuka y pandero' },
+      piano: { piyano: 'Piano', kutu: 'Caja de música', org: 'Órgano', marimba: 'Marimba', ogren: 'Aprende Estrellita' },
+      wave: { sihir: 'Mágico', flut: 'Flauta', uzay: 'Espacio', koro: 'Coro' },
+    },
   },
   categories: {
     beden: { name: 'Con todo el cuerpo', note: 'Ponte de pie y aléjate dos o tres metros' },
@@ -127,6 +139,36 @@ export default {
       steps: ['Mueve la mano a izquierda y derecha, la pala amarilla te sigue.', 'Cada pelota devuelta vale 1 punto.', 'Si la pelota pasa al rival, ganas 5 puntos.'],
       tips: ['Con el borde de la pala, la pelota sale con más ángulo.', 'Desliza la mano al golpear para dirigir la pelota.', 'La pelota va más rápida con cada golpe; no olvides volver al centro.'],
     },
+    sax: {
+      name: 'Saxofón', how: 'Sujeta el saxofón con las dos manos y dobla los dedos para pulsar las llaves',
+      about: 'Un saxofón en 3D se coloca entre tus manos, gira y se inclina con ellas. Al doblar un dedo, la llave de debajo baja y suena.',
+      steps: ['Ponte a un brazo de distancia de la cámara, con una mano encima de la otra. La de arriba toca las llaves altas y la de abajo, las bajas.', 'Dobla el índice, el corazón y el anular uno a uno. Cada dedo es una llave.', 'Con el botón de versión eliges tocar libre, la digitación real o una melodía.'],
+      tips: ['En las melodías da igual qué dedo dobles: cada pulsación toca la nota siguiente.', 'Dobla el dedo del todo, a medio doblar no siempre se detecta.', 'Mantén el dedo doblado para alargar la nota.'],
+    },
+    trumpet: {
+      name: 'Trompeta', how: 'Sujeta la trompeta con las dos manos y pulsa los pistones con tres dedos',
+      about: 'Sujetas una trompeta en 3D con las dos manos. Tres dedos de la mano de la izquierda pulsan los tres pistones y, si levantas la campana, el sonido es más agudo.',
+      steps: ['Enseña las dos manos una al lado de la otra y la trompeta se coloca en medio.', 'Dobla el índice, el corazón y el anular de la mano de la izquierda para pulsar los pistones.', 'Sube la mano de la derecha: la campana apunta arriba y el sonido es más agudo.'],
+      tips: ['Al tocar libre, siete combinaciones de dedos dan siete notas.', 'Con los pistones reales, cierra el puño de la derecha para soplar.', 'En las melodías da igual qué dedo uses.'],
+    },
+    guitar: {
+      name: 'Guitarra de aire', how: 'Sujeta el mástil con una mano y pasa la otra por las cuerdas',
+      about: 'Elige guitarra acústica, guitarra eléctrica, baglama o ukelele. Una mano se desliza por el mástil para elegir el acorde y la otra rasguea las cuerdas.',
+      steps: ['Enseña las dos manos y el instrumento se coloca en medio.', 'Desliza la mano de la izquierda por el mástil, los puntos de colores indican el acorde.', 'Pasa la mano de la derecha arriba y abajo por las cuerdas.'],
+      tips: ['Un rasgueo rápido suena más fuerte.', 'En las melodías, cada rasgueo toca la nota siguiente.', 'Para tocar cuerda por cuerda, elige esa versión y mueve la mano despacio.'],
+    },
+    violin: {
+      name: 'Violín', how: 'Sujeta el mástil con una mano y mueve el arco con la otra',
+      about: 'El violín está en la mano de la izquierda y el arco en la de la derecha. Suena mientras mueves el arco, y más fuerte si vas rápido. Los dedos del mástil cambian la nota.',
+      steps: ['Levanta la mano de la izquierda y el violín se coloca en ella.', 'Mueve la mano de la derecha de un lado a otro, el arco se desliza por las cuerdas.', 'Dobla uno a uno los dedos de la mano de la izquierda para cambiar la nota.'],
+      tips: ['Si paras el arco, se para el sonido.', 'En las melodías, cada cambio de dirección del arco toca la nota siguiente.', 'Los movimientos largos y constantes suenan mejor.'],
+    },
+    beat: {
+      name: 'Lluvia de ritmo', how: 'Golpea el aro cuando llegue la bola',
+      about: 'Las bolas caen sobre cuatro aros al ritmo de la música. Golpea el aro justo cuando llega la bola y sonará la nota de la melodía. Hay ocho melodías y tres niveles.',
+      steps: ['Elige la melodía y la dificultad.', 'Mira hacia qué aro cae la bola.', 'Golpea el aro cuando la bola esté dentro. Justo a tiempo son 2 puntos, casi a tiempo 1 punto.'],
+      tips: ['Mantén la mano fuera del aro, el golpe cuenta cuando entra.', 'Escucha la música, las bolas caen al compás.', 'Cada quinto acierto seguido suma 3 puntos.'],
+    },
     drums: {
       name: 'Batería', how: 'Golpea los tambores y platillos con los dedos',
       about: 'La caja, los toms, el bombo y los platillos flotan delante de ti. No necesitas baquetas, tocas con los dedos.',
@@ -175,7 +217,7 @@ export default {
 <h2>Si la cámara no se abre</h2>
 <ul><li><strong>Si no diste permiso:</strong> toca el candado o el icono de ajustes de la barra de direcciones, permite la cámara y recarga la página.</li><li><strong>Si abriste el enlace dentro de otra aplicación:</strong> el navegador de las redes sociales a menudo no puede abrir la cámara. Copia el enlace y ábrelo en Safari o Chrome.</li><li><strong>Si otro programa usa la cámara:</strong> cierra la aplicación de videollamadas.</li></ul>
 <h2>Grabar un vídeo</h2>
-<p>Durante el juego, pulsa el botón rojo. En la primera grabación se pide permiso para el micrófono. Si no lo das, el vídeo solo lleva el sonido del juego. El vídeo se queda en tu dispositivo hasta que lo compartas.</p>
+<p>Durante el juego, pulsa el botón rojo. En la primera grabación se pide permiso para el micrófono. Si no lo das, el vídeo solo lleva el sonido del juego. El vídeo se queda en tu dispositivo hasta que lo compartas. En los juegos de música el micrófono no se activa.</p>
 <h2>Compartir el vídeo en redes sociales</h2>
 <ul><li><strong>En el teléfono:</strong> pulsa Compartir y elige una aplicación instalada, como Instagram, TikTok o WhatsApp.</li><li><strong>En el ordenador:</strong> pulsa el nombre del sitio. El vídeo se descarga y el sitio se abre en una pestaña nueva. Elige el vídeo descargado para subirlo.</li></ul>
 <h2>Para niños</h2>

@@ -55,6 +55,18 @@ export default {
     rpsCount: ['Taş', 'Kağıt', 'Makas', 'Göster!'], rpsResult: ['Berabere', 'Kazandın!', 'Kaybettin'], rpsHand: 'Elini göster', you: 'Sen', computer: 'Bilgisayar',
     bodyLost: 'Seni göremiyorum, ekrana dön', bodyFront: 'Kameranın karşısına geç', bodyFeet: 'Geri çekil, ayakların görünsün', bodyHead: 'Geri çekil, başın görünsün', bodyRight: 'Biraz sağa gel', bodyLeft: 'Biraz sola gel', bodyNear: 'Biraz yaklaş', bodyGood: 'Harika, öyle kal',
     goal: 'Gol!', hit: 'Çarptın!', jump: 'Zıpla', duck: 'Eğil', goRight: 'Sağa geç', goLeft: 'Sola geç', punch: 'Yumruk', kick: 'Tekme',
+    modes: 'Nasıl oynayalım?', version: 'Sürüm: {name}', film: 'Videoya çekerek oyna', filmEnd: 'Videoyu bitir ve paylaş', bothHands: 'İki elini göster, çalgıyı tut', otherHand: 'Öbür elini de göster', tuneDone: 'Bravo, baştan çalabilirsin', perfect: 'Harika', good: 'Güzel',
+    songs: { jingle: 'Jingle Bells', nese: 'Neşeye övgü', yildiz: 'Küçük yıldız', saints: 'When the Saints', elise: 'Für Elise', turk: 'Türk Marşı', cancan: 'Kankan', jacques: 'Frère Jacques' },
+    versions: {
+      sax: { title: 'Saksafonun', alto: 'Altın', soprano: 'Gümüş, ince ses', bariton: 'Mor, kalın ses', serbest: 'Serbest çal', gercek: 'Gerçek parmaklar' },
+      trumpet: { title: 'Trompetin', altin: 'Altın', gumus: 'Gümüş, yumuşak ses', kirmizi: 'Kırmızı, parlak ses', serbest: 'Serbest çal', gercek: 'Gerçek pistonlar' },
+      guitar: { title: 'Çalgın', akustik: 'Akustik gitar', elektro: 'Elektro gitar', baglama: 'Bağlama', ukulele: 'Ukulele', serbest: 'Akor çal', tek: 'Telleri tek tek çal' },
+      violin: { title: 'Kemanın', klasik: 'Klasik', elektro: 'Elektro', cocuk: 'Pembe, ince ses', neseli: 'Neşeli sesler', duygulu: 'Duygulu sesler', dogu: 'Doğu sesleri' },
+      beat: { title: 'Zorluk', kolay: 'Kolay', orta: 'Orta', zor: 'Zor' },
+      drums: { rock: 'Rock', elektronik: 'Elektronik', dunya: 'Darbuka ve def' },
+      piano: { piyano: 'Piyano', kutu: 'Müzik kutusu', org: 'Org', marimba: 'Marimba', ogren: 'Küçük yıldızı öğren' },
+      wave: { sihir: 'Sihirli', flut: 'Flüt', uzay: 'Uzay', koro: 'Koro' },
+    },
   },
   categories: {
     beden: { name: 'Bütün vücudunla', note: 'Ayağa kalk, iki üç metre geri çekil' },
@@ -129,6 +141,36 @@ export default {
       steps: ['Elini sağa sola götür, sarı raket seni izler.', 'Topu her karşılayışın 1 puan.', 'Top rakibi geçerse 5 puan alırsın.'],
       tips: ['Raketin kenarıyla vurursan top daha açılı gider.', 'Vururken elini kaydır, topa yön verirsin.', 'Her vuruşta top hızlanır, ortaya dönmeyi unutma.'],
     },
+    sax: {
+      name: 'Saksafon', how: 'Saksafonu iki elinle tut, parmaklarını kapatıp tuşlara bas',
+      about: 'Üç boyutlu saksafon iki elinin arasında durur, ellerinle birlikte döner ve eğilir. Parmağını kapatınca altındaki tuş iner ve ses çıkar.',
+      steps: ['Kameradan bir kol boyu uzakta dur, iki elini üst üste tut. Üstteki el üst tuşlarda, alttaki el alt tuşlarda.', 'İşaret, orta ve yüzük parmaklarını tek tek kapat. Her parmak bir tuştur.', 'Sürüm düğmesinden serbest çalmayı, gerçek parmak düzenini ya da bir ezgiyi seç.'],
+      tips: ['Ezgi sürümlerinde hangi parmağı kapattığın önemli değil: her basış sıradaki notayı çalar.', 'Parmağını sonuna kadar kapat, yarım kapanan parmak her zaman algılanmaz.', 'Parmağını kapalı tutarsan nota uzar.'],
+    },
+    trumpet: {
+      name: 'Trompet', how: 'Trompeti iki elinle tut, üç parmağınla pistonlara bas',
+      about: 'Üç boyutlu trompeti iki elinle tutarsın. Soldaki elinin üç parmağı üç pistona basar, boruyu yukarı kaldırınca ses incelir.',
+      steps: ['İki elini yan yana göster, trompet aralarına yerleşir.', 'Soldaki elinin işaret, orta ve yüzük parmağını kapatarak pistonlara bas.', 'Sağdaki elini kaldır, boru yukarı baksın ve ses incelsin.'],
+      tips: ['Serbest sürümde parmakların yedi farklı birleşimi yedi nota verir.', 'Gerçek pistonlar sürümünde üflemek için sağdaki elini yumruk yap.', 'Ezgi sürümlerinde hangi parmakla bastığın önemli değil.'],
+    },
+    guitar: {
+      name: 'Hava gitarı', how: 'Bir elinle sapı tut, öbür elini tellerin üstünden geçir',
+      about: 'Akustik gitar, elektro gitar, bağlama ya da ukulele seç. Bir elin sapta kayarak akoru seçer, öbür elin tellere vurur.',
+      steps: ['İki elini göster, çalgı aralarına yerleşir.', 'Soldaki elini sap boyunca kaydır, renkli noktalar hangi akorda olduğunu gösterir.', 'Sağdaki elini tellerin üstünden aşağı yukarı geçir.'],
+      tips: ['Hızlı vuruş daha gür ses çıkarır.', 'Ezgi sürümlerinde her vuruş sıradaki notayı çalar.', 'Telleri tek tek çalmak için o sürümü seç ve elini yavaş geçir.'],
+    },
+    violin: {
+      name: 'Keman', how: 'Bir elinle sapı tut, öbür elinle yayı ileri geri çek',
+      about: 'Keman soldaki elinde, yay sağdaki elinde durur. Yayı çektikçe ses çıkar, hızlandıkça gürleşir. Saptaki parmakların notayı değiştirir.',
+      steps: ['Soldaki elini kaldır, keman eline yerleşir.', 'Sağdaki elini ileri geri götür, yay tellerin üstünde kayar.', 'Soldaki elinin parmaklarını tek tek kapat, nota değişsin.'],
+      tips: ['Yayı durdurursan ses kesilir.', 'Ezgi sürümlerinde yayın her yön değiştirişi sıradaki notayı çalar.', 'Uzun ve düzgün yay hareketi en güzel sesi verir.'],
+    },
+    beat: {
+      name: 'Ritim yağmuru', how: 'Top halkaya varınca elinle halkaya vur',
+      about: 'Toplar müzikle birlikte dört halkaya düşer. Top halkaya vardığı anda elinle vurursan ezginin notası çalar. Sekiz ezgi ve üç zorluk var.',
+      steps: ['Ezgini ve zorluğu seç.', 'Topun hangi halkaya düştüğünü izle.', 'Top halkanın içine girince halkaya vur. Tam zamanında vuruş 2, yakın vuruş 1 puan.'],
+      tips: ['Elini halkanın dışında tut, vuruş el halkaya girince sayılır.', 'Müziği dinle, toplar vuruşlara denk gelir.', 'Ara vermeden beşinci isabet 3 puan ekler.'],
+    },
     drums: {
       name: 'Bateri', how: 'Davullara ve zillere parmaklarınla vur',
       about: 'Trampet, tomlar, bas davul ve ziller havada önünde durur. Bagete gerek yok, parmaklarınla vurursun.',
@@ -178,7 +220,7 @@ export default {
 <h2>Kamera açılmıyorsa</h2>
 <ul><li><strong>İzin vermediysen:</strong> adres çubuğundaki kilit ya da ayar simgesine dokun, kameraya izin ver ve sayfayı yenile.</li><li><strong>Bağlantıyı başka bir uygulamanın içinde açtıysan:</strong> sosyal medya uygulamalarının iç tarayıcısı çoğu zaman kamera açmaz. Bağlantıyı kopyalayıp Safari ya da Chrome'da aç.</li><li><strong>Kamerayı başka bir program kullanıyorsa:</strong> görüntülü görüşme uygulamasını kapat.</li></ul>
 <h2>Video çekmek</h2>
-<p>Oyundayken kırmızı düğmeye bas. İlk kayıtta mikrofon izni istenir. İzin vermezsen video yalnızca oyunun sesiyle çekilir. Video sen paylaşana kadar cihazında kalır.</p>
+<p>Oyundayken kırmızı düğmeye bas. İlk kayıtta mikrofon izni istenir. İzin vermezsen video yalnızca oyunun sesiyle çekilir. Video sen paylaşana kadar cihazında kalır. Müzik oyunlarında mikrofon açılmaz.</p>
 <h2>Videoyu sosyal medyada paylaşmak</h2>
 <ul><li><strong>Telefonda:</strong> Paylaş'a bas ve açılan listeden Instagram, TikTok ya da WhatsApp gibi yüklü bir uygulamayı seç.</li><li><strong>Bilgisayarda:</strong> sitenin adına bas. Video iner, site yeni sekmede açılır. Yüklemek için indirilen videoyu seç.</li></ul>
 <h2>Çocuklar için</h2>

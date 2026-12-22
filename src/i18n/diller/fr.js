@@ -53,6 +53,18 @@ export default {
     rpsCount: ['Pierre', 'Feuille', 'Ciseaux', 'Montre !'], rpsResult: ['Égalité', 'Gagné !', 'Perdu'], rpsHand: 'Montre ta main', you: 'Toi', computer: 'Ordinateur',
     bodyLost: 'Je ne te vois plus, reviens', bodyFront: 'Place-toi devant la caméra', bodyFeet: 'Recule, on doit voir tes pieds', bodyHead: 'Recule, on doit voir ta tête', bodyRight: 'Un peu à droite', bodyLeft: 'Un peu à gauche', bodyNear: 'Approche-toi un peu', bodyGood: 'Parfait, reste comme ça',
     goal: 'But !', hit: 'Touché !', jump: 'Saute', duck: 'Baisse-toi', goRight: 'À droite', goLeft: 'À gauche', punch: 'Poing', kick: 'Pied',
+    modes: 'Comment veux-tu jouer ?', version: 'Version : {name}', film: 'Jouer et filmer', filmEnd: 'Terminer et partager', bothHands: 'Montre tes deux mains pour tenir l’instrument', otherHand: 'Montre aussi l’autre main', tuneDone: 'Bravo, tu peux recommencer', perfect: 'Parfait', good: 'Bien',
+    songs: { jingle: 'Jingle Bells', nese: 'Hymne à la joie', yildiz: 'Ah ! vous dirai-je, maman', saints: 'When the Saints', elise: 'La Lettre à Élise', turk: 'Marche turque', cancan: 'Cancan', jacques: 'Frère Jacques' },
+    versions: {
+      sax: { title: 'Ton saxophone', alto: 'Doré', soprano: 'Argenté, son aigu', bariton: 'Violet, son grave', serbest: 'Jeu libre', gercek: 'Vrais doigtés' },
+      trumpet: { title: 'Ta trompette', altin: 'Dorée', gumus: 'Argentée, son doux', kirmizi: 'Rouge, son éclatant', serbest: 'Jeu libre', gercek: 'Vrais pistons' },
+      guitar: { title: 'Ton instrument', akustik: 'Guitare acoustique', elektro: 'Guitare électrique', baglama: 'Baglama', ukulele: 'Ukulélé', serbest: 'Jouer des accords', tek: 'Corde par corde' },
+      violin: { title: 'Ton violon', klasik: 'Classique', elektro: 'Électrique', cocuk: 'Rose, son aigu', neseli: 'Notes joyeuses', duygulu: 'Notes tendres', dogu: 'Notes orientales' },
+      beat: { title: 'Difficulté', kolay: 'Facile', orta: 'Moyen', zor: 'Difficile' },
+      drums: { rock: 'Rock', elektronik: 'Électronique', dunya: 'Darbouka et tambourin' },
+      piano: { piyano: 'Piano', kutu: 'Boîte à musique', org: 'Orgue', marimba: 'Marimba', ogren: 'Apprendre la petite étoile' },
+      wave: { sihir: 'Magique', flut: 'Flûte', uzay: 'Espace', koro: 'Chœur' },
+    },
   },
   categories: {
     beden: { name: 'Avec tout ton corps', note: 'Lève-toi et recule de deux ou trois mètres' },
@@ -127,6 +139,36 @@ export default {
       steps: ['Bouge la main à gauche et à droite, la raquette jaune te suit.', 'Chaque renvoi vaut 1 point.', 'Si la balle passe l’adversaire, tu gagnes 5 points.'],
       tips: ['Avec le bord de la raquette, la balle part plus en biais.', 'Fais glisser la main en frappant pour diriger la balle.', 'La balle accélère à chaque coup, pense à revenir au milieu.'],
     },
+    sax: {
+      name: 'Saxophone', how: 'Tiens le saxophone à deux mains et plie les doigts pour appuyer sur les clés',
+      about: 'Un saxophone en 3D se place entre tes mains, tourne et s’incline avec elles. Plie un doigt : la clé dessous s’abaisse et le son sort.',
+      steps: ['Place-toi à une longueur de bras de la caméra, une main au-dessus de l’autre. La main du haut joue les clés du haut, celle du bas les clés du bas.', 'Plie l’index, le majeur et l’annulaire un par un. Chaque doigt est une clé.', 'Avec le bouton de version, choisis le jeu libre, les vrais doigtés ou une mélodie.'],
+      tips: ['Dans les mélodies, peu importe le doigt : chaque appui joue la note suivante.', 'Plie bien le doigt jusqu’au bout, un doigt à moitié plié n’est pas toujours détecté.', 'Garde le doigt plié pour tenir la note.'],
+    },
+    trumpet: {
+      name: 'Trompette', how: 'Tiens la trompette à deux mains et appuie sur les pistons avec trois doigts',
+      about: 'Tu tiens une trompette en 3D à deux mains. Trois doigts de la main à gauche appuient sur les trois pistons, et lever le pavillon rend le son plus aigu.',
+      steps: ['Montre tes deux mains côte à côte, la trompette se place entre elles.', 'Plie l’index, le majeur et l’annulaire de la main à gauche pour appuyer sur les pistons.', 'Lève la main à droite : le pavillon monte et le son devient plus aigu.'],
+      tips: ['En jeu libre, sept combinaisons de doigts donnent sept notes.', 'Avec les vrais pistons, ferme le poing à droite pour souffler.', 'Dans les mélodies, peu importe le doigt utilisé.'],
+    },
+    guitar: {
+      name: 'Guitare imaginaire', how: 'Tiens le manche d’une main et passe l’autre sur les cordes',
+      about: 'Choisis une guitare acoustique, une guitare électrique, un baglama ou un ukulélé. Une main glisse sur le manche pour choisir l’accord, l’autre gratte les cordes.',
+      steps: ['Montre tes deux mains, l’instrument se place entre elles.', 'Fais glisser la main à gauche le long du manche, des points de couleur montrent l’accord.', 'Passe la main à droite de haut en bas sur les cordes.'],
+      tips: ['Un geste rapide sonne plus fort.', 'Dans les mélodies, chaque geste joue la note suivante.', 'Pour jouer corde par corde, choisis cette version et bouge la main lentement.'],
+    },
+    violin: {
+      name: 'Violon', how: 'Tiens le manche d’une main et tire l’archet de l’autre',
+      about: 'Le violon est dans la main à gauche, l’archet dans la main à droite. Il sonne quand l’archet bouge, et plus fort quand tu vas vite. Les doigts sur le manche changent la note.',
+      steps: ['Lève la main à gauche, le violon s’y installe.', 'Fais aller et venir la main à droite, l’archet glisse sur les cordes.', 'Plie un par un les doigts de la main à gauche pour changer de note.'],
+      tips: ['Si l’archet s’arrête, le son s’arrête.', 'Dans les mélodies, chaque changement de sens de l’archet joue la note suivante.', 'Les longs coups d’archet réguliers sonnent le mieux.'],
+    },
+    beat: {
+      name: 'Pluie de rythmes', how: 'Frappe l’anneau quand la balle arrive',
+      about: 'Des balles tombent en musique sur quatre anneaux. Frappe l’anneau juste quand la balle arrive et la note de la mélodie sonne. Il y a huit mélodies et trois niveaux.',
+      steps: ['Choisis ta mélodie et la difficulté.', 'Regarde vers quel anneau tombe la balle.', 'Frappe quand la balle est dans l’anneau. Pile au bon moment : 2 points, presque : 1 point.'],
+      tips: ['Garde la main hors de l’anneau, le coup compte quand elle y entre.', 'Écoute la musique, les balles tombent sur le rythme.', 'Chaque cinquième coup réussi d’affilée ajoute 3 points.'],
+    },
     drums: {
       name: 'Batterie', how: 'Frappe les tambours et les cymbales avec les doigts',
       about: 'Caisse claire, toms, grosse caisse et cymbales flottent devant toi. Pas besoin de baguettes, tu joues avec les doigts.',
@@ -175,7 +217,7 @@ export default {
 <h2>Si la caméra ne s’ouvre pas</h2>
 <ul><li><strong>Si tu ne l’as pas autorisée :</strong> touche le cadenas ou l’icône de réglages dans la barre d’adresse, autorise la caméra et recharge la page.</li><li><strong>Si tu as ouvert le lien dans une autre application :</strong> le navigateur intégré des réseaux sociaux ne peut souvent pas ouvrir la caméra. Copie le lien et ouvre-le dans Safari ou Chrome.</li><li><strong>Si un autre programme utilise la caméra :</strong> ferme ton application d’appel vidéo.</li></ul>
 <h2>Filmer une vidéo</h2>
-<p>Pendant le jeu, appuie sur le bouton rouge. Au premier enregistrement, l’accès au micro est demandé. Si tu refuses, la vidéo ne contient que le son du jeu. Elle reste sur ton appareil tant que tu ne la partages pas.</p>
+<p>Pendant le jeu, appuie sur le bouton rouge. Au premier enregistrement, l’accès au micro est demandé. Si tu refuses, la vidéo ne contient que le son du jeu. Elle reste sur ton appareil tant que tu ne la partages pas. Dans les jeux de musique, le micro reste coupé.</p>
 <h2>Partager la vidéo sur les réseaux sociaux</h2>
 <ul><li><strong>Sur un téléphone :</strong> appuie sur Partager et choisis une application installée comme Instagram, TikTok ou WhatsApp.</li><li><strong>Sur un ordinateur :</strong> appuie sur le nom du site. La vidéo se télécharge et le site s’ouvre dans un nouvel onglet. Choisis la vidéo téléchargée pour la publier.</li></ul>
 <h2>Pour les enfants</h2>

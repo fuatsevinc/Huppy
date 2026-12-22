@@ -6,6 +6,7 @@ import { CATALOG, CATEGORIES } from '../src/data/catalog.js';
 import { Game, GAMES, SPRITES, ROLLS, spriteFile } from '../src/engine/games.js';
 import { handAt } from '../src/engine/hand.js';
 import { bodyAt } from '../src/engine/body.js';
+import { SONGS, Fingers, bend, chart, fingering } from '../src/engine/music.js';
 
 test('her oyunun içeriği ve kapağı var', () => {
   assert.equal(new Set(CATALOG.map(g => g.slug)).size, CATALOG.length);
@@ -78,4 +79,36 @@ test('taş kağıt makasta son elin sonucu görülür, sonra oyun biter', () => 
 });
 test('peş peşe beşinci isabet 3 puan ekler, ara verince seri biter', () => {
   const g = new Game('pop', 1280, 720, null); for (let i = 0; i < 5; i++) { g.clock += 1; g.streak(0, 0); } assert.equal(g.score, 3); g.clock += 3; g.streak(0, 0); assert.equal(g.series, 1); assert.equal(g.bestSeries, 5);
+});
+
+// ---- müzik
+test('ezgiler ölçüye oturur, her ölçünün akoru vardır', () => { for (const s of Object.values(SONGS)) { const bars = s.end / s.bar; assert.ok(s.notes.every(n => n.d > 0 && (n.m === null || n.m > 50 && n.m < 90)), s.id); assert.ok(Math.abs(s.acc.length - bars) <= 1, `${s.id}: ${bars} ölçü, ${s.acc.length} akor`); } });
+// Parmakları tek tek kapanan el. k: her parmağın kapanması, 0 açık, 1 yumruk.
+const curled = (x, y, s, k = [0, 0, 0, 0], turn = 0) => { const o = handAt('open', x, y, s, turn).map(p => ({ ...p, z: 0 })); [5, 9, 13, 17].forEach((r, i) => { const a = Math.atan2(o[r + 3].y - o[r].y, o[r + 3].x - o[r].x), L = [1, 2, 3].map(j => Math.hypot(o[r + j].x - o[r + j - 1].x, o[r + j].y - o[r + j - 1].y)); let p = o[r]; [40, 105, 160].forEach((deg, j) => { const q = deg * k[i] * Math.PI / 180, l = L[j]; p = o[r + j + 1] = { x: p.x + Math.cos(a) * Math.cos(q) * l, y: p.y + Math.sin(a) * Math.cos(q) * l, z: p.z - Math.sin(q) * l }; }); }); return { l: o, hs: s * .53 }; };
+test('kapanan parmak basar, yanındaki kıpırdayan parmak basmaz, açılınca bırakır', () => {
+  for (const f of [0, 1, 2, 3]) for (const start of [0, .3]) { const F = new Fingers(), go = v => { let r; for (let i = 0; i < 8; i++) r = F.read(curled(0, 0, 200, [0, 1, 2, 3].map(i => start + (i === f ? v : Math.abs(i - f) === 1 ? v * .25 : 0))).l, 1 / 30); return r; }; for (let i = 0; i < 5; i++) go(0); assert.deepEqual(go(.65), [0, 1, 2, 3].map(i => i === f)); assert.ok(go(0).every(v => !v)); }
+});
+const sound = () => { const log = [], v = () => ({ set: m => log.push(m), end() {} }); return { log, breath: v, voice: v, wire: (k, m) => log.push(m), note: (f, v, d, w = 0) => log.push(f), drum() {}, fx() {} }; };
+const twoHands = [{}, {}];   // el nesneleri kareler boyunca aynı kalmalı
+const pressHands = (a, b, axis = 'y') => { const [p, q] = axis === 'y' ? [[500, 260, 1.5], [780, 500, -1.5]] : [[380, 420, .4], [860, 460, -.3]]; Object.assign(twoHands[0], curled(p[0], p[1], 220, a, p[2])); Object.assign(twoHands[1], curled(q[0], q[1], 220, b, q[2])); return twoHands; };
+test('saksafon: basılan tuş nota çalar, bırakınca susar; ezgi sürümü sırayla ilerler', () => {
+  const s = sound(), g = new Game('sax', 1280, 720, s, { mode: 'gercek' }), O = [0, 0, 0, 0]; run(g, 1, () => pressHands(O, O)); assert.equal(g.playing, null);
+  run(g, .5, () => pressHands([.8, 0, 0, 0], O)); assert.equal(g.playing, 71); run(g, .5, () => pressHands([.8, .8, 0, 0], O)); assert.equal(g.playing, 69); run(g, .5, () => pressHands([.8, .8, .8, 0], [.8, 0, 0, 0])); assert.equal(g.playing, 65); run(g, .5, () => pressHands(O, O)); assert.equal(g.playing, null); assert.equal(s.log.at(-1), null);
+  const t = new Game('sax', 1280, 720, sound(), { mode: 'jingle' }), got = []; for (let i = 0; i < 6; i++) { run(t, .4, () => pressHands(O, O)); run(t, .4, () => pressHands([0, i % 2 ? .8 : 0, 0, 0], [i % 2 ? 0 : .8, 0, 0, 0])); got.push(t.playing); } assert.deepEqual(got, SONGS.jingle.notes.slice(0, 6).map(n => n.m));
+});
+test('gerçek saksafon düzeni', () => { const p = n => Array.from({ length: 6 }, (_, i) => i < n); assert.deepEqual([0, 1, 2, 3, 4, 5, 6].map(n => fingering(p(n))), [null, 71, 69, 67, 65, 64, 62]); });
+test('gitar: tellerin üstünden geçiş çalar, duran el çalmaz; sapta kayınca akor değişir', () => {
+  const s = sound(), g = new Game('guitar', 1280, 720, s), a = {}, b = {}, put = (x, y) => { Object.assign(a, curled(x, 420, 200)); Object.assign(b, curled(900, y, 200)); return [a, b]; };
+  run(g, 2, () => put(420, 480)); assert.equal(s.log.length, 0, 'duran el çaldı'); const far = g.zone; let n = 0; run(g, 2, t => put(420, 480 + Math.sin(t * 12) * 110)); n = s.log.length; assert.ok(n >= 24 && n <= 60, `${n} tel`); run(g, 1.5, () => put(650, 480)); assert.ok(g.zone < far, `${far} -> ${g.zone}`);
+});
+test('keman: yay çekilince ses gelir, durunca kesilir', () => {
+  const s = sound(), g = new Game('violin', 1280, 720, s), a = {}, b = {}, put = x => { Object.assign(a, curled(420, 400, 200)); Object.assign(b, curled(860 + x, 520, 200)); return [a, b]; };
+  run(g, 1, () => put(0)); assert.equal(s.log.at(-1), null); run(g, 1.3, t => put(Math.sin(t * 5) * 130)); assert.ok(s.log.some(m => m === 67)); run(g, 1.5, () => put(0)); assert.equal(s.log.at(-1), null);
+});
+test('ritim yağmuru: zamanında vuran üç yıldız alır, vurmayan puan almaz', () => {
+  for (const song of Object.keys(SONGS)) for (const kind of ['kolay', 'orta', 'zor']) {
+    const make = () => new Game('beat', 1280, 720, null, { mode: song, kind }), idle = [{ l: Array.from({ length: 21 }, () => ({ x: 20, y: 700 })), hs: 90 }]; let g = make(); run(g, 100, idle); assert.ok(g.over, song); assert.equal(g.score, 0, 'duran el puan aldı');
+    g = make(); const h = [0, 1, 2, 3].map(() => ({ hs: 90, l: [] })); run(g, 100, () => { const R = g.rings(); h.forEach((q, i) => { const n = g.chart?.notes.find(n => n.lane === i && !n.done), on = n && Math.abs(n.t + .09 - (g.T + 1 / 30)) < .05; q.l = Array.from({ length: 21 }, () => ({ x: R[i].x, y: on ? R[i].y : R[i].y - R[i].r * 2.2 })); }); return h; }); assert.ok(g.score >= g.stars[2], `${song} ${kind}: ${g.score} / ${g.stars}`);
+    const lanes = chart(SONGS[song], kind).notes.filter(n => n.lane >= 0); assert.ok(lanes.length > 12 && new Set(lanes.map(n => n.lane)).size > 2, `${song} ${kind}`);
+  }
 });

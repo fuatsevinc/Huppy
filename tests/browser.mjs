@@ -103,6 +103,18 @@ const jobs = {
     await p.click('[data-oyun=slice]'); await p.waitForSelector('#cam:not([hidden])', { timeout: 60000 }); assert.equal(await p.evaluate(() => window.__app.game.id), 'slice'); assert.ok(await p.isHidden('#menu'));
     await p.keyboard.press('Escape'); await p.waitForSelector('#menu:not([hidden])'); await p.keyboard.press('Escape'); await p.click('#go'); await p.waitForSelector('#menu:not([hidden])', { timeout: 60000 });
   },
+  async 'telefonda dik ve yatay ekranda bütün oyunlara ve sürümlere ulaşılır'() {
+    const p = await open('/tr/oyun/balon-patlat/', { width: 844, height: 390 }), bad = []; await start(p); await p.evaluate(() => { window.__app.hands.detectForVideo = () => ({ landmarks: [] }); });
+    // Kaydırınca ekrana gelmeyen ya da başka bir düğmenin altında kalan düğmeler
+    const hidden = list => p.evaluate(sel => [...document.querySelectorAll(sel)].filter(b => { b.scrollIntoView({ block: 'center' }); const r = b.getBoundingClientRect(), e = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); return r.top < 0 || r.bottom > innerHeight || !b.contains(e); }).map(b => b.textContent), list);
+    for (const [width, height] of [[667, 375], [844, 390], [390, 844]]) {
+      await p.setViewportSize({ width, height }); await p.waitForTimeout(400);
+      await p.evaluate(() => window.__app.play('pop')); await p.click('#games'); await p.waitForTimeout(200); assert.equal(await p.locator('#list button').count(), CATALOG.length);
+      for (const t of await hidden('#menu h2,#list button')) bad.push(`menü ${width}x${height}: ${t}`); await shot(p, `menu-${width}`); await p.click('#games');
+      await p.evaluate(() => window.__app.play('beat')); await p.click('#ver'); await p.waitForTimeout(200); for (const t of await hidden('#ptitle,#pick button')) bad.push(`sürüm ${width}x${height}: ${t}`); await shot(p, `surum-${width}`);
+    }
+    assert.deepEqual(bad, []); await p.context().close();
+  },
   async 'televizyon kumandayla kullanılır'() {
     // Kimse görünmez: havada bekleyen bir el, kumandadan önce başka oyun seçmesin.
     const p = await open('/tr/tv/', { width: 1920, height: 1080 }); await p.keyboard.press('Enter'); await p.waitForSelector('#menu:not([hidden])', { timeout: 60000 }); await p.evaluate(() => { window.__app.poser.detectForVideo = () => ({ landmarks: [] }); }); await p.waitForTimeout(400); await shot(p, 'tv'); assert.ok(await p.isHidden('#g-rps'));
@@ -111,6 +123,13 @@ const jobs = {
   },
 };
 let bad = 0;
-await Promise.all(Object.entries(jobs).filter(([n]) => n.includes(process.argv[2] || '')).map(async ([n, f]) => { try { await f(); console.log('✓ ' + n); } catch (e) { bad++; console.log('✗ ' + n + '\n  ' + e.message.split('\n').slice(0, 20).join('\n  ')); } }));
+// Aynı anda en çok dört sahne: hepsi birden açılınca yavaş makinede oyun saati ilerleyemiyor ve süre doluyor.
+const queue = Object.entries(jobs).filter(([n]) => n.includes(process.argv[2] || ''));
+await Promise.all(Array.from({ length: 4 }, async () => {
+  for (let job; (job = queue.shift());) {
+    const [n, f] = job;
+    try { await f(); console.log('✓ ' + n); } catch (e) { bad++; console.log('✗ ' + n + '\n  ' + e.message.split('\n').slice(0, 20).join('\n  ')); }
+  }
+}));
 if (errors.length) { bad++; console.log('Sayfa hataları:\n' + [...new Set(errors)].join('\n')); }
 await browser.close(); await srv.stop(); process.exit(bad ? 1 : 0);

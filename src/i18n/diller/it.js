@@ -53,6 +53,18 @@ export default {
     rpsCount: ['Sasso', 'Carta', 'Forbici', 'Mostra!'], rpsResult: ['Pareggio', 'Hai vinto!', 'Hai perso'], rpsHand: 'Mostra la mano', you: 'Tu', computer: 'Computer',
     bodyLost: 'Non ti vedo, torna davanti', bodyFront: 'Mettiti davanti alla fotocamera', bodyFeet: 'Vai indietro, mostra i piedi', bodyHead: 'Vai indietro, mostra la testa', bodyRight: 'Un po’ a destra', bodyLeft: 'Un po’ a sinistra', bodyNear: 'Avvicinati un po’', bodyGood: 'Perfetto, resta così',
     goal: 'Gol!', hit: 'Colpito!', jump: 'Salta', duck: 'Abbassati', goRight: 'A destra', goLeft: 'A sinistra', punch: 'Pugno', kick: 'Calcio',
+    modes: 'Come vuoi giocare?', version: 'Versione: {name}', film: 'Gioca e filma', filmEnd: 'Termina e condividi', bothHands: 'Mostra le due mani per tenere lo strumento', otherHand: 'Mostra anche l’altra mano', tuneDone: 'Bravo, puoi suonarla di nuovo', perfect: 'Perfetto', good: 'Bene',
+    songs: { jingle: 'Jingle Bells', nese: 'Inno alla gioia', yildiz: 'Brilla, brilla la stellina', saints: 'When the Saints', elise: 'Per Elisa', turk: 'Marcia turca', cancan: 'Can-can', jacques: 'Fra Martino' },
+    versions: {
+      sax: { title: 'Il tuo sassofono', alto: 'Dorato', soprano: 'Argentato, suono acuto', bariton: 'Viola, suono grave', serbest: 'Suona libero', gercek: 'Diteggiatura vera' },
+      trumpet: { title: 'La tua tromba', altin: 'Dorata', gumus: 'Argentata, suono morbido', kirmizi: 'Rossa, suono brillante', serbest: 'Suona libero', gercek: 'Pistoni veri' },
+      guitar: { title: 'Il tuo strumento', akustik: 'Chitarra acustica', elektro: 'Chitarra elettrica', baglama: 'Baglama', ukulele: 'Ukulele', serbest: 'Suona gli accordi', tek: 'Una corda alla volta' },
+      violin: { title: 'Il tuo violino', klasik: 'Classico', elektro: 'Elettrico', cocuk: 'Rosa, suono acuto', neseli: 'Note allegre', duygulu: 'Note dolci', dogu: 'Note orientali' },
+      beat: { title: 'Difficoltà', kolay: 'Facile', orta: 'Media', zor: 'Difficile' },
+      drums: { rock: 'Rock', elektronik: 'Elettronica', dunya: 'Darbuka e tamburello' },
+      piano: { piyano: 'Pianoforte', kutu: 'Carillon', org: 'Organo', marimba: 'Marimba', ogren: 'Impara la stellina' },
+      wave: { sihir: 'Magico', flut: 'Flauto', uzay: 'Spazio', koro: 'Coro' },
+    },
   },
   categories: {
     beden: { name: 'Con tutto il corpo', note: 'Alzati e allontanati di due o tre metri' },
@@ -127,6 +139,36 @@ export default {
       steps: ['Muovi la mano a sinistra e a destra, la racchetta gialla ti segue.', 'Ogni palla rimandata vale 1 punto.', 'Se la palla supera l’avversario, prendi 5 punti.'],
       tips: ['Con il bordo della racchetta la palla parte più angolata.', 'Fai scorrere la mano mentre colpisci per dirigere la palla.', 'La palla accelera a ogni colpo, ricordati di tornare al centro.'],
     },
+    sax: {
+      name: 'Sassofono', how: 'Tieni il sassofono con due mani e piega le dita per premere i tasti',
+      about: 'Un sassofono in 3D sta tra le tue mani, gira e si inclina con loro. Pieghi un dito, il tasto sotto si abbassa e senti il suono.',
+      steps: ['Stai a un braccio dalla fotocamera con una mano sopra l’altra. La mano in alto suona i tasti alti, quella in basso i tasti bassi.', 'Piega indice, medio e anulare uno alla volta. Ogni dito è un tasto.', 'Con il pulsante della versione scegli se suonare libero, con la diteggiatura vera o una melodia.'],
+      tips: ['Nelle melodie non importa quale dito pieghi: ogni pressione suona la nota successiva.', 'Piega il dito fino in fondo, a metà non sempre viene rilevato.', 'Tieni il dito piegato per allungare la nota.'],
+    },
+    trumpet: {
+      name: 'Tromba', how: 'Tieni la tromba con due mani e premi i pistoni con tre dita',
+      about: 'Tieni una tromba in 3D con due mani. Tre dita della mano a sinistra premono i tre pistoni e, se alzi la campana, il suono diventa più acuto.',
+      steps: ['Mostra le mani una accanto all’altra, la tromba si mette in mezzo.', 'Piega indice, medio e anulare della mano a sinistra per premere i pistoni.', 'Alza la mano a destra: la campana punta in alto e il suono diventa più acuto.'],
+      tips: ['Suonando libero, sette combinazioni di dita danno sette note.', 'Con i pistoni veri, chiudi a pugno la mano a destra per soffiare.', 'Nelle melodie non importa quale dito usi.'],
+    },
+    guitar: {
+      name: 'Chitarra immaginaria', how: 'Tieni il manico con una mano e passa l’altra sulle corde',
+      about: 'Scegli chitarra acustica, chitarra elettrica, baglama o ukulele. Una mano scorre sul manico per scegliere l’accordo, l’altra pizzica le corde.',
+      steps: ['Mostra le due mani, lo strumento si mette in mezzo.', 'Fai scorrere la mano a sinistra lungo il manico, i punti colorati indicano l’accordo.', 'Passa la mano a destra su e giù sulle corde.'],
+      tips: ['Un colpo veloce suona più forte.', 'Nelle melodie ogni colpo suona la nota successiva.', 'Per suonare una corda alla volta, scegli quella versione e muovi la mano lentamente.'],
+    },
+    violin: {
+      name: 'Violino', how: 'Tieni il manico con una mano e muovi l’archetto con l’altra',
+      about: 'Il violino è nella mano a sinistra, l’archetto in quella a destra. Suona finché muovi l’archetto, e più forte se vai veloce. Le dita sul manico cambiano la nota.',
+      steps: ['Alza la mano a sinistra, il violino si mette lì.', 'Muovi la mano a destra avanti e indietro, l’archetto scivola sulle corde.', 'Piega una alla volta le dita della mano a sinistra per cambiare nota.'],
+      tips: ['Se fermi l’archetto, il suono si ferma.', 'Nelle melodie ogni cambio di direzione dell’archetto suona la nota successiva.', 'I movimenti lunghi e regolari suonano meglio.'],
+    },
+    beat: {
+      name: 'Pioggia di ritmo', how: 'Colpisci l’anello quando arriva la palla',
+      about: 'Le palle cadono su quattro anelli a tempo di musica. Colpisci l’anello proprio quando arriva la palla e suona la nota della melodia. Ci sono otto melodie e tre livelli.',
+      steps: ['Scegli la melodia e la difficoltà.', 'Guarda su quale anello cade la palla.', 'Colpisci l’anello quando la palla è dentro. A tempo perfetto vale 2 punti, quasi a tempo 1 punto.'],
+      tips: ['Tieni la mano fuori dall’anello, il colpo conta quando entra.', 'Ascolta la musica, le palle cadono a tempo.', 'Ogni quinto colpo riuscito di fila aggiunge 3 punti.'],
+    },
     drums: {
       name: 'Batteria', how: 'Colpisci tamburi e piatti con le dita',
       about: 'Rullante, tom, grancassa e piatti sono sospesi davanti a te. Non servono bacchette, suoni con le dita.',
@@ -175,7 +217,7 @@ export default {
 <h2>Se la fotocamera non si apre</h2>
 <ul><li><strong>Se non hai dato il permesso:</strong> tocca il lucchetto o l’icona delle impostazioni nella barra degli indirizzi, consenti la fotocamera e ricarica la pagina.</li><li><strong>Se hai aperto il link dentro un’altra app:</strong> il browser interno dei social spesso non può aprire la fotocamera. Copia il link e aprilo in Safari o Chrome.</li><li><strong>Se un altro programma usa la fotocamera:</strong> chiudi l’app per le videochiamate.</li></ul>
 <h2>Registrare un video</h2>
-<p>Durante il gioco premi il pulsante rosso. Alla prima registrazione viene chiesto l’accesso al microfono. Se non lo dai, il video ha solo l’audio del gioco. Il video resta sul tuo dispositivo finché non lo condividi.</p>
+<p>Durante il gioco premi il pulsante rosso. Alla prima registrazione viene chiesto l’accesso al microfono. Se non lo dai, il video ha solo l’audio del gioco. Il video resta sul tuo dispositivo finché non lo condividi. Nei giochi musicali il microfono resta spento.</p>
 <h2>Condividere il video sui social</h2>
 <ul><li><strong>Sul telefono:</strong> premi Condividi e scegli un’app installata come Instagram, TikTok o WhatsApp.</li><li><strong>Sul computer:</strong> premi il nome del sito. Il video si scarica e il sito si apre in una nuova scheda. Scegli il video scaricato per caricarlo.</li></ul>
 <h2>Per i bambini</h2>

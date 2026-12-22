@@ -11,6 +11,10 @@ Bir oyun dört parçadan oluşur. Örnek: `kaleci`.
 
 **Vücut oyunu** için tanıma `body: true` yaz ve `src/engine/body.js` içine ekle. `hands` boş gelir; 33 nokta `this.body.p`, boy birimi `this.S`, ayakta duruş ölçüsü `this.base` içindedir. Oyuncu tam görünmeden kural çalışmaz.
 
+**Sürümlü oyun** için tanıma `modes: [{ id: 'serbest' }, { id: 'jingle', song: 'jingle' }]`, istersen üst sıra için `kinds` yaz. Adları her dilde `play.versions.<oyun>` ve `play.songs` içindedir. Oyunda `this.mode` ve `this.kind` ile okunur, rekor sürüme göre tutulur. Ezgiler `src/engine/music.js` içindeki `SONGS` listesindedir; yalnızca telifi bitmiş ya da bize ait ezgi ekle.
+
+**Elde tutulan çalgı** için `held: true, music: true` yaz, modeli `src/engine/stage3d.js` içindeki `MODELS` listesine ekle. `music: true` olan oyunda video çekerken mikrofon açılmaz. Her yeni oyundan sonra `npm run test:video -- kimlik` ile videoyu dene.
+
 Öne çıkan altı oyun `src/data/catalog.js` içindeki `FEATURED` listesinden gelir.
 
 Sayfa, menü, site haritası ve kural testi kendiliğinden oluşur. Eksik içerik `npm test` ve `npm run build` sırasında hata verir.
