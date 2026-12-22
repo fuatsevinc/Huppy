@@ -1,4 +1,4 @@
-// Soru cevap sayfası (/tr/sorular/) ve ana sayfanın aramada görünen başlığı, sekiz dilde.
+// Soru cevap sayfası (/tr/sorular/) ve ana sayfanın aramada görünen başlığı, bütün dillerde.
 // Her cevap tek başına okununca da doğru ve tam olmalı: arama motorları ve yapay zekâ yardımcıları cevabı sayfadan ayrı gösterebilir.
 // Site değişince (reklam, üyelik, yeni cihaz) buradaki cevaplar da güncellenir.
 export const QUESTIONS = {
@@ -104,6 +104,32 @@ export const QUESTIONS = {
       ['A imagem da minha câmera é enviada para algum lugar?', 'Não. A imagem é processada no seu aparelho, não é enviada pela internet e não é salva. Um vídeo só é feito se você apertar gravar, e ele fica no aparelho até você compartilhar.'],
       ['Crianças podem jogar?', 'Sim, com o conhecimento dos pais. Crianças pequenas devem ter um adulto por perto, e o espaço deve estar livre antes dos jogos de movimento. Compartilhar um vídeo pelo site só abre depois de uma pergunta para adultos.'],
       ['Dá para jogar na televisão?', 'Sim. Ligue um computador com câmera à televisão com um cabo HDMI e afaste-se dois ou três metros. Na maioria dos modelos, o navegador da própria televisão não consegue abrir uma câmera.'],
+    ],
+  },
+  vi: {
+    home: 'Trò chơi miễn phí: chơi bằng camera hoặc chạm', homeText: 'Trò chơi miễn phí mở ngay trên trình duyệt. Chơi bằng tay và cơ thể trước camera, hoặc chạm màn hình khi không dùng camera. Không cần tải, không cần đăng ký.',
+    title: 'Câu hỏi thường gặp', description: 'Huppio là gì, có miễn phí không, có cần camera không, có hợp với trẻ em không? Câu trả lời ngắn gọn và rõ ràng.',
+    qa: [
+      ['Huppio là gì?', 'Huppio là trang web miễn phí với các trò chơi chạy trên trình duyệt. Trò chơi dùng camera của thiết bị để theo dõi bàn tay hoặc toàn thân, nên bạn chơi bằng cử động, không cần tay cầm.'],
+      ['Có cần camera để chơi không?', 'Không. Mọi trò chơi đều chơi được khi không có camera: nhấn “Chơi không cần camera” rồi dùng ngón tay, chuột hoặc bàn phím.'],
+      ['Có mất tiền hay cần tài khoản không?', 'Huppio miễn phí và không cần tài khoản. Bạn chọn một trò và bắt đầu ngay.'],
+      ['Có phải tải ứng dụng không?', 'Không, trò chơi mở trong phiên bản mới của Safari, Chrome và Edge. Trò đầu tiên bạn chơi bằng camera sẽ tải khoảng 19 MB tệp theo dõi chuyển động, chỉ một lần.'],
+      ['Hình ảnh camera có bị gửi đi đâu không?', 'Không. Hình ảnh được xử lý trên thiết bị của bạn, không gửi qua internet và không được lưu. Video chỉ được tạo khi bạn nhấn nút quay, và ở lại trên thiết bị cho đến khi bạn chia sẻ.'],
+      ['Trẻ em có chơi được không?', 'Được, khi cha mẹ biết. Trẻ nhỏ nên có người lớn ở gần, và cần dọn trống xung quanh trước các trò vận động. Việc chia sẻ video từ trang chỉ mở sau một câu hỏi dành cho người lớn.'],
+      ['Có chơi được trên TV không?', 'Được. Nối máy tính có camera với TV bằng cáp HDMI và lùi lại hai hoặc ba mét. Trên hầu hết các loại TV, trình duyệt của TV không mở được camera.'],
+    ],
+  },
+  ja: {
+    home: '無料ゲーム：カメラでもタッチでもあそべる', homeText: 'ブラウザですぐに始まる無料ゲーム。カメラの前で手や全身を使って、またはカメラなしのタッチ操作であそべます。ダウンロードも登録もいりません。',
+    title: 'よくある質問', description: 'Huppioとは？無料？カメラは必要？子どもでもあそべる？短くわかりやすく答えます。',
+    qa: [
+      ['Huppioとは何ですか？', 'Huppioは、ブラウザであそべる無料のゲームサイトです。端末のカメラが手や全身の動きを追うので、コントローラーなしで、体を動かしてあそべます。'],
+      ['カメラがないとあそべませんか？', 'カメラなしでも、すべてのゲームであそべます。「カメラなしであそぶ」を押して、タッチ、マウス、キーボードを使ってください。'],
+      ['お金や会員登録は必要ですか？', 'Huppioは無料で、会員登録もいりません。ゲームを選べば、すぐに始められます。'],
+      ['アプリのダウンロードは必要ですか？', '必要ありません。新しいSafari、Chrome、Edgeで開けます。カメラを使う最初のゲームで、動きの読み取り用ファイルを約19 MB、1回だけダウンロードします。'],
+      ['カメラの映像はどこかに送られますか？', '送られません。映像は端末の中で処理され、インターネットに送られることも、保存されることもありません。動画は録画ボタンを押したときだけ作られ、共有するまで端末の中に残ります。'],
+      ['子どももあそべますか？', 'はい。保護者の方に伝えたうえであそんでください。小さなお子さまは大人が近くで見守り、体を動かすゲームの前にはまわりを片づけてください。サイトからの動画の共有は、大人向けの問題に答えると使えます。'],
+      ['テレビでもあそべますか？', 'はい。カメラ付きのパソコンをHDMIケーブルでテレビにつなぎ、2〜3メートルはなれてください。ほとんどのテレビでは、内蔵ブラウザからカメラを開けません。'],
     ],
   },
 };

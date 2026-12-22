@@ -1,4 +1,4 @@
-// Oyun bölümü sayfaları (/tr/oyunlar/muzik/): hangi oyunlar girer ve sekiz dilde yazıları.
+// Oyun bölümü sayfaları (/tr/oyunlar/muzik/): hangi oyunlar girer ve bütün dillerdeki yazıları.
 // Her sayfa gerçekten işe yarayan ayrı bir seçki olmalı. Yalnızca arama sözcüğü için birbirine benzeyen sayfa açma, Google bunu spam sayar.
 // name: bağlantılarda, head: sayfa başlığında ve aramada, qa: soru ve cevaplar. Yeni yazı bütün dillere eklenir (npm test eksikleri söyler).
 
@@ -234,6 +234,62 @@ export const TEXTS = {
       name: 'Pausa ativa na sala de aula', head: 'Jogos de pausa ativa para a sala de aula', description: 'Alguns minutos de movimento entre as aulas: poses, pulos, defender o gol. Basta um computador com câmera. Grátis, sem cadastro.',
       intro: 'Basta um computador com câmera ligado à lousa digital ou ao projetor. Um aluno joga na frente da câmera e os outros imitam os movimentos no lugar.',
       qa: [['Como organizo a pausa?', 'Comece pelo jogo de poses, porque a turma toda pode imitar cada pose no lugar. A câmera acompanha uma pessoa, então troque de jogador a cada rodada.'], ['As imagens dos alunos são enviadas?', 'Não, o rastreamento funciona dentro do navegador e não há cadastro. Deixe a gravação de vídeo desligada e siga as regras da escola sobre câmeras.'], ['O que devo preparar?', 'Abra o jogo uma vez antes da aula para baixar os arquivos. Libere espaço em volta do jogador e confira se ele aparece da cabeça aos pés.']],
+    },
+  },
+  vi: {
+    more: 'Bộ sưu tập trò chơi',
+    el: {
+      name: 'Điều khiển bằng tay', head: 'Trò chơi điều khiển bằng tay', description: 'Camera thấy bàn tay bạn và bạn chơi giữa không trung: nổ bóng bay, chém trái cây, đập chuột chũi. Miễn phí trên trình duyệt, không cần tải.',
+      intro: 'Trong các trò chơi này, bàn tay bạn vừa là chuột vừa là tay cầm. Camera theo dõi các ngón tay, nên bạn chạm được vào bóng bay và trái cây trên không.',
+      qa: [['Nên đứng cách bao xa?', 'Cách camera khoảng một cánh tay, ngồi hay đứng đều được. Giữ cả bàn tay trong khung hình, ánh sáng ở phía trước chứ không ở phía sau.'], ['Chơi được trên thiết bị nào?', 'Điện thoại, máy tính bảng và máy tính có camera với trình duyệt bản mới. Không cần cài đặt gì, phần theo dõi chuyển động chỉ tải một lần ở trò đầu tiên.']],
+    },
+    beden: {
+      name: 'Toàn thân', head: 'Trò chơi vận động toàn thân', description: 'Nhảy, cúi, đá bóng, giữ khung thành. Webcam theo dõi động tác của bạn nên không cần máy chơi game. Miễn phí trên trình duyệt.',
+      intro: 'Hãy đứng dậy và quay mặt về màn hình. Camera thấy bạn từ đầu đến chân, còn bóng và chướng ngại vật phản ứng theo cử động của bạn.',
+      qa: [['Cần bao nhiêu chỗ trống?', 'Lùi xa camera hai hoặc ba mét và chừa khoảng trống bằng một cánh tay ở mọi phía. Dọn sàn nhà và chơi trên mặt sàn không trơn.'], ['Có chơi được trên màn hình lớn không?', 'Có. Nối máy tính có camera với TV bằng dây cáp, đặt camera phía trên hoặc phía dưới màn hình và hướng về phía bạn.']],
+    },
+    muzik: {
+      name: 'Âm nhạc', head: 'Trò chơi nhạc cụ trên không', description: 'Chơi saxophone, trumpet, guitar, violin, trống và piano trong không trung. Không cần nhạc cụ, camera theo dõi ngón tay bạn. Miễn phí.',
+      intro: 'Nhạc cụ ở trên màn hình, còn phím đàn ở dưới ngón tay bạn. Hãy chơi tự do, hoặc theo từng bước một giai điệu quen thuộc.',
+      qa: [['Có cần biết đọc nốt nhạc không?', 'Không. Hãy bắt đầu với trống hoặc piano, chạm vào đâu cũng có tiếng. Trong trò nhịp điệu, các vòng tròn cho bạn biết lúc nào cần đánh.'], ['Nếu không nghe thấy gì thì sao?', 'Tăng âm lượng và tắt chế độ im lặng trên điện thoại. Kiểm tra cả nút âm thanh trên màn hình trò chơi.']],
+    },
+    kucukler: {
+      name: 'Cho bé nhỏ', head: 'Trò chơi dễ cho trẻ nhỏ', description: 'Nổ bong bóng, chạm bóng bay, đánh trống. Những trò dễ, không cần biết đọc, để chơi cùng người lớn. Miễn phí.',
+      intro: 'Chúng tôi chọn những trò hiểu được mà không cần đọc: chạm vào là nổ hoặc phát ra tiếng. Trò bong bóng dễ nhất, không tính giờ và không tính điểm.',
+      qa: [['Bé có thể chơi một mình không?', 'Hãy ở bên bé trong lần đầu: tự bạn cho phép camera và đặt thiết bị ở chỗ chắc chắn. Hãy ở gần trong lúc bé chơi.'], ['Hình ảnh camera có được lưu không?', 'Hình ảnh không rời khỏi thiết bị và không được gửi cho chúng tôi. Video chỉ được tạo khi có người nhấn nút quay, và ở lại trên thiết bị.']],
+    },
+    sinif: {
+      name: 'Vận động giữa giờ học', head: 'Trò chơi vận động giữa giờ cho lớp học', description: 'Vài phút vận động giữa các tiết học: tạo dáng, nhảy, cúi, giữ khung thành. Chỉ cần một máy tính có webcam. Miễn phí, không cần đăng ký.',
+      intro: 'Chỉ cần một máy tính có camera nối với bảng thông minh hoặc máy chiếu. Một học sinh chơi trước camera, các bạn khác làm theo động tác tại chỗ.',
+      qa: [['Tổ chức giờ giải lao thế nào?', 'Hãy bắt đầu với trò tạo dáng, vì cả lớp có thể làm theo từng tư thế ngay tại chỗ. Camera theo dõi một người chơi, nên hãy đổi người sau mỗi lượt.'], ['Hình ảnh học sinh có bị gửi đi đâu không?', 'Không, việc theo dõi chuyển động chạy trong trình duyệt và không cần đăng ký. Đừng bật quay video và hãy theo quy định về camera của trường.'], ['Cần chuẩn bị gì?', 'Mở trò chơi một lần trước giờ học để các tệp theo dõi được tải xuống. Dọn trống quanh người chơi và kiểm tra khung hình thấy được từ đầu đến chân.']],
+    },
+  },
+  ja: {
+    more: 'ゲームのコーナー',
+    el: {
+      name: '手であそぶ', head: '手の動きであそぶゲーム', description: 'カメラが手を見つけるので、空中であそべます。風船を割ったり、くだものを切ったり、もぐらをたたいたり。ブラウザで無料、ダウンロードなし。',
+      intro: 'ここのゲームでは、手がマウスとコントローラーになります。カメラが指を追いかけるので、空中の風船やくだものにさわれます。',
+      qa: [['どのくらいはなれればいいですか？', 'カメラから腕の長さくらいです。すわっても立ってもあそべます。手全体が画面に入るようにして、光は後ろではなく前から当ててください。'], ['どの端末で使えますか？', 'カメラと新しいブラウザがあるスマホ、タブレット、パソコンで使えます。インストールは不要で、動きの読み取り用ファイルは最初のゲームで1回だけダウンロードします。']],
+    },
+    beden: {
+      name: '全身であそぶ', head: '全身を動かす体感ゲーム', description: 'ジャンプ、しゃがむ、リフティング、ゴールを守る。ウェブカメラが動きを追うので、ゲーム機はいりません。ブラウザで無料。',
+      intro: '立って画面のほうを向きましょう。カメラが頭から足までを見て、ボールや障害物が体の動きに反応します。',
+      qa: [['どのくらいの広さが必要ですか？', 'カメラから2〜3メートルはなれ、まわりに腕の長さくらいのすき間をあけてください。床を片づけて、すべらない場所であそびましょう。'], ['大きな画面でもあそべますか？', 'はい。カメラ付きのパソコンをケーブルでテレビにつなぎ、カメラを画面の上か下に、自分のほうへ向けて置いてください。']],
+    },
+    muzik: {
+      name: '音楽', head: '空中で楽器をひく音楽ゲーム', description: 'サックス、トランペット、ギター、バイオリン、ドラム、ピアノを空中で演奏。カメラが指を追うので、楽器はいりません。無料。',
+      intro: '楽器は画面の中にあり、指の下にキーがあります。自由に演奏しても、よく知っている曲を1音ずつ追ってもかまいません。',
+      qa: [['楽譜が読めなくても大丈夫ですか？', '大丈夫です。ドラムかピアノから始めましょう。どこにさわっても音が出ます。リズムゲームでは、輪がたたくタイミングを教えてくれます。'], ['音が聞こえないときは？', '音量を上げ、スマホのマナーモードを切ってください。ゲーム画面の音のボタンもたしかめましょう。']],
+    },
+    kucukler: {
+      name: '小さい子向け', head: '小さい子どものかんたんゲーム', description: 'あわを割ったり、風船にさわったり、ドラムをたたいたり。字が読めなくてもわかる、大人といっしょにあそぶかんたんなゲーム。無料。',
+      intro: '字を読まなくてもわかるゲームを選びました。さわると、割れたり音が出たりします。いちばんかんたんなのは、時間も点数もないあわのゲームです。',
+      qa: [['子どもだけであそべますか？', '最初はそばにいて、カメラの許可は大人がしてください。端末は安定した場所に置き、あそんでいる間も近くにいてください。'], ['カメラの映像は保存されますか？', '映像は端末の外に出ず、わたしたちに送られることもありません。動画は、だれかが録画ボタンを押したときだけ作られ、端末の中に残ります。']],
+    },
+    sinif: {
+      name: '教室の運動ブレイク', head: '教室で体を動かす休けいゲーム', description: '授業の合間に数分の運動を。ポーズ、ジャンプ、しゃがむ、ゴールを守る。ウェブカメラ付きのパソコン1台でOK。無料、登録なし。',
+      intro: 'カメラ付きのパソコン1台を、電子黒板やプロジェクターにつなぐだけです。1人がカメラの前であそび、ほかの子は自分の場所で動きをまねします。',
+      qa: [['どう進めればいいですか？', 'まずはポーズのゲームがおすすめです。クラス全員がその場でまねできます。カメラが追うのは1人なので、1回ごとに交代しましょう。'], ['子どもたちの映像はどこかに送られますか？', '送られません。動きの読み取りはブラウザの中で行われ、登録もいりません。録画は使わず、カメラについての学校の決まりを守ってください。'], ['準備するものは？', '授業の前に一度ゲームを開いて、読み取り用ファイルをダウンロードしておきます。あそぶ人のまわりを片づけ、頭から足までうつるかたしかめてください。']],
     },
   },
 };

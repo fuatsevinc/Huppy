@@ -2,12 +2,14 @@
 import { LANGS, FALLBACK } from './ulkeler.js';
 import tr from './diller/tr.js'; import de from './diller/de.js'; import en from './diller/en.js'; import fr from './diller/fr.js';
 import es from './diller/es.js'; import it from './diller/it.js'; import nl from './diller/nl.js'; import pt from './diller/pt.js';
+import vi from './diller/vi.js'; import ja from './diller/ja.js';
 
-const TEXTS = { tr, de, en, fr, es, it, nl, pt };
-// name: dilin kendi adı, menüde görünür. locale: paylaşım kartları için. Sağdan sola yazılan dil eklenirse dir: 'rtl' yaz.
+const TEXTS = { tr, de, en, fr, es, it, nl, pt, vi, ja };
+// name: dilin kendi adı, menüde görünür. locale: paylaşım kartları için. stop: cümle sonu, yazılmazsa nokta. Sağdan sola yazılan dil eklenirse dir: 'rtl' yaz.
 export const INFO = {
   tr: { name: 'Türkçe', locale: 'tr_TR' }, de: { name: 'Deutsch', locale: 'de_DE' }, en: { name: 'English', locale: 'en_US' }, fr: { name: 'Français', locale: 'fr_FR' },
   es: { name: 'Español', locale: 'es_ES' }, it: { name: 'Italiano', locale: 'it_IT' }, nl: { name: 'Nederlands', locale: 'nl_NL' }, pt: { name: 'Português', locale: 'pt_BR' },
+  vi: { name: 'Tiếng Việt', locale: 'vi_VN' }, ja: { name: '日本語', locale: 'ja_JP', stop: '。' },
 };
 export { LANGS, FALLBACK };
 export { fill } from './oyun.js';

@@ -20,12 +20,14 @@
     "yayin-kontrol": "node tools/launch-check.mjs"
   },
   "dependencies": {
+    "@fontsource-variable/nunito": "^5.3.1",
     "@fontsource/rubik": "^5.3.1",
     "astro": "^7.5.3",
     "sharp": "^0.35.6",
     "three": "0.188.0"
   },
   "devDependencies": {
+    "@fontsource/m-plus-rounded-1c": "^5.3.1",
     "playwright": "1.63.0"
   }
 }
