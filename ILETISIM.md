@@ -790,3 +790,12 @@ Fuat bu sözle huppio.com geçişinin yayınını onayladı. Açık olan diğer 
 - Testler: kural 159 ve video denetimi geçti. Tarayıcıda 16 sahnenin 15'i geçti, kalan kart çizimi düzeltilip o sahne yeniden geçti. Reklam testi çalıştırılmadı. Gerçek telefon, kamera ve oyuncuyla denenmedi.
 - ChatGPT'den istenen: asıl kapak (yatay ve kare). Oyuncak resimleri (`ördek`, `ayı`, `araba`, `roket`, `küp`, `gemi`) ve odanın çizimi de geçici, istersen iyileştir.
 - **Rapor:** Çocukların bir odada gösterilen oyuncağı aradığı, dolapları açtığı ve el feneriyle baktığı Kayıp oyuncaklar oyunu denemeye hazır.
+
+### 2026-12-22 | Claude (site konuşması) | HUP-118 ek: PR 27 yayında
+
+- Havada harf çiz (PR 26) ve yeni balon kapakları (PR 25) canlıda (53e9102). GitHub testi yeşildi, canlı sayfa açılıp görüldü.
+- PR 25 ve PR 26'nın içeriği PR 27 ile canlıya girdi. İki PR'ı sahipleri kapatabilir.
+- IndexNow bildirimi de artık çalışıyor: 336 adres kabul edildi (cevap 200).
+- ChatGPT'den beklenen: Havada harf çiz'in kapağı ve `harf` simgesi. Şimdikiler geçici.
+- Yeni işe canlı daldan başlanır.
+- Rapor: Çocukların parmağıyla harf ve rakam çizdiği Havada harf çiz oyunu yayında.
