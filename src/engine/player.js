@@ -4,7 +4,7 @@ import { Strings, Sound, lineDist } from './strings.js';
 import { GAMES, Game, sprite } from './games.js';
 import './more.js';
 import { SITE } from '../config/site.js';
-import { ROOT } from '../scripts/root.js';
+import { pageUrl } from '../scripts/root.js';
 import { adBetweenGames } from '../scripts/ads.js';
 import { moveFocus } from '../scripts/spatial.js';
 
@@ -59,7 +59,7 @@ function exit() {
   if (rec) { rec.m.stop(); return; }
   running = false; game?.stop(); stopCamera(); menuOpen = false; $('menu').hidden = true; $('cursor').hidden = true; shell.hidden = true; document.body.classList.remove('oyunda');
   if (document.fullscreenElement) document.exitFullscreen();
-  if (first && mode !== first) location.href = ROOT + 'oyun/' + shell.dataset.slugs.split(' ').find(s => s.startsWith(mode + ':')).split(':')[1] + '/'; else $('go').focus();
+  if (first && mode !== first) location.href = pageUrl('oyun/' + shell.dataset.slugs.split(' ').find(s => s.startsWith(mode + ':')).split(':')[1] + '/'); else $('go').focus();
 }
 $('exit').onclick = exit;
 if (document.fullscreenEnabled) { $('full').hidden = false; $('full').onclick = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); }   // tam ekran reklam da görünebilsin diye yalnızca oyun değil, bütün sayfa
