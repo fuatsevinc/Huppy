@@ -61,6 +61,7 @@ export default {
       pong: 'Move the paddle with your finger or the arrow keys',
       quiz: 'Tap the balloon with the right answer',
       trace: 'Start at the dot and follow the line without lifting your finger',
+      seek: 'Find the toy on the card in the room and tap it',
       simon: 'Tap the colors in the same order',
       rps: 'Tap rock, paper or scissors',
       beat: 'Tap the ring when the ball reaches it',
@@ -90,6 +91,7 @@ export default {
     songs: { jingle: 'Jingle Bells', nese: 'Ode to Joy', yildiz: 'Twinkle, Twinkle, Little Star', saints: 'When the Saints', elise: 'Für Elise', turk: 'Turkish March', cancan: 'Can-can', jacques: 'Frère Jacques' },
     alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
     versions: {
+      seek: { bul: 'Find it', golge: 'Find by shadow', dolap: 'Open the doors', fener: 'Torch' },
       trace: { yol: 'Paths', buyuk: 'ABC', kucuk: 'abc', rakam: '123' },
       quiz: { say: 'Count', topla: 'Add', cikar: 'Subtract', carp: 'Multiply' },
       aim: { kolay: 'Easy', orta: 'Medium', zor: 'Hard' },
@@ -261,6 +263,12 @@ export default {
       about: 'A big letter waits on the screen. Move your finger to the yellow dot and follow the line in the direction of the arrow. Start with easy paths, then go on to letters and numbers.',
       steps: ['Choose what to draw: paths, capital letters, small letters or numbers.', 'Move your index finger to the yellow dot.', 'Follow the line in the direction of the arrow. Without a camera, keep your finger or the mouse button pressed.', 'Finish five drawings and collect your stars.'],
       tips: ['Leaving the line costs nothing: go back to the yellow dot and carry on.', 'Stay in the middle of the line to earn three stars.', 'The next round continues with the letter where you stopped.', 'You can also draw with the arrow keys on a keyboard.'],
+    },
+    seek: {
+      name: 'Lost toys', how: 'Find the toy shown on the card in the room',
+      about: 'The toys in the children’s room are lost. Look at the card at the top and find that toy in the room. You can also recognise it by its shadow, open the cupboards or search in the dark with a torch.',
+      steps: ['Choose how to search: find it, find by shadow, open the doors or torch.', 'Look at the card at the top to see which toy is missing.', 'Hold your index finger on the toy for a moment. Without a camera, just tap; with the torch, keep your finger pressed.', 'Find as many toys as you can in 60 seconds.'],
+      tips: ['Touching the wrong toy costs no points.', 'Remember what you saw behind each door, it helps later.', 'The room gets a little fuller each time you clear it.', 'With the camera on, you can see yourself in the mirror on the wall.'],
     },
     simon: {
       name: 'Colour memory', how: 'Repeat the colours in the same order',

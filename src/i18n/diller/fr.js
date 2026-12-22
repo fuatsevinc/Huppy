@@ -61,6 +61,7 @@ export default {
       pong: 'Déplace la raquette avec ton doigt ou les flèches du clavier',
       quiz: 'Touche le ballon qui porte la bonne réponse',
       trace: 'Pars du point et suis la ligne sans lever le doigt',
+      seek: 'Trouve dans la chambre le jouet de la carte et touche-le',
       simon: 'Touche les couleurs dans le même ordre',
       rps: 'Touche pierre, feuille ou ciseaux',
       beat: 'Touche l’anneau quand la boule arrive',
@@ -90,6 +91,7 @@ export default {
     songs: { jingle: 'Jingle Bells', nese: 'Hymne à la joie', yildiz: 'Ah ! vous dirai-je, maman', saints: 'When the Saints', elise: 'La Lettre à Élise', turk: 'Marche turque', cancan: 'Cancan', jacques: 'Frère Jacques' },
     alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
     versions: {
+      seek: { bul: 'Chercher', golge: 'Ombre', dolap: 'Ouvrir les portes', fener: 'Lampe de poche' },
       trace: { yol: 'Chemins', buyuk: 'ABC', kucuk: 'abc', rakam: '123' },
       quiz: { say: 'Compter', topla: 'Additionner', cikar: 'Soustraire', carp: 'Multiplier' },
       aim: { kolay: 'Facile', orta: 'Moyen', zor: 'Difficile' },
@@ -261,6 +263,12 @@ export default {
       about: 'Une grande lettre attend à l’écran. Amène ton doigt sur le point jaune et suis la ligne dans le sens de la flèche. On commence par des chemins faciles, puis viennent les lettres et les chiffres.',
       steps: ['Choisis ce que tu veux tracer : chemins, majuscules, minuscules ou chiffres.', 'Amène ton index sur le point jaune.', 'Suis la ligne dans le sens de la flèche. Sans caméra, garde le doigt ou le bouton de la souris appuyé.', 'Termine cinq tracés et gagne tes étoiles.'],
       tips: ['Sortir de la ligne ne coûte rien : reviens au point jaune et continue.', 'Reste au milieu de la ligne pour gagner trois étoiles.', 'La partie suivante reprend à la lettre où tu t’es arrêté.', 'Tu peux aussi tracer avec les flèches du clavier.'],
+    },
+    seek: {
+      name: 'Jouets perdus', how: 'Trouve dans la chambre le jouet de la carte',
+      about: 'Des jouets se sont perdus dans la chambre d’enfant. Regarde la carte en haut et trouve ce jouet dans la pièce. Tu peux aussi le reconnaître à son ombre, ouvrir les placards ou chercher dans le noir avec une lampe de poche.',
+      steps: ['Choisis comment chercher : chercher, ombre, ouvrir les portes ou lampe de poche.', 'Regarde la carte en haut pour savoir quel jouet manque.', 'Garde l’index un instant sur le jouet. Sans caméra, il suffit de le toucher ; avec la lampe, garde le doigt appuyé.', 'Trouve le plus de jouets possible en 60 secondes.'],
+      tips: ['Un mauvais jouet n’enlève pas de points.', 'Retiens ce que tu as vu derrière chaque porte, cela t’aidera ensuite.', 'La chambre se remplit un peu plus à chaque fois.', 'Avec la caméra, tu te vois dans le miroir du mur.'],
     },
     simon: {
       name: 'Mémoire des couleurs', how: 'Répète les couleurs dans le même ordre',

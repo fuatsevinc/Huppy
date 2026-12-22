@@ -61,6 +61,7 @@ export default {
       pong: 'Mova a raquete com o dedo ou com as setas',
       quiz: 'Toque no balão com a resposta certa',
       trace: 'Comece no ponto e siga a linha sem levantar o dedo',
+      seek: 'Encontre no quarto o brinquedo do cartão e toque nele',
       simon: 'Toque nas cores na mesma ordem',
       rps: 'Toque em pedra, papel ou tesoura',
       beat: 'Toque no anel quando a bola chegar',
@@ -90,6 +91,7 @@ export default {
     songs: { jingle: 'Jingle Bells', nese: 'Ode à Alegria', yildiz: 'Brilha, brilha, estrelinha', saints: 'When the Saints', elise: 'Für Elise', turk: 'Marcha turca', cancan: 'Cancã', jacques: 'Frère Jacques' },
     alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
     versions: {
+      seek: { bul: 'Procurar', golge: 'Pela sombra', dolap: 'Abrir portas', fener: 'Lanterna' },
       trace: { yol: 'Caminhos', buyuk: 'ABC', kucuk: 'abc', rakam: '123' },
       quiz: { say: 'Contar', topla: 'Somar', cikar: 'Subtrair', carp: 'Multiplicar' },
       aim: { kolay: 'Fácil', orta: 'Média', zor: 'Difícil' },
@@ -261,6 +263,12 @@ export default {
       about: 'Uma letra grande espera na tela. Leve o dedo ao ponto amarelo e siga a linha na direção da seta. Primeiro vêm caminhos fáceis, depois letras e números.',
       steps: ['Escolha o que quer traçar: caminhos, maiúsculas, minúsculas ou números.', 'Leve o indicador ao ponto amarelo.', 'Siga a linha na direção da seta. Sem câmera, mantenha o dedo ou o botão do mouse pressionado.', 'Termine cinco traçados e junte suas estrelas.'],
       tips: ['Sair da linha não custa nada: volte ao ponto amarelo e continue.', 'Fique no meio da linha para ganhar três estrelas.', 'A próxima rodada continua na letra em que você parou.', 'Também dá para traçar com as setas do teclado.'],
+    },
+    seek: {
+      name: 'Brinquedos perdidos', how: 'Encontre no quarto o brinquedo do cartão',
+      about: 'Os brinquedos do quarto se perderam. Olhe o cartão no alto e encontre esse brinquedo no quarto. Você também pode reconhecê-lo pela sombra, abrir os armários ou procurar no escuro com uma lanterna.',
+      steps: ['Escolha como procurar: procurar, pela sombra, abrir portas ou lanterna.', 'Olhe o cartão no alto para saber qual brinquedo falta.', 'Mantenha o indicador por um instante no brinquedo. Sem câmera basta tocar; com a lanterna, mantenha o dedo pressionado.', 'Encontre o máximo de brinquedos em 60 segundos.'],
+      tips: ['Tocar no brinquedo errado não tira pontos.', 'Lembre o que você viu atrás de cada porta, isso ajuda depois.', 'O quarto fica um pouco mais cheio a cada arrumação.', 'Com a câmera, você se vê no espelho da parede.'],
     },
     simon: {
       name: 'Memória das cores', how: 'Repita as cores na mesma ordem',
