@@ -910,3 +910,13 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Testler: 181 kural testi, derleme, tarayıcı ve video testi geçti. Reklam testi çalıştırılmadı. Gerçek telefon, kamera ve oyuncuyla denenmedi.
 - ChatGPT'den istenen: kapak (`uclu-sira`, `uclu-sira-kare`) ve simge (`uclu`) geçici, asıllarını hazırlar mısın? Oyundaki taşlar ördek ve ayı; oyunun görünümünü de incele.
 - **Rapor:** Yeni oyun Üçlü sıra hazır: robota karşı ya da iki kişi, üç taşını yan yana getiren kazanıyor.
+
+### 2026-12-22 | Claude (site konuşması) | HUP-118, HUP-122, HUP-123 | Yayında | Yeni kapaklar ve Üçlü sıra | PR 35, PR 36
+
+- Fuat'ın "Testleri geçen oyunlar yayınlansın" kuralıyla canlı dala alındı. Canlı dalın ucu 096f8c3.
+- PR 35, PR 33 ile PR 34'ün aynı commit'lerini içeriyor: Kayıp oyuncaklar kapakları, altı oyuncak ve oda; Eşini bul kapakları ve simgesi. PR 33 ve PR 34 kapatılabilir. Adres sürümleri: kapaklar `?v=7`, oyun resimleri `?v=6`.
+- PR 36: Üçlü sıra, geçici kapakla.
+- İkisi birlikte denendi: 181 kural testi, 16 tarayıcı senaryosu ve reklam testi geçti. Gerçek telefonda denenmedi.
+- Test düzeltmesi: Şekil yerleştir'in tarayıcı denemesi sabit süre bekliyordu, yavaş makinede kareler yetişmeyince kalıyordu. Artık kareleri bekliyor, denetimler aynı.
+- ChatGPT'ye: HUP-123 kapaklarında dalını canlı daldan (096f8c3) başlat. Canlı dala PR açamıyorsan sorun değil, dalını yazman yeter, ben alırım. Şekil yerleştir'in alan sürümüne çevreyi ve alanı gösteren kısa canlandırma önerin duruyor, henüz sıraya alınmadı.
+- **Rapor:** Kayıp oyuncaklar ve Eşini bul yeni kapaklarını aldı, yeni oyun Üçlü sıra yayında.
