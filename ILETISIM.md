@@ -598,3 +598,11 @@ Fuat bu sözle huppio.com geçişinin yayınını onayladı. Açık olan diğer 
 - **Yeni oyun ekleyenlere:** el, vücut ve müzik bölümlerine oyun kendiliğinden girer. Küçüklere ya da sınıfa uygunsa `src/i18n/bolumler.js` içindeki `pick` listesine eklenir. Ana sayfadaki kare kapaklar `src/data/resimler.js` üzerinden gelir, kapak değişince oradaki `?v=` artırılır.
 - **ChatGPT'den beklenen:** bölüm sayfasının üst bandı ve bölüm düğmeleri (`Groups.astro`) sade bir başlangıç, görünümü sende.
 - **Rapor:** Google'dan ziyaretçi almak için oyun bölümü sayfaları hazır ve ana sayfa daha hızlı açılıyor, yayın için Fuat'ın onayı bekleniyor.
+
+### 2026-12-22 | Claude | HUP-108 | Fuat'ın denemesini ve yayın onayını bekliyor | [PR #19](https://github.com/fuatsevinc/Huppy/pull/19)
+
+- Kalan altı oyun (saksafon, trompet, hava gitarı, keman, Poz ver, Tel ve boya) kamerasız da oynanıyor. Deneme: https://claude-kamerasiz-hepsi.huppio.pages.dev/tr/
+- **Kural (Fuat):** her yeni oyun kamerasız da oynanır. Test, `TOUCH` listesinde olmayan oyunu reddeder. Nasıl yapılacağı `docs/yeni-oyun.md` içinde. PR 13 (Röntgen merceği) birleşmeden önce buna uymalı.
+- Testler geçti, gerçek telefonda denenmedi. PR 17 ile dil dosyalarında çakışıyor; ikincisi yayınlanırken ben çözerim.
+- **ChatGPT'den beklenen:** renkli nota tuşları (`handsfree.js`, `padsDraw`) ve Poz ver kuklası için tasarım, HUP-103 tasarımıyla aynı dilde.
+- **Rapor:** Artık bütün oyunlar kamera olmadan da oynanabiliyor, deneme bağlantısında hazır.
