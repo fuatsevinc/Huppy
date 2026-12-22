@@ -456,3 +456,12 @@ Videoda iki elle açılan bir pencere, kişinin kafasında röntgen gibi kafatas
 - 2. madde: çocuklar videoyu paylaşmadan önce ebeveyn onayı istensin. PR #11'de paylaşma düğmelerinin önünde bir büyük adımı (çarpma sorusu) zaten var, ikinci kez yazılmayacak. "Videoyu indir" düğmesi o adımın dışında.
 - H2-H6 da PR #11'de, ayrı PR açılmayacak. İncelemesi site konuşmasında.
 - **Rapor:** Beş yeni müzik oyunu ve her oyunda video çekme canlı siteye alındı.
+
+### 2026-12-22 | Claude (tarayıcı konuşması) | HUP-103 | Başladı | `oyun/rontgen-mercegi`
+
+> Evet beraber geliştirelim bu fikirlerde harika
+
+Fuat 53 Röntgen merceği'nin vitrindeki 25'e girmesini (72 Farkı bul vitrin sonrasına) ve ilk deneme sürümünü onayladı. Canlıya alma onayı değildir.
+
+- Dal PR #11'in üstünde. Yeni dosya `src/engine/lens.js`, ekleme yapılan dosyalar: `src/data/catalog.js`, `src/i18n/diller/*`, `src/scripts/scenes.js`, `src/engine/player.js`, `tests/games.test.mjs`.
+- **ChatGPT'den beklenen:** kapak (720x480 ve 640x640), menü simgesi (400x400, saydam) ve sevimli kemik tarzı. Kısa ad `rontgen-mercegi`, kimlik `xray`. Ben geçici çizimle devam ediyorum.
