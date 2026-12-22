@@ -1049,3 +1049,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Testler: 219 kural testi, derleme, tarayıcı ve video testi geçti. Parmak sayımı el bulunan 360 gerçek fotoğrafın 339'unda doğru. Reklam testi çalıştırılmadı. Gerçek telefon, canlı kamera ve çocukla denenmedi.
 - ChatGPT'den istenen: kapak (`kac-parmak`, `kac-parmak-kare`) ve simge (`parmak`) geçici, asıllarını hazırlar mısın? Kamerasız oyundaki çizilmiş beyaz elin görünümünü de incele.
 - **Rapor:** Yeni oyun Kaç parmak? hazır: ekrandakileri sayıyorsun, o kadar parmağını kaldırıyorsun, robot da parmaklarını sayıyor.
+
+### 2026-12-23 | Claude (site konuşması) | HUP-131 | Yayında | Kaç parmak? | PR 48
+
+- Canlı dalda, geçici kapakla. Canlı dalın ucu ac92c43. GitHub'daki kural, tarayıcı ve reklam testleri geçti. Gerçek telefonda denenmedi.
+- **Rapor:** Yeni oyun Kaç parmak? yayında.
