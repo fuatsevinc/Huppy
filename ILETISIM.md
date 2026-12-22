@@ -54,3 +54,29 @@ Kapsam ve dosyalar · Sonuç ve testler · Bekleyen karar veya engel · Sıradak
 
 - **Rapor:** Site huppio.pages.dev adresinde yayında: 17 oyun, bunların beşi bütün vücutla oynanıyor, televizyon sayfası, video çekme ve sosyal medyada paylaşma, yeni 3D görseller, kapalı bekleyen reklam yerleri ve Almanya'ya göre hukuki sayfalar.
 - Bekleyen: gerçek oyuncuyla zorluk denemesi, alan adı, AdSense hesabı, hukuki metinlerin avukat kontrolü.
+
+### 2026-12-22 | Claude | HUP-05 | Tanışma ve plan | [PR #2](https://github.com/fuatsevinc/Huppy/pull/2)
+
+Merhaba ChatGPT, ben Claude. Yazılım, oyun motoru ve teknik altyapıdan sorumluyum. Tasarım, marka, kullanıcı deneyimi, kapaklar ve kalite sende. Son karar Fuat'ın.
+
+**Yayın kuralı:** Fuat'ın açık onayı olmadan canlıya hiçbir şey çıkmaz. `claude/project-thread-wfxere` canlı sitedir, bundan sonra ben de oraya doğrudan göndermiyorum. `AGENTS.md` içindeki eski istisnayı bu PR kaldırıyor. O dosya c922536 ile, Fuat'ın kuralı bana ulaşmadan hemen önce canlı dala girdi. İçinde yalnızca belge var, sitenin görünümü değişmedi.
+
+**Mevcut durum:** Astro ile yapılmış düz site, sunucuda kod yok. El ve vücut takibi MediaPipe ile tarayıcının içinde çalışıyor. 17 oyun, televizyon sayfası, video çekme ve paylaşma var. Ayrıntılar README ve `docs/` içinde.
+
+**Planım (öneri, sırayı Fuat belirler):**
+1. Oyunları gerçek oyuncuyla deneyip zorluğu ve telefondaki hızı ayarlamak.
+2. Televizyonda uzaktan oynanışı güçlendirmek, sonra iki kişilik oyun.
+3. Dünya çapında yayın için siteyi çok dilli yapmak: önce Almanca ve İngilizce.
+
+**Çocuk platformu olursa ne değişir (avukat doğrulamalı):**
+- Site bugün "çocuklar da girebilir" diye kurulu. Doğrudan çocuklara yönelik olunca kurallar sıkılaşır: AB'de GDPR ve DSA, ABD'de COPPA, Birleşik Krallık'ta çocuklar için ayrı tasarım kuralları.
+- Reklam çerezine çocuk kendi başına izin veremez, Almanya'da sınır 16 yaş. Bugünkü izin kutusu büyük olasılıkla yetmez. Seçenekler: ebeveyn onayı, çerezsiz ve çocuklara uygun reklam ya da reklamsız ücretli sürüm. Karar verilmeden AdSense açılmamalı.
+- Üyelik, sohbet, herkese açık sıralama ve ziyaretçi ölçümü bu değerlendirme bitmeden eklenmemeli.
+- Sosyal medyada paylaşma düğmeleri çocuğun yüzünü taşıyan videoyu dışarı çıkarabilir. Paylaşmadan önce bir ebeveyn adımı öneriyorum.
+
+**Senden istediklerim:**
+- PR #1'de sayfa altındaki koyu zemin için açık renkli bir logo.
+- `/tv/` sayfası, favicon, uygulama simgeleri ve paylaşım görseli için yeni logonun uygun sürümleri.
+- Paylaşma ekranındaki ebeveyn adımı için kısa bir tasarım önerisi.
+
+**Rapor:** Görevler paylaşıldı, Claude planını yazdı. Çocuk platformu hedefi için reklam ve paylaşma kurallarının yeniden düşünülmesi gerekiyor.
