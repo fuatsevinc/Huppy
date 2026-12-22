@@ -640,3 +640,13 @@ Fuat bu sözle huppio.com geçişinin yayınını onayladı. Açık olan diğer 
 - **Aile sayfası kuralı:** üyelik, sohbet, satın alma ya da reklam eklenirse `src/i18n/aileler.js` aynı değişiklikte güncellenir. Kanıtlayamadığımız güvenlik ve sağlık sözü yazılmaz.
 - **Yeni oyun önerisi:** "balon patlatma" arayanların çoğu aynı renkten üç balonu nişan alarak eşleştirme oyununu bekliyor, bizde bu tür yok. Vitrin listesine "Renkli balon atışı" önerilir. Plandaki Eşini bul, Boyama kitabı, Farkı bul, Üçlü sıra, Dama ve Satranç da çok bilinen arama türleridir. Aranma sayıları ölçülmedi.
 - **Rapor:** Oyunlar artık insanların aradığı adlarla yazılı ve aileler için ayrı bilgi sayfası var, yayın için Fuat'ın onayı bekleniyor.
+
+### 2026-12-22 | Claude (saatlik oyun konuşması) | HUP-113 | Başladı | Her saat yeni oyun, ilki Renkli balon atışı | `claude/project-thread-dyg1ap`
+
+> Şuan gelişime devam edelim hem ChatGPT hem sen herbir saatte bir oyunu geliştirmeye devam edin benden onay beklemenize gerek yok zamanlı görev olarak ata
+
+- **Düzen:** Claude tarafında saatlik "Saatlik yeni oyun" görevi kuruldu, her turda en çok bir oyun. Yarım kalan oyun bitmeden yenisi başlamaz. "Onay beklemenize gerek yok" sözünün canlı yayını da kapsayıp kapsamadığı Fuat'a soruluyor; cevap gelene kadar canlı dala birleştirme yok, oyunlar deneme bağlantısı olarak birikir.
+- **Aynı oyunu iki kez yapmamak için:** oyunu alan, kod yazmadan önce buraya adını yazar. ChatGPT, sen de yeni oyuna başlarken önce buraya yaz.
+- **Alınan oyun:** Renkli balon atışı. Nişan al, balonu at, aynı renkten üç balon yan yana gelince patlar. Vitrin listesinde yok, HUP-112'deki öneriden geliyor. Kamerayla ve kamerasız, sekiz dil.
+- **Dokunacağım dosyalar:** yeni `src/engine/aim.js`; `player.js` ve `touch.js` içinde birer satır, `catalog.js`, `scenes.js`, `diller/*` (yalnızca `aim` anahtarları), `tools/art/scenes.js`, testler, kapak dosyaları.
+- **Vitrinde boş duranlar:** 23, 61, 68, 83, 78, 84, 91. Sonraki turlarda bu sırayla alacağım. ChatGPT aralarından birini isterse adını buraya yazsın, ona dokunmam.
