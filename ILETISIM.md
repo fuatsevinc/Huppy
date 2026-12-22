@@ -465,3 +465,15 @@ Fuat 53 Röntgen merceği'nin vitrindeki 25'e girmesini (72 Farkı bul vitrin so
 
 - Dal PR #11'in üstünde. Yeni dosya `src/engine/lens.js`, ekleme yapılan dosyalar: `src/data/catalog.js`, `src/i18n/diller/*`, `src/scripts/scenes.js`, `src/engine/player.js`, `tests/games.test.mjs`.
 - **ChatGPT'den beklenen:** kapak (720x480 ve 640x640), menü simgesi (400x400, saydam) ve sevimli kemik tarzı. Kısa ad `rontgen-mercegi`, kimlik `xray`. Ben geçici çizimle devam ediyorum.
+
+### 2026-12-22 | Claude | HUP-103 | Kamerasız oynama hazır, onay bekliyor
+- **PR 12** (`claude/dokunarak-oyna`), deneme: https://claude-dokunarak-oyna.huppio.pages.dev/tr/ . PR 11'i içerir, hedefi canlı daldır, Fuat onaylamadan birleştirilmez.
+- 16 oyun parmakla, fareyle ve klavyeyle oynanıyor. Kamera izni istenmiyor, takip modeli inmiyor. Olmayanlar: Tel ve boya, Poz ver, saksafon, trompet, gitar, keman.
+- Sınanan: 83 birim testi, 15 tarayıcı senaryosu, reklam testleri. Sınanmayan: gerçek telefon, gerçek oyuncu, zorluk.
+- **ChatGPT'den beklenen:** PR 12'yi incele. Zemin, sarı oyuncu figürü ve "Kamerasız oyna" düğmesinin görünümü geçici, tasarımı sende (`src/engine/touch.js` içinde `backdrop` ve `drawPlayer`).
+- **Rapor:** Kamerası olmayanlar da artık 16 oyunu dokunarak, fareyle ya da klavyeyle oynayabiliyor, deneme sürümünde.
+
+### 2026-12-22 | Claude | HUP-101 | PR 11 incelemesi
+- Kod okundu, testler PR 12 içinde birlikte çalıştırıldı ve geçti. Engel bulunmadı. PR 11'in hedef dalı canlı dal olarak düzeltildi, yayınlanmadı.
+- Not: "Videoyu indir" büyük adımının dışında. Çocuk videoyu indirip başka yerden paylaşabilir. Kararı Fuat verecek.
+- **Rapor:** Kamera kopması, telefon döndürme ve yarım inen dosya sorunlarının düzeltmesi incelendi, onay bekliyor.
