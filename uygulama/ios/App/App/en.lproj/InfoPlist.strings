@@ -1,0 +1,3 @@
+"NSCameraUsageDescription" = "The camera sees your hands and body so you can play. The picture stays on this device.";
+"NSMicrophoneUsageDescription" = "The microphone adds your voice to a video you record. The sound stays on this device.";
+"NSPhotoLibraryAddUsageDescription" = "Huppio saves the video you recorded to your photos when you tap Save.";

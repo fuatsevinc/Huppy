@@ -471,7 +471,8 @@ function finish(blob) {
 // Paylaşma: telefonda sistemin paylaşma ekranı Instagram, TikTok gibi yüklü uygulamaları açar. Bilgisayarda bu uygulamalar
 // olmadığı için video iner ve seçilen sitenin yükleme sayfası açılır. Video hiçbir durumda bizim sunucumuza gitmez.
 let saved = null;
-function download() { if (saved === clip) return; saved = clip; const a = document.createElement('a'); a.href = $('play').src; a.download = clip.name; a.click(); }
+// Uygulamada (uygulama/kaynak/uygulama.js) video galeriye yazılır, tarayıcıda iner.
+function download() { if (saved === clip) return; saved = clip; if (window.huppioApp) return window.huppioApp.save(clip); const a = document.createElement('a'); a.href = $('play').src; a.download = clip.name; a.click(); }
 function shareOptions() {
   const can = !!navigator.canShare?.({ files: [clip] }), touch = matchMedia('(pointer: coarse)').matches;
   $('share').hidden = !grown || !can; $('social').hidden = !grown || can && touch; $('adult').hidden = grown; $('gate').hidden = true;
@@ -486,7 +487,7 @@ $('share').onclick = async () => {
   try { await navigator.share({ files: [clip] }); }
   catch (e) { if (e.name === 'AbortError') return; console.warn(e); download(); $('smsg').textContent = T.shareFail; }
 };
-$('save').onclick = () => { saved = null; download(); $('smsg').textContent = T.saved; };
+$('save').onclick = async () => { saved = null; try { await download(); $('smsg').textContent = T.saved; } catch (e) { console.warn(e); saved = null; $('smsg').textContent = T.saveFail; } };
 for (const a of $('social').querySelectorAll('a')) a.onclick = () => { download(); $('smsg').textContent = fill(T.savedOpen, { name: a.textContent }); };
 $('again').onclick = () => { $('play').pause(); URL.revokeObjectURL($('play').src); $('play').removeAttribute('src'); $('done').hidden = true; clip = null; running = true; game?.hold(); lastUse = performance.now(); requestAnimationFrame(tick); };
 document.addEventListener('visibilitychange', () => { if (document.hidden) game?.stop(); if (document.hidden && rec) rec.m.stop(); else if (!document.hidden && live()) { game?.hold(); if (stream) video.play().catch(() => {}); } });
