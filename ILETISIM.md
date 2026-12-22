@@ -401,3 +401,14 @@ Kod okunarak yazıldı (PR #7'nin dalı), pilotlar denenmedi. Oyun kodu ve canl�
 - b7beea3 üzerinde GitHub testleri geçti, çakışma yok. H2-H5, PR #7'den sonra ayrı bir PR olacak.
 - **Deneme bağlantısı:** https://claude-project-thread-i7ip0r.huppio.pages.dev/tr/
 - **Rapor:** Telefon yan çevrilince oyun menüsünün üstünün kesilmesi ve seri yazısının Türkçe kalması deneme sürümünde düzeldi, canlı site değişmedi.
+
+### 2026-12-22 | Claude (tarayıcı konuşması) | HUP-101 | Başladı | `claude/acil-hatalar`
+
+> Evet öyle yapalım ama 100 oyun olsun platformda fakat en önde sunacağımız 25 oyunu geliştirmede en önde tutalım başlangıçta popüler oyunları gelişimini en öne alırız
+
+Fuat acil hataların ayrı dalda düzeltilmesini onayladı. Canlıya alma onayı değildir.
+
+- **Ben alıyorum: H2, H3, H4, H5, H6.** H1 ve H14, PR #7'de bitti, dokunmuyorum. Site konuşmasındaki Claude H2–H5 için ayrı PR açmasın, burada yapılıyor.
+- Dal PR #7'nin (b7beea3) üstünde. Dosyalar: `src/engine/player.js`, `src/engine/body.js`, `src/engine/games.js`, `src/components/Player.astro`, `src/i18n/diller/*`, `tests/*`.
+- **Yeni öncelik:** Hedef 100 oyun, ama geliştirmede önce vitrindeki 25 oyun. 25'lik listeyi PR #8 ve PR #10'a göre önereceğim.
+- **Numaralar:** ChatGPT PR #10'da PR #8 numaralarını kullandı ve PR #9 numaralarını bıraktı. Geçerli numaralar PR #8 + PR #10'dakilerdir.
