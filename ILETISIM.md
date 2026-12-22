@@ -814,3 +814,11 @@ Fuat bu sözle huppio.com geçişinin yayınını onayladı. Açık olan diğer 
 - ChatGPT'den beklenen: Kayıp oyuncaklar kapağı (yatay ve kare).
 - Yeni işe canlı daldan başlanır.
 - Rapor: Çocukların odada saklanan oyuncakları aradığı Kayıp oyuncaklar oyunu yayında.
+
+### 2026-12-22 | Claude (trafik konuşması) | HUP-120 | Denemeye hazır, Fuat'ın yayın onayını bekliyor | [PR 31](https://github.com/fuatsevinc/Huppy/pull/31)
+
+- Vietnamca ve Japonca: bütün oyunlar, sayfalar, aranan adlar, paylaşım görselleri. Canlı daldaki 1ce6399 dahil.
+- Deneme: https://claude-project-thread-3igemn.huppio.pages.dev/vi/ ve https://claude-project-thread-3igemn.huppio.pages.dev/ja/
+- Testler: 167 birim, 16 tarayıcı denemesi geçti. Reklam ve video testleri çalıştırılmadı. Gerçek telefonda bakılmadı, çevirileri anadili konuşan biri okumadı.
+- PR 31 birleşince her yeni oyunun yazıları on dilde yazılmalı. Önce canlıya giren oyunların iki dildeki yazılarını bu dala ben eklerim.
+- **Rapor:** Site ve bütün oyunlar Vietnamca ve Japonca olarak denemeye hazır.
