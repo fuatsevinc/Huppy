@@ -2,6 +2,11 @@
 import { sprite } from '../engine/games.js';
 
 export const scenes = {
+  sax: ['#ad57ea','#311261','saksafon'],
+  trumpet: ['#20d6da','#054574','trompet'],
+  guitar: ['#ed5ca6','#571345','gitar'],
+  violin: ['#476dff','#21094e','keman'],
+  beat: ['#8244ee','#19063d','nota'],
   kick:   ['#1ea7ff','#132e9b','futbol'],
   keeper: ['#39d8fa','#224dcb','futbol eldiven'],
   dodge:  ['#ac66ff','#4223a0','engel'],
@@ -96,6 +101,54 @@ export function paint(ctx, id, time, target) {
     line('#ffffffaa',1,0,77,100,77);
   }
   switch(id) {
+    case 'sax':
+    case 'trumpet':
+    case 'guitar':
+    case 'violin': {
+      const wind = id==='sax'||id==='trumpet';
+      const brass = id==='trumpet';
+      const tilt = id==='guitar' ? .85 : id==='violin' ? .38 : -.16;
+      const keys = brass ? 3 : 6;
+      // The overlays share the instrument's local coordinate system.
+      x.save();
+      x.translate(48,47+2*beat);
+      x.rotate(tilt+.07*swing);
+      draw(scenes[id][2],0,0,105);
+      if(wind){
+        const index=Math.min(keys-1, Math.floor((target?target.x/100:t)*keys));
+        const u=brass?-13+index*8:-1;
+        const v=brass?-16:-20+index*8.6;
+        oval('#fffa92',u,v,3.8);
+        oval('#fff',u-.5,v-.6,2);
+      }else if(id==='violin'){
+        const u=12*swing;
+        line('#6c2919',2.4,-32+u,13,31+u,3);
+        line('#ffefce',1.3,-32+u,15,31+u,5);
+      }else{
+        const strum=target?(target.x-50)*.4:10*sin(3*a);
+        for(let i=-1;i<=1;i++) line('#fff8d5',.55,i*2,-24,i*2+.8*sin(7*a),27);
+        oval('#2cf8f5',strum,14,4,3);
+      }
+      x.restore();
+      for(let j=0;j<3;j++){
+        const f=(t+j/3)%1;
+        x.globalAlpha=sin(f*Math.PI);
+        note(j===1?10+3*swing:79+6*sin(6*f),68-60*f,j===1?'white':'#ffed68');
+      }
+      x.globalAlpha=1;
+      break;
+    }
+    case 'beat': {
+      const colors=['#fa5bb4','#54fff2','#98fa54','#ffc655'];
+      colors.forEach((color,j)=>{
+        const u=17+22*j, f=(t*2+j*.25)%1;
+        line('#ffffff49',1,u,6,u,78);
+        box(color,u-9,73,18,5);
+        draw('nota',u,6+64*f,20+6*f,.15*swing);
+        if(f>.82) spark(u,70,7*(f-.82)/.18);
+      });
+      break;
+    }
     case 'kick': {
       oval('#13326d55',36,81,23,3);
       kid(32,59,max(0,beat),0,3*swing);

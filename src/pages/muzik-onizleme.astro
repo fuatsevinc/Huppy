@@ -1,0 +1,48 @@
+---
+const games = [
+ ['sax','saksafon','Saksafon'], ['trumpet','trompet','Trompet'],
+ ['guitar','hava-gitari','Hava gitarı'], ['violin','keman','Keman'],
+ ['beat','ritim-yagmuru','Ritim yağmuru']
+];
+---
+<!doctype html>
+<html lang="tr"><head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
+<meta name="robots" content="noindex,nofollow"/>
+<title>Huppio · Müzik oyunları tasarım önizlemesi</title>
+</head>
+<body>
+<header><img width="156" height="52" src="/huppio/logo.webp" alt="Huppio"/>
+<button id="motion" hidden>Hareketi durdur</button></header>
+<main>
+<h1>Müzik sahnesi</h1>
+<p>Kapak ve hareketli kart önizlemesi. Kartlara dokunarak kare kapağı açabilirsin.</p>
+<div class="grid">
+{games.map(([id,slug,title])=><article>
+  <img class="cover" width="720" height="480" src={'/kapaklar/'+slug+'.webp'} alt=""/>
+  <div class="strip"><h2>{title}</h2>
+  <a href={'/kapaklar/'+slug+'-kare.webp'} aria-label={title+' kare kapağı'}>
+    <img data-game={id} width="120" height="120" src={'/kapaklar/'+slug+'-kare.webp'} alt=""/>
+  </a></div>
+</article>)}
+</div></main>
+<script>import '../scripts/previews.js';</script>
+</body></html>
+<style is:global>
+*{box-sizing:border-box}
+body{margin:0 auto;width:min(1140px,93%);background:#f4f1ff;color:#241842;font:16px system-ui;padding:20px 0 56px}
+header,.strip{display:flex;align-items:center;justify-content:space-between;gap:8px}
+button{color:white;background:#42199e;border:none;border-radius:28px;padding:14px;font-weight:bold;cursor:pointer}
+header img{max-width:45%;height:auto}
+h1{font-size:clamp(34px,5vw,62px);letter-spacing:-.05em;margin:28px 0 0}
+p{margin:6px 0 28px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(310px,100%),1fr));gap:20px}
+article{background:white;border-radius:24px;padding:10px;box-shadow:0 6px 18px #3d188811}
+img,canvas{display:block;border-radius:16px}
+.cover{width:100%;height:auto}
+.strip{padding:10px 0 0 8px}
+a{position:relative}
+canvas{position:absolute;inset:0;width:100%;height:auto}
+.still canvas{display:none}
+h2{font-size:clamp(18px,2vw,24px)}
+</style>
