@@ -444,3 +444,40 @@ test('üçlü sıra: robot kurala uyar, kolay robot çoğunlukla yenilir, zor ro
 test('üçlü sıra: kamerada üstünden geçmek taş koymaz, durmak koyar; dönünce maç sürer', () => {
   const g = new Game('row', 1280, 720, null, { mode: 'kolay' }), h = { hs: 90, l: Array.from({ length: 21 }, () => ({ x: 20, y: 700 })) }; g.wait = 0; g.update(1 / 60, [h]); const S = g.rowSpots(); for (let i = 0; i < 50; i++) { h.l[8] = { x: i * 26, y: S[4].y }; g.update(1 / 60, [h]); } assert.ok(g.row_.B.every(v => v === null)); h.l[8] = { x: S[4].x, y: S[4].y }; for (let i = 0; i < 40; i++) g.update(1 / 60, [h]); assert.equal(g.row_.B[4], 0); assert.equal(g.turned(390, 844).row_, g.row_);
 });
+
+// --- Hava hokeyi ---
+const icer = (mode, W = 1280, H = 720, touch = true) => { const g = new Game('hockey', W, H, null, { touch, mode }), t = new Touch(); g.wait = 0; const step = (n = 1) => { for (let i = 0; i < n && !g.over; i++) g.update(1 / 60, t.hands(g, 1 / 60)); }; step(1); return { g, t, step, Q: g.hockey_ }; };
+
+test('hava hokeyi: masa her ekrana sığar, disk masadan çıkmaz, tokmak kendi yarısında kalır', () => {
+  for (const [W, H] of [[1280, 720], [844, 390], [640, 1280], [390, 844], [640, 480]]) for (const mode of ['zor', 'cift', 'iki']) {
+    const { g, t, step, Q } = icer(mode, W, H), P = g.hockeyPlace(); assert.ok(P.x > 0 && P.x + P.w < W && P.y > P.chips.y + Math.min(W, H) * .066 && P.y + P.h < H * .92, `${W}x${H}`); t.press(1, W / 2, H / 2); t.press(2, W / 3, H / 3);
+    for (let i = 0; i < 1500 && !g.over; i++) { t.move(1, Math.random() * W, Math.random() * H); if (i % 7 === 0) t.move(2, Math.random() * W, Math.random() * H); step(); for (const p of Q.pucks) assert.ok(p.v > .05 && p.v < .95 && p.u > -.06 && p.u < P.L + .06 && Math.hypot(p.vu, p.vv) < 2.6, `${W}x${H} ${mode} ${JSON.stringify(p)}`); assert.ok(Q.mallets[0].u < P.L / 2 + .1 && Q.mallets[1].u > P.L / 2 - .1); }
+  }
+});
+
+test('hava hokeyi: vurulan disk karşıya gider, gol sayılır, disk golü yiyenin önüne konur', () => {
+  const { g, step, Q } = icer('iki'), p = Q.pucks[0]; Object.assign(p, { wait: 0, u: .6, v: .5, vu: 0, vv: 0 }); Object.assign(Q.mallets[1], { v: .1 }); const at = g.hockeyPlace().at(.75, .5), h = { hs: 90, tap: false, l: Array.from({ length: 21 }, () => ({ ...at })) }; for (let i = 0; i < 90 && !Q.wins[0]; i++) g.update(1 / 60, [h]); assert.deepEqual(Q.wins, [1, 0]); assert.ok(p.u > Q.L / 2 && p.wait > 0); assert.equal(g.score, 1); step(1);
+});
+
+test('hava hokeyi: hızlı vuruş diskin içinden geçmez, sıkışan disk kurtulur', () => {
+  const { g, t, step, Q } = icer('iki'), p = Q.pucks[0], P = g.hockeyPlace(); Object.assign(p, { wait: 0, u: .5, v: .5, vu: 0, vv: 0 }); const a = P.at(.1, .5), b = P.at(.9, .5); t.press(1, a.x, a.y); step(20); t.move(1, b.x, b.y); step(6); assert.ok(p.u > Q.mallets[0].u);
+  Object.assign(p, { u: .062, v: .062, vu: 0, vv: 0 }); const c = P.at(0, 0); t.move(1, c.x, c.y); step(60); assert.ok(Math.hypot(p.u - Q.mallets[0].u, p.v - Q.mallets[0].v) > .15); t.clear(); Object.assign(p, { u: .062, v: .062, vu: 0, vv: 0 }); Object.assign(Q.mallets[0], { u: .5, v: .5 }); step(400); assert.ok(p.u > .1 || p.v > .1);
+});
+
+test('hava hokeyi: klavyede iki oyuncu ayrı tokmak götürür, robota karşı iki takım tuş da olur', () => {
+  const { g, t, step, Q } = icer('iki'); const [a, b] = Q.mallets.map(m => m.v); assert.ok(t.key('w', true, g) && t.key('ArrowDown', true, g)); step(10); assert.ok(Q.mallets[0].v < a - .05 && Q.mallets[1].v > b + .05); assert.equal(t.cur, null);
+  const s = icer('kolay', 390, 844), u = s.Q.mallets[0].u; s.t.key('ArrowUp', true, s.g); s.step(10); assert.ok(s.Q.mallets[0].u > u + .05);
+});
+
+test('hava hokeyi: maç hep biter, robotlar yenilebilir, zor robot daha iyidir; oynamayan yenilir', () => {
+  const play = (mode, idle) => {
+    const { g, t, step, Q } = icer(mode), P = g.hockeyPlace(), m = Q.mallets[0]; let n = 0, u = .25, v = .5, off = 0, p; if (!idle) t.press(1, 100, 300);
+    // Yapay oyuncu yavaş bir çocuk gibidir: diski yarım saniyede bir görür, eli ağırdır, nişanı şaşar.
+    while (!g.over && n < 60 * 1800) { if (!idle) { if (n % 30 === 0) { off = (Math.random() - .5) * .8; p = { ...Q.pucks.toSorted((a, b) => a.u - b.u)[0] }; } p.u += p.vu / 60; p.v += p.vv / 60; let gu = .28, gv = .5 + (p.v - .5) * .6; if (p.u < P.L / 2 && p.wait <= 0) { if (p.u < m.u) { gu = .1; gv = p.v + (p.v > .5 ? -.2 : .2); } else if (p.vu > -.9) { const to = .5 + off * 2, q = Math.hypot(P.L - p.u, to - p.v); gu = p.u - (P.L - p.u) / q * .05; gv = p.v - (to - p.v) / q * .08 + off * .3; } } const d = Math.hypot(gu - u, gv - v) || 1, s = Math.min(1, .6 / 60 / d); u += (gu - u) * s; v += (gv - v) * s; const at = P.at(u, v); t.move(1, at.x, at.y); } step(); n++; }
+    assert.ok(g.over, `${mode} ${idle} bitmedi ${Q.wins}`); assert.equal(Math.max(...Q.wins), 5); return Q.wins[0] > Q.wins[1];
+  };
+  const rate = {}; for (const mode of ['kolay', 'zor', 'cift']) { rate[mode] = Array.from({ length: 40 }, () => play(mode)).filter(Boolean).length / 40; assert.ok(Array.from({ length: 5 }, () => play(mode, true)).filter(Boolean).length < 3, mode); }
+  assert.ok(rate.kolay > .8 && rate.cift > .2 && rate.zor < rate.kolay && rate.zor > .05, JSON.stringify(rate));
+});
+
+test('hava hokeyi: ekran dönünce maç sürer', () => { const { g, Q } = icer('kolay'); Q.wins = [2, 1]; const d = g.turned(390, 844); d.wait = 0; d.update(1 / 60, []); assert.deepEqual(d.hockey_.wins, [2, 1]); const L = d.hockeyPlace().L; for (const o of [...d.hockey_.pucks, ...d.hockey_.mallets]) assert.ok(o.u > 0 && o.u < L); });

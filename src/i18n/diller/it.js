@@ -64,6 +64,7 @@ export default {
       seek: 'Trova nella stanza il giocattolo della carta e toccalo',
       pairs: 'Gira due carte: se sono uguali, sono tue',
       row: 'Tocca una casella vuota e metti tre pedine in fila',
+      hockey: 'Trascina la tua manopola e manda il disco nell’altra porta',
       simon: 'Tocca i colori nello stesso ordine',
       rps: 'Tocca sasso, carta o forbici',
       beat: 'Tocca l’anello quando arriva la pallina',
@@ -93,6 +94,7 @@ export default {
     songs: { jingle: 'Jingle Bells', nese: 'Inno alla gioia', yildiz: 'Brilla, brilla la stellina', saints: 'When the Saints', elise: 'Per Elisa', turk: 'Marcia turca', cancan: 'Can-can', jacques: 'Fra Martino' },
     alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
     versions: {
+      hockey: { kolay: 'Robot facile', zor: 'Robot difficile', cift: 'Due dischi', iki: 'In due' },
       row: { kolay: 'Robot facile', zor: 'Robot difficile', kayan: 'Pedine mobili', iki: 'In due' },
       pairs: { resim: 'Figure', sayi: 'Numeri', robot: 'Contro il robot', iki: 'In due' },
       seek: { bul: 'Cerca', golge: 'Dall’ombra', dolap: 'Apri le ante', fener: 'Torcia' },
@@ -285,6 +287,12 @@ export default {
       about: 'A turno si mette una pedina su un tabellone di nove caselle. Chi ne allinea tre vince il turno. Gioca contro il robot o con un amico; con le pedine mobili nessuno ne ha più di tre sul tabellone.',
       steps: ['Scegli l’avversario: robot facile, robot difficile, pedine mobili o in due.', 'Quando tocca a te, tieni l’indice per un momento su una casella vuota. Senza fotocamera basta toccarla.', 'Allinea tre delle tue pedine in riga, in colonna o in diagonale.', 'Chi vince tre turni chiude la partita; i turni sono al massimo cinque.'],
       tips: ['Se l’avversario ne ha due in fila, blocca la terza casella.', 'La casella al centro fa parte di più file: pensaci per prima.', 'Con le pedine mobili, la quarta toglie la più vecchia. Attento a quella che lampeggia.', 'Anche il robot difficile ogni tanto sbaglia: approfittane.'],
+    },
+    hockey: {
+      name: 'Air hockey', how: 'Manda il disco nell’altra porta con la mano',
+      about: 'Colpisci con la tua manopola il disco che scivola, mandalo nell’altra porta e proteggi la tua. Gioca contro il robot o con un amico sullo stesso schermo. Vince chi segna per primo cinque gol.',
+      steps: ['Scegli una versione: robot facile, robot difficile, due dischi o in due.', 'Muovi la mano e la manopola blu ti segue. Senza fotocamera, spostala con il dito, il mouse o le frecce.', 'Manda il disco nell’altra porta. La tua manopola resta nella tua metà.', 'In due, ognuno guida la manopola della propria metà.'],
+      tips: ['Aspetta un po’ davanti alla porta per difenderla meglio.', 'Fai rimbalzare il disco sul bordo per superare il robot.', 'Più colpisci veloce, più il disco corre.', 'In due su una tastiera: W, A, S, D a sinistra, le frecce a destra.'],
     },
     simon: {
       name: 'Memoria dei colori', how: 'Ripeti i colori nello stesso ordine',

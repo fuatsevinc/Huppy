@@ -64,6 +64,7 @@ export default {
       seek: 'Busca en la habitación el juguete de la tarjeta y tócalo',
       pairs: 'Da la vuelta a dos cartas; si son iguales, son tuyas',
       row: 'Toca una casilla vacía y pon tres en línea',
+      hockey: 'Arrastra tu mazo y manda el disco a la otra portería',
       simon: 'Toca los colores en el mismo orden',
       rps: 'Toca piedra, papel o tijera',
       beat: 'Toca el aro cuando llegue la bola',
@@ -93,6 +94,7 @@ export default {
     songs: { jingle: 'Jingle Bells', nese: 'Himno de la alegría', yildiz: 'Estrellita', saints: 'When the Saints', elise: 'Para Elisa', turk: 'Marcha turca', cancan: 'Cancán', jacques: 'Frère Jacques' },
     alphabet: 'ABCDEFGHIJKLMNÑOPQRSTUVWXYZ',
     versions: {
+      hockey: { kolay: 'Robot fácil', zor: 'Robot difícil', cift: 'Dos discos', iki: 'Dos jugadores' },
       row: { kolay: 'Robot fácil', zor: 'Robot difícil', kayan: 'Fichas que se mueven', iki: 'Dos jugadores' },
       pairs: { resim: 'Dibujos', sayi: 'Números', robot: 'Contra el robot', iki: 'Dos jugadores' },
       seek: { bul: 'Buscar', golge: 'Por su sombra', dolap: 'Abrir puertas', fener: 'Linterna' },
@@ -285,6 +287,12 @@ export default {
       about: 'Los jugadores ponen fichas por turnos en un tablero de nueve casillas. Quien alinea tres gana la ronda. Juega contra el robot o con un amigo; con fichas que se mueven, nadie tiene más de tres en el tablero.',
       steps: ['Elige rival: robot fácil, robot difícil, fichas que se mueven o dos jugadores.', 'Cuando sea tu turno, deja el índice un momento sobre una casilla vacía. Sin cámara basta con tocarla.', 'Alinea tres fichas en fila, en columna o en diagonal.', 'Quien gane tres rondas termina la partida; hay cinco rondas como máximo.'],
       tips: ['Si tu rival tiene dos en línea, tapa la tercera casilla.', 'La casilla del centro forma parte de más líneas: piensa primero en ella.', 'Con fichas que se mueven, la cuarta quita la más antigua. Fíjate en la que parpadea.', 'El robot difícil también se equivoca a veces: aprovecha.'],
+    },
+    hockey: {
+      name: 'Hockey de aire', how: 'Manda el disco a la otra portería con la mano',
+      about: 'Golpea con tu mazo el disco que se desliza, mételo en la otra portería y protege la tuya. Juega contra el robot o con un amigo en la misma pantalla. Gana quien marque primero cinco goles.',
+      steps: ['Elige una versión: robot fácil, robot difícil, dos discos o dos jugadores.', 'Mueve la mano y el mazo azul te sigue. Sin cámara, muévelo con el dedo, el ratón o las flechas.', 'Mete el disco en la otra portería. Tu mazo no sale de tu mitad.', 'Con dos jugadores, cada uno controla el mazo de su mitad.'],
+      tips: ['Espera un poco por delante de tu portería para defenderla mejor.', 'Haz rebotar el disco en el borde para superar al robot.', 'Cuanto más rápido golpees, más rápido irá el disco.', 'Dos jugadores en un teclado: W, A, S, D a la izquierda y las flechas a la derecha.'],
     },
     simon: {
       name: 'Memoria de colores', how: 'Repite los colores en el mismo orden',

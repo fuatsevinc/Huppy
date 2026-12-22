@@ -64,6 +64,7 @@ export default {
       seek: 'Finde das Spielzeug auf der Karte im Zimmer und tippe darauf',
       pairs: 'Decke zwei Karten auf, gleiche Karten gehören dir',
       row: 'Tippe auf ein freies Feld und bringe drei in eine Reihe',
+      hockey: 'Zieh deinen Schläger und schieß den Puck ins andere Tor',
       simon: 'Tippe die Farben in derselben Reihenfolge an',
       rps: 'Tippe auf Stein, Papier oder Schere',
       beat: 'Tippe auf den Ring, wenn die Kugel ankommt',
@@ -93,6 +94,7 @@ export default {
     songs: { jingle: 'Jingle Bells', nese: 'Ode an die Freude', yildiz: 'Funkel, funkel, kleiner Stern', saints: 'When the Saints', elise: 'Für Elise', turk: 'Türkischer Marsch', cancan: 'Cancan', jacques: 'Bruder Jakob' },
     alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZÄÖÜ',
     versions: {
+      hockey: { kolay: 'Leichter Roboter', zor: 'Schwerer Roboter', cift: 'Zwei Pucks', iki: 'Zu zweit' },
       row: { kolay: 'Leichter Roboter', zor: 'Schwerer Roboter', kayan: 'Wandernde Steine', iki: 'Zu zweit' },
       pairs: { resim: 'Bilder', sayi: 'Zahlen', robot: 'Gegen den Roboter', iki: 'Zu zweit' },
       seek: { bul: 'Suchen', golge: 'Schatten', dolap: 'Türen öffnen', fener: 'Taschenlampe' },
@@ -285,6 +287,12 @@ export default {
       about: 'Auf neun Felder werden abwechselnd Steine gelegt. Wer drei in eine Reihe bringt, gewinnt die Runde. Spiel gegen den Roboter oder zu zweit; bei wandernden Steinen hat jeder höchstens drei auf dem Brett.',
       steps: ['Wähle deinen Gegner: leichter Roboter, schwerer Roboter, wandernde Steine oder zu zweit.', 'Bist du dran, halte den Zeigefinger kurz auf ein freies Feld. Ohne Kamera reicht ein Tippen.', 'Bringe drei deiner Steine waagerecht, senkrecht oder schräg in eine Reihe.', 'Wer drei Runden gewinnt, beendet das Spiel. Es gibt höchstens fünf Runden.'],
       tips: ['Hat dein Gegner zwei in einer Reihe, besetze das dritte Feld.', 'Das mittlere Feld gehört zu den meisten Reihen, denk zuerst daran.', 'Bei wandernden Steinen verschwindet mit dem vierten dein ältester Stein. Achte auf den blinkenden.', 'Auch der schwere Roboter irrt sich manchmal. Nutze die Chance.'],
+    },
+    hockey: {
+      name: 'Airhockey', how: 'Schieß den Puck mit der Hand ins andere Tor',
+      about: 'Triff den gleitenden Puck mit deinem Schläger, bring ihn ins andere Tor und schütze dein eigenes. Spiel gegen den Roboter oder zu zweit auf einem Bildschirm. Wer zuerst fünf Tore schießt, gewinnt.',
+      steps: ['Wähle eine Variante: leichter Roboter, schwerer Roboter, zwei Pucks oder zu zweit.', 'Beweg deine Hand, der blaue Schläger folgt dir. Ohne Kamera bewegst du ihn mit Finger, Maus oder Pfeiltasten.', 'Schieß den Puck ins andere Tor. Dein Schläger bleibt in deiner Hälfte.', 'Zu zweit steuert jeder den Schläger in der eigenen Hälfte.'],
+      tips: ['Warte ein Stück vor deinem Tor, dann hältst du mehr.', 'Spiel den Puck über die Bande am Roboter vorbei.', 'Je schneller du schlägst, desto schneller ist der Puck.', 'Zu zweit an einer Tastatur: links W, A, S, D, rechts die Pfeiltasten.'],
     },
     simon: {
       name: 'Farben merken', how: 'Wiederhol die Farben in der gleichen Reihenfolge',

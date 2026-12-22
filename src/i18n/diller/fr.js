@@ -64,6 +64,7 @@ export default {
       seek: 'Trouve dans la chambre le jouet de la carte et touche-le',
       pairs: 'Retourne deux cartes : si elles sont pareilles, elles sont à toi',
       row: 'Touche une case vide et aligne trois pions',
+      hockey: 'Fais glisser ton maillet et envoie le palet dans l’autre but',
       simon: 'Touche les couleurs dans le même ordre',
       rps: 'Touche pierre, feuille ou ciseaux',
       beat: 'Touche l’anneau quand la boule arrive',
@@ -93,6 +94,7 @@ export default {
     songs: { jingle: 'Jingle Bells', nese: 'Hymne à la joie', yildiz: 'Ah ! vous dirai-je, maman', saints: 'When the Saints', elise: 'La Lettre à Élise', turk: 'Marche turque', cancan: 'Cancan', jacques: 'Frère Jacques' },
     alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
     versions: {
+      hockey: { kolay: 'Robot facile', zor: 'Robot difficile', cift: 'Deux palets', iki: 'À deux' },
       row: { kolay: 'Robot facile', zor: 'Robot difficile', kayan: 'Pions mobiles', iki: 'À deux' },
       pairs: { resim: 'Images', sayi: 'Nombres', robot: 'Contre le robot', iki: 'À deux' },
       seek: { bul: 'Chercher', golge: 'Ombre', dolap: 'Ouvrir les portes', fener: 'Lampe de poche' },
@@ -285,6 +287,12 @@ export default {
       about: 'Chacun pose un pion à son tour sur un plateau de neuf cases. Celui qui en aligne trois gagne la manche. Joue contre le robot ou avec un ami ; avec les pions mobiles, personne n’en a plus de trois sur le plateau.',
       steps: ['Choisis ton adversaire : robot facile, robot difficile, pions mobiles ou à deux.', 'Quand c’est ton tour, garde l’index un instant sur une case vide. Sans caméra, il suffit de la toucher.', 'Aligne trois de tes pions en ligne, en colonne ou en diagonale.', 'Le premier à gagner trois manches termine la partie, en cinq manches au plus.'],
       tips: ['Si ton adversaire a deux pions alignés, bloque la troisième case.', 'La case du milieu fait partie du plus grand nombre de lignes : pense-y d’abord.', 'Avec les pions mobiles, le quatrième fait partir ton plus ancien. Surveille le pion qui clignote.', 'Même le robot difficile se trompe parfois : saisis ta chance.'],
+    },
+    hockey: {
+      name: 'Air hockey', how: 'Envoie le palet dans l’autre but avec ta main',
+      about: 'Frappe le palet qui glisse avec ton maillet, mets-le dans l’autre but et protège le tien. Joue contre le robot ou avec un ami sur le même écran. Le premier à marquer cinq buts gagne.',
+      steps: ['Choisis une version : robot facile, robot difficile, deux palets ou à deux.', 'Bouge la main, le maillet bleu te suit. Sans caméra, déplace-le avec le doigt, la souris ou les flèches.', 'Envoie le palet dans l’autre but. Ton maillet reste dans ta moitié.', 'À deux, chacun dirige le maillet de sa moitié.'],
+      tips: ['Attends un peu devant ton but pour mieux le protéger.', 'Fais rebondir le palet sur le bord pour passer le robot.', 'Plus tu frappes vite, plus le palet va vite.', 'À deux sur un clavier : W, A, S, D à gauche, les flèches à droite.'],
     },
     simon: {
       name: 'Mémoire des couleurs', how: 'Répète les couleurs dans le même ordre',

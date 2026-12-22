@@ -64,6 +64,7 @@ export default {
       seek: 'Tìm món đồ chơi trên thẻ ở trong phòng rồi chạm vào nó',
       pairs: 'Lật hai thẻ, nếu giống nhau thì là của bạn',
       row: 'Chạm vào ô trống và xếp ba quân thẳng hàng',
+      hockey: 'Kéo tay cầm của bạn và đưa đĩa vào khung thành bên kia',
       simon: 'Chạm vào các màu theo đúng thứ tự',
       rps: 'Chạm vào búa, bao hoặc kéo',
       beat: 'Chạm vào vòng tròn khi bóng rơi tới',
@@ -93,6 +94,7 @@ export default {
     songs: { jingle: 'Jingle Bells', nese: 'Khúc hoan ca', yildiz: 'Twinkle, Twinkle, Little Star', saints: 'When the Saints', elise: 'Für Elise', turk: 'Hành khúc Thổ Nhĩ Kỳ', cancan: 'Can-can', jacques: 'Frère Jacques' },
     alphabet: 'AĂÂBCDĐEÊGHIKLMNOÔƠPQRSTUƯVXY',
     versions: {
+      hockey: { kolay: 'Robot dễ', zor: 'Robot khó', cift: 'Hai đĩa', iki: 'Hai người' },
       row: { kolay: 'Robot dễ', zor: 'Robot khó', kayan: 'Quân di chuyển', iki: 'Hai người' },
       pairs: { resim: 'Hình ảnh', sayi: 'Số', robot: 'Đấu với robot', iki: 'Hai người' },
       seek: { bul: 'Tìm đồ chơi', golge: 'Tìm theo bóng', dolap: 'Mở cửa tủ', fener: 'Đèn pin' },
@@ -285,6 +287,12 @@ export default {
       about: 'Người chơi lần lượt đặt quân lên bàn cờ chín ô. Ai xếp được ba quân thẳng hàng sẽ thắng ván. Hãy đấu với robot hoặc với bạn bè; ở kiểu quân di chuyển, mỗi người chỉ có tối đa ba quân trên bàn.',
       steps: ['Chọn đối thủ: robot dễ, robot khó, quân di chuyển hoặc hai người.', 'Đến lượt mình, hãy giữ ngón trỏ trên một ô trống trong giây lát. Khi chơi không dùng camera, chỉ cần chạm.', 'Xếp ba quân của bạn theo hàng ngang, hàng dọc hoặc đường chéo.', 'Ai thắng ba ván trước thì kết thúc trận, tối đa năm ván.'],
       tips: ['Nếu đối thủ có hai quân thẳng hàng, hãy chặn ô thứ ba.', 'Ô ở giữa nằm trên nhiều đường nhất, hãy nghĩ đến nó trước.', 'Ở kiểu quân di chuyển, khi đặt quân thứ tư thì quân cũ nhất biến mất. Hãy chú ý quân đang nhấp nháy.', 'Robot khó đôi khi cũng nhầm, đừng bỏ lỡ cơ hội.'],
+    },
+    hockey: {
+      name: 'Khúc côn cầu trên bàn', how: 'Dùng tay đưa đĩa vào khung thành bên kia',
+      about: 'Dùng tay cầm đánh chiếc đĩa đang trượt vào khung thành bên kia và bảo vệ khung thành của mình. Hãy đấu với robot hoặc chơi với bạn trên cùng một màn hình. Ai ghi năm bàn trước sẽ thắng.',
+      steps: ['Chọn kiểu chơi: robot dễ, robot khó, hai đĩa hoặc hai người.', 'Di chuyển bàn tay, tay cầm màu xanh sẽ đi theo. Khi không dùng camera, hãy di chuyển bằng ngón tay, chuột hoặc phím mũi tên.', 'Đánh đĩa vào khung thành bên kia. Tay cầm của bạn chỉ ở trong nửa bàn của mình.', 'Khi chơi hai người, mỗi người điều khiển tay cầm ở nửa bàn của mình.'],
+      tips: ['Hãy đứng chờ phía trước khung thành một chút để giữ tốt hơn.', 'Cho đĩa bật vào thành bàn để vượt qua robot.', 'Bạn đánh càng nhanh thì đĩa đi càng nhanh.', 'Hai người chung một bàn phím: bên trái dùng W, A, S, D, bên phải dùng phím mũi tên.'],
     },
     simon: {
       name: 'Nhớ màu sắc', how: 'Lặp lại các màu theo đúng thứ tự',

@@ -66,6 +66,7 @@ export default {
       seek: 'Karttaki oyuncağı odada bul ve ona dokun',
       pairs: 'İki kart aç, aynıysa senin olur',
       row: 'Boş bir kareye dokun, üç taşını yan yana getir',
+      hockey: 'Tokmağını sürükle, diski karşı kaleye at',
       simon: 'Yanan renklere aynı sırayla dokun',
       rps: 'Taşa, kağıda ya da makasa dokun',
       beat: 'Top halkaya gelince halkaya dokun',
@@ -95,6 +96,7 @@ export default {
     songs: { jingle: 'Jingle Bells', nese: 'Neşeye övgü', yildiz: 'Küçük yıldız', saints: 'When the Saints', elise: 'Für Elise', turk: 'Türk Marşı', cancan: 'Kankan', jacques: 'Frère Jacques' },
     alphabet: 'ABCÇDEFGĞHIİJKLMNOÖPRSŞTUÜVYZ',
     versions: {
+      hockey: { kolay: 'Kolay robot', zor: 'Zor robot', cift: 'İki disk', iki: 'İki kişi' },
       row: { kolay: 'Kolay robot', zor: 'Zor robot', kayan: 'Kayan taşlar', iki: 'İki kişi' },
       pairs: { resim: 'Resimler', sayi: 'Sayılar', robot: 'Robota karşı', iki: 'İki kişi' },
       seek: { bul: 'Bul', golge: 'Gölgesinden bul', dolap: 'Dolapları aç', fener: 'El feneri' },
@@ -287,6 +289,12 @@ export default {
       about: 'Dokuz kareli tahtaya sırayla taş konur. Üç taşını aynı sıraya dizen eli kazanır. Robota karşı ya da bir arkadaşınla oyna; kayan taşlarda herkesin en çok üç taşı olur.',
       steps: ['Rakibini seç: kolay robot, zor robot, kayan taşlar ya da iki kişi.', 'Sıra sendeyken işaret parmağını boş bir karenin üstünde kısa süre tut. Kamerasız oynarken dokunman yeter.', 'Üç taşını yan yana, alt alta ya da çapraz diz.', 'Üç el kazanan maçı bitirir, en çok beş el oynanır.'],
       tips: ['Rakibin iki taşı yan yanaysa üçüncü kareyi kapat.', 'Ortadaki kare en çok sıraya girer, boşsa orayı düşün.', 'Kayan taşlarda dördüncü taşı koyunca en eski taşın kalkar; yanıp sönen taşa dikkat et.', 'Zor robot da arada bir yanılır, fırsatı kaçırma.'],
+    },
+    hockey: {
+      name: 'Hava hokeyi', how: 'Elinle diski karşı kaleye yolla',
+      about: 'Masanın üstünde kayan diske tokmağınla vur, karşı kaleye sok ve kendi kaleni koru. Robota karşı ya da aynı ekranda bir arkadaşınla oyna. Beş gol atan maçı kazanır.',
+      steps: ['Sürümü seç: kolay robot, zor robot, iki disk ya da iki kişi.', 'Elini gezdir, mavi tokmak seni izler. Kamerasız oynarken tokmağı parmağınla, fareyle ya da ok tuşlarıyla götür.', 'Diske vur ve karşı kaleye sok. Tokmağın kendi yarından çıkamaz.', 'İki kişi oynarken her oyuncu kendi yarısındaki tokmağı tutar.'],
+      tips: ['Gol yememek için kalenin biraz önünde bekle.', 'Diski kenara çarptırarak robotun arkasına yolla.', 'Hızlı vurursan disk de hızlı gider.', 'Aynı klavyede iki kişi: soldaki W, A, S, D, sağdaki ok tuşları.'],
     },
     simon: {
       name: 'Renk hafızası', how: 'Yanan renkleri aynı sırayla tekrarla',
