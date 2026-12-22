@@ -54,6 +54,7 @@ export default {
     touch: {
       catch: 'Toca la fruta que cae, pero no la bomba',
       pop: 'Toca los globos para explotarlos',
+      aim: 'Pulsa, apunta y suelta. Toca el globo de abajo para cambiar de color',
       slice: 'Desliza rápido el dedo sobre la fruta',
       ball: 'Toca la pelota por debajo y no la dejes caer',
       mole: 'Toca el topo, pero no el erizo',
@@ -83,6 +84,7 @@ export default {
     modes: '¿Cómo quieres jugar?', version: 'Versión: {name}', film: 'Jugar y grabar', filmEnd: 'Terminar y compartir', bothHands: 'Enseña las dos manos para coger el instrumento', otherHand: 'Enseña también la otra mano', tuneDone: '¡Bravo! Puedes tocarla otra vez', perfect: 'Perfecto', good: 'Bien',
     songs: { jingle: 'Jingle Bells', nese: 'Himno de la alegría', yildiz: 'Estrellita', saints: 'When the Saints', elise: 'Para Elisa', turk: 'Marcha turca', cancan: 'Cancán', jacques: 'Frère Jacques' },
     versions: {
+      aim: { kolay: 'Fácil', orta: 'Media', zor: 'Difícil' },
       sax: { title: 'Tu saxofón', alto: 'Dorado', soprano: 'Plateado, sonido agudo', bariton: 'Morado, sonido grave', serbest: 'Tocar libre', gercek: 'Digitación real' },
       trumpet: { title: 'Tu trompeta', altin: 'Dorada', gumus: 'Plateada, sonido suave', kirmizi: 'Roja, sonido brillante', serbest: 'Tocar libre', gercek: 'Pistones reales' },
       guitar: { title: 'Tu instrumento', akustik: 'Guitarra acústica', elektro: 'Guitarra eléctrica', baglama: 'Baglama', ukulele: 'Ukelele', serbest: 'Tocar acordes', tek: 'Cuerda por cuerda' },
@@ -135,6 +137,12 @@ export default {
       about: 'Los globos suben desde abajo y tú los explotas con la punta de los dedos. Tienes 45 segundos y cada vez van más rápido.',
       steps: ['Ponte delante de la cámara con las manos en la imagen.', 'Toca un globo con la punta de cualquier dedo.', 'Explota todos los que puedas antes de que acabe el tiempo.'],
       tips: ['Los globos dorados con +5 se escapan antes, ve primero a por ellos.', 'Cada quinto globo sin pausa suma 3 puntos.', 'Cuentan los cinco dedos: con la mano abierta llegas a más sitio.', 'Usa las dos manos, una para cada mitad de la pantalla.'],
+    },
+    aim: {
+      name: 'Dispara globos', how: 'Apunta con el dedo y junta tres globos del mismo color',
+      about: 'Arriba cuelgan globos de colores y tú lanzas otro desde abajo. Cuando se tocan al menos tres del mismo color, explotan todos, y los que colgaban de ellos también caen.',
+      steps: ['Elige un nivel: el fácil tiene tres colores y el difícil, cinco.', 'Levanta el dedo y señala adónde quieres lanzar. La línea muestra el camino del globo.', 'Deja el dedo quieto un momento: cuando el aro se llena, sale el globo. Sin cámara, basta con soltar.', 'Junta tres del mismo color. Si los globos pasan la línea discontinua, pierdes una vida.'],
+      tips: ['Haz rebotar el globo en la pared para llegar a los huecos del fondo.', 'Si explotas un grupo de arriba, caen todos los globos que cuelgan de él y cada uno da 2 puntos.', 'Cuando se acaban los puntos blancos de abajo, baja una fila nueva.', 'Sin cámara, toca el lanzador para cambiarlo por el globo siguiente.', 'Cada color tiene su propia forma: fíjate en ellas si confundes los colores.'],
     },
     catch: {
       name: 'Atrapa frutas', how: 'Atrapa la fruta que cae y no toques las bombas',

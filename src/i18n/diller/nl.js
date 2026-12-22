@@ -54,6 +54,7 @@ export default {
     touch: {
       catch: 'Tik op het vallende fruit, maar niet op de bom',
       pop: 'Tik op de ballonnen om ze te laten knallen',
+      aim: 'Druk, richt en laat los. Tik onderaan op de ballon om van kleur te wisselen',
       slice: 'Veeg snel met je vinger over het fruit',
       ball: 'Tik van onderen tegen de bal en laat hem niet vallen',
       mole: 'Tik op de mol, maar niet op de egel',
@@ -83,6 +84,7 @@ export default {
     modes: 'Hoe wil je spelen?', version: 'Versie: {name}', film: 'Spelen en filmen', filmEnd: 'Video stoppen en delen', bothHands: 'Laat beide handen zien en pak het instrument', otherHand: 'Laat ook je andere hand zien', tuneDone: 'Bravo, speel het gerust nog eens', perfect: 'Perfect', good: 'Goed',
     songs: { jingle: 'Jingle Bells', nese: 'Ode aan de vreugde', yildiz: 'Altijd is Kortjakje ziek', saints: 'When the Saints', elise: 'Für Elise', turk: 'Turkse mars', cancan: 'Cancan', jacques: 'Vader Jacob' },
     versions: {
+      aim: { kolay: 'Makkelijk', orta: 'Gemiddeld', zor: 'Moeilijk' },
       sax: { title: 'Jouw saxofoon', alto: 'Goud', soprano: 'Zilver, hoge klank', bariton: 'Paars, lage klank', serbest: 'Vrij spelen', gercek: 'Echte grepen' },
       trumpet: { title: 'Jouw trompet', altin: 'Goud', gumus: 'Zilver, zachte klank', kirmizi: 'Rood, heldere klank', serbest: 'Vrij spelen', gercek: 'Echte ventielen' },
       guitar: { title: 'Jouw instrument', akustik: 'Akoestische gitaar', elektro: 'Elektrische gitaar', baglama: 'Baglama', ukulele: 'Ukelele', serbest: 'Akkoorden spelen', tek: 'Snaar voor snaar' },
@@ -135,6 +137,12 @@ export default {
       about: 'Ballonnen stijgen op van onderen en jij laat ze knappen met je vingertoppen. Je hebt 45 seconden en de ballonnen gaan steeds sneller.',
       steps: ['Ga voor de camera staan met je handen in beeld.', 'Raak een ballon aan met de top van een vinger.', 'Laat zoveel mogelijk ballonnen knappen voordat de tijd om is.'],
       tips: ['Gouden ballonnen met +5 zijn sneller weg, pak die eerst.', 'Elke vijfde ballon zonder pauze geeft 3 punten extra.', 'Al je vijf vingers tellen: met een open hand bereik je meer.', 'Gebruik beide handen, elk voor een helft van het scherm.'],
+    },
+    aim: {
+      name: 'Ballonnen schieten', how: 'Richt met je vinger en breng drie ballonnen van één kleur samen',
+      about: 'Bovenaan hangen gekleurde ballonnen en jij schiet er van onderen een bij. Raken er minstens drie van dezelfde kleur elkaar, dan knappen ze allemaal, en wat eraan hangt valt ook.',
+      steps: ['Kies een niveau: makkelijk heeft drie kleuren, moeilijk vijf.', 'Steek je vinger op en wijs waar je heen wilt schieten. De lijn laat zien waar de ballon naartoe gaat.', 'Houd je vinger even stil. Is de ring vol, dan vliegt de ballon weg. Zonder camera laat je gewoon los.', 'Breng drie dezelfde kleuren samen. Komen de ballonnen over de stippellijn, dan verlies je een leven.'],
+      tips: ['Laat een ballon via de zijkant stuiteren om gaten achterin te bereiken.', 'Knapt er bovenaan een groep, dan vallen alle ballonnen die eronder hangen, voor 2 punten per stuk.', 'Zijn de witte stippen onderaan op, dan komt er een nieuwe rij bij.', 'Zonder camera tik je op de werper om met de volgende ballon te wisselen.', 'Elke kleur heeft een eigen vorm. Kijk naar de vormen als je kleuren moeilijk uit elkaar houdt.'],
     },
     catch: {
       name: 'Fruit vangen', how: 'Vang het fruit met je hand, raak geen bommen aan',

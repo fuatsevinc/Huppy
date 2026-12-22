@@ -78,7 +78,7 @@ export class Game {
   // Ekran dönünce aynı oyunun yeni ölçülerdeki hâli. Konumlar yeniden kurulur, ilerleme taşınır.
   turned(W, H, pick) {
     const g = new Game(this.id, W, H, this.sound, { ...pick, kind: this.kind?.id, mode: this.mode?.id, touch: this.touch });
-    for (const k of ['score', 'lives', 'left', 't', 'clock', 'level', 'series', 'bestSeries', 'lastGood', 'met', 'over', 'endAt', 'record', 'best', 'party', 'ending', 'seq', 'chart', 'stars', 'tune', 'lesson']) if (this[k] !== undefined) g[k] = this[k];
+    for (const k of ['score', 'lives', 'left', 't', 'clock', 'level', 'series', 'bestSeries', 'lastGood', 'met', 'over', 'endAt', 'record', 'best', 'party', 'ending', 'seq', 'chart', 'stars', 'tune', 'lesson', 'board']) if (this[k] !== undefined) g[k] = this[k];
     if (g.seq) { g.show = 0; g.at = 0; g.next = .6; } g.demo = this.demo; if (g.t) { g.wait = 0; g.hold(); } return g;
   }
   how() { return this.touch && T.touch[this.id] || howOf(this.id); }

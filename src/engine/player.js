@@ -5,6 +5,7 @@ import { GAMES, Game, loadSprites, spriteUrl, ROLLS } from './games.js';
 import './more.js';
 import './music.js';
 import './foam.js';
+import './aim.js';
 import './handsfree.js';
 import { Studio } from './studio.js';
 import { skeleton } from './body.js';

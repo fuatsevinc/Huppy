@@ -54,6 +54,7 @@ export default {
     touch: {
       catch: 'Toque nas frutas que caem, mas não na bomba',
       pop: 'Toque nos balões para estourar',
+      aim: 'Pressione, mire e solte. Toque no balão de baixo para trocar de cor',
       slice: 'Deslize o dedo rápido sobre as frutas',
       ball: 'Toque na bola por baixo e não deixe cair',
       mole: 'Toque na toupeira, mas não no ouriço',
@@ -83,6 +84,7 @@ export default {
     modes: 'Como você quer jogar?', version: 'Versão: {name}', film: 'Jogar e filmar', filmEnd: 'Terminar e compartilhar', bothHands: 'Mostre as duas mãos para segurar o instrumento', otherHand: 'Mostre a outra mão também', tuneDone: 'Bravo, pode tocar de novo', perfect: 'Perfeito', good: 'Bom',
     songs: { jingle: 'Jingle Bells', nese: 'Ode à Alegria', yildiz: 'Brilha, brilha, estrelinha', saints: 'When the Saints', elise: 'Für Elise', turk: 'Marcha turca', cancan: 'Cancã', jacques: 'Frère Jacques' },
     versions: {
+      aim: { kolay: 'Fácil', orta: 'Média', zor: 'Difícil' },
       sax: { title: 'Seu saxofone', alto: 'Dourado', soprano: 'Prateado, som agudo', bariton: 'Roxo, som grave', serbest: 'Tocar livre', gercek: 'Dedilhado real' },
       trumpet: { title: 'Seu trompete', altin: 'Dourado', gumus: 'Prateado, som suave', kirmizi: 'Vermelho, som brilhante', serbest: 'Tocar livre', gercek: 'Pistões reais' },
       guitar: { title: 'Seu instrumento', akustik: 'Violão', elektro: 'Guitarra elétrica', baglama: 'Baglama', ukulele: 'Ukulele', serbest: 'Tocar acordes', tek: 'Corda por corda' },
@@ -135,6 +137,12 @@ export default {
       about: 'Os balões sobem e você os estoura com a ponta dos dedos. Você tem 45 segundos e eles ficam cada vez mais rápidos.',
       steps: ['Fique na frente da câmera com as mãos na imagem.', 'Toque em um balão com a ponta de qualquer dedo.', 'Estoure o máximo que puder antes de o tempo acabar.'],
       tips: ['Os balões dourados com +5 fogem mais rápido, vá primeiro neles.', 'Cada quinto balão sem pausa soma 3 pontos.', 'Os cinco dedos contam: com a mão aberta você alcança mais.', 'Use as duas mãos, uma para cada metade da tela.'],
+    },
+    aim: {
+      name: 'Tiro aos balões', how: 'Mire com o dedo e junte três balões da mesma cor',
+      about: 'Balões coloridos ficam no alto e você lança mais um de baixo. Quando pelo menos três da mesma cor se tocam, todos estouram, e os que estavam presos a eles também caem.',
+      steps: ['Escolha um nível: o fácil tem três cores e o difícil tem cinco.', 'Levante o dedo e aponte para onde quer lançar. A linha mostra o caminho do balão.', 'Mantenha o dedo parado por um instante: quando o anel enche, o balão sai. Sem câmera, é só soltar.', 'Junte três da mesma cor. Se os balões passarem da linha tracejada, você perde uma vida.'],
+      tips: ['Faça o balão bater na parede para alcançar os espaços do fundo.', 'Se estourar um grupo no alto, todos os balões presos abaixo caem e cada um vale 2 pontos.', 'Quando os pontos brancos de baixo acabam, desce uma nova fileira.', 'Sem câmera, toque no lançador para trocar pelo próximo balão.', 'Cada cor tem a própria forma: olhe as formas se confundir as cores.'],
     },
     catch: {
       name: 'Pega-frutas', how: 'Pegue as frutas que caem, não toque nas bombas',

@@ -54,6 +54,7 @@ export default {
     touch: {
       catch: 'Tippe auf das fallende Obst, aber nicht auf die Bombe',
       pop: 'Tippe auf die Ballons, bis sie platzen',
+      aim: 'Drücken, zielen, loslassen. Tippe unten auf den Ballon, um die Farbe zu tauschen',
       slice: 'Wische schnell mit dem Finger über das Obst',
       ball: 'Tippe von unten an den Ball, er darf nicht fallen',
       mole: 'Tippe auf den Maulwurf, aber nicht auf den Igel',
@@ -83,6 +84,7 @@ export default {
     modes: 'Wie spielen wir?', version: 'Version: {name}', film: 'Spielen und filmen', filmEnd: 'Video beenden und teilen', bothHands: 'Zeig beide Hände und nimm das Instrument', otherHand: 'Zeig auch die andere Hand', tuneDone: 'Bravo, gern noch mal von vorn', perfect: 'Perfekt', good: 'Gut',
     songs: { jingle: 'Jingle Bells', nese: 'Ode an die Freude', yildiz: 'Funkel, funkel, kleiner Stern', saints: 'When the Saints', elise: 'Für Elise', turk: 'Türkischer Marsch', cancan: 'Cancan', jacques: 'Bruder Jakob' },
     versions: {
+      aim: { kolay: 'Leicht', orta: 'Mittel', zor: 'Schwer' },
       sax: { title: 'Dein Saxofon', alto: 'Gold', soprano: 'Silber, hoher Klang', bariton: 'Lila, tiefer Klang', serbest: 'Frei spielen', gercek: 'Echte Griffe' },
       trumpet: { title: 'Deine Trompete', altin: 'Gold', gumus: 'Silber, weicher Klang', kirmizi: 'Rot, heller Klang', serbest: 'Frei spielen', gercek: 'Echte Ventile' },
       guitar: { title: 'Dein Instrument', akustik: 'Akustikgitarre', elektro: 'E-Gitarre', baglama: 'Baglama', ukulele: 'Ukulele', serbest: 'Akkorde spielen', tek: 'Saiten einzeln zupfen' },
@@ -135,6 +137,12 @@ export default {
       about: 'Ballons steigen von unten auf und du lässt sie mit den Fingerspitzen platzen. Du hast 45 Sekunden und die Ballons werden immer schneller.',
       steps: ['Stell dich vor die Kamera, sodass deine Hände im Bild sind.', 'Berühr einen Ballon mit der Spitze eines beliebigen Fingers.', 'Lass so viele Ballons platzen, wie du kannst, bevor die Zeit um ist.'],
       tips: ['Goldene Ballons mit +5 sind schneller weg, hol sie dir zuerst.', 'Jeder fünfte Ballon ohne Pause bringt 3 Punkte extra.', 'Alle fünf Finger zählen: Mit offener Hand erreichst du mehr.', 'Nimm beide Hände, jede übernimmt eine Hälfte des Bildschirms.'],
+    },
+    aim: {
+      name: 'Ballons abschießen', how: 'Ziele mit dem Finger und bring drei gleiche Farben zusammen',
+      about: 'Oben hängen bunte Ballons und du schießt von unten einen dazu. Berühren sich mindestens drei gleiche Farben, platzen sie alle, und was daran hängt, fällt mit herunter.',
+      steps: ['Wähle eine Stufe: Leicht hat drei Farben, Schwer hat fünf.', 'Heb den Finger und zeig, wohin du schießen willst. Die Linie zeigt den Weg des Ballons.', 'Halt den Finger kurz still. Ist der Ring voll, fliegt der Ballon. Ohne Kamera lässt du einfach los.', 'Bring drei gleiche Farben zusammen. Kommen die Ballons über die gestrichelte Linie, verlierst du ein Leben.'],
+      tips: ['Über die Seitenwand erreichst du Lücken weiter hinten.', 'Platzt oben eine Gruppe, fallen alle Ballons darunter und bringen je 2 Punkte.', 'Sind die weißen Punkte unten aufgebraucht, kommt oben eine neue Reihe dazu.', 'Ohne Kamera tippst du auf den Werfer, um mit dem nächsten Ballon zu tauschen.', 'Jede Farbe hat ihre eigene Form. Achte auf die Formen, wenn du Farben schwer unterscheiden kannst.'],
     },
     catch: {
       name: 'Früchte fangen', how: 'Fang die Früchte mit der Hand, aber keine Bomben',

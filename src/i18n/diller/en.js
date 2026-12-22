@@ -54,6 +54,7 @@ export default {
     touch: {
       catch: 'Tap the falling fruit, but not the bomb',
       pop: 'Tap the balloons to pop them',
+      aim: 'Press, aim and let go. Tap the balloon at the bottom to swap colours',
       slice: 'Swipe your finger quickly across the fruit',
       ball: 'Tap the ball from below and keep it up',
       mole: 'Tap the mole, but not the hedgehog',
@@ -83,6 +84,7 @@ export default {
     modes: 'How shall we play?', version: 'Version: {name}', film: 'Play and film it', filmEnd: 'Finish and share video', bothHands: 'Show both hands to hold the instrument', otherHand: 'Show your other hand too', tuneDone: 'Bravo, play it again if you like', perfect: 'Perfect', good: 'Good',
     songs: { jingle: 'Jingle Bells', nese: 'Ode to Joy', yildiz: 'Twinkle, Twinkle, Little Star', saints: 'When the Saints', elise: 'Für Elise', turk: 'Turkish March', cancan: 'Can-can', jacques: 'Frère Jacques' },
     versions: {
+      aim: { kolay: 'Easy', orta: 'Medium', zor: 'Hard' },
       sax: { title: 'Your saxophone', alto: 'Gold', soprano: 'Silver, high sound', bariton: 'Purple, low sound', serbest: 'Free play', gercek: 'Real fingering' },
       trumpet: { title: 'Your trumpet', altin: 'Gold', gumus: 'Silver, soft sound', kirmizi: 'Red, bright sound', serbest: 'Free play', gercek: 'Real valves' },
       guitar: { title: 'Your instrument', akustik: 'Acoustic guitar', elektro: 'Electric guitar', baglama: 'Baglama', ukulele: 'Ukulele', serbest: 'Play chords', tek: 'Pick single strings' },
@@ -135,6 +137,12 @@ export default {
       about: 'Balloons rise from the bottom of the screen and you pop them with your fingertips. You have 45 seconds and the balloons keep getting faster.',
       steps: ['Stand in front of the camera with your hands in the picture.', 'Touch a rising balloon with the tip of any finger.', 'Pop as many balloons as you can before time runs out.'],
       tips: ['Golden balloons marked +5 escape faster, so reach for them first.', 'Every fifth balloon you pop without a break adds 3 points.', 'All five fingers count: with an open hand you cover more space.', 'Use both hands and give each one half of the screen.'],
+    },
+    aim: {
+      name: 'Balloon shooter', how: 'Aim with your finger and bring three balloons of one colour together',
+      about: 'Colourful balloons hang at the top and you shoot one more from below. When at least three of the same colour touch, they all pop, and any balloons hanging from them fall too.',
+      steps: ['Choose a level: easy has three colours, hard has five.', 'Raise your finger and point where you want to shoot. The line shows where the balloon will go.', 'Hold your finger still for a moment and the balloon is fired when the ring is full. Without a camera, just let go.', 'Bring three of the same colour together. If the balloons cross the dashed line, you lose a life.'],
+      tips: ['Bounce a balloon off the side wall to reach gaps at the back.', 'Pop a group near the top and every balloon hanging below it falls, for 2 points each.', 'When the white dots at the bottom run out, a new row comes down.', 'Playing without a camera? Tap the launcher to swap with the next balloon.', 'Every colour has its own shape, so look at the shapes if the colours are hard to tell apart.'],
     },
     catch: {
       name: 'Fruit catch', how: 'Catch the falling fruit, don’t touch the bombs',

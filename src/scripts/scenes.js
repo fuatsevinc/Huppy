@@ -13,6 +13,7 @@ export const scenes = {
   fight:  ['#ff9550','#aa1651','boks hedef0 hedef1'],
   pose:   ['#55cfff','#4f38b8','yildiz'],
   pop:    ['#8953ed','#311965','balon0 balon1 balon3 el'],
+  aim:    ['#27b8e8','#0c4a8f','balon0 balon1 balon4'],
   catch:  ['#28e5bf','#006378','elma portakal erik el'],
   slice:  ['#ff895a','#c31666','karpuz ic-karpuz'],
   mole:   ['#a0e947','#087957','cukur kostebek altinkostebek'],
@@ -196,6 +197,16 @@ export function paint(ctx, id, time, target) {
       for(let j=0;j<3;j++) draw(['balon0','balon1','balon3'][j],22+28*j,80-65*((t+j/3)%1),34);
       draw('el',aim,58+9*beat,46,swing*.3);
       break;
+    case 'aim': {
+      // Alttan çıkan kırmızı balon iki eşine değince üçü birden patlar.
+      const hit = t>.55, q = Math.min(1,t/.55);
+      for(let i=0;i<4;i++) draw(['balon1','balon4','balon4','balon1'][i],14+24*i,16,25);
+      if(!hit) { draw('balon0',38,37,25); draw('balon0',62,37,25); } else { spark(38,37,(t-.55)*30); spark(62,37,(t-.55)*30); spark(50,56,(t-.55)*30); }
+      draw('balon1',14,37,25); draw('balon4',86,37,25);
+      for(let i=0;i<4;i++) if(!hit) oval('#ffffffb0',50,82-7*i,1.3);
+      if(!hit) draw('balon0',50,94-38*q,25); else draw('balon1',50,94+30*(1-Math.min(1,(t-.55)*4)),25);
+      break;
+    }
     case 'catch': {
       const u=target?aim:50+24*sin(phase*Math.PI);
       const fruit=['elma','portakal','erik'][Math.floor(phase)%3];

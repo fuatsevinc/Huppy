@@ -54,6 +54,7 @@ export default {
     touch: {
       catch: 'Touche les fruits qui tombent, mais pas la bombe',
       pop: 'Touche les ballons pour les faire éclater',
+      aim: 'Appuie, vise, relâche. Touche le ballon du bas pour changer de couleur',
       slice: 'Glisse vite ton doigt sur les fruits',
       ball: 'Touche le ballon par en dessous, ne le laisse pas tomber',
       mole: 'Touche la taupe, mais pas le hérisson',
@@ -83,6 +84,7 @@ export default {
     modes: 'Comment veux-tu jouer ?', version: 'Version : {name}', film: 'Jouer et filmer', filmEnd: 'Terminer et partager', bothHands: 'Montre tes deux mains pour tenir l’instrument', otherHand: 'Montre aussi l’autre main', tuneDone: 'Bravo, tu peux recommencer', perfect: 'Parfait', good: 'Bien',
     songs: { jingle: 'Jingle Bells', nese: 'Hymne à la joie', yildiz: 'Ah ! vous dirai-je, maman', saints: 'When the Saints', elise: 'La Lettre à Élise', turk: 'Marche turque', cancan: 'Cancan', jacques: 'Frère Jacques' },
     versions: {
+      aim: { kolay: 'Facile', orta: 'Moyen', zor: 'Difficile' },
       sax: { title: 'Ton saxophone', alto: 'Doré', soprano: 'Argenté, son aigu', bariton: 'Violet, son grave', serbest: 'Jeu libre', gercek: 'Vrais doigtés' },
       trumpet: { title: 'Ta trompette', altin: 'Dorée', gumus: 'Argentée, son doux', kirmizi: 'Rouge, son éclatant', serbest: 'Jeu libre', gercek: 'Vrais pistons' },
       guitar: { title: 'Ton instrument', akustik: 'Guitare acoustique', elektro: 'Guitare électrique', baglama: 'Baglama', ukulele: 'Ukulélé', serbest: 'Jouer des accords', tek: 'Corde par corde' },
@@ -135,6 +137,12 @@ export default {
       about: 'Les ballons montent du bas de l’écran et tu les fais éclater du bout des doigts. Tu as 45 secondes et ils vont de plus en plus vite.',
       steps: ['Place-toi devant la caméra, les mains dans l’image.', 'Touche un ballon avec le bout de n’importe quel doigt.', 'Éclates-en le plus possible avant la fin du temps.'],
       tips: ['Les ballons dorés marqués +5 filent plus vite, vise-les d’abord.', 'Chaque cinquième ballon éclaté sans pause ajoute 3 points.', 'Tes cinq doigts comptent : main ouverte, tu couvres plus de place.', 'Utilise les deux mains, une pour chaque moitié de l’écran.'],
+    },
+    aim: {
+      name: 'Tir de ballons', how: 'Vise avec le doigt et réunis trois ballons de la même couleur',
+      about: 'Des ballons colorés sont accrochés en haut et tu en lances un de plus depuis le bas. Dès que trois ballons de la même couleur se touchent, ils éclatent, et ceux qui y étaient accrochés tombent aussi.',
+      steps: ['Choisis un niveau : trois couleurs en facile, cinq en difficile.', 'Lève le doigt et montre où tu veux tirer. La ligne indique le chemin du ballon.', 'Garde le doigt immobile un instant : quand l’anneau est plein, le ballon part. Sans caméra, il suffit de relâcher.', 'Réunis trois ballons de la même couleur. S’ils dépassent la ligne pointillée, tu perds une vie.'],
+      tips: ['Fais rebondir le ballon sur le côté pour atteindre les trous du fond.', 'Si tu éclates un groupe en haut, tous les ballons accrochés dessous tombent et rapportent 2 points chacun.', 'Quand les points blancs du bas sont épuisés, une nouvelle rangée descend.', 'Sans caméra, touche le lanceur pour échanger avec le ballon suivant.', 'Chaque couleur a sa propre forme : regarde les formes si tu confonds les couleurs.'],
     },
     catch: {
       name: 'Attrape-fruits', how: 'Attrape les fruits qui tombent, évite les bombes',

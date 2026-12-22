@@ -54,6 +54,7 @@ export default {
     touch: {
       catch: 'Tocca la frutta che cade, ma non la bomba',
       pop: 'Tocca i palloncini per farli scoppiare',
+      aim: 'Premi, mira e rilascia. Tocca il palloncino in basso per cambiare colore',
       slice: 'Fai scorrere veloce il dito sulla frutta',
       ball: 'Tocca la palla da sotto e non farla cadere',
       mole: 'Tocca la talpa, ma non il riccio',
@@ -83,6 +84,7 @@ export default {
     modes: 'Come vuoi giocare?', version: 'Versione: {name}', film: 'Gioca e filma', filmEnd: 'Termina e condividi', bothHands: 'Mostra le due mani per tenere lo strumento', otherHand: 'Mostra anche l’altra mano', tuneDone: 'Bravo, puoi suonarla di nuovo', perfect: 'Perfetto', good: 'Bene',
     songs: { jingle: 'Jingle Bells', nese: 'Inno alla gioia', yildiz: 'Brilla, brilla la stellina', saints: 'When the Saints', elise: 'Per Elisa', turk: 'Marcia turca', cancan: 'Can-can', jacques: 'Fra Martino' },
     versions: {
+      aim: { kolay: 'Facile', orta: 'Media', zor: 'Difficile' },
       sax: { title: 'Il tuo sassofono', alto: 'Dorato', soprano: 'Argentato, suono acuto', bariton: 'Viola, suono grave', serbest: 'Suona libero', gercek: 'Diteggiatura vera' },
       trumpet: { title: 'La tua tromba', altin: 'Dorata', gumus: 'Argentata, suono morbido', kirmizi: 'Rossa, suono brillante', serbest: 'Suona libero', gercek: 'Pistoni veri' },
       guitar: { title: 'Il tuo strumento', akustik: 'Chitarra acustica', elektro: 'Chitarra elettrica', baglama: 'Baglama', ukulele: 'Ukulele', serbest: 'Suona gli accordi', tek: 'Una corda alla volta' },
@@ -135,6 +137,12 @@ export default {
       about: 'I palloncini salgono dal basso e tu li fai scoppiare con la punta delle dita. Hai 45 secondi e diventano sempre più veloci.',
       steps: ['Mettiti davanti alla fotocamera con le mani nell’immagine.', 'Tocca un palloncino con la punta di un dito qualsiasi.', 'Fanne scoppiare più che puoi prima che finisca il tempo.'],
       tips: ['I palloncini dorati con +5 scappano prima, prendili per primi.', 'Ogni quinto palloncino senza pause aggiunge 3 punti.', 'Contano tutte e cinque le dita: con la mano aperta arrivi più lontano.', 'Usa due mani, una per ogni metà dello schermo.'],
+    },
+    aim: {
+      name: 'Spara palloncini', how: 'Mira con il dito e unisci tre palloncini dello stesso colore',
+      about: 'In alto ci sono palloncini colorati e tu ne lanci un altro dal basso. Quando almeno tre dello stesso colore si toccano, scoppiano tutti, e cadono anche quelli appesi a loro.',
+      steps: ['Scegli un livello: facile ha tre colori, difficile ne ha cinque.', 'Alza il dito e indica dove vuoi lanciare. La linea mostra il percorso del palloncino.', 'Tieni fermo il dito un momento: quando l’anello è pieno, il palloncino parte. Senza fotocamera basta rilasciare.', 'Unisci tre palloncini dello stesso colore. Se superano la linea tratteggiata, perdi una vita.'],
+      tips: ['Fai rimbalzare il palloncino sul lato per arrivare agli spazi in fondo.', 'Se fai scoppiare un gruppo in alto, cadono tutti i palloncini appesi sotto e ognuno vale 2 punti.', 'Quando finiscono i puntini bianchi in basso, scende una nuova fila.', 'Senza fotocamera, tocca il lanciatore per scambiarlo con il palloncino successivo.', 'Ogni colore ha la sua forma: guarda le forme se confondi i colori.'],
     },
     catch: {
       name: 'Prendi la frutta', how: 'Prendi la frutta che cade, evita le bombe',
