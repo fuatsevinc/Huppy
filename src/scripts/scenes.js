@@ -25,6 +25,7 @@ export const scenes = {
   shapes: ['#3fe0c8','#0b7a72',''],
   foam:   ['#5fd3ff','#1b6fb0','kopuk yildiz elma'],
   slime:  ['#8a5cff','#2f1470',''],
+  rooms:  ['#8d78ff','#35208f','robot-merhaba robot-sevinc robot-tamam'],
   color:  ['#ff86c0','#8f1d5c',''],
   hockey: ['#4db4ff','#0b4f94',''],
   row:    ['#ff8a66','#a8321a','ordek ayi'],
@@ -316,6 +317,13 @@ export function paint(ctx, id, time, target) {
       x.arc(r,y,14,-tau/4,tau/4); x.bezierCurveTo(r-15,y+14,50+8,y+thin,50,y+thin); x.bezierCurveTo(50-8,y+thin,l+15,y+14,l,y+14);
       x.arc(l,y,14,tau/4,-tau/4); x.closePath(); x.fill(); oval('#3fd52a',50,dv,3.2,4.4);
       oval('#ffffffcc',l-4,y-7,4.5,2.4); oval('#ffffffcc',r-4,y-7,4.5,2.4); oval('#ffffff80',50,y-thin*.45,6,1.4);
+      break;
+    }
+    case 'rooms': {
+      // Robotlar odalarına uçar, sonunda birlikte zıplar.
+      box('#1c1430',13,3,74,74,6); const plan='0011022133213332', ink=['#ffd84d','#ff7f96','#6fc9ff','#8fdc5a'];
+      for(let i=0;i<16;i++) box(ink[+plan[i]],15+i%4*17.6,5+(i/4|0)*17.6,17.2,17.2,2);
+      [[1,'robot-merhaba'],[7,'robot-tamam'],[8,'robot-sevinc'],[14,'robot-merhaba']].forEach(([i,n],k)=>{ const f=Math.max(0,Math.min(1,(t-.06-k*.16)*6)), e=1-(1-f)*(1-f), u=23.6+i%4*17.6, v=13.6+(i/4|0)*17.6; if(f>0) draw(t>.78?'robot-sevinc':n,50+(u-50)*e,92+(v-92)*e-Math.sin(f*Math.PI)*12-(t>.78?Math.abs(sin(a*4+k))*5:0),24,.06*sin(a*2+k)); });
       break;
     }
     case 'color': {

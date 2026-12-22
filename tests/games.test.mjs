@@ -13,6 +13,7 @@ import { newQuestion } from '../src/engine/quiz.js';
 import { strokes, symbols } from '../src/engine/trace.js';
 import { LINES, winner } from '../src/engine/row.js';
 import { PICTURES, areaAt, labels } from '../src/engine/color.js';
+import { blocked, makeBoard, solve } from '../src/engine/rooms.js';
 import { LANGS, texts } from '../src/i18n/index.js';
 import { SONGS, Fingers, bend, chart, fingering } from '../src/engine/music.js';
 
@@ -509,3 +510,42 @@ test('boyama: kamerada parmak durunca boyar, geçerken boyamaz; ekran dönünce 
   const g = new Game('color', 1280, 720, null, { mode: 'doga' }), h = { hs: 90, l: Array.from({ length: 21 }, () => ({ x: 20, y: 700 })) }, run = n => { for (let i = 0; i < n; i++) g.update(1 / 60, [h]); }; run(2); const P = g.colorPlace(); for (let i = 0; i < 60; i++) { h.l[8] = { x: P.x + P.S * i / 60, y: P.y + P.S * .5 }; run(1); } assert.deepEqual(g.color_.paint, {}); h.l[8] = { ...P.paints[5] }; run(45); assert.equal(g.color_.pick, 5); const l = labels(g.color_.id)[0]; h.l[8] = { x: P.x + l.x * P.S, y: P.y + l.y * P.S }; run(45); assert.equal(g.color_.paint[0], 5);
   h.l[8] = { ...P.next }; const id = g.color_.id; run(70); const id2 = g.color_.id; assert.notEqual(id2, id); run(200); assert.equal(g.color_.id, id2, 'ok üstünde bekleyen parmak resimleri art arda geçmez'); assert.equal(g.turned(390, 844).color_, g.color_);
 });
+
+// --- Robot odaları ---
+const keeper = (mode, W = 1280, H = 720) => { const g = new Game('rooms', W, H, null, { touch: true, mode }), t = new Touch(), step = (n = 1) => { for (let i = 0; i < n && !g.over; i++) g.update(1 / 60, t.hands(g, 1 / 60)); }; g.wait = 0; step(50); return { g, t, step }; };
+const enter = (s, i) => { const p = s.g.roomsAt(i); tap(s, p.x, p.y); };
+const grab = (s, i) => { const { g } = s, f = g.rooms_.fly[i]; tap(s, f.x * g.W, f.y * g.H); };
+
+test('robot odaları: her tahtanın tek çözümü vardır, tahminsiz çözülür ve kurala uyar', () => {
+  for (const n of [4, 5, 6, 7, 8, 9]) for (let k = 0; k < 12; k++) {
+    const { grid, sol } = makeBoard(n, n), order = solve(n, grid); assert.deepEqual([...order].sort((a, b) => a - b), sol); assert.equal(new Set(sol.map(i => i % n)).size, n); assert.equal(new Set(sol.map(i => grid[i])).size, n); sol.forEach(i => sol.forEach(j => assert.ok(i === j || !blocked(n, grid, i).includes(j))));
+    // Çözümü adım adım değil, bütün dizilişleri sayarak da denetle.
+    let count = 0; const at = [], go = r => { if (r === n) { count++; return; } for (let c = 0; c < n; c++) if (!at.includes(c) && !(r && Math.abs(at[r - 1] - c) < 2) && !at.some((q, y) => grid[y * n + q] === grid[r * n + c])) { at[r] = c; go(r + 1); at.length = r; } }; go(0); assert.equal(count, 1);
+    const seen = new Set(); let parts = 0; for (let i = 0; i < n * n; i++) if (!seen.has(i)) { parts++; const q = [i]; seen.add(i); while (q.length) { const a = q.pop(), r = a / n | 0, c = a % n; for (const [y, x] of [[r - 1, c], [r + 1, c], [r, c - 1], [r, c + 1]]) { const b = y * n + x; if (y >= 0 && x >= 0 && y < n && x < n && grid[b] === grid[a] && !seen.has(b)) { seen.add(b); q.push(b); } } } } assert.equal(parts, n, 'her oda tek parça');
+  }
+});
+
+test('robot odaları: tahta, düğmeler ve rehber her ekrana sığar', () => {
+  for (const [W, H] of [[1280, 720], [844, 390], [640, 1280], [390, 844], [720, 1280], [640, 480]]) for (const mode of ['minik', 'usta']) { const { g } = keeper(mode, W, H), P = g.roomsPlace(), U = Math.min(W, H); assert.ok(P.x > 0 && P.x + P.S < W && P.y + P.S < H * .9 && P.S > U * .6, `${W}x${H} ${P.S / U}`); for (const b of Object.values(P.tools)) { assert.ok(b.x - P.r > 0 && b.x + P.r < W && b.y + P.r < H); assert.ok(b.x - P.r > P.x + P.S || b.y - P.r > P.y + P.S, `${W}x${H} düğme tahtada`); } assert.ok(P.guide.x - P.guide.s * .5 > -W * .03 && P.guide.y + P.guide.s * .5 < H); }
+});
+
+test('robot odaları: 2-4 yaşta odanın her karesi olur, yanlış yoktur, dört tahtadan sonra biter', () => {
+  const s = keeper('minik'), { g, step } = s; let boards = 0; for (let k = 0; k < 4; k++) { const Q = g.rooms_; boards++; for (let r = 0; r < Q.k; r++) { const all = Q.grid.map((_, i) => i).filter(i => Q.grid[i] === r); enter(s, all.at(-1)); assert.equal(Q.bots.length, r + 1); enter(s, all[0]); assert.equal(Q.bots.length, r + 1, 'odaya ikinci robot girmez'); } step(110); assert.equal(Q.phase, 'catch'); step(40); Q.fly.forEach((_, i) => grab(s, i)); assert.ok(Q.fly.every(f => f.got)); step(90); } assert.equal(boards, 4); assert.ok(g.over); assert.equal(g.score, 14 + 12 + 14);
+});
+
+test('robot odaları: doğru robot satırı, sütunu ve odayı kapatır; küçükte yanlış can götürmez, büyükte üç yanlış bitirir', () => {
+  let s = keeper('kolay'), Q = s.g.rooms_; const wrong = () => Q.grid.map((_, i) => i).filter(i => !Q.sol.includes(i) && Q.marks[i] === 0); for (let i = 0; i < 4; i++) enter(s, wrong()[0]); assert.equal(Q.marks.filter(m => m === 3).length, 4); assert.ok(!s.g.over); assert.equal(s.g.score, 0); enter(s, Q.sol[0]); assert.equal(s.g.score, 1); for (const j of blocked(Q.n, Q.grid, Q.sol[0])) assert.ok(Q.marks[j] === 1 || Q.marks[j] === 3);
+  s = keeper('zor'); Q = s.g.rooms_; for (let i = 0; i < 3; i++) enter(s, wrong()[0]); assert.equal(Q.lives, 0); s.step(200); assert.ok(s.g.over);
+});
+
+test('robot odaları: çarpı düğmesi işaretler, ipucu doğru kareyi gösterir ve üçle sınırlıdır', () => {
+  const s = keeper('zor'), { g } = s, Q = g.rooms_, P = g.roomsPlace(); tap(s, P.tools.mark.x, P.tools.mark.y); assert.ok(Q.tool); enter(s, Q.sol[1]); assert.equal(Q.marks[Q.sol[1]], 2); assert.equal(Q.bots.length, 0); enter(s, Q.sol[1]); assert.equal(Q.marks[Q.sol[1]], 0); tap(s, P.tools.mark.x, P.tools.mark.y); for (let i = 0; i < 4; i++) { tap(s, P.tools.hint.x, P.tools.hint.y); assert.ok(Q.sol.includes(Q.glow)); } assert.equal(Q.hints, 0); enter(s, Q.glow); assert.equal(Q.bots.length, 1); assert.equal(Q.glow, null);
+});
+
+test('robot odaları: usta oyunu ipuçlarıyla baştan sona oynanır, kaçan robot oyunu durdurmaz', () => { const s = keeper('usta'), { g, step } = s, sizes = []; for (let k = 0; k < 3; k++) { const Q = g.rooms_; sizes.push(Q.n); while (Q.phase === 'play') enter(s, g.roomsNext()); step(60 * 12); } assert.deepEqual(sizes, [8, 9, 10]); assert.ok(g.over); assert.equal(g.score, 27 + 9); });
+
+test('robot odaları: kamerada durunca robot konur, uçan robot el değince yakalanır; dönünce tahta kalır', () => {
+  const g = new Game('rooms', 1280, 720, null, { mode: 'kolay' }), h = { hs: 90, l: Array.from({ length: 21 }, () => ({ x: 20, y: 700 })) }, run = n => { for (let i = 0; i < n; i++) g.update(1 / 60, [h]); }; g.wait = 0; run(60); const Q = g.rooms_; assert.equal(Q.phase, 'play'); const P = g.roomsPlace(); for (let i = 0; i < 40; i++) { h.l[8] = { x: P.x + P.S * i / 40, y: P.y + P.S * .4 }; run(1); } assert.equal(Q.bots.length + Q.slips, 0); for (const i of Q.sol) { h.l[8] = g.roomsAt(i); run(45); } assert.equal(Q.bots.length, Q.k); assert.equal(g.turned(390, 844).rooms_, Q); run(110); assert.equal(Q.phase, 'catch'); run(35); const f = Q.fly.find(f => !f.got); if (f) { h.l = h.l.map(() => ({ x: f.x * 1280, y: f.y * 720 })); run(2); assert.ok(f.got); }
+});
+
+test('oyunların kendi resimleri var', () => { for (const g of GAMES) for (const n of g.art || []) assert.ok(existsSync(new URL('../public/' + spriteFile(n), import.meta.url)), n); });

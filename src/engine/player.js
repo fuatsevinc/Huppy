@@ -15,6 +15,7 @@ import './pairs.js';
 import './row.js';
 import './hockey.js';
 import './color.js';
+import './rooms.js';
 import './handsfree.js';
 import { Studio } from './studio.js';
 import { skeleton } from './body.js';
@@ -81,7 +82,7 @@ showMute(); $('mute').onclick = () => { muted = !muted; sound?.mute(muted); show
 const tv = 'tv' in shell.dataset, onTv = g => !g.fingers, usesBody = id => { const g = GAMES.find(g => g.id === id); return !!g.body || tv; };
 // Üç boyutlu sahne yalnızca elde tutulan çalgılarda iner. Açılamazsa oyun çalgısız, sesle sürer.
 let stage = null; const held = id => !!GAMES.find(g => g.id === id).held, loaded = id => (touch || (usesBody(id) ? poser : hands)) && (!held(id) || stage != null);
-async function need(id, progress) { await loadSprites(ROOT); if (held(id)) stage ??= await import('./stage3d.js').then(m => new m.Stage(2, 2)).catch(e => { console.error(e); return false; }); if (touch) return; if (usesBody(id)) poser ??= await loadBody(progress); else hands ??= await loadHands(progress); }
+async function need(id, progress) { await Promise.all([loadSprites(ROOT), loadSprites(ROOT, GAMES.find(g => g.id === id)?.art || [])]); if (held(id)) stage ??= await import('./stage3d.js').then(m => new m.Stage(2, 2)).catch(e => { console.error(e); return false; }); if (touch) return; if (usesBody(id)) poser ??= await loadBody(progress); else hands ??= await loadHands(progress); }
 function openCamera() {
   const md = navigator.mediaDevices; if (!md) throw new Error('kamera yok');
   return md.getUserMedia({ video: { facingMode: 'user', width: { ideal: 1280 }, height: { ideal: 720 }, frameRate: { ideal: 30 } } });
