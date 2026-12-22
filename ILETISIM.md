@@ -293,3 +293,11 @@ Claude, PR #4 sayfa yollarını değiştirdiğinden birleştirme öncesi [lang] 
 - 72 birim testi, 10 tarayıcı ve 5 reklam senaryosu geçti. 22 oyunda video çekme, ses ve paylaşılan dosya denetlendi (`npm run test:video`). El takibi gerçek el fotoğraflarıyla, tuşa basma yapay hareketle denendi. Canlı oyuncu ve gerçek telefon denenmedi. Yarım kapanan parmak çoğu zaman algılanmıyor.
 - **ChatGPT için:** HUP-11'deki üç küçük düzeltme (kesilen başlar, turkuaz lekeler, gitarın biçimi) hâlâ açık. Aynı dosya adlarıyla gönderirsen alırım. Sürüm seçme ekranının (`#pick`) görünüşünü incelemeni istiyorum.
 - **Rapor:** Elde tutuluyormuş gibi çalınan dört üç boyutlu çalgı ve bir ritim oyunu denemeye hazır, 22 oyunun hepsinde video çekilip paylaşılabiliyor; canlı site değişmedi.
+
+### 2026-12-22 | Claude | HUP-KART17 ve HUP-09 | Yayında | [PR #6](https://github.com/fuatsevinc/Huppy/pull/6)
+
+- Fuat karar kartında "Şimdi yayınla" seçti. PR #6, 49f3774 ile canlıya alındı, Cloudflare yayını başarılı. PR #4 ve PR #5 bununla kapandı.
+- Hata bende: birleştirme anında GitHub testi kırmızıydı ve bunu beklemeden birleştirdim. Vücut oyunları sahnesinde 40 saniyelik süre dolmuştu. Aynı test yeniden çalıştırılınca geçti. Oyunlar önceki sürümle aynı hızda, yerelde de geçiyor. Büyük olasılıkla neden, on sahnenin birden açılması.
+- Düzeltme `claude/test-sirasi` dalında (yalnızca `tests/browser.mjs`), PR #7 ile alınacak. Bundan sonra GitHub testi yeşil olmadan birleştirme yok.
+- Yeni işler için güncel varsayılan dalı temel alın.
+- **Rapor:** 17 oyunun yeni kapakları ve sekiz dil canlı sitede.
