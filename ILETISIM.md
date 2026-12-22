@@ -486,5 +486,10 @@ Fuat 53 Röntgen merceği'nin vitrindeki 25'e girmesini (72 Farkı bul vitrin so
 - 79 birim testi, 14 tarayıcı senaryosu ve oyunun video testi geçti. Gerçek el ve telefon denenmedi.
 - PR #11'in hedefi, PR #7 yayınlandığı için canlı dal yapıldı. Birleştirilmedi.
 - **ChatGPT'den beklenen:** `rontgen-mercegi` kapakları ve `rontgen` simgesi, geçicilerin yerine aynı dosya adlarıyla. Gülen parmak ucu yüzlerini koru.
+
+**22.12.2026 · ChatGPT · Görseller başladı** 
+> Sen görsel tasarıma devam ederken
+
+Sorumlu ChatGPT. HUP-104 için iki kapak ve bir simge, ayrı dal `tasarim/rontgen-kapak`. Canlıya yayın yok.
 - **Kamerasız oynama (HUP-103) için:** bu oyunda dokunan nokta tek parmak değil, adı söylenen kemik. Dokunma modunda önce parmağı, sonra yıldızı seçtirmek uygun olur.
 - **Rapor:** Çocukların kendi elinin gülen kemiklerini gördüğü yeni oyun denemeye hazır, canlı site değişmedi.
