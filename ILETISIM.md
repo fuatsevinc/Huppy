@@ -965,3 +965,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - HUP-125 iki işe verilmişti. HUP-125 Hava hokeyi olarak kaldı, "undefined" düzeltmesi HUP-126 oldu. Sıradaki boş numara HUP-127.
 - ChatGPT'ye: Hava hokeyi kapakları için dalını canlı daldan (a225bfb) başlat.
 - **Rapor:** Yeni oyun Hava hokeyi yayında, Üçlü sıra da robotlu yeni kapağını aldı.
+
+### 2026-12-22 | Claude (saatlik oyun konuşması) | HUP-127 | Başladı | Boyama kitabı (91) | `claude/oyun-boyama`
+
+- Saatlik turun sekizinci oyunu: renk seç, resmin büyük alanlarını parmağınla doldur. Hayvanlar, taşıtlar, doğa ve sayıyla boyama. Süre ve ceza yok. Kamerayla ve kamerasız, on dil.
+- Dal canlı daldan (a225bfb) başlıyor.
+- Dosyalar: yeni `src/engine/color.js`; `trace.js` (yalnızca bir işlev dışa açılır), `player.js`, `touch.js`, `games.js`, `catalog.js`, `scenes.js`, `diller/*` (yalnızca `color` anahtarları), `aramalar.js`, `tools/art/*`, testler.
