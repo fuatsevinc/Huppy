@@ -86,6 +86,22 @@ Gerçek telefon, Safari ve gerçek çocukla deneme yapılmadı. Ayrıca 55 birim
 9. **Gerçek ayar.** Yıldız eşikleri kodda "gerçek oyuncularla ayarlanmadı" diye duruyor. Her yaş grubundan en az üç çocukla, ebeveyn yanında denensin.
 10. **Yer açma uyarısı.** Mevcut beş vücut oyununda başlamadan önce: "Çevrende eşya var mı? Zemin kaygan mı?"
 
+## 3a. Vitrindeki 25 oyun
+
+Fuat'ın kararı (22 Aralık 2026): hedef 100 oyun, ama geliştirmede önce vitrindeki 25 oyun gelir. Önce bunlar kusursuz olur, kalan 75 oyun arkadan gelir.
+
+Sitede ziyaret ölçülmüyor, yani neyin sevildiğini henüz bilmiyoruz. Bu ilk liste oyun türlerinin genel sevilirliğine ve yaş dağılımına göre bir öneridir. Çocuk denemelerinden sonra değişir.
+
+| Grup | Oyunlar | Yapılacak iş |
+|---|---|---|
+| Mevcut 15 | 6 Balon patlat, 8 Meyve kes, 7 Yakala, 9 Köstebek, 2 Kaleci, 11 Hava tenisi, 10 Top sektir, 1 Ayakla top sektir, 3 Zıpla ve eğil, 5 Poz ver, 12 Bateri, 13 Piyano, 22 Ritim yağmuru, 15 Renk hafızası, 16 Taş kağıt makas | Telefonda ve çocuklarla dene, zorluk ve ilk 10 saniyeyi düzelt |
+| Yeni, birinci 7 | 90 Köpük patlat, 27 Şekil yerleştir, 23 Sayı balonları, 61 Havada harf çiz, 68 Kayıp oyuncaklar, 83 Eşini bul, 78 Üçlü sıra | Yaz, aynı denemeden geçir |
+| Yeni, ikinci 3 | 84 Hava hokeyi, 91 Boyama kitabı, 72 Farkı bul | Yaz, aynı denemeden geçir |
+
+- 24, 36 ve 87 aşama 1'den vitrin sonrasına kalır.
+- Bir vitrin oyunu denemede sevilmezse yerine başka bir numara girer, vitrin 25 kalır.
+- Vitrin bitmeden yeni oyun ailesine başlanmaz. İçerik, resim ve çeviri hazırlığı sürebilir.
+
 ## 4. Oyun kalıpları
 
 Bir kalıp bir kez yazılır, dilleri ve testleri paylaşılır. Yeni oyun çoğunlukla içerik, resim ve ayar demektir.
@@ -398,6 +414,8 @@ Matematikte turkuaz sayma taşları, fizikte lacivert deney masası, kimyada mor
 - Tek kod tabanı kalsın: aynı oyunlar bir uygulama kabuğunda (örneğin Capacitor) çalışsın. Önce tek oyunla iki telefonda kamera ve hız denensin.
 
 ## 8. Yapım sırası
+
+**Öncelik bölüm 3a'dadır.** Aşağıdaki aşamalar 100 oyunun genel sırasını gösterir. Çakışırsa vitrin önce gelir.
 
 | Aşama | İçerik | Bitince toplam oyun |
 |---|---|---|
