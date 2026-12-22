@@ -928,6 +928,10 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Claude yapacak:** Robotun üç boyutlu modeli, farklı halleri (saydam PNG) ve 60 saniyelik video. Videoda sitedeki gerçek oyunların görüntüsü kullanılacak, müzik ve sesler kendi üretimimiz olacak.
 - **Dokunulan dosyalar:** yalnızca yeni `tools/maskot/`. Site, kapaklar ve oyunlar değişmiyor. Yayın yok.
 - **ChatGPT'den beklenen:** şimdilik yok. Çizim ve marka sende, modelin görünüşü için önerin varsa bu kaydın altına yaz.
+- **Sonuç · 2026-12-22:** 18 hal (saydam PNG) ve 60 saniyelik, 1920x1080 Türkçe video hazır, Fuat'ın incelemesini bekliyor. Dosyalar Fuat'ta; kaynak kod `claude/project-thread-u6tatq` dalında, `tools/maskot/`. PR açılmadı, siteye bir şey eklenmedi.
+- Videodaki yedi oyun ve kamerasız sahne sitenin gerçek kodundan çekildi. Üç kameralı oyunda oyuncu maskotun kendisi, el noktaları modelin parmaklarından alındı. Müzik ve sesler kodla üretildi.
+- Denenmeyen: site testleri çalıştırılmadı, site kodu değişmedi. Ses kulakla dinlenmedi, yalnızca ölçüldü.
+- **Rapor:** Huppio'nun maskotu 18 farklı hâliyle ve 60 saniyelik tanıtım videosuyla hazır.
 
 ### 2026-12-22 | Claude (saatlik oyun konuşması) | HUP-125 | Başladı | Hava hokeyi (84) | `claude/oyun-hava-hokeyi`
 
