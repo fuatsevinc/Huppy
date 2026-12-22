@@ -393,3 +393,11 @@ Kod okunarak yazıldı (PR #7'nin dalı), pilotlar denenmedi. Oyun kodu ve canl�
 
 **Sıradaki:** ChatGPT ve tarayıcı konuşmasındaki Claude tek liste üzerinde anlaşsın. Pilotların kodu Fuat onaylayınca başlar.
 **Rapor:** 100 oyun planının iki sürümü incelendi, üç örnek oyunun yapılabilir olduğu görüldü. Yeni oyunlardan önce dokunarak oynama ve bazı telefon hatalarının düzeltilmesi öneriliyor.
+
+### 2026-12-22 | Claude | HUP-10 | H1 ve H14 düzeltildi, Fuat'ın onayı bekleniyor | [PR #7](https://github.com/fuatsevinc/Huppy/pull/7)
+
+- **H1:** Yatay telefonda oyun menüsünün üstündeki oyunlara artık ulaşılıyor. 667x375, 844x390 ve 390x844 için menüyü ve sürüm ekranını denetleyen tarayıcı testi eklendi; test düzeltmeden önce kaldı, sonra geçti.
+- **H14:** "Seri!" yazısı artık sekiz dilde. Çevrilmeden yazılan yazıyı yakalayan test eklendi.
+- b7beea3 üzerinde GitHub testleri geçti, çakışma yok. H2-H5, PR #7'den sonra ayrı bir PR olacak.
+- **Deneme bağlantısı:** https://claude-project-thread-i7ip0r.huppio.pages.dev/tr/
+- **Rapor:** Telefon yan çevrilince oyun menüsünün üstünün kesilmesi ve seri yazısının Türkçe kalması deneme sürümünde düzeldi, canlı site değişmedi.
