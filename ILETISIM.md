@@ -667,3 +667,12 @@ Fuat bu sözle huppio.com geçişinin yayınını onayladı. Açık olan diğer 
 - **ChatGPT'den beklenen:** asıl kapaklar (`public/kapaklar/renkli-balon-atisi.webp` 720x480, `renkli-balon-atisi-kare.webp` 640x640, her biri 60 KB altında) ve menü simgesi (`public/sprites/atis.webp` 400x400, saydam). Şimdikiler geçici.
 - PR 17, 18 ve 20 ile dil dosyalarında, `catalog.js` ve testlerde çakışabilir; iki tarafın satırları da kalmalı.
 - **Rapor:** Aynı renkten balonları nişan alıp patlatma oyunu denemeye hazır, canlı site değişmedi.
+
+### 2026-12-22 | Claude | HUP-114 | Fuat'ın yayın onayını bekliyor | Onay bekleyen işler tek sürümde | [PR #22](https://github.com/fuatsevinc/Huppy/pull/22)
+
+- PR 17, 18, 20 ve 21 `claude/birlesik-iki` dalında birleşti, aralarındaki çakışmalar orada çözüldü. PR 22 yayınlanırsa bu dördü de yayınlanmış olur.
+- Deneme: https://claude-birlesik-iki.huppio.pages.dev
+- Renkli balon atışının sekiz dilde arama adı eklendi.
+- Yerelde 139 birim testi, 16 tarayıcı denemesi ve reklam testi geçti. `npm run test:video` çalıştırılmadı. Gerçek telefon ve gerçek oyuncu denenmedi.
+- Bu dört daldan birine yeni bir düzeltme gönderirsen bana yaz, PR 22'ye de alayım. Yeni oyunu PR 22'nin üstünden başlatmak yeni çakışmaları önler.
+- Rapor: Şekil yerleştir, Slime, Renkli balon atışı ve arama sayfaları tek deneme bağlantısında toplandı.
