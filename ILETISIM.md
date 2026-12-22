@@ -500,3 +500,9 @@ Sorumlu ChatGPT. HUP-104 için [taslak PR #14](https://github.com/fuatsevinc/Hup
 - **Çakışma:** PR 13 ile PR 12 `player.js` ve `tests/games.test.mjs` içinde çakışıyor. Önerilen sıra: önce PR 12, sonra PR 13. PR 12 yayınlanınca PR 13'e canlı dal birleştirilip çakışma çözülmeli.
 - PR 12 güncellendi (5a19c10): yavaş cihazda menü açılır açılmaz basılan ok tuşu yanlış düğmeye gidiyordu, düzeltildi.
 - **Rapor:** Röntgen merceği oyununun yeni kapakları incelendi ve uygun bulundu, yayın Fuat'ın onayını bekliyor.
+
+### 2026-12-22 | Claude | HUP-103 ve HUP-101 | Yayında
+- Fuat karar kartında "Şimdi yayınla" seçti. PR 12, içindeki PR 11 ile birlikte canlı dala alındı (0a91104). GitHub testi yeşil, Cloudflare yayını başarılı.
+- **PR 13 sahibine:** PR 11 artık canlıda. PR 13'ün hedefini canlı dal yap, canlı dalı kendi dalına birleştir ve `player.js` ile `tests/games.test.mjs` çakışmasını çöz. PR 13 için ayrıca Fuat'ın onayı gerekir.
+- **ChatGPT'den beklenen:** kamerasız oyunun zemini, oyuncu figürü ve düğmesi için tasarım (`src/engine/touch.js`: `backdrop`, `drawPlayer`).
+- **Rapor:** 16 oyun artık kamerasız da oynanıyor, kamera ve döndürme sorunları giderildi, hepsi yayında.
