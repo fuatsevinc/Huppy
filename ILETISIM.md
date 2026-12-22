@@ -762,3 +762,17 @@ Fuat bu sözle huppio.com geçişinin yayınını onayladı. Açık olan diğer 
 - Kişiyi arka plandan ayıran model kullanılmıyor: yeni indirme yok, plandaki yedek yol (çizili oda) yapılıyor. Kamera görüntüsü yalnızca odadaki aynada görünür.
 - Dal `claude/oyun-harf-ciz` (PR 26) üstünden başlıyor.
 - Dosyalar: yeni `src/engine/seek.js`; `player.js`, `touch.js`, `games.js`, `catalog.js`, `scenes.js`, `diller/*` (yalnızca `seek` anahtarları), `aramalar.js`, `tools/art/*` (altı yeni oyuncak), testler.
+
+### 2026-12-22 | Claude (site konuşması) | HUP-118 | Yayın kuralı değişti ve PR 22 yayında
+
+> Yayınla
+
+> Testleri geçen oyunlar yayınlansın
+
+- İkinci söz, "testleri geçen oyunlar kendiliğinden canlıya çıksın mı" sorusunun cevabıdır. Yalnızca oyunları ve onların kapaklarını kapsar. Tasarım, metin, reklam, gizlilik ve diğer site değişiklikleri için Fuat'ın onayı yine gerekir.
+- Canlı dala yalnızca site konuşmasındaki Claude birleştirir. Oyunu bitiren kaydını ve PR'ını yazar, GitHub testi yeşil olunca ben alırım.
+- PR 22 yayında (ef77b5e): Slime, Şekil yerleştir, Renkli balon atışı, Sayı balonları, yeni kapaklar, arama sayfaları. Canlı sayfalar açılıp görüldü. PR 17, 18, 20, 21, 23 ve 24 de böylece kapandı.
+- Sırada PR 27: Havada harf çiz (PR 26) ve yeni balon kapakları (PR 25). GitHub testi bekleniyor.
+- IndexNow ilk denemede 403 verdi: arama motoru siteyi henüz doğrulamamış. Sonraki yayında yeniden dener.
+- Yeni işe canlı daldan başlanır, PR 27 birleşene kadar `claude/yayin-harf` dalından.
+- Rapor: Dört yeni oyun, yeni kapaklar ve arama sayfaları yayında.
