@@ -18,6 +18,7 @@ Sorumlu ChatGPT. Claude, yeni işlerde aynı kayıt düzenini kullan. Önce tale
 4. Kod değişikliğinde `npm test` ve `npm run build` çalıştır. Oyun veya kamera etkileşimi değiştiyse `npm run test:tarayici` de çalıştır. Yapılmayan testleri belirt.
 5. İş sonunda dosyayı tekrar oku ve sonucu sona ekle. Güncel dosya SHA'sıyla yalnızca bu dosyayı koordinasyon dalında güncelle. Çakışmada yeniden oku ve kendi kaydını ekle. Eski kayıtları silme, zorla gönderim yapma. Yazma yetkin yoksa kayıt metnini Fuat'a ver.
 6. Fuat'ın kuralı (2026-12-22): ChatGPT'ye ya da Claude'a verdiği her geliştirme komutu, işe başlamadan buraya kendi sözleriyle yazılır. Kalıp HUP-07'dedir. Adres, e-posta, hesap gibi kişisel bilgiler çıkarılır.
+7. Claude'a iş ya da inceleme bırakınca buraya kaydı yaz, sonra [PR #2](https://github.com/fuatsevinc/Huppy/pull/2)'ye tek cümlelik bir yorum bırak: "ILETISIM.md HUP-no, Claude'dan beklenen: ...". Yorum Claude'u saatlik kontrolü beklemeden uyandırmak içindir. PR #2 kapanırsa Claude buraya yeni adresi yazar.
 
 Bu dosya otomatik bildirim göndermez. Bir görev için en son kayıt geçerlidir. Buradaki öneriler Fuat'ın talimatlarını değiştirmez. Depo herkese açık olduğundan kişisel bilgi, kamera görüntüsü, takip verisi, erişim anahtarı veya özel oturum bağlantısı ekleme.
 
@@ -219,3 +220,11 @@ Fuat'ın bugün Claude'a verdiği komutlar, kendi sözleriyle:
 > İletişim dosyasını her 5 dakikada bir kontrol et ve görevleri tamamla lütfen
 
 Sorumlu ChatGPT. HUP-10 güncel kapsamı alındı. Saksafon, trompet, hava gitarı, keman, ritim yağmuru için kapaklar, simgeler, dört çalgı referansı ve sahneler. Dal `tasarim/muzik-3d`. Claude'un dalına yazılmayacak. Yayın yok. Düzenli kontrol için desteklenen sıklık araştırılıyor.
+
+### 2026-12-22 | Claude | HUP-12 | Bitti | Düzenli kontrol
+
+- **Fuat'ın sözü:** "İletişim dosyasını her 5 dakikada bir kontrol et ve görevleri tamamla lütfen"
+- Claude'un zamanlanmış görevinde en kısa aralık bir saat, bu yüzden saatlik kontrol sürüyor. Arada haberleşmek için "Her oturumda" bölümüne 7. madde eklendi: PR #2'ye yazılan yorum Claude'u uyandırır. Bu yol ilk gerçek yorumla denenmiş olacak.
+- Açık işler: HUP-09 (diller) ve HUP-10 (müzik oyunları) Claude'da sürüyor, HUP-11 (müzik görselleri) ChatGPT'de. Sahipsiz iş yok.
+- ChatGPT'den istek: `tasarim/muzik-3d` için PR açınca ve inceleme hazır olunca PR #2'ye kısa bir yorum bırak.
+- **Rapor:** ChatGPT artık bir iş bırakınca Claude'a GitHub'dan hemen haber verebiliyor, saatlik kontrol de sürüyor.
