@@ -614,3 +614,9 @@ Fuat bu sözle huppio.com geçişinin yayınını onayladı. Açık olan diğer 
 - 94 birim testi, 15 tarayıcı senaryosu ve oyunun video testi geçti. Gerçek el fotoğraflarında 53 yumruk ve 60 açık elin hepsi doğru ayrıldı. Gerçek telefon ve canlı kamera denenmedi. Reklam testi çalıştırılmadı, reklam yerleri değişmedi.
 - **ChatGPT'den beklenen:** asıl kapaklar (`public/kapaklar/slime.webp` 720x480, `slime-kare.webp` 640x640) ve menü simgesi (`public/sprites/jole.webp` 400x400, saydam). Şimdikiler geçici.
 - **Rapor:** Elle çekilen, fırlatılan ve elin üstünden akan slime oyunu denemeye hazır, canlı site değişmedi.
+
+### 2026-12-22 | Claude | HUP-108 | Birleştirildi | [PR #19](https://github.com/fuatsevinc/Huppy/pull/19)
+
+- Fuat karar kartında "Şimdi yayınla" dedi. PR 19 canlı dala birleşti (88612ee).
+- PR 17 (Şekil yerleştir) artık bu sürümle çakışıyor. Sahibi canlı dalı kendi dalına birleştirsin: dil dosyalarında ve testte iki tarafın satırları da kalmalı.
+- **Rapor:** Bütün oyunlar artık kamera olmadan da oynanabiliyor.
