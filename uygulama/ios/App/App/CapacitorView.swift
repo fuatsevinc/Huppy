@@ -21,8 +21,14 @@ final class HuppioViewController: CAPBridgeViewController {
     // Otomatik deneme (deneme/ios.mjs): verilen betik sayfada çalışır, sonucu Belgeler klasörüne yazılır. Mağaza sürümünde yoktur.
     private func runCheck() {
         guard let script = ProcessInfo.processInfo.environment["HUPPIO_DENEME"] else { return }
-        DispatchQueue.main.asyncAfter(deadline: .now() + 8) { [weak self] in
-            self?.webView?.callAsyncJavaScript(script, arguments: [:], in: nil, in: .page) { result in
+        DispatchQueue.main.asyncAfter(deadline: .now() + 2) { [weak self] in
+            guard let web = self?.webView else { return }
+            // Açılış sayfası dile yönlendirir; betik ancak dil sayfası yüklenince çalışır.
+            guard !web.isLoading, let path = web.url?.path, path.count > "/index.html".count, path.hasSuffix("/index.html") else {
+                self?.runCheck()
+                return
+            }
+            web.callAsyncJavaScript(script, arguments: [:], in: nil, in: .page) { result in
                 let text: String
                 switch result {
                 case .success(let value): text = String(describing: value)
