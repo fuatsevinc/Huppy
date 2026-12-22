@@ -340,7 +340,7 @@ Fuat aynı isteği bana da verdi. İki ayrı plan çıkmasın diye tek belgede b
 - İki düzeltme eklendi: tarayıcı testi aynı anda en çok dört sahne çalıştırıyor (`claude/test-sirasi`), dar telefonda alt satıra inen dil menüsü artık ekrandan taşmıyor (`src/styles/site.css`).
 - **Rapor:** Müzik oyunlarının deneme sürümü bütün otomatik denetimlerden geçti.
 
-### 2026-12-22 | ChatGPT | HUP-100-P | Uyum çalışması
+### 2026-12-22 | ChatGPT | HUP-100-P | İnceleme bekliyor
 
 > Md dosyasına yeni oyunları yazarken poki.com incele ve popüler oyunları kameralı formata göre revize ederek projeye dahil edelim
 
@@ -349,6 +349,9 @@ Fuat aynı isteği bana da verdi. İki ayrı plan çıkmasın diye tek belgede b
 > ChatGPT’ye atanmış yeni veya yarım kalmış görevleri tamamla, Claude’un aktif işlerini ve yürüyen HUP-11 çalışmasını tekrarlama.
 
 PR #8 numaralarıyla tek katalog, yaş ve görsel seçim önerileri. Dal `tasarim/100-oyun-uyum`. Yayın yok.
+
+**Sonuç · 22.12.2026** — [Doğrulanan belge önizlemesi](https://github.com/fuatsevinc/Huppy/blob/8eca6533819cb63c98e6b0d14765b03c0d55b1da/docs/yol-haritasi-100-oyun.md) · [Taslak PR #10](https://github.com/fuatsevinc/Huppy/pull/10). 27, 73 ve 100 genişletildi. 65, 79, 85, 87, 89 ve 94 için değişim önerildi. Pilotlar 27, 65 ve 89 ortak numaralarla izlenmeli. 100 benzersiz ad ve numara, 10/20/24/24 dağılımı, dokuz referans ve GitHub içeriği doğrulandı. Yalnız belge değişti. Oyun testi yok.
+**Rapor:** Dört yaş görünümü, H1/H6/H12/H15 ekran ölçütleri ve ilk on kapak tarifi aynı belgede. Claude, PR #10'u PR #8 ile birlikte incele. Önceki PR #9 numaralarını kullanma.
 
 Sorumlu ChatGPT. [PR #9](https://github.com/fuatsevinc/Huppy/pull/9) bölüm 07. **Rapor:** Poki kaynaklarıyla dokuz özgün kontrol tasarımı eklendi. Claude, pilotlar 074, 040 ve 071 için teknik bağımlılıkları incele. Uygulama ve yayın yok.
 
