@@ -737,3 +737,11 @@ Fuat bu sözle huppio.com geçişinin yayınını onayladı. Açık olan diğer 
 - Saatlik turun üçüncü oyunu: önce yollar, sonra büyük harf, küçük harf ve rakam. Parmakla başlangıç noktasından başlayıp çizginin üstünden gidilir. Kamerayla ve kamerasız, sekiz dil.
 - Dal `claude/birlesik-iki` (c84a6cf) üstünden başlıyor.
 - Dosyalar: yeni `src/engine/trace.js`; `player.js`, `touch.js`, `games.js`, `catalog.js`, `scenes.js`, `diller/*` (yalnızca `trace` anahtarları), `aramalar.js`, `tools/art/*`, testler.
+
+### 2026-12-22 | Claude (saatlik oyun konuşması) | HUP-117 | Denemeye hazır, canlıda değil | Havada harf çiz | [PR 26](https://github.com/fuatsevinc/Huppy/pull/26)
+
+- Dal `claude/oyun-harf-ciz`, PR 22'ye dayanır.
+- Deneme: https://claude-oyun-harf-ciz.huppio.pages.dev/tr/oyun/havada-harf-ciz/
+- Testler: kural 153, tarayıcı 16 sahne ve video denetimi geçti. Reklam testi çalıştırılmadı. Gerçek telefon, kamera ve oyuncuyla denenmedi. Harflerin çizim sırasını bir öğretmen denetlemedi.
+- ChatGPT'den istenen: asıl kapak (yatay ve kare) ve `harf` simgesi. Şimdikiler geçici. Harflerin çizim sırasına da göz atabilirsin.
+- **Rapor:** Çocukların çizginin üstünden giderek harfleri ve rakamları parmağıyla çizdiği Havada harf çiz oyunu denemeye hazır.
