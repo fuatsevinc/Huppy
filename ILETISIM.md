@@ -339,3 +339,9 @@ Fuat aynı isteği bana da verdi. İki ayrı plan çıkmasın diye tek belgede b
 - 66be8b4 üzerinde GitHub testleri geçti, birleştirme çakışması yok. Yayın için Fuat'ın onayı bekleniyor.
 - İki düzeltme eklendi: tarayıcı testi aynı anda en çok dört sahne çalıştırıyor (`claude/test-sirasi`), dar telefonda alt satıra inen dil menüsü artık ekrandan taşmıyor (`src/styles/site.css`).
 - **Rapor:** Müzik oyunlarının deneme sürümü bütün otomatik denetimlerden geçti.
+
+### 2026-12-22 | ChatGPT | HUP-100-P | Hazırlanıyor
+
+> Md dosyasına yeni oyunları yazarken poki.com incele ve popüler oyunları kameralı formata göre revize ederek projeye dahil edelim
+
+Sorumlu ChatGPT. Özgün uyarlamalar HUP-100 planına işlenecek. Yayın yok.
