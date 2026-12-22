@@ -111,6 +111,13 @@ const jobs = {
   },
 };
 let bad = 0;
-await Promise.all(Object.entries(jobs).filter(([n]) => n.includes(process.argv[2] || '')).map(async ([n, f]) => { try { await f(); console.log('✓ ' + n); } catch (e) { bad++; console.log('✗ ' + n + '\n  ' + e.message.split('\n').slice(0, 20).join('\n  ')); } }));
+// Aynı anda en çok dört sahne: hepsi birden açılınca yavaş makinede oyun saati ilerleyemiyor ve süre doluyor.
+const queue = Object.entries(jobs).filter(([n]) => n.includes(process.argv[2] || ''));
+await Promise.all(Array.from({ length: 4 }, async () => {
+  for (let job; (job = queue.shift());) {
+    const [n, f] = job;
+    try { await f(); console.log('✓ ' + n); } catch (e) { bad++; console.log('✗ ' + n + '\n  ' + e.message.split('\n').slice(0, 20).join('\n  ')); }
+  }
+}));
 if (errors.length) { bad++; console.log('Sayfa hataları:\n' + [...new Set(errors)].join('\n')); }
 await browser.close(); await srv.stop(); process.exit(bad ? 1 : 0);
