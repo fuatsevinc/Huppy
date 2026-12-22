@@ -62,6 +62,7 @@ export default {
       quiz: 'Chạm vào quả bóng có đáp án đúng',
       trace: 'Bắt đầu từ chấm tròn và đi theo nét, không nhấc ngón tay',
       seek: 'Tìm món đồ chơi trên thẻ ở trong phòng rồi chạm vào nó',
+      pairs: 'Lật hai thẻ, nếu giống nhau thì là của bạn',
       simon: 'Chạm vào các màu theo đúng thứ tự',
       rps: 'Chạm vào búa, bao hoặc kéo',
       beat: 'Chạm vào vòng tròn khi bóng rơi tới',
@@ -91,6 +92,7 @@ export default {
     songs: { jingle: 'Jingle Bells', nese: 'Khúc hoan ca', yildiz: 'Twinkle, Twinkle, Little Star', saints: 'When the Saints', elise: 'Für Elise', turk: 'Hành khúc Thổ Nhĩ Kỳ', cancan: 'Can-can', jacques: 'Frère Jacques' },
     alphabet: 'AĂÂBCDĐEÊGHIKLMNOÔƠPQRSTUƯVXY',
     versions: {
+      pairs: { resim: 'Hình ảnh', sayi: 'Số', robot: 'Đấu với robot', iki: 'Hai người' },
       seek: { bul: 'Tìm đồ chơi', golge: 'Tìm theo bóng', dolap: 'Mở cửa tủ', fener: 'Đèn pin' },
       trace: { yol: 'Đường nét', buyuk: 'ABC', kucuk: 'abc', rakam: '123' },
       quiz: { say: 'Đếm', topla: 'Cộng', cikar: 'Trừ', carp: 'Nhân' },
@@ -269,6 +271,12 @@ export default {
       about: 'Đồ chơi trong phòng trẻ em bị lạc mất. Nhìn tấm thẻ ở phía trên và tìm món đồ chơi đó trong phòng. Bạn cũng có thể nhận ra nó qua cái bóng, mở tủ hoặc tìm trong bóng tối bằng đèn pin.',
       steps: ['Chọn cách tìm: tìm đồ chơi, tìm theo bóng, mở cửa tủ hoặc đèn pin.', 'Nhìn tấm thẻ ở phía trên để biết món nào đang thiếu.', 'Giữ ngón trỏ trên món đồ chơi một lúc. Khi không dùng camera, chỉ cần chạm; với đèn pin, hãy giữ ngón tay.', 'Tìm càng nhiều đồ chơi càng tốt trong 60 giây.'],
       tips: ['Chạm nhầm món khác không mất điểm.', 'Nhớ những gì bạn thấy sau mỗi cánh cửa, sẽ có ích về sau.', 'Mỗi lần tìm xong, căn phòng lại có thêm đồ.', 'Khi bật camera, bạn thấy mình trong chiếc gương trên tường.'],
+    },
+    pairs: {
+      name: 'Tìm cặp giống nhau', how: 'Tìm hai thẻ giống nhau trong các thẻ úp',
+      about: 'Các thẻ đang úp xuống. Mỗi lần bạn lật hai thẻ, nếu giống nhau là bạn đã tìm được một cặp. Hãy nhớ vị trí các thẻ và chơi một mình, đấu với robot hoặc thay phiên với bạn bè.',
+      steps: ['Chọn cách chơi: hình ảnh, số, đấu với robot hoặc hai người.', 'Giữ ngón trỏ trên một thẻ trong giây lát để lật thẻ. Khi chơi không dùng camera, chỉ cần chạm.', 'Lật thẻ thứ hai. Nếu giống nhau, cặp thẻ là của bạn; nếu không, cả hai úp lại.', 'Tìm hết các cặp.'],
+      tips: ['Khi chơi một mình, lúc đầu các thẻ được mở ra một lát, hãy nhìn kỹ.', 'Ở phần số, hãy ghép mỗi số với thẻ có đúng bấy nhiêu quả táo.', 'Hoàn thành bàn với ít lỗi sẽ được nhiều điểm hơn.', 'Khi chơi hai người, ai tìm được cặp thì được chơi tiếp.'],
     },
     simon: {
       name: 'Nhớ màu sắc', how: 'Lặp lại các màu theo đúng thứ tự',

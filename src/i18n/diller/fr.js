@@ -62,6 +62,7 @@ export default {
       quiz: 'Touche le ballon qui porte la bonne réponse',
       trace: 'Pars du point et suis la ligne sans lever le doigt',
       seek: 'Trouve dans la chambre le jouet de la carte et touche-le',
+      pairs: 'Retourne deux cartes : si elles sont pareilles, elles sont à toi',
       simon: 'Touche les couleurs dans le même ordre',
       rps: 'Touche pierre, feuille ou ciseaux',
       beat: 'Touche l’anneau quand la boule arrive',
@@ -91,6 +92,7 @@ export default {
     songs: { jingle: 'Jingle Bells', nese: 'Hymne à la joie', yildiz: 'Ah ! vous dirai-je, maman', saints: 'When the Saints', elise: 'La Lettre à Élise', turk: 'Marche turque', cancan: 'Cancan', jacques: 'Frère Jacques' },
     alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
     versions: {
+      pairs: { resim: 'Images', sayi: 'Nombres', robot: 'Contre le robot', iki: 'À deux' },
       seek: { bul: 'Chercher', golge: 'Ombre', dolap: 'Ouvrir les portes', fener: 'Lampe de poche' },
       trace: { yol: 'Chemins', buyuk: 'ABC', kucuk: 'abc', rakam: '123' },
       quiz: { say: 'Compter', topla: 'Additionner', cikar: 'Soustraire', carp: 'Multiplier' },
@@ -269,6 +271,12 @@ export default {
       about: 'Des jouets se sont perdus dans la chambre d’enfant. Regarde la carte en haut et trouve ce jouet dans la pièce. Tu peux aussi le reconnaître à son ombre, ouvrir les placards ou chercher dans le noir avec une lampe de poche.',
       steps: ['Choisis comment chercher : chercher, ombre, ouvrir les portes ou lampe de poche.', 'Regarde la carte en haut pour savoir quel jouet manque.', 'Garde l’index un instant sur le jouet. Sans caméra, il suffit de le toucher ; avec la lampe, garde le doigt appuyé.', 'Trouve le plus de jouets possible en 60 secondes.'],
       tips: ['Un mauvais jouet n’enlève pas de points.', 'Retiens ce que tu as vu derrière chaque porte, cela t’aidera ensuite.', 'La chambre se remplit un peu plus à chaque fois.', 'Avec la caméra, tu te vois dans le miroir du mur.'],
+    },
+    pairs: {
+      name: 'Trouve la paire', how: 'Trouve deux cartes identiques parmi les cartes cachées',
+      about: 'Les cartes sont face cachée. Tu en retournes deux à la fois, et si elles sont pareilles, tu as trouvé une paire. Retiens où elles sont et joue seul, contre le robot ou chacun son tour avec un ami.',
+      steps: ['Choisis comment jouer : images, nombres, contre le robot ou à deux.', 'Garde l’index un instant sur une carte pour la retourner. Sans caméra, il suffit de la toucher.', 'Retourne une deuxième carte. Si elles sont pareilles, la paire est à toi, sinon elles se retournent.', 'Trouve toutes les paires.'],
+      tips: ['En jouant seul, tu vois toutes les cartes un court instant au début : regarde bien.', 'Dans la version nombres, associe chaque nombre à la carte qui a autant de pommes.', 'Une table finie avec peu d’erreurs rapporte plus de points.', 'À deux, celui qui trouve une paire rejoue.'],
     },
     simon: {
       name: 'Mémoire des couleurs', how: 'Répète les couleurs dans le même ordre',

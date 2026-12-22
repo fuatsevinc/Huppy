@@ -389,3 +389,28 @@ test('kayıp oyuncaklar: kamerada ve fenerde üstünden geçmek seçmez, durmak 
   const { g, t, step } = seeker('fener'), q = wanted(g); t.press(1, q.x, q.y); step(10); assert.equal(g.score, 0); step(30); assert.equal(g.score, 1);
   const b = g.turned(390, 844); assert.equal(b.seek_, g.seek_);
 });
+
+// --- Eşini bul ---
+const pairer = (mode, W = 1280, H = 720) => { const g = new Game('pairs', W, H, null, { touch: true, mode }), t = new Touch(), step = (n = 1) => { for (let i = 0; i < n; i++) g.update(1 / 60, t.hands(g, 1 / 60)); }; g.wait = 0; step(150); return { g, t, step }; };
+const flip = (s, i) => { const p = s.g.pairsSpots()[i]; tap(s, p.x, p.y); }, mateOf = (g, i) => g.pairs_.cards.findIndex((c, j) => j !== i && c.k === g.pairs_.cards[i].k), shut = g => g.pairs_.cards.findIndex(c => !c.won && !c.open);
+
+test('eşini bul: her kartın tek eşi var, kartlar ekrana sığar ve dokunacak kadar büyük', () => {
+  for (const [W, H] of [[1280, 720], [844, 390], [640, 1280], [640, 480], [390, 844]]) for (const mode of ['resim', 'sayi', 'robot', 'iki']) { const { g } = pairer(mode, W, H); for (let r = 0; r < (g.pairsDuel() ? 1 : 3); r++) { if (r) g.pairsDeal(); const C = g.pairs_.cards, S = g.pairsSpots(); assert.equal(C.length, g.pairsDuel() ? 18 : [6, 8, 12][r]); for (let i = 0; i < C.length; i++) { assert.equal(C.filter(c => c.k === C[i].k).length, 2); if (mode === 'sayi') assert.notEqual(C[i].form, C[mateOf(g, i)].form); assert.ok(S[i].x - S[i].r >= 0 && S[i].x + S[i].r <= W && S[i].y - S[i].r > 0 && S[i].y + S[i].r <= H); assert.ok(S[i].r * 2 > Math.min(W, H) * .15, 'kart küçük'); } } }
+});
+
+test('eşini bul: eş kalır, eş olmayan kapanır, üç masa bitince oyun biter', () => {
+  for (const mode of ['resim', 'sayi']) { const s = pairer(mode), { g, step } = s; const bad = g.pairs_.cards.findIndex((c, i) => i && c.k !== g.pairs_.cards[0].k); flip(s, 0); flip(s, bad); assert.equal(g.pairs_.open.length, 2); flip(s, mateOf(g, 0)); assert.equal(g.pairs_.open.length, 2, 'üçüncü kart açıldı'); step(120); assert.equal(g.pairs_.miss, 1); assert.ok(!g.pairs_.cards[0].open && g.score === 0);
+    let n = 0; while (!g.over && n++ < 40) { const i = shut(g); if (i >= 0 && !g.pairs_.end) { flip(s, i); flip(s, mateOf(g, i)); } step(60); if (g.pairs_.peek) step(150); } assert.ok(g.over); assert.equal(g.score, 13 + 15); }
+});
+
+test('eşini bul: iki kişide sıra yanlışta geçer, eş bulan yine oynar', () => {
+  const s = pairer('iki'), { g, step } = s; let i = shut(g); flip(s, i); flip(s, mateOf(g, i)); step(60); assert.deepEqual([g.pairs_.turn, g.pairs_.wins[0]], [0, 1]); i = shut(g); flip(s, i); flip(s, g.pairs_.cards.findIndex((c, j) => !c.won && j !== i && c.k !== g.pairs_.cards[i].k)); step(120); assert.equal(g.pairs_.turn, 1); i = shut(g); flip(s, i); flip(s, mateOf(g, i)); step(60); assert.deepEqual(g.pairs_.wins, [1, 1]); assert.equal(g.score, 1); const b = g.turned(390, 844); assert.equal(b.pairs_, g.pairs_);
+});
+
+test('eşini bul: robot kendi başına oynar, sırası bitince bırakır ve oyun hep biter', () => {
+  let bot = 0, games = 30; for (let k = 0; k < games; k++) { const s = pairer('robot'), { g, step } = s; let n = 0; while (!g.over && n++ < 600) { if (g.pairs_.turn === 0 && !g.pairs_.end && g.pairs_.open.length < 2) { const open = g.pairs_.cards.map((c, i) => i).filter(i => !g.pairs_.cards[i].won && !g.pairs_.cards[i].open); flip(s, open[Math.random() * open.length | 0]); } step(30); } assert.ok(g.over, 'bitmedi'); assert.equal(g.pairs_.wins[0] + g.pairs_.wins[1], 9); assert.equal(g.score, g.pairs_.wins[0]); bot += g.pairs_.wins[1]; } assert.ok(bot / games > 4.5 && bot / games < 8.8, `robot ortalaması ${bot / games}`);
+});
+
+test('eşini bul: kamerada üstünden geçmek açmaz, durmak açar', () => {
+  const g = new Game('pairs', 1280, 720, null, { mode: 'resim' }), h = { hs: 90, l: Array.from({ length: 21 }, () => ({ x: 20, y: 700 })) }; g.wait = 0; for (let i = 0; i < 150; i++) g.update(1 / 60, [h]); const S = g.pairsSpots(); for (let i = 0; i < 50; i++) { h.l[8] = { x: i * 26, y: S[0].y }; g.update(1 / 60, [h]); } assert.equal(g.pairs_.open.length, 0); h.l[8] = { x: S[0].x, y: S[0].y }; for (let i = 0; i < 120; i++) g.update(1 / 60, [h]); assert.deepEqual(g.pairs_.open, [0]);
+});

@@ -62,6 +62,7 @@ export default {
       quiz: 'Toca el globo con la respuesta correcta',
       trace: 'Empieza en el punto y sigue la línea sin levantar el dedo',
       seek: 'Busca en la habitación el juguete de la tarjeta y tócalo',
+      pairs: 'Da la vuelta a dos cartas; si son iguales, son tuyas',
       simon: 'Toca los colores en el mismo orden',
       rps: 'Toca piedra, papel o tijera',
       beat: 'Toca el aro cuando llegue la bola',
@@ -91,6 +92,7 @@ export default {
     songs: { jingle: 'Jingle Bells', nese: 'Himno de la alegría', yildiz: 'Estrellita', saints: 'When the Saints', elise: 'Para Elisa', turk: 'Marcha turca', cancan: 'Cancán', jacques: 'Frère Jacques' },
     alphabet: 'ABCDEFGHIJKLMNÑOPQRSTUVWXYZ',
     versions: {
+      pairs: { resim: 'Dibujos', sayi: 'Números', robot: 'Contra el robot', iki: 'Dos jugadores' },
       seek: { bul: 'Buscar', golge: 'Por su sombra', dolap: 'Abrir puertas', fener: 'Linterna' },
       trace: { yol: 'Caminos', buyuk: 'ABC', kucuk: 'abc', rakam: '123' },
       quiz: { say: 'Contar', topla: 'Sumar', cikar: 'Restar', carp: 'Multiplicar' },
@@ -269,6 +271,12 @@ export default {
       about: 'En la habitación se han perdido los juguetes. Mira la tarjeta de arriba y busca ese juguete. También puedes reconocerlo por su sombra, abrir los armarios o buscar a oscuras con una linterna.',
       steps: ['Elige cómo buscar: buscar, por su sombra, abrir puertas o linterna.', 'Mira la tarjeta de arriba para saber qué juguete falta.', 'Deja el índice un momento sobre el juguete. Sin cámara basta con tocarlo; con la linterna, mantén el dedo pulsado.', 'Encuentra todos los juguetes que puedas en 60 segundos.'],
       tips: ['Tocar un juguete equivocado no quita puntos.', 'Recuerda qué viste detrás de cada puerta, te servirá después.', 'La habitación se llena un poco más cada vez que la ordenas.', 'Con la cámara puedes verte en el espejo de la pared.'],
+    },
+    pairs: {
+      name: 'Encuentra la pareja', how: 'Encuentra dos cartas iguales entre las ocultas',
+      about: 'Las cartas están boca abajo. Das la vuelta a dos cada vez, y si son iguales has encontrado una pareja. Recuerda dónde está cada una y juega solo, contra el robot o por turnos con un amigo.',
+      steps: ['Elige cómo jugar: dibujos, números, contra el robot o dos jugadores.', 'Deja el índice un momento sobre una carta para darle la vuelta. Sin cámara basta con tocarla.', 'Da la vuelta a otra carta. Si son iguales, la pareja es tuya; si no, las dos se tapan.', 'Encuentra todas las parejas.'],
+      tips: ['Cuando juegas solo, al principio ves todas las cartas un momento: fíjate bien.', 'En la versión de números, une cada número con la carta que tiene esas manzanas.', 'Terminar una mesa con pocos errores da más puntos.', 'Con dos jugadores, quien encuentra una pareja juega otra vez.'],
     },
     simon: {
       name: 'Memoria de colores', how: 'Repite los colores en el mismo orden',
