@@ -80,6 +80,7 @@ export const PROPS = {
   renkler: [() => G(...[['#ff3d5a', -40, -40], ['#1e7bff', 40, -40], ['#ffcb2e', -40, 40], ['#1fc24a', 40, 40]].map(([c, x, y]) => at(pad(c), x, y, 0, 0, 0, 0, .47)))], ...Object.fromEntries(['#ff3151', '#1f78ff', '#ffc21f', '#1fbf48'].map((c, i) => ['renk' + i, [() => pad(c)]])),
   davul: [() => G(at(drum('#e5263c'), 0, -4), bar(V(-20, -50, 40), V(62, -88, 60), 5, mat('#e8b56a')), bar(V(20, -50, 40), V(-62, -88, 60), 5, mat('#e8b56a')), at(ball(8, mat('#e8b56a'), 24), -20, -50, 40), at(ball(8, mat('#e8b56a'), 24), 20, -50, 40)), S],
   ...Object.fromEntries([['snare', '#1e7bff'], ['tom1', '#ff8412'], ['tom2', '#1fbf48'], ['floor', '#7a3cff']].map(([n, c]) => ['d-' + n, [() => drum(c), S]])), 'd-crash': [() => cymbal(false), S], 'd-ride': [() => cymbal(false), S], 'd-hat': [() => cymbal(true), S], 'd-kick': [() => G(kick(), text('BAM', 40, 40, '#e5263c', '#fff'))],
+  köpük: [() => G(at(star(), 0, 4, -10, 0, 0, 0, .55), ball(82, mat('#8fdcff', { transparent: true, opacity: .42, roughness: .04, clearcoat: 1, depthWrite: false }), 64))],
   hedef0: [() => target('#e5203a')], hedef1: [() => target('#1f78ff')], çukur: [hole, { tilt: .4 }],
 };
 export function prop(name, scale = 1.6) { const [make, opt = {}] = PROPS[name]; return render(G(make()), 200, 200, { scale, cx: 0, cy: 0, flat: true, ...opt }); }

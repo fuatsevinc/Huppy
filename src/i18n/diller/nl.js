@@ -68,6 +68,7 @@ export default {
       keeper: 'Tik op de ring, de keeper reikt ernaartoe',
       dodge: 'Veeg omhoog, omlaag, naar rechts of links; pijltjestoetsen werken ook',
       fight: 'Tik op de doelen voordat de gele cirkel op is',
+      foam: 'Tik op de bellen',
     },
     watch: 'Kijk', turn: 'Jouw beurt', rewatch: 'Kijk nog eens', bravo: 'Goed zo!',
     rpsCount: ['Steen', 'Papier', 'Schaar', 'Nu!'], rpsResult: ['Gelijk', 'Gewonnen!', 'Verloren'], rpsHand: 'Laat je hand zien', you: 'Jij', computer: 'Computer',
@@ -206,6 +207,12 @@ export default {
       about: 'De hoogte van je hand bepaalt de toon, de ruimte tussen duim en wijsvinger het volume. Met twee handen maak je twee geluiden.',
       steps: ['Laat één hand aan de camera zien.', 'Omhoog wordt de toon hoger, omlaag lager.', 'Doe duim en wijsvinger open voor meer geluid. Tegen elkaar is het stil.'],
       tips: ['De tonen passen altijd bij elkaar, fout spelen is lastig.', 'Houd met één hand een lange toon aan en speel met de andere een wijsje.', 'Langzame bewegingen klinken mooier.'],
+    },
+    foam: {
+      name: 'Bellen knallen', how: 'Raak de bellen aan en kijk wat erin zit',
+      about: 'Een rustig spel voor de kleinsten. Grote bellen zweven langzaam en knappen met een klankje, en in sommige zit een verrassing. Geen tijd, geen punten, niet verliezen.',
+      steps: ['Laat je hand aan de camera zien of speel zonder camera.', 'Raak een bel aan met je hand.', 'Kijk naar de verrassing en laat de volgende knappen.'],
+      tips: ['Elke bel heeft een eigen klank: hoe meer je er laat knappen, hoe langer het wijsje.', 'Na elke twaalfde bel regent het kleine belletjes.', 'Ga bij kleine kinderen zitten en laat om de beurt een bel knappen.'],
     },
     simon: {
       name: 'Kleuren onthouden', how: 'Herhaal de kleuren in dezelfde volgorde',

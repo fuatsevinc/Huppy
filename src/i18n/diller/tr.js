@@ -70,6 +70,7 @@ export default {
       keeper: 'Halkaya dokun, kaleci oraya uzanır',
       dodge: 'Yukarı, aşağı, sağa ya da sola kaydır; ok tuşları da olur',
       fight: 'Hedeflere sarı çember bitmeden dokun',
+      foam: 'Köpüklere dokun',
     },
     watch: 'İzle', turn: 'Sıra sende', rewatch: 'Tekrar izle', bravo: 'Bravo!',
     rpsCount: ['Taş', 'Kağıt', 'Makas', 'Göster!'], rpsResult: ['Berabere', 'Kazandın!', 'Kaybettin'], rpsHand: 'Elini göster', you: 'Sen', computer: 'Bilgisayar',
@@ -208,6 +209,12 @@ export default {
       about: 'Elinin yüksekliği notayı, baş ve işaret parmağının arası sesin gücünü belirler. İki elinle iki ayrı ses çıkarırsın.',
       steps: ['Bir elini kameraya göster.', 'Yukarı kaldır ses incelsin, indir kalınlaşsın.', 'Başparmağınla işaret parmağını aç, ses yükselsin. Birleştirince susar.'],
       tips: ['Notalar her zaman birbirine uyar, yanlış ses çıkarman zor.', 'Bir elinle uzun bir ses tut, öbürüyle ezgi çal.', 'Yavaş hareket daha güzel duyulur.'],
+    },
+    foam: {
+      name: 'Köpük patlat', how: 'Köpüklere dokun, içinden ne çıkacak bak',
+      about: 'En küçükler için sakin bir oyun. Kocaman köpükler yavaşça süzülür, dokununca çınlayarak patlar, bazılarının içinden sürpriz çıkar. Süre, puan ve kaybetmek yok.',
+      steps: ['Elini kameraya göster ya da kamerasız oyna.', 'Bir köpüğe elinle dokun.', 'İçinden çıkan sürprizi izle, sonra yenisini patlat.'],
+      tips: ['Her köpük ayrı bir ses çıkarır, ne kadar patlatırsan o kadar uzun bir ezgi olur.', 'On iki köpükte bir küçük köpükler yağar.', 'Çocuğun küçükse yanında otur, sırayla patlatın.'],
     },
     simon: {
       name: 'Renk hafızası', how: 'Yanan renkleri aynı sırayla tekrarla',

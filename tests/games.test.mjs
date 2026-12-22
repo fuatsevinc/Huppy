@@ -156,3 +156,9 @@ test('kamerasız: kaleci halkaya uzanır, hedefe dokununca vurur, top ayağa gel
   }
 });
 test('kamerasız: her oyunun anlatımı var, listede olmayan oyunda yok', () => { for (const g of GAMES) for (const l of LANGS) assert.equal(!!texts(l).play.touch[g.id], TOUCH.has(g.id), g.id + ' ' + l); });
+test('köpük patlat: dokunulan patlar, dokunulmayan durur, puan ve bitiş yoktur', () => {
+  for (const [W, H] of [[1280, 720], [640, 1280]]) {
+    const s = play('foam', W, H), g = s.g; s.step(180); assert.ok(g.bubbles.length >= 6, 'ekran boş kalmaz'); assert.equal(g.pops_ || 0, 0, 'kendiliğinden patlamaz');
+    for (let i = 0; i < 40; i++) { const b = g.bubbles.find(b => b.age > .4 && b.y > 0); if (b) tap(s, b.x, b.y); s.step(20); } assert.ok(g.pops_ >= 30, `patlayan ${g.pops_}`); assert.equal(g.score, 0); assert.ok(!g.over);
+  }
+});

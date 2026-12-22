@@ -68,6 +68,7 @@ export default {
       keeper: 'Tap the ring and the goalkeeper reaches for it',
       dodge: 'Swipe up, down, right or left; arrow keys work too',
       fight: 'Tap the targets before the yellow circle runs out',
+      foam: 'Tap the bubbles',
     },
     watch: 'Watch', turn: 'Your turn', rewatch: 'Watch again', bravo: 'Well done!',
     rpsCount: ['Rock', 'Paper', 'Scissors', 'Show!'], rpsResult: ['Draw', 'You win!', 'You lose'], rpsHand: 'Show your hand', you: 'You', computer: 'Computer',
@@ -206,6 +207,12 @@ export default {
       about: 'The height of your hand sets the note, the gap between thumb and index finger sets the volume. With two hands you make two separate sounds.',
       steps: ['Show one hand to the camera.', 'Move it up for a higher note, down for a lower one.', 'Open your thumb and index finger to make it louder. Close them for silence.'],
       tips: ['The notes always fit together, so it’s hard to play a wrong one.', 'Hold a long note with one hand and play a tune with the other.', 'Slow movements sound nicer.'],
+    },
+    foam: {
+      name: 'Pop the bubbles', how: 'Touch the bubbles and see what is inside',
+      about: 'A calm game for the youngest. Big bubbles drift slowly and pop with a chime, and some of them hide a surprise. No timer, no points, no losing.',
+      steps: ['Show your hand to the camera or play without a camera.', 'Touch a bubble with your hand.', 'Watch the surprise float out, then pop the next one.'],
+      tips: ['Every bubble makes its own sound, so the more you pop, the longer the tune gets.', 'After every twelfth bubble, tiny bubbles rain down.', 'Sit with young children and take turns popping.'],
     },
     simon: {
       name: 'Colour memory', how: 'Repeat the colours in the same order',
