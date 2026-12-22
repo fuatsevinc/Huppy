@@ -158,7 +158,7 @@ export class Game {
       if (i.kind === 'bomba') { this.hurt(i.x, i.y); this.lose(); if (this.over) return; continue; }
       const ang = Math.atan2(h.l[8].y - h.p[8].y, h.l[8].x - h.p[8].x), nx = -Math.sin(ang), ny = Math.cos(ang);
       for (const s of [1, -1]) this.bits.push({ half: s, kind: i.kind, r: i.r, cut: ang, x: i.x, y: i.y, vx: i.vx + nx * s * U * .25, vy: i.vy * .4 + ny * s * U * .25, a: 0, spin: s * 2.5, age: 0, life: 1.4 });
-      this.combo = this.t - this.lastHit < .45 ? this.combo + 1 : 1; this.lastHit = this.t; this.bestSeries = Math.max(this.bestSeries, this.combo); this.gain(this.combo > 1 ? 2 : 1, i.x, i.y); if (this.combo === 3) this.pops.push({ t: 'Seri!', x: i.x, y: i.y - U * .1, age: 0, c: '#fff' });
+      this.combo = this.t - this.lastHit < .45 ? this.combo + 1 : 1; this.lastHit = this.t; this.bestSeries = Math.max(this.bestSeries, this.combo); this.gain(this.combo > 1 ? 2 : 1, i.x, i.y); if (this.combo === 3) this.pops.push({ t: fill(T.series, { n: 3 }), x: i.x, y: i.y - U * .1, age: 0, c: '#fff' });
       this.burst(i.x, i.y, FRUIT[i.kind].flesh, 16); this.say('slice');
     }
   }

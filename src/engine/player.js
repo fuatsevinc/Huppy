@@ -71,7 +71,7 @@ function stopCamera() { stream?.getTracks().forEach(t => t.stop()); stream = nul
 // Oyundan çıkınca kamera kapanır. İçeride başka oyuna geçildiyse onun sayfasına gidilir.
 function exit() {
   if (rec) { rec.m.stop(); return; }
-  running = false; game?.stop(); stopCamera(); menuOpen = false; $('menu').hidden = true; choose(false); $('cursor').hidden = true; shell.hidden = true; document.body.classList.remove('oyunda');
+  running = false; game?.stop(); stopCamera(); menuOpen = false; $('menu').hidden = true; shell.classList.remove('liste'); choose(false); $('cursor').hidden = true; shell.hidden = true; document.body.classList.remove('oyunda');
   if (document.fullscreenElement) document.exitFullscreen();
   if (first && mode !== first) location.href = pageUrl(document.documentElement.lang + '/oyun/' + shell.dataset.slugs.split(' ').find(s => s.startsWith(mode + ':')).split(':')[1] + '/'); else $('go').focus();
 }
@@ -155,7 +155,7 @@ function choose(open) {
 $('ver').onclick = () => { choose(!choosing); if (!choosing) game?.hold(); };
 function menu(open) {
   if (open) choose(false);
-  menuOpen = open; if (open) { toastUntil = 0; hint(''); game?.stop(); } $('menu').hidden = !open; $('games').textContent = open ? T.close : T.games; if (!open) return;
+  menuOpen = open; if (open) { toastUntil = 0; hint(''); game?.stop(); } $('menu').hidden = !open; shell.classList.toggle('liste', open); $('games').textContent = open ? T.close : T.games; if (!open) return;
   requestAnimationFrame(() => $('g-' + mode)?.focus());
   $('list').replaceChildren(...GAMES.filter(g => !tv || onTv(g)).map(g => {
     const b = document.createElement('button'), i = document.createElement('img'), n = document.createElement('b'), h = document.createElement('span'); b.dataset.h = ''; b.id = 'g-' + g.id; if (g.id === mode) b.setAttribute('aria-current', 'true');

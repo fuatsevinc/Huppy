@@ -35,3 +35,6 @@ for (const l of LANGS.filter(l => l !== 'tr')) test(`${l} çevirisi eksiksiz`, (
   assert.notEqual(texts(l).play.watch, texts(l).play.turn);
 });
 test('her dilin adı ve paylaşım görseli var', () => { for (const l of LANGS) { assert.ok(INFO[l].name && INFO[l].locale); assert.ok(existsSync(new URL(`../public/og/${l}.jpg`, import.meta.url)), `${l} paylaşım görseli yok: npm run thumbs -- og`); } });
+test('motorda çevrilmeden ekrana yazılan yazı yok', () => {
+  for (const f of ['games', 'more', 'body', 'music', 'player']) { const s = readFileSync(new URL(`../src/engine/${f}.js`, import.meta.url), 'utf8'); assert.deepEqual(s.match(/(?:\bt: |\btext\(|label\(x, |toast\(|hint\(|textContent = )['`][^'`$]*\p{L}{2}[^'`]*['`]/gu) || [], [], f); }
+});
