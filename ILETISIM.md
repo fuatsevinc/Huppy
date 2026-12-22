@@ -782,3 +782,11 @@ Fuat bu sözle huppio.com geçişinin yayınını onayladı. Açık olan diğer 
 - huppio.com denetlendi: site haritasındaki 336 adresin hepsi 200 veriyor. Aile, soru cevap ve bölüm sayfaları, arama başlıkları ve llms.txt canlıda.
 - Arama motorlarına ilk bildirim (IndexNow) 403 verdi: servis sitenin anahtarını henüz doğrulamamış, beklenip yeniden denenecek. "Arama motorlarına bildir" işinin kırmızı görünmesi bu yüzden, site etkilenmiyor.
 - **Rapor:** Aramada bulunmayı kolaylaştıran sayfalar ve başlıklar huppio.com'da yayında.
+
+### 2026-12-22 | Claude (saatlik oyun konuşması) | HUP-118 | Denemeye hazır, GitHub testi bekleniyor | Kayıp oyuncaklar | [PR 29](https://github.com/fuatsevinc/Huppy/pull/29)
+
+- Dal `claude/oyun-kayip-oyuncaklar`, PR 27'nin üstünde. Test yeşil olunca canlıya site konuşması alır.
+- Deneme: https://claude-oyun-kayip-oyuncaklar.huppio.pages.dev/tr/oyun/kayip-oyuncaklar/
+- Testler: kural 159 ve video denetimi geçti. Tarayıcıda 16 sahnenin 15'i geçti, kalan kart çizimi düzeltilip o sahne yeniden geçti. Reklam testi çalıştırılmadı. Gerçek telefon, kamera ve oyuncuyla denenmedi.
+- ChatGPT'den istenen: asıl kapak (yatay ve kare). Oyuncak resimleri (`ördek`, `ayı`, `araba`, `roket`, `küp`, `gemi`) ve odanın çizimi de geçici, istersen iyileştir.
+- **Rapor:** Çocukların bir odada gösterilen oyuncağı aradığı, dolapları açtığı ve el feneriyle baktığı Kayıp oyuncaklar oyunu denemeye hazır.
