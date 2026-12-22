@@ -1,0 +1,247 @@
+// Türkçe metinler. Kaynak dil budur: yeni yazı önce buraya, sonra aynı anahtarla öbür dillere eklenir (npm test eksikleri söyler).
+export default {
+  site: {
+    tagline: 'Kumanda sensin',
+    title: 'kamerayla oynanan oyunlar',
+    description: 'Ön kameranla, ellerini oynatarak oynadığın ücretsiz tarayıcı oyunları. İndirme yok, kumanda yok.',
+  },
+  // Sayfaların ortak yazıları
+  ui: {
+    skip: 'İçeriğe geç', mainMenu: 'Ana menü', language: 'Dil',
+    games: 'Oyunlar', tv: 'Televizyon', how: 'Nasıl çalışır',
+    footNote: 'Kameranın görüntüsü cihazından çıkmaz. El takibi tarayıcının içinde yapılır.',
+    allGames: 'Bütün oyunlar', playOnTv: 'Televizyonda oyna', about: 'Hakkında ve iletişim',
+    imprint: 'Impressum', privacy: 'Gizlilik', cookies: 'Çerezler', terms: 'Kullanım koşulları', cookiePrefs: 'Çerez tercihleri',
+    consent: 'Çerez izni', consentText: 'Oyunlar ücretsiz, geliri reklamdan geliyor. Kabul edersen Google reklam göstermek için çerez kullanır. Reddedersen reklam yüklenmez, oyunlar aynen çalışır. 16 yaşından küçüksen bu seçimi ailen yapmalı.',
+    consentMore: 'Ayrıntılar', reject: 'Reddet', accept: 'Kabul et',
+    ad: 'Reklam', ads: 'Reklamlar', adSample: 'Örnek: reklam burada görünecek',
+    hero: 'Kameranı aç, elinle ya da bütün vücudunla oyna. Ücretsiz, indirme yok.',
+    motionStop: 'Hareketi durdur', motionStart: 'Hareketi başlat',
+    featured: 'Öne çıkan oyunlar', featuredNote: 'Başlamak için en iyileri', back: 'Geri kaydır', forward: 'İleri kaydır',
+    tvBand: 'Televizyonun karşısında bütün vücudunla oyna', tvBandText: 'Kameralı bilgisayarını televizyona bağla, geriye çekil. Oyunları uzaktan elinle ya da ok tuşlarıyla seçersin.', tvBandButton: 'Televizyon görünümü',
+    start: 'Kamerayı aç ve oyna', playName: '{name} oyna', free: 'Serbest oyun', seconds: '{n} saniye', lives: '{n} can', wholeBody: 'Bütün vücudun görünmeli',
+    safe: 'Görüntün cihazından çıkmaz, bize gönderilmez.', howTo: 'Nasıl oynanır', tips: 'İpuçları', unseen: 'Kamera seni görmüyorsa',
+    unseenBody: 'Kamerayı bel hizasına koy ve iki üç metre geri çekil. Başın ve ayakların görüntünün içinde olmalı. Işık arkandan değil önünden gelsin.',
+    unseenHand: 'Işığı arkana değil önüne al ve kameradan bir kol boyu uzakta dur. Elin görüntünün içinde olmalı.',
+    moreHelp: 'Daha fazla yardım', nextGame: 'Sıradaki oyun', platform: 'Web tarayıcısı',
+    lost: 'Sayfa bulunamadı', lostHead: 'Bu sayfa yok', lostText: 'Adres değişmiş olabilir. Şunlardan birini dene:',
+  },
+  tv: {
+    description: 'Kameralı oyunları televizyon ekranında, uzaktan elinle ya da kumandayla oyna.',
+    head: 'Ayağa kalk, geriye çekil', lead: 'İki üç metre geride dur, bütün vücudun görünsün. Resme basınca o oyun başlar. Kamerayı açıp uzaktan elinle de seçebilirsin.',
+    open: 'Kamerayı aç', far: 'Uzaktan oynananlar', near: 'Kameraya yakın oynananlar', connect: 'Televizyona nasıl bağlarım?',
+    steps: ['Kameralı bilgisayarını HDMI kablosuyla televizyona bağla.', 'Tarayıcıda bu sayfayı aç ve tam ekran yap.', 'Kamerayı sana baksın diye televizyonun altına ya da üstüne koy.'],
+    note: 'Televizyonun kendi tarayıcısı çoğu modelde kamera açamaz.',
+  },
+  // Oyun ekranı ve oyunların içi. Bu bölüm tarayıcıya gider, kısa tut.
+  play: {
+    again: 'Tekrar oyna', other: 'Başka oyun', clear: 'Temizle', recStart: 'Kaydı başlat', recStop: 'Kaydı bitir',
+    linesOn: 'Çizgiler videoda', linesOff: 'Çizgiler gizli', linesOnNote: 'El çizgileri ve skala videoda da görünür.', linesOffNote: 'El çizgilerini ve skalayı yalnızca sen görürsün.',
+    pick: 'Oyun seç', pickNote: 'Dokun, kumandayla seç ya da parmağını oyunun üstünde beklet.', games: 'Oyunlar', close: 'Kapat', best: 'Rekorun {n}',
+    mute: 'Sesi kapat', unmute: 'Sesi aç', full: 'Tam ekran', exit: 'Oyundan çık',
+    share: 'Paylaş', save: 'Videoyu indir', back: 'Oyuna dön', social: 'Sosyal medyada paylaş', upload: 'Buradan yükle:',
+    camAsk: 'Kamera izni isteniyor…', camNone: 'Bu cihazda kamera bulunamadı. Kameralı bir telefon, tablet ya da bilgisayarla dene.', camBusy: 'Kamerayı başka bir uygulama kullanıyor. Onu kapatıp tekrar dene.',
+    camFail: 'Kamera açılamadı. Tarayıcının adres çubuğundan kameraya izin ver. Bağlantıyı bir uygulamanın içinde açtıysan Safari ya da Chrome’da aç.',
+    trackFirst: 'Hareket takibi yükleniyor (yalnızca ilk seferde)…', preparing: 'Hazırlanıyor…', trackFail: 'Hareket takibi yüklenemedi. Bağlantını kontrol edip tekrar dene.', trackWait: 'Hareket takibi yükleniyor…', loadFail: 'Yüklenemedi. Bağlantını kontrol et ve oyunu yeniden seç.',
+    objFail: 'Nesne tanıma yüklenemedi. Tel çizmeye devam edebilirsin.', paintFail: 'Bu cihazda nesne boyama çalışmıyor, tel çizebilirsin.', objWait: 'Nesne tanıma yükleniyor, birazdan tekrar dene.', objMiss: 'Nesneyi ayıramadım. Biraz yaklaştırıp ortasını göster.', objGone: 'Nesne görüntüden çıktı.', sizeSet: 'Boyut sabitlendi.',
+    hintPoint: 'Bir nesneyi işaret parmağınla göster ve bekle', hintPinch: 'İki elinle çimdikle, ellerini ayır ve bırak: havada tel çiz', hintScale: 'Sağdan rengini, soldan boyutunu parmağınla seç', hintString: 'Parmağınla tellere vur; skala için nesneyi ya da teli göster', percent: '%{n}',
+    noRec: 'Bu tarayıcı video kaydını desteklemiyor.', permit: 'Videoda başkası varsa paylaşmadan önce izin al.', webm: 'Bu tarayıcı WebM video çeker, bazı sosyal medya siteleri bunu kabul etmez. Güncel Safari ya da Chrome ile çekersen MP4 olur.',
+    shareFail: 'Paylaşma ekranı açılamadı, video indirildi. Uygulamadan videoyu seçerek paylaşabilirsin.', saved: 'Video indirildi.', savedOpen: 'Video indirildi. {name} yeni sekmede açıldı, oradan İndirilenler klasöründeki videoyu seç.',
+    adBreak: 'Örnek: oyunlar arasındaki tam ekran reklam burada görünecek', adGo: 'Devam et',
+    handShow: 'Elini kameraya göster', handWait: 'Elini göster, oyun seni bekliyor', level: 'Seviye {n}', missed: 'Kaçtı', series: '{n} seri!',
+    record: 'Yeni rekor!', over: 'Oyun bitti', toStar: '{p} puan daha: {n} yıldız', allStars: 'Üç yıldızın üçü de senin', longest: 'En uzun seri {n}',
+    notes: ['Do', 'Re', 'Mi', 'Fa', 'Sol', 'La', 'Si'],
+    watch: 'İzle', turn: 'Sıra sende', rewatch: 'Tekrar izle', bravo: 'Bravo!',
+    rpsCount: ['Taş', 'Kağıt', 'Makas', 'Göster!'], rpsResult: ['Berabere', 'Kazandın!', 'Kaybettin'], rpsHand: 'Elini göster', you: 'Sen', computer: 'Bilgisayar',
+    bodyLost: 'Seni göremiyorum, ekrana dön', bodyFront: 'Kameranın karşısına geç', bodyFeet: 'Geri çekil, ayakların görünsün', bodyHead: 'Geri çekil, başın görünsün', bodyRight: 'Biraz sağa gel', bodyLeft: 'Biraz sola gel', bodyNear: 'Biraz yaklaş', bodyGood: 'Harika, öyle kal',
+    goal: 'Gol!', hit: 'Çarptın!', jump: 'Zıpla', duck: 'Eğil', goRight: 'Sağa geç', goLeft: 'Sola geç', punch: 'Yumruk', kick: 'Tekme',
+  },
+  categories: {
+    beden: { name: 'Bütün vücudunla', note: 'Ayağa kalk, iki üç metre geri çekil' },
+    hizli: { name: 'Hızlı oyunlar', note: 'Süre ve can peşinde' },
+    muzik: { name: 'Havada müzik', note: 'Dokunmadan çal' },
+    zihin: { name: 'Düşün ve yarat', note: 'Hatırla, tahmin et, havaya çiz' },
+  },
+  games: {
+    kick: {
+      name: 'Ayakla top sektir', how: 'Topu ayağınla, dizinle ve başınla havada tut',
+      about: 'Top yukarıdan iner, sen ayağınla, dizinle ya da başınla vurup havada tutarsın. Her sekme 1, kafa vuruşu 2 puan. Üç kez yere düşerse oyun biter.',
+      steps: ['Baştan ayağa görününceye kadar geri çekil.', 'Top inerken ayağını kaldırıp altına gir.', 'Topu yere düşürmeden sektirmeye devam et.'],
+      tips: ['Ayağını hafifçe kaldırman yeter, sert vurmana gerek yok.', 'Top nereye düşüyorsa oraya bir adım at.', 'Duran ayak topu ancak zayıf sektirir ve puan vermez.'],
+    },
+    keeper: {
+      name: 'Kaleci', how: 'Kaleye gelen topları elinle, ayağınla, gövdenle kurtar',
+      about: 'Kaledesin ve toplar üstüne geliyor. Halkanın olduğu yere elini, ayağını ya da gövdeni uzat, topu kurtar. Üç gol yersen oyun biter.',
+      steps: ['Kalenin ortasında dur.', 'Topun geleceği yeri gösteren halkaya bak.', 'Halka daralmadan kolunla ya da bacağınla oraya uzan.'],
+      tips: ['Halka kırmızıya dönünce top varmak üzeredir.', 'Kurtarıştan sonra ortaya dön.', 'Alçak toplara eğilmek yerine ayağını uzat.'],
+    },
+    dodge: {
+      name: 'Zıpla ve eğil', how: 'Alçak engelden zıpla, yüksek engelin altından eğil',
+      about: 'Engeller üstüne doğru gelir. Turuncu alçaktır, zıplarsın. Mavi yüksektir, eğilirsin. Mor duvar gelince boş tarafa geçersin.',
+      steps: ['Ekrandaki yazıyı izle: Zıpla, Eğil, Sağa geç, Sola geç.', 'Engel tam önüne gelince hareketi yap.', 'Üç kez çarparsan oyun biter.'],
+      tips: ['Erken davranma, engel büyüyünce zıpla.', 'Eğilirken dizlerini kır, belini değil.', 'Kaymayan bir zeminde ve ayakkabıyla oyna.'],
+    },
+    fight: {
+      name: 'Yumruk ve tekme', how: 'Kırmızı hedefe yumruk, mavi hedefe tekme at',
+      about: 'Çevrende hedefler belirir. Kırmızıya yumruk, maviye tekme atarsın. 60 saniyede kaç hedef vurabilirsin?',
+      steps: ['Kırmızı hedefe elinle hızlıca vur.', 'Mavi hedefe ayağınla vur.', 'Sarı çember bitmeden yetiş.'],
+      tips: ['Hızlı vurduğun hedef 2 puan verir. Peş peşe her beşinci vuruş 3 puan ekler.', 'Yavaş dokunuş sayılmaz.', 'Önündeki eşyaları kaldır, çevrende bir kol boyu boşluk bırak.'],
+    },
+    pose: {
+      name: 'Poz ver', how: 'Ekrandaki figürle aynı duruşu yap',
+      about: 'Yandaki figür bir duruş gösterir, sen aynısını yaparsın. Doğru duran kolun ve bacağın yeşile döner. Hepsi yeşil olunca puan gelir.',
+      steps: ['Figürün duruşuna bak.', 'Ayna gibi düşün: figürün sağ yandaki kolu, senin ekranda sağda görünen kolun.', 'Bütün parçalar yeşil olunca yarım saniye öyle kal.'],
+      tips: ['Hızlı bulursan 3 puan alırsın.', 'Yeşile dönmeyen parçaya bak, yalnızca onu düzelt.', 'Kollarını tam uzat.'],
+    },
+    pop: {
+      name: 'Balon patlat', how: 'Balonlara parmak uçlarınla dokun',
+      about: 'Balonlar ekranın altından yükselir, sen parmak uçlarınla dokunup patlatırsın. 45 saniyen var ve balonlar gittikçe hızlanır.',
+      steps: ['Kameranın karşısına geç, ellerin görüntüde olsun.', 'Yükselen balona herhangi bir parmağının ucuyla dokun.', 'Süre bitmeden olabildiğince çok balon patlat.'],
+      tips: ['Üstünde +5 yazan altın balonlar daha hızlı kaçar, önce onlara uzan.', 'Ara vermeden patlattığın her beşinci balon 3 puan ekler.', 'Beş parmağın da sayılır: elini açık tutarsan daha geniş alana yetişirsin.', 'İki elini birden kullan, ekranın bir yarısını her ele bırak.'],
+    },
+    catch: {
+      name: 'Yakala', how: 'Düşen meyveleri elinle yakala, bombaya dokunma',
+      about: 'Yukarıdan meyve yağar, ellerinle havada yakalarsın. Aralarına bomba da karışır: ona dokunursan 5 puan gider.',
+      steps: ['İki elini de kameraya göster.', 'Düşen meyvelere elinle dokun, her biri 1 puan.', 'Bombaların altından elini çek.'],
+      tips: ['Yıldız 5 puandır. Ara vermeden yakaladığın her beşinci parça 3 puan ekler.', 'Oyun 60 saniye boyunca hızlanır, sonlara doğru ekranın ortasında bekle.', 'Avucun da sayılır, yalnızca parmak ucuna güvenme.'],
+    },
+    slice: {
+      name: 'Meyve kes', how: 'Parmağını hızla savurup meyveleri ikiye böl',
+      about: 'Meyveler havaya fırlar, işaret parmağını kılıç gibi savurup ikiye bölersin. Kaçan her meyve bir can götürür, üç canın var.',
+      steps: ['İşaret parmağını uzat.', 'Meyvenin üstünden hızlı bir hareketle geç. Yavaş dokunuş kesmez.', 'Bombaya değme, o da can götürür.'],
+      tips: ['Peş peşe kestiğin meyveler 2 puan sayılır.', 'Meyve en tepedeyken neredeyse durur, kesmenin en kolay anı odur.', 'Kolunu değil bileğini savur, daha az yorulursun.'],
+    },
+    mole: {
+      name: 'Köstebek', how: 'Çıkan köstebeğe vur, kirpiye dokunma',
+      about: 'Altı delikten birinde köstebek belirir ve hemen saklanır. Kaybolmadan parmağınla vur, ama kirpiye dokunma.',
+      steps: ['Ellerini deliklerin üstünde hazır tut.', 'Çıkan köstebeğe parmak ucunla vur, 1 puan.', 'Kirpi 3 puan götürür, onu görünce bekle.'],
+      tips: ['Altın köstebek 5 puandır. Ara vermeden vurduğun her beşinci köstebek 3 puan ekler.', 'Elini deliğin içinde bekletme, vuruş elin deliğe girerken sayılır.', '45 saniyenin sonuna doğru köstebekler daha kısa görünür.'],
+    },
+    ball: {
+      name: 'Top sektir', how: 'Topu parmak uçlarınla havada tut, yere düşürme',
+      about: 'Top yukarıdan bırakılır, parmaklarınla alttan vurup havada tutarsın. Her sekme 1 puan, üç kez düşerse oyun biter.',
+      steps: ['Elini topun altına getir.', 'Parmak uçlarınla topa alttan ya da yandan dokun.', 'Yere düşmeden bir daha yetiş.'],
+      tips: ['Topun tam altına gir, yandan vurursan kaçar.', 'Yukarı doğru hızlı vuruş topu daha yükseğe atar ve sana zaman kazandırır.', 'Puanın arttıkça top daha hızlı düşer.'],
+    },
+    pong: {
+      name: 'Hava tenisi', how: 'Raketi elinle sağa sola götür, topu kaçırma',
+      about: 'Raketin elini izler. Topu karşıla, köşeye yolla ve bilgisayarın raketini geç.',
+      steps: ['Elini sağa sola götür, sarı raket seni izler.', 'Topu her karşılayışın 1 puan.', 'Top rakibi geçerse 5 puan alırsın.'],
+      tips: ['Raketin kenarıyla vurursan top daha açılı gider.', 'Vururken elini kaydır, topa yön verirsin.', 'Her vuruşta top hızlanır, ortaya dönmeyi unutma.'],
+    },
+    drums: {
+      name: 'Bateri', how: 'Davullara ve zillere parmaklarınla vur',
+      about: 'Trampet, tomlar, bas davul ve ziller havada önünde durur. Bagete gerek yok, parmaklarınla vurursun.',
+      steps: ['Kameradan biraz uzaklaş, iki elin de rahat hareket etsin.', 'Bir davula ya da zile parmaklarını indir.', 'Kayıt düğmesine bas, çaldığını videoya al.'],
+      tips: ['Hızlı vuruş daha gür ses çıkarır.', 'Basit başla: bas davul, zil, trampet, zil.', 'Aynı davula art arda vurmak için elini hafifçe kaldırıp indir.'],
+    },
+    piano: {
+      name: 'Piyano', how: 'Tuşlara parmak uçlarınla dokun',
+      about: 'Renkli tuşlar ekranda dizilir, parmak ucunla dokununca nota çalar. Telefonu yan çevirirsen tuş sayısı yediden ona çıkar.',
+      steps: ['Elini tuşların üstünde tut.', 'Parmağını bir tuşun içine indir.', 'Notaların adı tuşların üstünde yazar.'],
+      tips: ['Tek parmakla başla, sonra öbür elini ekle.', 'İlk ezgi: Do Do Sol Sol La La Sol.', 'Tuştan tuşa kayarak da çalabilirsin.'],
+    },
+    wave: {
+      name: 'Sihirli ses', how: 'Elini kaldır ses incelsin, parmaklarını aç ses yükselsin',
+      about: 'Elinin yüksekliği notayı, baş ve işaret parmağının arası sesin gücünü belirler. İki elinle iki ayrı ses çıkarırsın.',
+      steps: ['Bir elini kameraya göster.', 'Yukarı kaldır ses incelsin, indir kalınlaşsın.', 'Başparmağınla işaret parmağını aç, ses yükselsin. Birleştirince susar.'],
+      tips: ['Notalar her zaman birbirine uyar, yanlış ses çıkarman zor.', 'Bir elinle uzun bir ses tut, öbürüyle ezgi çal.', 'Yavaş hareket daha güzel duyulur.'],
+    },
+    simon: {
+      name: 'Renk hafızası', how: 'Yanan renkleri aynı sırayla tekrarla',
+      about: 'Dört renk sırayla yanar, aynı sırayı ellerinle tekrarlarsın. Her turda diziye bir renk daha eklenir.',
+      steps: ['Yanan renkleri izle ve sırasını aklında tut.', '"Sıra sende" yazınca renklere aynı sırayla dokun.', 'Doğru bitirdiğin her tur, dizinin uzunluğu kadar puan verir.'],
+      tips: ['Renklerin ayrı sesleri var, sırayı ezgi gibi ezberle.', 'Renkleri içinden sesli say.', '7 saniye beklersen tur yanlış sayılır.'],
+    },
+    rps: {
+      name: 'Taş kağıt makas', how: 'Üçe kadar say, elini göster, bilgisayarı yen',
+      about: 'Bildiğin taş kağıt makas, rakibin bilgisayar. Üçe kadar sayılır ve kamera elinin şeklini tanır.',
+      steps: ['Elini kameraya tut.', 'Sayım bitince taş, kağıt ya da makas yap.', 'Kazandığın her tur 1 puan. Üç kez kaybedersen oyun biter.'],
+      tips: ['Alttaki küçük resim, kameranın elini şu an ne gördüğünü gösterir.', 'Makasta yalnızca iki parmağını aç, ötekileri iyice kapat.', 'Berabere biten tur can götürmez.'],
+    },
+    free: {
+      name: 'Tel ve boya', how: 'Havada tel çiz, nesneleri boya',
+      about: 'İki elinle havada parlayan teller çeker ve parmağınla çalarsın. İstersen odandaki bir nesneyi gösterip rengini ve boyutunu değiştirirsin.',
+      steps: ['İki elinle çimdik yap, ellerini ayır ve bırak: havada bir tel kalır.', 'Parmağınla tele vur, ses çıkarsın.', 'Bir nesneyi işaret parmağınla göster ve bekle. Sağdaki skala rengini, soldaki boyutunu değiştirir.'],
+      tips: ['Kısa tel ince, uzun tel kalın ses verir.', 'Tek renkli ve arka plandan ayrılan nesneler daha iyi seçilir: bardak, yastık, top.', 'Nesne tanıma dosyası ilk açılışta iner, birkaç saniye sürebilir.'],
+    },
+  },
+  // Bilgi sayfaları HTML'dir. /…/ bağlantıları sayfanın diline çevrilir; {owner} {email} {updated} {site} {ads} yerleri doldurulur.
+  pages: {
+    how: {
+      title: 'Nasıl çalışır', description: 'Kameralı oyunlar nasıl çalışır, hangi cihazlarda oynanır, kamera açılmazsa ne yapılır.',
+      html: `<p>Bir oyun seçip kameranı açarsın. Tarayıcı, görüntüde elini ve parmaklarının 21 noktasını, vücut oyunlarında ise vücudunun 33 noktasını bulur, oyun da bu noktaları izler. Bu iş bütünüyle senin cihazında yapılır, kamera görüntüsü internete gönderilmez.</p>
+<h2>Başlamadan önce</h2>
+<ul><li>Işık yüzüne ve ellerine gelsin, arkanda parlak pencere olmasın.</li><li>Telefonu bir yere daya, elinde tutma.</li><li>El oyunlarında kameradan bir kol boyu ile bir metre arasında dur.</li><li>Vücut oyunlarında ve televizyonda iki üç metre geri çekil. Başın ve ayakların görünmeli.</li><li>Çevrende kolunu çarpacağın bir şey olmasın.</li></ul>
+<h2>Hangi cihazlarda çalışır</h2>
+<p>Ön kamerası olan telefon, tablet ve bilgisayarların güncel Safari, Chrome ve Edge tarayıcılarında. İlk oyunda yaklaşık 19 MB hareket takibi dosyası iner, sonraki oyunlar hemen açılır.</p>
+<h2>Kamera açılmıyorsa</h2>
+<ul><li><strong>İzin vermediysen:</strong> adres çubuğundaki kilit ya da ayar simgesine dokun, kameraya izin ver ve sayfayı yenile.</li><li><strong>Bağlantıyı başka bir uygulamanın içinde açtıysan:</strong> sosyal medya uygulamalarının iç tarayıcısı çoğu zaman kamera açmaz. Bağlantıyı kopyalayıp Safari ya da Chrome'da aç.</li><li><strong>Kamerayı başka bir program kullanıyorsa:</strong> görüntülü görüşme uygulamasını kapat.</li></ul>
+<h2>Video çekmek</h2>
+<p>Oyundayken kırmızı düğmeye bas. İlk kayıtta mikrofon izni istenir. İzin vermezsen video yalnızca oyunun sesiyle çekilir. Video sen paylaşana kadar cihazında kalır.</p>
+<h2>Videoyu sosyal medyada paylaşmak</h2>
+<ul><li><strong>Telefonda:</strong> Paylaş'a bas ve açılan listeden Instagram, TikTok ya da WhatsApp gibi yüklü bir uygulamayı seç.</li><li><strong>Bilgisayarda:</strong> sitenin adına bas. Video iner, site yeni sekmede açılır. Yüklemek için indirilen videoyu seç.</li></ul>
+<h2>Çocuklar için</h2>
+<p>Küçük çocuklar bir yetişkinin yanında oynamalı. Çekilen videoda çocuğun yüzü görünebilir, paylaşmadan önce buna dikkat et.</p>`,
+    },
+    about: {
+      title: 'Hakkında', description: 'Siteyi kim yapıyor, bize nasıl ulaşırsın.',
+      html: `<p>{site}, kumandasız ve klavyesiz oynanan tarayıcı oyunları yapar. Oyunu ellerin ve vücudun oynar, kamera seni izler.</p>
+<p>Telefonda parmaklarınla, televizyonun karşısında bütün vücudunla oynarsın. Hedefimiz salonları oyun alanına çevirmek.</p>
+<h2>İletişim</h2>
+<p>Öneri, hata bildirimi ve iş birliği için: {email}</p>
+<p>Siteyi işletenin açık bilgileri <a href="/impressum/">Impressum</a> sayfasında.</p>`,
+    },
+    imprint: {
+      title: 'Impressum', description: 'Künye: siteyi işletenin adı, adresi ve iletişim bilgileri.', intro: 'Siteyi işletenin kimlik ve iletişim bilgileri.',
+      rows: { owner: 'İşleten', address: 'Adres', email: 'E-posta', representative: 'Temsilci', phone: 'Telefon', register: 'Sicil kaydı', vat: 'KDV ya da işletme numarası' },
+    },
+    privacy: {
+      title: 'Gizlilik', description: 'Kamera görüntüsüne ne olur, hangi veriler işlenir, haklarını nasıl kullanırsın.',
+      html: `<p>Son güncelleme: {updated}</p>
+<p><strong>Kısaca:</strong> kamera görüntün, el ve vücut noktaların, sesin ve çektiğin videolar cihazından çıkmaz. Üyelik yok, senden ad ya da e-posta istemeyiz.</p>
+<h2>Siteyi kim işletiyor</h2>
+<p>Veri sorumlusu: {owner}. İletişim: {email}. Açık adres <a href="/impressum/">Impressum</a> sayfasında.</p>
+<h2>Kamera ve hareket takibi</h2>
+<p>Kamera yalnızca sen oyunu başlatınca ve izin verince açılır, oyundan çıkınca kapanır. Görüntüden elinin 21 noktası, vücut oyunlarında vücudunun 33 noktası bulunur ve oyunda kullanılır. Bu işlem tarayıcının içinde yapılır. Görüntü ve noktalar kaydedilmez, bize ya da başkasına gönderilmez, kimlik tespiti ve yüz tanıma için kullanılmaz.</p>
+<h2>Mikrofon ve videolar</h2>
+<p>Mikrofon yalnızca video kaydı başlatınca istenir. Çekilen video cihazında oluşur. Onu kaydetmek ya da paylaşmak senin seçimindir. Paylaşırsan video bizden geçmez, seçtiğin uygulamaya ya da siteye sen verirsin. O andan sonra onların gizlilik kuralları geçerlidir.</p>
+<h2>Sitenin dili</h2>
+<p>Site, bulunduğun ülkenin diliyle açılır. Bunun için sunucu, IP adresinden bulunan ülke kodunu, birden çok resmi dili olan ülkelerde tarayıcının dil ayarını da kullanır. Bu bilgiyi kaydetmeyiz. Dili menüden kendin seçersen seçimin "dil" adlı çerezde bir yıl saklanır. Hukuki dayanağı siteyi anlayacağın dilde sunmaktaki meşru menfaattir (GDPR madde 6/1-f), çerez istediğin işlev için gereklidir (§ 25 Abs. 2 Nr. 2 TDDDG).</p>
+<h2>Cihazında saklananlar</h2>
+<p>Oyun rekorların, ses seçimin ve çerez seçimin tarayıcının yerel deposunda durur. Rekor ancak bir oyunu bitirince, ses ve çerez seçimin ancak seçim yapınca yazılır. Hiçbiri seni tanıtacak bir numara içermez; istediğin işlev için gereklidir (§ 25 Abs. 2 Nr. 2 TDDDG). Tarayıcı verilerini silince onlar da silinir.</p>
+<h2>Sunucu kayıtları</h2>
+<p>Site, Cloudflare, Inc. (ABD) sunucularından yayınlanır. Cloudflare, güvenlik ve hata takibi için IP adresi ve tarayıcı türü gibi teknik kayıtları kısa süre tutabilir. Hukuki dayanağı sitenin güvenle çalışmasındaki meşru menfaattir (GDPR madde 6/1-f). Ayrıntılar: <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare gizlilik metni</a>.</p>
+<h2>Reklamlar</h2>
+{ads}
+<h2>Çocuklar</h2>
+<p>Almanya'da 16 yaşından küçükler reklam çerezlerine kendi başına izin veremez, bu seçimi ailesi yapmalıdır. Çocuklardan bilerek kişisel bilgi toplamayız. Çocuğunun bize bilgi gönderdiğini düşünüyorsan yaz, sileriz.</p>
+<h2>Hakların</h2>
+<p>GDPR (Almanya'da DSGVO) uyarınca verine erişme, düzeltme, silme, işlemeyi kısıtlama, taşıma ve işlemeye itiraz etme hakkın var. Başvurularını yukarıdaki iletişim adresine gönderebilirsin. Yaşadığın yerin veri koruma kurumuna şikâyette de bulunabilirsin. Türkiye'de yaşıyorsan KVKK'nın 11. maddesindeki haklar da geçerlidir.</p>`,
+      adsOn: `<p>Çerez iznini verirsen Google AdSense reklam gösterir. Google bunun için çerez, IP adresi ve cihaz bilgisi kullanabilir. Reklamlar ilgi alanlarına göre kişiselleştirilmez ve çocuklara uygun reklam olarak işaretlenir. Hukuki dayanağı iznindir (GDPR madde 6/1-a ve § 25 Abs. 1 TDDDG), istediğin an geri alabilirsin. Google verileri ABD'de de işleyebilir. İzin vermezsen reklam kodu yüklenmez. Ayrıntılar: <a href="/cerezler/">Çerezler</a> ve <a href="https://policies.google.com/technologies/partner-sites?hl={lang}">Google'ın verileri kullanma biçimi</a>. Kamera görüntüsü reklam için kullanılmaz.</p><p>Google ve diğer reklam satıcıları, bu siteye ya da başka sitelere önceki ziyaretlerine göre reklam göstermek için çerez kullanabilir. Biz Google'dan yalnızca kişiselleştirilmemiş reklam isteriz. Kişiselleştirmeyi kendi hesabın ve tarayıcın için <a href="https://adssettings.google.com/">Google Reklam Ayarları</a> ve <a href="https://www.aboutads.info/choices/">aboutads.info</a> üzerinden de kapatabilirsin.</p>`,
+      adsOff: '<p>Sitede şu an reklam yok.</p>',
+    },
+    cookies: {
+      title: 'Çerezler', description: 'Sitede kullanılan çerezler ve yerel depolama.',
+      html: `<p>Son güncelleme: {updated}</p>
+<h2>Her zaman kullanılanlar</h2>
+<p>Bunlar çerez değil, tarayıcının yerel deposundaki kayıtlardır ve bize gönderilmez.</p>
+<ul><li><strong>rekor-…</strong> Her oyundaki en yüksek puanın.</li><li><strong>ses</strong> Oyun sesini kapattıysan ya da açtıysan seçimin.</li><li><strong>reklam-izni</strong> Reklam çerezleri için yaptığın seçim.</li></ul>
+<h2>Dili kendin seçersen</h2>
+<ul><li><strong>dil</strong> Menüden seçtiğin dil. Bu bir çerezdir, bir yıl kalır ve siteyi yeniden açtığında aynı dilin gelmesi için sunucumuza gönderilir.</li></ul>
+<h2>İzin verirsen kullanılanlar</h2>
+{ads}`,
+      adsOn: `<p>Google AdSense, reklam göstermek, aynı reklamı çok sık göstermemek ve sahte tıklamaları önlemek için çerez kullanır. Güncel liste: <a href="https://policies.google.com/technologies/cookies?hl={lang}">Google çerezleri</a>. Seçimini sayfanın altındaki "Çerez tercihleri" düğmesinden istediğin an değiştirebilirsin.</p>`,
+      adsOff: '<p>Şu an izin gerektiren çerez kullanmıyoruz.</p>',
+    },
+    terms: {
+      title: 'Kullanım koşulları', description: 'Oyunları kullanırken geçerli kurallar.',
+      html: `<p>Son güncelleme: {updated}</p>
+<h2>Oyunlar</h2><p>{site} oyunlarını ücretsiz oynayabilirsin. Oyunların, resimlerin ve sitenin hakları sahiplerine aittir. İzin almadan kopyalayıp başka yerde yayınlayamazsın.</p>
+<h2>Güvenli oyna</h2><p>Hareketli oyunlardan önce çevreni boşalt. Ağrı, baş dönmesi ya da yorgunluk hissedersen dur. Bazı oyunlarda renkler hızlı değişir, ışığa duyarlılığın varsa dikkatli ol.</p>
+<h2>Çektiğin videolar</h2><p>Videolar sana aittir. Görüntüde başkası varsa paylaşmadan önce ondan, çocuksa ailesinden izin al.</p>
+<h2>Çocuklar</h2><p>18 yaşından küçükler siteyi ailesinin bilgisiyle kullanmalıdır.</p>
+<h2>Sorumluluk</h2><p>Siteyi kesintisiz ve hatasız tutmaya çalışırız ama garanti veremeyiz. Yasaların izin verdiği ölçüde, kullanımdan doğan dolaylı zararlardan sorumlu değiliz.</p>`,
+    },
+  },
+};

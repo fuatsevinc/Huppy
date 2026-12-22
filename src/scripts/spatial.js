@@ -3,7 +3,7 @@ const DIR = { ArrowUp: [0, -1], ArrowDown: [0, 1], ArrowLeft: [-1, 0], ArrowRigh
 
 export function moveFocus(key, root = document) {
   const d = DIR[key]; if (!d) return false;
-  const all = [...root.querySelectorAll('a[href],button:not(:disabled)')].filter(e => e.getClientRects().length && getComputedStyle(e).visibility !== 'hidden');
+  const all = [...root.querySelectorAll('a[href],button:not(:disabled),summary')].filter(e => e.getClientRects().length && getComputedStyle(e).visibility !== 'hidden');
   const cur = all.includes(document.activeElement) ? document.activeElement : null;
   if (!cur) { (all.find(e => e.matches('[data-ilk]')) || all[0])?.focus(); return true; }
   const c = r => [(r.left + r.right) / 2, (r.top + r.bottom) / 2], [x, y] = c(cur.getBoundingClientRect());

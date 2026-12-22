@@ -95,7 +95,7 @@ for (const img of document.querySelectorAll('img[data-game]')) {
 
 function setMotion(value) {
   enabled=value;
-  toggle.textContent=enabled?'Hareketi durdur':'Hareketi başlat';
+  toggle.textContent=enabled?toggle.dataset.stop:toggle.dataset.start;
   document.documentElement.classList.toggle('still',!enabled);
   window.dispatchEvent(new CustomEvent('huppio-motion',{detail:enabled}));
   if(enabled) visible.forEach(start);

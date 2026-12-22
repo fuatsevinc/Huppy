@@ -1,5 +1,6 @@
 ---
-const { label = 'Kamerayı aç ve oyna' } = Astro.props;
+import { texts } from '../i18n/index.js';
+const { label = texts(Astro.params.lang).ui.start } = Astro.props;
 ---
 <button id="go" class="btn" data-ilk>{label}</button>
 <div id="bar" hidden><i></i></div><p id="msg" role="status"></p>

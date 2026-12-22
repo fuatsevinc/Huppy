@@ -1,18 +1,19 @@
 // Çalgılar ve ikinci oyun paketi. Her kip Game sınıfına aynı adlı bir yöntem (kural) ve adı "Draw" ile biten bir yöntem (çizim) ekler.
 import { GAMES, Game, SPRITES, sprite, sticker, drawBall } from './games.js';
 import { Sound } from './strings.js';
+import { T } from '../i18n/oyun.js';
 const TAU = Math.PI * 2, INK = '#1c1430', TIPS = [4, 8, 12, 16, 20], clamp = (v, a, b) => Math.min(b, Math.max(a, v)), rnd = (a, b) => a + Math.random() * (b - a);
 const seg = (p, a, b) => { const dx = b.x - a.x, dy = b.y - a.y, t = clamp(((p.x - a.x) * dx + (p.y - a.y) * dy) / (dx * dx + dy * dy || 1), 0, 1); return Math.hypot(p.x - a.x - t * dx, p.y - a.y - t * dy); };
 
 GAMES.splice(GAMES.findIndex(g => g.id === 'free') + 1, 0,
-  { id: 'drums', name: 'Bateri', how: 'Davullara ve zillere parmaklarınla vur', icon: 'davul', free: true, tips: true },
-  { id: 'piano', name: 'Piyano', how: 'Tuşlara parmak uçlarınla dokun', icon: 'piyano', free: true, tips: true, fingers: true },
-  { id: 'wave', name: 'Sihirli ses', how: 'Elini kaldır ses incelsin, parmaklarını aç ses yükselsin', icon: 'dalga', free: true, fingers: true });
+  { id: 'drums', icon: 'davul', free: true, tips: true },
+  { id: 'piano', icon: 'piyano', free: true, tips: true, fingers: true },
+  { id: 'wave', icon: 'dalga', free: true, fingers: true });
 GAMES.push(
-  { id: 'simon', name: 'Renk hafızası', how: 'Yanan renkleri aynı sırayla tekrarla', icon: 'renkler', lives: 3, tips: true },
-  { id: 'mole', name: 'Köstebek', how: 'Çıkan köstebeğe vur, kirpiye dokunma', icon: 'köstebek', time: 45, tips: true },
-  { id: 'pong', name: 'Hava tenisi', how: 'Raketi elinle sağa sola götür, topu kaçırma', icon: 'raket', lives: 3 },
-  { id: 'rps', name: 'Taş kağıt makas', how: 'Üçe kadar say, elini göster, bilgisayarı yen', icon: 'makas', lives: 3, fingers: true });
+  { id: 'simon', icon: 'renkler', lives: 3, tips: true },
+  { id: 'mole', icon: 'köstebek', time: 45, tips: true },
+  { id: 'pong', icon: 'raket', lives: 3 },
+  { id: 'rps', icon: 'makas', lives: 3, fingers: true });
 
 // ---- sesler
 Object.assign(Sound.prototype, {
@@ -73,7 +74,7 @@ Object.assign(Game.prototype, {
     for (const k of this.keys()) k.hit = Math.max(0, k.hit - dt * 3);
   },
   pianoDraw(x) {
-    const { U } = this; for (const k of this.keys()) { const d = k.hit * U * .012; const c = KEYC[k.i % 7], r = U * .022, face = (o, f) => { x.fillStyle = f; x.beginPath(); x.roundRect(k.x + 2, k.y + o, k.w - 4, k.h, r); x.fill(); }, g = x.createLinearGradient(0, k.y, 0, k.y + k.h); g.addColorStop(0, '#ffffffb0'); g.addColorStop(.12, '#ffffff38'); g.addColorStop(.75, '#ffffff00'); g.addColorStop(1, '#1c143050'); face(U * .02, '#1c1430a0'); x.globalAlpha = .8 + .2 * k.hit; face(d, c); face(d, g); if (k.hit > .02) { x.globalAlpha = k.hit * .5; face(d, '#fff'); } x.globalAlpha = 1; this.label(x, ['Do', 'Re', 'Mi', 'Fa', 'Sol', 'La', 'Si'][k.i % 7], k.x + k.w / 2, k.y + k.h * .8 + d, Math.min(U * .05, k.w * .36)); }
+    const { U } = this; for (const k of this.keys()) { const d = k.hit * U * .012; const c = KEYC[k.i % 7], r = U * .022, face = (o, f) => { x.fillStyle = f; x.beginPath(); x.roundRect(k.x + 2, k.y + o, k.w - 4, k.h, r); x.fill(); }, g = x.createLinearGradient(0, k.y, 0, k.y + k.h); g.addColorStop(0, '#ffffffb0'); g.addColorStop(.12, '#ffffff38'); g.addColorStop(.75, '#ffffff00'); g.addColorStop(1, '#1c143050'); face(U * .02, '#1c1430a0'); x.globalAlpha = .8 + .2 * k.hit; face(d, c); face(d, g); if (k.hit > .02) { x.globalAlpha = k.hit * .5; face(d, '#fff'); } x.globalAlpha = 1; this.label(x, T.notes[k.i % 7], k.x + k.w / 2, k.y + k.h * .8 + d, Math.min(U * .05, k.w * .36)); }
   },
 
   // ---- sihirli ses: her el ayrı bir ses, yükseklik notayı, parmak açıklığı gücü belirler
@@ -98,13 +99,13 @@ Object.assign(Game.prototype, {
     const P = this.pads(), light = p => { p.hit = 1; try { this.sound?.note(p.f, .8, .7); } catch (e) { console.warn(e); } };
     for (const p of P) p.hit = Math.max(0, p.hit - dt * 2.4); if (!this.seq) { this.seq = [Math.random() * 4 | 0]; this.show = 0; this.next = .6; }
     const hits = this.strikes(hands, P, dt, (p, a, b) => seg(p, a, b) < p.r); this.next -= dt;
-    if (this.show < this.seq.length) { this.phase = 'İzle'; if (this.next <= 0) { light(P[this.seq[this.show++]]); this.next = Math.max(.38, .75 - this.seq.length * .03); this.at = 0; } return; }
-    if (this.next > 0) return; if (this.phase !== 'Sıra sende') { this.phase = 'Sıra sende'; this.idle = 0; } this.idle += dt;
-    const wrong = () => { this.shake = .3; this.show = 0; this.next = 1.2; this.phase = 'Tekrar izle'; this.lose(); };
+    if (this.show < this.seq.length) { this.phase = T.watch; if (this.next <= 0) { light(P[this.seq[this.show++]]); this.next = Math.max(.38, .75 - this.seq.length * .03); this.at = 0; } return; }
+    if (this.next > 0) return; if (this.phase !== T.turn) { this.phase = T.turn; this.idle = 0; } this.idle += dt;
+    const wrong = () => { this.shake = .3; this.show = 0; this.next = 1.2; this.phase = T.rewatch; this.lose(); };
     if (this.idle > 7) { wrong(); return; }
     for (const [p] of hits) {
       this.idle = 0; if (p.i !== this.seq[this.at]) { wrong(); return; }
-      light(p); this.burst(p.x, p.y, p.c, 12, .7); if (++this.at === this.seq.length) { this.gain(this.seq.length, p.x, p.y); this.seq.push(Math.random() * 4 | 0); this.show = 0; this.next = 1.1; this.phase = 'Bravo!'; return; }
+      light(p); this.burst(p.x, p.y, p.c, 12, .7); if (++this.at === this.seq.length) { this.gain(this.seq.length, p.x, p.y); this.seq.push(Math.random() * 4 | 0); this.show = 0; this.next = 1.1; this.phase = T.bravo; return; }
     }
   },
   simonDraw(x) { const { U, W, H } = this; for (const p of this.pads()) { const r = p.r * (1 + p.hit * .1), s = r * 2.5; if (p.hit > .02) { x.globalAlpha = p.hit; const g = x.createRadialGradient(p.x, p.y, r * .8, p.x, p.y, r * 1.6); g.addColorStop(0, p.c); g.addColorStop(1, p.c + '00'); x.fillStyle = g; x.beginPath(); x.arc(p.x, p.y, r * 1.6, 0, TAU); x.fill(); } x.globalAlpha = .72 + p.hit * .28; x.drawImage(sprite('renk' + p.i), p.x - s / 2, p.y - s / 2, s, s); x.globalAlpha = 1; if (p.hit > .1) { x.globalAlpha = p.hit * .55; x.fillStyle = '#fff'; x.beginPath(); x.arc(p.x, p.y, r * .92, 0, TAU); x.fill(); x.globalAlpha = 1; } } if (this.wait <= 0 && !this.over) this.label(x, this.phase || '', W / 2, H * (W > H ? .57 : .53), U * .07); },
@@ -152,14 +153,14 @@ Object.assign(Game.prototype, {
     const beat = Math.min(3, R.t / .75 | 0); if (beat > R.beat) { R.beat = beat; this.say(beat === 3 ? 'go' : 'tick'); }
     if (R.t > 2.25 && R.live) R.votes.push(R.live); if (R.t < 2.75) return;
     const c = {}; for (const v of R.votes) c[v] = (c[v] || 0) + 1; const mine = Object.keys(c).sort((a, b) => c[b] - c[a])[0]; R.t = 0;
-    if (!mine) { R.beat = 0; R.votes = []; this.pops.push({ t: 'Elini göster', x: this.W / 2, y: this.H * .6, age: 0, c: '#fff' }); return; }
-    const all = ['taş', 'kağıt', 'makas'], foe = all[Math.random() * 3 | 0], d = (all.indexOf(mine) - all.indexOf(foe) + 3) % 3; R.mine = mine; R.foe = foe; R.res = ['Berabere', 'Kazandın!', 'Kaybettin'][d];
+    if (!mine) { R.beat = 0; R.votes = []; this.pops.push({ t: T.rpsHand, x: this.W / 2, y: this.H * .6, age: 0, c: '#fff' }); return; }
+    const all = ['taş', 'kağıt', 'makas'], foe = all[Math.random() * 3 | 0], d = (all.indexOf(mine) - all.indexOf(foe) + 3) % 3; R.mine = mine; R.foe = foe; R.won = d === 1; R.res = T.rpsResult[d];
     if (d === 1) { this.gain(1, this.W * .3, this.H * .3); this.burst(this.W * .3, this.H * .42, '#ffcb2e', 40, 1.2); this.say('star'); } else if (d === 2) this.lose(1.8);
   },
   rpsDraw(x) {
     const { U, W, H } = this, R = this.r; if (this.wait > 0 || !R || this.over) return; const s = U * .3, put = (n, X, t) => { x.drawImage(sticker(n), X - s * .6, H * .4 - s * .6, s * 1.2, s * 1.2); this.label(x, t, X, H * .4 + s * .66, U * .05); };
-    if (R.res) { put(R.mine, W * .27, 'Sen'); put(R.foe, W * .73, 'Bilgisayar'); this.label(x, R.res, W / 2, H * .68, U * .1, R.res[2] === 'z' ? '#ffcb2e' : '#fff'); }
-    else { this.label(x, ['Taş', 'Kağıt', 'Makas', 'Göster!'][R.beat], W / 2, H * .3, U * .13, '#ffcb2e'); if (R.live) { const q = U * .13; x.drawImage(sprite(R.live), W / 2 - q / 2, H * .72 - q / 2, q, q); } }
+    if (R.res) { put(R.mine, W * .27, T.you); put(R.foe, W * .73, T.computer); this.label(x, R.res, W / 2, H * .68, U * .1, R.won ? '#ffcb2e' : '#fff'); }
+    else { this.label(x, T.rpsCount[R.beat], W / 2, H * .3, U * .13, '#ffcb2e'); if (R.live) { const q = U * .13; x.drawImage(sprite(R.live), W / 2 - q / 2, H * .72 - q / 2, q, q); } }
   },
 });
 const CYM = new Set(['crash', 'ride', 'hat']), DRUM = { kick: '#e5263c', snare: '#1e7bff', tom1: '#ff8a14', tom2: '#1fc24a', floor: '#7a3cff' }, KEYC = ['#ff3d5a', '#ff8a14', '#ffd000', '#1fc24a', '#00c4c8', '#1e6bff', '#a03cff'];

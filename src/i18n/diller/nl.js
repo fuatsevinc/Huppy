@@ -1,0 +1,244 @@
+// Felemenkçe metinler. Anahtarların açıklaması tr.js içindedir.
+export default {
+  site: {
+    tagline: 'Jij bent de controller',
+    title: 'spelletjes met je camera',
+    description: 'Gratis browserspelletjes die je speelt door je handen voor de camera te bewegen. Geen download, geen controller.',
+  },
+  ui: {
+    skip: 'Naar de inhoud', mainMenu: 'Hoofdmenu', language: 'Taal',
+    games: 'Spelletjes', tv: 'Tv', how: 'Zo werkt het',
+    footNote: 'Je camerabeeld verlaat je apparaat niet. De handherkenning draait in je browser.',
+    allGames: 'Alle spelletjes', playOnTv: 'Speel op de tv', about: 'Over ons en contact',
+    imprint: 'Colofon', privacy: 'Privacy', cookies: 'Cookies', terms: 'Gebruiksvoorwaarden', cookiePrefs: 'Cookie-instellingen',
+    consent: 'Toestemming voor cookies', consentText: 'De spelletjes zijn gratis en worden betaald met advertenties. Als je akkoord gaat, gebruikt Google cookies om advertenties te tonen. Weiger je, dan worden er geen advertenties geladen en werken de spelletjes net zo goed. Ben je jonger dan 16, dan moeten je ouders dit kiezen.',
+    consentMore: 'Meer info', reject: 'Weigeren', accept: 'Akkoord',
+    ad: 'Advertentie', ads: 'Advertenties', adSample: 'Voorbeeld: hier komt een advertentie',
+    hero: 'Zet je camera aan en speel met je handen of met je hele lichaam. Gratis en zonder download.',
+    motionStop: 'Beweging stoppen', motionStart: 'Beweging starten',
+    featured: 'Uitgelichte spelletjes', featuredNote: 'De beste om mee te beginnen', back: 'Terug schuiven', forward: 'Verder schuiven',
+    tvBand: 'Speel met je hele lichaam voor de tv', tvBandText: 'Sluit een computer met camera aan op je tv en doe een paar stappen achteruit. Je kiest de spelletjes van een afstand met je hand of met de pijltjestoetsen.', tvBandButton: 'Tv-weergave',
+    start: 'Camera aan en spelen', playName: '{name} spelen', free: 'Vrij spelen', seconds: '{n} seconden', lives: '{n} levens', wholeBody: 'Je hele lichaam moet in beeld zijn',
+    safe: 'Je beeld blijft op je apparaat en wordt niet naar ons gestuurd.', howTo: 'Zo speel je', tips: 'Tips', unseen: 'Als de camera je niet ziet',
+    unseenBody: 'Zet de camera op heuphoogte en ga twee tot drie meter achteruit. Je hoofd en voeten moeten in beeld zijn. Het licht moet van voren komen, niet van achteren.',
+    unseenHand: 'Zorg voor licht vóór je en niet achter je, en blijf op een armlengte van de camera. Je hand moet in beeld zijn.',
+    moreHelp: 'Meer hulp', nextGame: 'Volgende spelletje', platform: 'Webbrowser',
+    lost: 'Pagina niet gevonden', lostHead: 'Deze pagina bestaat niet', lostText: 'Misschien is het adres veranderd. Probeer een van deze:',
+  },
+  tv: {
+    description: 'Speel cameraspelletjes op je tv, van een afstand met je hand of met de afstandsbediening.',
+    head: 'Sta op en ga achteruit', lead: 'Ga twee tot drie meter van de tv staan, zodat je hele lichaam in beeld is. Druk op een plaatje om dat spelletje te starten. Je kunt ook de camera aanzetten en van een afstand met je hand kiezen.',
+    open: 'Camera aanzetten', far: 'Van een afstand spelen', near: 'Dicht bij de camera spelen', connect: 'Hoe sluit ik mijn tv aan?',
+    steps: ['Sluit een computer met camera met een HDMI-kabel aan op de tv.', 'Open deze pagina in de browser en zet hem op volledig scherm.', 'Zet de camera boven of onder de tv, naar jou gericht.'],
+    note: 'Bij de meeste tv’s kan de ingebouwde browser geen camera openen.',
+  },
+  play: {
+    again: 'Opnieuw spelen', other: 'Ander spelletje', clear: 'Wissen', recStart: 'Opname starten', recStop: 'Opname stoppen',
+    linesOn: 'Lijnen in video', linesOff: 'Lijnen verborgen', linesOnNote: 'De handlijnen en schalen zijn ook in de video te zien.', linesOffNote: 'Alleen jij ziet de handlijnen en schalen.',
+    pick: 'Kies een spelletje', pickNote: 'Tik, gebruik de afstandsbediening of houd je vinger boven een spelletje.', games: 'Spelletjes', close: 'Sluiten', best: 'Jouw record: {n}',
+    mute: 'Geluid uitzetten', unmute: 'Geluid aanzetten', full: 'Volledig scherm', exit: 'Spel verlaten',
+    share: 'Delen', save: 'Video downloaden', back: 'Terug naar het spel', social: 'Delen op sociale media', upload: 'Hier uploaden:',
+    camAsk: 'Toestemming voor de camera vragen…', camNone: 'Er is geen camera gevonden op dit apparaat. Probeer een telefoon, tablet of computer met camera.', camBusy: 'Een andere app gebruikt de camera. Sluit die app en probeer het opnieuw.',
+    camFail: 'De camera kon niet worden geopend. Sta de camera toe in de adresbalk van je browser. Heb je de link in een app geopend, open hem dan in Safari of Chrome.',
+    trackFirst: 'Bewegingsherkenning laden (alleen de eerste keer)…', preparing: 'Bijna klaar…', trackFail: 'De bewegingsherkenning kon niet worden geladen. Controleer je verbinding en probeer het opnieuw.', trackWait: 'Bewegingsherkenning laden…', loadFail: 'Laden mislukt. Controleer je verbinding en kies het spelletje opnieuw.',
+    objFail: 'De voorwerpherkenning kon niet worden geladen. Snaren maken kan nog wel.', paintFail: 'Voorwerpen kleuren werkt niet op dit apparaat, snaren maken wel.', objWait: 'De voorwerpherkenning wordt geladen, probeer het zo nog eens.', objMiss: 'Ik kon het voorwerp niet herkennen. Houd het dichterbij en wijs het midden aan.', objGone: 'Het voorwerp is uit beeld.', sizeSet: 'Grootte vastgezet.',
+    hintPoint: 'Wijs met je wijsvinger naar een voorwerp en wacht', hintPinch: 'Knijp met beide handen, trek ze uit elkaar en laat los: een snaar in de lucht', hintScale: 'Kies rechts de kleur en links de grootte', hintString: 'Tik de snaren aan; wijs naar een voorwerp of snaar voor de schalen', percent: '{n}%',
+    noRec: 'Deze browser kan geen video opnemen.', permit: 'Staan er anderen in de video, vraag dan eerst of je hem mag delen.', webm: 'Deze browser neemt op in WebM, en dat accepteren sommige sociale media niet. Met een actuele Safari of Chrome wordt het MP4.',
+    shareFail: 'Het deelscherm kon niet worden geopend, de video is gedownload. Je kunt hem in de app kiezen om te delen.', saved: 'Video gedownload.', savedOpen: 'Video gedownload. {name} is geopend in een nieuw tabblad. Kies daar de video uit de map Downloads.',
+    adBreak: 'Voorbeeld: hier komt de advertentie op volledig scherm tussen spelletjes', adGo: 'Verder',
+    handShow: 'Laat je hand aan de camera zien', handWait: 'Laat je hand zien, het spel wacht', level: 'Level {n}', missed: 'Gemist', series: '{n} op rij!',
+    record: 'Nieuw record!', over: 'Spel afgelopen', toStar: 'Nog {p} tot ster {n}', allStars: 'Alle drie de sterren zijn van jou', longest: 'Langste reeks: {n}',
+    notes: ['C', 'D', 'E', 'F', 'G', 'A', 'B'],
+    watch: 'Kijk', turn: 'Jouw beurt', rewatch: 'Kijk nog eens', bravo: 'Goed zo!',
+    rpsCount: ['Steen', 'Papier', 'Schaar', 'Nu!'], rpsResult: ['Gelijk', 'Gewonnen!', 'Verloren'], rpsHand: 'Laat je hand zien', you: 'Jij', computer: 'Computer',
+    bodyLost: 'Ik zie je niet, kom terug', bodyFront: 'Ga voor de camera staan', bodyFeet: 'Ga achteruit, laat je voeten zien', bodyHead: 'Ga achteruit, laat je hoofd zien', bodyRight: 'Iets naar rechts', bodyLeft: 'Iets naar links', bodyNear: 'Kom iets dichterbij', bodyGood: 'Mooi, blijf zo staan',
+    goal: 'Doelpunt!', hit: 'Geraakt!', jump: 'Spring', duck: 'Buk', goRight: 'Naar rechts', goLeft: 'Naar links', punch: 'Stoot', kick: 'Trap',
+  },
+  categories: {
+    beden: { name: 'Met je hele lichaam', note: 'Sta op en ga twee tot drie meter achteruit' },
+    hizli: { name: 'Snelle spelletjes', note: 'Tegen de klok en om je levens' },
+    muzik: { name: 'Muziek in de lucht', note: 'Speel zonder iets aan te raken' },
+    zihin: { name: 'Denken en maken', note: 'Onthoud, raad, teken in de lucht' },
+  },
+  games: {
+    kick: {
+      name: 'Bal hooghouden', how: 'Houd de bal in de lucht met je voeten, knieën en hoofd',
+      about: 'De bal komt van boven en jij houdt hem in de lucht met je voet, knie of hoofd. Elke keer is 1 punt, een kopbal 2. Valt hij drie keer op de grond, dan is het spel afgelopen.',
+      steps: ['Ga achteruit tot je van top tot teen in beeld bent.', 'Til je voet op en kom onder de bal als hij daalt.', 'Houd de bal hoog zonder dat hij de grond raakt.'],
+      tips: ['Je voet een beetje optillen is genoeg, je hoeft niet hard te trappen.', 'Zet een stap naar de plek waar de bal valt.', 'Een stilstaande voet laat de bal maar zwak stuiteren en geeft geen punten.'],
+    },
+    keeper: {
+      name: 'Keeper', how: 'Stop de ballen met je handen, voeten en lichaam',
+      about: 'Je staat in het doel en de ballen komen op je af. Reik met je hand, voet of lichaam naar de ring en stop de bal. Na drie tegendoelpunten is het spel afgelopen.',
+      steps: ['Ga midden in het doel staan.', 'Kijk naar de ring: die laat zien waar de bal aankomt.', 'Wees er met je arm of been voordat de ring dichtgaat.'],
+      tips: ['Wordt de ring rood, dan is de bal er bijna.', 'Ga na elke redding terug naar het midden.', 'Strek bij lage ballen je voet uit in plaats van te bukken.'],
+    },
+    dodge: {
+      name: 'Spring en buk', how: 'Spring over het lage obstakel, buk onder het hoge',
+      about: 'Er komen obstakels op je af. Oranje is laag, dan spring je. Blauw is hoog, dan buk je. Komt er een paarse muur, ga dan naar de vrije kant.',
+      steps: ['Let op de woorden in beeld: Spring, Buk, Naar rechts, Naar links.', 'Maak de beweging als het obstakel vlak voor je is.', 'Word je drie keer geraakt, dan is het spel afgelopen.'],
+      tips: ['Niet te vroeg: spring als het obstakel groot wordt.', 'Buig bij het bukken je knieën, niet je rug.', 'Speel met schoenen aan op een vloer die niet glad is.'],
+    },
+    fight: {
+      name: 'Stoten en trappen', how: 'Stoot tegen rood, trap tegen blauw',
+      about: 'Om je heen verschijnen doelen. Raak de rode met je vuist en de blauwe met je voet. Hoeveel haal je er in 60 seconden?',
+      steps: ['Raak het rode doel snel met je hand.', 'Raak het blauwe doel met je voet.', 'Wees er voordat de gele cirkel op is.'],
+      tips: ['Een snelle treffer is 2 punten. Elke vijfde treffer op rij geeft 3 punten extra.', 'Een langzame aanraking telt niet.', 'Zet spullen aan de kant en houd rondom een armlengte vrij.'],
+    },
+    pose: {
+      name: 'Doe de houding na', how: 'Neem dezelfde houding aan als het figuurtje',
+      about: 'Het figuurtje aan de zijkant laat een houding zien en jij doet die na. Elke arm of been dat goed staat, wordt groen. Is alles groen, dan krijg je punten.',
+      steps: ['Bekijk de houding van het figuurtje.', 'Denk aan een spiegel: de arm rechts bij het figuurtje is de arm die jij rechts in beeld ziet.', 'Blijf een halve seconde stilstaan als alles groen is.'],
+      tips: ['Ben je snel, dan krijg je 3 punten.', 'Zoek het deel dat niet groen is en verbeter alleen dat.', 'Strek je armen helemaal uit.'],
+    },
+    pop: {
+      name: 'Ballonnen knallen', how: 'Raak de ballonnen aan met je vingertoppen',
+      about: 'Ballonnen stijgen op van onderen en jij laat ze knappen met je vingertoppen. Je hebt 45 seconden en de ballonnen gaan steeds sneller.',
+      steps: ['Ga voor de camera staan met je handen in beeld.', 'Raak een ballon aan met de top van een vinger.', 'Laat zoveel mogelijk ballonnen knappen voordat de tijd om is.'],
+      tips: ['Gouden ballonnen met +5 zijn sneller weg, pak die eerst.', 'Elke vijfde ballon zonder pauze geeft 3 punten extra.', 'Al je vijf vingers tellen: met een open hand bereik je meer.', 'Gebruik beide handen, elk voor een helft van het scherm.'],
+    },
+    catch: {
+      name: 'Fruit vangen', how: 'Vang het fruit met je hand, raak geen bommen aan',
+      about: 'Het regent fruit en jij vangt het met je handen uit de lucht. Er vallen ook bommen: raak je er een aan, dan verlies je 5 punten.',
+      steps: ['Laat beide handen aan de camera zien.', 'Raak het vallende fruit aan, elk stuk is 1 punt.', 'Haal je hand weg als er een bom aankomt.'],
+      tips: ['Een ster is 5 punten. Elke vijfde vangst zonder pauze geeft 3 punten extra.', 'Het spel wordt 60 seconden lang sneller, wacht tegen het einde in het midden.', 'Je handpalm telt ook, niet alleen je vingertoppen.'],
+    },
+    slice: {
+      name: 'Fruit snijden', how: 'Veeg snel met je vinger en snijd het fruit doormidden',
+      about: 'Fruit vliegt omhoog en jij snijdt het doormidden met je wijsvinger, als met een zwaard. Elk gemist stuk kost een leven, en je hebt er drie.',
+      steps: ['Strek je wijsvinger.', 'Ga met een snelle beweging over het fruit. Een langzame aanraking snijdt niet.', 'Raak de bom niet aan, die kost ook een leven.'],
+      tips: ['Fruit dat je vlak na elkaar snijdt, telt voor 2 punten.', 'Op het hoogste punt staat het fruit bijna stil, dan is het het makkelijkst.', 'Beweeg je pols in plaats van je arm, dan word je minder moe.'],
+    },
+    mole: {
+      name: 'Mollen meppen', how: 'Raak de mol, maar niet de egel',
+      about: 'Uit een van de zes gaten komt een mol, die zich meteen weer verstopt. Raak hem met je vinger voordat hij weg is, maar laat de egel met rust.',
+      steps: ['Houd je handen klaar boven de gaten.', 'Raak de mol met je vingertop, 1 punt.', 'De egel kost 3 punten. Zie je hem, wacht dan.'],
+      tips: ['Een gouden mol is 5 punten. Elke vijfde mol zonder pauze geeft 3 punten extra.', 'Laat je hand niet in een gat: het telt als je hand erin gaat.', 'Tegen het einde van de 45 seconden blijven de mollen korter boven.'],
+    },
+    ball: {
+      name: 'Bal omhoog', how: 'Houd de bal in de lucht met je vingertoppen',
+      about: 'De bal valt van boven en jij houdt hem in de lucht door er met je vingers van onderen tegen te tikken. Elke tik is 1 punt. Valt hij drie keer, dan is het spel afgelopen.',
+      steps: ['Breng je hand onder de bal.', 'Tik de bal aan met je vingertoppen, van onderen of van opzij.', 'Haal hem weer voordat hij de grond raakt.'],
+      tips: ['Kom recht onder de bal, van opzij schiet hij weg.', 'Een snelle tik omhoog stuurt de bal hoger en geeft je tijd.', 'Hoe meer punten je hebt, hoe sneller de bal valt.'],
+    },
+    pong: {
+      name: 'Luchttennis', how: 'Beweeg het racket met je hand en mis de bal niet',
+      about: 'Het racket volgt je hand. Sla de bal terug, mik op de hoek en speel hem voorbij het racket van de computer.',
+      steps: ['Beweeg je hand naar links en rechts, het gele racket volgt je.', 'Elke teruggeslagen bal is 1 punt.', 'Gaat de bal voorbij je tegenstander, dan krijg je 5 punten.'],
+      tips: ['Met de rand van het racket gaat de bal schuiner.', 'Schuif je hand mee tijdens het slaan om de bal te sturen.', 'De bal gaat bij elke slag sneller, dus ga terug naar het midden.'],
+    },
+    drums: {
+      name: 'Drumstel', how: 'Sla met je vingers op de trommels en bekkens',
+      about: 'De snaredrum, toms, basdrum en bekkens zweven voor je in de lucht. Je hebt geen stokken nodig, je speelt met je vingers.',
+      steps: ['Ga iets van de camera af, zodat beide handen de ruimte hebben.', 'Sla met je vingers op een trommel of bekken.', 'Druk op de opnameknop en film wat je speelt.'],
+      tips: ['Een snelle slag klinkt harder.', 'Begin simpel: basdrum, bekken, snaredrum, bekken.', 'Wil je dezelfde trommel nog eens raken, til je hand dan even op.'],
+    },
+    piano: {
+      name: 'Piano', how: 'Raak de toetsen aan met je vingertoppen',
+      about: 'Gekleurde toetsen staan op een rij en klinken als je vingertop ze raakt. Draai je telefoon opzij en je krijgt tien toetsen in plaats van zeven.',
+      steps: ['Houd je hand boven de toetsen.', 'Laat je vinger zakken op een toets.', 'De namen van de noten staan op de toetsen.'],
+      tips: ['Begin met één vinger en gebruik daarna ook je andere hand.', 'Je eerste wijsje: C C G G A A G.', 'Je kunt ook van toets naar toets glijden.'],
+    },
+    wave: {
+      name: 'Magisch geluid', how: 'Hand omhoog voor hoge tonen, vingers open voor meer volume',
+      about: 'De hoogte van je hand bepaalt de toon, de ruimte tussen duim en wijsvinger het volume. Met twee handen maak je twee geluiden.',
+      steps: ['Laat één hand aan de camera zien.', 'Omhoog wordt de toon hoger, omlaag lager.', 'Doe duim en wijsvinger open voor meer geluid. Tegen elkaar is het stil.'],
+      tips: ['De tonen passen altijd bij elkaar, fout spelen is lastig.', 'Houd met één hand een lange toon aan en speel met de andere een wijsje.', 'Langzame bewegingen klinken mooier.'],
+    },
+    simon: {
+      name: 'Kleuren onthouden', how: 'Herhaal de kleuren in dezelfde volgorde',
+      about: 'Vier kleuren lichten na elkaar op en jij herhaalt de volgorde met je handen. Elke ronde komt er een kleur bij.',
+      steps: ['Kijk welke kleuren oplichten en onthoud de volgorde.', 'Staat er ‘Jouw beurt’, raak dan de kleuren in dezelfde volgorde aan.', 'Elke goede ronde geeft evenveel punten als de reeks lang is.'],
+      tips: ['Elke kleur heeft een eigen geluid, onthoud de reeks als een wijsje.', 'Zeg de kleuren zachtjes mee.', 'Wacht je 7 seconden, dan is de ronde fout.'],
+    },
+    rps: {
+      name: 'Steen papier schaar', how: 'Tel tot drie, laat je hand zien, versla de computer',
+      about: 'Het bekende steen papier schaar tegen de computer. Er wordt tot drie geteld en de camera herkent de vorm van je hand.',
+      steps: ['Houd je hand voor de camera.', 'Maak na het tellen steen, papier of schaar.', 'Elke gewonnen ronde is 1 punt. Verlies je drie keer, dan is het spel afgelopen.'],
+      tips: ['Het kleine plaatje onderaan laat zien wat de camera nu in je hand ziet.', 'Steek bij schaar maar twee vingers uit en houd de andere goed dicht.', 'Gelijkspel kost geen leven.'],
+    },
+    free: {
+      name: 'Snaren en kleuren', how: 'Span snaren in de lucht, kleur voorwerpen',
+      about: 'Met beide handen span je lichtgevende snaren in de lucht en je bespeelt ze met je vinger. Je kunt ook een voorwerp in je kamer aanwijzen en de kleur en grootte veranderen.',
+      steps: ['Knijp met beide handen, trek ze uit elkaar en laat los: er blijft een snaar in de lucht.', 'Tik de snaar aan met je vinger voor geluid.', 'Wijs met je wijsvinger naar een voorwerp en wacht. De schaal rechts verandert de kleur, die links de grootte.'],
+      tips: ['Een korte snaar klinkt hoog, een lange laag.', 'Voorwerpen in één kleur die afsteken tegen de achtergrond werken het best: een beker, een kussen, een bal.', 'Het bestand voor voorwerpherkenning wordt de eerste keer gedownload, dat kan een paar seconden duren.'],
+    },
+  },
+  pages: {
+    how: {
+      title: 'Zo werkt het', description: 'Hoe cameraspelletjes werken, op welke apparaten en wat je doet als de camera niet opent.',
+      html: `<p>Je kiest een spelletje en zet je camera aan. De browser vindt in het beeld 21 punten op je hand en vingers, of 33 punten op je lichaam bij spelletjes met je hele lichaam, en het spel volgt die punten. Dit gebeurt allemaal op je eigen apparaat. Het camerabeeld wordt niet via internet verstuurd.</p>
+<h2>Voordat je begint</h2>
+<ul><li>Zorg voor licht op je gezicht en handen, zonder fel raam achter je.</li><li>Zet je telefoon ergens tegenaan, houd hem niet vast.</li><li>Blijf bij handspelletjes tussen een armlengte en een meter van de camera.</li><li>Ga bij spelletjes met je hele lichaam en op de tv twee tot drie meter achteruit. Je hoofd en voeten moeten te zien zijn.</li><li>Kijk of er niets om je heen staat waar je armen tegenaan kunnen komen.</li></ul>
+<h2>Op welke apparaten het werkt</h2>
+<p>Op telefoons, tablets en computers met een camera aan de voorkant, in actuele versies van Safari, Chrome en Edge. Het eerste spelletje downloadt ongeveer 19 MB voor de bewegingsherkenning, daarna openen spelletjes meteen.</p>
+<h2>Als de camera niet opent</h2>
+<ul><li><strong>Als je geen toestemming gaf:</strong> tik op het slotje of het instellingenpictogram in de adresbalk, sta de camera toe en laad de pagina opnieuw.</li><li><strong>Als je de link in een andere app hebt geopend:</strong> de browser in sociale-media-apps kan de camera vaak niet openen. Kopieer de link en open hem in Safari of Chrome.</li><li><strong>Als een ander programma de camera gebruikt:</strong> sluit de app voor videobellen.</li></ul>
+<h2>Een video opnemen</h2>
+<p>Druk tijdens het spel op de rode knop. Bij de eerste opname wordt toestemming voor de microfoon gevraagd. Geef je die niet, dan heeft de video alleen het geluid van het spel. De video blijft op je apparaat tot je hem deelt.</p>
+<h2>De video delen op sociale media</h2>
+<ul><li><strong>Op je telefoon:</strong> druk op Delen en kies een app die je hebt, zoals Instagram, TikTok of WhatsApp.</li><li><strong>Op de computer:</strong> druk op de naam van de site. De video wordt gedownload en de site opent in een nieuw tabblad. Kies de gedownloade video om hem te uploaden.</li></ul>
+<h2>Voor kinderen</h2>
+<p>Jonge kinderen moeten spelen met een volwassene in de buurt. In de video kan het gezicht van het kind te zien zijn, denk daaraan voordat je hem deelt.</p>`,
+    },
+    about: {
+      title: 'Over ons', description: 'Wie deze site maakt en hoe je ons bereikt.',
+      html: `<p>{site} maakt browserspelletjes die je zonder controller of toetsenbord speelt. Je handen en je lichaam spelen, de camera volgt je.</p>
+<p>Op je telefoon speel je met je vingers, voor de tv met je hele lichaam. Ons doel is om woonkamers in speelplaatsen te veranderen.</p>
+<h2>Contact</h2>
+<p>Voor ideeën, foutmeldingen en samenwerking: {email}</p>
+<p>De volledige gegevens van de beheerder staan in het <a href="/impressum/">colofon</a>.</p>`,
+    },
+    imprint: {
+      title: 'Colofon (Impressum)', description: 'Naam, adres en contactgegevens van de beheerder van de site.', intro: 'Identiteit en contactgegevens van de beheerder van de site.',
+      rows: { owner: 'Aanbieder', address: 'Adres', email: 'E-mail', representative: 'Vertegenwoordigd door', phone: 'Telefoon', register: 'Registerinschrijving', vat: 'Btw- of bedrijfsnummer' },
+    },
+    privacy: {
+      title: 'Privacy', description: 'Wat er met je camerabeeld gebeurt, welke gegevens worden verwerkt en hoe je je rechten gebruikt.',
+      html: `<p>Laatst bijgewerkt: {updated}</p>
+<p><strong>In het kort:</strong> je camerabeeld, de punten van je handen en lichaam, je stem en je video’s verlaten je apparaat niet. Er zijn geen accounts en we vragen niet om je naam of e-mailadres.</p>
+<h2>Wie de site beheert</h2>
+<p>Verwerkingsverantwoordelijke: {owner}. Contact: {email}. Het volledige adres staat in het <a href="/impressum/">colofon</a>.</p>
+<h2>Camera en bewegingsherkenning</h2>
+<p>De camera gaat alleen open als je een spelletje start en toestemming geeft, en gaat dicht als je het spel verlaat. Uit het beeld worden 21 punten van je hand gehaald, of 33 punten van je lichaam bij spelletjes met je hele lichaam, en die worden in het spel gebruikt. Dit gebeurt in je browser. Het beeld en de punten worden niet opgeslagen, niet naar ons of anderen gestuurd en niet gebruikt om je te identificeren of voor gezichtsherkenning.</p>
+<h2>Microfoon en video’s</h2>
+<p>De microfoon wordt alleen gevraagd als je een video-opname start. De video wordt op je apparaat gemaakt. Jij kiest of je hem bewaart of deelt. Deel je hem, dan loopt de video niet via ons: je geeft hem zelf aan de app of site die je kiest. Vanaf dat moment gelden hun privacyregels.</p>
+<h2>Taal van de site</h2>
+<p>De site opent in de taal van het land waar je bent. Daarvoor gebruikt de server de landcode die uit je IP-adres wordt afgeleid en, in landen met meerdere officiële talen, ook de taalinstelling van je browser. We slaan deze gegevens niet op. Kies je zelf een taal in het menu, dan wordt je keuze een jaar bewaard in een cookie met de naam ‘dil’. De rechtsgrond is ons gerechtvaardigd belang om de site aan te bieden in een taal die je begrijpt (art. 6 lid 1 onder f AVG). De cookie is nodig voor de functie waar je om vroeg (§ 25 lid 2 nr. 2 TDDDG).</p>
+<h2>Wat op je apparaat wordt bewaard</h2>
+<p>Je records, je geluidsinstelling en je cookiekeuze staan in de lokale opslag van je browser. Een record wordt pas geschreven als je een spel afmaakt, de keuzes voor geluid en cookies pas als je ze maakt. Geen van deze gegevens bevat een nummer waarmee je te herkennen bent. Ze zijn nodig voor de functies waar je om vroeg (§ 25 lid 2 nr. 2 TDDDG). Wis je je browsergegevens, dan worden ze ook gewist.</p>
+<h2>Serverlogboeken</h2>
+<p>De site wordt geleverd via servers van Cloudflare, Inc. (VS). Voor de veiligheid en om fouten te vinden kan Cloudflare technische gegevens zoals IP-adres en browsertype korte tijd bewaren. De rechtsgrond is ons gerechtvaardigd belang bij een veilige werking van de site (art. 6 lid 1 onder f AVG). Meer informatie: <a href="https://www.cloudflare.com/privacypolicy/">privacyverklaring van Cloudflare</a>.</p>
+<h2>Advertenties</h2>
+{ads}
+<h2>Kinderen</h2>
+<p>In Duitsland kunnen kinderen onder de 16 jaar niet zelf toestemming geven voor advertentiecookies, dat moeten hun ouders doen. We verzamelen niet bewust persoonlijke gegevens van kinderen. Denk je dat je kind ons gegevens heeft gestuurd, schrijf ons dan en we verwijderen ze.</p>
+<h2>Je rechten</h2>
+<p>Volgens de AVG (DSGVO in Duitsland) heb je recht op inzage, correctie, verwijdering, beperking van de verwerking, overdracht van je gegevens en bezwaar tegen de verwerking. Stuur je verzoek naar het contactadres hierboven. Je kunt ook een klacht indienen bij de privacytoezichthouder van je woonplaats. Woon je in Turkije, dan gelden ook de rechten uit artikel 11 van de KVKK.</p>`,
+      adsOn: `<p>Als je cookies toestaat, toont Google AdSense advertenties. Google kan daarvoor cookies, je IP-adres en apparaatgegevens gebruiken. De advertenties worden niet op interesses afgestemd en zijn gemarkeerd als geschikt voor kinderen. De rechtsgrond is je toestemming (art. 6 lid 1 onder a AVG en § 25 lid 1 TDDDG), die je altijd kunt intrekken. Google kan gegevens ook in de VS verwerken. Zonder toestemming wordt de advertentiecode niet geladen. Meer informatie: <a href="/cerezler/">Cookies</a> en <a href="https://policies.google.com/technologies/partner-sites?hl={lang}">hoe Google gegevens gebruikt</a>. Het camerabeeld wordt niet voor advertenties gebruikt.</p><p>Google en andere advertentiebedrijven kunnen cookies gebruiken om advertenties te tonen op basis van eerdere bezoeken aan deze of andere sites. Wij vragen Google alleen om niet-gepersonaliseerde advertenties. Je kunt personalisatie voor je account en browser ook uitzetten in de <a href="https://adssettings.google.com/">advertentie-instellingen van Google</a> en op <a href="https://www.aboutads.info/choices/">aboutads.info</a>.</p>`,
+      adsOff: '<p>Er staan op dit moment geen advertenties op de site.</p>',
+    },
+    cookies: {
+      title: 'Cookies', description: 'Cookies en lokale opslag op deze site.',
+      html: `<p>Laatst bijgewerkt: {updated}</p>
+<h2>Altijd in gebruik</h2>
+<p>Dit zijn geen cookies, maar gegevens in de lokale opslag van je browser. Ze worden niet naar ons gestuurd.</p>
+<ul><li><strong>rekor-…</strong> Je hoogste score in elk spelletje.</li><li><strong>ses</strong> Je keuze als je het geluid uit- of aanzette.</li><li><strong>reklam-izni</strong> Je keuze over advertentiecookies.</li></ul>
+<h2>Als je zelf de taal kiest</h2>
+<ul><li><strong>dil</strong> De taal die je in het menu koos. Dit is een cookie. Hij blijft een jaar staan en wordt naar onze server gestuurd, zodat de site de volgende keer in dezelfde taal opent.</li></ul>
+<h2>In gebruik als je toestemming geeft</h2>
+{ads}`,
+      adsOn: `<p>Google AdSense gebruikt cookies om advertenties te tonen, dezelfde advertentie niet te vaak te herhalen en valse klikken te voorkomen. Actuele lijst: <a href="https://policies.google.com/technologies/cookies?hl={lang}">cookies van Google</a>. Je kunt je keuze altijd wijzigen met de knop ‘Cookie-instellingen’ onderaan de pagina.</p>`,
+      adsOff: '<p>We gebruiken op dit moment geen cookies waarvoor toestemming nodig is.</p>',
+    },
+    terms: {
+      title: 'Gebruiksvoorwaarden', description: 'De regels voor het gebruik van de spelletjes.',
+      html: `<p>Laatst bijgewerkt: {updated}</p>
+<h2>Spelletjes</h2><p>Je kunt de spelletjes van {site} gratis spelen. De rechten op de spelletjes, de plaatjes en de site zijn van de rechthebbenden. Je mag ze niet zonder toestemming kopiëren en ergens anders publiceren.</p>
+<h2>Speel veilig</h2><p>Maak ruimte om je heen voordat je een beweegspel speelt. Stop als je pijn, duizeligheid of vermoeidheid voelt. In sommige spelletjes wisselen kleuren snel, wees voorzichtig als je gevoelig bent voor licht.</p>
+<h2>Je video’s</h2><p>De video’s zijn van jou. Staat er iemand anders in beeld, vraag dan toestemming voordat je deelt, bij kinderen aan hun ouders.</p>
+<h2>Kinderen</h2><p>Wie jonger is dan 18, gebruikt de site met medeweten van de ouders.</p>
+<h2>Aansprakelijkheid</h2><p>We proberen de site zonder storingen en fouten te laten werken, maar kunnen dat niet garanderen. Voor zover de wet dat toestaat, zijn we niet aansprakelijk voor indirecte schade door het gebruik.</p>`,
+    },
+  },
+};

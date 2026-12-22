@@ -27,7 +27,7 @@ header.top nav a:hover,header.top nav a[aria-current]{background:#fff}
 .tile:hover .pic,.tile:focus-visible .pic{transform:translateY(-4px)}.tile:hover .pic::after,.tile:focus-visible .pic::after{transform:none}
 .tile b{display:block;font-size:18px;line-height:1.25;margin-top:10px}.tile small{display:block;font-size:15px;line-height:1.4;color:var(--mute)}
 @media(max-width:560px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}.tile small{display:none}.tile b{font-size:16px}
-header.top .wrap{flex-wrap:wrap;padding-block:8px 4px}.logo{width:100%}header.top nav{margin-left:-10px}header.top nav a{padding:10px}}
+}
 
 .prose{max-width:70ch}.prose h1{margin-bottom:18px}.prose h2{margin:38px 0 10px;font-size:24px}.prose h3{margin:22px 0 6px}.prose p,.prose ul,.prose ol{margin:0 0 14px}.prose li{margin:6px 0}
 .page{padding-block:clamp(32px,6vw,64px)}
@@ -52,9 +52,9 @@ body.oyunda{overflow:hidden}
 .sq span{border-radius:0 0 18px 18px}.sq{transition:transform .18s}.sq:hover,.sq:focus-visible{transform:translateY(-4px) scale(1.02);z-index:1}
 
 @media(max-width:680px){
-  header.top .wrap{flex-wrap:wrap;padding-block:6px}
-  header.top .logo{width:100%;justify-content:center}
-  header.top nav{margin:auto;flex-wrap:wrap;justify-content:center}
+  header.top .wrap{flex-wrap:wrap;gap:6px 8px;padding-block:6px}
+  header.top .diller summary{padding:0 8px}
+  header.top nav{order:1;width:100%;margin:auto;flex-wrap:wrap;justify-content:center}
   header.top nav a{font-size:14px;padding:8px}
   html{scroll-padding-top:128px}
 }
@@ -63,3 +63,20 @@ footer.end .logo {width:fit-content;background:white;padding:6px 14px;border-rad
 .logo img {height:auto}
 .sq canvas[data-scene] {position:absolute;inset:0;pointer-events:none}
 .still canvas[data-scene]{display:none}
+
+/* Başlığa yer bırak, seçili kartta oyunu tam boy göster. */
+.sq canvas[data-scene],.sq #tanitim {
+  position:absolute; inset:0; transform-origin:top right;
+  transform:translate(-5%,var(--inset-y,5%)) scale(.32);
+  box-shadow:0 0 0 5px white,0 6px 16px #21103966;
+  transition:transform .24s ease, box-shadow .24s ease;
+}
+.sq:focus-visible canvas,.sq:hover canvas {
+  transform:none;box-shadow:none;
+}
+.still #tanitim {display:none}
+/* Top ve hedef sağ üstteyse küçük pencereyi diğer kenara taşı. */
+.sq canvas:is([data-scene="fight"],[data-scene="ball"],[data-scene="kick"],[data-scene="free"],[data-scene="catch"],[data-scene="pop"]),.sq #tanitim {
+  transform-origin:bottom right;
+  --inset-y:-21%;
+}

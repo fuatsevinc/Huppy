@@ -1,0 +1,7 @@
+---
+// Her dilin kendi 404 sayfası. Derleme sonunda /de/404.html adını alır (astro.config.mjs), Cloudflare en yakındakini gösterir.
+import Base from '../../layouts/Base.astro'; import GameTile from '../../components/GameTile.astro'; import { catalog } from '../../data/catalog.js'; import { texts, langPaths } from '../../i18n/index.js';
+export const getStaticPaths = langPaths;
+const { lang } = Astro.params, { ui } = texts(lang);
+---
+<Base title={ui.lost} noindex><main id="icerik" class="wrap page"><h1>{ui.lostHead}</h1><p style="margin-top:14px">{ui.lostText}</p><ul class="tiles">{catalog(lang).slice(0, 4).map(g => <li><GameTile game={g} /></li>)}</ul></main></Base>

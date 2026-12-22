@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import { preview } from 'astro';
 import { chromium } from 'playwright';
 import { CATALOG } from '../src/data/catalog.js';
+import { LANGS, texts } from '../src/i18n/index.js';
 import { handAt } from '../src/engine/hand.js';
 import { bodyAt } from '../src/engine/body.js';
 
@@ -23,7 +24,7 @@ const shot = (p, n) => SHOTS && p.screenshot({ path: `${SHOTS}/${n}.jpg`, type: 
 
 const jobs = {
   async 'ana sayfa kartları hareket eder, durur ve hareket azaltma ayarını izler'() {
-    const p = await open('/', {width: 1200, height: 1100});
+    const p = await open('/tr/', {width: 1200, height: 1100});
     await p.emulateMedia({ reducedMotion: 'no-preference' });
     await p.waitForSelector('#motion:visible');
     assert.equal(await p.locator('.wall canvas').count(), CATALOG.length);
@@ -42,28 +43,49 @@ const jobs = {
     assert.deepEqual(p.outside, []);
     await p.context().close();
   },
+  async 'dilsiz adres tarayıcının diline gider, elle seçilen dil hatırlanır, oyun o dilde oynanır'() {
+    const p = await open('/'); await p.waitForURL('**/en/');   // yedek yol: burada sunucu kodu yok
+    await p.click('.diller summary'); await p.click('[data-dil=de]'); await p.waitForURL('**/de/'); assert.equal(await p.getAttribute('html', 'lang'), 'de');
+    await p.goto(URL_ + '/'); await p.waitForURL('**/de/');
+    await p.goto(URL_ + '/de/oyun/kaleci/'); await start(p); await p.waitForFunction(t => window.__app.game.ask === t, texts('de').play.bodyFront);
+    await p.click('#games'); assert.equal(await p.textContent('#g-pop b'), texts('de').games.pop.name); await p.click('#g-pop'); await p.waitForFunction(() => window.__app.game.id === 'pop'); await p.click('#exit'); await p.waitForURL('**/de/oyun/balon-patlat/');
+  },
+  async 'uzun dillerde sayfa yana taşmaz'() {
+    const bad = [];
+    await Promise.all([320, 390, 600, 768, 1440].map(async width => {
+      const p = await open('/en/', { width, height: 800 });
+      for (const l of LANGS) for (const path of ['', 'oyun/tas-kagit-makas/', 'tv/', 'gizlilik/']) {
+        await p.goto(`${URL_}/${l}/${path}`, { waitUntil: 'domcontentloaded' }); await p.click('.diller summary');
+        const over = await p.evaluate(() => { const W = document.documentElement.clientWidth; return [...document.querySelectorAll('header *,main *,footer *')].filter(e => !e.closest('.band ul,.skip')).map(e => [e.getBoundingClientRect(), e]).filter(([r]) => r.width && (r.right > W + 1 || r.left < -1)).map(([r, e]) => `${e.tagName}.${e.className} ${Math.round(r.right - W)}`)
+          .concat(document.documentElement.scrollWidth > W ? `sayfa ${document.documentElement.scrollWidth - W}` : []).slice(0, 3); });
+        if (over.length) bad.push(`${l}/${path} ${width}: ${over.join(', ')}`);
+      }
+      await p.context().close();
+    }));
+    assert.deepEqual(bad, []);
+  },
   async 'sayfalar açılır ve bağlantılar sağlam'() {
     const p = await open('/'), seen = new Set(['/']), queue = ['/'];
     while (queue.length) { const u = queue.pop(), r = await p.request.get(URL_ + u); assert.equal(r.status(), 200, u); for (const [, h] of (await r.text()).matchAll(/(?:href|src)="(\/[^"#]*)/g)) if (!seen.has(h)) { seen.add(h); if (h.endsWith('/')) queue.push(h); else assert.equal((await p.request.get(URL_ + h)).status(), 200, h); } }
-    assert.ok(seen.size > CATALOG.length + 8);
+    assert.ok(seen.size > (CATALOG.length + 8) * LANGS.length);
   },
   async 'oyun başlar, menüden geçilir, çıkınca yeni oyunun sayfası açılır'() {
-    const p = await open('/oyun/balon-patlat/'); await start(p); await hands(p);
+    const p = await open('/tr/oyun/balon-patlat/'); await start(p); await hands(p);
     assert.equal(await p.evaluate(() => window.__app.game.id), 'pop');
     await p.waitForFunction(() => window.__app.game.t > 6, null, { timeout: 60000 }); await shot(p, 'oyun');
     assert.ok(await p.evaluate(() => window.__app.game.score > 0 || window.__app.game.items.length > 0));
     assert.ok(!(await p.evaluate(() => performance.getEntriesByType('resource').some(r => r.name.includes('magic_touch')))), 'nesne modeli gereksiz indi');
     await p.click('#games'); await p.waitForTimeout(300); await p.keyboard.press('ArrowLeft'); await shot(p, 'menu');
     const id = await p.evaluate(() => document.activeElement.id); assert.match(id, /^g-/); assert.notEqual(id, 'g-pop'); await p.keyboard.press('Enter'); await p.waitForFunction(i => window.__app.game?.id === i, id.slice(2));
-    const slug = CATALOG.find(g => g.id === id.slice(2)).slug; await p.keyboard.press('Escape'); await p.keyboard.press('Escape').catch(() => {}); await p.waitForURL('**/oyun/' + slug + '/');
+    const slug = CATALOG.find(g => g.id === id.slice(2)).slug; await p.keyboard.press('Escape'); await p.keyboard.press('Escape').catch(() => {}); await p.waitForURL('**/tr/oyun/' + slug + '/');
     assert.deepEqual(p.outside, [], 'dış adrese istek gitti');
   },
   async 'tel ve boya nesne tanımayı yükler'() {
-    const p = await open('/oyun/tel-ve-boya/', { width: 390, height: 844 }); await start(p); await hands(p, 'point');
+    const p = await open('/tr/oyun/tel-ve-boya/', { width: 390, height: 844 }); await start(p); await hands(p, 'point');
     await p.waitForFunction(() => window.__app.segReady, null, { timeout: 60000 }); await p.waitForTimeout(800); await shot(p, 'boya');
   },
   async 'video kaydedilir'() {
-    const p = await open('/oyun/bateri/'); await start(p); await hands(p); await p.click('#rec'); await p.waitForSelector('#rec.on'); await p.waitForTimeout(2500); await shot(p, 'kayit'); await p.click('#rec');
+    const p = await open('/tr/oyun/bateri/'); await start(p); await hands(p); await p.click('#rec'); await p.waitForSelector('#rec.on'); await p.waitForTimeout(2500); await shot(p, 'kayit'); await p.click('#rec');
     await p.waitForSelector('#done:not([hidden])'); await p.waitForFunction(() => document.getElementById('play').readyState > 1, null, { timeout: 20000 }); 
     const [file, tab] = await Promise.all([p.waitForEvent('download'), p.waitForEvent('popup'), p.click('#social a:has-text("TikTok")')]); assert.match(file.suggestedFilename(), /^drums-.*\.(mp4|webm)$/); await tab.close(); assert.match(await p.textContent('#smsg'), /TikTok yeni sekmede/);
     await p.evaluate(() => { navigator.canShare = () => true; navigator.share = async d => { window.shared = d.files[0].size; }; document.getElementById('share').hidden = false; }); await p.click('#share'); assert.ok(await p.evaluate(() => window.shared > 1000)); await shot(p, 'paylas');
@@ -71,24 +93,24 @@ const jobs = {
     await p.click('#exit'); assert.ok(await p.isHidden('#cam')); await start(p); assert.ok(await p.isVisible('#stage'), 'ikinci açılış');
   },
   async 'vücut oyunları başlar ve çizilir'() {
-    const p = await open('/oyun/ayakla-top-sektir/'); await start(p); await p.waitForTimeout(500); await shot(p, 'vucut-bekle'); await person(p);
+    const p = await open('/tr/oyun/ayakla-top-sektir/'); await start(p); await p.waitForTimeout(500); await shot(p, 'vucut-bekle'); await person(p);
     for (const id of ['kick', 'keeper', 'dodge', 'fight', 'pose']) { await p.evaluate(i => window.__app.play(i), id); await p.waitForFunction(() => window.__app.game.t > 2.2 || window.__app.game.over, null, { timeout: 40000 }); await shot(p, 'vucut-' + id); }
     assert.ok(!(await p.evaluate(() => performance.getEntriesByType('resource').some(r => r.name.includes('hand_landmarker')))), 'el modeli gereksiz indi');
     await p.click('#games'); await p.click('#g-pop'); await p.waitForFunction(() => window.__app.hands, null, { timeout: 40000 }); assert.equal(await p.evaluate(() => window.__app.game.id), 'pop');
   },
   async 'televizyon sayfasında bütün oyunlar var, resme basınca o oyun başlar'() {
-    const p = await open('/tv/', { width: 1440, height: 780 }); assert.equal(await p.locator('.wall li').count(), CATALOG.length);
+    const p = await open('/tr/tv/', { width: 1440, height: 780 }); assert.equal(await p.locator('.wall li').count(), CATALOG.length);
     await p.click('[data-oyun=slice]'); await p.waitForSelector('#cam:not([hidden])', { timeout: 60000 }); assert.equal(await p.evaluate(() => window.__app.game.id), 'slice'); assert.ok(await p.isHidden('#menu'));
     await p.keyboard.press('Escape'); await p.waitForSelector('#menu:not([hidden])'); await p.keyboard.press('Escape'); await p.click('#go'); await p.waitForSelector('#menu:not([hidden])', { timeout: 60000 });
   },
   async 'televizyon kumandayla kullanılır'() {
     // Kimse görünmez: havada bekleyen bir el, kumandadan önce başka oyun seçmesin.
-    const p = await open('/tv/', { width: 1920, height: 1080 }); await p.keyboard.press('Enter'); await p.waitForSelector('#menu:not([hidden])', { timeout: 60000 }); await p.evaluate(() => { window.__app.poser.detectForVideo = () => ({ landmarks: [] }); }); await p.waitForTimeout(400); await shot(p, 'tv'); assert.ok(await p.isHidden('#g-rps'));
+    const p = await open('/tr/tv/', { width: 1920, height: 1080 }); await p.keyboard.press('Enter'); await p.waitForSelector('#menu:not([hidden])', { timeout: 60000 }); await p.evaluate(() => { window.__app.poser.detectForVideo = () => ({ landmarks: [] }); }); await p.waitForTimeout(400); await shot(p, 'tv'); assert.ok(await p.isHidden('#g-rps'));
     await p.keyboard.press('ArrowDown'); const id = await p.evaluate(() => document.activeElement.id); await p.keyboard.press('Enter'); await p.waitForFunction(i => window.__app.game?.id === i || i === 'free', id.slice(2));
     await p.keyboard.press('Escape'); await p.waitForSelector('#menu:not([hidden])'); await p.keyboard.press('Escape'); assert.ok(await p.isHidden('#cam'));
   },
 };
 let bad = 0;
-await Promise.all(Object.entries(jobs).filter(([n]) => n.includes(process.argv[2] || '')).map(async ([n, f]) => { try { await f(); console.log('✓ ' + n); } catch (e) { bad++; console.log('✗ ' + n + '\n  ' + e.message.split('\n').slice(0, 6).join('\n  ')); } }));
+await Promise.all(Object.entries(jobs).filter(([n]) => n.includes(process.argv[2] || '')).map(async ([n, f]) => { try { await f(); console.log('✓ ' + n); } catch (e) { bad++; console.log('✗ ' + n + '\n  ' + e.message.split('\n').slice(0, 20).join('\n  ')); } }));
 if (errors.length) { bad++; console.log('Sayfa hataları:\n' + [...new Set(errors)].join('\n')); }
 await browser.close(); await srv.stop(); process.exit(bad ? 1 : 0);

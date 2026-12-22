@@ -4,8 +4,7 @@
 export const SITE = {
   name: 'Huppio',
   url: 'https://huppio.pages.dev', // Alan adı alınınca değiştir: 'https://alanadi.com'
-  tagline: 'Kumanda sensin',
-  description: 'Ön kameranla, ellerini oynatarak oynadığın ücretsiz tarayıcı oyunları. İndirme yok, kumanda yok.',
+  // Slogan ve açıklama her dilde ayrıdır: src/i18n/diller/
 };
 
 export const ADS = {
@@ -36,5 +35,5 @@ export const LEGAL = {
   phone: '',                   // İsteğe bağlı
   register: '',                // Varsa: 'Amtsgericht Berlin, HRB 12345'
   vatId: '',                   // Varsa: USt-IdNr. ya da W-IdNr. (vergi numarası, Steuernummer, yazılmaz)
-  updated: '22 Aralık 2026',   // Gizlilik metinlerinin son güncellenme tarihi
+  updated: '2026-12-22',       // Gizlilik metinlerinin son güncellenme tarihi, her dilde kendi biçimiyle yazılır
 };
