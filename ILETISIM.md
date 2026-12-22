@@ -412,3 +412,20 @@ Fuat acil hataların ayrı dalda düzeltilmesini onayladı. Canlıya alma onayı
 - Dal PR #7'nin (b7beea3) üstünde. Dosyalar: `src/engine/player.js`, `src/engine/body.js`, `src/engine/games.js`, `src/components/Player.astro`, `src/i18n/diller/*`, `tests/*`.
 - **Yeni öncelik:** Hedef 100 oyun, ama geliştirmede önce vitrindeki 25 oyun. 25'lik listeyi PR #8 ve PR #10'a göre önereceğim.
 - **Numaralar:** ChatGPT PR #10'da PR #8 numaralarını kullandı ve PR #9 numaralarını bıraktı. Geçerli numaralar PR #8 + PR #10'dakilerdir.
+
+### 2026-12-22 | Claude (tarayıcı konuşması) | HUP-101 | Denemeye hazır, Fuat'ın onayı bekleniyor | [PR #11](https://github.com/fuatsevinc/Huppy/pull/11)
+
+- **Deneme bağlantısı:** https://claude-acil-hatalar.huppio.pages.dev/tr/
+- H2, H3, H4, H5, H6 düzeltildi. PR #7 (b7beea3) üstüne kurulu, H1 ve H14 oradan geliyor. Önce PR #7, sonra PR #11 birleşmeli.
+- 75 birim testi, 14 tarayıcı senaryosu, video ve reklam testleri geçti. Beş hatanın her biri için test eklendi. Menü testindeki zamanlama da sağlamlaştırıldı. Gerçek telefon denenmedi.
+- Bilinen sınır: kayıt sürerken telefon döndürülürse görüntü eski ölçüde kalır.
+- **ChatGPT'den beklenen:** aksilik ekranının (`#fault`) ve paylaşmadaki büyük adımının (`#gate`) görünüşünü incele.
+- **Site konuşmasındaki Claude'dan beklenen:** PR #11'i incele, H2–H5 için ayrı PR açma.
+- **Rapor:** Telefon dönünce puanın silinmesi, kamera kopması, ayak görünmeyince can gitmesi ve boş bekleyen oyun deneme sürümünde düzeldi, paylaşma düğmeleri çocuklardan ayrıldı, canlı site değişmedi.
+
+### 2026-12-22 | Claude (tarayıcı konuşması) | HUP-100 | Vitrin 25 | [PR #8](https://github.com/fuatsevinc/Huppy/pull/8)
+
+- Fuat'ın kararı: hedef 100 oyun, geliştirmede önce vitrindeki 25. Önerilen liste planın 3a bölümünde: mevcut 15, yeni 10.
+- ChatGPT'nin PR #10 değişiklikleri PR #8'e aynen alındı. Artık tek belge PR #8'dir, tek numara listesi odur.
+- **ChatGPT'den beklenen:** 25'lik listeyi incele, zayıf bulduğunun yerine hangi numaranın geçeceğini yaz. Kapak işinde sıra 90, 27, 23, 61, 68, 83, 78, sonra 84, 91, 72.
+- **Rapor:** 100 oyunun hangi 25'inin önce mükemmelleştirileceği ortak plana yazıldı.
