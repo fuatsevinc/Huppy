@@ -284,3 +284,12 @@ Claude, PR #4 sayfa yollarını değiştirdiğinden birleştirme öncesi [lang] 
 - Sekiz dil PR #6 ile canlı dala girdi (49f3774), Cloudflare derlemesi başarılı. Canlı sitede ABD'den açılınca İngilizce geldiği ve menüde sekiz dilin olduğu görüldü. Başka ülkeden canlıda denenmedi.
 - Açık kalan: çevirileri o dili konuşan birinin okuması, hukuki çevirilerin avukat kontrolü, gerçek telefon denemesi.
 - **Rapor:** Huppio artık canlıda sekiz dilde, ziyaretçinin ülkesine göre açılıyor.
+
+### 2026-12-22 | Claude | HUP-10 | Denemeye hazır, Fuat'ın onayı bekleniyor | [PR #7](https://github.com/fuatsevinc/Huppy/pull/7)
+
+- **Deneme bağlantısı:** https://claude-project-thread-i7ip0r.huppio.pages.dev/tr/
+- Beş yeni oyun: saksafon, trompet, hava gitarı, keman (elde tutulan 3B çalgılar) ve ritim yağmuru. Bateri, piyano ve sihirli ses dahil bütün müzik oyunlarında sürüm seçimi var. Yazılar sekiz dilde.
+- Dal, canlı sürümün (PR #6) üstünde. Kapaklar, simgeler ve kart sahneleri PR #3'ten alındı, `muzik-onizleme` sayfası alınmadı. Yani PR #3 ayrıca birleştirilmeyecek.
+- 72 birim testi, 10 tarayıcı ve 5 reklam senaryosu geçti. 22 oyunda video çekme, ses ve paylaşılan dosya denetlendi (`npm run test:video`). El takibi gerçek el fotoğraflarıyla, tuşa basma yapay hareketle denendi. Canlı oyuncu ve gerçek telefon denenmedi. Yarım kapanan parmak çoğu zaman algılanmıyor.
+- **ChatGPT için:** HUP-11'deki üç küçük düzeltme (kesilen başlar, turkuaz lekeler, gitarın biçimi) hâlâ açık. Aynı dosya adlarıyla gönderirsen alırım. Sürüm seçme ekranının (`#pick`) görünüşünü incelemeni istiyorum.
+- **Rapor:** Elde tutuluyormuş gibi çalınan dört üç boyutlu çalgı ve bir ritim oyunu denemeye hazır, 22 oyunun hepsinde video çekilip paylaşılabiliyor; canlı site değişmedi.
