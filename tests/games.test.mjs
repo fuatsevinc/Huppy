@@ -10,6 +10,7 @@ import { Touch, TOUCH } from '../src/engine/touch.js';
 import '../src/engine/handsfree.js';
 import { sameColor, loose } from '../src/engine/aim.js';
 import { newQuestion } from '../src/engine/quiz.js';
+import { strokes, symbols } from '../src/engine/trace.js';
 import { LANGS, texts } from '../src/i18n/index.js';
 import { SONGS, Fingers, bend, chart, fingering } from '../src/engine/music.js';
 
@@ -328,4 +329,37 @@ test('sayı balonları: kamerada yanından geçen parmak cevap vermez, duran par
 
 test('sayı balonları: telefon dönünce soru ve düzey sürer', () => {
   const s = quizzer('carp', 390, 844), key = s.g.quiz_.key; const g = s.g.turned(844, 390); assert.equal(g.quiz_.key, key); g.update(1 / 60, []); assert.equal(g.quiz_.key, key);
+});
+
+// --- Havada harf çiz ---
+const tracer = (mode, W = 1280, H = 720) => { const g = new Game('trace', W, H, null, { touch: true, mode }), t = new Touch(), step = (n = 1) => { for (let i = 0; i < n; i++) g.update(1 / 60, t.hands(g, 1 / 60)); }; g.wait = 0; step(2); return { g, t, step }; };
+// Bir harfi gerçek dokunuşlarla çizer; shift, çizginin ne kadar yanından gidildiğidir.
+const write = (s, every = 4, shift = 0) => { const { g, t, step } = s, { S, x, y } = g.tracePlace(), c = g.trace_.c; for (const P of strokes(c)) { const at = p => [x + (p.x + shift) * S, y + (p.y + shift) * S]; t.press(1, ...at(P[0])); step(2); for (let i = 1; i < P.length; i += every) { t.move(1, ...at(P[i])); step(); } t.move(1, ...at(P.at(-1))); step(2); t.release(1); step(2); } };
+
+test('harf çiz: sekiz dilin bütün harfleri tanımlı, kutunun içinde ve çizilebilir', () => {
+  const all = new Set(LANGS.flatMap(l => ['yol', 'buyuk', 'kucuk', 'rakam'].flatMap(m => symbols(m, texts(l.id ?? l.code ?? l).play.alphabet)))); assert.ok(all.size > 80, `${all.size}`);
+  for (const c of all) for (const P of strokes(c)) { assert.ok(P.length >= 1, c); for (const p of P) assert.ok(p.x > -.02 && p.x < 1.02 && p.y > -.1 && p.y < 1.03, `${c} taştı: ${p.x} ${p.y}`); for (let i = 1; i < P.length; i++) assert.ok(Math.hypot(P[i].x - P[i - 1].x, P[i].y - P[i - 1].y) < .02, `${c} kopuk`); }
+  assert.deepEqual(symbols('kucuk', 'HIİÇ'), ['h', 'ı', 'i', 'ç']); assert.deepEqual(symbols('kucuk', 'HI'), ['h', 'i']);
+  for (const every of [4, 12]) for (const c of all) { const s = tracer('buyuk'); s.g.trace_.c = c; write(s, every); assert.ok(s.g.trace_.done, `${c} bitmedi (${every})`); if (every === 4) assert.equal(s.g.trace_.marks[0], 3, c); }
+});
+
+test('harf çiz: beş çizimde oyun biter, yandan giden az yıldız alır, boş yere dokunmak ilerletmez', () => {
+  for (const [W, H] of [[1280, 720], [390, 844], [844, 390]]) { const s = tracer('buyuk', W, H), { g, t, step } = s, seen = []; t.press(1, 3, H - 3); step(5); t.release(1); step(2); assert.equal(g.trace_.k, -1); for (let i = 0; i < 5; i++) { assert.ok(!g.over); seen.push(g.trace_.c); write(s); step(110); } assert.equal(new Set(seen).size, 5); assert.ok(g.over); assert.equal(g.score, 15); }
+  const s = tracer('buyuk'); s.g.trace_.c = 'O'; write(s, 4, .055); assert.ok(s.g.trace_.done); assert.ok(s.g.trace_.marks[0] < 3);
+});
+
+test('harf çiz: ortadan başlayan ya da yarıda bırakan parmak harfi bitirmez, iz bekler', () => {
+  const s = tracer('buyuk'), { g, t, step } = s; g.trace_.c = 'O'; const P = strokes('O')[0], { S, x, y } = g.tracePlace(), at = p => [x + p.x * S, y + p.y * S], mid = P.length >> 1;
+  t.press(1, ...at(P[mid])); step(3); assert.equal(g.trace_.k, -1); t.release(1); step(2);
+  t.press(1, ...at(P[0])); step(2); for (let i = 0; i < mid; i += 3) { t.move(1, ...at(P[i])); step(); } const k = g.trace_.k; assert.ok(k > mid - 8); t.move(1, x + S / 2, y + S / 2); step(5); assert.ok(g.trace_.k - k < 8); t.release(1); step(20); assert.ok(!g.trace_.done);
+  const b = g.turned(844, 390); b.wait = 0; assert.equal(b.trace_.k, g.trace_.k);
+});
+
+test('harf çiz: yalnızca ok tuşlarıyla bütün harfler biter', () => {
+  for (const c of ['L', 'S', 'O', 'B', 'İ', 'g', '8', 'yol5']) { const { g, t, step } = tracer('buyuk'); g.trace_.c = c; let n = 0; const keys = ['ArrowRight', 'ArrowDown', 'ArrowLeft', 'ArrowUp']; while (!g.trace_.done && n++ < 4000) { const k = keys[(n / 6 | 0) % 4]; t.key(k, true, g); step(); t.key(k, false, g); } assert.ok(g.trace_.done, c); }
+});
+
+test('harf çiz: kamerada titreyen parmakla da çizilir', () => {
+  for (const c of ['A', 'S', 'e', '8']) { const g = new Game('trace', 1280, 720, null, { mode: 'buyuk' }), h = { hs: 90, l: Array.from({ length: 21 }, () => ({ x: 5, y: 5 })) }; g.wait = 0; g.update(1 / 30, [h]); g.trace_.c = c; const { S, x, y } = g.tracePlace(); let r = 7; const rnd = () => (r = r * 16807 % 2147483647) / 2147483647 - .5;
+    for (const P of strokes(c)) for (let i = 0; i < P.length + 6; i += 3) { const p = P[Math.min(i, P.length - 1)]; h.l[8] = { x: x + (p.x + rnd() * .08) * S, y: y + (p.y + rnd() * .08) * S }; g.update(1 / 30, [h]); } assert.ok(g.trace_.done, c); }
 });

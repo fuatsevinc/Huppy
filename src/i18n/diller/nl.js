@@ -60,6 +60,7 @@ export default {
       mole: 'Tik op de mol, maar niet op de egel',
       pong: 'Beweeg het batje met je vinger of de pijltjestoetsen',
       quiz: 'Tik op de ballon met het goede antwoord',
+      trace: 'Begin bij de stip en volg de lijn zonder je vinger op te tillen',
       simon: 'Tik de kleuren in dezelfde volgorde aan',
       rps: 'Tik op steen, papier of schaar',
       beat: 'Tik op de ring als de bal er is',
@@ -87,7 +88,9 @@ export default {
     pullCorner: 'Pak de rode hoek en trek tot de oppervlakte klopt', withAdult: 'Speel samen met een volwassene', makeArea: 'Maak een oppervlakte van {n} vierkantjes', area: 'Oppervlakte {n}', edge: 'Omtrek {n}', sameEdge: 'Zelfde omtrek, andere oppervlakte!',
     modes: 'Hoe wil je spelen?', version: 'Versie: {name}', film: 'Spelen en filmen', filmEnd: 'Video stoppen en delen', bothHands: 'Laat beide handen zien en pak het instrument', otherHand: 'Laat ook je andere hand zien', tuneDone: 'Bravo, speel het gerust nog eens', perfect: 'Perfect', good: 'Goed',
     songs: { jingle: 'Jingle Bells', nese: 'Ode aan de vreugde', yildiz: 'Altijd is Kortjakje ziek', saints: 'When the Saints', elise: 'Für Elise', turk: 'Turkse mars', cancan: 'Cancan', jacques: 'Vader Jacob' },
+    alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
     versions: {
+      trace: { yol: 'Paden', buyuk: 'ABC', kucuk: 'abc', rakam: '123' },
       quiz: { say: 'Tellen', topla: 'Optellen', cikar: 'Aftrekken', carp: 'Vermenigvuldigen' },
       aim: { kolay: 'Makkelijk', orta: 'Gemiddeld', zor: 'Moeilijk' },
       sax: { title: 'Jouw saxofoon', alto: 'Goud', soprano: 'Zilver, hoge klank', bariton: 'Paars, lage klank', serbest: 'Vrij spelen', gercek: 'Echte grepen' },
@@ -252,6 +255,12 @@ export default {
       about: 'Bovenaan staat een vraag en er stijgen ballonnen met getallen op. Zoek het goede getal en laat die ballon knappen. Jonge kinderen tellen fruit, oudere kinderen rekenen plus, min of keer.',
       steps: ['Kies wat je wilt oefenen: tellen, optellen, aftrekken of vermenigvuldigen.', 'Kijk naar de vraag bovenaan en bedenk het antwoord.', 'Houd je wijsvinger even op de goede ballon. Is de ring vol, dan knapt hij. Zonder camera is tikken genoeg.', 'Beantwoord zoveel mogelijk vragen in 60 seconden.'],
       tips: ['Neem de tijd: de ballonnen ontsnappen niet, ze komen van onderen terug.', 'Een verkeerde ballon kost geen punten en je ziet het goede antwoord.', 'Na elke vijf goede antwoorden worden de vragen iets moeilijker.', 'Vijf goede antwoorden op rij geven 2 punten extra.'],
+    },
+    trace: {
+      name: 'Letters in de lucht', how: 'Trek de letter met je vinger over de lijn',
+      about: 'Er staat een grote letter op het scherm. Breng je vinger naar de gele stip en volg de lijn in de richting van de pijl. Eerst komen makkelijke paden, daarna letters en cijfers.',
+      steps: ['Kies wat je wilt tekenen: paden, hoofdletters, kleine letters of cijfers.', 'Breng je wijsvinger naar de gele stip.', 'Volg de lijn in de richting van de pijl. Zonder camera houd je je vinger of de muisknop ingedrukt.', 'Maak vijf tekeningen af en verzamel je sterren.'],
+      tips: ['Naast de lijn verlies je niets: ga terug naar de gele stip en ga verder.', 'Blijf midden op de lijn voor drie sterren.', 'De volgende ronde gaat verder bij de letter waar je was.', 'Je kunt ook tekenen met de pijltjestoetsen.'],
     },
     simon: {
       name: 'Kleuren onthouden', how: 'Herhaal de kleuren in dezelfde volgorde',

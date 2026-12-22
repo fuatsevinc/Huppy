@@ -9,6 +9,7 @@ import './shapes.js';
 import './slime.js';
 import './aim.js';
 import './quiz.js';
+import './trace.js';
 import './handsfree.js';
 import { Studio } from './studio.js';
 import { skeleton } from './body.js';
