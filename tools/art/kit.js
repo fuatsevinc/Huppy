@@ -12,6 +12,9 @@ const R = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawin
 R.toneMapping = THREE.NeutralToneMapping; R.toneMappingExposure = 1.02; R.shadowMap.enabled = true; R.localClippingEnabled = true; R.shadowMap.type = THREE.VSMShadowMap;
 const ENV = new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(), .035).texture;
 
+// Parlak yüzeyler için stüdyo: solda büyük bir ışık kutusu, sağda ince bir şerit, altta yumuşak yansıma.
+export const STUDIO = (() => { const s = new THREE.Scene(); s.background = new THREE.Color('#7f8794'); const p = (w, h, x, y, z, k) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(k, k, k), side: THREE.DoubleSide })); m.position.set(x, y, z); m.lookAt(0, 0, 0); s.add(m); }; p(5, 6, -6, 6, 7, 11); p(1.2, 9, 9, 1, 3, 6); p(14, 14, 0, 11, -2, 1.6); p(12, 5, 2, -9, 4, .9); return new THREE.PMREMGenerator(R).fromScene(s, .01).texture; })();
+
 // Bir gruptaki nesneleri w x h alana çizer; bg varsa gölgeler arkaya düşer.
 export function render(group, w, h, { scale = 2, cx = w / 2, cy = h / 2, tilt = 0, wall = null, flat = false } = {}) {
   const s = new THREE.Scene(); s.environment = ENV; s.environmentIntensity = .55; s.add(group);
@@ -39,7 +42,7 @@ export const slab = (pts, depth, bevel, m, hole) => { const s = new THREE.Shape(
 export const box = (w, h, d, r, m) => { const k = Math.min(w, h) / 2 - .01, q = Math.min(r, k), p = []; for (const [sx, sy, a] of [[1, -1, -Math.PI / 2], [1, 1, 0], [-1, 1, Math.PI / 2], [-1, -1, Math.PI]]) for (let i = 0; i <= 8; i++) { const t = a + i / 8 * Math.PI / 2; p.push([sx * (w / 2 - q) + Math.cos(t) * q, sy * (h / 2 - q) + Math.sin(t) * q]); } return slab(p, d, Math.min(r, d) * .35, m); };
 export const texture = (w, h, f) => { const [c, x] = cv(w, h); f(x, w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; };
 // Küre yüzeyini yön vektörüne göre boyar.
-export const globe = f => texture(1024, 512, (x, w, h) => { const d = x.createImageData(w, h), c = new THREE.Color(), n = new THREE.Vector3(); for (let j = 0, i = 0; j < h; j++) for (let k = 0; k < w; k++, i += 4) { const u = k / w * TAU, v = (j + .5) / h * Math.PI; n.set(-Math.cos(u) * Math.sin(v), Math.cos(v), Math.sin(u) * Math.sin(v)); c.set(f(n)); d.data.set([c.r ** (1 / 2.2) * 255, c.g ** (1 / 2.2) * 255, c.b ** (1 / 2.2) * 255, 255], i); } x.putImageData(d, 0, 0); });
+export const globe = (f, size = 1024) => texture(size, size / 2, (x, w, h) => { const d = x.createImageData(w, h), c = new THREE.Color(), n = new THREE.Vector3(); for (let j = 0, i = 0; j < h; j++) for (let k = 0; k < w; k++, i += 4) { const u = k / w * TAU, v = (j + .5) / h * Math.PI; n.set(-Math.cos(u) * Math.sin(v), Math.cos(v), Math.sin(u) * Math.sin(v)); c.set(f(n)); d.data.set([c.r ** (1 / 2.2) * 255, c.g ** (1 / 2.2) * 255, c.b ** (1 / 2.2) * 255, 255], i); } x.putImageData(d, 0, 0); });
 
 // ---- yumuşak birleşen biçimler: uzaklık alanından yüzey çıkarır (surface nets)
 export const cap = (a, b, ra, rb = ra) => ({ a, b, ra, rb }), egg = (c, x, y, z) => ({ c, r: new THREE.Vector3(x, y, z) });

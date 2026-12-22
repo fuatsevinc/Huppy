@@ -1,7 +1,7 @@
 import { Renderer } from './render.js';
 import { loadHands, loadBody, loadObjects, Segmenter, Flow } from './vision.js';
 import { Strings, Sound, lineDist } from './strings.js';
-import { GAMES, Game, loadSprites, spriteFile } from './games.js';
+import { GAMES, Game, loadSprites, spriteUrl, ROLLS } from './games.js';
 import './more.js';
 import { skeleton } from './body.js';
 import { handAt } from './hand.js';
@@ -135,14 +135,14 @@ function playGame(now, dt) {
   $('again2').hidden = !game.over || menuOpen || game.clock - game.endAt < 1.3; finishFrame(now);
 }
 function play(id) {
-  game?.stop(); mode = id; body = null; menu(false); clearAll(); tracks = []; toastUntil = 0; game = id === 'free' ? null : new Game(id, W, H, sound); if (!game) { try { paintReady(); } catch (e) { console.error(e); toast('Bu cihazda nesne boyama çalışmıyor, tel çizebilirsin.'); } } $('clear').style.visibility = game ? 'hidden' : ''; $('again2').hidden = true;
+  game?.stop(); mode = id; body = null; if (ROLLS[id]) loadSprites(ROOT, [ROLLS[id]]); menu(false); clearAll(); tracks = []; toastUntil = 0; game = id === 'free' ? null : new Game(id, W, H, sound); if (!game) { try { paintReady(); } catch (e) { console.error(e); toast('Bu cihazda nesne boyama çalışmıyor, tel çizebilirsin.'); } } $('clear').style.visibility = game ? 'hidden' : ''; $('again2').hidden = true;
 }
 function menu(open) {
   menuOpen = open; if (open) { toastUntil = 0; hint(''); game?.stop(); } $('menu').hidden = !open; $('games').textContent = open ? 'Kapat' : 'Oyunlar'; if (!open) return;
   requestAnimationFrame(() => $('g-' + mode)?.focus());
   $('list').replaceChildren(...GAMES.filter(g => !tv || onTv(g)).map(g => {
     const b = document.createElement('button'), i = document.createElement('img'), n = document.createElement('b'), h = document.createElement('span'); b.dataset.h = ''; b.id = 'g-' + g.id; if (g.id === mode) b.setAttribute('aria-current', 'true');
-    i.src = ROOT + spriteFile(g.icon); i.alt = ''; n.textContent = g.name; const r = Game.best(g.id); h.textContent = g.how + (r ? `. Rekorun ${r}` : ''); b.append(i, n, h); b.onclick = () => next(g.id); return b;
+    i.src = ROOT + spriteUrl(g.icon); i.alt = ''; n.textContent = g.name; const r = Game.best(g.id); h.textContent = g.how + (r ? `. Rekorun ${r}` : ''); b.append(i, n, h); b.onclick = () => next(g.id); return b;
   }));
 }
 $('games').onclick = () => { menu(!menuOpen); if (!menuOpen) game?.hold(); }; $('replay').onclick = () => next(mode); $('other').onclick = () => menu(true);

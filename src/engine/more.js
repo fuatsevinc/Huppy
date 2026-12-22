@@ -1,5 +1,5 @@
 // Çalgılar ve ikinci oyun paketi. Her kip Game sınıfına aynı adlı bir yöntem (kural) ve adı "Draw" ile biten bir yöntem (çizim) ekler.
-import { GAMES, Game, SPRITES, sprite, sticker } from './games.js';
+import { GAMES, Game, SPRITES, sprite, sticker, drawBall } from './games.js';
 import { Sound } from './strings.js';
 const TAU = Math.PI * 2, INK = '#1c1430', TIPS = [4, 8, 12, 16, 20], clamp = (v, a, b) => Math.min(b, Math.max(a, v)), rnd = (a, b) => a + Math.random() * (b - a);
 const seg = (p, a, b) => { const dx = b.x - a.x, dy = b.y - a.y, t = clamp(((p.x - a.x) * dx + (p.y - a.y) * dy) / (dx * dx + dy * dy || 1), 0, 1); return Math.hypot(p.x - a.x - t * dx, p.y - a.y - t * dy); };
@@ -133,15 +133,15 @@ Object.assign(Game.prototype, {
     this.foe += clamp(b.x + b.vx * .08 - this.foe, -1, 1) * Math.min(Math.abs(b.x - this.foe), U * (.42 + Math.min(.3, this.score * .008)) * dt); this.foe = clamp(this.foe, pw, W - pw);
     const n = Math.ceil(dt / .012), d = dt / n;
     for (let k = 0; k < n; k++) {
-      b.x += b.vx * d; b.y += b.vy * d; if (b.x < r && b.vx < 0 || b.x > W - r && b.vx > 0) { b.vx *= -1; this.say('tick'); }
-      for (const [px, y, dir] of [[this.me, py, 1], [this.foe, oy, -1]]) if (b.vy * dir > 0 && Math.abs(b.y - y) < r + U * .015 && Math.abs(b.x - px) < pw + r) { b.s = Math.min(U * 1.5, b.s * 1.045); b.vx = clamp((b.x - px) / pw * U * .6 + (dir > 0 ? (this.mv || 0) * .12 : 0), -U * .9, U * .9); b.vy = -dir * b.s; this.say('bounce'); this.burst(b.x, y, dir > 0 ? '#ffcb2e' : '#ff5a6e', 8, .5); if (dir > 0) this.gain(1, b.x, y - U * .05); }
+      b.x += b.vx * d; b.y += b.vy * d; if (b.x < r && b.vx < 0 || b.x > W - r && b.vx > 0) { b.vx *= -1; b.hitAt = this.clock; b.hitN = 0; this.say('tick'); }
+      for (const [px, y, dir] of [[this.me, py, 1], [this.foe, oy, -1]]) if (b.vy * dir > 0 && Math.abs(b.y - y) < r + U * .015 && Math.abs(b.x - px) < pw + r) { b.s = Math.min(U * 1.5, b.s * 1.045); b.vx = clamp((b.x - px) / pw * U * .6 + (dir > 0 ? (this.mv || 0) * .12 : 0), -U * .9, U * .9); b.vy = -dir * b.s; b.hitAt = this.clock; b.hitN = Math.PI / 2; this.say('bounce'); this.burst(b.x, y, dir > 0 ? '#ffcb2e' : '#ff5a6e', 8, .5); if (dir > 0) this.gain(1, b.x, y - U * .05); }
     }
     if (b.y > H * .86 || b.y < H * .14) { const win = b.y < H / 2; this.bl = null; this.next = 1; if (win) { this.gain(5, b.x, H * .25); this.say('star'); } else this.lose(); }
   },
   pongDraw(x) {
     const { U, W, H } = this, pw = U * .17; x.strokeStyle = '#ffffff70'; x.lineWidth = U * .006; x.setLineDash([U * .03, U * .03]); x.beginPath(); x.moveTo(0, H / 2); x.lineTo(W, H / 2); x.stroke(); x.setLineDash([]);
     for (const [px, y, c] of [[this.me ?? W / 2, H * .8, '#ffcb2e'], [this.foe ?? W / 2, H * .2, '#ff3d5a']]) { const g = x.createLinearGradient(0, y - U * .02, 0, y + U * .02); g.addColorStop(0, '#fff'); g.addColorStop(.35, c); g.addColorStop(1, c); for (const [f, e, o] of [['#0d0a1670', .006, .012], ['#fff', .006, 0], [g, 0, 0]]) { x.fillStyle = f; x.beginPath(); x.roundRect(px - pw - U * e, y - U * (.018 + e - o), pw * 2 + U * e * 2, U * (.036 + e * 2), U * .024); x.fill(); } }
-    if (this.bl) { const s = U * .035 / 80 * 240; x.save(); x.translate(this.bl.x, this.bl.y); x.rotate(this.clock * 6); x.drawImage(sticker('tenis'), -s / 2, -s / 2, s, s); x.restore(); }
+    if (this.bl) drawBall(x, 'tenis', this.bl.x, this.bl.y, U * .038, this.clock * 7, this.bl, this.clock);
   },
 
   // ---- taş kağıt makas

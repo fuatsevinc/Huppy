@@ -1,4 +1,5 @@
 // Elle oynanan oyunlar. Koordinatlar video pikseli, süreler saniyedir.
+const ROLL_KINDS = new Set(['top', 'futbol', 'tenis']);
 const TAU = Math.PI * 2, rnd = (a, b) => a + Math.random() * (b - a), pickOne = a => a[Math.random() * a.length | 0], clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 const segD = (p, a, b) => { const dx = b.x - a.x, dy = b.y - a.y, t = clamp(((p.x - a.x) * dx + (p.y - a.y) * dy) / (dx * dx + dy * dy || 1), 0, 1); return Math.hypot(p.x - a.x - t * dx, p.y - a.y - t * dy); };
 const INK = '#1c1430', TIPS = [4, 8, 12, 16, 20];
@@ -25,11 +26,15 @@ const BALLOON = ['#ff3d5a', '#1e7bff', '#1fc24a', '#ff8a14', '#b14bff'];
 
 // Resimler public/sprites içindedir, tools/art ile üretilir: 200 birimlik kare, orta 100,100, yarıçap 80.
 export const spriteFile = name => 'sprites/' + name.toLocaleLowerCase('tr').replace(/[çğıöşü]/g, c => 'cgiosu'['çğıöşü'.indexOf(c)]) + '.webp';
+// Resimler değişince artırılır; yoksa tarayıcılar önbellekteki eskisini gösterir. Kapak adreslerindeki ?v de aynı iş içindir.
+export const spriteUrl = name => spriteFile(name) + '?v=2';
 const cache = {};
 export const SPRITES = ['bomba', 'yıldız', 'top', 'el', ...Object.keys(FRUIT).flatMap(f => [f, 'iç-' + f]), ...[0, 1, 2, 3, 4, 9].map(k => 'balon' + k), 'tel'];
 // İnmeyen resim oyunu durdurmaz; yerine renkli bir daire çizilir.
+// Yuvarlanan topların 24 karesi; yalnızca o oyun açılınca iner.
+export const ROLLS = { ball: 'top-tur', kick: 'futbol-tur', keeper: 'futbol-tur', pong: 'tenis-tur' };
 export async function loadSprites(root, names = SPRITES) {
-  await Promise.all(names.filter(n => !cache[n]).map(async n => { const i = new Image(); i.src = root + spriteFile(n); try { await i.decode(); cache[n] = i; } catch { console.warn('resim inmedi: ' + n); } }));
+  await Promise.all(names.filter(n => !cache[n]).map(async n => { const i = new Image(); i.src = root + spriteUrl(n); try { await i.decode(); cache[n] = i; } catch { console.warn('resim inmedi: ' + n); } }));
 }
 let blank; const none = () => { if (!blank) { blank = document.createElement('canvas'); blank.width = blank.height = 200; const x = blank.getContext('2d'); x.fillStyle = '#ffcb2e'; x.beginPath(); x.arc(100, 100, 80, 0, TAU); x.fill(); } return blank; };
 export const sprite = name => cache[name] || none();
@@ -40,8 +45,25 @@ export function sticker(name) {
   if (stickers[name]) return stickers[name];
   if (!cache[name]) return none();
   const N = 384, s = cache[name], c = document.createElement('canvas'), white = document.createElement('canvas'); c.width = c.height = white.width = white.height = N; const x = c.getContext('2d'), w = white.getContext('2d'), m = N / 12, d = N - m * 2;
-  for (let i = 0; i < 24; i++) w.drawImage(s, m + Math.cos(i / 24 * TAU) * 8, m + Math.sin(i / 24 * TAU) * 8, d, d); w.globalCompositeOperation = 'source-in'; w.fillStyle = '#fff'; w.fillRect(0, 0, N, N);
-  x.shadowColor = '#0d0a16a0'; x.shadowBlur = 16; x.shadowOffsetY = 9; x.drawImage(white, 0, 0); x.shadowColor = 'transparent'; x.drawImage(s, m, m, d, d); return stickers[name] = c;
+  // Balonlar gerçekçi görünsün diye yalnızca gölgelidir.
+  if (!name.startsWith('balon')) for (let i = 0; i < 24; i++) w.drawImage(s, m + Math.cos(i / 24 * TAU) * 8, m + Math.sin(i / 24 * TAU) * 8, d, d); w.globalCompositeOperation = 'source-in'; w.fillStyle = '#fff'; w.fillRect(0, 0, N, N);
+  x.shadowColor = '#0d0a16a0'; x.shadowBlur = 16; x.shadowOffsetY = 9; if (name.startsWith('balon')) x.drawImage(s, m, m, d, d); else { x.drawImage(white, 0, 0); x.shadowColor = 'transparent'; x.drawImage(s, m, m, d, d); } return stickers[name] = c;
+}
+
+let dim; const shadowDot = () => { if (!dim) { dim = document.createElement('canvas'); dim.width = dim.height = 128; const x = dim.getContext('2d'), g = x.createRadialGradient(64, 64, 34, 64, 64, 64); g.addColorStop(0, '#0d0a1690'); g.addColorStop(1, '#0d0a1600'); x.fillStyle = g; x.fillRect(0, 0, 128, 128); } return dim; };
+// Top: kendi ekseninde döner ama ışığı yerinde kalır. o: topun nesnesi; hitAt ve hitN varsa sekme anında ezilip geri açılır, hızlıysa iz bırakır.
+export function drawBall(x, name, X, Y, r, a = 0, o = null, clock = 0) {
+  const sheet = cache[name + '-tur'], f = ((a / TAU % 1 + 1) % 1) * 24, k = f | 0, mix = clamp((f - k) * 2 - .5, 0, 1), cell = sheet ? sheet.naturalWidth / 6 : 0, s = sheet ? r / .44 : r / 80 * 200;
+  const one = i => sheet ? x.drawImage(sheet, i % 6 * cell, (i / 6 | 0) * cell, cell, cell, -s / 2, -s / 2, s, s) : x.drawImage(sprite(name), -s / 2, -s / 2, s, s), base = x.globalAlpha;
+  if (o) { const T = o.trail ||= []; T.push([X, Y]); if (T.length > 7) T.shift(); if (Math.hypot(X - T[0][0], Y - T[0][1]) > r * 1.1) T.slice(0, -1).forEach(([p, q], i) => { x.save(); x.globalAlpha = base * .035 * (i + 1); x.translate(p, q); const z = .7 + .05 * i; x.scale(z, z); one(k); x.restore(); }); }
+  x.save(); x.translate(X, Y); x.drawImage(shadowDot(), -r * 1.2, -r * 1.04, r * 2.44, r * 2.44);
+  const t = o?.hitAt == null ? 9 : clock - o.hitAt; if (t < .5) { const q = .17 * Math.exp(-t * 9) * Math.cos(t * 26); x.rotate(o.hitN); x.scale(1 - q, 1 + q * .7); x.rotate(-o.hitN); }
+  one(k); if (mix > .08 && sheet) { x.globalAlpha = base * mix; one((k + 1) % 24); } x.restore();
+}
+// Balon ipi: düğümden sarkar, balon ilerledikçe dalgalanır.
+function string(x, X, Y, r, a, w) {
+  x.save(); x.translate(X, Y); x.rotate(a); x.lineCap = 'round'; const y = r * 1.06, path = d => { x.beginPath(); x.moveTo(d, y); x.bezierCurveTo(r * .2 * Math.sin(w * 1.7) + d, y + r * .45, r * -.24 * Math.sin(w * 1.7 + .8) + d, y + r * .8, r * .2 * Math.sin(w * 1.7 + 1.9) - r * a + d, y + r * 1.3); x.stroke(); };
+  x.strokeStyle = '#1c143070'; x.lineWidth = r * .045; path(r * .02); x.strokeStyle = '#ffffff'; x.lineWidth = r * .026; path(0); x.restore();
 }
 
 export class Game {
@@ -55,6 +77,10 @@ export class Game {
   say(name, v) { try { this.sound?.fx(name, v); } catch (e) { console.warn(e); } }
   gain(n, x, y) { this.score = Math.max(0, this.score + n); this.pops.push({ t: (n > 0 ? '+' : '') + n, x, y, age: 0, c: n > 0 ? '#ffcb2e' : '#ff5a6e' }); }
   burst(x, y, c, n = 16, p = 1) { for (let i = 0; i < n; i++) { const a = Math.random() * TAU, v = this.U * rnd(.15, .8) * p; this.bits.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - this.U * .2, r: this.U * rnd(.004, .013), c, age: 0, life: rnd(.4, .9) }); } if (this.bits.length > 260) this.bits.splice(0, this.bits.length - 260); }
+  // Patlayan balon: lastik parçaları savrulur, kısa bir halka açılır.
+  popped(x, y, c, r) {
+    this.bits.push({ ring: true, x, y, r, c, age: 0, life: .28 }); for (let i = 0; i < 11; i++) { const a = i / 11 * TAU + rnd(-.2, .2), v = r * rnd(3, 8); this.bits.push({ shred: true, x: x + Math.cos(a) * r * .6, y: y + Math.sin(a) * r * .6, vx: Math.cos(a) * v, vy: Math.sin(a) * v - r, r: r * rnd(.16, .34), k: rnd(.35, .8), c, a: a + 1.6, spin: rnd(-14, 14), age: 0, life: rnd(.45, .85) }); } this.burst(x, y, c, 8, .8);
+  }
   hurt(x, y) { this.shake = .4; this.burst(x, y, '#ff6a2a', 34, 1.4); this.say('boom'); }
   // later: son can giderken sonucun görülebilmesi için oyunun bitişini geciktirir (saniye).
   lose(later = 0) { this.flash = 1; this.series = 0; if (--this.lives > 0) { if (this.id !== 'slice') this.say('miss'); } else if (later) { this.ending = later; this.say('miss'); } else this.finish(); }
@@ -110,7 +136,7 @@ export class Game {
     for (const i of this.items) {
       i.w += dt * 2; i.y -= i.vy * dt; i.x += Math.sin(i.w) * U * .06 * dt; i.a = Math.sin(i.w) * .12; if (i.y < -i.r * 1.4) { i.dead = true; continue; }
       const c = { x: i.x, y: i.y - i.r * .14 }; if (!hands.some(h => TIPS.some(k => segD(c, h.p[k], h.l[k]) < i.r * .85))) continue;
-      i.dead = true; this.gain(i.gold ? 5 : 1, i.x, i.y); this.burst(i.x, i.y, i.col, 22); this.streak(i.x, i.y); this.say('pop', i.gold ? 1.5 : 1.15 - i.r / U * 2);
+      i.dead = true; this.gain(i.gold ? 5 : 1, i.x, i.y); this.popped(i.x, i.y - i.r * .14, i.col, i.r); this.streak(i.x, i.y); this.say('pop', i.gold ? 1.5 : 1.15 - i.r / U * 2);
     }
   }
   slice(dt, hands) {
@@ -137,7 +163,7 @@ export class Game {
     const n = Math.ceil(dt / .016), d = dt / n; b.cool -= dt;
     for (let k = 0; k < n; k++) {
       b.vy += G * d; b.x += b.vx * d; b.y += b.vy * d; b.a += b.vx / b.r * d * .6;
-      if (b.x < b.r && b.vx < 0 || b.x > W - b.r && b.vx > 0) b.vx *= -.85; if (b.y < b.r && b.vy < 0) b.vy *= -.6;
+      if (b.x < b.r && b.vx < 0 || b.x > W - b.r && b.vx > 0) { b.vx *= -.85; b.hitAt = this.clock; b.hitN = 0; } if (b.y < b.r && b.vy < 0) b.vy *= -.6;
       if (b.cool > 0) continue;
       // Topun görünen kenarı elin herhangi bir noktasına değince seker; en derin temas geçerlidir.
       const f = (k + 1) / n; let hit = null;
@@ -148,7 +174,7 @@ export class Game {
       if (!hit || (b.vx - hit.vx) * hit.nx + (b.vy - hit.vy) * hit.ny >= 0) continue;   // top zaten uzaklaşıyor
       const { nx, ny } = hit, under = ny < .35;                                             // yandan ve alttan dokunuş yukarı atar
       b.vx = clamp(b.vx * .4 + nx * U * .55 + hit.vx * .15, -U * .8, U * .8); b.vy = under ? -clamp(U * .85 + Math.max(0, -hit.vy) * .35, U * .85, U * 1.35) : U * .3;
-      b.x = hit.x + nx * hit.R; b.y = hit.y + ny * hit.R; b.cool = .2; this.burst(hit.x, hit.y, '#ffcb2e', 10, .6); if (under) this.gain(1, b.x, b.y - b.r); this.say('bounce');
+      b.x = hit.x + nx * hit.R; b.y = hit.y + ny * hit.R; b.cool = .2; b.hitAt = this.clock; b.hitN = Math.atan2(ny, nx); this.burst(hit.x, hit.y, '#ffcb2e', 10, .6); if (under) this.gain(1, b.x, b.y - b.r); this.say('bounce');
     }
     if (b.y > H + b.r) { b.dead = true; this.next = 1; this.lose(); }
   }
@@ -158,10 +184,12 @@ export class Game {
     const put = (name, X, Y, r, a) => { x.save(); x.translate(X, Y); x.rotate(a || 0); const s = r / 80 * 240; x.drawImage(sticker(name), -s / 2, -s / 2, s, s); x.restore(); };
     this[this.id + 'Draw']?.(x, dt);
     for (const p of this.tips || []) { x.fillStyle = '#ffcb2e'; x.strokeStyle = '#fff'; x.lineWidth = U * .006; x.beginPath(); x.arc(p.x, p.y, Math.max(p.r, U * .012), 0, TAU); x.fill(); x.stroke(); }
-    for (const i of this.items) put(i.kind, i.x, i.y, i.r, i.a);
+    for (const i of this.items) if (ROLL_KINDS.has(i.kind)) drawBall(x, i.kind, i.x, i.y, i.r, i.a, i, this.clock); else { if (i.w !== undefined) string(x, i.x, i.y, i.r, i.a, i.w); put(i.kind, i.x, i.y, i.r, i.a); }
     const bits = () => {
       for (const b of this.bits) {
-        if (b.ball) { put('futbol', b.x, b.y, b.r, b.a); }
+        if (b.ball) drawBall(x, 'futbol', b.x, b.y, b.r, b.a, b, this.clock);
+        else if (b.ring) { const f = b.age / b.life; x.globalAlpha = 1 - f; x.strokeStyle = '#fff'; x.lineWidth = b.r * .22 * (1 - f); x.beginPath(); x.arc(b.x, b.y, b.r * (.8 + f * .9), 0, TAU); x.stroke(); }
+        else if (b.shred) { x.save(); x.globalAlpha = Math.min(1, (b.life - b.age) * 4); x.translate(b.x, b.y); x.rotate(b.a); x.scale(1, b.k); x.fillStyle = b.c; x.beginPath(); x.moveTo(-b.r, 0); x.quadraticCurveTo(-b.r * .2, -b.r * 1.1, b.r, -b.r * .3); x.quadraticCurveTo(b.r * .3, b.r * .1, b.r * .5, b.r * .7); x.quadraticCurveTo(-b.r * .3, b.r * .2, -b.r, 0); x.fill(); x.fillStyle = '#ffffff70'; x.beginPath(); x.ellipse(-b.r * .1, -b.r * .32, b.r * .42, b.r * .1, .2, 0, TAU); x.fill(); x.restore(); }
         else if (b.half) { x.save(); x.globalAlpha = Math.min(1, (b.life - b.age) * 3); x.translate(b.x, b.y); x.rotate(b.cut + b.a); x.beginPath(); x.rect(-b.r * 1.5, b.half > 0 ? 0 : -b.r * 1.5, b.r * 3, b.r * 1.5); x.clip(); const s = b.r / 80 * 200; x.drawImage(sprite('iç-' + b.kind), -s / 2, -s / 2, s, s); x.restore(); }
         else if (b.paper) { x.save(); x.globalAlpha = Math.min(1, (b.life - b.age) * 2); x.translate(b.x, b.y); x.rotate(b.a); x.scale(1, Math.cos(b.a * 1.7)); x.fillStyle = b.c; x.fillRect(-b.r, -b.r * .6, b.r * 2, b.r * 1.2); x.restore(); }
         else { x.globalAlpha = 1 - b.age / b.life; x.fillStyle = b.c; x.beginPath(); x.arc(b.x, b.y, b.r, 0, TAU); x.fill(); }
