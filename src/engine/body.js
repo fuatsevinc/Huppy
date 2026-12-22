@@ -1,5 +1,5 @@
 // Tüm vücutla oynanan oyunlar. this.body: { p: 33 nokta (x, y, v), prev: önceki kare }. Ölçü birimi this.S: burundan ayak bileğine boy.
-import { GAMES, Game, SPRITES, sprite } from './games.js';
+import { GAMES, Game, SPRITES, sticker } from './games.js';
 const TAU = Math.PI * 2, INK = '#1c1430', clamp = (v, a, b) => Math.min(b, Math.max(a, v)), rnd = (a, b) => a + Math.random() * (b - a), mid = (a, b) => ({ x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 });
 const seg = (p, a, b) => { const dx = b.x - a.x, dy = b.y - a.y, t = clamp(((p.x - a.x) * dx + (p.y - a.y) * dy) / (dx * dx + dy * dy || 1), 0, 1); return Math.hypot(p.x - a.x - t * dx, p.y - a.y - t * dy); };
 // Ayna görüntüsünde 11, 13, 15… ekranın sağında, 12, 14, 16… solundadır.
@@ -51,7 +51,7 @@ Object.assign(Game.prototype, {
   fit(dt) {
     const b = this.body?.p; if (this.over) { this.ask = ''; return true; }
     const seen = b && b[11].v > .5 && b[12].v > .5 && b[23].v > .5 && b[24].v > .5; this.lost = seen ? 0 : (this.lost || 0) + dt;
-    if (this.base) { this.ask = this.lost > .7 ? 'Seni göremiyorum, ekrana dön' : ''; if (seen && this.wait > 0) this.measure(b, .1); return !!seen; }
+    if (this.base) { const was = this.ask; this.ask = this.lost > .7 ? 'Seni göremiyorum, ekrana dön' : ''; if (was && !this.ask) this.hold(1); if (seen && this.wait > 0) this.measure(b, .1); return !!seen; }
     const { W, H } = this, head = seen && b[0].y > H * .03, feet = seen && b[27].v > .4 && b[28].v > .4 && Math.max(b[27].y, b[28].y) < H * .985, x = seen ? mid(b[23], b[24]).x : 0;
     this.ask = !seen ? 'Kameranın karşısına geç' : !feet ? 'Geri çekil, ayakların görünsün' : !head ? 'Geri çekil, başın görünsün' : x < W * .25 ? 'Biraz sağa gel' : x > W * .75 ? 'Biraz sola gel' : Math.max(b[27].y, b[28].y) - b[0].y < H * .3 ? 'Biraz yaklaş' : 'Harika, öyle kal';
     this.held = this.ask === 'Harika, öyle kal' ? (this.held || 0) + dt : 0; if (this.held > .8) { this.measure(b, 1); this.ask = ''; } return false;
@@ -114,7 +114,7 @@ Object.assign(Game.prototype, {
       w.t += dt; if (w.t < w.T || w.done) { if (w.t > w.T + .3) w.dead = true; continue; }
       if (w.t < w.T + .15) continue;   // biraz geç kalan zıplama da sayılır
       w.done = true; const L = this.log, ok = w.kind === 'alt' ? L.some(l => l.up > S * .055 && l.foot > S * .025) : w.kind === 'üst' ? L.some(l => l.down > S * .13) : (hip.x - W / 2) * w.side < -S * .05;
-      if (ok) { this.gain(1, hip.x, base.nose - S * .15); this.say('catch'); } else { this.pops.push({ t: 'Çarptın!', x: hip.x, y: hip.y, age: 0, c: '#ff5a6e' }); this.shake = .35; this.say('miss'); this.lose(); if (this.over) return; }
+      if (ok) { this.gain(1, hip.x, base.nose - S * .15); this.say('catch'); } else { this.pops.push({ t: 'Çarptın!', x: hip.x, y: hip.y, age: 0, c: '#ff5a6e' }); this.shake = .35; this.lose(); if (this.over) return; }
     }
     this.walls = (this.walls || []).filter(w => !w.dead);
   },
@@ -138,7 +138,7 @@ Object.assign(Game.prototype, {
     }
     for (const t of this.pads_) {
       t.age += dt; if (t.age > t.life) { t.dead = true; continue; }
-      for (const i of t.foot ? [31, 32, 27, 28] : [19, 20, 15, 16]) { const j = this.joint(i), v = Math.hypot(j.x - j.px, j.y - j.py) / dt; if (v < S * .45 || seg(t, { x: j.px, y: j.py }, j) > t.r * 1.15) continue; t.dead = true; const n = t.age < t.life * .4 ? 2 : 1; this.gain(n, t.x, t.y); this.burst(t.x, t.y, t.foot ? '#1e7bff' : '#ff3d5a', 24, 1.1); this.say('pop', t.foot ? .5 : .8); break; }
+      for (const i of t.foot ? [31, 32, 27, 28] : [19, 20, 15, 16]) { const j = this.joint(i), v = Math.hypot(j.x - j.px, j.y - j.py) / dt; if (v < S * .45 || seg(t, { x: j.px, y: j.py }, j) > t.r * 1.15) continue; t.dead = true; const n = t.age < t.life * .4 ? 2 : 1; this.gain(n, t.x, t.y); this.burst(t.x, t.y, t.foot ? '#1e7bff' : '#ff3d5a', 24, 1.1); this.streak(t.x, t.y - t.r); this.say('pop', t.foot ? .5 : .8); break; }
     }
     this.pads_ = this.pads_.filter(t => !t.dead);
   },
@@ -159,7 +159,7 @@ Object.assign(Game.prototype, {
   },
   bodyAsk(x) { if (!this.ask) return; const { W, H, U } = this, ok = this.ask[0] === 'H'; if (!this.base) { const s = H * .78, p = bodyAt({ ar: 20, fr: 16, al: 20, fl: 16, tr: 5, tl: 5 }, W / 2, H * .1 + s * .45, s); const c = this.ghost ||= document.createElement('canvas'), y = c.getContext('2d'); if (c.width !== W) { c.width = W; c.height = H; } y.clearRect(0, 0, W, H); drawBody(y, p, s, { fill: ok ? '#1fc24a' : '#fff', edge: null, bones: false }); x.globalAlpha = .32; x.drawImage(c, 0, 0); x.globalAlpha = 1; } this.label(x, this.ask, W / 2, H * .5, Math.min(U * .085, W / this.ask.length * 1.6), ok ? '#7dff9b' : '#ffcb2e'); },
 });
-export const ballAt = (x, X, Y, r, a = 0) => { x.save(); x.translate(X, Y); x.rotate(a); const s = r * 2.5; x.drawImage(sprite('futbol'), -s / 2, -s / 2, s, s); x.restore(); };
+export const ballAt = (x, X, Y, r, a = 0) => { x.save(); x.translate(X, Y); x.rotate(a); const s = r * 2.5; x.drawImage(sticker('futbol'), -s * .6, -s * .6, s * 1.2, s * 1.2); x.restore(); };
 
 const poly = (x, n, cx, cy, r, a0) => { x.beginPath(); for (let i = 0; i < n; i++) x.lineTo(cx + Math.cos(a0 + i / n * TAU) * r, cy + Math.sin(a0 + i / n * TAU) * r); x.closePath(); };
 Object.assign(SPRITES, {

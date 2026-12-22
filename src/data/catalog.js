@@ -36,7 +36,7 @@ const CONTENT = {
     slug: 'yumruk-ve-tekme', category: 'beden', color: '#2a1f4a',
     about: 'Çevrende hedefler belirir. Kırmızıya yumruk, maviye tekme atarsın. 60 saniyede kaç hedef vurabilirsin?',
     steps: ['Kırmızı hedefe elinle hızlıca vur.', 'Mavi hedefe ayağınla vur.', 'Sarı çember bitmeden yetiş.'],
-    tips: ['Hızlı vurduğun hedef 2 puan verir.', 'Yavaş dokunuş sayılmaz.', 'Önündeki eşyaları kaldır, çevrende bir kol boyu boşluk bırak.'],
+    tips: ['Hızlı vurduğun hedef 2 puan verir. Peş peşe her beşinci vuruş 3 puan ekler.', 'Yavaş dokunuş sayılmaz.', 'Önündeki eşyaları kaldır, çevrende bir kol boyu boşluk bırak.'],
   },
   pose: {
     slug: 'poz-ver', category: 'beden', color: '#b14bff',
@@ -48,13 +48,13 @@ const CONTENT = {
     slug: 'balon-patlat', category: 'hizli', color: '#1e7bff',
     about: 'Balonlar ekranın altından yükselir, sen parmak uçlarınla dokunup patlatırsın. 45 saniyen var ve balonlar gittikçe hızlanır.',
     steps: ['Kameranın karşısına geç, ellerin görüntüde olsun.', 'Yükselen balona herhangi bir parmağının ucuyla dokun.', 'Süre bitmeden olabildiğince çok balon patlat.'],
-    tips: ['Üstünde +5 yazan altın balonlar daha hızlı kaçar, önce onlara uzan.', 'Beş parmağın da sayılır: elini açık tutarsan daha geniş alana yetişirsin.', 'İki elini birden kullan, ekranın bir yarısını her ele bırak.'],
+    tips: ['Üstünde +5 yazan altın balonlar daha hızlı kaçar, önce onlara uzan.', 'Ara vermeden patlattığın her beşinci balon 3 puan ekler.', 'Beş parmağın da sayılır: elini açık tutarsan daha geniş alana yetişirsin.', 'İki elini birden kullan, ekranın bir yarısını her ele bırak.'],
   },
   catch: {
     slug: 'yakala', category: 'hizli', color: '#17b169',
     about: 'Yukarıdan meyve yağar, ellerinle havada yakalarsın. Aralarına bomba da karışır: ona dokunursan 5 puan gider.',
     steps: ['İki elini de kameraya göster.', 'Düşen meyvelere elinle dokun, her biri 1 puan.', 'Bombaların altından elini çek.'],
-    tips: ['Yıldız 5 puandır.', 'Oyun 60 saniye boyunca hızlanır, sonlara doğru ekranın ortasında bekle.', 'Avucun da sayılır, yalnızca parmak ucuna güvenme.'],
+    tips: ['Yıldız 5 puandır. Ara vermeden yakaladığın her beşinci parça 3 puan ekler.', 'Oyun 60 saniye boyunca hızlanır, sonlara doğru ekranın ortasında bekle.', 'Avucun da sayılır, yalnızca parmak ucuna güvenme.'],
   },
   slice: {
     slug: 'meyve-kes', category: 'hizli', color: '#7a3cff',
@@ -66,7 +66,7 @@ const CONTENT = {
     slug: 'kostebek', category: 'hizli', color: '#ff8a14',
     about: 'Altı delikten birinde köstebek belirir ve hemen saklanır. Kaybolmadan parmağınla vur, ama kirpiye dokunma.',
     steps: ['Ellerini deliklerin üstünde hazır tut.', 'Çıkan köstebeğe parmak ucunla vur, 1 puan.', 'Kirpi 3 puan götürür, onu görünce bekle.'],
-    tips: ['Altın köstebek 5 puandır.', 'Elini deliğin içinde bekletme, vuruş elin deliğe girerken sayılır.', '45 saniyenin sonuna doğru köstebekler daha kısa görünür.'],
+    tips: ['Altın köstebek 5 puandır. Ara vermeden vurduğun her beşinci köstebek 3 puan ekler.', 'Elini deliğin içinde bekletme, vuruş elin deliğe girerken sayılır.', '45 saniyenin sonuna doğru köstebekler daha kısa görünür.'],
   },
   ball: {
     slug: 'top-sektir', category: 'hizli', color: '#00a6c8',

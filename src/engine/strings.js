@@ -5,6 +5,7 @@ const NOTES = [0, 3, 5, 7, 10, 12, 15, 17, 19, 22, 24, 27, 29, 31].map(n => 110 
 
 export class Sound {
   constructor() { const A = window.AudioContext || window.webkitAudioContext; this.ctx = new A(); this.bus = this.ctx.createGain(); this.bus.gain.value = .5; this.out = this.ctx.createDynamicsCompressor(); this.out.threshold.value = -10; this.out.ratio.value = 12; this.bus.connect(this.out); this.out.connect(this.ctx.destination); this.cache = {}; }
+  mute(on) { this.bus.gain.value = on ? 0 : .5; }
   // Kayıt için mikrofonla tel sesini tek kanalda birleştirir.
   mix(micTracks) { const d = this.ctx.createMediaStreamDestination(); this.out.connect(d); let m; if (micTracks.length) { m = this.ctx.createMediaStreamSource(new MediaStream(micTracks)); m.connect(d); } return { tracks: d.stream.getAudioTracks(), end: () => { this.out.disconnect(d); m?.disconnect(); } }; }
   buffer(k) {
@@ -16,12 +17,12 @@ export class Sound {
   }
   // Oyun sesleri: [başlangıç Hz, bitiş Hz, süre, dalga, gürültü payı]
   fx(name, k = 1) {
-    const F = { tick: [[520, 520, .12, 'square', 0]], go: [[880, 880, .35, 'square', 0]], catch: [[520, 900, .12, 'triangle', 0]], star: [[660, 660, .1, 'triangle', 0], [880, 880, .1, 'triangle', 0], [1320, 1320, .22, 'triangle', 0]], pop: [[900 * k, 180 * k, .09, 'sine', .8]], slice: [[1800, 500, .13, 'sine', .7]], boom: [[130, 35, .6, 'sawtooth', 1]], bounce: [[230, 420, .13, 'sine', 0]], miss: [[300, 120, .3, 'triangle', 0]], end: [[523, 523, .15, 'triangle', 0], [659, 659, .15, 'triangle', 0], [784, 784, .45, 'triangle', 0]] }[name];
-    const c = this.ctx; let t = c.currentTime;
+    const F = { tick: [[520, 520, .12, 'square', 0]], go: [[880, 880, .35, 'square', 0]], catch: [[520, 900, .12, 'triangle', 0]], star: [[660, 660, .1, 'triangle', 0], [880, 880, .1, 'triangle', 0], [1320, 1320, .22, 'triangle', 0]], pop: [[900 * k, 180 * k, .09, 'sine', .8]], slice: [[1800, 500, .13, 'sine', .7]], boom: [[130, 35, .6, 'sawtooth', 1]], bounce: [[230, 420, .13, 'sine', 0]], level: [[660, 660, .09, 'triangle', 0], [990, 990, .2, 'triangle', 0]], cheer: [[523, 523, .12, 'triangle', 0], [659, 659, .12, 'triangle', 0], [784, 784, .12, 'triangle', 0], [1047, 1047, .2, 'triangle', 0], [784, 784, .1, 'triangle', 0], [1047, 1047, .5, 'triangle', 0]], miss: [[300, 120, .3, 'triangle', 0]], end: [[523, 523, .15, 'triangle', 0], [659, 659, .15, 'triangle', 0], [784, 784, .45, 'triangle', 0]] }[name];
+    const c = this.ctx, q = name === 'pop' ? 1 : k; let t = c.currentTime;   // k: perde çarpanı
     for (const [a, b, d, type, noise] of F) {
       const env = v => { const g = c.createGain(); g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.001, t + d); g.connect(this.bus); return g; };
-      const o = c.createOscillator(); o.type = type; o.frequency.setValueAtTime(a, t); o.frequency.exponentialRampToValueAtTime(b, t + d); o.connect(env(type === 'square' ? .12 : .4)); o.start(t); o.stop(t + d);
-      if (noise) { if (!this.hiss) { this.hiss = c.createBuffer(1, c.sampleRate, c.sampleRate); const q = this.hiss.getChannelData(0); for (let i = 0; i < q.length; i++) q[i] = Math.random() * 2 - 1; } const s = c.createBufferSource(); s.buffer = this.hiss; s.connect(env(noise * .4)); s.start(t); s.stop(t + d); }
+      const o = c.createOscillator(); o.type = type; o.frequency.setValueAtTime(a * q, t); o.frequency.exponentialRampToValueAtTime(b * q, t + d); o.connect(env(type === 'square' ? .12 : .4)); o.start(t); o.stop(t + d);
+      if (noise) { if (!this.hiss) { this.hiss = c.createBuffer(1, c.sampleRate, c.sampleRate); const z = this.hiss.getChannelData(0); for (let i = 0; i < z.length; i++) z[i] = Math.random() * 2 - 1; } const s = c.createBufferSource(); s.buffer = this.hiss; s.connect(env(noise * .4)); s.start(t); s.stop(t + d); }
       t += d * .8;
     }
   }

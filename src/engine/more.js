@@ -1,5 +1,5 @@
 // Çalgılar ve ikinci oyun paketi. Her kip Game sınıfına aynı adlı bir yöntem (kural) ve adı "Draw" ile biten bir yöntem (çizim) ekler.
-import { GAMES, Game, SPRITES, sprite } from './games.js';
+import { GAMES, Game, SPRITES, sprite, sticker } from './games.js';
 import { Sound } from './strings.js';
 const TAU = Math.PI * 2, INK = '#1c1430', TIPS = [4, 8, 12, 16, 20], clamp = (v, a, b) => Math.min(b, Math.max(a, v)), rnd = (a, b) => a + Math.random() * (b - a);
 const seg = (p, a, b) => { const dx = b.x - a.x, dy = b.y - a.y, t = clamp(((p.x - a.x) * dx + (p.y - a.y) * dy) / (dx * dx + dy * dy || 1), 0, 1); return Math.hypot(p.x - a.x - t * dx, p.y - a.y - t * dy); };
@@ -27,16 +27,18 @@ Object.assign(Sound.prototype, {
   voice() { const c = this.ctx, o = c.createOscillator(), o2 = c.createOscillator(), f = c.createBiquadFilter(), g = c.createGain(); o.type = 'sawtooth'; o2.type = 'sine'; f.type = 'lowpass'; f.frequency.value = 1100; g.gain.value = 0; o.connect(f); o2.connect(f); f.connect(g).connect(this.bus); o.start(); o2.start(); return { set(freq, v) { const t = c.currentTime; o.frequency.setTargetAtTime(freq, t, .035); o2.frequency.setTargetAtTime(freq / 2, t, .035); g.gain.setTargetAtTime(v, t, .04); }, end() { const t = c.currentTime; g.gain.setTargetAtTime(0, t, .04); o.stop(t + .3); o2.stop(t + .3); } }; },
 });
 
-// ---- ortak: bir el bir alana girince (ya da içindeyken yeniden inince) vuruş sayılır
+// ---- ortak: bir el bir alana girince (ya da içindeyken yeniden inince) vuruş sayılır.
+// down: yalnızca inen ya da yana giden parmak çalar; davuldan kalkan elin üstündeki zile değmesi vuruş değildir.
 Object.assign(Game.prototype, {
-  strikes(hands, areas, dt, inside) {
-    const hits = [], was = this.inside || new Set(), now = new Set(); this.vys ||= {};
-    hands.forEach((h, hi) => areas.forEach((a, ai) => {
-      let on = false, cross = false, speed = 0, vy = 0; for (const k of TIPS) { const p = h.p[k], q = h.l[k]; if (inside(a, q, q)) { on = true; vy = Math.max(vy, (q.y - p.y) / dt / this.U); } if (inside(a, p, q)) { cross = true; speed = Math.max(speed, Math.hypot(q.x - p.x, q.y - p.y) / dt / this.U); } }
-      const key = hi + '/' + ai, again = on && was.has(key) && vy > .9 && (this.vys[key] || 0) < .1; if (on) now.add(key); this.vys[key] = vy;
-      if ((cross && !was.has(key) || again) && this.clock > (a.cool || 0)) { a.cool = this.clock + .1; hits.push([a, clamp(speed / 3, .35, 1), h]); }
-    }));
-    this.inside = now; return hits;
+  strikes(hands, areas, dt, inside, down = false) {
+    const hits = [], seen = this.inside ||= new Map(); this.vys ||= {};
+    for (const h of hands) areas.forEach((a, ai) => {
+      let on = false, cross = false, speed = 0, vy = 0; for (const k of TIPS) { const p = h.p[k], q = h.l[k], up = p.y - q.y; if (inside(a, q, q)) { on = true; vy = Math.max(vy, -up / dt / this.U); } if (inside(a, p, q) && !(down && up > Math.abs(q.x - p.x) * .7)) { cross = true; speed = Math.max(speed, Math.hypot(q.x - p.x, q.y - p.y) / dt / this.U); } }
+      // Sınırda titreyen parmak yeniden vurmuş sayılmasın diye alan, el çıktıktan sonra 0,12 saniye daha dolu kalır.
+      const key = h.id + '/' + ai, was = this.clock - (seen.get(key) ?? -9) < .12 + dt, again = on && was && vy > .9 && (this.vys[key] || 0) < .1; if (on) seen.set(key, this.clock); this.vys[key] = vy;
+      if (!h.fresh && (cross && !was || again) && this.clock > (a.cool || 0)) { a.cool = this.clock + .1; hits.push([a, clamp(speed / 3, .35, 1), h]); }
+    });
+    return hits;
   },
   label(x, t, X, Y, size, c = '#fff') { x.font = `700 ${size}px Rubik,system-ui,sans-serif`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.lineJoin = 'round'; x.lineWidth = size * .2; x.strokeStyle = INK; x.strokeText(t, X, Y); x.fillStyle = c; x.fillText(t, X, Y); },
   stop() { for (const v of Object.values(this.voices || {})) v?.end(); this.voices = {}; },
@@ -49,7 +51,7 @@ Object.assign(Game.prototype, {
   },
   drums(dt, hands) {
     // Elips, dikeyde ölçeklenip daire gibi sınanır.
-    for (const [d, v] of this.strikes(hands, this.drumSet(), dt, (d, a, b) => { const k = d.rx / d.ry, f = p => ({ x: p.x, y: d.y + (p.y - d.y) * k }); return seg(d, f(a), f(b)) < d.rx; })) { d.hit = 1; d.v = v; this.burst(d.x, d.y, CYM.has(d.n) ? '#ffe27a' : DRUM[d.n], 8 + 10 * v, .7); try { this.sound?.drum(d.n, .35 + .65 * v); } catch (e) { console.warn(e); } }
+    for (const [d, v] of this.strikes(hands, this.drumSet(), dt, (d, a, b) => { const k = d.rx / d.ry, f = p => ({ x: p.x, y: d.y + (p.y - d.y) * k }); return seg(d, f(a), f(b)) < d.rx; }, true)) { d.hit = 1; d.v = v; this.burst(d.x, d.y, CYM.has(d.n) ? '#ffe27a' : DRUM[d.n], 8 + 10 * v, .7); try { this.sound?.drum(d.n, .35 + .65 * v); } catch (e) { console.warn(e); } }
     for (const d of this.drumSet()) d.hit = Math.max(0, d.hit - dt * 4);
   },
   drumsDraw(x) {
@@ -73,7 +75,7 @@ Object.assign(Game.prototype, {
   // ---- piyano
   keys() { const { W, H } = this, n = W > H ? 10 : 7, w = W * .94 / n; return this.set ||= Array.from({ length: n }, (_, i) => ({ i, x: W * .03 + i * w, y: H * .5, w, h: H * (W > H ? .3 : .22), hit: 0, f: 261.63 * 2 ** ([0, 2, 4, 5, 7, 9, 11, 12, 14, 16][i] / 12) })); },
   piano(dt, hands) {
-    for (const [k, v] of this.strikes(hands, this.keys(), dt, (k, a, b) => { for (let i = 0; i <= 4; i++) { const X = a.x + (b.x - a.x) * i / 4, Y = a.y + (b.y - a.y) * i / 4; if (X > k.x && X < k.x + k.w && Y > k.y && Y < k.y + k.h) return true; } return false; })) { k.hit = 1; this.burst(k.x + k.w / 2, k.y, KEYC[k.i % 7], 10, .6); try { this.sound?.note(k.f, .45 + .4 * v); } catch (e) { console.warn(e); } }
+    for (const [k, v] of this.strikes(hands, this.keys(), dt, (k, a, b) => { for (let i = 0; i <= 4; i++) { const X = a.x + (b.x - a.x) * i / 4, Y = a.y + (b.y - a.y) * i / 4; if (X > k.x && X < k.x + k.w && Y > k.y && Y < k.y + k.h) return true; } return false; }, true)) { k.hit = 1; this.burst(k.x + k.w / 2, k.y, KEYC[k.i % 7], 10, .6); try { this.sound?.note(k.f, .45 + .4 * v); } catch (e) { console.warn(e); } }
     for (const k of this.keys()) k.hit = Math.max(0, k.hit - dt * 3);
   },
   pianoDraw(x) {
@@ -104,7 +106,7 @@ Object.assign(Game.prototype, {
     const hits = this.strikes(hands, P, dt, (p, a, b) => seg(p, a, b) < p.r); this.next -= dt;
     if (this.show < this.seq.length) { this.phase = 'İzle'; if (this.next <= 0) { light(P[this.seq[this.show++]]); this.next = Math.max(.38, .75 - this.seq.length * .03); this.at = 0; } return; }
     if (this.next > 0) return; if (this.phase !== 'Sıra sende') { this.phase = 'Sıra sende'; this.idle = 0; } this.idle += dt;
-    const wrong = () => { this.say('miss'); this.shake = .3; this.show = 0; this.next = 1.2; this.phase = 'Tekrar izle'; if (--this.lives <= 0) this.finish(); };
+    const wrong = () => { this.shake = .3; this.show = 0; this.next = 1.2; this.phase = 'Tekrar izle'; this.lose(); };
     if (this.idle > 7) { wrong(); return; }
     for (const [p] of hits) {
       this.idle = 0; if (p.i !== this.seq[this.at]) { wrong(); return; }
@@ -120,7 +122,7 @@ Object.assign(Game.prototype, {
     if (this.next <= 0) { this.next = rnd(.5, .9) / hard; const f = A.filter(a => !a.life && a.up < .05); if (f.length) { const a = f[Math.random() * f.length | 0]; a.bad = Math.random() < .2; a.gold = !a.bad && Math.random() < .1; a.life = rnd(1.1, 1.6) / hard; a.hitT = 0; } }
     const hits = this.strikes(hands, A, dt, (a, p, q) => seg({ x: a.x, y: a.y - a.r * .5 }, p, q) < a.r * .9);
     for (const a of A) { if (a.life > 0) a.life = Math.max(0, a.life - dt); a.up += ((a.life > 0 ? 1 : 0) - a.up) * (1 - Math.exp(-dt * 14)); a.hitT = Math.max(0, (a.hitT || 0) - dt); }
-    for (const [a] of hits) if (a.life > 0 && a.up > .35) { a.life = 0; a.hitT = .35; const y = a.y - a.r * .6; if (a.bad) { this.gain(-3, a.x, y); this.shake = .3; this.say('miss'); } else { this.gain(a.gold ? 5 : 1, a.x, y); this.burst(a.x, y, a.gold ? '#ffcb2e' : '#c98a52', 18); this.say(a.gold ? 'star' : 'pop', .5); } }
+    for (const [a] of hits) if (a.life > 0 && a.up > .35) { a.life = 0; a.hitT = .35; const y = a.y - a.r * .6; if (a.bad) { this.gain(-3, a.x, y); this.series = 0; this.flash = 1; this.shake = .3; this.say('miss'); } else { this.gain(a.gold ? 5 : 1, a.x, y); this.burst(a.x, y, a.gold ? '#ffcb2e' : '#c98a52', 18); this.streak(a.x, y); this.say(a.gold ? 'star' : 'pop', .5); } }
   },
   moleDraw(x) {
     const { U } = this; for (const a of this.holes()) {
@@ -150,7 +152,7 @@ Object.assign(Game.prototype, {
 
   // ---- taş kağıt makas
   rps(dt, hands) {
-    const R = this.r ||= { t: 0, beat: 0, votes: [], res: null }; R.t += dt;
+    if (this.ending > 0) return; const R = this.r ||= { t: 0, beat: 0, votes: [], res: null }; R.t += dt;
     const h = hands[0]; if (h) { const e = [8, 12, 16, 20].map(k => Math.hypot(h.l[k].x - h.l[0].x, h.l[k].y - h.l[0].y) > Math.hypot(h.l[k - 2].x - h.l[0].x, h.l[k - 2].y - h.l[0].y) * 1.1); const n = e.filter(Boolean).length; R.live = n >= 4 || n === 3 && e[3] ? 'kağıt' : e[0] && e[1] && !e[3] ? 'makas' : n <= 1 ? 'taş' : null; } else R.live = null;
     if (R.res) { if (R.t > 2.2) this.r = null; return; }
     const beat = Math.min(3, R.t / .75 | 0); if (beat > R.beat) { R.beat = beat; this.say(beat === 3 ? 'go' : 'tick'); }
@@ -158,10 +160,10 @@ Object.assign(Game.prototype, {
     const c = {}; for (const v of R.votes) c[v] = (c[v] || 0) + 1; const mine = Object.keys(c).sort((a, b) => c[b] - c[a])[0]; R.t = 0;
     if (!mine) { R.beat = 0; R.votes = []; this.pops.push({ t: 'Elini göster', x: this.W / 2, y: this.H * .6, age: 0, c: '#fff' }); return; }
     const all = ['taş', 'kağıt', 'makas'], foe = all[Math.random() * 3 | 0], d = (all.indexOf(mine) - all.indexOf(foe) + 3) % 3; R.mine = mine; R.foe = foe; R.res = ['Berabere', 'Kazandın!', 'Kaybettin'][d];
-    if (d === 1) { this.gain(1, this.W * .3, this.H * .3); this.burst(this.W * .3, this.H * .42, '#ffcb2e', 40, 1.2); this.say('star'); } else if (d === 2) this.lose();
+    if (d === 1) { this.gain(1, this.W * .3, this.H * .3); this.burst(this.W * .3, this.H * .42, '#ffcb2e', 40, 1.2); this.say('star'); } else if (d === 2) this.lose(1.8);
   },
   rpsDraw(x) {
-    const { U, W, H } = this, R = this.r; if (this.wait > 0 || !R || this.over) return; const s = U * .3, put = (n, X, t) => { x.drawImage(sprite(n), X - s / 2, H * .4 - s / 2, s, s); this.label(x, t, X, H * .4 + s * .66, U * .05); };
+    const { U, W, H } = this, R = this.r; if (this.wait > 0 || !R || this.over) return; const s = U * .3, put = (n, X, t) => { x.drawImage(sticker(n), X - s * .6, H * .4 - s * .6, s * 1.2, s * 1.2); this.label(x, t, X, H * .4 + s * .66, U * .05); };
     if (R.res) { put(R.mine, W * .27, 'Sen'); put(R.foe, W * .73, 'Bilgisayar'); this.label(x, R.res, W / 2, H * .68, U * .1, R.res[2] === 'z' ? '#ffcb2e' : '#fff'); }
     else { this.label(x, ['Taş', 'Kağıt', 'Makas', 'Göster!'][R.beat], W / 2, H * .3, U * .13, '#ffcb2e'); if (R.live) { const q = U * .13; x.drawImage(sprite(R.live), W / 2 - q / 2, H * .72 - q / 2, q, q); } }
   },
