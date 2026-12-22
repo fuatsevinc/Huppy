@@ -39,8 +39,8 @@ Object.assign(Game.prototype, {
   },
   pairsOpen(i) {
     const Q = this.pairs_, c = Q.cards[i]; c.open = true; Q.open.push(i); this.say('tick'); for (const o of Q.cards) o.hold = 0;
-    // Robot da unutur: gördüğü kartı üçte iki olasılıkla aklında tutar.
-    if (Math.random() < .66) Q.known[i] = c.k; if (Q.open.length === 2) Q.wait = Q.cards[Q.open[0]].k === c.k ? .55 : 1.25;
+    // Robot da unutur: açılan kartların yaklaşık üçte birini aklında tutar. Hafızası orta bir oyuncu çoğu oyunu kazanır.
+    if (Math.random() < .35) Q.known[i] = c.k; if (Q.open.length === 2) Q.wait = Q.cards[Q.open[0]].k === c.k ? .55 : 1.25;
   },
   pairsClose() {
     const Q = this.pairs_, [a, b] = Q.open.map(i => Q.cards[i]), P = this.pairsPlace(), duel = this.pairsDuel(), who = Q.turn; Q.open = []; a.open = b.open = false;
