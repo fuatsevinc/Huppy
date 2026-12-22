@@ -70,6 +70,7 @@ export default {
       fight: 'Toca los blancos antes de que acabe el círculo amarillo',
       foam: 'Toca las burbujas',
       shapes: 'Arrastra la figura a su hueco',
+      slime: 'Mantén pulsado, tira y suelta; estira con dos dedos',
       sax: 'Toca las teclas de colores y mantén',
       trumpet: 'Toca las teclas de colores y mantén',
       guitar: 'Elige un acorde y desliza el dedo por las cuerdas',
@@ -94,6 +95,7 @@ export default {
       piano: { piyano: 'Piano', kutu: 'Caja de música', org: 'Órgano', marimba: 'Marimba', ogren: 'Aprende Estrellita' },
       wave: { sihir: 'Mágico', flut: 'Flauta', uzay: 'Espacio', koro: 'Coro' },
       shapes: { ilk: 'Primeras figuras', karisik: 'Figuras mezcladas', benzer: 'Figuras parecidas', alan: 'Mismo perímetro, distinta área' },
+      slime: { title: 'Color', yesil: 'Gelatina verde', galaksi: 'Galaxia', gokkusagi: 'Arcoíris', altin: 'Oro', sunen: 'Elástico', akiskan: 'Líquido', ziplayan: 'Saltarín' },
     },
   },
   categories: {
@@ -228,6 +230,12 @@ export default {
       about: 'Agarra figuras de colores en el aire, llévalas y encájalas en su hueco. Los más pequeños empiezan con dos figuras grandes, los mayores distinguen las que se parecen y forman áreas distintas con la misma cuerda. Sin tiempo, sin puntos y sin perder.',
       steps: ['Junta los dedos sobre una figura para agarrarla.', 'Lleva la mano al hueco con la misma forma.', 'Abre los dedos y la figura encaja.'],
       tips: ['Si cuesta juntar los dedos, deja la mano un momento sobre la figura.', 'Una figura en el hueco equivocado vuelve a su sitio, inténtalo otra vez.', 'A partir de ocho años, elige «Mismo perímetro, distinta área».'],
+    },
+    slime: {
+      name: 'Slime', how: 'Agárralo con el puño, tira y lánzalo; abre la mano y deja que resbale',
+      about: 'Un slime en la pantalla que se comporta como uno de verdad. Estíralo con las dos manos, extiéndelo con la palma, recógelo con el puño y lánzalo. Si lo dejas sobre la mano abierta, resbala despacio entre los dedos. Sin tiempo, sin puntos y sin perder.',
+      steps: ['Pon la mano sobre el slime y cierra el puño. El slime se pega a tu mano.', 'Sujétalo con las dos manos y sepáralas para estirarlo. Muévela rápido y ábrela para lanzarlo.', 'Levanta el slime, pon la otra mano abierta debajo y suéltalo. Resbala despacio por tu mano.'],
+      tips: ['Junta el pulgar y el índice para sacar un trozo pequeño.', 'El slime lanzado contra el borde se queda pegado y luego baja despacio.', 'El elástico forma hilos, el líquido se extiende como agua y el saltarín bota como una pelota.'],
     },
     simon: {
       name: 'Memoria de colores', how: 'Repite los colores en el mismo orden',

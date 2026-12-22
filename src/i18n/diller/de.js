@@ -70,6 +70,7 @@ export default {
       fight: 'Tippe auf die Ziele, bevor der gelbe Kreis abläuft',
       foam: 'Tippe auf die Seifenblasen',
       shapes: 'Zieh die Form in die passende Lücke',
+      slime: 'Gedrückt halten, ziehen und loslassen; mit zwei Fingern dehnen',
       sax: 'Tippe auf die bunten Tasten und halte sie',
       trumpet: 'Tippe auf die bunten Tasten und halte sie',
       guitar: 'Wähle einen Akkord und streiche über die Saiten',
@@ -94,6 +95,7 @@ export default {
       piano: { piyano: 'Klavier', kutu: 'Spieluhr', org: 'Orgel', marimba: 'Marimba', ogren: 'Kleiner Stern lernen' },
       wave: { sihir: 'Zauberhaft', flut: 'Flöte', uzay: 'Weltraum', koro: 'Chor' },
       shapes: { ilk: 'Erste Formen', karisik: 'Gemischte Formen', benzer: 'Zum Verwechseln ähnlich', alan: 'Gleicher Umfang, andere Fläche' },
+      slime: { title: 'Farbe', yesil: 'Grüner Glibber', galaksi: 'Galaxie', gokkusagi: 'Regenbogen', altin: 'Gold', sunen: 'Dehnbar', akiskan: 'Flüssig', ziplayan: 'Hüpfend' },
     },
   },
   categories: {
@@ -228,6 +230,12 @@ export default {
       about: 'Greif bunte Formen in der Luft, trag sie und setz sie in ihre Lücke. Die Kleinsten beginnen mit zwei großen Formen, Ältere unterscheiden ähnliche Formen und bauen mit demselben Seil verschiedene Flächen. Ohne Zeit, ohne Punkte, ohne Verlieren.',
       steps: ['Führ über einer Form Daumen und Zeigefinger zusammen, um sie zu greifen.', 'Beweg deine Hand über die Lücke mit derselben Form.', 'Öffne die Finger und die Form fällt hinein.'],
       tips: ['Wenn das Greifen schwerfällt, halt die Hand einfach kurz über die Form.', 'Eine Form in der falschen Lücke kehrt zurück, versuch es einfach noch einmal.', 'Ab acht Jahren passt „Gleicher Umfang, andere Fläche“.'],
+    },
+    slime: {
+      name: 'Schleim', how: 'Pack ihn mit der Faust, zieh und wirf; öffne die Hand und lass ihn fließen',
+      about: 'Schleim auf dem Bildschirm, der sich wie echter verhält. Zieh ihn mit beiden Händen auseinander, verteil ihn mit der Handfläche, sammle ihn mit der Faust ein und wirf ihn. Auf deiner offenen Hand fließt er langsam zwischen den Fingern durch. Ohne Zeit, ohne Punkte, ohne Verlieren.',
+      steps: ['Halte die Hand über den Schleim und mach eine Faust. Der Schleim klebt an deiner Hand.', 'Halte ihn mit beiden Händen und zieh sie auseinander, dann dehnt er sich. Hol schnell aus und öffne die Hand, dann fliegt er.', 'Heb den Schleim hoch, halte die andere Hand offen darunter und lass los. Er fließt langsam über deine Hand.'],
+      tips: ['Mit Daumen und Zeigefinger kannst du auch ein kleines Stück herausziehen.', 'An den Rand geworfener Schleim bleibt kleben und rutscht dann langsam herunter.', 'Dehnbarer Schleim zieht Fäden, flüssiger verteilt sich wie Wasser, hüpfender springt wie ein Ball.'],
     },
     simon: {
       name: 'Farben merken', how: 'Wiederhol die Farben in der gleichen Reihenfolge',

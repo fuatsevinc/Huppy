@@ -70,6 +70,7 @@ export default {
       fight: 'Tap the targets before the yellow circle runs out',
       foam: 'Tap the bubbles',
       shapes: 'Drag each shape to its matching hole',
+      slime: 'Press and hold, pull and let go; stretch with two fingers',
       sax: 'Tap and hold the coloured keys',
       trumpet: 'Tap and hold the coloured keys',
       guitar: 'Pick a chord and swipe across the strings',
@@ -94,6 +95,7 @@ export default {
       piano: { piyano: 'Piano', kutu: 'Music box', org: 'Organ', marimba: 'Marimba', ogren: 'Learn Little Star' },
       wave: { sihir: 'Magic', flut: 'Flute', uzay: 'Space', koro: 'Choir' },
       shapes: { ilk: 'First shapes', karisik: 'Mixed shapes', benzer: 'Look-alikes', alan: 'Same perimeter, different area' },
+      slime: { title: 'Colour', yesil: 'Green jelly', galaksi: 'Galaxy', gokkusagi: 'Rainbow', altin: 'Gold', sunen: 'Stretchy', akiskan: 'Runny', ziplayan: 'Bouncy' },
     },
   },
   categories: {
@@ -228,6 +230,12 @@ export default {
       about: 'Grab colourful shapes in the air, carry them and fit them into their holes. The youngest start with two big shapes, older children tell look-alikes apart and build different areas with the same rope. No timer, no points, no losing.',
       steps: ['Pinch your fingers together over a shape to pick it up.', 'Move your hand over the hole with the same shape.', 'Open your fingers and the shape drops in.'],
       tips: ['If pinching is hard, just hold your hand over the shape for a moment.', 'A shape in the wrong hole goes back to its place, so try again.', 'For ages eight and up, choose "Same perimeter, different area".'],
+    },
+    slime: {
+      name: 'Slime', how: 'Grab with your fist, pull and throw; open your hand and let it ooze',
+      about: 'Slime on your screen that behaves like the real thing. Pull it apart with both hands, spread it with your palm, scoop it up with your fist and throw it. Drop it on your open hand and it slowly oozes between your fingers. No timer, no points, no losing.',
+      steps: ['Move your hand over the slime and make a fist. The slime sticks to your hand.', 'Hold it with both hands and move them apart to stretch it. Swing fast and open your hand to throw it.', 'Lift the slime, hold your other hand open below it and let go. It slowly oozes over your hand.'],
+      tips: ['Pinch your thumb and index finger together to pull off a smaller piece.', 'Slime thrown at the edge sticks there, then slides down slowly.', 'Stretchy slime pulls into strings, runny slime spreads like water, bouncy slime jumps like a ball.'],
     },
     simon: {
       name: 'Colour memory', how: 'Repeat the colours in the same order',

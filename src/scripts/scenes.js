@@ -23,6 +23,7 @@ export const scenes = {
   wave:   ['#1766ad','#19093c','el'],
   shapes: ['#3fe0c8','#0b7a72',''],
   foam:   ['#5fd3ff','#1b6fb0','kopuk yildiz elma'],
+  slime:  ['#8a5cff','#2f1470',''],
   simon:  ['#6159c6','#191343','renk0 renk1 renk2 renk3'],
   rps:    ['#45d0ff','#2852b6','tas kagit makas'],
   free:   ['#704ced','#241154','']
@@ -287,6 +288,18 @@ export function paint(ctx, id, time, target) {
       for(let k=0;k<2;k++) form(k,k?72:28,30,17,'#0a4f57',true);
       x.save(); x.globalAlpha*=out; for(let k=0;k<2;k++) { const q=f(k); form(k,k?72-44*(1-q):28+44*(1-q),30+44*(1-q),16,k?'#ff7a14':'#1fd6cf'); if(q===1&&t<.62+k*.3) spark(k?72:28,30,14+20*Math.max(0,t-.34-k*.36)); } x.restore();
       break; }
+    case 'slime': {
+      // İki uçtan çekilen yeşil slime: ortası incelir, bir damla süzülür.
+      const p=.5-.5*cos(a), w=22+12*p, thin=13-9*p, y=44+3*sin(a), l=50-w, r=50+w, g=x.createLinearGradient(0,y-18,0,y+20);
+      g.addColorStop(0,'#8dff5c'); g.addColorStop(.5,'#3fd52a'); g.addColorStop(1,'#1f9a1a');
+      const drop=(t*1.5)%1, dv=y+thin*.6+5+40*drop*drop;
+      x.fillStyle=g; x.beginPath(); x.moveTo(l,y-14);
+      x.bezierCurveTo(l+15,y-14,50-8,y-thin,50,y-thin); x.bezierCurveTo(50+8,y-thin,r-15,y-14,r,y-14);
+      x.arc(r,y,14,-tau/4,tau/4); x.bezierCurveTo(r-15,y+14,50+8,y+thin,50,y+thin); x.bezierCurveTo(50-8,y+thin,l+15,y+14,l,y+14);
+      x.arc(l,y,14,tau/4,-tau/4); x.closePath(); x.fill(); oval('#3fd52a',50,dv,3.2,4.4);
+      oval('#ffffffcc',l-4,y-7,4.5,2.4); oval('#ffffffcc',r-4,y-7,4.5,2.4); oval('#ffffff80',50,y-thin*.45,6,1.4);
+      break;
+    }
     case 'simon':
       for(let i=0;i<4;i++) {
         const u=32+i%2*36,v=27+Math.floor(i/2)*36;

@@ -70,6 +70,7 @@ export default {
       fight: 'Toque nos alvos antes que o círculo amarelo acabe',
       foam: 'Toque nas bolhas',
       shapes: 'Arraste a forma até o encaixe igual',
+      slime: 'Segure, puxe e solte; estique com dois dedos',
       sax: 'Toque nas teclas coloridas e segure',
       trumpet: 'Toque nas teclas coloridas e segure',
       guitar: 'Escolha um acorde e deslize o dedo nas cordas',
@@ -94,6 +95,7 @@ export default {
       piano: { piyano: 'Piano', kutu: 'Caixinha de música', org: 'Órgão', marimba: 'Marimba', ogren: 'Aprenda Estrelinha' },
       wave: { sihir: 'Mágico', flut: 'Flauta', uzay: 'Espaço', koro: 'Coral' },
       shapes: { ilk: 'Primeiras formas', karisik: 'Formas misturadas', benzer: 'Formas parecidas', alan: 'Mesmo perímetro, área diferente' },
+      slime: { title: 'Cor', yesil: 'Gelatina verde', galaksi: 'Galáxia', gokkusagi: 'Arco-íris', altin: 'Ouro', sunen: 'Elástico', akiskan: 'Líquido', ziplayan: 'Saltitante' },
     },
   },
   categories: {
@@ -228,6 +230,12 @@ export default {
       about: 'Pegue formas coloridas no ar, leve e encaixe cada uma no seu lugar. Os menores começam com duas formas grandes, os maiores separam as que se parecem e montam áreas diferentes com a mesma corda. Sem tempo, sem pontos e sem perder.',
       steps: ['Junte os dedos sobre uma forma para pegá-la.', 'Leve a mão até o encaixe com a mesma forma.', 'Abra os dedos e a forma se encaixa.'],
       tips: ['Se for difícil juntar os dedos, deixe a mão parada um instante sobre a forma.', 'Uma forma no encaixe errado volta ao lugar, tente de novo.', 'A partir de oito anos, escolha “Mesmo perímetro, área diferente”.'],
+    },
+    slime: {
+      name: 'Slime', how: 'Agarre com o punho, puxe e jogue; abra a mão e deixe escorrer',
+      about: 'Um slime na tela que se comporta como um de verdade. Estique com as duas mãos, espalhe com a palma, junte com o punho e jogue. Na mão aberta ele escorre devagar entre os dedos. Sem tempo, sem pontos e sem perder.',
+      steps: ['Leve a mão até o slime e feche o punho. O slime gruda na sua mão.', 'Segure com as duas mãos e afaste uma da outra para esticar. Mova rápido e abra a mão para jogar.', 'Levante o slime, deixe a outra mão aberta embaixo e solte. Ele escorre devagar pela sua mão.'],
+      tips: ['Junte o polegar e o indicador para puxar um pedaço pequeno.', 'O slime jogado na borda gruda e depois desce devagar.', 'O elástico forma fios, o líquido se espalha como água e o saltitante quica como uma bola.'],
     },
     simon: {
       name: 'Memória das cores', how: 'Repita as cores na mesma ordem',

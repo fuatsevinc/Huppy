@@ -6,6 +6,7 @@ import './more.js';
 import './music.js';
 import './foam.js';
 import './shapes.js';
+import './slime.js';
 import './handsfree.js';
 import { Studio } from './studio.js';
 import { skeleton } from './body.js';

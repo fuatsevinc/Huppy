@@ -70,6 +70,7 @@ export default {
       fight: 'Touche les cibles avant la fin du cercle jaune',
       foam: 'Touche les bulles',
       shapes: 'Glisse la forme dans le bon trou',
+      slime: 'Appuie sans lâcher, tire puis relâche ; étire avec deux doigts',
       sax: 'Appuie sur les touches de couleur et maintiens',
       trumpet: 'Appuie sur les touches de couleur et maintiens',
       guitar: 'Choisis un accord et glisse le doigt sur les cordes',
@@ -94,6 +95,7 @@ export default {
       piano: { piyano: 'Piano', kutu: 'Boîte à musique', org: 'Orgue', marimba: 'Marimba', ogren: 'Apprendre la petite étoile' },
       wave: { sihir: 'Magique', flut: 'Flûte', uzay: 'Espace', koro: 'Chœur' },
       shapes: { ilk: 'Premières formes', karisik: 'Formes mélangées', benzer: 'Formes qui se ressemblent', alan: 'Même périmètre, aire différente' },
+      slime: { title: 'Couleur', yesil: 'Gelée verte', galaksi: 'Galaxie', gokkusagi: 'Arc-en-ciel', altin: 'Or', sunen: 'Élastique', akiskan: 'Coulant', ziplayan: 'Rebondissant' },
     },
   },
   categories: {
@@ -228,6 +230,12 @@ export default {
       about: 'Attrape des formes colorées dans l’air, déplace-les et pose-les dans leur trou. Les plus petits commencent avec deux grandes formes, les plus grands distinguent celles qui se ressemblent et construisent des aires différentes avec la même corde. Sans chrono, sans points, sans perdre.',
       steps: ['Pince les doigts au-dessus d’une forme pour l’attraper.', 'Déplace ta main au-dessus du trou de la même forme.', 'Ouvre les doigts et la forme se pose.'],
       tips: ['Si pincer est difficile, garde simplement la main un instant au-dessus de la forme.', 'Une forme dans le mauvais trou revient à sa place, essaie encore.', 'À partir de huit ans, choisis « Même périmètre, aire différente ».'],
+    },
+    slime: {
+      name: 'Slime', how: 'Attrape-le avec le poing, tire, lance ; ouvre la main et laisse-le couler',
+      about: 'Un slime à l’écran qui se comporte comme un vrai. Étire-le à deux mains, étale-le avec la paume, ramasse-le avec le poing et lance-le. Posé sur ta main ouverte, il coule doucement entre tes doigts. Pas de temps, pas de points, on ne perd jamais.',
+      steps: ['Place ta main sur le slime et ferme le poing. Le slime colle à ta main.', 'Tiens-le à deux mains et écarte-les pour l’étirer. Fais un geste rapide et ouvre la main pour le lancer.', 'Soulève le slime, garde l’autre main ouverte en dessous et lâche. Il coule doucement sur ta main.'],
+      tips: ['Pince le pouce et l’index pour en tirer un petit morceau.', 'Lancé contre le bord, le slime y reste collé puis glisse lentement.', 'Le slime élastique fait des fils, le coulant s’étale comme de l’eau, le rebondissant saute comme une balle.'],
     },
     simon: {
       name: 'Mémoire des couleurs', how: 'Répète les couleurs dans le même ordre',

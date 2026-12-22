@@ -70,6 +70,7 @@ export default {
       fight: 'Tik op de doelen voordat de gele cirkel op is',
       foam: 'Tik op de bellen',
       shapes: 'Sleep de vorm naar het juiste gat',
+      slime: 'Houd vast, trek en laat los; rek uit met twee vingers',
       sax: 'Tik op de gekleurde toetsen en houd vast',
       trumpet: 'Tik op de gekleurde toetsen en houd vast',
       guitar: 'Kies een akkoord en veeg over de snaren',
@@ -94,6 +95,7 @@ export default {
       piano: { piyano: 'Piano', kutu: 'Speeldoos', org: 'Orgel', marimba: 'Marimba', ogren: 'Leer Kortjakje' },
       wave: { sihir: 'Magisch', flut: 'Fluit', uzay: 'Ruimte', koro: 'Koor' },
       shapes: { ilk: 'Eerste vormen', karisik: 'Gemengde vormen', benzer: 'Vormen die op elkaar lijken', alan: 'Zelfde omtrek, andere oppervlakte' },
+      slime: { title: 'Kleur', yesil: 'Groene gelei', galaksi: 'Sterrenstelsel', gokkusagi: 'Regenboog', altin: 'Goud', sunen: 'Rekbaar', akiskan: 'Vloeibaar', ziplayan: 'Stuiterend' },
     },
   },
   categories: {
@@ -228,6 +230,12 @@ export default {
       about: 'Pak kleurige vormen in de lucht, draag ze en leg ze in hun eigen gat. De kleinsten beginnen met twee grote vormen, oudere kinderen houden vormen uit elkaar die op elkaar lijken en maken met hetzelfde touw verschillende oppervlaktes. Geen tijd, geen punten, geen verliezen.',
       steps: ['Breng je vingers boven een vorm bij elkaar om hem te pakken.', 'Beweeg je hand naar het gat met dezelfde vorm.', 'Open je vingers en de vorm valt op zijn plek.'],
       tips: ['Lukt knijpen niet goed, houd je hand dan even stil boven de vorm.', 'Een vorm in het verkeerde gat gaat terug, probeer het gewoon opnieuw.', 'Kies vanaf acht jaar ‘Zelfde omtrek, andere oppervlakte’.'],
+    },
+    slime: {
+      name: 'Slijm', how: 'Pak het met je vuist, trek en gooi; open je hand en laat het druipen',
+      about: 'Slijm op je scherm dat zich als echt slijm gedraagt. Trek het met twee handen uit elkaar, smeer het uit met je handpalm, raap het op met je vuist en gooi het. Op je open hand druipt het langzaam tussen je vingers door. Geen tijd, geen punten, niet verliezen.',
+      steps: ['Houd je hand boven het slijm en maak een vuist. Het slijm plakt aan je hand.', 'Houd het met twee handen vast en trek ze uit elkaar om het uit te rekken. Zwaai snel en open je hand om te gooien.', 'Til het slijm op, houd je andere hand er open onder en laat los. Het druipt langzaam over je hand.'],
+      tips: ['Knijp duim en wijsvinger samen om er een klein stukje af te trekken.', 'Slijm dat je tegen de rand gooit blijft plakken en zakt dan langzaam omlaag.', 'Rekbaar slijm maakt draden, vloeibaar slijm loopt uit als water, stuiterend slijm springt als een bal.'],
     },
     simon: {
       name: 'Kleuren onthouden', how: 'Herhaal de kleuren in dezelfde volgorde',

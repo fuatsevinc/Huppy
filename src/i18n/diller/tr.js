@@ -72,6 +72,7 @@ export default {
       fight: 'Hedeflere sarı çember bitmeden dokun',
       foam: 'Köpüklere dokun',
       shapes: 'Şekli aynı biçimdeki yuvaya sürükle',
+      slime: 'Basılı tut, çek ve bırak; iki parmakla uzat',
       sax: 'Renkli tuşlara dokun, basılı tut',
       trumpet: 'Renkli tuşlara dokun, basılı tut',
       guitar: 'Akor seç, parmağını tellerin üstünden geçir',
@@ -96,6 +97,7 @@ export default {
       piano: { piyano: 'Piyano', kutu: 'Müzik kutusu', org: 'Org', marimba: 'Marimba', ogren: 'Küçük yıldızı öğren' },
       wave: { sihir: 'Sihirli', flut: 'Flüt', uzay: 'Uzay', koro: 'Koro' },
       shapes: { ilk: 'İlk şekiller', karisik: 'Karışık şekiller', benzer: 'Birbirine benzeyenler', alan: 'Aynı çevre, farklı alan' },
+      slime: { title: 'Rengi', yesil: 'Yeşil jöle', galaksi: 'Galaksi', gokkusagi: 'Gökkuşağı', altin: 'Altın', sunen: 'Sünen', akiskan: 'Akışkan', ziplayan: 'Zıplayan' },
     },
   },
   categories: {
@@ -230,6 +232,12 @@ export default {
       about: 'Renkli şekilleri havada tut, taşı ve kendi yuvasına oturt. En küçükler iki kocaman şekille başlar, büyükler birbirine benzeyen şekilleri ayırır ve aynı iple farklı alanlar kurar. Süre, puan ve kaybetmek yok.',
       steps: ['Bir şeklin üstünde parmaklarını birleştir, şekil eline gelsin.', 'Elini aynı biçimdeki yuvanın üstüne götür.', 'Parmaklarını aç, şekil yerine otursun.'],
       tips: ['Parmaklarını birleştirmek zor geliyorsa elini şeklin üstünde biraz beklet.', 'Şekil yanlış yuvadaysa yerine döner, yeniden dene.', 'Sekiz yaş ve üstü için "Aynı çevre, farklı alan" sürümünü seç.'],
+    },
+    slime: {
+      name: 'Slime', how: 'Yumruğunla tut, çek, fırlat; elini aç, üstünden aksın',
+      about: 'Ekranda gerçek gibi davranan bir slime. İki elinle çekip uzat, avucunla yay, yumruğunla topla, havaya fırlat. Açık elinin üstüne bırakırsan parmaklarının arasından yavaş yavaş akar. Süre, puan ve kaybetmek yok.',
+      steps: ['Elini slime’ın üstüne getir ve yumruğunu kapat, slime eline yapışır.', 'İki elinle tutup ellerini ayır, slime uzar. Hızlı savurup elini açarsan uçar.', 'Slime’ı kaldır, öbür elini altında açık tut ve bırak. Elinin üstünden yavaşça akar.'],
+      tips: ['Başparmağınla işaret parmağını birleştirirsen küçük bir parça da çekebilirsin.', 'Kenara fırlattığın slime orada yapışır, sonra ağır ağır aşağı kayar.', 'Sünen slime ip gibi uzar, akışkan olan su gibi yayılır, zıplayan top gibi seker.'],
     },
     simon: {
       name: 'Renk hafızası', how: 'Yanan renkleri aynı sırayla tekrarla',

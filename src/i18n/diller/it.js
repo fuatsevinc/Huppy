@@ -70,6 +70,7 @@ export default {
       fight: 'Tocca i bersagli prima che finisca il cerchio giallo',
       foam: 'Tocca le bolle',
       shapes: 'Trascina la forma nel suo spazio',
+      slime: 'Tieni premuto, tira e lascia; allunga con due dita',
       sax: 'Tocca i tasti colorati e tieni premuto',
       trumpet: 'Tocca i tasti colorati e tieni premuto',
       guitar: 'Scegli un accordo e scorri il dito sulle corde',
@@ -94,6 +95,7 @@ export default {
       piano: { piyano: 'Pianoforte', kutu: 'Carillon', org: 'Organo', marimba: 'Marimba', ogren: 'Impara la stellina' },
       wave: { sihir: 'Magico', flut: 'Flauto', uzay: 'Spazio', koro: 'Coro' },
       shapes: { ilk: 'Prime forme', karisik: 'Forme miste', benzer: 'Forme simili', alan: 'Stesso perimetro, area diversa' },
+      slime: { title: 'Colore', yesil: 'Gelatina verde', galaksi: 'Galassia', gokkusagi: 'Arcobaleno', altin: 'Oro', sunen: 'Elastico', akiskan: 'Fluido', ziplayan: 'Saltellante' },
     },
   },
   categories: {
@@ -228,6 +230,12 @@ export default {
       about: 'Afferra forme colorate in aria, spostale e incastrale al loro posto. I più piccoli iniziano con due forme grandi, i più grandi distinguono quelle simili e costruiscono aree diverse con la stessa corda. Senza tempo, senza punti, senza perdere.',
       steps: ['Unisci le dita sopra una forma per afferrarla.', 'Porta la mano sopra lo spazio con la stessa forma.', 'Apri le dita e la forma va al suo posto.'],
       tips: ['Se unire le dita è difficile, tieni la mano ferma un attimo sulla forma.', 'Una forma nello spazio sbagliato torna indietro, riprova.', 'Dagli otto anni in su scegli «Stesso perimetro, area diversa».'],
+    },
+    slime: {
+      name: 'Slime', how: 'Afferralo con il pugno, tira e lancia; apri la mano e lascialo colare',
+      about: 'Uno slime sullo schermo che si comporta come quello vero. Allungalo con due mani, stendilo con il palmo, raccoglilo con il pugno e lancialo. Sulla mano aperta cola piano tra le dita. Senza tempo, senza punti e senza perdere.',
+      steps: ['Porta la mano sullo slime e chiudi il pugno. Lo slime si attacca alla mano.', 'Tienilo con due mani e allontanale per allungarlo. Muovila veloce e aprila per lanciarlo.', 'Solleva lo slime, tieni l’altra mano aperta sotto e lascialo. Cola piano sulla tua mano.'],
+      tips: ['Unisci pollice e indice per staccarne un pezzetto.', 'Lo slime lanciato contro il bordo resta attaccato e poi scivola giù piano.', 'Quello elastico fa i fili, quello fluido si stende come acqua, quello saltellante rimbalza come una palla.'],
     },
     simon: {
       name: 'Memoria dei colori', how: 'Ripeti i colori nello stesso ordine',
