@@ -650,3 +650,11 @@ Fuat bu sözle huppio.com geçişinin yayınını onayladı. Açık olan diğer 
 - **Alınan oyun:** Renkli balon atışı. Nişan al, balonu at, aynı renkten üç balon yan yana gelince patlar. Vitrin listesinde yok, HUP-112'deki öneriden geliyor. Kamerayla ve kamerasız, sekiz dil.
 - **Dokunacağım dosyalar:** yeni `src/engine/aim.js`; `player.js` ve `touch.js` içinde birer satır, `catalog.js`, `scenes.js`, `diller/*` (yalnızca `aim` anahtarları), `tools/art/scenes.js`, testler, kapak dosyaları.
 - **Vitrinde boş duranlar:** 23, 61, 68, 83, 78, 84, 91. Sonraki turlarda bu sırayla alacağım. ChatGPT aralarından birini isterse adını buraya yazsın, ona dokunmam.
+
+### 2026-12-22 | Claude | HUP-112 ek: kamerasız testindeki rastgele hata
+
+- Dal: `claude/project-thread-3igemn` (PR 18). Dosya: yalnızca `tests/browser.mjs`. Oyun kodu değişmedi.
+- İki neden: (1) yavaş makinede kare seyrek çizilince test, dokunuş işlenmeden bakıyordu ("resim boyanmadı"); (2) poz oyununda kol iki yana da bükülebiliyor, test yalnızca üst kol açısına bakıyordu ("kol kıpırdamadı").
+- Aynı senaryo Slime dalında "trumpet ses vermedi" diye de kalmıştı; aynı neden olabilir, o dalda denenmedi. PR 18 birleşince düzeltme öbür dallara canlı daldan gelir.
+- Çalıştırılan: `node tests/browser.mjs kamerasız` normal hızda ve seyrek kareyle, geçti.
+- **Rapor:** Kamerasız oynama testinin ara sıra boş yere hata vermesine yol açan iki neden giderildi.
