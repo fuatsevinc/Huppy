@@ -12,7 +12,7 @@ test('her oyunun içeriği ve kapağı var', () => {
   for (const g of CATALOG) {
     assert.match(g.slug, /^[a-z0-9-]+$/); assert.ok(CATEGORIES.some(c => c.id === g.category), g.slug);
     assert.ok(g.steps.length >= 3 && g.tips.length >= 3 && g.about.length > 60, g.slug);
-    assert.ok(existsSync(new URL(`../public/thumbs/${g.slug}.webp`, import.meta.url)), `${g.slug} kapağı yok: npm run thumbs`);
+    assert.ok(existsSync(new URL(`../public/kapaklar/${g.slug}.webp`, import.meta.url)), `${g.slug} kapağı yok: npm run thumbs`);
   }
 });
 

@@ -4,12 +4,12 @@ import { CATALOG } from '../../data/catalog.js'; import { SITE } from '../../con
 export const getStaticPaths = () => CATALOG.map(game => ({ params: { slug: game.slug }, props: { game } }));
 const { game } = Astro.props;
 const others = CATALOG.filter(g => g !== game).sort((a, b) => (b.category === game.category) - (a.category === game.category)).slice(0, 6);
-const schema = { '@context': 'https://schema.org', '@type': 'VideoGame', name: game.name, description: game.about, inLanguage: 'tr', gamePlatform: 'Web tarayıcısı', applicationCategory: 'Game', operatingSystem: 'Web', offers: { '@type': 'Offer', price: 0, priceCurrency: 'EUR' }, ...(SITE.url && { url: `${SITE.url}/oyun/${game.slug}/`, image: `${SITE.url}/thumbs/${game.slug}.webp` }) };
+const schema = { '@context': 'https://schema.org', '@type': 'VideoGame', name: game.name, description: game.about, inLanguage: 'tr', gamePlatform: 'Web tarayıcısı', applicationCategory: 'Game', operatingSystem: 'Web', offers: { '@type': 'Offer', price: 0, priceCurrency: 'EUR' }, ...(SITE.url && { url: `${SITE.url}/oyun/${game.slug}/`, image: `${SITE.url}/kapaklar/${game.slug}.webp` }) };
 ---
-<Base title={`${game.name} oyna`} description={`${game.how}. ${game.about}`} image={`/thumbs/${game.slug}.webp`} schema={schema}>
+<Base title={`${game.name} oyna`} description={`${game.how}. ${game.about}`} image={`/kapaklar/${game.slug}.webp`} schema={schema}>
 <main id="icerik">
   <section class="stage" style={`--c:${game.color}`}><div class="wrap">
-    <img src={`/thumbs/${game.slug}.webp`} width="720" height="480" alt="">
+    <img src={`/kapaklar/${game.slug}.webp`} width="720" height="480" alt="">
     <div><h1>{game.name}</h1><p class="how">{game.how}.</p><p class="goal">{game.goal}{game.category === 'beden' && ' · Bütün vücudun görünmeli'}</p><Start />
       <p class="safe">Görüntün cihazından çıkmaz, bize gönderilmez.</p></div>
   </div></section>

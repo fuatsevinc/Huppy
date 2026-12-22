@@ -10,9 +10,9 @@ const far = CATALOG.filter(g => !g.fingers), near = CATALOG.filter(g => g.finger
     <Start label="Kamerayı aç" />
     <details><summary>Televizyona nasıl bağlarım?</summary><ol><li>Kameralı bilgisayarını HDMI kablosuyla televizyona bağla.</li><li>Tarayıcıda bu sayfayı aç ve tam ekran yap.</li><li>Kamerayı sana baksın diye televizyonun altına ya da üstüne koy.</li></ol><p>Televizyonun kendi tarayıcısı çoğu modelde kamera açamaz.</p></details></div>
   <div class="wall"><h2>Uzaktan oynananlar</h2>
-    <ul>{far.map(g => <li><button data-oyun={g.id}><img src={`/thumbs/${g.slug}.webp`} width="720" height="480" alt=""><b>{g.name}</b></button></li>)}</ul>
+    <ul>{far.map(g => <li><button data-oyun={g.id}><img src={`/kapaklar/${g.slug}.webp`} width="720" height="480" alt=""><b>{g.name}</b></button></li>)}</ul>
     <h2>Kameraya yakın oynananlar</h2>
-    <ul>{near.map(g => <li><a href={`/oyun/${g.slug}/`}><img src={`/thumbs/${g.slug}.webp`} width="720" height="480" alt=""><b>{g.name}</b></a></li>)}</ul></div>
+    <ul>{near.map(g => <li><a href={`/oyun/${g.slug}/`}><img src={`/kapaklar/${g.slug}.webp`} width="720" height="480" alt=""><b>{g.name}</b></a></li>)}</ul></div>
 </main>
 <Player tv />
 </Base>

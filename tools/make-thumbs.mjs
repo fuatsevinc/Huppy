@@ -7,7 +7,7 @@ const srv = createServer(async (q, r) => { try { const p = new URL(q.url, 'http:
 await new Promise(d => srv.once('listening', d));
 const b = await chromium.launch(), p = await b.newPage(); p.on('pageerror', e => console.error(e)); p.on('console', m => m.type() === 'error' && console.error(m.text()));
 await p.goto(`http://127.0.0.1:${srv.address().port}/tools/thumbs.html`); await p.waitForFunction('window.run');
-for (const d of ['thumbs', 'sprites']) await mkdir(new URL(`public/${d}/`, root), { recursive: true });
+for (const d of ['kapaklar', 'sprites']) await mkdir(new URL(`public/${d}/`, root), { recursive: true });
 const names = process.argv[2]?.split(',') || await p.evaluate('names'); let n = 0;
 for (const name of names) for (const [f, d] of Object.entries(await p.evaluate(a => window.run([a]), name))) { await writeFile(new URL('public/' + f, root), Buffer.from(d.split(',')[1], 'base64')); n++; }
 console.log(n + ' dosya yazıldı'); await b.close(); srv.close();
