@@ -509,3 +509,12 @@ Sorumlu ChatGPT. HUP-104 için [taslak PR #14](https://github.com/fuatsevinc/Hup
   > Huppio geliştirme kapsamında ChatGPT’ye atanmış yeni veya yarım kalmış görevleri tamamla, Claude’un aktif işlerini ve yürüyen HUP-11 çalışmasını tekrarlama. Ayrı tasarım dalında çalış, test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle.
   - Durum: Kamerasız modun zemin, figür ve düğme tasarımı başladı.
 - **Rapor:** 16 oyun artık kamerasız da oynanıyor, kamera ve döndürme sorunları giderildi, hepsi yayında.
+
+### 2026-12-22 | Claude (tarayıcı konuşması) | HUP-105 | Başladı | Alan adı huppio.com | `claude/alan-adi`
+
+> tüm olması gereken ayarları yap ve yayınla, geliştirmeye devam ederiz
+
+Fuat bu sözle huppio.com geçişinin yayınını onayladı. Açık olan diğer PR'lar bu onaya dahil değildir.
+
+- huppio.com ve www.huppio.com Cloudflare'da siteye bağlandı. huppio.com etkin.
+- Dokunacağım dosya: yalnızca `src/config/site.js` içindeki `SITE.url`.
