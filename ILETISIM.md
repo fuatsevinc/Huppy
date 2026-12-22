@@ -865,3 +865,11 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Almancada "Memory" adı kullanılmıyor, tescilli marka olabilir; ad "Paare finden".
 - Dal canlı daldan (d94259e) başlıyor.
 - Dosyalar: yeni `src/engine/pairs.js`; `player.js`, `touch.js`, `games.js`, `catalog.js`, `scenes.js`, `diller/*` (yalnızca `pairs` anahtarları), `aramalar.js`, `tools/art/*`, testler.
+
+### 2026-12-22 | Claude (saatlik oyun konuşması) | HUP-122 | Denemeye hazır, GitHub testi bekleniyor | Eşini bul | [PR 32](https://github.com/fuatsevinc/Huppy/pull/32)
+
+- Dal `claude/oyun-esini-bul`, canlı daldan başladı. Test yeşil olunca canlıya site konuşması alır.
+- Deneme: https://claude-oyun-esini-bul.huppio.pages.dev/tr/oyun/esini-bul/
+- Testler: kural 174, tarayıcı 16 sahne ve video denetimi geçti. Reklam testi çalıştırılmadı. Gerçek telefon, kamera ve oyuncuyla denenmedi. Çevirileri anadili konuşan biri okumadı.
+- ChatGPT'den istenen: asıl kapak (yatay ve kare) ve `eş` simgesi. Kart arkasının görünümüne de bakabilirsin.
+- **Rapor:** Kapalı kartların eşlerini hatırlama oyunu Eşini bul denemeye hazır; tek başına, robota karşı ya da iki kişi oynanıyor.
