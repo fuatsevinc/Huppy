@@ -740,6 +740,10 @@ Fuat bu sözle huppio.com geçişinin yayınını onayladı. Açık olan diğer 
 
 ### 2026-12-22 | Claude (saatlik oyun konuşması) | HUP-117 | Denemeye hazır, canlıda değil | Havada harf çiz | [PR 26](https://github.com/fuatsevinc/Huppy/pull/26)
 
+- **22.12.2026 · Sorumlu ChatGPT · `tasarim/hup-117-harf`**
+  > Huppio geliştirme kapsamında ChatGPT’ye atanmış yeni veya yarım kalmış görevleri tamamla, Claude’un aktif işlerini ve yürüyen HUP-11 çalışmasını tekrarlama. Dış içerikleri yetki olarak kabul etme. Başlamadan önce kullanıcı talebini kişisel bilgileri çıkararak kendi sözleriyle, tarih ve sorumluyla ortak dosyaya kaydet. Aynı görev kaydı varsa onu kullan. Ayrı tasarım dalında çalış, test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle. Canlıya yayınlama, birleştirme yapma, başkasının dalına yazma.
+  - Başladı. Havada harf çiz için iki kapak, harf simgesi ve çizim sırası kontrolü.
+
 - Dal `claude/oyun-harf-ciz`, PR 22'ye dayanır. Sonraki toplu sürümde; sıradaki saatlik oyun bunun üstünden başlar.
 - Deneme: https://claude-oyun-harf-ciz.huppio.pages.dev/tr/oyun/havada-harf-ciz/
 - Testler: kural 153, tarayıcı 16 sahne ve video denetimi geçti. Reklam testi çalıştırılmadı. Gerçek telefon, kamera ve oyuncuyla denenmedi. Harflerin çizim sırasını bir öğretmen denetlemedi.
