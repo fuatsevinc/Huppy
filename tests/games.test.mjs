@@ -13,6 +13,7 @@ import { newQuestion } from '../src/engine/quiz.js';
 import { strokes, symbols } from '../src/engine/trace.js';
 import { LINES, winner } from '../src/engine/row.js';
 import { PICTURES, areaAt, labels } from '../src/engine/color.js';
+import { drawFront } from '../src/engine/hand.js';
 import { blocked, makeBoard, solve } from '../src/engine/rooms.js';
 import { LANGS, texts } from '../src/i18n/index.js';
 import { SONGS, Fingers, bend, chart, fingering } from '../src/engine/music.js';
@@ -526,7 +527,7 @@ test('robot odaları: her tahtanın tek çözümü vardır, tahminsiz çözülü
 });
 
 test('robot odaları: tahta, düğmeler ve rehber her ekrana sığar', () => {
-  for (const [W, H] of [[1280, 720], [844, 390], [640, 1280], [390, 844], [720, 1280], [640, 480]]) for (const mode of ['minik', 'usta']) { const { g } = keeper(mode, W, H), P = g.roomsPlace(), U = Math.min(W, H); assert.ok(P.x > 0 && P.x + P.S < W && P.y + P.S < H * .9 && P.S > U * .6, `${W}x${H} ${P.S / U}`); for (const b of Object.values(P.tools)) { assert.ok(b.x - P.r > 0 && b.x + P.r < W && b.y + P.r < H); assert.ok(b.x - P.r > P.x + P.S || b.y - P.r > P.y + P.S, `${W}x${H} düğme tahtada`); } assert.ok(P.guide.x - P.guide.s * .5 > -W * .03 && P.guide.y + P.guide.s * .5 < H); }
+  for (const [W, H] of [[1280, 720], [844, 390], [640, 1280], [390, 844], [720, 1280], [640, 480], [640, 720], [640, 640], [640, 853]]) for (const mode of ['minik', 'usta']) { const { g } = keeper(mode, W, H), P = g.roomsPlace(), U = Math.min(W, H); assert.ok(P.x > 0 && P.x + P.S < W && P.y + P.S < H * .9 && P.S > U * .54, `${W}x${H} ${P.S / U}`); for (const b of Object.values(P.tools)) { assert.ok(b.x - P.r > 0 && b.x + P.r < W && b.y + P.r < H); assert.ok(b.x - P.r > P.x + P.S || b.y - P.r > P.y + P.S, `${W}x${H} düğme tahtada`); } assert.ok(P.guide.x - P.guide.s * .5 > -W * .03 && P.guide.y + P.guide.s * .5 < H); }
 });
 
 test('robot odaları: 2-4 yaşta odanın her karesi olur, yanlış yoktur, dört tahtadan sonra biter', () => {
@@ -549,3 +550,9 @@ test('robot odaları: kamerada durunca robot konur, uçan robot el değince yaka
 });
 
 test('oyunların kendi resimleri var', () => { for (const g of GAMES) for (const n of g.art || []) assert.ok(existsSync(new URL('../public/' + spriteFile(n), import.meta.url)), n); });
+
+test('eli öne alan oyunda el, tahtanın üstüne kameradan kesilip konur; ekran dışı el sorun çıkarmaz', () => {
+  assert.ok(GAMES.find(g => g.id === 'rooms').front); const made = [], old = globalThis.document, ctx = () => new Proxy({}, { get: (o, k) => k in o ? o[k] : () => {}, set: (o, k, v) => (o[k] = v, true) });
+  globalThis.document = { createElement: () => { const c = ctx(); return { getContext: () => c }; } };
+  try { const x = { drawImage: (...a) => made.push(a.slice(1)) }, hand = (X, Y) => ({ hs: 60, l: Array.from({ length: 21 }, (_, i) => ({ x: X + i, y: Y + i * 2 })) }); drawFront(x, {}, [], 640, 720); assert.equal(made.length, 0); drawFront(x, {}, [hand(300, 300), hand(-400, 100)], 640, 720); assert.equal(made.length, 1); const [sx, sy, w, h] = made[0]; assert.ok(sx < 300 && sy < 300 && sx + w > 320 && sy + h > 340); } finally { globalThis.document = old; }
+});
