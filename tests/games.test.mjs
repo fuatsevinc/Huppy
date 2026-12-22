@@ -162,3 +162,25 @@ test('köpük patlat: dokunulan patlar, dokunulmayan durur, puan ve bitiş yoktu
     for (let i = 0; i < 40; i++) { const b = g.bubbles.find(b => b.age > .4 && b.y > 0); if (b) tap(s, b.x, b.y); s.step(20); } assert.ok(g.pops_ >= 30, `patlayan ${g.pops_}`); assert.equal(g.score, 0); assert.ok(!g.over);
   }
 });
+// Slime: ölçüler akışkanın kendi birimindedir. low: verilen yüksekliğin altındaki pay.
+const slime = (mode, W = 1280, H = 720, touch = false) => { const g = new Game('slime', W, H, null, { mode, touch }); g.update(1 / 30, []); return g; }, mid = (g, a) => g.fluid[a].reduce((s, v) => s + v, 0) / g.fluid.n;
+test('slime: her sürümde tepsiye iner, dağılmaz, dışarı taşmaz', () => {
+  for (const mode of ['sunen', 'akiskan', 'ziplayan']) for (const [W, H] of [[1280, 720], [640, 1280]]) {
+    const g = run(slime(mode, W, H), 6, []), f = g.fluid; for (let i = 0; i < f.n; i++) assert.ok(f.x[i] > 0 && f.x[i] < f.w && f.y[i] > 0 && f.y[i] < f.h, `${mode} ${W}`);
+    assert.ok(Math.max(...f.count) > f.n * .9, `${mode} ${W}: en büyük topak ${Math.max(...f.count)}`); assert.ok(mid(g, 'y') > f.h * .6); assert.equal(g.score, 0); assert.ok(!g.over);
+  }
+});
+test('slime: açık elin üstünden bir anda değil, yavaş yavaş akar', () => {
+  const g = slime('sunen'), h = hand(640, 440, 280), under = () => g.fluid.y.filter(y => y * g.unit > 470).length / g.fluid.n; run(g, 2, [h]); const a = under(); run(g, 6, [h]); const b = under(); assert.ok(a < .5, `2 sn: ${a}`); assert.ok(b > .75, `8 sn: ${b}`);
+});
+const fist = (x, y) => ({ l: Array.from({ length: 21 }, (_, i) => ({ x: x + (i % 5 - 2) * 20, y: i ? y - 40 - (i % 4) * 8 : y + 60 })), hs: 100 });
+test('slime: yumruk toplar ve kaldırır, savrulup açılınca uçar', () => {
+  const g = run(slime('sunen'), 3, []), h = fist(640, 560), put = (x, y) => { h.l = fist(x, y).l; g.update(1 / 30, [h]); }; for (let i = 0; i < 15; i++) put(640, 560); const n = g.fluid.held.filter(q => q >= 0).length; assert.ok(n > 150, `tutulan ${n}`);
+  for (let i = 0; i <= 20; i++) put(640, 560 - i * 15); for (let i = 0; i < 10; i++) put(640, 260); assert.ok(g.fluid.y.filter(y => y * g.unit < 420).length > 150, 'kalktı');
+  for (let i = 1; i <= 6; i++) put(640 + i * 45, 260); const x = mid(g, 'x'); h.l = handAt('open', 955, 400, 200); g.update(1 / 30, [h]); assert.equal(g.fluid.held.filter(q => q >= 0).length, 0); run(g, .4, []); assert.ok(mid(g, 'x') > x + 1.5, 'uçtu');
+});
+test('slime: iki elle çekilince uzar, arada bağ kalır', () => {
+  const g = run(slime('sunen'), 3, []), a = fist(580, 540), b = fist(700, 540), put = (d, y) => { a.l = fist(640 - d, y).l; b.l = fist(640 + d, y).l; g.update(1 / 30, [a, b]); }; for (let i = 0; i < 12; i++) put(60, 540); for (let i = 0; i <= 45; i++) put(60 + i * 3, 540 - i * 3);
+  const f = g.fluid; assert.ok(Math.max(...f.x) - Math.min(...f.x) > 330 / g.unit); assert.ok(Math.max(...f.count) > f.n * .8, 'kopmadı');
+});
+test('slime: kamerasız oynarken basılan yer tutar, taşır', () => { const g = run(slime('sunen', 640, 1280, true), 8, []), t = new Touch(), y0 = mid(g, 'y'); t.press(1, 320, g.floor - 40); for (let i = 0; i < 40; i++) { t.move(1, 320, g.floor - 40 - i * 12); g.update(1 / 30, t.hands(g, 1 / 30)); } assert.ok(mid(g, 'y') < y0 - 1.5, `${y0} ${mid(g, 'y')}`); });

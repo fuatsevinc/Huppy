@@ -69,6 +69,7 @@ export default {
       dodge: 'Wische nach oben, unten, rechts oder links; Pfeiltasten gehen auch',
       fight: 'Tippe auf die Ziele, bevor der gelbe Kreis abläuft',
       foam: 'Tippe auf die Seifenblasen',
+      slime: 'Gedrückt halten, ziehen und loslassen; mit zwei Fingern dehnen',
     },
     watch: 'Schau zu', turn: 'Du bist dran', rewatch: 'Schau noch mal', bravo: 'Super!',
     rpsCount: ['Schere', 'Stein', 'Papier', 'Zeig!'], rpsResult: ['Unentschieden', 'Gewonnen!', 'Verloren'], rpsHand: 'Zeig deine Hand', you: 'Du', computer: 'Computer',
@@ -85,6 +86,7 @@ export default {
       drums: { rock: 'Rock', elektronik: 'Elektronisch', dunya: 'Darbuka und Rahmentrommel' },
       piano: { piyano: 'Klavier', kutu: 'Spieluhr', org: 'Orgel', marimba: 'Marimba', ogren: 'Kleiner Stern lernen' },
       wave: { sihir: 'Zauberhaft', flut: 'Flöte', uzay: 'Weltraum', koro: 'Chor' },
+      slime: { title: 'Farbe', yesil: 'Grüner Glibber', galaksi: 'Galaxie', gokkusagi: 'Regenbogen', altin: 'Gold', sunen: 'Dehnbar', akiskan: 'Flüssig', ziplayan: 'Hüpfend' },
     },
   },
   categories: {
@@ -213,6 +215,12 @@ export default {
       about: 'Ein ruhiges Spiel für die Kleinsten. Große Seifenblasen schweben langsam, platzen mit einem Klang, und in manchen steckt eine Überraschung. Ohne Zeit, ohne Punkte, ohne Verlieren.',
       steps: ['Zeige der Kamera deine Hand oder spiele ohne Kamera.', 'Berühre eine Seifenblase mit der Hand.', 'Schau dir die Überraschung an und lass die nächste platzen.'],
       tips: ['Jede Seifenblase klingt anders. Je mehr platzen, desto länger wird die Melodie.', 'Nach jeder zwölften Blase regnet es kleine Seifenblasen.', 'Setz dich zu kleinen Kindern dazu und lasst die Blasen abwechselnd platzen.'],
+    },
+    slime: {
+      name: 'Schleim', how: 'Pack ihn mit der Faust, zieh und wirf; öffne die Hand und lass ihn fließen',
+      about: 'Schleim auf dem Bildschirm, der sich wie echter verhält. Zieh ihn mit beiden Händen auseinander, verteil ihn mit der Handfläche, sammle ihn mit der Faust ein und wirf ihn. Auf deiner offenen Hand fließt er langsam zwischen den Fingern durch. Ohne Zeit, ohne Punkte, ohne Verlieren.',
+      steps: ['Halte die Hand über den Schleim und mach eine Faust. Der Schleim klebt an deiner Hand.', 'Halte ihn mit beiden Händen und zieh sie auseinander, dann dehnt er sich. Hol schnell aus und öffne die Hand, dann fliegt er.', 'Heb den Schleim hoch, halte die andere Hand offen darunter und lass los. Er fließt langsam über deine Hand.'],
+      tips: ['Mit Daumen und Zeigefinger kannst du auch ein kleines Stück herausziehen.', 'An den Rand geworfener Schleim bleibt kleben und rutscht dann langsam herunter.', 'Dehnbarer Schleim zieht Fäden, flüssiger verteilt sich wie Wasser, hüpfender springt wie ein Ball.'],
     },
     simon: {
       name: 'Farben merken', how: 'Wiederhol die Farben in der gleichen Reihenfolge',

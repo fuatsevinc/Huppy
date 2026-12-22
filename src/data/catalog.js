@@ -4,6 +4,7 @@ import '../engine/more.js';
 import '../engine/music.js';
 import '../engine/body.js';
 import '../engine/foam.js';
+import '../engine/slime.js';
 import { texts, playTexts, fill } from '../i18n/index.js';
 import { setTexts } from '../i18n/oyun.js';
 
@@ -37,6 +38,7 @@ const CONTENT = {
   piano: { slug: 'piyano', category: 'muzik', color: '#1c1430' },
   wave: { slug: 'sihirli-ses', category: 'muzik', color: '#241a4d' },
   foam: { slug: 'kopuk-patlat', category: 'zihin', color: '#1483b8' },
+  slime: { slug: 'slime', category: 'zihin', color: '#2f9e1b' },
   simon: { slug: 'renk-hafizasi', category: 'zihin', color: '#4b2a8c' },
   rps: { slug: 'tas-kagit-makas', category: 'zihin', color: '#ff3d5a' },
   free: { slug: 'tel-ve-boya', category: 'zihin', color: '#241a4d' },

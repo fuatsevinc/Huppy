@@ -69,6 +69,7 @@ export default {
       dodge: 'Swipe up, down, right or left; arrow keys work too',
       fight: 'Tap the targets before the yellow circle runs out',
       foam: 'Tap the bubbles',
+      slime: 'Press and hold, pull and let go; stretch with two fingers',
     },
     watch: 'Watch', turn: 'Your turn', rewatch: 'Watch again', bravo: 'Well done!',
     rpsCount: ['Rock', 'Paper', 'Scissors', 'Show!'], rpsResult: ['Draw', 'You win!', 'You lose'], rpsHand: 'Show your hand', you: 'You', computer: 'Computer',
@@ -85,6 +86,7 @@ export default {
       drums: { rock: 'Rock', elektronik: 'Electronic', dunya: 'Darbuka and frame drum' },
       piano: { piyano: 'Piano', kutu: 'Music box', org: 'Organ', marimba: 'Marimba', ogren: 'Learn Little Star' },
       wave: { sihir: 'Magic', flut: 'Flute', uzay: 'Space', koro: 'Choir' },
+      slime: { title: 'Colour', yesil: 'Green jelly', galaksi: 'Galaxy', gokkusagi: 'Rainbow', altin: 'Gold', sunen: 'Stretchy', akiskan: 'Runny', ziplayan: 'Bouncy' },
     },
   },
   categories: {
@@ -213,6 +215,12 @@ export default {
       about: 'A calm game for the youngest. Big bubbles drift slowly and pop with a chime, and some of them hide a surprise. No timer, no points, no losing.',
       steps: ['Show your hand to the camera or play without a camera.', 'Touch a bubble with your hand.', 'Watch the surprise float out, then pop the next one.'],
       tips: ['Every bubble makes its own sound, so the more you pop, the longer the tune gets.', 'After every twelfth bubble, tiny bubbles rain down.', 'Sit with young children and take turns popping.'],
+    },
+    slime: {
+      name: 'Slime', how: 'Grab with your fist, pull and throw; open your hand and let it ooze',
+      about: 'Slime on your screen that behaves like the real thing. Pull it apart with both hands, spread it with your palm, scoop it up with your fist and throw it. Drop it on your open hand and it slowly oozes between your fingers. No timer, no points, no losing.',
+      steps: ['Move your hand over the slime and make a fist. The slime sticks to your hand.', 'Hold it with both hands and move them apart to stretch it. Swing fast and open your hand to throw it.', 'Lift the slime, hold your other hand open below it and let go. It slowly oozes over your hand.'],
+      tips: ['Pinch your thumb and index finger together to pull off a smaller piece.', 'Slime thrown at the edge sticks there, then slides down slowly.', 'Stretchy slime pulls into strings, runny slime spreads like water, bouncy slime jumps like a ball.'],
     },
     simon: {
       name: 'Colour memory', how: 'Repeat the colours in the same order',

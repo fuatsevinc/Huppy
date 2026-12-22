@@ -69,6 +69,7 @@ export default {
       dodge: 'Veeg omhoog, omlaag, naar rechts of links; pijltjestoetsen werken ook',
       fight: 'Tik op de doelen voordat de gele cirkel op is',
       foam: 'Tik op de bellen',
+      slime: 'Houd vast, trek en laat los; rek uit met twee vingers',
     },
     watch: 'Kijk', turn: 'Jouw beurt', rewatch: 'Kijk nog eens', bravo: 'Goed zo!',
     rpsCount: ['Steen', 'Papier', 'Schaar', 'Nu!'], rpsResult: ['Gelijk', 'Gewonnen!', 'Verloren'], rpsHand: 'Laat je hand zien', you: 'Jij', computer: 'Computer',
@@ -85,6 +86,7 @@ export default {
       drums: { rock: 'Rock', elektronik: 'Elektronisch', dunya: 'Darboeka en lijsttrommel' },
       piano: { piyano: 'Piano', kutu: 'Speeldoos', org: 'Orgel', marimba: 'Marimba', ogren: 'Leer Kortjakje' },
       wave: { sihir: 'Magisch', flut: 'Fluit', uzay: 'Ruimte', koro: 'Koor' },
+      slime: { title: 'Kleur', yesil: 'Groene gelei', galaksi: 'Sterrenstelsel', gokkusagi: 'Regenboog', altin: 'Goud', sunen: 'Rekbaar', akiskan: 'Vloeibaar', ziplayan: 'Stuiterend' },
     },
   },
   categories: {
@@ -213,6 +215,12 @@ export default {
       about: 'Een rustig spel voor de kleinsten. Grote bellen zweven langzaam en knappen met een klankje, en in sommige zit een verrassing. Geen tijd, geen punten, niet verliezen.',
       steps: ['Laat je hand aan de camera zien of speel zonder camera.', 'Raak een bel aan met je hand.', 'Kijk naar de verrassing en laat de volgende knappen.'],
       tips: ['Elke bel heeft een eigen klank: hoe meer je er laat knappen, hoe langer het wijsje.', 'Na elke twaalfde bel regent het kleine belletjes.', 'Ga bij kleine kinderen zitten en laat om de beurt een bel knappen.'],
+    },
+    slime: {
+      name: 'Slijm', how: 'Pak het met je vuist, trek en gooi; open je hand en laat het druipen',
+      about: 'Slijm op je scherm dat zich als echt slijm gedraagt. Trek het met twee handen uit elkaar, smeer het uit met je handpalm, raap het op met je vuist en gooi het. Op je open hand druipt het langzaam tussen je vingers door. Geen tijd, geen punten, niet verliezen.',
+      steps: ['Houd je hand boven het slijm en maak een vuist. Het slijm plakt aan je hand.', 'Houd het met twee handen vast en trek ze uit elkaar om het uit te rekken. Zwaai snel en open je hand om te gooien.', 'Til het slijm op, houd je andere hand er open onder en laat los. Het druipt langzaam over je hand.'],
+      tips: ['Knijp duim en wijsvinger samen om er een klein stukje af te trekken.', 'Slijm dat je tegen de rand gooit blijft plakken en zakt dan langzaam omlaag.', 'Rekbaar slijm maakt draden, vloeibaar slijm loopt uit als water, stuiterend slijm springt als een bal.'],
     },
     simon: {
       name: 'Kleuren onthouden', how: 'Herhaal de kleuren in dezelfde volgorde',

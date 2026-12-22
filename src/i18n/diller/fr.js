@@ -69,6 +69,7 @@ export default {
       dodge: 'Glisse vers le haut, le bas, la droite ou la gauche ; les flèches marchent aussi',
       fight: 'Touche les cibles avant la fin du cercle jaune',
       foam: 'Touche les bulles',
+      slime: 'Appuie sans lâcher, tire puis relâche ; étire avec deux doigts',
     },
     watch: 'Regarde', turn: 'À toi', rewatch: 'Regarde encore', bravo: 'Bravo !',
     rpsCount: ['Pierre', 'Feuille', 'Ciseaux', 'Montre !'], rpsResult: ['Égalité', 'Gagné !', 'Perdu'], rpsHand: 'Montre ta main', you: 'Toi', computer: 'Ordinateur',
@@ -85,6 +86,7 @@ export default {
       drums: { rock: 'Rock', elektronik: 'Électronique', dunya: 'Darbouka et tambourin' },
       piano: { piyano: 'Piano', kutu: 'Boîte à musique', org: 'Orgue', marimba: 'Marimba', ogren: 'Apprendre la petite étoile' },
       wave: { sihir: 'Magique', flut: 'Flûte', uzay: 'Espace', koro: 'Chœur' },
+      slime: { title: 'Couleur', yesil: 'Gelée verte', galaksi: 'Galaxie', gokkusagi: 'Arc-en-ciel', altin: 'Or', sunen: 'Élastique', akiskan: 'Coulant', ziplayan: 'Rebondissant' },
     },
   },
   categories: {
@@ -213,6 +215,12 @@ export default {
       about: 'Un jeu calme pour les plus petits. De grosses bulles flottent doucement et éclatent en tintant, et certaines cachent une surprise. Pas de temps, pas de points, on ne perd jamais.',
       steps: ['Montre ta main à la caméra ou joue sans caméra.', 'Touche une bulle avec ta main.', 'Regarde la surprise s’envoler, puis éclate la suivante.'],
       tips: ['Chaque bulle a son propre son : plus tu en éclates, plus la mélodie est longue.', 'Toutes les douze bulles, il pleut des petites bulles.', 'Assieds-toi avec les plus petits et éclatez les bulles chacun votre tour.'],
+    },
+    slime: {
+      name: 'Slime', how: 'Attrape-le avec le poing, tire, lance ; ouvre la main et laisse-le couler',
+      about: 'Un slime à l’écran qui se comporte comme un vrai. Étire-le à deux mains, étale-le avec la paume, ramasse-le avec le poing et lance-le. Posé sur ta main ouverte, il coule doucement entre tes doigts. Pas de temps, pas de points, on ne perd jamais.',
+      steps: ['Place ta main sur le slime et ferme le poing. Le slime colle à ta main.', 'Tiens-le à deux mains et écarte-les pour l’étirer. Fais un geste rapide et ouvre la main pour le lancer.', 'Soulève le slime, garde l’autre main ouverte en dessous et lâche. Il coule doucement sur ta main.'],
+      tips: ['Pince le pouce et l’index pour en tirer un petit morceau.', 'Lancé contre le bord, le slime y reste collé puis glisse lentement.', 'Le slime élastique fait des fils, le coulant s’étale comme de l’eau, le rebondissant saute comme une balle.'],
     },
     simon: {
       name: 'Mémoire des couleurs', how: 'Répète les couleurs dans le même ordre',

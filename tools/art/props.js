@@ -81,6 +81,7 @@ export const PROPS = {
   davul: [() => G(at(drum('#e5263c'), 0, -4), bar(V(-20, -50, 40), V(62, -88, 60), 5, mat('#e8b56a')), bar(V(20, -50, 40), V(-62, -88, 60), 5, mat('#e8b56a')), at(ball(8, mat('#e8b56a'), 24), -20, -50, 40), at(ball(8, mat('#e8b56a'), 24), 20, -50, 40)), S],
   ...Object.fromEntries([['snare', '#1e7bff'], ['tom1', '#ff8412'], ['tom2', '#1fbf48'], ['floor', '#7a3cff']].map(([n, c]) => ['d-' + n, [() => drum(c), S]])), 'd-crash': [() => cymbal(false), S], 'd-ride': [() => cymbal(false), S], 'd-hat': [() => cymbal(true), S], 'd-kick': [() => G(kick(), text('BAM', 40, 40, '#e5263c', '#fff'))],
   köpük: [() => G(at(star(), 0, 4, -10, 0, 0, 0, .55), ball(82, mat('#8fdcff', { transparent: true, opacity: .42, roughness: .04, clearcoat: 1, depthWrite: false }), 64))],
+  jöle: [() => blob([egg(V(0, -8, 0), 62, 44, 34), cap(V(-46, 0, 0), V(-48, 40, 0), 17, 13), cap(V(-8, 10, 6), V(-6, 62, 6), 17, 12), cap(V(32, 6, 0), V(34, 34, 0), 16, 13), cap(V(56, 0, 0), V(57, 16, 0), 13, 12)], 16, mat('#46d92c', { roughness: .08, clearcoat: 1 }))],
   hedef0: [() => target('#e5203a')], hedef1: [() => target('#1f78ff')], çukur: [hole, { tilt: .4 }],
 };
 export function prop(name, scale = 1.6) { const [make, opt = {}] = PROPS[name]; return render(G(make()), 200, 200, { scale, cx: 0, cy: 0, flat: true, ...opt }); }

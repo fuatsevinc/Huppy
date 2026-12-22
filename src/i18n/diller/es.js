@@ -69,6 +69,7 @@ export default {
       dodge: 'Desliza hacia arriba, abajo, derecha o izquierda; también valen las flechas',
       fight: 'Toca los blancos antes de que acabe el círculo amarillo',
       foam: 'Toca las burbujas',
+      slime: 'Mantén pulsado, tira y suelta; estira con dos dedos',
     },
     watch: 'Mira', turn: 'Te toca', rewatch: 'Mira otra vez', bravo: '¡Bravo!',
     rpsCount: ['Piedra', 'Papel', 'Tijera', '¡Ya!'], rpsResult: ['Empate', '¡Ganaste!', 'Perdiste'], rpsHand: 'Enseña la mano', you: 'Tú', computer: 'Ordenador',
@@ -85,6 +86,7 @@ export default {
       drums: { rock: 'Rock', elektronik: 'Electrónica', dunya: 'Darbuka y pandero' },
       piano: { piyano: 'Piano', kutu: 'Caja de música', org: 'Órgano', marimba: 'Marimba', ogren: 'Aprende Estrellita' },
       wave: { sihir: 'Mágico', flut: 'Flauta', uzay: 'Espacio', koro: 'Coro' },
+      slime: { title: 'Color', yesil: 'Gelatina verde', galaksi: 'Galaxia', gokkusagi: 'Arcoíris', altin: 'Oro', sunen: 'Elástico', akiskan: 'Líquido', ziplayan: 'Saltarín' },
     },
   },
   categories: {
@@ -213,6 +215,12 @@ export default {
       about: 'Un juego tranquilo para los más pequeños. Burbujas grandes flotan despacio y explotan con un tintineo, y algunas esconden una sorpresa. Sin tiempo, sin puntos y sin perder.',
       steps: ['Enseña la mano a la cámara o juega sin cámara.', 'Toca una burbuja con la mano.', 'Mira cómo sale la sorpresa y explota la siguiente.'],
       tips: ['Cada burbuja tiene su propio sonido: cuantas más explotes, más larga será la melodía.', 'Cada doce burbujas llueven burbujas pequeñas.', 'Siéntate con los más pequeños y explotad burbujas por turnos.'],
+    },
+    slime: {
+      name: 'Slime', how: 'Agárralo con el puño, tira y lánzalo; abre la mano y deja que resbale',
+      about: 'Un slime en la pantalla que se comporta como uno de verdad. Estíralo con las dos manos, extiéndelo con la palma, recógelo con el puño y lánzalo. Si lo dejas sobre la mano abierta, resbala despacio entre los dedos. Sin tiempo, sin puntos y sin perder.',
+      steps: ['Pon la mano sobre el slime y cierra el puño. El slime se pega a tu mano.', 'Sujétalo con las dos manos y sepáralas para estirarlo. Muévela rápido y ábrela para lanzarlo.', 'Levanta el slime, pon la otra mano abierta debajo y suéltalo. Resbala despacio por tu mano.'],
+      tips: ['Junta el pulgar y el índice para sacar un trozo pequeño.', 'El slime lanzado contra el borde se queda pegado y luego baja despacio.', 'El elástico forma hilos, el líquido se extiende como agua y el saltarín bota como una pelota.'],
     },
     simon: {
       name: 'Memoria de colores', how: 'Repite los colores en el mismo orden',

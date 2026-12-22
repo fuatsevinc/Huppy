@@ -69,6 +69,7 @@ export default {
       dodge: 'Scorri in alto, in basso, a destra o a sinistra; vanno bene anche le frecce',
       fight: 'Tocca i bersagli prima che finisca il cerchio giallo',
       foam: 'Tocca le bolle',
+      slime: 'Tieni premuto, tira e lascia; allunga con due dita',
     },
     watch: 'Guarda', turn: 'Tocca a te', rewatch: 'Guarda ancora', bravo: 'Ottimo!',
     rpsCount: ['Sasso', 'Carta', 'Forbici', 'Mostra!'], rpsResult: ['Pareggio', 'Hai vinto!', 'Hai perso'], rpsHand: 'Mostra la mano', you: 'Tu', computer: 'Computer',
@@ -85,6 +86,7 @@ export default {
       drums: { rock: 'Rock', elektronik: 'Elettronica', dunya: 'Darbuka e tamburello' },
       piano: { piyano: 'Pianoforte', kutu: 'Carillon', org: 'Organo', marimba: 'Marimba', ogren: 'Impara la stellina' },
       wave: { sihir: 'Magico', flut: 'Flauto', uzay: 'Spazio', koro: 'Coro' },
+      slime: { title: 'Colore', yesil: 'Gelatina verde', galaksi: 'Galassia', gokkusagi: 'Arcobaleno', altin: 'Oro', sunen: 'Elastico', akiskan: 'Fluido', ziplayan: 'Saltellante' },
     },
   },
   categories: {
@@ -213,6 +215,12 @@ export default {
       about: 'Un gioco tranquillo per i più piccoli. Grandi bolle fluttuano piano e scoppiano tintinnando, e alcune nascondono una sorpresa. Senza tempo, senza punti e senza perdere.',
       steps: ['Mostra la mano alla fotocamera o gioca senza fotocamera.', 'Tocca una bolla con la mano.', 'Guarda la sorpresa che esce, poi scoppia la prossima.'],
       tips: ['Ogni bolla ha il suo suono: più ne scoppi, più lunga diventa la melodia.', 'Ogni dodici bolle piovono bolle piccole.', 'Siediti con i più piccoli e scoppiate le bolle a turno.'],
+    },
+    slime: {
+      name: 'Slime', how: 'Afferralo con il pugno, tira e lancia; apri la mano e lascialo colare',
+      about: 'Uno slime sullo schermo che si comporta come quello vero. Allungalo con due mani, stendilo con il palmo, raccoglilo con il pugno e lancialo. Sulla mano aperta cola piano tra le dita. Senza tempo, senza punti e senza perdere.',
+      steps: ['Porta la mano sullo slime e chiudi il pugno. Lo slime si attacca alla mano.', 'Tienilo con due mani e allontanale per allungarlo. Muovila veloce e aprila per lanciarlo.', 'Solleva lo slime, tieni l’altra mano aperta sotto e lascialo. Cola piano sulla tua mano.'],
+      tips: ['Unisci pollice e indice per staccarne un pezzetto.', 'Lo slime lanciato contro il bordo resta attaccato e poi scivola giù piano.', 'Quello elastico fa i fili, quello fluido si stende come acqua, quello saltellante rimbalza come una palla.'],
     },
     simon: {
       name: 'Memoria dei colori', how: 'Ripeti i colori nello stesso ordine',

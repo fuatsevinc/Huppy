@@ -69,6 +69,7 @@ export default {
       dodge: 'Deslize para cima, para baixo, para a direita ou para a esquerda; as setas também servem',
       fight: 'Toque nos alvos antes que o círculo amarelo acabe',
       foam: 'Toque nas bolhas',
+      slime: 'Segure, puxe e solte; estique com dois dedos',
     },
     watch: 'Observe', turn: 'Sua vez', rewatch: 'Observe de novo', bravo: 'Muito bem!',
     rpsCount: ['Pedra', 'Papel', 'Tesoura', 'Já!'], rpsResult: ['Empate', 'Você ganhou!', 'Você perdeu'], rpsHand: 'Mostre a mão', you: 'Você', computer: 'Computador',
@@ -85,6 +86,7 @@ export default {
       drums: { rock: 'Rock', elektronik: 'Eletrônica', dunya: 'Darbuka e pandeiro' },
       piano: { piyano: 'Piano', kutu: 'Caixinha de música', org: 'Órgão', marimba: 'Marimba', ogren: 'Aprenda Estrelinha' },
       wave: { sihir: 'Mágico', flut: 'Flauta', uzay: 'Espaço', koro: 'Coral' },
+      slime: { title: 'Cor', yesil: 'Gelatina verde', galaksi: 'Galáxia', gokkusagi: 'Arco-íris', altin: 'Ouro', sunen: 'Elástico', akiskan: 'Líquido', ziplayan: 'Saltitante' },
     },
   },
   categories: {
@@ -213,6 +215,12 @@ export default {
       about: 'Um jogo calmo para os menores. Bolhas grandes flutuam devagar e estouram com um som suave, e algumas escondem uma surpresa. Sem tempo, sem pontos e sem perder.',
       steps: ['Mostre a mão para a câmera ou jogue sem câmera.', 'Toque em uma bolha com a mão.', 'Veja a surpresa sair e estoure a próxima.'],
       tips: ['Cada bolha tem o próprio som: quanto mais você estoura, mais longa fica a melodia.', 'A cada doze bolhas chovem bolhas pequenas.', 'Sente-se com as crianças pequenas e estourem as bolhas uma de cada vez.'],
+    },
+    slime: {
+      name: 'Slime', how: 'Agarre com o punho, puxe e jogue; abra a mão e deixe escorrer',
+      about: 'Um slime na tela que se comporta como um de verdade. Estique com as duas mãos, espalhe com a palma, junte com o punho e jogue. Na mão aberta ele escorre devagar entre os dedos. Sem tempo, sem pontos e sem perder.',
+      steps: ['Leve a mão até o slime e feche o punho. O slime gruda na sua mão.', 'Segure com as duas mãos e afaste uma da outra para esticar. Mova rápido e abra a mão para jogar.', 'Levante o slime, deixe a outra mão aberta embaixo e solte. Ele escorre devagar pela sua mão.'],
+      tips: ['Junte o polegar e o indicador para puxar um pedaço pequeno.', 'O slime jogado na borda gruda e depois desce devagar.', 'O elástico forma fios, o líquido se espalha como água e o saltitante quica como uma bola.'],
     },
     simon: {
       name: 'Memória das cores', how: 'Repita as cores na mesma ordem',
