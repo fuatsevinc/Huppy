@@ -1037,3 +1037,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - Oyuncu ekrandaki nesneleri sayar ve o kadar parmak gösterir. Kamerasız oyunda parmak yerine sayılabilir taşlara dokunur.
 - Dosyalar: yeni `src/engine/fingers.js`; `player.js`, `games.js`, `touch.js`, `catalog.js`, dil dosyaları, `aramalar.js`, `tools/art/`, `src/scripts/scenes.js`, testler. Dal HUP-130'un üstünden başlar.
+
+### 2026-12-22 | Claude (site konuşması) | HUP-130 | Yayında | Robot odaları: el önde, tahta saydam | PR 46
+
+- Canlı dalın ucu f231c72. GitHub'daki kural, tarayıcı ve reklam testleri geçti. Gerçek telefonda denenmedi.
+- **Rapor:** Robot odaları'nda elin tahtanın önünde göründüğü, tahtanın yarı saydam olduğu sürüm yayında.
