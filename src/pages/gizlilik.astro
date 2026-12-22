@@ -7,19 +7,19 @@ import Base from '../layouts/Base.astro'; import { SITE, LEGAL, ADS } from '../c
 <p>Son güncelleme: {LEGAL.updated}</p>
 <p><strong>Kısaca:</strong> kamera görüntün, el noktaların, sesin ve çektiğin videolar cihazından çıkmaz. Üyelik yok, senden ad ya da e-posta istemeyiz.</p>
 <h2>Siteyi kim işletiyor</h2>
-<p>Veri sorumlusu: {LEGAL.owner || <span class="bos">işletenin adı yayından önce eklenecek</span>}. İletişim: {LEGAL.email || <span class="bos">iletişim adresi yayından önce eklenecek</span>}</p>
+<p>Veri sorumlusu: {LEGAL.owner || <span class="bos">işletenin adı yayından önce eklenecek</span>}. İletişim: {LEGAL.email || <span class="bos">iletişim adresi yayından önce eklenecek</span>}. Açık adres <a href="/impressum/">Impressum</a> sayfasında.</p>
 <h2>Kamera ve el takibi</h2>
 <p>Kamera yalnızca sen oyunu başlatınca ve izin verince açılır, oyundan çıkınca kapanır. Görüntüden elinin 21 noktası bulunur ve oyunda kullanılır. Bu işlem tarayıcının içinde yapılır. Görüntü ve noktalar kaydedilmez, bize ya da başkasına gönderilmez, kimlik tespiti ve yüz tanıma için kullanılmaz.</p>
 <h2>Mikrofon ve videolar</h2>
 <p>Mikrofon yalnızca video kaydı başlatınca istenir. Çekilen video cihazında oluşur. Onu kaydetmek ya da paylaşmak senin seçimindir.</p>
 <h2>Cihazında saklananlar</h2>
-<p>Oyun rekorların ve çerez seçimin tarayıcının yerel deposunda durur. Tarayıcı verilerini silince onlar da silinir.</p>
+<p>Oyun rekorların ve çerez seçimin tarayıcının yerel deposunda durur. Rekor ancak bir oyunu bitirince, çerez seçimin ancak seçim yapınca yazılır. İkisi de seni tanıtacak bir numara içermez, istediğin işlev için gereklidir (§ 25 Abs. 2 Nr. 2 TDDDG). Tarayıcı verilerini silince onlar da silinir.</p>
 <h2>Sunucu kayıtları</h2>
-<p>Siteyi sunan barındırma şirketi, güvenlik ve hata takibi için IP adresi ve tarayıcı türü gibi teknik kayıtları kısa süre tutabilir.</p>
+<p>Siteyi sunan barındırma şirketi, güvenlik ve hata takibi için IP adresi ve tarayıcı türü gibi teknik kayıtları kısa süre tutabilir. Hukuki dayanağı sitenin güvenle çalışmasındaki meşru menfaattir (GDPR madde 6/1-f).</p>
 <h2>Reklamlar</h2>
-{ADS.publisherId ? <p>Çerez iznini verirsen Google AdSense reklam gösterir. Google bunun için çerez, IP adresi ve cihaz bilgisi kullanabilir. Reklamlar ilgi alanlarına göre kişiselleştirilmez ve çocuklara uygun reklam olarak işaretlenir. İzin vermezsen reklam kodu yüklenmez. Ayrıntılar: <a href="/cerezler/">Çerezler</a> ve <a href="https://policies.google.com/technologies/partner-sites?hl=tr">Google'ın verileri kullanma biçimi</a>. Kamera görüntüsü reklam için kullanılmaz.</p> : <p>Sitede şu an reklam yok.</p>}
+{ADS.publisherId ? <p>Çerez iznini verirsen Google AdSense reklam gösterir. Google bunun için çerez, IP adresi ve cihaz bilgisi kullanabilir. Reklamlar ilgi alanlarına göre kişiselleştirilmez ve çocuklara uygun reklam olarak işaretlenir. Hukuki dayanağı iznindir (GDPR madde 6/1-a ve § 25 Abs. 1 TDDDG), istediğin an geri alabilirsin. Google verileri ABD'de de işleyebilir. İzin vermezsen reklam kodu yüklenmez. Ayrıntılar: <a href="/cerezler/">Çerezler</a> ve <a href="https://policies.google.com/technologies/partner-sites?hl=tr">Google'ın verileri kullanma biçimi</a>. Kamera görüntüsü reklam için kullanılmaz.</p> : <p>Sitede şu an reklam yok.</p>}
 <h2>Çocuklar</h2>
-<p>Çocuklardan bilerek kişisel bilgi toplamayız. Çocuğunun bize bilgi gönderdiğini düşünüyorsan yaz, sileriz.</p>
+<p>Almanya'da 16 yaşından küçükler reklam çerezlerine kendi başına izin veremez, bu seçimi ailesi yapmalıdır. Çocuklardan bilerek kişisel bilgi toplamayız. Çocuğunun bize bilgi gönderdiğini düşünüyorsan yaz, sileriz.</p>
 <h2>Hakların</h2>
-<p>KVKK'nın 11. maddesi ve uygulanabildiği yerde GDPR uyarınca verine erişme, düzeltme, silme ve işlemeye itiraz etme hakkın var. Başvurularını yukarıdaki iletişim adresine gönderebilirsin.</p>
+<p>GDPR (Almanya'da DSGVO) uyarınca verine erişme, düzeltme, silme, işlemeyi kısıtlama, taşıma ve işlemeye itiraz etme hakkın var. Başvurularını yukarıdaki iletişim adresine gönderebilirsin. Yaşadığın yerin veri koruma kurumuna şikâyette de bulunabilirsin. Türkiye'de yaşıyorsan KVKK'nın 11. maddesindeki haklar da geçerlidir.</p>
 </article></main></Base>

@@ -1,0 +1,16 @@
+---
+// Almanya'da zorunlu künye. Alanlar: src/config/site.js
+import Base from '../layouts/Base.astro'; import { LEGAL } from '../config/site.js';
+const missing = 'yayından önce eklenecek';
+const rows = [
+  ['Diensteanbieter', 'İşleten', LEGAL.owner || null], ['Anschrift', 'Adres', LEGAL.address || null], ['E-Mail', 'E-posta', LEGAL.email || null],
+  ...[['Vertreten durch', 'Temsilci', LEGAL.representative], ['Telefon', 'Telefon', LEGAL.phone], ['Registereintrag', 'Sicil kaydı', LEGAL.register], ['USt-IdNr. / W-IdNr.', 'KDV ya da işletme numarası', LEGAL.vatId]].filter(r => r[2]),
+];
+---
+<Base title="Impressum" description="Künye: siteyi işletenin adı, adresi ve iletişim bilgileri.">
+<main id="icerik" class="wrap page"><article class="prose">
+<h1>Impressum</h1>
+<p><span lang="de">Angaben gemäß § 5 DDG.</span> Siteyi işletenin kimlik ve iletişim bilgileri.</p>
+<dl>{rows.map(([de, tr, v]) => <><dt><span lang="de">{de}</span>{de !== tr && ` (${tr})`}</dt><dd>{v || <span class="bos">{missing}</span>}</dd></>)}</dl>
+</article></main></Base>
+<style>dt{font-weight:600;margin-top:16px}dd{margin:2px 0 0;white-space:pre-line}</style>

@@ -3,6 +3,7 @@ import { SITE, ADS, LEGAL } from '../src/config/site.js';
 const must = [
   [SITE.url.startsWith('https://') && !SITE.url.endsWith('/'), 'SITE.url: alan adı (https:// ile, sonda / olmadan)'],
   [LEGAL.owner, 'LEGAL.owner: siteyi işleten kişi ya da şirket'],
+  [LEGAL.address, 'LEGAL.address: açık posta adresi (Impressum için zorunlu)'],
   [LEGAL.email, 'LEGAL.email: herkese açık iletişim adresi'],
 ];
 const ads = [

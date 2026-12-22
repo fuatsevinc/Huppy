@@ -39,10 +39,10 @@ const nav = [['/', 'Oyunlar'], ['/tv/', 'Televizyon'], ['/nasil-calisir/', 'Nas�
 {!wide && <footer class="end"><div class="wrap">
   <div class="first"><a class="logo" href="/"><Logo />{SITE.name}</a><p>Kameranın görüntüsü cihazından çıkmaz. El takibi tarayıcının içinde yapılır.</p></div>
   <ul><li><a href="/#oyunlar">Bütün oyunlar</a></li><li><a href="/tv/">Televizyonda oyna</a></li><li><a href="/nasil-calisir/">Nasıl çalışır</a></li><li><a href="/hakkinda/">Hakkında ve iletişim</a></li></ul>
-  <ul><li><a href="/gizlilik/">Gizlilik</a></li><li><a href="/cerezler/">Çerezler</a></li><li><a href="/kosullar/">Kullanım koşulları</a></li>{showConsent && <li><button data-izin-ac>Çerez tercihleri</button></li>}</ul>
+  <ul><li><a href="/impressum/">Impressum</a></li><li><a href="/gizlilik/">Gizlilik</a></li><li><a href="/cerezler/">Çerezler</a></li><li><a href="/kosullar/">Kullanım koşulları</a></li>{showConsent && <li><button data-izin-ac>Çerez tercihleri</button></li>}</ul>
 </div></footer>}
 {showConsent && !wide && <section id="izin" aria-label="Çerez izni" hidden>
-  <p>Oyunlar ücretsiz, geliri reklamdan geliyor. Kabul edersen Google reklam göstermek için çerez kullanır. Reddedersen reklam yüklenmez, oyunlar aynen çalışır. <a href="/cerezler/">Ayrıntılar</a></p>
+  <p>Oyunlar ücretsiz, geliri reklamdan geliyor. Kabul edersen Google reklam göstermek için çerez kullanır. Reddedersen reklam yüklenmez, oyunlar aynen çalışır. 16 yaşından küçüksen bu seçimi ailen yapmalı. <a href="/cerezler/">Ayrıntılar</a></p>
   <div><button class="btn" value="hayir">Reddet</button><button class="btn" value="evet">Kabul et</button></div>
 </section>}
 {showConsent && <script>import '../scripts/consent.js';</script>}

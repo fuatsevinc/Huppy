@@ -17,9 +17,14 @@ export const ADS = {
   ageTreatment: 1,
 };
 
+// Almanya'da § 5 DDG gereği künye (Impressum) sayfasında herkese açık görünür.
 export const LEGAL = {
-  owner: '',                   // Siteyi işleten kişi ya da şirketin tam adı (veri sorumlusu)
-  email: '',                   // Herkese açık iletişim adresi
-  address: '',
+  owner: '',                   // Siteyi işleten kişinin adı soyadı ya da şirketin tam unvanı
+  representative: '',          // Yalnızca şirketse: temsile yetkili kişi
+  address: '',                 // Açık posta adresi: sokak, numara, posta kodu, şehir, ülke (posta kutusu olmaz)
+  email: '',                   // Herkese açık e-posta adresi
+  phone: '',                   // İsteğe bağlı
+  register: '',                // Varsa: 'Amtsgericht Berlin, HRB 12345'
+  vatId: '',                   // Varsa: USt-IdNr. ya da W-IdNr. (vergi numarası, Steuernummer, yazılmaz)
   updated: '22 Aralık 2026',   // Gizlilik metinlerinin son güncellenme tarihi
 };

@@ -8,5 +8,5 @@ import Base from '../layouts/Base.astro'; import { SITE, LEGAL } from '../config
 <p>Bugün telefon, tablet ve bilgisayar için el oyunları var. Hedefimiz aynı deneyimi televizyona taşımak: salonda ayağa kalkıp bütün bedeninle oynadığın oyunlar.</p>
 <h2>İletişim</h2>
 <p>Öneri, hata bildirimi ve iş birliği için: {LEGAL.email ? <a href={`mailto:${LEGAL.email}`}>{LEGAL.email}</a> : <span class="bos">iletişim adresi yayından önce eklenecek</span>}</p>
-{LEGAL.owner && <p>{LEGAL.owner}{LEGAL.address && <><br />{LEGAL.address}</>}</p>}
+<p>Siteyi işletenin açık bilgileri <a href="/impressum/">Impressum</a> sayfasında.</p>
 </article></main></Base>
