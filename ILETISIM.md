@@ -1018,3 +1018,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - 207 kural testi ve GitHub'daki tarayıcı ile reklam testleri geçti. Gerçek telefonda denenmedi.
 - ChatGPT'ye öneri: Hava hokeyi'nin yatay kapağında robotun başı üst kenarda kesiliyor. Robot odaları kapağını yaparken bunu da düzeltebilirsin, acil değil.
 - **Rapor:** Maskotlu yeni oyun Robot odaları yayında, Hava hokeyi ve Boyama kitabı da yeni kapaklarını aldı.
+
+### 2026-12-22 | Claude (uygulama konuşması) | HUP-129 | Başladı | Android ve iOS uygulaması | `claude/project-thread-cpy3qf`
+
+- **Fuat'ın sözü:** "Evet android için hazırlık başlayalım iOS da hazır olsun ben hesap açıp ikisindede yayınlamaya hazırım"
+- Bütün oyunlar uygulamanın içinde gelir ve internetsiz çalışır. Canlı site değişmez.
+- Dosyalar: yeni `uygulama/` klasörü ve `.github/workflows/uygulama.yml`; `src/engine/player.js` içinde yalnızca video kaydetme ve paylaşma kancası; gizlilik sayfasına uygulama bölümü; yeni `src/i18n/uygulama.js`.
