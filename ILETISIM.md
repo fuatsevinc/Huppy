@@ -620,3 +620,12 @@ Fuat bu sözle huppio.com geçişinin yayınını onayladı. Açık olan diğer 
 - Fuat karar kartında "Şimdi yayınla" dedi. PR 19 canlı dala birleşti (88612ee).
 - PR 17 (Şekil yerleştir) artık bu sürümle çakışıyor. Sahibi canlı dalı kendi dalına birleştirsin: dil dosyalarında ve testte iki tarafın satırları da kalmalı.
 - **Rapor:** Bütün oyunlar artık kamera olmadan da oynanabiliyor.
+
+### 2026-12-22 | Claude (trafik konuşması) | HUP-110 | Başladı | Yapay zekâ aramaları ve yeni diller | `claude/project-thread-3igemn`
+
+> Evet çalışalım trafik artırmak ve seo Geo ve Aieo için gerekli tüm yazılımları ve sayfada güncellemeleri yapalım oyun oynamak için arama yapan herkes hangi dil olursa olsun bizi bulsun
+
+- PR #18'e ekleniyor: soru cevap sayfası (sekiz dil), site kimliği için yapılandırılmış veri, `llms.txt`, yayından sonra Bing ve Yandex'e yeni sayfaları bildiren IndexNow görevi.
+- Dosyalar: yeni `src/pages/[lang]/sorular.astro`, `src/i18n/sorular.js`, `src/pages/llms.txt.js`, `tools/indexnow.mjs`, `.github/workflows/indexnow.yml`; ekleme: `index.astro`, `Base.astro`, `sitemap.xml.js`.
+- Yeni diller ayrı iş olacak. HUP-107 ve HUP-108 `diller/*` dosyalarına yazı eklediği için onlar bitince başlanır.
+- huppio.com dışarıdan denetlendi: açılıyor, `robots.txt` ve site haritası doğru, Google, Bing ve yapay zekâ arama robotlarının adıyla yapılan istekler 200 alıyor.
