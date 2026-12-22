@@ -1,0 +1,27 @@
+{
+  "name": "huppy",
+  "version": "0.1.0",
+  "private": true,
+  "license": "UNLICENSED",
+  "type": "module",
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "test": "node --test tests/*.test.mjs",
+    "test:tarayici": "node tests/browser.mjs",
+    "thumbs": "node tools/make-thumbs.mjs",
+    "onizleme": "astro build && node tools/make-preview.mjs",
+    "yayin-kontrol": "node tools/launch-check.mjs"
+  },
+  "dependencies": {
+    "@fontsource/rubik": "^5.3.1",
+    "astro": "^7.5.3"
+  },
+  "devDependencies": {
+    "playwright": "1.63.0"
+  }
+}

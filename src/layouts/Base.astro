@@ -1,0 +1,50 @@
+---
+import '@fontsource/rubik/latin-400.css'; import '@fontsource/rubik/latin-ext-400.css';
+import '@fontsource/rubik/latin-600.css'; import '@fontsource/rubik/latin-ext-600.css';
+import '@fontsource/rubik/latin-700.css'; import '@fontsource/rubik/latin-ext-700.css';
+import '@fontsource/rubik/latin-800.css'; import '@fontsource/rubik/latin-ext-800.css';
+import '../styles/site.css';
+import { SITE, ADS } from '../config/site.js';
+import Logo from '../components/Logo.astro';
+const { title, description = SITE.description, image = '/og.png', wide = false, schema = null, noindex = false } = Astro.props;
+const full = title ? `${title} | ${SITE.name}` : `${SITE.name}: kamerayla oynanan oyunlar`;
+const abs = p => SITE.url ? new URL(p, SITE.url).href : null;
+const here = Astro.url.pathname;
+const showConsent = !!ADS.publisherId || !!import.meta.env.PUBLIC_REKLAM_ONIZLEME;
+const nav = [['/', 'Oyunlar'], ['/tv/', 'Televizyon'], ['/nasil-calisir/', 'Nasıl çalışır']];
+---
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{full}</title>
+<meta name="description" content={description}>
+<meta name="theme-color" content="#ffcb2e">
+{noindex && <meta name="robots" content="noindex">}
+{abs(here) && <link rel="canonical" href={abs(here)}>}
+<meta property="og:type" content="website"><meta property="og:locale" content="tr_TR"><meta property="og:site_name" content={SITE.name}>
+<meta property="og:title" content={full}><meta property="og:description" content={description}>
+{abs(image) && <><meta property="og:image" content={abs(image)}><meta property="og:url" content={abs(here)}><meta name="twitter:card" content="summary_large_image"></>}
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/icon-192.png"><link rel="manifest" href="/site.webmanifest">
+{schema && <script is:inline type="application/ld+json" set:html={JSON.stringify(schema).replace(/</g, '\\u003c')} />}
+</head>
+<body>
+{!wide && <a class="skip" href="#icerik">İçeriğe geç</a>
+<header class="top"><div class="wrap">
+  <a class="logo" href="/"><Logo />{SITE.name}</a>
+  <nav aria-label="Ana menü">{nav.map(([u, t]) => <a href={u} aria-current={u === here ? 'page' : undefined}>{t}</a>)}</nav>
+</div></header>}
+<slot />
+{!wide && <footer class="end"><div class="wrap">
+  <div class="first"><a class="logo" href="/"><Logo />{SITE.name}</a><p>Kameranın görüntüsü cihazından çıkmaz. El takibi tarayıcının içinde yapılır.</p></div>
+  <ul><li><a href="/#oyunlar">Bütün oyunlar</a></li><li><a href="/tv/">Televizyonda oyna</a></li><li><a href="/nasil-calisir/">Nasıl çalışır</a></li><li><a href="/hakkinda/">Hakkında ve iletişim</a></li></ul>
+  <ul><li><a href="/gizlilik/">Gizlilik</a></li><li><a href="/cerezler/">Çerezler</a></li><li><a href="/kosullar/">Kullanım koşulları</a></li>{showConsent && <li><button data-izin-ac>Çerez tercihleri</button></li>}</ul>
+</div></footer>}
+{showConsent && !wide && <section id="izin" aria-label="Çerez izni" hidden>
+  <p>Oyunlar ücretsiz, geliri reklamdan geliyor. Kabul edersen Google reklam göstermek için çerez kullanır. Reddedersen reklam yüklenmez, oyunlar aynen çalışır. <a href="/cerezler/">Ayrıntılar</a></p>
+  <div><button class="btn" value="hayir">Reddet</button><button class="btn" value="evet">Kabul et</button></div>
+</section>}
+{showConsent && <script>import '../scripts/consent.js';</script>}
+</body>
+</html>

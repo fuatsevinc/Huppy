@@ -1,0 +1,12 @@
+---
+import Base from '../layouts/Base.astro'; import { SITE, LEGAL } from '../config/site.js';
+---
+<Base title="Hakkında ve iletişim">
+<main id="icerik" class="wrap page"><article class="prose">
+<h1>Hakkında</h1>
+<p>{SITE.name}, kumandasız ve klavyesiz oynanan tarayıcı oyunları yapar. Oyunu ellerin oynar, kamera seni izler.</p>
+<p>Bugün telefon, tablet ve bilgisayar için el oyunları var. Hedefimiz aynı deneyimi televizyona taşımak: salonda ayağa kalkıp bütün bedeninle oynadığın oyunlar.</p>
+<h2>İletişim</h2>
+<p>Öneri, hata bildirimi ve iş birliği için: {LEGAL.email ? <a href={`mailto:${LEGAL.email}`}>{LEGAL.email}</a> : <span class="bos">iletişim adresi yayından önce eklenecek</span>}</p>
+{LEGAL.owner && <p>{LEGAL.owner}{LEGAL.address && <><br />{LEGAL.address}</>}</p>}
+</article></main></Base>

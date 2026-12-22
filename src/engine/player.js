@@ -1,0 +1,354 @@
+import { Renderer } from './render.js';
+import { loadHands, loadObjects, Segmenter, Flow } from './vision.js';
+import { Strings, Sound, lineDist } from './strings.js';
+import { GAMES, Game, sprite } from './games.js';
+import './more.js';
+import { SITE } from '../config/site.js';
+import { ROOT } from '../scripts/root.js';
+import { adBetweenGames } from '../scripts/ads.js';
+import { moveFocus } from '../scripts/spatial.js';
+
+const $ = id => document.getElementById(id), clamp = (v, a, b) => Math.min(b, Math.max(a, v)), dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
+const video = $('src'), out = $('out'), hud = $('hud'), ox = out.getContext('2d', { alpha: false }), hx = hud.getContext('2d');
+const frame = document.createElement('canvas'), fx = frame.getContext('2d', { alpha: false });
+const small = document.createElement('canvas'), sx = small.getContext('2d', { alpha: false });
+const handC = document.createElement('canvas'), hcx = handC.getContext('2d', { alpha: false });
+let W, H, U, R, seg, flow, hands, stream, running = false, hudInVideo = true;
+const MAX = 3, MIN_S = .35, MAX_S = 2.6;
+let mode = 'free', game = null, menuOpen = false;
+let strs, sound = null, making = null, lastDraw = 0;
+let objs = [], active = null, tracks = [], lastUse = 0, hudA = 0, want = null, segAt = 0, segCost = 60, turn = 0, lastHint = '';
+
+// ---- renk skalası: ekranda çizilen geçişle seçilen renk aynı tablodan gelir
+const STOPS = [[0, '#ffffff'], [.07, '#ffffff'], [.13, '#111111'], [.2, '#111111'], [.26, '#ff2438'], [.36, '#ff7a00'], [.46, '#ffd000'], [.57, '#1fc24a'], [.67, '#00c4c8'], [.78, '#1e6bff'], [.89, '#7a2cff'], [1, '#ff3cac']];
+const LUT = (() => { const c = document.createElement('canvas'); c.width = 256; c.height = 1; const x = c.getContext('2d'), g = x.createLinearGradient(0, 0, 256, 0); STOPS.forEach(s => g.addColorStop(...s)); x.fillStyle = g; x.fillRect(0, 0, 256, 1); return x.getImageData(0, 0, 256, 1).data; })();
+const colorAt = t => { const i = clamp(t * 255 | 0, 0, 255) * 4; return [LUT[i], LUT[i + 1], LUT[i + 2]]; };
+const linear = c => c.map(v => (v / 255) ** 2.2);
+const sToT = s => Math.log(s / MIN_S) / Math.log(MAX_S / MIN_S), tToS = t => { const s = MIN_S * (MAX_S / MIN_S) ** t; return Math.abs(s - 1) < .05 ? 1 : s; };
+const strip = k => ({ x: k === 'color' ? W - U * .15 : U * .04, y: H * .2, w: U * .11, h: H * .48 });
+
+function hint(t) { if (t !== lastHint) { lastHint = t; $('hint').firstElementChild.textContent = t; $('hint').style.visibility = t ? '' : 'hidden'; } }
+let toastUntil = 0; const toast = t => { hint(t); toastUntil = performance.now() + 2600; };
+
+// ---- başlatma
+const shell = $('cam'), first = shell.dataset.game;   // sayfanın oyunu; televizyon sayfasında boştur, seçim ekranıyla açılır
+$('go').onclick = async () => {
+  const go = $('go'), msg = $('msg'); go.disabled = true; msg.textContent = 'Kamera izni isteniyor…';
+  try { sound ??= new Sound(); sound.ctx.resume(); } catch (e) { console.warn(e); }   // ses ancak dokunuşla açılabilir
+  try { stream = await openCamera(); }
+  catch (e) {
+    go.disabled = false;
+    msg.textContent = e.name === 'NotFoundError' ? 'Bu cihazda kamera bulunamadı. Kameralı bir telefon, tablet ya da bilgisayarla dene.' : e.name === 'NotReadableError' ? 'Kamerayı başka bir uygulama kullanıyor. Onu kapatıp tekrar dene.'
+      : 'Kamera açılamadı. Tarayıcının adres çubuğundan kameraya izin ver. Bağlantıyı bir uygulamanın içinde açtıysan Safari ya da Chrome’da aç.';
+    return;
+  }
+  video.srcObject = stream; await video.play().catch(() => {});
+  $('bar').hidden = false; msg.textContent = 'El takibi yükleniyor (ilk seferde 19 MB)…';
+  try { hands ??= await loadHands(p => { $('bar').firstElementChild.style.width = p * 100 + '%'; if (p >= 1) msg.textContent = 'Hazırlanıyor…'; }); }
+  catch (e) { console.error(e); stopCamera(); go.disabled = false; $('bar').hidden = true; msg.textContent = 'El takibi yüklenemedi. Bağlantını kontrol edip tekrar dene.'; return; }
+  shell.hidden = false; document.body.classList.add('oyunda'); msg.textContent = ''; $('bar').hidden = true; go.disabled = false;
+  setup(); play(first || 'pop'); if (!first) menu(true); running = true; lastT = -1; requestAnimationFrame(tick);
+};
+function openCamera() {
+  const md = navigator.mediaDevices; if (!md) throw new Error('kamera yok');
+  return md.getUserMedia({ video: { facingMode: 'user', width: { ideal: 1280 }, height: { ideal: 720 }, frameRate: { ideal: 30 } } });
+}
+function stopCamera() { stream?.getTracks().forEach(t => t.stop()); stream = null; video.srcObject = null; micAsked = false; }
+// Oyundan çıkınca kamera kapanır. İçeride başka oyuna geçildiyse onun sayfasına gidilir.
+function exit() {
+  if (rec) { rec.m.stop(); return; }
+  running = false; game?.stop(); stopCamera(); menuOpen = false; $('menu').hidden = true; $('cursor').hidden = true; shell.hidden = true; document.body.classList.remove('oyunda');
+  if (document.fullscreenElement) document.exitFullscreen();
+  if (first && mode !== first) location.href = ROOT + 'oyun/' + shell.dataset.slugs.split(' ').find(s => s.startsWith(mode + ':')).split(':')[1] + '/'; else $('go').focus();
+}
+$('exit').onclick = exit;
+if (document.fullscreenEnabled) { $('full').hidden = false; $('full').onclick = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); }   // tam ekran reklam da görünebilsin diye yalnızca oyun değil, bütün sayfa
+
+function setup() {
+  const k = Math.min(1, 1280 / Math.max(video.videoWidth, video.videoHeight)), even = v => Math.round(v * k / 2) * 2;
+  W = even(video.videoWidth); H = even(video.videoHeight); U = Math.min(W, H);
+  for (const c of [frame, out, hud]) { c.width = W; c.height = H; }
+  const q = 480 / Math.max(W, H); small.width = W * q; small.height = H * q; handC.width = W / 3; handC.height = H / 3;
+  seg = null; flow = new Flow(W, H); strs = new Strings(U, Math.hypot(W, H), sound); clearAll(); if (R) paintReady(); if (game) play(mode); layout();
+}
+// Nesne boyama yalnızca "Tel ve boya" açılınca hazırlanır; öbür oyunlar 6 MB daha az indirir.
+let segModel = null;
+function paintReady() {
+  R ??= new Renderer(); R.resize(W, H);
+  segModel ??= loadObjects().catch(e => { console.error(e); segModel = null; toast('Nesne tanıma yüklenemedi. Tel çizmeye devam edebilirsin.'); });
+  const w = W, h = H; segModel.then(m => { if (m && w === W && h === H) seg = new Segmenter(m, W, H); });
+}
+function layout() { if (!W) return; const s = Math.min(innerWidth / W, innerHeight / H); $('stage').style.width = W * s + 'px'; $('stage').style.height = H * s + 'px'; }
+addEventListener('resize', layout);
+function clearAll() { objs.forEach(o => R.gl.deleteTexture(o.tex)); objs = []; strs.list = []; strs.sparks = []; making = null; active = null; want = null; hudA = 0; }
+
+// ---- kare döngüsü
+let lastT = -1;
+function tick() {
+  if (!running) return; requestAnimationFrame(tick);
+  if (video.readyState < 2 || video.currentTime === lastT) return; lastT = video.currentTime;
+  const rot = Math.abs(video.videoWidth / video.videoHeight - W / H) > .02; if (rot && !rec) setup();
+  const now = performance.now(), dt = Math.min(.25, (now - lastDraw) / 1000); lastDraw = now;
+  fx.setTransform(-1, 0, 0, 1, W, 0); fx.drawImage(video, 0, 0, W, H);   // ayna görüntüsü
+  if (mode !== 'free') { playGame(now, dt); return; }
+  if (objs.length) { flow.feed(frame); objs.forEach(o => shift(o, flow.move(o))); } else flow.cur = flow.prev = null;
+  // Yanlışlıkla seçilip hiç değiştirilmeyen nesneler takip yükü olmasın.
+  if (now - lastUse > 7000) for (const o of [...objs]) if (!o.color && o.scaleTo === 1) drop(o);
+  const due = want || (objs.length && now - segAt > Math.max(70, segCost * 2.2));
+  if (!due || tracks.length) trackHands(now);
+  if (menuOpen) { for (const t of tracks) { t.aim = t.size = t.grab = null; t.pinch = t.dwell = 0; } making = null; }
+  drawHands(); if (!menuOpen) gestures(now);
+  if (due) segment(now);
+  for (const o of objs) {
+    const a = 1 - Math.exp(-dt * 10); o.scale += (o.scaleTo - o.scale) * a; if (Math.abs(o.scale - o.scaleTo) < .003) o.scale = o.scaleTo;
+    if (o.color) { o.amt += (1 - o.amt) * a; o.tint = o.tint.map((v, i) => v + (o.color[i] - v) * a); }
+    o.glow = Math.max(0, o.glow - dt * 1.1); o.ax = o.cx; o.ay = o.cy * .5 + o.b.y1 * .5;
+  }
+  if (R) { R.render(frame, handC, objs); ox.drawImage(R.canvas, 0, 0); } else ox.drawImage(frame, 0, 0); strs.draw(ox, now, dt, hudA > .3 ? active : null); drawHud(now, dt); finishFrame(now);
+}
+function finishFrame(now) {
+  if (hudInVideo) ox.drawImage(hud, 0, 0);
+  if (rec) signature();
+  if (rec) $('time').textContent = clock(now - rec.t0);
+  handButtons(now);
+}
+// Paylaşılan videolarda sitenin adı görünür.
+function signature() { ox.font = `700 ${U * .036}px Rubik,system-ui,sans-serif`; ox.textAlign = 'right'; ox.textBaseline = 'alphabetic'; ox.lineJoin = 'round'; ox.lineWidth = U * .008; ox.strokeStyle = '#1c1430'; ox.strokeText(SITE.name, W - U * .03, H - U * .03); ox.fillStyle = '#ffcb2e'; ox.fillText(SITE.name, W - U * .03, H - U * .03); }
+const clock = ms => { const s = ms / 1000 | 0; return (s / 60 | 0) + ':' + String(s % 60).padStart(2, '0'); };
+
+// ---- oyunlar
+function playGame(now, dt) {
+  trackHands(now); for (const t of tracks) { t.aim = t.size = t.grab = null; t.onStrip = t.busy = false; }
+  if (!menuOpen) game.update(Math.min(dt, .12), tracks);
+  ox.drawImage(frame, 0, 0); game.draw(ox, dt); drawHud(now, dt); $('again2').hidden = !game.over || menuOpen; finishFrame(now);
+}
+function play(id) {
+  game?.stop(); mode = id; menu(false); clearAll(); tracks = []; toastUntil = 0; game = id === 'free' ? null : new Game(id, W, H, sound); if (!game) { try { paintReady(); } catch (e) { console.error(e); toast('Bu cihazda nesne boyama çalışmıyor, tel çizebilirsin.'); } } $('clear').style.visibility = game ? 'hidden' : ''; $('again2').hidden = true;
+}
+function menu(open) {
+  menuOpen = open; if (open) { toastUntil = 0; hint(''); game?.stop(); } $('menu').hidden = !open; $('games').textContent = open ? 'Kapat' : 'Oyunlar'; if (!open) return;
+  requestAnimationFrame(() => $('g-' + mode)?.focus());
+  $('list').replaceChildren(...GAMES.map(g => {
+    const b = document.createElement('button'), i = document.createElement('img'), n = document.createElement('b'), h = document.createElement('span'); b.dataset.h = ''; b.id = 'g-' + g.id; if (g.id === mode) b.setAttribute('aria-current', 'true');
+    i.src = sprite(g.icon).toDataURL(); i.alt = ''; n.textContent = g.name; const r = Game.best(g.id); h.textContent = g.how + (r ? `. Rekorun ${r}` : ''); b.append(i, n, h); b.onclick = () => next(g.id); return b;
+  }));
+}
+$('games').onclick = () => menu(!menuOpen); $('replay').onclick = () => next(mode); $('other').onclick = () => menu(true);
+// Yeni oyuna geçiş: reklam varsa yalnızca burada, oyun durmuşken çıkar.
+let switching = false;
+async function next(id) {
+  if (switching) return; switching = true;
+  try { if (!rec) await adBetweenGames({ pause() { running = false; sound?.ctx.suspend(); }, resume() { sound?.ctx.resume(); if (stream && !running) { running = true; lastT = -1; requestAnimationFrame(tick); } } }); }
+  finally { switching = false; }
+  if (stream) play(id);
+}
+// Klavye ve televizyon kumandası: oklarla gez, Enter ile seç, Geri ile çık.
+addEventListener('keydown', e => {
+  if (shell.hidden) return;
+  const back = e.key === 'Escape' || e.key === 'GoBack' || e.key === 'BrowserBack' || e.keyCode === 10009 || e.keyCode === 461;   // Tizen ve webOS geri tuşları
+  if (back) { e.preventDefault(); if (!$('done').hidden) $('again').click(); else if (menuOpen && first) menu(false); else if (!menuOpen && !first) menu(true); else exit(); }
+  else if (moveFocus(e.key, !$('done').hidden ? $('done') : menuOpen ? $('stage') : shell)) e.preventDefault();
+});
+// Düğmeler havadan da basılır: parmak ucu düğmenin üstünde bekleyince tıklanır.
+let press = { el: null, t: 0 };
+function handButtons(now) {
+  const r = out.getBoundingClientRect(), cur = $('cursor'); let el = null, tip = null;
+  for (const t of tracks) { const p = { x: r.left + t.l[8].x / W * r.width, y: r.top + t.l[8].y / H * r.height }, e = document.elementFromPoint(p.x, p.y)?.closest('[data-h]'); tip ||= p; if (e) { el = e; tip = p; break; } }
+  cur.hidden = !(menuOpen || el) || !tip; if (tip) cur.style.transform = `translate(${tip.x}px,${tip.y}px)`;
+  if (el !== press.el) { press.el?.style.removeProperty('--p'); press = { el, t: now }; return; }
+  if (!el) return; const need = el.id === 'games' ? 1500 : 1100, p = (now - press.t) / need; el.style.setProperty('--p', Math.min(1, p));
+  if (p >= 1) { el.style.removeProperty('--p'); press = { el, t: now + 1500 }; el.click(); }
+}
+
+// ---- nesneler
+function shift(o, [dx, dy]) { o.roi.x += dx; o.roi.y += dy; o.cx += dx; o.cy += dy; o.seed.x += dx; o.seed.y += dy; o.b.x0 += dx; o.b.x1 += dx; o.b.y0 += dy; o.b.y1 += dy; }
+const avoid = (x, y) => tracks.some(t => t.busy && t.bones.some(([a, b, r]) => segDist({ x: x * W, y: y * H }, a, b) < r * 1.3));
+const segDist = (p, a, b) => { const dx = b.x - a.x, dy = b.y - a.y, t = clamp(((p.x - a.x) * dx + (p.y - a.y) * dy) / (dx * dx + dy * dy || 1), 0, 1); return Math.hypot(p.x - a.x - t * dx, p.y - a.y - t * dy); };
+const objBox = (b, cx = (b.x0 + b.x1) / 2, cy = (b.y0 + b.y1) / 2) => seg.box(cx, cy, Math.max(U * .3, Math.max((b.x1 - b.x0) * W, (b.y1 - b.y0) * H) * 1.6));
+function segment(now) {
+  const t = performance.now(); segAt = now;
+  if (want) {
+    const p = want; want = null; if (!seg) { toast('Nesne tanıma yükleniyor, birazdan tekrar dene.'); return; } let r = seg.run(frame, seg.box(p.x, p.y, U), p, avoid);
+    if (r?.cut) r = seg.run(frame, { x: 0, y: 0, w: 1, h: 1 }, r.seed, avoid) || r;
+    else if (r) r = seg.run(frame, objBox(r.b), r.seed, avoid) || r;
+    if (!r || r.area > .5 || r.area < .0008) { toast('Nesneyi ayıramadım. Biraz yaklaştırıp ortasını göster.'); return; }
+    const same = objs.find(o => Segmenter.hit(o, r.seed.x, r.seed.y)); if (same) { focus(same, now); return; }
+    if (objs.length >= MAX) drop(objs[0]);
+    const o = { tex: R.tex(), scale: 1, scaleTo: 1, amt: 0, tint: linear(r.rgb), color: null, colorT: null, glow: 1, miss: 0, area0: r.area, rgb0: r.rgb };
+    apply(o, r); o.lum = r.lum; objs.push(o); focus(o, now); navigator.vibrate?.(30);
+  } else {
+    const o = objs[turn++ % objs.length];
+    // Pencere nesnenin olduğu yerde kalır; nesne kenara dayanırsa büyür.
+    const r = seg.run(frame, o.cut ? { x: 0, y: 0, w: 1, h: 1 } : objBox(o.b), o.seed, avoid), k = r ? r.area / o.area0 : 0;
+    const dc = r ? Math.hypot(...r.rgb.map((v, i) => v - o.rgb0[i])) : 999;
+    if (r && k > .45 && k < 2.1 && dc < 70) { apply(o, r); o.miss = 0; o.area0 += (r.area - o.area0) * .12; o.rgb0 = o.rgb0.map((v, i) => v + (r.rgb[i] - v) * .1); o.lum += (r.lum - o.lum) * .1; }
+    else if (++o.miss > 14) { drop(o); toast('Nesne görüntüden çıktı.'); }
+  }
+  segCost += (performance.now() - t - segCost) * .3;
+}
+const drop = o => { objs = objs.filter(x => x !== o); R.gl.deleteTexture(o.tex); if (active === o) active = null; };
+function apply(o, r) { Object.assign(o, { roi: r.roi, comp: r.comp, area: r.area, cx: r.cx, cy: r.cy, seed: r.seed, b: r.b, pts: r.pts, cut: r.cut }); R.setMask(o.tex, r.mask, r.n); }
+function focus(o, now) { active = o; if (!o.string) o.glow = 1.6; lastUse = now; }
+const objAt = p => objs.findLast(o => Segmenter.hit(o, o.ax + (p.x / W - o.ax) / o.scale, o.ay + (p.y / H - o.ay) / o.scale));
+const strAt = p => strs.list.findLast(s => lineDist(s, p) < U * .035);
+function pick(p, now) { const o = strAt(p) || objAt(p); if (o) focus(o, now); else want = { x: clamp(p.x / W, .01, .99), y: clamp(p.y / H, .01, .99) }; }
+function setColor(t, now) { active.colorT = t; active.css = colorAt(t); active.color = linear(active.css); lastUse = now; }
+function setSize(t, now) { active.scaleTo = tToS(clamp(t, 0, 1)); lastUse = now; }
+function onStrip(p) {
+  if (!active || hudA < .4) return null;
+  for (const k of ['color', 'size']) { const s = strip(k), m = U * .035; if (p.x > s.x - m && p.x < s.x + s.w + m && p.y > s.y - m && p.y < s.y + s.h + m) return [k, clamp((p.y - s.y) / s.h, 0, 1)]; }
+  return null;
+}
+function useStrip([k, t], now) { k === 'color' ? setColor(t, now) : setSize(1 - t, now); }
+
+// ---- eller
+function trackHands(now) {
+  sx.drawImage(frame, 0, 0, small.width, small.height);
+  const found = hands.detectForVideo(small, now).landmarks.map(l => l.map(p => ({ x: p.x * W, y: p.y * H }))), next = [];
+  for (const l of found) {
+    let t = tracks.filter(t => !next.includes(t)).sort((a, b) => dist(a.l[9], l[9]) - dist(b.l[9], l[9]))[0];
+    if (!t || dist(t.l[9], l[9]) > U * (game ? .7 : .3)) t = { l, dwell: 0, pinch: 0, size: null, cool: 0 };
+    else t.l = l.map((p, i) => { if (game) return p; const q = t.l[i], a = clamp(dist(p, q) / (U * .03), .3, 1); return { x: q.x + (p.x - q.x) * a, y: q.y + (p.y - q.y) * a }; });
+    t.seen = now; next.push(t);
+  }
+  // Hızlı savuruşta el bir iki kare kaybolabilir; oyunda iz hemen silinmez.
+  if (game) for (const t of tracks) if (!next.includes(t) && next.length < 2 && now - t.seen < 180) next.push(t);
+  tracks = next;
+  for (const t of tracks) {
+    const l = t.l, ext = (tip, pip) => dist(l[tip], l[0]) > dist(l[pip], l[0]) * 1.1;
+    t.hs = Math.max(dist(l[0], l[9]), dist(l[5], l[17]) * 1.3); t.gap = dist(l[4], l[8]) / t.hs;
+    t.index = ext(8, 6); t.point = t.index && [[12, 10], [16, 14], [20, 18]].filter(a => ext(...a)).length <= 1;
+    t.closed = t.gap < (t.closed ? .42 : .28) && dist(l[8], l[5]) > .3 * t.hs; t.mid = { x: (l[4].x + l[8].x) / 2, y: (l[4].y + l[8].y) / 2 };
+    const r = t.hs * .13, chain = a => a.slice(1).map((j, i) => [l[a[i]], l[j], r]);
+    t.bones = [...chain([5, 6, 7, 8]), ...(t.size || t.closed ? chain([2, 3, 4]) : [])];
+  }
+}
+// İşaret eden parmak nesnenin üstünden geçerken boyanmasın diye ayrı bir maske.
+function drawHands() {
+  const k = handC.width / W; hcx.fillStyle = '#000'; hcx.fillRect(0, 0, handC.width, handC.height); hcx.lineCap = 'round'; hcx.strokeStyle = '#fff';
+  for (const t of tracks) if (t.busy) for (const [a, b, r] of t.bones) { hcx.lineWidth = r * 2 * k; hcx.beginPath(); hcx.moveTo(a.x * k, a.y * k); hcx.lineTo(b.x * k, b.y * k); hcx.stroke(); }
+}
+function gestures(now) {
+  // Uçtan tutma, sonra iki elle tel çekme; ikisi de tek elle boyutlandırmadan önce gelir.
+  for (const t of tracks) {
+    if (t.closed && !t.was && !making) { t.grab = strs.end(t.mid); }
+    if (!t.closed || (t.grab && !strs.list.includes(t.grab.s))) t.grab = null;
+    if (t.grab) { t.grab.s[t.grab.k] = { ...t.mid }; }
+    t.was = t.closed;
+  }
+  const free = tracks.filter(t => t.closed && !t.grab);
+  if (free.length === 2) {
+    for (const t of free) if (t.size) { if (active) active.scaleTo = t.size.from; t.size = null; }
+    making ||= { hands: free }; making.a = { ...free[0].mid }; making.b = { ...free[1].mid }; making.seen = now;
+  } else if (making && (tracks.length === 2 || now - making.seen > 350)) {
+    if (dist(making.a, making.b) > U * .14) { const s = strs.add(making.a, making.b); strs.pluck(s, .5, .4, now); }
+    making = null; for (const t of tracks) t.cool = now + 500;
+  }
+  // Boş parmak ucu telin üstünden geçince çalar.
+  for (const t of tracks) for (const i of [8, 12]) { const p = t.l[i], k = 'p' + i; if (t[k] && !t.closed && !t.size && dist(p, t[k]) < U * .4) strs.touch(t[k], p, now); t[k] = { ...p }; }
+  for (const t of tracks) {
+    const l = t.l, tip = l[8]; t.busy = t.point || !!t.size; t.onStrip = false;
+    if (making || t.grab) { t.aim = null; t.dwell = t.pinch = 0; continue; }
+    if (t.size) {                                           // iki parmak arası boyut
+      const s = t.size; if (Math.abs(t.gap - s.ref) > .07) { s.ref = t.gap; s.still = now; if (t.gap > .42) s.opened = true; }
+      setSize((t.gap - .15) / 1.0, now);
+      if (s.opened && now - s.still > 900) { t.size = null; t.cool = now + 900; toast('Boyut sabitlendi.'); }
+      continue;
+    }
+    if (t.closed && active && hudA > .4 && now > t.cool && !onStrip(tip)) { t.pinch ||= now; if (now - t.pinch > 260) { t.size = { ref: t.gap, still: now, opened: false, from: active.scaleTo }; t.dwell = 0; } continue; }
+    t.pinch = 0; if (t.closed) { t.dwell = 0; t.aim = null; continue; }
+    if (!t.index) { t.dwell = 0; t.aim = null; continue; }
+    const s = onStrip(tip); if (s) { useStrip(s, now); t.onStrip = true; t.busy = true; t.dwell = 0; t.aim = null; continue; }
+    if (!t.point || now < t.cool) { t.dwell = 0; t.aim = null; continue; }
+    // Nişan noktası parmak ucunun biraz ilerisindedir; uçta olsaydı model parmağı seçerdi.
+    const d = dist(l[6], tip) || 1, ahead = t.hs * .32, a = { x: tip.x + (tip.x - l[6].x) / d * ahead, y: tip.y + (tip.y - l[6].y) / d * ahead };
+    const inside = a.x > 0 && a.y > 0 && a.x < W && a.y < H;
+    if (!inside) { t.aim = null; t.dwell = 0; continue; }
+    if (!t.aim || dist(a, t.from) > U * .055) { t.from = a; t.dwell = now; } t.aim = a;
+    if (t.dwell > 0 && now - t.dwell > 800 && !want) { const s = strAt(tip); s ? focus(s, now) : pick(a, now); t.dwell = now + 1200; t.from = a; }
+  }
+}
+
+// ---- dokunma: aynı işler ekrana dokunarak da yapılır
+{
+  let down = null; const at = e => { const r = hud.getBoundingClientRect(); return { x: (e.clientX - r.left) / r.width * W, y: (e.clientY - r.top) / r.height * H }; };
+  const st = $('stage');
+  st.addEventListener('pointerdown', e => { if (game || e.target.closest('button')) return; const p = at(e), s = onStrip(p); down = { s }; st.setPointerCapture(e.pointerId); if (s) useStrip(s, performance.now()); });
+  st.addEventListener('pointermove', e => { if (down?.s) { const b = strip(down.s[0]); useStrip([down.s[0], clamp((at(e).y - b.y) / b.h, 0, 1)], performance.now()); } });
+  st.addEventListener('pointerup', e => { if (down && !down.s) pick(at(e), performance.now()); down = null; });
+  st.addEventListener('pointercancel', () => { down = null; });
+}
+
+// ---- skalalar ve göstergeler
+const BONES = [[0, 1], [1, 2], [2, 3], [3, 4], [0, 5], [5, 6], [6, 7], [7, 8], [5, 9], [9, 10], [10, 11], [11, 12], [9, 13], [13, 14], [14, 15], [15, 16], [13, 17], [17, 18], [18, 19], [19, 20], [0, 17]];
+function drawHud(now, dt) {
+  const x = hx; x.clearRect(0, 0, W, H); const show = active && now - lastUse < 7000; hudA += ((show ? 1 : 0) - hudA) * (1 - Math.exp(-dt * 7));
+  if (active && hudA > .02) {
+    const usingSize = tracks.some(t => t.size);
+    for (const k of ['color', 'size']) {
+      const s = strip(k), off = (1 - hudA) * U * .2 * (k === 'color' ? 1 : -1), X = s.x + off, r = s.w / 2; x.globalAlpha = hudA; x.lineWidth = U * .008; x.strokeStyle = '#fff';
+      if (k === 'color') { const g = x.createLinearGradient(0, s.y, 0, s.y + s.h); STOPS.forEach(a => g.addColorStop(...a)); x.fillStyle = g; x.beginPath(); x.roundRect(X, s.y, s.w, s.h, r); x.fill(); x.stroke(); }
+      else { x.fillStyle = '#0d0a16a0'; x.beginPath(); x.roundRect(X, s.y, s.w, s.h, r); x.fill(); x.stroke(); x.fillStyle = '#fff'; x.beginPath(); x.moveTo(X + r, s.y + s.h - r); x.lineTo(X + s.w * .22, s.y + r * 1.1); x.quadraticCurveTo(X + r, s.y + r * .5, X + s.w * .78, s.y + r * 1.1); x.closePath(); x.globalAlpha = hudA * .45; x.fill(); x.globalAlpha = hudA; }
+      const t = k === 'color' ? active.colorT : 1 - sToT(active.scaleTo); if (t == null) continue;
+      const hot = k === 'size' ? usingSize || tracks.some(t => t.onStrip && t.l[8].x < W / 2) : tracks.some(t => t.onStrip && t.l[8].x > W / 2), y = s.y + t * s.h, kr = r * (hot ? 1.35 : 1.05);
+      x.beginPath(); x.arc(X + r, y, kr, 0, 7); x.fillStyle = k === 'color' ? `rgb(${colorAt(t)})` : '#ffcb2e'; x.fill(); x.lineWidth = U * .011; x.stroke();
+      if (k === 'size') label('%' + Math.round(active.scaleTo * 100), X + s.w + U * .05, y, 'left');
+    }
+    x.globalAlpha = 1;
+  }
+  x.lineCap = 'round';
+  for (const { l } of tracks) {
+    x.strokeStyle = '#28d23c'; x.lineWidth = U * .006; x.beginPath(); for (const [a, b] of BONES) { x.moveTo(l[a].x, l[a].y); x.lineTo(l[b].x, l[b].y); } x.stroke();
+    x.fillStyle = '#e0202a'; x.beginPath(); for (const p of l) { x.moveTo(p.x + U * .009, p.y); x.arc(p.x, p.y, U * .009, 0, 7); } x.fill();
+    x.strokeStyle = '#fff'; x.lineWidth = U * .004; for (const i of [4, 8]) { x.beginPath(); x.arc(l[i].x, l[i].y, U * .013, 0, 7); x.stroke(); }
+  }
+  if (making) { x.strokeStyle = '#fff'; x.lineWidth = U * .005; x.setLineDash([U * .012, U * .014]); x.beginPath(); x.moveTo(making.a.x, making.a.y); x.lineTo(making.b.x, making.b.y); x.stroke(); x.setLineDash([]); dot(making.a); dot(making.b); }
+  for (const t of tracks) {
+    const l = t.l; if (t.grab) { dot(t.mid); continue; }
+    if (t.size) { x.strokeStyle = '#ffcb2e'; x.lineWidth = U * .01; x.beginPath(); x.moveTo(l[4].x, l[4].y); x.lineTo(l[8].x, l[8].y); x.stroke(); dot(l[4]); dot(l[8]); if (active) label('%' + Math.round(active.scaleTo * 100), (l[4].x + l[8].x) / 2, (l[4].y + l[8].y) / 2 - U * .06, 'center'); }
+    else if (t.aim) {
+      const p = clamp((now - t.dwell) / 800, 0, 1), r = U * .042; dot(l[8]); x.lineWidth = U * .006; x.strokeStyle = '#ffffff99'; x.beginPath(); x.arc(t.aim.x, t.aim.y, r, 0, 7); x.stroke();
+      if (p > 0) { x.strokeStyle = '#ffcb2e'; x.lineWidth = U * .012; x.beginPath(); x.arc(t.aim.x, t.aim.y, r, -Math.PI / 2, -Math.PI / 2 + p * Math.PI * 2); x.stroke(); }
+    } else if (t.onStrip || t.closed && active) dot(l[8]);
+  }
+  hud.style.visibility = hudInVideo ? 'hidden' : '';
+  if (now > toastUntil) hint(game || rec || menuOpen ? '' : !objs.length && !strs.list.length ? ((now / 5000 | 0) % 2 ? 'Bir nesneyi işaret parmağınla göster ve bekle' : 'İki elinle çimdikle, ellerini ayır ve bırak: havada tel çiz') : active && now - lastUse < 7000 ? (active.color || active.scaleTo !== 1 ? '' : 'Sağdan rengini, soldan boyutunu parmağınla seç') : 'Parmağınla tellere vur; skala için nesneyi ya da teli göster');
+}
+function dot(p) { hx.fillStyle = '#ffcb2e'; hx.strokeStyle = '#fff'; hx.lineWidth = U * .006; hx.beginPath(); hx.arc(p.x, p.y, U * .015, 0, 7); hx.fill(); hx.stroke(); }
+function label(t, X, Y, al) { hx.font = `700 ${U * .045}px Rubik,system-ui,sans-serif`; hx.textAlign = al; hx.textBaseline = 'middle'; hx.lineJoin = 'round'; hx.lineWidth = U * .012; hx.strokeStyle = '#0d0a16'; hx.strokeText(t, X, Y); hx.fillStyle = '#fff'; hx.fillText(t, X, Y); hx.strokeStyle = '#fff'; }
+
+// ---- düğmeler ve kayıt
+$('clear').onclick = clearAll;
+$('hudbtn').onclick = e => { hudInVideo = !hudInVideo; e.currentTarget.setAttribute('aria-pressed', hudInVideo); e.currentTarget.textContent = hudInVideo ? 'Çizgiler videoda' : 'Çizgiler gizli'; toast(hudInVideo ? 'El çizgileri ve skala videoda da görünür.' : 'El çizgilerini ve skalayı yalnızca sen görürsün.'); };
+let rec = null, clip = null;
+let micAsked = false;
+// Mikrofon yalnızca ilk kayıtta istenir; izin verilmezse oyun sesiyle kaydedilir.
+async function askMic() {
+  if (micAsked) return; micAsked = true;
+  try { const m = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false } }); if (stream) m.getAudioTracks().forEach(t => stream.addTrack(t)); else m.getTracks().forEach(t => t.stop()); }
+  catch (e) { console.warn(e); }
+}
+$('rec').onclick = async () => {
+  if (rec) { rec.m.stop(); return; }
+  const type = ['video/mp4;codecs=avc1.42E01F,mp4a.40.2', 'video/mp4', 'video/webm;codecs=vp9,opus', 'video/webm'].find(t => window.MediaRecorder?.isTypeSupported(t));
+  if (!type || !out.captureStream) { toast('Bu tarayıcı video kaydını desteklemiyor.'); return; }
+  $('rec').disabled = true; await askMic(); $('rec').disabled = false; if (!stream || rec) return;
+  const s = out.captureStream(30), mic = stream.getAudioTracks(), au = sound?.mix(mic); (au?.tracks || mic).forEach(t => s.addTrack(t));
+  const m = new MediaRecorder(s, { mimeType: type, videoBitsPerSecond: 8e6 }), parts = [];
+  m.ondataavailable = e => { if (e.data.size) parts.push(e.data); };
+  m.onstop = () => { au?.end(); s.getVideoTracks().forEach(t => t.stop()); rec = null; $('rec').classList.remove('on'); $('rec').setAttribute('aria-label', 'Kaydı başlat'); $('time').hidden = true; finish(new Blob(parts, { type: type.split(';')[0] })); };
+  m.start(1000); rec = { m, t0: performance.now() }; $('rec').classList.add('on'); $('rec').setAttribute('aria-label', 'Kaydı bitir'); $('time').hidden = false;
+};
+function finish(blob) {
+  const ext = blob.type.includes('mp4') ? 'mp4' : 'webm', d = new Date(), z = v => String(v).padStart(2, '0');
+  clip = new File([blob], `${mode}-${d.getFullYear()}-${z(d.getMonth() + 1)}-${z(d.getDate())}-${z(d.getHours())}${z(d.getMinutes())}${z(d.getSeconds())}.${ext}`, { type: blob.type });
+  running = false; game?.stop(); $('play').src = URL.createObjectURL(clip); $('smsg').textContent = ''; $('done').hidden = false; $('play').play().catch(() => {});
+}
+$('save').onclick = async () => {
+  try { if (navigator.canShare?.({ files: [clip] })) { await navigator.share({ files: [clip] }); return; } } catch (e) { if (e.name === 'AbortError') return; }
+  const a = document.createElement('a'); a.href = $('play').src; a.download = clip.name; a.click(); $('smsg').textContent = 'Video indirildi.';
+};
+$('again').onclick = () => { $('play').pause(); URL.revokeObjectURL($('play').src); $('play').removeAttribute('src'); $('done').hidden = true; clip = null; running = true; lastUse = performance.now(); requestAnimationFrame(tick); };
+document.addEventListener('visibilitychange', () => { if (document.hidden) game?.stop(); if (document.hidden && rec) rec.m.stop(); else if (!document.hidden && stream) video.play().catch(() => {}); });
+// Test için iç durum.
+if (location.hostname === 'localhost') window.__app = { get objs() { return objs; }, get tracks() { return tracks; }, get active() { return active; }, get game() { return game; }, play, get strs() { return strs; }, get hands() { return hands; }, get segReady() { return !!seg; }, get segCost() { return segCost; }, strip, get W() { return W; }, get H() { return H; } };

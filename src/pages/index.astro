@@ -1,0 +1,33 @@
+---
+import Base from '../layouts/Base.astro'; import GameTile from '../components/GameTile.astro'; import AdSlot from '../components/AdSlot.astro';
+import { CATALOG, CATEGORIES } from '../data/catalog.js'; import { SITE } from '../config/site.js';
+const schema = { '@context': 'https://schema.org', '@type': 'WebSite', name: SITE.name, description: SITE.description, inLanguage: 'tr', ...(SITE.url && { url: SITE.url }) };
+---
+<Base schema={schema}>
+<main id="icerik">
+  <section class="hero"><div class="wrap">
+    <div class="say"><h1>{SITE.tagline}</h1><p>Kameranı aç, elini kaldır, oyna. Telefonda, tablette ve bilgisayarda çalışır. İndirme ve üyelik yok.</p>
+      <div class="go"><a class="btn" href="/oyun/balon-patlat/">Balon patlat</a><a class="btn light" href="#oyunlar">Bütün oyunlar</a></div></div>
+    <figure><canvas id="tanitim" role="img" aria-label="Çizilmiş bir el balonları patlatıyor"></canvas><figcaption>Fareni ya da parmağını gezdir, el seni izlesin. Patlayan: <b id="patlayan">0</b></figcaption></figure>
+  </div></section>
+  <div class="wrap" id="oyunlar">
+    {CATEGORIES.map((c, i) => <>
+      <section class="group" id={c.id}><h2>{c.name}</h2><p>{c.note}</p>
+        <ul class="tiles">{CATALOG.filter(g => g.category === c.id).map(g => <li><GameTile game={g} eager={i === 0} /></li>)}</ul></section>
+      {i === 0 && <AdSlot slot="home" />}
+    </>)}
+    <section class="tv"><div><h2>Televizyonun da oyun alanı olsun</h2><p>Kameralı bilgisayarını televizyona bağla, televizyon görünümünü aç. Oyunları elinle ya da ok tuşlarıyla seçersin.</p></div><a class="btn light" href="/tv/">Televizyon görünümü</a></section>
+  </div>
+</main>
+</Base>
+<script>import '../scripts/demo.js';</script>
+<style>
+.hero{background:var(--sun);padding-block:clamp(12px,3vw,36px) clamp(28px,4vw,52px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px 48px;align-items:center}
+.say p{font-size:19px;margin:16px 0 24px;max-width:36ch}.go{display:flex;flex-wrap:wrap;gap:12px}
+figure{margin:0}canvas{display:block;width:100%;height:clamp(230px,38vw,430px);background:#2a1f4a;border-radius:28px;touch-action:pan-y;cursor:none}
+figcaption{font-size:15px;margin-top:10px;font-weight:500}
+.group{padding-top:44px}.group>p{color:var(--mute)}
+.tv{margin-top:64px;background:#1e5fe0;color:#fff;border-radius:28px;padding:clamp(24px,4vw,44px);display:flex;flex-wrap:wrap;gap:22px 40px;align-items:center;justify-content:space-between}.tv p{margin-top:10px;max-width:56ch}
+@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.say p{margin:10px 0 18px}}
+</style>

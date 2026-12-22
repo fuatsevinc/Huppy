@@ -1,0 +1,4 @@
+---
+import Base from '../layouts/Base.astro'; import GameTile from '../components/GameTile.astro'; import { CATALOG } from '../data/catalog.js';
+---
+<Base title="Sayfa bulunamadı" noindex><main id="icerik" class="wrap page"><h1>Bu sayfa yok</h1><p style="margin-top:14px">Adres değişmiş olabilir. Şunlardan birini dene:</p><ul class="tiles">{CATALOG.slice(0, 4).map(g => <li><GameTile game={g} /></li>)}</ul></main></Base>

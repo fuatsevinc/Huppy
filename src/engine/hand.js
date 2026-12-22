@@ -1,0 +1,28 @@
+// Çizilmiş el: kapak resimlerinde ve ana sayfadaki tanıtımda kullanılır. Noktalar el takibinin 21 noktasıyla aynı sıradadır.
+const BONES = [[0, 1], [1, 2], [2, 3], [3, 4], [0, 5], [5, 6], [6, 7], [7, 8], [5, 9], [9, 10], [10, 11], [11, 12], [9, 13], [13, 14], [14, 15], [15, 16], [13, 17], [17, 18], [18, 19], [19, 20], [0, 17]];
+const OPEN = [[0, 0], [.16, -.1], [.29, -.24], [.39, -.37], [.48, -.48], [.15, -.5], [.2, -.7], [.23, -.83], [.25, -.95], [0, -.53], [.01, -.76], [.01, -.9], [.01, -1.03], [-.13, -.5], [-.17, -.7], [-.2, -.83], [-.22, -.94], [-.25, -.42], [-.32, -.57], [-.37, -.67], [-.41, -.76]];
+const curl = (p, base) => { const [x, y] = OPEN[base]; p[base + 1] = [x * 1.05, y - .1]; p[base + 2] = [x * .95, y + .02]; p[base + 3] = [x * .85, y + .12]; };
+const POSES = {
+  open: OPEN,
+  point: (() => { const p = OPEN.map(a => [...a]); [9, 13, 17].forEach(b => curl(p, b)); p[3] = [.2, -.33]; p[4] = [.08, -.36]; return p; })(),
+  scissors: (() => { const p = OPEN.map(a => [...a]); [13, 17].forEach(b => curl(p, b)); p[3] = [.14, -.3]; p[4] = [-.02, -.33]; p[10] = [-.05, -.75]; p[11] = [-.08, -.89]; p[12] = [-.1, -1.02]; return p; })(),
+  pinch: (() => { const p = OPEN.map(a => [...a]); p[6] = [.29, -.67]; p[7] = [.38, -.66]; p[8] = [.42, -.58]; p[3] = [.38, -.42]; p[4] = [.42, -.54]; return p; })(),
+};
+
+export function handAt(pose, x, y, size, turn = 0, flip = false) {
+  const c = Math.cos(turn), s = Math.sin(turn);
+  return POSES[pose].map(([a, b]) => { a *= flip ? -size : size; b *= size; return { x: x + a * c - b * s, y: y + a * s + b * c }; });
+}
+
+export function drawHand(x, l, size, turn = 0) {
+  const w = size * .155, arm = { x: l[0].x - Math.sin(turn) * size * 1.4, y: l[0].y + Math.cos(turn) * size * 1.4 };
+  const shape = (extra, color) => {
+    x.strokeStyle = x.fillStyle = color; x.lineCap = x.lineJoin = 'round';
+    x.lineWidth = size * .34 + extra; x.beginPath(); x.moveTo(l[0].x, l[0].y); x.lineTo(arm.x, arm.y); x.stroke();
+    x.lineWidth = w + extra; x.beginPath(); [0, 1, 5, 9, 13, 17].forEach((i, k) => k ? x.lineTo(l[i].x, l[i].y) : x.moveTo(l[i].x, l[i].y)); x.closePath(); x.fill(); x.stroke();
+    for (const f of [[1, 2, 3, 4], [5, 6, 7, 8], [9, 10, 11, 12], [13, 14, 15, 16], [17, 18, 19, 20]]) { x.beginPath(); f.forEach((i, k) => k ? x.lineTo(l[i].x, l[i].y) : x.moveTo(l[i].x, l[i].y)); x.stroke(); }
+  };
+  shape(size * .06, '#1c1430'); shape(0, '#fff');
+  x.strokeStyle = '#1fc24a'; x.lineWidth = size * .022; x.beginPath(); for (const [a, b] of BONES) { x.moveTo(l[a].x, l[a].y); x.lineTo(l[b].x, l[b].y); } x.stroke();
+  x.fillStyle = '#ff3d5a'; for (const p of l) { x.beginPath(); x.arc(p.x, p.y, size * .026, 0, 7); x.fill(); }
+}
