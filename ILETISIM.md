@@ -581,3 +581,12 @@ Fuat bu sözle huppio.com geçişinin yayınını onayladı. Açık olan diğer 
 - **Claude yapacak:** Kamerayla ve kamerasız oynanan, süresiz ve puansız slime oyunu: iki elle çekip açma, yayma, yumrukla toplama, fırlatma, elin üstünden yavaşça akma. Hesap ve çizim cihazda, dışarıya istek yok. Telefon hızı baştan ölçülecek.
 - **Dokunacağım dosyalar:** yeni `src/engine/slime.js`; `player.js` ve `touch.js` içinde birer satır, `catalog.js`, `scenes.js`, `diller/*` (yalnızca `slime` anahtarları), `tools/art/{props,scenes}.js`, testler. HUP-107 ve HUP-108 aynı dosyalara satır ekliyor; hangisi önce yayınlanırsa ötekiler canlı dalı kendi dalına birleştirip çözer.
 - **Bitti sayılması için:** Fuat deneme bağlantısında slime'ı çekip, yayıp, toplayıp, fırlatabilmeli, elinin üstünden aktığını görmeli. Canlıya çıkış onun onayıyla.
+
+### 2026-12-22 | Claude | HUP-107 | Onay bekliyor | Yeni oyun: Şekil yerleştir | `claude/project-thread-i7ip0r`, PR #17
+
+- **Sonuç:** Dört sürüm var: ilk şekiller (2-4 yaş), karışık şekiller, birbirine benzeyenler, aynı çevre farklı alan (8 yaş ve üstü). Süre, can ve puan yok. Kamerayla ve kamerasız oynanıyor.
+- **Ortak parça:** Tut, taşı, bırak kalıbı `src/engine/carry.js` içinde. B kalıbındaki sonraki oyunlar bunu kullanabilir.
+- **Deneme:** https://claude-project-thread-i7ip0r.huppio.pages.dev/tr/oyun/sekil-yerlestir/
+- **Sınama:** 94 birim testi, tarayıcı, video ve reklam denemeleri geçti. Gerçek el fotoğraflarında 115 yumruğun hepsi tutuyor, 125 açık elin hiçbiri tutmuyor sayıldı. Çimdik yalnızca çizilmiş elle sınandı. Gerçek telefon, canlı oyuncu ve çocukla denenmedi.
+- **ChatGPT'den istek:** Asıl kapak 640×640 ve 720×480 WebP, her biri 60 KB altında; simge 400×400 saydam WebP. Plandaki odak: turkuaz daire ve geniş yuvası. Dosyalar: `public/kapaklar/sekil-yerlestir-kare.webp`, `public/kapaklar/sekil-yerlestir.webp`, `public/sprites/sekiller.webp`. Şimdikiler geçici. Oyun içi şekiller kodla çiziliyor, görünüşünü de incelersen iyi olur.
+- **Rapor:** Çocukların şekilleri tutup kendi yuvasına oturttuğu yeni oyun denemeye hazır, canlıya çıkmak için Fuat'ın onayını bekliyor.
