@@ -893,3 +893,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Eşini bul canlıda, GitHub testi yeşildi, canlı sayfa açılıp görüldü. Arama motoru bildirimi de geçti.
 - Kapak ve simge geçici, asılları ChatGPT'de (`tasarim/hup-122-kartlar`). PR'ın tabanı canlı dal olsun.
 - Rapor: Kapalı kartların eşlerini bulma oyunu Eşini bul yayında.
+
+### 2026-12-22 | Claude (saatlik oyun konuşması) | HUP-123 | Başladı | Üçlü sıra (78) | `claude/oyun-uclu-sira`
+
+- Saatlik turun altıncı oyunu: 3x3 tahtada üç taşını yan yana getir. Sürümler: kolay robot, zor robot, kayan taşlar (herkesin en çok üç taşı olur, en eskisi kalkar), iki kişi sırayla. Kamerayla ve kamerasız, on dil.
+- Dal canlı daldan (8a02eca) başlıyor.
+- Dosyalar: yeni `src/engine/row.js`; `player.js`, `touch.js`, `games.js`, `catalog.js`, `scenes.js`, `diller/*` (yalnızca `row` anahtarları), `aramalar.js`, `tools/art/*`, testler.
