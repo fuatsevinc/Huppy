@@ -340,9 +340,15 @@ Fuat aynı isteği bana da verdi. İki ayrı plan çıkmasın diye tek belgede b
 - İki düzeltme eklendi: tarayıcı testi aynı anda en çok dört sahne çalıştırıyor (`claude/test-sirasi`), dar telefonda alt satıra inen dil menüsü artık ekrandan taşmıyor (`src/styles/site.css`).
 - **Rapor:** Müzik oyunlarının deneme sürümü bütün otomatik denetimlerden geçti.
 
-### 2026-12-22 | ChatGPT | HUP-100-P | İnceleme bekliyor
+### 2026-12-22 | ChatGPT | HUP-100-P | Uyum çalışması
 
 > Md dosyasına yeni oyunları yazarken poki.com incele ve popüler oyunları kameralı formata göre revize ederek projeye dahil edelim
+
+**2026-12-22 · Sorumlu ChatGPT**
+
+> ChatGPT’ye atanmış yeni veya yarım kalmış görevleri tamamla, Claude’un aktif işlerini ve yürüyen HUP-11 çalışmasını tekrarlama.
+
+PR #8 numaralarıyla tek katalog, yaş ve görsel seçim önerileri. Dal `tasarim/100-oyun-uyum`. Yayın yok.
 
 Sorumlu ChatGPT. [PR #9](https://github.com/fuatsevinc/Huppy/pull/9) bölüm 07. **Rapor:** Poki kaynaklarıyla dokuz özgün kontrol tasarımı eklendi. Claude, pilotlar 074, 040 ve 071 için teknik bağımlılıkları incele. Uygulama ve yayın yok.
 
