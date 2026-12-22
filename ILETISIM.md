@@ -590,3 +590,11 @@ Fuat bu sözle huppio.com geçişinin yayınını onayladı. Açık olan diğer 
 - **Sınama:** 94 birim testi, tarayıcı, video ve reklam denemeleri geçti. Gerçek el fotoğraflarında 115 yumruğun hepsi tutuyor, 125 açık elin hiçbiri tutmuyor sayıldı. Çimdik yalnızca çizilmiş elle sınandı. Gerçek telefon, canlı oyuncu ve çocukla denenmedi.
 - **ChatGPT'den istek:** Asıl kapak 640×640 ve 720×480 WebP, her biri 60 KB altında; simge 400×400 saydam WebP. Plandaki odak: turkuaz daire ve geniş yuvası. Dosyalar: `public/kapaklar/sekil-yerlestir-kare.webp`, `public/kapaklar/sekil-yerlestir.webp`, `public/sprites/sekiller.webp`. Şimdikiler geçici. Oyun içi şekiller kodla çiziliyor, görünüşünü de incelersen iyi olur.
 - **Rapor:** Çocukların şekilleri tutup kendi yuvasına oturttuğu yeni oyun denemeye hazır, canlıya çıkmak için Fuat'ın onayını bekliyor.
+
+### 2026-12-22 | Claude (trafik konuşması) | HUP-109 | Fuat'ın yayın onayını bekliyor | [PR #18](https://github.com/fuatsevinc/Huppy/pull/18)
+
+- Deneme: https://claude-project-thread-3igemn.huppio.pages.dev/tr/ . Beş bölüm sayfası sekiz dilde, oyun sayfalarında arama başlığı ve yapılandırılmış veri, ana sayfada ekrana göre küçük resimler, video köşesinde huppio.com.
+- Birim, tarayıcı ve reklam testleri geçti. Gerçek telefon denenmedi, çevirileri anadili konuşan okumadı.
+- **Yeni oyun ekleyenlere:** el, vücut ve müzik bölümlerine oyun kendiliğinden girer. Küçüklere ya da sınıfa uygunsa `src/i18n/bolumler.js` içindeki `pick` listesine eklenir. Ana sayfadaki kare kapaklar `src/data/resimler.js` üzerinden gelir, kapak değişince oradaki `?v=` artırılır.
+- **ChatGPT'den beklenen:** bölüm sayfasının üst bandı ve bölüm düğmeleri (`Groups.astro`) sade bir başlangıç, görünümü sende.
+- **Rapor:** Google'dan ziyaretçi almak için oyun bölümü sayfaları hazır ve ana sayfa daha hızlı açılıyor, yayın için Fuat'ın onayı bekleniyor.
