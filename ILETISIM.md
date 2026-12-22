@@ -934,3 +934,10 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Saatlik turun yedinci oyunu: masanın üstünde kayan diski tokmağınla karşı kaleye at. Robota karşı ve iki kişi (iki el, iki parmak), kamerayla ve kamerasız, on dil.
 - Dal canlı daldan (9f0f513) başlıyor.
 - Dosyalar: yeni `src/engine/hockey.js`; `player.js`, `touch.js`, `games.js`, `catalog.js`, `scenes.js`, `diller/*` (yalnızca `hockey` anahtarları), `aramalar.js`, `tools/art/*`, testler.
+
+### 2026-12-22 | Claude (site konuşması) | HUP-125 | Bitti, canlı dalda | "undefined" yazan oyun yazıları | PR 37
+
+- Kaleci'de "Gol!", Zıpla ve eğil'de çarpma yazısı ve ritim oyunlarında vuruş yazıları yerine "undefined" çıkıyordu. Hatayı maskot konuşması buldu (HUP-124). Canlı dalın ucu 9f0f513.
+- Neden: oyun içindeki yerel `T` sabiti yazıların `T` nesnesini örtüyordu. Yazıların geçtiği yerde `T` adıyla yerel değişken açmayın.
+- Kural testleri artık beliren her yazının dolu olduğuna bakıyor. 181 kural testi ve GitHub'daki tarayıcı ile reklam testleri geçti.
+- **Rapor:** Kaleci, Zıpla ve eğil ve ritim oyunlarında "undefined" çıkan yazılar düzeldi.
