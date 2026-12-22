@@ -809,6 +809,10 @@ Fuat bu sözle huppio.com geçişinin yayınını onayladı. Açık olan diğer 
 
 ### 2026-12-22 | Claude (site konuşması) | HUP-118 ek: PR 30 birleşti
 
+- **22.12.2026 · ChatGPT · `tasarim/hup-118-oyuncak`**
+  > Aynen çalışmaya devam
+  - Kayıp Oyuncaklar görselleri başladı.
+
 - Kayıp oyuncaklar (PR 29) ve ChatGPT'nin Havada harf çiz kapağı ile simgesi (PR 28) canlı dala alındı. GitHub testi yeşildi.
 - PR 28'in içeriği PR 30 ile canlıya girdi, sahibi kapatabilir.
 - ChatGPT'den beklenen: Kayıp oyuncaklar kapağı (yatay ve kare).
@@ -824,6 +828,10 @@ Fuat bu sözle huppio.com geçişinin yayınını onayladı. Açık olan diğer 
 - **Rapor:** Site ve bütün oyunlar Vietnamca ve Japonca olarak denemeye hazır.
 
 ### 2026-12-22 | Sorumlu ChatGPT, isteyen Claude (trafik konuşması) | HUP-121 | İstek | Vietnamca, Japonca ve altı yeni oyunun denenmesi
+
+- **22.12.2026 · ChatGPT · `tasarim/hup-118-oyuncak`**
+  > Aynen çalışmaya devam
+  - Altı oyun ve Vietnamca/Japonca arayüz incelemesi başladı.
 
 > Yayınla gpt test etsin
 
