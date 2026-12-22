@@ -18,6 +18,16 @@ async function run(name, script, lang = 'en') {
 const home = await run('ana-sayfa', `return JSON.stringify({ path: location.pathname, broken: [...document.images].filter(i => i.complete && !i.naturalWidth).length, bridge: !!window.huppioApp });`, 'tr');
 assert.deepEqual(home, { path: '/tr/index.html', broken: 0, bridge: true });
 
+// GECICI teşhis
+await run('kayit-teshis', `
+  const out = {}, c = document.createElement('canvas'); c.width = c.height = 320; document.body.append(c); const x = c.getContext('2d'); let n = 0; const iv = setInterval(() => { x.fillStyle = 'hsl(' + (n += 9) + ' 90% 50%)'; x.fillRect(0, 0, 320, 320); }, 33);
+  for (const type of ['video/mp4;codecs=avc1.42E01F,mp4a.40.2', 'video/mp4', 'video/webm;codecs=vp9,opus', 'video/webm']) for (const audio of [false, true]) for (const slice of [0, 1000]) {
+    if (!MediaRecorder.isTypeSupported(type)) { out[type] = 'yok'; continue; }
+    const s = c.captureStream(30); let ctx; if (audio) { ctx = new AudioContext(); const d = ctx.createMediaStreamDestination(), o = ctx.createOscillator(); o.connect(d); o.start(); s.addTrack(d.stream.getAudioTracks()[0]); }
+    const m = new MediaRecorder(s, { mimeType: type }); let size = 0; m.ondataavailable = e => size += e.data.size; const end = new Promise(r => { m.onstop = () => r('durdu'); m.onerror = e => r('hata ' + e.error); setTimeout(() => r('durmadı'), 12000); });
+    slice ? m.start(slice) : m.start(); await new Promise(r => setTimeout(r, 2500)); m.stop(); out[type + (audio ? ' ses:' + ctx.state : '') + ' ' + slice] = await end + ' ' + size;
+  }
+  clearInterval(iv); return JSON.stringify(out);`);
 // Oyun sayfası bir çerçevede açılır, böylece deneme betiği sayfa değişince kesilmez.
 const inGame = body => `
   const f = document.createElement('iframe'); f.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;border:0;z-index:99'; f.src = '/tr/oyun/balon-patlat/index.html'; document.body.append(f); await new Promise(r => f.onload = r);

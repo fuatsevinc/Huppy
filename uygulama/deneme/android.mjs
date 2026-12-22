@@ -42,6 +42,7 @@ try {
 
   adb('shell', 'input', 'keyevent', 'BACK'); await page.waitForSelector('#done', { state: 'hidden' });
   adb('shell', 'input', 'keyevent', 'BACK'); await page.waitForSelector('#cam', { state: 'hidden' }); step('geri tuşu videodan ve oyundan çıkardı');
+  await page.evaluate(async () => { const s = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user' } }); await new Promise(r => setTimeout(r, 3000)); s.getTracks().forEach(t => t.stop()); }); step('kamera izni ve görüntüsü geldi');
   await page.evaluate(() => document.getElementById('go').click()); await page.waitForSelector('#cam:not([hidden])', { timeout: 240000 }); await page.waitForFunction(() => window.__app.hands && window.__app.W > 0); await begin();
   await wait(8000); shot('kamerali-oyun'); assert.equal(await page.evaluate(() => window.__app.trouble), false); step('kamera ve el takibi internetsiz çalıştı');
   adb('shell', 'input', 'keyevent', 'BACK'); await page.waitForSelector('#cam', { state: 'hidden' });
