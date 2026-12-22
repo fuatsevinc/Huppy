@@ -118,6 +118,22 @@ const jobs = {
     }
     assert.deepEqual(bad, []); await p.context().close();
   },
+  async 'kamerasız: izin istenmez, model inmez, dokunarak, fareyle ve klavyeyle oynanır'() {
+    for (const [name, opt] of [['telefon', { viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true }], ['bilgisayar', { viewport: { width: 1280, height: 720 } }]]) {
+      const ctx = await browser.newContext(opt), p = await ctx.newPage(), got = []; p.on('pageerror', e => errors.push('kamerasız ' + e.message)); p.on('request', r => got.push(r.url()));
+      await p.addInitScript(() => { window.asked = 0; navigator.mediaDevices.getUserMedia = () => { window.asked++; return Promise.reject(new DOMException('', 'NotAllowedError')); }; });
+      await p.goto(URL_ + '/tr/oyun/tel-ve-boya/'); assert.equal(await p.locator('#go2').count(), 0, 'kamera isteyen oyunda düğme olmaz');
+      await p.goto(URL_ + '/tr/oyun/balon-patlat/'); await shot(p, `dokun-sayfa-${name}`); await p.click('#go2'); await p.waitForSelector('#cam:not([hidden])');
+      const hit = (x, y) => name === 'telefon' ? p.touchscreen.tap(x, y) : p.mouse.click(x, y);
+      await p.waitForFunction(() => window.__app.game.items.some(i => i.y < window.__app.H * .8), null, { timeout: 20000 });
+      for (let i = 0; i < 12 && !(await p.evaluate(() => window.__app.game.score)); i++) { const b = await p.evaluate(() => { const g = window.__app.game, r = document.getElementById('out').getBoundingClientRect(), i = g.items.toSorted((a, b) => a.y - b.y)[0]; return i && { x: r.left + i.x / g.W * r.width, y: r.top + i.y / g.H * r.height }; }); if (b) await hit(b.x, b.y); await p.waitForTimeout(120); }
+      assert.ok(await p.evaluate(() => window.__app.game.score > 0), name + ': balon patlamadı');
+      for (const id of ['catch', 'slice', 'ball', 'mole', 'pong', 'simon', 'rps', 'beat', 'drums', 'piano', 'wave', 'kick', 'keeper', 'dodge', 'fight']) { await p.evaluate(i => { window.__app.play(i); window.__app.game.wait = 0; }, id); await p.mouse.move(200, 420); await p.keyboard.down('ArrowRight'); await p.waitForTimeout(700); await p.keyboard.up('ArrowRight'); await hit(230, 400); await p.waitForTimeout(500); await shot(p, `dokun-${id}-${name}`); }
+      await p.evaluate(() => window.__app.play('dodge')); await p.keyboard.press('Escape'); await p.waitForURL('**/oyun/zipla-ve-egil/');
+      await p.click('#go2'); await p.click('#games'); await shot(p, `dokun-menu-${name}`); assert.equal(await p.locator('#list button').count(), 16);
+      assert.equal(await p.evaluate(() => window.asked), 0, 'kamera istendi'); assert.deepEqual(got.filter(u => /\.task|vision_|wasm/.test(u) || /^http/.test(u) && !u.startsWith(URL_)), []); await ctx.close();
+    }
+  },
   async 'telefon dönünce puan korunur'() {
     const p = await open('/tr/oyun/balon-patlat/'); await start(p); await hands(p); await p.waitForFunction(() => window.__app.game.t > 1, null, { timeout: 60000 });
     const [t, left] = await p.evaluate(() => { const g = window.__app.game, v = document.getElementById('src'), [w, h] = [v.videoWidth, v.videoHeight]; g.score = 37; Object.defineProperty(v, 'videoWidth', { get: () => h }); Object.defineProperty(v, 'videoHeight', { get: () => w }); return [g.t, g.left]; });

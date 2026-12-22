@@ -237,7 +237,7 @@ export function chart(song, level) {
 Object.assign(Game.prototype, {
   rings() { const { U, W, H } = this, wide = W > H, r = U * (wide ? .115 : .11); return this.set ||= [0, 1, 2, 3].map(i => ({ i, x: W * (wide ? .2 + i * .2 : .13 + i * .247), y: H * (wide ? .64 : .66), r, hit: 0, in: -9 })); },
   beat(dt, hands) {
-    const C = this.chart ||= chart(SONGS[this.mode.song], this.kind.id), S = SONGS[this.mode.song], R = this.rings(), T = this.t - C.fall - .4, ahead = .15, lag = .09;   // lag: kameranın ve el takibinin gecikmesi
+    const C = this.chart ||= chart(SONGS[this.mode.song], this.kind.id), S = SONGS[this.mode.song], R = this.rings(), T = this.t - C.fall - .4, ahead = .15, lag = this.touch ? .02 : .09;   // lag: kameranın ve el takibinin gecikmesi
     this.stars ||= (n => [n * .5, n * 1.1, n * 1.7].map(Math.round))(C.notes.filter(n => n.lane >= 0).length); this.T = T; const play = (f, at) => { try { f(Math.max(0, at)); } catch (e) { console.warn(e); } };
     // Eşlik ve oyuncuya düşmeyen notalar, kare hızından etkilenmesin diye az önceden sıraya konur.
     this.b8 ??= 0; for (let t; (t = this.b8 * C.beat / 2) < T + ahead && t < C.end - 1.2; this.b8++) { const i = this.b8, b = i / 2, bar = b / S.bar | 0, a = S.acc[bar]; if (t < T - .1) continue; play(at => { const s = this.sound; if (!s) return; if (i % 2 === 0) s.drum(b % S.bar === 0 || S.bar === 4 && b % 4 === 2 ? 'kick' : 'hat', b % S.bar === 0 ? .45 : .28, 'rock', at); if (a && a !== '-') { const c = chordNotes(a); if (b % S.bar === 0) s.note(hz(c[0] - 12), .55, 1.1, at); else if (i % 2 === 0) for (const m of c) s.note(hz(m), .16, .5, at); } }, t - T); }

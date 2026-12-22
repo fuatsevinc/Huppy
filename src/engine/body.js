@@ -55,7 +55,7 @@ Object.assign(Game.prototype, {
     // Oyun sürerken en az bir ayak görünmeli; yoksa puan ve can tahminle değişirdi.
     this.lost = standing ? 0 : (this.lost || 0) + dt;
     if (this.base) { const was = this.ask; this.ask = this.lost > .7 ? seen ? T.bodyFeet : T.bodyLost : ''; if (was && !this.ask) this.hold(1); if (standing && this.wait > 0) this.measure(b, .1); return !!standing; }
-    const { W, H } = this, head = seen && b[0].y > H * .03, feet = seen && b[27].v > .4 && b[28].v > .4 && Math.max(b[27].y, b[28].y) < H * .985, x = seen ? mid(b[23], b[24]).x : 0;
+    if (this.touch) { this.measure(b, 1); return true; } const { W, H } = this, head = seen && b[0].y > H * .03, feet = seen && b[27].v > .4 && b[28].v > .4 && Math.max(b[27].y, b[28].y) < H * .985, x = seen ? mid(b[23], b[24]).x : 0;
     this.ask = !seen ? T.bodyFront : !feet ? T.bodyFeet : !head ? T.bodyHead : x < W * .25 ? T.bodyRight : x > W * .75 ? T.bodyLeft : Math.max(b[27].y, b[28].y) - b[0].y < H * .3 ? T.bodyNear : T.bodyGood;
     this.held = this.ask === T.bodyGood ? (this.held || 0) + dt : 0; if (this.held > .8) { this.measure(b, 1); this.ask = ''; } return false;
   },

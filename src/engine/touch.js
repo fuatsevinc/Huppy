@@ -1,0 +1,99 @@
+// Kamerasız oynama: parmak, fare ve klavye, kameranın vereceği el ve beden noktalarına çevrilir. Oyunların kuralları değişmez.
+import { bodyAt, drawBody } from './body.js';
+import { handAt } from './hand.js';
+const TAU = Math.PI * 2, clamp = (v, a, b) => Math.min(b, Math.max(a, v)), RPS = { taş: 'point', kağıt: 'open', makas: 'scissors' };
+
+// Çalgı tutmak, poz vermek ve odadaki nesneleri boyamak kamerasız olmaz; bu listede olmayan oyunlarda düğme çıkmaz.
+export const TOUCH = new Set(['catch', 'pop', 'slice', 'ball', 'mole', 'pong', 'simon', 'rps', 'beat', 'drums', 'piano', 'wave', 'kick', 'keeper', 'dodge', 'fight']);
+// Farenin basmadan da el sayıldığı oyunlar. Ötekilerde tıklamak gerekir, yoksa üstünden geçmek vuruş olurdu.
+const HOVER = new Set(['catch', 'slice', 'ball', 'pong', 'kick', 'keeper']);
+const ARROWS = { ArrowUp: [0, -1], ArrowDown: [0, 1], ArrowLeft: [-1, 0], ArrowRight: [1, 0], w: [0, -1], s: [0, 1], a: [-1, 0], d: [1, 0] };
+// Sayı tuşlarıyla doğrudan vurulan yerler.
+const spots = g => ({ simon: () => g.pads(), mole: () => g.holes().map(h => ({ x: h.x, y: h.y - h.r * .5 })), piano: () => g.keys().map(k => ({ x: k.x + k.w / 2, y: k.y + k.h / 2 })), drums: () => g.drumSet(), beat: () => g.rings(), rps: () => g.choices() })[g.id]?.() || [];
+
+export class Touch {
+  constructor() { this.clear(); }
+  // Yeni oyun, menü ya da duraklama: basılı kalan hiçbir şey sonrakine taşınmaz.
+  clear() { this.points = new Map(); this.held = new Set(); this.taps = []; this.cur = null; this.x = null; this.prev = null; this.side = 1; this.lane = 0; this.up = null; this.down = 0; this.last = null; this.pick = 'taş'; }
+
+  // ---- parmak ve fare. x, y oyun pikselidir.
+  press(id, x, y, mouse = false) { this.cur = null; this.points.set(id, { ...this.points.get(id), x, y, x0: x, y0: y, mouse, on: true, fresh: true, track: null, gone: false, swiped: false }); }
+  move(id, x, y, mouse = false) { const p = this.points.get(id); if (p) Object.assign(p, { x, y }); else if (mouse) { this.cur = null; this.points.set(id, { x, y, mouse, on: false }); } }
+  release(id) { const p = this.points.get(id); if (!p) return; if (p.on && !p.swiped) p.tapped = true; p.on = false; if (!p.mouse) p.gone = true; }
+  leave(id) { const p = this.points.get(id); if (p) { p.on = false; p.gone = true; } }
+
+  // ---- klavye ve kumanda. Döndürdüğü true, tuşu oyunun kullandığını söyler.
+  key(k, down, g) {
+    if (k.length === 1) k = k.toLowerCase(); const arrow = ARROWS[k], hit = k === ' ' || k === 'Enter', n = '1234567890'.indexOf(k);
+    if (!down) { this.held.delete(k); if (hit && this.cur) this.cur.on = false; return !!arrow || hit; }
+    if (arrow) { if (g.id === 'dodge' && !this.held.has(k)) this.act(...arrow); else if (g.id !== 'dodge') this.cur ||= { x: g.W / 2, y: g.H * (g.id === 'ball' || g.id === 'kick' ? .8 : .55) }; this.held.add(k); return true; }
+    if (hit) { if (g.id === 'dodge') { if (!this.held.has(k)) this.act(0, -1); } else if (!this.held.has(k)) { this.cur ||= { x: g.W / 2, y: g.H * .55 }; Object.assign(this.cur, { on: true, fresh: true, track: null }); } this.held.add(k); return true; }
+    if (n >= 0) { const s = spots(g)[n]; if (!s) return false; if (!this.held.has(k)) { this.held.add(k); this.taps.push({ x: s.x, y: s.y }); } return true; }
+    return false;
+  }
+  // Zıpla ve eğil oyununun hareketleri.
+  act(dx, dy) { if (dx) this.lane = dx; else (dy < 0 ? this.want = 'up' : this.down = .7); }
+
+  // Bu karede etkin olan bütün noktalar. Bir kareden kısa dokunuş da bir kez sayılır.
+  active(g, dt) {
+    const c = this.cur; if (c) { const v = Math.min(g.W, g.H) * 1.3 * dt; for (const k of this.held) { const a = ARROWS[k]; if (a) { c.x = clamp(c.x + a[0] * v, 0, g.W); c.y = clamp(c.y + a[1] * v, 0, g.H); } } }
+    const all = [...this.points.values(), ...(c ? [c] : [])], out = all.filter(p => p.on || p.fresh || HOVER.has(g.id) && !p.gone);
+    for (const p of all) p.hit = p.fresh, p.fresh = false; for (const [id, p] of this.points) if (p.gone) this.points.delete(id);
+    return out;
+  }
+  hands(g, dt) {
+    const U = Math.min(g.W, g.H), hs = U * .13, at = (t, x, y) => { t.l = Array.from({ length: 21 }, () => ({ x, y, z: 0 })); if (g.id === 'wave') t.l[4].x += hs; t.hs = hs; return t; };
+    const pts = this.active(g, dt), taps = this.taps.map(p => ({ ...p, hit: true })); this.taps = [];
+    if (g.id === 'rps') { for (const p of [...pts, ...taps]) if (p.hit) for (const c of g.choices()) if (Math.hypot(p.x - c.x, p.y - c.y) < c.r * 1.25) this.pick = c.n; const t = this.fist ||= {}; t.l = handAt(RPS[this.pick], g.W / 2, g.H * 2, U * .3); t.hs = U * .3; return [t]; }
+    return [...pts, ...taps].map(p => {
+      const t = p.track ||= { tap: p.hit }; let { x, y } = p; if (!p.hit) t.tap = false;
+      // Topa dokunan parmak nereye basarsa bassın topu alttan iter.
+      const b = g.id === 'ball' && g.items[0]; if (b && Math.hypot(x - b.x, y - b.y) < b.r * 1.5) { x = b.x + clamp(x - b.x, -b.r * .5, b.r * .5); y = b.y + b.r * .8; }
+      return at(t, x, y);
+    });
+  }
+
+  // ---- çizilmiş oyuncu: ayakta durur, eli ya da ayağı basılan yere uzanır
+  body(g, dt) {
+    const { W, H } = g, S = Math.min(H * .66, W * .95), hipY = H * .9 - S * .585, k = 1 - Math.exp(-dt * 14); this.S = S; this.x ??= W / 2; let p, jump = false;
+    if (g.id === 'dodge') {
+      for (const q of this.points.values()) { const dx = q.x - q.x0, dy = q.y - q.y0; if (q.on && !q.swiped && Math.hypot(dx, dy) > Math.min(W, H) * .06) { q.swiped = true; Math.abs(dx) > Math.abs(dy) ? this.act(Math.sign(dx), 0) : this.act(0, dy); } else if (q.tapped) this.act(0, -1); q.tapped = false; }
+      this.active(g, dt); if (g.wait > 0) { this.want = null; this.down = 0; this.lane = 0; } if (this.want && this.up == null) this.up = 0; this.want = null;
+      if (this.up != null && (this.up += dt) > .55) this.up = null; this.down = this.held.has('ArrowDown') || this.held.has('s') ? .15 : Math.max(0, this.down - dt); this.low = (this.low || 0) + ((this.down > 0 ? 1 : 0) - (this.low || 0)) * k;
+      this.x += (W / 2 + this.lane * Math.min(W * .22, S * .4) - this.x) * k; const lift = this.up == null ? 0 : Math.sin(this.up / .55 * Math.PI) * S * .17, air = lift > 0;
+      p = bodyAt(air ? { ar: 100, fr: 120, al: 100, fl: 120, tr: 14, sr: -6, tl: 14, sl: -6 } : {}, this.x, hipY - lift + this.low * S * .22, S);
+      if (this.low > .05 && !air) for (const s of [1, -1]) reach(p, s, true, this.x + s * S * .1, hipY + S * .55, S);
+    } else {
+      const [a] = this.active(g, dt).sort((a, b) => b.hit - a.hit), pads = g.pads_ || []; let leg = g.id === 'kick', hit = a?.hit;
+      if (a && g.id === 'fight') leg = !!pads.toSorted((m, n) => Math.hypot(m.x - a.x, m.y - a.y) - Math.hypot(n.x - a.x, n.y - a.y))[0]?.foot; else if (a && g.id === 'keeper') leg = a.y > hipY + S * .1;
+      if (a && Math.abs(a.x - this.x) > S * .05) this.side = Math.sign(a.x - this.x);
+      if (a && g.id !== 'fight') this.x += (clamp(a.x - this.side * S * (leg ? .13 : .25), S * .2, W - S * .2) - this.x) * k; else if (g.id === 'fight') this.x = W / 2;
+      p = bodyAt({ ar: 28, fr: 40, al: 28, fl: 40 }, this.x, hipY, S); if (a) reach(p, this.side, leg, a.x, g.id === 'kick' ? clamp(a.y, hipY - S * .1, hipY + S * .585) : a.y, S);
+      // Yumruk kısa bir vuruştur: elin duruşundan hedefe giden yol öbür hedefleri vurmaz.
+      if (g.id === 'fight' && (hit || !a && this.was)) { jump = true; if (hit) this.prev = p.map(q => ({ ...q, y: q.y + S * .08 })); else this.prev = null; } this.was = !!a;
+    }
+    const b = { p, prev: jump ? this.prev || p : this.prev || p }; this.prev = p; return b;
+  }
+
+  // ---- çizim
+  drawPlayer(x, p, S) {
+    drawBody(x, p, S, { fill: '#ffcb2e', bones: false }); const { x: X, y: Y } = p[0], r = S * .075; x.fillStyle = x.strokeStyle = '#1c1430'; x.lineWidth = r * .16; x.lineCap = 'round';
+    for (const s of [-1, 1]) { x.beginPath(); x.arc(X + s * r * .36, Y - r * .1, r * .13, 0, TAU); x.fill(); } x.beginPath(); x.arc(X, Y + r * .1, r * .42, .35, Math.PI - .35); x.stroke();
+  }
+  drawPoints(x, tracks, U) { for (const t of tracks) { const p = t.l[8]; for (const [c, w] of [['#1c1430', .014], ['#ffcb2e', .008]]) { x.strokeStyle = c; x.lineWidth = U * w; x.beginPath(); x.arc(p.x, p.y, U * .032, 0, TAU); x.stroke(); } }
+    const c = this.cur; if (c) for (const [k, w] of [['#1c1430', .016], ['#fff', .009]]) { x.strokeStyle = k; x.lineWidth = U * w; x.beginPath(); x.moveTo(c.x - U * .045, c.y); x.lineTo(c.x + U * .045, c.y); x.moveTo(c.x, c.y - U * .045); x.lineTo(c.x, c.y + U * .045); x.stroke(); } }
+}
+
+// Kolu ya da bacağı hedefe uzatır; yakınsa dirsek ya da diz dışa kırılır.
+function reach(p, side, leg, x, y, S) {
+  const o = side > 0 ? 0 : 1, a = p[(leg ? 23 : 11) + o], L = S * (leg ? .55 : .41), dx = x - a.x, dy = y - a.y, d = Math.hypot(dx, dy) || 1, out = Math.sqrt(Math.max(0, L * L - d * d)) / 2, s = Math.sign(dy) * side || side;
+  p[(leg ? 25 : 13) + o] = { x: a.x + dx / 2 + dy / d * out * s, y: a.y + dy / 2 - dx / d * out * s, v: 1 };
+  if (leg) { p[27 + o] = { x: x - side * S * .03, y: y - S * .02, v: 1 }; p[29 + o] = { x: x - side * S * .04, y, v: 1 }; p[31 + o] = { x: x + side * S * .03, y, v: 1 }; }
+  else { p[15 + o] = { x: x - dx / d * S * .05, y: y - dy / d * S * .05, v: 1 }; p[17 + o] = p[19 + o] = p[21 + o] = { x, y, v: 1 }; }
+}
+
+// Kameranın yerine geçen zemin. Bir kez çizilir.
+export function backdrop(x, W, H) {
+  const g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#3a1c8f'); g.addColorStop(.6, '#6a35d8'); g.addColorStop(1, '#2b1670'); x.setTransform(1, 0, 0, 1, 0, 0); x.fillStyle = g; x.fillRect(0, 0, W, H);
+  const U = Math.min(W, H); for (const [a, b, r] of [[.12, .2, .22], [.85, .12, .16], [.7, .55, .3], [.2, .72, .2], [.95, .85, .24]]) { x.fillStyle = '#ffffff0d'; x.beginPath(); x.arc(W * a, H * b, U * r, 0, TAU); x.fill(); }
+}

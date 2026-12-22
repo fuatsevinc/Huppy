@@ -47,7 +47,7 @@ Object.assign(Game.prototype, {
       let on = false, cross = false, speed = 0, vy = 0; for (const k of TIPS) { const p = h.p[k], q = h.l[k], up = p.y - q.y; if (inside(a, q, q)) { on = true; vy = Math.max(vy, -up / dt / this.U); } if (inside(a, p, q) && !(down && up > Math.abs(q.x - p.x) * .7)) { cross = true; speed = Math.max(speed, Math.hypot(q.x - p.x, q.y - p.y) / dt / this.U); } }
       // Sınırda titreyen parmak yeniden vurmuş sayılmasın diye alan, el çıktıktan sonra 0,12 saniye daha dolu kalır.
       const key = h.id + '/' + ai, was = this.clock - (seen.get(key) ?? -9) < .12 + dt, again = on && was && vy > .9 && (this.vys[key] || 0) < .1; if (on) seen.set(key, this.clock); this.vys[key] = vy;
-      if (!h.fresh && (cross && !was || again) && this.clock > (a.cool || 0)) { a.cool = this.clock + .1; hits.push([a, clamp(speed / 3, .35, 1), h]); }
+      if (!h.fresh && (cross && !was || again) && this.clock > (a.cool || 0)) { a.cool = this.clock + .1; hits.push([a, h.tap ? .7 : clamp(speed / 3, .35, 1), h]); }
     });
     return hits;
   },
@@ -126,7 +126,7 @@ Object.assign(Game.prototype, {
   mole(dt, hands) {
     const A = this.holes(), hard = 1 + this.t / 35; this.next -= dt;
     if (this.next <= 0) { this.next = rnd(.5, .9) / hard; const f = A.filter(a => !a.life && a.up < .05); if (f.length) { const a = f[Math.random() * f.length | 0]; a.bad = Math.random() < .2; a.gold = !a.bad && Math.random() < .1; a.life = rnd(1.1, 1.6) / hard; a.hitT = 0; } }
-    const hits = this.strikes(hands, A, dt, (a, p, q) => seg({ x: a.x, y: a.y - a.r * .5 }, p, q) < a.r * .9);
+    const hits = this.strikes(hands, A, dt, (a, p, q) => seg({ x: a.x, y: a.y - a.r * .5 }, p, q) < a.r * (this.touch ? 1.2 : .9));
     for (const a of A) { if (a.life > 0) a.life = Math.max(0, a.life - dt); a.up += ((a.life > 0 ? 1 : 0) - a.up) * (1 - Math.exp(-dt * 14)); a.hitT = Math.max(0, (a.hitT || 0) - dt); }
     for (const [a] of hits) if (a.life > 0 && a.up > .35) { a.life = 0; a.hitT = .35; const y = a.y - a.r * .6; if (a.bad) { this.gain(-3, a.x, y); this.series = 0; this.flash = 1; this.shake = .3; this.say('miss'); } else { this.gain(a.gold ? 5 : 1, a.x, y); this.burst(a.x, y, a.gold ? '#ffcb2e' : '#c98a52', 18); this.streak(a.x, y); this.say(a.gold ? 'star' : 'pop', .5); } }
   },
@@ -168,10 +168,12 @@ Object.assign(Game.prototype, {
     const all = ['taş', 'kağıt', 'makas'], foe = all[Math.random() * 3 | 0], d = (all.indexOf(mine) - all.indexOf(foe) + 3) % 3; R.mine = mine; R.foe = foe; R.won = d === 1; R.res = T.rpsResult[d];
     if (d === 1) { this.gain(1, this.W * .3, this.H * .3); this.burst(this.W * .3, this.H * .42, '#ffcb2e', 40, 1.2); this.say('star'); } else if (d === 2) this.lose(1.8);
   },
+  // Kamerasız oynarken dokunulan üç seçenek.
+  choices() { const { U, W, H } = this; return ['taş', 'kağıt', 'makas'].map((n, i) => ({ n, x: W / 2 + (i - 1) * U * .25, y: H * .84, r: U * .1 })); },
   rpsDraw(x) {
-    const { U, W, H } = this, R = this.r; if (this.wait > 0 || !R || this.over) return; const s = U * .3, put = (n, X, t) => { x.drawImage(sticker(n), X - s * .6, H * .4 - s * .6, s * 1.2, s * 1.2); this.label(x, t, X, H * .4 + s * .66, U * .05); };
+    const { U, W, H } = this, R = this.r; if (this.over) return; if (this.touch) for (const c of this.choices()) { x.fillStyle = R?.live === c.n ? '#ffcb2e' : '#ffffff40'; x.strokeStyle = '#fff'; x.lineWidth = U * .008; x.beginPath(); x.arc(c.x, c.y, c.r, 0, TAU); x.fill(); x.stroke(); x.drawImage(sprite(c.n), c.x - c.r * .8, c.y - c.r * .8, c.r * 1.6, c.r * 1.6); } if (this.wait > 0 || !R) return; const s = U * .3, put = (n, X, t) => { x.drawImage(sticker(n), X - s * .6, H * .4 - s * .6, s * 1.2, s * 1.2); this.label(x, t, X, H * .4 + s * .66, U * .05); };
     if (R.res) { put(R.mine, W * .27, T.you); put(R.foe, W * .73, T.computer); this.label(x, R.res, W / 2, H * .68, U * .1, R.won ? '#ffcb2e' : '#fff'); }
-    else { this.label(x, T.rpsCount[R.beat], W / 2, H * .3, U * .13, '#ffcb2e'); if (R.live) { const q = U * .13; x.drawImage(sprite(R.live), W / 2 - q / 2, H * .72 - q / 2, q, q); } }
+    else { this.label(x, T.rpsCount[R.beat], W / 2, H * .3, U * .13, '#ffcb2e'); if (R.live && !this.touch) { const q = U * .13; x.drawImage(sprite(R.live), W / 2 - q / 2, H * .72 - q / 2, q, q); } }
   },
 });
 const CYM = new Set(['crash', 'ride', 'hat']), DRUM = { kick: '#e5263c', snare: '#1e7bff', tom1: '#ff8a14', tom2: '#1fc24a', floor: '#7a3cff' }, KEYC = ['#ff3d5a', '#ff8a14', '#ffd000', '#1fc24a', '#00c4c8', '#1e6bff', '#a03cff'];
