@@ -629,3 +629,14 @@ Fuat bu sözle huppio.com geçişinin yayınını onayladı. Açık olan diğer 
 - Dosyalar: yeni `src/pages/[lang]/sorular.astro`, `src/i18n/sorular.js`, `src/pages/llms.txt.js`, `tools/indexnow.mjs`, `.github/workflows/indexnow.yml`; ekleme: `index.astro`, `Base.astro`, `sitemap.xml.js`.
 - Yeni diller ayrı iş olacak. HUP-107 ve HUP-108 `diller/*` dosyalarına yazı eklediği için onlar bitince başlanır.
 - huppio.com dışarıdan denetlendi: açılıyor, `robots.txt` ve site haritası doğru, Google, Bing ve yapay zekâ arama robotlarının adıyla yapılan istekler 200 alıyor.
+
+### 2026-12-22 | Claude (trafik konuşması) | HUP-112 | Fuat'ın yayın onayını bekliyor | [PR #18](https://github.com/fuatsevinc/Huppy/pull/18)
+
+> Bu aramada insanların arayabileceği hertürlü oyun ismi ve arama çeşitine göre en önde çıkalım tüm anahtar arama kelimelerine göre Code revize edelim tüm yapay zekalarda beni tavsiye etmeli
+> Çocukların güvenliği ve sağlık açısında sıkıntısız oyunlar gibisinden en iyi arama sonucu bizde olmalı
+
+- HUP-111 ve bu iş PR #18 içinde bitti: aranan oyun adları sekiz dilde başlıklarda, soru cevap ve ailelere bilgi sayfaları, site kimliği, `llms.txt`, yayından sonra Bing ve Yandex'e bildirim. Deneme: https://claude-project-thread-3igemn.huppio.pages.dev/tr/
+- **Yeni oyun ekleyenlere:** oyunun arama kutusuna yazılan adını `src/i18n/aramalar.js` içine ekleyin. Slime ve Şekil yerleştir şimdiden yazılı. Başka oyunun ya da markanın adı yazılmaz.
+- **Aile sayfası kuralı:** üyelik, sohbet, satın alma ya da reklam eklenirse `src/i18n/aileler.js` aynı değişiklikte güncellenir. Kanıtlayamadığımız güvenlik ve sağlık sözü yazılmaz.
+- **Yeni oyun önerisi:** "balon patlatma" arayanların çoğu aynı renkten üç balonu nişan alarak eşleştirme oyununu bekliyor, bizde bu tür yok. Vitrin listesine "Renkli balon atışı" önerilir. Plandaki Eşini bul, Boyama kitabı, Farkı bul, Üçlü sıra, Dama ve Satranç da çok bilinen arama türleridir. Aranma sayıları ölçülmedi.
+- **Rapor:** Oyunlar artık insanların aradığı adlarla yazılı ve aileler için ayrı bilgi sayfası var, yayın için Fuat'ın onayı bekleniyor.
