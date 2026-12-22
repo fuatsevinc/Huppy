@@ -1,6 +1,7 @@
 // Gerçek tarayıcı denemesi: sahte kamera, gerçek el takibi dosyaları, sonra çizilmiş eller.
 // Önce "npm run build". Çalıştırma: npm run test:tarayici. Tek deneme: node tests/browser.mjs kumanda
 import assert from 'node:assert/strict';
+import { AsyncLocalStorage } from 'node:async_hooks';
 import { preview } from 'astro';
 import { chromium } from 'playwright';
 import { CATALOG } from '../src/data/catalog.js';
@@ -13,6 +14,9 @@ const srv = await preview({ root: new URL('..', import.meta.url).pathname, serve
 const URL_ = `http://localhost:${srv.port}`, SHOTS = process.env.SHOTS;
 const browser = await chromium.launch({ args: ['--use-fake-device-for-media-stream', '--use-fake-ui-for-media-stream', '--autoplay-policy=no-user-gesture-required'] });
 const errors = [];
+// Her deneme açtığı sayfaları bitince bırakır. Açık kalan bir oyun sayfası çizmeyi ve el takibini sürdürür, sonraki denemeleri yavaşlatır.
+const mine = new AsyncLocalStorage(), newContext = browser.newContext.bind(browser);
+browser.newContext = async o => { const ctx = await newContext(o); mine.getStore()?.push(ctx); return ctx; };
 async function open(path, size = { width: 1280, height: 720 }) {
   const ctx = await browser.newContext({ viewport: size, permissions: ['camera', 'microphone'] }), p = await ctx.newPage(); p.outside = []; await ctx.route(u => /^http/.test(u.href) && !u.href.startsWith(URL_), r => r.fulfill({ body: '' }));
   p.on('pageerror', e => errors.push(path + ' ' + e.message)); p.on('request', r => { if (/^http/.test(r.url()) && !r.url().startsWith(URL_)) p.outside.push(r.url()); });
@@ -194,7 +198,9 @@ const queue = Object.entries(jobs).filter(([n]) => n.includes(process.argv[2] ||
 await Promise.all(Array.from({ length: 2 }, async () => {
   for (let job; (job = queue.shift());) {
     const [n, f] = job;
-    try { await f(); console.log('✓ ' + n); } catch (e) { bad++; console.log('✗ ' + n + '\n  ' + e.message.split('\n').slice(0, 20).join('\n  ')); }
+    const opened = [];
+    try { await mine.run(opened, f); console.log('✓ ' + n); } catch (e) { bad++; console.log('✗ ' + n + '\n  ' + e.message.split('\n').slice(0, 20).join('\n  ')); }
+    await Promise.all(opened.map(c => c.close().catch(() => {})));
   }
 }));
 if (errors.length) { bad++; console.log('Sayfa hataları:\n' + [...new Set(errors)].join('\n')); }
