@@ -317,7 +317,7 @@ export function paint(ctx, id, time, target) {
     case 'seek': {
       const o=t<.35?0:Math.min(1,(t-.35)*5), door=26*(1-.75*o);
       box('#fff',36,3,28,24,5); draw('ayi',50,15,21); box('#1f7a70',24,32,52,52,3); if(o) draw('ayi',50,59,44+4*Math.sin(Math.max(0,t-.55)*12)*(t>.55?1:0));
-      box('#2fc4b2',24,32,door,52,3); box('#2fc4b2',76-door,32,door,52,3); draw('ordek',13,82,24,.06*Math.sin(p*Math.PI*2)); draw('araba',88,84,24); if(t>.55) spark(50,59,(t-.55)*50);
+      box('#2fc4b2',24,32,door,52,3); box('#2fc4b2',76-door,32,door,52,3); draw('ordek',13,82,24,.06*sin(a)); draw('araba',88,84,24); if(t>.55) spark(50,59,(t-.55)*50);
       break;
     }
     case 'trace': {
