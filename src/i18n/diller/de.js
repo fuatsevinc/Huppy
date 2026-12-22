@@ -67,6 +67,7 @@ export default {
       hockey: 'Zieh deinen Schläger und schieß den Puck ins andere Tor',
       color: 'Wähle eine Farbe und tippe auf die Stelle zum Ausmalen',
       rooms: 'Setze in jedes farbige Zimmer einen Roboter',
+      count: 'Zähle die Dinge und tippe auf so viele Finger',
       simon: 'Tippe die Farben in derselben Reihenfolge an',
       rps: 'Tippe auf Stein, Papier oder Schere',
       beat: 'Tippe auf den Ring, wenn die Kugel ankommt',
@@ -97,6 +98,7 @@ export default {
     songs: { jingle: 'Jingle Bells', nese: 'Ode an die Freude', yildiz: 'Funkel, funkel, kleiner Stern', saints: 'When the Saints', elise: 'Für Elise', turk: 'Türkischer Marsch', cancan: 'Cancan', jacques: 'Bruder Jakob' },
     alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZÄÖÜ',
     versions: {
+      count: { bes: '1 bis 5: 3–4 Jahre', on: '1 bis 10: 5–6 Jahre', topla: 'Plus', cikar: 'Minus' },
       rooms: { minik: 'Leicht: 2–4 Jahre', kolay: 'Leicht: 5–7 Jahre', zor: 'Schwer: über 7', usta: 'Profi' },
       color: { hayvan: 'Tiere', tasit: 'Fahrzeuge', doga: 'Natur', sayi: 'Malen nach Zahlen' },
       hockey: { kolay: 'Leichter Roboter', zor: 'Schwerer Roboter', cift: 'Zwei Pucks', iki: 'Zu zweit' },
@@ -310,6 +312,12 @@ export default {
       about: 'Das Spielfeld besteht aus farbigen Zimmern, in jedem wohnt ein Roboter. Die Kleinen füllen nur die Zimmer; Größere setzen in jede Zeile und Spalte genau einen Roboter, und Roboter berühren sich nie. Ist alles fertig, heben die Roboter ab und du fängst sie mit den Händen.',
       steps: ['Wähle die Variante für dein Alter.', 'Halte den Finger kurz über ein Feld, dann fliegt ein Roboter hin. Ohne Kamera reicht ein Tippen.', 'Ab 5 Jahren hat jede Zeile, Spalte und Farbe genau einen Roboter, und Roboter berühren sich auch schräg nicht.', 'Sind alle Zimmer voll, fliegen die Roboter los. Berühre alle, bevor die Zeit um ist.'],
       tips: ['Fang mit dem kleinsten Zimmer an, dort gibt es am wenigsten Möglichkeiten.', 'Auf ein Feld mit Kreuz kommt kein Roboter.', 'In der schweren Variante setzt du mit der Kreuz-Taste eigene Zeichen.', 'Du kommst nicht weiter? Tippe auf die Glühbirne, dann leuchtet ein richtiges Feld.'],
+    },
+    count: {
+      name: 'Wie viele Finger?', how: 'Zähle, was du siehst, und zeige so viele Finger',
+      about: 'Der Roboter zeigt dir Äpfel, Enten und Autos. Zähle sie und halte so viele Finger hoch. Die Kamera zählt die Finger an beiden Händen, und der Roboter sagt dir, welche Zahl er sieht. Eine falsche Zahl beendet das Spiel nicht, und es gibt keine Uhr. Größere Kinder lösen Plus- und Minusaufgaben mit den Fingern.',
+      steps: ['Wähle die Variante für dein Alter.', 'Zähle die Dinge auf der weißen Karte.', 'Halte so viele Finger hoch und die Hand kurz still. Ohne Kamera tippst du auf die gezeichneten Finger.', 'Stimmt die Zahl, hüpfen die Dinge nacheinander und werden gezählt. Es gibt zehn Aufgaben.'],
+      tips: ['Drehe die Handfläche zur Kamera und spreize die Finger.', 'Bei Zahlen über fünf zeigst du beide Hände zusammen.', 'Du kommst nicht weiter? Warte kurz, dann zählen sich die Dinge selbst.', 'Welche Finger du hochhältst, ist egal. Nur die Anzahl zählt.'],
     },
     simon: {
       name: 'Farben merken', how: 'Wiederhol die Farben in der gleichen Reihenfolge',

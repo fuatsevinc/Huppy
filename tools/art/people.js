@@ -6,7 +6,7 @@ export const SKIN = ['#ffc9a3', '#c98352', '#8a5233', '#f2b184'];
 const skin = c => mat(c, { roughness: .52, clearcoat: .25, clearcoatRoughness: .4, sheen: .3, sheenColor: '#ff9a7a', sheenRoughness: .5 });
 const cloth = c => mat(c, { roughness: .62, clearcoat: .1, sheen: .25, sheenColor: c, sheenRoughness: .5 });
 
-const CURLED = { point: [9, 13, 17], scissors: [13, 17] };
+const CURLED = { point: [9, 13, 17], scissors: [13, 17], three: [17] };
 export function hand(pose, x, y, s, turn = 0, flip = false, { tone = SKIN[0], sleeve = '#1e7bff', cuff = '#fff', z = 60 } = {}) {
   const l = handAt(pose, x, y, s, turn, flip), Z = Array(21).fill(0); Z[2] = .05; Z[3] = .1; Z[4] = .13; for (const b of CURLED[pose] || []) { Z[b + 1] = .13; Z[b + 2] = .22; Z[b + 3] = .16; } if (CURLED[pose]) { Z[3] = .2; Z[4] = .29; }
   const p = l.map((q, i) => V(q.x, q.y, z + Z[i] * s)), r = s * .083, F = [[1, 2, 3, 4], [5, 6, 7, 8], [9, 10, 11, 12], [13, 14, 15, 16], [17, 18, 19, 20]], palm = [];

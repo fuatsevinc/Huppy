@@ -67,6 +67,7 @@ export default {
       hockey: 'Trascina la tua manopola e manda il disco nell’altra porta',
       color: 'Scegli un colore e tocca dove vuoi colorare',
       rooms: 'Metti un robot in ogni stanza colorata',
+      count: 'Conta gli oggetti e tocca altrettante dita',
       simon: 'Tocca i colori nello stesso ordine',
       rps: 'Tocca sasso, carta o forbici',
       beat: 'Tocca l’anello quando arriva la pallina',
@@ -97,6 +98,7 @@ export default {
     songs: { jingle: 'Jingle Bells', nese: 'Inno alla gioia', yildiz: 'Brilla, brilla la stellina', saints: 'When the Saints', elise: 'Per Elisa', turk: 'Marcia turca', cancan: 'Can-can', jacques: 'Fra Martino' },
     alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
     versions: {
+      count: { bes: 'Da 1 a 5: 3–4 anni', on: 'Da 1 a 10: 5–6 anni', topla: 'Addizioni', cikar: 'Sottrazioni' },
       rooms: { minik: 'Facile: 2–4 anni', kolay: 'Facile: 5–7 anni', zor: 'Difficile: oltre 7', usta: 'Esperto' },
       color: { hayvan: 'Animali', tasit: 'Veicoli', doga: 'Natura', sayi: 'Colora con i numeri' },
       hockey: { kolay: 'Robot facile', zor: 'Robot difficile', cift: 'Due dischi', iki: 'In due' },
@@ -310,6 +312,12 @@ export default {
       about: 'Il tabellone è diviso in stanze colorate e in ognuna vive un robot. I piccoli riempiono solo le stanze; i più grandi mettono un solo robot in ogni riga e colonna, e i robot non si toccano mai. Alla fine i robot prendono il volo e tu li acchiappi muovendo le mani.',
       steps: ['Scegli la versione per la tua età.', 'Tieni il dito per un momento su una casella e un robot ci vola sopra. Senza fotocamera basta toccarla.', 'Dai 5 anni c’è un solo robot per riga, colonna e colore, e i robot non si toccano nemmeno in diagonale.', 'Quando tutte le stanze sono piene, i robot volano. Toccali tutti prima che finisca il tempo.'],
       tips: ['Comincia dalla stanza più piccola: ha meno possibilità.', 'Su una casella con la croce non va nessun robot.', 'Nella versione difficile, usa il pulsante con la croce per i tuoi segni.', 'Sei bloccato? Tocca la lampadina e si illumina una casella giusta.'],
+    },
+    count: {
+      name: 'Quante dita?', how: 'Conta quello che vedi e mostra altrettante dita',
+      about: 'Il robot ti mostra mele, anatre e macchinine. Contale e alza altrettante dita. La fotocamera conta le dita di tutte e due le mani e il robot ti dice il numero che vede. Un numero sbagliato non fa finire il gioco e non c’è il tempo. I più grandi rispondono ad addizioni e sottrazioni con le dita.',
+      steps: ['Scegli la versione per la tua età.', 'Conta gli oggetti sulla carta bianca.', 'Alza altrettante dita e tieni ferma la mano per un momento. Senza fotocamera tocca le dita disegnate.', 'Se il numero è giusto, gli oggetti saltano uno alla volta e si contano. Ci sono dieci domande.'],
+      tips: ['Gira il palmo verso la fotocamera e allarga le dita.', 'Per i numeri sopra il cinque mostra le due mani insieme.', 'Sei bloccato? Aspetta un po’: gli oggetti si contano da soli.', 'Non importa quali dita alzi, conta solo quante sono.'],
     },
     simon: {
       name: 'Memoria dei colori', how: 'Ripeti i colori nello stesso ordine',

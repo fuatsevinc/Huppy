@@ -67,6 +67,7 @@ export default {
       hockey: 'Arraste seu rebatedor e mande o disco para o outro gol',
       color: 'Escolha uma cor e toque onde quer pintar',
       rooms: 'Coloque um robô em cada quarto colorido',
+      count: 'Conte os objetos e toque nesse número de dedos',
       simon: 'Toque nas cores na mesma ordem',
       rps: 'Toque em pedra, papel ou tesoura',
       beat: 'Toque no anel quando a bola chegar',
@@ -97,6 +98,7 @@ export default {
     songs: { jingle: 'Jingle Bells', nese: 'Ode à Alegria', yildiz: 'Brilha, brilha, estrelinha', saints: 'When the Saints', elise: 'Für Elise', turk: 'Marcha turca', cancan: 'Cancã', jacques: 'Frère Jacques' },
     alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
     versions: {
+      count: { bes: 'De 1 a 5: 3–4 anos', on: 'De 1 a 10: 5–6 anos', topla: 'Somar', cikar: 'Subtrair' },
       rooms: { minik: 'Fácil: 2–4 anos', kolay: 'Fácil: 5–7 anos', zor: 'Difícil: mais de 7', usta: 'Especialista' },
       color: { hayvan: 'Animais', tasit: 'Veículos', doga: 'Natureza', sayi: 'Pintar por números' },
       hockey: { kolay: 'Robô fácil', zor: 'Robô difícil', cift: 'Dois discos', iki: 'Dois jogadores' },
@@ -310,6 +312,12 @@ export default {
       about: 'O tabuleiro é dividido em quartos coloridos, e em cada um mora um robô. Os pequenos só preenchem os quartos; os maiores colocam um único robô em cada linha e coluna, e os robôs nunca se encostam. No fim, os robôs decolam e você os pega mexendo as mãos.',
       steps: ['Escolha a versão para a sua idade.', 'Mantenha o dedo por um instante sobre uma casa e um robô voa até lá. Sem câmera, basta tocar.', 'A partir dos 5 anos, há um só robô por linha, coluna e cor, e eles não se encostam nem na diagonal.', 'Quando todos os quartos estiverem cheios, os robôs voam. Toque em todos antes que o tempo acabe.'],
       tips: ['Comece pelo menor quarto: ele tem menos opções.', 'Em uma casa com xis não entra robô.', 'Na versão difícil, use o botão do xis para fazer suas marcas.', 'Travou? Toque na lâmpada e uma casa certa se acende.'],
+    },
+    count: {
+      name: 'Quantos dedos?', how: 'Conte o que você vê e mostre esse número de dedos',
+      about: 'O robô mostra maçãs, patos e carrinhos. Conte quantos são e levante esse número de dedos. A câmera conta os dedos das suas duas mãos, e o robô diz o número que está vendo. Um número errado não acaba com o jogo e não há relógio. Os maiores respondem contas de somar e subtrair com os dedos.',
+      steps: ['Escolha a versão para a sua idade.', 'Conte os objetos no cartão branco.', 'Levante esse número de dedos e deixe a mão parada por um instante. Sem câmera, toque nos dedos desenhados.', 'Se o número estiver certo, os objetos pulam um por um e são contados. São dez perguntas.'],
+      tips: ['Vire a palma para a câmera e afaste os dedos.', 'Para números acima de cinco, mostre as duas mãos juntas.', 'Travou? Espere um pouco e os objetos começam a se contar.', 'Não importa quais dedos você levanta, só quantos.'],
     },
     simon: {
       name: 'Memória das cores', how: 'Repita as cores na mesma ordem',

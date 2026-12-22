@@ -69,6 +69,7 @@ export default {
       hockey: 'Tokmağını sürükle, diski karşı kaleye at',
       color: 'Bir renk seç, boyamak istediğin yere dokun',
       rooms: 'Her renkli odaya bir robot koy',
+      count: 'Nesneleri say, o kadar parmağa dokun',
       simon: 'Yanan renklere aynı sırayla dokun',
       rps: 'Taşa, kağıda ya da makasa dokun',
       beat: 'Top halkaya gelince halkaya dokun',
@@ -99,6 +100,7 @@ export default {
     songs: { jingle: 'Jingle Bells', nese: 'Neşeye övgü', yildiz: 'Küçük yıldız', saints: 'When the Saints', elise: 'Für Elise', turk: 'Türk Marşı', cancan: 'Kankan', jacques: 'Frère Jacques' },
     alphabet: 'ABCÇDEFGĞHIİJKLMNOÖPRSŞTUÜVYZ',
     versions: {
+      count: { bes: '1’den 5’e: 3–4 yaş', on: '1’den 10’a: 5–6 yaş', topla: 'Toplama', cikar: 'Çıkarma' },
       rooms: { minik: 'Kolay: 2–4 yaş', kolay: 'Kolay: 5–7 yaş', zor: 'Zor: 7 yaş üstü', usta: 'Usta' },
       color: { hayvan: 'Hayvanlar', tasit: 'Taşıtlar', doga: 'Doğa', sayi: 'Sayıyla boya' },
       hockey: { kolay: 'Kolay robot', zor: 'Zor robot', cift: 'İki disk', iki: 'İki kişi' },
@@ -312,6 +314,12 @@ export default {
       about: 'Tahta renkli odalara ayrılmıştır ve her odada bir robot oturur. Küçükler yalnızca odaları doldurur; büyükler her satıra ve sütuna tek robot koyar, robotlar birbirine değmez. Tahta bitince robotlar havalanır, ellerini oynatıp onları yakalarsın.',
       steps: ['Yaşına uygun sürümü seç.', 'Parmağını bir karenin üstünde kısa süre tut, robot oraya uçar. Kamerasız oynarken dokunman yeter.', '5 yaş ve üstünde her satırda, her sütunda ve her renkte tek robot olur; robotlar çaprazdan da değmez.', 'Bütün odalar dolunca robotlar uçar. Süre bitmeden hepsine elinle değ.'],
       tips: ['En küçük odadan başla, orada seçenek azdır.', 'Çarpı olan karelere robot konmaz.', 'Zor sürümde çarpı düğmesiyle kendi işaretini koyabilirsin.', 'Takılınca ampule dokun, doğru kare parlar.'],
+    },
+    count: {
+      name: 'Kaç parmak?', how: 'Ekrandaki nesneleri say, o kadar parmağını göster',
+      about: 'Robot sana elmalar, ördekler ve arabalar gösterir. Kaç tane olduklarını say ve o kadar parmağını kaldır. Kamera iki elindeki parmakları sayar, robot da gördüğü sayıyı söyler. Yanlış sayı oyunu bitirmez, süre de yoktur. Büyükler toplama ve çıkarma sorularını parmaklarıyla cevaplar.',
+      steps: ['Yaşına uygun sürümü seç.', 'Beyaz karttaki nesneleri say.', 'O kadar parmağını kaldır ve elini kısa süre sabit tut. Kamerasız oynarken çizilmiş parmaklara dokun.', 'Sayı doğruysa nesneler sırayla zıplar ve birlikte sayılır. On soru var.'],
+      tips: ['Avucunu kameraya çevir, parmaklarını birbirinden ayır.', 'Beşten büyük sayılarda iki elini birlikte göster.', 'Takılırsan bekle: nesneler kendini saymaya başlar.', 'Hangi parmağı kaldırdığın önemli değil, sayısı önemli.'],
     },
     simon: {
       name: 'Renk hafızası', how: 'Yanan renkleri aynı sırayla tekrarla',

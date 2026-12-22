@@ -1,10 +1,10 @@
 // Oyun kuralları tarayıcısız sınanır: her oyun rastgele ellerle 90 saniye çalışır.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { CATALOG, CATEGORIES } from '../src/data/catalog.js';
 import { Game, GAMES, SPRITES, ROLLS, spriteFile } from '../src/engine/games.js';
-import { handAt } from '../src/engine/hand.js';
+import { handAt, handUp, raised } from '../src/engine/hand.js';
 import { bodyAt } from '../src/engine/body.js';
 import { Touch, TOUCH } from '../src/engine/touch.js';
 import '../src/engine/handsfree.js';
@@ -14,6 +14,7 @@ import { strokes, symbols } from '../src/engine/trace.js';
 import { LINES, winner } from '../src/engine/row.js';
 import { PICTURES, areaAt, labels } from '../src/engine/color.js';
 import { drawFront } from '../src/engine/hand.js';
+import { apart, newCount } from '../src/engine/count.js';
 import { blocked, makeBoard, solve } from '../src/engine/rooms.js';
 import { LANGS, texts } from '../src/i18n/index.js';
 import { SONGS, Fingers, bend, chart, fingering } from '../src/engine/music.js';
@@ -556,3 +557,34 @@ test('eli öne alan oyunda el, tahtanın üstüne kameradan kesilip konur; ekran
   globalThis.document = { createElement: () => { const c = ctx(); return { getContext: () => c }; } };
   try { const x = { drawImage: (...a) => made.push(a.slice(1)) }, hand = (X, Y) => ({ hs: 60, l: Array.from({ length: 21 }, (_, i) => ({ x: X + i, y: Y + i * 2 })) }); drawFront(x, {}, [], 640, 720); assert.equal(made.length, 0); drawFront(x, {}, [hand(300, 300), hand(-400, 100)], 640, 720); assert.equal(made.length, 1); const [sx, sy, w, h] = made[0]; assert.ok(sx < 300 && sy < 300 && sx + w > 320 && sy + h > 340); } finally { globalThis.document = old; }
 });
+
+// --- Kaç parmak? ---
+const counter = (mode, W = 1280, H = 720) => { const g = new Game('count', W, H, null, { touch: true, mode }), t = new Touch(), step = (n = 1) => { for (let i = 0; i < n && !g.over; i++) g.update(1 / 60, t.hands(g, 1 / 60)); }; g.wait = 0; step(2); return { g, t, step }; };
+const lifted = s => (s.g.up_ || []).flat().reduce((a, b) => a + b, 0);
+const show = (s, n) => { const list = s.g.countSpots(); for (let i = 0; lifted(s) < n; i++) tap(s, list[i].x, list[i].y); };
+const handsUp = (n, W = 1280, H = 720) => { const on = k => [1, 2, 3, 4, 0].map((f, i) => [f, i < k ? 1 : 0]).sort((a, b) => a[0] - b[0]).map(v => v[1]), one = (k, x, flip) => ({ hs: 90, l: handUp(on(k), x, H * .8, 160, flip) }); return n > 5 ? [one(5, W * .3, false), one(n - 5, W * .7, true)] : [one(n, W * .5, false)]; };
+
+test('kaç parmak: çizilmiş elde kaç parmak kalktıysa o kadar sayılır, iki elde ve ters elde de', () => { for (let n = 0; n <= 10; n++) assert.equal(handsUp(n).reduce((s, h) => s + raised(h.l).filter(Boolean).length, 0), n); });
+
+test('kaç parmak: gerçek ellerin noktalarında sayı doğru okunur', () => { const real = JSON.parse(readFileSync(new URL('eller.json', import.meta.url))); let ok = 0, all = 0; for (const [n, list] of Object.entries(real)) for (const l of list) { all++; ok += raised(l.map(([x, y, z]) => ({ x, y, z }))).filter(Boolean).length === +n; } assert.ok(all >= 60 && ok / all >= .9, `${ok}/${all}`); });
+
+test('kaç parmak: sorular sürüme uyar, cevap 1 ile 10 arasındadır ve arka arkaya aynı cevap gelmez', () => {
+  for (const [m, max] of [['bes', 5], ['on', 10], ['topla', 10], ['cikar', 9]]) { let last, top = 0; for (let i = 0; i < 400; i++) { const c = newCount(m, i % 10, last); assert.ok(c.n >= 1 && c.n <= max && c.a <= 10 && c.a >= 1, JSON.stringify(c)); assert.notEqual(c.n, last); assert.equal(c.n, m === 'topla' ? c.a + c.b : m === 'cikar' ? c.a - c.b : c.a); if (m === 'topla' || m === 'cikar') assert.ok(c.b >= 1); if (i % 10 < 3) assert.ok(c.n <= 5); if (m === 'bes' && i % 10 < 3) assert.ok(c.n <= 3); last = c.n; top = Math.max(top, c.n); } assert.equal(top, max); }
+});
+
+test('kaç parmak: dokunarak on soru doğru cevaplanır, oyun biter, en çok puan 20', () => { for (const m of ['bes', 'on', 'topla', 'cikar']) for (const [W, H] of [[1280, 720], [640, 1280]]) { const s = counter(m, W, H), { g, step } = s; for (let k = 0; k < 10; k++) { const C = g.count_; assert.equal(C.k, k); assert.equal(lifted(s), 0); show(s, C.n); step(60); assert.ok(C.done, `${m} ${C.n}`); step(60 * 6); } assert.ok(g.over); assert.equal(g.score, 20); assert.equal(g.stars.filter(v => g.score >= v).length, 3); } });
+
+test('kaç parmak: yanlış sayı puan götürmez, parmağa yeniden dokunmak indirir', () => { const s = counter('bes'), { g, step } = s, C = g.count_ = { ...newCount('bes', 5), n: 2, a: 2 }; show(s, 4); step(90); assert.ok(!C.done); assert.equal(C.seen, 4); assert.equal(g.score, 0); const up = g.countSpots().filter(p => g.up_[p.k][p.i]); tap(s, up[0].x, up[0].y); tap(s, up[1].x, up[1].y); assert.equal(lifted(s), 2); step(60); assert.ok(C.done); });
+
+test('kaç parmak: çok bekleyince nesneler kendini sayar, yardımla gelen cevap bir puandır', () => { const s = counter('bes'), { g, step } = s, C = g.count_; step(60 * 13); assert.ok(C.helped && C.at >= 0); step(60 * 30); assert.ok(!g.over && !C.done); show(s, C.n); step(60); assert.equal(g.score, 1); });
+
+test('kaç parmak: kamerada sayı sabit kalınca cevap olur, bir anlık geçiş ve titreme sayılmaz', () => {
+  const g = new Game('count', 1280, 720, null, { mode: 'on' }), run = (n, h) => { for (let i = 0; i < n; i++) g.update(1 / 30, typeof h === 'function' ? h(i) : h); }; g.wait = 0; run(2, []); const C = g.count_ = { ...newCount('on', 5), n: 7, a: 7 }; assert.equal(C.seen, null);
+  run(10, handsUp(7)); run(20, handsUp(6)); assert.ok(!C.done); assert.equal(C.seen, 6); run(45, i => handsUp(i % 6 === 5 ? 6 : 7)); assert.ok(C.done, 'arada bir şaşan kare cevabı engellemez'); assert.equal(g.turned(720, 1280).count_, C);
+});
+
+test('kaç parmak: kart, robot ve çizilmiş eller her ekrana sığar ve üst üste binmez', () => {
+  for (const [W, H] of [[1280, 720], [1280, 640], [844, 390], [640, 1280], [390, 844], [720, 1280], [640, 480], [640, 720], [640, 853]]) for (const mode of ['bes', 'on', 'cikar']) { const { g } = counter(mode, W, H), P = g.countPlace(), at = `${W}x${H} ${mode}`; assert.ok(P.x > 0 && P.y > 0 && P.x + P.w < W, at); for (const o of g.countThings()) assert.ok(o.x - o.c / 2 > P.x && o.x + o.c / 2 < P.x + P.w && o.y - o.c / 2 >= P.y - 1 && o.y + o.c / 2 <= P.y + P.h + 1, at); assert.ok(P.bot.x - P.bot.s * .45 > 0 && P.bot.s > g.U * .12 && P.say.x - P.say.r * 1.2 > 0 && P.say.y + P.say.r * 1.2 < H, at); if (P.tall) assert.ok(P.bot.y - P.bot.s / 2 >= P.y + P.h, at); if (W / H > 1.5 || H / W > 1.7) for (const p of g.countSpots()) { assert.ok(p.x > 0 && p.x < W && p.y > P.y + P.h && p.y < H, `${at} parmak`); assert.ok(p.b.x > g.U * .03 && p.b.x < W - g.U * .03, `${at} parmak kenarda`); } }
+});
+
+test('kaç parmak: iki kez bulunan aynı el bir kez sayılır, yan yana iki el ayrı sayılır', () => { const [h] = handsUp(2), twin = { hs: 92, l: h.l.map((p, i) => ({ x: p.x + (i ? 9 : -45), y: p.y - (i ? 7 : 40) })) }; assert.equal(apart([h, twin]).length, 1); assert.equal(apart(handsUp(8)).length, 2); });

@@ -67,6 +67,7 @@ export default {
       hockey: 'Kéo tay cầm của bạn và đưa đĩa vào khung thành bên kia',
       color: 'Chọn một màu rồi chạm vào chỗ muốn tô',
       rooms: 'Đặt một robot vào mỗi căn phòng màu',
+      count: 'Đếm đồ vật rồi chạm vào bấy nhiêu ngón tay',
       simon: 'Chạm vào các màu theo đúng thứ tự',
       rps: 'Chạm vào búa, bao hoặc kéo',
       beat: 'Chạm vào vòng tròn khi bóng rơi tới',
@@ -97,6 +98,7 @@ export default {
     songs: { jingle: 'Jingle Bells', nese: 'Khúc hoan ca', yildiz: 'Twinkle, Twinkle, Little Star', saints: 'When the Saints', elise: 'Für Elise', turk: 'Hành khúc Thổ Nhĩ Kỳ', cancan: 'Can-can', jacques: 'Frère Jacques' },
     alphabet: 'AĂÂBCDĐEÊGHIKLMNOÔƠPQRSTUƯVXY',
     versions: {
+      count: { bes: 'Từ 1 đến 5: 3–4 tuổi', on: 'Từ 1 đến 10: 5–6 tuổi', topla: 'Phép cộng', cikar: 'Phép trừ' },
       rooms: { minik: 'Dễ: 2–4 tuổi', kolay: 'Dễ: 5–7 tuổi', zor: 'Khó: trên 7 tuổi', usta: 'Bậc thầy' },
       color: { hayvan: 'Động vật', tasit: 'Xe cộ', doga: 'Thiên nhiên', sayi: 'Tô màu theo số' },
       hockey: { kolay: 'Robot dễ', zor: 'Robot khó', cift: 'Hai đĩa', iki: 'Hai người' },
@@ -310,6 +312,12 @@ export default {
       about: 'Bàn chơi chia thành các phòng màu, mỗi phòng có một robot. Bé nhỏ chỉ cần lấp đầy các phòng; các bạn lớn hơn đặt đúng một robot ở mỗi hàng và mỗi cột, và robot không bao giờ chạm nhau. Xong bàn, robot bay lên và bạn đưa tay bắt chúng.',
       steps: ['Chọn kiểu chơi hợp với tuổi của bạn.', 'Giữ ngón tay trên một ô trong giây lát, robot sẽ bay tới đó. Khi không dùng camera, chỉ cần chạm.', 'Từ 5 tuổi, mỗi hàng, mỗi cột và mỗi màu chỉ có một robot, và robot không chạm nhau kể cả theo đường chéo.', 'Khi mọi phòng đã đầy, robot sẽ bay lên. Hãy chạm vào tất cả trước khi hết giờ.'],
       tips: ['Hãy bắt đầu từ phòng nhỏ nhất vì ở đó có ít lựa chọn nhất.', 'Ô có dấu X không đặt robot được.', 'Ở kiểu khó, dùng nút dấu X để tự đánh dấu.', 'Bị bí? Chạm vào bóng đèn, một ô đúng sẽ sáng lên.'],
+    },
+    count: {
+      name: 'Mấy ngón tay?', how: 'Đếm những gì bạn thấy rồi giơ bấy nhiêu ngón tay',
+      about: 'Robot cho bạn xem táo, vịt và ô tô. Hãy đếm rồi giơ bấy nhiêu ngón tay. Camera đếm ngón tay trên cả hai bàn tay, còn robot nói con số nó nhìn thấy. Giơ sai số cũng không kết thúc trò chơi và không có đồng hồ. Các bạn lớn hơn trả lời phép cộng và phép trừ bằng ngón tay.',
+      steps: ['Chọn kiểu chơi hợp với tuổi của bạn.', 'Đếm các đồ vật trên tấm thẻ trắng.', 'Giơ bấy nhiêu ngón tay và giữ yên bàn tay trong giây lát. Khi không dùng camera, hãy chạm vào các ngón tay được vẽ.', 'Nếu đúng, các đồ vật lần lượt nhảy lên và được đếm. Có mười câu hỏi.'],
+      tips: ['Hướng lòng bàn tay về phía camera và xòe các ngón ra.', 'Với số lớn hơn năm, hãy giơ cả hai tay cùng lúc.', 'Bị bí? Chờ một chút, các đồ vật sẽ tự đếm.', 'Giơ ngón nào cũng được, chỉ cần đúng số lượng.'],
     },
     simon: {
       name: 'Nhớ màu sắc', how: 'Lặp lại các màu theo đúng thứ tự',
