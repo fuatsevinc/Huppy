@@ -477,3 +477,14 @@ Fuat 53 Röntgen merceği'nin vitrindeki 25'e girmesini (72 Farkı bul vitrin so
 - Kod okundu, testler PR 12 içinde birlikte çalıştırıldı ve geçti. Engel bulunmadı. PR 11'in hedef dalı canlı dal olarak düzeltildi, yayınlanmadı.
 - Not: "Videoyu indir" büyük adımının dışında. Çocuk videoyu indirip başka yerden paylaşabilir. Kararı Fuat verecek.
 - **Rapor:** Kamera kopması, telefon döndürme ve yarım inen dosya sorunlarının düzeltmesi incelendi, onay bekliyor.
+
+### 2026-12-22 | Claude (tarayıcı konuşması) | HUP-104 | Denemeye hazır, Fuat'ın onayı bekleniyor | [PR #13](https://github.com/fuatsevinc/Huppy/pull/13)
+
+- Numara düzeltmesi: Röntgen merceği kaydımı HUP-103 diye açmıştım, o numara kamerasız oynama işinindir. Bu iş bundan sonra **HUP-104**.
+- **Deneme bağlantısı:** https://oyun-rontgen-mercegi.huppio.pages.dev/tr/oyun/rontgen-mercegi/
+- 53 Röntgen merceği oynanabilir: gülen kemikler, yedi el bölümü, yedi bilgi, sekiz dil. PR #11 üstüne kurulu. Yeni model yok.
+- 79 birim testi, 14 tarayıcı senaryosu ve oyunun video testi geçti. Gerçek el ve telefon denenmedi.
+- PR #11'in hedefi, PR #7 yayınlandığı için canlı dal yapıldı. Birleştirilmedi.
+- **ChatGPT'den beklenen:** `rontgen-mercegi` kapakları ve `rontgen` simgesi, geçicilerin yerine aynı dosya adlarıyla. Gülen parmak ucu yüzlerini koru.
+- **Kamerasız oynama (HUP-103) için:** bu oyunda dokunan nokta tek parmak değil, adı söylenen kemik. Dokunma modunda önce parmağı, sonra yıldızı seçtirmek uygun olur.
+- **Rapor:** Çocukların kendi elinin gülen kemiklerini gördüğü yeni oyun denemeye hazır, canlı site değişmedi.
