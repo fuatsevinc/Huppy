@@ -1,10 +1,11 @@
 ---
 import { texts } from '../i18n/index.js';
-const { label = texts(Astro.params.lang).ui.start } = Astro.props;
+const { ui } = texts(Astro.params.lang), { label = ui.start, touch = true } = Astro.props;   // touch: oyun kamerasız da oynanabiliyor mu
 ---
-<button id="go" class="btn" data-ilk>{label}</button>
+<button id="go" class="btn" data-ilk>{label}</button>{touch && <button id="go2" class="btn">{ui.startTouch}</button>}
 <div id="bar" hidden><i></i></div><p id="msg" role="status"></p>
 <style>
+#go{margin:0 12px 12px 0}.btn#go2{background:#fff;color:var(--ink)}
 #bar{height:10px;border-radius:5px;background:#0003;overflow:hidden;margin-top:16px;max-width:360px}#bar i{display:block;height:100%;width:0;background:var(--sun)}
 #msg{margin-top:12px;font-weight:600}#msg:empty{display:none}
 </style>

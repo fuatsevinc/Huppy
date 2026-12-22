@@ -70,14 +70,21 @@ function string(x, X, Y, r, a, w) {
 
 export class Game {
   constructor(id, W, H, sound, pick = {}) {
-    this.def = GAMES.find(g => g.id === id); this.kind = Game.choose(this.def.kinds, pick.kind); this.mode = Game.choose(this.def.modes, pick.mode); this.id = id; this.W = W; this.H = H; this.U = Math.min(W, H); this.sound = sound; this.key = Game.key(id, this.kind, this.mode);
+    this.def = GAMES.find(g => g.id === id); this.kind = Game.choose(this.def.kinds, pick.kind); this.mode = Game.choose(this.def.modes, pick.mode); this.id = id; this.W = W; this.H = H; this.U = Math.min(W, H); this.sound = sound; this.touch = !!pick.touch; this.key = Game.key(id, this.kind, this.mode, this.touch);
     this.items = []; this.bits = []; this.pops = []; this.trails = []; this.score = 0; this.lives = this.def.lives || 0; this.left = this.def.time || 0; this.t = 0; this.wait = this.def.free ? 0 : 3.2; this.clock = 0; this.next = 0; this.over = false; this.combo = 0; this.lastHit = -9; this.shake = 0; this.prev = new Map(); this.beep = 4; this.ids = new WeakMap(); this.nextId = 0;
     this.away = 0; this.met = false; this.ask = ''; this.series = 0; this.bestSeries = 0; this.lastGood = -9; this.level = 1; this.flash = 0; this.ending = 0; this.endAt = 0;
     this.best = Game.best(this.key);
   }
-  // Sürümlü oyunlarda her sürümün rekoru ayrıdır.
+  // Ekran dönünce aynı oyunun yeni ölçülerdeki hâli. Konumlar yeniden kurulur, ilerleme taşınır.
+  turned(W, H, pick) {
+    const g = new Game(this.id, W, H, this.sound, { ...pick, kind: this.kind?.id, mode: this.mode?.id, touch: this.touch });
+    for (const k of ['score', 'lives', 'left', 't', 'clock', 'level', 'series', 'bestSeries', 'lastGood', 'met', 'over', 'endAt', 'record', 'best', 'party', 'ending', 'seq', 'chart', 'stars', 'tune', 'lesson']) if (this[k] !== undefined) g[k] = this[k];
+    if (g.seq) { g.show = 0; g.at = 0; g.next = .6; } g.demo = this.demo; if (g.t) { g.wait = 0; g.hold(); } return g;
+  }
+  how() { return this.touch && T.touch[this.id] || howOf(this.id); }
+  // Sürümlü oyunlarda her sürümün rekoru ayrıdır; dokunarak oynamanın rekoru da kameralınınkine karışmaz.
   static choose(list, id) { return list ? list.find(v => v.id === id) || list[0] : null; }
-  static key(id, kind, mode) { return ['rekor', id, kind?.id, mode?.id].filter(Boolean).join('-'); }
+  static key(id, kind, mode, touch) { return ['rekor', id, kind?.id, mode?.id, touch && 'dokun'].filter(Boolean).join('-'); }
   static best(key) { try { return +localStorage.getItem(key) || 0; } catch { return 0; } }
   say(name, v) { try { this.sound?.fx(name, v); } catch (e) { console.warn(e); } }
   gain(n, x, y) { this.score = Math.max(0, this.score + n); this.pops.push({ t: (n > 0 ? '+' : '') + n, x, y, age: 0, c: n > 0 ? '#ffcb2e' : '#ff5a6e' }); }
@@ -97,7 +104,7 @@ export class Game {
   }
   // Oyun el görünmeden başlamaz; oyuncu ellerini indirirse bekler. false "oyunu ilerletme" demektir.
   ready(dt, n) {
-    if (this.over || this.demo || this.def.free) return true;
+    if (this.over || this.demo || this.def.free || this.touch) return true;
     this.away = n ? 0 : this.away + dt; this.met ||= n > 0;
     if (!this.met) { this.ask = T.handShow; return false; }
     if (this.away > 1.5) { this.ask = T.handWait; return false; }
@@ -111,7 +118,7 @@ export class Game {
   update(dt, tracks) {
     const { U, W, H } = this;
     // Her elin önceki karedeki yeri: hızlı hareketler iki kare arasında da sayılır.
-    const hands = tracks.map(t => { const c = { x: (t.l[0].x + t.l[9].x * 2) / 3, y: (t.l[0].y + t.l[9].y * 2) / 3 }, o = this.prev.get(t), h = { l: t.l, hs: t.hs, c, p: o?.l || t.l, pc: o?.c || c, id: this.ids.get(t) ?? this.ids.set(t, this.nextId++).get(t), fresh: !o }; return [t, h]; });
+    const hands = tracks.map(t => { const c = { x: (t.l[0].x + t.l[9].x * 2) / 3, y: (t.l[0].y + t.l[9].y * 2) / 3 }, o = this.prev.get(t), h = { l: t.l, hs: t.hs, c, p: o?.l || t.l, pc: o?.c || c, tap: !!t.tap, id: this.ids.get(t) ?? this.ids.set(t, this.nextId++).get(t), fresh: !o && !t.tap }; return [t, h]; });
     this.tips = this.def.tips ? hands.flatMap(([, h]) => TIPS.map(k => ({ ...h.l[k], r: h.hs * .1 }))) : []; this.prev = new Map(hands.map(([t, h]) => [t, { l: h.l.map(p => ({ ...p })), c: h.c }])); const hs = hands.map(h => h[1]);
     this.clock += dt; this.shake = Math.max(0, this.shake - dt); this.flash = Math.max(0, this.flash - dt * 2.5);
     if (this.party > 0 && this.clock > this.endAt + (6 - this.party) * .3) { this.party--; this.confetti(); }
@@ -208,7 +215,7 @@ export class Game {
     for (const p of this.pops) { x.globalAlpha = 1 - p.age / .9; text(p.t, p.x, p.y - p.age * U * .14, U * .07, p.c); } x.globalAlpha = 1;
     if (this.flash > .02) { const e = x.createRadialGradient(W / 2, H / 2, Math.min(W, H) * .35, W / 2, H / 2, Math.hypot(W, H) * .55); e.addColorStop(0, '#ff1e3c00'); e.addColorStop(1, '#ff1e3cc0'); x.globalAlpha = this.flash; x.fillStyle = e; x.fillRect(0, 0, W, H); x.globalAlpha = 1; }
     if (this.demo) { x.restore(); return; }   // tanıtım: puan ve süre çizilmez
-    if (this.def.free) { if (this.clock < 4) { x.globalAlpha = Math.min(1, 4 - this.clock); const how = howOf(this.id); text(how, W / 2, H * .1 + U * (this.mode?.song ? .2 : .06) + (H > W && this.def.modes ? U * .1 : 0), Math.min(U * .045, W / how.length * 1.65)); } x.restore(); return; }
+    if (this.def.free) { if (this.clock < 4) { x.globalAlpha = Math.min(1, 4 - this.clock); const how = this.how(); text(how, W / 2, H * .1 + U * (this.mode?.song ? .2 : .06) + (H > W && this.def.modes ? U * .1 : 0), Math.min(U * .045, W / how.length * 1.65)); } x.restore(); return; }
     const intro = this.wait > 0 && !this.ask, result = this.over && !this.demo;
     if (intro || this.ask || result) { x.fillStyle = result ? '#0d0a16b8' : '#0d0a1670'; x.fillRect(-U * .1, -U * .1, W + U * .2, H + U * .2); }
     if (result) { this.result(x, text); bits(); x.restore(); return; }
@@ -219,7 +226,7 @@ export class Game {
     const age = this.banner ? this.clock - this.banner.at : 9; if (age < 1.4) { x.globalAlpha = Math.min(1, (1.4 - age) * 3); text(this.banner.t, W / 2, H * .2, U * .1 * Math.min(1, .5 + age * 4), '#7dff9b'); x.globalAlpha = 1; }
     if (this.ask) this.def.body ? this.bodyAsk(x) : this.handAsk(x, text);
     else if (intro) {
-      const n = Math.ceil(this.wait), f = n - this.wait; if (!this.t) { put(this.def.icon, W / 2, H * .3 - U * .16, U * .075); const name = nameOf(this.id), how = howOf(this.id); text(name, W / 2, H * .3, Math.min(U * .09, W / name.length * 1.6)); text(how, W / 2, H * .3 + U * .08, Math.min(U * .042, W / how.length * 1.65)); }
+      const n = Math.ceil(this.wait), f = n - this.wait; if (!this.t) { put(this.def.icon, W / 2, H * .3 - U * .16, U * .075); const name = nameOf(this.id), how = this.how(); text(name, W / 2, H * .3, Math.min(U * .09, W / name.length * 1.6)); text(how, W / 2, H * .3 + U * .08, Math.min(U * .042, W / how.length * 1.65)); }
       if (n <= 3) text(n, W / 2, H * .3 + U * .29, U * .26 * (1.25 - .25 * Math.min(1, f * 4)), '#ffcb2e');
     }
     x.restore();

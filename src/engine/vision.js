@@ -8,9 +8,11 @@ const SIZE = { [WASM]: 11153617, [HAND]: 7819105, [OBJECT]: 6227884, [BODY]: 577
 async function download(urls, progress = () => {}) {
   const total = urls.reduce((a, u) => a + SIZE[u], 0); let got = 0;
   return Promise.all(urls.map(async u => {
-    const r = await fetch(u); if (!r.ok) throw new Error(u + ' ' + r.status);
+    // Yirmi saniye hiç veri gelmezse vazgeçilir; oyuncu sonsuza dek beklemesin.
+    const stop = new AbortController(); let timer; const alive = () => { clearTimeout(timer); timer = setTimeout(() => stop.abort(), 20000); }; alive();
+    const r = await fetch(u, { signal: stop.signal }); if (!r.ok) { clearTimeout(timer); throw new Error(u + ' ' + r.status); }
     const rd = r.body.getReader(), parts = []; let n = 0;
-    for (;;) { const { done, value } = await rd.read(); if (done) break; parts.push(value); n += value.length; got += value.length; progress(Math.min(1, got / total)); }
+    for (;;) { const { done, value } = await rd.read(); if (done) { clearTimeout(timer); break; } alive(); parts.push(value); n += value.length; got += value.length; progress(Math.min(1, got / total)); }
     const b = new Uint8Array(n); let o = 0; for (const p of parts) { b.set(p, o); o += p.length; } return b;
   }));
 }

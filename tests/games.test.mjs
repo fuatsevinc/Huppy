@@ -6,6 +6,8 @@ import { CATALOG, CATEGORIES } from '../src/data/catalog.js';
 import { Game, GAMES, SPRITES, ROLLS, spriteFile } from '../src/engine/games.js';
 import { handAt } from '../src/engine/hand.js';
 import { bodyAt } from '../src/engine/body.js';
+import { Touch, TOUCH } from '../src/engine/touch.js';
+import { LANGS, texts } from '../src/i18n/index.js';
 import { SONGS, Fingers, bend, chart, fingering } from '../src/engine/music.js';
 
 test('her oyunun içeriği ve kapağı var', () => {
@@ -112,3 +114,45 @@ test('ritim yağmuru: zamanında vuran üç yıldız alır, vurmayan puan almaz'
     const lanes = chart(SONGS[song], kind).notes.filter(n => n.lane >= 0); assert.ok(lanes.length > 12 && new Set(lanes.map(n => n.lane)).size > 2, `${song} ${kind}`);
   }
 });
+
+test('oyun sürerken ayaklar kadrajdan çıkarsa oyun durur, can gitmez', () => {
+  for (const id of ['kick', 'keeper', 'dodge', 'fight', 'pose']) {
+    const g = new Game(id, 1280, 720, null); let prev = null; const step = feet => { const p = bodyAt({}, X, HIP, S); if (!feet) for (const i of [27, 28, 29, 30, 31, 32]) p[i].v = .05; g.body = { p, prev }; prev = p; g.update(.04, []); };
+    for (let i = 0; i < 125; i++) step(true); assert.ok(g.t > 0, id); const { t, lives } = g; for (let i = 0; i < 250; i++) step(false);
+    assert.equal(g.t, t, id); assert.equal(g.lives, lives, id); assert.equal(g.ask, 'Geri çekil, ayakların görünsün', id); for (let i = 0; i < 40; i++) step(true); assert.ok(g.t > t || g.over, id + ' sürmeli');
+  }
+});
+test('ekran dönünce her oyunda puan, can ve süre korunur, oyun sürer', () => {
+  for (const { id } of CATALOG.filter(g => g.id !== 'free')) {
+    const body = GAMES.find(g => g.id === id).body, a = new Game(id, 1280, 720, null), play = (g, s) => { for (let i = 0; i < s * 25; i++) { const z = Math.min(g.W, g.H) / 720; if (body) { const p = bodyAt({}, g.W / 2, g.H * .46, 430 * z); g.body = { p, prev: p }; } g.update(.04, body ? [] : [hand(g.W * .5, g.H * .6)]); if (g.over) break; } };
+    play(a, 7); a.score = 37; const b = a.turned(720, 1280); assert.equal(b.W, 720); assert.equal(b.score, 37, id); assert.equal(b.lives, a.lives, id); assert.equal(b.left, a.left, id); assert.equal(b.t, a.t, id); assert.equal(b.kind, a.kind); assert.equal(b.mode, a.mode);
+    if (a.over) { assert.ok(b.over); continue; } if (!b.def.free) assert.ok(b.wait > 0, id + ' geri sayım'); play(b, 9); assert.ok(b.t > a.t || b.over, id + ' sürmedi'); assert.ok(Number.isFinite(b.score)); b.stop();
+  }
+});
+
+// ---- kamerasız oynama
+const play = (id, W = 1280, H = 720) => { const g = new Game(id, W, H, null, { touch: true }), t = new Touch(), step = (n = 1, dt = 1 / 60) => { for (let i = 0; i < n; i++) { if (g.def.body) { g.body = t.body(g, dt); g.update(dt, []); } else g.update(dt, t.hands(g, dt)); } }; g.wait = 0; step(2); return { g, t, step }; };
+const tap = ({ t, step }, x, y) => { t.press(1, x, y); t.release(1); step(2); };
+test('kamerasız: bir kareden kısa dokunuş bir kez sayılır', () => {
+  const s = play('piano'), k = s.g.keys()[3]; tap(s, k.x + k.w / 2, k.y + k.h / 2); assert.ok(k.hit > .8); assert.equal(s.g.keys().filter(k => k.hit).length, 1);
+  const m = play('mole'), a = m.g.holes()[2]; m.g.next = 99; Object.assign(a, { life: 9, up: 1, bad: false, gold: false }); m.g.holes().forEach(h => { if (h !== a) h.life = 0; }); m.step(1); tap(m, a.x, a.y - a.r * .5); assert.equal(m.g.score, 1);
+});
+test('kamerasız: farenin üstünden geçmesi vuruş değildir, tıklaması vuruştur', () => { const s = play('pop'); s.g.next = 99; s.g.items = [{ kind: 'balon1', col: '#fff', r: 80, x: 600, y: 400, vy: 0, w: 0, a: 0 }]; s.t.move(1, 600, 390, true); s.step(3); assert.equal(s.g.score, 0); s.t.press(1, 600, 390, true); s.step(1); assert.equal(s.g.score, 1); });
+test('kamerasız: sayı tuşu renge basar, ok tuşu raketi götürür', () => {
+  const s = play('simon'); s.g.seq = [2]; s.g.show = 1; s.g.next = 0; s.g.at = 0; s.t.key('3', true, s.g); s.step(1); assert.equal(s.g.score, 1);
+  const p = play('pong'); p.step(5); const x = p.g.me; p.t.key('ArrowRight', true, p.g); p.step(30); assert.ok(p.g.me > x + 150, `${x} ${p.g.me}`);
+});
+test('kamerasız: topa üstünden dokunmak da topu yukarı atar', () => { const s = play('ball'); s.g.items = [{ kind: 'top', r: 72, x: 600, y: 400, vx: 0, vy: 100, a: 0, cool: 0 }]; tap(s, 600, 370); assert.ok(s.g.items[0].vy < 0); assert.equal(s.g.score, 1); });
+test('kamerasız: taş kağıt makasta dokunulan el oynanır', () => { const s = play('rps'), c = s.g.choices()[2]; tap(s, c.x, c.y); s.step(200); assert.equal(s.g.r.mine, 'makas'); });
+test('kamerasız: çizilmiş oyuncu zıplar, eğilir, yana geçer ve engeli aşar', () => {
+  for (const [kind, key] of [['alt', 'ArrowUp'], ['üst', 'ArrowDown'], ['yan', 'ArrowLeft']]) { const s = play('dodge'); s.g.next = 99; s.g.walls = [{ kind, side: 1, t: 0, T: 1 }]; s.step(48); s.t.key(key, true, s.g); s.t.key(key, false, s.g); s.step(30); assert.equal(s.g.score, 1, key); }
+  const s = play('dodge'); s.g.next = 99; s.g.walls = [{ kind: 'alt', t: 0, T: .5 }]; s.step(60); assert.equal(s.g.lives, 2, 'hareketsiz kalan çarpar');
+});
+test('kamerasız: kaleci halkaya uzanır, hedefe dokununca vurur, top ayağa gelir', () => {
+  for (const [W, H] of [[1280, 720], [640, 1280]]) {
+    for (const [dx, y] of [[-.6, .2], [.6, .3], [.4, .85], [-.3, .5]]) { const s = play('keeper', W, H), g = s.g; g.next = 99; const o = g.goal(), S = g.S, x = Math.min(o.r - S * .12, Math.max(o.l + S * .12, W / 2 + dx * S)), Y = o.t + (o.b - o.t) * y; g.shots = [{ x, y: Y, sx: W / 2, sy: 100, t: 0, T: .6, a: 0 }]; s.t.press(1, x, Y); s.step(40); assert.equal(g.score, 1, `${W} ${dx} ${y}`); }
+    for (const foot of [true, false]) { const s = play('fight', W, H), g = s.g; g.next = 99; const mk = (x, y) => ({ foot, r: g.S * .1, x, y, age: 0, life: 9 }), y = foot ? g.base.foot - g.S * .2 : g.base.nose; g.pads_ = [mk(W / 2 + g.S * .4, y), mk(W / 2 - g.S * .4, y)]; tap(s, W / 2 + g.S * .4, y); s.step(5); assert.equal(g.pads_.length, 1, `${W} ayak ${foot}`); assert.ok(g.pads_[0].x < W / 2); }
+    const s = play('kick', W, H), g = s.g; g.items = [{ kind: 'futbol', r: g.S * .085, x: W / 2 + g.S * .3, y: g.base.foot - g.S * .3, vx: 0, vy: g.S * .5, a: 0, cool: 0 }]; s.t.press(1, W / 2 + g.S * .3, g.base.foot - g.S * .2); s.step(10); assert.ok(g.score >= 1, 'top ' + W);
+  }
+});
+test('kamerasız: her oyunun anlatımı var, listede olmayan oyunda yok', () => { for (const g of GAMES) for (const l of LANGS) assert.equal(!!texts(l).play.touch[g.id], TOUCH.has(g.id), g.id + ' ' + l); });
