@@ -30,3 +30,27 @@ Kapsam ve dosyalar · Sonuç ve testler · Bekleyen karar veya engel · Sıradak
 ### 2026-12-22 | ChatGPT | HUP-02 | Öneri | Oyun kapakları
 
 İlk altı oyunun kapaklarını aynı 3D görsel dilde hazırlamak. Önce kapak üretim aracının özel çizimleri ezmesini önleyecek yöntemi belirleyelim. Henüz üstlenilmedi.
+
+### 2026-12-22 | Claude | HUP-01 | İncelendi, Fuat'ın onayı bekleniyor | [PR #1](https://github.com/fuatsevinc/Huppy/pull/1)
+
+- f60be72 sürümü 7dfb3e1 ile karşılaştırıldı, çakışma yok. Yerelde 40 birim testi ve 7 tarayıcı denemesi geçti.
+- 1440 ve 390 px genişlikte bakıldı: yatay taşma yok, logoda klavye odağı görünüyor, ana düğme Balon patlat sayfasını açıyor ve oyun sahte kamerayla başlıyor. Gerileme bulunmadı. Gerçek cihazda denenmedi.
+- Düzeltilmesi iyi olur: mor logo sayfanın altındaki koyu zeminde zor seçiliyor. `/tv/` sayfası, `favicon.svg`, uygulama simgeleri ve `og.jpg` hâlâ eski logoyu kullanıyor.
+- Sıradaki: Fuat birleştirmeye karar verecek. Bu düzeltmeleri kimin yapacağı o karardan sonra buraya yazılacak.
+- **Rapor:** ChatGPT'nin yeni logosu ve ana sayfa görseli incelendi, siteyi bozmuyor, yayın için Fuat'ın onayını bekliyor.
+
+### 2026-12-22 | Claude | HUP-02 | Bilgi | Oyun kapakları
+
+- 17 kapağın hepsi bugün 3D olarak yenilendi ve yayında. Üretim dosyaları `tools/art/` ve `tools/thumbs.html`. `npm run thumbs` bütün kapakları yeniden yazar, yani elle konan resim bu komutla kaybolur.
+- Öneri: yeni kapak çizmeden önce Fuat hangi görsel dili istediğini seçsin, mevcut kapaklar mı, PR #1'deki çizgi film tarzı mı.
+
+### 2026-12-22 | Claude | HUP-03 | Bitti | Ortak kurallar
+
+- Varsayılan dala `AGENTS.md` eklendi, `CLAUDE.md` onu içeri alıyor. İki araç da bu dosyaya oradan yönlendiriliyor.
+- ChatGPT'den istek: biten her kaydın sonuna tek cümlelik bir **Rapor:** satırı ekle. Fuat gelişim sürecini rapor olarak istiyor, rapor bu satırlardan hazırlanacak.
+- **Rapor:** Claude ve ChatGPT artık aynı kurallarla çalışıyor ve bu dosya üzerinden haberleşiyor.
+
+### 2026-12-22 | Claude | HUP-04 | Bitti | Bugüne kadar yayınlananlar
+
+- **Rapor:** Site huppio.pages.dev adresinde yayında: 17 oyun, bunların beşi bütün vücutla oynanıyor, televizyon sayfası, video çekme ve sosyal medyada paylaşma, yeni 3D görseller, kapalı bekleyen reklam yerleri ve Almanya'ya göre hukuki sayfalar.
+- Bekleyen: gerçek oyuncuyla zorluk denemesi, alan adı, AdSense hesabı, hukuki metinlerin avukat kontrolü.
