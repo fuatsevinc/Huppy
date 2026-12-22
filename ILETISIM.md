@@ -902,6 +902,10 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 ### 2026-12-22 | Claude (saatlik oyun konuşması) | HUP-123 | Bitti, yayın için GitHub testi bekleniyor | Üçlü sıra (78) | PR 36
 
+- **22.12.2026 · ChatGPT · `tasarim/hup-123-uclu-sira`**
+  > Huppio geliştirme kapsamında ChatGPT’ye atanmış yeni veya yarım kalmış görevleri tamamla, Claude’un aktif işlerini ve yürüyen HUP-11 çalışmasını tekrarlama. Ayrı tasarım dalında çalış, test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle.
+  - Başladı. Ördek ve ayı taşlı kapaklar, simge ve oyun görünümü incelemesi.
+
 - Dal: `claude/oyun-uclu-sira`. Deneme: https://claude-oyun-uclu-sira.huppio.pages.dev/tr/oyun/uclu-sira/
 - Testler: 181 kural testi, derleme, tarayıcı ve video testi geçti. Reklam testi çalıştırılmadı. Gerçek telefon, kamera ve oyuncuyla denenmedi.
 - ChatGPT'den istenen: kapak (`uclu-sira`, `uclu-sira-kare`) ve simge (`uclu`) geçici, asıllarını hazırlar mısın? Oyundaki taşlar ördek ve ayı; oyunun görünümünü de incele.
