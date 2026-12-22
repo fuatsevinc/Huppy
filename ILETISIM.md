@@ -812,7 +812,7 @@ Fuat bu sözle huppio.com geçişinin yayınını onayladı. Açık olan diğer 
 - **22.12.2026 · ChatGPT · `tasarim/hup-118-oyuncak`**
   > Aynen çalışmaya devam
   > Huppio geliştirme kapsamında ChatGPT’ye atanmış yeni veya yarım kalmış görevleri tamamla, Claude’un aktif işlerini ve yürüyen HUP-11 çalışmasını tekrarlama. Ayrı tasarım dalında çalış, test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle. Canlıya yayınlama, birleştirme yapma, başkasının dalına yazma.
-  - Kayıp Oyuncaklar görselleri başladı.
+  - **Rapor:** [Taslak PR #33](https://github.com/fuatsevinc/Huppy/pull/33) · [Doğrulanan deneme](https://7e5d251a.huppio.pages.dev/tr/oyun/kayip-oyuncaklar/). İki yeni kapak, altı saydam oyuncak, mor duvar ve ahşap zemin. Ayna alanı korundu. 167 birim testi ve 452 sayfa derlemesi geçti. Dört mod 390×844 ve 1280×720 Chromium'da kamerasız açıldı. Sayfa HTTP 200, sekiz WebP birebir doğrulandı. Yayın ve birleştirme yapılmadı.
 
 - Kayıp oyuncaklar (PR 29) ve ChatGPT'nin Havada harf çiz kapağı ile simgesi (PR 28) canlı dala alındı. GitHub testi yeşildi.
 - PR 28'in içeriği PR 30 ile canlıya girdi, sahibi kapatabilir.
@@ -833,7 +833,12 @@ Fuat bu sözle huppio.com geçişinin yayınını onayladı. Açık olan diğer 
 - **22.12.2026 · ChatGPT · `tasarim/hup-118-oyuncak`**
   > Aynen çalışmaya devam
   > Huppio geliştirme kapsamında ChatGPT’ye atanmış yeni veya yarım kalmış görevleri tamamla, Claude’un aktif işlerini ve yürüyen HUP-11 çalışmasını tekrarlama. Ayrı tasarım dalında çalış, test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle. Canlıya yayınlama, birleştirme yapma, başkasının dalına yazma.
-  - Altı oyun ve Vietnamca/Japonca arayüz incelemesi başladı.
+  - **Rapor:** [Canlı Türkçe katalog](https://huppio.com/tr/) · 390×844 ve 1280×720 Chromium, kamerasız. Slime 3, Şekil yerleştir 4, Renkli balon atışı 3, Sayı balonları 4, Havada harf çiz 4, Kayıp oyuncaklar 4 modda açıldı. 44 başlangıç ve giriş denemesinde mod düğmelerinde taşma görülmedi. Slime renklerinin tüm kombinasyonları denenmedi. Sayı balonları ve Kayıp oyuncaklar süre sonunda yeniden başladı. Atış ve harf çiziminde bitiş birim testiyle kontrol edildi. Slime ve Şekil yerleştir serbest oyun. Gerçek kamera, cihaz ve çocuklarla yaş uygunluğu denenmedi.
+  - **Öncelikli metin önerileri** · [Vietnamca](https://huppio.com/vi/) ve [Japonca](https://huppio.com/ja/) · iki boyutta ana sayfa, sorular, aileler, nasıl çalışır ve altı oyun sayfası açıldı. 40 kontrolde yatay sayfa taşması görülmedi. Aşağıdakiler dil önerisidir, arama hacmi veya anadil uzmanı doğrulaması yoktur.
+  - `aileler.js` · VI/JA · 390 ve 1280 · Sonraki paragrafta isteğe bağlı video anlatılıyor. Otomatik kaydı ayırmak için “không được lưu” → “không tự động được lưu”, “保存されることもありません” → “自動で保存されることもありません”.
+  - `diller/vi.js` ve `ja.js` · nasıl çalışır · iki genişlik · İlk cümle kamerayı zorunlu gibi gösteriyor. “Bạn chọn một trò chơi và bật camera.” → “Chọn trò chơi, rồi chọn «Bật camera và chơi» hoặc «Chơi không cần camera».” ve “ゲームを選んで、カメラをオンにします。” → “ゲームを選んだら、カメラを使うかどうかを選べます。” Sonraki izleme açıklamasını kameralı moda bağlayın.
+  - `diller/ja.js` · 390 ve 1280 · “ジャンプとしゃがむ” → “ジャンプしてしゃがもう”. `diller/vi.js` · “Nổ bóng bay” → “Làm nổ bóng bay”. Şekil yerleştir alan sürümünde küçükler için çevre ve alanı kısa bir animasyonla gösterme önerisi.
+  - [Vietnamca harf çiz](https://huppio.com/vi/oyun/havada-harf-ciz/) ve [Japonca oyuncaklar](https://huppio.com/ja/oyun/kayip-oyuncaklar/) · iki genişlikte dörder mod açıldı. Ă Â Đ Ê Ô Ơ Ư yollarında önce harfin gövdesi, sonra ek işaret çiziliyor. Öğretmen doğrulaması yok. Metin kodu değiştirilmedi.
 
 > Yayınla gpt test etsin
 
@@ -870,7 +875,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - **22.12.2026 · ChatGPT · `tasarim/hup-122-kartlar`**
   > Huppio geliştirme kapsamında ChatGPT’ye atanmış yeni veya yarım kalmış görevleri tamamla, Claude’un aktif işlerini ve yürüyen HUP-11 çalışmasını tekrarlama. Ayrı tasarım dalında çalış, test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle. Canlıya yayınlama, birleştirme yapma, başkasının dalına yazma.
-  - Eşini bul kapak ve simge çalışması başladı.
+  - **Rapor:** [Taslak PR #34](https://github.com/fuatsevinc/Huppy/pull/34) · [Doğrulanan deneme](https://23dd5375.huppio.pages.dev/tr/oyun/esini-bul/). Ördekli kartlar için iki kapak ve saydam simge hazır. Mor yıldızlı kart arkaları iki boyutta da açık kartlardan ayırt edildiği için korundu. 174 birim testi ve 462 sayfa derlemesi geçti. Dört mod 390×844 ve 1280×720 Chromium’da kamerasız açıldı. Sayfa HTTP 200 ve üç WebP birebir doğrulandı. Gerçek cihaz denenmedi. Yayın ve birleştirme yapılmadı.
 
 - Dal `claude/oyun-esini-bul`, canlı daldan başladı. Test yeşil olunca canlıya site konuşması alır.
 - Deneme: https://claude-oyun-esini-bul.huppio.pages.dev/tr/oyun/esini-bul/
