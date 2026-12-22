@@ -1,6 +1,7 @@
 // Gerçek tarayıcı denemesi: sahte kamera, gerçek el takibi dosyaları, sonra çizilmiş eller.
 // Önce "npm run build". Çalıştırma: npm run test:tarayici. Tek deneme: node tests/browser.mjs kumanda
 import assert from 'node:assert/strict';
+import { AsyncLocalStorage } from 'node:async_hooks';
 import { preview } from 'astro';
 import { chromium } from 'playwright';
 import { CATALOG } from '../src/data/catalog.js';
@@ -13,6 +14,9 @@ const srv = await preview({ root: new URL('..', import.meta.url).pathname, serve
 const URL_ = `http://localhost:${srv.port}`, SHOTS = process.env.SHOTS;
 const browser = await chromium.launch({ args: ['--use-fake-device-for-media-stream', '--use-fake-ui-for-media-stream', '--autoplay-policy=no-user-gesture-required'] });
 const errors = [];
+// Her deneme açtığı sayfaları bitince bırakır. Açık kalan bir oyun sayfası çizmeyi ve el takibini sürdürür, sonraki denemeleri yavaşlatır.
+const mine = new AsyncLocalStorage(), newContext = browser.newContext.bind(browser);
+browser.newContext = async o => { const ctx = await newContext(o); mine.getStore()?.push(ctx); return ctx; };
 async function open(path, size = { width: 1280, height: 720 }) {
   const ctx = await browser.newContext({ viewport: size, permissions: ['camera', 'microphone'] }), p = await ctx.newPage(); p.outside = []; await ctx.route(u => /^http/.test(u.href) && !u.href.startsWith(URL_), r => r.fulfill({ body: '' }));
   p.on('pageerror', e => errors.push(path + ' ' + e.message)); p.on('request', r => { if (/^http/.test(r.url()) && !r.url().startsWith(URL_)) p.outside.push(r.url()); });
@@ -21,6 +25,8 @@ async function open(path, size = { width: 1280, height: 720 }) {
 const start = async p => { await p.click('#go'); await p.waitForSelector('#cam:not([hidden])', { timeout: 60000 }); };
 const hands = (p, pose = 'open') => p.evaluate(([l]) => { window.__app.hands.detectForVideo = () => { const t = performance.now() / 400, dx = Math.sin(t) * .25; return { landmarks: [l.map(q => ({ x: q.x + dx, y: q.y }))] }; }; }, [handAt(pose, .5, .85, .35).map(q => ({ x: q.x, y: q.y }))]);
 const person = p => p.evaluate(([a, b]) => { window.__app.poser.detectForVideo = () => ({ landmarks: [(performance.now() / 500 | 0) % 2 ? a : b] }); }, [{ ar: 20, al: 14 }, { ar: 110, fr: 130, tr: 26, sr: 6 }].map(q => bodyAt(q, .5 * 1280, .45 * 720, 420).map(o => ({ x: o.x / 1280, y: o.y / 720, visibility: 1 }))));
+// Oyun dokunuşu bir sonraki karede işler. Yavaş makinede kare seyrek çizilir, bu yüzden süreyle birlikte kare de beklenir.
+const settle = async (p, ms) => { await p.waitForTimeout(ms); await p.evaluate(() => new Promise(done => { let n = 3; const f = () => n-- ? requestAnimationFrame(f) : done(); f(); })); };
 const shot = (p, n) => SHOTS && p.screenshot({ path: `${SHOTS}/${n}.jpg`, type: 'jpeg', quality: 80 });
 
 const jobs = {
@@ -55,7 +61,7 @@ const jobs = {
     const bad = [];
     await Promise.all([320, 390, 600, 768, 1440].map(async width => {
       const p = await open('/en/', { width, height: 800 });
-      for (const l of LANGS) for (const path of ['', 'oyun/tas-kagit-makas/', 'tv/', 'gizlilik/']) {
+      for (const l of LANGS) for (const path of ['', 'oyun/tas-kagit-makas/', 'oyunlar/sinifta-hareket-molasi/', 'aileler/', 'tv/', 'gizlilik/']) {
         await p.goto(`${URL_}/${l}/${path}`, { waitUntil: 'domcontentloaded' }); await p.click('.diller summary');
         const over = await p.evaluate(() => { const W = document.documentElement.clientWidth; return [...document.querySelectorAll('header *,main *,footer *')].filter(e => !e.closest('.band ul,.skip')).map(e => [e.getBoundingClientRect(), e]).filter(([r]) => r.width && (r.right > W + 1 || r.left < -1)).map(([r, e]) => `${e.tagName}.${e.className} ${Math.round(r.right - W)}`)
           .concat(document.documentElement.scrollWidth > W ? `sayfa ${document.documentElement.scrollWidth - W}` : []).slice(0, 3); });
@@ -100,6 +106,8 @@ const jobs = {
     const p = await open('/tr/oyun/ayakla-top-sektir/'); await start(p); await p.waitForTimeout(500); await shot(p, 'vucut-bekle'); await person(p);
     for (const id of ['kick', 'keeper', 'dodge', 'fight', 'pose']) { await p.evaluate(i => window.__app.play(i), id); await p.waitForFunction(() => window.__app.game.t > 2.2 || window.__app.game.over, null, { timeout: 40000 }); await shot(p, 'vucut-' + id); }
     assert.ok(!(await p.evaluate(() => performance.getEntriesByType('resource').some(r => r.name.includes('hand_landmarker')))), 'el modeli gereksiz indi');
+    // Kişi çekilir: yavaş makinede havada duran eli menüdeki başka oyunu seçiyordu.
+    await p.evaluate(() => { window.__app.poser.detectForVideo = () => ({ landmarks: [] }); });
     await p.click('#games'); await p.click('#g-pop'); await p.waitForFunction(() => window.__app.hands, null, { timeout: 40000 }); assert.equal(await p.evaluate(() => window.__app.game.id), 'pop');
   },
   async 'televizyon sayfasında bütün oyunlar var, resme basınca o oyun başlar'() {
@@ -129,16 +137,31 @@ const jobs = {
       await p.waitForFunction(() => window.__app.game.items.some(i => i.y < window.__app.H * .8), null, { timeout: 20000 });
       for (let i = 0; i < 12 && !(await p.evaluate(() => window.__app.game.score)); i++) { const b = await p.evaluate(() => { const g = window.__app.game, r = document.getElementById('out').getBoundingClientRect(), i = g.items.toSorted((a, b) => a.y - b.y)[0]; return i && { x: r.left + i.x / g.W * r.width, y: r.top + i.y / g.H * r.height }; }); if (b) await hit(b.x, b.y); await p.waitForTimeout(120); }
       assert.ok(await p.evaluate(() => window.__app.game.score > 0), name + ': balon patlamadı');
-      for (const id of ['catch', 'slice', 'ball', 'mole', 'pong', 'simon', 'rps', 'beat', 'drums', 'piano', 'wave', 'kick', 'keeper', 'dodge', 'fight']) { await p.evaluate(i => { window.__app.play(i); window.__app.game.wait = 0; }, id); await p.mouse.move(200, 420); await p.keyboard.down('ArrowRight'); await p.waitForTimeout(700); await p.keyboard.up('ArrowRight'); await hit(230, 400); await p.waitForTimeout(500); await shot(p, `dokun-${id}-${name}`); }
+      for (const id of ['aim', 'quiz', 'catch', 'slice', 'ball', 'mole', 'pong', 'simon', 'rps', 'beat', 'drums', 'piano', 'wave', 'kick', 'keeper', 'dodge', 'fight', 'slime']) { await p.evaluate(i => { window.__app.play(i); window.__app.game.wait = 0; }, id); await p.mouse.move(200, 420); await p.keyboard.down('ArrowRight'); await p.waitForTimeout(700); await p.keyboard.up('ArrowRight'); await hit(230, 400); await p.waitForTimeout(500); await shot(p, `dokun-${id}-${name}`); }
       // Elde tutulan çalgılar, poz ve boyama.
-      const spot = f => p.evaluate(f => { const q = Function('a', 'return ' + f)(window.__app), r = document.getElementById('out').getBoundingClientRect(); return [r.left + q.x / window.__app.W * r.width, r.top + q.y / window.__app.H * r.height]; }, f), hold = async (from, to) => { await p.mouse.move(...from); await p.mouse.down(); await p.waitForTimeout(250); if (to) await p.mouse.move(...to, { steps: 4 }); await p.waitForTimeout(250); };
+      const spot = f => p.evaluate(f => { const q = Function('a', 'return ' + f)(window.__app), r = document.getElementById('out').getBoundingClientRect(); return [r.left + q.x / window.__app.W * r.width, r.top + q.y / window.__app.H * r.height]; }, f), hold = async (from, to) => { await p.mouse.move(...from); await p.mouse.down(); await settle(p, 250); if (to) await p.mouse.move(...to, { steps: 4 }); await settle(p, 250); };
       for (const id of ['sax', 'trumpet', 'guitar', 'violin']) { await p.click('#games'); await p.click('#g-' + id); await p.click('#modes button >> nth=0'); await p.waitForFunction(() => window.__app.game.view.stage && window.__app.game.held?.A, null, { timeout: 20000 }); await hold(await spot('a.game.touchKeys()[1]')); assert.ok(await p.evaluate(() => { const g = window.__app.game; return g.padsOn[1] && (g.playing != null || g.buzz > 0 || g.power > .1); }), `${name}: ${id} ses vermedi`); await shot(p, `dokun-${id}-${name}`); await p.mouse.up(); }
-      await p.evaluate(() => { window.__app.play('pose'); window.__app.game.wait = 0; }); await p.waitForFunction(() => window.__app.game.want); const old = await p.evaluate(() => window.__app.touch.q.ar), wrist = await spot('a.game.body.p[19]'); await hold(wrist, [wrist[0] + 10, wrist[1] - 120]); assert.ok(Math.abs(await p.evaluate(() => window.__app.touch.q.ar) - old) > 15, name + ': kol kıpırdamadı'); await shot(p, `dokun-pose-${name}`); await p.mouse.up();
-      await p.evaluate(() => window.__app.play('free')); await p.waitForTimeout(300); await hold(await spot('({ x: a.W * .3, y: a.H * .3 })')); await p.mouse.up(); await p.waitForTimeout(700); await hold(await spot('({ x: a.W - Math.min(a.W, a.H) * .09, y: a.H * .5 })')); await p.mouse.up(); assert.ok(await p.evaluate(() => window.__app.active?.css), name + ': resim boyanmadı');
-      await hold(await spot('({ x: a.W * .25, y: a.H * .86 })'), await spot('({ x: a.W * .6, y: a.H * .88 })')); await p.mouse.up(); await p.waitForTimeout(200); assert.equal(await p.evaluate(() => window.__app.strs.list.length), 1, name + ': tel gerilmedi'); await shot(p, `dokun-free-${name}`);
+      await p.evaluate(() => { window.__app.play('pose'); window.__app.game.wait = 0; }); await p.waitForFunction(() => window.__app.game.want); await settle(p, 300); const wrist = await spot('a.game.body.p[19]'), to = [wrist[0] + 10, wrist[1] - 120]; await hold(wrist, to); const tip = await spot('a.game.body.p[19]'); assert.ok(Math.hypot(tip[0] - to[0], tip[1] - to[1]) < 50, name + ': el parmağı izlemedi'); await shot(p, `dokun-pose-${name}`); await p.mouse.up();
+      await p.evaluate(() => window.__app.play('free')); await settle(p, 300); await hold(await spot('({ x: a.W * .3, y: a.H * .3 })')); await p.mouse.up(); await settle(p, 700); await hold(await spot('({ x: a.W - Math.min(a.W, a.H) * .09, y: a.H * .5 })')); await p.mouse.up(); assert.ok(await p.evaluate(() => window.__app.active?.css), name + ': resim boyanmadı');
+      await hold(await spot('({ x: a.W * .25, y: a.H * .86 })'), await spot('({ x: a.W * .6, y: a.H * .88 })')); await p.mouse.up(); await settle(p, 200); assert.equal(await p.evaluate(() => window.__app.strs.list.length), 1, name + ': tel gerilmedi'); await shot(p, `dokun-free-${name}`);
       await p.evaluate(() => window.__app.play('dodge')); await p.keyboard.press('Escape'); await p.waitForURL('**/oyun/zipla-ve-egil/');
       await p.click('#go2'); await p.click('#games'); await shot(p, `dokun-menu-${name}`); assert.equal(await p.locator('#list button').count(), TOUCH.size);
       assert.equal(await p.evaluate(() => window.asked), 0, 'kamera istendi'); assert.deepEqual(got.filter(u => /\.task|vision_|wasm/.test(u) || /^http/.test(u) && !u.startsWith(URL_)), []); await ctx.close();
+    }
+  },
+  async 'şekil yerleştir: gerçek sürüklemeyle dört sürüm de oynanır'() {
+    for (const [name, viewport] of [['dikey', { width: 390, height: 844 }], ['yatay', { width: 844, height: 390 }], ['genis', { width: 1280, height: 720 }]]) {
+      const ctx = await browser.newContext({ viewport }), p = await ctx.newPage(); p.on('pageerror', e => errors.push('şekil ' + e.message)); await p.goto(URL_ + '/tr/oyun/sekil-yerlestir/'); await p.click('#go2'); await p.waitForSelector('#cam:not([hidden])');
+      for (const mode of ['ilk', 'karisik', 'benzer', 'alan']) {
+        if (await p.locator('#pick').isHidden()) await p.click('#ver'); await shot(p, `sekil-secim-${name}`); await p.click(`#modes [data-v="${mode}"]`); await p.waitForFunction(m => window.__app.game.mode.id === m && window.__app.game.board && window.__app.game.clock > .3, mode); await shot(p, `sekil-${name}-${mode}-bas`);
+        const plan = await p.evaluate(() => { const g = window.__app.game, B = g.board, r = document.getElementById('out').getBoundingClientRect(), at = q => [r.left + q.x / g.W * r.width, r.top + q.y / g.H * r.height]; if (!B.slots) { const o = g.ropeSpot(), w = [1, 2, 3, 4, 5].find(w => w * (B.S - w) === B.goals[0]); return [[at(B.knob), at({ x: o.x + w * o.c, y: o.y - (B.S - w) * o.c })]]; } return B.pieces.map(q => [at(q), at(B.slots.find(s => s.s === q.s))]); });
+        for (const [i, [a, b]] of plan.entries()) {
+          const top = await p.evaluate(([x, y]) => document.elementFromPoint(x, y)?.closest('button')?.id, a); assert.equal(top, undefined, `${name} ${mode}: parçanın üstünde ${top} düğmesi var`);
+          await p.mouse.move(...a); await p.mouse.down(); await p.mouse.move((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, { steps: 4 }); if (!i) { await p.waitForTimeout(150); await shot(p, `sekil-${name}-${mode}-orta`); } await p.mouse.move(...b, { steps: 4 }); await p.waitForTimeout(250); await p.mouse.up(); await p.waitForTimeout(120);
+        }
+        assert.ok(await p.evaluate(() => { const B = window.__app.game.board; return B.slots ? B.pieces.every(q => q.fixed) : B.found.length === 1; }), `${name} ${mode} bitmedi`); if (mode === 'ilk') await p.waitForTimeout(1000); await shot(p, `sekil-${name}-${mode}-son`);
+      }
+      await ctx.close();
     }
   },
   async 'telefon dönünce puan korunur'() {
@@ -170,12 +193,14 @@ const jobs = {
   },
 };
 let bad = 0;
-// Aynı anda en çok dört sahne: hepsi birden açılınca yavaş makinede oyun saati ilerleyemiyor ve süre doluyor.
+// Aynı anda en çok iki sahne: el ve beden takibi işlemciyi doldurur, yavaş makinede oyun saati ilerleyemez ve süre dolar.
 const queue = Object.entries(jobs).filter(([n]) => n.includes(process.argv[2] || ''));
-await Promise.all(Array.from({ length: 4 }, async () => {
+await Promise.all(Array.from({ length: 2 }, async () => {
   for (let job; (job = queue.shift());) {
     const [n, f] = job;
-    try { await f(); console.log('✓ ' + n); } catch (e) { bad++; console.log('✗ ' + n + '\n  ' + e.message.split('\n').slice(0, 20).join('\n  ')); }
+    const opened = [];
+    try { await mine.run(opened, f); console.log('✓ ' + n); } catch (e) { bad++; console.log('✗ ' + n + '\n  ' + e.message.split('\n').slice(0, 20).join('\n  ')); }
+    await Promise.all(opened.map(c => c.close().catch(() => {})));
   }
 }));
 if (errors.length) { bad++; console.log('Sayfa hataları:\n' + [...new Set(errors)].join('\n')); }

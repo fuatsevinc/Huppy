@@ -31,7 +31,18 @@ Object.assign(Game.prototype, {
   still(k, A, B) { this.held = { A, B, size: k, hands: [], press: Array(8).fill(false), yaw: Math.sin(this.clock * .9) * .12, pitch: 0, idle: 0, angle: 0 }; return k; },
   padsDraw(x) {
     const { U } = this; this.touchKeys().forEach((k, i) => {
-      const on = this.padsOn?.[i], r = k.r * (on ? .93 : 1); x.globalAlpha = on ? 1 : .82; x.fillStyle = k.c; x.strokeStyle = on ? '#fff' : '#ffffffb0'; x.lineWidth = U * (on ? .014 : .008); x.beginPath(); x.arc(k.x, k.y, r, 0, TAU); x.fill(); x.stroke(); x.globalAlpha = 1;
+      const on = this.padsOn?.[i], r = k.r * (on ? .92 : 1);
+      x.save();
+      const disc = (dy, color) => {
+        x.fillStyle = color; x.beginPath(); x.arc(k.x, k.y + dy, r, 0, TAU); x.fill();
+      };
+      disc(on ? 0 : r * .11, '#19163e');
+      disc(0, k.c);
+      const shine = x.createLinearGradient(0, k.y - r, 0, k.y + r);
+      shine.addColorStop(0, '#ffffff99'); shine.addColorStop(.42, '#ffffff00'); shine.addColorStop(1, '#24104055');
+      disc(0, shine);
+      x.strokeStyle = on ? '#fff' : '#ffffffaa'; x.lineWidth = r * (on ? .19 : .08); x.stroke();
+      x.restore();
       if (k.t) this.label(x, k.t, k.x, k.y, Math.min(U * .055, r * 1.5 / k.t.length * 1.4));
     });
   },

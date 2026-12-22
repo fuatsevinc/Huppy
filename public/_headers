@@ -9,5 +9,7 @@
   Cache-Control: public, max-age=2592000
 /kapaklar/*
   Cache-Control: public, max-age=86400
+/kucuk/*
+  Cache-Control: public, max-age=86400
 /sprites/*
   Cache-Control: public, max-age=86400

@@ -1,0 +1,23 @@
+---
+// Oyun bölümü sayfası. Oyun seçimi ve yazılar: src/i18n/bolumler.js
+import Base from '../../../layouts/Base.astro'; import GameTile from '../../../components/GameTile.astro'; import Groups from '../../../components/Groups.astro';
+import { catalog } from '../../../data/catalog.js'; import { SITE } from '../../../config/site.js'; import { LANGS } from '../../../i18n/index.js'; import { groups, groupGames, crumbs } from '../../../i18n/bolumler.js';
+export const getStaticPaths = () => LANGS.flatMap(lang => groups(lang).map(({ id, slug }) => ({ params: { lang, bolum: slug }, props: { id } })));
+const { lang } = Astro.params, { id } = Astro.props, group = groups(lang).find(g => g.id === id), games = groupGames(id, catalog(lang));
+const schema = SITE.url ? { '@context': 'https://schema.org', '@graph': [
+  { '@type': 'CollectionPage', name: group.head, description: group.description, inLanguage: lang, url: SITE.url + group.url, mainEntity: { '@type': 'ItemList', itemListElement: games.map((g, i) => ({ '@type': 'ListItem', position: i + 1, name: g.name, url: `${SITE.url}/${lang}/oyun/${g.slug}/` })) } },
+  crumbs(SITE.url, [[SITE.name, `/${lang}/`], [group.name, group.url]]),
+] } : null;
+---
+<Base title={group.head} description={group.description} image={`/kapaklar/${games[0].slug}.webp?v=4`} schema={schema}>
+<main id="icerik">
+  <section class="top-band" style={`--c:${group.color}`}><div class="wrap"><h1>{group.head}</h1><p>{group.intro}</p></div></section>
+  <section class="wrap list"><ul class="tiles">{games.map((g, i) => <li><GameTile game={g} eager={i < 3} /></li>)}</ul></section>
+  <div class="wrap"><article class="prose">{group.qa.map(([q, a]) => <><h2>{q}</h2><p>{a}</p></>)}</article></div>
+  <div class="wrap end-links"><Groups current={id} /></div>
+</main>
+</Base>
+<style>
+.top-band h1{hyphens:auto;overflow-wrap:anywhere}.top-band{background:radial-gradient(circle at 94% 18%,#ffffff20 0 6%,transparent 6.2%),radial-gradient(circle at 87% 110%,#ffffff16 0 14%,transparent 14.2%),linear-gradient(112deg,#201044 15%,#271450bb 65%,#24134a55),var(--c);border-bottom:5px solid var(--c);color:#fff;padding-block:clamp(26px,4vw,52px)}.top-band p{font-size:clamp(17px,1.6vw,21px);line-height:1.5;max-width:60ch;margin-top:14px}
+.list{padding-block:12px 6px}.end-links{padding-block:30px 48px}
+</style>

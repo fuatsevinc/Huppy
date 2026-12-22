@@ -1,0 +1,22 @@
+name: Arama motorlarına bildir
+# Cloudflare canlı dalı yayınlayınca çalışır. Elle çalıştırmak için: Actions sekmesi, Run workflow.
+on:
+  check_run:
+    types: [completed]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: indexnow
+  cancel-in-progress: true
+jobs:
+  bildir:
+    if: github.event_name == 'workflow_dispatch' || (github.event.check_run.name == 'Cloudflare Pages' && github.event.check_run.conclusion == 'success' && github.event.check_run.check_suite.head_branch == github.event.repository.default_branch)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: node tools/indexnow.mjs

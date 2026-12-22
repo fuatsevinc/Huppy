@@ -13,6 +13,7 @@ export const scenes = {
   fight:  ['#ff9550','#aa1651','boks hedef0 hedef1'],
   pose:   ['#55cfff','#4f38b8','yildiz'],
   pop:    ['#8953ed','#311965','balon0 balon1 balon3 el'],
+  aim:    ['#27b8e8','#0c4a8f','balon0 balon1 balon4'],
   catch:  ['#28e5bf','#006378','elma portakal erik el'],
   slice:  ['#ff895a','#c31666','karpuz ic-karpuz'],
   mole:   ['#a0e947','#087957','cukur kostebek altinkostebek'],
@@ -21,7 +22,10 @@ export const scenes = {
   drums:  ['#ff52bc','#471694','d-snare d-tom1 d-kick d-hat'],
   piano:  ['#9e7bff','#34297d',''],
   wave:   ['#1766ad','#19093c','el'],
+  shapes: ['#3fe0c8','#0b7a72',''],
   foam:   ['#5fd3ff','#1b6fb0','kopuk yildiz elma'],
+  slime:  ['#8a5cff','#2f1470',''],
+  quiz:   ['#ffa14a','#b83a12','sayi balon0 balon2'],
   simon:  ['#6159c6','#191343','renk0 renk1 renk2 renk3'],
   rps:    ['#45d0ff','#2852b6','tas kagit makas'],
   free:   ['#704ced','#241154','']
@@ -196,6 +200,16 @@ export function paint(ctx, id, time, target) {
       for(let j=0;j<3;j++) draw(['balon0','balon1','balon3'][j],22+28*j,80-65*((t+j/3)%1),34);
       draw('el',aim,58+9*beat,46,swing*.3);
       break;
+    case 'aim': {
+      // Alttan çıkan kırmızı balon iki eşine değince üçü birden patlar.
+      const hit = t>.55, q = Math.min(1,t/.55);
+      for(let i=0;i<4;i++) draw(['balon1','balon4','balon4','balon1'][i],14+24*i,16,25);
+      if(!hit) { draw('balon0',38,37,25); draw('balon0',62,37,25); } else { spark(38,37,(t-.55)*30); spark(62,37,(t-.55)*30); spark(50,56,(t-.55)*30); }
+      draw('balon1',14,37,25); draw('balon4',86,37,25);
+      for(let i=0;i<4;i++) if(!hit) oval('#ffffffb0',50,82-7*i,1.3);
+      if(!hit) draw('balon0',50,94-38*q,25); else draw('balon1',50,94+30*(1-Math.min(1,(t-.55)*4)),25);
+      break;
+    }
     case 'catch': {
       const u=target?aim:50+24*sin(phase*Math.PI);
       const fruit=['elma','portakal','erik'][Math.floor(phase)%3];
@@ -279,6 +293,32 @@ export function paint(ctx, id, time, target) {
         else draw('kopuk',u,v,r);
       }
       break;
+    case 'shapes': {
+      // Daire yavaşça kendi yuvasına oturur, sonra kare.
+      const form=(k,u,v,r,c,hole)=>{ x.beginPath(); k?x.roundRect(u-r*.86,v-r*.86,r*1.72,r*1.72,r*.16):x.arc(u,v,r,0,tau); x.fillStyle=c; x.fill(); x.lineWidth=hole?2.4:1.4; x.strokeStyle=hole?'white':'#ffffff99'; x.stroke(); };
+      const f=k=>{ const q=Math.max(0,Math.min(1,(t-.08-k*.36)/.26)); return q*q*(3-2*q); }, out=t>.93?(1-t)/.07:1;
+      for(let k=0;k<2;k++) form(k,k?72:28,30,17,'#0a4f57',true);
+      x.save(); x.globalAlpha*=out; for(let k=0;k<2;k++) { const q=f(k); form(k,k?72-44*(1-q):28+44*(1-q),30+44*(1-q),16,k?'#ff7a14':'#1fd6cf'); if(q===1&&t<.62+k*.3) spark(k?72:28,30,14+20*Math.max(0,t-.34-k*.36)); } x.restore();
+      break; }
+    case 'slime': {
+      // İki uçtan çekilen yeşil slime: ortası incelir, bir damla süzülür.
+      const p=.5-.5*cos(a), w=22+12*p, thin=13-9*p, y=44+3*sin(a), l=50-w, r=50+w, g=x.createLinearGradient(0,y-18,0,y+20);
+      g.addColorStop(0,'#8dff5c'); g.addColorStop(.5,'#3fd52a'); g.addColorStop(1,'#1f9a1a');
+      const drop=(t*1.5)%1, dv=y+thin*.6+5+40*drop*drop;
+      x.fillStyle=g; x.beginPath(); x.moveTo(l,y-14);
+      x.bezierCurveTo(l+15,y-14,50-8,y-thin,50,y-thin); x.bezierCurveTo(50+8,y-thin,r-15,y-14,r,y-14);
+      x.arc(r,y,14,-tau/4,tau/4); x.bezierCurveTo(r-15,y+14,50+8,y+thin,50,y+thin); x.bezierCurveTo(50-8,y+thin,l+15,y+14,l,y+14);
+      x.arc(l,y,14,tau/4,-tau/4); x.closePath(); x.fill(); oval('#3fd52a',50,dv,3.2,4.4);
+      oval('#ffffffcc',l-4,y-7,4.5,2.4); oval('#ffffffcc',r-4,y-7,4.5,2.4); oval('#ffffff80',50,y-thin*.45,6,1.4);
+      break;
+    }
+    case 'quiz': {
+      const digit=(s,u,v,c='#fff')=>{ x.font='800 15px Rubik,system-ui'; x.textAlign='center'; x.textBaseline='middle'; x.fillStyle=c; x.fillText(s,u,v); }, hit=t>.7, v=78-46*Math.min(1,t/.7);
+      box('#fff',18,6,64,20,5); digit(hit?'3+4=7':'3+4=?',50,17,hit?'#12803a':'#1c1430');
+      draw('balon0',20,v+8,34); digit('5',20,v+6); draw('balon2',80,v+6,34); digit('9',80,v+4);
+      if(!hit) draw('sayi',50,v+8,38); else spark(50,v+8,(t-.7)*60);
+      break;
+    }
     case 'simon':
       for(let i=0;i<4;i++) {
         const u=32+i%2*36,v=27+Math.floor(i/2)*36;

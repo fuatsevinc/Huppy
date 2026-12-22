@@ -1,20 +1,23 @@
 ---
 import Base from '../../../layouts/Base.astro'; import GameTile from '../../../components/GameTile.astro'; import AdSlot from '../../../components/AdSlot.astro'; import Player from '../../../components/Player.astro'; import Start from '../../../components/Start.astro';
-import { catalog, CATALOG } from '../../../data/catalog.js'; import { SITE } from '../../../config/site.js'; import { texts, fill, LANGS } from '../../../i18n/index.js'; import { TOUCH } from '../../../engine/touch.js';
+import { catalog, CATALOG } from '../../../data/catalog.js'; import { SITE } from '../../../config/site.js'; import { texts, fill, LANGS } from '../../../i18n/index.js'; import { TOUCH } from '../../../engine/touch.js'; import { homeGroup, crumbs } from '../../../i18n/bolumler.js'; import { SEARCH, FREE } from '../../../i18n/aramalar.js';
 export const getStaticPaths = () => LANGS.flatMap(lang => CATALOG.map(({ slug }) => ({ params: { lang, slug } })));
 const { lang, slug } = Astro.params, { ui } = texts(lang), games = catalog(lang), game = games.find(g => g.slug === slug);
 const others = games.filter(g => g !== game).sort((a, b) => (b.category === game.category) - (a.category === game.category)).slice(0, 6);
-const schema = { '@context': 'https://schema.org', '@type': 'VideoGame', name: game.name, description: game.about, inLanguage: lang, gamePlatform: ui.platform, applicationCategory: 'Game', operatingSystem: 'Web', offers: { '@type': 'Offer', price: 0, priceCurrency: 'EUR' }, ...(SITE.url && { url: `${SITE.url}/${lang}/oyun/${game.slug}/`, image: `${SITE.url}/kapaklar/${game.slug}.webp?v=3` }) };
+const asked = SEARCH[lang][game.id];   // insanların bu oyunu ararken yazdığı ad
+const group = homeGroup(game, lang), here = `/${lang}/oyun/${game.slug}/`;
+const about = { '@type': ['VideoGame', 'WebApplication'], name: game.name, ...(asked && { alternateName: asked }), description: game.about, inLanguage: lang, gamePlatform: ui.platform, applicationCategory: 'GameApplication', isAccessibleForFree: true, operatingSystem: 'Web', offers: { '@type': 'Offer', price: 0, priceCurrency: 'EUR' }, ...(SITE.url && { url: SITE.url + here, image: `${SITE.url}/kapaklar/${game.slug}.webp?v=4` }) };
+const schema = { '@context': 'https://schema.org', '@graph': [about, ...(SITE.url ? [crumbs(SITE.url, [[SITE.name, `/${lang}/`], [group.name, group.url], [game.name, here]])] : [])] };
 ---
-<Base title={fill(ui.playName, { name: game.name })} description={`${game.how}. ${game.about}`} image={`/kapaklar/${game.slug}.webp?v=3`} schema={schema}>
+<Base title={`${asked || fill(ui.playName, { name: game.name })}${lang === 'fr' ? ' ' : ''}: ${FREE[lang]}`} description={`${game.how}. ${game.about}`} image={`/kapaklar/${game.slug}.webp?v=4`} schema={schema}>
 <main id="icerik">
   <section class="stage" style={`--c:${game.color}`}><div class="wrap">
-    <img src={`/kapaklar/${game.slug}.webp?v=3`} width="720" height="480" alt="">
-    <div><h1>{game.name}</h1><p class="how">{game.how}.</p><p class="goal">{game.goal}{game.category === 'beden' && ` · ${ui.wholeBody}`}</p><Start touch={TOUCH.has(game.id)} />
+    <img src={`/kapaklar/${game.slug}.webp?v=4`} width="720" height="480" alt="">
+    <div><p class="path"><a href={group.url}>{group.name}</a></p><h1>{game.name}</h1><p class="how">{game.how}.</p><p class="goal">{game.goal}{game.category === 'beden' && ` · ${ui.wholeBody}`}</p><Start touch={TOUCH.has(game.id)} />
       <p class="safe">{ui.safe}</p></div>
   </div></section>
   <div class="wrap cols">
-    <article class="prose"><p class="lead">{game.about}</p>
+    <article class="prose">{asked && <h2 class="asked">{asked}</h2>}<p class="lead">{game.about}</p>
       <h2>{ui.howTo}</h2><ol>{game.steps.map(s => <li>{s}</li>)}</ol>
       <h2>{ui.tips}</h2><ul>{game.tips.map(s => <li>{s}</li>)}</ul>
       <h2>{ui.unseen}</h2><p>{game.category === 'beden' ? ui.unseenBody : ui.unseenHand} <a href={`/${lang}/nasil-calisir/`}>{ui.moreHelp}</a></p></article>
@@ -29,6 +32,8 @@ const schema = { '@context': 'https://schema.org', '@type': 'VideoGame', name: g
 .stage{background:var(--c);color:#fff}
 .stage .wrap{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:20px 48px;align-items:center;padding-block:clamp(16px,3vw,40px)}
 .stage img{width:100%;height:auto;border-radius:24px;border:5px solid #fff}
+.prose .asked{margin-top:0}
+.path{margin-bottom:6px;font-weight:600}.path a{display:inline-flex;align-items:center;min-height:44px}
 .how{font-size:20px;line-height:1.45;margin:12px 0}.goal{width:fit-content;background:#0004;border-radius:14px;padding:4px 14px;font-weight:600;margin-bottom:22px}
 .safe{font-size:15px;margin-top:16px}.stage :global(.btn){background:var(--sun);color:var(--ink);min-height:60px;border-radius:30px;font-size:19px}
 .cols{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 60px;padding-block:44px}.cols :global(.kule){width:300px;margin:110px 0 0;align-self:start}/* oyun düğmesinden en az 150 px uzak */.lead{font-size:20px;line-height:1.5}

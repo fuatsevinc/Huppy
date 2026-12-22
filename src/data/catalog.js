@@ -4,6 +4,10 @@ import '../engine/more.js';
 import '../engine/music.js';
 import '../engine/body.js';
 import '../engine/foam.js';
+import '../engine/shapes.js';
+import '../engine/slime.js';
+import '../engine/aim.js';
+import '../engine/quiz.js';
 import { texts, playTexts, fill } from '../i18n/index.js';
 import { setTexts } from '../i18n/oyun.js';
 
@@ -23,6 +27,7 @@ const CONTENT = {
   fight: { slug: 'yumruk-ve-tekme', category: 'beden', color: '#2a1f4a' },
   pose: { slug: 'poz-ver', category: 'beden', color: '#b14bff' },
   pop: { slug: 'balon-patlat', category: 'hizli', color: '#1e7bff' },
+  aim: { slug: 'renkli-balon-atisi', category: 'hizli', color: '#0a7fb0' },
   catch: { slug: 'yakala', category: 'hizli', color: '#17b169' },
   slice: { slug: 'meyve-kes', category: 'hizli', color: '#7a3cff' },
   mole: { slug: 'kostebek', category: 'hizli', color: '#ff8a14' },
@@ -37,6 +42,9 @@ const CONTENT = {
   piano: { slug: 'piyano', category: 'muzik', color: '#1c1430' },
   wave: { slug: 'sihirli-ses', category: 'muzik', color: '#241a4d' },
   foam: { slug: 'kopuk-patlat', category: 'zihin', color: '#1483b8' },
+  shapes: { slug: 'sekil-yerlestir', category: 'zihin', color: '#0f9a8c' },
+  slime: { slug: 'slime', category: 'zihin', color: '#2f9e1b' },
+  quiz: { slug: 'sayi-balonlari', category: 'zihin', color: '#c2410c' },
   simon: { slug: 'renk-hafizasi', category: 'zihin', color: '#4b2a8c' },
   rps: { slug: 'tas-kagit-makas', category: 'zihin', color: '#ff3d5a' },
   free: { slug: 'tel-ve-boya', category: 'zihin', color: '#241a4d' },
