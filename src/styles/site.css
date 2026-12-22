@@ -33,7 +33,7 @@ header.top .wrap{flex-wrap:wrap;padding-block:8px 4px}.logo{width:100%}header.to
 .page{padding-block:clamp(32px,6vw,64px)}
 .bos{background:#fff1c2;border-radius:6px;padding:1px 7px;font-weight:600}
 
-.reklam{margin:36px auto;text-align:center;min-height:100px;max-width:970px}.reklam>small{display:block;color:var(--mute);font-size:13px;margin-bottom:4px}
+.reklam{margin:56px auto;text-align:center;min-height:100px;max-width:970px}.reklam>small{display:block;color:var(--mute);font-size:13px;margin-bottom:4px}
 .reklam .ornek{display:grid;place-items:center;min-height:110px;border:2px dashed #b8afc8;border-radius:14px;color:var(--mute);font-weight:600}
 .reklam.kule .ornek{min-height:300px}
 

@@ -150,7 +150,7 @@ $('games').onclick = () => { menu(!menuOpen); if (!menuOpen) game?.hold(); }; $(
 let switching = false, waiting = false;
 async function next(id) {
   if (switching) return; switching = true;
-  try { if (!rec) await adBetweenGames({ pause() { running = false; sound?.ctx.suspend(); }, resume() { sound?.ctx.resume(); if (stream && !running) { running = true; lastT = -1; requestAnimationFrame(tick); } } }); }
+  try { if (!rec && !tv) await adBetweenGames({ pause() { running = false; sound?.ctx.suspend(); }, resume() { sound?.ctx.resume(); if (stream && !running) { running = true; lastT = -1; requestAnimationFrame(tick); } } }); }
   finally { switching = false; }
   if (!stream) return; play(id);
   if (usesBody(id) ? poser : hands) return;

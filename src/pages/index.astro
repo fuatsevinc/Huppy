@@ -17,10 +17,11 @@ const BANDS = { beden: ['#ff7a5c'], hizli: ['#8fd3ff'], muzik: ['#d9c2ff'], zihi
       <a class="sq" href={`/oyun/${g.slug}/`}>{i === 0 ? <canvas id="tanitim" aria-hidden="true"></canvas> : <img src={`/thumbs/${g.slug}-kare.webp`} width="640" height="640" alt="" loading="eager">}<span>{g.name}</span></a></li>)}</ul>
   </div></section>
   <Row id="one-cikan" title="Öne çıkan oyunlar" note="Başlamak için en iyileri" color="#2a1f4a" dark games={front} />
+  <div class="wrap"><AdSlot slot="home" /></div>
   {CATEGORIES.map(c => <>
     <Row id={c.id} title={c.name} note={c.note} color={BANDS[c.id][0]} games={CATALOG.filter(g => g.category === c.id)} />
-    {c.id === 'hizli' && <div class="wrap"><AdSlot slot="home" /></div>}
   </>)}
+  <div class="wrap"><AdSlot slot="homeEnd" /></div>
   <section class="tv"><div class="wrap"><div><h2>Televizyonun karşısında bütün vücudunla oyna</h2><p>Kameralı bilgisayarını televizyona bağla, geriye çekil. Oyunları uzaktan elinle ya da ok tuşlarıyla seçersin.</p></div><a class="btn light" href="/tv/">Televizyon görünümü</a></div></section>
 </main>
 </Base>

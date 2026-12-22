@@ -8,17 +8,19 @@ Site düz dosyalardan oluşur. Önerilen yer Cloudflare Pages: depoyu bağla, ko
 
 GitHub Pages kullanılmamalı: çevrimiçi iş yürütmek için izin vermiyor ve ayda 100 GB esnek trafik sınırı var ([kaynak](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits)). Her yeni oyuncu yaklaşık 19 MB indirdiği için bu sınır kabaca 5.000 yeni oyuncuda dolar.
 
-Yayından önce `src/config/site.js` içinde `SITE.url`, `LEGAL.owner`, `LEGAL.address` ve `LEGAL.email` doldurulur, sonra `npm run yayin-kontrol` çalıştırılır.
+Yayından önce `src/config/site.js` içinde `SITE.url`, `LEGAL.owner`, `LEGAL.city` ve `LEGAL.email` doldurulur, sonra `npm run yayin-kontrol` çalıştırılır.
 
 ## 2. Reklam
 
 | Reklam | Nerede | Ne gerekiyor |
 |---|---|---|
-| Sayfa içi | Ana sayfada bölüm arası, oyun sayfasında anlatımın yanı | Onaylı AdSense hesabı, `publisherId` ve `slots` |
+| Sayfa içi, beş yer | Ana sayfada öne çıkanların altı ve son şeridin altı, oyun sayfasında anlatımın yanı ve sıradaki oyunların altı, Nasıl çalışır sayfasının sonu | Onaylı AdSense hesabı, `publisherId` ve `slots` |
 | Oyun arası tam ekran | "Tekrar oyna" ya da başka oyuna geçerken, en sık 3 dakikada bir | Ayrıca [H5 Games Ads başvurusu](https://developers.google.com/ad-placement/docs/signup) ve onayı, sonra `h5Games: true` |
 
 - H5 başvurusu onaylı bir AdSense hesabı ister ve kabul garantisi yoktur.
 - Oyun oynanırken reklam çıkmaz. Google tam ekran reklamı yalnızca doğal geçişlerde kabul ediyor ([kural](https://support.google.com/adsense/answer/9959170?hl=en)).
+- Reklam kutusu oyuna giriş düğmesinden en az 150 piksel uzakta durur. Google oyunlar için [bu uzaklığı öneriyor](https://support.google.com/adsense/answer/2768340?hl=en). `npm run test:reklam` bunu ölçer.
+- Başlık yalnızca "Reklamlar" olabilir ([kural](https://support.google.com/adsense/answer/1346295?hl=en)). Hukuki sayfalarda ve oyun ekranının içinde reklam kutusu yoktur.
 - `ads.txt` kimlik girilince kendiliğinden dolar.
 - Reklam yerlerini hesap olmadan görmek için: `PUBLIC_REKLAM_ONIZLEME=1 npm run dev`.
 - Televizyon sayfasında reklam yoktur.
@@ -33,7 +35,7 @@ Avrupa Ekonomik Alanı, Birleşik Krallık ve İsviçre'de **kişiselleştirilmi
 
 Siteyi çocuklar da kullanabilir. Bu yüzden:
 
-- `ageTreatment: 1` her reklam isteğini çocuklara uygun olarak işaretler ([Google açıklaması](https://support.google.com/adsense/answer/3248194?hl=en)). Site, Search Console'dan da aynı biçimde işaretlenmeli. Bu ayar geliri düşürebilir ama korumayı bırakmadan değiştirilmemeli.
+- `ageTreatment: 1` her reklam isteğini çocuklara uygun olarak işaretler ([Google açıklaması](https://support.google.com/adsense/answer/3248194?hl=en)). **Zorunlu adım:** reklam açılmadan önce bütün site Search Console'dan da aynı biçimde işaretlenir, çünkü kod içindeki işaretin oyun arası reklamlara uygulandığı doğrulanmadı. Bu ayar geliri düşürebilir ama korumayı bırakmadan değiştirilmemeli.
 - ABD'nin COPPA kuralı genişledi ve uyum süresi 22 Nisan 2026'da doldu: biyometrik veriler kapsamda, çocuk verisini üçüncü kişilere vermek için ayrı ebeveyn izni gerekiyor ([özet](https://www.finnegan.com/en/insights/articles/coppas-amended-rule-is-now-in-full-effect-what-operators-need-to-know.html)).
 - El noktaları cihazdan çıkmadığı için toplanmıyor. Üyelik, sıralama tablosu, sohbet ya da ölçüm eklenirse bu değerlendirme baştan yapılmalı.
 
@@ -49,5 +51,5 @@ Siteyi çocuklar da kullanabilir. Bu yüzden:
 1. Alan adını almak.
 2. Barındırma hesabını açıp depoyu bağlamak.
 3. AdSense hesabını açmak, siteyi eklemek, ödeme ve vergi bilgisini girmek.
-4. İşletenin adını ve iletişim adresini belirlemek.
+4. Impressum için posta kodu ve şehri bildirmek (ad, sokak ve e-posta girildi).
 5. Gizlilik metinlerini bir avukata okutmak.

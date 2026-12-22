@@ -12,6 +12,7 @@ npm run dev              # http://localhost:4321
 npm run build            # yayınlanacak site dist/ klasörüne yazılır
 npm test                 # oyun kuralları (yarım saniye)
 npm run test:tarayici    # sahte kamerayla gerçek tarayıcı denemesi, önce build
+npm run test:reklam      # reklam yerleri: uzaklık ve oyun arası, örnek kutularla
 npm run thumbs           # kapak resimlerini yeniden üretir
 npm run yayin-kontrol    # yayından önce eksik kalanları listeler
 ```
