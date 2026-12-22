@@ -30,7 +30,7 @@ export const LEGAL = {
   form: 'Einzelunternehmer',   // Hukuki biçim
   representative: '',          // Yalnızca şirketse: temsile yetkili kişi
   street: 'Weg beim Jäger 9',  // Sokak ve numara (posta kutusu olmaz)
-  city: '',                    // Posta kodu ve şehir: '12345 Berlin'
+  city: '22453 Hamburg',       // Posta kodu ve şehir: '12345 Berlin'
   country: 'Deutschland',
   email: 'f.sevinc@deutlichnetz.de', // Herkese açık e-posta adresi
   phone: '',                   // İsteğe bağlı
