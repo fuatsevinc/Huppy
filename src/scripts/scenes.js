@@ -1,0 +1,246 @@
+// Kart koordinatları 100 × 100. Tüm hareketler zamana bağlı, kamera ve ses kullanılmaz.
+import { sprite } from '../engine/games.js';
+
+export const scenes = {
+  kick:   ['#1ea7ff','#132e9b','futbol'],
+  keeper: ['#39d8fa','#224dcb','futbol eldiven'],
+  dodge:  ['#ac66ff','#4223a0','engel'],
+  fight:  ['#ff9550','#aa1651','boks hedef0 hedef1'],
+  pose:   ['#55cfff','#4f38b8','yildiz'],
+  pop:    ['#8953ed','#311965','balon0 balon1 balon3 el'],
+  catch:  ['#28e5bf','#006378','elma portakal erik el'],
+  slice:  ['#ff895a','#c31666','karpuz ic-karpuz'],
+  mole:   ['#a0e947','#087957','cukur kostebek altinkostebek'],
+  ball:   ['#ffbf35','#ed5234','top el'],
+  pong:   ['#4edaac','#1073a4','tenis'],
+  drums:  ['#ff52bc','#471694','d-snare d-tom1 d-kick d-hat'],
+  piano:  ['#9e7bff','#34297d',''],
+  wave:   ['#1766ad','#19093c','el'],
+  simon:  ['#6159c6','#191343','renk0 renk1 renk2 renk3'],
+  rps:    ['#45d0ff','#2852b6','tas kagit makas'],
+  free:   ['#704ced','#241154','']
+};
+const tau = Math.PI * 2;
+const {sin, cos, max, abs} = Math;
+const jump = t => 4*t*(1-t);
+
+export function paint(ctx, id, time, target) {
+  const phase = time / 1.65, t = phase % 1, a = tau*t;
+  const beat = cos(a), swing = sin(a), lift = jump(t);
+  const x = ctx;
+  const line = (c,w,...p) => {
+    x.strokeStyle=c; x.lineWidth=w; x.beginPath(); x.moveTo(p[0],p[1]);
+    for(let i=2;i<p.length;i+=2) x.lineTo(p[i],p[i+1]);
+    x.stroke();
+  };
+  const oval = (c,u,v,r,h=r) => {
+    x.fillStyle=c; x.beginPath(); x.ellipse(u,v,r,h,0,0,tau); x.fill();
+  };
+  const box = (c,u,v,w,h,r=2) => {
+    x.fillStyle=c; x.beginPath(); x.roundRect(u,v,w,h,r); x.fill();
+  };
+  const draw = (key,u,v,size,rot=0) => {
+    x.save(); x.translate(u,v); x.rotate(rot);
+    x.drawImage(sprite(key),-size/2,-size/2,size,size); x.restore();
+  };
+  const spark = (u,v,r) => {
+    if(r<1) return;
+    for(let k=0;k<8;k++) {
+      const b=k*tau/8+.2;
+      line(k%2?'#ffeb59':'white',1.8,u+r*cos(b),v+r*sin(b),u+1.4*r*cos(b),v+1.4*r*sin(b));
+    }
+  };
+  const note = (u,v,c) => {
+    oval(c,u,v,3.8,2.7); line(c,2,u+3,v,u+3,v-11,u+8,v-10);
+  };
+  // Eklemler ayrı hareket eder. Ayak yere basarken diz bükülür.
+  function kid(u,v,kick,reach,arms) {
+    x.save(); x.translate(u,v);
+    const navy='#26194f';
+    const finish=(u,v,r,color,lo,hi)=>{
+      const g=x.createRadialGradient(u-r*.35,v-r*.36,0,u,v,r);
+      g.addColorStop(0,hi); g.addColorStop(.58,color); g.addColorStop(1,lo);
+      return g;
+    };
+    const skin='#ffac70';
+    for(const d of [-1,1]) {
+      const k=d>0?kick:0, foot=10*d+18*k;
+      line(navy,6,4*d,0,8*d+5*k,10-8*k,foot,19-14*k);
+      line('white',5,foot,20-14*k,foot+4*d,20-14*k);
+      const hand=19*d+reach*4, h=-14+arms*d-5*reach;
+      line(skin,5,6*d,-12,13*d,-11+arms*d*.6,hand,h);
+      oval(skin,hand,h,3.4);
+    }
+    box(navy,-8,-4,16,8,3);
+    box(finish(0,-10,11,'#ff9123','#cc430b','#ffca68'),-9,-19,18,18,5);
+    line('white',1.8,-3,-17,0,-15,3,-17);
+    line('#ffce4d',2,-5,-16,-5,-9);
+    oval('#3b2140',0,-28,11,11);
+    oval(finish(0,-26,10,skin,'#d96f41','#ffdaab'),0,-26,10,9);
+    for(const d of [-1,1]) oval('#f98460',d*6,-24,1.8,1);
+    for(const d of [-1,1]) oval(navy,d*4,-26,1.3,1.8);
+    for(const [i,j] of [[-6,-34],[0,-36],[6,-35]]) oval(finish(i,j,5,'#48273a','#271328','#905442'),i,j,5,4);
+    line(navy,1,-2,-22,0,-21,2,-22);
+    x.restore();
+  }
+  x.lineCap=x.lineJoin='round';
+  const [light,dark]=scenes[id];
+  const bg=x.createRadialGradient(44,34,3,50,45,79);
+  bg.addColorStop(0,light); bg.addColorStop(1,dark);
+  x.fillStyle=bg; x.fillRect(0,0,100,100);
+  for(let i=0;i<12;i++) oval('#ffffff26',(i*43+7)%100,(i*67+11)%94,1+i%3);
+  const aim=target ? target.x : 50+28*swing;
+  if(id==='kick'||id==='keeper') {
+    box('#149754',0,62,100,38,0);
+    for(let i=-1;i<3;i++) line('#ffffff26',10,10+i*28,62,-8+i*38,100);
+    line('#ffffffaa',1,0,77,100,77);
+  }
+  switch(id) {
+    case 'kick': {
+      oval('#13326d55',36,81,23,3);
+      kid(32,59,max(0,beat),0,3*swing);
+      draw('futbol',62+9*sin(a/2),52-33*lift,31,phase*tau);
+      spark(62,63,10*max(0,1-lift*5));
+      break;
+    }
+    case 'keeper': {
+      for(let j=10;j<95;j+=8) line('#ffffff55',.7,j,16,j,68);
+      for(let j=17;j<69;j+=8) line('#ffffff55',.7,9,j,91,j);
+      line('white',3,8,68,8,15,92,15,92,68);
+      const u=target?aim:50+23*sin(phase*Math.PI),v=23+27*lift;
+      draw('eldiven',u-15,58+4*beat,36,-.45);
+      draw('eldiven',u+15,58+4*beat,36,.45);
+      draw('futbol',u,v,17+18*lift,phase*5);
+      spark(u,50,18*max(0,1-abs(t-.5)*12));
+      break;
+    }
+    case 'dodge': {
+      line('#c5a6ff',3,0,81,100,81);
+      const low=Math.floor(phase)%2===0;
+      const move=max(0,1-abs(t-.5)*3);
+      oval('#27115255',49,79,16,3);
+      x.save(); x.translate(48,79); x.scale(1,low?1:1-.48*move);
+      kid(0,-22-(low?19*move:0),0,move,5*move); x.restore();
+      draw('engel',123-146*t,low?71:30,34);
+      break;
+    }
+    case 'fight': {
+      const punch=max(0,beat)**4;
+      draw('hedef1',79,23+3*swing,28,.2+swing*.1);
+      draw('hedef0',64+8*punch,48,57+6*punch);
+      spark(52,49,21*punch);
+      draw('boks',24+20*punch,62-12*punch+3*swing,52,1+.12*swing);
+      break;
+    }
+    case 'pose':
+      line('#b3ffff',2,10,28,10,12,26,12);
+      line('#b3ffff',2,74,12,90,12,90,28);
+      kid(50+6*swing,58,0,1,16*swing);
+      draw('yildiz',50+34*swing,12+2*beat,16,swing);
+      break;
+    case 'pop':
+      for(let j=0;j<3;j++) draw(['balon0','balon1','balon3'][j],22+28*j,80-65*((t+j/3)%1),34);
+      draw('el',aim,58+9*beat,46,swing*.3);
+      break;
+    case 'catch': {
+      const u=target?aim:50+24*sin(phase*Math.PI);
+      const fruit=['elma','portakal','erik'][Math.floor(phase)%3];
+      draw('el',u,67,48,1.25);
+      draw(fruit,u,13+35*Math.min(1,t*1.6)**2,38,.3*swing);
+      spark(u,50,16*max(0,1-abs(t-.65)*8));
+      break;
+    }
+    case 'slice': {
+      const v=72-35*lift;
+      if(t<.46) draw('karpuz',50,v,53,phase*4);
+      else {
+        const d=(t-.46)*2;
+        for(const side of [-1,1]) {
+          x.save(); x.translate(50+side*d*30,v); x.rotate(side*d);
+          x.beginPath(); x.rect(side<0?-30:0,-30,30,60); x.clip();
+          draw('ic-karpuz',0,0,55); x.restore();
+          for(let j=0;j<5;j++) oval('#ffb3af',50+side*d*(21+6*j),v-d*j*14,1.8);
+        }
+      }
+      if(t>.36&&t<.62) line('white',3,16,78,50,38,86,8);
+      break;
+    }
+    case 'mole':
+      for(const [j,u,v] of [[0,50,44],[1,24,76],[2,76,76]]) {
+        const h=max(0,sin((phase*.65+j/3)*tau));
+        draw('cukur',u,v,46);
+        x.save(); x.beginPath(); x.rect(0,0,100,v+2); x.clip();
+        draw(j?'kostebek':'altinkostebek',u,v+20-36*h,42); x.restore();
+      }
+      break;
+    case 'ball': {
+      const u=target?aim:50+19*swing;
+      draw('el',u,78+4*beat,47,.15*swing);
+      draw('top',u,46-27*lift,38,-tau*phase);
+      spark(u,61,9*max(0,1-5*lift));
+      break;
+    }
+    case 'pong': {
+      line('#ffffff88',1,0,44,100,44);
+      const u=target?aim:50-28*cos(phase*Math.PI);
+      box('#191440',u-17,69,34,10,5); box('#ff467b',u-17,66,34,9,5);
+      draw('tenis',u,55-36*lift,25,phase*5);
+      break;
+    }
+    case 'drums':
+      draw('d-hat',76,26+beat*2,44,.12*beat);
+      draw('d-snare',24,49,43); draw('d-tom1',78,55,42);
+      draw('d-kick',50,64,43);
+      for(const side of [-1,1]){
+        const v=27+13*side*beat;
+        line('#663630',4,50+side*7,8,50+side*25,v);
+        line('#ffe192',2.4,50+side*7,7,50+side*25,v-1);
+        spark(50+side*25,43,max(0,side*beat)**6*10);
+      }
+      note(12,21+4*swing,'#fff275');
+      break;
+    case 'piano': {
+      const active=target?Math.min(6,Math.floor(aim*7/100)):Math.floor(3.49+3.49*swing);
+      box('#211749',5,31,90,42,5);
+      for(let i=0;i<7;i++) {
+        const u=9+12*i, down=i===active;
+        box(down?'#46fce2':'#eeeaff',u,34+(down?4:0),10.8,33,2);
+        if(down) note(u+3,22+4*beat,'#fff077');
+      }
+      for(const i of [1,2,4,5,6]) box('#271643',5+12*i,32,6,22);
+      break;
+    }
+    case 'wave':
+      for(let i=0;i<4;i++) {
+        x.beginPath(); x.strokeStyle=['#a866ff','#ff7374','#ffd64a','#47fff1'][i]; x.lineWidth=2.5;
+        for(let j=0;j<=100;j+=2) x.lineTo(j,40+sin(j*.14-a*2+i)*sin(j*Math.PI/100)*(target?30-target.y*.2:17+7*beat));
+        x.stroke();
+      }
+      draw('el',aim,66+8*beat,37,swing*.4);
+      break;
+    case 'simon':
+      for(let i=0;i<4;i++) {
+        const u=32+i%2*36,v=27+Math.floor(i/2)*36;
+        const on=[0,3,1,2][Math.floor(t*4)]===i;
+        if(on) oval('white',u,v,18.5);
+        draw('renk'+i,u,v,on?35+2*sin(4*a):30);
+      }
+      break;
+    case 'rps':
+      for(let i=0;i<3;i++){
+        const b=a+i*tau/3;
+        draw(['tas','kagit','makas'][i],50+28*sin(b),45-23*cos(b),37-6*cos(b),.18*sin(b));
+      }
+      break;
+    case 'free':
+      for(let i=0;i<3;i++){
+        const u=aim,v=26+i*19, bend=13*sin(a+i);
+        const c=['#ff6076','#3cfff0','#ffdd5a'][i];
+        x.beginPath(); x.moveTo(12,v); x.quadraticCurveTo(u,v+bend*2,88,v);
+        x.lineWidth=4; x.strokeStyle=c; x.stroke();
+        oval('white',12,v,4); oval('white',88,v,4);
+        oval(c,25+u/2,v+bend,5);
+      }
+      break;
+  }
+}

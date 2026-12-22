@@ -5,7 +5,6 @@ import '@fontsource/rubik/latin-700.css'; import '@fontsource/rubik/latin-ext-70
 import '@fontsource/rubik/latin-800.css'; import '@fontsource/rubik/latin-ext-800.css';
 import '../styles/site.css';
 import { SITE, ADS } from '../config/site.js';
-import Logo from '../components/Logo.astro';
 const { title, description = SITE.description, image = '/og.jpg', wide = false, schema = null, noindex = false } = Astro.props;
 const full = title ? `${title} | ${SITE.name}` : `${SITE.name}: kamerayla oynanan oyunlar`;
 const abs = p => SITE.url ? new URL(p, SITE.url).href : null;
@@ -33,12 +32,12 @@ const nav = [['/', 'Oyunlar'], ['/tv/', 'Televizyon'], ['/nasil-calisir/', 'Nas�
 <body>
 {!wide && <a class="skip" href="#icerik">İçeriğe geç</a>
 <header class="top"><div class="wrap">
-  <a class="logo" href="/"><Logo />{SITE.name}</a>
+  <a class="logo" href="/"><img src="/huppio/logo.webp" width="144" height="48" alt={SITE.name} /></a>
   <nav aria-label="Ana menü">{nav.map(([u, t]) => <a href={u} aria-current={u === here ? 'page' : undefined}>{t}</a>)}</nav>
 </div></header>}
 <slot />
 {!wide && <footer class="end"><div class="wrap">
-  <div class="first"><a class="logo" href="/"><Logo />{SITE.name}</a><p>Kameranın görüntüsü cihazından çıkmaz. El takibi tarayıcının içinde yapılır.</p></div>
+  <div class="first"><a class="logo" href="/"><img src="/huppio/logo.webp" width="144" height="48" alt={SITE.name} /></a><p>Kameranın görüntüsü cihazından çıkmaz. El takibi tarayıcının içinde yapılır.</p></div>
   <ul><li><a href="/#oyunlar">Bütün oyunlar</a></li><li><a href="/tv/">Televizyonda oyna</a></li><li><a href="/nasil-calisir/">Nasıl çalışır</a></li><li><a href="/hakkinda/">Hakkında ve iletişim</a></li></ul>
   <ul><li><a href="/impressum/">Impressum</a></li><li><a href="/gizlilik/">Gizlilik</a></li><li><a href="/cerezler/">Çerezler</a></li><li><a href="/kosullar/">Kullanım koşulları</a></li>{showConsent && <li><button data-izin-ac>Çerez tercihleri</button></li>}</ul>
 </div></footer>}

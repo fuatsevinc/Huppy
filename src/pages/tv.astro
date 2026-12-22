@@ -1,11 +1,11 @@
 ---
-import Base from '../layouts/Base.astro'; import Player from '../components/Player.astro'; import Start from '../components/Start.astro'; import Logo from '../components/Logo.astro';
+import Base from '../layouts/Base.astro'; import Player from '../components/Player.astro'; import Start from '../components/Start.astro';
 import { CATALOG } from '../data/catalog.js'; import { SITE } from '../config/site.js';
 const far = CATALOG.filter(g => !g.fingers), near = CATALOG.filter(g => g.fingers);
 ---
 <Base title="Televizyonda oyna" description="Kameralı oyunları televizyon ekranında, uzaktan elinle ya da kumandayla oyna." wide>
 <main id="icerik">
-  <div class="left"><a class="logo" href="/"><Logo size={56} />{SITE.name}</a>
+  <div class="left"><a class="logo" href="/"><img width="216" height="72" src="/huppio/logo.webp" alt={SITE.name} /></a>
     <h1>Ayağa kalk, geriye çekil</h1><p>İki üç metre geride dur, bütün vücudun görünsün. Resme basınca o oyun başlar. Kamerayı açıp uzaktan elinle de seçebilirsin.</p>
     <Start label="Kamerayı aç" />
     <details><summary>Televizyona nasıl bağlarım?</summary><ol><li>Kameralı bilgisayarını HDMI kablosuyla televizyona bağla.</li><li>Tarayıcıda bu sayfayı aç ve tam ekran yap.</li><li>Kamerayı sana baksın diye televizyonun altına ya da üstüne koy.</li></ol><p>Televizyonun kendi tarayıcısı çoğu modelde kamera açamaz.</p></details></div>
@@ -26,7 +26,7 @@ for (const b of document.querySelectorAll<HTMLButtonElement>('[data-oyun]')) b.o
 <style>
 /* Üç metreden okunacak ölçüler; kenarlarda televizyonların kırptığı pay bırakılır */
 main{min-height:100vh;background:var(--sun);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.75fr);gap:3vw;align-items:center}
-.left{padding:5vh 0 5vh 5vw}.logo{font-size:44px;margin-bottom:4vh}h1{font-size:clamp(40px,4.4vw,88px)}.left>p{font-size:clamp(20px,1.8vw,36px);line-height:1.4;margin:2vh 0 4vh}
+.left{padding:5vh 0 5vh 5vw}.logo{width:fit-content;background:white;border-radius:20px;padding:6px 16px;margin-bottom:4vh}h1{font-size:clamp(40px,4.4vw,88px)}.left>p{font-size:clamp(20px,1.8vw,36px);line-height:1.4;margin:2vh 0 4vh}
 .left :global(.btn){min-height:clamp(64px,8vh,110px);padding:0 2em;border-radius:60px;font-size:clamp(24px,2vw,40px)}
 details{margin-top:4vh;font-size:clamp(17px,1.3vw,26px)}summary{cursor:pointer;font-weight:600;padding:8px 0}
 .wall{padding:4vh 4vw 4vh 0}.wall h2{font-size:clamp(18px,1.5vw,30px);margin:0 0 1vh}.wall ul+h2{margin-top:2.4vh}

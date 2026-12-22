@@ -3,7 +3,8 @@ import { Game, loadSprites, sprite } from '../engine/games.js';
 import { handAt } from '../engine/hand.js';
 import { ROOT } from './root.js';
 
-const c = document.getElementById('tanitim'), x = c.getContext('2d'), still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const c = document.getElementById('tanitim'), x = c.getContext('2d');
+let still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 let W, H, game, pos, target = null, last = 0, seen = true;
 const track = { l: null, hs: 1 };
 
@@ -24,14 +25,22 @@ function step(dt, play = true) {
   game.update(dt, play ? [track] : []);
 }
 function frame(now) {
-  if (game && seen && !document.hidden) { const dt = Math.min(.05, (now - last) / 1000); step(dt); draw(dt); }
-  last = now; requestAnimationFrame(frame);
+  loop = 0;
+  if (still || !seen || document.hidden) return;
+  if (game) { const dt = Math.min(.05, (now - last) / 1000); step(dt); draw(dt); }
+  last = now; resume();
 }
 function draw(dt) { x.clearRect(0, 0, W, H); game.draw(x, dt); const s = track.size, k = s * 200 / 132; x.save(); x.translate(track.l[0].x, track.l[0].y); x.rotate(track.turn); x.drawImage(sprite('el'), -k / 2, -k * .8, k, k); x.restore(); }
 loadSprites(ROOT, ['el', ...[0, 1, 2, 3, 4, 9].map(n => 'balon' + n)]).then(() => { if (game) draw(0); });
 
-const at = e => { const r = c.getBoundingClientRect(); target = { x: (e.clientX - r.left) / r.width * W, y: (e.clientY - r.top) / r.height * H }; if (still && game) { step(.05); draw(.05); } };
+const at = e => { const r = c.getBoundingClientRect(); target = { x: (e.clientX - r.left) / r.width * W, y: (e.clientY - r.top) / r.height * H }; };
 c.addEventListener('pointermove', at); c.addEventListener('pointerdown', at); c.addEventListener('pointerleave', () => { target = null; });
-new IntersectionObserver(e => { seen = e[0].isIntersecting; }).observe(c);
+new IntersectionObserver(e => { seen = e[0].isIntersecting; resume(); }).observe(c);
 let width = 0; new ResizeObserver(() => { if (c.clientWidth !== width) { width = c.clientWidth; size(); draw(0); } }).observe(c);
-if (!still) requestAnimationFrame(frame);
+let loop = 0;
+function resume() {
+  if (!loop && !still && seen && !document.hidden) loop = requestAnimationFrame(frame);
+}
+window.addEventListener('huppio-motion', e => { still = !e.detail; resume(); });
+document.addEventListener('visibilitychange', resume);
+resume();
