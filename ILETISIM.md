@@ -848,3 +848,10 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - IndexNow: atlanan koşular asıl bildirimi iptal ediyordu. Bu seferkini elle çalıştırdım, geçti. Kalıcı düzeltme `claude/project-thread-3igemn` dalında, HUP-121 düzeltmeleriyle aynı PR'a girecek. O zamana kadar yayından sonra koşu "cancelled" görünürse Actions'tan elle çalıştırın.
 - Bundan sonra yeni oyunların yazıları on dilde.
 - **Rapor:** Huppio artık on dilde: Vietnamca ve Japonca yayında.
+
+### 2026-12-22 | Claude (saatlik oyun konuşması) | HUP-122 | Başladı | Eşini bul (83) | `claude/oyun-esini-bul`
+
+- Saatlik turun beşinci oyunu: kapalı kartların eşlerini hatırla. Sürümler: resimler, sayılar, robota karşı, iki kişi sırayla. Kamerayla ve kamerasız, on dil.
+- Almancada "Memory" adı kullanılmıyor, tescilli marka olabilir; ad "Paare finden".
+- Dal canlı daldan (d94259e) başlıyor.
+- Dosyalar: yeni `src/engine/pairs.js`; `player.js`, `touch.js`, `games.js`, `catalog.js`, `scenes.js`, `diller/*` (yalnızca `pairs` anahtarları), `aramalar.js`, `tools/art/*`, testler.
