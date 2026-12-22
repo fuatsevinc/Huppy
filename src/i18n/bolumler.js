@@ -13,7 +13,7 @@ const GROUPS = {
 
 export const TEXTS = {
   tr: {
-    more: 'Oyun bölümleri', kind: 'ücretsiz kamera oyunu',
+    more: 'Oyun bölümleri',
     el: {
       name: 'El hareketiyle', head: 'El hareketiyle oynanan oyunlar', description: 'Kameran elini görür, sen havada oynarsın: balon patlat, meyve kes, köstebeğe vur. Ücretsiz, tarayıcıda, indirme yok.',
       intro: 'Bu oyunlarda fare de kumanda da elindir. Kamera parmaklarını izler, ekrandaki balona ya da meyveye havada dokunursun.',
@@ -41,7 +41,7 @@ export const TEXTS = {
     },
   },
   de: {
-    more: 'Spielbereiche', kind: 'kostenloses Kameraspiel',
+    more: 'Spielbereiche',
     el: {
       name: 'Mit den Händen', head: 'Spiele mit Handbewegungen', description: 'Die Kamera sieht deine Hand und du spielst in der Luft: Ballons, Früchte, Maulwürfe. Kostenlos im Browser, ohne Download.',
       intro: 'Hier ist deine Hand die Maus und der Controller. Die Kamera folgt deinen Fingern und du berührst Ballons oder Früchte einfach in der Luft.',
@@ -69,7 +69,7 @@ export const TEXTS = {
     },
   },
   en: {
-    more: 'Game collections', kind: 'free webcam game',
+    more: 'Game collections',
     el: {
       name: 'Hand tracking', head: 'Hand tracking games', description: 'Your camera sees your hand and you play in the air: pop balloons, slice fruit, bop moles. Free in your browser, no download.',
       intro: 'In these games your hand is the mouse and the controller. The camera follows your fingers, so you touch balloons and fruit in mid-air.',
@@ -97,7 +97,7 @@ export const TEXTS = {
     },
   },
   fr: {
-    more: 'Collections de jeux', kind: 'jeu gratuit à la caméra',
+    more: 'Collections de jeux',
     el: {
       name: 'Avec les mains', head: 'Jeux contrôlés par les mains', description: 'La caméra voit ta main et tu joues dans les airs : ballons, fruits, taupes. Gratuit dans le navigateur, sans téléchargement.',
       intro: 'Ici, ta main remplace la souris et la manette. La caméra suit tes doigts et tu touches les ballons ou les fruits dans les airs.',
@@ -125,7 +125,7 @@ export const TEXTS = {
     },
   },
   es: {
-    more: 'Colecciones de juegos', kind: 'juego gratis con cámara',
+    more: 'Colecciones de juegos',
     el: {
       name: 'Con las manos', head: 'Juegos que se controlan con las manos', description: 'La cámara ve tu mano y juegas en el aire: globos, frutas, topos. Gratis en el navegador, sin descargas.',
       intro: 'Aquí tu mano es el ratón y el mando. La cámara sigue tus dedos y tocas los globos o las frutas en el aire.',
@@ -153,7 +153,7 @@ export const TEXTS = {
     },
   },
   it: {
-    more: 'Raccolte di giochi', kind: 'gioco gratis con la fotocamera',
+    more: 'Raccolte di giochi',
     el: {
       name: 'Con le mani', head: 'Giochi da controllare con le mani', description: 'La fotocamera vede la tua mano e giochi nell’aria: palloncini, frutta, talpe. Gratis nel browser, senza scaricare nulla.',
       intro: 'Qui la tua mano è il mouse e il controller. La fotocamera segue le dita e tu tocchi palloncini e frutta nell’aria.',
@@ -181,7 +181,7 @@ export const TEXTS = {
     },
   },
   nl: {
-    more: 'Spelcollecties', kind: 'gratis cameraspel',
+    more: 'Spelcollecties',
     el: {
       name: 'Met je handen', head: 'Spelletjes die je met je handen bestuurt', description: 'De camera ziet je hand en jij speelt in de lucht: ballonnen, fruit, mollen. Gratis in je browser, zonder download.',
       intro: 'Hier is je hand de muis en de controller. De camera volgt je vingers en je raakt ballonnen en fruit gewoon in de lucht aan.',
@@ -209,7 +209,7 @@ export const TEXTS = {
     },
   },
   pt: {
-    more: 'Coleções de jogos', kind: 'jogo grátis com câmera',
+    more: 'Coleções de jogos',
     el: {
       name: 'Com as mãos', head: 'Jogos controlados com as mãos', description: 'A câmera vê sua mão e você joga no ar: balões, frutas, toupeiras. Grátis no navegador, sem baixar nada.',
       intro: 'Aqui sua mão é o mouse e o controle. A câmera acompanha seus dedos e você toca nos balões e nas frutas no ar.',
