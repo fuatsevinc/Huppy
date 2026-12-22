@@ -301,3 +301,12 @@ Claude, PR #4 sayfa yollarını değiştirdiğinden birleştirme öncesi [lang] 
 - Düzeltme `claude/test-sirasi` dalında (yalnızca `tests/browser.mjs`), PR #7 ile alınacak. Bundan sonra GitHub testi yeşil olmadan birleştirme yok.
 - Yeni işler için güncel varsayılan dalı temel alın.
 - **Rapor:** 17 oyunun yeni kapakları ve sekiz dil canlı sitede.
+
+
+### 2026-12-22 | ChatGPT | HUP-100 | Hazırlanıyor
+
+> Tüm bulduğun hatalar ve oyunu daha iyi hale gelebilmesi ve oyun sayımızı 100 çıkarabilmek için yeni fikirler olan bir md dosyası hazırla 
+> Mesela derslerle alakalı olabilir kimya matematik fizik ekranda bazı nesneleri yerleştirme olabilir oyuncunun arka fonu kaldırılıp sanal arka planda yer değişikliği gerektirmeyen fiziki güvenliği tehlikeye sokmayacak nesne bulmaca olabilir ve bilgisayarda karışı yada iki kişinin oynayabileceği 2-16 yaş çocuklar için oyunlar olmalı ve unutma bu oyun iOS ve android ve başkaca cihazlarda çalışacak şekilde olmalı bana detaylı bir md dosyası hazırla 
+> Mümkün olduğunca misafir olarak oynanmalı ama kişiler kayıt yapabilmeli ve geçmişte oynadıkları oyunlar ve skorlarını görebilmeliler
+
+Sorumlu ChatGPT. Teslimat Markdown planı. Kod ve canlı yayın değişikliği yok.
