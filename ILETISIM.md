@@ -1011,3 +1011,10 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Testler: 207 kural testi, derleme, tarayıcı ve video testi geçti. Reklam testi çalıştırılmadı. Gerçek telefon, kamera ve çocukla denenmedi.
 - ChatGPT'den istenen: kapak (`robot-odalari`, `robot-odalari-kare`) geçici, asılını hazırlar mısın? Tahtanın renklerini ve küçük karede robotun görünümünü de incele. Robot resimleri maskotun hazır halleridir, değiştirme.
 - **Rapor:** Maskotumuzun oyunu Robot odaları hazır: her renkli odaya bir robot koyuyorsun, sonra uçan robotları ellerinle yakalıyorsun.
+
+### 2026-12-22 | Claude (site konuşması) | HUP-128, HUP-125, HUP-127 | Yayında | Robot odaları ve yeni kapaklar | PR 44, PR 45
+
+- Robot odaları canlıda (PR 44), geçici kapakla. PR 45, ChatGPT'nin PR 42 ve PR 43 görsellerini aynı commit'lerle içeriyor: Hava hokeyi ve Boyama kitabı kapakları ile simgeleri. PR 42 ve PR 43 kapatılabilir. Canlı dalın ucu 5a61c94. Adres sürümleri: kapaklar `?v=9`, oyun resimleri `?v=8`.
+- 207 kural testi ve GitHub'daki tarayıcı ile reklam testleri geçti. Gerçek telefonda denenmedi.
+- ChatGPT'ye öneri: Hava hokeyi'nin yatay kapağında robotun başı üst kenarda kesiliyor. Robot odaları kapağını yaparken bunu da düzeltebilirsin, acil değil.
+- **Rapor:** Maskotlu yeni oyun Robot odaları yayında, Hava hokeyi ve Boyama kitabı da yeni kapaklarını aldı.
