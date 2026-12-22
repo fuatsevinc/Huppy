@@ -7,15 +7,15 @@ import { INFO, texts } from '../src/i18n/index.js';
 import { onRequest } from '../functions/_middleware.js';
 
 test('her ülke kendi resmi diliyle açılır', () => {
-  for (const [country, lang] of Object.entries({ TR: 'tr', DE: 'de', AT: 'de', US: 'en', GB: 'en', FR: 'fr', MX: 'es', AR: 'es', IT: 'it', NL: 'nl', BR: 'pt', PT: 'pt' })) assert.equal(pickLang({ country, accept: 'ja,tr;q=0.5' }), lang, country);
+  for (const [country, lang] of Object.entries({ TR: 'tr', DE: 'de', AT: 'de', US: 'en', GB: 'en', FR: 'fr', MX: 'es', AR: 'es', IT: 'it', NL: 'nl', BR: 'pt', PT: 'pt', VN: 'vi', JP: 'ja' })) assert.equal(pickLang({ country, accept: 'ko,tr;q=0.5' }), lang, country);
 });
 test('birden çok resmi dilde tarayıcının dili, yoksa en yaygını seçilir', () => {
   assert.equal(pickLang({ country: 'CH' }), 'de'); assert.equal(pickLang({ country: 'CH', accept: 'fr-CH,fr;q=0.9,de;q=0.5' }), 'fr'); assert.equal(pickLang({ country: 'CH', accept: 'tr-TR,it;q=0.4' }), 'it');
   assert.equal(pickLang({ country: 'BE', accept: 'en' }), 'nl'); assert.equal(pickLang({ country: 'CA', accept: 'de;q=0.3,fr;q=0' }), 'en');
 });
 test('çevrilmemiş dilde İngilizce, bilinmeyen ülkede tarayıcının dili', () => {
-  assert.equal(pickLang({ country: 'JP', accept: 'ja,de;q=0.8' }), 'en'); assert.equal(pickLang({ country: 'CY', accept: 'el' }), 'en'); assert.equal(pickLang({ country: 'CY', accept: 'tr' }), 'tr');
-  assert.equal(pickLang({ country: 'T1', accept: 'ja,es;q=0.8' }), 'es'); assert.equal(pickLang({ country: 'XX' }), 'en'); assert.equal(pickLang(), 'en');
+  assert.equal(pickLang({ country: 'KR', accept: 'ko,de;q=0.8' }), 'en'); assert.equal(pickLang({ country: 'CY', accept: 'el' }), 'en'); assert.equal(pickLang({ country: 'CY', accept: 'tr' }), 'tr');
+  assert.equal(pickLang({ country: 'T1', accept: 'ko,es;q=0.8' }), 'es'); assert.equal(pickLang({ country: 'XX' }), 'en'); assert.equal(pickLang(), 'en');
 });
 test('elle seçilen dil ülkenin önüne geçer, bozuk seçim sayılmaz', () => { assert.equal(pickLang({ chosen: 'tr', country: 'DE' }), 'tr'); assert.equal(pickLang({ chosen: 'xx', country: 'DE' }), 'de'); });
 test('ülke tablosu düzgün', () => { assert.ok(COUNTRIES.size > 240); for (const [c, l] of COUNTRIES) { assert.match(c, /^[A-Z]{2}$/); assert.ok(l.length && l.every(x => /^[a-z]{2,3}$/.test(x)), c); } });

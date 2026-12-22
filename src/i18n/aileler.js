@@ -1,4 +1,4 @@
-// Ailelere bilgi sayfası (/tr/aileler/), sekiz dilde.
+// Ailelere bilgi sayfası (/tr/aileler/), bütün dillerde.
 // Yalnızca sitede gösterebildiğimiz şeyler yazılır. "Sağlıklı", "yüzde yüz güvenli", "uzmanlar öneriyor" gibi kanıtlayamadığımız sözler yazılmaz.
 // Üyelik, sohbet, satın alma ya da reklam eklenirse bu sayfa aynı değişiklikte güncellenir. Reklam cevabı src/config/site.js'e göre kendiliğinden değişir.
 export const FAMILIES = {
@@ -105,5 +105,31 @@ export const FAMILIES = {
       ['Com qual jogo começar?', 'Estoure as bolhas combina com os menores: sem tempo, sem pontos e sem perder. Sentem juntos e joguem um de cada vez.'],
     ],
     adsOff: 'No momento não há anúncios no site.', adsOn: 'O site tem anúncios. Eles só carregam com permissão, não são personalizados e são marcados como adequados para crianças.',
+  },
+  vi: {
+    name: 'Dành cho phụ huynh', title: 'Trò chơi cho trẻ em: thông tin cho phụ huynh', description: 'Huppio không có tài khoản, không có trò chuyện, không bán gì, và hình ảnh camera ở lại trên thiết bị. Những điều nên biết trước khi chơi.',
+    qa: [
+      ['Con tôi sẽ gặp ai trên trang này?', 'Không ai cả. Trang không có trò chuyện, tin nhắn, danh sách bạn bè hay bảng xếp hạng công khai. Bé chỉ chơi với những người đang ở trước thiết bị.'],
+      ['Trang hỏi những thông tin gì?', 'Chúng tôi không hỏi tên, địa chỉ email hay tuổi, và không có tài khoản. Điểm cao nhất và cài đặt âm thanh ở lại trên thiết bị bé đang dùng.'],
+      ['Hình ảnh từ camera được xử lý thế nào?', 'Hình ảnh được xử lý trong trình duyệt, không rời khỏi thiết bị và không được lưu. Nếu bạn không muốn dùng camera, mọi trò chơi đều chơi được bằng cách chạm với nút “Chơi không cần camera”.'],
+      ['Có chia sẻ video được không?', 'Video chỉ được tạo khi có người nhấn nút quay. Muốn chia sẻ từ trang phải trả lời một phép nhân dành cho người lớn. Nút tải video về thiết bị thì không cần trả lời, vì vậy hãy nói chuyện với con về điều này.'],
+      ['Có quảng cáo hay mua bán không?', '{ads} Trong trò chơi không có gì để mua.'],
+      ['Cần làm gì trước các trò vận động?', 'Chừa khoảng trống bằng một cánh tay ở mọi phía, dọn đồ trên sàn và chơi trên mặt sàn không trơn. Hãy nghỉ giữa chừng. Dừng lại nếu thấy đau, chóng mặt hoặc mệt. Ở một số trò, màu sắc thay đổi nhanh, hãy cẩn thận với trẻ nhạy cảm với ánh sáng.'],
+      ['Nên bắt đầu với trò nào?', 'Trò Nổ bong bóng hợp với các bé nhỏ nhất: không tính giờ, không tính điểm và không có thua. Hãy ngồi cùng bé và thay phiên nhau.'],
+    ],
+    adsOff: 'Hiện tại trang không có quảng cáo.', adsOn: 'Trang có quảng cáo. Quảng cáo chỉ được tải khi có sự đồng ý, không được cá nhân hóa và được đánh dấu là phù hợp với trẻ em.',
+  },
+  ja: {
+    name: '保護者の方へ', title: '子ども向けゲーム：保護者の方へのご案内', description: 'Huppioには会員登録もチャットも課金もなく、カメラの映像は端末の外に出ません。あそぶ前に知っておきたいことをまとめました。',
+    qa: [
+      ['サイトで知らない人とつながることはありますか？', 'ありません。チャット、メッセージ、友だちリスト、公開ランキングはどれもありません。いっしょにあそぶのは、端末の前にいる人だけです。'],
+      ['どんな情報をたずねますか？', '名前、メールアドレス、年齢はたずねません。会員登録もありません。最高点と音の設定は、お子さまが使っている端末の中に残ります。'],
+      ['カメラの映像はどうなりますか？', '映像はブラウザの中で処理され、端末の外に出ることも、保存されることもありません。カメラを使いたくない場合は、「カメラなしであそぶ」ボタンで、すべてのゲームをタッチであそべます。'],
+      ['動画の共有はできますか？', '動画は、だれかが録画ボタンを押したときだけ作られます。サイトから共有するには、大人向けのかけ算の問題に答える必要があります。動画を端末に保存するボタンには問題がないので、お子さまと話しておいてください。'],
+      ['広告や課金はありますか？', '{ads}ゲームの中で買うものはありません。'],
+      ['体を動かすゲームの前にすることは？', 'まわりに腕の長さくらいのすき間をあけ、床の物を片づけて、すべらない場所であそんでください。休けいをとり、痛み、めまい、つかれを感じたらやめてください。色がすばやく変わるゲームもあるので、光に敏感なお子さまはご注意ください。'],
+      ['どのゲームから始めればいいですか？', 'いちばん小さい子には「あわ割り」が合っています。時間も点数も負けもありません。いっしょにすわって、順番にあそんでください。'],
+    ],
+    adsOff: '現在、サイトに広告はありません。', adsOn: 'サイトには広告があります。同意したときだけ読み込まれ、個人向けに調整されず、子ども向けとして扱うよう指定されています。',
   },
 };

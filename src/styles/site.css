@@ -80,3 +80,6 @@ footer.end .logo {width:fit-content;background:white;padding:6px 14px;border-rad
   transform-origin:bottom right;
   --inset-y:-21%;
 }
+/* Vietnamcada harflerin üstünde iki işaret olur, satırlar açılır. Japoncada satır sözcük ortasından bölünmez. */
+:lang(vi) :is(h1,h2,h3){line-height:1.22}
+:lang(ja) :is(h1,h2,h3){line-height:1.3;letter-spacing:0}:lang(ja){word-break:auto-phrase;line-break:strict}

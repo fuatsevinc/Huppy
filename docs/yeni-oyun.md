@@ -21,4 +21,4 @@ Bir oyun dört parçadan oluşur. Örnek: `kaleci`.
 
 Sayfa, menü, site haritası ve kural testi kendiliğinden oluşur. Eksik içerik `npm test` ve `npm run build` sırasında hata verir.
 
-Oyunun arama kutusuna yazılan adını `src/i18n/aramalar.js` içine sekiz dilde ekle (ör. "Balon patlatma oyunu"). Başlıkta ve sayfada görünür. Başka bir oyunun ya da markanın adını yazma.
+Oyunun arama kutusuna yazılan adını `src/i18n/aramalar.js` içine bütün dillerde ekle (ör. "Balon patlatma oyunu"). Başlıkta ve sayfada görünür. Başka bir oyunun ya da markanın adını yazma.

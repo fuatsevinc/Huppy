@@ -1,6 +1,6 @@
 // Ziyaretçiye hangi dilde açılacağına karar verir. functions/ içindeki sunucu kodu ve testler kullanır.
 // Dil eklerken: kodu LANGS listesine yaz, src/i18n/diller/ içine metin dosyasını koy, index.js içindeki tabloya ekle. Ülke tablosuna dokunma.
-export const LANGS = ['tr', 'de', 'en', 'fr', 'es', 'it', 'nl', 'pt'];
+export const LANGS = ['tr', 'de', 'en', 'fr', 'es', 'it', 'nl', 'pt', 'vi', 'ja'];
 export const FALLBACK = 'en';
 
 // Ülkelerin resmi dilleri. İlk sıradaki en yaygın olandır. Henüz çevrilmemiş diller de yazılıdır, dil eklenince ülkesi kendiliğinden o dile geçer.

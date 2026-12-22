@@ -159,7 +159,7 @@ test('kamerasız: kaleci halkaya uzanır, hedefe dokununca vurur, top ayağa gel
     const s = play('kick', W, H), g = s.g; g.items = [{ kind: 'futbol', r: g.S * .085, x: W / 2 + g.S * .3, y: g.base.foot - g.S * .3, vx: 0, vy: g.S * .5, a: 0, cool: 0 }]; s.t.press(1, W / 2 + g.S * .3, g.base.foot - g.S * .2); s.step(10); assert.ok(g.score >= 1, 'top ' + W);
   }
 });
-test('kamerasız: her oyun kamerasız oynanır ve sekiz dilde anlatımı var', () => { for (const g of GAMES) assert.ok(TOUCH.has(g.id), g.id + ' TOUCH listesinde yok'); for (const g of GAMES) for (const l of LANGS) assert.equal(!!texts(l).play.touch[g.id], TOUCH.has(g.id), g.id + ' ' + l); });
+test('kamerasız: her oyun kamerasız oynanır ve bütün dillerde anlatımı var', () => { for (const g of GAMES) assert.ok(TOUCH.has(g.id), g.id + ' TOUCH listesinde yok'); for (const g of GAMES) for (const l of LANGS) assert.equal(!!texts(l).play.touch[g.id], TOUCH.has(g.id), g.id + ' ' + l); });
 test('köpük patlat: dokunulan patlar, dokunulmayan durur, puan ve bitiş yoktur', () => {
   for (const [W, H] of [[1280, 720], [640, 1280]]) {
     const s = play('foam', W, H), g = s.g; s.step(180); assert.ok(g.bubbles.length >= 6, 'ekran boş kalmaz'); assert.equal(g.pops_ || 0, 0, 'kendiliğinden patlamaz');
@@ -336,7 +336,7 @@ const tracer = (mode, W = 1280, H = 720) => { const g = new Game('trace', W, H, 
 // Bir harfi gerçek dokunuşlarla çizer; shift, çizginin ne kadar yanından gidildiğidir.
 const write = (s, every = 4, shift = 0) => { const { g, t, step } = s, { S, x, y } = g.tracePlace(), c = g.trace_.c; for (const P of strokes(c)) { const at = p => [x + (p.x + shift) * S, y + (p.y + shift) * S]; t.press(1, ...at(P[0])); step(2); for (let i = 1; i < P.length; i += every) { t.move(1, ...at(P[i])); step(); } t.move(1, ...at(P.at(-1))); step(2); t.release(1); step(2); } };
 
-test('harf çiz: sekiz dilin bütün harfleri tanımlı, kutunun içinde ve çizilebilir', () => {
+test('harf çiz: bütün dillerin bütün harfleri tanımlı, kutunun içinde ve çizilebilir', () => {
   const all = new Set(LANGS.flatMap(l => ['yol', 'buyuk', 'kucuk', 'rakam'].flatMap(m => symbols(m, texts(l.id ?? l.code ?? l).play.alphabet)))); assert.ok(all.size > 80, `${all.size}`);
   for (const c of all) for (const P of strokes(c)) { assert.ok(P.length >= 1, c); for (const p of P) assert.ok(p.x > -.02 && p.x < 1.02 && p.y > -.1 && p.y < 1.03, `${c} taştı: ${p.x} ${p.y}`); for (let i = 1; i < P.length; i++) assert.ok(Math.hypot(P[i].x - P[i - 1].x, P[i].y - P[i - 1].y) < .02, `${c} kopuk`); }
   assert.deepEqual(symbols('kucuk', 'HIİÇ'), ['h', 'ı', 'i', 'ç']); assert.deepEqual(symbols('kucuk', 'HI'), ['h', 'i']);

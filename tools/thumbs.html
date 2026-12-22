@@ -1,5 +1,6 @@
 <!doctype html><meta charset="utf-8">
 <link rel="stylesheet" href="/node_modules/@fontsource/rubik/latin-800.css"><link rel="stylesheet" href="/node_modules/@fontsource/rubik/latin-ext-800.css"><link rel="stylesheet" href="/node_modules/@fontsource/rubik/latin-700.css"><link rel="stylesheet" href="/node_modules/@fontsource/rubik/latin-ext-700.css">
+<link rel="stylesheet" href="/node_modules/@fontsource-variable/nunito/index.css"><link rel="stylesheet" href="/node_modules/@fontsource/m-plus-rounded-1c/800.css">
 <script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script>
 <script type="module">
 // Kapakları, oyun resimlerini, paylaşım görselini ve simgeleri üretir. Çizimler: tools/art/
@@ -10,6 +11,8 @@ import { cv } from './art/kit.js';
 import { PROPS, prop, ROLL, roll } from './art/props.js';
 import { cover, SQUARE } from './art/scenes.js';
 const fit = (c, w, h, sx = 0, sy = 0, sw = c.width, sh = c.height) => { const [k, x] = cv(w, h); x.imageSmoothingQuality = 'high'; x.drawImage(c, sx, sy, sw, sh, 0, 0, w, h); return k; };
+// Rubik'te harfi olmayan dillerin paylaşım görselindeki yazı tipi.
+const FONT = { vi: 'Nunito Variable', ja: 'M PLUS Rounded 1c' };
 // Görsel ve metin ana sayfayla aynı kaynaklardan gelir.
 async function shareCard(lang) {
   const [canvas, x] = cv(1200, 630);
@@ -26,8 +29,10 @@ async function shareCard(lang) {
   x.fillRect(0, 0, 1200, 630);
   x.drawImage(logo, 42, 170, 492, 164);
   x.fillStyle = '#27114b';
-  x.font = '800 48px Rubik';
-  x.fillText(texts(lang).site.tagline + '!', 48, 410, 485);
+  const line = texts(lang).site.tagline + (lang === 'ja' ? '！' : '!');
+  x.font = `800 48px "${FONT[lang] || 'Rubik'}"`;
+  await document.fonts.load(x.font, line);
+  x.fillText(line, 48, 410, 485);
   x.drawImage(child, 535, 95, 660, 440);
   return canvas;
 }

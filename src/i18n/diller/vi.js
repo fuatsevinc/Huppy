@@ -1,0 +1,369 @@
+// Vietnamca metinler. Anahtarların açıklaması tr.js içindedir.
+export default {
+  site: {
+    tagline: 'Bạn chính là tay cầm',
+    title: 'trò chơi điều khiển bằng camera',
+    description: 'Trò chơi miễn phí trên trình duyệt: chỉ cần cử động tay trước camera. Không cần tải xuống, không cần tay cầm.',
+  },
+  ui: {
+    skip: 'Đến nội dung chính', mainMenu: 'Menu chính', language: 'Ngôn ngữ',
+    games: 'Trò chơi', tv: 'TV', how: 'Cách hoạt động',
+    footNote: 'Hình ảnh từ camera không bao giờ rời khỏi thiết bị của bạn. Việc theo dõi bàn tay chạy ngay trong trình duyệt.',
+    allGames: 'Tất cả trò chơi', playOnTv: 'Chơi trên TV', about: 'Giới thiệu và liên hệ',
+    imprint: 'Thông tin pháp lý', privacy: 'Quyền riêng tư', cookies: 'Cookie', terms: 'Điều khoản sử dụng', cookiePrefs: 'Cài đặt cookie',
+    consent: 'Đồng ý sử dụng cookie', consentText: 'Trò chơi miễn phí nhờ có quảng cáo. Nếu bạn đồng ý, Google dùng cookie để hiển thị quảng cáo. Nếu bạn từ chối, quảng cáo không được tải và trò chơi vẫn hoạt động như thường. Nếu bạn dưới 16 tuổi, hãy để cha mẹ chọn.',
+    consentMore: 'Chi tiết', reject: 'Từ chối', accept: 'Đồng ý',
+    ad: 'Quảng cáo', ads: 'Quảng cáo', adSample: 'Mẫu: quảng cáo sẽ hiện ở đây',
+    hero: 'Bật camera rồi chơi bằng tay hoặc cả cơ thể. Miễn phí, không cần tải gì.',
+    motionStop: 'Dừng chuyển động', motionStart: 'Bật chuyển động',
+    featured: 'Trò chơi nổi bật', featuredNote: 'Nên bắt đầu từ những trò này', back: 'Cuộn lại', forward: 'Cuộn tới',
+    tvBand: 'Chơi bằng cả cơ thể trước TV', tvBandText: 'Nối máy tính có camera với TV rồi lùi lại. Chọn trò chơi từ xa bằng tay hoặc bằng các phím mũi tên.', tvBandButton: 'Giao diện TV',
+    start: 'Bật camera và chơi', startTouch: 'Chơi không cần camera', playName: 'Chơi {name}', free: 'Chơi tự do', seconds: '{n} giây', lives: '{n} mạng', wholeBody: 'Camera phải thấy toàn thân bạn',
+    safe: 'Hình ảnh của bạn ở lại trên thiết bị và không bao giờ được gửi cho chúng tôi.', howTo: 'Cách chơi', tips: 'Mẹo', unseen: 'Nếu camera không thấy bạn',
+    unseenBody: 'Đặt camera ngang hông và lùi lại hai hoặc ba mét. Đầu và chân phải nằm trong khung hình. Ánh sáng nên chiếu từ phía trước, không phải từ phía sau.',
+    unseenHand: 'Để ánh sáng ở phía trước, không ở phía sau, và đứng cách camera khoảng một cánh tay. Bàn tay phải nằm trong khung hình.',
+    moreHelp: 'Trợ giúp thêm', nextGame: 'Trò tiếp theo', platform: 'Trình duyệt web',
+    lost: 'Không tìm thấy trang', lostHead: 'Trang này không tồn tại', lostText: 'Có thể địa chỉ đã thay đổi. Hãy thử một trong các trang sau:',
+  },
+  tv: {
+    description: 'Chơi trò chơi camera trên màn hình TV, từ xa, bằng tay hoặc điều khiển.',
+    head: 'Đứng dậy, lùi lại', lead: 'Đứng cách hai hoặc ba mét để thấy được toàn thân. Nhấn vào một hình để bắt đầu trò chơi đó. Bạn cũng có thể bật camera và chọn từ xa bằng tay.',
+    open: 'Bật camera', far: 'Chơi từ xa', near: 'Chơi gần camera', connect: 'Làm sao để nối với TV?',
+    steps: ['Nối máy tính có camera với TV bằng cáp HDMI.', 'Mở trang này trong trình duyệt và bật toàn màn hình.', 'Đặt camera phía trên hoặc phía dưới TV, hướng về phía bạn.'],
+    note: 'Trên hầu hết TV, trình duyệt có sẵn không dùng được camera.',
+  },
+  play: {
+    again: 'Chơi lại', other: 'Trò khác', clear: 'Xóa', recStart: 'Bắt đầu quay', recStop: 'Dừng quay',
+    linesOn: 'Có nét trong video', linesOff: 'Ẩn nét', linesOnNote: 'Các nét bàn tay và thanh chọn cũng hiện trong video.', linesOffNote: 'Chỉ bạn thấy các nét bàn tay và thanh chọn.',
+    pick: 'Chọn trò chơi', pickNote: 'Chạm, dùng điều khiển, hoặc giữ ngón tay trên một trò.', games: 'Trò chơi', close: 'Đóng', best: 'Kỷ lục của bạn: {n}',
+    mute: 'Tắt tiếng', unmute: 'Bật tiếng', full: 'Toàn màn hình', exit: 'Thoát trò chơi',
+    share: 'Chia sẻ', save: 'Tải video', back: 'Quay lại trò chơi', social: 'Chia sẻ lên mạng xã hội', upload: 'Tải lên ở đây:',
+    camAsk: 'Đang xin quyền dùng camera…', camNone: 'Không tìm thấy camera trên thiết bị này. Hãy thử điện thoại, máy tính bảng hoặc máy tính có camera.', camBusy: 'Một ứng dụng khác đang dùng camera. Hãy đóng ứng dụng đó rồi thử lại.',
+    camFail: 'Không mở được camera. Hãy cho phép camera ở thanh địa chỉ của trình duyệt. Nếu bạn mở liên kết trong một ứng dụng khác, hãy mở nó bằng Safari hoặc Chrome.',
+    camLost: 'Camera đã tắt', camLostNote: 'Có thể ứng dụng khác đang dùng camera, hoặc cáp bị lỏng. Điểm của bạn vẫn còn.', camAgain: 'Bật lại camera', netLost: 'Không tải được trò chơi', netLostNote: 'Kiểm tra kết nối mạng rồi thử lại.', retry: 'Thử lại', adult: 'Dành cho người lớn: chia sẻ', adultAsk: 'Cần người lớn mở khóa phần chia sẻ. {a} × {b} bằng bao nhiêu?', adultOk: 'OK', adultNo: 'Chưa đúng. Hãy nhờ người lớn giúp.',
+    trackFirst: 'Đang tải phần theo dõi chuyển động (chỉ lần đầu)…', preparing: 'Đang chuẩn bị…', trackFail: 'Không tải được phần theo dõi chuyển động. Kiểm tra kết nối rồi thử lại.', trackWait: 'Đang tải phần theo dõi chuyển động…',
+    objFail: 'Không tải được phần nhận diện đồ vật. Bạn vẫn có thể kéo dây.', paintFail: 'Thiết bị này không tô màu đồ vật được, nhưng bạn vẫn có thể kéo dây.', objWait: 'Đang tải phần nhận diện đồ vật, hãy thử lại sau giây lát.', objMiss: 'Không tách được đồ vật. Hãy đưa nó lại gần và chỉ vào chính giữa.', objGone: 'Đồ vật đã ra khỏi khung hình.', sizeSet: 'Đã khóa kích thước.',
+    hintPoint: 'Chỉ ngón trỏ vào một đồ vật và chờ', hintPinch: 'Chụm ngón ở cả hai tay, kéo ra rồi thả: bạn có một sợi dây trong không trung', hintScale: 'Chọn màu ở bên phải và kích thước ở bên trái', hintString: 'Gảy dây bằng ngón tay; chỉ vào đồ vật hoặc dây để hiện thanh chọn', percent: '{n}%',
+    noRec: 'Trình duyệt này không hỗ trợ quay video.', permit: 'Nếu trong video có người khác, hãy hỏi họ trước khi chia sẻ.', webm: 'Trình duyệt này quay video WebM, một số mạng xã hội không nhận định dạng này. Safari hoặc Chrome bản mới sẽ quay MP4.',
+    shareFail: 'Không mở được màn hình chia sẻ nên video đã được tải xuống. Bạn có thể chọn video ngay trong ứng dụng để chia sẻ.', saved: 'Đã tải video xuống.', savedOpen: 'Đã tải video xuống. {name} đã mở trong thẻ mới. Hãy chọn video từ thư mục Tải xuống ở đó.',
+    adBreak: 'Mẫu: quảng cáo toàn màn hình giữa các trò chơi sẽ hiện ở đây', adGo: 'Tiếp tục',
+    handShow: 'Đưa tay ra trước camera', handWait: 'Đưa tay ra, trò chơi đang chờ', level: 'Cấp {n}', missed: 'Trượt rồi', series: '{n} lần liên tiếp!',
+    record: 'Kỷ lục mới!', over: 'Hết lượt', toStar: 'Thêm {p} điểm để được sao thứ {n}', allStars: 'Bạn đã có đủ ba sao', longest: 'Chuỗi dài nhất: {n}',
+    notes: ['Đồ', 'Rê', 'Mi', 'Fa', 'Sol', 'La', 'Si'],
+    // Kamerasız oynarken gösterilen kısa anlatım
+    touch: {
+      catch: 'Chạm vào trái cây đang rơi, đừng chạm vào bom',
+      pop: 'Chạm vào bóng bay để làm nổ',
+      aim: 'Nhấn, ngắm rồi thả. Chạm vào quả bóng ở dưới để đổi màu',
+      slice: 'Vuốt nhanh ngón tay qua trái cây',
+      ball: 'Chạm vào bóng từ bên dưới để giữ bóng trên không',
+      mole: 'Chạm vào chuột chũi, đừng chạm vào nhím',
+      pong: 'Di chuyển vợt bằng ngón tay hoặc phím mũi tên',
+      quiz: 'Chạm vào quả bóng có đáp án đúng',
+      trace: 'Bắt đầu từ chấm tròn và đi theo nét, không nhấc ngón tay',
+      seek: 'Tìm món đồ chơi trên thẻ ở trong phòng rồi chạm vào nó',
+      simon: 'Chạm vào các màu theo đúng thứ tự',
+      rps: 'Chạm vào búa, bao hoặc kéo',
+      beat: 'Chạm vào vòng tròn khi bóng rơi tới',
+      drums: 'Chạm vào trống',
+      piano: 'Chạm vào phím hoặc lướt qua các phím',
+      wave: 'Giữ ngón tay và di chuyển: lên là cao, xuống là trầm',
+      kick: 'Chạm vào dưới quả bóng đang rơi, chân sẽ đưa tới đó',
+      keeper: 'Chạm vào vòng tròn, thủ môn sẽ vươn tới',
+      dodge: 'Vuốt lên, xuống, phải hoặc trái; dùng phím mũi tên cũng được',
+      fight: 'Chạm vào mục tiêu trước khi vòng vàng biến mất',
+      foam: 'Chạm vào bong bóng',
+      shapes: 'Kéo từng hình vào lỗ giống nó',
+      slime: 'Nhấn giữ, kéo rồi thả; dùng hai ngón để kéo giãn',
+      sax: 'Chạm và giữ các phím màu',
+      trumpet: 'Chạm và giữ các phím màu',
+      guitar: 'Chọn hợp âm rồi vuốt qua dây đàn',
+      violin: 'Giữ một phím hoặc kéo vĩ bằng ngón tay',
+      pose: 'Kéo tay và chân cho giống tư thế mẫu',
+      free: 'Chạm vào hình để tô màu, kéo ở chỗ trống để tạo dây',
+    },
+    watch: 'Hãy xem', turn: 'Đến lượt bạn', rewatch: 'Xem lại nhé', bravo: 'Giỏi lắm!',
+    rpsCount: ['Búa', 'Bao', 'Kéo', 'Ra tay!'], rpsResult: ['Hòa', 'Bạn thắng!', 'Bạn thua'], rpsHand: 'Đưa tay ra', you: 'Bạn', computer: 'Máy tính',
+    bodyLost: 'Không thấy bạn, hãy quay lại', bodyFront: 'Đứng trước camera', bodyFeet: 'Lùi lại để thấy bàn chân', bodyHead: 'Lùi lại để thấy đầu', bodyRight: 'Sang phải một chút', bodyLeft: 'Sang trái một chút', bodyNear: 'Lại gần một chút', bodyGood: 'Tốt lắm, đứng yên đó',
+    goal: 'Vào rồi!', hit: 'Bạn bị trúng rồi!', jump: 'Nhảy', duck: 'Cúi xuống', goRight: 'Sang phải', goLeft: 'Sang trái', punch: 'Đấm', kick: 'Đá',
+    pullCorner: 'Nắm góc đỏ và kéo để tìm diện tích đúng', withAdult: 'Chơi cùng người lớn', makeArea: 'Tạo diện tích {n} ô', area: 'Diện tích {n}', edge: 'Chu vi {n}', sameEdge: 'Cùng chu vi, khác diện tích!',
+    modes: 'Chơi thế nào đây?', version: 'Phiên bản: {name}', film: 'Chơi và quay video', filmEnd: 'Kết thúc và chia sẻ video', bothHands: 'Đưa cả hai tay ra để cầm nhạc cụ', otherHand: 'Đưa cả tay kia ra nữa', tuneDone: 'Hoan hô, chơi lại nếu bạn muốn', perfect: 'Hoàn hảo', good: 'Tốt',
+    songs: { jingle: 'Jingle Bells', nese: 'Khúc hoan ca', yildiz: 'Twinkle, Twinkle, Little Star', saints: 'When the Saints', elise: 'Für Elise', turk: 'Hành khúc Thổ Nhĩ Kỳ', cancan: 'Can-can', jacques: 'Frère Jacques' },
+    alphabet: 'AĂÂBCDĐEÊGHIKLMNOÔƠPQRSTUƯVXY',
+    versions: {
+      seek: { bul: 'Tìm đồ chơi', golge: 'Tìm theo bóng', dolap: 'Mở cửa tủ', fener: 'Đèn pin' },
+      trace: { yol: 'Đường nét', buyuk: 'ABC', kucuk: 'abc', rakam: '123' },
+      quiz: { say: 'Đếm', topla: 'Cộng', cikar: 'Trừ', carp: 'Nhân' },
+      aim: { kolay: 'Dễ', orta: 'Vừa', zor: 'Khó' },
+      sax: { title: 'Kèn saxophone của bạn', alto: 'Vàng', soprano: 'Bạc, âm cao', bariton: 'Tím, âm trầm', serbest: 'Chơi tự do', gercek: 'Thế bấm thật' },
+      trumpet: { title: 'Kèn trumpet của bạn', altin: 'Vàng', gumus: 'Bạc, âm êm', kirmizi: 'Đỏ, âm sáng', serbest: 'Chơi tự do', gercek: 'Van thật' },
+      guitar: { title: 'Nhạc cụ của bạn', akustik: 'Guitar thùng', elektro: 'Guitar điện', baglama: 'Baglama', ukulele: 'Ukulele', serbest: 'Chơi hợp âm', tek: 'Gảy từng dây' },
+      violin: { title: 'Đàn violin của bạn', klasik: 'Cổ điển', elektro: 'Điện', cocuk: 'Hồng, âm cao', neseli: 'Nốt vui tươi', duygulu: 'Nốt sâu lắng', dogu: 'Nốt phương Đông' },
+      beat: { title: 'Độ khó', kolay: 'Dễ', orta: 'Vừa', zor: 'Khó' },
+      drums: { rock: 'Rock', elektronik: 'Điện tử', dunya: 'Trống darbuka và trống khung' },
+      piano: { piyano: 'Piano', kutu: 'Hộp nhạc', org: 'Organ', marimba: 'Marimba', ogren: 'Học bài Little Star' },
+      wave: { sihir: 'Phép thuật', flut: 'Sáo', uzay: 'Vũ trụ', koro: 'Hợp xướng' },
+      shapes: { ilk: 'Hình đầu tiên', karisik: 'Hình hỗn hợp', benzer: 'Hình gần giống', alan: 'Cùng chu vi, khác diện tích' },
+      slime: { title: 'Màu sắc', yesil: 'Thạch xanh', galaksi: 'Thiên hà', gokkusagi: 'Cầu vồng', altin: 'Vàng kim', sunen: 'Kéo giãn', akiskan: 'Chảy lỏng', ziplayan: 'Nảy tưng' },
+    },
+  },
+  categories: {
+    beden: { name: 'Bằng cả cơ thể', note: 'Đứng dậy và lùi lại hai hoặc ba mét' },
+    hizli: { name: 'Trò chơi nhanh', note: 'Chạy đua với thời gian và giữ mạng' },
+    muzik: { name: 'Âm nhạc trên không', note: 'Chơi nhạc mà không cần chạm' },
+    zihin: { name: 'Suy nghĩ và sáng tạo', note: 'Ghi nhớ, đoán, vẽ trong không trung' },
+  },
+  games: {
+    kick: {
+      name: 'Tâng bóng bằng chân', how: 'Giữ bóng trên không bằng chân, đầu gối và đầu',
+      about: 'Bóng rơi từ trên xuống, bạn tâng bóng bằng chân, đầu gối hoặc đầu. Mỗi lần tâng được 1 điểm, đánh đầu được 2 điểm. Bóng chạm đất ba lần thì hết lượt.',
+      steps: ['Lùi lại cho đến khi thấy được từ đầu đến chân.', 'Khi bóng rơi xuống, nhấc chân lên và đưa vào dưới bóng.', 'Tâng bóng liên tục, đừng để bóng chạm đất.'],
+      tips: ['Chỉ cần nhấc chân nhẹ, không cần đá mạnh.', 'Bước một bước về phía bóng đang rơi.', 'Chân đứng yên chỉ làm bóng nảy yếu và không có điểm.'],
+    },
+    keeper: {
+      name: 'Thủ môn', how: 'Cản bóng bằng tay, chân và thân người',
+      about: 'Bạn đứng trong khung thành và bóng đang bay tới. Đưa tay, chân hoặc thân người vào vòng tròn để cản bóng. Để lọt ba bàn thì hết lượt.',
+      steps: ['Đứng ở giữa khung thành.', 'Nhìn vòng tròn cho biết bóng sẽ bay tới đâu.', 'Vươn tay hoặc chân tới đó trước khi vòng tròn khép lại.'],
+      tips: ['Khi vòng tròn chuyển sang đỏ là bóng sắp tới.', 'Trở về giữa sau mỗi lần cản bóng.', 'Với bóng thấp, hãy duỗi chân ra thay vì cúi xuống.'],
+    },
+    dodge: {
+      name: 'Nhảy và cúi', how: 'Nhảy qua thanh thấp, cúi dưới thanh cao',
+      about: 'Chướng ngại vật lao về phía bạn. Màu cam ở thấp nên bạn nhảy. Màu xanh dương ở cao nên bạn cúi. Khi tường tím tới, hãy sang phía còn trống.',
+      steps: ['Nhìn chữ trên màn hình: Nhảy, Cúi xuống, Sang phải, Sang trái.', 'Làm động tác khi chướng ngại vật ở ngay trước mặt.', 'Bị trúng ba lần thì hết lượt.'],
+      tips: ['Đừng làm quá sớm, hãy nhảy khi chướng ngại vật đã to lên.', 'Khi cúi hãy gập đầu gối, đừng gập lưng.', 'Mang giày và chơi trên sàn không trơn.'],
+    },
+    fight: {
+      name: 'Đấm và đá', how: 'Đấm mục tiêu đỏ, đá mục tiêu xanh',
+      about: 'Các mục tiêu hiện ra quanh bạn. Đấm mục tiêu đỏ và đá mục tiêu xanh. Trong 60 giây bạn đánh trúng được bao nhiêu?',
+      steps: ['Đánh nhanh vào mục tiêu đỏ bằng tay.', 'Đá vào mục tiêu xanh bằng chân.', 'Hãy tới kịp trước khi vòng vàng biến mất.'],
+      tips: ['Đánh nhanh được 2 điểm. Cứ năm lần trúng liên tiếp được thêm 3 điểm.', 'Chạm chậm không được tính.', 'Dọn đồ đạc xung quanh và chừa khoảng trống bằng một cánh tay.'],
+    },
+    pose: {
+      name: 'Tạo dáng', how: 'Làm theo tư thế của hình mẫu trên màn hình',
+      about: 'Hình mẫu ở bên cạnh tạo một tư thế và bạn làm theo. Tay hoặc chân nào đúng sẽ chuyển sang xanh lá. Khi tất cả đều xanh, bạn ghi điểm.',
+      steps: ['Nhìn tư thế của hình mẫu.', 'Hãy nghĩ như soi gương: tay ở bên phải của hình mẫu là tay bạn thấy ở bên phải màn hình.', 'Khi mọi phần đều xanh, giữ yên nửa giây.'],
+      tips: ['Làm đúng thật nhanh thì được 3 điểm.', 'Tìm phần chưa xanh và chỉ sửa phần đó.', 'Duỗi thẳng tay ra.'],
+    },
+    pop: {
+      name: 'Nổ bóng bay', how: 'Chạm vào bóng bay bằng đầu ngón tay',
+      about: 'Bóng bay từ dưới màn hình bay lên và bạn làm nổ bằng đầu ngón tay. Bạn có 45 giây và bóng bay ngày càng nhanh.',
+      steps: ['Đứng trước camera, để hai tay trong khung hình.', 'Chạm vào quả bóng đang bay lên bằng đầu ngón tay bất kỳ.', 'Làm nổ càng nhiều bóng càng tốt trước khi hết giờ.'],
+      tips: ['Bóng vàng ghi +5 bay nhanh hơn, hãy với tới chúng trước.', 'Cứ năm quả nổ liên tiếp không ngắt được thêm 3 điểm.', 'Cả năm ngón đều được tính: xòe tay ra thì chạm được rộng hơn.', 'Dùng cả hai tay, mỗi tay lo một nửa màn hình.'],
+    },
+    aim: {
+      name: 'Bắn bóng bay màu', how: 'Ngắm bằng ngón tay và ghép ba quả bóng cùng màu',
+      about: 'Bóng bay nhiều màu treo ở trên và bạn bắn thêm một quả từ dưới lên. Khi ít nhất ba quả cùng màu chạm nhau, tất cả sẽ nổ, và những quả treo vào chúng cũng rơi xuống.',
+      steps: ['Chọn mức độ: dễ có ba màu, khó có năm màu.', 'Giơ ngón tay lên và chỉ về phía bạn muốn bắn. Đường kẻ cho biết bóng sẽ bay tới đâu.', 'Giữ yên ngón tay một chút, khi vòng tròn đầy thì bóng được bắn đi. Khi không dùng camera, chỉ cần thả ra.', 'Ghép ba quả cùng màu. Nếu bóng vượt qua đường đứt nét, bạn mất một mạng.'],
+      tips: ['Bắn bóng dội vào tường bên để tới những khe ở phía sau.', 'Làm nổ một nhóm ở gần phía trên thì mọi quả treo bên dưới đều rơi, mỗi quả 2 điểm.', 'Khi các chấm trắng ở dưới hết, một hàng mới sẽ xuống.', 'Chơi không cần camera? Chạm vào bệ bắn để đổi với quả bóng kế tiếp.', 'Mỗi màu có hình riêng, hãy nhìn hình nếu khó phân biệt màu.'],
+    },
+    catch: {
+      name: 'Hứng trái cây', how: 'Bắt trái cây đang rơi, đừng chạm vào bom',
+      about: 'Trái cây rơi như mưa và bạn bắt chúng trên không bằng tay. Có cả bom lẫn vào: chạm phải bom thì mất 5 điểm.',
+      steps: ['Đưa cả hai tay ra trước camera.', 'Chạm vào trái cây đang rơi, mỗi quả 1 điểm.', 'Rút tay khỏi chỗ bom đang rơi.'],
+      tips: ['Ngôi sao được 5 điểm. Cứ năm lần bắt được liên tiếp được thêm 3 điểm.', 'Trò chơi nhanh dần trong 60 giây, nên gần cuối hãy chờ ở giữa màn hình.', 'Lòng bàn tay cũng được tính, đừng chỉ dùng đầu ngón tay.'],
+    },
+    slice: {
+      name: 'Chém trái cây', how: 'Vuốt ngón tay thật nhanh và cắt đôi trái cây',
+      about: 'Trái cây bay lên không trung và bạn vung ngón trỏ như thanh kiếm để cắt đôi. Mỗi quả bỏ lỡ mất một mạng, và bạn có ba mạng.',
+      steps: ['Duỗi ngón trỏ ra.', 'Vuốt nhanh qua trái cây. Chạm chậm thì không cắt được.', 'Đừng chạm vào bom, bom cũng làm mất một mạng.'],
+      tips: ['Trái cây cắt liền nhau được tính 2 điểm.', 'Ở điểm cao nhất, trái cây gần như dừng lại, đó là lúc dễ cắt nhất.', 'Vung cổ tay chứ đừng vung cả cánh tay, bạn sẽ đỡ mỏi hơn.'],
+    },
+    mole: {
+      name: 'Đập chuột chũi', how: 'Đập chuột chũi, đừng đụng vào nhím',
+      about: 'Chuột chũi ló ra từ một trong sáu cái hang rồi trốn ngay. Hãy đập bằng ngón tay trước khi nó biến mất, nhưng đừng chạm vào nhím.',
+      steps: ['Để sẵn hai tay phía trên các hang.', 'Đập chuột chũi bằng đầu ngón tay, được 1 điểm.', 'Chạm vào nhím mất 3 điểm, nên thấy nhím thì hãy chờ.'],
+      tips: ['Chuột chũi vàng được 5 điểm. Cứ năm con liên tiếp được thêm 3 điểm.', 'Đừng để tay trong hang, cú đập chỉ tính khi tay đi vào.', 'Gần hết 45 giây, chuột chũi ló ra ngắn hơn.'],
+    },
+    ball: {
+      name: 'Tâng bóng bằng tay', how: 'Giữ bóng trên không bằng đầu ngón tay, đừng để rơi',
+      about: 'Bóng được thả từ trên xuống và bạn dùng ngón tay đánh từ dưới lên để giữ bóng trên không. Mỗi lần nảy được 1 điểm. Rơi ba lần thì hết lượt.',
+      steps: ['Đưa tay vào dưới quả bóng.', 'Chạm bóng bằng đầu ngón tay từ dưới hoặc từ bên cạnh.', 'Chạm lại trước khi bóng rơi xuống đất.'],
+      tips: ['Hãy vào đúng dưới bóng, đánh từ bên cạnh sẽ làm bóng bay đi.', 'Đánh nhanh lên trên thì bóng bay cao và bạn có thêm thời gian.', 'Càng nhiều điểm, bóng rơi càng nhanh.'],
+    },
+    pong: {
+      name: 'Tennis trên không', how: 'Di chuyển vợt bằng tay, đừng để lỡ bóng',
+      about: 'Chiếc vợt đi theo tay bạn. Đỡ bóng, nhắm vào góc và đưa bóng qua vợt của máy tính.',
+      steps: ['Đưa tay sang trái và phải, chiếc vợt vàng sẽ đi theo.', 'Mỗi lần đỡ được 1 điểm.', 'Nếu bóng lọt qua đối thủ, bạn được 5 điểm.'],
+      tips: ['Đánh bằng mép vợt để có góc hẹp hơn.', 'Lướt tay khi đánh để điều khiển hướng bóng.', 'Bóng nhanh dần sau mỗi cú đánh, nhớ trở về giữa.'],
+    },
+    sax: {
+      name: 'Saxophone', how: 'Cầm kèn bằng hai tay và nhấn phím bằng các ngón tay',
+      about: 'Một chiếc saxophone 3D nằm giữa hai tay bạn, xoay và nghiêng theo tay. Gập một ngón thì phím dưới ngón đó hạ xuống và phát ra tiếng.',
+      steps: ['Đứng cách camera một cánh tay, giữ một tay phía trên tay kia. Tay trên chơi các phím trên, tay dưới chơi các phím dưới.', 'Gập lần lượt ngón trỏ, ngón giữa và ngón áp út. Mỗi ngón là một phím.', 'Dùng nút phiên bản để chọn chơi tự do, thế bấm thật hoặc một giai điệu.'],
+      tips: ['Trong các giai điệu, gập ngón nào cũng được: mỗi lần nhấn chơi nốt tiếp theo.', 'Gập ngón tay hẳn xuống, ngón gập một nửa không phải lúc nào cũng nhận ra.', 'Giữ ngón tay gập để kéo dài nốt.'],
+    },
+    trumpet: {
+      name: 'Trumpet', how: 'Cầm kèn bằng hai tay và nhấn van bằng ba ngón',
+      about: 'Bạn cầm một chiếc trumpet 3D bằng hai tay. Ba ngón của bàn tay bên trái nhấn ba van, và nâng loa kèn lên thì âm cao hơn.',
+      steps: ['Đưa hai tay ra cạnh nhau, chiếc kèn sẽ nằm vừa ở giữa.', 'Gập ngón trỏ, ngón giữa và ngón áp út của bàn tay bên trái để nhấn van.', 'Nâng bàn tay bên phải để loa kèn hướng lên và âm cao hơn.'],
+      tips: ['Khi chơi tự do, bảy cách bấm cho bạn bảy nốt.', 'Với van thật, hãy nắm bàn tay bên phải lại để thổi.', 'Trong các giai điệu, dùng ngón nào cũng được.'],
+    },
+    guitar: {
+      name: 'Guitar trên không', how: 'Một tay giữ cần đàn, tay kia quét qua dây đàn',
+      about: 'Chọn guitar thùng, guitar điện, baglama hoặc ukulele. Một tay trượt dọc cần đàn để chọn hợp âm, tay kia gảy dây.',
+      steps: ['Đưa cả hai tay ra, nhạc cụ sẽ nằm vừa ở giữa.', 'Trượt bàn tay bên trái dọc cần đàn, các chấm màu cho biết bạn đang ở hợp âm nào.', 'Quét bàn tay bên phải lên xuống qua dây đàn.'],
+      tips: ['Gảy nhanh thì tiếng to hơn.', 'Trong các giai điệu, mỗi lần gảy chơi nốt tiếp theo.', 'Để gảy từng dây, hãy chọn phiên bản đó và di chuyển tay thật chậm.'],
+    },
+    violin: {
+      name: 'Violin', how: 'Một tay giữ cần đàn, tay kia kéo vĩ',
+      about: 'Đàn violin ở bàn tay bên trái, vĩ ở bàn tay bên phải. Đàn kêu khi bạn kéo vĩ, kéo nhanh hơn thì to hơn. Các ngón tay trên cần đàn đổi nốt nhạc.',
+      steps: ['Nâng bàn tay bên trái lên, đàn violin sẽ nằm vào tay.', 'Đưa bàn tay bên phải qua lại, vĩ lướt trên dây đàn.', 'Gập lần lượt từng ngón của bàn tay bên trái để đổi nốt.'],
+      tips: ['Dừng vĩ thì tiếng đàn cũng dừng.', 'Trong các giai điệu, mỗi lần đổi hướng vĩ chơi nốt tiếp theo.', 'Kéo dài và đều tay thì nghe hay nhất.'],
+    },
+    beat: {
+      name: 'Mưa nhịp điệu', how: 'Đánh vào vòng tròn khi bóng rơi tới',
+      about: 'Bóng rơi xuống bốn vòng tròn theo nhịp nhạc. Đánh vào vòng đúng lúc bóng tới thì nốt nhạc vang lên. Có tám giai điệu và ba mức độ.',
+      steps: ['Chọn giai điệu và độ khó.', 'Nhìn xem bóng đang rơi xuống vòng nào.', 'Đánh vào vòng khi bóng ở bên trong. Đúng lúc được 2 điểm, gần đúng được 1 điểm.'],
+      tips: ['Để tay ngoài vòng, cú đánh chỉ tính khi tay đi vào.', 'Hãy nghe nhạc, bóng rơi đúng vào nhịp.', 'Cứ năm lần trúng liên tiếp được thêm 3 điểm.'],
+    },
+    drums: {
+      name: 'Trống', how: 'Đánh trống và chũm chọe bằng ngón tay',
+      about: 'Trống con, trống tom, trống bass và chũm chọe treo trong không trung trước mặt bạn. Không cần dùi, bạn chơi bằng ngón tay.',
+      steps: ['Lùi xa camera một chút để hai tay cử động thoải mái.', 'Hạ ngón tay xuống một chiếc trống hoặc chũm chọe.', 'Nhấn nút quay và quay lại lúc bạn chơi.'],
+      tips: ['Đánh nhanh thì tiếng to hơn.', 'Bắt đầu đơn giản: trống bass, chũm chọe, trống con, chũm chọe.', 'Để đánh lại cùng một trống, nhấc tay lên một chút rồi hạ xuống.'],
+    },
+    piano: {
+      name: 'Piano', how: 'Chạm vào phím đàn bằng đầu ngón tay',
+      about: 'Các phím nhiều màu xếp trên màn hình và phát ra nốt nhạc khi đầu ngón tay chạm vào. Xoay ngang điện thoại để có mười phím thay vì bảy.',
+      steps: ['Giữ tay phía trên các phím.', 'Hạ ngón tay xuống một phím.', 'Tên nốt được ghi trên phím.'],
+      tips: ['Bắt đầu bằng một ngón, rồi thêm tay kia.', 'Giai điệu đầu tiên của bạn: Đồ Đồ Sol Sol La La Sol.', 'Bạn cũng có thể chơi bằng cách lướt từ phím này sang phím khác.'],
+    },
+    wave: {
+      name: 'Âm thanh kỳ diệu', how: 'Nâng tay để âm cao hơn, mở ngón tay để tiếng to hơn',
+      about: 'Độ cao của bàn tay quyết định nốt nhạc, khoảng cách giữa ngón cái và ngón trỏ quyết định âm lượng. Với hai tay, bạn tạo hai âm thanh riêng.',
+      steps: ['Đưa một tay ra trước camera.', 'Đưa lên để có âm cao, đưa xuống để có âm trầm.', 'Mở ngón cái và ngón trỏ để to hơn. Khép lại để im lặng.'],
+      tips: ['Các nốt luôn hợp nhau nên rất khó chơi sai.', 'Giữ một nốt dài bằng một tay và chơi giai điệu bằng tay kia.', 'Cử động chậm nghe hay hơn.'],
+    },
+    foam: {
+      name: 'Nổ bong bóng', how: 'Chạm vào bong bóng xem bên trong có gì',
+      about: 'Một trò nhẹ nhàng cho các bé nhỏ nhất. Những bong bóng to trôi chậm và nổ với tiếng leng keng, vài quả giấu điều bất ngờ. Không tính giờ, không tính điểm, không có thua.',
+      steps: ['Đưa tay ra trước camera hoặc chơi không cần camera.', 'Chạm tay vào một bong bóng.', 'Nhìn điều bất ngờ bay ra, rồi làm nổ quả tiếp theo.'],
+      tips: ['Mỗi bong bóng có tiếng riêng, càng làm nổ nhiều thì giai điệu càng dài.', 'Sau mỗi mười hai bong bóng, những bong bóng tí hon rơi xuống như mưa.', 'Hãy ngồi cùng bé và thay phiên nhau làm nổ.'],
+    },
+    shapes: {
+      name: 'Ghép hình khối', how: 'Nắm một hình và thả vào lỗ giống nó',
+      about: 'Nắm những hình nhiều màu trong không trung, mang đi và đặt vừa vào lỗ. Các bé nhỏ nhất bắt đầu với hai hình to, các bé lớn hơn phân biệt những hình gần giống và tạo các diện tích khác nhau với cùng một sợi dây. Không tính giờ, không tính điểm, không có thua.',
+      steps: ['Chụm các ngón tay trên một hình để nhấc nó lên.', 'Đưa tay tới lỗ có cùng hình dạng.', 'Mở các ngón tay ra và hình rơi vào lỗ.'],
+      tips: ['Nếu khó chụm ngón, chỉ cần giữ tay trên hình một lúc.', 'Hình đặt sai lỗ sẽ trở về chỗ cũ, hãy thử lại.', 'Từ tám tuổi trở lên, hãy chọn "Cùng chu vi, khác diện tích".'],
+    },
+    slime: {
+      name: 'Slime', how: 'Nắm lại để bốc, kéo và ném; mở tay ra để slime chảy',
+      about: 'Slime trên màn hình hoạt động như thật. Kéo giãn bằng hai tay, dàn ra bằng lòng bàn tay, nắm lên rồi ném đi. Thả lên bàn tay đang mở, slime sẽ từ từ chảy qua kẽ ngón tay. Không tính giờ, không tính điểm, không có thua.',
+      steps: ['Đưa tay lên trên slime và nắm lại. Slime dính vào tay bạn.', 'Giữ bằng cả hai tay rồi tách tay ra để kéo giãn. Vung nhanh và mở tay ra để ném.', 'Nhấc slime lên, mở bàn tay kia ở bên dưới rồi thả ra. Slime từ từ chảy qua tay bạn.'],
+      tips: ['Chụm ngón cái và ngón trỏ để véo một miếng nhỏ hơn.', 'Slime ném vào mép sẽ dính ở đó rồi từ từ trượt xuống.', 'Slime kéo giãn tạo thành sợi, slime chảy lỏng lan ra như nước, slime nảy tưng bật như quả bóng.'],
+    },
+    quiz: {
+      name: 'Bóng bay số', how: 'Làm nổ quả bóng mang đáp án',
+      about: 'Câu hỏi hiện ở phía trên và những quả bóng mang số bay lên. Tìm số đúng và làm nổ quả bóng đó. Bé nhỏ đếm trái cây, bé lớn làm phép cộng, trừ hoặc nhân.',
+      steps: ['Chọn phần muốn luyện: đếm, cộng, trừ hoặc nhân.', 'Nhìn câu hỏi ở phía trên và tính đáp án.', 'Giữ ngón trỏ trên quả bóng đúng một lúc, khi vòng tròn đầy thì bóng nổ. Khi không dùng camera, chỉ cần chạm.', 'Trả lời càng nhiều câu càng tốt trong 60 giây.'],
+      tips: ['Cứ từ từ: bóng không bay mất, chúng quay lại từ phía dưới.', 'Chọn sai không mất điểm, và bạn được xem đáp án đúng.', 'Cứ năm câu đúng thì câu hỏi khó hơn một chút.', 'Năm câu đúng liên tiếp được thêm 2 điểm.'],
+    },
+    trace: {
+      name: 'Viết chữ trên không', how: 'Dùng ngón tay đi theo nét chữ',
+      about: 'Một chữ cái to đang chờ trên màn hình. Đưa ngón tay tới chấm vàng và đi theo nét theo hướng mũi tên. Bắt đầu với những đường nét dễ, rồi chuyển sang chữ cái và chữ số.',
+      steps: ['Chọn thứ muốn vẽ: đường nét, chữ hoa, chữ thường hoặc chữ số.', 'Đưa ngón trỏ tới chấm vàng.', 'Đi theo nét theo hướng mũi tên. Khi không dùng camera, hãy giữ ngón tay hoặc nút chuột.', 'Hoàn thành năm hình và nhận sao.'],
+      tips: ['Ra ngoài nét không sao cả: trở lại chấm vàng và tiếp tục.', 'Đi ở giữa nét để được ba sao.', 'Lượt sau sẽ tiếp tục từ chữ bạn đã dừng.', 'Bạn cũng có thể vẽ bằng các phím mũi tên trên bàn phím.'],
+    },
+    seek: {
+      name: 'Đồ chơi thất lạc', how: 'Tìm trong phòng món đồ chơi trên thẻ',
+      about: 'Đồ chơi trong phòng trẻ em bị lạc mất. Nhìn tấm thẻ ở phía trên và tìm món đồ chơi đó trong phòng. Bạn cũng có thể nhận ra nó qua cái bóng, mở tủ hoặc tìm trong bóng tối bằng đèn pin.',
+      steps: ['Chọn cách tìm: tìm đồ chơi, tìm theo bóng, mở cửa tủ hoặc đèn pin.', 'Nhìn tấm thẻ ở phía trên để biết món nào đang thiếu.', 'Giữ ngón trỏ trên món đồ chơi một lúc. Khi không dùng camera, chỉ cần chạm; với đèn pin, hãy giữ ngón tay.', 'Tìm càng nhiều đồ chơi càng tốt trong 60 giây.'],
+      tips: ['Chạm nhầm món khác không mất điểm.', 'Nhớ những gì bạn thấy sau mỗi cánh cửa, sẽ có ích về sau.', 'Mỗi lần tìm xong, căn phòng lại có thêm đồ.', 'Khi bật camera, bạn thấy mình trong chiếc gương trên tường.'],
+    },
+    simon: {
+      name: 'Nhớ màu sắc', how: 'Lặp lại các màu theo đúng thứ tự',
+      about: 'Bốn màu lần lượt sáng lên và bạn lặp lại thứ tự bằng tay. Mỗi vòng thêm một màu.',
+      steps: ['Xem các màu sáng lên và ghi nhớ thứ tự.', 'Khi hiện chữ “Đến lượt bạn”, chạm vào các màu theo đúng thứ tự.', 'Mỗi vòng đúng được số điểm bằng độ dài của chuỗi.'],
+      tips: ['Mỗi màu có âm thanh riêng, hãy nhớ thứ tự như một giai điệu.', 'Tự đọc nhẩm tên các màu.', 'Nếu bạn chờ 7 giây, vòng đó tính là sai.'],
+    },
+    rps: {
+      name: 'Oẳn tù tì', how: 'Đếm đến ba, đưa tay ra và thắng máy tính',
+      about: 'Trò oẳn tù tì quen thuộc (búa, bao, kéo) đấu với máy tính. Máy đếm đến ba và camera nhận ra hình bàn tay của bạn.',
+      steps: ['Giơ tay ra trước camera.', 'Sau khi đếm xong, ra búa, bao hoặc kéo.', 'Mỗi vòng thắng được 1 điểm. Thua ba lần thì hết lượt.'],
+      tips: ['Hình nhỏ ở phía dưới cho biết camera đang thấy bàn tay bạn ra gì.', 'Khi ra kéo, chỉ mở hai ngón và nắm chặt các ngón còn lại.', 'Hòa thì không mất mạng.'],
+    },
+    free: {
+      name: 'Dây và màu', how: 'Kéo dây trong không trung, tô màu đồ vật',
+      about: 'Kéo những sợi dây phát sáng trong không trung bằng hai tay và gảy chúng bằng ngón tay. Bạn cũng có thể chỉ vào một đồ vật trong phòng để đổi màu và kích thước.',
+      steps: ['Chụm ngón ở cả hai tay, kéo ra rồi thả: một sợi dây ở lại trên không.', 'Gảy dây bằng ngón tay để phát ra tiếng.', 'Chỉ ngón trỏ vào một đồ vật và chờ. Thanh bên phải đổi màu, thanh bên trái đổi kích thước.'],
+      tips: ['Dây ngắn có âm cao, dây dài có âm trầm.', 'Đồ vật một màu và nổi bật trên nền là tốt nhất: cái cốc, cái gối, quả bóng.', 'Tệp nhận diện đồ vật được tải ở lần đầu, có thể mất vài giây.'],
+    },
+  },
+  pages: {
+    how: {
+      title: 'Cách hoạt động', description: 'Trò chơi camera hoạt động thế nào, chạy trên thiết bị nào và phải làm gì khi camera không mở.',
+      html: `<p>Bạn chọn một trò chơi và bật camera. Trình duyệt tìm 21 điểm trên bàn tay và ngón tay trong hình, hoặc 33 điểm trên cơ thể ở các trò chơi toàn thân, và trò chơi đi theo những điểm đó. Tất cả diễn ra trên chính thiết bị của bạn. Hình ảnh từ camera không được gửi qua internet.</p>
+<h2>Trước khi bắt đầu</h2>
+<ul><li>Để ánh sáng chiếu vào mặt và tay, đừng để cửa sổ sáng ở phía sau.</li><li>Dựng điện thoại tựa vào vật gì đó, đừng cầm trên tay.</li><li>Với trò chơi bằng tay, hãy đứng cách camera từ một cánh tay đến một mét.</li><li>Với trò chơi toàn thân và khi chơi trên TV, hãy lùi lại hai hoặc ba mét. Đầu và chân phải nằm trong khung hình.</li><li>Kiểm tra xung quanh không có gì mà tay bạn có thể va vào.</li></ul>
+<h2>Chạy trên những thiết bị nào</h2>
+<p>Điện thoại, máy tính bảng và máy tính có camera trước, với phiên bản mới của Safari, Chrome và Edge. Trò đầu tiên tải khoảng 19 MB tệp theo dõi chuyển động, sau đó các trò chơi mở ngay.</p>
+<h2>Nếu camera không mở</h2>
+<ul><li><strong>Nếu bạn chưa cấp quyền:</strong> chạm vào biểu tượng ổ khóa hoặc cài đặt ở thanh địa chỉ, cho phép camera rồi tải lại trang.</li><li><strong>Nếu bạn mở liên kết trong một ứng dụng khác:</strong> trình duyệt có sẵn trong các ứng dụng mạng xã hội thường không mở được camera. Hãy sao chép liên kết và mở bằng Safari hoặc Chrome.</li><li><strong>Nếu chương trình khác đang dùng camera:</strong> hãy đóng ứng dụng gọi video.</li></ul>
+<h2>Quay video</h2>
+<p>Nhấn nút đỏ trong lúc chơi. Lần quay đầu tiên sẽ xin quyền dùng micro. Nếu bạn từ chối, video chỉ có âm thanh của trò chơi. Video ở lại trên thiết bị cho đến khi bạn chia sẻ. Trong các trò chơi âm nhạc, micro luôn tắt.</p>
+<h2>Chia sẻ video lên mạng xã hội</h2>
+<ul><li><strong>Trên điện thoại:</strong> nhấn Chia sẻ và chọn một ứng dụng đã cài như Instagram, TikTok hoặc WhatsApp trong danh sách.</li><li><strong>Trên máy tính:</strong> nhấn vào tên trang mạng xã hội. Video được tải xuống và trang đó mở trong thẻ mới. Hãy chọn video vừa tải để đăng lên.</li></ul>
+<h2>Dành cho trẻ em</h2>
+<p>Trẻ nhỏ nên chơi khi có người lớn ở gần. Khuôn mặt của trẻ có thể hiện trong video, hãy lưu ý điều này trước khi chia sẻ.</p>`,
+    },
+    about: {
+      title: 'Giới thiệu', description: 'Ai làm trang này và cách liên hệ với chúng tôi.',
+      html: `<p>{site} làm các trò chơi trên trình duyệt mà bạn chơi không cần tay cầm hay bàn phím. Bàn tay và cơ thể bạn chơi trò chơi, còn camera đi theo bạn.</p>
+<p>Trên điện thoại bạn chơi bằng ngón tay, trước TV bạn chơi bằng cả cơ thể. Mục tiêu của chúng tôi là biến phòng khách thành sân chơi.</p>
+<h2>Liên hệ</h2>
+<p>Góp ý, báo lỗi và hợp tác: {email}</p>
+<p>Thông tin đầy đủ về đơn vị vận hành nằm ở trang <a href="/impressum/">thông tin pháp lý</a>.</p>`,
+    },
+    imprint: {
+      title: 'Thông tin pháp lý (Impressum)', description: 'Tên, địa chỉ và thông tin liên hệ của đơn vị vận hành trang.', intro: 'Danh tính và thông tin liên hệ của đơn vị vận hành trang.',
+      rows: { owner: 'Nhà cung cấp', address: 'Địa chỉ', email: 'Email', representative: 'Người đại diện', phone: 'Điện thoại', register: 'Thông tin đăng ký', vat: 'Mã số VAT hoặc mã số doanh nghiệp' },
+    },
+    privacy: {
+      title: 'Quyền riêng tư', description: 'Hình ảnh camera được xử lý ra sao, dữ liệu nào được xử lý và cách thực hiện quyền của bạn.',
+      html: `<p>Cập nhật lần cuối: {updated}</p>
+<p><strong>Tóm tắt:</strong> hình ảnh camera, các điểm trên tay và cơ thể, giọng nói và video bạn quay không rời khỏi thiết bị của bạn. Trang không có tài khoản, và chúng tôi không hỏi tên hay địa chỉ email của bạn.</p>
+<h2>Ai vận hành trang này</h2>
+<p>Bên chịu trách nhiệm về dữ liệu: {owner}. Liên hệ: {email}. Địa chỉ đầy đủ nằm ở trang <a href="/impressum/">thông tin pháp lý</a>.</p>
+<h2>Camera và theo dõi chuyển động</h2>
+<p>Camera chỉ mở khi bạn bắt đầu một trò chơi và cấp quyền, và đóng lại khi bạn thoát trò chơi. Từ hình ảnh, hệ thống tìm 21 điểm trên bàn tay, hoặc 33 điểm trên cơ thể ở các trò chơi toàn thân, để dùng trong trò chơi. Việc này diễn ra trong trình duyệt của bạn. Hình ảnh và các điểm không được lưu, không gửi cho chúng tôi hay bất kỳ ai khác, và không dùng để nhận dạng hay nhận diện khuôn mặt.</p>
+<h2>Micro và video</h2>
+<p>Micro chỉ được yêu cầu khi bạn bắt đầu quay video. Video được tạo trên thiết bị của bạn. Lưu hay chia sẻ là do bạn chọn. Nếu bạn chia sẻ, video không đi qua chúng tôi: bạn đưa nó cho ứng dụng hoặc trang bạn đã chọn. Từ lúc đó, quy định về quyền riêng tư của họ được áp dụng.</p>
+<h2>Ngôn ngữ của trang</h2>
+<p>Trang mở bằng ngôn ngữ của quốc gia nơi bạn đang ở. Để làm điều này, máy chủ dùng mã quốc gia suy ra từ địa chỉ IP của bạn và, ở những nước có nhiều ngôn ngữ chính thức, dùng cài đặt ngôn ngữ của trình duyệt. Chúng tôi không lưu thông tin này. Nếu bạn tự chọn ngôn ngữ trong menu, lựa chọn được giữ một năm trong cookie tên “dil”. Cơ sở pháp lý là lợi ích chính đáng của chúng tôi trong việc cung cấp trang bằng ngôn ngữ bạn hiểu (Điều 6(1)(f) GDPR). Cookie này cần thiết cho chức năng bạn đã yêu cầu (Mục 25(2) số 2 TDDDG).</p>
+<h2>Những gì được lưu trên thiết bị của bạn</h2>
+<p>Kỷ lục trò chơi, cài đặt âm thanh và lựa chọn cookie được giữ trong bộ nhớ cục bộ của trình duyệt. Kỷ lục chỉ được ghi khi bạn chơi xong một trò, lựa chọn âm thanh và cookie chỉ được ghi khi bạn chọn. Không mục nào chứa mã số nhận dạng bạn. Chúng cần thiết cho các chức năng bạn đã yêu cầu (Mục 25(2) số 2 TDDDG). Khi bạn xóa dữ liệu trình duyệt, chúng cũng bị xóa.</p>
+<h2>Nhật ký máy chủ</h2>
+<p>Trang được phân phối bởi Cloudflare, Inc. (Hoa Kỳ). Để bảo mật và khắc phục sự cố, Cloudflare có thể giữ các bản ghi kỹ thuật như địa chỉ IP và loại trình duyệt trong thời gian ngắn. Cơ sở pháp lý là lợi ích chính đáng của chúng tôi trong việc vận hành trang an toàn (Điều 6(1)(f) GDPR). Chi tiết: <a href="https://www.cloudflare.com/privacypolicy/">chính sách quyền riêng tư của Cloudflare</a>.</p>
+<h2>Quảng cáo</h2>
+{ads}
+<h2>Trẻ em</h2>
+<p>Ở Đức, trẻ dưới 16 tuổi không thể tự đồng ý với cookie quảng cáo, cha mẹ phải là người chọn. Chúng tôi không cố ý thu thập thông tin cá nhân của trẻ em. Nếu bạn cho rằng con mình đã gửi thông tin cho chúng tôi, hãy viết cho chúng tôi và chúng tôi sẽ xóa.</p>
+<h2>Quyền của bạn</h2>
+<p>Theo GDPR (ở Đức gọi là DSGVO), bạn có quyền truy cập, sửa, xóa, hạn chế và chuyển dữ liệu của mình, cũng như phản đối việc xử lý. Hãy gửi yêu cầu tới địa chỉ liên hệ ở trên. Bạn cũng có thể khiếu nại với cơ quan bảo vệ dữ liệu nơi bạn sống. Nếu bạn sống ở Thổ Nhĩ Kỳ, các quyền theo Điều 11 của luật KVKK cũng được áp dụng.</p>`,
+      adsOn: `<p>Nếu bạn đồng ý với cookie, Google AdSense hiển thị quảng cáo. Để làm việc này, Google có thể dùng cookie, địa chỉ IP và thông tin thiết bị của bạn. Quảng cáo không được cá nhân hóa theo sở thích và được đánh dấu là phù hợp với trẻ em. Cơ sở pháp lý là sự đồng ý của bạn (Điều 6(1)(a) GDPR và Mục 25(1) TDDDG), bạn có thể rút lại bất cứ lúc nào. Google cũng có thể xử lý dữ liệu tại Hoa Kỳ. Nếu bạn không đồng ý, mã quảng cáo không được tải. Chi tiết: <a href="/cerezler/">Cookie</a> và <a href="https://policies.google.com/technologies/partner-sites?hl={lang}">cách Google sử dụng dữ liệu</a>. Hình ảnh camera không được dùng cho quảng cáo.</p><p>Google và các nhà cung cấp quảng cáo khác có thể dùng cookie để hiển thị quảng cáo dựa trên những lần truy cập trước vào trang này hoặc trang khác. Chúng tôi chỉ yêu cầu Google cung cấp quảng cáo không cá nhân hóa. Bạn cũng có thể tắt cá nhân hóa cho tài khoản và trình duyệt của mình trong <a href="https://adssettings.google.com/">Cài đặt quảng cáo của Google</a> và tại <a href="https://www.aboutads.info/choices/">aboutads.info</a>.</p>`,
+      adsOff: '<p>Hiện tại trang không có quảng cáo.</p>',
+    },
+    cookies: {
+      title: 'Cookie', description: 'Cookie và bộ nhớ cục bộ được dùng trên trang này.',
+      html: `<p>Cập nhật lần cuối: {updated}</p>
+<h2>Luôn được dùng</h2>
+<p>Đây không phải cookie mà là các mục trong bộ nhớ cục bộ của trình duyệt, và chúng không được gửi cho chúng tôi.</p>
+<ul><li><strong>rekor-…</strong> Điểm cao nhất của bạn trong từng trò chơi.</li><li><strong>ses</strong> Lựa chọn của bạn nếu bạn đã tắt hoặc bật tiếng trò chơi.</li><li><strong>reklam-izni</strong> Lựa chọn của bạn về cookie quảng cáo.</li></ul>
+<h2>Nếu bạn tự chọn ngôn ngữ</h2>
+<ul><li><strong>dil</strong> Ngôn ngữ bạn đã chọn trong menu. Đây là một cookie. Nó được giữ một năm và gửi tới máy chủ của chúng tôi để lần sau trang mở bằng cùng ngôn ngữ.</li></ul>
+<h2>Được dùng nếu bạn đồng ý</h2>
+{ads}`,
+      adsOn: `<p>Google AdSense dùng cookie để hiển thị quảng cáo, để không hiển thị cùng một quảng cáo quá nhiều lần và để ngăn lượt nhấp giả. Danh sách hiện tại: <a href="https://policies.google.com/technologies/cookies?hl={lang}">cookie của Google</a>. Bạn có thể đổi lựa chọn bất cứ lúc nào bằng nút “Cài đặt cookie” ở cuối trang.</p>`,
+      adsOff: '<p>Hiện tại chúng tôi không dùng cookie nào cần sự đồng ý.</p>',
+    },
+    terms: {
+      title: 'Điều khoản sử dụng', description: 'Quy định khi sử dụng các trò chơi.',
+      html: `<p>Cập nhật lần cuối: {updated}</p>
+<h2>Trò chơi</h2><p>Bạn có thể chơi các trò chơi của {site} miễn phí. Quyền đối với trò chơi, hình ảnh và trang thuộc về chủ sở hữu. Bạn không được sao chép và đăng chúng ở nơi khác khi chưa được phép.</p>
+<h2>Chơi an toàn</h2><p>Hãy dọn trống xung quanh trước các trò chơi vận động. Dừng lại nếu bạn thấy đau, chóng mặt hoặc mệt. Ở một số trò, màu sắc thay đổi nhanh, hãy cẩn thận nếu bạn nhạy cảm với ánh sáng.</p>
+<h2>Video bạn quay</h2><p>Video thuộc về bạn. Nếu trong hình có người khác, hãy hỏi họ trước khi chia sẻ, hoặc hỏi cha mẹ nếu đó là trẻ em.</p>
+<h2>Trẻ em</h2><p>Người dưới 18 tuổi nên sử dụng trang khi cha mẹ biết.</p>
+<h2>Trách nhiệm</h2><p>Chúng tôi cố gắng để trang hoạt động không gián đoạn và không có lỗi, nhưng không thể bảo đảm điều đó. Trong phạm vi pháp luật cho phép, chúng tôi không chịu trách nhiệm về thiệt hại gián tiếp phát sinh từ việc sử dụng trang.</p>`,
+    },
+  },
+};
