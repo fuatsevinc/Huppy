@@ -21,6 +21,7 @@ export const scenes = {
   drums:  ['#ff52bc','#471694','d-snare d-tom1 d-kick d-hat'],
   piano:  ['#9e7bff','#34297d',''],
   wave:   ['#1766ad','#19093c','el'],
+  foam:   ['#5fd3ff','#1b6fb0','kopuk yildiz elma'],
   simon:  ['#6159c6','#191343','renk0 renk1 renk2 renk3'],
   rps:    ['#45d0ff','#2852b6','tas kagit makas'],
   free:   ['#704ced','#241154','']
@@ -270,6 +271,13 @@ export function paint(ctx, id, time, target) {
         x.stroke();
       }
       draw('el',aim,66+8*beat,37,swing*.4);
+      break;
+    case 'foam':
+      for(let j=0;j<4;j++) {
+        const f=(t+j/4)%1, u=[24,74,50,84][j]+3*sin(tau*(f+j/4)), v=88-70*f, r=[27,24,31,17][j];
+        if(j===2 && f>.55) { draw('yildiz',u,v-(f-.55)*20,20,swing*.3); spark(u,v,(f-.55)*26); }
+        else draw('kopuk',u,v,r);
+      }
       break;
     case 'simon':
       for(let i=0;i<4;i++) {

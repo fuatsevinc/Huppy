@@ -68,6 +68,7 @@ export default {
       keeper: 'Toca el aro y el portero se estira hasta allí',
       dodge: 'Desliza hacia arriba, abajo, derecha o izquierda; también valen las flechas',
       fight: 'Toca los blancos antes de que acabe el círculo amarillo',
+      foam: 'Toca las burbujas',
     },
     watch: 'Mira', turn: 'Te toca', rewatch: 'Mira otra vez', bravo: '¡Bravo!',
     rpsCount: ['Piedra', 'Papel', 'Tijera', '¡Ya!'], rpsResult: ['Empate', '¡Ganaste!', 'Perdiste'], rpsHand: 'Enseña la mano', you: 'Tú', computer: 'Ordenador',
@@ -206,6 +207,12 @@ export default {
       about: 'La altura de la mano marca la nota y la distancia entre el pulgar y el índice, el volumen. Con dos manos haces dos sonidos.',
       steps: ['Enseña una mano a la cámara.', 'Súbela para un sonido más agudo, bájala para uno más grave.', 'Abre el pulgar y el índice para subir el volumen. Júntalos para el silencio.'],
       tips: ['Las notas siempre combinan, es difícil equivocarse.', 'Mantén una nota larga con una mano y toca una melodía con la otra.', 'Los movimientos lentos suenan mejor.'],
+    },
+    foam: {
+      name: 'Explota burbujas', how: 'Toca las burbujas y mira qué hay dentro',
+      about: 'Un juego tranquilo para los más pequeños. Burbujas grandes flotan despacio y explotan con un tintineo, y algunas esconden una sorpresa. Sin tiempo, sin puntos y sin perder.',
+      steps: ['Enseña la mano a la cámara o juega sin cámara.', 'Toca una burbuja con la mano.', 'Mira cómo sale la sorpresa y explota la siguiente.'],
+      tips: ['Cada burbuja tiene su propio sonido: cuantas más explotes, más larga será la melodía.', 'Cada doce burbujas llueven burbujas pequeñas.', 'Siéntate con los más pequeños y explotad burbujas por turnos.'],
     },
     simon: {
       name: 'Memoria de colores', how: 'Repite los colores en el mismo orden',

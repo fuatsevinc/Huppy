@@ -68,6 +68,7 @@ export default {
       keeper: 'Touche l’anneau, le gardien s’étire jusque-là',
       dodge: 'Glisse vers le haut, le bas, la droite ou la gauche ; les flèches marchent aussi',
       fight: 'Touche les cibles avant la fin du cercle jaune',
+      foam: 'Touche les bulles',
     },
     watch: 'Regarde', turn: 'À toi', rewatch: 'Regarde encore', bravo: 'Bravo !',
     rpsCount: ['Pierre', 'Feuille', 'Ciseaux', 'Montre !'], rpsResult: ['Égalité', 'Gagné !', 'Perdu'], rpsHand: 'Montre ta main', you: 'Toi', computer: 'Ordinateur',
@@ -206,6 +207,12 @@ export default {
       about: 'La hauteur de ta main donne la note, l’écart entre le pouce et l’index donne le volume. Avec deux mains, tu produis deux sons.',
       steps: ['Montre une main à la caméra.', 'Monte-la pour un son aigu, descends-la pour un son grave.', 'Écarte le pouce et l’index pour jouer plus fort. Rapproche-les pour le silence.'],
       tips: ['Les notes vont toujours ensemble, difficile de jouer faux.', 'Tiens une longue note d’une main et joue une mélodie de l’autre.', 'Les gestes lents sonnent mieux.'],
+    },
+    foam: {
+      name: 'Éclate les bulles', how: 'Touche les bulles et regarde ce qu’il y a dedans',
+      about: 'Un jeu calme pour les plus petits. De grosses bulles flottent doucement et éclatent en tintant, et certaines cachent une surprise. Pas de temps, pas de points, on ne perd jamais.',
+      steps: ['Montre ta main à la caméra ou joue sans caméra.', 'Touche une bulle avec ta main.', 'Regarde la surprise s’envoler, puis éclate la suivante.'],
+      tips: ['Chaque bulle a son propre son : plus tu en éclates, plus la mélodie est longue.', 'Toutes les douze bulles, il pleut des petites bulles.', 'Assieds-toi avec les plus petits et éclatez les bulles chacun votre tour.'],
     },
     simon: {
       name: 'Mémoire des couleurs', how: 'Répète les couleurs dans le même ordre',

@@ -4,6 +4,7 @@ import { Strings, Sound, lineDist } from './strings.js';
 import { GAMES, Game, loadSprites, spriteUrl, ROLLS } from './games.js';
 import './more.js';
 import './music.js';
+import './foam.js';
 import { skeleton } from './body.js';
 import { handAt } from './hand.js';
 import { Touch, TOUCH, backdrop } from './touch.js';

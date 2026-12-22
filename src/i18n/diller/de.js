@@ -68,6 +68,7 @@ export default {
       keeper: 'Tippe auf den Ring, der Torwart streckt sich dorthin',
       dodge: 'Wische nach oben, unten, rechts oder links; Pfeiltasten gehen auch',
       fight: 'Tippe auf die Ziele, bevor der gelbe Kreis abläuft',
+      foam: 'Tippe auf die Seifenblasen',
     },
     watch: 'Schau zu', turn: 'Du bist dran', rewatch: 'Schau noch mal', bravo: 'Super!',
     rpsCount: ['Schere', 'Stein', 'Papier', 'Zeig!'], rpsResult: ['Unentschieden', 'Gewonnen!', 'Verloren'], rpsHand: 'Zeig deine Hand', you: 'Du', computer: 'Computer',
@@ -206,6 +207,12 @@ export default {
       about: 'Die Höhe deiner Hand bestimmt den Ton, der Abstand zwischen Daumen und Zeigefinger die Lautstärke. Mit zwei Händen machst du zwei Töne.',
       steps: ['Zeig der Kamera eine Hand.', 'Nach oben wird der Ton höher, nach unten tiefer.', 'Öffne Daumen und Zeigefinger, dann wird es lauter. Zusammen ist es still.'],
       tips: ['Die Töne passen immer zusammen, falsch spielen ist schwer.', 'Halt mit einer Hand einen langen Ton und spiel mit der anderen eine Melodie.', 'Langsame Bewegungen klingen schöner.'],
+    },
+    foam: {
+      name: 'Seifenblasen', how: 'Berühre die Seifenblasen und schau, was drin ist',
+      about: 'Ein ruhiges Spiel für die Kleinsten. Große Seifenblasen schweben langsam, platzen mit einem Klang, und in manchen steckt eine Überraschung. Ohne Zeit, ohne Punkte, ohne Verlieren.',
+      steps: ['Zeige der Kamera deine Hand oder spiele ohne Kamera.', 'Berühre eine Seifenblase mit der Hand.', 'Schau dir die Überraschung an und lass die nächste platzen.'],
+      tips: ['Jede Seifenblase klingt anders. Je mehr platzen, desto länger wird die Melodie.', 'Nach jeder zwölften Blase regnet es kleine Seifenblasen.', 'Setz dich zu kleinen Kindern dazu und lasst die Blasen abwechselnd platzen.'],
     },
     simon: {
       name: 'Farben merken', how: 'Wiederhol die Farben in der gleichen Reihenfolge',

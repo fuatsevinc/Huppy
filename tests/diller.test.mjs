@@ -25,6 +25,10 @@ test('sunucu yönlendirmesi adresi ve aramayı korur, önbelleğe girmez', () =>
   const r = go('/oyun/kaleci/?a=1', { 'cf-ipcountry': 'DE' }); assert.equal(r.status, 302); assert.equal(r.headers.get('location'), '/de/oyun/kaleci/?a=1'); assert.match(r.headers.get('cache-control'), /no-store/);
   assert.equal(go('/', { 'cf-ipcountry': 'DE', cookie: 'a=b; dil=tr' }).headers.get('location'), '/tr/'); assert.equal(go('/', { 'cf-ipcountry': 'DE', cookie: 'mdil=tr' }).headers.get('location'), '/de/');
 });
+test('www ve eski adres huppio.com’a gider, deneme adresleri yerinde kalır', () => {
+  const go = u => onRequest({ request: new Request(u, { headers: { 'cf-ipcountry': 'DE' } }) }).headers.get('location');
+  assert.equal(go('https://www.huppio.com/oyun/kaleci/?a=1'), 'https://huppio.com/de/oyun/kaleci/?a=1'); assert.equal(go('https://huppio.pages.dev/'), 'https://huppio.com/de/'); assert.equal(go('https://huppio.com/'), '/de/'); assert.equal(go('https://claude-x.huppio.pages.dev/'), '/de/');
+});
 test('sunucu kodu dil yazan adreslerde ve dosyalarda çalışmaz', () => { const { include } = JSON.parse(readFileSync(new URL('../public/_routes.json', import.meta.url))); for (const r of include) assert.ok(!LANGS.some(l => r.startsWith(`/${l}/`)) && r !== '/*', r); });
 
 // Bütün diller Türkçeyle aynı anahtarları, liste boylarını, {yer tutucuları} ve bağlantıları taşımalı.

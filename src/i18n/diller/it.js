@@ -68,6 +68,7 @@ export default {
       keeper: 'Tocca l’anello, il portiere si allunga fin lì',
       dodge: 'Scorri in alto, in basso, a destra o a sinistra; vanno bene anche le frecce',
       fight: 'Tocca i bersagli prima che finisca il cerchio giallo',
+      foam: 'Tocca le bolle',
     },
     watch: 'Guarda', turn: 'Tocca a te', rewatch: 'Guarda ancora', bravo: 'Ottimo!',
     rpsCount: ['Sasso', 'Carta', 'Forbici', 'Mostra!'], rpsResult: ['Pareggio', 'Hai vinto!', 'Hai perso'], rpsHand: 'Mostra la mano', you: 'Tu', computer: 'Computer',
@@ -206,6 +207,12 @@ export default {
       about: 'L’altezza della mano decide la nota, la distanza tra pollice e indice il volume. Con due mani fai due suoni diversi.',
       steps: ['Mostra una mano alla fotocamera.', 'Alzala per un suono più acuto, abbassala per uno più grave.', 'Apri pollice e indice per alzare il volume. Uniscili per il silenzio.'],
       tips: ['Le note stanno sempre bene insieme, è difficile sbagliare.', 'Tieni una nota lunga con una mano e suona una melodia con l’altra.', 'I movimenti lenti suonano meglio.'],
+    },
+    foam: {
+      name: 'Scoppia le bolle', how: 'Tocca le bolle e guarda cosa c’è dentro',
+      about: 'Un gioco tranquillo per i più piccoli. Grandi bolle fluttuano piano e scoppiano tintinnando, e alcune nascondono una sorpresa. Senza tempo, senza punti e senza perdere.',
+      steps: ['Mostra la mano alla fotocamera o gioca senza fotocamera.', 'Tocca una bolla con la mano.', 'Guarda la sorpresa che esce, poi scoppia la prossima.'],
+      tips: ['Ogni bolla ha il suo suono: più ne scoppi, più lunga diventa la melodia.', 'Ogni dodici bolle piovono bolle piccole.', 'Siediti con i più piccoli e scoppiate le bolle a turno.'],
     },
     simon: {
       name: 'Memoria dei colori', how: 'Ripeti i colori nello stesso ordine',

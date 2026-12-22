@@ -7,6 +7,7 @@ import { CATALOG } from '../src/data/catalog.js';
 import { LANGS, texts } from '../src/i18n/index.js';
 import { handAt } from '../src/engine/hand.js';
 import { bodyAt } from '../src/engine/body.js';
+import { TOUCH } from '../src/engine/touch.js';
 
 const srv = await preview({ root: new URL('..', import.meta.url).pathname, server: { host: 'localhost', port: 4399 }, logLevel: 'error' });
 const URL_ = `http://localhost:${srv.port}`, SHOTS = process.env.SHOTS;
@@ -130,7 +131,7 @@ const jobs = {
       assert.ok(await p.evaluate(() => window.__app.game.score > 0), name + ': balon patlamadı');
       for (const id of ['catch', 'slice', 'ball', 'mole', 'pong', 'simon', 'rps', 'beat', 'drums', 'piano', 'wave', 'kick', 'keeper', 'dodge', 'fight']) { await p.evaluate(i => { window.__app.play(i); window.__app.game.wait = 0; }, id); await p.mouse.move(200, 420); await p.keyboard.down('ArrowRight'); await p.waitForTimeout(700); await p.keyboard.up('ArrowRight'); await hit(230, 400); await p.waitForTimeout(500); await shot(p, `dokun-${id}-${name}`); }
       await p.evaluate(() => window.__app.play('dodge')); await p.keyboard.press('Escape'); await p.waitForURL('**/oyun/zipla-ve-egil/');
-      await p.click('#go2'); await p.click('#games'); await shot(p, `dokun-menu-${name}`); assert.equal(await p.locator('#list button').count(), 16);
+      await p.click('#go2'); await p.click('#games'); await shot(p, `dokun-menu-${name}`); assert.equal(await p.locator('#list button').count(), TOUCH.size);
       assert.equal(await p.evaluate(() => window.asked), 0, 'kamera istendi'); assert.deepEqual(got.filter(u => /\.task|vision_|wasm/.test(u) || /^http/.test(u) && !u.startsWith(URL_)), []); await ctx.close();
     }
   },
