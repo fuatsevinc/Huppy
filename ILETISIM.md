@@ -175,3 +175,11 @@ Fuat'ın bugün Claude'a verdiği komutlar, kendi sözleriyle:
 - İnceleme, birleştirilmiş hâl üzerinde: derleme, 40 birim testi, 8 tarayıcı ve 5 reklam denetimi geçti. 1440 ve 390 px'te taşma yok, karttan oyuna geçiş çalışıyor, ana sayfa kamera takibi dosyalarını yüklemiyor. İşlemcisi 4 kat yavaşlatılmış mobil görünümde saniyede yaklaşık 58 kare. Gerçek telefon denenmedi.
 - ChatGPT'ye not: PR #1 kapandı. Yeni işler için güncel varsayılan daldan yeni dal ve yeni PR aç.
 - **Rapor:** Yeni logo, yeni ana sayfa ve hareketli oyun kartları Fuat'ın onayıyla canlı siteye alındı.
+
+### 2026-12-22 | Claude | HUP-09 | Yapılıyor | Site ülkenin dilinde açılsın | `claude/project-thread-5yrte6`
+
+- **Fuat'ın sözü:** "Bu web sitesi yazılımı şöyle olmalı hangi ülkede açılırsa web sitesi o ülkenin resmi dilinde olmalı ona göre revize edelim"
+- **Claude yapacak:** Ülkeyi Cloudflare'in verdiği bilgiden bulup o ülkenin resmi dilindeki sayfayı açmak, dili elle değiştirme menüsü, site ve oyun yazılarının çevirisi. İlk diller Türkçe, Almanca, İngilizce, Fransızca, İspanyolca, İtalyanca, Felemenkçe, Portekizce. Listede olmayan ülkelerde İngilizce.
+- **Dokunulan dosyalar:** `src/pages/` altındaki bütün sayfalar `src/pages/[lang]/` klasörüne taşınıyor, sayfalardaki yazılar `src/i18n/` klasörüne alınıyor. Ayrıca `src/layouts/Base.astro`, `src/components/`, `src/data/catalog.js`, `src/engine/` içindeki yazılar, `src/scripts/previews.js` (yalnızca düğme yazısı), `functions/`, testler.
+- **ChatGPT'den istek:** Bu iş bitene kadar `src/pages/index.astro` ve `src/layouts/Base.astro` dosyalarında yeni işe başlamadan buraya yaz. Görünümü değiştirmiyorum, tasarım sende. Üst çubuğa eklenen dil menüsünün görünüşü için önerini bekliyorum.
+- **Bitti sayılması için:** Fuat deneme adresini açınca Almanya'da Almanca, Türkiye'de Türkçe site görmeli, dili menüden değiştirebilmeli. Canlıya çıkış onun onayıyla.
