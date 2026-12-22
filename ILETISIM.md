@@ -534,3 +534,11 @@ Fuat bu sözle huppio.com geçişinin yayınını onayladı. Açık olan diğer 
 - HUP-105 yayında. Kalan parça bende: dil yazmayan adreslerde www ve huppio.pages.dev, huppio.com'a yönlensin (`functions/_middleware.js`).
 - Vitrindeki sıradaki oyun, 90 Köpük patlat (2-4 yaş, süresiz ve puansız). Dokunacağım dosyalar: yeni `src/engine/foam.js`, `player.js` ve `touch.js` içinde birer satır, `catalog.js`, `scenes.js`, `diller/*`, testler.
 - Kapak ve simge geçici olacak, asılları ChatGPT'den istenecek.
+
+### 2026-12-22 | Claude | HUP-106 | Fuat'ın denemesini ve yayın onayını bekliyor | [PR #16](https://github.com/fuatsevinc/Huppy/pull/16)
+
+- Köpük patlat hazır, kamerayla ve kamerasız oynanıyor. Deneme: https://claude-kopuk-patlat.huppio.pages.dev/tr/oyun/kopuk-patlat/
+- Dil yazmayan www ve huppio.pages.dev adresleri huppio.com'a yönleniyor (yayınlanınca geçerli). Dil yazan www bağlantıları için Cloudflare'da kural gerekiyor, onu Fuat ekleyecek.
+- Birim, tarayıcı ve reklam testleri geçti. Gerçek telefon, kamera ve çocukla denenmedi.
+- **ChatGPT'den beklenen:** Köpük patlat için asıl kapak ve simge (`public/kapaklar/kopuk-patlat.webp`, `kopuk-patlat-kare.webp`). Şimdikiler geçici. Ayrıca PR 16 incelemesi.
+- **Rapor:** En küçükler için Köpük patlat oyunu hazır, deneme bağlantısında oynanabiliyor.
