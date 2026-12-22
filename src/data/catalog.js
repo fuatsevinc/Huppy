@@ -122,7 +122,7 @@ const ORDER = Object.keys(CONTENT);
 for (const g of GAMES) if (!CONTENT[g.id]) throw new Error(`"${g.id}" oyununun içeriği src/data/catalog.js içinde yok`);
 
 export const CATALOG = GAMES.map(g => ({
-  id: g.id, name: g.name, how: g.how,
+  id: g.id, name: g.name, how: g.how, fingers: !!g.fingers,   // fingers: parmaklar yakından görünmeli
   goal: g.free ? 'Serbest oyun' : g.time ? `${g.time} saniye` : `${g.lives} can`,
   ...CONTENT[g.id],
 })).sort((a, b) => ORDER.indexOf(a.id) - ORDER.indexOf(b.id));

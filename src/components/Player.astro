@@ -2,6 +2,8 @@
 // Oyun ekranı. game boşsa (televizyon) seçim ekranıyla açılır. Davranışı: src/engine/player.js
 import { CATALOG } from '../data/catalog.js';
 const { game = '', tv = false } = Astro.props;
+// Bilgisayarda: video iner, sitenin yükleme sayfası yeni sekmede açılır. Bu sitelere video ya da bilgi göndermeyiz.
+const SOCIAL = [['Instagram', 'https://www.instagram.com/'], ['TikTok', 'https://www.tiktok.com/upload'], ['YouTube', 'https://www.youtube.com/upload'], ['Facebook', 'https://www.facebook.com/'], ['X', 'https://x.com/']];
 ---
 <div id="cam" hidden data-tv={tv ? '' : undefined} data-game={game} data-slugs={CATALOG.map(g => `${g.id}:${g.slug}`).join(' ')}>
   <div id="stage">
@@ -14,7 +16,8 @@ const { game = '', tv = false } = Astro.props;
     <div id="topbar"><button id="games" data-h>Oyunlar</button><button id="mute" aria-label="Sesi kapat" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="on" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="off" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button><button id="full" aria-label="Tam ekran" hidden><svg viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button><button id="exit" aria-label="Oyundan çık"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
   </div>
   <div id="cursor" hidden></div>
-  <div id="done" hidden><video id="play" playsinline controls loop></video><div><button id="save">Videoyu kaydet</button><button id="again">Oyuna dön</button><p id="smsg" role="status"></p></div></div>
+  <div id="done" hidden><video id="play" playsinline controls loop></video><div><button id="share">Paylaş</button><button id="save">Videoyu indir</button><button id="again">Oyuna dön</button>
+    <nav id="social" aria-label="Sosyal medyada paylaş"><span>Buradan yükle:</span>{SOCIAL.map(([name, url]) => <a href={url} target="_blank" rel="noopener noreferrer">{name}</a>)}</nav><p id="smsg" role="status"></p></div></div>
 </div>
 <script>import '../engine/player.js';</script>
 <style is:global>
@@ -49,5 +52,7 @@ const { game = '', tv = false } = Astro.props;
 #done video{max-width:100%;max-height:100%;height:100%;border-radius:16px;background:#000;object-fit:contain}
 #done div{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}#done p{flex:1 0 100%;text-align:center;min-height:1.5em;font-size:15px}
 .reklam-ornek{position:fixed;inset:0;z-index:14;background:#fff;color:var(--ink);display:grid;place-content:center;justify-items:center;gap:24px;padding:24px;text-align:center;font-size:22px;font-weight:600}#cam .reklam-ornek button{background:var(--sun)}
-#cam #save{background:var(--sun)}#cam #again{background:#2c2640;color:#fff}
+#cam #share{background:var(--sun)}#share[hidden]+#save{background:var(--sun)!important}
+#social{flex:1 0 100%;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;font-size:15px}#social a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:22px;background:#2c2640;color:#fff;font-weight:600;text-decoration:none}#social a:focus-visible{outline:4px solid #fff;outline-offset:3px}
+#cam #again{background:#2c2640;color:#fff}
 </style>

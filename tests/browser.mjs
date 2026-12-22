@@ -1,5 +1,5 @@
 // Gerçek tarayıcı denemesi: sahte kamera, gerçek el takibi dosyaları, sonra çizilmiş eller.
-// Önce "npm run build". Çalıştırma: npm run test:tarayici
+// Önce "npm run build". Çalıştırma: npm run test:tarayici. Tek deneme: node tests/browser.mjs kumanda
 import assert from 'node:assert/strict';
 import { preview } from 'astro';
 import { chromium } from 'playwright';
@@ -12,7 +12,7 @@ const URL_ = `http://localhost:${srv.port}`, SHOTS = process.env.SHOTS;
 const browser = await chromium.launch({ args: ['--use-fake-device-for-media-stream', '--use-fake-ui-for-media-stream', '--autoplay-policy=no-user-gesture-required'] });
 const errors = [];
 async function open(path, size = { width: 1280, height: 720 }) {
-  const ctx = await browser.newContext({ viewport: size, permissions: ['camera', 'microphone'] }), p = await ctx.newPage(); p.outside = [];
+  const ctx = await browser.newContext({ viewport: size, permissions: ['camera', 'microphone'] }), p = await ctx.newPage(); p.outside = []; await ctx.route(u => /^http/.test(u.href) && !u.href.startsWith(URL_), r => r.fulfill({ body: '' }));
   p.on('pageerror', e => errors.push(path + ' ' + e.message)); p.on('request', r => { if (/^http/.test(r.url()) && !r.url().startsWith(URL_)) p.outside.push(r.url()); });
   await p.goto(URL_ + path); return p;
 }
@@ -44,7 +44,10 @@ const jobs = {
   },
   async 'video kaydedilir'() {
     const p = await open('/oyun/bateri/'); await start(p); await hands(p); await p.click('#rec'); await p.waitForSelector('#rec.on'); await p.waitForTimeout(2500); await shot(p, 'kayit'); await p.click('#rec');
-    await p.waitForSelector('#done:not([hidden])'); await p.waitForFunction(() => document.getElementById('play').readyState > 1, null, { timeout: 20000 }); await p.click('#again'); assert.ok(await p.isHidden('#done'));
+    await p.waitForSelector('#done:not([hidden])'); await p.waitForFunction(() => document.getElementById('play').readyState > 1, null, { timeout: 20000 }); 
+    const [file, tab] = await Promise.all([p.waitForEvent('download'), p.waitForEvent('popup'), p.click('#social a:has-text("TikTok")')]); assert.match(file.suggestedFilename(), /^drums-.*\.(mp4|webm)$/); await tab.close(); assert.match(await p.textContent('#smsg'), /TikTok yeni sekmede/);
+    await p.evaluate(() => { navigator.canShare = () => true; navigator.share = async d => { window.shared = d.files[0].size; }; document.getElementById('share').hidden = false; }); await p.click('#share'); assert.ok(await p.evaluate(() => window.shared > 1000)); await shot(p, 'paylas');
+    await p.click('#again'); assert.ok(await p.isHidden('#done'));
     await p.click('#exit'); assert.ok(await p.isHidden('#cam')); await start(p); assert.ok(await p.isVisible('#stage'), 'ikinci açılış');
   },
   async 'vücut oyunları başlar ve çizilir'() {
@@ -53,13 +56,19 @@ const jobs = {
     assert.ok(!(await p.evaluate(() => performance.getEntriesByType('resource').some(r => r.name.includes('hand_landmarker')))), 'el modeli gereksiz indi');
     await p.click('#games'); await p.click('#g-pop'); await p.waitForFunction(() => window.__app.hands, null, { timeout: 40000 }); assert.equal(await p.evaluate(() => window.__app.game.id), 'pop');
   },
+  async 'televizyon sayfasında bütün oyunlar var, resme basınca o oyun başlar'() {
+    const p = await open('/tv/', { width: 1440, height: 780 }); assert.equal(await p.locator('.wall li').count(), CATALOG.length);
+    await p.click('[data-oyun=slice]'); await p.waitForSelector('#cam:not([hidden])', { timeout: 60000 }); assert.equal(await p.evaluate(() => window.__app.game.id), 'slice'); assert.ok(await p.isHidden('#menu'));
+    await p.keyboard.press('Escape'); await p.waitForSelector('#menu:not([hidden])'); await p.keyboard.press('Escape'); await p.click('#go'); await p.waitForSelector('#menu:not([hidden])', { timeout: 60000 });
+  },
   async 'televizyon kumandayla kullanılır'() {
     const p = await open('/tv/', { width: 1920, height: 1080 }); await p.keyboard.press('Enter'); await p.waitForSelector('#menu:not([hidden])', { timeout: 60000 }); await person(p); await p.waitForTimeout(400); await shot(p, 'tv'); assert.ok(await p.isHidden('#g-rps'));
+    await p.evaluate(() => { window.__app.poser.detectForVideo = () => ({ landmarks: [] }); });   // bekleyen el, kumandadan önce başka oyun seçmesin
     await p.keyboard.press('ArrowDown'); const id = await p.evaluate(() => document.activeElement.id); await p.keyboard.press('Enter'); await p.waitForFunction(i => window.__app.game?.id === i || i === 'free', id.slice(2));
     await p.keyboard.press('Escape'); await p.waitForSelector('#menu:not([hidden])'); await p.keyboard.press('Escape'); assert.ok(await p.isHidden('#cam'));
   },
 };
 let bad = 0;
-await Promise.all(Object.entries(jobs).map(async ([n, f]) => { try { await f(); console.log('✓ ' + n); } catch (e) { bad++; console.log('✗ ' + n + '\n  ' + e.message.split('\n').slice(0, 6).join('\n  ')); } }));
+await Promise.all(Object.entries(jobs).filter(([n]) => n.includes(process.argv[2] || '')).map(async ([n, f]) => { try { await f(); console.log('✓ ' + n); } catch (e) { bad++; console.log('✗ ' + n + '\n  ' + e.message.split('\n').slice(0, 6).join('\n  ')); } }));
 if (errors.length) { bad++; console.log('Sayfa hataları:\n' + [...new Set(errors)].join('\n')); }
 await browser.close(); await srv.stop(); process.exit(bad ? 1 : 0);

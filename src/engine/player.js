@@ -35,7 +35,7 @@ let toastUntil = 0; const toast = t => { hint(t); toastUntil = performance.now()
 // ---- başlatma
 const shell = $('cam'), first = shell.dataset.game;   // sayfanın oyunu; televizyon sayfasında boştur, seçim ekranıyla açılır
 $('go').onclick = async () => {
-  const go = $('go'), msg = $('msg'); go.disabled = true; msg.textContent = 'Kamera izni isteniyor…';
+  const go = $('go'), msg = $('msg'), pick = first || go.dataset.oyun || ''; delete go.dataset.oyun; go.disabled = true;   // pick: televizyon sayfasında resmine basılan oyun msg.textContent = 'Kamera izni isteniyor…';
   try { sound ??= new Sound(); sound.mute(muted); sound.ctx.resume(); } catch (e) { console.warn(e); }   // ses ancak dokunuşla açılabilir
   try { stream = await openCamera(); }
   catch (e) {
@@ -46,10 +46,10 @@ $('go').onclick = async () => {
   }
   video.srcObject = stream; await video.play().catch(() => {});
   $('bar').hidden = false; msg.textContent = 'Hareket takibi yükleniyor (yalnızca ilk seferde)…';
-  try { await need(first || 'pop', p => { $('bar').firstElementChild.style.width = p * 100 + '%'; if (p >= 1) msg.textContent = 'Hazırlanıyor…'; }); }
+  try { await need(pick || 'pop', p => { $('bar').firstElementChild.style.width = p * 100 + '%'; if (p >= 1) msg.textContent = 'Hazırlanıyor…'; }); }
   catch (e) { console.error(e); stopCamera(); go.disabled = false; $('bar').hidden = true; msg.textContent = 'Hareket takibi yüklenemedi. Bağlantını kontrol edip tekrar dene.'; return; }
   shell.hidden = false; document.body.classList.add('oyunda'); msg.textContent = ''; $('bar').hidden = true; go.disabled = false;
-  setup(); play(first || 'pop'); if (!first) menu(true); running = true; lastT = -1; requestAnimationFrame(tick);
+  setup(); play(pick || 'pop'); if (!pick) menu(true); running = true; lastT = -1; requestAnimationFrame(tick);
 };
 // Ses düğmesi. Seçim yalnızca düğmeye basılınca bu cihazda saklanır.
 let muted = false; try { muted = localStorage.getItem('ses') === 'kapali'; } catch { /* depo kapalı, ses açık başlar */ }
@@ -370,12 +370,25 @@ $('rec').onclick = async () => {
 function finish(blob) {
   const ext = blob.type.includes('mp4') ? 'mp4' : 'webm', d = new Date(), z = v => String(v).padStart(2, '0');
   clip = new File([blob], `${mode}-${d.getFullYear()}-${z(d.getMonth() + 1)}-${z(d.getDate())}-${z(d.getHours())}${z(d.getMinutes())}${z(d.getSeconds())}.${ext}`, { type: blob.type });
-  running = false; game?.stop(); $('play').src = URL.createObjectURL(clip); $('smsg').textContent = ''; $('done').hidden = false; $('play').play().catch(() => {});
+  running = false; game?.stop(); $('play').src = URL.createObjectURL(clip); $('done').hidden = false; shareOptions(); $('play').play().catch(() => {});
 }
-$('save').onclick = async () => {
-  try { if (navigator.canShare?.({ files: [clip] })) { await navigator.share({ files: [clip] }); return; } } catch (e) { if (e.name === 'AbortError') return; }
-  const a = document.createElement('a'); a.href = $('play').src; a.download = clip.name; a.click(); $('smsg').textContent = 'Video indirildi.';
+// Paylaşma: telefonda sistemin paylaşma ekranı Instagram, TikTok gibi yüklü uygulamaları açar. Bilgisayarda bu uygulamalar
+// olmadığı için video iner ve seçilen sitenin yükleme sayfası açılır. Video hiçbir durumda bizim sunucumuza gitmez.
+const PERMIT = 'Videoda başkası varsa paylaşmadan önce izin al.';
+let saved = null;
+function download() { if (saved === clip) return; saved = clip; const a = document.createElement('a'); a.href = $('play').src; a.download = clip.name; a.click(); }
+function shareOptions() {
+  const can = !!navigator.canShare?.({ files: [clip] }), touch = matchMedia('(pointer: coarse)').matches;
+  $('share').hidden = !can; $('social').hidden = can && touch;
+  $('smsg').textContent = clip.type.includes('mp4') ? PERMIT : 'Bu tarayıcı WebM video çeker, bazı sosyal medya siteleri bunu kabul etmez. Güncel Safari ya da Chrome ile çekersen MP4 olur.';
+  $(can ? 'share' : 'save').focus({ preventScroll: true });
+}
+$('share').onclick = async () => {
+  try { await navigator.share({ files: [clip] }); }
+  catch (e) { if (e.name === 'AbortError') return; console.warn(e); download(); $('smsg').textContent = 'Paylaşma ekranı açılamadı, video indirildi. Uygulamadan videoyu seçerek paylaşabilirsin.'; }
 };
+$('save').onclick = () => { saved = null; download(); $('smsg').textContent = 'Video indirildi.'; };
+for (const a of $('social').querySelectorAll('a')) a.onclick = () => { download(); $('smsg').textContent = `Video indirildi. ${a.textContent} yeni sekmede açıldı, oradan İndirilenler klasöründeki videoyu seç.`; };
 $('again').onclick = () => { $('play').pause(); URL.revokeObjectURL($('play').src); $('play').removeAttribute('src'); $('done').hidden = true; clip = null; running = true; game?.hold(); lastUse = performance.now(); requestAnimationFrame(tick); };
 document.addEventListener('visibilitychange', () => { if (document.hidden) game?.stop(); if (document.hidden && rec) rec.m.stop(); else if (!document.hidden && stream) { game?.hold(); video.play().catch(() => {}); } });
 // Test için iç durum.
