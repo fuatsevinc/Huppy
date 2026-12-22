@@ -50,3 +50,11 @@ body.oyunda{overflow:hidden}
 .sq{display:block;position:relative;text-decoration:none;border-radius:18px}
 .sq img,.sq canvas{width:100%;height:auto;aspect-ratio:1;border-radius:inherit;box-shadow:0 4px 0 #1c143026}
 .sq span{border-radius:0 0 18px 18px}.sq{transition:transform .18s}.sq:hover,.sq:focus-visible{transform:translateY(-4px) scale(1.02);z-index:1}
+
+@media(max-width:680px){
+  header.top .wrap{flex-wrap:wrap;padding-block:6px}
+  header.top .logo{width:100%;justify-content:center}
+  header.top nav{margin:auto;flex-wrap:wrap;justify-content:center}
+  header.top nav a{font-size:14px;padding:8px}
+  html{scroll-padding-top:128px}
+}
