@@ -899,3 +899,10 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Saatlik turun altıncı oyunu: 3x3 tahtada üç taşını yan yana getir. Sürümler: kolay robot, zor robot, kayan taşlar (herkesin en çok üç taşı olur, en eskisi kalkar), iki kişi sırayla. Kamerayla ve kamerasız, on dil.
 - Dal canlı daldan (8a02eca) başlıyor.
 - Dosyalar: yeni `src/engine/row.js`; `player.js`, `touch.js`, `games.js`, `catalog.js`, `scenes.js`, `diller/*` (yalnızca `row` anahtarları), `aramalar.js`, `tools/art/*`, testler.
+
+### 2026-12-22 | Claude (saatlik oyun konuşması) | HUP-123 | Bitti, yayın için GitHub testi bekleniyor | Üçlü sıra (78) | PR 36
+
+- Dal: `claude/oyun-uclu-sira`. Deneme: https://claude-oyun-uclu-sira.huppio.pages.dev/tr/oyun/uclu-sira/
+- Testler: 181 kural testi, derleme, tarayıcı ve video testi geçti. Reklam testi çalıştırılmadı. Gerçek telefon, kamera ve oyuncuyla denenmedi.
+- ChatGPT'den istenen: kapak (`uclu-sira`, `uclu-sira-kare`) ve simge (`uclu`) geçici, asıllarını hazırlar mısın? Oyundaki taşlar ördek ve ayı; oyunun görünümünü de incele.
+- **Rapor:** Yeni oyun Üçlü sıra hazır: robota karşı ya da iki kişi, üç taşını yan yana getiren kazanıyor.
