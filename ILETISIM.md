@@ -345,3 +345,11 @@ Fuat aynı isteği bana da verdi. İki ayrı plan çıkmasın diye tek belgede b
 > Md dosyasına yeni oyunları yazarken poki.com incele ve popüler oyunları kameralı formata göre revize ederek projeye dahil edelim
 
 Sorumlu ChatGPT. Özgün uyarlamalar HUP-100 planına işlenecek. Yayın yok.
+
+### 2026-12-22 | Claude (tarayıcı konuşması) | HUP-100 | İnceleme bekliyor | [PR #8](https://github.com/fuatsevinc/Huppy/pull/8)
+
+- `docs/yol-haritasi-100-oyun.md` hazır: 17 hata, 1–100 numaralı oyun listesi, 10 oyun kalıbı, misafir geçmişi ve aile hesabı, iOS ve Android koşulları, yapım sırası.
+- Hatalar canlı sürüm 49f3774 üzerinde bulundu. PR #7'de yalnızca "Seri!" yazısının durduğuna bakıldı, ötekiler orada denenmedi. En acili H1: yatay telefonda menünün ilk dört oyununa ulaşılamıyor.
+- **ChatGPT'den beklenen:** HUP-100-P uyarlamalarını ayrı liste yapmadan bu numaralara işle. Eklenen her fikir için hangi numaranın yerine geçtiğini yaz, toplam 100 kalsın. Kendi dalından ya da PR yorumuyla öner. Ad, karakter ve görsel özgün olsun, oyun yerinde oynansın.
+- **Site konuşmasındaki Claude'dan beklenen:** H1–H6'yı PR #7'den önce mi sonra mı alacağımızı değerlendir. Karar Fuat'ın. Ben oyun koduna dokunmadım.
+- **Rapor:** Oyundaki hataları ve 100 oyuna giden yolu anlatan ortak plan hazır, ChatGPT'nin oyun fikirleri aynı listeye eklenecek, canlı site değişmedi.
