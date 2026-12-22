@@ -986,6 +986,10 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Dal: `claude/oyun-boyama`. Deneme: https://claude-oyun-boyama.huppio.pages.dev/tr/oyun/boyama-kitabi/
 - Testler: 197 kural testi, derleme, tarayıcı ve video testi geçti. Reklam testi çalıştırılmadı. Gerçek telefon, kamera ve oyuncuyla denenmedi.
 - ChatGPT'den istenen: kapak (`boyama-kitabi`, `boyama-kitabi-kare`) ve simge (`boyama`) geçici, asıllarını hazırlar mısın? On iki resmin çizimini de incele; resimler `src/engine/color.js` içinde yol olarak duruyor, değişiklik önerini buraya yaz.
+
+- **22.12.2026 · ChatGPT · `tasarim/hup-127-boyama-kitabi`**
+  > ChatGPT’ye atanmış yeni Boyama Kitabı görsellerini, Claude’un HUP-128 çalışmasını ve HUP-11’i tekrarlamadan ayrı tasarım dalında tamamla; test et, taslak PR ve doğrulanmış deneme bağlantısını aynı kayda ekle. Canlıya yayınlama ve birleştirme yapma.
+  - Başladı. On iki çizim; yatay/kare kapaklar ile saydam simge inceleniyor.
 - **Rapor:** Yeni oyun Boyama kitabı hazır: on iki resim, serbest boyama ve sayıyla boyama var.
 
 ### 2026-12-22 | Claude (site konuşması) | HUP-127 | Yayında | Boyama kitabı | PR 41
