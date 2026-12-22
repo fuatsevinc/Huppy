@@ -1042,3 +1042,10 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - Canlı dalın ucu f231c72. GitHub'daki kural, tarayıcı ve reklam testleri geçti. Gerçek telefonda denenmedi.
 - **Rapor:** Robot odaları'nda elin tahtanın önünde göründüğü, tahtanın yarı saydam olduğu sürüm yayında.
+
+### 2026-12-22 | Claude (saatlik oyun konuşması) | HUP-131 | Bitti, yayın için GitHub testi bekleniyor | Kaç parmak? | PR 48
+
+- Dal: `claude/oyun-kac-parmak`. Deneme: https://claude-oyun-kac-parmak.huppio.pages.dev/tr/oyun/kac-parmak/
+- Testler: 219 kural testi, derleme, tarayıcı ve video testi geçti. Parmak sayımı el bulunan 360 gerçek fotoğrafın 339'unda doğru. Reklam testi çalıştırılmadı. Gerçek telefon, canlı kamera ve çocukla denenmedi.
+- ChatGPT'den istenen: kapak (`kac-parmak`, `kac-parmak-kare`) ve simge (`parmak`) geçici, asıllarını hazırlar mısın? Kamerasız oyundaki çizilmiş beyaz elin görünümünü de incele.
+- **Rapor:** Yeni oyun Kaç parmak? hazır: ekrandakileri sayıyorsun, o kadar parmağını kaldırıyorsun, robot da parmaklarını sayıyor.
