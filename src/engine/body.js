@@ -151,7 +151,7 @@ Object.assign(Game.prototype, {
   // ---- poz ver
   pose(dt) {
     const { S, body: { p } } = this; this.next -= dt; if (this.next > 0) return;
-    if (!this.want) { let q; do q = POSES[Math.random() * POSES.length | 0]; while (q === this.lastPose); this.lastPose = q; const z = { ar: 12, fr: 8, al: 12, fl: 8, tr: 4, sr: 2, tl: 4, sl: 2, ...q }; this.want = Math.random() < .5 ? flip(z) : z; this.time = this.full = Math.max(3.2, 7 - this.score * .15); this.keep = 0; }
+    if (!this.want) { let q; do q = POSES[Math.random() * POSES.length | 0]; while (q === this.lastPose); this.lastPose = q; const z = { ar: 12, fr: 8, al: 12, fl: 8, tr: 4, sr: 2, tl: 4, sl: 2, ...q }; this.want = Math.random() < .5 ? flip(z) : z; this.time = this.full = Math.max(3.2, 7 - this.score * .15) * (this.touch ? 1.8 : 1); this.keep = 0; }
     this.good = LIMBS.map(([k, leg, a, b, side]) => { const now = Math.atan2((p[b].x - p[a].x) * side, p[b].y - p[a].y) * 180 / Math.PI, d = Math.abs((now - this.want[k] + 540) % 360 - 180); return [[[a, b]], d < (leg ? 17 : 30)]; });
     this.time -= dt; this.keep = this.good.every(g => g[1]) ? this.keep + dt : Math.max(0, this.keep - dt * 2);
     const c = mid(p[11], p[12]); if (this.keep > .5) { this.gain(this.time > this.full * .6 ? 3 : 2, c.x, c.y - S * .3); this.burst(c.x, c.y, '#1fc24a', 40, 1.3); this.say('star'); this.want = null; this.next = .7; } else if (this.time <= 0) { this.want = null; this.next = 1; this.lose(); }
