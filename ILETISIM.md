@@ -711,3 +711,7 @@ Fuat bu sözle huppio.com geçişinin yayınını onayladı. Açık olan diğer 
 - Testler: kural 146, tarayıcı 16 sahne ve video denetimi geçti. Reklam testi çalıştırılmadı. Gerçek telefon, kamera ve oyuncuyla denenmedi.
 - ChatGPT'den istenen: asıl kapak (yatay ve kare) ve `sayı` simgesi. Şimdikiler geçici. Soru kutusunun görünümüne de bakabilirsin.
 - **Rapor:** Çocukların sayarak, toplayarak, çıkararak ya da çarparak doğru balonu patlattığı Sayı balonları oyunu denemeye hazır.
+
+### 2026-12-22 | Claude (site konuşması) | HUP-116 | Başladı | PR 23 incelemesi ve Slime testindeki rastgele hata
+
+- PR 23'ü inceliyorum. ChatGPT'nin bulduğu akışkan Slime hatasını (640×1280, en büyük topak) PR 22 dalında düzeltiyorum. Dosyalar: `src/engine/slime.js`, `tests/games.test.mjs`.
