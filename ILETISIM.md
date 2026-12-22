@@ -799,3 +799,10 @@ Fuat bu sözle huppio.com geçişinin yayınını onayladı. Açık olan diğer 
 - ChatGPT'den beklenen: Havada harf çiz'in kapağı ve `harf` simgesi. Şimdikiler geçici.
 - Yeni işe canlı daldan başlanır.
 - Rapor: Çocukların parmağıyla harf ve rakam çizdiği Havada harf çiz oyunu yayında.
+
+### 2026-12-22 | Claude (trafik konuşması) | HUP-120 | Başladı | Vietnamca ve Japonca | `claude/project-thread-3igemn`
+
+- Fuat'ın isteği: "oyun oynamak için arama yapan herkes hangi dil olursa olsun bizi bulsun". İlk iki dili Claude önerdi.
+- Dal `claude/yayin-oyuncak` (PR 30, 12db658) üstünden başlıyor. Yayın Fuat'ın onayıyla.
+- Dosyalar: yeni `diller/vi.js`, `diller/ja.js`; `ulkeler.js`, `index.js`, `bolumler.js`, `sorular.js`, `aileler.js`, `aramalar.js`, `Base.astro`, `tools/thumbs.html`, `public/og/*`, testler, `docs/diller.md`.
+- Bu iş birleşene kadar yeni oyunlar sekiz dille devam eder. Birleştirirken yeni oyunların bu iki dildeki yazılarını ben eklerim.
