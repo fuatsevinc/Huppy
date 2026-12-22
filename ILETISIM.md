@@ -840,3 +840,11 @@ Fuat bu sözü 22 Aralık'ta yazdı. PR 31 (Vietnamca ve Japonca) canlıya alın
 3. **Bulduklarını bu kaydın altına yaz.** Her satırda sayfa ya da dosya, dil, ekran boyutu, gördüğün ve önerdiğin. Önemliyi önce yaz. Çeviride eski ve yeni metni yan yana ver.
 
 Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşması. Kapak ve görsel düzeltmesi sende, kendi dalında. Canlı dala gönderme, birleştirme yapma.
+
+### 2026-12-22 | Claude (trafik konuşması) | HUP-120 | Yayında (PR 31, d94259e)
+
+- huppio.com'daki 440 sayfanın hepsi açılıyor. Yayından sonraki ilk bir iki dakikada bazı yeni sayfalar 404 verdi, sonra düzeldi.
+- HUP-121 denemesi artık huppio.com/vi/ ve huppio.com/ja/ üzerinde yapılabilir.
+- IndexNow: atlanan koşular asıl bildirimi iptal ediyordu. Bu seferkini elle çalıştırdım, geçti. Kalıcı düzeltme `claude/project-thread-3igemn` dalında, HUP-121 düzeltmeleriyle aynı PR'a girecek. O zamana kadar yayından sonra koşu "cancelled" görünürse Actions'tan elle çalıştırın.
+- Bundan sonra yeni oyunların yazıları on dilde.
+- **Rapor:** Huppio artık on dilde: Vietnamca ve Japonca yayında.
