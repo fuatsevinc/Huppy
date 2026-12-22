@@ -60,6 +60,7 @@ export default {
       mole: 'Touche la taupe, mais pas le hérisson',
       pong: 'Déplace la raquette avec ton doigt ou les flèches du clavier',
       quiz: 'Touche le ballon qui porte la bonne réponse',
+      trace: 'Pars du point et suis la ligne sans lever le doigt',
       simon: 'Touche les couleurs dans le même ordre',
       rps: 'Touche pierre, feuille ou ciseaux',
       beat: 'Touche l’anneau quand la boule arrive',
@@ -87,7 +88,9 @@ export default {
     pullCorner: 'Attrape le coin rouge et tire pour trouver la bonne aire', withAdult: 'Joue avec un adulte', makeArea: 'Fais une aire de {n} carrés', area: 'Aire {n}', edge: 'Périmètre {n}', sameEdge: 'Même périmètre, aire différente !',
     modes: 'Comment veux-tu jouer ?', version: 'Version : {name}', film: 'Jouer et filmer', filmEnd: 'Terminer et partager', bothHands: 'Montre tes deux mains pour tenir l’instrument', otherHand: 'Montre aussi l’autre main', tuneDone: 'Bravo, tu peux recommencer', perfect: 'Parfait', good: 'Bien',
     songs: { jingle: 'Jingle Bells', nese: 'Hymne à la joie', yildiz: 'Ah ! vous dirai-je, maman', saints: 'When the Saints', elise: 'La Lettre à Élise', turk: 'Marche turque', cancan: 'Cancan', jacques: 'Frère Jacques' },
+    alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
     versions: {
+      trace: { yol: 'Chemins', buyuk: 'ABC', kucuk: 'abc', rakam: '123' },
       quiz: { say: 'Compter', topla: 'Additionner', cikar: 'Soustraire', carp: 'Multiplier' },
       aim: { kolay: 'Facile', orta: 'Moyen', zor: 'Difficile' },
       sax: { title: 'Ton saxophone', alto: 'Doré', soprano: 'Argenté, son aigu', bariton: 'Violet, son grave', serbest: 'Jeu libre', gercek: 'Vrais doigtés' },
@@ -252,6 +255,12 @@ export default {
       about: 'Une question apparaît en haut et des ballons montent avec des nombres. Trouve le bon nombre et éclate ce ballon. Les petits comptent des fruits, les plus grands additionnent, soustraient ou multiplient.',
       steps: ['Choisis ton exercice : compter, additionner, soustraire ou multiplier.', 'Regarde la question en haut et cherche la réponse.', 'Garde l’index un instant sur le bon ballon : il éclate quand l’anneau est plein. Sans caméra, il suffit de le toucher.', 'Réponds au plus de questions possible en 60 secondes.'],
       tips: ['Prends ton temps : les ballons ne se sauvent pas, ils reviennent par le bas.', 'Un mauvais ballon n’enlève pas de points et tu vois la bonne réponse.', 'Les questions deviennent un peu plus difficiles toutes les cinq bonnes réponses.', 'Cinq bonnes réponses de suite ajoutent 2 points.'],
+    },
+    trace: {
+      name: 'Lettres en l’air', how: 'Trace la lettre avec le doigt en suivant la ligne',
+      about: 'Une grande lettre attend à l’écran. Amène ton doigt sur le point jaune et suis la ligne dans le sens de la flèche. On commence par des chemins faciles, puis viennent les lettres et les chiffres.',
+      steps: ['Choisis ce que tu veux tracer : chemins, majuscules, minuscules ou chiffres.', 'Amène ton index sur le point jaune.', 'Suis la ligne dans le sens de la flèche. Sans caméra, garde le doigt ou le bouton de la souris appuyé.', 'Termine cinq tracés et gagne tes étoiles.'],
+      tips: ['Sortir de la ligne ne coûte rien : reviens au point jaune et continue.', 'Reste au milieu de la ligne pour gagner trois étoiles.', 'La partie suivante reprend à la lettre où tu t’es arrêté.', 'Tu peux aussi tracer avec les flèches du clavier.'],
     },
     simon: {
       name: 'Mémoire des couleurs', how: 'Répète les couleurs dans le même ordre',

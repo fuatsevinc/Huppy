@@ -25,6 +25,7 @@ export const scenes = {
   shapes: ['#3fe0c8','#0b7a72',''],
   foam:   ['#5fd3ff','#1b6fb0','kopuk yildiz elma'],
   slime:  ['#8a5cff','#2f1470',''],
+  trace:  ['#2dd4bf','#0b5d57','yildiz'],
   quiz:   ['#ffa14a','#b83a12','sayi balon0 balon2'],
   simon:  ['#6159c6','#191343','renk0 renk1 renk2 renk3'],
   rps:    ['#45d0ff','#2852b6','tas kagit makas'],
@@ -310,6 +311,12 @@ export function paint(ctx, id, time, target) {
       x.arc(r,y,14,-tau/4,tau/4); x.bezierCurveTo(r-15,y+14,50+8,y+thin,50,y+thin); x.bezierCurveTo(50-8,y+thin,l+15,y+14,l,y+14);
       x.arc(l,y,14,tau/4,-tau/4); x.closePath(); x.fill(); oval('#3fd52a',50,dv,3.2,4.4);
       oval('#ffffffcc',l-4,y-7,4.5,2.4); oval('#ffffffcc',r-4,y-7,4.5,2.4); oval('#ffffff80',50,y-thin*.45,6,1.4);
+      break;
+    }
+    case 'trace': {
+      const P=[[50,16],[26,80],[50,16],[74,80],[36,56],[64,56]], stroke=(c,w,f)=>{ x.strokeStyle=c; x.lineWidth=w; x.lineCap='round'; for(let i=0;i<3;i++){ const q=Math.max(0,Math.min(1,f*3-i)), [a,b]=P[i*2], [d,e]=P[i*2+1]; if(!q) continue; x.beginPath(); x.moveTo(a,b); x.lineTo(a+(d-a)*q,b+(e-b)*q); x.stroke(); head=[a+(d-a)*q,b+(e-b)*q]; } }; let head=P[0];
+      stroke('#1c1430',17,1); stroke('#fff',13,1); head=P[0]; stroke('#ff3d5a',9,Math.min(1,t/.8));
+      if(t<.8){ x.fillStyle='#ffcb2e'; x.beginPath(); x.arc(head[0],head[1],6.5,0,Math.PI*2); x.fill(); } else { draw('yildiz',22,24,22); draw('yildiz',78,24,22); }
       break;
     }
     case 'quiz': {

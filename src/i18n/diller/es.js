@@ -60,6 +60,7 @@ export default {
       mole: 'Toca el topo, pero no el erizo',
       pong: 'Mueve la raqueta con el dedo o con las flechas',
       quiz: 'Toca el globo con la respuesta correcta',
+      trace: 'Empieza en el punto y sigue la línea sin levantar el dedo',
       simon: 'Toca los colores en el mismo orden',
       rps: 'Toca piedra, papel o tijera',
       beat: 'Toca el aro cuando llegue la bola',
@@ -87,7 +88,9 @@ export default {
     pullCorner: 'Agarra la esquina roja y tira hasta encontrar el área', withAdult: 'Juega con una persona adulta', makeArea: 'Haz un área de {n} cuadrados', area: 'Área {n}', edge: 'Perímetro {n}', sameEdge: '¡Mismo perímetro, distinta área!',
     modes: '¿Cómo quieres jugar?', version: 'Versión: {name}', film: 'Jugar y grabar', filmEnd: 'Terminar y compartir', bothHands: 'Enseña las dos manos para coger el instrumento', otherHand: 'Enseña también la otra mano', tuneDone: '¡Bravo! Puedes tocarla otra vez', perfect: 'Perfecto', good: 'Bien',
     songs: { jingle: 'Jingle Bells', nese: 'Himno de la alegría', yildiz: 'Estrellita', saints: 'When the Saints', elise: 'Para Elisa', turk: 'Marcha turca', cancan: 'Cancán', jacques: 'Frère Jacques' },
+    alphabet: 'ABCDEFGHIJKLMNÑOPQRSTUVWXYZ',
     versions: {
+      trace: { yol: 'Caminos', buyuk: 'ABC', kucuk: 'abc', rakam: '123' },
       quiz: { say: 'Contar', topla: 'Sumar', cikar: 'Restar', carp: 'Multiplicar' },
       aim: { kolay: 'Fácil', orta: 'Media', zor: 'Difícil' },
       sax: { title: 'Tu saxofón', alto: 'Dorado', soprano: 'Plateado, sonido agudo', bariton: 'Morado, sonido grave', serbest: 'Tocar libre', gercek: 'Digitación real' },
@@ -252,6 +255,12 @@ export default {
       about: 'Arriba aparece una pregunta y suben globos con números. Busca el número correcto y explota ese globo. Los pequeños cuentan frutas y los mayores suman, restan o multiplican.',
       steps: ['Elige qué quieres practicar: contar, sumar, restar o multiplicar.', 'Mira la pregunta de arriba y piensa la respuesta.', 'Deja el índice un momento sobre el globo correcto: explota cuando el aro se llena. Sin cámara, basta con tocarlo.', 'Responde todas las preguntas que puedas en 60 segundos.'],
       tips: ['No tengas prisa: los globos no se escapan, vuelven a subir desde abajo.', 'Un globo equivocado no quita puntos y te enseña la respuesta correcta.', 'Cada cinco respuestas correctas, las preguntas son un poco más difíciles.', 'Cinco respuestas correctas seguidas suman 2 puntos.'],
+    },
+    trace: {
+      name: 'Letras en el aire', how: 'Traza la letra con el dedo siguiendo la línea',
+      about: 'Una letra grande espera en la pantalla. Lleva el dedo al punto amarillo y sigue la línea en la dirección de la flecha. Primero hay caminos fáciles, después letras y números.',
+      steps: ['Elige qué quieres trazar: caminos, mayúsculas, minúsculas o números.', 'Lleva el índice al punto amarillo.', 'Sigue la línea en la dirección de la flecha. Sin cámara, mantén pulsado el dedo o el botón del ratón.', 'Termina cinco trazos y consigue tus estrellas.'],
+      tips: ['Salirte de la línea no quita nada: vuelve al punto amarillo y sigue.', 'Ve por el centro de la línea para ganar tres estrellas.', 'La siguiente ronda continúa en la letra donde lo dejaste.', 'También puedes trazar con las flechas del teclado.'],
     },
     simon: {
       name: 'Memoria de colores', how: 'Repite los colores en el mismo orden',

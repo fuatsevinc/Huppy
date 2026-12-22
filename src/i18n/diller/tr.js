@@ -62,6 +62,7 @@ export default {
       mole: 'Çıkan köstebeğe dokun, kirpiye dokunma',
       pong: 'Raketi parmağınla ya da ok tuşlarıyla götür',
       quiz: 'Doğru cevabı taşıyan balona dokun',
+      trace: 'Noktadan başla, parmağını kaldırmadan çizginin üstünden git',
       simon: 'Yanan renklere aynı sırayla dokun',
       rps: 'Taşa, kağıda ya da makasa dokun',
       beat: 'Top halkaya gelince halkaya dokun',
@@ -89,7 +90,9 @@ export default {
     pullCorner: 'Kırmızı köşeyi tut ve çek, istenen alanı bul', withAdult: 'Bir büyüğünle oyna', makeArea: 'Alanı {n} kare yap', area: 'Alan {n}', edge: 'Çevre {n}', sameEdge: 'Çevre aynı, alan farklı!',
     modes: 'Nasıl oynayalım?', version: 'Sürüm: {name}', film: 'Videoya çekerek oyna', filmEnd: 'Videoyu bitir ve paylaş', bothHands: 'İki elini göster, çalgıyı tut', otherHand: 'Öbür elini de göster', tuneDone: 'Bravo, baştan çalabilirsin', perfect: 'Harika', good: 'Güzel',
     songs: { jingle: 'Jingle Bells', nese: 'Neşeye övgü', yildiz: 'Küçük yıldız', saints: 'When the Saints', elise: 'Für Elise', turk: 'Türk Marşı', cancan: 'Kankan', jacques: 'Frère Jacques' },
+    alphabet: 'ABCÇDEFGĞHIİJKLMNOÖPRSŞTUÜVYZ',
     versions: {
+      trace: { yol: 'Yollar', buyuk: 'ABC', kucuk: 'abc', rakam: '123' },
       quiz: { say: 'Say', topla: 'Topla', cikar: 'Çıkar', carp: 'Çarp' },
       aim: { kolay: 'Kolay', orta: 'Orta', zor: 'Zor' },
       sax: { title: 'Saksafonun', alto: 'Altın', soprano: 'Gümüş, ince ses', bariton: 'Mor, kalın ses', serbest: 'Serbest çal', gercek: 'Gerçek parmaklar' },
@@ -254,6 +257,12 @@ export default {
       about: 'Yukarıda bir soru çıkar, balonlar sayılarla yükselir. Doğru sayıyı bulup o balonu patlatırsın. Küçükler meyveleri sayar, büyükler toplar, çıkarır ya da çarpar.',
       steps: ['Ne yapmak istediğini seç: say, topla, çıkar ya da çarp.', 'Yukarıdaki soruya bak, cevabı aklından bul.', 'İşaret parmağını doğru balonun üstünde kısa süre tut, halka dolunca patlar. Kamerasız oynarken dokunman yeter.', '60 saniye dolmadan olabildiğince çok soruyu bil.'],
       tips: ['Acele etme: balonlar kaçmaz, tepeye varan alttan yeniden gelir.', 'Yanlış balona dokunursan puanın gitmez, doğru cevabı görürsün.', 'Her beş doğru cevapta sorular biraz zorlaşır.', 'Üst üste beş doğru cevap 2 puan ekler.'],
+    },
+    trace: {
+      name: 'Havada harf çiz', how: 'Çizginin üstünden giderek harfi parmağınla çiz',
+      about: 'Ekranda büyük bir harf durur. Parmağını sarı noktaya götürür, okun gösterdiği yönde çizginin üstünden gidersin. Önce kolay yollar, sonra harfler ve rakamlar vardır.',
+      steps: ['Ne çizmek istediğini seç: yollar, büyük harfler, küçük harfler ya da rakamlar.', 'İşaret parmağını sarı noktaya götür.', 'Okun yönünde çizginin üstünden git. Kamerasız oynarken parmağını ya da fareyi basılı tut.', 'Beş çizimi bitir ve yıldızlarını topla.'],
+      tips: ['Çizgiden çıkarsan bir şey kaybetmezsin, sarı noktaya dönüp sürdür.', 'Çizginin tam ortasından gidersen üç yıldız alırsın.', 'Yeni turda harfler kaldığın yerden sürer.', 'Klavyede ok tuşlarıyla da çizebilirsin.'],
     },
     simon: {
       name: 'Renk hafızası', how: 'Yanan renkleri aynı sırayla tekrarla',
