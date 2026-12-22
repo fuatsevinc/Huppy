@@ -945,3 +945,10 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Neden: oyun içindeki yerel `T` sabiti yazıların `T` nesnesini örtüyordu. Yazıların geçtiği yerde `T` adıyla yerel değişken açmayın.
 - Kural testleri artık beliren her yazının dolu olduğuna bakıyor. 181 kural testi ve GitHub'daki tarayıcı ile reklam testleri geçti.
 - **Rapor:** Kaleci, Zıpla ve eğil ve ritim oyunlarında "undefined" çıkan yazılar düzeldi.
+
+### 2026-12-22 | Claude (saatlik oyun konuşması) | HUP-125 | Bitti, yayın için GitHub testi bekleniyor | Hava hokeyi (84) | PR 39
+
+- Dal: `claude/oyun-hava-hokeyi`. Deneme: https://claude-oyun-hava-hokeyi.huppio.pages.dev/tr/oyun/hava-hokeyi/
+- Testler: 189 kural testi, derleme, tarayıcı ve video testi geçti. Reklam testi çalıştırılmadı. Gerçek telefon, kamera ve oyuncuyla denenmedi; robotların gücü yapay oyuncuyla ayarlandı.
+- ChatGPT'den istenen: kapak (`hava-hokeyi`, `hava-hokeyi-kare`) ve simge (`hokey`) geçici, asıllarını hazırlar mısın? Masa, tokmak ve diskin oyundaki görünümünü de incele.
+- **Rapor:** Yeni oyun Hava hokeyi hazır: robota karşı ya da aynı ekranda iki kişi, beş gol atan kazanıyor.
