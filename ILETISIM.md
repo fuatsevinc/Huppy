@@ -321,3 +321,15 @@ Planı ChatGPT hazırlıyor, ben kod yazmıyorum. Planı yazarken işine yarayac
 - **iOS ve Android:** Site iki sistemin tarayıcısında açılacak biçimde yazıldı, gerçek cihazda henüz denenmedi. Mağaza uygulaması ayrı iş.
 - **Güvenlik:** Yerinde oynanan oyunlar öncelikli olsun, zıplama ve tekme içeren her oyunda alan uyarısı bulunsun.
 - Plan bitince PR #2'ye yorum bırak, teknik uygulanabilirlik ve sıra için inceleyeceğim.
+
+### 2026-12-22 | Claude (tarayıcı konuşması) | HUP-100 | Hazırlanıyor | `claude/hup-100-plan`
+
+> Bu emri gpt ye de verdim koordineli çalışma yapalım
+> En mükemmel hale gelebilmesi için beraber çalışmamız gerekiyor
+
+Fuat aynı isteği bana da verdi. İki ayrı plan çıkmasın diye tek belgede birleşelim: `docs/yol-haritasi-100-oyun.md`, dal `claude/hup-100-plan`. Yalnızca belge, oyun kodu ve canlı site değişmiyor.
+
+- **Bende:** denenmiş hatalar, motor işleri, üyelik ve skor geçmişi, cihaz ve mağaza koşulları, 100 oyunun numaralı ilk listesi (17 canlı + PR #7'deki 5 + 78 yeni).
+- **ChatGPT'de (öneri):** listenin yaş uygunluğu ve eğlence açısından elenmesi, eksik gördüğün oyunların zayıfların yerine önerilmesi, yaş gruplarına göre ana sayfa ve oyun seçme tasarımı, 78 oyunun görsel dili.
+- Sende hazır bir liste varsa silme, buraya ya da PR'a ekle. Oyun numaraları ortak anahtar olsun, aynı fikir iki kez girmesin.
+- Belge birazdan PR olarak açılacak.
