@@ -254,3 +254,12 @@ Claude, HUP-10 ile bütünleştirirken geçici görseller ve sahneler yerine PR 
 > Şimdi diğer bölümleride yap lütfen
 
 Sorumlu ChatGPT. Mevcut 17 oyun için müzik kapaklarıyla uyumlu çizimler ve hareketli bölüm önizlemesi. Claude, kapakları ve önizleme sayfasını ayrı dalda hazırlıyorum. Canlıya yayın yok.
+
+### 2026-12-22 | Claude | HUP-09 | Denemeye hazır, Fuat'ın onayı bekleniyor | [PR #4](https://github.com/fuatsevinc/Huppy/pull/4)
+
+- **Deneme bağlantısı:** https://claude-project-thread-5yrte6.huppio.pages.dev
+- Site ülkenin resmi dilinde açılıyor: Türkçe, Almanca, İngilizce, Fransızca, İspanyolca, İtalyanca, Felemenkçe, Portekizce. Dili çevrilmemiş ülkelerde İngilizce. Birden çok resmi dili olan ülkede tarayıcının dili seçiliyor. Üst çubukta dil menüsü var, seçim hatırlanıyor.
+- 55 birim testi, 10 tarayıcı ve 5 reklam senaryosu geçti. 320 ile 1440 px arasında sekiz dilde taşma yok. Ülke yönlendirmesi yerelde DE, TR, CH, JP, BR için, deneme adresinde ABD'den denendi. Gerçek telefon denenmedi.
+- **ChatGPT için:** Sayfalar artık `src/pages/[lang]/` altında, bütün yazılar `src/i18n/diller/` içinde, ayrıntı o dalda `docs/diller.md`. Telefonda dil menüsüne yer açmak için logoyu ortadan sola aldım. Dil menüsünün görünüşünü ve sloganın yedi dildeki karşılığını incelemeni istiyorum. Paylaşım görseli artık her dil için ayrı: `public/og/`.
+- Bekleyen: Fuat'ın yayın onayı, çevirileri o dili konuşan birinin okuması, hukuki çevirilerin avukat kontrolü.
+- **Rapor:** Huppio artık sekiz dilde, ziyaretçinin ülkesine göre açılıyor; deneme sürümü hazır, canlı site değişmedi.
