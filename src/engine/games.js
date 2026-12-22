@@ -75,6 +75,12 @@ export class Game {
     this.away = 0; this.met = false; this.ask = ''; this.series = 0; this.bestSeries = 0; this.lastGood = -9; this.level = 1; this.flash = 0; this.ending = 0; this.endAt = 0;
     this.best = Game.best(this.key);
   }
+  // Ekran dönünce aynı oyunun yeni ölçülerdeki hâli. Konumlar yeniden kurulur, ilerleme taşınır.
+  turned(W, H, pick) {
+    const g = new Game(this.id, W, H, this.sound, { ...pick, kind: this.kind?.id, mode: this.mode?.id });
+    for (const k of ['score', 'lives', 'left', 't', 'clock', 'level', 'series', 'bestSeries', 'lastGood', 'met', 'over', 'endAt', 'record', 'best', 'party', 'ending', 'seq', 'chart', 'stars', 'tune', 'lesson']) if (this[k] !== undefined) g[k] = this[k];
+    if (g.seq) { g.show = 0; g.at = 0; g.next = .6; } g.demo = this.demo; if (g.t) { g.wait = 0; g.hold(); } return g;
+  }
   // Sürümlü oyunlarda her sürümün rekoru ayrıdır.
   static choose(list, id) { return list ? list.find(v => v.id === id) || list[0] : null; }
   static key(id, kind, mode) { return ['rekor', id, kind?.id, mode?.id].filter(Boolean).join('-'); }

@@ -112,3 +112,18 @@ test('ritim yağmuru: zamanında vuran üç yıldız alır, vurmayan puan almaz'
     const lanes = chart(SONGS[song], kind).notes.filter(n => n.lane >= 0); assert.ok(lanes.length > 12 && new Set(lanes.map(n => n.lane)).size > 2, `${song} ${kind}`);
   }
 });
+
+test('oyun sürerken ayaklar kadrajdan çıkarsa oyun durur, can gitmez', () => {
+  for (const id of ['kick', 'keeper', 'dodge', 'fight', 'pose']) {
+    const g = new Game(id, 1280, 720, null); let prev = null; const step = feet => { const p = bodyAt({}, X, HIP, S); if (!feet) for (const i of [27, 28, 29, 30, 31, 32]) p[i].v = .05; g.body = { p, prev }; prev = p; g.update(.04, []); };
+    for (let i = 0; i < 125; i++) step(true); assert.ok(g.t > 0, id); const { t, lives } = g; for (let i = 0; i < 250; i++) step(false);
+    assert.equal(g.t, t, id); assert.equal(g.lives, lives, id); assert.equal(g.ask, 'Geri çekil, ayakların görünsün', id); for (let i = 0; i < 40; i++) step(true); assert.ok(g.t > t || g.over, id + ' sürmeli');
+  }
+});
+test('ekran dönünce her oyunda puan, can ve süre korunur, oyun sürer', () => {
+  for (const { id } of CATALOG.filter(g => g.id !== 'free')) {
+    const body = GAMES.find(g => g.id === id).body, a = new Game(id, 1280, 720, null), play = (g, s) => { for (let i = 0; i < s * 25; i++) { const z = Math.min(g.W, g.H) / 720; if (body) { const p = bodyAt({}, g.W / 2, g.H * .46, 430 * z); g.body = { p, prev: p }; } g.update(.04, body ? [] : [hand(g.W * .5, g.H * .6)]); if (g.over) break; } };
+    play(a, 7); a.score = 37; const b = a.turned(720, 1280); assert.equal(b.W, 720); assert.equal(b.score, 37, id); assert.equal(b.lives, a.lives, id); assert.equal(b.left, a.left, id); assert.equal(b.t, a.t, id); assert.equal(b.kind, a.kind); assert.equal(b.mode, a.mode);
+    if (a.over) { assert.ok(b.over); continue; } if (!b.def.free) assert.ok(b.wait > 0, id + ' geri sayım'); play(b, 9); assert.ok(b.t > a.t || b.over, id + ' sürmedi'); assert.ok(Number.isFinite(b.score)); b.stop();
+  }
+});
