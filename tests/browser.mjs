@@ -189,9 +189,9 @@ const jobs = {
   },
 };
 let bad = 0;
-// Aynı anda en çok dört sahne: hepsi birden açılınca yavaş makinede oyun saati ilerleyemiyor ve süre doluyor.
+// Aynı anda en çok iki sahne: el ve beden takibi işlemciyi doldurur, yavaş makinede oyun saati ilerleyemez ve süre dolar.
 const queue = Object.entries(jobs).filter(([n]) => n.includes(process.argv[2] || ''));
-await Promise.all(Array.from({ length: 4 }, async () => {
+await Promise.all(Array.from({ length: 2 }, async () => {
   for (let job; (job = queue.shift());) {
     const [n, f] = job;
     try { await f(); console.log('✓ ' + n); } catch (e) { bad++; console.log('✗ ' + n + '\n  ' + e.message.split('\n').slice(0, 20).join('\n  ')); }
