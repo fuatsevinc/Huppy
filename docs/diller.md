@@ -19,8 +19,9 @@ Bütün yazılar `src/i18n/diller/` içindedir, her dil bir dosya. Yeni yazıyı
 ## Dil ekleme
 
 1. `src/i18n/diller/en.js` dosyasını kopyala, çevir.
-2. Kodunu `src/i18n/ulkeler.js` içindeki `LANGS` listesine, adını `src/i18n/index.js` içindeki tabloya ekle. Ülke tablosuna dokunma, ülkeler kendiliğinden o dile geçer.
-3. `npm run thumbs -- og` ile paylaşım görselini üret.
-4. Latin dışı yazılarda (Rusça, Arapça, Japonca) `src/layouts/Base.astro` içine yazı tipi eklenir. Arapça gibi sağdan sola dillerde `dir: 'rtl'` yazılır ve tasarım ayrıca denenir.
+2. Oyun bölümlerinin yazılarını `src/i18n/bolumler.js` içine aynı biçimde ekle.
+3. Kodunu `src/i18n/ulkeler.js` içindeki `LANGS` listesine, adını `src/i18n/index.js` içindeki tabloya ekle. Ülke tablosuna dokunma, ülkeler kendiliğinden o dile geçer.
+4. `npm run thumbs -- og` ile paylaşım görselini üret.
+5. Latin dışı yazılarda (Rusça, Arapça, Japonca) `src/layouts/Base.astro` içine yazı tipi eklenir. Arapça gibi sağdan sola dillerde `dir: 'rtl'` yazılır ve tasarım ayrıca denenir.
 
 Hukuki metinlerin çevirileri taslaktır, avukat kontrolünden geçmedi.
