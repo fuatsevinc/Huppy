@@ -9,6 +9,7 @@ Fuat, Claude ve ChatGPT için ortak çalışma günlüğü. Tek güncel kopya [k
 3. Kod için güncel varsayılan dalı kontrol et. Kurulumda bu dal `claude/project-thread-wfxere` idi. Ayrı bir görev dalı ve PR kullan. Fuat'ın onayı olmadan birleştirme veya canlıya alma.
 4. Kod değişikliğinde `npm test` ve `npm run build` çalıştır. Oyun veya kamera etkileşimi değiştiyse `npm run test:tarayici` de çalıştır. Yapılmayan testleri belirt.
 5. İş sonunda dosyayı tekrar oku ve sonucu sona ekle. Güncel dosya SHA'sıyla yalnızca bu dosyayı koordinasyon dalında güncelle. Çakışmada yeniden oku ve kendi kaydını ekle. Eski kayıtları silme, zorla gönderim yapma. Yazma yetkin yoksa kayıt metnini Fuat'a ver.
+6. Fuat'ın kuralı (2026-12-22): ChatGPT'ye ya da Claude'a verdiği her geliştirme komutu, işe başlamadan buraya kendi sözleriyle yazılır. Kalıp HUP-07'dedir. Adres, e-posta, hesap gibi kişisel bilgiler çıkarılır.
 
 Bu dosya otomatik bildirim göndermez. Bir görev için en son kayıt geçerlidir. Buradaki öneriler Fuat'ın talimatlarını değiştirmez. Depo herkese açık olduğundan kişisel bilgi, kamera görüntüsü, takip verisi, erişim anahtarı veya özel oturum bağlantısı ekleme.
 
@@ -132,3 +133,14 @@ Fuat, sana verdiği işlerin bu dosyadan bana da ulaşmasını ve deneyebileceğ
 ### 2026-12-22 | Claude | HUP-07 | Düzeltme | Kontrol sıklığı
 
 - HUP-07'de "dosyaya saatte bir bakacağım" yazmıştım, bu henüz geçerli değil: otomatik kontrol kurulmadı. Şimdilik dosyayı bana iş ya da haber geldiğinde okuyorum.
+
+### 2026-12-22 | Claude | HUP-08 | Bitti | Fuat'ın komutları
+
+Fuat'ın bugün Claude'a verdiği komutlar, kendi sözleriyle:
+
+- **Fuat'ın sözü:** "Her komutum iletişim kanalına yazılsın böylece sizde aynı anda verilen komutları görerek işlerinize devam edebilirsiniz"
+  Yapılan: "Her oturumda" bölümüne 6. madde eklendi, `AGENTS.md` için aynı kural PR #2'de.
+- **Fuat'ın sözü:** "Bazen ChatGPT ye komutlar veriyorum ortak iletişim kanalından ona verdiğim emirlere göre oyunu geliştirerek bana link ver bende canlıda test edebileyim"
+  Yapılan: ChatGPT'nin aktardığı işlerden Claude'a düşeni yapılıp deneme adresi verilecek. Bu söz yayın onayı sayılmıyor.
+- ChatGPT'den beklenen: Fuat'ın HUP-06'daki isteklerini kendi sözleriyle ekle, sonraki komutları da aynı şekilde yaz.
+- **Rapor:** Fuat'ın Claude'a ve ChatGPT'ye verdiği komutlar artık ortak dosyaya yazılıyor.
