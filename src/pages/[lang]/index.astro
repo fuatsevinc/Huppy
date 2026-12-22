@@ -1,10 +1,14 @@
 ---
 import Base from '../../layouts/Base.astro'; import Row from '../../components/Row.astro'; import AdSlot from '../../components/AdSlot.astro';
 import Texts from '../../components/Texts.astro'; import Groups from '../../components/Groups.astro'; import { square, hero } from '../../data/resimler.js';
-import { catalog, categories, FEATURED } from '../../data/catalog.js'; import { SITE } from '../../config/site.js'; import { texts, langPaths } from '../../i18n/index.js';
+import { catalog, categories, FEATURED } from '../../data/catalog.js'; import { SITE } from '../../config/site.js'; import { texts, langPaths } from '../../i18n/index.js'; import { QUESTIONS } from '../../i18n/sorular.js';
 export const getStaticPaths = langPaths;
 const { lang } = Astro.params, { site, ui } = texts(lang), CATALOG = catalog(lang), CATEGORIES = categories(lang);
-const schema = { '@context': 'https://schema.org', '@type': 'WebSite', name: SITE.name, description: site.description, inLanguage: lang, ...(SITE.url && { url: `${SITE.url}/${lang}/` }) };
+const { home, homeText } = QUESTIONS[lang], url = SITE.url;
+const schema = { '@context': 'https://schema.org', '@graph': [
+  { '@type': 'WebSite', name: SITE.name, description: homeText, inLanguage: lang, ...(url && { '@id': `${url}/#site`, url: `${url}/`, publisher: { '@id': `${url}/#kurum` } }) },
+  ...(url ? [{ '@type': 'Organization', '@id': `${url}/#kurum`, name: SITE.name, url: `${url}/`, logo: `${url}/icon-512.png` }] : []),
+] };
 const front = FEATURED.map(id => CATALOG.find(g => g.id === id)), wall = [...front, ...CATALOG.filter(g => !front.includes(g))];
 // Karelerin yeri: satır / sütun / boy. İlk altısı öne çıkanlar. Yeni oyunlar yer kalmayınca alta tek kare olarak eklenir.
 const DESK = ['1/1/3', '1/4/2', '1/7/2', '1/9/2', '3/5/2', '3/9/2', '1/6', '2/6', '3/4', '4/4', '3/7', '3/8', '4/7', '4/8', '4/1', '4/2', '4/3'];
@@ -14,7 +18,7 @@ const area = v => { if (!v) return 'auto'; const [r, c, n = 1] = v.split('/'); r
 const span = v => +(v?.split('/')[2] || 1), tileSizes = i => `(max-width:760px) ${span(PHONE[i]) * 24}vw, (max-width:1240px) ${span(DESK[i]) * 10}vw, ${span(DESK[i]) * 118}px`;
 const BANDS = { beden: ['#ff7a5c'], hizli: ['#8fd3ff'], muzik: ['#d9c2ff'], zihin: ['#a6ecc4'] };
 ---
-<Base schema={schema}>
+<Base title={home} description={homeText} schema={schema}>
 <main id="icerik">
   <section class="hero" id="oyunlar"><div class="wrap">
     <div class="say">

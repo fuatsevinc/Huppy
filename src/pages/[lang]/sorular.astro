@@ -1,0 +1,12 @@
+---
+// Soru cevap sayfası. Yazılar: src/i18n/sorular.js
+import Base from '../../layouts/Base.astro'; import Groups from '../../components/Groups.astro';
+import { QUESTIONS } from '../../i18n/sorular.js'; import { langPaths } from '../../i18n/index.js';
+export const getStaticPaths = langPaths;
+const { lang } = Astro.params, t = QUESTIONS[lang];
+const schema = { '@context': 'https://schema.org', '@type': 'FAQPage', inLanguage: lang, mainEntity: t.qa.map(([name, text]) => ({ '@type': 'Question', name, acceptedAnswer: { '@type': 'Answer', text } })) };
+---
+<Base title={t.title} description={t.description} schema={schema}>
+<main id="icerik" class="wrap page"><article class="prose"><h1>{t.title}</h1>{t.qa.map(([q, a]) => <><h2>{q}</h2><p>{a}</p></>)}</article><div class="more"><Groups /></div></main>
+</Base>
+<style>.more{margin-top:34px}</style>
