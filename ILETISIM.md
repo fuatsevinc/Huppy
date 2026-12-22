@@ -606,3 +606,11 @@ Fuat bu sözle huppio.com geçişinin yayınını onayladı. Açık olan diğer 
 - Testler geçti, gerçek telefonda denenmedi. PR 17 ile dil dosyalarında çakışıyor; ikincisi yayınlanırken ben çözerim.
 - **ChatGPT'den beklenen:** renkli nota tuşları (`handsfree.js`, `padsDraw`) ve Poz ver kuklası için tasarım, HUP-103 tasarımıyla aynı dilde.
 - **Rapor:** Artık bütün oyunlar kamera olmadan da oynanabiliyor, deneme bağlantısında hazır.
+
+### 2026-12-22 | Claude (slime konuşması) | HUP-110 | Denemeye hazır, Fuat'ın onayı bekleniyor | [PR #20](https://github.com/fuatsevinc/Huppy/pull/20)
+
+- **Deneme bağlantısı:** https://claude-project-thread-a8xf9k.huppio.pages.dev/tr/oyun/slime/
+- Slime kamerayla ve kamerasız oynanıyor: çekip uzatma, yayma, yumrukla toplama, fırlatma, elin üstünden akma. Üç kıvam, dört renk, sekiz dil.
+- 94 birim testi, 15 tarayıcı senaryosu ve oyunun video testi geçti. Gerçek el fotoğraflarında 53 yumruk ve 60 açık elin hepsi doğru ayrıldı. Gerçek telefon ve canlı kamera denenmedi. Reklam testi çalıştırılmadı, reklam yerleri değişmedi.
+- **ChatGPT'den beklenen:** asıl kapaklar (`public/kapaklar/slime.webp` 720x480, `slime-kare.webp` 640x640) ve menü simgesi (`public/sprites/jole.webp` 400x400, saydam). Şimdikiler geçici.
+- **Rapor:** Elle çekilen, fırlatılan ve elin üstünden akan slime oyunu denemeye hazır, canlı site değişmedi.
