@@ -1,14 +1,49 @@
 // Oyunların site içeriği. Ad ve kısa açıklama motordan gelir (src/engine), burada tekrarlanmaz.
 import { GAMES } from '../engine/games.js';
 import '../engine/more.js';
+import '../engine/body.js';
 
 export const CATEGORIES = [
+  { id: 'beden', name: 'Bütün vücudunla', note: 'Ayağa kalk, iki üç metre geri çekil' },
   { id: 'hizli', name: 'Hızlı oyunlar', note: 'Süre ve can peşinde' },
   { id: 'muzik', name: 'Havada müzik', note: 'Dokunmadan çal' },
   { id: 'zihin', name: 'Düşün ve yarat', note: 'Hatırla, tahmin et, havaya çiz' },
 ];
 
+// Ana sayfada en önde, büyük karelerde duran oyunlar. Seçim bizim; ziyaret sayısı ölçülmüyor.
+export const FEATURED = ['pop', 'kick', 'keeper', 'drums', 'slice', 'dodge'];
+
 const CONTENT = {
+  kick: {
+    slug: 'ayakla-top-sektir', category: 'beden', color: '#17a05c',
+    about: 'Top yukarıdan iner, sen ayağınla, dizinle ya da başınla vurup havada tutarsın. Her sekme 1, kafa vuruşu 2 puan. Üç kez yere düşerse oyun biter.',
+    steps: ['Baştan ayağa görününceye kadar geri çekil.', 'Top inerken ayağını kaldırıp altına gir.', 'Topu yere düşürmeden sektirmeye devam et.'],
+    tips: ['Ayağını hafifçe kaldırman yeter, sert vurmana gerek yok.', 'Top nereye düşüyorsa oraya bir adım at.', 'Duran ayak topu ancak zayıf sektirir ve puan vermez.'],
+  },
+  keeper: {
+    slug: 'kaleci', category: 'beden', color: '#1e7bff',
+    about: 'Kaledesin ve toplar üstüne geliyor. Halkanın olduğu yere elini, ayağını ya da gövdeni uzat, topu kurtar. Üç gol yersen oyun biter.',
+    steps: ['Kalenin ortasında dur.', 'Topun geleceği yeri gösteren halkaya bak.', 'Halka daralmadan kolunla ya da bacağınla oraya uzan.'],
+    tips: ['Halka kırmızıya dönünce top varmak üzeredir.', 'Kurtarıştan sonra ortaya dön.', 'Alçak toplara eğilmek yerine ayağını uzat.'],
+  },
+  dodge: {
+    slug: 'zipla-ve-egil', category: 'beden', color: '#0c94a6',
+    about: 'Engeller üstüne doğru gelir. Turuncu alçaktır, zıplarsın. Mavi yüksektir, eğilirsin. Mor duvar gelince boş tarafa geçersin.',
+    steps: ['Ekrandaki yazıyı izle: Zıpla, Eğil, Sağa geç, Sola geç.', 'Engel tam önüne gelince hareketi yap.', 'Üç kez çarparsan oyun biter.'],
+    tips: ['Erken davranma, engel büyüyünce zıpla.', 'Eğilirken dizlerini kır, belini değil.', 'Kaymayan bir zeminde ve ayakkabıyla oyna.'],
+  },
+  fight: {
+    slug: 'yumruk-ve-tekme', category: 'beden', color: '#2a1f4a',
+    about: 'Çevrende hedefler belirir. Kırmızıya yumruk, maviye tekme atarsın. 60 saniyede kaç hedef vurabilirsin?',
+    steps: ['Kırmızı hedefe elinle hızlıca vur.', 'Mavi hedefe ayağınla vur.', 'Sarı çember bitmeden yetiş.'],
+    tips: ['Hızlı vurduğun hedef 2 puan verir.', 'Yavaş dokunuş sayılmaz.', 'Önündeki eşyaları kaldır, çevrende bir kol boyu boşluk bırak.'],
+  },
+  pose: {
+    slug: 'poz-ver', category: 'beden', color: '#b14bff',
+    about: 'Yandaki figür bir duruş gösterir, sen aynısını yaparsın. Doğru duran kolun ve bacağın yeşile döner. Hepsi yeşil olunca puan gelir.',
+    steps: ['Figürün duruşuna bak.', 'Ayna gibi düşün: figürün sağ yandaki kolu, senin ekranda sağda görünen kolun.', 'Bütün parçalar yeşil olunca yarım saniye öyle kal.'],
+    tips: ['Hızlı bulursan 3 puan alırsın.', 'Yeşile dönmeyen parçaya bak, yalnızca onu düzelt.', 'Kollarını tam uzat.'],
+  },
   pop: {
     slug: 'balon-patlat', category: 'hizli', color: '#1e7bff',
     about: 'Balonlar ekranın altından yükselir, sen parmak uçlarınla dokunup patlatırsın. 45 saniyen var ve balonlar gittikçe hızlanır.',

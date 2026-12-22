@@ -46,3 +46,7 @@ footer.end .first{margin-right:auto}
 #izin div{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 body.oyunda{overflow:hidden}
+/* Kare oyun kapağı: ana sayfadaki duvar ve şeritler */
+.sq{display:block;position:relative;text-decoration:none;border-radius:18px}
+.sq img,.sq canvas{width:100%;height:auto;aspect-ratio:1;border-radius:inherit;box-shadow:0 4px 0 #1c143026}
+.sq span{border-radius:0 0 18px 18px}.sq{transition:transform .18s}.sq:hover,.sq:focus-visible{transform:translateY(-4px) scale(1.02);z-index:1}

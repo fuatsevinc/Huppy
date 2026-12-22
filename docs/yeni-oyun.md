@@ -9,4 +9,8 @@ Bir oyun dört parçadan oluşur. Örnek: `kaleci`.
 3. **Çizim.** Gerekirse `keeperDraw(x)`. `this.items` listesindekiler kendiliğinden çizilir. Yeni resimler `SPRITES` içine, 200x200 alana.
 4. **Sayfa.** `src/data/catalog.js` içine anlatımı, `tools/thumbs.html` içindeki `ART` listesine kapağı ekle ve `npm run thumbs` çalıştır.
 
+**Vücut oyunu** için tanıma `body: true` yaz ve `src/engine/body.js` içine ekle. `hands` boş gelir; 33 nokta `this.body.p`, boy birimi `this.S`, ayakta duruş ölçüsü `this.base` içindedir. Oyuncu tam görünmeden kural çalışmaz.
+
+Öne çıkan altı oyun `src/data/catalog.js` içindeki `FEATURED` listesinden gelir.
+
 Sayfa, menü, site haritası ve kural testi kendiliğinden oluşur. Eksik içerik `npm test` ve `npm run build` sırasında hata verir.

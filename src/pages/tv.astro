@@ -5,12 +5,12 @@ import { CATALOG } from '../data/catalog.js'; import { SITE } from '../config/si
 <Base title="Televizyonda oyna" description="Kameralı oyunları televizyon ekranında, uzaktan elinle ya da kumandayla oyna." wide>
 <main id="icerik">
   <div class="left"><a class="logo" href="/"><Logo size={56} />{SITE.name}</a>
-    <h1>Elini kaldır, oyunu seç</h1><p>Kameranın bir metre kadar önünde dur. Elinle ya da ok tuşlarıyla seç.</p>
+    <h1>Ayağa kalk, geriye çekil</h1><p>İki üç metre geride dur, bütün vücudun görünsün. Oyunu elinle ya da ok tuşlarıyla seç.</p>
     <Start label="Kamerayı aç" />
     <details><summary>Televizyona nasıl bağlarım?</summary><ol><li>Kameralı bilgisayarını HDMI kablosuyla televizyona bağla.</li><li>Tarayıcıda bu sayfayı aç ve tam ekran yap.</li><li>Kamerayı sana baksın diye televizyonun altına ya da üstüne koy.</li></ol><p>Televizyonun kendi tarayıcısı çoğu modelde kamera açamaz.</p></details></div>
-  <div class="wall" aria-hidden="true">{CATALOG.map(g => <img src={`/thumbs/${g.slug}.webp`} width="720" height="480" alt="">)}</div>
+  <div class="wall" aria-hidden="true">{CATALOG.slice(0, 12).map(g => <img src={`/thumbs/${g.slug}.webp`} width="720" height="480" alt="">)}</div>
 </main>
-<Player />
+<Player tv />
 </Base>
 <script>
 import { moveFocus } from '../scripts/spatial.js';
@@ -26,5 +26,5 @@ details{margin-top:4vh;font-size:clamp(17px,1.3vw,26px)}summary{cursor:pointer;f
 .wall{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4vw;transform:rotate(-6deg) scale(1.12);transform-origin:20% 50%}.wall img{width:100%;height:auto;border-radius:1.2vw}
 @media(max-width:820px){main{grid-template-columns:minmax(0,1fr);align-content:start}.left{padding:24px 20px 0}.wall{margin-top:24px}}
 :global(body:has(.wall) #menu h2){font-size:clamp(26px,3.4vw,60px)}:global(body:has(.wall) #menu p){font-size:clamp(15px,1.5vw,28px)}
-@media(min-width:1000px){:global(body:has(.wall) #list){grid-template-columns:repeat(4,1fr);max-width:80%}:global(body:has(.wall) #list b){font-size:clamp(17px,1.7vw,32px)}:global(body:has(.wall) #list span){display:none}:global(body:has(.wall) #list img){width:9vh;height:9vh}}
+@media(min-width:1000px){:global(body:has(.wall) #list){grid-template-columns:repeat(5,1fr);max-width:92%}:global(body:has(.wall) #list b){font-size:clamp(17px,1.7vw,32px)}:global(body:has(.wall) #list span){display:none}:global(body:has(.wall) #list img){width:9vh;height:9vh}}
 </style>

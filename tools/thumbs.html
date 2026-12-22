@@ -4,6 +4,7 @@
 // Kapak resimlerini oyunların kendi çizimleriyle üretir.
 import { CATALOG } from '/src/data/catalog.js';
 import { Game, sprite } from '/src/engine/games.js';
+import { bodyAt, drawBody, ballAt } from '/src/engine/body.js';
 import { handAt, drawHand } from '/src/engine/hand.js';
 import { SITE } from '/src/config/site.js';
 const W = 1200, H = 800;
@@ -13,7 +14,13 @@ const hand = (x, pose, X, Y, s, a = 0, flip = false) => drawHand(x, handAt(pose,
 const rays = (x, X, Y) => { x.fillStyle = '#ffffff1f'; for (let i = 0; i < 14; i++) { const a = i / 14 * Math.PI * 2; x.beginPath(); x.moveTo(X, Y); x.arc(X, Y, 1600, a, a + Math.PI / 14); x.fill(); } };
 const G = id => { const g = new Game(id, W, H, null); g.wait = 0; g.clock = 1; return g; };
 const pop = (x, X, Y, r, c) => { x.strokeStyle = c; x.lineWidth = 14; x.lineCap = 'round'; for (let i = 0; i < 12; i++) { const a = i / 12 * Math.PI * 2; x.beginPath(); x.moveTo(X + Math.cos(a) * r * .55, Y + Math.sin(a) * r * .55); x.lineTo(X + Math.cos(a) * r, Y + Math.sin(a) * r); x.stroke(); } };
+const man = (x, q, X, Y, s) => drawBody(x, bodyAt(q, X, Y, s), s);
 const ART = {
+  kick(x) { rays(x, 560, 400); x.fillStyle = '#0000001f'; x.beginPath(); x.ellipse(560, 745, 330, 34, 0, 0, 7); x.fill(); man(x, { ar: 60, fr: 80, al: 75, fl: 100, tr: 58, sr: 38, tl: -2, sl: 0 }, 510, 420, 590); ballAt(x, 900, 300, 125, .4); x.strokeStyle = '#fff'; x.lineWidth = 15; x.lineCap = 'round'; for (const k of [-1, 0, 1]) { x.beginPath(); x.moveTo(880 + k * 74, 470); x.lineTo(870 + k * 90, 520 - Math.abs(k) * 14); x.stroke(); } },
+  keeper(x) { x.strokeStyle = '#ffffff40'; x.lineWidth = 5; x.beginPath(); for (let i = 1; i < 14; i++) { x.moveTo(110 + i * 70, 90); x.lineTo(110 + i * 70, 800); } for (let i = 1; i < 11; i++) { x.moveTo(110, 90 + i * 70); x.lineTo(1090, 90 + i * 70); } x.stroke(); for (const [c, w] of [['#1c1430', 44], ['#fff', 28]]) { x.strokeStyle = c; x.lineWidth = w; x.lineJoin = 'round'; x.beginPath(); x.moveTo(110, 820); x.lineTo(110, 90); x.lineTo(1090, 90); x.lineTo(1090, 820); x.stroke(); } man(x, { ar: 122, fr: 128, al: 80, fl: 60, tr: 22, sr: 6, tl: 52, sl: 48 }, 560, 470, 590); ballAt(x, 885, 235, 105, .3); },
+  dodge(x) { rays(x, 600, 350); x.fillStyle = '#0000001f'; x.beginPath(); x.ellipse(600, 740, 240, 26, 0, 0, 7); x.fill(); man(x, { ar: 130, fr: 150, al: 130, fl: 150, tr: 52, sr: -38, tl: 52, sl: -38 }, 600, 350, 560); x.fillStyle = '#fff'; x.strokeStyle = '#1c1430'; x.lineWidth = 12; x.beginPath(); x.roundRect(170, 640, 860, 90, 24); x.fill(); x.save(); x.clip(); x.fillStyle = '#ff8a14'; for (let i = 0; i < 9; i++) { x.beginPath(); x.moveTo(170 + i * 110, 735); x.lineTo(225 + i * 110, 735); x.lineTo(275 + i * 110, 635); x.lineTo(220 + i * 110, 635); x.fill(); } x.restore(); x.beginPath(); x.roundRect(170, 640, 860, 90, 24); x.stroke(); },
+  fight(x) { rays(x, 600, 400); const t = (X, Y, r, c) => { for (const [q, k] of [[1.12, '#1c1430'], [1, c], [.72, '#fff'], [.44, c]]) { x.fillStyle = k; x.beginPath(); x.arc(X, Y, r * q, 0, 7); x.fill(); } }; t(945, 215, 105, '#e5263c'); t(235, 560, 95, '#1e7bff'); man(x, { ar: 105, fr: 112, al: 60, fl: 150, tr: 8, sr: 4, tl: 66, sl: 62 }, 590, 440, 590); pop(x, 905, 235, 170, '#ffcb2e'); },
+  pose(x) { rays(x, 600, 400); man(x, { ar: 145, fr: 145, al: 145, fl: 145, tr: 24, sr: 24, tl: 24, sl: 24 }, 600, 440, 600); for (const [X, Y, r] of [[230, 200, 60], [970, 220, 75], [210, 580, 45], [985, 590, 50]]) put(x, 'yıldız', X, Y, r, .2); },
   pop(x) { rays(x, 640, 330); put(x, 'balon0', 230, 270, 120, -.1); put(x, 'balon2', 1010, 250, 130, .12); put(x, 'balon3', 420, 610, 105, .05); put(x, 'balon9', 960, 620, 95, -.1); put(x, 'balon4', 90, 650, 90); pop(x, 712, 170, 135, '#ffcb2e'); hand(x, 'open', 650, 690, 460, .05); },
   catch(x) { rays(x, 600, 420); hand(x, 'open', 330, 830, 430, -.22, true); hand(x, 'open', 870, 830, 430, .22); put(x, 'elma', 600, 330, 135, .15); put(x, 'karpuz', 220, 170, 110, .4); put(x, 'portakal', 960, 170, 105); put(x, 'yıldız', 610, 90, 70, .2); put(x, 'bomba', 1090, 420, 80, .1); put(x, 'limon', 110, 430, 75, -.4); },
   slice(x) { rays(x, 620, 380); x.lineCap = 'round'; for (const [c, w] of [['#4fe3ff90', 74], ['#fff', 28]]) { x.strokeStyle = c; x.lineWidth = w; x.beginPath(); x.moveTo(190, 170); x.quadraticCurveTo(560, 300, 860, 560); x.stroke(); }
@@ -30,10 +37,13 @@ const ART = {
   rps(x) { rays(x, 600, 400); put(x, 'taş', 600, 210, 120); hand(x, 'scissors', 300, 720, 470, .12, true); hand(x, 'open', 910, 720, 470, -.12); },
   free(x) { const c = [['#7a3cff', 0], ['#4fe3ff', 1], ['#ffcb2e', 2], ['#ff3d5a', 3]]; x.save(); x.globalCompositeOperation = 'lighter'; for (const [k, i] of c) for (const [w, a] of [[46, .2], [16, .5], [5, 1]]) { x.globalAlpha = a; x.strokeStyle = i === 0 ? '#c8a0ff' : k; x.lineWidth = w; x.beginPath(); for (let j = 0; j <= 60; j++) { const X = 250 + j * 11.7, Y = 180 + i * 95 + Math.sin(j * .7 + i) * 34 * Math.sin(j / 60 * Math.PI); j ? x.lineTo(X, Y) : x.moveTo(X, Y); } x.stroke(); } x.restore(); hand(x, 'pinch', 130, 690, 400, 0); hand(x, 'pinch', 1070, 690, 400, 0, true); },
 };
+// Kare kapaklarda resmin hangi bölümü görünür: [orta x, kenar]
+const SQUARE = { kick: [660, 800], keeper: [640, 800], fight: [650, 800], mole: [440, 800], simon: [680, 800], ball: [610, 800], slice: [640, 800], pop: [660, 800], wave: [420, 800] };
 window.run = async () => {
   await Promise.all(['700', '800'].map(w => document.fonts.load(w + ' 40px Rubik', 'Sığ')));
   const out = {};
-  for (const g of CATALOG) { const [c, x] = cv(W, H); x.fillStyle = g.color; x.fillRect(0, 0, W, H); ART[g.id](x); const [s, y] = cv(720, 480); y.imageSmoothingQuality = 'high'; y.drawImage(c, 0, 0, 720, 480); out[`thumbs/${g.slug}.webp`] = s.toDataURL('image/webp', .86); }
+  for (const g of CATALOG) { const [c, x] = cv(W, H); x.fillStyle = g.color; x.fillRect(0, 0, W, H); ART[g.id](x); const [s, y] = cv(720, 480); y.imageSmoothingQuality = 'high'; y.drawImage(c, 0, 0, 720, 480); out[`thumbs/${g.slug}.webp`] = s.toDataURL('image/webp', .86);
+    const [k, z] = cv(640, 640), [ox, side] = SQUARE[g.id] || [600, 800]; z.imageSmoothingQuality = 'high'; z.drawImage(c, ox - side / 2, 800 - side, side, side, 0, 0, 640, 640); out[`thumbs/${g.slug}-kare.webp`] = k.toDataURL('image/webp', .84); }
   { const [c, x] = cv(1200, 630); x.fillStyle = '#ffcb2e'; x.fillRect(0, 0, 1200, 630); rays(x, 880, 330); put(x, 'balon0', 640, 470, 80); put(x, 'balon1', 1090, 200, 100, .1); put(x, 'karpuz', 1080, 500, 80, .3); hand(x, 'open', 880, 640, 430); x.fillStyle = '#1c1430'; x.font = '800 128px Rubik'; x.fillText(SITE.name, 64, 290); x.font = '700 42px Rubik'; x.fillText('Kamerayla oynanan', 70, 370); x.fillText('ücretsiz oyunlar', 70, 424); out['og.png'] = c.toDataURL('image/png'); }
   const i = new Image(); i.src = '/public/favicon.svg'; await i.decode(); for (const s of [192, 512]) { const [c, x] = cv(s, s); x.fillStyle = '#1c1430'; x.fillRect(0, 0, s, s); x.drawImage(i, 0, 0, s, s); out[`icon-${s}.png`] = c.toDataURL('image/png'); }
   return out;

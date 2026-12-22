@@ -1,0 +1,16 @@
+---
+// Yana kayan oyun şeridi. Okların davranışı: src/scripts/rows.js
+const { id, title, note, color, games, dark = false } = Astro.props;
+---
+<section class:list={['band', { dark }]} style={`--b:${color}`} id={id} aria-label={title}><div class="wrap">
+  <div class="head"><h2>{title}</h2><p>{note}</p><div class="arrows"><button aria-label="Geri kaydır" data-yon="-1"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" /></svg></button><button aria-label="İleri kaydır" data-yon="1"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" /></svg></button></div></div>
+  <ul>{games.map(g => <li><a class="sq" href={`/oyun/${g.slug}/`}><img src={`/thumbs/${g.slug}-kare.webp`} width="640" height="640" alt="" loading="lazy"><b>{g.name}</b></a></li>)}</ul>
+</div></section>
+<style>
+.band{background:var(--b);padding-block:30px 34px}.dark{color:#fff}
+.head{display:flex;align-items:center;gap:4px 16px;flex-wrap:wrap}.head p{opacity:.85}.arrows{margin-left:auto;display:flex;gap:8px}
+button{width:46px;height:46px;border:0;border-radius:50%;background:#fff;color:var(--ink);cursor:pointer;display:grid;place-items:center}button:disabled{opacity:.45;cursor:default}.arrows[hidden]{display:none}
+svg{width:22px;fill:none;stroke:currentColor;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
+ul{list-style:none;display:flex;gap:16px;margin:14px calc(var(--pad)*-1) 0;padding:8px var(--pad) 4px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-inline:var(--pad);scrollbar-width:none}
+li{flex:0 0 clamp(128px,15vw,190px);scroll-snap-align:start}@media(max-width:760px){.arrows{display:none}}b{display:block;margin-top:9px;font-size:17px;line-height:1.2}
+</style>

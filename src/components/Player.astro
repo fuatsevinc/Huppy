@@ -1,9 +1,9 @@
 ---
 // Oyun ekranı. game boşsa (televizyon) seçim ekranıyla açılır. Davranışı: src/engine/player.js
 import { CATALOG } from '../data/catalog.js';
-const { game = '' } = Astro.props;
+const { game = '', tv = false } = Astro.props;
 ---
-<div id="cam" hidden data-game={game} data-slugs={CATALOG.map(g => `${g.id}:${g.slug}`).join(' ')}>
+<div id="cam" hidden data-tv={tv ? '' : undefined} data-game={game} data-slugs={CATALOG.map(g => `${g.id}:${g.slug}`).join(' ')}>
   <div id="stage">
     <video id="src" playsinline muted autoplay></video><canvas id="out"></canvas><canvas id="hud"></canvas>
     <div id="hint" role="status"><span></span></div>

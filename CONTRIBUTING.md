@@ -8,6 +8,6 @@ Kurallar:
 
 - `main` her zaman yayınlanabilir durumda kalır, oraya doğrudan gönderim yapılmaz.
 - Oyunları gerçek elle, bir telefonda ve bir bilgisayarda dene. Testler zorluğu ölçemez.
-- Kamera görüntüsünü, el noktalarını ya da sesi dışarı gönderen kod eklenmez. Gizlilik sayfası bunun sözünü veriyor.
+- Kamera görüntüsünü, el ve vücut noktalarını ya da sesi dışarı gönderen kod eklenmez. Gizlilik sayfası bunun sözünü veriyor.
 - Yeni bir dış adrese istek atan kod (ölçüm, yazı tipi, reklam) önce konuşulur, gizlilik ve çerez sayfaları aynı pull request'te güncellenir.
 - Parola ve gizli anahtar depoya konmaz.

@@ -10,14 +10,14 @@ const schema = { '@context': 'https://schema.org', '@type': 'VideoGame', name: g
 <main id="icerik">
   <section class="stage" style={`--c:${game.color}`}><div class="wrap">
     <img src={`/thumbs/${game.slug}.webp`} width="720" height="480" alt="">
-    <div><h1>{game.name}</h1><p class="how">{game.how}.</p><p class="goal">{game.goal}</p><Start />
+    <div><h1>{game.name}</h1><p class="how">{game.how}.</p><p class="goal">{game.goal}{game.category === 'beden' && ' · Bütün vücudun görünmeli'}</p><Start />
       <p class="safe">Görüntün cihazından çıkmaz, bize gönderilmez.</p></div>
   </div></section>
   <div class="wrap cols">
     <article class="prose"><p class="lead">{game.about}</p>
       <h2>Nasıl oynanır</h2><ol>{game.steps.map(s => <li>{s}</li>)}</ol>
       <h2>İpuçları</h2><ul>{game.tips.map(s => <li>{s}</li>)}</ul>
-      <h2>Kamera seni görmüyorsa</h2><p>Işığı arkana değil önüne al ve kameradan bir kol boyu uzakta dur. Elin görüntünün içinde olmalı. <a href="/nasil-calisir/">Daha fazla yardım</a></p></article>
+      <h2>Kamera seni görmüyorsa</h2><p>{game.category === 'beden' ? 'Kamerayı bel hizasına koy ve iki üç metre geri çekil. Başın ve ayakların görüntünün içinde olmalı. Işık arkandan değil önünden gelsin.' : 'Işığı arkana değil önüne al ve kameradan bir kol boyu uzakta dur. Elin görüntünün içinde olmalı.'} <a href="/nasil-calisir/">Daha fazla yardım</a></p></article>
     <AdSlot slot="game" kule />
   </div>
   <section class="wrap"><h2>Sıradaki oyun</h2><ul class="tiles">{others.map(g => <li><GameTile game={g} /></li>)}</ul></section>

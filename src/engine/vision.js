@@ -1,8 +1,8 @@
 // El takibi, nesne ayırma ve kareler arası nesne takibi.
 // Model dosyaları kendi sunucumuzdan gelir; kamera görüntüsü de modeller de cihazda çalışır.
 import { ROOT } from '../scripts/root.js';
-const MP = ROOT + 'mp/', WASM = MP + 'vision_wasm_internal.wasm', HAND = MP + 'hand_landmarker.task', OBJECT = MP + 'magic_touch.tflite';
-const SIZE = { [WASM]: 11153617, [HAND]: 7819105, [OBJECT]: 6227884 };
+const MP = ROOT + 'mp/', WASM = MP + 'vision_wasm_internal.wasm', HAND = MP + 'hand_landmarker.task', OBJECT = MP + 'magic_touch.tflite', BODY = MP + 'pose_landmarker_lite.task';
+const SIZE = { [WASM]: 11153617, [HAND]: 7819105, [OBJECT]: 6227884, [BODY]: 5777746 };
 
 // Dosyaları ilerlemeyi bildirerek indirir; tarayıcı önbelleğine girdikleri için ikinci açılış hızlıdır.
 async function download(urls, progress = () => {}) {
@@ -23,6 +23,10 @@ async function make(name, model, opt) {
 export async function loadHands(progress) {
   const [, buf] = await download([WASM, HAND], progress);
   return make('HandLandmarker', () => ({ modelAssetBuffer: buf.slice() }), { runningMode: 'VIDEO', numHands: 2 });
+}
+export async function loadBody(progress) {
+  const [, buf] = await download([WASM, BODY], progress);
+  return make('PoseLandmarker', () => ({ modelAssetBuffer: buf.slice() }), { runningMode: 'VIDEO', numPoses: 1 });
 }
 // 0.10.35 sürümünde nesne ayırıcı modelAssetBuffer ile açılmıyor, yol verilmeli.
 export async function loadObjects() {

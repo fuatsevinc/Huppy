@@ -5,6 +5,7 @@ import { preview } from 'astro';
 import { chromium } from 'playwright';
 import { CATALOG } from '../src/data/catalog.js';
 import { handAt } from '../src/engine/hand.js';
+import { bodyAt } from '../src/engine/body.js';
 
 const srv = await preview({ root: new URL('..', import.meta.url).pathname, server: { host: 'localhost', port: 4399 }, logLevel: 'error' });
 const URL_ = `http://localhost:${srv.port}`, SHOTS = process.env.SHOTS;
@@ -17,6 +18,7 @@ async function open(path, size = { width: 1280, height: 720 }) {
 }
 const start = async p => { await p.click('#go'); await p.waitForSelector('#cam:not([hidden])', { timeout: 60000 }); };
 const hands = (p, pose = 'open') => p.evaluate(([l]) => { window.__app.hands.detectForVideo = () => { const t = performance.now() / 400, dx = Math.sin(t) * .25; return { landmarks: [l.map(q => ({ x: q.x + dx, y: q.y }))] }; }; }, [handAt(pose, .5, .85, .35).map(q => ({ x: q.x, y: q.y }))]);
+const person = p => p.evaluate(([a, b]) => { window.__app.poser.detectForVideo = () => ({ landmarks: [(performance.now() / 500 | 0) % 2 ? a : b] }); }, [{ ar: 20, al: 14 }, { ar: 110, fr: 130, tr: 26, sr: 6 }].map(q => bodyAt(q, .5 * 1280, .45 * 720, 420).map(o => ({ x: o.x / 1280, y: o.y / 720, visibility: 1 }))));
 const shot = (p, n) => SHOTS && p.screenshot({ path: `${SHOTS}/${n}.jpg`, type: 'jpeg', quality: 80 });
 
 const jobs = {
@@ -45,8 +47,14 @@ const jobs = {
     await p.waitForSelector('#done:not([hidden])'); await p.waitForFunction(() => document.getElementById('play').readyState > 1, null, { timeout: 20000 }); await p.click('#again'); assert.ok(await p.isHidden('#done'));
     await p.click('#exit'); assert.ok(await p.isHidden('#cam')); await start(p); assert.ok(await p.isVisible('#stage'), 'ikinci açılış');
   },
+  async 'vücut oyunları başlar ve çizilir'() {
+    const p = await open('/oyun/ayakla-top-sektir/'); await start(p); await p.waitForTimeout(500); await shot(p, 'vucut-bekle'); await person(p);
+    for (const id of ['kick', 'keeper', 'dodge', 'fight', 'pose']) { await p.evaluate(i => window.__app.play(i), id); await p.waitForFunction(() => window.__app.game.t > 2.2 || window.__app.game.over, null, { timeout: 40000 }); await shot(p, 'vucut-' + id); }
+    assert.ok(!(await p.evaluate(() => performance.getEntriesByType('resource').some(r => r.name.includes('hand_landmarker')))), 'el modeli gereksiz indi');
+    await p.click('#games'); await p.click('#g-pop'); await p.waitForFunction(() => window.__app.hands, null, { timeout: 40000 }); assert.equal(await p.evaluate(() => window.__app.game.id), 'pop');
+  },
   async 'televizyon kumandayla kullanılır'() {
-    const p = await open('/tv/', { width: 1920, height: 1080 }); await p.keyboard.press('Enter'); await p.waitForSelector('#menu:not([hidden])', { timeout: 60000 }); await p.waitForTimeout(400); await shot(p, 'tv');
+    const p = await open('/tv/', { width: 1920, height: 1080 }); await p.keyboard.press('Enter'); await p.waitForSelector('#menu:not([hidden])', { timeout: 60000 }); await person(p); await p.waitForTimeout(400); await shot(p, 'tv'); assert.ok(await p.isHidden('#g-rps'));
     await p.keyboard.press('ArrowDown'); const id = await p.evaluate(() => document.activeElement.id); await p.keyboard.press('Enter'); await p.waitForFunction(i => window.__app.game?.id === i || i === 'free', id.slice(2));
     await p.keyboard.press('Escape'); await p.waitForSelector('#menu:not([hidden])'); await p.keyboard.press('Escape'); assert.ok(await p.isHidden('#cam'));
   },

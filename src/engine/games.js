@@ -4,7 +4,7 @@ const segD = (p, a, b) => { const dx = b.x - a.x, dy = b.y - a.y, t = clamp(((p.
 const INK = '#1c1430', TIPS = [4, 8, 12, 16, 20];
 
 export const GAMES = [
-  { id: 'free', name: 'Tel ve boya', how: 'Havada tel çiz, nesneleri boya', icon: 'tel' },
+  { id: 'free', name: 'Tel ve boya', how: 'Havada tel çiz, nesneleri boya', icon: 'tel', fingers: true },
   { id: 'catch', name: 'Yakala', how: 'Düşen meyveleri elinle yakala, bombaya dokunma', icon: 'elma', time: 60 },
   { id: 'pop', name: 'Balon patlat', how: 'Balonlara parmak uçlarınla dokun', icon: 'balon1', time: 45 },
   { id: 'slice', name: 'Meyve kes', how: 'Parmağını hızla savurup meyveleri ikiye böl', icon: 'karpuz', lives: 3 },
@@ -76,6 +76,7 @@ export class Game {
     this.tips = this.def.tips ? hands.flatMap(([, h]) => TIPS.map(k => ({ ...h.l[k], r: h.hs * .1 }))) : []; this.prev = new Map(hands.map(([t, h]) => [t, { l: h.l.map(p => ({ ...p })), c: h.c }])); const hs = hands.map(h => h[1]);
     this.clock += dt; this.shake = Math.max(0, this.shake - dt);
     for (const a of [this.bits, this.pops]) for (let i = a.length - 1; i >= 0; i--) { const b = a[i]; b.age += dt; if (b.age > (b.life || .9)) a.splice(i, 1); else if (b.vx !== undefined) { b.vy += U * 1.6 * dt; b.x += b.vx * dt; b.y += b.vy * dt; b.a = (b.a || 0) + (b.spin || 0) * dt; } }
+    if (this.def.body && !this.fit(dt)) return;
     if (this.wait > 0) { this.wait -= dt; const n = Math.ceil(this.wait); if (n < this.beep && n >= 0) { this.beep = n; this.say(n ? 'tick' : 'go'); } return; }
     if (this.over) return;
     this.t += dt; if (this.def.time) { this.left -= dt; if (this.left <= 0) { this.left = 0; this.finish(); return; } }
@@ -148,7 +149,8 @@ export class Game {
     for (const p of this.tips || []) { x.fillStyle = '#ffcb2e'; x.strokeStyle = '#fff'; x.lineWidth = U * .006; x.beginPath(); x.arc(p.x, p.y, Math.max(p.r, U * .012), 0, TAU); x.fill(); x.stroke(); }
     for (const i of this.items) put(i.kind, i.x, i.y, i.r, i.a);
     for (const b of this.bits) {
-      if (b.half) { x.save(); x.globalAlpha = Math.min(1, (b.life - b.age) * 3); x.translate(b.x, b.y); x.rotate(b.cut + b.a); x.beginPath(); x.rect(-b.r * 1.5, b.half > 0 ? 0 : -b.r * 1.5, b.r * 3, b.r * 1.5); x.clip(); const s = b.r / 80 * 200; x.drawImage(sprite('iç-' + b.kind), -s / 2, -s / 2, s, s); x.restore(); }
+      if (b.ball) { put('futbol', b.x, b.y, b.r, b.a); }
+      else if (b.half) { x.save(); x.globalAlpha = Math.min(1, (b.life - b.age) * 3); x.translate(b.x, b.y); x.rotate(b.cut + b.a); x.beginPath(); x.rect(-b.r * 1.5, b.half > 0 ? 0 : -b.r * 1.5, b.r * 3, b.r * 1.5); x.clip(); const s = b.r / 80 * 200; x.drawImage(sprite('iç-' + b.kind), -s / 2, -s / 2, s, s); x.restore(); }
       else { x.globalAlpha = 1 - b.age / b.life; x.fillStyle = b.c; x.beginPath(); x.arc(b.x, b.y, b.r, 0, TAU); x.fill(); }
     }
     x.globalAlpha = 1; x.lineCap = 'round';
@@ -160,7 +162,8 @@ export class Game {
     text(this.score, U * .05, U * .075, U * .11, '#ffcb2e', 'left');
     if (this.def.time) { const w = U * .3, y = U * .145; x.fillStyle = INK; x.beginPath(); x.roundRect(U * .045, y, w, U * .026, U * .013); x.fill(); x.fillStyle = this.left < 10 ? '#ff3d5a' : '#fff'; const f = this.left / this.def.time; if (f > .01) { x.beginPath(); x.roundRect(U * .05, y + U * .005, (w - U * .01) * f, U * .016, U * .008); x.fill(); } text(Math.ceil(this.left), U * .045 + w + U * .02, y + U * .014, U * .042, '#fff', 'left'); }
     else for (let i = 0; i < this.def.lives; i++) { x.globalAlpha = i < this.lives ? 1 : .25; heart(x, U * (.072 + i * .062), U * .16, U * .025); } x.globalAlpha = 1;
-    if (this.wait > 0) { const n = Math.ceil(this.wait); text(this.def.name, W / 2, H * .3, U * .09); text(this.def.how, W / 2, H * .3 + U * .08, Math.min(U * .042, W / this.def.how.length * 1.65)); if (n <= 3) text(n, W / 2, H * .56, U * .26, '#ffcb2e'); }
+    if (this.ask) this.bodyAsk(x);
+    else if (this.wait > 0) { const n = Math.ceil(this.wait); text(this.def.name, W / 2, H * .3, U * .09); text(this.def.how, W / 2, H * .3 + U * .08, Math.min(U * .042, W / this.def.how.length * 1.65)); if (n <= 3) text(n, W / 2, H * .56, U * .26, '#ffcb2e'); }
     if (this.over) { x.fillStyle = '#0d0a16a0'; x.fillRect(-U * .1, -U * .1, W + U * .2, H + U * .2); text(this.record ? 'Yeni rekor!' : 'Oyun bitti', W / 2, H * .24, U * .1); text(this.score, W / 2, H * .24 + U * .17, U * .22, '#ffcb2e'); if (!this.record) text('Rekorun ' + this.best, W / 2, H * .24 + U * .32, U * .055); }
     x.restore();
   }

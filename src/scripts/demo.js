@@ -3,8 +3,8 @@ import { Game } from '../engine/games.js';
 import { handAt, drawHand } from '../engine/hand.js';
 
 const c = document.getElementById('tanitim'), x = c.getContext('2d'), still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-let W, H, game, pos, target = null, last = 0, seen = true, count = 0;
-const track = { l: null, hs: 1 }, out = document.getElementById('patlayan');
+let W, H, game, pos, target = null, last = 0, seen = true;
+const track = { l: null, hs: 1 };
 
 function size() {
   const r = c.getBoundingClientRect(), k = Math.min(2, devicePixelRatio); if (!r.width) return;
@@ -20,8 +20,7 @@ function step(dt, play = true) {
   } else if (target) { const a = 1 - Math.exp(-dt * 16); pos.x += (target.x - pos.x) * a; pos.y += (target.y - pos.y) * a; }
   track.turn = (pos.x / W - .5) * .5; track.hs = s * .5; track.size = s;
   track.l = handAt('open', pos.x - Math.sin(track.turn) * s * .85, pos.y + Math.cos(track.turn) * s * .85, s, track.turn);
-  const before = game.score; game.update(dt, play ? [track] : []);
-  if (play && game.score > before) out.textContent = ++count;
+  game.update(dt, play ? [track] : []);
 }
 function frame(now) {
   if (game && seen && !document.hidden) { const dt = Math.min(.05, (now - last) / 1000); step(dt); draw(dt); }

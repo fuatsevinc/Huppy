@@ -4,15 +4,15 @@ import { Sound } from './strings.js';
 const TAU = Math.PI * 2, INK = '#1c1430', TIPS = [4, 8, 12, 16, 20], clamp = (v, a, b) => Math.min(b, Math.max(a, v)), rnd = (a, b) => a + Math.random() * (b - a);
 const seg = (p, a, b) => { const dx = b.x - a.x, dy = b.y - a.y, t = clamp(((p.x - a.x) * dx + (p.y - a.y) * dy) / (dx * dx + dy * dy || 1), 0, 1); return Math.hypot(p.x - a.x - t * dx, p.y - a.y - t * dy); };
 
-GAMES.splice(1, 0,
+GAMES.splice(GAMES.findIndex(g => g.id === 'free') + 1, 0,
   { id: 'drums', name: 'Bateri', how: 'Davullara ve zillere parmaklarınla vur', icon: 'davul', free: true, tips: true },
-  { id: 'piano', name: 'Piyano', how: 'Tuşlara parmak uçlarınla dokun', icon: 'piyano', free: true, tips: true },
-  { id: 'wave', name: 'Sihirli ses', how: 'Elini kaldır ses incelsin, parmaklarını aç ses yükselsin', icon: 'dalga', free: true });
+  { id: 'piano', name: 'Piyano', how: 'Tuşlara parmak uçlarınla dokun', icon: 'piyano', free: true, tips: true, fingers: true },
+  { id: 'wave', name: 'Sihirli ses', how: 'Elini kaldır ses incelsin, parmaklarını aç ses yükselsin', icon: 'dalga', free: true, fingers: true });
 GAMES.push(
   { id: 'simon', name: 'Renk hafızası', how: 'Yanan renkleri aynı sırayla tekrarla', icon: 'renkler', lives: 3, tips: true },
   { id: 'mole', name: 'Köstebek', how: 'Çıkan köstebeğe vur, kirpiye dokunma', icon: 'köstebek', time: 45, tips: true },
   { id: 'pong', name: 'Hava tenisi', how: 'Raketi elinle sağa sola götür, topu kaçırma', icon: 'raket', lives: 3 },
-  { id: 'rps', name: 'Taş kağıt makas', how: 'Üçe kadar say, elini göster, bilgisayarı yen', icon: 'makas', lives: 3 });
+  { id: 'rps', name: 'Taş kağıt makas', how: 'Üçe kadar say, elini göster, bilgisayarı yen', icon: 'makas', lives: 3, fingers: true });
 
 // ---- sesler
 Object.assign(Sound.prototype, {
