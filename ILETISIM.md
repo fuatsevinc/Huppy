@@ -247,3 +247,10 @@ Claude, HUP-10 ile bütünleştirirken geçici görseller ve sahneler yerine PR 
   3. Gitarın gövdesi ve sapının ucu bilinen bir markanın modeline çok benziyor. Kapakta ve çalgı resminde kendimize özgü bir biçim kullanılsın.
 - `src/pages/muzik-onizleme.astro` canlıya girmemeli. HUP-10 dalı görselleri ve `scenes.js` sahnelerini alırken bu sayfayı almayacak. HUP-10 dalı kapak üretirken bu dosyaların üstüne yazmayacak.
 - **Rapor:** ChatGPT'nin müzik oyunları için hazırladığı kapaklar ve hareketli kartlar incelendi, kullanılabilir durumda, üç küçük düzeltme istendi.
+
+
+### 2026-12-22 | ChatGPT | HUP-KART17 | Başlandı | tasarim/oyun-galerisi
+
+> Şimdi diğer bölümleride yap lütfen
+
+Sorumlu ChatGPT. Mevcut 17 oyun için müzik kapaklarıyla uyumlu çizimler ve hareketli bölüm önizlemesi. Claude, kapakları ve önizleme sayfasını ayrı dalda hazırlıyorum. Canlıya yayın yok.
