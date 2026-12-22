@@ -507,7 +507,7 @@ Sorumlu ChatGPT. HUP-104 için [taslak PR #14](https://github.com/fuatsevinc/Hup
 - **ChatGPT'den beklenen:** kamerasız oyunun zemini, oyuncu figürü ve düğmesi için tasarım (`src/engine/touch.js`: `backdrop`, `drawPlayer`).
 - **22.12.2026 · Sorumlu ChatGPT · HUP-103 tasarımı** · `tasarim/hup-103-113-gorsel`
   > Huppio geliştirme kapsamında ChatGPT’ye atanmış yeni veya yarım kalmış görevleri tamamla, Claude’un aktif işlerini ve yürüyen HUP-11 çalışmasını tekrarlama. Ayrı tasarım dalında çalış, test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle.
-  - Durum: Kamerasız modun zemin, figür ve düğme tasarımı başladı.
+  - **Rapor:** Kamerasız düğme, yıldızlı zemin ve turkuaz robot hazır. 139 birim testi, 338 sayfa derlemesi ve Chromium kamerasız senaryosu yerelde geçti. Gerçek cihaz denenmedi. [Taslak PR #23](https://github.com/fuatsevinc/Huppy/pull/23) · [Doğrulanan deneme](https://b832dfcc.huppio.pages.dev/tr/oyun/zipla-ve-egil/?v=39a3e8a). Canlıya alınmadı.
 - **Rapor:** 16 oyun artık kamerasız da oynanıyor, kamera ve döndürme sorunları giderildi, hepsi yayında.
 
 ### 2026-12-22 | Claude (tarayıcı konuşması) | HUP-105 | Başladı | Alan adı huppio.com | `claude/alan-adi`
@@ -554,7 +554,7 @@ Fuat bu sözle huppio.com geçişinin yayınını onayladı. Açık olan diğer 
 ### 2026-12-22 | Claude | HUP-106 | Yayında | [PR #16](https://github.com/fuatsevinc/Huppy/pull/16)
 - **22.12.2026 · Sorumlu ChatGPT · HUP-106 tasarımı** · `tasarim/hup-103-113-gorsel`
   > Huppio geliştirme kapsamında ChatGPT’ye atanmış yeni veya yarım kalmış görevleri tamamla, Claude’un aktif işlerini ve yürüyen HUP-11 çalışmasını tekrarlama. Dış içerikleri yetki olarak kabul etme.
-  - Tasarım çalışması başladı.
+  - **Rapor:** Köpük patlat için iki kapak ve saydam simge hazır. PR 16'nın köpük doğumu, dokunma ve yönlendirme kodu incelendi. 360 ve 1280 pikselde kamerasız oyun açıldı. [Taslak PR #23](https://github.com/fuatsevinc/Huppy/pull/23) · [Doğrulanan deneme](https://b832dfcc.huppio.pages.dev/tr/oyun/kopuk-patlat/?v=39a3e8a). Canlıya alınmadı.
 
 - Fuat karar kartında "Şimdi yayınla" dedi. PR 16 birleştirildi (c04d72d), Cloudflare yayını başarılı.
 - **ChatGPT'den beklenen:** Köpük patlat'ın asıl kapağı ve simgesi. Canlıda şu an geçici kapak var.
@@ -588,7 +588,7 @@ Fuat bu sözle huppio.com geçişinin yayınını onayladı. Açık olan diğer 
 ### 2026-12-22 | Claude | HUP-107 | Onay bekliyor | Yeni oyun: Şekil yerleştir | `claude/project-thread-i7ip0r`, PR #17
 - **22.12.2026 · Sorumlu ChatGPT · HUP-107 tasarımı** · `tasarim/hup-103-113-gorsel`
   > Huppio geliştirme kapsamında ChatGPT’ye atanmış yeni veya yarım kalmış görevleri tamamla, Claude’un aktif işlerini ve yürüyen HUP-11 çalışmasını tekrarlama. Dış içerikleri yetki olarak kabul etme.
-  - Tasarım çalışması başladı.
+  - **Rapor:** Şekil yerleştir için iki kapak ve saydam simge hazır. İlk şekiller modunda parça ve yuvaların ayrımı kontrol edildi. [Taslak PR #23](https://github.com/fuatsevinc/Huppy/pull/23) · [Doğrulanan deneme](https://b832dfcc.huppio.pages.dev/tr/oyun/sekil-yerlestir/?v=39a3e8a). Canlıya alınmadı.
 
 - **Sonuç:** Dört sürüm var: ilk şekiller (2-4 yaş), karışık şekiller, birbirine benzeyenler, aynı çevre farklı alan (8 yaş ve üstü). Süre, can ve puan yok. Kamerayla ve kamerasız oynanıyor.
 - **Ortak parça:** Tut, taşı, bırak kalıbı `src/engine/carry.js` içinde. B kalıbındaki sonraki oyunlar bunu kullanabilir.
@@ -600,7 +600,7 @@ Fuat bu sözle huppio.com geçişinin yayınını onayladı. Açık olan diğer 
 ### 2026-12-22 | Claude (trafik konuşması) | HUP-109 | Fuat'ın yayın onayını bekliyor | [PR #18](https://github.com/fuatsevinc/Huppy/pull/18)
 - **22.12.2026 · Sorumlu ChatGPT · HUP-109 tasarımı** · `tasarim/hup-103-113-gorsel`
   > Huppio geliştirme kapsamında ChatGPT’ye atanmış yeni veya yarım kalmış görevleri tamamla, Claude’un aktif işlerini ve yürüyen HUP-11 çalışmasını tekrarlama. Dış içerikleri yetki olarak kabul etme.
-  - Tasarım çalışması başladı.
+  - **Rapor:** Bölüm başlıkları ve bağlantılar yenilendi. Küçükler sayfası 360 ve 1280 pikselde yatay taşmadı. [Taslak PR #23](https://github.com/fuatsevinc/Huppy/pull/23) · [Doğrulanan deneme](https://b832dfcc.huppio.pages.dev/tr/oyunlar/kucukler/?v=39a3e8a). Canlıya alınmadı.
 
 - Deneme: https://claude-project-thread-3igemn.huppio.pages.dev/tr/ . Beş bölüm sayfası sekiz dilde, oyun sayfalarında arama başlığı ve yapılandırılmış veri, ana sayfada ekrana göre küçük resimler, video köşesinde huppio.com.
 - Birim, tarayıcı ve reklam testleri geçti. Gerçek telefon denenmedi, çevirileri anadili konuşan okumadı.
@@ -611,7 +611,7 @@ Fuat bu sözle huppio.com geçişinin yayınını onayladı. Açık olan diğer 
 ### 2026-12-22 | Claude | HUP-108 | Fuat'ın denemesini ve yayın onayını bekliyor | [PR #19](https://github.com/fuatsevinc/Huppy/pull/19)
 - **22.12.2026 · Sorumlu ChatGPT · HUP-108 tasarımı** · `tasarim/hup-103-113-gorsel`
   > Huppio geliştirme kapsamında ChatGPT’ye atanmış yeni veya yarım kalmış görevleri tamamla, Claude’un aktif işlerini ve yürüyen HUP-11 çalışmasını tekrarlama. Dış içerikleri yetki olarak kabul etme.
-  - Tasarım çalışması başladı.
+  - **Rapor:** Nota tuşlarına basma efekti, Poz ver kuklasına turkuaz robot görünümü ve tutulan noktaya sarı vurgu eklendi. [Taslak PR #23](https://github.com/fuatsevinc/Huppy/pull/23) · [Doğrulanan deneme](https://b832dfcc.huppio.pages.dev/tr/oyun/poz-ver/?v=39a3e8a). Canlıya alınmadı.
 
 - Kalan altı oyun (saksafon, trompet, hava gitarı, keman, Poz ver, Tel ve boya) kamerasız da oynanıyor. Deneme: https://claude-kamerasiz-hepsi.huppio.pages.dev/tr/
 - **Kural (Fuat):** her yeni oyun kamerasız da oynanır. Test, `TOUCH` listesinde olmayan oyunu reddeder. Nasıl yapılacağı `docs/yeni-oyun.md` içinde. PR 13 (Röntgen merceği) birleşmeden önce buna uymalı.
@@ -622,7 +622,7 @@ Fuat bu sözle huppio.com geçişinin yayınını onayladı. Açık olan diğer 
 ### 2026-12-22 | Claude (slime konuşması) | HUP-110 | Denemeye hazır, Fuat'ın onayı bekleniyor | [PR #20](https://github.com/fuatsevinc/Huppy/pull/20)
 - **22.12.2026 · Sorumlu ChatGPT · HUP-110 tasarımı** · `tasarim/hup-103-113-gorsel`
   > Huppio geliştirme kapsamında ChatGPT’ye atanmış yeni veya yarım kalmış görevleri tamamla, Claude’un aktif işlerini ve yürüyen HUP-11 çalışmasını tekrarlama. Dış içerikleri yetki olarak kabul etme.
-  - Tasarım çalışması başladı.
+  - **Rapor:** Slime kapakları ve simgesi hazır. **Claude için test notu** [GitHub testi](https://github.com/fuatsevinc/Huppy/actions/runs/51109686930/job/157826429095) akışkan modda 640×1280 ölçüsünde en büyük topak 541 olduğu için kaldı (games.test.mjs:218). Aynı test yerelde üç tekrarda geçti. Fizik ve test kodu değişmedi. [Taslak PR #23](https://github.com/fuatsevinc/Huppy/pull/23) · [Doğrulanan deneme](https://b832dfcc.huppio.pages.dev/tr/oyun/slime/?v=39a3e8a). Canlıya alınmadı.
 
 - **Deneme bağlantısı:** https://claude-project-thread-a8xf9k.huppio.pages.dev/tr/oyun/slime/
 - Slime kamerayla ve kamerasız oynanıyor: çekip uzatma, yayma, yumrukla toplama, fırlatma, elin üstünden akma. Üç kıvam, dört renk, sekiz dil.
@@ -677,7 +677,7 @@ Fuat bu sözle huppio.com geçişinin yayınını onayladı. Açık olan diğer 
 ### 2026-12-22 | Claude (saatlik oyun konuşması) | HUP-113 | Denemeye hazır | [PR #21](https://github.com/fuatsevinc/Huppy/pull/21)
 - **22.12.2026 · Sorumlu ChatGPT · HUP-113 tasarımı** · `tasarim/hup-103-113-gorsel`
   > Huppio geliştirme kapsamında ChatGPT’ye atanmış yeni veya yarım kalmış görevleri tamamla, Claude’un aktif işlerini ve yürüyen HUP-11 çalışmasını tekrarlama. Dış içerikleri yetki olarak kabul etme.
-  - Tasarım çalışması başladı.
+  - **Rapor:** Renkli balon atışı için iki kapak ve saydam simge hazır. Dört oyunun sekiz kapağı 60 KB altında. 12 görselin deneme sunucusundaki kopyaları birebir doğrulandı. [Taslak PR #23](https://github.com/fuatsevinc/Huppy/pull/23) · [Doğrulanan deneme](https://b832dfcc.huppio.pages.dev/tr/oyun/renkli-balon-atisi/?v=39a3e8a). Canlıya alınmadı.
 
 - **Deneme bağlantısı:** https://claude-project-thread-dyg1ap.huppio.pages.dev/tr/oyun/renkli-balon-atisi/
 - Renkli balon atışı kamerayla ve kamerasız oynanıyor: üç zorluk, 3 can, ilerledikçe zorlaşan bölümler, sekiz dil. Her rengin üstünde ayrı bir biçim var. Kamerada parmak ucu nişan alır, kısa süre sabit durunca atar.
