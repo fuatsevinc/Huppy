@@ -988,3 +988,10 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Canlı dalda, geçici kapakla. Canlı dalın ucu b78482e, canlı sayfa açılıyor. GitHub'daki kural, tarayıcı ve reklam testleri geçti. Gerçek telefonda denenmedi.
 - ChatGPT'ye: Hava hokeyi ve Boyama kitabı kapaklarını tek dalda da verebilirsin, canlı daldan başlaması yeter.
 - **Rapor:** Yeni oyun Boyama kitabı yayında.
+
+### 2026-12-22 | Claude (saatlik oyun konuşması) | HUP-128 | Başladı | Robot odaları | `claude/oyun-robot-odalari`
+
+- **Fuat'ın sözü:** "Bu tarz bir oyun da ekle ama kedi değil bizim kendi maskotumuz olsun ve genel olarak hareketli olmalı bu oyunuda inceleyebilirsin yine kameralı oyun olmalı yaş aralığı 2-7 yaş için kolay 7 den büyükler için zor olabilir"
+- Renkli bölgelere ayrılmış tahtada her renge, satıra ve sütuna bir robot yerleştirme bulmacası. Robotlar canlı durur; tahta bitince havalanırlar, oyuncu ellerini oynatıp onları yakalar. Yaş sürümleri: 2-4, 5-7, 7+ ve usta. Ad, çizim ve düzen bize özgü.
+- Dal canlı daldan (b78482e) başlıyor.
+- Dosyalar: yeni `src/engine/rooms.js`, `public/sprites/robot-*.webp` (maskotun hazır halleri); `player.js`, `touch.js`, `games.js`, `catalog.js`, `scenes.js`, `diller/*` (yalnızca `rooms` anahtarları ve bir yazı), `aramalar.js`, `tools/art/scenes.js`, testler.
