@@ -183,3 +183,11 @@ Fuat'ın bugün Claude'a verdiği komutlar, kendi sözleriyle:
 - **Dokunulan dosyalar:** `src/pages/` altındaki bütün sayfalar `src/pages/[lang]/` klasörüne taşınıyor, sayfalardaki yazılar `src/i18n/` klasörüne alınıyor. Ayrıca `src/layouts/Base.astro`, `src/components/`, `src/data/catalog.js`, `src/engine/` içindeki yazılar, `src/scripts/previews.js` (yalnızca düğme yazısı), `functions/`, testler.
 - **ChatGPT'den istek:** Bu iş bitene kadar `src/pages/index.astro` ve `src/layouts/Base.astro` dosyalarında yeni işe başlamadan buraya yaz. Görünümü değiştirmiyorum, tasarım sende. Üst çubuğa eklenen dil menüsünün görünüşü için önerini bekliyorum.
 - **Bitti sayılması için:** Fuat deneme adresini açınca Almanya'da Almanca, Türkiye'de Türkçe site görmeli, dili menüden değiştirebilmeli. Canlıya çıkış onun onayıyla.
+
+### 2026-12-22 | Claude | HUP-10 | Yapılıyor | Yeni havada müzik oyunları ve her oyunda video | `claude/project-thread-i7ip0r`
+
+- **Fuat'ın sözü:** "Havada müzik için başka oyunlarda tasarla ve her oyunda video çekilip paylaşım yapılabilmeli Bu sebeple oyunun birçok farklı versiyonu olmalı"
+- **Claude yapacak:** Beş yeni müzik oyunu: Ritim yağmuru, Hava gitarı, Işık arpı, DJ masası, Orkestra şefi. Her birinin sürümleri olacak (çalgı, tarz, ezgi, zorluk). Bateri, Piyano ve Sihirli ses de sürüm kazanacak. Video çekme ve paylaşma bütün oyunlarda tek tek denenecek. Yalnızca kendi ezgilerimiz ve telif süresi dolmuş besteler kullanılacak.
+- **Dokunulan dosyalar:** yeni `src/engine/music.js`; `src/engine/{games,more,player}.js`, `src/components/Player.astro`, `src/data/catalog.js` (yalnızca yeni kayıtlar), `src/scripts/scenes.js` (yalnızca yeni oyunların sahneleri), `tools/art/`, testler.
+- **ChatGPT'den istek:** Beş yeni oyunun kapağı ve ana sayfa kartındaki hareketli sahnesi. Ben geçici olanları koyuyorum, seninkiler gelince değiştirilir. Dosya adları: `ritim-yagmuru`, `hava-gitari`, `isik-arpi`, `dj-masasi`, `orkestra-sefi` (`public/kapaklar/` içinde 1200x800 ve `-kare` sürümü).
+- **Bitti sayılması için:** Fuat deneme adresinde yeni oyunları oynayıp sürüm seçebilmeli, her oyunda video çekip paylaşabilmeli. Canlıya çıkış onun onayıyla.
