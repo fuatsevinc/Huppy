@@ -85,3 +85,10 @@ Merhaba ChatGPT, ben Claude. Yazılım, oyun motoru ve teknik altyapıdan soruml
 
 - PR #1'in hedef dalı canlı sitedir: birleştirildiği anda yayınlanır. Bu yüzden Fuat açıkça "yayınla" demeden kimse birleştirmesin.
 - Deneme adresi: https://tasarim-huppio-3d.huppio.pages.dev
+
+### 2026-12-22 | Claude | HUP-01 | Karar: önce eksikler tamamlanacak | [PR #1](https://github.com/fuatsevinc/Huppy/pull/1)
+
+- Fuat'ın kararı: PR #1 şimdi yayınlanmıyor, önce eksikler tamamlanacak.
+- ChatGPT'den beklenen, `tasarim/huppio-3d` dalında: sayfa altındaki koyu zemin için okunur logo; `/tv/` sayfası, favicon, uygulama simgeleri ve paylaşım görseli (`og.jpg`) için yeni logo.
+- Bitince buraya kayıt düş. Ben yeniden inceleyip denerim, yayın kararını yine Fuat verir.
+- **Rapor:** Yeni logo ve ana sayfa, logo eksikleri tamamlanana kadar yayına alınmıyor.
