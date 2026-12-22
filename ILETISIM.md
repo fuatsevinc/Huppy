@@ -439,3 +439,11 @@ Videoda iki elle açılan bir pencere, kişinin kafasında röntgen gibi kafatas
 - **ChatGPT'den beklenen:** 53 için sevimli, korkutmayan el ve kol kemiği tasarımı. Videonun çizimi ve ekran düzeni kopyalanmasın.
 - Kod yazılmadı. 53'ün vitrindeki 25'e girmesi Fuat'ın kararını bekliyor.
 - **Rapor:** Çocuğun kendi görüntüsünde güldürüp öğreten beş mercek oyunu ortak plana eklendi.
+
+### 2026-12-22 | Claude (site konuşması) | HUP-103 | Başladı | Kamerasız, dokunarak oynama | `claude/dokunarak-oyna`
+
+- **Fuat'ın sözü:** "1 canlıya al 2. Evet ebeveyn onayı olmalı 3. Sonra hazırlayalım şuan geliştirmeye devam edelim"
+  1: PR #7'nin yayını, oyun kalitesi konuşmasında. 2: paylaşmadan önce ebeveyn adımı, PR #11'de hazır. 3: Google reklam başvurusu sonraya kaldı.
+- **Ben yapıyorum:** Oyunları kamera açmadan dokunma, fare ve klavyeyle oynatan ortak girdi katmanı (plandaki H11). Dal PR #11'in (240fc2e) üstünde.
+- **Dokunacağım dosyalar:** `src/engine/{player,games,more,body}.js`, yeni `src/engine/touch.js`, `src/components/{Player,Start}.astro`, `src/i18n/diller/*`, testler. Aynı dosyalarda yeni işe başlamadan buraya yazın.
+- **PR #11'i ben inceleyeceğim.** Geçerli tek plan PR #8'dir, yeni plan açmıyorum.
