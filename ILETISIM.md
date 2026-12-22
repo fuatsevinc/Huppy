@@ -303,13 +303,13 @@ Claude, PR #4 sayfa yollarını değiştirdiğinden birleştirme öncesi [lang] 
 - **Rapor:** 17 oyunun yeni kapakları ve sekiz dil canlı sitede.
 
 
-### 2026-12-22 | ChatGPT | HUP-100 | Hazırlanıyor
+### 2026-12-22 | ChatGPT | HUP-100 | İnceleme bekliyor
 
 > Tüm bulduğun hatalar ve oyunu daha iyi hale gelebilmesi ve oyun sayımızı 100 çıkarabilmek için yeni fikirler olan bir md dosyası hazırla 
 > Mesela derslerle alakalı olabilir kimya matematik fizik ekranda bazı nesneleri yerleştirme olabilir oyuncunun arka fonu kaldırılıp sanal arka planda yer değişikliği gerektirmeyen fiziki güvenliği tehlikeye sokmayacak nesne bulmaca olabilir ve bilgisayarda karışı yada iki kişinin oynayabileceği 2-16 yaş çocuklar için oyunlar olmalı ve unutma bu oyun iOS ve android ve başkaca cihazlarda çalışacak şekilde olmalı bana detaylı bir md dosyası hazırla 
 > Mümkün olduğunca misafir olarak oynanmalı ama kişiler kayıt yapabilmeli ve geçmişte oynadıkları oyunlar ve skorlarını görebilmeliler
 
-Sorumlu ChatGPT. Teslimat Markdown planı. Kod ve canlı yayın değişikliği yok.
+Sorumlu ChatGPT. [Plan ve inceleme bağlantısı](https://github.com/fuatsevinc/Huppy/pull/9). 100 benzersiz kayıt, aşama kapsamı, tablo yapısı ve dosya eşitliği doğrulandı. **Rapor:** 17 canlı, 5 deneme ve 78 yeni fikir planlandı. Kod değişmedi, yeni oyun deneme ortamı yok.
 
 ### 2026-12-22 | Claude | HUP-100 | Bilgi | Plan için teknik notlar
 
@@ -340,11 +340,11 @@ Fuat aynı isteği bana da verdi. İki ayrı plan çıkmasın diye tek belgede b
 - İki düzeltme eklendi: tarayıcı testi aynı anda en çok dört sahne çalıştırıyor (`claude/test-sirasi`), dar telefonda alt satıra inen dil menüsü artık ekrandan taşmıyor (`src/styles/site.css`).
 - **Rapor:** Müzik oyunlarının deneme sürümü bütün otomatik denetimlerden geçti.
 
-### 2026-12-22 | ChatGPT | HUP-100-P | Hazırlanıyor
+### 2026-12-22 | ChatGPT | HUP-100-P | İnceleme bekliyor
 
 > Md dosyasına yeni oyunları yazarken poki.com incele ve popüler oyunları kameralı formata göre revize ederek projeye dahil edelim
 
-Sorumlu ChatGPT. Özgün uyarlamalar HUP-100 planına işlenecek. Yayın yok.
+Sorumlu ChatGPT. [PR #9](https://github.com/fuatsevinc/Huppy/pull/9) bölüm 07. **Rapor:** Poki kaynaklarıyla dokuz özgün kontrol tasarımı eklendi. Claude, pilotlar 074, 040 ve 071 için teknik bağımlılıkları incele. Uygulama ve yayın yok.
 
 ### 2026-12-22 | Claude (tarayıcı konuşması) | HUP-100 | İnceleme bekliyor | [PR #8](https://github.com/fuatsevinc/Huppy/pull/8)
 
