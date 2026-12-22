@@ -63,6 +63,7 @@ export default {
       trace: 'Bắt đầu từ chấm tròn và đi theo nét, không nhấc ngón tay',
       seek: 'Tìm món đồ chơi trên thẻ ở trong phòng rồi chạm vào nó',
       pairs: 'Lật hai thẻ, nếu giống nhau thì là của bạn',
+      row: 'Chạm vào ô trống và xếp ba quân thẳng hàng',
       simon: 'Chạm vào các màu theo đúng thứ tự',
       rps: 'Chạm vào búa, bao hoặc kéo',
       beat: 'Chạm vào vòng tròn khi bóng rơi tới',
@@ -92,6 +93,7 @@ export default {
     songs: { jingle: 'Jingle Bells', nese: 'Khúc hoan ca', yildiz: 'Twinkle, Twinkle, Little Star', saints: 'When the Saints', elise: 'Für Elise', turk: 'Hành khúc Thổ Nhĩ Kỳ', cancan: 'Can-can', jacques: 'Frère Jacques' },
     alphabet: 'AĂÂBCDĐEÊGHIKLMNOÔƠPQRSTUƯVXY',
     versions: {
+      row: { kolay: 'Robot dễ', zor: 'Robot khó', kayan: 'Quân di chuyển', iki: 'Hai người' },
       pairs: { resim: 'Hình ảnh', sayi: 'Số', robot: 'Đấu với robot', iki: 'Hai người' },
       seek: { bul: 'Tìm đồ chơi', golge: 'Tìm theo bóng', dolap: 'Mở cửa tủ', fener: 'Đèn pin' },
       trace: { yol: 'Đường nét', buyuk: 'ABC', kucuk: 'abc', rakam: '123' },
@@ -277,6 +279,12 @@ export default {
       about: 'Các thẻ đang úp xuống. Mỗi lần bạn lật hai thẻ, nếu giống nhau là bạn đã tìm được một cặp. Hãy nhớ vị trí các thẻ và chơi một mình, đấu với robot hoặc thay phiên với bạn bè.',
       steps: ['Chọn cách chơi: hình ảnh, số, đấu với robot hoặc hai người.', 'Giữ ngón trỏ trên một thẻ trong giây lát để lật thẻ. Khi chơi không dùng camera, chỉ cần chạm.', 'Lật thẻ thứ hai. Nếu giống nhau, cặp thẻ là của bạn; nếu không, cả hai úp lại.', 'Tìm hết các cặp.'],
       tips: ['Khi chơi một mình, lúc đầu các thẻ được mở ra một lát, hãy nhìn kỹ.', 'Ở phần số, hãy ghép mỗi số với thẻ có đúng bấy nhiêu quả táo.', 'Hoàn thành bàn với ít lỗi sẽ được nhiều điểm hơn.', 'Khi chơi hai người, ai tìm được cặp thì được chơi tiếp.'],
+    },
+    row: {
+      name: 'Ba quân thẳng hàng', how: 'Xếp ba quân theo hàng ngang, hàng dọc hoặc đường chéo',
+      about: 'Người chơi lần lượt đặt quân lên bàn cờ chín ô. Ai xếp được ba quân thẳng hàng sẽ thắng ván. Hãy đấu với robot hoặc với bạn bè; ở kiểu quân di chuyển, mỗi người chỉ có tối đa ba quân trên bàn.',
+      steps: ['Chọn đối thủ: robot dễ, robot khó, quân di chuyển hoặc hai người.', 'Đến lượt mình, hãy giữ ngón trỏ trên một ô trống trong giây lát. Khi chơi không dùng camera, chỉ cần chạm.', 'Xếp ba quân của bạn theo hàng ngang, hàng dọc hoặc đường chéo.', 'Ai thắng ba ván trước thì kết thúc trận, tối đa năm ván.'],
+      tips: ['Nếu đối thủ có hai quân thẳng hàng, hãy chặn ô thứ ba.', 'Ô ở giữa nằm trên nhiều đường nhất, hãy nghĩ đến nó trước.', 'Ở kiểu quân di chuyển, khi đặt quân thứ tư thì quân cũ nhất biến mất. Hãy chú ý quân đang nhấp nháy.', 'Robot khó đôi khi cũng nhầm, đừng bỏ lỡ cơ hội.'],
     },
     simon: {
       name: 'Nhớ màu sắc', how: 'Lặp lại các màu theo đúng thứ tự',

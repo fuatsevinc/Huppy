@@ -63,6 +63,7 @@ export default {
       trace: 'Pars du point et suis la ligne sans lever le doigt',
       seek: 'Trouve dans la chambre le jouet de la carte et touche-le',
       pairs: 'Retourne deux cartes : si elles sont pareilles, elles sont à toi',
+      row: 'Touche une case vide et aligne trois pions',
       simon: 'Touche les couleurs dans le même ordre',
       rps: 'Touche pierre, feuille ou ciseaux',
       beat: 'Touche l’anneau quand la boule arrive',
@@ -92,6 +93,7 @@ export default {
     songs: { jingle: 'Jingle Bells', nese: 'Hymne à la joie', yildiz: 'Ah ! vous dirai-je, maman', saints: 'When the Saints', elise: 'La Lettre à Élise', turk: 'Marche turque', cancan: 'Cancan', jacques: 'Frère Jacques' },
     alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
     versions: {
+      row: { kolay: 'Robot facile', zor: 'Robot difficile', kayan: 'Pions mobiles', iki: 'À deux' },
       pairs: { resim: 'Images', sayi: 'Nombres', robot: 'Contre le robot', iki: 'À deux' },
       seek: { bul: 'Chercher', golge: 'Ombre', dolap: 'Ouvrir les portes', fener: 'Lampe de poche' },
       trace: { yol: 'Chemins', buyuk: 'ABC', kucuk: 'abc', rakam: '123' },
@@ -277,6 +279,12 @@ export default {
       about: 'Les cartes sont face cachée. Tu en retournes deux à la fois, et si elles sont pareilles, tu as trouvé une paire. Retiens où elles sont et joue seul, contre le robot ou chacun son tour avec un ami.',
       steps: ['Choisis comment jouer : images, nombres, contre le robot ou à deux.', 'Garde l’index un instant sur une carte pour la retourner. Sans caméra, il suffit de la toucher.', 'Retourne une deuxième carte. Si elles sont pareilles, la paire est à toi, sinon elles se retournent.', 'Trouve toutes les paires.'],
       tips: ['En jouant seul, tu vois toutes les cartes un court instant au début : regarde bien.', 'Dans la version nombres, associe chaque nombre à la carte qui a autant de pommes.', 'Une table finie avec peu d’erreurs rapporte plus de points.', 'À deux, celui qui trouve une paire rejoue.'],
+    },
+    row: {
+      name: 'Trois en ligne', how: 'Aligne trois pions en ligne, en colonne ou en diagonale',
+      about: 'Chacun pose un pion à son tour sur un plateau de neuf cases. Celui qui en aligne trois gagne la manche. Joue contre le robot ou avec un ami ; avec les pions mobiles, personne n’en a plus de trois sur le plateau.',
+      steps: ['Choisis ton adversaire : robot facile, robot difficile, pions mobiles ou à deux.', 'Quand c’est ton tour, garde l’index un instant sur une case vide. Sans caméra, il suffit de la toucher.', 'Aligne trois de tes pions en ligne, en colonne ou en diagonale.', 'Le premier à gagner trois manches termine la partie, en cinq manches au plus.'],
+      tips: ['Si ton adversaire a deux pions alignés, bloque la troisième case.', 'La case du milieu fait partie du plus grand nombre de lignes : pense-y d’abord.', 'Avec les pions mobiles, le quatrième fait partir ton plus ancien. Surveille le pion qui clignote.', 'Même le robot difficile se trompe parfois : saisis ta chance.'],
     },
     simon: {
       name: 'Mémoire des couleurs', how: 'Répète les couleurs dans le même ordre',

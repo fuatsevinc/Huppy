@@ -63,6 +63,7 @@ export default {
       trace: 'Parti dal punto e segui la linea senza alzare il dito',
       seek: 'Trova nella stanza il giocattolo della carta e toccalo',
       pairs: 'Gira due carte: se sono uguali, sono tue',
+      row: 'Tocca una casella vuota e metti tre pedine in fila',
       simon: 'Tocca i colori nello stesso ordine',
       rps: 'Tocca sasso, carta o forbici',
       beat: 'Tocca l’anello quando arriva la pallina',
@@ -92,6 +93,7 @@ export default {
     songs: { jingle: 'Jingle Bells', nese: 'Inno alla gioia', yildiz: 'Brilla, brilla la stellina', saints: 'When the Saints', elise: 'Per Elisa', turk: 'Marcia turca', cancan: 'Can-can', jacques: 'Fra Martino' },
     alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
     versions: {
+      row: { kolay: 'Robot facile', zor: 'Robot difficile', kayan: 'Pedine mobili', iki: 'In due' },
       pairs: { resim: 'Figure', sayi: 'Numeri', robot: 'Contro il robot', iki: 'In due' },
       seek: { bul: 'Cerca', golge: 'Dall’ombra', dolap: 'Apri le ante', fener: 'Torcia' },
       trace: { yol: 'Percorsi', buyuk: 'ABC', kucuk: 'abc', rakam: '123' },
@@ -277,6 +279,12 @@ export default {
       about: 'Le carte sono coperte. Ne giri due alla volta e, se sono uguali, hai trovato una coppia. Ricorda dove si trovano e gioca da solo, contro il robot o a turno con un amico.',
       steps: ['Scegli come giocare: figure, numeri, contro il robot o in due.', 'Tieni l’indice per un momento su una carta per girarla. Senza fotocamera basta toccarla.', 'Gira una seconda carta. Se sono uguali, la coppia è tua, altrimenti si coprono di nuovo.', 'Trova tutte le coppie.'],
       tips: ['Da solo, all’inizio vedi per un attimo tutte le carte: guarda bene.', 'Nella versione numeri, abbina ogni numero alla carta con altrettante mele.', 'Finire un tavolo con pochi errori dà più punti.', 'In due, chi trova una coppia gioca ancora.'],
+    },
+    row: {
+      name: 'Tre in fila', how: 'Allinea tre pedine in riga, in colonna o in diagonale',
+      about: 'A turno si mette una pedina su un tabellone di nove caselle. Chi ne allinea tre vince il turno. Gioca contro il robot o con un amico; con le pedine mobili nessuno ne ha più di tre sul tabellone.',
+      steps: ['Scegli l’avversario: robot facile, robot difficile, pedine mobili o in due.', 'Quando tocca a te, tieni l’indice per un momento su una casella vuota. Senza fotocamera basta toccarla.', 'Allinea tre delle tue pedine in riga, in colonna o in diagonale.', 'Chi vince tre turni chiude la partita; i turni sono al massimo cinque.'],
+      tips: ['Se l’avversario ne ha due in fila, blocca la terza casella.', 'La casella al centro fa parte di più file: pensaci per prima.', 'Con le pedine mobili, la quarta toglie la più vecchia. Attento a quella che lampeggia.', 'Anche il robot difficile ogni tanto sbaglia: approfittane.'],
     },
     simon: {
       name: 'Memoria dei colori', how: 'Ripeti i colori nello stesso ordine',
