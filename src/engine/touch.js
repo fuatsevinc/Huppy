@@ -4,9 +4,9 @@ import { handAt } from './hand.js';
 const TAU = Math.PI * 2, clamp = (v, a, b) => Math.min(b, Math.max(a, v)), RPS = { taş: 'point', kağıt: 'open', makas: 'scissors' };
 
 // Kamerasız oynanan oyunlar. Fuat'ın kararı: her oyun kamerasız da oynanır, yeni oyun bu listeye de eklenir (testi var).
-export const TOUCH = new Set(['catch', 'pop', 'slice', 'ball', 'mole', 'pong', 'simon', 'rps', 'beat', 'drums', 'piano', 'wave', 'kick', 'keeper', 'dodge', 'fight', 'foam', 'sax', 'trumpet', 'guitar', 'violin', 'pose', 'free', 'shapes', 'slime']);
+export const TOUCH = new Set(['catch', 'pop', 'slice', 'ball', 'mole', 'pong', 'simon', 'rps', 'beat', 'drums', 'piano', 'wave', 'kick', 'keeper', 'dodge', 'fight', 'foam', 'sax', 'trumpet', 'guitar', 'violin', 'pose', 'free', 'shapes', 'slime', 'aim']);
 // Farenin basmadan da el sayıldığı oyunlar. Ötekilerde tıklamak gerekir, yoksa üstünden geçmek vuruş olurdu.
-const HOVER = new Set(['catch', 'slice', 'ball', 'pong', 'kick', 'keeper', 'foam']);
+const HOVER = new Set(['catch', 'aim', 'slice', 'ball', 'pong', 'kick', 'keeper', 'foam']);
 const ARROWS = { ArrowUp: [0, -1], ArrowDown: [0, 1], ArrowLeft: [-1, 0], ArrowRight: [1, 0], w: [0, -1], s: [0, 1], a: [-1, 0], d: [1, 0] };
 // Sayı tuşlarıyla doğrudan vurulan yerler.
 const spots = g => ({ simon: () => g.pads(), mole: () => g.holes().map(h => ({ x: h.x, y: h.y - h.r * .5 })), piano: () => g.keys().map(k => ({ x: k.x + k.w / 2, y: k.y + k.h / 2 })), drums: () => g.drumSet(), beat: () => g.rings(), rps: () => g.choices(), shapes: () => g.board?.slots ? [...g.board.pieces, ...g.board.slots] : [], sax: () => g.touchKeys(), trumpet: () => g.touchKeys(), guitar: () => g.touchKeys(), violin: () => g.touchKeys() })[g.id]?.() || [];
@@ -28,7 +28,7 @@ export class Touch {
   // ---- klavye ve kumanda. Döndürdüğü true, tuşu oyunun kullandığını söyler.
   key(k, down, g) {
     if (k.length === 1) k = k.toLowerCase(); const arrow = ARROWS[k], hit = k === ' ' || k === 'Enter', n = '1234567890'.indexOf(k);
-    if (!down) { this.held.delete(k); if (hit && this.cur) this.cur.on = false; return !!arrow || hit; }
+    if (!down) { this.held.delete(k); if (hit && this.cur) { this.cur.tapped = this.cur.on; this.cur.on = false; } return !!arrow || hit; }
     if (arrow) { if (g.id === 'dodge' && !this.held.has(k)) this.act(...arrow); else if (g.id !== 'dodge') this.cur ||= { x: g.W / 2, y: g.H * (g.id === 'ball' || g.id === 'kick' ? .8 : .55) }; this.held.add(k); return true; }
     if (hit) { if (g.id === 'dodge') { if (!this.held.has(k)) this.act(0, -1); } else if (!this.held.has(k)) { this.cur ||= { x: g.W / 2, y: g.H * .55 }; Object.assign(this.cur, { on: true, fresh: true, track: null }); } this.held.add(k); return true; }
     if (n >= 0) { const s = spots(g)[n]; if (!s) return false; if (!this.held.has(k)) { this.held.add(k); this.taps.push({ x: s.x, y: s.y }); } return true; }
@@ -46,9 +46,12 @@ export class Touch {
   }
   hands(g, dt) {
     const U = Math.min(g.W, g.H), hs = U * .13, at = (t, x, y) => { t.l = Array.from({ length: 21 }, () => ({ x, y, z: 0 })); if (g.id === 'wave') t.l[4].x += hs; t.hs = hs; return t; };
+    // Balon atışı bırakınca olur: kalkan parmağın yeri oyuna ayrıca verilir.
+    if (g.id === 'aim') { const up = [...this.points.values(), this.cur].find(p => p?.tapped); g.shot = up ? { x: up.x, y: up.y } : null; if (up) up.tapped = false; }
     const pts = this.active(g, dt), taps = this.taps.map(p => ({ ...p, hit: true })); this.taps = [];
     // Elde tutulan çalgı el değil, basılı noktaları ister. Sayı tuşu basılı kaldıkça ses sürer.
     if (g.def.held) { const s = spots(g); g.pts = [...pts, ...taps, ...[...this.held].flatMap(k => s['1234567890'.indexOf(k)] || [])]; return []; }
+    if (g.id === 'aim') { g.pts = pts; return []; }
     if (g.id === 'rps') { for (const p of [...pts, ...taps]) if (p.hit) for (const c of g.choices()) if (Math.hypot(p.x - c.x, p.y - c.y) < c.r * 1.25) this.pick = c.n; const t = this.fist ||= {}; t.l = handAt(RPS[this.pick], g.W / 2, g.H * 2, U * .3); t.hs = U * .3; return [t]; }
     return [...pts, ...taps].map(p => {
       const t = p.track ||= { tap: p.hit }; let { x, y } = p; if (!p.hit) t.tap = false;

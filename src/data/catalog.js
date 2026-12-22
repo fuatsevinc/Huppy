@@ -6,6 +6,7 @@ import '../engine/body.js';
 import '../engine/foam.js';
 import '../engine/shapes.js';
 import '../engine/slime.js';
+import '../engine/aim.js';
 import { texts, playTexts, fill } from '../i18n/index.js';
 import { setTexts } from '../i18n/oyun.js';
 
@@ -25,6 +26,7 @@ const CONTENT = {
   fight: { slug: 'yumruk-ve-tekme', category: 'beden', color: '#2a1f4a' },
   pose: { slug: 'poz-ver', category: 'beden', color: '#b14bff' },
   pop: { slug: 'balon-patlat', category: 'hizli', color: '#1e7bff' },
+  aim: { slug: 'renkli-balon-atisi', category: 'hizli', color: '#0a7fb0' },
   catch: { slug: 'yakala', category: 'hizli', color: '#17b169' },
   slice: { slug: 'meyve-kes', category: 'hizli', color: '#7a3cff' },
   mole: { slug: 'kostebek', category: 'hizli', color: '#ff8a14' },

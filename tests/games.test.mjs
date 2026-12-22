@@ -8,6 +8,7 @@ import { handAt } from '../src/engine/hand.js';
 import { bodyAt } from '../src/engine/body.js';
 import { Touch, TOUCH } from '../src/engine/touch.js';
 import '../src/engine/handsfree.js';
+import { sameColor, loose } from '../src/engine/aim.js';
 import { LANGS, texts } from '../src/i18n/index.js';
 import { SONGS, Fingers, bend, chart, fingering } from '../src/engine/music.js';
 
@@ -258,3 +259,40 @@ test('kamerasız: poz verde elleri ve ayakları sürükleyen puan alır, dokunma
     const idle = play('pose', W, H); idle.step(60 * 60); assert.ok(idle.g.over && idle.g.score < 5, 'dokunmadan puan ' + idle.g.score);
   }
 });
+
+// ---- renkli balon atışı
+const aimer = (mode, W = 1280, H = 720) => { const g = new Game('aim', W, H, null, { touch: true, mode }), t = new Touch(), step = (n = 1) => { for (let i = 0; i < n; i++) g.update(1 / 60, t.hands(g, 1 / 60)); }; g.wait = 0; step(2); return { g, t, step }; };
+const board = (g, rows, cur, next = cur) => { Object.assign(g.board, { rows: rows.map(r => [...r].map(k => k === '.' ? null : +k)), odd: 0, miss: 0, slide: 0, cur, next }); };
+const shown = s => s.g.board.rows.map(r => r.map(k => k ?? '.').join(''));
+// Her açıyı dener, en çok balonu patlatanı atar. skill: kaçta kaçında iyi nişan aldığı.
+const shoot = (s, skill = 1) => {
+  const { g } = s, B = g.board; let best = [-1, 0]; if (Math.random() < skill) for (let a = -1.2; a <= 1.2; a += .04) { const { spot: [r, c] } = g.aimPath(a), copy = { ...B, rows: B.rows.map(q => [...q]) }; while (copy.rows.length <= r) copy.rows.push(Array(9).fill(null)); copy.rows[r][c] = B.cur; const n = sameColor(copy, r, c); if (n.length > 2) for (const [y, x] of n) copy.rows[y][x] = null; const v = n.length > 2 ? n.length + loose(copy).length * 2 : n.length / 9 - r / 99; if (v > best[0]) best = [v, a]; } else best = [0, Math.random() * 2.4 - 1.2];
+  const L = g.aimPlace().L, d = g.H * .3; tap(s, L.x + Math.sin(best[1]) * d, L.y - Math.cos(best[1]) * d); s.step(60);
+};
+test('balon atışı: üç aynı renk patlar, altında asılı kalan düşer, iki aynı renk durur', () => {
+  for (const [W, H] of [[1280, 720], [640, 1280], [1280, 640]]) {
+    const s = aimer('kolay', W, H), g = s.g; board(g, ['112200112', '2211.1221'], 0, 1); const p = s.g.aimAt(1, 4);
+    tap(s, p.x, p.y + 60); s.step(60); assert.deepEqual(shown(s), ['1122..112', '2211.1221'], `${W}x${H}`); assert.equal(g.score, 3);
+    // Tavandaki 1'e tutunan küme patlayınca altındaki 2 düşer: üç balon 3, düşen 2 puan.
+    board(g, ['1..2..2..', '1........', '2........'], 1, 1); g.queued = Array.from({ length: 480 }, (_, i) => -1.2 + i * .005).find(a => g.aimPath(a).spot.join() === '1,1'); assert.ok(g.queued !== undefined, 'boşluğa yol yok');
+    s.step(80); assert.deepEqual(shown(s), ['...2..2..'], 'asılı kalan düşmedi'); assert.equal(g.score, 3 + 3 + 2);
+    board(g, ['1........'], 2, 1); const L = g.aimPlace().L; tap(s, L.x, L.y - 300); s.step(60); assert.equal(g.board.rows[0].filter(k => k === 2).length, 1); assert.equal(g.board.miss, 1);
+  }
+});
+test('balon atışı: bütün açılarda balon boş bir göze konar, duvardan seker', () => {
+  for (const [W, H] of [[1280, 720], [640, 1280]]) for (let n = 0; n < 6; n++) { const { g } = aimer('zor', W, H), P = g.aimPlace(); for (let a = -1.25; a <= 1.25; a += .05) { const { pts, spot } = g.aimPath(a), [r, c] = spot; assert.ok(c >= 0 && c < 9 && (g.board.rows[r]?.[c] ?? null) === null); assert.ok(pts.every(p => p.x >= P.x0 + P.d / 2 - 1 && p.x <= P.x1 - P.d / 2 + 1)); const q = g.aimAt(r, c), e = pts.at(-1); assert.ok(Math.hypot(q.x - e.x, q.y - e.y) < P.d * 1.05, 'uzağa kondu'); } }
+});
+test('balon atışı: iyi oynayan bölüm geçer, rastgele atan sonunda kaybeder', () => {
+  for (const mode of ['kolay', 'orta', 'zor']) { const good = [], bad = []; for (let n = 0; n < 6; n++) { const s = aimer(mode); for (let i = 0; i < 90 && !s.g.over; i++) shoot(s); good.push([s.g.score, s.g.level]); const b = aimer(mode); for (let i = 0; i < 400 && !b.g.over; i++) shoot(b, 0); bad.push(b.g.score); assert.ok(b.g.over, mode + ' bitmedi'); } if (process.env.SCORES) { const mid = []; for (let n = 0; n < 12; n++) { const s = aimer(mode); let i = 0; for (; i < 300 && !s.g.over; i++) shoot(s, .5); mid.push([s.g.score, s.g.level, i]); } console.log(mode, JSON.stringify({ good, mid, bad })); } assert.ok(good.filter(([, l]) => l > 1).length >= 4, mode + ' ' + good); }
+});
+test('balon atışı: kamerada sabit duran parmak atar, el inince atış olmaz, duran el seri atmaz', () => {
+  const g = new Game('aim', 1280, 720, null, { mode: 'kolay' }), h = { hs: 90, l: Array.from({ length: 21 }, () => ({ x: 700, y: 300 })) }; g.wait = 0; let shots = 0; const fire = g.aimFire; g.aimFire = function () { shots++; fire.call(this); };
+  run(g, .7, [h]); assert.equal(shots, 0); run(g, .8, [h]); assert.equal(shots, 1); run(g, 1.2, [h]); assert.equal(shots, 1); run(g, 1.6, [h]); assert.equal(shots, 2);
+  h.l = h.l.map(() => ({ x: 700, y: 700 })); run(g, 4, [h]); assert.equal(shots, 2);
+});
+test('balon atışı: atıcıya dokunmak balonları değiştirir, çizgiyi geçince can gider, dönünce tahta kalır', () => {
+  const s = aimer('kolay'), g = s.g, L = g.aimPlace().L; board(g, ['111222000'], 1, 2); tap(s, L.x, L.y); assert.deepEqual([g.board.cur, g.board.next], [2, 1]); assert.equal(g.ball_ ?? null, null);
+  board(g, Array(9).fill('010101010'), 2, 2); g.board.miss = 6; tap(s, L.x, L.y - 100); s.step(60); assert.equal(g.lives, 2); assert.equal(g.board.rows.length, 5); assert.ok(!g.over);
+  const before = shown(s), b = g.turned(640, 1280, {}); assert.deepEqual(b.board.rows.map(r => r.map(k => k ?? '.').join('')), before);
+});
+test('balon atışı: klavyeyle nişan alınır ve atılır', () => { const s = aimer('kolay'), g = s.g; s.t.key('ArrowRight', true, g); s.step(20); s.t.key('ArrowRight', false, g); assert.ok(g.angle > .2, `açı ${g.angle}`); s.t.key('Enter', true, g); s.step(3); assert.equal(g.ball_ ?? null, null); s.t.key('Enter', false, g); s.step(1); assert.ok(g.ball_); });

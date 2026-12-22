@@ -56,6 +56,7 @@ export default {
     touch: {
       catch: 'Düşen meyvelere dokun, bombaya dokunma',
       pop: 'Balonlara dokun, patlat',
+      aim: 'Bas, nişan al, bırak. Alttaki balona dokununca renk değişir',
       slice: 'Parmağını meyvelerin üstünden hızla kaydır',
       ball: 'Topa alttan dokun, yere düşürme',
       mole: 'Çıkan köstebeğe dokun, kirpiye dokunma',
@@ -88,6 +89,7 @@ export default {
     modes: 'Nasıl oynayalım?', version: 'Sürüm: {name}', film: 'Videoya çekerek oyna', filmEnd: 'Videoyu bitir ve paylaş', bothHands: 'İki elini göster, çalgıyı tut', otherHand: 'Öbür elini de göster', tuneDone: 'Bravo, baştan çalabilirsin', perfect: 'Harika', good: 'Güzel',
     songs: { jingle: 'Jingle Bells', nese: 'Neşeye övgü', yildiz: 'Küçük yıldız', saints: 'When the Saints', elise: 'Für Elise', turk: 'Türk Marşı', cancan: 'Kankan', jacques: 'Frère Jacques' },
     versions: {
+      aim: { kolay: 'Kolay', orta: 'Orta', zor: 'Zor' },
       sax: { title: 'Saksafonun', alto: 'Altın', soprano: 'Gümüş, ince ses', bariton: 'Mor, kalın ses', serbest: 'Serbest çal', gercek: 'Gerçek parmaklar' },
       trumpet: { title: 'Trompetin', altin: 'Altın', gumus: 'Gümüş, yumuşak ses', kirmizi: 'Kırmızı, parlak ses', serbest: 'Serbest çal', gercek: 'Gerçek pistonlar' },
       guitar: { title: 'Çalgın', akustik: 'Akustik gitar', elektro: 'Elektro gitar', baglama: 'Bağlama', ukulele: 'Ukulele', serbest: 'Akor çal', tek: 'Telleri tek tek çal' },
@@ -142,6 +144,12 @@ export default {
       about: 'Balonlar ekranın altından yükselir, sen parmak uçlarınla dokunup patlatırsın. 45 saniyen var ve balonlar gittikçe hızlanır.',
       steps: ['Kameranın karşısına geç, ellerin görüntüde olsun.', 'Yükselen balona herhangi bir parmağının ucuyla dokun.', 'Süre bitmeden olabildiğince çok balon patlat.'],
       tips: ['Üstünde +5 yazan altın balonlar daha hızlı kaçar, önce onlara uzan.', 'Ara vermeden patlattığın her beşinci balon 3 puan ekler.', 'Beş parmağın da sayılır: elini açık tutarsan daha geniş alana yetişirsin.', 'İki elini birden kullan, ekranın bir yarısını her ele bırak.'],
+    },
+    aim: {
+      name: 'Renkli balon atışı', how: 'Parmağınla nişan al, aynı renkten üç balonu buluştur',
+      about: 'Renkli balonlar yukarıda dizilir, sen alttan bir balon daha atarsın. Aynı renkten en az üç balon yan yana gelince hepsi patlar, onlara tutunanlar da düşer.',
+      steps: ['Bir zorluk seç: kolayda üç renk, zorda beş renk vardır.', 'Parmağını kaldırıp atmak istediğin yeri göster. Çizgi, balonun nereye gideceğini gösterir.', 'Parmağını kısa süre sabit tut, halka dolunca balon atılır. Kamerasız oynarken parmağını bırakman yeter.', 'Aynı renkten üç balonu buluştur. Balonlar kesik çizgiyi geçerse bir can gider.'],
+      tips: ['Balonu yan duvardan sektirerek arkadaki boşluklara ulaşabilirsin.', 'Yukarıdaki bir kümeyi patlatırsan altında asılı kalan bütün balonlar düşer ve her biri 2 puan verir.', 'Alttaki beyaz noktalar bitince yukarıdan yeni bir sıra iner.', 'Kamerasız oynarken atıcıya dokun, sıradaki balonla yer değiştirir.', 'Her balonun üstünde ayrı bir biçim var, renkleri karıştırırsan biçimlere bak.'],
     },
     catch: {
       name: 'Yakala', how: 'Düşen meyveleri elinle yakala, bombaya dokunma',
