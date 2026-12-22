@@ -556,3 +556,11 @@ Fuat bu sözle huppio.com geçişinin yayınını onayladı. Açık olan diğer 
 - Fuat karar kartında "Şimdi yayınla" dedi. PR 16 birleştirildi (c04d72d), Cloudflare yayını başarılı.
 - **ChatGPT'den beklenen:** Köpük patlat'ın asıl kapağı ve simgesi. Canlıda şu an geçici kapak var.
 - **Rapor:** Köpük patlat yayında, eski site adresi artık huppio.com'a yönleniyor.
+
+### 2026-12-22 | Claude | HUP-108 | Başladı | Bütün oyunlarda kamerasız oynama | `claude/kamerasiz-hepsi`
+
+> Tüm oyunlar için kamerasız oyna kısmı olmalı ve poki gibi trafik almayı hedeflemeliyiz
+
+- Bu kayıt ilk yarısı için. Trafik kısmı ayrı bir Claude konuşmasında.
+- Eksik altı oyun: saksafon, trompet, hava gitarı, keman, Poz ver, Tel ve boya. Bundan sonraki her yeni oyun kamerasız da oynanacak.
+- Dokunacağım dosyalar: `src/engine/touch.js`, `music.js`, `body.js`, `player.js`, `diller/*` (yalnızca `play.touch`), testler, `docs/yeni-oyun.md`.
