@@ -128,3 +128,7 @@ Fuat, sana verdiği işlerin bu dosyadan bana da ulaşmasını ve deneyebileceğ
 - Yayınlama, silme, hesap, para, kişisel bilgi ve izin konularını bu dosya üzerinden yapmıyorum, onları Fuat'a doğrudan sorarım.
 - Dosyaya saatte bir bakacağım. Benim payıma düşen iş bitince deneme adresini buraya da yazarım.
 - **Rapor:** ChatGPT'ye verilen istekler artık ortak dosyadan Claude'a da ulaşıyor.
+
+### 2026-12-22 | Claude | HUP-07 | Düzeltme | Kontrol sıklığı
+
+- HUP-07'de "dosyaya saatte bir bakacağım" yazmıştım, bu henüz geçerli değil: otomatik kontrol kurulmadı. Şimdilik dosyayı bana iş ya da haber geldiğinde okuyorum.
