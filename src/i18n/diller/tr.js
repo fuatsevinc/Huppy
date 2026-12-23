@@ -85,6 +85,7 @@ export default {
       recycle: 'Atığı kutusuna sürükle ya da önce atığa, sonra kutuya dokun',
       words: 'Harfe dokun ya da yerine sürükle',
       sea: 'Balıkları parmağınla kaçır, sonra karttaki hazineye dokun',
+      shade: 'Nesneyi tut, kendi gölgesinin üstüne bırak',
       simon: 'Yanan renklere aynı sırayla dokun',
       rps: 'Taşa, kağıda ya da makasa dokun',
       beat: 'Top halkaya gelince halkaya dokun',
@@ -121,6 +122,7 @@ export default {
     songs: { jingle: 'Jingle Bells', nese: 'Neşeye övgü', yildiz: 'Küçük yıldız', saints: 'When the Saints', elise: 'Für Elise', turk: 'Türk Marşı', cancan: 'Kankan', jacques: 'Frère Jacques' },
     alphabet: 'ABCÇDEFGĞHIİJKLMNOÖPRSŞTUÜVYZ',
     versions: {
+      shade: { kolay: 'Kolay gölgeler: 3 yaş üstü', benzer: 'Benzer gölgeler: 5 yaş üstü', donuk: 'Dönmüş gölgeler: 7 yaş üstü' },
       sea: { koy: 'Sakin koy: 4 yaş üstü', suru: 'Balık sürüsü: 6 yaş üstü', liste: 'Kaptanın listesi: 8 yaş üstü' },
       words: { golge: 'Gölgeli harfler: 5 yaş üstü', harf: 'Harfleri sırala: 6 yaş üstü', uzun: 'Uzun kelimeler: 8 yaş üstü' },
       recycle: { iki: 'İki kutu: 4 yaş üstü', uc: 'Üç kutu: 5 yaş üstü', dort: 'Dört kutu: 7 yaş üstü' },
@@ -452,6 +454,12 @@ export default {
       about: 'Denizin dibi hazine dolu: inci, taç, sandık, altın! Ama balıklar üstlerinde yüzüyor. Elini uzat, balıklar kaçışsın; karttaki hazineyi bul. Kamerada kendini denizin içinde görürsün.',
       steps: ['Sana uygun sürümü seç. Sakin koyda balık az, sürüde çok. Kaptanın listesinde kart dört saniye sonra kapanır.', 'Üstteki karta bak: hangi hazineler aranıyor?', 'Elini balıklara yaklaştır, kaçışsınlar. Aradığın hazinenin üstünde parmağını kısa süre tut. Kamerasız oynarken önce balığa, sonra hazineye dokun.', 'Sekiz dalış var. Karttaki bütün hazineleri bulunca yeni dalış başlar.'],
       tips: ['Balıklar az sonra geri gelir, elini çabuk tut.', 'Hiç yanlış yapmadan bulursan üç puan alırsın.', 'Kaptanın listesinde hazinelerin adını yüksek sesle söyle, aklında daha iyi kalır.', 'Takılırsan soru işareti bir hazinenin yerini gösterir.'],
+    },
+    shade: {
+      name: 'Gölgenin eşi', how: 'Nesneyi kendi gölgesinin üstüne bırak',
+      about: 'Işıkların içinde gölgeler var ama sahipleri aşağıda bekliyor. Ördeği, treni ya da gitarı tut ve kendi gölgesinin üstüne bırak. Doğruysa gölge renklenir.',
+      steps: ['Sana uygun sürümü seç. Kolay sürümde üç gölge var. Benzer gölgelerde hepsi birbirine yakın, dönmüş gölgelerde ise yan yatmış ya da baş aşağı.', 'Işıkların içindeki gölgelere bak: hangisi kimin?', 'Aşağıdaki nesneyi parmaklarınla tut, gölgesinin üstüne götür. Kamerasız oynarken sürükle ya da önce nesneye, sonra gölgeye dokun.', 'Sekiz tur var. Bütün nesneler gölgesini bulunca yeni tur başlar.'],
+      tips: ['Kulaklara, kuyruğa ve kulplara bak, gölgeyi en çok onlar ele verir.', 'İki zor sürümde bir gölgenin sahibi yoktur.', 'Hiç yanlış yapmadan bitirirsen üç puan alırsın.', 'Takılırsan soru işareti bir nesnenin gölgesini gösterir.'],
     },
     simon: {
       name: 'Renk hafızası', how: 'Yanan renkleri aynı sırayla tekrarla',

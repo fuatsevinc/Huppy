@@ -83,6 +83,7 @@ export default {
       recycle: 'Arrastra el residuo a su contenedor o toca el residuo y luego el contenedor',
       words: 'Toca una letra o arrástrala a su lugar',
       sea: 'Espanta a los peces con el dedo y luego toca el tesoro de la tarjeta',
+      shade: 'Coge el objeto y suéltalo sobre su propia sombra',
       simon: 'Toca los colores en el mismo orden',
       rps: 'Toca piedra, papel o tijera',
       beat: 'Toca el aro cuando llegue la bola',
@@ -119,6 +120,7 @@ export default {
     songs: { jingle: 'Jingle Bells', nese: 'Himno de la alegría', yildiz: 'Estrellita', saints: 'When the Saints', elise: 'Para Elisa', turk: 'Marcha turca', cancan: 'Cancán', jacques: 'Frère Jacques' },
     alphabet: 'ABCDEFGHIJKLMNÑOPQRSTUVWXYZ',
     versions: {
+      shade: { kolay: 'Sombras fáciles: desde 3 años', benzer: 'Sombras parecidas: desde 5 años', donuk: 'Sombras giradas: desde 7 años' },
       sea: { koy: 'Bahía tranquila: desde 4 años', suru: 'Banco de peces: desde 6 años', liste: 'La lista del capitán: desde 8 años' },
       words: { golge: 'Letras con sombra: desde 5 años', harf: 'Ordena las letras: desde 6 años', uzun: 'Palabras largas: desde 8 años' },
       recycle: { iki: 'Dos contenedores: desde 4 años', uc: 'Tres contenedores: desde 5 años', dort: 'Cuatro contenedores: desde 7 años' },
@@ -450,6 +452,12 @@ export default {
       about: '¡El fondo del mar está lleno de tesoros: perlas, una corona, un cofre, oro! Pero los peces nadan delante. Extiende la mano, los peces salen disparados y encuentras el tesoro de la tarjeta. Con la cámara te ves a ti bajo el mar.',
       steps: ['Elige la versión que mejor te vaya. En la bahía tranquila hay pocos peces y en el banco, muchos. En la lista del capitán la tarjeta se cierra a los cuatro segundos.', 'Mira la tarjeta de arriba: ¿qué tesoros se buscan?', 'Acerca la mano a los peces y se irán. Mantén el dedo un momento sobre el tesoro. Sin cámara, toca primero el pez y luego el tesoro.', 'Hay ocho inmersiones. Cuando encuentras todo lo de la tarjeta, empieza otra.'],
       tips: ['Los peces vuelven pronto, así que date prisa.', 'Sin fallos ganas tres puntos.', 'En la lista del capitán di en voz alta el nombre de los tesoros, así los recuerdas mejor.', 'Si te atascas, el signo de interrogación muestra dónde hay un tesoro.'],
+    },
+    shade: {
+      name: '¿De quién es la sombra?', how: 'Pon cada objeto sobre su sombra',
+      about: 'En los círculos de luz hay sombras, pero sus dueños esperan abajo. Coge el pato, el tren o la guitarra y suéltalo sobre su sombra. Si acierta, la sombra se llena de color.',
+      steps: ['Elige la versión que mejor te vaya. La fácil tiene tres sombras. Las sombras parecidas son casi iguales y las giradas están tumbadas o boca abajo.', 'Mira las sombras en la luz: ¿de quién es cada una?', 'Coge un objeto con los dedos y llévalo sobre su sombra. Sin cámara, arrástralo, o toca primero el objeto y luego la sombra.', 'Hay ocho rondas. Cuando cada objeto encuentra su sombra, empieza otra.'],
+      tips: ['Fíjate en las orejas, las colas y las asas: delatan a la sombra.', 'En las dos versiones difíciles hay una sombra sin dueño.', 'Sin fallos ganas tres puntos.', 'Si te atascas, el signo de interrogación muestra la sombra correcta.'],
     },
     simon: {
       name: 'Memoria de colores', how: 'Repite los colores en el mismo orden',

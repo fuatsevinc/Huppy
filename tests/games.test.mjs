@@ -17,6 +17,7 @@ import { drawFront } from '../src/engine/hand.js';
 import { apart, newCount } from '../src/engine/count.js';
 import { jellyAt, makeThrow, path, RULES as BEAM, THROWS } from '../src/engine/beam.js';
 import { flow, wrong } from '../src/engine/circuit.js';
+import { KIN, PLAIN, SHADES, newShades } from '../src/engine/shade.js';
 import { DIVE, LOOT, newDives } from '../src/engine/sea.js';
 import { EXTRA, LONGEST, newWords, pool, WORDS } from '../src/engine/words.js';
 import { BINS, newShift, takes, WASTE, SIZE as BINSIZE } from '../src/engine/recycle.js';
@@ -1304,4 +1305,45 @@ test('su altı hazinesi: kamerada el suyun önünde, hazinelerin arkasında çiz
   globalThis.document = { createElement: () => ({ getContext: () => ctx() }) };
   try { const g = new Game('sea', 640, 1280, null, { mode: 'koy' }); g.seaDeal(0); g.sea_.t = 2; g.handsBehind = () => log.push('el'); g.seaDraw(ctx(log)); } finally { globalThis.document = old; }
   const el = log.indexOf('el'); assert.ok(el > log.lastIndexOf('deniz') && log.includes('deniz')); assert.ok(log.indexOf('resim') > el);
+});
+
+// --- Gölgenin eşi ---
+const LAMPS = Object.keys(SHADES), lamp = (mode, W = 1280, H = 720) => { const g = new Game('shade', W, H, null, { touch: true, mode }), t = new Touch(), step = (n = 1) => { for (let i = 0; i < n && !g.over; i++) g.update(1 / 60, t.hands(g, 1 / 60)); }; g.wait = 0; step(140); return { g, t, step }; };
+const ownShade = (g, o) => g.shade_.walls.findIndex(w => w.kind === o.kind), otherShade = (g, o) => g.shade_.walls.findIndex(w => w.kind !== o.kind && !g.shade_.in.has(w.kind));
+const toShade = (s, o, i) => { const { g, t, step } = s, from = { x: o.x, y: o.y }, to = g.shadeAt(i); t.press(1, from.x, from.y); step(2); for (let i = 1; i <= 8; i++) { t.move(1, from.x + (to.x - from.x) * i / 8, from.y + (to.y - from.y) * i / 8); step(); } step(4); assert.ok(g.carried(o)); t.release(1); step(30); };
+
+test('gölgenin eşi: her nesnenin gölgesi vardır, fazla gölge doğru sayıdadır, yalnız zor sürümde döner', () => {
+  assert.ok(KIN.length === 8 && KIN.every(f => new Set(f).size === 5));
+  for (const mode of LAMPS) for (let n = 0; n < 300; n++) {
+    const list = newShades(mode), M = SHADES[mode], seen = new Set(), m = `${mode} ${JSON.stringify(list)}`; assert.equal(list.length, 8);
+    for (const [i, { walls, things }] of list.entries()) { const w = walls.map(w => w.kind); assert.equal(things.length, M.n, m); assert.equal(w.length, M.n + M.extra, m); assert.equal(new Set(w).size, w.length, m); assert.equal(new Set(things).size, things.length, m); assert.ok(things.every(k => w.includes(k)), m); assert.ok(!things.every((k, i) => k === w[i]), m); assert.ok(walls.every(w => M.turn ? w.a > .5 && w.a < 5.8 : w.a === 0), m); if (mode === 'benzer') assert.ok(KIN.some(f => w.every(k => f.includes(k))), m); else if (i) assert.ok(!w.some(k => list[i - 1].walls.some(o => o.kind === k)), m); w.forEach(k => seen.add(k)); }
+    assert.ok(seen.size >= PLAIN.length, `${mode} ${seen.size}`);
+  }
+});
+
+test('gölgenin eşi: sürükleyerek sekiz tur biter, tam puan ve üç yıldız', () => {
+  for (const mode of LAMPS) for (const [W, H] of [[1280, 720], [640, 1280], [720, 960]]) {
+    const s = lamp(mode, W, H), { g, step } = s; for (let k = 0; k < 8; k++) { const S = g.shade_, m = `${mode} ${W}x${H} ${k}`; assert.equal(S.k, k, m); for (const o of [...S.things]) toShade(s, o, ownShade(g, o)); assert.ok(S.won && !S.wrong, m); step(60 * 3 + 50); }
+    assert.ok(g.over); assert.equal(g.score, 24); assert.equal(g.stars.filter(v => g.score >= v).length, 3);
+  }
+});
+
+test('gölgenin eşi: önce nesneye sonra gölgeye dokunmak yeter, yanlış ve ipucu puan düşürür', () => {
+  let s = lamp('kolay'), S = s.g.shade_, o = S.things[1], h = s.g.shadeAt(ownShade(s.g, o)); tap(s, h.x, h.y); s.step(3); assert.equal(S.in.size + S.wrong, 0); tap(s, o.x, o.y); s.step(3); assert.equal(s.g.chosen, o); tap(s, h.x, h.y); s.step(3); assert.ok(S.in.has(o.kind));
+  o = S.things[0]; toShade(s, o, otherShade(s.g, o)); assert.equal(S.wrong, 1); s.step(60); assert.ok(Math.hypot(o.x - o.hx, o.y - o.hy) < 3); for (const q of [...S.things]) toShade(s, q, ownShade(s.g, q)); assert.equal(s.g.score, 2);
+  s = lamp('donuk'); S = s.g.shade_; h = s.g.shadePlace().hint; tap(s, h.x, h.y); s.step(2); assert.equal(S.hints, 1); assert.equal(S.walls[S.glow.i].kind, S.glow.t.kind); for (const q of [...S.things]) toShade(s, q, ownShade(s.g, q)); assert.equal(s.g.score, 1);
+});
+
+test('gölgenin eşi: ışıklar, nesneler, robot ve düğme ekrana sığar, birbirine binmez', () => {
+  for (const mode of LAMPS) for (const [W, H] of [[1280, 720], [1280, 640], [1280, 590], [640, 1280], [720, 1280], [720, 960], [960, 720]]) {
+    const g = new Game('shade', W, H, null, { touch: true, mode }); g.shadeDeal(0); const P = g.shadePlace(), S = g.shade_, m = `${mode} ${W}x${H}`, T = P.tray, half = T.gap * (SHADES[mode].n - 1) / 2 + T.r * 1.45, all = S.walls.map((_, i) => g.shadeAt(i)); assert.ok(P.s > g.U * .2, `${m} ${P.s / g.U}`);
+    all.forEach((h, i) => { assert.ok(h.x - h.s / 2 >= 0 && h.x + h.s / 2 <= W && h.y - h.s / 2 > P.chips.y && h.y + h.s / 2 < T.y - T.r * 1.1, `${m} ${i}`); for (const o of all.slice(i + 1)) assert.ok(Math.hypot(h.x - o.x, h.y - o.y) >= h.s, m); if (W > H) assert.ok(h.x + h.s / 2 < W * .73 || h.y - h.s / 2 > H * .28, `${m} sürüm yazısı`); }); assert.ok(half <= W / 2 && T.gap > T.r * 2, m);
+    if (W > H) assert.ok(P.hint.x - P.hint.r > W / 2 + half && P.bot.x + P.bot.s * .4 < W / 2 - half && T.y + T.r * 1.1 < H * .895, m); else assert.ok(P.hint.y - P.hint.r > T.y + T.r && P.bot.y - P.bot.s * .5 > T.y + T.r, m);
+  }
+});
+
+test('gölgenin eşi: kamerada gölgenin üstüne gelince yerleşir, yanlışta bekleyince döner; ekran dönünce oyun sürer', () => {
+  const g = new Game('shade', 1280, 720, null, { mode: 'kolay' }), h = { hs: 90, l: [] }, pose = p => { h.l = Array.from({ length: 21 }, (_, i) => ({ x: p.x + (i % 4 - 1.5) * 40, y: p.y + (i === 0 ? 100 : i >= 8 ? -80 : 0) })); h.l[8] = { ...p }; h.l[4] = { x: p.x - 90, y: p.y + 40 }; }, go = n => { for (let i = 0; i < n; i++) g.update(1 / 60, [h]); };
+  pose({ x: 60, y: 60 }); g.wait = 0; go(100); const S = g.shade_, bring = (o, i, wait) => { const from = { x: o.hx, y: o.hy }, to = g.shadeAt(i); pose({ x: 60, y: 60 }); go(40); pose(from); go(20); assert.ok(g.carried(o)); for (let i = 1; i <= 20; i++) { pose({ x: from.x + (to.x - from.x) * i / 20, y: from.y + (to.y - from.y) * i / 20 }); go(1); } go(wait); };
+  const [a, b, c] = [...S.things]; bring(a, otherShade(g, a), 85); assert.equal(S.wrong, 1); bring(a, ownShade(g, a), 25); assert.ok(S.in.has(a.kind)); assert.equal(g.turned(390, 844).shade_, S); bring(b, ownShade(g, b), 25); bring(c, ownShade(g, c), 25); assert.ok(S.won); assert.equal(g.score, 2);
 });

@@ -83,6 +83,7 @@ export default {
       recycle: 'Drag the waste to its bin, or tap the waste and then the bin',
       words: 'Tap a letter or drag it into place',
       sea: 'Shoo the fish with your finger, then tap the treasure on the card',
+      shade: 'Pick up the object and drop it on its own shadow',
       simon: 'Tap the colors in the same order',
       rps: 'Tap rock, paper or scissors',
       beat: 'Tap the ring when the ball reaches it',
@@ -119,6 +120,7 @@ export default {
     songs: { jingle: 'Jingle Bells', nese: 'Ode to Joy', yildiz: 'Twinkle, Twinkle, Little Star', saints: 'When the Saints', elise: 'Für Elise', turk: 'Turkish March', cancan: 'Can-can', jacques: 'Frère Jacques' },
     alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
     versions: {
+      shade: { kolay: 'Easy shadows: 3 and up', benzer: 'Similar shadows: 5 and up', donuk: 'Turned shadows: 7 and up' },
       sea: { koy: 'Calm bay: 4 and up', suru: 'School of fish: 6 and up', liste: 'The captain’s list: 8 and up' },
       words: { golge: 'Shadow letters: 5 and up', harf: 'Order the letters: 6 and up', uzun: 'Long words: 8 and up' },
       recycle: { iki: 'Two bins: 4 and up', uc: 'Three bins: 5 and up', dort: 'Four bins: 7 and up' },
@@ -450,6 +452,12 @@ export default {
       about: 'The bottom of the sea is full of treasure: pearls, a crown, a chest, gold! But fish are swimming in front of it. Reach out, watch the fish dart away and find the treasure on the card. With the camera you see yourself under the sea.',
       steps: ['Choose the version that suits you. There are few fish in the calm bay and many in the school. In the captain’s list the card closes after four seconds.', 'Look at the card at the top: which treasures are wanted?', 'Bring your hand close to the fish and they dart away. Hold your finger over the treasure for a moment. Without a camera, tap the fish first and then the treasure.', 'There are eight dives. When you have found everything on the card, a new dive starts.'],
       tips: ['The fish soon come back, so be quick.', 'You get three points if you make no mistake.', 'In the captain’s list, say the names of the treasures aloud. It helps you remember them.', 'If you are stuck, the question mark shows where a treasure is.'],
+    },
+    shade: {
+      name: 'Shadow match', how: 'Drop each object on its own shadow',
+      about: 'There are shadows in the spotlights, but their owners are waiting below. Pick up the duck, the train or the guitar and drop it on its own shadow. If it fits, the shadow fills with colour.',
+      steps: ['Choose the version that suits you. The easy one has three shadows. Similar shadows look alike, and turned shadows lie on their side or upside down.', 'Look at the shadows in the lights: whose is whose?', 'Pick up an object with your fingers and move it over its shadow. Without a camera, drag it, or tap the object first and then the shadow.', 'There are eight rounds. When every object has found its shadow, a new round starts.'],
+      tips: ['Look at ears, tails and handles. They give a shadow away.', 'In the two harder versions one shadow has no owner.', 'You get three points if you make no mistake.', 'If you are stuck, the question mark shows where an object belongs.'],
     },
     simon: {
       name: 'Colour memory', how: 'Repeat the colours in the same order',
