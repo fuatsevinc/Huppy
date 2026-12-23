@@ -669,7 +669,8 @@ test('ışık pası: her el kendi yarısını oynatır, tuşlar iki oyuncuya ayr
 });
 
 test('ışık pası: robot arkadaş yakalar ve yollar, bütün ekran soldaki oyuncunundur', () => {
-  let got = 0, all = 0; for (let i = 0; i < 6; i++) { const s = passer('robot'), { g, t, step } = s; let n = 0; while (!g.over && n++ < 60 * 200) { const L = g.beam_, P = g.beamPlace(); if (n < 2) t.press(1, 1000, 300); if (!L.end) t.move(1, 1000, P.y + P.h * (L.phase === 'hold' && !L.from ? L.star.from : L.from && L.phase === 'fly' ? path(L.cur, L.y0, 1) : L.sub[0].to)); step(); } assert.ok(g.over); got += g.beam_.done.filter(Boolean).length; all += THROWS; } assert.ok(got / all > .6, `yakalanan ${got}/${all}`);
+  // Denizanaları çıkarılır: bu oyuncu onlardan kaçmaz, kaç halkanın çarpacağı şansa kalırdı.
+  let got = 0, all = 0; for (let i = 0; i < 6; i++) { const s = passer('robot'), { g, t, step } = s; let n = 0; while (!g.over && n++ < 60 * 200) { const L = g.beam_, P = g.beamPlace(); L.jelly = []; if (n < 2) t.press(1, 1000, 300); if (!L.end) t.move(1, 1000, P.y + P.h * (L.phase === 'hold' && !L.from ? L.star.from : L.from && L.phase === 'fly' ? path(L.cur, L.y0, 1) : L.sub[0].to)); step(); } assert.ok(g.over); got += g.beam_.done.filter(Boolean).length; all += THROWS; } assert.equal(got, all, 'robot hiç geç kalmaz');
 });
 
 test('ışık pası: denizanasına çarpan halka söner, sıra yine karşıya geçer', () => { const { g, step } = passer('zor'), L = g.beam_; L.jelly = [{ u: .5, w: 0, p: 0 }]; L.cur = { amp: 0, drift: 0 }; L.star.y = 0; step(60 * 3); assert.equal(L.hit || L.done[0] === false, true); step(90); assert.equal(L.done[0], false); assert.equal(L.from, 1); assert.equal(g.score, 0); });
