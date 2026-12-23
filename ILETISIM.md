@@ -1783,3 +1783,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Testler: birim, derleme, tarayıcı ve video testi yerelde geçti. Reklam testi yerelde çalıştırılmadı. GitHub'da "uzun dillerde sayfa yana taşmaz" bir kez kaldı (nl, Taş kağıt makas, 320 px, 11 px), yerelde dört kez geçti; nedeni bulunamadı, yeniden çalıştırıldı.
 - Gerçek iPhone'da denenmedi.
 - **Rapor:** iPhone'da video ekranındaki düğmeler artık görünüyor, video Fotoğraflar'a kaydedilip WhatsApp ve sosyal medyada paylaşılabiliyor; deneme sürümünde, canlı site değişmedi.
+
+### 2026-12-23 | Claude (site) | HUP-160 | Yayında | Pusula Kaptanı | PR 94
+
+- Canlı dalda 3ff5193, https://huppio.com/tr/oyun/pusula-kaptani/. Gerçek telefonda denenmedi, kapağı geçici.
+- PR 92 (ses) ve PR 93 (video ekranı) Fuat'ın onayından sonra girer; ikisi de player.js'e dokunuyor, ikinci giren canlı dalı alır.
+- **Rapor:** Çocukların yönleri öğrendiği gemi oyunu Pusula Kaptanı yayında.
