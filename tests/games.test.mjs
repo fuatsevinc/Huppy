@@ -17,6 +17,7 @@ import { drawFront } from '../src/engine/hand.js';
 import { apart, newCount } from '../src/engine/count.js';
 import { jellyAt, makeThrow, path, RULES as BEAM, THROWS } from '../src/engine/beam.js';
 import { flow, wrong } from '../src/engine/circuit.js';
+import { DIVE, LOOT, newDives } from '../src/engine/sea.js';
 import { EXTRA, LONGEST, newWords, pool, WORDS } from '../src/engine/words.js';
 import { BINS, newShift, takes, WASTE, SIZE as BINSIZE } from '../src/engine/recycle.js';
 import { CLASH, HOMES, newVillage, SIZE } from '../src/engine/homes.js';
@@ -1253,4 +1254,47 @@ test('kelime kur: kamerada harf yerinin üstünde durunca oturur, yanlış yerde
   const g = new Game('words', 1280, 720, null, { mode: 'harf' }), h = { hs: 90, l: [] }, pose = p => { h.l = Array.from({ length: 21 }, (_, i) => ({ x: p.x + (i % 4 - 1.5) * 40, y: p.y + (i === 0 ? 100 : i >= 8 ? -80 : 0) })); h.l[8] = { ...p }; h.l[4] = { x: p.x - 90, y: p.y + 40 }; }, go = n => { for (let i = 0; i < n; i++) g.update(1 / 60, [h]); };
   pose({ x: 60, y: 60 }); g.wait = 0; go(100); const S = g.words_, bring = (o, i, wait) => { const from = { x: o.hx, y: o.hy }, to = g.wordsAt(i); pose({ x: 60, y: 60 }); go(60); pose(from); go(56); assert.ok(g.carried(o)); for (let i = 1; i <= 20; i++) { pose({ x: from.x + (to.x - from.x) * i / 20, y: from.y + (to.y - from.y) * i / 20 }); go(1); } go(wait); };
   const w = wrongTile(g); bring(w, 0, 85); assert.equal(S.wrong, 1); const o = nextTile(g); bring(o, 0, 30); assert.ok(S.set[0]); assert.equal(g.turned(390, 844).words_, S); while (!S.won) { const o = nextTile(g); bring(o, g.wordsNext(), 30); } assert.equal(g.score, 2);
+});
+
+// --- Su altı hazinesi ---
+const SEAS = Object.keys(DIVE), dive = (mode, W = 1280, H = 720) => { const g = new Game('sea', W, H, null, { touch: true, mode }), t = new Touch(), step = (n = 1) => { for (let i = 0; i < n && !g.over; i++) g.update(1 / 60, t.hands(g, 1 / 60)); }; g.wait = 0; step(240); return { g, t, step }; };
+const loot = (g, yes) => { const S = g.sea_; return S.loot.findIndex((k, i) => S.want.includes(k) === yes && !S.got.has(i)); };
+// Balık varsa önce onu kaçırır, sonra hazineye dokunur.
+const fetchLoot = (s, i) => { const { g, step } = s, S = g.sea_, a = g.seaAt(i); for (let n = 0; n < 6 && !S.got.has(i); n++) { tap(s, a.x, a.y); step(26); } };
+
+test('su altı hazinesi: aranan hazineler denizdedir, tekrar etmez, hepsi sırayla aranır', () => {
+  for (const mode of SEAS) for (let n = 0; n < 200; n++) {
+    const list = newDives(mode), seen = new Set(), M = DIVE[mode]; assert.equal(list.length, 8);
+    for (const [i, { want, loot }] of list.entries()) { const m = `${mode} ${want} / ${loot}`; assert.equal(want.length, M.want, m); assert.equal(loot.length, M.n, m); assert.equal(new Set(loot).size, M.n, m); assert.ok(want.every(k => loot.includes(k)), m); if (i) assert.ok(!want.some(k => list[i - 1].want.includes(k)), m); want.forEach(k => seen.add(k)); }
+    assert.equal(seen.size, LOOT.length, mode);
+  }
+});
+
+test('su altı hazinesi: balıklar kaçırılıp hazineler bulununca sekiz dalış biter, tam puan ve üç yıldız', () => {
+  for (const mode of SEAS) for (const [W, H] of [[1280, 720], [640, 1280], [720, 960]]) {
+    const s = dive(mode, W, H), { g, step } = s; for (let k = 0; k < 8; k++) { const S = g.sea_, m = `${mode} ${W}x${H} ${k}`; assert.equal(S.k, k, m); while (!S.won) { const i = loot(g, true); fetchLoot(s, i); assert.ok(S.got.has(i), m); } assert.equal(S.wrong, 0, m); step(300); }
+    assert.ok(g.over); assert.equal(g.score, 24); assert.equal(g.stars.filter(v => g.score >= v).length, 3);
+  }
+});
+
+test('su altı hazinesi: balığın altındaki hazineye dokunmak yalnızca balığı kaçırır, balık sonra döner', () => {
+  const s = dive('suru'), { g, step } = s, S = g.sea_, i = S.loot.findIndex((k, i) => !S.want.includes(k) && g.seaHidden(i)); assert.ok(i >= 0, 'örtülü hazine yok'); const a = g.seaAt(i); tap(s, a.x, a.y); step(20); assert.equal(S.wrong, 0); assert.ok(!g.seaHidden(i)); step(420); assert.ok(g.seaHidden(i));
+});
+
+test('su altı hazinesi: yanlış hazine ve ipucu puan düşürür', () => {
+  let s = dive('koy'), S = s.g.sea_; const i = loot(s.g, false), a = s.g.seaAt(i); for (let n = 0; n < 6 && !S.wrong; n++) { tap(s, a.x, a.y); s.step(26); } assert.equal(S.wrong, 1); while (!S.won) fetchLoot(s, loot(s.g, true)); assert.equal(s.g.score, 2);
+  s = dive('liste'); S = s.g.sea_; s.step(200); assert.equal(S.peek, 0); const h = s.g.seaPlace().hint; tap(s, h.x, h.y); s.step(2); assert.equal(S.hints, 1); assert.ok(S.peek > 2 && S.want.includes(S.loot[S.glow.i])); while (!S.won) fetchLoot(s, loot(s.g, true)); assert.equal(s.g.score, 1);
+});
+
+test('su altı hazinesi: hazineler, kart, robot ve düğme ekrana sığar, birbirine binmez', () => {
+  for (const mode of SEAS) for (const [W, H] of [[1280, 720], [1280, 640], [1280, 590], [640, 1280], [720, 1280], [720, 960], [960, 720]]) {
+    const g = new Game('sea', W, H, null, { touch: true, mode }); g.seaDeal(0); const P = g.seaPlace(), S = g.sea_, m = `${mode} ${W}x${H}`, all = S.loot.map((_, i) => g.seaAt(i)), cb = P.card.y + P.card.s * .62; assert.ok(P.r > g.U * .055, `${m} ${P.r / g.U}`); assert.ok(P.card.y - P.card.s * .62 > P.chips.y + g.U * .014, `${m} kart`);
+    all.forEach((a, i) => { assert.ok(a.x - a.r >= 0 && a.x + a.r <= W && a.y - a.r > cb, `${m} ${i} üst`); for (const o of all.slice(i + 1)) assert.ok(Math.hypot(a.x - o.x, a.y - o.y) > a.r * 2.02, `${m} biniyor`); assert.ok(Math.hypot(a.x - P.hint.x, a.y - P.hint.y) > a.r + P.hint.r * 1.2, `${m} ipucu`); assert.ok(a.x - a.r > P.bot.x + P.bot.s * .4 || a.y + a.r < P.bot.y - P.bot.s * .45, `${m} robot`); if (W > H) assert.ok(a.y + a.r < H * .875 && (a.x < W * .7 || a.y - a.r > H * .3), `${m} düğmeler`); });
+  }
+});
+
+test('su altı hazinesi: kamerada el balıkları kaçırır, parmak durunca hazine alınır; ekran dönünce oyun sürer', () => {
+  const g = new Game('sea', 1280, 720, null, { mode: 'suru' }), h = { hs: 90, l: [] }, pose = p => { h.l = Array.from({ length: 21 }, (_, i) => ({ x: p.x + (i % 4 - 1.5) * 40, y: p.y + (i === 0 ? 100 : i >= 8 ? -80 : 0) })); h.l[8] = { ...p }; }, go = n => { for (let i = 0; i < n; i++) g.update(1 / 60, [h]); };
+  pose({ x: 640, y: -200 }); g.wait = 0; go(240); const S = g.sea_; for (const i of S.loot.keys()) { pose(g.seaAt(i)); go(4); } assert.equal(S.wrong + S.got.size, 0, 'geçerken seçti');
+  while (!S.won) { const i = loot(g, true); pose({ x: 640, y: -200 }); go(20); pose(g.seaAt(i)); go(75); assert.ok(S.got.has(i)); assert.equal(g.turned(390, 844).sea_, S); } assert.equal(S.wrong, 0); assert.equal(g.score, 3);
 });

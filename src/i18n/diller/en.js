@@ -82,6 +82,7 @@ export default {
       homes: 'Drag the animal to its home, or tap its home',
       recycle: 'Drag the waste to its bin, or tap the waste and then the bin',
       words: 'Tap a letter or drag it into place',
+      sea: 'Shoo the fish with your finger, then tap the treasure on the card',
       simon: 'Tap the colors in the same order',
       rps: 'Tap rock, paper or scissors',
       beat: 'Tap the ring when the ball reaches it',
@@ -118,6 +119,7 @@ export default {
     songs: { jingle: 'Jingle Bells', nese: 'Ode to Joy', yildiz: 'Twinkle, Twinkle, Little Star', saints: 'When the Saints', elise: 'Für Elise', turk: 'Turkish March', cancan: 'Can-can', jacques: 'Frère Jacques' },
     alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
     versions: {
+      sea: { koy: 'Calm bay: 4 and up', suru: 'School of fish: 6 and up', liste: 'The captain’s list: 8 and up' },
       words: { golge: 'Shadow letters: 5 and up', harf: 'Order the letters: 6 and up', uzun: 'Long words: 8 and up' },
       recycle: { iki: 'Two bins: 4 and up', uc: 'Three bins: 5 and up', dort: 'Four bins: 7 and up' },
       homes: { minik: 'Two homes: 2 and up', uclu: 'Three homes: 3 and up', dortlu: 'Four homes: 4 and up' },
@@ -442,6 +444,12 @@ export default {
       about: 'There is a picture on the card and a jumble of letters below it. Pick up a letter with your hand and put it in the right place. When the last letter is in, the word jumps and the picture celebrates. Good for new readers and for older children too.',
       steps: ['Choose the version that suits you. In the first one, the empty places show the shadow of the letters.', 'Look at the picture and say its name. Find the first letter and put it in the first place.', 'Without a camera, just tap a letter and it goes to the next place. You can drag it too.', 'There are eight words. In the last version two letters are extra, so do not be fooled.'],
       tips: ['Say the word slowly, sound by sound: what do you hear?', 'You get three points if you spell it without a mistake.', 'Read the finished word aloud together.', 'If you are stuck, the question mark shows the next letter.'],
+    },
+    sea: {
+      name: 'Underwater treasure', how: 'Shoo the fish and find the hidden treasure',
+      about: 'The bottom of the sea is full of treasure: pearls, a crown, a chest, gold! But fish are swimming in front of it. Reach out, watch the fish dart away and find the treasure on the card. With the camera you see yourself under the sea.',
+      steps: ['Choose the version that suits you. There are few fish in the calm bay and many in the school. In the captain’s list the card closes after four seconds.', 'Look at the card at the top: which treasures are wanted?', 'Bring your hand close to the fish and they dart away. Hold your finger over the treasure for a moment. Without a camera, tap the fish first and then the treasure.', 'There are eight dives. When you have found everything on the card, a new dive starts.'],
+      tips: ['The fish soon come back, so be quick.', 'You get three points if you make no mistake.', 'In the captain’s list, say the names of the treasures aloud. It helps you remember them.', 'If you are stuck, the question mark shows where a treasure is.'],
     },
     simon: {
       name: 'Colour memory', how: 'Repeat the colours in the same order',

@@ -82,6 +82,7 @@ export default {
       homes: 'Arraste o animal até a casa dele ou toque na casa',
       recycle: 'Arraste o lixo até a lixeira ou toque no lixo e depois na lixeira',
       words: 'Toque em uma letra ou arraste até o lugar dela',
+      sea: 'Espante os peixes com o dedo e depois toque no tesouro do cartão',
       simon: 'Toque nas cores na mesma ordem',
       rps: 'Toque em pedra, papel ou tesoura',
       beat: 'Toque no anel quando a bola chegar',
@@ -118,6 +119,7 @@ export default {
     songs: { jingle: 'Jingle Bells', nese: 'Ode à Alegria', yildiz: 'Brilha, brilha, estrelinha', saints: 'When the Saints', elise: 'Für Elise', turk: 'Marcha turca', cancan: 'Cancã', jacques: 'Frère Jacques' },
     alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
     versions: {
+      sea: { koy: 'Baía calma: a partir de 4', suru: 'Cardume: a partir de 6', liste: 'A lista do capitão: a partir de 8' },
       words: { golge: 'Letras com sombra: a partir de 5', harf: 'Ordene as letras: a partir de 6', uzun: 'Palavras longas: a partir de 8' },
       recycle: { iki: 'Duas lixeiras: a partir de 4', uc: 'Três lixeiras: a partir de 5', dort: 'Quatro lixeiras: a partir de 7' },
       homes: { minik: 'Duas casas: a partir de 2', uclu: 'Três casas: a partir de 3', dortlu: 'Quatro casas: a partir de 4' },
@@ -442,6 +444,12 @@ export default {
       about: 'No cartão há uma figura e embaixo as letras estão misturadas. Pegue uma letra com a mão e coloque no lugar certo. Com a última letra, a palavra pula e a figura comemora. Para quem está começando a ler e também para os maiores.',
       steps: ['Escolha a versão que combina com você. Na primeira, a sombra das letras aparece nos lugares vazios.', 'Olhe a figura e diga o nome dela. Ache a primeira letra e coloque no primeiro lugar.', 'Sem câmera, basta tocar em uma letra: ela vai para o próximo lugar. Você também pode arrastar.', 'São oito palavras. Na última versão há duas letras a mais, não se deixe enganar.'],
       tips: ['Diga a palavra devagar, som por som: o que você ouve?', 'Escrevendo sem erro você ganha três pontos.', 'Leiam juntos em voz alta a palavra pronta.', 'Se travar, o ponto de interrogação mostra a próxima letra.'],
+    },
+    sea: {
+      name: 'Tesouro no fundo do mar', how: 'Espante os peixes e ache o tesouro escondido',
+      about: 'O fundo do mar está cheio de tesouros: pérolas, uma coroa, um baú, ouro! Mas os peixes nadam na frente. Estenda a mão, os peixes fogem e você acha o tesouro do cartão. Com a câmera, você se vê debaixo d’água.',
+      steps: ['Escolha a versão que combina com você. Na baía calma há poucos peixes, no cardume há muitos. Na lista do capitão o cartão fecha depois de quatro segundos.', 'Olhe o cartão no alto: quais tesouros estão sendo procurados?', 'Aproxime a mão dos peixes e eles fogem. Segure o dedo um instante sobre o tesouro. Sem câmera, toque primeiro no peixe e depois no tesouro.', 'São oito mergulhos. Quando você acha tudo o que está no cartão, começa outro.'],
+      tips: ['Os peixes voltam logo, então seja rápido.', 'Sem nenhum erro você ganha três pontos.', 'Na lista do capitão, diga em voz alta o nome dos tesouros, assim você lembra melhor.', 'Se travar, o ponto de interrogação mostra onde há um tesouro.'],
     },
     simon: {
       name: 'Memória das cores', how: 'Repita as cores na mesma ordem',
