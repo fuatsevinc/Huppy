@@ -84,6 +84,7 @@ export default {
       words: 'Tocca una lettera o trascinala al suo posto',
       sea: 'Fai scappare i pesci con il dito, poi tocca il tesoro della carta',
       shade: 'Prendi l’oggetto e lascialo sulla sua ombra',
+      brick: 'Trascina la barra e manda la palla nel tunnel',
       simon: 'Tocca i colori nello stesso ordine',
       rps: 'Tocca sasso, carta o forbici',
       beat: 'Tocca l’anello quando arriva la pallina',
@@ -121,6 +122,7 @@ export default {
     alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
     versions: {
       shade: { kolay: 'Ombre facili: da 3 anni', benzer: 'Ombre simili: da 5 anni', donuk: 'Ombre girate: da 7 anni' },
+      brick: { kolay: 'Facile: da 5 anni', usta: 'Esperto: tunnel stretti' },
       sea: { koy: 'Baia calma: da 4 anni', suru: 'Banco di pesci: da 6 anni', liste: 'La lista del capitano: da 8 anni' },
       words: { golge: 'Lettere in ombra: da 5 anni', harf: 'Ordina le lettere: da 6 anni', uzun: 'Parole lunghe: da 8 anni' },
       recycle: { iki: 'Due bidoni: da 4 anni', uc: 'Tre bidoni: da 5 anni', dort: 'Quattro bidoni: da 7 anni' },
@@ -392,6 +394,12 @@ export default {
       about: 'Il robot ordina la pizza, ma scrive l’ordine con una frazione. Porta nel piatto quella quantità e suona il campanello. Nella versione facile vedi anche il disegno della frazione. Con le frazioni uguali ottieni metà da una pizza tagliata in quattro o in otto. Con la somma unisci due frazioni. Con le fette miste le fette hanno grandezze diverse.',
       steps: ['Scegli la versione adatta a te.', 'Afferra una fetta con le dita e apri la mano sopra il piatto. Senza fotocamera trascinala o toccala una volta.', 'Quando il piatto è pronto, suona il campanello. Con la fotocamera tieni il dito un attimo sul campanello.', 'Se l’ordine è giusto arriva il successivo. Ce ne sono otto.'],
       tips: ['Il numero in basso dice in quante parti uguali è divisa la pizza, quello in alto quante ne servono.', 'Prima pensa, poi suona: al primo tentativo prendi tre punti.', 'Troppa pizza? Togli una fetta dal piatto.', 'Se non sai andare avanti, il punto interrogativo mostra fin dove riempire il piatto, ma toglie punti.'],
+    },
+    brick: {
+      name: 'Tunnel di mattoni', how: 'Fai passare la palla nel tunnel e rompi tutti i mattoni',
+      about: 'Centinaia di mattoncini stanno dietro muri grigi. Con la tua barra manda la palla nel tunnel stretto. Quando è dentro, rimbalza tra i mattoni e li fa cadere.',
+      steps: ['Scegli una versione. In quella facile la barra è larga e la palla è lenta. Per gli esperti i tunnel sono stretti e i guardiani sono grandi.', 'Muovi la mano a destra e a sinistra e la barra rossa ti segue. Senza fotocamera usa il dito, il mouse o le frecce.', 'Mentre la palla aspetta sulla barra, mettiti sotto il tunnel. Quando l’anello è pieno, la palla parte verso l’alto.', 'Ci sono sei livelli. Quando restano pochi mattoni, cadono da soli e inizia il livello successivo.'],
+      tips: ['Con il bordo della barra la palla va di lato, con il centro va in alto.', 'Il mattone dorato con la stella trasforma una palla in tre.', 'Il guardiano rosso va avanti e indietro. Se la palla lo tocca, rimbalza.', 'Con più palle puoi perderne una. Perdi una vita solo quando cade l’ultima.'],
     },
     sling: {
       name: 'La fionda dei robot', how: 'Tieni il robot, tira indietro, apri le dita',

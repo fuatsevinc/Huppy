@@ -18,6 +18,7 @@ import { apart, newCount } from '../src/engine/count.js';
 import { jellyAt, makeThrow, path, RULES as BEAM, THROWS } from '../src/engine/beam.js';
 import { flow, wrong } from '../src/engine/circuit.js';
 import { KIN, PLAIN, SHADES, newShades } from '../src/engine/shade.js';
+import { BRICK, COLS, LEVELS as BRICKS, ROWS, RULES as BRICKING, WALL, readLevel } from '../src/engine/brick.js';
 import { DIVE, LOOT, newDives } from '../src/engine/sea.js';
 import { EXTRA, LONGEST, newWords, pool, WORDS } from '../src/engine/words.js';
 import { BINS, newShift, takes, WASTE, SIZE as BINSIZE } from '../src/engine/recycle.js';
@@ -1387,4 +1388,50 @@ test('gölgenin eşi: kamerada gölgenin üstüne gelince yerleşir, yanlışta 
   const g = new Game('shade', 1280, 720, null, { mode: 'kolay' }), h = { hs: 90, l: [] }, pose = p => { h.l = Array.from({ length: 21 }, (_, i) => ({ x: p.x + (i % 4 - 1.5) * 40, y: p.y + (i === 0 ? 100 : i >= 8 ? -80 : 0) })); h.l[8] = { ...p }; h.l[4] = { x: p.x - 90, y: p.y + 40 }; }, go = n => { for (let i = 0; i < n; i++) g.update(1 / 60, [h]); };
   pose({ x: 60, y: 60 }); g.wait = 0; go(100); const S = g.shade_, bring = (o, i, wait) => { const from = { x: o.hx, y: o.hy }, to = g.shadeAt(i); pose({ x: 60, y: 60 }); go(40); pose(from); go(20); assert.ok(g.carried(o)); for (let i = 1; i <= 20; i++) { pose({ x: from.x + (to.x - from.x) * i / 20, y: from.y + (to.y - from.y) * i / 20 }); go(1); } go(wait); };
   const [a, b, c] = [...S.things]; bring(a, otherShade(g, a), 85); assert.equal(S.wrong, 1); bring(a, ownShade(g, a), 25); assert.ok(S.in.has(a.kind)); assert.equal(g.turned(390, 844).shade_, S); bring(b, ownShade(g, b), 25); bring(c, ownShade(g, c), 25); assert.ok(S.won); assert.equal(g.score, 2);
+});
+
+// --- Tuğla tüneli ---
+const wallGame = (mode, W = 1280, H = 720) => { const g = new Game('brick', W, H, null, { touch: true, mode }); g.wait = 0; g.update(1 / 60, []); return g; };
+const putPad = (g, u) => { const P = g.brickPlace(); return [{ l: Array.from({ length: 21 }, () => ({ x: P.x + u * P.s, y: g.H * .9 })), hs: 50 }]; };
+
+test('tuğla tüneli: her bölümde ağız vardır ve top bütün tuğlalara ulaşabilir', () => {
+  for (let k = 0; k < BRICKS.length; k++) {
+    const L = readLevel(k), seen = new Set(), q = []; assert.ok(L.mouths.length && L.mouths.every(m => m.half >= 1.5), `${k}`); assert.ok(L.gold.length >= 3);
+    // Topun eni bir kareye sığar ama rahat geçsin diye en az iki kare genişlik aranır.
+    const free = (x, y) => [[0, 0], [1, 0], [0, 1], [1, 1]].every(([a, b]) => x + a < COLS && y + b < ROWS && L.g[(y + b) * COLS + x + a] !== WALL);
+    for (const m of L.mouths) q.push([Math.floor(m.x - .5), ROWS - 2]); while (q.length) { const [x, y] = q.pop(), i = y * COLS + x; if (x < 0 || y < 0 || seen.has(i) || !free(x, y)) continue; seen.add(i); q.push([x + 1, y], [x - 1, y], [x, y + 1], [x, y - 1]); }
+    L.g.forEach((v, i) => { if (v >= BRICK) assert.ok([i, i - 1, i - COLS, i - COLS - 1].some(j => seen.has(j)), `bölüm ${k}, kare ${i % COLS},${i / COLS | 0}`); });
+    for (const o of L.guards) for (let y = o.y; y < o.y + o.h; y++) for (let x = o.x; x < o.x + o.w; x++) assert.equal(L.g[y * COLS + x], 0, `bölüm ${k} bekçi`);
+  }
+  for (const M of Object.values(BRICKING)) assert.equal(M.plan.length, 6);
+});
+
+test('tuğla tüneli: topu izleyen oyuncu bütün bölümleri bitirir, üç yıldız alır; top duvarın içine girmez', () => {
+  for (const [mode, W, H] of [['kolay', 1280, 720], ['kolay', 390, 844], ['usta', 1280, 720]]) {
+    const g = wallGame(mode, W, H); g.lives = 99; let off = 0;
+    while (!g.over && g.t < 1500) {
+      const S = g.brick_, b = S.balls.filter(b => b.vy > 0).sort((a, b) => b.y - a.y)[0]; if (Math.random() < .03) off = Math.random() * 4 - 2; g.update(1 / 60, putPad(g, b ? b.x + off : S.mouths[0].x));
+      for (const b of S.balls) { assert.ok(b.x > 0 && b.x < COLS && b.y > 0, `${mode} ${b.x} ${b.y}`); if (b.y < ROWS) assert.notEqual(S.g[Math.floor(b.y) * COLS + Math.floor(b.x)], WALL, `${mode} bölüm ${S.k}`); }
+    }
+    assert.ok(g.over, `${mode} bitmedi`); assert.equal(g.stars.filter(v => g.score >= v).length, 3); assert.equal(g.score, g.stars[2]);
+  }
+});
+
+test('tuğla tüneli: top düşünce can gider, yeni top gelir; kaçırmaya devam edince oyun biter', () => {
+  const g = wallGame('usta'); let n = 3; while (!g.over && g.t < 300) { const b = g.brick_.balls[0]; g.update(1 / 60, putPad(g, b && !b.held && b.x > COLS / 2 ? 0 : COLS)); if (g.lives < n) { n = g.lives; if (!g.over) { assert.equal(g.brick_.balls.length, 1); assert.ok(g.brick_.balls[0].held); } } } assert.ok(g.over); assert.equal(n, 0);
+});
+
+test('tuğla tüneli: altın tuğla topu üçe çıkarır; kolayda biten bölüm can verir', () => {
+  const g = wallGame('kolay'), S = g.brick_, o = S.gold[0], left = S.left, b = S.balls[0]; g.brickCrack(o.y * COLS + o.x + 1, Object.assign(b, { held: false, vx: 10, vy: -20 })); assert.equal(S.balls.length, 3); assert.equal(S.left, left - 4); assert.equal(g.score, 4);
+  g.lives = 1; S.g.forEach((v, i) => { if (v >= BRICK && S.left > S.total * .1) g.brickCrack(i, null); }); for (let i = 0; i < 90; i++) g.update(1 / 60, []); assert.equal(g.lives, 2); assert.equal(S.left, 0); for (let i = 0; i < 120; i++) g.update(1 / 60, []); assert.equal(g.brick_.at, 1);
+});
+
+test('tuğla tüneli: parmak, fare ve ok tuşları çubuğu götürür; ekran dönünce bölüm sürer', () => {
+  const g = new Game('brick', 1280, 720, null, { touch: true, mode: 'kolay' }), t = new Touch(), step = n => { for (let i = 0; i < n; i++) g.update(1 / 60, t.hands(g, 1 / 60)); }; g.wait = 0; step(2); const P = g.brickPlace(), S = g.brick_;
+  t.press(1, P.x + 10 * P.s, 600); step(40); assert.ok(Math.abs(S.pad.x - 10) < .5); t.release(1); step(2); t.move(2, P.x + 25 * P.s, 500, true); step(40); assert.ok(Math.abs(S.pad.x - 25) < .5); t.key('ArrowLeft', true, g); step(20); assert.ok(S.pad.x < 18); t.key('ArrowLeft', false, g);
+  const r = g.turned(390, 844); assert.equal(r.brick_, S);
+});
+
+test('tuğla tüneli: tahta ve çubuk ekrana sığar', () => {
+  for (const [W, H] of [[1280, 720], [1280, 640], [1280, 590], [640, 1280], [720, 1280], [390, 844], [720, 960], [960, 720]]) { const g = wallGame('kolay', W, H), P = g.brickPlace(), m = `${W}x${H}`; assert.ok(P.x >= 0 && P.x + P.w <= W, m); assert.ok(P.y > 0 && P.y + (P.pad + 1) * P.s <= H * (H > W ? .915 : .89), m); if (W > H) assert.ok(P.x + P.w <= W * .73 && P.x > g.U * .23, m); else assert.ok(P.y > g.U * .22, m); }
 });

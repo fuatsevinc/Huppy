@@ -84,6 +84,7 @@ export default {
       words: 'Tap a letter or drag it into place',
       sea: 'Shoo the fish with your finger, then tap the treasure on the card',
       shade: 'Pick up the object and drop it on its own shadow',
+      brick: 'Drag the paddle left and right and send the ball into the tunnel',
       simon: 'Tap the colors in the same order',
       rps: 'Tap rock, paper or scissors',
       beat: 'Tap the ring when the ball reaches it',
@@ -121,6 +122,7 @@ export default {
     alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
     versions: {
       shade: { kolay: 'Easy shadows: 3 and up', benzer: 'Similar shadows: 5 and up', donuk: 'Turned shadows: 7 and up' },
+      brick: { kolay: 'Easy: 5 and up', usta: 'Master: narrow tunnels' },
       sea: { koy: 'Calm bay: 4 and up', suru: 'School of fish: 6 and up', liste: 'The captain’s list: 8 and up' },
       words: { golge: 'Shadow letters: 5 and up', harf: 'Order the letters: 6 and up', uzun: 'Long words: 8 and up' },
       recycle: { iki: 'Two bins: 4 and up', uc: 'Three bins: 5 and up', dort: 'Four bins: 7 and up' },
@@ -392,6 +394,12 @@ export default {
       about: 'The robot orders pizza, but writes the order as a fraction. Move that much pizza to the plate and ring the bell. The easy version also shows a picture of the fraction. With equal fractions you make a half from a pizza cut into four or eight. With adding you join two fractions. With mixed slices every slice can be a different size.',
       steps: ['Choose the version that suits you.', 'Grab a slice with your fingers and open your hand above the plate. Without a camera, drag it or tap the slice once.', 'When the plate is ready, ring the bell. With the camera, hold your finger over the bell for a moment.', 'If the order is right, the next one comes. There are eight orders.'],
       tips: ['The bottom number says how many equal parts the pizza has, the top number says how many are wanted.', 'Think first, then ring: getting it right the first time gives three points.', 'Too much? Take a slice back off the plate.', 'If you are stuck, the question mark shows how far the plate should be filled, but it costs points.'],
+    },
+    brick: {
+      name: 'Brick tunnel', how: 'Send the ball through the tunnel and break all the bricks',
+      about: 'Hundreds of little bricks sit behind grey walls. Use your paddle to send the ball into the narrow tunnel. Once it is inside, it bounces around and brings the bricks down.',
+      steps: ['Choose a version. In the easy one the paddle is wide and the ball is slow. For masters the tunnels are narrow and the gate guards are big.', 'Move your hand left and right and the red paddle follows. Without a camera, use your finger, the mouse or the arrow keys.', 'While the ball waits on the paddle, move under the tunnel. When the ring is full, the ball shoots up.', 'There are six levels. When most of the bricks are gone, the rest fall by themselves and the next level starts.'],
+      tips: ['Hit the ball with the edge of the paddle to send it sideways, or with the middle to send it up.', 'A golden brick with a star turns one ball into three.', 'The red gate guard moves back and forth. If the ball hits it, it bounces back.', 'With several balls in play you can drop one. You only lose a life when the last one falls.'],
     },
     sling: {
       name: 'Robot slingshot', how: 'Hold the robot, pull back, open your fingers',
