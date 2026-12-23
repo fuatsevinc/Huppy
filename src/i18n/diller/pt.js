@@ -87,6 +87,7 @@ export default {
       maze: 'Toque numa peça para girar e ligue a sua casa à sua lanterna',
       brick: 'Arraste a barra para os lados e mande a bola para o túnel',
       compass: 'Toque no leme quando a agulha apontar para a boia',
+      puppet: 'Toque na mão que forma o animal do cartão e depois leve o animal até a comida',
       simon: 'Toque nas cores na mesma ordem',
       rps: 'Toque em pedra, papel ou tesoura',
       beat: 'Toque no anel quando a bola chegar',
@@ -124,6 +125,7 @@ export default {
     compass: ['N', 'L', 'S', 'O'],
     alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
     versions: {
+      puppet: { kolay: 'Sombras fáceis: a partir de 4', usta: 'Mestre das sombras: a partir de 6', dizi: 'Sequência de sombras: a partir de 7' },
       compass: { kolay: 'Sozinho: a partir de 7', robot: 'Corrida contra o robô: a partir de 9', iki: 'Dois jogadores' },
       maze: { kolay: 'Robô fácil: a partir de 7', zor: 'Robô difícil: a partir de 9', iki: 'Dois jogadores' },
       shade: { kolay: 'Sombras fáceis: a partir de 3', benzer: 'Sombras parecidas: a partir de 5', donuk: 'Sombras giradas: a partir de 7' },
@@ -483,6 +485,12 @@ export default {
       about: 'O seu barco precisa passar por três boias em ordem. A agulha da bússola gira. Assim que ela apontar para a próxima boia, aperte o leme e o barco navega para lá. Jogue sozinho, contra o robô ou com um amigo.',
       steps: ['Escolha a versão: sozinho, corrida contra o robô ou dois jogadores.', 'Encontre a boia que brilha no mapa. Em que direção ela está a partir do seu barco? N é norte, L é leste, S é sul e O é oeste.', 'Quando a agulha apontar para lá, leve o dedo até o leme. Tire o dedo antes da próxima tentativa. Sem câmera, toque no leme ou aperte a barra de espaço.', 'Sozinho, complete três mapas. Na corrida, quem passa primeiro pelas três boias ganha o mapa, e com dois mapas se ganha a corrida.'],
       tips: ['As letras na borda do mapa são as mesmas da bússola.', 'Se você for para o lado errado, o barco volta e a bússola mostra a direção certa em amarelo.', 'Na corrida, quanto mais certa a direção, mais estrelas você ganha. No empate, vence quem tem mais estrelas.', 'Espere a agulha sem pressa: ela passa de novo pela mesma direção.'],
+    },
+    puppet: {
+      name: 'Teatro de sombras', how: 'Faça animais de sombra com a mão e dê vida a eles',
+      about: 'A lâmpada está acesa e a sua mão virou uma sombra na parede. Com os dedos, faça um coelho, um pássaro, um ouriço, um cachorro ou uma girafa. Se você mantiver a forma certa, a sombra ganha vida e segue a sua mão. Leve-a até o que ela gosta.',
+      steps: ['Escolha a versão: sombras fáceis, mestre das sombras ou sequência de sombras.', 'Levante dois dedos para o coelho, abra a mão para o pássaro e feche o punho para o ouriço. A girafa é um dedo só. Para o cachorro, vire a mão de lado com o polegar para cima.', 'Mantenha a forma até o anel ficar cheio. Quando o animal ganhar vida, mova a mão e leve-o até a comida ou a bola. Sem câmera, toque na imagem da mão certa e guie o animal com o dedo.', 'Na sequência de sombras, veja os animais em ordem e depois faça na mesma ordem.'],
+      tips: ['Mostre bem a mão para a câmera e deixe os dedos separados.', 'No mestre das sombras, a imagem da mão aparece um pouco depois. Faça a forma antes para ganhar mais pontos.', 'Se errar na sequência, os animais aparecem de novo desde o começo.', 'Joguem em família: um diz o animal, o outro faz a sombra.'],
     },
     simon: {
       name: 'Memória das cores', how: 'Repita as cores na mesma ordem',

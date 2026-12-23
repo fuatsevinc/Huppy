@@ -87,6 +87,7 @@ export default {
       maze: 'Tap a tile to turn it and build a path from your home to your lantern',
       brick: 'Drag the paddle left and right and send the ball into the tunnel',
       compass: 'Tap the wheel when the needle points to the buoy',
+      puppet: 'Tap the hand that makes the animal on the card, then lead the animal to its food',
       simon: 'Tap the colors in the same order',
       rps: 'Tap rock, paper or scissors',
       beat: 'Tap the ring when the ball reaches it',
@@ -124,6 +125,7 @@ export default {
     compass: ['N', 'E', 'S', 'W'],
     alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
     versions: {
+      puppet: { kolay: 'Easy shadows: 4 and up', usta: 'Shadow master: 6 and up', dizi: 'Shadow sequence: 7 and up' },
       compass: { kolay: 'Solo: 7 and up', robot: 'Race the robot: 9 and up', iki: 'Two players' },
       maze: { kolay: 'Easy robot: 7 and up', zor: 'Hard robot: 9 and up', iki: 'Two players' },
       shade: { kolay: 'Easy shadows: 3 and up', benzer: 'Similar shadows: 5 and up', donuk: 'Turned shadows: 7 and up' },
@@ -483,6 +485,12 @@ export default {
       about: 'Your boat has to pass three buoys in order. The compass needle keeps turning. The moment it points towards the next buoy, hit the wheel and the boat sails that way. Play alone, against the robot or with a friend.',
       steps: ['Choose a version: solo, race the robot or two players.', 'Find the glowing buoy on the map. Which way is it from your boat? N is north, E is east, S is south and W is west.', 'When the needle points that way, move your finger onto the wheel. Take it off again before the next go. Without a camera, tap the wheel or press the space bar.', 'Solo, finish three maps. In a race, whoever passes three buoys first wins the map, and two maps win the race.'],
       tips: ['The letters around the map match the letters on the compass.', 'If you sail the wrong way, the boat comes back and the compass shows the right direction in yellow.', 'In a race, the closer your aim, the more stars you get. In a tie, more stars win.', 'Wait for the needle, no need to rush: it comes round to the same direction again.'],
+    },
+    puppet: {
+      name: 'Shadow Puppets', how: 'Make shadow animals with your hand and bring them to life',
+      about: 'The lamp is on and your hand is a shadow on the wall. Use your fingers to make a rabbit, a bird, a hedgehog, a dog or a giraffe. Hold the right shape and the shadow comes to life and follows your hand. Lead it to the thing it loves.',
+      steps: ['Choose a version: easy shadows, shadow master or shadow sequence.', 'Raise two fingers for the rabbit, open your hand for the bird, make a fist for the hedgehog. The giraffe is one finger. For the dog, turn your hand sideways with the thumb up.', 'Hold the shape until the ring is full. When the animal comes to life, move your hand and lead it to its food or its ball. Without a camera, tap the right hand picture, then lead the animal with your finger.', 'In the shadow sequence, watch the animals in order, then make them in the same order.'],
+      tips: ['Show your hand clearly to the camera and keep your fingers apart.', 'In shadow master the hand picture appears a little later. Make the shape before that for more points.', 'If you slip up in the sequence, the animals are shown again from the start.', 'Play as a family: one says the animal, the other makes its shadow.'],
     },
     simon: {
       name: 'Colour memory', how: 'Repeat the colours in the same order',

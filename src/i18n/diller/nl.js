@@ -87,6 +87,7 @@ export default {
       maze: 'Tik op een tegel om hem te draaien en maak een pad van je huis naar je lantaarn',
       brick: 'Sleep de plank heen en weer en stuur de bal de tunnel in',
       compass: 'Tik op het stuurwiel als de naald naar de boei wijst',
+      puppet: 'Tik op de hand die het dier op de kaart maakt en breng het dier dan naar zijn eten',
       simon: 'Tik de kleuren in dezelfde volgorde aan',
       rps: 'Tik op steen, papier of schaar',
       beat: 'Tik op de ring als de bal er is',
@@ -124,6 +125,7 @@ export default {
     compass: ['N', 'O', 'Z', 'W'],
     alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
     versions: {
+      puppet: { kolay: 'Makkelijke schaduwen: vanaf 4', usta: 'Schaduwmeester: vanaf 6', dizi: 'Schaduwreeks: vanaf 7' },
       compass: { kolay: 'Alleen: vanaf 7', robot: 'Race tegen de robot: vanaf 9', iki: 'Met z’n tweeën' },
       maze: { kolay: 'Makkelijke robot: vanaf 7', zor: 'Moeilijke robot: vanaf 9', iki: 'Met z’n tweeën' },
       shade: { kolay: 'Makkelijke schaduwen: vanaf 3', benzer: 'Schaduwen die op elkaar lijken: vanaf 5', donuk: 'Gedraaide schaduwen: vanaf 7' },
@@ -483,6 +485,12 @@ export default {
       about: 'Je boot moet op volgorde langs drie boeien. De kompasnaald draait rond. Wijst hij naar de volgende boei, druk dan op het stuurwiel en de boot vaart die kant op. Speel alleen, tegen de robot of met een vriend.',
       steps: ['Kies de versie: alleen, race tegen de robot of met z’n tweeën.', 'Zoek de boei die oplicht op de kaart. In welke richting ligt hij vanaf je boot? N is noord, O oost, Z zuid en W west.', 'Wijst de naald die kant op, beweeg je vinger dan naar het stuurwiel. Haal hem weg voor de volgende beurt. Zonder camera tik je op het stuurwiel of druk je op de spatiebalk.', 'Alleen maak je drie kaarten af. In de race wint wie als eerste langs drie boeien is de kaart, en met twee kaarten win je de race.'],
       tips: ['De letters langs de kaart zijn dezelfde als op het kompas.', 'Vaar je de verkeerde kant op, dan komt de boot terug en toont het kompas de goede richting in geel.', 'In de race krijg je meer sterren als je preciezer mikt. Bij gelijkspel winnen de meeste sterren.', 'Wacht rustig op de naald, hij komt weer langs dezelfde richting.'],
+    },
+    puppet: {
+      name: 'Schaduwdieren', how: 'Maak schaduwdieren met je hand en breng ze tot leven',
+      about: 'De lamp is aan en je hand is een schaduw op de muur. Maak met je vingers een konijn, een vogel, een egel, een hond of een giraf. Houd de goede vorm vast en de schaduw komt tot leven en volgt je hand. Breng hem naar wat hij lekker of leuk vindt.',
+      steps: ['Kies de versie: makkelijke schaduwen, schaduwmeester of schaduwreeks.', 'Steek twee vingers op voor het konijn, open je hand voor de vogel, maak een vuist voor de egel. De giraf is één vinger. Draai voor de hond je hand opzij met je duim omhoog.', 'Houd de vorm vast tot de ring vol is. Komt het dier tot leven, beweeg dan je hand en breng het naar zijn eten of zijn bal. Zonder camera tik je op het goede handplaatje en leid je het dier met je vinger.', 'Bij de schaduwreeks kijk je naar de dieren op volgorde en maak je ze daarna in dezelfde volgorde.'],
+      tips: ['Laat je hand duidelijk aan de camera zien en houd je vingers uit elkaar.', 'Bij schaduwmeester verschijnt het handplaatje iets later. Ben je sneller, dan krijg je meer punten.', 'Maak je een fout in de reeks, dan worden de dieren opnieuw getoond.', 'Speel met het gezin: de een noemt het dier, de ander maakt de schaduw.'],
     },
     simon: {
       name: 'Kleuren onthouden', how: 'Herhaal de kleuren in dezelfde volgorde',

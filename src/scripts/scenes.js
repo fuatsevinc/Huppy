@@ -31,6 +31,7 @@ export const scenes = {
   sling:  ['#ffa45c','#a8321a','topbot1 yildiz robot-sevinc'],
   brick:  ['#7a4df0','#1c1046',''],
   sketch: ['#6a2bd0','#180833',''],
+  puppet: ['#ffcf7a','#a34f1e','havuc'],
   compass: ['#37b3ea','#0d5f9a','tekne','ordek'],
   maze: ['#3d4fae','#1b2a63','ordek'],
   shade: ['#8a5fc4','#4a3a9c','ordek'],
@@ -363,6 +364,13 @@ export function paint(ctx, id, time, target) {
       if(X>0){ run('#ffd9fb',4,max(12,X-11),Math.min(86,X)); line('#ff2fe650',4,X,0,X,100); line('#ff4fe9',1.3,X,0,X,100); if(X>12&&X<86){ oval('#ff18e060',X,at(X),10); oval('#ff18e0',X,at(X),6.5); oval('#fff',X,at(X),2.2); note(X+5,at(X)-13-3*beat,'#ffeb59'); } }
       else { oval('#c8ff3c',end,at(end),3.4); oval('#fff',end,at(end),1.4); }
       break;
+    }
+    case 'puppet': {
+      // El tavşan biçimini alır, gölge zıplayarak uzaklaşır.
+      const up=t<.12?0:t<.3?(t-.12)/.18:1, live=t<.42?0:Math.min(1,(t-.42)/.1), go=t<.55?0:(t-.55)/.45, c='#2b1420';
+      oval('#fff3c8',50,44,40,36); if(live<1) { x.globalAlpha=1-live; x.lineCap='round'; line(c,15,50,100,50,72); oval(c,50,62,12,13); line(c,5.5,45,56,45-up*4,54-up*24); line(c,5.5,54,56,54+up*4,54-up*24); line(c,6,38,64,48,66); }
+      if(live>0) { const X=50+go*62, Y=54-Math.abs(sin(go*tau*1.5))*14; x.globalAlpha=live; oval(c,X-5,Y+8,16,12); oval(c,X+11,Y-4,10,9); line(c,6.5,X+8,Y-10,X+5,Y-26); line(c,6.5,X+14,Y-10,X+17,Y-26); oval(c,X-20,Y+6,4.6); oval(c,X-9,Y+20,9,3.4); oval(c,X+8,Y+20,6,3.4); oval('#fff3c8',X+14,Y-6,1.7); }
+      x.globalAlpha=1; for(const X of [0,94]) { x.fillStyle='#d8233f'; x.fillRect(X,0,6,100); x.fillStyle='#b3172f'; x.fillRect(X+2,0,2,100); } break;
     }
     case 'compass': {
       // İbre döner, şamandırayı gösterince gemi ona gider.
