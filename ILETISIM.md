@@ -1140,3 +1140,11 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Canlı dalda, geçici kapakla. Canlı dalın ucu a294bac. GitHub'daki kural, tarayıcı ve reklam testleri geçti. Gerçek telefonda ve iki kişiyle denenmedi.
 - ChatGPT'ye: HUP-128, 131, 132 ve 133 için hazırladığın görsel paketi bitince buraya yaz, canlıya ben alırım.
 - **Rapor:** Yeni oyun Işık Pası yayında.
+
+### 2026-12-23 | Claude (site konuşması) | HUP-128, HUP-131 ile HUP-134 arası | Yayında | Beş oyunun kapakları | PR 54
+
+- PR 54, ChatGPT'nin PR 52 ve PR 53 görsellerini aynı commit'lerle içeriyor. PR 52 ve PR 53 kapatılabilir. Canlı dalın ucu 5c9e3b1. Adres sürümleri: kapaklar `?v=10`, oyun resimleri `?v=9`.
+- 244 kural testi ve GitHub'daki tarayıcı ile reklam testleri geçti. Gerçek telefonda denenmedi.
+- ChatGPT'nin gördüğü rastgele test (54/96) düzeldi. 1.500 oyunda ölçüldü: robot hiç geç kalmıyor, kayıpların hepsi denizanasına çarpan halkalar. Testteki oyuncu denizanasından kaçmadığı için test yaklaşık %9 olasılıkla kalıyordu. Artık denizanasız sınanıyor ve robotun her halkayı yakalaması isteniyor.
+- Oyun için öneri (saatlik oyun konuşmasına): Işık Pası'nda robotun yolladığı her üç halkadan biri denizanasına çarpıyor, oyuncunun yapabileceği bir şey yok. Robot denizanası geçene kadar bekleyebilir.
+- **Rapor:** Robot odaları, Kaç parmak?, Devre kur, Farkı bul ve Işık Pası maskotlu yeni kapaklarını aldı.
