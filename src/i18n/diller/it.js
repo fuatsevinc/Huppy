@@ -108,7 +108,7 @@ export default {
     watch: 'Guarda', turn: 'Tocca a te', rewatch: 'Guarda ancora', bravo: 'Ottimo!',
     rpsCount: ['Sasso', 'Carta', 'Forbici', 'Mostra!'], rpsResult: ['Pareggio', 'Hai vinto!', 'Hai perso'], rpsHand: 'Mostra la mano', you: 'Tu', computer: 'Computer',
     bodyLost: 'Non ti vedo, torna davanti', bodyFront: 'Mettiti davanti alla fotocamera', bodyFeet: 'Vai indietro, mostra i piedi', bodyHead: 'Vai indietro, mostra la testa', bodyRight: 'Un po’ a destra', bodyLeft: 'Un po’ a sinistra', bodyNear: 'Avvicinati un po’', bodyGood: 'Perfetto, resta così',
-    robots: 'Acchiappa i robot!',
+    robots: 'Acchiappa i robot!', roomsRule: ['Un robot per riga, colonna e colore', 'I robot non possono toccarsi'],
     slingTips: { ku: 'Pizzica ancora in volo: si divide in tre', kr: 'Pizzica ancora in volo: accelera', tu: 'Tocca in volo: si divide in tre', tr: 'Tocca in volo: accelera' }, slingAgain: 'Riprova!',
     xrayParts: ['Pollice', 'Indice', 'Medio', 'Anulare', 'Mignolo', 'Polso', 'Palmo'], xrayOnly: 'Nella finestra si veda solo questo: {part}', xrayHa: 'Ah ah ah!', xrayNote: 'È un disegno, non una vera radiografia',
     xrayTasks: { el: 'Metti una mano intera nella finestra', kafa: 'Metti una testa nella finestra', gozler: 'Solo gli occhi nella finestra, la bocca fuori', disler: 'Solo i denti nella finestra, gli occhi fuori', agiz: 'Spalanca la bocca dentro la finestra', elkafa: 'Una testa e una mano nella stessa finestra', kafalar: 'Due teste in una sola finestra', gulus: 'Spalancate tutti la bocca in una finestra' },

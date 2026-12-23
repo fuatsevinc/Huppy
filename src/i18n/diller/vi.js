@@ -108,7 +108,7 @@ export default {
     watch: 'Hãy xem', turn: 'Đến lượt bạn', rewatch: 'Xem lại nhé', bravo: 'Giỏi lắm!',
     rpsCount: ['Búa', 'Bao', 'Kéo', 'Ra tay!'], rpsResult: ['Hòa', 'Bạn thắng!', 'Bạn thua'], rpsHand: 'Đưa tay ra', you: 'Bạn', computer: 'Máy tính',
     bodyLost: 'Không thấy bạn, hãy quay lại', bodyFront: 'Đứng trước camera', bodyFeet: 'Lùi lại để thấy bàn chân', bodyHead: 'Lùi lại để thấy đầu', bodyRight: 'Sang phải một chút', bodyLeft: 'Sang trái một chút', bodyNear: 'Lại gần một chút', bodyGood: 'Tốt lắm, đứng yên đó',
-    robots: 'Bắt robot nào!',
+    robots: 'Bắt robot nào!', roomsRule: ['Mỗi hàng, cột và màu chỉ có một robot', 'Các robot không được chạm nhau'],
     slingTips: { ku: 'Chụm tay lần nữa khi đang bay: tách làm ba', kr: 'Chụm tay lần nữa khi đang bay: tăng tốc', tu: 'Chạm khi đang bay: tách làm ba', tr: 'Chạm khi đang bay: tăng tốc' }, slingAgain: 'Thử lại nhé!',
     xrayParts: ['Ngón cái', 'Ngón trỏ', 'Ngón giữa', 'Ngón áp út', 'Ngón út', 'Cổ tay', 'Lòng bàn tay'], xrayOnly: 'Chỉ để thấy phần này trong cửa sổ: {part}', xrayHa: 'Ha ha ha!', xrayNote: 'Đây là hình vẽ, không phải ảnh X-quang thật',
     xrayTasks: { el: 'Đưa cả bàn tay vào cửa sổ', kafa: 'Đưa một cái đầu vào cửa sổ', gozler: 'Chỉ để thấy mắt, miệng ở ngoài', disler: 'Chỉ để thấy răng, mắt ở ngoài', agiz: 'Há miệng thật to trong cửa sổ', elkafa: 'Một cái đầu và một bàn tay trong cùng cửa sổ', kafalar: 'Hai cái đầu trong một cửa sổ', gulus: 'Mọi người cùng há miệng thật to trong cửa sổ' },
