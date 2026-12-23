@@ -2,6 +2,7 @@
 import { THREE, V, G, at, ball, lathe, tube, bar, slab, box, blob, cap, egg, mat, texture, globe, render, cv, STUDIO, TAU, rand, reseed, lerp } from './kit.js';
 import { ANIMALS } from './animals.js';
 import { WASTE_ART } from './waste.js';
+import { SEA_ART } from './sea.js';
 import { hand, person } from './people.js';
 const C = c => new THREE.Color(c), ring = (R, r, m) => new THREE.Mesh(new THREE.TorusGeometry(R, r, 24, 96), m), disc = (r, h, m, b = 4) => lathe([[0, h / 2], [r - b, h / 2], [r - b * .3, h / 2 - b * .3], [r, h / 2 - b], [r, -h / 2 + b], [r - b * .3, -h / 2 + b * .3], [r - b, -h / 2], [0, -h / 2]], m, false), face = m => { m.rotation.x = Math.PI / 2; return G(m); };
 const leaf = (x, y, z, a) => { const l = ball(1, mat('#3fbf4b', { roughness: .5 }), 32); return at(l, x, y, z, .3, .4, a, [25, 11, 4]); }, stem = (x, y, h = 24) => tube([V(x, y + 8), V(x + 1, y - h * .5), V(x + 7, y - h)], 4.5, mat('#6b4326'));
@@ -106,6 +107,8 @@ export const PROPS = {
   çizgi: [() => { const m = mat('#9dff12', { metalness: .85, roughness: .1, clearcoat: 1, emissive: '#9dff12', emissiveIntensity: .3, envMap: STUDIO, envMapIntensity: .9 }); return G(tube([V(-66, 44), V(-48, -30), V(-20, -52), V(-2, 0), V(14, 46), V(44, 34), V(64, -40)], 13, m), at(ball(13, m), -66, 44), at(ball(13, m), 64, -40), at(ball(21, mat('#ff2fe0', { clearcoat: 1 })), -2, 0, 14)); }],
   ...Object.fromEntries(Object.entries(ANIMALS).map(([k, f]) => ['h-' + k, [f]])),
   ...Object.fromEntries(Object.entries(WASTE_ART).map(([k, f]) => ['a-' + k, [f]])),
+  ...Object.fromEntries(Object.entries(SEA_ART).map(([k, f]) => [k, [f]])),
+  hazine: [() => at(G(at(G(SEA_ART['s-sandık']()), -4, 14, 0, 0, 0, 0, .92), at(G(ANIMALS.balık()), 40, 52, 60, 0, 0, -.12, .42)), 0, 0)],
   // Üst üste üç harf küpü.
   kelime: [() => at(G(letterCube('A', '#ff4d6a', -39, 38, 0, .12), letterCube('B', '#2f86ff', 41, 38, -6, -.14), letterCube('C', '#ffb31a', 2, -38, 0, .06)), 0, 0, 0, .3, -.3, 0, .92)],
   // Yüzü olan yeşil kutu, ağzında şampuan şişesi ve gazete.

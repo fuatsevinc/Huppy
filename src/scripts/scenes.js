@@ -30,6 +30,7 @@ export const scenes = {
   slime:  ['#8a5cff','#2f1470',''],
   sling:  ['#ffa45c','#a8321a','topbot1 yildiz robot-sevinc'],
   sketch: ['#6a2bd0','#180833',''],
+  sea: ['#38c6f0','#0c4bb0','s-sandik h-balik b-mavi'],
   words: ['#a77bff','#5b2bc4','ordek robot-merhaba'],
   recycle: ['#ffd04a','#1f8a4c','a-gazete a-kavanoz robot-merhaba'],
   homes:  ['#8fdcff','#2f8a35','h-kopek h-ari robot-merhaba'],
@@ -358,6 +359,14 @@ export function paint(ctx, id, time, target) {
       if(X>0){ run('#ffd9fb',4,max(12,X-11),Math.min(86,X)); line('#ff2fe650',4,X,0,X,100); line('#ff4fe9',1.3,X,0,X,100); if(X>12&&X<86){ oval('#ff18e060',X,at(X),10); oval('#ff18e0',X,at(X),6.5); oval('#fff',X,at(X),2.2); note(X+5,at(X)-13-3*beat,'#ffeb59'); } }
       else { oval('#c8ff3c',end,at(end),3.4); oval('#fff',end,at(end),1.4); }
       break;
+    }
+    case 'sea': {
+      // Balıklar sandığın önünden kaçışır, sandık parlar, balıklar geri gelir.
+      const q=t<.3?0:t<.42?(t-.3)/.12:t<.8?1:1-(t-.8)/.2, e=q*q*(3-2*q); oval('#ffd98a',50,104,80,20);
+      if(e>.5) { x.save(); x.translate(50,50); x.rotate(t*2); x.fillStyle='#ffe98a70'; for(let i=0;i<8;i++) { x.rotate(tau/8); x.beginPath(); x.moveTo(0,0); x.lineTo(-7*e,-46*e); x.lineTo(7*e,-46*e); x.fill(); } x.restore(); }
+      draw('s-sandik',50,52,46+4*e*Math.abs(sin(t*tau*3)),0);
+      for(const [k,u,v,d] of [['h-balik',40,46,-1],['b-mavi',63,58,1]]) { x.save(); x.translate(u+d*e*38+sin(t*tau*2+u)*2,v-e*14*d); x.scale(d>0?-1:1,1); draw(k,0,0,36,sin(t*tau*(q>0&&q<1?12:3))*.08); x.restore(); }
+      for(let i=0;i<5;i++) oval('#ffffff70',14+i*18,100-((t+i*.23)%1)*100,1.6+i%2); break;
     }
     case 'words': {
       // Üç harf sırayla yerine oturur, ördek zıplar.

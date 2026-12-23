@@ -83,6 +83,7 @@ export default {
       homes: 'Trascina l’animale nella sua casa, o tocca la casa',
       recycle: 'Trascina il rifiuto nel suo bidone, o tocca il rifiuto e poi il bidone',
       words: 'Tocca una lettera o trascinala al suo posto',
+      sea: 'Fai scappare i pesci con il dito, poi tocca il tesoro della carta',
       simon: 'Tocca i colori nello stesso ordine',
       rps: 'Tocca sasso, carta o forbici',
       beat: 'Tocca l’anello quando arriva la pallina',
@@ -119,6 +120,7 @@ export default {
     songs: { jingle: 'Jingle Bells', nese: 'Inno alla gioia', yildiz: 'Brilla, brilla la stellina', saints: 'When the Saints', elise: 'Per Elisa', turk: 'Marcia turca', cancan: 'Can-can', jacques: 'Fra Martino' },
     alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
     versions: {
+      sea: { koy: 'Baia calma: da 4 anni', suru: 'Banco di pesci: da 6 anni', liste: 'La lista del capitano: da 8 anni' },
       words: { golge: 'Lettere in ombra: da 5 anni', harf: 'Ordina le lettere: da 6 anni', uzun: 'Parole lunghe: da 8 anni' },
       recycle: { iki: 'Due bidoni: da 4 anni', uc: 'Tre bidoni: da 5 anni', dort: 'Quattro bidoni: da 7 anni' },
       homes: { minik: 'Due case: da 2 anni', uclu: 'Tre case: da 3 anni', dortlu: 'Quattro case: da 4 anni' },
@@ -443,6 +445,12 @@ export default {
       about: 'Sulla carta c’è un disegno e sotto ci sono le lettere mescolate. Prendi una lettera con la mano e mettila al posto giusto. Con l’ultima lettera la parola salta e il disegno fa festa. Per chi inizia a leggere e anche per i più grandi.',
       steps: ['Scegli la versione adatta a te. Nella prima, nei posti vuoti si vede l’ombra delle lettere.', 'Guarda il disegno e di’ il suo nome. Trova la prima lettera e mettila al primo posto.', 'Senza fotocamera basta toccare una lettera: va al posto successivo. Puoi anche trascinarla.', 'Ci sono otto parole. Nell’ultima versione due lettere sono di troppo, non farti ingannare.'],
       tips: ['Di’ la parola piano, suono per suono: che cosa senti?', 'Se la scrivi senza errori prendi tre punti.', 'Leggete insieme ad alta voce la parola finita.', 'Se non sai andare avanti, il punto interrogativo mostra la lettera successiva.'],
+    },
+    sea: {
+      name: 'Tesoro sott’acqua', how: 'Fai scappare i pesci e trova il tesoro nascosto',
+      about: 'Il fondo del mare è pieno di tesori: perle, una corona, un forziere, oro! Ma i pesci ci nuotano davanti. Allunga la mano, i pesci scappano via e trovi il tesoro della carta. Con la fotocamera ti vedi sott’acqua.',
+      steps: ['Scegli la versione adatta a te. Nella baia calma ci sono pochi pesci, nel banco tanti. Nella lista del capitano la carta si chiude dopo quattro secondi.', 'Guarda la carta in alto: quali tesori si cercano?', 'Avvicina la mano ai pesci e scappano. Tieni il dito per un momento sul tesoro. Senza fotocamera tocca prima il pesce e poi il tesoro.', 'Ci sono otto immersioni. Quando trovi tutto quello che c’è sulla carta, ne inizia un’altra.'],
+      tips: ['I pesci tornano presto, quindi fai in fretta.', 'Senza errori prendi tre punti.', 'Nella lista del capitano di’ ad alta voce il nome dei tesori: li ricordi meglio.', 'Se non sai andare avanti, il punto interrogativo mostra dov’è un tesoro.'],
     },
     simon: {
       name: 'Memoria dei colori', how: 'Ripeti i colori nello stesso ordine',

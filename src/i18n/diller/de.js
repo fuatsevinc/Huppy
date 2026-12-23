@@ -83,6 +83,7 @@ export default {
       homes: 'Zieh das Tier zu seinem Zuhause oder tippe auf das Zuhause',
       recycle: 'Zieh den Müll in seine Tonne oder tippe erst auf den Müll, dann auf die Tonne',
       words: 'Tippe auf einen Buchstaben oder zieh ihn an seinen Platz',
+      sea: 'Verscheuche die Fische mit dem Finger und tippe dann auf den gesuchten Schatz',
       simon: 'Tippe die Farben in derselben Reihenfolge an',
       rps: 'Tippe auf Stein, Papier oder Schere',
       beat: 'Tippe auf den Ring, wenn die Kugel ankommt',
@@ -119,6 +120,7 @@ export default {
     songs: { jingle: 'Jingle Bells', nese: 'Ode an die Freude', yildiz: 'Funkel, funkel, kleiner Stern', saints: 'When the Saints', elise: 'Für Elise', turk: 'Türkischer Marsch', cancan: 'Cancan', jacques: 'Bruder Jakob' },
     alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZÄÖÜ',
     versions: {
+      sea: { koy: 'Ruhige Bucht: ab 4 Jahren', suru: 'Fischschwarm: ab 6 Jahren', liste: 'Liste des Kapitäns: ab 8 Jahren' },
       words: { golge: 'Schattenbuchstaben: ab 5 Jahren', harf: 'Buchstaben ordnen: ab 6 Jahren', uzun: 'Lange Wörter: ab 8 Jahren' },
       recycle: { iki: 'Zwei Tonnen: ab 4 Jahren', uc: 'Drei Tonnen: ab 5 Jahren', dort: 'Vier Tonnen: ab 7 Jahren' },
       homes: { minik: 'Zwei Häuser: ab 2 Jahren', uclu: 'Drei Häuser: ab 3 Jahren', dortlu: 'Vier Häuser: ab 4 Jahren' },
@@ -443,6 +445,12 @@ export default {
       about: 'Auf der Karte ist ein Bild, darunter liegen die Buchstaben durcheinander. Nimm einen Buchstaben mit der Hand und leg ihn an den richtigen Platz. Beim letzten Buchstaben hüpft das Wort und das Bild freut sich. Für Leseanfänger und für Größere.',
       steps: ['Wähle die Variante, die zu dir passt. In der ersten sind die Buchstaben auf den leeren Plätzen als Schatten zu sehen.', 'Schau das Bild an und sag, was es ist. Such den ersten Buchstaben und leg ihn auf den ersten Platz.', 'Ohne Kamera reicht es, auf einen Buchstaben zu tippen, er geht auf den nächsten Platz. Du kannst ihn auch ziehen.', 'Es gibt acht Wörter. In der letzten Variante sind zwei Buchstaben zu viel, lass dich nicht täuschen.'],
       tips: ['Sprich das Wort langsam, Laut für Laut: Was hörst du?', 'Ohne Fehler gibt es drei Punkte.', 'Lest das fertige Wort zusammen laut vor.', 'Kommst du nicht weiter, zeigt das Fragezeichen den nächsten Buchstaben.'],
+    },
+    sea: {
+      name: 'Schatz unter Wasser', how: 'Verscheuche die Fische und finde den Schatz',
+      about: 'Der Meeresboden ist voller Schätze: Perlen, eine Krone, eine Truhe, Gold! Aber Fische schwimmen davor. Streck die Hand aus, die Fische flitzen weg, und du findest den Schatz von der Karte. Mit der Kamera siehst du dich selbst unter Wasser.',
+      steps: ['Wähle die Variante, die zu dir passt. In der ruhigen Bucht gibt es wenige Fische, im Schwarm viele. Bei der Liste des Kapitäns schließt sich die Karte nach vier Sekunden.', 'Schau auf die Karte oben: Welche Schätze werden gesucht?', 'Geh mit der Hand nah an die Fische, dann flitzen sie weg. Halte den Finger kurz über den Schatz. Ohne Kamera tippst du erst auf den Fisch, dann auf den Schatz.', 'Es gibt acht Tauchgänge. Hast du alles von der Karte gefunden, beginnt der nächste.'],
+      tips: ['Die Fische kommen bald zurück, also sei flink.', 'Ohne Fehler gibt es drei Punkte.', 'Sag bei der Liste des Kapitäns die Namen der Schätze laut, dann merkst du sie dir besser.', 'Kommst du nicht weiter, zeigt das Fragezeichen, wo ein Schatz liegt.'],
     },
     simon: {
       name: 'Farben merken', how: 'Wiederhol die Farben in der gleichen Reihenfolge',
