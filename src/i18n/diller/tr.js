@@ -87,6 +87,7 @@ export default {
       sea: 'Balıkları parmağınla kaçır, sonra karttaki hazineye dokun',
       shade: 'Nesneyi tut, kendi gölgesinin üstüne bırak',
       maze: 'Bir karoya dokun, dönsün; evinden fenerine yol kur',
+      brick: 'Çubuğu sağa sola sürükle, topu tünele yolla',
       simon: 'Yanan renklere aynı sırayla dokun',
       rps: 'Taşa, kağıda ya da makasa dokun',
       beat: 'Top halkaya gelince halkaya dokun',
@@ -125,6 +126,7 @@ export default {
     versions: {
       maze: { kolay: 'Kolay robot: 7 yaş üstü', zor: 'Zor robot: 9 yaş üstü', iki: 'İki kişi' },
       shade: { kolay: 'Kolay gölgeler: 3 yaş üstü', benzer: 'Benzer gölgeler: 5 yaş üstü', donuk: 'Dönmüş gölgeler: 7 yaş üstü' },
+      brick: { kolay: 'Kolay: 5 yaş üstü', usta: 'Usta: dar tüneller' },
       sea: { koy: 'Sakin koy: 4 yaş üstü', suru: 'Balık sürüsü: 6 yaş üstü', liste: 'Kaptanın listesi: 8 yaş üstü' },
       words: { golge: 'Gölgeli harfler: 5 yaş üstü', harf: 'Harfleri sırala: 6 yaş üstü', uzun: 'Uzun kelimeler: 8 yaş üstü' },
       recycle: { iki: 'İki kutu: 4 yaş üstü', uc: 'Üç kutu: 5 yaş üstü', dort: 'Dört kutu: 7 yaş üstü' },
@@ -396,6 +398,12 @@ export default {
       about: 'Robot pizza sipariş ediyor, ama siparişi kesirle yazıyor. Pizzadan o kadar dilimi tabağa taşı ve zile bas. Kolay sürümde kesrin resmi de var. Denk kesirlerde yarımı dört ya da sekiz dilimli pizzadan çıkarırsın. Toplamada iki kesri birleştirirsin. Karışık dilimlerde her dilimin boyu başkadır.',
       steps: ['Sana uygun sürümü seç.', 'Dilimi parmaklarınla tut, tabağın üstünde elini aç. Kamerasız oynarken sürükle ya da dilime bir kez dokun.', 'Tabak tamam olunca zile bas. Kamerada parmağını zilin üstünde biraz tut.', 'Sipariş doğruysa sıradaki gelir. Sekiz sipariş var.'],
       tips: ['Alttaki sayı pizzanın kaç eş parçaya bölündüğünü, üstteki kaç parça istendiğini söyler.', 'Önce düşün, sonra zile bas: ilk denemede bilmek üç puan verir.', 'Fazla koyduysan dilimi tabaktan geri al.', 'Takılırsan soru işareti tabağın nereye kadar dolacağını gösterir, ama puanı azaltır.'],
+    },
+    brick: {
+      name: 'Tuğla tüneli', how: 'Topu tünelden geçir, bütün tuğlaları kır',
+      about: 'Yüzlerce küçük tuğla gri duvarların arkasında duruyor. Çubuğunla topu dar tünele yolla. Top içeri girince tuğlaların arasında sekip hepsini döker.',
+      steps: ['Sürümü seç. Kolayda çubuk geniş, top yavaştır. Ustada tüneller dar, kapı bekçileri büyüktür.', 'Elini sağa sola götür, kırmızı çubuk seni izler. Kamerasız oynarken parmağını, fareyi ya da ok tuşlarını kullan.', 'Top çubuğun üstünde beklerken tünelin altına geç. Halka dolunca top yukarı fırlar.', 'Altı bölüm var. Tuğlaların çoğu kırılınca kalanlar kendiliğinden dökülür ve yeni bölüm başlar.'],
+      tips: ['Topa çubuğun kenarıyla vurursan yana, ortasıyla vurursan yukarı gider.', 'Yıldızlı altın tuğla topu üçe çıkarır.', 'Kırmızı kapı bekçisi gidip gelir, top ona çarparsa geri döner.', 'Birkaç top varken biri düşse de oyun sürer. Son top düşünce bir can gider.'],
     },
     sling: {
       name: 'Robot sapanı', how: 'Robotu tut, geri çek, parmaklarını aç',

@@ -31,6 +31,7 @@ import '../engine/words.js';
 import '../engine/sea.js';
 import '../engine/shade.js';
 import '../engine/maze.js';
+import '../engine/brick.js';
 import '../engine/sling.js';
 import '../engine/sketch.js';
 import '../engine/lens.js';
@@ -53,6 +54,7 @@ const CONTENT = {
   fight: { slug: 'yumruk-ve-tekme', category: 'beden', color: '#2a1f4a' },
   pose: { slug: 'poz-ver', category: 'beden', color: '#b14bff' },
   sling: { slug: 'robot-sapani', category: 'hizli', color: '#e0561b' },
+  brick: { slug: 'tugla-tuneli', category: 'hizli', color: '#c22a45' },
   pop: { slug: 'balon-patlat', category: 'hizli', color: '#1e7bff' },
   aim: { slug: 'renkli-balon-atisi', category: 'hizli', color: '#0a7fb0' },
   catch: { slug: 'yakala', category: 'hizli', color: '#17b169' },

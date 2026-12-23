@@ -85,6 +85,7 @@ export default {
       sea: 'Dùng ngón tay đuổi cá, rồi chạm vào kho báu trên thẻ',
       shade: 'Cầm đồ vật lên và thả vào đúng cái bóng của nó',
       maze: 'Chạm vào một ô để xoay và nối đường từ nhà đến đèn lồng của bạn',
+      brick: 'Kéo thanh đỡ sang trái phải và đưa bóng vào đường hầm',
       simon: 'Chạm vào các màu theo đúng thứ tự',
       rps: 'Chạm vào búa, bao hoặc kéo',
       beat: 'Chạm vào vòng tròn khi bóng rơi tới',
@@ -123,6 +124,7 @@ export default {
     versions: {
       maze: { kolay: 'Robot dễ: từ 7 tuổi', zor: 'Robot khó: từ 9 tuổi', iki: 'Hai người' },
       shade: { kolay: 'Bóng dễ: từ 3 tuổi', benzer: 'Bóng gần giống nhau: từ 5 tuổi', donuk: 'Bóng bị xoay: từ 7 tuổi' },
+      brick: { kolay: 'Dễ: từ 5 tuổi', usta: 'Cao thủ: đường hầm hẹp' },
       sea: { koy: 'Vịnh yên tĩnh: từ 4 tuổi', suru: 'Đàn cá: từ 6 tuổi', liste: 'Danh sách của thuyền trưởng: từ 8 tuổi' },
       words: { golge: 'Chữ có bóng: từ 5 tuổi', harf: 'Xếp chữ cái: từ 6 tuổi', uzun: 'Từ dài: từ 8 tuổi' },
       recycle: { iki: 'Hai thùng: từ 4 tuổi', uc: 'Ba thùng: từ 5 tuổi', dort: 'Bốn thùng: từ 7 tuổi' },
@@ -394,6 +396,12 @@ export default {
       about: 'Robot gọi pizza nhưng viết đơn bằng phân số. Hãy chuyển đúng lượng bánh đó vào đĩa rồi bấm chuông. Bản dễ có cả hình vẽ của phân số. Ở kiểu phân số bằng nhau, bạn lấy một nửa từ bánh cắt bốn hoặc tám miếng. Ở kiểu phép cộng, bạn gộp hai phân số. Ở kiểu miếng to nhỏ, các miếng có kích cỡ khác nhau.',
       steps: ['Chọn kiểu chơi hợp với bạn.', 'Dùng ngón tay nắm một miếng rồi mở tay phía trên đĩa. Khi không dùng camera, hãy kéo hoặc chạm vào miếng bánh một lần.', 'Khi đĩa đã đủ, hãy bấm chuông. Với camera, giữ ngón tay trên chuông một lát.', 'Nếu đúng, đơn tiếp theo sẽ đến. Có tám đơn.'],
       tips: ['Số ở dưới cho biết bánh được chia thành mấy phần bằng nhau, số ở trên cho biết cần mấy phần.', 'Hãy nghĩ trước rồi mới bấm: đúng ngay lần đầu được ba điểm.', 'Nhiều quá? Lấy bớt một miếng khỏi đĩa.', 'Nếu bí, dấu hỏi sẽ chỉ đĩa cần đầy đến đâu, nhưng bạn bị bớt điểm.'],
+    },
+    brick: {
+      name: 'Đường hầm gạch', how: 'Đưa bóng qua đường hầm và phá hết gạch',
+      about: 'Hàng trăm viên gạch nhỏ nằm sau những bức tường xám. Hãy dùng thanh đỡ đưa bóng vào đường hầm hẹp. Khi vào trong, bóng nảy giữa các viên gạch và làm chúng rơi xuống.',
+      steps: ['Chọn kiểu chơi. Ở kiểu dễ, thanh đỡ rộng và bóng chậm. Ở kiểu cao thủ, đường hầm hẹp và lính gác cổng to.', 'Đưa tay sang trái và phải, thanh đỡ màu đỏ sẽ đi theo. Khi không dùng camera, hãy dùng ngón tay, chuột hoặc phím mũi tên.', 'Khi bóng còn nằm trên thanh đỡ, hãy đứng dưới đường hầm. Vòng tròn đầy thì bóng bay lên.', 'Có sáu màn. Khi phần lớn gạch đã vỡ, số còn lại tự rơi và màn mới bắt đầu.'],
+      tips: ['Đánh bằng mép thanh đỡ thì bóng bay sang bên, bằng phần giữa thì bóng bay lên.', 'Viên gạch vàng có ngôi sao biến một quả bóng thành ba.', 'Lính gác màu đỏ đi qua đi lại. Bóng chạm vào sẽ bật trở lại.', 'Khi có nhiều bóng, bạn có thể để rơi một quả. Chỉ khi quả cuối cùng rơi mới mất một mạng.'],
     },
     sling: {
       name: 'Ná bắn robot', how: 'Giữ robot, kéo về sau, mở ngón tay',

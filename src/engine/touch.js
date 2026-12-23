@@ -4,10 +4,10 @@ import { handAt } from './hand.js';
 const TAU = Math.PI * 2, clamp = (v, a, b) => Math.min(b, Math.max(a, v)), RPS = { taş: 'point', kağıt: 'open', makas: 'scissors' };
 
 // Kamerasız oynanan oyunlar. Fuat'ın kararı: her oyun kamerasız da oynanır, yeni oyun bu listeye de eklenir (testi var).
-export const TOUCH = new Set(['sketch', 'catch', 'pop', 'quiz', 'trace', 'seek', 'pairs', 'row', 'hockey', 'color', 'rooms', 'count', 'circuit', 'differ', 'beam', 'scale', 'pizza', 'hours', 'train', 'float', 'molecule', 'homes', 'recycle', 'words', 'sea', 'shade', 'maze', 'sling', 'xray', 'slice', 'ball', 'mole', 'pong', 'simon', 'rps', 'beat', 'drums', 'piano', 'wave', 'kick', 'keeper', 'dodge', 'fight', 'foam', 'sax', 'trumpet', 'guitar', 'violin', 'pose', 'free', 'shapes', 'slime', 'aim']);
+export const TOUCH = new Set(['sketch', 'catch', 'pop', 'quiz', 'trace', 'seek', 'pairs', 'row', 'hockey', 'color', 'rooms', 'count', 'circuit', 'differ', 'beam', 'scale', 'pizza', 'hours', 'train', 'float', 'molecule', 'homes', 'recycle', 'words', 'sea', 'shade', 'maze', 'brick', 'sling', 'xray', 'slice', 'ball', 'mole', 'pong', 'simon', 'rps', 'beat', 'drums', 'piano', 'wave', 'kick', 'keeper', 'dodge', 'fight', 'foam', 'sax', 'trumpet', 'guitar', 'violin', 'pose', 'free', 'shapes', 'slime', 'aim']);
 // Farenin basmadan da el sayıldığı oyunlar. Ötekilerde tıklamak gerekir, yoksa üstünden geçmek vuruş olurdu.
-const HOVER = new Set(['catch', 'aim', 'seek', 'slice', 'ball', 'pong', 'kick', 'keeper', 'foam', 'hockey', 'beam']);
-const DUO = new Set(['hockey', 'beam']);
+const HOVER = new Set(['catch', 'aim', 'seek', 'slice', 'ball', 'pong', 'kick', 'keeper', 'foam', 'hockey', 'beam', 'brick']);
+const DUO = new Set(['hockey', 'beam', 'brick']);
 const ARROWS = { ArrowUp: [0, -1], ArrowDown: [0, 1], ArrowLeft: [-1, 0], ArrowRight: [1, 0], w: [0, -1], s: [0, 1], a: [-1, 0], d: [1, 0] };
 // Sayı tuşlarıyla doğrudan vurulan yerler.
 const spots = g => ({ color: () => g.colorSpots(), count: () => g.countSpots(), circuit: () => g.circuitSpots(), differ: () => g.differSpots(), beam: () => g.beamSpots(), scale: () => g.scaleSpots(), pizza: () => g.pizzaSpots(), hours: () => g.hoursSpots(), train: () => g.trainSpots(), float: () => g.floatSpots(), molecule: () => g.moleculeSpots(), homes: () => g.homesSpots(), recycle: () => g.recycleSpots(), words: () => g.wordsSpots(), sea: () => g.seaSpots(), shade: () => g.shadeSpots(), maze: () => g.mazeSpots(), row: () => g.rowSpots(), pairs: () => g.pairsSpots(), seek: () => g.seekSpots(), quiz: () => g.quizSpots(), simon: () => g.pads(), mole: () => g.holes().map(h => ({ x: h.x, y: h.y - h.r * .5 })), piano: () => g.pianoSpots(), drums: () => g.drumSet(), beat: () => g.rings(), rps: () => g.choices(), shapes: () => g.board?.slots ? [...g.board.pieces, ...g.board.slots] : [], sax: () => g.touchKeys(), trumpet: () => g.touchKeys(), guitar: () => g.touchKeys(), violin: () => g.touchKeys() })[g.id]?.() || [];
@@ -30,7 +30,7 @@ export class Touch {
   key(k, down, g) {
     if (k.length === 1) k = k.toLowerCase(); const arrow = ARROWS[k], hit = k === ' ' || k === 'Enter', n = '1234567890'.indexOf(k);
     if (!down) { this.held.delete(k); if (hit && this.cur) { this.cur.tapped = this.cur.on; this.cur.on = false; } return !!arrow || hit; }
-    // Hokeyde ve Işık Pası'nda tuşlar imleci değil, doğrudan tokmağı ya da denizaltıyı götürür: W A S D soldaki, oklar sağdaki oyuncunun.
+    // Hokeyde, Işık Pası'nda ve Tuğla tüneli'nde tuşlar imleci değil, doğrudan tokmağı ya da denizaltıyı götürür: W A S D soldaki, oklar sağdaki oyuncunun.
     if (DUO.has(g.id) && (arrow || hit)) { this.held.add(k); return true; }
     if (arrow) { if (g.id === 'dodge' && !this.held.has(k)) this.act(...arrow); else if (g.id !== 'dodge') this.cur ||= { x: g.W / 2, y: g.H * (g.id === 'ball' || g.id === 'kick' ? .8 : .55) }; this.held.add(k); return true; }
     if (hit) { if (g.id === 'dodge') { if (!this.held.has(k)) this.act(0, -1); } else if (!this.held.has(k)) { this.cur ||= { x: g.W / 2, y: g.H * .55 }; Object.assign(this.cur, { on: true, fresh: true, track: null }); } this.held.add(k); return true; }

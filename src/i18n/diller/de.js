@@ -85,6 +85,7 @@ export default {
       sea: 'Verscheuche die Fische mit dem Finger und tippe dann auf den gesuchten Schatz',
       shade: 'Nimm den Gegenstand und lege ihn auf seinen eigenen Schatten',
       maze: 'Tippe auf ein Feld, es dreht sich: Baue einen Weg von deinem Haus zu deiner Laterne',
+      brick: 'Zieh den Schläger hin und her und schick den Ball in den Tunnel',
       simon: 'Tippe die Farben in derselben Reihenfolge an',
       rps: 'Tippe auf Stein, Papier oder Schere',
       beat: 'Tippe auf den Ring, wenn die Kugel ankommt',
@@ -123,6 +124,7 @@ export default {
     versions: {
       maze: { kolay: 'Leichter Roboter: ab 7 Jahren', zor: 'Starker Roboter: ab 9 Jahren', iki: 'Zu zweit' },
       shade: { kolay: 'Leichte Schatten: ab 3 Jahren', benzer: 'Ähnliche Schatten: ab 5 Jahren', donuk: 'Gedrehte Schatten: ab 7 Jahren' },
+      brick: { kolay: 'Leicht: ab 5 Jahren', usta: 'Meister: enge Tunnel' },
       sea: { koy: 'Ruhige Bucht: ab 4 Jahren', suru: 'Fischschwarm: ab 6 Jahren', liste: 'Liste des Kapitäns: ab 8 Jahren' },
       words: { golge: 'Schattenbuchstaben: ab 5 Jahren', harf: 'Buchstaben ordnen: ab 6 Jahren', uzun: 'Lange Wörter: ab 8 Jahren' },
       recycle: { iki: 'Zwei Tonnen: ab 4 Jahren', uc: 'Drei Tonnen: ab 5 Jahren', dort: 'Vier Tonnen: ab 7 Jahren' },
@@ -394,6 +396,12 @@ export default {
       about: 'Der Roboter bestellt Pizza, schreibt die Bestellung aber als Bruch. Lege so viel Pizza auf den Teller und läute die Glocke. In der leichten Variante siehst du den Bruch auch als Bild. Bei gleichen Brüchen machst du eine Hälfte aus einer Pizza mit vier oder acht Stücken. Beim Addieren fügst du zwei Brüche zusammen. Bei gemischten Stücken sind die Stücke verschieden groß.',
       steps: ['Wähle die Variante, die zu dir passt.', 'Greife ein Stück mit den Fingern und öffne die Hand über dem Teller. Ohne Kamera ziehst du es oder tippst einmal darauf.', 'Ist der Teller fertig, läute die Glocke. Mit Kamera hältst du den Finger kurz über die Glocke.', 'Stimmt die Bestellung, kommt die nächste. Es gibt acht.'],
       tips: ['Die untere Zahl sagt, in wie viele gleiche Teile die Pizza geteilt ist, die obere, wie viele gewünscht sind.', 'Erst überlegen, dann läuten: Beim ersten Versuch gibt es drei Punkte.', 'Zu viel? Nimm ein Stück wieder vom Teller.', 'Kommst du nicht weiter, zeigt das Fragezeichen, wie voll der Teller wird, das kostet aber Punkte.'],
+    },
+    brick: {
+      name: 'Ziegeltunnel', how: 'Schick den Ball durch den Tunnel und triff alle Steine',
+      about: 'Hunderte kleine Steine liegen hinter grauen Mauern. Schick den Ball mit deinem Schläger in den engen Tunnel. Ist er drin, springt er zwischen den Steinen umher und räumt sie ab.',
+      steps: ['Wähle eine Variante. In der leichten ist der Schläger breit und der Ball langsam. Für Meister sind die Tunnel eng und die Torwächter groß.', 'Beweg deine Hand nach links und rechts, der rote Schläger folgt dir. Ohne Kamera nimmst du Finger, Maus oder Pfeiltasten.', 'Solange der Ball auf dem Schläger wartet, stell dich unter den Tunnel. Ist der Ring voll, fliegt der Ball los.', 'Es gibt sechs Level. Sind die meisten Steine weg, fällt der Rest von allein und das nächste Level beginnt.'],
+      tips: ['Mit dem Rand des Schlägers fliegt der Ball zur Seite, mit der Mitte nach oben.', 'Ein goldener Stein mit Stern macht aus einem Ball drei.', 'Der rote Torwächter wandert hin und her. Trifft der Ball ihn, prallt er ab.', 'Hast du mehrere Bälle, darf einer herunterfallen. Erst der letzte kostet ein Leben.'],
     },
     sling: {
       name: 'Roboter-Schleuder', how: 'Roboter festhalten, zurückziehen, Finger öffnen',

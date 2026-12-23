@@ -85,6 +85,7 @@ export default {
       sea: 'Espanta a los peces con el dedo y luego toca el tesoro de la tarjeta',
       shade: 'Coge el objeto y suéltalo sobre su propia sombra',
       maze: 'Toca una casilla para girarla y une tu casa con tu farol',
+      brick: 'Arrastra la barra a los lados y manda la bola al túnel',
       simon: 'Toca los colores en el mismo orden',
       rps: 'Toca piedra, papel o tijera',
       beat: 'Toca el aro cuando llegue la bola',
@@ -123,6 +124,7 @@ export default {
     versions: {
       maze: { kolay: 'Robot fácil: desde 7 años', zor: 'Robot difícil: desde 9 años', iki: 'Dos jugadores' },
       shade: { kolay: 'Sombras fáciles: desde 3 años', benzer: 'Sombras parecidas: desde 5 años', donuk: 'Sombras giradas: desde 7 años' },
+      brick: { kolay: 'Fácil: desde 5 años', usta: 'Experto: túneles estrechos' },
       sea: { koy: 'Bahía tranquila: desde 4 años', suru: 'Banco de peces: desde 6 años', liste: 'La lista del capitán: desde 8 años' },
       words: { golge: 'Letras con sombra: desde 5 años', harf: 'Ordena las letras: desde 6 años', uzun: 'Palabras largas: desde 8 años' },
       recycle: { iki: 'Dos contenedores: desde 4 años', uc: 'Tres contenedores: desde 5 años', dort: 'Cuatro contenedores: desde 7 años' },
@@ -394,6 +396,12 @@ export default {
       about: 'El robot pide pizza, pero escribe el pedido con una fracción. Lleva esa cantidad al plato y toca el timbre. La versión fácil también muestra un dibujo de la fracción. En fracciones iguales haces una mitad con una pizza cortada en cuatro u ocho. En sumar juntas dos fracciones. En porciones mezcladas hay porciones de distinto tamaño.',
       steps: ['Elige la versión que mejor te vaya.', 'Agarra una porción con los dedos y abre la mano sobre el plato. Sin cámara, arrástrala o tócala una vez.', 'Cuando el plato esté listo, toca el timbre. Con la cámara, deja el dedo un momento sobre el timbre.', 'Si el pedido está bien, llega el siguiente. Hay ocho.'],
       tips: ['El número de abajo dice en cuántas partes iguales está cortada la pizza y el de arriba cuántas quieren.', 'Piensa primero y toca después: acertar a la primera da tres puntos.', '¿Hay demasiado? Quita una porción del plato.', 'Si te atascas, el signo de interrogación muestra hasta dónde llenar el plato, pero resta puntos.'],
+    },
+    brick: {
+      name: 'Túnel de ladrillos', how: 'Pasa la bola por el túnel y rompe todos los ladrillos',
+      about: 'Cientos de ladrillitos están detrás de muros grises. Con tu barra, manda la bola al túnel estrecho. Cuando entra, rebota entre los ladrillos y los derriba.',
+      steps: ['Elige una versión. En la fácil la barra es ancha y la bola va despacio. En la de expertos los túneles son estrechos y los guardianes, grandes.', 'Mueve la mano a los lados y la barra roja te sigue. Sin cámara, usa el dedo, el ratón o las flechas.', 'Mientras la bola espera sobre la barra, ponte debajo del túnel. Cuando se llena el anillo, la bola sale hacia arriba.', 'Hay seis niveles. Cuando quedan pocos ladrillos, el resto cae solo y empieza el siguiente nivel.'],
+      tips: ['Si golpeas la bola con el borde de la barra, sale hacia un lado; con el centro, hacia arriba.', 'El ladrillo dorado con estrella convierte una bola en tres.', 'El guardián rojo va y viene. Si la bola lo toca, rebota.', 'Con varias bolas puedes perder alguna. Solo pierdes una vida cuando cae la última.'],
     },
     sling: {
       name: 'El tirachinas de robots', how: 'Agarra el robot, tira hacia atrás y abre los dedos',

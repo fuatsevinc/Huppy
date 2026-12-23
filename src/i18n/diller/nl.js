@@ -85,6 +85,7 @@ export default {
       sea: 'Jaag de vissen weg met je vinger en tik dan op de schat van de kaart',
       shade: 'Pak het voorwerp en leg het op zijn eigen schaduw',
       maze: 'Tik op een tegel om hem te draaien en maak een pad van je huis naar je lantaarn',
+      brick: 'Sleep de plank heen en weer en stuur de bal de tunnel in',
       simon: 'Tik de kleuren in dezelfde volgorde aan',
       rps: 'Tik op steen, papier of schaar',
       beat: 'Tik op de ring als de bal er is',
@@ -123,6 +124,7 @@ export default {
     versions: {
       maze: { kolay: 'Makkelijke robot: vanaf 7', zor: 'Moeilijke robot: vanaf 9', iki: 'Met z’n tweeën' },
       shade: { kolay: 'Makkelijke schaduwen: vanaf 3', benzer: 'Schaduwen die op elkaar lijken: vanaf 5', donuk: 'Gedraaide schaduwen: vanaf 7' },
+      brick: { kolay: 'Makkelijk: vanaf 5', usta: 'Meester: smalle tunnels' },
       sea: { koy: 'Rustige baai: vanaf 4', suru: 'School vissen: vanaf 6', liste: 'De lijst van de kapitein: vanaf 8' },
       words: { golge: 'Schaduwletters: vanaf 5', harf: 'Letters ordenen: vanaf 6', uzun: 'Lange woorden: vanaf 8' },
       recycle: { iki: 'Twee bakken: vanaf 4', uc: 'Drie bakken: vanaf 5', dort: 'Vier bakken: vanaf 7' },
@@ -394,6 +396,12 @@ export default {
       about: 'De robot bestelt pizza, maar schrijft de bestelling als breuk. Leg zoveel pizza op het bord en luid de bel. In de makkelijke versie zie je ook een plaatje van de breuk. Bij gelijke breuken maak je een helft van een pizza met vier of acht stukken. Bij optellen voeg je twee breuken samen. Bij gemengde stukken zijn de stukken niet even groot.',
       steps: ['Kies de versie die bij je past.', 'Pak een stuk met je vingers en open je hand boven het bord. Zonder camera sleep je het of tik je er één keer op.', 'Is het bord klaar, luid dan de bel. Met de camera houd je je vinger even boven de bel.', 'Klopt de bestelling, dan komt de volgende. Er zijn er acht.'],
       tips: ['Het onderste getal zegt in hoeveel gelijke delen de pizza is gesneden, het bovenste hoeveel er nodig zijn.', 'Eerst denken, dan bellen: in één keer goed geeft drie punten.', 'Te veel? Haal een stuk van het bord.', 'Kom je er niet uit, dan laat het vraagteken zien hoe vol het bord moet, maar dat kost punten.'],
+    },
+    brick: {
+      name: 'Stenentunnel', how: 'Stuur de bal door de tunnel en breek alle stenen',
+      about: 'Honderden kleine stenen zitten achter grijze muren. Stuur de bal met je plank de smalle tunnel in. Als hij binnen is, stuitert hij rond en vallen de stenen om.',
+      steps: ['Kies een versie. In de makkelijke is de plank breed en de bal langzaam. Voor meesters zijn de tunnels smal en de poortwachters groot.', 'Beweeg je hand naar links en rechts, de rode plank volgt je. Zonder camera gebruik je je vinger, de muis of de pijltjestoetsen.', 'Ga onder de tunnel staan terwijl de bal op de plank wacht. Is de ring vol, dan schiet de bal omhoog.', 'Er zijn zes levels. Zijn de meeste stenen weg, dan valt de rest vanzelf en begint het volgende level.'],
+      tips: ['Met de rand van de plank gaat de bal opzij, met het midden omhoog.', 'Een gouden steen met een ster maakt van één bal drie ballen.', 'De rode poortwachter gaat heen en weer. Raakt de bal hem, dan stuitert hij terug.', 'Met meer ballen mag er een vallen. Pas bij de laatste verlies je een leven.'],
     },
     sling: {
       name: 'Robotkatapult', how: 'Pak de robot, trek terug, open je vingers',

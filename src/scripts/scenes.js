@@ -29,6 +29,7 @@ export const scenes = {
   foam:   ['#5fd3ff','#1b6fb0','kopuk yildiz elma'],
   slime:  ['#8a5cff','#2f1470',''],
   sling:  ['#ffa45c','#a8321a','topbot1 yildiz robot-sevinc'],
+  brick:  ['#7a4df0','#1c1046',''],
   sketch: ['#6a2bd0','#180833',''],
   maze: ['#3d4fae','#1b2a63','ordek'],
   shade: ['#8a5fc4','#4a3a9c','ordek'],
@@ -537,6 +538,14 @@ export function paint(ctx, id, time, target) {
       for(let i=0;i<6;i++){ const b=(i+.5)/6*tau; part(i%2?'#ff7ac0':'#8d4bff',i,50+Math.sin(b)*14,31-Math.cos(b)*14,8.6,8.6); } part('#ffd21f',7,50,31,9,9);
       oval('#1c1430',47,30,1.4,1.4); oval('#1c1430',53,30,1.4,1.4); if(t>.9) spark(50,31,(t-.9)*90);
       break;
+    }
+    case 'brick': {
+      // Top çubuktan tünele girer, üstte sekip tuğlaları döker; sonra yeniden başlar.
+      const way=[[50,79],[50,30],[34,12],[18,30],[30,44],[14,52],[24,8],[62,20],[84,8],[74,34],[88,50],[70,52],[80,20],[50,24],[50,79]], q=Math.min(way.length-1.001,t*(way.length-1)), k=q|0, f=q-k, at=(i,g)=>[way[i][0]+(way[i+1][0]-way[i][0])*g, way[i][1]+(way[i+1][1]-way[i][1])*g];
+      const RAIN=['#ff4d6a','#ff9a2e','#ffd23f','#3ccf6e','#22c7cf','#3d8bff','#a566ff'], [u,v]=at(k,f), path=[]; for(let i=0;i<=k;i++) for(let g=0;g<=(i===k?f:1);g+=.08) path.push(at(i,g));
+      box('#0d0826',8,4,84,82,2);
+      for(let r=0;r<11;r++) for(let c=0;c<16;c++) { const X=10+c*5, Y=6+r*5, tunnel=r>=5&&c>=6&&c<=9, wall=r===10||r>=5&&(c===6||c===9); if(tunnel&&!wall||r===10&&(c===7||c===8)) continue; if(!wall&&path.some(p=>Math.hypot(p[0]-X-2.2,p[1]-Y-2.2)<6.4)) continue; box(wall?'#9b96bd':RAIN[r*7/10|0],X,Y,4.4,4.4,.5); }
+      box('#fff',Math.max(12,Math.min(68,50-10)),81,20,4,2); box('#ff4d63',30.7+10,81.7,18.6,2.6,1.3); oval('#7ff3ff55',u,v,4,4); oval('#fff',u,v,2.4,2.4); break;
     }
     case 'hockey': {
       // Disk iki tokmak arasında gidip gelir, sonunda karşı kaleye girer.

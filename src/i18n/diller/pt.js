@@ -85,6 +85,7 @@ export default {
       sea: 'Espante os peixes com o dedo e depois toque no tesouro do cartão',
       shade: 'Pegue o objeto e solte sobre a própria sombra',
       maze: 'Toque numa peça para girar e ligue a sua casa à sua lanterna',
+      brick: 'Arraste a barra para os lados e mande a bola para o túnel',
       simon: 'Toque nas cores na mesma ordem',
       rps: 'Toque em pedra, papel ou tesoura',
       beat: 'Toque no anel quando a bola chegar',
@@ -123,6 +124,7 @@ export default {
     versions: {
       maze: { kolay: 'Robô fácil: a partir de 7', zor: 'Robô difícil: a partir de 9', iki: 'Dois jogadores' },
       shade: { kolay: 'Sombras fáceis: a partir de 3', benzer: 'Sombras parecidas: a partir de 5', donuk: 'Sombras giradas: a partir de 7' },
+      brick: { kolay: 'Fácil: a partir de 5', usta: 'Mestre: túneis estreitos' },
       sea: { koy: 'Baía calma: a partir de 4', suru: 'Cardume: a partir de 6', liste: 'A lista do capitão: a partir de 8' },
       words: { golge: 'Letras com sombra: a partir de 5', harf: 'Ordene as letras: a partir de 6', uzun: 'Palavras longas: a partir de 8' },
       recycle: { iki: 'Duas lixeiras: a partir de 4', uc: 'Três lixeiras: a partir de 5', dort: 'Quatro lixeiras: a partir de 7' },
@@ -394,6 +396,12 @@ export default {
       about: 'O robô pede pizza, mas escreve o pedido com uma fração. Leve essa quantidade para o prato e toque a campainha. A versão fácil também mostra um desenho da fração. Em frações iguais, você faz metade com uma pizza cortada em quatro ou oito. Em somar, você junta duas frações. Em fatias misturadas, há fatias de tamanhos diferentes.',
       steps: ['Escolha a versão que combina com você.', 'Segure uma fatia com os dedos e abra a mão em cima do prato. Sem câmera, arraste ou toque nela uma vez.', 'Quando o prato estiver pronto, toque a campainha. Com a câmera, deixe o dedo um instante sobre ela.', 'Se o pedido estiver certo, vem o próximo. São oito.'],
       tips: ['O número de baixo diz em quantas partes iguais a pizza foi cortada, e o de cima, quantas são pedidas.', 'Pense primeiro e toque depois: acertar de primeira vale três pontos.', 'Tem demais? Tire uma fatia do prato.', 'Se travar, o ponto de interrogação mostra até onde encher o prato, mas custa pontos.'],
+    },
+    brick: {
+      name: 'Túnel de tijolos', how: 'Passe a bola pelo túnel e quebre todos os tijolos',
+      about: 'Centenas de tijolinhos estão atrás de muros cinza. Com a sua barra, mande a bola para o túnel estreito. Lá dentro ela quica entre os tijolos e derruba todos.',
+      steps: ['Escolha uma versão. Na fácil a barra é larga e a bola é lenta. Para mestres os túneis são estreitos e os guardas são grandes.', 'Mova a mão para os lados e a barra vermelha segue você. Sem câmera, use o dedo, o mouse ou as setas.', 'Enquanto a bola espera na barra, fique embaixo do túnel. Quando o anel enche, a bola sobe.', 'São seis fases. Quando sobram poucos tijolos, eles caem sozinhos e a próxima fase começa.'],
+      tips: ['Com a borda da barra a bola vai para o lado; com o meio, vai para cima.', 'O tijolo dourado com estrela transforma uma bola em três.', 'O guarda vermelho vai e volta. Se a bola bater nele, ela volta.', 'Com várias bolas você pode deixar uma cair. Só perde uma vida quando cai a última.'],
     },
     sling: {
       name: 'Estilingue de robôs', how: 'Segure o robô, puxe para trás e abra os dedos',
