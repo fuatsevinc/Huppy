@@ -97,6 +97,7 @@ export const PROPS = {
   küp: [() => at(G(box(104, 104, 104, 12, mat('#2f8bff')), at(box(82, 82, 4, 8, mat('#fff')), 0, 0, 54), at(text('B', 74, 0), 0, 2, 60), at(box(82, 82, 4, 8, mat('#ffcb2e')), 54, 0, 0, 0, Math.PI / 2), at(box(82, 82, 4, 8, mat('#ff5d7a')), 0, -54, 0, -Math.PI / 2)), 0, 0, 0, .42, -.55, 0)],
   gemi: [() => G(at(slab([[-74, 0], [74, 0], [48, 42], [-48, 42]], 34, 6, mat('#ff5a2a')), 0, 26, 0), at(slab([[-70, 0], [70, 0], [66, 9], [-66, 9]], 38, 4, mat('#fff')), 0, 26, 0), bar(V(-4, 24), V(-4, -72), 4.5, mat('#8a5a30')), at(slab([[0, 0], [0, 78], [56, 78]], 4, 3, mat('#fff')), 6, -64, 0), at(slab([[0, 0], [0, 60], [-44, 60]], 4, 3, mat('#3fc4ff')), -14, -48, 0), at(slab([[0, 0], [26, 8], [0, 16]], 3, 2, mat('#ffcb2e')), -2, -84, 0))],
   harf: [() => G(at(text('A', 150, 0), -8, 4, 40), at(ball(20, mat('#ffcb2e')), 52, 58, 90))],
+  saat: [() => at(alarm(300, 0), 0, 6, 0, 0, 0, 0, .33)],
   dilim: [() => at(pizza([0, 1, 2, 3, 4], 6, 200, 1), 0, 2, 0, 0, 0, 0, .37)],
   terazi: [() => at(balance(.16, 1), 0, 4, 0, 0, 0, 0, .3)],
   ışık: [() => G(at(ring(66, 17, mat('#ffcb2e', { roughness: .2, clearcoat: 1, emissive: '#ffb000', emissiveIntensity: .35 })), 0, 0, 0, .1, .35), at(star(), 0, 2, 0, 0, 0, 0, .52))],
@@ -110,6 +111,14 @@ export const PROPS = {
 export function prop(name, scale = 1.6) { const [make, opt = {}] = PROPS[name]; return render(G(make()), 200, 200, { scale, cx: 0, cy: 0, flat: true, ...opt }); }
 // Aynı nesneyi kapak sahnesine koyar; eğik çizilenler sahnede de eğik durur.
 export { ring };
+// Çalar saat: hour ve minute kolların açısını verir (dakika olarak on ikiden bu yana).
+export const alarm = (time = 600, z = 0) => {
+  const shell = mat('#16b9c6', { roughness: .25, clearcoat: 1 }), face = mat('#fffdf4', { roughness: .6 }), gold = mat('#ffc62e', { roughness: .22, metalness: .25, clearcoat: 1 }), ink = mat('#1c1430', { roughness: .5 }), hand = (a, len, r, c) => bar(V(-Math.sin(a) * 26, Math.cos(a) * 26, 46), V(Math.sin(a) * len, -Math.cos(a) * len, 46), r, mat(c, { roughness: .25, clearcoat: 1 }));
+  const g = G(at(ring(196, 26, shell), 0, 0, 10), at(ball(190, face), 0, 0, 0)); g.children[1].scale.z = .16;
+  for (const s of [-1, 1]) { const b = at(ball(66, gold), s * 128, -196, 0); b.scale.y = .8; g.add(b, bar(V(s * 100, 170, 0), V(s * 140, 236, 0), 17, gold)); } g.add(bar(V(0, -200, 0), V(0, -262, 0), 9, ink), bar(V(-34, -264, 0), V(34, -264, 0), 15, gold));
+  for (let i = 0; i < 12; i++) { const a = i / 12 * TAU, big = i % 3 === 0; g.add(big ? at(text(String(i || 12), 62, 0, '#1c1430', '#fffdf4'), Math.sin(a) * 138, -Math.cos(a) * 138, 40) : at(ball(8, ink), Math.sin(a) * 148, -Math.cos(a) * 148, 28)); }
+  g.add(hand(time / 720 * TAU, 78, 11, '#ff3151'), hand(time / 60 * TAU, 118, 8, '#1e7bff'), at(ball(18, gold), 0, 0, 50)); return at(g, 0, 0, z);
+};
 // Pizza: list eldeki dilimler, n dilim sayısı. Yüzü öne bakar; out dilimleri ortadan dışa iter.
 export const pizza = (list, n, R = 200, out = 0) => {
   const w = TAU / n, crust = mat('#d08a3e', { roughness: .7 }), cheese = mat('#ffcf4d', { roughness: .45, clearcoat: .4 }), sauce = mat('#d63a1e', { roughness: .5 }), meat = mat('#c4301c', { roughness: .45, clearcoat: .3 }), leaf = mat('#3f8d2c', { roughness: .5 });

@@ -17,6 +17,7 @@ import { drawFront } from '../src/engine/hand.js';
 import { apart, newCount } from '../src/engine/count.js';
 import { jellyAt, makeThrow, path, RULES as BEAM, THROWS } from '../src/engine/beam.js';
 import { flow, wrong } from '../src/engine/circuit.js';
+import { digital, newTime, RULES as HOURS } from '../src/engine/hours.js';
 import { fewest, newOrder } from '../src/engine/pizza.js';
 import { newLoad, RULES as SCALE, solve as weigh } from '../src/engine/scale.js';
 import { KINDS, light, makeScene, PH, PW, RULES as DIFFER, THEMES } from '../src/engine/differ.js';
@@ -782,4 +783,50 @@ test('pizza: kamerada dilim tutulup tabağa bırakılır, zil üstünde beklemek
   pose({ x: 60, y: 60 }, false); g.wait = 0; go(90); const S = g.pizza_, P = g.pizzaPlace();
   for (const o of chooseSlices(S)) { pose({ x: 60, y: 60 }, false); go(40); const from = { x: o.x, y: o.y }; pose(from, false); go(3); pose(from, true); go(6); assert.ok(g.carried(o)); for (let i = 1; i <= 20; i++) { pose({ x: from.x + (P.plate.x - from.x) * i / 20, y: from.y + (P.plate.y - from.y) * i / 20 }, true); go(1); } go(8); pose(P.plate, false); go(12); assert.equal(o.on, true); }
   pose(P.bell, false); go(70); assert.ok(S.won); assert.equal(g.score, 3); assert.equal(g.turned(390, 844).pizza_, S);
+});
+
+// --- Saati kur ---
+const watch = (mode, W = 1280, H = 720) => { const g = new Game('hours', W, H, null, { touch: true, mode }), t = new Touch(), step = (n = 1) => { for (let i = 0; i < n && !g.over; i++) g.update(1 / 60, t.hands(g, 1 / 60)); }; g.wait = 0; step(80); return { g, t, step }; };
+// Kolu saat yönünde ya da tersine, yay üzerinde to dakikasına kadar sürükler.
+const turnHand = (s, id, from, to, d) => { const { g, t, step } = s, full = id === 'hour' ? 720 : 60, at = v => g.hoursAt(v / full * Math.PI * 2, d); let p = at(from); t.press(1, p.x, p.y); step(2); const n = Math.max(12, Math.ceil(Math.abs(to - from) / full * 60)); for (let i = 1; i <= n; i++) { p = at(from + (to - from) * i / n); t.move(1, p.x, p.y); step(); } step(3); t.release(1); step(30); };
+const setClock = s => { const { g } = s, S = g.hours_; if (g.mode.id === 'sonra') { turnHand(s, 'minute', S.now, S.now + S.add, .58); return; } const m = S.target % 60; if (S.now % 60 !== m) turnHand(s, 'minute', S.now % 60, m, .58); if (S.now !== S.target) turnHand(s, 'hour', S.now, S.target, .33); };
+
+test('saati kur: sorular sürüme uyar, dijital yazı doğrudur', () => {
+  for (const mode of Object.keys(HOURS)) for (let i = 0; i < 400; i++) { const q = newTime(mode, i % 8); assert.ok(q.target >= 0 && q.target < 720 && q.target !== q.from); assert.equal(q.target % HOURS[mode].step, 0); if (q.add) assert.equal((q.from + q.add + 720) % 720, q.target); if (mode === 'bucuk' && i % 8 < 3) assert.equal(q.target % 60, 30); }
+  assert.deepEqual([0, 5, 60, 185, 719, 720].map(digital), ['12:00', '12:05', '1:00', '3:05', '11:59', '12:00']);
+});
+
+test('saati kur: kolları çevirerek sekiz saat kurulur, tam puan ve üç yıldız', () => {
+  for (const mode of Object.keys(HOURS)) for (const [W, H] of [[1280, 720], [640, 1280], [720, 960]]) {
+    const s = watch(mode, W, H), { g, step } = s; for (let k = 0; k < 8; k++) { const S = g.hours_; assert.equal(S.k, k, `${mode} ${W}x${H}`); setClock(s); assert.equal(S.now, S.target, `${mode} ${W}x${H} ${k} ${digital(S.from)} ${S.add} ${digital(S.now)} ${digital(S.target)}`); step(60); assert.ok(S.won); step(60 * 3); }
+    assert.ok(g.over); assert.equal(g.score, 24); assert.equal(g.stars.filter(v => g.score >= v).length, 3);
+  }
+});
+
+test('saati kur: yelkovan on ikiyi geçince saat değişir, akrep dakikayı bozmaz', () => {
+  const s = watch('dakika'), { g, step } = s, S = g.hours_; Object.assign(S, { now: 110, view: 110, target: 400 }); step(60); turnHand(s, 'minute', 50, 70, .58); assert.equal(S.now, 130); turnHand(s, 'minute', 10, -10, .58); assert.equal(S.now, 110); turnHand(s, 'hour', 110, 290, .33); assert.equal(S.now, 290); assert.equal(S.moves, 3);
+  Object.assign(S, { now: 715, view: 715 }); step(60); turnHand(s, 'minute', 55, 65, .58); assert.equal(S.now, 5);
+});
+
+test('saati kur: önce kola sonra sayıya dokunmak da yeter', () => {
+  const s = watch('bucuk'), { g, step } = s, S = g.hours_; Object.assign(S, { now: 75, view: 75, target: 510 }); step(60); const at = (h, d) => g.hoursAt(h / 12 * Math.PI * 2, d), touch = p => { tap(s, p.x, p.y); step(30); };
+  touch(S.things[1]); touch(at(6, .84)); assert.equal(S.now % 60, 30); touch(S.things[0]); touch(at(8.5, .84)); assert.equal(S.now, 510); step(60); assert.ok(S.won); assert.equal(g.score, 3);
+});
+
+test('saati kur: el yalnızca geçerken saat kabul edilmez, ipucu bir puan bırakır, tam saatlerde yelkovan durur', () => {
+  let s = watch('tam'), S = s.g.hours_; assert.equal(S.things.length, 1); const p = s.g.hoursAt(0, .33); s.t.press(1, p.x, p.y); s.step(2); for (let i = 1; i <= 60; i++) { const q = s.g.hoursAt(i / 60 * Math.PI * 2, .33); s.t.move(1, q.x, q.y); s.step(); } assert.ok(!S.won && s.g.score === 0); s.t.release(1); s.step(30);
+  const h = s.g.hoursPlace().hint; tap(s, h.x, h.y); s.step(2); assert.equal(S.hints, 1); setClock(s); s.step(60); assert.ok(S.won); assert.equal(s.g.score, 1);
+});
+
+test('saati kur: saat, kart, robot ve düğme birbirine binmez, ekrana sığar', () => {
+  for (const [W, H] of [[1280, 720], [1280, 640], [1280, 590], [640, 1280], [720, 1280], [720, 960], [960, 720]]) {
+    const g = new Game('hours', W, H, null, { touch: true, mode: 'sonra' }), { face: c, R, card: q, hint: h, bot: b } = g.hoursPlace(), m = `${W}x${H}`; assert.ok(c.x - R * 1.05 >= 0 && c.x + R * 1.05 <= W && c.y + R * 1.05 <= H && R > Math.min(W, H) * .2, m); assert.ok(q.x - q.w / 2 >= 0 && q.y - q.h / 2 > 0, m); assert.ok(q.x + q.w / 2 < c.x - R || q.y + q.h / 2 < c.y - R * 1.05, m);
+    assert.ok(Math.hypot(h.x - c.x, h.y - c.y) > R * 1.05 + h.r && h.x + h.r <= W && h.y + h.r <= H, m); assert.ok(Math.hypot(b.x - c.x, b.y - c.y) > R + b.s * .35, m);
+  }
+});
+
+test('saati kur: kamerada topuz tutulup çevrilir, el açılınca kol yerine oturur', () => {
+  const g = new Game('hours', 1280, 720, null, { mode: 'tam' }), h = { hs: 90, l: [] };
+  const pose = (p, shut) => { h.l = Array.from({ length: 21 }, (_, i) => ({ x: p.x + (shut ? 0 : (i % 4 - 1.5) * 40), y: p.y + (i === 0 ? 100 : shut ? 40 : i >= 8 ? -80 : 0) })); h.l[8] = { x: p.x, y: p.y }; h.l[4] = shut ? { x: p.x, y: p.y } : { x: p.x - 90, y: p.y + 40 }; }, go = n => { for (let i = 0; i < n; i++) g.update(1 / 60, [h]); };
+  pose({ x: 60, y: 60 }, false); g.wait = 0; go(80); const S = g.hours_, o = S.things[0], at = v => g.hoursAt(v / 720 * Math.PI * 2, .33); pose({ x: o.x, y: o.y }, false); go(3); pose({ x: o.x, y: o.y }, true); go(6); assert.ok(g.carried(o)); for (let i = 1; i <= 40; i++) { pose(at(S.target * i / 40), true); go(1); } go(8); pose(at(S.target), false); go(12); assert.equal(S.now, S.target); pose({ x: 60, y: 60 }, false); go(60); assert.ok(S.won); assert.equal(g.turned(390, 844).hours_, S);
 });
