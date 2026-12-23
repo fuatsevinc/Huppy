@@ -946,6 +946,10 @@ test('robot sapanı: sürükleyip bırakınca robot uçar, yıldız uyanır, son
   for (const [W, H] of [[1280, 720], [640, 1280], [720, 960]]) { const s = slingGame('kolay', W, H), { g, step } = s, n = g.sling_.queue.length; fling(s, { x: -1.8, y: .3 }); assert.equal(g.sling_.queue.length, n - 1); assert.equal(g.sling_.phase, 'uçuş'); step(150); assert.equal(g.sling_.phase, 'bitti', `${W}x${H}`); assert.equal(g.score, 10 + 5 * (n - 1)); step(150); assert.equal(g.sling_.at, 1); assert.equal(g.turned(H, W).sling_, g.sling_); }
 });
 
+test('robot sapanı: sonuna kadar çekilen robotun arkasında ele yer kalır, kuleler ekrandan taşmaz', () => {
+  for (const [W, H] of [[390, 664], [390, 844], [844, 390], [768, 1024], [1280, 720]]) { const V = slingGame('kolay', W, H).g.slingView(), min = Math.min(W, H); assert.ok(V.px({ x: REST.x - PULL, y: REST.y }).x > min * .17, `${W}x${H}`); assert.ok(V.px({ x: 12.4, y: 0 }).x <= W, `${W}x${H}`); }
+});
+
 test('robot sapanı: az ya da ileri çekince robot harcanmaz', () => {
   const s = slingGame(), n = s.g.sling_.queue.length; for (const p of [{ x: -.2, y: .1 }, { x: 1.4, y: .3 }]) { fling(s, p); assert.equal(s.g.sling_.queue.length, n); assert.equal(s.g.sling_.phase, 'nişan'); s.step(40); }
 });
@@ -962,7 +966,7 @@ test('robot sapanı: mor robot havada üçe bölünür, turuncu hızlanır, çar
 });
 
 test('robot sapanı: ustada robotlar bitince can gider ve bölüm baştan başlar, üçüncüde oyun biter; kolayda robot eklenir', () => {
-  const miss = s => { const at = s.g.sling_; for (let i = 0; i < 9 && s.g.sling_ === at && !s.g.over; i++) { if (at.phase === 'nişan') fling(s, { x: -.14, y: 1.6 }); s.step(60 * 6); } };
+  const miss = s => { const at = s.g.sling_; for (let i = 0; i < 9 && s.g.sling_ === at && !s.g.over; i++) { if (at.phase === 'nişan') fling(s, { x: -.14, y: .6 }); s.step(60 * 6); } };
   const z = slingGame('usta'); for (const left of [2, 1, 0]) { miss(z); assert.equal(z.g.lives, left); assert.equal(z.g.score, 0); } assert.ok(z.g.over);
   const e = slingGame(), n = e.g.sling_.queue.length; miss(e); assert.equal(e.g.sling_.at, 0); assert.equal(e.g.sling_.queue.length, n + 1); assert.ok(!e.g.over);
 });
