@@ -1177,3 +1177,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - Oyuncu dilimlenmiş pizzadan siparişteki kesir kadar dilim koyar. Dal, `claude/yayin-terazi` üstünden başlar.
 - Dosyalar: yeni `src/engine/pizza.js`; `player.js` ve `games.js` içinde birer satır, `touch.js`, `catalog.js`, dil dosyaları, `aramalar.js`, `tools/art/`, `src/scripts/scenes.js`, testler.
+
+### 2026-12-23 | Claude (site konuşması) | HUP-135 | Yayında | Terazi | PR 57
+
+- PR 57, PR 56'nın oyun kısmı: Terazi (geçici kapakla) ve Hava hokeyi'nde çarpışan disklerin düzeltmesi. Canlı dalın ucu 644841e. GitHub testleri geçti, gerçek telefonda denenmedi.
+- PR 56'da kalan tek değişiklik oyun sayfasındaki bozuk "{n} can" kutusu. Oyun değil site değişikliği olduğu için Fuat'ın onayını bekliyor.
+- **Rapor:** Yeni oyun Terazi yayında, Hava hokeyi'ndeki disk hatası da düzeldi.
