@@ -100,6 +100,7 @@ export const PROPS = {
   topbot1: [() => ballBot('#12b8c0')], topbot2: [() => ballBot('#8f3df0', 1)], topbot3: [() => ballBot('#ff7316', 2)],
   sapan: [() => G(at(slingshot(), 0, 24, 0, 0, 0, 0, .3), at(ballBot('#12b8c0'), 0, -44, 26, 0, 0, 0, .5))],
   çizgi: [() => { const m = mat('#9dff12', { metalness: .85, roughness: .1, clearcoat: 1, emissive: '#9dff12', emissiveIntensity: .3, envMap: STUDIO, envMapIntensity: .9 }); return G(tube([V(-66, 44), V(-48, -30), V(-20, -52), V(-2, 0), V(14, 46), V(44, 34), V(64, -40)], 13, m), at(ball(13, m), -66, 44), at(ball(13, m), 64, -40), at(ball(21, mat('#ff2fe0', { clearcoat: 1 })), -2, 0, 14)); }],
+  molekül: [() => at(molecule([[0, 0, '#ff3b4a', 118], [-150, 104, '#f4f6ff', 84], [150, 104, '#f4f6ff', 84]], [[0, 1], [0, 2]]), 0, -14, 0, 0, 0, 0, .33)],
   anahtar: [() => { const m = mat('#ffc21f', { metalness: .3, roughness: .25, clearcoat: .9 }); return at(G(at(ring(24, 9, m), -48, 0), bar(V(-20, 0), V(70, 0), 9, m), at(box(12, 30, 14, 3, m), 64, 18), at(box(12, 22, 14, 3, m), 42, 14), at(ball(7, m), -14, 0)), 0, 0, 0, 0, .15, -.2); }],
   para: [() => { const m = mat('#ffcb2e', { metalness: .3, roughness: .25, clearcoat: .9 }); return at(G(at(disc(74, 16, m, 5), 0, 0, 0, Math.PI / 2), at(ring(62, 4, m), 0, 0, 9), at(star(), 0, 2, 9, 0, 0, 0, .5)), 0, 0, 0, .1, -.4, 0); }],
   kaşık: [() => { const m = mat('#e4e6f2', { metalness: .85, roughness: .16, clearcoat: .5 }); return at(G(at(ball(1, m), -46, 0, 0, 0, 0, 0, [34, 24, 9]), at(ball(1, mat('#a9aec6', { metalness: .85, roughness: .2 })), -46, 0, 5, 0, 0, 0, [26, 17, 7]), bar(V(-14, 0), V(68, 0), 6, m), at(ball(1, m), 68, 0, 0, 0, 0, 0, [13, 9, 6])), 0, 0, 0, 0, 0, -.35); }],
@@ -140,6 +141,8 @@ export const ballBot = (c, mood = 0) => {
 };
 // Sapan: sarı çatal, kırmızı uçlar. Tepesi y = -230, dibi y = 230.
 export const slingshot = () => { const w = mat('#ffb01f', { roughness: .28, clearcoat: 1 }), r = mat('#ff3151', { roughness: .25, clearcoat: 1 }); return G(blob([cap(V(0, 40), V(0, 225), 40, 46), cap(V(0, 40), V(-125, -70), 38, 33), cap(V(-125, -70), V(-132, -195), 33, 31), cap(V(0, 40), V(125, -70), 38, 33), cap(V(125, -70), V(132, -195), 33, 31)], 26, w), ...[-1, 1].map(s => at(ball(1, r), s * 132, -200, 0, 0, 0, 0, [44, 30, 44]))); };
+// Top ve çubuk molekül. balls: [x, y, renk, yarıçap], sticks: [baştaki, sondaki, bağ sayısı].
+export const molecule = (balls, sticks) => G(...sticks.flatMap(([a, b, n = 1]) => { const [x0, y0] = balls[a], [x1, y1] = balls[b], d = Math.hypot(x1 - x0, y1 - y0), u = -(y1 - y0) / d, v = (x1 - x0) / d; return Array.from({ length: n }, (_, i) => { const o = (i - (n - 1) / 2) * 34; return bar(V(x0 + u * o, y0 + v * o), V(x1 + u * o, y1 + v * o), n > 1 ? 11 : 17, mat('#ffc62e', { roughness: .25, clearcoat: 1 })); }); }), ...balls.map(([x, y, c, r]) => at(ball(r, mat(c, { roughness: .14, clearcoat: 1, clearcoatRoughness: .04 }), 96), x, y)));
 // Oyuncak tren: sola bakan lokomotif ve üstünde yük taşıyan vagon. Tekerlek altı y = 150.
 const wheels = (xs, z = 62) => { const g = G(); for (const X of xs) for (const s of [-1, 1]) g.add(at(ring(30, 10, mat('#2f2a4a')), X, 118, s * z), at(ball(17, mat('#ffc62e', { clearcoat: 1 })), X, 118, s * z)); return g; };
 export const engine = () => {

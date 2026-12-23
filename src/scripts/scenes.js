@@ -30,6 +30,7 @@ export const scenes = {
   slime:  ['#8a5cff','#2f1470',''],
   sling:  ['#ffa45c','#a8321a','topbot1 yildiz robot-sevinc'],
   sketch: ['#6a2bd0','#180833',''],
+  molecule: ['#4fe0d8','#0a5a70','robot-merhaba robot-sevinc'],
   float:  ['#b88aff','#0f62c0','robot-merhaba robot-sevinc ordek tas'],
   train:  ['#7fd8ff','#14603a','robot-merhaba robot-sevinc'],
   xray:   ['#3aa0e0','#141c5c',''],
@@ -354,6 +355,15 @@ export function paint(ctx, id, time, target) {
       if(X>0){ run('#ffd9fb',4,max(12,X-11),Math.min(86,X)); line('#ff2fe650',4,X,0,X,100); line('#ff4fe9',1.3,X,0,X,100); if(X>12&&X<86){ oval('#ff18e060',X,at(X),10); oval('#ff18e0',X,at(X),6.5); oval('#fff',X,at(X),2.2); note(X+5,at(X)-13-3*beat,'#ffeb59'); } }
       else { oval('#c8ff3c',end,at(end),3.4); oval('#fff',end,at(end),1.4); }
       break;
+    }
+    case 'molecule': {
+      // İki hidrojen sırayla oksijene takılır, su molekülü sevinçle sallanır.
+      const go=(a,b)=>{ const q=Math.max(0,Math.min(1,(t-a)/(b-a))); return q*q*(3-2*q); }, a=go(.08,.28), b=go(.34,.54), won=t>.56, w=won?sin((t-.56)*26)*.14*Math.exp(-(t-.56)*5):0;
+      const atom=(c,d,u,v,r,k,f)=>{ oval('#1c1430',u,v,r+1.1); oval(d,u,v,r); oval(c,u-r*.12,v-r*.12,r*.84); oval('#ffffffb0',u-r*.38,v-r*.42,r*.24,r*.16); x.font=`800 ${r*1.05}px Rubik,system-ui`; x.textAlign='center'; x.textBaseline='middle'; x.fillStyle=f; x.fillText(k,u,v+r*.08); }, bond=(u,v)=>{ line('#1c1430',5,50,32,u,v); line('#ffcb2e',2.8,50,32,u,v); };
+      x.save(); x.translate(50,38); x.rotate(w); x.translate(-50,-38); const p=[28+(8-28)*(1-a),49+(86-49)*(1-a)], q=[72+(92-72)*(1-b),49+(86-49)*(1-b)];
+      if(a>=1) bond(28,49); else { oval('#ffffff80',28,49,8); } if(b>=1) bond(72,49); else oval('#ffffff80',72,49,8);
+      atom('#ff5a63','#b51433',50,32,14,'O','#fff'); atom('#fff','#b4bcdc',p[0],p[1],9.5,'H','#1c1430'); atom('#fff','#b4bcdc',q[0],q[1],9.5,'H','#1c1430'); x.restore();
+      draw(won?'robot-sevinc':'robot-merhaba',15,17,24); break;
     }
     case 'float': {
       // Ördek suya düşer ve yüzer, taş dibe iner.
