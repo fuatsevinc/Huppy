@@ -1681,3 +1681,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Fuat'ın isteği, bir tuğla kırma videosunun ekran görüntüsüyle: "Bu oyunu da yapalım"
 - Oyun: altta elle yönetilen çubuk, yüzlerce küçük tuğla, kırılmayan duvarlar ve topun girmesi gereken dar tünel. Bölümler ve görünüm bize ait. Kamerasız da oynanır, el topun ve tuğlaların arkasında kalır.
 - Dosyalar: yeni `src/engine/brick.js`; `player.js` ve `games.js` içinde birer satır, `touch.js`, `catalog.js`, dil dosyaları, `aramalar.js`, `src/scripts/scenes.js`, `tools/art/`, testler.
+
+### 2026-12-23 | Claude (saatlik oyun konuşması) | HUP-157 | Başladı | Labirent Mimarı (plandaki 79) | `claude/oyun-labirent`
+
+- Sırayla bir yol karosu çevrilir, evinden kendi fenerine kesintisiz yol kuran kazanır. Kolay robot, zor robot, iki kişi. 8 yaş ve üstü.
+- Dosyalar: yeni `src/engine/maze.js`; `player.js` ve `games.js` içinde birer satır, `touch.js`, `catalog.js`, dil dosyaları, `tools/art/`, `src/scripts/scenes.js`, testler. HUP-156 (tuğla) aynı ortak satırlara dokunuyor; önce giren kalır, sonraki birleştirir.
