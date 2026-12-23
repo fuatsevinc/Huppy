@@ -71,6 +71,7 @@ export default {
       circuit: 'Touche un fil pour le tourner et allume l’ampoule',
       differ: 'Touche l’endroit qui est différent',
       beam: 'La moitié gauche guide le sous-marin de gauche, la droite celui de droite',
+      scale: 'Fais glisser un poids sur le plateau de droite',
       simon: 'Touche les couleurs dans le même ordre',
       rps: 'Touche pierre, feuille ou ciseaux',
       beat: 'Touche l’anneau quand la boule arrive',
@@ -101,6 +102,7 @@ export default {
     songs: { jingle: 'Jingle Bells', nese: 'Hymne à la joie', yildiz: 'Ah ! vous dirai-je, maman', saints: 'When the Saints', elise: 'La Lettre à Élise', turk: 'Marche turque', cancan: 'Cancan', jacques: 'Frère Jacques' },
     alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
     versions: {
+      scale: { kolay: 'Facile : dès 7 ans', gizli: 'Poids secret', iki: 'Deux plateaux', zor: 'Difficile' },
       beam: { minik: 'Petits : 4–5 ans', kolay: 'Facile : dès 6 ans', zor: 'Difficile', robot: 'Avec le robot' },
       differ: { kolay: 'Facile : 6–7 ans', orta: 'Moyen : dès 8 ans', zor: 'Difficile', ayna: 'Miroir' },
       circuit: { kolay: 'Facile : 6–8 ans', orta: 'Moyen : dès 9 ans', zor: 'Difficile', usta: 'Expert' },
@@ -342,6 +344,12 @@ export default {
       about: 'La mer est toute noire et les deux sous-marins n’ont qu’un anneau de lumière. Envoie-le en face, fais-le passer par l’étoile et attrape-le de l’autre côté. À chaque prise, la mer s’éclaire un peu et des poissons apparaissent. Joue à deux, seul avec tes deux mains ou avec le robot. Personne ne perd, vous êtes dans la même équipe.',
       steps: ['Choisis la version qui te convient.', 'Un doigt dans la moitié gauche de l’écran guide le sous-marin de gauche, un doigt dans la moitié droite guide celui de droite. Avec le robot, seul celui de gauche est à toi.', 'L’anneau part tout seul. Les points montrent son chemin.', 'Place l’autre sous-marin au bout du chemin et attrape l’anneau. Il y a seize passes.'],
       tips: ['Bouge avant le départ de l’anneau pour que les points passent par l’étoile.', 'À deux, l’un se place à gauche et l’autre à droite.', 'Un anneau qui touche une méduse s’éteint, garde tes distances.', 'Au clavier, W et S guident la gauche, les flèches haut et bas guident la droite.'],
+    },
+    scale: {
+      name: 'La balance', how: 'Pose des poids sur le plateau et mets les deux côtés à égalité',
+      about: 'Un jouet est posé sur le plateau de gauche. Choisis les bons poids et pose-les à droite pour équilibrer la balance. Elle montre la différence : plus elle est grande, plus le bras penche. Avec le poids secret, c’est en pesant que tu trouves combien pèse le jouet. Avec les deux plateaux, il faut aussi poser des poids à côté du jouet.',
+      steps: ['Choisis la version qui te convient.', 'Attrape un poids avec les doigts et ouvre la main au-dessus du plateau. Sans caméra, fais-le glisser, ou touche le poids puis le plateau.', 'Regarde le signe au milieu : plus grand, plus petit ou égal.', 'Quand les deux côtés sont égaux, le jouet suivant arrive. Il y en a huit.'],
+      tips: ['Calcule d’abord, pose ensuite : moins de coups donnent plus de points.', 'Trop lourd ? Reprends un poids et repose-le sur la tablette.', 'Un poids posé à côté du jouet agit comme une soustraction : 9 = 6 + 3.', 'Si tu es bloqué, le point d’interrogation montre la place d’un poids, mais il coûte des points.'],
     },
     simon: {
       name: 'Mémoire des couleurs', how: 'Répète les couleurs dans le même ordre',

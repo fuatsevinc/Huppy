@@ -71,6 +71,7 @@ export default {
       circuit: 'Tocca un filo per girarlo e accendi la lampadina',
       differ: 'Tocca il punto che è diverso',
       beam: 'La metà sinistra guida il sottomarino a sinistra, la destra quello a destra',
+      scale: 'Trascina un peso sul piatto di destra',
       simon: 'Tocca i colori nello stesso ordine',
       rps: 'Tocca sasso, carta o forbici',
       beat: 'Tocca l’anello quando arriva la pallina',
@@ -101,6 +102,7 @@ export default {
     songs: { jingle: 'Jingle Bells', nese: 'Inno alla gioia', yildiz: 'Brilla, brilla la stellina', saints: 'When the Saints', elise: 'Per Elisa', turk: 'Marcia turca', cancan: 'Can-can', jacques: 'Fra Martino' },
     alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
     versions: {
+      scale: { kolay: 'Facile: da 7 anni', gizli: 'Peso segreto', iki: 'Due piatti', zor: 'Difficile' },
       beam: { minik: 'Piccoli: 4–5 anni', kolay: 'Facile: da 6 anni', zor: 'Difficile', robot: 'Con il robot' },
       differ: { kolay: 'Facile: 6–7 anni', orta: 'Medio: da 8 anni', zor: 'Difficile', ayna: 'Specchio' },
       circuit: { kolay: 'Facile: 6–8 anni', orta: 'Medio: da 9 anni', zor: 'Difficile', usta: 'Esperto' },
@@ -342,6 +344,12 @@ export default {
       about: 'Il mare è buio e i due sottomarini hanno un solo anello di luce. Mandalo dall’altra parte, fallo passare dalla stella e prendilo. A ogni presa il mare si illumina un po’ e compaiono i pesci. Gioca con chi ti sta accanto, senza compagni usando due mani, oppure con il robot. Nessuno perde, siete nella stessa squadra.',
       steps: ['Scegli la versione adatta a te.', 'Un dito nella metà sinistra dello schermo guida il sottomarino a sinistra, un dito nella metà destra quello a destra. Con il robot è tuo solo quello a sinistra.', 'L’anello parte da solo. I puntini mostrano il percorso.', 'Porta l’altro sottomarino alla fine del percorso e prendi l’anello. Ci sono sedici passaggi.'],
       tips: ['Muoviti prima che l’anello parta, così i puntini passano dalla stella.', 'In due, uno sta a sinistra e uno a destra.', 'Se l’anello tocca una medusa si spegne: stai alla larga.', 'Con la tastiera, W e S guidano quello a sinistra, le frecce su e giù quello a destra.'],
+    },
+    scale: {
+      name: 'La bilancia', how: 'Metti i pesi sul piatto e rendi uguali i due lati',
+      about: 'Sul piatto di sinistra c’è un giocattolo. Scegli i pesi giusti e mettili a destra finché la bilancia è in equilibrio. La bilancia mostra la differenza: più è grande, più il braccio si inclina. Con il peso segreto scopri quanto pesa il giocattolo pesandolo. Con due piatti devi mettere dei pesi anche accanto al giocattolo.',
+      steps: ['Scegli la versione adatta a te.', 'Afferra un peso con le dita e apri la mano sopra il piatto. Senza fotocamera trascinalo, oppure tocca il peso e poi il piatto.', 'Guarda il segno al centro: maggiore, minore o uguale.', 'Quando i due lati sono uguali arriva il giocattolo successivo. Ce ne sono otto.'],
+      tips: ['Prima fai la somma, poi metti i pesi: con meno mosse prendi più punti.', 'Troppo pesante? Togli un peso e lascialo sul vassoio.', 'Un peso accanto al giocattolo funziona come una sottrazione: 9 = 6 + 3.', 'Se non sai andare avanti, il punto interrogativo mostra dove va un peso, ma toglie punti.'],
     },
     simon: {
       name: 'Memoria dei colori', how: 'Ripeti i colori nello stesso ordine',

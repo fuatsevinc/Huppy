@@ -71,6 +71,7 @@ export default {
       circuit: 'Tik op een draad om hem te draaien en laat de lamp branden',
       differ: 'Tik op de plek die anders is',
       beam: 'De linkerhelft stuurt de linker duikboot, de rechterhelft de rechter',
+      scale: 'Sleep een gewicht naar de rechterschaal',
       simon: 'Tik de kleuren in dezelfde volgorde aan',
       rps: 'Tik op steen, papier of schaar',
       beat: 'Tik op de ring als de bal er is',
@@ -101,6 +102,7 @@ export default {
     songs: { jingle: 'Jingle Bells', nese: 'Ode aan de vreugde', yildiz: 'Altijd is Kortjakje ziek', saints: 'When the Saints', elise: 'Für Elise', turk: 'Turkse mars', cancan: 'Cancan', jacques: 'Vader Jacob' },
     alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
     versions: {
+      scale: { kolay: 'Makkelijk: vanaf 7', gizli: 'Geheim gewicht', iki: 'Beide schalen', zor: 'Moeilijk' },
       beam: { minik: 'Kleintjes: 4–5 jaar', kolay: 'Makkelijk: vanaf 6', zor: 'Moeilijk', robot: 'Met de robot' },
       differ: { kolay: 'Makkelijk: 6–7 jaar', orta: 'Gemiddeld: vanaf 8 jaar', zor: 'Moeilijk', ayna: 'Spiegel' },
       circuit: { kolay: 'Makkelijk: 6–8 jaar', orta: 'Gemiddeld: vanaf 9 jaar', zor: 'Moeilijk', usta: 'Expert' },
@@ -342,6 +344,12 @@ export default {
       about: 'De zee is donker en de twee duikboten hebben samen één lichtring. Stuur hem naar de overkant, laat hem door de ster gaan en vang hem op. Bij elke vangst wordt de zee wat lichter en komen er vissen tevoorschijn. Speel met iemand naast je, alleen met twee handen of met de robot. Niemand verliest, jullie zijn één team.',
       steps: ['Kies de versie die bij je past.', 'Een vinger in de linkerhelft van het scherm stuurt de linker duikboot, een vinger in de rechterhelft de rechter. Met de robot is alleen de linker van jou.', 'De ring vertrekt vanzelf. De stippen laten zijn weg zien.', 'Breng de andere duikboot naar het einde van de weg en vang de ring. Er zijn zestien passes.'],
       tips: ['Beweeg voordat de ring vertrekt, zodat de stippen door de ster lopen.', 'Met z’n tweeën staat de een links en de ander rechts.', 'Raakt de ring een kwal, dan gaat hij uit. Blijf er dus uit de buurt.', 'Op het toetsenbord stuur je links met W en S en rechts met de pijlen omhoog en omlaag.'],
+    },
+    scale: {
+      name: 'De weegschaal', how: 'Leg gewichten op de schaal en maak beide kanten gelijk',
+      about: 'Op de linkerschaal ligt speelgoed. Kies de juiste gewichten en leg ze op de rechterschaal tot de weegschaal recht staat. De weegschaal laat het verschil zien: hoe groter, hoe schever de arm. Bij het geheime gewicht ontdek je door te wegen hoe zwaar het speelgoed is. Bij beide schalen moet je ook gewichten naast het speelgoed leggen.',
+      steps: ['Kies de versie die bij je past.', 'Pak een gewicht met je vingers en open je hand boven de schaal. Zonder camera sleep je het, of tik je eerst op het gewicht en dan op de schaal.', 'Kijk naar het teken in het midden: groter, kleiner of gelijk.', 'Zijn beide kanten gelijk, dan komt het volgende speelgoed. Er zijn er acht.'],
+      tips: ['Reken eerst en leg dan: minder zetten geven meer punten.', 'Te zwaar? Haal een gewicht eraf en leg het op het blad.', 'Een gewicht naast het speelgoed werkt als aftrekken: 9 = 6 + 3.', 'Kom je er niet uit, dan laat het vraagteken zien waar een gewicht hoort, maar dat kost punten.'],
     },
     simon: {
       name: 'Kleuren onthouden', how: 'Herhaal de kleuren in dezelfde volgorde',
