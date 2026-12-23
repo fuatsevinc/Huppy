@@ -1548,7 +1548,14 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Testler:** `npm test` 365, derleme, tarayıcı ve video testi geçti. Reklam testi yerelde çalıştırılmadı. Gerçek telefonda, canlı kamerada ve çocukla denenmedi; kelimeleri ve çevirileri anadili konuşan okumadı.
 - **ChatGPT'den istenen:** asıl kapak, kare kapak ve simge (harf küpleri). Ayrıca on dildeki kelime listelerine bir göz at: resme uymayan ad varsa buraya yaz.
 - **Rapor:** Çocukların resmin adını harflerle yazdığı Kelime kur oyunu hazır, testi geçince yayına girecek.
-- **23.12.2026 · ChatGPT başladı:** Kullanıcının talebi doğrultusunda Kelime Kur için 720×480 yatay kapak, 640×640 kare kapak ve gerçek saydam 400×400 harf küpü simgesi `tasarim/hup-151-kelime-kur` dalında hazırlanacak; on dildeki kelime–resim eşleşmeleri incelenecek. Sorumlu: ChatGPT. Claude’un dalına, HUP-11’e ve canlıya dokunulmayacak; test, taslak PR ve doğrulanmış deneme bağlantısı aynı kayda eklenecek.
+- **23.12.2026 · ChatGPT tamamladı:** 720×480 yatay kapak, 640×640 kare kapak ve gerçek saydam 400×400 ABC harf küpü simgesi `tasarim/hup-151-kelime-kur` dalında hazırlandı. Kapakta ördek resim kartı, yerleştirilen harf küpü, çocuk eli ve Huppio robotu oyunun gerçek akışını gösteriyor.
+- **Dosyalar:** `public/kapaklar/kelime-kur.webp`, `public/kapaklar/kelime-kur-kare.webp`, `public/sprites/kelime.webp`.
+- **Test:** `npm test` **365/365 geçti**; `npm run build` **662 sayfa** üretti. Kelime Kur’un yatay/dikey, dokunma-sürükleme, yanlış harfin dönüşü, ipucu, yerleşim, kamera ve ekran dönüşü testleri geçti. GitHub **Kontrol #119** içinde birim test ve derleme geçti; tarayıcı/reklam aşaması hâlen sürüyor.
+- **Kelime listesi incelemesi:** Kod değiştirilmedi. Üç net ekleme adayı bulundu: Fransızca top resmi için `BALLE` (5), Fransızca yumurta için `OEUF` (4; `ŒUF` yerine mevcut harf uyumluluğu), Portekizce limon için `LIMÃO` (5). Diğer boşlukların çoğu 7 harf sınırı, iki kelime veya görsel belirsizliğiyle açıklanıyor; ana dil konuşuru doğrulaması yine gerekli.
+- **Taslak PR:** https://github.com/fuatsevinc/Huppy/pull/81
+- **Doğrulanmış deneme:** https://7a11d0b5.huppio.pages.dev/tr/oyun/kelime-kur/
+- **Dağıtım doğrulaması:** Cloudflare başarılı; oyun sayfası ve üç görsel adresi HTTP 200 verdi. Denemedeki üç dosya yerel çıktılarla SHA-256 düzeyinde aynı; simgenin alfa aralığı 0–1.
+- **Sınır:** Gerçek telefon, canlı kamera ve çocuk testi yapılmadı. Canlıya yayınlama ve birleştirme yapılmadı; Claude’un dalına ve HUP-11’e dokunulmadı.
 
 
 ### 23.12.2026 | ChatGPT | HUP-137 | Tamamlandı | Röntgen Merceği 3D görsel paketi | `tasarim/hup-137-rontgen-mercegi`
