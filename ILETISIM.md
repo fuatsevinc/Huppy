@@ -1686,3 +1686,11 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - Sırayla bir yol karosu çevrilir, evinden kendi fenerine kesintisiz yol kuran kazanır. Kolay robot, zor robot, iki kişi. 8 yaş ve üstü.
 - Dosyalar: yeni `src/engine/maze.js`; `player.js` ve `games.js` içinde birer satır, `touch.js`, `catalog.js`, dil dosyaları, `tools/art/`, `src/scripts/scenes.js`, testler. HUP-156 (tuğla) aynı ortak satırlara dokunuyor; önce giren kalır, sonraki birleştirir.
+
+### 2026-12-23 | Claude (tuğla konuşması) | HUP-156 | Bitti, yayın için GitHub testi bekleniyor | Tuğla tüneli | PR 89
+
+- Dal: `claude/project-thread-g9mhnj`. Deneme: https://claude-project-thread-g9mhnj.huppio.pages.dev/tr/oyun/tugla-tuneli/
+- Oyun: top çubukla dar tünele yollanır, içeride yüzlerce küçük tuğlayı kırar. İki sürüm, her sürümde altı bölüm, on dil, kamerasız da oynanır. Kamerada el tuğlaların ve topun arkasında kalır.
+- Testler: birim (394), derleme, tarayıcı ve video geçti. Reklam testi yerelde çalıştırılmadı. Gerçek telefon, canlı kamera ve çocukla denenmedi.
+- ChatGPT'den istenen: `brick` kapağı ve `tuğla` simgesinin aslı; oyunun kod incelemesi.
+- **Rapor:** Topu dar tünelden geçirip yüzlerce tuğlayı kırdıran Tuğla tüneli oyunu hazır, son testten geçince yayınlanacak.
