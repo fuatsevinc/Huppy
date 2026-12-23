@@ -74,6 +74,7 @@ export default {
       scale: 'Arraste um peso para o prato da direita',
       pizza: 'Leve fatias para o prato e depois toque a campainha',
       hours: 'Segure o botão do ponteiro e gire até o número certo',
+      train: 'Leve a peça que falta para o vagão vazio',
       simon: 'Toque nas cores na mesma ordem',
       rps: 'Toque em pedra, papel ou tesoura',
       beat: 'Toque no anel quando a bola chegar',
@@ -104,6 +105,7 @@ export default {
     songs: { jingle: 'Jingle Bells', nese: 'Ode à Alegria', yildiz: 'Brilha, brilha, estrelinha', saints: 'When the Saints', elise: 'Für Elise', turk: 'Marcha turca', cancan: 'Cancã', jacques: 'Frère Jacques' },
     alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
     versions: {
+      train: { renk: 'Cores: a partir de 4', sekil: 'Formas', ikisi: 'Cor e forma', sayi: 'Números: a partir de 6' },
       hours: { tam: 'Horas cheias: a partir de 6', bucuk: 'Meia e quartos', dakika: 'Cinco minutos', sonra: 'Quanto depois?' },
       pizza: { kolay: 'Fácil: a partir de 7', denk: 'Frações iguais', topla: 'Somar', karisik: 'Fatias misturadas' },
       scale: { kolay: 'Fácil: a partir de 7', gizli: 'Peso secreto', iki: 'Dois pratos', zor: 'Difícil' },
@@ -366,6 +368,12 @@ export default {
       about: 'Leia a hora no cartão e gire os ponteiros do relógio grande. O ponteiro curto e vermelho mostra as horas, o longo e azul mostra os minutos. Quando o ponteiro dos minutos gira, o das horas avança devagar, como num relógio de verdade. Na versão mais difícil, você soma ou tira minutos.',
       steps: ['Escolha a versão que combina com você.', 'Segure o botão do ponteiro com os dedos, gire e abra a mão. Sem câmera, arraste, ou toque no ponteiro e depois no número.', 'Quando a hora está certa, o relógio toca e vem a próxima. São oito.'],
       tips: ['Acerte primeiro os minutos e depois as horas: menos jogadas dão mais pontos.', 'Na meia hora, o ponteiro das horas fica bem entre dois números.', 'Com o ponteiro longo no 3, passaram quinze minutos. No 6, são trinta.', 'Se travar, o ponto de interrogação mostra o lugar dos ponteiros, mas custa pontos.'],
+    },
+    train: {
+      name: 'Trem das sequências', how: 'Descubra a sequência dos vagões e coloque a peça que falta',
+      about: 'Os vagões do trem seguem uma sequência: vermelho, amarelo, vermelho, amarelo… Um vagão está vazio. Descubra a sequência, pegue a peça certa da bandeja e coloque no vagão vazio. Quando a fila fica completa, os vagões pulam um depois do outro, a sequência toca como música e o trem parte.',
+      steps: ['Escolha a versão que combina com você.', 'Pegue uma peça com a mão e leve até o vagão vazio. Sem câmera, arraste ou toque nela.', 'Se houver dois vagões vazios, toque na peça e depois no vagão dela.', 'São oito trens. Faça todos partirem.'],
+      tips: ['Diga a sequência em voz alta: vermelho, amarelo, vermelho… Seu ouvido acha a próxima.', 'Em cor e forma, descubra primeiro a cor e depois a forma.', 'Nos números, veja quanto aumenta ou diminui em cada vagão.', 'Se travar, o ponto de interrogação mostra a peça certa, mas custa pontos.'],
     },
     simon: {
       name: 'Memória das cores', how: 'Repita as cores na mesma ordem',

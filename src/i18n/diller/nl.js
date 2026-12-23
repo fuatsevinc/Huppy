@@ -74,6 +74,7 @@ export default {
       scale: 'Sleep een gewicht naar de rechterschaal',
       pizza: 'Leg stukken op het bord en tik dan op de bel',
       hours: 'Pak de knop van de wijzer en draai naar het juiste getal',
+      train: 'Breng het ontbrekende stuk naar de lege wagon',
       simon: 'Tik de kleuren in dezelfde volgorde aan',
       rps: 'Tik op steen, papier of schaar',
       beat: 'Tik op de ring als de bal er is',
@@ -104,6 +105,7 @@ export default {
     songs: { jingle: 'Jingle Bells', nese: 'Ode aan de vreugde', yildiz: 'Altijd is Kortjakje ziek', saints: 'When the Saints', elise: 'Für Elise', turk: 'Turkse mars', cancan: 'Cancan', jacques: 'Vader Jacob' },
     alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
     versions: {
+      train: { renk: 'Kleuren: vanaf 4', sekil: 'Vormen', ikisi: 'Kleur en vorm', sayi: 'Getallen: vanaf 6' },
       hours: { tam: 'Hele uren: vanaf 6', bucuk: 'Half en kwart', dakika: 'Vijf minuten', sonra: 'Hoeveel later?' },
       pizza: { kolay: 'Makkelijk: vanaf 7', denk: 'Gelijke breuken', topla: 'Optellen', karisik: 'Gemengde stukken' },
       scale: { kolay: 'Makkelijk: vanaf 7', gizli: 'Geheim gewicht', iki: 'Beide schalen', zor: 'Moeilijk' },
@@ -366,6 +368,12 @@ export default {
       about: 'Lees de tijd op de kaart en draai de wijzers van de grote klok daarheen. De korte rode wijzer geeft de uren aan, de lange blauwe de minuten. Draait de grote wijzer, dan schuift de kleine langzaam mee, net als bij een echte klok. In de moeilijkste versie tel je minuten op of trek je ze af.',
       steps: ['Kies de versie die bij je past.', 'Pak de knop van de wijzer met je vingers, draai en open je hand. Zonder camera sleep je hem, of tik je eerst op de wijzer en dan op het getal.', 'Klopt de tijd, dan gaat de wekker af en komt de volgende. Er zijn er acht.'],
       tips: ['Zet eerst de grote wijzer en dan de kleine: minder zetten geven meer punten.', 'Bij half staat de kleine wijzer precies tussen twee getallen.', 'Staat de grote wijzer op 3, dan zijn er vijftien minuten voorbij. Op 6 zijn het er dertig.', 'Kom je er niet uit, dan laat het vraagteken zien waar de wijzers horen, maar dat kost punten.'],
+    },
+    train: {
+      name: 'Patronentrein', how: 'Vind het patroon in de wagons en leg het ontbrekende stuk erbij',
+      about: 'In de wagons van de trein zit een patroon: rood, geel, rood, geel… Eén wagon is leeg. Vind het patroon, pak het juiste stuk van het blad en leg het in de lege wagon. Is de rij compleet, dan springen de wagons één voor één, klinkt het patroon als muziek en vertrekt de trein.',
+      steps: ['Kies de versie die bij je past.', 'Pak een stuk met je hand en breng het boven de lege wagon. Zonder camera sleep je het of tik je erop.', 'Zijn er twee wagons leeg, tik dan op het stuk en daarna op zijn wagon.', 'Er zijn acht treinen. Laat ze allemaal vertrekken.'],
+      tips: ['Zeg het patroon hardop: rood, geel, rood… Je oor vindt de volgende.', 'Zoek bij kleur en vorm eerst de kleur en dan de vorm.', 'Kijk bij de getallen hoeveel er per wagon bij komt of af gaat.', 'Kom je er niet uit, dan laat het vraagteken het juiste stuk zien, maar dat kost punten.'],
     },
     simon: {
       name: 'Kleuren onthouden', how: 'Herhaal de kleuren in dezelfde volgorde',

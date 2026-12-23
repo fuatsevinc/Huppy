@@ -74,6 +74,7 @@ export default {
       scale: 'Zieh ein Gewicht auf die rechte Schale',
       pizza: 'Lege Stücke auf den Teller und tippe dann auf die Glocke',
       hours: 'Greife den Knopf am Zeiger und drehe ihn zur richtigen Zahl',
+      train: 'Bring das fehlende Teil zum leeren Wagen',
       simon: 'Tippe die Farben in derselben Reihenfolge an',
       rps: 'Tippe auf Stein, Papier oder Schere',
       beat: 'Tippe auf den Ring, wenn die Kugel ankommt',
@@ -104,6 +105,7 @@ export default {
     songs: { jingle: 'Jingle Bells', nese: 'Ode an die Freude', yildiz: 'Funkel, funkel, kleiner Stern', saints: 'When the Saints', elise: 'Für Elise', turk: 'Türkischer Marsch', cancan: 'Cancan', jacques: 'Bruder Jakob' },
     alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZÄÖÜ',
     versions: {
+      train: { renk: 'Farben: ab 4 Jahren', sekil: 'Formen', ikisi: 'Farbe und Form', sayi: 'Zahlen: ab 6 Jahren' },
       hours: { tam: 'Volle Stunden: ab 6', bucuk: 'Halb und Viertel', dakika: 'Fünf Minuten', sonra: 'Wie viel später?' },
       pizza: { kolay: 'Leicht: ab 7 Jahren', denk: 'Gleiche Brüche', topla: 'Addieren', karisik: 'Gemischte Stücke' },
       scale: { kolay: 'Leicht: ab 7 Jahren', gizli: 'Geheimes Gewicht', iki: 'Beide Schalen', zor: 'Schwer' },
@@ -366,6 +368,12 @@ export default {
       about: 'Lies die Uhrzeit auf der Karte und drehe die Zeiger der großen Uhr dorthin. Der kurze rote Zeiger zeigt die Stunden, der lange blaue die Minuten. Dreht sich der Minutenzeiger, wandert der Stundenzeiger langsam mit, wie bei einer echten Uhr. In der schwersten Variante zählst du Minuten dazu oder ziehst sie ab.',
       steps: ['Wähle die Variante, die zu dir passt.', 'Greife den Knopf am Zeiger mit den Fingern, drehe ihn und öffne die Hand. Ohne Kamera ziehst du ihn oder tippst erst auf den Zeiger und dann auf die Zahl.', 'Stimmt die Uhrzeit, klingelt der Wecker und die nächste kommt. Es gibt acht.'],
       tips: ['Stelle zuerst den Minutenzeiger, dann den Stundenzeiger: Wenige Züge geben mehr Punkte.', 'Bei halb steht der Stundenzeiger genau zwischen zwei Zahlen.', 'Steht der Minutenzeiger auf der 3, sind fünfzehn Minuten vorbei, auf der 6 sind es dreißig.', 'Kommst du nicht weiter, zeigt das Fragezeichen den Platz der Zeiger, das kostet aber Punkte.'],
+    },
+    train: {
+      name: 'Musterzug', how: 'Finde das Muster in den Wagen und ergänze das fehlende Teil',
+      about: 'In den Wagen steckt ein Muster: rot, gelb, rot, gelb … Ein Wagen ist leer. Finde das Muster, nimm das richtige Teil vom Tablett und lege es in den leeren Wagen. Ist die Reihe fertig, hüpfen die Wagen nacheinander, das Muster klingt wie Musik und der Zug fährt los.',
+      steps: ['Wähle die Variante, die zu dir passt.', 'Nimm ein Teil mit der Hand und halte es über den leeren Wagen. Ohne Kamera ziehst du es oder tippst darauf.', 'Sind zwei Wagen leer, tippe auf das Teil und dann auf seinen Wagen.', 'Es gibt acht Züge. Schick sie alle auf die Reise.'],
+      tips: ['Sprich das Muster laut: rot, gelb, rot … Dein Ohr findet das nächste.', 'Bei Farbe und Form suchst du erst die Farbe, dann die Form.', 'Schau bei den Zahlen, um wie viel es von Wagen zu Wagen mehr oder weniger wird.', 'Kommst du nicht weiter, zeigt das Fragezeichen das richtige Teil, das kostet aber Punkte.'],
     },
     simon: {
       name: 'Farben merken', how: 'Wiederhol die Farben in der gleichen Reihenfolge',

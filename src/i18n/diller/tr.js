@@ -76,6 +76,7 @@ export default {
       scale: 'Ağırlığı sürükle, sağ kefeye bırak',
       pizza: 'Dilimleri tabağa taşı, sonra zile dokun',
       hours: 'Kolun topuzunu tut, doğru sayıya çevir',
+      train: 'Eksik parçayı boş vagona taşı',
       simon: 'Yanan renklere aynı sırayla dokun',
       rps: 'Taşa, kağıda ya da makasa dokun',
       beat: 'Top halkaya gelince halkaya dokun',
@@ -106,6 +107,7 @@ export default {
     songs: { jingle: 'Jingle Bells', nese: 'Neşeye övgü', yildiz: 'Küçük yıldız', saints: 'When the Saints', elise: 'Für Elise', turk: 'Türk Marşı', cancan: 'Kankan', jacques: 'Frère Jacques' },
     alphabet: 'ABCÇDEFGĞHIİJKLMNOÖPRSŞTUÜVYZ',
     versions: {
+      train: { renk: 'Renkler: 4 yaş üstü', sekil: 'Şekiller', ikisi: 'Renk ve şekil', sayi: 'Sayılar: 6 yaş üstü' },
       hours: { tam: 'Tam saatler: 6 yaş üstü', bucuk: 'Buçuk ve çeyrek', dakika: 'Beşer dakika', sonra: 'Kaç dakika sonra?' },
       pizza: { kolay: 'Kolay: 7 yaş üstü', denk: 'Denk kesirler', topla: 'Toplama', karisik: 'Karışık dilimler' },
       scale: { kolay: 'Kolay: 7 yaş üstü', gizli: 'Gizli ağırlık', iki: 'İki kefe', zor: 'Zor' },
@@ -368,6 +370,12 @@ export default {
       about: 'Karttaki saati oku, büyük saatin kollarını tutup oraya çevir. Kısa kırmızı kol akrep, saati gösterir. Uzun mavi kol yelkovan, dakikayı gösterir. Yelkovan dönünce akrep de gerçek saatteki gibi yavaşça ilerler. En zor sürümde saatin üstüne dakika ekler ya da ondan dakika çıkarırsın.',
       steps: ['Sana uygun sürümü seç.', 'Kolun ucundaki topuzu parmaklarınla tut, çevir, elini açıp bırak. Kamerasız oynarken sürükle ya da önce kola, sonra sayıya dokun.', 'Karttaki saate gelince saat çalar ve sıradaki gelir. Sekiz saat var.'],
       tips: ['Önce yelkovanı, sonra akrebi kur: az hamleyle çözmek daha çok puan verir.', 'Buçukta akrep iki sayının tam ortasında durur.', 'Yelkovan 3 üstündeyken on beş, 6 üstündeyken otuz dakika geçmiştir.', 'Takılırsan soru işareti kolların yerini gösterir, ama puanı azaltır.'],
+    },
+    train: {
+      name: 'Örüntü treni', how: 'Vagonlardaki sırayı bul, eksik parçayı yerine koy',
+      about: 'Trenin vagonlarında bir sıra var: kırmızı, sarı, kırmızı, sarı… Bir vagon boş kalmış. Sırayı bul, tepsiden doğru parçayı alıp boş vagona koy. Dizi tamamlanınca vagonlar sırayla zıplar, sıra müzik gibi çalar ve tren yola çıkar.',
+      steps: ['Sana uygun sürümü seç.', 'Parçayı elinle al, boş vagonun üstüne götür. Kamerasız oynarken sürükle ya da parçaya dokun.', 'İki vagon boşsa parçaya, sonra gideceği vagona dokun.', 'Sekiz tren var. Her birini yolcu et.'],
+      tips: ['Sırayı yüksek sesle söyle: kırmızı, sarı, kırmızı… Sıradakini kulağın bulur.', 'Renk ve şekil sürümünde önce rengi, sonra şekli bul.', 'Sayılarda her vagonda ne kadar arttığına ya da azaldığına bak.', 'Takılırsan soru işareti doğru parçayı gösterir, ama puanı azaltır.'],
     },
     simon: {
       name: 'Renk hafızası', how: 'Yanan renkleri aynı sırayla tekrarla',
