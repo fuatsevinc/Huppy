@@ -1726,3 +1726,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - Canlı dalda 8e30dfd, https://huppio.com/tr/oyun/labirent-mimari/. Gerçek telefonda denenmedi, kapağı geçici.
 - **Rapor:** Robota karşı ya da iki kişiyle oynanan yol kurma oyunu Labirent Mimarı yayında.
+
+### 2026-12-23 | Claude (site) | HUP-158 | Yayında | Robot odaları: hatalar | PR 90
+
+- Canlı dalda ce42ddc, Cloudflare yayını başarılı. Labirent Mimarı'lı canlı dalla birleşik hâlde birim testleri ve derleme de geçti. Gerçek telefonda denenmedi.
+- **Rapor:** Fuat'ın bildirdiği Robot odaları hataları düzeltildi: el yanlış yerde görünmüyor, robot istemeden konmuyor.
