@@ -50,6 +50,7 @@ export default {
     handShow: 'Đưa tay ra trước camera', handWait: 'Đưa tay ra, trò chơi đang chờ', level: 'Cấp {n}', missed: 'Trượt rồi', series: '{n} lần liên tiếp!',
     record: 'Kỷ lục mới!', over: 'Hết lượt', toStar: 'Thêm {p} điểm để được sao thứ {n}', allStars: 'Bạn đã có đủ ba sao', longest: 'Chuỗi dài nhất: {n}',
     notes: ['Đồ', 'Rê', 'Mi', 'Fa', 'Sol', 'La', 'Si'],
+    inks: { neon: 'Neon', gitar: 'Ghi-ta', davul: 'Trống', keman: 'Vĩ cầm', saz: 'Đàn saz', flut: 'Sáo' },
     // Kamerasız oynarken gösterilen kısa anlatım
     touch: {
       catch: 'Chạm vào trái cây đang rơi, đừng chạm vào bom',
@@ -222,7 +223,7 @@ export default {
     sketch: {
       name: 'Vẽ nhạc', how: 'Chụm hai ngón tay, vẽ trong không trung và lắng nghe',
       about: 'Mỗi nét bạn vẽ trong không trung đều trở thành âm nhạc. Chụm ngón cái và ngón trỏ, một ống xanh lấp lánh sẽ hiện ra từ tay bạn. Vệt sáng hồng quét từ trái sang phải và phát ra âm thanh khi chạm vào nét vẽ: ở trên âm cao, ở dưới âm trầm. Giai điệu lặp lại liên tục và mỗi nét mới sẽ hòa vào.',
-      steps: ['Đưa tay ra trước camera. Hai ô vuông nhỏ hiện ở đầu ngón tay.', 'Chụm ngón cái và ngón trỏ rồi di chuyển tay. Mở ngón tay để kết thúc nét vẽ.', 'Nhìn theo vệt sáng hồng và nghe bức vẽ của bạn. Vẽ thêm nét mới.', 'Nhấn nút xóa để bắt đầu lại.'],
+      steps: ['Đưa tay ra trước camera. Hai ô vuông nhỏ hiện ở đầu ngón tay.', 'Chụm ngón cái và ngón trỏ rồi di chuyển tay. Mở ngón tay để kết thúc nét vẽ.', 'Nhìn theo vệt sáng hồng và nghe bức vẽ của bạn. Vẽ thêm nét mới.', 'Chọn nhạc cụ bằng màu ở phía trên: hồng là ghi-ta, đỏ là trống, xanh dương là vĩ cầm, vàng là đàn saz, trắng là sáo. Chụm ngón tay trên màu đó hoặc chạm vào màn hình.', 'Nhấn nút xóa để bắt đầu lại.'],
       tips: ['Các nốt luôn hợp nhau nên rất khó chơi sai.', 'Một cái chụm ngắn là một nốt; một hàng chấm tạo thành nhịp điệu.', 'Nét ngang là một âm dài, nét lượn sóng là một giai điệu.', 'Vẽ một vòng tròn, bạn sẽ nghe hai nốt cùng lúc.', 'Viết tên bạn, nghe thử rồi quay video.'],
     },
     sax: {

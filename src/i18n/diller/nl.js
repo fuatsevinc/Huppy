@@ -50,6 +50,7 @@ export default {
     handShow: 'Laat je hand aan de camera zien', handWait: 'Laat je hand zien, het spel wacht', level: 'Level {n}', missed: 'Gemist', series: '{n} op rij!',
     record: 'Nieuw record!', over: 'Spel afgelopen', toStar: 'Nog {p} tot ster {n}', allStars: 'Alle drie de sterren zijn van jou', longest: 'Langste reeks: {n}',
     notes: ['C', 'D', 'E', 'F', 'G', 'A', 'B'],
+    inks: { neon: 'Neon', gitar: 'Gitaar', davul: 'Drumstel', keman: 'Viool', saz: 'Saz', flut: 'Fluit' },
     // Kamerasız oynarken gösterilen kısa anlatım
     touch: {
       catch: 'Tik op het vallende fruit, maar niet op de bom',
@@ -222,7 +223,7 @@ export default {
     sketch: {
       name: 'Teken muziek', how: 'Knijp twee vingers samen, teken in de lucht en luister',
       about: 'Elke lijn die je in de lucht tekent, wordt muziek. Breng duim en wijsvinger bij elkaar en er komt een glanzende groene buis uit je hand. Een roze licht gaat van links naar rechts en laat je lijn klinken waar het hem raakt: boven hoog, onder laag. Het wijsje blijft rondgaan en elke nieuwe lijn doet mee.',
-      steps: ['Laat je hand aan de camera zien. Op je vingertoppen verschijnen twee vierkantjes.', 'Breng duim en wijsvinger bij elkaar en beweeg je hand. Doe je vingers open om de lijn te stoppen.', 'Volg het roze licht en luister naar je tekening. Teken er nieuwe lijnen bij.', 'Druk op de wisknop om opnieuw te beginnen.'],
+      steps: ['Laat je hand aan de camera zien. Op je vingertoppen verschijnen twee vierkantjes.', 'Breng duim en wijsvinger bij elkaar en beweeg je hand. Doe je vingers open om de lijn te stoppen.', 'Volg het roze licht en luister naar je tekening. Teken er nieuwe lijnen bij.', 'Kies bovenaan met een kleur je instrument: roze gitaar, rood drumstel, blauw viool, geel saz, wit fluit. Knijp er je vingers samen of tik op het scherm.', 'Druk op de wisknop om opnieuw te beginnen.'],
       tips: ['De tonen passen altijd bij elkaar, fout spelen is lastig.', 'Een kort tikje is één toon; een rij stippen wordt een ritme.', 'Een vlakke lijn is een lange toon, een golflijn is een wijsje.', 'Teken een ring en je hoort twee tonen tegelijk.', 'Schrijf je naam, luister hoe hij klinkt en maak een video.'],
     },
     sax: {

@@ -52,6 +52,7 @@ export default {
     handShow: 'Elini kameraya göster', handWait: 'Elini göster, oyun seni bekliyor', level: 'Seviye {n}', missed: 'Kaçtı', series: '{n} seri!',
     record: 'Yeni rekor!', over: 'Oyun bitti', toStar: '{p} puan daha: {n} yıldız', allStars: 'Üç yıldızın üçü de senin', longest: 'En uzun seri {n}',
     notes: ['Do', 'Re', 'Mi', 'Fa', 'Sol', 'La', 'Si'],
+    inks: { neon: 'Neon', gitar: 'Gitar', davul: 'Bateri', keman: 'Keman', saz: 'Saz', flut: 'Flüt' },
     // Kamerasız oynarken gösterilen kısa anlatım
     touch: {
       catch: 'Düşen meyvelere dokun, bombaya dokunma',
@@ -224,7 +225,7 @@ export default {
     sketch: {
       name: 'Müzik çiz', how: 'İki parmağını birleştir, havaya çiz ve çizgini dinle',
       about: 'Havaya çizdiğin her çizgi müziğe dönüşür. Başparmağınla işaret parmağını birleştirince elinden parlak yeşil bir boru çıkar. Pembe ışık ekranı soldan sağa tarar ve çizgine değdiği yerde ses verir: yukarısı ince, aşağısı kalın. Ezgi durmadan döner, her yeni çizgi ona katılır.',
-      steps: ['Elini kameraya göster. Parmak uçlarında iki küçük kare belirir.', 'Başparmağınla işaret parmağını birleştir ve elini gezdir. Parmaklarını açınca çizgi biter.', 'Pembe ışığı izle ve çizdiğini dinle. Üstüne yeni çizgiler ekle.', 'Baştan başlamak için Temizle düğmesine bas.'],
+      steps: ['Elini kameraya göster. Parmak uçlarında iki küçük kare belirir.', 'Başparmağınla işaret parmağını birleştir ve elini gezdir. Parmaklarını açınca çizgi biter.', 'Pembe ışığı izle ve çizdiğini dinle. Üstüne yeni çizgiler ekle.', 'Üstteki renklerden çalgını seç: pembe gitar, kırmızı bateri, mavi keman, sarı saz, beyaz flüt. Üstünde çimdikle ya da ekrana dokun.', 'Baştan başlamak için Temizle düğmesine bas.'],
       tips: ['Notalar her zaman birbirine uyar, yanlış ses çıkarman zor.', 'Kısa bir dokunuş tek nota olur; sağa doğru noktalar dizersen ritim çıkar.', 'Yatay bir çizgi uzun bir ses, dalgalı bir çizgi ezgi olur.', 'Bir halka çiz: aynı anda iki ses duyarsın.', 'Adını yaz ve nasıl duyulduğunu dinle, sonra videosunu çek.'],
     },
     sax: {

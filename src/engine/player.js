@@ -99,6 +99,9 @@ function closeSound() { sound?.ctx.suspend().catch(() => {}); routeSound('auto')
 // Telefon araması, başka uygulamaya geçiş ya da kameranın açılması sesi durdurabilir. Oyun sürüyorsa ses yeniden açılır.
 function wakeSound() { if (sound && running && live() && !document.hidden && sound.ctx.state !== 'running') sound.ctx.resume().catch(() => {}); }
 for (const e of ['pointerdown', 'pointerup', 'keydown']) addEventListener(e, wakeSound, true);
+// Kamera açılırken iPhone'da ses "çalışıyor" görünüp saati durabilir: saat iki saniye ilerlemezse ses kapatılıp açılır.
+let clockWas = -1, clockAt = 0;
+function watchSound(now) { const c = sound?.ctx; if (!c || c.state !== 'running' || c.currentTime !== clockWas) { clockWas = c?.currentTime ?? -1; clockAt = now; } else if (now - clockAt > 2000) { clockAt = now; c.suspend().then(wakeSound, () => {}); } }
 // Ses düğmesi. Seçim yalnızca düğmeye basılınca bu cihazda saklanır.
 let muted = false; try { muted = localStorage.getItem('ses') === 'kapali'; } catch { /* depo kapalı, ses açık başlar */ }
 function showMute() { const b = $('mute'); b.setAttribute('aria-pressed', muted); b.setAttribute('aria-label', muted ? T.unmute : T.mute); }
@@ -156,7 +159,7 @@ const screenSize = () => { const r = clamp(innerWidth / innerHeight, .5, 2); ret
 // Telefon dönünce ölçüler değişir. Puan, can ve süre korunur; alan yeni ekrana göre kurulur ve oyun geri sayımla sürer.
 function rotate() {
   setup(); body = null; tracks = []; if (!game) return;
-  game.stop(); game = game.turned(W, H, picks[mode]); game.view = { frame, get stage() { return stage; } };
+  game.stop(); game = game.turned(W, H, picks[mode]); game.view = { frame, get stage() { return stage; } }; markBar();
 }
 // Nesne boyama yalnızca "Tel ve boya" açılınca hazırlanır; öbür oyunlar 6 MB daha az indirir.
 let segModel = null;
@@ -165,7 +168,9 @@ function paintReady() {
   segModel ??= loadObjects().catch(e => { console.error(e); segModel = null; toast(T.objFail); });
   const w = W, h = H; segModel.then(m => { if (m && w === W && h === H) seg = new Segmenter(m, W, H); });
 }
-function layout() { if (!W) return; const s = Math.min(innerWidth / W, innerHeight / H); $('stage').style.width = W * s + 'px'; $('stage').style.height = H * s + 'px'; }
+function layout() { if (!W) return; const s = Math.min(innerWidth / W, innerHeight / H); $('stage').style.width = W * s + 'px'; $('stage').style.height = H * s + 'px'; markBar(); }
+// Oyun kendi düğmelerini sağ üstteki site düğmelerinin altına koymasın diye onların sol kenarı ve altı oyun ölçüsünde verilir.
+function markBar() { if (!game) return; const o = $('stage').getBoundingClientRect(), b = $('topbar').getBoundingClientRect(); if (o.width && b.width) game.bar = { x: (b.left - o.left) / o.width * W, y: (b.bottom - o.top) / o.height * H }; }
 addEventListener('resize', layout);
 function clearAll() { objs.forEach(o => R.gl.deleteTexture(o.tex)); objs = []; studio = touch && mode === 'free' ? new Studio(W, H, { strs, strip: onStrip, use: s => useStrip(s, performance.now()), focus: o => focus(o, performance.now()), active: () => active }) : null; strs.list = []; strs.sparks = []; making = null; active = null; want = null; hudA = 0; }
 
@@ -202,6 +207,7 @@ function finishFrame(now) {
   if (rec) signature();
   if (rec) $('time').textContent = clock(now - rec.t0);
   if (!touch) handButtons(now);
+  watchSound(now);
 }
 // Paylaşılan videolarda sitenin adı görünür.
 const ADDRESS = SITE.url ? new URL(SITE.url).host : SITE.name;   // videoyu gören siteyi bulsun
@@ -228,7 +234,7 @@ function playGame(now, dt) {
   $('film').textContent = rec ? T.filmEnd : T.film; $('again2').hidden = !game.over || menuOpen || choosing || game.clock - game.endAt < 1.3; finishFrame(now);
 }
 function play(id) {
-  game?.stop(); mode = id; counter.start(id, { dokunma: !!touch, tv }); body = null; if (touch) { touch.clear(); document.activeElement?.blur(); } if (ROLLS[id]) loadSprites(ROOT, [ROLLS[id]]); menu(false); clearAll(); tracks = []; toastUntil = 0; choose(false); game = id === 'free' ? null : new Game(id, W, H, sound, { ...picks[id], touch: !!touch }); if (game) game.view = { frame, get stage() { return stage; } }; $('hudbtn').style.visibility = touch || game?.def.held || game?.def.bare ? 'hidden' : ''; versionButton(); if (!game && !touch) { try { paintReady(); } catch (e) { console.error(e); toast(T.paintFail); } } $('clear').style.visibility = game && !game.def.bare ? 'hidden' : ''; $('clear').toggleAttribute('data-h', id === 'sketch'); faces = []; shell.classList.toggle('tuval', !game || !!game.def.bare); $('again2').hidden = true;
+  game?.stop(); mode = id; counter.start(id, { dokunma: !!touch, tv }); body = null; if (touch) { touch.clear(); document.activeElement?.blur(); } if (ROLLS[id]) loadSprites(ROOT, [ROLLS[id]]); menu(false); clearAll(); tracks = []; toastUntil = 0; choose(false); game = id === 'free' ? null : new Game(id, W, H, sound, { ...picks[id], touch: !!touch }); if (game) { game.view = { frame, get stage() { return stage; } }; markBar(); } $('hudbtn').style.visibility = touch || game?.def.held || game?.def.bare ? 'hidden' : ''; versionButton(); if (!game && !touch) { try { paintReady(); } catch (e) { console.error(e); toast(T.paintFail); } } $('clear').style.visibility = game && !game.def.bare ? 'hidden' : ''; $('clear').toggleAttribute('data-h', id === 'sketch'); faces = []; shell.classList.toggle('tuval', !game || !!game.def.bare); $('again2').hidden = true;
 }
 // ---- sürümler: üst sırada çalgı ya da zorluk, altında oyunun sürümleri. Seçim bu açılış boyunca hatırlanır.
 const picks = {}; let choosing = false;
@@ -424,6 +430,7 @@ function gestures(now) {
   let down = null; const at = e => { const r = hud.getBoundingClientRect(); return { x: (e.clientX - r.left) / r.width * W, y: (e.clientY - r.top) / r.height * H }; };
   const st = $('stage');
   st.addEventListener('pointerdown', e => { if (game || touch || e.target.closest('button')) return; const p = at(e), s = onStrip(p); down = { s }; st.setPointerCapture(e.pointerId); if (s) useStrip(s, performance.now()); });
+  st.addEventListener('pointerdown', e => { if (!game || touch || game.over || menuOpen || choosing || trouble || e.button || e.target.closest('button')) return; const p = at(e); game[game.id + 'Tap']?.(p.x, p.y); });   // kameralı oyunda oyunun kendi düğmeleri
   st.addEventListener('pointermove', e => { if (down?.s) { const b = strip(down.s[0]); useStrip([down.s[0], clamp((at(e).y - b.y) / b.h, 0, 1)], performance.now()); } });
   st.addEventListener('pointerup', e => { if (down && !down.s && !touch) pick(at(e), performance.now()); down = null; });
   st.addEventListener('pointercancel', () => { down = null; });

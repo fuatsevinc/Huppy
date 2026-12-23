@@ -50,6 +50,7 @@ export default {
     handShow: 'Zeig der Kamera deine Hand', handWait: 'Zeig deine Hand, das Spiel wartet', level: 'Level {n}', missed: 'Verpasst', series: '{n} in Folge!',
     record: 'Neuer Rekord!', over: 'Spiel vorbei', toStar: 'Noch {p} bis Stern {n}', allStars: 'Alle drei Sterne gehören dir', longest: 'Längste Serie: {n}',
     notes: ['C', 'D', 'E', 'F', 'G', 'A', 'H'],
+    inks: { neon: 'Neon', gitar: 'Gitarre', davul: 'Schlagzeug', keman: 'Geige', saz: 'Saz', flut: 'Flöte' },
     // Kamerasız oynarken gösterilen kısa anlatım
     touch: {
       catch: 'Tippe auf das fallende Obst, aber nicht auf die Bombe',
@@ -222,7 +223,7 @@ export default {
     sketch: {
       name: 'Musik malen', how: 'Zwei Finger zusammen, in die Luft malen und zuhören',
       about: 'Jede Linie, die du in die Luft malst, wird zu Musik. Bringst du Daumen und Zeigefinger zusammen, kommt eine glänzende grüne Röhre aus deiner Hand. Ein pinkes Licht wandert von links nach rechts und bringt deine Linie zum Klingen: oben hoch, unten tief. Die Melodie läuft im Kreis, und jede neue Linie spielt mit.',
-      steps: ['Zeig der Kamera deine Hand. An den Fingerspitzen erscheinen zwei kleine Quadrate.', 'Bring Daumen und Zeigefinger zusammen und bewege die Hand. Öffnest du die Finger, endet die Linie.', 'Folge dem pinken Licht und hör dir dein Bild an. Male neue Linien dazu.', 'Mit der Taste zum Löschen fängst du von vorn an.'],
+      steps: ['Zeig der Kamera deine Hand. An den Fingerspitzen erscheinen zwei kleine Quadrate.', 'Bring Daumen und Zeigefinger zusammen und bewege die Hand. Öffnest du die Finger, endet die Linie.', 'Folge dem pinken Licht und hör dir dein Bild an. Male neue Linien dazu.', 'Wähle oben mit der Farbe dein Instrument: Pink ist Gitarre, Rot Schlagzeug, Blau Geige, Gelb Saz, Weiß Flöte. Führe darüber zwei Finger zusammen oder tippe auf den Bildschirm.', 'Mit der Taste zum Löschen fängst du von vorn an.'],
       tips: ['Die Töne passen immer zusammen, falsch spielen ist schwer.', 'Ein kurzer Tipp ist ein einzelner Ton; viele Punkte nebeneinander ergeben einen Rhythmus.', 'Eine waagerechte Linie klingt lang, eine Welle wird zur Melodie.', 'Male einen Ring, dann hörst du zwei Töne zugleich.', 'Schreib deinen Namen, hör ihn dir an und nimm ein Video auf.'],
     },
     sax: {

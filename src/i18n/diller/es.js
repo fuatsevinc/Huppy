@@ -50,6 +50,7 @@ export default {
     handShow: 'Enseña la mano a la cámara', handWait: 'Enseña la mano, el juego te espera', level: 'Nivel {n}', missed: 'Se escapó', series: '¡{n} seguidos!',
     record: '¡Nuevo récord!', over: 'Fin del juego', toStar: '{p} más para la estrella {n}', allStars: 'Las tres estrellas son tuyas', longest: 'Mejor racha: {n}',
     notes: ['Do', 'Re', 'Mi', 'Fa', 'Sol', 'La', 'Si'],
+    inks: { neon: 'Neón', gitar: 'Guitarra', davul: 'Batería', keman: 'Violín', saz: 'Saz', flut: 'Flauta' },
     // Kamerasız oynarken gösterilen kısa anlatım
     touch: {
       catch: 'Toca la fruta que cae, pero no la bomba',
@@ -222,7 +223,7 @@ export default {
     sketch: {
       name: 'Dibuja música', how: 'Junta dos dedos, dibuja en el aire y escucha tu línea',
       about: 'Cada línea que dibujas en el aire se convierte en música. Junta el pulgar y el índice y de tu mano sale un tubo verde brillante. Una luz rosa recorre la pantalla de izquierda a derecha y hace sonar tu línea donde la toca: arriba agudo, abajo grave. La melodía se repite sin parar y cada línea nueva se suma.',
-      steps: ['Enseña la mano a la cámara. Aparecen dos cuadraditos en la punta de los dedos.', 'Junta el pulgar y el índice y mueve la mano. Abre los dedos para terminar la línea.', 'Sigue la luz rosa y escucha tu dibujo. Añade más líneas encima.', 'Pulsa el botón de borrar para empezar de nuevo.'],
+      steps: ['Enseña la mano a la cámara. Aparecen dos cuadraditos en la punta de los dedos.', 'Junta el pulgar y el índice y mueve la mano. Abre los dedos para terminar la línea.', 'Sigue la luz rosa y escucha tu dibujo. Añade más líneas encima.', 'Elige un instrumento con los colores de arriba: rosa guitarra, rojo batería, azul violín, amarillo saz, blanco flauta. Junta los dedos encima o toca la pantalla.', 'Pulsa el botón de borrar para empezar de nuevo.'],
       tips: ['Las notas siempre combinan, es difícil equivocarse.', 'Un toque corto es una sola nota; una fila de puntos hace un ritmo.', 'Una línea plana es un sonido largo, una ondulada es una melodía.', 'Dibuja un anillo y oirás dos notas a la vez.', 'Escribe tu nombre, escucha cómo suena y graba un vídeo.'],
     },
     sax: {
