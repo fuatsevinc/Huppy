@@ -23,6 +23,7 @@ import '../engine/scale.js';
 import '../engine/pizza.js';
 import '../engine/hours.js';
 import '../engine/train.js';
+import '../engine/float.js';
 import '../engine/sling.js';
 import '../engine/sketch.js';
 import '../engine/lens.js';
@@ -71,6 +72,7 @@ const CONTENT = {
   row: { slug: 'uclu-sira', category: 'zihin', color: '#c2410c' },
   hockey: { slug: 'hava-hokeyi', category: 'hizli', color: '#0b5fa5' },
   color: { slug: 'boyama-kitabi', category: 'zihin', color: '#b4236f' },
+  float: { slug: 'yuzer-mi-batar-mi', category: 'zihin', color: '#0f6fc4' },
   train: { slug: 'oruntu-treni', category: 'zihin', color: '#1c7a4a' },
   xray: { slug: 'rontgen-mercegi', category: 'zihin', color: '#17407a' },
   hours: { slug: 'saati-kur', category: 'zihin', color: '#0f6f8a' },

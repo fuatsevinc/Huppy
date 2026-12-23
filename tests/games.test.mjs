@@ -17,6 +17,7 @@ import { drawFront } from '../src/engine/hand.js';
 import { apart, newCount } from '../src/engine/count.js';
 import { jellyAt, makeThrow, path, RULES as BEAM, THROWS } from '../src/engine/beam.js';
 import { flow, wrong } from '../src/engine/circuit.js';
+import { newPool, THINGS } from '../src/engine/float.js';
 import { newTrain, same, WAGONS } from '../src/engine/train.js';
 import { LEVELS, PULL, REST, advance, build, power, shoot as launch } from '../src/engine/sling.js';
 import { LOOP, MOST, notesAt, pitchAt, STEP, STEPS } from '../src/engine/sketch.js';
@@ -1001,4 +1002,53 @@ test('müzik çiz: kamerada çimdik çizer, açık el ve yumruk çizmez, aynı e
   let g = draw('pinch'); assert.equal(g.sketch_.strokes.length, 1); assert.ok(g.sketch_.strokes[0].path.length > 20); assert.equal(draw('open').sketch_.strokes.length, 0); assert.equal(draw('point').sketch_.strokes.length, 0);
   g = new Game('sketch', 1280, 720, null, {}); const two = [0, 6].map(d => ({ l: handAt('pinch', 400 + d, 500, 200), hs: 106 })); for (let i = 0; i < 5; i++) g.update(1 / 30, two); assert.equal(g.sketch_.strokes.length, 1);
   g = new Game('sketch', 1280, 720, null, {}); const far = [300, 900].map(X => ({ l: handAt('pinch', X, 500, 200), hs: 106 })); for (let i = 0; i < 5; i++) g.update(1 / 30, far); assert.equal(g.sketch_.strokes.length, 2);
+});
+
+// --- Yüzer mi, batar mı? ---
+const POOL = ['kolay', 'sasirtan', 'uclu'], poolside = (mode, W = 1280, H = 720) => { const g = new Game('float', W, H, null, { touch: true, mode }), t = new Touch(), step = (n = 1) => { for (let i = 0; i < n && !g.over; i++) g.update(1 / 60, t.hands(g, 1 / 60)); }; g.wait = 0; step(90); return { g, t, step }; };
+const halfOf = (g, side) => { const K = g.floatPlace().tank; return { x: side === 'up' ? (K.l + K.mid) / 2 : (K.r + K.mid) / 2, y: K.rim + 5 }; }, truth = o => THINGS[o.kind].floats ? 'up' : 'down', other = s => s === 'up' ? 'down' : 'up';
+const dunk = (s, o, side) => { const { g, t, step } = s, from = { x: o.x, y: o.y }, to = halfOf(g, side); t.press(1, from.x, from.y); step(2); for (let i = 1; i <= 10; i++) { t.move(1, from.x + (to.x - from.x) * i / 10, from.y + (to.y - from.y) * i / 10); step(); } step(6); assert.ok(g.carried(o)); t.release(1); step(4); assert.equal(o.side, side); };
+
+test('yüzer mi: sekiz turun eşyaları dengelidir, hamur topundan sonra hamur tekne gelir', () => {
+  for (const mode of POOL) for (let n = 0; n < 400; n++) {
+    const list = newPool(mode), all = list.flat(), up = all.filter(k => THINGS[k].floats).length, m = `${mode} ${JSON.stringify(list)}`; assert.equal(list.length, 8, m); assert.ok(all.every(k => THINGS[k]), m);
+    if (mode === 'uclu') { list.forEach((r, i) => { assert.equal(r.length, 3, m); assert.equal(new Set(r).size, 3, m); const f = r.filter(k => THINGS[k].floats).length; assert.ok(f === 1 || f === 2, m); if (i) assert.ok(!r.some(k => list[i - 1].includes(k)), m); }); continue; }
+    assert.equal(up, 4, m); assert.equal(new Set(all).size, 8, m); if (mode === 'sasirtan') assert.equal(all[all.indexOf('hamur') + 1], 'tekne', m);
+  }
+});
+
+test('yüzer mi: doğru tarafa bırakınca sekiz tur biter, tam puan ve üç yıldız; yüzen üstte, batan dipte kalır', () => {
+  for (const mode of POOL) for (const [W, H] of [[1280, 720], [640, 1280], [720, 960]]) {
+    const s = poolside(mode, W, H), { g, step } = s, K = g.floatPlace().tank; for (let k = 0; k < 8; k++) { const S = g.float_, m = `${mode} ${W}x${H} ${k}`; assert.equal(S.k, k, m); for (const o of [...S.things]) dunk(s, o, truth(o)); for (let i = 0; i < 400 && !S.won; i++) step(); assert.ok(S.won && !S.wrong, m); step(40);
+      for (const o of S.things) { if (THINGS[o.kind].floats) assert.ok(Math.abs(o.y + o.line * o.r - K.top) < o.r * .25, `${m} ${o.kind}`); else assert.ok(Math.abs(o.y + o.low * o.r - K.floor) < 1, `${m} ${o.kind}`); assert.ok(o.x - o.r > K.l - 1 && o.x + o.r < K.r + 1, m); } const seats = S.things.map(o => o.x).sort((a, b) => a - b); seats.slice(1).forEach((x, i) => assert.ok(x - seats[i] > S.things[0].r * 1.9, m)); step(150); }
+    assert.ok(g.over); assert.equal(g.score, 24); assert.equal(g.stars.filter(v => g.score >= v).length, 3);
+  }
+});
+
+test('yüzer mi: yanlış tahminde de su doğruyu gösterir ve bir puan gelir; ipucu iki puan bırakır', () => {
+  let s = poolside('kolay'), S = s.g.float_, o = S.things[0]; dunk(s, o, other(truth(o))); s.step(240); assert.equal(S.wrong, 1); assert.equal(S.truth, truth(o)); assert.equal(s.g.score, 1);
+  s = poolside('kolay'); S = s.g.float_; o = S.things[0]; const h = s.g.floatPlace().hint; tap(s, h.x, h.y); s.step(2); assert.equal(S.hints, 1); assert.equal(S.look.t, o); dunk(s, o, truth(o)); s.step(240); assert.equal(s.g.score, 2);
+  s = poolside('uclu'); S = s.g.float_; const [a, b, c] = [...S.things]; dunk(s, a, other(truth(a))); dunk(s, b, truth(b)); dunk(s, c, truth(c)); s.step(200); assert.equal(s.g.score, 2);
+});
+
+test('yüzer mi: tek eşyada yarıya ya da tabelaya dokunmak yeter, ortaya bırakılan eşya rafa döner', () => {
+  const s = poolside('kolay'), { g } = s, S = g.float_, o = S.things[0], p = halfOf(g, truth(o)); tap(s, p.x, p.y + 60); assert.equal(o.side, truth(o)); s.step(240); assert.equal(g.score, 3); s.step(130);
+  const Q = g.float_, q = Q.things[0], K = g.floatPlace().tank; assert.equal(Q.k, 1); s.t.press(1, q.x, q.y); s.step(2); for (let i = 1; i < 12; i++) { s.t.move(1, K.mid, q.hy + (K.top - q.hy) * i / 11); s.step(); } s.t.release(1); s.step(60); assert.ok(!q.side); assert.ok(Math.hypot(q.x - q.hx, q.y - q.hy) < 4);
+  const sign = g.floatPlace().signs[truth(q)]; tap(s, sign.x, sign.y); assert.equal(q.side, truth(q));
+  // Üç eşya varken önce eşyaya, sonra yarıya dokunulur.
+  const z = poolside('uclu'), r = z.g.float_.things[1], e = halfOf(z.g, truth(r)); tap(z, r.x, r.y); z.step(3); assert.equal(z.g.chosen, r); tap(z, e.x, e.y + 60); z.step(3); assert.equal(r.side, truth(r));
+});
+
+test('yüzer mi: raf, tabelalar, havuz, robot ve düğme ekrana sığar, birbirine binmez', () => {
+  for (const mode of POOL) for (const [W, H] of [[1280, 720], [1280, 640], [1280, 590], [640, 1280], [720, 1280], [720, 960], [960, 720]]) {
+    const g = new Game('float', W, H, null, { touch: true, mode }); g.floatDeal(0); const P = g.floatPlace(), { tank: K, signs, r } = P, m = `${mode} ${W}x${H}`, half = (K.r - K.l) / 2 - K.dead, n = g.float_.things.length; assert.ok(half >= r * 2.2 * (n > 1 ? 2.6 : 1), m); assert.ok(P.gap * (n - 1) / 2 + r * 1.3 < W / 2, m); assert.ok(P.shelf - r > P.chips.y, m); assert.ok(K.floor - K.top > r * 2.2, m); assert.ok(P.shelf + r * 1.1 < K.rim, m);
+    for (const s of Object.values(signs)) { assert.ok(s.x - s.w / 2 >= 0 && s.x + s.w / 2 <= W, m); if (W > H) assert.ok(s.x + s.w / 2 <= K.l + 1 || s.x - s.w / 2 >= K.r - 1, m); else assert.ok(s.y - s.h / 2 > P.shelf + r && s.y + s.h / 2 < K.rim, m); }
+    if (W > H) { assert.ok(K.floor + g.U * .035 < H * .895, m); assert.ok(P.hint.x - P.hint.r > K.r && signs.down.y + signs.down.h / 2 < P.hint.y - P.hint.r && signs.up.y + signs.up.h / 2 < P.bot.y - P.bot.s * .42, m); } else assert.ok(P.hint.y - P.hint.r > K.floor + g.U * .035 && P.bot.y - P.bot.s * .5 > K.floor && P.bot.y + P.bot.s * .5 <= H, m);
+  }
+});
+
+test('yüzer mi: kamerada eşya bir yarının üstünde bekleyince düşer, geçerken düşmez; ekran dönünce oyun sürer', () => {
+  const g = new Game('float', 1280, 720, null, { mode: 'kolay' }), h = { hs: 90, l: [] }, pose = p => { h.l = Array.from({ length: 21 }, (_, i) => ({ x: p.x + (i % 4 - 1.5) * 40, y: p.y + (i === 0 ? 100 : i >= 8 ? -80 : 0) })); h.l[8] = { ...p }; h.l[4] = { x: p.x - 90, y: p.y + 40 }; }, go = n => { for (let i = 0; i < n; i++) g.update(1 / 60, [h]); };
+  pose({ x: 60, y: 60 }); g.wait = 0; go(90); const S = g.float_, o = S.things[0], at = { x: o.x, y: o.y }; pose(at); go(20); assert.ok(g.carried(o)); const wrong = halfOf(g, other(truth(o))), right = halfOf(g, truth(o)), slide = (a, b, n) => { for (let i = 1; i <= n; i++) { pose({ x: a.x + (b.x - a.x) * i / n, y: a.y + (b.y - a.y) * i / n }); go(1); } };
+  slide(at, wrong, 12); go(12); slide(wrong, right, 14); assert.ok(!o.side); go(60); assert.equal(o.side, truth(o)); assert.equal(g.turned(390, 844).float_, S); go(200); assert.equal(g.score, 3);
 });
