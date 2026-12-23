@@ -166,7 +166,7 @@ Object.assign(Game.prototype, {
   xrayPill(x, s, c) {
     const { U, W, H } = this, size = U * .052, wide = Math.min(W * .92, U * 1.25); x.save(); x.font = `700 ${size}px Rubik,system-ui,sans-serif`; x.textAlign = 'center'; x.textBaseline = 'middle';
     const parts = s.includes(' ') ? s.split(/(?<= )/) : [...s], width = v => x.measureText?.(v)?.width || v.length * size * .55, lines = ['']; for (const p of parts) if (width(lines.at(-1) + p) > wide - U * .1 && lines.at(-1)) lines.push(p); else lines[lines.length - 1] += p;
-    const h = lines.length * size * 1.25 + U * .04, w = Math.max(...lines.map(l => width(l.trim()))) + U * .1, Y = H * (H > W ? .84 : .95) - h; x.fillStyle = c; x.strokeStyle = '#fff'; x.lineWidth = U * .007; x.beginPath(); x.roundRect(W / 2 - w / 2, Y, w, h, U * .04); x.fill(); x.stroke();
+    const h = lines.length * size * 1.25 + U * .04, w = Math.max(...lines.map(l => width(l.trim()))) + U * .1, Y = H * (H > W ? .84 : this.touch ? .95 : .85) - h; x.fillStyle = c; x.strokeStyle = '#fff'; x.lineWidth = U * .007; x.beginPath(); x.roundRect(W / 2 - w / 2, Y, w, h, U * .04); x.fill(); x.stroke();
     x.fillStyle = '#fff'; lines.forEach((l, i) => x.fillText(l.trim(), W / 2, Y + U * .02 + size * 1.25 * (i + .54))); x.restore();
   },
 });
