@@ -97,6 +97,7 @@ export const PROPS = {
   küp: [() => at(G(box(104, 104, 104, 12, mat('#2f8bff')), at(box(82, 82, 4, 8, mat('#fff')), 0, 0, 54), at(text('B', 74, 0), 0, 2, 60), at(box(82, 82, 4, 8, mat('#ffcb2e')), 54, 0, 0, 0, Math.PI / 2), at(box(82, 82, 4, 8, mat('#ff5d7a')), 0, -54, 0, -Math.PI / 2)), 0, 0, 0, .42, -.55, 0)],
   gemi: [() => G(at(slab([[-74, 0], [74, 0], [48, 42], [-48, 42]], 34, 6, mat('#ff5a2a')), 0, 26, 0), at(slab([[-70, 0], [70, 0], [66, 9], [-66, 9]], 38, 4, mat('#fff')), 0, 26, 0), bar(V(-4, 24), V(-4, -72), 4.5, mat('#8a5a30')), at(slab([[0, 0], [0, 78], [56, 78]], 4, 3, mat('#fff')), 6, -64, 0), at(slab([[0, 0], [0, 60], [-44, 60]], 4, 3, mat('#3fc4ff')), -14, -48, 0), at(slab([[0, 0], [26, 8], [0, 16]], 3, 2, mat('#ffcb2e')), -2, -84, 0))],
   harf: [() => G(at(text('A', 150, 0), -8, 4, 40), at(ball(20, mat('#ffcb2e')), 52, 58, 90))],
+  tren: [() => at(engine(), 0, 8, 0, 0, -.35, 0, .36)],
   saat: [() => at(alarm(300, 0), 0, 6, 0, 0, 0, 0, .33)],
   dilim: [() => at(pizza([0, 1, 2, 3, 4], 6, 200, 1), 0, 2, 0, 0, 0, 0, .37)],
   terazi: [() => at(balance(.16, 1), 0, 4, 0, 0, 0, 0, .3)],
@@ -111,6 +112,13 @@ export const PROPS = {
 export function prop(name, scale = 1.6) { const [make, opt = {}] = PROPS[name]; return render(G(make()), 200, 200, { scale, cx: 0, cy: 0, flat: true, ...opt }); }
 // Aynı nesneyi kapak sahnesine koyar; eğik çizilenler sahnede de eğik durur.
 export { ring };
+// Oyuncak tren: sola bakan lokomotif ve üstünde yük taşıyan vagon. Tekerlek altı y = 150.
+const wheels = (xs, z = 62) => { const g = G(); for (const X of xs) for (const s of [-1, 1]) g.add(at(ring(30, 10, mat('#2f2a4a')), X, 118, s * z), at(ball(17, mat('#ffc62e', { clearcoat: 1 })), X, 118, s * z)); return g; };
+export const engine = () => {
+  const teal = mat('#16b9c6', { roughness: .25, clearcoat: 1 }), orange = mat('#ff8a14', { roughness: .28, clearcoat: 1 }), dark = mat('#2f2a4a', { roughness: .4 }), red = mat('#ff3151', { roughness: .28, clearcoat: 1 }), gold = mat('#ffc62e', { roughness: .25, clearcoat: 1 }), glass = mat('#d8f5ff', { roughness: .1, clearcoat: 1 });
+  return G(bar(V(-120, 20, 0), V(40, 20, 0), 62, teal), at(ball(24, gold), -186, 20, 0), at(box(330, 34, 120, 12, dark), -20, 92, 0), at(box(130, 210, 130, 16, orange), 90, -14, 0), at(box(84, 76, 136, 12, glass), 90, -58, 0), at(box(168, 28, 158, 12, red), 90, -128, 0), bar(V(-110, -40, 0), V(-110, -100, 0), 20, dark), at(ring(24, 9, gold), -110, -112, 0, TAU / 4), at(ball(20, gold), -40, -48, 0), wheels([-120, -40, 90]));
+};
+export const wagon = (c, load) => G(at(box(190, 70, 120, 14, mat(c, { roughness: .28, clearcoat: 1 })), 0, 70, 0), at(box(214, 20, 134, 8, mat('#2f2a4a', { roughness: .4 })), 0, 104, 0), at(load, 0, 8, 0), wheels([-56, 56]), bar(V(-130, 104, 0), V(-100, 104, 0), 8, mat('#2f2a4a')));
 // Çalar saat: hour ve minute kolların açısını verir (dakika olarak on ikiden bu yana).
 export const alarm = (time = 600, z = 0) => {
   const shell = mat('#16b9c6', { roughness: .25, clearcoat: 1 }), face = mat('#fffdf4', { roughness: .6 }), gold = mat('#ffc62e', { roughness: .22, metalness: .25, clearcoat: 1 }), ink = mat('#1c1430', { roughness: .5 }), hand = (a, len, r, c) => bar(V(-Math.sin(a) * 26, Math.cos(a) * 26, 46), V(Math.sin(a) * len, -Math.cos(a) * len, 46), r, mat(c, { roughness: .25, clearcoat: 1 }));

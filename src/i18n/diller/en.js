@@ -75,6 +75,7 @@ export default {
       pizza: 'Move slices to the plate, then tap the bell',
       xray: 'Drag your finger to open a window over the family',
       hours: 'Grab the knob on a hand and turn it to the right number',
+      train: 'Move the missing piece to the empty wagon',
       simon: 'Tap the colors in the same order',
       rps: 'Tap rock, paper or scissors',
       beat: 'Tap the ring when the ball reaches it',
@@ -108,6 +109,7 @@ export default {
     songs: { jingle: 'Jingle Bells', nese: 'Ode to Joy', yildiz: 'Twinkle, Twinkle, Little Star', saints: 'When the Saints', elise: 'Für Elise', turk: 'Turkish March', cancan: 'Can-can', jacques: 'Frère Jacques' },
     alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
     versions: {
+      train: { renk: 'Colours: 4 and up', sekil: 'Shapes', ikisi: 'Colour and shape', sayi: 'Numbers: 6 and up' },
       xray: { serbest: 'Free play: fun for everyone', gorev: 'Tasks: 90 seconds' },
       hours: { tam: 'Full hours: 6 and up', bucuk: 'Half and quarter', dakika: 'Five minutes', sonra: 'How much later?' },
       pizza: { kolay: 'Easy: 7 and up', denk: 'Equal fractions', topla: 'Adding', karisik: 'Mixed slices' },
@@ -377,6 +379,12 @@ export default {
       about: 'Read the time on the card, then grab the hands of the big clock and turn them there. The short red hand shows the hours. The long blue hand shows the minutes. When the minute hand turns, the hour hand slowly moves along, just like on a real clock. In the hardest version you add minutes to the time or take them away.',
       steps: ['Choose the version that suits you.', 'Grab the knob on a hand with your fingers, turn it and open your hand to let go. Without a camera, drag it, or tap the hand and then the number.', 'When the clock shows the time on the card, it rings and the next one comes. There are eight times.'],
       tips: ['Set the minute hand first, then the hour hand: fewer moves give more points.', 'At half past, the hour hand stands exactly between two numbers.', 'With the minute hand on 3, fifteen minutes have passed. On 6 it is thirty.', 'If you are stuck, the question mark shows where the hands go, but it costs points.'],
+    },
+    train: {
+      name: 'Pattern train', how: 'Find the pattern in the wagons and add the missing piece',
+      about: 'The wagons of the train follow a pattern: red, yellow, red, yellow… One wagon is empty. Find the pattern, take the right piece from the tray and put it in the empty wagon. When the row is complete, the wagons hop one after another, the pattern plays like music and the train leaves.',
+      steps: ['Choose the version that suits you.', 'Pick up a piece with your hand and bring it over the empty wagon. Without a camera, drag it or tap it.', 'If two wagons are empty, tap the piece and then its wagon.', 'There are eight trains. Send them all on their way.'],
+      tips: ['Say the pattern out loud: red, yellow, red… Your ears will find the next one.', 'With colour and shape, find the colour first and then the shape.', 'With numbers, look at how much each wagon goes up or down.', 'If you are stuck, the question mark shows the right piece, but it costs points.'],
     },
     simon: {
       name: 'Colour memory', how: 'Repeat the colours in the same order',

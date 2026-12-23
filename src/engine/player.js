@@ -23,6 +23,7 @@ import './beam.js';
 import './scale.js';
 import './pizza.js';
 import './hours.js';
+import './train.js';
 import './lens.js';
 import { FACE } from './face.js';
 import './handsfree.js';

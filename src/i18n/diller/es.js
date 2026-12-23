@@ -75,6 +75,7 @@ export default {
       pizza: 'Lleva porciones al plato y luego toca el timbre',
       xray: 'Arrastra el dedo y abre una ventana sobre la familia',
       hours: 'Agarra el botón de la aguja y gírala hasta el número correcto',
+      train: 'Lleva la pieza que falta al vagón vacío',
       simon: 'Toca los colores en el mismo orden',
       rps: 'Toca piedra, papel o tijera',
       beat: 'Toca el aro cuando llegue la bola',
@@ -108,6 +109,7 @@ export default {
     songs: { jingle: 'Jingle Bells', nese: 'Himno de la alegría', yildiz: 'Estrellita', saints: 'When the Saints', elise: 'Para Elisa', turk: 'Marcha turca', cancan: 'Cancán', jacques: 'Frère Jacques' },
     alphabet: 'ABCDEFGHIJKLMNÑOPQRSTUVWXYZ',
     versions: {
+      train: { renk: 'Colores: desde 4 años', sekil: 'Formas', ikisi: 'Color y forma', sayi: 'Números: desde 6 años' },
       xray: { serbest: 'Libre: para toda la familia', gorev: 'Con retos: 90 segundos' },
       hours: { tam: 'Horas en punto: desde 6', bucuk: 'Media y cuarto', dakika: 'Cinco minutos', sonra: '¿Cuánto después?' },
       pizza: { kolay: 'Fácil: desde 7 años', denk: 'Fracciones iguales', topla: 'Sumar', karisik: 'Porciones mezcladas' },
@@ -377,6 +379,12 @@ export default {
       about: 'Lee la hora de la tarjeta y gira las agujas del reloj grande. La aguja corta y roja marca las horas, la larga y azul los minutos. Cuando gira la aguja de los minutos, la de las horas avanza poco a poco, como en un reloj de verdad. En la versión más difícil sumas o restas minutos.',
       steps: ['Elige la versión que mejor te vaya.', 'Agarra el botón de la aguja con los dedos, gíralo y abre la mano. Sin cámara, arrástralo, o toca la aguja y después el número.', 'Cuando la hora es correcta, el reloj suena y llega la siguiente. Hay ocho.'],
       tips: ['Pon primero los minutos y después la hora: con menos movimientos ganas más puntos.', 'A la media, la aguja de las horas queda justo entre dos números.', 'Con la aguja larga en el 3 han pasado quince minutos. En el 6 son treinta.', 'Si te atascas, el signo de interrogación muestra dónde van las agujas, pero resta puntos.'],
+    },
+    train: {
+      name: 'El tren de las series', how: 'Descubre la serie de los vagones y pon la pieza que falta',
+      about: 'Los vagones del tren siguen una serie: rojo, amarillo, rojo, amarillo… Un vagón está vacío. Descubre la serie, toma la pieza correcta de la bandeja y ponla en el vagón vacío. Cuando la serie está completa, los vagones saltan uno tras otro, la serie suena como música y el tren se va.',
+      steps: ['Elige la versión que mejor te vaya.', 'Toma una pieza con la mano y llévala sobre el vagón vacío. Sin cámara, arrástrala o tócala.', 'Si hay dos vagones vacíos, toca la pieza y después su vagón.', 'Hay ocho trenes. Haz que salgan todos.'],
+      tips: ['Di la serie en voz alta: rojo, amarillo, rojo… Tu oído encontrará la siguiente.', 'En color y forma, busca primero el color y después la forma.', 'En los números, mira cuánto sube o baja en cada vagón.', 'Si te atascas, el signo de interrogación muestra la pieza correcta, pero resta puntos.'],
     },
     simon: {
       name: 'Memoria de colores', how: 'Repite los colores en el mismo orden',

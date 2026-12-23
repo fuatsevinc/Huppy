@@ -17,6 +17,7 @@ import { drawFront } from '../src/engine/hand.js';
 import { apart, newCount } from '../src/engine/count.js';
 import { jellyAt, makeThrow, path, RULES as BEAM, THROWS } from '../src/engine/beam.js';
 import { flow, wrong } from '../src/engine/circuit.js';
+import { newTrain, same, WAGONS } from '../src/engine/train.js';
 import { digital, newTime, RULES as HOURS } from '../src/engine/hours.js';
 import { fewest, newOrder } from '../src/engine/pizza.js';
 import { newLoad, RULES as SCALE, solve as weigh } from '../src/engine/scale.js';
@@ -581,7 +582,7 @@ test('kaç parmak: çizilmiş elde kaç parmak kalktıysa o kadar sayılır, iki
 test('kaç parmak: gerçek ellerin noktalarında sayı doğru okunur', () => { const real = JSON.parse(readFileSync(new URL('eller.json', import.meta.url))); let ok = 0, all = 0; for (const [n, list] of Object.entries(real)) for (const l of list) { all++; ok += raised(l.map(([x, y, z]) => ({ x, y, z }))).filter(Boolean).length === +n; } assert.ok(all >= 60 && ok / all >= .9, `${ok}/${all}`); });
 
 test('kaç parmak: sorular sürüme uyar, cevap 1 ile 10 arasındadır ve arka arkaya aynı cevap gelmez', () => {
-  for (const [m, max] of [['bes', 5], ['on', 10], ['topla', 10], ['cikar', 9]]) { let last, top = 0; for (let i = 0; i < 400; i++) { const c = newCount(m, i % 10, last); assert.ok(c.n >= 1 && c.n <= max && c.a <= 10 && c.a >= 1, JSON.stringify(c)); assert.notEqual(c.n, last); assert.equal(c.n, m === 'topla' ? c.a + c.b : m === 'cikar' ? c.a - c.b : c.a); if (m === 'topla' || m === 'cikar') assert.ok(c.b >= 1); if (i % 10 < 3) assert.ok(c.n <= 5); if (m === 'bes' && i % 10 < 3) assert.ok(c.n <= 3); last = c.n; top = Math.max(top, c.n); } assert.equal(top, max); }
+  for (const [m, max] of [['bes', 5], ['on', 10], ['topla', 10], ['cikar', 9]]) { let last, top = 0; for (let i = 0; i < 3000; i++) { const c = newCount(m, i % 10, last); assert.ok(c.n >= 1 && c.n <= max && c.a <= 10 && c.a >= 1, JSON.stringify(c)); assert.notEqual(c.n, last); assert.equal(c.n, m === 'topla' ? c.a + c.b : m === 'cikar' ? c.a - c.b : c.a); if (m === 'topla' || m === 'cikar') assert.ok(c.b >= 1); if (i % 10 < 3) assert.ok(c.n <= 5); if (m === 'bes' && i % 10 < 3) assert.ok(c.n <= 3); last = c.n; top = Math.max(top, c.n); } assert.equal(top, max); }
 });
 
 test('kaç parmak: dokunarak on soru doğru cevaplanır, oyun biter, en çok puan 20', () => { for (const m of ['bes', 'on', 'topla', 'cikar']) for (const [W, H] of [[1280, 720], [640, 1280]]) { const s = counter(m, W, H), { g, step } = s; for (let k = 0; k < 10; k++) { const C = g.count_; assert.equal(C.k, k); assert.equal(lifted(s), 0); show(s, C.n); step(60); assert.ok(C.done, `${m} ${C.n}`); step(60 * 6); } assert.ok(g.over); assert.equal(g.score, 20); assert.equal(g.stars.filter(v => g.score >= v).length, 3); } });
@@ -834,6 +835,50 @@ test('saati kur: kamerada topuz tutulup çevrilir, el açılınca kol yerine otu
   pose({ x: 60, y: 60 }, false); g.wait = 0; go(80); const S = g.hours_, o = S.things[0], at = v => g.hoursAt(v / 720 * Math.PI * 2, .33); pose({ x: o.x, y: o.y }, false); go(3); pose({ x: o.x, y: o.y }, true); go(6); assert.ok(g.carried(o)); for (let i = 1; i <= 40; i++) { pose(at(S.target * i / 40), true); go(1); } go(8); pose(at(S.target), false); go(12); assert.equal(S.now, S.target); pose({ x: 60, y: 60 }, false); go(60); assert.ok(S.won); assert.equal(g.turned(390, 844).hours_, S);
 });
 test('oyun sayfalarındaki kısa bilgilerde doldurulmamış yer kalmaz', () => { for (const c of Array.isArray(CATALOG) ? [CATALOG] : Object.values(CATALOG)) for (const g of c) { assert.equal(typeof g.goal, 'string', g.id); assert.ok(!/[{}]|undefined/.test(g.goal), `${g.id} ${g.goal}`); } });
+
+// --- Örüntü treni ---
+const TRAIN = ['renk', 'sekil', 'ikisi', 'sayi'], station = (mode, W = 1280, H = 720) => { const g = new Game('train', W, H, null, { touch: true, mode }), t = new Touch(), step = (n = 1) => { for (let i = 0; i < n && !g.over; i++) g.update(1 / 60, t.hands(g, 1 / 60)); }; g.wait = 0; step(110); return { g, t, step }; };
+const loadWagon = (s, o, to) => { const { g, t, step } = s, from = { x: o.x, y: o.y }; t.press(1, from.x, from.y); step(2); for (let i = 1; i <= 10; i++) { t.move(1, from.x + (to.x - from.x) * i / 10, from.y + (to.y - from.y) * i / 10); step(); } step(6); assert.ok(g.carried(o)); t.release(1); step(6); };
+const emptyWagon = S => S.holes.find(i => !S.full.includes(i)), rightLoad = (S, i = emptyWagon(S)) => S.things.find(o => same(o, S.cells[i])), wrongLoad = S => S.things.find(o => !S.holes.some(i => same(o, S.cells[i])));
+
+test('örüntü treni: eksik yerin eşi görünür, doğru yük tepsidedir, yanlış seçenekler dizinin yerine geçmez', () => {
+  for (const mode of TRAIN) for (let n = 0; n < 600; n++) {
+    const k = n % 8, q = newTrain(mode, k), m = `${mode} ${k} ${JSON.stringify(q)}`; assert.equal(q.cells.length, WAGONS); assert.ok(q.options.length >= 2 && q.options.length <= 4, m); assert.ok(!q.holes.includes(0) || q.holes.length === 2, m);
+    for (const h of q.holes) assert.equal(q.options.filter(o => same(o, q.cells[h])).length, q.holes.filter(i => same(q.cells[i], q.cells[h])).length, m);
+    if (mode === 'sayi') { const v = q.cells.map(c => c.v), d = v.map((x, i) => x - v[i - 1]).slice(1); assert.ok(d.every(x => x === d[0]) || v.every((x, i) => !i || x === 2 * v[i - 1]), m); assert.ok(v.every(x => x > 0), m); assert.equal(new Set(q.options.map(o => o.v)).size, q.options.length); continue; }
+    const [pc, ps] = [q.periods[0], q.periods.at(-1)], open = i => !q.holes.includes(i) && i >= 0 && i < WAGONS; q.cells.forEach((c, i) => { if (i + pc < WAGONS) assert.equal(c.c, q.cells[i + pc].c, m); if (i + ps < WAGONS) assert.equal(c.s, q.cells[i + ps].s, m); }); for (const h of q.holes) for (const p of q.periods) assert.ok([h - p, h + p, h - 2 * p, h + 2 * p].some(open), m);
+  }
+});
+
+test('örüntü treni: sürükleyerek sekiz tren yolcu edilir, tam puan ve üç yıldız', () => {
+  for (const mode of TRAIN) for (const [W, H] of [[1280, 720], [640, 1280], [720, 960]]) {
+    const s = station(mode, W, H), { g, step } = s; for (let k = 0; k < 8; k++) { const S = g.train_; assert.equal(S.k, k, `${mode} ${W}x${H}`); while (!S.won) { const i = emptyWagon(S); loadWagon(s, rightLoad(S), g.trainCell(i)); assert.ok(S.full.includes(i), `${mode} ${W}x${H} ${k}`); } step(60 * 5 + 20); }
+    assert.ok(g.over); assert.equal(g.score, 24); assert.equal(g.stars.filter(v => g.score >= v).length, 3);
+  }
+});
+
+test('örüntü treni: tek boş vagonda dokunmak yeter, iki boş vagonda vagona da dokunulur', () => {
+  const s = station('renk'), { g, step } = s, o = rightLoad(g.train_); tap(s, o.x, o.y); step(4); assert.ok(g.train_.won); assert.equal(g.score, 3);
+  const z = station('sekil'); for (let i = 0; i < 40 && z.g.train_.holes.length < 2; i++) z.g.trainDeal(6); z.step(110); const S = z.g.train_; assert.equal(S.holes.length, 2); while (!S.won) { const i = emptyWagon(S), p = rightLoad(S), c = z.g.trainCell(i); const both = !S.full.length; tap(z, p.x, p.y); z.step(4); if (both) { assert.equal(z.g.chosen, p); tap(z, c.x, c.y); z.step(4); } assert.ok(S.full.includes(i)); } assert.equal(z.g.score, 3);
+});
+
+test('örüntü treni: yanlış yük tepsiye döner ve puanı düşürür, ipucu bir puan bırakır', () => {
+  let s = station('renk'), S = s.g.train_, o = wrongLoad(S); loadWagon(s, o, s.g.trainCell(emptyWagon(S))); assert.equal(S.wrong, 1); assert.ok(!S.won && S.things.includes(o)); s.step(60); assert.ok(Math.hypot(o.x - o.hx, o.y - o.hy) < 3); loadWagon(s, rightLoad(S), s.g.trainCell(emptyWagon(S))); assert.equal(s.g.score, 2);
+  s = station('sayi'); S = s.g.train_; const h = s.g.trainPlace().hint; tap(s, h.x, h.y); s.step(2); assert.equal(S.hints, 1); assert.equal(S.glow.t, rightLoad(S)); loadWagon(s, rightLoad(S), s.g.trainCell(emptyWagon(S))); assert.equal(s.g.score, 1);
+});
+
+test('örüntü treni: tren, tepsi, robot ve düğme ekrana sığar, birbirine binmez', () => {
+  for (const [W, H] of [[1280, 720], [1280, 640], [1280, 590], [640, 1280], [720, 1280], [720, 960], [960, 720]]) for (const k of [0, 6]) {
+    const g = new Game('train', W, H, null, { touch: true, mode: k ? 'ikisi' : 'renk' }); g.trainDeal(k); g.train_.off = 0; g.trainHome(); const P = g.trainPlace(), m = `${W}x${H}`, T = P.tray, S = g.train_, half = T.gap * (S.options.length - 1) / 2 + T.r * 1.45; assert.ok(P.left >= 0 && g.trainCell(5).x + P.c / 2 <= W + 1, m); assert.ok(g.trainCell(5).rail + P.c * .3 < T.y - T.r * 1.3, m); assert.ok(P.rail - P.c * 1.3 > P.chips.y, m); assert.ok(half <= W / 2 && T.y + T.r * 1.3 < H, m); assert.ok(T.gap >= T.r * 2, m);
+    if (W > H) { assert.ok(P.hint.x - P.hint.r > W / 2 + half && P.bot.x + P.bot.s * .4 < W / 2 - half, m); assert.ok(T.y + T.r * 1.3 < H * .895, m); } else assert.ok(P.hint.y - P.hint.r > T.y + T.r * 1.3, m);
+  }
+});
+
+test('örüntü treni: kamerada parça vagonun üstüne gelince konur, yanlışı bekleyince geri döner; ekran dönünce oyun sürer', () => {
+  const g = new Game('train', 1280, 720, null, { mode: 'renk' }), h = { hs: 90, l: [] }; const pose = (p, shut) => { h.l = Array.from({ length: 21 }, (_, i) => ({ x: p.x + (shut ? 0 : (i % 4 - 1.5) * 40), y: p.y + (i === 0 ? 100 : shut ? 40 : i >= 8 ? -80 : 0) })); h.l[8] = { x: p.x, y: p.y }; h.l[4] = shut ? { x: p.x, y: p.y } : { x: p.x - 90, y: p.y + 40 }; }, go = n => { for (let i = 0; i < n; i++) g.update(1 / 60, [h]); };
+  pose({ x: 60, y: 60 }, false); g.wait = 0; go(110); const S = g.train_, carryTo = (o, wait) => { const from = { x: o.x, y: o.y }, to = g.trainCell(emptyWagon(S)); pose(from, false); go(20); assert.ok(g.carried(o)); for (let i = 1; i <= 20; i++) { pose({ x: from.x + (to.x - from.x) * i / 20, y: from.y + (to.y - from.y) * i / 20 }, false); go(1); } go(wait); };
+  const bad = wrongLoad(S); carryTo(bad, 80); assert.equal(S.wrong, 1); pose({ x: 60, y: 60 }, false); go(60); carryTo(rightLoad(S), 25); assert.ok(S.won); assert.equal(g.score, 2); assert.equal(g.turned(390, 844).train_, S);
+});
 
 // ---- röntgen merceği
 const xrayer = (mode, { W = 1280, H = 720, touch = false } = {}) => { const g = new Game('xray', W, H, null, { touch, mode }), t = new Touch(); g.wait = 0; return { g, t, step: (n = 1, hands) => { for (let i = 0; i < n && !g.over; i++) g.update(1 / 30, hands || (touch ? t.hands(g, 1 / 30) : [])); } }; };

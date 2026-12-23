@@ -75,6 +75,7 @@ export default {
       pizza: 'Chuyển miếng bánh vào đĩa rồi chạm vào chuông',
       xray: 'Kéo ngón tay để mở cửa sổ lên gia đình',
       hours: 'Nắm núm ở đầu kim và xoay đến đúng số',
+      train: 'Chuyển mảnh còn thiếu vào toa trống',
       simon: 'Chạm vào các màu theo đúng thứ tự',
       rps: 'Chạm vào búa, bao hoặc kéo',
       beat: 'Chạm vào vòng tròn khi bóng rơi tới',
@@ -108,6 +109,7 @@ export default {
     songs: { jingle: 'Jingle Bells', nese: 'Khúc hoan ca', yildiz: 'Twinkle, Twinkle, Little Star', saints: 'When the Saints', elise: 'Für Elise', turk: 'Hành khúc Thổ Nhĩ Kỳ', cancan: 'Can-can', jacques: 'Frère Jacques' },
     alphabet: 'AĂÂBCDĐEÊGHIKLMNOÔƠPQRSTUƯVXY',
     versions: {
+      train: { renk: 'Màu sắc: từ 4 tuổi', sekil: 'Hình dạng', ikisi: 'Màu và hình', sayi: 'Số: từ 6 tuổi' },
       xray: { serbest: 'Tự do: cả nhà cùng vui', gorev: 'Nhiệm vụ: 90 giây' },
       hours: { tam: 'Giờ đúng: từ 6 tuổi', bucuk: 'Giờ rưỡi và 15 phút', dakika: 'Từng năm phút', sonra: 'Bao lâu sau?' },
       pizza: { kolay: 'Dễ: từ 7 tuổi', denk: 'Phân số bằng nhau', topla: 'Phép cộng', karisik: 'Miếng to nhỏ' },
@@ -377,6 +379,12 @@ export default {
       about: 'Hãy đọc giờ trên thẻ rồi xoay kim của chiếc đồng hồ lớn đến giờ đó. Kim ngắn màu đỏ chỉ giờ, kim dài màu xanh chỉ phút. Khi kim phút quay, kim giờ cũng từ từ di chuyển như đồng hồ thật. Ở kiểu khó nhất, bạn cộng thêm hoặc bớt đi số phút.',
       steps: ['Chọn kiểu chơi hợp với bạn.', 'Dùng ngón tay nắm núm ở đầu kim, xoay rồi mở tay ra. Khi không dùng camera, hãy kéo, hoặc chạm vào kim rồi chạm vào số.', 'Khi đúng giờ, đồng hồ reo và giờ tiếp theo xuất hiện. Có tám giờ.'],
       tips: ['Hãy chỉnh kim phút trước rồi đến kim giờ: càng ít lượt càng nhiều điểm.', 'Lúc rưỡi, kim giờ nằm đúng giữa hai số.', 'Kim dài chỉ số 3 là mười lăm phút, chỉ số 6 là ba mươi phút.', 'Nếu bí, dấu hỏi sẽ chỉ chỗ của các kim, nhưng bạn bị bớt điểm.'],
+    },
+    train: {
+      name: 'Đoàn tàu quy luật', how: 'Tìm quy luật trên các toa và thêm mảnh còn thiếu',
+      about: 'Các toa tàu xếp theo một quy luật: đỏ, vàng, đỏ, vàng… Có một toa còn trống. Hãy tìm quy luật, lấy đúng mảnh trên khay và đặt vào toa trống. Khi dãy đã đủ, các toa lần lượt nhảy lên, quy luật vang lên như bản nhạc và đoàn tàu lăn bánh.',
+      steps: ['Chọn kiểu chơi hợp với bạn.', 'Dùng tay lấy một mảnh và đưa đến phía trên toa trống. Khi không dùng camera, hãy kéo hoặc chạm vào mảnh đó.', 'Nếu có hai toa trống, hãy chạm vào mảnh rồi chạm vào toa của nó.', 'Có tám đoàn tàu. Hãy tiễn tất cả lên đường.'],
+      tips: ['Hãy đọc to quy luật: đỏ, vàng, đỏ… Tai bạn sẽ tìm ra màu tiếp theo.', 'Ở kiểu màu và hình, hãy tìm màu trước rồi đến hình.', 'Với các số, hãy xem mỗi toa tăng hay giảm bao nhiêu.', 'Nếu bí, dấu hỏi sẽ chỉ mảnh đúng, nhưng bạn bị bớt điểm.'],
     },
     simon: {
       name: 'Nhớ màu sắc', how: 'Lặp lại các màu theo đúng thứ tự',

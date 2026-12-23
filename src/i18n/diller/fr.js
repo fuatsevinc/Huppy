@@ -75,6 +75,7 @@ export default {
       pizza: 'Pose des parts dans l’assiette, puis touche la sonnette',
       xray: 'Glisse le doigt pour ouvrir une fenêtre sur la famille',
       hours: 'Attrape le bouton de l’aiguille et tourne-la vers le bon chiffre',
+      train: 'Amène la pièce manquante au wagon vide',
       simon: 'Touche les couleurs dans le même ordre',
       rps: 'Touche pierre, feuille ou ciseaux',
       beat: 'Touche l’anneau quand la boule arrive',
@@ -108,6 +109,7 @@ export default {
     songs: { jingle: 'Jingle Bells', nese: 'Hymne à la joie', yildiz: 'Ah ! vous dirai-je, maman', saints: 'When the Saints', elise: 'La Lettre à Élise', turk: 'Marche turque', cancan: 'Cancan', jacques: 'Frère Jacques' },
     alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
     versions: {
+      train: { renk: 'Couleurs : dès 4 ans', sekil: 'Formes', ikisi: 'Couleur et forme', sayi: 'Nombres : dès 6 ans' },
       xray: { serbest: 'Libre : pour toute la famille', gorev: 'Missions : 90 secondes' },
       hours: { tam: 'Heures pile : dès 6 ans', bucuk: 'Demies et quarts', dakika: 'Cinq minutes', sonra: 'Combien plus tard ?' },
       pizza: { kolay: 'Facile : dès 7 ans', denk: 'Fractions égales', topla: 'Addition', karisik: 'Parts mélangées' },
@@ -377,6 +379,12 @@ export default {
       about: 'Lis l’heure sur la carte, puis tourne les aiguilles de la grande horloge. La petite aiguille rouge montre les heures, la grande aiguille bleue les minutes. Quand la grande aiguille tourne, la petite avance doucement, comme sur une vraie horloge. Dans la version la plus difficile, tu ajoutes ou tu enlèves des minutes.',
       steps: ['Choisis la version qui te convient.', 'Attrape le bouton de l’aiguille avec les doigts, tourne et ouvre la main. Sans caméra, fais-le glisser, ou touche l’aiguille puis le chiffre.', 'Quand l’heure est bonne, l’horloge sonne et la suivante arrive. Il y en a huit.'],
       tips: ['Règle d’abord la grande aiguille, puis la petite : moins de coups donnent plus de points.', 'À la demie, la petite aiguille est juste entre deux chiffres.', 'Grande aiguille sur 3 : quinze minutes sont passées. Sur 6, c’est trente.', 'Si tu es bloqué, le point d’interrogation montre la place des aiguilles, mais il coûte des points.'],
+    },
+    train: {
+      name: 'Le train des suites', how: 'Trouve la suite des wagons et ajoute la pièce manquante',
+      about: 'Les wagons du train suivent une règle : rouge, jaune, rouge, jaune… Un wagon est vide. Trouve la suite, prends la bonne pièce sur le plateau et pose-la dans le wagon vide. Quand la suite est complète, les wagons sautent l’un après l’autre, la suite se joue comme une musique et le train part.',
+      steps: ['Choisis la version qui te convient.', 'Prends une pièce avec la main et amène-la au-dessus du wagon vide. Sans caméra, fais-la glisser ou touche-la.', 'Si deux wagons sont vides, touche la pièce puis son wagon.', 'Il y a huit trains. Fais-les tous partir.'],
+      tips: ['Dis la suite à voix haute : rouge, jaune, rouge… Ton oreille trouvera la prochaine.', 'Avec couleur et forme, cherche d’abord la couleur, puis la forme.', 'Avec les nombres, regarde de combien ça monte ou descend à chaque wagon.', 'Si tu es bloqué, le point d’interrogation montre la bonne pièce, mais il coûte des points.'],
     },
     simon: {
       name: 'Mémoire des couleurs', how: 'Répète les couleurs dans le même ordre',
