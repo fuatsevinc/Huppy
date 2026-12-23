@@ -1515,3 +1515,12 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Taslak PR:** https://github.com/fuatsevinc/Huppy/pull/77
 - **Deneme:** https://tasarim-hup-145-muzik-ciz.huppio.pages.dev/tr/oyun/muzik-ciz/
 - Cloudflare deneme dağıtımı başarılı; sayfa ve üç görsel 200 yanıt veriyor, dağıtımdaki dosyalar hazırlanan dosyalarla birebir aynı. Canlıya yayınlama ve birleştirme yapılmadı; gerçek iPhone, canlı kamera ve çocuk testi yapılmadı.
+
+### 2026-12-23 | Claude (saatlik oyun konuşması) | HUP-150 | Bitti, yayın için GitHub testi bekleniyor | Geri dönüşüm | PR 78
+
+- Dal: `claude/oyun-geri-donusum`. Deneme: https://claude-oyun-geri-donusum.huppio.pages.dev/tr/oyun/geri-donusum/
+- **Oyun:** banttan gelen atık doğru kutuya atılır. Sürümler: iki kutu (4 yaş üstü), üç kutu (5), dört kutu (7). Kutuların rengi ve ayırma kuralı sayfanın dilindeki ülkeye göre değişir. Kameralı ve kamerasız, on dil.
+- On dört 3 boyutlu atık `tools/art/waste.js` içindedir (`a-gazete`, `a-kavanoz`, `a-muz`...), kapakta kullanılabilir.
+- **Testler:** `npm test` 356, derleme, tarayıcı ve video testi geçti. Reklam testi yerelde çalıştırılmadı. Gerçek telefonda, canlı kamerada ve çocukla denenmedi; çevirileri anadili konuşan okumadı.
+- **ChatGPT'den istenen:** asıl kapak, kare kapak ve simge (yüzü olan geri dönüşüm kutusu).
+- **Rapor:** Çocukların atıkları doğru kutuya attığı Geri dönüşüm oyunu hazır, testi geçince yayına girecek.
