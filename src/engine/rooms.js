@@ -4,7 +4,7 @@ import { T } from '../i18n/oyun.js';
 import { GAMES, Game, sprite } from './games.js';
 const TAU = Math.PI * 2, clamp = (v, a, b) => Math.min(b, Math.max(a, v)), INK = '#1c1430', D = (a, b) => Math.hypot(a.x - b.x, a.y - b.y), pickOne = a => a[Math.random() * a.length | 0], mixed = a => a.map(v => [Math.random(), v]).sort((p, q) => p[0] - q[0]).map(p => p[1]);
 export const ART = ['robot-merhaba', 'robot-sevinc', 'robot-uzgun', 'robot-dusun', 'robot-uyku', 'robot-tamam'];
-GAMES.push({ id: 'rooms', icon: 'robot-tamam', art: ART, modes: [{ id: 'minik', stars: [8, 18, 32] }, { id: 'kolay', stars: [10, 24, 40] }, { id: 'zor', stars: [8, 26, 46] }, { id: 'usta', stars: [9, 32, 56] }] });
+GAMES.push({ id: 'rooms', icon: 'robot-tamam', art: ART, front: true, modes: [{ id: 'minik', stars: [8, 18, 32] }, { id: 'kolay', stars: [10, 24, 40] }, { id: 'zor', stars: [8, 26, 46] }, { id: 'usta', stars: [9, 32, 56] }] });
 const COLORS = ['#ff7f96', '#ffd84d', '#6fc9ff', '#8fdc5a', '#b48bff', '#ffab4a', '#3fc9b4', '#f59be4', '#7f93f5', '#c79a74'];
 // boards: her tahtanın kenarı ve oda sayısı. Yalnızca minikte satır, sütun ve değme kuralı yoktur.
 const RULES = { minik: { boards: [[4, 2], [4, 3], [4, 4], [5, 5]], free: true, idle: 5, hold: .4 }, kolay: { boards: [[4, 4], [5, 5], [5, 5], [6, 6]], idle: 12, hold: .5 }, zor: { boards: [[6, 6], [7, 7], [8, 8]], lives: 3, hold: .55 }, usta: { boards: [[8, 8], [9, 9], [10, 10]], lives: 3, hold: .55 } };
@@ -52,8 +52,9 @@ export function makeBoard(n, k, free) { const g = boards(n, k, free); let v; do 
 
 Object.assign(Game.prototype, {
   roomsPlace() {
-    const { U, W, H } = this, tall = H > W, y = tall ? U * .54 : H * .2, S = tall ? Math.min(W * .92, H * .9 - y - U * .24) : H * .67, x = W / 2 - S / 2, r = U * .068, by = y + S + U * .135;
-    return { S, x, y, r, tall, n: this.rooms_?.n || 4, tools: tall ? { mark: { x: W * .5, y: by }, hint: { x: W * .7, y: by } } : { mark: { x: (x + S + W) / 2, y: H * .47 }, hint: { x: (x + S + W) / 2, y: H * .69 } }, guide: tall ? { x: W * .2, y: by - U * .005, s: U * .27 } : { x: x / 2, y: H * .6, s: Math.min(x * .85, H * .42) }, chips: tall ? { x: W / 2, y: U * .445 } : { x: W * .44, y: H * .105 } };
+    // Kareye yakın kamerada (mid) düğmeler yana geçer, yoksa tahta çok küçülür.
+    const { U, W, H } = this, mid = H > W * 1.05 && H < W * 1.55, tall = H > W && !mid, y = tall ? U * .54 : mid ? U * .44 : H * .2, S = tall ? Math.min(W * .92, H * .9 - y - U * .24) : mid ? Math.min(W * .7, H * .89 - y) : H * .67, x = W / 2 - S / 2, r = U * .068, by = y + S + U * .135;
+    return { S, x, y, r, tall, n: this.rooms_?.n || 4, tools: tall ? { mark: { x: W * .62, y: by }, hint: { x: W * .82, y: by } } : { mark: { x: (x + S + W) / 2, y: H * .47 }, hint: { x: (x + S + W) / 2, y: H * .69 } }, guide: tall ? { x: W * .2, y: by - U * .005, s: U * .27 } : { x: x / 2, y: H * .6, s: Math.min(x * .85, H * .42) }, chips: tall ? { x: W / 2, y: U * .445 } : mid ? { x: W / 2, y: U * .36 } : { x: W * .44, y: H * .105 } };
   },
   roomsAt(i) { const P = this.roomsPlace(), s = P.S / P.n; return { x: P.x + (i % P.n + .5) * s, y: P.y + ((i / P.n | 0) + .5) * s, s }; },
   roomsDeal() {
@@ -109,14 +110,19 @@ Object.assign(Game.prototype, {
     const Q = this.rooms_; if (!Q || this.over) return; const { U, W, H } = this, P = this.roomsPlace(), { S, n } = P, s = S / n, t = this.clock, flying = Q.phase === 'catch', color = i => COLORS[Q.tint[Q.grid[i]]];
     const dot = (p, r, c, line = INK, w = U * .007) => { x.beginPath(); x.arc(p.x, p.y, r, 0, TAU); x.fillStyle = c; x.fill(); if (line) { x.strokeStyle = line; x.lineWidth = w; x.stroke(); } }, cross = (X, Y, r, c, w) => { x.strokeStyle = c; x.lineWidth = w; x.beginPath(); x.moveTo(X - r, Y - r); x.lineTo(X + r, Y + r); x.moveTo(X + r, Y - r); x.lineTo(X - r, Y + r); x.stroke(); };
     x.save(); x.lineCap = x.lineJoin = 'round'; const m = S * .022, home = new Map(Q.bots.map(b => [Q.grid[b.i], b]));
-    x.globalAlpha = flying ? .35 : 1; x.fillStyle = '#0005'; x.beginPath(); x.roundRect(P.x - m, P.y - m + S * .02, S + m * 2, S + m * 2, S * .05); x.fill(); x.fillStyle = INK; x.beginPath(); x.roundRect(P.x - m, P.y - m, S + m * 2, S + m * 2, S * .05); x.fill();
+    // Kamerada tahta yarı saydamdır, oyuncu arkada kendini görür. Üst üste binen parçalar ayrı ayrı saydamlaşmasın diye tahta önce ayrı tuvale çizilir.
+    const see = flying ? .35 : this.touch ? 1 : .6, main = x; if (see < 1) { const c = this.sheet ||= document.createElement('canvas'); if (c.width !== W || c.height !== H) { c.width = W; c.height = H; } x = c.getContext('2d'); x.clearRect(0, 0, W, H); }
+    x.fillStyle = '#0005'; x.beginPath(); x.roundRect(P.x - m, P.y - m + S * .02, S + m * 2, S + m * 2, S * .05); x.fill(); x.fillStyle = INK; x.beginPath(); x.roundRect(P.x - m, P.y - m, S + m * 2, S + m * 2, S * .05); x.fill();
     for (let i = 0; i < n * n; i++) {
       const c = i % n, r = i / n | 0, X = P.x + c * s, Y = P.y + r * s, open = Q.phase === 'open' ? clamp(Q.t * 4 - (c + r) / n, 0, 1) : 1, g = s * .035; if (!open) continue; const lit = home.get(Q.grid[i]), k = s * open, o = (s - k) / 2;
       // Aynı odanın kareleri bitişiktir; odaların arasında koyu duvar kalır.
       const L = c && Q.grid[i - 1] === Q.grid[i] ? -.6 : g, R = c < n - 1 && Q.grid[i + 1] === Q.grid[i] ? -.6 : g, Tp = r && Q.grid[i - n] === Q.grid[i] ? -.6 : g, B = r < n - 1 && Q.grid[i + n] === Q.grid[i] ? -.6 : g, q = s * .16;
       x.fillStyle = color(i); x.beginPath(); x.roundRect(X + o + L, Y + o + Tp, k - L - R, k - Tp - B, [L > 0 && Tp > 0 ? q : 0, R > 0 && Tp > 0 ? q : 0, R > 0 && B > 0 ? q : 0, L > 0 && B > 0 ? q : 0]); x.fill();
       x.fillStyle = lit ? '#ffffff' + (Q.R.free ? '55' : '30') : '#ffffff18'; x.beginPath(); x.roundRect(X + o + s * .1, Y + o + s * .1, k - s * .2, k - s * .2, s * .14); x.fill();
-      const M = Q.marks[i], a = clamp(Q.pops[i] * 6, 0, 1); if (M && a > 0) { const z = a * (1 + .5 * Math.sin(a * Math.PI)), w = M === 3 ? Math.sin(Math.min(1, Q.pops[i] * 2) * 20) * s * .05 * Math.max(0, 1 - Q.pops[i] * 2) : 0; if (M === 3) cross(X + s / 2 + w, Y + s / 2, s * .2 * z, '#fff', s * .19); cross(X + s / 2 + w, Y + s / 2, s * (M === 3 ? .2 : .13) * z, M === 3 ? '#e5203a' : M === 2 ? INK : '#ffffffd0', s * (M === 3 ? .12 : .08)); }
+    }
+    if (see < 1) { x = main; x.globalAlpha = see; x.drawImage(this.sheet, 0, 0); x.globalAlpha = flying ? .35 : 1; }
+    for (let i = 0; i < n * n; i++) {
+      const X = P.x + i % n * s, Y = P.y + (i / n | 0) * s, M = Q.marks[i], a = clamp(Q.pops[i] * 6, 0, 1); if (M && a > 0) { const z = a * (1 + .5 * Math.sin(a * Math.PI)), w = M === 3 ? Math.sin(Math.min(1, Q.pops[i] * 2) * 20) * s * .05 * Math.max(0, 1 - Q.pops[i] * 2) : 0; if (M === 3) cross(X + s / 2 + w, Y + s / 2, s * .2 * z, '#fff', s * .19); cross(X + s / 2 + w, Y + s / 2, s * (M === 3 ? .2 : .13) * z, M === 3 ? '#e5203a' : M === 2 ? INK : '#ffffffd0', s * (M === 3 ? .12 : .08)); }
     }
     if (Q.glow !== null && Q.phase === 'play') { const a = this.roomsAt(Q.glow), z = s * (.4 + .06 * Math.sin(t * 6)); x.strokeStyle = '#fff'; x.lineWidth = s * .09; x.beginPath(); x.roundRect(a.x - z, a.y - z, z * 2, z * 2, s * .16); x.stroke(); x.strokeStyle = INK; x.lineWidth = s * .035; x.stroke(); }
     x.globalAlpha = 1; const head = s < U * .1;
@@ -140,6 +146,11 @@ Object.assign(Game.prototype, {
       const r = U * (this.mode.id === 'minik' ? .3 : .23); for (const [k, f] of Q.fly.entries()) { if (f.got > .5) continue; const g = f.got * 2; x.globalAlpha = 1 - g; this.roomsBot(x, f.got ? 'robot-sevinc' : k % 2 ? 'robot-merhaba' : 'robot-tamam', f.x * W, f.y * H - g * U * .15, r * (1 + g * .5), { t: t * 1.6, seed: f.seed, tilt: f.got ? g * 6 : f.vx * W / U * .8 }); } x.globalAlpha = 1;
       const size = Math.min(U * .085, W * .8 / T.robots.length * 1.7), a = clamp(3 - Q.t, 0, 1); x.globalAlpha = a; x.font = `800 ${size}px Rubik,system-ui,sans-serif`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.strokeStyle = INK; x.lineWidth = size * .22; x.strokeText(T.robots, W / 2, H * .5); x.fillStyle = '#ffcb2e'; x.fillText(T.robots, W / 2, H * .5); x.globalAlpha = 1;
     }
+    x.restore();
+  },
+  // Bekleme halkası elin de önündedir.
+  roomsFront(x) {
+    const Q = this.rooms_, { U } = this; if (!Q) return; x.save(); x.lineCap = 'round';
     if (Q.tip && !this.touch && Q.phase === 'play' && Q.on !== null && !Q.did && Q.hold > .04) for (const [c, lw] of [[INK, .016], ['#fff', .01]]) { x.strokeStyle = c; x.lineWidth = U * lw; x.beginPath(); x.arc(Q.tip.x, Q.tip.y, U * .042, -TAU / 4, -TAU / 4 + TAU * clamp(Q.hold / Q.R.hold, 0, 1)); x.stroke(); }
     x.restore();
   },

@@ -16,9 +16,17 @@ import './row.js';
 import './hockey.js';
 import './color.js';
 import './rooms.js';
+import './count.js';
+import './circuit.js';
+import './differ.js';
+import './beam.js';
+import './scale.js';
+import './pizza.js';
+import './hours.js';
 import './handsfree.js';
 import { Studio } from './studio.js';
 import { skeleton } from './body.js';
+import { drawFront } from './hand.js';
 import { handAt } from './hand.js';
 import { Touch, TOUCH, backdrop } from './touch.js';
 import { SITE } from '../config/site.js';
@@ -192,8 +200,9 @@ function playGame(now, dt) {
   else (usesBody(mode) ? trackBody : trackHands)(now); for (const t of tracks) { t.aim = t.size = t.grab = null; t.onStrip = t.busy = false; }
   if (on) { game.body = body; game.update(Math.min(dt, .12), game.def.body ? [] : tracks); }
   ox.drawImage(frame, 0, 0); if (touch && body) { touch.drawPlayer(ox, body.p, touch.S); if (mode === 'pose') touch.drawGrips(ox, body.p, touch.S); } else if (body && game.def.body) skeleton(ox, body.p, U * .006);
-  // El çizgileri oyunun altında kalır, yazıların ve resimlerin üstünü örtmez.
-  if (touch) { if (now > toastUntil) hint(''); } else if (game.def.held) hx.clearRect(0, 0, W, H); else { drawHud(now, dt); if (hudInVideo) ox.drawImage(hud, 0, 0); } if (!choosing) game.draw(ox, dt); if (touch && (!game.def.body || mode === 'pose') && game.id !== 'rps') touch.drawPoints(ox, tracks, U);
+  // El çizgileri oyunun altında kalır, yazıların ve resimlerin üstünü örtmez. Ekranı kaplayan tahtada (front) ise el ve çizgileri öne gelir.
+  const front = game.def.front && !touch && !choosing && !game.over;
+  if (touch) { if (now > toastUntil) hint(''); } else if (game.def.held) hx.clearRect(0, 0, W, H); else { drawHud(now, dt); if (hudInVideo && !front) ox.drawImage(hud, 0, 0); } if (!choosing) game.draw(ox, dt); if (front) { drawFront(ox, frame, tracks, W, H); if (hudInVideo) ox.drawImage(hud, 0, 0); game[mode + 'Front']?.(ox, tracks); } if (touch && (!game.def.body || mode === 'pose') && game.id !== 'rps') touch.drawPoints(ox, tracks, U);
   // Oyun biterken havada olan el düğmeye yanlışlıkla basmasın diye düğmeler biraz sonra çıkar.
   $('film').textContent = rec ? T.filmEnd : T.film; $('again2').hidden = !game.over || menuOpen || choosing || game.clock - game.endAt < 1.3; finishFrame(now);
 }

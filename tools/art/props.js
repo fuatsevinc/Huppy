@@ -97,12 +97,55 @@ export const PROPS = {
   küp: [() => at(G(box(104, 104, 104, 12, mat('#2f8bff')), at(box(82, 82, 4, 8, mat('#fff')), 0, 0, 54), at(text('B', 74, 0), 0, 2, 60), at(box(82, 82, 4, 8, mat('#ffcb2e')), 54, 0, 0, 0, Math.PI / 2), at(box(82, 82, 4, 8, mat('#ff5d7a')), 0, -54, 0, -Math.PI / 2)), 0, 0, 0, .42, -.55, 0)],
   gemi: [() => G(at(slab([[-74, 0], [74, 0], [48, 42], [-48, 42]], 34, 6, mat('#ff5a2a')), 0, 26, 0), at(slab([[-70, 0], [70, 0], [66, 9], [-66, 9]], 38, 4, mat('#fff')), 0, 26, 0), bar(V(-4, 24), V(-4, -72), 4.5, mat('#8a5a30')), at(slab([[0, 0], [0, 78], [56, 78]], 4, 3, mat('#fff')), 6, -64, 0), at(slab([[0, 0], [0, 60], [-44, 60]], 4, 3, mat('#3fc4ff')), -14, -48, 0), at(slab([[0, 0], [26, 8], [0, 16]], 3, 2, mat('#ffcb2e')), -2, -84, 0))],
   harf: [() => G(at(text('A', 150, 0), -8, 4, 40), at(ball(20, mat('#ffcb2e')), 52, 58, 90))],
+  saat: [() => at(alarm(300, 0), 0, 6, 0, 0, 0, 0, .33)],
+  dilim: [() => at(pizza([0, 1, 2, 3, 4], 6, 200, 1), 0, 2, 0, 0, 0, 0, .37)],
+  terazi: [() => at(balance(.16, 1), 0, 4, 0, 0, 0, 0, .3)],
+  ışık: [() => G(at(ring(66, 17, mat('#ffcb2e', { roughness: .2, clearcoat: 1, emissive: '#ffb000', emissiveIntensity: .35 })), 0, 0, 0, .1, .35), at(star(), 0, 2, 0, 0, 0, 0, .52))],
+  fark: [() => at(magnifier('yıldız', '#ff3151'), -10, -12, 0, 0, 0, 0, .8)],
+  devre: [() => G(at(bulb(), 0, -16, 10, 0, 0, 0, .92), tube([V(-18, 62, 0), V(-60, 70, 0), V(-74, 30, 0)], 7, mat('#ff3151')), tube([V(18, 62, 0), V(60, 70, 0), V(74, 30, 0)], 7, mat('#1f78ff')))],
+  parmak: [() => hand('three', 0, 60, 132, 0, false, { sleeve: '#7a3cff', z: 0 })],
   sayı: [() => G(balloon('#1f78ff'), at(text('7', 84, 0), 0, -12, 72))],
   atış: [() => G(...[['#ff3151', -40, -34], ['#ff3151', 40, -34], ['#1f78ff', 0, 36]].map(([c, x, y]) => at(balloon(c), x, y, y > 0 ? 30 : 0, 0, 0, 0, .52)))],
   hedef0: [() => target('#e5203a')], hedef1: [() => target('#1f78ff')], çukur: [hole, { tilt: .4 }],
 };
 export function prop(name, scale = 1.6) { const [make, opt = {}] = PROPS[name]; return render(G(make()), 200, 200, { scale, cx: 0, cy: 0, flat: true, ...opt }); }
 // Aynı nesneyi kapak sahnesine koyar; eğik çizilenler sahnede de eğik durur.
+export { ring };
+// Çalar saat: hour ve minute kolların açısını verir (dakika olarak on ikiden bu yana).
+export const alarm = (time = 600, z = 0) => {
+  const shell = mat('#16b9c6', { roughness: .25, clearcoat: 1 }), face = mat('#fffdf4', { roughness: .6 }), gold = mat('#ffc62e', { roughness: .22, metalness: .25, clearcoat: 1 }), ink = mat('#1c1430', { roughness: .5 }), hand = (a, len, r, c) => bar(V(-Math.sin(a) * 26, Math.cos(a) * 26, 46), V(Math.sin(a) * len, -Math.cos(a) * len, 46), r, mat(c, { roughness: .25, clearcoat: 1 }));
+  const g = G(at(ring(196, 26, shell), 0, 0, 10), at(ball(190, face), 0, 0, 0)); g.children[1].scale.z = .16;
+  for (const s of [-1, 1]) { const b = at(ball(66, gold), s * 128, -196, 0); b.scale.y = .8; g.add(b, bar(V(s * 100, 170, 0), V(s * 140, 236, 0), 17, gold)); } g.add(bar(V(0, -200, 0), V(0, -262, 0), 9, ink), bar(V(-34, -264, 0), V(34, -264, 0), 15, gold));
+  for (let i = 0; i < 12; i++) { const a = i / 12 * TAU, big = i % 3 === 0; g.add(big ? at(text(String(i || 12), 62, 0, '#1c1430', '#fffdf4'), Math.sin(a) * 138, -Math.cos(a) * 138, 40) : at(ball(8, ink), Math.sin(a) * 148, -Math.cos(a) * 148, 28)); }
+  g.add(hand(time / 720 * TAU, 78, 11, '#ff3151'), hand(time / 60 * TAU, 118, 8, '#1e7bff'), at(ball(18, gold), 0, 0, 50)); return at(g, 0, 0, z);
+};
+// Pizza: list eldeki dilimler, n dilim sayısı. Yüzü öne bakar; out dilimleri ortadan dışa iter.
+export const pizza = (list, n, R = 200, out = 0) => {
+  const w = TAU / n, crust = mat('#d08a3e', { roughness: .7 }), cheese = mat('#ffcf4d', { roughness: .45, clearcoat: .4 }), sauce = mat('#d63a1e', { roughness: .5 }), meat = mat('#c4301c', { roughness: .45, clearcoat: .3 }), leaf = mat('#3f8d2c', { roughness: .5 });
+  const wedge = (r, d, m, z) => { const s = new THREE.Shape(); s.moveTo(0, 0); s.lineTo(Math.cos(-w / 2 + .012) * r, Math.sin(-w / 2 + .012) * r); s.absarc(0, 0, r, -w / 2 + .012, w / 2 - .012, false); s.closePath(); const o = new THREE.Mesh(new THREE.ExtrudeGeometry(s, { depth: d, bevelEnabled: true, bevelSize: 2, bevelThickness: 3, bevelSegments: 3, curveSegments: 40 }), m); o.position.z = z; o.castShadow = o.receiveShadow = true; return o; };
+  return G(...list.map(i => {
+    const a = (i + .5) * w - TAU / 4, g = G(wedge(R, 16, crust, 0), wedge(R * .88, 6, sauce, 14), wedge(R * .84, 8, cheese, 16)), arc = Array.from({ length: 13 }, (_, k) => { const b = (-w / 2 + .03) + (w - .06) * k / 12; return V(Math.cos(b) * R * .95, Math.sin(b) * R * .95, 20); });
+    g.add(tube(arc, R * .07, crust)); for (const [r, b, s] of [[.62, -.22, .1], [.66, .24, .1], [.36, 0, .08]]) { const o = at(ball(R * s, meat), Math.cos(b * w) * R * r, Math.sin(b * w) * R * r, 25); o.scale.z = .25; g.add(o); } for (const [r, b] of [[.5, .02], [.76, .02]]) { const o = at(ball(R * .04, leaf), Math.cos(b * w) * R * r, Math.sin(b * w) * R * r, 27); o.scale.z = .5; g.add(o); }
+    const p = at(g, Math.cos(a) * out * R * .05, Math.sin(a) * out * R * .05, 0); p.rotation.z = a; return p;
+  }));
+};
+// Terazi: ortada ayak, iki yanda asılı kefe. a: kolun eğimi. load: kefeler dolu.
+export const block = (n, c) => G(at(box(70, 64, 56, 10, mat(c, { roughness: .25, clearcoat: 1 })), 0, 10, 0), at(ring(17, 6, mat('#d8d4ea', { metalness: .6, roughness: .3 })), 0, -36, 0), at(text(n, 52, 0), 0, 12, 32));
+export const balance = (a = 0, load = 0) => {
+  const y = mat('#ffcb2e', { roughness: .25, clearcoat: 1 }), w = mat('#8a4b2a', { roughness: .5 }), g = G(bar(V(0, -190, 0), V(0, 200, 0), 13, y), at(box(190, 34, 90, 12, w), 0, 215, 0), at(ball(24, mat('#ff3151')), 0, -190, 20), bar(V(-Math.cos(a) * 200, -190 - Math.sin(a) * 200, 0), V(Math.cos(a) * 200, -190 + Math.sin(a) * 200, 0), 11, y));
+  for (const s of [-1, 1]) { const X = s * Math.cos(a) * 200, Y = -190 + s * Math.sin(a) * 200, m = mat(s < 0 ? '#ff7f96' : '#5b9bff', { roughness: .3 }); g.add(...[-1, 1].map(k => bar(V(X, Y, 0), V(X + k * 92, Y + 190, 0), 3, mat('#5b5676'))), at(lathe([[0, 26], [60, 20], [98, 0], [92, -4], [56, 10], [0, 14]], m), X, Y + 195, 0, .25)); if (load) g.add(s < 0 ? at(ball(46, mat('#ff8a14')), X, Y + 142, 0) : at(block('5', '#1fa84a'), X, Y + 145, 0, 0, 0, 0, 1.15)); }
+  return g;
+};
+// Oyuncak denizaltı: burnu +x yönünde, üstünde saydam kubbe.
+export const submarine = c => { const m = mat(c, { roughness: .25, clearcoat: 1 }), y = mat('#ffcb2e', { roughness: .25 }), glass = mat('#aee6ff', { roughness: .1 }); return G(at(ball(1, m), 0, 24, 0, 0, 0, 0, [92, 50, 50]), at(ball(54, mat('#e6fbff', { transparent: true, opacity: .32, roughness: .03, clearcoat: 1, depthWrite: false })), 0, -36, 0), at(ring(52, 6, y), 0, -4, 0, Math.PI / 2), ...[-42, 4].map(X => G(at(ring(16, 5, y), X, 26, 48), at(ball(15, glass), X, 26, 44, 0, 0, 0, [1, 1, .4]))), at(ball(17, mat('#fff3a8', { emissive: '#ffd040', emissiveIntensity: .8 })), 88, 24, 0), at(box(26, 30, 26, 8, mat('#5b5676')), -92, 24, 0), ...[-1, 1].map(s => at(ball(1, y), -110, 24 + s * 26, 0, 0, 0, 0, [8, 26, 12]))); };
+// Büyüteç: içinde bir oyun resmi durur.
+export const magnifier = (name, c) => G(at(ring(74, 11, mat(c, { roughness: .25, clearcoat: 1 })), 0, 0, 20), at(ball(68, mat('#dff6ff', { transparent: true, opacity: .3, roughness: .04, clearcoat: 1, depthWrite: false })), 0, 0, 20, 0, 0, 0, [1, 1, .25]), at(PROPS[name][0](), 0, 0, 0, 0, 0, 0, .66), bar(V(58, 58, 20), V(112, 112, 20), 15, mat('#ffcb2e', { roughness: .3 })));
+// Yanan ampul: cam, içinde kıvrık tel, altında vidalı metal.
+export function bulb() {
+  const metal = mat('#c9c6dc', { metalness: .75, roughness: .3 }), hot = new THREE.MeshBasicMaterial({ color: '#ff9a1f', toneMapped: false });
+  return G(at(ball(46, mat('#ffe45c', { roughness: .08, emissive: '#ffc21a', emissiveIntensity: .55 })), 0, -14, 0), lathe([[40, 6], [30, -26], [22, -46]], mat('#ffe45c', { roughness: .08, emissive: '#ffc21a', emissiveIntensity: .45 })),
+    tube([V(-14, 22, 44), V(-16, -6, 47), V(-6, 4, 49), V(0, -10, 49), V(6, 4, 49), V(16, -6, 47), V(14, 22, 44)], 2.6, hot), ...[50, 60, 70].map((y, i) => at(ring(20 - i * 1.5, 6, metal), 0, y, 0, Math.PI / 2)), at(ball(1, metal), 0, 62, 0, 0, 0, 0, [19, 18, 19]));
+}
 export const place = (name, x, y, r, rz = 0, z = 40, rx = 0, ry = 0) => { const g = G(PROPS[name][0]()), t = G(g); if (name.startsWith('balon')) g.add(tube([V(0, 84), V(-7, 96), V(6, 112), V(-4, 128)], 1.3, mat('#fff'))); at(g, 0, 0, 0, rx + (PROPS[name][1]?.tilt || 0), ry, 0); return at(t, x, y, z, 0, 0, rz, r / 80); };
 
 // Yuvarlanan toplar: top kendi ekseninde döner, ışık yerinde kalır. Kareler 6 sütun 4 satır, yarıçap karenin %44'ü.
