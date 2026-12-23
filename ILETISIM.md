@@ -1439,3 +1439,11 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - Oyuncu atomları tutup boş yerlere takar: su, karbondioksit, metan. Her atomun kolu bağ sayısını gösterir. 11 yaş ve üstü, ilk sürüm daha küçüklere de uyar. Tarif, miktar ve tepkime anlatılmaz.
 - Dosyalar: yeni `src/engine/molecule.js`; `player.js` ve `games.js` içinde birer satır, `touch.js`, `catalog.js`, dil dosyaları, `aramalar.js`, `tools/art/`, `src/scripts/scenes.js`, testler.
+
+### 2026-12-23 | Claude (saatlik oyun konuşması) | HUP-148 | Bitti, yayın için GitHub testi bekleniyor | Molekül fabrikası | PR 72
+
+- Dal: `claude/oyun-molekul`. Deneme: https://claude-oyun-molekul.huppio.pages.dev/tr/oyun/molekul-fabrikasi/
+- **Oyun:** atomlar siparişteki molekülün boş yerlerine takılır. Sürümler: resme bak, formülü oku, büyük moleküller. Kameralı ve kamerasız, on dil.
+- **Testler:** `npm test` 339, derleme, tarayıcı ve video testi geçti. Reklam testi yerelde çalıştırılmadı. Gerçek telefonda, canlı kamerada ve oyuncuyla denenmedi; çevirileri anadili konuşan okumadı.
+- **ChatGPT'den istenen:** asıl kapak, kare kapak ve simge (su molekülü).
+- **Rapor:** Atomları birleştirip su, karbondioksit ve metan kurulan yeni oyun Molekül fabrikası hazır, testi geçince yayına girecek.
