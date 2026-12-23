@@ -82,6 +82,7 @@ export default {
       homes: 'Sleep het dier naar zijn huis, of tik op het huis',
       recycle: 'Sleep het afval naar zijn bak, of tik op het afval en dan op de bak',
       words: 'Tik op een letter of sleep hem naar zijn plek',
+      sea: 'Jaag de vissen weg met je vinger en tik dan op de schat van de kaart',
       simon: 'Tik de kleuren in dezelfde volgorde aan',
       rps: 'Tik op steen, papier of schaar',
       beat: 'Tik op de ring als de bal er is',
@@ -118,6 +119,7 @@ export default {
     songs: { jingle: 'Jingle Bells', nese: 'Ode aan de vreugde', yildiz: 'Altijd is Kortjakje ziek', saints: 'When the Saints', elise: 'Für Elise', turk: 'Turkse mars', cancan: 'Cancan', jacques: 'Vader Jacob' },
     alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
     versions: {
+      sea: { koy: 'Rustige baai: vanaf 4', suru: 'School vissen: vanaf 6', liste: 'De lijst van de kapitein: vanaf 8' },
       words: { golge: 'Schaduwletters: vanaf 5', harf: 'Letters ordenen: vanaf 6', uzun: 'Lange woorden: vanaf 8' },
       recycle: { iki: 'Twee bakken: vanaf 4', uc: 'Drie bakken: vanaf 5', dort: 'Vier bakken: vanaf 7' },
       homes: { minik: 'Twee huizen: vanaf 2', uclu: 'Drie huizen: vanaf 3', dortlu: 'Vier huizen: vanaf 4' },
@@ -442,6 +444,12 @@ export default {
       about: 'Op de kaart staat een plaatje en daaronder liggen de letters door elkaar. Pak een letter met je hand en zet hem op de goede plek. Bij de laatste letter springt het woord en viert het plaatje feest. Voor beginnende lezers en voor grotere kinderen.',
       steps: ['Kies de versie die bij je past. In de eerste zie je de schaduw van de letters op de lege plekken.', 'Kijk naar het plaatje en zeg wat het is. Zoek de eerste letter en zet hem op de eerste plek.', 'Zonder camera hoef je alleen op een letter te tikken, dan gaat hij naar de volgende plek. Slepen mag ook.', 'Er zijn acht woorden. In de laatste versie zijn er twee letters te veel, laat je niet foppen.'],
       tips: ['Zeg het woord langzaam, klank voor klank: wat hoor je?', 'Zonder fouten krijg je drie punten.', 'Lees het woord samen hardop voor als het af is.', 'Kom je er niet uit, dan laat het vraagteken de volgende letter zien.'],
+    },
+    sea: {
+      name: 'Schat onder water', how: 'Jaag de vissen weg en vind de verstopte schat',
+      about: 'De zeebodem ligt vol schatten: parels, een kroon, een kist, goud! Maar er zwemmen vissen voor. Steek je hand uit, de vissen schieten weg en je vindt de schat van de kaart. Met de camera zie je jezelf onder water.',
+      steps: ['Kies de versie die bij je past. In de rustige baai zijn weinig vissen, in de school veel. Bij de lijst van de kapitein gaat de kaart na vier seconden dicht.', 'Kijk naar de kaart bovenaan: welke schatten worden gezocht?', 'Ga met je hand naar de vissen en ze schieten weg. Houd je vinger even op de schat. Zonder camera tik je eerst op de vis en dan op de schat.', 'Er zijn acht duiken. Heb je alles van de kaart gevonden, dan begint een nieuwe duik.'],
+      tips: ['De vissen komen snel terug, dus wees vlug.', 'Zonder fouten krijg je drie punten.', 'Zeg bij de lijst van de kapitein de namen van de schatten hardop, dan onthoud je ze beter.', 'Kom je er niet uit, dan laat het vraagteken zien waar een schat ligt.'],
     },
     simon: {
       name: 'Kleuren onthouden', how: 'Herhaal de kleuren in dezelfde volgorde',

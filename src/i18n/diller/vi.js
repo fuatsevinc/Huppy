@@ -82,6 +82,7 @@ export default {
       homes: 'Kéo con vật về nhà của nó, hoặc chạm vào ngôi nhà',
       recycle: 'Kéo rác vào thùng, hoặc chạm vào rác rồi chạm vào thùng',
       words: 'Chạm vào chữ cái hoặc kéo vào chỗ của nó',
+      sea: 'Dùng ngón tay đuổi cá, rồi chạm vào kho báu trên thẻ',
       simon: 'Chạm vào các màu theo đúng thứ tự',
       rps: 'Chạm vào búa, bao hoặc kéo',
       beat: 'Chạm vào vòng tròn khi bóng rơi tới',
@@ -118,6 +119,7 @@ export default {
     songs: { jingle: 'Jingle Bells', nese: 'Khúc hoan ca', yildiz: 'Twinkle, Twinkle, Little Star', saints: 'When the Saints', elise: 'Für Elise', turk: 'Hành khúc Thổ Nhĩ Kỳ', cancan: 'Can-can', jacques: 'Frère Jacques' },
     alphabet: 'AĂÂBCDĐEÊGHIKLMNOÔƠPQRSTUƯVXY',
     versions: {
+      sea: { koy: 'Vịnh yên tĩnh: từ 4 tuổi', suru: 'Đàn cá: từ 6 tuổi', liste: 'Danh sách của thuyền trưởng: từ 8 tuổi' },
       words: { golge: 'Chữ có bóng: từ 5 tuổi', harf: 'Xếp chữ cái: từ 6 tuổi', uzun: 'Từ dài: từ 8 tuổi' },
       recycle: { iki: 'Hai thùng: từ 4 tuổi', uc: 'Ba thùng: từ 5 tuổi', dort: 'Bốn thùng: từ 7 tuổi' },
       homes: { minik: 'Hai nhà: từ 2 tuổi', uclu: 'Ba nhà: từ 3 tuổi', dortlu: 'Bốn nhà: từ 4 tuổi' },
@@ -442,6 +444,12 @@ export default {
       about: 'Trên thẻ có một hình, bên dưới là các chữ cái lộn xộn. Hãy dùng tay cầm chữ cái và đặt vào đúng chỗ. Khi đặt xong chữ cuối cùng, từ sẽ nhảy lên và hình sẽ ăn mừng. Dành cho bé mới tập đọc và cả các bạn lớn hơn.',
       steps: ['Chọn kiểu chơi hợp với bạn. Ở kiểu đầu tiên, chỗ trống có bóng của chữ cái.', 'Nhìn hình và nói tên của nó. Tìm chữ đầu tiên và đặt vào chỗ đầu tiên.', 'Khi không dùng camera, chỉ cần chạm vào chữ cái, nó sẽ vào chỗ tiếp theo. Bạn cũng có thể kéo.', 'Có tám từ. Ở kiểu cuối cùng có hai chữ cái thừa, đừng để bị lừa.'],
       tips: ['Hãy nói từ thật chậm, từng âm một: bạn nghe thấy gì?', 'Viết không sai lần nào sẽ được ba điểm.', 'Hãy cùng nhau đọc to từ vừa ghép xong.', 'Nếu bí, dấu hỏi sẽ chỉ chữ cái tiếp theo.'],
+    },
+    sea: {
+      name: 'Kho báu dưới biển', how: 'Đuổi cá đi và tìm kho báu ẩn',
+      about: 'Đáy biển đầy kho báu: ngọc trai, vương miện, rương báu, vàng! Nhưng cá đang bơi che mất. Hãy đưa tay ra cho cá chạy đi và tìm kho báu trên thẻ. Khi dùng camera, bạn sẽ thấy mình ở dưới biển.',
+      steps: ['Chọn kiểu chơi hợp với bạn. Vịnh yên tĩnh có ít cá, đàn cá có nhiều cá. Ở danh sách của thuyền trưởng, thẻ sẽ đóng lại sau bốn giây.', 'Nhìn thẻ ở phía trên: cần tìm những kho báu nào?', 'Đưa tay lại gần, cá sẽ chạy đi. Giữ ngón tay trên kho báu một chút. Khi không dùng camera, hãy chạm vào cá trước rồi chạm vào kho báu.', 'Có tám lần lặn. Khi tìm đủ mọi thứ trên thẻ, lần lặn mới bắt đầu.'],
+      tips: ['Cá sẽ sớm quay lại, hãy nhanh tay.', 'Không sai lần nào sẽ được ba điểm.', 'Ở danh sách của thuyền trưởng, hãy đọc to tên các kho báu để nhớ lâu hơn.', 'Nếu bí, dấu hỏi sẽ chỉ chỗ của một kho báu.'],
     },
     simon: {
       name: 'Nhớ màu sắc', how: 'Lặp lại các màu theo đúng thứ tự',

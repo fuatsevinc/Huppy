@@ -82,6 +82,7 @@ export default {
       homes: 'Arrastra el animal a su casa o toca su casa',
       recycle: 'Arrastra el residuo a su contenedor o toca el residuo y luego el contenedor',
       words: 'Toca una letra o arrástrala a su lugar',
+      sea: 'Espanta a los peces con el dedo y luego toca el tesoro de la tarjeta',
       simon: 'Toca los colores en el mismo orden',
       rps: 'Toca piedra, papel o tijera',
       beat: 'Toca el aro cuando llegue la bola',
@@ -118,6 +119,7 @@ export default {
     songs: { jingle: 'Jingle Bells', nese: 'Himno de la alegría', yildiz: 'Estrellita', saints: 'When the Saints', elise: 'Para Elisa', turk: 'Marcha turca', cancan: 'Cancán', jacques: 'Frère Jacques' },
     alphabet: 'ABCDEFGHIJKLMNÑOPQRSTUVWXYZ',
     versions: {
+      sea: { koy: 'Bahía tranquila: desde 4 años', suru: 'Banco de peces: desde 6 años', liste: 'La lista del capitán: desde 8 años' },
       words: { golge: 'Letras con sombra: desde 5 años', harf: 'Ordena las letras: desde 6 años', uzun: 'Palabras largas: desde 8 años' },
       recycle: { iki: 'Dos contenedores: desde 4 años', uc: 'Tres contenedores: desde 5 años', dort: 'Cuatro contenedores: desde 7 años' },
       homes: { minik: 'Dos casas: desde 2 años', uclu: 'Tres casas: desde 3 años', dortlu: 'Cuatro casas: desde 4 años' },
@@ -442,6 +444,12 @@ export default {
       about: 'En la tarjeta hay un dibujo y debajo están las letras mezcladas. Toma una letra con la mano y ponla en su lugar. Con la última letra, la palabra salta y el dibujo lo celebra. Para quienes empiezan a leer y también para los mayores.',
       steps: ['Elige la versión que mejor te vaya. En la primera, la sombra de las letras aparece en los lugares vacíos.', 'Mira el dibujo y di su nombre. Busca la primera letra y ponla en el primer lugar.', 'Sin cámara basta con tocar una letra: va al siguiente lugar. También puedes arrastrarla.', 'Hay ocho palabras. En la última versión sobran dos letras, no te dejes engañar.'],
       tips: ['Di la palabra despacio, sonido a sonido: ¿qué oyes?', 'Si la escribes sin fallos ganas tres puntos.', 'Leed juntos en voz alta la palabra terminada.', 'Si te atascas, el signo de interrogación muestra la letra siguiente.'],
+    },
+    sea: {
+      name: 'Tesoro submarino', how: 'Espanta a los peces y encuentra el tesoro escondido',
+      about: '¡El fondo del mar está lleno de tesoros: perlas, una corona, un cofre, oro! Pero los peces nadan delante. Extiende la mano, los peces salen disparados y encuentras el tesoro de la tarjeta. Con la cámara te ves a ti bajo el mar.',
+      steps: ['Elige la versión que mejor te vaya. En la bahía tranquila hay pocos peces y en el banco, muchos. En la lista del capitán la tarjeta se cierra a los cuatro segundos.', 'Mira la tarjeta de arriba: ¿qué tesoros se buscan?', 'Acerca la mano a los peces y se irán. Mantén el dedo un momento sobre el tesoro. Sin cámara, toca primero el pez y luego el tesoro.', 'Hay ocho inmersiones. Cuando encuentras todo lo de la tarjeta, empieza otra.'],
+      tips: ['Los peces vuelven pronto, así que date prisa.', 'Sin fallos ganas tres puntos.', 'En la lista del capitán di en voz alta el nombre de los tesoros, así los recuerdas mejor.', 'Si te atascas, el signo de interrogación muestra dónde hay un tesoro.'],
     },
     simon: {
       name: 'Memoria de colores', how: 'Repite los colores en el mismo orden',

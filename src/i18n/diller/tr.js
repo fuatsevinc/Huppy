@@ -84,6 +84,7 @@ export default {
       homes: 'Hayvanı evine sürükle ya da evine dokun',
       recycle: 'Atığı kutusuna sürükle ya da önce atığa, sonra kutuya dokun',
       words: 'Harfe dokun ya da yerine sürükle',
+      sea: 'Balıkları parmağınla kaçır, sonra karttaki hazineye dokun',
       simon: 'Yanan renklere aynı sırayla dokun',
       rps: 'Taşa, kağıda ya da makasa dokun',
       beat: 'Top halkaya gelince halkaya dokun',
@@ -120,6 +121,7 @@ export default {
     songs: { jingle: 'Jingle Bells', nese: 'Neşeye övgü', yildiz: 'Küçük yıldız', saints: 'When the Saints', elise: 'Für Elise', turk: 'Türk Marşı', cancan: 'Kankan', jacques: 'Frère Jacques' },
     alphabet: 'ABCÇDEFGĞHIİJKLMNOÖPRSŞTUÜVYZ',
     versions: {
+      sea: { koy: 'Sakin koy: 4 yaş üstü', suru: 'Balık sürüsü: 6 yaş üstü', liste: 'Kaptanın listesi: 8 yaş üstü' },
       words: { golge: 'Gölgeli harfler: 5 yaş üstü', harf: 'Harfleri sırala: 6 yaş üstü', uzun: 'Uzun kelimeler: 8 yaş üstü' },
       recycle: { iki: 'İki kutu: 4 yaş üstü', uc: 'Üç kutu: 5 yaş üstü', dort: 'Dört kutu: 7 yaş üstü' },
       homes: { minik: 'İki ev: 2 yaş üstü', uclu: 'Üç ev: 3 yaş üstü', dortlu: 'Dört ev: 4 yaş üstü' },
@@ -444,6 +446,12 @@ export default {
       about: 'Kartta bir resim var, altında harfler karışık duruyor. Harfi elinle tut, doğru yerine koy. Son harf yerine gelince kelime zıplar, resim sevinir. Okumayı yeni öğrenenler de büyükler de oynar.',
       steps: ['Sana uygun sürümü seç. İlk sürümde boş yerlerde harflerin gölgesi durur.', 'Resme bak ve adını söyle. İlk harfi bul, ilk yere koy.', 'Kamerasız oynarken harfe dokunman yeter, sıradaki yere gider. İstersen sürükle.', 'Sekiz kelime var. Son sürümde iki harf fazladır, onlara kanma.'],
       tips: ['Kelimeyi yavaşça, ses ses söyle: hangi sesi duyuyorsun?', 'Hiç yanlış yapmadan yazarsan üç puan alırsın.', 'Biten kelimeyi birlikte yüksek sesle okuyun.', 'Takılırsan soru işareti sıradaki harfi gösterir.'],
+    },
+    sea: {
+      name: 'Su altı hazinesi', how: 'Balıkları kaçır, saklanan hazineyi bul',
+      about: 'Denizin dibi hazine dolu: inci, taç, sandık, altın! Ama balıklar üstlerinde yüzüyor. Elini uzat, balıklar kaçışsın; karttaki hazineyi bul. Kamerada kendini denizin içinde görürsün.',
+      steps: ['Sana uygun sürümü seç. Sakin koyda balık az, sürüde çok. Kaptanın listesinde kart dört saniye sonra kapanır.', 'Üstteki karta bak: hangi hazineler aranıyor?', 'Elini balıklara yaklaştır, kaçışsınlar. Aradığın hazinenin üstünde parmağını kısa süre tut. Kamerasız oynarken önce balığa, sonra hazineye dokun.', 'Sekiz dalış var. Karttaki bütün hazineleri bulunca yeni dalış başlar.'],
+      tips: ['Balıklar az sonra geri gelir, elini çabuk tut.', 'Hiç yanlış yapmadan bulursan üç puan alırsın.', 'Kaptanın listesinde hazinelerin adını yüksek sesle söyle, aklında daha iyi kalır.', 'Takılırsan soru işareti bir hazinenin yerini gösterir.'],
     },
     simon: {
       name: 'Renk hafızası', how: 'Yanan renkleri aynı sırayla tekrarla',

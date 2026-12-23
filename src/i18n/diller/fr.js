@@ -82,6 +82,7 @@ export default {
       homes: 'Fais glisser l’animal vers sa maison, ou touche sa maison',
       recycle: 'Fais glisser le déchet dans son bac, ou touche le déchet puis le bac',
       words: 'Touche une lettre ou fais-la glisser à sa place',
+      sea: 'Fais fuir les poissons avec le doigt, puis touche le trésor de la carte',
       simon: 'Touche les couleurs dans le même ordre',
       rps: 'Touche pierre, feuille ou ciseaux',
       beat: 'Touche l’anneau quand la boule arrive',
@@ -118,6 +119,7 @@ export default {
     songs: { jingle: 'Jingle Bells', nese: 'Hymne à la joie', yildiz: 'Ah ! vous dirai-je, maman', saints: 'When the Saints', elise: 'La Lettre à Élise', turk: 'Marche turque', cancan: 'Cancan', jacques: 'Frère Jacques' },
     alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
     versions: {
+      sea: { koy: 'Baie calme : dès 4 ans', suru: 'Banc de poissons : dès 6 ans', liste: 'La liste du capitaine : dès 8 ans' },
       words: { golge: 'Lettres en ombre : dès 5 ans', harf: 'Range les lettres : dès 6 ans', uzun: 'Mots longs : dès 8 ans' },
       recycle: { iki: 'Deux bacs : dès 4 ans', uc: 'Trois bacs : dès 5 ans', dort: 'Quatre bacs : dès 7 ans' },
       homes: { minik: 'Deux maisons : dès 2 ans', uclu: 'Trois maisons : dès 3 ans', dortlu: 'Quatre maisons : dès 4 ans' },
@@ -442,6 +444,12 @@ export default {
       about: 'Il y a une image sur la carte et des lettres mélangées en dessous. Prends une lettre avec la main et mets-la à la bonne place. Avec la dernière lettre, le mot saute et l’image fait la fête. Pour les lecteurs débutants et pour les plus grands.',
       steps: ['Choisis la version qui te convient. Dans la première, l’ombre des lettres apparaît aux places vides.', 'Regarde l’image et dis son nom. Trouve la première lettre et mets-la à la première place.', 'Sans caméra, il suffit de toucher une lettre : elle va à la place suivante. Tu peux aussi la faire glisser.', 'Il y a huit mots. Dans la dernière version, deux lettres sont en trop, ne te fais pas piéger.'],
       tips: ['Dis le mot lentement, son par son : qu’est-ce que tu entends ?', 'Sans erreur, tu gagnes trois points.', 'Lisez ensemble le mot terminé à voix haute.', 'Si tu es bloqué, le point d’interrogation montre la lettre suivante.'],
+    },
+    sea: {
+      name: 'Trésor sous la mer', how: 'Fais fuir les poissons et trouve le trésor caché',
+      about: 'Le fond de la mer est plein de trésors : des perles, une couronne, un coffre, de l’or ! Mais des poissons nagent devant. Tends la main, les poissons filent, et tu trouves le trésor de la carte. Avec la caméra, tu te vois sous la mer.',
+      steps: ['Choisis la version qui te convient. Il y a peu de poissons dans la baie calme et beaucoup dans le banc. Avec la liste du capitaine, la carte se ferme après quatre secondes.', 'Regarde la carte en haut : quels trésors faut-il trouver ?', 'Approche la main des poissons, ils filent. Garde le doigt un instant sur le trésor. Sans caméra, touche d’abord le poisson, puis le trésor.', 'Il y a huit plongées. Quand tu as tout trouvé, une nouvelle plongée commence.'],
+      tips: ['Les poissons reviennent vite, dépêche-toi.', 'Sans erreur, tu gagnes trois points.', 'Avec la liste du capitaine, dis le nom des trésors à voix haute, tu les retiendras mieux.', 'Si tu es bloqué, le point d’interrogation montre où se trouve un trésor.'],
     },
     simon: {
       name: 'Mémoire des couleurs', how: 'Répète les couleurs dans le même ordre',
