@@ -30,7 +30,7 @@ setTexts(playTexts('tr'));   // motor tarayıcı dışında (derleme, test, kapa
 const SECTIONS = ['beden', 'hizli', 'muzik', 'zihin'];
 export const categories = lang => SECTIONS.map(id => ({ id, ...texts(lang).categories[id] }));
 
-// Ana sayfada en önde, büyük karelerde duran oyunlar. Seçim bizim; ziyaret sayısı ölçülmüyor.
+// Ana sayfada en önde, büyük karelerde duran oyunlar. Seçim bizim; yeterince oynanma sayılınca yerlerini en çok oynananlar alır (populer.js).
 export const FEATURED = ['pop', 'kick', 'keeper', 'drums', 'slice', 'dodge'];
 
 // Sıra, sitedeki sıradır. Adres her dilde aynıdır.

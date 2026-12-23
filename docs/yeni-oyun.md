@@ -17,7 +17,7 @@ Bir oyun dört parçadan oluşur. Örnek: `kaleci`.
 
 **Elde tutulan çalgı** için `held: true, music: true` yaz, modeli `src/engine/stage3d.js` içindeki `MODELS` listesine ekle. `music: true` olan oyunda video çekerken mikrofon açılmaz. Her yeni oyundan sonra `npm run test:video -- kimlik` ile videoyu dene.
 
-Öne çıkan altı oyun `src/data/catalog.js` içindeki `FEATURED` listesinden gelir.
+Öne çıkan altı oyun `src/data/catalog.js` içindeki `FEATURED` listesinden gelir; yeterince oynanma sayılınca yerlerini en çok oynananlar alır ([istatistik.md](istatistik.md)).
 
 Sayfa, menü, site haritası ve kural testi kendiliğinden oluşur. Eksik içerik `npm test` ve `npm run build` sırasında hata verir.
 

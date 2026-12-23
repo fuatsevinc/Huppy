@@ -431,6 +431,8 @@ export default {
 <p>Tus récords, tu ajuste de sonido y tu elección de cookies están en el almacenamiento local del navegador. Un récord se guarda solo cuando terminas un juego; el sonido y las cookies, solo cuando eliges. Nada de esto contiene un número que te identifique. Es necesario para las funciones que has pedido (§ 25, ap. 2, n.º 2 de la TDDDG). Si borras los datos del navegador, también se borra.</p>
 <h2>Registros del servidor</h2>
 <p>El sitio se publica desde servidores de Cloudflare, Inc. (EE. UU.). Por seguridad y para detectar errores, Cloudflare puede guardar durante poco tiempo datos técnicos como la dirección IP y el tipo de navegador. La base jurídica es nuestro interés legítimo en que el sitio funcione de forma segura (art. 6.1.f del RGPD). Detalles: <a href="https://www.cloudflare.com/privacypolicy/">política de privacidad de Cloudflare</a>.</p>
+<h2>Contador de partidas</h2>
+<p>Contamos las partidas para saber qué juegos gustan más. Si juegas al menos 5 segundos, el sitio envía a nuestro servidor el nombre del juego, el número de partidas y de segundos, si jugaste con la cámara o tocando la pantalla y si fue en la página para televisión. Por el tipo de navegador que tu navegador envía por sí mismo en cada solicitud, el servidor distingue si es un teléfono, una tableta, un ordenador o un televisor. Solo se guardan totales por día, en Cloudflare. No guardamos tu dirección IP, tu tipo de navegador ni ningún número que te identifique, y no usamos cookies para esto. La base jurídica es nuestro interés legítimo en mejorar el sitio (art. 6.1.f del RGPD). Si tu navegador envía la señal «Global Privacy Control» o «Do Not Track», tu partida no se cuenta.</p>
 <h2>Publicidad</h2>
 {ads}
 <h2>Menores</h2>
