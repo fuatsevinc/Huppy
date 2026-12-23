@@ -1,4 +1,6 @@
 // Sayacın sunucu tarafı. Kişiye ait satır yoktur: her istek yalnızca o günün toplamını artırır.
+import { SOURCES } from '../data/kaynaklar.js';
+
 export const DEVICES = ['telefon', 'bilgisayar', 'televizyon', 'tablet'];
 
 // Cihaz türü, tarayıcının her istekte kendiliğinden gönderdiği User-Agent'tan bulunur ve yalnızca tür saklanır.
@@ -14,13 +16,17 @@ export const robot = (ua = '') => !ua || /bot\b|crawl|spider|headless|lighthouse
 // Gün, sitenin işletildiği yerin takvimine göredir. back: kaç gün önce.
 export const day = (back = 0, now = Date.now()) => { const d = new Date(new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Berlin' }).format(now) + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() - back); return d.toISOString().slice(0, 10); };
 
-const TABLE = 'CREATE TABLE IF NOT EXISTS oynanma (gun TEXT NOT NULL, oyun TEXT NOT NULL, cihaz TEXT NOT NULL, dokunma INTEGER NOT NULL, tur INTEGER NOT NULL, saniye INTEGER NOT NULL, PRIMARY KEY (gun, oyun, cihaz, dokunma)) WITHOUT ROWID';
-// Tablo ilk kullanımda kendiliğinden kurulur; veritabanını açmaktan başka hazırlık gerekmez.
+const TABLES = ['CREATE TABLE IF NOT EXISTS oynanma (gun TEXT NOT NULL, oyun TEXT NOT NULL, cihaz TEXT NOT NULL, dokunma INTEGER NOT NULL, tur INTEGER NOT NULL, saniye INTEGER NOT NULL, PRIMARY KEY (gun, oyun, cihaz, dokunma)) WITHOUT ROWID',
+  'CREATE TABLE IF NOT EXISTS ziyaret (gun TEXT NOT NULL, kaynak TEXT NOT NULL, acilis INTEGER NOT NULL, basladi INTEGER NOT NULL, tur INTEGER NOT NULL, saniye INTEGER NOT NULL, PRIMARY KEY (gun, kaynak)) WITHOUT ROWID'];
+// Tablolar ilk kullanımda kendiliğinden kurulur; veritabanını açmaktan başka hazırlık gerekmez.
 export async function query(db, sql, ...values) {
   const run = () => db.prepare(sql).bind(...values).all();
-  try { return (await run()).results; } catch (e) { if (!/no such table/i.test(e.message)) throw e; await db.prepare(TABLE).run(); return (await run()).results; }
+  try { return (await run()).results; } catch (e) { if (!/no such table/i.test(e.message)) throw e; for (const t of TABLES) await db.prepare(t).run(); return (await run()).results; }
 }
 export const add = (db, r) => query(db, 'INSERT INTO oynanma VALUES (?, ?, ?, ?, ?, ?) ON CONFLICT DO UPDATE SET tur = tur + excluded.tur, saniye = saniye + excluded.saniye', r.gun, r.oyun, r.cihaz, r.dokunma, r.tur, r.saniye);
+
+// Bağlantıyla gelenler: kaç geliş, kaçında oyuna başlandı, kaç tur ve saniye. Hangi oyun olduğu kaynakla birlikte yazılmaz.
+export const visit = (db, r) => query(db, 'INSERT INTO ziyaret VALUES (?, ?, ?, ?, ?, ?) ON CONFLICT DO UPDATE SET acilis = acilis + excluded.acilis, basladi = basladi + excluded.basladi, tur = tur + excluded.tur, saniye = saniye + excluded.saniye', r.gun, r.kaynak, r.acilis || 0, r.basladi || 0, r.tur || 0, r.saniye || 0);
 
 // Oyunların listesi derlemede yazılır (src/pages/oyunlar.json.js); yeni oyun için burada bir şey değişmez.
 let list = null;
@@ -29,9 +35,11 @@ export async function games(env, url) { if (!list) { const r = await env.ASSETS.
 // Gelen iletiyi denetler. Uymayan ileti sayılmaz.
 export function read(text, known) {
   let d; try { d = JSON.parse(text); } catch { return null; }
+  const kaynak = typeof d?.kaynak === 'string' && Object.hasOwn(SOURCES, d.kaynak) ? d.kaynak : '';
+  if (d?.acilis === true) return kaynak ? { kaynak, acilis: 1 } : null;
   const whole = (n, max) => Number.isInteger(n) && n >= 0 && n <= max;
   if (!d || typeof d.oyun !== 'string' || !Object.hasOwn(known, d.oyun) || !whole(d.tur, 200) || !whole(d.saniye, 86400) || !(d.tur || d.saniye)) return null;
-  return { oyun: d.oyun, tur: d.tur, saniye: Math.min(d.saniye, 7200), dokunma: d.dokunma ? 1 : 0, tv: !!d.tv };
+  return { oyun: d.oyun, tur: d.tur, saniye: Math.min(d.saniye, 7200), dokunma: d.dokunma ? 1 : 0, tv: !!d.tv, kaynak, basladi: kaynak && d.basladi === true && d.tur ? 1 : 0 };
 }
 
 // Öne çıkarma için sıra: son 28 günün en çok oynananları. Az veriyle sıralama yapılmaz, o zaman boş döner.

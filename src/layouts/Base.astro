@@ -55,5 +55,6 @@ const nav = [[to('/'), ui.games], ...(APP ? [] : [[to('/tv/'), ui.tv]]), [to('/n
   <div><button class="btn" value="hayir">{ui.reject}</button><button class="btn" value="evet">{ui.accept}</button></div>
 </section>}
 {showConsent && <script>import '../scripts/consent.js';</script>}
+{!APP && <script>import '../scripts/ziyaret.js';</script>}
 </body>
 </html>

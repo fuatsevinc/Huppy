@@ -58,6 +58,12 @@ const jobs = {
     await p.goto(URL_ + '/de/oyun/kaleci/'); await start(p); await p.waitForFunction(t => window.__app.game.ask === t, texts('de').play.bodyFront);
     await p.click('#games'); assert.equal(await p.textContent('#g-pop b'), texts('de').games.pop.name); await p.click('#g-pop'); await p.waitForFunction(() => window.__app.game.id === 'pop'); await p.click('#exit'); await p.waitForURL('**/de/oyun/balon-patlat/');
   },
+  async 'kaynak adı adreste taşınır, cihazda saklanmaz'() {
+    const p = await open('/tr/?k=tiktok'); await p.waitForURL('**/tr/?k=tiktok.2'); await p.click('nav a[href*="nasil-calisir"]'); await p.waitForURL('**/tr/nasil-calisir/?k=tiktok.2');
+    await p.goto(URL_ + '/tr/oyun/balon-patlat/?k=tiktok.2'); await p.click('#go2'); await p.waitForURL('**/balon-patlat/?k=tiktok.3', { timeout: 40000 });
+    assert.deepEqual(await p.evaluate(() => [localStorage.length, sessionStorage.length, document.cookie]), [0, 0, '']); assert.deepEqual(p.outside, []);
+    await p.goto(URL_ + '/tr/?k=bilinmeyen'); await p.click('nav a[href*="nasil-calisir"]'); await p.waitForURL('**/tr/nasil-calisir/'); await p.context().close();
+  },
   async 'uzun dillerde sayfa yana taşmaz'() {
     const bad = [];
     await Promise.all([320, 390, 600, 768, 1440].map(async width => {

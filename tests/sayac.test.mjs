@@ -3,6 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { DatabaseSync } from 'node:sqlite';
 import { Counter, counts } from '../src/scripts/sayac.js';
+import { parse, Visit } from '../src/scripts/kaynak.js';
 import { day, device, rank, read } from '../src/server/sayac.js';
 import { columns } from '../src/server/istatistik.js';
 import { front, order } from '../src/data/populer.js';
@@ -73,3 +74,22 @@ test('az veriyle sıra değişmez, yeterince veriyle popülerler öne geçer', a
 });
 test('sayaç ve istatistik adresleri dil yönlendirmesine girmez', () => { for (const p of ['/api/sayac', '/api/populer', '/istatistik/']) assert.equal(onRequest({ request: new Request(HOST + p), next: () => 'geçti' }), 'geçti'); });
 test('gün Almanya saatine göredir', () => { const t = Date.parse('2026-12-23T23:30:00Z'); assert.equal(day(0, t), '2026-12-24'); assert.equal(day(27, t), '2026-11-27'); });
+test('kaynak adresten okunur, sitede taşınır, bir geliş ve ilk oyunu bir kez sayılır', () => {
+  assert.equal(parse('?k=ayse-yilmaz'), null); assert.equal(parse('?k=toString'), null); assert.equal(parse('?k=tiktok.9'), null); assert.equal(parse(''), null);
+  const sent = [], v = new Visit('?k=tiktok'), c = new Counter(d => sent.push(v.tag(d)), () => v.began());
+  assert.deepEqual(v.arrive(), { kaynak: 'tiktok', acilis: true }); assert.equal(v.arrive(), null);
+  assert.equal(v.carry(HOST + '/tr/?a=1#oyunlar', HOST), HOST + '/tr/?a=1&k=tiktok.2#oyunlar'); for (const u of ['https://baska.dev/', 'mailto:a@b.de', 'blob:' + HOST + '/x']) assert.equal(v.carry(u, HOST), u);
+  c.start('pop', {}); for (let i = 0; i < 60; i++) c.add(.1); assert.match(v.carry(HOST + '/', HOST), /k=tiktok\.3$/); c.start('kick', {}); for (let i = 0; i < 60; i++) c.add(.1); c.flush();
+  assert.deepEqual(sent.map(s => [s.kaynak, s.basladi]), [['tiktok', true], ['tiktok', false]]);
+  const later = new Visit('?k=tiktok.3'); assert.equal(later.arrive(), null); later.began(); assert.equal(later.tag({}).basladi, false);
+  const none = new Visit(''); none.began(); assert.equal(none.arrive(), null); assert.deepEqual(none.tag({ tur: 1 }), { tur: 1 }); assert.equal(none.carry(HOST + '/', HOST), HOST + '/');
+});
+test('bağlantıyla gelenler ayrı tabloda toplanır ve istatistikte görünür', async () => {
+  const s = setup(), d = { oyun: 'pop', tur: 2, saniye: 30 }; assert.match(await (await s.see()).text(), /sayılan bir geliş yok/);
+  for (let i = 0; i < 4; i++) await s.post({ kaynak: 'tiktok', acilis: true }); await s.post({ ...d, kaynak: 'tiktok', basladi: true }); await s.post({ ...d, kaynak: 'tiktok' }); await s.post({ ...d, kaynak: 'yok', basladi: true }); await s.post({ kaynak: 'yok', acilis: true }); await s.post({ kaynak: 'tiktok', acilis: true }, 'AdsBot-Google (+http://www.google.com/adsbot.html)');
+  const all = (await s.env.DB.prepare('SELECT * FROM ziyaret').all()).results.map(r => ({ ...r })); assert.deepEqual(all, [{ gun: day(), kaynak: 'tiktok', acilis: 4, basladi: 1, tur: 4, saniye: 60 }]);
+  assert.equal(s.rows()[0].tur, 6); const html = await (await s.see('?gun=7')).text(); assert.match(html, /TikTok<\/th><td><b>4<\/b><\/td><td>1<\/td><td>%25<\/td><td>4<\/td>/); assert.doesNotMatch(html, /NaN|undefined/);
+});
+test('eski veritabanında yeni tablo kendiliğinden kurulur', async () => {
+  const s = setup(); await s.post({ oyun: 'pop', tur: 1, saniye: 9 }); await s.env.DB.prepare('DROP TABLE ziyaret').run(); assert.equal((await s.see()).status, 200); assert.equal(s.rows().length, 1);
+});
