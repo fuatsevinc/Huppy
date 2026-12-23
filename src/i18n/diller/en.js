@@ -505,7 +505,7 @@ export default {
 <h2>If the camera doesn’t open</h2>
 <ul><li><strong>If you didn’t give permission:</strong> tap the lock or settings icon in the address bar, allow the camera and reload the page.</li><li><strong>If you opened the link inside another app:</strong> the built-in browsers of social media apps often can’t open the camera. Copy the link and open it in Safari or Chrome.</li><li><strong>If another program is using the camera:</strong> close your video call app.</li></ul>
 <h2>Recording a video</h2>
-<p>Press the red button during a game. The first recording asks for permission to use the microphone. If you say no, the video is recorded with the game sound only. The video stays on your device until you share it. In music games the microphone stays off.</p>
+<p>Press the red button during a game. The first recording asks for permission to use the microphone. If you say no, the video is recorded with the game sound only. The video stays on your device until you share it. In music games the microphone stays off. On iPhone and iPad the microphone always stays off and the video has the game sound, because otherwise the device would turn the game sound down.</p>
 <h2>Sharing your video on social media</h2>
 <ul><li><strong>On a phone:</strong> press Share and pick an installed app such as Instagram, TikTok or WhatsApp from the list.</li><li><strong>On a computer:</strong> press the name of the site. The video downloads and the site opens in a new tab. Choose the downloaded video to upload it.</li></ul>
 <h2>For children</h2>

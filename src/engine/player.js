@@ -110,6 +110,12 @@ function closeSound() { sound?.ctx.suspend().catch(() => {}); routeSound('auto')
 // Telefon araması, başka uygulamaya geçiş ya da kameranın açılması sesi durdurabilir. Oyun sürüyorsa ses yeniden açılır.
 function wakeSound() { if (sound && running && live() && !document.hidden && sound.ctx.state !== 'running') sound.ctx.resume().catch(() => {}); }
 for (const e of ['pointerdown', 'pointerup', 'keydown']) addEventListener(e, wakeSound, true);
+// iPhone bazen sesi "çalışıyor" gösterir ama saati ilerlemez, hiçbir şey duyulmaz. Saat durduysa ses kapatılıp açılır.
+let beatAt = 0, beatWas = -1;
+function checkSound(now) {
+  if (!sound || now - beatAt < 1500) return; const t = sound.ctx.currentTime, stuck = sound.ctx.state === 'running' && t === beatWas; beatAt = now; beatWas = t;
+  if (stuck) sound.ctx.suspend().then(wakeSound, () => {});
+}
 // Ses düğmesi. Seçim yalnızca düğmeye basılınca bu cihazda saklanır.
 let muted = false; try { muted = localStorage.getItem('ses') === 'kapali'; } catch { /* depo kapalı, ses açık başlar */ }
 function showMute() { const b = $('mute'); b.setAttribute('aria-pressed', muted); b.setAttribute('aria-label', muted ? T.unmute : T.mute); }
@@ -210,6 +216,7 @@ function tick() {
   if (R) { R.render(frame, handC, objs); ox.drawImage(R.canvas, 0, 0); } else ox.drawImage(frame, 0, 0); strs.draw(ox, now, dt, hudA > .3 ? active : null); drawHud(now, dt); if (hudInVideo) ox.drawImage(hud, 0, 0); finishFrame(now);
 }
 function finishFrame(now) {
+  checkSound(now);
   if (rec) signature();
   if (rec) $('time').textContent = clock(now - rec.t0);
   if (!touch) handButtons(now);
@@ -507,7 +514,9 @@ async function askMic() {
 }
 $('rec').onclick = () => rec ? rec.m.stop() : record();
 // Müzik oyunlarında mikrofon açılmaz: hoparlörden çıkan ses ikinci kez kaydedilir, müzik yankılanırdı.
-const quiet = () => !!touch || !!game?.def.music;
+// iPhone ve iPad'de de açılmaz: mikrofon açıkken sistem oyunun sesini kısar ya da kulaklık hoparlörüne verir (WebKit hatası 236219), oyuncu oynarken ses duymaz.
+const apple = /iP(hone|ad|od)/.test(navigator.userAgent) || navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1;   // iPad kendini Mac olarak tanıtır
+const quiet = () => apple || !!touch || !!game?.def.music;
 async function record() {
   const type = ['video/mp4;codecs=avc1.42E01F,mp4a.40.2', 'video/mp4', 'video/webm;codecs=vp9,opus', 'video/webm'].find(t => window.MediaRecorder?.isTypeSupported(t));
   if (!type || !out.captureStream) { toast(T.noRec); return; }

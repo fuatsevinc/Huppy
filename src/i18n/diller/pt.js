@@ -505,7 +505,7 @@ export default {
 <h2>Se a câmera não abrir</h2>
 <ul><li><strong>Se você não deu permissão:</strong> toque no cadeado ou no ícone de ajustes da barra de endereço, permita a câmera e recarregue a página.</li><li><strong>Se você abriu o link dentro de outro aplicativo:</strong> o navegador das redes sociais muitas vezes não consegue abrir a câmera. Copie o link e abra no Safari ou no Chrome.</li><li><strong>Se outro programa está usando a câmera:</strong> feche o aplicativo de videochamada.</li></ul>
 <h2>Gravar um vídeo</h2>
-<p>Durante o jogo, aperte o botão vermelho. Na primeira gravação é pedida permissão para o microfone. Se você não der, o vídeo fica só com o som do jogo. O vídeo permanece no seu aparelho até você compartilhar. Nos jogos de música o microfone fica desligado.</p>
+<p>Durante o jogo, aperte o botão vermelho. Na primeira gravação é pedida permissão para o microfone. Se você não der, o vídeo fica só com o som do jogo. O vídeo permanece no seu aparelho até você compartilhar. Nos jogos de música o microfone fica desligado. No iPhone e no iPad o microfone fica sempre desligado e o vídeo leva o som do jogo, porque senão o aparelho abaixaria o som do jogo.</p>
 <h2>Compartilhar o vídeo nas redes sociais</h2>
 <ul><li><strong>No celular:</strong> aperte Compartilhar e escolha um aplicativo instalado, como Instagram, TikTok ou WhatsApp.</li><li><strong>No computador:</strong> aperte o nome do site. O vídeo é baixado e o site abre em uma nova aba. Escolha o vídeo baixado para enviar.</li></ul>
 <h2>Para crianças</h2>

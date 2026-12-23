@@ -505,7 +505,7 @@ export default {
 <h2>Als de camera niet opent</h2>
 <ul><li><strong>Als je geen toestemming gaf:</strong> tik op het slotje of het instellingenpictogram in de adresbalk, sta de camera toe en laad de pagina opnieuw.</li><li><strong>Als je de link in een andere app hebt geopend:</strong> de browser in sociale-media-apps kan de camera vaak niet openen. Kopieer de link en open hem in Safari of Chrome.</li><li><strong>Als een ander programma de camera gebruikt:</strong> sluit de app voor videobellen.</li></ul>
 <h2>Een video opnemen</h2>
-<p>Druk tijdens het spel op de rode knop. Bij de eerste opname wordt toestemming voor de microfoon gevraagd. Geef je die niet, dan heeft de video alleen het geluid van het spel. De video blijft op je apparaat tot je hem deelt. Bij muziekspelletjes blijft de microfoon uit.</p>
+<p>Druk tijdens het spel op de rode knop. Bij de eerste opname wordt toestemming voor de microfoon gevraagd. Geef je die niet, dan heeft de video alleen het geluid van het spel. De video blijft op je apparaat tot je hem deelt. Bij muziekspelletjes blijft de microfoon uit. Op iPhone en iPad blijft de microfoon altijd uit en heeft de video het geluid van het spel, omdat het apparaat het spelgeluid anders zachter zet.</p>
 <h2>De video delen op sociale media</h2>
 <ul><li><strong>Op je telefoon:</strong> druk op Delen en kies een app die je hebt, zoals Instagram, TikTok of WhatsApp.</li><li><strong>Op de computer:</strong> druk op de naam van de site. De video wordt gedownload en de site opent in een nieuw tabblad. Kies de gedownloade video om hem te uploaden.</li></ul>
 <h2>Voor kinderen</h2>
