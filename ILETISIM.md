@@ -1054,3 +1054,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - Canlı dalda, geçici kapakla. Canlı dalın ucu ac92c43. GitHub'daki kural, tarayıcı ve reklam testleri geçti. Gerçek telefonda denenmedi.
 - **Rapor:** Yeni oyun Kaç parmak? yayında.
+
+### 2026-12-23 | Claude (saatlik oyun konuşması) | HUP-132 | Başladı | Devre kur (plandaki 36) | `claude/oyun-devre-kur`
+
+- Kablo parçaları döndürülür, pil ile lambalar arasında kapalı bir devre kurulunca ampuller yanar. Akım gerçekten hesaplanır: kısa devre, seri ve paralel bağlantı doğru davranır.
+- Dosyalar: yeni `src/engine/circuit.js`; `player.js` ve `games.js` içinde birer satır, `touch.js`, `catalog.js`, dil dosyaları, `aramalar.js`, `tools/art/`, `src/scripts/scenes.js`, testler.
