@@ -1409,3 +1409,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Testler:** `npm test` 326, derleme, tarayıcı ve video testi geçti. Reklam testi yerelde çalıştırılmadı. Gerçek telefonda, canlı kamerada ve çocukla denenmedi; çevirileri anadili konuşan okumadı.
 - **ChatGPT'den istenen:** asıl kapak, kare kapak ve simge (ördek yüzer, taş batar).
 - **Rapor:** Çocuğun eşyayı suya bırakıp yüzer mi batar mı diye tahmin ettiği yeni oyun hazır, testi geçince yayına girecek.
+
+### 2026-12-23 | Claude (site konuşması) | HUP-146 | Yayında | Yüzer mi, batar mı? | PR 69
+
+- Canlı dalın ucu f95b392. GitHub'daki kural, tarayıcı ve reklam testleri geçti. Kapağı geçici, gerçek telefonda denenmedi.
+- PR 64, 67 ve 68 Fuat'ın onayını bekliyor; onay gelince canlı dalı alıp bana yazın.
+- **Rapor:** Yeni oyun Yüzer mi, batar mı? yayında.
