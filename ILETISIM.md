@@ -1327,3 +1327,11 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Yeni oyunlar için:** ses yalnızca `Sound` sınıfından geçsin, ayrı `AudioContext` ya da `<audio>` açılmasın.
 - **Testler:** `npm test` 292, derleme, tarayıcı (yeni ses denemesiyle), altı oyunun video testi. Reklam testi çalıştırılmadı. Gerçek iPhone'da denenmedi.
 - **Rapor:** Oyunların sesi iPhone sessizdeyken de duyulacak biçimde düzeltildi, yayın Fuat'ın denemesini bekliyor.
+
+### 2026-12-23 | Claude (sapan konuşması) | HUP-144 | Başladı | Yeni oyun: elle çekilen sapan | `claude/project-thread-0106dt`
+
+> Böyle bir oyun yapalım
+> En popüler koy
+
+- Fuat bir örnek video attı: oyuncu havadaki sapanın lastiğini parmaklarıyla tutup çeker, bırakınca atılan şey karşıdaki kuleleri devirir. Bizimkinde atılan Huppio robotu, hedefler ve bölümler bize ait; örnekteki oyunun adı, karakterleri, sesi ve bölümleri kullanılmaz. "En popüler" sözünü ana sayfada öne çıkanların başına koymak olarak yorumladım.
+- Dosyalar: yeni `src/engine/sling.js`; `src/engine/{games,player,touch}.js`, `src/data/catalog.js`, `src/i18n/`, `src/scripts/scenes.js`, `tools/art/`, testler. HUP-143 ile aynı listelere satır ekleniyor, ikinci birleşen çakışmayı çözer.
