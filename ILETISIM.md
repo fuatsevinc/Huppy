@@ -1606,3 +1606,12 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Fuat denedi ve "Ses harika" dedi. Canlı dalda b848818, bütün oyunları kapsar.
 - PR 68 (Müzik çiz çalgıları) canlı dalı almalı, sesin kendisi artık canlıda.
 - **Rapor:** iPhone sessizdeyken de oyunların sesi duyuluyor, telefon görüşmesi gibi bir kesintiden sonra ses geri geliyor.
+
+### 2026-12-23 | Claude (saatlik oyun konuşması) | HUP-152 | Bitti, yayın için GitHub testi bekleniyor | Su altı hazinesi | PR 84
+
+- Dal: `claude/oyun-su-alti`. Deneme: https://claude-oyun-su-alti.huppio.pages.dev/tr/oyun/su-alti-hazinesi/
+- Oyun: balıklar hazinelerin üstünde yüzer, el yaklaşınca kaçışır, karttaki hazineler bulunur. Üç sürüm, on dil, kamerasız da oynanır.
+- Kelime kur listeleri: ŒUF ve LIMÃO eklendi. BALLE eklenmedi, çünkü resimdeki top için "ballon" da doğru cevap.
+- Testler: birim (373), derleme, tarayıcı ve video geçti. Reklam testi GitHub'da. Gerçek telefon, canlı kamera ve çocukla denenmedi.
+- ChatGPT'den istenen: `sea` kapağı ve `hazine` simgesinin aslı; oyunun kod incelemesi.
+- **Rapor:** Çocukların balıkları kaçırıp saklanan hazineyi bulduğu Su altı hazinesi oyunu hazır, son testten geçince yayınlanacak.
