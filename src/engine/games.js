@@ -126,7 +126,7 @@ export class Game {
     if (this.party > 0 && this.clock > this.endAt + (6 - this.party) * .3) { this.party--; this.confetti(); }
     for (const a of [this.bits, this.pops]) for (let i = a.length - 1; i >= 0; i--) { const b = a[i]; b.age += dt; if (b.age > (b.life || .9)) a.splice(i, 1); else if (b.vx !== undefined) { b.vy += U * 1.6 * dt; b.x += b.vx * dt; b.y += b.vy * dt; b.a = (b.a || 0) + (b.spin || 0) * dt; } }
     if (this.def.body ? !this.fit(dt) : !this.ready(dt, hs.length + (this.def.family ? (this.faces?.length || 0) + (this.windows?.length || 0) : 0))) return;
-    if (this.wait > 0) { this.wait -= dt; const n = Math.ceil(this.wait); if (n < this.beep && n >= 0) { this.beep = n; this.say(n ? 'tick' : 'go'); } return; }
+    if (this.wait > 0) { this.wait -= dt; const n = Math.ceil(this.wait); if (n < this.beep && n >= 0) { this.beep = n; this.say(n ? 'tick' : this.def.start || 'go'); } return; }
     if (this.over) return; if (this.ending > 0 && (this.ending -= dt) <= 0) { this.finish(); return; }
     this.t += dt; if (this.def.time) { const s = Math.ceil(this.left); this.left -= dt; if (this.left <= 0) { this.left = 0; this.finish(); return; } if (this.left < 5 && Math.ceil(this.left) < s) this.say('tick'); }
     if (LEVELS.has(this.id) && !this.demo) { const n = Math.min(5, 1 + (this.t / 15 | 0)); if (n > this.level) { this.level = n; this.banner = { t: fill(T.level, { n }), at: this.clock }; this.say('level'); } }

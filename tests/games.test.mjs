@@ -1,13 +1,14 @@
 // Oyun kuralları tarayıcısız sınanır: her oyun rastgele ellerle 90 saniye çalışır.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { CATALOG, CATEGORIES } from '../src/data/catalog.js';
 import { Game, GAMES, SPRITES, ROLLS, spriteFile } from '../src/engine/games.js';
 import { handAt, handUp, raised } from '../src/engine/hand.js';
 import { bodyAt } from '../src/engine/body.js';
 import { Touch, TOUCH } from '../src/engine/touch.js';
 import '../src/engine/handsfree.js';
+import { EFFECTS, TUNES, tuneOf } from '../src/engine/sfx.js';
 import { sameColor, loose } from '../src/engine/aim.js';
 import { newQuestion } from '../src/engine/quiz.js';
 import { strokes, symbols } from '../src/engine/trace.js';
@@ -1480,4 +1481,12 @@ test('tuğla tüneli: parmak, fare ve ok tuşları çubuğu götürür; ekran d�
 
 test('tuğla tüneli: tahta ve çubuk ekrana sığar', () => {
   for (const [W, H] of [[1280, 720], [1280, 640], [1280, 590], [640, 1280], [720, 1280], [390, 844], [720, 960], [960, 720]]) { const g = wallGame('kolay', W, H), P = g.brickPlace(), m = `${W}x${H}`; assert.ok(P.x >= 0 && P.x + P.w <= W, m); assert.ok(P.y > 0 && P.y + (P.pad + 1) * P.s <= H * (H > W ? .915 : .89), m); if (W > H) assert.ok(P.x + P.w <= W * .73 && P.x > g.U * .23, m); else assert.ok(P.y > g.U * .22, m); }
+});
+
+test('ses: oyunların istediği her efekt var, her oyunun fon müziği bellidir', () => {
+  const dir = new URL('../src/engine/', import.meta.url), wanted = new Set(GAMES.map(g => g.start || 'go'));
+  for (const f of readdirSync(dir)) for (const [, args] of readFileSync(new URL(f, dir), 'utf8').matchAll(/this\.say\(([^,)]*)/g)) for (const [, n] of args.matchAll(/'([a-z]+)'/g)) wanted.add(n);
+  assert.ok(wanted.size > 10); assert.deepEqual([...wanted].filter(n => !EFFECTS.includes(n)), []);
+  for (const g of GAMES) { const t = tuneOf(g); assert.equal(t === null, !!g.music || ['simon', 'free'].includes(g.id), g.id); if (t) assert.ok(TUNES[t], g.id); }
+  for (const [id, t] of Object.entries(TUNES)) { assert.equal(t.chords.length, 8, id); assert.equal(t.notes.length, 8, id); for (const b of t.notes) assert.equal(b.length, 8, id); }
 });

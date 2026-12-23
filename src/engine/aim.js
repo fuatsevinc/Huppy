@@ -51,7 +51,7 @@ Object.assign(Game.prototype, {
   },
   // Bölümler ilerledikçe hata payı azalır.
   aimMisses() { return Math.max(3, this.mode.misses - (this.board.stage >> 1)); },
-  aimFire() { const B = this.board; this.ball_ = { k: B.cur, ...this.aimPath(this.angle), go: 0 }; B.cur = B.next; B.next = nextColor(B); this.swapped = 0; this.hold_ = 0; this.fired = this.angle; this.say('bounce'); },
+  aimFire() { const B = this.board; this.ball_ = { k: B.cur, ...this.aimPath(this.angle), go: 0 }; B.cur = B.next; B.next = nextColor(B); this.swapped = 0; this.hold_ = 0; this.fired = this.angle; this.say('launch', 1.2); },
   aimSwap() { const B = this.board; [B.cur, B.next] = [B.next, B.cur]; this.swapped = 0; this.say('tick'); },
   aim(dt, hands) {
     const { U } = this; this.stars = this.mode.stars; this.board ||= newBoard(this.mode, this.level); this.angle ??= 0; this.falls ??= []; const B = this.board, P = this.aimPlace(), { L, d } = P;

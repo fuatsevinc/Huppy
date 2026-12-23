@@ -50,16 +50,16 @@ Object.assign(Game.prototype, {
     if (a.wait > 0 || b.wait > 0) return; const dx = b.u - a.u, dy = b.v - a.v, d = Math.hypot(dx, dy) || 1e-6; if (d >= PUCK * 2) return; const x = dx / d, y = dy / d, o = PUCK - d / 2, r = (a.vu - b.vu) * x + (a.vv - b.vv) * y; a.u -= x * o; a.v -= y * o; b.u += x * o; b.v += y * o;
     // Birbirini iten diskler masanın dışına çıkmaz.
     for (const p of [a, b]) { p.v = clamp(p.v, PUCK, 1 - PUCK); if (Math.abs(p.v - .5) >= MOUTH - PUCK * .6) p.u = clamp(p.u, PUCK, this.hockey_.L - PUCK); }
-    if (r > 0) { a.vu -= r * x; a.vv -= r * y; b.vu += r * x; b.vv += r * y; this.say('bounce'); }
+    if (r > 0) { a.vu -= r * x; a.vv -= r * y; b.vu += r * x; b.vv += r * y; this.say('puck'); }
   },
   hockeySlide(p, h, R) {
     if (p.wait > 0) return; const Q = this.hockey_, L = Q.L, r = PUCK, f = Math.exp(-h * .3); p.vu *= f; p.vv *= f; p.u += p.vu * h; p.v += p.vv * h;
     Q.mallets.forEach((m, i) => {
       const dx = p.u - m.u, dy = p.v - m.v, d = Math.hypot(dx, dy), D = r + MALLET; if (d >= D) return; const x = d > 1e-6 ? dx / d : i ? -1 : 1, y = d > 1e-6 ? dy / d : 0; p.u = m.u + x * D; p.v = m.v + y * D;
-      const w = (p.vu - m.vu) * x + (p.vv - m.vv) * y; if (w < 0) { p.vu -= 1.9 * w * x; p.vv -= 1.9 * w * y; if (!m.hit) { const at = this.hockeyPlace().at(m.u + x * MALLET, m.v + y * MALLET); this.burst(at.x, at.y, LIGHT[i], 6, .4); this.say('bounce'); } m.hit = 1; }
+      const w = (p.vu - m.vu) * x + (p.vv - m.vv) * y; if (w < 0) { p.vu -= 1.9 * w * x; p.vv -= 1.9 * w * y; if (!m.hit) { const at = this.hockeyPlace().at(m.u + x * MALLET, m.v + y * MALLET); this.burst(at.x, at.y, LIGHT[i], 6, .4); this.say('puck'); } m.hit = 1; }
     });
     const V = Math.hypot(p.vu, p.vv); if (V > R.speed) { p.vu *= R.speed / V; p.vv *= R.speed / V; }
-    const open = Math.abs(p.v - .5) < MOUTH - r * .6, wall = (k, lo, hi, s) => { if (p[k] < lo) { p[k] = lo; if (p[s] < 0) p[s] *= -.92; else return; } else if (p[k] > hi) { p[k] = hi; if (p[s] > 0) p[s] *= -.92; else return; } else return; if (V > .4) this.say('tick'); };
+    const open = Math.abs(p.v - .5) < MOUTH - r * .6, wall = (k, lo, hi, s) => { if (p[k] < lo) { p[k] = lo; if (p[s] < 0) p[s] *= -.92; else return; } else if (p[k] > hi) { p[k] = hi; if (p[s] > 0) p[s] *= -.92; else return; } else return; if (V > .4) this.say('puck', 1.3); };
     if (p.u < 0 || p.u > L) wall('v', .5 - MOUTH + r, .5 + MOUTH - r, 'vv'); else wall('v', r, 1 - r, 'vv'); if (!open && p.u >= 0 && p.u <= L) wall('u', r, L - r, 'vu');
     // Duvarla tokmak arasında sıkışan disk yerinde kalır, tokmak geri çekilir.
     for (const m of Q.mallets) { const dx = m.u - p.u, dy = m.v - p.v, d = Math.hypot(dx, dy), D = r + MALLET; if (d < D - 1e-6 && d > 1e-6) { m.u = p.u + dx / d * D; m.v = p.v + dy / d * D; } }

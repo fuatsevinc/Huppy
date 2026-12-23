@@ -117,7 +117,7 @@ Object.assign(Game.prototype, {
     if (this.next <= 0) { this.next = rnd(.5, .9) / hard; const f = A.filter(a => !a.life && a.up < .05); if (f.length) { const a = f[Math.random() * f.length | 0]; a.bad = Math.random() < .2; a.gold = !a.bad && Math.random() < .1; a.life = rnd(1.1, 1.6) / hard; a.hitT = 0; } }
     const hits = this.strikes(hands, A, dt, (a, p, q) => seg({ x: a.x, y: a.y - a.r * .5 }, p, q) < a.r * (this.touch ? 1.2 : .9));
     for (const a of A) { if (a.life > 0) a.life = Math.max(0, a.life - dt); a.up += ((a.life > 0 ? 1 : 0) - a.up) * (1 - Math.exp(-dt * 14)); a.hitT = Math.max(0, (a.hitT || 0) - dt); }
-    for (const [a] of hits) if (a.life > 0 && a.up > .35) { a.life = 0; a.hitT = .35; const y = a.y - a.r * .6; if (a.bad) { this.gain(-3, a.x, y); this.series = 0; this.flash = 1; this.shake = .3; this.say('miss'); } else { this.gain(a.gold ? 5 : 1, a.x, y); this.burst(a.x, y, a.gold ? '#ffcb2e' : '#c98a52', 18); this.streak(a.x, y); this.say(a.gold ? 'star' : 'pop', .5); } }
+    for (const [a] of hits) if (a.life > 0 && a.up > .35) { a.life = 0; a.hitT = .35; const y = a.y - a.r * .6; if (a.bad) { this.gain(-3, a.x, y); this.series = 0; this.flash = 1; this.shake = .3; this.say('miss'); } else { this.gain(a.gold ? 5 : 1, a.x, y); this.burst(a.x, y, a.gold ? '#ffcb2e' : '#c98a52', 18); this.streak(a.x, y); this.say(a.gold ? 'star' : 'bonk'); } }
   },
   moleDraw(x) {
     const { U } = this; for (const a of this.holes()) {
@@ -134,8 +134,8 @@ Object.assign(Game.prototype, {
     this.foe += clamp(b.x + b.vx * .08 - this.foe, -1, 1) * Math.min(Math.abs(b.x - this.foe), U * (.42 + Math.min(.3, this.score * .008)) * dt); this.foe = clamp(this.foe, pw, W - pw);
     const n = Math.ceil(dt / .012), d = dt / n;
     for (let k = 0; k < n; k++) {
-      b.x += b.vx * d; b.y += b.vy * d; if (b.x < r && b.vx < 0 || b.x > W - r && b.vx > 0) { b.vx *= -1; b.hitAt = this.clock; b.hitN = 0; this.say('tick'); }
-      for (const [px, y, dir] of [[this.me, py, 1], [this.foe, oy, -1]]) if (b.vy * dir > 0 && Math.abs(b.y - y) < r + U * .015 && Math.abs(b.x - px) < pw + r) { b.s = Math.min(U * 1.5, b.s * 1.045); b.vx = clamp((b.x - px) / pw * U * .6 + (dir > 0 ? (this.mv || 0) * .12 : 0), -U * .9, U * .9); b.vy = -dir * b.s; b.hitAt = this.clock; b.hitN = Math.PI / 2; this.say('bounce'); this.burst(b.x, y, dir > 0 ? '#ffcb2e' : '#ff5a6e', 8, .5); if (dir > 0) this.gain(1, b.x, y - U * .05); }
+      b.x += b.vx * d; b.y += b.vy * d; if (b.x < r && b.vx < 0 || b.x > W - r && b.vx > 0) { b.vx *= -1; b.hitAt = this.clock; b.hitN = 0; this.say('puck', .8); }
+      for (const [px, y, dir] of [[this.me, py, 1], [this.foe, oy, -1]]) if (b.vy * dir > 0 && Math.abs(b.y - y) < r + U * .015 && Math.abs(b.x - px) < pw + r) { b.s = Math.min(U * 1.5, b.s * 1.045); b.vx = clamp((b.x - px) / pw * U * .6 + (dir > 0 ? (this.mv || 0) * .12 : 0), -U * .9, U * .9); b.vy = -dir * b.s; b.hitAt = this.clock; b.hitN = Math.PI / 2; this.say('puck'); this.burst(b.x, y, dir > 0 ? '#ffcb2e' : '#ff5a6e', 8, .5); if (dir > 0) this.gain(1, b.x, y - U * .05); }
     }
     if (b.y > H * .86 || b.y < H * .14) { const win = b.y < H / 2; this.bl = null; this.next = 1; if (win) { this.gain(5, b.x, H * .25); this.say('star'); } else this.lose(); }
   },

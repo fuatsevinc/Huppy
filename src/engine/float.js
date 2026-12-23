@@ -68,7 +68,7 @@ Object.assign(Game.prototype, {
   floatWater(dt, t, K) {
     const { U } = this, S = this.float_, x = K.l + t.u * (K.r - K.l); t.age += dt; t.x += (x - t.x) * (1 - Math.exp(-dt * 7)); const depth = t.y + t.low * t.r - K.top;
     if (depth <= 0 && !t.wet) { t.vy += U * 2.6 * dt; t.y += t.vy * dt; return; }
-    if (!t.wet) { t.wet = true; t.hit = 0; S.wave = 1; S.waveX = t.x; this.burst(t.x, K.top, '#d6f6ff', 18); this.say('pop', t.floats ? .7 : .45); t.vy = Math.min(t.vy, U * (t.floats ? .75 : .55)); }
+    if (!t.wet) { t.wet = true; t.hit = 0; S.wave = 1; S.waveX = t.x; this.burst(t.x, K.top, '#d6f6ff', 18); this.say('splash', t.floats ? 1.2 : .8); t.vy = Math.min(t.vy, U * (t.floats ? .75 : .55)); }
     t.hit += dt;
     if (t.floats) { const y = K.top - t.line * t.r; t.vy += ((y - t.y) * 60 - t.vy * 5.5) * dt; t.y = Math.min(t.y + t.vy * dt, K.floor - t.low * t.r); t.tilt = Math.sin(t.hit * 5) * .22 * Math.exp(-t.hit * 1.1) + Math.sin(this.clock * 1.6 + t.i) * .03; if (!t.done && t.hit > 1.25) this.floatShow(t); }
     else {
