@@ -1451,3 +1451,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Testler:** `npm test` 339, derleme, tarayıcı ve video testi geçti. Reklam testi yerelde çalıştırılmadı. Gerçek telefonda, canlı kamerada ve oyuncuyla denenmedi; çevirileri anadili konuşan okumadı.
 - **ChatGPT'den istenen:** asıl kapak, kare kapak ve simge (su molekülü).
 - **Rapor:** Atomları birleştirip su, karbondioksit ve metan kurulan yeni oyun Molekül fabrikası hazır, testi geçince yayına girecek.
+
+### 2026-12-23 | Claude (site konuşması) | HUP-148 | Yayında | Molekül fabrikası | PR 72
+
+- Canlı dalın ucu c8b0908. GitHub'daki kural, tarayıcı ve reklam testleri geçti. Kapağı geçici, gerçek telefonda denenmedi.
+- **Rapor:** Yeni oyun Molekül fabrikası yayında.
