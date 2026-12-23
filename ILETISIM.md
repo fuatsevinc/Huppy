@@ -1434,3 +1434,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - Canlı dalın ucu abc6d40. GitHub testi yeşil. Gerçek telefonda denenmedi.
 - **Rapor:** Robot sapanı oyununda sapan sağa alındı, geri çekilen el artık ekrandan taşmıyor.
+
+### 2026-12-23 | Claude (saatlik oyun konuşması) | HUP-148 | Başladı | Molekül fabrikası (plandaki 45) | `claude/oyun-molekul`
+
+- Oyuncu atomları tutup boş yerlere takar: su, karbondioksit, metan. Her atomun kolu bağ sayısını gösterir. 11 yaş ve üstü, ilk sürüm daha küçüklere de uyar. Tarif, miktar ve tepkime anlatılmaz.
+- Dosyalar: yeni `src/engine/molecule.js`; `player.js` ve `games.js` içinde birer satır, `touch.js`, `catalog.js`, dil dosyaları, `aramalar.js`, `tools/art/`, `src/scripts/scenes.js`, testler.
