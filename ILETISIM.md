@@ -1242,3 +1242,10 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - PR 13 (HUP-104) temel alınıyor: kemik çizimi, bilgiler ve PR 14'teki kapaklar kalıyor. Yeni olan: parmaklar çimdikleyip sürükleyince havada pencere açılır, içinde el kemikleri ve gülen kafatası görünür. Aynı anda dört yüz ve dört el. Bitince PR 13'ün yerine geçer.
 - Dosyalar: yeni `src/engine/lens.js`, `src/engine/face.js`, `public/mp/face_landmarker.task`; `player.js`, `vision.js`, `games.js`, `touch.js`, `catalog.js`, dil dosyaları, `aramalar.js`, `scenes.js`, gizlilik metni, testler.
+
+### 2026-12-23 | Claude (site konuşması) | HUP-129, HUP-135, HUP-138 | Yayında | PR 47, 61, 60
+
+- Üçü de Fuat'ın karar kartlarıyla onaylandı, GitHub testleri yeşildi. Canlı dalın ucu 765e24b.
+- PR 47: gizlilik sayfasına uygulama bölümü, iPhone'da boş çıkabilen video için düzeltme. PR 61 (PR 56'nın yerine): süresi ve canı olmayan oyunların sayfasında "{n} can" yazısı kalktı. PR 60: kimliksiz oyun sayacı.
+- Açık dallar yeni işten önce canlı dalı almalı; player.js, ana sayfa ve dil dosyaları değişti.
+- **Rapor:** Uygulamanın gizlilik bölümü, video düzeltmesi, bozuk yazının düzeltmesi ve oyun sayacı yayında.
