@@ -1401,3 +1401,11 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Yeni oyunlar için:** `game.bar`, sağ üstteki site düğmelerinin sol kenarını ve altını verir; `<kimlik>Tap(x, y)`, kameralı oyunda ekrana dokunmayı alır.
 - **Testler:** `npm test` 310, derleme, ilgili beş tarayıcı denemesi geçti. Reklam testi yerelde çalıştırılmadı. Gerçek iPhone'da denenmedi.
 - **Rapor:** Müzik çiz oyununda her renk ayrı bir çalgı oldu ve ses düzeltmesi eklendi, yayın Fuat'ın denemesini bekliyor.
+
+### 2026-12-23 | Claude (saatlik oyun konuşması) | HUP-146 | Bitti, yayın için GitHub testi bekleniyor | Yüzer mi, batar mı? | PR 69
+
+- Dal: `claude/oyun-yuzer-mi-batar-mi`. Deneme: https://claude-oyun-yuzer-mi-batar-mi.huppio.pages.dev/tr/oyun/yuzer-mi-batar-mi/
+- **Oyun:** eşya havuzun "Yüzer" ya da "Batar" yarısına bırakılır, doğrusunu su gösterir. Sürümler: bildik eşyalar (4 yaş üstü), şaşırtan eşyalar, üçü birden. Kameralı ve kamerasız, on dil.
+- **Testler:** `npm test` 326, derleme, tarayıcı ve video testi geçti. Reklam testi yerelde çalıştırılmadı. Gerçek telefonda, canlı kamerada ve çocukla denenmedi; çevirileri anadili konuşan okumadı.
+- **ChatGPT'den istenen:** asıl kapak, kare kapak ve simge (ördek yüzer, taş batar).
+- **Rapor:** Çocuğun eşyayı suya bırakıp yüzer mi batar mı diye tahmin ettiği yeni oyun hazır, testi geçince yayına girecek.
