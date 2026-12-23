@@ -1302,6 +1302,6 @@ test('su altı hazinesi: kamerada el balıkları kaçırır, parmak durunca hazi
 test('su altı hazinesi: kamerada el suyun önünde, hazinelerin arkasında çizilir', () => {
   assert.ok(GAMES.find(g => g.id === 'sea').behind); const log = [], old = globalThis.document, ctx = (log = []) => new Proxy({}, { get: (o, k) => k in o ? o[k] : k === 'drawImage' ? () => log.push('resim') : k === 'fillRect' ? () => log.push('deniz') : () => ({ addColorStop() {}, width: 10 }), set: (o, k, v) => (o[k] = v, true) });
   globalThis.document = { createElement: () => ({ getContext: () => ctx() }) };
-  try { const g = new Game('sea', 640, 1280, null, { mode: 'koy' }); g.wait = 0; for (let i = 0; i < 90; i++) g.update(1 / 60, []); g.handsBehind = () => log.push('el'); g.seaDraw(ctx(log)); } finally { globalThis.document = old; }
+  try { const g = new Game('sea', 640, 1280, null, { mode: 'koy' }); g.seaDeal(0); g.sea_.t = 2; g.handsBehind = () => log.push('el'); g.seaDraw(ctx(log)); } finally { globalThis.document = old; }
   const el = log.indexOf('el'); assert.ok(el > log.lastIndexOf('deniz') && log.includes('deniz')); assert.ok(log.indexOf('resim') > el);
 });
