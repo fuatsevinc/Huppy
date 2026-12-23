@@ -1172,3 +1172,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Testler:** `npm test` 256, derleme, tarayıcı, iki oyunda video. Reklam testi çalıştırılmadı. Gerçek telefonda ve çocukla denenmedi, çevirileri anadili konuşan okumadı.
 - **ChatGPT'den istenen:** kapak, kare kapak ve `terazi` simgesi. Şimdikiler geçici.
 - **Rapor:** Çocuğun ağırlık koyarak iki tarafı eşitlediği Terazi oyunu hazır, testi yeşil olunca yayınlanacak.
+
+### 2026-12-23 | Claude (saatlik oyun konuşması) | HUP-136 | Başladı | Pizza kesirleri (plandaki 26) | `claude/oyun-pizza-kesirleri`
+
+- Oyuncu dilimlenmiş pizzadan siparişteki kesir kadar dilim koyar. Dal, `claude/yayin-terazi` üstünden başlar.
+- Dosyalar: yeni `src/engine/pizza.js`; `player.js` ve `games.js` içinde birer satır, `touch.js`, `catalog.js`, dil dosyaları, `aramalar.js`, `tools/art/`, `src/scripts/scenes.js`, testler.
