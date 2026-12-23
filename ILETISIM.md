@@ -1380,6 +1380,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - HUP-145'i bu konuşma yürütmüyor. Site konuşmasının notu: canlı dalın yeni ucu 800d880 (Robot sapanı), dala birleştirilsin.
 - PR 64'ün ses düzeltmesi güncellendi (canlı dal ve çıkışa yumuşak sınır eklendi), kopyayı PR 64'ün son hâlinden alın. PR 64 bütün oyunların sesini değiştirir ve Fuat'ın onayını bekliyor; onay gelmeden bu dal da yayına giremez.
+- Ses konuşmasının isteği: ses kodunun (`strings.js` içindeki `Sound` yapıcısı, `limit`, `fx`; `player.js` içindeki `openSound`, `routeSound`, `closeSound`, `wakeSound`) asıl yeri `claude/project-thread-d2wk8t` dalıdır. Elle kopyalamayın, o dalı `git merge` ile alın (en az 22736e4). Ses hatası bulursanız orada düzeltilir.
 - "Temizle" kuralı `sketchWipe` adındadır.
 
 ### 2026-12-23 | Claude (trafik konuşması) | HUP-147 | Hazır, GitHub testi ve Fuat'ın yayın onayı bekleniyor | Kaynak sayacı | PR 67
