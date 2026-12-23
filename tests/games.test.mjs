@@ -16,6 +16,7 @@ import { PICTURES, areaAt, labels } from '../src/engine/color.js';
 import { drawFront } from '../src/engine/hand.js';
 import { apart, newCount } from '../src/engine/count.js';
 import { flow, wrong } from '../src/engine/circuit.js';
+import { KINDS, light, makeScene, PH, PW, RULES as DIFFER, THEMES } from '../src/engine/differ.js';
 import { blocked, makeBoard, solve } from '../src/engine/rooms.js';
 import { LANGS, texts } from '../src/i18n/index.js';
 import { SONGS, Fingers, bend, chart, fingering } from '../src/engine/music.js';
@@ -619,4 +620,33 @@ test('devre: kamerada duran parmak parçayı bir çevirir, durmaya devam ederse 
   const g = new Game('circuit', 1280, 720, null, { mode: 'zor' }), h = { hs: 90, l: Array.from({ length: 21 }, () => ({ x: 20, y: 700 })) }, go = n => { for (let i = 0; i < n; i++) g.update(1 / 60, [h]); }; g.wait = 0; go(60); const Q = g.circuit_, P = g.circuitPlace(), all = () => Q.tiles.map(t => t?.rot).join();
   const was = all(); for (let i = 0; i < 50; i++) { h.l[8] = { x: P.x + P.S * i / 50, y: P.y + P.S * .5 }; go(1); } assert.equal(all(), was); h.l[8] = { x: 20, y: 700 }; go(2);
   const i = Q.tiles.findIndex(t => t && ['I', 'L', 'T'].includes(t.k)), rot = Q.tiles[i].rot; h.l[8] = g.circuitAt(i); go(35); assert.equal(Q.tiles[i].rot, rot + 1 & 3); go(50); assert.equal(Q.tiles[i].rot, rot + 2 & 3); assert.equal(g.turned(390, 844).circuit_, Q);
+});
+
+// --- Farkı bul ---
+const spotter = (mode, W = 1280, H = 720) => { const g = new Game('differ', W, H, null, { touch: true, mode }), t = new Touch(), step = (n = 1) => { for (let i = 0; i < n && !g.over; i++) g.update(1 / 60, t.hands(g, 1 / 60)); }; g.wait = 0; step(50); return { g, t, step }; };
+const point = (s, i, side) => { const p = s.g.differAt(i, side); tap(s, p.x, p.y); };
+
+test('fark: eşyalar resmin içinde durur ve birbirinin üstüne binmez', () => { for (const [name, list] of Object.entries(THEMES)) list.forEach(([kind, x, y, r], i) => { assert.ok(KINDS[kind], kind); assert.ok(x - r >= -1 && x + r <= PW + 1 && y - r >= -1 && y + r <= PH + 1, `${name} ${kind} ${i}`); for (const [k, X, Y, R] of list.slice(i + 1)) assert.ok(Math.hypot(x - X, y - Y) > (r + R) * .95, `${name} ${kind} ${k}`); }); });
+
+test('fark: iki resim yalnızca listelenen yerlerde ayrılır, renk farkı açıklıkta da görünür', () => {
+  for (const mode of Object.keys(DIFFER)) for (const theme of Object.keys(THEMES)) for (let k = 0; k < 40; k++) {
+    const s = makeScene(theme, mode); assert.equal(s.diffs.length, DIFFER[mode].n); assert.equal(new Set(s.diffs.map(d => d.i)).size, s.diffs.length);
+    s.a.forEach((o, i) => { const d = s.diffs.find(d => d.i === i); assert.equal(JSON.stringify(o) !== JSON.stringify(s.b[i]), !!d); if (!d) return; assert.ok(DIFFER[mode].types.includes(d.type)); if (d.type === 'color') assert.ok(Math.abs(light(o.c) - light(s.b[i].c)) > .17); if (d.type === 'gone') assert.ok(!!o.gone !== !!s.b[i].gone); });
+  }
+});
+
+test('fark: her sürümde iki resimden de gösterilir, dört resim 20 puan ve üç yıldız', () => { for (const mode of Object.keys(DIFFER)) for (const [W, H] of [[1280, 720], [640, 1280], [720, 960]]) { const s = spotter(mode, W, H), { g, step } = s, seen = new Set(); for (let k = 0; k < 4; k++) { const S = g.differ_; assert.equal(S.k, k); seen.add(S.theme); S.diffs.forEach((d, j) => point(s, d.i, j % 2)); assert.ok(S.won, `${mode} ${W}`); step(60 * 3 + 50); } assert.ok(g.over); assert.equal(seen.size, 4); assert.equal(g.score, 20); assert.equal(g.stars.filter(v => g.score >= v).length, 3); } });
+
+test('fark: aynı olan eşya fark sayılmaz, yanlışlar ve ipuçları puanı azaltır', () => {
+  const s = spotter('orta'), { g, step } = s, S = g.differ_, P = g.differPlace(), same = S.a.findIndex((_, i) => !S.diffs.some(d => d.i === i)); for (let k = 0; k < 4; k++) point(s, same, k % 2); assert.equal(S.slips, 4); assert.ok(!S.diffs.some(d => d.at));
+  tap(s, P.hint.x, P.hint.y); assert.equal(S.hints, 1); assert.ok(S.diffs.some(d => d.i === S.glow.i)); tap(s, P.hint.x, P.hint.y); assert.equal(S.hints, 1, 'yanan ipucu ikinci kez sayılmaz'); step(180); assert.equal(S.glow, null);
+  for (const d of S.diffs) { point(s, d.i, 0); point(s, d.i, 1); } assert.ok(S.won); assert.equal(S.slips, 4); assert.equal(g.score, 2);
+});
+
+test('fark: resimler, düğme ve robot ekrana sığar', () => { for (const [W, H] of [[1280, 720], [1280, 640], [640, 1280], [720, 960], [720, 1280], [960, 720]]) { const g = new Game('differ', W, H, null, { touch: true, mode: 'zor' }), P = g.differPlace(); for (const p of [P.a, P.b]) assert.ok(p.x >= 0 && p.x + P.w <= W && p.y > 0 && p.y + P.h <= H, `${W}x${H}`); assert.ok(P.w > W * .4, `${W}x${H} ${P.w}`); assert.ok(P.hint.x + P.r <= W && P.hint.y + P.r <= H); const cx = Math.max(P.b.x, Math.min(P.hint.x, P.b.x + P.w)), cy = Math.max(P.a.y, Math.min(P.hint.y, P.b.y + P.h)); assert.ok(Math.hypot(P.hint.x - cx, P.hint.y - cy) >= P.r, `${W}x${H} düğme resmin üstünde`); } });
+
+test('fark: kamerada duran parmak seçer, geçen el seçmez; ekran dönünce oyun sürer', () => {
+  const g = new Game('differ', 1280, 720, null, { mode: 'kolay' }), h = { hs: 90, l: Array.from({ length: 21 }, () => ({ x: 20, y: 700 })) }, go = n => { for (let i = 0; i < n; i++) g.update(1 / 60, [h]); }; g.wait = 0; go(60); const S = g.differ_, P = g.differPlace(), found = () => S.diffs.filter(d => d.at).length;
+  for (let r = .1; r < 1; r += .2) for (let i = 0; i < 40; i++) { h.l[8] = { x: P.a.x + (P.b.x + P.w - P.a.x) * i / 40, y: P.a.y + P.h * r }; go(1); } assert.equal(found() + S.slips, 0);
+  const same = S.a.findIndex((_, i) => !S.diffs.some(d => d.i === i)); h.l[8] = g.differAt(same, 1); go(200); assert.equal(S.slips, 1, 'bekleyen parmak bir kez sayılır'); h.l[8] = g.differAt(S.diffs[0].i, 1); go(45); assert.equal(found(), 1); assert.equal(g.turned(390, 844).differ_, S);
 });

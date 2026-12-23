@@ -69,6 +69,7 @@ export default {
       rooms: 'Coloque um robô em cada quarto colorido',
       count: 'Conte os objetos e toque nesse número de dedos',
       circuit: 'Toque em um fio para girar e acenda a lâmpada',
+      differ: 'Toque no lugar que está diferente',
       simon: 'Toque nas cores na mesma ordem',
       rps: 'Toque em pedra, papel ou tesoura',
       beat: 'Toque no anel quando a bola chegar',
@@ -99,6 +100,7 @@ export default {
     songs: { jingle: 'Jingle Bells', nese: 'Ode à Alegria', yildiz: 'Brilha, brilha, estrelinha', saints: 'When the Saints', elise: 'Für Elise', turk: 'Marcha turca', cancan: 'Cancã', jacques: 'Frère Jacques' },
     alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
     versions: {
+      differ: { kolay: 'Fácil: 6–7 anos', orta: 'Médio: a partir de 8', zor: 'Difícil', ayna: 'Espelho' },
       circuit: { kolay: 'Fácil: 6–8 anos', orta: 'Médio: a partir de 9', zor: 'Difícil', usta: 'Especialista' },
       count: { bes: 'De 1 a 5: 3–4 anos', on: 'De 1 a 10: 5–6 anos', topla: 'Somar', cikar: 'Subtrair' },
       rooms: { minik: 'Fácil: 2–4 anos', kolay: 'Fácil: 5–7 anos', zor: 'Difícil: mais de 7', usta: 'Especialista' },
@@ -326,6 +328,12 @@ export default {
       about: 'No tabuleiro há uma pilha, lâmpadas e fios virados para o lado errado. Gire os fios para formar um caminho fechado de uma ponta da pilha, passando pela lâmpada, até a outra ponta. A corrente segue regras de verdade: quando o caminho se fecha, a lâmpada acende, e se as duas pontas da pilha se encontram direto acontece um curto-circuito. As versões difíceis trazem um interruptor e ramos em paralelo.',
       steps: ['Escolha a versão que combina com você.', 'Mantenha o dedo por um instante sobre um fio e ele gira. Sem câmera, basta tocar.', 'Faça um caminho do polo positivo da pilha, passando pela lâmpada, até o polo negativo.', 'Quando todas as lâmpadas acenderem, vem o próximo circuito. São quatro.'],
       tips: ['O fio vermelho está ligado ao polo positivo da pilha, e o azul, ao negativo.', 'Um raio vermelho avisa que há curto-circuito: a corrente volta sem passar por uma lâmpada.', 'Um interruptor aberto corta a corrente. Mantenha o dedo nele para fechar.', 'Lâmpadas em sequência no mesmo caminho brilham menos.'],
+    },
+    differ: {
+      name: 'Ache as diferenças', how: 'Compare duas imagens e aponte cada diferença',
+      about: 'As duas imagens parecem iguais, mas alguma coisa sumiu, mudou de cor ou de tamanho. Ache todas as diferenças no jardim, no fundo do mar, no espaço e na cidade. As imagens são montadas de novo a cada partida, então as diferenças sempre mudam. Na versão espelho, a segunda imagem fica invertida.',
+      steps: ['Escolha a versão que combina com você.', 'Compare as duas imagens.', 'Quando vir uma diferença, mantenha o dedo sobre ela por um instante. Sem câmera, basta tocar. Vale em qualquer uma das imagens.', 'Quando achar todas, vem a próxima imagem. São quatro.'],
+      tips: ['Olhe da esquerda para a direita, fileira por fileira.', 'Conte as janelas, as maçãs e as pétalas.', 'Se travar, o ponto de interrogação mostra uma diferença, mas aquela imagem vale um pouco menos.', 'Apontar sem pensar também tira pontos, então olhe bem antes.'],
     },
     simon: {
       name: 'Memória das cores', how: 'Repita as cores na mesma ordem',

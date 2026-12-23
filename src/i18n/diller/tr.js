@@ -71,6 +71,7 @@ export default {
       rooms: 'Her renkli odaya bir robot koy',
       count: 'Nesneleri say, o kadar parmağa dokun',
       circuit: 'Kabloya dokun, dönsün; ampulü yak',
+      differ: 'Farklı olan yere dokun',
       simon: 'Yanan renklere aynı sırayla dokun',
       rps: 'Taşa, kağıda ya da makasa dokun',
       beat: 'Top halkaya gelince halkaya dokun',
@@ -101,6 +102,7 @@ export default {
     songs: { jingle: 'Jingle Bells', nese: 'Neşeye övgü', yildiz: 'Küçük yıldız', saints: 'When the Saints', elise: 'Für Elise', turk: 'Türk Marşı', cancan: 'Kankan', jacques: 'Frère Jacques' },
     alphabet: 'ABCÇDEFGĞHIİJKLMNOÖPRSŞTUÜVYZ',
     versions: {
+      differ: { kolay: 'Kolay: 6–7 yaş', orta: 'Orta: 8 yaş üstü', zor: 'Zor', ayna: 'Ayna' },
       circuit: { kolay: 'Kolay: 6–8 yaş', orta: 'Orta: 9 yaş üstü', zor: 'Zor', usta: 'Usta' },
       count: { bes: '1’den 5’e: 3–4 yaş', on: '1’den 10’a: 5–6 yaş', topla: 'Toplama', cikar: 'Çıkarma' },
       rooms: { minik: 'Kolay: 2–4 yaş', kolay: 'Kolay: 5–7 yaş', zor: 'Zor: 7 yaş üstü', usta: 'Usta' },
@@ -328,6 +330,12 @@ export default {
       about: 'Panoda bir pil, ampuller ve yanlış duran kablolar var. Kabloları döndürüp pilin bir ucundan ampule, ampulden de pilin öbür ucuna kapalı bir yol kur. Akım gerçek kurallarla hesaplanır: yol kapanınca ampul yanar, pilin iki ucu doğrudan birleşirse kısa devre olur. Zor sürümlerde anahtar ve yan yana kollar vardır.',
       steps: ['Sana uygun sürümü seç.', 'Parmağını bir kablonun üstünde kısa süre tut, kablo döner. Kamerasız oynarken dokunman yeter.', 'Pilin artı ucundan çıkan yol ampulden geçip eksi ucuna dönsün.', 'Bütün ampuller yanınca sıradaki devre gelir. Dört devre var.'],
       tips: ['Kırmızı kablo pilin artı ucuna, mavi kablo eksi ucuna bağlıdır.', 'Kırmızı şimşek kısa devre demektir: akım ampulden geçmeden dönüyor.', 'Anahtar açıksa akım geçmez, üstünde bekleyip kapat.', 'Aynı yolda arka arkaya duran ampuller daha az parlar.'],
+    },
+    differ: {
+      name: 'Farkı bul', how: 'İki resme bak, aralarındaki farkları parmağınla göster',
+      about: 'İki resim ilk bakışta aynı görünür, ama birinde bir şey eksik, başka renkte ya da başka boydadır. Bahçede, denizde, uzayda ve şehirde bütün farkları bul. Resimler her oyunda yeniden kurulur, bu yüzden farklar hep değişir. Ayna sürümünde ikinci resim ters durur.',
+      steps: ['Sana uygun sürümü seç.', 'İki resmi karşılaştır.', 'Farkı görünce parmağını üstünde kısa süre tut. Kamerasız oynarken dokunman yeter. Hangi resimde gösterdiğin fark etmez.', 'Bütün farkları bulunca sıradaki resim gelir. Dört resim var.'],
+      tips: ['Resme soldan sağa, sıra sıra bak.', 'Pencereleri, elmaları ve çiçek yapraklarını say.', 'Takılırsan soru işareti bir farkın yerini gösterir, ama o resmin puanı biraz azalır.', 'Rastgele göstermek de puanı azaltır, önce iyice bak.'],
     },
     simon: {
       name: 'Renk hafızası', how: 'Yanan renkleri aynı sırayla tekrarla',

@@ -1,12 +1,13 @@
 // Oyun kapakları. Alan 1200 x 800; kare kapakta SQUARE listesindeki bölüm kullanılır, sol alt köşe oyunun adına ayrılır.
 import { PICTURES, paintPicture } from '../../src/engine/color.js';
+import { backdrop, drawItem } from '../../src/engine/differ.js';
 import { film } from '../../src/engine/foam.js';
 import { Game } from '../../src/engine/games.js';
 import '../../src/engine/slime.js';
 import { paintSlime } from '../../src/engine/slime-gl.js';
 import { THREE, V, G, at, render, cv, tube, bar, box, ball, mat, blob, egg, TAU, rand, reseed, lerp } from './kit.js';
 import { hand, person, SKIN } from './people.js';
-import { bulb, place, plank, mallet, puck, crayon } from './props.js';
+import { bulb, magnifier, place, plank, mallet, puck, crayon } from './props.js';
 // Maskotun hazır halleri: oyundaki resimlerin aynısı.
 const bots = Object.fromEntries(await Promise.all(['sevinc', 'merhaba', 'tamam'].map(async n => { const i = new Image(); i.src = '/public/sprites/robot-' + n + '.webp'; await i.decode(); return [n, i]; })));
 const disc = (r, h, m) => new THREE.Mesh(new THREE.CylinderGeometry(r, r, h, 96), m);
@@ -58,6 +59,10 @@ export const ART = {
   circuit: () => ({ wall: -30, bg(x) { sky(x, '#2f7bff', 600, 330); x.fillStyle = '#0003'; x.beginPath(); x.roundRect(232, 452, 736, 290, 60); x.fill(); x.fillStyle = '#1c1430'; x.beginPath(); x.roundRect(225, 435, 750, 290, 60); x.fill(); for (let i = 0; i < 6; i++) { x.fillStyle = '#f3f0ff'; x.beginPath(); x.roundRect(243 + i % 3 * 242, 453 + (i / 3 | 0) * 130, 230, 122, 26); x.fill(); } const g = x.createRadialGradient(600, 240, 40, 600, 240, 330); g.addColorStop(0, '#fff3a8'); g.addColorStop(1, '#ffe06000'); x.fillStyle = g; x.fillRect(0, 0, W, H); },
     g: G(at(bulb(), 600, 270, 90, 0, 0, 0, 3.1), tube([V(560, 500, 20), V(330, 510, 20), V(330, 640, 20), V(480, 645, 20)], 17, mat('#ff3151')), tube([V(640, 500, 20), V(870, 510, 20), V(870, 640, 20), V(720, 645, 20)], 17, mat('#1f78ff')),
       at(disc(46, 150, mat('#4a3f78')), 645, 645, 60, 0, 0, Math.PI / 2), at(disc(47, 80, mat('#ffb81c')), 530, 645, 60, 0, 0, Math.PI / 2), bar(V(490, 645, 60), V(474, 645, 60), 16, mat('#c9c6dc', { metalness: .7, roughness: .3 }))), fg(x) { x.drawImage(bots.sevinc, 215, 60, 250, 250); } }),
+  // Oyunun kendi çizimi: sağdaki resimde balon başka renkte.
+  differ: () => ({ wall: -120, bg(x) { sky(x, '#12a5b5', 600, 400); for (const side of [0, 1]) { x.save(); x.translate(side ? 612 : 48, side ? 120 : 90); x.rotate(side ? .03 : -.03); x.fillStyle = '#0003'; x.beginPath(); x.roundRect(6, 14, 560, 590, 44); x.fill(); x.fillStyle = '#fff'; x.strokeStyle = '#1c1430'; x.lineWidth = 12; x.beginPath(); x.roundRect(-10, -10, 560, 590, 44); x.fill(); x.stroke(); x.beginPath(); x.roundRect(12, 12, 516, 546, 30); x.clip(); x.translate(12, 12); x.scale(5.46, 5.46); backdrop(x, 'bahce');
+      const o = (kind, X, Y, s, c, n) => drawItem(x, { kind, x: X, y: Y, s, c, n, turn: 0 }, 0); o('sun', 81, 13, 9, '#ffcb2e'); o('cloud', 20, 13, 11, '#fff8ee', 3); o('house', 25, 50, 20, '#e5203a', side ? 1 : 2); o('balloon', 60, 34, 17, side ? '#ffcb2e' : '#6a2fd0'); o('flower', 20, 84, 11, '#ff9ac8', 6); o('mushroom', 70, 80, 13, '#e5203a', 3); x.restore(); } },
+    g: G(at(magnifier('yıldız', '#ff3151'), 640, 520, 90, 0, 0, 0, 1.45)) }),
   count: () => ({ wall: -14, bg(x) { sky(x, '#12b886', 600, 420); x.fillStyle = '#0003'; x.beginPath(); x.roundRect(238, 70, 560, 290, 60); x.fill(); x.fillStyle = '#fff'; x.strokeStyle = '#1c1430'; x.lineWidth = 14; x.beginPath(); x.roundRect(230, 50, 560, 290, 60); x.fill(); x.stroke(); x.drawImage(bots.sevinc, 215, 385, 390, 390); },
     g: G(place('elma', 340, 200, 66, -.1), place('elma', 510, 200, 66, .06), place('elma', 680, 200, 66, -.04), hand('three', 800, 690, 340, .06, false, { sleeve: '#7a3cff', z: 60 })) }),
   rooms: () => ({ wall: -120, bg(x) { sky(x, '#6a4bff', 600, 420); x.save(); x.translate(600, 420); const rooms = ['001', '021', '221'], c = { 0: '#ffd84d', 1: '#ff7f96', 2: '#6fc9ff' }, s = 232; x.fillStyle = '#0003'; x.beginPath(); x.roundRect(-355, -340, 730, 730, 60); x.fill(); x.fillStyle = '#1c1430'; x.beginPath(); x.roundRect(-365, -365, 730, 730, 60); x.fill(); rooms.forEach((r, j) => [...r].forEach((k, i) => { const same = (a, b) => rooms[b]?.[a] === k ? -1 : 9, L = same(i - 1, j), R = same(i + 1, j), T = same(i, j - 1), B = same(i, j + 1), q = (a, b) => a > 0 && b > 0 ? 34 : 0; x.fillStyle = c[k]; x.beginPath(); x.roundRect(-348 + i * s + L, -348 + j * s + T, s - L - R, s - T - B, [q(L, T), q(R, T), q(R, B), q(L, B)]); x.fill(); x.fillStyle = '#ffffff30'; x.beginPath(); x.roundRect(-348 + i * s + 26, -348 + j * s + 26, s - 52, s - 52, 30); x.fill(); })); x.drawImage(bots.merhaba, -385, -385, 300, 300); x.drawImage(bots.tamam, -150, 60, 300, 300); x.restore(); x.save(); x.translate(850, 330); x.rotate(.12); x.drawImage(bots.sevinc, -250, -250, 500, 500); x.restore(); },

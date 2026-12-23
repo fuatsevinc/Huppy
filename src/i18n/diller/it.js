@@ -69,6 +69,7 @@ export default {
       rooms: 'Metti un robot in ogni stanza colorata',
       count: 'Conta gli oggetti e tocca altrettante dita',
       circuit: 'Tocca un filo per girarlo e accendi la lampadina',
+      differ: 'Tocca il punto che è diverso',
       simon: 'Tocca i colori nello stesso ordine',
       rps: 'Tocca sasso, carta o forbici',
       beat: 'Tocca l’anello quando arriva la pallina',
@@ -99,6 +100,7 @@ export default {
     songs: { jingle: 'Jingle Bells', nese: 'Inno alla gioia', yildiz: 'Brilla, brilla la stellina', saints: 'When the Saints', elise: 'Per Elisa', turk: 'Marcia turca', cancan: 'Can-can', jacques: 'Fra Martino' },
     alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
     versions: {
+      differ: { kolay: 'Facile: 6–7 anni', orta: 'Medio: da 8 anni', zor: 'Difficile', ayna: 'Specchio' },
       circuit: { kolay: 'Facile: 6–8 anni', orta: 'Medio: da 9 anni', zor: 'Difficile', usta: 'Esperto' },
       count: { bes: 'Da 1 a 5: 3–4 anni', on: 'Da 1 a 10: 5–6 anni', topla: 'Addizioni', cikar: 'Sottrazioni' },
       rooms: { minik: 'Facile: 2–4 anni', kolay: 'Facile: 5–7 anni', zor: 'Difficile: oltre 7', usta: 'Esperto' },
@@ -326,6 +328,12 @@ export default {
       about: 'Sul tabellone ci sono una pila, delle lampadine e fili girati male. Girali per creare un percorso chiuso da un polo della pila, attraverso la lampadina, fino all’altro polo. La corrente segue regole vere: quando il percorso si chiude la lampadina si accende, e se i due poli si toccano direttamente c’è un cortocircuito. Le versioni difficili aggiungono un interruttore e rami in parallelo.',
       steps: ['Scegli la versione adatta a te.', 'Tieni il dito per un momento su un filo e il filo gira. Senza fotocamera basta toccarlo.', 'Crea un percorso dal polo positivo della pila, attraverso la lampadina, fino al polo negativo.', 'Quando tutte le lampadine sono accese arriva il circuito successivo. Ce ne sono quattro.'],
       tips: ['Il filo rosso è collegato al polo positivo della pila, quello blu al negativo.', 'Un fulmine rosso indica un cortocircuito: la corrente torna senza passare da una lampadina.', 'Un interruttore aperto ferma la corrente. Tieni il dito sopra per chiuderlo.', 'Le lampadine una dopo l’altra sullo stesso percorso fanno meno luce.'],
+    },
+    differ: {
+      name: 'Trova le differenze', how: 'Confronta due immagini e indica ogni differenza',
+      about: 'Le due immagini sembrano uguali, ma qualcosa manca, ha un altro colore o un’altra grandezza. Trova tutte le differenze in giardino, in fondo al mare, nello spazio e in città. Le immagini vengono ricomposte ogni volta, quindi le differenze cambiano sempre. Nella versione specchio la seconda immagine è capovolta da destra a sinistra.',
+      steps: ['Scegli la versione adatta a te.', 'Confronta le due immagini.', 'Quando vedi una differenza, tieni il dito lì sopra per un momento. Senza fotocamera basta toccarla. Va bene in entrambe le immagini.', 'Quando le hai trovate tutte arriva l’immagine successiva. Ce ne sono quattro.'],
+      tips: ['Guarda da sinistra a destra, riga per riga.', 'Conta le finestre, le mele e i petali.', 'Se non sai andare avanti, il punto interrogativo mostra una differenza, ma quell’immagine vale un po’ meno.', 'Anche indicare a caso toglie punti: prima guarda bene.'],
     },
     simon: {
       name: 'Memoria dei colori', how: 'Ripeti i colori nello stesso ordine',

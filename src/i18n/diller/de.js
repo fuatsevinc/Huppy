@@ -69,6 +69,7 @@ export default {
       rooms: 'Setze in jedes farbige Zimmer einen Roboter',
       count: 'Zähle die Dinge und tippe auf so viele Finger',
       circuit: 'Tippe auf ein Kabel, dreh es und lass die Lampe leuchten',
+      differ: 'Tippe auf die Stelle, die anders ist',
       simon: 'Tippe die Farben in derselben Reihenfolge an',
       rps: 'Tippe auf Stein, Papier oder Schere',
       beat: 'Tippe auf den Ring, wenn die Kugel ankommt',
@@ -99,6 +100,7 @@ export default {
     songs: { jingle: 'Jingle Bells', nese: 'Ode an die Freude', yildiz: 'Funkel, funkel, kleiner Stern', saints: 'When the Saints', elise: 'Für Elise', turk: 'Türkischer Marsch', cancan: 'Cancan', jacques: 'Bruder Jakob' },
     alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZÄÖÜ',
     versions: {
+      differ: { kolay: 'Leicht: 6–7 Jahre', orta: 'Mittel: ab 8 Jahren', zor: 'Schwer', ayna: 'Spiegel' },
       circuit: { kolay: 'Leicht: 6–8 Jahre', orta: 'Mittel: ab 9 Jahren', zor: 'Schwer', usta: 'Profi' },
       count: { bes: '1 bis 5: 3–4 Jahre', on: '1 bis 10: 5–6 Jahre', topla: 'Plus', cikar: 'Minus' },
       rooms: { minik: 'Leicht: 2–4 Jahre', kolay: 'Leicht: 5–7 Jahre', zor: 'Schwer: über 7', usta: 'Profi' },
@@ -326,6 +328,12 @@ export default {
       about: 'Auf dem Brett liegen eine Batterie, Lampen und falsch gedrehte Kabel. Drehe die Kabel, bis ein geschlossener Weg von einem Ende der Batterie durch die Lampe zum anderen Ende führt. Der Strom folgt echten Regeln: Ist der Weg geschlossen, leuchtet die Lampe. Treffen sich die beiden Enden der Batterie direkt, gibt es einen Kurzschluss. In den schweren Varianten kommen ein Schalter und parallele Zweige dazu.',
       steps: ['Wähle die Variante, die zu dir passt.', 'Halte den Finger kurz über ein Kabel, dann dreht es sich. Ohne Kamera reicht ein Tippen.', 'Baue einen Weg vom Pluspol der Batterie durch die Lampe zurück zum Minuspol.', 'Leuchten alle Lampen, kommt der nächste Stromkreis. Es gibt vier.'],
       tips: ['Ein rotes Kabel hängt am Pluspol der Batterie, ein blaues am Minuspol.', 'Ein roter Blitz heißt Kurzschluss: Der Strom fließt zurück, ohne durch eine Lampe zu gehen.', 'Ein offener Schalter stoppt den Strom. Halte den Finger darüber, um ihn zu schließen.', 'Lampen hintereinander auf demselben Weg leuchten schwächer.'],
+    },
+    differ: {
+      name: 'Finde den Unterschied', how: 'Vergleiche zwei Bilder und zeige auf jeden Unterschied',
+      about: 'Die zwei Bilder sehen zuerst gleich aus, aber etwas fehlt, hat eine andere Farbe oder ist anders groß. Finde alle Unterschiede im Garten, im Meer, im Weltall und in der Stadt. Die Bilder werden jedes Mal neu zusammengestellt, deshalb sind die Unterschiede immer andere. In der Spiegel-Variante ist das zweite Bild gespiegelt.',
+      steps: ['Wähle die Variante, die zu dir passt.', 'Vergleiche die beiden Bilder.', 'Siehst du einen Unterschied, halte den Finger kurz darüber. Ohne Kamera reicht ein Tippen. Es ist egal, in welchem Bild.', 'Hast du alle gefunden, kommt das nächste Bild. Es gibt vier.'],
+      tips: ['Schau von links nach rechts, Reihe für Reihe.', 'Zähle Fenster, Äpfel und Blütenblätter.', 'Kommst du nicht weiter, zeigt das Fragezeichen einen Unterschied, dafür gibt das Bild etwas weniger Punkte.', 'Auch Raten kostet Punkte, schau also erst genau hin.'],
     },
     simon: {
       name: 'Farben merken', how: 'Wiederhol die Farben in der gleichen Reihenfolge',

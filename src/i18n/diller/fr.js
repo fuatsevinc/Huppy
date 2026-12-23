@@ -69,6 +69,7 @@ export default {
       rooms: 'Mets un robot dans chaque pièce de couleur',
       count: 'Compte les objets et touche autant de doigts',
       circuit: 'Touche un fil pour le tourner et allume l’ampoule',
+      differ: 'Touche l’endroit qui est différent',
       simon: 'Touche les couleurs dans le même ordre',
       rps: 'Touche pierre, feuille ou ciseaux',
       beat: 'Touche l’anneau quand la boule arrive',
@@ -99,6 +100,7 @@ export default {
     songs: { jingle: 'Jingle Bells', nese: 'Hymne à la joie', yildiz: 'Ah ! vous dirai-je, maman', saints: 'When the Saints', elise: 'La Lettre à Élise', turk: 'Marche turque', cancan: 'Cancan', jacques: 'Frère Jacques' },
     alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
     versions: {
+      differ: { kolay: 'Facile : 6–7 ans', orta: 'Moyen : dès 8 ans', zor: 'Difficile', ayna: 'Miroir' },
       circuit: { kolay: 'Facile : 6–8 ans', orta: 'Moyen : dès 9 ans', zor: 'Difficile', usta: 'Expert' },
       count: { bes: 'De 1 à 5 : 3–4 ans', on: 'De 1 à 10 : 5–6 ans', topla: 'Addition', cikar: 'Soustraction' },
       rooms: { minik: 'Facile : 2–4 ans', kolay: 'Facile : 5–7 ans', zor: 'Difficile : plus de 7 ans', usta: 'Expert' },
@@ -326,6 +328,12 @@ export default {
       about: 'Sur le plateau, il y a une pile, des ampoules et des fils mal tournés. Tourne les fils pour créer un chemin fermé d’un bout de la pile à l’autre en passant par l’ampoule. Le courant suit de vraies règles : quand le chemin se ferme, l’ampoule s’allume, et si les deux bouts de la pile se touchent directement, c’est le court-circuit. Les versions difficiles ajoutent un interrupteur et des branches en parallèle.',
       steps: ['Choisis la version qui te convient.', 'Garde le doigt un instant sur un fil et il tourne. Sans caméra, il suffit de le toucher.', 'Fais un chemin du plus de la pile jusqu’au moins, en passant par l’ampoule.', 'Quand toutes les ampoules brillent, le circuit suivant arrive. Il y en a quatre.'],
       tips: ['Un fil rouge est relié au plus de la pile, un fil bleu au moins.', 'Un éclair rouge signale un court-circuit : le courant revient sans passer par une ampoule.', 'Un interrupteur ouvert arrête le courant. Garde le doigt dessus pour le fermer.', 'Des ampoules l’une après l’autre sur le même chemin brillent moins.'],
+    },
+    differ: {
+      name: 'Trouve les différences', how: 'Compare deux images et montre chaque différence',
+      about: 'Les deux images se ressemblent, mais quelque chose manque, a changé de couleur ou de taille. Trouve toutes les différences au jardin, sous la mer, dans l’espace et en ville. Les images sont recomposées à chaque partie, les différences changent donc toujours. Dans la version miroir, la deuxième image est inversée.',
+      steps: ['Choisis la version qui te convient.', 'Compare les deux images.', 'Quand tu vois une différence, garde le doigt dessus un instant. Sans caméra, il suffit de toucher. Tu peux montrer sur l’une ou l’autre image.', 'Quand tu as tout trouvé, l’image suivante arrive. Il y en a quatre.'],
+      tips: ['Regarde de gauche à droite, ligne par ligne.', 'Compte les fenêtres, les pommes et les pétales.', 'Si tu es bloqué, le point d’interrogation montre une différence, mais l’image rapporte un peu moins.', 'Répondre au hasard coûte aussi des points, alors regarde bien d’abord.'],
     },
     simon: {
       name: 'Mémoire des couleurs', how: 'Répète les couleurs dans le même ordre',
