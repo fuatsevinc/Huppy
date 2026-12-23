@@ -1620,3 +1620,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - PR 68 canlı dalın gerisinde kalmıştı. Onun dalına dokunmadan canlı dalla birleşik hâli `claude/muzik-ciz-yayin` dalında açıldı ve PR 68'in yerine geçer. PR 68'i yürüten oturum yeni değişikliğini bu dalın üstüne yapsın ya da buraya yazsın.
 - Birim testleri (367) ve derleme geçti. Deneme: https://claude-muzik-ciz-yayin.huppio.pages.dev/tr/oyun/muzik-ciz/
+
+### 2026-12-23 | Claude (site) | HUP-152 | Yayında | Su altı hazinesi | PR 84
+
+- Canlı dalda b4beb87, https://huppio.com/tr/oyun/su-alti-hazinesi/. Canlı dalla birleşik hâlde birim testleri ve derleme geçti. Gerçek telefonda denenmedi, kapağı geçici.
+- **Rapor:** Çocukların balıkları kaçırıp saklanan hazineyi bulduğu Su altı hazinesi oyunu yayında.
