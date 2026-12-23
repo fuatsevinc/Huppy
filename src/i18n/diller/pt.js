@@ -86,6 +86,7 @@ export default {
       shade: 'Pegue o objeto e solte sobre a própria sombra',
       maze: 'Toque numa peça para girar e ligue a sua casa à sua lanterna',
       brick: 'Arraste a barra para os lados e mande a bola para o túnel',
+      compass: 'Toque no leme quando a agulha apontar para a boia',
       simon: 'Toque nas cores na mesma ordem',
       rps: 'Toque em pedra, papel ou tesoura',
       beat: 'Toque no anel quando a bola chegar',
@@ -120,8 +121,10 @@ export default {
     pullCorner: 'Segure o canto vermelho e puxe até achar a área', withAdult: 'Brinque com um adulto', makeArea: 'Faça uma área de {n} quadrados', area: 'Área {n}', edge: 'Perímetro {n}', sameEdge: 'Mesmo perímetro, área diferente!',
     modes: 'Como você quer jogar?', version: 'Versão: {name}', film: 'Jogar e filmar', filmEnd: 'Terminar e compartilhar', bothHands: 'Mostre as duas mãos para segurar o instrumento', otherHand: 'Mostre a outra mão também', tuneDone: 'Bravo, pode tocar de novo', perfect: 'Perfeito', good: 'Bom',
     songs: { jingle: 'Jingle Bells', nese: 'Ode à Alegria', yildiz: 'Brilha, brilha, estrelinha', saints: 'When the Saints', elise: 'Für Elise', turk: 'Marcha turca', cancan: 'Cancã', jacques: 'Frère Jacques' },
+    compass: ['N', 'L', 'S', 'O'],
     alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
     versions: {
+      compass: { kolay: 'Sozinho: a partir de 7', robot: 'Corrida contra o robô: a partir de 9', iki: 'Dois jogadores' },
       maze: { kolay: 'Robô fácil: a partir de 7', zor: 'Robô difícil: a partir de 9', iki: 'Dois jogadores' },
       shade: { kolay: 'Sombras fáceis: a partir de 3', benzer: 'Sombras parecidas: a partir de 5', donuk: 'Sombras giradas: a partir de 7' },
       brick: { kolay: 'Fácil: a partir de 5', usta: 'Mestre: túneis estreitos' },
@@ -474,6 +477,12 @@ export default {
       about: 'Cada peça tem um pedaço de caminho. Na sua vez, gire uma peça e construa um caminho sem falhas da sua casa até a sua lanterna. A sua luz sai de casa e avança por cada peça ligada. Jogue contra o robô ou com um amigo.',
       steps: ['Escolha a versão: robô fácil, robô difícil ou dois jogadores.', 'Azul é a sua cor. Veja até onde a sua luz chegou.', 'Na sua vez, segure o dedo um instante sobre uma peça e ela dá um quarto de volta. Sem câmera, basta tocar.', 'Quem acende a lanterna primeiro ganha a rodada. Com duas rodadas se ganha a partida.'],
       tips: ['Você não pode girar uma peça com a luz do rival. Só as peças ao lado da sua casa e da sua lanterna são sempre suas.', 'As peças com a sua luz estão seguras, o rival não pode estragá-las.', 'Observe também o caminho do rival.', 'Quando a barra de cima acaba, ganha quem está mais perto da lanterna.'],
+    },
+    compass: {
+      name: 'Capitão Bússola', how: 'Aperte o leme quando a agulha apontar para o lado certo',
+      about: 'O seu barco precisa passar por três boias em ordem. A agulha da bússola gira. Assim que ela apontar para a próxima boia, aperte o leme e o barco navega para lá. Jogue sozinho, contra o robô ou com um amigo.',
+      steps: ['Escolha a versão: sozinho, corrida contra o robô ou dois jogadores.', 'Encontre a boia que brilha no mapa. Em que direção ela está a partir do seu barco? N é norte, L é leste, S é sul e O é oeste.', 'Quando a agulha apontar para lá, leve o dedo até o leme. Tire o dedo antes da próxima tentativa. Sem câmera, toque no leme ou aperte a barra de espaço.', 'Sozinho, complete três mapas. Na corrida, quem passa primeiro pelas três boias ganha o mapa, e com dois mapas se ganha a corrida.'],
+      tips: ['As letras na borda do mapa são as mesmas da bússola.', 'Se você for para o lado errado, o barco volta e a bússola mostra a direção certa em amarelo.', 'Na corrida, quanto mais certa a direção, mais estrelas você ganha. No empate, vence quem tem mais estrelas.', 'Espere a agulha sem pressa: ela passa de novo pela mesma direção.'],
     },
     simon: {
       name: 'Memória das cores', how: 'Repita as cores na mesma ordem',
