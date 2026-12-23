@@ -24,6 +24,7 @@ import './scale.js';
 import './pizza.js';
 import './hours.js';
 import './train.js';
+import './sketch.js';
 import './handsfree.js';
 import { Studio } from './studio.js';
 import { skeleton } from './body.js';
@@ -205,12 +206,12 @@ function playGame(now, dt) {
   ox.drawImage(frame, 0, 0); if (touch && body) { touch.drawPlayer(ox, body.p, touch.S); if (mode === 'pose') touch.drawGrips(ox, body.p, touch.S); } else if (body && game.def.body) skeleton(ox, body.p, U * .006);
   // El çizgileri oyunun altında kalır, yazıların ve resimlerin üstünü örtmez. Ekranı kaplayan tahtada (front) ise el ve çizgileri öne gelir.
   const front = game.def.front && !touch && !choosing && !game.over;
-  if (touch) { if (now > toastUntil) hint(''); } else if (game.def.held) hx.clearRect(0, 0, W, H); else { drawHud(now, dt); if (hudInVideo && !front) ox.drawImage(hud, 0, 0); } if (!choosing) game.draw(ox, dt); if (front) { drawFront(ox, frame, tracks, W, H); if (hudInVideo) ox.drawImage(hud, 0, 0); game[mode + 'Front']?.(ox, tracks); } if (touch && (!game.def.body || mode === 'pose') && game.id !== 'rps') touch.drawPoints(ox, tracks, U);
+  if (touch) { if (now > toastUntil) hint(''); } else if (game.def.held || game.def.bare) { hx.clearRect(0, 0, W, H); if (now > toastUntil) hint(''); } else { drawHud(now, dt); if (hudInVideo && !front) ox.drawImage(hud, 0, 0); } if (!choosing) game.draw(ox, dt); if (front) { drawFront(ox, frame, tracks, W, H); if (hudInVideo) ox.drawImage(hud, 0, 0); game[mode + 'Front']?.(ox, tracks); } if (touch && (!game.def.body || mode === 'pose') && game.id !== 'rps' && !game.def.bare) touch.drawPoints(ox, tracks, U);
   // Oyun biterken havada olan el düğmeye yanlışlıkla basmasın diye düğmeler biraz sonra çıkar.
   $('film').textContent = rec ? T.filmEnd : T.film; $('again2').hidden = !game.over || menuOpen || choosing || game.clock - game.endAt < 1.3; finishFrame(now);
 }
 function play(id) {
-  game?.stop(); mode = id; counter.start(id, { dokunma: !!touch, tv }); body = null; if (touch) { touch.clear(); document.activeElement?.blur(); } if (ROLLS[id]) loadSprites(ROOT, [ROLLS[id]]); menu(false); clearAll(); tracks = []; toastUntil = 0; choose(false); game = id === 'free' ? null : new Game(id, W, H, sound, { ...picks[id], touch: !!touch }); if (game) game.view = { frame, get stage() { return stage; } }; $('hudbtn').style.visibility = touch || game?.def.held ? 'hidden' : ''; versionButton(); if (!game && !touch) { try { paintReady(); } catch (e) { console.error(e); toast(T.paintFail); } } $('clear').style.visibility = game ? 'hidden' : ''; shell.classList.toggle('tuval', !game); $('again2').hidden = true;
+  game?.stop(); mode = id; counter.start(id, { dokunma: !!touch, tv }); body = null; if (touch) { touch.clear(); document.activeElement?.blur(); } if (ROLLS[id]) loadSprites(ROOT, [ROLLS[id]]); menu(false); clearAll(); tracks = []; toastUntil = 0; choose(false); game = id === 'free' ? null : new Game(id, W, H, sound, { ...picks[id], touch: !!touch }); if (game) game.view = { frame, get stage() { return stage; } }; $('hudbtn').style.visibility = touch || game?.def.held || game?.def.bare ? 'hidden' : ''; versionButton(); if (!game && !touch) { try { paintReady(); } catch (e) { console.error(e); toast(T.paintFail); } } const wipe = !game || !!game.def.wipe; $('clear').style.visibility = wipe ? '' : 'hidden'; $('clear').toggleAttribute('data-h', !!game && wipe); shell.classList.toggle('tuval', wipe); $('again2').hidden = true;
 }
 // ---- sürümler: üst sırada çalgı ya da zorluk, altında oyunun sürümleri. Seçim bu açılış boyunca hatırlanır.
 const picks = {}; let choosing = false;
@@ -452,7 +453,7 @@ function dot(p) { hx.fillStyle = '#ffcb2e'; hx.strokeStyle = '#fff'; hx.lineWidt
 function label(t, X, Y, al) { hx.font = `700 ${U * .045}px Rubik,system-ui,sans-serif`; hx.textAlign = al; hx.textBaseline = 'middle'; hx.lineJoin = 'round'; hx.lineWidth = U * .012; hx.strokeStyle = '#0d0a16'; hx.strokeText(t, X, Y); hx.fillStyle = '#fff'; hx.fillText(t, X, Y); hx.strokeStyle = '#fff'; }
 
 // ---- düğmeler ve kayıt
-$('clear').onclick = clearAll;
+$('clear').onclick = () => { if (game) game.wipe?.(); else clearAll(); };
 $('hudbtn').onclick = e => { hudInVideo = !hudInVideo; e.currentTarget.setAttribute('aria-pressed', hudInVideo); e.currentTarget.textContent = hudInVideo ? T.linesOn : T.linesOff; toast(hudInVideo ? T.linesOnNote : T.linesOffNote); };
 let rec = null, clip = null;
 let micAsked = false;

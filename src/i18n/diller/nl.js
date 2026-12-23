@@ -80,6 +80,7 @@ export default {
       beat: 'Tik op de ring als de bal er is',
       drums: 'Tik op de trommels',
       piano: 'Tik op de toetsen of veeg eroverheen',
+      sketch: 'Sleep om te tekenen: boven hoog, onder laag',
       wave: 'Houd je vinger ingedrukt en beweeg: boven hoog, onder laag',
       kick: 'Tik onder de vallende bal, je voet gaat erheen',
       keeper: 'Tik op de ring, de keeper reikt ernaartoe',
@@ -212,6 +213,12 @@ export default {
       about: 'Het racket volgt je hand. Sla de bal terug, mik op de hoek en speel hem voorbij het racket van de computer.',
       steps: ['Beweeg je hand naar links en rechts, het gele racket volgt je.', 'Elke teruggeslagen bal is 1 punt.', 'Gaat de bal voorbij je tegenstander, dan krijg je 5 punten.'],
       tips: ['Met de rand van het racket gaat de bal schuiner.', 'Schuif je hand mee tijdens het slaan om de bal te sturen.', 'De bal gaat bij elke slag sneller, dus ga terug naar het midden.'],
+    },
+    sketch: {
+      name: 'Teken muziek', how: 'Knijp twee vingers samen, teken in de lucht en luister',
+      about: 'Elke lijn die je in de lucht tekent, wordt muziek. Breng duim en wijsvinger bij elkaar en er komt een glanzende groene buis uit je hand. Een roze licht gaat van links naar rechts en laat je lijn klinken waar het hem raakt: boven hoog, onder laag. Het wijsje blijft rondgaan en elke nieuwe lijn doet mee.',
+      steps: ['Laat je hand aan de camera zien. Op je vingertoppen verschijnen twee vierkantjes.', 'Breng duim en wijsvinger bij elkaar en beweeg je hand. Doe je vingers open om de lijn te stoppen.', 'Volg het roze licht en luister naar je tekening. Teken er nieuwe lijnen bij.', 'Druk op de wisknop om opnieuw te beginnen.'],
+      tips: ['De tonen passen altijd bij elkaar, fout spelen is lastig.', 'Een kort tikje is één toon; een rij stippen wordt een ritme.', 'Een vlakke lijn is een lange toon, een golflijn is een wijsje.', 'Teken een ring en je hoort twee tonen tegelijk.', 'Schrijf je naam, luister hoe hij klinkt en maak een video.'],
     },
     sax: {
       name: 'Saxofoon', how: 'Houd de saxofoon met twee handen vast en druk met je vingers op de kleppen',

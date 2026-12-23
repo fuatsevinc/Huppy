@@ -25,6 +25,7 @@ export const scenes = {
   shapes: ['#3fe0c8','#0b7a72',''],
   foam:   ['#5fd3ff','#1b6fb0','kopuk yildiz elma'],
   slime:  ['#8a5cff','#2f1470',''],
+  sketch: ['#6a2bd0','#180833',''],
   train:  ['#7fd8ff','#14603a','robot-merhaba robot-sevinc'],
   hours:  ['#35c9d8','#0a4a66','robot-dusun robot-sevinc'],
   pizza:  ['#ff7a5c','#8f1d10','robot-dusun robot-sevinc'],
@@ -325,6 +326,15 @@ export function paint(ctx, id, time, target) {
       x.arc(r,y,14,-tau/4,tau/4); x.bezierCurveTo(r-15,y+14,50+8,y+thin,50,y+thin); x.bezierCurveTo(50-8,y+thin,l+15,y+14,l,y+14);
       x.arc(l,y,14,tau/4,-tau/4); x.closePath(); x.fill(); oval('#3fd52a',50,dv,3.2,4.4);
       oval('#ffffffcc',l-4,y-7,4.5,2.4); oval('#ffffffcc',r-4,y-7,4.5,2.4); oval('#ffffff80',50,y-thin*.45,6,1.4);
+      break;
+    }
+    case 'sketch': {
+      // Yeşil çizgi çizilir, pembe ışık üstünden geçer; değdiği yer parlar.
+      const at=u=>46+sin(u*.115)*17-u*.05, now=phase%2, grow=now<1?Math.min(1,now*1.15):1, X=now<1?-9:8+84*(now-1), end=12+74*grow;
+      const run=(c,w,p,q,d=0)=>{ if(q<=p) return; x.strokeStyle=c; x.lineWidth=w; x.lineJoin='round'; x.beginPath(); for(let u=p;u<q;u+=1.5) x.lineTo(u,at(u)+d); x.lineTo(q,at(q)+d); x.stroke(); };
+      for(let i=1;i<5;i++) line('#ffffff22',.6,0,i*20,100,i*20); run('#a6ff2a40',12,12,end); run('#3f6410',7,12,end); run('#a9f51c',4.6,12,end,1); run('#f4ffd8',1.2,12,end,-1.4);
+      if(X>0){ run('#ffd9fb',4,max(12,X-11),Math.min(86,X)); line('#ff2fe650',4,X,0,X,100); line('#ff4fe9',1.3,X,0,X,100); if(X>12&&X<86){ oval('#ff18e060',X,at(X),10); oval('#ff18e0',X,at(X),6.5); oval('#fff',X,at(X),2.2); note(X+5,at(X)-13-3*beat,'#ffeb59'); } }
+      else { oval('#c8ff3c',end,at(end),3.4); oval('#fff',end,at(end),1.4); }
       break;
     }
     case 'train': {

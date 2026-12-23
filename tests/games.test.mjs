@@ -18,6 +18,7 @@ import { apart, newCount } from '../src/engine/count.js';
 import { jellyAt, makeThrow, path, RULES as BEAM, THROWS } from '../src/engine/beam.js';
 import { flow, wrong } from '../src/engine/circuit.js';
 import { newTrain, same, WAGONS } from '../src/engine/train.js';
+import { LOOP, MOST, notesAt, pitchAt, STEP, STEPS } from '../src/engine/sketch.js';
 import { digital, newTime, RULES as HOURS } from '../src/engine/hours.js';
 import { fewest, newOrder } from '../src/engine/pizza.js';
 import { newLoad, RULES as SCALE, solve as weigh } from '../src/engine/scale.js';
@@ -876,4 +877,34 @@ test('örüntü treni: kamerada parça vagonun üstüne gelince konur, yanlış�
   const g = new Game('train', 1280, 720, null, { mode: 'renk' }), h = { hs: 90, l: [] }; const pose = (p, shut) => { h.l = Array.from({ length: 21 }, (_, i) => ({ x: p.x + (shut ? 0 : (i % 4 - 1.5) * 40), y: p.y + (i === 0 ? 100 : shut ? 40 : i >= 8 ? -80 : 0) })); h.l[8] = { x: p.x, y: p.y }; h.l[4] = shut ? { x: p.x, y: p.y } : { x: p.x - 90, y: p.y + 40 }; }, go = n => { for (let i = 0; i < n; i++) g.update(1 / 60, [h]); };
   pose({ x: 60, y: 60 }, false); g.wait = 0; go(110); const S = g.train_, carryTo = (o, wait) => { const from = { x: o.x, y: o.y }, to = g.trainCell(emptyWagon(S)); pose(from, false); go(20); assert.ok(g.carried(o)); for (let i = 1; i <= 20; i++) { pose({ x: from.x + (to.x - from.x) * i / 20, y: from.y + (to.y - from.y) * i / 20 }, false); go(1); } go(wait); };
   const bad = wrongLoad(S); carryTo(bad, 80); assert.equal(S.wrong, 1); pose({ x: 60, y: 60 }, false); go(60); carryTo(rightLoad(S), 25); assert.ok(S.won); assert.equal(g.score, 2); assert.equal(g.turned(390, 844).train_, S);
+});
+
+// --- Müzik çiz ---
+const sheet = (o = {}) => { const g = new Game('sketch', o.W || 1280, o.H || 720, o.sound || null, { touch: o.touch ?? true }), t = new Touch(), step = (n = 1, dt = 1 / 60) => { for (let i = 0; i < n; i++) g.update(dt, t.hands(g, dt)); }; return { g, t, step }; };
+const drawLine = ({ t, step }, pts) => { t.press(1, ...pts[0]); step(2); for (let i = 1; i < pts.length; i++) for (let k = 1; k <= 8; k++) { t.move(1, pts[i - 1][0] + (pts[i][0] - pts[i - 1][0]) * k / 8, pts[i - 1][1] + (pts[i][1] - pts[i - 1][1]) * k / 8); step(); } t.release(1); step(2); };
+
+test('müzik çiz: yükseklik notaya döner, notalar hep aynı diziden gelir', () => {
+  assert.equal(pitchAt(0), 84); assert.equal(pitchAt(1), 36); assert.equal(pitchAt(.25), 72); let old = 99; for (let y = 0; y <= 1; y += .01) { const m = pitchAt(y); assert.ok([0, 3, 5, 7, 10].includes(m % 12)); assert.ok(m <= old); old = m; }
+});
+test('müzik çiz: çizginin her adımı bir nota, halka iki nota, nokta tek nota verir', () => {
+  const line = [{ x: 0, y: .25 }, { x: 1, y: .25 }]; for (let k = 0; k < STEPS; k++) assert.deepEqual(notesAt(line, k), [72]);
+  const ring = Array.from({ length: 41 }, (_, i) => ({ x: .5 + Math.cos(i / 40 * Math.PI * 2) * .1, y: .5 + Math.sin(i / 40 * Math.PI * 2) * .2 })); assert.equal(notesAt(ring, 12).length, 2); assert.equal(notesAt(ring, 3).length, 0);
+  const dot = [{ x: .501, y: .5 }, { x: .503, y: .5 }]; assert.equal(Array.from({ length: STEPS }, (_, k) => notesAt(dot, k).length).reduce((a, b) => a + b), 1);
+});
+test('müzik çiz: sürükleyince çizgi oluşur, bırakınca biter, temizleyince silinir, ekran dönünce kalır', () => {
+  const s = sheet(); drawLine(s, [[200, 500], [500, 200], [900, 420]]); const S = s.g.sketch_; assert.equal(S.strokes.length, 1); const P = S.strokes[0].path; assert.ok(S.strokes[0].done && P.length > 20); assert.ok(Math.abs(P[0].x - 200 / 1280) < .01 && Math.abs(P.at(-1).x - 900 / 1280) < .01 && Math.abs(P.at(-1).y - 420 / 720) < .01);
+  s.t.press(2, 300, 300); s.step(2); const r = s.g.turned(720, 1280); assert.equal(r.sketch_, S); r.update(1 / 60, []); assert.ok(S.strokes.every(q => q.done)); r.wipe(); assert.equal(r.sketch_.strokes.length, 0);
+  for (let i = 0; i < 40; i++) drawLine(s, [[100 + i * 20, 300], [110 + i * 20, 320]]); assert.equal(S.strokes.length, MOST);
+});
+test('müzik çiz: tarama her turda aynı ezgiyi doğru anda sıraya koyar, süren nota kesilmez; ses kapalıyken birikmez', () => {
+  const play = fps => { const calls = [], ctx = { currentTime: 5, state: 'running' }, s = sheet({ sound: { ctx, fx() {}, neon(m, at, until) { const c = { m, at, until }; calls.push(c); return { until, hold(t) { this.until = c.until = t; }, end() {} }; } } }), run = n => { for (let i = 0; i < n * fps; i++) { ctx.currentTime += 1 / fps; s.g.update(1 / fps, []); } };
+    s.g.sketch_ = { strokes: [{ raw: [], done: true, path: [{ x: .25, y: .25 }, { x: .499, y: .25 }] }, { raw: [], done: true, path: [{ x: .75, y: .5 }, { x: .751, y: .5 }] }], time: 0, step: 0, ver: 0 }; run(LOOP * 3 - .2); return { calls, ctx, run, s }; };
+  for (const fps of [60, 24, 12]) { const { calls } = play(fps); assert.equal(calls.length, 6, `${fps} kare`); for (let r = 0; r < 3; r++) { const [a, b] = calls.slice(r * 2); assert.equal(a.m, 72); assert.equal(b.m, 60); const t0 = 5 + r * LOOP; assert.ok(Math.abs(a.at - t0 - 6 * STEP) < .06 && Math.abs(a.until - a.at - 6 * STEP) < .06, JSON.stringify(a)); assert.ok(Math.abs(b.at - t0 - 18 * STEP) < .06 && Math.abs(b.until - b.at - STEP) < .06); } }
+  const z = play(60); z.calls.length = 0; z.ctx.state = 'suspended'; z.run(LOOP); assert.equal(z.calls.length, 0);
+});
+test('müzik çiz: kamerada çimdik çizer, açık el ve yumruk çizmez, aynı eli iki kez bulan takip çift çizmez', () => {
+  const draw = pose => { const g = new Game('sketch', 1280, 720, null, {}), tr = { l: [], hs: 0 }; for (let i = 0; i < 40; i++) { tr.l = handAt(pose, 400 + i * 10, 500, 200); tr.hs = Math.hypot(tr.l[0].x - tr.l[9].x, tr.l[0].y - tr.l[9].y); g.update(1 / 30, [tr]); } return g; };
+  let g = draw('pinch'); assert.equal(g.sketch_.strokes.length, 1); assert.ok(g.sketch_.strokes[0].path.length > 20); assert.equal(draw('open').sketch_.strokes.length, 0); assert.equal(draw('point').sketch_.strokes.length, 0);
+  g = new Game('sketch', 1280, 720, null, {}); const two = [0, 6].map(d => ({ l: handAt('pinch', 400 + d, 500, 200), hs: 106 })); for (let i = 0; i < 5; i++) g.update(1 / 30, two); assert.equal(g.sketch_.strokes.length, 1);
+  g = new Game('sketch', 1280, 720, null, {}); const far = [300, 900].map(X => ({ l: handAt('pinch', X, 500, 200), hs: 106 })); for (let i = 0; i < 5; i++) g.update(1 / 30, far); assert.equal(g.sketch_.strokes.length, 2);
 });
