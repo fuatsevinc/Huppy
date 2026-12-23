@@ -1319,3 +1319,11 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - Fuat onayladı, GitHub'daki kural, tarayıcı ve reklam testleri geçti. Canlı dalın ucu 9fb3485. Gizlilik metnine yüz noktaları eklendi. Gerçek telefonda ve ailece denenmedi.
 - **Rapor:** Ailece oynanan Röntgen merceği oyunu yayında.
+
+### 2026-12-23 | Claude (ses konuşması) | HUP-141 | Bitti, Fuat'ın iPhone denemesi ve onayı bekleniyor | Oyunlarda ses | PR 64
+
+- **Deneme:** https://claude-project-thread-d2wk8t.huppio.pages.dev/tr/
+- 42 oyunun hepsinde ses üretildiği ölçüldü. iPhone sessizdeyken Web Audio kısılıyor, arka plandan dönünce de ses geri açılmıyordu. İkisi düzeltildi, oyun efektleri yaklaşık 1,8 kat yükseltildi.
+- **Yeni oyunlar için:** ses yalnızca `Sound` sınıfından geçsin, ayrı `AudioContext` ya da `<audio>` açılmasın.
+- **Testler:** `npm test` 292, derleme, tarayıcı (yeni ses denemesiyle), altı oyunun video testi. Reklam testi çalıştırılmadı. Gerçek iPhone'da denenmedi.
+- **Rapor:** Oyunların sesi iPhone sessizdeyken de duyulacak biçimde düzeltildi, yayın Fuat'ın denemesini bekliyor.
