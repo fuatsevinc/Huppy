@@ -77,6 +77,11 @@ export default {
       xray: 'Zieh mit dem Finger ein Fenster über die Familie',
       hours: 'Greife den Knopf am Zeiger und drehe ihn zur richtigen Zahl',
       train: 'Bring das fehlende Teil zum leeren Wagen',
+      float: 'Lass das Ding auf der Seite „Schwimmt“ oder „Sinkt“ los',
+      molecule: 'Bring das Atom an seinen leeren Platz oder tippe erst auf das Atom, dann auf den Platz',
+      homes: 'Zieh das Tier zu seinem Zuhause oder tippe auf das Zuhause',
+      recycle: 'Zieh den Müll in seine Tonne oder tippe erst auf den Müll, dann auf die Tonne',
+      words: 'Tippe auf einen Buchstaben oder zieh ihn an seinen Platz',
       simon: 'Tippe die Farben in derselben Reihenfolge an',
       rps: 'Tippe auf Stein, Papier oder Schere',
       beat: 'Tippe auf den Ring, wenn die Kugel ankommt',
@@ -106,12 +111,18 @@ export default {
     xrayParts: ['Daumen', 'Zeigefinger', 'Mittelfinger', 'Ringfinger', 'Kleiner Finger', 'Handgelenk', 'Handfläche'], xrayOnly: 'Nur das soll im Fenster sein: {part}', xrayHa: 'Ha ha ha!', xrayNote: 'Das ist eine Zeichnung, kein echtes Röntgenbild',
     xrayTasks: { el: 'Bring eine ganze Hand ins Fenster', kafa: 'Bring einen Kopf ins Fenster', gozler: 'Nur die Augen ins Fenster, der Mund bleibt draußen', disler: 'Nur die Zähne ins Fenster, die Augen bleiben draußen', agiz: 'Mach im Fenster den Mund ganz weit auf', elkafa: 'Ein Kopf und eine Hand in dasselbe Fenster', kafalar: 'Zwei Köpfe in ein Fenster', gulus: 'Alle machen im Fenster den Mund weit auf' },
     xrayFacts: ['Deine Hand hat 27 Knochen.', 'Dein Daumen hat 2 Knochen, jeder andere Finger hat 3.', 'In deinem Handgelenk sind 8 kleine Knochen.', 'In deiner Handfläche sind 5 lange Knochen.', 'Mehr als die Hälfte deiner Knochen sind in Händen und Füßen.', 'Babys haben mehr Knochen als Erwachsene. Beim Wachsen verbinden sich manche.', 'Dein kleinster Knochen ist im Ohr.'],
-    minutes: '{n} Min.', goal: 'Tor!', hit: 'Getroffen!', jump: 'Spring', duck: 'Duck dich', goRight: 'Nach rechts', goLeft: 'Nach links', punch: 'Schlag', kick: 'Tritt',
+    minutes: '{n} Min.', molecules: ['Wasserstoff', 'Sauerstoff', 'Stickstoff', 'Wasser', 'Kohlenstoffdioxid', 'Ammoniak', 'Methan', 'Wasserstoffperoxid', 'Ethin (Acetylen)', 'Ethen', 'Ethan', 'Harnstoff', 'Kohlensäure', 'Essigsäure', 'Propan'], floats: 'Schwimmt', sinks: 'Sinkt', goal: 'Tor!', hit: 'Getroffen!', jump: 'Spring', duck: 'Duck dich', goRight: 'Nach rechts', goLeft: 'Nach links', punch: 'Schlag', kick: 'Tritt',
+    bins: { paper: 'Papier', plastic: 'Plastik', metal: 'Metall', pack: 'Verpackung', mix: 'Papier und Verpackung', glass: 'Glas', bio: 'Bio', rest: 'Restmüll' },
     pullCorner: 'Greif die rote Ecke und zieh, bis die Fläche stimmt', withAdult: 'Spiel mit einem Erwachsenen', makeArea: 'Mach die Fläche {n} Quadrate groß', area: 'Fläche {n}', edge: 'Umfang {n}', sameEdge: 'Gleicher Umfang, andere Fläche!',
     modes: 'Wie spielen wir?', version: 'Version: {name}', film: 'Spielen und filmen', filmEnd: 'Video beenden und teilen', bothHands: 'Zeig beide Hände und nimm das Instrument', otherHand: 'Zeig auch die andere Hand', tuneDone: 'Bravo, gern noch mal von vorn', perfect: 'Perfekt', good: 'Gut',
     songs: { jingle: 'Jingle Bells', nese: 'Ode an die Freude', yildiz: 'Funkel, funkel, kleiner Stern', saints: 'When the Saints', elise: 'Für Elise', turk: 'Türkischer Marsch', cancan: 'Cancan', jacques: 'Bruder Jakob' },
     alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZÄÖÜ',
     versions: {
+      words: { golge: 'Schattenbuchstaben: ab 5 Jahren', harf: 'Buchstaben ordnen: ab 6 Jahren', uzun: 'Lange Wörter: ab 8 Jahren' },
+      recycle: { iki: 'Zwei Tonnen: ab 4 Jahren', uc: 'Drei Tonnen: ab 5 Jahren', dort: 'Vier Tonnen: ab 7 Jahren' },
+      homes: { minik: 'Zwei Häuser: ab 2 Jahren', uclu: 'Drei Häuser: ab 3 Jahren', dortlu: 'Vier Häuser: ab 4 Jahren' },
+      molecule: { resim: 'Schau auf das Bild', formul: 'Lies die Formel', buyuk: 'Große Moleküle' },
+      float: { kolay: 'Bekannte Dinge: ab 4 Jahren', sasirtan: 'Überraschende Dinge', uclu: 'Drei auf einmal' },
       train: { renk: 'Farben: ab 4 Jahren', sekil: 'Formen', ikisi: 'Farbe und Form', sayi: 'Zahlen: ab 6 Jahren' },
       sling: { kolay: 'Leicht: ab 5 Jahren', usta: 'Meister: 3 Leben' },
       xray: { serbest: 'Frei: Spaß für alle', gorev: 'Mit Aufgaben: 90 Sekunden' },
@@ -402,6 +413,36 @@ export default {
       steps: ['Wähle die Variante, die zu dir passt.', 'Nimm ein Teil mit der Hand und halte es über den leeren Wagen. Ohne Kamera ziehst du es oder tippst darauf.', 'Sind zwei Wagen leer, tippe auf das Teil und dann auf seinen Wagen.', 'Es gibt acht Züge. Schick sie alle auf die Reise.'],
       tips: ['Sprich das Muster laut: rot, gelb, rot … Dein Ohr findet das nächste.', 'Bei Farbe und Form suchst du erst die Farbe, dann die Form.', 'Schau bei den Zahlen, um wie viel es von Wagen zu Wagen mehr oder weniger wird.', 'Kommst du nicht weiter, zeigt das Fragezeichen das richtige Teil, das kostet aber Punkte.'],
     },
+    float: {
+      name: 'Schwimmt oder sinkt?', how: 'Rate, lass das Ding ins Wasser fallen und schau, was passiert',
+      about: 'Schwimmt eine Ente? Und eine Wassermelone? Rate zuerst: Lass das Ding auf der Seite „Schwimmt“ oder „Sinkt“ ins Becken fallen. Das Wasser zeigt die Antwort. Was für seine Größe leicht ist, schwimmt. Was für seine Größe schwer ist, sinkt. Darum schwimmt ein großer Baumstamm, und eine kleine Münze geht unter.',
+      steps: ['Wähle die Variante, die zu dir passt.', 'Nimm das Ding mit der Hand und halte es kurz über eine Seite des Beckens. Ohne Kamera ziehst du es oder tippst auf die Seite.', 'Das blaue Schild heißt „Schwimmt“, das lila Schild heißt „Sinkt“.', 'Es gibt acht Runden. Auch wenn du falsch rätst, bekommst du einen Punkt.'],
+      tips: ['Große Dinge sinken nicht immer: Eine Wassermelone schwimmt.', 'Eine Kugel aus Knete sinkt, ein Boot aus derselben Knete schwimmt, weil Luft im Boot ist.', 'Das Fragezeichen wiegt das Ding gegen eine gleich große Wasserkugel. Ist das Wasser schwerer, schwimmt das Ding.', 'Probiert es zu Hause mit einem Erwachsenen in einer Schüssel aus: Eine Orange schwimmt mit Schale und sinkt ohne.'],
+    },
+    molecule: {
+      name: 'Molekülfabrik', how: 'Verbinde die Atome und baue das bestellte Molekül',
+      about: 'Eine Bestellung ist da: Wasser! Auf der Karte stehen Name und Formel des Moleküls. Nimm die richtigen Atome aus den Kisten und setze sie auf die leeren Plätze der Werkbank. Jedes Atom hat so viele Arme, wie es Bindungen eingehen kann: Wasserstoff einen, Sauerstoff zwei, Stickstoff drei, Kohlenstoff vier. Sitzt das letzte Atom, wird das Molekül lebendig.',
+      steps: ['Wähle die Variante, die zu dir passt. In der ersten stehen Buchstaben auf den leeren Plätzen.', 'Nimm ein Atom mit der Hand und halte es über seinen Platz. Ohne Kamera ziehst du es oder tippst erst auf das Atom, dann auf den Platz.', 'Die kleine Zahl in der Formel sagt, wie viele Atome es davon gibt: H₂O hat zwei Wasserstoffatome und ein Sauerstoffatom.', 'Es gibt acht Bestellungen. Mach sie alle fertig.'],
+      tips: ['Zähle die Striche am leeren Platz: Zwei Striche brauchen ein Atom mit zwei Armen, also Sauerstoff.', 'Ein doppelter Strich bedeutet zwei Bindungen, ein dreifacher drei.', 'Setze zuerst das Atom in der Mitte ein, dann die Wasserstoffatome.', 'Kommst du nicht weiter, zeigt das Fragezeichen das nächste Atom, das kostet aber Punkte.'],
+    },
+    homes: {
+      name: 'Bring das Tier nach Hause', how: 'Nimm das Tier und setz es in sein eigenes Zuhause',
+      about: 'Die Tiere suchen ihr Zuhause! Der Hund will in seine Hütte, die Biene in den Bienenstock, die Spinne in ihr Netz und der Pinguin aufs Eis. Nimm das Tier mit der Hand und bring es nach Hause. Am richtigen Ort hüpft es vor Freude.',
+      steps: ['Wähle die Variante, die zu dir passt. Bei zwei Häusern ist der Schatten des Tieres in seinem Zuhause zu sehen.', 'Nimm das Tier mit der Hand und halte es über sein Zuhause. Ohne Kamera ziehst du es mit dem Finger.', 'Bringst du es ins falsche Haus, läuft das Tier zurück und du versuchst es noch einmal.', 'Es gibt acht Runden. Bring alle Tiere nach Hause.'],
+      tips: ['Kleine Kinder können auf dem Schoß eines Erwachsenen spielen: Tragt das Tier zusammen.', 'Macht beim Spielen die Tierlaute nach: Wie bellt der Hund, wie summt die Biene?', 'Fragt: „Wer wohnt hier?“ und lasst das Kind den Namen sagen.', 'Kommst du nicht weiter, zeigt das Fragezeichen, wo das Tier wohnt.'],
+    },
+    recycle: {
+      name: 'Müll trennen', how: 'Nimm den Müll und wirf ihn in die richtige Tonne',
+      about: 'Auf dem Band kommt Müll an: eine Zeitung, ein Glas, eine Bananenschale, eine Konservendose! Nimm jedes Teil mit der Hand und wirf es in die richtige Tonne. Die Tonnen sind lebendig: Sie öffnen den Deckel, wenn du näher kommst, essen den richtigen Müll und geben den falschen zurück.',
+      steps: ['Wähle die Variante, die zu dir passt: zwei, drei oder vier Tonnen.', 'Nimm den Müll mit der Hand und halte ihn über die Tonne. Ohne Kamera ziehst du ihn mit dem Finger.', 'Schau auf die Bilder und das Wort auf der Tonne. Die falsche Tonne gibt den Müll zurück und du versuchst es noch einmal.', 'In drei Schichten kommen achtzehn Teile. In jeder Schicht wechseln die Tonnen.'],
+      tips: ['Beim ersten Mal richtig gibt es zwei Punkte, später noch einen.', 'Zahnbürste und Schwamm sind keine Verpackung und gehören in den Restmüll.', 'Die Farben der Tonnen sind je nach Land und sogar je nach Stadt verschieden. Schaut euch zusammen die Tonnen bei euch zu Hause an.', 'Kommst du nicht weiter, zeigt das Fragezeichen die richtige Tonne.'],
+    },
+    words: {
+      name: 'Wörter bauen', how: 'Ordne die Buchstaben und schreib, was du siehst',
+      about: 'Auf der Karte ist ein Bild, darunter liegen die Buchstaben durcheinander. Nimm einen Buchstaben mit der Hand und leg ihn an den richtigen Platz. Beim letzten Buchstaben hüpft das Wort und das Bild freut sich. Für Leseanfänger und für Größere.',
+      steps: ['Wähle die Variante, die zu dir passt. In der ersten sind die Buchstaben auf den leeren Plätzen als Schatten zu sehen.', 'Schau das Bild an und sag, was es ist. Such den ersten Buchstaben und leg ihn auf den ersten Platz.', 'Ohne Kamera reicht es, auf einen Buchstaben zu tippen, er geht auf den nächsten Platz. Du kannst ihn auch ziehen.', 'Es gibt acht Wörter. In der letzten Variante sind zwei Buchstaben zu viel, lass dich nicht täuschen.'],
+      tips: ['Sprich das Wort langsam, Laut für Laut: Was hörst du?', 'Ohne Fehler gibt es drei Punkte.', 'Lest das fertige Wort zusammen laut vor.', 'Kommst du nicht weiter, zeigt das Fragezeichen den nächsten Buchstaben.'],
+    },
     simon: {
       name: 'Farben merken', how: 'Wiederhol die Farben in der gleichen Reihenfolge',
       about: 'Vier Farben leuchten nacheinander auf und du wiederholst die Reihenfolge mit den Händen. Jede Runde kommt eine Farbe dazu.',
@@ -468,6 +509,7 @@ export default {
 <p>Die Seite wird über Server von Cloudflare, Inc. (USA) ausgeliefert. Cloudflare kann zur Sicherheit und Fehlersuche technische Daten wie IP-Adresse und Browsertyp kurzzeitig speichern. Rechtsgrundlage ist unser berechtigtes Interesse am sicheren Betrieb der Seite (Art. 6 Abs. 1 lit. f DSGVO). Einzelheiten: <a href="https://www.cloudflare.com/privacypolicy/">Datenschutzerklärung von Cloudflare</a>.</p>
 <h2>Spielzähler</h2>
 <p>Wir zählen gespielte Spiele, um zu sehen, welche beliebt sind. Spielst du ein Spiel mindestens 5 Sekunden, sendet die Seite an unseren Server den Namen des Spiels, die Zahl der Runden und Sekunden, ob mit Kamera oder durch Berühren und ob auf der Fernsehseite gespielt wurde. Der Server erkennt am Browsertyp, den dein Browser bei jeder Anfrage von selbst mitsendet, ob es ein Handy, Tablet, Computer oder Fernseher ist. Gespeichert werden nur Tagessummen, sie liegen bei Cloudflare. IP-Adresse, Browsertyp oder eine Kennung, die dich identifiziert, speichern wir nicht, und wir verwenden dafür keine Cookies. Rechtsgrundlage ist unser berechtigtes Interesse, die Seite zu verbessern (Art. 6 Abs. 1 lit. f DSGVO). Sendet dein Browser das Signal „Global Privacy Control“ oder „Do Not Track“, wird dein Spiel nicht gezählt.</p>
+<p>Kommst du über ein Video, eine Anzeige oder einen Hinweis auf unsere Seite, kann am Ende der Adresse der Name dieses Links stehen, zum Beispiel <code>?k=tiktok</code>. Dann zählen wir auch als Tagessumme, wie oft jemand über diesen Link kam, wie oft danach ein Spiel begonnen wurde und wie viel gespielt wurde. Der Name wird beim Weiterklicken nur in der Adresse mitgeführt, auf deinem Gerät wird nichts gespeichert. Es gelten dieselben Regeln wie oben.</p>
 <h2>Werbung</h2>
 {ads}
 <h2>Kinder</h2>

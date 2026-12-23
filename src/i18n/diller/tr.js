@@ -79,6 +79,11 @@ export default {
       xray: 'Parmağını sürükle, pencereyi ailenin üstünde aç',
       hours: 'Kolun topuzunu tut, doğru sayıya çevir',
       train: 'Eksik parçayı boş vagona taşı',
+      float: 'Eşyayı “Yüzer” ya da “Batar” tarafına bırak',
+      molecule: 'Atomu boş yerine taşı ya da önce atoma, sonra yerine dokun',
+      homes: 'Hayvanı evine sürükle ya da evine dokun',
+      recycle: 'Atığı kutusuna sürükle ya da önce atığa, sonra kutuya dokun',
+      words: 'Harfe dokun ya da yerine sürükle',
       simon: 'Yanan renklere aynı sırayla dokun',
       rps: 'Taşa, kağıda ya da makasa dokun',
       beat: 'Top halkaya gelince halkaya dokun',
@@ -108,12 +113,18 @@ export default {
     xrayParts: ['Başparmak', 'İşaret parmağı', 'Orta parmak', 'Yüzük parmağı', 'Serçe parmak', 'Bilek', 'Avuç'], xrayOnly: 'Pencerede yalnız bu görünsün: {part}', xrayHa: 'Ha ha ha!', xrayNote: 'Bu bir çizim, gerçek röntgen değil',
     xrayTasks: { el: 'Bütün bir eli pencereye sığdır', kafa: 'Bir kafayı pencereye sığdır', gozler: 'Yalnız gözler görünsün, ağız dışarıda kalsın', disler: 'Yalnız dişler görünsün, gözler dışarıda kalsın', agiz: 'Pencerenin içinde ağzını kocaman aç', elkafa: 'Bir kafa ve bir el aynı pencerede olsun', kafalar: 'İki kafa tek pencereye sığsın', gulus: 'Herkes pencerede ağzını kocaman açsın' },
     xrayFacts: ['Bir elinde 27 kemik var.', 'Başparmağında 2, öbür parmaklarında 3 kemik var.', 'Bileğinde 8 küçük kemik var.', 'Avucunun içinde 5 uzun kemik var.', 'Kemiklerinin yarısından fazlası ellerinde ve ayaklarındadır.', 'Bebeklerin kemikleri büyüklerden fazladır. Büyürken bazıları birleşir.', 'En küçük kemiğin kulağının içindedir.'],
-    minutes: '{n} dk', goal: 'Gol!', hit: 'Çarptın!', jump: 'Zıpla', duck: 'Eğil', goRight: 'Sağa geç', goLeft: 'Sola geç', punch: 'Yumruk', kick: 'Tekme',
+    minutes: '{n} dk', molecules: ['Hidrojen', 'Oksijen', 'Azot', 'Su', 'Karbondioksit', 'Amonyak', 'Metan', 'Hidrojen peroksit', 'Asetilen', 'Etilen', 'Etan', 'Üre', 'Karbonik asit', 'Asetik asit', 'Propan'], floats: 'Yüzer', sinks: 'Batar', goal: 'Gol!', hit: 'Çarptın!', jump: 'Zıpla', duck: 'Eğil', goRight: 'Sağa geç', goLeft: 'Sola geç', punch: 'Yumruk', kick: 'Tekme',
+    bins: { paper: 'Kâğıt', plastic: 'Plastik', metal: 'Metal', pack: 'Ambalaj', mix: 'Kâğıt ve ambalaj', glass: 'Cam', bio: 'Yemek artığı', rest: 'Diğer' },
     pullCorner: 'Kırmızı köşeyi tut ve çek, istenen alanı bul', withAdult: 'Bir büyüğünle oyna', makeArea: 'Alanı {n} kare yap', area: 'Alan {n}', edge: 'Çevre {n}', sameEdge: 'Çevre aynı, alan farklı!',
     modes: 'Nasıl oynayalım?', version: 'Sürüm: {name}', film: 'Videoya çekerek oyna', filmEnd: 'Videoyu bitir ve paylaş', bothHands: 'İki elini göster, çalgıyı tut', otherHand: 'Öbür elini de göster', tuneDone: 'Bravo, baştan çalabilirsin', perfect: 'Harika', good: 'Güzel',
     songs: { jingle: 'Jingle Bells', nese: 'Neşeye övgü', yildiz: 'Küçük yıldız', saints: 'When the Saints', elise: 'Für Elise', turk: 'Türk Marşı', cancan: 'Kankan', jacques: 'Frère Jacques' },
     alphabet: 'ABCÇDEFGĞHIİJKLMNOÖPRSŞTUÜVYZ',
     versions: {
+      words: { golge: 'Gölgeli harfler: 5 yaş üstü', harf: 'Harfleri sırala: 6 yaş üstü', uzun: 'Uzun kelimeler: 8 yaş üstü' },
+      recycle: { iki: 'İki kutu: 4 yaş üstü', uc: 'Üç kutu: 5 yaş üstü', dort: 'Dört kutu: 7 yaş üstü' },
+      homes: { minik: 'İki ev: 2 yaş üstü', uclu: 'Üç ev: 3 yaş üstü', dortlu: 'Dört ev: 4 yaş üstü' },
+      molecule: { resim: 'Resme bak', formul: 'Formülü oku', buyuk: 'Büyük moleküller' },
+      float: { kolay: 'Bildik eşyalar: 4 yaş üstü', sasirtan: 'Şaşırtan eşyalar', uclu: 'Üçü birden' },
       train: { renk: 'Renkler: 4 yaş üstü', sekil: 'Şekiller', ikisi: 'Renk ve şekil', sayi: 'Sayılar: 6 yaş üstü' },
       sling: { kolay: 'Kolay: 5 yaş üstü', usta: 'Usta: 3 can' },
       xray: { serbest: 'Serbest: ailece eğlen', gorev: 'Görevli: 90 saniye' },
@@ -404,6 +415,36 @@ export default {
       steps: ['Sana uygun sürümü seç.', 'Parçayı elinle al, boş vagonun üstüne götür. Kamerasız oynarken sürükle ya da parçaya dokun.', 'İki vagon boşsa parçaya, sonra gideceği vagona dokun.', 'Sekiz tren var. Her birini yolcu et.'],
       tips: ['Sırayı yüksek sesle söyle: kırmızı, sarı, kırmızı… Sıradakini kulağın bulur.', 'Renk ve şekil sürümünde önce rengi, sonra şekli bul.', 'Sayılarda her vagonda ne kadar arttığına ya da azaldığına bak.', 'Takılırsan soru işareti doğru parçayı gösterir, ama puanı azaltır.'],
     },
+    float: {
+      name: 'Yüzer mi, batar mı?', how: 'Tahmin et, eşyayı suya bırak, ne olduğunu gör',
+      about: 'Ördek yüzer mi? Peki ya karpuz? Önce tahmin et: eşyayı havuzun “Yüzer” ya da “Batar” tarafına bırak. Doğrusunu su gösterir. Suya göre hafif olan yüzer, ağır olan batar. Bu yüzden kocaman bir kütük yüzer, küçücük bir para ise dibe iner.',
+      steps: ['Sana uygun sürümü seç.', 'Eşyayı elinle al, havuzun bir tarafının üstünde biraz bekle. Kamerasız oynarken sürükle ya da o tarafa dokun.', 'Mavi tabela “Yüzer”, mor tabela “Batar” demektir.', 'Sekiz tur var. Yanılsan da bir puan alırsın.'],
+      tips: ['Büyük olan hep batmaz: karpuz yüzer.', 'Hamur topu batar, aynı hamurdan yapılan tekne yüzer. Çünkü teknenin içi havayla doludur.', 'Soru işareti, eşyayı aynı büyüklükte bir su topuyla tartar. Su ağır gelirse eşya yüzer.', 'Evde bir büyüğünle bir kap suda dene: portakal kabuğuyla yüzer, soyulunca batar.'],
+    },
+    molecule: {
+      name: 'Molekül fabrikası', how: 'Atomları birleştir, siparişteki molekülü kur',
+      about: 'Fabrikaya sipariş geldi: su! Kartta molekülün adı ve formülü yazar. Kutulardan doğru atomları al, tezgâhtaki boş yerlerine tak. Her atomun kolu, kurabileceği bağ sayısı kadardır: hidrojen bir, oksijen iki, azot üç, karbon dört. Son atom takılınca molekül canlanır.',
+      steps: ['Sana uygun sürümü seç. İlk sürümde boş yerlerde harfler yazar.', 'Atomu elinle al, yerinin üstüne götür. Kamerasız oynarken sürükle ya da önce atoma, sonra yerine dokun.', 'Formüldeki küçük rakam, o atomdan kaç tane olduğunu söyler: H₂O’da iki hidrojen, bir oksijen vardır.', 'Sekiz sipariş var. Hepsini hazırla.'],
+      tips: ['Boş yere gelen çizgileri say: iki çizgi varsa oraya iki kollu atom, yani oksijen gelir.', 'Çift çizgi iki bağ, üç çizgi üç bağ demektir.', 'Önce ortadaki atomu, sonra hidrojenleri tak.', 'Takılırsan soru işareti sıradaki atomu gösterir, ama puanı azaltır.'],
+    },
+    homes: {
+      name: 'Hayvanı evine götür', how: 'Hayvanı tut, kendi evine bırak',
+      about: 'Hayvanlar evlerini arıyor! Köpek kulübesine, arı kovanına, örümcek ağına, penguen buzuna gitmek istiyor. Hayvanı elinle tut, evine götür. Doğru yere gelince sevinçle zıplar.',
+      steps: ['Sana uygun sürümü seç. İki evli sürümde evin içinde hayvanın gölgesi durur.', 'Hayvanı elinle al, evinin üstüne götür. Kamerasız oynarken parmağınla sürükle.', 'Yanlış eve götürürsen hayvan geri döner, yeniden dene.', 'Sekiz tur var. Bütün hayvanları evine kavuştur.'],
+      tips: ['Küçük çocuk bir büyüğünün kucağında oynayabilir: hayvanı birlikte taşıyın.', 'Oynarken hayvanların sesini çıkarın: köpek nasıl havlar, arı nasıl vızıldar?', '“Bu kimin evi?” diye sorun, çocuk adını söylesin.', 'Takılırsan soru işareti hayvanın evini gösterir.'],
+    },
+    recycle: {
+      name: 'Geri dönüşüm', how: 'Atığı tut, doğru kutuya at',
+      about: 'Banttan atıklar geliyor: gazete, kavanoz, muz kabuğu, konserve kutusu! Her birini elinle tut, doğru kutuya at. Kutular canlıdır: yaklaşınca kapağını açar, doğru atığı yer, yanlışı geri verir.',
+      steps: ['Sana uygun sürümü seç: iki, üç ya da dört kutu.', 'Atığı elinle al, kutunun üstüne götür. Kamerasız oynarken parmağınla sürükle.', 'Kutunun üstündeki resimlere ve yazıya bak. Yanlış kutu atığı geri verir, yeniden dene.', 'Üç postada on sekiz atık var. Her postada kutular değişir.'],
+      tips: ['İlk seferde doğru atarsan iki, sonradan bulursan bir puan alırsın.', 'Diş fırçası ve sünger ambalaj değildir, geri kalan çöpe gider.', 'Kutuların rengi ülkeden ülkeye, hatta şehirden şehre değişir. Evinizin yakınındaki kutulara birlikte bakın.', 'Takılırsan soru işareti doğru kutuyu gösterir.'],
+    },
+    words: {
+      name: 'Kelime kur', how: 'Harfleri diz, resmin adını yaz',
+      about: 'Kartta bir resim var, altında harfler karışık duruyor. Harfi elinle tut, doğru yerine koy. Son harf yerine gelince kelime zıplar, resim sevinir. Okumayı yeni öğrenenler de büyükler de oynar.',
+      steps: ['Sana uygun sürümü seç. İlk sürümde boş yerlerde harflerin gölgesi durur.', 'Resme bak ve adını söyle. İlk harfi bul, ilk yere koy.', 'Kamerasız oynarken harfe dokunman yeter, sıradaki yere gider. İstersen sürükle.', 'Sekiz kelime var. Son sürümde iki harf fazladır, onlara kanma.'],
+      tips: ['Kelimeyi yavaşça, ses ses söyle: hangi sesi duyuyorsun?', 'Hiç yanlış yapmadan yazarsan üç puan alırsın.', 'Biten kelimeyi birlikte yüksek sesle okuyun.', 'Takılırsan soru işareti sıradaki harfi gösterir.'],
+    },
     simon: {
       name: 'Renk hafızası', how: 'Yanan renkleri aynı sırayla tekrarla',
       about: 'Dört renk sırayla yanar, aynı sırayı ellerinle tekrarlarsın. Her turda diziye bir renk daha eklenir.',
@@ -471,6 +512,7 @@ export default {
 <p>Site, Cloudflare, Inc. (ABD) sunucularından yayınlanır. Cloudflare, güvenlik ve hata takibi için IP adresi ve tarayıcı türü gibi teknik kayıtları kısa süre tutabilir. Hukuki dayanağı sitenin güvenle çalışmasındaki meşru menfaattir (GDPR madde 6/1-f). Ayrıntılar: <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare gizlilik metni</a>.</p>
 <h2>Oyun sayacı</h2>
 <p>Hangi oyunların sevildiğini görmek için oynanan oyunları sayarız. Bir oyunu en az 5 saniye oynarsan site, sunucumuza oyunun adını, kaç tur ve kaç saniye oynandığını, kamerayla mı dokunarak mı ve televizyon sayfasında mı oynandığını gönderir. Sunucu, tarayıcının her istekte kendiliğinden gönderdiği tarayıcı türüne bakıp cihazı telefon, tablet, bilgisayar ya da televizyon olarak ayırır. Yalnızca günlük toplamlar saklanır, bunlar Cloudflare'de durur. IP adresini, tarayıcı türünü ya da seni tanıtacak bir numarayı kaydetmeyiz, bunun için çerez kullanmayız. Hukuki dayanağı siteyi geliştirmekteki meşru menfaattir (GDPR madde 6/1-f). Tarayıcın "Global Privacy Control" ya da "Do Not Track" sinyali gönderiyorsa oyunun sayılmaz.</p>
+<p>Bir videodan, reklamdan ya da tanıtım yazısından geldiysen adresin sonunda o bağlantının adı olabilir, örneğin <code>?k=tiktok</code>. O zaman hangi bağlantıdan kaç kez gelindiğini, kaçında oyuna başlandığını ve ne kadar oynandığını da günlük toplam olarak sayarız. Bu ad sitede gezerken yalnızca adreste taşınır, cihazına bir şey kaydedilmez. Aynı kurallar burada da geçerlidir.</p>
 <h2>Reklamlar</h2>
 {ads}
 <h2>Çocuklar</h2>

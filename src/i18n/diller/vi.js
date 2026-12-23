@@ -77,6 +77,11 @@ export default {
       xray: 'Kéo ngón tay để mở cửa sổ lên gia đình',
       hours: 'Nắm núm ở đầu kim và xoay đến đúng số',
       train: 'Chuyển mảnh còn thiếu vào toa trống',
+      float: 'Thả đồ vật vào bên “Nổi” hoặc “Chìm”',
+      molecule: 'Đưa nguyên tử đến chỗ trống, hoặc chạm vào nguyên tử rồi chạm vào chỗ trống',
+      homes: 'Kéo con vật về nhà của nó, hoặc chạm vào ngôi nhà',
+      recycle: 'Kéo rác vào thùng, hoặc chạm vào rác rồi chạm vào thùng',
+      words: 'Chạm vào chữ cái hoặc kéo vào chỗ của nó',
       simon: 'Chạm vào các màu theo đúng thứ tự',
       rps: 'Chạm vào búa, bao hoặc kéo',
       beat: 'Chạm vào vòng tròn khi bóng rơi tới',
@@ -106,12 +111,18 @@ export default {
     xrayParts: ['Ngón cái', 'Ngón trỏ', 'Ngón giữa', 'Ngón áp út', 'Ngón út', 'Cổ tay', 'Lòng bàn tay'], xrayOnly: 'Chỉ để thấy phần này trong cửa sổ: {part}', xrayHa: 'Ha ha ha!', xrayNote: 'Đây là hình vẽ, không phải ảnh X-quang thật',
     xrayTasks: { el: 'Đưa cả bàn tay vào cửa sổ', kafa: 'Đưa một cái đầu vào cửa sổ', gozler: 'Chỉ để thấy mắt, miệng ở ngoài', disler: 'Chỉ để thấy răng, mắt ở ngoài', agiz: 'Há miệng thật to trong cửa sổ', elkafa: 'Một cái đầu và một bàn tay trong cùng cửa sổ', kafalar: 'Hai cái đầu trong một cửa sổ', gulus: 'Mọi người cùng há miệng thật to trong cửa sổ' },
     xrayFacts: ['Mỗi bàn tay của bạn có 27 xương.', 'Ngón cái có 2 xương, mỗi ngón khác có 3 xương.', 'Cổ tay của bạn có 8 xương nhỏ.', 'Lòng bàn tay của bạn có 5 xương dài.', 'Hơn một nửa số xương của bạn nằm ở bàn tay và bàn chân.', 'Em bé có nhiều xương hơn người lớn. Khi lớn lên, một số xương dính liền lại.', 'Xương nhỏ nhất của bạn nằm trong tai.'],
-    minutes: '{n} phút', goal: 'Vào rồi!', hit: 'Bạn bị trúng rồi!', jump: 'Nhảy', duck: 'Cúi xuống', goRight: 'Sang phải', goLeft: 'Sang trái', punch: 'Đấm', kick: 'Đá',
+    minutes: '{n} phút', molecules: ['Hydro', 'Oxy', 'Nitơ', 'Nước', 'Cacbon đioxit', 'Amoniac', 'Metan', 'Hydro peroxit', 'Axetilen', 'Etilen', 'Etan', 'Urê', 'Axit cacbonic', 'Axit axetic', 'Propan'], floats: 'Nổi', sinks: 'Chìm', goal: 'Vào rồi!', hit: 'Bạn bị trúng rồi!', jump: 'Nhảy', duck: 'Cúi xuống', goRight: 'Sang phải', goLeft: 'Sang trái', punch: 'Đấm', kick: 'Đá',
+    bins: { paper: 'Giấy', plastic: 'Nhựa', metal: 'Kim loại', pack: 'Bao bì', mix: 'Giấy và bao bì', glass: 'Thủy tinh', bio: 'Thức ăn thừa', rest: 'Rác khác' },
     pullCorner: 'Nắm góc đỏ và kéo để tìm diện tích đúng', withAdult: 'Chơi cùng người lớn', makeArea: 'Tạo diện tích {n} ô', area: 'Diện tích {n}', edge: 'Chu vi {n}', sameEdge: 'Cùng chu vi, khác diện tích!',
     modes: 'Chơi thế nào đây?', version: 'Phiên bản: {name}', film: 'Chơi và quay video', filmEnd: 'Kết thúc và chia sẻ video', bothHands: 'Đưa cả hai tay ra để cầm nhạc cụ', otherHand: 'Đưa cả tay kia ra nữa', tuneDone: 'Hoan hô, chơi lại nếu bạn muốn', perfect: 'Hoàn hảo', good: 'Tốt',
     songs: { jingle: 'Jingle Bells', nese: 'Khúc hoan ca', yildiz: 'Twinkle, Twinkle, Little Star', saints: 'When the Saints', elise: 'Für Elise', turk: 'Hành khúc Thổ Nhĩ Kỳ', cancan: 'Can-can', jacques: 'Frère Jacques' },
     alphabet: 'AĂÂBCDĐEÊGHIKLMNOÔƠPQRSTUƯVXY',
     versions: {
+      words: { golge: 'Chữ có bóng: từ 5 tuổi', harf: 'Xếp chữ cái: từ 6 tuổi', uzun: 'Từ dài: từ 8 tuổi' },
+      recycle: { iki: 'Hai thùng: từ 4 tuổi', uc: 'Ba thùng: từ 5 tuổi', dort: 'Bốn thùng: từ 7 tuổi' },
+      homes: { minik: 'Hai nhà: từ 2 tuổi', uclu: 'Ba nhà: từ 3 tuổi', dortlu: 'Bốn nhà: từ 4 tuổi' },
+      molecule: { resim: 'Nhìn hình', formul: 'Đọc công thức', buyuk: 'Phân tử lớn' },
+      float: { kolay: 'Đồ vật quen thuộc: từ 4 tuổi', sasirtan: 'Đồ vật bất ngờ', uclu: 'Ba món cùng lúc' },
       train: { renk: 'Màu sắc: từ 4 tuổi', sekil: 'Hình dạng', ikisi: 'Màu và hình', sayi: 'Số: từ 6 tuổi' },
       sling: { kolay: 'Dễ: từ 5 tuổi', usta: 'Cao thủ: 3 mạng' },
       xray: { serbest: 'Tự do: cả nhà cùng vui', gorev: 'Nhiệm vụ: 90 giây' },
@@ -402,6 +413,36 @@ export default {
       steps: ['Chọn kiểu chơi hợp với bạn.', 'Dùng tay lấy một mảnh và đưa đến phía trên toa trống. Khi không dùng camera, hãy kéo hoặc chạm vào mảnh đó.', 'Nếu có hai toa trống, hãy chạm vào mảnh rồi chạm vào toa của nó.', 'Có tám đoàn tàu. Hãy tiễn tất cả lên đường.'],
       tips: ['Hãy đọc to quy luật: đỏ, vàng, đỏ… Tai bạn sẽ tìm ra màu tiếp theo.', 'Ở kiểu màu và hình, hãy tìm màu trước rồi đến hình.', 'Với các số, hãy xem mỗi toa tăng hay giảm bao nhiêu.', 'Nếu bí, dấu hỏi sẽ chỉ mảnh đúng, nhưng bạn bị bớt điểm.'],
     },
+    float: {
+      name: 'Nổi hay chìm?', how: 'Hãy đoán, thả đồ vật xuống nước và xem điều gì xảy ra',
+      about: 'Con vịt có nổi không? Còn quả dưa hấu thì sao? Hãy đoán trước: thả đồ vật vào bên “Nổi” hoặc bên “Chìm” của bể nước. Nước sẽ cho câu trả lời. Vật nhẹ so với kích thước của nó thì nổi, vật nặng so với kích thước của nó thì chìm. Vì thế khúc gỗ lớn nổi, còn đồng xu bé xíu lại chìm xuống đáy.',
+      steps: ['Chọn kiểu chơi hợp với bạn.', 'Dùng tay lấy đồ vật và giữ một chút phía trên một bên bể. Khi không dùng camera, hãy kéo hoặc chạm vào bên đó.', 'Bảng xanh nghĩa là “Nổi”, bảng tím nghĩa là “Chìm”.', 'Có tám lượt. Đoán sai bạn vẫn được một điểm.'],
+      tips: ['Vật to không phải lúc nào cũng chìm: quả dưa hấu nổi.', 'Viên đất nặn thì chìm, nhưng chiếc thuyền làm từ chính đất nặn đó lại nổi, vì trong thuyền có không khí.', 'Dấu hỏi cân đồ vật với một quả cầu nước cùng kích thước. Nếu nước nặng hơn, đồ vật sẽ nổi.', 'Hãy thử ở nhà cùng người lớn với một chậu nước: quả cam còn vỏ thì nổi, bóc vỏ thì chìm.'],
+    },
+    molecule: {
+      name: 'Nhà máy phân tử', how: 'Ghép các nguyên tử để tạo phân tử theo đơn hàng',
+      about: 'Có đơn hàng mới: nước! Tấm thẻ ghi tên và công thức của phân tử. Hãy lấy đúng nguyên tử từ các hộp và đặt vào chỗ trống trên bàn. Mỗi nguyên tử có số cánh tay bằng số liên kết mà nó tạo được: hydro một, oxy hai, nitơ ba, cacbon bốn. Khi đặt xong nguyên tử cuối cùng, phân tử sẽ chuyển động.',
+      steps: ['Chọn kiểu chơi hợp với bạn. Ở kiểu đầu tiên, các chỗ trống có ghi chữ.', 'Dùng tay lấy một nguyên tử và đưa đến phía trên chỗ của nó. Khi không dùng camera, hãy kéo, hoặc chạm vào nguyên tử rồi chạm vào chỗ trống.', 'Số nhỏ trong công thức cho biết có bao nhiêu nguyên tử loại đó: H₂O có hai hydro và một oxy.', 'Có tám đơn hàng. Hãy hoàn thành tất cả.'],
+      tips: ['Hãy đếm số vạch nối đến chỗ trống: hai vạch cần nguyên tử có hai cánh tay, đó là oxy.', 'Vạch đôi là hai liên kết, vạch ba là ba liên kết.', 'Đặt nguyên tử ở giữa trước, rồi đến các hydro.', 'Nếu bí, dấu hỏi sẽ chỉ nguyên tử tiếp theo, nhưng bạn bị bớt điểm.'],
+    },
+    homes: {
+      name: 'Đưa con vật về nhà', how: 'Cầm con vật và đặt vào đúng nhà của nó',
+      about: 'Các con vật đang tìm nhà! Chó muốn về cũi, ong muốn về tổ, nhện muốn về mạng và chim cánh cụt muốn về tảng băng. Hãy dùng tay cầm con vật và đưa nó về nhà. Đến đúng chỗ, nó sẽ nhảy lên vui sướng.',
+      steps: ['Chọn kiểu chơi hợp với bạn. Ở kiểu hai nhà, trong nhà có bóng của con vật.', 'Dùng tay cầm con vật và đưa đến phía trên nhà của nó. Khi không dùng camera, hãy kéo bằng ngón tay.', 'Nếu đưa nhầm nhà, con vật sẽ quay lại và bạn thử lại.', 'Có tám lượt. Hãy đưa tất cả các con vật về nhà.'],
+      tips: ['Bé nhỏ có thể ngồi trong lòng người lớn để chơi: hãy cùng nhau đưa con vật đi.', 'Hãy bắt chước tiếng con vật khi chơi: chó sủa thế nào, ong kêu thế nào?', 'Hãy hỏi “Đây là nhà của ai?” và để bé nói tên con vật.', 'Nếu bí, dấu hỏi sẽ chỉ nơi ở của con vật.'],
+    },
+    recycle: {
+      name: 'Phân loại rác', how: 'Cầm rác và bỏ vào đúng thùng',
+      about: 'Rác đang chạy tới trên băng chuyền: tờ báo, lọ thủy tinh, vỏ chuối, hộp thiếc! Hãy dùng tay cầm từng món và bỏ vào đúng thùng. Các thùng rác biết cử động: đến gần thì chúng mở nắp, ăn rác đúng loại và trả lại rác sai.',
+      steps: ['Chọn kiểu chơi hợp với bạn: hai, ba hoặc bốn thùng.', 'Dùng tay cầm rác và đưa đến phía trên thùng. Khi không dùng camera, hãy kéo bằng ngón tay.', 'Hãy nhìn hình và chữ trên thùng. Thùng sai sẽ trả lại rác và bạn thử lại.', 'Có mười tám món rác trong ba lượt. Mỗi lượt các thùng lại thay đổi.'],
+      tips: ['Đúng ngay lần đầu được hai điểm, tìm ra sau được một điểm.', 'Bàn chải đánh răng và miếng bọt biển không phải bao bì, nên bỏ vào thùng rác khác.', 'Màu thùng rác khác nhau tùy nước và tùy cả thành phố. Hãy cùng nhau xem các thùng rác gần nhà.', 'Nếu bí, dấu hỏi sẽ chỉ đúng thùng.'],
+    },
+    words: {
+      name: 'Ghép chữ thành từ', how: 'Xếp các chữ cái để viết tên của hình',
+      about: 'Trên thẻ có một hình, bên dưới là các chữ cái lộn xộn. Hãy dùng tay cầm chữ cái và đặt vào đúng chỗ. Khi đặt xong chữ cuối cùng, từ sẽ nhảy lên và hình sẽ ăn mừng. Dành cho bé mới tập đọc và cả các bạn lớn hơn.',
+      steps: ['Chọn kiểu chơi hợp với bạn. Ở kiểu đầu tiên, chỗ trống có bóng của chữ cái.', 'Nhìn hình và nói tên của nó. Tìm chữ đầu tiên và đặt vào chỗ đầu tiên.', 'Khi không dùng camera, chỉ cần chạm vào chữ cái, nó sẽ vào chỗ tiếp theo. Bạn cũng có thể kéo.', 'Có tám từ. Ở kiểu cuối cùng có hai chữ cái thừa, đừng để bị lừa.'],
+      tips: ['Hãy nói từ thật chậm, từng âm một: bạn nghe thấy gì?', 'Viết không sai lần nào sẽ được ba điểm.', 'Hãy cùng nhau đọc to từ vừa ghép xong.', 'Nếu bí, dấu hỏi sẽ chỉ chữ cái tiếp theo.'],
+    },
     simon: {
       name: 'Nhớ màu sắc', how: 'Lặp lại các màu theo đúng thứ tự',
       about: 'Bốn màu lần lượt sáng lên và bạn lặp lại thứ tự bằng tay. Mỗi vòng thêm một màu.',
@@ -468,6 +509,7 @@ export default {
 <p>Trang được phân phối bởi Cloudflare, Inc. (Hoa Kỳ). Để bảo mật và khắc phục sự cố, Cloudflare có thể giữ các bản ghi kỹ thuật như địa chỉ IP và loại trình duyệt trong thời gian ngắn. Cơ sở pháp lý là lợi ích chính đáng của chúng tôi trong việc vận hành trang an toàn (Điều 6(1)(f) GDPR). Chi tiết: <a href="https://www.cloudflare.com/privacypolicy/">chính sách quyền riêng tư của Cloudflare</a>.</p>
 <h2>Bộ đếm lượt chơi</h2>
 <p>Chúng tôi đếm số lượt chơi để biết trò nào được yêu thích. Nếu bạn chơi một trò ít nhất 5 giây, trang web gửi đến máy chủ của chúng tôi tên trò chơi, số lượt và số giây đã chơi, bạn chơi bằng camera hay bằng cách chạm, và có chơi trên trang dành cho TV hay không. Dựa vào loại trình duyệt mà trình duyệt của bạn tự gửi trong mỗi yêu cầu, máy chủ biết đó là điện thoại, máy tính bảng, máy tính hay TV. Chúng tôi chỉ lưu tổng số theo ngày, đặt tại Cloudflare. Chúng tôi không lưu địa chỉ IP, loại trình duyệt hay bất kỳ mã số nào nhận ra bạn, và không dùng cookie cho việc này. Cơ sở pháp lý là lợi ích chính đáng của chúng tôi trong việc cải thiện trang web (Điều 6(1)(f) GDPR). Nếu trình duyệt của bạn gửi tín hiệu “Global Privacy Control” hoặc “Do Not Track”, lượt chơi của bạn không được đếm.</p>
+<p>Nếu bạn đến từ một video, quảng cáo hoặc bài viết về chúng tôi, cuối địa chỉ có thể có tên của liên kết đó, ví dụ <code>?k=tiktok</code>. Khi đó, chúng tôi cũng đếm tổng số theo ngày: bao nhiêu lần có người đến qua liên kết này, bao nhiêu lần một trò chơi được bắt đầu và đã chơi bao lâu. Khi bạn xem các trang khác, tên này chỉ nằm trong địa chỉ và không có gì được lưu trên thiết bị của bạn. Các quy tắc ở trên cũng được áp dụng.</p>
 <h2>Quảng cáo</h2>
 {ads}
 <h2>Trẻ em</h2>

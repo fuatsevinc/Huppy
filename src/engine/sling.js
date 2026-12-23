@@ -6,7 +6,8 @@ import { GAMES, Game, SPRITES, sprite } from './games.js';
 import { World, box, disc } from './physics.js';
 import { T } from '../i18n/oyun.js';
 const TAU = Math.PI * 2, INK = '#1c1430', clamp = (v, a, b) => Math.min(b, Math.max(a, v)), STEP = 1 / 120, WIDE = 13;
-export const REST = { x: 3, y: -2.15 }, PULL = 1.9, FAST = 13.5, R = .36;
+export const REST = { x: 4.4, y: -2.15 }, PULL = 1.9, FAST = 13.5, R = .36;
+// Sapan soldan uzakta durur: geri çekilen el ekrandan ve kameradan taşmasın.
 // Robotlar: n düz uçar, u havada üçe bölünür, r havada hızlanır.
 const BOTS = { n: { art: 'topbot1', c: '#19c3c9' }, u: { art: 'topbot2', c: '#9a4bf2' }, r: { art: 'topbot3', c: '#ff7a1c' } };
 const PAINT = ['#ff4d6a', '#2f86ff', '#ffc21f', '#2bbf62', '#a259ff', '#ff8a2a'];
@@ -56,7 +57,7 @@ export function advance(w, dt) {
 
 Object.assign(Game.prototype, {
   // Dik ekranda kenar boşlukları kırpılır, kuleler büyür.
-  slingView() { const { W, H } = this, tall = H > W, s = tall ? W / 12 : Math.min(W / WIDE, H / 7.2), x = tall ? -s * .65 : (W - WIDE * s) / 2, y = tall ? H * .74 : H * .875; return { s, x, y, px: p => ({ x: x + p.x * s, y: y + p.y * s }) }; },
+  slingView() { const { W, H } = this, tall = H > W, s = tall ? W / 12.5 : Math.min(W / WIDE, H / 7.2), x = tall ? -s * .15 : (W - WIDE * s) / 2, y = tall ? H * .74 : H * .875; return { s, x, y, px: p => ({ x: x + p.x * s, y: y + p.y * s }) }; },
   slingLoad(at, tries = 0) {
     const k = PLAN[this.mode.id][at], L = LEVELS[k], old = this.sling_; if (tries) this.score = old.base;
     // Kolayda her yeni denemede bir robot fazladan gelir.
@@ -124,7 +125,7 @@ Object.assign(Game.prototype, {
     if (this.touch) for (const [c, y, f] of [['#278a4c', .9, 0], ['#1f7541', 2, 2], ['#186236', 3.3, 4]]) { x.fillStyle = c; x.beginPath(); x.moveTo(L, deep); for (let u = L; u < L + Wd + .4; u += .4) x.lineTo(u, y + .22 * Math.sin(u * .9 + f)); x.lineTo(L + Wd, deep); x.fill(); }
     x.globalAlpha = this.touch ? 1 : .8; x.fillStyle = '#56d07c'; x.fillRect(L, 0, Wd, .16); x.globalAlpha = 1; x.strokeStyle = INK; x.lineWidth = .05; x.beginPath(); x.moveTo(L, 0); x.lineTo(L + Wd, 0); x.stroke();
     // Bekleyen robotlar sapanın arkasında sıraya girer.
-    const wait = S.phase === 'nişan' ? S.queue.slice(1) : S.queue; wait.forEach((k, i) => this.slingBot(x, k, 2.05 - i * .62, -.29 - Math.abs(Math.sin(t * 2.4 + i * 1.3)) * .07, .28));
+    const wait = S.phase === 'nişan' ? S.queue.slice(1) : S.queue; wait.forEach((k, i) => this.slingBot(x, k, REST.x - .95 - i * .62, -.29 - Math.abs(Math.sin(t * 2.4 + i * 1.3)) * .07, .28));
     for (const b of S.w.bodies) if (b.type === 'kutu') {
       const w = b.hw * 2, h = b.hh * 2, r = Math.min(.09, Math.min(w, h) * .25), m = Math.min(w, h) * .2; x.save(); x.translate(b.x, b.y); x.rotate(b.a); x.beginPath(); x.roundRect(-b.hw + .02, -b.hh + .02, w - .04, h - .04, r); fin(b.c); x.beginPath(); x.roundRect(-b.hw + m, -b.hh + m, w - 2 * m, h - 2 * m, r * .7); x.fillStyle = '#ffffff30'; x.fill(); x.strokeStyle = '#ffffff70'; x.lineWidth = .045; x.beginPath(); x.moveTo(-b.hw + .1, -b.hh + .075); x.lineTo(b.hw - .1, -b.hh + .075); x.stroke(); x.fillStyle = '#1c143026'; x.fillRect(-b.hw + .05, b.hh - .1, w - .1, .06); x.restore();
     } else if (b.type === 'yıldız') this.slingStar(x, b.x, b.y, b.r, b.a, t);

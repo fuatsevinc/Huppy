@@ -77,6 +77,11 @@ export default {
       xray: 'Arraste o dedo e abra uma janela sobre a família',
       hours: 'Segure o botão do ponteiro e gire até o número certo',
       train: 'Leve a peça que falta para o vagão vazio',
+      float: 'Solte o objeto no lado “Flutua” ou “Afunda”',
+      molecule: 'Leve o átomo ao lugar vazio, ou toque no átomo e depois no lugar',
+      homes: 'Arraste o animal até a casa dele ou toque na casa',
+      recycle: 'Arraste o lixo até a lixeira ou toque no lixo e depois na lixeira',
+      words: 'Toque em uma letra ou arraste até o lugar dela',
       simon: 'Toque nas cores na mesma ordem',
       rps: 'Toque em pedra, papel ou tesoura',
       beat: 'Toque no anel quando a bola chegar',
@@ -106,12 +111,18 @@ export default {
     xrayParts: ['Polegar', 'Indicador', 'Dedo médio', 'Anelar', 'Mindinho', 'Pulso', 'Palma'], xrayOnly: 'Mostre só isto na janela: {part}', xrayHa: 'Ha ha ha!', xrayNote: 'É um desenho, não um raio X de verdade',
     xrayTasks: { el: 'Coloque uma mão inteira na janela', kafa: 'Coloque uma cabeça na janela', gozler: 'Mostre só os olhos, com a boca para fora', disler: 'Mostre só os dentes, com os olhos para fora', agiz: 'Abra bem a boca dentro da janela', elkafa: 'Uma cabeça e uma mão na mesma janela', kafalar: 'Duas cabeças em uma janela só', gulus: 'Todos com a boca bem aberta em uma janela' },
     xrayFacts: ['Sua mão tem 27 ossos.', 'Seu polegar tem 2 ossos, cada um dos outros dedos tem 3.', 'Seu pulso tem 8 ossos pequenos.', 'Sua palma tem 5 ossos longos.', 'Mais da metade dos seus ossos está nas mãos e nos pés.', 'Os bebês têm mais ossos que os adultos. Alguns se juntam quando eles crescem.', 'Seu menor osso fica dentro do ouvido.'],
-    minutes: '{n} min', goal: 'Gol!', hit: 'Bateu!', jump: 'Pule', duck: 'Abaixe', goRight: 'Para a direita', goLeft: 'Para a esquerda', punch: 'Soco', kick: 'Chute',
+    minutes: '{n} min', molecules: ['Hidrogênio', 'Oxigênio', 'Nitrogênio', 'Água', 'Dióxido de carbono', 'Amônia', 'Metano', 'Peróxido de hidrogênio', 'Acetileno', 'Etileno', 'Etano', 'Ureia', 'Ácido carbônico', 'Ácido acético', 'Propano'], floats: 'Flutua', sinks: 'Afunda', goal: 'Gol!', hit: 'Bateu!', jump: 'Pule', duck: 'Abaixe', goRight: 'Para a direita', goLeft: 'Para a esquerda', punch: 'Soco', kick: 'Chute',
+    bins: { paper: 'Papel', plastic: 'Plástico', metal: 'Metal', pack: 'Embalagens', mix: 'Papel e embalagens', glass: 'Vidro', bio: 'Restos de comida', rest: 'Outros' },
     pullCorner: 'Segure o canto vermelho e puxe até achar a área', withAdult: 'Brinque com um adulto', makeArea: 'Faça uma área de {n} quadrados', area: 'Área {n}', edge: 'Perímetro {n}', sameEdge: 'Mesmo perímetro, área diferente!',
     modes: 'Como você quer jogar?', version: 'Versão: {name}', film: 'Jogar e filmar', filmEnd: 'Terminar e compartilhar', bothHands: 'Mostre as duas mãos para segurar o instrumento', otherHand: 'Mostre a outra mão também', tuneDone: 'Bravo, pode tocar de novo', perfect: 'Perfeito', good: 'Bom',
     songs: { jingle: 'Jingle Bells', nese: 'Ode à Alegria', yildiz: 'Brilha, brilha, estrelinha', saints: 'When the Saints', elise: 'Für Elise', turk: 'Marcha turca', cancan: 'Cancã', jacques: 'Frère Jacques' },
     alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
     versions: {
+      words: { golge: 'Letras com sombra: a partir de 5', harf: 'Ordene as letras: a partir de 6', uzun: 'Palavras longas: a partir de 8' },
+      recycle: { iki: 'Duas lixeiras: a partir de 4', uc: 'Três lixeiras: a partir de 5', dort: 'Quatro lixeiras: a partir de 7' },
+      homes: { minik: 'Duas casas: a partir de 2', uclu: 'Três casas: a partir de 3', dortlu: 'Quatro casas: a partir de 4' },
+      molecule: { resim: 'Olhe o desenho', formul: 'Leia a fórmula', buyuk: 'Moléculas grandes' },
+      float: { kolay: 'Coisas conhecidas: a partir de 4', sasirtan: 'Coisas surpreendentes', uclu: 'Três de uma vez' },
       train: { renk: 'Cores: a partir de 4', sekil: 'Formas', ikisi: 'Cor e forma', sayi: 'Números: a partir de 6' },
       sling: { kolay: 'Fácil: a partir de 5', usta: 'Mestre: 3 vidas' },
       xray: { serbest: 'Livre: diversão para todos', gorev: 'Com missões: 90 segundos' },
@@ -402,6 +413,36 @@ export default {
       steps: ['Escolha a versão que combina com você.', 'Pegue uma peça com a mão e leve até o vagão vazio. Sem câmera, arraste ou toque nela.', 'Se houver dois vagões vazios, toque na peça e depois no vagão dela.', 'São oito trens. Faça todos partirem.'],
       tips: ['Diga a sequência em voz alta: vermelho, amarelo, vermelho… Seu ouvido acha a próxima.', 'Em cor e forma, descubra primeiro a cor e depois a forma.', 'Nos números, veja quanto aumenta ou diminui em cada vagão.', 'Se travar, o ponto de interrogação mostra a peça certa, mas custa pontos.'],
     },
+    float: {
+      name: 'Flutua ou afunda?', how: 'Adivinhe, solte o objeto na água e veja o que acontece',
+      about: 'O pato flutua? E a melancia? Primeiro adivinhe: solte o objeto no lado “Flutua” ou no lado “Afunda” da piscina. A água dá a resposta. O que é leve para o seu tamanho flutua, e o que é pesado para o seu tamanho afunda. Por isso um tronco grande flutua e uma moedinha vai para o fundo.',
+      steps: ['Escolha a versão que combina com você.', 'Pegue o objeto com a mão e segure um instante sobre um lado da piscina. Sem câmera, arraste ou toque nesse lado.', 'A placa azul quer dizer “Flutua” e a roxa, “Afunda”.', 'São oito rodadas. Mesmo errando, você ganha um ponto.'],
+      tips: ['Coisa grande nem sempre afunda: a melancia flutua.', 'Uma bola de massinha afunda, mas um barco feito da mesma massinha flutua, porque está cheio de ar.', 'O ponto de interrogação pesa o objeto com uma bola de água do mesmo tamanho. Se a água for mais pesada, o objeto flutua.', 'Experimente em casa com um adulto e uma tigela de água: a laranja flutua com casca e afunda sem ela.'],
+    },
+    molecule: {
+      name: 'Fábrica de moléculas', how: 'Junte os átomos e monte a molécula do pedido',
+      about: 'Chegou um pedido: água! O cartão mostra o nome e a fórmula da molécula. Pegue os átomos certos nas caixas e coloque nos lugares vazios da bancada. Cada átomo tem tantos braços quantas ligações pode fazer: o hidrogênio um, o oxigênio dois, o nitrogênio três e o carbono quatro. Quando o último átomo entra no lugar, a molécula ganha vida.',
+      steps: ['Escolha a versão que combina com você. Na primeira, os lugares vazios têm letras.', 'Pegue um átomo com a mão e leve até o lugar dele. Sem câmera, arraste, ou toque no átomo e depois no lugar.', 'O número pequeno da fórmula diz quantos átomos daquele tipo existem: H₂O tem dois hidrogênios e um oxigênio.', 'São oito pedidos. Prepare todos.'],
+      tips: ['Conte os traços que chegam a um lugar vazio: dois traços pedem um átomo com dois braços, o oxigênio.', 'Um traço duplo são duas ligações e um triplo, três.', 'Coloque primeiro o átomo do meio e depois os hidrogênios.', 'Se travar, o ponto de interrogação mostra o próximo átomo, mas custa pontos.'],
+    },
+    homes: {
+      name: 'Leve o animal para casa', how: 'Pegue o animal e coloque na casa dele',
+      about: 'Os animais estão procurando suas casas! O cachorro quer a casinha, a abelha a colmeia, a aranha a teia e o pinguim o gelo. Pegue o animal com a mão e leve para casa. No lugar certo, ele pula de alegria.',
+      steps: ['Escolha a versão que combina com você. Com duas casas, a sombra do animal aparece na casa dele.', 'Pegue o animal com a mão e leve até a casa dele. Sem câmera, arraste com o dedo.', 'Se levar para a casa errada, o animal volta e você tenta de novo.', 'São oito rodadas. Leve todos os animais para casa.'],
+      tips: ['Uma criança pequena pode jogar no colo de um adulto: levem o animal juntos.', 'Imitem os sons enquanto jogam: como o cachorro late, como a abelha zumbe?', 'Perguntem “De quem é esta casa?” e deixem a criança dizer o nome.', 'Se travar, o ponto de interrogação mostra onde o animal mora.'],
+    },
+    recycle: {
+      name: 'Reciclagem', how: 'Pegue o lixo e jogue na lixeira certa',
+      about: 'O lixo chega pela esteira: um jornal, um pote de vidro, uma casca de banana, uma lata de conserva! Pegue cada um com a mão e jogue na lixeira certa. As lixeiras têm vida: abrem a tampa quando você chega perto, comem o lixo certo e devolvem o errado.',
+      steps: ['Escolha a versão que combina com você: duas, três ou quatro lixeiras.', 'Pegue o lixo com a mão e leve até a lixeira. Sem câmera, arraste com o dedo.', 'Olhe os desenhos e a palavra na lixeira. A lixeira errada devolve o lixo e você tenta de novo.', 'São dezoito itens em três turnos. A cada turno as lixeiras mudam.'],
+      tips: ['Acertando de primeira você ganha dois pontos; achando depois, um ponto.', 'Escova de dentes e esponja não são embalagens: vão com o resto.', 'As cores das lixeiras mudam de um país para outro e até de uma cidade para outra. Olhem juntos as lixeiras perto de casa.', 'Se travar, o ponto de interrogação mostra a lixeira certa.'],
+    },
+    words: {
+      name: 'Monte a palavra', how: 'Ordene as letras e escreva o nome da figura',
+      about: 'No cartão há uma figura e embaixo as letras estão misturadas. Pegue uma letra com a mão e coloque no lugar certo. Com a última letra, a palavra pula e a figura comemora. Para quem está começando a ler e também para os maiores.',
+      steps: ['Escolha a versão que combina com você. Na primeira, a sombra das letras aparece nos lugares vazios.', 'Olhe a figura e diga o nome dela. Ache a primeira letra e coloque no primeiro lugar.', 'Sem câmera, basta tocar em uma letra: ela vai para o próximo lugar. Você também pode arrastar.', 'São oito palavras. Na última versão há duas letras a mais, não se deixe enganar.'],
+      tips: ['Diga a palavra devagar, som por som: o que você ouve?', 'Escrevendo sem erro você ganha três pontos.', 'Leiam juntos em voz alta a palavra pronta.', 'Se travar, o ponto de interrogação mostra a próxima letra.'],
+    },
     simon: {
       name: 'Memória das cores', how: 'Repita as cores na mesma ordem',
       about: 'Quatro cores acendem uma após a outra e você repete a ordem com as mãos. A cada rodada entra mais uma cor.',
@@ -468,6 +509,7 @@ export default {
 <p>O site é publicado pelos servidores da Cloudflare, Inc. (EUA). Por segurança e para encontrar erros, a Cloudflare pode guardar por pouco tempo dados técnicos como endereço IP e tipo de navegador. A base legal é nosso interesse legítimo no funcionamento seguro do site (art. 6.º, n.º 1, alínea f do RGPD). Detalhes: <a href="https://www.cloudflare.com/privacypolicy/">política de privacidade da Cloudflare</a>.</p>
 <h2>Contador de partidas</h2>
 <p>Contamos as partidas para saber de quais jogos as pessoas mais gostam. Se você joga por pelo menos 5 segundos, o site envia ao nosso servidor o nome do jogo, o número de partidas e de segundos, se você jogou com a câmera ou pelo toque e se foi na página para TV. Pelo tipo de navegador que o seu navegador envia sozinho em cada solicitação, o servidor identifica se é celular, tablet, computador ou TV. Só guardamos totais por dia, na Cloudflare. Não guardamos seu endereço IP, seu tipo de navegador nem um número que identifique você, e não usamos cookies para isso. A base legal é o nosso interesse legítimo em melhorar o site (art. 6(1)(f) do GDPR). Se o seu navegador envia o sinal “Global Privacy Control” ou “Do Not Track”, sua partida não é contada.</p>
+<p>Se você chegar por um vídeo, um anúncio ou um artigo sobre nós, o endereço pode terminar com o nome desse link, por exemplo <code>?k=tiktok</code>. Nesse caso, também contamos, como totais por dia, quantas vezes as pessoas vieram por esse link, quantas vezes um jogo foi iniciado e quanto se jogou. Enquanto você navega pelo site, o nome fica apenas no endereço e nada é salvo no seu aparelho. Valem as mesmas regras acima.</p>
 <h2>Anúncios</h2>
 {ads}
 <h2>Crianças</h2>

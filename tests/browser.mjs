@@ -58,6 +58,12 @@ const jobs = {
     await p.goto(URL_ + '/de/oyun/kaleci/'); await start(p); await p.waitForFunction(t => window.__app.game.ask === t, texts('de').play.bodyFront);
     await p.click('#games'); assert.equal(await p.textContent('#g-pop b'), texts('de').games.pop.name); await p.click('#g-pop'); await p.waitForFunction(() => window.__app.game.id === 'pop'); await p.click('#exit'); await p.waitForURL('**/de/oyun/balon-patlat/');
   },
+  async 'kaynak adı adreste taşınır, cihazda saklanmaz'() {
+    const p = await open('/tr/?k=tiktok'); await p.waitForURL('**/tr/?k=tiktok.2'); await p.click('nav a[href*="nasil-calisir"]'); await p.waitForURL('**/tr/nasil-calisir/?k=tiktok.2');
+    await p.goto(URL_ + '/tr/oyun/balon-patlat/?k=tiktok.2'); await p.click('#go2'); await p.waitForURL('**/balon-patlat/?k=tiktok.3', { timeout: 40000 });
+    assert.deepEqual(await p.evaluate(() => [localStorage.length, sessionStorage.length, document.cookie]), [0, 0, '']); assert.deepEqual(p.outside, []);
+    await p.goto(URL_ + '/tr/?k=bilinmeyen'); await p.click('nav a[href*="nasil-calisir"]'); await p.waitForURL('**/tr/nasil-calisir/'); await p.context().close();
+  },
   async 'uzun dillerde sayfa yana taşmaz'() {
     const bad = [];
     await Promise.all([320, 390, 600, 768, 1440].map(async width => {
@@ -150,7 +156,7 @@ const jobs = {
       await p.waitForFunction(() => window.__app.game.items.some(i => i.y < window.__app.H * .8), null, { timeout: 20000 });
       for (let i = 0; i < 12 && !(await p.evaluate(() => window.__app.game.score)); i++) { const b = await p.evaluate(() => { const g = window.__app.game, r = document.getElementById('out').getBoundingClientRect(), i = g.items.toSorted((a, b) => a.y - b.y)[0]; return i && { x: r.left + i.x / g.W * r.width, y: r.top + i.y / g.H * r.height }; }); if (b) await hit(b.x, b.y); await p.waitForTimeout(120); }
       assert.ok(await p.evaluate(() => window.__app.game.score > 0), name + ': balon patlamadı');
-      for (const id of ['sketch', 'aim', 'quiz', 'trace', 'seek', 'pairs', 'row', 'hockey', 'color', 'rooms', 'count', 'circuit', 'differ', 'beam', 'scale', 'pizza', 'hours', 'train', 'sling', 'xray', 'catch', 'slice', 'ball', 'mole', 'pong', 'simon', 'rps', 'beat', 'drums', 'piano', 'wave', 'kick', 'keeper', 'dodge', 'fight', 'slime']) { await p.evaluate(i => { window.__app.play(i); window.__app.game.wait = 0; }, id); await p.mouse.move(200, 420); await p.keyboard.down('ArrowRight'); await p.waitForTimeout(700); await p.keyboard.up('ArrowRight'); await hit(230, 400); await p.waitForTimeout(500); await shot(p, `dokun-${id}-${name}`); }
+      for (const id of ['sketch', 'aim', 'quiz', 'trace', 'seek', 'pairs', 'row', 'hockey', 'color', 'rooms', 'count', 'circuit', 'differ', 'beam', 'scale', 'pizza', 'hours', 'train', 'float', 'molecule', 'homes', 'recycle', 'words', 'sling', 'xray', 'catch', 'slice', 'ball', 'mole', 'pong', 'simon', 'rps', 'beat', 'drums', 'piano', 'wave', 'kick', 'keeper', 'dodge', 'fight', 'slime']) { await p.evaluate(i => { window.__app.play(i); window.__app.game.wait = 0; }, id); await p.mouse.move(200, 420); await p.keyboard.down('ArrowRight'); await p.waitForTimeout(700); await p.keyboard.up('ArrowRight'); await hit(230, 400); await p.waitForTimeout(500); await shot(p, `dokun-${id}-${name}`); }
       // Elde tutulan çalgılar, poz ve boyama.
       const spot = f => p.evaluate(f => { const q = Function('a', 'return ' + f)(window.__app), r = document.getElementById('out').getBoundingClientRect(); return [r.left + q.x / window.__app.W * r.width, r.top + q.y / window.__app.H * r.height]; }, f), hold = async (from, to) => { await p.mouse.move(...from); await p.mouse.down(); await settle(p, 250); if (to) await p.mouse.move(...to, { steps: 4 }); await settle(p, 250); };
       for (const id of ['sax', 'trumpet', 'guitar', 'violin']) { await p.click('#games'); await p.click('#g-' + id); await p.click('#modes button >> nth=0'); await p.waitForFunction(() => window.__app.game.view.stage && window.__app.game.held?.A, null, { timeout: 20000 }); await hold(await spot('a.game.touchKeys()[1]')); assert.ok(await p.evaluate(() => { const g = window.__app.game; return g.padsOn[1] && (g.playing != null || g.buzz > 0 || g.power > .1); }), `${name}: ${id} ses vermedi`); await shot(p, `dokun-${id}-${name}`); await p.mouse.up(); }

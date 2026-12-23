@@ -77,6 +77,11 @@ export default {
       xray: 'Drag your finger to open a window over the family',
       hours: 'Grab the knob on a hand and turn it to the right number',
       train: 'Move the missing piece to the empty wagon',
+      float: 'Drop the object on the “Floats” or “Sinks” side',
+      molecule: 'Move the atom to its empty place, or tap the atom and then the place',
+      homes: 'Drag the animal to its home, or tap its home',
+      recycle: 'Drag the waste to its bin, or tap the waste and then the bin',
+      words: 'Tap a letter or drag it into place',
       simon: 'Tap the colors in the same order',
       rps: 'Tap rock, paper or scissors',
       beat: 'Tap the ring when the ball reaches it',
@@ -106,12 +111,18 @@ export default {
     xrayParts: ['Thumb', 'Index finger', 'Middle finger', 'Ring finger', 'Little finger', 'Wrist', 'Palm'], xrayOnly: 'Show only this in the window: {part}', xrayHa: 'Ha ha ha!', xrayNote: 'This is a drawing, not a real X-ray',
     xrayTasks: { el: 'Fit a whole hand in the window', kafa: 'Fit a head in the window', gozler: 'Show only the eyes, keep the mouth outside', disler: 'Show only the teeth, keep the eyes outside', agiz: 'Open your mouth wide inside the window', elkafa: 'Put a head and a hand in the same window', kafalar: 'Fit two heads in one window', gulus: 'Everyone, open your mouth wide in a window' },
     xrayFacts: ['Your hand has 27 bones.', 'Your thumb has 2 bones, every other finger has 3.', 'Your wrist has 8 small bones.', 'Your palm has 5 long bones.', 'More than half of your bones are in your hands and feet.', 'Babies have more bones than adults. Some join together as they grow.', 'Your smallest bone is inside your ear.'],
-    minutes: '{n} min', goal: 'Goal!', hit: 'You got hit!', jump: 'Jump', duck: 'Duck', goRight: 'Go right', goLeft: 'Go left', punch: 'Punch', kick: 'Kick',
+    minutes: '{n} min', molecules: ['Hydrogen', 'Oxygen', 'Nitrogen', 'Water', 'Carbon dioxide', 'Ammonia', 'Methane', 'Hydrogen peroxide', 'Acetylene', 'Ethylene', 'Ethane', 'Urea', 'Carbonic acid', 'Acetic acid', 'Propane'], floats: 'Floats', sinks: 'Sinks', goal: 'Goal!', hit: 'You got hit!', jump: 'Jump', duck: 'Duck', goRight: 'Go right', goLeft: 'Go left', punch: 'Punch', kick: 'Kick',
+    bins: { paper: 'Paper', plastic: 'Plastic', metal: 'Metal', pack: 'Packaging', mix: 'Paper and packaging', glass: 'Glass', bio: 'Food waste', rest: 'Other' },
     pullCorner: 'Grab the red corner and pull to find the right area', withAdult: 'Play with a grown-up', makeArea: 'Make the area {n} squares', area: 'Area {n}', edge: 'Perimeter {n}', sameEdge: 'Same perimeter, different area!',
     modes: 'How shall we play?', version: 'Version: {name}', film: 'Play and film it', filmEnd: 'Finish and share video', bothHands: 'Show both hands to hold the instrument', otherHand: 'Show your other hand too', tuneDone: 'Bravo, play it again if you like', perfect: 'Perfect', good: 'Good',
     songs: { jingle: 'Jingle Bells', nese: 'Ode to Joy', yildiz: 'Twinkle, Twinkle, Little Star', saints: 'When the Saints', elise: 'Für Elise', turk: 'Turkish March', cancan: 'Can-can', jacques: 'Frère Jacques' },
     alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
     versions: {
+      words: { golge: 'Shadow letters: 5 and up', harf: 'Order the letters: 6 and up', uzun: 'Long words: 8 and up' },
+      recycle: { iki: 'Two bins: 4 and up', uc: 'Three bins: 5 and up', dort: 'Four bins: 7 and up' },
+      homes: { minik: 'Two homes: 2 and up', uclu: 'Three homes: 3 and up', dortlu: 'Four homes: 4 and up' },
+      molecule: { resim: 'Look at the picture', formul: 'Read the formula', buyuk: 'Big molecules' },
+      float: { kolay: 'Everyday things: 4 and up', sasirtan: 'Surprising things', uclu: 'Three at once' },
       train: { renk: 'Colours: 4 and up', sekil: 'Shapes', ikisi: 'Colour and shape', sayi: 'Numbers: 6 and up' },
       sling: { kolay: 'Easy: 5 and up', usta: 'Master: 3 lives' },
       xray: { serbest: 'Free play: fun for everyone', gorev: 'Tasks: 90 seconds' },
@@ -402,6 +413,36 @@ export default {
       steps: ['Choose the version that suits you.', 'Pick up a piece with your hand and bring it over the empty wagon. Without a camera, drag it or tap it.', 'If two wagons are empty, tap the piece and then its wagon.', 'There are eight trains. Send them all on their way.'],
       tips: ['Say the pattern out loud: red, yellow, red… Your ears will find the next one.', 'With colour and shape, find the colour first and then the shape.', 'With numbers, look at how much each wagon goes up or down.', 'If you are stuck, the question mark shows the right piece, but it costs points.'],
     },
+    float: {
+      name: 'Float or sink?', how: 'Make a guess, drop it in the water and see what happens',
+      about: 'Does a duck float? What about a watermelon? Guess first: drop the object on the “Floats” or the “Sinks” side of the pool. The water shows the answer. Things that are light for their size float, and things that are heavy for their size sink. That is why a big log floats while a tiny coin goes to the bottom.',
+      steps: ['Choose the version that suits you.', 'Pick up the object with your hand and hold it over one side of the pool for a moment. Without a camera, drag it or tap that side.', 'The blue sign means “Floats”, the purple sign means “Sinks”.', 'There are eight rounds. Even a wrong guess earns one point.'],
+      tips: ['Big things do not always sink: a watermelon floats.', 'A ball of clay sinks, but a boat made of the same clay floats, because the boat is full of air.', 'The question mark weighs the object against a ball of water of the same size. If the water is heavier, the object floats.', 'Try it at home with a grown-up and a bowl of water: an orange floats with its peel and sinks without it.'],
+    },
+    molecule: {
+      name: 'Molecule factory', how: 'Join the atoms and build the molecule on the order',
+      about: 'An order has come in: water! The card shows the name and the formula of the molecule. Take the right atoms from the boxes and put them in the empty places on the workbench. Each atom has as many arms as the bonds it can make: hydrogen one, oxygen two, nitrogen three, carbon four. When the last atom is in place, the molecule comes to life.',
+      steps: ['Choose the version that suits you. In the first one the empty places show letters.', 'Pick up an atom with your hand and bring it over its place. Without a camera, drag it, or tap the atom and then the place.', 'The small number in a formula tells you how many of that atom there are: H₂O has two hydrogens and one oxygen.', 'There are eight orders. Get them all ready.'],
+      tips: ['Count the lines that reach an empty place: two lines need an atom with two arms, which is oxygen.', 'A double line means two bonds, a triple line means three.', 'Put in the middle atom first, then the hydrogens.', 'If you are stuck, the question mark shows the next atom, but it costs points.'],
+    },
+    homes: {
+      name: 'Take the animal home', how: 'Pick up the animal and put it in its own home',
+      about: 'The animals are looking for their homes! The dog wants its kennel, the bee its hive, the spider its web and the penguin its ice. Pick up the animal with your hand and take it home. When it is in the right place, it jumps for joy.',
+      steps: ['Choose the version that suits you. With two homes, the shadow of the animal is shown in its home.', 'Pick up the animal with your hand and bring it over its home. Without a camera, drag it with your finger.', 'If you take it to the wrong home, the animal goes back and you can try again.', 'There are eight rounds. Bring all the animals home.'],
+      tips: ['A small child can play on a grown-up’s lap: carry the animal together.', 'Make the animal sounds while you play: how does the dog bark, how does the bee buzz?', 'Ask “Whose home is this?” and let the child say the name.', 'If you are stuck, the question mark shows where the animal lives.'],
+    },
+    recycle: {
+      name: 'Recycling', how: 'Pick up the waste and drop it in the right bin',
+      about: 'Waste is coming along the belt: a newspaper, a jar, a banana peel, a food tin! Pick up each one with your hand and drop it in the right bin. The bins are alive: they open their lids when you come close, eat the right waste and give back the wrong one.',
+      steps: ['Choose the version that suits you: two, three or four bins.', 'Pick up the waste with your hand and bring it over the bin. Without a camera, drag it with your finger.', 'Look at the pictures and the word on the bin. The wrong bin gives the waste back and you can try again.', 'There are eighteen pieces of waste in three shifts. The bins change with every shift.'],
+      tips: ['You get two points if you are right the first time and one point if you find it later.', 'A toothbrush and a sponge are not packaging, so they go with the rest.', 'Bin colours differ from country to country and even from town to town. Look at the bins near your home together.', 'If you are stuck, the question mark shows the right bin.'],
+    },
+    words: {
+      name: 'Build the word', how: 'Line up the letters and spell the picture',
+      about: 'There is a picture on the card and a jumble of letters below it. Pick up a letter with your hand and put it in the right place. When the last letter is in, the word jumps and the picture celebrates. Good for new readers and for older children too.',
+      steps: ['Choose the version that suits you. In the first one, the empty places show the shadow of the letters.', 'Look at the picture and say its name. Find the first letter and put it in the first place.', 'Without a camera, just tap a letter and it goes to the next place. You can drag it too.', 'There are eight words. In the last version two letters are extra, so do not be fooled.'],
+      tips: ['Say the word slowly, sound by sound: what do you hear?', 'You get three points if you spell it without a mistake.', 'Read the finished word aloud together.', 'If you are stuck, the question mark shows the next letter.'],
+    },
     simon: {
       name: 'Colour memory', how: 'Repeat the colours in the same order',
       about: 'Four colours light up one after another and you repeat the order with your hands. Each round adds one more colour.',
@@ -468,6 +509,7 @@ export default {
 <p>The site is served by Cloudflare, Inc. (USA). For security and troubleshooting, Cloudflare may keep technical records such as IP address and browser type for a short time. The legal basis is our legitimate interest in running the site securely (Art. 6(1)(f) GDPR). Details: <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare privacy policy</a>.</p>
 <h2>Play counter</h2>
 <p>We count the games that are played to see which ones people like. If you play a game for at least 5 seconds, the site sends our server the name of the game, the number of rounds and seconds, whether it was played with the camera or by touch, and whether it was played on the TV page. From the browser type that your browser sends by itself with every request, the server tells whether the device is a phone, tablet, computer or TV. Only daily totals are stored, and they are kept at Cloudflare. We do not store your IP address, your browser type or any number that identifies you, and we use no cookies for this. The legal basis is our legitimate interest in improving the site (Art. 6(1)(f) GDPR). If your browser sends the “Global Privacy Control” or “Do Not Track” signal, your game is not counted.</p>
+<p>If you come from a video, an ad or an article about us, the address may end with the name of that link, for example <code>?k=tiktok</code>. In that case we also count, as daily totals, how many times people came through that link, how often a game was started and how much was played. As you move around the site, the name is carried only in the address, and nothing is saved on your device. The same rules apply as above.</p>
 <h2>Ads</h2>
 {ads}
 <h2>Children</h2>

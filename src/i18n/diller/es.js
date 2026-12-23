@@ -77,6 +77,11 @@ export default {
       xray: 'Arrastra el dedo y abre una ventana sobre la familia',
       hours: 'Agarra el botón de la aguja y gírala hasta el número correcto',
       train: 'Lleva la pieza que falta al vagón vacío',
+      float: 'Suelta el objeto en el lado «Flota» o «Se hunde»',
+      molecule: 'Lleva el átomo a su lugar vacío, o toca el átomo y después el lugar',
+      homes: 'Arrastra el animal a su casa o toca su casa',
+      recycle: 'Arrastra el residuo a su contenedor o toca el residuo y luego el contenedor',
+      words: 'Toca una letra o arrástrala a su lugar',
       simon: 'Toca los colores en el mismo orden',
       rps: 'Toca piedra, papel o tijera',
       beat: 'Toca el aro cuando llegue la bola',
@@ -106,12 +111,18 @@ export default {
     xrayParts: ['Pulgar', 'Índice', 'Dedo corazón', 'Anular', 'Meñique', 'Muñeca', 'Palma'], xrayOnly: 'Que en la ventana solo se vea esto: {part}', xrayHa: '¡Ja, ja, ja!', xrayNote: 'Es un dibujo, no una radiografía real',
     xrayTasks: { el: 'Mete una mano entera en la ventana', kafa: 'Mete una cabeza en la ventana', gozler: 'Que se vean solo los ojos, la boca fuera', disler: 'Que se vean solo los dientes, los ojos fuera', agiz: 'Abre mucho la boca dentro de la ventana', elkafa: 'Una cabeza y una mano en la misma ventana', kafalar: 'Dos cabezas en una sola ventana', gulus: 'Abrid todos mucho la boca en una ventana' },
     xrayFacts: ['Tu mano tiene 27 huesos.', 'Tu pulgar tiene 2 huesos y cada uno de los otros dedos tiene 3.', 'Tu muñeca tiene 8 huesos pequeños.', 'Tu palma tiene 5 huesos largos.', 'Más de la mitad de tus huesos están en las manos y los pies.', 'Los bebés tienen más huesos que los adultos. Algunos se unen al crecer.', 'Tu hueso más pequeño está dentro del oído.'],
-    minutes: '{n} min', goal: '¡Gol!', hit: '¡Te dio!', jump: 'Salta', duck: 'Agáchate', goRight: 'A la derecha', goLeft: 'A la izquierda', punch: 'Puño', kick: 'Patada',
+    minutes: '{n} min', molecules: ['Hidrógeno', 'Oxígeno', 'Nitrógeno', 'Agua', 'Dióxido de carbono', 'Amoniaco', 'Metano', 'Peróxido de hidrógeno', 'Acetileno', 'Etileno', 'Etano', 'Urea', 'Ácido carbónico', 'Ácido acético', 'Propano'], floats: 'Flota', sinks: 'Se hunde', goal: '¡Gol!', hit: '¡Te dio!', jump: 'Salta', duck: 'Agáchate', goRight: 'A la derecha', goLeft: 'A la izquierda', punch: 'Puño', kick: 'Patada',
+    bins: { paper: 'Papel', plastic: 'Plástico', metal: 'Metal', pack: 'Envases', mix: 'Papel y envases', glass: 'Vidrio', bio: 'Restos de comida', rest: 'Resto' },
     pullCorner: 'Agarra la esquina roja y tira hasta encontrar el área', withAdult: 'Juega con una persona adulta', makeArea: 'Haz un área de {n} cuadrados', area: 'Área {n}', edge: 'Perímetro {n}', sameEdge: '¡Mismo perímetro, distinta área!',
     modes: '¿Cómo quieres jugar?', version: 'Versión: {name}', film: 'Jugar y grabar', filmEnd: 'Terminar y compartir', bothHands: 'Enseña las dos manos para coger el instrumento', otherHand: 'Enseña también la otra mano', tuneDone: '¡Bravo! Puedes tocarla otra vez', perfect: 'Perfecto', good: 'Bien',
     songs: { jingle: 'Jingle Bells', nese: 'Himno de la alegría', yildiz: 'Estrellita', saints: 'When the Saints', elise: 'Para Elisa', turk: 'Marcha turca', cancan: 'Cancán', jacques: 'Frère Jacques' },
     alphabet: 'ABCDEFGHIJKLMNÑOPQRSTUVWXYZ',
     versions: {
+      words: { golge: 'Letras con sombra: desde 5 años', harf: 'Ordena las letras: desde 6 años', uzun: 'Palabras largas: desde 8 años' },
+      recycle: { iki: 'Dos contenedores: desde 4 años', uc: 'Tres contenedores: desde 5 años', dort: 'Cuatro contenedores: desde 7 años' },
+      homes: { minik: 'Dos casas: desde 2 años', uclu: 'Tres casas: desde 3 años', dortlu: 'Cuatro casas: desde 4 años' },
+      molecule: { resim: 'Mira el dibujo', formul: 'Lee la fórmula', buyuk: 'Moléculas grandes' },
+      float: { kolay: 'Cosas conocidas: desde 4 años', sasirtan: 'Cosas sorprendentes', uclu: 'Tres a la vez' },
       train: { renk: 'Colores: desde 4 años', sekil: 'Formas', ikisi: 'Color y forma', sayi: 'Números: desde 6 años' },
       sling: { kolay: 'Fácil: desde 5 años', usta: 'Experto: 3 vidas' },
       xray: { serbest: 'Libre: para toda la familia', gorev: 'Con retos: 90 segundos' },
@@ -402,6 +413,36 @@ export default {
       steps: ['Elige la versión que mejor te vaya.', 'Toma una pieza con la mano y llévala sobre el vagón vacío. Sin cámara, arrástrala o tócala.', 'Si hay dos vagones vacíos, toca la pieza y después su vagón.', 'Hay ocho trenes. Haz que salgan todos.'],
       tips: ['Di la serie en voz alta: rojo, amarillo, rojo… Tu oído encontrará la siguiente.', 'En color y forma, busca primero el color y después la forma.', 'En los números, mira cuánto sube o baja en cada vagón.', 'Si te atascas, el signo de interrogación muestra la pieza correcta, pero resta puntos.'],
     },
+    float: {
+      name: '¿Flota o se hunde?', how: 'Adivina, suelta el objeto en el agua y mira qué pasa',
+      about: '¿Flota un pato? ¿Y una sandía? Primero adivina: suelta el objeto en el lado «Flota» o en el lado «Se hunde» de la piscina. El agua da la respuesta. Lo que es ligero para su tamaño flota y lo que es pesado para su tamaño se hunde. Por eso un tronco grande flota y una moneda pequeña se va al fondo.',
+      steps: ['Elige la versión que mejor te vaya.', 'Toma el objeto con la mano y mantenlo un momento sobre un lado de la piscina. Sin cámara, arrástralo o toca ese lado.', 'El cartel azul significa «Flota» y el morado, «Se hunde».', 'Hay ocho rondas. Aunque falles, ganas un punto.'],
+      tips: ['Lo grande no siempre se hunde: una sandía flota.', 'Una bola de plastilina se hunde, pero un barco hecho con la misma plastilina flota, porque está lleno de aire.', 'El signo de interrogación pesa el objeto con una bola de agua del mismo tamaño. Si el agua pesa más, el objeto flota.', 'Pruébalo en casa con un adulto y un bol de agua: una naranja flota con cáscara y se hunde sin ella.'],
+    },
+    molecule: {
+      name: 'Fábrica de moléculas', how: 'Une los átomos y construye la molécula del pedido',
+      about: '¡Ha llegado un pedido: agua! La tarjeta muestra el nombre y la fórmula de la molécula. Toma los átomos correctos de las cajas y ponlos en los lugares vacíos de la mesa. Cada átomo tiene tantos brazos como enlaces puede formar: el hidrógeno uno, el oxígeno dos, el nitrógeno tres y el carbono cuatro. Al colocar el último átomo, la molécula cobra vida.',
+      steps: ['Elige la versión que mejor te vaya. En la primera, los lugares vacíos llevan letras.', 'Toma un átomo con la mano y llévalo sobre su lugar. Sin cámara, arrástralo, o toca el átomo y después el lugar.', 'El número pequeño de la fórmula dice cuántos átomos de ese tipo hay: H₂O tiene dos hidrógenos y un oxígeno.', 'Hay ocho pedidos. Prepáralos todos.'],
+      tips: ['Cuenta las líneas que llegan a un lugar vacío: dos líneas necesitan un átomo con dos brazos, el oxígeno.', 'Una línea doble son dos enlaces y una triple, tres.', 'Pon primero el átomo del centro y después los hidrógenos.', 'Si te atascas, el signo de interrogación muestra el siguiente átomo, pero resta puntos.'],
+    },
+    homes: {
+      name: 'Lleva el animal a su casa', how: 'Toma el animal y déjalo en su propia casa',
+      about: '¡Los animales buscan su casa! El perro quiere su caseta, la abeja su colmena, la araña su telaraña y el pingüino su hielo. Toma el animal con la mano y llévalo a casa. Cuando llega al lugar correcto, salta de alegría.',
+      steps: ['Elige la versión que mejor te vaya. Con dos casas, la sombra del animal aparece en su casa.', 'Toma el animal con la mano y llévalo sobre su casa. Sin cámara, arrástralo con el dedo.', 'Si lo llevas a otra casa, el animal vuelve y puedes intentarlo otra vez.', 'Hay ocho rondas. Lleva a todos los animales a casa.'],
+      tips: ['Un niño pequeño puede jugar en el regazo de un adulto: llevad el animal juntos.', 'Imitad los sonidos mientras jugáis: ¿cómo ladra el perro, cómo zumba la abeja?', 'Preguntad «¿Quién vive aquí?» y dejad que el niño diga el nombre.', 'Si te atascas, el signo de interrogación muestra dónde vive el animal.'],
+    },
+    recycle: {
+      name: 'Reciclaje', how: 'Toma el residuo y échalo en el contenedor correcto',
+      about: '¡Por la cinta llegan residuos: un periódico, un tarro, una piel de plátano, una lata de conserva! Toma cada uno con la mano y échalo en el contenedor correcto. Los contenedores están vivos: abren la tapa cuando te acercas, se comen el residuo correcto y devuelven el que no es.',
+      steps: ['Elige la versión que mejor te vaya: dos, tres o cuatro contenedores.', 'Toma el residuo con la mano y llévalo sobre el contenedor. Sin cámara, arrástralo con el dedo.', 'Mira los dibujos y la palabra del contenedor. Si no es el suyo, te devuelve el residuo y puedes intentarlo otra vez.', 'Hay dieciocho residuos en tres turnos. En cada turno cambian los contenedores.'],
+      tips: ['Si aciertas a la primera ganas dos puntos; si lo encuentras después, uno.', 'El cepillo de dientes y la esponja no son envases: van con el resto.', 'Los colores de los contenedores cambian de un país a otro e incluso de una ciudad a otra. Mirad juntos los que hay cerca de casa.', 'Si te atascas, el signo de interrogación muestra el contenedor correcto.'],
+    },
+    words: {
+      name: 'Forma la palabra', how: 'Ordena las letras y escribe el nombre del dibujo',
+      about: 'En la tarjeta hay un dibujo y debajo están las letras mezcladas. Toma una letra con la mano y ponla en su lugar. Con la última letra, la palabra salta y el dibujo lo celebra. Para quienes empiezan a leer y también para los mayores.',
+      steps: ['Elige la versión que mejor te vaya. En la primera, la sombra de las letras aparece en los lugares vacíos.', 'Mira el dibujo y di su nombre. Busca la primera letra y ponla en el primer lugar.', 'Sin cámara basta con tocar una letra: va al siguiente lugar. También puedes arrastrarla.', 'Hay ocho palabras. En la última versión sobran dos letras, no te dejes engañar.'],
+      tips: ['Di la palabra despacio, sonido a sonido: ¿qué oyes?', 'Si la escribes sin fallos ganas tres puntos.', 'Leed juntos en voz alta la palabra terminada.', 'Si te atascas, el signo de interrogación muestra la letra siguiente.'],
+    },
     simon: {
       name: 'Memoria de colores', how: 'Repite los colores en el mismo orden',
       about: 'Cuatro colores se encienden uno tras otro y tú repites el orden con las manos. En cada ronda se añade un color más.',
@@ -468,6 +509,7 @@ export default {
 <p>El sitio se publica desde servidores de Cloudflare, Inc. (EE. UU.). Por seguridad y para detectar errores, Cloudflare puede guardar durante poco tiempo datos técnicos como la dirección IP y el tipo de navegador. La base jurídica es nuestro interés legítimo en que el sitio funcione de forma segura (art. 6.1.f del RGPD). Detalles: <a href="https://www.cloudflare.com/privacypolicy/">política de privacidad de Cloudflare</a>.</p>
 <h2>Contador de partidas</h2>
 <p>Contamos las partidas para saber qué juegos gustan más. Si juegas al menos 5 segundos, el sitio envía a nuestro servidor el nombre del juego, el número de partidas y de segundos, si jugaste con la cámara o tocando la pantalla y si fue en la página para televisión. Por el tipo de navegador que tu navegador envía por sí mismo en cada solicitud, el servidor distingue si es un teléfono, una tableta, un ordenador o un televisor. Solo se guardan totales por día, en Cloudflare. No guardamos tu dirección IP, tu tipo de navegador ni ningún número que te identifique, y no usamos cookies para esto. La base jurídica es nuestro interés legítimo en mejorar el sitio (art. 6.1.f del RGPD). Si tu navegador envía la señal «Global Privacy Control» o «Do Not Track», tu partida no se cuenta.</p>
+<p>Si llegas desde un vídeo, un anuncio o un artículo sobre nosotros, la dirección puede terminar con el nombre de ese enlace, por ejemplo <code>?k=tiktok</code>. En ese caso también contamos, como totales por día, cuántas veces se llegó por ese enlace, cuántas veces se empezó un juego y cuánto se jugó. Mientras navegas por el sitio, el nombre va solo en la dirección y no se guarda nada en tu dispositivo. Se aplican las mismas reglas que arriba.</p>
 <h2>Publicidad</h2>
 {ads}
 <h2>Menores</h2>
