@@ -25,6 +25,7 @@ export const scenes = {
   shapes: ['#3fe0c8','#0b7a72',''],
   foam:   ['#5fd3ff','#1b6fb0','kopuk yildiz elma'],
   slime:  ['#8a5cff','#2f1470',''],
+  beam:   ['#2f86e0','#0d2258','robot-tamam robot-sevinc ordek yildiz'],
   differ: ['#35c3cf','#0a5561','robot-dusun robot-sevinc ordek yildiz elma ayi'],
   circuit:['#4f95ff','#17357f','robot-dusun robot-sevinc'],
   count:  ['#2fd6a2','#0a6b50','ordek robot-sevinc robot-dusun'],
@@ -320,6 +321,16 @@ export function paint(ctx, id, time, target) {
       x.arc(r,y,14,-tau/4,tau/4); x.bezierCurveTo(r-15,y+14,50+8,y+thin,50,y+thin); x.bezierCurveTo(50-8,y+thin,l+15,y+14,l,y+14);
       x.arc(l,y,14,tau/4,-tau/4); x.closePath(); x.fill(); oval('#3fd52a',50,dv,3.2,4.4);
       oval('#ffffffcc',l-4,y-7,4.5,2.4); oval('#ffffffcc',r-4,y-7,4.5,2.4); oval('#ffffff80',50,y-thin*.45,6,1.4);
+      break;
+    }
+    case 'beam': {
+      // Halka gider, yıldızdan geçer, geri döner; karşılayan denizaltı yerini alır.
+      const go=t<.5, k=go?t*2:t*2-1, u=26+48*(go?k:1-k), y=q=>34-22*sin(q*tau/2)+(go?12*q:12*(1-q)), v=y(k), left=go?34+8*sin(k*tau/2):34+12*Math.max(0,1-k*1.5)-0, right=go?34+12*Math.min(1,k*1.5):46-6*sin(k*tau/2);
+      for(let i=1;i<9;i++) oval('#fff3a8',26+48*i/9,y(go?i/9:1-i/9),.9);
+      draw('yildiz',50,18,17,.15*sin(a));
+      for(const [X,Y,c,d,who] of [[13,left,'#ff5a3d',1,'robot-sevinc'],[87,right,'#ffb81c',-1,'ordek']]){ oval('#1c1430',X,Y-5,9.4); oval('#d9f6ff',X,Y-5,7.8); draw(who,X,Y-5,15); oval('#1c1430',X,Y+5,13.2,7.6); oval(c,X,Y+5,11.6,6); oval('#1c1430',X-4,Y+5,2.8); oval('#aee6ff',X-4,Y+5,1.8); oval('#1c1430',X+4,Y+5,2.8); oval('#aee6ff',X+4,Y+5,1.8); oval('#fff3a8',X+d*12,Y+5,2.2); }
+      const g=x.createRadialGradient(u,v,1,u,v,16); g.addColorStop(0,'rgba(255,246,184,.9)'); g.addColorStop(1,'rgba(255,226,122,0)'); x.fillStyle=g; x.beginPath(); x.arc(u,v,16,0,tau); x.fill();
+      for(const [c,w] of [['#1c1430',4.4],['#ffcb2e',2.6]]){ x.strokeStyle=c; x.lineWidth=w; x.beginPath(); x.ellipse(u,v,5.6,6.6,0,0,tau); x.stroke(); }
       break;
     }
     case 'differ': {

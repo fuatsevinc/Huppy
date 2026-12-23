@@ -70,6 +70,7 @@ export default {
       count: 'Count the things, then tap that many fingers',
       circuit: 'Tap a wire to turn it and light the bulb',
       differ: 'Tap the spot that is different',
+      beam: 'The left half moves the left submarine, the right half the right one',
       simon: 'Tap the colors in the same order',
       rps: 'Tap rock, paper or scissors',
       beat: 'Tap the ring when the ball reaches it',
@@ -100,6 +101,7 @@ export default {
     songs: { jingle: 'Jingle Bells', nese: 'Ode to Joy', yildiz: 'Twinkle, Twinkle, Little Star', saints: 'When the Saints', elise: 'Für Elise', turk: 'Turkish March', cancan: 'Can-can', jacques: 'Frère Jacques' },
     alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
     versions: {
+      beam: { minik: 'Little ones: 4–5', kolay: 'Easy: 6 and up', zor: 'Hard', robot: 'With the robot' },
       differ: { kolay: 'Easy: ages 6–7', orta: 'Medium: 8 and up', zor: 'Hard', ayna: 'Mirror' },
       circuit: { kolay: 'Easy: ages 6–8', orta: 'Medium: 9 and up', zor: 'Hard', usta: 'Expert' },
       count: { bes: '1 to 5: ages 3–4', on: '1 to 10: ages 5–6', topla: 'Adding', cikar: 'Taking away' },
@@ -334,6 +336,12 @@ export default {
       about: 'The two pictures look the same at first, but something is missing, has another colour or is a different size. Find every difference in the garden, under the sea, in space and in the city. The pictures are put together anew each time, so the differences keep changing. In the mirror version the second picture is flipped.',
       steps: ['Choose the version that suits you.', 'Compare the two pictures.', 'When you see a difference, hold your finger over it for a moment. Without a camera, just tap it. Either picture will do.', 'Find them all and the next picture appears. There are four pictures.'],
       tips: ['Look from left to right, row by row.', 'Count the windows, the apples and the petals.', 'If you are stuck, the question mark shows where a difference is, but that picture gives a little less.', 'Guessing costs points too, so look carefully first.'],
+    },
+    beam: {
+      name: 'Pass the light', how: 'Steer two submarines up and down and send the ring of light across',
+      about: 'The sea is dark and the two submarines share one ring of light. Send it across, take it through the star and catch it on the other side. Every catch makes the sea a little brighter and brings out the fish. Play with someone next to you, on your own with both hands, or with the robot. Nobody loses, you are on the same team.',
+      steps: ['Choose the version that suits you.', 'A finger in the left half of the screen steers the left submarine, a finger in the right half steers the right one. With the robot, only the left one is yours.', 'The ring sets off by itself. The dots show where it will go.', 'Bring the other submarine to the end of the path and catch the ring. There are sixteen passes.'],
+      tips: ['Move before the ring leaves, so that the dots run through the star.', 'With two players, one stands on the left and one on the right.', 'A ring that hits a jellyfish goes out, so steer clear of it.', 'On a keyboard, use W and S for the left and the up and down arrows for the right.'],
     },
     simon: {
       name: 'Colour memory', how: 'Repeat the colours in the same order',

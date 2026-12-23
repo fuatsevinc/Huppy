@@ -19,6 +19,7 @@ import './rooms.js';
 import './count.js';
 import './circuit.js';
 import './differ.js';
+import './beam.js';
 import './handsfree.js';
 import { Studio } from './studio.js';
 import { skeleton } from './body.js';

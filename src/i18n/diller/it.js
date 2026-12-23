@@ -70,6 +70,7 @@ export default {
       count: 'Conta gli oggetti e tocca altrettante dita',
       circuit: 'Tocca un filo per girarlo e accendi la lampadina',
       differ: 'Tocca il punto che è diverso',
+      beam: 'La metà sinistra guida il sottomarino a sinistra, la destra quello a destra',
       simon: 'Tocca i colori nello stesso ordine',
       rps: 'Tocca sasso, carta o forbici',
       beat: 'Tocca l’anello quando arriva la pallina',
@@ -100,6 +101,7 @@ export default {
     songs: { jingle: 'Jingle Bells', nese: 'Inno alla gioia', yildiz: 'Brilla, brilla la stellina', saints: 'When the Saints', elise: 'Per Elisa', turk: 'Marcia turca', cancan: 'Can-can', jacques: 'Fra Martino' },
     alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
     versions: {
+      beam: { minik: 'Piccoli: 4–5 anni', kolay: 'Facile: da 6 anni', zor: 'Difficile', robot: 'Con il robot' },
       differ: { kolay: 'Facile: 6–7 anni', orta: 'Medio: da 8 anni', zor: 'Difficile', ayna: 'Specchio' },
       circuit: { kolay: 'Facile: 6–8 anni', orta: 'Medio: da 9 anni', zor: 'Difficile', usta: 'Esperto' },
       count: { bes: 'Da 1 a 5: 3–4 anni', on: 'Da 1 a 10: 5–6 anni', topla: 'Addizioni', cikar: 'Sottrazioni' },
@@ -334,6 +336,12 @@ export default {
       about: 'Le due immagini sembrano uguali, ma qualcosa manca, ha un altro colore o un’altra grandezza. Trova tutte le differenze in giardino, in fondo al mare, nello spazio e in città. Le immagini vengono ricomposte ogni volta, quindi le differenze cambiano sempre. Nella versione specchio la seconda immagine è capovolta da destra a sinistra.',
       steps: ['Scegli la versione adatta a te.', 'Confronta le due immagini.', 'Quando vedi una differenza, tieni il dito lì sopra per un momento. Senza fotocamera basta toccarla. Va bene in entrambe le immagini.', 'Quando le hai trovate tutte arriva l’immagine successiva. Ce ne sono quattro.'],
       tips: ['Guarda da sinistra a destra, riga per riga.', 'Conta le finestre, le mele e i petali.', 'Se non sai andare avanti, il punto interrogativo mostra una differenza, ma quell’immagine vale un po’ meno.', 'Anche indicare a caso toglie punti: prima guarda bene.'],
+    },
+    beam: {
+      name: 'Passa la luce', how: 'Fai salire e scendere due sottomarini e manda l’anello di luce dall’altra parte',
+      about: 'Il mare è buio e i due sottomarini hanno un solo anello di luce. Mandalo dall’altra parte, fallo passare dalla stella e prendilo. A ogni presa il mare si illumina un po’ e compaiono i pesci. Gioca con chi ti sta accanto, senza compagni usando due mani, oppure con il robot. Nessuno perde, siete nella stessa squadra.',
+      steps: ['Scegli la versione adatta a te.', 'Un dito nella metà sinistra dello schermo guida il sottomarino a sinistra, un dito nella metà destra quello a destra. Con il robot è tuo solo quello a sinistra.', 'L’anello parte da solo. I puntini mostrano il percorso.', 'Porta l’altro sottomarino alla fine del percorso e prendi l’anello. Ci sono sedici passaggi.'],
+      tips: ['Muoviti prima che l’anello parta, così i puntini passano dalla stella.', 'In due, uno sta a sinistra e uno a destra.', 'Se l’anello tocca una medusa si spegne: stai alla larga.', 'Con la tastiera, W e S guidano quello a sinistra, le frecce su e giù quello a destra.'],
     },
     simon: {
       name: 'Memoria dei colori', how: 'Ripeti i colori nello stesso ordine',

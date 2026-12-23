@@ -70,6 +70,7 @@ export default {
       count: 'Cuenta los objetos y toca ese número de dedos',
       circuit: 'Toca un cable para girarlo y enciende la bombilla',
       differ: 'Toca el lugar que es diferente',
+      beam: 'La mitad izquierda mueve el submarino izquierdo y la derecha, el derecho',
       simon: 'Toca los colores en el mismo orden',
       rps: 'Toca piedra, papel o tijera',
       beat: 'Toca el aro cuando llegue la bola',
@@ -100,6 +101,7 @@ export default {
     songs: { jingle: 'Jingle Bells', nese: 'Himno de la alegría', yildiz: 'Estrellita', saints: 'When the Saints', elise: 'Para Elisa', turk: 'Marcha turca', cancan: 'Cancán', jacques: 'Frère Jacques' },
     alphabet: 'ABCDEFGHIJKLMNÑOPQRSTUVWXYZ',
     versions: {
+      beam: { minik: 'Peques: 4–5 años', kolay: 'Fácil: desde 6 años', zor: 'Difícil', robot: 'Con el robot' },
       differ: { kolay: 'Fácil: 6–7 años', orta: 'Medio: desde 8 años', zor: 'Difícil', ayna: 'Espejo' },
       circuit: { kolay: 'Fácil: 6–8 años', orta: 'Medio: desde 9 años', zor: 'Difícil', usta: 'Experto' },
       count: { bes: 'Del 1 al 5: 3–4 años', on: 'Del 1 al 10: 5–6 años', topla: 'Sumar', cikar: 'Restar' },
@@ -334,6 +336,12 @@ export default {
       about: 'Los dos dibujos parecen iguales, pero algo falta, tiene otro color u otro tamaño. Encuentra todas las diferencias en el jardín, bajo el mar, en el espacio y en la ciudad. Los dibujos se montan de nuevo en cada partida, así que las diferencias siempre cambian. En la versión espejo, el segundo dibujo está al revés.',
       steps: ['Elige la versión que mejor te vaya.', 'Compara los dos dibujos.', 'Cuando veas una diferencia, deja el dedo encima un momento. Sin cámara basta con tocarla. Vale en cualquiera de los dos dibujos.', 'Cuando las encuentres todas, llegará el siguiente dibujo. Hay cuatro.'],
       tips: ['Mira de izquierda a derecha, fila por fila.', 'Cuenta las ventanas, las manzanas y los pétalos.', 'Si te atascas, el signo de interrogación muestra una diferencia, pero ese dibujo da algo menos.', 'Señalar al azar también resta puntos, así que mira bien primero.'],
+    },
+    beam: {
+      name: 'Pasa la luz', how: 'Sube y baja dos submarinos y envía el anillo de luz al otro lado',
+      about: 'El mar está a oscuras y los dos submarinos solo tienen un anillo de luz. Envíalo al otro lado, hazlo pasar por la estrella y atrápalo. Con cada captura el mar se ilumina un poco más y aparecen peces. Juega con alguien a tu lado, en solitario con las dos manos o con el robot. Nadie pierde, sois del mismo equipo.',
+      steps: ['Elige la versión que mejor te vaya.', 'Un dedo en la mitad izquierda de la pantalla mueve el submarino izquierdo y un dedo en la derecha, el derecho. Con el robot, solo el izquierdo es tuyo.', 'El anillo sale solo. Los puntos muestran su camino.', 'Lleva el otro submarino al final del camino y atrapa el anillo. Hay dieciséis pases.'],
+      tips: ['Muévete antes de que salga el anillo para que los puntos pasen por la estrella.', 'Si jugáis dos, uno se pone a la izquierda y otro a la derecha.', 'Si el anillo toca una medusa se apaga, así que aléjate de ella.', 'Con teclado, W y S mueven el izquierdo y las flechas arriba y abajo, el derecho.'],
     },
     simon: {
       name: 'Memoria de colores', how: 'Repite los colores en el mismo orden',

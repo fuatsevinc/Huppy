@@ -70,6 +70,7 @@ export default {
       count: 'Đếm đồ vật rồi chạm vào bấy nhiêu ngón tay',
       circuit: 'Chạm vào dây để xoay và thắp sáng bóng đèn',
       differ: 'Chạm vào chỗ khác nhau',
+      beam: 'Nửa trái điều khiển tàu bên trái, nửa phải điều khiển tàu bên phải',
       simon: 'Chạm vào các màu theo đúng thứ tự',
       rps: 'Chạm vào búa, bao hoặc kéo',
       beat: 'Chạm vào vòng tròn khi bóng rơi tới',
@@ -100,6 +101,7 @@ export default {
     songs: { jingle: 'Jingle Bells', nese: 'Khúc hoan ca', yildiz: 'Twinkle, Twinkle, Little Star', saints: 'When the Saints', elise: 'Für Elise', turk: 'Hành khúc Thổ Nhĩ Kỳ', cancan: 'Can-can', jacques: 'Frère Jacques' },
     alphabet: 'AĂÂBCDĐEÊGHIKLMNOÔƠPQRSTUƯVXY',
     versions: {
+      beam: { minik: 'Bé: 4–5 tuổi', kolay: 'Dễ: từ 6 tuổi', zor: 'Khó', robot: 'Với robot' },
       differ: { kolay: 'Dễ: 6–7 tuổi', orta: 'Vừa: từ 8 tuổi', zor: 'Khó', ayna: 'Gương' },
       circuit: { kolay: 'Dễ: 6–8 tuổi', orta: 'Vừa: từ 9 tuổi', zor: 'Khó', usta: 'Bậc thầy' },
       count: { bes: 'Từ 1 đến 5: 3–4 tuổi', on: 'Từ 1 đến 10: 5–6 tuổi', topla: 'Phép cộng', cikar: 'Phép trừ' },
@@ -334,6 +336,12 @@ export default {
       about: 'Hai bức tranh thoạt nhìn giống hệt nhau, nhưng có thứ bị thiếu, khác màu hoặc khác kích cỡ. Hãy tìm mọi điểm khác nhau trong vườn, dưới biển, ngoài vũ trụ và trong thành phố. Tranh được ghép lại ở mỗi lượt chơi nên điểm khác nhau luôn thay đổi. Ở kiểu gương, bức tranh thứ hai bị lật ngược trái phải.',
       steps: ['Chọn kiểu chơi hợp với bạn.', 'So sánh hai bức tranh.', 'Khi thấy điểm khác nhau, giữ ngón tay trên đó trong giây lát. Khi không dùng camera, chỉ cần chạm. Chỉ ở tranh nào cũng được.', 'Tìm đủ thì bức tranh tiếp theo xuất hiện. Có bốn bức tranh.'],
       tips: ['Nhìn từ trái sang phải, từng hàng một.', 'Đếm cửa sổ, quả táo và cánh hoa.', 'Nếu bí, dấu hỏi sẽ chỉ một điểm khác nhau, nhưng bức tranh đó được ít điểm hơn một chút.', 'Chỉ bừa cũng bị bớt điểm, nên hãy nhìn kỹ trước.'],
+    },
+    beam: {
+      name: 'Chuyền ánh sáng', how: 'Cho hai tàu ngầm lên xuống và chuyền vòng sáng sang bên kia',
+      about: 'Biển tối đen và hai tàu ngầm chỉ có chung một vòng sáng. Hãy chuyền vòng sáng sang bên kia, cho nó đi qua ngôi sao rồi bắt lấy. Mỗi lần bắt được, biển lại sáng hơn một chút và cá xuất hiện. Bạn có thể chơi cùng người bên cạnh, chơi một mình bằng hai tay hoặc chơi với robot. Không ai thua, cả hai cùng một đội.',
+      steps: ['Chọn kiểu chơi hợp với bạn.', 'Ngón tay ở nửa trái màn hình điều khiển tàu bên trái, ngón tay ở nửa phải điều khiển tàu bên phải. Khi chơi với robot, chỉ tàu bên trái là của bạn.', 'Vòng sáng tự lên đường. Các chấm cho thấy đường đi của nó.', 'Đưa tàu bên kia đến cuối đường và bắt lấy vòng sáng. Có mười sáu lượt chuyền.'],
+      tips: ['Di chuyển trước khi vòng sáng xuất phát để các chấm đi qua ngôi sao.', 'Khi chơi hai người, một người đứng bên trái, một người đứng bên phải.', 'Vòng sáng chạm vào sứa sẽ tắt, hãy tránh xa nó.', 'Trên bàn phím, dùng W và S cho bên trái, mũi tên lên và xuống cho bên phải.'],
     },
     simon: {
       name: 'Nhớ màu sắc', how: 'Lặp lại các màu theo đúng thứ tự',

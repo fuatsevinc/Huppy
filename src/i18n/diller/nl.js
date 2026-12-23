@@ -70,6 +70,7 @@ export default {
       count: 'Tel de dingen en tik op zoveel vingers',
       circuit: 'Tik op een draad om hem te draaien en laat de lamp branden',
       differ: 'Tik op de plek die anders is',
+      beam: 'De linkerhelft stuurt de linker duikboot, de rechterhelft de rechter',
       simon: 'Tik de kleuren in dezelfde volgorde aan',
       rps: 'Tik op steen, papier of schaar',
       beat: 'Tik op de ring als de bal er is',
@@ -100,6 +101,7 @@ export default {
     songs: { jingle: 'Jingle Bells', nese: 'Ode aan de vreugde', yildiz: 'Altijd is Kortjakje ziek', saints: 'When the Saints', elise: 'Für Elise', turk: 'Turkse mars', cancan: 'Cancan', jacques: 'Vader Jacob' },
     alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
     versions: {
+      beam: { minik: 'Kleintjes: 4–5 jaar', kolay: 'Makkelijk: vanaf 6', zor: 'Moeilijk', robot: 'Met de robot' },
       differ: { kolay: 'Makkelijk: 6–7 jaar', orta: 'Gemiddeld: vanaf 8 jaar', zor: 'Moeilijk', ayna: 'Spiegel' },
       circuit: { kolay: 'Makkelijk: 6–8 jaar', orta: 'Gemiddeld: vanaf 9 jaar', zor: 'Moeilijk', usta: 'Expert' },
       count: { bes: '1 tot 5: 3–4 jaar', on: '1 tot 10: 5–6 jaar', topla: 'Plus', cikar: 'Min' },
@@ -334,6 +336,12 @@ export default {
       about: 'De twee plaatjes lijken eerst hetzelfde, maar er ontbreekt iets, of iets heeft een andere kleur of een andere grootte. Zoek alle verschillen in de tuin, onder water, in de ruimte en in de stad. De plaatjes worden elke keer opnieuw gemaakt, dus de verschillen zijn steeds anders. In de spiegelversie is het tweede plaatje gespiegeld.',
       steps: ['Kies de versie die bij je past.', 'Vergelijk de twee plaatjes.', 'Zie je een verschil, houd je vinger er dan even op. Zonder camera is tikken genoeg. Het mag in allebei de plaatjes.', 'Heb je ze allemaal, dan komt het volgende plaatje. Er zijn er vier.'],
       tips: ['Kijk van links naar rechts, rij voor rij.', 'Tel de ramen, de appels en de bloemblaadjes.', 'Kom je er niet uit, dan laat het vraagteken een verschil zien, maar dat plaatje levert iets minder op.', 'Gokken kost ook punten, dus kijk eerst goed.'],
+    },
+    beam: {
+      name: 'Geef het licht door', how: 'Stuur twee duikboten omhoog en omlaag en geef de lichtring door',
+      about: 'De zee is donker en de twee duikboten hebben samen één lichtring. Stuur hem naar de overkant, laat hem door de ster gaan en vang hem op. Bij elke vangst wordt de zee wat lichter en komen er vissen tevoorschijn. Speel met iemand naast je, alleen met twee handen of met de robot. Niemand verliest, jullie zijn één team.',
+      steps: ['Kies de versie die bij je past.', 'Een vinger in de linkerhelft van het scherm stuurt de linker duikboot, een vinger in de rechterhelft de rechter. Met de robot is alleen de linker van jou.', 'De ring vertrekt vanzelf. De stippen laten zijn weg zien.', 'Breng de andere duikboot naar het einde van de weg en vang de ring. Er zijn zestien passes.'],
+      tips: ['Beweeg voordat de ring vertrekt, zodat de stippen door de ster lopen.', 'Met z’n tweeën staat de een links en de ander rechts.', 'Raakt de ring een kwal, dan gaat hij uit. Blijf er dus uit de buurt.', 'Op het toetsenbord stuur je links met W en S en rechts met de pijlen omhoog en omlaag.'],
     },
     simon: {
       name: 'Kleuren onthouden', how: 'Herhaal de kleuren in dezelfde volgorde',
