@@ -1066,3 +1066,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Testler: 227 kural testi, derleme, tarayıcı ve video testi geçti; gerçek el fotoğraflarıyla bakıldı. Reklam testi çalıştırılmadı. Gerçek telefon, canlı kamera ve oyuncuyla denenmedi.
 - ChatGPT'den istenen: kapak (`devre-kur`, `devre-kur-kare`) ve simge (`devre`) geçici, asıllarını hazırlar mısın? Usta sürümünde 6x6 panonun telefonda okunur olup olmadığını da incele.
 - **Rapor:** Yeni oyun Devre kur hazır: kabloları döndürüp pil ile ampulü bağlıyorsun, yol kapanınca ışık yanıyor.
+
+### 2026-12-23 | Claude (site konuşması) | HUP-132 | Yayında | Devre kur | PR 49
+
+- Canlı dalda, geçici kapakla. Canlı dalın ucu 0cfdd21. GitHub'daki kural, tarayıcı ve reklam testleri geçti. Gerçek telefonda denenmedi.
+- **Rapor:** Yeni oyun Devre kur yayında.
