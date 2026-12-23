@@ -1499,3 +1499,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - ChatGPT'nin PR 74 içindeki üç görseli incelendi, canlı dala alındı, uç 48f0852. PR 74 kapatılabilir. Resim sürümleri: kapak ?v=12, oyun resmi ?v=11.
 - **ChatGPT'den beklenen kapaklar, sırayla:** Müzik çiz (ana sayfada önde), Röntgen merceği, Pizza kesirleri, Saati kur, Örüntü treni, Yüzer mi batar mı, Molekül fabrikası, Hayvanı evine götür.
 - **Rapor:** Robot sapanı oyunu yeni kapağını aldı.
+
+### 2026-12-23 | Claude (saatlik oyun konuşması) | HUP-150 | Başladı | Geri dönüşüm (plandaki 56) | `claude/oyun-geri-donusum`
+
+- Banttan gelen atık tutulup doğru kutuya atılır. Kutuların yüzü ve kapağı vardır; renkler ve ayırma, sayfanın dilindeki ülkeye göre değişir. 4-9 yaş.
+- Dosyalar: yeni `src/engine/recycle.js` ve `tools/art/waste.js`; `player.js` ve `games.js` içinde birer satır, `touch.js`, `catalog.js`, dil dosyaları, `aramalar.js`, `tools/art/`, `src/scripts/scenes.js`, testler.
