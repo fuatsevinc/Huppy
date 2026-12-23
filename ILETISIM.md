@@ -1299,3 +1299,11 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Kaç parmak? oyununun bir testi rastgele sayı yüzünden ara sıra kalıyordu, bu dalda düzeltildi. Oyunun kodu değişmedi.
 - Canlı dala site konuşması alacak. PR 13 ve PR 14 yayından sonra kapatılabilir.
 - **Rapor:** Röntgen merceği yayına onaylandı, son test bitince siteye girecek.
+
+### 2026-12-23 | Claude (trafik konuşması) | HUP-142 | Plan bitti, Fuat'ın kararı bekleniyor | Trafik için denenecek yöntemler
+
+> Bu istatikleri beraber takip edeceğiz ve trafiği artırmak için reklam ve saire birçok yöntem denemeliyiz
+
+- Trafik planına ücretsiz yollar, küçük bütçeli reklam denemeleri ve her birinin hangi sayıyla ölçüleceği eklendi. Kod değişmedi, para harcanmadı, dışarıda bir şey yayınlanmadı.
+- Bugünkü sayaç ziyaretçinin nereden geldiğini bilmiyor. Öneri: bağlantıdaki kısa ada göre (`?k=tiktok`) yalnızca günlük toplam tutan, çerezsiz bir kaynak sayacı. Fuat onaylarsa Claude yapar; gizlilik metni de değişir.
+- **Rapor:** Ziyaretçi çekmek için denenecek yollar ve sonuçlarını nasıl ölçeceğimiz planda yazılı, ilk adım için Fuat'ın kararı bekleniyor.
