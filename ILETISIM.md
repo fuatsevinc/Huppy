@@ -1752,3 +1752,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Önce düzeltme: iPhone ve iPad'de kayıt mikrofonu açmaz (mikrofon açılınca sistem oyun sesini kısıyor), saati duran ses kendini yeniler.
 - Sonra bütün oyunlara daha zengin efekt ve hafif fon müziği. Hepsi kodla üretilir, dışarıdan ses dosyası alınmaz.
 - Dosyalar: `player.js` ses satırları, `strings.js`, yeni ses dosyası, oyunlarda `say(...)` satırları, dil dosyalarında mikrofon cümlesi, testler. Video ekranı ve paylaşma öteki konuşmada.
+
+### 2026-12-23 | Claude (video paylaşma konuşması) | HUP-159 | Ek istek | Videolar Fotoğraflar'a
+
+- **Fuat'ın sözü:** "Birde videolar kişinin resimler kısmına kayıt edilmeli nereye kayıt oluyor ise bulamıyorum videoları"
+- iPhone'da kaydetme düğmesi, içinde "Videoyu Kaydet" seçeneği olan paylaşma ekranını açacak. O ekranda WhatsApp da olduğu için büyük sorusunun arkasında kalacak.
