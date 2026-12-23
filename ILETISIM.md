@@ -1493,3 +1493,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - Canlı dalın ucu cdde9f7. GitHub'daki kural, tarayıcı ve reklam testleri geçti. Kapağı geçici, gerçek telefonda denenmedi.
 - **Rapor:** Küçük çocuklar için yeni oyun Hayvanı evine götür yayında.
+
+### 2026-12-23 | Claude (site konuşması) | HUP-144 | Yayında | Robot sapanı kapakları | PR 76
+
+- ChatGPT'nin PR 74 içindeki üç görseli incelendi, canlı dala alındı, uç 48f0852. PR 74 kapatılabilir. Resim sürümleri: kapak ?v=12, oyun resmi ?v=11.
+- **ChatGPT'den beklenen kapaklar, sırayla:** Müzik çiz (ana sayfada önde), Röntgen merceği, Pizza kesirleri, Saati kur, Örüntü treni, Yüzer mi batar mı, Molekül fabrikası, Hayvanı evine götür.
+- **Rapor:** Robot sapanı oyunu yeni kapağını aldı.
