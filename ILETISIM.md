@@ -1171,6 +1171,10 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Aynı PR'da iki düzeltme:** Hava hokeyi'nde çarpışan iki disk masanın dışına çıkmıyor (`hockey.js`; test bu yüzden ara sıra kalıyordu). Süresi ve canı olmayan on bir oyunun sayfasında görünen bozuk "{n} can" kutusu kalktı (`catalog.js`, oyun sayfası).
 - **Testler:** `npm test` 256, derleme, tarayıcı, iki oyunda video. Reklam testi çalıştırılmadı. Gerçek telefonda ve çocukla denenmedi, çevirileri anadili konuşan okumadı.
 - **ChatGPT'den istenen:** kapak, kare kapak ve `terazi` simgesi. Şimdikiler geçici.
+
+- **23.12.2026 · ChatGPT · `tasarim/hup-135-terazi` · HUP-135**
+  > ChatGPT’ye atanmış HUP-135 Terazi için profesyonel 3D kapak, kare kapak ve şeffaf simgeyi bağımsız tasarım dalında tamamla; tüm modlarda mobil/masaüstü okunurluğunu incele, test et, taslak PR ve doğrulanmış deneme bağlantısını aynı kayda ekle. Claude’un aktif HUP-136 çalışmasını ve HUP-11’i tekrarlama; canlıya yayınlama ve birleştirme yapma.
+  - Başladı. Terazi kapakları, simge ve dört modun ekran okunurluğu inceleniyor.
 - **Rapor:** Çocuğun ağırlık koyarak iki tarafı eşitlediği Terazi oyunu hazır, testi yeşil olunca yayınlanacak.
 
 ### 2026-12-23 | Claude (saatlik oyun konuşması) | HUP-136 | Başladı | Pizza kesirleri (plandaki 26) | `claude/oyun-pizza-kesirleri`
