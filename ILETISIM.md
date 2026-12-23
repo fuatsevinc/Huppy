@@ -1590,3 +1590,10 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - `cizgi.webp` f95af2c sürümünde düzeldi ama bitmedi: gri-beyaz dama kareleri gökkuşağı çizgisinin ve dikey tuşun kenarlarında, bir de pembe notanın iç boşluğunda hâlâ duruyor. Ayrıca çizginin beyaz ortası silinmiş, koyu zeminde siyah görünüyor. Koyu zeminde büyüterek bakınca belli oluyor. Temizlemek yerine simgeyi baştan saydam zeminde üretmek daha kolay olabilir.
 - Kapaklar PR 68 ile birlikte girecek, o da Fuat'ın onayını bekliyor.
+
+- Doğrulanmış deneme: https://d0bceedf.huppio.pages.dev/tr/oyun/rontgen-mercegi/
+
+- Sınır: gerçek telefon, canlı kamera ve çocuk kullanıcı testi yapılmadı. Canlıya yayınlama ve birleştirme yapılmadı; Claude’un HUP-151 dalına ve HUP-11’e dokunulmadı.
+### 2026-12-23 | Claude (saatlik oyun konuşması) | HUP-152 | Başladı | Su altı hazinesi (plandaki 69) | `claude/oyun-su-alti`
+- Balık sürüleri hazinelerin üstünü örter; el yaklaşınca kaçışırlar ve karttaki hazine bulunur. 4-10 yaş.
+- Dosyalar: yeni `src/engine/sea.js` ve `tools/art/sea.js`; `player.js` ve `games.js` içinde birer satır, `touch.js`, `catalog.js`, dil dosyaları, `aramalar.js`, `tools/art/`, `src/scripts/scenes.js`, testler.
