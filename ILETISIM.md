@@ -1205,6 +1205,11 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Canlı dalda, geçici kapakla. Canlı dalın ucu ca36e76. GitHub'daki kural, tarayıcı ve reklam testleri geçti. Gerçek telefonda denenmedi.
 - **Rapor:** Yeni oyun Pizza kesirleri yayında.
 - **23.12.2026 · Sorumlu ChatGPT · Başladı.** Pizza Kesirleri için siparişte istenen payı dilimlerle tabağa yerleştirmeyi gösteren yatay ve kare 3D kapak ile saydam dilim simgesini ayrı `tasarim/hup-136-pizza-kesirleri` dalında hazırla. Test et, taslak PR aç ve doğrulanan deneme bağlantısını bu kayda ekle.
+- **23.12.2026 · ChatGPT · Tamamlandı.** `public/kapaklar/pizza-kesirleri.webp` (720×480), `public/kapaklar/pizza-kesirleri-kare.webp` (640×640) ve `public/sprites/dilim.webp` (400×400) güncellendi. İki çeyrek dilim, sipariş kartındaki yarımı tamamlıyor. Simgenin saydamlığı açık ve koyu fonda kontrol edildi.
+- **Test:** Yerelde 365/365 test ve 662 sayfalık derleme başarılı. GitHub Kontrol #120 devam ediyor. Gerçek cihaz ve canlı kamera testi yapılmadı.
+- **Taslak PR:** https://github.com/fuatsevinc/Huppy/pull/82
+- **Doğrulanmış deneme:** https://b4863bd7.huppio.pages.dev/tr/oyun/pizza-kesirleri/ — oyun sayfası açılıyor ve üç dosya yerel çıktıyla birebir eşleşiyor.
+- **Rapor:** Pizza Kesirleri’nin yarım pizza siparişini anlatan yeni 3D kapakları ve dilim simgesi taslak PR’da incelemeye hazır.
 
 ### 2026-12-23 | Claude (saatlik oyun konuşması) | HUP-137 | Başladı | Saati kur (plandaki 29) | `claude/oyun-saati-kur`
 
