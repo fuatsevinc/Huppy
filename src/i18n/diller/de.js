@@ -83,6 +83,7 @@ export default {
       recycle: 'Zieh den Müll in seine Tonne oder tippe erst auf den Müll, dann auf die Tonne',
       words: 'Tippe auf einen Buchstaben oder zieh ihn an seinen Platz',
       sea: 'Verscheuche die Fische mit dem Finger und tippe dann auf den gesuchten Schatz',
+      shade: 'Nimm den Gegenstand und lege ihn auf seinen eigenen Schatten',
       simon: 'Tippe die Farben in derselben Reihenfolge an',
       rps: 'Tippe auf Stein, Papier oder Schere',
       beat: 'Tippe auf den Ring, wenn die Kugel ankommt',
@@ -119,6 +120,7 @@ export default {
     songs: { jingle: 'Jingle Bells', nese: 'Ode an die Freude', yildiz: 'Funkel, funkel, kleiner Stern', saints: 'When the Saints', elise: 'Für Elise', turk: 'Türkischer Marsch', cancan: 'Cancan', jacques: 'Bruder Jakob' },
     alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZÄÖÜ',
     versions: {
+      shade: { kolay: 'Leichte Schatten: ab 3 Jahren', benzer: 'Ähnliche Schatten: ab 5 Jahren', donuk: 'Gedrehte Schatten: ab 7 Jahren' },
       sea: { koy: 'Ruhige Bucht: ab 4 Jahren', suru: 'Fischschwarm: ab 6 Jahren', liste: 'Liste des Kapitäns: ab 8 Jahren' },
       words: { golge: 'Schattenbuchstaben: ab 5 Jahren', harf: 'Buchstaben ordnen: ab 6 Jahren', uzun: 'Lange Wörter: ab 8 Jahren' },
       recycle: { iki: 'Zwei Tonnen: ab 4 Jahren', uc: 'Drei Tonnen: ab 5 Jahren', dort: 'Vier Tonnen: ab 7 Jahren' },
@@ -450,6 +452,12 @@ export default {
       about: 'Der Meeresboden ist voller Schätze: Perlen, eine Krone, eine Truhe, Gold! Aber Fische schwimmen davor. Streck die Hand aus, die Fische flitzen weg, und du findest den Schatz von der Karte. Mit der Kamera siehst du dich selbst unter Wasser.',
       steps: ['Wähle die Variante, die zu dir passt. In der ruhigen Bucht gibt es wenige Fische, im Schwarm viele. Bei der Liste des Kapitäns schließt sich die Karte nach vier Sekunden.', 'Schau auf die Karte oben: Welche Schätze werden gesucht?', 'Geh mit der Hand nah an die Fische, dann flitzen sie weg. Halte den Finger kurz über den Schatz. Ohne Kamera tippst du erst auf den Fisch, dann auf den Schatz.', 'Es gibt acht Tauchgänge. Hast du alles von der Karte gefunden, beginnt der nächste.'],
       tips: ['Die Fische kommen bald zurück, also sei flink.', 'Ohne Fehler gibt es drei Punkte.', 'Sag bei der Liste des Kapitäns die Namen der Schätze laut, dann merkst du sie dir besser.', 'Kommst du nicht weiter, zeigt das Fragezeichen, wo ein Schatz liegt.'],
+    },
+    shade: {
+      name: 'Wem gehört der Schatten?', how: 'Lege jeden Gegenstand auf seinen Schatten',
+      about: 'In den Lichtkreisen sind Schatten, aber ihre Besitzer warten unten. Nimm die Ente, den Zug oder die Gitarre und lege sie auf den passenden Schatten. Stimmt es, wird der Schatten bunt.',
+      steps: ['Wähle die Variante, die zu dir passt. In der leichten gibt es drei Schatten. Ähnliche Schatten sehen fast gleich aus, gedrehte liegen auf der Seite oder stehen kopf.', 'Schau dir die Schatten im Licht an: Welcher gehört wem?', 'Greif einen Gegenstand mit den Fingern und bring ihn über seinen Schatten. Ohne Kamera ziehst du ihn oder tippst erst auf den Gegenstand, dann auf den Schatten.', 'Es gibt acht Runden. Haben alle ihren Schatten gefunden, beginnt die nächste.'],
+      tips: ['Achte auf Ohren, Schwänze und Henkel, sie verraten den Schatten.', 'In den zwei schwereren Varianten gehört ein Schatten niemandem.', 'Ohne Fehler gibt es drei Punkte.', 'Kommst du nicht weiter, zeigt das Fragezeichen den richtigen Schatten.'],
     },
     simon: {
       name: 'Farben merken', how: 'Wiederhol die Farben in der gleichen Reihenfolge',
