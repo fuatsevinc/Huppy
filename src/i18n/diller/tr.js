@@ -283,9 +283,9 @@ export default {
     },
     piano: {
       name: 'Piyano', how: 'Tuşlara parmak uçlarınla dokun',
-      about: 'Renkli tuşlar ekranda dizilir, parmak ucunla dokununca nota çalar. Telefonu yan çevirirsen tuş sayısı yediden ona çıkar.',
-      steps: ['Elini tuşların üstünde tut.', 'Parmağını bir tuşun içine indir.', 'Notaların adı tuşların üstünde yazar.'],
-      tips: ['Tek parmakla başla, sonra öbür elini ekle.', 'İlk ezgi: Do Do Sol Sol La La Sol.', 'Tuştan tuşa kayarak da çalabilirsin.'],
+      about: 'Üstten görünen gerçek bir piyano: siyah ve beyaz tuşlar, iki el, bütün parmaklar. Bastığın tuş mavi yanar ve parmağını kaldırana kadar basılı kalır. Telefonu yan çevirirsen tuşlar çoğalır.',
+      steps: ['Elini tuşların üstünde tut, parmaklarını aç.', 'Parmağını bir tuşa indir, sonra kaldır.', 'Notaların adı beyaz tuşların ucunda yazar.'],
+      tips: ['Tek parmakla başla, sonra öbür elini ekle.', 'İlk ezgi: Do Do Sol Sol La La Sol.', 'Tuştan tuşa kayarak da çalabilirsin.', 'Elini indirmeden parmağını tek tek de vurabilirsin.'],
     },
     wave: {
       name: 'Sihirli ses', how: 'Elini kaldır ses incelsin, parmaklarını aç ses yükselsin',

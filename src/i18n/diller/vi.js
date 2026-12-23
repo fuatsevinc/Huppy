@@ -281,9 +281,9 @@ export default {
     },
     piano: {
       name: 'Piano', how: 'Chạm vào phím đàn bằng đầu ngón tay',
-      about: 'Các phím nhiều màu xếp trên màn hình và phát ra nốt nhạc khi đầu ngón tay chạm vào. Xoay ngang điện thoại để có mười phím thay vì bảy.',
-      steps: ['Giữ tay phía trên các phím.', 'Hạ ngón tay xuống một phím.', 'Tên nốt được ghi trên phím.'],
-      tips: ['Bắt đầu bằng một ngón, rồi thêm tay kia.', 'Giai điệu đầu tiên của bạn: Đồ Đồ Sol Sol La La Sol.', 'Bạn cũng có thể chơi bằng cách lướt từ phím này sang phím khác.'],
+      about: 'Một cây đàn piano thật nhìn từ trên xuống, có phím đen và phím trắng cho cả hai tay và mọi ngón tay. Phím bạn nhấn sáng màu xanh dương và giữ nguyên cho đến khi bạn nhấc ngón tay. Xoay ngang điện thoại để có nhiều phím hơn.',
+      steps: ['Giữ tay phía trên các phím, mở các ngón tay.', 'Hạ một ngón tay xuống phím rồi nhấc lên.', 'Tên nốt được ghi ở đầu các phím trắng.'],
+      tips: ['Bắt đầu bằng một ngón, rồi thêm tay kia.', 'Giai điệu đầu tiên của bạn: Đồ Đồ Sol Sol La La Sol.', 'Bạn cũng có thể chơi bằng cách lướt từ phím này sang phím khác.', 'Bạn cũng có thể giữ yên bàn tay và gõ từng ngón một.'],
     },
     wave: {
       name: 'Âm thanh kỳ diệu', how: 'Nâng tay để âm cao hơn, mở ngón tay để tiếng to hơn',

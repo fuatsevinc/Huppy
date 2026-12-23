@@ -281,9 +281,9 @@ export default {
     },
     piano: {
       name: 'Piano', how: 'Raak de toetsen aan met je vingertoppen',
-      about: 'Gekleurde toetsen staan op een rij en klinken als je vingertop ze raakt. Draai je telefoon opzij en je krijgt tien toetsen in plaats van zeven.',
-      steps: ['Houd je hand boven de toetsen.', 'Laat je vinger zakken op een toets.', 'De namen van de noten staan op de toetsen.'],
-      tips: ['Begin met één vinger en gebruik daarna ook je andere hand.', 'Je eerste wijsje: C C G G A A G.', 'Je kunt ook van toets naar toets glijden.'],
+      about: 'Een echte piano van bovenaf gezien, met zwarte en witte toetsen voor twee handen en al je vingers. De toets die je indrukt licht blauw op en blijft omlaag tot je je vinger optilt. Draai je telefoon opzij en je krijgt meer toetsen.',
+      steps: ['Houd je hand boven de toetsen met je vingers open.', 'Laat een vinger zakken op een toets en til hem weer op.', 'De namen van de noten staan vooraan op de witte toetsen.'],
+      tips: ['Begin met één vinger en gebruik daarna ook je andere hand.', 'Je eerste wijsje: C C G G A A G.', 'Je kunt ook van toets naar toets glijden.', 'Je kunt je hand ook stilhouden en met één vinger tegelijk tikken.'],
     },
     wave: {
       name: 'Magisch geluid', how: 'Hand omhoog voor hoge tonen, vingers open voor meer volume',

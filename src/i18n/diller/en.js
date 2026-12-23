@@ -281,9 +281,9 @@ export default {
     },
     piano: {
       name: 'Piano', how: 'Touch the keys with your fingertips',
-      about: 'Colourful keys line up on screen and play a note when your fingertip touches them. Turn your phone sideways to get ten keys instead of seven.',
-      steps: ['Hold your hand above the keys.', 'Bring your finger down into a key.', 'The names of the notes are written on the keys.'],
-      tips: ['Start with one finger, then add your other hand.', 'Your first tune: C C G G A A G.', 'You can also play by sliding from key to key.'],
+      about: 'A real piano seen from above, with black and white keys for both hands and all your fingers. The key you press lights up blue and stays down until you lift your finger. Turn your phone sideways to get more keys.',
+      steps: ['Hold your hand above the keys with your fingers open.', 'Bring a finger down onto a key, then lift it.', 'The names of the notes are written at the end of the white keys.'],
+      tips: ['Start with one finger, then add your other hand.', 'Your first tune: C C G G A A G.', 'You can also play by sliding from key to key.', 'You can also tap with one finger at a time while your hand stays still.'],
     },
     wave: {
       name: 'Magic sound', how: 'Raise your hand for higher notes, open your fingers for more volume',
