@@ -84,6 +84,7 @@ export default {
       recycle: 'Fais glisser le déchet dans son bac, ou touche le déchet puis le bac',
       words: 'Touche une lettre ou fais-la glisser à sa place',
       sea: 'Fais fuir les poissons avec le doigt, puis touche le trésor de la carte',
+      shade: 'Prends l’objet et pose-le sur son ombre',
       simon: 'Touche les couleurs dans le même ordre',
       rps: 'Touche pierre, feuille ou ciseaux',
       beat: 'Touche l’anneau quand la boule arrive',
@@ -120,6 +121,7 @@ export default {
     songs: { jingle: 'Jingle Bells', nese: 'Hymne à la joie', yildiz: 'Ah ! vous dirai-je, maman', saints: 'When the Saints', elise: 'La Lettre à Élise', turk: 'Marche turque', cancan: 'Cancan', jacques: 'Frère Jacques' },
     alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
     versions: {
+      shade: { kolay: 'Ombres faciles : dès 3 ans', benzer: 'Ombres semblables : dès 5 ans', donuk: 'Ombres tournées : dès 7 ans' },
       sea: { koy: 'Baie calme : dès 4 ans', suru: 'Banc de poissons : dès 6 ans', liste: 'La liste du capitaine : dès 8 ans' },
       words: { golge: 'Lettres en ombre : dès 5 ans', harf: 'Range les lettres : dès 6 ans', uzun: 'Mots longs : dès 8 ans' },
       recycle: { iki: 'Deux bacs : dès 4 ans', uc: 'Trois bacs : dès 5 ans', dort: 'Quatre bacs : dès 7 ans' },
@@ -280,9 +282,9 @@ export default {
     },
     piano: {
       name: 'Piano', how: 'Touche les touches du bout des doigts',
-      about: 'Des touches colorées s’alignent à l’écran et sonnent quand ton doigt les touche. Tourne ton téléphone à l’horizontale pour avoir dix touches au lieu de sept.',
-      steps: ['Tiens ta main au-dessus des touches.', 'Abaisse un doigt sur une touche.', 'Le nom des notes est écrit sur les touches.'],
-      tips: ['Commence avec un doigt, puis ajoute l’autre main.', 'Ta première mélodie : Do Do Sol Sol La La Sol.', 'Tu peux aussi glisser d’une touche à l’autre.'],
+      about: 'Un vrai piano vu d’en haut, avec des touches noires et blanches pour les deux mains et tous les doigts. La touche enfoncée s’allume en bleu et reste baissée jusqu’à ce que tu lèves le doigt. Tourne ton téléphone à l’horizontale pour avoir plus de touches.',
+      steps: ['Tiens ta main au-dessus des touches, doigts ouverts.', 'Abaisse un doigt sur une touche, puis relève-le.', 'Le nom des notes est écrit au bout des touches blanches.'],
+      tips: ['Commence avec un doigt, puis ajoute l’autre main.', 'Ta première mélodie : Do Do Sol Sol La La Sol.', 'Tu peux aussi glisser d’une touche à l’autre.', 'Tu peux aussi garder la main immobile et taper avec un seul doigt à la fois.'],
     },
     wave: {
       name: 'Son magique', how: 'Lève la main pour les aigus, écarte les doigts pour le volume',
@@ -451,6 +453,12 @@ export default {
       about: 'Le fond de la mer est plein de trésors : des perles, une couronne, un coffre, de l’or ! Mais des poissons nagent devant. Tends la main, les poissons filent, et tu trouves le trésor de la carte. Avec la caméra, tu te vois sous la mer.',
       steps: ['Choisis la version qui te convient. Il y a peu de poissons dans la baie calme et beaucoup dans le banc. Avec la liste du capitaine, la carte se ferme après quatre secondes.', 'Regarde la carte en haut : quels trésors faut-il trouver ?', 'Approche la main des poissons, ils filent. Garde le doigt un instant sur le trésor. Sans caméra, touche d’abord le poisson, puis le trésor.', 'Il y a huit plongées. Quand tu as tout trouvé, une nouvelle plongée commence.'],
       tips: ['Les poissons reviennent vite, dépêche-toi.', 'Sans erreur, tu gagnes trois points.', 'Avec la liste du capitaine, dis le nom des trésors à voix haute, tu les retiendras mieux.', 'Si tu es bloqué, le point d’interrogation montre où se trouve un trésor.'],
+    },
+    shade: {
+      name: 'À qui est cette ombre ?', how: 'Pose chaque objet sur son ombre',
+      about: 'Il y a des ombres dans les ronds de lumière, mais leurs propriétaires attendent en bas. Prends le canard, le train ou la guitare et pose-le sur son ombre. Si c’est la bonne, elle prend des couleurs.',
+      steps: ['Choisis la version qui te convient. La plus facile a trois ombres. Les ombres semblables se ressemblent beaucoup, les ombres tournées sont couchées ou à l’envers.', 'Regarde les ombres dans la lumière : à qui sont-elles ?', 'Prends un objet avec les doigts et amène-le sur son ombre. Sans caméra, fais-le glisser, ou touche d’abord l’objet, puis l’ombre.', 'Il y a huit manches. Quand chaque objet a trouvé son ombre, une nouvelle manche commence.'],
+      tips: ['Regarde les oreilles, les queues et les anses : elles trahissent l’ombre.', 'Dans les deux versions difficiles, une ombre n’appartient à personne.', 'Sans erreur, tu gagnes trois points.', 'Si tu es bloqué, le point d’interrogation montre la bonne ombre.'],
     },
     simon: {
       name: 'Mémoire des couleurs', how: 'Répète les couleurs dans le même ordre',

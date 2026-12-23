@@ -7,7 +7,7 @@ const seg = (p, a, b) => { const dx = b.x - a.x, dy = b.y - a.y, t = clamp(((p.x
 
 GAMES.splice(GAMES.findIndex(g => g.id === 'free') + 1, 0,
   { id: 'drums', music: true, icon: 'davul', free: true, tips: true },
-  { id: 'piano', music: true, icon: 'piyano', free: true, tips: true, fingers: true },
+  { id: 'piano', music: true, icon: 'piyano', free: true, fingers: true, glass: true },
   { id: 'wave', music: true, icon: 'dalga', free: true, fingers: true });
 GAMES.push(
   { id: 'simon', icon: 'renkler', lives: 3, tips: true },
@@ -75,17 +75,6 @@ Object.assign(Game.prototype, {
       x.drawImage(sprite('d-' + d.n), -s / 2, -s / 2, s, s);
       if (h > .02) { x.globalAlpha = h; x.strokeStyle = '#fff'; x.lineWidth = U * .012; el(rx * (1.05 + (1 - h) * .35), ry * (1.05 + (1 - h) * .35)); x.stroke(); } x.restore();
     }
-  },
-
-  // ---- piyano
-  keys() { const { W, H } = this, n = W > H ? 10 : 7, w = W * .94 / n; return this.set ||= Array.from({ length: n }, (_, i) => ({ i, x: W * .03 + i * w, y: H * .5, w, h: H * (W > H ? .3 : .22), hit: 0, f: 261.63 * 2 ** ([0, 2, 4, 5, 7, 9, 11, 12, 14, 16][i] / 12) })); },
-  piano(dt, hands) {
-    for (const [k, v] of this.strikes(hands, this.keys(), dt, (k, a, b) => { for (let i = 0; i <= 4; i++) { const X = a.x + (b.x - a.x) * i / 4, Y = a.y + (b.y - a.y) * i / 4; if (X > k.x && X < k.x + k.w && Y > k.y && Y < k.y + k.h) return true; } return false; }, true)) { k.hit = 1; this.learn?.(k); this.burst(k.x + k.w / 2, k.y, KEYC[k.i % 7], 10, .6); try { this.sound?.note(k.f, .45 + .4 * v, 1.4, 0, this.mode?.id); } catch (e) { console.warn(e); } }
-    for (const k of this.keys()) k.hit = Math.max(0, k.hit - dt * 3);
-  },
-  pianoDraw(x) {
-    const { U } = this; for (const k of this.keys()) { const d = k.hit * U * .012; const c = KEYC[k.i % 7], r = U * .022, face = (o, f) => { x.fillStyle = f; x.beginPath(); x.roundRect(k.x + 2, k.y + o, k.w - 4, k.h, r); x.fill(); }, g = x.createLinearGradient(0, k.y, 0, k.y + k.h); g.addColorStop(0, '#ffffffb0'); g.addColorStop(.12, '#ffffff38'); g.addColorStop(.75, '#ffffff00'); g.addColorStop(1, '#1c143050'); face(U * .02, '#1c1430a0'); x.globalAlpha = .8 + .2 * k.hit; face(d, c); face(d, g); if (k.hit > .02) { x.globalAlpha = k.hit * .5; face(d, '#fff'); } x.globalAlpha = 1; this.label(x, T.notes[k.i % 7], k.x + k.w / 2, k.y + k.h * .8 + d, Math.min(U * .05, k.w * .36)); }
-    this.learnDraw?.(x);
   },
 
   // ---- sihirli ses: her el ayrı bir ses, yükseklik notayı, parmak açıklığı gücü belirler
@@ -176,5 +165,5 @@ Object.assign(Game.prototype, {
     else { this.label(x, T.rpsCount[R.beat], W / 2, H * .3, U * .13, '#ffcb2e'); if (R.live && !this.touch) { const q = U * .13; x.drawImage(sprite(R.live), W / 2 - q / 2, H * .72 - q / 2, q, q); } }
   },
 });
-const CYM = new Set(['crash', 'ride', 'hat']), DRUM = { kick: '#e5263c', snare: '#1e7bff', tom1: '#ff8a14', tom2: '#1fc24a', floor: '#7a3cff' }, KEYC = ['#ff3d5a', '#ff8a14', '#ffd000', '#1fc24a', '#00c4c8', '#1e6bff', '#a03cff'];
+const CYM = new Set(['crash', 'ride', 'hat']), DRUM = { kick: '#e5263c', snare: '#1e7bff', tom1: '#ff8a14', tom2: '#1fc24a', floor: '#7a3cff' };
 SPRITES.push('davul', 'saksafon', 'trompet', 'gitar', 'keman', 'nota', 'piyano', 'dalga', 'renkler', 'köstebek', 'altınköstebek', 'kirpi', 'raket', 'taş', 'kağıt', 'makas', 'tenis', 'çukur', 'renk0', 'renk1', 'renk2', 'renk3', ...['crash', 'ride', 'hat', 'snare', 'tom1', 'tom2', 'floor', 'kick'].map(n => 'd-' + n));

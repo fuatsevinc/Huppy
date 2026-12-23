@@ -84,6 +84,7 @@ export default {
       recycle: 'Arraste o lixo até a lixeira ou toque no lixo e depois na lixeira',
       words: 'Toque em uma letra ou arraste até o lugar dela',
       sea: 'Espante os peixes com o dedo e depois toque no tesouro do cartão',
+      shade: 'Pegue o objeto e solte sobre a própria sombra',
       simon: 'Toque nas cores na mesma ordem',
       rps: 'Toque em pedra, papel ou tesoura',
       beat: 'Toque no anel quando a bola chegar',
@@ -120,6 +121,7 @@ export default {
     songs: { jingle: 'Jingle Bells', nese: 'Ode à Alegria', yildiz: 'Brilha, brilha, estrelinha', saints: 'When the Saints', elise: 'Für Elise', turk: 'Marcha turca', cancan: 'Cancã', jacques: 'Frère Jacques' },
     alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
     versions: {
+      shade: { kolay: 'Sombras fáceis: a partir de 3', benzer: 'Sombras parecidas: a partir de 5', donuk: 'Sombras giradas: a partir de 7' },
       sea: { koy: 'Baía calma: a partir de 4', suru: 'Cardume: a partir de 6', liste: 'A lista do capitão: a partir de 8' },
       words: { golge: 'Letras com sombra: a partir de 5', harf: 'Ordene as letras: a partir de 6', uzun: 'Palavras longas: a partir de 8' },
       recycle: { iki: 'Duas lixeiras: a partir de 4', uc: 'Três lixeiras: a partir de 5', dort: 'Quatro lixeiras: a partir de 7' },
@@ -280,9 +282,9 @@ export default {
     },
     piano: {
       name: 'Piano', how: 'Toque nas teclas com a ponta dos dedos',
-      about: 'Teclas coloridas ficam lado a lado na tela e soam quando você encosta o dedo. Vire o celular de lado e terá dez teclas em vez de sete.',
-      steps: ['Deixe a mão acima das teclas.', 'Desça o dedo sobre uma tecla.', 'O nome das notas está escrito nas teclas.'],
-      tips: ['Comece com um dedo e depois use também a outra mão.', 'Sua primeira melodia: Dó Dó Sol Sol Lá Lá Sol.', 'Você também pode tocar deslizando de tecla em tecla.'],
+      about: 'Um piano de verdade visto de cima, com teclas pretas e brancas para as duas mãos e todos os dedos. A tecla que você aperta acende em azul e fica abaixada até você levantar o dedo. Vire o celular de lado e terá mais teclas.',
+      steps: ['Deixe a mão acima das teclas, com os dedos abertos.', 'Desça um dedo sobre uma tecla e depois levante.', 'O nome das notas está escrito na ponta das teclas brancas.'],
+      tips: ['Comece com um dedo e depois use também a outra mão.', 'Sua primeira melodia: Dó Dó Sol Sol Lá Lá Sol.', 'Você também pode tocar deslizando de tecla em tecla.', 'Você também pode manter a mão parada e tocar com um dedo de cada vez.'],
     },
     wave: {
       name: 'Som mágico', how: 'Suba a mão para agudos, abra os dedos para mais volume',
@@ -451,6 +453,12 @@ export default {
       about: 'O fundo do mar está cheio de tesouros: pérolas, uma coroa, um baú, ouro! Mas os peixes nadam na frente. Estenda a mão, os peixes fogem e você acha o tesouro do cartão. Com a câmera, você se vê debaixo d’água.',
       steps: ['Escolha a versão que combina com você. Na baía calma há poucos peixes, no cardume há muitos. Na lista do capitão o cartão fecha depois de quatro segundos.', 'Olhe o cartão no alto: quais tesouros estão sendo procurados?', 'Aproxime a mão dos peixes e eles fogem. Segure o dedo um instante sobre o tesouro. Sem câmera, toque primeiro no peixe e depois no tesouro.', 'São oito mergulhos. Quando você acha tudo o que está no cartão, começa outro.'],
       tips: ['Os peixes voltam logo, então seja rápido.', 'Sem nenhum erro você ganha três pontos.', 'Na lista do capitão, diga em voz alta o nome dos tesouros, assim você lembra melhor.', 'Se travar, o ponto de interrogação mostra onde há um tesouro.'],
+    },
+    shade: {
+      name: 'De quem é a sombra?', how: 'Coloque cada objeto sobre a sua sombra',
+      about: 'Nos círculos de luz há sombras, mas os donos esperam embaixo. Pegue o pato, o trem ou o violão e solte sobre a sombra certa. Se combinar, a sombra ganha cor.',
+      steps: ['Escolha a versão que combina com você. A fácil tem três sombras. As parecidas são quase iguais, e as giradas estão deitadas ou de cabeça para baixo.', 'Olhe as sombras na luz: de quem é cada uma?', 'Pegue um objeto com os dedos e leve até a sombra dele. Sem câmera, arraste, ou toque primeiro no objeto e depois na sombra.', 'São oito rodadas. Quando cada objeto acha a sua sombra, começa outra.'],
+      tips: ['Repare nas orelhas, nos rabos e nas alças: eles entregam a sombra.', 'Nas duas versões difíceis, uma sombra não tem dono.', 'Sem nenhum erro você ganha três pontos.', 'Se travar, o ponto de interrogação mostra a sombra certa.'],
     },
     simon: {
       name: 'Memória das cores', how: 'Repita as cores na mesma ordem',

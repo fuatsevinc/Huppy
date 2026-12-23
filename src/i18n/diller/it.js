@@ -84,6 +84,7 @@ export default {
       recycle: 'Trascina il rifiuto nel suo bidone, o tocca il rifiuto e poi il bidone',
       words: 'Tocca una lettera o trascinala al suo posto',
       sea: 'Fai scappare i pesci con il dito, poi tocca il tesoro della carta',
+      shade: 'Prendi l’oggetto e lascialo sulla sua ombra',
       simon: 'Tocca i colori nello stesso ordine',
       rps: 'Tocca sasso, carta o forbici',
       beat: 'Tocca l’anello quando arriva la pallina',
@@ -120,6 +121,7 @@ export default {
     songs: { jingle: 'Jingle Bells', nese: 'Inno alla gioia', yildiz: 'Brilla, brilla la stellina', saints: 'When the Saints', elise: 'Per Elisa', turk: 'Marcia turca', cancan: 'Can-can', jacques: 'Fra Martino' },
     alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
     versions: {
+      shade: { kolay: 'Ombre facili: da 3 anni', benzer: 'Ombre simili: da 5 anni', donuk: 'Ombre girate: da 7 anni' },
       sea: { koy: 'Baia calma: da 4 anni', suru: 'Banco di pesci: da 6 anni', liste: 'La lista del capitano: da 8 anni' },
       words: { golge: 'Lettere in ombra: da 5 anni', harf: 'Ordina le lettere: da 6 anni', uzun: 'Parole lunghe: da 8 anni' },
       recycle: { iki: 'Due bidoni: da 4 anni', uc: 'Tre bidoni: da 5 anni', dort: 'Quattro bidoni: da 7 anni' },
@@ -280,9 +282,9 @@ export default {
     },
     piano: {
       name: 'Pianoforte', how: 'Tocca i tasti con la punta delle dita',
-      about: 'I tasti colorati sono in fila sullo schermo e suonano quando li tocchi con il dito. Se giri il telefono in orizzontale, i tasti diventano dieci invece di sette.',
-      steps: ['Tieni la mano sopra i tasti.', 'Abbassa il dito su un tasto.', 'Il nome delle note è scritto sui tasti.'],
-      tips: ['Inizia con un dito, poi aggiungi l’altra mano.', 'La tua prima melodia: Do Do Sol Sol La La Sol.', 'Puoi suonare anche scivolando da un tasto all’altro.'],
+      about: 'Un vero pianoforte visto dall’alto, con tasti bianchi e neri per due mani e tutte le dita. Il tasto premuto si illumina di blu e resta giù finché non alzi il dito. Se giri il telefono in orizzontale, i tasti aumentano.',
+      steps: ['Tieni la mano sopra i tasti con le dita aperte.', 'Abbassa un dito su un tasto, poi alzalo.', 'Il nome delle note è scritto in fondo ai tasti bianchi.'],
+      tips: ['Inizia con un dito, poi aggiungi l’altra mano.', 'La tua prima melodia: Do Do Sol Sol La La Sol.', 'Puoi suonare anche scivolando da un tasto all’altro.', 'Puoi anche tenere ferma la mano e battere con un dito alla volta.'],
     },
     wave: {
       name: 'Suono magico', how: 'Mano in alto per note acute, dita aperte per più volume',
@@ -451,6 +453,12 @@ export default {
       about: 'Il fondo del mare è pieno di tesori: perle, una corona, un forziere, oro! Ma i pesci ci nuotano davanti. Allunga la mano, i pesci scappano via e trovi il tesoro della carta. Con la fotocamera ti vedi sott’acqua.',
       steps: ['Scegli la versione adatta a te. Nella baia calma ci sono pochi pesci, nel banco tanti. Nella lista del capitano la carta si chiude dopo quattro secondi.', 'Guarda la carta in alto: quali tesori si cercano?', 'Avvicina la mano ai pesci e scappano. Tieni il dito per un momento sul tesoro. Senza fotocamera tocca prima il pesce e poi il tesoro.', 'Ci sono otto immersioni. Quando trovi tutto quello che c’è sulla carta, ne inizia un’altra.'],
       tips: ['I pesci tornano presto, quindi fai in fretta.', 'Senza errori prendi tre punti.', 'Nella lista del capitano di’ ad alta voce il nome dei tesori: li ricordi meglio.', 'Se non sai andare avanti, il punto interrogativo mostra dov’è un tesoro.'],
+    },
+    shade: {
+      name: 'Di chi è l’ombra?', how: 'Metti ogni oggetto sulla sua ombra',
+      about: 'Nei cerchi di luce ci sono delle ombre, ma i loro proprietari aspettano in basso. Prendi la papera, il treno o la chitarra e lasciala sulla sua ombra. Se è quella giusta, l’ombra si colora.',
+      steps: ['Scegli la versione adatta a te. Quella facile ha tre ombre. Le ombre simili si somigliano molto, quelle girate sono coricate o a testa in giù.', 'Guarda le ombre nella luce: di chi sono?', 'Prendi un oggetto con le dita e portalo sulla sua ombra. Senza fotocamera trascinalo, oppure tocca prima l’oggetto e poi l’ombra.', 'Ci sono otto turni. Quando ogni oggetto ha trovato la sua ombra, ne inizia un altro.'],
+      tips: ['Guarda le orecchie, le code e i manici: svelano l’ombra.', 'Nelle due versioni difficili un’ombra non è di nessuno.', 'Senza errori prendi tre punti.', 'Se non sai andare avanti, il punto interrogativo mostra l’ombra giusta.'],
     },
     simon: {
       name: 'Memoria dei colori', how: 'Ripeti i colori nello stesso ordine',

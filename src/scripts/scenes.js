@@ -30,6 +30,7 @@ export const scenes = {
   slime:  ['#8a5cff','#2f1470',''],
   sling:  ['#ffa45c','#a8321a','topbot1 yildiz robot-sevinc'],
   sketch: ['#6a2bd0','#180833',''],
+  shade: ['#8a5fc4','#4a3a9c','ordek'],
   sea: ['#38c6f0','#0c4bb0','s-sandik h-balik b-mavi'],
   words: ['#a77bff','#5b2bc4','ordek robot-merhaba'],
   recycle: ['#ffd04a','#1f8a4c','a-gazete a-kavanoz robot-merhaba'],
@@ -359,6 +360,13 @@ export function paint(ctx, id, time, target) {
       if(X>0){ run('#ffd9fb',4,max(12,X-11),Math.min(86,X)); line('#ff2fe650',4,X,0,X,100); line('#ff4fe9',1.3,X,0,X,100); if(X>12&&X<86){ oval('#ff18e060',X,at(X),10); oval('#ff18e0',X,at(X),6.5); oval('#fff',X,at(X),2.2); note(X+5,at(X)-13-3*beat,'#ffeb59'); } }
       else { oval('#c8ff3c',end,at(end),3.4); oval('#fff',end,at(end),1.4); }
       break;
+    }
+    case 'shade': {
+      // Ördek gölgesinin üstüne uçar, ışık parlar, yeniden aşağı iner. Gölge, tuvalin dışına çizilen resmin gölgesidir (Safari tuvalde filtre bilmez).
+      const q=t<.2?0:t<.5?(t-.2)/.3:t<.85?1:1-(t-.85)/.15, e=q*q*(3-2*q), hop=e>.98?Math.abs(sin(t*tau*4))*4:0;
+      oval('#ffe9a030',50,44,44,44); oval('#1c1430',50,44,37,37); oval(e>.98?'#3ed35c':'#fff',50,44,35.5,35.5); oval('#ffe6a6',50,44,33,33);
+      if(e<.98) { x.save(); x.shadowColor='#3a2f63'; x.shadowOffsetX=900*x.getTransform().a; draw('ordek',50-900,45,52,0); x.restore(); }
+      draw('ordek',50+(1-e)*24,45+(1-e)*42-hop,52-(1-e)*12,(1-e)*.2); break;
     }
     case 'sea': {
       // Balıklar sandığın önünden kaçışır, sandık parlar, balıklar geri gelir.

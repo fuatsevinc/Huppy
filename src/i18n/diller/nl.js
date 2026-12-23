@@ -84,6 +84,7 @@ export default {
       recycle: 'Sleep het afval naar zijn bak, of tik op het afval en dan op de bak',
       words: 'Tik op een letter of sleep hem naar zijn plek',
       sea: 'Jaag de vissen weg met je vinger en tik dan op de schat van de kaart',
+      shade: 'Pak het voorwerp en leg het op zijn eigen schaduw',
       simon: 'Tik de kleuren in dezelfde volgorde aan',
       rps: 'Tik op steen, papier of schaar',
       beat: 'Tik op de ring als de bal er is',
@@ -120,6 +121,7 @@ export default {
     songs: { jingle: 'Jingle Bells', nese: 'Ode aan de vreugde', yildiz: 'Altijd is Kortjakje ziek', saints: 'When the Saints', elise: 'Für Elise', turk: 'Turkse mars', cancan: 'Cancan', jacques: 'Vader Jacob' },
     alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
     versions: {
+      shade: { kolay: 'Makkelijke schaduwen: vanaf 3', benzer: 'Schaduwen die op elkaar lijken: vanaf 5', donuk: 'Gedraaide schaduwen: vanaf 7' },
       sea: { koy: 'Rustige baai: vanaf 4', suru: 'School vissen: vanaf 6', liste: 'De lijst van de kapitein: vanaf 8' },
       words: { golge: 'Schaduwletters: vanaf 5', harf: 'Letters ordenen: vanaf 6', uzun: 'Lange woorden: vanaf 8' },
       recycle: { iki: 'Twee bakken: vanaf 4', uc: 'Drie bakken: vanaf 5', dort: 'Vier bakken: vanaf 7' },
@@ -280,9 +282,9 @@ export default {
     },
     piano: {
       name: 'Piano', how: 'Raak de toetsen aan met je vingertoppen',
-      about: 'Gekleurde toetsen staan op een rij en klinken als je vingertop ze raakt. Draai je telefoon opzij en je krijgt tien toetsen in plaats van zeven.',
-      steps: ['Houd je hand boven de toetsen.', 'Laat je vinger zakken op een toets.', 'De namen van de noten staan op de toetsen.'],
-      tips: ['Begin met één vinger en gebruik daarna ook je andere hand.', 'Je eerste wijsje: C C G G A A G.', 'Je kunt ook van toets naar toets glijden.'],
+      about: 'Een echte piano van bovenaf gezien, met zwarte en witte toetsen voor twee handen en al je vingers. De toets die je indrukt licht blauw op en blijft omlaag tot je je vinger optilt. Draai je telefoon opzij en je krijgt meer toetsen.',
+      steps: ['Houd je hand boven de toetsen met je vingers open.', 'Laat een vinger zakken op een toets en til hem weer op.', 'De namen van de noten staan vooraan op de witte toetsen.'],
+      tips: ['Begin met één vinger en gebruik daarna ook je andere hand.', 'Je eerste wijsje: C C G G A A G.', 'Je kunt ook van toets naar toets glijden.', 'Je kunt je hand ook stilhouden en met één vinger tegelijk tikken.'],
     },
     wave: {
       name: 'Magisch geluid', how: 'Hand omhoog voor hoge tonen, vingers open voor meer volume',
@@ -451,6 +453,12 @@ export default {
       about: 'De zeebodem ligt vol schatten: parels, een kroon, een kist, goud! Maar er zwemmen vissen voor. Steek je hand uit, de vissen schieten weg en je vindt de schat van de kaart. Met de camera zie je jezelf onder water.',
       steps: ['Kies de versie die bij je past. In de rustige baai zijn weinig vissen, in de school veel. Bij de lijst van de kapitein gaat de kaart na vier seconden dicht.', 'Kijk naar de kaart bovenaan: welke schatten worden gezocht?', 'Ga met je hand naar de vissen en ze schieten weg. Houd je vinger even op de schat. Zonder camera tik je eerst op de vis en dan op de schat.', 'Er zijn acht duiken. Heb je alles van de kaart gevonden, dan begint een nieuwe duik.'],
       tips: ['De vissen komen snel terug, dus wees vlug.', 'Zonder fouten krijg je drie punten.', 'Zeg bij de lijst van de kapitein de namen van de schatten hardop, dan onthoud je ze beter.', 'Kom je er niet uit, dan laat het vraagteken zien waar een schat ligt.'],
+    },
+    shade: {
+      name: 'Van wie is de schaduw?', how: 'Leg elk voorwerp op zijn schaduw',
+      about: 'In de lichtkringen zie je schaduwen, maar hun eigenaars wachten onderaan. Pak de eend, de trein of de gitaar en leg die op de juiste schaduw. Klopt het, dan krijgt de schaduw kleur.',
+      steps: ['Kies de versie die bij je past. De makkelijke heeft drie schaduwen. Daarna lijken ze veel op elkaar, en gedraaide schaduwen liggen op hun kant of ondersteboven.', 'Kijk naar de schaduwen in het licht: welke hoort bij wie?', 'Pak een voorwerp met je vingers en breng het naar zijn schaduw. Zonder camera sleep je het, of tik je eerst op het voorwerp en dan op de schaduw.', 'Er zijn acht rondes. Heeft alles zijn schaduw gevonden, dan begint een nieuwe ronde.'],
+      tips: ['Let op oren, staarten en handvatten, die verraden de schaduw.', 'In de twee moeilijkere versies hoort één schaduw bij niemand.', 'Zonder fouten krijg je drie punten.', 'Kom je er niet uit, dan laat het vraagteken de juiste schaduw zien.'],
     },
     simon: {
       name: 'Kleuren onthouden', how: 'Herhaal de kleuren in dezelfde volgorde',

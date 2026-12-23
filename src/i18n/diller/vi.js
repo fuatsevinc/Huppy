@@ -84,6 +84,7 @@ export default {
       recycle: 'Kéo rác vào thùng, hoặc chạm vào rác rồi chạm vào thùng',
       words: 'Chạm vào chữ cái hoặc kéo vào chỗ của nó',
       sea: 'Dùng ngón tay đuổi cá, rồi chạm vào kho báu trên thẻ',
+      shade: 'Cầm đồ vật lên và thả vào đúng cái bóng của nó',
       simon: 'Chạm vào các màu theo đúng thứ tự',
       rps: 'Chạm vào búa, bao hoặc kéo',
       beat: 'Chạm vào vòng tròn khi bóng rơi tới',
@@ -120,6 +121,7 @@ export default {
     songs: { jingle: 'Jingle Bells', nese: 'Khúc hoan ca', yildiz: 'Twinkle, Twinkle, Little Star', saints: 'When the Saints', elise: 'Für Elise', turk: 'Hành khúc Thổ Nhĩ Kỳ', cancan: 'Can-can', jacques: 'Frère Jacques' },
     alphabet: 'AĂÂBCDĐEÊGHIKLMNOÔƠPQRSTUƯVXY',
     versions: {
+      shade: { kolay: 'Bóng dễ: từ 3 tuổi', benzer: 'Bóng gần giống nhau: từ 5 tuổi', donuk: 'Bóng bị xoay: từ 7 tuổi' },
       sea: { koy: 'Vịnh yên tĩnh: từ 4 tuổi', suru: 'Đàn cá: từ 6 tuổi', liste: 'Danh sách của thuyền trưởng: từ 8 tuổi' },
       words: { golge: 'Chữ có bóng: từ 5 tuổi', harf: 'Xếp chữ cái: từ 6 tuổi', uzun: 'Từ dài: từ 8 tuổi' },
       recycle: { iki: 'Hai thùng: từ 4 tuổi', uc: 'Ba thùng: từ 5 tuổi', dort: 'Bốn thùng: từ 7 tuổi' },
@@ -280,9 +282,9 @@ export default {
     },
     piano: {
       name: 'Piano', how: 'Chạm vào phím đàn bằng đầu ngón tay',
-      about: 'Các phím nhiều màu xếp trên màn hình và phát ra nốt nhạc khi đầu ngón tay chạm vào. Xoay ngang điện thoại để có mười phím thay vì bảy.',
-      steps: ['Giữ tay phía trên các phím.', 'Hạ ngón tay xuống một phím.', 'Tên nốt được ghi trên phím.'],
-      tips: ['Bắt đầu bằng một ngón, rồi thêm tay kia.', 'Giai điệu đầu tiên của bạn: Đồ Đồ Sol Sol La La Sol.', 'Bạn cũng có thể chơi bằng cách lướt từ phím này sang phím khác.'],
+      about: 'Một cây đàn piano thật nhìn từ trên xuống, có phím đen và phím trắng cho cả hai tay và mọi ngón tay. Phím bạn nhấn sáng màu xanh dương và giữ nguyên cho đến khi bạn nhấc ngón tay. Xoay ngang điện thoại để có nhiều phím hơn.',
+      steps: ['Giữ tay phía trên các phím, mở các ngón tay.', 'Hạ một ngón tay xuống phím rồi nhấc lên.', 'Tên nốt được ghi ở đầu các phím trắng.'],
+      tips: ['Bắt đầu bằng một ngón, rồi thêm tay kia.', 'Giai điệu đầu tiên của bạn: Đồ Đồ Sol Sol La La Sol.', 'Bạn cũng có thể chơi bằng cách lướt từ phím này sang phím khác.', 'Bạn cũng có thể giữ yên bàn tay và gõ từng ngón một.'],
     },
     wave: {
       name: 'Âm thanh kỳ diệu', how: 'Nâng tay để âm cao hơn, mở ngón tay để tiếng to hơn',
@@ -451,6 +453,12 @@ export default {
       about: 'Đáy biển đầy kho báu: ngọc trai, vương miện, rương báu, vàng! Nhưng cá đang bơi che mất. Hãy đưa tay ra cho cá chạy đi và tìm kho báu trên thẻ. Khi dùng camera, bạn sẽ thấy mình ở dưới biển.',
       steps: ['Chọn kiểu chơi hợp với bạn. Vịnh yên tĩnh có ít cá, đàn cá có nhiều cá. Ở danh sách của thuyền trưởng, thẻ sẽ đóng lại sau bốn giây.', 'Nhìn thẻ ở phía trên: cần tìm những kho báu nào?', 'Đưa tay lại gần, cá sẽ chạy đi. Giữ ngón tay trên kho báu một chút. Khi không dùng camera, hãy chạm vào cá trước rồi chạm vào kho báu.', 'Có tám lần lặn. Khi tìm đủ mọi thứ trên thẻ, lần lặn mới bắt đầu.'],
       tips: ['Cá sẽ sớm quay lại, hãy nhanh tay.', 'Không sai lần nào sẽ được ba điểm.', 'Ở danh sách của thuyền trưởng, hãy đọc to tên các kho báu để nhớ lâu hơn.', 'Nếu bí, dấu hỏi sẽ chỉ chỗ của một kho báu.'],
+    },
+    shade: {
+      name: 'Tìm bóng cho đúng', how: 'Đặt mỗi đồ vật lên cái bóng của nó',
+      about: 'Trong các vòng sáng có những cái bóng, còn chủ của chúng đang đợi ở dưới. Hãy cầm con vịt, đoàn tàu hay cây đàn và thả vào đúng bóng. Nếu đúng, cái bóng sẽ có màu.',
+      steps: ['Chọn kiểu chơi hợp với bạn. Kiểu dễ có ba cái bóng. Kiểu thứ hai có các bóng gần giống nhau, kiểu thứ ba có bóng nằm nghiêng hoặc lộn ngược.', 'Nhìn các bóng trong vòng sáng: bóng nào của ai?', 'Dùng ngón tay cầm đồ vật và đưa đến bóng của nó. Khi không dùng camera, hãy kéo, hoặc chạm vào đồ vật trước rồi chạm vào bóng.', 'Có tám lượt. Khi mọi đồ vật đều tìm được bóng, lượt mới bắt đầu.'],
+      tips: ['Hãy nhìn tai, đuôi và quai cầm, chúng giúp nhận ra cái bóng.', 'Ở hai kiểu khó hơn, có một cái bóng không có chủ.', 'Không sai lần nào sẽ được ba điểm.', 'Nếu bí, dấu hỏi sẽ chỉ cái bóng đúng.'],
     },
     simon: {
       name: 'Nhớ màu sắc', how: 'Lặp lại các màu theo đúng thứ tự',
