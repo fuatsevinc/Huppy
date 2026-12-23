@@ -15,7 +15,7 @@ export class Counter {
   flush() { const s = Math.round(this.seconds); if (this.plays || s) this.post({ oyun: this.id, tur: this.plays, saniye: s, ...this.how }); this.clear(); }
 }
 
-// Yalnızca yayındaki sitede ve deneme adreslerinde sayar; geliştirme, test ve telefon uygulaması saymaz.
+// Yalnızca yayındaki sitede ve deneme adreslerinde sayar; geliştirme, test ve telefon uygulaması (PUBLIC_UYGULAMA) saymaz.
 export const counts = host => host === 'huppio.com' || host === 'huppio.pages.dev' || host.endsWith('.huppio.pages.dev');
 const send = data => { try { navigator.sendBeacon('/api/sayac', JSON.stringify(data)); } catch { /* sayılamadı, oyun sürer */ } };
-export const counter = new Counter(typeof location === 'object' && counts(location.hostname) ? send : () => {});
+export const counter = new Counter(!import.meta.env?.PUBLIC_UYGULAMA && typeof location === 'object' && counts(location.hostname) ? send : () => {});
