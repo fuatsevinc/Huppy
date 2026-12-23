@@ -81,6 +81,7 @@ export default {
       molecule: 'Breng het atoom naar zijn lege plek, of tik op het atoom en dan op de plek',
       homes: 'Sleep het dier naar zijn huis, of tik op het huis',
       recycle: 'Sleep het afval naar zijn bak, of tik op het afval en dan op de bak',
+      words: 'Tik op een letter of sleep hem naar zijn plek',
       simon: 'Tik de kleuren in dezelfde volgorde aan',
       rps: 'Tik op steen, papier of schaar',
       beat: 'Tik op de ring als de bal er is',
@@ -117,6 +118,7 @@ export default {
     songs: { jingle: 'Jingle Bells', nese: 'Ode aan de vreugde', yildiz: 'Altijd is Kortjakje ziek', saints: 'When the Saints', elise: 'Für Elise', turk: 'Turkse mars', cancan: 'Cancan', jacques: 'Vader Jacob' },
     alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
     versions: {
+      words: { golge: 'Schaduwletters: vanaf 5', harf: 'Letters ordenen: vanaf 6', uzun: 'Lange woorden: vanaf 8' },
       recycle: { iki: 'Twee bakken: vanaf 4', uc: 'Drie bakken: vanaf 5', dort: 'Vier bakken: vanaf 7' },
       homes: { minik: 'Twee huizen: vanaf 2', uclu: 'Drie huizen: vanaf 3', dortlu: 'Vier huizen: vanaf 4' },
       molecule: { resim: 'Kijk naar het plaatje', formul: 'Lees de formule', buyuk: 'Grote moleculen' },
@@ -434,6 +436,12 @@ export default {
       about: 'Op de band komt afval aan: een krant, een glazen pot, een bananenschil, een conservenblik! Pak elk stuk met je hand en gooi het in de goede bak. De bakken leven: ze doen hun deksel open als je dichtbij komt, eten het goede afval op en geven het verkeerde terug.',
       steps: ['Kies de versie die bij je past: twee, drie of vier bakken.', 'Pak het afval met je hand en breng het boven de bak. Zonder camera sleep je het met je vinger.', 'Kijk naar de plaatjes en het woord op de bak. De verkeerde bak geeft het afval terug en je probeert het nog eens.', 'Er zijn achttien stukken afval in drie rondes. In elke ronde komen er andere bakken.'],
       tips: ['In één keer goed geeft twee punten, later gevonden geeft één punt.', 'Een tandenborstel en een spons zijn geen verpakking en gaan bij het restafval.', 'De kleuren van de bakken verschillen per land en zelfs per gemeente. Kijk samen naar de bakken bij jullie in de buurt.', 'Kom je er niet uit, dan laat het vraagteken de goede bak zien.'],
+    },
+    words: {
+      name: 'Bouw het woord', how: 'Zet de letters op volgorde en schrijf wat je ziet',
+      about: 'Op de kaart staat een plaatje en daaronder liggen de letters door elkaar. Pak een letter met je hand en zet hem op de goede plek. Bij de laatste letter springt het woord en viert het plaatje feest. Voor beginnende lezers en voor grotere kinderen.',
+      steps: ['Kies de versie die bij je past. In de eerste zie je de schaduw van de letters op de lege plekken.', 'Kijk naar het plaatje en zeg wat het is. Zoek de eerste letter en zet hem op de eerste plek.', 'Zonder camera hoef je alleen op een letter te tikken, dan gaat hij naar de volgende plek. Slepen mag ook.', 'Er zijn acht woorden. In de laatste versie zijn er twee letters te veel, laat je niet foppen.'],
+      tips: ['Zeg het woord langzaam, klank voor klank: wat hoor je?', 'Zonder fouten krijg je drie punten.', 'Lees het woord samen hardop voor als het af is.', 'Kom je er niet uit, dan laat het vraagteken de volgende letter zien.'],
     },
     simon: {
       name: 'Kleuren onthouden', how: 'Herhaal de kleuren in dezelfde volgorde',

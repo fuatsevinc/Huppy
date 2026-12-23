@@ -81,6 +81,7 @@ export default {
       molecule: 'Move the atom to its empty place, or tap the atom and then the place',
       homes: 'Drag the animal to its home, or tap its home',
       recycle: 'Drag the waste to its bin, or tap the waste and then the bin',
+      words: 'Tap a letter or drag it into place',
       simon: 'Tap the colors in the same order',
       rps: 'Tap rock, paper or scissors',
       beat: 'Tap the ring when the ball reaches it',
@@ -117,6 +118,7 @@ export default {
     songs: { jingle: 'Jingle Bells', nese: 'Ode to Joy', yildiz: 'Twinkle, Twinkle, Little Star', saints: 'When the Saints', elise: 'Für Elise', turk: 'Turkish March', cancan: 'Can-can', jacques: 'Frère Jacques' },
     alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
     versions: {
+      words: { golge: 'Shadow letters: 5 and up', harf: 'Order the letters: 6 and up', uzun: 'Long words: 8 and up' },
       recycle: { iki: 'Two bins: 4 and up', uc: 'Three bins: 5 and up', dort: 'Four bins: 7 and up' },
       homes: { minik: 'Two homes: 2 and up', uclu: 'Three homes: 3 and up', dortlu: 'Four homes: 4 and up' },
       molecule: { resim: 'Look at the picture', formul: 'Read the formula', buyuk: 'Big molecules' },
@@ -434,6 +436,12 @@ export default {
       about: 'Waste is coming along the belt: a newspaper, a jar, a banana peel, a food tin! Pick up each one with your hand and drop it in the right bin. The bins are alive: they open their lids when you come close, eat the right waste and give back the wrong one.',
       steps: ['Choose the version that suits you: two, three or four bins.', 'Pick up the waste with your hand and bring it over the bin. Without a camera, drag it with your finger.', 'Look at the pictures and the word on the bin. The wrong bin gives the waste back and you can try again.', 'There are eighteen pieces of waste in three shifts. The bins change with every shift.'],
       tips: ['You get two points if you are right the first time and one point if you find it later.', 'A toothbrush and a sponge are not packaging, so they go with the rest.', 'Bin colours differ from country to country and even from town to town. Look at the bins near your home together.', 'If you are stuck, the question mark shows the right bin.'],
+    },
+    words: {
+      name: 'Build the word', how: 'Line up the letters and spell the picture',
+      about: 'There is a picture on the card and a jumble of letters below it. Pick up a letter with your hand and put it in the right place. When the last letter is in, the word jumps and the picture celebrates. Good for new readers and for older children too.',
+      steps: ['Choose the version that suits you. In the first one, the empty places show the shadow of the letters.', 'Look at the picture and say its name. Find the first letter and put it in the first place.', 'Without a camera, just tap a letter and it goes to the next place. You can drag it too.', 'There are eight words. In the last version two letters are extra, so do not be fooled.'],
+      tips: ['Say the word slowly, sound by sound: what do you hear?', 'You get three points if you spell it without a mistake.', 'Read the finished word aloud together.', 'If you are stuck, the question mark shows the next letter.'],
     },
     simon: {
       name: 'Colour memory', how: 'Repeat the colours in the same order',

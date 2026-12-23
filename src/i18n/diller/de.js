@@ -81,6 +81,7 @@ export default {
       molecule: 'Bring das Atom an seinen leeren Platz oder tippe erst auf das Atom, dann auf den Platz',
       homes: 'Zieh das Tier zu seinem Zuhause oder tippe auf das Zuhause',
       recycle: 'Zieh den Müll in seine Tonne oder tippe erst auf den Müll, dann auf die Tonne',
+      words: 'Tippe auf einen Buchstaben oder zieh ihn an seinen Platz',
       simon: 'Tippe die Farben in derselben Reihenfolge an',
       rps: 'Tippe auf Stein, Papier oder Schere',
       beat: 'Tippe auf den Ring, wenn die Kugel ankommt',
@@ -117,6 +118,7 @@ export default {
     songs: { jingle: 'Jingle Bells', nese: 'Ode an die Freude', yildiz: 'Funkel, funkel, kleiner Stern', saints: 'When the Saints', elise: 'Für Elise', turk: 'Türkischer Marsch', cancan: 'Cancan', jacques: 'Bruder Jakob' },
     alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZÄÖÜ',
     versions: {
+      words: { golge: 'Schattenbuchstaben: ab 5 Jahren', harf: 'Buchstaben ordnen: ab 6 Jahren', uzun: 'Lange Wörter: ab 8 Jahren' },
       recycle: { iki: 'Zwei Tonnen: ab 4 Jahren', uc: 'Drei Tonnen: ab 5 Jahren', dort: 'Vier Tonnen: ab 7 Jahren' },
       homes: { minik: 'Zwei Häuser: ab 2 Jahren', uclu: 'Drei Häuser: ab 3 Jahren', dortlu: 'Vier Häuser: ab 4 Jahren' },
       molecule: { resim: 'Schau auf das Bild', formul: 'Lies die Formel', buyuk: 'Große Moleküle' },
@@ -434,6 +436,12 @@ export default {
       about: 'Auf dem Band kommt Müll an: eine Zeitung, ein Glas, eine Bananenschale, eine Konservendose! Nimm jedes Teil mit der Hand und wirf es in die richtige Tonne. Die Tonnen sind lebendig: Sie öffnen den Deckel, wenn du näher kommst, essen den richtigen Müll und geben den falschen zurück.',
       steps: ['Wähle die Variante, die zu dir passt: zwei, drei oder vier Tonnen.', 'Nimm den Müll mit der Hand und halte ihn über die Tonne. Ohne Kamera ziehst du ihn mit dem Finger.', 'Schau auf die Bilder und das Wort auf der Tonne. Die falsche Tonne gibt den Müll zurück und du versuchst es noch einmal.', 'In drei Schichten kommen achtzehn Teile. In jeder Schicht wechseln die Tonnen.'],
       tips: ['Beim ersten Mal richtig gibt es zwei Punkte, später noch einen.', 'Zahnbürste und Schwamm sind keine Verpackung und gehören in den Restmüll.', 'Die Farben der Tonnen sind je nach Land und sogar je nach Stadt verschieden. Schaut euch zusammen die Tonnen bei euch zu Hause an.', 'Kommst du nicht weiter, zeigt das Fragezeichen die richtige Tonne.'],
+    },
+    words: {
+      name: 'Wörter bauen', how: 'Ordne die Buchstaben und schreib, was du siehst',
+      about: 'Auf der Karte ist ein Bild, darunter liegen die Buchstaben durcheinander. Nimm einen Buchstaben mit der Hand und leg ihn an den richtigen Platz. Beim letzten Buchstaben hüpft das Wort und das Bild freut sich. Für Leseanfänger und für Größere.',
+      steps: ['Wähle die Variante, die zu dir passt. In der ersten sind die Buchstaben auf den leeren Plätzen als Schatten zu sehen.', 'Schau das Bild an und sag, was es ist. Such den ersten Buchstaben und leg ihn auf den ersten Platz.', 'Ohne Kamera reicht es, auf einen Buchstaben zu tippen, er geht auf den nächsten Platz. Du kannst ihn auch ziehen.', 'Es gibt acht Wörter. In der letzten Variante sind zwei Buchstaben zu viel, lass dich nicht täuschen.'],
+      tips: ['Sprich das Wort langsam, Laut für Laut: Was hörst du?', 'Ohne Fehler gibt es drei Punkte.', 'Lest das fertige Wort zusammen laut vor.', 'Kommst du nicht weiter, zeigt das Fragezeichen den nächsten Buchstaben.'],
     },
     simon: {
       name: 'Farben merken', how: 'Wiederhol die Farben in der gleichen Reihenfolge',

@@ -81,6 +81,7 @@ export default {
       molecule: 'Porta l’atomo al suo posto vuoto, o tocca l’atomo e poi il posto',
       homes: 'Trascina l’animale nella sua casa, o tocca la casa',
       recycle: 'Trascina il rifiuto nel suo bidone, o tocca il rifiuto e poi il bidone',
+      words: 'Tocca una lettera o trascinala al suo posto',
       simon: 'Tocca i colori nello stesso ordine',
       rps: 'Tocca sasso, carta o forbici',
       beat: 'Tocca l’anello quando arriva la pallina',
@@ -117,6 +118,7 @@ export default {
     songs: { jingle: 'Jingle Bells', nese: 'Inno alla gioia', yildiz: 'Brilla, brilla la stellina', saints: 'When the Saints', elise: 'Per Elisa', turk: 'Marcia turca', cancan: 'Can-can', jacques: 'Fra Martino' },
     alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
     versions: {
+      words: { golge: 'Lettere in ombra: da 5 anni', harf: 'Ordina le lettere: da 6 anni', uzun: 'Parole lunghe: da 8 anni' },
       recycle: { iki: 'Due bidoni: da 4 anni', uc: 'Tre bidoni: da 5 anni', dort: 'Quattro bidoni: da 7 anni' },
       homes: { minik: 'Due case: da 2 anni', uclu: 'Tre case: da 3 anni', dortlu: 'Quattro case: da 4 anni' },
       molecule: { resim: 'Guarda il disegno', formul: 'Leggi la formula', buyuk: 'Molecole grandi' },
@@ -434,6 +436,12 @@ export default {
       about: 'Sul nastro arrivano i rifiuti: un giornale, un barattolo di vetro, una buccia di banana, una lattina di conserva! Prendili con la mano e mettili nel bidone giusto. I bidoni sono vivi: aprono il coperchio quando ti avvicini, mangiano il rifiuto giusto e restituiscono quello sbagliato.',
       steps: ['Scegli la versione adatta a te: due, tre o quattro bidoni.', 'Prendi il rifiuto con la mano e portalo sopra il bidone. Senza fotocamera trascinalo con il dito.', 'Guarda i disegni e la parola sul bidone. Il bidone sbagliato restituisce il rifiuto e puoi riprovare.', 'Ci sono diciotto rifiuti in tre turni. A ogni turno i bidoni cambiano.'],
       tips: ['Se indovini al primo colpo prendi due punti, se lo trovi dopo ne prendi uno.', 'Lo spazzolino e la spugna non sono imballaggi: vanno nell’indifferenziato.', 'I colori dei bidoni cambiano da un paese all’altro e perfino da una città all’altra. Guardate insieme quelli vicino a casa.', 'Se non sai andare avanti, il punto interrogativo mostra il bidone giusto.'],
+    },
+    words: {
+      name: 'Componi la parola', how: 'Ordina le lettere e scrivi il nome del disegno',
+      about: 'Sulla carta c’è un disegno e sotto ci sono le lettere mescolate. Prendi una lettera con la mano e mettila al posto giusto. Con l’ultima lettera la parola salta e il disegno fa festa. Per chi inizia a leggere e anche per i più grandi.',
+      steps: ['Scegli la versione adatta a te. Nella prima, nei posti vuoti si vede l’ombra delle lettere.', 'Guarda il disegno e di’ il suo nome. Trova la prima lettera e mettila al primo posto.', 'Senza fotocamera basta toccare una lettera: va al posto successivo. Puoi anche trascinarla.', 'Ci sono otto parole. Nell’ultima versione due lettere sono di troppo, non farti ingannare.'],
+      tips: ['Di’ la parola piano, suono per suono: che cosa senti?', 'Se la scrivi senza errori prendi tre punti.', 'Leggete insieme ad alta voce la parola finita.', 'Se non sai andare avanti, il punto interrogativo mostra la lettera successiva.'],
     },
     simon: {
       name: 'Memoria dei colori', how: 'Ripeti i colori nello stesso ordine',

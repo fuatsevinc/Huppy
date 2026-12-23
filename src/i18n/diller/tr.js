@@ -83,6 +83,7 @@ export default {
       molecule: 'Atomu boş yerine taşı ya da önce atoma, sonra yerine dokun',
       homes: 'Hayvanı evine sürükle ya da evine dokun',
       recycle: 'Atığı kutusuna sürükle ya da önce atığa, sonra kutuya dokun',
+      words: 'Harfe dokun ya da yerine sürükle',
       simon: 'Yanan renklere aynı sırayla dokun',
       rps: 'Taşa, kağıda ya da makasa dokun',
       beat: 'Top halkaya gelince halkaya dokun',
@@ -119,6 +120,7 @@ export default {
     songs: { jingle: 'Jingle Bells', nese: 'Neşeye övgü', yildiz: 'Küçük yıldız', saints: 'When the Saints', elise: 'Für Elise', turk: 'Türk Marşı', cancan: 'Kankan', jacques: 'Frère Jacques' },
     alphabet: 'ABCÇDEFGĞHIİJKLMNOÖPRSŞTUÜVYZ',
     versions: {
+      words: { golge: 'Gölgeli harfler: 5 yaş üstü', harf: 'Harfleri sırala: 6 yaş üstü', uzun: 'Uzun kelimeler: 8 yaş üstü' },
       recycle: { iki: 'İki kutu: 4 yaş üstü', uc: 'Üç kutu: 5 yaş üstü', dort: 'Dört kutu: 7 yaş üstü' },
       homes: { minik: 'İki ev: 2 yaş üstü', uclu: 'Üç ev: 3 yaş üstü', dortlu: 'Dört ev: 4 yaş üstü' },
       molecule: { resim: 'Resme bak', formul: 'Formülü oku', buyuk: 'Büyük moleküller' },
@@ -436,6 +438,12 @@ export default {
       about: 'Banttan atıklar geliyor: gazete, kavanoz, muz kabuğu, konserve kutusu! Her birini elinle tut, doğru kutuya at. Kutular canlıdır: yaklaşınca kapağını açar, doğru atığı yer, yanlışı geri verir.',
       steps: ['Sana uygun sürümü seç: iki, üç ya da dört kutu.', 'Atığı elinle al, kutunun üstüne götür. Kamerasız oynarken parmağınla sürükle.', 'Kutunun üstündeki resimlere ve yazıya bak. Yanlış kutu atığı geri verir, yeniden dene.', 'Üç postada on sekiz atık var. Her postada kutular değişir.'],
       tips: ['İlk seferde doğru atarsan iki, sonradan bulursan bir puan alırsın.', 'Diş fırçası ve sünger ambalaj değildir, geri kalan çöpe gider.', 'Kutuların rengi ülkeden ülkeye, hatta şehirden şehre değişir. Evinizin yakınındaki kutulara birlikte bakın.', 'Takılırsan soru işareti doğru kutuyu gösterir.'],
+    },
+    words: {
+      name: 'Kelime kur', how: 'Harfleri diz, resmin adını yaz',
+      about: 'Kartta bir resim var, altında harfler karışık duruyor. Harfi elinle tut, doğru yerine koy. Son harf yerine gelince kelime zıplar, resim sevinir. Okumayı yeni öğrenenler de büyükler de oynar.',
+      steps: ['Sana uygun sürümü seç. İlk sürümde boş yerlerde harflerin gölgesi durur.', 'Resme bak ve adını söyle. İlk harfi bul, ilk yere koy.', 'Kamerasız oynarken harfe dokunman yeter, sıradaki yere gider. İstersen sürükle.', 'Sekiz kelime var. Son sürümde iki harf fazladır, onlara kanma.'],
+      tips: ['Kelimeyi yavaşça, ses ses söyle: hangi sesi duyuyorsun?', 'Hiç yanlış yapmadan yazarsan üç puan alırsın.', 'Biten kelimeyi birlikte yüksek sesle okuyun.', 'Takılırsan soru işareti sıradaki harfi gösterir.'],
     },
     simon: {
       name: 'Renk hafızası', how: 'Yanan renkleri aynı sırayla tekrarla',

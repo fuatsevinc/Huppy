@@ -17,6 +17,7 @@ import { drawFront } from '../src/engine/hand.js';
 import { apart, newCount } from '../src/engine/count.js';
 import { jellyAt, makeThrow, path, RULES as BEAM, THROWS } from '../src/engine/beam.js';
 import { flow, wrong } from '../src/engine/circuit.js';
+import { EXTRA, LONGEST, newWords, pool, WORDS } from '../src/engine/words.js';
 import { BINS, newShift, takes, WASTE, SIZE as BINSIZE } from '../src/engine/recycle.js';
 import { CLASH, HOMES, newVillage, SIZE } from '../src/engine/homes.js';
 import { ATOMS, MOLECULES, newOrders } from '../src/engine/molecule.js';
@@ -1199,4 +1200,57 @@ test('geri dönüşüm: kamerada kutunun üstüne gelince düşer, yanlış kutu
   const g = new Game('recycle', 1280, 720, null, { mode: 'uc' }), h = { hs: 90, l: [] }, pose = p => { h.l = Array.from({ length: 21 }, (_, i) => ({ x: p.x + (i % 4 - 1.5) * 40, y: p.y + (i === 0 ? 100 : i >= 8 ? -80 : 0) })); h.l[8] = { ...p }; h.l[4] = { x: p.x - 90, y: p.y + 40 }; }, go = n => { for (let i = 0; i < n; i++) g.update(1 / 60, [h]); };
   pose({ x: 60, y: 60 }); g.wait = 0; go(140); const S = g.recycle_, bring = (o, i, wait) => { const from = { x: o.hx, y: o.hy }, to = g.recycleAt(i); pose({ x: 60, y: 60 }); go(60); pose(from); go(20); assert.ok(g.carried(o)); for (let i = 1; i <= 20; i++) { pose({ x: from.x + (to.x - from.x) * i / 20, y: from.y + (to.y - from.y) * i / 20 }); go(1); } go(wait); };
   const o = S.things[0]; bring(o, wrongBin(g, o), 85); assert.equal(o.tries, 1); bring(o, rightBin(g, o), 25); assert.ok(!S.things.includes(o)); assert.equal(g.score, 1); const r = g.turned(390, 844); assert.equal(r.recycle_, S);
+});
+
+// --- Kelime kur ---
+const SPELL = Object.keys(EXTRA), spell = (mode, W = 1280, H = 720) => { const g = new Game('words', W, H, null, { touch: true, mode }), t = new Touch(), step = (n = 1) => { for (let i = 0; i < n && !g.over; i++) g.update(1 / 60, t.hands(g, 1 / 60)); }; g.wait = 0; step(100); return { g, t, step }; };
+const nextTile = g => { const S = g.words_; return S.things.find(o => o.c === S.word[g.wordsNext()]); }, wrongTile = g => { const S = g.words_; return S.things.find(o => o.c !== S.word[g.wordsNext()]); };
+const slide = (s, o, i) => { const { g, t, step } = s, from = { x: o.x, y: o.y }, to = g.wordsAt(i); t.press(1, from.x, from.y); step(2); for (let i = 1; i <= 8; i++) { t.move(1, from.x + (to.x - from.x) * i / 8, from.y + (to.y - from.y) * i / 8); step(); } step(4); assert.ok(g.carried(o)); t.release(1); step(2); };
+
+test('kelime kur: her dilde her sürüme yeten, sığan ve büyük harfli kelimeler vardır', () => {
+  assert.deepEqual(Object.keys(WORDS).sort(), Object.keys(BINS).sort());
+  for (const [lang, words] of Object.entries(WORDS)) {
+    const list = Object.values(words).map(w => w.join('')); assert.ok(list.length >= 24, `${lang} ${list.length}`); assert.equal(new Set(list).size, list.length, lang);
+    for (const w of Object.values(words)) { assert.ok(w.length >= 2 && w.length <= LONGEST, `${lang} ${w.join('')}`); assert.equal(w.join('').toLocaleUpperCase(lang), w.join('')); assert.ok(!w.some(c => /\p{M}/u.test(c)), `${lang} ${w}: ayrık işaret`); }
+    const mean = m => pool(m, lang).reduce((s, q) => s + q.word.length, 0) / 12; for (const m of SPELL) assert.equal(pool(m, lang).length, 12, lang); assert.ok(mean('golge') < mean('harf') + .01 && mean('harf') <= mean('uzun'), lang);
+  }
+});
+
+test('kelime kur: taşlar kelimeyi kurmaya yeter, hazır dizilmez, fazla harf kelimede yoktur', () => {
+  for (const lang of Object.keys(WORDS)) for (const mode of SPELL) for (let n = 0; n < 60; n++) {
+    const list = newWords(mode, lang); assert.equal(list.length, 8); assert.equal(new Set(list.map(q => q.pic)).size, 8);
+    for (const { word, tiles } of list) { const m = `${lang} ${word.join('')} ${tiles}`, left = [...tiles]; for (const c of word) { assert.ok(left.includes(c), m); left.splice(left.indexOf(c), 1); } assert.equal(left.length, EXTRA[mode], m); assert.ok(left.every(c => !word.includes(c)), m); assert.ok(!word.every((c, i) => tiles[i] === c), m); }
+  }
+});
+
+test('kelime kur: harflere sırayla dokunarak sekiz kelime biter, tam puan ve üç yıldız', () => {
+  for (const mode of SPELL) for (const [W, H] of [[1280, 720], [640, 1280], [720, 960]]) {
+    const s = spell(mode, W, H), { g, step } = s; for (let k = 0; k < 8; k++) { const S = g.words_; assert.equal(S.k, k); while (!S.won) { const o = nextTile(g); tap(s, o.x, o.y); step(4); assert.ok(!S.things.includes(o), `${mode} ${W}x${H} ${S.word}`); } assert.equal(S.wrong, 0); step(290); }
+    assert.ok(g.over); assert.equal(g.score, 24); assert.equal(g.stars.filter(v => g.score >= v).length, 3);
+  }
+});
+
+test('kelime kur: harf istenen yere sürüklenir; yanlış yerden geri döner ve puan düşer', () => {
+  const s = spell('uzun'), { g, step } = s, S = g.words_, last = S.word.length - 1, o = S.things.find(t => t.c === S.word[last]); slide(s, o, last); assert.ok(S.set[last]); assert.equal(g.wordsNext(), 0);
+  const w = wrongTile(g); slide(s, w, 0); assert.equal(S.wrong, 1); step(60); assert.ok(Math.hypot(w.x - w.hx, w.y - w.hy) < 3); while (!S.won) { const o = nextTile(g); tap(s, o.x, o.y); step(4); } assert.equal(g.score, 2);
+});
+
+test('kelime kur: ipucu sıradaki harfi gösterir ve bir puan bırakır', () => {
+  const s = spell('harf'), { g, step } = s, S = g.words_, h = g.wordsPlace().hint; tap(s, h.x, h.y); step(2); assert.equal(S.hints, 1); assert.equal(S.glow.i, 0); assert.equal(S.glow.t.c, S.word[0]); while (!S.won) { const o = nextTile(g); tap(s, o.x, o.y); step(4); } assert.equal(g.score, 1);
+});
+
+test('kelime kur: resim, yerler, harfler, robot ve düğme ekrana sığar, birbirine binmez', () => {
+  for (const [n, extra] of [[2, 0], [3, 0], [5, 0], [6, 0], [7, 0], [7, 2]]) for (const [W, H] of [[1280, 720], [1280, 640], [1280, 590], [640, 1280], [720, 1280], [720, 960], [960, 720]]) {
+    const g = new Game('words', W, H, null, { touch: true, mode: 'uzun' }); g.wordsDeal(0); const S = g.words_; S.word = Array(n).fill('A'); S.count = n + extra; S.things = Array.from({ length: S.count }, (_, i) => ({ i })); g.wordsHome();
+    const P = g.wordsPlace(), m = `${n}+${extra} ${W}x${H}`, first = g.wordsAt(0), end = g.wordsAt(n - 1), T = S.things, r = T[0].r, top = Math.min(...T.map(o => o.hy)) - r, low = Math.max(...T.map(o => o.hy)) + r, right = Math.max(...T.map(o => o.hx)) + r, left = Math.min(...T.map(o => o.hx)) - r;
+    assert.ok(P.pic.s > g.U * .22 && P.pic.y - P.pic.s / 2 > P.chips.y + g.U * .015 && P.pic.y + P.pic.s / 2 < P.y - P.s / 2, `${m} resim ${P.pic.s / g.U}`); assert.ok(first.x - P.s / 2 >= 0 && end.x + P.s / 2 <= W && P.y + P.s / 2 < top, `${m} yerler`); assert.ok(r > g.U * .044 && left >= 0 && right <= W, `${m} harfler ${r / g.U}`);
+    for (const a of T) for (const b of T) if (a.i < b.i) assert.ok(Math.hypot(a.hx - b.hx, a.hy - b.hy) > r * 2, `${m} harf harfe biniyor`);
+    if (W > H) { assert.ok(P.hint.x - P.hint.r > right && P.bot.x + P.bot.s * .4 < left && low < H * .895, m); assert.ok(P.pic.x + P.pic.s / 2 < W * .7 && end.x + P.s / 2 < W * .9, m); } else assert.ok(P.hint.y - P.hint.r > low && P.bot.y - P.bot.s * .5 > low - r * .3, `${m} alt sıra`);
+  }
+});
+
+test('kelime kur: kamerada harf yerinin üstünde durunca oturur, yanlış yerde bekleyince döner; ekran dönünce oyun sürer', () => {
+  const g = new Game('words', 1280, 720, null, { mode: 'harf' }), h = { hs: 90, l: [] }, pose = p => { h.l = Array.from({ length: 21 }, (_, i) => ({ x: p.x + (i % 4 - 1.5) * 40, y: p.y + (i === 0 ? 100 : i >= 8 ? -80 : 0) })); h.l[8] = { ...p }; h.l[4] = { x: p.x - 90, y: p.y + 40 }; }, go = n => { for (let i = 0; i < n; i++) g.update(1 / 60, [h]); };
+  pose({ x: 60, y: 60 }); g.wait = 0; go(100); const S = g.words_, bring = (o, i, wait) => { const from = { x: o.hx, y: o.hy }, to = g.wordsAt(i); pose({ x: 60, y: 60 }); go(60); pose(from); go(56); assert.ok(g.carried(o)); for (let i = 1; i <= 20; i++) { pose({ x: from.x + (to.x - from.x) * i / 20, y: from.y + (to.y - from.y) * i / 20 }); go(1); } go(wait); };
+  const w = wrongTile(g); bring(w, 0, 85); assert.equal(S.wrong, 1); const o = nextTile(g); bring(o, 0, 30); assert.ok(S.set[0]); assert.equal(g.turned(390, 844).words_, S); while (!S.won) { const o = nextTile(g); bring(o, g.wordsNext(), 30); } assert.equal(g.score, 2);
 });
