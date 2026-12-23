@@ -79,6 +79,7 @@ export default {
       train: 'Porta il pezzo mancante sul vagone vuoto',
       float: 'Lascia l’oggetto dal lato “Galleggia” o “Affonda”',
       molecule: 'Porta l’atomo al suo posto vuoto, o tocca l’atomo e poi il posto',
+      homes: 'Trascina l’animale nella sua casa, o tocca la casa',
       simon: 'Tocca i colori nello stesso ordine',
       rps: 'Tocca sasso, carta o forbici',
       beat: 'Tocca l’anello quando arriva la pallina',
@@ -114,6 +115,7 @@ export default {
     songs: { jingle: 'Jingle Bells', nese: 'Inno alla gioia', yildiz: 'Brilla, brilla la stellina', saints: 'When the Saints', elise: 'Per Elisa', turk: 'Marcia turca', cancan: 'Can-can', jacques: 'Fra Martino' },
     alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
     versions: {
+      homes: { minik: 'Due case: da 2 anni', uclu: 'Tre case: da 3 anni', dortlu: 'Quattro case: da 4 anni' },
       molecule: { resim: 'Guarda il disegno', formul: 'Leggi la formula', buyuk: 'Molecole grandi' },
       float: { kolay: 'Oggetti conosciuti: da 4 anni', sasirtan: 'Oggetti sorprendenti', uclu: 'Tre alla volta' },
       train: { renk: 'Colori: da 4 anni', sekil: 'Forme', ikisi: 'Colore e forma', sayi: 'Numeri: da 6 anni' },
@@ -417,6 +419,12 @@ export default {
       about: 'È arrivato un ordine: acqua! La scheda mostra il nome e la formula della molecola. Prendi gli atomi giusti dalle scatole e mettili nei posti vuoti del banco. Ogni atomo ha tante braccia quanti legami può formare: l’idrogeno uno, l’ossigeno due, l’azoto tre, il carbonio quattro. Quando metti l’ultimo atomo, la molecola prende vita.',
       steps: ['Scegli la versione adatta a te. Nella prima i posti vuoti hanno le lettere.', 'Prendi un atomo con la mano e portalo sopra il suo posto. Senza fotocamera trascinalo, o tocca l’atomo e poi il posto.', 'Il numero piccolo nella formula dice quanti atomi di quel tipo ci sono: H₂O ha due idrogeni e un ossigeno.', 'Ci sono otto ordini. Preparali tutti.'],
       tips: ['Conta le linee che arrivano a un posto vuoto: due linee vogliono un atomo con due braccia, cioè l’ossigeno.', 'Una linea doppia vuol dire due legami, una tripla tre.', 'Metti prima l’atomo al centro, poi gli idrogeni.', 'Se non sai andare avanti, il punto interrogativo mostra l’atomo successivo, ma toglie punti.'],
+    },
+    homes: {
+      name: 'Porta a casa l’animale', how: 'Prendi l’animale e mettilo nella sua casa',
+      about: 'Gli animali cercano la loro casa! Il cane vuole la sua cuccia, l’ape il suo alveare, il ragno la sua ragnatela e il pinguino il suo ghiaccio. Prendi l’animale con la mano e portalo a casa. Quando è nel posto giusto, salta di gioia.',
+      steps: ['Scegli la versione adatta a te. Con due case, nella casa si vede l’ombra dell’animale.', 'Prendi l’animale con la mano e portalo sopra la sua casa. Senza fotocamera trascinalo con il dito.', 'Se lo porti nella casa sbagliata, l’animale torna indietro e puoi riprovare.', 'Ci sono otto turni. Porta a casa tutti gli animali.'],
+      tips: ['Un bambino piccolo può giocare in braccio a un adulto: portate l’animale insieme.', 'Fate i versi degli animali mentre giocate: come abbaia il cane, come ronza l’ape?', 'Chiedete “Di chi è questa casa?” e lasciate che il bambino dica il nome.', 'Se non sai andare avanti, il punto interrogativo mostra dove abita l’animale.'],
     },
     simon: {
       name: 'Memoria dei colori', how: 'Ripeti i colori nello stesso ordine',

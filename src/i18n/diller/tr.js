@@ -81,6 +81,7 @@ export default {
       train: 'Eksik parçayı boş vagona taşı',
       float: 'Eşyayı “Yüzer” ya da “Batar” tarafına bırak',
       molecule: 'Atomu boş yerine taşı ya da önce atoma, sonra yerine dokun',
+      homes: 'Hayvanı evine sürükle ya da evine dokun',
       simon: 'Yanan renklere aynı sırayla dokun',
       rps: 'Taşa, kağıda ya da makasa dokun',
       beat: 'Top halkaya gelince halkaya dokun',
@@ -116,6 +117,7 @@ export default {
     songs: { jingle: 'Jingle Bells', nese: 'Neşeye övgü', yildiz: 'Küçük yıldız', saints: 'When the Saints', elise: 'Für Elise', turk: 'Türk Marşı', cancan: 'Kankan', jacques: 'Frère Jacques' },
     alphabet: 'ABCÇDEFGĞHIİJKLMNOÖPRSŞTUÜVYZ',
     versions: {
+      homes: { minik: 'İki ev: 2 yaş üstü', uclu: 'Üç ev: 3 yaş üstü', dortlu: 'Dört ev: 4 yaş üstü' },
       molecule: { resim: 'Resme bak', formul: 'Formülü oku', buyuk: 'Büyük moleküller' },
       float: { kolay: 'Bildik eşyalar: 4 yaş üstü', sasirtan: 'Şaşırtan eşyalar', uclu: 'Üçü birden' },
       train: { renk: 'Renkler: 4 yaş üstü', sekil: 'Şekiller', ikisi: 'Renk ve şekil', sayi: 'Sayılar: 6 yaş üstü' },
@@ -419,6 +421,12 @@ export default {
       about: 'Fabrikaya sipariş geldi: su! Kartta molekülün adı ve formülü yazar. Kutulardan doğru atomları al, tezgâhtaki boş yerlerine tak. Her atomun kolu, kurabileceği bağ sayısı kadardır: hidrojen bir, oksijen iki, azot üç, karbon dört. Son atom takılınca molekül canlanır.',
       steps: ['Sana uygun sürümü seç. İlk sürümde boş yerlerde harfler yazar.', 'Atomu elinle al, yerinin üstüne götür. Kamerasız oynarken sürükle ya da önce atoma, sonra yerine dokun.', 'Formüldeki küçük rakam, o atomdan kaç tane olduğunu söyler: H₂O’da iki hidrojen, bir oksijen vardır.', 'Sekiz sipariş var. Hepsini hazırla.'],
       tips: ['Boş yere gelen çizgileri say: iki çizgi varsa oraya iki kollu atom, yani oksijen gelir.', 'Çift çizgi iki bağ, üç çizgi üç bağ demektir.', 'Önce ortadaki atomu, sonra hidrojenleri tak.', 'Takılırsan soru işareti sıradaki atomu gösterir, ama puanı azaltır.'],
+    },
+    homes: {
+      name: 'Hayvanı evine götür', how: 'Hayvanı tut, kendi evine bırak',
+      about: 'Hayvanlar evlerini arıyor! Köpek kulübesine, arı kovanına, örümcek ağına, penguen buzuna gitmek istiyor. Hayvanı elinle tut, evine götür. Doğru yere gelince sevinçle zıplar.',
+      steps: ['Sana uygun sürümü seç. İki evli sürümde evin içinde hayvanın gölgesi durur.', 'Hayvanı elinle al, evinin üstüne götür. Kamerasız oynarken parmağınla sürükle.', 'Yanlış eve götürürsen hayvan geri döner, yeniden dene.', 'Sekiz tur var. Bütün hayvanları evine kavuştur.'],
+      tips: ['Küçük çocuk bir büyüğünün kucağında oynayabilir: hayvanı birlikte taşıyın.', 'Oynarken hayvanların sesini çıkarın: köpek nasıl havlar, arı nasıl vızıldar?', '“Bu kimin evi?” diye sorun, çocuk adını söylesin.', 'Takılırsan soru işareti hayvanın evini gösterir.'],
     },
     simon: {
       name: 'Renk hafızası', how: 'Yanan renkleri aynı sırayla tekrarla',

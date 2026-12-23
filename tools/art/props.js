@@ -1,5 +1,6 @@
 // Oyun nesneleri. Her resim 200 birimlik karede, ortası (0, 0) ve yarıçapı 80 olacak biçimde kurulur.
 import { THREE, V, G, at, ball, lathe, tube, bar, slab, box, blob, cap, egg, mat, texture, globe, render, cv, STUDIO, TAU, rand, reseed, lerp } from './kit.js';
+import { ANIMALS } from './animals.js';
 import { hand, person } from './people.js';
 const C = c => new THREE.Color(c), ring = (R, r, m) => new THREE.Mesh(new THREE.TorusGeometry(R, r, 24, 96), m), disc = (r, h, m, b = 4) => lathe([[0, h / 2], [r - b, h / 2], [r - b * .3, h / 2 - b * .3], [r, h / 2 - b], [r, -h / 2 + b], [r - b * .3, -h / 2 + b * .3], [r - b, -h / 2], [0, -h / 2]], m, false), face = m => { m.rotation.x = Math.PI / 2; return G(m); };
 const leaf = (x, y, z, a) => { const l = ball(1, mat('#3fbf4b', { roughness: .5 }), 32); return at(l, x, y, z, .3, .4, a, [25, 11, 4]); }, stem = (x, y, h = 24) => tube([V(x, y + 8), V(x + 1, y - h * .5), V(x + 7, y - h)], 4.5, mat('#6b4326'));
@@ -100,6 +101,8 @@ export const PROPS = {
   topbot1: [() => ballBot('#12b8c0')], topbot2: [() => ballBot('#8f3df0', 1)], topbot3: [() => ballBot('#ff7316', 2)],
   sapan: [() => G(at(slingshot(), 0, 24, 0, 0, 0, 0, .3), at(ballBot('#12b8c0'), 0, -44, 26, 0, 0, 0, .5))],
   çizgi: [() => { const m = mat('#9dff12', { metalness: .85, roughness: .1, clearcoat: 1, emissive: '#9dff12', emissiveIntensity: .3, envMap: STUDIO, envMapIntensity: .9 }); return G(tube([V(-66, 44), V(-48, -30), V(-20, -52), V(-2, 0), V(14, 46), V(44, 34), V(64, -40)], 13, m), at(ball(13, m), -66, 44), at(ball(13, m), 64, -40), at(ball(21, mat('#ff2fe0', { clearcoat: 1 })), -2, 0, 14)); }],
+  ...Object.fromEntries(Object.entries(ANIMALS).map(([k, f]) => ['h-' + k, [f]])),
+  yuva: [() => { const w = mat('#ffb45c', { roughness: .4 }), r = mat('#ef3b4c', { roughness: .3, clearcoat: 1 }); return at(G(at(box(108, 92, 80, 8, w), 0, 32, -8), at(slab([[-54, 0], [0, -56], [54, 0]], 80, 4, w), 0, -12, -8), at(box(94, 15, 102, 6, r), -37, -38, -8, 0, 0, .8), at(box(94, 15, 102, 6, r), 37, -38, -8, 0, 0, -.8), at(slab([[-32, 0], [-32, -36], [-22, -54], [0, -62], [22, -54], [32, -36], [32, 0]], 6, 2, mat('#4a2a1c')), 0, 78, 32), at(G(PROPS['h-köpek'][0]()), 0, 44, 52, 0, 0, 0, .46)), 0, 0, 0, .06, -.16, 0, .95); }],
   molekül: [() => at(molecule([[0, 0, '#ff3b4a', 118], [-150, 104, '#f4f6ff', 84], [150, 104, '#f4f6ff', 84]], [[0, 1], [0, 2]]), 0, -14, 0, 0, 0, 0, .33)],
   anahtar: [() => { const m = mat('#ffc21f', { metalness: .3, roughness: .25, clearcoat: .9 }); return at(G(at(ring(24, 9, m), -48, 0), bar(V(-20, 0), V(70, 0), 9, m), at(box(12, 30, 14, 3, m), 64, 18), at(box(12, 22, 14, 3, m), 42, 14), at(ball(7, m), -14, 0)), 0, 0, 0, 0, .15, -.2); }],
   para: [() => { const m = mat('#ffcb2e', { metalness: .3, roughness: .25, clearcoat: .9 }); return at(G(at(disc(74, 16, m, 5), 0, 0, 0, Math.PI / 2), at(ring(62, 4, m), 0, 0, 9), at(star(), 0, 2, 9, 0, 0, 0, .5)), 0, 0, 0, .1, -.4, 0); }],

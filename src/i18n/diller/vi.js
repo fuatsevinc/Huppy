@@ -79,6 +79,7 @@ export default {
       train: 'Chuyển mảnh còn thiếu vào toa trống',
       float: 'Thả đồ vật vào bên “Nổi” hoặc “Chìm”',
       molecule: 'Đưa nguyên tử đến chỗ trống, hoặc chạm vào nguyên tử rồi chạm vào chỗ trống',
+      homes: 'Kéo con vật về nhà của nó, hoặc chạm vào ngôi nhà',
       simon: 'Chạm vào các màu theo đúng thứ tự',
       rps: 'Chạm vào búa, bao hoặc kéo',
       beat: 'Chạm vào vòng tròn khi bóng rơi tới',
@@ -114,6 +115,7 @@ export default {
     songs: { jingle: 'Jingle Bells', nese: 'Khúc hoan ca', yildiz: 'Twinkle, Twinkle, Little Star', saints: 'When the Saints', elise: 'Für Elise', turk: 'Hành khúc Thổ Nhĩ Kỳ', cancan: 'Can-can', jacques: 'Frère Jacques' },
     alphabet: 'AĂÂBCDĐEÊGHIKLMNOÔƠPQRSTUƯVXY',
     versions: {
+      homes: { minik: 'Hai nhà: từ 2 tuổi', uclu: 'Ba nhà: từ 3 tuổi', dortlu: 'Bốn nhà: từ 4 tuổi' },
       molecule: { resim: 'Nhìn hình', formul: 'Đọc công thức', buyuk: 'Phân tử lớn' },
       float: { kolay: 'Đồ vật quen thuộc: từ 4 tuổi', sasirtan: 'Đồ vật bất ngờ', uclu: 'Ba món cùng lúc' },
       train: { renk: 'Màu sắc: từ 4 tuổi', sekil: 'Hình dạng', ikisi: 'Màu và hình', sayi: 'Số: từ 6 tuổi' },
@@ -417,6 +419,12 @@ export default {
       about: 'Có đơn hàng mới: nước! Tấm thẻ ghi tên và công thức của phân tử. Hãy lấy đúng nguyên tử từ các hộp và đặt vào chỗ trống trên bàn. Mỗi nguyên tử có số cánh tay bằng số liên kết mà nó tạo được: hydro một, oxy hai, nitơ ba, cacbon bốn. Khi đặt xong nguyên tử cuối cùng, phân tử sẽ chuyển động.',
       steps: ['Chọn kiểu chơi hợp với bạn. Ở kiểu đầu tiên, các chỗ trống có ghi chữ.', 'Dùng tay lấy một nguyên tử và đưa đến phía trên chỗ của nó. Khi không dùng camera, hãy kéo, hoặc chạm vào nguyên tử rồi chạm vào chỗ trống.', 'Số nhỏ trong công thức cho biết có bao nhiêu nguyên tử loại đó: H₂O có hai hydro và một oxy.', 'Có tám đơn hàng. Hãy hoàn thành tất cả.'],
       tips: ['Hãy đếm số vạch nối đến chỗ trống: hai vạch cần nguyên tử có hai cánh tay, đó là oxy.', 'Vạch đôi là hai liên kết, vạch ba là ba liên kết.', 'Đặt nguyên tử ở giữa trước, rồi đến các hydro.', 'Nếu bí, dấu hỏi sẽ chỉ nguyên tử tiếp theo, nhưng bạn bị bớt điểm.'],
+    },
+    homes: {
+      name: 'Đưa con vật về nhà', how: 'Cầm con vật và đặt vào đúng nhà của nó',
+      about: 'Các con vật đang tìm nhà! Chó muốn về cũi, ong muốn về tổ, nhện muốn về mạng và chim cánh cụt muốn về tảng băng. Hãy dùng tay cầm con vật và đưa nó về nhà. Đến đúng chỗ, nó sẽ nhảy lên vui sướng.',
+      steps: ['Chọn kiểu chơi hợp với bạn. Ở kiểu hai nhà, trong nhà có bóng của con vật.', 'Dùng tay cầm con vật và đưa đến phía trên nhà của nó. Khi không dùng camera, hãy kéo bằng ngón tay.', 'Nếu đưa nhầm nhà, con vật sẽ quay lại và bạn thử lại.', 'Có tám lượt. Hãy đưa tất cả các con vật về nhà.'],
+      tips: ['Bé nhỏ có thể ngồi trong lòng người lớn để chơi: hãy cùng nhau đưa con vật đi.', 'Hãy bắt chước tiếng con vật khi chơi: chó sủa thế nào, ong kêu thế nào?', 'Hãy hỏi “Đây là nhà của ai?” và để bé nói tên con vật.', 'Nếu bí, dấu hỏi sẽ chỉ nơi ở của con vật.'],
     },
     simon: {
       name: 'Nhớ màu sắc', how: 'Lặp lại các màu theo đúng thứ tự',

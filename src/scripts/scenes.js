@@ -30,6 +30,7 @@ export const scenes = {
   slime:  ['#8a5cff','#2f1470',''],
   sling:  ['#ffa45c','#a8321a','topbot1 yildiz robot-sevinc'],
   sketch: ['#6a2bd0','#180833',''],
+  homes:  ['#8fdcff','#2f8a35','h-kopek h-ari robot-merhaba'],
   molecule: ['#4fe0d8','#0a5a70','robot-merhaba robot-sevinc'],
   float:  ['#b88aff','#0f62c0','robot-merhaba robot-sevinc ordek tas'],
   train:  ['#7fd8ff','#14603a','robot-merhaba robot-sevinc'],
@@ -355,6 +356,13 @@ export function paint(ctx, id, time, target) {
       if(X>0){ run('#ffd9fb',4,max(12,X-11),Math.min(86,X)); line('#ff2fe650',4,X,0,X,100); line('#ff4fe9',1.3,X,0,X,100); if(X>12&&X<86){ oval('#ff18e060',X,at(X),10); oval('#ff18e0',X,at(X),6.5); oval('#fff',X,at(X),2.2); note(X+5,at(X)-13-3*beat,'#ffeb59'); } }
       else { oval('#c8ff3c',end,at(end),3.4); oval('#fff',end,at(end),1.4); }
       break;
+    }
+    case 'homes': {
+      // Köpek zıplaya zıplaya kulübesine gider ve orada sevinir.
+      const q=Math.max(0,Math.min(1,(t-.06)/.48)), home=t>.54, u=94+(34-94)*q, v=home?46-Math.abs(sin(t*30))*5*Math.max(0,1-(t-.54)*3):52-6*q-Math.abs(sin(q*tau*2))*9;
+      oval('#5fc94e',50,80,90,38); x.save(); x.translate(8,4); x.scale(.72,.72); const roof=(c,d)=>{ x.fillStyle=c; x.beginPath(); x.moveTo(34,3-d); x.lineTo(65+d,31+d*.4); x.lineTo(60,37+d); x.lineTo(34,14+d); x.lineTo(8,37+d); x.lineTo(3-d,31+d*.4); x.fill(); };
+      box('#1c1430',9,26,50,39,3); box('#ffb45c',10.5,27.5,47,36,2); x.fillStyle='#ffb45c'; x.beginPath(); x.moveTo(12,30); x.lineTo(34,11); x.lineTo(56,30); x.fill(); roof('#1c1430',1.6); roof('#ef3b4c',0); box('#1c1430',19,29,30,35,14); box('#4a2a1c',20.5,30.5,27,33,13);
+      draw('h-ari',82+sin(t*tau*2)*5,16+sin(t*tau*4)*3,20,-.1); draw('h-kopek',u,v,home?38:36,home?0:sin(q*tau*4)*.08); x.restore(); break;
     }
     case 'molecule': {
       // İki hidrojen sırayla oksijene takılır, su molekülü sevinçle sallanır.

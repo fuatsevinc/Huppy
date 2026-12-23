@@ -79,6 +79,7 @@ export default {
       train: 'Breng het ontbrekende stuk naar de lege wagon',
       float: 'Laat het ding los aan de kant ‘Drijft’ of ‘Zinkt’',
       molecule: 'Breng het atoom naar zijn lege plek, of tik op het atoom en dan op de plek',
+      homes: 'Sleep het dier naar zijn huis, of tik op het huis',
       simon: 'Tik de kleuren in dezelfde volgorde aan',
       rps: 'Tik op steen, papier of schaar',
       beat: 'Tik op de ring als de bal er is',
@@ -114,6 +115,7 @@ export default {
     songs: { jingle: 'Jingle Bells', nese: 'Ode aan de vreugde', yildiz: 'Altijd is Kortjakje ziek', saints: 'When the Saints', elise: 'Für Elise', turk: 'Turkse mars', cancan: 'Cancan', jacques: 'Vader Jacob' },
     alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
     versions: {
+      homes: { minik: 'Twee huizen: vanaf 2', uclu: 'Drie huizen: vanaf 3', dortlu: 'Vier huizen: vanaf 4' },
       molecule: { resim: 'Kijk naar het plaatje', formul: 'Lees de formule', buyuk: 'Grote moleculen' },
       float: { kolay: 'Bekende dingen: vanaf 4', sasirtan: 'Verrassende dingen', uclu: 'Drie tegelijk' },
       train: { renk: 'Kleuren: vanaf 4', sekil: 'Vormen', ikisi: 'Kleur en vorm', sayi: 'Getallen: vanaf 6' },
@@ -417,6 +419,12 @@ export default {
       about: 'Er is een bestelling: water! Op de kaart staan de naam en de formule van het molecuul. Pak de juiste atomen uit de bakken en zet ze op de lege plekken van de werkbank. Elk atoom heeft evenveel armen als bindingen die het kan maken: waterstof één, zuurstof twee, stikstof drie, koolstof vier. Zit het laatste atoom op zijn plek, dan komt het molecuul tot leven.',
       steps: ['Kies de versie die bij je past. In de eerste staan er letters op de lege plekken.', 'Pak een atoom met je hand en breng het boven zijn plek. Zonder camera sleep je het, of tik je op het atoom en dan op de plek.', 'Het kleine cijfer in de formule zegt hoeveel er van dat atoom zijn: H₂O heeft twee waterstofatomen en één zuurstofatoom.', 'Er zijn acht bestellingen. Maak ze allemaal klaar.'],
       tips: ['Tel de strepen bij een lege plek: bij twee strepen hoort een atoom met twee armen, dus zuurstof.', 'Een dubbele streep betekent twee bindingen, een driedubbele drie.', 'Zet eerst het middelste atoom neer en dan de waterstofatomen.', 'Kom je er niet uit, dan laat het vraagteken het volgende atoom zien, maar dat kost punten.'],
+    },
+    homes: {
+      name: 'Breng het dier naar huis', how: 'Pak het dier en zet het in zijn eigen huis',
+      about: 'De dieren zoeken hun huis! De hond wil naar zijn hok, de bij naar haar korf, de spin naar haar web en de pinguïn naar het ijs. Pak het dier met je hand en breng het naar huis. Op de goede plek springt het van blijdschap.',
+      steps: ['Kies de versie die bij je past. Bij twee huizen zie je de schaduw van het dier in zijn huis.', 'Pak het dier met je hand en breng het boven zijn huis. Zonder camera sleep je het met je vinger.', 'Breng je het naar het verkeerde huis, dan gaat het dier terug en probeer je het nog eens.', 'Er zijn acht rondes. Breng alle dieren naar huis.'],
+      tips: ['Een klein kind kan op schoot bij een volwassene spelen: draag het dier samen.', 'Doe de dierengeluiden na: hoe blaft de hond, hoe zoemt de bij?', 'Vraag ‘Wie woont hier?’ en laat het kind de naam zeggen.', 'Kom je er niet uit, dan laat het vraagteken zien waar het dier woont.'],
     },
     simon: {
       name: 'Kleuren onthouden', how: 'Herhaal de kleuren in dezelfde volgorde',

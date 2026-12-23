@@ -79,6 +79,7 @@ export default {
       train: 'Bring das fehlende Teil zum leeren Wagen',
       float: 'Lass das Ding auf der Seite „Schwimmt“ oder „Sinkt“ los',
       molecule: 'Bring das Atom an seinen leeren Platz oder tippe erst auf das Atom, dann auf den Platz',
+      homes: 'Zieh das Tier zu seinem Zuhause oder tippe auf das Zuhause',
       simon: 'Tippe die Farben in derselben Reihenfolge an',
       rps: 'Tippe auf Stein, Papier oder Schere',
       beat: 'Tippe auf den Ring, wenn die Kugel ankommt',
@@ -114,6 +115,7 @@ export default {
     songs: { jingle: 'Jingle Bells', nese: 'Ode an die Freude', yildiz: 'Funkel, funkel, kleiner Stern', saints: 'When the Saints', elise: 'Für Elise', turk: 'Türkischer Marsch', cancan: 'Cancan', jacques: 'Bruder Jakob' },
     alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZÄÖÜ',
     versions: {
+      homes: { minik: 'Zwei Häuser: ab 2 Jahren', uclu: 'Drei Häuser: ab 3 Jahren', dortlu: 'Vier Häuser: ab 4 Jahren' },
       molecule: { resim: 'Schau auf das Bild', formul: 'Lies die Formel', buyuk: 'Große Moleküle' },
       float: { kolay: 'Bekannte Dinge: ab 4 Jahren', sasirtan: 'Überraschende Dinge', uclu: 'Drei auf einmal' },
       train: { renk: 'Farben: ab 4 Jahren', sekil: 'Formen', ikisi: 'Farbe und Form', sayi: 'Zahlen: ab 6 Jahren' },
@@ -417,6 +419,12 @@ export default {
       about: 'Eine Bestellung ist da: Wasser! Auf der Karte stehen Name und Formel des Moleküls. Nimm die richtigen Atome aus den Kisten und setze sie auf die leeren Plätze der Werkbank. Jedes Atom hat so viele Arme, wie es Bindungen eingehen kann: Wasserstoff einen, Sauerstoff zwei, Stickstoff drei, Kohlenstoff vier. Sitzt das letzte Atom, wird das Molekül lebendig.',
       steps: ['Wähle die Variante, die zu dir passt. In der ersten stehen Buchstaben auf den leeren Plätzen.', 'Nimm ein Atom mit der Hand und halte es über seinen Platz. Ohne Kamera ziehst du es oder tippst erst auf das Atom, dann auf den Platz.', 'Die kleine Zahl in der Formel sagt, wie viele Atome es davon gibt: H₂O hat zwei Wasserstoffatome und ein Sauerstoffatom.', 'Es gibt acht Bestellungen. Mach sie alle fertig.'],
       tips: ['Zähle die Striche am leeren Platz: Zwei Striche brauchen ein Atom mit zwei Armen, also Sauerstoff.', 'Ein doppelter Strich bedeutet zwei Bindungen, ein dreifacher drei.', 'Setze zuerst das Atom in der Mitte ein, dann die Wasserstoffatome.', 'Kommst du nicht weiter, zeigt das Fragezeichen das nächste Atom, das kostet aber Punkte.'],
+    },
+    homes: {
+      name: 'Bring das Tier nach Hause', how: 'Nimm das Tier und setz es in sein eigenes Zuhause',
+      about: 'Die Tiere suchen ihr Zuhause! Der Hund will in seine Hütte, die Biene in den Bienenstock, die Spinne in ihr Netz und der Pinguin aufs Eis. Nimm das Tier mit der Hand und bring es nach Hause. Am richtigen Ort hüpft es vor Freude.',
+      steps: ['Wähle die Variante, die zu dir passt. Bei zwei Häusern ist der Schatten des Tieres in seinem Zuhause zu sehen.', 'Nimm das Tier mit der Hand und halte es über sein Zuhause. Ohne Kamera ziehst du es mit dem Finger.', 'Bringst du es ins falsche Haus, läuft das Tier zurück und du versuchst es noch einmal.', 'Es gibt acht Runden. Bring alle Tiere nach Hause.'],
+      tips: ['Kleine Kinder können auf dem Schoß eines Erwachsenen spielen: Tragt das Tier zusammen.', 'Macht beim Spielen die Tierlaute nach: Wie bellt der Hund, wie summt die Biene?', 'Fragt: „Wer wohnt hier?“ und lasst das Kind den Namen sagen.', 'Kommst du nicht weiter, zeigt das Fragezeichen, wo das Tier wohnt.'],
     },
     simon: {
       name: 'Farben merken', how: 'Wiederhol die Farben in der gleichen Reihenfolge',
