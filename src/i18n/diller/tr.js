@@ -479,6 +479,7 @@ export default {
 <p>Site, Cloudflare, Inc. (ABD) sunucularından yayınlanır. Cloudflare, güvenlik ve hata takibi için IP adresi ve tarayıcı türü gibi teknik kayıtları kısa süre tutabilir. Hukuki dayanağı sitenin güvenle çalışmasındaki meşru menfaattir (GDPR madde 6/1-f). Ayrıntılar: <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare gizlilik metni</a>.</p>
 <h2>Oyun sayacı</h2>
 <p>Hangi oyunların sevildiğini görmek için oynanan oyunları sayarız. Bir oyunu en az 5 saniye oynarsan site, sunucumuza oyunun adını, kaç tur ve kaç saniye oynandığını, kamerayla mı dokunarak mı ve televizyon sayfasında mı oynandığını gönderir. Sunucu, tarayıcının her istekte kendiliğinden gönderdiği tarayıcı türüne bakıp cihazı telefon, tablet, bilgisayar ya da televizyon olarak ayırır. Yalnızca günlük toplamlar saklanır, bunlar Cloudflare'de durur. IP adresini, tarayıcı türünü ya da seni tanıtacak bir numarayı kaydetmeyiz, bunun için çerez kullanmayız. Hukuki dayanağı siteyi geliştirmekteki meşru menfaattir (GDPR madde 6/1-f). Tarayıcın "Global Privacy Control" ya da "Do Not Track" sinyali gönderiyorsa oyunun sayılmaz.</p>
+<p>Bir videodan, reklamdan ya da tanıtım yazısından geldiysen adresin sonunda o bağlantının adı olabilir, örneğin <code>?k=tiktok</code>. O zaman hangi bağlantıdan kaç kez gelindiğini, kaçında oyuna başlandığını ve ne kadar oynandığını da günlük toplam olarak sayarız. Bu ad sitede gezerken yalnızca adreste taşınır, cihazına bir şey kaydedilmez. Aynı kurallar burada da geçerlidir.</p>
 <h2>Reklamlar</h2>
 {ads}
 <h2>Çocuklar</h2>

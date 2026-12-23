@@ -7,10 +7,13 @@ Hangi oyunun ne kadar oynandığını telefon, bilgisayar, televizyon ve tablet 
 | Tarayıcıda sayma | `src/scripts/sayac.js`, `src/engine/player.js` içinde `counter` |
 | Kayıt | `functions/api/sayac.js`, `src/server/sayac.js` |
 | İstatistik sayfası (`/istatistik/`) | `functions/istatistik/index.js`, `src/server/istatistik.js` |
+| Bağlantıyla gelenler | `src/data/kaynaklar.js` (adlar), `src/scripts/kaynak.js`, `src/scripts/ziyaret.js` |
 | Popüler sıra | `functions/api/populer.js`, `src/data/populer.js` |
 
 - **Tur:** en az 5 saniye gerçekten oynanan her oyun. Tekrar oynamak yeni turdur.
 - **Saklanan:** gün, oyun, cihaz türü, kamerayla mı dokunarak mı, tur ve saniye toplamı. Kişiye ait satır, IP adresi, tarayıcı türü, kimlik ya da çerez yoktur. Bu yüzden kişi sayısı da bilinmez.
+- **Bağlantıyla gelenler:** video, reklam ve tanıtım bağlantısının sonuna `?k=ad` eklenir, örneğin `https://huppio.com/tr/?k=tiktok`. O adla kaç kez gelindiği, kaçında oyuna başlandığı, tur ve süre günlük toplanır. Yalnızca `src/data/kaynaklar.js` içindeki adlar sayılır, yeni kampanya oraya bir satırdır. Ad sayfadan sayfaya adreste taşınır (`tiktok.2` geziyor, `tiktok.3` oyuna başladı), cihazda saklanmaz. Hangi oyunun oynandığı kaynakla birlikte tutulmaz.
+- **Reklam verirken:** Google Ads'te otomatik etiketleme kapatılır, yoksa adrese tıklama numarası (`gclid`) eklenir.
 - **Eklenmeyecek:** ziyaretçiyi tanıyan numara, tarayıcı parmak izi, dış ölçüm hizmeti. Bunlar izin kutusu ister ve çocuklar için uygun değildir. Ölçüm genişlerse gizlilik metinleri de değişir.
 - **Yeni oyun:** ek iş yoktur, `src/data/catalog.js` içindeki her oyun kendiliğinden sayılır.
 - **Ana sayfa:** son 28 günde toplam 200 tur olunca, en az 20 tur oynanan oyunlar popülerlik sırasıyla öne geçer; öncesinde `FEATURED` geçerlidir. Sıra derleme sırasında okunur, yani her yayında yenilenir. Öndeki oyun daha çok tıklandığı için sıra kendini besler; yeni oyunları değerlendirirken tur başına süreye de bakın.
