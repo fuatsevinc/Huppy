@@ -17,6 +17,7 @@ import { drawFront } from '../src/engine/hand.js';
 import { apart, newCount } from '../src/engine/count.js';
 import { jellyAt, makeThrow, path, RULES as BEAM, THROWS } from '../src/engine/beam.js';
 import { flow, wrong } from '../src/engine/circuit.js';
+import { CLASH, HOMES, newVillage, SIZE } from '../src/engine/homes.js';
 import { ATOMS, MOLECULES, newOrders } from '../src/engine/molecule.js';
 import { newPool, THINGS } from '../src/engine/float.js';
 import { newTrain, same, WAGONS } from '../src/engine/train.js';
@@ -1105,4 +1106,48 @@ test('molekül fabrikası: kamerada atom yerinin üstüne gelince takılır, yan
   const g = new Game('molecule', 1280, 720, null, { mode: 'resim' }), h = { hs: 90, l: [] }, pose = p => { h.l = Array.from({ length: 21 }, (_, i) => ({ x: p.x + (i % 4 - 1.5) * 40, y: p.y + (i === 0 ? 100 : i >= 8 ? -80 : 0) })); h.l[8] = { ...p }; h.l[4] = { x: p.x - 90, y: p.y + 40 }; }, go = n => { for (let i = 0; i < n; i++) g.update(1 / 60, [h]); };
   pose({ x: 60, y: 60 }); g.wait = 0; go(100); const S = g.molecule_, bring = (o, wait) => { const from = { x: o.hx, y: o.hy }, to = g.moleculeAt(g.moleculeOpen()[0]); pose({ x: 60, y: 60 }); go(40); pose(from); go(20); assert.ok(g.carried(o)); for (let i = 1; i <= 20; i++) { pose({ x: from.x + (to.x - from.x) * i / 20, y: from.y + (to.y - from.y) * i / 20 }); go(1); } go(wait); };
   bring(notNeed(g), 85); assert.equal(S.wrong, 1); bring(bin(g, need(g)), 25); assert.equal(S.full.size, 1); assert.equal(g.turned(390, 844).molecule_, S); bring(bin(g, need(g)), 25); assert.ok(S.won); assert.equal(g.score, 2);
+});
+
+// --- Hayvanı evine götür ---
+const TOWN = Object.keys(SIZE), village = (mode, W = 1280, H = 720) => { const g = new Game('homes', W, H, null, { touch: true, mode }), t = new Touch(), step = (n = 1) => { for (let i = 0; i < n && !g.over; i++) g.update(1 / 60, t.hands(g, 1 / 60)); }; g.wait = 0; step(100); return { g, t, step }; };
+const house = (g, o) => g.homes_.homes.indexOf(o.kind), otherHouse = (g, o) => g.homes_.homes.findIndex(k => k !== o.kind && !g.homes_.in.has(k));
+const lead = (s, o, i) => { const { g, t, step } = s, from = { x: o.x, y: o.y }, to = g.homesAt(i); t.press(1, from.x, from.y); step(2); for (let i = 1; i <= 8; i++) { t.move(1, from.x + (to.x - from.x) * i / 8, from.y + (to.y - from.y) * i / 8); step(); } step(4); assert.ok(g.carried(o)); t.release(1); step(30); };
+
+test('hayvanı evine götür: her hayvanın evi turdadır, karışabilecek evler yan yana gelmez, her hayvan görünür', () => {
+  for (const mode of TOWN) for (let n = 0; n < 300; n++) {
+    const list = newVillage(mode), seen = new Set(), m = `${mode} ${JSON.stringify(list)}`; assert.equal(list.length, 8);
+    for (const [i, { homes, pets }] of list.entries()) { assert.equal(homes.length, SIZE[mode], m); assert.equal(new Set(homes).size, homes.length, m); assert.equal(pets.length, mode === 'minik' ? 1 : homes.length, m); assert.ok(pets.every(k => homes.includes(k) && HOMES[k]), m); for (const [a, b] of CLASH) assert.ok(!(homes.includes(a) && homes.includes(b)), m); if (homes.length > 2) assert.notDeepEqual(homes, pets, m); if (i && mode === 'minik') assert.notEqual(pets[0], list[i - 1].pets[0], m); pets.forEach(k => seen.add(k)); }
+    assert.ok(seen.size >= (mode === 'minik' ? 8 : 11), `${seen.size} ${m}`);
+  }
+});
+
+test('hayvanı evine götür: sürükleyerek sekiz tur biter, tam puan ve üç yıldız', () => {
+  for (const mode of TOWN) for (const [W, H] of [[1280, 720], [640, 1280], [720, 960]]) {
+    const s = village(mode, W, H), { g, step } = s; for (let k = 0; k < 8; k++) { const S = g.homes_, m = `${mode} ${W}x${H} ${k}`; assert.equal(S.k, k, m); for (const o of [...S.things]) lead(s, o, house(g, o)); assert.ok(S.won && !S.wrong, m); step(60 * 3 + 50); }
+    assert.ok(g.over); assert.equal(g.score, 24); assert.equal(g.stars.filter(v => g.score >= v).length, 3);
+  }
+});
+
+test('hayvanı evine götür: tek hayvanda eve dokunmak yeter, çok hayvanda önce hayvana dokunulur', () => {
+  const s = village('minik'), { g } = s, h = g.homesAt(house(g, g.homes_.things[0])); tap(s, h.x, h.y); s.step(3); assert.ok(g.homes_.won); assert.equal(g.score, 3);
+  const z = village('uclu'), S = z.g.homes_, o = S.things[1], e = z.g.homesAt(house(z.g, o)); tap(z, e.x, e.y); z.step(3); assert.equal(S.in.size, 0); tap(z, o.x, o.y); z.step(3); assert.equal(z.g.chosen, o); tap(z, e.x, e.y); z.step(3); assert.ok(S.in.has(o.kind));
+});
+
+test('hayvanı evine götür: yanlış evden geri döner ve puan düşer, ipucu bir puan bırakır', () => {
+  let s = village('minik'), S = s.g.homes_, o = S.things[0]; lead(s, o, otherHouse(s.g, o)); assert.equal(S.wrong, 1); s.step(60); assert.ok(Math.hypot(o.x - o.hx, o.y - o.hy) < 3); lead(s, o, house(s.g, o)); assert.equal(s.g.score, 2);
+  s = village('minik'); S = s.g.homes_; const h = s.g.homesPlace().hint; tap(s, h.x, h.y); s.step(2); assert.equal(S.hints, 1); assert.equal(S.homes[S.glow.i], S.things[0].kind); lead(s, S.things[0], S.glow.i); assert.equal(s.g.score, 1);
+});
+
+test('hayvanı evine götür: evler, hayvanlar, robot ve düğme ekrana sığar, birbirine binmez', () => {
+  for (const mode of TOWN) for (const [W, H] of [[1280, 720], [1280, 640], [1280, 590], [640, 1280], [720, 1280], [720, 960], [960, 720]]) {
+    const g = new Game('homes', W, H, null, { touch: true, mode }); g.homesDeal(0); const P = g.homesPlace(), S = g.homes_, m = `${mode} ${W}x${H}`, T = P.tray, half = T.gap * (S.list[0].pets.length - 1) / 2 + T.r * 1.45, all = S.homes.map((_, i) => g.homesAt(i)); assert.ok(P.s > g.U * .24, `${m} ${P.s / g.U}`);
+    all.forEach((h, i) => { assert.ok(h.x - h.s / 2 >= 0 && h.x + h.s / 2 <= W && h.y - h.s / 2 > P.chips.y && h.y + h.s / 2 < T.y - T.r * 1.1, `${m} ${i}`); for (const o of all.slice(i + 1)) assert.ok(Math.abs(h.x - o.x) >= h.s || Math.abs(h.y - o.y) >= h.s, m); }); assert.ok(half <= W / 2 && (mode === 'minik' || T.gap > T.r * 2), m);
+    if (W > H) { assert.ok(P.hint.x - P.hint.r > W / 2 + half && P.bot.x + P.bot.s * .4 < W / 2 - half, m); assert.ok(T.y + T.r * 1.1 < H * .895, m); assert.ok(P.bot.y - P.bot.s * .5 > all[0].y + P.s / 2 - g.U * .03 || all[0].x - P.s / 2 > P.bot.x + P.bot.s / 2, m); } else assert.ok(P.hint.y - P.hint.r > T.y + T.r && P.bot.y - P.bot.s * .5 > T.y + T.r, m);
+  }
+});
+
+test('hayvanı evine götür: kamerada evin üstüne gelince yerleşir, yanlış evde bekleyince döner; ekran dönünce oyun sürer', () => {
+  const g = new Game('homes', 1280, 720, null, { mode: 'uclu' }), h = { hs: 90, l: [] }, pose = p => { h.l = Array.from({ length: 21 }, (_, i) => ({ x: p.x + (i % 4 - 1.5) * 40, y: p.y + (i === 0 ? 100 : i >= 8 ? -80 : 0) })); h.l[8] = { ...p }; h.l[4] = { x: p.x - 90, y: p.y + 40 }; }, go = n => { for (let i = 0; i < n; i++) g.update(1 / 60, [h]); };
+  pose({ x: 60, y: 60 }); g.wait = 0; go(100); const S = g.homes_, bring = (o, i, wait) => { const from = { x: o.hx, y: o.hy }, to = g.homesAt(i); pose({ x: 60, y: 60 }); go(40); pose(from); go(20); assert.ok(g.carried(o)); for (let i = 1; i <= 20; i++) { pose({ x: from.x + (to.x - from.x) * i / 20, y: from.y + (to.y - from.y) * i / 20 }); go(1); } go(wait); };
+  const [a, b, c] = [...S.things]; bring(a, otherHouse(g, a), 85); assert.equal(S.wrong, 1); bring(a, house(g, a), 25); assert.ok(S.in.has(a.kind)); assert.equal(g.turned(390, 844).homes_, S); bring(b, house(g, b), 25); bring(c, house(g, c), 25); assert.ok(S.won); assert.equal(g.score, 2);
 });

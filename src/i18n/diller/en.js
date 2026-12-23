@@ -79,6 +79,7 @@ export default {
       train: 'Move the missing piece to the empty wagon',
       float: 'Drop the object on the “Floats” or “Sinks” side',
       molecule: 'Move the atom to its empty place, or tap the atom and then the place',
+      homes: 'Drag the animal to its home, or tap its home',
       simon: 'Tap the colors in the same order',
       rps: 'Tap rock, paper or scissors',
       beat: 'Tap the ring when the ball reaches it',
@@ -114,6 +115,7 @@ export default {
     songs: { jingle: 'Jingle Bells', nese: 'Ode to Joy', yildiz: 'Twinkle, Twinkle, Little Star', saints: 'When the Saints', elise: 'Für Elise', turk: 'Turkish March', cancan: 'Can-can', jacques: 'Frère Jacques' },
     alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
     versions: {
+      homes: { minik: 'Two homes: 2 and up', uclu: 'Three homes: 3 and up', dortlu: 'Four homes: 4 and up' },
       molecule: { resim: 'Look at the picture', formul: 'Read the formula', buyuk: 'Big molecules' },
       float: { kolay: 'Everyday things: 4 and up', sasirtan: 'Surprising things', uclu: 'Three at once' },
       train: { renk: 'Colours: 4 and up', sekil: 'Shapes', ikisi: 'Colour and shape', sayi: 'Numbers: 6 and up' },
@@ -417,6 +419,12 @@ export default {
       about: 'An order has come in: water! The card shows the name and the formula of the molecule. Take the right atoms from the boxes and put them in the empty places on the workbench. Each atom has as many arms as the bonds it can make: hydrogen one, oxygen two, nitrogen three, carbon four. When the last atom is in place, the molecule comes to life.',
       steps: ['Choose the version that suits you. In the first one the empty places show letters.', 'Pick up an atom with your hand and bring it over its place. Without a camera, drag it, or tap the atom and then the place.', 'The small number in a formula tells you how many of that atom there are: H₂O has two hydrogens and one oxygen.', 'There are eight orders. Get them all ready.'],
       tips: ['Count the lines that reach an empty place: two lines need an atom with two arms, which is oxygen.', 'A double line means two bonds, a triple line means three.', 'Put in the middle atom first, then the hydrogens.', 'If you are stuck, the question mark shows the next atom, but it costs points.'],
+    },
+    homes: {
+      name: 'Take the animal home', how: 'Pick up the animal and put it in its own home',
+      about: 'The animals are looking for their homes! The dog wants its kennel, the bee its hive, the spider its web and the penguin its ice. Pick up the animal with your hand and take it home. When it is in the right place, it jumps for joy.',
+      steps: ['Choose the version that suits you. With two homes, the shadow of the animal is shown in its home.', 'Pick up the animal with your hand and bring it over its home. Without a camera, drag it with your finger.', 'If you take it to the wrong home, the animal goes back and you can try again.', 'There are eight rounds. Bring all the animals home.'],
+      tips: ['A small child can play on a grown-up’s lap: carry the animal together.', 'Make the animal sounds while you play: how does the dog bark, how does the bee buzz?', 'Ask “Whose home is this?” and let the child say the name.', 'If you are stuck, the question mark shows where the animal lives.'],
     },
     simon: {
       name: 'Colour memory', how: 'Repeat the colours in the same order',

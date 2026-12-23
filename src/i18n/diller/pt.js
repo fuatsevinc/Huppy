@@ -79,6 +79,7 @@ export default {
       train: 'Leve a peça que falta para o vagão vazio',
       float: 'Solte o objeto no lado “Flutua” ou “Afunda”',
       molecule: 'Leve o átomo ao lugar vazio, ou toque no átomo e depois no lugar',
+      homes: 'Arraste o animal até a casa dele ou toque na casa',
       simon: 'Toque nas cores na mesma ordem',
       rps: 'Toque em pedra, papel ou tesoura',
       beat: 'Toque no anel quando a bola chegar',
@@ -114,6 +115,7 @@ export default {
     songs: { jingle: 'Jingle Bells', nese: 'Ode à Alegria', yildiz: 'Brilha, brilha, estrelinha', saints: 'When the Saints', elise: 'Für Elise', turk: 'Marcha turca', cancan: 'Cancã', jacques: 'Frère Jacques' },
     alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
     versions: {
+      homes: { minik: 'Duas casas: a partir de 2', uclu: 'Três casas: a partir de 3', dortlu: 'Quatro casas: a partir de 4' },
       molecule: { resim: 'Olhe o desenho', formul: 'Leia a fórmula', buyuk: 'Moléculas grandes' },
       float: { kolay: 'Coisas conhecidas: a partir de 4', sasirtan: 'Coisas surpreendentes', uclu: 'Três de uma vez' },
       train: { renk: 'Cores: a partir de 4', sekil: 'Formas', ikisi: 'Cor e forma', sayi: 'Números: a partir de 6' },
@@ -417,6 +419,12 @@ export default {
       about: 'Chegou um pedido: água! O cartão mostra o nome e a fórmula da molécula. Pegue os átomos certos nas caixas e coloque nos lugares vazios da bancada. Cada átomo tem tantos braços quantas ligações pode fazer: o hidrogênio um, o oxigênio dois, o nitrogênio três e o carbono quatro. Quando o último átomo entra no lugar, a molécula ganha vida.',
       steps: ['Escolha a versão que combina com você. Na primeira, os lugares vazios têm letras.', 'Pegue um átomo com a mão e leve até o lugar dele. Sem câmera, arraste, ou toque no átomo e depois no lugar.', 'O número pequeno da fórmula diz quantos átomos daquele tipo existem: H₂O tem dois hidrogênios e um oxigênio.', 'São oito pedidos. Prepare todos.'],
       tips: ['Conte os traços que chegam a um lugar vazio: dois traços pedem um átomo com dois braços, o oxigênio.', 'Um traço duplo são duas ligações e um triplo, três.', 'Coloque primeiro o átomo do meio e depois os hidrogênios.', 'Se travar, o ponto de interrogação mostra o próximo átomo, mas custa pontos.'],
+    },
+    homes: {
+      name: 'Leve o animal para casa', how: 'Pegue o animal e coloque na casa dele',
+      about: 'Os animais estão procurando suas casas! O cachorro quer a casinha, a abelha a colmeia, a aranha a teia e o pinguim o gelo. Pegue o animal com a mão e leve para casa. No lugar certo, ele pula de alegria.',
+      steps: ['Escolha a versão que combina com você. Com duas casas, a sombra do animal aparece na casa dele.', 'Pegue o animal com a mão e leve até a casa dele. Sem câmera, arraste com o dedo.', 'Se levar para a casa errada, o animal volta e você tenta de novo.', 'São oito rodadas. Leve todos os animais para casa.'],
+      tips: ['Uma criança pequena pode jogar no colo de um adulto: levem o animal juntos.', 'Imitem os sons enquanto jogam: como o cachorro late, como a abelha zumbe?', 'Perguntem “De quem é esta casa?” e deixem a criança dizer o nome.', 'Se travar, o ponto de interrogação mostra onde o animal mora.'],
     },
     simon: {
       name: 'Memória das cores', how: 'Repita as cores na mesma ordem',

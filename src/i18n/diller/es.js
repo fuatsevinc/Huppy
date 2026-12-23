@@ -79,6 +79,7 @@ export default {
       train: 'Lleva la pieza que falta al vagón vacío',
       float: 'Suelta el objeto en el lado «Flota» o «Se hunde»',
       molecule: 'Lleva el átomo a su lugar vacío, o toca el átomo y después el lugar',
+      homes: 'Arrastra el animal a su casa o toca su casa',
       simon: 'Toca los colores en el mismo orden',
       rps: 'Toca piedra, papel o tijera',
       beat: 'Toca el aro cuando llegue la bola',
@@ -114,6 +115,7 @@ export default {
     songs: { jingle: 'Jingle Bells', nese: 'Himno de la alegría', yildiz: 'Estrellita', saints: 'When the Saints', elise: 'Para Elisa', turk: 'Marcha turca', cancan: 'Cancán', jacques: 'Frère Jacques' },
     alphabet: 'ABCDEFGHIJKLMNÑOPQRSTUVWXYZ',
     versions: {
+      homes: { minik: 'Dos casas: desde 2 años', uclu: 'Tres casas: desde 3 años', dortlu: 'Cuatro casas: desde 4 años' },
       molecule: { resim: 'Mira el dibujo', formul: 'Lee la fórmula', buyuk: 'Moléculas grandes' },
       float: { kolay: 'Cosas conocidas: desde 4 años', sasirtan: 'Cosas sorprendentes', uclu: 'Tres a la vez' },
       train: { renk: 'Colores: desde 4 años', sekil: 'Formas', ikisi: 'Color y forma', sayi: 'Números: desde 6 años' },
@@ -417,6 +419,12 @@ export default {
       about: '¡Ha llegado un pedido: agua! La tarjeta muestra el nombre y la fórmula de la molécula. Toma los átomos correctos de las cajas y ponlos en los lugares vacíos de la mesa. Cada átomo tiene tantos brazos como enlaces puede formar: el hidrógeno uno, el oxígeno dos, el nitrógeno tres y el carbono cuatro. Al colocar el último átomo, la molécula cobra vida.',
       steps: ['Elige la versión que mejor te vaya. En la primera, los lugares vacíos llevan letras.', 'Toma un átomo con la mano y llévalo sobre su lugar. Sin cámara, arrástralo, o toca el átomo y después el lugar.', 'El número pequeño de la fórmula dice cuántos átomos de ese tipo hay: H₂O tiene dos hidrógenos y un oxígeno.', 'Hay ocho pedidos. Prepáralos todos.'],
       tips: ['Cuenta las líneas que llegan a un lugar vacío: dos líneas necesitan un átomo con dos brazos, el oxígeno.', 'Una línea doble son dos enlaces y una triple, tres.', 'Pon primero el átomo del centro y después los hidrógenos.', 'Si te atascas, el signo de interrogación muestra el siguiente átomo, pero resta puntos.'],
+    },
+    homes: {
+      name: 'Lleva el animal a su casa', how: 'Toma el animal y déjalo en su propia casa',
+      about: '¡Los animales buscan su casa! El perro quiere su caseta, la abeja su colmena, la araña su telaraña y el pingüino su hielo. Toma el animal con la mano y llévalo a casa. Cuando llega al lugar correcto, salta de alegría.',
+      steps: ['Elige la versión que mejor te vaya. Con dos casas, la sombra del animal aparece en su casa.', 'Toma el animal con la mano y llévalo sobre su casa. Sin cámara, arrástralo con el dedo.', 'Si lo llevas a otra casa, el animal vuelve y puedes intentarlo otra vez.', 'Hay ocho rondas. Lleva a todos los animales a casa.'],
+      tips: ['Un niño pequeño puede jugar en el regazo de un adulto: llevad el animal juntos.', 'Imitad los sonidos mientras jugáis: ¿cómo ladra el perro, cómo zumba la abeja?', 'Preguntad «¿Quién vive aquí?» y dejad que el niño diga el nombre.', 'Si te atascas, el signo de interrogación muestra dónde vive el animal.'],
     },
     simon: {
       name: 'Memoria de colores', how: 'Repite los colores en el mismo orden',

@@ -79,6 +79,7 @@ export default {
       train: 'Amène la pièce manquante au wagon vide',
       float: 'Lâche l’objet du côté « Flotte » ou « Coule »',
       molecule: 'Amène l’atome à sa place vide, ou touche l’atome puis la place',
+      homes: 'Fais glisser l’animal vers sa maison, ou touche sa maison',
       simon: 'Touche les couleurs dans le même ordre',
       rps: 'Touche pierre, feuille ou ciseaux',
       beat: 'Touche l’anneau quand la boule arrive',
@@ -114,6 +115,7 @@ export default {
     songs: { jingle: 'Jingle Bells', nese: 'Hymne à la joie', yildiz: 'Ah ! vous dirai-je, maman', saints: 'When the Saints', elise: 'La Lettre à Élise', turk: 'Marche turque', cancan: 'Cancan', jacques: 'Frère Jacques' },
     alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
     versions: {
+      homes: { minik: 'Deux maisons : dès 2 ans', uclu: 'Trois maisons : dès 3 ans', dortlu: 'Quatre maisons : dès 4 ans' },
       molecule: { resim: 'Regarde l’image', formul: 'Lis la formule', buyuk: 'Grandes molécules' },
       float: { kolay: 'Objets connus : dès 4 ans', sasirtan: 'Objets surprenants', uclu: 'Trois à la fois' },
       train: { renk: 'Couleurs : dès 4 ans', sekil: 'Formes', ikisi: 'Couleur et forme', sayi: 'Nombres : dès 6 ans' },
@@ -417,6 +419,12 @@ export default {
       about: 'Une commande vient d’arriver : de l’eau ! La carte montre le nom et la formule de la molécule. Prends les bons atomes dans les boîtes et pose-les aux places vides de l’établi. Chaque atome a autant de bras que de liaisons possibles : un pour l’hydrogène, deux pour l’oxygène, trois pour l’azote, quatre pour le carbone. Quand le dernier atome est posé, la molécule s’anime.',
       steps: ['Choisis la version qui te convient. Dans la première, les places vides portent des lettres.', 'Prends un atome avec la main et amène-le au-dessus de sa place. Sans caméra, fais-le glisser, ou touche l’atome puis la place.', 'Le petit chiffre de la formule dit combien il y a de ces atomes : H₂O a deux hydrogènes et un oxygène.', 'Il y a huit commandes. Prépare-les toutes.'],
       tips: ['Compte les traits qui arrivent à une place vide : deux traits demandent un atome à deux bras, l’oxygène.', 'Un trait double veut dire deux liaisons, un trait triple en veut dire trois.', 'Pose d’abord l’atome du milieu, puis les hydrogènes.', 'Si tu es bloqué, le point d’interrogation montre l’atome suivant, mais il coûte des points.'],
+    },
+    homes: {
+      name: 'Ramène l’animal chez lui', how: 'Prends l’animal et pose-le dans sa maison',
+      about: 'Les animaux cherchent leur maison ! Le chien veut sa niche, l’abeille sa ruche, l’araignée sa toile et le manchot sa banquise. Prends l’animal avec la main et ramène-le chez lui. Au bon endroit, il saute de joie.',
+      steps: ['Choisis la version qui te convient. Avec deux maisons, l’ombre de l’animal est dessinée dans sa maison.', 'Prends l’animal avec la main et amène-le au-dessus de sa maison. Sans caméra, fais-le glisser avec le doigt.', 'Si tu te trompes de maison, l’animal revient et tu peux réessayer.', 'Il y a huit manches. Ramène tous les animaux chez eux.'],
+      tips: ['Un petit enfant peut jouer sur les genoux d’un adulte : portez l’animal ensemble.', 'Imitez les cris des animaux en jouant : comment aboie le chien, comment bourdonne l’abeille ?', 'Demandez : « Qui habite ici ? » et laissez l’enfant dire le nom.', 'Si tu es bloqué, le point d’interrogation montre où habite l’animal.'],
     },
     simon: {
       name: 'Mémoire des couleurs', how: 'Répète les couleurs dans le même ordre',
