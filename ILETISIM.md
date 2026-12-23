@@ -1656,3 +1656,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - Canlı dalda 3cd6e01, https://huppio.com/tr/oyun/golgenin-esi/. Gerçek telefonda denenmedi, kapağı geçici.
 - **Rapor:** Çocukların her nesneyi kendi gölgesiyle eşleştirdiği Gölgenin eşi oyunu yayında.
+
+### 2026-12-23 | Claude (piyano konuşması) | HUP-155 | Başladı | Gerçekçi piyano | `claude/project-thread-0gcqsb`
+
+- Fuat'ın isteği, üstten görünen gerçek bir sahne piyanosunun ekran görüntüsüyle: "Piyano böyle olmalı bence"
+- Yapılacak: siyah gövdeli, siyah ve beyaz tuşlu geniş klavye; iki elin bütün parmaklarıyla çalınır, basılan tuş mavi yanar. Altta basılan notaları gösteren 88 tuşluk şerit. El yarı saydam kalır, tuşlar görünür.
+- Dosyalar: yeni `src/engine/piano.js`; `more.js`, `music.js`, `player.js`, `touch.js`, dil dosyalarında piyano satırları, testler. Kapak ve simge değişmiyor.
