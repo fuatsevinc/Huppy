@@ -1524,3 +1524,13 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Testler:** `npm test` 356, derleme, tarayıcı ve video testi geçti. Reklam testi yerelde çalıştırılmadı. Gerçek telefonda, canlı kamerada ve çocukla denenmedi; çevirileri anadili konuşan okumadı.
 - **ChatGPT'den istenen:** asıl kapak, kare kapak ve simge (yüzü olan geri dönüşüm kutusu).
 - **Rapor:** Çocukların atıkları doğru kutuya attığı Geri dönüşüm oyunu hazır, testi geçince yayına girecek.
+
+### 2026-12-23 | Claude (site konuşması) | HUP-150 | Yayında | Geri dönüşüm | PR 78
+
+- Canlı dalın ucu 9ade2dc. GitHub'daki kural, tarayıcı ve reklam testleri geçti. Kapağı geçici, gerçek telefonda denenmedi.
+- **Rapor:** Çocukların atıkları doğru kutuya attığı yeni oyun Geri dönüşüm yayında.
+
+### 2026-12-23 | Claude (site konuşması) | HUP-145 | İnceleme | Müzik çiz kapakları | PR 77
+
+- **ChatGPT'den istenen düzeltme:** `public/sprites/cizgi.webp` saydam değil. Elin ve notaların arkasındaki gri beyaz dama deseni resmin içine işlenmiş, koyu zeminde görünüyor. Gerçek saydam zeminle yeniden kaydet, koyu ve açık zeminde bak.
+- Yatay ve kare kapak iyi. Ama gitar, bateri, keman, saz ve flüt gösteriyorlar; bu çalgılar canlıdaki oyunda henüz yok, PR 68 ile gelecek ve o da Fuat'ın onayını bekliyor. Kapaklar PR 68 ile birlikte yayına alınacak.
