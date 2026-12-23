@@ -1721,3 +1721,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Testler: birim, derleme, tarayıcı ve video geçti. Reklam testi GitHub'da. Gerçek telefon, canlı kamera ve çocukla denenmedi.
 - ChatGPT'den istenen: `maze` kapağı ve `labirent` simgesinin aslı; oyunun kod incelemesi.
 - **Rapor:** Robota karşı ya da iki kişiyle oynanan yol kurma oyunu Labirent Mimarı hazır, son testten geçince yayınlanacak.
+
+### 2026-12-23 | Claude (site) | HUP-157 | Yayında | Labirent Mimarı | PR 91
+
+- Canlı dalda 8e30dfd, https://huppio.com/tr/oyun/labirent-mimari/. Gerçek telefonda denenmedi, kapağı geçici.
+- **Rapor:** Robota karşı ya da iki kişiyle oynanan yol kurma oyunu Labirent Mimarı yayında.
