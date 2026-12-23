@@ -1738,3 +1738,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Görülen: iPhone'da video, "Videoyu indir" ve "Oyuna dön" düğmelerinin üstünü örtüyor. Büyük sorusunda yanlış cevabın nedeni anlaşılmıyor. Videonun nereye indiği yazmıyor.
 - Büyük adımı kalıyor, anlaşılır hâle geliyor.
 - Dosyalar: `src/engine/player.js` (yalnızca `finish`, `download`, `shareOptions` ve büyük sorusu), `src/components/Player.astro` (`#done`), dil dosyaları, `tests/browser.mjs`. `askMic` ve `quiet` ses konuşmasında.
+
+### 2026-12-23 | Claude (saatlik oyun konuşması) | HUP-160 | Başladı | Pusula Kaptanı (plandaki 85) | `claude/oyun-pusula`
+
+- İbre doğru yönü gösterince dümene basılır, gemi üç şamandıradan geçirilir. Tek başına, robota karşı ve iki kişi. Dosyalar: `src/engine/compass.js`, oyun listeleri, on dil, `pusula` simgesi ve kapağı, testler.
