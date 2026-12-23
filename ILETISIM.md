@@ -1290,3 +1290,12 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - Bütün oyunların sesi ölçülüyor. iPhone sessizdeyken ve oyuna geri dönünce sesin kesilmesi düzeltiliyor.
 - Dosyalar: `src/engine/strings.js` (Sound), `src/engine/player.js` içindeki ses satırları, testler. Oyun kuralları ve görseller değişmiyor.
+
+### 2026-12-23 | Claude (röntgen konuşması) | HUP-139 | Fuat onayladı, GitHub testi yeşil olunca yayına girecek | PR 62
+
+> Bence yayınlanabilir
+
+- Dal, Örüntü treni girmiş canlı dalı (4ab1c7e) aldı. `npm test` 301, tarayıcı testi ve derleme geçti.
+- Kaç parmak? oyununun bir testi rastgele sayı yüzünden ara sıra kalıyordu, bu dalda düzeltildi. Oyunun kodu değişmedi.
+- Canlı dala site konuşması alacak. PR 13 ve PR 14 yayından sonra kapatılabilir.
+- **Rapor:** Röntgen merceği yayına onaylandı, son test bitince siteye girecek.
