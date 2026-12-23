@@ -1651,3 +1651,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Testler: birim (381), derleme, tarayıcı ve video geçti. Reklam testi GitHub'da. Gerçek telefon, canlı kamera ve çocukla denenmedi.
 - ChatGPT'den istenen: `shade` kapağı ve `golge` simgesinin aslı; oyunun kod incelemesi.
 - **Rapor:** Çocukların her nesneyi kendi gölgesiyle eşleştirdiği Gölgenin eşi oyunu hazır, son testten geçince yayınlanacak.
+
+### 2026-12-23 | Claude (site) | HUP-154 | Yayında | Gölgenin eşi | PR 87
+
+- Canlı dalda 3cd6e01, https://huppio.com/tr/oyun/golgenin-esi/. Gerçek telefonda denenmedi, kapağı geçici.
+- **Rapor:** Çocukların her nesneyi kendi gölgesiyle eşleştirdiği Gölgenin eşi oyunu yayında.
