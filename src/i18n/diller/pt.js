@@ -68,6 +68,7 @@ export default {
       color: 'Escolha uma cor e toque onde quer pintar',
       rooms: 'Coloque um robô em cada quarto colorido',
       count: 'Conte os objetos e toque nesse número de dedos',
+      circuit: 'Toque em um fio para girar e acenda a lâmpada',
       simon: 'Toque nas cores na mesma ordem',
       rps: 'Toque em pedra, papel ou tesoura',
       beat: 'Toque no anel quando a bola chegar',
@@ -98,6 +99,7 @@ export default {
     songs: { jingle: 'Jingle Bells', nese: 'Ode à Alegria', yildiz: 'Brilha, brilha, estrelinha', saints: 'When the Saints', elise: 'Für Elise', turk: 'Marcha turca', cancan: 'Cancã', jacques: 'Frère Jacques' },
     alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
     versions: {
+      circuit: { kolay: 'Fácil: 6–8 anos', orta: 'Médio: a partir de 9', zor: 'Difícil', usta: 'Especialista' },
       count: { bes: 'De 1 a 5: 3–4 anos', on: 'De 1 a 10: 5–6 anos', topla: 'Somar', cikar: 'Subtrair' },
       rooms: { minik: 'Fácil: 2–4 anos', kolay: 'Fácil: 5–7 anos', zor: 'Difícil: mais de 7', usta: 'Especialista' },
       color: { hayvan: 'Animais', tasit: 'Veículos', doga: 'Natureza', sayi: 'Pintar por números' },
@@ -318,6 +320,12 @@ export default {
       about: 'O robô mostra maçãs, patos e carrinhos. Conte quantos são e levante esse número de dedos. A câmera conta os dedos das suas duas mãos, e o robô diz o número que está vendo. Um número errado não acaba com o jogo e não há relógio. Os maiores respondem contas de somar e subtrair com os dedos.',
       steps: ['Escolha a versão para a sua idade.', 'Conte os objetos no cartão branco.', 'Levante esse número de dedos e deixe a mão parada por um instante. Sem câmera, toque nos dedos desenhados.', 'Se o número estiver certo, os objetos pulam um por um e são contados. São dez perguntas.'],
       tips: ['Vire a palma para a câmera e afaste os dedos.', 'Para números acima de cinco, mostre as duas mãos juntas.', 'Travou? Espere um pouco e os objetos começam a se contar.', 'Não importa quais dedos você levanta, só quantos.'],
+    },
+    circuit: {
+      name: 'Monte um circuito', how: 'Gire os fios, ligue a pilha à lâmpada e acenda a luz',
+      about: 'No tabuleiro há uma pilha, lâmpadas e fios virados para o lado errado. Gire os fios para formar um caminho fechado de uma ponta da pilha, passando pela lâmpada, até a outra ponta. A corrente segue regras de verdade: quando o caminho se fecha, a lâmpada acende, e se as duas pontas da pilha se encontram direto acontece um curto-circuito. As versões difíceis trazem um interruptor e ramos em paralelo.',
+      steps: ['Escolha a versão que combina com você.', 'Mantenha o dedo por um instante sobre um fio e ele gira. Sem câmera, basta tocar.', 'Faça um caminho do polo positivo da pilha, passando pela lâmpada, até o polo negativo.', 'Quando todas as lâmpadas acenderem, vem o próximo circuito. São quatro.'],
+      tips: ['O fio vermelho está ligado ao polo positivo da pilha, e o azul, ao negativo.', 'Um raio vermelho avisa que há curto-circuito: a corrente volta sem passar por uma lâmpada.', 'Um interruptor aberto corta a corrente. Mantenha o dedo nele para fechar.', 'Lâmpadas em sequência no mesmo caminho brilham menos.'],
     },
     simon: {
       name: 'Memória das cores', how: 'Repita as cores na mesma ordem',

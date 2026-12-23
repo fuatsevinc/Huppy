@@ -25,6 +25,7 @@ export const scenes = {
   shapes: ['#3fe0c8','#0b7a72',''],
   foam:   ['#5fd3ff','#1b6fb0','kopuk yildiz elma'],
   slime:  ['#8a5cff','#2f1470',''],
+  circuit:['#4f95ff','#17357f','robot-dusun robot-sevinc'],
   count:  ['#2fd6a2','#0a6b50','ordek robot-sevinc robot-dusun'],
   rooms:  ['#8d78ff','#35208f','robot-merhaba robot-sevinc robot-tamam'],
   color:  ['#ff86c0','#8f1d5c',''],
@@ -318,6 +319,18 @@ export function paint(ctx, id, time, target) {
       x.arc(r,y,14,-tau/4,tau/4); x.bezierCurveTo(r-15,y+14,50+8,y+thin,50,y+thin); x.bezierCurveTo(50-8,y+thin,l+15,y+14,l,y+14);
       x.arc(l,y,14,tau/4,-tau/4); x.closePath(); x.fill(); oval('#3fd52a',50,dv,3.2,4.4);
       oval('#ffffffcc',l-4,y-7,4.5,2.4); oval('#ffffffcc',r-4,y-7,4.5,2.4); oval('#ffffff80',50,y-thin*.45,6,1.4);
+      break;
+    }
+    case 'circuit': {
+      // Üç kablo sırayla döner, yol kapanınca ampul yanar.
+      const turn=k=>{ const f=Math.max(0,Math.min(1,(t-.12-k*.18)*9)); return (1-f)*tau/4; }, lit=t>.62, ink=lit?'#ffcb2e':'#a9a3c4', s=20;
+      const wire=(u,v,es,r)=>{ x.save(); x.translate(u,v); x.rotate(r); for(const [c,w] of [['#1c1430',6.4],[ink,3.8]]) for(const [dx,dy] of es){ x.strokeStyle=c; x.lineWidth=w; x.lineCap='butt'; x.beginPath(); x.moveTo(-dx*w/2,-dy*w/2); x.lineTo(dx*s/2,dy*s/2); x.stroke(); } x.restore(); };
+      box('#1c1430',18,3,64,64,5); for(let i=0;i<9;i++) box(i===4?'#2b2150':'#f3f0ff',20.6+i%3*20,5.6+(i/3|0)*20,18.8,18.8,2.5);
+      const U=[0,-1],R=[1,0],D=[0,1],L=[-1,0]; wire(30,15,[R,D],turn(0)); wire(50,15,[L,R],0); wire(70,15,[L,D],turn(1)); wire(30,35,[U,D],0); wire(70,35,[U,D],turn(2)); wire(30,55,[U,R],0); wire(50,55,[L,R],0); wire(70,55,[U,L],0);
+      box('#1c1430',41,49.5,18,11,2); box('#ffb81c',42,50.5,6,9,1); box('#4a3f78',48,50.5,10,9,1);
+      if(lit){ const g=x.createRadialGradient(50,13,2,50,13,22+sin(a*4)*2); g.addColorStop(0,'rgba(255,240,140,.95)'); g.addColorStop(1,'rgba(255,220,80,0)'); x.fillStyle=g; x.beginPath(); x.arc(50,13,25,0,tau); x.fill(); }
+      box('#1c1430',46.4,17,7.2,8,1.5); oval('#1c1430',50,13,7.6,7.6); oval(lit?'#ffe95a':'#e9e6f7',50,13,6.4,6.4);
+      draw(lit?'robot-sevinc':'robot-dusun',84,60-(lit?Math.abs(sin(a*4))*5:0),32,.06*sin(a*2));
       break;
     }
     case 'count': {

@@ -68,6 +68,7 @@ export default {
       color: 'Elige un color y toca donde quieras pintar',
       rooms: 'Pon un robot en cada cuarto de color',
       count: 'Cuenta los objetos y toca ese número de dedos',
+      circuit: 'Toca un cable para girarlo y enciende la bombilla',
       simon: 'Toca los colores en el mismo orden',
       rps: 'Toca piedra, papel o tijera',
       beat: 'Toca el aro cuando llegue la bola',
@@ -98,6 +99,7 @@ export default {
     songs: { jingle: 'Jingle Bells', nese: 'Himno de la alegría', yildiz: 'Estrellita', saints: 'When the Saints', elise: 'Para Elisa', turk: 'Marcha turca', cancan: 'Cancán', jacques: 'Frère Jacques' },
     alphabet: 'ABCDEFGHIJKLMNÑOPQRSTUVWXYZ',
     versions: {
+      circuit: { kolay: 'Fácil: 6–8 años', orta: 'Medio: desde 9 años', zor: 'Difícil', usta: 'Experto' },
       count: { bes: 'Del 1 al 5: 3–4 años', on: 'Del 1 al 10: 5–6 años', topla: 'Sumar', cikar: 'Restar' },
       rooms: { minik: 'Fácil: 2–4 años', kolay: 'Fácil: 5–7 años', zor: 'Difícil: más de 7', usta: 'Experto' },
       color: { hayvan: 'Animales', tasit: 'Vehículos', doga: 'Naturaleza', sayi: 'Colorear por números' },
@@ -318,6 +320,12 @@ export default {
       about: 'El robot te enseña manzanas, patos y coches. Cuéntalos y levanta ese número de dedos. La cámara cuenta los dedos de tus dos manos y el robot te dice el número que ve. Un número equivocado no termina el juego y no hay reloj. Los mayores responden sumas y restas con los dedos.',
       steps: ['Elige la versión de tu edad.', 'Cuenta los objetos de la tarjeta blanca.', 'Levanta ese número de dedos y deja la mano quieta un momento. Sin cámara, toca los dedos dibujados.', 'Si el número es correcto, los objetos saltan uno a uno y se cuentan. Hay diez preguntas.'],
       tips: ['Gira la palma hacia la cámara y separa los dedos.', 'Para números mayores que cinco, muestra las dos manos juntas.', '¿No sabes seguir? Espera un poco y los objetos se contarán solos.', 'No importa qué dedos levantes, solo cuántos.'],
+    },
+    circuit: {
+      name: 'Monta un circuito', how: 'Gira los cables, une la pila con la bombilla y enciende la luz',
+      about: 'En el tablero hay una pila, bombillas y cables mal girados. Gíralos para formar un camino cerrado que salga de un extremo de la pila, pase por la bombilla y vuelva al otro extremo. La corriente sigue reglas reales: al cerrarse el camino, la bombilla se enciende, y si los dos extremos de la pila se unen directamente hay un cortocircuito. Las versiones difíciles añaden un interruptor y ramas en paralelo.',
+      steps: ['Elige la versión que mejor te vaya.', 'Deja el dedo un momento sobre un cable y girará. Sin cámara basta con tocarlo.', 'Haz un camino desde el polo positivo de la pila, por la bombilla, hasta el negativo.', 'Cuando todas las bombillas brillen, llegará el siguiente circuito. Hay cuatro.'],
+      tips: ['El cable rojo está unido al polo positivo de la pila y el azul al negativo.', 'Un rayo rojo avisa de un cortocircuito: la corriente vuelve sin pasar por una bombilla.', 'Un interruptor abierto corta la corriente. Deja el dedo encima para cerrarlo.', 'Las bombillas seguidas en el mismo camino brillan menos.'],
     },
     simon: {
       name: 'Memoria de colores', how: 'Repite los colores en el mismo orden',

@@ -105,7 +105,7 @@ Object.assign(Game.prototype, {
     x.restore();
   },
   // Kamerada açık parmakların ucuna soldan sağa sayı yazılır. Elin önünde çizilir.
-  drawTips(x, hands) {
+  countFront(x, hands) {
     if (!this.count_ || this.wait > 0 && !this.t) return; const tips = apart(hands).flatMap(h => raised(h.l).map((on, i) => on && { ...h.l[TIPS[i]], r: clamp(h.hs * .13, this.U * .018, this.U * .04) }).filter(Boolean)).sort((a, b) => a.x - b.x); tips.forEach((p, i) => this.countBadge(x, i + 1, p.x, p.y, p.r, COLORS[i % 5]));
   },
 });

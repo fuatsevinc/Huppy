@@ -68,6 +68,7 @@ export default {
       color: 'Pick a color and tap where you want to paint',
       rooms: 'Put one robot in every colored room',
       count: 'Count the things, then tap that many fingers',
+      circuit: 'Tap a wire to turn it and light the bulb',
       simon: 'Tap the colors in the same order',
       rps: 'Tap rock, paper or scissors',
       beat: 'Tap the ring when the ball reaches it',
@@ -98,6 +99,7 @@ export default {
     songs: { jingle: 'Jingle Bells', nese: 'Ode to Joy', yildiz: 'Twinkle, Twinkle, Little Star', saints: 'When the Saints', elise: 'Für Elise', turk: 'Turkish March', cancan: 'Can-can', jacques: 'Frère Jacques' },
     alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
     versions: {
+      circuit: { kolay: 'Easy: ages 6–8', orta: 'Medium: 9 and up', zor: 'Hard', usta: 'Expert' },
       count: { bes: '1 to 5: ages 3–4', on: '1 to 10: ages 5–6', topla: 'Adding', cikar: 'Taking away' },
       rooms: { minik: 'Easy: ages 2–4', kolay: 'Easy: ages 5–7', zor: 'Hard: over 7', usta: 'Expert' },
       color: { hayvan: 'Animals', tasit: 'Vehicles', doga: 'Nature', sayi: 'Color by number' },
@@ -318,6 +320,12 @@ export default {
       about: 'The robot shows you apples, ducks and cars. Count them and hold up that many fingers. The camera counts the fingers on both your hands, and the robot tells you the number it sees. A wrong number never ends the game and there is no timer. Older children answer adding and taking away questions with their fingers.',
       steps: ['Choose the version for your age.', 'Count the things on the white card.', 'Hold up that many fingers and keep your hand still for a moment. Without a camera, tap the drawn fingers.', 'When the number is right, the things jump one by one and get counted. There are ten questions.'],
       tips: ['Turn your palm to the camera and spread your fingers.', 'For numbers above five, show both hands together.', 'Stuck? Just wait, and the things start counting themselves.', 'It does not matter which fingers you hold up, only how many.'],
+    },
+    circuit: {
+      name: 'Build a circuit', how: 'Turn the wires, join the battery to the bulb and switch on the light',
+      about: 'The board has a battery, some bulbs and wires that point the wrong way. Turn the wires to make a closed path from one end of the battery, through the bulb and back to the other end. The current follows real rules: when the path closes, the bulb lights up, and if the two battery ends meet directly you get a short circuit. The harder versions add a switch and side-by-side branches.',
+      steps: ['Choose the version that suits you.', 'Hold your finger over a wire for a moment and it turns. Without a camera, just tap it.', 'Make a path from the plus end of the battery, through the bulb and back to the minus end.', 'When every bulb is lit, the next circuit appears. There are four circuits.'],
+      tips: ['A red wire is joined to the plus end of the battery, a blue wire to the minus end.', 'A red lightning bolt means a short circuit: the current gets back without passing a bulb.', 'An open switch stops the current. Hold your finger over it to close it.', 'Bulbs one after another on the same path shine less brightly.'],
     },
     simon: {
       name: 'Colour memory', how: 'Repeat the colours in the same order',

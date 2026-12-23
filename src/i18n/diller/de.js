@@ -68,6 +68,7 @@ export default {
       color: 'Wähle eine Farbe und tippe auf die Stelle zum Ausmalen',
       rooms: 'Setze in jedes farbige Zimmer einen Roboter',
       count: 'Zähle die Dinge und tippe auf so viele Finger',
+      circuit: 'Tippe auf ein Kabel, dreh es und lass die Lampe leuchten',
       simon: 'Tippe die Farben in derselben Reihenfolge an',
       rps: 'Tippe auf Stein, Papier oder Schere',
       beat: 'Tippe auf den Ring, wenn die Kugel ankommt',
@@ -98,6 +99,7 @@ export default {
     songs: { jingle: 'Jingle Bells', nese: 'Ode an die Freude', yildiz: 'Funkel, funkel, kleiner Stern', saints: 'When the Saints', elise: 'Für Elise', turk: 'Türkischer Marsch', cancan: 'Cancan', jacques: 'Bruder Jakob' },
     alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZÄÖÜ',
     versions: {
+      circuit: { kolay: 'Leicht: 6–8 Jahre', orta: 'Mittel: ab 9 Jahren', zor: 'Schwer', usta: 'Profi' },
       count: { bes: '1 bis 5: 3–4 Jahre', on: '1 bis 10: 5–6 Jahre', topla: 'Plus', cikar: 'Minus' },
       rooms: { minik: 'Leicht: 2–4 Jahre', kolay: 'Leicht: 5–7 Jahre', zor: 'Schwer: über 7', usta: 'Profi' },
       color: { hayvan: 'Tiere', tasit: 'Fahrzeuge', doga: 'Natur', sayi: 'Malen nach Zahlen' },
@@ -318,6 +320,12 @@ export default {
       about: 'Der Roboter zeigt dir Äpfel, Enten und Autos. Zähle sie und halte so viele Finger hoch. Die Kamera zählt die Finger an beiden Händen, und der Roboter sagt dir, welche Zahl er sieht. Eine falsche Zahl beendet das Spiel nicht, und es gibt keine Uhr. Größere Kinder lösen Plus- und Minusaufgaben mit den Fingern.',
       steps: ['Wähle die Variante für dein Alter.', 'Zähle die Dinge auf der weißen Karte.', 'Halte so viele Finger hoch und die Hand kurz still. Ohne Kamera tippst du auf die gezeichneten Finger.', 'Stimmt die Zahl, hüpfen die Dinge nacheinander und werden gezählt. Es gibt zehn Aufgaben.'],
       tips: ['Drehe die Handfläche zur Kamera und spreize die Finger.', 'Bei Zahlen über fünf zeigst du beide Hände zusammen.', 'Du kommst nicht weiter? Warte kurz, dann zählen sich die Dinge selbst.', 'Welche Finger du hochhältst, ist egal. Nur die Anzahl zählt.'],
+    },
+    circuit: {
+      name: 'Bau einen Stromkreis', how: 'Drehe die Kabel, verbinde Batterie und Lampe und mach Licht',
+      about: 'Auf dem Brett liegen eine Batterie, Lampen und falsch gedrehte Kabel. Drehe die Kabel, bis ein geschlossener Weg von einem Ende der Batterie durch die Lampe zum anderen Ende führt. Der Strom folgt echten Regeln: Ist der Weg geschlossen, leuchtet die Lampe. Treffen sich die beiden Enden der Batterie direkt, gibt es einen Kurzschluss. In den schweren Varianten kommen ein Schalter und parallele Zweige dazu.',
+      steps: ['Wähle die Variante, die zu dir passt.', 'Halte den Finger kurz über ein Kabel, dann dreht es sich. Ohne Kamera reicht ein Tippen.', 'Baue einen Weg vom Pluspol der Batterie durch die Lampe zurück zum Minuspol.', 'Leuchten alle Lampen, kommt der nächste Stromkreis. Es gibt vier.'],
+      tips: ['Ein rotes Kabel hängt am Pluspol der Batterie, ein blaues am Minuspol.', 'Ein roter Blitz heißt Kurzschluss: Der Strom fließt zurück, ohne durch eine Lampe zu gehen.', 'Ein offener Schalter stoppt den Strom. Halte den Finger darüber, um ihn zu schließen.', 'Lampen hintereinander auf demselben Weg leuchten schwächer.'],
     },
     simon: {
       name: 'Farben merken', how: 'Wiederhol die Farben in der gleichen Reihenfolge',

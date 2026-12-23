@@ -68,6 +68,7 @@ export default {
       color: 'Chọn một màu rồi chạm vào chỗ muốn tô',
       rooms: 'Đặt một robot vào mỗi căn phòng màu',
       count: 'Đếm đồ vật rồi chạm vào bấy nhiêu ngón tay',
+      circuit: 'Chạm vào dây để xoay và thắp sáng bóng đèn',
       simon: 'Chạm vào các màu theo đúng thứ tự',
       rps: 'Chạm vào búa, bao hoặc kéo',
       beat: 'Chạm vào vòng tròn khi bóng rơi tới',
@@ -98,6 +99,7 @@ export default {
     songs: { jingle: 'Jingle Bells', nese: 'Khúc hoan ca', yildiz: 'Twinkle, Twinkle, Little Star', saints: 'When the Saints', elise: 'Für Elise', turk: 'Hành khúc Thổ Nhĩ Kỳ', cancan: 'Can-can', jacques: 'Frère Jacques' },
     alphabet: 'AĂÂBCDĐEÊGHIKLMNOÔƠPQRSTUƯVXY',
     versions: {
+      circuit: { kolay: 'Dễ: 6–8 tuổi', orta: 'Vừa: từ 9 tuổi', zor: 'Khó', usta: 'Bậc thầy' },
       count: { bes: 'Từ 1 đến 5: 3–4 tuổi', on: 'Từ 1 đến 10: 5–6 tuổi', topla: 'Phép cộng', cikar: 'Phép trừ' },
       rooms: { minik: 'Dễ: 2–4 tuổi', kolay: 'Dễ: 5–7 tuổi', zor: 'Khó: trên 7 tuổi', usta: 'Bậc thầy' },
       color: { hayvan: 'Động vật', tasit: 'Xe cộ', doga: 'Thiên nhiên', sayi: 'Tô màu theo số' },
@@ -318,6 +320,12 @@ export default {
       about: 'Robot cho bạn xem táo, vịt và ô tô. Hãy đếm rồi giơ bấy nhiêu ngón tay. Camera đếm ngón tay trên cả hai bàn tay, còn robot nói con số nó nhìn thấy. Giơ sai số cũng không kết thúc trò chơi và không có đồng hồ. Các bạn lớn hơn trả lời phép cộng và phép trừ bằng ngón tay.',
       steps: ['Chọn kiểu chơi hợp với tuổi của bạn.', 'Đếm các đồ vật trên tấm thẻ trắng.', 'Giơ bấy nhiêu ngón tay và giữ yên bàn tay trong giây lát. Khi không dùng camera, hãy chạm vào các ngón tay được vẽ.', 'Nếu đúng, các đồ vật lần lượt nhảy lên và được đếm. Có mười câu hỏi.'],
       tips: ['Hướng lòng bàn tay về phía camera và xòe các ngón ra.', 'Với số lớn hơn năm, hãy giơ cả hai tay cùng lúc.', 'Bị bí? Chờ một chút, các đồ vật sẽ tự đếm.', 'Giơ ngón nào cũng được, chỉ cần đúng số lượng.'],
+    },
+    circuit: {
+      name: 'Lắp mạch điện', how: 'Xoay dây, nối pin với bóng đèn và bật sáng',
+      about: 'Trên bảng có một cục pin, các bóng đèn và những đoạn dây đặt sai hướng. Hãy xoay dây để tạo một đường khép kín từ một đầu pin, qua bóng đèn, rồi về đầu kia. Dòng điện chạy theo quy luật thật: đường khép kín thì đèn sáng, còn hai đầu pin nối thẳng với nhau thì bị đoản mạch. Các kiểu khó có thêm công tắc và nhánh song song.',
+      steps: ['Chọn kiểu chơi hợp với bạn.', 'Giữ ngón tay trên một đoạn dây trong giây lát, dây sẽ xoay. Khi không dùng camera, chỉ cần chạm.', 'Tạo đường đi từ cực dương của pin, qua bóng đèn, về cực âm.', 'Khi mọi bóng đèn đều sáng, mạch tiếp theo sẽ xuất hiện. Có bốn mạch.'],
+      tips: ['Dây đỏ nối với cực dương của pin, dây xanh nối với cực âm.', 'Tia sét đỏ báo đoản mạch: dòng điện quay về mà không qua bóng đèn.', 'Công tắc mở thì điện không chạy qua. Giữ ngón tay trên đó để đóng lại.', 'Các bóng đèn nối tiếp trên cùng một đường sẽ sáng yếu hơn.'],
     },
     simon: {
       name: 'Nhớ màu sắc', how: 'Lặp lại các màu theo đúng thứ tự',
