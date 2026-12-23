@@ -30,6 +30,10 @@ import '../engine/recycle.js';
 import '../engine/words.js';
 import '../engine/sea.js';
 import '../engine/shade.js';
+import '../engine/maze.js';
+import '../engine/compass.js';
+import '../engine/puppet.js';
+import '../engine/brick.js';
 import '../engine/sling.js';
 import '../engine/sketch.js';
 import '../engine/lens.js';
@@ -52,6 +56,7 @@ const CONTENT = {
   fight: { slug: 'yumruk-ve-tekme', category: 'beden', color: '#2a1f4a' },
   pose: { slug: 'poz-ver', category: 'beden', color: '#b14bff' },
   sling: { slug: 'robot-sapani', category: 'hizli', color: '#e0561b' },
+  brick: { slug: 'tugla-tuneli', category: 'hizli', color: '#c22a45' },
   pop: { slug: 'balon-patlat', category: 'hizli', color: '#1e7bff' },
   aim: { slug: 'renkli-balon-atisi', category: 'hizli', color: '#0a7fb0' },
   catch: { slug: 'yakala', category: 'hizli', color: '#17b169' },
@@ -78,6 +83,9 @@ const CONTENT = {
   row: { slug: 'uclu-sira', category: 'zihin', color: '#c2410c' },
   hockey: { slug: 'hava-hokeyi', category: 'hizli', color: '#0b5fa5' },
   color: { slug: 'boyama-kitabi', category: 'zihin', color: '#b4236f' },
+  puppet: { slug: 'golge-kuklasi', category: 'zihin', color: '#e08a2a' },
+  compass: { slug: 'pusula-kaptani', category: 'zihin', color: '#0f7fb0' },
+  maze: { slug: 'labirent-mimari', category: 'zihin', color: '#2f9e55' },
   shade: { slug: 'golgenin-esi', category: 'zihin', color: '#7a4fc4' },
   sea: { slug: 'su-alti-hazinesi', category: 'zihin', color: '#0f6fc4' },
   words: { slug: 'kelime-kur', category: 'zihin', color: '#7a3ff2' },

@@ -94,6 +94,15 @@ const jobs = {
     const slug = CATALOG.find(g => g.id === id.slice(2)).slug; await p.keyboard.press('Escape'); await p.keyboard.press('Escape').catch(() => {}); await p.waitForURL('**/tr/oyun/' + slug + '/');
     assert.deepEqual(p.outside, [], 'dış adrese istek gitti');
   },
+  async 'el bir an kaybolunca eski yerinde çizilmez'() {
+    const p = await open('/tr/oyun/robot-odalari/', { width: 390, height: 844 }); await start(p);
+    const r = await p.evaluate(async ([l]) => {
+      const a = window.__app; let k = 0; a.hands.detectForVideo = () => ({ landmarks: k++ % 2 ? [] : [l] }); document.querySelector('#modes [data-v=usta]').click();
+      const hud = document.getElementById('hud'), ink = () => hud.getContext('2d').getImageData(0, 0, hud.width, hud.height).data.some(v => v), out = { drawn: 0, clear: 0, ghost: 0 };
+      for (let i = 0; i < 400 && (out.drawn < 3 || out.clear < 3); i++) { await new Promise(requestAnimationFrame); const t = a.tracks[0]; if (!t || a.game.id !== 'rooms') continue; if (!t.lost) out.drawn += ink(); else if (ink()) out.ghost++; else out.clear++; } return out;
+    }, [handAt('open', .5, .85, .35).map(q => ({ x: q.x, y: q.y }))]);
+    assert.ok(r.drawn >= 3 && r.clear >= 3 && !r.ghost, JSON.stringify(r)); await p.context().close();
+  },
   async 'tel ve boya nesne tanımayı yükler'() {
     const p = await open('/tr/oyun/tel-ve-boya/', { width: 390, height: 844 }); await start(p); await hands(p, 'point');
     await p.waitForFunction(() => window.__app.segReady, null, { timeout: 60000 }); await p.waitForTimeout(800); await shot(p, 'boya');
@@ -156,7 +165,7 @@ const jobs = {
       await p.waitForFunction(() => window.__app.game.items.some(i => i.y < window.__app.H * .8), null, { timeout: 20000 });
       for (let i = 0; i < 12 && !(await p.evaluate(() => window.__app.game.score)); i++) { const b = await p.evaluate(() => { const g = window.__app.game, r = document.getElementById('out').getBoundingClientRect(), i = g.items.toSorted((a, b) => a.y - b.y)[0]; return i && { x: r.left + i.x / g.W * r.width, y: r.top + i.y / g.H * r.height }; }); if (b) await hit(b.x, b.y); await p.waitForTimeout(120); }
       assert.ok(await p.evaluate(() => window.__app.game.score > 0), name + ': balon patlamadı');
-      for (const id of ['sketch', 'aim', 'quiz', 'trace', 'seek', 'pairs', 'row', 'hockey', 'color', 'rooms', 'count', 'circuit', 'differ', 'beam', 'scale', 'pizza', 'hours', 'train', 'float', 'molecule', 'homes', 'recycle', 'words', 'sea', 'shade', 'sling', 'xray', 'catch', 'slice', 'ball', 'mole', 'pong', 'simon', 'rps', 'beat', 'drums', 'piano', 'wave', 'kick', 'keeper', 'dodge', 'fight', 'slime']) { await p.evaluate(i => { window.__app.play(i); window.__app.game.wait = 0; }, id); await p.mouse.move(200, 420); await p.keyboard.down('ArrowRight'); await p.waitForTimeout(700); await p.keyboard.up('ArrowRight'); await hit(230, 400); await p.waitForTimeout(500); await shot(p, `dokun-${id}-${name}`); }
+      for (const id of ['sketch', 'aim', 'quiz', 'trace', 'seek', 'pairs', 'row', 'hockey', 'color', 'rooms', 'count', 'circuit', 'differ', 'beam', 'scale', 'pizza', 'hours', 'train', 'float', 'molecule', 'homes', 'recycle', 'words', 'sea', 'shade', 'maze', 'brick', 'compass', 'puppet', 'sling', 'xray', 'catch', 'slice', 'ball', 'mole', 'pong', 'simon', 'rps', 'beat', 'drums', 'piano', 'wave', 'kick', 'keeper', 'dodge', 'fight', 'slime']) { await p.evaluate(i => { window.__app.play(i); window.__app.game.wait = 0; }, id); await p.mouse.move(200, 420); await p.keyboard.down('ArrowRight'); await p.waitForTimeout(700); await p.keyboard.up('ArrowRight'); await hit(230, 400); await p.waitForTimeout(500); await shot(p, `dokun-${id}-${name}`); }
       // Elde tutulan çalgılar, poz ve boyama.
       const spot = f => p.evaluate(f => { const q = Function('a', 'return ' + f)(window.__app), r = document.getElementById('out').getBoundingClientRect(); return [r.left + q.x / window.__app.W * r.width, r.top + q.y / window.__app.H * r.height]; }, f), hold = async (from, to) => { await p.mouse.move(...from); await p.mouse.down(); await settle(p, 250); if (to) await p.mouse.move(...to, { steps: 4 }); await settle(p, 250); };
       for (const id of ['sax', 'trumpet', 'guitar', 'violin']) { await p.click('#games'); await p.click('#g-' + id); await p.click('#modes button >> nth=0'); await p.waitForFunction(() => window.__app.game.view.stage && window.__app.game.held?.A, null, { timeout: 20000 }); await hold(await spot('a.game.touchKeys()[1]')); assert.ok(await p.evaluate(() => { const g = window.__app.game; return g.padsOn[1] && (g.playing != null || g.buzz > 0 || g.power > .1); }), `${name}: ${id} ses vermedi`); await shot(p, `dokun-${id}-${name}`); await p.mouse.up(); }

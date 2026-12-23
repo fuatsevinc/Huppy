@@ -32,6 +32,10 @@ import './recycle.js';
 import './words.js';
 import './sea.js';
 import './shade.js';
+import './maze.js';
+import './compass.js';
+import './puppet.js';
+import './brick.js';
 import './sling.js';
 import './sketch.js';
 import './lens.js';
@@ -239,14 +243,14 @@ function playGame(now, dt) {
   // El çizgileri oyunun altında kalır, yazıların ve resimlerin üstünü örtmez. Ekranı kaplayan tahtada (front) ise el ve çizgileri öne gelir.
   // Resimlerin elin altında kalmaması gereken oyunda (behind) el, zeminin üstüne ama resimlerin arkasına çizilir: oyun uygun yerde handsBehind'ı çağırır.
   const live = !touch && !choosing && !game.over, front = game.def.front && live, behind = game.def.behind && live, glass = game.def.glass && live;
-  // Piyanoda (glass) el yarı saydamdır: hem parmaklar hem altındaki tuşlar görünür.
-  game.handsBehind = behind ? x => { drawFront(x, frame, tracks, W, H); if (hudInVideo) x.drawImage(hud, 0, 0); } : null;
-  if (touch) { if (now > toastUntil) hint(''); } else if (game.def.held || game.def.bare) { hx.clearRect(0, 0, W, H); if (now > toastUntil) hint(''); } else { drawHud(now, dt); if (hudInVideo && !front && !behind) ox.drawImage(hud, 0, 0); } if (!choosing) game.draw(ox, dt); if (front) { drawFront(ox, frame, tracks, W, H); if (hudInVideo) ox.drawImage(hud, 0, 0); } if (glass) { ox.globalAlpha = .5; drawFront(ox, frame, tracks, W, H); ox.globalAlpha = 1; } if (front || behind || glass) game[mode + 'Front']?.(ox, tracks); if (touch && (!game.def.body || mode === 'pose') && game.id !== 'rps' && game.id !== 'sling' && game.id !== 'sketch') touch.drawPoints(ox, tracks, U);
+  // Piyanoda ve Robot odaları'nda (glass) el yarı saydamdır: hem parmaklar hem altındaki tuşlar ya da kareler görünür.
+  game.handsBehind = behind ? x => { drawFront(x, frame, seenHands(), W, H); if (hudInVideo) x.drawImage(hud, 0, 0); } : null;
+  if (touch) { if (now > toastUntil) hint(''); } else if (game.def.held || game.def.bare) { hx.clearRect(0, 0, W, H); if (now > toastUntil) hint(''); } else { drawHud(now, dt); if (hudInVideo && !front && !behind) ox.drawImage(hud, 0, 0); } if (!choosing) game.draw(ox, dt); if (front) { drawFront(ox, frame, seenHands(), W, H); if (hudInVideo) ox.drawImage(hud, 0, 0); } if (glass) { ox.globalAlpha = .5; drawFront(ox, frame, seenHands(), W, H); ox.globalAlpha = 1; } if (front || behind || glass) game[mode + 'Front']?.(ox, tracks); if (touch && (!game.def.body || mode === 'pose') && game.id !== 'rps' && game.id !== 'sling' && game.id !== 'sketch') touch.drawPoints(ox, tracks, U);
   // Oyun biterken havada olan el düğmeye yanlışlıkla basmasın diye düğmeler biraz sonra çıkar.
   $('film').textContent = rec ? T.filmEnd : T.film; $('again2').hidden = !game.over || menuOpen || choosing || game.clock - game.endAt < 1.3; finishFrame(now);
 }
 function play(id) {
-  game?.stop(); mode = id; counter.start(id, { dokunma: !!touch, tv }); body = null; if (touch) { touch.clear(); document.activeElement?.blur(); } if (ROLLS[id]) loadSprites(ROOT, [ROLLS[id]]); menu(false); clearAll(); tracks = []; toastUntil = 0; choose(false); game = id === 'free' ? null : new Game(id, W, H, sound, { ...picks[id], touch: !!touch }); if (game) { game.view = { frame, get stage() { return stage; } }; markBar(); } $('hudbtn').style.visibility = touch || game?.def.held || game?.def.bare ? 'hidden' : ''; versionButton(); if (!game && !touch) { try { paintReady(); } catch (e) { console.error(e); toast(T.paintFail); } } $('clear').style.visibility = game && !game.def.bare ? 'hidden' : ''; $('clear').toggleAttribute('data-h', id === 'sketch'); faces = []; shell.classList.toggle('tuval', !game || !!game.def.bare); $('again2').hidden = true;
+  game?.stop(); mode = id; counter.start(id, { dokunma: !!touch, tv }); body = null; if (touch) { touch.clear(); document.activeElement?.blur(); } if (ROLLS[id]) loadSprites(ROOT, [ROLLS[id]]); menu(false); clearAll(); tracks = []; toastUntil = 0; choose(false); game = id === 'free' ? null : new Game(id, W, H, sound, { ...picks[id], touch: !!touch }); if (game) { game.view = { frame, get stage() { return stage; } }; markBar(); } $('hudbtn').style.visibility = touch || game?.def.held || game?.def.bare || game?.def.plain ? 'hidden' : ''; versionButton(); if (!game && !touch) { try { paintReady(); } catch (e) { console.error(e); toast(T.paintFail); } } $('clear').style.visibility = game && !game.def.bare ? 'hidden' : ''; $('clear').toggleAttribute('data-h', id === 'sketch'); faces = []; shell.classList.toggle('tuval', !game || !!game.def.bare); $('again2').hidden = true;
 }
 // ---- sürümler: üst sırada çalgı ya da zorluk, altında oyunun sürümleri. Seçim bu açılış boyunca hatırlanır.
 const picks = {}; let choosing = false;
@@ -377,10 +381,10 @@ function trackHands(now) {
     let t = tracks.filter(t => !next.includes(t)).sort((a, b) => dist(a.l[9], l[9]) - dist(b.l[9], l[9]))[0];
     if (!t || dist(t.l[9], l[9]) > U * (game ? .7 : .3)) t = { l, dwell: 0, pinch: 0, size: null, cool: 0 };
     else t.l = l.map((p, i) => { if (game) return p; const q = t.l[i], a = clamp(dist(p, q) / (U * .03), .3, 1); return { x: q.x + (p.x - q.x) * a, y: q.y + (p.y - q.y) * a }; });
-    t.seen = now; next.push(t);
+    t.seen = now; t.lost = false; next.push(t);
   }
-  // Hızlı savuruşta el bir iki kare kaybolabilir; oyunda iz hemen silinmez.
-  if (game) for (const t of tracks) if (!next.includes(t) && next.length < crowd && now - t.seen < 180) next.push(t);
+  // Hızlı savuruşta el bir iki kare kaybolabilir; oyunda iz hemen silinmez. lost: noktalar eski kareden kalmadır, el artık orada olmayabilir; bu yüzden çizilmez.
+  if (game) for (const t of tracks) if (!next.includes(t) && next.length < crowd && now - t.seen < 180) { t.lost = true; next.push(t); }
   tracks = next;
   for (const t of tracks) {
     const l = t.l, ext = (tip, pip) => dist(l[tip], l[0]) > dist(l[pip], l[0]) * 1.1;
@@ -461,6 +465,7 @@ function gestures(now) {
 
 // ---- skalalar ve göstergeler
 const BONES = [[0, 1], [1, 2], [2, 3], [3, 4], [0, 5], [5, 6], [6, 7], [7, 8], [5, 9], [9, 10], [10, 11], [11, 12], [9, 13], [13, 14], [14, 15], [15, 16], [13, 17], [17, 18], [18, 19], [19, 20], [0, 17]];
+const seenHands = () => tracks.filter(t => !t.lost);
 function drawHud(now, dt) {
   const x = hx; x.clearRect(0, 0, W, H); const show = active && now - lastUse < 7000; hudA += ((show ? 1 : 0) - hudA) * (1 - Math.exp(-dt * 7));
   if (active && hudA > .02) {
@@ -477,7 +482,7 @@ function drawHud(now, dt) {
     x.globalAlpha = 1;
   }
   x.lineCap = 'round';
-  if (!game?.def.body) for (const { l } of tracks) {
+  if (!game?.def.body) for (const { l } of seenHands()) {
     x.strokeStyle = '#28d23c'; x.lineWidth = U * .006; x.beginPath(); for (const [a, b] of BONES) { x.moveTo(l[a].x, l[a].y); x.lineTo(l[b].x, l[b].y); } x.stroke();
     x.fillStyle = '#e0202a'; x.beginPath(); for (const p of l) { x.moveTo(p.x + U * .009, p.y); x.arc(p.x, p.y, U * .009, 0, 7); } x.fill();
     x.strokeStyle = '#fff'; x.lineWidth = U * .004; for (const i of [4, 8]) { x.beginPath(); x.arc(l[i].x, l[i].y, U * .013, 0, 7); x.stroke(); }
