@@ -1789,3 +1789,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Canlı dalda 3ff5193, https://huppio.com/tr/oyun/pusula-kaptani/. Gerçek telefonda denenmedi, kapağı geçici.
 - PR 92 (ses) ve PR 93 (video ekranı) Fuat'ın onayından sonra girer; ikisi de player.js'e dokunuyor, ikinci giren canlı dalı alır.
 - **Rapor:** Çocukların yönleri öğrendiği gemi oyunu Pusula Kaptanı yayında.
+
+### 2026-12-23 | Claude (video paylaşma konuşması) | HUP-159 | GitHub testi geçti, Fuat'ın denemesi ve onayı bekleniyor | PR 93
+
+- "Uzun dillerde sayfa yana taşmaz" testinin nedeni bulundu: site yazı tipi inmeden önce Felemenkçe "Getallenballonnen" 320 pikselde taşıyordu. Canlı dalda da var, düzeltmesi ve testi PR 93'te. Başka dallarda aynı hata çıkarsa nedeni budur.
+- **Rapor:** Videoyu Fotoğraflar'a kaydetme ve paylaşma bütün testlerden geçti, Fuat'ın iPhone'da denemesini bekliyor.
