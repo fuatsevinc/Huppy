@@ -17,6 +17,7 @@ import { drawFront } from '../src/engine/hand.js';
 import { apart, newCount } from '../src/engine/count.js';
 import { jellyAt, makeThrow, path, RULES as BEAM, THROWS } from '../src/engine/beam.js';
 import { flow, wrong } from '../src/engine/circuit.js';
+import { ATOMS, MOLECULES, newOrders } from '../src/engine/molecule.js';
 import { newPool, THINGS } from '../src/engine/float.js';
 import { newTrain, same, WAGONS } from '../src/engine/train.js';
 import { LEVELS, PULL, REST, advance, build, power, shoot as launch } from '../src/engine/sling.js';
@@ -1055,4 +1056,53 @@ test('yüzer mi: kamerada eşya bir yarının üstünde bekleyince düşer, geç
   const g = new Game('float', 1280, 720, null, { mode: 'kolay' }), h = { hs: 90, l: [] }, pose = p => { h.l = Array.from({ length: 21 }, (_, i) => ({ x: p.x + (i % 4 - 1.5) * 40, y: p.y + (i === 0 ? 100 : i >= 8 ? -80 : 0) })); h.l[8] = { ...p }; h.l[4] = { x: p.x - 90, y: p.y + 40 }; }, go = n => { for (let i = 0; i < n; i++) g.update(1 / 60, [h]); };
   pose({ x: 60, y: 60 }); g.wait = 0; go(90); const S = g.float_, o = S.things[0], at = { x: o.x, y: o.y }; pose(at); go(20); assert.ok(g.carried(o)); const wrong = halfOf(g, other(truth(o))), right = halfOf(g, truth(o)), slide = (a, b, n) => { for (let i = 1; i <= n; i++) { pose({ x: a.x + (b.x - a.x) * i / n, y: a.y + (b.y - a.y) * i / n }); go(1); } };
   slide(at, wrong, 12); go(12); slide(wrong, right, 14); assert.ok(!o.side); go(60); assert.equal(o.side, truth(o)); assert.equal(g.turned(390, 844).float_, S); go(200); assert.equal(g.score, 3);
+});
+
+// --- Molekül fabrikası ---
+const LAB = ['resim', 'formul', 'buyuk'], bench = (mode, W = 1280, H = 720) => { const g = new Game('molecule', W, H, null, { touch: true, mode }), t = new Touch(), step = (n = 1) => { for (let i = 0; i < n && !g.over; i++) g.update(1 / 60, t.hands(g, 1 / 60)); }; g.wait = 0; step(100); return { g, t, step }; };
+const need = (g, i = g.moleculeOpen()[0]) => MOLECULES[g.molecule_.m].atoms[i][0], bin = (g, e) => g.molecule_.things.find(o => o.e === e), notNeed = g => g.molecule_.things.find(o => o.e !== need(g));
+const plug = (s, o, to) => { const { g, t, step } = s, from = { x: o.x, y: o.y }; t.press(1, from.x, from.y); step(2); for (let i = 1; i <= 8; i++) { t.move(1, from.x + (to.x - from.x) * i / 8, from.y + (to.y - from.y) * i / 8); step(); } step(4); assert.ok(g.carried(o)); t.release(1); step(30); };
+
+test('molekül fabrikası: her atomun bağ sayısı kolu kadardır, formül atomları sayar, atomlar birbirine binmez', () => {
+  for (const M of MOLECULES) {
+    const links = M.atoms.map(() => 0); for (const [a, b, n] of M.bonds) { links[a] += n; links[b] += n; const [, x, y] = M.atoms[a], [, u, v] = M.atoms[b], d = Math.hypot(x - u, y - v); assert.ok(d > .95 && d < 1.2, `${M.f} ${a}-${b} ${d}`); } M.atoms.forEach(([e], i) => assert.equal(links[i], ATOMS[e].arms, `${M.f} ${i}`));
+    const count = {}; for (const [, e, n] of M.f.matchAll(/([A-Z])(\d*)/g)) count[e] = (count[e] || 0) + (+n || 1); for (const e in ATOMS) assert.equal(M.atoms.filter(a => a[0] === e).length, count[e] || 0, `${M.f} ${e}`);
+    M.atoms.forEach(([e, x, y], i) => M.atoms.slice(i + 1).forEach(([f, u, v]) => assert.ok(Math.hypot(x - u, y - v) > ATOMS[e].r + ATOMS[f].r + .1, `${M.f} ${e}${f}`)));
+  }
+  for (const mode of LAB) for (let n = 0; n < 100; n++) { const list = newOrders(mode); assert.equal(list.length, 8); assert.equal(new Set(list).size, 8); assert.ok(list.every(i => MOLECULES[i])); }
+});
+
+test('molekül fabrikası: molekül adları on dilde eksiksizdir', async () => {
+  for (const l of ['tr', 'de', 'en', 'fr', 'es', 'it', 'nl', 'pt', 'vi', 'ja']) { const text = JSON.stringify((await import(`../src/i18n/diller/${l}.js`))), list = JSON.parse(text.match(/"molecules":(\[[^\]]*\])/)[1]); assert.equal(list.length, MOLECULES.length, l); assert.equal(new Set(list).size, list.length, l); assert.ok(list.every(Boolean), l); }
+});
+
+test('molekül fabrikası: sürükleyerek sekiz sipariş kurulur, tam puan ve üç yıldız', () => {
+  for (const mode of LAB) for (const [W, H] of [[1280, 720], [640, 1280], [720, 960]]) {
+    const s = bench(mode, W, H), { g, step } = s; for (let k = 0; k < 8; k++) { const S = g.molecule_, m = `${mode} ${W}x${H} ${k}`; assert.equal(S.k, k, m); while (!S.won) { const i = g.moleculeOpen()[0]; plug(s, bin(g, need(g)), g.moleculeAt(i)); assert.ok(S.full.has(i), m); } step(60 * 3 + 130); }
+    assert.ok(g.over); assert.equal(g.score, 24); assert.equal(g.stars.filter(v => g.score >= v).length, 3);
+  }
+});
+
+test('molekül fabrikası: dokununca seçilen atom art arda takılır, tek yer kalınca atoma dokunmak yeter', () => {
+  const s = bench('buyuk'), { g, step } = s; g.molecule_.list = MOLECULES.map((_, i) => i); g.moleculeDeal(6); step(100); const S = g.molecule_, h = bin(g, 'H'), hs = MOLECULES[6].atoms.map((a, i) => i).filter(i => MOLECULES[6].atoms[i][0] === 'H'); assert.equal(MOLECULES[S.m].f, 'CH4');
+  tap(s, h.x, h.y); step(3); assert.equal(g.chosen, h); for (const i of hs) { const p = g.moleculeAt(i); tap(s, p.x, p.y); step(3); assert.ok(S.full.has(i)); assert.equal(g.chosen, h); } assert.ok(!S.won); step(40); const c = bin(g, 'C'); tap(s, c.x, c.y); step(3); assert.ok(S.won); assert.equal(g.score, 3);
+});
+
+test('molekül fabrikası: yanlış atom kutusuna döner ve puanı düşürür, ipucu bir puan bırakır', () => {
+  let s = bench('formul'), { g } = s, S = g.molecule_, o = notNeed(g), i = g.moleculeOpen()[0]; plug(s, o, g.moleculeAt(i)); assert.equal(S.wrong, 1); assert.ok(!S.full.has(i)); s.step(60); assert.ok(Math.hypot(o.x - o.hx, o.y - o.hy) < 3); while (!S.won) plug(s, bin(g, need(g)), g.moleculeAt(g.moleculeOpen()[0])); assert.equal(g.score, 2);
+  s = bench('formul'); g = s.g; S = g.molecule_; const h = g.moleculePlace().hint; tap(s, h.x, h.y); s.step(2); assert.equal(S.hints, 1); assert.equal(S.glow.e, need(g)); while (!S.won) plug(s, bin(g, need(g)), g.moleculeAt(g.moleculeOpen()[0])); assert.equal(g.score, 1);
+});
+
+test('molekül fabrikası: bütün moleküller, kart, kutular, robot ve düğme ekrana sığar, birbirine binmez', () => {
+  for (const [W, H] of [[1280, 720], [1280, 640], [1280, 590], [640, 1280], [720, 1280], [720, 960], [960, 720]]) for (let k = 0; k < MOLECULES.length; k++) {
+    const g = new Game('molecule', W, H, null, { touch: true, mode: 'buyuk' }); g.moleculeDeal(0); g.molecule_.m = k; g.moleculeHome(); const P = g.moleculePlace(), { plate: B, card: C, tray: R } = P, m = `${W}x${H} ${MOLECULES[k].f}`, half = R.gap * 1.5 + R.r * 1.55; assert.ok(B.u > g.U * .09, `${m} ${B.u / g.U}`);
+    MOLECULES[k].atoms.forEach(([e], i) => { const p = g.moleculeAt(i), r = ATOMS[e].r * B.u; assert.ok(Math.abs(p.x - B.cx) + r < B.w / 2 && Math.abs(p.y - B.cy) + r < B.h / 2, m); }); assert.ok(B.cy + B.h / 2 < R.y - R.r * 1.4, m); assert.ok(B.cy - B.h / 2 > P.chips.y, m); assert.ok(R.gap > R.r * 2.1 && W / 2 - half > 0, m);
+    if (W > H) { assert.ok(C.x - C.w / 2 > B.cx + B.w / 2 && C.x + C.w / 2 < W && C.y - C.h / 2 > H * .29 && C.y + C.h / 2 < P.hint.y - P.hint.r && B.cx - B.w / 2 > W * .1, m); assert.ok(P.hint.x - P.hint.r > W / 2 + half && P.bot.x + P.bot.s * .4 < W / 2 - half, m); assert.ok(R.y + R.r * 1.4 < H * .895, m); } else { assert.ok(C.y - C.h / 2 > P.chips.y && C.y + C.h / 2 < B.cy - B.h / 2, m); assert.ok(P.hint.y - P.hint.r > R.y + R.r * 1.4 && P.bot.y - P.bot.s * .5 > R.y + R.r * 1.3, m); }
+  }
+});
+
+test('molekül fabrikası: kamerada atom yerinin üstüne gelince takılır, yanlışı bekleyince döner; ekran dönünce oyun sürer', () => {
+  const g = new Game('molecule', 1280, 720, null, { mode: 'resim' }), h = { hs: 90, l: [] }, pose = p => { h.l = Array.from({ length: 21 }, (_, i) => ({ x: p.x + (i % 4 - 1.5) * 40, y: p.y + (i === 0 ? 100 : i >= 8 ? -80 : 0) })); h.l[8] = { ...p }; h.l[4] = { x: p.x - 90, y: p.y + 40 }; }, go = n => { for (let i = 0; i < n; i++) g.update(1 / 60, [h]); };
+  pose({ x: 60, y: 60 }); g.wait = 0; go(100); const S = g.molecule_, bring = (o, wait) => { const from = { x: o.hx, y: o.hy }, to = g.moleculeAt(g.moleculeOpen()[0]); pose({ x: 60, y: 60 }); go(40); pose(from); go(20); assert.ok(g.carried(o)); for (let i = 1; i <= 20; i++) { pose({ x: from.x + (to.x - from.x) * i / 20, y: from.y + (to.y - from.y) * i / 20 }); go(1); } go(wait); };
+  bring(notNeed(g), 85); assert.equal(S.wrong, 1); bring(bin(g, need(g)), 25); assert.equal(S.full.size, 1); assert.equal(g.turned(390, 844).molecule_, S); bring(bin(g, need(g)), 25); assert.ok(S.won); assert.equal(g.score, 2);
 });

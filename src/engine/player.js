@@ -25,6 +25,7 @@ import './pizza.js';
 import './hours.js';
 import './train.js';
 import './float.js';
+import './molecule.js';
 import './sling.js';
 import './sketch.js';
 import './lens.js';
