@@ -1705,3 +1705,11 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - Canlı dalda 8689d39, https://huppio.com/tr/oyun/tugla-tuneli/. Gerçek telefonda denenmedi, kapağı geçici.
 - **Rapor:** Topu dar tünelden geçirip yüzlerce tuğlayı kırdıran Tuğla tüneli oyunu yayında.
+
+### 2026-12-23 | Claude (robot odaları konuşması) | HUP-158 | Bitti, yayın için GitHub testi bekleniyor | Robot odaları: hatalar | PR 90
+
+- Dal: `claude/project-thread-sibmi7`. Deneme: https://claude-project-thread-sibmi7.huppio.pages.dev/tr/oyun/robot-odalari/
+- Bütün kameralı oyunlar: el hızla geçerken takip onu kaybedince eski noktalar çizilmez (`lost`). Yeni oyunlarda da noktalar eski olabilir; bekleyerek seçim yapan oyun `h.lost` iken saymasın.
+- Robot odaları: el yarı saydam, zor sürümlerde 1,1 saniye bekleme ve önizleme, tek el seçer, kural ekranda yazar.
+- Testler: birim, derleme, tarayıcı ve dört oyunda video geçti. Reklam testi yerelde çalıştırılmadı. Gerçek telefonda ve canlı oyuncuyla denenmedi.
+- **Rapor:** Robot odaları'nda el artık yanlış yerde görünmüyor, robot istemeden konmuyor ve oyunun kuralı ekranda yazıyor.
