@@ -73,6 +73,7 @@ export default {
       beam: 'De linkerhelft stuurt de linker duikboot, de rechterhelft de rechter',
       scale: 'Sleep een gewicht naar de rechterschaal',
       pizza: 'Leg stukken op het bord en tik dan op de bel',
+      xray: 'Sleep met je vinger een venster over de familie',
       hours: 'Pak de knop van de wijzer en draai naar het juiste getal',
       train: 'Breng het ontbrekende stuk naar de lege wagon',
       simon: 'Tik de kleuren in dezelfde volgorde aan',
@@ -100,6 +101,9 @@ export default {
     rpsCount: ['Steen', 'Papier', 'Schaar', 'Nu!'], rpsResult: ['Gelijk', 'Gewonnen!', 'Verloren'], rpsHand: 'Laat je hand zien', you: 'Jij', computer: 'Computer',
     bodyLost: 'Ik zie je niet, kom terug', bodyFront: 'Ga voor de camera staan', bodyFeet: 'Ga achteruit, laat je voeten zien', bodyHead: 'Ga achteruit, laat je hoofd zien', bodyRight: 'Iets naar rechts', bodyLeft: 'Iets naar links', bodyNear: 'Kom iets dichterbij', bodyGood: 'Mooi, blijf zo staan',
     robots: 'Vang de robots!',
+    xrayParts: ['Duim', 'Wijsvinger', 'Middelvinger', 'Ringvinger', 'Pink', 'Pols', 'Handpalm'], xrayOnly: 'Laat alleen dit in het venster zien: {part}', xrayHa: 'Ha ha ha!', xrayNote: 'Dit is een tekening, geen echte röntgenfoto',
+    xrayTasks: { el: 'Krijg een hele hand in het venster', kafa: 'Krijg een hoofd in het venster', gozler: 'Alleen de ogen in het venster, de mond erbuiten', disler: 'Alleen de tanden in het venster, de ogen erbuiten', agiz: 'Doe in het venster je mond wijd open', elkafa: 'Een hoofd en een hand in hetzelfde venster', kafalar: 'Twee hoofden in één venster', gulus: 'Allemaal de mond wijd open in een venster' },
+    xrayFacts: ['Je hand heeft 27 botjes.', 'Je duim heeft 2 botjes, elke andere vinger heeft er 3.', 'Je pols heeft 8 kleine botjes.', 'Je handpalm heeft 5 lange botten.', 'Meer dan de helft van je botten zit in je handen en voeten.', 'Baby’s hebben meer botten dan volwassenen. Sommige groeien aan elkaar.', 'Je kleinste botje zit in je oor.'],
     minutes: '{n} min', goal: 'Doelpunt!', hit: 'Geraakt!', jump: 'Spring', duck: 'Buk', goRight: 'Naar rechts', goLeft: 'Naar links', punch: 'Stoot', kick: 'Trap',
     pullCorner: 'Pak de rode hoek en trek tot de oppervlakte klopt', withAdult: 'Speel samen met een volwassene', makeArea: 'Maak een oppervlakte van {n} vierkantjes', area: 'Oppervlakte {n}', edge: 'Omtrek {n}', sameEdge: 'Zelfde omtrek, andere oppervlakte!',
     modes: 'Hoe wil je spelen?', version: 'Versie: {name}', film: 'Spelen en filmen', filmEnd: 'Video stoppen en delen', bothHands: 'Laat beide handen zien en pak het instrument', otherHand: 'Laat ook je andere hand zien', tuneDone: 'Bravo, speel het gerust nog eens', perfect: 'Perfect', good: 'Goed',
@@ -107,6 +111,7 @@ export default {
     alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
     versions: {
       train: { renk: 'Kleuren: vanaf 4', sekil: 'Vormen', ikisi: 'Kleur en vorm', sayi: 'Getallen: vanaf 6' },
+      xray: { serbest: 'Vrij: plezier voor iedereen', gorev: 'Met opdrachten: 90 seconden' },
       hours: { tam: 'Hele uren: vanaf 6', bucuk: 'Half en kwart', dakika: 'Vijf minuten', sonra: 'Hoeveel later?' },
       pizza: { kolay: 'Makkelijk: vanaf 7', denk: 'Gelijke breuken', topla: 'Optellen', karisik: 'Gemengde stukken' },
       scale: { kolay: 'Makkelijk: vanaf 7', gizli: 'Geheim gewicht', iki: 'Beide schalen', zor: 'Moeilijk' },
@@ -370,6 +375,12 @@ export default {
       steps: ['Kies de versie die bij je past.', 'Pak een stuk met je vingers en open je hand boven het bord. Zonder camera sleep je het of tik je er één keer op.', 'Is het bord klaar, luid dan de bel. Met de camera houd je je vinger even boven de bel.', 'Klopt de bestelling, dan komt de volgende. Er zijn er acht.'],
       tips: ['Het onderste getal zegt in hoeveel gelijke delen de pizza is gesneden, het bovenste hoeveel er nodig zijn.', 'Eerst denken, dan bellen: in één keer goed geeft drie punten.', 'Te veel? Haal een stuk van het bord.', 'Kom je er niet uit, dan laat het vraagteken zien hoe vol het bord moet, maar dat kost punten.'],
     },
+    xray: {
+      name: 'Röntgenlens', how: 'Knijp, trek een venster open en zie de botten',
+      about: 'Knijp in de lucht twee vingers samen en trek: voor je gaat een magisch venster open. Handen worden daarin lachende botjes en gezichten vrolijke schedels. Doe je je mond open, dan doet de schedel mee. Haal je ouders, broer of zus erbij: jullie kunnen met vier mensen tegelijk spelen. De botten zijn getekend, het is geen echte röntgenfoto.',
+      steps: ['Ga samen voor de camera staan, met jullie gezichten en handen goed in beeld.', 'Knijp duim en wijsvinger samen, trek je hand schuin weg en open je vingers. Het venster blijft in de lucht hangen.', 'Speel vrij zo lang je wilt, of zorg in de versie met opdrachten dat in het venster staat wat de tekst vraagt.'],
+      tips: ['Pak een hoek om het venster groter te maken, of een rand om het te verplaatsen.', 'Maak het venster heel klein om het te sluiten.', 'Eén opent het venster, de anderen stappen erin: passen er twee hoofden in één venster?', 'Zonder camera sleep je met je vinger of muis een venster over de getekende familie.'],
+    },
     hours: {
       name: 'Zet de klok', how: 'Draai de wijzers naar de tijd op de kaart',
       about: 'Lees de tijd op de kaart en draai de wijzers van de grote klok daarheen. De korte rode wijzer geeft de uren aan, de lange blauwe de minuten. Draait de grote wijzer, dan schuift de kleine langzaam mee, net als bij een echte klok. In de moeilijkste versie tel je minuten op of trek je ze af.',
@@ -433,11 +444,11 @@ export default {
     privacy: {
       title: 'Privacy', description: 'Wat er met je camerabeeld gebeurt, welke gegevens worden verwerkt en hoe je je rechten gebruikt.',
       html: `<p>Laatst bijgewerkt: {updated}</p>
-<p><strong>In het kort:</strong> je camerabeeld, de punten van je handen en lichaam, je stem en je video’s verlaten je apparaat niet. Er zijn geen accounts en we vragen niet om je naam of e-mailadres.</p>
+<p><strong>In het kort:</strong> je camerabeeld, de punten van je handen, lichaam en gezicht, je stem en je video’s verlaten je apparaat niet. Er zijn geen accounts en we vragen niet om je naam of e-mailadres.</p>
 <h2>Wie de site beheert</h2>
 <p>Verwerkingsverantwoordelijke: {owner}. Contact: {email}. Het volledige adres staat in het <a href="/impressum/">colofon</a>.</p>
 <h2>Camera en bewegingsherkenning</h2>
-<p>De camera gaat alleen open als je een spelletje start en toestemming geeft, en gaat dicht als je het spel verlaat. Uit het beeld worden 21 punten van je hand gehaald, of 33 punten van je lichaam bij spelletjes met je hele lichaam, en die worden in het spel gebruikt. Dit gebeurt in je browser. Het beeld en de punten worden niet opgeslagen, niet naar ons of anderen gestuurd en niet gebruikt om je te identificeren of voor gezichtsherkenning.</p>
+<p>De camera gaat alleen open als je een spelletje start en toestemming geeft, en gaat dicht als je het spel verlaat. Uit het beeld worden 21 punten van je hand gehaald, of 33 punten van je lichaam bij spelletjes met je hele lichaam, en die worden in het spel gebruikt. In het spel Röntgenlens worden ook 478 punten van de gezichten in beeld gehaald, zoals ogen, mond en kin. Die dienen alleen om de getekende schedel te plaatsen. Dit gebeurt in je browser. Het beeld en de punten worden niet opgeslagen, niet naar ons of anderen gestuurd en niet gebruikt om je te identificeren of voor gezichtsherkenning.</p>
 <h2>Microfoon en video’s</h2>
 <p>De microfoon wordt alleen gevraagd als je een video-opname start. De video wordt op je apparaat gemaakt. Jij kiest of je hem bewaart of deelt. Deel je hem, dan loopt de video niet via ons: je geeft hem zelf aan de app of site die je kiest. Vanaf dat moment gelden hun privacyregels.</p>
 <h2>Taal van de site</h2>

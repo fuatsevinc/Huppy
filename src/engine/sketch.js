@@ -6,8 +6,8 @@ import { GAMES, Game, SPRITES } from './games.js';
 import { Sound } from './strings.js';
 import './more.js';
 const TAU = Math.PI * 2, clamp = (v, a, b) => Math.min(b, Math.max(a, v)), D = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
-// bare: el iskeleti çizilmez, parmak uçlarını oyun kendisi gösterir. wipe: "Temizle" düğmesi görünür.
-GAMES.splice(GAMES.findIndex(g => g.id === 'drums'), 0, { id: 'sketch', icon: 'çizgi', free: true, fingers: true, music: true, bare: true, wipe: true });
+// bare: el iskeleti çizilmez, parmak uçlarını oyun kendisi gösterir.
+GAMES.splice(GAMES.findIndex(g => g.id === 'drums'), 0, { id: 'sketch', icon: 'çizgi', free: true, fingers: true, music: true, bare: true });
 SPRITES.push('çizgi');
 
 // ---- müzik. Tur 24 adımdır; adım 0,2 saniye. Ekranın boyu dört oktavdır, notalar Do minör beşli diziye oturur: her çizim birbirine uyar.
@@ -87,7 +87,7 @@ Object.assign(Game.prototype, {
   sketchEnd(s) { if (s.done) return; s.done = true; const p = s.path.at(-1); if (s.tip && (s.tip.x !== p.x || s.tip.y !== p.y)) s.path.push(s.tip); if (s.path.length === 1) s.path.push({ x: p.x + .0005, y: p.y }); },
   // Son çizgiler kalır: en eskisi yenisine yer açar.
   sketchNew(id) { const S = this.sketchState(), s = { id, raw: [], path: [], inked: 0 }; S.strokes.push(s); if (S.strokes.length > MOST) { S.strokes.shift(); S.ver++; } return s; },
-  wipe() { const S = this.sketchState(); S.strokes = []; S.ver++; this.pens = new Map(); this.flashes = []; this.stop(); },
+  sketchWipe() { const S = this.sketchState(); S.strokes = []; S.ver++; this.pens = new Map(); this.flashes = []; this.stop(); },
   sketch(dt, hands) {
     const S = this.sketchState(), pens = this.pens ||= new Map(), { U } = this, seen = new Set();
     for (const h of hands) {

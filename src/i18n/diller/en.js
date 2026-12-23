@@ -73,6 +73,7 @@ export default {
       beam: 'The left half moves the left submarine, the right half the right one',
       scale: 'Drag a weight and drop it on the right pan',
       pizza: 'Move slices to the plate, then tap the bell',
+      xray: 'Drag your finger to open a window over the family',
       hours: 'Grab the knob on a hand and turn it to the right number',
       train: 'Move the missing piece to the empty wagon',
       simon: 'Tap the colors in the same order',
@@ -100,6 +101,9 @@ export default {
     rpsCount: ['Rock', 'Paper', 'Scissors', 'Show!'], rpsResult: ['Draw', 'You win!', 'You lose'], rpsHand: 'Show your hand', you: 'You', computer: 'Computer',
     bodyLost: 'I can’t see you, come back', bodyFront: 'Stand in front of the camera', bodyFeet: 'Step back to show your feet', bodyHead: 'Step back to show your head', bodyRight: 'Move a little to the right', bodyLeft: 'Move a little to the left', bodyNear: 'Come a little closer', bodyGood: 'Great, stay there',
     robots: 'Catch the robots!',
+    xrayParts: ['Thumb', 'Index finger', 'Middle finger', 'Ring finger', 'Little finger', 'Wrist', 'Palm'], xrayOnly: 'Show only this in the window: {part}', xrayHa: 'Ha ha ha!', xrayNote: 'This is a drawing, not a real X-ray',
+    xrayTasks: { el: 'Fit a whole hand in the window', kafa: 'Fit a head in the window', gozler: 'Show only the eyes, keep the mouth outside', disler: 'Show only the teeth, keep the eyes outside', agiz: 'Open your mouth wide inside the window', elkafa: 'Put a head and a hand in the same window', kafalar: 'Fit two heads in one window', gulus: 'Everyone, open your mouth wide in a window' },
+    xrayFacts: ['Your hand has 27 bones.', 'Your thumb has 2 bones, every other finger has 3.', 'Your wrist has 8 small bones.', 'Your palm has 5 long bones.', 'More than half of your bones are in your hands and feet.', 'Babies have more bones than adults. Some join together as they grow.', 'Your smallest bone is inside your ear.'],
     minutes: '{n} min', goal: 'Goal!', hit: 'You got hit!', jump: 'Jump', duck: 'Duck', goRight: 'Go right', goLeft: 'Go left', punch: 'Punch', kick: 'Kick',
     pullCorner: 'Grab the red corner and pull to find the right area', withAdult: 'Play with a grown-up', makeArea: 'Make the area {n} squares', area: 'Area {n}', edge: 'Perimeter {n}', sameEdge: 'Same perimeter, different area!',
     modes: 'How shall we play?', version: 'Version: {name}', film: 'Play and film it', filmEnd: 'Finish and share video', bothHands: 'Show both hands to hold the instrument', otherHand: 'Show your other hand too', tuneDone: 'Bravo, play it again if you like', perfect: 'Perfect', good: 'Good',
@@ -107,6 +111,7 @@ export default {
     alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
     versions: {
       train: { renk: 'Colours: 4 and up', sekil: 'Shapes', ikisi: 'Colour and shape', sayi: 'Numbers: 6 and up' },
+      xray: { serbest: 'Free play: fun for everyone', gorev: 'Tasks: 90 seconds' },
       hours: { tam: 'Full hours: 6 and up', bucuk: 'Half and quarter', dakika: 'Five minutes', sonra: 'How much later?' },
       pizza: { kolay: 'Easy: 7 and up', denk: 'Equal fractions', topla: 'Adding', karisik: 'Mixed slices' },
       scale: { kolay: 'Easy: 7 and up', gizli: 'Secret weight', iki: 'Both pans', zor: 'Hard' },
@@ -370,6 +375,12 @@ export default {
       steps: ['Choose the version that suits you.', 'Grab a slice with your fingers and open your hand above the plate. Without a camera, drag it or tap the slice once.', 'When the plate is ready, ring the bell. With the camera, hold your finger over the bell for a moment.', 'If the order is right, the next one comes. There are eight orders.'],
       tips: ['The bottom number says how many equal parts the pizza has, the top number says how many are wanted.', 'Think first, then ring: getting it right the first time gives three points.', 'Too much? Take a slice back off the plate.', 'If you are stuck, the question mark shows how far the plate should be filled, but it costs points.'],
     },
+    xray: {
+      name: 'X-ray lens', how: 'Pinch, pull a window open and see the bones',
+      about: 'Pinch two fingers together in the air and pull: a magic window opens in front of you. Hands inside it turn into laughing bones and faces into cheerful skulls. Open your mouth and the skull opens its mouth too. Bring your mum, dad, brother or sister: up to four people can play at once. The bones are drawn, this is not a real X-ray.',
+      steps: ['Stand in front of the camera together so that your faces and hands can be seen.', 'Pinch your thumb and index finger, pull your hand diagonally, then open your fingers. The window stays in the air.', 'Play as long as you like in free play, or fit what the text asks for into the window in the task version.'],
+      tips: ['Pinch a corner to resize the window, or an edge to move it.', 'Make the window very small to close it.', 'One of you opens the window and the others step in: can two heads fit in one window?', 'Without a camera, drag a window over the cartoon family with your finger or mouse.'],
+    },
     hours: {
       name: 'Set the clock', how: 'Turn the hands to the time on the card',
       about: 'Read the time on the card, then grab the hands of the big clock and turn them there. The short red hand shows the hours. The long blue hand shows the minutes. When the minute hand turns, the hour hand slowly moves along, just like on a real clock. In the hardest version you add minutes to the time or take them away.',
@@ -433,11 +444,11 @@ export default {
     privacy: {
       title: 'Privacy', description: 'What happens to your camera picture, which data is processed and how to use your rights.',
       html: `<p>Last updated: {updated}</p>
-<p><strong>In short:</strong> your camera picture, your hand and body points, your voice and the videos you record do not leave your device. There are no accounts, and we don’t ask for your name or email address.</p>
+<p><strong>In short:</strong> your camera picture, your hand, body and face points, your voice and the videos you record do not leave your device. There are no accounts, and we don’t ask for your name or email address.</p>
 <h2>Who runs this site</h2>
 <p>Data controller: {owner}. Contact: {email}. The full address is on the <a href="/impressum/">legal notice</a> page.</p>
 <h2>Camera and motion tracking</h2>
-<p>The camera opens only when you start a game and give permission, and it closes when you leave the game. From the picture, 21 points on your hand, or 33 points on your body in whole-body games, are found and used in the game. This happens inside your browser. The picture and the points are not stored, not sent to us or anyone else, and not used for identification or face recognition.</p>
+<p>The camera opens only when you start a game and give permission, and it closes when you leave the game. From the picture, 21 points on your hand, or 33 points on your body in whole-body games, are found and used in the game. In the X-ray lens game, 478 points on the faces in the picture, such as the eyes, mouth and chin, are found too. They are used only to place the cartoon skull. This happens inside your browser. The picture and the points are not stored, not sent to us or anyone else, and not used for identification or face recognition.</p>
 <h2>Microphone and videos</h2>
 <p>The microphone is requested only when you start recording a video. The video is created on your device. Saving or sharing it is your choice. If you share it, the video does not pass through us: you give it to the app or site you chose. From then on, their privacy rules apply.</p>
 <h2>Language of the site</h2>

@@ -75,6 +75,7 @@ export default {
       beam: 'Sol yarı soldaki denizaltıyı, sağ yarı sağdakini oynatır',
       scale: 'Ağırlığı sürükle, sağ kefeye bırak',
       pizza: 'Dilimleri tabağa taşı, sonra zile dokun',
+      xray: 'Parmağını sürükle, pencereyi ailenin üstünde aç',
       hours: 'Kolun topuzunu tut, doğru sayıya çevir',
       train: 'Eksik parçayı boş vagona taşı',
       simon: 'Yanan renklere aynı sırayla dokun',
@@ -102,6 +103,9 @@ export default {
     rpsCount: ['Taş', 'Kağıt', 'Makas', 'Göster!'], rpsResult: ['Berabere', 'Kazandın!', 'Kaybettin'], rpsHand: 'Elini göster', you: 'Sen', computer: 'Bilgisayar',
     bodyLost: 'Seni göremiyorum, ekrana dön', bodyFront: 'Kameranın karşısına geç', bodyFeet: 'Geri çekil, ayakların görünsün', bodyHead: 'Geri çekil, başın görünsün', bodyRight: 'Biraz sağa gel', bodyLeft: 'Biraz sola gel', bodyNear: 'Biraz yaklaş', bodyGood: 'Harika, öyle kal',
     robots: 'Robotları yakala!',
+    xrayParts: ['Başparmak', 'İşaret parmağı', 'Orta parmak', 'Yüzük parmağı', 'Serçe parmak', 'Bilek', 'Avuç'], xrayOnly: 'Pencerede yalnız bu görünsün: {part}', xrayHa: 'Ha ha ha!', xrayNote: 'Bu bir çizim, gerçek röntgen değil',
+    xrayTasks: { el: 'Bütün bir eli pencereye sığdır', kafa: 'Bir kafayı pencereye sığdır', gozler: 'Yalnız gözler görünsün, ağız dışarıda kalsın', disler: 'Yalnız dişler görünsün, gözler dışarıda kalsın', agiz: 'Pencerenin içinde ağzını kocaman aç', elkafa: 'Bir kafa ve bir el aynı pencerede olsun', kafalar: 'İki kafa tek pencereye sığsın', gulus: 'Herkes pencerede ağzını kocaman açsın' },
+    xrayFacts: ['Bir elinde 27 kemik var.', 'Başparmağında 2, öbür parmaklarında 3 kemik var.', 'Bileğinde 8 küçük kemik var.', 'Avucunun içinde 5 uzun kemik var.', 'Kemiklerinin yarısından fazlası ellerinde ve ayaklarındadır.', 'Bebeklerin kemikleri büyüklerden fazladır. Büyürken bazıları birleşir.', 'En küçük kemiğin kulağının içindedir.'],
     minutes: '{n} dk', goal: 'Gol!', hit: 'Çarptın!', jump: 'Zıpla', duck: 'Eğil', goRight: 'Sağa geç', goLeft: 'Sola geç', punch: 'Yumruk', kick: 'Tekme',
     pullCorner: 'Kırmızı köşeyi tut ve çek, istenen alanı bul', withAdult: 'Bir büyüğünle oyna', makeArea: 'Alanı {n} kare yap', area: 'Alan {n}', edge: 'Çevre {n}', sameEdge: 'Çevre aynı, alan farklı!',
     modes: 'Nasıl oynayalım?', version: 'Sürüm: {name}', film: 'Videoya çekerek oyna', filmEnd: 'Videoyu bitir ve paylaş', bothHands: 'İki elini göster, çalgıyı tut', otherHand: 'Öbür elini de göster', tuneDone: 'Bravo, baştan çalabilirsin', perfect: 'Harika', good: 'Güzel',
@@ -109,6 +113,7 @@ export default {
     alphabet: 'ABCÇDEFGĞHIİJKLMNOÖPRSŞTUÜVYZ',
     versions: {
       train: { renk: 'Renkler: 4 yaş üstü', sekil: 'Şekiller', ikisi: 'Renk ve şekil', sayi: 'Sayılar: 6 yaş üstü' },
+      xray: { serbest: 'Serbest: ailece eğlen', gorev: 'Görevli: 90 saniye' },
       hours: { tam: 'Tam saatler: 6 yaş üstü', bucuk: 'Buçuk ve çeyrek', dakika: 'Beşer dakika', sonra: 'Kaç dakika sonra?' },
       pizza: { kolay: 'Kolay: 7 yaş üstü', denk: 'Denk kesirler', topla: 'Toplama', karisik: 'Karışık dilimler' },
       scale: { kolay: 'Kolay: 7 yaş üstü', gizli: 'Gizli ağırlık', iki: 'İki kefe', zor: 'Zor' },
@@ -372,6 +377,12 @@ export default {
       steps: ['Sana uygun sürümü seç.', 'Dilimi parmaklarınla tut, tabağın üstünde elini aç. Kamerasız oynarken sürükle ya da dilime bir kez dokun.', 'Tabak tamam olunca zile bas. Kamerada parmağını zilin üstünde biraz tut.', 'Sipariş doğruysa sıradaki gelir. Sekiz sipariş var.'],
       tips: ['Alttaki sayı pizzanın kaç eş parçaya bölündüğünü, üstteki kaç parça istendiğini söyler.', 'Önce düşün, sonra zile bas: ilk denemede bilmek üç puan verir.', 'Fazla koyduysan dilimi tabaktan geri al.', 'Takılırsan soru işareti tabağın nereye kadar dolacağını gösterir, ama puanı azaltır.'],
     },
+    xray: {
+      name: 'Röntgen merceği', how: 'Parmaklarını birleştir, çek, pencereden kemiklere bak',
+      about: 'İki parmağını havada birleştirip çek: önünde sihirli bir pencere açılır. Pencereye giren eller gülen kemiklere, yüzler neşeli bir kafatasına dönüşür. Ağzını açarsan o da açar. Annen, baban, kardeşin de yanına gelsin: aynı anda dört kişi oynayabilir. Kemikler çizimdir, gerçek röntgen değildir.',
+      steps: ['Ailece kameranın karşısına geçin, yüzünüz ve elleriniz görünsün.', 'Başparmağınla işaret parmağını birleştir, elini çapraz çek, sonra parmaklarını aç. Pencere havada kalır.', 'Serbest sürümde istediğin kadar eğlen, görevli sürümde yazıda isteneni pencereye sığdır.'],
+      tips: ['Pencereyi köşesinden tutup büyütebilir, kenarından tutup taşıyabilirsin.', 'Pencereyi iyice küçültürsen kapanır.', 'Pencereyi biri açsın, öbürleri içine girsin: iki kafa bir pencereye sığar mı?', 'Kamerasız oynarken parmağınla ya da fareyle çizgi ailenin üstünde pencere aç.'],
+    },
     hours: {
       name: 'Saati kur', how: 'Akrep ve yelkovanı karttaki saate getir',
       about: 'Karttaki saati oku, büyük saatin kollarını tutup oraya çevir. Kısa kırmızı kol akrep, saati gösterir. Uzun mavi kol yelkovan, dakikayı gösterir. Yelkovan dönünce akrep de gerçek saatteki gibi yavaşça ilerler. En zor sürümde saatin üstüne dakika ekler ya da ondan dakika çıkarırsın.',
@@ -436,11 +447,11 @@ export default {
     privacy: {
       title: 'Gizlilik', description: 'Kamera görüntüsüne ne olur, hangi veriler işlenir, haklarını nasıl kullanırsın.',
       html: `<p>Son güncelleme: {updated}</p>
-<p><strong>Kısaca:</strong> kamera görüntün, el ve vücut noktaların, sesin ve çektiğin videolar cihazından çıkmaz. Üyelik yok, senden ad ya da e-posta istemeyiz.</p>
+<p><strong>Kısaca:</strong> kamera görüntün, el, vücut ve yüz noktaların, sesin ve çektiğin videolar cihazından çıkmaz. Üyelik yok, senden ad ya da e-posta istemeyiz.</p>
 <h2>Siteyi kim işletiyor</h2>
 <p>Veri sorumlusu: {owner}. İletişim: {email}. Açık adres <a href="/impressum/">Impressum</a> sayfasında.</p>
 <h2>Kamera ve hareket takibi</h2>
-<p>Kamera yalnızca sen oyunu başlatınca ve izin verince açılır, oyundan çıkınca kapanır. Görüntüden elinin 21 noktası, vücut oyunlarında vücudunun 33 noktası bulunur ve oyunda kullanılır. Bu işlem tarayıcının içinde yapılır. Görüntü ve noktalar kaydedilmez, bize ya da başkasına gönderilmez, kimlik tespiti ve yüz tanıma için kullanılmaz.</p>
+<p>Kamera yalnızca sen oyunu başlatınca ve izin verince açılır, oyundan çıkınca kapanır. Görüntüden elinin 21 noktası, vücut oyunlarında vücudunun 33 noktası bulunur ve oyunda kullanılır. Röntgen merceği oyununda kameradaki yüzlerin de göz, ağız ve çene gibi 478 noktası bulunur; bunlarla yalnızca çizgi kafatası yerleştirilir. Bu işlem tarayıcının içinde yapılır. Görüntü ve noktalar kaydedilmez, bize ya da başkasına gönderilmez, kimlik tespiti ve yüz tanıma için kullanılmaz.</p>
 <h2>Mikrofon ve videolar</h2>
 <p>Mikrofon yalnızca video kaydı başlatınca istenir. Çekilen video cihazında oluşur. Onu kaydetmek ya da paylaşmak senin seçimindir. Paylaşırsan video bizden geçmez, seçtiğin uygulamaya ya da siteye sen verirsin. O andan sonra onların gizlilik kuralları geçerlidir.</p>
 <h2>Sitenin dili</h2>

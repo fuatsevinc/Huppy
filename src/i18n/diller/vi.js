@@ -73,6 +73,7 @@ export default {
       beam: 'Nửa trái điều khiển tàu bên trái, nửa phải điều khiển tàu bên phải',
       scale: 'Kéo quả cân thả vào đĩa bên phải',
       pizza: 'Chuyển miếng bánh vào đĩa rồi chạm vào chuông',
+      xray: 'Kéo ngón tay để mở cửa sổ lên gia đình',
       hours: 'Nắm núm ở đầu kim và xoay đến đúng số',
       train: 'Chuyển mảnh còn thiếu vào toa trống',
       simon: 'Chạm vào các màu theo đúng thứ tự',
@@ -100,6 +101,9 @@ export default {
     rpsCount: ['Búa', 'Bao', 'Kéo', 'Ra tay!'], rpsResult: ['Hòa', 'Bạn thắng!', 'Bạn thua'], rpsHand: 'Đưa tay ra', you: 'Bạn', computer: 'Máy tính',
     bodyLost: 'Không thấy bạn, hãy quay lại', bodyFront: 'Đứng trước camera', bodyFeet: 'Lùi lại để thấy bàn chân', bodyHead: 'Lùi lại để thấy đầu', bodyRight: 'Sang phải một chút', bodyLeft: 'Sang trái một chút', bodyNear: 'Lại gần một chút', bodyGood: 'Tốt lắm, đứng yên đó',
     robots: 'Bắt robot nào!',
+    xrayParts: ['Ngón cái', 'Ngón trỏ', 'Ngón giữa', 'Ngón áp út', 'Ngón út', 'Cổ tay', 'Lòng bàn tay'], xrayOnly: 'Chỉ để thấy phần này trong cửa sổ: {part}', xrayHa: 'Ha ha ha!', xrayNote: 'Đây là hình vẽ, không phải ảnh X-quang thật',
+    xrayTasks: { el: 'Đưa cả bàn tay vào cửa sổ', kafa: 'Đưa một cái đầu vào cửa sổ', gozler: 'Chỉ để thấy mắt, miệng ở ngoài', disler: 'Chỉ để thấy răng, mắt ở ngoài', agiz: 'Há miệng thật to trong cửa sổ', elkafa: 'Một cái đầu và một bàn tay trong cùng cửa sổ', kafalar: 'Hai cái đầu trong một cửa sổ', gulus: 'Mọi người cùng há miệng thật to trong cửa sổ' },
+    xrayFacts: ['Mỗi bàn tay của bạn có 27 xương.', 'Ngón cái có 2 xương, mỗi ngón khác có 3 xương.', 'Cổ tay của bạn có 8 xương nhỏ.', 'Lòng bàn tay của bạn có 5 xương dài.', 'Hơn một nửa số xương của bạn nằm ở bàn tay và bàn chân.', 'Em bé có nhiều xương hơn người lớn. Khi lớn lên, một số xương dính liền lại.', 'Xương nhỏ nhất của bạn nằm trong tai.'],
     minutes: '{n} phút', goal: 'Vào rồi!', hit: 'Bạn bị trúng rồi!', jump: 'Nhảy', duck: 'Cúi xuống', goRight: 'Sang phải', goLeft: 'Sang trái', punch: 'Đấm', kick: 'Đá',
     pullCorner: 'Nắm góc đỏ và kéo để tìm diện tích đúng', withAdult: 'Chơi cùng người lớn', makeArea: 'Tạo diện tích {n} ô', area: 'Diện tích {n}', edge: 'Chu vi {n}', sameEdge: 'Cùng chu vi, khác diện tích!',
     modes: 'Chơi thế nào đây?', version: 'Phiên bản: {name}', film: 'Chơi và quay video', filmEnd: 'Kết thúc và chia sẻ video', bothHands: 'Đưa cả hai tay ra để cầm nhạc cụ', otherHand: 'Đưa cả tay kia ra nữa', tuneDone: 'Hoan hô, chơi lại nếu bạn muốn', perfect: 'Hoàn hảo', good: 'Tốt',
@@ -107,6 +111,7 @@ export default {
     alphabet: 'AĂÂBCDĐEÊGHIKLMNOÔƠPQRSTUƯVXY',
     versions: {
       train: { renk: 'Màu sắc: từ 4 tuổi', sekil: 'Hình dạng', ikisi: 'Màu và hình', sayi: 'Số: từ 6 tuổi' },
+      xray: { serbest: 'Tự do: cả nhà cùng vui', gorev: 'Nhiệm vụ: 90 giây' },
       hours: { tam: 'Giờ đúng: từ 6 tuổi', bucuk: 'Giờ rưỡi và 15 phút', dakika: 'Từng năm phút', sonra: 'Bao lâu sau?' },
       pizza: { kolay: 'Dễ: từ 7 tuổi', denk: 'Phân số bằng nhau', topla: 'Phép cộng', karisik: 'Miếng to nhỏ' },
       scale: { kolay: 'Dễ: từ 7 tuổi', gizli: 'Cân nặng bí mật', iki: 'Hai đĩa cân', zor: 'Khó' },
@@ -370,6 +375,12 @@ export default {
       steps: ['Chọn kiểu chơi hợp với bạn.', 'Dùng ngón tay nắm một miếng rồi mở tay phía trên đĩa. Khi không dùng camera, hãy kéo hoặc chạm vào miếng bánh một lần.', 'Khi đĩa đã đủ, hãy bấm chuông. Với camera, giữ ngón tay trên chuông một lát.', 'Nếu đúng, đơn tiếp theo sẽ đến. Có tám đơn.'],
       tips: ['Số ở dưới cho biết bánh được chia thành mấy phần bằng nhau, số ở trên cho biết cần mấy phần.', 'Hãy nghĩ trước rồi mới bấm: đúng ngay lần đầu được ba điểm.', 'Nhiều quá? Lấy bớt một miếng khỏi đĩa.', 'Nếu bí, dấu hỏi sẽ chỉ đĩa cần đầy đến đâu, nhưng bạn bị bớt điểm.'],
     },
+    xray: {
+      name: 'Kính X-quang', how: 'Chụm ngón tay, kéo mở cửa sổ và xem xương',
+      about: 'Chụm hai ngón tay trong không trung rồi kéo: một cửa sổ kỳ diệu mở ra trước mặt bạn. Trong cửa sổ, bàn tay biến thành những khúc xương biết cười, còn khuôn mặt thành đầu lâu vui nhộn. Bạn há miệng thì đầu lâu cũng há miệng. Hãy rủ bố mẹ, anh chị em: bốn người có thể chơi cùng lúc. Xương chỉ là hình vẽ, không phải ảnh X-quang thật.',
+      steps: ['Cả nhà đứng trước camera sao cho thấy rõ mặt và tay.', 'Chụm ngón cái và ngón trỏ, kéo tay theo đường chéo rồi mở ngón tay ra. Cửa sổ sẽ ở lại trong không trung.', 'Ở chế độ tự do, hãy chơi thoải mái. Ở chế độ nhiệm vụ, hãy đưa vào cửa sổ đúng thứ được yêu cầu.'],
+      tips: ['Nắm góc để đổi kích thước cửa sổ, nắm cạnh để di chuyển.', 'Thu cửa sổ thật nhỏ để đóng lại.', 'Một người mở cửa sổ, những người khác bước vào: hai cái đầu có vừa một cửa sổ không?', 'Khi chơi không cần camera, hãy dùng ngón tay hoặc chuột kéo cửa sổ lên gia đình hoạt hình.'],
+    },
     hours: {
       name: 'Chỉnh đồng hồ', how: 'Xoay kim đến đúng giờ trên thẻ',
       about: 'Hãy đọc giờ trên thẻ rồi xoay kim của chiếc đồng hồ lớn đến giờ đó. Kim ngắn màu đỏ chỉ giờ, kim dài màu xanh chỉ phút. Khi kim phút quay, kim giờ cũng từ từ di chuyển như đồng hồ thật. Ở kiểu khó nhất, bạn cộng thêm hoặc bớt đi số phút.',
@@ -433,11 +444,11 @@ export default {
     privacy: {
       title: 'Quyền riêng tư', description: 'Hình ảnh camera được xử lý ra sao, dữ liệu nào được xử lý và cách thực hiện quyền của bạn.',
       html: `<p>Cập nhật lần cuối: {updated}</p>
-<p><strong>Tóm tắt:</strong> hình ảnh camera, các điểm trên tay và cơ thể, giọng nói và video bạn quay không rời khỏi thiết bị của bạn. Trang không có tài khoản, và chúng tôi không hỏi tên hay địa chỉ email của bạn.</p>
+<p><strong>Tóm tắt:</strong> hình ảnh camera, các điểm trên tay, cơ thể và khuôn mặt, giọng nói và video bạn quay không rời khỏi thiết bị của bạn. Trang không có tài khoản, và chúng tôi không hỏi tên hay địa chỉ email của bạn.</p>
 <h2>Ai vận hành trang này</h2>
 <p>Bên chịu trách nhiệm về dữ liệu: {owner}. Liên hệ: {email}. Địa chỉ đầy đủ nằm ở trang <a href="/impressum/">thông tin pháp lý</a>.</p>
 <h2>Camera và theo dõi chuyển động</h2>
-<p>Camera chỉ mở khi bạn bắt đầu một trò chơi và cấp quyền, và đóng lại khi bạn thoát trò chơi. Từ hình ảnh, hệ thống tìm 21 điểm trên bàn tay, hoặc 33 điểm trên cơ thể ở các trò chơi toàn thân, để dùng trong trò chơi. Việc này diễn ra trong trình duyệt của bạn. Hình ảnh và các điểm không được lưu, không gửi cho chúng tôi hay bất kỳ ai khác, và không dùng để nhận dạng hay nhận diện khuôn mặt.</p>
+<p>Camera chỉ mở khi bạn bắt đầu một trò chơi và cấp quyền, và đóng lại khi bạn thoát trò chơi. Từ hình ảnh, hệ thống tìm 21 điểm trên bàn tay, hoặc 33 điểm trên cơ thể ở các trò chơi toàn thân, để dùng trong trò chơi. Trong trò chơi Kính X-quang, hệ thống cũng tìm 478 điểm trên các khuôn mặt, như mắt, miệng và cằm. Các điểm này chỉ dùng để đặt hình đầu lâu hoạt hình. Việc này diễn ra trong trình duyệt của bạn. Hình ảnh và các điểm không được lưu, không gửi cho chúng tôi hay bất kỳ ai khác, và không dùng để nhận dạng hay nhận diện khuôn mặt.</p>
 <h2>Micro và video</h2>
 <p>Micro chỉ được yêu cầu khi bạn bắt đầu quay video. Video được tạo trên thiết bị của bạn. Lưu hay chia sẻ là do bạn chọn. Nếu bạn chia sẻ, video không đi qua chúng tôi: bạn đưa nó cho ứng dụng hoặc trang bạn đã chọn. Từ lúc đó, quy định về quyền riêng tư của họ được áp dụng.</p>
 <h2>Ngôn ngữ của trang</h2>

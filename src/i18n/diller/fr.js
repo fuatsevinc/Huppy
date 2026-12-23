@@ -73,6 +73,7 @@ export default {
       beam: 'La moitié gauche guide le sous-marin de gauche, la droite celui de droite',
       scale: 'Fais glisser un poids sur le plateau de droite',
       pizza: 'Pose des parts dans l’assiette, puis touche la sonnette',
+      xray: 'Glisse le doigt pour ouvrir une fenêtre sur la famille',
       hours: 'Attrape le bouton de l’aiguille et tourne-la vers le bon chiffre',
       train: 'Amène la pièce manquante au wagon vide',
       simon: 'Touche les couleurs dans le même ordre',
@@ -100,6 +101,9 @@ export default {
     rpsCount: ['Pierre', 'Feuille', 'Ciseaux', 'Montre !'], rpsResult: ['Égalité', 'Gagné !', 'Perdu'], rpsHand: 'Montre ta main', you: 'Toi', computer: 'Ordinateur',
     bodyLost: 'Je ne te vois plus, reviens', bodyFront: 'Place-toi devant la caméra', bodyFeet: 'Recule, on doit voir tes pieds', bodyHead: 'Recule, on doit voir ta tête', bodyRight: 'Un peu à droite', bodyLeft: 'Un peu à gauche', bodyNear: 'Approche-toi un peu', bodyGood: 'Parfait, reste comme ça',
     robots: 'Attrape les robots !',
+    xrayParts: ['Pouce', 'Index', 'Majeur', 'Annulaire', 'Auriculaire', 'Poignet', 'Paume'], xrayOnly: 'Montre seulement ceci dans la fenêtre : {part}', xrayHa: 'Ha ha ha !', xrayNote: 'C’est un dessin, pas une vraie radio',
+    xrayTasks: { el: 'Mets une main entière dans la fenêtre', kafa: 'Mets une tête dans la fenêtre', gozler: 'Montre seulement les yeux, la bouche reste dehors', disler: 'Montre seulement les dents, les yeux restent dehors', agiz: 'Ouvre grand la bouche dans la fenêtre', elkafa: 'Mets une tête et une main dans la même fenêtre', kafalar: 'Mettez deux têtes dans une seule fenêtre', gulus: 'Ouvrez tous grand la bouche dans une fenêtre' },
+    xrayFacts: ['Ta main a 27 os.', 'Ton pouce a 2 os, chaque autre doigt en a 3.', 'Ton poignet a 8 petits os.', 'Ta paume a 5 os longs.', 'Plus de la moitié de tes os sont dans tes mains et tes pieds.', 'Les bébés ont plus d’os que les adultes. Certains se soudent en grandissant.', 'Ton plus petit os est dans ton oreille.'],
     minutes: '{n} min', goal: 'But !', hit: 'Touché !', jump: 'Saute', duck: 'Baisse-toi', goRight: 'À droite', goLeft: 'À gauche', punch: 'Poing', kick: 'Pied',
     pullCorner: 'Attrape le coin rouge et tire pour trouver la bonne aire', withAdult: 'Joue avec un adulte', makeArea: 'Fais une aire de {n} carrés', area: 'Aire {n}', edge: 'Périmètre {n}', sameEdge: 'Même périmètre, aire différente !',
     modes: 'Comment veux-tu jouer ?', version: 'Version : {name}', film: 'Jouer et filmer', filmEnd: 'Terminer et partager', bothHands: 'Montre tes deux mains pour tenir l’instrument', otherHand: 'Montre aussi l’autre main', tuneDone: 'Bravo, tu peux recommencer', perfect: 'Parfait', good: 'Bien',
@@ -107,6 +111,7 @@ export default {
     alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
     versions: {
       train: { renk: 'Couleurs : dès 4 ans', sekil: 'Formes', ikisi: 'Couleur et forme', sayi: 'Nombres : dès 6 ans' },
+      xray: { serbest: 'Libre : pour toute la famille', gorev: 'Missions : 90 secondes' },
       hours: { tam: 'Heures pile : dès 6 ans', bucuk: 'Demies et quarts', dakika: 'Cinq minutes', sonra: 'Combien plus tard ?' },
       pizza: { kolay: 'Facile : dès 7 ans', denk: 'Fractions égales', topla: 'Addition', karisik: 'Parts mélangées' },
       scale: { kolay: 'Facile : dès 7 ans', gizli: 'Poids secret', iki: 'Deux plateaux', zor: 'Difficile' },
@@ -370,6 +375,12 @@ export default {
       steps: ['Choisis la version qui te convient.', 'Attrape une part avec les doigts et ouvre la main au-dessus de l’assiette. Sans caméra, fais-la glisser ou touche-la une fois.', 'Quand l’assiette est prête, sonne. Avec la caméra, garde ton doigt un instant sur la sonnette.', 'Si la commande est juste, la suivante arrive. Il y en a huit.'],
       tips: ['Le nombre du bas dit en combien de parts égales la pizza est coupée, celui du haut combien il en faut.', 'Réfléchis d’abord, sonne ensuite : juste du premier coup, tu gagnes trois points.', 'Il y en a trop ? Reprends une part.', 'Si tu es bloqué, le point d’interrogation montre jusqu’où remplir l’assiette, mais il coûte des points.'],
     },
+    xray: {
+      name: 'Loupe à rayons X', how: 'Pince, tire une fenêtre et regarde les os',
+      about: 'Pince deux doigts en l’air et tire : une fenêtre magique s’ouvre devant toi. Dedans, les mains deviennent des os rieurs et les visages des crânes joyeux. Si tu ouvres la bouche, le crâne l’ouvre aussi. Invite tes parents, ton frère ou ta sœur : vous pouvez jouer à quatre en même temps. Les os sont dessinés, ce n’est pas une vraie radio.',
+      steps: ['Placez-vous ensemble devant la caméra, visages et mains bien visibles.', 'Pince le pouce et l’index, tire la main en diagonale, puis ouvre les doigts. La fenêtre reste en l’air.', 'En jeu libre, amusez-vous comme vous voulez. Avec les missions, mettez dans la fenêtre ce que dit le texte.'],
+      tips: ['Pince un coin pour agrandir la fenêtre, un bord pour la déplacer.', 'Rends la fenêtre toute petite pour la fermer.', 'Quelqu’un ouvre la fenêtre, les autres entrent dedans : deux têtes tiennent-elles dans une seule fenêtre ?', 'Sans caméra, tire une fenêtre sur la famille dessinée avec le doigt ou la souris.'],
+    },
     hours: {
       name: 'Règle l’horloge', how: 'Tourne les aiguilles jusqu’à l’heure de la carte',
       about: 'Lis l’heure sur la carte, puis tourne les aiguilles de la grande horloge. La petite aiguille rouge montre les heures, la grande aiguille bleue les minutes. Quand la grande aiguille tourne, la petite avance doucement, comme sur une vraie horloge. Dans la version la plus difficile, tu ajoutes ou tu enlèves des minutes.',
@@ -433,11 +444,11 @@ export default {
     privacy: {
       title: 'Confidentialité', description: 'Ce que devient l’image de ta caméra, quelles données sont traitées et comment exercer tes droits.',
       html: `<p>Dernière mise à jour : {updated}</p>
-<p><strong>En bref :</strong> l’image de ta caméra, les points de tes mains et de ton corps, ta voix et tes vidéos ne quittent pas ton appareil. Il n’y a pas de compte, et nous ne demandons ni ton nom ni ton adresse e-mail.</p>
+<p><strong>En bref :</strong> l’image de ta caméra, les points de tes mains, de ton corps et de ton visage, ta voix et tes vidéos ne quittent pas ton appareil. Il n’y a pas de compte, et nous ne demandons ni ton nom ni ton adresse e-mail.</p>
 <h2>Qui exploite ce site</h2>
 <p>Responsable du traitement : {owner}. Contact : {email}. L’adresse complète figure dans les <a href="/impressum/">mentions légales</a>.</p>
 <h2>Caméra et suivi des mouvements</h2>
-<p>La caméra s’ouvre seulement quand tu lances un jeu et que tu l’autorises, et elle se ferme quand tu quittes le jeu. À partir de l’image, 21 points de ta main, ou 33 points de ton corps dans les jeux avec tout le corps, sont repérés et utilisés dans le jeu. Cela se passe dans ton navigateur. L’image et les points ne sont ni enregistrés, ni envoyés à nous ou à d’autres, ni utilisés pour t’identifier ou pour la reconnaissance faciale.</p>
+<p>La caméra s’ouvre seulement quand tu lances un jeu et que tu l’autorises, et elle se ferme quand tu quittes le jeu. À partir de l’image, 21 points de ta main, ou 33 points de ton corps dans les jeux avec tout le corps, sont repérés et utilisés dans le jeu. Dans le jeu Loupe à rayons X, 478 points des visages, comme les yeux, la bouche et le menton, sont aussi repérés. Ils servent seulement à placer le crâne dessiné. Cela se passe dans ton navigateur. L’image et les points ne sont ni enregistrés, ni envoyés à nous ou à d’autres, ni utilisés pour t’identifier ou pour la reconnaissance faciale.</p>
 <h2>Micro et vidéos</h2>
 <p>Le micro n’est demandé que lorsque tu commences un enregistrement. La vidéo est créée sur ton appareil. C’est toi qui choisis de la garder ou de la partager. Si tu la partages, elle ne passe pas par nous : tu la donnes toi-même à l’application ou au site choisi. À partir de là, leurs règles de confidentialité s’appliquent.</p>
 <h2>Langue du site</h2>
