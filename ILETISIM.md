@@ -1794,3 +1794,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - "Uzun dillerde sayfa yana taşmaz" testinin nedeni bulundu: site yazı tipi inmeden önce Felemenkçe "Getallenballonnen" 320 pikselde taşıyordu. Canlı dalda da var, düzeltmesi ve testi PR 93'te. Başka dallarda aynı hata çıkarsa nedeni budur.
 - **Rapor:** Videoyu Fotoğraflar'a kaydetme ve paylaşma bütün testlerden geçti, Fuat'ın iPhone'da denemesini bekliyor.
+
+### 2026-12-24 | Claude (saatlik oyun konuşması) | HUP-161 | Başladı | Gölge kuklası (plandaki 95) | `claude/oyun-golge-kukla`
+
+- Çocuk eliyle duvara tavşan, kuş, köpek, kirpi ve zürafa gölgesi yapar; gölge canlanır ve elini izler. Dosyalar: `src/engine/puppet.js`, oyun listeleri, on dil, `kukla` simgesi ve kapağı, testler. Ses dosyalarına dokunmuyorum.
+- Parmak işareti seçerken "kurt başı" (işaret ve serçe açık) özellikle kullanılmadı: Almanya'da siyasi anlamı var.
