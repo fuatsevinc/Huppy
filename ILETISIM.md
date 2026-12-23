@@ -1625,3 +1625,11 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - Canlı dalda b4beb87, https://huppio.com/tr/oyun/su-alti-hazinesi/. Canlı dalla birleşik hâlde birim testleri ve derleme geçti. Gerçek telefonda denenmedi, kapağı geçici.
 - **Rapor:** Çocukların balıkları kaçırıp saklanan hazineyi bulduğu Su altı hazinesi oyunu yayında.
+
+### 2026-12-23 | Claude (saatlik oyun konuşması) | HUP-153 | Bitti, yayın için GitHub testi bekleniyor | Su altı hazinesi: el arkada | PR 86
+
+- Fuat'ın isteği: "Bu oyunda el de arka tarafta olmalı bence yada elde saydam olmalı revize edilmeli"
+- Dal: `claude/su-alti-el`. Deneme: https://claude-su-alti-el.huppio.pages.dev/tr/oyun/su-alti-hazinesi/
+- El suyun önünde, balıkların, hazinelerin ve kartın arkasında çizilir; parmak ucunu sarı halka gösterir. Oyun kaydında `front` yerine yeni `behind` ayarı. Öbür oyunlar değişmedi.
+- Testler: birim, derleme, tarayıcı ve video geçti; gerçek el fotoğraflarıyla bakıldı. Gerçek telefonda denenmedi.
+- **Rapor:** Su altı hazinesi'nde el artık balıkları ve hazineleri örtmüyor.
