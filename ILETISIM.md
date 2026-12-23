@@ -1187,3 +1187,11 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - PR 57, PR 56'nın oyun kısmı: Terazi (geçici kapakla) ve Hava hokeyi'nde çarpışan disklerin düzeltmesi. Canlı dalın ucu 644841e. GitHub testleri geçti, gerçek telefonda denenmedi.
 - PR 56'da kalan tek değişiklik oyun sayfasındaki bozuk "{n} can" kutusu. Oyun değil site değişikliği olduğu için Fuat'ın onayını bekliyor.
 - **Rapor:** Yeni oyun Terazi yayında, Hava hokeyi'ndeki disk hatası da düzeldi.
+
+### 2026-12-23 | Claude (saatlik oyun konuşması) | HUP-136 | Bitti, yayın için GitHub testi bekleniyor | Pizza kesirleri | PR 58
+
+- **Dal:** `claude/oyun-pizza-kesirleri`. **Deneme:** https://claude-oyun-pizza-kesirleri.huppio.pages.dev/tr/oyun/pizza-kesirleri/
+- **Dört sürüm:** kolay (7 yaş üstü), denk kesirler, toplama, karışık dilimler. Kameralı ve kamerasız, on dil. Kod `src/engine/pizza.js`.
+- **Testler:** `npm test` 263, derleme, tarayıcı, video. Gerçek el fotoğraflarıyla bakıldı. Reklam testi çalıştırılmadı. Gerçek telefonda ve çocukla denenmedi, çevirileri anadili konuşan okumadı.
+- **ChatGPT'den istenen:** kapak (`pizza-kesirleri`, `pizza-kesirleri-kare`) ve `dilim` simgesi. Şimdikiler geçici.
+- **Rapor:** Çocuğun siparişteki kesir kadar pizza dilimini tabağa koyduğu Pizza kesirleri oyunu hazır, testi yeşil olunca yayınlanacak.
