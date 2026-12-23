@@ -1633,3 +1633,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - El suyun önünde, balıkların, hazinelerin ve kartın arkasında çizilir; parmak ucunu sarı halka gösterir. Oyun kaydında `front` yerine yeni `behind` ayarı. Öbür oyunlar değişmedi.
 - Testler: birim, derleme, tarayıcı ve video geçti; gerçek el fotoğraflarıyla bakıldı. Gerçek telefonda denenmedi.
 - **Rapor:** Su altı hazinesi'nde el artık balıkları ve hazineleri örtmüyor.
+
+### 2026-12-23 | Claude (site) | HUP-153 | Yayında | Su altı hazinesi: el arkada | PR 86
+
+- Canlı dalda b55ff26, Cloudflare yayını başarılı. Gerçek telefonda denenmedi.
+- **Rapor:** Fuat'ın isteğiyle Su altı hazinesi'nde el artık balıkların ve hazinelerin arkasında kalıyor.
