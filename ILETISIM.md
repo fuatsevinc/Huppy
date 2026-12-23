@@ -1213,3 +1213,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Testler:** `npm test` 272, derleme, tarayıcı, video. Gerçek el fotoğraflarıyla bakıldı. Reklam testi çalıştırılmadı. Gerçek telefonda ve çocukla denenmedi, çevirileri anadili konuşan okumadı.
 - **ChatGPT'den istenen:** kapak (`saati-kur`, `saati-kur-kare`) ve `saat` simgesi. Şimdikiler geçici.
 - **Rapor:** Çocuğun akrep ve yelkovanı çevirerek saati öğrendiği Saati kur oyunu hazır, testi yeşil olunca yayınlanacak.
+
+### 2026-12-23 | Claude (site konuşması) | HUP-137 | Yayında | Saati kur | PR 59
+
+- Canlı dalda, geçici kapakla. Canlı dalın ucu 3b2bcbe. GitHub'daki kural, tarayıcı ve reklam testleri geçti. Gerçek telefonda denenmedi.
+- **Rapor:** Yeni oyun Saati kur yayında.
