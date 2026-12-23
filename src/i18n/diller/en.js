@@ -73,6 +73,7 @@ export default {
       beam: 'The left half moves the left submarine, the right half the right one',
       scale: 'Drag a weight and drop it on the right pan',
       pizza: 'Move slices to the plate, then tap the bell',
+      sling: 'Hold the robot, pull back, let go',
       xray: 'Drag your finger to open a window over the family',
       hours: 'Grab the knob on a hand and turn it to the right number',
       train: 'Move the missing piece to the empty wagon',
@@ -101,6 +102,7 @@ export default {
     rpsCount: ['Rock', 'Paper', 'Scissors', 'Show!'], rpsResult: ['Draw', 'You win!', 'You lose'], rpsHand: 'Show your hand', you: 'You', computer: 'Computer',
     bodyLost: 'I can’t see you, come back', bodyFront: 'Stand in front of the camera', bodyFeet: 'Step back to show your feet', bodyHead: 'Step back to show your head', bodyRight: 'Move a little to the right', bodyLeft: 'Move a little to the left', bodyNear: 'Come a little closer', bodyGood: 'Great, stay there',
     robots: 'Catch the robots!',
+    slingTips: { ku: 'Pinch again in flight: it splits in three', kr: 'Pinch again in flight: it speeds up', tu: 'Tap in flight: it splits in three', tr: 'Tap in flight: it speeds up' }, slingAgain: 'Try again!',
     xrayParts: ['Thumb', 'Index finger', 'Middle finger', 'Ring finger', 'Little finger', 'Wrist', 'Palm'], xrayOnly: 'Show only this in the window: {part}', xrayHa: 'Ha ha ha!', xrayNote: 'This is a drawing, not a real X-ray',
     xrayTasks: { el: 'Fit a whole hand in the window', kafa: 'Fit a head in the window', gozler: 'Show only the eyes, keep the mouth outside', disler: 'Show only the teeth, keep the eyes outside', agiz: 'Open your mouth wide inside the window', elkafa: 'Put a head and a hand in the same window', kafalar: 'Fit two heads in one window', gulus: 'Everyone, open your mouth wide in a window' },
     xrayFacts: ['Your hand has 27 bones.', 'Your thumb has 2 bones, every other finger has 3.', 'Your wrist has 8 small bones.', 'Your palm has 5 long bones.', 'More than half of your bones are in your hands and feet.', 'Babies have more bones than adults. Some join together as they grow.', 'Your smallest bone is inside your ear.'],
@@ -111,6 +113,7 @@ export default {
     alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
     versions: {
       train: { renk: 'Colours: 4 and up', sekil: 'Shapes', ikisi: 'Colour and shape', sayi: 'Numbers: 6 and up' },
+      sling: { kolay: 'Easy: 5 and up', usta: 'Master: 3 lives' },
       xray: { serbest: 'Free play: fun for everyone', gorev: 'Tasks: 90 seconds' },
       hours: { tam: 'Full hours: 6 and up', bucuk: 'Half and quarter', dakika: 'Five minutes', sonra: 'How much later?' },
       pizza: { kolay: 'Easy: 7 and up', denk: 'Equal fractions', topla: 'Adding', karisik: 'Mixed slices' },
@@ -374,6 +377,12 @@ export default {
       about: 'The robot orders pizza, but writes the order as a fraction. Move that much pizza to the plate and ring the bell. The easy version also shows a picture of the fraction. With equal fractions you make a half from a pizza cut into four or eight. With adding you join two fractions. With mixed slices every slice can be a different size.',
       steps: ['Choose the version that suits you.', 'Grab a slice with your fingers and open your hand above the plate. Without a camera, drag it or tap the slice once.', 'When the plate is ready, ring the bell. With the camera, hold your finger over the bell for a moment.', 'If the order is right, the next one comes. There are eight orders.'],
       tips: ['The bottom number says how many equal parts the pizza has, the top number says how many are wanted.', 'Think first, then ring: getting it right the first time gives three points.', 'Too much? Take a slice back off the plate.', 'If you are stuck, the question mark shows how far the plate should be filled, but it costs points.'],
+    },
+    sling: {
+      name: 'Robot slingshot', how: 'Hold the robot, pull back, open your fingers',
+      about: 'A big slingshot floats in front of you. Hold the robot with your fingers, pull the band back and let go: the robot flies off, knocks over the colourful towers and wakes the sleeping stars. The purple robot splits in three in the air, the orange one suddenly speeds up. The towers are built differently in every level.',
+      steps: ['Move your hand to the robot in the slingshot and pinch your thumb and index finger together, or make a fist.', 'Pull your hand back. The dots show where the robot will fly.', 'Open your fingers to launch the robot. When all the stars are awake, you go to the next level.'],
+      tips: ['The further you pull, the further the robot flies.', 'Lower your hand to make the robot fly upwards.', 'Pinch again while the purple or orange robot is flying to use its power.', 'Every robot you have left gives you 5 points.', 'Without a camera, drag the robot and let go. On a keyboard, aim with the arrows and launch with Enter.'],
     },
     xray: {
       name: 'X-ray lens', how: 'Pinch, pull a window open and see the bones',
