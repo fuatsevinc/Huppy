@@ -33,20 +33,11 @@ assert.ok(saved.size > 1000);
 const inGame = body => `
   const f = document.createElement('iframe'); f.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;border:0;z-index:99'; f.src = '/tr/oyun/balon-patlat/index.html'; document.body.append(f); await new Promise(r => f.onload = r);
   const w = f.contentWindow, d = f.contentDocument, $ = id => d.getElementById(id), wait = ms => new Promise(r => setTimeout(r, ms));
-  const until = async (t, ok) => { for (let i = 0; i < 240; i++) { if (ok()) return; await wait(250); } throw new Error(t + ' olmadı: ' + $('msg').textContent + ' ' + $('smsg').textContent); };
+  const until = async (t, ok) => { for (let i = 0; i < 240; i++) { if (ok()) return; await wait(250); } throw new Error(t + ' olmadı: ' + $('msg').textContent + ' ' + $('smsg').textContent + ' ses ' + w.__app?.sound?.ctx.state); };
   w.huppioApp = window.huppioApp; await wait(500); ${body}`;
-// GECICI teşhis: oyundaki kayıt neden durmuyor?
-const probe = sound => inGame(`
-  const MR = w.MediaRecorder, log = [], t0 = performance.now(), say = (...a) => log.push(Math.round(performance.now() - t0) + ' ' + a.join(' ')); let mr;
-  w.MediaRecorder = class extends MR { static isTypeSupported(t) { return MR.isTypeSupported(t); } constructor(s, o) { super(${sound} ? s : new w.MediaStream(s.getVideoTracks()), o); mr = this; const v = s.getVideoTracks()[0], a = s.getAudioTracks()[0]; say('kur', o.mimeType, JSON.stringify(v.getSettings()), a ? 'ses ' + a.readyState + a.muted : 'sessiz'); for (const e of ['start', 'dataavailable', 'stop', 'error', 'pause']) this.addEventListener(e, q => say(e, q.data?.size ?? q.error ?? '')); } };
-  $('go2').click(); await until('oyun', () => !$('cam').hidden); await wait(1500); const b = d.querySelector('#modes button'); if (b?.offsetParent) b.click(); await wait(3000);
-  say('tuval', $('out')?.width, $('out')?.height, 'boyut', w.__app.W, w.__app.H); let n = 0; const count = () => { n++; w.requestAnimationFrame(count); }; count();
-  $('rec').click(); await wait(5000); say('kare', n, 'durum', mr?.state, 'düğme', $('rec').disabled, $('rec').className); $('rec').click(); say('dur', mr?.state);
-  for (let i = 0; i < 180 && $('done').hidden; i++) await wait(500); say('son', $('done').hidden, mr?.state, n); return JSON.stringify(log);`);
-for (const sound of [false, true]) try { await run('teshis-' + (sound ? 'sesli' : 'sessiz'), probe(sound)); } catch (e) { console.log('teshis', e.message); }
 const game = await run('kamerasiz-oyun', inGame(`
   $('go2').click(); await until('oyun', () => !$('cam').hidden); await wait(1500); const b = d.querySelector('#modes button'); if (b?.offsetParent) b.click(); await wait(4000);
-  const seen = { touch: !!w.__app.touch, W: w.__app.W }; $('rec').click(); await wait(5000); $('rec').click(); await until('kayıt', () => !$('done').hidden);
+  const seen = { touch: !!w.__app.touch, W: w.__app.W }; $('rec').click(); await wait(5000); seen.sound = w.__app.sound?.ctx.state; $('rec').click(); await until('kayıt', () => !$('done').hidden); seen.size = (await (await w.fetch($('play').src)).blob()).size;
   $('save').click(); await until('kaydetme', () => $('smsg').textContent); seen.said = $('smsg').textContent; $('again').click(); await wait(2000); return JSON.stringify(seen);`));
-assert.equal(game.touch, true); assert.ok(game.W > 0); assert.equal(game.said, 'Video indirildi.');
+assert.equal(game.touch, true); assert.ok(game.W > 0); assert.ok(game.size > 10000, 'video boş'); assert.equal(game.said, 'Video indirildi.');
 console.log('iOS denemesi geçti');
