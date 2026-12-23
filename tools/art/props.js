@@ -64,6 +64,9 @@ const waves = () => G(...[['#ff3d5a', 0], ['#ffcb2e', 2.1], ['#19b8e0', 4.2]].ma
 const wires = () => G(...[[-46, -62, '#9b5cff'], [4, -8, '#19b8e0'], [42, 58, '#ff3d5a']].flatMap(([a, b, c]) => [tube([V(-70, a), V(0, (a + b) / 2 + 16, 10), V(70, b)], 5, mat(c, { roughness: .2, clearcoat: 1 })), at(ball(12, mat('#fff'), 32), -70, a), at(ball(12, mat('#fff'), 32), 70, b)]));
 const S = { tilt: Math.PI / 6 };   // davullar ve delikler yukarıdan otuz derece görünür
 // Nesnenin üstüne basılan yazı.
+export const crayon = c => { const m = mat(c, { roughness: .45 }), w = mat('#fff8e6'); return G(lathe([[0, -76], [17, -76], [19, -72], [19, 40], [17, 42], [7, 72], [4, 76], [0, 77]], m), at(lathe([[19.6, -58], [20.4, -56], [20.4, 26], [19.6, 28]], w), 0, 0, 0), at(lathe([[20.6, -10], [21, -9], [21, -1], [20.6, 0]], m), 0, 0, 0)); };
+export const mallet = c => { const m = mat(c, { roughness: .2, clearcoat: 1 }); return G(lathe([[0, -34], [66, -34], [74, -26], [74, -10], [66, 0], [40, 5], [27, 14], [24, 34], [30, 50], [26, 62], [0, 68]], m), at(new THREE.Mesh(new THREE.TorusGeometry(70, 5, 16, 96), mat('#ffffff')), 0, 14, 0, Math.PI / 2)); };
+export const puck = () => G(lathe([[0, -12], [50, -12], [56, -7], [56, 7], [50, 12], [0, 12]], mat('#ffcb2e', { roughness: .25, clearcoat: 1 })), at(new THREE.Mesh(new THREE.TorusGeometry(36, 4, 16, 96), mat('#fff3b8')), 0, -12, 0, Math.PI / 2));
 const text = (t, size, z, color = '#fff', line = '#1c1430') => { const m = new THREE.Mesh(new THREE.PlaneGeometry(200, 100), new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false, toneMapped: false, map: texture(800, 400, x => { x.scale(4, 4); x.font = `800 ${size}px Rubik`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.lineJoin = 'round'; x.lineWidth = size * .2; x.strokeStyle = line; x.strokeText(t, 100, 52); x.fillStyle = color; x.fillText(t, 100, 52); }) })); m.userData.noShadow = true; m.position.z = z; return m; };
 
 // ad: [kuran işlev, çizim ayarı]
@@ -83,6 +86,10 @@ export const PROPS = {
   şekiller: [() => G(at(ball(40, mat('#1fd6cf', { roughness: .2, clearcoat: 1 })), -36, -30, 10, 0, 0, 0, [1, 1, .5]), at(box(68, 68, 30, 9, mat('#ff7a14', { roughness: .2, clearcoat: 1 })), 40, -28, 8, 0, 0, .12), at(slab([[0, -40], [46, 36], [-46, 36]], 26, 7, mat('#b14bff', { roughness: .2, clearcoat: 1 })), 0, 44, 14))],
   köpük: [() => G(at(star(), 0, 4, -10, 0, 0, 0, .55), ball(82, mat('#8fdcff', { transparent: true, opacity: .42, roughness: .04, clearcoat: 1, depthWrite: false }), 64))],
   jöle: [() => blob([egg(V(0, -8, 0), 62, 44, 34), cap(V(-46, 0, 0), V(-48, 40, 0), 17, 13), cap(V(-8, 10, 6), V(-6, 62, 6), 17, 12), cap(V(32, 6, 0), V(34, 34, 0), 16, 13), cap(V(56, 0, 0), V(57, 16, 0), 13, 12)], 16, mat('#46d92c', { roughness: .08, clearcoat: 1 }))],
+  boyama: [() => G(...[['#2467f0', -46, .3], ['#ffd21f', 0, 0], ['#ff3d4f', 46, -.3]].map(([c, x, a], i) => at(crayon(c), x, 8, i * 14 - 10, .15, 0, a, .92)))],
+  hokey: [() => G(at(mallet('#1e7bff'), -14, 14, 0, .62, 0, 0, .92), at(puck(), 42, 60, 60, .62, 0, 0, .62))],
+  üçlü: [() => G(box(156, 156, 14, 22, mat('#ffcb2e')), ...[0, 1, 2, 3, 4, 5, 6, 7, 8].map(i => { const X = (i % 3 - 1) * 47, Y = ((i / 3 | 0) - 1) * 47, c = i % 4 === 0 ? '#1e7bff' : i === 2 || i === 3 ? '#ff3d5a' : null; return at(G(box(41, 41, 6, 9, mat('#fff8e6')), c && at(ball(16, mat(c, { roughness: .2 })), 0, 0, 10, 0, 0, 0, [1, 1, .6])), X, Y, 12); }))],
+  eş: [() => { const card = (c, k, o) => G(box(84, 112, 8, 14, mat(c)), at(box(68, 96, 3, 9, mat(k)), 0, 0, 5), at(G(o), 0, 0, 12)); return G(at(card('#7a4dff', '#9d7dff', at(star(), 0, 0, 0, 0, 0, 0, .3)), -34, 4, 0, 0, 0, -.22), at(card('#fff', '#e9f3ff', at(star(), 0, 0, 0, 0, 0, 0, .36)), 34, 2, 22, 0, 0, .16)); }],
   ördek: [() => { const y = mat('#ffd21f', { roughness: .3 }); return G(blob([egg(V(-6, 30), 62, 40, 44), egg(V(30, -30), 35, 34, 33), cap(V(-46, 20), V(-70, -8), 18, 7)], 12, y), at(ball(1, mat('#f5b800')), -14, 26, 38, 0, 0, -.2, [34, 20, 12]), at(ball(1, mat('#ff7a1a')), 66, -22, 6, 0, 0, 0, [20, 9, 16]), at(ball(7, mat('#1c1430', { roughness: .1 })), 42, -40, 28), at(ball(2.4, mat('#fff')), 44, -43, 34)); }],
   ayı: [() => { const b = mat('#b06a34', { roughness: .8, clearcoat: 0, sheen: 1, sheenColor: '#ffcf9a' }), l = mat('#f3cfa0', { roughness: .8, clearcoat: 0 }), d = mat('#2a1a14', { roughness: .15 }); return G(blob([egg(V(0, 34), 42, 40, 34), egg(V(0, -30), 42, 38, 36), egg(V(-34, -60), 16, 16, 12), egg(V(34, -60), 16, 16, 12), cap(V(-34, 16), V(-58, 36, 14), 15, 14), cap(V(34, 16), V(58, 36, 14), 15, 14), cap(V(-22, 58), V(-36, 68, 26), 18, 18), cap(V(22, 58), V(36, 68, 26), 18, 18)], 9, b), at(ball(1, l), 0, 36, 26, 0, 0, 0, [25, 26, 12]), at(ball(1, l), 0, -20, 30, 0, 0, 0, [19, 15, 13]), at(ball(1, d), 0, -27, 43, 0, 0, 0, [7, 5, 4]), at(ball(5, d), -16, -38, 32), at(ball(5, d), 16, -38, 32), at(ball(1, mat('#ff3d5a')), 0, 6, 34, 0, 0, 0, [16, 7, 7])); }],
   araba: [() => { const r = mat('#ff2f4e', { roughness: .2 }), g = mat('#aee6ff', { roughness: .1 }), k = mat('#2a2738', { roughness: .7 }), y = mat('#ffd21f'); return G(at(box(154, 46, 64, 18, r), 0, 18), at(box(92, 52, 56, 20, r), -4, -22), at(box(32, 26, 6, 7, g), -24, -20, 38), at(box(32, 26, 6, 7, g), 16, -20, 38), at(ball(8, y), 74, 14, 22), ...[-42, 42].flatMap(X => [at(disc(24, 18, k), X, 42, 30, Math.PI / 2), at(disc(11, 6, y), X, 42, 42, Math.PI / 2)])); }],
@@ -90,12 +97,64 @@ export const PROPS = {
   küp: [() => at(G(box(104, 104, 104, 12, mat('#2f8bff')), at(box(82, 82, 4, 8, mat('#fff')), 0, 0, 54), at(text('B', 74, 0), 0, 2, 60), at(box(82, 82, 4, 8, mat('#ffcb2e')), 54, 0, 0, 0, Math.PI / 2), at(box(82, 82, 4, 8, mat('#ff5d7a')), 0, -54, 0, -Math.PI / 2)), 0, 0, 0, .42, -.55, 0)],
   gemi: [() => G(at(slab([[-74, 0], [74, 0], [48, 42], [-48, 42]], 34, 6, mat('#ff5a2a')), 0, 26, 0), at(slab([[-70, 0], [70, 0], [66, 9], [-66, 9]], 38, 4, mat('#fff')), 0, 26, 0), bar(V(-4, 24), V(-4, -72), 4.5, mat('#8a5a30')), at(slab([[0, 0], [0, 78], [56, 78]], 4, 3, mat('#fff')), 6, -64, 0), at(slab([[0, 0], [0, 60], [-44, 60]], 4, 3, mat('#3fc4ff')), -14, -48, 0), at(slab([[0, 0], [26, 8], [0, 16]], 3, 2, mat('#ffcb2e')), -2, -84, 0))],
   harf: [() => G(at(text('A', 150, 0), -8, 4, 40), at(ball(20, mat('#ffcb2e')), 52, 58, 90))],
+  çizgi: [() => { const m = mat('#9dff12', { metalness: .85, roughness: .1, clearcoat: 1, emissive: '#9dff12', emissiveIntensity: .3, envMap: STUDIO, envMapIntensity: .9 }); return G(tube([V(-66, 44), V(-48, -30), V(-20, -52), V(-2, 0), V(14, 46), V(44, 34), V(64, -40)], 13, m), at(ball(13, m), -66, 44), at(ball(13, m), 64, -40), at(ball(21, mat('#ff2fe0', { clearcoat: 1 })), -2, 0, 14)); }],
+  tren: [() => at(engine(), 0, 8, 0, 0, -.35, 0, .36)],
+  saat: [() => at(alarm(300, 0), 0, 6, 0, 0, 0, 0, .33)],
+  dilim: [() => at(pizza([0, 1, 2, 3, 4], 6, 200, 1), 0, 2, 0, 0, 0, 0, .37)],
+  terazi: [() => at(balance(.16, 1), 0, 4, 0, 0, 0, 0, .3)],
+  ışık: [() => G(at(ring(66, 17, mat('#ffcb2e', { roughness: .2, clearcoat: 1, emissive: '#ffb000', emissiveIntensity: .35 })), 0, 0, 0, .1, .35), at(star(), 0, 2, 0, 0, 0, 0, .52))],
+  fark: [() => at(magnifier('yıldız', '#ff3151'), -10, -12, 0, 0, 0, 0, .8)],
+  devre: [() => G(at(bulb(), 0, -16, 10, 0, 0, 0, .92), tube([V(-18, 62, 0), V(-60, 70, 0), V(-74, 30, 0)], 7, mat('#ff3151')), tube([V(18, 62, 0), V(60, 70, 0), V(74, 30, 0)], 7, mat('#1f78ff')))],
+  parmak: [() => hand('three', 0, 60, 132, 0, false, { sleeve: '#7a3cff', z: 0 })],
   sayı: [() => G(balloon('#1f78ff'), at(text('7', 84, 0), 0, -12, 72))],
   atış: [() => G(...[['#ff3151', -40, -34], ['#ff3151', 40, -34], ['#1f78ff', 0, 36]].map(([c, x, y]) => at(balloon(c), x, y, y > 0 ? 30 : 0, 0, 0, 0, .52)))],
   hedef0: [() => target('#e5203a')], hedef1: [() => target('#1f78ff')], çukur: [hole, { tilt: .4 }],
 };
 export function prop(name, scale = 1.6) { const [make, opt = {}] = PROPS[name]; return render(G(make()), 200, 200, { scale, cx: 0, cy: 0, flat: true, ...opt }); }
 // Aynı nesneyi kapak sahnesine koyar; eğik çizilenler sahnede de eğik durur.
+export { ring };
+// Oyuncak tren: sola bakan lokomotif ve üstünde yük taşıyan vagon. Tekerlek altı y = 150.
+const wheels = (xs, z = 62) => { const g = G(); for (const X of xs) for (const s of [-1, 1]) g.add(at(ring(30, 10, mat('#2f2a4a')), X, 118, s * z), at(ball(17, mat('#ffc62e', { clearcoat: 1 })), X, 118, s * z)); return g; };
+export const engine = () => {
+  const teal = mat('#16b9c6', { roughness: .25, clearcoat: 1 }), orange = mat('#ff8a14', { roughness: .28, clearcoat: 1 }), dark = mat('#2f2a4a', { roughness: .4 }), red = mat('#ff3151', { roughness: .28, clearcoat: 1 }), gold = mat('#ffc62e', { roughness: .25, clearcoat: 1 }), glass = mat('#d8f5ff', { roughness: .1, clearcoat: 1 });
+  return G(bar(V(-120, 20, 0), V(40, 20, 0), 62, teal), at(ball(24, gold), -186, 20, 0), at(box(330, 34, 120, 12, dark), -20, 92, 0), at(box(130, 210, 130, 16, orange), 90, -14, 0), at(box(84, 76, 136, 12, glass), 90, -58, 0), at(box(168, 28, 158, 12, red), 90, -128, 0), bar(V(-110, -40, 0), V(-110, -100, 0), 20, dark), at(ring(24, 9, gold), -110, -112, 0, TAU / 4), at(ball(20, gold), -40, -48, 0), wheels([-120, -40, 90]));
+};
+export const wagon = (c, load) => G(at(box(190, 70, 120, 14, mat(c, { roughness: .28, clearcoat: 1 })), 0, 70, 0), at(box(214, 20, 134, 8, mat('#2f2a4a', { roughness: .4 })), 0, 104, 0), at(load, 0, 8, 0), wheels([-56, 56]), bar(V(-130, 104, 0), V(-100, 104, 0), 8, mat('#2f2a4a')));
+// Çalar saat: hour ve minute kolların açısını verir (dakika olarak on ikiden bu yana).
+export const alarm = (time = 600, z = 0) => {
+  const shell = mat('#16b9c6', { roughness: .25, clearcoat: 1 }), face = mat('#fffdf4', { roughness: .6 }), gold = mat('#ffc62e', { roughness: .22, metalness: .25, clearcoat: 1 }), ink = mat('#1c1430', { roughness: .5 }), hand = (a, len, r, c) => bar(V(-Math.sin(a) * 26, Math.cos(a) * 26, 46), V(Math.sin(a) * len, -Math.cos(a) * len, 46), r, mat(c, { roughness: .25, clearcoat: 1 }));
+  const g = G(at(ring(196, 26, shell), 0, 0, 10), at(ball(190, face), 0, 0, 0)); g.children[1].scale.z = .16;
+  for (const s of [-1, 1]) { const b = at(ball(66, gold), s * 128, -196, 0); b.scale.y = .8; g.add(b, bar(V(s * 100, 170, 0), V(s * 140, 236, 0), 17, gold)); } g.add(bar(V(0, -200, 0), V(0, -262, 0), 9, ink), bar(V(-34, -264, 0), V(34, -264, 0), 15, gold));
+  for (let i = 0; i < 12; i++) { const a = i / 12 * TAU, big = i % 3 === 0; g.add(big ? at(text(String(i || 12), 62, 0, '#1c1430', '#fffdf4'), Math.sin(a) * 138, -Math.cos(a) * 138, 40) : at(ball(8, ink), Math.sin(a) * 148, -Math.cos(a) * 148, 28)); }
+  g.add(hand(time / 720 * TAU, 78, 11, '#ff3151'), hand(time / 60 * TAU, 118, 8, '#1e7bff'), at(ball(18, gold), 0, 0, 50)); return at(g, 0, 0, z);
+};
+// Pizza: list eldeki dilimler, n dilim sayısı. Yüzü öne bakar; out dilimleri ortadan dışa iter.
+export const pizza = (list, n, R = 200, out = 0) => {
+  const w = TAU / n, crust = mat('#d08a3e', { roughness: .7 }), cheese = mat('#ffcf4d', { roughness: .45, clearcoat: .4 }), sauce = mat('#d63a1e', { roughness: .5 }), meat = mat('#c4301c', { roughness: .45, clearcoat: .3 }), leaf = mat('#3f8d2c', { roughness: .5 });
+  const wedge = (r, d, m, z) => { const s = new THREE.Shape(); s.moveTo(0, 0); s.lineTo(Math.cos(-w / 2 + .012) * r, Math.sin(-w / 2 + .012) * r); s.absarc(0, 0, r, -w / 2 + .012, w / 2 - .012, false); s.closePath(); const o = new THREE.Mesh(new THREE.ExtrudeGeometry(s, { depth: d, bevelEnabled: true, bevelSize: 2, bevelThickness: 3, bevelSegments: 3, curveSegments: 40 }), m); o.position.z = z; o.castShadow = o.receiveShadow = true; return o; };
+  return G(...list.map(i => {
+    const a = (i + .5) * w - TAU / 4, g = G(wedge(R, 16, crust, 0), wedge(R * .88, 6, sauce, 14), wedge(R * .84, 8, cheese, 16)), arc = Array.from({ length: 13 }, (_, k) => { const b = (-w / 2 + .03) + (w - .06) * k / 12; return V(Math.cos(b) * R * .95, Math.sin(b) * R * .95, 20); });
+    g.add(tube(arc, R * .07, crust)); for (const [r, b, s] of [[.62, -.22, .1], [.66, .24, .1], [.36, 0, .08]]) { const o = at(ball(R * s, meat), Math.cos(b * w) * R * r, Math.sin(b * w) * R * r, 25); o.scale.z = .25; g.add(o); } for (const [r, b] of [[.5, .02], [.76, .02]]) { const o = at(ball(R * .04, leaf), Math.cos(b * w) * R * r, Math.sin(b * w) * R * r, 27); o.scale.z = .5; g.add(o); }
+    const p = at(g, Math.cos(a) * out * R * .05, Math.sin(a) * out * R * .05, 0); p.rotation.z = a; return p;
+  }));
+};
+// Terazi: ortada ayak, iki yanda asılı kefe. a: kolun eğimi. load: kefeler dolu.
+export const block = (n, c) => G(at(box(70, 64, 56, 10, mat(c, { roughness: .25, clearcoat: 1 })), 0, 10, 0), at(ring(17, 6, mat('#d8d4ea', { metalness: .6, roughness: .3 })), 0, -36, 0), at(text(n, 52, 0), 0, 12, 32));
+export const balance = (a = 0, load = 0) => {
+  const y = mat('#ffcb2e', { roughness: .25, clearcoat: 1 }), w = mat('#8a4b2a', { roughness: .5 }), g = G(bar(V(0, -190, 0), V(0, 200, 0), 13, y), at(box(190, 34, 90, 12, w), 0, 215, 0), at(ball(24, mat('#ff3151')), 0, -190, 20), bar(V(-Math.cos(a) * 200, -190 - Math.sin(a) * 200, 0), V(Math.cos(a) * 200, -190 + Math.sin(a) * 200, 0), 11, y));
+  for (const s of [-1, 1]) { const X = s * Math.cos(a) * 200, Y = -190 + s * Math.sin(a) * 200, m = mat(s < 0 ? '#ff7f96' : '#5b9bff', { roughness: .3 }); g.add(...[-1, 1].map(k => bar(V(X, Y, 0), V(X + k * 92, Y + 190, 0), 3, mat('#5b5676'))), at(lathe([[0, 26], [60, 20], [98, 0], [92, -4], [56, 10], [0, 14]], m), X, Y + 195, 0, .25)); if (load) g.add(s < 0 ? at(ball(46, mat('#ff8a14')), X, Y + 142, 0) : at(block('5', '#1fa84a'), X, Y + 145, 0, 0, 0, 0, 1.15)); }
+  return g;
+};
+// Oyuncak denizaltı: burnu +x yönünde, üstünde saydam kubbe.
+export const submarine = c => { const m = mat(c, { roughness: .25, clearcoat: 1 }), y = mat('#ffcb2e', { roughness: .25 }), glass = mat('#aee6ff', { roughness: .1 }); return G(at(ball(1, m), 0, 24, 0, 0, 0, 0, [92, 50, 50]), at(ball(54, mat('#e6fbff', { transparent: true, opacity: .32, roughness: .03, clearcoat: 1, depthWrite: false })), 0, -36, 0), at(ring(52, 6, y), 0, -4, 0, Math.PI / 2), ...[-42, 4].map(X => G(at(ring(16, 5, y), X, 26, 48), at(ball(15, glass), X, 26, 44, 0, 0, 0, [1, 1, .4]))), at(ball(17, mat('#fff3a8', { emissive: '#ffd040', emissiveIntensity: .8 })), 88, 24, 0), at(box(26, 30, 26, 8, mat('#5b5676')), -92, 24, 0), ...[-1, 1].map(s => at(ball(1, y), -110, 24 + s * 26, 0, 0, 0, 0, [8, 26, 12]))); };
+// Büyüteç: içinde bir oyun resmi durur.
+export const magnifier = (name, c) => G(at(ring(74, 11, mat(c, { roughness: .25, clearcoat: 1 })), 0, 0, 20), at(ball(68, mat('#dff6ff', { transparent: true, opacity: .3, roughness: .04, clearcoat: 1, depthWrite: false })), 0, 0, 20, 0, 0, 0, [1, 1, .25]), at(PROPS[name][0](), 0, 0, 0, 0, 0, 0, .66), bar(V(58, 58, 20), V(112, 112, 20), 15, mat('#ffcb2e', { roughness: .3 })));
+// Yanan ampul: cam, içinde kıvrık tel, altında vidalı metal.
+export function bulb() {
+  const metal = mat('#c9c6dc', { metalness: .75, roughness: .3 }), hot = new THREE.MeshBasicMaterial({ color: '#ff9a1f', toneMapped: false });
+  return G(at(ball(46, mat('#ffe45c', { roughness: .08, emissive: '#ffc21a', emissiveIntensity: .55 })), 0, -14, 0), lathe([[40, 6], [30, -26], [22, -46]], mat('#ffe45c', { roughness: .08, emissive: '#ffc21a', emissiveIntensity: .45 })),
+    tube([V(-14, 22, 44), V(-16, -6, 47), V(-6, 4, 49), V(0, -10, 49), V(6, 4, 49), V(16, -6, 47), V(14, 22, 44)], 2.6, hot), ...[50, 60, 70].map((y, i) => at(ring(20 - i * 1.5, 6, metal), 0, y, 0, Math.PI / 2)), at(ball(1, metal), 0, 62, 0, 0, 0, 0, [19, 18, 19]));
+}
 export const place = (name, x, y, r, rz = 0, z = 40, rx = 0, ry = 0) => { const g = G(PROPS[name][0]()), t = G(g); if (name.startsWith('balon')) g.add(tube([V(0, 84), V(-7, 96), V(6, 112), V(-4, 128)], 1.3, mat('#fff'))); at(g, 0, 0, 0, rx + (PROPS[name][1]?.tilt || 0), ry, 0); return at(t, x, y, z, 0, 0, rz, r / 80); };
 
 // Yuvarlanan toplar: top kendi ekseninde döner, ışık yerinde kalır. Kareler 6 sütun 4 satır, yarıçap karenin %44'ü.

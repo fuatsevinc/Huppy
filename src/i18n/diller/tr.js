@@ -64,11 +64,26 @@ export default {
       quiz: 'Doğru cevabı taşıyan balona dokun',
       trace: 'Noktadan başla, parmağını kaldırmadan çizginin üstünden git',
       seek: 'Karttaki oyuncağı odada bul ve ona dokun',
+      pairs: 'İki kart aç, aynıysa senin olur',
+      row: 'Boş bir kareye dokun, üç taşını yan yana getir',
+      hockey: 'Tokmağını sürükle, diski karşı kaleye at',
+      color: 'Bir renk seç, boyamak istediğin yere dokun',
+      rooms: 'Her renkli odaya bir robot koy',
+      count: 'Nesneleri say, o kadar parmağa dokun',
+      circuit: 'Kabloya dokun, dönsün; ampulü yak',
+      differ: 'Farklı olan yere dokun',
+      beam: 'Sol yarı soldaki denizaltıyı, sağ yarı sağdakini oynatır',
+      scale: 'Ağırlığı sürükle, sağ kefeye bırak',
+      pizza: 'Dilimleri tabağa taşı, sonra zile dokun',
+      xray: 'Parmağını sürükle, pencereyi ailenin üstünde aç',
+      hours: 'Kolun topuzunu tut, doğru sayıya çevir',
+      train: 'Eksik parçayı boş vagona taşı',
       simon: 'Yanan renklere aynı sırayla dokun',
       rps: 'Taşa, kağıda ya da makasa dokun',
       beat: 'Top halkaya gelince halkaya dokun',
       drums: 'Davullara dokun',
       piano: 'Tuşlara dokun, parmağını kaydırarak da çal',
+      sketch: 'Parmağını sürükle ve çiz: yukarısı ince, aşağısı kalın ses',
       wave: 'Parmağını basılı tutup gezdir: yukarısı ince, aşağısı kalın ses',
       kick: 'Top inerken altına dokun, ayağın oraya gider',
       keeper: 'Halkaya dokun, kaleci oraya uzanır',
@@ -87,12 +102,30 @@ export default {
     watch: 'İzle', turn: 'Sıra sende', rewatch: 'Tekrar izle', bravo: 'Bravo!',
     rpsCount: ['Taş', 'Kağıt', 'Makas', 'Göster!'], rpsResult: ['Berabere', 'Kazandın!', 'Kaybettin'], rpsHand: 'Elini göster', you: 'Sen', computer: 'Bilgisayar',
     bodyLost: 'Seni göremiyorum, ekrana dön', bodyFront: 'Kameranın karşısına geç', bodyFeet: 'Geri çekil, ayakların görünsün', bodyHead: 'Geri çekil, başın görünsün', bodyRight: 'Biraz sağa gel', bodyLeft: 'Biraz sola gel', bodyNear: 'Biraz yaklaş', bodyGood: 'Harika, öyle kal',
-    goal: 'Gol!', hit: 'Çarptın!', jump: 'Zıpla', duck: 'Eğil', goRight: 'Sağa geç', goLeft: 'Sola geç', punch: 'Yumruk', kick: 'Tekme',
+    robots: 'Robotları yakala!',
+    xrayParts: ['Başparmak', 'İşaret parmağı', 'Orta parmak', 'Yüzük parmağı', 'Serçe parmak', 'Bilek', 'Avuç'], xrayOnly: 'Pencerede yalnız bu görünsün: {part}', xrayHa: 'Ha ha ha!', xrayNote: 'Bu bir çizim, gerçek röntgen değil',
+    xrayTasks: { el: 'Bütün bir eli pencereye sığdır', kafa: 'Bir kafayı pencereye sığdır', gozler: 'Yalnız gözler görünsün, ağız dışarıda kalsın', disler: 'Yalnız dişler görünsün, gözler dışarıda kalsın', agiz: 'Pencerenin içinde ağzını kocaman aç', elkafa: 'Bir kafa ve bir el aynı pencerede olsun', kafalar: 'İki kafa tek pencereye sığsın', gulus: 'Herkes pencerede ağzını kocaman açsın' },
+    xrayFacts: ['Bir elinde 27 kemik var.', 'Başparmağında 2, öbür parmaklarında 3 kemik var.', 'Bileğinde 8 küçük kemik var.', 'Avucunun içinde 5 uzun kemik var.', 'Kemiklerinin yarısından fazlası ellerinde ve ayaklarındadır.', 'Bebeklerin kemikleri büyüklerden fazladır. Büyürken bazıları birleşir.', 'En küçük kemiğin kulağının içindedir.'],
+    minutes: '{n} dk', goal: 'Gol!', hit: 'Çarptın!', jump: 'Zıpla', duck: 'Eğil', goRight: 'Sağa geç', goLeft: 'Sola geç', punch: 'Yumruk', kick: 'Tekme',
     pullCorner: 'Kırmızı köşeyi tut ve çek, istenen alanı bul', withAdult: 'Bir büyüğünle oyna', makeArea: 'Alanı {n} kare yap', area: 'Alan {n}', edge: 'Çevre {n}', sameEdge: 'Çevre aynı, alan farklı!',
     modes: 'Nasıl oynayalım?', version: 'Sürüm: {name}', film: 'Videoya çekerek oyna', filmEnd: 'Videoyu bitir ve paylaş', bothHands: 'İki elini göster, çalgıyı tut', otherHand: 'Öbür elini de göster', tuneDone: 'Bravo, baştan çalabilirsin', perfect: 'Harika', good: 'Güzel',
     songs: { jingle: 'Jingle Bells', nese: 'Neşeye övgü', yildiz: 'Küçük yıldız', saints: 'When the Saints', elise: 'Für Elise', turk: 'Türk Marşı', cancan: 'Kankan', jacques: 'Frère Jacques' },
     alphabet: 'ABCÇDEFGĞHIİJKLMNOÖPRSŞTUÜVYZ',
     versions: {
+      train: { renk: 'Renkler: 4 yaş üstü', sekil: 'Şekiller', ikisi: 'Renk ve şekil', sayi: 'Sayılar: 6 yaş üstü' },
+      xray: { serbest: 'Serbest: ailece eğlen', gorev: 'Görevli: 90 saniye' },
+      hours: { tam: 'Tam saatler: 6 yaş üstü', bucuk: 'Buçuk ve çeyrek', dakika: 'Beşer dakika', sonra: 'Kaç dakika sonra?' },
+      pizza: { kolay: 'Kolay: 7 yaş üstü', denk: 'Denk kesirler', topla: 'Toplama', karisik: 'Karışık dilimler' },
+      scale: { kolay: 'Kolay: 7 yaş üstü', gizli: 'Gizli ağırlık', iki: 'İki kefe', zor: 'Zor' },
+      beam: { minik: 'Minik: 4–5 yaş', kolay: 'Kolay: 6 yaş üstü', zor: 'Zor', robot: 'Robotla' },
+      differ: { kolay: 'Kolay: 6–7 yaş', orta: 'Orta: 8 yaş üstü', zor: 'Zor', ayna: 'Ayna' },
+      circuit: { kolay: 'Kolay: 6–8 yaş', orta: 'Orta: 9 yaş üstü', zor: 'Zor', usta: 'Usta' },
+      count: { bes: '1’den 5’e: 3–4 yaş', on: '1’den 10’a: 5–6 yaş', topla: 'Toplama', cikar: 'Çıkarma' },
+      rooms: { minik: 'Kolay: 2–4 yaş', kolay: 'Kolay: 5–7 yaş', zor: 'Zor: 7 yaş üstü', usta: 'Usta' },
+      color: { hayvan: 'Hayvanlar', tasit: 'Taşıtlar', doga: 'Doğa', sayi: 'Sayıyla boya' },
+      hockey: { kolay: 'Kolay robot', zor: 'Zor robot', cift: 'İki disk', iki: 'İki kişi' },
+      row: { kolay: 'Kolay robot', zor: 'Zor robot', kayan: 'Kayan taşlar', iki: 'İki kişi' },
+      pairs: { resim: 'Resimler', sayi: 'Sayılar', robot: 'Robota karşı', iki: 'İki kişi' },
       seek: { bul: 'Bul', golge: 'Gölgesinden bul', dolap: 'Dolapları aç', fener: 'El feneri' },
       trace: { yol: 'Yollar', buyuk: 'ABC', kucuk: 'abc', rakam: '123' },
       quiz: { say: 'Say', topla: 'Topla', cikar: 'Çıkar', carp: 'Çarp' },
@@ -188,6 +221,12 @@ export default {
       steps: ['Elini sağa sola götür, sarı raket seni izler.', 'Topu her karşılayışın 1 puan.', 'Top rakibi geçerse 5 puan alırsın.'],
       tips: ['Raketin kenarıyla vurursan top daha açılı gider.', 'Vururken elini kaydır, topa yön verirsin.', 'Her vuruşta top hızlanır, ortaya dönmeyi unutma.'],
     },
+    sketch: {
+      name: 'Müzik çiz', how: 'İki parmağını birleştir, havaya çiz ve çizgini dinle',
+      about: 'Havaya çizdiğin her çizgi müziğe dönüşür. Başparmağınla işaret parmağını birleştirince elinden parlak yeşil bir boru çıkar. Pembe ışık ekranı soldan sağa tarar ve çizgine değdiği yerde ses verir: yukarısı ince, aşağısı kalın. Ezgi durmadan döner, her yeni çizgi ona katılır.',
+      steps: ['Elini kameraya göster. Parmak uçlarında iki küçük kare belirir.', 'Başparmağınla işaret parmağını birleştir ve elini gezdir. Parmaklarını açınca çizgi biter.', 'Pembe ışığı izle ve çizdiğini dinle. Üstüne yeni çizgiler ekle.', 'Baştan başlamak için Temizle düğmesine bas.'],
+      tips: ['Notalar her zaman birbirine uyar, yanlış ses çıkarman zor.', 'Kısa bir dokunuş tek nota olur; sağa doğru noktalar dizersen ritim çıkar.', 'Yatay bir çizgi uzun bir ses, dalgalı bir çizgi ezgi olur.', 'Bir halka çiz: aynı anda iki ses duyarsın.', 'Adını yaz ve nasıl duyulduğunu dinle, sonra videosunu çek.'],
+    },
     sax: {
       name: 'Saksafon', how: 'Saksafonu iki elinle tut, parmaklarını kapatıp tuşlara bas',
       about: 'Üç boyutlu saksafon iki elinin arasında durur, ellerinle birlikte döner ve eğilir. Parmağını kapatınca altındaki tuş iner ve ses çıkar.',
@@ -272,6 +311,90 @@ export default {
       steps: ['Nasıl arayacağını seç: bul, gölgesinden bul, dolapları aç ya da el feneri.', 'Üstteki karta bak, aranan oyuncağı tanı.', 'İşaret parmağını oyuncağın üstünde kısa süre tut. Kamerasız oynarken dokunman yeter, el fenerinde parmağını basılı tut.', '60 saniye dolmadan olabildiğince çok oyuncak bul.'],
       tips: ['Yanlış oyuncağa dokunursan puanın gitmez.', 'Dolapları açarken nerede ne gördüğünü aklında tut, sonra işine yarar.', 'Oda her toplandığında biraz daha kalabalıklaşır.', 'Kamerayla oynarken duvardaki aynada kendini görürsün.'],
     },
+    pairs: {
+      name: 'Eşini bul', how: 'Kapalı kartlardan aynı olan ikisini bul',
+      about: 'Kartlar kapalı durur. Her seferinde iki kart açarsın, aynı çıkarsa eşi bulmuş olursun. Neyin nerede olduğunu aklında tut; tek başına, robota karşı ya da bir arkadaşınla sırayla oyna.',
+      steps: ['Nasıl oynayacağını seç: resimler, sayılar, robota karşı ya da iki kişi.', 'İşaret parmağını bir kartın üstünde kısa süre tut, kart açılır. Kamerasız oynarken dokunman yeter.', 'İkinci kartı aç. Aynıysa eş senin olur, değilse ikisi de kapanır.', 'Bütün eşleri bul.'],
+      tips: ['Tek başına oynarken kartlar başta kısa süre açık durur, iyi bak.', 'Sayılar sürümünde rakamı, o kadar elma olan kartla eşleştir.', 'Az yanlışla bitirdiğin masa daha çok puan verir.', 'İki kişi oynarken eş bulan bir kez daha oynar.'],
+    },
+    row: {
+      name: 'Üçlü sıra', how: 'Üç taşını yan yana, alt alta ya da çapraz diz',
+      about: 'Dokuz kareli tahtaya sırayla taş konur. Üç taşını aynı sıraya dizen eli kazanır. Robota karşı ya da bir arkadaşınla oyna; kayan taşlarda herkesin en çok üç taşı olur.',
+      steps: ['Rakibini seç: kolay robot, zor robot, kayan taşlar ya da iki kişi.', 'Sıra sendeyken işaret parmağını boş bir karenin üstünde kısa süre tut. Kamerasız oynarken dokunman yeter.', 'Üç taşını yan yana, alt alta ya da çapraz diz.', 'Üç el kazanan maçı bitirir, en çok beş el oynanır.'],
+      tips: ['Rakibin iki taşı yan yanaysa üçüncü kareyi kapat.', 'Ortadaki kare en çok sıraya girer, boşsa orayı düşün.', 'Kayan taşlarda dördüncü taşı koyunca en eski taşın kalkar; yanıp sönen taşa dikkat et.', 'Zor robot da arada bir yanılır, fırsatı kaçırma.'],
+    },
+    hockey: {
+      name: 'Hava hokeyi', how: 'Elinle diski karşı kaleye yolla',
+      about: 'Masanın üstünde kayan diske tokmağınla vur, karşı kaleye sok ve kendi kaleni koru. Robota karşı ya da aynı ekranda bir arkadaşınla oyna. Beş gol atan maçı kazanır.',
+      steps: ['Sürümü seç: kolay robot, zor robot, iki disk ya da iki kişi.', 'Elini gezdir, mavi tokmak seni izler. Kamerasız oynarken tokmağı parmağınla, fareyle ya da ok tuşlarıyla götür.', 'Diske vur ve karşı kaleye sok. Tokmağın kendi yarından çıkamaz.', 'İki kişi oynarken her oyuncu kendi yarısındaki tokmağı tutar.'],
+      tips: ['Gol yememek için kalenin biraz önünde bekle.', 'Diski kenara çarptırarak robotun arkasına yolla.', 'Hızlı vurursan disk de hızlı gider.', 'Aynı klavyede iki kişi: soldaki W, A, S, D, sağdaki ok tuşları.'],
+    },
+    color: {
+      name: 'Boyama kitabı', how: 'Renk seç, resmin alanlarını parmağınla doldur',
+      about: 'On iki resmi istediğin renklerle boya. Boya dokunduğun yerden yayılır, çizgiyi taşırmaz. Süre ve yanlış yoktur; sayıyla boyamada her sayının rengini bulursun.',
+      steps: ['Resim türünü seç: hayvanlar, taşıtlar, doğa ya da sayıyla boya.', 'Parmağını bir rengin üstünde kısa süre tut. Kamerasız oynarken dokunman yeter.', 'Sonra boyamak istediğin alanı aynı biçimde göster, boya oraya yayılır.', 'Oka dokun, yeni resme geç. Boyadığın resimler oyun açıkken durur.'],
+      tips: ['Rengi beğenmediysen aynı yeri başka renkle boya.', 'Beyaz, silgi gibi çalışır.', 'Dokunmatik ekranda parmağını kaldırmadan gezdirirsen boş alanlar art arda dolar.', 'Sayıyla boyarken parlak duran renkler o resimde kullanılanlardır.'],
+    },
+    rooms: {
+      name: 'Robot odaları', how: 'Her odaya bir robot yerleştir, sonra uçan robotları yakala',
+      about: 'Tahta renkli odalara ayrılmıştır ve her odada bir robot oturur. Küçükler yalnızca odaları doldurur; büyükler her satıra ve sütuna tek robot koyar, robotlar birbirine değmez. Tahta bitince robotlar havalanır, ellerini oynatıp onları yakalarsın.',
+      steps: ['Yaşına uygun sürümü seç.', 'Parmağını bir karenin üstünde kısa süre tut, robot oraya uçar. Kamerasız oynarken dokunman yeter.', '5 yaş ve üstünde her satırda, her sütunda ve her renkte tek robot olur; robotlar çaprazdan da değmez.', 'Bütün odalar dolunca robotlar uçar. Süre bitmeden hepsine elinle değ.'],
+      tips: ['En küçük odadan başla, orada seçenek azdır.', 'Çarpı olan karelere robot konmaz.', 'Zor sürümde çarpı düğmesiyle kendi işaretini koyabilirsin.', 'Takılınca ampule dokun, doğru kare parlar.'],
+    },
+    count: {
+      name: 'Kaç parmak?', how: 'Ekrandaki nesneleri say, o kadar parmağını göster',
+      about: 'Robot sana elmalar, ördekler ve arabalar gösterir. Kaç tane olduklarını say ve o kadar parmağını kaldır. Kamera iki elindeki parmakları sayar, robot da gördüğü sayıyı söyler. Yanlış sayı oyunu bitirmez, süre de yoktur. Büyükler toplama ve çıkarma sorularını parmaklarıyla cevaplar.',
+      steps: ['Yaşına uygun sürümü seç.', 'Beyaz karttaki nesneleri say.', 'O kadar parmağını kaldır ve elini kısa süre sabit tut. Kamerasız oynarken çizilmiş parmaklara dokun.', 'Sayı doğruysa nesneler sırayla zıplar ve birlikte sayılır. On soru var.'],
+      tips: ['Avucunu kameraya çevir, parmaklarını birbirinden ayır.', 'Beşten büyük sayılarda iki elini birlikte göster.', 'Takılırsan bekle: nesneler kendini saymaya başlar.', 'Hangi parmağı kaldırdığın önemli değil, sayısı önemli.'],
+    },
+    circuit: {
+      name: 'Devre kur', how: 'Kabloları döndür, pil ile ampulü bağla, ışığı yak',
+      about: 'Panoda bir pil, ampuller ve yanlış duran kablolar var. Kabloları döndürüp pilin bir ucundan ampule, ampulden de pilin öbür ucuna kapalı bir yol kur. Akım gerçek kurallarla hesaplanır: yol kapanınca ampul yanar, pilin iki ucu doğrudan birleşirse kısa devre olur. Zor sürümlerde anahtar ve yan yana kollar vardır.',
+      steps: ['Sana uygun sürümü seç.', 'Parmağını bir kablonun üstünde kısa süre tut, kablo döner. Kamerasız oynarken dokunman yeter.', 'Pilin artı ucundan çıkan yol ampulden geçip eksi ucuna dönsün.', 'Bütün ampuller yanınca sıradaki devre gelir. Dört devre var.'],
+      tips: ['Kırmızı kablo pilin artı ucuna, mavi kablo eksi ucuna bağlıdır.', 'Kırmızı şimşek kısa devre demektir: akım ampulden geçmeden dönüyor.', 'Anahtar açıksa akım geçmez, üstünde bekleyip kapat.', 'Aynı yolda arka arkaya duran ampuller daha az parlar.'],
+    },
+    differ: {
+      name: 'Farkı bul', how: 'İki resme bak, aralarındaki farkları parmağınla göster',
+      about: 'İki resim ilk bakışta aynı görünür, ama birinde bir şey eksik, başka renkte ya da başka boydadır. Bahçede, denizde, uzayda ve şehirde bütün farkları bul. Resimler her oyunda yeniden kurulur, bu yüzden farklar hep değişir. Ayna sürümünde ikinci resim ters durur.',
+      steps: ['Sana uygun sürümü seç.', 'İki resmi karşılaştır.', 'Farkı görünce parmağını üstünde kısa süre tut. Kamerasız oynarken dokunman yeter. Hangi resimde gösterdiğin fark etmez.', 'Bütün farkları bulunca sıradaki resim gelir. Dört resim var.'],
+      tips: ['Resme soldan sağa, sıra sıra bak.', 'Pencereleri, elmaları ve çiçek yapraklarını say.', 'Takılırsan soru işareti bir farkın yerini gösterir, ama o resmin puanı biraz azalır.', 'Rastgele göstermek de puanı azaltır, önce iyice bak.'],
+    },
+    beam: {
+      name: 'Işık Pası', how: 'İki denizaltıyı yükselt, alçalt ve ışık halkasını birbirine yolla',
+      about: 'Deniz kapkaranlık ve iki denizaltının tek bir ışık halkası var. Halkayı birbirine yolla, yıldızdan geçir, karşıda yakala. Her yakalayışta deniz biraz daha aydınlanır ve balıklar ortaya çıkar. Yanındakiyle birlikte, tek başına iki elinle ya da robotla oynayabilirsin. Kaybeden yoktur, ikiniz aynı takımdasınız.',
+      steps: ['Sana uygun sürümü seç.', 'Ekranın sol yarısında tuttuğun parmak soldaki denizaltıyı, sağ yarısındaki parmak sağdakini götürür. Robotla oynarken yalnızca soldaki senindir.', 'Halka kendiliğinden yola çıkar. Noktalar gideceği yolu gösterir.', 'Karşıdaki denizaltıyı yolun sonuna getir ve halkayı yakala. On altı pas var.'],
+      tips: ['Yollamadan önce denizaltını oynat, noktalar yıldızdan geçsin.', 'İki kişi oynarken biri solda, biri sağda dursun.', 'Denizanasına çarpan halka söner, yolunu ondan uzak tut.', 'Klavyede soldaki için W ve S, sağdaki için yukarı ve aşağı oklar var.'],
+    },
+    scale: {
+      name: 'Terazi', how: 'Ağırlıkları kefeye koy, iki tarafı eşitle',
+      about: 'Sol kefede bir oyuncak var. Tepsideki ağırlıklardan doğru olanları seçip sağ kefeye koy, terazi dengeye gelsin. Terazi farkı gösterir: fark büyüdükçe kol daha çok yatar. Gizli ağırlıkta oyuncağın kaç geldiğini tartarak sen bulursun. İki kefeli sürümde oyuncağın yanına da ağırlık koyman gerekir.',
+      steps: ['Sana uygun sürümü seç.', 'Ağırlığı parmaklarınla tut, kefenin üstünde elini aç. Kamerasız oynarken sürükle ya da önce ağırlığa, sonra kefeye dokun.', 'Ortadaki işarete bak: büyük, küçük ya da eşit.', 'İki taraf eşit olunca sıradaki oyuncak gelir. Sekiz oyuncak var.'],
+      tips: ['Önce toplayıp düşün, sonra koy: az hamleyle çözmek daha çok puan verir.', 'Fazla geldiyse ağırlığı kefeden alıp tepsiye bırak.', 'İki kefede oyuncağın yanına konan ağırlık çıkarma gibi çalışır: 9 = 6 + 3.', 'Takılırsan soru işareti bir ağırlığın yerini gösterir, ama puanı azaltır.'],
+    },
+    pizza: {
+      name: 'Pizza kesirleri', how: 'Siparişteki kesir kadar dilimi tabağa koy',
+      about: 'Robot pizza sipariş ediyor, ama siparişi kesirle yazıyor. Pizzadan o kadar dilimi tabağa taşı ve zile bas. Kolay sürümde kesrin resmi de var. Denk kesirlerde yarımı dört ya da sekiz dilimli pizzadan çıkarırsın. Toplamada iki kesri birleştirirsin. Karışık dilimlerde her dilimin boyu başkadır.',
+      steps: ['Sana uygun sürümü seç.', 'Dilimi parmaklarınla tut, tabağın üstünde elini aç. Kamerasız oynarken sürükle ya da dilime bir kez dokun.', 'Tabak tamam olunca zile bas. Kamerada parmağını zilin üstünde biraz tut.', 'Sipariş doğruysa sıradaki gelir. Sekiz sipariş var.'],
+      tips: ['Alttaki sayı pizzanın kaç eş parçaya bölündüğünü, üstteki kaç parça istendiğini söyler.', 'Önce düşün, sonra zile bas: ilk denemede bilmek üç puan verir.', 'Fazla koyduysan dilimi tabaktan geri al.', 'Takılırsan soru işareti tabağın nereye kadar dolacağını gösterir, ama puanı azaltır.'],
+    },
+    xray: {
+      name: 'Röntgen merceği', how: 'Parmaklarını birleştir, çek, pencereden kemiklere bak',
+      about: 'İki parmağını havada birleştirip çek: önünde sihirli bir pencere açılır. Pencereye giren eller gülen kemiklere, yüzler neşeli bir kafatasına dönüşür. Ağzını açarsan o da açar. Annen, baban, kardeşin de yanına gelsin: aynı anda dört kişi oynayabilir. Kemikler çizimdir, gerçek röntgen değildir.',
+      steps: ['Ailece kameranın karşısına geçin, yüzünüz ve elleriniz görünsün.', 'Başparmağınla işaret parmağını birleştir, elini çapraz çek, sonra parmaklarını aç. Pencere havada kalır.', 'Serbest sürümde istediğin kadar eğlen, görevli sürümde yazıda isteneni pencereye sığdır.'],
+      tips: ['Pencereyi köşesinden tutup büyütebilir, kenarından tutup taşıyabilirsin.', 'Pencereyi iyice küçültürsen kapanır.', 'Pencereyi biri açsın, öbürleri içine girsin: iki kafa bir pencereye sığar mı?', 'Kamerasız oynarken parmağınla ya da fareyle çizgi ailenin üstünde pencere aç.'],
+    },
+    hours: {
+      name: 'Saati kur', how: 'Akrep ve yelkovanı karttaki saate getir',
+      about: 'Karttaki saati oku, büyük saatin kollarını tutup oraya çevir. Kısa kırmızı kol akrep, saati gösterir. Uzun mavi kol yelkovan, dakikayı gösterir. Yelkovan dönünce akrep de gerçek saatteki gibi yavaşça ilerler. En zor sürümde saatin üstüne dakika ekler ya da ondan dakika çıkarırsın.',
+      steps: ['Sana uygun sürümü seç.', 'Kolun ucundaki topuzu parmaklarınla tut, çevir, elini açıp bırak. Kamerasız oynarken sürükle ya da önce kola, sonra sayıya dokun.', 'Karttaki saate gelince saat çalar ve sıradaki gelir. Sekiz saat var.'],
+      tips: ['Önce yelkovanı, sonra akrebi kur: az hamleyle çözmek daha çok puan verir.', 'Buçukta akrep iki sayının tam ortasında durur.', 'Yelkovan 3 üstündeyken on beş, 6 üstündeyken otuz dakika geçmiştir.', 'Takılırsan soru işareti kolların yerini gösterir, ama puanı azaltır.'],
+    },
+    train: {
+      name: 'Örüntü treni', how: 'Vagonlardaki sırayı bul, eksik parçayı yerine koy',
+      about: 'Trenin vagonlarında bir sıra var: kırmızı, sarı, kırmızı, sarı… Bir vagon boş kalmış. Sırayı bul, tepsiden doğru parçayı alıp boş vagona koy. Dizi tamamlanınca vagonlar sırayla zıplar, sıra müzik gibi çalar ve tren yola çıkar.',
+      steps: ['Sana uygun sürümü seç.', 'Parçayı elinle al, boş vagonun üstüne götür. Kamerasız oynarken sürükle ya da parçaya dokun.', 'İki vagon boşsa parçaya, sonra gideceği vagona dokun.', 'Sekiz tren var. Her birini yolcu et.'],
+      tips: ['Sırayı yüksek sesle söyle: kırmızı, sarı, kırmızı… Sıradakini kulağın bulur.', 'Renk ve şekil sürümünde önce rengi, sonra şekli bul.', 'Sayılarda her vagonda ne kadar arttığına ya da azaldığına bak.', 'Takılırsan soru işareti doğru parçayı gösterir, ama puanı azaltır.'],
+    },
     simon: {
       name: 'Renk hafızası', how: 'Yanan renkleri aynı sırayla tekrarla',
       about: 'Dört renk sırayla yanar, aynı sırayı ellerinle tekrarlarsın. Her turda diziye bir renk daha eklenir.',
@@ -324,11 +447,11 @@ export default {
     privacy: {
       title: 'Gizlilik', description: 'Kamera görüntüsüne ne olur, hangi veriler işlenir, haklarını nasıl kullanırsın.',
       html: `<p>Son güncelleme: {updated}</p>
-<p><strong>Kısaca:</strong> kamera görüntün, el ve vücut noktaların, sesin ve çektiğin videolar cihazından çıkmaz. Üyelik yok, senden ad ya da e-posta istemeyiz.</p>
+<p><strong>Kısaca:</strong> kamera görüntün, el, vücut ve yüz noktaların, sesin ve çektiğin videolar cihazından çıkmaz. Üyelik yok, senden ad ya da e-posta istemeyiz.</p>
 <h2>Siteyi kim işletiyor</h2>
 <p>Veri sorumlusu: {owner}. İletişim: {email}. Açık adres <a href="/impressum/">Impressum</a> sayfasında.</p>
 <h2>Kamera ve hareket takibi</h2>
-<p>Kamera yalnızca sen oyunu başlatınca ve izin verince açılır, oyundan çıkınca kapanır. Görüntüden elinin 21 noktası, vücut oyunlarında vücudunun 33 noktası bulunur ve oyunda kullanılır. Bu işlem tarayıcının içinde yapılır. Görüntü ve noktalar kaydedilmez, bize ya da başkasına gönderilmez, kimlik tespiti ve yüz tanıma için kullanılmaz.</p>
+<p>Kamera yalnızca sen oyunu başlatınca ve izin verince açılır, oyundan çıkınca kapanır. Görüntüden elinin 21 noktası, vücut oyunlarında vücudunun 33 noktası bulunur ve oyunda kullanılır. Röntgen merceği oyununda kameradaki yüzlerin de göz, ağız ve çene gibi 478 noktası bulunur; bunlarla yalnızca çizgi kafatası yerleştirilir. Bu işlem tarayıcının içinde yapılır. Görüntü ve noktalar kaydedilmez, bize ya da başkasına gönderilmez, kimlik tespiti ve yüz tanıma için kullanılmaz.</p>
 <h2>Mikrofon ve videolar</h2>
 <p>Mikrofon yalnızca video kaydı başlatınca istenir. Çekilen video cihazında oluşur. Onu kaydetmek ya da paylaşmak senin seçimindir. Paylaşırsan video bizden geçmez, seçtiğin uygulamaya ya da siteye sen verirsin. O andan sonra onların gizlilik kuralları geçerlidir.</p>
 <h2>Sitenin dili</h2>
@@ -337,6 +460,8 @@ export default {
 <p>Oyun rekorların, ses seçimin ve çerez seçimin tarayıcının yerel deposunda durur. Rekor ancak bir oyunu bitirince, ses ve çerez seçimin ancak seçim yapınca yazılır. Hiçbiri seni tanıtacak bir numara içermez; istediğin işlev için gereklidir (§ 25 Abs. 2 Nr. 2 TDDDG). Tarayıcı verilerini silince onlar da silinir.</p>
 <h2>Sunucu kayıtları</h2>
 <p>Site, Cloudflare, Inc. (ABD) sunucularından yayınlanır. Cloudflare, güvenlik ve hata takibi için IP adresi ve tarayıcı türü gibi teknik kayıtları kısa süre tutabilir. Hukuki dayanağı sitenin güvenle çalışmasındaki meşru menfaattir (GDPR madde 6/1-f). Ayrıntılar: <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare gizlilik metni</a>.</p>
+<h2>Oyun sayacı</h2>
+<p>Hangi oyunların sevildiğini görmek için oynanan oyunları sayarız. Bir oyunu en az 5 saniye oynarsan site, sunucumuza oyunun adını, kaç tur ve kaç saniye oynandığını, kamerayla mı dokunarak mı ve televizyon sayfasında mı oynandığını gönderir. Sunucu, tarayıcının her istekte kendiliğinden gönderdiği tarayıcı türüne bakıp cihazı telefon, tablet, bilgisayar ya da televizyon olarak ayırır. Yalnızca günlük toplamlar saklanır, bunlar Cloudflare'de durur. IP adresini, tarayıcı türünü ya da seni tanıtacak bir numarayı kaydetmeyiz, bunun için çerez kullanmayız. Hukuki dayanağı siteyi geliştirmekteki meşru menfaattir (GDPR madde 6/1-f). Tarayıcın "Global Privacy Control" ya da "Do Not Track" sinyali gönderiyorsa oyunun sayılmaz.</p>
 <h2>Reklamlar</h2>
 {ads}
 <h2>Çocuklar</h2>

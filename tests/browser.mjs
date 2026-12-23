@@ -8,6 +8,7 @@ import { CATALOG } from '../src/data/catalog.js';
 import { LANGS, texts } from '../src/i18n/index.js';
 import { handAt } from '../src/engine/hand.js';
 import { bodyAt } from '../src/engine/body.js';
+import { FACE, faceAt } from '../src/engine/face.js';
 import { TOUCH } from '../src/engine/touch.js';
 
 const srv = await preview({ root: new URL('..', import.meta.url).pathname, server: { host: 'localhost', port: 4399 }, logLevel: 'error' });
@@ -91,6 +92,18 @@ const jobs = {
     const p = await open('/tr/oyun/tel-ve-boya/', { width: 390, height: 844 }); await start(p); await hands(p, 'point');
     await p.waitForFunction(() => window.__app.segReady, null, { timeout: 60000 }); await p.waitForTimeout(800); await shot(p, 'boya');
   },
+  async 'röntgen merceği: yüz ve el modeli iner, aile izlenir, çimdikle pencere açılır, başka oyuna dönünce iki ele inilir'() {
+    const p = await open('/tr/oyun/rontgen-mercegi/'); await start(p); assert.ok(await p.evaluate(() => !!(window.__app.hands && window.__app.facer)));
+    await p.evaluate(([face, open_, pinch]) => {
+      window.at = { x: .3, y: .3, shut: false }; const a = window.__app; a.facer.detectForVideo = () => ({ faceLandmarks: [.35, .65].map(x => { const l = Array.from({ length: 478 }, () => ({ x: 0, y: 0 })); face.forEach(([i, u, v]) => { l[i] = { x: x + u, y: .4 + v }; }); return l; }) });
+      a.hands.detectForVideo = () => { const l = at.shut ? pinch : open_, dx = at.x - (l[4].x + l[8].x) / 2, dy = at.y - (l[4].y + l[8].y) / 2; return { landmarks: [l.map(q => ({ x: q.x + dx, y: q.y + dy }))] }; };
+    }, [FACE.map((i, k) => { const q = faceAt(0, 0, 240)[k]; return [i, q.x / 1280, q.y / 720]; }), ...['open', 'pinch'].map(k => handAt(k, 0, 0, 220).map(q => ({ x: q.x / 1280, y: q.y / 720 })))]);
+    await p.click('#modes button[data-v=serbest]'); await p.waitForFunction(() => window.__app.faces.length === 2 && window.__app.tracks.length === 1, null, { timeout: 30000 });
+    const go = o => p.evaluate(o => Object.assign(window.at, o), o); await settle(p, 300); await go({ shut: true }); await p.waitForFunction(() => window.__app.game.windows.some(w => w.by != null), null, { timeout: 15000 }); for (let i = 1; i <= 5; i++) { await go({ x: .3 + i * .09, y: .3 + i * .09 }); await settle(p, 150); } await settle(p, 500); await go({ shut: false });
+    await p.waitForFunction(() => window.__app.game.windows.length === 1 && window.__app.game.windows[0].by == null, null, { timeout: 15000 }); await settle(p, 200); await shot(p, 'rontgen'); assert.ok(await p.evaluate(() => { const w = window.__app.game.windows[0]; return Math.abs(w.a.x - w.b.x) > 300 && Math.abs(w.a.y - w.b.y) > 150; }));
+    await go({ x: .1, y: .9 }); await p.click('#clear'); assert.equal(await p.evaluate(() => window.__app.game.windows.length), 0);
+    await p.click('#games'); await p.click('#g-pop'); await p.waitForFunction(() => window.__app.game.id === 'pop' && window.__app.game.t > .5, null, { timeout: 60000 }); assert.deepEqual(p.outside, []);
+  },
   async 'video kaydedilir'() {
     const p = await open('/tr/oyun/bateri/'); await start(p); await hands(p); await p.click('#rec'); await p.waitForSelector('#rec.on'); await p.waitForTimeout(2500); await shot(p, 'kayit'); await p.click('#rec');
     await p.waitForSelector('#done:not([hidden])'); await p.waitForFunction(() => document.getElementById('play').readyState > 1, null, { timeout: 20000 }); 
@@ -137,7 +150,7 @@ const jobs = {
       await p.waitForFunction(() => window.__app.game.items.some(i => i.y < window.__app.H * .8), null, { timeout: 20000 });
       for (let i = 0; i < 12 && !(await p.evaluate(() => window.__app.game.score)); i++) { const b = await p.evaluate(() => { const g = window.__app.game, r = document.getElementById('out').getBoundingClientRect(), i = g.items.toSorted((a, b) => a.y - b.y)[0]; return i && { x: r.left + i.x / g.W * r.width, y: r.top + i.y / g.H * r.height }; }); if (b) await hit(b.x, b.y); await p.waitForTimeout(120); }
       assert.ok(await p.evaluate(() => window.__app.game.score > 0), name + ': balon patlamadı');
-      for (const id of ['aim', 'quiz', 'trace', 'seek', 'catch', 'slice', 'ball', 'mole', 'pong', 'simon', 'rps', 'beat', 'drums', 'piano', 'wave', 'kick', 'keeper', 'dodge', 'fight', 'slime']) { await p.evaluate(i => { window.__app.play(i); window.__app.game.wait = 0; }, id); await p.mouse.move(200, 420); await p.keyboard.down('ArrowRight'); await p.waitForTimeout(700); await p.keyboard.up('ArrowRight'); await hit(230, 400); await p.waitForTimeout(500); await shot(p, `dokun-${id}-${name}`); }
+      for (const id of ['sketch', 'aim', 'quiz', 'trace', 'seek', 'pairs', 'row', 'hockey', 'color', 'rooms', 'count', 'circuit', 'differ', 'beam', 'scale', 'pizza', 'hours', 'train', 'xray', 'catch', 'slice', 'ball', 'mole', 'pong', 'simon', 'rps', 'beat', 'drums', 'piano', 'wave', 'kick', 'keeper', 'dodge', 'fight', 'slime']) { await p.evaluate(i => { window.__app.play(i); window.__app.game.wait = 0; }, id); await p.mouse.move(200, 420); await p.keyboard.down('ArrowRight'); await p.waitForTimeout(700); await p.keyboard.up('ArrowRight'); await hit(230, 400); await p.waitForTimeout(500); await shot(p, `dokun-${id}-${name}`); }
       // Elde tutulan çalgılar, poz ve boyama.
       const spot = f => p.evaluate(f => { const q = Function('a', 'return ' + f)(window.__app), r = document.getElementById('out').getBoundingClientRect(); return [r.left + q.x / window.__app.W * r.width, r.top + q.y / window.__app.H * r.height]; }, f), hold = async (from, to) => { await p.mouse.move(...from); await p.mouse.down(); await settle(p, 250); if (to) await p.mouse.move(...to, { steps: 4 }); await settle(p, 250); };
       for (const id of ['sax', 'trumpet', 'guitar', 'violin']) { await p.click('#games'); await p.click('#g-' + id); await p.click('#modes button >> nth=0'); await p.waitForFunction(() => window.__app.game.view.stage && window.__app.game.held?.A, null, { timeout: 20000 }); await hold(await spot('a.game.touchKeys()[1]')); assert.ok(await p.evaluate(() => { const g = window.__app.game; return g.padsOn[1] && (g.playing != null || g.buzz > 0 || g.power > .1); }), `${name}: ${id} ses vermedi`); await shot(p, `dokun-${id}-${name}`); await p.mouse.up(); }
@@ -157,9 +170,9 @@ const jobs = {
         const plan = await p.evaluate(() => { const g = window.__app.game, B = g.board, r = document.getElementById('out').getBoundingClientRect(), at = q => [r.left + q.x / g.W * r.width, r.top + q.y / g.H * r.height]; if (!B.slots) { const o = g.ropeSpot(), w = [1, 2, 3, 4, 5].find(w => w * (B.S - w) === B.goals[0]); return [[at(B.knob), at({ x: o.x + w * o.c, y: o.y - (B.S - w) * o.c })]]; } return B.pieces.map(q => [at(q), at(B.slots.find(s => s.s === q.s))]); });
         for (const [i, [a, b]] of plan.entries()) {
           const top = await p.evaluate(([x, y]) => document.elementFromPoint(x, y)?.closest('button')?.id, a); assert.equal(top, undefined, `${name} ${mode}: parçanın üstünde ${top} düğmesi var`);
-          await p.mouse.move(...a); await p.mouse.down(); await p.mouse.move((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, { steps: 4 }); if (!i) { await p.waitForTimeout(150); await shot(p, `sekil-${name}-${mode}-orta`); } await p.mouse.move(...b, { steps: 4 }); await p.waitForTimeout(250); await p.mouse.up(); await p.waitForTimeout(120);
+          await p.mouse.move(...a); await p.mouse.down(); await p.mouse.move((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, { steps: 4 }); if (!i) { await settle(p, 150); await shot(p, `sekil-${name}-${mode}-orta`); } await p.mouse.move(...b, { steps: 4 }); await settle(p, 250); await p.mouse.up(); await settle(p, 120);
         }
-        assert.ok(await p.evaluate(() => { const B = window.__app.game.board; return B.slots ? B.pieces.every(q => q.fixed) : B.found.length === 1; }), `${name} ${mode} bitmedi`); if (mode === 'ilk') await p.waitForTimeout(1000); await shot(p, `sekil-${name}-${mode}-son`);
+        assert.ok(await p.evaluate(() => { const B = window.__app.game.board; return B.slots ? B.pieces.every(q => q.fixed) : B.found.length === 1; }), `${name} ${mode} bitmedi`); if (mode === 'ilk') await settle(p, 1000); await shot(p, `sekil-${name}-${mode}-son`);
       }
       await ctx.close();
     }

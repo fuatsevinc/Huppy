@@ -29,7 +29,7 @@ const BALLOON = ['#ff3d5a', '#1e7bff', '#1fc24a', '#ff8a14', '#b14bff'];
 // Resimler public/sprites içindedir, tools/art ile üretilir: 200 birimlik kare, orta 100,100, yarıçap 80.
 export const spriteFile = name => 'sprites/' + name.toLocaleLowerCase('tr').replace(/[çğıöşü]/g, c => 'cgiosu'['çğıöşü'.indexOf(c)]) + '.webp';
 // Resimler değişince artırılır; yoksa tarayıcılar önbellekteki eskisini gösterir. Kapak adreslerindeki ?v de aynı iş içindir.
-export const spriteUrl = name => spriteFile(name) + '?v=5';
+export const spriteUrl = name => spriteFile(name) + '?v=9';
 const cache = {};
 export const SPRITES = ['bomba', 'yıldız', 'top', 'el', ...Object.keys(FRUIT).flatMap(f => [f, 'iç-' + f]), ...[0, 1, 2, 3, 4, 9].map(k => 'balon' + k), 'tel'];
 // İnmeyen resim oyunu durdurmaz; yerine renkli bir daire çizilir.
@@ -70,15 +70,17 @@ function string(x, X, Y, r, a, w) {
 
 export class Game {
   constructor(id, W, H, sound, pick = {}) {
-    this.def = GAMES.find(g => g.id === id); this.kind = Game.choose(this.def.kinds, pick.kind); this.mode = Game.choose(this.def.modes, pick.mode); this.id = id; this.W = W; this.H = H; this.U = Math.min(W, H); this.sound = sound; this.touch = !!pick.touch; this.key = Game.key(id, this.kind, this.mode, this.touch);
+    this.def = GAMES.find(g => g.id === id); this.kind = Game.choose(this.def.kinds, pick.kind); this.mode = Game.choose(this.def.modes, pick.mode); if (this.mode?.def) this.def = { ...this.def, ...this.mode.def }; this.id = id; this.W = W; this.H = H; this.U = Math.min(W, H); this.sound = sound; this.touch = !!pick.touch; this.key = Game.key(id, this.kind, this.mode, this.touch);
     this.items = []; this.bits = []; this.pops = []; this.trails = []; this.score = 0; this.lives = this.def.lives || 0; this.left = this.def.time || 0; this.t = 0; this.wait = this.def.free ? 0 : 3.2; this.clock = 0; this.next = 0; this.over = false; this.combo = 0; this.lastHit = -9; this.shake = 0; this.prev = new Map(); this.beep = 4; this.ids = new WeakMap(); this.nextId = 0;
     this.away = 0; this.met = false; this.ask = ''; this.series = 0; this.bestSeries = 0; this.lastGood = -9; this.level = 1; this.flash = 0; this.ending = 0; this.endAt = 0;
     this.best = Game.best(this.key);
   }
+  // "Temizle" düğmesi: her oyun kendi kuralını <kimlik>Wipe adıyla yazar.
+  wipe() { this[this.id + 'Wipe']?.(); }
   // Ekran dönünce aynı oyunun yeni ölçülerdeki hâli. Konumlar yeniden kurulur, ilerleme taşınır.
   turned(W, H, pick) {
     const g = new Game(this.id, W, H, this.sound, { ...pick, kind: this.kind?.id, mode: this.mode?.id, touch: this.touch });
-    for (const k of ['score', 'lives', 'left', 't', 'clock', 'level', 'series', 'bestSeries', 'lastGood', 'met', 'over', 'endAt', 'record', 'best', 'party', 'ending', 'seq', 'chart', 'stars', 'tune', 'lesson', 'board', 'round', 'wonAt', 'idle', 'quiz_', 'right_', 'trace_', 'seek_']) if (this[k] !== undefined) g[k] = this[k];
+    for (const k of ['score', 'lives', 'left', 't', 'clock', 'level', 'series', 'bestSeries', 'lastGood', 'met', 'over', 'endAt', 'record', 'best', 'party', 'ending', 'seq', 'chart', 'stars', 'tune', 'lesson', 'board', 'round', 'wonAt', 'idle', 'quiz_', 'right_', 'trace_', 'seek_', 'pairs_', 'row_', 'hockey_', 'color_', 'rooms_', 'count_', 'up_', 'circuit_', 'differ_', 'beam_', 'scale_', 'pizza_', 'hours_', 'train_', 'found_', 'last_', 'sketch_']) if (this[k] !== undefined) g[k] = this[k];
     if (g.seq) { g.show = 0; g.at = 0; g.next = .6; } g.demo = this.demo; if (g.t) { g.wait = 0; g.hold(); } return g;
   }
   how() { return this.mode?.how ? T[this.mode.how] : this.touch && T.touch[this.id] || howOf(this.id); }
@@ -123,7 +125,7 @@ export class Game {
     this.clock += dt; this.shake = Math.max(0, this.shake - dt); this.flash = Math.max(0, this.flash - dt * 2.5);
     if (this.party > 0 && this.clock > this.endAt + (6 - this.party) * .3) { this.party--; this.confetti(); }
     for (const a of [this.bits, this.pops]) for (let i = a.length - 1; i >= 0; i--) { const b = a[i]; b.age += dt; if (b.age > (b.life || .9)) a.splice(i, 1); else if (b.vx !== undefined) { b.vy += U * 1.6 * dt; b.x += b.vx * dt; b.y += b.vy * dt; b.a = (b.a || 0) + (b.spin || 0) * dt; } }
-    if (this.def.body ? !this.fit(dt) : !this.ready(dt, hs.length)) return;
+    if (this.def.body ? !this.fit(dt) : !this.ready(dt, hs.length + (this.def.family ? (this.faces?.length || 0) + (this.windows?.length || 0) : 0))) return;
     if (this.wait > 0) { this.wait -= dt; const n = Math.ceil(this.wait); if (n < this.beep && n >= 0) { this.beep = n; this.say(n ? 'tick' : 'go'); } return; }
     if (this.over) return; if (this.ending > 0 && (this.ending -= dt) <= 0) { this.finish(); return; }
     this.t += dt; if (this.def.time) { const s = Math.ceil(this.left); this.left -= dt; if (this.left <= 0) { this.left = 0; this.finish(); return; } if (this.left < 5 && Math.ceil(this.left) < s) this.say('tick'); }

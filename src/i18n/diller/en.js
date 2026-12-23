@@ -62,11 +62,26 @@ export default {
       quiz: 'Tap the balloon with the right answer',
       trace: 'Start at the dot and follow the line without lifting your finger',
       seek: 'Find the toy on the card in the room and tap it',
+      pairs: 'Turn over two cards; if they match, you keep them',
+      row: 'Tap an empty square and get three in a row',
+      hockey: 'Drag your mallet and send the puck into the other goal',
+      color: 'Pick a color and tap where you want to paint',
+      rooms: 'Put one robot in every colored room',
+      count: 'Count the things, then tap that many fingers',
+      circuit: 'Tap a wire to turn it and light the bulb',
+      differ: 'Tap the spot that is different',
+      beam: 'The left half moves the left submarine, the right half the right one',
+      scale: 'Drag a weight and drop it on the right pan',
+      pizza: 'Move slices to the plate, then tap the bell',
+      xray: 'Drag your finger to open a window over the family',
+      hours: 'Grab the knob on a hand and turn it to the right number',
+      train: 'Move the missing piece to the empty wagon',
       simon: 'Tap the colors in the same order',
       rps: 'Tap rock, paper or scissors',
       beat: 'Tap the ring when the ball reaches it',
       drums: 'Tap the drums',
       piano: 'Tap the keys or slide across them',
+      sketch: 'Drag to draw a line: high up sounds high, low down sounds low',
       wave: 'Hold your finger down and move it: up is high, down is low',
       kick: 'Tap under the falling ball and your foot goes there',
       keeper: 'Tap the ring and the goalkeeper reaches for it',
@@ -85,12 +100,30 @@ export default {
     watch: 'Watch', turn: 'Your turn', rewatch: 'Watch again', bravo: 'Well done!',
     rpsCount: ['Rock', 'Paper', 'Scissors', 'Show!'], rpsResult: ['Draw', 'You win!', 'You lose'], rpsHand: 'Show your hand', you: 'You', computer: 'Computer',
     bodyLost: 'I can’t see you, come back', bodyFront: 'Stand in front of the camera', bodyFeet: 'Step back to show your feet', bodyHead: 'Step back to show your head', bodyRight: 'Move a little to the right', bodyLeft: 'Move a little to the left', bodyNear: 'Come a little closer', bodyGood: 'Great, stay there',
-    goal: 'Goal!', hit: 'You got hit!', jump: 'Jump', duck: 'Duck', goRight: 'Go right', goLeft: 'Go left', punch: 'Punch', kick: 'Kick',
+    robots: 'Catch the robots!',
+    xrayParts: ['Thumb', 'Index finger', 'Middle finger', 'Ring finger', 'Little finger', 'Wrist', 'Palm'], xrayOnly: 'Show only this in the window: {part}', xrayHa: 'Ha ha ha!', xrayNote: 'This is a drawing, not a real X-ray',
+    xrayTasks: { el: 'Fit a whole hand in the window', kafa: 'Fit a head in the window', gozler: 'Show only the eyes, keep the mouth outside', disler: 'Show only the teeth, keep the eyes outside', agiz: 'Open your mouth wide inside the window', elkafa: 'Put a head and a hand in the same window', kafalar: 'Fit two heads in one window', gulus: 'Everyone, open your mouth wide in a window' },
+    xrayFacts: ['Your hand has 27 bones.', 'Your thumb has 2 bones, every other finger has 3.', 'Your wrist has 8 small bones.', 'Your palm has 5 long bones.', 'More than half of your bones are in your hands and feet.', 'Babies have more bones than adults. Some join together as they grow.', 'Your smallest bone is inside your ear.'],
+    minutes: '{n} min', goal: 'Goal!', hit: 'You got hit!', jump: 'Jump', duck: 'Duck', goRight: 'Go right', goLeft: 'Go left', punch: 'Punch', kick: 'Kick',
     pullCorner: 'Grab the red corner and pull to find the right area', withAdult: 'Play with a grown-up', makeArea: 'Make the area {n} squares', area: 'Area {n}', edge: 'Perimeter {n}', sameEdge: 'Same perimeter, different area!',
     modes: 'How shall we play?', version: 'Version: {name}', film: 'Play and film it', filmEnd: 'Finish and share video', bothHands: 'Show both hands to hold the instrument', otherHand: 'Show your other hand too', tuneDone: 'Bravo, play it again if you like', perfect: 'Perfect', good: 'Good',
     songs: { jingle: 'Jingle Bells', nese: 'Ode to Joy', yildiz: 'Twinkle, Twinkle, Little Star', saints: 'When the Saints', elise: 'Für Elise', turk: 'Turkish March', cancan: 'Can-can', jacques: 'Frère Jacques' },
     alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
     versions: {
+      train: { renk: 'Colours: 4 and up', sekil: 'Shapes', ikisi: 'Colour and shape', sayi: 'Numbers: 6 and up' },
+      xray: { serbest: 'Free play: fun for everyone', gorev: 'Tasks: 90 seconds' },
+      hours: { tam: 'Full hours: 6 and up', bucuk: 'Half and quarter', dakika: 'Five minutes', sonra: 'How much later?' },
+      pizza: { kolay: 'Easy: 7 and up', denk: 'Equal fractions', topla: 'Adding', karisik: 'Mixed slices' },
+      scale: { kolay: 'Easy: 7 and up', gizli: 'Secret weight', iki: 'Both pans', zor: 'Hard' },
+      beam: { minik: 'Little ones: 4–5', kolay: 'Easy: 6 and up', zor: 'Hard', robot: 'With the robot' },
+      differ: { kolay: 'Easy: ages 6–7', orta: 'Medium: 8 and up', zor: 'Hard', ayna: 'Mirror' },
+      circuit: { kolay: 'Easy: ages 6–8', orta: 'Medium: 9 and up', zor: 'Hard', usta: 'Expert' },
+      count: { bes: '1 to 5: ages 3–4', on: '1 to 10: ages 5–6', topla: 'Adding', cikar: 'Taking away' },
+      rooms: { minik: 'Easy: ages 2–4', kolay: 'Easy: ages 5–7', zor: 'Hard: over 7', usta: 'Expert' },
+      color: { hayvan: 'Animals', tasit: 'Vehicles', doga: 'Nature', sayi: 'Color by number' },
+      hockey: { kolay: 'Easy robot', zor: 'Hard robot', cift: 'Two pucks', iki: 'Two players' },
+      row: { kolay: 'Easy robot', zor: 'Hard robot', kayan: 'Moving pieces', iki: 'Two players' },
+      pairs: { resim: 'Pictures', sayi: 'Numbers', robot: 'Play the robot', iki: 'Two players' },
       seek: { bul: 'Find it', golge: 'Find by shadow', dolap: 'Open the doors', fener: 'Torch' },
       trace: { yol: 'Paths', buyuk: 'ABC', kucuk: 'abc', rakam: '123' },
       quiz: { say: 'Count', topla: 'Add', cikar: 'Subtract', carp: 'Multiply' },
@@ -186,6 +219,12 @@ export default {
       steps: ['Move your hand left and right, the yellow paddle follows you.', 'Every return is 1 point.', 'If the ball gets past your opponent, you score 5 points.'],
       tips: ['Hit with the edge of the paddle for a sharper angle.', 'Slide your hand as you hit to steer the ball.', 'The ball gets faster with every hit, so remember to go back to the middle.'],
     },
+    sketch: {
+      name: 'Draw music', how: 'Pinch two fingers, draw in the air and hear your line',
+      about: 'Every line you draw in the air turns into music. Pinch your thumb and index finger and a shiny green tube flows from your hand. A pink light sweeps from left to right and plays your line where it touches it: high up sounds high, low down sounds low. The tune keeps looping, and every new line joins in.',
+      steps: ['Show your hand to the camera. Two small squares appear on your fingertips.', 'Pinch your thumb and index finger and move your hand. Open your fingers to end the line.', 'Follow the pink light and listen to your drawing. Add more lines on top.', 'Press the clear button to start again.'],
+      tips: ['The notes always fit together, so it’s hard to play a wrong one.', 'A quick pinch is a single note; a row of dots makes a rhythm.', 'A flat line is one long sound, a wavy line is a tune.', 'Draw a ring and you’ll hear two notes at once.', 'Write your name, hear how it sounds, then record a video.'],
+    },
     sax: {
       name: 'Saxophone', how: 'Hold the saxophone with both hands and press the keys with your fingers',
       about: 'A 3D saxophone sits between your hands and turns and tilts with them. Bend a finger and the key under it goes down and makes a sound.',
@@ -270,6 +309,90 @@ export default {
       steps: ['Choose how to search: find it, find by shadow, open the doors or torch.', 'Look at the card at the top to see which toy is missing.', 'Hold your index finger on the toy for a moment. Without a camera, just tap; with the torch, keep your finger pressed.', 'Find as many toys as you can in 60 seconds.'],
       tips: ['Touching the wrong toy costs no points.', 'Remember what you saw behind each door, it helps later.', 'The room gets a little fuller each time you clear it.', 'With the camera on, you can see yourself in the mirror on the wall.'],
     },
+    pairs: {
+      name: 'Find the pair', how: 'Find two matching cards among the hidden ones',
+      about: 'The cards lie face down. Turn over two at a time, and if they are the same you have found a pair. Remember what is where, and play alone, against the robot or in turns with a friend.',
+      steps: ['Choose how to play: pictures, numbers, play the robot or two players.', 'Hold your index finger on a card for a moment to turn it over. Without a camera, just tap.', 'Turn over a second card. If they match, the pair is yours; if not, both turn back.', 'Find all the pairs.'],
+      tips: ['When you play alone, the cards are shown for a moment at the start, so look closely.', 'In the numbers version, match each number with the card that has that many apples.', 'Finishing a table with few mistakes gives more points.', 'With two players, whoever finds a pair plays again.'],
+    },
+    row: {
+      name: 'Three in a row', how: 'Line up three pieces across, down or diagonally',
+      about: 'Players take turns placing pieces on a board of nine squares. Whoever lines up three wins the round. Play against the robot or a friend; with moving pieces, nobody has more than three on the board.',
+      steps: ['Choose your opponent: easy robot, hard robot, moving pieces or two players.', 'When it is your turn, hold your index finger on an empty square for a moment. Without a camera, just tap.', 'Line up three of your pieces across, down or diagonally.', 'The first to win three rounds ends the match; there are five rounds at most.'],
+      tips: ['If your opponent has two in a line, block the third square.', 'The middle square is part of the most lines, so think of it first.', 'With moving pieces, placing a fourth removes your oldest one. Watch for the blinking piece.', 'Even the hard robot slips up now and then, so be ready.'],
+    },
+    hockey: {
+      name: 'Air hockey', how: 'Use your hand to send the puck into the other goal',
+      about: 'Hit the sliding puck with your mallet, get it into the other goal and protect your own. Play against the robot or with a friend on the same screen. The first to score five goals wins.',
+      steps: ['Choose a version: easy robot, hard robot, two pucks or two players.', 'Move your hand and the blue mallet follows. Without a camera, move it with your finger, the mouse or the arrow keys.', 'Hit the puck into the other goal. Your mallet stays in your own half.', 'With two players, each one controls the mallet in their own half.'],
+      tips: ['Wait a little in front of your goal to keep the puck out.', 'Bounce the puck off the side to get it past the robot.', 'The faster you hit, the faster the puck goes.', 'Two players on one keyboard: W, A, S, D on the left, arrow keys on the right.'],
+    },
+    color: {
+      name: 'Coloring book', how: 'Pick a color and fill the picture with your finger',
+      about: 'Paint twelve pictures in any colors you like. The paint spreads from your finger and stays inside the lines. There is no timer and no wrong answer; in color by number, you find the color for each number.',
+      steps: ['Choose your pictures: animals, vehicles, nature or color by number.', 'Hold your finger over a color for a moment. Without a camera, just tap.', 'Then point at the area you want in the same way, and the paint spreads there.', 'Tap the arrow for a new picture. Your painted pictures stay while the game is open.'],
+      tips: ['Changed your mind? Paint the same area with another color.', 'White works like an eraser.', 'On a touchscreen, slide your finger without lifting it to fill empty areas one after another.', 'In color by number, the bright colors are the ones used in that picture.'],
+    },
+    rooms: {
+      name: 'Robot rooms', how: 'Put a robot in every room, then catch the flying robots',
+      about: 'The board is split into colored rooms, and one robot lives in each. Little ones just fill the rooms; older players put a single robot in each row and column, and robots never touch. When the board is done, the robots take off and you move your hands to catch them.',
+      steps: ['Choose the version for your age.', 'Hold your finger over a square for a moment and a robot flies there. Without a camera, just tap.', 'From age 5, each row, column and color has one robot, and robots cannot touch, not even diagonally.', 'When every room is full, the robots fly. Touch them all with your hands before time runs out.'],
+      tips: ['Start with the smallest room, it has the fewest choices.', 'A robot cannot go on a square with a cross.', 'In the hard version, use the cross button to add your own marks.', 'Stuck? Tap the light bulb and a correct square lights up.'],
+    },
+    count: {
+      name: 'How many fingers?', how: 'Count what you see, then hold up that many fingers',
+      about: 'The robot shows you apples, ducks and cars. Count them and hold up that many fingers. The camera counts the fingers on both your hands, and the robot tells you the number it sees. A wrong number never ends the game and there is no timer. Older children answer adding and taking away questions with their fingers.',
+      steps: ['Choose the version for your age.', 'Count the things on the white card.', 'Hold up that many fingers and keep your hand still for a moment. Without a camera, tap the drawn fingers.', 'When the number is right, the things jump one by one and get counted. There are ten questions.'],
+      tips: ['Turn your palm to the camera and spread your fingers.', 'For numbers above five, show both hands together.', 'Stuck? Just wait, and the things start counting themselves.', 'It does not matter which fingers you hold up, only how many.'],
+    },
+    circuit: {
+      name: 'Build a circuit', how: 'Turn the wires, join the battery to the bulb and switch on the light',
+      about: 'The board has a battery, some bulbs and wires that point the wrong way. Turn the wires to make a closed path from one end of the battery, through the bulb and back to the other end. The current follows real rules: when the path closes, the bulb lights up, and if the two battery ends meet directly you get a short circuit. The harder versions add a switch and side-by-side branches.',
+      steps: ['Choose the version that suits you.', 'Hold your finger over a wire for a moment and it turns. Without a camera, just tap it.', 'Make a path from the plus end of the battery, through the bulb and back to the minus end.', 'When every bulb is lit, the next circuit appears. There are four circuits.'],
+      tips: ['A red wire is joined to the plus end of the battery, a blue wire to the minus end.', 'A red lightning bolt means a short circuit: the current gets back without passing a bulb.', 'An open switch stops the current. Hold your finger over it to close it.', 'Bulbs one after another on the same path shine less brightly.'],
+    },
+    differ: {
+      name: 'Spot the difference', how: 'Compare two pictures and point at every difference',
+      about: 'The two pictures look the same at first, but something is missing, has another colour or is a different size. Find every difference in the garden, under the sea, in space and in the city. The pictures are put together anew each time, so the differences keep changing. In the mirror version the second picture is flipped.',
+      steps: ['Choose the version that suits you.', 'Compare the two pictures.', 'When you see a difference, hold your finger over it for a moment. Without a camera, just tap it. Either picture will do.', 'Find them all and the next picture appears. There are four pictures.'],
+      tips: ['Look from left to right, row by row.', 'Count the windows, the apples and the petals.', 'If you are stuck, the question mark shows where a difference is, but that picture gives a little less.', 'Guessing costs points too, so look carefully first.'],
+    },
+    beam: {
+      name: 'Pass the light', how: 'Steer two submarines up and down and send the ring of light across',
+      about: 'The sea is dark and the two submarines share one ring of light. Send it across, take it through the star and catch it on the other side. Every catch makes the sea a little brighter and brings out the fish. Play with someone next to you, on your own with both hands, or with the robot. Nobody loses, you are on the same team.',
+      steps: ['Choose the version that suits you.', 'A finger in the left half of the screen steers the left submarine, a finger in the right half steers the right one. With the robot, only the left one is yours.', 'The ring sets off by itself. The dots show where it will go.', 'Bring the other submarine to the end of the path and catch the ring. There are sixteen passes.'],
+      tips: ['Move before the ring leaves, so that the dots run through the star.', 'With two players, one stands on the left and one on the right.', 'A ring that hits a jellyfish goes out, so steer clear of it.', 'On a keyboard, use W and S for the left and the up and down arrows for the right.'],
+    },
+    scale: {
+      name: 'Balance the scale', how: 'Put weights on the pan and make both sides equal',
+      about: 'A toy sits on the left pan. Choose the right weights from the tray and put them on the right pan until the scale is level. The scale shows the difference: the bigger it is, the more the beam tips. With the secret weight you find out how heavy the toy is by weighing it. In the version with both pans you also have to put weights next to the toy.',
+      steps: ['Choose the version that suits you.', 'Grab a weight with your fingers and open your hand above the pan. Without a camera, drag it, or tap the weight and then the pan.', 'Look at the sign in the middle: greater, less or equal.', 'When both sides are equal, the next toy appears. There are eight toys.'],
+      tips: ['Add up first, then place: fewer moves give more points.', 'Too heavy? Take a weight off the pan and drop it on the tray.', 'With both pans, a weight next to the toy works like subtraction: 9 = 6 + 3.', 'If you are stuck, the question mark shows where a weight goes, but it costs points.'],
+    },
+    pizza: {
+      name: 'Pizza fractions', how: 'Put the fraction on the order onto the plate',
+      about: 'The robot orders pizza, but writes the order as a fraction. Move that much pizza to the plate and ring the bell. The easy version also shows a picture of the fraction. With equal fractions you make a half from a pizza cut into four or eight. With adding you join two fractions. With mixed slices every slice can be a different size.',
+      steps: ['Choose the version that suits you.', 'Grab a slice with your fingers and open your hand above the plate. Without a camera, drag it or tap the slice once.', 'When the plate is ready, ring the bell. With the camera, hold your finger over the bell for a moment.', 'If the order is right, the next one comes. There are eight orders.'],
+      tips: ['The bottom number says how many equal parts the pizza has, the top number says how many are wanted.', 'Think first, then ring: getting it right the first time gives three points.', 'Too much? Take a slice back off the plate.', 'If you are stuck, the question mark shows how far the plate should be filled, but it costs points.'],
+    },
+    xray: {
+      name: 'X-ray lens', how: 'Pinch, pull a window open and see the bones',
+      about: 'Pinch two fingers together in the air and pull: a magic window opens in front of you. Hands inside it turn into laughing bones and faces into cheerful skulls. Open your mouth and the skull opens its mouth too. Bring your mum, dad, brother or sister: up to four people can play at once. The bones are drawn, this is not a real X-ray.',
+      steps: ['Stand in front of the camera together so that your faces and hands can be seen.', 'Pinch your thumb and index finger, pull your hand diagonally, then open your fingers. The window stays in the air.', 'Play as long as you like in free play, or fit what the text asks for into the window in the task version.'],
+      tips: ['Pinch a corner to resize the window, or an edge to move it.', 'Make the window very small to close it.', 'One of you opens the window and the others step in: can two heads fit in one window?', 'Without a camera, drag a window over the cartoon family with your finger or mouse.'],
+    },
+    hours: {
+      name: 'Set the clock', how: 'Turn the hands to the time on the card',
+      about: 'Read the time on the card, then grab the hands of the big clock and turn them there. The short red hand shows the hours. The long blue hand shows the minutes. When the minute hand turns, the hour hand slowly moves along, just like on a real clock. In the hardest version you add minutes to the time or take them away.',
+      steps: ['Choose the version that suits you.', 'Grab the knob on a hand with your fingers, turn it and open your hand to let go. Without a camera, drag it, or tap the hand and then the number.', 'When the clock shows the time on the card, it rings and the next one comes. There are eight times.'],
+      tips: ['Set the minute hand first, then the hour hand: fewer moves give more points.', 'At half past, the hour hand stands exactly between two numbers.', 'With the minute hand on 3, fifteen minutes have passed. On 6 it is thirty.', 'If you are stuck, the question mark shows where the hands go, but it costs points.'],
+    },
+    train: {
+      name: 'Pattern train', how: 'Find the pattern in the wagons and add the missing piece',
+      about: 'The wagons of the train follow a pattern: red, yellow, red, yellow… One wagon is empty. Find the pattern, take the right piece from the tray and put it in the empty wagon. When the row is complete, the wagons hop one after another, the pattern plays like music and the train leaves.',
+      steps: ['Choose the version that suits you.', 'Pick up a piece with your hand and bring it over the empty wagon. Without a camera, drag it or tap it.', 'If two wagons are empty, tap the piece and then its wagon.', 'There are eight trains. Send them all on their way.'],
+      tips: ['Say the pattern out loud: red, yellow, red… Your ears will find the next one.', 'With colour and shape, find the colour first and then the shape.', 'With numbers, look at how much each wagon goes up or down.', 'If you are stuck, the question mark shows the right piece, but it costs points.'],
+    },
     simon: {
       name: 'Colour memory', how: 'Repeat the colours in the same order',
       about: 'Four colours light up one after another and you repeat the order with your hands. Each round adds one more colour.',
@@ -321,11 +444,11 @@ export default {
     privacy: {
       title: 'Privacy', description: 'What happens to your camera picture, which data is processed and how to use your rights.',
       html: `<p>Last updated: {updated}</p>
-<p><strong>In short:</strong> your camera picture, your hand and body points, your voice and the videos you record do not leave your device. There are no accounts, and we don’t ask for your name or email address.</p>
+<p><strong>In short:</strong> your camera picture, your hand, body and face points, your voice and the videos you record do not leave your device. There are no accounts, and we don’t ask for your name or email address.</p>
 <h2>Who runs this site</h2>
 <p>Data controller: {owner}. Contact: {email}. The full address is on the <a href="/impressum/">legal notice</a> page.</p>
 <h2>Camera and motion tracking</h2>
-<p>The camera opens only when you start a game and give permission, and it closes when you leave the game. From the picture, 21 points on your hand, or 33 points on your body in whole-body games, are found and used in the game. This happens inside your browser. The picture and the points are not stored, not sent to us or anyone else, and not used for identification or face recognition.</p>
+<p>The camera opens only when you start a game and give permission, and it closes when you leave the game. From the picture, 21 points on your hand, or 33 points on your body in whole-body games, are found and used in the game. In the X-ray lens game, 478 points on the faces in the picture, such as the eyes, mouth and chin, are found too. They are used only to place the cartoon skull. This happens inside your browser. The picture and the points are not stored, not sent to us or anyone else, and not used for identification or face recognition.</p>
 <h2>Microphone and videos</h2>
 <p>The microphone is requested only when you start recording a video. The video is created on your device. Saving or sharing it is your choice. If you share it, the video does not pass through us: you give it to the app or site you chose. From then on, their privacy rules apply.</p>
 <h2>Language of the site</h2>
@@ -334,6 +457,8 @@ export default {
 <p>Your game records, your sound setting and your cookie choice are kept in your browser’s local storage. A record is written only when you finish a game, the sound and cookie choices only when you make them. None of them contains a number that identifies you. They are necessary for the functions you asked for (Section 25(2) no. 2 TDDDG). When you clear your browser data, they are deleted too.</p>
 <h2>Server logs</h2>
 <p>The site is served by Cloudflare, Inc. (USA). For security and troubleshooting, Cloudflare may keep technical records such as IP address and browser type for a short time. The legal basis is our legitimate interest in running the site securely (Art. 6(1)(f) GDPR). Details: <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare privacy policy</a>.</p>
+<h2>Play counter</h2>
+<p>We count the games that are played to see which ones people like. If you play a game for at least 5 seconds, the site sends our server the name of the game, the number of rounds and seconds, whether it was played with the camera or by touch, and whether it was played on the TV page. From the browser type that your browser sends by itself with every request, the server tells whether the device is a phone, tablet, computer or TV. Only daily totals are stored, and they are kept at Cloudflare. We do not store your IP address, your browser type or any number that identifies you, and we use no cookies for this. The legal basis is our legitimate interest in improving the site (Art. 6(1)(f) GDPR). If your browser sends the “Global Privacy Control” or “Do Not Track” signal, your game is not counted.</p>
 <h2>Ads</h2>
 {ads}
 <h2>Children</h2>

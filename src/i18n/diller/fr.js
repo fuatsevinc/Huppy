@@ -62,11 +62,26 @@ export default {
       quiz: 'Touche le ballon qui porte la bonne réponse',
       trace: 'Pars du point et suis la ligne sans lever le doigt',
       seek: 'Trouve dans la chambre le jouet de la carte et touche-le',
+      pairs: 'Retourne deux cartes : si elles sont pareilles, elles sont à toi',
+      row: 'Touche une case vide et aligne trois pions',
+      hockey: 'Fais glisser ton maillet et envoie le palet dans l’autre but',
+      color: 'Choisis une couleur et touche l’endroit à colorier',
+      rooms: 'Mets un robot dans chaque pièce de couleur',
+      count: 'Compte les objets et touche autant de doigts',
+      circuit: 'Touche un fil pour le tourner et allume l’ampoule',
+      differ: 'Touche l’endroit qui est différent',
+      beam: 'La moitié gauche guide le sous-marin de gauche, la droite celui de droite',
+      scale: 'Fais glisser un poids sur le plateau de droite',
+      pizza: 'Pose des parts dans l’assiette, puis touche la sonnette',
+      xray: 'Glisse le doigt pour ouvrir une fenêtre sur la famille',
+      hours: 'Attrape le bouton de l’aiguille et tourne-la vers le bon chiffre',
+      train: 'Amène la pièce manquante au wagon vide',
       simon: 'Touche les couleurs dans le même ordre',
       rps: 'Touche pierre, feuille ou ciseaux',
       beat: 'Touche l’anneau quand la boule arrive',
       drums: 'Touche les tambours',
       piano: 'Touche les notes ou glisse ton doigt dessus',
+      sketch: 'Glisse le doigt pour dessiner : aigu en haut, grave en bas',
       wave: 'Garde ton doigt appuyé et déplace-le : aigu en haut, grave en bas',
       kick: 'Touche sous le ballon qui descend, ton pied y va',
       keeper: 'Touche l’anneau, le gardien s’étire jusque-là',
@@ -85,12 +100,30 @@ export default {
     watch: 'Regarde', turn: 'À toi', rewatch: 'Regarde encore', bravo: 'Bravo !',
     rpsCount: ['Pierre', 'Feuille', 'Ciseaux', 'Montre !'], rpsResult: ['Égalité', 'Gagné !', 'Perdu'], rpsHand: 'Montre ta main', you: 'Toi', computer: 'Ordinateur',
     bodyLost: 'Je ne te vois plus, reviens', bodyFront: 'Place-toi devant la caméra', bodyFeet: 'Recule, on doit voir tes pieds', bodyHead: 'Recule, on doit voir ta tête', bodyRight: 'Un peu à droite', bodyLeft: 'Un peu à gauche', bodyNear: 'Approche-toi un peu', bodyGood: 'Parfait, reste comme ça',
-    goal: 'But !', hit: 'Touché !', jump: 'Saute', duck: 'Baisse-toi', goRight: 'À droite', goLeft: 'À gauche', punch: 'Poing', kick: 'Pied',
+    robots: 'Attrape les robots !',
+    xrayParts: ['Pouce', 'Index', 'Majeur', 'Annulaire', 'Auriculaire', 'Poignet', 'Paume'], xrayOnly: 'Montre seulement ceci dans la fenêtre : {part}', xrayHa: 'Ha ha ha !', xrayNote: 'C’est un dessin, pas une vraie radio',
+    xrayTasks: { el: 'Mets une main entière dans la fenêtre', kafa: 'Mets une tête dans la fenêtre', gozler: 'Montre seulement les yeux, la bouche reste dehors', disler: 'Montre seulement les dents, les yeux restent dehors', agiz: 'Ouvre grand la bouche dans la fenêtre', elkafa: 'Mets une tête et une main dans la même fenêtre', kafalar: 'Mettez deux têtes dans une seule fenêtre', gulus: 'Ouvrez tous grand la bouche dans une fenêtre' },
+    xrayFacts: ['Ta main a 27 os.', 'Ton pouce a 2 os, chaque autre doigt en a 3.', 'Ton poignet a 8 petits os.', 'Ta paume a 5 os longs.', 'Plus de la moitié de tes os sont dans tes mains et tes pieds.', 'Les bébés ont plus d’os que les adultes. Certains se soudent en grandissant.', 'Ton plus petit os est dans ton oreille.'],
+    minutes: '{n} min', goal: 'But !', hit: 'Touché !', jump: 'Saute', duck: 'Baisse-toi', goRight: 'À droite', goLeft: 'À gauche', punch: 'Poing', kick: 'Pied',
     pullCorner: 'Attrape le coin rouge et tire pour trouver la bonne aire', withAdult: 'Joue avec un adulte', makeArea: 'Fais une aire de {n} carrés', area: 'Aire {n}', edge: 'Périmètre {n}', sameEdge: 'Même périmètre, aire différente !',
     modes: 'Comment veux-tu jouer ?', version: 'Version : {name}', film: 'Jouer et filmer', filmEnd: 'Terminer et partager', bothHands: 'Montre tes deux mains pour tenir l’instrument', otherHand: 'Montre aussi l’autre main', tuneDone: 'Bravo, tu peux recommencer', perfect: 'Parfait', good: 'Bien',
     songs: { jingle: 'Jingle Bells', nese: 'Hymne à la joie', yildiz: 'Ah ! vous dirai-je, maman', saints: 'When the Saints', elise: 'La Lettre à Élise', turk: 'Marche turque', cancan: 'Cancan', jacques: 'Frère Jacques' },
     alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
     versions: {
+      train: { renk: 'Couleurs : dès 4 ans', sekil: 'Formes', ikisi: 'Couleur et forme', sayi: 'Nombres : dès 6 ans' },
+      xray: { serbest: 'Libre : pour toute la famille', gorev: 'Missions : 90 secondes' },
+      hours: { tam: 'Heures pile : dès 6 ans', bucuk: 'Demies et quarts', dakika: 'Cinq minutes', sonra: 'Combien plus tard ?' },
+      pizza: { kolay: 'Facile : dès 7 ans', denk: 'Fractions égales', topla: 'Addition', karisik: 'Parts mélangées' },
+      scale: { kolay: 'Facile : dès 7 ans', gizli: 'Poids secret', iki: 'Deux plateaux', zor: 'Difficile' },
+      beam: { minik: 'Petits : 4–5 ans', kolay: 'Facile : dès 6 ans', zor: 'Difficile', robot: 'Avec le robot' },
+      differ: { kolay: 'Facile : 6–7 ans', orta: 'Moyen : dès 8 ans', zor: 'Difficile', ayna: 'Miroir' },
+      circuit: { kolay: 'Facile : 6–8 ans', orta: 'Moyen : dès 9 ans', zor: 'Difficile', usta: 'Expert' },
+      count: { bes: 'De 1 à 5 : 3–4 ans', on: 'De 1 à 10 : 5–6 ans', topla: 'Addition', cikar: 'Soustraction' },
+      rooms: { minik: 'Facile : 2–4 ans', kolay: 'Facile : 5–7 ans', zor: 'Difficile : plus de 7 ans', usta: 'Expert' },
+      color: { hayvan: 'Animaux', tasit: 'Véhicules', doga: 'Nature', sayi: 'Coloriage par numéros' },
+      hockey: { kolay: 'Robot facile', zor: 'Robot difficile', cift: 'Deux palets', iki: 'À deux' },
+      row: { kolay: 'Robot facile', zor: 'Robot difficile', kayan: 'Pions mobiles', iki: 'À deux' },
+      pairs: { resim: 'Images', sayi: 'Nombres', robot: 'Contre le robot', iki: 'À deux' },
       seek: { bul: 'Chercher', golge: 'Ombre', dolap: 'Ouvrir les portes', fener: 'Lampe de poche' },
       trace: { yol: 'Chemins', buyuk: 'ABC', kucuk: 'abc', rakam: '123' },
       quiz: { say: 'Compter', topla: 'Additionner', cikar: 'Soustraire', carp: 'Multiplier' },
@@ -186,6 +219,12 @@ export default {
       steps: ['Bouge la main à gauche et à droite, la raquette jaune te suit.', 'Chaque renvoi vaut 1 point.', 'Si la balle passe l’adversaire, tu gagnes 5 points.'],
       tips: ['Avec le bord de la raquette, la balle part plus en biais.', 'Fais glisser la main en frappant pour diriger la balle.', 'La balle accélère à chaque coup, pense à revenir au milieu.'],
     },
+    sketch: {
+      name: 'Dessine ta musique', how: 'Pince deux doigts, dessine dans l’air et écoute',
+      about: 'Chaque trait dessiné dans l’air devient de la musique. Pince le pouce et l’index : un tube vert brillant sort de ta main. Une lumière rose balaie l’écran de gauche à droite et fait sonner ton trait là où elle le touche : aigu en haut, grave en bas. La mélodie tourne en boucle et chaque nouveau trait s’y ajoute.',
+      steps: ['Montre ta main à la caméra. Deux petits carrés apparaissent au bout de tes doigts.', 'Pince le pouce et l’index et bouge la main. Ouvre les doigts pour finir le trait.', 'Suis la lumière rose et écoute ton dessin. Ajoute d’autres traits.', 'Appuie sur le bouton pour effacer et recommencer.'],
+      tips: ['Les notes vont toujours ensemble, difficile de jouer faux.', 'Un petit pincement donne une seule note ; une rangée de points fait un rythme.', 'Un trait plat est un long son, une vague devient une mélodie.', 'Dessine un anneau : tu entends deux notes à la fois.', 'Écris ton prénom, écoute-le, puis filme-toi.'],
+    },
     sax: {
       name: 'Saxophone', how: 'Tiens le saxophone à deux mains et plie les doigts pour appuyer sur les clés',
       about: 'Un saxophone en 3D se place entre tes mains, tourne et s’incline avec elles. Plie un doigt : la clé dessous s’abaisse et le son sort.',
@@ -270,6 +309,90 @@ export default {
       steps: ['Choisis comment chercher : chercher, ombre, ouvrir les portes ou lampe de poche.', 'Regarde la carte en haut pour savoir quel jouet manque.', 'Garde l’index un instant sur le jouet. Sans caméra, il suffit de le toucher ; avec la lampe, garde le doigt appuyé.', 'Trouve le plus de jouets possible en 60 secondes.'],
       tips: ['Un mauvais jouet n’enlève pas de points.', 'Retiens ce que tu as vu derrière chaque porte, cela t’aidera ensuite.', 'La chambre se remplit un peu plus à chaque fois.', 'Avec la caméra, tu te vois dans le miroir du mur.'],
     },
+    pairs: {
+      name: 'Trouve la paire', how: 'Trouve deux cartes identiques parmi les cartes cachées',
+      about: 'Les cartes sont face cachée. Tu en retournes deux à la fois, et si elles sont pareilles, tu as trouvé une paire. Retiens où elles sont et joue seul, contre le robot ou chacun son tour avec un ami.',
+      steps: ['Choisis comment jouer : images, nombres, contre le robot ou à deux.', 'Garde l’index un instant sur une carte pour la retourner. Sans caméra, il suffit de la toucher.', 'Retourne une deuxième carte. Si elles sont pareilles, la paire est à toi, sinon elles se retournent.', 'Trouve toutes les paires.'],
+      tips: ['En jouant seul, tu vois toutes les cartes un court instant au début : regarde bien.', 'Dans la version nombres, associe chaque nombre à la carte qui a autant de pommes.', 'Une table finie avec peu d’erreurs rapporte plus de points.', 'À deux, celui qui trouve une paire rejoue.'],
+    },
+    row: {
+      name: 'Trois en ligne', how: 'Aligne trois pions en ligne, en colonne ou en diagonale',
+      about: 'Chacun pose un pion à son tour sur un plateau de neuf cases. Celui qui en aligne trois gagne la manche. Joue contre le robot ou avec un ami ; avec les pions mobiles, personne n’en a plus de trois sur le plateau.',
+      steps: ['Choisis ton adversaire : robot facile, robot difficile, pions mobiles ou à deux.', 'Quand c’est ton tour, garde l’index un instant sur une case vide. Sans caméra, il suffit de la toucher.', 'Aligne trois de tes pions en ligne, en colonne ou en diagonale.', 'Le premier à gagner trois manches termine la partie, en cinq manches au plus.'],
+      tips: ['Si ton adversaire a deux pions alignés, bloque la troisième case.', 'La case du milieu fait partie du plus grand nombre de lignes : pense-y d’abord.', 'Avec les pions mobiles, le quatrième fait partir ton plus ancien. Surveille le pion qui clignote.', 'Même le robot difficile se trompe parfois : saisis ta chance.'],
+    },
+    hockey: {
+      name: 'Air hockey', how: 'Envoie le palet dans l’autre but avec ta main',
+      about: 'Frappe le palet qui glisse avec ton maillet, mets-le dans l’autre but et protège le tien. Joue contre le robot ou avec un ami sur le même écran. Le premier à marquer cinq buts gagne.',
+      steps: ['Choisis une version : robot facile, robot difficile, deux palets ou à deux.', 'Bouge la main, le maillet bleu te suit. Sans caméra, déplace-le avec le doigt, la souris ou les flèches.', 'Envoie le palet dans l’autre but. Ton maillet reste dans ta moitié.', 'À deux, chacun dirige le maillet de sa moitié.'],
+      tips: ['Attends un peu devant ton but pour mieux le protéger.', 'Fais rebondir le palet sur le bord pour passer le robot.', 'Plus tu frappes vite, plus le palet va vite.', 'À deux sur un clavier : W, A, S, D à gauche, les flèches à droite.'],
+    },
+    color: {
+      name: 'Livre de coloriage', how: 'Choisis une couleur et remplis le dessin avec ton doigt',
+      about: 'Colorie douze dessins avec les couleurs que tu veux. La peinture s’étale depuis ton doigt sans dépasser. Il n’y a ni chrono ni erreur ; dans le coloriage par numéros, tu trouves la couleur de chaque numéro.',
+      steps: ['Choisis tes dessins : animaux, véhicules, nature ou coloriage par numéros.', 'Garde le doigt un instant sur une couleur. Sans caméra, il suffit de la toucher.', 'Montre ensuite de la même façon la zone à colorier, et la peinture s’y étale.', 'Touche la flèche pour changer de dessin. Tes coloriages restent tant que le jeu est ouvert.'],
+      tips: ['La couleur ne te plaît pas ? Repeins la même zone.', 'Le blanc sert de gomme.', 'Sur un écran tactile, fais glisser le doigt sans le lever pour remplir les zones vides à la suite.', 'Dans le coloriage par numéros, les couleurs vives sont celles du dessin.'],
+    },
+    rooms: {
+      name: 'La maison des robots', how: 'Mets un robot dans chaque pièce, puis attrape les robots volants',
+      about: 'Le plateau est divisé en pièces de couleur, avec un robot dans chacune. Les petits remplissent simplement les pièces ; les plus grands placent un seul robot par ligne et par colonne, sans que les robots se touchent. Quand tout est rempli, les robots s’envolent et tu les attrapes avec tes mains.',
+      steps: ['Choisis la version de ton âge.', 'Garde le doigt un instant sur une case et un robot y vole. Sans caméra, il suffit de la toucher.', 'À partir de 5 ans, il y a un seul robot par ligne, par colonne et par couleur, et ils ne se touchent pas, même en diagonale.', 'Quand toutes les pièces sont remplies, les robots s’envolent. Touche-les tous avant la fin du temps.'],
+      tips: ['Commence par la plus petite pièce : il y a moins de choix.', 'Un robot ne va pas sur une case barrée.', 'Dans la version difficile, le bouton croix sert à poser tes propres marques.', 'Bloqué ? Touche l’ampoule et une bonne case s’allume.'],
+    },
+    count: {
+      name: 'Combien de doigts ?', how: 'Compte ce que tu vois et montre autant de doigts',
+      about: 'Le robot te montre des pommes, des canards et des voitures. Compte-les et lève autant de doigts. La caméra compte les doigts de tes deux mains, et le robot te dit le nombre qu’il voit. Un mauvais nombre n’arrête pas le jeu et il n’y a pas de chronomètre. Les plus grands répondent à des additions et des soustractions avec leurs doigts.',
+      steps: ['Choisis la version de ton âge.', 'Compte les objets sur la carte blanche.', 'Lève autant de doigts et garde la main immobile un instant. Sans caméra, touche les doigts dessinés.', 'Si le nombre est bon, les objets sautent un par un et on les compte. Il y a dix questions.'],
+      tips: ['Tourne la paume vers la caméra et écarte les doigts.', 'Au-dessus de cinq, montre tes deux mains ensemble.', 'Bloqué ? Attends un peu : les objets se comptent tout seuls.', 'Peu importe quels doigts tu lèves, seul leur nombre compte.'],
+    },
+    circuit: {
+      name: 'Construis un circuit', how: 'Tourne les fils, relie la pile à l’ampoule et allume la lumière',
+      about: 'Sur le plateau, il y a une pile, des ampoules et des fils mal tournés. Tourne les fils pour créer un chemin fermé d’un bout de la pile à l’autre en passant par l’ampoule. Le courant suit de vraies règles : quand le chemin se ferme, l’ampoule s’allume, et si les deux bouts de la pile se touchent directement, c’est le court-circuit. Les versions difficiles ajoutent un interrupteur et des branches en parallèle.',
+      steps: ['Choisis la version qui te convient.', 'Garde le doigt un instant sur un fil et il tourne. Sans caméra, il suffit de le toucher.', 'Fais un chemin du plus de la pile jusqu’au moins, en passant par l’ampoule.', 'Quand toutes les ampoules brillent, le circuit suivant arrive. Il y en a quatre.'],
+      tips: ['Un fil rouge est relié au plus de la pile, un fil bleu au moins.', 'Un éclair rouge signale un court-circuit : le courant revient sans passer par une ampoule.', 'Un interrupteur ouvert arrête le courant. Garde le doigt dessus pour le fermer.', 'Des ampoules l’une après l’autre sur le même chemin brillent moins.'],
+    },
+    differ: {
+      name: 'Trouve les différences', how: 'Compare deux images et montre chaque différence',
+      about: 'Les deux images se ressemblent, mais quelque chose manque, a changé de couleur ou de taille. Trouve toutes les différences au jardin, sous la mer, dans l’espace et en ville. Les images sont recomposées à chaque partie, les différences changent donc toujours. Dans la version miroir, la deuxième image est inversée.',
+      steps: ['Choisis la version qui te convient.', 'Compare les deux images.', 'Quand tu vois une différence, garde le doigt dessus un instant. Sans caméra, il suffit de toucher. Tu peux montrer sur l’une ou l’autre image.', 'Quand tu as tout trouvé, l’image suivante arrive. Il y en a quatre.'],
+      tips: ['Regarde de gauche à droite, ligne par ligne.', 'Compte les fenêtres, les pommes et les pétales.', 'Si tu es bloqué, le point d’interrogation montre une différence, mais l’image rapporte un peu moins.', 'Répondre au hasard coûte aussi des points, alors regarde bien d’abord.'],
+    },
+    beam: {
+      name: 'Passe la lumière', how: 'Fais monter et descendre deux sous-marins et envoie l’anneau de lumière',
+      about: 'La mer est toute noire et les deux sous-marins n’ont qu’un anneau de lumière. Envoie-le en face, fais-le passer par l’étoile et attrape-le de l’autre côté. À chaque prise, la mer s’éclaire un peu et des poissons apparaissent. Joue à deux, seul avec tes deux mains ou avec le robot. Personne ne perd, vous êtes dans la même équipe.',
+      steps: ['Choisis la version qui te convient.', 'Un doigt dans la moitié gauche de l’écran guide le sous-marin de gauche, un doigt dans la moitié droite guide celui de droite. Avec le robot, seul celui de gauche est à toi.', 'L’anneau part tout seul. Les points montrent son chemin.', 'Place l’autre sous-marin au bout du chemin et attrape l’anneau. Il y a seize passes.'],
+      tips: ['Bouge avant le départ de l’anneau pour que les points passent par l’étoile.', 'À deux, l’un se place à gauche et l’autre à droite.', 'Un anneau qui touche une méduse s’éteint, garde tes distances.', 'Au clavier, W et S guident la gauche, les flèches haut et bas guident la droite.'],
+    },
+    scale: {
+      name: 'La balance', how: 'Pose des poids sur le plateau et mets les deux côtés à égalité',
+      about: 'Un jouet est posé sur le plateau de gauche. Choisis les bons poids et pose-les à droite pour équilibrer la balance. Elle montre la différence : plus elle est grande, plus le bras penche. Avec le poids secret, c’est en pesant que tu trouves combien pèse le jouet. Avec les deux plateaux, il faut aussi poser des poids à côté du jouet.',
+      steps: ['Choisis la version qui te convient.', 'Attrape un poids avec les doigts et ouvre la main au-dessus du plateau. Sans caméra, fais-le glisser, ou touche le poids puis le plateau.', 'Regarde le signe au milieu : plus grand, plus petit ou égal.', 'Quand les deux côtés sont égaux, le jouet suivant arrive. Il y en a huit.'],
+      tips: ['Calcule d’abord, pose ensuite : moins de coups donnent plus de points.', 'Trop lourd ? Reprends un poids et repose-le sur la tablette.', 'Un poids posé à côté du jouet agit comme une soustraction : 9 = 6 + 3.', 'Si tu es bloqué, le point d’interrogation montre la place d’un poids, mais il coûte des points.'],
+    },
+    pizza: {
+      name: 'Fractions de pizza', how: 'Mets dans l’assiette la fraction demandée',
+      about: 'Le robot commande une pizza, mais il écrit sa commande avec une fraction. Pose cette quantité dans l’assiette et sonne. La version facile montre aussi la fraction en image. Avec les fractions égales, tu fais une moitié avec une pizza coupée en quatre ou en huit. Avec l’addition, tu réunis deux fractions. Avec les parts mélangées, les parts n’ont pas la même taille.',
+      steps: ['Choisis la version qui te convient.', 'Attrape une part avec les doigts et ouvre la main au-dessus de l’assiette. Sans caméra, fais-la glisser ou touche-la une fois.', 'Quand l’assiette est prête, sonne. Avec la caméra, garde ton doigt un instant sur la sonnette.', 'Si la commande est juste, la suivante arrive. Il y en a huit.'],
+      tips: ['Le nombre du bas dit en combien de parts égales la pizza est coupée, celui du haut combien il en faut.', 'Réfléchis d’abord, sonne ensuite : juste du premier coup, tu gagnes trois points.', 'Il y en a trop ? Reprends une part.', 'Si tu es bloqué, le point d’interrogation montre jusqu’où remplir l’assiette, mais il coûte des points.'],
+    },
+    xray: {
+      name: 'Loupe à rayons X', how: 'Pince, tire une fenêtre et regarde les os',
+      about: 'Pince deux doigts en l’air et tire : une fenêtre magique s’ouvre devant toi. Dedans, les mains deviennent des os rieurs et les visages des crânes joyeux. Si tu ouvres la bouche, le crâne l’ouvre aussi. Invite tes parents, ton frère ou ta sœur : vous pouvez jouer à quatre en même temps. Les os sont dessinés, ce n’est pas une vraie radio.',
+      steps: ['Placez-vous ensemble devant la caméra, visages et mains bien visibles.', 'Pince le pouce et l’index, tire la main en diagonale, puis ouvre les doigts. La fenêtre reste en l’air.', 'En jeu libre, amusez-vous comme vous voulez. Avec les missions, mettez dans la fenêtre ce que dit le texte.'],
+      tips: ['Pince un coin pour agrandir la fenêtre, un bord pour la déplacer.', 'Rends la fenêtre toute petite pour la fermer.', 'Quelqu’un ouvre la fenêtre, les autres entrent dedans : deux têtes tiennent-elles dans une seule fenêtre ?', 'Sans caméra, tire une fenêtre sur la famille dessinée avec le doigt ou la souris.'],
+    },
+    hours: {
+      name: 'Règle l’horloge', how: 'Tourne les aiguilles jusqu’à l’heure de la carte',
+      about: 'Lis l’heure sur la carte, puis tourne les aiguilles de la grande horloge. La petite aiguille rouge montre les heures, la grande aiguille bleue les minutes. Quand la grande aiguille tourne, la petite avance doucement, comme sur une vraie horloge. Dans la version la plus difficile, tu ajoutes ou tu enlèves des minutes.',
+      steps: ['Choisis la version qui te convient.', 'Attrape le bouton de l’aiguille avec les doigts, tourne et ouvre la main. Sans caméra, fais-le glisser, ou touche l’aiguille puis le chiffre.', 'Quand l’heure est bonne, l’horloge sonne et la suivante arrive. Il y en a huit.'],
+      tips: ['Règle d’abord la grande aiguille, puis la petite : moins de coups donnent plus de points.', 'À la demie, la petite aiguille est juste entre deux chiffres.', 'Grande aiguille sur 3 : quinze minutes sont passées. Sur 6, c’est trente.', 'Si tu es bloqué, le point d’interrogation montre la place des aiguilles, mais il coûte des points.'],
+    },
+    train: {
+      name: 'Le train des suites', how: 'Trouve la suite des wagons et ajoute la pièce manquante',
+      about: 'Les wagons du train suivent une règle : rouge, jaune, rouge, jaune… Un wagon est vide. Trouve la suite, prends la bonne pièce sur le plateau et pose-la dans le wagon vide. Quand la suite est complète, les wagons sautent l’un après l’autre, la suite se joue comme une musique et le train part.',
+      steps: ['Choisis la version qui te convient.', 'Prends une pièce avec la main et amène-la au-dessus du wagon vide. Sans caméra, fais-la glisser ou touche-la.', 'Si deux wagons sont vides, touche la pièce puis son wagon.', 'Il y a huit trains. Fais-les tous partir.'],
+      tips: ['Dis la suite à voix haute : rouge, jaune, rouge… Ton oreille trouvera la prochaine.', 'Avec couleur et forme, cherche d’abord la couleur, puis la forme.', 'Avec les nombres, regarde de combien ça monte ou descend à chaque wagon.', 'Si tu es bloqué, le point d’interrogation montre la bonne pièce, mais il coûte des points.'],
+    },
     simon: {
       name: 'Mémoire des couleurs', how: 'Répète les couleurs dans le même ordre',
       about: 'Quatre couleurs s’allument l’une après l’autre et tu répètes l’ordre avec les mains. À chaque tour, une couleur s’ajoute.',
@@ -321,11 +444,11 @@ export default {
     privacy: {
       title: 'Confidentialité', description: 'Ce que devient l’image de ta caméra, quelles données sont traitées et comment exercer tes droits.',
       html: `<p>Dernière mise à jour : {updated}</p>
-<p><strong>En bref :</strong> l’image de ta caméra, les points de tes mains et de ton corps, ta voix et tes vidéos ne quittent pas ton appareil. Il n’y a pas de compte, et nous ne demandons ni ton nom ni ton adresse e-mail.</p>
+<p><strong>En bref :</strong> l’image de ta caméra, les points de tes mains, de ton corps et de ton visage, ta voix et tes vidéos ne quittent pas ton appareil. Il n’y a pas de compte, et nous ne demandons ni ton nom ni ton adresse e-mail.</p>
 <h2>Qui exploite ce site</h2>
 <p>Responsable du traitement : {owner}. Contact : {email}. L’adresse complète figure dans les <a href="/impressum/">mentions légales</a>.</p>
 <h2>Caméra et suivi des mouvements</h2>
-<p>La caméra s’ouvre seulement quand tu lances un jeu et que tu l’autorises, et elle se ferme quand tu quittes le jeu. À partir de l’image, 21 points de ta main, ou 33 points de ton corps dans les jeux avec tout le corps, sont repérés et utilisés dans le jeu. Cela se passe dans ton navigateur. L’image et les points ne sont ni enregistrés, ni envoyés à nous ou à d’autres, ni utilisés pour t’identifier ou pour la reconnaissance faciale.</p>
+<p>La caméra s’ouvre seulement quand tu lances un jeu et que tu l’autorises, et elle se ferme quand tu quittes le jeu. À partir de l’image, 21 points de ta main, ou 33 points de ton corps dans les jeux avec tout le corps, sont repérés et utilisés dans le jeu. Dans le jeu Loupe à rayons X, 478 points des visages, comme les yeux, la bouche et le menton, sont aussi repérés. Ils servent seulement à placer le crâne dessiné. Cela se passe dans ton navigateur. L’image et les points ne sont ni enregistrés, ni envoyés à nous ou à d’autres, ni utilisés pour t’identifier ou pour la reconnaissance faciale.</p>
 <h2>Micro et vidéos</h2>
 <p>Le micro n’est demandé que lorsque tu commences un enregistrement. La vidéo est créée sur ton appareil. C’est toi qui choisis de la garder ou de la partager. Si tu la partages, elle ne passe pas par nous : tu la donnes toi-même à l’application ou au site choisi. À partir de là, leurs règles de confidentialité s’appliquent.</p>
 <h2>Langue du site</h2>
@@ -334,6 +457,8 @@ export default {
 <p>Tes records, ton réglage du son et ton choix de cookies se trouvent dans le stockage local de ton navigateur. Un record n’est écrit que lorsque tu termines une partie, les choix du son et des cookies seulement quand tu les fais. Aucun ne contient de numéro permettant de t’identifier. Ils sont nécessaires aux fonctions que tu as demandées (§ 25 al. 2 n° 2 TDDDG). Si tu effaces les données de ton navigateur, ils sont effacés aussi.</p>
 <h2>Journaux du serveur</h2>
 <p>Le site est diffusé par les serveurs de Cloudflare, Inc. (États-Unis). Pour la sécurité et la recherche d’erreurs, Cloudflare peut conserver brièvement des données techniques comme l’adresse IP et le type de navigateur. La base légale est notre intérêt légitime à faire fonctionner le site en sécurité (art. 6, par. 1, point f du RGPD). Détails : <a href="https://www.cloudflare.com/privacypolicy/">politique de confidentialité de Cloudflare</a>.</p>
+<h2>Compteur de parties</h2>
+<p>Nous comptons les parties jouées pour savoir quels jeux plaisent. Si tu joues à un jeu pendant au moins 5 secondes, le site envoie à notre serveur le nom du jeu, le nombre de parties et de secondes, si tu as joué avec la caméra ou en touchant l’écran, et si c’était sur la page télévision. Grâce au type de navigateur que ton navigateur envoie de lui-même à chaque requête, le serveur distingue téléphone, tablette, ordinateur et télévision. Seuls des totaux par jour sont enregistrés, chez Cloudflare. Nous n’enregistrons ni ton adresse IP, ni ton type de navigateur, ni aucun numéro qui t’identifie, et nous n’utilisons pas de cookie pour cela. La base juridique est notre intérêt légitime à améliorer le site (art. 6, par. 1, point f du RGPD). Si ton navigateur envoie le signal « Global Privacy Control » ou « Do Not Track », ta partie n’est pas comptée.</p>
 <h2>Publicité</h2>
 {ads}
 <h2>Enfants</h2>

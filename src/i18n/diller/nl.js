@@ -62,11 +62,26 @@ export default {
       quiz: 'Tik op de ballon met het goede antwoord',
       trace: 'Begin bij de stip en volg de lijn zonder je vinger op te tillen',
       seek: 'Zoek het speelgoed van de kaart in de kamer en tik erop',
+      pairs: 'Draai twee kaarten om; zijn ze gelijk, dan zijn ze van jou',
+      row: 'Tik op een leeg vak en krijg er drie op een rij',
+      hockey: 'Sleep je pusher en schiet de puck in het andere doel',
+      color: 'Kies een kleur en tik waar je wilt kleuren',
+      rooms: 'Zet in elke gekleurde kamer een robot',
+      count: 'Tel de dingen en tik op zoveel vingers',
+      circuit: 'Tik op een draad om hem te draaien en laat de lamp branden',
+      differ: 'Tik op de plek die anders is',
+      beam: 'De linkerhelft stuurt de linker duikboot, de rechterhelft de rechter',
+      scale: 'Sleep een gewicht naar de rechterschaal',
+      pizza: 'Leg stukken op het bord en tik dan op de bel',
+      xray: 'Sleep met je vinger een venster over de familie',
+      hours: 'Pak de knop van de wijzer en draai naar het juiste getal',
+      train: 'Breng het ontbrekende stuk naar de lege wagon',
       simon: 'Tik de kleuren in dezelfde volgorde aan',
       rps: 'Tik op steen, papier of schaar',
       beat: 'Tik op de ring als de bal er is',
       drums: 'Tik op de trommels',
       piano: 'Tik op de toetsen of veeg eroverheen',
+      sketch: 'Sleep om te tekenen: boven hoog, onder laag',
       wave: 'Houd je vinger ingedrukt en beweeg: boven hoog, onder laag',
       kick: 'Tik onder de vallende bal, je voet gaat erheen',
       keeper: 'Tik op de ring, de keeper reikt ernaartoe',
@@ -85,12 +100,30 @@ export default {
     watch: 'Kijk', turn: 'Jouw beurt', rewatch: 'Kijk nog eens', bravo: 'Goed zo!',
     rpsCount: ['Steen', 'Papier', 'Schaar', 'Nu!'], rpsResult: ['Gelijk', 'Gewonnen!', 'Verloren'], rpsHand: 'Laat je hand zien', you: 'Jij', computer: 'Computer',
     bodyLost: 'Ik zie je niet, kom terug', bodyFront: 'Ga voor de camera staan', bodyFeet: 'Ga achteruit, laat je voeten zien', bodyHead: 'Ga achteruit, laat je hoofd zien', bodyRight: 'Iets naar rechts', bodyLeft: 'Iets naar links', bodyNear: 'Kom iets dichterbij', bodyGood: 'Mooi, blijf zo staan',
-    goal: 'Doelpunt!', hit: 'Geraakt!', jump: 'Spring', duck: 'Buk', goRight: 'Naar rechts', goLeft: 'Naar links', punch: 'Stoot', kick: 'Trap',
+    robots: 'Vang de robots!',
+    xrayParts: ['Duim', 'Wijsvinger', 'Middelvinger', 'Ringvinger', 'Pink', 'Pols', 'Handpalm'], xrayOnly: 'Laat alleen dit in het venster zien: {part}', xrayHa: 'Ha ha ha!', xrayNote: 'Dit is een tekening, geen echte röntgenfoto',
+    xrayTasks: { el: 'Krijg een hele hand in het venster', kafa: 'Krijg een hoofd in het venster', gozler: 'Alleen de ogen in het venster, de mond erbuiten', disler: 'Alleen de tanden in het venster, de ogen erbuiten', agiz: 'Doe in het venster je mond wijd open', elkafa: 'Een hoofd en een hand in hetzelfde venster', kafalar: 'Twee hoofden in één venster', gulus: 'Allemaal de mond wijd open in een venster' },
+    xrayFacts: ['Je hand heeft 27 botjes.', 'Je duim heeft 2 botjes, elke andere vinger heeft er 3.', 'Je pols heeft 8 kleine botjes.', 'Je handpalm heeft 5 lange botten.', 'Meer dan de helft van je botten zit in je handen en voeten.', 'Baby’s hebben meer botten dan volwassenen. Sommige groeien aan elkaar.', 'Je kleinste botje zit in je oor.'],
+    minutes: '{n} min', goal: 'Doelpunt!', hit: 'Geraakt!', jump: 'Spring', duck: 'Buk', goRight: 'Naar rechts', goLeft: 'Naar links', punch: 'Stoot', kick: 'Trap',
     pullCorner: 'Pak de rode hoek en trek tot de oppervlakte klopt', withAdult: 'Speel samen met een volwassene', makeArea: 'Maak een oppervlakte van {n} vierkantjes', area: 'Oppervlakte {n}', edge: 'Omtrek {n}', sameEdge: 'Zelfde omtrek, andere oppervlakte!',
     modes: 'Hoe wil je spelen?', version: 'Versie: {name}', film: 'Spelen en filmen', filmEnd: 'Video stoppen en delen', bothHands: 'Laat beide handen zien en pak het instrument', otherHand: 'Laat ook je andere hand zien', tuneDone: 'Bravo, speel het gerust nog eens', perfect: 'Perfect', good: 'Goed',
     songs: { jingle: 'Jingle Bells', nese: 'Ode aan de vreugde', yildiz: 'Altijd is Kortjakje ziek', saints: 'When the Saints', elise: 'Für Elise', turk: 'Turkse mars', cancan: 'Cancan', jacques: 'Vader Jacob' },
     alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
     versions: {
+      train: { renk: 'Kleuren: vanaf 4', sekil: 'Vormen', ikisi: 'Kleur en vorm', sayi: 'Getallen: vanaf 6' },
+      xray: { serbest: 'Vrij: plezier voor iedereen', gorev: 'Met opdrachten: 90 seconden' },
+      hours: { tam: 'Hele uren: vanaf 6', bucuk: 'Half en kwart', dakika: 'Vijf minuten', sonra: 'Hoeveel later?' },
+      pizza: { kolay: 'Makkelijk: vanaf 7', denk: 'Gelijke breuken', topla: 'Optellen', karisik: 'Gemengde stukken' },
+      scale: { kolay: 'Makkelijk: vanaf 7', gizli: 'Geheim gewicht', iki: 'Beide schalen', zor: 'Moeilijk' },
+      beam: { minik: 'Kleintjes: 4–5 jaar', kolay: 'Makkelijk: vanaf 6', zor: 'Moeilijk', robot: 'Met de robot' },
+      differ: { kolay: 'Makkelijk: 6–7 jaar', orta: 'Gemiddeld: vanaf 8 jaar', zor: 'Moeilijk', ayna: 'Spiegel' },
+      circuit: { kolay: 'Makkelijk: 6–8 jaar', orta: 'Gemiddeld: vanaf 9 jaar', zor: 'Moeilijk', usta: 'Expert' },
+      count: { bes: '1 tot 5: 3–4 jaar', on: '1 tot 10: 5–6 jaar', topla: 'Plus', cikar: 'Min' },
+      rooms: { minik: 'Makkelijk: 2–4 jaar', kolay: 'Makkelijk: 5–7 jaar', zor: 'Moeilijk: boven 7', usta: 'Expert' },
+      color: { hayvan: 'Dieren', tasit: 'Voertuigen', doga: 'Natuur', sayi: 'Kleuren op nummer' },
+      hockey: { kolay: 'Makkelijke robot', zor: 'Moeilijke robot', cift: 'Twee pucks', iki: 'Met z’n tweeën' },
+      row: { kolay: 'Makkelijke robot', zor: 'Moeilijke robot', kayan: 'Schuivende stukken', iki: 'Met z’n tweeën' },
+      pairs: { resim: 'Plaatjes', sayi: 'Getallen', robot: 'Tegen de robot', iki: 'Met z’n tweeën' },
       seek: { bul: 'Zoeken', golge: 'Schaduw', dolap: 'Deuren openen', fener: 'Zaklamp' },
       trace: { yol: 'Paden', buyuk: 'ABC', kucuk: 'abc', rakam: '123' },
       quiz: { say: 'Tellen', topla: 'Optellen', cikar: 'Aftrekken', carp: 'Vermenigvuldigen' },
@@ -186,6 +219,12 @@ export default {
       steps: ['Beweeg je hand naar links en rechts, het gele racket volgt je.', 'Elke teruggeslagen bal is 1 punt.', 'Gaat de bal voorbij je tegenstander, dan krijg je 5 punten.'],
       tips: ['Met de rand van het racket gaat de bal schuiner.', 'Schuif je hand mee tijdens het slaan om de bal te sturen.', 'De bal gaat bij elke slag sneller, dus ga terug naar het midden.'],
     },
+    sketch: {
+      name: 'Teken muziek', how: 'Knijp twee vingers samen, teken in de lucht en luister',
+      about: 'Elke lijn die je in de lucht tekent, wordt muziek. Breng duim en wijsvinger bij elkaar en er komt een glanzende groene buis uit je hand. Een roze licht gaat van links naar rechts en laat je lijn klinken waar het hem raakt: boven hoog, onder laag. Het wijsje blijft rondgaan en elke nieuwe lijn doet mee.',
+      steps: ['Laat je hand aan de camera zien. Op je vingertoppen verschijnen twee vierkantjes.', 'Breng duim en wijsvinger bij elkaar en beweeg je hand. Doe je vingers open om de lijn te stoppen.', 'Volg het roze licht en luister naar je tekening. Teken er nieuwe lijnen bij.', 'Druk op de wisknop om opnieuw te beginnen.'],
+      tips: ['De tonen passen altijd bij elkaar, fout spelen is lastig.', 'Een kort tikje is één toon; een rij stippen wordt een ritme.', 'Een vlakke lijn is een lange toon, een golflijn is een wijsje.', 'Teken een ring en je hoort twee tonen tegelijk.', 'Schrijf je naam, luister hoe hij klinkt en maak een video.'],
+    },
     sax: {
       name: 'Saxofoon', how: 'Houd de saxofoon met twee handen vast en druk met je vingers op de kleppen',
       about: 'Een 3D-saxofoon zit tussen je handen en draait en kantelt met ze mee. Buig je een vinger, dan gaat de klep eronder dicht en hoor je een toon.',
@@ -270,6 +309,90 @@ export default {
       steps: ['Kies hoe je zoekt: zoeken, schaduw, deuren openen of zaklamp.', 'Kijk op de kaart bovenaan welk speelgoed kwijt is.', 'Houd je wijsvinger even op het speelgoed. Zonder camera is tikken genoeg; bij de zaklamp houd je je vinger ingedrukt.', 'Vind zoveel mogelijk speelgoed in 60 seconden.'],
       tips: ['Verkeerd speelgoed kost geen punten.', 'Onthoud wat je achter elke deur zag, dat helpt je later.', 'De kamer wordt elke keer een beetje voller.', 'Met de camera zie je jezelf in de spiegel aan de muur.'],
     },
+    pairs: {
+      name: 'Zoek het paar', how: 'Zoek twee gelijke kaarten tussen de verborgen kaarten',
+      about: 'De kaarten liggen omgekeerd. Je draait er steeds twee om, en als ze gelijk zijn heb je een paar. Onthoud waar alles ligt en speel alleen, tegen de robot of om de beurt met een vriend.',
+      steps: ['Kies hoe je speelt: plaatjes, getallen, tegen de robot of met z’n tweeën.', 'Houd je wijsvinger even op een kaart om hem om te draaien. Zonder camera is tikken genoeg.', 'Draai een tweede kaart om. Zijn ze gelijk, dan is het paar van jou, anders draaien ze terug.', 'Vind alle paren.'],
+      tips: ['Als je alleen speelt, zie je aan het begin even alle kaarten. Kijk goed.', 'Bij getallen hoort elk getal bij de kaart met evenveel appels.', 'Een tafel met weinig fouten levert meer punten op.', 'Met z’n tweeën mag wie een paar vindt nog een keer.'],
+    },
+    row: {
+      name: 'Drie op een rij', how: 'Leg drie stukken naast elkaar, onder elkaar of schuin',
+      about: 'Om de beurt leg je een stuk op een bord met negen vakken. Wie er drie op een rij heeft, wint de ronde. Speel tegen de robot of met een vriend; bij schuivende stukken heeft niemand er meer dan drie op het bord.',
+      steps: ['Kies je tegenstander: makkelijke robot, moeilijke robot, schuivende stukken of met z’n tweeën.', 'Ben je aan de beurt, houd je wijsvinger dan even op een leeg vak. Zonder camera is tikken genoeg.', 'Leg drie van je stukken naast elkaar, onder elkaar of schuin.', 'Wie drie rondes wint, beslist de wedstrijd. Er zijn hoogstens vijf rondes.'],
+      tips: ['Heeft je tegenstander er twee op een rij, blokkeer dan het derde vak.', 'Het middelste vak hoort bij de meeste rijen, denk daar eerst aan.', 'Bij schuivende stukken verdwijnt bij het vierde je oudste stuk. Let op het knipperende stuk.', 'Ook de moeilijke robot vergist zich soms. Grijp je kans.'],
+    },
+    hockey: {
+      name: 'Airhockey', how: 'Schiet de puck met je hand in het andere doel',
+      about: 'Raak de glijdende puck met je pusher, schiet hem in het andere doel en bescherm je eigen doel. Speel tegen de robot of met een vriend op hetzelfde scherm. Wie het eerst vijf keer scoort, wint.',
+      steps: ['Kies een versie: makkelijke robot, moeilijke robot, twee pucks of met z’n tweeën.', 'Beweeg je hand en de blauwe pusher volgt je. Zonder camera beweeg je hem met je vinger, de muis of de pijltjestoetsen.', 'Schiet de puck in het andere doel. Je pusher blijft op je eigen helft.', 'Met z’n tweeën bestuurt ieder de pusher op de eigen helft.'],
+      tips: ['Wacht een stukje voor je doel, dan houd je meer tegen.', 'Laat de puck via de rand langs de robot gaan.', 'Hoe sneller je slaat, hoe sneller de puck gaat.', 'Samen op één toetsenbord: links W, A, S, D en rechts de pijltjestoetsen.'],
+    },
+    color: {
+      name: 'Kleurboek', how: 'Kies een kleur en vul de tekening met je vinger',
+      about: 'Kleur twaalf tekeningen in de kleuren die jij wilt. De verf spreidt zich uit vanaf je vinger en blijft binnen de lijnen. Er is geen tijd en niets is fout; bij kleuren op nummer zoek je de kleur bij elk nummer.',
+      steps: ['Kies je tekeningen: dieren, voertuigen, natuur of kleuren op nummer.', 'Houd je vinger even op een kleur. Zonder camera is tikken genoeg.', 'Wijs daarna op dezelfde manier een vlak aan en de verf spreidt zich uit.', 'Tik op de pijl voor een nieuwe tekening. Je tekeningen blijven staan zolang het spel open is.'],
+      tips: ['Niet blij met de kleur? Kleur hetzelfde vlak opnieuw.', 'Wit werkt als een gum.', 'Schuif op een aanraakscherm met je vinger zonder hem op te tillen om lege vlakken na elkaar te vullen.', 'Bij kleuren op nummer zijn de felle kleuren de kleuren van die tekening.'],
+    },
+    rooms: {
+      name: 'Robotkamers', how: 'Zet in elke kamer een robot en vang daarna de vliegende robots',
+      about: 'Het bord is verdeeld in gekleurde kamers en in elke kamer woont een robot. De kleintjes vullen alleen de kamers; grotere kinderen zetten één robot in elke rij en kolom, en robots raken elkaar nooit. Is het bord klaar, dan stijgen de robots op en vang je ze met je handen.',
+      steps: ['Kies de versie voor je leeftijd.', 'Houd je vinger even op een vak en er vliegt een robot naartoe. Zonder camera is tikken genoeg.', 'Vanaf 5 jaar staat er één robot in elke rij, kolom en kleur, en robots raken elkaar ook schuin niet.', 'Zijn alle kamers vol, dan vliegen de robots weg. Raak ze allemaal aan voordat de tijd om is.'],
+      tips: ['Begin met de kleinste kamer, daar is de minste keus.', 'Op een vak met een kruis komt geen robot.', 'In de moeilijke versie zet je met de kruisknop je eigen tekens.', 'Kom je er niet uit? Tik op de lamp en een goed vak licht op.'],
+    },
+    count: {
+      name: 'Hoeveel vingers?', how: 'Tel wat je ziet en steek zoveel vingers op',
+      about: 'De robot laat je appels, eenden en auto’s zien. Tel ze en steek zoveel vingers op. De camera telt de vingers van allebei je handen en de robot zegt welk getal hij ziet. Een fout getal stopt het spel niet en er loopt geen klok. Grotere kinderen maken plus- en minsommen met hun vingers.',
+      steps: ['Kies de versie voor je leeftijd.', 'Tel de dingen op de witte kaart.', 'Steek zoveel vingers op en houd je hand even stil. Zonder camera tik je op de getekende vingers.', 'Klopt het getal, dan springen de dingen één voor één en worden ze geteld. Er zijn tien vragen.'],
+      tips: ['Draai je handpalm naar de camera en spreid je vingers.', 'Laat bij getallen boven de vijf allebei je handen samen zien.', 'Kom je er niet uit? Wacht even, dan gaan de dingen zichzelf tellen.', 'Welke vingers je opsteekt maakt niet uit, alleen hoeveel.'],
+    },
+    circuit: {
+      name: 'Bouw een stroomkring', how: 'Draai de draden, verbind de batterij met de lamp en doe het licht aan',
+      about: 'Op het bord liggen een batterij, lampen en draden die verkeerd staan. Draai de draden tot er een gesloten weg loopt van de ene kant van de batterij, door de lamp, naar de andere kant. De stroom volgt echte regels: is de weg gesloten, dan brandt de lamp, en komen de twee kanten van de batterij direct bij elkaar, dan krijg je kortsluiting. De moeilijke versies hebben ook een schakelaar en parallelle takken.',
+      steps: ['Kies de versie die bij je past.', 'Houd je vinger even op een draad en hij draait. Zonder camera is tikken genoeg.', 'Maak een weg van de pluskant van de batterij, door de lamp, terug naar de minkant.', 'Branden alle lampen, dan komt de volgende stroomkring. Er zijn er vier.'],
+      tips: ['Een rode draad zit vast aan de pluskant van de batterij, een blauwe aan de minkant.', 'Een rode bliksem betekent kortsluiting: de stroom gaat terug zonder door een lamp te lopen.', 'Een open schakelaar houdt de stroom tegen. Houd je vinger erop om hem te sluiten.', 'Lampen achter elkaar op dezelfde weg branden minder fel.'],
+    },
+    differ: {
+      name: 'Zoek de verschillen', how: 'Vergelijk twee plaatjes en wijs elk verschil aan',
+      about: 'De twee plaatjes lijken eerst hetzelfde, maar er ontbreekt iets, of iets heeft een andere kleur of een andere grootte. Zoek alle verschillen in de tuin, onder water, in de ruimte en in de stad. De plaatjes worden elke keer opnieuw gemaakt, dus de verschillen zijn steeds anders. In de spiegelversie is het tweede plaatje gespiegeld.',
+      steps: ['Kies de versie die bij je past.', 'Vergelijk de twee plaatjes.', 'Zie je een verschil, houd je vinger er dan even op. Zonder camera is tikken genoeg. Het mag in allebei de plaatjes.', 'Heb je ze allemaal, dan komt het volgende plaatje. Er zijn er vier.'],
+      tips: ['Kijk van links naar rechts, rij voor rij.', 'Tel de ramen, de appels en de bloemblaadjes.', 'Kom je er niet uit, dan laat het vraagteken een verschil zien, maar dat plaatje levert iets minder op.', 'Gokken kost ook punten, dus kijk eerst goed.'],
+    },
+    beam: {
+      name: 'Geef het licht door', how: 'Stuur twee duikboten omhoog en omlaag en geef de lichtring door',
+      about: 'De zee is donker en de twee duikboten hebben samen één lichtring. Stuur hem naar de overkant, laat hem door de ster gaan en vang hem op. Bij elke vangst wordt de zee wat lichter en komen er vissen tevoorschijn. Speel met iemand naast je, alleen met twee handen of met de robot. Niemand verliest, jullie zijn één team.',
+      steps: ['Kies de versie die bij je past.', 'Een vinger in de linkerhelft van het scherm stuurt de linker duikboot, een vinger in de rechterhelft de rechter. Met de robot is alleen de linker van jou.', 'De ring vertrekt vanzelf. De stippen laten zijn weg zien.', 'Breng de andere duikboot naar het einde van de weg en vang de ring. Er zijn zestien passes.'],
+      tips: ['Beweeg voordat de ring vertrekt, zodat de stippen door de ster lopen.', 'Met z’n tweeën staat de een links en de ander rechts.', 'Raakt de ring een kwal, dan gaat hij uit. Blijf er dus uit de buurt.', 'Op het toetsenbord stuur je links met W en S en rechts met de pijlen omhoog en omlaag.'],
+    },
+    scale: {
+      name: 'De weegschaal', how: 'Leg gewichten op de schaal en maak beide kanten gelijk',
+      about: 'Op de linkerschaal ligt speelgoed. Kies de juiste gewichten en leg ze op de rechterschaal tot de weegschaal recht staat. De weegschaal laat het verschil zien: hoe groter, hoe schever de arm. Bij het geheime gewicht ontdek je door te wegen hoe zwaar het speelgoed is. Bij beide schalen moet je ook gewichten naast het speelgoed leggen.',
+      steps: ['Kies de versie die bij je past.', 'Pak een gewicht met je vingers en open je hand boven de schaal. Zonder camera sleep je het, of tik je eerst op het gewicht en dan op de schaal.', 'Kijk naar het teken in het midden: groter, kleiner of gelijk.', 'Zijn beide kanten gelijk, dan komt het volgende speelgoed. Er zijn er acht.'],
+      tips: ['Reken eerst en leg dan: minder zetten geven meer punten.', 'Te zwaar? Haal een gewicht eraf en leg het op het blad.', 'Een gewicht naast het speelgoed werkt als aftrekken: 9 = 6 + 3.', 'Kom je er niet uit, dan laat het vraagteken zien waar een gewicht hoort, maar dat kost punten.'],
+    },
+    pizza: {
+      name: 'Pizzabreuken', how: 'Leg zoveel pizza op het bord als de breuk zegt',
+      about: 'De robot bestelt pizza, maar schrijft de bestelling als breuk. Leg zoveel pizza op het bord en luid de bel. In de makkelijke versie zie je ook een plaatje van de breuk. Bij gelijke breuken maak je een helft van een pizza met vier of acht stukken. Bij optellen voeg je twee breuken samen. Bij gemengde stukken zijn de stukken niet even groot.',
+      steps: ['Kies de versie die bij je past.', 'Pak een stuk met je vingers en open je hand boven het bord. Zonder camera sleep je het of tik je er één keer op.', 'Is het bord klaar, luid dan de bel. Met de camera houd je je vinger even boven de bel.', 'Klopt de bestelling, dan komt de volgende. Er zijn er acht.'],
+      tips: ['Het onderste getal zegt in hoeveel gelijke delen de pizza is gesneden, het bovenste hoeveel er nodig zijn.', 'Eerst denken, dan bellen: in één keer goed geeft drie punten.', 'Te veel? Haal een stuk van het bord.', 'Kom je er niet uit, dan laat het vraagteken zien hoe vol het bord moet, maar dat kost punten.'],
+    },
+    xray: {
+      name: 'Röntgenlens', how: 'Knijp, trek een venster open en zie de botten',
+      about: 'Knijp in de lucht twee vingers samen en trek: voor je gaat een magisch venster open. Handen worden daarin lachende botjes en gezichten vrolijke schedels. Doe je je mond open, dan doet de schedel mee. Haal je ouders, broer of zus erbij: jullie kunnen met vier mensen tegelijk spelen. De botten zijn getekend, het is geen echte röntgenfoto.',
+      steps: ['Ga samen voor de camera staan, met jullie gezichten en handen goed in beeld.', 'Knijp duim en wijsvinger samen, trek je hand schuin weg en open je vingers. Het venster blijft in de lucht hangen.', 'Speel vrij zo lang je wilt, of zorg in de versie met opdrachten dat in het venster staat wat de tekst vraagt.'],
+      tips: ['Pak een hoek om het venster groter te maken, of een rand om het te verplaatsen.', 'Maak het venster heel klein om het te sluiten.', 'Eén opent het venster, de anderen stappen erin: passen er twee hoofden in één venster?', 'Zonder camera sleep je met je vinger of muis een venster over de getekende familie.'],
+    },
+    hours: {
+      name: 'Zet de klok', how: 'Draai de wijzers naar de tijd op de kaart',
+      about: 'Lees de tijd op de kaart en draai de wijzers van de grote klok daarheen. De korte rode wijzer geeft de uren aan, de lange blauwe de minuten. Draait de grote wijzer, dan schuift de kleine langzaam mee, net als bij een echte klok. In de moeilijkste versie tel je minuten op of trek je ze af.',
+      steps: ['Kies de versie die bij je past.', 'Pak de knop van de wijzer met je vingers, draai en open je hand. Zonder camera sleep je hem, of tik je eerst op de wijzer en dan op het getal.', 'Klopt de tijd, dan gaat de wekker af en komt de volgende. Er zijn er acht.'],
+      tips: ['Zet eerst de grote wijzer en dan de kleine: minder zetten geven meer punten.', 'Bij half staat de kleine wijzer precies tussen twee getallen.', 'Staat de grote wijzer op 3, dan zijn er vijftien minuten voorbij. Op 6 zijn het er dertig.', 'Kom je er niet uit, dan laat het vraagteken zien waar de wijzers horen, maar dat kost punten.'],
+    },
+    train: {
+      name: 'Patronentrein', how: 'Vind het patroon in de wagons en leg het ontbrekende stuk erbij',
+      about: 'In de wagons van de trein zit een patroon: rood, geel, rood, geel… Eén wagon is leeg. Vind het patroon, pak het juiste stuk van het blad en leg het in de lege wagon. Is de rij compleet, dan springen de wagons één voor één, klinkt het patroon als muziek en vertrekt de trein.',
+      steps: ['Kies de versie die bij je past.', 'Pak een stuk met je hand en breng het boven de lege wagon. Zonder camera sleep je het of tik je erop.', 'Zijn er twee wagons leeg, tik dan op het stuk en daarna op zijn wagon.', 'Er zijn acht treinen. Laat ze allemaal vertrekken.'],
+      tips: ['Zeg het patroon hardop: rood, geel, rood… Je oor vindt de volgende.', 'Zoek bij kleur en vorm eerst de kleur en dan de vorm.', 'Kijk bij de getallen hoeveel er per wagon bij komt of af gaat.', 'Kom je er niet uit, dan laat het vraagteken het juiste stuk zien, maar dat kost punten.'],
+    },
     simon: {
       name: 'Kleuren onthouden', how: 'Herhaal de kleuren in dezelfde volgorde',
       about: 'Vier kleuren lichten na elkaar op en jij herhaalt de volgorde met je handen. Elke ronde komt er een kleur bij.',
@@ -321,11 +444,11 @@ export default {
     privacy: {
       title: 'Privacy', description: 'Wat er met je camerabeeld gebeurt, welke gegevens worden verwerkt en hoe je je rechten gebruikt.',
       html: `<p>Laatst bijgewerkt: {updated}</p>
-<p><strong>In het kort:</strong> je camerabeeld, de punten van je handen en lichaam, je stem en je video’s verlaten je apparaat niet. Er zijn geen accounts en we vragen niet om je naam of e-mailadres.</p>
+<p><strong>In het kort:</strong> je camerabeeld, de punten van je handen, lichaam en gezicht, je stem en je video’s verlaten je apparaat niet. Er zijn geen accounts en we vragen niet om je naam of e-mailadres.</p>
 <h2>Wie de site beheert</h2>
 <p>Verwerkingsverantwoordelijke: {owner}. Contact: {email}. Het volledige adres staat in het <a href="/impressum/">colofon</a>.</p>
 <h2>Camera en bewegingsherkenning</h2>
-<p>De camera gaat alleen open als je een spelletje start en toestemming geeft, en gaat dicht als je het spel verlaat. Uit het beeld worden 21 punten van je hand gehaald, of 33 punten van je lichaam bij spelletjes met je hele lichaam, en die worden in het spel gebruikt. Dit gebeurt in je browser. Het beeld en de punten worden niet opgeslagen, niet naar ons of anderen gestuurd en niet gebruikt om je te identificeren of voor gezichtsherkenning.</p>
+<p>De camera gaat alleen open als je een spelletje start en toestemming geeft, en gaat dicht als je het spel verlaat. Uit het beeld worden 21 punten van je hand gehaald, of 33 punten van je lichaam bij spelletjes met je hele lichaam, en die worden in het spel gebruikt. In het spel Röntgenlens worden ook 478 punten van de gezichten in beeld gehaald, zoals ogen, mond en kin. Die dienen alleen om de getekende schedel te plaatsen. Dit gebeurt in je browser. Het beeld en de punten worden niet opgeslagen, niet naar ons of anderen gestuurd en niet gebruikt om je te identificeren of voor gezichtsherkenning.</p>
 <h2>Microfoon en video’s</h2>
 <p>De microfoon wordt alleen gevraagd als je een video-opname start. De video wordt op je apparaat gemaakt. Jij kiest of je hem bewaart of deelt. Deel je hem, dan loopt de video niet via ons: je geeft hem zelf aan de app of site die je kiest. Vanaf dat moment gelden hun privacyregels.</p>
 <h2>Taal van de site</h2>
@@ -334,6 +457,8 @@ export default {
 <p>Je records, je geluidsinstelling en je cookiekeuze staan in de lokale opslag van je browser. Een record wordt pas geschreven als je een spel afmaakt, de keuzes voor geluid en cookies pas als je ze maakt. Geen van deze gegevens bevat een nummer waarmee je te herkennen bent. Ze zijn nodig voor de functies waar je om vroeg (§ 25 lid 2 nr. 2 TDDDG). Wis je je browsergegevens, dan worden ze ook gewist.</p>
 <h2>Serverlogboeken</h2>
 <p>De site wordt geleverd via servers van Cloudflare, Inc. (VS). Voor de veiligheid en om fouten te vinden kan Cloudflare technische gegevens zoals IP-adres en browsertype korte tijd bewaren. De rechtsgrond is ons gerechtvaardigd belang bij een veilige werking van de site (art. 6 lid 1 onder f AVG). Meer informatie: <a href="https://www.cloudflare.com/privacypolicy/">privacyverklaring van Cloudflare</a>.</p>
+<h2>Spelteller</h2>
+<p>We tellen gespeelde spelletjes om te zien welke populair zijn. Speel je een spel minstens 5 seconden, dan stuurt de site naar onze server de naam van het spel, het aantal rondes en seconden, of je met de camera of met aanraken speelde en of het op de tv-pagina was. Aan het browsertype dat je browser bij elk verzoek vanzelf meestuurt, ziet de server of het een telefoon, tablet, computer of tv is. We bewaren alleen totalen per dag, bij Cloudflare. Je IP-adres, je browsertype of een nummer dat jou identificeert slaan we niet op, en we gebruiken hiervoor geen cookies. De rechtsgrond is ons gerechtvaardigd belang om de site te verbeteren (art. 6 lid 1 onder f AVG). Stuurt je browser het signaal ‘Global Privacy Control’ of ‘Do Not Track’, dan wordt je spel niet geteld.</p>
 <h2>Advertenties</h2>
 {ads}
 <h2>Kinderen</h2>

@@ -62,11 +62,26 @@ export default {
       quiz: 'Chạm vào quả bóng có đáp án đúng',
       trace: 'Bắt đầu từ chấm tròn và đi theo nét, không nhấc ngón tay',
       seek: 'Tìm món đồ chơi trên thẻ ở trong phòng rồi chạm vào nó',
+      pairs: 'Lật hai thẻ, nếu giống nhau thì là của bạn',
+      row: 'Chạm vào ô trống và xếp ba quân thẳng hàng',
+      hockey: 'Kéo tay cầm của bạn và đưa đĩa vào khung thành bên kia',
+      color: 'Chọn một màu rồi chạm vào chỗ muốn tô',
+      rooms: 'Đặt một robot vào mỗi căn phòng màu',
+      count: 'Đếm đồ vật rồi chạm vào bấy nhiêu ngón tay',
+      circuit: 'Chạm vào dây để xoay và thắp sáng bóng đèn',
+      differ: 'Chạm vào chỗ khác nhau',
+      beam: 'Nửa trái điều khiển tàu bên trái, nửa phải điều khiển tàu bên phải',
+      scale: 'Kéo quả cân thả vào đĩa bên phải',
+      pizza: 'Chuyển miếng bánh vào đĩa rồi chạm vào chuông',
+      xray: 'Kéo ngón tay để mở cửa sổ lên gia đình',
+      hours: 'Nắm núm ở đầu kim và xoay đến đúng số',
+      train: 'Chuyển mảnh còn thiếu vào toa trống',
       simon: 'Chạm vào các màu theo đúng thứ tự',
       rps: 'Chạm vào búa, bao hoặc kéo',
       beat: 'Chạm vào vòng tròn khi bóng rơi tới',
       drums: 'Chạm vào trống',
       piano: 'Chạm vào phím hoặc lướt qua các phím',
+      sketch: 'Kéo ngón tay để vẽ: ở trên âm cao, ở dưới âm trầm',
       wave: 'Giữ ngón tay và di chuyển: lên là cao, xuống là trầm',
       kick: 'Chạm vào dưới quả bóng đang rơi, chân sẽ đưa tới đó',
       keeper: 'Chạm vào vòng tròn, thủ môn sẽ vươn tới',
@@ -85,12 +100,30 @@ export default {
     watch: 'Hãy xem', turn: 'Đến lượt bạn', rewatch: 'Xem lại nhé', bravo: 'Giỏi lắm!',
     rpsCount: ['Búa', 'Bao', 'Kéo', 'Ra tay!'], rpsResult: ['Hòa', 'Bạn thắng!', 'Bạn thua'], rpsHand: 'Đưa tay ra', you: 'Bạn', computer: 'Máy tính',
     bodyLost: 'Không thấy bạn, hãy quay lại', bodyFront: 'Đứng trước camera', bodyFeet: 'Lùi lại để thấy bàn chân', bodyHead: 'Lùi lại để thấy đầu', bodyRight: 'Sang phải một chút', bodyLeft: 'Sang trái một chút', bodyNear: 'Lại gần một chút', bodyGood: 'Tốt lắm, đứng yên đó',
-    goal: 'Vào rồi!', hit: 'Bạn bị trúng rồi!', jump: 'Nhảy', duck: 'Cúi xuống', goRight: 'Sang phải', goLeft: 'Sang trái', punch: 'Đấm', kick: 'Đá',
+    robots: 'Bắt robot nào!',
+    xrayParts: ['Ngón cái', 'Ngón trỏ', 'Ngón giữa', 'Ngón áp út', 'Ngón út', 'Cổ tay', 'Lòng bàn tay'], xrayOnly: 'Chỉ để thấy phần này trong cửa sổ: {part}', xrayHa: 'Ha ha ha!', xrayNote: 'Đây là hình vẽ, không phải ảnh X-quang thật',
+    xrayTasks: { el: 'Đưa cả bàn tay vào cửa sổ', kafa: 'Đưa một cái đầu vào cửa sổ', gozler: 'Chỉ để thấy mắt, miệng ở ngoài', disler: 'Chỉ để thấy răng, mắt ở ngoài', agiz: 'Há miệng thật to trong cửa sổ', elkafa: 'Một cái đầu và một bàn tay trong cùng cửa sổ', kafalar: 'Hai cái đầu trong một cửa sổ', gulus: 'Mọi người cùng há miệng thật to trong cửa sổ' },
+    xrayFacts: ['Mỗi bàn tay của bạn có 27 xương.', 'Ngón cái có 2 xương, mỗi ngón khác có 3 xương.', 'Cổ tay của bạn có 8 xương nhỏ.', 'Lòng bàn tay của bạn có 5 xương dài.', 'Hơn một nửa số xương của bạn nằm ở bàn tay và bàn chân.', 'Em bé có nhiều xương hơn người lớn. Khi lớn lên, một số xương dính liền lại.', 'Xương nhỏ nhất của bạn nằm trong tai.'],
+    minutes: '{n} phút', goal: 'Vào rồi!', hit: 'Bạn bị trúng rồi!', jump: 'Nhảy', duck: 'Cúi xuống', goRight: 'Sang phải', goLeft: 'Sang trái', punch: 'Đấm', kick: 'Đá',
     pullCorner: 'Nắm góc đỏ và kéo để tìm diện tích đúng', withAdult: 'Chơi cùng người lớn', makeArea: 'Tạo diện tích {n} ô', area: 'Diện tích {n}', edge: 'Chu vi {n}', sameEdge: 'Cùng chu vi, khác diện tích!',
     modes: 'Chơi thế nào đây?', version: 'Phiên bản: {name}', film: 'Chơi và quay video', filmEnd: 'Kết thúc và chia sẻ video', bothHands: 'Đưa cả hai tay ra để cầm nhạc cụ', otherHand: 'Đưa cả tay kia ra nữa', tuneDone: 'Hoan hô, chơi lại nếu bạn muốn', perfect: 'Hoàn hảo', good: 'Tốt',
     songs: { jingle: 'Jingle Bells', nese: 'Khúc hoan ca', yildiz: 'Twinkle, Twinkle, Little Star', saints: 'When the Saints', elise: 'Für Elise', turk: 'Hành khúc Thổ Nhĩ Kỳ', cancan: 'Can-can', jacques: 'Frère Jacques' },
     alphabet: 'AĂÂBCDĐEÊGHIKLMNOÔƠPQRSTUƯVXY',
     versions: {
+      train: { renk: 'Màu sắc: từ 4 tuổi', sekil: 'Hình dạng', ikisi: 'Màu và hình', sayi: 'Số: từ 6 tuổi' },
+      xray: { serbest: 'Tự do: cả nhà cùng vui', gorev: 'Nhiệm vụ: 90 giây' },
+      hours: { tam: 'Giờ đúng: từ 6 tuổi', bucuk: 'Giờ rưỡi và 15 phút', dakika: 'Từng năm phút', sonra: 'Bao lâu sau?' },
+      pizza: { kolay: 'Dễ: từ 7 tuổi', denk: 'Phân số bằng nhau', topla: 'Phép cộng', karisik: 'Miếng to nhỏ' },
+      scale: { kolay: 'Dễ: từ 7 tuổi', gizli: 'Cân nặng bí mật', iki: 'Hai đĩa cân', zor: 'Khó' },
+      beam: { minik: 'Bé: 4–5 tuổi', kolay: 'Dễ: từ 6 tuổi', zor: 'Khó', robot: 'Với robot' },
+      differ: { kolay: 'Dễ: 6–7 tuổi', orta: 'Vừa: từ 8 tuổi', zor: 'Khó', ayna: 'Gương' },
+      circuit: { kolay: 'Dễ: 6–8 tuổi', orta: 'Vừa: từ 9 tuổi', zor: 'Khó', usta: 'Bậc thầy' },
+      count: { bes: 'Từ 1 đến 5: 3–4 tuổi', on: 'Từ 1 đến 10: 5–6 tuổi', topla: 'Phép cộng', cikar: 'Phép trừ' },
+      rooms: { minik: 'Dễ: 2–4 tuổi', kolay: 'Dễ: 5–7 tuổi', zor: 'Khó: trên 7 tuổi', usta: 'Bậc thầy' },
+      color: { hayvan: 'Động vật', tasit: 'Xe cộ', doga: 'Thiên nhiên', sayi: 'Tô màu theo số' },
+      hockey: { kolay: 'Robot dễ', zor: 'Robot khó', cift: 'Hai đĩa', iki: 'Hai người' },
+      row: { kolay: 'Robot dễ', zor: 'Robot khó', kayan: 'Quân di chuyển', iki: 'Hai người' },
+      pairs: { resim: 'Hình ảnh', sayi: 'Số', robot: 'Đấu với robot', iki: 'Hai người' },
       seek: { bul: 'Tìm đồ chơi', golge: 'Tìm theo bóng', dolap: 'Mở cửa tủ', fener: 'Đèn pin' },
       trace: { yol: 'Đường nét', buyuk: 'ABC', kucuk: 'abc', rakam: '123' },
       quiz: { say: 'Đếm', topla: 'Cộng', cikar: 'Trừ', carp: 'Nhân' },
@@ -186,6 +219,12 @@ export default {
       steps: ['Đưa tay sang trái và phải, chiếc vợt vàng sẽ đi theo.', 'Mỗi lần đỡ được 1 điểm.', 'Nếu bóng lọt qua đối thủ, bạn được 5 điểm.'],
       tips: ['Đánh bằng mép vợt để có góc hẹp hơn.', 'Lướt tay khi đánh để điều khiển hướng bóng.', 'Bóng nhanh dần sau mỗi cú đánh, nhớ trở về giữa.'],
     },
+    sketch: {
+      name: 'Vẽ nhạc', how: 'Chụm hai ngón tay, vẽ trong không trung và lắng nghe',
+      about: 'Mỗi nét bạn vẽ trong không trung đều trở thành âm nhạc. Chụm ngón cái và ngón trỏ, một ống xanh lấp lánh sẽ hiện ra từ tay bạn. Vệt sáng hồng quét từ trái sang phải và phát ra âm thanh khi chạm vào nét vẽ: ở trên âm cao, ở dưới âm trầm. Giai điệu lặp lại liên tục và mỗi nét mới sẽ hòa vào.',
+      steps: ['Đưa tay ra trước camera. Hai ô vuông nhỏ hiện ở đầu ngón tay.', 'Chụm ngón cái và ngón trỏ rồi di chuyển tay. Mở ngón tay để kết thúc nét vẽ.', 'Nhìn theo vệt sáng hồng và nghe bức vẽ của bạn. Vẽ thêm nét mới.', 'Nhấn nút xóa để bắt đầu lại.'],
+      tips: ['Các nốt luôn hợp nhau nên rất khó chơi sai.', 'Một cái chụm ngắn là một nốt; một hàng chấm tạo thành nhịp điệu.', 'Nét ngang là một âm dài, nét lượn sóng là một giai điệu.', 'Vẽ một vòng tròn, bạn sẽ nghe hai nốt cùng lúc.', 'Viết tên bạn, nghe thử rồi quay video.'],
+    },
     sax: {
       name: 'Saxophone', how: 'Cầm kèn bằng hai tay và nhấn phím bằng các ngón tay',
       about: 'Một chiếc saxophone 3D nằm giữa hai tay bạn, xoay và nghiêng theo tay. Gập một ngón thì phím dưới ngón đó hạ xuống và phát ra tiếng.',
@@ -270,6 +309,90 @@ export default {
       steps: ['Chọn cách tìm: tìm đồ chơi, tìm theo bóng, mở cửa tủ hoặc đèn pin.', 'Nhìn tấm thẻ ở phía trên để biết món nào đang thiếu.', 'Giữ ngón trỏ trên món đồ chơi một lúc. Khi không dùng camera, chỉ cần chạm; với đèn pin, hãy giữ ngón tay.', 'Tìm càng nhiều đồ chơi càng tốt trong 60 giây.'],
       tips: ['Chạm nhầm món khác không mất điểm.', 'Nhớ những gì bạn thấy sau mỗi cánh cửa, sẽ có ích về sau.', 'Mỗi lần tìm xong, căn phòng lại có thêm đồ.', 'Khi bật camera, bạn thấy mình trong chiếc gương trên tường.'],
     },
+    pairs: {
+      name: 'Tìm cặp giống nhau', how: 'Tìm hai thẻ giống nhau trong các thẻ úp',
+      about: 'Các thẻ đang úp xuống. Mỗi lần bạn lật hai thẻ, nếu giống nhau là bạn đã tìm được một cặp. Hãy nhớ vị trí các thẻ và chơi một mình, đấu với robot hoặc thay phiên với bạn bè.',
+      steps: ['Chọn cách chơi: hình ảnh, số, đấu với robot hoặc hai người.', 'Giữ ngón trỏ trên một thẻ trong giây lát để lật thẻ. Khi chơi không dùng camera, chỉ cần chạm.', 'Lật thẻ thứ hai. Nếu giống nhau, cặp thẻ là của bạn; nếu không, cả hai úp lại.', 'Tìm hết các cặp.'],
+      tips: ['Khi chơi một mình, lúc đầu các thẻ được mở ra một lát, hãy nhìn kỹ.', 'Ở phần số, hãy ghép mỗi số với thẻ có đúng bấy nhiêu quả táo.', 'Hoàn thành bàn với ít lỗi sẽ được nhiều điểm hơn.', 'Khi chơi hai người, ai tìm được cặp thì được chơi tiếp.'],
+    },
+    row: {
+      name: 'Ba quân thẳng hàng', how: 'Xếp ba quân theo hàng ngang, hàng dọc hoặc đường chéo',
+      about: 'Người chơi lần lượt đặt quân lên bàn cờ chín ô. Ai xếp được ba quân thẳng hàng sẽ thắng ván. Hãy đấu với robot hoặc với bạn bè; ở kiểu quân di chuyển, mỗi người chỉ có tối đa ba quân trên bàn.',
+      steps: ['Chọn đối thủ: robot dễ, robot khó, quân di chuyển hoặc hai người.', 'Đến lượt mình, hãy giữ ngón trỏ trên một ô trống trong giây lát. Khi chơi không dùng camera, chỉ cần chạm.', 'Xếp ba quân của bạn theo hàng ngang, hàng dọc hoặc đường chéo.', 'Ai thắng ba ván trước thì kết thúc trận, tối đa năm ván.'],
+      tips: ['Nếu đối thủ có hai quân thẳng hàng, hãy chặn ô thứ ba.', 'Ô ở giữa nằm trên nhiều đường nhất, hãy nghĩ đến nó trước.', 'Ở kiểu quân di chuyển, khi đặt quân thứ tư thì quân cũ nhất biến mất. Hãy chú ý quân đang nhấp nháy.', 'Robot khó đôi khi cũng nhầm, đừng bỏ lỡ cơ hội.'],
+    },
+    hockey: {
+      name: 'Khúc côn cầu trên bàn', how: 'Dùng tay đưa đĩa vào khung thành bên kia',
+      about: 'Dùng tay cầm đánh chiếc đĩa đang trượt vào khung thành bên kia và bảo vệ khung thành của mình. Hãy đấu với robot hoặc chơi với bạn trên cùng một màn hình. Ai ghi năm bàn trước sẽ thắng.',
+      steps: ['Chọn kiểu chơi: robot dễ, robot khó, hai đĩa hoặc hai người.', 'Di chuyển bàn tay, tay cầm màu xanh sẽ đi theo. Khi không dùng camera, hãy di chuyển bằng ngón tay, chuột hoặc phím mũi tên.', 'Đánh đĩa vào khung thành bên kia. Tay cầm của bạn chỉ ở trong nửa bàn của mình.', 'Khi chơi hai người, mỗi người điều khiển tay cầm ở nửa bàn của mình.'],
+      tips: ['Hãy đứng chờ phía trước khung thành một chút để giữ tốt hơn.', 'Cho đĩa bật vào thành bàn để vượt qua robot.', 'Bạn đánh càng nhanh thì đĩa đi càng nhanh.', 'Hai người chung một bàn phím: bên trái dùng W, A, S, D, bên phải dùng phím mũi tên.'],
+    },
+    color: {
+      name: 'Sách tô màu', how: 'Chọn màu và tô kín bức tranh bằng ngón tay',
+      about: 'Tô mười hai bức tranh bằng những màu bạn thích. Màu lan ra từ ngón tay và không tràn ra ngoài nét vẽ. Không tính giờ và không có gì là sai; ở phần tô màu theo số, bạn tìm màu cho từng số.',
+      steps: ['Chọn loại tranh: động vật, xe cộ, thiên nhiên hoặc tô màu theo số.', 'Giữ ngón tay trên một màu trong giây lát. Khi không dùng camera, chỉ cần chạm.', 'Sau đó chỉ vào vùng muốn tô theo cách tương tự, màu sẽ lan ra ở đó.', 'Chạm vào mũi tên để sang tranh mới. Tranh đã tô vẫn còn khi trò chơi đang mở.'],
+      tips: ['Không thích màu đó? Hãy tô lại bằng màu khác.', 'Màu trắng dùng như cục tẩy.', 'Trên màn hình cảm ứng, hãy lướt ngón tay mà không nhấc lên để tô liên tiếp các vùng trống.', 'Khi tô theo số, những màu sáng rõ là màu dùng trong tranh đó.'],
+    },
+    rooms: {
+      name: 'Ngôi nhà robot', how: 'Đặt robot vào từng phòng, rồi bắt những robot đang bay',
+      about: 'Bàn chơi chia thành các phòng màu, mỗi phòng có một robot. Bé nhỏ chỉ cần lấp đầy các phòng; các bạn lớn hơn đặt đúng một robot ở mỗi hàng và mỗi cột, và robot không bao giờ chạm nhau. Xong bàn, robot bay lên và bạn đưa tay bắt chúng.',
+      steps: ['Chọn kiểu chơi hợp với tuổi của bạn.', 'Giữ ngón tay trên một ô trong giây lát, robot sẽ bay tới đó. Khi không dùng camera, chỉ cần chạm.', 'Từ 5 tuổi, mỗi hàng, mỗi cột và mỗi màu chỉ có một robot, và robot không chạm nhau kể cả theo đường chéo.', 'Khi mọi phòng đã đầy, robot sẽ bay lên. Hãy chạm vào tất cả trước khi hết giờ.'],
+      tips: ['Hãy bắt đầu từ phòng nhỏ nhất vì ở đó có ít lựa chọn nhất.', 'Ô có dấu X không đặt robot được.', 'Ở kiểu khó, dùng nút dấu X để tự đánh dấu.', 'Bị bí? Chạm vào bóng đèn, một ô đúng sẽ sáng lên.'],
+    },
+    count: {
+      name: 'Mấy ngón tay?', how: 'Đếm những gì bạn thấy rồi giơ bấy nhiêu ngón tay',
+      about: 'Robot cho bạn xem táo, vịt và ô tô. Hãy đếm rồi giơ bấy nhiêu ngón tay. Camera đếm ngón tay trên cả hai bàn tay, còn robot nói con số nó nhìn thấy. Giơ sai số cũng không kết thúc trò chơi và không có đồng hồ. Các bạn lớn hơn trả lời phép cộng và phép trừ bằng ngón tay.',
+      steps: ['Chọn kiểu chơi hợp với tuổi của bạn.', 'Đếm các đồ vật trên tấm thẻ trắng.', 'Giơ bấy nhiêu ngón tay và giữ yên bàn tay trong giây lát. Khi không dùng camera, hãy chạm vào các ngón tay được vẽ.', 'Nếu đúng, các đồ vật lần lượt nhảy lên và được đếm. Có mười câu hỏi.'],
+      tips: ['Hướng lòng bàn tay về phía camera và xòe các ngón ra.', 'Với số lớn hơn năm, hãy giơ cả hai tay cùng lúc.', 'Bị bí? Chờ một chút, các đồ vật sẽ tự đếm.', 'Giơ ngón nào cũng được, chỉ cần đúng số lượng.'],
+    },
+    circuit: {
+      name: 'Lắp mạch điện', how: 'Xoay dây, nối pin với bóng đèn và bật sáng',
+      about: 'Trên bảng có một cục pin, các bóng đèn và những đoạn dây đặt sai hướng. Hãy xoay dây để tạo một đường khép kín từ một đầu pin, qua bóng đèn, rồi về đầu kia. Dòng điện chạy theo quy luật thật: đường khép kín thì đèn sáng, còn hai đầu pin nối thẳng với nhau thì bị đoản mạch. Các kiểu khó có thêm công tắc và nhánh song song.',
+      steps: ['Chọn kiểu chơi hợp với bạn.', 'Giữ ngón tay trên một đoạn dây trong giây lát, dây sẽ xoay. Khi không dùng camera, chỉ cần chạm.', 'Tạo đường đi từ cực dương của pin, qua bóng đèn, về cực âm.', 'Khi mọi bóng đèn đều sáng, mạch tiếp theo sẽ xuất hiện. Có bốn mạch.'],
+      tips: ['Dây đỏ nối với cực dương của pin, dây xanh nối với cực âm.', 'Tia sét đỏ báo đoản mạch: dòng điện quay về mà không qua bóng đèn.', 'Công tắc mở thì điện không chạy qua. Giữ ngón tay trên đó để đóng lại.', 'Các bóng đèn nối tiếp trên cùng một đường sẽ sáng yếu hơn.'],
+    },
+    differ: {
+      name: 'Tìm điểm khác nhau', how: 'So sánh hai bức tranh và chỉ ra mọi điểm khác nhau',
+      about: 'Hai bức tranh thoạt nhìn giống hệt nhau, nhưng có thứ bị thiếu, khác màu hoặc khác kích cỡ. Hãy tìm mọi điểm khác nhau trong vườn, dưới biển, ngoài vũ trụ và trong thành phố. Tranh được ghép lại ở mỗi lượt chơi nên điểm khác nhau luôn thay đổi. Ở kiểu gương, bức tranh thứ hai bị lật ngược trái phải.',
+      steps: ['Chọn kiểu chơi hợp với bạn.', 'So sánh hai bức tranh.', 'Khi thấy điểm khác nhau, giữ ngón tay trên đó trong giây lát. Khi không dùng camera, chỉ cần chạm. Chỉ ở tranh nào cũng được.', 'Tìm đủ thì bức tranh tiếp theo xuất hiện. Có bốn bức tranh.'],
+      tips: ['Nhìn từ trái sang phải, từng hàng một.', 'Đếm cửa sổ, quả táo và cánh hoa.', 'Nếu bí, dấu hỏi sẽ chỉ một điểm khác nhau, nhưng bức tranh đó được ít điểm hơn một chút.', 'Chỉ bừa cũng bị bớt điểm, nên hãy nhìn kỹ trước.'],
+    },
+    beam: {
+      name: 'Chuyền ánh sáng', how: 'Cho hai tàu ngầm lên xuống và chuyền vòng sáng sang bên kia',
+      about: 'Biển tối đen và hai tàu ngầm chỉ có chung một vòng sáng. Hãy chuyền vòng sáng sang bên kia, cho nó đi qua ngôi sao rồi bắt lấy. Mỗi lần bắt được, biển lại sáng hơn một chút và cá xuất hiện. Bạn có thể chơi cùng người bên cạnh, chơi một mình bằng hai tay hoặc chơi với robot. Không ai thua, cả hai cùng một đội.',
+      steps: ['Chọn kiểu chơi hợp với bạn.', 'Ngón tay ở nửa trái màn hình điều khiển tàu bên trái, ngón tay ở nửa phải điều khiển tàu bên phải. Khi chơi với robot, chỉ tàu bên trái là của bạn.', 'Vòng sáng tự lên đường. Các chấm cho thấy đường đi của nó.', 'Đưa tàu bên kia đến cuối đường và bắt lấy vòng sáng. Có mười sáu lượt chuyền.'],
+      tips: ['Di chuyển trước khi vòng sáng xuất phát để các chấm đi qua ngôi sao.', 'Khi chơi hai người, một người đứng bên trái, một người đứng bên phải.', 'Vòng sáng chạm vào sứa sẽ tắt, hãy tránh xa nó.', 'Trên bàn phím, dùng W và S cho bên trái, mũi tên lên và xuống cho bên phải.'],
+    },
+    scale: {
+      name: 'Cân thăng bằng', how: 'Đặt quả cân lên đĩa để hai bên bằng nhau',
+      about: 'Trên đĩa bên trái có một món đồ chơi. Hãy chọn đúng quả cân và đặt lên đĩa bên phải cho đến khi cân thăng bằng. Cân cho thấy độ chênh lệch: chênh càng nhiều, đòn cân càng nghiêng. Ở kiểu bí mật, bạn tự cân để tìm ra đồ chơi nặng bao nhiêu. Ở kiểu hai đĩa, bạn phải đặt cả quả cân bên cạnh đồ chơi.',
+      steps: ['Chọn kiểu chơi hợp với bạn.', 'Dùng ngón tay nắm quả cân rồi mở tay phía trên đĩa. Khi không dùng camera, hãy kéo, hoặc chạm vào quả cân rồi chạm vào đĩa.', 'Nhìn dấu ở giữa: lớn hơn, nhỏ hơn hay bằng.', 'Khi hai bên bằng nhau, món đồ chơi tiếp theo xuất hiện. Có tám món.'],
+      tips: ['Hãy cộng trước rồi mới đặt: càng ít lượt càng nhiều điểm.', 'Nặng quá? Lấy bớt một quả cân và thả lại vào khay.', 'Quả cân đặt cạnh đồ chơi giống như phép trừ: 9 = 6 + 3.', 'Nếu bí, dấu hỏi sẽ chỉ chỗ của một quả cân, nhưng bạn bị bớt điểm.'],
+    },
+    pizza: {
+      name: 'Phân số pizza', how: 'Đặt lên đĩa đúng phân số trong đơn',
+      about: 'Robot gọi pizza nhưng viết đơn bằng phân số. Hãy chuyển đúng lượng bánh đó vào đĩa rồi bấm chuông. Bản dễ có cả hình vẽ của phân số. Ở kiểu phân số bằng nhau, bạn lấy một nửa từ bánh cắt bốn hoặc tám miếng. Ở kiểu phép cộng, bạn gộp hai phân số. Ở kiểu miếng to nhỏ, các miếng có kích cỡ khác nhau.',
+      steps: ['Chọn kiểu chơi hợp với bạn.', 'Dùng ngón tay nắm một miếng rồi mở tay phía trên đĩa. Khi không dùng camera, hãy kéo hoặc chạm vào miếng bánh một lần.', 'Khi đĩa đã đủ, hãy bấm chuông. Với camera, giữ ngón tay trên chuông một lát.', 'Nếu đúng, đơn tiếp theo sẽ đến. Có tám đơn.'],
+      tips: ['Số ở dưới cho biết bánh được chia thành mấy phần bằng nhau, số ở trên cho biết cần mấy phần.', 'Hãy nghĩ trước rồi mới bấm: đúng ngay lần đầu được ba điểm.', 'Nhiều quá? Lấy bớt một miếng khỏi đĩa.', 'Nếu bí, dấu hỏi sẽ chỉ đĩa cần đầy đến đâu, nhưng bạn bị bớt điểm.'],
+    },
+    xray: {
+      name: 'Kính X-quang', how: 'Chụm ngón tay, kéo mở cửa sổ và xem xương',
+      about: 'Chụm hai ngón tay trong không trung rồi kéo: một cửa sổ kỳ diệu mở ra trước mặt bạn. Trong cửa sổ, bàn tay biến thành những khúc xương biết cười, còn khuôn mặt thành đầu lâu vui nhộn. Bạn há miệng thì đầu lâu cũng há miệng. Hãy rủ bố mẹ, anh chị em: bốn người có thể chơi cùng lúc. Xương chỉ là hình vẽ, không phải ảnh X-quang thật.',
+      steps: ['Cả nhà đứng trước camera sao cho thấy rõ mặt và tay.', 'Chụm ngón cái và ngón trỏ, kéo tay theo đường chéo rồi mở ngón tay ra. Cửa sổ sẽ ở lại trong không trung.', 'Ở chế độ tự do, hãy chơi thoải mái. Ở chế độ nhiệm vụ, hãy đưa vào cửa sổ đúng thứ được yêu cầu.'],
+      tips: ['Nắm góc để đổi kích thước cửa sổ, nắm cạnh để di chuyển.', 'Thu cửa sổ thật nhỏ để đóng lại.', 'Một người mở cửa sổ, những người khác bước vào: hai cái đầu có vừa một cửa sổ không?', 'Khi chơi không cần camera, hãy dùng ngón tay hoặc chuột kéo cửa sổ lên gia đình hoạt hình.'],
+    },
+    hours: {
+      name: 'Chỉnh đồng hồ', how: 'Xoay kim đến đúng giờ trên thẻ',
+      about: 'Hãy đọc giờ trên thẻ rồi xoay kim của chiếc đồng hồ lớn đến giờ đó. Kim ngắn màu đỏ chỉ giờ, kim dài màu xanh chỉ phút. Khi kim phút quay, kim giờ cũng từ từ di chuyển như đồng hồ thật. Ở kiểu khó nhất, bạn cộng thêm hoặc bớt đi số phút.',
+      steps: ['Chọn kiểu chơi hợp với bạn.', 'Dùng ngón tay nắm núm ở đầu kim, xoay rồi mở tay ra. Khi không dùng camera, hãy kéo, hoặc chạm vào kim rồi chạm vào số.', 'Khi đúng giờ, đồng hồ reo và giờ tiếp theo xuất hiện. Có tám giờ.'],
+      tips: ['Hãy chỉnh kim phút trước rồi đến kim giờ: càng ít lượt càng nhiều điểm.', 'Lúc rưỡi, kim giờ nằm đúng giữa hai số.', 'Kim dài chỉ số 3 là mười lăm phút, chỉ số 6 là ba mươi phút.', 'Nếu bí, dấu hỏi sẽ chỉ chỗ của các kim, nhưng bạn bị bớt điểm.'],
+    },
+    train: {
+      name: 'Đoàn tàu quy luật', how: 'Tìm quy luật trên các toa và thêm mảnh còn thiếu',
+      about: 'Các toa tàu xếp theo một quy luật: đỏ, vàng, đỏ, vàng… Có một toa còn trống. Hãy tìm quy luật, lấy đúng mảnh trên khay và đặt vào toa trống. Khi dãy đã đủ, các toa lần lượt nhảy lên, quy luật vang lên như bản nhạc và đoàn tàu lăn bánh.',
+      steps: ['Chọn kiểu chơi hợp với bạn.', 'Dùng tay lấy một mảnh và đưa đến phía trên toa trống. Khi không dùng camera, hãy kéo hoặc chạm vào mảnh đó.', 'Nếu có hai toa trống, hãy chạm vào mảnh rồi chạm vào toa của nó.', 'Có tám đoàn tàu. Hãy tiễn tất cả lên đường.'],
+      tips: ['Hãy đọc to quy luật: đỏ, vàng, đỏ… Tai bạn sẽ tìm ra màu tiếp theo.', 'Ở kiểu màu và hình, hãy tìm màu trước rồi đến hình.', 'Với các số, hãy xem mỗi toa tăng hay giảm bao nhiêu.', 'Nếu bí, dấu hỏi sẽ chỉ mảnh đúng, nhưng bạn bị bớt điểm.'],
+    },
     simon: {
       name: 'Nhớ màu sắc', how: 'Lặp lại các màu theo đúng thứ tự',
       about: 'Bốn màu lần lượt sáng lên và bạn lặp lại thứ tự bằng tay. Mỗi vòng thêm một màu.',
@@ -321,11 +444,11 @@ export default {
     privacy: {
       title: 'Quyền riêng tư', description: 'Hình ảnh camera được xử lý ra sao, dữ liệu nào được xử lý và cách thực hiện quyền của bạn.',
       html: `<p>Cập nhật lần cuối: {updated}</p>
-<p><strong>Tóm tắt:</strong> hình ảnh camera, các điểm trên tay và cơ thể, giọng nói và video bạn quay không rời khỏi thiết bị của bạn. Trang không có tài khoản, và chúng tôi không hỏi tên hay địa chỉ email của bạn.</p>
+<p><strong>Tóm tắt:</strong> hình ảnh camera, các điểm trên tay, cơ thể và khuôn mặt, giọng nói và video bạn quay không rời khỏi thiết bị của bạn. Trang không có tài khoản, và chúng tôi không hỏi tên hay địa chỉ email của bạn.</p>
 <h2>Ai vận hành trang này</h2>
 <p>Bên chịu trách nhiệm về dữ liệu: {owner}. Liên hệ: {email}. Địa chỉ đầy đủ nằm ở trang <a href="/impressum/">thông tin pháp lý</a>.</p>
 <h2>Camera và theo dõi chuyển động</h2>
-<p>Camera chỉ mở khi bạn bắt đầu một trò chơi và cấp quyền, và đóng lại khi bạn thoát trò chơi. Từ hình ảnh, hệ thống tìm 21 điểm trên bàn tay, hoặc 33 điểm trên cơ thể ở các trò chơi toàn thân, để dùng trong trò chơi. Việc này diễn ra trong trình duyệt của bạn. Hình ảnh và các điểm không được lưu, không gửi cho chúng tôi hay bất kỳ ai khác, và không dùng để nhận dạng hay nhận diện khuôn mặt.</p>
+<p>Camera chỉ mở khi bạn bắt đầu một trò chơi và cấp quyền, và đóng lại khi bạn thoát trò chơi. Từ hình ảnh, hệ thống tìm 21 điểm trên bàn tay, hoặc 33 điểm trên cơ thể ở các trò chơi toàn thân, để dùng trong trò chơi. Trong trò chơi Kính X-quang, hệ thống cũng tìm 478 điểm trên các khuôn mặt, như mắt, miệng và cằm. Các điểm này chỉ dùng để đặt hình đầu lâu hoạt hình. Việc này diễn ra trong trình duyệt của bạn. Hình ảnh và các điểm không được lưu, không gửi cho chúng tôi hay bất kỳ ai khác, và không dùng để nhận dạng hay nhận diện khuôn mặt.</p>
 <h2>Micro và video</h2>
 <p>Micro chỉ được yêu cầu khi bạn bắt đầu quay video. Video được tạo trên thiết bị của bạn. Lưu hay chia sẻ là do bạn chọn. Nếu bạn chia sẻ, video không đi qua chúng tôi: bạn đưa nó cho ứng dụng hoặc trang bạn đã chọn. Từ lúc đó, quy định về quyền riêng tư của họ được áp dụng.</p>
 <h2>Ngôn ngữ của trang</h2>
@@ -334,6 +457,8 @@ export default {
 <p>Kỷ lục trò chơi, cài đặt âm thanh và lựa chọn cookie được giữ trong bộ nhớ cục bộ của trình duyệt. Kỷ lục chỉ được ghi khi bạn chơi xong một trò, lựa chọn âm thanh và cookie chỉ được ghi khi bạn chọn. Không mục nào chứa mã số nhận dạng bạn. Chúng cần thiết cho các chức năng bạn đã yêu cầu (Mục 25(2) số 2 TDDDG). Khi bạn xóa dữ liệu trình duyệt, chúng cũng bị xóa.</p>
 <h2>Nhật ký máy chủ</h2>
 <p>Trang được phân phối bởi Cloudflare, Inc. (Hoa Kỳ). Để bảo mật và khắc phục sự cố, Cloudflare có thể giữ các bản ghi kỹ thuật như địa chỉ IP và loại trình duyệt trong thời gian ngắn. Cơ sở pháp lý là lợi ích chính đáng của chúng tôi trong việc vận hành trang an toàn (Điều 6(1)(f) GDPR). Chi tiết: <a href="https://www.cloudflare.com/privacypolicy/">chính sách quyền riêng tư của Cloudflare</a>.</p>
+<h2>Bộ đếm lượt chơi</h2>
+<p>Chúng tôi đếm số lượt chơi để biết trò nào được yêu thích. Nếu bạn chơi một trò ít nhất 5 giây, trang web gửi đến máy chủ của chúng tôi tên trò chơi, số lượt và số giây đã chơi, bạn chơi bằng camera hay bằng cách chạm, và có chơi trên trang dành cho TV hay không. Dựa vào loại trình duyệt mà trình duyệt của bạn tự gửi trong mỗi yêu cầu, máy chủ biết đó là điện thoại, máy tính bảng, máy tính hay TV. Chúng tôi chỉ lưu tổng số theo ngày, đặt tại Cloudflare. Chúng tôi không lưu địa chỉ IP, loại trình duyệt hay bất kỳ mã số nào nhận ra bạn, và không dùng cookie cho việc này. Cơ sở pháp lý là lợi ích chính đáng của chúng tôi trong việc cải thiện trang web (Điều 6(1)(f) GDPR). Nếu trình duyệt của bạn gửi tín hiệu “Global Privacy Control” hoặc “Do Not Track”, lượt chơi của bạn không được đếm.</p>
 <h2>Quảng cáo</h2>
 {ads}
 <h2>Trẻ em</h2>

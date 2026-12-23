@@ -10,6 +10,21 @@ import '../engine/aim.js';
 import '../engine/quiz.js';
 import '../engine/trace.js';
 import '../engine/seek.js';
+import '../engine/pairs.js';
+import '../engine/row.js';
+import '../engine/hockey.js';
+import '../engine/color.js';
+import '../engine/rooms.js';
+import '../engine/count.js';
+import '../engine/circuit.js';
+import '../engine/differ.js';
+import '../engine/beam.js';
+import '../engine/scale.js';
+import '../engine/pizza.js';
+import '../engine/hours.js';
+import '../engine/train.js';
+import '../engine/sketch.js';
+import '../engine/lens.js';
 import { texts, playTexts, fill } from '../i18n/index.js';
 import { setTexts } from '../i18n/oyun.js';
 
@@ -18,8 +33,8 @@ setTexts(playTexts('tr'));   // motor tarayıcı dışında (derleme, test, kapa
 const SECTIONS = ['beden', 'hizli', 'muzik', 'zihin'];
 export const categories = lang => SECTIONS.map(id => ({ id, ...texts(lang).categories[id] }));
 
-// Ana sayfada en önde, büyük karelerde duran oyunlar. Seçim bizim; ziyaret sayısı ölçülmüyor.
-export const FEATURED = ['pop', 'kick', 'keeper', 'drums', 'slice', 'dodge'];
+// Ana sayfada en önde, büyük karelerde duran oyunlar. Seçim bizim; yeterince oynanma sayılınca yerlerini en çok oynananlar alır (populer.js).
+export const FEATURED = ['pop', 'sketch', 'kick', 'keeper', 'drums', 'slice'];
 
 // Sıra, sitedeki sıradır. Adres her dilde aynıdır.
 const CONTENT = {
@@ -35,6 +50,7 @@ const CONTENT = {
   mole: { slug: 'kostebek', category: 'hizli', color: '#ff8a14' },
   ball: { slug: 'top-sektir', category: 'hizli', color: '#00a6c8' },
   pong: { slug: 'hava-tenisi', category: 'hizli', color: '#12632b' },
+  sketch: { slug: 'muzik-ciz', category: 'muzik', color: '#8a0f7a' },
   sax: { slug: 'saksafon', category: 'muzik', color: '#b3541e' },
   trumpet: { slug: 'trompet', category: 'muzik', color: '#1a5fc0' },
   guitar: { slug: 'hava-gitari', category: 'muzik', color: '#6a22c0' },
@@ -49,6 +65,20 @@ const CONTENT = {
   quiz: { slug: 'sayi-balonlari', category: 'zihin', color: '#c2410c' },
   trace: { slug: 'havada-harf-ciz', category: 'zihin', color: '#0f766e' },
   seek: { slug: 'kayip-oyuncaklar', category: 'zihin', color: '#b45309' },
+  pairs: { slug: 'esini-bul', category: 'zihin', color: '#6d3bff' },
+  row: { slug: 'uclu-sira', category: 'zihin', color: '#c2410c' },
+  hockey: { slug: 'hava-hokeyi', category: 'hizli', color: '#0b5fa5' },
+  color: { slug: 'boyama-kitabi', category: 'zihin', color: '#b4236f' },
+  train: { slug: 'oruntu-treni', category: 'zihin', color: '#1c7a4a' },
+  xray: { slug: 'rontgen-mercegi', category: 'zihin', color: '#17407a' },
+  hours: { slug: 'saati-kur', category: 'zihin', color: '#0f6f8a' },
+  pizza: { slug: 'pizza-kesirleri', category: 'zihin', color: '#b3301c' },
+  scale: { slug: 'terazi', category: 'zihin', color: '#8a4b12' },
+  beam: { slug: 'isik-pasi', category: 'hizli', color: '#123a7a' },
+  differ: { slug: 'farki-bul', category: 'zihin', color: '#0f7f8c' },
+  circuit: { slug: 'devre-kur', category: 'zihin', color: '#1d4fa8' },
+  count: { slug: 'kac-parmak', category: 'zihin', color: '#0b7a5b' },
+  rooms: { slug: 'robot-odalari', category: 'zihin', color: '#4b2fb8' },
   simon: { slug: 'renk-hafizasi', category: 'zihin', color: '#4b2a8c' },
   rps: { slug: 'tas-kagit-makas', category: 'zihin', color: '#ff3d5a' },
   free: { slug: 'tel-ve-boya', category: 'zihin', color: '#241a4d' },
@@ -63,7 +93,7 @@ export const catalog = lang => {
     if (!games[g.id]) throw new Error(`"${g.id}" oyununun ${lang} metni yok: src/i18n/diller/${lang}.js`);
     return {
       id: g.id, fingers: !!g.fingers,   // fingers: parmaklar yakından görünmeli
-      goal: g.free ? ui.free : fill(g.time ? ui.seconds : ui.lives, { n: g.time || g.lives }),
+      goal: g.free ? ui.free : g.time || g.lives ? fill(g.time ? ui.seconds : ui.lives, { n: g.time || g.lives }) : '',   // tur sayısıyla biten oyunda boş kalır
       ...CONTENT[g.id], ...games[g.id],
     };
   }).sort((a, b) => ORDER.indexOf(a.id) - ORDER.indexOf(b.id));

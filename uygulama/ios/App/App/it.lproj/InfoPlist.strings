@@ -1,0 +1,3 @@
+"NSCameraUsageDescription" = "La fotocamera vede le mani e il corpo per farti giocare. L’immagine resta su questo dispositivo.";
+"NSMicrophoneUsageDescription" = "Il microfono aggiunge la tua voce al video che registri. L’audio resta su questo dispositivo.";
+"NSPhotoLibraryAddUsageDescription" = "Huppio aggiunge il tuo video alle foto quando lo salvi.";

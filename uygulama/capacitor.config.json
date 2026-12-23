@@ -1,0 +1,11 @@
+{
+  "appId": "com.huppio.app",
+  "appName": "Huppio",
+  "webDir": "www",
+  "backgroundColor": "#ffcb2e",
+  "loggingBehavior": "debug",
+  "zoomEnabled": false,
+  "plugins": {
+    "SystemBars": { "insetsHandling": "native", "style": "LIGHT" }
+  }
+}

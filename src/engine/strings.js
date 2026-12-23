@@ -6,8 +6,10 @@ const NOTES = [0, 3, 5, 7, 10, 12, 15, 17, 19, 22, 24, 27, 29, 31].map(n => 110 
 export class Sound {
   constructor() { const A = window.AudioContext || window.webkitAudioContext; this.ctx = new A(); this.bus = this.ctx.createGain(); this.bus.gain.value = .5; this.out = this.ctx.createDynamicsCompressor(); this.out.threshold.value = -10; this.out.ratio.value = 12; this.bus.connect(this.out); this.out.connect(this.ctx.destination); this.cache = {}; }
   mute(on) { this.bus.gain.value = on ? 0 : .5; }
-  // Kayıt için mikrofonla tel sesini tek kanalda birleştirir.
-  mix(micTracks) { const d = this.ctx.createMediaStreamDestination(); this.out.connect(d); let m; if (micTracks.length) { m = this.ctx.createMediaStreamSource(new MediaStream(micTracks)); m.connect(d); } return { tracks: d.stream.getAudioTracks(), end: () => { this.out.disconnect(d); m?.disconnect(); } }; }
+  // Ses askıdaysa (telefon araması, dokunuşsuz açılış) kısa süre açılmasını bekler; açılmazsa false döner.
+  async awake() { if (this.ctx.state !== 'running') await Promise.race([this.ctx.resume().catch(() => {}), new Promise(r => setTimeout(r, 500))]); return this.ctx.state === 'running'; }
+  // Kayıt için mikrofonla tel sesini tek kanalda birleştirir. Oyun sessizken de ses akar, yoksa iPhone boş video verir.
+  mix(micTracks) { const d = this.ctx.createMediaStreamDestination(), idle = this.ctx.createConstantSource(); idle.offset.value = 0; idle.connect(d); idle.start(); this.out.connect(d); let m; if (micTracks.length) { m = this.ctx.createMediaStreamSource(new MediaStream(micTracks)); m.connect(d); } return { tracks: d.stream.getAudioTracks(), end: () => { idle.stop(); this.out.disconnect(d); m?.disconnect(); } }; }
   buffer(k) {
     if (this.cache[k]) return this.cache[k];
     const sr = this.ctx.sampleRate, n = sr * 1.8 | 0, b = this.ctx.createBuffer(1, n, sr), d = b.getChannelData(0), p = Math.round(sr / NOTES[k]);

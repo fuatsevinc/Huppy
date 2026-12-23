@@ -1,0 +1,3 @@
+"NSCameraUsageDescription" = "Kamera elini ve vücudunu görür, oyunu böyle oynarsın. Görüntü bu cihazda kalır.";
+"NSMicrophoneUsageDescription" = "Mikrofon, çektiğin videoya sesini ekler. Ses bu cihazda kalır.";
+"NSPhotoLibraryAddUsageDescription" = "Kaydet’e basınca çektiğin video fotoğraflarına eklenir.";
