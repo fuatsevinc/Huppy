@@ -84,6 +84,7 @@ export default {
       words: 'Toca una letra o arrástrala a su lugar',
       sea: 'Espanta a los peces con el dedo y luego toca el tesoro de la tarjeta',
       shade: 'Coge el objeto y suéltalo sobre su propia sombra',
+      maze: 'Toca una casilla para girarla y une tu casa con tu farol',
       simon: 'Toca los colores en el mismo orden',
       rps: 'Toca piedra, papel o tijera',
       beat: 'Toca el aro cuando llegue la bola',
@@ -120,6 +121,7 @@ export default {
     songs: { jingle: 'Jingle Bells', nese: 'Himno de la alegría', yildiz: 'Estrellita', saints: 'When the Saints', elise: 'Para Elisa', turk: 'Marcha turca', cancan: 'Cancán', jacques: 'Frère Jacques' },
     alphabet: 'ABCDEFGHIJKLMNÑOPQRSTUVWXYZ',
     versions: {
+      maze: { kolay: 'Robot fácil: desde 7 años', zor: 'Robot difícil: desde 9 años', iki: 'Dos jugadores' },
       shade: { kolay: 'Sombras fáciles: desde 3 años', benzer: 'Sombras parecidas: desde 5 años', donuk: 'Sombras giradas: desde 7 años' },
       sea: { koy: 'Bahía tranquila: desde 4 años', suru: 'Banco de peces: desde 6 años', liste: 'La lista del capitán: desde 8 años' },
       words: { golge: 'Letras con sombra: desde 5 años', harf: 'Ordena las letras: desde 6 años', uzun: 'Palabras largas: desde 8 años' },
@@ -458,6 +460,12 @@ export default {
       about: 'En los círculos de luz hay sombras, pero sus dueños esperan abajo. Coge el pato, el tren o la guitarra y suéltalo sobre su sombra. Si acierta, la sombra se llena de color.',
       steps: ['Elige la versión que mejor te vaya. La fácil tiene tres sombras. Las sombras parecidas son casi iguales y las giradas están tumbadas o boca abajo.', 'Mira las sombras en la luz: ¿de quién es cada una?', 'Coge un objeto con los dedos y llévalo sobre su sombra. Sin cámara, arrástralo, o toca primero el objeto y luego la sombra.', 'Hay ocho rondas. Cuando cada objeto encuentra su sombra, empieza otra.'],
       tips: ['Fíjate en las orejas, las colas y las asas: delatan a la sombra.', 'En las dos versiones difíciles hay una sombra sin dueño.', 'Sin fallos ganas tres puntos.', 'Si te atascas, el signo de interrogación muestra la sombra correcta.'],
+    },
+    maze: {
+      name: 'Arquitecto del laberinto', how: 'Gira los caminos y llega antes a tu farol',
+      about: 'Cada casilla tiene un trozo de camino. Girad una casilla por turnos y construid un camino sin cortes desde vuestra casa hasta vuestro farol. Tu luz sale de casa y avanza por cada casilla conectada. Juega contra el robot o con un amigo.',
+      steps: ['Elige la versión: robot fácil, robot difícil o dos jugadores.', 'El azul es tu color. Mira hasta dónde ha llegado tu luz.', 'En tu turno, mantén el dedo un momento sobre una casilla y dará un cuarto de vuelta. Sin cámara basta con tocarla.', 'Quien enciende antes su farol gana la ronda. Con dos rondas se gana la partida.'],
+      tips: ['No puedes girar una casilla con la luz de tu rival. Solo las casillas junto a tu casa y tu farol son siempre tuyas.', 'Las casillas con tu luz están a salvo, tu rival no puede estropearlas.', 'Vigila también el camino de tu rival.', 'Cuando se acaba la barra de arriba, gana quien esté más cerca de su farol.'],
     },
     simon: {
       name: 'Memoria de colores', how: 'Repite los colores en el mismo orden',

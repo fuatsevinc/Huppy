@@ -84,6 +84,7 @@ export default {
       words: 'Tocca una lettera o trascinala al suo posto',
       sea: 'Fai scappare i pesci con il dito, poi tocca il tesoro della carta',
       shade: 'Prendi l’oggetto e lascialo sulla sua ombra',
+      maze: 'Tocca una tessera per girarla e collega la tua casa alla tua lanterna',
       simon: 'Tocca i colori nello stesso ordine',
       rps: 'Tocca sasso, carta o forbici',
       beat: 'Tocca l’anello quando arriva la pallina',
@@ -120,6 +121,7 @@ export default {
     songs: { jingle: 'Jingle Bells', nese: 'Inno alla gioia', yildiz: 'Brilla, brilla la stellina', saints: 'When the Saints', elise: 'Per Elisa', turk: 'Marcia turca', cancan: 'Can-can', jacques: 'Fra Martino' },
     alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
     versions: {
+      maze: { kolay: 'Robot facile: da 7 anni', zor: 'Robot difficile: da 9 anni', iki: 'Due giocatori' },
       shade: { kolay: 'Ombre facili: da 3 anni', benzer: 'Ombre simili: da 5 anni', donuk: 'Ombre girate: da 7 anni' },
       sea: { koy: 'Baia calma: da 4 anni', suru: 'Banco di pesci: da 6 anni', liste: 'La lista del capitano: da 8 anni' },
       words: { golge: 'Lettere in ombra: da 5 anni', harf: 'Ordina le lettere: da 6 anni', uzun: 'Parole lunghe: da 8 anni' },
@@ -458,6 +460,12 @@ export default {
       about: 'Nei cerchi di luce ci sono delle ombre, ma i loro proprietari aspettano in basso. Prendi la papera, il treno o la chitarra e lasciala sulla sua ombra. Se è quella giusta, l’ombra si colora.',
       steps: ['Scegli la versione adatta a te. Quella facile ha tre ombre. Le ombre simili si somigliano molto, quelle girate sono coricate o a testa in giù.', 'Guarda le ombre nella luce: di chi sono?', 'Prendi un oggetto con le dita e portalo sulla sua ombra. Senza fotocamera trascinalo, oppure tocca prima l’oggetto e poi l’ombra.', 'Ci sono otto turni. Quando ogni oggetto ha trovato la sua ombra, ne inizia un altro.'],
       tips: ['Guarda le orecchie, le code e i manici: svelano l’ombra.', 'Nelle due versioni difficili un’ombra non è di nessuno.', 'Senza errori prendi tre punti.', 'Se non sai andare avanti, il punto interrogativo mostra l’ombra giusta.'],
+    },
+    maze: {
+      name: 'Architetto del labirinto', how: 'Gira le strade e raggiungi per primo la tua lanterna',
+      about: 'Ogni tessera ha un pezzo di strada. A turno girate una tessera e costruite una strada senza interruzioni dalla vostra casa alla vostra lanterna. La tua luce parte da casa e avanza su ogni tessera collegata. Gioca contro il robot o con un amico.',
+      steps: ['Scegli la versione: robot facile, robot difficile o due giocatori.', 'Il blu è il tuo colore. Guarda fin dove è arrivata la tua luce.', 'Quando tocca a te, tieni il dito per un momento su una tessera: fa un quarto di giro. Senza fotocamera basta toccarla.', 'Chi accende per primo la lanterna vince il turno. Con due turni si vince la partita.'],
+      tips: ['Non puoi girare una tessera con la luce dell’avversario. Solo le tessere accanto alla tua casa e alla tua lanterna sono sempre tue.', 'Le tessere con la tua luce sono al sicuro, l’avversario non può rovinarle.', 'Guarda anche la strada dell’avversario.', 'Quando la barra in alto finisce, vince chi è più vicino alla sua lanterna.'],
     },
     simon: {
       name: 'Memoria dei colori', how: 'Ripeti i colori nello stesso ordine',

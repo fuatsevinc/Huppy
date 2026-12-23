@@ -32,6 +32,7 @@ import './recycle.js';
 import './words.js';
 import './sea.js';
 import './shade.js';
+import './maze.js';
 import './sling.js';
 import './sketch.js';
 import './lens.js';

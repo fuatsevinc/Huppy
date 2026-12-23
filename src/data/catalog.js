@@ -30,6 +30,7 @@ import '../engine/recycle.js';
 import '../engine/words.js';
 import '../engine/sea.js';
 import '../engine/shade.js';
+import '../engine/maze.js';
 import '../engine/sling.js';
 import '../engine/sketch.js';
 import '../engine/lens.js';
@@ -78,6 +79,7 @@ const CONTENT = {
   row: { slug: 'uclu-sira', category: 'zihin', color: '#c2410c' },
   hockey: { slug: 'hava-hokeyi', category: 'hizli', color: '#0b5fa5' },
   color: { slug: 'boyama-kitabi', category: 'zihin', color: '#b4236f' },
+  maze: { slug: 'labirent-mimari', category: 'zihin', color: '#2f9e55' },
   shade: { slug: 'golgenin-esi', category: 'zihin', color: '#7a4fc4' },
   sea: { slug: 'su-alti-hazinesi', category: 'zihin', color: '#0f6fc4' },
   words: { slug: 'kelime-kur', category: 'zihin', color: '#7a3ff2' },

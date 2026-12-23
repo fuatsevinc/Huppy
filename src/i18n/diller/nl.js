@@ -84,6 +84,7 @@ export default {
       words: 'Tik op een letter of sleep hem naar zijn plek',
       sea: 'Jaag de vissen weg met je vinger en tik dan op de schat van de kaart',
       shade: 'Pak het voorwerp en leg het op zijn eigen schaduw',
+      maze: 'Tik op een tegel om hem te draaien en maak een pad van je huis naar je lantaarn',
       simon: 'Tik de kleuren in dezelfde volgorde aan',
       rps: 'Tik op steen, papier of schaar',
       beat: 'Tik op de ring als de bal er is',
@@ -120,6 +121,7 @@ export default {
     songs: { jingle: 'Jingle Bells', nese: 'Ode aan de vreugde', yildiz: 'Altijd is Kortjakje ziek', saints: 'When the Saints', elise: 'Für Elise', turk: 'Turkse mars', cancan: 'Cancan', jacques: 'Vader Jacob' },
     alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
     versions: {
+      maze: { kolay: 'Makkelijke robot: vanaf 7', zor: 'Moeilijke robot: vanaf 9', iki: 'Met z’n tweeën' },
       shade: { kolay: 'Makkelijke schaduwen: vanaf 3', benzer: 'Schaduwen die op elkaar lijken: vanaf 5', donuk: 'Gedraaide schaduwen: vanaf 7' },
       sea: { koy: 'Rustige baai: vanaf 4', suru: 'School vissen: vanaf 6', liste: 'De lijst van de kapitein: vanaf 8' },
       words: { golge: 'Schaduwletters: vanaf 5', harf: 'Letters ordenen: vanaf 6', uzun: 'Lange woorden: vanaf 8' },
@@ -458,6 +460,12 @@ export default {
       about: 'In de lichtkringen zie je schaduwen, maar hun eigenaars wachten onderaan. Pak de eend, de trein of de gitaar en leg die op de juiste schaduw. Klopt het, dan krijgt de schaduw kleur.',
       steps: ['Kies de versie die bij je past. De makkelijke heeft drie schaduwen. Daarna lijken ze veel op elkaar, en gedraaide schaduwen liggen op hun kant of ondersteboven.', 'Kijk naar de schaduwen in het licht: welke hoort bij wie?', 'Pak een voorwerp met je vingers en breng het naar zijn schaduw. Zonder camera sleep je het, of tik je eerst op het voorwerp en dan op de schaduw.', 'Er zijn acht rondes. Heeft alles zijn schaduw gevonden, dan begint een nieuwe ronde.'],
       tips: ['Let op oren, staarten en handvatten, die verraden de schaduw.', 'In de twee moeilijkere versies hoort één schaduw bij niemand.', 'Zonder fouten krijg je drie punten.', 'Kom je er niet uit, dan laat het vraagteken de juiste schaduw zien.'],
+    },
+    maze: {
+      name: 'Doolhofbouwer', how: 'Draai de paden en bereik als eerste je lantaarn',
+      about: 'Op elke tegel ligt een stukje pad. Draai om de beurt één tegel en maak een pad zonder gaten van je eigen huis naar je eigen lantaarn. Je licht begint bij je huis en loopt over elke verbonden tegel. Speel tegen de robot of met een vriend.',
+      steps: ['Kies de versie: makkelijke robot, moeilijke robot of met z’n tweeën.', 'Blauw is jouw kleur. Kijk hoe ver je licht al is.', 'Houd je vinger, als je aan de beurt bent, even boven een tegel: hij draait een kwartslag. Zonder camera is tikken genoeg.', 'Wie zijn lantaarn als eerste aansteekt, wint de ronde. Met twee rondes win je de wedstrijd.'],
+      tips: ['Een tegel met het licht van de ander kun je niet draaien. Alleen de tegels bij je eigen huis en lantaarn zijn altijd van jou.', 'Tegels met jouw licht zijn veilig, de ander kan ze niet kapotmaken.', 'Let ook op het pad van de ander.', 'Is de balk bovenaan leeg, dan wint wie het dichtst bij zijn lantaarn is.'],
     },
     simon: {
       name: 'Kleuren onthouden', how: 'Herhaal de kleuren in dezelfde volgorde',

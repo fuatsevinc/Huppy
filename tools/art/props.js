@@ -111,6 +111,8 @@ export const PROPS = {
   hazine: [() => at(G(at(G(SEA_ART['s-sandık']()), -4, 14, 0, 0, 0, 0, .92), at(G(ANIMALS.balık()), 40, 52, 60, 0, 0, -.12, .42)), 0, 0)],
   // Ördek ve arkasındaki gölgesi.
   gölge: [() => G(at(G(PROPS.ördek[0]()), -16, 16, 40, 0, 0, 0, .8), at(dark(G(PROPS.ördek[0]())), 14, -14, -60, 0, 0, 0, .84))],
+  // Dönemeçli yol karosu ve yanan fener.
+  labirent: [() => G(at(G(at(box(150, 150, 34, 20, mat('#36a457', { roughness: .45 })), 0, 0, 0), at(tube([V(-75, 14), V(-20, 14), V(2, 36), V(2, 75)], 17, mat('#fff1cf', { roughness: .5 })), 0, 0, 14)), -8, 14, 0, .25, -.3, 0, .86), at(lantern3('#1e7bff'), 30, -16, 70, .1, -.2, .08, .72))],
   // Üst üste üç harf küpü.
   kelime: [() => at(G(letterCube('A', '#ff4d6a', -39, 38, 0, .12), letterCube('B', '#2f86ff', 41, 38, -6, -.14), letterCube('C', '#ffb31a', 2, -38, 0, .06)), 0, 0, 0, .3, -.3, 0, .92)],
   // Yüzü olan yeşil kutu, ağzında şampuan şişesi ve gazete.
@@ -201,6 +203,8 @@ export function bulb() {
   return G(at(ball(46, mat('#ffe45c', { roughness: .08, emissive: '#ffc21a', emissiveIntensity: .55 })), 0, -14, 0), lathe([[40, 6], [30, -26], [22, -46]], mat('#ffe45c', { roughness: .08, emissive: '#ffc21a', emissiveIntensity: .45 })),
     tube([V(-14, 22, 44), V(-16, -6, 47), V(-6, 4, 49), V(0, -10, 49), V(6, 4, 49), V(16, -6, 47), V(14, 22, 44)], 2.6, hot), ...[50, 60, 70].map((y, i) => at(ring(20 - i * 1.5, 6, metal), 0, y, 0, Math.PI / 2)), at(ball(1, metal), 0, 62, 0, 0, 0, 0, [19, 18, 19]));
 }
+// Yanan fener.
+export const lantern3 = c => { const m = mat(c, { roughness: .25, clearcoat: 1 }); return G(at(new THREE.Mesh(new THREE.CylinderGeometry(20, 42, 26, 48), m), 0, -46, 0), at(new THREE.Mesh(new THREE.TorusGeometry(15, 4.5, 14, 48), m), 0, -72, 0), at(new THREE.Mesh(new THREE.CylinderGeometry(31, 31, 66, 48), mat('#ffe27a', { transparent: true, opacity: .55, roughness: .1, emissive: '#ffb000', emissiveIntensity: .5 })), 0, 0, 0), at(ball(15, mat('#ff8a14', { emissive: '#ff6a00', emissiveIntensity: 1 })), 0, 6, 0, 0, 0, 0, [.8, 1.35, .8]), [0, 1, 2, 3].map(i => at(new THREE.Mesh(new THREE.CylinderGeometry(3.4, 3.4, 68, 12), m), Math.cos(i * Math.PI / 2 + .6) * 33, 0, Math.sin(i * Math.PI / 2 + .6) * 33)), at(new THREE.Mesh(new THREE.CylinderGeometry(42, 42, 16, 48), m), 0, 40, 0)); };
 // Nesnenin düz koyu hâli, yani gölgesi.
 export const dark = g => { const m = new THREE.MeshBasicMaterial({ color: '#3a2f63' }); g.traverse(o => { if (o.isMesh) { o.material = m; o.castShadow = o.receiveShadow = false; } }); return g; };
 export const place = (name, x, y, r, rz = 0, z = 40, rx = 0, ry = 0) => { const g = G(PROPS[name][0]()), t = G(g); if (name.startsWith('balon')) g.add(tube([V(0, 84), V(-7, 96), V(6, 112), V(-4, 128)], 1.3, mat('#fff'))); at(g, 0, 0, 0, rx + (PROPS[name][1]?.tilt || 0), ry, 0); return at(t, x, y, z, 0, 0, rz, r / 80); };

@@ -17,6 +17,7 @@ import { drawFront } from '../src/engine/hand.js';
 import { apart, newCount } from '../src/engine/count.js';
 import { jellyAt, makeThrow, path, RULES as BEAM, THROWS } from '../src/engine/beam.js';
 import { flow, wrong } from '../src/engine/circuit.js';
+import { LIMIT, SIZES, away, free, gates, newMaze, reach, robotTurn } from '../src/engine/maze.js';
 import { KIN, PLAIN, SHADES, newShades } from '../src/engine/shade.js';
 import { DIVE, LOOT, newDives } from '../src/engine/sea.js';
 import { EXTRA, LONGEST, newWords, pool, WORDS } from '../src/engine/words.js';
@@ -1378,4 +1379,49 @@ test('gölgenin eşi: kamerada gölgenin üstüne gelince yerleşir, yanlışta 
   const g = new Game('shade', 1280, 720, null, { mode: 'kolay' }), h = { hs: 90, l: [] }, pose = p => { h.l = Array.from({ length: 21 }, (_, i) => ({ x: p.x + (i % 4 - 1.5) * 40, y: p.y + (i === 0 ? 100 : i >= 8 ? -80 : 0) })); h.l[8] = { ...p }; h.l[4] = { x: p.x - 90, y: p.y + 40 }; }, go = n => { for (let i = 0; i < n; i++) g.update(1 / 60, [h]); };
   pose({ x: 60, y: 60 }); g.wait = 0; go(100); const S = g.shade_, bring = (o, i, wait) => { const from = { x: o.hx, y: o.hy }, to = g.shadeAt(i); pose({ x: 60, y: 60 }); go(40); pose(from); go(20); assert.ok(g.carried(o)); for (let i = 1; i <= 20; i++) { pose({ x: from.x + (to.x - from.x) * i / 20, y: from.y + (to.y - from.y) * i / 20 }); go(1); } go(wait); };
   const [a, b, c] = [...S.things]; bring(a, otherShade(g, a), 85); assert.equal(S.wrong, 1); bring(a, ownShade(g, a), 25); assert.ok(S.in.has(a.kind)); assert.equal(g.turned(390, 844).shade_, S); bring(b, ownShade(g, b), 25); bring(c, ownShade(g, c), 25); assert.ok(S.won); assert.equal(g.score, 2);
+});
+
+// --- Labirent Mimarı ---
+const architect = (mode, W = 1280, H = 720) => { const g = new Game('maze', W, H, null, { touch: true, mode }), t = new Touch(), step = (n = 1) => { for (let i = 0; i < n && !g.over; i++) g.update(1 / 60, t.hands(g, 1 / 60)); }; g.wait = 0; step(50); return { g, t, step }; };
+const turnTile = (s, i) => { const a = s.g.mazeAt(i); tap(s, a.x, a.y); s.step(3); };
+
+test('labirent mimarı: yeni tahtada yol hazır değildir, iki oyuncunun yolu yakın uzunluktadır, uzaklık doğru hesaplanır', () => {
+  let stuck = 0;
+  for (const n of [4, 5]) for (const side of [true, false]) for (const who of [0, 1]) for (let k = 0; k < 60; k++) {
+    const T = newMaze(n, side, who), a = away(n, T, gates(n, side, who)), b = away(n, T, gates(n, side, 1 - who)); assert.ok(b >= 4 && a >= b && a <= b + 1 && a <= 6); assert.ok(!reach(n, T, gates(n, side, 0)).path && !reach(n, T, gates(n, side, 1)).path);
+    // Uzaklığı azaltan çevirme vardır ve sonunda yol tamamlanır.
+    const G = gates(n, side, who); let d = a; while (d > 0) { const i = T.findIndex(t => { t.rot = t.rot + 1 & 3; const v = away(n, T, G); t.rot = t.rot + 3 & 3; return v < d; }); if (i < 0) { stuck++; break; } T[i].rot = T[i].rot + 1 & 3; d = away(n, T, G); } if (!d && !reach(n, T, G).path) stuck++;
+  }
+  // Aynı karoyu iki yönde kullanan yol eksik sayılır; bu seyrek olmalı.
+  assert.ok(stuck < 40, `takılan ${stuck} / 480`);
+});
+
+test('labirent mimarı: rakibin ışığındaki karo çevrilmez, boş dokunuş sırayı geçirmez, sıra değişir', () => {
+  for (const side of [true, false]) for (const who of [0, 1]) { const T = newMaze(5, side, 0), G = gates(5, side, who); assert.ok([G.from.i, G.to.i].every(i => free(5, T, side, who).includes(i))); }
+  for (let k = 0; k < 40; k++) {
+    const s = architect('iki'), { g } = s, Q = g.maze_; for (let m = 0; m < 12 && !Q.end; m++) { const who = Q.turn, can = free(Q.n, Q.tiles, Q.side, who), no = Q.tiles.findIndex((_, i) => !can.includes(i)); if (no >= 0) { const r = Q.tiles[no].rot; turnTile(s, no); assert.equal(Q.tiles[no].rot, r); assert.equal(Q.turn, who); s.step(40); } const i = can[k % can.length], r = Q.tiles[i].rot; turnTile(s, i); assert.equal(Q.tiles[i].rot, r + 1 & 3); if (!Q.end) assert.equal(Q.turn, 1 - who); }
+  }
+});
+
+test('labirent mimarı: iki kişi oynar, iki el kazanan maçı alır; maç hep biter', () => {
+  for (const [W, H] of [[1280, 720], [640, 1280], [720, 960]]) for (let k = 0; k < 4; k++) { const s = architect('iki', W, H), { g } = s; let guard = 0; while (!g.over && guard++ < 400) { const Q = g.maze_; if (Q.end) { s.step(200); continue; } if (Q.t < .8) { s.step(10); continue; } turnTile(s, robotTurn(Q.turn ? 'kolay' : 'zor', Q.n, Q.tiles, Q.side, Q.turn)); } assert.ok(g.over); const w = g.maze_.wins; assert.ok(Math.max(...w) === 2 || g.maze_.round === 2); assert.equal(g.score, Math.max(...w) * 3); }
+});
+
+test('labirent mimarı: robot kurala uyar, kolay robot çoğunlukla yenilir, zor robot yenilebilir', () => {
+  const play = mode => { const n = SIZES[mode], side = Math.random() < .5; let turn = Math.random() * 2 | 0; const T = newMaze(n, side, turn); for (let k = 0; k < LIMIT; k++) { const i = robotTurn(turn ? mode : 'zor', n, T, side, turn); if (i >= 0) { assert.ok(free(n, T, side, turn).includes(i)); T[i].rot = T[i].rot + 1 & 3; } for (const w of [turn, 1 - turn]) if (reach(n, T, gates(n, side, w)).path) return w; turn = 1 - turn; } const a = away(n, T, gates(n, side, 0)), b = away(n, T, gates(n, side, 1)); return a < b ? 0 : 1; };
+  const wins = mode => { let w = 0; for (let i = 0; i < 120; i++) w += play(mode) === 0; return w; }; const easy = wins('kolay'), hard = wins('zor'); assert.ok(easy > 70, `kolay ${easy}`); assert.ok(hard > 25 && hard < 95, `zor ${hard}`);
+  const s = architect('kolay'), Q = s.g.maze_; turnTile(s, free(Q.n, Q.tiles, Q.side, 0)[0]); assert.equal(Q.turn, 1); s.step(150); assert.equal(Q.left, LIMIT - 2); assert.equal(Q.turn, 0);
+});
+
+test('labirent mimarı: tahta, evler ve fenerler ekrana sığar, düğmelere binmez', () => {
+  for (const mode of ['kolay', 'zor']) for (const [W, H] of [[1280, 720], [1280, 640], [1280, 590], [640, 1280], [720, 1280], [720, 960], [960, 720]]) {
+    const g = new Game('maze', W, H, null, { touch: true, mode }); g.mazeDeal(); const P = g.mazePlace(), Q = g.maze_, m = `${mode} ${W}x${H}`; assert.ok(P.s > g.U * .11, `${m} ${P.s / g.U}`);
+    const all = [0, 1].flatMap(w => Object.values(gates(Q.n, Q.side, w)).map(e => g.mazeGate(e))); for (const a of [...all, ...Q.tiles.map((_, i) => g.mazeAt(i))]) { const r = a.s * .44; assert.ok(a.x - r >= 0 && a.x + r <= W && a.y - r > P.chips.y + g.U * .08 && a.y + r < H, m); if (W > H) assert.ok(a.y + r < H * .9 && (a.x + r < W * .73 || a.y - r > H * .28), `${m} düğmeler ${a.x / W} ${a.y / H}`); }
+  }
+});
+
+test('labirent mimarı: kamerada geçmek çevirmez, durmak bir kez çevirir; ekran dönünce oyun sürer', () => {
+  const g = new Game('maze', 1280, 720, null, { mode: 'iki' }), h = { hs: 90, l: [] }, pose = p => { h.l = Array.from({ length: 21 }, () => ({ ...p })); }, go = n => { for (let i = 0; i < n; i++) g.update(1 / 60, [h]); };
+  pose({ x: 20, y: 700 }); g.wait = 0; go(70); const Q = g.maze_, all = JSON.stringify(Q.tiles.map(t => t.rot)); for (const i of Q.tiles.keys()) { pose(g.mazeAt(i)); go(6); } assert.equal(JSON.stringify(Q.tiles.map(t => t.rot)), all);
+  const i = free(Q.n, Q.tiles, Q.side, 0)[3], r = Q.tiles[i].rot; pose({ x: 20, y: 700 }); go(40); pose(g.mazeAt(i)); go(200); assert.equal(Q.tiles[i].rot, r + 1 & 3); assert.equal(g.turned(390, 844).maze_, Q);
 });

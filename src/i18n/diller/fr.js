@@ -84,6 +84,7 @@ export default {
       words: 'Touche une lettre ou fais-la glisser à sa place',
       sea: 'Fais fuir les poissons avec le doigt, puis touche le trésor de la carte',
       shade: 'Prends l’objet et pose-le sur son ombre',
+      maze: 'Touche une case pour la tourner et relie ta maison à ta lanterne',
       simon: 'Touche les couleurs dans le même ordre',
       rps: 'Touche pierre, feuille ou ciseaux',
       beat: 'Touche l’anneau quand la boule arrive',
@@ -120,6 +121,7 @@ export default {
     songs: { jingle: 'Jingle Bells', nese: 'Hymne à la joie', yildiz: 'Ah ! vous dirai-je, maman', saints: 'When the Saints', elise: 'La Lettre à Élise', turk: 'Marche turque', cancan: 'Cancan', jacques: 'Frère Jacques' },
     alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
     versions: {
+      maze: { kolay: 'Robot facile : dès 7 ans', zor: 'Robot difficile : dès 9 ans', iki: 'Deux joueurs' },
       shade: { kolay: 'Ombres faciles : dès 3 ans', benzer: 'Ombres semblables : dès 5 ans', donuk: 'Ombres tournées : dès 7 ans' },
       sea: { koy: 'Baie calme : dès 4 ans', suru: 'Banc de poissons : dès 6 ans', liste: 'La liste du capitaine : dès 8 ans' },
       words: { golge: 'Lettres en ombre : dès 5 ans', harf: 'Range les lettres : dès 6 ans', uzun: 'Mots longs : dès 8 ans' },
@@ -458,6 +460,12 @@ export default {
       about: 'Il y a des ombres dans les ronds de lumière, mais leurs propriétaires attendent en bas. Prends le canard, le train ou la guitare et pose-le sur son ombre. Si c’est la bonne, elle prend des couleurs.',
       steps: ['Choisis la version qui te convient. La plus facile a trois ombres. Les ombres semblables se ressemblent beaucoup, les ombres tournées sont couchées ou à l’envers.', 'Regarde les ombres dans la lumière : à qui sont-elles ?', 'Prends un objet avec les doigts et amène-le sur son ombre. Sans caméra, fais-le glisser, ou touche d’abord l’objet, puis l’ombre.', 'Il y a huit manches. Quand chaque objet a trouvé son ombre, une nouvelle manche commence.'],
       tips: ['Regarde les oreilles, les queues et les anses : elles trahissent l’ombre.', 'Dans les deux versions difficiles, une ombre n’appartient à personne.', 'Sans erreur, tu gagnes trois points.', 'Si tu es bloqué, le point d’interrogation montre la bonne ombre.'],
+    },
+    maze: {
+      name: 'Architecte du labyrinthe', how: 'Tourne les chemins et atteins ta lanterne en premier',
+      about: 'Chaque case porte un bout de chemin. Tournez une case chacun votre tour et construisez un chemin sans coupure de votre maison à votre lanterne. Ta lumière part de la maison et avance sur chaque case reliée. Joue contre le robot ou à deux.',
+      steps: ['Choisis la version : robot facile, robot difficile ou deux joueurs.', 'Le bleu est ta couleur. Regarde jusqu’où va ta lumière.', 'À ton tour, garde le doigt un instant sur une case : elle fait un quart de tour. Sans caméra, il suffit de toucher.', 'Le premier qui allume sa lanterne gagne la manche. Deux manches gagnent la partie.'],
+      tips: ['Tu ne peux pas tourner une case éclairée par l’autre joueur. Seules les cases devant ta maison et ta lanterne sont toujours à toi.', 'Les cases qui portent ta lumière sont protégées.', 'Surveille aussi le chemin de l’autre joueur.', 'Quand la barre du haut est vide, le plus proche de sa lanterne gagne.'],
     },
     simon: {
       name: 'Mémoire des couleurs', how: 'Répète les couleurs dans le même ordre',

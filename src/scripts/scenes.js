@@ -30,6 +30,7 @@ export const scenes = {
   slime:  ['#8a5cff','#2f1470',''],
   sling:  ['#ffa45c','#a8321a','topbot1 yildiz robot-sevinc'],
   sketch: ['#6a2bd0','#180833',''],
+  maze: ['#3d4fae','#1b2a63','ordek'],
   shade: ['#8a5fc4','#4a3a9c','ordek'],
   sea: ['#38c6f0','#0c4bb0','s-sandik h-balik b-mavi'],
   words: ['#a77bff','#5b2bc4','ordek robot-merhaba'],
@@ -360,6 +361,14 @@ export function paint(ctx, id, time, target) {
       if(X>0){ run('#ffd9fb',4,max(12,X-11),Math.min(86,X)); line('#ff2fe650',4,X,0,X,100); line('#ff4fe9',1.3,X,0,X,100); if(X>12&&X<86){ oval('#ff18e060',X,at(X),10); oval('#ff18e0',X,at(X),6.5); oval('#fff',X,at(X),2.2); note(X+5,at(X)-13-3*beat,'#ffeb59'); } }
       else { oval('#c8ff3c',end,at(end),3.4); oval('#fff',end,at(end),1.4); }
       break;
+    }
+    case 'maze': {
+      // Ortadaki karo döner, yol tamamlanır, ördek fenere yürür.
+      const q=t<.2?0:t<.4?(t-.2)/.2:1, e=q*q*(3-2*q), go=t<.45?0:Math.min(1,(t-.45)/.35), on=go===1;
+      const tile=(u,a,lit)=>{ x.save(); x.translate(u,52); x.fillStyle='#1c1430'; x.fillRect(-16,-16,32,32); x.fillStyle='#36a457'; x.fillRect(-15,-15,30,30); x.rotate(a); x.fillStyle='#fff1cf'; x.fillRect(-15,-6,30,12); if(lit) { x.fillStyle='#1e7bff'; x.fillRect(-15,-2.4,30,4.8); } x.restore(); };
+      tile(18,0,true); tile(50,(1-e)*tau/4,e===1); tile(82,0,e===1);
+      oval(on?'#ffe27acc':'#ffe27a50',84,30,on?21:14,on?21:14); x.fillStyle='#1c1430'; x.fillRect(76,20,16,21); x.fillStyle=on?'#ffb000':'#f7dc8a'; x.fillRect(78,24,12,13); x.fillStyle='#1e7bff'; x.fillRect(75,18,18,6); x.fillRect(75,37,18,5);
+      draw('ordek',18+go*52,42-Math.abs(sin(go*tau*2))*5,30,0); break;
     }
     case 'shade': {
       // Ördek gölgesinin üstüne uçar, ışık parlar, yeniden aşağı iner. Gölge, tuvalin dışına çizilen resmin gölgesidir (Safari tuvalde filtre bilmez).
