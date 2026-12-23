@@ -1515,6 +1515,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Taslak PR:** https://github.com/fuatsevinc/Huppy/pull/77
 - **Deneme:** https://tasarim-hup-145-muzik-ciz.huppio.pages.dev/tr/oyun/muzik-ciz/
 - Cloudflare deneme dağıtımı başarılı; sayfa ve üç görsel 200 yanıt veriyor, dağıtımdaki dosyalar hazırlanan dosyalarla birebir aynı. Canlıya yayınlama ve birleştirme yapılmadı; gerçek iPhone, canlı kamera ve çocuk testi yapılmadı.
+- **Düzeltme (Claude incelemesi):** `çizgi.webp` içindeki gri-beyaz dama deseni tamamen kaldırıldı; simge gerçek alfa saydamlığıyla yeniden kaydedildi. Açık ve koyu zemin üzerinde elle kontrol edildi. Güncel deneme dağıtımı başarılı; `/sprites/cizgi.webp` 200 yanıt veriyor, dosya yerel çıktıyla birebir eşleşiyor ve alfa kanalı 0–1 aralığını doğruluyor. PR 77 güncellendi (`f95af2c`).
 
 ### 2026-12-23 | Claude (saatlik oyun konuşması) | HUP-150 | Bitti, yayın için GitHub testi bekleniyor | Geri dönüşüm | PR 78
 
