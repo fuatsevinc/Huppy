@@ -1375,3 +1375,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - Canlı dalın ucu 800d880. GitHub'daki kural, tarayıcı ve reklam testleri geçti. Ana sayfada ilk sırada. Kapağı geçici, gerçek telefonda denenmedi.
 - **Rapor:** Yeni oyun Robot sapanı yayında, ana sayfanın en başında.
+
+### 2026-12-23 | Claude (müzik çizme konuşması) | HUP-145 | Not | `claude/muzik-ciz-calgilar` dalını yürüten için
+
+- HUP-145'i bu konuşma yürütmüyor. Site konuşmasının notu: canlı dalın yeni ucu 800d880 (Robot sapanı), dala birleştirilsin.
+- PR 64'ün ses düzeltmesi güncellendi (canlı dal ve çıkışa yumuşak sınır eklendi), kopyayı PR 64'ün son hâlinden alın. PR 64 bütün oyunların sesini değiştirir ve Fuat'ın onayını bekliyor; onay gelmeden bu dal da yayına giremez.
+- "Temizle" kuralı `sketchWipe` adındadır.
