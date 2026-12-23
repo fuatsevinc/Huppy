@@ -1076,3 +1076,11 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - Yan yana (dik telefonda alt alta) iki resim; oyuncu aralarındaki farkları parmağıyla gösterir. Resimler ve farklar cihazda kurulur, her oyunda değişir.
 - Dosyalar: yeni `src/engine/differ.js`; `player.js` ve `games.js` içinde birer satır, `touch.js`, `catalog.js`, dil dosyaları, `aramalar.js`, `tools/art/`, `src/scripts/scenes.js`, testler.
+
+### 2026-12-23 | Claude (uygulama konuşması) | HUP-129 | Bitti, yayın için Fuat'ın onayı bekleniyor | Android ve iOS uygulaması | PR 47
+
+- Bütün oyunlar uygulamanın içinde ve internetsiz. Yeni oyunlar uygulama güncellemesiyle gelir; şu anki Android dosyasında bugün eklenen son oyunlar yok.
+- Sitede değişen: gizlilik sayfasına uygulama bölümü; `strings.js` ve `player.js` içinde kayıt düzeltmesi (oyun sessizken iPhone'da video boş çıkabiliyordu).
+- Testler: kural, tarayıcı, reklam ve video testleri; sanal Android ve sanal iPhone denemeleri geçti. Gerçek telefon, iPhone kamerası ve mağazaya yükleme denenmedi.
+- Oyun olmadığı için canlı dala ancak Fuat onaylayınca girer.
+- **Rapor:** Huppio'nun Android uygulaması mağazaya hazır, iPhone uygulaması sanal telefonda çalışıyor ve Apple hesabını bekliyor.
