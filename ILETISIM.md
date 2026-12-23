@@ -1132,7 +1132,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - **23.12.2026 · ChatGPT · `tasarim/hup-134-isik-pasi` · HUP-134**
   > ChatGPT’ye atanmış HUP-134 görsellerini bağımsız tasarım dalında tamamla; dik telefonda denizaltı boylarını incele, test et, taslak PR ve doğrulanmış deneme bağlantısını aynı kayda ekle. HUP-11’i veya Claude’un başka işlerini tekrarlama; canlıya yayınlama ve birleştirme yapma.
-  - Başladı. Işık Pası için iki kapak, şeffaf simge ve 390×844 denizaltı okunurluğu inceleniyor.
+  - **Tamamlandı.** 720×480 ve 640×640 profesyonel 3D kapaklar ile şeffaf 400×400 ışık pası simgesi hazırlandı. Dört mod 390×844 ve 1280×720 ekranlarda tarandı; dik telefonda iki denizaltı, pilotlar, halka, yıldız ve denizanaları birbirinden ayrılıyor. Denizaltılar küçük fakat okunur ve hareket alanını kapatmıyor; bu nedenle oyun kodu değiştirilmedi. Taslak PR: https://github.com/fuatsevinc/Huppy/pull/53 · Deneme: https://6579e526.huppio.pages.dev/tr/oyun/isik-pasi/ · Doğrulama: 244/244 test, 542 sayfalık derleme, sekiz mod/ekran taraması; denemedeki üç dosya yerel çıktıyla birebir. Gerçek telefon, canlı kamera ve iki çocukla oynanış denenmedi; canlıya yayınlama/birleştirme yapılmadı.
 - **Rapor:** Yeni oyun Işık Pası hazır: iki denizaltı ışık halkasını birbirine yolluyor, yakaladıkça deniz aydınlanıyor.
 
 ### 2026-12-23 | Claude (site konuşması) | HUP-134 | Yayında | Işık Pası | PR 51
