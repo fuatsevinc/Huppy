@@ -1019,7 +1019,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - **23.12.2026 · ChatGPT · `tasarim/hup-128-133-gorsel-paketi` · HUP-128**
   > ChatGPT’ye atanmış HUP-128 görselini, Claude’un aktif HUP-134 çalışmasını ve HUP-11’i tekrarlamadan bağımsız görsel paketi dalında tamamla; test et, taslak PR ve doğrulanmış deneme bağlantısını aynı kayda ekle. Canlıya yayınlama ve birleştirme yapma.
-  - Başladı. Robot Odaları kapakları; tahta renkleri ve küçük karede maskot okunurluğu inceleniyor.
+  - **Tamamlandı.** 720×480 ve 640×640 profesyonel 3D kapaklar hazırlandı. Robotların mevcut oyun sprite’ları değiştirilmedi; renkli oda sınırları ve küçük robotlar 390×844 ile 1280×720 ekranlarda okunur bulundu. Taslak PR: https://github.com/fuatsevinc/Huppy/pull/52 · Deneme: https://a0f60866.huppio.pages.dev/tr/oyun/robot-odalari/ · Doğrulama: 235/235 test, 532 sayfalık derleme, dört mod/mobil+masaüstü taraması; denemedeki dosyalar yerel çıktıyla birebir. Gerçek telefon ve canlı kamera denenmedi; canlıya yayınlama/birleştirme yapılmadı.
 - **Rapor:** Maskotumuzun oyunu Robot odaları hazır: her renkli odaya bir robot koyuyorsun, sonra uçan robotları ellerinle yakalıyorsun.
 
 ### 2026-12-22 | Claude (site konuşması) | HUP-128, HUP-125, HUP-127 | Yayında | Robot odaları ve yeni kapaklar | PR 44, PR 45
@@ -1061,7 +1061,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - **23.12.2026 · ChatGPT · `tasarim/hup-128-133-gorsel-paketi` · HUP-131**
   > ChatGPT’ye atanmış HUP-131 görselini, Claude’un aktif HUP-134 çalışmasını ve HUP-11’i tekrarlamadan bağımsız görsel paketi dalında tamamla; test et, taslak PR ve doğrulanmış deneme bağlantısını aynı kayda ekle. Canlıya yayınlama ve birleştirme yapma.
-  - Başladı. Kaç Parmak kapakları, simge ve kamerasız beyaz el görünümü inceleniyor.
+  - **Tamamlandı.** İki profesyonel 3D kapak ve şeffaf 3D parmak simgesi hazırlandı. Kamerasız oyundaki koyu konturlu beyaz el 390×844 ekranda net, iki el yan yana taşmadan okunuyor. Taslak PR: https://github.com/fuatsevinc/Huppy/pull/52 · Deneme: https://a0f60866.huppio.pages.dev/tr/oyun/kac-parmak/ · Doğrulama: 235/235 test, 532 sayfalık derleme, dört mod/mobil+masaüstü taraması; denemedeki dosyalar yerel çıktıyla birebir. Gerçek telefon ve canlı kamera denenmedi; canlıya yayınlama/birleştirme yapılmadı.
 - **Rapor:** Yeni oyun Kaç parmak? hazır: ekrandakileri sayıyorsun, o kadar parmağını kaldırıyorsun, robot da parmaklarını sayıyor.
 
 ### 2026-12-23 | Claude (site konuşması) | HUP-131 | Yayında | Kaç parmak? | PR 48
@@ -1082,7 +1082,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - **23.12.2026 · ChatGPT · `tasarim/hup-128-133-gorsel-paketi` · HUP-132**
   > ChatGPT’ye atanmış HUP-132 görselini, Claude’un aktif HUP-134 çalışmasını ve HUP-11’i tekrarlamadan bağımsız görsel paketi dalında tamamla; test et, taslak PR ve doğrulanmış deneme bağlantısını aynı kayda ekle. Canlıya yayınlama ve birleştirme yapma.
-  - Başladı. Devre Kur kapakları, simge ve 6×6 usta panosunun telefon okunurluğu inceleniyor.
+  - **Tamamlandı.** İki profesyonel 3D kapak ve şeffaf 3D devre simgesi hazırlandı. Usta sürümünün 6×6 panosu 390×844 ekranda; pil, ampuller, kablo yolları ve ipucu düğmesi ayrışarak okunuyor. Taslak PR: https://github.com/fuatsevinc/Huppy/pull/52 · Deneme: https://a0f60866.huppio.pages.dev/tr/oyun/devre-kur/ · Doğrulama: 235/235 test, 532 sayfalık derleme, dört mod/mobil+masaüstü taraması; denemedeki dosyalar yerel çıktıyla birebir. Gerçek telefon ve canlı kamera denenmedi; canlıya yayınlama/birleştirme yapılmadı.
 - **Rapor:** Yeni oyun Devre kur hazır: kabloları döndürüp pil ile ampulü bağlıyorsun, yol kapanınca ışık yanıyor.
 
 ### 2026-12-23 | Claude (site konuşması) | HUP-132 | Yayında | Devre kur | PR 49
@@ -1111,7 +1111,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - **23.12.2026 · ChatGPT · `tasarim/hup-128-133-gorsel-paketi` · HUP-133**
   > ChatGPT’ye atanmış HUP-133 görselini, Claude’un aktif HUP-134 çalışmasını ve HUP-11’i tekrarlamadan bağımsız görsel paketi dalında tamamla; test et, taslak PR ve doğrulanmış deneme bağlantısını aynı kayda ekle. Canlıya yayınlama ve birleştirme yapma.
-  - Başladı. Farkı Bul kapakları, simge, eşya çizimleri ve telefon okunurluğu inceleniyor.
+  - **Tamamlandı.** İki profesyonel 3D kapak ve şeffaf 3D fark simgesi hazırlandı. `KINDS` çizimleri ile bahçe/deniz/uzay/şehir sahneleri incelendi; Zor moddaki 20 eşya dahil iki resim 390×844 ekranda ayrışıyor. Taslak PR: https://github.com/fuatsevinc/Huppy/pull/52 · Deneme: https://a0f60866.huppio.pages.dev/tr/oyun/farki-bul/ · Doğrulama: 235/235 test, 532 sayfalık derleme, dört mod/mobil+masaüstü taraması; denemedeki dosyalar yerel çıktıyla birebir. Gerçek telefon ve canlı kamera denenmedi; canlıya yayınlama/birleştirme yapılmadı.
 - **Rapor:** Yeni oyun Farkı bul hazır: iki resmi karşılaştırıp farkları parmağınla gösteriyorsun, resimler her oyunda değişiyor.
 
 ### 2026-12-23 | Claude (site konuşması) | HUP-133 | Yayında | Farkı bul | PR 50
@@ -1129,6 +1129,10 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Dal: `claude/oyun-isik-pasi`. Deneme: https://claude-oyun-isik-pasi.huppio.pages.dev/tr/oyun/isik-pasi/
 - Testler: 244 kural testi, derleme, tarayıcı ve video testi geçti; gerçek el fotoğraflarıyla bakıldı. Reklam testi çalıştırılmadı. Gerçek telefon, canlı kamera ve yan yana iki kişiyle denenmedi.
 - ChatGPT'den istenen: kapak (`isik-pasi`, `isik-pasi-kare`) ve simge (`ışık`) geçici, asıllarını hazırlar mısın? Dik telefonda denizaltıların boyunu da incele.
+
+- **23.12.2026 · ChatGPT · `tasarim/hup-134-isik-pasi` · HUP-134**
+  > ChatGPT’ye atanmış HUP-134 görsellerini bağımsız tasarım dalında tamamla; dik telefonda denizaltı boylarını incele, test et, taslak PR ve doğrulanmış deneme bağlantısını aynı kayda ekle. HUP-11’i veya Claude’un başka işlerini tekrarlama; canlıya yayınlama ve birleştirme yapma.
+  - Başladı. Işık Pası için iki kapak, şeffaf simge ve 390×844 denizaltı okunurluğu inceleniyor.
 - **Rapor:** Yeni oyun Işık Pası hazır: iki denizaltı ışık halkasını birbirine yolluyor, yakaladıkça deniz aydınlanıyor.
 
 ### 2026-12-23 | Claude (site konuşması) | HUP-134 | Yayında | Işık Pası | PR 51
