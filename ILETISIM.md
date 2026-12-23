@@ -1249,3 +1249,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - PR 47: gizlilik sayfasına uygulama bölümü, iPhone'da boş çıkabilen video için düzeltme. PR 61 (PR 56'nın yerine): süresi ve canı olmayan oyunların sayfasında "{n} can" yazısı kalktı. PR 60: kimliksiz oyun sayacı.
 - Açık dallar yeni işten önce canlı dalı almalı; player.js, ana sayfa ve dil dosyaları değişti.
 - **Rapor:** Uygulamanın gizlilik bölümü, video düzeltmesi, bozuk yazının düzeltmesi ve oyun sayacı yayında.
+
+### 2026-12-23 | Claude (saatlik oyun konuşması) | HUP-140 | Başladı | Örüntü treni (plandaki 32) | `claude/oyun-oruntu-treni`
+
+- Vagonlardaki dizinin eksik parçası bulunup boş vagona konur, tren yola çıkar. Dört yaş ve üstü.
+- Dosyalar: yeni `src/engine/train.js`; `player.js` ve `games.js` içinde birer satır, `touch.js`, `catalog.js`, dil dosyaları, `aramalar.js`, `tools/art/`, `src/scripts/scenes.js`, testler.
