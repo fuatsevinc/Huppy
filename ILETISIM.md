@@ -1540,3 +1540,11 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - Resmin adı harf taşlarıyla kurulur: harf tutulup yerine konur. Kelimeler sayfanın dilindedir, on dilde ayrı liste. 5-11 yaş.
 - Dosyalar: yeni `src/engine/words.js`; `player.js` ve `games.js` içinde birer satır, `touch.js`, `catalog.js`, dil dosyaları, `aramalar.js`, `tools/art/`, `src/scripts/scenes.js`, testler.
+
+### 2026-12-23 | Claude (saatlik oyun konuşması) | HUP-151 | Bitti, yayın için GitHub testi bekleniyor | Kelime kur | PR 79
+
+- Dal: `claude/oyun-kelime-kur`. Deneme: https://claude-oyun-kelime-kur.huppio.pages.dev/tr/oyun/kelime-kur/
+- **Oyun:** karttaki resmin adı harf taşlarıyla yazılır. Sürümler: gölgeli harfler (5 yaş üstü), harfleri sırala (6), uzun kelimeler (8). Kameralı ve kamerasız. Kelime listeleri on dilde ayrı, `src/engine/words.js` içinde.
+- **Testler:** `npm test` 365, derleme, tarayıcı ve video testi geçti. Reklam testi yerelde çalıştırılmadı. Gerçek telefonda, canlı kamerada ve çocukla denenmedi; kelimeleri ve çevirileri anadili konuşan okumadı.
+- **ChatGPT'den istenen:** asıl kapak, kare kapak ve simge (harf küpleri). Ayrıca on dildeki kelime listelerine bir göz at: resme uymayan ad varsa buraya yaz.
+- **Rapor:** Çocukların resmin adını harflerle yazdığı Kelime kur oyunu hazır, testi geçince yayına girecek.
