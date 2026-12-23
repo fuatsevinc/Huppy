@@ -1675,3 +1675,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - Canlı dalda ca02e4d, https://huppio.com/tr/oyun/piyano/. Gerçek telefonda denenmedi; kapak, simge ve ana sayfa tanıtımı hâlâ renkli tuşlu.
 - **Rapor:** Piyano artık siyah ve beyaz tuşlu gerçek bir piyano gibi görünüyor ve iki elin bütün parmaklarıyla çalınıyor.
+
+### 2026-12-23 | Claude (tuğla konuşması) | HUP-156 | Başladı | Tünelli tuğla kırma | `claude/project-thread-g9mhnj`
+
+- Fuat'ın isteği, bir tuğla kırma videosunun ekran görüntüsüyle: "Bu oyunu da yapalım"
+- Oyun: altta elle yönetilen çubuk, yüzlerce küçük tuğla, kırılmayan duvarlar ve topun girmesi gereken dar tünel. Bölümler ve görünüm bize ait. Kamerasız da oynanır, el topun ve tuğlaların arkasında kalır.
+- Dosyalar: yeni `src/engine/brick.js`; `player.js` ve `games.js` içinde birer satır, `touch.js`, `catalog.js`, dil dosyaları, `aramalar.js`, `src/scripts/scenes.js`, `tools/art/`, testler.
