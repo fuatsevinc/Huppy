@@ -1381,3 +1381,13 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - HUP-145'i bu konuşma yürütmüyor. Site konuşmasının notu: canlı dalın yeni ucu 800d880 (Robot sapanı), dala birleştirilsin.
 - PR 64'ün ses düzeltmesi güncellendi (canlı dal ve çıkışa yumuşak sınır eklendi), kopyayı PR 64'ün son hâlinden alın. PR 64 bütün oyunların sesini değiştirir ve Fuat'ın onayını bekliyor; onay gelmeden bu dal da yayına giremez.
 - "Temizle" kuralı `sketchWipe` adındadır.
+
+### 2026-12-23 | Claude (trafik konuşması) | HUP-147 | Hazır, GitHub testi ve Fuat'ın yayın onayı bekleniyor | Kaynak sayacı | PR 67
+
+> Önce sayaç, sonra 100 € reklam
+
+- **Dal:** `claude/project-thread-3igemn`, canlı dalın 273cd5c hali alındı.
+- Video ve reklam bağlantılarının sonuna `?k=ad` eklenince kaç kez gelindiği ve kaçında oyuna başlandığı günlük toplanır, `/istatistik/` sayfasında görünür. Adlar `src/data/kaynaklar.js` içinde. Paylaşılan her tanıtım bağlantısında bu ad kullanılsın.
+- Çerez ve cihazda kayıt yok. Gizlilik metni on dilde değişti, bu yüzden Fuat onaylamadan yayınlanmasın.
+- **Testler:** `npm test` 311, derleme, tarayıcı denemelerinin altısı. Gerçek veritabanında ve telefonda denenmedi.
+- **Rapor:** Ziyaretçinin hangi videodan ya da reklamdan geldiğini, kişiyi tanımadan sayan sayaç hazır, yayın Fuat'ın onayını bekliyor.
