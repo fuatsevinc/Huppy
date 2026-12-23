@@ -73,6 +73,7 @@ export default {
       beam: 'Die linke Hälfte lenkt das linke U-Boot, die rechte das rechte',
       scale: 'Zieh ein Gewicht auf die rechte Schale',
       pizza: 'Lege Stücke auf den Teller und tippe dann auf die Glocke',
+      xray: 'Zieh mit dem Finger ein Fenster über die Familie',
       hours: 'Greife den Knopf am Zeiger und drehe ihn zur richtigen Zahl',
       train: 'Bring das fehlende Teil zum leeren Wagen',
       simon: 'Tippe die Farben in derselben Reihenfolge an',
@@ -99,6 +100,9 @@ export default {
     rpsCount: ['Schere', 'Stein', 'Papier', 'Zeig!'], rpsResult: ['Unentschieden', 'Gewonnen!', 'Verloren'], rpsHand: 'Zeig deine Hand', you: 'Du', computer: 'Computer',
     bodyLost: 'Ich sehe dich nicht, komm zurück', bodyFront: 'Stell dich vor die Kamera', bodyFeet: 'Geh zurück, bis man deine Füße sieht', bodyHead: 'Geh zurück, bis man deinen Kopf sieht', bodyRight: 'Etwas nach rechts', bodyLeft: 'Etwas nach links', bodyNear: 'Komm etwas näher', bodyGood: 'Super, bleib so',
     robots: 'Fang die Roboter!',
+    xrayParts: ['Daumen', 'Zeigefinger', 'Mittelfinger', 'Ringfinger', 'Kleiner Finger', 'Handgelenk', 'Handfläche'], xrayOnly: 'Nur das soll im Fenster sein: {part}', xrayHa: 'Ha ha ha!', xrayNote: 'Das ist eine Zeichnung, kein echtes Röntgenbild',
+    xrayTasks: { el: 'Bring eine ganze Hand ins Fenster', kafa: 'Bring einen Kopf ins Fenster', gozler: 'Nur die Augen ins Fenster, der Mund bleibt draußen', disler: 'Nur die Zähne ins Fenster, die Augen bleiben draußen', agiz: 'Mach im Fenster den Mund ganz weit auf', elkafa: 'Ein Kopf und eine Hand in dasselbe Fenster', kafalar: 'Zwei Köpfe in ein Fenster', gulus: 'Alle machen im Fenster den Mund weit auf' },
+    xrayFacts: ['Deine Hand hat 27 Knochen.', 'Dein Daumen hat 2 Knochen, jeder andere Finger hat 3.', 'In deinem Handgelenk sind 8 kleine Knochen.', 'In deiner Handfläche sind 5 lange Knochen.', 'Mehr als die Hälfte deiner Knochen sind in Händen und Füßen.', 'Babys haben mehr Knochen als Erwachsene. Beim Wachsen verbinden sich manche.', 'Dein kleinster Knochen ist im Ohr.'],
     minutes: '{n} Min.', goal: 'Tor!', hit: 'Getroffen!', jump: 'Spring', duck: 'Duck dich', goRight: 'Nach rechts', goLeft: 'Nach links', punch: 'Schlag', kick: 'Tritt',
     pullCorner: 'Greif die rote Ecke und zieh, bis die Fläche stimmt', withAdult: 'Spiel mit einem Erwachsenen', makeArea: 'Mach die Fläche {n} Quadrate groß', area: 'Fläche {n}', edge: 'Umfang {n}', sameEdge: 'Gleicher Umfang, andere Fläche!',
     modes: 'Wie spielen wir?', version: 'Version: {name}', film: 'Spielen und filmen', filmEnd: 'Video beenden und teilen', bothHands: 'Zeig beide Hände und nimm das Instrument', otherHand: 'Zeig auch die andere Hand', tuneDone: 'Bravo, gern noch mal von vorn', perfect: 'Perfekt', good: 'Gut',
@@ -106,6 +110,7 @@ export default {
     alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZÄÖÜ',
     versions: {
       train: { renk: 'Farben: ab 4 Jahren', sekil: 'Formen', ikisi: 'Farbe und Form', sayi: 'Zahlen: ab 6 Jahren' },
+      xray: { serbest: 'Frei: Spaß für alle', gorev: 'Mit Aufgaben: 90 Sekunden' },
       hours: { tam: 'Volle Stunden: ab 6', bucuk: 'Halb und Viertel', dakika: 'Fünf Minuten', sonra: 'Wie viel später?' },
       pizza: { kolay: 'Leicht: ab 7 Jahren', denk: 'Gleiche Brüche', topla: 'Addieren', karisik: 'Gemischte Stücke' },
       scale: { kolay: 'Leicht: ab 7 Jahren', gizli: 'Geheimes Gewicht', iki: 'Beide Schalen', zor: 'Schwer' },
@@ -363,6 +368,12 @@ export default {
       steps: ['Wähle die Variante, die zu dir passt.', 'Greife ein Stück mit den Fingern und öffne die Hand über dem Teller. Ohne Kamera ziehst du es oder tippst einmal darauf.', 'Ist der Teller fertig, läute die Glocke. Mit Kamera hältst du den Finger kurz über die Glocke.', 'Stimmt die Bestellung, kommt die nächste. Es gibt acht.'],
       tips: ['Die untere Zahl sagt, in wie viele gleiche Teile die Pizza geteilt ist, die obere, wie viele gewünscht sind.', 'Erst überlegen, dann läuten: Beim ersten Versuch gibt es drei Punkte.', 'Zu viel? Nimm ein Stück wieder vom Teller.', 'Kommst du nicht weiter, zeigt das Fragezeichen, wie voll der Teller wird, das kostet aber Punkte.'],
     },
+    xray: {
+      name: 'Röntgenlupe', how: 'Finger zusammen, aufziehen und Knochen sehen',
+      about: 'Drück in der Luft zwei Finger zusammen und zieh: Vor dir öffnet sich ein magisches Fenster. Hände werden darin zu lachenden Knochen und Gesichter zu fröhlichen Schädeln. Machst du den Mund auf, macht der Schädel mit. Hol Mama, Papa und Geschwister dazu: Bis zu vier Leute spielen gleichzeitig. Die Knochen sind gezeichnet, es ist kein echtes Röntgenbild.',
+      steps: ['Stellt euch zusammen vor die Kamera, sodass Gesichter und Hände zu sehen sind.', 'Drück Daumen und Zeigefinger zusammen, zieh die Hand schräg und öffne die Finger. Das Fenster bleibt in der Luft stehen.', 'In der freien Version probiert ihr alles aus. In der Version mit Aufgaben bringt ihr ins Fenster, was im Text steht.'],
+      tips: ['An der Ecke ziehst du das Fenster größer, am Rand verschiebst du es.', 'Machst du das Fenster ganz klein, schließt es sich.', 'Einer öffnet das Fenster, die anderen gehen hinein: Passen zwei Köpfe in ein Fenster?', 'Ohne Kamera ziehst du mit Finger oder Maus ein Fenster über die gezeichnete Familie.'],
+    },
     hours: {
       name: 'Stell die Uhr', how: 'Drehe die Zeiger auf die Uhrzeit der Karte',
       about: 'Lies die Uhrzeit auf der Karte und drehe die Zeiger der großen Uhr dorthin. Der kurze rote Zeiger zeigt die Stunden, der lange blaue die Minuten. Dreht sich der Minutenzeiger, wandert der Stundenzeiger langsam mit, wie bei einer echten Uhr. In der schwersten Variante zählst du Minuten dazu oder ziehst sie ab.',
@@ -426,11 +437,11 @@ export default {
     privacy: {
       title: 'Datenschutz', description: 'Was mit deinem Kamerabild passiert, welche Daten verarbeitet werden und welche Rechte du hast.',
       html: `<p>Letzte Aktualisierung: {updated}</p>
-<p><strong>Kurz gesagt:</strong> Dein Kamerabild, deine Hand- und Körperpunkte, deine Stimme und deine Videos verlassen dein Gerät nicht. Es gibt keine Konten, und wir fragen nicht nach Name oder E-Mail-Adresse.</p>
+<p><strong>Kurz gesagt:</strong> Dein Kamerabild, deine Hand-, Körper- und Gesichtspunkte, deine Stimme und deine Videos verlassen dein Gerät nicht. Es gibt keine Konten, und wir fragen nicht nach Name oder E-Mail-Adresse.</p>
 <h2>Wer die Seite betreibt</h2>
 <p>Verantwortlicher: {owner}. Kontakt: {email}. Die vollständige Anschrift steht im <a href="/impressum/">Impressum</a>.</p>
 <h2>Kamera und Bewegungserkennung</h2>
-<p>Die Kamera wird nur eingeschaltet, wenn du ein Spiel startest und es erlaubst, und sie schaltet sich aus, wenn du das Spiel verlässt. Aus dem Bild werden 21 Punkte deiner Hand, bei Körperspielen 33 Punkte deines Körpers bestimmt und im Spiel verwendet. Das geschieht in deinem Browser. Bild und Punkte werden nicht gespeichert, nicht an uns oder andere gesendet und nicht zur Identifizierung oder Gesichtserkennung verwendet.</p>
+<p>Die Kamera wird nur eingeschaltet, wenn du ein Spiel startest und es erlaubst, und sie schaltet sich aus, wenn du das Spiel verlässt. Aus dem Bild werden 21 Punkte deiner Hand, bei Körperspielen 33 Punkte deines Körpers bestimmt und im Spiel verwendet. Im Spiel Röntgenlupe werden auch 478 Punkte der Gesichter im Bild bestimmt, etwa an Augen, Mund und Kinn. Sie dienen nur dazu, den gezeichneten Schädel zu platzieren. Das geschieht in deinem Browser. Bild und Punkte werden nicht gespeichert, nicht an uns oder andere gesendet und nicht zur Identifizierung oder Gesichtserkennung verwendet.</p>
 <h2>Mikrofon und Videos</h2>
 <p>Das Mikrofon wird nur angefragt, wenn du eine Videoaufnahme startest. Das Video entsteht auf deinem Gerät. Ob du es speicherst oder teilst, entscheidest du. Teilst du es, läuft das Video nicht über uns: Du gibst es selbst an die gewählte App oder Seite. Ab dann gelten deren Datenschutzregeln.</p>
 <h2>Sprache der Seite</h2>

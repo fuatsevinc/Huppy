@@ -23,6 +23,7 @@ import '../engine/scale.js';
 import '../engine/pizza.js';
 import '../engine/hours.js';
 import '../engine/train.js';
+import '../engine/lens.js';
 import { texts, playTexts, fill } from '../i18n/index.js';
 import { setTexts } from '../i18n/oyun.js';
 
@@ -67,6 +68,7 @@ const CONTENT = {
   hockey: { slug: 'hava-hokeyi', category: 'hizli', color: '#0b5fa5' },
   color: { slug: 'boyama-kitabi', category: 'zihin', color: '#b4236f' },
   train: { slug: 'oruntu-treni', category: 'zihin', color: '#1c7a4a' },
+  xray: { slug: 'rontgen-mercegi', category: 'zihin', color: '#17407a' },
   hours: { slug: 'saati-kur', category: 'zihin', color: '#0f6f8a' },
   pizza: { slug: 'pizza-kesirleri', category: 'zihin', color: '#b3301c' },
   scale: { slug: 'terazi', category: 'zihin', color: '#8a4b12' },

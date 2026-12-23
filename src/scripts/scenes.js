@@ -1,5 +1,8 @@
 // Kart koordinatları 100 × 100. Tüm hareketler zamana bağlı, kamera ve ses kullanılmaz.
 import { sprite } from '../engine/games.js';
+import { drawBones } from '../engine/lens.js';
+import { drawPerson, drawSkull, faceAt, readFace } from '../engine/face.js';
+import { handAt } from '../engine/hand.js';
 
 export const scenes = {
   sax: ['#ad57ea','#311261','saksafon'],
@@ -26,6 +29,7 @@ export const scenes = {
   foam:   ['#5fd3ff','#1b6fb0','kopuk yildiz elma'],
   slime:  ['#8a5cff','#2f1470',''],
   train:  ['#7fd8ff','#14603a','robot-merhaba robot-sevinc'],
+  xray:   ['#3aa0e0','#141c5c',''],
   hours:  ['#35c9d8','#0a4a66','robot-dusun robot-sevinc'],
   pizza:  ['#ff7a5c','#8f1d10','robot-dusun robot-sevinc'],
   scale:  ['#ffb347','#9a4a08','robot-dusun robot-sevinc ordek'],
@@ -336,6 +340,14 @@ export function paint(ctx, id, time, target) {
       const ball=(c,u,v)=>{ oval('#1c1430',u,v,6.8); oval(c,u,v,5.8); oval('#ffffff70',u-2,v-2.4,1.7,1.1); };
       for(let i=0;i<3;i++){ const u=47+i*20, h=won?Math.max(0,1-Math.abs(t-.52-i*.07)/.05)*5:0; line('#1c1430',1.6,u-11,y-1,u-8,y-1); if(i===1&&!won){ oval('#ffffff90',u,40,6.4); x.font='800 9px Rubik,system-ui'; x.textAlign='center'; x.textBaseline='middle'; x.fillStyle='#4b2fb8'; if(k<.8) x.fillText('?',u,40.6); } else ball(i===1?'#ffc21f':'#ff3d5a',u,40-h); box('#1c1430',u-9,45,18,9.6,2); box('#6b57d6',u-8,46,16,7.6,1.4); for(const s of [-4.5,4.5]){ oval('#1c1430',u+s,y,4); oval('#ffcb2e',u+s,y,1.6); } }
       if(!won) ball('#ffc21f',78+(67-78)*e,82+(40-82)*e-sin(e*tau/2)*6); x.restore();
+      break;
+    }
+    case 'xray': {
+      // Pencere çocuğun yüzüne ve eline doğru açılır, içinde gülen kemikler görünür.
+      const k=Math.max(0,Math.min(1,(t-.08)/.4)), e=k*k*(3-2*k), f=readFace(faceAt(40,40,40,{roll:.06*sin(a*2),yaw:sin(a),open:t>.6?.16*Math.abs(sin(a*3)):0})), l=handAt('open',82,74,32,.12*sin(a*4),true), look={skin:'#ffd2ac',hair:'#7a3f1d',shirt:'#ff8a14'}, w=84*e, h=66*e;
+      drawPerson(x,f,[l],look,100); if(e<.05) break;
+      x.save(); x.beginPath(); x.roundRect(12,8,w,h,Math.min(4,w/2,h/2)); x.clip(); x.fillStyle='#0d1a4aee'; x.fillRect(0,0,100,100); drawSkull(x,f,{t:a}); drawBones(x,l,{t:a}); x.restore();
+      for(const [c,q] of [['#1c1430',3],['#ffcb2e',1.7]]){ x.strokeStyle=c; x.lineWidth=q; x.beginPath(); x.roundRect(12,8,w,h,Math.min(4,w/2,h/2)); x.stroke(); } for(const [u,v] of [[0,0],[1,0],[0,1],[1,1]]){ oval('#1c1430',12+w*u,8+h*v,2.6); oval('#fff',12+w*u,8+h*v,1.8); }
       break;
     }
     case 'hours': {

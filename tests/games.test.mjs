@@ -24,6 +24,8 @@ import { newLoad, RULES as SCALE, solve as weigh } from '../src/engine/scale.js'
 import { KINDS, light, makeScene, PH, PW, RULES as DIFFER, THEMES } from '../src/engine/differ.js';
 import { blocked, makeBoard, solve } from '../src/engine/rooms.js';
 import { LANGS, texts } from '../src/i18n/index.js';
+import { faceAt, readFace } from '../src/engine/face.js';
+import { TASKS } from '../src/engine/lens.js';
 import { SONGS, Fingers, bend, chart, fingering } from '../src/engine/music.js';
 
 test('her oyunun içeriği ve kapağı var', () => {
@@ -580,7 +582,7 @@ test('kaç parmak: çizilmiş elde kaç parmak kalktıysa o kadar sayılır, iki
 test('kaç parmak: gerçek ellerin noktalarında sayı doğru okunur', () => { const real = JSON.parse(readFileSync(new URL('eller.json', import.meta.url))); let ok = 0, all = 0; for (const [n, list] of Object.entries(real)) for (const l of list) { all++; ok += raised(l.map(([x, y, z]) => ({ x, y, z }))).filter(Boolean).length === +n; } assert.ok(all >= 60 && ok / all >= .9, `${ok}/${all}`); });
 
 test('kaç parmak: sorular sürüme uyar, cevap 1 ile 10 arasındadır ve arka arkaya aynı cevap gelmez', () => {
-  for (const [m, max] of [['bes', 5], ['on', 10], ['topla', 10], ['cikar', 9]]) { let last, top = 0; for (let i = 0; i < 400; i++) { const c = newCount(m, i % 10, last); assert.ok(c.n >= 1 && c.n <= max && c.a <= 10 && c.a >= 1, JSON.stringify(c)); assert.notEqual(c.n, last); assert.equal(c.n, m === 'topla' ? c.a + c.b : m === 'cikar' ? c.a - c.b : c.a); if (m === 'topla' || m === 'cikar') assert.ok(c.b >= 1); if (i % 10 < 3) assert.ok(c.n <= 5); if (m === 'bes' && i % 10 < 3) assert.ok(c.n <= 3); last = c.n; top = Math.max(top, c.n); } assert.equal(top, max); }
+  for (const [m, max] of [['bes', 5], ['on', 10], ['topla', 10], ['cikar', 9]]) { let last, top = 0; for (let i = 0; i < 3000; i++) { const c = newCount(m, i % 10, last); assert.ok(c.n >= 1 && c.n <= max && c.a <= 10 && c.a >= 1, JSON.stringify(c)); assert.notEqual(c.n, last); assert.equal(c.n, m === 'topla' ? c.a + c.b : m === 'cikar' ? c.a - c.b : c.a); if (m === 'topla' || m === 'cikar') assert.ok(c.b >= 1); if (i % 10 < 3) assert.ok(c.n <= 5); if (m === 'bes' && i % 10 < 3) assert.ok(c.n <= 3); last = c.n; top = Math.max(top, c.n); } assert.equal(top, max); }
 });
 
 test('kaç parmak: dokunarak on soru doğru cevaplanır, oyun biter, en çok puan 20', () => { for (const m of ['bes', 'on', 'topla', 'cikar']) for (const [W, H] of [[1280, 720], [640, 1280]]) { const s = counter(m, W, H), { g, step } = s; for (let k = 0; k < 10; k++) { const C = g.count_; assert.equal(C.k, k); assert.equal(lifted(s), 0); show(s, C.n); step(60); assert.ok(C.done, `${m} ${C.n}`); step(60 * 6); } assert.ok(g.over); assert.equal(g.score, 20); assert.equal(g.stars.filter(v => g.score >= v).length, 3); } });
@@ -876,4 +878,48 @@ test('örüntü treni: kamerada parça vagonun üstüne gelince konur, yanlış�
   const g = new Game('train', 1280, 720, null, { mode: 'renk' }), h = { hs: 90, l: [] }; const pose = (p, shut) => { h.l = Array.from({ length: 21 }, (_, i) => ({ x: p.x + (shut ? 0 : (i % 4 - 1.5) * 40), y: p.y + (i === 0 ? 100 : shut ? 40 : i >= 8 ? -80 : 0) })); h.l[8] = { x: p.x, y: p.y }; h.l[4] = shut ? { x: p.x, y: p.y } : { x: p.x - 90, y: p.y + 40 }; }, go = n => { for (let i = 0; i < n; i++) g.update(1 / 60, [h]); };
   pose({ x: 60, y: 60 }, false); g.wait = 0; go(110); const S = g.train_, carryTo = (o, wait) => { const from = { x: o.x, y: o.y }, to = g.trainCell(emptyWagon(S)); pose(from, false); go(20); assert.ok(g.carried(o)); for (let i = 1; i <= 20; i++) { pose({ x: from.x + (to.x - from.x) * i / 20, y: from.y + (to.y - from.y) * i / 20 }, false); go(1); } go(wait); };
   const bad = wrongLoad(S); carryTo(bad, 80); assert.equal(S.wrong, 1); pose({ x: 60, y: 60 }, false); go(60); carryTo(rightLoad(S), 25); assert.ok(S.won); assert.equal(g.score, 2); assert.equal(g.turned(390, 844).train_, S);
+});
+
+// ---- röntgen merceği
+const xrayer = (mode, { W = 1280, H = 720, touch = false } = {}) => { const g = new Game('xray', W, H, null, { touch, mode }), t = new Touch(); g.wait = 0; return { g, t, step: (n = 1, hands) => { for (let i = 0; i < n && !g.over; i++) g.update(1 / 30, hands || (touch ? t.hands(g, 1 / 30) : [])); } }; };
+// Kameradaki el: çimdikleyen parmaklar x, y noktasında.
+const pinchAt = (h, x, y, shut) => { h.hs = 110; h.l = handAt('open', x, y + 150, 200); const d = shut ? 6 : 60; h.l[4] = { x: x - d, y }; h.l[8] = { x: x + d, y }; return h; };
+const pullOpen = (s, h, a, b, extra = []) => { s.step(3, [pinchAt(h, a.x, a.y, false), ...extra]); s.step(3, [pinchAt(h, a.x, a.y, true), ...extra]); for (let i = 1; i <= 12; i++) s.step(1, [pinchAt(h, a.x + (b.x - a.x) * i / 12, a.y + (b.y - a.y) * i / 12, true), ...extra]); s.step(12, [pinchAt(h, b.x, b.y, true), ...extra]); s.step(3, [pinchAt(h, b.x, b.y, false), ...extra]); };
+const frameOf = w => ({ x: Math.min(w.a.x, w.b.x), y: Math.min(w.a.y, w.b.y), w: Math.abs(w.a.x - w.b.x), h: Math.abs(w.a.y - w.b.y) });
+test('röntgen merceği: çimdikle çekilen pencere kalır, köşeden büyür, kenardan taşınır, küçülünce kapanır', () => {
+  const s = xrayer('serbest'), { g } = s, h = {}; pullOpen(s, h, { x: 300, y: 200 }, { x: 700, y: 500 }); assert.equal(g.windows.length, 1); let r = frameOf(g.windows[0]); assert.ok(Math.abs(r.x - 300) < 5 && Math.abs(r.w - 400) < 8 && Math.abs(r.h - 300) < 8, JSON.stringify(r)); s.step(60, []); assert.equal(g.windows.length, 1, 'el gidince pencere kalmalı');
+  pullOpen(s, h, { x: 700, y: 500 }, { x: 900, y: 600 }); assert.equal(g.windows.length, 1); r = frameOf(g.windows[0]); assert.ok(Math.abs(r.w - 600) < 10, 'köşe ' + r.w);
+  pullOpen(s, h, { x: 600, y: 200 }, { x: 700, y: 260 }); assert.equal(g.windows.length, 1); const q = frameOf(g.windows[0]); assert.ok(Math.abs(q.w - r.w) < 2 && Math.abs(q.x - r.x - 100) < 10, 'taşıma ' + q.x);
+  pullOpen(s, h, { x: q.x + q.w, y: q.y + q.h }, { x: q.x + 15, y: q.y + 15 }); assert.equal(g.windows.length, 0, 'küçülen pencere kapanmalı');
+  for (let i = 0; i < 9; i++) pullOpen(s, h, { x: 100 + i * 100, y: 100 + i * 30 }, { x: 250 + i * 100, y: 330 + i * 30 }); assert.ok(g.windows.length <= 6 && g.windows.length > 2); g.wipe(); assert.equal(g.windows.length, 0);
+});
+test('röntgen merceği: yumruk pencere açmaz, dört el aynı anda açar', () => {
+  const s = xrayer('serbest'), fist = { hs: 100, l: handUp([0, 0, 0, 0, 0], 600, 500, 200) }; fist.l[4] = { ...fist.l[8] }; fist.l[8] = { ...fist.l[5] }; fist.l[4] = { ...fist.l[5] }; s.step(30, [fist]); assert.equal(s.g.windows.length, 0);
+  const hs = [0, 1, 2, 3].map(() => ({})), at = (k, shut) => hs.map((h, i) => pinchAt(h, 100 + i * 300 + k * 180, 150 + k * 200, shut)); s.step(3, at(0, false)); for (let i = 0; i <= 12; i++) s.step(1, at(i / 12, true)); s.step(12, at(1, true)); s.step(2, at(1, false)); assert.equal(s.g.windows.length, 4);
+});
+const facesAt = (...a) => a.map(([x, y, h, o], id) => ({ id, p: faceAt(x, y, h, o) }));
+test('röntgen merceği: yüz noktaları aynalı da olsa göz solda, ağız açıklığı doğru okunur', () => {
+  const a = readFace(faceAt(400, 300, 200, { open: .2 })), m = readFace(faceAt(400, 300, 200, {}).map(p => ({ x: 800 - p.x, y: p.y }))); assert.ok(a.open > .12 && m.open < .05); for (const f of [a, m]) { assert.ok(f.eyes[0].x < f.eyes[1].x && f.lips[0].x < f.lips[1].x && f.right.x > .9 && f.down.y > .9); assert.ok(!f.eyes[0].shut); } assert.ok(readFace(faceAt(0, 0, 200, { shut: true })).eyes[0].shut);
+});
+test('röntgen merceği: her görev doğru pencerede biter, yanlışında bitmez', () => {
+  const f = (x, o) => readFace(faceAt(x, 300, 200, o)), hand = { id: 1, l: handAt('open', 700, 420, 200) }, P = { faces: [f(300, { open: .2 }), f(520, { open: .2 })], hands: [hand] }, all = { x: 0, y: 0, w: 1280, h: 720 }, l = hand.l, rs = (r, q) => id => TASKS[id].ok(TASKS[id].all ? [r] : r, P, q), whole = rs(all);
+  for (const id of ['el', 'kafa', 'agiz', 'elkafa', 'kafalar', 'gulus']) assert.ok(whole(id), id); for (const id of ['gozler', 'disler']) assert.ok(!whole(id), id); assert.ok(!rs(all, { part: 0 })('parmak'));
+  assert.ok(rs({ x: 200, y: 260, w: 200, h: 45 })('gozler')); assert.ok(rs({ x: 200, y: 330, w: 200, h: 90 })('disler')); assert.ok(rs({ x: l[4].x - 30, y: l[4].y - 20, w: 60, h: 60 }, { part: 0 })('parmak')); assert.ok(!rs({ x: 200, y: 180, w: 200, h: 250 })('kafalar')); assert.ok(!rs({ x: 200, y: 180, w: 200, h: 250 })('gulus'));
+});
+test('röntgen merceği: görevli sürümde pencereyi açan aile puan alır, bilgi okunurken süre durur, süre bitince oyun biter', () => {
+  const s = xrayer('gorev'), { g } = s, h = {}, still = { hs: 100, l: handAt('open', 900, 560, 180) }; g.faces = facesAt([300, 300, 200, { open: .2 }], [560, 300, 180, { open: .2 }]); s.step(5, [still]); assert.equal(g.quest.id, 'el'); assert.equal(g.score, 0);
+  pullOpen(s, h, { x: 760, y: 340 }, { x: 1080, y: 640 }, [still]); assert.equal(g.score, 2); assert.match(g.fact, /27/); const left = g.left; s.step(20, [still]); assert.ok(Math.abs(g.left - left) < .2); s.step(80, [still]); assert.equal(g.windows.length, 0); assert.ok(g.quest && g.quest.id !== 'el');
+  g.quest = { id: 'kafalar', part: null, t: 0, near: 0 }; pullOpen(s, h, { x: 150, y: 120 }, { x: 760, y: 520 }, [still]); s.step(10, [still]); assert.equal(g.score, 4); s.step(30 * 200, [still]); assert.ok(g.over);
+});
+test('röntgen merceği: tek başına oynayana iki kişilik görev çıkmaz, yüz gidince yüz görevi değişir', () => {
+  const s = xrayer('gorev'), still = { hs: 100, l: handAt('open', 900, 560, 180) }; s.g.faces = facesAt([300, 300, 200]); s.step(5, [still]); for (let i = 0; i < 300; i++) { s.g.found_ = i % 7 + 1; assert.ok(!['kafalar', 'gulus'].includes(s.g.newQuest().id)); }
+  s.g.quest = { id: 'gozler', part: null, t: 0, near: 0 }; s.g.faces = []; s.step(30 * 7, [still]); assert.equal(TASKS[s.g.quest.id].need, 'hand');
+});
+test('röntgen merceği: kamerasız sürüklenen pencere açılır, çizgi aileyle bütün görevler yapılabilir', () => {
+  for (const [W, H] of [[1280, 720], [390, 844]]) {
+    const s = xrayer('gorev', { W, H, touch: true }), { g, t } = s; s.step(5); const drag = (a, b) => { t.press(1, a.x, a.y); s.step(2); for (let i = 1; i <= 8; i++) { t.move(1, a.x + (b.x - a.x) * i / 8, a.y + (b.y - a.y) * i / 8); s.step(); } t.release(1); s.step(2); };
+    drag({ x: 5, y: 5 }, { x: W - 5, y: H - 5 }); assert.equal(g.windows.length, 1); s.step(30); assert.ok(g.score > 0, 'el görevi'); s.step(100); const done = new Set();
+    for (const id of ['kafa', 'gozler', 'disler', 'agiz', 'elkafa', 'kafalar', 'gulus']) { g.wipe(); g.quest = { id, part: null, t: 0, near: 0 }; const n = g.score, f = g.people.faces[0], q = f.h; if (id === 'gozler') drag({ x: f.c.x - q * .42, y: f.c.y - q * .17 }, { x: f.c.x + q * .42, y: f.c.y + q * .2 }); else if (id === 'disler') drag({ x: f.c.x - q * .42, y: f.c.y + q * .17 }, { x: f.c.x + q * .42, y: f.c.y + q * .75 }); else drag({ x: 2, y: 2 }, { x: W - 2, y: H - 2 }); s.step(30 * 8); if (g.score > n) done.add(id); g.rest = 0; g.over = false; g.left = 60; }
+    assert.equal(done.size, 7, `${W}x${H}: ${[...done]}`);
+  }
 });

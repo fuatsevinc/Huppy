@@ -73,6 +73,7 @@ export default {
       beam: 'La metà sinistra guida il sottomarino a sinistra, la destra quello a destra',
       scale: 'Trascina un peso sul piatto di destra',
       pizza: 'Porta le fette nel piatto, poi tocca il campanello',
+      xray: 'Trascina il dito e apri una finestra sulla famiglia',
       hours: 'Afferra il pomello della lancetta e giralo sul numero giusto',
       train: 'Porta il pezzo mancante sul vagone vuoto',
       simon: 'Tocca i colori nello stesso ordine',
@@ -99,6 +100,9 @@ export default {
     rpsCount: ['Sasso', 'Carta', 'Forbici', 'Mostra!'], rpsResult: ['Pareggio', 'Hai vinto!', 'Hai perso'], rpsHand: 'Mostra la mano', you: 'Tu', computer: 'Computer',
     bodyLost: 'Non ti vedo, torna davanti', bodyFront: 'Mettiti davanti alla fotocamera', bodyFeet: 'Vai indietro, mostra i piedi', bodyHead: 'Vai indietro, mostra la testa', bodyRight: 'Un po’ a destra', bodyLeft: 'Un po’ a sinistra', bodyNear: 'Avvicinati un po’', bodyGood: 'Perfetto, resta così',
     robots: 'Acchiappa i robot!',
+    xrayParts: ['Pollice', 'Indice', 'Medio', 'Anulare', 'Mignolo', 'Polso', 'Palmo'], xrayOnly: 'Nella finestra si veda solo questo: {part}', xrayHa: 'Ah ah ah!', xrayNote: 'È un disegno, non una vera radiografia',
+    xrayTasks: { el: 'Metti una mano intera nella finestra', kafa: 'Metti una testa nella finestra', gozler: 'Solo gli occhi nella finestra, la bocca fuori', disler: 'Solo i denti nella finestra, gli occhi fuori', agiz: 'Spalanca la bocca dentro la finestra', elkafa: 'Una testa e una mano nella stessa finestra', kafalar: 'Due teste in una sola finestra', gulus: 'Spalancate tutti la bocca in una finestra' },
+    xrayFacts: ['La tua mano ha 27 ossa.', 'Il pollice ha 2 ossa, ogni altro dito ne ha 3.', 'Il tuo polso ha 8 piccole ossa.', 'Il tuo palmo ha 5 ossa lunghe.', 'Più della metà delle tue ossa è nelle mani e nei piedi.', 'I neonati hanno più ossa degli adulti. Alcune si uniscono crescendo.', 'Il tuo osso più piccolo è dentro l’orecchio.'],
     minutes: '{n} min', goal: 'Gol!', hit: 'Colpito!', jump: 'Salta', duck: 'Abbassati', goRight: 'A destra', goLeft: 'A sinistra', punch: 'Pugno', kick: 'Calcio',
     pullCorner: 'Afferra l’angolo rosso e tira per trovare l’area giusta', withAdult: 'Gioca con un adulto', makeArea: 'Forma un’area di {n} quadrati', area: 'Area {n}', edge: 'Perimetro {n}', sameEdge: 'Stesso perimetro, area diversa!',
     modes: 'Come vuoi giocare?', version: 'Versione: {name}', film: 'Gioca e filma', filmEnd: 'Termina e condividi', bothHands: 'Mostra le due mani per tenere lo strumento', otherHand: 'Mostra anche l’altra mano', tuneDone: 'Bravo, puoi suonarla di nuovo', perfect: 'Perfetto', good: 'Bene',
@@ -106,6 +110,7 @@ export default {
     alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
     versions: {
       train: { renk: 'Colori: da 4 anni', sekil: 'Forme', ikisi: 'Colore e forma', sayi: 'Numeri: da 6 anni' },
+      xray: { serbest: 'Libero: per tutta la famiglia', gorev: 'Con missioni: 90 secondi' },
       hours: { tam: 'Ore intere: da 6 anni', bucuk: 'Mezza e quarti', dakika: 'Cinque minuti', sonra: 'Quanto dopo?' },
       pizza: { kolay: 'Facile: da 7 anni', denk: 'Frazioni uguali', topla: 'Somma', karisik: 'Fette miste' },
       scale: { kolay: 'Facile: da 7 anni', gizli: 'Peso segreto', iki: 'Due piatti', zor: 'Difficile' },
@@ -363,6 +368,12 @@ export default {
       steps: ['Scegli la versione adatta a te.', 'Afferra una fetta con le dita e apri la mano sopra il piatto. Senza fotocamera trascinala o toccala una volta.', 'Quando il piatto è pronto, suona il campanello. Con la fotocamera tieni il dito un attimo sul campanello.', 'Se l’ordine è giusto arriva il successivo. Ce ne sono otto.'],
       tips: ['Il numero in basso dice in quante parti uguali è divisa la pizza, quello in alto quante ne servono.', 'Prima pensa, poi suona: al primo tentativo prendi tre punti.', 'Troppa pizza? Togli una fetta dal piatto.', 'Se non sai andare avanti, il punto interrogativo mostra fin dove riempire il piatto, ma toglie punti.'],
     },
+    xray: {
+      name: 'Lente a raggi X', how: 'Unisci le dita, apri una finestra e guarda le ossa',
+      about: 'Unisci due dita in aria e tira: davanti a te si apre una finestra magica. Lì dentro le mani diventano ossa che ridono e i visi teschi allegri. Se apri la bocca, la apre anche il teschio. Chiama mamma, papà e fratelli: potete giocare fino in quattro insieme. Le ossa sono disegnate, non è una vera radiografia.',
+      steps: ['Mettetevi insieme davanti alla fotocamera, con visi e mani ben visibili.', 'Unisci pollice e indice, tira la mano in diagonale e poi apri le dita. La finestra resta in aria.', 'Nel gioco libero divertitevi come volete. Nella versione con le missioni mettete nella finestra quello che dice il testo.'],
+      tips: ['Prendi un angolo per ingrandire la finestra, un bordo per spostarla.', 'Rendi la finestra piccolissima per chiuderla.', 'Uno apre la finestra e gli altri ci entrano: ci stanno due teste in una sola?', 'Senza fotocamera, apri una finestra sulla famiglia disegnata con il dito o il mouse.'],
+    },
     hours: {
       name: 'Regola l’orologio', how: 'Gira le lancette fino all’ora sulla carta',
       about: 'Leggi l’ora sulla carta e gira le lancette del grande orologio. La lancetta corta e rossa segna le ore, quella lunga e blu i minuti. Quando gira la lancetta dei minuti, quella delle ore avanza piano, come in un orologio vero. Nella versione più difficile aggiungi o togli minuti.',
@@ -426,11 +437,11 @@ export default {
     privacy: {
       title: 'Privacy', description: 'Cosa succede all’immagine della fotocamera, quali dati vengono trattati e come usare i tuoi diritti.',
       html: `<p>Ultimo aggiornamento: {updated}</p>
-<p><strong>In breve:</strong> l’immagine della fotocamera, i punti delle mani e del corpo, la tua voce e i tuoi video non lasciano il tuo dispositivo. Non ci sono account e non chiediamo nome o indirizzo e-mail.</p>
+<p><strong>In breve:</strong> l’immagine della fotocamera, i punti delle mani, del corpo e del viso, la tua voce e i tuoi video non lasciano il tuo dispositivo. Non ci sono account e non chiediamo nome o indirizzo e-mail.</p>
 <h2>Chi gestisce il sito</h2>
 <p>Titolare del trattamento: {owner}. Contatto: {email}. L’indirizzo completo è nelle <a href="/impressum/">note legali</a>.</p>
 <h2>Fotocamera e riconoscimento dei movimenti</h2>
-<p>La fotocamera si apre solo quando avvii un gioco e dai il permesso, e si chiude quando esci dal gioco. Dall’immagine vengono ricavati 21 punti della mano, oppure 33 punti del corpo nei giochi a corpo intero, usati nel gioco. Questo avviene nel tuo browser. L’immagine e i punti non vengono salvati, non vengono inviati a noi o ad altri e non sono usati per identificarti o per il riconoscimento facciale.</p>
+<p>La fotocamera si apre solo quando avvii un gioco e dai il permesso, e si chiude quando esci dal gioco. Dall’immagine vengono ricavati 21 punti della mano, oppure 33 punti del corpo nei giochi a corpo intero, usati nel gioco. Nel gioco Lente a raggi X vengono ricavati anche 478 punti dei visi, come occhi, bocca e mento. Servono solo a posizionare il teschio disegnato. Questo avviene nel tuo browser. L’immagine e i punti non vengono salvati, non vengono inviati a noi o ad altri e non sono usati per identificarti o per il riconoscimento facciale.</p>
 <h2>Microfono e video</h2>
 <p>Il microfono viene richiesto solo quando avvii una registrazione. Il video viene creato sul tuo dispositivo. Decidi tu se salvarlo o condividerlo. Se lo condividi, il video non passa da noi: lo dai tu all’app o al sito che hai scelto. Da quel momento valgono le loro regole sulla privacy.</p>
 <h2>Lingua del sito</h2>

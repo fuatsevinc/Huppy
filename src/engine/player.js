@@ -1,5 +1,5 @@
 import { Renderer } from './render.js';
-import { loadHands, loadBody, loadObjects, Segmenter, Flow } from './vision.js';
+import { loadHands, loadBody, loadFaces, loadObjects, Segmenter, Flow } from './vision.js';
 import { Strings, Sound, lineDist } from './strings.js';
 import { GAMES, Game, loadSprites, spriteUrl, ROLLS } from './games.js';
 import './more.js';
@@ -24,6 +24,8 @@ import './scale.js';
 import './pizza.js';
 import './hours.js';
 import './train.js';
+import './lens.js';
+import { FACE } from './face.js';
 import './handsfree.js';
 import { Studio } from './studio.js';
 import { skeleton } from './body.js';
@@ -42,7 +44,7 @@ const video = $('src'), out = $('out'), hud = $('hud'), ox = out.getContext('2d'
 const frame = document.createElement('canvas'), fx = frame.getContext('2d', { alpha: false });
 const small = document.createElement('canvas'), sx = small.getContext('2d', { alpha: false });
 const handC = document.createElement('canvas'), hcx = handC.getContext('2d', { alpha: false });
-let W, H, U, R, seg, flow, hands, poser, stream, running = false, hudInVideo = true;
+let W, H, U, R, seg, flow, hands, poser, facer, crowd = 2, stream, running = false, hudInVideo = true;
 const MAX = 3, MIN_S = .35, MAX_S = 2.6;
 let mode = 'free', game = null, menuOpen = false;
 let touch = null;   // kamerasız oynarken Touch, kamerayla oynarken boş
@@ -103,8 +105,11 @@ showMute(); $('mute').onclick = () => { muted = !muted; sound?.mute(muted); show
 // Vücut oyunları beden takibiyle, ötekiler el takibiyle oynanır. Televizyonda eller de uzaktan görülsün diye hep beden izlenir.
 const tv = 'tv' in shell.dataset, onTv = g => !g.fingers, usesBody = id => { const g = GAMES.find(g => g.id === id); return !!g.body || tv; };
 // Üç boyutlu sahne yalnızca elde tutulan çalgılarda iner. Açılamazsa oyun çalgısız, sesle sürer.
-let stage = null; const held = id => !!GAMES.find(g => g.id === id).held, loaded = id => (touch || (usesBody(id) ? poser : hands)) && (!held(id) || stage != null);
-async function need(id, progress) { await Promise.all([loadSprites(ROOT), loadSprites(ROOT, GAMES.find(g => g.id === id)?.art || [])]); if (held(id)) stage ??= await import('./stage3d.js').then(m => new m.Stage(2, 2)).catch(e => { console.error(e); return false; }); if (touch) return; if (usesBody(id)) poser ??= await loadBody(progress); else hands ??= await loadHands(progress); }
+let stage = null; const held = id => !!GAMES.find(g => g.id === id).held, family = id => !!GAMES.find(g => g.id === id).family, loaded = id => (touch || (usesBody(id) ? poser : hands && crowd === (family(id) ? 4 : 2) && (facer || !family(id)))) && (!held(id) || stage != null);
+async function need(id, progress) { await Promise.all([loadSprites(ROOT), loadSprites(ROOT, GAMES.find(g => g.id === id)?.art || [])]); if (held(id)) stage ??= await import('./stage3d.js').then(m => new m.Stage(2, 2)).catch(e => { console.error(e); return false; }); if (touch) return; if (usesBody(id)) { poser ??= await loadBody(progress); return; }
+  // Ailece oynanan oyunda dört el ve dört yüz izlenir; ötekilerde iki el yeter ve daha hızlıdır.
+  const fam = family(id); hands ??= await loadHands(fam && progress ? p => progress(p * .8) : progress); if (fam) facer ??= await loadFaces(p => progress?.(.8 + p * .2));
+  const n = fam ? 4 : 2; if (crowd !== n) { await hands.setOptions({ numHands: n }); crowd = n; } }
 function openCamera() {
   const md = navigator.mediaDevices; if (!md) throw new Error('kamera yok');
   return md.getUserMedia({ video: { facingMode: 'user', width: { ideal: 1280 }, height: { ideal: 720 }, frameRate: { ideal: 30 } } });
@@ -212,17 +217,17 @@ function playStudio(now, dt) {
 function playGame(now, dt) {
   const on = !menuOpen && !choosing && !waiting && !trouble;
   if (touch) { if (on && !game.over) { if (game.def.body) { body = touch.body(game, dt); tracks = []; } else tracks = touch.hands(game, dt); } else tracks = []; }
-  else (usesBody(mode) ? trackBody : trackHands)(now); for (const t of tracks) { t.aim = t.size = t.grab = null; t.onStrip = t.busy = false; }
-  if (on) { const t = game.t; game.body = body; game.update(Math.min(dt, .12), game.def.body ? [] : tracks); counter.add(game.t - t); }
+  else if (game.def.family) trackFamily(now); else (usesBody(mode) ? trackBody : trackHands)(now); for (const t of tracks) { t.aim = t.size = t.grab = null; t.onStrip = t.busy = false; }
+  if (on) { const t = game.t; game.body = body; game.faces = faces; game.update(Math.min(dt, .12), game.def.body ? [] : tracks); counter.add(game.t - t); }
   ox.drawImage(frame, 0, 0); if (touch && body) { touch.drawPlayer(ox, body.p, touch.S); if (mode === 'pose') touch.drawGrips(ox, body.p, touch.S); } else if (body && game.def.body) skeleton(ox, body.p, U * .006);
   // El çizgileri oyunun altında kalır, yazıların ve resimlerin üstünü örtmez. Ekranı kaplayan tahtada (front) ise el ve çizgileri öne gelir.
   const front = game.def.front && !touch && !choosing && !game.over;
-  if (touch) { if (now > toastUntil) hint(''); } else if (game.def.held) hx.clearRect(0, 0, W, H); else { drawHud(now, dt); if (hudInVideo && !front) ox.drawImage(hud, 0, 0); } if (!choosing) game.draw(ox, dt); if (front) { drawFront(ox, frame, tracks, W, H); if (hudInVideo) ox.drawImage(hud, 0, 0); game[mode + 'Front']?.(ox, tracks); } if (touch && (!game.def.body || mode === 'pose') && game.id !== 'rps') touch.drawPoints(ox, tracks, U);
+  if (touch) { if (now > toastUntil) hint(''); } else if (game.def.held || game.def.bare) { hx.clearRect(0, 0, W, H); if (now > toastUntil) hint(''); } else { drawHud(now, dt); if (hudInVideo && !front) ox.drawImage(hud, 0, 0); } if (!choosing) game.draw(ox, dt); if (front) { drawFront(ox, frame, tracks, W, H); if (hudInVideo) ox.drawImage(hud, 0, 0); game[mode + 'Front']?.(ox, tracks); } if (touch && (!game.def.body || mode === 'pose') && game.id !== 'rps') touch.drawPoints(ox, tracks, U);
   // Oyun biterken havada olan el düğmeye yanlışlıkla basmasın diye düğmeler biraz sonra çıkar.
   $('film').textContent = rec ? T.filmEnd : T.film; $('again2').hidden = !game.over || menuOpen || choosing || game.clock - game.endAt < 1.3; finishFrame(now);
 }
 function play(id) {
-  game?.stop(); mode = id; counter.start(id, { dokunma: !!touch, tv }); body = null; if (touch) { touch.clear(); document.activeElement?.blur(); } if (ROLLS[id]) loadSprites(ROOT, [ROLLS[id]]); menu(false); clearAll(); tracks = []; toastUntil = 0; choose(false); game = id === 'free' ? null : new Game(id, W, H, sound, { ...picks[id], touch: !!touch }); if (game) game.view = { frame, get stage() { return stage; } }; $('hudbtn').style.visibility = touch || game?.def.held ? 'hidden' : ''; versionButton(); if (!game && !touch) { try { paintReady(); } catch (e) { console.error(e); toast(T.paintFail); } } $('clear').style.visibility = game ? 'hidden' : ''; shell.classList.toggle('tuval', !game); $('again2').hidden = true;
+  game?.stop(); mode = id; counter.start(id, { dokunma: !!touch, tv }); body = null; if (touch) { touch.clear(); document.activeElement?.blur(); } if (ROLLS[id]) loadSprites(ROOT, [ROLLS[id]]); menu(false); clearAll(); tracks = []; toastUntil = 0; choose(false); game = id === 'free' ? null : new Game(id, W, H, sound, { ...picks[id], touch: !!touch }); if (game) game.view = { frame, get stage() { return stage; } }; $('hudbtn').style.visibility = touch || game?.def.held || game?.def.bare ? 'hidden' : ''; versionButton(); if (!game && !touch) { try { paintReady(); } catch (e) { console.error(e); toast(T.paintFail); } } $('clear').style.visibility = game && !game.def.bare ? 'hidden' : ''; faces = []; shell.classList.toggle('tuval', !game || !!game.def.bare); $('again2').hidden = true;
 }
 // ---- sürümler: üst sırada çalgı ya da zorluk, altında oyunun sürümleri. Seçim bu açılış boyunca hatırlanır.
 const picks = {}; let choosing = false;
@@ -325,7 +330,16 @@ function onStrip(p) {
 function useStrip([k, t], now) { k === 'color' ? setColor(t, now) : setSize(1 - t, now); }
 
 // ---- eller
-let body = null;
+let body = null, faces = [], faceTurn = false, costH = 0, costF = 0, faceId = 0;
+// Aile: eller ve yüzler. Cihaz ikisine birden yetişemiyorsa sırayla birer kare izlenir.
+function trackFamily(now) {
+  const both = costH + costF < 24; faceTurn = !faceTurn; let t = performance.now(); if (both || !faceTurn) { trackHands(now); costH += (performance.now() - t - costH) * .15; t = performance.now(); } if (both || faceTurn) { trackFaces(now); costF += (performance.now() - t - costF) * .15; }
+}
+function trackFaces(now) {
+  const found = (facer?.detectForVideo(frame, now).faceLandmarks || []).map(l => FACE.map(i => ({ x: l[i].x * W, y: l[i].y * H }))), next = [], mid = p => ({ x: (p[0].x + p[18].x) / 2, y: (p[0].y + p[18].y) / 2 });
+  for (const p of found) { const c = mid(p), f = faces.filter(f => !next.includes(f)).sort((a, b) => dist(mid(a.p), c) - dist(mid(b.p), c))[0], same = f && dist(mid(f.p), c) < dist(p[0], p[18]) * .9; next.push(same ? Object.assign(f, { p, seen: now }) : { id: faceId++, p, seen: now }); }
+  for (const f of faces) if (!next.includes(f) && now - f.seen < 250 && next.length < 4) next.push(f); faces = next;
+}
 // Beden: 33 nokta. El oyunları için bileklerin yerine çizilmiş birer el konur; uzaktan gerçek parmaklar seçilemez.
 function trackBody(now) {
   const l = poser?.detectForVideo(frame, now).landmarks[0]; if (!l) { if (body && now - body.seen > 250) body = null; if (!body) tracks = []; return; }
@@ -338,8 +352,8 @@ function trackBody(now) {
 }
 function trackHands(now) {
   if (!hands) { tracks = []; return; }
-  sx.drawImage(frame, 0, 0, small.width, small.height);
-  const found = hands.detectForVideo(small, now).landmarks.map(l => l.map(p => ({ x: p.x * W, y: p.y * H, z: (p.z || 0) * W }))), next = [];
+  const far = game?.def.family; if (!far) sx.drawImage(frame, 0, 0, small.width, small.height);   // ailede eller uzaktadır, küçük görüntüde seçilmez
+  const found = hands.detectForVideo(far ? frame : small, now).landmarks.map(l => l.map(p => ({ x: p.x * W, y: p.y * H, z: (p.z || 0) * W }))), next = [];
   for (const l of found) {
     let t = tracks.filter(t => !next.includes(t)).sort((a, b) => dist(a.l[9], l[9]) - dist(b.l[9], l[9]))[0];
     if (!t || dist(t.l[9], l[9]) > U * (game ? .7 : .3)) t = { l, dwell: 0, pinch: 0, size: null, cool: 0 };
@@ -347,7 +361,7 @@ function trackHands(now) {
     t.seen = now; next.push(t);
   }
   // Hızlı savuruşta el bir iki kare kaybolabilir; oyunda iz hemen silinmez.
-  if (game) for (const t of tracks) if (!next.includes(t) && next.length < 2 && now - t.seen < 180) next.push(t);
+  if (game) for (const t of tracks) if (!next.includes(t) && next.length < crowd && now - t.seen < 180) next.push(t);
   tracks = next;
   for (const t of tracks) {
     const l = t.l, ext = (tip, pip) => dist(l[tip], l[0]) > dist(l[pip], l[0]) * 1.1;
@@ -464,7 +478,7 @@ function dot(p) { hx.fillStyle = '#ffcb2e'; hx.strokeStyle = '#fff'; hx.lineWidt
 function label(t, X, Y, al) { hx.font = `700 ${U * .045}px Rubik,system-ui,sans-serif`; hx.textAlign = al; hx.textBaseline = 'middle'; hx.lineJoin = 'round'; hx.lineWidth = U * .012; hx.strokeStyle = '#0d0a16'; hx.strokeText(t, X, Y); hx.fillStyle = '#fff'; hx.fillText(t, X, Y); hx.strokeStyle = '#fff'; }
 
 // ---- düğmeler ve kayıt
-$('clear').onclick = clearAll;
+$('clear').onclick = () => game ? game.wipe() : clearAll();
 $('hudbtn').onclick = e => { hudInVideo = !hudInVideo; e.currentTarget.setAttribute('aria-pressed', hudInVideo); e.currentTarget.textContent = hudInVideo ? T.linesOn : T.linesOff; toast(hudInVideo ? T.linesOnNote : T.linesOffNote); };
 let rec = null, clip = null;
 let micAsked = false;
@@ -518,4 +532,4 @@ $('again').onclick = () => { $('play').pause(); URL.revokeObjectURL($('play').sr
 addEventListener('pagehide', () => counter.flush());
 document.addEventListener('visibilitychange', () => { if (document.hidden) { counter.flush(); game?.stop(); sound?.ctx.suspend().catch(() => {}); } if (document.hidden && rec) rec.m.stop(); else if (!document.hidden && live()) { wakeSound(); game?.hold(); if (stream) video.play().catch(() => {}); } });
 // Test için iç durum.
-if (location.hostname === 'localhost') window.__app = { get sound() { return sound; }, get objs() { return objs; }, get tracks() { return tracks; }, get active() { return active; }, get game() { return game; }, play, get strs() { return strs; }, get touch() { return touch; }, get hands() { return hands; }, get poser() { return poser; }, get body() { return body; }, get segReady() { return !!seg; }, get segCost() { return segCost; }, strip, rotate, get trouble() { return !!trouble; }, get W() { return W; }, get H() { return H; } };
+if (location.hostname === 'localhost') window.__app = { get sound() { return sound; }, get objs() { return objs; }, get tracks() { return tracks; }, get active() { return active; }, get game() { return game; }, play, get strs() { return strs; }, get touch() { return touch; }, get hands() { return hands; }, get poser() { return poser; }, get facer() { return facer; }, get faces() { return faces; }, get body() { return body; }, get segReady() { return !!seg; }, get segCost() { return segCost; }, strip, rotate, get trouble() { return !!trouble; }, get W() { return W; }, get H() { return H; } };
