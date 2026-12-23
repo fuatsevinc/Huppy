@@ -82,6 +82,7 @@ export default {
       beat: 'Toca el aro cuando llegue la bola',
       drums: 'Toca los tambores',
       piano: 'Toca las teclas o desliza el dedo sobre ellas',
+      sketch: 'Arrastra para dibujar: arriba agudo, abajo grave',
       wave: 'Mantén el dedo pulsado y muévelo: arriba agudo, abajo grave',
       kick: 'Toca debajo del balón que cae y tu pie irá allí',
       keeper: 'Toca el aro y el portero se estira hasta allí',
@@ -220,6 +221,12 @@ export default {
       about: 'La pala sigue tu mano. Devuelve la pelota, apunta a la esquina y supera la pala del ordenador.',
       steps: ['Mueve la mano a izquierda y derecha, la pala amarilla te sigue.', 'Cada pelota devuelta vale 1 punto.', 'Si la pelota pasa al rival, ganas 5 puntos.'],
       tips: ['Con el borde de la pala, la pelota sale con más ángulo.', 'Desliza la mano al golpear para dirigir la pelota.', 'La pelota va más rápida con cada golpe; no olvides volver al centro.'],
+    },
+    sketch: {
+      name: 'Dibuja música', how: 'Junta dos dedos, dibuja en el aire y escucha tu línea',
+      about: 'Cada línea que dibujas en el aire se convierte en música. Junta el pulgar y el índice y de tu mano sale un tubo verde brillante. Una luz rosa recorre la pantalla de izquierda a derecha y hace sonar tu línea donde la toca: arriba agudo, abajo grave. La melodía se repite sin parar y cada línea nueva se suma.',
+      steps: ['Enseña la mano a la cámara. Aparecen dos cuadraditos en la punta de los dedos.', 'Junta el pulgar y el índice y mueve la mano. Abre los dedos para terminar la línea.', 'Sigue la luz rosa y escucha tu dibujo. Añade más líneas encima.', 'Pulsa el botón de borrar para empezar de nuevo.'],
+      tips: ['Las notas siempre combinan, es difícil equivocarse.', 'Un toque corto es una sola nota; una fila de puntos hace un ritmo.', 'Una línea plana es un sonido largo, una ondulada es una melodía.', 'Dibuja un anillo y oirás dos notas a la vez.', 'Escribe tu nombre, escucha cómo suena y graba un vídeo.'],
     },
     sax: {
       name: 'Saxofón', how: 'Sujeta el saxofón con las dos manos y dobla los dedos para pulsar las llaves',

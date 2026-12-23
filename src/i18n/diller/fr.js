@@ -82,6 +82,7 @@ export default {
       beat: 'Touche l’anneau quand la boule arrive',
       drums: 'Touche les tambours',
       piano: 'Touche les notes ou glisse ton doigt dessus',
+      sketch: 'Glisse le doigt pour dessiner : aigu en haut, grave en bas',
       wave: 'Garde ton doigt appuyé et déplace-le : aigu en haut, grave en bas',
       kick: 'Touche sous le ballon qui descend, ton pied y va',
       keeper: 'Touche l’anneau, le gardien s’étire jusque-là',
@@ -220,6 +221,12 @@ export default {
       about: 'La raquette suit ta main. Renvoie la balle, vise le coin et passe la raquette de l’ordinateur.',
       steps: ['Bouge la main à gauche et à droite, la raquette jaune te suit.', 'Chaque renvoi vaut 1 point.', 'Si la balle passe l’adversaire, tu gagnes 5 points.'],
       tips: ['Avec le bord de la raquette, la balle part plus en biais.', 'Fais glisser la main en frappant pour diriger la balle.', 'La balle accélère à chaque coup, pense à revenir au milieu.'],
+    },
+    sketch: {
+      name: 'Dessine ta musique', how: 'Pince deux doigts, dessine dans l’air et écoute',
+      about: 'Chaque trait dessiné dans l’air devient de la musique. Pince le pouce et l’index : un tube vert brillant sort de ta main. Une lumière rose balaie l’écran de gauche à droite et fait sonner ton trait là où elle le touche : aigu en haut, grave en bas. La mélodie tourne en boucle et chaque nouveau trait s’y ajoute.',
+      steps: ['Montre ta main à la caméra. Deux petits carrés apparaissent au bout de tes doigts.', 'Pince le pouce et l’index et bouge la main. Ouvre les doigts pour finir le trait.', 'Suis la lumière rose et écoute ton dessin. Ajoute d’autres traits.', 'Appuie sur le bouton pour effacer et recommencer.'],
+      tips: ['Les notes vont toujours ensemble, difficile de jouer faux.', 'Un petit pincement donne une seule note ; une rangée de points fait un rythme.', 'Un trait plat est un long son, une vague devient une mélodie.', 'Dessine un anneau : tu entends deux notes à la fois.', 'Écris ton prénom, écoute-le, puis filme-toi.'],
     },
     sax: {
       name: 'Saxophone', how: 'Tiens le saxophone à deux mains et plie les doigts pour appuyer sur les clés',

@@ -5,14 +5,15 @@ import { film } from '../../src/engine/foam.js';
 import { Game } from '../../src/engine/games.js';
 import '../../src/engine/slime.js';
 import { paintSlime } from '../../src/engine/slime-gl.js';
-import { THREE, V, G, at, render, cv, tube, bar, box, ball, mat, blob, egg, TAU, rand, reseed, lerp } from './kit.js';
+import { THREE, V, G, at, render, cv, tube, bar, box, ball, mat, blob, egg, TAU, rand, reseed, lerp, STUDIO } from './kit.js';
 import { hand, person, SKIN } from './people.js';
 import { ballBot, slingshot, prop, alarm, balance, block, bulb, engine, wagon, magnifier, pizza, ring, submarine, place, plank, mallet, puck, crayon } from './props.js';
 // Maskotun hazır halleri: oyundaki resimlerin aynısı.
 const bots = Object.fromEntries(await Promise.all(['sevinc', 'merhaba', 'tamam'].map(async n => { const i = new Image(); i.src = '/public/sprites/robot-' + n + '.webp'; await i.decode(); return [n, i]; })));
 const disc = (r, h, m) => new THREE.Mesh(new THREE.CylinderGeometry(r, r, h, 96), m);
 export const W = 1200, H = 800;
-export const SQUARE = { kick: [650, 800], keeper: [660, 800], fight: [640, 800], ball: [610, 800], slice: [610, 800], pop: [640, 800], pong: [640, 800], wave: [600, 800], mole: [600, 800], catch: [600, 800], sling: [640, 800] };
+export const SQUARE = { sling: [640, 800], sketch: [735, 800], kick: [650, 800], keeper: [660, 800], fight: [640, 800], ball: [610, 800], slice: [610, 800], pop: [640, 800], pong: [640, 800], wave: [600, 800], mole: [600, 800], catch: [600, 800] };
+const lines = c => mat(c, { metalness: .85, roughness: .1, clearcoat: 1, clearcoatRoughness: .04, emissive: c, emissiveIntensity: .3, envMap: STUDIO, envMapIntensity: .9 });
 const glow = c => new THREE.MeshBasicMaterial({ color: c, toneMapped: false });
 
 // ---- arka planlar: renk geçişi, ışık hüzmeleri ve bulanık ışık noktaları
@@ -64,6 +65,12 @@ export const ART = {
       ...dots.map(([a, b], i) => at(ball(15 - i * 1.4, w('#fff')), a, b, 60)), at(ballBot('#8f3df0', 1), 800, 236, 90, .1, .35, .5, .92),
       ...[['#2f86ff', 860, 650, 70, 230], ['#2bbf62', 1090, 650, 70, 230], ['#ffc21f', 975, 507, 350, 58], ['#ff4d6a', 905, 400, 62, 156, .07], ['#a259ff', 1062, 402, 62, 156, .16], ['#2fd0e0', 1000, 296, 270, 52, .13]].map(([c, a, b, W_, H_, r = 0]) => at(box(W_, H_, 90, 16, w(c)), a, b, 0, 0, -.18, r))), 134, 128, 0, 0, 0, 0, .8),
       fg(x) { x.translate(134, 128); x.scale(.8, .8); for (const [a, b, z] of [[975, 690, 1], [985, 420, .86], [1040, 200, 1]]) { x.save(); x.translate(a, b); x.scale(z, z); x.drawImage(prop('yıldız', 3), -78, -78, 156, 156); x.beginPath(); x.arc(0, 0, 70, 0, 7); x.fillStyle = '#9fe9ff1c'; x.fill(); x.strokeStyle = '#eafcff'; x.lineWidth = 7; x.stroke(); x.strokeStyle = '#7a4300'; x.lineWidth = 6; x.lineCap = 'round'; for (const s of [-1, 1]) { x.beginPath(); x.arc(s * 17, 2, 8, .2, Math.PI - .2); x.stroke(); } x.restore(); } } }; },
+  sketch: () => {
+    // Elden çıkan parlak boru, bir nota biçiminde kıvrılır; pembe ışık üstünden geçer.
+    const lime = lines('#9dff12'), path = [V(150, 500), V(205, 300), V(305, 190), V(385, 310), V(415, 490), V(510, 560), V(600, 430), V(655, 290), V(735, 262), V(800, 350)], X = 562, Y = 497;
+    return { wall: -160, bg(x) { sky(x, '#3b1478', 600, 360, { rays: false, dots: 16 }); x.fillStyle = '#ffffff20'; for (let i = 1; i < 6; i++) x.fillRect(0, i * 133, W, 3); for (let i = 1; i < 8; i++) x.fillRect(i * 150, 0, 3, H); x.save(); x.filter = 'blur(20px)'; x.strokeStyle = '#9dff1290'; x.lineWidth = 70; x.lineCap = x.lineJoin = 'round'; x.beginPath(); path.forEach((p, i) => i ? x.lineTo(p.x, -p.y) : x.moveTo(p.x, -p.y)); x.stroke(); x.fillStyle = '#ff18e0'; x.fillRect(X - 26, 0, 52, H); x.restore(); x.fillStyle = '#ff4fe9'; x.fillRect(X - 9, 0, 18, H); x.fillStyle = '#ffd9fb'; x.fillRect(X - 3, 0, 6, H); },
+      g: G(tube(path, 27, lime), at(ball(27, lime), 150, 500), at(ball(27, lime), 800, 350), hand('pinch', 985, 625, 440, -.02, true, { sleeve: '#ffcb2e', z: 60 })),
+      fg(x) { soft(x, X, Y, 150, '#ff18e0'); soft(x, X, Y, 90, '#ff18e0'); x.fillStyle = '#fff'; x.beginPath(); x.arc(X, Y, 25, 0, 7); x.fill(); for (const [u, v, r] of [[470, 440, 22], [380, 600, 16], [470, 650, 24], [520, 380, 13]]) { x.beginPath(); for (let i = 0; i < 8; i++) { const q = i % 2 ? r * .25 : r, a = i / 8 * 6.283; x.lineTo(u + Math.cos(a) * q, v + Math.sin(a) * q); } x.fill(); } x.drawImage(bots.merhaba, 40, 550, 230, 230); } }; },
   train: () => ({ wall: -200, bg(x) { sky(x, '#2fae66', 600, 380); x.drawImage(bots.merhaba, 60, 60, 230, 230); x.fillStyle = '#fff'; x.strokeStyle = '#1c1430'; x.lineWidth = 9; for (const [u, v, r] of [[300, 290, 30], [350, 230, 42], [420, 165, 56]]) { x.beginPath(); x.arc(u, v, r, 0, 7); x.fill(); x.stroke(); } },
     g: G(at(engine(), 330, 520, 0, 0, -.12, 0, .95), ...[['#8b5cf6', '#ff3151'], ['#1e7bff', '#ffc62e'], ['#8b5cf6', '#ff3151']].map(([c, b], i) => at(wagon(c, ball(62, mat(b, { roughness: .22, clearcoat: 1 }))), 595 + i * 212, 520, 0, 0, -.12, 0, .88)), at(ball(56, mat('#ffc62e', { roughness: .22, clearcoat: 1 })), 860, 200, 90), hand('pinch', 985, 330, 260, -.9, false, { sleeve: '#ff8a14', z: 130 })) }),
   hours: () => ({ wall: -160, bg(x) { sky(x, '#12a5b8', 600, 400); x.drawImage(bots.merhaba, 40, 90, 260, 260); x.fillStyle = '#2a2050'; x.strokeStyle = '#fff'; x.lineWidth = 10; x.beginPath(); x.roundRect(900, 70, 260, 140, 26); x.fill(); x.stroke(); x.fillStyle = '#ffe27a'; x.font = '800 80px Rubik'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('10:10', 1030, 146); },

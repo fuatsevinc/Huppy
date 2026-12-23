@@ -84,6 +84,7 @@ export default {
       beat: 'Top halkaya gelince halkaya dokun',
       drums: 'Davullara dokun',
       piano: 'Tuşlara dokun, parmağını kaydırarak da çal',
+      sketch: 'Parmağını sürükle ve çiz: yukarısı ince, aşağısı kalın ses',
       wave: 'Parmağını basılı tutup gezdir: yukarısı ince, aşağısı kalın ses',
       kick: 'Top inerken altına dokun, ayağın oraya gider',
       keeper: 'Halkaya dokun, kaleci oraya uzanır',
@@ -222,6 +223,12 @@ export default {
       about: 'Raketin elini izler. Topu karşıla, köşeye yolla ve bilgisayarın raketini geç.',
       steps: ['Elini sağa sola götür, sarı raket seni izler.', 'Topu her karşılayışın 1 puan.', 'Top rakibi geçerse 5 puan alırsın.'],
       tips: ['Raketin kenarıyla vurursan top daha açılı gider.', 'Vururken elini kaydır, topa yön verirsin.', 'Her vuruşta top hızlanır, ortaya dönmeyi unutma.'],
+    },
+    sketch: {
+      name: 'Müzik çiz', how: 'İki parmağını birleştir, havaya çiz ve çizgini dinle',
+      about: 'Havaya çizdiğin her çizgi müziğe dönüşür. Başparmağınla işaret parmağını birleştirince elinden parlak yeşil bir boru çıkar. Pembe ışık ekranı soldan sağa tarar ve çizgine değdiği yerde ses verir: yukarısı ince, aşağısı kalın. Ezgi durmadan döner, her yeni çizgi ona katılır.',
+      steps: ['Elini kameraya göster. Parmak uçlarında iki küçük kare belirir.', 'Başparmağınla işaret parmağını birleştir ve elini gezdir. Parmaklarını açınca çizgi biter.', 'Pembe ışığı izle ve çizdiğini dinle. Üstüne yeni çizgiler ekle.', 'Baştan başlamak için Temizle düğmesine bas.'],
+      tips: ['Notalar her zaman birbirine uyar, yanlış ses çıkarman zor.', 'Kısa bir dokunuş tek nota olur; sağa doğru noktalar dizersen ritim çıkar.', 'Yatay bir çizgi uzun bir ses, dalgalı bir çizgi ezgi olur.', 'Bir halka çiz: aynı anda iki ses duyarsın.', 'Adını yaz ve nasıl duyulduğunu dinle, sonra videosunu çek.'],
     },
     sax: {
       name: 'Saksafon', how: 'Saksafonu iki elinle tut, parmaklarını kapatıp tuşlara bas',

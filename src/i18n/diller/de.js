@@ -82,6 +82,7 @@ export default {
       beat: 'Tippe auf den Ring, wenn die Kugel ankommt',
       drums: 'Tippe auf die Trommeln',
       piano: 'Tippe auf die Tasten oder wische darüber',
+      sketch: 'Zieh mit dem Finger eine Linie: oben hohe, unten tiefe Töne',
       wave: 'Halte den Finger gedrückt und bewege ihn: oben hoch, unten tief',
       kick: 'Tippe unter den fallenden Ball, dein Fuß geht dorthin',
       keeper: 'Tippe auf den Ring, der Torwart streckt sich dorthin',
@@ -220,6 +221,12 @@ export default {
       about: 'Der Schläger folgt deiner Hand. Nimm den Ball an, spiel ihn in die Ecke und am Schläger des Computers vorbei.',
       steps: ['Beweg die Hand nach links und rechts, der gelbe Schläger folgt dir.', 'Jeder zurückgespielte Ball gibt 1 Punkt.', 'Kommt der Ball am Gegner vorbei, bekommst du 5 Punkte.'],
       tips: ['Triffst du mit dem Rand des Schlägers, fliegt der Ball schräger.', 'Zieh die Hand beim Schlagen mit, so lenkst du den Ball.', 'Der Ball wird mit jedem Schlag schneller, geh also zurück in die Mitte.'],
+    },
+    sketch: {
+      name: 'Musik malen', how: 'Zwei Finger zusammen, in die Luft malen und zuhören',
+      about: 'Jede Linie, die du in die Luft malst, wird zu Musik. Bringst du Daumen und Zeigefinger zusammen, kommt eine glänzende grüne Röhre aus deiner Hand. Ein pinkes Licht wandert von links nach rechts und bringt deine Linie zum Klingen: oben hoch, unten tief. Die Melodie läuft im Kreis, und jede neue Linie spielt mit.',
+      steps: ['Zeig der Kamera deine Hand. An den Fingerspitzen erscheinen zwei kleine Quadrate.', 'Bring Daumen und Zeigefinger zusammen und bewege die Hand. Öffnest du die Finger, endet die Linie.', 'Folge dem pinken Licht und hör dir dein Bild an. Male neue Linien dazu.', 'Mit der Taste zum Löschen fängst du von vorn an.'],
+      tips: ['Die Töne passen immer zusammen, falsch spielen ist schwer.', 'Ein kurzer Tipp ist ein einzelner Ton; viele Punkte nebeneinander ergeben einen Rhythmus.', 'Eine waagerechte Linie klingt lang, eine Welle wird zur Melodie.', 'Male einen Ring, dann hörst du zwei Töne zugleich.', 'Schreib deinen Namen, hör ihn dir an und nimm ein Video auf.'],
     },
     sax: {
       name: 'Saxofon', how: 'Halt das Saxofon mit beiden Händen und drück die Klappen mit den Fingern',

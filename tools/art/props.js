@@ -99,6 +99,7 @@ export const PROPS = {
   harf: [() => G(at(text('A', 150, 0), -8, 4, 40), at(ball(20, mat('#ffcb2e')), 52, 58, 90))],
   topbot1: [() => ballBot('#12b8c0')], topbot2: [() => ballBot('#8f3df0', 1)], topbot3: [() => ballBot('#ff7316', 2)],
   sapan: [() => G(at(slingshot(), 0, 24, 0, 0, 0, 0, .3), at(ballBot('#12b8c0'), 0, -44, 26, 0, 0, 0, .5))],
+  çizgi: [() => { const m = mat('#9dff12', { metalness: .85, roughness: .1, clearcoat: 1, emissive: '#9dff12', emissiveIntensity: .3, envMap: STUDIO, envMapIntensity: .9 }); return G(tube([V(-66, 44), V(-48, -30), V(-20, -52), V(-2, 0), V(14, 46), V(44, 34), V(64, -40)], 13, m), at(ball(13, m), -66, 44), at(ball(13, m), 64, -40), at(ball(21, mat('#ff2fe0', { clearcoat: 1 })), -2, 0, 14)); }],
   tren: [() => at(engine(), 0, 8, 0, 0, -.35, 0, .36)],
   saat: [() => at(alarm(300, 0), 0, 6, 0, 0, 0, 0, .33)],
   dilim: [() => at(pizza([0, 1, 2, 3, 4], 6, 200, 1), 0, 2, 0, 0, 0, 0, .37)],

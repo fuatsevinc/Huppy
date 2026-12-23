@@ -82,6 +82,7 @@ export default {
       beat: 'Chạm vào vòng tròn khi bóng rơi tới',
       drums: 'Chạm vào trống',
       piano: 'Chạm vào phím hoặc lướt qua các phím',
+      sketch: 'Kéo ngón tay để vẽ: ở trên âm cao, ở dưới âm trầm',
       wave: 'Giữ ngón tay và di chuyển: lên là cao, xuống là trầm',
       kick: 'Chạm vào dưới quả bóng đang rơi, chân sẽ đưa tới đó',
       keeper: 'Chạm vào vòng tròn, thủ môn sẽ vươn tới',
@@ -220,6 +221,12 @@ export default {
       about: 'Chiếc vợt đi theo tay bạn. Đỡ bóng, nhắm vào góc và đưa bóng qua vợt của máy tính.',
       steps: ['Đưa tay sang trái và phải, chiếc vợt vàng sẽ đi theo.', 'Mỗi lần đỡ được 1 điểm.', 'Nếu bóng lọt qua đối thủ, bạn được 5 điểm.'],
       tips: ['Đánh bằng mép vợt để có góc hẹp hơn.', 'Lướt tay khi đánh để điều khiển hướng bóng.', 'Bóng nhanh dần sau mỗi cú đánh, nhớ trở về giữa.'],
+    },
+    sketch: {
+      name: 'Vẽ nhạc', how: 'Chụm hai ngón tay, vẽ trong không trung và lắng nghe',
+      about: 'Mỗi nét bạn vẽ trong không trung đều trở thành âm nhạc. Chụm ngón cái và ngón trỏ, một ống xanh lấp lánh sẽ hiện ra từ tay bạn. Vệt sáng hồng quét từ trái sang phải và phát ra âm thanh khi chạm vào nét vẽ: ở trên âm cao, ở dưới âm trầm. Giai điệu lặp lại liên tục và mỗi nét mới sẽ hòa vào.',
+      steps: ['Đưa tay ra trước camera. Hai ô vuông nhỏ hiện ở đầu ngón tay.', 'Chụm ngón cái và ngón trỏ rồi di chuyển tay. Mở ngón tay để kết thúc nét vẽ.', 'Nhìn theo vệt sáng hồng và nghe bức vẽ của bạn. Vẽ thêm nét mới.', 'Nhấn nút xóa để bắt đầu lại.'],
+      tips: ['Các nốt luôn hợp nhau nên rất khó chơi sai.', 'Một cái chụm ngắn là một nốt; một hàng chấm tạo thành nhịp điệu.', 'Nét ngang là một âm dài, nét lượn sóng là một giai điệu.', 'Vẽ một vòng tròn, bạn sẽ nghe hai nốt cùng lúc.', 'Viết tên bạn, nghe thử rồi quay video.'],
     },
     sax: {
       name: 'Saxophone', how: 'Cầm kèn bằng hai tay và nhấn phím bằng các ngón tay',

@@ -82,6 +82,7 @@ export default {
       beat: 'Toque no anel quando a bola chegar',
       drums: 'Toque nos tambores',
       piano: 'Toque nas teclas ou deslize o dedo sobre elas',
+      sketch: 'Arraste para desenhar: em cima agudo, embaixo grave',
       wave: 'Segure o dedo e mova: em cima agudo, embaixo grave',
       kick: 'Toque embaixo da bola que desce e seu pé vai até lá',
       keeper: 'Toque no anel e o goleiro se estica até lá',
@@ -220,6 +221,12 @@ export default {
       about: 'A raquete segue a sua mão. Devolva a bola, mire no canto e passe pela raquete do computador.',
       steps: ['Mexa a mão para a esquerda e a direita, a raquete amarela segue você.', 'Cada bola devolvida vale 1 ponto.', 'Se a bola passar pelo adversário, você ganha 5 pontos.'],
       tips: ['Com a borda da raquete, a bola sai com mais ângulo.', 'Deslize a mão ao bater para dirigir a bola.', 'A bola acelera a cada batida, lembre de voltar para o meio.'],
+    },
+    sketch: {
+      name: 'Desenhe música', how: 'Junte dois dedos, desenhe no ar e escute sua linha',
+      about: 'Cada linha que você desenha no ar vira música. Junte o polegar e o indicador e um tubo verde brilhante sai da sua mão. Uma luz rosa atravessa a tela da esquerda para a direita e toca a linha onde encosta: em cima agudo, embaixo grave. A melodia fica se repetindo, e cada linha nova entra nela.',
+      steps: ['Mostre a mão para a câmera. Dois quadradinhos aparecem na ponta dos dedos.', 'Junte o polegar e o indicador e mova a mão. Abra os dedos para terminar a linha.', 'Siga a luz rosa e escute seu desenho. Coloque mais linhas por cima.', 'Aperte o botão de limpar para começar de novo.'],
+      tips: ['As notas sempre combinam, é difícil errar.', 'Um toque curto é uma nota só; uma fileira de pontos vira ritmo.', 'Uma linha reta é um som longo, uma linha ondulada é uma melodia.', 'Desenhe um anel e você ouvirá duas notas juntas.', 'Escreva seu nome, ouça como ele soa e grave um vídeo.'],
     },
     sax: {
       name: 'Saxofone', how: 'Segure o saxofone com as duas mãos e dobre os dedos para apertar as chaves',

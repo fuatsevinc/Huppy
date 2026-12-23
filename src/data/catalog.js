@@ -24,6 +24,7 @@ import '../engine/pizza.js';
 import '../engine/hours.js';
 import '../engine/train.js';
 import '../engine/sling.js';
+import '../engine/sketch.js';
 import '../engine/lens.js';
 import { texts, playTexts, fill } from '../i18n/index.js';
 import { setTexts } from '../i18n/oyun.js';
@@ -34,7 +35,7 @@ const SECTIONS = ['beden', 'hizli', 'muzik', 'zihin'];
 export const categories = lang => SECTIONS.map(id => ({ id, ...texts(lang).categories[id] }));
 
 // Ana sayfada en önde, büyük karelerde duran oyunlar. Seçim bizim; yeterince oynanma sayılınca yerlerini en çok oynananlar alır (populer.js).
-export const FEATURED = ['sling', 'pop', 'kick', 'keeper', 'drums', 'slice'];
+export const FEATURED = ['sling', 'pop', 'sketch', 'kick', 'keeper', 'drums'];
 
 // Sıra, sitedeki sıradır. Adres her dilde aynıdır.
 const CONTENT = {
@@ -51,6 +52,7 @@ const CONTENT = {
   mole: { slug: 'kostebek', category: 'hizli', color: '#ff8a14' },
   ball: { slug: 'top-sektir', category: 'hizli', color: '#00a6c8' },
   pong: { slug: 'hava-tenisi', category: 'hizli', color: '#12632b' },
+  sketch: { slug: 'muzik-ciz', category: 'muzik', color: '#8a0f7a' },
   sax: { slug: 'saksafon', category: 'muzik', color: '#b3541e' },
   trumpet: { slug: 'trompet', category: 'muzik', color: '#1a5fc0' },
   guitar: { slug: 'hava-gitari', category: 'muzik', color: '#6a22c0' },
