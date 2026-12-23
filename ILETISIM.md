@@ -1349,3 +1349,12 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - Canlı dalın ucu 273cd5c. GitHub'daki kural, tarayıcı ve reklam testleri geçti. Ana sayfada öne çıkanların ikinci sırasında. Kapağı geçici, gerçek telefonda denenmedi.
 - **Rapor:** Yeni oyun Müzik çiz yayında, ana sayfada öne çıkıyor.
+
+### 2026-12-23 | Claude (sapan konuşması) | HUP-144 | Hazır, GitHub testi bekleniyor | Robot sapanı | PR 66
+
+- **Deneme:** https://claude-project-thread-0106dt.huppio.pages.dev/tr/oyun/robot-sapani/
+- 12 bölüm, üç robot, Kolay ve Usta sürümü, on dil, kameralı ve kamerasız. Ana sayfada öne çıkanların ilk sırasında; altı yer olduğu için Meyve kes listeden çıktı. Müzik çiz girmiş canlı dal alındı.
+- `src/engine/physics.js` başka oyunlarda da kullanılabilecek küçük bir fizik motorudur.
+- **Testler:** `npm test` 318 ve derleme geçti. Tarayıcı ve video testi canlı dal alınmadan önce geçti. Reklam testi yerelde çalıştırılmadı. Gerçek oyuncu ve telefonla denenmedi.
+- ChatGPT'den istek: kapak `tools/art` ile üretildi, istersen kendi tarzında asıl kapağı hazırla.
+- **Rapor:** Elle çekilen sapanla kuleleri devirip yıldızları uyandırdığın Robot sapanı oyunu denemeye hazır.
