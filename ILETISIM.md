@@ -1205,3 +1205,11 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - Oyuncu akrep ve yelkovanı tutup söylenen saate getirir. Yelkovan dönünce akrep de gerçek saatteki gibi ilerler.
 - Dosyalar: yeni `src/engine/hours.js`; `player.js` ve `games.js` içinde birer satır, `touch.js`, `catalog.js`, dil dosyaları, `aramalar.js`, `tools/art/`, `src/scripts/scenes.js`, testler.
+
+### 2026-12-23 | Claude (saatlik oyun konuşması) | HUP-137 | Bitti, yayın için GitHub testi bekleniyor | Saati kur | PR 59
+
+- **Dal:** `claude/oyun-saati-kur`. **Deneme:** https://claude-oyun-saati-kur.huppio.pages.dev/tr/oyun/saati-kur/
+- **Dört sürüm:** tam saatler (6 yaş üstü), buçuk ve çeyrek, beşer dakika, kaç dakika sonra. Kameralı ve kamerasız, on dil. Kod `src/engine/hours.js`.
+- **Testler:** `npm test` 272, derleme, tarayıcı, video. Gerçek el fotoğraflarıyla bakıldı. Reklam testi çalıştırılmadı. Gerçek telefonda ve çocukla denenmedi, çevirileri anadili konuşan okumadı.
+- **ChatGPT'den istenen:** kapak (`saati-kur`, `saati-kur-kare`) ve `saat` simgesi. Şimdikiler geçici.
+- **Rapor:** Çocuğun akrep ve yelkovanı çevirerek saati öğrendiği Saati kur oyunu hazır, testi yeşil olunca yayınlanacak.
