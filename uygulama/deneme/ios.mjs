@@ -18,30 +18,35 @@ async function run(name, script, lang = 'en') {
 const home = await run('ana-sayfa', `return JSON.stringify({ path: location.pathname, broken: [...document.images].filter(i => i.complete && !i.naturalWidth).length, bridge: !!window.huppioApp });`, 'tr');
 assert.deepEqual(home, { path: '/tr/index.html', broken: 0, bridge: true });
 
-// GECICI teşhis
-await run('kayit-teshis', `
-  const out = {}, c = document.createElement('canvas'); c.width = c.height = 320; document.body.append(c); const x = c.getContext('2d'); let n = 0; const iv = setInterval(() => { x.fillStyle = 'hsl(' + (n += 9) + ' 90% 50%)'; x.fillRect(0, 0, 320, 320); }, 33);
-  for (const type of ['video/mp4;codecs=avc1.42E01F,mp4a.40.2', 'video/mp4', 'video/webm;codecs=vp9,opus', 'video/webm']) for (const audio of [false, true]) for (const slice of [0, 1000]) {
-    if (!MediaRecorder.isTypeSupported(type)) { out[type] = 'yok'; continue; }
-    const s = c.captureStream(30); let ctx; if (audio) { ctx = new AudioContext(); const d = ctx.createMediaStreamDestination(), o = ctx.createOscillator(); o.connect(d); o.start(); s.addTrack(d.stream.getAudioTracks()[0]); }
-    const m = new MediaRecorder(s, { mimeType: type }); let size = 0; m.ondataavailable = e => size += e.data.size; const end = new Promise(r => { m.onstop = () => r('durdu'); m.onerror = e => r('hata ' + e.error); setTimeout(() => r('durmadı'), 12000); });
-    slice ? m.start(slice) : m.start(); await new Promise(r => setTimeout(r, 2500)); m.stop(); out[type + (audio ? ' ses:' + ctx.state : '') + ' ' + slice] = await end + ' ' + size;
-  }
-  clearInterval(iv); return JSON.stringify(out);`);
+const track = await run('el-takibi', `
+  const V = await import('/mp/vision_bundle.js'), buf = new Uint8Array(await (await fetch('/mp/hand_landmarker.task')).arrayBuffer());
+  const h = await V.HandLandmarker.createFromOptions({ wasmLoaderPath: '/mp/vision_wasm_internal.js', wasmBinaryPath: '/mp/vision_wasm_internal.wasm' }, { baseOptions: { modelAssetBuffer: buf, delegate: 'CPU' }, runningMode: 'IMAGE', numHands: 2 });
+  const c = document.createElement('canvas'); c.width = c.height = 256; c.getContext('2d').fillRect(0, 0, 256, 256); return JSON.stringify({ hands: h.detect(c).landmarks.length, camera: !!navigator.mediaDevices?.getUserMedia });`);
+assert.deepEqual(track, { hands: 0, camera: true });
+// Küçük bir video doğrudan köprüden geçirilip Fotoğraflar'a yazılır.
+const saved = await run('fotograflara-kaydet', `
+  const c = document.createElement('canvas'), x = c.getContext('2d'); c.width = c.height = 320; let n = 0; const iv = setInterval(() => { x.fillStyle = 'hsl(' + (n += 9) + ' 90% 50%)'; x.fillRect(0, 0, 320, 320); }, 33);
+  const m = new MediaRecorder(c.captureStream(30), { mimeType: 'video/mp4' }), parts = []; m.ondataavailable = e => parts.push(e.data); const end = new Promise(r => m.onstop = r); m.start(1000); await new Promise(r => setTimeout(r, 2500)); m.stop(); await end; clearInterval(iv);
+  const file = new File(parts, 'deneme.mp4', { type: 'video/mp4' }); await window.huppioApp.save(file); return JSON.stringify({ size: file.size });`);
+assert.ok(saved.size > 1000);
 // Oyun sayfası bir çerçevede açılır, böylece deneme betiği sayfa değişince kesilmez.
 const inGame = body => `
   const f = document.createElement('iframe'); f.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;border:0;z-index:99'; f.src = '/tr/oyun/balon-patlat/index.html'; document.body.append(f); await new Promise(r => f.onload = r);
   const w = f.contentWindow, d = f.contentDocument, $ = id => d.getElementById(id), wait = ms => new Promise(r => setTimeout(r, ms));
   const until = async (t, ok) => { for (let i = 0; i < 240; i++) { if (ok()) return; await wait(250); } throw new Error(t + ' olmadı: ' + $('msg').textContent + ' ' + $('smsg').textContent); };
   w.huppioApp = window.huppioApp; await wait(500); ${body}`;
+// GECICI teşhis: oyundaki kayıt neden durmuyor?
+const probe = sound => inGame(`
+  const MR = w.MediaRecorder, log = [], t0 = performance.now(), say = (...a) => log.push(Math.round(performance.now() - t0) + ' ' + a.join(' ')); let mr;
+  w.MediaRecorder = class extends MR { static isTypeSupported(t) { return MR.isTypeSupported(t); } constructor(s, o) { super(${sound} ? s : new w.MediaStream(s.getVideoTracks()), o); mr = this; const v = s.getVideoTracks()[0], a = s.getAudioTracks()[0]; say('kur', o.mimeType, JSON.stringify(v.getSettings()), a ? 'ses ' + a.readyState + a.muted : 'sessiz'); for (const e of ['start', 'dataavailable', 'stop', 'error', 'pause']) this.addEventListener(e, q => say(e, q.data?.size ?? q.error ?? '')); } };
+  $('go2').click(); await until('oyun', () => !$('cam').hidden); await wait(1500); const b = d.querySelector('#modes button'); if (b?.offsetParent) b.click(); await wait(3000);
+  say('tuval', $('out')?.width, $('out')?.height, 'boyut', w.__app.W, w.__app.H); let n = 0; const count = () => { n++; w.requestAnimationFrame(count); }; count();
+  $('rec').click(); await wait(5000); say('kare', n, 'durum', mr?.state, 'düğme', $('rec').disabled, $('rec').className); $('rec').click(); say('dur', mr?.state);
+  for (let i = 0; i < 180 && $('done').hidden; i++) await wait(500); say('son', $('done').hidden, mr?.state, n); return JSON.stringify(log);`);
+for (const sound of [false, true]) try { await run('teshis-' + (sound ? 'sesli' : 'sessiz'), probe(sound)); } catch (e) { console.log('teshis', e.message); }
 const game = await run('kamerasiz-oyun', inGame(`
   $('go2').click(); await until('oyun', () => !$('cam').hidden); await wait(1500); const b = d.querySelector('#modes button'); if (b?.offsetParent) b.click(); await wait(4000);
   const seen = { touch: !!w.__app.touch, W: w.__app.W }; $('rec').click(); await wait(5000); $('rec').click(); await until('kayıt', () => !$('done').hidden);
   $('save').click(); await until('kaydetme', () => $('smsg').textContent); seen.said = $('smsg').textContent; $('again').click(); await wait(2000); return JSON.stringify(seen);`));
 assert.equal(game.touch, true); assert.ok(game.W > 0); assert.equal(game.said, 'Video indirildi.');
-const track = await run('el-takibi', `
-  const V = await import('/mp/vision_bundle.js'), buf = new Uint8Array(await (await fetch('/mp/hand_landmarker.task')).arrayBuffer());
-  const h = await V.HandLandmarker.createFromOptions({ wasmLoaderPath: '/mp/vision_wasm_internal.js', wasmBinaryPath: '/mp/vision_wasm_internal.wasm' }, { baseOptions: { modelAssetBuffer: buf, delegate: 'CPU' }, runningMode: 'IMAGE', numHands: 2 });
-  const c = document.createElement('canvas'); c.width = c.height = 256; c.getContext('2d').fillRect(0, 0, 256, 256); return JSON.stringify({ hands: h.detect(c).landmarks.length, camera: !!navigator.mediaDevices?.getUserMedia });`);
-assert.deepEqual(track, { hands: 0, camera: true });
 console.log('iOS denemesi geçti');
