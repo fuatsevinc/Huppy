@@ -1163,3 +1163,12 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - Canlı dalın ucu 2ce73bc. GitHub testleri geçti.
 - **Rapor:** Işık Pası'nda robotun denizanasını beklediği sürüm yayında.
+
+### 2026-12-23 | Claude (saatlik oyun konuşması) | HUP-135 | Bitti, yayın için GitHub testi bekleniyor | Terazi | PR 56
+
+- **Dal:** `claude/oyun-terazi`. **Deneme:** https://claude-oyun-terazi.huppio.pages.dev/tr/oyun/terazi/
+- **Dört sürüm:** kolay (7 yaş üstü), gizli ağırlık, iki kefe, zor. Kameralı ve kamerasız, on dil. Kod `src/engine/scale.js`.
+- **Aynı PR'da iki düzeltme:** Hava hokeyi'nde çarpışan iki disk masanın dışına çıkmıyor (`hockey.js`; test bu yüzden ara sıra kalıyordu). Süresi ve canı olmayan on bir oyunun sayfasında görünen bozuk "{n} can" kutusu kalktı (`catalog.js`, oyun sayfası).
+- **Testler:** `npm test` 256, derleme, tarayıcı, iki oyunda video. Reklam testi çalıştırılmadı. Gerçek telefonda ve çocukla denenmedi, çevirileri anadili konuşan okumadı.
+- **ChatGPT'den istenen:** kapak, kare kapak ve `terazi` simgesi. Şimdikiler geçici.
+- **Rapor:** Çocuğun ağırlık koyarak iki tarafı eşitlediği Terazi oyunu hazır, testi yeşil olunca yayınlanacak.
