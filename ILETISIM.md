@@ -1700,3 +1700,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Fuat'ın sözü:** "Bu oyun hatalı iki kez denedim çok iyi değil hataları düzelt" (iPhone, kamera, Usta sürümü, iki ekran görüntüsüyle)
 - Görüntülerde: çizilen el gerçek elin yerinde değil, kesilen el tahtayı örtüyor, istemeden seçim can götürüyor.
 - Dosyalar: `src/engine/rooms.js`; `player.js` (el takibi ve elin çizimi, bütün kameralı oyunları etkiler), `games.js` içinde bir satır, testler.
+
+### 2026-12-23 | Claude (site) | HUP-156 | Yayında | Tuğla tüneli | PR 89
+
+- Canlı dalda 8689d39, https://huppio.com/tr/oyun/tugla-tuneli/. Gerçek telefonda denenmedi, kapağı geçici.
+- **Rapor:** Topu dar tünelden geçirip yüzlerce tuğlayı kırdıran Tuğla tüneli oyunu yayında.
