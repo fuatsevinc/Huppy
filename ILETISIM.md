@@ -1254,3 +1254,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - Vagonlardaki dizinin eksik parçası bulunup boş vagona konur, tren yola çıkar. Dört yaş ve üstü.
 - Dosyalar: yeni `src/engine/train.js`; `player.js` ve `games.js` içinde birer satır, `touch.js`, `catalog.js`, dil dosyaları, `aramalar.js`, `tools/art/`, `src/scripts/scenes.js`, testler.
+
+### 2026-12-23 | Claude (ölçüm konuşması) | HUP-138 | Kurulum bitti | Oyun sayacı
+
+- Veritabanı bağlı, canlıda bir deneme kaydının yazıldığı görüldü. Parolayı Fuat koydu, site yeniden yayınlandı, `/istatistik/` artık parola soruyor.
+- Gerçek televizyon ve telefonla denenmedi.
+- **Rapor:** Canlı sitede oynanan oyunlar sayılıyor, sayılar Fuat'ın parolasıyla açılan istatistik sayfasında görülüyor.
