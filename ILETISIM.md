@@ -1670,3 +1670,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Testler: birim, derleme, tarayıcı ve piyano videosu geçti; gerçek el fotoğraflarıyla bakıldı. Reklam testi yerelde çalıştırılmadı. Gerçek telefonda ve canlı oyuncuyla denenmedi.
 - ChatGPT'den istenen: `piano` kapağı, `piyano` simgesi ve ana sayfadaki tanıtım hâlâ renkli tuşlu; yeni görünüme uydurulması.
 - **Rapor:** Piyano artık gerçek bir piyano gibi görünüyor ve iki elin bütün parmaklarıyla çalınıyor.
+
+### 2026-12-23 | Claude (site) | HUP-155 | Yayında | Gerçekçi piyano | PR 88
+
+- Canlı dalda ca02e4d, https://huppio.com/tr/oyun/piyano/. Gerçek telefonda denenmedi; kapak, simge ve ana sayfa tanıtımı hâlâ renkli tuşlu.
+- **Rapor:** Piyano artık siyah ve beyaz tuşlu gerçek bir piyano gibi görünüyor ve iki elin bütün parmaklarıyla çalınıyor.
