@@ -7,12 +7,12 @@ import '../../src/engine/slime.js';
 import { paintSlime } from '../../src/engine/slime-gl.js';
 import { THREE, V, G, at, render, cv, tube, bar, box, ball, mat, blob, egg, TAU, rand, reseed, lerp, STUDIO } from './kit.js';
 import { hand, person, SKIN } from './people.js';
-import { alarm, balance, block, bulb, engine, wagon, magnifier, pizza, ring, submarine, place, plank, mallet, puck, crayon } from './props.js';
+import { ballBot, slingshot, prop, alarm, balance, block, bulb, engine, wagon, magnifier, pizza, ring, submarine, place, plank, mallet, puck, crayon } from './props.js';
 // Maskotun hazır halleri: oyundaki resimlerin aynısı.
 const bots = Object.fromEntries(await Promise.all(['sevinc', 'merhaba', 'tamam'].map(async n => { const i = new Image(); i.src = '/public/sprites/robot-' + n + '.webp'; await i.decode(); return [n, i]; })));
 const disc = (r, h, m) => new THREE.Mesh(new THREE.CylinderGeometry(r, r, h, 96), m);
 export const W = 1200, H = 800;
-export const SQUARE = { sketch: [735, 800], kick: [650, 800], keeper: [660, 800], fight: [640, 800], ball: [610, 800], slice: [610, 800], pop: [640, 800], pong: [640, 800], wave: [600, 800], mole: [600, 800], catch: [600, 800] };
+export const SQUARE = { sling: [640, 800], sketch: [735, 800], kick: [650, 800], keeper: [660, 800], fight: [640, 800], ball: [610, 800], slice: [610, 800], pop: [640, 800], pong: [640, 800], wave: [600, 800], mole: [600, 800], catch: [600, 800] };
 const lines = c => mat(c, { metalness: .85, roughness: .1, clearcoat: 1, clearcoatRoughness: .04, emissive: c, emissiveIntensity: .3, envMap: STUDIO, envMapIntensity: .9 });
 const glow = c => new THREE.MeshBasicMaterial({ color: c, toneMapped: false });
 
@@ -60,6 +60,11 @@ export const ART = {
   circuit: () => ({ wall: -30, bg(x) { sky(x, '#2f7bff', 600, 330); x.fillStyle = '#0003'; x.beginPath(); x.roundRect(232, 452, 736, 290, 60); x.fill(); x.fillStyle = '#1c1430'; x.beginPath(); x.roundRect(225, 435, 750, 290, 60); x.fill(); for (let i = 0; i < 6; i++) { x.fillStyle = '#f3f0ff'; x.beginPath(); x.roundRect(243 + i % 3 * 242, 453 + (i / 3 | 0) * 130, 230, 122, 26); x.fill(); } const g = x.createRadialGradient(600, 240, 40, 600, 240, 330); g.addColorStop(0, '#fff3a8'); g.addColorStop(1, '#ffe06000'); x.fillStyle = g; x.fillRect(0, 0, W, H); },
     g: G(at(bulb(), 600, 270, 90, 0, 0, 0, 3.1), tube([V(560, 500, 20), V(330, 510, 20), V(330, 640, 20), V(480, 645, 20)], 17, mat('#ff3151')), tube([V(640, 500, 20), V(870, 510, 20), V(870, 640, 20), V(720, 645, 20)], 17, mat('#1f78ff')),
       at(disc(46, 150, mat('#4a3f78')), 645, 645, 60, 0, 0, Math.PI / 2), at(disc(47, 80, mat('#ffb81c')), 530, 645, 60, 0, 0, Math.PI / 2), bar(V(490, 645, 60), V(474, 645, 60), 16, mat('#c9c6dc', { metalness: .7, roughness: .3 }))), fg(x) { x.drawImage(bots.sevinc, 215, 60, 250, 250); } }),
+  sling: () => { const w = c => mat(c, { roughness: .28, clearcoat: 1 }), dots = [[455, 385], [520, 322], [588, 274], [658, 242], [728, 226]];
+    return { wall: -200, bg(x) { sky(x, '#ff7a2e', 600, 380); }, g: at(G(at(slingshot(), 440, 560, -20, 0, .18, 0, .98), tube([V(310, 372, 30), V(262, 440, 60), V(222, 500, 90)], 15, w('#ff3151')), tube([V(566, 366, -40), V(400, 440, 0), V(236, 512, 60)], 15, w('#c41f3c')), at(ballBot('#12b8c0'), 236, 480, 120, 0, .3, -.35, 1.28), hand('pinch', 40, 690, 320, .18, false, { sleeve: '#2f6bff', z: 200 }),
+      ...dots.map(([a, b], i) => at(ball(15 - i * 1.4, w('#fff')), a, b, 60)), at(ballBot('#8f3df0', 1), 800, 236, 90, .1, .35, .5, .92),
+      ...[['#2f86ff', 860, 650, 70, 230], ['#2bbf62', 1090, 650, 70, 230], ['#ffc21f', 975, 507, 350, 58], ['#ff4d6a', 905, 400, 62, 156, .07], ['#a259ff', 1062, 402, 62, 156, .16], ['#2fd0e0', 1000, 296, 270, 52, .13]].map(([c, a, b, W_, H_, r = 0]) => at(box(W_, H_, 90, 16, w(c)), a, b, 0, 0, -.18, r))), 134, 128, 0, 0, 0, 0, .8),
+      fg(x) { x.translate(134, 128); x.scale(.8, .8); for (const [a, b, z] of [[975, 690, 1], [985, 420, .86], [1040, 200, 1]]) { x.save(); x.translate(a, b); x.scale(z, z); x.drawImage(prop('yıldız', 3), -78, -78, 156, 156); x.beginPath(); x.arc(0, 0, 70, 0, 7); x.fillStyle = '#9fe9ff1c'; x.fill(); x.strokeStyle = '#eafcff'; x.lineWidth = 7; x.stroke(); x.strokeStyle = '#7a4300'; x.lineWidth = 6; x.lineCap = 'round'; for (const s of [-1, 1]) { x.beginPath(); x.arc(s * 17, 2, 8, .2, Math.PI - .2); x.stroke(); } x.restore(); } } }; },
   sketch: () => {
     // Elden çıkan parlak boru, bir nota biçiminde kıvrılır; pembe ışık üstünden geçer.
     const lime = lines('#9dff12'), path = [V(150, 500), V(205, 300), V(305, 190), V(385, 310), V(415, 490), V(510, 560), V(600, 430), V(655, 290), V(735, 262), V(800, 350)], X = 562, Y = 497;

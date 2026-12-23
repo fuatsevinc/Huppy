@@ -74,6 +74,7 @@ export default {
       beam: 'Nửa trái điều khiển tàu bên trái, nửa phải điều khiển tàu bên phải',
       scale: 'Kéo quả cân thả vào đĩa bên phải',
       pizza: 'Chuyển miếng bánh vào đĩa rồi chạm vào chuông',
+      sling: 'Giữ robot, kéo về sau rồi thả',
       xray: 'Kéo ngón tay để mở cửa sổ lên gia đình',
       hours: 'Nắm núm ở đầu kim và xoay đến đúng số',
       train: 'Chuyển mảnh còn thiếu vào toa trống',
@@ -102,6 +103,7 @@ export default {
     rpsCount: ['Búa', 'Bao', 'Kéo', 'Ra tay!'], rpsResult: ['Hòa', 'Bạn thắng!', 'Bạn thua'], rpsHand: 'Đưa tay ra', you: 'Bạn', computer: 'Máy tính',
     bodyLost: 'Không thấy bạn, hãy quay lại', bodyFront: 'Đứng trước camera', bodyFeet: 'Lùi lại để thấy bàn chân', bodyHead: 'Lùi lại để thấy đầu', bodyRight: 'Sang phải một chút', bodyLeft: 'Sang trái một chút', bodyNear: 'Lại gần một chút', bodyGood: 'Tốt lắm, đứng yên đó',
     robots: 'Bắt robot nào!',
+    slingTips: { ku: 'Chụm tay lần nữa khi đang bay: tách làm ba', kr: 'Chụm tay lần nữa khi đang bay: tăng tốc', tu: 'Chạm khi đang bay: tách làm ba', tr: 'Chạm khi đang bay: tăng tốc' }, slingAgain: 'Thử lại nhé!',
     xrayParts: ['Ngón cái', 'Ngón trỏ', 'Ngón giữa', 'Ngón áp út', 'Ngón út', 'Cổ tay', 'Lòng bàn tay'], xrayOnly: 'Chỉ để thấy phần này trong cửa sổ: {part}', xrayHa: 'Ha ha ha!', xrayNote: 'Đây là hình vẽ, không phải ảnh X-quang thật',
     xrayTasks: { el: 'Đưa cả bàn tay vào cửa sổ', kafa: 'Đưa một cái đầu vào cửa sổ', gozler: 'Chỉ để thấy mắt, miệng ở ngoài', disler: 'Chỉ để thấy răng, mắt ở ngoài', agiz: 'Há miệng thật to trong cửa sổ', elkafa: 'Một cái đầu và một bàn tay trong cùng cửa sổ', kafalar: 'Hai cái đầu trong một cửa sổ', gulus: 'Mọi người cùng há miệng thật to trong cửa sổ' },
     xrayFacts: ['Mỗi bàn tay của bạn có 27 xương.', 'Ngón cái có 2 xương, mỗi ngón khác có 3 xương.', 'Cổ tay của bạn có 8 xương nhỏ.', 'Lòng bàn tay của bạn có 5 xương dài.', 'Hơn một nửa số xương của bạn nằm ở bàn tay và bàn chân.', 'Em bé có nhiều xương hơn người lớn. Khi lớn lên, một số xương dính liền lại.', 'Xương nhỏ nhất của bạn nằm trong tai.'],
@@ -112,6 +114,7 @@ export default {
     alphabet: 'AĂÂBCDĐEÊGHIKLMNOÔƠPQRSTUƯVXY',
     versions: {
       train: { renk: 'Màu sắc: từ 4 tuổi', sekil: 'Hình dạng', ikisi: 'Màu và hình', sayi: 'Số: từ 6 tuổi' },
+      sling: { kolay: 'Dễ: từ 5 tuổi', usta: 'Cao thủ: 3 mạng' },
       xray: { serbest: 'Tự do: cả nhà cùng vui', gorev: 'Nhiệm vụ: 90 giây' },
       hours: { tam: 'Giờ đúng: từ 6 tuổi', bucuk: 'Giờ rưỡi và 15 phút', dakika: 'Từng năm phút', sonra: 'Bao lâu sau?' },
       pizza: { kolay: 'Dễ: từ 7 tuổi', denk: 'Phân số bằng nhau', topla: 'Phép cộng', karisik: 'Miếng to nhỏ' },
@@ -375,6 +378,12 @@ export default {
       about: 'Robot gọi pizza nhưng viết đơn bằng phân số. Hãy chuyển đúng lượng bánh đó vào đĩa rồi bấm chuông. Bản dễ có cả hình vẽ của phân số. Ở kiểu phân số bằng nhau, bạn lấy một nửa từ bánh cắt bốn hoặc tám miếng. Ở kiểu phép cộng, bạn gộp hai phân số. Ở kiểu miếng to nhỏ, các miếng có kích cỡ khác nhau.',
       steps: ['Chọn kiểu chơi hợp với bạn.', 'Dùng ngón tay nắm một miếng rồi mở tay phía trên đĩa. Khi không dùng camera, hãy kéo hoặc chạm vào miếng bánh một lần.', 'Khi đĩa đã đủ, hãy bấm chuông. Với camera, giữ ngón tay trên chuông một lát.', 'Nếu đúng, đơn tiếp theo sẽ đến. Có tám đơn.'],
       tips: ['Số ở dưới cho biết bánh được chia thành mấy phần bằng nhau, số ở trên cho biết cần mấy phần.', 'Hãy nghĩ trước rồi mới bấm: đúng ngay lần đầu được ba điểm.', 'Nhiều quá? Lấy bớt một miếng khỏi đĩa.', 'Nếu bí, dấu hỏi sẽ chỉ đĩa cần đầy đến đâu, nhưng bạn bị bớt điểm.'],
+    },
+    sling: {
+      name: 'Ná bắn robot', how: 'Giữ robot, kéo về sau, mở ngón tay',
+      about: 'Một chiếc ná lớn lơ lửng trước mặt bạn. Dùng ngón tay giữ robot, kéo dây thun về sau rồi thả: robot bay đi, làm đổ những tòa tháp đầy màu sắc và đánh thức các ngôi sao đang ngủ. Robot tím tách làm ba trên không, robot cam đột ngột tăng tốc. Mỗi màn có những tòa tháp khác nhau.',
+      steps: ['Đưa tay đến robot trên ná rồi chụm ngón cái và ngón trỏ, hoặc nắm tay lại.', 'Kéo tay về sau. Các chấm cho biết robot sẽ bay tới đâu.', 'Mở ngón tay để phóng robot. Khi mọi ngôi sao đã thức, bạn sang màn tiếp theo.'],
+      tips: ['Kéo càng xa, robot bay càng xa.', 'Hạ tay xuống để robot bay lên cao.', 'Chụm ngón tay lần nữa khi robot tím hoặc cam đang bay để dùng sức mạnh của nó.', 'Mỗi robot còn lại được 5 điểm.', 'Không có camera thì kéo robot rồi thả. Với bàn phím, ngắm bằng phím mũi tên và bắn bằng Enter.'],
     },
     xray: {
       name: 'Kính X-quang', how: 'Chụm ngón tay, kéo mở cửa sổ và xem xương',

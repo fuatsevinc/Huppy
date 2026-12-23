@@ -76,6 +76,7 @@ export default {
       beam: 'Sol yarı soldaki denizaltıyı, sağ yarı sağdakini oynatır',
       scale: 'Ağırlığı sürükle, sağ kefeye bırak',
       pizza: 'Dilimleri tabağa taşı, sonra zile dokun',
+      sling: 'Robotu tut, geri çek, bırak',
       xray: 'Parmağını sürükle, pencereyi ailenin üstünde aç',
       hours: 'Kolun topuzunu tut, doğru sayıya çevir',
       train: 'Eksik parçayı boş vagona taşı',
@@ -104,6 +105,7 @@ export default {
     rpsCount: ['Taş', 'Kağıt', 'Makas', 'Göster!'], rpsResult: ['Berabere', 'Kazandın!', 'Kaybettin'], rpsHand: 'Elini göster', you: 'Sen', computer: 'Bilgisayar',
     bodyLost: 'Seni göremiyorum, ekrana dön', bodyFront: 'Kameranın karşısına geç', bodyFeet: 'Geri çekil, ayakların görünsün', bodyHead: 'Geri çekil, başın görünsün', bodyRight: 'Biraz sağa gel', bodyLeft: 'Biraz sola gel', bodyNear: 'Biraz yaklaş', bodyGood: 'Harika, öyle kal',
     robots: 'Robotları yakala!',
+    slingTips: { ku: 'Uçarken yeniden çimdikle: üçe bölünür', kr: 'Uçarken yeniden çimdikle: hızlanır', tu: 'Uçarken dokun: üçe bölünür', tr: 'Uçarken dokun: hızlanır' }, slingAgain: 'Bir daha dene!',
     xrayParts: ['Başparmak', 'İşaret parmağı', 'Orta parmak', 'Yüzük parmağı', 'Serçe parmak', 'Bilek', 'Avuç'], xrayOnly: 'Pencerede yalnız bu görünsün: {part}', xrayHa: 'Ha ha ha!', xrayNote: 'Bu bir çizim, gerçek röntgen değil',
     xrayTasks: { el: 'Bütün bir eli pencereye sığdır', kafa: 'Bir kafayı pencereye sığdır', gozler: 'Yalnız gözler görünsün, ağız dışarıda kalsın', disler: 'Yalnız dişler görünsün, gözler dışarıda kalsın', agiz: 'Pencerenin içinde ağzını kocaman aç', elkafa: 'Bir kafa ve bir el aynı pencerede olsun', kafalar: 'İki kafa tek pencereye sığsın', gulus: 'Herkes pencerede ağzını kocaman açsın' },
     xrayFacts: ['Bir elinde 27 kemik var.', 'Başparmağında 2, öbür parmaklarında 3 kemik var.', 'Bileğinde 8 küçük kemik var.', 'Avucunun içinde 5 uzun kemik var.', 'Kemiklerinin yarısından fazlası ellerinde ve ayaklarındadır.', 'Bebeklerin kemikleri büyüklerden fazladır. Büyürken bazıları birleşir.', 'En küçük kemiğin kulağının içindedir.'],
@@ -114,6 +116,7 @@ export default {
     alphabet: 'ABCÇDEFGĞHIİJKLMNOÖPRSŞTUÜVYZ',
     versions: {
       train: { renk: 'Renkler: 4 yaş üstü', sekil: 'Şekiller', ikisi: 'Renk ve şekil', sayi: 'Sayılar: 6 yaş üstü' },
+      sling: { kolay: 'Kolay: 5 yaş üstü', usta: 'Usta: 3 can' },
       xray: { serbest: 'Serbest: ailece eğlen', gorev: 'Görevli: 90 saniye' },
       hours: { tam: 'Tam saatler: 6 yaş üstü', bucuk: 'Buçuk ve çeyrek', dakika: 'Beşer dakika', sonra: 'Kaç dakika sonra?' },
       pizza: { kolay: 'Kolay: 7 yaş üstü', denk: 'Denk kesirler', topla: 'Toplama', karisik: 'Karışık dilimler' },
@@ -377,6 +380,12 @@ export default {
       about: 'Robot pizza sipariş ediyor, ama siparişi kesirle yazıyor. Pizzadan o kadar dilimi tabağa taşı ve zile bas. Kolay sürümde kesrin resmi de var. Denk kesirlerde yarımı dört ya da sekiz dilimli pizzadan çıkarırsın. Toplamada iki kesri birleştirirsin. Karışık dilimlerde her dilimin boyu başkadır.',
       steps: ['Sana uygun sürümü seç.', 'Dilimi parmaklarınla tut, tabağın üstünde elini aç. Kamerasız oynarken sürükle ya da dilime bir kez dokun.', 'Tabak tamam olunca zile bas. Kamerada parmağını zilin üstünde biraz tut.', 'Sipariş doğruysa sıradaki gelir. Sekiz sipariş var.'],
       tips: ['Alttaki sayı pizzanın kaç eş parçaya bölündüğünü, üstteki kaç parça istendiğini söyler.', 'Önce düşün, sonra zile bas: ilk denemede bilmek üç puan verir.', 'Fazla koyduysan dilimi tabaktan geri al.', 'Takılırsan soru işareti tabağın nereye kadar dolacağını gösterir, ama puanı azaltır.'],
+    },
+    sling: {
+      name: 'Robot sapanı', how: 'Robotu tut, geri çek, parmaklarını aç',
+      about: 'Havada kocaman bir sapan duruyor. Robotu parmaklarınla tut, lastiği geri çek ve bırak: robot uçar, renkli kuleleri devirir ve uyuyan yıldızları uyandırır. Mor robot havada üçe bölünür, turuncu robot birden hızlanır. Her bölümde kuleler başka türlü kurulur.',
+      steps: ['Elini sapandaki robota götür, başparmağınla işaret parmağını birleştir ya da yumruk yap.', 'Elini geri çek. Noktalar robotun nereye uçacağını gösterir.', 'Parmaklarını aç, robot fırlasın. Bütün yıldızlar uyanınca sonraki bölüme geçersin.'],
+      tips: ['Ne kadar çok çekersen robot o kadar uzağa gider.', 'Elini aşağı indirirsen robot yukarı doğru uçar.', 'Mor ya da turuncu robot uçarken parmaklarını bir daha birleştir, gücü çalışır.', 'Artan her robot 5 puan getirir.', 'Kamerasız oynarken robotu sürükleyip bırak. Klavyede oklarla nişan al, Enter ile at.'],
     },
     xray: {
       name: 'Röntgen merceği', how: 'Parmaklarını birleştir, çek, pencereden kemiklere bak',

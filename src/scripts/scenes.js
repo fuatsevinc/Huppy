@@ -28,6 +28,7 @@ export const scenes = {
   shapes: ['#3fe0c8','#0b7a72',''],
   foam:   ['#5fd3ff','#1b6fb0','kopuk yildiz elma'],
   slime:  ['#8a5cff','#2f1470',''],
+  sling:  ['#ffa45c','#a8321a','topbot1 yildiz robot-sevinc'],
   sketch: ['#6a2bd0','#180833',''],
   train:  ['#7fd8ff','#14603a','robot-merhaba robot-sevinc'],
   xray:   ['#3aa0e0','#141c5c',''],
@@ -330,6 +331,18 @@ export function paint(ctx, id, time, target) {
       x.arc(r,y,14,-tau/4,tau/4); x.bezierCurveTo(r-15,y+14,50+8,y+thin,50,y+thin); x.bezierCurveTo(50-8,y+thin,l+15,y+14,l,y+14);
       x.arc(l,y,14,tau/4,-tau/4); x.closePath(); x.fill(); oval('#3fd52a',50,dv,3.2,4.4);
       oval('#ffffffcc',l-4,y-7,4.5,2.4); oval('#ffffffcc',r-4,y-7,4.5,2.4); oval('#ffffff80',50,y-thin*.45,6,1.4);
+      break;
+    }
+    case 'sling': {
+      // Robot geri çekilir, uçar, kuleyi devirir, yıldız yükselir.
+      const p=t<.3?Math.max(0,(t-.06)/.24):0, e=p*p*(3-2*p), f=Math.max(0,Math.min(1,(t-.3)/.2)), hit=Math.max(0,Math.min(1,(t-.5)/.22)), h=hit*hit, gy=62, X=24, Y=34, bx=t<.3?X-15*e:X+44*f, by=t<.3?Y+9*e:Y-20*sin(f*tau/2)*.8+10*f, fall=t>=.5;
+      box('#7a2412',-2,gy,106,42,0); box('#ffcf9a',-2,gy,106,1.6,0);
+      const post=(u,c,a)=>{ x.save(); x.translate(u,gy); x.rotate(a); box('#1c1430',-3.4,-22,6.8,22,1.4); box(c,-2.4,-21,4.8,20,1); x.restore(); };
+      post(70,'#2f86ff',h*1.45); post(87,'#2bbf62',h*1.4); x.save(); x.translate(78.5+h*12,gy-24.6+h*21); x.rotate(h*.5); box('#1c1430',-15,-3,30,6,1.4); box('#ffc21f',-14,-2,28,4,1); x.restore();
+      const up=Math.max(0,(t-.56)/.3), su=78.5, sv=fall?gy-6-up*44:gy-6; if(up<1.4){ x.globalAlpha=Math.max(0,Math.min(1,(1.4-up)*3)); draw('yildiz',su,sv,12+Math.min(1,up)*6); if(up<=0){ oval('#9fe9ff60',su,sv,6.2); } x.globalAlpha=1; }
+      line('#1c1430',5.4,X,gy,X,46); line('#1c1430',5,X,47,X+7,32); line('#ffb52e',3.4,X,gy,X,46); line('#e09a1b',3,X,47,X+7,32);
+      const hold=t<.3; line('#c41f3c',2,X+7,33,hold?bx:X,hold?by:Y); if(hold||f<1) draw('topbot1',bx,by,15,f*2); else if(t<.62) draw('topbot1',bx+(t-.5)*60,by+(gy-7-by)*Math.min(1,(t-.5)*9),15,2+(t-.5)*20); line('#ff3d5a',2,X-7,33,hold?bx:X,hold?by:Y); line('#1c1430',5,X,47,X-7,32); line('#ffb52e',3,X,47,X-7,32);
+      if(t>.7){ const k=Math.min(1,(t-.7)*7); draw('robot-sevinc',50,30-Math.abs(sin(t*40))*2,34*k); }
       break;
     }
     case 'sketch': {

@@ -74,6 +74,7 @@ export default {
       beam: 'La metà sinistra guida il sottomarino a sinistra, la destra quello a destra',
       scale: 'Trascina un peso sul piatto di destra',
       pizza: 'Porta le fette nel piatto, poi tocca il campanello',
+      sling: 'Tieni il robot, tira indietro, lascia',
       xray: 'Trascina il dito e apri una finestra sulla famiglia',
       hours: 'Afferra il pomello della lancetta e giralo sul numero giusto',
       train: 'Porta il pezzo mancante sul vagone vuoto',
@@ -102,6 +103,7 @@ export default {
     rpsCount: ['Sasso', 'Carta', 'Forbici', 'Mostra!'], rpsResult: ['Pareggio', 'Hai vinto!', 'Hai perso'], rpsHand: 'Mostra la mano', you: 'Tu', computer: 'Computer',
     bodyLost: 'Non ti vedo, torna davanti', bodyFront: 'Mettiti davanti alla fotocamera', bodyFeet: 'Vai indietro, mostra i piedi', bodyHead: 'Vai indietro, mostra la testa', bodyRight: 'Un po’ a destra', bodyLeft: 'Un po’ a sinistra', bodyNear: 'Avvicinati un po’', bodyGood: 'Perfetto, resta così',
     robots: 'Acchiappa i robot!',
+    slingTips: { ku: 'Pizzica ancora in volo: si divide in tre', kr: 'Pizzica ancora in volo: accelera', tu: 'Tocca in volo: si divide in tre', tr: 'Tocca in volo: accelera' }, slingAgain: 'Riprova!',
     xrayParts: ['Pollice', 'Indice', 'Medio', 'Anulare', 'Mignolo', 'Polso', 'Palmo'], xrayOnly: 'Nella finestra si veda solo questo: {part}', xrayHa: 'Ah ah ah!', xrayNote: 'È un disegno, non una vera radiografia',
     xrayTasks: { el: 'Metti una mano intera nella finestra', kafa: 'Metti una testa nella finestra', gozler: 'Solo gli occhi nella finestra, la bocca fuori', disler: 'Solo i denti nella finestra, gli occhi fuori', agiz: 'Spalanca la bocca dentro la finestra', elkafa: 'Una testa e una mano nella stessa finestra', kafalar: 'Due teste in una sola finestra', gulus: 'Spalancate tutti la bocca in una finestra' },
     xrayFacts: ['La tua mano ha 27 ossa.', 'Il pollice ha 2 ossa, ogni altro dito ne ha 3.', 'Il tuo polso ha 8 piccole ossa.', 'Il tuo palmo ha 5 ossa lunghe.', 'Più della metà delle tue ossa è nelle mani e nei piedi.', 'I neonati hanno più ossa degli adulti. Alcune si uniscono crescendo.', 'Il tuo osso più piccolo è dentro l’orecchio.'],
@@ -112,6 +114,7 @@ export default {
     alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
     versions: {
       train: { renk: 'Colori: da 4 anni', sekil: 'Forme', ikisi: 'Colore e forma', sayi: 'Numeri: da 6 anni' },
+      sling: { kolay: 'Facile: da 5 anni', usta: 'Esperto: 3 vite' },
       xray: { serbest: 'Libero: per tutta la famiglia', gorev: 'Con missioni: 90 secondi' },
       hours: { tam: 'Ore intere: da 6 anni', bucuk: 'Mezza e quarti', dakika: 'Cinque minuti', sonra: 'Quanto dopo?' },
       pizza: { kolay: 'Facile: da 7 anni', denk: 'Frazioni uguali', topla: 'Somma', karisik: 'Fette miste' },
@@ -375,6 +378,12 @@ export default {
       about: 'Il robot ordina la pizza, ma scrive l’ordine con una frazione. Porta nel piatto quella quantità e suona il campanello. Nella versione facile vedi anche il disegno della frazione. Con le frazioni uguali ottieni metà da una pizza tagliata in quattro o in otto. Con la somma unisci due frazioni. Con le fette miste le fette hanno grandezze diverse.',
       steps: ['Scegli la versione adatta a te.', 'Afferra una fetta con le dita e apri la mano sopra il piatto. Senza fotocamera trascinala o toccala una volta.', 'Quando il piatto è pronto, suona il campanello. Con la fotocamera tieni il dito un attimo sul campanello.', 'Se l’ordine è giusto arriva il successivo. Ce ne sono otto.'],
       tips: ['Il numero in basso dice in quante parti uguali è divisa la pizza, quello in alto quante ne servono.', 'Prima pensa, poi suona: al primo tentativo prendi tre punti.', 'Troppa pizza? Togli una fetta dal piatto.', 'Se non sai andare avanti, il punto interrogativo mostra fin dove riempire il piatto, ma toglie punti.'],
+    },
+    sling: {
+      name: 'La fionda dei robot', how: 'Tieni il robot, tira indietro, apri le dita',
+      about: 'Una grande fionda è sospesa davanti a te. Tieni il robot con le dita, tira l’elastico e lascia: il robot vola via, butta giù le torri colorate e sveglia le stelle addormentate. Il robot viola si divide in tre in aria, quello arancione accelera di colpo. In ogni livello le torri sono diverse.',
+      steps: ['Porta la mano sul robot nella fionda e unisci pollice e indice, oppure chiudi il pugno.', 'Tira indietro la mano. I puntini mostrano dove volerà il robot.', 'Apri le dita per lanciare il robot. Quando tutte le stelle sono sveglie, passi al livello successivo.'],
+      tips: ['Più tiri, più lontano va il robot.', 'Abbassa la mano per far volare il robot verso l’alto.', 'Unisci ancora le dita mentre vola il robot viola o arancione per usare il suo potere.', 'Ogni robot avanzato vale 5 punti.', 'Senza fotocamera trascina il robot e lascia. Con la tastiera mira con le frecce e lancia con Invio.'],
     },
     xray: {
       name: 'Lente a raggi X', how: 'Unisci le dita, apri una finestra e guarda le ossa',

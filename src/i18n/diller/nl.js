@@ -74,6 +74,7 @@ export default {
       beam: 'De linkerhelft stuurt de linker duikboot, de rechterhelft de rechter',
       scale: 'Sleep een gewicht naar de rechterschaal',
       pizza: 'Leg stukken op het bord en tik dan op de bel',
+      sling: 'Pak de robot, trek terug, laat los',
       xray: 'Sleep met je vinger een venster over de familie',
       hours: 'Pak de knop van de wijzer en draai naar het juiste getal',
       train: 'Breng het ontbrekende stuk naar de lege wagon',
@@ -102,6 +103,7 @@ export default {
     rpsCount: ['Steen', 'Papier', 'Schaar', 'Nu!'], rpsResult: ['Gelijk', 'Gewonnen!', 'Verloren'], rpsHand: 'Laat je hand zien', you: 'Jij', computer: 'Computer',
     bodyLost: 'Ik zie je niet, kom terug', bodyFront: 'Ga voor de camera staan', bodyFeet: 'Ga achteruit, laat je voeten zien', bodyHead: 'Ga achteruit, laat je hoofd zien', bodyRight: 'Iets naar rechts', bodyLeft: 'Iets naar links', bodyNear: 'Kom iets dichterbij', bodyGood: 'Mooi, blijf zo staan',
     robots: 'Vang de robots!',
+    slingTips: { ku: 'Knijp nog eens in de vlucht: hij splitst in drie', kr: 'Knijp nog eens in de vlucht: hij versnelt', tu: 'Tik in de vlucht: hij splitst in drie', tr: 'Tik in de vlucht: hij versnelt' }, slingAgain: 'Probeer het nog eens!',
     xrayParts: ['Duim', 'Wijsvinger', 'Middelvinger', 'Ringvinger', 'Pink', 'Pols', 'Handpalm'], xrayOnly: 'Laat alleen dit in het venster zien: {part}', xrayHa: 'Ha ha ha!', xrayNote: 'Dit is een tekening, geen echte röntgenfoto',
     xrayTasks: { el: 'Krijg een hele hand in het venster', kafa: 'Krijg een hoofd in het venster', gozler: 'Alleen de ogen in het venster, de mond erbuiten', disler: 'Alleen de tanden in het venster, de ogen erbuiten', agiz: 'Doe in het venster je mond wijd open', elkafa: 'Een hoofd en een hand in hetzelfde venster', kafalar: 'Twee hoofden in één venster', gulus: 'Allemaal de mond wijd open in een venster' },
     xrayFacts: ['Je hand heeft 27 botjes.', 'Je duim heeft 2 botjes, elke andere vinger heeft er 3.', 'Je pols heeft 8 kleine botjes.', 'Je handpalm heeft 5 lange botten.', 'Meer dan de helft van je botten zit in je handen en voeten.', 'Baby’s hebben meer botten dan volwassenen. Sommige groeien aan elkaar.', 'Je kleinste botje zit in je oor.'],
@@ -112,6 +114,7 @@ export default {
     alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
     versions: {
       train: { renk: 'Kleuren: vanaf 4', sekil: 'Vormen', ikisi: 'Kleur en vorm', sayi: 'Getallen: vanaf 6' },
+      sling: { kolay: 'Makkelijk: vanaf 5', usta: 'Meester: 3 levens' },
       xray: { serbest: 'Vrij: plezier voor iedereen', gorev: 'Met opdrachten: 90 seconden' },
       hours: { tam: 'Hele uren: vanaf 6', bucuk: 'Half en kwart', dakika: 'Vijf minuten', sonra: 'Hoeveel later?' },
       pizza: { kolay: 'Makkelijk: vanaf 7', denk: 'Gelijke breuken', topla: 'Optellen', karisik: 'Gemengde stukken' },
@@ -375,6 +378,12 @@ export default {
       about: 'De robot bestelt pizza, maar schrijft de bestelling als breuk. Leg zoveel pizza op het bord en luid de bel. In de makkelijke versie zie je ook een plaatje van de breuk. Bij gelijke breuken maak je een helft van een pizza met vier of acht stukken. Bij optellen voeg je twee breuken samen. Bij gemengde stukken zijn de stukken niet even groot.',
       steps: ['Kies de versie die bij je past.', 'Pak een stuk met je vingers en open je hand boven het bord. Zonder camera sleep je het of tik je er één keer op.', 'Is het bord klaar, luid dan de bel. Met de camera houd je je vinger even boven de bel.', 'Klopt de bestelling, dan komt de volgende. Er zijn er acht.'],
       tips: ['Het onderste getal zegt in hoeveel gelijke delen de pizza is gesneden, het bovenste hoeveel er nodig zijn.', 'Eerst denken, dan bellen: in één keer goed geeft drie punten.', 'Te veel? Haal een stuk van het bord.', 'Kom je er niet uit, dan laat het vraagteken zien hoe vol het bord moet, maar dat kost punten.'],
+    },
+    sling: {
+      name: 'Robotkatapult', how: 'Pak de robot, trek terug, open je vingers',
+      about: 'Voor je zweeft een grote katapult. Pak de robot met je vingers, trek het elastiek terug en laat los: de robot vliegt weg, gooit de kleurige torens om en maakt de slapende sterren wakker. De paarse robot splitst in de lucht in drie, de oranje robot gaat ineens sneller. In elk level staan de torens anders.',
+      steps: ['Breng je hand naar de robot in de katapult en knijp duim en wijsvinger samen, of maak een vuist.', 'Trek je hand terug. De stippen laten zien waar de robot heen vliegt.', 'Open je vingers en de robot schiet weg. Zijn alle sterren wakker, dan ga je naar het volgende level.'],
+      tips: ['Hoe verder je trekt, hoe verder de robot vliegt.', 'Laat je hand zakken om de robot omhoog te laten vliegen.', 'Knijp nog eens terwijl de paarse of oranje robot vliegt om zijn kracht te gebruiken.', 'Elke robot die overblijft geeft 5 punten.', 'Zonder camera sleep je de robot en laat je los. Op het toetsenbord richt je met de pijlen en schiet je met Enter.'],
     },
     xray: {
       name: 'Röntgenlens', how: 'Knijp, trek een venster open en zie de botten',
