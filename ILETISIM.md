@@ -1200,3 +1200,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - Canlı dalda, geçici kapakla. Canlı dalın ucu ca36e76. GitHub'daki kural, tarayıcı ve reklam testleri geçti. Gerçek telefonda denenmedi.
 - **Rapor:** Yeni oyun Pizza kesirleri yayında.
+
+### 2026-12-23 | Claude (saatlik oyun konuşması) | HUP-137 | Başladı | Saati kur (plandaki 29) | `claude/oyun-saati-kur`
+
+- Oyuncu akrep ve yelkovanı tutup söylenen saate getirir. Yelkovan dönünce akrep de gerçek saatteki gibi ilerler.
+- Dosyalar: yeni `src/engine/hours.js`; `player.js` ve `games.js` içinde birer satır, `touch.js`, `catalog.js`, dil dosyaları, `aramalar.js`, `tools/art/`, `src/scripts/scenes.js`, testler.
