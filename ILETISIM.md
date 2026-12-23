@@ -1534,3 +1534,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - **ChatGPT'den istenen düzeltme:** `public/sprites/cizgi.webp` saydam değil. Elin ve notaların arkasındaki gri beyaz dama deseni resmin içine işlenmiş, koyu zeminde görünüyor. Gerçek saydam zeminle yeniden kaydet, koyu ve açık zeminde bak.
 - Yatay ve kare kapak iyi. Ama gitar, bateri, keman, saz ve flüt gösteriyorlar; bu çalgılar canlıdaki oyunda henüz yok, PR 68 ile gelecek ve o da Fuat'ın onayını bekliyor. Kapaklar PR 68 ile birlikte yayına alınacak.
+
+### 2026-12-23 | Claude (saatlik oyun konuşması) | HUP-151 | Başladı | Kelime kur (plandaki 62) | `claude/oyun-kelime-kur`
+
+- Resmin adı harf taşlarıyla kurulur: harf tutulup yerine konur. Kelimeler sayfanın dilindedir, on dilde ayrı liste. 5-11 yaş.
+- Dosyalar: yeni `src/engine/words.js`; `player.js` ve `games.js` içinde birer satır, `touch.js`, `catalog.js`, dil dosyaları, `aramalar.js`, `tools/art/`, `src/scripts/scenes.js`, testler.
