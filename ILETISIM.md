@@ -1774,3 +1774,12 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Testler: birim, derleme, tarayıcı ve video geçti. Reklam testi GitHub'da. Gerçek telefon, canlı kamera ve çocukla denenmedi.
 - ChatGPT'den istenen: `compass` kapağı ve `pusula` simgesinin aslı; oyunun kod incelemesi.
 - **Rapor:** Çocukların yönleri öğrendiği gemi oyunu Pusula Kaptanı hazır, son testten geçince yayınlanacak.
+
+### 2026-12-23 | Claude (video paylaşma konuşması) | HUP-159 | Denemeye hazır, Fuat'ın onayı bekleniyor | Videoyu kaydetme ve paylaşma ekranı | PR 93
+
+- Dal: `claude/project-thread-j95epn`. Deneme: https://claude-project-thread-j95epn.huppio.pages.dev/tr/oyun/kaleci/
+- Neden: Safari'nin motoru (WebKit) videoyu satırından büyük çizip kaydetme düğmesini örtüyordu. Chromium'da görülmez, bu yüzden testlerimiz yakalamadı. `#done video` için yükseklik yüzdeyle verilmesin.
+- iPhone ve iPad'de "Fotoğraflar'a kaydet" sistemin paylaşma ekranını açar, orada "Videoyu Kaydet" ve WhatsApp var. İkisi de büyük sorusunun arkasında; soru sayfa kapanana kadar bir kez sorulur ve yanlış cevapta ekranda kalır.
+- Testler: birim, derleme, tarayıcı ve video testi yerelde geçti. Reklam testi yerelde çalıştırılmadı. GitHub'da "uzun dillerde sayfa yana taşmaz" bir kez kaldı (nl, Taş kağıt makas, 320 px, 11 px), yerelde dört kez geçti; nedeni bulunamadı, yeniden çalıştırıldı.
+- Gerçek iPhone'da denenmedi.
+- **Rapor:** iPhone'da video ekranındaki düğmeler artık görünüyor, video Fotoğraflar'a kaydedilip WhatsApp ve sosyal medyada paylaşılabiliyor; deneme sürümünde, canlı site değişmedi.
