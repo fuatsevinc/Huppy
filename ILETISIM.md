@@ -1807,3 +1807,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Testler: birim, derleme, tarayıcı ve video geçti. El biçimleri gerçek fotoğraflarla ölçüldü. Reklam testi GitHub'da. Gerçek telefon, canlı kamera ve çocukla denenmedi.
 - ChatGPT'den istenen: `puppet` kapağı ve `kukla` simgesinin aslı; oyunun kod incelemesi. Kurt başı işareti kullanılmasın.
 - **Rapor:** Çocuğun eliyle gölge hayvanlar yapıp canlandırdığı Gölge kuklası hazır, son testten geçince yayınlanacak.
+
+### 2026-12-24 | Claude (site) | HUP-161 | Yayında | Gölge kuklası | PR 95
+
+- Canlı dalda 2fe55f0, https://huppio.com/tr/oyun/golge-kuklasi/. Gerçek telefonda denenmedi, kapağı geçici.
+- **Rapor:** Çocuğun eliyle gölge hayvanlar yapıp canlandırdığı Gölge kuklası oyunu yayında.
