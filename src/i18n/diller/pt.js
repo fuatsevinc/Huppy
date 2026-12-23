@@ -73,6 +73,7 @@ export default {
       beam: 'A metade esquerda move o submarino da esquerda, a direita move o outro',
       scale: 'Arraste um peso para o prato da direita',
       pizza: 'Leve fatias para o prato e depois toque a campainha',
+      sling: 'Segure o robô, puxe para trás e solte',
       xray: 'Arraste o dedo e abra uma janela sobre a família',
       hours: 'Segure o botão do ponteiro e gire até o número certo',
       train: 'Leve a peça que falta para o vagão vazio',
@@ -100,6 +101,7 @@ export default {
     rpsCount: ['Pedra', 'Papel', 'Tesoura', 'Já!'], rpsResult: ['Empate', 'Você ganhou!', 'Você perdeu'], rpsHand: 'Mostre a mão', you: 'Você', computer: 'Computador',
     bodyLost: 'Não vejo você, volte para a tela', bodyFront: 'Fique na frente da câmera', bodyFeet: 'Afaste-se para mostrar os pés', bodyHead: 'Afaste-se para mostrar a cabeça', bodyRight: 'Um pouco para a direita', bodyLeft: 'Um pouco para a esquerda', bodyNear: 'Chegue um pouco mais perto', bodyGood: 'Ótimo, fique assim',
     robots: 'Pegue os robôs!',
+    slingTips: { ku: 'Belisque de novo no voo: ele se divide em três', kr: 'Belisque de novo no voo: ele acelera', tu: 'Toque durante o voo: ele se divide em três', tr: 'Toque durante o voo: ele acelera' }, slingAgain: 'Tente de novo!',
     xrayParts: ['Polegar', 'Indicador', 'Dedo médio', 'Anelar', 'Mindinho', 'Pulso', 'Palma'], xrayOnly: 'Mostre só isto na janela: {part}', xrayHa: 'Ha ha ha!', xrayNote: 'É um desenho, não um raio X de verdade',
     xrayTasks: { el: 'Coloque uma mão inteira na janela', kafa: 'Coloque uma cabeça na janela', gozler: 'Mostre só os olhos, com a boca para fora', disler: 'Mostre só os dentes, com os olhos para fora', agiz: 'Abra bem a boca dentro da janela', elkafa: 'Uma cabeça e uma mão na mesma janela', kafalar: 'Duas cabeças em uma janela só', gulus: 'Todos com a boca bem aberta em uma janela' },
     xrayFacts: ['Sua mão tem 27 ossos.', 'Seu polegar tem 2 ossos, cada um dos outros dedos tem 3.', 'Seu pulso tem 8 ossos pequenos.', 'Sua palma tem 5 ossos longos.', 'Mais da metade dos seus ossos está nas mãos e nos pés.', 'Os bebês têm mais ossos que os adultos. Alguns se juntam quando eles crescem.', 'Seu menor osso fica dentro do ouvido.'],
@@ -110,6 +112,7 @@ export default {
     alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
     versions: {
       train: { renk: 'Cores: a partir de 4', sekil: 'Formas', ikisi: 'Cor e forma', sayi: 'Números: a partir de 6' },
+      sling: { kolay: 'Fácil: a partir de 5', usta: 'Mestre: 3 vidas' },
       xray: { serbest: 'Livre: diversão para todos', gorev: 'Com missões: 90 segundos' },
       hours: { tam: 'Horas cheias: a partir de 6', bucuk: 'Meia e quartos', dakika: 'Cinco minutos', sonra: 'Quanto depois?' },
       pizza: { kolay: 'Fácil: a partir de 7', denk: 'Frações iguais', topla: 'Somar', karisik: 'Fatias misturadas' },
@@ -367,6 +370,12 @@ export default {
       about: 'O robô pede pizza, mas escreve o pedido com uma fração. Leve essa quantidade para o prato e toque a campainha. A versão fácil também mostra um desenho da fração. Em frações iguais, você faz metade com uma pizza cortada em quatro ou oito. Em somar, você junta duas frações. Em fatias misturadas, há fatias de tamanhos diferentes.',
       steps: ['Escolha a versão que combina com você.', 'Segure uma fatia com os dedos e abra a mão em cima do prato. Sem câmera, arraste ou toque nela uma vez.', 'Quando o prato estiver pronto, toque a campainha. Com a câmera, deixe o dedo um instante sobre ela.', 'Se o pedido estiver certo, vem o próximo. São oito.'],
       tips: ['O número de baixo diz em quantas partes iguais a pizza foi cortada, e o de cima, quantas são pedidas.', 'Pense primeiro e toque depois: acertar de primeira vale três pontos.', 'Tem demais? Tire uma fatia do prato.', 'Se travar, o ponto de interrogação mostra até onde encher o prato, mas custa pontos.'],
+    },
+    sling: {
+      name: 'Estilingue de robôs', how: 'Segure o robô, puxe para trás e abra os dedos',
+      about: 'Um grande estilingue flutua na sua frente. Segure o robô com os dedos, puxe o elástico e solte: o robô sai voando, derruba as torres coloridas e acorda as estrelas que dormem. O robô roxo se divide em três no ar e o laranja acelera de repente. Em cada fase as torres são diferentes.',
+      steps: ['Leve a mão até o robô no estilingue e junte o polegar e o indicador, ou feche a mão.', 'Puxe a mão para trás. Os pontos mostram para onde o robô vai voar.', 'Abra os dedos para lançar o robô. Quando todas as estrelas acordam, você passa para a próxima fase.'],
+      tips: ['Quanto mais você puxa, mais longe o robô vai.', 'Abaixe a mão para o robô voar para cima.', 'Junte os dedos de novo enquanto o robô roxo ou laranja voa para usar o poder dele.', 'Cada robô que sobrar vale 5 pontos.', 'Sem câmera, arraste o robô e solte. No teclado, mire com as setas e lance com Enter.'],
     },
     xray: {
       name: 'Lente de raio X', how: 'Junte os dedos, abra uma janela e veja os ossos',

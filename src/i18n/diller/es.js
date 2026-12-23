@@ -73,6 +73,7 @@ export default {
       beam: 'La mitad izquierda mueve el submarino izquierdo y la derecha, el derecho',
       scale: 'Arrastra una pesa al platillo derecho',
       pizza: 'Lleva porciones al plato y luego toca el timbre',
+      sling: 'Agarra el robot, tira hacia atrás y suelta',
       xray: 'Arrastra el dedo y abre una ventana sobre la familia',
       hours: 'Agarra el botón de la aguja y gírala hasta el número correcto',
       train: 'Lleva la pieza que falta al vagón vacío',
@@ -100,6 +101,7 @@ export default {
     rpsCount: ['Piedra', 'Papel', 'Tijera', '¡Ya!'], rpsResult: ['Empate', '¡Ganaste!', 'Perdiste'], rpsHand: 'Enseña la mano', you: 'Tú', computer: 'Ordenador',
     bodyLost: 'No te veo, vuelve a la pantalla', bodyFront: 'Ponte delante de la cámara', bodyFeet: 'Aléjate, se deben ver tus pies', bodyHead: 'Aléjate, se debe ver tu cabeza', bodyRight: 'Un poco a la derecha', bodyLeft: 'Un poco a la izquierda', bodyNear: 'Acércate un poco', bodyGood: 'Perfecto, quédate así',
     robots: '¡Atrapa los robots!',
+    slingTips: { ku: 'Pellizca otra vez en el aire: se divide en tres', kr: 'Pellizca otra vez en el aire: acelera', tu: 'Toca en el aire: se divide en tres', tr: 'Toca en el aire: acelera' }, slingAgain: '¡Inténtalo otra vez!',
     xrayParts: ['Pulgar', 'Índice', 'Dedo corazón', 'Anular', 'Meñique', 'Muñeca', 'Palma'], xrayOnly: 'Que en la ventana solo se vea esto: {part}', xrayHa: '¡Ja, ja, ja!', xrayNote: 'Es un dibujo, no una radiografía real',
     xrayTasks: { el: 'Mete una mano entera en la ventana', kafa: 'Mete una cabeza en la ventana', gozler: 'Que se vean solo los ojos, la boca fuera', disler: 'Que se vean solo los dientes, los ojos fuera', agiz: 'Abre mucho la boca dentro de la ventana', elkafa: 'Una cabeza y una mano en la misma ventana', kafalar: 'Dos cabezas en una sola ventana', gulus: 'Abrid todos mucho la boca en una ventana' },
     xrayFacts: ['Tu mano tiene 27 huesos.', 'Tu pulgar tiene 2 huesos y cada uno de los otros dedos tiene 3.', 'Tu muñeca tiene 8 huesos pequeños.', 'Tu palma tiene 5 huesos largos.', 'Más de la mitad de tus huesos están en las manos y los pies.', 'Los bebés tienen más huesos que los adultos. Algunos se unen al crecer.', 'Tu hueso más pequeño está dentro del oído.'],
@@ -110,6 +112,7 @@ export default {
     alphabet: 'ABCDEFGHIJKLMNÑOPQRSTUVWXYZ',
     versions: {
       train: { renk: 'Colores: desde 4 años', sekil: 'Formas', ikisi: 'Color y forma', sayi: 'Números: desde 6 años' },
+      sling: { kolay: 'Fácil: desde 5 años', usta: 'Experto: 3 vidas' },
       xray: { serbest: 'Libre: para toda la familia', gorev: 'Con retos: 90 segundos' },
       hours: { tam: 'Horas en punto: desde 6', bucuk: 'Media y cuarto', dakika: 'Cinco minutos', sonra: '¿Cuánto después?' },
       pizza: { kolay: 'Fácil: desde 7 años', denk: 'Fracciones iguales', topla: 'Sumar', karisik: 'Porciones mezcladas' },
@@ -367,6 +370,12 @@ export default {
       about: 'El robot pide pizza, pero escribe el pedido con una fracción. Lleva esa cantidad al plato y toca el timbre. La versión fácil también muestra un dibujo de la fracción. En fracciones iguales haces una mitad con una pizza cortada en cuatro u ocho. En sumar juntas dos fracciones. En porciones mezcladas hay porciones de distinto tamaño.',
       steps: ['Elige la versión que mejor te vaya.', 'Agarra una porción con los dedos y abre la mano sobre el plato. Sin cámara, arrástrala o tócala una vez.', 'Cuando el plato esté listo, toca el timbre. Con la cámara, deja el dedo un momento sobre el timbre.', 'Si el pedido está bien, llega el siguiente. Hay ocho.'],
       tips: ['El número de abajo dice en cuántas partes iguales está cortada la pizza y el de arriba cuántas quieren.', 'Piensa primero y toca después: acertar a la primera da tres puntos.', '¿Hay demasiado? Quita una porción del plato.', 'Si te atascas, el signo de interrogación muestra hasta dónde llenar el plato, pero resta puntos.'],
+    },
+    sling: {
+      name: 'El tirachinas de robots', how: 'Agarra el robot, tira hacia atrás y abre los dedos',
+      about: 'Un gran tirachinas flota delante de ti. Agarra el robot con los dedos, tira de la goma y suelta: el robot sale volando, derriba las torres de colores y despierta a las estrellas dormidas. El robot morado se divide en tres en el aire y el naranja acelera de golpe. En cada nivel las torres son distintas.',
+      steps: ['Lleva la mano al robot del tirachinas y junta el pulgar y el índice, o cierra el puño.', 'Tira de la mano hacia atrás. Los puntos muestran adónde volará el robot.', 'Abre los dedos para lanzar el robot. Cuando todas las estrellas despiertan, pasas al nivel siguiente.'],
+      tips: ['Cuanto más tires, más lejos llega el robot.', 'Baja la mano para que el robot vuele hacia arriba.', 'Junta los dedos otra vez mientras vuela el robot morado o naranja para usar su poder.', 'Cada robot que te sobre da 5 puntos.', 'Sin cámara, arrastra el robot y suelta. Con el teclado, apunta con las flechas y lanza con Enter.'],
     },
     xray: {
       name: 'Lupa de rayos X', how: 'Junta los dedos, abre una ventana y mira los huesos',

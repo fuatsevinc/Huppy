@@ -73,6 +73,7 @@ export default {
       beam: 'La moitié gauche guide le sous-marin de gauche, la droite celui de droite',
       scale: 'Fais glisser un poids sur le plateau de droite',
       pizza: 'Pose des parts dans l’assiette, puis touche la sonnette',
+      sling: 'Tiens le robot, tire, lâche',
       xray: 'Glisse le doigt pour ouvrir une fenêtre sur la famille',
       hours: 'Attrape le bouton de l’aiguille et tourne-la vers le bon chiffre',
       train: 'Amène la pièce manquante au wagon vide',
@@ -100,6 +101,7 @@ export default {
     rpsCount: ['Pierre', 'Feuille', 'Ciseaux', 'Montre !'], rpsResult: ['Égalité', 'Gagné !', 'Perdu'], rpsHand: 'Montre ta main', you: 'Toi', computer: 'Ordinateur',
     bodyLost: 'Je ne te vois plus, reviens', bodyFront: 'Place-toi devant la caméra', bodyFeet: 'Recule, on doit voir tes pieds', bodyHead: 'Recule, on doit voir ta tête', bodyRight: 'Un peu à droite', bodyLeft: 'Un peu à gauche', bodyNear: 'Approche-toi un peu', bodyGood: 'Parfait, reste comme ça',
     robots: 'Attrape les robots !',
+    slingTips: { ku: 'Pince encore en vol : il se divise en trois', kr: 'Pince encore en vol : il accélère', tu: 'Touche en vol : il se divise en trois', tr: 'Touche en vol : il accélère' }, slingAgain: 'Essaie encore !',
     xrayParts: ['Pouce', 'Index', 'Majeur', 'Annulaire', 'Auriculaire', 'Poignet', 'Paume'], xrayOnly: 'Montre seulement ceci dans la fenêtre : {part}', xrayHa: 'Ha ha ha !', xrayNote: 'C’est un dessin, pas une vraie radio',
     xrayTasks: { el: 'Mets une main entière dans la fenêtre', kafa: 'Mets une tête dans la fenêtre', gozler: 'Montre seulement les yeux, la bouche reste dehors', disler: 'Montre seulement les dents, les yeux restent dehors', agiz: 'Ouvre grand la bouche dans la fenêtre', elkafa: 'Mets une tête et une main dans la même fenêtre', kafalar: 'Mettez deux têtes dans une seule fenêtre', gulus: 'Ouvrez tous grand la bouche dans une fenêtre' },
     xrayFacts: ['Ta main a 27 os.', 'Ton pouce a 2 os, chaque autre doigt en a 3.', 'Ton poignet a 8 petits os.', 'Ta paume a 5 os longs.', 'Plus de la moitié de tes os sont dans tes mains et tes pieds.', 'Les bébés ont plus d’os que les adultes. Certains se soudent en grandissant.', 'Ton plus petit os est dans ton oreille.'],
@@ -110,6 +112,7 @@ export default {
     alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
     versions: {
       train: { renk: 'Couleurs : dès 4 ans', sekil: 'Formes', ikisi: 'Couleur et forme', sayi: 'Nombres : dès 6 ans' },
+      sling: { kolay: 'Facile : dès 5 ans', usta: 'Expert : 3 vies' },
       xray: { serbest: 'Libre : pour toute la famille', gorev: 'Missions : 90 secondes' },
       hours: { tam: 'Heures pile : dès 6 ans', bucuk: 'Demies et quarts', dakika: 'Cinq minutes', sonra: 'Combien plus tard ?' },
       pizza: { kolay: 'Facile : dès 7 ans', denk: 'Fractions égales', topla: 'Addition', karisik: 'Parts mélangées' },
@@ -367,6 +370,12 @@ export default {
       about: 'Le robot commande une pizza, mais il écrit sa commande avec une fraction. Pose cette quantité dans l’assiette et sonne. La version facile montre aussi la fraction en image. Avec les fractions égales, tu fais une moitié avec une pizza coupée en quatre ou en huit. Avec l’addition, tu réunis deux fractions. Avec les parts mélangées, les parts n’ont pas la même taille.',
       steps: ['Choisis la version qui te convient.', 'Attrape une part avec les doigts et ouvre la main au-dessus de l’assiette. Sans caméra, fais-la glisser ou touche-la une fois.', 'Quand l’assiette est prête, sonne. Avec la caméra, garde ton doigt un instant sur la sonnette.', 'Si la commande est juste, la suivante arrive. Il y en a huit.'],
       tips: ['Le nombre du bas dit en combien de parts égales la pizza est coupée, celui du haut combien il en faut.', 'Réfléchis d’abord, sonne ensuite : juste du premier coup, tu gagnes trois points.', 'Il y en a trop ? Reprends une part.', 'Si tu es bloqué, le point d’interrogation montre jusqu’où remplir l’assiette, mais il coûte des points.'],
+    },
+    sling: {
+      name: 'Le lance-robot', how: 'Tiens le robot, tire en arrière, ouvre les doigts',
+      about: 'Un grand lance-pierre flotte devant toi. Tiens le robot avec tes doigts, tire l’élastique et lâche : le robot s’envole, renverse les tours colorées et réveille les étoiles endormies. Le robot violet se divise en trois dans les airs, le robot orange accélère d’un coup. Les tours changent à chaque niveau.',
+      steps: ['Approche ta main du robot et joins le pouce et l’index, ou ferme le poing.', 'Tire la main en arrière. Les points montrent où le robot va voler.', 'Ouvre les doigts pour lancer le robot. Quand toutes les étoiles sont réveillées, tu passes au niveau suivant.'],
+      tips: ['Plus tu tires, plus le robot va loin.', 'Baisse la main pour que le robot vole vers le haut.', 'Pince encore quand le robot violet ou orange vole pour utiliser son pouvoir.', 'Chaque robot restant rapporte 5 points.', 'Sans caméra, fais glisser le robot et lâche. Au clavier, vise avec les flèches et lance avec Entrée.'],
     },
     xray: {
       name: 'Loupe à rayons X', how: 'Pince, tire une fenêtre et regarde les os',

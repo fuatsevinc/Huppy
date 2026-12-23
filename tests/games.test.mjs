@@ -18,6 +18,7 @@ import { apart, newCount } from '../src/engine/count.js';
 import { jellyAt, makeThrow, path, RULES as BEAM, THROWS } from '../src/engine/beam.js';
 import { flow, wrong } from '../src/engine/circuit.js';
 import { newTrain, same, WAGONS } from '../src/engine/train.js';
+import { LEVELS, PULL, REST, advance, build, power, shoot as launch } from '../src/engine/sling.js';
 import { digital, newTime, RULES as HOURS } from '../src/engine/hours.js';
 import { fewest, newOrder } from '../src/engine/pizza.js';
 import { newLoad, RULES as SCALE, solve as weigh } from '../src/engine/scale.js';
@@ -922,4 +923,51 @@ test('röntgen merceği: kamerasız sürüklenen pencere açılır, çizgi ailey
     for (const id of ['kafa', 'gozler', 'disler', 'agiz', 'elkafa', 'kafalar', 'gulus']) { g.wipe(); g.quest = { id, part: null, t: 0, near: 0 }; const n = g.score, f = g.people.faces[0], q = f.h; if (id === 'gozler') drag({ x: f.c.x - q * .42, y: f.c.y - q * .17 }, { x: f.c.x + q * .42, y: f.c.y + q * .2 }); else if (id === 'disler') drag({ x: f.c.x - q * .42, y: f.c.y + q * .17 }, { x: f.c.x + q * .42, y: f.c.y + q * .75 }); else drag({ x: 2, y: 2 }, { x: W - 2, y: H - 2 }); s.step(30 * 8); if (g.score > n) done.add(id); g.rest = 0; g.over = false; g.left = 60; }
     assert.equal(done.size, 7, `${W}x${H}: ${[...done]}`);
   }
+});
+
+// --- Robot sapanı ---
+const slingGame = (mode = 'kolay', W = 1280, H = 720) => { const g = new Game('sling', W, H, null, { touch: true, mode }), t = new Touch(), step = (n = 1) => { for (let i = 0; i < n && !g.over; i++) g.update(1 / 60, t.hands(g, 1 / 60)); }; g.wait = 0; step(4); return { g, t, step }; };
+const fling = ({ g, t, step }, pull) => { const V = g.slingView(), a = V.px(REST), b = { x: a.x + pull.x * V.s, y: a.y + pull.y * V.s }; t.press(1, a.x, a.y); step(2); assert.ok(g.sling_.grip); for (let i = 1; i <= 8; i++) { t.move(1, a.x + (b.x - a.x) * i / 8, a.y + (b.y - a.y) * i / 8); step(); } step(3); t.release(1); step(2); };
+const sleepers = w => w.bodies.filter(b => b.type === 'yıldız').length;
+
+test('robot sapanı: kuleler kendiliğinden devrilmez, yıldızlar kendiliğinden uyanmaz', () => {
+  LEVELS.forEach((L, k) => { const w = build(k); w.asleep = false; const at = w.bodies.map(b => [b, b.x, b.y]); assert.ok(L.blocks.every(([x, y, a]) => x + a / 2 <= 13 && x - a / 2 > 6), `${k}`); for (let i = 0; i < 480; i++) assert.equal(advance(w, 1 / 120).woke.length, 0, `bölüm ${k + 1}`); for (const [b, x, y] of at) assert.ok(Math.hypot(b.x - x, b.y - y) < .03, `bölüm ${k + 1}`); });
+});
+
+test('robot sapanı: her bölüm verilen robotlarla biter', () => {
+  const copy = w => { const c = build(0); c.bodies = structuredClone(w.bodies); c.n = w.n; c.asleep = w.asleep; return c; };
+  const play = (w, p, kind, at) => { const b = launch(w, p, kind); for (let i = 0; i < 1000; i++) { if (at && b.age >= at) power(w, b); advance(w, 1 / 120); if (!w.bodies.some(o => o.type === 'robot') && (w.asleep || i > 700)) break; } return w; };
+  LEVELS.forEach((L, k) => { let w = build(k); for (const kind of L.bots) { let best = null; for (const a of [-5, 5, 15, 25, 35, 45, 55]) for (const f of [.75, .88, 1]) { if (best && !sleepers(best)) break; const r = a * Math.PI / 180, c = play(copy(w), { x: -Math.cos(r) * PULL * f, y: Math.min(1.7, Math.sin(r) * PULL * f) }, kind, kind === 'n' ? 0 : .35); if (!best || sleepers(c) < sleepers(best)) best = c; } w = best; if (!sleepers(w)) break; } assert.equal(sleepers(w), 0, `bölüm ${k + 1}`); });
+});
+
+test('robot sapanı: sürükleyip bırakınca robot uçar, yıldız uyanır, sonraki bölüm gelir', () => {
+  for (const [W, H] of [[1280, 720], [640, 1280], [720, 960]]) { const s = slingGame('kolay', W, H), { g, step } = s, n = g.sling_.queue.length; fling(s, { x: -1.8, y: .3 }); assert.equal(g.sling_.queue.length, n - 1); assert.equal(g.sling_.phase, 'uçuş'); step(150); assert.equal(g.sling_.phase, 'bitti', `${W}x${H}`); assert.equal(g.score, 10 + 5 * (n - 1)); step(150); assert.equal(g.sling_.at, 1); assert.equal(g.turned(H, W).sling_, g.sling_); }
+});
+
+test('robot sapanı: az ya da ileri çekince robot harcanmaz', () => {
+  const s = slingGame(), n = s.g.sling_.queue.length; for (const p of [{ x: -.2, y: .1 }, { x: 1.4, y: .3 }]) { fling(s, p); assert.equal(s.g.sling_.queue.length, n); assert.equal(s.g.sling_.phase, 'nişan'); s.step(40); }
+});
+
+test('robot sapanı: klavyede oklar nişan alır, Enter atar', () => {
+  const { g, t, step } = slingGame(), n = g.sling_.queue.length; t.key('ArrowLeft', true, g); step(20); t.key('ArrowLeft', false, g); assert.ok(g.sling_.pull.x < -1.3); t.key('Enter', true, g); step(2); t.key('Enter', false, g); assert.equal(g.sling_.queue.length, n - 1);
+  step(60); t.key('Enter', true, g); step(2); assert.equal(g.sling_.queue.length, n - 1, 'uçuşta ikinci robot gitmemeli');
+});
+
+test('robot sapanı: mor robot havada üçe bölünür, turuncu hızlanır, çarpmış robotta güç çalışmaz', () => {
+  const count = g => g.sling_.w.bodies.filter(b => b.type === 'robot').length, air = kind => { const s = slingGame(); s.g.sling_.queue = [kind, 'n']; fling(s, { x: -1.5, y: .9 }); s.step(12); return s; };
+  const u = air('u'); tap(u, 640, 200); u.step(2); assert.equal(count(u.g), 3); tap(u, 640, 200); u.step(2); assert.equal(count(u.g), 3);
+  const r = air('r'), b = r.g.sling_.main, v = Math.hypot(b.vx, b.vy); tap(r, 640, 200); r.step(2); assert.ok(Math.hypot(b.vx, b.vy) > v * 1.4); const n = air('n'), m = n.g.sling_.main, w = Math.hypot(m.vx, m.vy); tap(n, 640, 200); n.step(1); assert.ok(Math.hypot(m.vx, m.vy) < w * 1.05);
+});
+
+test('robot sapanı: ustada robotlar bitince can gider ve bölüm baştan başlar, üçüncüde oyun biter; kolayda robot eklenir', () => {
+  const miss = s => { const at = s.g.sling_; for (let i = 0; i < 9 && s.g.sling_ === at && !s.g.over; i++) { if (at.phase === 'nişan') fling(s, { x: -.14, y: 1.6 }); s.step(60 * 6); } };
+  const z = slingGame('usta'); for (const left of [2, 1, 0]) { miss(z); assert.equal(z.g.lives, left); assert.equal(z.g.score, 0); } assert.ok(z.g.over);
+  const e = slingGame(), n = e.g.sling_.queue.length; miss(e); assert.equal(e.g.sling_.at, 0); assert.equal(e.g.sling_.queue.length, n + 1); assert.ok(!e.g.over);
+});
+
+test('robot sapanı: kamerada çimdik tutar, parmaklar açılınca son çekişle atar, kaybolan el robotu harcamaz', () => {
+  const g = new Game('sling', 1280, 720, null, { mode: 'kolay' }), h = { hs: 90, l: [] }, V = g.slingView(), c = V.px(REST), pose = (x, y, shut) => { h.l = Array.from({ length: 21 }, (_, i) => ({ x: x - 60, y: y + (i ? 20 : 120) })); for (const k of [12, 16, 20]) h.l[k] = { x: x - 70, y: y - 90 }; h.l[8] = { x, y: y - (shut ? 5 : 45) }; h.l[4] = { x, y: y + (shut ? 5 : 45) }; }, go = (n, on = true) => { for (let i = 0; i < n; i++) g.update(1 / 30, on ? [h] : []); };
+  g.wait = 0; pose(c.x, c.y, false); go(10); const S = g.sling_, n = S.queue.length; assert.ok(!S.grip, 'açık el tutmamalı'); const pull = () => { pose(c.x, c.y, false); go(4); pose(c.x, c.y, true); go(3); assert.ok(S.grip); for (let i = 1; i <= 15; i++) { pose(c.x - 170 * i / 15, c.y + 40 * i / 15, true); go(1); } go(6); };
+  pull(); go(30, false); assert.ok(!S.grip); assert.equal(S.queue.length, n); g.wait = 0; go(10); g.wait = 0;
+  pull(); const p = { ...S.pull }; pose(c.x - 90, c.y - 60, false); go(4); assert.equal(S.queue.length, n - 1); assert.ok(Math.abs(S.pull.x - p.x) < .15 && Math.abs(S.pull.y - p.y) < .15, 'açılan el nişanı bozdu');
 });
