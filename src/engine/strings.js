@@ -23,8 +23,8 @@ export class Sound {
     const c = this.ctx, q = name === 'pop' ? 1 : k; let t = c.currentTime;   // k: perde çarpanı
     for (const [a, b, d, type, noise] of F) {
       const env = v => { const g = c.createGain(); g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.001, t + d); g.connect(this.bus); return g; };
-      const o = c.createOscillator(); o.type = type; o.frequency.setValueAtTime(a * q, t); o.frequency.exponentialRampToValueAtTime(b * q, t + d); o.connect(env(type === 'square' ? .12 : .4)); o.start(t); o.stop(t + d);
-      if (noise) { if (!this.hiss) { this.hiss = c.createBuffer(1, c.sampleRate, c.sampleRate); const z = this.hiss.getChannelData(0); for (let i = 0; i < z.length; i++) z[i] = Math.random() * 2 - 1; } const s = c.createBufferSource(); s.buffer = this.hiss; s.connect(env(noise * .4)); s.start(t); s.stop(t + d); }
+      const o = c.createOscillator(); o.type = type; o.frequency.setValueAtTime(a * q, t); o.frequency.exponentialRampToValueAtTime(b * q, t + d); o.connect(env(type === 'square' ? .2 : .72)); o.start(t); o.stop(t + d);
+      if (noise) { if (!this.hiss) { this.hiss = c.createBuffer(1, c.sampleRate, c.sampleRate); const z = this.hiss.getChannelData(0); for (let i = 0; i < z.length; i++) z[i] = Math.random() * 2 - 1; } const s = c.createBufferSource(); s.buffer = this.hiss; s.connect(env(noise * .72)); s.start(t); s.stop(t + d); }
       t += d * .8;
     }
   }
