@@ -86,6 +86,7 @@ export default {
       shade: 'Prends l’objet et pose-le sur son ombre',
       maze: 'Touche une case pour la tourner et relie ta maison à ta lanterne',
       brick: 'Fais glisser la barre et envoie la balle dans le tunnel',
+      compass: 'Touche la barre quand l’aiguille montre la bouée',
       simon: 'Touche les couleurs dans le même ordre',
       rps: 'Touche pierre, feuille ou ciseaux',
       beat: 'Touche l’anneau quand la boule arrive',
@@ -120,8 +121,10 @@ export default {
     pullCorner: 'Attrape le coin rouge et tire pour trouver la bonne aire', withAdult: 'Joue avec un adulte', makeArea: 'Fais une aire de {n} carrés', area: 'Aire {n}', edge: 'Périmètre {n}', sameEdge: 'Même périmètre, aire différente !',
     modes: 'Comment veux-tu jouer ?', version: 'Version : {name}', film: 'Jouer et filmer', filmEnd: 'Terminer et partager', bothHands: 'Montre tes deux mains pour tenir l’instrument', otherHand: 'Montre aussi l’autre main', tuneDone: 'Bravo, tu peux recommencer', perfect: 'Parfait', good: 'Bien',
     songs: { jingle: 'Jingle Bells', nese: 'Hymne à la joie', yildiz: 'Ah ! vous dirai-je, maman', saints: 'When the Saints', elise: 'La Lettre à Élise', turk: 'Marche turque', cancan: 'Cancan', jacques: 'Frère Jacques' },
+    compass: ['N', 'E', 'S', 'O'],
     alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
     versions: {
+      compass: { kolay: 'En solo : dès 7 ans', robot: 'Course contre le robot : dès 9 ans', iki: 'Deux joueurs' },
       maze: { kolay: 'Robot facile : dès 7 ans', zor: 'Robot difficile : dès 9 ans', iki: 'Deux joueurs' },
       shade: { kolay: 'Ombres faciles : dès 3 ans', benzer: 'Ombres semblables : dès 5 ans', donuk: 'Ombres tournées : dès 7 ans' },
       brick: { kolay: 'Facile : dès 5 ans', usta: 'Expert : tunnels étroits' },
@@ -474,6 +477,12 @@ export default {
       about: 'Chaque case porte un bout de chemin. Tournez une case chacun votre tour et construisez un chemin sans coupure de votre maison à votre lanterne. Ta lumière part de la maison et avance sur chaque case reliée. Joue contre le robot ou à deux.',
       steps: ['Choisis la version : robot facile, robot difficile ou deux joueurs.', 'Le bleu est ta couleur. Regarde jusqu’où va ta lumière.', 'À ton tour, garde le doigt un instant sur une case : elle fait un quart de tour. Sans caméra, il suffit de toucher.', 'Le premier qui allume sa lanterne gagne la manche. Deux manches gagnent la partie.'],
       tips: ['Tu ne peux pas tourner une case éclairée par l’autre joueur. Seules les cases devant ta maison et ta lanterne sont toujours à toi.', 'Les cases qui portent ta lumière sont protégées.', 'Surveille aussi le chemin de l’autre joueur.', 'Quand la barre du haut est vide, le plus proche de sa lanterne gagne.'],
+    },
+    compass: {
+      name: 'Capitaine Boussole', how: 'Appuie sur la barre quand l’aiguille montre la bonne direction',
+      about: 'Ton bateau doit passer trois bouées dans l’ordre. L’aiguille de la boussole tourne. Dès qu’elle montre la prochaine bouée, appuie sur la barre et le bateau part dans cette direction. Joue en solo, contre le robot ou à deux.',
+      steps: ['Choisis la version : en solo, course contre le robot ou deux joueurs.', 'Trouve la bouée qui brille sur la carte. Dans quelle direction est-elle depuis ton bateau ? N est le nord, E l’est, S le sud et O l’ouest.', 'Quand l’aiguille montre cette direction, amène ton doigt sur la barre. Retire-le avant l’essai suivant. Sans caméra, touche la barre ou appuie sur la barre d’espace.', 'En solo, termine trois cartes. En course, le premier à passer trois bouées gagne la carte, et deux cartes gagnent la course.'],
+      tips: ['Les lettres au bord de la carte sont les mêmes que sur la boussole.', 'Si tu pars du mauvais côté, le bateau revient et la boussole montre la bonne direction en jaune.', 'En course, plus tu vises juste, plus tu gagnes d’étoiles. En cas d’égalité, le plus d’étoiles gagne.', 'Attends l’aiguille sans te presser : elle repasse par la même direction.'],
     },
     simon: {
       name: 'Mémoire des couleurs', how: 'Répète les couleurs dans le même ordre',

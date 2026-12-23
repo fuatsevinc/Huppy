@@ -86,6 +86,7 @@ export default {
       shade: 'Nimm den Gegenstand und lege ihn auf seinen eigenen Schatten',
       maze: 'Tippe auf ein Feld, es dreht sich: Baue einen Weg von deinem Haus zu deiner Laterne',
       brick: 'Zieh den Schläger hin und her und schick den Ball in den Tunnel',
+      compass: 'Tippe auf das Steuerrad, wenn die Nadel zur Boje zeigt',
       simon: 'Tippe die Farben in derselben Reihenfolge an',
       rps: 'Tippe auf Stein, Papier oder Schere',
       beat: 'Tippe auf den Ring, wenn die Kugel ankommt',
@@ -120,8 +121,10 @@ export default {
     pullCorner: 'Greif die rote Ecke und zieh, bis die Fläche stimmt', withAdult: 'Spiel mit einem Erwachsenen', makeArea: 'Mach die Fläche {n} Quadrate groß', area: 'Fläche {n}', edge: 'Umfang {n}', sameEdge: 'Gleicher Umfang, andere Fläche!',
     modes: 'Wie spielen wir?', version: 'Version: {name}', film: 'Spielen und filmen', filmEnd: 'Video beenden und teilen', bothHands: 'Zeig beide Hände und nimm das Instrument', otherHand: 'Zeig auch die andere Hand', tuneDone: 'Bravo, gern noch mal von vorn', perfect: 'Perfekt', good: 'Gut',
     songs: { jingle: 'Jingle Bells', nese: 'Ode an die Freude', yildiz: 'Funkel, funkel, kleiner Stern', saints: 'When the Saints', elise: 'Für Elise', turk: 'Türkischer Marsch', cancan: 'Cancan', jacques: 'Bruder Jakob' },
+    compass: ['N', 'O', 'S', 'W'],
     alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZÄÖÜ',
     versions: {
+      compass: { kolay: 'Allein: ab 7 Jahren', robot: 'Rennen gegen den Roboter: ab 9 Jahren', iki: 'Zu zweit' },
       maze: { kolay: 'Leichter Roboter: ab 7 Jahren', zor: 'Starker Roboter: ab 9 Jahren', iki: 'Zu zweit' },
       shade: { kolay: 'Leichte Schatten: ab 3 Jahren', benzer: 'Ähnliche Schatten: ab 5 Jahren', donuk: 'Gedrehte Schatten: ab 7 Jahren' },
       brick: { kolay: 'Leicht: ab 5 Jahren', usta: 'Meister: enge Tunnel' },
@@ -474,6 +477,12 @@ export default {
       about: 'Auf jedem Feld liegt ein Stück Weg. Dreht abwechselnd ein Feld und baut einen Weg ohne Lücke vom eigenen Haus zur eigenen Laterne. Dein Licht startet am Haus und läuft über jedes verbundene Feld. Spiel gegen den Roboter oder zu zweit.',
       steps: ['Wähle die Variante: leichter Roboter, starker Roboter oder zu zweit.', 'Blau ist deine Farbe. Schau, wie weit dein Licht schon gekommen ist.', 'Wenn du dran bist, halte den Finger kurz über ein Feld, dann dreht es sich um eine Vierteldrehung. Ohne Kamera genügt ein Tippen.', 'Wer seine Laterne zuerst anzündet, gewinnt die Runde. Zwei Runden gewinnen das Spiel.'],
       tips: ['Felder mit dem Licht des Gegners kannst du nicht drehen. Nur die Felder an deinem Haus und deiner Laterne gehören immer dir.', 'Felder mit deinem Licht sind sicher, dein Gegner kann sie nicht zerstören.', 'Achte auch auf den Weg deines Gegners.', 'Ist der Balken oben leer, gewinnt, wer seiner Laterne näher ist.'],
+    },
+    compass: {
+      name: 'Kompass-Kapitän', how: 'Drück das Steuerrad, wenn die Nadel richtig zeigt',
+      about: 'Dein Boot muss der Reihe nach an drei Bojen vorbei. Die Kompassnadel dreht sich. Zeigt sie genau zur nächsten Boje, drückst du das Steuerrad und das Boot fährt in diese Richtung. Spiel allein, gegen den Roboter oder zu zweit.',
+      steps: ['Wähle die Variante: allein, Rennen gegen den Roboter oder zu zweit.', 'Such die leuchtende Boje auf der Karte. In welcher Richtung liegt sie von deinem Boot aus? N ist Norden, O Osten, S Süden und W Westen.', 'Zeigt die Nadel dorthin, beweg den Finger auf das Steuerrad. Nimm ihn vor dem nächsten Mal wieder weg. Ohne Kamera tippst du auf das Steuerrad oder drückst die Leertaste.', 'Allein schaffst du drei Karten. Im Rennen gewinnt die Karte, wer zuerst an drei Bojen vorbei ist. Zwei Karten gewinnen das Rennen.'],
+      tips: ['Die Buchstaben am Kartenrand sind dieselben wie auf dem Kompass.', 'Fährst du falsch, kommt das Boot zurück und der Kompass zeigt die richtige Richtung in Gelb.', 'Im Rennen gibt es mehr Sterne, je genauer du zielst. Bei Gleichstand gewinnen mehr Sterne.', 'Warte ruhig auf die Nadel, sie kommt wieder an derselben Richtung vorbei.'],
     },
     simon: {
       name: 'Farben merken', how: 'Wiederhol die Farben in der gleichen Reihenfolge',
