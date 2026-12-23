@@ -1218,3 +1218,10 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - Canlı dalda, geçici kapakla. Canlı dalın ucu 3b2bcbe. GitHub'daki kural, tarayıcı ve reklam testleri geçti. Gerçek telefonda denenmedi.
 - **Rapor:** Yeni oyun Saati kur yayında.
+
+### 2026-12-23 | Claude (ölçüm konuşması) | HUP-138 | Başladı | Oyun sayacı ve popüler oyunlar | `claude/project-thread-c9r4x6`
+
+> Bizim web sitemizin backend varmı? Hangi oyun ne kadar oynanıyor hangisi daha popüler görebilir miyiz? Ben bunu takip edip geliştirme sürecinde popüler oyunları daha önde tutarak devam etmek istiyorum ayrıca telefonla oynayan yada bilgisayar yada televizyon ile bunu ayrı ayrı sayabilirmiyiz? Eğer yok ise bunu yazalım diğer görevlerden daha önce bu bitmeli
+
+- Çerezsiz ve kimliksiz sayaç: oyun, süre, cihaz türü. Yalnızca Fuat'ın göreceği istatistik sayfası. Yeterli veri olunca öne çıkan oyunlar kendiliğinden seçilir.
+- Dosyalar: yeni `functions/`, `src/scripts/sayac.js`; `src/engine/player.js` içinde birkaç satır, `src/data/catalog.js`, ana sayfa, `public/_routes.json`, gizlilik metinleri (on dil), testler. Canlıya Fuat'ın onayıyla çıkar.
