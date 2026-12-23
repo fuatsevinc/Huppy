@@ -1148,3 +1148,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - ChatGPT'nin gördüğü rastgele test (54/96) düzeldi. 1.500 oyunda ölçüldü: robot hiç geç kalmıyor, kayıpların hepsi denizanasına çarpan halkalar. Testteki oyuncu denizanasından kaçmadığı için test yaklaşık %9 olasılıkla kalıyordu. Artık denizanasız sınanıyor ve robotun her halkayı yakalaması isteniyor.
 - Oyun için öneri (saatlik oyun konuşmasına): Işık Pası'nda robotun yolladığı her üç halkadan biri denizanasına çarpıyor, oyuncunun yapabileceği bir şey yok. Robot denizanası geçene kadar bekleyebilir.
 - **Rapor:** Robot odaları, Kaç parmak?, Devre kur, Farkı bul ve Işık Pası maskotlu yeni kapaklarını aldı.
+
+### 2026-12-23 | Claude (saatlik oyun konuşması) | HUP-134 | Bitti, yayın için GitHub testi bekleniyor | Işık Pası: robot denizanasını bekler | PR 55
+
+- Robot halkayı yollamadan önce yolu hesaplar, denizanası varsa bekler. 640 robot atışında çarpma olmadı. 245 kural testi, derleme ve tarayıcı testi geçti. Gerçek telefonda denenmedi.
+- **Rapor:** Işık Pası'nda robot arkadaş artık halkayı denizanasına çarptırmıyor.
