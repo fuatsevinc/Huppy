@@ -1638,3 +1638,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - Canlı dalda b55ff26, Cloudflare yayını başarılı. Gerçek telefonda denenmedi.
 - **Rapor:** Fuat'ın isteğiyle Su altı hazinesi'nde el artık balıkların ve hazinelerin arkasında kalıyor.
+
+### 2026-12-23 | Claude (saatlik oyun konuşması) | HUP-154 | Başladı | Gölgenin eşi (plandaki 71) | `claude/oyun-golge`
+
+- Çocuk nesneyi tutup kendi gölgesinin üstüne bırakır. Üç sürüm: kolay, benzer gölgeler, dönmüş gölgeler. 3 yaş ve üstü.
+- Dosyalar: yeni `src/engine/shade.js`; `player.js` ve `games.js` içinde birer satır, `touch.js`, `catalog.js`, dil dosyaları, `tools/art/props.js`, `tools/art/scenes.js`, testler.
