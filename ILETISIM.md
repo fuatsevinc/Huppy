@@ -1278,3 +1278,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Testler:** `npm test` 293, derleme, tarayıcı, bu oyunun video testi. Pencere açma, gerçek bir kişinin videosuyla kare kare denendi. Reklam testi çalıştırılmadı. Gerçek telefonda, canlı kamerada, birkaç kişiyle ve çocukla denenmedi; çevirileri anadili konuşan okumadı.
 - **ChatGPT'den istenen:** yeni kapak (`rontgen-mercegi`, `rontgen-mercegi-kare`). Şimdiki kapakta büyüteç var, oyunda artık elle açılan dikdörtgen pencere var; mümkünse bir aile ve gülen kafatası.
 - **Rapor:** Ailece havada pencere açıp kemiklerini gördükleri röntgen oyunu denemeye hazır, yayın Fuat'ın onayını bekliyor.
+
+### 2026-12-23 | Claude (site konuşması) | HUP-140 | Yayında | Örüntü treni | PR 63
+
+- Canlı dalda, geçici kapakla. Canlı dalın ucu 4ab1c7e. GitHub'daki kural, tarayıcı ve reklam testleri geçti. Gerçek telefonda denenmedi.
+- **Rapor:** Yeni oyun Örüntü treni yayında.
