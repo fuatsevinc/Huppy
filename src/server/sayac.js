@@ -1,0 +1,39 @@
+// Sayacın sunucu tarafı. Kişiye ait satır yoktur: her istek yalnızca o günün toplamını artırır.
+export const DEVICES = ['telefon', 'bilgisayar', 'televizyon', 'tablet'];
+
+// Cihaz türü, tarayıcının her istekte kendiliğinden gönderdiği User-Agent'tan bulunur ve yalnızca tür saklanır.
+// iPad kendini Mac olarak tanıttığı için bilgisayar sayılır. Televizyona bağlı bilgisayar, televizyon sayfasından (tv) anlaşılır.
+export function device(ua = '', tv = false) {
+  if (/smart-?tv|google ?tv|android ?tv|apple ?tv|hbbtv|web0s|webos\.tv|netcast|viera|bravia|\bAFT[A-Z]|roku|crkey|playstation|xbox|nintendo|tizen(?!.*mobile)/i.test(ua)) return 'televizyon';
+  if (/ipad|tablet|kindle|silk(?!.*mobile)|android(?!.*mobile)/i.test(ua)) return 'tablet';
+  if (/mobi|iphone|ipod|android/i.test(ua)) return 'telefon';
+  return tv ? 'televizyon' : 'bilgisayar';
+}
+export const robot = (ua = '') => !ua || /bot\b|crawl|spider|headless|lighthouse/i.test(ua);
+
+// Gün, sitenin işletildiği yerin takvimine göredir. back: kaç gün önce.
+export const day = (back = 0, now = Date.now()) => { const d = new Date(new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Berlin' }).format(now) + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() - back); return d.toISOString().slice(0, 10); };
+
+const TABLE = 'CREATE TABLE IF NOT EXISTS oynanma (gun TEXT NOT NULL, oyun TEXT NOT NULL, cihaz TEXT NOT NULL, dokunma INTEGER NOT NULL, tur INTEGER NOT NULL, saniye INTEGER NOT NULL, PRIMARY KEY (gun, oyun, cihaz, dokunma)) WITHOUT ROWID';
+// Tablo ilk kullanımda kendiliğinden kurulur; veritabanını açmaktan başka hazırlık gerekmez.
+export async function query(db, sql, ...values) {
+  const run = () => db.prepare(sql).bind(...values).all();
+  try { return (await run()).results; } catch (e) { if (!/no such table/i.test(e.message)) throw e; await db.prepare(TABLE).run(); return (await run()).results; }
+}
+export const add = (db, r) => query(db, 'INSERT INTO oynanma VALUES (?, ?, ?, ?, ?, ?) ON CONFLICT DO UPDATE SET tur = tur + excluded.tur, saniye = saniye + excluded.saniye', r.gun, r.oyun, r.cihaz, r.dokunma, r.tur, r.saniye);
+
+// Oyunların listesi derlemede yazılır (src/pages/oyunlar.json.js); yeni oyun için burada bir şey değişmez.
+let list = null;
+export async function games(env, url) { if (!list) { const r = await env.ASSETS.fetch(new URL('/oyunlar.json', url)); if (!r.ok) throw new Error('oyunlar.json yok'); list = await r.json(); } return list; }
+
+// Gelen iletiyi denetler. Uymayan ileti sayılmaz.
+export function read(text, known) {
+  let d; try { d = JSON.parse(text); } catch { return null; }
+  const whole = (n, max) => Number.isInteger(n) && n >= 0 && n <= max;
+  if (!d || typeof d.oyun !== 'string' || !Object.hasOwn(known, d.oyun) || !whole(d.tur, 200) || !whole(d.saniye, 86400) || !(d.tur || d.saniye)) return null;
+  return { oyun: d.oyun, tur: d.tur, saniye: Math.min(d.saniye, 7200), dokunma: d.dokunma ? 1 : 0, tv: !!d.tv };
+}
+
+// Öne çıkarma için sıra: son 28 günün en çok oynananları. Az veriyle sıralama yapılmaz, o zaman boş döner.
+export const ENOUGH = { total: 200, game: 20 };
+export const rank = rows => rows.reduce((n, r) => n + r.tur, 0) < ENOUGH.total ? [] : rows.filter(r => r.tur >= ENOUGH.game).sort((a, b) => b.tur - a.tur || b.saniye - a.saniye).map(r => r.oyun);

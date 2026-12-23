@@ -431,6 +431,8 @@ export default {
 <p>Your game records, your sound setting and your cookie choice are kept in your browser’s local storage. A record is written only when you finish a game, the sound and cookie choices only when you make them. None of them contains a number that identifies you. They are necessary for the functions you asked for (Section 25(2) no. 2 TDDDG). When you clear your browser data, they are deleted too.</p>
 <h2>Server logs</h2>
 <p>The site is served by Cloudflare, Inc. (USA). For security and troubleshooting, Cloudflare may keep technical records such as IP address and browser type for a short time. The legal basis is our legitimate interest in running the site securely (Art. 6(1)(f) GDPR). Details: <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare privacy policy</a>.</p>
+<h2>Play counter</h2>
+<p>We count the games that are played to see which ones people like. If you play a game for at least 5 seconds, the site sends our server the name of the game, the number of rounds and seconds, whether it was played with the camera or by touch, and whether it was played on the TV page. From the browser type that your browser sends by itself with every request, the server tells whether the device is a phone, tablet, computer or TV. Only daily totals are stored, and they are kept at Cloudflare. We do not store your IP address, your browser type or any number that identifies you, and we use no cookies for this. The legal basis is our legitimate interest in improving the site (Art. 6(1)(f) GDPR). If your browser sends the “Global Privacy Control” or “Do Not Track” signal, your game is not counted.</p>
 <h2>Ads</h2>
 {ads}
 <h2>Children</h2>
