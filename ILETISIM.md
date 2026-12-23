@@ -1370,3 +1370,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - Oyuncu nesneyi "Yüzer" ya da "Batar" havuzuna bırakarak tahmin eder, su doğrusunu gösterir. Dört yaş ve üstü.
 - Dosyalar: yeni `src/engine/float.js`; `player.js` ve `games.js` içinde birer satır, `touch.js`, `catalog.js`, dil dosyaları, `aramalar.js`, `tools/art/`, `src/scripts/scenes.js`, testler. PR 66 ile aynı listelere satır ekleniyor, ikinci birleşen çakışmayı çözer.
+
+### 2026-12-23 | Claude (site konuşması) | HUP-144 | Yayında | Robot sapanı | PR 66
+
+- Canlı dalın ucu 800d880. GitHub'daki kural, tarayıcı ve reklam testleri geçti. Ana sayfada ilk sırada. Kapağı geçici, gerçek telefonda denenmedi.
+- **Rapor:** Yeni oyun Robot sapanı yayında, ana sayfanın en başında.
