@@ -84,6 +84,7 @@ export default {
       words: 'Toque em uma letra ou arraste até o lugar dela',
       sea: 'Espante os peixes com o dedo e depois toque no tesouro do cartão',
       shade: 'Pegue o objeto e solte sobre a própria sombra',
+      maze: 'Toque numa peça para girar e ligue a sua casa à sua lanterna',
       brick: 'Arraste a barra para os lados e mande a bola para o túnel',
       simon: 'Toque nas cores na mesma ordem',
       rps: 'Toque em pedra, papel ou tesoura',
@@ -121,6 +122,7 @@ export default {
     songs: { jingle: 'Jingle Bells', nese: 'Ode à Alegria', yildiz: 'Brilha, brilha, estrelinha', saints: 'When the Saints', elise: 'Für Elise', turk: 'Marcha turca', cancan: 'Cancã', jacques: 'Frère Jacques' },
     alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
     versions: {
+      maze: { kolay: 'Robô fácil: a partir de 7', zor: 'Robô difícil: a partir de 9', iki: 'Dois jogadores' },
       shade: { kolay: 'Sombras fáceis: a partir de 3', benzer: 'Sombras parecidas: a partir de 5', donuk: 'Sombras giradas: a partir de 7' },
       brick: { kolay: 'Fácil: a partir de 5', usta: 'Mestre: túneis estreitos' },
       sea: { koy: 'Baía calma: a partir de 4', suru: 'Cardume: a partir de 6', liste: 'A lista do capitão: a partir de 8' },
@@ -466,6 +468,12 @@ export default {
       about: 'Nos círculos de luz há sombras, mas os donos esperam embaixo. Pegue o pato, o trem ou o violão e solte sobre a sombra certa. Se combinar, a sombra ganha cor.',
       steps: ['Escolha a versão que combina com você. A fácil tem três sombras. As parecidas são quase iguais, e as giradas estão deitadas ou de cabeça para baixo.', 'Olhe as sombras na luz: de quem é cada uma?', 'Pegue um objeto com os dedos e leve até a sombra dele. Sem câmera, arraste, ou toque primeiro no objeto e depois na sombra.', 'São oito rodadas. Quando cada objeto acha a sua sombra, começa outra.'],
       tips: ['Repare nas orelhas, nos rabos e nas alças: eles entregam a sombra.', 'Nas duas versões difíceis, uma sombra não tem dono.', 'Sem nenhum erro você ganha três pontos.', 'Se travar, o ponto de interrogação mostra a sombra certa.'],
+    },
+    maze: {
+      name: 'Arquiteto do labirinto', how: 'Gire os caminhos e chegue primeiro à sua lanterna',
+      about: 'Cada peça tem um pedaço de caminho. Na sua vez, gire uma peça e construa um caminho sem falhas da sua casa até a sua lanterna. A sua luz sai de casa e avança por cada peça ligada. Jogue contra o robô ou com um amigo.',
+      steps: ['Escolha a versão: robô fácil, robô difícil ou dois jogadores.', 'Azul é a sua cor. Veja até onde a sua luz chegou.', 'Na sua vez, segure o dedo um instante sobre uma peça e ela dá um quarto de volta. Sem câmera, basta tocar.', 'Quem acende a lanterna primeiro ganha a rodada. Com duas rodadas se ganha a partida.'],
+      tips: ['Você não pode girar uma peça com a luz do rival. Só as peças ao lado da sua casa e da sua lanterna são sempre suas.', 'As peças com a sua luz estão seguras, o rival não pode estragá-las.', 'Observe também o caminho do rival.', 'Quando a barra de cima acaba, ganha quem está mais perto da lanterna.'],
     },
     simon: {
       name: 'Memória das cores', how: 'Repita as cores na mesma ordem',

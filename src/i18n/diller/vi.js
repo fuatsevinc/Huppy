@@ -84,6 +84,7 @@ export default {
       words: 'Chạm vào chữ cái hoặc kéo vào chỗ của nó',
       sea: 'Dùng ngón tay đuổi cá, rồi chạm vào kho báu trên thẻ',
       shade: 'Cầm đồ vật lên và thả vào đúng cái bóng của nó',
+      maze: 'Chạm vào một ô để xoay và nối đường từ nhà đến đèn lồng của bạn',
       brick: 'Kéo thanh đỡ sang trái phải và đưa bóng vào đường hầm',
       simon: 'Chạm vào các màu theo đúng thứ tự',
       rps: 'Chạm vào búa, bao hoặc kéo',
@@ -121,6 +122,7 @@ export default {
     songs: { jingle: 'Jingle Bells', nese: 'Khúc hoan ca', yildiz: 'Twinkle, Twinkle, Little Star', saints: 'When the Saints', elise: 'Für Elise', turk: 'Hành khúc Thổ Nhĩ Kỳ', cancan: 'Can-can', jacques: 'Frère Jacques' },
     alphabet: 'AĂÂBCDĐEÊGHIKLMNOÔƠPQRSTUƯVXY',
     versions: {
+      maze: { kolay: 'Robot dễ: từ 7 tuổi', zor: 'Robot khó: từ 9 tuổi', iki: 'Hai người' },
       shade: { kolay: 'Bóng dễ: từ 3 tuổi', benzer: 'Bóng gần giống nhau: từ 5 tuổi', donuk: 'Bóng bị xoay: từ 7 tuổi' },
       brick: { kolay: 'Dễ: từ 5 tuổi', usta: 'Cao thủ: đường hầm hẹp' },
       sea: { koy: 'Vịnh yên tĩnh: từ 4 tuổi', suru: 'Đàn cá: từ 6 tuổi', liste: 'Danh sách của thuyền trưởng: từ 8 tuổi' },
@@ -466,6 +468,12 @@ export default {
       about: 'Trong các vòng sáng có những cái bóng, còn chủ của chúng đang đợi ở dưới. Hãy cầm con vịt, đoàn tàu hay cây đàn và thả vào đúng bóng. Nếu đúng, cái bóng sẽ có màu.',
       steps: ['Chọn kiểu chơi hợp với bạn. Kiểu dễ có ba cái bóng. Kiểu thứ hai có các bóng gần giống nhau, kiểu thứ ba có bóng nằm nghiêng hoặc lộn ngược.', 'Nhìn các bóng trong vòng sáng: bóng nào của ai?', 'Dùng ngón tay cầm đồ vật và đưa đến bóng của nó. Khi không dùng camera, hãy kéo, hoặc chạm vào đồ vật trước rồi chạm vào bóng.', 'Có tám lượt. Khi mọi đồ vật đều tìm được bóng, lượt mới bắt đầu.'],
       tips: ['Hãy nhìn tai, đuôi và quai cầm, chúng giúp nhận ra cái bóng.', 'Ở hai kiểu khó hơn, có một cái bóng không có chủ.', 'Không sai lần nào sẽ được ba điểm.', 'Nếu bí, dấu hỏi sẽ chỉ cái bóng đúng.'],
+    },
+    maze: {
+      name: 'Kiến trúc sư mê cung', how: 'Xoay đường và đến đèn lồng của mình trước',
+      about: 'Mỗi ô trên bàn có một đoạn đường. Lần lượt mỗi người xoay một ô và nối một con đường liền mạch từ nhà mình đến đèn lồng của mình. Ánh sáng của bạn bắt đầu từ nhà và chạy qua mọi ô đã nối. Hãy chơi với robot hoặc với bạn bè.',
+      steps: ['Chọn kiểu chơi: robot dễ, robot khó hoặc hai người.', 'Màu xanh dương là của bạn. Xem ánh sáng của bạn đã đến đâu.', 'Đến lượt mình, giữ ngón tay trên một ô một chút, ô sẽ xoay một phần tư vòng. Khi không dùng camera, chỉ cần chạm.', 'Ai thắp sáng đèn lồng trước sẽ thắng ván. Thắng hai ván là thắng cả trận.'],
+      tips: ['Bạn không thể xoay ô đã có ánh sáng của đối thủ. Chỉ ô cạnh nhà và đèn lồng của bạn luôn là của bạn.', 'Ô có ánh sáng của bạn thì an toàn, đối thủ không phá được.', 'Hãy để ý cả đường của đối thủ.', 'Khi thanh ở trên hết, ai gần đèn lồng của mình hơn sẽ thắng.'],
     },
     simon: {
       name: 'Nhớ màu sắc', how: 'Lặp lại các màu theo đúng thứ tự',

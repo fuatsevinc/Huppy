@@ -84,6 +84,7 @@ export default {
       words: 'Tap a letter or drag it into place',
       sea: 'Shoo the fish with your finger, then tap the treasure on the card',
       shade: 'Pick up the object and drop it on its own shadow',
+      maze: 'Tap a tile to turn it and build a path from your home to your lantern',
       brick: 'Drag the paddle left and right and send the ball into the tunnel',
       simon: 'Tap the colors in the same order',
       rps: 'Tap rock, paper or scissors',
@@ -121,6 +122,7 @@ export default {
     songs: { jingle: 'Jingle Bells', nese: 'Ode to Joy', yildiz: 'Twinkle, Twinkle, Little Star', saints: 'When the Saints', elise: 'Für Elise', turk: 'Turkish March', cancan: 'Can-can', jacques: 'Frère Jacques' },
     alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
     versions: {
+      maze: { kolay: 'Easy robot: 7 and up', zor: 'Hard robot: 9 and up', iki: 'Two players' },
       shade: { kolay: 'Easy shadows: 3 and up', benzer: 'Similar shadows: 5 and up', donuk: 'Turned shadows: 7 and up' },
       brick: { kolay: 'Easy: 5 and up', usta: 'Master: narrow tunnels' },
       sea: { koy: 'Calm bay: 4 and up', suru: 'School of fish: 6 and up', liste: 'The captain’s list: 8 and up' },
@@ -466,6 +468,12 @@ export default {
       about: 'There are shadows in the spotlights, but their owners are waiting below. Pick up the duck, the train or the guitar and drop it on its own shadow. If it fits, the shadow fills with colour.',
       steps: ['Choose the version that suits you. The easy one has three shadows. Similar shadows look alike, and turned shadows lie on their side or upside down.', 'Look at the shadows in the lights: whose is whose?', 'Pick up an object with your fingers and move it over its shadow. Without a camera, drag it, or tap the object first and then the shadow.', 'There are eight rounds. When every object has found its shadow, a new round starts.'],
       tips: ['Look at ears, tails and handles. They give a shadow away.', 'In the two harder versions one shadow has no owner.', 'You get three points if you make no mistake.', 'If you are stuck, the question mark shows where an object belongs.'],
+    },
+    maze: {
+      name: 'Maze Architect', how: 'Turn the paths and reach your lantern first',
+      about: 'Every tile on the board holds a piece of path. Take turns turning one tile and build an unbroken path from your home to your own lantern. Your light starts at home and runs along every tile that connects. Play against the robot or a friend.',
+      steps: ['Choose a version: easy robot, hard robot or two players.', 'Blue is your colour. See how far your light has come.', 'On your turn, hold your finger over a tile for a moment and it makes a quarter turn. Without a camera, just tap it.', 'Whoever lights their lantern first wins the round. Two rounds win the match.'],
+      tips: ['You cannot turn a tile that your rival’s light has reached. Only the tiles next to your own home and lantern are always yours.', 'Tiles that carry your light are safe, your rival cannot spoil them.', 'Watch your rival’s path as well as your own.', 'When the bar at the top runs out, the player closer to their lantern wins.'],
     },
     simon: {
       name: 'Colour memory', how: 'Repeat the colours in the same order',

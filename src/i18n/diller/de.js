@@ -84,6 +84,7 @@ export default {
       words: 'Tippe auf einen Buchstaben oder zieh ihn an seinen Platz',
       sea: 'Verscheuche die Fische mit dem Finger und tippe dann auf den gesuchten Schatz',
       shade: 'Nimm den Gegenstand und lege ihn auf seinen eigenen Schatten',
+      maze: 'Tippe auf ein Feld, es dreht sich: Baue einen Weg von deinem Haus zu deiner Laterne',
       brick: 'Zieh den Schläger hin und her und schick den Ball in den Tunnel',
       simon: 'Tippe die Farben in derselben Reihenfolge an',
       rps: 'Tippe auf Stein, Papier oder Schere',
@@ -121,6 +122,7 @@ export default {
     songs: { jingle: 'Jingle Bells', nese: 'Ode an die Freude', yildiz: 'Funkel, funkel, kleiner Stern', saints: 'When the Saints', elise: 'Für Elise', turk: 'Türkischer Marsch', cancan: 'Cancan', jacques: 'Bruder Jakob' },
     alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZÄÖÜ',
     versions: {
+      maze: { kolay: 'Leichter Roboter: ab 7 Jahren', zor: 'Starker Roboter: ab 9 Jahren', iki: 'Zu zweit' },
       shade: { kolay: 'Leichte Schatten: ab 3 Jahren', benzer: 'Ähnliche Schatten: ab 5 Jahren', donuk: 'Gedrehte Schatten: ab 7 Jahren' },
       brick: { kolay: 'Leicht: ab 5 Jahren', usta: 'Meister: enge Tunnel' },
       sea: { koy: 'Ruhige Bucht: ab 4 Jahren', suru: 'Fischschwarm: ab 6 Jahren', liste: 'Liste des Kapitäns: ab 8 Jahren' },
@@ -466,6 +468,12 @@ export default {
       about: 'In den Lichtkreisen sind Schatten, aber ihre Besitzer warten unten. Nimm die Ente, den Zug oder die Gitarre und lege sie auf den passenden Schatten. Stimmt es, wird der Schatten bunt.',
       steps: ['Wähle die Variante, die zu dir passt. In der leichten gibt es drei Schatten. Ähnliche Schatten sehen fast gleich aus, gedrehte liegen auf der Seite oder stehen kopf.', 'Schau dir die Schatten im Licht an: Welcher gehört wem?', 'Greif einen Gegenstand mit den Fingern und bring ihn über seinen Schatten. Ohne Kamera ziehst du ihn oder tippst erst auf den Gegenstand, dann auf den Schatten.', 'Es gibt acht Runden. Haben alle ihren Schatten gefunden, beginnt die nächste.'],
       tips: ['Achte auf Ohren, Schwänze und Henkel, sie verraten den Schatten.', 'In den zwei schwereren Varianten gehört ein Schatten niemandem.', 'Ohne Fehler gibt es drei Punkte.', 'Kommst du nicht weiter, zeigt das Fragezeichen den richtigen Schatten.'],
+    },
+    maze: {
+      name: 'Labyrinth-Architekt', how: 'Dreh die Wege und erreiche deine Laterne zuerst',
+      about: 'Auf jedem Feld liegt ein Stück Weg. Dreht abwechselnd ein Feld und baut einen Weg ohne Lücke vom eigenen Haus zur eigenen Laterne. Dein Licht startet am Haus und läuft über jedes verbundene Feld. Spiel gegen den Roboter oder zu zweit.',
+      steps: ['Wähle die Variante: leichter Roboter, starker Roboter oder zu zweit.', 'Blau ist deine Farbe. Schau, wie weit dein Licht schon gekommen ist.', 'Wenn du dran bist, halte den Finger kurz über ein Feld, dann dreht es sich um eine Vierteldrehung. Ohne Kamera genügt ein Tippen.', 'Wer seine Laterne zuerst anzündet, gewinnt die Runde. Zwei Runden gewinnen das Spiel.'],
+      tips: ['Felder mit dem Licht des Gegners kannst du nicht drehen. Nur die Felder an deinem Haus und deiner Laterne gehören immer dir.', 'Felder mit deinem Licht sind sicher, dein Gegner kann sie nicht zerstören.', 'Achte auch auf den Weg deines Gegners.', 'Ist der Balken oben leer, gewinnt, wer seiner Laterne näher ist.'],
     },
     simon: {
       name: 'Farben merken', how: 'Wiederhol die Farben in der gleichen Reihenfolge',

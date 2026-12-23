@@ -86,6 +86,7 @@ export default {
       words: 'Harfe dokun ya da yerine sürükle',
       sea: 'Balıkları parmağınla kaçır, sonra karttaki hazineye dokun',
       shade: 'Nesneyi tut, kendi gölgesinin üstüne bırak',
+      maze: 'Bir karoya dokun, dönsün; evinden fenerine yol kur',
       brick: 'Çubuğu sağa sola sürükle, topu tünele yolla',
       simon: 'Yanan renklere aynı sırayla dokun',
       rps: 'Taşa, kağıda ya da makasa dokun',
@@ -123,6 +124,7 @@ export default {
     songs: { jingle: 'Jingle Bells', nese: 'Neşeye övgü', yildiz: 'Küçük yıldız', saints: 'When the Saints', elise: 'Für Elise', turk: 'Türk Marşı', cancan: 'Kankan', jacques: 'Frère Jacques' },
     alphabet: 'ABCÇDEFGĞHIİJKLMNOÖPRSŞTUÜVYZ',
     versions: {
+      maze: { kolay: 'Kolay robot: 7 yaş üstü', zor: 'Zor robot: 9 yaş üstü', iki: 'İki kişi' },
       shade: { kolay: 'Kolay gölgeler: 3 yaş üstü', benzer: 'Benzer gölgeler: 5 yaş üstü', donuk: 'Dönmüş gölgeler: 7 yaş üstü' },
       brick: { kolay: 'Kolay: 5 yaş üstü', usta: 'Usta: dar tüneller' },
       sea: { koy: 'Sakin koy: 4 yaş üstü', suru: 'Balık sürüsü: 6 yaş üstü', liste: 'Kaptanın listesi: 8 yaş üstü' },
@@ -468,6 +470,12 @@ export default {
       about: 'Işıkların içinde gölgeler var ama sahipleri aşağıda bekliyor. Ördeği, treni ya da gitarı tut ve kendi gölgesinin üstüne bırak. Doğruysa gölge renklenir.',
       steps: ['Sana uygun sürümü seç. Kolay sürümde üç gölge var. Benzer gölgelerde hepsi birbirine yakın, dönmüş gölgelerde ise yan yatmış ya da baş aşağı.', 'Işıkların içindeki gölgelere bak: hangisi kimin?', 'Aşağıdaki nesneyi parmaklarınla tut, gölgesinin üstüne götür. Kamerasız oynarken sürükle ya da önce nesneye, sonra gölgeye dokun.', 'Sekiz tur var. Bütün nesneler gölgesini bulunca yeni tur başlar.'],
       tips: ['Kulaklara, kuyruğa ve kulplara bak, gölgeyi en çok onlar ele verir.', 'İki zor sürümde bir gölgenin sahibi yoktur.', 'Hiç yanlış yapmadan bitirirsen üç puan alırsın.', 'Takılırsan soru işareti bir nesnenin gölgesini gösterir.'],
+    },
+    maze: {
+      name: 'Labirent Mimarı', how: 'Yolları çevir, fenerine rakibinden önce ulaş',
+      about: 'Tahtadaki her karoda bir yol parçası var. Sırayla birer karoyu çevirin ve kendi evinizden kendi fenerinize kesintisiz bir yol kurun. Işığın evinden yola çıkar ve bağlanan her karoda ilerler. Robota karşı ya da bir arkadaşınla oynayabilirsin.',
+      steps: ['Sürümü seç: kolay robot, zor robot ya da iki kişi.', 'Mavi senin rengin. Işığın hangi karoya kadar geldi, bak.', 'Sıra sendeyken parmağını bir karonun üstünde kısa süre tut, karo çeyrek tur döner. Kamerasız oynarken dokunman yeter.', 'Feneri önce yakan eli kazanır. İki el kazanan maçı alır.'],
+      tips: ['Rakibin ışığının ulaştığı karoyu çeviremezsin. Yalnızca kendi evinin ve fenerinin önündeki karo hep senindir.', 'Işığının geçtiği öbür karolar güvendedir, rakibin onları bozamaz.', 'Yalnız kendi yoluna değil, rakibinin yoluna da bak.', 'Üstteki çubuk bitince feneri daha yakın olan kazanır.'],
     },
     simon: {
       name: 'Renk hafızası', how: 'Yanan renkleri aynı sırayla tekrarla',
