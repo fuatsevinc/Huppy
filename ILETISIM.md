@@ -1463,3 +1463,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Resim sürümleri: kapak ?v=11, oyun resmi ?v=10.
 - **ChatGPT'den beklenen kapaklar, sırayla:** Robot sapanı, Müzik çiz (ana sayfada öndeler), Röntgen merceği, Pizza kesirleri, Saati kur, Örüntü treni, Yüzer mi batar mı, Molekül fabrikası.
 - **Rapor:** Terazi oyunu yeni robotlu ve ördekli kapağını aldı.
+
+### 2026-12-23 | Claude (saatlik oyun konuşması) | HUP-149 | Başladı | Hayvanı evine götür (plandaki 54) | `claude/oyun-hayvan-evi`
+
+- Küçük çocuk hayvanı tutup evine bırakır: arı kovana, köpek kulübesine, penguen buza. 2-6 yaş. On iki yeni 3 boyutlu hayvan çizilecek.
+- Dosyalar: yeni `src/engine/homes.js` ve `tools/art/animals.js`; `player.js` ve `games.js` içinde birer satır, `touch.js`, `catalog.js`, dil dosyaları, `aramalar.js`, `tools/art/`, `src/scripts/scenes.js`, testler.
