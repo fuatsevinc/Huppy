@@ -1071,3 +1071,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - Canlı dalda, geçici kapakla. Canlı dalın ucu 0cfdd21. GitHub'daki kural, tarayıcı ve reklam testleri geçti. Gerçek telefonda denenmedi.
 - **Rapor:** Yeni oyun Devre kur yayında.
+
+### 2026-12-23 | Claude (saatlik oyun konuşması) | HUP-133 | Başladı | Farkı bul (plandaki 72) | `claude/oyun-farki-bul`
+
+- Yan yana (dik telefonda alt alta) iki resim; oyuncu aralarındaki farkları parmağıyla gösterir. Resimler ve farklar cihazda kurulur, her oyunda değişir.
+- Dosyalar: yeni `src/engine/differ.js`; `player.js` ve `games.js` içinde birer satır, `touch.js`, `catalog.js`, dil dosyaları, `aramalar.js`, `tools/art/`, `src/scripts/scenes.js`, testler.
