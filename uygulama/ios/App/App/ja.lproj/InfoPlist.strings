@@ -1,0 +1,3 @@
+"NSCameraUsageDescription" = "カメラが手や体の動きを見て、ゲームができます。映像はこの端末の中だけにあります。";
+"NSMicrophoneUsageDescription" = "マイクは、とった動画にあなたの声を入れます。音はこの端末の中だけにあります。";
+"NSPhotoLibraryAddUsageDescription" = "保存すると、とった動画が写真に入ります。";

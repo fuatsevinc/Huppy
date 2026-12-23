@@ -87,7 +87,7 @@ export const catalog = lang => {
     if (!games[g.id]) throw new Error(`"${g.id}" oyununun ${lang} metni yok: src/i18n/diller/${lang}.js`);
     return {
       id: g.id, fingers: !!g.fingers,   // fingers: parmaklar yakından görünmeli
-      goal: g.free ? ui.free : fill(g.time ? ui.seconds : ui.lives, { n: g.time || g.lives }),
+      goal: g.free ? ui.free : g.time || g.lives ? fill(g.time ? ui.seconds : ui.lives, { n: g.time || g.lives }) : '',   // tur sayısıyla biten oyunda boş kalır
       ...CONTENT[g.id], ...games[g.id],
     };
   }).sort((a, b) => ORDER.indexOf(a.id) - ORDER.indexOf(b.id));
