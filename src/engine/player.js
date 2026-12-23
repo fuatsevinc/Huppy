@@ -27,6 +27,7 @@ import './train.js';
 import './float.js';
 import './molecule.js';
 import './homes.js';
+import './recycle.js';
 import './sling.js';
 import './sketch.js';
 import './lens.js';

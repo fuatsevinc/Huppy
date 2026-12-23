@@ -17,6 +17,7 @@ import { drawFront } from '../src/engine/hand.js';
 import { apart, newCount } from '../src/engine/count.js';
 import { jellyAt, makeThrow, path, RULES as BEAM, THROWS } from '../src/engine/beam.js';
 import { flow, wrong } from '../src/engine/circuit.js';
+import { BINS, newShift, takes, WASTE, SIZE as BINSIZE } from '../src/engine/recycle.js';
 import { CLASH, HOMES, newVillage, SIZE } from '../src/engine/homes.js';
 import { ATOMS, MOLECULES, newOrders } from '../src/engine/molecule.js';
 import { newPool, THINGS } from '../src/engine/float.js';
@@ -1150,4 +1151,52 @@ test('hayvanı evine götür: kamerada evin üstüne gelince yerleşir, yanlış
   const g = new Game('homes', 1280, 720, null, { mode: 'uclu' }), h = { hs: 90, l: [] }, pose = p => { h.l = Array.from({ length: 21 }, (_, i) => ({ x: p.x + (i % 4 - 1.5) * 40, y: p.y + (i === 0 ? 100 : i >= 8 ? -80 : 0) })); h.l[8] = { ...p }; h.l[4] = { x: p.x - 90, y: p.y + 40 }; }, go = n => { for (let i = 0; i < n; i++) g.update(1 / 60, [h]); };
   pose({ x: 60, y: 60 }); g.wait = 0; go(100); const S = g.homes_, bring = (o, i, wait) => { const from = { x: o.hx, y: o.hy }, to = g.homesAt(i); pose({ x: 60, y: 60 }); go(40); pose(from); go(20); assert.ok(g.carried(o)); for (let i = 1; i <= 20; i++) { pose({ x: from.x + (to.x - from.x) * i / 20, y: from.y + (to.y - from.y) * i / 20 }); go(1); } go(wait); };
   const [a, b, c] = [...S.things]; bring(a, otherHouse(g, a), 85); assert.equal(S.wrong, 1); bring(a, house(g, a), 25); assert.ok(S.in.has(a.kind)); assert.equal(g.turned(390, 844).homes_, S); bring(b, house(g, b), 25); bring(c, house(g, c), 25); assert.ok(S.won); assert.equal(g.score, 2);
+});
+
+// --- Geri dönüşüm ---
+const SHIFTS = Object.keys(BINSIZE), depot = (mode, W = 1280, H = 720) => { const g = new Game('recycle', W, H, null, { touch: true, mode }), t = new Touch(), step = (n = 1) => { for (let i = 0; i < n && !g.over; i++) g.update(1 / 60, t.hands(g, 1 / 60)); }; g.wait = 0; step(140); return { g, t, step }; };
+const rightBin = (g, o) => g.recycle_.bins.findIndex(b => takes(b, o.kind)), wrongBin = (g, o) => g.recycle_.bins.findIndex(b => !takes(b, o.kind));
+const toBin = (s, o, i) => { const { g, t, step } = s, from = { x: o.x, y: o.y }, to = g.recycleAt(i); t.press(1, from.x, from.y); step(2); for (let i = 1; i <= 8; i++) { t.move(1, from.x + (to.x - from.x) * i / 8, from.y + (to.y - from.y) * i / 8); step(); } step(4); assert.ok(g.carried(o)); t.release(1); step(2); };
+
+test('geri dönüşüm: her dilde her atığın tam bir kutusu vardır, kutu adları yazılıdır', async () => {
+  for (const [lang, bins] of Object.entries(BINS)) for (const k of Object.keys(WASTE)) assert.equal(Object.keys(bins).filter(b => takes(b, k)).length, 1, `${lang} ${k}`);
+  for (const [lang, bins] of Object.entries(BINS)) assert.equal(new Set(Object.values(bins)).size, Object.keys(bins).length, `${lang}: iki kutu aynı renkte`);
+});
+
+test('geri dönüşüm: postada her atığın kutusu vardır, her kutuya atık düşer, kutular değişir', () => {
+  for (const lang of Object.keys(BINS)) for (const mode of SHIFTS) for (let n = 0; n < 60; n++) {
+    const list = newShift(mode, lang), seen = new Set(), m = `${lang} ${mode} ${JSON.stringify(list)}`; assert.equal(list.length, 3);
+    for (const { bins, load } of list) { assert.equal(new Set(bins).size, BINSIZE[mode], m); assert.equal(load.length, 6, m); for (const k of load) assert.equal(bins.filter(b => takes(b, k)).length, 1, m); for (const b of bins) { seen.add(b); assert.ok(load.some(k => takes(b, k)), m); } if (mode === 'iki') assert.ok(!bins.includes('rest'), m); }
+    assert.ok(seen.size >= Math.min(3, Object.keys(BINS[lang]).length), m);
+  }
+});
+
+test('geri dönüşüm: sürükleyerek üç posta biter, tam puan ve üç yıldız', () => {
+  for (const mode of SHIFTS) for (const [W, H] of [[1280, 720], [640, 1280], [720, 960]]) {
+    const s = depot(mode, W, H), { g, step } = s; for (let k = 0; k < 18; k++) { const S = g.recycle_, o = S.things[0]; assert.equal(S.k, k / 6 | 0); toBin(s, o, rightBin(g, o)); assert.ok(!S.things.includes(o), `${mode} ${W}x${H} ${k}`); step(k % 6 === 5 ? 300 : 40); }
+    assert.ok(g.over); assert.equal(g.score, 36); assert.equal(g.stars.filter(v => g.score >= v).length, 3);
+  }
+});
+
+test('geri dönüşüm: önce atığa, sonra kutuya dokunulur; yanlış kutu geri verir ve puan düşer', () => {
+  const s = depot('uc'), { g, step } = s, S = g.recycle_, o = S.things[1], b = g.recycleAt(rightBin(g, o)); tap(s, o.x, o.y); step(3); assert.equal(g.chosen, o); tap(s, b.x, b.y); step(3); assert.ok(!S.things.includes(o)); assert.equal(g.score, 2);
+  const q = S.things[0]; step(60); toBin(s, q, wrongBin(g, q)); assert.equal(q.tries, 1); step(60); assert.ok(Math.hypot(q.x - q.hx, q.y - q.hy) < 3); toBin(s, q, rightBin(g, q)); assert.equal(g.score, 3);
+});
+
+test('geri dönüşüm: ipucu doğru kutuyu gösterir ve bir puan bırakır', () => {
+  const s = depot('dort'), { g, step } = s, S = g.recycle_, h = g.recyclePlace().hint; tap(s, h.x, h.y); step(2); assert.ok(takes(S.bins[S.glow.i], S.glow.t.kind)); const { t: o, i } = S.glow; toBin(s, o, i); assert.equal(g.score, 1); assert.equal(S.glow, null);
+});
+
+test('geri dönüşüm: kutular, bant, robot ve düğme ekrana sığar, birbirine binmez', () => {
+  for (const mode of SHIFTS) for (const [W, H] of [[1280, 720], [1280, 640], [1280, 590], [640, 1280], [720, 1280], [720, 960], [960, 720]]) {
+    const g = new Game('recycle', W, H, null, { touch: true, mode }); g.recycleDeal(0); const P = g.recyclePlace(), S = g.recycle_, m = `${mode} ${W}x${H}`, B = P.belt, half = B.gap + B.r * 1.55, all = S.bins.map((_, i) => g.recycleAt(i)); assert.ok(P.s > g.U * .2, `${m} ${P.s / g.U}`);
+    all.forEach((b, i) => { assert.ok(b.x - b.s * .46 >= 0 && b.x + b.s * .46 <= W && b.y - b.s * .44 > P.chips.y + g.U * .01 && b.y + b.s / 2 < B.y - B.r * .9, `${m} ${i} ${b.y + b.s / 2} ${B.y - B.r}`); for (const o of all.slice(i + 1)) assert.ok(Math.abs(b.x - o.x) >= b.s * .95 || Math.abs(b.y - o.y) >= b.s, m); }); assert.ok(half <= W / 2 && B.gap > B.r * 2, m);
+    if (W > H) { assert.ok(P.hint.x - P.hint.r > W / 2 + half && P.bot.x + P.bot.s * .4 < W / 2 - half, m); assert.ok(B.y + B.r < H * .895, m); assert.ok(P.bot.y - P.bot.s * .5 > all[0].y + P.s / 2 - g.U * .03 || all[0].x - P.s / 2 > P.bot.x + P.bot.s / 2, m); } else assert.ok(P.hint.y - P.hint.r > B.y + B.r && P.bot.y - P.bot.s * .5 > B.y + B.r, m);
+  }
+});
+
+test('geri dönüşüm: kamerada kutunun üstüne gelince düşer, yanlış kutuda bekleyince döner; ekran dönünce oyun sürer', () => {
+  const g = new Game('recycle', 1280, 720, null, { mode: 'uc' }), h = { hs: 90, l: [] }, pose = p => { h.l = Array.from({ length: 21 }, (_, i) => ({ x: p.x + (i % 4 - 1.5) * 40, y: p.y + (i === 0 ? 100 : i >= 8 ? -80 : 0) })); h.l[8] = { ...p }; h.l[4] = { x: p.x - 90, y: p.y + 40 }; }, go = n => { for (let i = 0; i < n; i++) g.update(1 / 60, [h]); };
+  pose({ x: 60, y: 60 }); g.wait = 0; go(140); const S = g.recycle_, bring = (o, i, wait) => { const from = { x: o.hx, y: o.hy }, to = g.recycleAt(i); pose({ x: 60, y: 60 }); go(60); pose(from); go(20); assert.ok(g.carried(o)); for (let i = 1; i <= 20; i++) { pose({ x: from.x + (to.x - from.x) * i / 20, y: from.y + (to.y - from.y) * i / 20 }); go(1); } go(wait); };
+  const o = S.things[0]; bring(o, wrongBin(g, o), 85); assert.equal(o.tries, 1); bring(o, rightBin(g, o), 25); assert.ok(!S.things.includes(o)); assert.equal(g.score, 1); const r = g.turned(390, 844); assert.equal(r.recycle_, S);
 });
