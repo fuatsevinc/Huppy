@@ -72,6 +72,7 @@ export default {
       count: 'Nesneleri say, o kadar parmağa dokun',
       circuit: 'Kabloya dokun, dönsün; ampulü yak',
       differ: 'Farklı olan yere dokun',
+      beam: 'Sol yarı soldaki denizaltıyı, sağ yarı sağdakini oynatır',
       simon: 'Yanan renklere aynı sırayla dokun',
       rps: 'Taşa, kağıda ya da makasa dokun',
       beat: 'Top halkaya gelince halkaya dokun',
@@ -102,6 +103,7 @@ export default {
     songs: { jingle: 'Jingle Bells', nese: 'Neşeye övgü', yildiz: 'Küçük yıldız', saints: 'When the Saints', elise: 'Für Elise', turk: 'Türk Marşı', cancan: 'Kankan', jacques: 'Frère Jacques' },
     alphabet: 'ABCÇDEFGĞHIİJKLMNOÖPRSŞTUÜVYZ',
     versions: {
+      beam: { minik: 'Minik: 4–5 yaş', kolay: 'Kolay: 6 yaş üstü', zor: 'Zor', robot: 'Robotla' },
       differ: { kolay: 'Kolay: 6–7 yaş', orta: 'Orta: 8 yaş üstü', zor: 'Zor', ayna: 'Ayna' },
       circuit: { kolay: 'Kolay: 6–8 yaş', orta: 'Orta: 9 yaş üstü', zor: 'Zor', usta: 'Usta' },
       count: { bes: '1’den 5’e: 3–4 yaş', on: '1’den 10’a: 5–6 yaş', topla: 'Toplama', cikar: 'Çıkarma' },
@@ -336,6 +338,12 @@ export default {
       about: 'İki resim ilk bakışta aynı görünür, ama birinde bir şey eksik, başka renkte ya da başka boydadır. Bahçede, denizde, uzayda ve şehirde bütün farkları bul. Resimler her oyunda yeniden kurulur, bu yüzden farklar hep değişir. Ayna sürümünde ikinci resim ters durur.',
       steps: ['Sana uygun sürümü seç.', 'İki resmi karşılaştır.', 'Farkı görünce parmağını üstünde kısa süre tut. Kamerasız oynarken dokunman yeter. Hangi resimde gösterdiğin fark etmez.', 'Bütün farkları bulunca sıradaki resim gelir. Dört resim var.'],
       tips: ['Resme soldan sağa, sıra sıra bak.', 'Pencereleri, elmaları ve çiçek yapraklarını say.', 'Takılırsan soru işareti bir farkın yerini gösterir, ama o resmin puanı biraz azalır.', 'Rastgele göstermek de puanı azaltır, önce iyice bak.'],
+    },
+    beam: {
+      name: 'Işık Pası', how: 'İki denizaltıyı yükselt, alçalt ve ışık halkasını birbirine yolla',
+      about: 'Deniz kapkaranlık ve iki denizaltının tek bir ışık halkası var. Halkayı birbirine yolla, yıldızdan geçir, karşıda yakala. Her yakalayışta deniz biraz daha aydınlanır ve balıklar ortaya çıkar. Yanındakiyle birlikte, tek başına iki elinle ya da robotla oynayabilirsin. Kaybeden yoktur, ikiniz aynı takımdasınız.',
+      steps: ['Sana uygun sürümü seç.', 'Ekranın sol yarısında tuttuğun parmak soldaki denizaltıyı, sağ yarısındaki parmak sağdakini götürür. Robotla oynarken yalnızca soldaki senindir.', 'Halka kendiliğinden yola çıkar. Noktalar gideceği yolu gösterir.', 'Karşıdaki denizaltıyı yolun sonuna getir ve halkayı yakala. On altı pas var.'],
+      tips: ['Yollamadan önce denizaltını oynat, noktalar yıldızdan geçsin.', 'İki kişi oynarken biri solda, biri sağda dursun.', 'Denizanasına çarpan halka söner, yolunu ondan uzak tut.', 'Klavyede soldaki için W ve S, sağdaki için yukarı ve aşağı oklar var.'],
     },
     simon: {
       name: 'Renk hafızası', how: 'Yanan renkleri aynı sırayla tekrarla',

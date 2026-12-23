@@ -70,6 +70,7 @@ export default {
       count: 'Compte les objets et touche autant de doigts',
       circuit: 'Touche un fil pour le tourner et allume l’ampoule',
       differ: 'Touche l’endroit qui est différent',
+      beam: 'La moitié gauche guide le sous-marin de gauche, la droite celui de droite',
       simon: 'Touche les couleurs dans le même ordre',
       rps: 'Touche pierre, feuille ou ciseaux',
       beat: 'Touche l’anneau quand la boule arrive',
@@ -100,6 +101,7 @@ export default {
     songs: { jingle: 'Jingle Bells', nese: 'Hymne à la joie', yildiz: 'Ah ! vous dirai-je, maman', saints: 'When the Saints', elise: 'La Lettre à Élise', turk: 'Marche turque', cancan: 'Cancan', jacques: 'Frère Jacques' },
     alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
     versions: {
+      beam: { minik: 'Petits : 4–5 ans', kolay: 'Facile : dès 6 ans', zor: 'Difficile', robot: 'Avec le robot' },
       differ: { kolay: 'Facile : 6–7 ans', orta: 'Moyen : dès 8 ans', zor: 'Difficile', ayna: 'Miroir' },
       circuit: { kolay: 'Facile : 6–8 ans', orta: 'Moyen : dès 9 ans', zor: 'Difficile', usta: 'Expert' },
       count: { bes: 'De 1 à 5 : 3–4 ans', on: 'De 1 à 10 : 5–6 ans', topla: 'Addition', cikar: 'Soustraction' },
@@ -334,6 +336,12 @@ export default {
       about: 'Les deux images se ressemblent, mais quelque chose manque, a changé de couleur ou de taille. Trouve toutes les différences au jardin, sous la mer, dans l’espace et en ville. Les images sont recomposées à chaque partie, les différences changent donc toujours. Dans la version miroir, la deuxième image est inversée.',
       steps: ['Choisis la version qui te convient.', 'Compare les deux images.', 'Quand tu vois une différence, garde le doigt dessus un instant. Sans caméra, il suffit de toucher. Tu peux montrer sur l’une ou l’autre image.', 'Quand tu as tout trouvé, l’image suivante arrive. Il y en a quatre.'],
       tips: ['Regarde de gauche à droite, ligne par ligne.', 'Compte les fenêtres, les pommes et les pétales.', 'Si tu es bloqué, le point d’interrogation montre une différence, mais l’image rapporte un peu moins.', 'Répondre au hasard coûte aussi des points, alors regarde bien d’abord.'],
+    },
+    beam: {
+      name: 'Passe la lumière', how: 'Fais monter et descendre deux sous-marins et envoie l’anneau de lumière',
+      about: 'La mer est toute noire et les deux sous-marins n’ont qu’un anneau de lumière. Envoie-le en face, fais-le passer par l’étoile et attrape-le de l’autre côté. À chaque prise, la mer s’éclaire un peu et des poissons apparaissent. Joue à deux, seul avec tes deux mains ou avec le robot. Personne ne perd, vous êtes dans la même équipe.',
+      steps: ['Choisis la version qui te convient.', 'Un doigt dans la moitié gauche de l’écran guide le sous-marin de gauche, un doigt dans la moitié droite guide celui de droite. Avec le robot, seul celui de gauche est à toi.', 'L’anneau part tout seul. Les points montrent son chemin.', 'Place l’autre sous-marin au bout du chemin et attrape l’anneau. Il y a seize passes.'],
+      tips: ['Bouge avant le départ de l’anneau pour que les points passent par l’étoile.', 'À deux, l’un se place à gauche et l’autre à droite.', 'Un anneau qui touche une méduse s’éteint, garde tes distances.', 'Au clavier, W et S guident la gauche, les flèches haut et bas guident la droite.'],
     },
     simon: {
       name: 'Mémoire des couleurs', how: 'Répète les couleurs dans le même ordre',

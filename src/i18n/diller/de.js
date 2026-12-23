@@ -70,6 +70,7 @@ export default {
       count: 'Zähle die Dinge und tippe auf so viele Finger',
       circuit: 'Tippe auf ein Kabel, dreh es und lass die Lampe leuchten',
       differ: 'Tippe auf die Stelle, die anders ist',
+      beam: 'Die linke Hälfte lenkt das linke U-Boot, die rechte das rechte',
       simon: 'Tippe die Farben in derselben Reihenfolge an',
       rps: 'Tippe auf Stein, Papier oder Schere',
       beat: 'Tippe auf den Ring, wenn die Kugel ankommt',
@@ -100,6 +101,7 @@ export default {
     songs: { jingle: 'Jingle Bells', nese: 'Ode an die Freude', yildiz: 'Funkel, funkel, kleiner Stern', saints: 'When the Saints', elise: 'Für Elise', turk: 'Türkischer Marsch', cancan: 'Cancan', jacques: 'Bruder Jakob' },
     alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZÄÖÜ',
     versions: {
+      beam: { minik: 'Für Kleine: 4–5', kolay: 'Leicht: ab 6 Jahren', zor: 'Schwer', robot: 'Mit Roboter' },
       differ: { kolay: 'Leicht: 6–7 Jahre', orta: 'Mittel: ab 8 Jahren', zor: 'Schwer', ayna: 'Spiegel' },
       circuit: { kolay: 'Leicht: 6–8 Jahre', orta: 'Mittel: ab 9 Jahren', zor: 'Schwer', usta: 'Profi' },
       count: { bes: '1 bis 5: 3–4 Jahre', on: '1 bis 10: 5–6 Jahre', topla: 'Plus', cikar: 'Minus' },
@@ -334,6 +336,12 @@ export default {
       about: 'Die zwei Bilder sehen zuerst gleich aus, aber etwas fehlt, hat eine andere Farbe oder ist anders groß. Finde alle Unterschiede im Garten, im Meer, im Weltall und in der Stadt. Die Bilder werden jedes Mal neu zusammengestellt, deshalb sind die Unterschiede immer andere. In der Spiegel-Variante ist das zweite Bild gespiegelt.',
       steps: ['Wähle die Variante, die zu dir passt.', 'Vergleiche die beiden Bilder.', 'Siehst du einen Unterschied, halte den Finger kurz darüber. Ohne Kamera reicht ein Tippen. Es ist egal, in welchem Bild.', 'Hast du alle gefunden, kommt das nächste Bild. Es gibt vier.'],
       tips: ['Schau von links nach rechts, Reihe für Reihe.', 'Zähle Fenster, Äpfel und Blütenblätter.', 'Kommst du nicht weiter, zeigt das Fragezeichen einen Unterschied, dafür gibt das Bild etwas weniger Punkte.', 'Auch Raten kostet Punkte, schau also erst genau hin.'],
+    },
+    beam: {
+      name: 'Lichtpass', how: 'Lenke zwei U-Boote auf und ab und schicke den Lichtring hinüber',
+      about: 'Das Meer ist dunkel, und die zwei U-Boote haben nur einen Lichtring. Schicke ihn hinüber, lenke ihn durch den Stern und fange ihn auf der anderen Seite. Mit jedem Fang wird das Meer heller, und Fische tauchen auf. Spiele zu zweit, allein mit beiden Händen oder mit dem Roboter. Niemand verliert, ihr seid ein Team.',
+      steps: ['Wähle die Variante, die zu dir passt.', 'Ein Finger in der linken Bildhälfte lenkt das linke U-Boot, ein Finger in der rechten das rechte. Mit dem Roboter gehört dir nur das linke.', 'Der Ring startet von selbst. Die Punkte zeigen seinen Weg.', 'Bring das andere U-Boot ans Ende des Weges und fange den Ring. Es gibt sechzehn Pässe.'],
+      tips: ['Bewege dich, bevor der Ring startet, damit die Punkte durch den Stern laufen.', 'Zu zweit steht einer links und einer rechts.', 'Trifft der Ring eine Qualle, geht er aus. Halte Abstand.', 'Auf der Tastatur lenken W und S links, die Pfeile hoch und runter rechts.'],
     },
     simon: {
       name: 'Farben merken', how: 'Wiederhol die Farben in der gleichen Reihenfolge',

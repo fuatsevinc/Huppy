@@ -15,6 +15,7 @@ import { LINES, winner } from '../src/engine/row.js';
 import { PICTURES, areaAt, labels } from '../src/engine/color.js';
 import { drawFront } from '../src/engine/hand.js';
 import { apart, newCount } from '../src/engine/count.js';
+import { jellyAt, makeThrow, path, RULES as BEAM, THROWS } from '../src/engine/beam.js';
 import { flow, wrong } from '../src/engine/circuit.js';
 import { KINDS, light, makeScene, PH, PW, RULES as DIFFER, THEMES } from '../src/engine/differ.js';
 import { blocked, makeBoard, solve } from '../src/engine/rooms.js';
@@ -650,3 +651,27 @@ test('fark: kamerada duran parmak seçer, geçen el seçmez; ekran dönünce oyu
   for (let r = .1; r < 1; r += .2) for (let i = 0; i < 40; i++) { h.l[8] = { x: P.a.x + (P.b.x + P.w - P.a.x) * i / 40, y: P.a.y + P.h * r }; go(1); } assert.equal(found() + S.slips, 0);
   const same = S.a.findIndex((_, i) => !S.diffs.some(d => d.i === i)); h.l[8] = g.differAt(same, 1); go(200); assert.equal(S.slips, 1, 'bekleyen parmak bir kez sayılır'); h.l[8] = g.differAt(S.diffs[0].i, 1); go(45); assert.equal(found(), 1); assert.equal(g.turned(390, 844).differ_, S);
 });
+
+// --- Işık Pası ---
+const passer = (mode, { W = 1280, H = 720, touch = true } = {}) => { const g = new Game('beam', W, H, null, { touch, mode }), t = new Touch(), step = (n = 1) => { for (let i = 0; i < n && !g.over; i++) g.update(1 / 60, t.hands(g, 1 / 60)); }; g.wait = 0; step(2); return { g, t, step }; };
+// İki iyi oyuncu: yollayan yıldıza nişan alır, karşılayan yolun sonuna gider.
+const duet = (s, { idle = false } = {}) => { const { g, t, step } = s; let n = 0; while (!g.over && n++ < 60 * 200) { const L = g.beam_, P = g.beamPlace(), to = [L.sub[0].to, L.sub[1].to]; if (!idle && !L.end) { if (L.phase === 'hold') to[L.from] = L.star.from; else if (L.phase === 'fly') to[1 - L.from] = path(L.cur, L.y0, 1); if (n < 2) { t.press(1, 60, 300); t.press(2, g.W - 60, 300); } t.move(1, 60, P.y + to[0] * P.h); t.move(2, g.W - 60, P.y + to[1] * P.h); } step(); } return g; };
+
+test('ışık pası: yol denizin içinde kalır, yıldız yolun üstündedir', () => { for (const mode of Object.keys(BEAM)) for (let i = 0; i < 200; i++) { const t = makeThrow(mode); assert.equal(t.jelly.length, BEAM[mode].jelly); assert.ok(Math.abs(path(t.cur, t.star.from, t.star.u) - t.star.y) < 1e-9); for (let u = 0; u <= 1; u += .1) { const y = path(t.cur, t.star.from, u); assert.ok(y >= 0 && y <= 1); } for (const j of t.jelly) for (let k = 0; k < 20; k++) assert.ok(jellyAt(j, k) >= .1 && jellyAt(j, k) <= .9); } });
+
+test('ışık pası: iki iyi oyuncu denizanasız sürümlerde bütün puanı alır', () => { for (const mode of ['minik', 'kolay']) for (const [W, H] of [[1280, 720], [640, 1280]]) { const g = duet(passer(mode, { W, H })); assert.ok(g.over); assert.equal(g.beam_.done.length, THROWS); assert.equal(g.score, THROWS * 2, `${mode} ${W}`); assert.equal(g.stars.filter(v => g.score >= v).length, 3); } });
+
+test('ışık pası: minik sürümde hiç dokunulmasa da halka kaçmaz; ötekilerde kaçar ama oyun biter', () => { const m = duet(passer('minik'), { idle: true }); assert.ok(m.over && m.beam_.done.every(Boolean)); let lost = 0; for (let i = 0; i < 3; i++) { const g = duet(passer('zor'), { idle: true }); assert.ok(g.over); assert.equal(g.beam_.done.length, THROWS); lost += g.beam_.done.filter(v => !v).length; } assert.ok(lost > 5); });
+
+test('ışık pası: her el kendi yarısını oynatır, tuşlar iki oyuncuya ayrılır', () => {
+  const { g, t, step } = passer('kolay'), P = g.beamPlace(), L = g.beam_; t.press(1, 200, P.y + P.h * .1); t.press(2, 1100, P.y + P.h * .9); step(40); assert.ok(Math.abs(L.sub[0].y - .1) < .03 && Math.abs(L.sub[1].y - .9) < .03); t.release(1); t.release(2); step(20); assert.ok(Math.abs(L.sub[0].y - .1) < .03, 'bırakınca yerinde kalır');
+  t.key('s', true, g); step(20); t.key('s', false, g); t.key('ArrowUp', true, g); step(20); t.key('ArrowUp', false, g); assert.ok(L.sub[0].y > .2 && L.sub[1].y < .8);
+});
+
+test('ışık pası: robot arkadaş yakalar ve yollar, bütün ekran soldaki oyuncunundur', () => {
+  let got = 0, all = 0; for (let i = 0; i < 6; i++) { const s = passer('robot'), { g, t, step } = s; let n = 0; while (!g.over && n++ < 60 * 200) { const L = g.beam_, P = g.beamPlace(); if (n < 2) t.press(1, 1000, 300); if (!L.end) t.move(1, 1000, P.y + P.h * (L.phase === 'hold' && !L.from ? L.star.from : L.from && L.phase === 'fly' ? path(L.cur, L.y0, 1) : L.sub[0].to)); step(); } assert.ok(g.over); got += g.beam_.done.filter(Boolean).length; all += THROWS; } assert.ok(got / all > .6, `yakalanan ${got}/${all}`);
+});
+
+test('ışık pası: denizanasına çarpan halka söner, sıra yine karşıya geçer', () => { const { g, step } = passer('zor'), L = g.beam_; L.jelly = [{ u: .5, w: 0, p: 0 }]; L.cur = { amp: 0, drift: 0 }; L.star.y = 0; step(60 * 3); assert.equal(L.hit || L.done[0] === false, true); step(90); assert.equal(L.done[0], false); assert.equal(L.from, 1); assert.equal(g.score, 0); });
+
+test('ışık pası: kamerada iki el iki denizaltıyı götürür, ekran dönünce oyun sürer', () => { const { g } = passer('kolay', { touch: false }), P = g.beamPlace(), at = (x, y) => ({ hs: 90, l: Array.from({ length: 21 }, () => ({ x, y })) }), a = at(300, P.y), b = at(900, P.y + P.h); for (let i = 0; i < 90; i++) g.update(1 / 60, [a, b]); const L = g.beam_; assert.ok(L.sub[0].y < .05 && L.sub[1].y > .95); assert.equal(g.turned(390, 844).beam_, L); });

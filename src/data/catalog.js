@@ -18,6 +18,7 @@ import '../engine/rooms.js';
 import '../engine/count.js';
 import '../engine/circuit.js';
 import '../engine/differ.js';
+import '../engine/beam.js';
 import { texts, playTexts, fill } from '../i18n/index.js';
 import { setTexts } from '../i18n/oyun.js';
 
@@ -61,6 +62,7 @@ const CONTENT = {
   row: { slug: 'uclu-sira', category: 'zihin', color: '#c2410c' },
   hockey: { slug: 'hava-hokeyi', category: 'hizli', color: '#0b5fa5' },
   color: { slug: 'boyama-kitabi', category: 'zihin', color: '#b4236f' },
+  beam: { slug: 'isik-pasi', category: 'hizli', color: '#123a7a' },
   differ: { slug: 'farki-bul', category: 'zihin', color: '#0f7f8c' },
   circuit: { slug: 'devre-kur', category: 'zihin', color: '#1d4fa8' },
   count: { slug: 'kac-parmak', category: 'zihin', color: '#0b7a5b' },

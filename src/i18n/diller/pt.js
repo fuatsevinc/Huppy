@@ -70,6 +70,7 @@ export default {
       count: 'Conte os objetos e toque nesse número de dedos',
       circuit: 'Toque em um fio para girar e acenda a lâmpada',
       differ: 'Toque no lugar que está diferente',
+      beam: 'A metade esquerda move o submarino da esquerda, a direita move o outro',
       simon: 'Toque nas cores na mesma ordem',
       rps: 'Toque em pedra, papel ou tesoura',
       beat: 'Toque no anel quando a bola chegar',
@@ -100,6 +101,7 @@ export default {
     songs: { jingle: 'Jingle Bells', nese: 'Ode à Alegria', yildiz: 'Brilha, brilha, estrelinha', saints: 'When the Saints', elise: 'Für Elise', turk: 'Marcha turca', cancan: 'Cancã', jacques: 'Frère Jacques' },
     alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
     versions: {
+      beam: { minik: 'Pequenos: 4–5 anos', kolay: 'Fácil: a partir de 6', zor: 'Difícil', robot: 'Com o robô' },
       differ: { kolay: 'Fácil: 6–7 anos', orta: 'Médio: a partir de 8', zor: 'Difícil', ayna: 'Espelho' },
       circuit: { kolay: 'Fácil: 6–8 anos', orta: 'Médio: a partir de 9', zor: 'Difícil', usta: 'Especialista' },
       count: { bes: 'De 1 a 5: 3–4 anos', on: 'De 1 a 10: 5–6 anos', topla: 'Somar', cikar: 'Subtrair' },
@@ -334,6 +336,12 @@ export default {
       about: 'As duas imagens parecem iguais, mas alguma coisa sumiu, mudou de cor ou de tamanho. Ache todas as diferenças no jardim, no fundo do mar, no espaço e na cidade. As imagens são montadas de novo a cada partida, então as diferenças sempre mudam. Na versão espelho, a segunda imagem fica invertida.',
       steps: ['Escolha a versão que combina com você.', 'Compare as duas imagens.', 'Quando vir uma diferença, mantenha o dedo sobre ela por um instante. Sem câmera, basta tocar. Vale em qualquer uma das imagens.', 'Quando achar todas, vem a próxima imagem. São quatro.'],
       tips: ['Olhe da esquerda para a direita, fileira por fileira.', 'Conte as janelas, as maçãs e as pétalas.', 'Se travar, o ponto de interrogação mostra uma diferença, mas aquela imagem vale um pouco menos.', 'Apontar sem pensar também tira pontos, então olhe bem antes.'],
+    },
+    beam: {
+      name: 'Passe a luz', how: 'Suba e desça dois submarinos e mande o anel de luz para o outro lado',
+      about: 'O mar está escuro e os dois submarinos têm um único anel de luz. Mande o anel para o outro lado, faça ele passar pela estrela e pegue. A cada vez que você pega, o mar fica mais claro e aparecem peixes. Jogue com alguém ao seu lado, por conta própria com as duas mãos ou com o robô. Ninguém perde, vocês são do mesmo time.',
+      steps: ['Escolha a versão que combina com você.', 'Um dedo na metade esquerda da tela move o submarino da esquerda, e um dedo na metade direita move o da direita. Com o robô, só o da esquerda é seu.', 'O anel parte sem ajuda. Os pontos mostram o caminho.', 'Leve o outro submarino até o fim do caminho e pegue o anel. São dezesseis passes.'],
+      tips: ['Mova antes de o anel partir, para os pontos passarem pela estrela.', 'Em dupla, uma pessoa fica à esquerda e a outra à direita.', 'Se o anel bater em uma água-viva, ele apaga. Fique longe dela.', 'No teclado, W e S movem o da esquerda, e as setas para cima e para baixo, o da direita.'],
     },
     simon: {
       name: 'Memória das cores', how: 'Repita as cores na mesma ordem',
