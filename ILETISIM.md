@@ -1429,3 +1429,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Dal: `claude/project-thread-0106dt`. Dosyalar: `src/engine/sling.js`, `tests/games.test.mjs`.
 - **Testler:** `npm test` 330, derleme, tarayıcı testi geçti. Reklam testi yerelde çalıştırılmadı. Gerçek telefonda denenmedi.
 - **Rapor:** Robot sapanında sapan sağa alındı, geri çekilen el artık ekranın kenarına dayanmıyor.
+
+### 2026-12-23 | Claude (site konuşması) | HUP-144 | Yayında | Robot sapanı: sapan sağa alındı | PR 70
+
+- Canlı dalın ucu abc6d40. GitHub testi yeşil. Gerçek telefonda denenmedi.
+- **Rapor:** Robot sapanı oyununda sapan sağa alındı, geri çekilen el artık ekrandan taşmıyor.
