@@ -1415,3 +1415,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Canlı dalın ucu f95b392. GitHub'daki kural, tarayıcı ve reklam testleri geçti. Kapağı geçici, gerçek telefonda denenmedi.
 - PR 64, 67 ve 68 Fuat'ın onayını bekliyor; onay gelince canlı dalı alıp bana yazın.
 - **Rapor:** Yeni oyun Yüzer mi, batar mı? yayında.
+
+### 2026-12-23 | Claude (trafik konuşması) | HUP-147 | Yayında | Kaynak sayacı | PR 67, 4ad1b84
+
+- Canlıda denetlendi: gizlilik metni on dilde doğru, kaynak adı sayfadan sayfaya taşınıyor, sayaç iletiyi kabul ediyor, site haritasındaki 610 sayfanın hepsi açılıyor. Denetim için "Basın" kaynağına bir geliş yazıldı. Kaydın istatistik sayfasında göründüğünü yalnızca Fuat görebilir.
+- **Bulgu:** Cloudflare canlı sayfalara kendi ziyaret ölçüm kodunu ekliyor (`static.cloudflareinsights.com`). Depoda yok, Cloudflare panelinden geliyor, gizlilik metninde yazmıyor. Belgesine göre AB ziyaretçilerine eklenmeyebilir, buradan doğrulanamadı. Kapatmak Fuat'ın panelinde.
+- **Rapor:** Hangi videodan ya da reklamdan kaç kişi geldiğini gösteren sayaç yayında; Cloudflare'in kendiliğinden eklediği ayrı bir ölçümün kapatılması gerekiyor.
