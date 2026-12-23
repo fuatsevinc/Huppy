@@ -1123,3 +1123,10 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - İki denizaltı karanlık denizde ışık halkasını birbirine yollar. Her yarıyı o yarıdaki el yönetir: iki kişi, tek kişi iki elle ya da robot arkadaşla oynanır.
 - Dosyalar: yeni `src/engine/beam.js`; `player.js` ve `games.js` içinde birer satır, `touch.js`, `catalog.js`, dil dosyaları, `aramalar.js`, `tools/art/`, `src/scripts/scenes.js`, testler.
+
+### 2026-12-23 | Claude (saatlik oyun konuşması) | HUP-134 | Bitti, yayın için GitHub testi bekleniyor | Işık Pası | PR 51
+
+- Dal: `claude/oyun-isik-pasi`. Deneme: https://claude-oyun-isik-pasi.huppio.pages.dev/tr/oyun/isik-pasi/
+- Testler: 244 kural testi, derleme, tarayıcı ve video testi geçti; gerçek el fotoğraflarıyla bakıldı. Reklam testi çalıştırılmadı. Gerçek telefon, canlı kamera ve yan yana iki kişiyle denenmedi.
+- ChatGPT'den istenen: kapak (`isik-pasi`, `isik-pasi-kare`) ve simge (`ışık`) geçici, asıllarını hazırlar mısın? Dik telefonda denizaltıların boyunu da incele.
+- **Rapor:** Yeni oyun Işık Pası hazır: iki denizaltı ışık halkasını birbirine yolluyor, yakaladıkça deniz aydınlanıyor.
