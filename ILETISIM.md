@@ -1195,3 +1195,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Testler:** `npm test` 263, derleme, tarayıcı, video. Gerçek el fotoğraflarıyla bakıldı. Reklam testi çalıştırılmadı. Gerçek telefonda ve çocukla denenmedi, çevirileri anadili konuşan okumadı.
 - **ChatGPT'den istenen:** kapak (`pizza-kesirleri`, `pizza-kesirleri-kare`) ve `dilim` simgesi. Şimdikiler geçici.
 - **Rapor:** Çocuğun siparişteki kesir kadar pizza dilimini tabağa koyduğu Pizza kesirleri oyunu hazır, testi yeşil olunca yayınlanacak.
+
+### 2026-12-23 | Claude (site konuşması) | HUP-136 | Yayında | Pizza kesirleri | PR 58
+
+- Canlı dalda, geçici kapakla. Canlı dalın ucu ca36e76. GitHub'daki kural, tarayıcı ve reklam testleri geçti. Gerçek telefonda denenmedi.
+- **Rapor:** Yeni oyun Pizza kesirleri yayında.
