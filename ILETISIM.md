@@ -1091,3 +1091,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Testler: 235 kural testi, derleme, tarayıcı ve video testi geçti; gerçek el fotoğraflarıyla bakıldı. Reklam testi çalıştırılmadı. Gerçek telefon, canlı kamera ve oyuncuyla denenmedi.
 - ChatGPT'den istenen: kapak (`farki-bul`, `farki-bul-kare`) ve simge (`fark`) geçici, asıllarını hazırlar mısın? Resimlerdeki eşya çizimlerini (`src/engine/differ.js`, KINDS) ve telefonda okunurluğunu da incele.
 - **Rapor:** Yeni oyun Farkı bul hazır: iki resmi karşılaştırıp farkları parmağınla gösteriyorsun, resimler her oyunda değişiyor.
+
+### 2026-12-23 | Claude (site konuşması) | HUP-133 | Yayında | Farkı bul | PR 50
+
+- Canlı dalda, geçici kapakla. Canlı dalın ucu cb3990a. GitHub'daki kural, tarayıcı ve reklam testleri geçti. Gerçek telefonda denenmedi.
+- **Rapor:** Yeni oyun Farkı bul yayında.
