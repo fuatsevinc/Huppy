@@ -44,7 +44,7 @@ Object.assign(Game.prototype, {
     if (bot) this.beamBot(L);
     for (const [k, s] of L.sub.entries()) { const v = (bot && k ? .62 : 2.2) * dt, d = (s.to - s.y) * (1 - Math.exp(-dt * 12)), was = s.y; s.y += clamp(d, -v, v); s.v += ((s.y - was) / dt - s.v) * .15; s.glow = Math.max(0, s.glow - dt); }
     if (L.end) { L.end += dt; if (L.end > 2.4) this.finish(); return; }
-    if (L.phase === 'hold') { if (L.t >= R.hold) { L.phase = 'fly'; L.t = 0; L.u = 0; L.y0 = L.y = L.sub[L.from].y; this.say('pop', .5); } return; }
+    if (L.phase === 'hold') { if (L.t >= R.hold && !(bot && L.from && L.t < 9 && this.beamBlocked())) { L.phase = 'fly'; L.t = 0; L.u = 0; L.y0 = L.y = L.sub[L.from].y; this.say('pop', .5); } return; }
     if (L.phase === 'lost') { L.u += dt * .12; L.y += dt * (L.hit ? .25 : .05); if (L.t > 1.1) this.beamNext(false); return; }
     L.u = Math.min(1, L.t / R.fly); L.y = path(L.cur, L.y0, L.u); const to = L.sub[1 - L.from];
     // Miniklerde halka yolun sonunda denizaltıya kendi yanaşır, hiç kaçmaz.
@@ -57,6 +57,11 @@ Object.assign(Game.prototype, {
     }
   },
   beamNext(ok) { const L = this.beam_; L.done.push(ok); L.from = 1 - L.from; L.i++; L.hit = false; if (L.i >= THROWS) { L.end = .001; L.phase = 'hold'; this.confetti(); this.say('star'); return; } this.beamDeal(); },
+  // Halka şimdi yollansa denizanasına çarpar mı? Robot, yol açılana kadar bekler.
+  beamBlocked() {
+    const L = this.beam_, P = this.beamPlace(), y0 = L.sub[L.from].y, w = Math.abs(P.ring[1] - P.ring[0]), { fly } = RULES[this.mode.id];
+    for (let i = 0; i <= 60; i++) { const u = i / 60, y = path(L.cur, y0, u); if (L.jelly.some(j => Math.hypot((u - j.u) * w, (y - jellyAt(j, this.clock + u * fly)) * P.h) < P.s * .85)) return true; } return false;
+  },
   // Robot arkadaş: yakalarken halkanın varacağı yere gider, yollarken yıldızı hedefler. Biraz geç başlar ve yavaştır.
   beamBot(L) { const s = L.sub[1]; if (L.end) return; if (L.from === 1) { if (L.phase === 'hold' && L.t > L.wait) s.to = clamp(L.star.from + L.aim, 0, 1); } else if (L.phase === 'fly' && L.t > L.wait) s.to = path(L.cur, L.y0, 1); },
 
