@@ -21,7 +21,7 @@ const SOCIAL = [['Instagram', 'https://www.instagram.com/'], ['TikTok', 'https:/
   <div id="cursor" hidden></div>
   <div id="fault" role="alertdialog" aria-labelledby="ftitle" aria-describedby="fnote" hidden><div><h2 id="ftitle"></h2><p id="fnote"></p><button id="fix"></button><button id="fother"></button></div></div>
   <div id="done" hidden><video id="play" playsinline controls loop></video><div><button id="share">{t.share}</button><button id="save">{t.save}</button><button id="again">{t.back}</button><button id="adult">{t.adult}</button>
-    <form id="gate" hidden><label for="gnum" id="gask"></label><input id="gnum" type="text" inputmode="numeric" maxlength="3" autocomplete="off" required><button>{t.adultOk}</button></form>
+    <form id="gate" hidden><label for="gnum"><span id="gask">{t.adultAsk}</span><b id="gsum"></b></label><input id="gnum" type="text" inputmode="numeric" maxlength="3" autocomplete="off" required><button>{t.adultOk}</button><p id="gmsg" role="alert"></p><button type="button" id="gback">{t.gateBack}</button></form>
     <nav id="social" aria-label={t.social}><span>{t.upload}</span>{SOCIAL.map(([name, url]) => <a href={url} target="_blank" rel="noopener noreferrer">{name}</a>)}</nav><p id="smsg" role="status"></p></div></div>
 </div>
 <Texts />
@@ -60,13 +60,17 @@ const SOCIAL = [['Instagram', 'https://www.instagram.com/'], ['TikTok', 'https:/
 #again2{position:absolute;left:0;right:0;bottom:118px;display:flex;flex-wrap:wrap;justify-content:center;gap:14px}#cam #again2 button{min-height:64px;border-radius:32px;font-size:18px}#cam #replay{background:var(--sun)}
 #cursor{position:fixed;left:-13px;top:-13px;width:26px;height:26px;border-radius:50%;background:var(--sun);border:3px solid #fff;pointer-events:none;z-index:12}
 #src{position:absolute;width:2px;height:2px;opacity:.01;pointer-events:none}
-#done{z-index:13;grid-template-rows:minmax(0,1fr) auto;padding:14px;gap:12px}
-#done video{max-width:100%;max-height:100%;height:100%;border-radius:16px;background:#000;object-fit:contain}
-#done div{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}#done p{flex:1 0 100%;text-align:center;min-height:1.5em;font-size:15px}
+/* Yükseklik yüzdeyle verilmez: Safari videoyu satırından büyük çizip kaydetme düğmelerinin üstünü örtüyordu. */
+#done{z-index:13;display:flex;flex-direction:column;overflow:auto;gap:12px;padding:max(14px,env(safe-area-inset-top)) 14px max(14px,env(safe-area-inset-bottom))}
+#done video{flex:1 1 0;min-height:140px;width:100%;border-radius:16px;background:#000;object-fit:contain}#done>div{flex:none}
+/* Soru açıkken video gizlenir ve soru yukarıda durur, telefonun klavyesi örtmesin. */
+#done.soru>:is(video,div)>:not(#gate),#done.soru>video{display:none}
+#done div{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}#done p{flex:1 0 100%;margin:0;text-align:center;min-height:1.5em;font-size:15px}
 .reklam-ornek{position:fixed;inset:0;z-index:14;background:#fff;color:var(--ink);display:grid;place-content:center;justify-items:center;gap:24px;padding:24px;text-align:center;font-size:22px;font-weight:600}#cam .reklam-ornek button{background:var(--sun)}
 #cam #share{background:var(--sun)}#share[hidden]+#save{background:var(--sun)!important}
 #social{flex:1 0 100%;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;font-size:15px}#social a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:22px;background:#2c2640;color:#fff;font-weight:600;text-decoration:none}#social a:focus-visible{outline:4px solid #fff;outline-offset:3px}
-#cam #again,#cam #adult{background:#2c2640;color:#fff}
-#gate{flex:1 0 100%;display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center;font-size:17px;font-weight:600}#gate input{width:96px;min-height:48px;border:0;border-radius:24px;text-align:center;font:600 20px/1 Rubik,system-ui,sans-serif;color:var(--ink);background:#fff}#gate input:focus-visible{outline:4px solid var(--sun);outline-offset:3px}
+#cam #again,#cam #adult,#cam #gback{background:#2c2640;color:#fff}
+#gate label{flex:1 0 100%;display:grid;gap:10px;text-align:center}#gsum{font-size:40px;line-height:1.2}#gate #gmsg{font-size:17px;color:var(--sun)}#cam #gate button:not(#gback){background:var(--sun)}
+#gate{flex:1 0 100%;padding-top:12px;display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center;font-size:17px;font-weight:600}#gate input{width:96px;min-height:48px;border:0;border-radius:24px;text-align:center;font:600 20px/1 Rubik,system-ui,sans-serif;color:var(--ink);background:#fff}#gate input:focus-visible{outline:4px solid var(--sun);outline-offset:3px}
 #fault{position:fixed;inset:0;z-index:12;display:grid;place-items:center;align-content:safe center;overflow:auto;padding:20px;background:#0d0a16f5;text-align:center}#fault>div{display:grid;gap:14px;max-width:460px;justify-items:center}#fault h2{margin:0;font-size:28px}#fault p{margin:0 0 8px;font-size:17px;line-height:1.45}#cam #fix{background:var(--sun);min-height:60px;border-radius:30px;font-size:19px}#cam #fix:disabled{opacity:.55}#cam #fother{background:#2c2640;color:#fff}
 </style>
