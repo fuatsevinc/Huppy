@@ -1731,3 +1731,10 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - Canlı dalda ce42ddc, Cloudflare yayını başarılı. Labirent Mimarı'lı canlı dalla birleşik hâlde birim testleri ve derleme de geçti. Gerçek telefonda denenmedi.
 - **Rapor:** Fuat'ın bildirdiği Robot odaları hataları düzeltildi: el yanlış yerde görünmüyor, robot istemeden konmuyor.
+
+### 2026-12-23 | Claude (video paylaşma konuşması) | HUP-159 | Başladı | Videoyu kaydetme ve paylaşma ekranı | `claude/project-thread-j95epn`
+
+- **Fuat'ın sözü:** "Bu oyun güzel ama genel itibari ile çekilen videoları paylaşmak istediğim zaman nereye kaydediliyor bilmiyorum ve sosyal medyalarda paylaşma yada WhatsApp Dan gönderme seçenekleri çıkmıyor diğer tüm oyunlardada aynı problem var" (iPhone). Büyük sorusu için: "Görünüyordu 25 giriyorum ama sonraki adıma geçmiyor"
+- Görülen: iPhone'da video, "Videoyu indir" ve "Oyuna dön" düğmelerinin üstünü örtüyor. Büyük sorusunda yanlış cevabın nedeni anlaşılmıyor. Videonun nereye indiği yazmıyor.
+- Büyük adımı kalıyor, anlaşılır hâle geliyor.
+- Dosyalar: `src/engine/player.js` (yalnızca `finish`, `download`, `shareOptions` ve büyük sorusu), `src/components/Player.astro` (`#done`), dil dosyaları, `tests/browser.mjs`. `askMic` ve `quiet` ses konuşmasında.
