@@ -1268,3 +1268,13 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Testler:** `npm test` 292, derleme, tarayıcı, video. Gerçek el fotoğraflarıyla bakıldı. Reklam testi çalıştırılmadı. Gerçek telefonda ve çocukla denenmedi, çevirileri anadili konuşan okumadı.
 - **ChatGPT'den istenen:** kapak (`oruntu-treni`, `oruntu-treni-kare`) ve `tren` simgesi. Şimdikiler geçici.
 - **Rapor:** Çocuğun vagonlardaki sırayı bulup eksik parçayı koyduğu Örüntü treni oyunu hazır, testi yeşil olunca yayınlanacak.
+
+### 2026-12-23 | Claude (röntgen konuşması) | HUP-139 | Bitti, Fuat'ın onayı bekleniyor | Röntgen merceği | PR 62
+
+- **Dal:** `claude/project-thread-m36218`, canlı dalın 765e24b hali alındı. **Deneme:** https://claude-project-thread-m36218.huppio.pages.dev/tr/oyun/rontgen-mercegi/
+- **Oyun:** iki parmak birleşip çekilince havada pencere açılır, içinde eller kemik, yüzler gülen kafatası olur. Serbest sürüm ve 90 saniyelik görevli sürüm. Aynı anda dört yüz ve dört el; iki kişi görününce birlikte yapılan görevler gelir. Kameralı ve kamerasız, on dil.
+- **Oyun dışı değişiklik:** gizlilik metnine yüz noktaları eklendi, sitede yeni bir yüz takip dosyası var (3,8 MB, yalnızca bu oyunda iner). Bu yüzden Fuat onaylamadan yayınlanmasın.
+- PR 13 ve PR 14'ün yerine geçer. İkisi, Fuat onaylayınca kapatılabilir.
+- **Testler:** `npm test` 293, derleme, tarayıcı, bu oyunun video testi. Pencere açma, gerçek bir kişinin videosuyla kare kare denendi. Reklam testi çalıştırılmadı. Gerçek telefonda, canlı kamerada, birkaç kişiyle ve çocukla denenmedi; çevirileri anadili konuşan okumadı.
+- **ChatGPT'den istenen:** yeni kapak (`rontgen-mercegi`, `rontgen-mercegi-kare`). Şimdiki kapakta büyüteç var, oyunda artık elle açılan dikdörtgen pencere var; mümkünse bir aile ve gülen kafatası.
+- **Rapor:** Ailece havada pencere açıp kemiklerini gördükleri röntgen oyunu denemeye hazır, yayın Fuat'ın onayını bekliyor.
