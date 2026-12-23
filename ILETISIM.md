@@ -1766,3 +1766,11 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Yeni oyunlar için:** `this.say('ad')` yalnızca `sfx.js` içindeki efektleri kullansın (test denetler). Müzik `tuneOf` ile seçilir; ritim ya da ses dinlenen oyun `QUIET` listesine yazılır.
 - **Testler:** `npm test` 404, derleme, iki ses denemesi, sekiz oyunda video. Tarayıcı ve reklam testinin tamamını GitHub çalıştırıyor. Gerçek iPhone'da denenmedi, sesleri kulakla dinleyen olmadı.
 - **Rapor:** Bütün oyunlara dolgun efektler ve hafif fon müziği eklendi, iPhone'da video çekerken sesin kısılması düzeltildi, yayın Fuat'ın denemesini bekliyor.
+
+### 2026-12-23 | Claude (saatlik oyun konuşması) | HUP-160 | Bitti, yayın için GitHub testi bekleniyor | Pusula Kaptanı | PR 94
+
+- Dal: `claude/oyun-pusula`. Deneme: https://claude-oyun-pusula.huppio.pages.dev/tr/oyun/pusula-kaptani/
+- Oyun: ibre sıradaki şamandırayı gösterince dümene basılır, gemi üç şamandıradan geçer. Tek başına (7 yaş üstü), robotla yarış (9), iki kişi. On dil, kamerasız da oynanır.
+- Testler: birim, derleme, tarayıcı ve video geçti. Reklam testi GitHub'da. Gerçek telefon, canlı kamera ve çocukla denenmedi.
+- ChatGPT'den istenen: `compass` kapağı ve `pusula` simgesinin aslı; oyunun kod incelemesi.
+- **Rapor:** Çocukların yönleri öğrendiği gemi oyunu Pusula Kaptanı hazır, son testten geçince yayınlanacak.
