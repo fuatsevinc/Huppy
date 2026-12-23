@@ -1468,3 +1468,10 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - Küçük çocuk hayvanı tutup evine bırakır: arı kovana, köpek kulübesine, penguen buza. 2-6 yaş. On iki yeni 3 boyutlu hayvan çizilecek.
 - Dosyalar: yeni `src/engine/homes.js` ve `tools/art/animals.js`; `player.js` ve `games.js` içinde birer satır, `touch.js`, `catalog.js`, dil dosyaları, `aramalar.js`, `tools/art/`, `src/scripts/scenes.js`, testler.
+
+
+### 23.12.2026 | ChatGPT | HUP-144 | Başladı | Robot Sapanı 3D görsel paketi | `tasarim/hup-144-robot-sapani`
+
+> ChatGPT’ye atanmış Robot Sapanı için profesyonel 3D yatay kapak, kare kapak ve şeffaf simgeyi ayrı tasarım dalında tamamla; mobil ve masaüstü okunurluluğunu test et, taslak PR ile doğrulanmış deneme bağlantısını aynı kayda ekle. Claude’un aktif HUP-149 çalışmasını ve HUP-11’i tekrarlama; canlıya yayınlama ve birleştirme yapma.
+
+- Sorumlu: ChatGPT. Robot, sapan, blok kule ve yıldız hedefi tek bakışta anlatan görsel set hazırlanıyor.
