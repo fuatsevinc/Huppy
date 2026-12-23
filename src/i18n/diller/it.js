@@ -72,6 +72,7 @@ export default {
       differ: 'Tocca il punto che è diverso',
       beam: 'La metà sinistra guida il sottomarino a sinistra, la destra quello a destra',
       scale: 'Trascina un peso sul piatto di destra',
+      pizza: 'Porta le fette nel piatto, poi tocca il campanello',
       simon: 'Tocca i colori nello stesso ordine',
       rps: 'Tocca sasso, carta o forbici',
       beat: 'Tocca l’anello quando arriva la pallina',
@@ -102,6 +103,7 @@ export default {
     songs: { jingle: 'Jingle Bells', nese: 'Inno alla gioia', yildiz: 'Brilla, brilla la stellina', saints: 'When the Saints', elise: 'Per Elisa', turk: 'Marcia turca', cancan: 'Can-can', jacques: 'Fra Martino' },
     alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
     versions: {
+      pizza: { kolay: 'Facile: da 7 anni', denk: 'Frazioni uguali', topla: 'Somma', karisik: 'Fette miste' },
       scale: { kolay: 'Facile: da 7 anni', gizli: 'Peso segreto', iki: 'Due piatti', zor: 'Difficile' },
       beam: { minik: 'Piccoli: 4–5 anni', kolay: 'Facile: da 6 anni', zor: 'Difficile', robot: 'Con il robot' },
       differ: { kolay: 'Facile: 6–7 anni', orta: 'Medio: da 8 anni', zor: 'Difficile', ayna: 'Specchio' },
@@ -350,6 +352,12 @@ export default {
       about: 'Sul piatto di sinistra c’è un giocattolo. Scegli i pesi giusti e mettili a destra finché la bilancia è in equilibrio. La bilancia mostra la differenza: più è grande, più il braccio si inclina. Con il peso segreto scopri quanto pesa il giocattolo pesandolo. Con due piatti devi mettere dei pesi anche accanto al giocattolo.',
       steps: ['Scegli la versione adatta a te.', 'Afferra un peso con le dita e apri la mano sopra il piatto. Senza fotocamera trascinalo, oppure tocca il peso e poi il piatto.', 'Guarda il segno al centro: maggiore, minore o uguale.', 'Quando i due lati sono uguali arriva il giocattolo successivo. Ce ne sono otto.'],
       tips: ['Prima fai la somma, poi metti i pesi: con meno mosse prendi più punti.', 'Troppo pesante? Togli un peso e lascialo sul vassoio.', 'Un peso accanto al giocattolo funziona come una sottrazione: 9 = 6 + 3.', 'Se non sai andare avanti, il punto interrogativo mostra dove va un peso, ma toglie punti.'],
+    },
+    pizza: {
+      name: 'Frazioni di pizza', how: 'Metti nel piatto la frazione dell’ordine',
+      about: 'Il robot ordina la pizza, ma scrive l’ordine con una frazione. Porta nel piatto quella quantità e suona il campanello. Nella versione facile vedi anche il disegno della frazione. Con le frazioni uguali ottieni metà da una pizza tagliata in quattro o in otto. Con la somma unisci due frazioni. Con le fette miste le fette hanno grandezze diverse.',
+      steps: ['Scegli la versione adatta a te.', 'Afferra una fetta con le dita e apri la mano sopra il piatto. Senza fotocamera trascinala o toccala una volta.', 'Quando il piatto è pronto, suona il campanello. Con la fotocamera tieni il dito un attimo sul campanello.', 'Se l’ordine è giusto arriva il successivo. Ce ne sono otto.'],
+      tips: ['Il numero in basso dice in quante parti uguali è divisa la pizza, quello in alto quante ne servono.', 'Prima pensa, poi suona: al primo tentativo prendi tre punti.', 'Troppa pizza? Togli una fetta dal piatto.', 'Se non sai andare avanti, il punto interrogativo mostra fin dove riempire il piatto, ma toglie punti.'],
     },
     simon: {
       name: 'Memoria dei colori', how: 'Ripeti i colori nello stesso ordine',

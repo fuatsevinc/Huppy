@@ -72,6 +72,7 @@ export default {
       differ: 'Tap the spot that is different',
       beam: 'The left half moves the left submarine, the right half the right one',
       scale: 'Drag a weight and drop it on the right pan',
+      pizza: 'Move slices to the plate, then tap the bell',
       simon: 'Tap the colors in the same order',
       rps: 'Tap rock, paper or scissors',
       beat: 'Tap the ring when the ball reaches it',
@@ -102,6 +103,7 @@ export default {
     songs: { jingle: 'Jingle Bells', nese: 'Ode to Joy', yildiz: 'Twinkle, Twinkle, Little Star', saints: 'When the Saints', elise: 'Für Elise', turk: 'Turkish March', cancan: 'Can-can', jacques: 'Frère Jacques' },
     alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
     versions: {
+      pizza: { kolay: 'Easy: 7 and up', denk: 'Equal fractions', topla: 'Adding', karisik: 'Mixed slices' },
       scale: { kolay: 'Easy: 7 and up', gizli: 'Secret weight', iki: 'Both pans', zor: 'Hard' },
       beam: { minik: 'Little ones: 4–5', kolay: 'Easy: 6 and up', zor: 'Hard', robot: 'With the robot' },
       differ: { kolay: 'Easy: ages 6–7', orta: 'Medium: 8 and up', zor: 'Hard', ayna: 'Mirror' },
@@ -350,6 +352,12 @@ export default {
       about: 'A toy sits on the left pan. Choose the right weights from the tray and put them on the right pan until the scale is level. The scale shows the difference: the bigger it is, the more the beam tips. With the secret weight you find out how heavy the toy is by weighing it. In the version with both pans you also have to put weights next to the toy.',
       steps: ['Choose the version that suits you.', 'Grab a weight with your fingers and open your hand above the pan. Without a camera, drag it, or tap the weight and then the pan.', 'Look at the sign in the middle: greater, less or equal.', 'When both sides are equal, the next toy appears. There are eight toys.'],
       tips: ['Add up first, then place: fewer moves give more points.', 'Too heavy? Take a weight off the pan and drop it on the tray.', 'With both pans, a weight next to the toy works like subtraction: 9 = 6 + 3.', 'If you are stuck, the question mark shows where a weight goes, but it costs points.'],
+    },
+    pizza: {
+      name: 'Pizza fractions', how: 'Put the fraction on the order onto the plate',
+      about: 'The robot orders pizza, but writes the order as a fraction. Move that much pizza to the plate and ring the bell. The easy version also shows a picture of the fraction. With equal fractions you make a half from a pizza cut into four or eight. With adding you join two fractions. With mixed slices every slice can be a different size.',
+      steps: ['Choose the version that suits you.', 'Grab a slice with your fingers and open your hand above the plate. Without a camera, drag it or tap the slice once.', 'When the plate is ready, ring the bell. With the camera, hold your finger over the bell for a moment.', 'If the order is right, the next one comes. There are eight orders.'],
+      tips: ['The bottom number says how many equal parts the pizza has, the top number says how many are wanted.', 'Think first, then ring: getting it right the first time gives three points.', 'Too much? Take a slice back off the plate.', 'If you are stuck, the question mark shows how far the plate should be filled, but it costs points.'],
     },
     simon: {
       name: 'Colour memory', how: 'Repeat the colours in the same order',

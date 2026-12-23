@@ -72,6 +72,7 @@ export default {
       differ: 'Toca el lugar que es diferente',
       beam: 'La mitad izquierda mueve el submarino izquierdo y la derecha, el derecho',
       scale: 'Arrastra una pesa al platillo derecho',
+      pizza: 'Lleva porciones al plato y luego toca el timbre',
       simon: 'Toca los colores en el mismo orden',
       rps: 'Toca piedra, papel o tijera',
       beat: 'Toca el aro cuando llegue la bola',
@@ -102,6 +103,7 @@ export default {
     songs: { jingle: 'Jingle Bells', nese: 'Himno de la alegría', yildiz: 'Estrellita', saints: 'When the Saints', elise: 'Para Elisa', turk: 'Marcha turca', cancan: 'Cancán', jacques: 'Frère Jacques' },
     alphabet: 'ABCDEFGHIJKLMNÑOPQRSTUVWXYZ',
     versions: {
+      pizza: { kolay: 'Fácil: desde 7 años', denk: 'Fracciones iguales', topla: 'Sumar', karisik: 'Porciones mezcladas' },
       scale: { kolay: 'Fácil: desde 7 años', gizli: 'Peso secreto', iki: 'Dos platillos', zor: 'Difícil' },
       beam: { minik: 'Peques: 4–5 años', kolay: 'Fácil: desde 6 años', zor: 'Difícil', robot: 'Con el robot' },
       differ: { kolay: 'Fácil: 6–7 años', orta: 'Medio: desde 8 años', zor: 'Difícil', ayna: 'Espejo' },
@@ -350,6 +352,12 @@ export default {
       about: 'En el platillo izquierdo hay un juguete. Elige las pesas correctas y ponlas en el derecho hasta equilibrar la balanza. La balanza muestra la diferencia: cuanto mayor es, más se inclina el brazo. Con el peso secreto descubres cuánto pesa el juguete pesándolo. Con dos platillos también hay que poner pesas junto al juguete.',
       steps: ['Elige la versión que mejor te vaya.', 'Agarra una pesa con los dedos y abre la mano sobre el platillo. Sin cámara, arrástrala, o toca la pesa y después el platillo.', 'Mira el signo del centro: mayor, menor o igual.', 'Cuando los dos lados son iguales llega el siguiente juguete. Hay ocho.'],
       tips: ['Primero suma y después coloca: con menos movimientos ganas más puntos.', '¿Pesa demasiado? Quita una pesa y déjala en la bandeja.', 'Una pesa junto al juguete funciona como una resta: 9 = 6 + 3.', 'Si te atascas, el signo de interrogación muestra dónde va una pesa, pero resta puntos.'],
+    },
+    pizza: {
+      name: 'Fracciones de pizza', how: 'Pon en el plato la fracción del pedido',
+      about: 'El robot pide pizza, pero escribe el pedido con una fracción. Lleva esa cantidad al plato y toca el timbre. La versión fácil también muestra un dibujo de la fracción. En fracciones iguales haces una mitad con una pizza cortada en cuatro u ocho. En sumar juntas dos fracciones. En porciones mezcladas hay porciones de distinto tamaño.',
+      steps: ['Elige la versión que mejor te vaya.', 'Agarra una porción con los dedos y abre la mano sobre el plato. Sin cámara, arrástrala o tócala una vez.', 'Cuando el plato esté listo, toca el timbre. Con la cámara, deja el dedo un momento sobre el timbre.', 'Si el pedido está bien, llega el siguiente. Hay ocho.'],
+      tips: ['El número de abajo dice en cuántas partes iguales está cortada la pizza y el de arriba cuántas quieren.', 'Piensa primero y toca después: acertar a la primera da tres puntos.', '¿Hay demasiado? Quita una porción del plato.', 'Si te atascas, el signo de interrogación muestra hasta dónde llenar el plato, pero resta puntos.'],
     },
     simon: {
       name: 'Memoria de colores', how: 'Repite los colores en el mismo orden',

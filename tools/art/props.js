@@ -97,6 +97,7 @@ export const PROPS = {
   küp: [() => at(G(box(104, 104, 104, 12, mat('#2f8bff')), at(box(82, 82, 4, 8, mat('#fff')), 0, 0, 54), at(text('B', 74, 0), 0, 2, 60), at(box(82, 82, 4, 8, mat('#ffcb2e')), 54, 0, 0, 0, Math.PI / 2), at(box(82, 82, 4, 8, mat('#ff5d7a')), 0, -54, 0, -Math.PI / 2)), 0, 0, 0, .42, -.55, 0)],
   gemi: [() => G(at(slab([[-74, 0], [74, 0], [48, 42], [-48, 42]], 34, 6, mat('#ff5a2a')), 0, 26, 0), at(slab([[-70, 0], [70, 0], [66, 9], [-66, 9]], 38, 4, mat('#fff')), 0, 26, 0), bar(V(-4, 24), V(-4, -72), 4.5, mat('#8a5a30')), at(slab([[0, 0], [0, 78], [56, 78]], 4, 3, mat('#fff')), 6, -64, 0), at(slab([[0, 0], [0, 60], [-44, 60]], 4, 3, mat('#3fc4ff')), -14, -48, 0), at(slab([[0, 0], [26, 8], [0, 16]], 3, 2, mat('#ffcb2e')), -2, -84, 0))],
   harf: [() => G(at(text('A', 150, 0), -8, 4, 40), at(ball(20, mat('#ffcb2e')), 52, 58, 90))],
+  dilim: [() => at(pizza([0, 1, 2, 3, 4], 6, 200, 1), 0, 2, 0, 0, 0, 0, .37)],
   terazi: [() => at(balance(.16, 1), 0, 4, 0, 0, 0, 0, .3)],
   ışık: [() => G(at(ring(66, 17, mat('#ffcb2e', { roughness: .2, clearcoat: 1, emissive: '#ffb000', emissiveIntensity: .35 })), 0, 0, 0, .1, .35), at(star(), 0, 2, 0, 0, 0, 0, .52))],
   fark: [() => at(magnifier('yıldız', '#ff3151'), -10, -12, 0, 0, 0, 0, .8)],
@@ -109,6 +110,16 @@ export const PROPS = {
 export function prop(name, scale = 1.6) { const [make, opt = {}] = PROPS[name]; return render(G(make()), 200, 200, { scale, cx: 0, cy: 0, flat: true, ...opt }); }
 // Aynı nesneyi kapak sahnesine koyar; eğik çizilenler sahnede de eğik durur.
 export { ring };
+// Pizza: list eldeki dilimler, n dilim sayısı. Yüzü öne bakar; out dilimleri ortadan dışa iter.
+export const pizza = (list, n, R = 200, out = 0) => {
+  const w = TAU / n, crust = mat('#d08a3e', { roughness: .7 }), cheese = mat('#ffcf4d', { roughness: .45, clearcoat: .4 }), sauce = mat('#d63a1e', { roughness: .5 }), meat = mat('#c4301c', { roughness: .45, clearcoat: .3 }), leaf = mat('#3f8d2c', { roughness: .5 });
+  const wedge = (r, d, m, z) => { const s = new THREE.Shape(); s.moveTo(0, 0); s.lineTo(Math.cos(-w / 2 + .012) * r, Math.sin(-w / 2 + .012) * r); s.absarc(0, 0, r, -w / 2 + .012, w / 2 - .012, false); s.closePath(); const o = new THREE.Mesh(new THREE.ExtrudeGeometry(s, { depth: d, bevelEnabled: true, bevelSize: 2, bevelThickness: 3, bevelSegments: 3, curveSegments: 40 }), m); o.position.z = z; o.castShadow = o.receiveShadow = true; return o; };
+  return G(...list.map(i => {
+    const a = (i + .5) * w - TAU / 4, g = G(wedge(R, 16, crust, 0), wedge(R * .88, 6, sauce, 14), wedge(R * .84, 8, cheese, 16)), arc = Array.from({ length: 13 }, (_, k) => { const b = (-w / 2 + .03) + (w - .06) * k / 12; return V(Math.cos(b) * R * .95, Math.sin(b) * R * .95, 20); });
+    g.add(tube(arc, R * .07, crust)); for (const [r, b, s] of [[.62, -.22, .1], [.66, .24, .1], [.36, 0, .08]]) { const o = at(ball(R * s, meat), Math.cos(b * w) * R * r, Math.sin(b * w) * R * r, 25); o.scale.z = .25; g.add(o); } for (const [r, b] of [[.5, .02], [.76, .02]]) { const o = at(ball(R * .04, leaf), Math.cos(b * w) * R * r, Math.sin(b * w) * R * r, 27); o.scale.z = .5; g.add(o); }
+    const p = at(g, Math.cos(a) * out * R * .05, Math.sin(a) * out * R * .05, 0); p.rotation.z = a; return p;
+  }));
+};
 // Terazi: ortada ayak, iki yanda asılı kefe. a: kolun eğimi. load: kefeler dolu.
 export const block = (n, c) => G(at(box(70, 64, 56, 10, mat(c, { roughness: .25, clearcoat: 1 })), 0, 10, 0), at(ring(17, 6, mat('#d8d4ea', { metalness: .6, roughness: .3 })), 0, -36, 0), at(text(n, 52, 0), 0, 12, 32));
 export const balance = (a = 0, load = 0) => {
