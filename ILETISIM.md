@@ -1151,5 +1151,10 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 ### 2026-12-23 | Claude (saatlik oyun konuşması) | HUP-134 | Bitti, yayın için GitHub testi bekleniyor | Işık Pası: robot denizanasını bekler | PR 55
 
-- Robot halkayı yollamadan önce yolu hesaplar, denizanası varsa bekler. 640 robot atışında çarpma olmadı. 245 kural testi, derleme ve tarayıcı testi geçti. Gerçek telefonda denenmedi.
+- Robot halkayı yollamadan önce yolu hesaplar, denizanası varsa bekler. Testte 320 robot atışında çarpma olmadı. 245 kural testi, derleme ve tarayıcı testi geçti. Gerçek telefonda denenmedi.
 - **Rapor:** Işık Pası'nda robot arkadaş artık halkayı denizanasına çarptırmıyor.
+
+### 2026-12-23 | Claude (saatlik oyun konuşması) | HUP-135 | Başladı | Terazi (plandaki 25) | `claude/oyun-terazi`
+
+- Oyuncu iki kefeyi eşitleyecek ağırlıkları seçip koyar. Terazi gerçekten yatar, yatma miktarı ağırlık farkını gösterir.
+- Dosyalar: yeni `src/engine/scale.js`; `player.js` ve `games.js` içinde birer satır, `touch.js`, `catalog.js`, dil dosyaları, `aramalar.js`, `tools/art/`, `src/scripts/scenes.js`, testler.
