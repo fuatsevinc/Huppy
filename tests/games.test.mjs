@@ -17,6 +17,7 @@ import { drawFront } from '../src/engine/hand.js';
 import { apart, newCount } from '../src/engine/count.js';
 import { jellyAt, makeThrow, path, RULES as BEAM, THROWS } from '../src/engine/beam.js';
 import { flow, wrong } from '../src/engine/circuit.js';
+import { fewest, newOrder } from '../src/engine/pizza.js';
 import { newLoad, RULES as SCALE, solve as weigh } from '../src/engine/scale.js';
 import { KINDS, light, makeScene, PH, PW, RULES as DIFFER, THEMES } from '../src/engine/differ.js';
 import { blocked, makeBoard, solve } from '../src/engine/rooms.js';
@@ -734,4 +735,51 @@ test('terazi: kamerada tutulan ağırlık el açılınca kefeye bırakılır; ek
   const pose = (p, shut) => { h.l = Array.from({ length: 21 }, (_, i) => ({ x: p.x + (shut ? 0 : (i % 4 - 1.5) * 40), y: p.y + (i === 0 ? 100 : shut ? 40 : i >= 8 ? -80 : 0) })); if (shut) { h.l[4] = { x: p.x, y: p.y }; h.l[8] = { x: p.x, y: p.y }; } }, go = n => { for (let i = 0; i < n; i++) g.update(1 / 60, [h]); };
   pose({ x: 100, y: 100 }, false); g.wait = 0; go(70); const S = g.scale_, w = S.things[S.solution.indexOf(1)], from = { x: w.x, y: w.y }; pose(from, false); go(4); pose(from, true); go(6); assert.ok(g.carried(w));
   const to = panAt(g, 1); for (let i = 1; i <= 20; i++) { pose({ x: from.x + (to.x - from.x) * i / 20, y: from.y + (to.y - from.y) * i / 20 }, true); go(1); } go(10); pose(to, false); go(20); assert.equal(w.side, 1); assert.equal(g.turned(390, 844).scale_, S);
+});
+
+// --- Pizza kesirleri ---
+const PIZZA = ['kolay', 'denk', 'topla', 'karisik'], cook = (mode, W = 1280, H = 720) => { const g = new Game('pizza', W, H, null, { touch: true, mode }), t = new Touch(), step = (n = 1) => { for (let i = 0; i < n && !g.over; i++) g.update(1 / 60, t.hands(g, 1 / 60)); }; g.wait = 0; step(90); return { g, t, step }; };
+const chooseSlices = S => { let best = null; const go = (i, sum, list) => { if (sum === S.target && (!best || list.length < best.length)) best = list; if (sum >= S.target || i === S.things.length) return; go(i + 1, sum + S.things[i].n, [...list, S.things[i]]); go(i + 1, sum, list); }; go(0, 0, []); return best; };
+const dragSlice = (s, a, to) => { const { g, t, step } = s, from = { x: a.x, y: a.y }; t.press(1, from.x, from.y); step(2); for (let i = 1; i <= 10; i++) { t.move(1, from.x + (to.x - from.x) * i / 10, from.y + (to.y - from.y) * i / 10); step(); } step(8); assert.ok(g.carried(a)); t.release(1); step(40); };
+const ringBell = s => { const b = s.g.pizzaPlace().bell; s.step(40); tap(s, b.x, b.y); s.step(2); };
+
+test('pizza: her sipariş dilimlerle tam karşılanır, sürümler farklı şey ister', () => {
+  for (const mode of PIZZA) for (let i = 0; i < 400; i++) {
+    const q = newOrder(mode, i % 8), n = fewest(q.target, q.cuts); assert.equal(q.cuts.reduce((a, b) => a + b), 24); assert.ok(Number.isFinite(n) && n >= 1 && q.target > 0 && q.target < 24, JSON.stringify(q)); assert.equal(q.parts.reduce((s, [a, b]) => s + a / b, 0).toFixed(6), (q.target / 24).toFixed(6));
+    if (mode === 'kolay') assert.equal(q.cuts.length, q.parts[0][1]); if (mode === 'denk') assert.notEqual(q.cuts.length, q.parts[0][1]); if (mode === 'topla') assert.equal(q.parts.length, 2); if (mode === 'karisik') assert.ok(new Set(q.cuts).size > 1 && n >= 2);
+  }
+});
+
+test('pizza: sürükleyerek sekiz sipariş hazırlanır, tam puan ve üç yıldız', () => {
+  for (const mode of PIZZA) for (const [W, H] of [[1280, 720], [640, 1280], [720, 960]]) {
+    const s = cook(mode, W, H), { g, step } = s;
+    for (let k = 0; k < 8; k++) { const S = g.pizza_; assert.equal(S.k, k, `${mode} ${W}x${H}`); for (const o of chooseSlices(S)) dragSlice(s, o, g.pizzaPlace().plate); assert.equal(g.pizzaSum(), S.target, `${mode} ${W}x${H} ${k}`); ringBell(s); assert.ok(S.won); step(60 * 4); }
+    assert.ok(g.over); assert.equal(g.score, 24); assert.equal(g.stars.filter(v => g.score >= v).length, 3);
+  }
+});
+
+test('pizza: dilime dokunmak onu karşıya geçirir, ikinci dokunuş geri alır', () => {
+  const s = cook('denk'), { g, step } = s, S = g.pizza_, o = S.things[0]; tap(s, o.x, o.y); step(50); assert.equal(o.on, true); assert.equal(g.pizzaSum(), o.n); tap(s, o.x, o.y); step(50); assert.equal(o.on, false); assert.equal(g.pizzaSum(), 0);
+  for (const q of chooseSlices(S)) { tap(s, q.x, q.y); step(50); } ringBell(s); assert.ok(S.won); assert.equal(g.score, 3);
+});
+
+test('pizza: boş tabakta zil sayılmaz, yanlış sipariş puanı düşürür, ipucu bir puan bırakır', () => {
+  let s = cook('kolay'), S = s.g.pizza_; ringBell(s); assert.equal(S.wrong, 0); Object.assign(S, { target: 24 }); tap(s, S.things[0].x, S.things[0].y); s.step(50); ringBell(s); assert.equal(S.wrong, 1); assert.ok(S.show > 0 && !S.won); for (const o of S.things) if (!o.on) { tap(s, o.x, o.y); s.step(50); } ringBell(s); assert.ok(S.won); assert.equal(s.g.score, 2);
+  s = cook('karisik'); S = s.g.pizza_; const h = s.g.pizzaPlace().hint; tap(s, h.x, h.y); s.step(2); assert.equal(S.hints, 1); for (const o of chooseSlices(S)) { tap(s, o.x, o.y); s.step(50); } ringBell(s); assert.equal(s.g.score, 1);
+});
+
+test('pizza: tabak, pizza, fiş, zil ve düğme birbirine binmez, ekrana sığar', () => {
+  const far = (a, b, d, m) => assert.ok(Math.hypot(a.x - b.x, a.y - b.y) > d, m);
+  for (const [W, H] of [[1280, 720], [1280, 640], [1280, 590], [640, 1280], [720, 1280], [720, 960], [960, 720]]) {
+    const g = new Game('pizza', W, H, null, { touch: true, mode: 'denk' }), P = g.pizzaPlace(), m = `${W}x${H}`; for (const c of [{ ...P.pie, r: P.R * 1.12 }, { ...P.plate, r: P.R * 1.13 }, P.bell, P.hint]) assert.ok(c.x - c.r >= 0 && c.x + c.r <= W && c.y - c.r > 0 && c.y + c.r <= H, `${m} ${JSON.stringify(c)}`);
+    far(P.pie, P.plate, P.R * 2.05, m); far(P.bell, P.plate, P.R * 1.13 + P.bell.r, m); far(P.bell, P.pie, P.R * 1.12 + P.bell.r, m); far(P.bell, P.hint, P.bell.r + P.hint.r, m); far(P.hint, P.plate, P.R * 1.13 + P.hint.r, m); far(P.hint, P.pie, P.R * 1.12 + P.hint.r, m); assert.ok(P.ticket.y + P.ticket.s * .55 < Math.min(P.pie.y, P.plate.y) - P.R, m); assert.ok(P.ticket.x + P.ticket.s * .9 < P.bell.x - P.bell.r || P.bell.y - P.bell.r > P.ticket.y + P.ticket.s * .55, m);
+  }
+});
+
+test('pizza: kamerada dilim tutulup tabağa bırakılır, zil üstünde beklemek siparişi verir', () => {
+  const g = new Game('pizza', 1280, 720, null, { mode: 'kolay' }), h = { hs: 90, l: [] };
+  const pose = (p, shut) => { h.l = Array.from({ length: 21 }, (_, i) => ({ x: p.x + (shut ? 0 : (i % 4 - 1.5) * 40), y: p.y + (i === 0 ? 100 : shut ? 40 : i >= 8 ? -80 : 0) })); h.l[8] = { x: p.x, y: p.y }; h.l[4] = shut ? { x: p.x, y: p.y } : { x: p.x - 90, y: p.y + 40 }; }, go = n => { for (let i = 0; i < n; i++) g.update(1 / 60, [h]); };
+  pose({ x: 60, y: 60 }, false); g.wait = 0; go(90); const S = g.pizza_, P = g.pizzaPlace();
+  for (const o of chooseSlices(S)) { pose({ x: 60, y: 60 }, false); go(40); const from = { x: o.x, y: o.y }; pose(from, false); go(3); pose(from, true); go(6); assert.ok(g.carried(o)); for (let i = 1; i <= 20; i++) { pose({ x: from.x + (P.plate.x - from.x) * i / 20, y: from.y + (P.plate.y - from.y) * i / 20 }, true); go(1); } go(8); pose(P.plate, false); go(12); assert.equal(o.on, true); }
+  pose(P.bell, false); go(70); assert.ok(S.won); assert.equal(g.score, 3); assert.equal(g.turned(390, 844).pizza_, S);
 });

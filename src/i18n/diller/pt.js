@@ -72,6 +72,7 @@ export default {
       differ: 'Toque no lugar que está diferente',
       beam: 'A metade esquerda move o submarino da esquerda, a direita move o outro',
       scale: 'Arraste um peso para o prato da direita',
+      pizza: 'Leve fatias para o prato e depois toque a campainha',
       simon: 'Toque nas cores na mesma ordem',
       rps: 'Toque em pedra, papel ou tesoura',
       beat: 'Toque no anel quando a bola chegar',
@@ -102,6 +103,7 @@ export default {
     songs: { jingle: 'Jingle Bells', nese: 'Ode à Alegria', yildiz: 'Brilha, brilha, estrelinha', saints: 'When the Saints', elise: 'Für Elise', turk: 'Marcha turca', cancan: 'Cancã', jacques: 'Frère Jacques' },
     alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
     versions: {
+      pizza: { kolay: 'Fácil: a partir de 7', denk: 'Frações iguais', topla: 'Somar', karisik: 'Fatias misturadas' },
       scale: { kolay: 'Fácil: a partir de 7', gizli: 'Peso secreto', iki: 'Dois pratos', zor: 'Difícil' },
       beam: { minik: 'Pequenos: 4–5 anos', kolay: 'Fácil: a partir de 6', zor: 'Difícil', robot: 'Com o robô' },
       differ: { kolay: 'Fácil: 6–7 anos', orta: 'Médio: a partir de 8', zor: 'Difícil', ayna: 'Espelho' },
@@ -350,6 +352,12 @@ export default {
       about: 'No prato da esquerda há um brinquedo. Escolha os pesos certos e coloque no prato da direita até a balança ficar equilibrada. Ela mostra a diferença: quanto maior, mais o braço se inclina. No peso secreto, você descobre quanto o brinquedo pesa. Com dois pratos, também é preciso colocar pesos ao lado do brinquedo.',
       steps: ['Escolha a versão que combina com você.', 'Segure um peso com os dedos e abra a mão em cima do prato. Sem câmera, arraste, ou toque no peso e depois no prato.', 'Olhe o sinal no meio: maior, menor ou igual.', 'Quando os dois lados ficam iguais, vem o próximo brinquedo. São oito.'],
       tips: ['Some primeiro e coloque depois: menos jogadas dão mais pontos.', 'Pesado demais? Tire um peso e solte na bandeja.', 'Um peso ao lado do brinquedo funciona como subtração: 9 = 6 + 3.', 'Se travar, o ponto de interrogação mostra o lugar de um peso, mas custa pontos.'],
+    },
+    pizza: {
+      name: 'Frações de pizza', how: 'Coloque no prato a fração do pedido',
+      about: 'O robô pede pizza, mas escreve o pedido com uma fração. Leve essa quantidade para o prato e toque a campainha. A versão fácil também mostra um desenho da fração. Em frações iguais, você faz metade com uma pizza cortada em quatro ou oito. Em somar, você junta duas frações. Em fatias misturadas, há fatias de tamanhos diferentes.',
+      steps: ['Escolha a versão que combina com você.', 'Segure uma fatia com os dedos e abra a mão em cima do prato. Sem câmera, arraste ou toque nela uma vez.', 'Quando o prato estiver pronto, toque a campainha. Com a câmera, deixe o dedo um instante sobre ela.', 'Se o pedido estiver certo, vem o próximo. São oito.'],
+      tips: ['O número de baixo diz em quantas partes iguais a pizza foi cortada, e o de cima, quantas são pedidas.', 'Pense primeiro e toque depois: acertar de primeira vale três pontos.', 'Tem demais? Tire uma fatia do prato.', 'Se travar, o ponto de interrogação mostra até onde encher o prato, mas custa pontos.'],
     },
     simon: {
       name: 'Memória das cores', how: 'Repita as cores na mesma ordem',

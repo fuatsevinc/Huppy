@@ -72,6 +72,7 @@ export default {
       differ: 'Touche l’endroit qui est différent',
       beam: 'La moitié gauche guide le sous-marin de gauche, la droite celui de droite',
       scale: 'Fais glisser un poids sur le plateau de droite',
+      pizza: 'Pose des parts dans l’assiette, puis touche la sonnette',
       simon: 'Touche les couleurs dans le même ordre',
       rps: 'Touche pierre, feuille ou ciseaux',
       beat: 'Touche l’anneau quand la boule arrive',
@@ -102,6 +103,7 @@ export default {
     songs: { jingle: 'Jingle Bells', nese: 'Hymne à la joie', yildiz: 'Ah ! vous dirai-je, maman', saints: 'When the Saints', elise: 'La Lettre à Élise', turk: 'Marche turque', cancan: 'Cancan', jacques: 'Frère Jacques' },
     alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
     versions: {
+      pizza: { kolay: 'Facile : dès 7 ans', denk: 'Fractions égales', topla: 'Addition', karisik: 'Parts mélangées' },
       scale: { kolay: 'Facile : dès 7 ans', gizli: 'Poids secret', iki: 'Deux plateaux', zor: 'Difficile' },
       beam: { minik: 'Petits : 4–5 ans', kolay: 'Facile : dès 6 ans', zor: 'Difficile', robot: 'Avec le robot' },
       differ: { kolay: 'Facile : 6–7 ans', orta: 'Moyen : dès 8 ans', zor: 'Difficile', ayna: 'Miroir' },
@@ -350,6 +352,12 @@ export default {
       about: 'Un jouet est posé sur le plateau de gauche. Choisis les bons poids et pose-les à droite pour équilibrer la balance. Elle montre la différence : plus elle est grande, plus le bras penche. Avec le poids secret, c’est en pesant que tu trouves combien pèse le jouet. Avec les deux plateaux, il faut aussi poser des poids à côté du jouet.',
       steps: ['Choisis la version qui te convient.', 'Attrape un poids avec les doigts et ouvre la main au-dessus du plateau. Sans caméra, fais-le glisser, ou touche le poids puis le plateau.', 'Regarde le signe au milieu : plus grand, plus petit ou égal.', 'Quand les deux côtés sont égaux, le jouet suivant arrive. Il y en a huit.'],
       tips: ['Calcule d’abord, pose ensuite : moins de coups donnent plus de points.', 'Trop lourd ? Reprends un poids et repose-le sur la tablette.', 'Un poids posé à côté du jouet agit comme une soustraction : 9 = 6 + 3.', 'Si tu es bloqué, le point d’interrogation montre la place d’un poids, mais il coûte des points.'],
+    },
+    pizza: {
+      name: 'Fractions de pizza', how: 'Mets dans l’assiette la fraction demandée',
+      about: 'Le robot commande une pizza, mais il écrit sa commande avec une fraction. Pose cette quantité dans l’assiette et sonne. La version facile montre aussi la fraction en image. Avec les fractions égales, tu fais une moitié avec une pizza coupée en quatre ou en huit. Avec l’addition, tu réunis deux fractions. Avec les parts mélangées, les parts n’ont pas la même taille.',
+      steps: ['Choisis la version qui te convient.', 'Attrape une part avec les doigts et ouvre la main au-dessus de l’assiette. Sans caméra, fais-la glisser ou touche-la une fois.', 'Quand l’assiette est prête, sonne. Avec la caméra, garde ton doigt un instant sur la sonnette.', 'Si la commande est juste, la suivante arrive. Il y en a huit.'],
+      tips: ['Le nombre du bas dit en combien de parts égales la pizza est coupée, celui du haut combien il en faut.', 'Réfléchis d’abord, sonne ensuite : juste du premier coup, tu gagnes trois points.', 'Il y en a trop ? Reprends une part.', 'Si tu es bloqué, le point d’interrogation montre jusqu’où remplir l’assiette, mais il coûte des points.'],
     },
     simon: {
       name: 'Mémoire des couleurs', how: 'Répète les couleurs dans le même ordre',

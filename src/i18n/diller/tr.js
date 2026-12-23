@@ -74,6 +74,7 @@ export default {
       differ: 'Farklı olan yere dokun',
       beam: 'Sol yarı soldaki denizaltıyı, sağ yarı sağdakini oynatır',
       scale: 'Ağırlığı sürükle, sağ kefeye bırak',
+      pizza: 'Dilimleri tabağa taşı, sonra zile dokun',
       simon: 'Yanan renklere aynı sırayla dokun',
       rps: 'Taşa, kağıda ya da makasa dokun',
       beat: 'Top halkaya gelince halkaya dokun',
@@ -104,6 +105,7 @@ export default {
     songs: { jingle: 'Jingle Bells', nese: 'Neşeye övgü', yildiz: 'Küçük yıldız', saints: 'When the Saints', elise: 'Für Elise', turk: 'Türk Marşı', cancan: 'Kankan', jacques: 'Frère Jacques' },
     alphabet: 'ABCÇDEFGĞHIİJKLMNOÖPRSŞTUÜVYZ',
     versions: {
+      pizza: { kolay: 'Kolay: 7 yaş üstü', denk: 'Denk kesirler', topla: 'Toplama', karisik: 'Karışık dilimler' },
       scale: { kolay: 'Kolay: 7 yaş üstü', gizli: 'Gizli ağırlık', iki: 'İki kefe', zor: 'Zor' },
       beam: { minik: 'Minik: 4–5 yaş', kolay: 'Kolay: 6 yaş üstü', zor: 'Zor', robot: 'Robotla' },
       differ: { kolay: 'Kolay: 6–7 yaş', orta: 'Orta: 8 yaş üstü', zor: 'Zor', ayna: 'Ayna' },
@@ -352,6 +354,12 @@ export default {
       about: 'Sol kefede bir oyuncak var. Tepsideki ağırlıklardan doğru olanları seçip sağ kefeye koy, terazi dengeye gelsin. Terazi farkı gösterir: fark büyüdükçe kol daha çok yatar. Gizli ağırlıkta oyuncağın kaç geldiğini tartarak sen bulursun. İki kefeli sürümde oyuncağın yanına da ağırlık koyman gerekir.',
       steps: ['Sana uygun sürümü seç.', 'Ağırlığı parmaklarınla tut, kefenin üstünde elini aç. Kamerasız oynarken sürükle ya da önce ağırlığa, sonra kefeye dokun.', 'Ortadaki işarete bak: büyük, küçük ya da eşit.', 'İki taraf eşit olunca sıradaki oyuncak gelir. Sekiz oyuncak var.'],
       tips: ['Önce toplayıp düşün, sonra koy: az hamleyle çözmek daha çok puan verir.', 'Fazla geldiyse ağırlığı kefeden alıp tepsiye bırak.', 'İki kefede oyuncağın yanına konan ağırlık çıkarma gibi çalışır: 9 = 6 + 3.', 'Takılırsan soru işareti bir ağırlığın yerini gösterir, ama puanı azaltır.'],
+    },
+    pizza: {
+      name: 'Pizza kesirleri', how: 'Siparişteki kesir kadar dilimi tabağa koy',
+      about: 'Robot pizza sipariş ediyor, ama siparişi kesirle yazıyor. Pizzadan o kadar dilimi tabağa taşı ve zile bas. Kolay sürümde kesrin resmi de var. Denk kesirlerde yarımı dört ya da sekiz dilimli pizzadan çıkarırsın. Toplamada iki kesri birleştirirsin. Karışık dilimlerde her dilimin boyu başkadır.',
+      steps: ['Sana uygun sürümü seç.', 'Dilimi parmaklarınla tut, tabağın üstünde elini aç. Kamerasız oynarken sürükle ya da dilime bir kez dokun.', 'Tabak tamam olunca zile bas. Kamerada parmağını zilin üstünde biraz tut.', 'Sipariş doğruysa sıradaki gelir. Sekiz sipariş var.'],
+      tips: ['Alttaki sayı pizzanın kaç eş parçaya bölündüğünü, üstteki kaç parça istendiğini söyler.', 'Önce düşün, sonra zile bas: ilk denemede bilmek üç puan verir.', 'Fazla koyduysan dilimi tabaktan geri al.', 'Takılırsan soru işareti tabağın nereye kadar dolacağını gösterir, ama puanı azaltır.'],
     },
     simon: {
       name: 'Renk hafızası', how: 'Yanan renkleri aynı sırayla tekrarla',

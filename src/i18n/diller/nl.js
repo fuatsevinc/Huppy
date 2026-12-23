@@ -72,6 +72,7 @@ export default {
       differ: 'Tik op de plek die anders is',
       beam: 'De linkerhelft stuurt de linker duikboot, de rechterhelft de rechter',
       scale: 'Sleep een gewicht naar de rechterschaal',
+      pizza: 'Leg stukken op het bord en tik dan op de bel',
       simon: 'Tik de kleuren in dezelfde volgorde aan',
       rps: 'Tik op steen, papier of schaar',
       beat: 'Tik op de ring als de bal er is',
@@ -102,6 +103,7 @@ export default {
     songs: { jingle: 'Jingle Bells', nese: 'Ode aan de vreugde', yildiz: 'Altijd is Kortjakje ziek', saints: 'When the Saints', elise: 'Für Elise', turk: 'Turkse mars', cancan: 'Cancan', jacques: 'Vader Jacob' },
     alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
     versions: {
+      pizza: { kolay: 'Makkelijk: vanaf 7', denk: 'Gelijke breuken', topla: 'Optellen', karisik: 'Gemengde stukken' },
       scale: { kolay: 'Makkelijk: vanaf 7', gizli: 'Geheim gewicht', iki: 'Beide schalen', zor: 'Moeilijk' },
       beam: { minik: 'Kleintjes: 4–5 jaar', kolay: 'Makkelijk: vanaf 6', zor: 'Moeilijk', robot: 'Met de robot' },
       differ: { kolay: 'Makkelijk: 6–7 jaar', orta: 'Gemiddeld: vanaf 8 jaar', zor: 'Moeilijk', ayna: 'Spiegel' },
@@ -350,6 +352,12 @@ export default {
       about: 'Op de linkerschaal ligt speelgoed. Kies de juiste gewichten en leg ze op de rechterschaal tot de weegschaal recht staat. De weegschaal laat het verschil zien: hoe groter, hoe schever de arm. Bij het geheime gewicht ontdek je door te wegen hoe zwaar het speelgoed is. Bij beide schalen moet je ook gewichten naast het speelgoed leggen.',
       steps: ['Kies de versie die bij je past.', 'Pak een gewicht met je vingers en open je hand boven de schaal. Zonder camera sleep je het, of tik je eerst op het gewicht en dan op de schaal.', 'Kijk naar het teken in het midden: groter, kleiner of gelijk.', 'Zijn beide kanten gelijk, dan komt het volgende speelgoed. Er zijn er acht.'],
       tips: ['Reken eerst en leg dan: minder zetten geven meer punten.', 'Te zwaar? Haal een gewicht eraf en leg het op het blad.', 'Een gewicht naast het speelgoed werkt als aftrekken: 9 = 6 + 3.', 'Kom je er niet uit, dan laat het vraagteken zien waar een gewicht hoort, maar dat kost punten.'],
+    },
+    pizza: {
+      name: 'Pizzabreuken', how: 'Leg zoveel pizza op het bord als de breuk zegt',
+      about: 'De robot bestelt pizza, maar schrijft de bestelling als breuk. Leg zoveel pizza op het bord en luid de bel. In de makkelijke versie zie je ook een plaatje van de breuk. Bij gelijke breuken maak je een helft van een pizza met vier of acht stukken. Bij optellen voeg je twee breuken samen. Bij gemengde stukken zijn de stukken niet even groot.',
+      steps: ['Kies de versie die bij je past.', 'Pak een stuk met je vingers en open je hand boven het bord. Zonder camera sleep je het of tik je er één keer op.', 'Is het bord klaar, luid dan de bel. Met de camera houd je je vinger even boven de bel.', 'Klopt de bestelling, dan komt de volgende. Er zijn er acht.'],
+      tips: ['Het onderste getal zegt in hoeveel gelijke delen de pizza is gesneden, het bovenste hoeveel er nodig zijn.', 'Eerst denken, dan bellen: in één keer goed geeft drie punten.', 'Te veel? Haal een stuk van het bord.', 'Kom je er niet uit, dan laat het vraagteken zien hoe vol het bord moet, maar dat kost punten.'],
     },
     simon: {
       name: 'Kleuren onthouden', how: 'Herhaal de kleuren in dezelfde volgorde',

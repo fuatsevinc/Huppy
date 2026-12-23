@@ -72,6 +72,7 @@ export default {
       differ: 'Tippe auf die Stelle, die anders ist',
       beam: 'Die linke Hälfte lenkt das linke U-Boot, die rechte das rechte',
       scale: 'Zieh ein Gewicht auf die rechte Schale',
+      pizza: 'Lege Stücke auf den Teller und tippe dann auf die Glocke',
       simon: 'Tippe die Farben in derselben Reihenfolge an',
       rps: 'Tippe auf Stein, Papier oder Schere',
       beat: 'Tippe auf den Ring, wenn die Kugel ankommt',
@@ -102,6 +103,7 @@ export default {
     songs: { jingle: 'Jingle Bells', nese: 'Ode an die Freude', yildiz: 'Funkel, funkel, kleiner Stern', saints: 'When the Saints', elise: 'Für Elise', turk: 'Türkischer Marsch', cancan: 'Cancan', jacques: 'Bruder Jakob' },
     alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZÄÖÜ',
     versions: {
+      pizza: { kolay: 'Leicht: ab 7 Jahren', denk: 'Gleiche Brüche', topla: 'Addieren', karisik: 'Gemischte Stücke' },
       scale: { kolay: 'Leicht: ab 7 Jahren', gizli: 'Geheimes Gewicht', iki: 'Beide Schalen', zor: 'Schwer' },
       beam: { minik: 'Für Kleine: 4–5', kolay: 'Leicht: ab 6 Jahren', zor: 'Schwer', robot: 'Mit Roboter' },
       differ: { kolay: 'Leicht: 6–7 Jahre', orta: 'Mittel: ab 8 Jahren', zor: 'Schwer', ayna: 'Spiegel' },
@@ -350,6 +352,12 @@ export default {
       about: 'Auf der linken Schale sitzt ein Spielzeug. Wähle die passenden Gewichte und lege sie auf die rechte Schale, bis die Waage gerade steht. Die Waage zeigt den Unterschied: Je größer er ist, desto schräger steht der Balken. Beim geheimen Gewicht findest du durch Wiegen heraus, wie schwer das Spielzeug ist. Bei beiden Schalen musst du auch neben das Spielzeug Gewichte legen.',
       steps: ['Wähle die Variante, die zu dir passt.', 'Greife ein Gewicht mit den Fingern und öffne die Hand über der Schale. Ohne Kamera ziehst du es oder tippst erst auf das Gewicht und dann auf die Schale.', 'Schau auf das Zeichen in der Mitte: größer, kleiner oder gleich.', 'Sind beide Seiten gleich schwer, kommt das nächste Spielzeug. Es gibt acht.'],
       tips: ['Rechne erst und lege dann: Wenige Züge geben mehr Punkte.', 'Zu schwer? Nimm ein Gewicht herunter und lege es aufs Tablett.', 'Ein Gewicht neben dem Spielzeug wirkt wie Minus: 9 = 6 + 3.', 'Kommst du nicht weiter, zeigt das Fragezeichen den Platz eines Gewichts, das kostet aber Punkte.'],
+    },
+    pizza: {
+      name: 'Pizza-Brüche', how: 'Lege so viel Pizza auf den Teller, wie der Bruch sagt',
+      about: 'Der Roboter bestellt Pizza, schreibt die Bestellung aber als Bruch. Lege so viel Pizza auf den Teller und läute die Glocke. In der leichten Variante siehst du den Bruch auch als Bild. Bei gleichen Brüchen machst du eine Hälfte aus einer Pizza mit vier oder acht Stücken. Beim Addieren fügst du zwei Brüche zusammen. Bei gemischten Stücken sind die Stücke verschieden groß.',
+      steps: ['Wähle die Variante, die zu dir passt.', 'Greife ein Stück mit den Fingern und öffne die Hand über dem Teller. Ohne Kamera ziehst du es oder tippst einmal darauf.', 'Ist der Teller fertig, läute die Glocke. Mit Kamera hältst du den Finger kurz über die Glocke.', 'Stimmt die Bestellung, kommt die nächste. Es gibt acht.'],
+      tips: ['Die untere Zahl sagt, in wie viele gleiche Teile die Pizza geteilt ist, die obere, wie viele gewünscht sind.', 'Erst überlegen, dann läuten: Beim ersten Versuch gibt es drei Punkte.', 'Zu viel? Nimm ein Stück wieder vom Teller.', 'Kommst du nicht weiter, zeigt das Fragezeichen, wie voll der Teller wird, das kostet aber Punkte.'],
     },
     simon: {
       name: 'Farben merken', how: 'Wiederhol die Farben in der gleichen Reihenfolge',

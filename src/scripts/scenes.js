@@ -25,6 +25,7 @@ export const scenes = {
   shapes: ['#3fe0c8','#0b7a72',''],
   foam:   ['#5fd3ff','#1b6fb0','kopuk yildiz elma'],
   slime:  ['#8a5cff','#2f1470',''],
+  pizza:  ['#ff7a5c','#8f1d10','robot-dusun robot-sevinc'],
   scale:  ['#ffb347','#9a4a08','robot-dusun robot-sevinc ordek'],
   beam:   ['#2f86e0','#0d2258','robot-tamam robot-sevinc ordek yildiz'],
   differ: ['#35c3cf','#0a5561','robot-dusun robot-sevinc ordek yildiz elma ayi'],
@@ -322,6 +323,15 @@ export function paint(ctx, id, time, target) {
       x.arc(r,y,14,-tau/4,tau/4); x.bezierCurveTo(r-15,y+14,50+8,y+thin,50,y+thin); x.bezierCurveTo(50-8,y+thin,l+15,y+14,l,y+14);
       x.arc(l,y,14,tau/4,-tau/4); x.closePath(); x.fill(); oval('#3fd52a',50,dv,3.2,4.4);
       oval('#ffffffcc',l-4,y-7,4.5,2.4); oval('#ffffffcc',r-4,y-7,4.5,2.4); oval('#ffffff80',50,y-thin*.45,6,1.4);
+      break;
+    }
+    case 'pizza': {
+      // Dört dilimden üçü sırayla tabağa geçer.
+      const won=t>.78, slice=(u,v,b)=>{ x.save(); x.translate(u,v); x.rotate(b); const w=(r,c)=>{ x.beginPath(); x.moveTo(0,0); x.arc(0,0,r,-tau/8,tau/8); x.closePath(); x.fillStyle=c; x.fill(); }; w(18,'#d98a3d'); w(15.4,'#ffd65a'); x.fillStyle='#c9341f'; for(const [r,q] of [[10.5,-.35],[11,.35],[5.4,0]]){ x.beginPath(); x.arc(cos(q)*r,sin(q)*r,1.9,0,tau); x.fill(); } x.beginPath(); x.moveTo(0,0); x.arc(0,0,18,-tau/8,tau/8); x.closePath(); x.strokeStyle='#1c1430'; x.lineWidth=1.2; x.stroke(); x.restore(); };
+      oval('#8a4b2a',25,46,20.5); oval('#1c1430',74,46,21.2); oval(won?'#c8f7d6':'#fff',74,46,20);
+      for(let i=3;i>=0;i--){ const k=i<3?Math.max(0,Math.min(1,(t-.1-i*.2)*6)):0, e=k*k*(3-2*k); slice(25+49*e,46-sin(e*tau/2)*12,-tau/8+i*tau/4); }
+      box('#1c1430',40,3,20,24,3); box('#fffaf0',41.2,4.2,17.6,21.6,2.2); x.font='800 9px Rubik,system-ui'; x.textAlign='center'; x.textBaseline='middle'; x.fillStyle='#1c1430'; x.fillText('3',50,10); x.fillText('4',50,21); x.fillRect(45.5,14.6,9,1.4);
+      draw(won?'robot-sevinc':'robot-dusun',87,75-(won?Math.abs(sin(a*4))*4:0),22,.06*sin(a*2));
       break;
     }
     case 'scale': {
