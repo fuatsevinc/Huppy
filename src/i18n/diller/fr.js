@@ -84,6 +84,7 @@ export default {
       words: 'Touche une lettre ou fais-la glisser à sa place',
       sea: 'Fais fuir les poissons avec le doigt, puis touche le trésor de la carte',
       shade: 'Prends l’objet et pose-le sur son ombre',
+      brick: 'Fais glisser la barre et envoie la balle dans le tunnel',
       simon: 'Touche les couleurs dans le même ordre',
       rps: 'Touche pierre, feuille ou ciseaux',
       beat: 'Touche l’anneau quand la boule arrive',
@@ -121,6 +122,7 @@ export default {
     alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
     versions: {
       shade: { kolay: 'Ombres faciles : dès 3 ans', benzer: 'Ombres semblables : dès 5 ans', donuk: 'Ombres tournées : dès 7 ans' },
+      brick: { kolay: 'Facile : dès 5 ans', usta: 'Expert : tunnels étroits' },
       sea: { koy: 'Baie calme : dès 4 ans', suru: 'Banc de poissons : dès 6 ans', liste: 'La liste du capitaine : dès 8 ans' },
       words: { golge: 'Lettres en ombre : dès 5 ans', harf: 'Range les lettres : dès 6 ans', uzun: 'Mots longs : dès 8 ans' },
       recycle: { iki: 'Deux bacs : dès 4 ans', uc: 'Trois bacs : dès 5 ans', dort: 'Quatre bacs : dès 7 ans' },
@@ -392,6 +394,12 @@ export default {
       about: 'Le robot commande une pizza, mais il écrit sa commande avec une fraction. Pose cette quantité dans l’assiette et sonne. La version facile montre aussi la fraction en image. Avec les fractions égales, tu fais une moitié avec une pizza coupée en quatre ou en huit. Avec l’addition, tu réunis deux fractions. Avec les parts mélangées, les parts n’ont pas la même taille.',
       steps: ['Choisis la version qui te convient.', 'Attrape une part avec les doigts et ouvre la main au-dessus de l’assiette. Sans caméra, fais-la glisser ou touche-la une fois.', 'Quand l’assiette est prête, sonne. Avec la caméra, garde ton doigt un instant sur la sonnette.', 'Si la commande est juste, la suivante arrive. Il y en a huit.'],
       tips: ['Le nombre du bas dit en combien de parts égales la pizza est coupée, celui du haut combien il en faut.', 'Réfléchis d’abord, sonne ensuite : juste du premier coup, tu gagnes trois points.', 'Il y en a trop ? Reprends une part.', 'Si tu es bloqué, le point d’interrogation montre jusqu’où remplir l’assiette, mais il coûte des points.'],
+    },
+    brick: {
+      name: 'Tunnel de briques', how: 'Fais passer la balle dans le tunnel et casse toutes les briques',
+      about: 'Des centaines de petites briques se cachent derrière des murs gris. Avec ta barre, envoie la balle dans le tunnel étroit. Une fois dedans, elle rebondit entre les briques et les fait tomber.',
+      steps: ['Choisis une version. Dans la plus facile, la barre est large et la balle est lente. Pour les experts, les tunnels sont étroits et les gardiens sont grands.', 'Bouge la main à gauche et à droite, la barre rouge te suit. Sans caméra, utilise le doigt, la souris ou les flèches.', 'Pendant que la balle attend sur la barre, place-toi sous le tunnel. Quand l’anneau est plein, la balle part vers le haut.', 'Il y a six niveaux. Quand il reste peu de briques, elles tombent toutes seules et le niveau suivant commence.'],
+      tips: ['Avec le bord de la barre, la balle part sur le côté ; avec le milieu, elle monte.', 'La brique dorée avec une étoile transforme une balle en trois.', 'Le gardien rouge va et vient. Si la balle le touche, elle rebondit.', 'Avec plusieurs balles, tu peux en perdre une. Tu ne perds une vie qu’à la dernière.'],
     },
     sling: {
       name: 'Le lance-robot', how: 'Tiens le robot, tire en arrière, ouvre les doigts',
