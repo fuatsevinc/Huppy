@@ -1365,3 +1365,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - PR 64'teki iPhone ses düzeltmesi bu dala alındı. Üstüne renkli çalgı seçimi ekleniyor.
 - Dosyalar: `src/engine/sketch.js`, `src/engine/player.js` (yalnızca ekrana dokunma ve ses), `src/i18n/diller/`, testler.
+
+### 2026-12-23 | Claude (saatlik oyun konuşması) | HUP-146 | Başladı | Yüzer mi, batar mı? (plandaki 43) | `claude/oyun-yuzer-mi-batar-mi`
+
+- Oyuncu nesneyi "Yüzer" ya da "Batar" havuzuna bırakarak tahmin eder, su doğrusunu gösterir. Dört yaş ve üstü.
+- Dosyalar: yeni `src/engine/float.js`; `player.js` ve `games.js` içinde birer satır, `touch.js`, `catalog.js`, dil dosyaları, `aramalar.js`, `tools/art/`, `src/scripts/scenes.js`, testler. PR 66 ile aynı listelere satır ekleniyor, ikinci birleşen çakışmayı çözer.
