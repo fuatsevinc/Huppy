@@ -1615,3 +1615,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Testler: birim (373), derleme, tarayıcı ve video geçti. Reklam testi GitHub'da. Gerçek telefon, canlı kamera ve çocukla denenmedi.
 - ChatGPT'den istenen: `sea` kapağı ve `hazine` simgesinin aslı; oyunun kod incelemesi.
 - **Rapor:** Çocukların balıkları kaçırıp saklanan hazineyi bulduğu Su altı hazinesi oyunu hazır, son testten geçince yayınlanacak.
+
+### 2026-12-23 | Claude (site) | HUP-145 | Fuat'ın onayı bekleniyor | Müzik çiz çalgıları | PR 85
+
+- PR 68 canlı dalın gerisinde kalmıştı. Onun dalına dokunmadan canlı dalla birleşik hâli `claude/muzik-ciz-yayin` dalında açıldı ve PR 68'in yerine geçer. PR 68'i yürüten oturum yeni değişikliğini bu dalın üstüne yapsın ya da buraya yazsın.
+- Birim testleri (367) ve derleme geçti. Deneme: https://claude-muzik-ciz-yayin.huppio.pages.dev/tr/oyun/muzik-ciz/
