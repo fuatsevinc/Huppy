@@ -24,6 +24,7 @@ import './scale.js';
 import './pizza.js';
 import './hours.js';
 import './train.js';
+import './float.js';
 import './sling.js';
 import './sketch.js';
 import './lens.js';

@@ -30,6 +30,7 @@ export const scenes = {
   slime:  ['#8a5cff','#2f1470',''],
   sling:  ['#ffa45c','#a8321a','topbot1 yildiz robot-sevinc'],
   sketch: ['#6a2bd0','#180833',''],
+  float:  ['#b88aff','#0f62c0','robot-merhaba robot-sevinc ordek tas'],
   train:  ['#7fd8ff','#14603a','robot-merhaba robot-sevinc'],
   xray:   ['#3aa0e0','#141c5c',''],
   hours:  ['#35c9d8','#0a4a66','robot-dusun robot-sevinc'],
@@ -352,6 +353,17 @@ export function paint(ctx, id, time, target) {
       for(let i=1;i<5;i++) line('#ffffff22',.6,0,i*20,100,i*20); run('#a6ff2a40',12,12,end); run('#3f6410',7,12,end); run('#a9f51c',4.6,12,end,1); run('#f4ffd8',1.2,12,end,-1.4);
       if(X>0){ run('#ffd9fb',4,max(12,X-11),Math.min(86,X)); line('#ff2fe650',4,X,0,X,100); line('#ff4fe9',1.3,X,0,X,100); if(X>12&&X<86){ oval('#ff18e060',X,at(X),10); oval('#ff18e0',X,at(X),6.5); oval('#fff',X,at(X),2.2); note(X+5,at(X)-13-3*beat,'#ffeb59'); } }
       else { oval('#c8ff3c',end,at(end),3.4); oval('#fff',end,at(end),1.4); }
+      break;
+    }
+    case 'float': {
+      // Ördek suya düşer ve yüzer, taş dibe iner.
+      const top=42, drop=(q)=>Math.max(0,Math.min(1,q)), a=drop((t-.08)/.13), b=drop((t-.42)/.12), c=drop((t-.54)/.24);
+      box('#8fe6ff',0,top,100,60,0); box('#2f9be8',0,64,100,40,0); box('#ffdf9a',0,92,100,10,0);
+      const bob=t>.21?Math.sin((t-.21)*42)*7*Math.exp(-(t-.21)*8)+sin(t*tau*2)*.7:0; draw('ordek',30,6+(top-9-6)*a*a+bob,26,sin(t*tau*2)*.06);
+      draw('tas',70,6+(top-6)*b*b+(84-top)*c,20,c*.4); if(c>0&&c<1) for(let i=0;i<4;i++) oval('#ffffffb0',68+i*2+sin(i*3+t*40),top+(84-top)*c-8-i*5>top?top+(84-top)*c-8-i*5:top+2,1.6-i*.25);
+      for(const [q,u] of [[t-.21,30],[t-.54,70]]) if(q>0&&q<.13) for(let i=-2;i<3;i++) oval('#e8fbff',u+i*(3+q*60),top-Math.sin(q/.13*tau/2)*(11-Math.abs(i)*2.5),1.5);
+      x.globalAlpha=.28; box('#1677e0',0,top,100,60,0); x.globalAlpha=1; x.strokeStyle='#f2fdff'; x.lineWidth=1.8; x.beginPath(); for(let i=0;i<=40;i++) x.lineTo(i*2.5,top+sin(i*.55+t*tau*2)*1.1); x.stroke();
+      draw(c>=1?'robot-sevinc':'robot-merhaba',50,17,20);
       break;
     }
     case 'train': {
