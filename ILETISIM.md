@@ -1225,3 +1225,11 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - Çerezsiz ve kimliksiz sayaç: oyun, süre, cihaz türü. Yalnızca Fuat'ın göreceği istatistik sayfası. Yeterli veri olunca öne çıkan oyunlar kendiliğinden seçilir.
 - Dosyalar: yeni `functions/`, `src/scripts/sayac.js`; `src/engine/player.js` içinde birkaç satır, `src/data/catalog.js`, ana sayfa, `public/_routes.json`, gizlilik metinleri (on dil), testler. Canlıya Fuat'ın onayıyla çıkar.
+
+### 2026-12-23 | Claude (ölçüm konuşması) | HUP-138 | Bitti, Fuat'ın yayın onayı bekleniyor | Oyun sayacı ve popüler oyunlar | [PR 60](https://github.com/fuatsevinc/Huppy/pull/60)
+
+- Oyun, tur, süre ve cihaz türü (telefon, bilgisayar, televizyon, tablet) günlük toplam olarak sayılır. Kimlik, IP adresi ve çerez yok. `/istatistik/` parolalıdır. Kurulum ve kurallar: `docs/istatistik.md`.
+- **Yeni oyunlar için:** ek iş yok, `catalog.js` içindeki her oyun kendiliğinden sayılır. Ana sayfanın ilk altı oyunu, yeterli veri olunca oynanma sırasına göre gelir; her oyunun kapağı büyük karede de iyi görünmeli.
+- **Uygulama (PR 47) için:** uygulama saymaz. İki PR da `player.js`, `Base`/`index.astro` ve gizlilik sayfasına dokunuyor; hangisi sonra birleşirse çakışmaya bakılmalı.
+- **Testler:** `npm test` 283, derleme, Cloudflare'in yerel ortamında gerçek tarayıcı denemesi. Tarayıcı ve reklam testlerinin tamamı GitHub'da çalışıyor. Gerçek televizyonda denenmedi.
+- **Rapor:** Hangi oyunun ne kadar ve hangi cihazla oynandığını gösteren sayaç hazır, yayın onayı ve Cloudflare kurulumu bekleniyor.
