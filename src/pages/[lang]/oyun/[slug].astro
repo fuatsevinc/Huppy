@@ -14,7 +14,7 @@ const schema = { '@context': 'https://schema.org', '@graph': [about, ...(SITE.ur
 <main id="icerik">
   <section class="stage" style={`--c:${game.color}`}><div class="wrap">
     <img src={`/kapaklar/${game.slug}.webp?v=10`} width="720" height="480" alt="">
-    <div><p class="path"><a href={group.url}>{group.name}</a></p><h1>{game.name}</h1><p class="how">{game.how}{stop || '.'}</p><p class="goal">{game.goal}{game.category === 'beden' && ` · ${ui.wholeBody}`}</p><Start touch={TOUCH.has(game.id)} />
+    <div><p class="path"><a href={group.url}>{group.name}</a></p><h1>{game.name}</h1><p class="how">{game.how}{stop || '.'}</p>{(game.goal || game.category === 'beden') && <p class="goal">{[game.goal, game.category === 'beden' && ui.wholeBody].filter(Boolean).join(' · ')}</p>}<Start touch={TOUCH.has(game.id)} />
       <p class="safe">{ui.safe}</p></div>
   </div></section>
   <div class="wrap cols">
