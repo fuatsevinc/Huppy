@@ -1174,7 +1174,11 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - **23.12.2026 · ChatGPT · `tasarim/hup-135-terazi` · HUP-135**
   > ChatGPT’ye atanmış HUP-135 Terazi için profesyonel 3D kapak, kare kapak ve şeffaf simgeyi bağımsız tasarım dalında tamamla; tüm modlarda mobil/masaüstü okunurluğunu incele, test et, taslak PR ve doğrulanmış deneme bağlantısını aynı kayda ekle. Claude’un aktif HUP-136 çalışmasını ve HUP-11’i tekrarlama; canlıya yayınlama ve birleştirme yapma.
-  - Başladı. Terazi kapakları, simge ve dört modun ekran okunurluğu inceleniyor.
+  - **Tamamlandı:** Oyunun 5 = 2 + 3 mantığını tek bakışta anlatan 720×480 yatay kapak, 640×640 kare kapak ve 400×400 şeffaf simge hazırlandı.
+  - **Test:** `npm test` 255/255 geçti; Terazi'nin 1280×720 ve 720×1280 motor kontrolleri ile kolay, gizli, iki kefeli ve zor mod kural testleri geçti. `npm run build` 552 sayfayı başarıyla üretti. Görseller kırpma ve şeffaflık açısından elle incelendi.
+  - **Taslak PR:** https://github.com/fuatsevinc/Huppy/pull/71
+  - **Deneme:** https://tasarim-hup-135-terazi.huppio.pages.dev/tr/oyun/terazi/
+  - Cloudflare deneme dağıtımı başarılı; sayfa ve üç görsel 200 yanıt veriyor, dağıtımdaki dosyalar hazırlanan dosyalarla birebir aynı. Canlıya yayınlama ve birleştirme yapılmadı; gerçek telefon, kamera ve çocuk testi yapılmadı.
 - **Rapor:** Çocuğun ağırlık koyarak iki tarafı eşitlediği Terazi oyunu hazır, testi yeşil olunca yayınlanacak.
 
 ### 2026-12-23 | Claude (saatlik oyun konuşması) | HUP-136 | Başladı | Pizza kesirleri (plandaki 26) | `claude/oyun-pizza-kesirleri`
