@@ -24,6 +24,7 @@ import './scale.js';
 import './pizza.js';
 import './hours.js';
 import './train.js';
+import './sketch.js';
 import './lens.js';
 import { FACE } from './face.js';
 import './handsfree.js';
@@ -222,12 +223,12 @@ function playGame(now, dt) {
   ox.drawImage(frame, 0, 0); if (touch && body) { touch.drawPlayer(ox, body.p, touch.S); if (mode === 'pose') touch.drawGrips(ox, body.p, touch.S); } else if (body && game.def.body) skeleton(ox, body.p, U * .006);
   // El çizgileri oyunun altında kalır, yazıların ve resimlerin üstünü örtmez. Ekranı kaplayan tahtada (front) ise el ve çizgileri öne gelir.
   const front = game.def.front && !touch && !choosing && !game.over;
-  if (touch) { if (now > toastUntil) hint(''); } else if (game.def.held || game.def.bare) { hx.clearRect(0, 0, W, H); if (now > toastUntil) hint(''); } else { drawHud(now, dt); if (hudInVideo && !front) ox.drawImage(hud, 0, 0); } if (!choosing) game.draw(ox, dt); if (front) { drawFront(ox, frame, tracks, W, H); if (hudInVideo) ox.drawImage(hud, 0, 0); game[mode + 'Front']?.(ox, tracks); } if (touch && (!game.def.body || mode === 'pose') && game.id !== 'rps') touch.drawPoints(ox, tracks, U);
+  if (touch) { if (now > toastUntil) hint(''); } else if (game.def.held || game.def.bare) { hx.clearRect(0, 0, W, H); if (now > toastUntil) hint(''); } else { drawHud(now, dt); if (hudInVideo && !front) ox.drawImage(hud, 0, 0); } if (!choosing) game.draw(ox, dt); if (front) { drawFront(ox, frame, tracks, W, H); if (hudInVideo) ox.drawImage(hud, 0, 0); game[mode + 'Front']?.(ox, tracks); } if (touch && (!game.def.body || mode === 'pose') && game.id !== 'rps' && game.id !== 'sketch') touch.drawPoints(ox, tracks, U);
   // Oyun biterken havada olan el düğmeye yanlışlıkla basmasın diye düğmeler biraz sonra çıkar.
   $('film').textContent = rec ? T.filmEnd : T.film; $('again2').hidden = !game.over || menuOpen || choosing || game.clock - game.endAt < 1.3; finishFrame(now);
 }
 function play(id) {
-  game?.stop(); mode = id; counter.start(id, { dokunma: !!touch, tv }); body = null; if (touch) { touch.clear(); document.activeElement?.blur(); } if (ROLLS[id]) loadSprites(ROOT, [ROLLS[id]]); menu(false); clearAll(); tracks = []; toastUntil = 0; choose(false); game = id === 'free' ? null : new Game(id, W, H, sound, { ...picks[id], touch: !!touch }); if (game) game.view = { frame, get stage() { return stage; } }; $('hudbtn').style.visibility = touch || game?.def.held || game?.def.bare ? 'hidden' : ''; versionButton(); if (!game && !touch) { try { paintReady(); } catch (e) { console.error(e); toast(T.paintFail); } } $('clear').style.visibility = game && !game.def.bare ? 'hidden' : ''; faces = []; shell.classList.toggle('tuval', !game || !!game.def.bare); $('again2').hidden = true;
+  game?.stop(); mode = id; counter.start(id, { dokunma: !!touch, tv }); body = null; if (touch) { touch.clear(); document.activeElement?.blur(); } if (ROLLS[id]) loadSprites(ROOT, [ROLLS[id]]); menu(false); clearAll(); tracks = []; toastUntil = 0; choose(false); game = id === 'free' ? null : new Game(id, W, H, sound, { ...picks[id], touch: !!touch }); if (game) game.view = { frame, get stage() { return stage; } }; $('hudbtn').style.visibility = touch || game?.def.held || game?.def.bare ? 'hidden' : ''; versionButton(); if (!game && !touch) { try { paintReady(); } catch (e) { console.error(e); toast(T.paintFail); } } $('clear').style.visibility = game && !game.def.bare ? 'hidden' : ''; $('clear').toggleAttribute('data-h', id === 'sketch'); faces = []; shell.classList.toggle('tuval', !game || !!game.def.bare); $('again2').hidden = true;
 }
 // ---- sürümler: üst sırada çalgı ya da zorluk, altında oyunun sürümleri. Seçim bu açılış boyunca hatırlanır.
 const picks = {}; let choosing = false;
