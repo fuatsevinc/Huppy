@@ -1233,3 +1233,12 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Uygulama (PR 47) için:** uygulama saymaz. İki PR da `player.js`, `Base`/`index.astro` ve gizlilik sayfasına dokunuyor; hangisi sonra birleşirse çakışmaya bakılmalı.
 - **Testler:** `npm test` 283, derleme, Cloudflare'in yerel ortamında gerçek tarayıcı denemesi. Tarayıcı ve reklam testlerinin tamamı GitHub'da çalışıyor. Gerçek televizyonda denenmedi.
 - **Rapor:** Hangi oyunun ne kadar ve hangi cihazla oynandığını gösteren sayaç hazır, yayın onayı ve Cloudflare kurulumu bekleniyor.
+
+### 2026-12-23 | Claude (röntgen konuşması) | HUP-139 | Başladı | Röntgen merceği, ailece ve elle açılan pencerelerle (plandaki 53) | `claude/project-thread-m36218`
+
+> Bu videodaki gibi birşey yapsak bu şekilde bir kontrol ile çocuklar eğlense
+
+> Genelde aileler de yanlarında olacak buradaki gibi tek değil ailecek eğlenecekler
+
+- PR 13 (HUP-104) temel alınıyor: kemik çizimi, bilgiler ve PR 14'teki kapaklar kalıyor. Yeni olan: parmaklar çimdikleyip sürükleyince havada pencere açılır, içinde el kemikleri ve gülen kafatası görünür. Aynı anda dört yüz ve dört el. Bitince PR 13'ün yerine geçer.
+- Dosyalar: yeni `src/engine/lens.js`, `src/engine/face.js`, `public/mp/face_landmarker.task`; `player.js`, `vision.js`, `games.js`, `touch.js`, `catalog.js`, dil dosyaları, `aramalar.js`, `scenes.js`, gizlilik metni, testler.
