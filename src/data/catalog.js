@@ -26,6 +26,7 @@ import '../engine/train.js';
 import '../engine/float.js';
 import '../engine/molecule.js';
 import '../engine/homes.js';
+import '../engine/recycle.js';
 import '../engine/sling.js';
 import '../engine/sketch.js';
 import '../engine/lens.js';
@@ -74,6 +75,7 @@ const CONTENT = {
   row: { slug: 'uclu-sira', category: 'zihin', color: '#c2410c' },
   hockey: { slug: 'hava-hokeyi', category: 'hizli', color: '#0b5fa5' },
   color: { slug: 'boyama-kitabi', category: 'zihin', color: '#b4236f' },
+  recycle: { slug: 'geri-donusum', category: 'zihin', color: '#1f8a4c' },
   homes: { slug: 'hayvani-evine-gotur', category: 'zihin', color: '#2f8a35' },
   molecule: { slug: 'molekul-fabrikasi', category: 'zihin', color: '#0c7f86' },
   float: { slug: 'yuzer-mi-batar-mi', category: 'zihin', color: '#0f6fc4' },

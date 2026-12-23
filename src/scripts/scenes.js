@@ -30,6 +30,7 @@ export const scenes = {
   slime:  ['#8a5cff','#2f1470',''],
   sling:  ['#ffa45c','#a8321a','topbot1 yildiz robot-sevinc'],
   sketch: ['#6a2bd0','#180833',''],
+  recycle: ['#ffd04a','#1f8a4c','a-gazete a-kavanoz robot-merhaba'],
   homes:  ['#8fdcff','#2f8a35','h-kopek h-ari robot-merhaba'],
   molecule: ['#4fe0d8','#0a5a70','robot-merhaba robot-sevinc'],
   float:  ['#b88aff','#0f62c0','robot-merhaba robot-sevinc ordek tas'],
@@ -355,6 +356,20 @@ export function paint(ctx, id, time, target) {
       for(let i=1;i<5;i++) line('#ffffff22',.6,0,i*20,100,i*20); run('#a6ff2a40',12,12,end); run('#3f6410',7,12,end); run('#a9f51c',4.6,12,end,1); run('#f4ffd8',1.2,12,end,-1.4);
       if(X>0){ run('#ffd9fb',4,max(12,X-11),Math.min(86,X)); line('#ff2fe650',4,X,0,X,100); line('#ff4fe9',1.3,X,0,X,100); if(X>12&&X<86){ oval('#ff18e060',X,at(X),10); oval('#ff18e0',X,at(X),6.5); oval('#fff',X,at(X),2.2); note(X+5,at(X)-13-3*beat,'#ffeb59'); } }
       else { oval('#c8ff3c',end,at(end),3.4); oval('#fff',end,at(end),1.4); }
+      break;
+    }
+    case 'recycle': {
+      // Gazete mavi kutuya, kavanoz yeşil kutuya düşer; kutular kapağını açıp yer.
+      const go=(a,b)=>Math.max(0,Math.min(1,(t-a)/(b-a)));
+      for(const [k,u,c,d,a] of [['a-gazete',27,'#2f7df0','#1b57b8',.08],['a-kavanoz',73,'#2fae4e','#1b7a36',.5]]) {
+        const q=go(a,a+.24), e=go(a+.24,a+.42), open=q>0&&e<.4?1:0, z=1+(e>0&&e<1?sin(e*tau*2)*.06*(1-e):0);
+        x.save(); x.translate(u,64); x.scale(z,2-z);
+        box('#1c1430',-17,-27,34,28,4); box(c,-15.4,-25.4,30.8,24.8,3); box(d,8,-25.4,7.4,24.8,2);
+        if(e>0&&e<1) { x.strokeStyle='#1c1430'; x.lineWidth=1.8; for(const s of [-5,5]) { x.beginPath(); x.arc(s,-15,2.4,tau/2,tau); x.stroke(); } } else for(const s of [-5,5]) { oval('#fff',s,-16,3.4,4); oval('#1c1430',s,-16.5,1.8,2); }
+        x.strokeStyle='#1c1430'; x.lineWidth=1.8; x.beginPath(); x.arc(0,-11,3.4,.3,tau/2-.3); x.stroke();
+        if(q<1) { x.save(); x.beginPath(); x.rect(-40,-80,80,54); x.clip(); draw(k,sin(q*3)*2,-54+q*34-(q?0:sin(t*tau*2)*1.5),24-q*6,q*.5); x.restore(); }
+        x.translate(-18,-27); x.rotate(open?-1.1:0); box('#1c1430',-1.5,-5.5,39,7.5,3); box(d,0,-4,36,4.6,2); x.restore();
+      }
       break;
     }
     case 'homes': {
