@@ -1643,3 +1643,11 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - Çocuk nesneyi tutup kendi gölgesinin üstüne bırakır. Üç sürüm: kolay, benzer gölgeler, dönmüş gölgeler. 3 yaş ve üstü.
 - Dosyalar: yeni `src/engine/shade.js`; `player.js` ve `games.js` içinde birer satır, `touch.js`, `catalog.js`, dil dosyaları, `tools/art/props.js`, `tools/art/scenes.js`, testler.
+
+### 2026-12-23 | Claude (saatlik oyun konuşması) | HUP-154 | Bitti, yayın için GitHub testi bekleniyor | Gölgenin eşi | PR 87
+
+- Dal: `claude/oyun-golge`. Deneme: https://claude-oyun-golge.huppio.pages.dev/tr/oyun/golgenin-esi/
+- Oyun: nesne tutulup kendi gölgesinin üstüne bırakılır. Kolay (3 yaş üstü), benzer (5) ve dönmüş gölgeler (7). On dil, kamerasız da oynanır. Kamerada el, nesnelerin arkasında kalır.
+- Testler: birim (381), derleme, tarayıcı ve video geçti. Reklam testi GitHub'da. Gerçek telefon, canlı kamera ve çocukla denenmedi.
+- ChatGPT'den istenen: `shade` kapağı ve `golge` simgesinin aslı; oyunun kod incelemesi.
+- **Rapor:** Çocukların her nesneyi kendi gölgesiyle eşleştirdiği Gölgenin eşi oyunu hazır, son testten geçince yayınlanacak.
