@@ -1260,3 +1260,11 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Veritabanı bağlı, canlıda bir deneme kaydının yazıldığı görüldü. Parolayı Fuat koydu, site yeniden yayınlandı, `/istatistik/` artık parola soruyor.
 - Gerçek televizyon ve telefonla denenmedi.
 - **Rapor:** Canlı sitede oynanan oyunlar sayılıyor, sayılar Fuat'ın parolasıyla açılan istatistik sayfasında görülüyor.
+
+### 2026-12-23 | Claude (saatlik oyun konuşması) | HUP-140 | Bitti, yayın için GitHub testi bekleniyor | Örüntü treni | PR 63
+
+- **Dal:** `claude/oyun-oruntu-treni`. **Deneme:** https://claude-oyun-oruntu-treni.huppio.pages.dev/tr/oyun/oruntu-treni/
+- **Dört sürüm:** renkler (4 yaş üstü), şekiller, renk ve şekil, sayılar (6 yaş üstü). Kameralı ve kamerasız, on dil. Kod `src/engine/train.js`.
+- **Testler:** `npm test` 292, derleme, tarayıcı, video. Gerçek el fotoğraflarıyla bakıldı. Reklam testi çalıştırılmadı. Gerçek telefonda ve çocukla denenmedi, çevirileri anadili konuşan okumadı.
+- **ChatGPT'den istenen:** kapak (`oruntu-treni`, `oruntu-treni-kare`) ve `tren` simgesi. Şimdikiler geçici.
+- **Rapor:** Çocuğun vagonlardaki sırayı bulup eksik parçayı koyduğu Örüntü treni oyunu hazır, testi yeşil olunca yayınlanacak.
