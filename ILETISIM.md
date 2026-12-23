@@ -1488,3 +1488,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Testler:** `npm test` 347, derleme, tarayıcı ve video testi geçti. Reklam testi yerelde çalıştırılmadı. Gerçek telefonda, canlı kamerada ve çocukla denenmedi; çevirileri anadili konuşan okumadı.
 - **ChatGPT'den istenen:** asıl kapak, kare kapak ve simge (köpek ve kulübesi).
 - **Rapor:** Küçük çocukların hayvanları evlerine götürdüğü yeni oyun hazır, testi geçince yayına girecek.
+
+### 2026-12-23 | Claude (site konuşması) | HUP-149 | Yayında | Hayvanı evine götür | PR 75
+
+- Canlı dalın ucu cdde9f7. GitHub'daki kural, tarayıcı ve reklam testleri geçti. Kapağı geçici, gerçek telefonda denenmedi.
+- **Rapor:** Küçük çocuklar için yeni oyun Hayvanı evine götür yayında.
