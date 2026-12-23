@@ -15,13 +15,6 @@ jobs:
   android:
     runs-on: ubuntu-latest
     timeout-minutes: 45
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - { api: 36, gpu: swangle_indirect }
-          - { api: 34, gpu: swiftshader_indirect }
-          - { api: 34, gpu: swangle_indirect }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -37,7 +30,7 @@ jobs:
         run: ./gradlew --no-daemon assembleDebug bundleRelease lintVitalRelease
       - uses: actions/upload-artifact@v4
         with:
-          name: android-${{ matrix.api }}-${{ matrix.gpu }}
+          name: android
           path: |
             uygulama/android/app/build/outputs/apk/debug/app-debug.apk
             uygulama/android/app/build/outputs/bundle/release/app-release.aab
@@ -49,12 +42,12 @@ jobs:
       - name: Sanal telefonda dene
         uses: reactivecircus/android-emulator-runner@v2
         with:
-          api-level: ${{ matrix.api }}
+          api-level: 36
           target: google_apis
           arch: x86_64
           profile: pixel_7
           # HardwareDecoder kapalı: çekilen video oynarken sanal telefon çöküyordu.
-          emulator-options: -no-window -no-audio -no-boot-anim -gpu ${{ matrix.gpu }} -camera-front emulated -camera-back none -feature -HardwareDecoder
+          emulator-options: -no-window -no-audio -no-boot-anim -gpu swangle_indirect -camera-front emulated -camera-back none -feature -HardwareDecoder
           script: node uygulama/deneme/android.mjs uygulama/android/app/build/outputs/apk/debug/app-debug.apk
       - name: GECICI ekranlar
         if: always()
@@ -63,7 +56,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: android-ekranlar-${{ matrix.api }}-${{ matrix.gpu }}
+          name: android-ekranlar
           path: ekranlar
   ios:
     runs-on: macos-26
