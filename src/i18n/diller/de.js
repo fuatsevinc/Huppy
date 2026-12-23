@@ -73,6 +73,7 @@ export default {
       beam: 'Die linke Hälfte lenkt das linke U-Boot, die rechte das rechte',
       scale: 'Zieh ein Gewicht auf die rechte Schale',
       pizza: 'Lege Stücke auf den Teller und tippe dann auf die Glocke',
+      sling: 'Roboter festhalten, zurückziehen, loslassen',
       xray: 'Zieh mit dem Finger ein Fenster über die Familie',
       hours: 'Greife den Knopf am Zeiger und drehe ihn zur richtigen Zahl',
       train: 'Bring das fehlende Teil zum leeren Wagen',
@@ -101,6 +102,7 @@ export default {
     rpsCount: ['Schere', 'Stein', 'Papier', 'Zeig!'], rpsResult: ['Unentschieden', 'Gewonnen!', 'Verloren'], rpsHand: 'Zeig deine Hand', you: 'Du', computer: 'Computer',
     bodyLost: 'Ich sehe dich nicht, komm zurück', bodyFront: 'Stell dich vor die Kamera', bodyFeet: 'Geh zurück, bis man deine Füße sieht', bodyHead: 'Geh zurück, bis man deinen Kopf sieht', bodyRight: 'Etwas nach rechts', bodyLeft: 'Etwas nach links', bodyNear: 'Komm etwas näher', bodyGood: 'Super, bleib so',
     robots: 'Fang die Roboter!',
+    slingTips: { ku: 'Im Flug noch mal zusammendrücken: Er teilt sich in drei', kr: 'Im Flug noch mal zusammendrücken: Er wird schneller', tu: 'Im Flug tippen: Er teilt sich in drei', tr: 'Im Flug tippen: Er wird schneller' }, slingAgain: 'Versuch es noch mal!',
     xrayParts: ['Daumen', 'Zeigefinger', 'Mittelfinger', 'Ringfinger', 'Kleiner Finger', 'Handgelenk', 'Handfläche'], xrayOnly: 'Nur das soll im Fenster sein: {part}', xrayHa: 'Ha ha ha!', xrayNote: 'Das ist eine Zeichnung, kein echtes Röntgenbild',
     xrayTasks: { el: 'Bring eine ganze Hand ins Fenster', kafa: 'Bring einen Kopf ins Fenster', gozler: 'Nur die Augen ins Fenster, der Mund bleibt draußen', disler: 'Nur die Zähne ins Fenster, die Augen bleiben draußen', agiz: 'Mach im Fenster den Mund ganz weit auf', elkafa: 'Ein Kopf und eine Hand in dasselbe Fenster', kafalar: 'Zwei Köpfe in ein Fenster', gulus: 'Alle machen im Fenster den Mund weit auf' },
     xrayFacts: ['Deine Hand hat 27 Knochen.', 'Dein Daumen hat 2 Knochen, jeder andere Finger hat 3.', 'In deinem Handgelenk sind 8 kleine Knochen.', 'In deiner Handfläche sind 5 lange Knochen.', 'Mehr als die Hälfte deiner Knochen sind in Händen und Füßen.', 'Babys haben mehr Knochen als Erwachsene. Beim Wachsen verbinden sich manche.', 'Dein kleinster Knochen ist im Ohr.'],
@@ -111,6 +113,7 @@ export default {
     alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZÄÖÜ',
     versions: {
       train: { renk: 'Farben: ab 4 Jahren', sekil: 'Formen', ikisi: 'Farbe und Form', sayi: 'Zahlen: ab 6 Jahren' },
+      sling: { kolay: 'Leicht: ab 5 Jahren', usta: 'Meister: 3 Leben' },
       xray: { serbest: 'Frei: Spaß für alle', gorev: 'Mit Aufgaben: 90 Sekunden' },
       hours: { tam: 'Volle Stunden: ab 6', bucuk: 'Halb und Viertel', dakika: 'Fünf Minuten', sonra: 'Wie viel später?' },
       pizza: { kolay: 'Leicht: ab 7 Jahren', denk: 'Gleiche Brüche', topla: 'Addieren', karisik: 'Gemischte Stücke' },
@@ -374,6 +377,12 @@ export default {
       about: 'Der Roboter bestellt Pizza, schreibt die Bestellung aber als Bruch. Lege so viel Pizza auf den Teller und läute die Glocke. In der leichten Variante siehst du den Bruch auch als Bild. Bei gleichen Brüchen machst du eine Hälfte aus einer Pizza mit vier oder acht Stücken. Beim Addieren fügst du zwei Brüche zusammen. Bei gemischten Stücken sind die Stücke verschieden groß.',
       steps: ['Wähle die Variante, die zu dir passt.', 'Greife ein Stück mit den Fingern und öffne die Hand über dem Teller. Ohne Kamera ziehst du es oder tippst einmal darauf.', 'Ist der Teller fertig, läute die Glocke. Mit Kamera hältst du den Finger kurz über die Glocke.', 'Stimmt die Bestellung, kommt die nächste. Es gibt acht.'],
       tips: ['Die untere Zahl sagt, in wie viele gleiche Teile die Pizza geteilt ist, die obere, wie viele gewünscht sind.', 'Erst überlegen, dann läuten: Beim ersten Versuch gibt es drei Punkte.', 'Zu viel? Nimm ein Stück wieder vom Teller.', 'Kommst du nicht weiter, zeigt das Fragezeichen, wie voll der Teller wird, das kostet aber Punkte.'],
+    },
+    sling: {
+      name: 'Roboter-Schleuder', how: 'Roboter festhalten, zurückziehen, Finger öffnen',
+      about: 'Vor dir schwebt eine große Schleuder. Halte den Roboter mit den Fingern fest, zieh das Gummi zurück und lass los: Der Roboter fliegt, wirft die bunten Türme um und weckt die schlafenden Sterne. Der lila Roboter teilt sich in der Luft in drei, der orange wird plötzlich schneller. In jedem Level stehen die Türme anders.',
+      steps: ['Führe deine Hand zum Roboter in der Schleuder und drücke Daumen und Zeigefinger zusammen oder mach eine Faust.', 'Zieh die Hand zurück. Die Punkte zeigen, wohin der Roboter fliegt.', 'Öffne die Finger, dann fliegt der Roboter los. Sind alle Sterne wach, kommt das nächste Level.'],
+      tips: ['Je weiter du ziehst, desto weiter fliegt der Roboter.', 'Wenn du die Hand senkst, fliegt der Roboter nach oben.', 'Drücke die Finger noch mal zusammen, während der lila oder orange Roboter fliegt. Dann wirkt seine Kraft.', 'Jeder übrige Roboter bringt 5 Punkte.', 'Ohne Kamera ziehst du den Roboter und lässt los. Mit der Tastatur zielst du mit den Pfeilen und schießt mit Enter.'],
     },
     xray: {
       name: 'Röntgenlupe', how: 'Finger zusammen, aufziehen und Knochen sehen',

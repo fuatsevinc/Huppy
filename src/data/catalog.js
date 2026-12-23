@@ -23,6 +23,7 @@ import '../engine/scale.js';
 import '../engine/pizza.js';
 import '../engine/hours.js';
 import '../engine/train.js';
+import '../engine/sling.js';
 import '../engine/sketch.js';
 import '../engine/lens.js';
 import { texts, playTexts, fill } from '../i18n/index.js';
@@ -34,7 +35,7 @@ const SECTIONS = ['beden', 'hizli', 'muzik', 'zihin'];
 export const categories = lang => SECTIONS.map(id => ({ id, ...texts(lang).categories[id] }));
 
 // Ana sayfada en önde, büyük karelerde duran oyunlar. Seçim bizim; yeterince oynanma sayılınca yerlerini en çok oynananlar alır (populer.js).
-export const FEATURED = ['pop', 'sketch', 'kick', 'keeper', 'drums', 'slice'];
+export const FEATURED = ['sling', 'pop', 'sketch', 'kick', 'keeper', 'drums'];
 
 // Sıra, sitedeki sıradır. Adres her dilde aynıdır.
 const CONTENT = {
@@ -43,6 +44,7 @@ const CONTENT = {
   dodge: { slug: 'zipla-ve-egil', category: 'beden', color: '#0c94a6' },
   fight: { slug: 'yumruk-ve-tekme', category: 'beden', color: '#2a1f4a' },
   pose: { slug: 'poz-ver', category: 'beden', color: '#b14bff' },
+  sling: { slug: 'robot-sapani', category: 'hizli', color: '#e0561b' },
   pop: { slug: 'balon-patlat', category: 'hizli', color: '#1e7bff' },
   aim: { slug: 'renkli-balon-atisi', category: 'hizli', color: '#0a7fb0' },
   catch: { slug: 'yakala', category: 'hizli', color: '#17b169' },

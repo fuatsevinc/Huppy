@@ -97,6 +97,8 @@ export const PROPS = {
   küp: [() => at(G(box(104, 104, 104, 12, mat('#2f8bff')), at(box(82, 82, 4, 8, mat('#fff')), 0, 0, 54), at(text('B', 74, 0), 0, 2, 60), at(box(82, 82, 4, 8, mat('#ffcb2e')), 54, 0, 0, 0, Math.PI / 2), at(box(82, 82, 4, 8, mat('#ff5d7a')), 0, -54, 0, -Math.PI / 2)), 0, 0, 0, .42, -.55, 0)],
   gemi: [() => G(at(slab([[-74, 0], [74, 0], [48, 42], [-48, 42]], 34, 6, mat('#ff5a2a')), 0, 26, 0), at(slab([[-70, 0], [70, 0], [66, 9], [-66, 9]], 38, 4, mat('#fff')), 0, 26, 0), bar(V(-4, 24), V(-4, -72), 4.5, mat('#8a5a30')), at(slab([[0, 0], [0, 78], [56, 78]], 4, 3, mat('#fff')), 6, -64, 0), at(slab([[0, 0], [0, 60], [-44, 60]], 4, 3, mat('#3fc4ff')), -14, -48, 0), at(slab([[0, 0], [26, 8], [0, 16]], 3, 2, mat('#ffcb2e')), -2, -84, 0))],
   harf: [() => G(at(text('A', 150, 0), -8, 4, 40), at(ball(20, mat('#ffcb2e')), 52, 58, 90))],
+  topbot1: [() => ballBot('#12b8c0')], topbot2: [() => ballBot('#8f3df0', 1)], topbot3: [() => ballBot('#ff7316', 2)],
+  sapan: [() => G(at(slingshot(), 0, 24, 0, 0, 0, 0, .3), at(ballBot('#12b8c0'), 0, -44, 26, 0, 0, 0, .5))],
   çizgi: [() => { const m = mat('#9dff12', { metalness: .85, roughness: .1, clearcoat: 1, emissive: '#9dff12', emissiveIntensity: .3, envMap: STUDIO, envMapIntensity: .9 }); return G(tube([V(-66, 44), V(-48, -30), V(-20, -52), V(-2, 0), V(14, 46), V(44, 34), V(64, -40)], 13, m), at(ball(13, m), -66, 44), at(ball(13, m), 64, -40), at(ball(21, mat('#ff2fe0', { clearcoat: 1 })), -2, 0, 14)); }],
   tren: [() => at(engine(), 0, 8, 0, 0, -.35, 0, .36)],
   saat: [() => at(alarm(300, 0), 0, 6, 0, 0, 0, 0, .33)],
@@ -113,6 +115,15 @@ export const PROPS = {
 export function prop(name, scale = 1.6) { const [make, opt = {}] = PROPS[name]; return render(G(make()), 200, 200, { scale, cx: 0, cy: 0, flat: true, ...opt }); }
 // Aynı nesneyi kapak sahnesine koyar; eğik çizilenler sahnede de eğik durur.
 export { ring };
+// Top robot: maskotun başından yuvarlanan bir top. mood: 0 gülen, 1 göz kırpan, 2 kararlı.
+export const ballBot = (c, mood = 0) => {
+  const white = mat('#f6f3ff', { roughness: .22, clearcoat: 1 }), tint = mat(c, { roughness: .24, clearcoat: 1 }), dark = mat('#171232', { roughness: .1, clearcoat: 1 }), glow = new THREE.MeshBasicMaterial({ color: '#5ff4ff', toneMapped: false }), g = G(ball(66, white), at(ball(1, dark, 48), 4, 4, 30, 0, 0, 0, [51, 38, 42]));
+  g.add(at(new THREE.Mesh(new THREE.SphereGeometry(68, 64, 32, 0, TAU, 0, .82), tint), 0, 0, 0), at(ring(66, 5, tint), 0, 0, -2, 0, 0, 0, 1), bar(V(0, -66), V(0, -78), 3, dark), at(ball(7, glow, 24), 0, -80));
+  for (const s of [-1, 1]) { g.add(at(ball(1, tint, 32), s * 66, 6, 0, 0, 0, 0, [11, 19, 19])); if (mood === 1 && s > 0) g.add(tube([V(14, 2, 71), V(24, -6, 70), V(34, 2, 67)], 3.4, glow)); else g.add(at(ball(1, glow, 24), 4 + s * 20, -1, 69, 0, 0, 0, [7, mood === 2 ? 7 : 10, 4])); if (mood === 2) g.add(bar(V(4 + s * 30, -18, 66), V(4 + s * 12, -11, 71), 3, glow)); }
+  g.add(tube([V(-8, 17, 71), V(4, 25, 70), V(16, 17, 71)], 3.2, glow)); return g;
+};
+// Sapan: sarı çatal, kırmızı uçlar. Tepesi y = -230, dibi y = 230.
+export const slingshot = () => { const w = mat('#ffb01f', { roughness: .28, clearcoat: 1 }), r = mat('#ff3151', { roughness: .25, clearcoat: 1 }); return G(blob([cap(V(0, 40), V(0, 225), 40, 46), cap(V(0, 40), V(-125, -70), 38, 33), cap(V(-125, -70), V(-132, -195), 33, 31), cap(V(0, 40), V(125, -70), 38, 33), cap(V(125, -70), V(132, -195), 33, 31)], 26, w), ...[-1, 1].map(s => at(ball(1, r), s * 132, -200, 0, 0, 0, 0, [44, 30, 44]))); };
 // Oyuncak tren: sola bakan lokomotif ve üstünde yük taşıyan vagon. Tekerlek altı y = 150.
 const wheels = (xs, z = 62) => { const g = G(); for (const X of xs) for (const s of [-1, 1]) g.add(at(ring(30, 10, mat('#2f2a4a')), X, 118, s * z), at(ball(17, mat('#ffc62e', { clearcoat: 1 })), X, 118, s * z)); return g; };
 export const engine = () => {
