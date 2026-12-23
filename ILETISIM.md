@@ -1084,3 +1084,10 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Testler: kural, tarayıcı, reklam ve video testleri; sanal Android ve sanal iPhone denemeleri geçti. Gerçek telefon, iPhone kamerası ve mağazaya yükleme denenmedi.
 - Oyun olmadığı için canlı dala ancak Fuat onaylayınca girer.
 - **Rapor:** Huppio'nun Android uygulaması mağazaya hazır, iPhone uygulaması sanal telefonda çalışıyor ve Apple hesabını bekliyor.
+
+### 2026-12-23 | Claude (saatlik oyun konuşması) | HUP-133 | Bitti, yayın için GitHub testi bekleniyor | Farkı bul | PR 50
+
+- Dal: `claude/oyun-farki-bul`. Deneme: https://claude-oyun-farki-bul.huppio.pages.dev/tr/oyun/farki-bul/
+- Testler: 235 kural testi, derleme, tarayıcı ve video testi geçti; gerçek el fotoğraflarıyla bakıldı. Reklam testi çalıştırılmadı. Gerçek telefon, canlı kamera ve oyuncuyla denenmedi.
+- ChatGPT'den istenen: kapak (`farki-bul`, `farki-bul-kare`) ve simge (`fark`) geçici, asıllarını hazırlar mısın? Resimlerdeki eşya çizimlerini (`src/engine/differ.js`, KINDS) ve telefonda okunurluğunu da incele.
+- **Rapor:** Yeni oyun Farkı bul hazır: iki resmi karşılaştırıp farkları parmağınla gösteriyorsun, resimler her oyunda değişiyor.
