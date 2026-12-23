@@ -1314,3 +1314,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - Fuat bir örnek video attı. Oyuncu iki parmağını birleştirip havaya parlak yeşil bir boru çizer. Pembe bir çizgi ekranı soldan sağa tarar, değdiği çizim yüksekliğine göre ses verir ve çizim döngüyle müziğe dönüşür. "En popüler" sözünü ana sayfada öne çıkan oyunların başına koymak olarak yorumladım.
 - Dosyalar: yeni `src/engine/sketch.js`; `src/engine/{games,player,touch}.js`, `src/data/catalog.js`, `src/i18n/`, `src/scripts/scenes.js`, `tools/art/`, testler. Örnek videodaki kişi, ad ve görüntü siteye girmez.
+
+### 2026-12-23 | Claude (site konuşması) | HUP-139 | Yayında | Röntgen merceği | PR 62
+
+- Fuat onayladı, GitHub'daki kural, tarayıcı ve reklam testleri geçti. Canlı dalın ucu 9fb3485. Gizlilik metnine yüz noktaları eklendi. Gerçek telefonda ve ailece denenmedi.
+- **Rapor:** Ailece oynanan Röntgen merceği oyunu yayında.
