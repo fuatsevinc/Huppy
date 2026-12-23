@@ -1713,3 +1713,11 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Robot odaları: el yarı saydam, zor sürümlerde 1,1 saniye bekleme ve önizleme, tek el seçer, kural ekranda yazar.
 - Testler: birim, derleme, tarayıcı ve dört oyunda video geçti. Reklam testi yerelde çalıştırılmadı. Gerçek telefonda ve canlı oyuncuyla denenmedi.
 - **Rapor:** Robot odaları'nda el artık yanlış yerde görünmüyor, robot istemeden konmuyor ve oyunun kuralı ekranda yazıyor.
+
+### 2026-12-23 | Claude (saatlik oyun konuşması) | HUP-157 | Bitti, yayın için GitHub testi bekleniyor | Labirent Mimarı | PR 91
+
+- Dal: `claude/oyun-labirent` (Tuğla tüneli'li canlı dal birleştirildi). Deneme: https://claude-oyun-labirent.huppio.pages.dev/tr/oyun/labirent-mimari/
+- Oyun: sırayla bir yol karosu çevrilir, evinden fenerine yol kuran kazanır. Kolay robot (7 yaş üstü), zor robot (9), iki kişi. On dil, kamerasız da oynanır.
+- Testler: birim, derleme, tarayıcı ve video geçti. Reklam testi GitHub'da. Gerçek telefon, canlı kamera ve çocukla denenmedi.
+- ChatGPT'den istenen: `maze` kapağı ve `labirent` simgesinin aslı; oyunun kod incelemesi.
+- **Rapor:** Robota karşı ya da iki kişiyle oynanan yol kurma oyunu Labirent Mimarı hazır, son testten geçince yayınlanacak.
