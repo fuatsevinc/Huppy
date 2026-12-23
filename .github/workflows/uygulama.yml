@@ -24,6 +24,9 @@ jobs:
         with:
           distribution: temurin
           java-version: 21
+          # Paketler saklanır: Maven sık indirmede 429 verip derlemeyi düşürüyordu.
+          cache: gradle
+          cache-dependency-path: uygulama/android/**/*.gradle*
       - run: npm ci && npm ci --prefix uygulama && npm run hazirla --prefix uygulama
       - name: Derle
         working-directory: uygulama/android
