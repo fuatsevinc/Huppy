@@ -13,9 +13,9 @@ const far = CATALOG.filter(g => !g.fingers), near = CATALOG.filter(g => g.finger
     <Start label={t.open} />
     <details><summary>{t.connect}</summary><ol>{t.steps.map(s => <li>{s}</li>)}</ol><p>{t.note}</p></details></div>
   <div class="wall"><h2>{t.far}</h2>
-    <ul>{far.map(g => <li><button data-oyun={g.id}><img src={`/kapaklar/${g.slug}.webp?v=10`} width="720" height="480" alt=""><b>{g.name}</b></button></li>)}</ul>
+    <ul>{far.map(g => <li><button data-oyun={g.id}><img src={`/kapaklar/${g.slug}.webp?v=13`} width="720" height="480" alt=""><b>{g.name}</b></button></li>)}</ul>
     <h2>{t.near}</h2>
-    <ul>{near.map(g => <li><a href={`/${lang}/oyun/${g.slug}/`}><img src={`/kapaklar/${g.slug}.webp?v=10`} width="720" height="480" alt=""><b>{g.name}</b></a></li>)}</ul></div>
+    <ul>{near.map(g => <li><a href={`/${lang}/oyun/${g.slug}/`}><img src={`/kapaklar/${g.slug}.webp?v=13`} width="720" height="480" alt=""><b>{g.name}</b></a></li>)}</ul></div>
 </main>
 <Player tv />
 </Base>

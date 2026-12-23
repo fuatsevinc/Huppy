@@ -30,6 +30,11 @@ export const scenes = {
   slime:  ['#8a5cff','#2f1470',''],
   sling:  ['#ffa45c','#a8321a','topbot1 yildiz robot-sevinc'],
   sketch: ['#6a2bd0','#180833',''],
+  words: ['#a77bff','#5b2bc4','ordek robot-merhaba'],
+  recycle: ['#ffd04a','#1f8a4c','a-gazete a-kavanoz robot-merhaba'],
+  homes:  ['#8fdcff','#2f8a35','h-kopek h-ari robot-merhaba'],
+  molecule: ['#4fe0d8','#0a5a70','robot-merhaba robot-sevinc'],
+  float:  ['#b88aff','#0f62c0','robot-merhaba robot-sevinc ordek tas'],
   train:  ['#7fd8ff','#14603a','robot-merhaba robot-sevinc'],
   xray:   ['#3aa0e0','#141c5c',''],
   hours:  ['#35c9d8','#0a4a66','robot-dusun robot-sevinc'],
@@ -352,6 +357,55 @@ export function paint(ctx, id, time, target) {
       for(let i=1;i<5;i++) line('#ffffff22',.6,0,i*20,100,i*20); run('#a6ff2a40',12,12,end); run('#3f6410',7,12,end); run('#a9f51c',4.6,12,end,1); run('#f4ffd8',1.2,12,end,-1.4);
       if(X>0){ run('#ffd9fb',4,max(12,X-11),Math.min(86,X)); line('#ff2fe650',4,X,0,X,100); line('#ff4fe9',1.3,X,0,X,100); if(X>12&&X<86){ oval('#ff18e060',X,at(X),10); oval('#ff18e0',X,at(X),6.5); oval('#fff',X,at(X),2.2); note(X+5,at(X)-13-3*beat,'#ffeb59'); } }
       else { oval('#c8ff3c',end,at(end),3.4); oval('#fff',end,at(end),1.4); }
+      break;
+    }
+    case 'words': {
+      // Üç harf sırayla yerine oturur, ördek zıplar.
+      const all=t>.62; draw('ordek',50,24-(all?Math.abs(sin(t*tau*4))*5:0),32,sin(t*tau*2)*.05);
+      ['A','B','C'].forEach((c,i)=>{ const X=22+i*28, a=.08+i*.18, q=Math.max(0,Math.min(1,(t-a)/.14)), w=11, y=88+(55-88)*q-sin(q*tau/2)*4-(all?Math.max(0,sin(t*30-i))*3*Math.max(0,1-(t-.62)*4):0), u=[78,22,50][i]*(1-q)+X*q;
+        x.strokeStyle='#ffffffc0'; x.lineWidth=1.6; x.setLineDash([3.4,3]); x.strokeRect(X-w,55-w,w*2,w*2); x.setLineDash([]); box('#1c1430',u-w-1.6,y-w-1.6,w*2+3.2,w*2+3.2,5); box(['#c4284a','#1b5cc4','#cc8400'][i],u-w,y-w,w*2,w*2,4); box(['#ff4d6a','#2f86ff','#ffb31a'][i],u-w,y-w,w*2,w*2-2.4,4);
+        x.fillStyle='#fff'; x.font='800 16px Rubik,system-ui,sans-serif'; x.textAlign='center'; x.textBaseline='middle'; x.fillText(c,u,y); });
+      break;
+    }
+    case 'recycle': {
+      // Gazete mavi kutuya, kavanoz yeşil kutuya düşer; kutular kapağını açıp yer.
+      const go=(a,b)=>Math.max(0,Math.min(1,(t-a)/(b-a)));
+      for(const [k,u,c,d,a] of [['a-gazete',27,'#2f7df0','#1b57b8',.08],['a-kavanoz',73,'#2fae4e','#1b7a36',.5]]) {
+        const q=go(a,a+.24), e=go(a+.24,a+.42), open=q>0&&e<.4?1:0, z=1+(e>0&&e<1?sin(e*tau*2)*.06*(1-e):0);
+        x.save(); x.translate(u,64); x.scale(z,2-z);
+        box('#1c1430',-17,-27,34,28,4); box(c,-15.4,-25.4,30.8,24.8,3); box(d,8,-25.4,7.4,24.8,2);
+        if(e>0&&e<1) { x.strokeStyle='#1c1430'; x.lineWidth=1.8; for(const s of [-5,5]) { x.beginPath(); x.arc(s,-15,2.4,tau/2,tau); x.stroke(); } } else for(const s of [-5,5]) { oval('#fff',s,-16,3.4,4); oval('#1c1430',s,-16.5,1.8,2); }
+        x.strokeStyle='#1c1430'; x.lineWidth=1.8; x.beginPath(); x.arc(0,-11,3.4,.3,tau/2-.3); x.stroke();
+        if(q<1) { x.save(); x.beginPath(); x.rect(-40,-80,80,54); x.clip(); draw(k,sin(q*3)*2,-54+q*34-(q?0:sin(t*tau*2)*1.5),24-q*6,q*.5); x.restore(); }
+        x.translate(-18,-27); x.rotate(open?-1.1:0); box('#1c1430',-1.5,-5.5,39,7.5,3); box(d,0,-4,36,4.6,2); x.restore();
+      }
+      break;
+    }
+    case 'homes': {
+      // Köpek zıplaya zıplaya kulübesine gider ve orada sevinir.
+      const q=Math.max(0,Math.min(1,(t-.06)/.48)), home=t>.54, u=94+(34-94)*q, v=home?46-Math.abs(sin(t*30))*5*Math.max(0,1-(t-.54)*3):52-6*q-Math.abs(sin(q*tau*2))*9;
+      oval('#5fc94e',50,80,90,38); x.save(); x.translate(8,4); x.scale(.72,.72); const roof=(c,d)=>{ x.fillStyle=c; x.beginPath(); x.moveTo(34,3-d); x.lineTo(65+d,31+d*.4); x.lineTo(60,37+d); x.lineTo(34,14+d); x.lineTo(8,37+d); x.lineTo(3-d,31+d*.4); x.fill(); };
+      box('#1c1430',9,26,50,39,3); box('#ffb45c',10.5,27.5,47,36,2); x.fillStyle='#ffb45c'; x.beginPath(); x.moveTo(12,30); x.lineTo(34,11); x.lineTo(56,30); x.fill(); roof('#1c1430',1.6); roof('#ef3b4c',0); box('#1c1430',19,29,30,35,14); box('#4a2a1c',20.5,30.5,27,33,13);
+      draw('h-ari',82+sin(t*tau*2)*5,16+sin(t*tau*4)*3,20,-.1); draw('h-kopek',u,v,home?38:36,home?0:sin(q*tau*4)*.08); x.restore(); break;
+    }
+    case 'molecule': {
+      // İki hidrojen sırayla oksijene takılır, su molekülü sevinçle sallanır.
+      const go=(a,b)=>{ const q=Math.max(0,Math.min(1,(t-a)/(b-a))); return q*q*(3-2*q); }, a=go(.08,.28), b=go(.34,.54), won=t>.56, w=won?sin((t-.56)*26)*.14*Math.exp(-(t-.56)*5):0;
+      const atom=(c,d,u,v,r,k,f)=>{ oval('#1c1430',u,v,r+1.1); oval(d,u,v,r); oval(c,u-r*.12,v-r*.12,r*.84); oval('#ffffffb0',u-r*.38,v-r*.42,r*.24,r*.16); x.font=`800 ${r*1.05}px Rubik,system-ui`; x.textAlign='center'; x.textBaseline='middle'; x.fillStyle=f; x.fillText(k,u,v+r*.08); }, bond=(u,v)=>{ line('#1c1430',5,50,32,u,v); line('#ffcb2e',2.8,50,32,u,v); };
+      x.save(); x.translate(50,38); x.rotate(w); x.translate(-50,-38); const p=[28+(8-28)*(1-a),49+(86-49)*(1-a)], q=[72+(92-72)*(1-b),49+(86-49)*(1-b)];
+      if(a>=1) bond(28,49); else { oval('#ffffff80',28,49,8); } if(b>=1) bond(72,49); else oval('#ffffff80',72,49,8);
+      atom('#ff5a63','#b51433',50,32,14,'O','#fff'); atom('#fff','#b4bcdc',p[0],p[1],9.5,'H','#1c1430'); atom('#fff','#b4bcdc',q[0],q[1],9.5,'H','#1c1430'); x.restore();
+      draw(won?'robot-sevinc':'robot-merhaba',15,17,24); break;
+    }
+    case 'float': {
+      // Ördek suya düşer ve yüzer, taş dibe iner.
+      const top=42, drop=(q)=>Math.max(0,Math.min(1,q)), a=drop((t-.08)/.13), b=drop((t-.42)/.12), c=drop((t-.54)/.24);
+      box('#8fe6ff',0,top,100,60,0); box('#2f9be8',0,64,100,40,0); box('#ffdf9a',0,92,100,10,0);
+      const bob=t>.21?Math.sin((t-.21)*42)*7*Math.exp(-(t-.21)*8)+sin(t*tau*2)*.7:0; draw('ordek',30,6+(top-9-6)*a*a+bob,26,sin(t*tau*2)*.06);
+      draw('tas',70,6+(top-6)*b*b+(84-top)*c,20,c*.4); if(c>0&&c<1) for(let i=0;i<4;i++) oval('#ffffffb0',68+i*2+sin(i*3+t*40),top+(84-top)*c-8-i*5>top?top+(84-top)*c-8-i*5:top+2,1.6-i*.25);
+      for(const [q,u] of [[t-.21,30],[t-.54,70]]) if(q>0&&q<.13) for(let i=-2;i<3;i++) oval('#e8fbff',u+i*(3+q*60),top-Math.sin(q/.13*tau/2)*(11-Math.abs(i)*2.5),1.5);
+      x.globalAlpha=.28; box('#1677e0',0,top,100,60,0); x.globalAlpha=1; x.strokeStyle='#f2fdff'; x.lineWidth=1.8; x.beginPath(); for(let i=0;i<=40;i++) x.lineTo(i*2.5,top+sin(i*.55+t*tau*2)*1.1); x.stroke();
+      draw(c>=1?'robot-sevinc':'robot-merhaba',50,17,20);
       break;
     }
     case 'train': {

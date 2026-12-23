@@ -20,7 +20,7 @@ export async function onRequestGet({ request, env }) {
   const url = new URL(request.url), n = +(url.searchParams.get('gun') ?? 28), days = PERIODS.some(p => p[0] === n) ? n : 28;
   try {
     // Seçilen dönem ve karşılaştırmak için ondan önceki eşit dönem.
-    const from = days ? day(days - 1) : '0000', rows = await query(env.DB, 'SELECT * FROM oynanma WHERE gun >= ?', days ? day(2 * days - 1) : from);
-    return send(page({ rows: rows.filter(r => r.gun >= from), before: rows.filter(r => r.gun < from), days, sort: url.searchParams.get('sirala') || 'hepsi', known: await games(env, request.url), today: day() }));
+    const from = days ? day(days - 1) : '0000', rows = await query(env.DB, 'SELECT * FROM oynanma WHERE gun >= ?', days ? day(2 * days - 1) : from), visits = await query(env.DB, 'SELECT kaynak, SUM(acilis) AS acilis, SUM(basladi) AS basladi, SUM(tur) AS tur, SUM(saniye) AS saniye FROM ziyaret WHERE gun >= ? GROUP BY kaynak ORDER BY acilis DESC, tur DESC', from);
+    return send(page({ rows: rows.filter(r => r.gun >= from), before: rows.filter(r => r.gun < from), visits, days, sort: url.searchParams.get('sirala') || 'hepsi', known: await games(env, request.url), today: day() }));
   } catch (e) { console.error(e); return send(note('Veriler okunamadı', 'Biraz sonra yeniden dene. Ücretsiz planın günlük sınırı dolduysa gece yarısından sonra (UTC) açılır.'), 500); }
 }

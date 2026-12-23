@@ -78,6 +78,11 @@ export default {
       xray: 'Sleep met je vinger een venster over de familie',
       hours: 'Pak de knop van de wijzer en draai naar het juiste getal',
       train: 'Breng het ontbrekende stuk naar de lege wagon',
+      float: 'Laat het ding los aan de kant ‘Drijft’ of ‘Zinkt’',
+      molecule: 'Breng het atoom naar zijn lege plek, of tik op het atoom en dan op de plek',
+      homes: 'Sleep het dier naar zijn huis, of tik op het huis',
+      recycle: 'Sleep het afval naar zijn bak, of tik op het afval en dan op de bak',
+      words: 'Tik op een letter of sleep hem naar zijn plek',
       simon: 'Tik de kleuren in dezelfde volgorde aan',
       rps: 'Tik op steen, papier of schaar',
       beat: 'Tik op de ring als de bal er is',
@@ -107,12 +112,18 @@ export default {
     xrayParts: ['Duim', 'Wijsvinger', 'Middelvinger', 'Ringvinger', 'Pink', 'Pols', 'Handpalm'], xrayOnly: 'Laat alleen dit in het venster zien: {part}', xrayHa: 'Ha ha ha!', xrayNote: 'Dit is een tekening, geen echte röntgenfoto',
     xrayTasks: { el: 'Krijg een hele hand in het venster', kafa: 'Krijg een hoofd in het venster', gozler: 'Alleen de ogen in het venster, de mond erbuiten', disler: 'Alleen de tanden in het venster, de ogen erbuiten', agiz: 'Doe in het venster je mond wijd open', elkafa: 'Een hoofd en een hand in hetzelfde venster', kafalar: 'Twee hoofden in één venster', gulus: 'Allemaal de mond wijd open in een venster' },
     xrayFacts: ['Je hand heeft 27 botjes.', 'Je duim heeft 2 botjes, elke andere vinger heeft er 3.', 'Je pols heeft 8 kleine botjes.', 'Je handpalm heeft 5 lange botten.', 'Meer dan de helft van je botten zit in je handen en voeten.', 'Baby’s hebben meer botten dan volwassenen. Sommige groeien aan elkaar.', 'Je kleinste botje zit in je oor.'],
-    minutes: '{n} min', goal: 'Doelpunt!', hit: 'Geraakt!', jump: 'Spring', duck: 'Buk', goRight: 'Naar rechts', goLeft: 'Naar links', punch: 'Stoot', kick: 'Trap',
+    minutes: '{n} min', molecules: ['Waterstof', 'Zuurstof', 'Stikstof', 'Water', 'Koolstofdioxide', 'Ammoniak', 'Methaan', 'Waterstofperoxide', 'Ethyn (acetyleen)', 'Etheen', 'Ethaan', 'Ureum', 'Koolzuur', 'Azijnzuur', 'Propaan'], floats: 'Drijft', sinks: 'Zinkt', goal: 'Doelpunt!', hit: 'Geraakt!', jump: 'Spring', duck: 'Buk', goRight: 'Naar rechts', goLeft: 'Naar links', punch: 'Stoot', kick: 'Trap',
+    bins: { paper: 'Papier', plastic: 'Plastic', metal: 'Metaal', pack: 'Verpakking', mix: 'Papier en verpakking', glass: 'Glas', bio: 'Etensresten', rest: 'Restafval' },
     pullCorner: 'Pak de rode hoek en trek tot de oppervlakte klopt', withAdult: 'Speel samen met een volwassene', makeArea: 'Maak een oppervlakte van {n} vierkantjes', area: 'Oppervlakte {n}', edge: 'Omtrek {n}', sameEdge: 'Zelfde omtrek, andere oppervlakte!',
     modes: 'Hoe wil je spelen?', version: 'Versie: {name}', film: 'Spelen en filmen', filmEnd: 'Video stoppen en delen', bothHands: 'Laat beide handen zien en pak het instrument', otherHand: 'Laat ook je andere hand zien', tuneDone: 'Bravo, speel het gerust nog eens', perfect: 'Perfect', good: 'Goed',
     songs: { jingle: 'Jingle Bells', nese: 'Ode aan de vreugde', yildiz: 'Altijd is Kortjakje ziek', saints: 'When the Saints', elise: 'Für Elise', turk: 'Turkse mars', cancan: 'Cancan', jacques: 'Vader Jacob' },
     alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
     versions: {
+      words: { golge: 'Schaduwletters: vanaf 5', harf: 'Letters ordenen: vanaf 6', uzun: 'Lange woorden: vanaf 8' },
+      recycle: { iki: 'Twee bakken: vanaf 4', uc: 'Drie bakken: vanaf 5', dort: 'Vier bakken: vanaf 7' },
+      homes: { minik: 'Twee huizen: vanaf 2', uclu: 'Drie huizen: vanaf 3', dortlu: 'Vier huizen: vanaf 4' },
+      molecule: { resim: 'Kijk naar het plaatje', formul: 'Lees de formule', buyuk: 'Grote moleculen' },
+      float: { kolay: 'Bekende dingen: vanaf 4', sasirtan: 'Verrassende dingen', uclu: 'Drie tegelijk' },
       train: { renk: 'Kleuren: vanaf 4', sekil: 'Vormen', ikisi: 'Kleur en vorm', sayi: 'Getallen: vanaf 6' },
       sling: { kolay: 'Makkelijk: vanaf 5', usta: 'Meester: 3 levens' },
       xray: { serbest: 'Vrij: plezier voor iedereen', gorev: 'Met opdrachten: 90 seconden' },
@@ -403,6 +414,36 @@ export default {
       steps: ['Kies de versie die bij je past.', 'Pak een stuk met je hand en breng het boven de lege wagon. Zonder camera sleep je het of tik je erop.', 'Zijn er twee wagons leeg, tik dan op het stuk en daarna op zijn wagon.', 'Er zijn acht treinen. Laat ze allemaal vertrekken.'],
       tips: ['Zeg het patroon hardop: rood, geel, rood… Je oor vindt de volgende.', 'Zoek bij kleur en vorm eerst de kleur en dan de vorm.', 'Kijk bij de getallen hoeveel er per wagon bij komt of af gaat.', 'Kom je er niet uit, dan laat het vraagteken het juiste stuk zien, maar dat kost punten.'],
     },
+    float: {
+      name: 'Drijft het of zinkt het?', how: 'Raad, laat het ding in het water vallen en kijk wat er gebeurt',
+      about: 'Drijft een eend? En een watermeloen? Raad eerst: laat het ding los aan de kant ‘Drijft’ of ‘Zinkt’ van het bad. Het water geeft het antwoord. Wat licht is voor zijn grootte drijft, wat zwaar is voor zijn grootte zinkt. Daarom drijft een grote boomstam en gaat een klein muntje naar de bodem.',
+      steps: ['Kies de versie die bij je past.', 'Pak het ding met je hand en houd het even boven één kant van het bad. Zonder camera sleep je het of tik je op die kant.', 'Het blauwe bord betekent ‘Drijft’, het paarse bord ‘Zinkt’.', 'Er zijn acht rondes. Ook als je fout raadt, krijg je een punt.'],
+      tips: ['Grote dingen zinken niet altijd: een watermeloen drijft.', 'Een bal van klei zinkt, maar een bootje van dezelfde klei drijft, want het zit vol lucht.', 'Het vraagteken weegt het ding tegen een bal water van dezelfde grootte. Is het water zwaarder, dan drijft het ding.', 'Probeer het thuis met een volwassene en een bak water: een sinaasappel drijft met schil en zinkt zonder.'],
+    },
+    molecule: {
+      name: 'Moleculenfabriek', how: 'Verbind de atomen en bouw het bestelde molecuul',
+      about: 'Er is een bestelling: water! Op de kaart staan de naam en de formule van het molecuul. Pak de juiste atomen uit de bakken en zet ze op de lege plekken van de werkbank. Elk atoom heeft evenveel armen als bindingen die het kan maken: waterstof één, zuurstof twee, stikstof drie, koolstof vier. Zit het laatste atoom op zijn plek, dan komt het molecuul tot leven.',
+      steps: ['Kies de versie die bij je past. In de eerste staan er letters op de lege plekken.', 'Pak een atoom met je hand en breng het boven zijn plek. Zonder camera sleep je het, of tik je op het atoom en dan op de plek.', 'Het kleine cijfer in de formule zegt hoeveel er van dat atoom zijn: H₂O heeft twee waterstofatomen en één zuurstofatoom.', 'Er zijn acht bestellingen. Maak ze allemaal klaar.'],
+      tips: ['Tel de strepen bij een lege plek: bij twee strepen hoort een atoom met twee armen, dus zuurstof.', 'Een dubbele streep betekent twee bindingen, een driedubbele drie.', 'Zet eerst het middelste atoom neer en dan de waterstofatomen.', 'Kom je er niet uit, dan laat het vraagteken het volgende atoom zien, maar dat kost punten.'],
+    },
+    homes: {
+      name: 'Breng het dier naar huis', how: 'Pak het dier en zet het in zijn eigen huis',
+      about: 'De dieren zoeken hun huis! De hond wil naar zijn hok, de bij naar haar korf, de spin naar haar web en de pinguïn naar het ijs. Pak het dier met je hand en breng het naar huis. Op de goede plek springt het van blijdschap.',
+      steps: ['Kies de versie die bij je past. Bij twee huizen zie je de schaduw van het dier in zijn huis.', 'Pak het dier met je hand en breng het boven zijn huis. Zonder camera sleep je het met je vinger.', 'Breng je het naar het verkeerde huis, dan gaat het dier terug en probeer je het nog eens.', 'Er zijn acht rondes. Breng alle dieren naar huis.'],
+      tips: ['Een klein kind kan op schoot bij een volwassene spelen: draag het dier samen.', 'Doe de dierengeluiden na: hoe blaft de hond, hoe zoemt de bij?', 'Vraag ‘Wie woont hier?’ en laat het kind de naam zeggen.', 'Kom je er niet uit, dan laat het vraagteken zien waar het dier woont.'],
+    },
+    recycle: {
+      name: 'Afval scheiden', how: 'Pak het afval en gooi het in de goede bak',
+      about: 'Op de band komt afval aan: een krant, een glazen pot, een bananenschil, een conservenblik! Pak elk stuk met je hand en gooi het in de goede bak. De bakken leven: ze doen hun deksel open als je dichtbij komt, eten het goede afval op en geven het verkeerde terug.',
+      steps: ['Kies de versie die bij je past: twee, drie of vier bakken.', 'Pak het afval met je hand en breng het boven de bak. Zonder camera sleep je het met je vinger.', 'Kijk naar de plaatjes en het woord op de bak. De verkeerde bak geeft het afval terug en je probeert het nog eens.', 'Er zijn achttien stukken afval in drie rondes. In elke ronde komen er andere bakken.'],
+      tips: ['In één keer goed geeft twee punten, later gevonden geeft één punt.', 'Een tandenborstel en een spons zijn geen verpakking en gaan bij het restafval.', 'De kleuren van de bakken verschillen per land en zelfs per gemeente. Kijk samen naar de bakken bij jullie in de buurt.', 'Kom je er niet uit, dan laat het vraagteken de goede bak zien.'],
+    },
+    words: {
+      name: 'Bouw het woord', how: 'Zet de letters op volgorde en schrijf wat je ziet',
+      about: 'Op de kaart staat een plaatje en daaronder liggen de letters door elkaar. Pak een letter met je hand en zet hem op de goede plek. Bij de laatste letter springt het woord en viert het plaatje feest. Voor beginnende lezers en voor grotere kinderen.',
+      steps: ['Kies de versie die bij je past. In de eerste zie je de schaduw van de letters op de lege plekken.', 'Kijk naar het plaatje en zeg wat het is. Zoek de eerste letter en zet hem op de eerste plek.', 'Zonder camera hoef je alleen op een letter te tikken, dan gaat hij naar de volgende plek. Slepen mag ook.', 'Er zijn acht woorden. In de laatste versie zijn er twee letters te veel, laat je niet foppen.'],
+      tips: ['Zeg het woord langzaam, klank voor klank: wat hoor je?', 'Zonder fouten krijg je drie punten.', 'Lees het woord samen hardop voor als het af is.', 'Kom je er niet uit, dan laat het vraagteken de volgende letter zien.'],
+    },
     simon: {
       name: 'Kleuren onthouden', how: 'Herhaal de kleuren in dezelfde volgorde',
       about: 'Vier kleuren lichten na elkaar op en jij herhaalt de volgorde met je handen. Elke ronde komt er een kleur bij.',
@@ -469,6 +510,7 @@ export default {
 <p>De site wordt geleverd via servers van Cloudflare, Inc. (VS). Voor de veiligheid en om fouten te vinden kan Cloudflare technische gegevens zoals IP-adres en browsertype korte tijd bewaren. De rechtsgrond is ons gerechtvaardigd belang bij een veilige werking van de site (art. 6 lid 1 onder f AVG). Meer informatie: <a href="https://www.cloudflare.com/privacypolicy/">privacyverklaring van Cloudflare</a>.</p>
 <h2>Spelteller</h2>
 <p>We tellen gespeelde spelletjes om te zien welke populair zijn. Speel je een spel minstens 5 seconden, dan stuurt de site naar onze server de naam van het spel, het aantal rondes en seconden, of je met de camera of met aanraken speelde en of het op de tv-pagina was. Aan het browsertype dat je browser bij elk verzoek vanzelf meestuurt, ziet de server of het een telefoon, tablet, computer of tv is. We bewaren alleen totalen per dag, bij Cloudflare. Je IP-adres, je browsertype of een nummer dat jou identificeert slaan we niet op, en we gebruiken hiervoor geen cookies. De rechtsgrond is ons gerechtvaardigd belang om de site te verbeteren (art. 6 lid 1 onder f AVG). Stuurt je browser het signaal ‘Global Privacy Control’ of ‘Do Not Track’, dan wordt je spel niet geteld.</p>
+<p>Kom je via een video, een advertentie of een artikel over ons, dan kan aan het eind van het adres de naam van die link staan, bijvoorbeeld <code>?k=tiktok</code>. Dan tellen we ook, als totaal per dag, hoe vaak iemand via die link kwam, hoe vaak er een spel werd gestart en hoeveel er werd gespeeld. Terwijl je de site bekijkt, staat die naam alleen in het adres en wordt er niets op je apparaat opgeslagen. Dezelfde regels als hierboven gelden.</p>
 <h2>Advertenties</h2>
 {ads}
 <h2>Kinderen</h2>

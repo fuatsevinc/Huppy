@@ -78,6 +78,11 @@ export default {
       xray: 'Glisse le doigt pour ouvrir une fenêtre sur la famille',
       hours: 'Attrape le bouton de l’aiguille et tourne-la vers le bon chiffre',
       train: 'Amène la pièce manquante au wagon vide',
+      float: 'Lâche l’objet du côté « Flotte » ou « Coule »',
+      molecule: 'Amène l’atome à sa place vide, ou touche l’atome puis la place',
+      homes: 'Fais glisser l’animal vers sa maison, ou touche sa maison',
+      recycle: 'Fais glisser le déchet dans son bac, ou touche le déchet puis le bac',
+      words: 'Touche une lettre ou fais-la glisser à sa place',
       simon: 'Touche les couleurs dans le même ordre',
       rps: 'Touche pierre, feuille ou ciseaux',
       beat: 'Touche l’anneau quand la boule arrive',
@@ -107,12 +112,18 @@ export default {
     xrayParts: ['Pouce', 'Index', 'Majeur', 'Annulaire', 'Auriculaire', 'Poignet', 'Paume'], xrayOnly: 'Montre seulement ceci dans la fenêtre : {part}', xrayHa: 'Ha ha ha !', xrayNote: 'C’est un dessin, pas une vraie radio',
     xrayTasks: { el: 'Mets une main entière dans la fenêtre', kafa: 'Mets une tête dans la fenêtre', gozler: 'Montre seulement les yeux, la bouche reste dehors', disler: 'Montre seulement les dents, les yeux restent dehors', agiz: 'Ouvre grand la bouche dans la fenêtre', elkafa: 'Mets une tête et une main dans la même fenêtre', kafalar: 'Mettez deux têtes dans une seule fenêtre', gulus: 'Ouvrez tous grand la bouche dans une fenêtre' },
     xrayFacts: ['Ta main a 27 os.', 'Ton pouce a 2 os, chaque autre doigt en a 3.', 'Ton poignet a 8 petits os.', 'Ta paume a 5 os longs.', 'Plus de la moitié de tes os sont dans tes mains et tes pieds.', 'Les bébés ont plus d’os que les adultes. Certains se soudent en grandissant.', 'Ton plus petit os est dans ton oreille.'],
-    minutes: '{n} min', goal: 'But !', hit: 'Touché !', jump: 'Saute', duck: 'Baisse-toi', goRight: 'À droite', goLeft: 'À gauche', punch: 'Poing', kick: 'Pied',
+    minutes: '{n} min', molecules: ['Dihydrogène', 'Dioxygène', 'Diazote', 'Eau', 'Dioxyde de carbone', 'Ammoniac', 'Méthane', 'Peroxyde d’hydrogène', 'Acétylène', 'Éthylène', 'Éthane', 'Urée', 'Acide carbonique', 'Acide acétique', 'Propane'], floats: 'Flotte', sinks: 'Coule', goal: 'But !', hit: 'Touché !', jump: 'Saute', duck: 'Baisse-toi', goRight: 'À droite', goLeft: 'À gauche', punch: 'Poing', kick: 'Pied',
+    bins: { paper: 'Papier', plastic: 'Plastique', metal: 'Métal', pack: 'Emballages', mix: 'Papiers et emballages', glass: 'Verre', bio: 'Restes de repas', rest: 'Autres' },
     pullCorner: 'Attrape le coin rouge et tire pour trouver la bonne aire', withAdult: 'Joue avec un adulte', makeArea: 'Fais une aire de {n} carrés', area: 'Aire {n}', edge: 'Périmètre {n}', sameEdge: 'Même périmètre, aire différente !',
     modes: 'Comment veux-tu jouer ?', version: 'Version : {name}', film: 'Jouer et filmer', filmEnd: 'Terminer et partager', bothHands: 'Montre tes deux mains pour tenir l’instrument', otherHand: 'Montre aussi l’autre main', tuneDone: 'Bravo, tu peux recommencer', perfect: 'Parfait', good: 'Bien',
     songs: { jingle: 'Jingle Bells', nese: 'Hymne à la joie', yildiz: 'Ah ! vous dirai-je, maman', saints: 'When the Saints', elise: 'La Lettre à Élise', turk: 'Marche turque', cancan: 'Cancan', jacques: 'Frère Jacques' },
     alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
     versions: {
+      words: { golge: 'Lettres en ombre : dès 5 ans', harf: 'Range les lettres : dès 6 ans', uzun: 'Mots longs : dès 8 ans' },
+      recycle: { iki: 'Deux bacs : dès 4 ans', uc: 'Trois bacs : dès 5 ans', dort: 'Quatre bacs : dès 7 ans' },
+      homes: { minik: 'Deux maisons : dès 2 ans', uclu: 'Trois maisons : dès 3 ans', dortlu: 'Quatre maisons : dès 4 ans' },
+      molecule: { resim: 'Regarde l’image', formul: 'Lis la formule', buyuk: 'Grandes molécules' },
+      float: { kolay: 'Objets connus : dès 4 ans', sasirtan: 'Objets surprenants', uclu: 'Trois à la fois' },
       train: { renk: 'Couleurs : dès 4 ans', sekil: 'Formes', ikisi: 'Couleur et forme', sayi: 'Nombres : dès 6 ans' },
       sling: { kolay: 'Facile : dès 5 ans', usta: 'Expert : 3 vies' },
       xray: { serbest: 'Libre : pour toute la famille', gorev: 'Missions : 90 secondes' },
@@ -403,6 +414,36 @@ export default {
       steps: ['Choisis la version qui te convient.', 'Prends une pièce avec la main et amène-la au-dessus du wagon vide. Sans caméra, fais-la glisser ou touche-la.', 'Si deux wagons sont vides, touche la pièce puis son wagon.', 'Il y a huit trains. Fais-les tous partir.'],
       tips: ['Dis la suite à voix haute : rouge, jaune, rouge… Ton oreille trouvera la prochaine.', 'Avec couleur et forme, cherche d’abord la couleur, puis la forme.', 'Avec les nombres, regarde de combien ça monte ou descend à chaque wagon.', 'Si tu es bloqué, le point d’interrogation montre la bonne pièce, mais il coûte des points.'],
     },
+    float: {
+      name: 'Flotte ou coule ?', how: 'Devine, lâche l’objet dans l’eau et regarde ce qui se passe',
+      about: 'Un canard flotte-t-il ? Et une pastèque ? Devine d’abord : lâche l’objet du côté « Flotte » ou du côté « Coule » du bassin. L’eau donne la réponse. Ce qui est léger pour sa taille flotte, ce qui est lourd pour sa taille coule. Voilà pourquoi une grosse bûche flotte alors qu’une petite pièce tombe au fond.',
+      steps: ['Choisis la version qui te convient.', 'Prends l’objet avec la main et tiens-le un instant au-dessus d’un côté du bassin. Sans caméra, fais-le glisser ou touche ce côté.', 'Le panneau bleu veut dire « Flotte », le panneau violet « Coule ».', 'Il y a huit manches. Même si tu te trompes, tu gagnes un point.'],
+      tips: ['Les gros objets ne coulent pas toujours : une pastèque flotte.', 'Une boule de pâte à modeler coule, mais un bateau fait avec la même pâte flotte, car il est plein d’air.', 'Le point d’interrogation pèse l’objet contre une boule d’eau de même taille. Si l’eau est plus lourde, l’objet flotte.', 'Essaie à la maison avec un adulte et un saladier d’eau : une orange flotte avec sa peau et coule sans elle.'],
+    },
+    molecule: {
+      name: 'L’usine à molécules', how: 'Assemble les atomes et construis la molécule commandée',
+      about: 'Une commande vient d’arriver : de l’eau ! La carte montre le nom et la formule de la molécule. Prends les bons atomes dans les boîtes et pose-les aux places vides de l’établi. Chaque atome a autant de bras que de liaisons possibles : un pour l’hydrogène, deux pour l’oxygène, trois pour l’azote, quatre pour le carbone. Quand le dernier atome est posé, la molécule s’anime.',
+      steps: ['Choisis la version qui te convient. Dans la première, les places vides portent des lettres.', 'Prends un atome avec la main et amène-le au-dessus de sa place. Sans caméra, fais-le glisser, ou touche l’atome puis la place.', 'Le petit chiffre de la formule dit combien il y a de ces atomes : H₂O a deux hydrogènes et un oxygène.', 'Il y a huit commandes. Prépare-les toutes.'],
+      tips: ['Compte les traits qui arrivent à une place vide : deux traits demandent un atome à deux bras, l’oxygène.', 'Un trait double veut dire deux liaisons, un trait triple en veut dire trois.', 'Pose d’abord l’atome du milieu, puis les hydrogènes.', 'Si tu es bloqué, le point d’interrogation montre l’atome suivant, mais il coûte des points.'],
+    },
+    homes: {
+      name: 'Ramène l’animal chez lui', how: 'Prends l’animal et pose-le dans sa maison',
+      about: 'Les animaux cherchent leur maison ! Le chien veut sa niche, l’abeille sa ruche, l’araignée sa toile et le manchot sa banquise. Prends l’animal avec la main et ramène-le chez lui. Au bon endroit, il saute de joie.',
+      steps: ['Choisis la version qui te convient. Avec deux maisons, l’ombre de l’animal est dessinée dans sa maison.', 'Prends l’animal avec la main et amène-le au-dessus de sa maison. Sans caméra, fais-le glisser avec le doigt.', 'Si tu te trompes de maison, l’animal revient et tu peux réessayer.', 'Il y a huit manches. Ramène tous les animaux chez eux.'],
+      tips: ['Un petit enfant peut jouer sur les genoux d’un adulte : portez l’animal ensemble.', 'Imitez les cris des animaux en jouant : comment aboie le chien, comment bourdonne l’abeille ?', 'Demandez : « Qui habite ici ? » et laissez l’enfant dire le nom.', 'Si tu es bloqué, le point d’interrogation montre où habite l’animal.'],
+    },
+    recycle: {
+      name: 'Le tri des déchets', how: 'Prends le déchet et mets-le dans le bon bac',
+      about: 'Les déchets arrivent sur le tapis : un journal, un bocal, une peau de banane, une boîte de conserve ! Prends-les avec la main et mets-les dans le bon bac. Les bacs sont vivants : ils ouvrent leur couvercle quand tu approches, mangent le bon déchet et rendent le mauvais.',
+      steps: ['Choisis la version qui te convient : deux, trois ou quatre bacs.', 'Prends le déchet avec la main et amène-le au-dessus du bac. Sans caméra, fais-le glisser avec le doigt.', 'Regarde les images et le mot sur le bac. Le mauvais bac rend le déchet et tu peux réessayer.', 'Il y a dix-huit déchets en trois tournées. Les bacs changent à chaque tournée.'],
+      tips: ['Tu gagnes deux points si tu trouves du premier coup, un point si tu trouves ensuite.', 'La brosse à dents et l’éponge ne sont pas des emballages : elles vont avec le reste.', 'La couleur des bacs change d’un pays à l’autre et même d’une ville à l’autre. Regardez ensemble les bacs près de chez vous.', 'Si tu es bloqué, le point d’interrogation montre le bon bac.'],
+    },
+    words: {
+      name: 'Construis le mot', how: 'Range les lettres et écris le nom de l’image',
+      about: 'Il y a une image sur la carte et des lettres mélangées en dessous. Prends une lettre avec la main et mets-la à la bonne place. Avec la dernière lettre, le mot saute et l’image fait la fête. Pour les lecteurs débutants et pour les plus grands.',
+      steps: ['Choisis la version qui te convient. Dans la première, l’ombre des lettres apparaît aux places vides.', 'Regarde l’image et dis son nom. Trouve la première lettre et mets-la à la première place.', 'Sans caméra, il suffit de toucher une lettre : elle va à la place suivante. Tu peux aussi la faire glisser.', 'Il y a huit mots. Dans la dernière version, deux lettres sont en trop, ne te fais pas piéger.'],
+      tips: ['Dis le mot lentement, son par son : qu’est-ce que tu entends ?', 'Sans erreur, tu gagnes trois points.', 'Lisez ensemble le mot terminé à voix haute.', 'Si tu es bloqué, le point d’interrogation montre la lettre suivante.'],
+    },
     simon: {
       name: 'Mémoire des couleurs', how: 'Répète les couleurs dans le même ordre',
       about: 'Quatre couleurs s’allument l’une après l’autre et tu répètes l’ordre avec les mains. À chaque tour, une couleur s’ajoute.',
@@ -469,6 +510,7 @@ export default {
 <p>Le site est diffusé par les serveurs de Cloudflare, Inc. (États-Unis). Pour la sécurité et la recherche d’erreurs, Cloudflare peut conserver brièvement des données techniques comme l’adresse IP et le type de navigateur. La base légale est notre intérêt légitime à faire fonctionner le site en sécurité (art. 6, par. 1, point f du RGPD). Détails : <a href="https://www.cloudflare.com/privacypolicy/">politique de confidentialité de Cloudflare</a>.</p>
 <h2>Compteur de parties</h2>
 <p>Nous comptons les parties jouées pour savoir quels jeux plaisent. Si tu joues à un jeu pendant au moins 5 secondes, le site envoie à notre serveur le nom du jeu, le nombre de parties et de secondes, si tu as joué avec la caméra ou en touchant l’écran, et si c’était sur la page télévision. Grâce au type de navigateur que ton navigateur envoie de lui-même à chaque requête, le serveur distingue téléphone, tablette, ordinateur et télévision. Seuls des totaux par jour sont enregistrés, chez Cloudflare. Nous n’enregistrons ni ton adresse IP, ni ton type de navigateur, ni aucun numéro qui t’identifie, et nous n’utilisons pas de cookie pour cela. La base juridique est notre intérêt légitime à améliorer le site (art. 6, par. 1, point f du RGPD). Si ton navigateur envoie le signal « Global Privacy Control » ou « Do Not Track », ta partie n’est pas comptée.</p>
+<p>Si tu arrives depuis une vidéo, une publicité ou un article qui parle de nous, l’adresse peut se terminer par le nom de ce lien, par exemple <code>?k=tiktok</code>. Dans ce cas, nous comptons aussi, en totaux par jour, combien de fois on est venu par ce lien, combien de fois un jeu a été commencé et combien de temps on a joué. Pendant ta visite, ce nom reste seulement dans l’adresse et rien n’est enregistré sur ton appareil. Les mêmes règles que ci-dessus s’appliquent.</p>
 <h2>Publicité</h2>
 {ads}
 <h2>Enfants</h2>
