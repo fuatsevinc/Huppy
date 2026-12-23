@@ -86,6 +86,7 @@ export default {
       shade: 'Pick up the object and drop it on its own shadow',
       maze: 'Tap a tile to turn it and build a path from your home to your lantern',
       brick: 'Drag the paddle left and right and send the ball into the tunnel',
+      compass: 'Tap the wheel when the needle points to the buoy',
       simon: 'Tap the colors in the same order',
       rps: 'Tap rock, paper or scissors',
       beat: 'Tap the ring when the ball reaches it',
@@ -120,8 +121,10 @@ export default {
     pullCorner: 'Grab the red corner and pull to find the right area', withAdult: 'Play with a grown-up', makeArea: 'Make the area {n} squares', area: 'Area {n}', edge: 'Perimeter {n}', sameEdge: 'Same perimeter, different area!',
     modes: 'How shall we play?', version: 'Version: {name}', film: 'Play and film it', filmEnd: 'Finish and share video', bothHands: 'Show both hands to hold the instrument', otherHand: 'Show your other hand too', tuneDone: 'Bravo, play it again if you like', perfect: 'Perfect', good: 'Good',
     songs: { jingle: 'Jingle Bells', nese: 'Ode to Joy', yildiz: 'Twinkle, Twinkle, Little Star', saints: 'When the Saints', elise: 'Für Elise', turk: 'Turkish March', cancan: 'Can-can', jacques: 'Frère Jacques' },
+    compass: ['N', 'E', 'S', 'W'],
     alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
     versions: {
+      compass: { kolay: 'Solo: 7 and up', robot: 'Race the robot: 9 and up', iki: 'Two players' },
       maze: { kolay: 'Easy robot: 7 and up', zor: 'Hard robot: 9 and up', iki: 'Two players' },
       shade: { kolay: 'Easy shadows: 3 and up', benzer: 'Similar shadows: 5 and up', donuk: 'Turned shadows: 7 and up' },
       brick: { kolay: 'Easy: 5 and up', usta: 'Master: narrow tunnels' },
@@ -474,6 +477,12 @@ export default {
       about: 'Every tile on the board holds a piece of path. Take turns turning one tile and build an unbroken path from your home to your own lantern. Your light starts at home and runs along every tile that connects. Play against the robot or a friend.',
       steps: ['Choose a version: easy robot, hard robot or two players.', 'Blue is your colour. See how far your light has come.', 'On your turn, hold your finger over a tile for a moment and it makes a quarter turn. Without a camera, just tap it.', 'Whoever lights their lantern first wins the round. Two rounds win the match.'],
       tips: ['You cannot turn a tile that your rival’s light has reached. Only the tiles next to your own home and lantern are always yours.', 'Tiles that carry your light are safe, your rival cannot spoil them.', 'Watch your rival’s path as well as your own.', 'When the bar at the top runs out, the player closer to their lantern wins.'],
+    },
+    compass: {
+      name: 'Compass Captain', how: 'Hit the wheel when the needle points the right way',
+      about: 'Your boat has to pass three buoys in order. The compass needle keeps turning. The moment it points towards the next buoy, hit the wheel and the boat sails that way. Play alone, against the robot or with a friend.',
+      steps: ['Choose a version: solo, race the robot or two players.', 'Find the glowing buoy on the map. Which way is it from your boat? N is north, E is east, S is south and W is west.', 'When the needle points that way, move your finger onto the wheel. Take it off again before the next go. Without a camera, tap the wheel or press the space bar.', 'Solo, finish three maps. In a race, whoever passes three buoys first wins the map, and two maps win the race.'],
+      tips: ['The letters around the map match the letters on the compass.', 'If you sail the wrong way, the boat comes back and the compass shows the right direction in yellow.', 'In a race, the closer your aim, the more stars you get. In a tie, more stars win.', 'Wait for the needle, no need to rush: it comes round to the same direction again.'],
     },
     simon: {
       name: 'Colour memory', how: 'Repeat the colours in the same order',

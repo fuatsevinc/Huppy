@@ -18,6 +18,7 @@ import { drawFront } from '../src/engine/hand.js';
 import { apart, newCount } from '../src/engine/count.js';
 import { jellyAt, makeThrow, path, RULES as BEAM, THROWS } from '../src/engine/beam.js';
 import { flow, wrong } from '../src/engine/circuit.js';
+import { COLS as MAPW, ROWS as MAPH, bearing, newChart, off, robotSlip, starsFor } from '../src/engine/compass.js';
 import { LIMIT, SIZES, away, free, gates, newMaze, reach, robotTurn } from '../src/engine/maze.js';
 import { KIN, PLAIN, SHADES, newShades } from '../src/engine/shade.js';
 import { BRICK, COLS, LEVELS as BRICKS, ROWS, RULES as BRICKING, WALL, readLevel } from '../src/engine/brick.js';
@@ -1489,4 +1490,46 @@ test('ses: oyunların istediği her efekt var, her oyunun fon müziği bellidir'
   assert.ok(wanted.size > 10); assert.deepEqual([...wanted].filter(n => !EFFECTS.includes(n)), []);
   for (const g of GAMES) { const t = tuneOf(g); assert.equal(t === null, !!g.music || ['simon', 'free'].includes(g.id), g.id); if (t) assert.ok(TUNES[t], g.id); }
   for (const [id, t] of Object.entries(TUNES)) { assert.equal(t.chords.length, 8, id); assert.equal(t.notes.length, 8, id); for (const b of t.notes) assert.equal(b.length, 8, id); }
+});
+
+// --- Pusula Kaptanı ---
+const captain = (mode, W = 1280, H = 720) => { const g = new Game('compass', W, H, null, { touch: true, mode }), t = new Touch(), step = (n = 1) => { for (let i = 0; i < n && !g.over; i++) g.update(1 / 60, t.hands(g, 1 / 60)); }; g.wait = 0; step(50); return { g, t, step }; };
+const hitWheel = s => { const w = s.g.compassPlace().wheel; tap(s, w.x, w.y); s.step(1); };
+// İbre hedefe en çok err derece yaklaşınca dümene basar.
+const steer = (s, err = 3, miss = false) => { const { g } = s, Q = g.compass_; for (let i = 0; i < 1500 && !Q.sail && !Q.end; i++) { const d = off(Q.solo ? Q.idx * 45 : Q.ang, g.compassGoal()); if (Q.aim === null && Q.t > .8 && (miss ? d > 30 : d <= err) && (!Q.solo || Q.dwell > .3)) hitWheel(s); else s.step(1); } };
+
+test('pusula kaptanı: yön hesabı doğru, haritadaki duraklar ayrık ve sekiz yöndedir', () => {
+  const o = { x: 3, y: 3 }; for (const [x, y, a] of [[3, 1, 0], [5, 1, 45], [5, 3, 90], [3, 5, 180], [1, 3, 270]]) assert.ok(off(bearing(o, { x, y }), a) < .01); assert.equal(off(350, 10), 20); assert.deepEqual([0, 6, 7, 11, 12, 17, 18, 180].map(starsFor), [3, 3, 2, 2, 1, 1, 0, 0]);
+  for (const dirs of [[0, 90, 180, 270], [0, 45, 90, 135, 180, 225, 270, 315], null]) for (let k = 0; k < 80; k++) { const { P, isles } = newChart(dirs); assert.equal(P.length, 4); for (const p of [...P, ...isles]) assert.ok(p.x >= .5 && p.x <= MAPW - .5 && p.y >= .5 && p.y <= MAPH - .5); P.forEach((p, i) => P.slice(i + 1).forEach(q => assert.ok(Math.hypot(p.x - q.x, p.y - q.y) > 1.3))); if (dirs) for (let i = 0; i < 3; i++) assert.ok(dirs.some(d => off(d, bearing(P[i], P[i + 1])) < .01)); }
+});
+
+test('pusula kaptanı: tek başına üç harita biter, hatasız oyun tam puan alır; yanlış yön gemiyi geri getirir', () => {
+  for (const [W, H] of [[1280, 720], [640, 1280]]) { const s = captain('kolay', W, H), { g } = s; for (let k = 0; k < 40 && !g.over; k++) { if (g.compass_.end) s.step(200); else { steer(s); s.step(150); } } assert.ok(g.over); assert.equal(g.score, 27); }
+  const s = captain('kolay'), { g } = s, Q = g.compass_; steer(s, 3, true); assert.equal(Q.sail.stars, 0); assert.ok(off(Q.hint, g.compassGoal()) < .01); s.step(100); assert.equal(Q.legs[0], 0); assert.equal(g.score, 0); assert.deepEqual(g.compassShip(0), Q.P[0]); steer(s); s.step(150); assert.equal(Q.legs[0], 1); assert.equal(g.score, 2); assert.equal(Q.hint, null);
+});
+
+test('pusula kaptanı: iki kişi sırayla oynar, eşit sıra kullanır, iki harita alan kazanır', () => {
+  const s = captain('iki'), { g } = s, Q = g.compass_; steer(s); assert.equal(Q.turn, 0); s.step(150); assert.equal(Q.turn, 1); steer(s, 3, true); s.step(120); assert.equal(Q.turn, 0); assert.deepEqual(Q.legs, [1, 0]); assert.deepEqual(Q.turns, [1, 1]);
+  let guard = 0; while (!g.over && guard++ < 80) { const q = g.compass_; if (q.end) { assert.equal(q.turns[0], q.turns[1]); s.step(200); continue; } steer(s, 3, q.turn === 1); s.step(150); } assert.ok(g.over); assert.deepEqual(g.compass_.wins, [2, 0]); assert.equal(g.score, 6);
+  // Kimse şamandıraya ulaşamasa da maç biter.
+  const z = captain('iki'); guard = 0; while (!z.g.over && guard++ < 120) { if (z.g.compass_.end) z.step(200); else { steer(z, 3, true); z.step(120); } } assert.ok(z.g.over); assert.equal(z.g.score, 0);
+});
+
+test('pusula kaptanı: robot kendi oynar, bazen kaçırır; sıra ondayken dümen çalışmaz', () => {
+  let n = 0, hit = 0; for (let i = 0; i < 4000; i++) { n++; hit += starsFor(Math.abs(robotSlip())) > 0; } assert.ok(hit / n > .64 && hit / n < .76, hit / n);
+  const s = captain('robot'), { g } = s, Q = g.compass_; steer(s); while (Q.turn === 0) s.step(1); hitWheel(s); assert.equal(Q.sail, null); s.step(420); assert.equal(Q.turns[1], 1); assert.equal(Q.turn, 0);
+  let guard = 0; while (!g.over && guard++ < 200) { if (g.compass_.end || g.compass_.turn) s.step(60); else { steer(s); s.step(150); } } assert.ok(g.over); assert.ok(g.compass_.wins[0] >= 1); assert.ok(g.score >= 12);
+});
+
+test('pusula kaptanı: kamerada dümene girmek bir kez basar, içinde kalmak ve kaybolan el basmaz', () => {
+  const g = new Game('compass', 1280, 720, null, { mode: 'iki' }), h = { hs: 90, l: [] }, pose = p => { h.l = Array.from({ length: 21 }, () => ({ ...p })); }, go = (n, hands = [h]) => { for (let i = 0; i < n; i++) g.update(1 / 60, hands); }, w = g.compassPlace().wheel;
+  g.wait = 0; pose(w); go(60); const Q = g.compass_; assert.equal(Q.sail, null); go(20, []); go(20); assert.equal(Q.sail, null, 'el dümende belirdi'); pose({ x: 100, y: 600 }); go(5); pose(w); h.lost = true; go(5); assert.equal(Q.sail, null); h.lost = false; pose({ x: 100, y: 600 }); go(5); pose(w); go(2); assert.ok(Q.sail); go(200); assert.equal(Q.turns[0], 1); assert.equal(Q.turns[1], 0); assert.equal(g.turned(390, 844).compass_, Q);
+});
+
+test('pusula kaptanı: harita, pusula ve dümen ekrana sığar, birbirine ve düğmelere binmez; boşluk tuşu basar', () => {
+  for (const [W, H] of [[1280, 720], [1280, 640], [1280, 590], [960, 720], [640, 1280], [720, 1280], [720, 960]]) {
+    const g = new Game('compass', W, H, null, { touch: true, mode: 'iki' }), P = g.compassPlace(), m = `${W}x${H}`, b = P.s * .3; assert.ok(P.s > g.U * .06, `${m} ${P.s / g.U}`); assert.ok(P.x - b >= 0 && P.x + P.w + b <= W && P.y - b > P.chips.y + g.U * .05 && P.y + P.h + b <= H * .95, m);
+    for (const c of [P.dial, P.wheel]) { assert.ok(c.r > g.U * .09, `${m} ${c.r / g.U}`); assert.ok(c.x + c.r <= W && c.y + c.r <= H * .9, m); assert.ok(W > H ? c.x - c.r > P.x + P.w + b && c.y - c.r > H * .28 : c.y - c.r > P.y + P.h + b, m); } assert.ok(Math.hypot(P.dial.x - P.wheel.x, P.dial.y - P.wheel.y) > P.dial.r + P.wheel.r, m);
+  }
+  const s = captain('iki'); s.t.key(' ', true, s.g); s.step(1); assert.ok(s.g.compass_.sail);
 });

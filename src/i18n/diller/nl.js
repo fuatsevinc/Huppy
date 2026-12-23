@@ -86,6 +86,7 @@ export default {
       shade: 'Pak het voorwerp en leg het op zijn eigen schaduw',
       maze: 'Tik op een tegel om hem te draaien en maak een pad van je huis naar je lantaarn',
       brick: 'Sleep de plank heen en weer en stuur de bal de tunnel in',
+      compass: 'Tik op het stuurwiel als de naald naar de boei wijst',
       simon: 'Tik de kleuren in dezelfde volgorde aan',
       rps: 'Tik op steen, papier of schaar',
       beat: 'Tik op de ring als de bal er is',
@@ -120,8 +121,10 @@ export default {
     pullCorner: 'Pak de rode hoek en trek tot de oppervlakte klopt', withAdult: 'Speel samen met een volwassene', makeArea: 'Maak een oppervlakte van {n} vierkantjes', area: 'Oppervlakte {n}', edge: 'Omtrek {n}', sameEdge: 'Zelfde omtrek, andere oppervlakte!',
     modes: 'Hoe wil je spelen?', version: 'Versie: {name}', film: 'Spelen en filmen', filmEnd: 'Video stoppen en delen', bothHands: 'Laat beide handen zien en pak het instrument', otherHand: 'Laat ook je andere hand zien', tuneDone: 'Bravo, speel het gerust nog eens', perfect: 'Perfect', good: 'Goed',
     songs: { jingle: 'Jingle Bells', nese: 'Ode aan de vreugde', yildiz: 'Altijd is Kortjakje ziek', saints: 'When the Saints', elise: 'Für Elise', turk: 'Turkse mars', cancan: 'Cancan', jacques: 'Vader Jacob' },
+    compass: ['N', 'O', 'Z', 'W'],
     alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
     versions: {
+      compass: { kolay: 'Alleen: vanaf 7', robot: 'Race tegen de robot: vanaf 9', iki: 'Met z’n tweeën' },
       maze: { kolay: 'Makkelijke robot: vanaf 7', zor: 'Moeilijke robot: vanaf 9', iki: 'Met z’n tweeën' },
       shade: { kolay: 'Makkelijke schaduwen: vanaf 3', benzer: 'Schaduwen die op elkaar lijken: vanaf 5', donuk: 'Gedraaide schaduwen: vanaf 7' },
       brick: { kolay: 'Makkelijk: vanaf 5', usta: 'Meester: smalle tunnels' },
@@ -474,6 +477,12 @@ export default {
       about: 'Op elke tegel ligt een stukje pad. Draai om de beurt één tegel en maak een pad zonder gaten van je eigen huis naar je eigen lantaarn. Je licht begint bij je huis en loopt over elke verbonden tegel. Speel tegen de robot of met een vriend.',
       steps: ['Kies de versie: makkelijke robot, moeilijke robot of met z’n tweeën.', 'Blauw is jouw kleur. Kijk hoe ver je licht al is.', 'Houd je vinger, als je aan de beurt bent, even boven een tegel: hij draait een kwartslag. Zonder camera is tikken genoeg.', 'Wie zijn lantaarn als eerste aansteekt, wint de ronde. Met twee rondes win je de wedstrijd.'],
       tips: ['Een tegel met het licht van de ander kun je niet draaien. Alleen de tegels bij je eigen huis en lantaarn zijn altijd van jou.', 'Tegels met jouw licht zijn veilig, de ander kan ze niet kapotmaken.', 'Let ook op het pad van de ander.', 'Is de balk bovenaan leeg, dan wint wie het dichtst bij zijn lantaarn is.'],
+    },
+    compass: {
+      name: 'Kompaskapitein', how: 'Druk op het stuurwiel als de naald goed wijst',
+      about: 'Je boot moet op volgorde langs drie boeien. De kompasnaald draait rond. Wijst hij naar de volgende boei, druk dan op het stuurwiel en de boot vaart die kant op. Speel alleen, tegen de robot of met een vriend.',
+      steps: ['Kies de versie: alleen, race tegen de robot of met z’n tweeën.', 'Zoek de boei die oplicht op de kaart. In welke richting ligt hij vanaf je boot? N is noord, O oost, Z zuid en W west.', 'Wijst de naald die kant op, beweeg je vinger dan naar het stuurwiel. Haal hem weg voor de volgende beurt. Zonder camera tik je op het stuurwiel of druk je op de spatiebalk.', 'Alleen maak je drie kaarten af. In de race wint wie als eerste langs drie boeien is de kaart, en met twee kaarten win je de race.'],
+      tips: ['De letters langs de kaart zijn dezelfde als op het kompas.', 'Vaar je de verkeerde kant op, dan komt de boot terug en toont het kompas de goede richting in geel.', 'In de race krijg je meer sterren als je preciezer mikt. Bij gelijkspel winnen de meeste sterren.', 'Wacht rustig op de naald, hij komt weer langs dezelfde richting.'],
     },
     simon: {
       name: 'Kleuren onthouden', how: 'Herhaal de kleuren in dezelfde volgorde',

@@ -88,6 +88,7 @@ export default {
       shade: 'Nesneyi tut, kendi gölgesinin üstüne bırak',
       maze: 'Bir karoya dokun, dönsün; evinden fenerine yol kur',
       brick: 'Çubuğu sağa sola sürükle, topu tünele yolla',
+      compass: 'İbre şamandıranın yönünü gösterince dümene dokun',
       simon: 'Yanan renklere aynı sırayla dokun',
       rps: 'Taşa, kağıda ya da makasa dokun',
       beat: 'Top halkaya gelince halkaya dokun',
@@ -122,8 +123,10 @@ export default {
     pullCorner: 'Kırmızı köşeyi tut ve çek, istenen alanı bul', withAdult: 'Bir büyüğünle oyna', makeArea: 'Alanı {n} kare yap', area: 'Alan {n}', edge: 'Çevre {n}', sameEdge: 'Çevre aynı, alan farklı!',
     modes: 'Nasıl oynayalım?', version: 'Sürüm: {name}', film: 'Videoya çekerek oyna', filmEnd: 'Videoyu bitir ve paylaş', bothHands: 'İki elini göster, çalgıyı tut', otherHand: 'Öbür elini de göster', tuneDone: 'Bravo, baştan çalabilirsin', perfect: 'Harika', good: 'Güzel',
     songs: { jingle: 'Jingle Bells', nese: 'Neşeye övgü', yildiz: 'Küçük yıldız', saints: 'When the Saints', elise: 'Für Elise', turk: 'Türk Marşı', cancan: 'Kankan', jacques: 'Frère Jacques' },
+    compass: ['K', 'D', 'G', 'B'],
     alphabet: 'ABCÇDEFGĞHIİJKLMNOÖPRSŞTUÜVYZ',
     versions: {
+      compass: { kolay: 'Tek başına: 7 yaş üstü', robot: 'Robotla yarış: 9 yaş üstü', iki: 'İki kişi' },
       maze: { kolay: 'Kolay robot: 7 yaş üstü', zor: 'Zor robot: 9 yaş üstü', iki: 'İki kişi' },
       shade: { kolay: 'Kolay gölgeler: 3 yaş üstü', benzer: 'Benzer gölgeler: 5 yaş üstü', donuk: 'Dönmüş gölgeler: 7 yaş üstü' },
       brick: { kolay: 'Kolay: 5 yaş üstü', usta: 'Usta: dar tüneller' },
@@ -476,6 +479,12 @@ export default {
       about: 'Tahtadaki her karoda bir yol parçası var. Sırayla birer karoyu çevirin ve kendi evinizden kendi fenerinize kesintisiz bir yol kurun. Işığın evinden yola çıkar ve bağlanan her karoda ilerler. Robota karşı ya da bir arkadaşınla oynayabilirsin.',
       steps: ['Sürümü seç: kolay robot, zor robot ya da iki kişi.', 'Mavi senin rengin. Işığın hangi karoya kadar geldi, bak.', 'Sıra sendeyken parmağını bir karonun üstünde kısa süre tut, karo çeyrek tur döner. Kamerasız oynarken dokunman yeter.', 'Feneri önce yakan eli kazanır. İki el kazanan maçı alır.'],
       tips: ['Rakibin ışığının ulaştığı karoyu çeviremezsin. Yalnızca kendi evinin ve fenerinin önündeki karo hep senindir.', 'Işığının geçtiği öbür karolar güvendedir, rakibin onları bozamaz.', 'Yalnız kendi yoluna değil, rakibinin yoluna da bak.', 'Üstteki çubuk bitince feneri daha yakın olan kazanır.'],
+    },
+    compass: {
+      name: 'Pusula Kaptanı', how: 'İbre doğru yönü gösterince dümene bas',
+      about: 'Geminin üç şamandıradan sırayla geçmesi gerekiyor. Pusulanın ibresi döner. Sıradaki şamandıranın yönünü gösterdiği anda dümene bas, gemi o yöne açılsın. Tek başına, robota karşı ya da bir arkadaşınla oynayabilirsin.',
+      steps: ['Sürümü seç: tek başına, robotla yarış ya da iki kişi.', 'Haritada parlayan şamandırayı bul. Gemiden ona hangi yöne gidilir? K kuzey, D doğu, G güney, B batıdır.', 'İbre o yönü gösterince parmağını dümenin üstüne götür. Sonraki basış için parmağını önce dümenden çek. Kamerasız oynarken dümene dokun ya da boşluk tuşuna bas.', 'Tek başına üç haritayı bitir. Yarışta üç şamandırayı önce geçen haritayı, iki harita alan yarışı kazanır.'],
+      tips: ['Haritanın kenarındaki harfler pusuladaki harflerle aynıdır.', 'Yanlış yöne açılırsan gemi geri döner ve pusulada doğru yön sarı görünür.', 'Yarışta yön ne kadar tutarsa o kadar yıldız gelir. Eşitlikte yıldızı çok olan kazanır.', 'İbreyi bekle, acele etme: her turda aynı yönden yeniden geçer.'],
     },
     simon: {
       name: 'Renk hafızası', how: 'Yanan renkleri aynı sırayla tekrarla',

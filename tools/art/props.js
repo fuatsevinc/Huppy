@@ -113,6 +113,8 @@ export const PROPS = {
   hazine: [() => at(G(at(G(SEA_ART['s-sandık']()), -4, 14, 0, 0, 0, 0, .92), at(G(ANIMALS.balık()), 40, 52, 60, 0, 0, -.12, .42)), 0, 0)],
   // Ördek ve arkasındaki gölgesi.
   gölge: [() => G(at(G(PROPS.ördek[0]()), -16, 16, 40, 0, 0, 0, .8), at(dark(G(PROPS.ördek[0]())), 14, -14, -60, 0, 0, 0, .84))],
+  // Pirinç pusula.
+  pusula: [() => at(compass3(), 0, 4, 0, .38, -.3, 0, .98)],
   // Dönemeçli yol karosu ve yanan fener.
   labirent: [() => G(at(G(at(box(150, 150, 34, 20, mat('#36a457', { roughness: .45 })), 0, 0, 0), at(tube([V(-75, 14), V(-20, 14), V(2, 36), V(2, 75)], 17, mat('#fff1cf', { roughness: .5 })), 0, 0, 14)), -8, 14, 0, .25, -.3, 0, .86), at(lantern3('#1e7bff'), 30, -16, 70, .1, -.2, .08, .72))],
   // Üst üste üç harf küpü.
@@ -205,6 +207,8 @@ export function bulb() {
   return G(at(ball(46, mat('#ffe45c', { roughness: .08, emissive: '#ffc21a', emissiveIntensity: .55 })), 0, -14, 0), lathe([[40, 6], [30, -26], [22, -46]], mat('#ffe45c', { roughness: .08, emissive: '#ffc21a', emissiveIntensity: .45 })),
     tube([V(-14, 22, 44), V(-16, -6, 47), V(-6, 4, 49), V(0, -10, 49), V(6, 4, 49), V(16, -6, 47), V(14, 22, 44)], 2.6, hot), ...[50, 60, 70].map((y, i) => at(ring(20 - i * 1.5, 6, metal), 0, y, 0, Math.PI / 2)), at(ball(1, metal), 0, 62, 0, 0, 0, 0, [19, 18, 19]));
 }
+// Pusula: ibre angle derece saat yönünde döner. Ön yüzü z ekseninde.
+export const compass3 = (angle = 45) => { const brass = mat('#e0a030', { metalness: .55, roughness: .25, clearcoat: 1 }), flat = (r, h, m) => { const c = new THREE.Mesh(new THREE.CylinderGeometry(r, r, h, 72), m); c.rotation.x = Math.PI / 2; return c; }, tip = (h, c) => { const k = new THREE.Mesh(new THREE.ConeGeometry(11, h, 4), mat(c, { roughness: .25, clearcoat: 1 })); k.position.y = h / 2; k.scale.z = .5; return k; }, needle = G(tip(50, '#e5203a'), at(G(tip(40, '#8fa0c4')), 0, 0, 0, 0, 0, Math.PI), at(ball(8, brass), 0, 0, 4)); needle.rotation.z = -angle * Math.PI / 180; needle.position.z = 22; return G(flat(74, 26, brass), at(G(flat(62, 4, mat('#fff8e6', { roughness: .5 }))), 0, 0, 13), at(new THREE.Mesh(new THREE.TorusGeometry(68, 7, 18, 90), brass), 0, 0, 13), at(new THREE.Mesh(new THREE.TorusGeometry(13, 4.5, 14, 48), brass), 0, -86, 0), [0, 1, 2, 3, 4, 5, 6, 7].map(i => at(box(i % 2 ? 3.5 : 7, i % 2 ? 7 : 13, 3, 1, mat(i ? '#1c1430' : '#e5203a')), Math.sin(i * Math.PI / 4) * 51, -Math.cos(i * Math.PI / 4) * 51, 16, 0, 0, i * Math.PI / 4)), needle); };
 // Yanan fener.
 export const lantern3 = c => { const m = mat(c, { roughness: .25, clearcoat: 1 }); return G(at(new THREE.Mesh(new THREE.CylinderGeometry(20, 42, 26, 48), m), 0, -46, 0), at(new THREE.Mesh(new THREE.TorusGeometry(15, 4.5, 14, 48), m), 0, -72, 0), at(new THREE.Mesh(new THREE.CylinderGeometry(31, 31, 66, 48), mat('#ffe27a', { transparent: true, opacity: .55, roughness: .1, emissive: '#ffb000', emissiveIntensity: .5 })), 0, 0, 0), at(ball(15, mat('#ff8a14', { emissive: '#ff6a00', emissiveIntensity: 1 })), 0, 6, 0, 0, 0, 0, [.8, 1.35, .8]), [0, 1, 2, 3].map(i => at(new THREE.Mesh(new THREE.CylinderGeometry(3.4, 3.4, 68, 12), m), Math.cos(i * Math.PI / 2 + .6) * 33, 0, Math.sin(i * Math.PI / 2 + .6) * 33)), at(new THREE.Mesh(new THREE.CylinderGeometry(42, 42, 16, 48), m), 0, 40, 0)); };
 // Nesnenin düz koyu hâli, yani gölgesi.

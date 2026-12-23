@@ -86,6 +86,7 @@ export default {
       shade: 'Cầm đồ vật lên và thả vào đúng cái bóng của nó',
       maze: 'Chạm vào một ô để xoay và nối đường từ nhà đến đèn lồng của bạn',
       brick: 'Kéo thanh đỡ sang trái phải và đưa bóng vào đường hầm',
+      compass: 'Chạm vào bánh lái khi kim chỉ về phía phao',
       simon: 'Chạm vào các màu theo đúng thứ tự',
       rps: 'Chạm vào búa, bao hoặc kéo',
       beat: 'Chạm vào vòng tròn khi bóng rơi tới',
@@ -120,8 +121,10 @@ export default {
     pullCorner: 'Nắm góc đỏ và kéo để tìm diện tích đúng', withAdult: 'Chơi cùng người lớn', makeArea: 'Tạo diện tích {n} ô', area: 'Diện tích {n}', edge: 'Chu vi {n}', sameEdge: 'Cùng chu vi, khác diện tích!',
     modes: 'Chơi thế nào đây?', version: 'Phiên bản: {name}', film: 'Chơi và quay video', filmEnd: 'Kết thúc và chia sẻ video', bothHands: 'Đưa cả hai tay ra để cầm nhạc cụ', otherHand: 'Đưa cả tay kia ra nữa', tuneDone: 'Hoan hô, chơi lại nếu bạn muốn', perfect: 'Hoàn hảo', good: 'Tốt',
     songs: { jingle: 'Jingle Bells', nese: 'Khúc hoan ca', yildiz: 'Twinkle, Twinkle, Little Star', saints: 'When the Saints', elise: 'Für Elise', turk: 'Hành khúc Thổ Nhĩ Kỳ', cancan: 'Can-can', jacques: 'Frère Jacques' },
+    compass: ['B', 'Đ', 'N', 'T'],
     alphabet: 'AĂÂBCDĐEÊGHIKLMNOÔƠPQRSTUƯVXY',
     versions: {
+      compass: { kolay: 'Một mình: từ 7 tuổi', robot: 'Đua với robot: từ 9 tuổi', iki: 'Hai người' },
       maze: { kolay: 'Robot dễ: từ 7 tuổi', zor: 'Robot khó: từ 9 tuổi', iki: 'Hai người' },
       shade: { kolay: 'Bóng dễ: từ 3 tuổi', benzer: 'Bóng gần giống nhau: từ 5 tuổi', donuk: 'Bóng bị xoay: từ 7 tuổi' },
       brick: { kolay: 'Dễ: từ 5 tuổi', usta: 'Cao thủ: đường hầm hẹp' },
@@ -474,6 +477,12 @@ export default {
       about: 'Mỗi ô trên bàn có một đoạn đường. Lần lượt mỗi người xoay một ô và nối một con đường liền mạch từ nhà mình đến đèn lồng của mình. Ánh sáng của bạn bắt đầu từ nhà và chạy qua mọi ô đã nối. Hãy chơi với robot hoặc với bạn bè.',
       steps: ['Chọn kiểu chơi: robot dễ, robot khó hoặc hai người.', 'Màu xanh dương là của bạn. Xem ánh sáng của bạn đã đến đâu.', 'Đến lượt mình, giữ ngón tay trên một ô một chút, ô sẽ xoay một phần tư vòng. Khi không dùng camera, chỉ cần chạm.', 'Ai thắp sáng đèn lồng trước sẽ thắng ván. Thắng hai ván là thắng cả trận.'],
       tips: ['Bạn không thể xoay ô đã có ánh sáng của đối thủ. Chỉ ô cạnh nhà và đèn lồng của bạn luôn là của bạn.', 'Ô có ánh sáng của bạn thì an toàn, đối thủ không phá được.', 'Hãy để ý cả đường của đối thủ.', 'Khi thanh ở trên hết, ai gần đèn lồng của mình hơn sẽ thắng.'],
+    },
+    compass: {
+      name: 'Thuyền trưởng La Bàn', how: 'Nhấn bánh lái khi kim chỉ đúng hướng',
+      about: 'Thuyền của bạn phải đi qua ba chiếc phao theo thứ tự. Kim la bàn quay liên tục. Khi kim chỉ về phía phao tiếp theo, hãy nhấn bánh lái để thuyền đi theo hướng đó. Bạn có thể chơi một mình, đua với robot hoặc chơi với bạn bè.',
+      steps: ['Chọn kiểu chơi: một mình, đua với robot hoặc hai người.', 'Tìm chiếc phao đang sáng trên bản đồ. Từ thuyền đến phao là hướng nào? B là bắc, Đ là đông, N là nam, T là tây.', 'Khi kim chỉ hướng đó, đưa ngón tay lên bánh lái. Rút ngón tay ra trước lần nhấn sau. Khi không dùng camera, chạm vào bánh lái hoặc nhấn phím cách.', 'Chơi một mình: hoàn thành ba bản đồ. Khi đua, ai qua ba phao trước sẽ thắng bản đồ, thắng hai bản đồ là thắng cuộc đua.'],
+      tips: ['Các chữ ở mép bản đồ giống các chữ trên la bàn.', 'Nếu đi sai hướng, thuyền sẽ quay lại và la bàn hiện hướng đúng bằng màu vàng.', 'Khi đua, hướng càng chính xác thì càng được nhiều sao. Nếu hòa, ai nhiều sao hơn sẽ thắng.', 'Cứ bình tĩnh chờ kim, nó sẽ quay lại đúng hướng đó.'],
     },
     simon: {
       name: 'Nhớ màu sắc', how: 'Lặp lại các màu theo đúng thứ tự',

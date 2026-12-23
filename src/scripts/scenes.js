@@ -31,6 +31,7 @@ export const scenes = {
   sling:  ['#ffa45c','#a8321a','topbot1 yildiz robot-sevinc'],
   brick:  ['#7a4df0','#1c1046',''],
   sketch: ['#6a2bd0','#180833',''],
+  compass: ['#37b3ea','#0d5f9a','tekne','ordek'],
   maze: ['#3d4fae','#1b2a63','ordek'],
   shade: ['#8a5fc4','#4a3a9c','ordek'],
   sea: ['#38c6f0','#0c4bb0','s-sandik h-balik b-mavi'],
@@ -362,6 +363,13 @@ export function paint(ctx, id, time, target) {
       if(X>0){ run('#ffd9fb',4,max(12,X-11),Math.min(86,X)); line('#ff2fe650',4,X,0,X,100); line('#ff4fe9',1.3,X,0,X,100); if(X>12&&X<86){ oval('#ff18e060',X,at(X),10); oval('#ff18e0',X,at(X),6.5); oval('#fff',X,at(X),2.2); note(X+5,at(X)-13-3*beat,'#ffeb59'); } }
       else { oval('#c8ff3c',end,at(end),3.4); oval('#fff',end,at(end),1.4); }
       break;
+    }
+    case 'compass': {
+      // İbre döner, şamandırayı gösterince gemi ona gider.
+      const spin=Math.min(1,t/.42), a=(-250+300*spin)*tau/360, go=t<.5?0:Math.min(1,(t-.5)/.32), e=go*go*(3-2*go), X=18+e*32, Y=66-e*38;
+      x.setLineDash([1,6]); line('#ffffffcc',2.4,20,62,50,26); x.setLineDash([]); oval('#ffffff80',56,29,go===1?13:9,go===1?8:5); x.fillStyle='#1c1430'; x.beginPath(); x.moveTo(51,10); x.lineTo(61,10); x.lineTo(65,29); x.lineTo(47,29); x.fill(); x.fillStyle='#ffcb2e'; x.beginPath(); x.moveTo(52.5,12); x.lineTo(59.5,12); x.lineTo(62.6,27); x.lineTo(49.4,27); x.fill();
+      draw('ordek',X-3,Y-3,17,0); draw('tekne',X,Y,28,sin(t*tau*2)*.08);
+      oval('#1c1430',77,66,19.5); oval('#e0a030',77,66,18); oval('#fff8e6',77,66,14.5); x.save(); x.translate(77,66); x.rotate(a); x.fillStyle='#8fa0c4'; x.beginPath(); x.moveTo(-2.6,0); x.lineTo(0,8); x.lineTo(2.6,0); x.fill(); x.fillStyle='#e5203a'; x.beginPath(); x.moveTo(-2.6,0); x.lineTo(0,-13); x.lineTo(2.6,0); x.fill(); x.restore(); oval('#ffcb2e',77,66,2.2); break;
     }
     case 'maze': {
       // Ortadaki karo döner, yol tamamlanır, ördek fenere yürür.

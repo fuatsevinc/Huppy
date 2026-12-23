@@ -86,6 +86,7 @@ export default {
       shade: 'Prendi l’oggetto e lascialo sulla sua ombra',
       maze: 'Tocca una tessera per girarla e collega la tua casa alla tua lanterna',
       brick: 'Trascina la barra e manda la palla nel tunnel',
+      compass: 'Tocca il timone quando l’ago indica la boa',
       simon: 'Tocca i colori nello stesso ordine',
       rps: 'Tocca sasso, carta o forbici',
       beat: 'Tocca l’anello quando arriva la pallina',
@@ -120,8 +121,10 @@ export default {
     pullCorner: 'Afferra l’angolo rosso e tira per trovare l’area giusta', withAdult: 'Gioca con un adulto', makeArea: 'Forma un’area di {n} quadrati', area: 'Area {n}', edge: 'Perimetro {n}', sameEdge: 'Stesso perimetro, area diversa!',
     modes: 'Come vuoi giocare?', version: 'Versione: {name}', film: 'Gioca e filma', filmEnd: 'Termina e condividi', bothHands: 'Mostra le due mani per tenere lo strumento', otherHand: 'Mostra anche l’altra mano', tuneDone: 'Bravo, puoi suonarla di nuovo', perfect: 'Perfetto', good: 'Bene',
     songs: { jingle: 'Jingle Bells', nese: 'Inno alla gioia', yildiz: 'Brilla, brilla la stellina', saints: 'When the Saints', elise: 'Per Elisa', turk: 'Marcia turca', cancan: 'Can-can', jacques: 'Fra Martino' },
+    compass: ['N', 'E', 'S', 'O'],
     alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
     versions: {
+      compass: { kolay: 'Da solo: da 7 anni', robot: 'Gara contro il robot: da 9 anni', iki: 'Due giocatori' },
       maze: { kolay: 'Robot facile: da 7 anni', zor: 'Robot difficile: da 9 anni', iki: 'Due giocatori' },
       shade: { kolay: 'Ombre facili: da 3 anni', benzer: 'Ombre simili: da 5 anni', donuk: 'Ombre girate: da 7 anni' },
       brick: { kolay: 'Facile: da 5 anni', usta: 'Esperto: tunnel stretti' },
@@ -474,6 +477,12 @@ export default {
       about: 'Ogni tessera ha un pezzo di strada. A turno girate una tessera e costruite una strada senza interruzioni dalla vostra casa alla vostra lanterna. La tua luce parte da casa e avanza su ogni tessera collegata. Gioca contro il robot o con un amico.',
       steps: ['Scegli la versione: robot facile, robot difficile o due giocatori.', 'Il blu è il tuo colore. Guarda fin dove è arrivata la tua luce.', 'Quando tocca a te, tieni il dito per un momento su una tessera: fa un quarto di giro. Senza fotocamera basta toccarla.', 'Chi accende per primo la lanterna vince il turno. Con due turni si vince la partita.'],
       tips: ['Non puoi girare una tessera con la luce dell’avversario. Solo le tessere accanto alla tua casa e alla tua lanterna sono sempre tue.', 'Le tessere con la tua luce sono al sicuro, l’avversario non può rovinarle.', 'Guarda anche la strada dell’avversario.', 'Quando la barra in alto finisce, vince chi è più vicino alla sua lanterna.'],
+    },
+    compass: {
+      name: 'Capitan Bussola', how: 'Premi il timone quando l’ago indica la direzione giusta',
+      about: 'La tua barca deve passare tre boe in ordine. L’ago della bussola gira. Appena indica la prossima boa, premi il timone e la barca parte in quella direzione. Gioca da solo, contro il robot o con un amico.',
+      steps: ['Scegli la versione: da solo, gara contro il robot o due giocatori.', 'Trova la boa che brilla sulla mappa. In che direzione si trova dalla tua barca? N è nord, E est, S sud e O ovest.', 'Quando l’ago indica quella direzione, porta il dito sul timone. Toglilo prima del tentativo successivo. Senza fotocamera tocca il timone o premi la barra spaziatrice.', 'Da solo completa tre mappe. In gara chi passa per primo le tre boe vince la mappa, e con due mappe si vince la gara.'],
+      tips: ['Le lettere sul bordo della mappa sono le stesse della bussola.', 'Se sbagli direzione, la barca torna indietro e la bussola mostra quella giusta in giallo.', 'In gara, più sei preciso e più stelle ottieni. In caso di parità vince chi ha più stelle.', 'Aspetta l’ago senza fretta: ripassa dalla stessa direzione.'],
     },
     simon: {
       name: 'Memoria dei colori', how: 'Ripeti i colori nello stesso ordine',
