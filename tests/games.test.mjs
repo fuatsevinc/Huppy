@@ -603,13 +603,22 @@ test('robot odaları: çarpı düğmesi işaretler, ipucu doğru kareyi gösteri
 test('robot odaları: usta oyunu ipuçlarıyla baştan sona oynanır, kaçan robot oyunu durdurmaz', () => { const s = keeper('usta'), { g, step } = s, sizes = []; for (let k = 0; k < 3; k++) { const Q = g.rooms_; sizes.push(Q.n); while (Q.phase === 'play') enter(s, g.roomsNext()); step(60 * 12); } assert.deepEqual(sizes, [8, 9, 10]); assert.ok(g.over); assert.equal(g.score, 27 + 9); });
 
 test('robot odaları: kamerada durunca robot konur, uçan robot el değince yakalanır; dönünce tahta kalır', () => {
-  const g = new Game('rooms', 1280, 720, null, { mode: 'kolay' }), h = { hs: 90, l: Array.from({ length: 21 }, () => ({ x: 20, y: 700 })) }, run = n => { for (let i = 0; i < n; i++) g.update(1 / 60, [h]); }; g.wait = 0; run(60); const Q = g.rooms_; assert.equal(Q.phase, 'play'); const P = g.roomsPlace(); for (let i = 0; i < 40; i++) { h.l[8] = { x: P.x + P.S * i / 40, y: P.y + P.S * .4 }; run(1); } assert.equal(Q.bots.length + Q.slips, 0); for (const i of Q.sol) { h.l[8] = g.roomsAt(i); run(45); } assert.equal(Q.bots.length, Q.k); assert.equal(g.turned(390, 844).rooms_, Q); run(110); assert.equal(Q.phase, 'catch'); run(35); const f = Q.fly.find(f => !f.got); if (f) { h.l = h.l.map(() => ({ x: f.x * 1280, y: f.y * 720 })); run(2); assert.ok(f.got); }
+  const g = new Game('rooms', 1280, 720, null, { mode: 'kolay' }), h = { hs: 90, l: Array.from({ length: 21 }, () => ({ x: 20, y: 700 })) }, run = n => { for (let i = 0; i < n; i++) g.update(1 / 60, [h]); }; g.wait = 0; run(60); const Q = g.rooms_; assert.equal(Q.phase, 'play'); const P = g.roomsPlace(); for (let i = 0; i < 40; i++) { h.l[8] = { x: P.x + P.S * i / 40, y: P.y + P.S * .4 }; run(1); } assert.equal(Q.bots.length + Q.slips, 0); for (const i of Q.sol) { h.l[8] = g.roomsAt(i); run(75); } assert.equal(Q.bots.length, Q.k); assert.equal(g.turned(390, 844).rooms_, Q); run(110); assert.equal(Q.phase, 'catch'); run(35); const f = Q.fly.find(f => !f.got); if (f) { h.l = h.l.map(() => ({ x: f.x * 1280, y: f.y * 720 })); run(2); assert.ok(f.got); }
+});
+
+test('robot odaları: kamerada kısa duruş, hızlı geçiş, kaybolan el ve ikinci el can götürmez', () => {
+  const g = new Game('rooms', 720, 1280, null, { mode: 'usta' }), hand = id => ({ id, hs: 90, l: Array.from({ length: 21 }, () => ({ x: 20, y: 1200 })) }), h = hand(1), h2 = hand(2), run = (n, list = [h]) => { for (let i = 0; i < n; i++) g.update(1 / 30, list); }; g.wait = 0; run(60);
+  const Q = g.rooms_, wrong = Q.grid.map((_, i) => i).filter(i => !Q.sol.includes(i)), at = i => { const p = g.roomsAt(i); return { x: p.x, y: p.y }; };
+  for (const i of wrong.slice(0, 8)) { h.l[8] = at(i); run(20); } assert.equal(Q.lives, 3, 'kısa duruş seçim değildir');
+  h.lost = true; run(60); assert.equal(Q.lives, 3, 'görünmeyen el seçmez'); h.lost = false;
+  h.l[8] = at(Q.sol[0]); run(12); h2.l[8] = at(wrong[20]); run(12, [h2, h]); run(30, [h, h2]); assert.equal(Q.lives, 3, 'ikinci el imleci kapmaz'); assert.deepEqual(Q.bots.map(b => b.i), [Q.sol[0]]);
+  const bad = Q.grid.map((_, i) => i).find(i => !Q.sol.includes(i) && g.roomsOpen(i)); Q.rule = 0; h.l[8] = at(bad); run(70); assert.equal(Q.lives, 2); assert.ok(Q.rule > 0, 'yanlıştan sonra kural görünür');
 });
 
 test('oyunların kendi resimleri var', () => { for (const g of GAMES) for (const n of g.art || []) assert.ok(existsSync(new URL('../public/' + spriteFile(n), import.meta.url)), n); });
 
 test('eli öne alan oyunda el, tahtanın üstüne kameradan kesilip konur; ekran dışı el sorun çıkarmaz', () => {
-  assert.ok(GAMES.find(g => g.id === 'rooms').front); const made = [], old = globalThis.document, ctx = () => new Proxy({}, { get: (o, k) => k in o ? o[k] : () => {}, set: (o, k, v) => (o[k] = v, true) });
+  assert.ok(GAMES.find(g => g.id === 'rooms').glass); const made = [], old = globalThis.document, ctx = () => new Proxy({}, { get: (o, k) => k in o ? o[k] : () => {}, set: (o, k, v) => (o[k] = v, true) });
   globalThis.document = { createElement: () => { const c = ctx(); return { getContext: () => c }; } };
   try { const x = { drawImage: (...a) => made.push(a.slice(1)) }, hand = (X, Y) => ({ hs: 60, l: Array.from({ length: 21 }, (_, i) => ({ x: X + i, y: Y + i * 2 })) }); drawFront(x, {}, [], 640, 720); assert.equal(made.length, 0); drawFront(x, {}, [hand(300, 300), hand(-400, 100)], 640, 720); assert.equal(made.length, 1); const [sx, sy, w, h] = made[0]; assert.ok(sx < 300 && sy < 300 && sx + w > 320 && sy + h > 340); } finally { globalThis.document = old; }
 });

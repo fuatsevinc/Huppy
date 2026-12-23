@@ -110,7 +110,7 @@ export default {
     watch: 'Watch', turn: 'Your turn', rewatch: 'Watch again', bravo: 'Well done!',
     rpsCount: ['Rock', 'Paper', 'Scissors', 'Show!'], rpsResult: ['Draw', 'You win!', 'You lose'], rpsHand: 'Show your hand', you: 'You', computer: 'Computer',
     bodyLost: 'I can’t see you, come back', bodyFront: 'Stand in front of the camera', bodyFeet: 'Step back to show your feet', bodyHead: 'Step back to show your head', bodyRight: 'Move a little to the right', bodyLeft: 'Move a little to the left', bodyNear: 'Come a little closer', bodyGood: 'Great, stay there',
-    robots: 'Catch the robots!',
+    robots: 'Catch the robots!', roomsRule: ['One robot per row, column and color', 'Robots can’t touch, not even diagonally'],
     slingTips: { ku: 'Pinch again in flight: it splits in three', kr: 'Pinch again in flight: it speeds up', tu: 'Tap in flight: it splits in three', tr: 'Tap in flight: it speeds up' }, slingAgain: 'Try again!',
     xrayParts: ['Thumb', 'Index finger', 'Middle finger', 'Ring finger', 'Little finger', 'Wrist', 'Palm'], xrayOnly: 'Show only this in the window: {part}', xrayHa: 'Ha ha ha!', xrayNote: 'This is a drawing, not a real X-ray',
     xrayTasks: { el: 'Fit a whole hand in the window', kafa: 'Fit a head in the window', gozler: 'Show only the eyes, keep the mouth outside', disler: 'Show only the teeth, keep the eyes outside', agiz: 'Open your mouth wide inside the window', elkafa: 'Put a head and a hand in the same window', kafalar: 'Fit two heads in one window', gulus: 'Everyone, open your mouth wide in a window' },

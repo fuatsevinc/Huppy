@@ -110,7 +110,7 @@ export default {
     watch: 'Mira', turn: 'Te toca', rewatch: 'Mira otra vez', bravo: '¡Bravo!',
     rpsCount: ['Piedra', 'Papel', 'Tijera', '¡Ya!'], rpsResult: ['Empate', '¡Ganaste!', 'Perdiste'], rpsHand: 'Enseña la mano', you: 'Tú', computer: 'Ordenador',
     bodyLost: 'No te veo, vuelve a la pantalla', bodyFront: 'Ponte delante de la cámara', bodyFeet: 'Aléjate, se deben ver tus pies', bodyHead: 'Aléjate, se debe ver tu cabeza', bodyRight: 'Un poco a la derecha', bodyLeft: 'Un poco a la izquierda', bodyNear: 'Acércate un poco', bodyGood: 'Perfecto, quédate así',
-    robots: '¡Atrapa los robots!',
+    robots: '¡Atrapa los robots!', roomsRule: ['Un robot por fila, columna y color', 'Los robots no pueden tocarse'],
     slingTips: { ku: 'Pellizca otra vez en el aire: se divide en tres', kr: 'Pellizca otra vez en el aire: acelera', tu: 'Toca en el aire: se divide en tres', tr: 'Toca en el aire: acelera' }, slingAgain: '¡Inténtalo otra vez!',
     xrayParts: ['Pulgar', 'Índice', 'Dedo corazón', 'Anular', 'Meñique', 'Muñeca', 'Palma'], xrayOnly: 'Que en la ventana solo se vea esto: {part}', xrayHa: '¡Ja, ja, ja!', xrayNote: 'Es un dibujo, no una radiografía real',
     xrayTasks: { el: 'Mete una mano entera en la ventana', kafa: 'Mete una cabeza en la ventana', gozler: 'Que se vean solo los ojos, la boca fuera', disler: 'Que se vean solo los dientes, los ojos fuera', agiz: 'Abre mucho la boca dentro de la ventana', elkafa: 'Una cabeza y una mano en la misma ventana', kafalar: 'Dos cabezas en una sola ventana', gulus: 'Abrid todos mucho la boca en una ventana' },

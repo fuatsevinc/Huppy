@@ -110,7 +110,7 @@ export default {
     watch: 'Schau zu', turn: 'Du bist dran', rewatch: 'Schau noch mal', bravo: 'Super!',
     rpsCount: ['Schere', 'Stein', 'Papier', 'Zeig!'], rpsResult: ['Unentschieden', 'Gewonnen!', 'Verloren'], rpsHand: 'Zeig deine Hand', you: 'Du', computer: 'Computer',
     bodyLost: 'Ich sehe dich nicht, komm zurück', bodyFront: 'Stell dich vor die Kamera', bodyFeet: 'Geh zurück, bis man deine Füße sieht', bodyHead: 'Geh zurück, bis man deinen Kopf sieht', bodyRight: 'Etwas nach rechts', bodyLeft: 'Etwas nach links', bodyNear: 'Komm etwas näher', bodyGood: 'Super, bleib so',
-    robots: 'Fang die Roboter!',
+    robots: 'Fang die Roboter!', roomsRule: ['Ein Roboter pro Zeile, Spalte und Farbe', 'Roboter dürfen sich nicht berühren'],
     slingTips: { ku: 'Im Flug noch mal zusammendrücken: Er teilt sich in drei', kr: 'Im Flug noch mal zusammendrücken: Er wird schneller', tu: 'Im Flug tippen: Er teilt sich in drei', tr: 'Im Flug tippen: Er wird schneller' }, slingAgain: 'Versuch es noch mal!',
     xrayParts: ['Daumen', 'Zeigefinger', 'Mittelfinger', 'Ringfinger', 'Kleiner Finger', 'Handgelenk', 'Handfläche'], xrayOnly: 'Nur das soll im Fenster sein: {part}', xrayHa: 'Ha ha ha!', xrayNote: 'Das ist eine Zeichnung, kein echtes Röntgenbild',
     xrayTasks: { el: 'Bring eine ganze Hand ins Fenster', kafa: 'Bring einen Kopf ins Fenster', gozler: 'Nur die Augen ins Fenster, der Mund bleibt draußen', disler: 'Nur die Zähne ins Fenster, die Augen bleiben draußen', agiz: 'Mach im Fenster den Mund ganz weit auf', elkafa: 'Ein Kopf und eine Hand in dasselbe Fenster', kafalar: 'Zwei Köpfe in ein Fenster', gulus: 'Alle machen im Fenster den Mund weit auf' },

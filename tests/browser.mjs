@@ -94,6 +94,15 @@ const jobs = {
     const slug = CATALOG.find(g => g.id === id.slice(2)).slug; await p.keyboard.press('Escape'); await p.keyboard.press('Escape').catch(() => {}); await p.waitForURL('**/tr/oyun/' + slug + '/');
     assert.deepEqual(p.outside, [], 'dış adrese istek gitti');
   },
+  async 'el bir an kaybolunca eski yerinde çizilmez'() {
+    const p = await open('/tr/oyun/robot-odalari/', { width: 390, height: 844 }); await start(p);
+    const r = await p.evaluate(async ([l]) => {
+      const a = window.__app; let k = 0; a.hands.detectForVideo = () => ({ landmarks: k++ % 2 ? [] : [l] }); document.querySelector('#modes [data-v=usta]').click();
+      const hud = document.getElementById('hud'), ink = () => hud.getContext('2d').getImageData(0, 0, hud.width, hud.height).data.some(v => v), out = { drawn: 0, clear: 0, ghost: 0 };
+      for (let i = 0; i < 400 && (out.drawn < 3 || out.clear < 3); i++) { await new Promise(requestAnimationFrame); const t = a.tracks[0]; if (!t || a.game.id !== 'rooms') continue; if (!t.lost) out.drawn += ink(); else if (ink()) out.ghost++; else out.clear++; } return out;
+    }, [handAt('open', .5, .85, .35).map(q => ({ x: q.x, y: q.y }))]);
+    assert.ok(r.drawn >= 3 && r.clear >= 3 && !r.ghost, JSON.stringify(r)); await p.context().close();
+  },
   async 'tel ve boya nesne tanımayı yükler'() {
     const p = await open('/tr/oyun/tel-ve-boya/', { width: 390, height: 844 }); await start(p); await hands(p, 'point');
     await p.waitForFunction(() => window.__app.segReady, null, { timeout: 60000 }); await p.waitForTimeout(800); await shot(p, 'boya');

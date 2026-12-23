@@ -110,7 +110,7 @@ export default {
     watch: 'Observe', turn: 'Sua vez', rewatch: 'Observe de novo', bravo: 'Muito bem!',
     rpsCount: ['Pedra', 'Papel', 'Tesoura', 'Já!'], rpsResult: ['Empate', 'Você ganhou!', 'Você perdeu'], rpsHand: 'Mostre a mão', you: 'Você', computer: 'Computador',
     bodyLost: 'Não vejo você, volte para a tela', bodyFront: 'Fique na frente da câmera', bodyFeet: 'Afaste-se para mostrar os pés', bodyHead: 'Afaste-se para mostrar a cabeça', bodyRight: 'Um pouco para a direita', bodyLeft: 'Um pouco para a esquerda', bodyNear: 'Chegue um pouco mais perto', bodyGood: 'Ótimo, fique assim',
-    robots: 'Pegue os robôs!',
+    robots: 'Pegue os robôs!', roomsRule: ['Um robô por linha, coluna e cor', 'Os robôs não podem se encostar'],
     slingTips: { ku: 'Belisque de novo no voo: ele se divide em três', kr: 'Belisque de novo no voo: ele acelera', tu: 'Toque durante o voo: ele se divide em três', tr: 'Toque durante o voo: ele acelera' }, slingAgain: 'Tente de novo!',
     xrayParts: ['Polegar', 'Indicador', 'Dedo médio', 'Anelar', 'Mindinho', 'Pulso', 'Palma'], xrayOnly: 'Mostre só isto na janela: {part}', xrayHa: 'Ha ha ha!', xrayNote: 'É um desenho, não um raio X de verdade',
     xrayTasks: { el: 'Coloque uma mão inteira na janela', kafa: 'Coloque uma cabeça na janela', gozler: 'Mostre só os olhos, com a boca para fora', disler: 'Mostre só os dentes, com os olhos para fora', agiz: 'Abra bem a boca dentro da janela', elkafa: 'Uma cabeça e uma mão na mesma janela', kafalar: 'Duas cabeças em uma janela só', gulus: 'Todos com a boca bem aberta em uma janela' },
