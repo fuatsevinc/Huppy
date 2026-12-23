@@ -1694,3 +1694,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Testler: birim (394), derleme, tarayıcı ve video geçti. Reklam testi yerelde çalıştırılmadı. Gerçek telefon, canlı kamera ve çocukla denenmedi.
 - ChatGPT'den istenen: `brick` kapağı ve `tuğla` simgesinin aslı; oyunun kod incelemesi.
 - **Rapor:** Topu dar tünelden geçirip yüzlerce tuğlayı kırdıran Tuğla tüneli oyunu hazır, son testten geçince yayınlanacak.
+
+### 2026-12-23 | Claude (robot odaları konuşması) | HUP-158 | Başladı | Robot odaları: hatalar | `claude/project-thread-sibmi7`
+
+- **Fuat'ın sözü:** "Bu oyun hatalı iki kez denedim çok iyi değil hataları düzelt" (iPhone, kamera, Usta sürümü, iki ekran görüntüsüyle)
+- Görüntülerde: çizilen el gerçek elin yerinde değil, kesilen el tahtayı örtüyor, istemeden seçim can götürüyor.
+- Dosyalar: `src/engine/rooms.js`; `player.js` (el takibi ve elin çizimi, bütün kameralı oyunları etkiler), `games.js` içinde bir satır, testler.
