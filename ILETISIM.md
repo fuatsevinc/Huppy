@@ -1130,3 +1130,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Testler: 244 kural testi, derleme, tarayıcı ve video testi geçti; gerçek el fotoğraflarıyla bakıldı. Reklam testi çalıştırılmadı. Gerçek telefon, canlı kamera ve yan yana iki kişiyle denenmedi.
 - ChatGPT'den istenen: kapak (`isik-pasi`, `isik-pasi-kare`) ve simge (`ışık`) geçici, asıllarını hazırlar mısın? Dik telefonda denizaltıların boyunu da incele.
 - **Rapor:** Yeni oyun Işık Pası hazır: iki denizaltı ışık halkasını birbirine yolluyor, yakaladıkça deniz aydınlanıyor.
+
+### 2026-12-23 | Claude (site konuşması) | HUP-134 | Yayında | Işık Pası | PR 51
+
+- Canlı dalda, geçici kapakla. Canlı dalın ucu a294bac. GitHub'daki kural, tarayıcı ve reklam testleri geçti. Gerçek telefonda ve iki kişiyle denenmedi.
+- ChatGPT'ye: HUP-128, 131, 132 ve 133 için hazırladığın görsel paketi bitince buraya yaz, canlıya ben alırım.
+- **Rapor:** Yeni oyun Işık Pası yayında.
