@@ -69,6 +69,7 @@ export default {
       rooms: 'Put one robot in every colored room',
       count: 'Count the things, then tap that many fingers',
       circuit: 'Tap a wire to turn it and light the bulb',
+      differ: 'Tap the spot that is different',
       simon: 'Tap the colors in the same order',
       rps: 'Tap rock, paper or scissors',
       beat: 'Tap the ring when the ball reaches it',
@@ -99,6 +100,7 @@ export default {
     songs: { jingle: 'Jingle Bells', nese: 'Ode to Joy', yildiz: 'Twinkle, Twinkle, Little Star', saints: 'When the Saints', elise: 'Für Elise', turk: 'Turkish March', cancan: 'Can-can', jacques: 'Frère Jacques' },
     alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
     versions: {
+      differ: { kolay: 'Easy: ages 6–7', orta: 'Medium: 8 and up', zor: 'Hard', ayna: 'Mirror' },
       circuit: { kolay: 'Easy: ages 6–8', orta: 'Medium: 9 and up', zor: 'Hard', usta: 'Expert' },
       count: { bes: '1 to 5: ages 3–4', on: '1 to 10: ages 5–6', topla: 'Adding', cikar: 'Taking away' },
       rooms: { minik: 'Easy: ages 2–4', kolay: 'Easy: ages 5–7', zor: 'Hard: over 7', usta: 'Expert' },
@@ -326,6 +328,12 @@ export default {
       about: 'The board has a battery, some bulbs and wires that point the wrong way. Turn the wires to make a closed path from one end of the battery, through the bulb and back to the other end. The current follows real rules: when the path closes, the bulb lights up, and if the two battery ends meet directly you get a short circuit. The harder versions add a switch and side-by-side branches.',
       steps: ['Choose the version that suits you.', 'Hold your finger over a wire for a moment and it turns. Without a camera, just tap it.', 'Make a path from the plus end of the battery, through the bulb and back to the minus end.', 'When every bulb is lit, the next circuit appears. There are four circuits.'],
       tips: ['A red wire is joined to the plus end of the battery, a blue wire to the minus end.', 'A red lightning bolt means a short circuit: the current gets back without passing a bulb.', 'An open switch stops the current. Hold your finger over it to close it.', 'Bulbs one after another on the same path shine less brightly.'],
+    },
+    differ: {
+      name: 'Spot the difference', how: 'Compare two pictures and point at every difference',
+      about: 'The two pictures look the same at first, but something is missing, has another colour or is a different size. Find every difference in the garden, under the sea, in space and in the city. The pictures are put together anew each time, so the differences keep changing. In the mirror version the second picture is flipped.',
+      steps: ['Choose the version that suits you.', 'Compare the two pictures.', 'When you see a difference, hold your finger over it for a moment. Without a camera, just tap it. Either picture will do.', 'Find them all and the next picture appears. There are four pictures.'],
+      tips: ['Look from left to right, row by row.', 'Count the windows, the apples and the petals.', 'If you are stuck, the question mark shows where a difference is, but that picture gives a little less.', 'Guessing costs points too, so look carefully first.'],
     },
     simon: {
       name: 'Colour memory', how: 'Repeat the colours in the same order',

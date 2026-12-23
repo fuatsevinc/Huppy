@@ -25,6 +25,7 @@ export const scenes = {
   shapes: ['#3fe0c8','#0b7a72',''],
   foam:   ['#5fd3ff','#1b6fb0','kopuk yildiz elma'],
   slime:  ['#8a5cff','#2f1470',''],
+  differ: ['#35c3cf','#0a5561','robot-dusun robot-sevinc ordek yildiz elma ayi'],
   circuit:['#4f95ff','#17357f','robot-dusun robot-sevinc'],
   count:  ['#2fd6a2','#0a6b50','ordek robot-sevinc robot-dusun'],
   rooms:  ['#8d78ff','#35208f','robot-merhaba robot-sevinc robot-tamam'],
@@ -319,6 +320,14 @@ export function paint(ctx, id, time, target) {
       x.arc(r,y,14,-tau/4,tau/4); x.bezierCurveTo(r-15,y+14,50+8,y+thin,50,y+thin); x.bezierCurveTo(50-8,y+thin,l+15,y+14,l,y+14);
       x.arc(l,y,14,tau/4,-tau/4); x.closePath(); x.fill(); oval('#3fd52a',50,dv,3.2,4.4);
       oval('#ffffffcc',l-4,y-7,4.5,2.4); oval('#ffffffcc',r-4,y-7,4.5,2.4); oval('#ffffff80',50,y-thin*.45,6,1.4);
+      break;
+    }
+    case 'differ': {
+      // İki resim karşılaştırılır, halka farklı olanın üstünde kapanır.
+      const won=t>.66, f=Math.max(0,Math.min(1,(t-.42)*4.5));
+      for(const side of [0,1]){ const u=4+side*47; box('#1c1430',u-1.5,3.5,48,57,5); box('#fff',u,5,45,54,4); box('#8fdcff',u+2,7,41,30,3); box('#6fc75a',u+2,33,41,24,3); draw('yildiz',u+12,17,15); draw(side?'elma':'ordek',u+31,24+(won?-Math.abs(sin(a*4))*3:0),19); draw('ayi',u+22,46,20); }
+      if(f>0) for(const u of [35,82]) for(const [c,w] of [['#1c1430',4.6],[won?'#7dff9b':'#ffcb2e',2.6]]){ x.strokeStyle=c; x.lineWidth=w; x.beginPath(); x.arc(u,24,11.5,-tau/4,-tau/4+tau*f); x.stroke(); }
+      draw(won?'robot-sevinc':'robot-dusun',84,72-(won?Math.abs(sin(a*4))*5:0),30,.06*sin(a*2));
       break;
     }
     case 'circuit': {

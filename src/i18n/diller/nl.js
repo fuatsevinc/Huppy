@@ -69,6 +69,7 @@ export default {
       rooms: 'Zet in elke gekleurde kamer een robot',
       count: 'Tel de dingen en tik op zoveel vingers',
       circuit: 'Tik op een draad om hem te draaien en laat de lamp branden',
+      differ: 'Tik op de plek die anders is',
       simon: 'Tik de kleuren in dezelfde volgorde aan',
       rps: 'Tik op steen, papier of schaar',
       beat: 'Tik op de ring als de bal er is',
@@ -99,6 +100,7 @@ export default {
     songs: { jingle: 'Jingle Bells', nese: 'Ode aan de vreugde', yildiz: 'Altijd is Kortjakje ziek', saints: 'When the Saints', elise: 'Für Elise', turk: 'Turkse mars', cancan: 'Cancan', jacques: 'Vader Jacob' },
     alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
     versions: {
+      differ: { kolay: 'Makkelijk: 6–7 jaar', orta: 'Gemiddeld: vanaf 8 jaar', zor: 'Moeilijk', ayna: 'Spiegel' },
       circuit: { kolay: 'Makkelijk: 6–8 jaar', orta: 'Gemiddeld: vanaf 9 jaar', zor: 'Moeilijk', usta: 'Expert' },
       count: { bes: '1 tot 5: 3–4 jaar', on: '1 tot 10: 5–6 jaar', topla: 'Plus', cikar: 'Min' },
       rooms: { minik: 'Makkelijk: 2–4 jaar', kolay: 'Makkelijk: 5–7 jaar', zor: 'Moeilijk: boven 7', usta: 'Expert' },
@@ -326,6 +328,12 @@ export default {
       about: 'Op het bord liggen een batterij, lampen en draden die verkeerd staan. Draai de draden tot er een gesloten weg loopt van de ene kant van de batterij, door de lamp, naar de andere kant. De stroom volgt echte regels: is de weg gesloten, dan brandt de lamp, en komen de twee kanten van de batterij direct bij elkaar, dan krijg je kortsluiting. De moeilijke versies hebben ook een schakelaar en parallelle takken.',
       steps: ['Kies de versie die bij je past.', 'Houd je vinger even op een draad en hij draait. Zonder camera is tikken genoeg.', 'Maak een weg van de pluskant van de batterij, door de lamp, terug naar de minkant.', 'Branden alle lampen, dan komt de volgende stroomkring. Er zijn er vier.'],
       tips: ['Een rode draad zit vast aan de pluskant van de batterij, een blauwe aan de minkant.', 'Een rode bliksem betekent kortsluiting: de stroom gaat terug zonder door een lamp te lopen.', 'Een open schakelaar houdt de stroom tegen. Houd je vinger erop om hem te sluiten.', 'Lampen achter elkaar op dezelfde weg branden minder fel.'],
+    },
+    differ: {
+      name: 'Zoek de verschillen', how: 'Vergelijk twee plaatjes en wijs elk verschil aan',
+      about: 'De twee plaatjes lijken eerst hetzelfde, maar er ontbreekt iets, of iets heeft een andere kleur of een andere grootte. Zoek alle verschillen in de tuin, onder water, in de ruimte en in de stad. De plaatjes worden elke keer opnieuw gemaakt, dus de verschillen zijn steeds anders. In de spiegelversie is het tweede plaatje gespiegeld.',
+      steps: ['Kies de versie die bij je past.', 'Vergelijk de twee plaatjes.', 'Zie je een verschil, houd je vinger er dan even op. Zonder camera is tikken genoeg. Het mag in allebei de plaatjes.', 'Heb je ze allemaal, dan komt het volgende plaatje. Er zijn er vier.'],
+      tips: ['Kijk van links naar rechts, rij voor rij.', 'Tel de ramen, de appels en de bloemblaadjes.', 'Kom je er niet uit, dan laat het vraagteken een verschil zien, maar dat plaatje levert iets minder op.', 'Gokken kost ook punten, dus kijk eerst goed.'],
     },
     simon: {
       name: 'Kleuren onthouden', how: 'Herhaal de kleuren in dezelfde volgorde',

@@ -69,6 +69,7 @@ export default {
       rooms: 'Đặt một robot vào mỗi căn phòng màu',
       count: 'Đếm đồ vật rồi chạm vào bấy nhiêu ngón tay',
       circuit: 'Chạm vào dây để xoay và thắp sáng bóng đèn',
+      differ: 'Chạm vào chỗ khác nhau',
       simon: 'Chạm vào các màu theo đúng thứ tự',
       rps: 'Chạm vào búa, bao hoặc kéo',
       beat: 'Chạm vào vòng tròn khi bóng rơi tới',
@@ -99,6 +100,7 @@ export default {
     songs: { jingle: 'Jingle Bells', nese: 'Khúc hoan ca', yildiz: 'Twinkle, Twinkle, Little Star', saints: 'When the Saints', elise: 'Für Elise', turk: 'Hành khúc Thổ Nhĩ Kỳ', cancan: 'Can-can', jacques: 'Frère Jacques' },
     alphabet: 'AĂÂBCDĐEÊGHIKLMNOÔƠPQRSTUƯVXY',
     versions: {
+      differ: { kolay: 'Dễ: 6–7 tuổi', orta: 'Vừa: từ 8 tuổi', zor: 'Khó', ayna: 'Gương' },
       circuit: { kolay: 'Dễ: 6–8 tuổi', orta: 'Vừa: từ 9 tuổi', zor: 'Khó', usta: 'Bậc thầy' },
       count: { bes: 'Từ 1 đến 5: 3–4 tuổi', on: 'Từ 1 đến 10: 5–6 tuổi', topla: 'Phép cộng', cikar: 'Phép trừ' },
       rooms: { minik: 'Dễ: 2–4 tuổi', kolay: 'Dễ: 5–7 tuổi', zor: 'Khó: trên 7 tuổi', usta: 'Bậc thầy' },
@@ -326,6 +328,12 @@ export default {
       about: 'Trên bảng có một cục pin, các bóng đèn và những đoạn dây đặt sai hướng. Hãy xoay dây để tạo một đường khép kín từ một đầu pin, qua bóng đèn, rồi về đầu kia. Dòng điện chạy theo quy luật thật: đường khép kín thì đèn sáng, còn hai đầu pin nối thẳng với nhau thì bị đoản mạch. Các kiểu khó có thêm công tắc và nhánh song song.',
       steps: ['Chọn kiểu chơi hợp với bạn.', 'Giữ ngón tay trên một đoạn dây trong giây lát, dây sẽ xoay. Khi không dùng camera, chỉ cần chạm.', 'Tạo đường đi từ cực dương của pin, qua bóng đèn, về cực âm.', 'Khi mọi bóng đèn đều sáng, mạch tiếp theo sẽ xuất hiện. Có bốn mạch.'],
       tips: ['Dây đỏ nối với cực dương của pin, dây xanh nối với cực âm.', 'Tia sét đỏ báo đoản mạch: dòng điện quay về mà không qua bóng đèn.', 'Công tắc mở thì điện không chạy qua. Giữ ngón tay trên đó để đóng lại.', 'Các bóng đèn nối tiếp trên cùng một đường sẽ sáng yếu hơn.'],
+    },
+    differ: {
+      name: 'Tìm điểm khác nhau', how: 'So sánh hai bức tranh và chỉ ra mọi điểm khác nhau',
+      about: 'Hai bức tranh thoạt nhìn giống hệt nhau, nhưng có thứ bị thiếu, khác màu hoặc khác kích cỡ. Hãy tìm mọi điểm khác nhau trong vườn, dưới biển, ngoài vũ trụ và trong thành phố. Tranh được ghép lại ở mỗi lượt chơi nên điểm khác nhau luôn thay đổi. Ở kiểu gương, bức tranh thứ hai bị lật ngược trái phải.',
+      steps: ['Chọn kiểu chơi hợp với bạn.', 'So sánh hai bức tranh.', 'Khi thấy điểm khác nhau, giữ ngón tay trên đó trong giây lát. Khi không dùng camera, chỉ cần chạm. Chỉ ở tranh nào cũng được.', 'Tìm đủ thì bức tranh tiếp theo xuất hiện. Có bốn bức tranh.'],
+      tips: ['Nhìn từ trái sang phải, từng hàng một.', 'Đếm cửa sổ, quả táo và cánh hoa.', 'Nếu bí, dấu hỏi sẽ chỉ một điểm khác nhau, nhưng bức tranh đó được ít điểm hơn một chút.', 'Chỉ bừa cũng bị bớt điểm, nên hãy nhìn kỹ trước.'],
     },
     simon: {
       name: 'Nhớ màu sắc', how: 'Lặp lại các màu theo đúng thứ tự',

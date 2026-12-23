@@ -69,6 +69,7 @@ export default {
       rooms: 'Pon un robot en cada cuarto de color',
       count: 'Cuenta los objetos y toca ese número de dedos',
       circuit: 'Toca un cable para girarlo y enciende la bombilla',
+      differ: 'Toca el lugar que es diferente',
       simon: 'Toca los colores en el mismo orden',
       rps: 'Toca piedra, papel o tijera',
       beat: 'Toca el aro cuando llegue la bola',
@@ -99,6 +100,7 @@ export default {
     songs: { jingle: 'Jingle Bells', nese: 'Himno de la alegría', yildiz: 'Estrellita', saints: 'When the Saints', elise: 'Para Elisa', turk: 'Marcha turca', cancan: 'Cancán', jacques: 'Frère Jacques' },
     alphabet: 'ABCDEFGHIJKLMNÑOPQRSTUVWXYZ',
     versions: {
+      differ: { kolay: 'Fácil: 6–7 años', orta: 'Medio: desde 8 años', zor: 'Difícil', ayna: 'Espejo' },
       circuit: { kolay: 'Fácil: 6–8 años', orta: 'Medio: desde 9 años', zor: 'Difícil', usta: 'Experto' },
       count: { bes: 'Del 1 al 5: 3–4 años', on: 'Del 1 al 10: 5–6 años', topla: 'Sumar', cikar: 'Restar' },
       rooms: { minik: 'Fácil: 2–4 años', kolay: 'Fácil: 5–7 años', zor: 'Difícil: más de 7', usta: 'Experto' },
@@ -326,6 +328,12 @@ export default {
       about: 'En el tablero hay una pila, bombillas y cables mal girados. Gíralos para formar un camino cerrado que salga de un extremo de la pila, pase por la bombilla y vuelva al otro extremo. La corriente sigue reglas reales: al cerrarse el camino, la bombilla se enciende, y si los dos extremos de la pila se unen directamente hay un cortocircuito. Las versiones difíciles añaden un interruptor y ramas en paralelo.',
       steps: ['Elige la versión que mejor te vaya.', 'Deja el dedo un momento sobre un cable y girará. Sin cámara basta con tocarlo.', 'Haz un camino desde el polo positivo de la pila, por la bombilla, hasta el negativo.', 'Cuando todas las bombillas brillen, llegará el siguiente circuito. Hay cuatro.'],
       tips: ['El cable rojo está unido al polo positivo de la pila y el azul al negativo.', 'Un rayo rojo avisa de un cortocircuito: la corriente vuelve sin pasar por una bombilla.', 'Un interruptor abierto corta la corriente. Deja el dedo encima para cerrarlo.', 'Las bombillas seguidas en el mismo camino brillan menos.'],
+    },
+    differ: {
+      name: 'Encuentra las diferencias', how: 'Compara dos dibujos y señala cada diferencia',
+      about: 'Los dos dibujos parecen iguales, pero algo falta, tiene otro color u otro tamaño. Encuentra todas las diferencias en el jardín, bajo el mar, en el espacio y en la ciudad. Los dibujos se montan de nuevo en cada partida, así que las diferencias siempre cambian. En la versión espejo, el segundo dibujo está al revés.',
+      steps: ['Elige la versión que mejor te vaya.', 'Compara los dos dibujos.', 'Cuando veas una diferencia, deja el dedo encima un momento. Sin cámara basta con tocarla. Vale en cualquiera de los dos dibujos.', 'Cuando las encuentres todas, llegará el siguiente dibujo. Hay cuatro.'],
+      tips: ['Mira de izquierda a derecha, fila por fila.', 'Cuenta las ventanas, las manzanas y los pétalos.', 'Si te atascas, el signo de interrogación muestra una diferencia, pero ese dibujo da algo menos.', 'Señalar al azar también resta puntos, así que mira bien primero.'],
     },
     simon: {
       name: 'Memoria de colores', how: 'Repite los colores en el mismo orden',
