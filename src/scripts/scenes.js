@@ -25,6 +25,7 @@ export const scenes = {
   shapes: ['#3fe0c8','#0b7a72',''],
   foam:   ['#5fd3ff','#1b6fb0','kopuk yildiz elma'],
   slime:  ['#8a5cff','#2f1470',''],
+  hours:  ['#35c9d8','#0a4a66','robot-dusun robot-sevinc'],
   pizza:  ['#ff7a5c','#8f1d10','robot-dusun robot-sevinc'],
   scale:  ['#ffb347','#9a4a08','robot-dusun robot-sevinc ordek'],
   beam:   ['#2f86e0','#0d2258','robot-tamam robot-sevinc ordek yildiz'],
@@ -323,6 +324,16 @@ export function paint(ctx, id, time, target) {
       x.arc(r,y,14,-tau/4,tau/4); x.bezierCurveTo(r-15,y+14,50+8,y+thin,50,y+thin); x.bezierCurveTo(50-8,y+thin,l+15,y+14,l,y+14);
       x.arc(l,y,14,tau/4,-tau/4); x.closePath(); x.fill(); oval('#3fd52a',50,dv,3.2,4.4);
       oval('#ffffffcc',l-4,y-7,4.5,2.4); oval('#ffffffcc',r-4,y-7,4.5,2.4); oval('#ffffff80',50,y-thin*.45,6,1.4);
+      break;
+    }
+    case 'hours': {
+      // Yelkovan döner, akrep onunla ilerler: on ikiden üçe.
+      const k=Math.max(0,Math.min(1,(t-.08)/.6)), e=k*k*(3-2*k), T=180*e, won=k>=1, cx=50, cy=38, r=27, wag=won?.03*sin(t*200):0, hand=(q,len,w,c)=>{ const u=cx+sin(q)*len, v=cy-cos(q)*len; line('#1c1430',w+1.6,cx,cy,u,v); line(c,w,cx,cy,u,v); oval('#1c1430',u,v,w+1.4); oval(c,u,v,w+.5); };
+      x.save(); x.translate(cx,cy); x.rotate(wag); x.translate(-cx,-cy); for(const s of [-1,1]){ oval('#1c1430',cx+s*17,cy-25,8); oval('#ffcb2e',cx+s*17,cy-25,6.8); line('#1c1430',5,cx+s*15,cy+22,cx+s*20,cy+30); line('#e0a33a',3,cx+s*15,cy+22,cx+s*20,cy+30); }
+      oval('#1c1430',cx,cy,r+2.6); oval(won?'#1fc24a':'#14b8c4',cx,cy,r+1.4); oval(won?'#d6ffe2':'#fffdf6',cx,cy,r-1.6); x.font='800 6.4px Rubik,system-ui'; x.textAlign='center'; x.textBaseline='middle'; x.fillStyle='#1c1430'; for(let i=1;i<13;i++) x.fillText(i,cx+sin(i*tau/12)*21,cy-cos(i*tau/12)*21+.4);
+      hand(T/720*tau,10.5,2.4,'#ff3d5a'); hand(T/60*tau,15.5,1.7,'#1e7bff'); oval('#ffcb2e',cx,cy,2); x.restore();
+      box('#fff',4,8,24,13,3); box(won?'#1f7a3f':'#2a2050',5.2,9.2,21.6,10.6,2.2); x.font='800 8px Rubik,system-ui'; x.textAlign='center'; x.textBaseline='middle'; x.fillStyle='#ffe27a'; x.fillText('3:00',16,15);
+      draw(won?'robot-sevinc':'robot-dusun',87,72-(won?Math.abs(sin(a*4))*4:0),24,.06*sin(a*2));
       break;
     }
     case 'pizza': {

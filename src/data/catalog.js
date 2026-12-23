@@ -21,6 +21,7 @@ import '../engine/differ.js';
 import '../engine/beam.js';
 import '../engine/scale.js';
 import '../engine/pizza.js';
+import '../engine/hours.js';
 import { texts, playTexts, fill } from '../i18n/index.js';
 import { setTexts } from '../i18n/oyun.js';
 
@@ -64,6 +65,7 @@ const CONTENT = {
   row: { slug: 'uclu-sira', category: 'zihin', color: '#c2410c' },
   hockey: { slug: 'hava-hokeyi', category: 'hizli', color: '#0b5fa5' },
   color: { slug: 'boyama-kitabi', category: 'zihin', color: '#b4236f' },
+  hours: { slug: 'saati-kur', category: 'zihin', color: '#0f6f8a' },
   pizza: { slug: 'pizza-kesirleri', category: 'zihin', color: '#b3301c' },
   scale: { slug: 'terazi', category: 'zihin', color: '#8a4b12' },
   beam: { slug: 'isik-pasi', category: 'hizli', color: '#123a7a' },
