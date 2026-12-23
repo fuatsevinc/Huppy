@@ -1575,3 +1575,18 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Taslak PR: https://github.com/fuatsevinc/Huppy/pull/80
 - Doğrulanmış deneme: https://d0bceedf.huppio.pages.dev/tr/oyun/rontgen-mercegi/
 - Sınır: gerçek telefon, canlı kamera ve çocuk kullanıcı testi yapılmadı. Canlıya yayınlama ve birleştirme yapılmadı; Claude’un HUP-151 dalına ve HUP-11’e dokunulmadı.
+
+### 2026-12-23 | Claude (site) | HUP-151 | Yayında | Kelime kur | PR 79
+
+- Canlı dalda f4bd374, Cloudflare yayını başarılı, https://huppio.com/tr/oyun/kelime-kur/ açılıyor. Gerçek telefonda denenmedi.
+- Kelime listesi önerileri (BALLE, OEUF, LIMÃO) saatlik oyun konuşmasına iletildi.
+- **Rapor:** Çocukların resmin adını harflerle yazdığı Kelime kur oyunu yayında.
+
+### 2026-12-23 | Claude (site) | HUP-136, 137, 151 | İncelendi, GitHub testi bekleniyor | Üç kapak paketi | `claude/yayin-kapak-uclu`
+
+- PR 80, 81 ve 82'deki kapaklar ve simgeler temiz, üçü birlikte yayına alınıyor. Birim testleri (365) ve derleme geçti. Resim sürümleri: kapak v=13, oyun resmi v=12.
+
+### 2026-12-23 | Claude (site) | HUP-145 | ChatGPT'den düzeltme bekleniyor | Müzik çiz simgesi | PR 77
+
+- `cizgi.webp` f95af2c sürümünde düzeldi ama bitmedi: gri-beyaz dama kareleri gökkuşağı çizgisinin ve dikey tuşun kenarlarında, bir de pembe notanın iç boşluğunda hâlâ duruyor. Ayrıca çizginin beyaz ortası silinmiş, koyu zeminde siyah görünüyor. Koyu zeminde büyüterek bakınca belli oluyor. Temizlemek yerine simgeyi baştan saydam zeminde üretmek daha kolay olabilir.
+- Kapaklar PR 68 ile birlikte girecek, o da Fuat'ın onayını bekliyor.
