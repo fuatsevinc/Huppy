@@ -81,6 +81,7 @@ export default {
       beat: 'Tocca l’anello quando arriva la pallina',
       drums: 'Tocca i tamburi',
       piano: 'Tocca i tasti o fai scorrere il dito',
+      sketch: 'Trascina per disegnare: in alto acuto, in basso grave',
       wave: 'Tieni premuto il dito e muovilo: in alto acuto, in basso grave',
       kick: 'Tocca sotto il pallone che scende, il tuo piede va lì',
       keeper: 'Tocca l’anello, il portiere si allunga fin lì',
@@ -217,6 +218,12 @@ export default {
       about: 'La racchetta segue la tua mano. Rimanda la palla, mira all’angolo e supera la racchetta del computer.',
       steps: ['Muovi la mano a sinistra e a destra, la racchetta gialla ti segue.', 'Ogni palla rimandata vale 1 punto.', 'Se la palla supera l’avversario, prendi 5 punti.'],
       tips: ['Con il bordo della racchetta la palla parte più angolata.', 'Fai scorrere la mano mentre colpisci per dirigere la palla.', 'La palla accelera a ogni colpo, ricordati di tornare al centro.'],
+    },
+    sketch: {
+      name: 'Disegna la musica', how: 'Unisci due dita, disegna nell’aria e ascolta',
+      about: 'Ogni linea che disegni nell’aria diventa musica. Unisci pollice e indice e dalla mano esce un tubo verde lucente. Una luce rosa attraversa lo schermo da sinistra a destra e fa suonare la linea dove la tocca: in alto acuto, in basso grave. La melodia gira senza fermarsi e ogni nuova linea si aggiunge.',
+      steps: ['Mostra la mano alla fotocamera. Sulla punta delle dita compaiono due quadratini.', 'Unisci pollice e indice e muovi la mano. Apri le dita per finire la linea.', 'Segui la luce rosa e ascolta il tuo disegno. Aggiungi altre linee.', 'Premi il pulsante per cancellare e ricominciare.'],
+      tips: ['Le note stanno sempre bene insieme, è difficile sbagliare.', 'Un tocco breve è una nota sola; una fila di punti fa un ritmo.', 'Una linea piatta è un suono lungo, una linea ondulata è una melodia.', 'Disegna un anello e sentirai due note insieme.', 'Scrivi il tuo nome, ascolta come suona e registra un video.'],
     },
     sax: {
       name: 'Sassofono', how: 'Tieni il sassofono con due mani e piega le dita per premere i tasti',

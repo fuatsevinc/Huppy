@@ -68,7 +68,7 @@ test('grafik sütunları dönemi eksiksiz kaplar', () => {
 test('az veriyle sıra değişmez, yeterince veriyle popülerler öne geçer', async () => {
   const row = (oyun, tur) => ({ oyun, tur, saniye: tur }); assert.deepEqual(rank([row('kick', 199)]), []); assert.deepEqual(rank([row('kick', 150), row('scale', 300), row('pop', 19)]), ['scale', 'kick']);
   assert.deepEqual(front(CATALOG, []).map(g => g.id), FEATURED); assert.deepEqual(order(CATALOG, []), CATALOG);
-  assert.deepEqual(front(CATALOG, ['scale', 'yok', 'kick']).map(g => g.id), ['scale', 'kick', 'pop', 'keeper', 'drums', 'slice']); assert.deepEqual(order(CATALOG, ['scale']).map(g => g.id).slice(0, 2), ['scale', CATALOG[0].id]);
+  assert.deepEqual(front(CATALOG, ['scale', 'yok', 'kick']).map(g => g.id), ['scale', 'kick', 'pop', 'sketch', 'keeper', 'drums']); assert.deepEqual(order(CATALOG, ['scale']).map(g => g.id).slice(0, 2), ['scale', CATALOG[0].id]);
   const s = setup(); assert.deepEqual(await (await populer({ env: s.env })).json(), []); await s.post({ oyun: 'scale', tur: 200, saniye: 900 }); assert.deepEqual(await (await populer({ env: s.env })).json(), ['scale']); assert.deepEqual(await (await populer({ env: {} })).json(), []);
 });
 test('sayaç ve istatistik adresleri dil yönlendirmesine girmez', () => { for (const p of ['/api/sayac', '/api/populer', '/istatistik/']) assert.equal(onRequest({ request: new Request(HOST + p), next: () => 'geçti' }), 'geçti'); });

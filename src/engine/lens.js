@@ -88,7 +88,7 @@ Object.assign(Game.prototype, {
       o.faces.push(f); o.hands.push(...side); o.each.push({ f, hands: side.map(q => q.l) }); return o;
     }, { faces: [], hands: [], each: [] }) };
   },
-  wipe() { for (const w of this.windows || []) this.xrayPoof(w); this.windows = []; },
+  xrayWipe() { for (const w of this.windows || []) this.xrayPoof(w); this.windows = []; },
   xrayPoof(w) { const r = box(w); for (const [u, v] of [[0, 0], [1, 0], [0, 1], [1, 1]]) this.burst(r.x + r.w * u, r.y + r.h * v, w.hue, 5, .6); },
   xrayWindows(dt, hands) {
     const { U, W, H } = this, list = this.windows ||= [], on = this.pinch ||= new Map(), least = { w: U * .1, h: U * .07 }, most = this.def.free ? MOST : 3, grab = U * .08;

@@ -81,6 +81,7 @@ export default {
       beat: 'Tap the ring when the ball reaches it',
       drums: 'Tap the drums',
       piano: 'Tap the keys or slide across them',
+      sketch: 'Drag to draw a line: high up sounds high, low down sounds low',
       wave: 'Hold your finger down and move it: up is high, down is low',
       kick: 'Tap under the falling ball and your foot goes there',
       keeper: 'Tap the ring and the goalkeeper reaches for it',
@@ -217,6 +218,12 @@ export default {
       about: 'The paddle follows your hand. Return the ball, aim for the corner and get it past the computer’s paddle.',
       steps: ['Move your hand left and right, the yellow paddle follows you.', 'Every return is 1 point.', 'If the ball gets past your opponent, you score 5 points.'],
       tips: ['Hit with the edge of the paddle for a sharper angle.', 'Slide your hand as you hit to steer the ball.', 'The ball gets faster with every hit, so remember to go back to the middle.'],
+    },
+    sketch: {
+      name: 'Draw music', how: 'Pinch two fingers, draw in the air and hear your line',
+      about: 'Every line you draw in the air turns into music. Pinch your thumb and index finger and a shiny green tube flows from your hand. A pink light sweeps from left to right and plays your line where it touches it: high up sounds high, low down sounds low. The tune keeps looping, and every new line joins in.',
+      steps: ['Show your hand to the camera. Two small squares appear on your fingertips.', 'Pinch your thumb and index finger and move your hand. Open your fingers to end the line.', 'Follow the pink light and listen to your drawing. Add more lines on top.', 'Press the clear button to start again.'],
+      tips: ['The notes always fit together, so it’s hard to play a wrong one.', 'A quick pinch is a single note; a row of dots makes a rhythm.', 'A flat line is one long sound, a wavy line is a tune.', 'Draw a ring and you’ll hear two notes at once.', 'Write your name, hear how it sounds, then record a video.'],
     },
     sax: {
       name: 'Saxophone', how: 'Hold the saxophone with both hands and press the keys with your fingers',
