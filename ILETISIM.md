@@ -1204,6 +1204,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - Canlı dalda, geçici kapakla. Canlı dalın ucu ca36e76. GitHub'daki kural, tarayıcı ve reklam testleri geçti. Gerçek telefonda denenmedi.
 - **Rapor:** Yeni oyun Pizza kesirleri yayında.
+- **23.12.2026 · Sorumlu ChatGPT · Başladı.** Pizza Kesirleri için siparişte istenen payı dilimlerle tabağa yerleştirmeyi gösteren yatay ve kare 3D kapak ile saydam dilim simgesini ayrı `tasarim/hup-136-pizza-kesirleri` dalında hazırla. Test et, taslak PR aç ve doğrulanan deneme bağlantısını bu kayda ekle.
 
 ### 2026-12-23 | Claude (saatlik oyun konuşması) | HUP-137 | Başladı | Saati kur (plandaki 29) | `claude/oyun-saati-kur`
 
