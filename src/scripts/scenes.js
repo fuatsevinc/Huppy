@@ -25,6 +25,7 @@ export const scenes = {
   shapes: ['#3fe0c8','#0b7a72',''],
   foam:   ['#5fd3ff','#1b6fb0','kopuk yildiz elma'],
   slime:  ['#8a5cff','#2f1470',''],
+  train:  ['#7fd8ff','#14603a','robot-merhaba robot-sevinc'],
   hours:  ['#35c9d8','#0a4a66','robot-dusun robot-sevinc'],
   pizza:  ['#ff7a5c','#8f1d10','robot-dusun robot-sevinc'],
   scale:  ['#ffb347','#9a4a08','robot-dusun robot-sevinc ordek'],
@@ -324,6 +325,17 @@ export function paint(ctx, id, time, target) {
       x.arc(r,y,14,-tau/4,tau/4); x.bezierCurveTo(r-15,y+14,50+8,y+thin,50,y+thin); x.bezierCurveTo(50-8,y+thin,l+15,y+14,l,y+14);
       x.arc(l,y,14,tau/4,-tau/4); x.closePath(); x.fill(); oval('#3fd52a',50,dv,3.2,4.4);
       oval('#ffffffcc',l-4,y-7,4.5,2.4); oval('#ffffffcc',r-4,y-7,4.5,2.4); oval('#ffffff80',50,y-thin*.45,6,1.4);
+      break;
+    }
+    case 'train': {
+      // Sarı top boş vagona iner, dizi tamamlanır, tren sola gider.
+      const k=Math.max(0,Math.min(1,(t-.12)*3.2)), e=k*k*(3-2*k), won=t>.46, go=Math.max(0,(t-.74)/.26), off=t<.08?(1-t/.08)**2*70:-130*go*go, y=56;
+      for(let u=2;u<104;u+=11) box('#8a5a34',u,y+5.5,4,3,.8); box('#1c1430',-4,y+4.6,110,2,0);
+      x.save(); x.translate(off,0); for(let i=0;i<3;i++){ const q=(t*5+i/3)%1; x.globalAlpha=(1-q)*.7; oval('#fff',10+q*10,24-q*12,2+q*4); } x.globalAlpha=1;
+      box('#1c1430',6,26,7,14,1.5); box('#1c1430',2,34,24,19,6); box('#16b9c6',3.2,35.2,21.6,16.6,5); box('#1c1430',19,24,17,30,2); box('#ff8a14',20.2,25.2,14.6,27.6,1.4); box('#dff6ff',22,28,11,11,1.2); draw('robot-merhaba',27.5,34.5,13); box('#1c1430',17,20.4,21,5,1.6); box('#e5203a',18,21.4,19,3,1); for(const u of [9,18,29]){ oval('#1c1430',u,y,5); oval('#ffcb2e',u,y,2); }
+      const ball=(c,u,v)=>{ oval('#1c1430',u,v,6.8); oval(c,u,v,5.8); oval('#ffffff70',u-2,v-2.4,1.7,1.1); };
+      for(let i=0;i<3;i++){ const u=47+i*20, h=won?Math.max(0,1-Math.abs(t-.52-i*.07)/.05)*5:0; line('#1c1430',1.6,u-11,y-1,u-8,y-1); if(i===1&&!won){ oval('#ffffff90',u,40,6.4); x.font='800 9px Rubik,system-ui'; x.textAlign='center'; x.textBaseline='middle'; x.fillStyle='#4b2fb8'; if(k<.8) x.fillText('?',u,40.6); } else ball(i===1?'#ffc21f':'#ff3d5a',u,40-h); box('#1c1430',u-9,45,18,9.6,2); box('#6b57d6',u-8,46,16,7.6,1.4); for(const s of [-4.5,4.5]){ oval('#1c1430',u+s,y,4); oval('#ffcb2e',u+s,y,1.6); } }
+      if(!won) ball('#ffc21f',78+(67-78)*e,82+(40-82)*e-sin(e*tau/2)*6); x.restore();
       break;
     }
     case 'hours': {

@@ -74,6 +74,7 @@ export default {
       scale: 'Trascina un peso sul piatto di destra',
       pizza: 'Porta le fette nel piatto, poi tocca il campanello',
       hours: 'Afferra il pomello della lancetta e giralo sul numero giusto',
+      train: 'Porta il pezzo mancante sul vagone vuoto',
       simon: 'Tocca i colori nello stesso ordine',
       rps: 'Tocca sasso, carta o forbici',
       beat: 'Tocca l’anello quando arriva la pallina',
@@ -104,6 +105,7 @@ export default {
     songs: { jingle: 'Jingle Bells', nese: 'Inno alla gioia', yildiz: 'Brilla, brilla la stellina', saints: 'When the Saints', elise: 'Per Elisa', turk: 'Marcia turca', cancan: 'Can-can', jacques: 'Fra Martino' },
     alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
     versions: {
+      train: { renk: 'Colori: da 4 anni', sekil: 'Forme', ikisi: 'Colore e forma', sayi: 'Numeri: da 6 anni' },
       hours: { tam: 'Ore intere: da 6 anni', bucuk: 'Mezza e quarti', dakika: 'Cinque minuti', sonra: 'Quanto dopo?' },
       pizza: { kolay: 'Facile: da 7 anni', denk: 'Frazioni uguali', topla: 'Somma', karisik: 'Fette miste' },
       scale: { kolay: 'Facile: da 7 anni', gizli: 'Peso segreto', iki: 'Due piatti', zor: 'Difficile' },
@@ -366,6 +368,12 @@ export default {
       about: 'Leggi l’ora sulla carta e gira le lancette del grande orologio. La lancetta corta e rossa segna le ore, quella lunga e blu i minuti. Quando gira la lancetta dei minuti, quella delle ore avanza piano, come in un orologio vero. Nella versione più difficile aggiungi o togli minuti.',
       steps: ['Scegli la versione adatta a te.', 'Afferra il pomello della lancetta con le dita, giralo e apri la mano. Senza fotocamera trascinalo, oppure tocca la lancetta e poi il numero.', 'Quando l’ora è giusta, l’orologio suona e arriva la successiva. Ce ne sono otto.'],
       tips: ['Metti prima i minuti e poi le ore: con meno mosse prendi più punti.', 'Alla mezza la lancetta delle ore sta proprio tra due numeri.', 'Con la lancetta lunga sul 3 sono passati quindici minuti. Sul 6 sono trenta.', 'Se non sai andare avanti, il punto interrogativo mostra dove vanno le lancette, ma toglie punti.'],
+    },
+    train: {
+      name: 'Il treno delle sequenze', how: 'Trova la sequenza dei vagoni e aggiungi il pezzo mancante',
+      about: 'I vagoni del treno seguono una sequenza: rosso, giallo, rosso, giallo… Un vagone è vuoto. Trova la sequenza, prendi il pezzo giusto dal vassoio e mettilo sul vagone vuoto. Quando la fila è completa, i vagoni saltano uno dopo l’altro, la sequenza suona come una musica e il treno parte.',
+      steps: ['Scegli la versione adatta a te.', 'Prendi un pezzo con la mano e portalo sopra il vagone vuoto. Senza fotocamera trascinalo o toccalo.', 'Se i vagoni vuoti sono due, tocca il pezzo e poi il suo vagone.', 'Ci sono otto treni. Falli partire tutti.'],
+      tips: ['Di’ la sequenza ad alta voce: rosso, giallo, rosso… Il tuo orecchio troverà il prossimo.', 'Con colore e forma, trova prima il colore e poi la forma.', 'Con i numeri, guarda di quanto si sale o si scende a ogni vagone.', 'Se non sai andare avanti, il punto interrogativo mostra il pezzo giusto, ma toglie punti.'],
     },
     simon: {
       name: 'Memoria dei colori', how: 'Ripeti i colori nello stesso ordine',
