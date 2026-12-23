@@ -1550,13 +1550,13 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Rapor:** Çocukların resmin adını harflerle yazdığı Kelime kur oyunu hazır, testi geçince yayına girecek.
 
 
-### 23.12.2026 | ChatGPT | HUP-137 | Başladı | Röntgen Merceği 3D görsel paketi | `tasarim/hup-137-rontgen-mercegi`
+### 23.12.2026 | ChatGPT | HUP-137 | Tamamlandı | Röntgen Merceği 3D görsel paketi | `tasarim/hup-137-rontgen-mercegi`
 
 > ChatGPT’ye atanmış Röntgen Merceği için profesyonel 3D yatay kapak, kare kapak ve şeffaf simgeyi ayrı tasarım dalında tamamla; büyülü merceğin nesnenin içini güvenli ve eğitici biçimde göstermesini mobil ve masaüstünde okunur tasarla, test et, taslak PR ile doğrulanmış deneme bağlantısını aynı kayda ekle. Claude’un HUP-151 dalını ve HUP-11’i tekrarlama; canlıya yayınlama ve birleştirme yapma.
 
 - Sorumlu: ChatGPT. **Tamamlandı.** 720×480 yatay kapak, 640×640 kare kapak ve gerçek saydam 400×400 simge hazırlandı. Robot ile aile dostu Röntgen merceği sahnesi; el kemiğini gösteren simge mobil ve masaüstü için doğrulandı.
 - Dosyalar: `public/kapaklar/rontgen-mercegi.webp`, `public/kapaklar/rontgen-mercegi-kare.webp`, `public/sprites/rontgen.webp`.
-- Test: `npm test` **356/356 geçti**; `npm run build` **652 sayfa** üretti. Röntgen Merceği’nin yatay/dikey, pencere taşıma-büyütme-kapatma, dört el, yüz noktaları, görev, aile puanı ve kamerasız sürükleme testleri geçti.
+- Test: `npm test` **356/356 geçti**; `npm run build` **652 sayfa** üretti; GitHub **Kontrol #118 başarılı**. Röntgen Merceği’nin yatay/dikey, pencere taşıma-büyütme-kapatma, dört el, yüz noktaları, görev, aile puanı ve kamerasız sürükleme testleri geçti.
 - Görsel doğrulama: simge açık/koyu fonda kontrol edildi; alfa aralığı 0–1. Cloudflare dağıtımı başarılı; oyun sayfası ve üç görsel adresi HTTP 200 verdi, denemedeki dosyalar yerel çıktılarla SHA-256 düzeyinde aynı.
 - Taslak PR: https://github.com/fuatsevinc/Huppy/pull/80
 - Doğrulanmış deneme: https://d0bceedf.huppio.pages.dev/tr/oyun/rontgen-mercegi/
