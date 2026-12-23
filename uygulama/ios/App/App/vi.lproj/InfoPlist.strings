@@ -1,0 +1,3 @@
+"NSCameraUsageDescription" = "Camera nhìn thấy tay và cơ thể để bạn chơi. Hình ảnh chỉ nằm trên thiết bị này.";
+"NSMicrophoneUsageDescription" = "Micro thêm giọng của bạn vào video bạn quay. Âm thanh chỉ nằm trên thiết bị này.";
+"NSPhotoLibraryAddUsageDescription" = "Huppio lưu video vào thư viện ảnh khi bạn bấm lưu.";

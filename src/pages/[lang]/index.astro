@@ -1,7 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro'; import Row from '../../components/Row.astro'; import AdSlot from '../../components/AdSlot.astro';
 import Texts from '../../components/Texts.astro'; import Groups from '../../components/Groups.astro'; import { square, hero } from '../../data/resimler.js';
-import { catalog, categories, FEATURED } from '../../data/catalog.js'; import { SITE } from '../../config/site.js'; import { texts, langPaths } from '../../i18n/index.js'; import { QUESTIONS } from '../../i18n/sorular.js';
+import { catalog, categories, FEATURED } from '../../data/catalog.js'; import { SITE } from '../../config/site.js'; import { texts, langPaths } from '../../i18n/index.js'; import { QUESTIONS } from '../../i18n/sorular.js'; import { APP, APP_TEXTS } from '../../i18n/uygulama.js';
 export const getStaticPaths = langPaths;
 const { lang } = Astro.params, { site, ui } = texts(lang), CATALOG = catalog(lang), CATEGORIES = categories(lang);
 const { home, homeText } = QUESTIONS[lang], url = SITE.url;
@@ -24,7 +24,7 @@ const BANDS = { beden: ['#ff7a5c'], hizli: ['#8fd3ff'], muzik: ['#d9c2ff'], zihi
     <div class="say">
       <div class="intro">
         <h1>{site.tagline}!</h1>
-        <p>{ui.hero}</p>
+        <p>{APP ? APP_TEXTS[lang].hero : ui.hero}</p>
         <a class="btn" href={`/${lang}/oyun/${front[0].slug}/`}>{front[0].name} <span aria-hidden="true">→</span></a>
       </div>
       <img {...hero} sizes="(max-width:680px) 330px, (max-width:1240px) 46vw, 540px" alt="" width="1536" height="1024" fetchpriority="high" />
@@ -40,7 +40,7 @@ const BANDS = { beden: ['#ff7a5c'], hizli: ['#8fd3ff'], muzik: ['#d9c2ff'], zihi
     <Row id={c.id} title={c.name} note={c.note} color={BANDS[c.id][0]} games={CATALOG.filter(g => g.category === c.id)} />
   </>)}
   <div class="wrap"><AdSlot slot="homeEnd" /></div>
-  <section class="tv"><div class="wrap"><div><h2>{ui.tvBand}</h2><p>{ui.tvBandText}</p></div><a class="btn light" href={`/${lang}/tv/`}>{ui.tvBandButton}</a></div></section>
+  {!APP && <section class="tv"><div class="wrap"><div><h2>{ui.tvBand}</h2><p>{ui.tvBandText}</p></div><a class="btn light" href={`/${lang}/tv/`}>{ui.tvBandButton}</a></div></section>}
 </main>
 <Texts />
 </Base>

@@ -465,8 +465,8 @@ const quiet = () => !!touch || !!game?.def.music;
 async function record() {
   const type = ['video/mp4;codecs=avc1.42E01F,mp4a.40.2', 'video/mp4', 'video/webm;codecs=vp9,opus', 'video/webm'].find(t => window.MediaRecorder?.isTypeSupported(t));
   if (!type || !out.captureStream) { toast(T.noRec); return; }
-  $('rec').disabled = true; if (!quiet()) await askMic(); $('rec').disabled = false; if (!live() || rec) return;
-  const s = out.captureStream(30), mic = quiet() ? [] : stream.getAudioTracks(), au = sound?.mix(mic); (au?.tracks || mic).forEach(t => s.addTrack(t));
+  $('rec').disabled = true; if (!quiet()) await askMic(); const heard = sound && await sound.awake(); $('rec').disabled = false; if (!live() || rec) return;
+  const s = out.captureStream(30), mic = quiet() ? [] : stream.getAudioTracks(), au = heard ? sound.mix(mic) : null; (au?.tracks || mic).forEach(t => s.addTrack(t));
   const m = new MediaRecorder(s, { mimeType: type, videoBitsPerSecond: 8e6 }), parts = [];
   m.ondataavailable = e => { if (e.data.size) parts.push(e.data); };
   m.onstop = () => { au?.end(); s.getVideoTracks().forEach(t => t.stop()); rec = null; $('rec').classList.remove('on'); $('rec').setAttribute('aria-label', T.recStart); $('time').hidden = true; finish(new Blob(parts, { type: type.split(';')[0] })); };
@@ -480,7 +480,8 @@ function finish(blob) {
 // Paylaşma: telefonda sistemin paylaşma ekranı Instagram, TikTok gibi yüklü uygulamaları açar. Bilgisayarda bu uygulamalar
 // olmadığı için video iner ve seçilen sitenin yükleme sayfası açılır. Video hiçbir durumda bizim sunucumuza gitmez.
 let saved = null;
-function download() { if (saved === clip) return; saved = clip; const a = document.createElement('a'); a.href = $('play').src; a.download = clip.name; a.click(); }
+// Uygulamada (uygulama/kaynak/uygulama.js) video galeriye yazılır, tarayıcıda iner.
+function download() { if (saved === clip) return; saved = clip; if (window.huppioApp) return window.huppioApp.save(clip); const a = document.createElement('a'); a.href = $('play').src; a.download = clip.name; a.click(); }
 function shareOptions() {
   const can = !!navigator.canShare?.({ files: [clip] }), touch = matchMedia('(pointer: coarse)').matches;
   $('share').hidden = !grown || !can; $('social').hidden = !grown || can && touch; $('adult').hidden = grown; $('gate').hidden = true;
@@ -495,9 +496,9 @@ $('share').onclick = async () => {
   try { await navigator.share({ files: [clip] }); }
   catch (e) { if (e.name === 'AbortError') return; console.warn(e); download(); $('smsg').textContent = T.shareFail; }
 };
-$('save').onclick = () => { saved = null; download(); $('smsg').textContent = T.saved; };
+$('save').onclick = async () => { saved = null; try { await download(); $('smsg').textContent = T.saved; } catch (e) { console.warn(e); saved = null; $('smsg').textContent = T.saveFail; } };
 for (const a of $('social').querySelectorAll('a')) a.onclick = () => { download(); $('smsg').textContent = fill(T.savedOpen, { name: a.textContent }); };
 $('again').onclick = () => { $('play').pause(); URL.revokeObjectURL($('play').src); $('play').removeAttribute('src'); $('done').hidden = true; clip = null; running = true; game?.hold(); lastUse = performance.now(); requestAnimationFrame(tick); };
 document.addEventListener('visibilitychange', () => { if (document.hidden) game?.stop(); if (document.hidden && rec) rec.m.stop(); else if (!document.hidden && live()) { game?.hold(); if (stream) video.play().catch(() => {}); } });
 // Test için iç durum.
-if (location.hostname === 'localhost') window.__app = { get objs() { return objs; }, get tracks() { return tracks; }, get active() { return active; }, get game() { return game; }, play, get strs() { return strs; }, get touch() { return touch; }, get hands() { return hands; }, get poser() { return poser; }, get body() { return body; }, get segReady() { return !!seg; }, get segCost() { return segCost; }, strip, rotate, get trouble() { return !!trouble; }, get W() { return W; }, get H() { return H; } };
+if (location.hostname === 'localhost') window.__app = { get sound() { return sound; }, get objs() { return objs; }, get tracks() { return tracks; }, get active() { return active; }, get game() { return game; }, play, get strs() { return strs; }, get touch() { return touch; }, get hands() { return hands; }, get poser() { return poser; }, get body() { return body; }, get segReady() { return !!seg; }, get segCost() { return segCost; }, strip, rotate, get trouble() { return !!trouble; }, get W() { return W; }, get H() { return H; } };
