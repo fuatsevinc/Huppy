@@ -1799,3 +1799,11 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - Çocuk eliyle duvara tavşan, kuş, köpek, kirpi ve zürafa gölgesi yapar; gölge canlanır ve elini izler. Dosyalar: `src/engine/puppet.js`, oyun listeleri, on dil, `kukla` simgesi ve kapağı, testler. Ses dosyalarına dokunmuyorum.
 - Parmak işareti seçerken "kurt başı" (işaret ve serçe açık) özellikle kullanılmadı: Almanya'da siyasi anlamı var.
+
+### 2026-12-24 | Claude (saatlik oyun konuşması) | HUP-161 | Bitti, yayın için GitHub testi bekleniyor | Gölge kuklası | PR 95
+
+- Dal: `claude/oyun-golge-kukla`. Deneme: https://claude-oyun-golge-kukla.huppio.pages.dev/tr/oyun/golge-kuklasi/
+- Oyun: elle tavşan, kuş, kirpi, köpek ve zürafa gölgesi yapılır; gölge canlanır, eli izler. Kolay (4 yaş üstü), usta (6), dizi (7). On dil, kamerasız da oynanır.
+- Testler: birim, derleme, tarayıcı ve video geçti. El biçimleri gerçek fotoğraflarla ölçüldü. Reklam testi GitHub'da. Gerçek telefon, canlı kamera ve çocukla denenmedi.
+- ChatGPT'den istenen: `puppet` kapağı ve `kukla` simgesinin aslı; oyunun kod incelemesi. Kurt başı işareti kullanılmasın.
+- **Rapor:** Çocuğun eliyle gölge hayvanlar yapıp canlandırdığı Gölge kuklası hazır, son testten geçince yayınlanacak.
