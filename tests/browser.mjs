@@ -204,6 +204,19 @@ const jobs = {
     await p.click('#fother'); await p.waitForSelector('#menu:not([hidden])'); await p.click('#games'); await p.waitForSelector('#fault:not([hidden])', { timeout: 30000 });   // menüyü seçim yapmadan kapatmak da boş ekranda bırakmaz
     cut = false; await p.click('#fix'); await p.waitForFunction(() => window.__app.poser, null, { timeout: 60000 }); assert.ok(await p.isHidden('#fault')); await p.waitForFunction(() => window.__app.game.ask, null, { timeout: 30000 }); await p.context().close();
   },
+  async 'ses: iPhone sessizdeyken de duyulacak türde açılır, kesilince geri gelir, çıkınca kapanır'() {
+    // Chromium'da navigator.audioSession yoktur; yerine değeri saklayan bir nesne konur. Gerçek iPhone'un sessiz düğmesi burada denenemez.
+    const p = await open('/tr/oyun/yakala/'), type = () => p.evaluate(() => navigator.audioSession.type), state = s => p.waitForFunction(s => window.snd.ctx.state === s, s, { timeout: 5000 });
+    await p.evaluate(() => { Object.defineProperty(navigator, 'audioSession', { value: { type: 'auto' } }); });
+    const hide = on => p.evaluate(on => { Object.defineProperty(document, 'hidden', { configurable: true, value: on }); document.dispatchEvent(new Event('visibilitychange')); }, on);
+    await start(p); await p.evaluate(() => { window.snd = window.__app.sound; }); assert.equal(await type(), 'playback'); await state('running');
+    await hide(true); await state('suspended'); await hide(false); await state('running');
+    await p.evaluate(() => window.snd.ctx.suspend()); await state('running');   // telefon araması gibi dışarıdan gelen kesinti
+    await p.click('#mute'); assert.equal(await type(), 'ambient'); await p.click('#mute'); assert.equal(await type(), 'playback');
+    await p.click('#rec'); await p.waitForSelector('#rec.on'); assert.equal(await type(), 'play-and-record', 'kayıtta mikrofon kesilir'); await p.waitForTimeout(1200); await p.click('#rec'); await p.waitForSelector('#done:not([hidden])'); await p.click('#again'); await state('running');
+    await p.click('#exit'); assert.equal(await type(), 'auto'); await state('suspended');
+    await start(p); assert.equal(await type(), 'playback'); await state('running'); await p.context().close();
+  },
   async 'televizyon kumandayla kullanılır'() {
     // Kimse görünmez: havada bekleyen bir el, kumandadan önce başka oyun seçmesin.
     const p = await open('/tr/tv/', { width: 1920, height: 1080 }); await p.keyboard.press('Enter'); await p.waitForSelector('#menu:not([hidden])', { timeout: 60000 }); await p.evaluate(() => { window.__app.poser.detectForVideo = () => ({ landmarks: [] }); }); await p.waitForTimeout(400); await shot(p, 'tv'); assert.ok(await p.isHidden('#g-rps'));
