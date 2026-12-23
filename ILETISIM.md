@@ -1158,3 +1158,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - Oyuncu iki kefeyi eşitleyecek ağırlıkları seçip koyar. Terazi gerçekten yatar, yatma miktarı ağırlık farkını gösterir.
 - Dosyalar: yeni `src/engine/scale.js`; `player.js` ve `games.js` içinde birer satır, `touch.js`, `catalog.js`, dil dosyaları, `aramalar.js`, `tools/art/`, `src/scripts/scenes.js`, testler.
+
+### 2026-12-23 | Claude (site konuşması) | HUP-134 | Yayında | Işık Pası: robot denizanasını bekler | PR 55
+
+- Canlı dalın ucu 2ce73bc. GitHub testleri geçti.
+- **Rapor:** Işık Pası'nda robotun denizanasını beklediği sürüm yayında.
