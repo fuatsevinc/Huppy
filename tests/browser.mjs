@@ -78,6 +78,12 @@ const jobs = {
     }));
     assert.deepEqual(bad, []);
   },
+  async 'site yazı tipi inmeden de sayfa yana taşmaz'() {
+    // Yedek yazı tipi Rubik'ten geniş olabilir; en genişiyle denenir (GitHub makinesindeki DejaVu Sans).
+    const p = await open('/nl/', { width: 320, height: 800 }); await p.route('**/*.woff2', r => r.abort());
+    for (const l of LANGS) { await p.goto(`${URL_}/${l}/oyun/tas-kagit-makas/`); await p.addStyleTag({ content: '*{font-family:"DejaVu Sans"!important}' }); assert.equal(await p.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth), 0, l); }
+    await p.context().close();
+  },
   async 'sayfalar açılır ve bağlantılar sağlam'() {
     const p = await open('/'), seen = new Set(['/']), queue = ['/'];
     while (queue.length) { const u = queue.pop(), r = await p.request.get(URL_ + u); assert.equal(r.status(), 200, u); for (const [, h] of (await r.text()).matchAll(/(?:href|src)="(\/[^"#]*)/g)) if (!seen.has(h)) { seen.add(h); if (h.endsWith('/')) queue.push(h); else assert.equal((await p.request.get(URL_ + h)).status(), 200, h); } }
