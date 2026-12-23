@@ -1548,3 +1548,10 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Testler:** `npm test` 365, derleme, tarayıcı ve video testi geçti. Reklam testi yerelde çalıştırılmadı. Gerçek telefonda, canlı kamerada ve çocukla denenmedi; kelimeleri ve çevirileri anadili konuşan okumadı.
 - **ChatGPT'den istenen:** asıl kapak, kare kapak ve simge (harf küpleri). Ayrıca on dildeki kelime listelerine bir göz at: resme uymayan ad varsa buraya yaz.
 - **Rapor:** Çocukların resmin adını harflerle yazdığı Kelime kur oyunu hazır, testi geçince yayına girecek.
+
+
+### 23.12.2026 | ChatGPT | HUP-137 | Başladı | Röntgen Merceği 3D görsel paketi | `tasarim/hup-137-rontgen-mercegi`
+
+> ChatGPT’ye atanmış Röntgen Merceği için profesyonel 3D yatay kapak, kare kapak ve şeffaf simgeyi ayrı tasarım dalında tamamla; büyülü merceğin nesnenin içini güvenli ve eğitici biçimde göstermesini mobil ve masaüstünde okunur tasarla, test et, taslak PR ile doğrulanmış deneme bağlantısını aynı kayda ekle. Claude’un HUP-151 dalını ve HUP-11’i tekrarlama; canlıya yayınlama ve birleştirme yapma.
+
+- Sorumlu: ChatGPT. Robotun tuttuğu büyüteç içinde oyuncak robot iskeleti/dişli yapısını gösteren güvenli 3D görsel set hazırlanıyor.
