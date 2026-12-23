@@ -281,9 +281,9 @@ export default {
     },
     piano: {
       name: 'Klavier', how: 'Berühr die Tasten mit den Fingerspitzen',
-      about: 'Bunte Tasten liegen nebeneinander und klingen, wenn deine Fingerspitze sie berührt. Drehst du das Handy quer, sind es zehn Tasten statt sieben.',
-      steps: ['Halt die Hand über die Tasten.', 'Senk den Finger auf eine Taste.', 'Die Namen der Töne stehen auf den Tasten.'],
-      tips: ['Fang mit einem Finger an und nimm dann die andere Hand dazu.', 'Deine erste Melodie: C C G G A A G.', 'Du kannst auch von Taste zu Taste gleiten.'],
+      about: 'Ein echtes Klavier von oben gesehen, mit schwarzen und weißen Tasten für beide Hände und alle Finger. Die gedrückte Taste leuchtet blau und bleibt unten, bis du den Finger hebst. Drehst du das Handy quer, werden es mehr Tasten.',
+      steps: ['Halt die Hand mit offenen Fingern über die Tasten.', 'Senk einen Finger auf eine Taste und heb ihn wieder.', 'Die Namen der Töne stehen vorn auf den weißen Tasten.'],
+      tips: ['Fang mit einem Finger an und nimm dann die andere Hand dazu.', 'Deine erste Melodie: C C G G A A G.', 'Du kannst auch von Taste zu Taste gleiten.', 'Du kannst auch die Hand ruhig halten und mit einzelnen Fingern tippen.'],
     },
     wave: {
       name: 'Zauberklang', how: 'Hand hoch für höhere Töne, Finger auf für mehr Lautstärke',

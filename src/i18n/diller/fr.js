@@ -281,9 +281,9 @@ export default {
     },
     piano: {
       name: 'Piano', how: 'Touche les touches du bout des doigts',
-      about: 'Des touches colorées s’alignent à l’écran et sonnent quand ton doigt les touche. Tourne ton téléphone à l’horizontale pour avoir dix touches au lieu de sept.',
-      steps: ['Tiens ta main au-dessus des touches.', 'Abaisse un doigt sur une touche.', 'Le nom des notes est écrit sur les touches.'],
-      tips: ['Commence avec un doigt, puis ajoute l’autre main.', 'Ta première mélodie : Do Do Sol Sol La La Sol.', 'Tu peux aussi glisser d’une touche à l’autre.'],
+      about: 'Un vrai piano vu d’en haut, avec des touches noires et blanches pour les deux mains et tous les doigts. La touche enfoncée s’allume en bleu et reste baissée jusqu’à ce que tu lèves le doigt. Tourne ton téléphone à l’horizontale pour avoir plus de touches.',
+      steps: ['Tiens ta main au-dessus des touches, doigts ouverts.', 'Abaisse un doigt sur une touche, puis relève-le.', 'Le nom des notes est écrit au bout des touches blanches.'],
+      tips: ['Commence avec un doigt, puis ajoute l’autre main.', 'Ta première mélodie : Do Do Sol Sol La La Sol.', 'Tu peux aussi glisser d’une touche à l’autre.', 'Tu peux aussi garder la main immobile et taper avec un seul doigt à la fois.'],
     },
     wave: {
       name: 'Son magique', how: 'Lève la main pour les aigus, écarte les doigts pour le volume',

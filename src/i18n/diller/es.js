@@ -281,9 +281,9 @@ export default {
     },
     piano: {
       name: 'Piano', how: 'Toca las teclas con la punta de los dedos',
-      about: 'Unas teclas de colores se alinean en la pantalla y suenan cuando las tocas con el dedo. Si giras el teléfono, tendrás diez teclas en lugar de siete.',
-      steps: ['Pon la mano por encima de las teclas.', 'Baja el dedo sobre una tecla.', 'El nombre de la nota está escrito en cada tecla.'],
-      tips: ['Empieza con un dedo y luego añade la otra mano.', 'Tu primera melodía: Do Do Sol Sol La La Sol.', 'También puedes tocar deslizando el dedo de tecla en tecla.'],
+      about: 'Un piano de verdad visto desde arriba, con teclas blancas y negras para las dos manos y todos los dedos. La tecla que pulsas se ilumina en azul y sigue bajada hasta que levantas el dedo. Si giras el teléfono, tendrás más teclas.',
+      steps: ['Pon la mano por encima de las teclas con los dedos abiertos.', 'Baja un dedo sobre una tecla y luego levántalo.', 'El nombre de la nota está escrito en la punta de las teclas blancas.'],
+      tips: ['Empieza con un dedo y luego añade la otra mano.', 'Tu primera melodía: Do Do Sol Sol La La Sol.', 'También puedes tocar deslizando el dedo de tecla en tecla.', 'También puedes dejar la mano quieta y tocar con un solo dedo cada vez.'],
     },
     wave: {
       name: 'Sonido mágico', how: 'Sube la mano para agudos, abre los dedos para más volumen',

@@ -281,9 +281,9 @@ export default {
     },
     piano: {
       name: 'Pianoforte', how: 'Tocca i tasti con la punta delle dita',
-      about: 'I tasti colorati sono in fila sullo schermo e suonano quando li tocchi con il dito. Se giri il telefono in orizzontale, i tasti diventano dieci invece di sette.',
-      steps: ['Tieni la mano sopra i tasti.', 'Abbassa il dito su un tasto.', 'Il nome delle note è scritto sui tasti.'],
-      tips: ['Inizia con un dito, poi aggiungi l’altra mano.', 'La tua prima melodia: Do Do Sol Sol La La Sol.', 'Puoi suonare anche scivolando da un tasto all’altro.'],
+      about: 'Un vero pianoforte visto dall’alto, con tasti bianchi e neri per due mani e tutte le dita. Il tasto premuto si illumina di blu e resta giù finché non alzi il dito. Se giri il telefono in orizzontale, i tasti aumentano.',
+      steps: ['Tieni la mano sopra i tasti con le dita aperte.', 'Abbassa un dito su un tasto, poi alzalo.', 'Il nome delle note è scritto in fondo ai tasti bianchi.'],
+      tips: ['Inizia con un dito, poi aggiungi l’altra mano.', 'La tua prima melodia: Do Do Sol Sol La La Sol.', 'Puoi suonare anche scivolando da un tasto all’altro.', 'Puoi anche tenere ferma la mano e battere con un dito alla volta.'],
     },
     wave: {
       name: 'Suono magico', how: 'Mano in alto per note acute, dita aperte per più volume',
