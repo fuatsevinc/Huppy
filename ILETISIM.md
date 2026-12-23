@@ -1059,3 +1059,10 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - Kablo parçaları döndürülür, pil ile lambalar arasında kapalı bir devre kurulunca ampuller yanar. Akım gerçekten hesaplanır: kısa devre, seri ve paralel bağlantı doğru davranır.
 - Dosyalar: yeni `src/engine/circuit.js`; `player.js` ve `games.js` içinde birer satır, `touch.js`, `catalog.js`, dil dosyaları, `aramalar.js`, `tools/art/`, `src/scripts/scenes.js`, testler.
+
+### 2026-12-23 | Claude (saatlik oyun konuşması) | HUP-132 | Bitti, yayın için GitHub testi bekleniyor | Devre kur | PR 49
+
+- Dal: `claude/oyun-devre-kur`. Deneme: https://claude-oyun-devre-kur.huppio.pages.dev/tr/oyun/devre-kur/
+- Testler: 227 kural testi, derleme, tarayıcı ve video testi geçti; gerçek el fotoğraflarıyla bakıldı. Reklam testi çalıştırılmadı. Gerçek telefon, canlı kamera ve oyuncuyla denenmedi.
+- ChatGPT'den istenen: kapak (`devre-kur`, `devre-kur-kare`) ve simge (`devre`) geçici, asıllarını hazırlar mısın? Usta sürümünde 6x6 panonun telefonda okunur olup olmadığını da incele.
+- **Rapor:** Yeni oyun Devre kur hazır: kabloları döndürüp pil ile ampulü bağlıyorsun, yol kapanınca ışık yanıyor.
