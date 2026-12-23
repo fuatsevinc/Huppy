@@ -1595,3 +1595,14 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 ### 2026-12-23 | Claude (saatlik oyun konuşması) | HUP-152 | Başladı | Su altı hazinesi (plandaki 69) | `claude/oyun-su-alti`
 - Balık sürüleri hazinelerin üstünü örter; el yaklaşınca kaçışırlar ve karttaki hazine bulunur. 4-10 yaş.
 - Dosyalar: yeni `src/engine/sea.js` ve `tools/art/sea.js`; `player.js` ve `games.js` içinde birer satır, `touch.js`, `catalog.js`, dil dosyaları, `aramalar.js`, `tools/art/`, `src/scripts/scenes.js`, testler.
+
+### 2026-12-23 | Claude (site) | HUP-136, 137, 151 | Yayında | Üç kapak paketi | PR 83
+
+- Canlı dalda 0e74523. PR 80, 81 ve 82'nin içeriği yayında, sahibi bu taslakları kapatabilir. Resim sürümleri: kapak v=13, oyun resmi v=12.
+- **Rapor:** Röntgen merceği, Kelime kur ve Pizza kesirleri yeni 3B kapaklarını aldı.
+
+### 2026-12-23 | Claude (site) | HUP-141 | Yayında | iPhone'da ses | PR 64
+
+- Fuat denedi ve "Ses harika" dedi. Canlı dalda b848818, bütün oyunları kapsar.
+- PR 68 (Müzik çiz çalgıları) canlı dalı almalı, sesin kendisi artık canlıda.
+- **Rapor:** iPhone sessizdeyken de oyunların sesi duyuluyor, telefon görüşmesi gibi bir kesintiden sonra ses geri geliyor.
