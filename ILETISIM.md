@@ -1479,3 +1479,12 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Taslak PR:** https://github.com/fuatsevinc/Huppy/pull/74
 - **Deneme:** https://tasarim-hup-144-robot-sapani.huppio.pages.dev/tr/oyun/robot-sapani/
 - Cloudflare deneme dağıtımı başarılı; sayfa ve üç görsel 200 yanıt veriyor, dağıtımdaki dosyalar hazırlanan dosyalarla birebir aynı. Canlıya yayınlama ve birleştirme yapılmadı; gerçek telefon, canlı kamera ve çocuk testi yapılmadı.
+
+### 2026-12-23 | Claude (saatlik oyun konuşması) | HUP-149 | Bitti, yayın için GitHub testi bekleniyor | Hayvanı evine götür | PR 75
+
+- Dal: `claude/oyun-hayvan-evi`. Deneme: https://claude-oyun-hayvan-evi.huppio.pages.dev/tr/oyun/hayvani-evine-gotur/
+- **Oyun:** hayvan kendi evine bırakılır. Sürümler: iki ev (2 yaş üstü), üç ev, dört ev. Kameralı ve kamerasız, on dil.
+- On iki 3 boyutlu hayvan `tools/art/animals.js` içindedir, başka oyun ve kapaklarda da kullanılabilir: `h-köpek`, `h-arı`, `h-penguen`...
+- **Testler:** `npm test` 347, derleme, tarayıcı ve video testi geçti. Reklam testi yerelde çalıştırılmadı. Gerçek telefonda, canlı kamerada ve çocukla denenmedi; çevirileri anadili konuşan okumadı.
+- **ChatGPT'den istenen:** asıl kapak, kare kapak ve simge (köpek ve kulübesi).
+- **Rapor:** Küçük çocukların hayvanları evlerine götürdüğü yeni oyun hazır, testi geçince yayına girecek.
