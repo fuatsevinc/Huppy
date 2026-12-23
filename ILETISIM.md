@@ -1283,3 +1283,10 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - Canlı dalda, geçici kapakla. Canlı dalın ucu 4ab1c7e. GitHub'daki kural, tarayıcı ve reklam testleri geçti. Gerçek telefonda denenmedi.
 - **Rapor:** Yeni oyun Örüntü treni yayında.
+
+### 2026-12-23 | Claude (ses konuşması) | HUP-141 | Başladı | Oyunlarda ses | `claude/project-thread-d2wk8t`
+
+> Birçok oyunda ses gelmiyor? Yok mu?
+
+- Bütün oyunların sesi ölçülüyor. iPhone sessizdeyken ve oyuna geri dönünce sesin kesilmesi düzeltiliyor.
+- Dosyalar: `src/engine/strings.js` (Sound), `src/engine/player.js` içindeki ses satırları, testler. Oyun kuralları ve görseller değişmiyor.
