@@ -8,7 +8,7 @@ export const LOOT = ['s-kabuk', 's-istiridye', 's-yildiz', 's-sandik', 's-tac', 
 // n: hazine, want: karttaki, fish: hazine başına balık, hide: kart kaç saniye sonra kapanır
 export const ROUNDS = 8, DIVE = { koy: { n: 6, want: 2, fish: .6 }, suru: { n: 8, want: 3, fish: 1.6 }, liste: { n: 10, want: 3, fish: 1, hide: 4 } };
 const STARS = [10, 17, 22], HOLD = .5, FLEE = 2.6;
-GAMES.push({ id: 'sea', icon: 'hazine', art: [...LOOT, ...FISH, 'robot-merhaba', 'robot-sevinc', 'robot-dusun', 'robot-uyku', 'robot-tamam'], front: true, modes: Object.keys(DIVE).map(id => ({ id, stars: STARS })) });
+GAMES.push({ id: 'sea', icon: 'hazine', art: [...LOOT, ...FISH, 'robot-merhaba', 'robot-sevinc', 'robot-dusun', 'robot-uyku', 'robot-tamam'], behind: true, modes: Object.keys(DIVE).map(id => ({ id, stars: STARS })) });
 SPRITES.push('hazine');
 
 // Sekiz dalış: { loot: yerlerdeki hazineler, want: aranan hazineler }. Aynı hazine art arda iki dalışta aranmaz, hepsi sırayla aranır.
@@ -81,6 +81,7 @@ Object.assign(Game.prototype, {
     const sand = X => H - U * (.075 + .018 * Math.sin(X / U * 5.2) + .012 * Math.sin(X / U * 11)); x.globalAlpha = cam ? .85 : 1; x.beginPath(); x.moveTo(-9, H + 9); for (let i = 0; i <= 40; i++) x.lineTo(W * i / 40, sand(W * i / 40)); x.lineTo(W + 9, H + 9); x.closePath(); fin('#ffd98a'); x.globalAlpha = 1;
     for (let i = 0; i < 9; i++) { const u = W * ((i * .377 + .21) % 1), h = U * (.13 + .07 * ((i * 3) % 4) / 3), y = sand(u) + U * .02; for (const [c, w] of [[INK, .026], [i % 3 ? '#1fae5a' : '#ff6f91', .015]]) { x.beginPath(); for (let j = 0; j <= 10; j++) x.lineTo(u + Math.sin(j * .7 + t * 1.6 + i) * U * .013 * j / 5, y - h * j / 10); x.strokeStyle = c; x.lineWidth = U * w; x.stroke(); } }
     for (let i = 0; i < 14; i++) { const q = (t * (.05 + i % 3 * .02) + i * .37) % 1, X = W * ((i * .291 + .07) % 1) + Math.sin(t + i * 2) * U * .015, r = U * (.006 + i % 4 * .003); x.beginPath(); x.arc(X, H * (1 - q), r, 0, TAU); x.fillStyle = '#ffffff30'; x.fill(); x.strokeStyle = '#ffffff90'; x.lineWidth = U * .003; x.stroke(); }
+    this.handsBehind?.(x);   // kamerada gerçek el: suyun önünde, hazinelerin ve balıkların arkasında
     // Hazineler: kabarcığın içinde durur.
     S.loot.forEach((k, i) => {
       const a = this.seaAt(i), at = S.got.get(i), pop = clamp((S.t - i * .05) / .3, 0, 1), wag = S.nope[i] < .5 ? Math.sin(S.nope[i] * 38) * (1 - S.nope[i] * 2) * a.r * .16 : 0, bob = Math.sin(t * 1.4 + i * 1.9) * a.r * .05;
@@ -98,6 +99,8 @@ Object.assign(Game.prototype, {
     if (!ok) { const h = P.hint, r = h.r * (S.idle > 14 ? 1 + .08 * Math.sin(t * 6) : 1); x.beginPath(); x.arc(h.x, h.y, r, 0, TAU); fin('#fff'); mark(x, '?', h.x, h.y, r * 1.25, '#4b2fb8'); if (S.over > .05) { x.strokeStyle = '#ffcb2e'; x.lineWidth = U * .012; x.beginPath(); x.arc(h.x, h.y, r * 1.15, -TAU / 4, -TAU / 4 + TAU * clamp(S.over, 0, 1)); x.stroke(); } }
     x.restore();
   },
+  // El arkada kaldığı için parmağın ucu küçük bir halkayla önde gösterilir.
+  seaFront(x, hands) { const { U } = this; x.save(); for (const { l } of hands) for (const [c, w] of [[INK, .012], ['#ffe14d', .006]]) { x.beginPath(); x.arc(l[8].x, l[8].y, U * .022, 0, TAU); x.strokeStyle = c; x.lineWidth = U * w; x.stroke(); } x.restore(); },
   seaSlot(j) { const { card: C } = this.seaPlace(); return { x: C.x + (j - (this.sea_.want.length - 1) / 2) * C.s * 1.12, y: C.y, s: C.s * 1.12 }; },
 });
 const mark = (x, c, X, Y, size, color) => { x.font = `800 ${size}px Rubik,system-ui,sans-serif`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillStyle = color; x.fillText(c, X, Y + size * .06); };
