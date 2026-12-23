@@ -15,6 +15,7 @@ import { LINES, winner } from '../src/engine/row.js';
 import { PICTURES, areaAt, labels } from '../src/engine/color.js';
 import { drawFront } from '../src/engine/hand.js';
 import { apart, newCount } from '../src/engine/count.js';
+import { flow, wrong } from '../src/engine/circuit.js';
 import { blocked, makeBoard, solve } from '../src/engine/rooms.js';
 import { LANGS, texts } from '../src/i18n/index.js';
 import { SONGS, Fingers, bend, chart, fingering } from '../src/engine/music.js';
@@ -588,3 +589,34 @@ test('kaç parmak: kart, robot ve çizilmiş eller her ekrana sığar ve üst ü
 });
 
 test('kaç parmak: iki kez bulunan aynı el bir kez sayılır, yan yana iki el ayrı sayılır', () => { const [h] = handsUp(2), twin = { hs: 92, l: h.l.map((p, i) => ({ x: p.x + (i ? 9 : -45), y: p.y - (i ? 7 : 40) })) }; assert.equal(apart([h, twin]).length, 1); assert.equal(apart(handsUp(8)).length, 2); });
+
+// --- Devre kur ---
+const wirer = (mode, W = 1280, H = 720) => { const g = new Game('circuit', W, H, null, { touch: true, mode }), t = new Touch(), step = (n = 1) => { for (let i = 0; i < n && !g.over; i++) g.update(1 / 60, t.hands(g, 1 / 60)); }; g.wait = 0; step(50); return { g, t, step }; };
+const touchTile = (s, i) => { const p = s.g.circuitAt(i); tap(s, p.x, p.y); };
+// Elle çizilen devre: her harf bir parça, ardındaki sayı dönüşü.
+const wires = (n, text) => ({ n, tiles: text.trim().split(/\s+/).map(c => c === '.' ? null : { k: { b: 'bat', a: 'lamp', s: 'sw' }[c[0]] || c[0], rot: +c[1], on: c[2] === '+' }) });
+const ampere = (n, text) => { const c = wires(n, text); return flow(c.n, c.tiles); };
+
+test('devre: kapalı yolda ampul yanar, açık yolda ve açık anahtarda yanmaz', () => {
+  const ok = ampere(3, 'L1 a1 L2  I0 . I0  L0 b1 L3'); assert.ok(ok.won && !ok.short); assert.ok(Math.abs(ok.lamps[1] - .88) < .03); assert.ok(!ampere(3, 'L1 a1 L2  I1 . I0  L0 b1 L3').won);
+  assert.ok(!ampere(3, 'L1 a1 L2  s0 . I0  L0 b1 L3').won); assert.ok(ampere(3, 'L1 a1 L2  s0+ . I0  L0 b1 L3').won);
+  for (let i = 0; i < 9; i++) assert.ok(Math.abs(ok.out[i].reduce((a, b) => a + b, 0)) < 1e-3, 'kareye giren akım çıkar');
+});
+
+test('devre: seri ampuller sönük, paralel ampuller parlak yanar, kısa devrede hiçbiri yanmaz', () => {
+  const one = ampere(3, 'L1 a1 L2  I0 . I0  L0 b1 L3').lamps[1], serial = ampere(3, 'L1 a1 L2  a0 . I0  L0 b1 L3'); assert.ok(serial.won && serial.lamps[1] < one * .6 && Math.abs(serial.lamps[1] - serial.lamps[3]) < 1e-3);
+  const par = ampere(3, 'L1 a1 L2  T0 a1 T2  L0 b1 L3'); assert.ok(par.won && par.lamps[1] > one * .8 && par.lamps[4] > one * .8 && par.total > 1.4);
+  const s = ampere(3, 'L1 a1 L2  T0 I1 T2  L0 b1 L3'); assert.ok(s.short && !s.won); assert.deepEqual(Object.values(s.lamps), [0]);
+});
+
+test('devre: üretilen her devre çözülür, başta yanmaz ve ipuçlarıyla biter', () => { for (const mode of ['kolay', 'orta', 'zor', 'usta']) for (let k = 0; k < 4; k++) for (let r = 0; r < 12; r++) { const g = new Game('circuit', 1280, 720, null, { mode, touch: true }); g.circuitDeal(k); const Q = g.circuit_; assert.equal(Q.tiles.filter(t => t?.k === 'bat').length, 1); assert.ok(!Q.f.won && Q.tiles.some(t => t?.k === 'lamp')); let n = 0; while (!Q.won && n++ < 40) g.circuitHint(); assert.ok(Q.won, `${mode} ${k}`); } });
+
+test('devre: dokunarak dört devre kurulur, ipucusuz 20 puan ve üç yıldız', () => { for (const mode of ['kolay', 'orta', 'zor', 'usta']) for (const [W, H] of [[1280, 720], [640, 1280]]) { const s = wirer(mode, W, H), { g, step } = s; for (let k = 0; k < 4; k++) { const Q = g.circuit_; assert.equal(Q.k, k); let n = 0; while (!Q.won && n++ < 90) touchTile(s, wrong(Q)[0]); assert.ok(Q.won, mode); step(60 * 3 + 55); } assert.ok(g.over); assert.equal(g.score, 20); assert.equal(g.stars.filter(v => g.score >= v).length, 3); } });
+
+test('devre: pil ve ampul dönmez, ipucu puanı azaltır ama devre en az bir puandır', () => { const s = wirer('usta'), { g } = s, Q = g.circuit_, P = g.circuitPlace(); for (const k of ['bat', 'lamp']) { const i = Q.tiles.findIndex(t => t?.k === k), rot = Q.tiles[i].rot; touchTile(s, i); assert.equal(Q.tiles[i].rot, rot); } let n = 0; while (!Q.won && n++ < 40) tap(s, P.tools.hint.x, P.tools.hint.y); assert.ok(Q.won && Q.hints > 4); assert.equal(g.score, 1); });
+
+test('devre: kamerada duran parmak parçayı bir çevirir, durmaya devam ederse yine; geçen el çevirmez', () => {
+  const g = new Game('circuit', 1280, 720, null, { mode: 'zor' }), h = { hs: 90, l: Array.from({ length: 21 }, () => ({ x: 20, y: 700 })) }, go = n => { for (let i = 0; i < n; i++) g.update(1 / 60, [h]); }; g.wait = 0; go(60); const Q = g.circuit_, P = g.circuitPlace(), all = () => Q.tiles.map(t => t?.rot).join();
+  const was = all(); for (let i = 0; i < 50; i++) { h.l[8] = { x: P.x + P.S * i / 50, y: P.y + P.S * .5 }; go(1); } assert.equal(all(), was); h.l[8] = { x: 20, y: 700 }; go(2);
+  const i = Q.tiles.findIndex(t => t && ['I', 'L', 'T'].includes(t.k)), rot = Q.tiles[i].rot; h.l[8] = g.circuitAt(i); go(35); assert.equal(Q.tiles[i].rot, rot + 1 & 3); go(50); assert.equal(Q.tiles[i].rot, rot + 2 & 3); assert.equal(g.turned(390, 844).circuit_, Q);
+});

@@ -68,6 +68,7 @@ export default {
       color: 'Scegli un colore e tocca dove vuoi colorare',
       rooms: 'Metti un robot in ogni stanza colorata',
       count: 'Conta gli oggetti e tocca altrettante dita',
+      circuit: 'Tocca un filo per girarlo e accendi la lampadina',
       simon: 'Tocca i colori nello stesso ordine',
       rps: 'Tocca sasso, carta o forbici',
       beat: 'Tocca l’anello quando arriva la pallina',
@@ -98,6 +99,7 @@ export default {
     songs: { jingle: 'Jingle Bells', nese: 'Inno alla gioia', yildiz: 'Brilla, brilla la stellina', saints: 'When the Saints', elise: 'Per Elisa', turk: 'Marcia turca', cancan: 'Can-can', jacques: 'Fra Martino' },
     alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
     versions: {
+      circuit: { kolay: 'Facile: 6–8 anni', orta: 'Medio: da 9 anni', zor: 'Difficile', usta: 'Esperto' },
       count: { bes: 'Da 1 a 5: 3–4 anni', on: 'Da 1 a 10: 5–6 anni', topla: 'Addizioni', cikar: 'Sottrazioni' },
       rooms: { minik: 'Facile: 2–4 anni', kolay: 'Facile: 5–7 anni', zor: 'Difficile: oltre 7', usta: 'Esperto' },
       color: { hayvan: 'Animali', tasit: 'Veicoli', doga: 'Natura', sayi: 'Colora con i numeri' },
@@ -318,6 +320,12 @@ export default {
       about: 'Il robot ti mostra mele, anatre e macchinine. Contale e alza altrettante dita. La fotocamera conta le dita di tutte e due le mani e il robot ti dice il numero che vede. Un numero sbagliato non fa finire il gioco e non c’è il tempo. I più grandi rispondono ad addizioni e sottrazioni con le dita.',
       steps: ['Scegli la versione per la tua età.', 'Conta gli oggetti sulla carta bianca.', 'Alza altrettante dita e tieni ferma la mano per un momento. Senza fotocamera tocca le dita disegnate.', 'Se il numero è giusto, gli oggetti saltano uno alla volta e si contano. Ci sono dieci domande.'],
       tips: ['Gira il palmo verso la fotocamera e allarga le dita.', 'Per i numeri sopra il cinque mostra le due mani insieme.', 'Sei bloccato? Aspetta un po’: gli oggetti si contano da soli.', 'Non importa quali dita alzi, conta solo quante sono.'],
+    },
+    circuit: {
+      name: 'Costruisci un circuito', how: 'Gira i fili, collega la pila alla lampadina e accendi la luce',
+      about: 'Sul tabellone ci sono una pila, delle lampadine e fili girati male. Girali per creare un percorso chiuso da un polo della pila, attraverso la lampadina, fino all’altro polo. La corrente segue regole vere: quando il percorso si chiude la lampadina si accende, e se i due poli si toccano direttamente c’è un cortocircuito. Le versioni difficili aggiungono un interruttore e rami in parallelo.',
+      steps: ['Scegli la versione adatta a te.', 'Tieni il dito per un momento su un filo e il filo gira. Senza fotocamera basta toccarlo.', 'Crea un percorso dal polo positivo della pila, attraverso la lampadina, fino al polo negativo.', 'Quando tutte le lampadine sono accese arriva il circuito successivo. Ce ne sono quattro.'],
+      tips: ['Il filo rosso è collegato al polo positivo della pila, quello blu al negativo.', 'Un fulmine rosso indica un cortocircuito: la corrente torna senza passare da una lampadina.', 'Un interruttore aperto ferma la corrente. Tieni il dito sopra per chiuderlo.', 'Le lampadine una dopo l’altra sullo stesso percorso fanno meno luce.'],
     },
     simon: {
       name: 'Memoria dei colori', how: 'Ripeti i colori nello stesso ordine',

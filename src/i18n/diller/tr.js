@@ -70,6 +70,7 @@ export default {
       color: 'Bir renk seç, boyamak istediğin yere dokun',
       rooms: 'Her renkli odaya bir robot koy',
       count: 'Nesneleri say, o kadar parmağa dokun',
+      circuit: 'Kabloya dokun, dönsün; ampulü yak',
       simon: 'Yanan renklere aynı sırayla dokun',
       rps: 'Taşa, kağıda ya da makasa dokun',
       beat: 'Top halkaya gelince halkaya dokun',
@@ -100,6 +101,7 @@ export default {
     songs: { jingle: 'Jingle Bells', nese: 'Neşeye övgü', yildiz: 'Küçük yıldız', saints: 'When the Saints', elise: 'Für Elise', turk: 'Türk Marşı', cancan: 'Kankan', jacques: 'Frère Jacques' },
     alphabet: 'ABCÇDEFGĞHIİJKLMNOÖPRSŞTUÜVYZ',
     versions: {
+      circuit: { kolay: 'Kolay: 6–8 yaş', orta: 'Orta: 9 yaş üstü', zor: 'Zor', usta: 'Usta' },
       count: { bes: '1’den 5’e: 3–4 yaş', on: '1’den 10’a: 5–6 yaş', topla: 'Toplama', cikar: 'Çıkarma' },
       rooms: { minik: 'Kolay: 2–4 yaş', kolay: 'Kolay: 5–7 yaş', zor: 'Zor: 7 yaş üstü', usta: 'Usta' },
       color: { hayvan: 'Hayvanlar', tasit: 'Taşıtlar', doga: 'Doğa', sayi: 'Sayıyla boya' },
@@ -320,6 +322,12 @@ export default {
       about: 'Robot sana elmalar, ördekler ve arabalar gösterir. Kaç tane olduklarını say ve o kadar parmağını kaldır. Kamera iki elindeki parmakları sayar, robot da gördüğü sayıyı söyler. Yanlış sayı oyunu bitirmez, süre de yoktur. Büyükler toplama ve çıkarma sorularını parmaklarıyla cevaplar.',
       steps: ['Yaşına uygun sürümü seç.', 'Beyaz karttaki nesneleri say.', 'O kadar parmağını kaldır ve elini kısa süre sabit tut. Kamerasız oynarken çizilmiş parmaklara dokun.', 'Sayı doğruysa nesneler sırayla zıplar ve birlikte sayılır. On soru var.'],
       tips: ['Avucunu kameraya çevir, parmaklarını birbirinden ayır.', 'Beşten büyük sayılarda iki elini birlikte göster.', 'Takılırsan bekle: nesneler kendini saymaya başlar.', 'Hangi parmağı kaldırdığın önemli değil, sayısı önemli.'],
+    },
+    circuit: {
+      name: 'Devre kur', how: 'Kabloları döndür, pil ile ampulü bağla, ışığı yak',
+      about: 'Panoda bir pil, ampuller ve yanlış duran kablolar var. Kabloları döndürüp pilin bir ucundan ampule, ampulden de pilin öbür ucuna kapalı bir yol kur. Akım gerçek kurallarla hesaplanır: yol kapanınca ampul yanar, pilin iki ucu doğrudan birleşirse kısa devre olur. Zor sürümlerde anahtar ve yan yana kollar vardır.',
+      steps: ['Sana uygun sürümü seç.', 'Parmağını bir kablonun üstünde kısa süre tut, kablo döner. Kamerasız oynarken dokunman yeter.', 'Pilin artı ucundan çıkan yol ampulden geçip eksi ucuna dönsün.', 'Bütün ampuller yanınca sıradaki devre gelir. Dört devre var.'],
+      tips: ['Kırmızı kablo pilin artı ucuna, mavi kablo eksi ucuna bağlıdır.', 'Kırmızı şimşek kısa devre demektir: akım ampulden geçmeden dönüyor.', 'Anahtar açıksa akım geçmez, üstünde bekleyip kapat.', 'Aynı yolda arka arkaya duran ampuller daha az parlar.'],
     },
     simon: {
       name: 'Renk hafızası', how: 'Yanan renkleri aynı sırayla tekrarla',

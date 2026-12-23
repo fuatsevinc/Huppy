@@ -68,6 +68,7 @@ export default {
       color: 'Kies een kleur en tik waar je wilt kleuren',
       rooms: 'Zet in elke gekleurde kamer een robot',
       count: 'Tel de dingen en tik op zoveel vingers',
+      circuit: 'Tik op een draad om hem te draaien en laat de lamp branden',
       simon: 'Tik de kleuren in dezelfde volgorde aan',
       rps: 'Tik op steen, papier of schaar',
       beat: 'Tik op de ring als de bal er is',
@@ -98,6 +99,7 @@ export default {
     songs: { jingle: 'Jingle Bells', nese: 'Ode aan de vreugde', yildiz: 'Altijd is Kortjakje ziek', saints: 'When the Saints', elise: 'Für Elise', turk: 'Turkse mars', cancan: 'Cancan', jacques: 'Vader Jacob' },
     alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
     versions: {
+      circuit: { kolay: 'Makkelijk: 6–8 jaar', orta: 'Gemiddeld: vanaf 9 jaar', zor: 'Moeilijk', usta: 'Expert' },
       count: { bes: '1 tot 5: 3–4 jaar', on: '1 tot 10: 5–6 jaar', topla: 'Plus', cikar: 'Min' },
       rooms: { minik: 'Makkelijk: 2–4 jaar', kolay: 'Makkelijk: 5–7 jaar', zor: 'Moeilijk: boven 7', usta: 'Expert' },
       color: { hayvan: 'Dieren', tasit: 'Voertuigen', doga: 'Natuur', sayi: 'Kleuren op nummer' },
@@ -318,6 +320,12 @@ export default {
       about: 'De robot laat je appels, eenden en auto’s zien. Tel ze en steek zoveel vingers op. De camera telt de vingers van allebei je handen en de robot zegt welk getal hij ziet. Een fout getal stopt het spel niet en er loopt geen klok. Grotere kinderen maken plus- en minsommen met hun vingers.',
       steps: ['Kies de versie voor je leeftijd.', 'Tel de dingen op de witte kaart.', 'Steek zoveel vingers op en houd je hand even stil. Zonder camera tik je op de getekende vingers.', 'Klopt het getal, dan springen de dingen één voor één en worden ze geteld. Er zijn tien vragen.'],
       tips: ['Draai je handpalm naar de camera en spreid je vingers.', 'Laat bij getallen boven de vijf allebei je handen samen zien.', 'Kom je er niet uit? Wacht even, dan gaan de dingen zichzelf tellen.', 'Welke vingers je opsteekt maakt niet uit, alleen hoeveel.'],
+    },
+    circuit: {
+      name: 'Bouw een stroomkring', how: 'Draai de draden, verbind de batterij met de lamp en doe het licht aan',
+      about: 'Op het bord liggen een batterij, lampen en draden die verkeerd staan. Draai de draden tot er een gesloten weg loopt van de ene kant van de batterij, door de lamp, naar de andere kant. De stroom volgt echte regels: is de weg gesloten, dan brandt de lamp, en komen de twee kanten van de batterij direct bij elkaar, dan krijg je kortsluiting. De moeilijke versies hebben ook een schakelaar en parallelle takken.',
+      steps: ['Kies de versie die bij je past.', 'Houd je vinger even op een draad en hij draait. Zonder camera is tikken genoeg.', 'Maak een weg van de pluskant van de batterij, door de lamp, terug naar de minkant.', 'Branden alle lampen, dan komt de volgende stroomkring. Er zijn er vier.'],
+      tips: ['Een rode draad zit vast aan de pluskant van de batterij, een blauwe aan de minkant.', 'Een rode bliksem betekent kortsluiting: de stroom gaat terug zonder door een lamp te lopen.', 'Een open schakelaar houdt de stroom tegen. Houd je vinger erop om hem te sluiten.', 'Lampen achter elkaar op dezelfde weg branden minder fel.'],
     },
     simon: {
       name: 'Kleuren onthouden', how: 'Herhaal de kleuren in dezelfde volgorde',

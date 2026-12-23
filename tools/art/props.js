@@ -97,6 +97,7 @@ export const PROPS = {
   küp: [() => at(G(box(104, 104, 104, 12, mat('#2f8bff')), at(box(82, 82, 4, 8, mat('#fff')), 0, 0, 54), at(text('B', 74, 0), 0, 2, 60), at(box(82, 82, 4, 8, mat('#ffcb2e')), 54, 0, 0, 0, Math.PI / 2), at(box(82, 82, 4, 8, mat('#ff5d7a')), 0, -54, 0, -Math.PI / 2)), 0, 0, 0, .42, -.55, 0)],
   gemi: [() => G(at(slab([[-74, 0], [74, 0], [48, 42], [-48, 42]], 34, 6, mat('#ff5a2a')), 0, 26, 0), at(slab([[-70, 0], [70, 0], [66, 9], [-66, 9]], 38, 4, mat('#fff')), 0, 26, 0), bar(V(-4, 24), V(-4, -72), 4.5, mat('#8a5a30')), at(slab([[0, 0], [0, 78], [56, 78]], 4, 3, mat('#fff')), 6, -64, 0), at(slab([[0, 0], [0, 60], [-44, 60]], 4, 3, mat('#3fc4ff')), -14, -48, 0), at(slab([[0, 0], [26, 8], [0, 16]], 3, 2, mat('#ffcb2e')), -2, -84, 0))],
   harf: [() => G(at(text('A', 150, 0), -8, 4, 40), at(ball(20, mat('#ffcb2e')), 52, 58, 90))],
+  devre: [() => G(at(bulb(), 0, -16, 10, 0, 0, 0, .92), tube([V(-18, 62, 0), V(-60, 70, 0), V(-74, 30, 0)], 7, mat('#ff3151')), tube([V(18, 62, 0), V(60, 70, 0), V(74, 30, 0)], 7, mat('#1f78ff')))],
   parmak: [() => hand('three', 0, 60, 132, 0, false, { sleeve: '#7a3cff', z: 0 })],
   sayı: [() => G(balloon('#1f78ff'), at(text('7', 84, 0), 0, -12, 72))],
   atış: [() => G(...[['#ff3151', -40, -34], ['#ff3151', 40, -34], ['#1f78ff', 0, 36]].map(([c, x, y]) => at(balloon(c), x, y, y > 0 ? 30 : 0, 0, 0, 0, .52)))],
@@ -104,6 +105,12 @@ export const PROPS = {
 };
 export function prop(name, scale = 1.6) { const [make, opt = {}] = PROPS[name]; return render(G(make()), 200, 200, { scale, cx: 0, cy: 0, flat: true, ...opt }); }
 // Aynı nesneyi kapak sahnesine koyar; eğik çizilenler sahnede de eğik durur.
+// Yanan ampul: cam, içinde kıvrık tel, altında vidalı metal.
+export function bulb() {
+  const metal = mat('#c9c6dc', { metalness: .75, roughness: .3 }), hot = new THREE.MeshBasicMaterial({ color: '#ff9a1f', toneMapped: false });
+  return G(at(ball(46, mat('#ffe45c', { roughness: .08, emissive: '#ffc21a', emissiveIntensity: .55 })), 0, -14, 0), lathe([[40, 6], [30, -26], [22, -46]], mat('#ffe45c', { roughness: .08, emissive: '#ffc21a', emissiveIntensity: .45 })),
+    tube([V(-14, 22, 44), V(-16, -6, 47), V(-6, 4, 49), V(0, -10, 49), V(6, 4, 49), V(16, -6, 47), V(14, 22, 44)], 2.6, hot), ...[50, 60, 70].map((y, i) => at(ring(20 - i * 1.5, 6, metal), 0, y, 0, Math.PI / 2)), at(ball(1, metal), 0, 62, 0, 0, 0, 0, [19, 18, 19]));
+}
 export const place = (name, x, y, r, rz = 0, z = 40, rx = 0, ry = 0) => { const g = G(PROPS[name][0]()), t = G(g); if (name.startsWith('balon')) g.add(tube([V(0, 84), V(-7, 96), V(6, 112), V(-4, 128)], 1.3, mat('#fff'))); at(g, 0, 0, 0, rx + (PROPS[name][1]?.tilt || 0), ry, 0); return at(t, x, y, z, 0, 0, rz, r / 80); };
 
 // Yuvarlanan toplar: top kendi ekseninde döner, ışık yerinde kalır. Kareler 6 sütun 4 satır, yarıçap karenin %44'ü.

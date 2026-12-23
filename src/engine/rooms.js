@@ -149,7 +149,7 @@ Object.assign(Game.prototype, {
     x.restore();
   },
   // Bekleme halkası elin de önündedir.
-  drawRing(x) {
+  roomsFront(x) {
     const Q = this.rooms_, { U } = this; if (!Q) return; x.save(); x.lineCap = 'round';
     if (Q.tip && !this.touch && Q.phase === 'play' && Q.on !== null && !Q.did && Q.hold > .04) for (const [c, lw] of [[INK, .016], ['#fff', .01]]) { x.strokeStyle = c; x.lineWidth = U * lw; x.beginPath(); x.arc(Q.tip.x, Q.tip.y, U * .042, -TAU / 4, -TAU / 4 + TAU * clamp(Q.hold / Q.R.hold, 0, 1)); x.stroke(); }
     x.restore();
