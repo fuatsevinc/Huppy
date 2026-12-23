@@ -1474,4 +1474,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 > ChatGPT’ye atanmış Robot Sapanı için profesyonel 3D yatay kapak, kare kapak ve şeffaf simgeyi ayrı tasarım dalında tamamla; mobil ve masaüstü okunurluluğunu test et, taslak PR ile doğrulanmış deneme bağlantısını aynı kayda ekle. Claude’un aktif HUP-149 çalışmasını ve HUP-11’i tekrarlama; canlıya yayınlama ve birleştirme yapma.
 
-- Sorumlu: ChatGPT. Robot, sapan, blok kule ve yıldız hedefi tek bakışta anlatan görsel set hazırlanıyor.
+- **Tamamlandı:** Robot, sapan, blok kule ve yıldız hedefini tek bakışta anlatan 720×480 yatay kapak, 640×640 kare kapak ve 400×400 şeffaf `sapan` simgesi hazırlandı.
+- **Test:** `npm test` 339/339 geçti; Robot Sapanı'nın 1280×720 ve 720×1280 motor kontrolleri ile Kolay/Usta akışı, sapan çekiş alanı, kule sınırları, üç robot gücü ve dokunma/klavye/kamera kuralları geçti. `npm run build` 632 sayfayı başarıyla üretti.
+- **Taslak PR:** https://github.com/fuatsevinc/Huppy/pull/74
+- **Deneme:** https://tasarim-hup-144-robot-sapani.huppio.pages.dev/tr/oyun/robot-sapani/
+- Cloudflare deneme dağıtımı başarılı; sayfa ve üç görsel 200 yanıt veriyor, dağıtımdaki dosyalar hazırlanan dosyalarla birebir aynı. Canlıya yayınlama ve birleştirme yapılmadı; gerçek telefon, canlı kamera ve çocuk testi yapılmadı.
