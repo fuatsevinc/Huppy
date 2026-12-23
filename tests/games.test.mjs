@@ -17,6 +17,7 @@ import { drawFront } from '../src/engine/hand.js';
 import { apart, newCount } from '../src/engine/count.js';
 import { jellyAt, makeThrow, path, RULES as BEAM, THROWS } from '../src/engine/beam.js';
 import { flow, wrong } from '../src/engine/circuit.js';
+import { RULES as PUPPETS, poseOf, shapeOf } from '../src/engine/puppet.js';
 import { COLS as MAPW, ROWS as MAPH, bearing, newChart, off, robotSlip, starsFor } from '../src/engine/compass.js';
 import { LIMIT, SIZES, away, free, gates, newMaze, reach, robotTurn } from '../src/engine/maze.js';
 import { KIN, PLAIN, SHADES, newShades } from '../src/engine/shade.js';
@@ -1523,4 +1524,41 @@ test('pusula kaptanı: harita, pusula ve dümen ekrana sığar, birbirine ve dü
     for (const c of [P.dial, P.wheel]) { assert.ok(c.r > g.U * .09, `${m} ${c.r / g.U}`); assert.ok(c.x + c.r <= W && c.y + c.r <= H * .9, m); assert.ok(W > H ? c.x - c.r > P.x + P.w + b && c.y - c.r > H * .28 : c.y - c.r > P.y + P.h + b, m); } assert.ok(Math.hypot(P.dial.x - P.wheel.x, P.dial.y - P.wheel.y) > P.dial.r + P.wheel.r, m);
   }
   const s = captain('iki'); s.t.key(' ', true, s.g); s.step(1); assert.ok(s.g.compass_.sail);
+});
+
+// --- Gölge kuklası ---
+const shader = (mode, W = 1280, H = 720) => { const g = new Game('puppet', W, H, null, { touch: true, mode }), t = new Touch(), step = (n = 1) => { for (let i = 0; i < n && !g.over; i++) g.update(1 / 60, t.hands(g, 1 / 60)); }; g.wait = 0; step(2); return { g, t, step }; };
+const pickHand = (s, k) => { const b = s.g.puppetPlace().buttons[PUPPETS[s.g.mode.id].pool.indexOf(k)]; tap(s, b.x, b.y); s.step(1); };
+const until = (s, phase, n = 900) => { while (s.g.puppet_.phase !== phase && !s.g.over && n--) s.step(1); };
+
+test('gölge kuklası: el resimleri doğru hayvanı verir, el eğik, küçük ya da sol el olsa da', () => {
+  for (const k of ['tavsan', 'kus', 'kirpi', 'kopek', 'zurafa']) for (const s of [60, 140]) for (const f of [1, -1]) for (const turn of k === 'kopek' ? [-.3, 0, .3] : [-.4, 0, .4]) { const c = Math.cos(turn), z = Math.sin(turn), l = poseOf(k, 0, 0, s).map(p => ({ x: 300 + f * (p.x * c - p.y * z), y: 300 + p.x * z + p.y * c })); assert.equal(shapeOf(l), k, `${k} ${s} ${f} ${turn}`); }
+  const l = poseOf('kopek', 0, 0, 100); assert.equal(shapeOf(l, PUPPETS.kolay.pool), 'kus');   // köpeğin olmadığı sürümde yan duran açık el kuştur
+});
+
+test('gölge kuklası: doğru el seçilir, hayvan yemeğine götürülür; hatasız oyun tam puan alır', () => {
+  for (const [mode, best] of [['kolay', 18], ['usta', 32], ['dizi', 24]]) for (const [W, H] of [[1280, 720], [640, 1280]]) {
+    const s = shader(mode, W, H), { g } = s; let guard = 0, was = null; while (!g.over && guard++ < 400) { const Q = g.puppet_; if (Q.phase === 'pose') { assert.notEqual(Q.want, was); was = Q.want; pickHand(s, Q.want); } else if (Q.phase === 'walk') { const f = g.puppetFood(); tap(s, f.x, f.y); s.step(20); } else s.step(10); } assert.ok(g.over, mode); assert.equal(g.score, best, mode);
+  }
+});
+
+test('gölge kuklası: yanlış el ilerletmez, ustada ipucu açılır, dizi baştan gösterilir', () => {
+  const s = shader('usta'), Q = s.g.puppet_; pickHand(s, PUPPETS.usta.pool.find(k => k !== Q.want)); assert.equal(Q.phase, 'pose'); assert.ok(Q.hint); s.step(50); pickHand(s, Q.want); assert.equal(Q.phase, 'grow'); assert.equal(s.g.score, 1);
+  const z = shader('usta'), R = z.g.puppet_; assert.ok(!R.hint); z.step(450); assert.ok(R.hint);
+  const d = shader('dizi'); until(d, 'pose'); const D = d.g.puppet_; pickHand(d, D.want); until(d, 'pose'); assert.equal(D.k, 1); const had = d.g.score; pickHand(d, PUPPETS.dizi.pool.find(k => k !== D.want)); assert.equal(D.phase, 'show'); assert.equal(D.k, 0); until(d, 'pose'); pickHand(d, D.want); assert.equal(d.g.score, had, 'aynı hayvan iki kez puan vermez'); until(d, 'pose'); pickHand(d, D.want); assert.equal(d.g.score, had + 1);
+});
+
+test('gölge kuklası: hayvan bekletilirse yemeğine kendisi gider', () => { const s = shader('kolay'), Q = s.g.puppet_; pickHand(s, Q.want); until(s, 'walk'); s.step(500); assert.equal(Q.phase, 'walk'); s.step(240); assert.notEqual(s.g.puppet_.phase, 'walk'); });
+
+test('gölge kuklası: kamerada biçim tutulunca canlanır, gelip geçen biçim ve kaybolan el sayılmaz; ekran dönünce sürer', () => {
+  const g = new Game('puppet', 1280, 720, null, { mode: 'usta' }), h = { hs: 120, l: [] }, go = (n, k, x = 500, y = 350) => { for (let i = 0; i < n; i++) { h.l = poseOf(k, x, y, 120); g.update(1 / 60, [h]); } }; g.wait = 0; go(8, 'kus'); const Q = g.puppet_, other = PUPPETS.usta.pool.find(k => k !== Q.want);
+  go(20, Q.want); go(60, other); assert.equal(Q.phase, 'pose'); h.lost = true; go(120, Q.want); assert.equal(Q.phase, 'pose'); h.lost = false; go(50, Q.want); assert.equal(Q.phase, 'grow'); go(60, Q.want); assert.equal(Q.phase, 'walk'); const f = g.puppetFood(); for (let i = 0; i < 120 && Q.phase === 'walk'; i++) { h.l = poseOf('kus', 0, 0, 120); const o = h.l[9], dx = f.x - o.x, dy = f.y - o.y; h.l = h.l.map(p => ({ x: p.x + dx, y: p.y + dy })); g.update(1 / 60, [h]); } assert.equal(Q.phase, 'eat'); assert.equal(g.turned(390, 844).puppet_, Q);
+  const w = new Game('puppet', 1280, 720, null, { mode: 'usta' }); w.wait = 0; for (let i = 0; i < 8; i++) w.update(1 / 60, [{ hs: 120, l: poseOf('kus', 500, 350, 120) }]); const W = w.puppet_, no = PUPPETS.usta.pool.find(k => k !== W.want); for (let i = 0; i < 100; i++) w.update(1 / 60, [{ hs: 120, l: poseOf(no, 500, 350, 120) }]); assert.ok(W.hint); assert.equal(W.phase, 'pose');
+});
+
+test('gölge kuklası: kart, hayvan ve el düğmeleri ekrana sığar, birbirine binmez', () => {
+  for (const mode of ['kolay', 'usta', 'dizi']) for (const [W, H] of [[1280, 720], [1280, 640], [1280, 590], [960, 720], [640, 1280], [720, 1280], [720, 960]]) {
+    const g = new Game('puppet', W, H, null, { touch: true, mode }), P = g.puppetPlace(), m = `${mode} ${W}x${H}`, z = P.size / 2, n = mode === 'dizi' ? 4 : 2; assert.ok(P.area.y1 > P.area.y0 && P.area.x1 > P.area.x0, m); assert.ok(P.area.x0 - z >= 0 && P.area.x1 + z <= W, m); assert.ok(P.area.y0 - z > P.card.y + P.card.h / 2 - g.U * .02, m); assert.ok(P.area.y1 + z < H * .97, m);
+    const w = P.card.h * (.95 * n + .15) / 2; assert.ok(P.card.x - w > (W > H ? W * .08 : 0) && P.card.x + w < (W > H ? W * .73 : W), m); P.buttons.forEach((b, i) => { assert.ok(b.r > g.U * .055, `${m} ${b.r / g.U}`); assert.ok(b.x - b.r >= 0 && b.x + b.r <= (W > H ? W * .85 : W) && b.y + b.r < H * .9, m); if (i) assert.ok(b.x - P.buttons[i - 1].x > b.r * 2, m); });
+  }
 });

@@ -89,6 +89,7 @@ export default {
       maze: 'Bir karoya dokun, dönsün; evinden fenerine yol kur',
       brick: 'Çubuğu sağa sola sürükle, topu tünele yolla',
       compass: 'İbre şamandıranın yönünü gösterince dümene dokun',
+      puppet: 'Karttaki hayvanı yapan ele dokun, sonra hayvanı yemeğine götür',
       simon: 'Yanan renklere aynı sırayla dokun',
       rps: 'Taşa, kağıda ya da makasa dokun',
       beat: 'Top halkaya gelince halkaya dokun',
@@ -126,6 +127,7 @@ export default {
     compass: ['K', 'D', 'G', 'B'],
     alphabet: 'ABCÇDEFGĞHIİJKLMNOÖPRSŞTUÜVYZ',
     versions: {
+      puppet: { kolay: 'Kolay gölgeler: 4 yaş üstü', usta: 'Gölge ustası: 6 yaş üstü', dizi: 'Gölge dizisi: 7 yaş üstü' },
       compass: { kolay: 'Tek başına: 7 yaş üstü', robot: 'Robotla yarış: 9 yaş üstü', iki: 'İki kişi' },
       maze: { kolay: 'Kolay robot: 7 yaş üstü', zor: 'Zor robot: 9 yaş üstü', iki: 'İki kişi' },
       shade: { kolay: 'Kolay gölgeler: 3 yaş üstü', benzer: 'Benzer gölgeler: 5 yaş üstü', donuk: 'Dönmüş gölgeler: 7 yaş üstü' },
@@ -485,6 +487,12 @@ export default {
       about: 'Geminin üç şamandıradan sırayla geçmesi gerekiyor. Pusulanın ibresi döner. Sıradaki şamandıranın yönünü gösterdiği anda dümene bas, gemi o yöne açılsın. Tek başına, robota karşı ya da bir arkadaşınla oynayabilirsin.',
       steps: ['Sürümü seç: tek başına, robotla yarış ya da iki kişi.', 'Haritada parlayan şamandırayı bul. Gemiden ona hangi yöne gidilir? K kuzey, D doğu, G güney, B batıdır.', 'İbre o yönü gösterince parmağını dümenin üstüne götür. Sonraki basış için parmağını önce dümenden çek. Kamerasız oynarken dümene dokun ya da boşluk tuşuna bas.', 'Tek başına üç haritayı bitir. Yarışta üç şamandırayı önce geçen haritayı, iki harita alan yarışı kazanır.'],
       tips: ['Haritanın kenarındaki harfler pusuladaki harflerle aynıdır.', 'Yanlış yöne açılırsan gemi geri döner ve pusulada doğru yön sarı görünür.', 'Yarışta yön ne kadar tutarsa o kadar yıldız gelir. Eşitlikte yıldızı çok olan kazanır.', 'İbreyi bekle, acele etme: her turda aynı yönden yeniden geçer.'],
+    },
+    puppet: {
+      name: 'Gölge kuklası', how: 'Elinle gölge hayvanlar yap, canlansınlar',
+      about: 'Işık yandı, elin duvarda bir gölge oldu. Parmaklarınla tavşan, kuş, kirpi, köpek ya da zürafa yap. Doğru biçimi tutunca gölge canlanır ve elini izler. Onu sevdiği şeye götür.',
+      steps: ['Sürümü seç: kolay gölgeler, gölge ustası ya da gölge dizisi.', 'Tavşan için iki parmağını kaldır, kuş için elini aç, kirpi için yumruk yap. Zürafa tek parmaktır. Köpek için elini yana çevir, başparmağın yukarıda kalsın.', 'Elini halka dolana kadar öyle tut. Hayvan canlanınca elini gezdir ve onu yemeğine ya da topuna götür. Kamerasız oynarken doğru el resmine dokun, sonra hayvanı parmağınla götür.', 'Gölge dizisinde hayvanları sırasıyla izle, sonra aynı sırayla kendin yap.'],
+      tips: ['Elini kameraya açıkça göster, parmakların üst üste gelmesin.', 'Gölge ustasında el resmi biraz sonra çıkar. Ondan önce yaparsan daha çok puan alırsın.', 'Dizide yanlış yaparsan hayvanlar baştan gösterilir.', 'Ailece oynayın: biri hayvanın adını söylesin, öbürü gölgesini yapsın.'],
     },
     simon: {
       name: 'Renk hafızası', how: 'Yanan renkleri aynı sırayla tekrarla',

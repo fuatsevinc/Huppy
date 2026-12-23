@@ -87,6 +87,7 @@ export default {
       maze: 'Touche une case pour la tourner et relie ta maison à ta lanterne',
       brick: 'Fais glisser la barre et envoie la balle dans le tunnel',
       compass: 'Touche la barre quand l’aiguille montre la bouée',
+      puppet: 'Touche la main qui fait l’animal de la carte, puis mène l’animal à son repas',
       simon: 'Touche les couleurs dans le même ordre',
       rps: 'Touche pierre, feuille ou ciseaux',
       beat: 'Touche l’anneau quand la boule arrive',
@@ -124,6 +125,7 @@ export default {
     compass: ['N', 'E', 'S', 'O'],
     alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
     versions: {
+      puppet: { kolay: 'Ombres faciles : dès 4 ans', usta: 'Maître des ombres : dès 6 ans', dizi: 'Suite d’ombres : dès 7 ans' },
       compass: { kolay: 'En solo : dès 7 ans', robot: 'Course contre le robot : dès 9 ans', iki: 'Deux joueurs' },
       maze: { kolay: 'Robot facile : dès 7 ans', zor: 'Robot difficile : dès 9 ans', iki: 'Deux joueurs' },
       shade: { kolay: 'Ombres faciles : dès 3 ans', benzer: 'Ombres semblables : dès 5 ans', donuk: 'Ombres tournées : dès 7 ans' },
@@ -483,6 +485,12 @@ export default {
       about: 'Ton bateau doit passer trois bouées dans l’ordre. L’aiguille de la boussole tourne. Dès qu’elle montre la prochaine bouée, appuie sur la barre et le bateau part dans cette direction. Joue en solo, contre le robot ou à deux.',
       steps: ['Choisis la version : en solo, course contre le robot ou deux joueurs.', 'Trouve la bouée qui brille sur la carte. Dans quelle direction est-elle depuis ton bateau ? N est le nord, E l’est, S le sud et O l’ouest.', 'Quand l’aiguille montre cette direction, amène ton doigt sur la barre. Retire-le avant l’essai suivant. Sans caméra, touche la barre ou appuie sur la barre d’espace.', 'En solo, termine trois cartes. En course, le premier à passer trois bouées gagne la carte, et deux cartes gagnent la course.'],
       tips: ['Les lettres au bord de la carte sont les mêmes que sur la boussole.', 'Si tu pars du mauvais côté, le bateau revient et la boussole montre la bonne direction en jaune.', 'En course, plus tu vises juste, plus tu gagnes d’étoiles. En cas d’égalité, le plus d’étoiles gagne.', 'Attends l’aiguille sans te presser : elle repasse par la même direction.'],
+    },
+    puppet: {
+      name: 'Ombres chinoises', how: 'Fais des animaux d’ombre avec ta main et donne-leur vie',
+      about: 'La lampe est allumée et ta main devient une ombre sur le mur. Avec tes doigts, fais un lapin, un oiseau, un hérisson, un chien ou une girafe. Si tu gardes la bonne forme, l’ombre prend vie et suit ta main. Mène-la vers ce qu’elle aime.',
+      steps: ['Choisis la version : ombres faciles, maître des ombres ou suite d’ombres.', 'Lève deux doigts pour le lapin, ouvre la main pour l’oiseau, ferme le poing pour le hérisson. La girafe, c’est un seul doigt. Pour le chien, tourne la main sur le côté, le pouce en haut.', 'Garde la forme jusqu’à ce que l’anneau soit plein. Quand l’animal prend vie, bouge la main et mène-le à son repas ou à sa balle. Sans caméra, touche la bonne image de main, puis guide l’animal avec le doigt.', 'Dans la suite d’ombres, regarde les animaux dans l’ordre, puis refais-les dans le même ordre.'],
+      tips: ['Montre bien ta main à la caméra, les doigts écartés.', 'Chez le maître des ombres, l’image de la main arrive un peu plus tard. Fais la forme avant pour gagner plus de points.', 'Si tu te trompes dans la suite, les animaux sont montrés à nouveau.', 'Jouez en famille : l’un dit l’animal, l’autre fait son ombre.'],
     },
     simon: {
       name: 'Mémoire des couleurs', how: 'Répète les couleurs dans le même ordre',

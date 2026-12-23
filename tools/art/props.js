@@ -113,6 +113,8 @@ export const PROPS = {
   hazine: [() => at(G(at(G(SEA_ART['s-sandık']()), -4, 14, 0, 0, 0, 0, .92), at(G(ANIMALS.balık()), 40, 52, 60, 0, 0, -.12, .42)), 0, 0)],
   // Ördek ve arkasındaki gölgesi.
   gölge: [() => G(at(G(PROPS.ördek[0]()), -16, 16, 40, 0, 0, 0, .8), at(dark(G(PROPS.ördek[0]())), 14, -14, -60, 0, 0, 0, .84))],
+  // Lambanın ışığında tavşan gölgesi.
+  kukla: [() => { const m = mat('#2b1420', { roughness: .6 }), e = (x, y, w, h, r = 0) => at(ball(1, m, 40), x, y, 14, 0, 0, r, [w, h, 9]), d = new THREE.Mesh(new THREE.CylinderGeometry(76, 76, 14, 90), mat('#ffd272', { roughness: .4, emissive: '#ffb53a', emissiveIntensity: .35 })); d.rotation.x = Math.PI / 2; return at(G(d, at(new THREE.Mesh(new THREE.TorusGeometry(76, 7, 18, 90), mat('#d8233f', { roughness: .25, clearcoat: 1 })), 0, 0, 2), e(-10, 26, 34, 24, -.15), e(22, 0, 20, 18), e(11, -34, 7.5, 25, -.28), e(28, -35, 7.5, 25, .16), e(-43, 20, 10, 10), e(-16, 47, 20, 7), e(18, 47, 12, 7), at(ball(3.4, mat('#fff0bf')), 28, -4, 24)), 0, 0, 0, .16, -.28, 0, 1.02); }],
   // Pirinç pusula.
   pusula: [() => at(compass3(), 0, 4, 0, .38, -.3, 0, .98)],
   // Dönemeçli yol karosu ve yanan fener.

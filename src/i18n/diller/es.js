@@ -87,6 +87,7 @@ export default {
       maze: 'Toca una casilla para girarla y une tu casa con tu farol',
       brick: 'Arrastra la barra a los lados y manda la bola al túnel',
       compass: 'Toca el timón cuando la aguja señale la boya',
+      puppet: 'Toca la mano que forma el animal de la tarjeta y luego lleva al animal hasta su comida',
       simon: 'Toca los colores en el mismo orden',
       rps: 'Toca piedra, papel o tijera',
       beat: 'Toca el aro cuando llegue la bola',
@@ -124,6 +125,7 @@ export default {
     compass: ['N', 'E', 'S', 'O'],
     alphabet: 'ABCDEFGHIJKLMNÑOPQRSTUVWXYZ',
     versions: {
+      puppet: { kolay: 'Sombras fáciles: desde 4 años', usta: 'Maestro de sombras: desde 6 años', dizi: 'Serie de sombras: desde 7 años' },
       compass: { kolay: 'En solitario: desde 7 años', robot: 'Carrera contra el robot: desde 9 años', iki: 'Dos jugadores' },
       maze: { kolay: 'Robot fácil: desde 7 años', zor: 'Robot difícil: desde 9 años', iki: 'Dos jugadores' },
       shade: { kolay: 'Sombras fáciles: desde 3 años', benzer: 'Sombras parecidas: desde 5 años', donuk: 'Sombras giradas: desde 7 años' },
@@ -483,6 +485,12 @@ export default {
       about: 'Tu barco tiene que pasar por tres boyas en orden. La aguja de la brújula gira. En cuanto señale la siguiente boya, pulsa el timón y el barco navegará hacia allí. Juega en solitario, contra el robot o con un amigo.',
       steps: ['Elige la versión: en solitario, carrera contra el robot o dos jugadores.', 'Busca la boya que brilla en el mapa. ¿En qué dirección está desde tu barco? N es norte, E este, S sur y O oeste.', 'Cuando la aguja señale esa dirección, lleva el dedo al timón. Apártalo antes del siguiente intento. Sin cámara, toca el timón o pulsa la barra espaciadora.', 'En solitario, completa tres mapas. En la carrera, quien pasa antes las tres boyas gana el mapa, y con dos mapas se gana la carrera.'],
       tips: ['Las letras del borde del mapa son las mismas que las de la brújula.', 'Si te equivocas de dirección, el barco vuelve y la brújula muestra la correcta en amarillo.', 'En la carrera, cuanto más aciertes la dirección, más estrellas ganas. Si hay empate, ganan más estrellas.', 'Espera a la aguja sin prisa: volverá a pasar por la misma dirección.'],
+    },
+    puppet: {
+      name: 'Sombras chinescas', how: 'Haz animales de sombra con la mano y dales vida',
+      about: 'La lámpara está encendida y tu mano es una sombra en la pared. Haz con los dedos un conejo, un pájaro, un erizo, un perro o una jirafa. Si mantienes la forma correcta, la sombra cobra vida y sigue tu mano. Llévala hasta lo que le gusta.',
+      steps: ['Elige la versión: sombras fáciles, maestro de sombras o serie de sombras.', 'Levanta dos dedos para el conejo, abre la mano para el pájaro y cierra el puño para el erizo. La jirafa es un solo dedo. Para el perro, gira la mano de lado con el pulgar arriba.', 'Mantén la forma hasta que se llene el anillo. Cuando el animal cobre vida, mueve la mano y llévalo hasta su comida o su pelota. Sin cámara, toca la imagen de mano correcta y guía al animal con el dedo.', 'En la serie de sombras, mira los animales en orden y luego hazlos en el mismo orden.'],
+      tips: ['Muestra bien la mano a la cámara y separa los dedos.', 'En maestro de sombras, la imagen de la mano aparece un poco más tarde. Si haces la forma antes, ganas más puntos.', 'Si te equivocas en la serie, los animales se muestran otra vez.', 'Jugad en familia: uno dice el animal y otro hace su sombra.'],
     },
     simon: {
       name: 'Memoria de colores', how: 'Repite los colores en el mismo orden',

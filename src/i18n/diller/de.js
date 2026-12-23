@@ -87,6 +87,7 @@ export default {
       maze: 'Tippe auf ein Feld, es dreht sich: Baue einen Weg von deinem Haus zu deiner Laterne',
       brick: 'Zieh den Schläger hin und her und schick den Ball in den Tunnel',
       compass: 'Tippe auf das Steuerrad, wenn die Nadel zur Boje zeigt',
+      puppet: 'Tippe auf die Hand für das Tier auf der Karte und führ das Tier dann zu seinem Futter',
       simon: 'Tippe die Farben in derselben Reihenfolge an',
       rps: 'Tippe auf Stein, Papier oder Schere',
       beat: 'Tippe auf den Ring, wenn die Kugel ankommt',
@@ -124,6 +125,7 @@ export default {
     compass: ['N', 'O', 'S', 'W'],
     alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZÄÖÜ',
     versions: {
+      puppet: { kolay: 'Leichte Schatten: ab 4 Jahren', usta: 'Schattenmeister: ab 6 Jahren', dizi: 'Schattenfolge: ab 7 Jahren' },
       compass: { kolay: 'Allein: ab 7 Jahren', robot: 'Rennen gegen den Roboter: ab 9 Jahren', iki: 'Zu zweit' },
       maze: { kolay: 'Leichter Roboter: ab 7 Jahren', zor: 'Starker Roboter: ab 9 Jahren', iki: 'Zu zweit' },
       shade: { kolay: 'Leichte Schatten: ab 3 Jahren', benzer: 'Ähnliche Schatten: ab 5 Jahren', donuk: 'Gedrehte Schatten: ab 7 Jahren' },
@@ -483,6 +485,12 @@ export default {
       about: 'Dein Boot muss der Reihe nach an drei Bojen vorbei. Die Kompassnadel dreht sich. Zeigt sie genau zur nächsten Boje, drückst du das Steuerrad und das Boot fährt in diese Richtung. Spiel allein, gegen den Roboter oder zu zweit.',
       steps: ['Wähle die Variante: allein, Rennen gegen den Roboter oder zu zweit.', 'Such die leuchtende Boje auf der Karte. In welcher Richtung liegt sie von deinem Boot aus? N ist Norden, O Osten, S Süden und W Westen.', 'Zeigt die Nadel dorthin, beweg den Finger auf das Steuerrad. Nimm ihn vor dem nächsten Mal wieder weg. Ohne Kamera tippst du auf das Steuerrad oder drückst die Leertaste.', 'Allein schaffst du drei Karten. Im Rennen gewinnt die Karte, wer zuerst an drei Bojen vorbei ist. Zwei Karten gewinnen das Rennen.'],
       tips: ['Die Buchstaben am Kartenrand sind dieselben wie auf dem Kompass.', 'Fährst du falsch, kommt das Boot zurück und der Kompass zeigt die richtige Richtung in Gelb.', 'Im Rennen gibt es mehr Sterne, je genauer du zielst. Bei Gleichstand gewinnen mehr Sterne.', 'Warte ruhig auf die Nadel, sie kommt wieder an derselben Richtung vorbei.'],
+    },
+    puppet: {
+      name: 'Schattentheater', how: 'Mach mit der Hand Schattentiere, die lebendig werden',
+      about: 'Die Lampe ist an und deine Hand wirft einen Schatten an die Wand. Mach mit den Fingern einen Hasen, einen Vogel, einen Igel, einen Hund oder eine Giraffe. Hältst du die richtige Form, wird der Schatten lebendig und folgt deiner Hand. Führ ihn zu dem, was er mag.',
+      steps: ['Wähle die Variante: leichte Schatten, Schattenmeister oder Schattenfolge.', 'Für den Hasen streckst du zwei Finger hoch, für den Vogel öffnest du die Hand, für den Igel machst du eine Faust. Die Giraffe ist ein Finger. Für den Hund drehst du die Hand zur Seite, der Daumen zeigt nach oben.', 'Halte die Form, bis der Ring voll ist. Wird das Tier lebendig, beweg die Hand und führ es zu seinem Futter oder Ball. Ohne Kamera tippst du auf das richtige Handbild und führst das Tier dann mit dem Finger.', 'Bei der Schattenfolge schaust du dir die Tiere der Reihe nach an und machst sie dann in derselben Reihenfolge.'],
+      tips: ['Zeig der Kamera deine Hand deutlich und halte die Finger auseinander.', 'Beim Schattenmeister erscheint das Handbild etwas später. Bist du schneller, gibt es mehr Punkte.', 'Machst du in der Folge einen Fehler, werden die Tiere noch einmal gezeigt.', 'Spielt mit der Familie: Einer nennt das Tier, der andere macht den Schatten.'],
     },
     simon: {
       name: 'Farben merken', how: 'Wiederhol die Farben in der gleichen Reihenfolge',

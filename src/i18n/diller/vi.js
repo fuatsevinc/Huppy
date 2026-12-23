@@ -87,6 +87,7 @@ export default {
       maze: 'Chạm vào một ô để xoay và nối đường từ nhà đến đèn lồng của bạn',
       brick: 'Kéo thanh đỡ sang trái phải và đưa bóng vào đường hầm',
       compass: 'Chạm vào bánh lái khi kim chỉ về phía phao',
+      puppet: 'Chạm vào bàn tay tạo ra con vật trên thẻ, rồi dẫn con vật đến món nó thích',
       simon: 'Chạm vào các màu theo đúng thứ tự',
       rps: 'Chạm vào búa, bao hoặc kéo',
       beat: 'Chạm vào vòng tròn khi bóng rơi tới',
@@ -124,6 +125,7 @@ export default {
     compass: ['B', 'Đ', 'N', 'T'],
     alphabet: 'AĂÂBCDĐEÊGHIKLMNOÔƠPQRSTUƯVXY',
     versions: {
+      puppet: { kolay: 'Bóng dễ: từ 4 tuổi', usta: 'Bậc thầy bóng tay: từ 6 tuổi', dizi: 'Chuỗi bóng: từ 7 tuổi' },
       compass: { kolay: 'Một mình: từ 7 tuổi', robot: 'Đua với robot: từ 9 tuổi', iki: 'Hai người' },
       maze: { kolay: 'Robot dễ: từ 7 tuổi', zor: 'Robot khó: từ 9 tuổi', iki: 'Hai người' },
       shade: { kolay: 'Bóng dễ: từ 3 tuổi', benzer: 'Bóng gần giống nhau: từ 5 tuổi', donuk: 'Bóng bị xoay: từ 7 tuổi' },
@@ -483,6 +485,12 @@ export default {
       about: 'Thuyền của bạn phải đi qua ba chiếc phao theo thứ tự. Kim la bàn quay liên tục. Khi kim chỉ về phía phao tiếp theo, hãy nhấn bánh lái để thuyền đi theo hướng đó. Bạn có thể chơi một mình, đua với robot hoặc chơi với bạn bè.',
       steps: ['Chọn kiểu chơi: một mình, đua với robot hoặc hai người.', 'Tìm chiếc phao đang sáng trên bản đồ. Từ thuyền đến phao là hướng nào? B là bắc, Đ là đông, N là nam, T là tây.', 'Khi kim chỉ hướng đó, đưa ngón tay lên bánh lái. Rút ngón tay ra trước lần nhấn sau. Khi không dùng camera, chạm vào bánh lái hoặc nhấn phím cách.', 'Chơi một mình: hoàn thành ba bản đồ. Khi đua, ai qua ba phao trước sẽ thắng bản đồ, thắng hai bản đồ là thắng cuộc đua.'],
       tips: ['Các chữ ở mép bản đồ giống các chữ trên la bàn.', 'Nếu đi sai hướng, thuyền sẽ quay lại và la bàn hiện hướng đúng bằng màu vàng.', 'Khi đua, hướng càng chính xác thì càng được nhiều sao. Nếu hòa, ai nhiều sao hơn sẽ thắng.', 'Cứ bình tĩnh chờ kim, nó sẽ quay lại đúng hướng đó.'],
+    },
+    puppet: {
+      name: 'Rối bóng tay', how: 'Dùng tay tạo bóng con vật và làm chúng sống dậy',
+      about: 'Đèn đã bật và bàn tay bạn thành chiếc bóng trên tường. Hãy dùng ngón tay tạo hình thỏ, chim, nhím, chó hoặc hươu cao cổ. Giữ đúng hình, chiếc bóng sẽ sống dậy và đi theo tay bạn. Hãy dẫn nó đến món nó thích.',
+      steps: ['Chọn kiểu chơi: bóng dễ, bậc thầy bóng tay hoặc chuỗi bóng.', 'Giơ hai ngón tay để làm thỏ, xòe bàn tay để làm chim, nắm tay lại để làm nhím. Hươu cao cổ là một ngón tay. Với chó, xoay bàn tay sang ngang, ngón cái hướng lên.', 'Giữ nguyên hình đến khi vòng tròn đầy. Khi con vật sống dậy, di chuyển tay để dẫn nó đến thức ăn hoặc quả bóng. Khi không dùng camera, chạm vào hình bàn tay đúng rồi dùng ngón tay dẫn con vật.', 'Ở chuỗi bóng, xem các con vật theo thứ tự rồi làm lại đúng thứ tự đó.'],
+      tips: ['Đưa tay rõ ràng trước camera và tách các ngón tay ra.', 'Ở bậc thầy bóng tay, hình bàn tay hiện ra muộn hơn một chút. Làm trước lúc đó sẽ được nhiều điểm hơn.', 'Nếu làm sai trong chuỗi, các con vật sẽ được chiếu lại từ đầu.', 'Hãy chơi cùng gia đình: một người nói tên con vật, người kia làm bóng.'],
     },
     simon: {
       name: 'Nhớ màu sắc', how: 'Lặp lại các màu theo đúng thứ tự',
