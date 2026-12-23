@@ -1,5 +1,8 @@
 // Kart koordinatları 100 × 100. Tüm hareketler zamana bağlı, kamera ve ses kullanılmaz.
 import { sprite } from '../engine/games.js';
+import { drawBones } from '../engine/lens.js';
+import { drawPerson, drawSkull, faceAt, readFace } from '../engine/face.js';
+import { handAt } from '../engine/hand.js';
 
 export const scenes = {
   sax: ['#ad57ea','#311261','saksafon'],
@@ -25,6 +28,7 @@ export const scenes = {
   shapes: ['#3fe0c8','#0b7a72',''],
   foam:   ['#5fd3ff','#1b6fb0','kopuk yildiz elma'],
   slime:  ['#8a5cff','#2f1470',''],
+  xray:   ['#3aa0e0','#141c5c',''],
   hours:  ['#35c9d8','#0a4a66','robot-dusun robot-sevinc'],
   pizza:  ['#ff7a5c','#8f1d10','robot-dusun robot-sevinc'],
   scale:  ['#ffb347','#9a4a08','robot-dusun robot-sevinc ordek'],
@@ -324,6 +328,14 @@ export function paint(ctx, id, time, target) {
       x.arc(r,y,14,-tau/4,tau/4); x.bezierCurveTo(r-15,y+14,50+8,y+thin,50,y+thin); x.bezierCurveTo(50-8,y+thin,l+15,y+14,l,y+14);
       x.arc(l,y,14,tau/4,-tau/4); x.closePath(); x.fill(); oval('#3fd52a',50,dv,3.2,4.4);
       oval('#ffffffcc',l-4,y-7,4.5,2.4); oval('#ffffffcc',r-4,y-7,4.5,2.4); oval('#ffffff80',50,y-thin*.45,6,1.4);
+      break;
+    }
+    case 'xray': {
+      // Pencere çocuğun yüzüne ve eline doğru açılır, içinde gülen kemikler görünür.
+      const k=Math.max(0,Math.min(1,(t-.08)/.4)), e=k*k*(3-2*k), f=readFace(faceAt(40,40,40,{roll:.06*sin(a*2),yaw:sin(a),open:t>.6?.16*Math.abs(sin(a*3)):0})), l=handAt('open',82,74,32,.12*sin(a*4),true), look={skin:'#ffd2ac',hair:'#7a3f1d',shirt:'#ff8a14'}, w=84*e, h=66*e;
+      drawPerson(x,f,[l],look,100); if(e<.05) break;
+      x.save(); x.beginPath(); x.roundRect(12,8,w,h,Math.min(4,w/2,h/2)); x.clip(); x.fillStyle='#0d1a4aee'; x.fillRect(0,0,100,100); drawSkull(x,f,{t:a}); drawBones(x,l,{t:a}); x.restore();
+      for(const [c,q] of [['#1c1430',3],['#ffcb2e',1.7]]){ x.strokeStyle=c; x.lineWidth=q; x.beginPath(); x.roundRect(12,8,w,h,Math.min(4,w/2,h/2)); x.stroke(); } for(const [u,v] of [[0,0],[1,0],[0,1],[1,1]]){ oval('#1c1430',12+w*u,8+h*v,2.6); oval('#fff',12+w*u,8+h*v,1.8); }
       break;
     }
     case 'hours': {

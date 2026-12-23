@@ -73,6 +73,7 @@ export default {
       beam: 'A metade esquerda move o submarino da esquerda, a direita move o outro',
       scale: 'Arraste um peso para o prato da direita',
       pizza: 'Leve fatias para o prato e depois toque a campainha',
+      xray: 'Arraste o dedo e abra uma janela sobre a família',
       hours: 'Segure o botão do ponteiro e gire até o número certo',
       simon: 'Toque nas cores na mesma ordem',
       rps: 'Toque em pedra, papel ou tesoura',
@@ -98,12 +99,16 @@ export default {
     rpsCount: ['Pedra', 'Papel', 'Tesoura', 'Já!'], rpsResult: ['Empate', 'Você ganhou!', 'Você perdeu'], rpsHand: 'Mostre a mão', you: 'Você', computer: 'Computador',
     bodyLost: 'Não vejo você, volte para a tela', bodyFront: 'Fique na frente da câmera', bodyFeet: 'Afaste-se para mostrar os pés', bodyHead: 'Afaste-se para mostrar a cabeça', bodyRight: 'Um pouco para a direita', bodyLeft: 'Um pouco para a esquerda', bodyNear: 'Chegue um pouco mais perto', bodyGood: 'Ótimo, fique assim',
     robots: 'Pegue os robôs!',
+    xrayParts: ['Polegar', 'Indicador', 'Dedo médio', 'Anelar', 'Mindinho', 'Pulso', 'Palma'], xrayOnly: 'Mostre só isto na janela: {part}', xrayHa: 'Ha ha ha!', xrayNote: 'É um desenho, não um raio X de verdade',
+    xrayTasks: { el: 'Coloque uma mão inteira na janela', kafa: 'Coloque uma cabeça na janela', gozler: 'Mostre só os olhos, com a boca para fora', disler: 'Mostre só os dentes, com os olhos para fora', agiz: 'Abra bem a boca dentro da janela', elkafa: 'Uma cabeça e uma mão na mesma janela', kafalar: 'Duas cabeças em uma janela só', gulus: 'Todos com a boca bem aberta em uma janela' },
+    xrayFacts: ['Sua mão tem 27 ossos.', 'Seu polegar tem 2 ossos, cada um dos outros dedos tem 3.', 'Seu pulso tem 8 ossos pequenos.', 'Sua palma tem 5 ossos longos.', 'Mais da metade dos seus ossos está nas mãos e nos pés.', 'Os bebês têm mais ossos que os adultos. Alguns se juntam quando eles crescem.', 'Seu menor osso fica dentro do ouvido.'],
     minutes: '{n} min', goal: 'Gol!', hit: 'Bateu!', jump: 'Pule', duck: 'Abaixe', goRight: 'Para a direita', goLeft: 'Para a esquerda', punch: 'Soco', kick: 'Chute',
     pullCorner: 'Segure o canto vermelho e puxe até achar a área', withAdult: 'Brinque com um adulto', makeArea: 'Faça uma área de {n} quadrados', area: 'Área {n}', edge: 'Perímetro {n}', sameEdge: 'Mesmo perímetro, área diferente!',
     modes: 'Como você quer jogar?', version: 'Versão: {name}', film: 'Jogar e filmar', filmEnd: 'Terminar e compartilhar', bothHands: 'Mostre as duas mãos para segurar o instrumento', otherHand: 'Mostre a outra mão também', tuneDone: 'Bravo, pode tocar de novo', perfect: 'Perfeito', good: 'Bom',
     songs: { jingle: 'Jingle Bells', nese: 'Ode à Alegria', yildiz: 'Brilha, brilha, estrelinha', saints: 'When the Saints', elise: 'Für Elise', turk: 'Marcha turca', cancan: 'Cancã', jacques: 'Frère Jacques' },
     alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
     versions: {
+      xray: { serbest: 'Livre: diversão para todos', gorev: 'Com missões: 90 segundos' },
       hours: { tam: 'Horas cheias: a partir de 6', bucuk: 'Meia e quartos', dakika: 'Cinco minutos', sonra: 'Quanto depois?' },
       pizza: { kolay: 'Fácil: a partir de 7', denk: 'Frações iguais', topla: 'Somar', karisik: 'Fatias misturadas' },
       scale: { kolay: 'Fácil: a partir de 7', gizli: 'Peso secreto', iki: 'Dois pratos', zor: 'Difícil' },
@@ -361,6 +366,12 @@ export default {
       steps: ['Escolha a versão que combina com você.', 'Segure uma fatia com os dedos e abra a mão em cima do prato. Sem câmera, arraste ou toque nela uma vez.', 'Quando o prato estiver pronto, toque a campainha. Com a câmera, deixe o dedo um instante sobre ela.', 'Se o pedido estiver certo, vem o próximo. São oito.'],
       tips: ['O número de baixo diz em quantas partes iguais a pizza foi cortada, e o de cima, quantas são pedidas.', 'Pense primeiro e toque depois: acertar de primeira vale três pontos.', 'Tem demais? Tire uma fatia do prato.', 'Se travar, o ponto de interrogação mostra até onde encher o prato, mas custa pontos.'],
     },
+    xray: {
+      name: 'Lente de raio X', how: 'Junte os dedos, abra uma janela e veja os ossos',
+      about: 'Junte dois dedos no ar e puxe: uma janela mágica se abre na sua frente. Dentro dela, as mãos viram ossos risonhos e os rostos viram caveiras alegres. Se você abrir a boca, a caveira também abre. Chame a família: até quatro pessoas podem jogar ao mesmo tempo. Os ossos são um desenho, não um raio X de verdade.',
+      steps: ['Fiquem juntos na frente da câmera, com os rostos e as mãos aparecendo.', 'Junte o polegar e o indicador, puxe a mão na diagonal e abra os dedos. A janela fica parada no ar.', 'No jogo livre, divirtam-se à vontade. Na versão com missões, coloquem na janela o que o texto pede.'],
+      tips: ['Pegue um canto para mudar o tamanho da janela, ou uma borda para movê-la.', 'Deixe a janela bem pequena para fechá-la.', 'Uma pessoa abre a janela e as outras entram: cabem duas cabeças em uma janela só?', 'Sem câmera, abra uma janela sobre a família desenhada com o dedo ou o mouse.'],
+    },
     hours: {
       name: 'Acerte o relógio', how: 'Gire os ponteiros até a hora do cartão',
       about: 'Leia a hora no cartão e gire os ponteiros do relógio grande. O ponteiro curto e vermelho mostra as horas, o longo e azul mostra os minutos. Quando o ponteiro dos minutos gira, o das horas avança devagar, como num relógio de verdade. Na versão mais difícil, você soma ou tira minutos.',
@@ -418,11 +429,11 @@ export default {
     privacy: {
       title: 'Privacidade', description: 'O que acontece com a imagem da câmera, quais dados são tratados e como usar seus direitos.',
       html: `<p>Última atualização: {updated}</p>
-<p><strong>Em resumo:</strong> a imagem da câmera, os pontos das mãos e do corpo, sua voz e seus vídeos não saem do seu aparelho. Não há contas e não pedimos nome nem e-mail.</p>
+<p><strong>Em resumo:</strong> a imagem da câmera, os pontos das mãos, do corpo e do rosto, sua voz e seus vídeos não saem do seu aparelho. Não há contas e não pedimos nome nem e-mail.</p>
 <h2>Quem mantém o site</h2>
 <p>Responsável pelo tratamento: {owner}. Contato: {email}. O endereço completo está no <a href="/impressum/">aviso legal</a>.</p>
 <h2>Câmera e rastreamento de movimento</h2>
-<p>A câmera só abre quando você começa um jogo e dá permissão, e fecha quando você sai do jogo. A partir da imagem são encontrados 21 pontos da mão, ou 33 pontos do corpo nos jogos de corpo inteiro, usados no jogo. Isso acontece dentro do navegador. A imagem e os pontos não são guardados, não são enviados para nós nem para outros, e não são usados para identificar você nem para reconhecimento facial.</p>
+<p>A câmera só abre quando você começa um jogo e dá permissão, e fecha quando você sai do jogo. A partir da imagem são encontrados 21 pontos da mão, ou 33 pontos do corpo nos jogos de corpo inteiro, usados no jogo. No jogo Lente de raio X também são encontrados 478 pontos dos rostos, como olhos, boca e queixo. Eles servem apenas para posicionar a caveira desenhada. Isso acontece dentro do navegador. A imagem e os pontos não são guardados, não são enviados para nós nem para outros, e não são usados para identificar você nem para reconhecimento facial.</p>
 <h2>Microfone e vídeos</h2>
 <p>O microfone só é pedido quando você começa a gravar um vídeo. O vídeo é criado no seu aparelho. Você decide se guarda ou compartilha. Se compartilhar, o vídeo não passa por nós: você mesmo o entrega ao aplicativo ou site escolhido. A partir daí valem as regras de privacidade deles.</p>
 <h2>Idioma do site</h2>

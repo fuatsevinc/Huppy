@@ -73,6 +73,7 @@ export default {
       beam: 'La mitad izquierda mueve el submarino izquierdo y la derecha, el derecho',
       scale: 'Arrastra una pesa al platillo derecho',
       pizza: 'Lleva porciones al plato y luego toca el timbre',
+      xray: 'Arrastra el dedo y abre una ventana sobre la familia',
       hours: 'Agarra el botón de la aguja y gírala hasta el número correcto',
       simon: 'Toca los colores en el mismo orden',
       rps: 'Toca piedra, papel o tijera',
@@ -98,12 +99,16 @@ export default {
     rpsCount: ['Piedra', 'Papel', 'Tijera', '¡Ya!'], rpsResult: ['Empate', '¡Ganaste!', 'Perdiste'], rpsHand: 'Enseña la mano', you: 'Tú', computer: 'Ordenador',
     bodyLost: 'No te veo, vuelve a la pantalla', bodyFront: 'Ponte delante de la cámara', bodyFeet: 'Aléjate, se deben ver tus pies', bodyHead: 'Aléjate, se debe ver tu cabeza', bodyRight: 'Un poco a la derecha', bodyLeft: 'Un poco a la izquierda', bodyNear: 'Acércate un poco', bodyGood: 'Perfecto, quédate así',
     robots: '¡Atrapa los robots!',
+    xrayParts: ['Pulgar', 'Índice', 'Dedo corazón', 'Anular', 'Meñique', 'Muñeca', 'Palma'], xrayOnly: 'Que en la ventana solo se vea esto: {part}', xrayHa: '¡Ja, ja, ja!', xrayNote: 'Es un dibujo, no una radiografía real',
+    xrayTasks: { el: 'Mete una mano entera en la ventana', kafa: 'Mete una cabeza en la ventana', gozler: 'Que se vean solo los ojos, la boca fuera', disler: 'Que se vean solo los dientes, los ojos fuera', agiz: 'Abre mucho la boca dentro de la ventana', elkafa: 'Una cabeza y una mano en la misma ventana', kafalar: 'Dos cabezas en una sola ventana', gulus: 'Abrid todos mucho la boca en una ventana' },
+    xrayFacts: ['Tu mano tiene 27 huesos.', 'Tu pulgar tiene 2 huesos y cada uno de los otros dedos tiene 3.', 'Tu muñeca tiene 8 huesos pequeños.', 'Tu palma tiene 5 huesos largos.', 'Más de la mitad de tus huesos están en las manos y los pies.', 'Los bebés tienen más huesos que los adultos. Algunos se unen al crecer.', 'Tu hueso más pequeño está dentro del oído.'],
     minutes: '{n} min', goal: '¡Gol!', hit: '¡Te dio!', jump: 'Salta', duck: 'Agáchate', goRight: 'A la derecha', goLeft: 'A la izquierda', punch: 'Puño', kick: 'Patada',
     pullCorner: 'Agarra la esquina roja y tira hasta encontrar el área', withAdult: 'Juega con una persona adulta', makeArea: 'Haz un área de {n} cuadrados', area: 'Área {n}', edge: 'Perímetro {n}', sameEdge: '¡Mismo perímetro, distinta área!',
     modes: '¿Cómo quieres jugar?', version: 'Versión: {name}', film: 'Jugar y grabar', filmEnd: 'Terminar y compartir', bothHands: 'Enseña las dos manos para coger el instrumento', otherHand: 'Enseña también la otra mano', tuneDone: '¡Bravo! Puedes tocarla otra vez', perfect: 'Perfecto', good: 'Bien',
     songs: { jingle: 'Jingle Bells', nese: 'Himno de la alegría', yildiz: 'Estrellita', saints: 'When the Saints', elise: 'Para Elisa', turk: 'Marcha turca', cancan: 'Cancán', jacques: 'Frère Jacques' },
     alphabet: 'ABCDEFGHIJKLMNÑOPQRSTUVWXYZ',
     versions: {
+      xray: { serbest: 'Libre: para toda la familia', gorev: 'Con retos: 90 segundos' },
       hours: { tam: 'Horas en punto: desde 6', bucuk: 'Media y cuarto', dakika: 'Cinco minutos', sonra: '¿Cuánto después?' },
       pizza: { kolay: 'Fácil: desde 7 años', denk: 'Fracciones iguales', topla: 'Sumar', karisik: 'Porciones mezcladas' },
       scale: { kolay: 'Fácil: desde 7 años', gizli: 'Peso secreto', iki: 'Dos platillos', zor: 'Difícil' },
@@ -361,6 +366,12 @@ export default {
       steps: ['Elige la versión que mejor te vaya.', 'Agarra una porción con los dedos y abre la mano sobre el plato. Sin cámara, arrástrala o tócala una vez.', 'Cuando el plato esté listo, toca el timbre. Con la cámara, deja el dedo un momento sobre el timbre.', 'Si el pedido está bien, llega el siguiente. Hay ocho.'],
       tips: ['El número de abajo dice en cuántas partes iguales está cortada la pizza y el de arriba cuántas quieren.', 'Piensa primero y toca después: acertar a la primera da tres puntos.', '¿Hay demasiado? Quita una porción del plato.', 'Si te atascas, el signo de interrogación muestra hasta dónde llenar el plato, pero resta puntos.'],
     },
+    xray: {
+      name: 'Lupa de rayos X', how: 'Junta los dedos, abre una ventana y mira los huesos',
+      about: 'Junta dos dedos en el aire y estira: se abre una ventana mágica delante de ti. Dentro, las manos se vuelven huesos que se ríen y las caras, calaveras alegres. Si abres la boca, la calavera también la abre. Llama a tu familia: podéis jugar hasta cuatro a la vez. Los huesos son un dibujo, no una radiografía real.',
+      steps: ['Poneos juntos delante de la cámara para que se vean las caras y las manos.', 'Junta el pulgar y el índice, estira la mano en diagonal y abre los dedos. La ventana se queda en el aire.', 'En el juego libre, divertíos como queráis. En la versión con retos, meted en la ventana lo que pide el texto.'],
+      tips: ['Coge una esquina para cambiar el tamaño de la ventana, o un borde para moverla.', 'Haz la ventana muy pequeña para cerrarla.', 'Uno abre la ventana y los demás se meten: ¿caben dos cabezas en una sola?', 'Sin cámara, abre una ventana sobre la familia dibujada con el dedo o el ratón.'],
+    },
     hours: {
       name: 'Pon el reloj en hora', how: 'Gira las agujas hasta la hora de la tarjeta',
       about: 'Lee la hora de la tarjeta y gira las agujas del reloj grande. La aguja corta y roja marca las horas, la larga y azul los minutos. Cuando gira la aguja de los minutos, la de las horas avanza poco a poco, como en un reloj de verdad. En la versión más difícil sumas o restas minutos.',
@@ -418,11 +429,11 @@ export default {
     privacy: {
       title: 'Privacidad', description: 'Qué pasa con la imagen de tu cámara, qué datos se tratan y cómo ejercer tus derechos.',
       html: `<p>Última actualización: {updated}</p>
-<p><strong>En resumen:</strong> la imagen de tu cámara, los puntos de tus manos y tu cuerpo, tu voz y tus vídeos no salen de tu dispositivo. No hay cuentas y no te pedimos nombre ni correo electrónico.</p>
+<p><strong>En resumen:</strong> la imagen de tu cámara, los puntos de tus manos, tu cuerpo y tu cara, tu voz y tus vídeos no salen de tu dispositivo. No hay cuentas y no te pedimos nombre ni correo electrónico.</p>
 <h2>Quién gestiona el sitio</h2>
 <p>Responsable del tratamiento: {owner}. Contacto: {email}. La dirección completa está en el <a href="/impressum/">aviso legal</a>.</p>
 <h2>Cámara y seguimiento de movimiento</h2>
-<p>La cámara se abre solo cuando empiezas un juego y das permiso, y se cierra cuando sales del juego. A partir de la imagen se localizan 21 puntos de tu mano, o 33 puntos de tu cuerpo en los juegos de cuerpo entero, y se usan en el juego. Esto ocurre dentro de tu navegador. La imagen y los puntos no se guardan, no se nos envían ni se envían a otros, y no se usan para identificarte ni para reconocimiento facial.</p>
+<p>La cámara se abre solo cuando empiezas un juego y das permiso, y se cierra cuando sales del juego. A partir de la imagen se localizan 21 puntos de tu mano, o 33 puntos de tu cuerpo en los juegos de cuerpo entero, y se usan en el juego. En el juego Lupa de rayos X también se localizan 478 puntos de las caras, como los ojos, la boca y la barbilla. Solo sirven para colocar la calavera dibujada. Esto ocurre dentro de tu navegador. La imagen y los puntos no se guardan, no se nos envían ni se envían a otros, y no se usan para identificarte ni para reconocimiento facial.</p>
 <h2>Micrófono y vídeos</h2>
 <p>El micrófono solo se pide cuando empiezas a grabar un vídeo. El vídeo se crea en tu dispositivo. Tú decides si lo guardas o lo compartes. Si lo compartes, no pasa por nosotros: lo entregas tú a la aplicación o al sitio que elijas. Desde ese momento valen sus normas de privacidad.</p>
 <h2>Idioma del sitio</h2>
