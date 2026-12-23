@@ -36,6 +36,7 @@ import { T, fill, nameOf, howOf, versionName } from '../i18n/oyun.js';
 import { ROOT, pageUrl } from '../scripts/root.js';
 import { adBetweenGames } from '../scripts/ads.js';
 import { moveFocus } from '../scripts/spatial.js';
+import { counter } from '../scripts/sayac.js';
 
 const $ = id => document.getElementById(id), clamp = (v, a, b) => Math.min(b, Math.max(a, v)), dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
 const video = $('src'), out = $('out'), hud = $('hud'), ox = out.getContext('2d', { alpha: false }), hx = hud.getContext('2d');
@@ -122,7 +123,7 @@ function stopCamera() { stream?.getTracks().forEach(t => t.stop()); stream = nul
 // Oyundan çıkınca kamera kapanır. İçeride başka oyuna geçildiyse onun sayfasına gidilir.
 function exit() {
   if (rec) { rec.m.stop(); return; }
-  running = false; game?.stop(); stopCamera(); touch = null; shell.classList.remove('dokun'); calm(); waiting = false; loading = ''; menuOpen = false; $('menu').hidden = true; shell.classList.remove('liste'); choose(false); $('cursor').hidden = true; shell.hidden = true; document.body.classList.remove('oyunda');
+  counter.flush(); running = false; game?.stop(); stopCamera(); touch = null; shell.classList.remove('dokun'); calm(); waiting = false; loading = ''; menuOpen = false; $('menu').hidden = true; shell.classList.remove('liste'); choose(false); $('cursor').hidden = true; shell.hidden = true; document.body.classList.remove('oyunda');
   if (document.fullscreenElement) document.exitFullscreen();
   if (first && mode !== first) location.href = pageUrl(document.documentElement.lang + '/oyun/' + shell.dataset.slugs.split(' ').find(s => s.startsWith(mode + ':')).split(':')[1] + '/'); else $('go').focus();
 }
@@ -167,6 +168,7 @@ function tick() {
   const now = performance.now(), dt = Math.min(.25, (now - lastDraw) / 1000); lastDraw = now;
   fx.setTransform(-1, 0, 0, 1, W, 0); fx.drawImage(video, 0, 0, W, H);   // ayna görüntüsü
   if (mode !== 'free') { playGame(now, dt); return; }
+  if (!menuOpen && !trouble) counter.add(dt);
   if (objs.length) { flow.feed(frame); objs.forEach(o => shift(o, flow.move(o))); } else flow.cur = flow.prev = null;
   // Yanlışlıkla seçilip hiç değiştirilmeyen nesneler takip yükü olmasın.
   if (now - lastUse > 7000) for (const o of [...objs]) if (!o.color && o.scaleTo === 1) drop(o);
@@ -194,7 +196,7 @@ const clock = ms => { const s = ms / 1000 | 0; return (s / 60 | 0) + ':' + Strin
 
 // Kamerasız "Tel ve boya".
 function playStudio(now, dt) {
-  const on = !menuOpen && !choosing && !waiting && !trouble; if (on) studio.step(touch.active(studio, dt), now, dt); if (active && now - lastUse > 7000) active = null;
+  const on = !menuOpen && !choosing && !waiting && !trouble; if (on) { studio.step(touch.active(studio, dt), now, dt); counter.add(dt); } if (active && now - lastUse > 7000) active = null;
   ox.drawImage(frame, 0, 0); studio.draw(ox); strs.draw(ox, now, dt, hudA > .3 ? active : null); if (on) touch.drawCursor(ox, U); drawHud(now, dt); if (hudInVideo) ox.drawImage(hud, 0, 0); if (now > toastUntil && !menuOpen && !rec) hint(!strs.list.length ? T.touch.free : ''); finishFrame(now);
 }
 
@@ -203,7 +205,7 @@ function playGame(now, dt) {
   const on = !menuOpen && !choosing && !waiting && !trouble;
   if (touch) { if (on && !game.over) { if (game.def.body) { body = touch.body(game, dt); tracks = []; } else tracks = touch.hands(game, dt); } else tracks = []; }
   else if (game.def.family) trackFamily(now); else (usesBody(mode) ? trackBody : trackHands)(now); for (const t of tracks) { t.aim = t.size = t.grab = null; t.onStrip = t.busy = false; }
-  if (on) { game.body = body; game.faces = faces; game.update(Math.min(dt, .12), game.def.body ? [] : tracks); }
+  if (on) { const t = game.t; game.body = body; game.faces = faces; game.update(Math.min(dt, .12), game.def.body ? [] : tracks); counter.add(game.t - t); }
   ox.drawImage(frame, 0, 0); if (touch && body) { touch.drawPlayer(ox, body.p, touch.S); if (mode === 'pose') touch.drawGrips(ox, body.p, touch.S); } else if (body && game.def.body) skeleton(ox, body.p, U * .006);
   // El çizgileri oyunun altında kalır, yazıların ve resimlerin üstünü örtmez. Ekranı kaplayan tahtada (front) ise el ve çizgileri öne gelir.
   const front = game.def.front && !touch && !choosing && !game.over;
@@ -212,7 +214,7 @@ function playGame(now, dt) {
   $('film').textContent = rec ? T.filmEnd : T.film; $('again2').hidden = !game.over || menuOpen || choosing || game.clock - game.endAt < 1.3; finishFrame(now);
 }
 function play(id) {
-  game?.stop(); mode = id; body = null; if (touch) { touch.clear(); document.activeElement?.blur(); } if (ROLLS[id]) loadSprites(ROOT, [ROLLS[id]]); menu(false); clearAll(); tracks = []; toastUntil = 0; choose(false); game = id === 'free' ? null : new Game(id, W, H, sound, { ...picks[id], touch: !!touch }); if (game) game.view = { frame, get stage() { return stage; } }; $('hudbtn').style.visibility = touch || game?.def.held || game?.def.bare ? 'hidden' : ''; versionButton(); if (!game && !touch) { try { paintReady(); } catch (e) { console.error(e); toast(T.paintFail); } } $('clear').style.visibility = game && !game.def.bare ? 'hidden' : ''; faces = []; shell.classList.toggle('tuval', !game || !!game.def.bare); $('again2').hidden = true;
+  game?.stop(); mode = id; counter.start(id, { dokunma: !!touch, tv }); body = null; if (touch) { touch.clear(); document.activeElement?.blur(); } if (ROLLS[id]) loadSprites(ROOT, [ROLLS[id]]); menu(false); clearAll(); tracks = []; toastUntil = 0; choose(false); game = id === 'free' ? null : new Game(id, W, H, sound, { ...picks[id], touch: !!touch }); if (game) game.view = { frame, get stage() { return stage; } }; $('hudbtn').style.visibility = touch || game?.def.held || game?.def.bare ? 'hidden' : ''; versionButton(); if (!game && !touch) { try { paintReady(); } catch (e) { console.error(e); toast(T.paintFail); } } $('clear').style.visibility = game && !game.def.bare ? 'hidden' : ''; faces = []; shell.classList.toggle('tuval', !game || !!game.def.bare); $('again2').hidden = true;
 }
 // ---- sürümler: üst sırada çalgı ya da zorluk, altında oyunun sürümleri. Seçim bu açılış boyunca hatırlanır.
 const picks = {}; let choosing = false;
@@ -513,6 +515,7 @@ $('share').onclick = async () => {
 $('save').onclick = async () => { saved = null; try { await download(); $('smsg').textContent = T.saved; } catch (e) { console.warn(e); saved = null; $('smsg').textContent = T.saveFail; } };
 for (const a of $('social').querySelectorAll('a')) a.onclick = () => { download(); $('smsg').textContent = fill(T.savedOpen, { name: a.textContent }); };
 $('again').onclick = () => { $('play').pause(); URL.revokeObjectURL($('play').src); $('play').removeAttribute('src'); $('done').hidden = true; clip = null; running = true; game?.hold(); lastUse = performance.now(); requestAnimationFrame(tick); };
-document.addEventListener('visibilitychange', () => { if (document.hidden) game?.stop(); if (document.hidden && rec) rec.m.stop(); else if (!document.hidden && live()) { game?.hold(); if (stream) video.play().catch(() => {}); } });
+addEventListener('pagehide', () => counter.flush());
+document.addEventListener('visibilitychange', () => { if (document.hidden) { counter.flush(); game?.stop(); } if (document.hidden && rec) rec.m.stop(); else if (!document.hidden && live()) { game?.hold(); if (stream) video.play().catch(() => {}); } });
 // Test için iç durum.
 if (location.hostname === 'localhost') window.__app = { get sound() { return sound; }, get objs() { return objs; }, get tracks() { return tracks; }, get active() { return active; }, get game() { return game; }, play, get strs() { return strs; }, get touch() { return touch; }, get hands() { return hands; }, get poser() { return poser; }, get facer() { return facer; }, get faces() { return faces; }, get body() { return body; }, get segReady() { return !!seg; }, get segCost() { return segCost; }, strip, rotate, get trouble() { return !!trouble; }, get W() { return W; }, get H() { return H; } };

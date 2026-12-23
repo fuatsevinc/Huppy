@@ -445,6 +445,8 @@ export default {
 <p>Oyun rekorların, ses seçimin ve çerez seçimin tarayıcının yerel deposunda durur. Rekor ancak bir oyunu bitirince, ses ve çerez seçimin ancak seçim yapınca yazılır. Hiçbiri seni tanıtacak bir numara içermez; istediğin işlev için gereklidir (§ 25 Abs. 2 Nr. 2 TDDDG). Tarayıcı verilerini silince onlar da silinir.</p>
 <h2>Sunucu kayıtları</h2>
 <p>Site, Cloudflare, Inc. (ABD) sunucularından yayınlanır. Cloudflare, güvenlik ve hata takibi için IP adresi ve tarayıcı türü gibi teknik kayıtları kısa süre tutabilir. Hukuki dayanağı sitenin güvenle çalışmasındaki meşru menfaattir (GDPR madde 6/1-f). Ayrıntılar: <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare gizlilik metni</a>.</p>
+<h2>Oyun sayacı</h2>
+<p>Hangi oyunların sevildiğini görmek için oynanan oyunları sayarız. Bir oyunu en az 5 saniye oynarsan site, sunucumuza oyunun adını, kaç tur ve kaç saniye oynandığını, kamerayla mı dokunarak mı ve televizyon sayfasında mı oynandığını gönderir. Sunucu, tarayıcının her istekte kendiliğinden gönderdiği tarayıcı türüne bakıp cihazı telefon, tablet, bilgisayar ya da televizyon olarak ayırır. Yalnızca günlük toplamlar saklanır, bunlar Cloudflare'de durur. IP adresini, tarayıcı türünü ya da seni tanıtacak bir numarayı kaydetmeyiz, bunun için çerez kullanmayız. Hukuki dayanağı siteyi geliştirmekteki meşru menfaattir (GDPR madde 6/1-f). Tarayıcın "Global Privacy Control" ya da "Do Not Track" sinyali gönderiyorsa oyunun sayılmaz.</p>
 <h2>Reklamlar</h2>
 {ads}
 <h2>Çocuklar</h2>

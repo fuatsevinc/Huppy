@@ -1,0 +1,12 @@
+// Oyun sayacı: tarayıcıdan gelen tek iletiyi günün toplamına ekler. IP adresi, tarayıcı türü ve çerez saklanmaz.
+import { add, day, device, games, read, robot } from '../../src/server/sayac.js';
+
+const done = () => new Response(null, { status: 204, headers: { 'Cache-Control': 'no-store' } });
+export async function onRequestPost({ request, env }) {
+  const h = request.headers, ua = h.get('user-agent') || '';
+  if (!env.DB || h.get('sec-gpc') === '1' || h.get('dnt') === '1' || robot(ua)) return done();   // izlenmek istemeyen sayılmaz
+  if (h.get('origin') !== new URL(request.url).origin || +h.get('content-length') > 300) return done();
+  try { const r = read((await request.text()).slice(0, 300), await games(env, request.url)); if (r) await add(env.DB, { ...r, gun: day(), cihaz: device(ua, r.tv) }); }
+  catch (e) { console.error(e); }   // günlük sınır dolduysa da oyuncu bir şey görmez
+  return done();
+}

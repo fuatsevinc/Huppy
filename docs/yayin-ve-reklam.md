@@ -4,7 +4,7 @@ Kurallar 22 Aralık 2026'da okunan kaynaklara dayanır. Bu belge hukuki görüş
 
 ## 1. Yayınlama
 
-Site düz dosyalardan oluşur. Önerilen yer Cloudflare Pages: depoyu bağla, komut `npm run build`, çıktı klasörü `dist`. Dosya başına sınırı 25 MiB, bizim en büyük dosyamız 11 MB ([sınırlar](https://developers.cloudflare.com/pages/platform/limits)). `public/_headers` dosyasını kendiliğinden kullanır.
+Site düz dosyalardan ve iki küçük sunucu işinden (dil yönlendirme, [oyun sayacı](istatistik.md)) oluşur. Önerilen yer Cloudflare Pages: depoyu bağla, komut `npm run build`, çıktı klasörü `dist`. Dosya başına sınırı 25 MiB, bizim en büyük dosyamız 11 MB ([sınırlar](https://developers.cloudflare.com/pages/platform/limits)). `public/_headers` dosyasını kendiliğinden kullanır.
 
 GitHub Pages kullanılmamalı: çevrimiçi iş yürütmek için izin vermiyor ve ayda 100 GB esnek trafik sınırı var ([kaynak](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits)). Her yeni oyuncu yaklaşık 19 MB indirdiği için bu sınır kabaca 5.000 yeni oyuncuda dolar.
 
@@ -37,7 +37,7 @@ Siteyi çocuklar da kullanabilir. Bu yüzden:
 
 - `ageTreatment: 1` her reklam isteğini çocuklara uygun olarak işaretler ([Google açıklaması](https://support.google.com/adsense/answer/3248194?hl=en)). **Zorunlu adım:** reklam açılmadan önce bütün site Search Console'dan da aynı biçimde işaretlenir, çünkü kod içindeki işaretin oyun arası reklamlara uygulandığı doğrulanmadı. Bu ayar geliri düşürebilir ama korumayı bırakmadan değiştirilmemeli.
 - ABD'nin COPPA kuralı genişledi ve uyum süresi 22 Nisan 2026'da doldu: biyometrik veriler kapsamda, çocuk verisini üçüncü kişilere vermek için ayrı ebeveyn izni gerekiyor ([özet](https://www.finnegan.com/en/insights/articles/coppas-amended-rule-is-now-in-full-effect-what-operators-need-to-know.html)).
-- El noktaları cihazdan çıkmadığı için toplanmıyor. Üyelik, sıralama tablosu, sohbet ya da ölçüm eklenirse bu değerlendirme baştan yapılmalı.
+- El noktaları cihazdan çıkmadığı için toplanmıyor. Oyun sayacı yalnızca kimliksiz günlük toplam tutar ([istatistik.md](istatistik.md)). Üyelik, sıralama tablosu, sohbet ya da ziyaretçiyi tanıyan bir ölçüm eklenirse bu değerlendirme baştan yapılmalı.
 
 ## 5. Almanya'dan işletmek
 

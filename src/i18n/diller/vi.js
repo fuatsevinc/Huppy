@@ -442,6 +442,8 @@ export default {
 <p>Kỷ lục trò chơi, cài đặt âm thanh và lựa chọn cookie được giữ trong bộ nhớ cục bộ của trình duyệt. Kỷ lục chỉ được ghi khi bạn chơi xong một trò, lựa chọn âm thanh và cookie chỉ được ghi khi bạn chọn. Không mục nào chứa mã số nhận dạng bạn. Chúng cần thiết cho các chức năng bạn đã yêu cầu (Mục 25(2) số 2 TDDDG). Khi bạn xóa dữ liệu trình duyệt, chúng cũng bị xóa.</p>
 <h2>Nhật ký máy chủ</h2>
 <p>Trang được phân phối bởi Cloudflare, Inc. (Hoa Kỳ). Để bảo mật và khắc phục sự cố, Cloudflare có thể giữ các bản ghi kỹ thuật như địa chỉ IP và loại trình duyệt trong thời gian ngắn. Cơ sở pháp lý là lợi ích chính đáng của chúng tôi trong việc vận hành trang an toàn (Điều 6(1)(f) GDPR). Chi tiết: <a href="https://www.cloudflare.com/privacypolicy/">chính sách quyền riêng tư của Cloudflare</a>.</p>
+<h2>Bộ đếm lượt chơi</h2>
+<p>Chúng tôi đếm số lượt chơi để biết trò nào được yêu thích. Nếu bạn chơi một trò ít nhất 5 giây, trang web gửi đến máy chủ của chúng tôi tên trò chơi, số lượt và số giây đã chơi, bạn chơi bằng camera hay bằng cách chạm, và có chơi trên trang dành cho TV hay không. Dựa vào loại trình duyệt mà trình duyệt của bạn tự gửi trong mỗi yêu cầu, máy chủ biết đó là điện thoại, máy tính bảng, máy tính hay TV. Chúng tôi chỉ lưu tổng số theo ngày, đặt tại Cloudflare. Chúng tôi không lưu địa chỉ IP, loại trình duyệt hay bất kỳ mã số nào nhận ra bạn, và không dùng cookie cho việc này. Cơ sở pháp lý là lợi ích chính đáng của chúng tôi trong việc cải thiện trang web (Điều 6(1)(f) GDPR). Nếu trình duyệt của bạn gửi tín hiệu “Global Privacy Control” hoặc “Do Not Track”, lượt chơi của bạn không được đếm.</p>
 <h2>Quảng cáo</h2>
 {ads}
 <h2>Trẻ em</h2>

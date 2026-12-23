@@ -442,6 +442,8 @@ export default {
 <p>Je records, je geluidsinstelling en je cookiekeuze staan in de lokale opslag van je browser. Een record wordt pas geschreven als je een spel afmaakt, de keuzes voor geluid en cookies pas als je ze maakt. Geen van deze gegevens bevat een nummer waarmee je te herkennen bent. Ze zijn nodig voor de functies waar je om vroeg (§ 25 lid 2 nr. 2 TDDDG). Wis je je browsergegevens, dan worden ze ook gewist.</p>
 <h2>Serverlogboeken</h2>
 <p>De site wordt geleverd via servers van Cloudflare, Inc. (VS). Voor de veiligheid en om fouten te vinden kan Cloudflare technische gegevens zoals IP-adres en browsertype korte tijd bewaren. De rechtsgrond is ons gerechtvaardigd belang bij een veilige werking van de site (art. 6 lid 1 onder f AVG). Meer informatie: <a href="https://www.cloudflare.com/privacypolicy/">privacyverklaring van Cloudflare</a>.</p>
+<h2>Spelteller</h2>
+<p>We tellen gespeelde spelletjes om te zien welke populair zijn. Speel je een spel minstens 5 seconden, dan stuurt de site naar onze server de naam van het spel, het aantal rondes en seconden, of je met de camera of met aanraken speelde en of het op de tv-pagina was. Aan het browsertype dat je browser bij elk verzoek vanzelf meestuurt, ziet de server of het een telefoon, tablet, computer of tv is. We bewaren alleen totalen per dag, bij Cloudflare. Je IP-adres, je browsertype of een nummer dat jou identificeert slaan we niet op, en we gebruiken hiervoor geen cookies. De rechtsgrond is ons gerechtvaardigd belang om de site te verbeteren (art. 6 lid 1 onder f AVG). Stuurt je browser het signaal ‘Global Privacy Control’ of ‘Do Not Track’, dan wordt je spel niet geteld.</p>
 <h2>Advertenties</h2>
 {ads}
 <h2>Kinderen</h2>
