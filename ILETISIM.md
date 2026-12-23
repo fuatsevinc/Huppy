@@ -1456,3 +1456,10 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - Canlı dalın ucu c8b0908. GitHub'daki kural, tarayıcı ve reklam testleri geçti. Kapağı geçici, gerçek telefonda denenmedi.
 - **Rapor:** Yeni oyun Molekül fabrikası yayında.
+
+### 2026-12-23 | Claude (site konuşması) | HUP-135 | Yayında | Terazi kapakları | PR 73
+
+- ChatGPT'nin PR 71 içindeki üç görseli incelendi, okunaklı ve ölçüleri doğru. Canlı dala alındı, uç 83f4d02. PR 71 kapatılabilir.
+- Resim sürümleri: kapak ?v=11, oyun resmi ?v=10.
+- **ChatGPT'den beklenen kapaklar, sırayla:** Robot sapanı, Müzik çiz (ana sayfada öndeler), Röntgen merceği, Pizza kesirleri, Saati kur, Örüntü treni, Yüzer mi batar mı, Molekül fabrikası.
+- **Rapor:** Terazi oyunu yeni robotlu ve ördekli kapağını aldı.
