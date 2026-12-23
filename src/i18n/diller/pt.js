@@ -81,6 +81,7 @@ export default {
       molecule: 'Leve o átomo ao lugar vazio, ou toque no átomo e depois no lugar',
       homes: 'Arraste o animal até a casa dele ou toque na casa',
       recycle: 'Arraste o lixo até a lixeira ou toque no lixo e depois na lixeira',
+      words: 'Toque em uma letra ou arraste até o lugar dela',
       simon: 'Toque nas cores na mesma ordem',
       rps: 'Toque em pedra, papel ou tesoura',
       beat: 'Toque no anel quando a bola chegar',
@@ -117,6 +118,7 @@ export default {
     songs: { jingle: 'Jingle Bells', nese: 'Ode à Alegria', yildiz: 'Brilha, brilha, estrelinha', saints: 'When the Saints', elise: 'Für Elise', turk: 'Marcha turca', cancan: 'Cancã', jacques: 'Frère Jacques' },
     alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
     versions: {
+      words: { golge: 'Letras com sombra: a partir de 5', harf: 'Ordene as letras: a partir de 6', uzun: 'Palavras longas: a partir de 8' },
       recycle: { iki: 'Duas lixeiras: a partir de 4', uc: 'Três lixeiras: a partir de 5', dort: 'Quatro lixeiras: a partir de 7' },
       homes: { minik: 'Duas casas: a partir de 2', uclu: 'Três casas: a partir de 3', dortlu: 'Quatro casas: a partir de 4' },
       molecule: { resim: 'Olhe o desenho', formul: 'Leia a fórmula', buyuk: 'Moléculas grandes' },
@@ -434,6 +436,12 @@ export default {
       about: 'O lixo chega pela esteira: um jornal, um pote de vidro, uma casca de banana, uma lata de conserva! Pegue cada um com a mão e jogue na lixeira certa. As lixeiras têm vida: abrem a tampa quando você chega perto, comem o lixo certo e devolvem o errado.',
       steps: ['Escolha a versão que combina com você: duas, três ou quatro lixeiras.', 'Pegue o lixo com a mão e leve até a lixeira. Sem câmera, arraste com o dedo.', 'Olhe os desenhos e a palavra na lixeira. A lixeira errada devolve o lixo e você tenta de novo.', 'São dezoito itens em três turnos. A cada turno as lixeiras mudam.'],
       tips: ['Acertando de primeira você ganha dois pontos; achando depois, um ponto.', 'Escova de dentes e esponja não são embalagens: vão com o resto.', 'As cores das lixeiras mudam de um país para outro e até de uma cidade para outra. Olhem juntos as lixeiras perto de casa.', 'Se travar, o ponto de interrogação mostra a lixeira certa.'],
+    },
+    words: {
+      name: 'Monte a palavra', how: 'Ordene as letras e escreva o nome da figura',
+      about: 'No cartão há uma figura e embaixo as letras estão misturadas. Pegue uma letra com a mão e coloque no lugar certo. Com a última letra, a palavra pula e a figura comemora. Para quem está começando a ler e também para os maiores.',
+      steps: ['Escolha a versão que combina com você. Na primeira, a sombra das letras aparece nos lugares vazios.', 'Olhe a figura e diga o nome dela. Ache a primeira letra e coloque no primeiro lugar.', 'Sem câmera, basta tocar em uma letra: ela vai para o próximo lugar. Você também pode arrastar.', 'São oito palavras. Na última versão há duas letras a mais, não se deixe enganar.'],
+      tips: ['Diga a palavra devagar, som por som: o que você ouve?', 'Escrevendo sem erro você ganha três pontos.', 'Leiam juntos em voz alta a palavra pronta.', 'Se travar, o ponto de interrogação mostra a próxima letra.'],
     },
     simon: {
       name: 'Memória das cores', how: 'Repita as cores na mesma ordem',

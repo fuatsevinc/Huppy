@@ -30,6 +30,7 @@ export const scenes = {
   slime:  ['#8a5cff','#2f1470',''],
   sling:  ['#ffa45c','#a8321a','topbot1 yildiz robot-sevinc'],
   sketch: ['#6a2bd0','#180833',''],
+  words: ['#a77bff','#5b2bc4','ordek robot-merhaba'],
   recycle: ['#ffd04a','#1f8a4c','a-gazete a-kavanoz robot-merhaba'],
   homes:  ['#8fdcff','#2f8a35','h-kopek h-ari robot-merhaba'],
   molecule: ['#4fe0d8','#0a5a70','robot-merhaba robot-sevinc'],
@@ -356,6 +357,14 @@ export function paint(ctx, id, time, target) {
       for(let i=1;i<5;i++) line('#ffffff22',.6,0,i*20,100,i*20); run('#a6ff2a40',12,12,end); run('#3f6410',7,12,end); run('#a9f51c',4.6,12,end,1); run('#f4ffd8',1.2,12,end,-1.4);
       if(X>0){ run('#ffd9fb',4,max(12,X-11),Math.min(86,X)); line('#ff2fe650',4,X,0,X,100); line('#ff4fe9',1.3,X,0,X,100); if(X>12&&X<86){ oval('#ff18e060',X,at(X),10); oval('#ff18e0',X,at(X),6.5); oval('#fff',X,at(X),2.2); note(X+5,at(X)-13-3*beat,'#ffeb59'); } }
       else { oval('#c8ff3c',end,at(end),3.4); oval('#fff',end,at(end),1.4); }
+      break;
+    }
+    case 'words': {
+      // Üç harf sırayla yerine oturur, ördek zıplar.
+      const all=t>.62; draw('ordek',50,24-(all?Math.abs(sin(t*tau*4))*5:0),32,sin(t*tau*2)*.05);
+      ['A','B','C'].forEach((c,i)=>{ const X=22+i*28, a=.08+i*.18, q=Math.max(0,Math.min(1,(t-a)/.14)), w=11, y=88+(55-88)*q-sin(q*tau/2)*4-(all?Math.max(0,sin(t*30-i))*3*Math.max(0,1-(t-.62)*4):0), u=[78,22,50][i]*(1-q)+X*q;
+        x.strokeStyle='#ffffffc0'; x.lineWidth=1.6; x.setLineDash([3.4,3]); x.strokeRect(X-w,55-w,w*2,w*2); x.setLineDash([]); box('#1c1430',u-w-1.6,y-w-1.6,w*2+3.2,w*2+3.2,5); box(['#c4284a','#1b5cc4','#cc8400'][i],u-w,y-w,w*2,w*2,4); box(['#ff4d6a','#2f86ff','#ffb31a'][i],u-w,y-w,w*2,w*2-2.4,4);
+        x.fillStyle='#fff'; x.font='800 16px Rubik,system-ui,sans-serif'; x.textAlign='center'; x.textBaseline='middle'; x.fillText(c,u,y); });
       break;
     }
     case 'recycle': {

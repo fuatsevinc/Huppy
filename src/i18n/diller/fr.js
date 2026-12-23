@@ -81,6 +81,7 @@ export default {
       molecule: 'Amène l’atome à sa place vide, ou touche l’atome puis la place',
       homes: 'Fais glisser l’animal vers sa maison, ou touche sa maison',
       recycle: 'Fais glisser le déchet dans son bac, ou touche le déchet puis le bac',
+      words: 'Touche une lettre ou fais-la glisser à sa place',
       simon: 'Touche les couleurs dans le même ordre',
       rps: 'Touche pierre, feuille ou ciseaux',
       beat: 'Touche l’anneau quand la boule arrive',
@@ -117,6 +118,7 @@ export default {
     songs: { jingle: 'Jingle Bells', nese: 'Hymne à la joie', yildiz: 'Ah ! vous dirai-je, maman', saints: 'When the Saints', elise: 'La Lettre à Élise', turk: 'Marche turque', cancan: 'Cancan', jacques: 'Frère Jacques' },
     alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
     versions: {
+      words: { golge: 'Lettres en ombre : dès 5 ans', harf: 'Range les lettres : dès 6 ans', uzun: 'Mots longs : dès 8 ans' },
       recycle: { iki: 'Deux bacs : dès 4 ans', uc: 'Trois bacs : dès 5 ans', dort: 'Quatre bacs : dès 7 ans' },
       homes: { minik: 'Deux maisons : dès 2 ans', uclu: 'Trois maisons : dès 3 ans', dortlu: 'Quatre maisons : dès 4 ans' },
       molecule: { resim: 'Regarde l’image', formul: 'Lis la formule', buyuk: 'Grandes molécules' },
@@ -434,6 +436,12 @@ export default {
       about: 'Les déchets arrivent sur le tapis : un journal, un bocal, une peau de banane, une boîte de conserve ! Prends-les avec la main et mets-les dans le bon bac. Les bacs sont vivants : ils ouvrent leur couvercle quand tu approches, mangent le bon déchet et rendent le mauvais.',
       steps: ['Choisis la version qui te convient : deux, trois ou quatre bacs.', 'Prends le déchet avec la main et amène-le au-dessus du bac. Sans caméra, fais-le glisser avec le doigt.', 'Regarde les images et le mot sur le bac. Le mauvais bac rend le déchet et tu peux réessayer.', 'Il y a dix-huit déchets en trois tournées. Les bacs changent à chaque tournée.'],
       tips: ['Tu gagnes deux points si tu trouves du premier coup, un point si tu trouves ensuite.', 'La brosse à dents et l’éponge ne sont pas des emballages : elles vont avec le reste.', 'La couleur des bacs change d’un pays à l’autre et même d’une ville à l’autre. Regardez ensemble les bacs près de chez vous.', 'Si tu es bloqué, le point d’interrogation montre le bon bac.'],
+    },
+    words: {
+      name: 'Construis le mot', how: 'Range les lettres et écris le nom de l’image',
+      about: 'Il y a une image sur la carte et des lettres mélangées en dessous. Prends une lettre avec la main et mets-la à la bonne place. Avec la dernière lettre, le mot saute et l’image fait la fête. Pour les lecteurs débutants et pour les plus grands.',
+      steps: ['Choisis la version qui te convient. Dans la première, l’ombre des lettres apparaît aux places vides.', 'Regarde l’image et dis son nom. Trouve la première lettre et mets-la à la première place.', 'Sans caméra, il suffit de toucher une lettre : elle va à la place suivante. Tu peux aussi la faire glisser.', 'Il y a huit mots. Dans la dernière version, deux lettres sont en trop, ne te fais pas piéger.'],
+      tips: ['Dis le mot lentement, son par son : qu’est-ce que tu entends ?', 'Sans erreur, tu gagnes trois points.', 'Lisez ensemble le mot terminé à voix haute.', 'Si tu es bloqué, le point d’interrogation montre la lettre suivante.'],
     },
     simon: {
       name: 'Mémoire des couleurs', how: 'Répète les couleurs dans le même ordre',

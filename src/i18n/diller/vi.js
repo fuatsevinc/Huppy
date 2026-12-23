@@ -81,6 +81,7 @@ export default {
       molecule: 'Đưa nguyên tử đến chỗ trống, hoặc chạm vào nguyên tử rồi chạm vào chỗ trống',
       homes: 'Kéo con vật về nhà của nó, hoặc chạm vào ngôi nhà',
       recycle: 'Kéo rác vào thùng, hoặc chạm vào rác rồi chạm vào thùng',
+      words: 'Chạm vào chữ cái hoặc kéo vào chỗ của nó',
       simon: 'Chạm vào các màu theo đúng thứ tự',
       rps: 'Chạm vào búa, bao hoặc kéo',
       beat: 'Chạm vào vòng tròn khi bóng rơi tới',
@@ -117,6 +118,7 @@ export default {
     songs: { jingle: 'Jingle Bells', nese: 'Khúc hoan ca', yildiz: 'Twinkle, Twinkle, Little Star', saints: 'When the Saints', elise: 'Für Elise', turk: 'Hành khúc Thổ Nhĩ Kỳ', cancan: 'Can-can', jacques: 'Frère Jacques' },
     alphabet: 'AĂÂBCDĐEÊGHIKLMNOÔƠPQRSTUƯVXY',
     versions: {
+      words: { golge: 'Chữ có bóng: từ 5 tuổi', harf: 'Xếp chữ cái: từ 6 tuổi', uzun: 'Từ dài: từ 8 tuổi' },
       recycle: { iki: 'Hai thùng: từ 4 tuổi', uc: 'Ba thùng: từ 5 tuổi', dort: 'Bốn thùng: từ 7 tuổi' },
       homes: { minik: 'Hai nhà: từ 2 tuổi', uclu: 'Ba nhà: từ 3 tuổi', dortlu: 'Bốn nhà: từ 4 tuổi' },
       molecule: { resim: 'Nhìn hình', formul: 'Đọc công thức', buyuk: 'Phân tử lớn' },
@@ -434,6 +436,12 @@ export default {
       about: 'Rác đang chạy tới trên băng chuyền: tờ báo, lọ thủy tinh, vỏ chuối, hộp thiếc! Hãy dùng tay cầm từng món và bỏ vào đúng thùng. Các thùng rác biết cử động: đến gần thì chúng mở nắp, ăn rác đúng loại và trả lại rác sai.',
       steps: ['Chọn kiểu chơi hợp với bạn: hai, ba hoặc bốn thùng.', 'Dùng tay cầm rác và đưa đến phía trên thùng. Khi không dùng camera, hãy kéo bằng ngón tay.', 'Hãy nhìn hình và chữ trên thùng. Thùng sai sẽ trả lại rác và bạn thử lại.', 'Có mười tám món rác trong ba lượt. Mỗi lượt các thùng lại thay đổi.'],
       tips: ['Đúng ngay lần đầu được hai điểm, tìm ra sau được một điểm.', 'Bàn chải đánh răng và miếng bọt biển không phải bao bì, nên bỏ vào thùng rác khác.', 'Màu thùng rác khác nhau tùy nước và tùy cả thành phố. Hãy cùng nhau xem các thùng rác gần nhà.', 'Nếu bí, dấu hỏi sẽ chỉ đúng thùng.'],
+    },
+    words: {
+      name: 'Ghép chữ thành từ', how: 'Xếp các chữ cái để viết tên của hình',
+      about: 'Trên thẻ có một hình, bên dưới là các chữ cái lộn xộn. Hãy dùng tay cầm chữ cái và đặt vào đúng chỗ. Khi đặt xong chữ cuối cùng, từ sẽ nhảy lên và hình sẽ ăn mừng. Dành cho bé mới tập đọc và cả các bạn lớn hơn.',
+      steps: ['Chọn kiểu chơi hợp với bạn. Ở kiểu đầu tiên, chỗ trống có bóng của chữ cái.', 'Nhìn hình và nói tên của nó. Tìm chữ đầu tiên và đặt vào chỗ đầu tiên.', 'Khi không dùng camera, chỉ cần chạm vào chữ cái, nó sẽ vào chỗ tiếp theo. Bạn cũng có thể kéo.', 'Có tám từ. Ở kiểu cuối cùng có hai chữ cái thừa, đừng để bị lừa.'],
+      tips: ['Hãy nói từ thật chậm, từng âm một: bạn nghe thấy gì?', 'Viết không sai lần nào sẽ được ba điểm.', 'Hãy cùng nhau đọc to từ vừa ghép xong.', 'Nếu bí, dấu hỏi sẽ chỉ chữ cái tiếp theo.'],
     },
     simon: {
       name: 'Nhớ màu sắc', how: 'Lặp lại các màu theo đúng thứ tự',

@@ -81,6 +81,7 @@ export default {
       molecule: 'Lleva el átomo a su lugar vacío, o toca el átomo y después el lugar',
       homes: 'Arrastra el animal a su casa o toca su casa',
       recycle: 'Arrastra el residuo a su contenedor o toca el residuo y luego el contenedor',
+      words: 'Toca una letra o arrástrala a su lugar',
       simon: 'Toca los colores en el mismo orden',
       rps: 'Toca piedra, papel o tijera',
       beat: 'Toca el aro cuando llegue la bola',
@@ -117,6 +118,7 @@ export default {
     songs: { jingle: 'Jingle Bells', nese: 'Himno de la alegría', yildiz: 'Estrellita', saints: 'When the Saints', elise: 'Para Elisa', turk: 'Marcha turca', cancan: 'Cancán', jacques: 'Frère Jacques' },
     alphabet: 'ABCDEFGHIJKLMNÑOPQRSTUVWXYZ',
     versions: {
+      words: { golge: 'Letras con sombra: desde 5 años', harf: 'Ordena las letras: desde 6 años', uzun: 'Palabras largas: desde 8 años' },
       recycle: { iki: 'Dos contenedores: desde 4 años', uc: 'Tres contenedores: desde 5 años', dort: 'Cuatro contenedores: desde 7 años' },
       homes: { minik: 'Dos casas: desde 2 años', uclu: 'Tres casas: desde 3 años', dortlu: 'Cuatro casas: desde 4 años' },
       molecule: { resim: 'Mira el dibujo', formul: 'Lee la fórmula', buyuk: 'Moléculas grandes' },
@@ -434,6 +436,12 @@ export default {
       about: '¡Por la cinta llegan residuos: un periódico, un tarro, una piel de plátano, una lata de conserva! Toma cada uno con la mano y échalo en el contenedor correcto. Los contenedores están vivos: abren la tapa cuando te acercas, se comen el residuo correcto y devuelven el que no es.',
       steps: ['Elige la versión que mejor te vaya: dos, tres o cuatro contenedores.', 'Toma el residuo con la mano y llévalo sobre el contenedor. Sin cámara, arrástralo con el dedo.', 'Mira los dibujos y la palabra del contenedor. Si no es el suyo, te devuelve el residuo y puedes intentarlo otra vez.', 'Hay dieciocho residuos en tres turnos. En cada turno cambian los contenedores.'],
       tips: ['Si aciertas a la primera ganas dos puntos; si lo encuentras después, uno.', 'El cepillo de dientes y la esponja no son envases: van con el resto.', 'Los colores de los contenedores cambian de un país a otro e incluso de una ciudad a otra. Mirad juntos los que hay cerca de casa.', 'Si te atascas, el signo de interrogación muestra el contenedor correcto.'],
+    },
+    words: {
+      name: 'Forma la palabra', how: 'Ordena las letras y escribe el nombre del dibujo',
+      about: 'En la tarjeta hay un dibujo y debajo están las letras mezcladas. Toma una letra con la mano y ponla en su lugar. Con la última letra, la palabra salta y el dibujo lo celebra. Para quienes empiezan a leer y también para los mayores.',
+      steps: ['Elige la versión que mejor te vaya. En la primera, la sombra de las letras aparece en los lugares vacíos.', 'Mira el dibujo y di su nombre. Busca la primera letra y ponla en el primer lugar.', 'Sin cámara basta con tocar una letra: va al siguiente lugar. También puedes arrastrarla.', 'Hay ocho palabras. En la última versión sobran dos letras, no te dejes engañar.'],
+      tips: ['Di la palabra despacio, sonido a sonido: ¿qué oyes?', 'Si la escribes sin fallos ganas tres puntos.', 'Leed juntos en voz alta la palabra terminada.', 'Si te atascas, el signo de interrogación muestra la letra siguiente.'],
     },
     simon: {
       name: 'Memoria de colores', how: 'Repite los colores en el mismo orden',
