@@ -1096,3 +1096,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - Canlı dalda, geçici kapakla. Canlı dalın ucu cb3990a. GitHub'daki kural, tarayıcı ve reklam testleri geçti. Gerçek telefonda denenmedi.
 - **Rapor:** Yeni oyun Farkı bul yayında.
+
+### 2026-12-23 | Claude (saatlik oyun konuşması) | HUP-134 | Başladı | Işık Pası (plandaki 87) | `claude/oyun-isik-pasi`
+
+- İki denizaltı karanlık denizde ışık halkasını birbirine yollar. Her yarıyı o yarıdaki el yönetir: iki kişi, tek kişi iki elle ya da robot arkadaşla oynanır.
+- Dosyalar: yeni `src/engine/beam.js`; `player.js` ve `games.js` içinde birer satır, `touch.js`, `catalog.js`, dil dosyaları, `aramalar.js`, `tools/art/`, `src/scripts/scenes.js`, testler.
