@@ -71,6 +71,7 @@ export default {
       circuit: 'Tap a wire to turn it and light the bulb',
       differ: 'Tap the spot that is different',
       beam: 'The left half moves the left submarine, the right half the right one',
+      scale: 'Drag a weight and drop it on the right pan',
       simon: 'Tap the colors in the same order',
       rps: 'Tap rock, paper or scissors',
       beat: 'Tap the ring when the ball reaches it',
@@ -101,6 +102,7 @@ export default {
     songs: { jingle: 'Jingle Bells', nese: 'Ode to Joy', yildiz: 'Twinkle, Twinkle, Little Star', saints: 'When the Saints', elise: 'Für Elise', turk: 'Turkish March', cancan: 'Can-can', jacques: 'Frère Jacques' },
     alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
     versions: {
+      scale: { kolay: 'Easy: 7 and up', gizli: 'Secret weight', iki: 'Both pans', zor: 'Hard' },
       beam: { minik: 'Little ones: 4–5', kolay: 'Easy: 6 and up', zor: 'Hard', robot: 'With the robot' },
       differ: { kolay: 'Easy: ages 6–7', orta: 'Medium: 8 and up', zor: 'Hard', ayna: 'Mirror' },
       circuit: { kolay: 'Easy: ages 6–8', orta: 'Medium: 9 and up', zor: 'Hard', usta: 'Expert' },
@@ -342,6 +344,12 @@ export default {
       about: 'The sea is dark and the two submarines share one ring of light. Send it across, take it through the star and catch it on the other side. Every catch makes the sea a little brighter and brings out the fish. Play with someone next to you, on your own with both hands, or with the robot. Nobody loses, you are on the same team.',
       steps: ['Choose the version that suits you.', 'A finger in the left half of the screen steers the left submarine, a finger in the right half steers the right one. With the robot, only the left one is yours.', 'The ring sets off by itself. The dots show where it will go.', 'Bring the other submarine to the end of the path and catch the ring. There are sixteen passes.'],
       tips: ['Move before the ring leaves, so that the dots run through the star.', 'With two players, one stands on the left and one on the right.', 'A ring that hits a jellyfish goes out, so steer clear of it.', 'On a keyboard, use W and S for the left and the up and down arrows for the right.'],
+    },
+    scale: {
+      name: 'Balance the scale', how: 'Put weights on the pan and make both sides equal',
+      about: 'A toy sits on the left pan. Choose the right weights from the tray and put them on the right pan until the scale is level. The scale shows the difference: the bigger it is, the more the beam tips. With the secret weight you find out how heavy the toy is by weighing it. In the version with both pans you also have to put weights next to the toy.',
+      steps: ['Choose the version that suits you.', 'Grab a weight with your fingers and open your hand above the pan. Without a camera, drag it, or tap the weight and then the pan.', 'Look at the sign in the middle: greater, less or equal.', 'When both sides are equal, the next toy appears. There are eight toys.'],
+      tips: ['Add up first, then place: fewer moves give more points.', 'Too heavy? Take a weight off the pan and drop it on the tray.', 'With both pans, a weight next to the toy works like subtraction: 9 = 6 + 3.', 'If you are stuck, the question mark shows where a weight goes, but it costs points.'],
     },
     simon: {
       name: 'Colour memory', how: 'Repeat the colours in the same order',

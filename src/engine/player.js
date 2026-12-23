@@ -20,6 +20,7 @@ import './count.js';
 import './circuit.js';
 import './differ.js';
 import './beam.js';
+import './scale.js';
 import './handsfree.js';
 import { Studio } from './studio.js';
 import { skeleton } from './body.js';

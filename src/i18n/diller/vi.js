@@ -71,6 +71,7 @@ export default {
       circuit: 'Chạm vào dây để xoay và thắp sáng bóng đèn',
       differ: 'Chạm vào chỗ khác nhau',
       beam: 'Nửa trái điều khiển tàu bên trái, nửa phải điều khiển tàu bên phải',
+      scale: 'Kéo quả cân thả vào đĩa bên phải',
       simon: 'Chạm vào các màu theo đúng thứ tự',
       rps: 'Chạm vào búa, bao hoặc kéo',
       beat: 'Chạm vào vòng tròn khi bóng rơi tới',
@@ -101,6 +102,7 @@ export default {
     songs: { jingle: 'Jingle Bells', nese: 'Khúc hoan ca', yildiz: 'Twinkle, Twinkle, Little Star', saints: 'When the Saints', elise: 'Für Elise', turk: 'Hành khúc Thổ Nhĩ Kỳ', cancan: 'Can-can', jacques: 'Frère Jacques' },
     alphabet: 'AĂÂBCDĐEÊGHIKLMNOÔƠPQRSTUƯVXY',
     versions: {
+      scale: { kolay: 'Dễ: từ 7 tuổi', gizli: 'Cân nặng bí mật', iki: 'Hai đĩa cân', zor: 'Khó' },
       beam: { minik: 'Bé: 4–5 tuổi', kolay: 'Dễ: từ 6 tuổi', zor: 'Khó', robot: 'Với robot' },
       differ: { kolay: 'Dễ: 6–7 tuổi', orta: 'Vừa: từ 8 tuổi', zor: 'Khó', ayna: 'Gương' },
       circuit: { kolay: 'Dễ: 6–8 tuổi', orta: 'Vừa: từ 9 tuổi', zor: 'Khó', usta: 'Bậc thầy' },
@@ -342,6 +344,12 @@ export default {
       about: 'Biển tối đen và hai tàu ngầm chỉ có chung một vòng sáng. Hãy chuyền vòng sáng sang bên kia, cho nó đi qua ngôi sao rồi bắt lấy. Mỗi lần bắt được, biển lại sáng hơn một chút và cá xuất hiện. Bạn có thể chơi cùng người bên cạnh, chơi một mình bằng hai tay hoặc chơi với robot. Không ai thua, cả hai cùng một đội.',
       steps: ['Chọn kiểu chơi hợp với bạn.', 'Ngón tay ở nửa trái màn hình điều khiển tàu bên trái, ngón tay ở nửa phải điều khiển tàu bên phải. Khi chơi với robot, chỉ tàu bên trái là của bạn.', 'Vòng sáng tự lên đường. Các chấm cho thấy đường đi của nó.', 'Đưa tàu bên kia đến cuối đường và bắt lấy vòng sáng. Có mười sáu lượt chuyền.'],
       tips: ['Di chuyển trước khi vòng sáng xuất phát để các chấm đi qua ngôi sao.', 'Khi chơi hai người, một người đứng bên trái, một người đứng bên phải.', 'Vòng sáng chạm vào sứa sẽ tắt, hãy tránh xa nó.', 'Trên bàn phím, dùng W và S cho bên trái, mũi tên lên và xuống cho bên phải.'],
+    },
+    scale: {
+      name: 'Cân thăng bằng', how: 'Đặt quả cân lên đĩa để hai bên bằng nhau',
+      about: 'Trên đĩa bên trái có một món đồ chơi. Hãy chọn đúng quả cân và đặt lên đĩa bên phải cho đến khi cân thăng bằng. Cân cho thấy độ chênh lệch: chênh càng nhiều, đòn cân càng nghiêng. Ở kiểu bí mật, bạn tự cân để tìm ra đồ chơi nặng bao nhiêu. Ở kiểu hai đĩa, bạn phải đặt cả quả cân bên cạnh đồ chơi.',
+      steps: ['Chọn kiểu chơi hợp với bạn.', 'Dùng ngón tay nắm quả cân rồi mở tay phía trên đĩa. Khi không dùng camera, hãy kéo, hoặc chạm vào quả cân rồi chạm vào đĩa.', 'Nhìn dấu ở giữa: lớn hơn, nhỏ hơn hay bằng.', 'Khi hai bên bằng nhau, món đồ chơi tiếp theo xuất hiện. Có tám món.'],
+      tips: ['Hãy cộng trước rồi mới đặt: càng ít lượt càng nhiều điểm.', 'Nặng quá? Lấy bớt một quả cân và thả lại vào khay.', 'Quả cân đặt cạnh đồ chơi giống như phép trừ: 9 = 6 + 3.', 'Nếu bí, dấu hỏi sẽ chỉ chỗ của một quả cân, nhưng bạn bị bớt điểm.'],
     },
     simon: {
       name: 'Nhớ màu sắc', how: 'Lặp lại các màu theo đúng thứ tự',

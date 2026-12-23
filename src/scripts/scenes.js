@@ -25,6 +25,7 @@ export const scenes = {
   shapes: ['#3fe0c8','#0b7a72',''],
   foam:   ['#5fd3ff','#1b6fb0','kopuk yildiz elma'],
   slime:  ['#8a5cff','#2f1470',''],
+  scale:  ['#ffb347','#9a4a08','robot-dusun robot-sevinc ordek'],
   beam:   ['#2f86e0','#0d2258','robot-tamam robot-sevinc ordek yildiz'],
   differ: ['#35c3cf','#0a5561','robot-dusun robot-sevinc ordek yildiz elma ayi'],
   circuit:['#4f95ff','#17357f','robot-dusun robot-sevinc'],
@@ -321,6 +322,18 @@ export function paint(ctx, id, time, target) {
       x.arc(r,y,14,-tau/4,tau/4); x.bezierCurveTo(r-15,y+14,50+8,y+thin,50,y+thin); x.bezierCurveTo(50-8,y+thin,l+15,y+14,l,y+14);
       x.arc(l,y,14,tau/4,-tau/4); x.closePath(); x.fill(); oval('#3fd52a',50,dv,3.2,4.4);
       oval('#ffffffcc',l-4,y-7,4.5,2.4); oval('#ffffffcc',r-4,y-7,4.5,2.4); oval('#ffffff80',50,y-thin*.45,6,1.4);
+      break;
+    }
+    case 'scale': {
+      // İki ağırlık sırayla konur, kol düzelir.
+      const put=k=>Math.max(0,Math.min(1,(t-.12-k*.26)*7)), a1=put(0), a2=put(1), won=t>.64, tip=-.3+.17*a1**4+.13*a2**4, X=s=>50+s*28*cos(tip), Y=s=>14+s*28*sin(tip);
+      box('#1c1430',47.6,12,4.8,46,1.5); box('#ffcb2e',48.8,12,2.4,45,1); box('#1c1430',36,56,28,6,3); box('#e0a33a',37.4,57.2,25.2,3.6,1.8);
+      line('#1c1430',5.4,X(-1),Y(-1),X(1),Y(1)); line('#ffcb2e',3,X(-1),Y(-1),X(1),Y(1));
+      for(const s of [-1,1]){ const u=X(s),v=Y(s)+30; line('#1c1430',1.1,u-15,v,u,Y(s)); line('#1c1430',1.1,u,Y(s),u+15,v); x.fillStyle=won?'#5fe08a':s<0?'#ff9ab0':'#7fb8ff'; x.strokeStyle='#1c1430'; x.lineWidth=1.6; x.beginPath(); x.moveTo(u-17,v); x.lineTo(u+17,v); x.quadraticCurveTo(u,v+11,u-17,v); x.fill(); x.stroke(); }
+      const kg=(n,c,u,v)=>{ box('#1c1430',u-6,v-6,12,12,2); box(c,u-4.8,v-4.8,9.6,9.6,1.4); x.font='800 8px Rubik,system-ui'; x.textAlign='center'; x.textBaseline='middle'; x.fillStyle='#fff'; x.fillText(n,u,v+.5); };
+      draw('ordek',X(-1),Y(-1)+21,22); [[5,'#1e7bff',a1,-6.5],[3,'#e5203a',a2,6.5]].forEach(([n,c,k,d],i)=>{ const e=k*k*(3-2*k), u=40+i*20, v=74; kg(n,c,u+(X(1)+d-u)*e,v+(Y(1)+23.6-v)*e-sin(k*tau/2)*10); });
+      oval('#1c1430',50,14,7); oval(won?'#1fc24a':'#fff',50,14,5.6); x.font='800 9px Rubik,system-ui'; x.textAlign='center'; x.textBaseline='middle'; x.fillStyle=won?'#fff':'#4b2fb8'; x.fillText(won?'=':'>',50,14.6);
+      draw(won?'robot-sevinc':'robot-dusun',86,72-(won?Math.abs(sin(a*4))*4:0),24,.06*sin(a*2));
       break;
     }
     case 'beam': {

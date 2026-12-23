@@ -48,6 +48,8 @@ Object.assign(Game.prototype, {
   },
   hockeyClash(a, b) {
     if (a.wait > 0 || b.wait > 0) return; const dx = b.u - a.u, dy = b.v - a.v, d = Math.hypot(dx, dy) || 1e-6; if (d >= PUCK * 2) return; const x = dx / d, y = dy / d, o = PUCK - d / 2, r = (a.vu - b.vu) * x + (a.vv - b.vv) * y; a.u -= x * o; a.v -= y * o; b.u += x * o; b.v += y * o;
+    // Birbirini iten diskler masanın dışına çıkmaz.
+    for (const p of [a, b]) { p.v = clamp(p.v, PUCK, 1 - PUCK); if (Math.abs(p.v - .5) >= MOUTH - PUCK * .6) p.u = clamp(p.u, PUCK, this.hockey_.L - PUCK); }
     if (r > 0) { a.vu -= r * x; a.vv -= r * y; b.vu += r * x; b.vv += r * y; this.say('bounce'); }
   },
   hockeySlide(p, h, R) {

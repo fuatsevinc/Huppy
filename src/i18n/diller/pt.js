@@ -71,6 +71,7 @@ export default {
       circuit: 'Toque em um fio para girar e acenda a lâmpada',
       differ: 'Toque no lugar que está diferente',
       beam: 'A metade esquerda move o submarino da esquerda, a direita move o outro',
+      scale: 'Arraste um peso para o prato da direita',
       simon: 'Toque nas cores na mesma ordem',
       rps: 'Toque em pedra, papel ou tesoura',
       beat: 'Toque no anel quando a bola chegar',
@@ -101,6 +102,7 @@ export default {
     songs: { jingle: 'Jingle Bells', nese: 'Ode à Alegria', yildiz: 'Brilha, brilha, estrelinha', saints: 'When the Saints', elise: 'Für Elise', turk: 'Marcha turca', cancan: 'Cancã', jacques: 'Frère Jacques' },
     alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
     versions: {
+      scale: { kolay: 'Fácil: a partir de 7', gizli: 'Peso secreto', iki: 'Dois pratos', zor: 'Difícil' },
       beam: { minik: 'Pequenos: 4–5 anos', kolay: 'Fácil: a partir de 6', zor: 'Difícil', robot: 'Com o robô' },
       differ: { kolay: 'Fácil: 6–7 anos', orta: 'Médio: a partir de 8', zor: 'Difícil', ayna: 'Espelho' },
       circuit: { kolay: 'Fácil: 6–8 anos', orta: 'Médio: a partir de 9', zor: 'Difícil', usta: 'Especialista' },
@@ -342,6 +344,12 @@ export default {
       about: 'O mar está escuro e os dois submarinos têm um único anel de luz. Mande o anel para o outro lado, faça ele passar pela estrela e pegue. A cada vez que você pega, o mar fica mais claro e aparecem peixes. Jogue com alguém ao seu lado, por conta própria com as duas mãos ou com o robô. Ninguém perde, vocês são do mesmo time.',
       steps: ['Escolha a versão que combina com você.', 'Um dedo na metade esquerda da tela move o submarino da esquerda, e um dedo na metade direita move o da direita. Com o robô, só o da esquerda é seu.', 'O anel parte sem ajuda. Os pontos mostram o caminho.', 'Leve o outro submarino até o fim do caminho e pegue o anel. São dezesseis passes.'],
       tips: ['Mova antes de o anel partir, para os pontos passarem pela estrela.', 'Em dupla, uma pessoa fica à esquerda e a outra à direita.', 'Se o anel bater em uma água-viva, ele apaga. Fique longe dela.', 'No teclado, W e S movem o da esquerda, e as setas para cima e para baixo, o da direita.'],
+    },
+    scale: {
+      name: 'A balança', how: 'Coloque pesos no prato e deixe os dois lados iguais',
+      about: 'No prato da esquerda há um brinquedo. Escolha os pesos certos e coloque no prato da direita até a balança ficar equilibrada. Ela mostra a diferença: quanto maior, mais o braço se inclina. No peso secreto, você descobre quanto o brinquedo pesa. Com dois pratos, também é preciso colocar pesos ao lado do brinquedo.',
+      steps: ['Escolha a versão que combina com você.', 'Segure um peso com os dedos e abra a mão em cima do prato. Sem câmera, arraste, ou toque no peso e depois no prato.', 'Olhe o sinal no meio: maior, menor ou igual.', 'Quando os dois lados ficam iguais, vem o próximo brinquedo. São oito.'],
+      tips: ['Some primeiro e coloque depois: menos jogadas dão mais pontos.', 'Pesado demais? Tire um peso e solte na bandeja.', 'Um peso ao lado do brinquedo funciona como subtração: 9 = 6 + 3.', 'Se travar, o ponto de interrogação mostra o lugar de um peso, mas custa pontos.'],
     },
     simon: {
       name: 'Memória das cores', how: 'Repita as cores na mesma ordem',

@@ -7,7 +7,7 @@ import '../../src/engine/slime.js';
 import { paintSlime } from '../../src/engine/slime-gl.js';
 import { THREE, V, G, at, render, cv, tube, bar, box, ball, mat, blob, egg, TAU, rand, reseed, lerp } from './kit.js';
 import { hand, person, SKIN } from './people.js';
-import { bulb, magnifier, ring, submarine, place, plank, mallet, puck, crayon } from './props.js';
+import { balance, block, bulb, magnifier, ring, submarine, place, plank, mallet, puck, crayon } from './props.js';
 // Maskotun hazır halleri: oyundaki resimlerin aynısı.
 const bots = Object.fromEntries(await Promise.all(['sevinc', 'merhaba', 'tamam'].map(async n => { const i = new Image(); i.src = '/public/sprites/robot-' + n + '.webp'; await i.decode(); return [n, i]; })));
 const disc = (r, h, m) => new THREE.Mesh(new THREE.CylinderGeometry(r, r, h, 96), m);
@@ -59,6 +59,8 @@ export const ART = {
   circuit: () => ({ wall: -30, bg(x) { sky(x, '#2f7bff', 600, 330); x.fillStyle = '#0003'; x.beginPath(); x.roundRect(232, 452, 736, 290, 60); x.fill(); x.fillStyle = '#1c1430'; x.beginPath(); x.roundRect(225, 435, 750, 290, 60); x.fill(); for (let i = 0; i < 6; i++) { x.fillStyle = '#f3f0ff'; x.beginPath(); x.roundRect(243 + i % 3 * 242, 453 + (i / 3 | 0) * 130, 230, 122, 26); x.fill(); } const g = x.createRadialGradient(600, 240, 40, 600, 240, 330); g.addColorStop(0, '#fff3a8'); g.addColorStop(1, '#ffe06000'); x.fillStyle = g; x.fillRect(0, 0, W, H); },
     g: G(at(bulb(), 600, 270, 90, 0, 0, 0, 3.1), tube([V(560, 500, 20), V(330, 510, 20), V(330, 640, 20), V(480, 645, 20)], 17, mat('#ff3151')), tube([V(640, 500, 20), V(870, 510, 20), V(870, 640, 20), V(720, 645, 20)], 17, mat('#1f78ff')),
       at(disc(46, 150, mat('#4a3f78')), 645, 645, 60, 0, 0, Math.PI / 2), at(disc(47, 80, mat('#ffb81c')), 530, 645, 60, 0, 0, Math.PI / 2), bar(V(490, 645, 60), V(474, 645, 60), 16, mat('#c9c6dc', { metalness: .7, roughness: .3 }))), fg(x) { x.drawImage(bots.sevinc, 215, 60, 250, 250); } }),
+  scale: () => ({ wall: -160, bg(x) { sky(x, '#f59e2c', 600, 330); x.drawImage(bots.merhaba, 30, 60, 230, 230); },
+    g: G(at(balance(0), 600, 395, 0, 0, 0, 0, 1.45), place('ördek', 310, 318, 98, 0, 40), at(block('5', '#1e7bff'), 835, 344, 40, 0, 0, 0, 1.1), at(block('3', '#ff3151'), 938, 344, 40, 0, 0, 0, 1.1), hand('pinch', 1010, 780, 330, -.2, false, { sleeve: '#1fa84a', z: 90 })) }),
   beam: () => ({ wall: -160, bg(x) { sky(x, '#1b6fd0', 600, 380); floor(x, 690, '#e8c98a', '#b98f4e'); x.setLineDash([4, 34]); x.lineCap = 'round'; x.lineWidth = 16; x.strokeStyle = '#fff3a8'; x.beginPath(); x.moveTo(400, 520); x.quadraticCurveTo(600, 60, 850, 330); x.stroke(); x.setLineDash([]); const g = x.createRadialGradient(600, 285, 20, 600, 285, 260); g.addColorStop(0, '#fff6b8f0'); g.addColorStop(1, '#ffe27a00'); x.fillStyle = g; x.fillRect(0, 0, W, H); x.drawImage(bots.sevinc, 128, 335, 210, 210); },
     g: G(at(submarine('#ff5a3d'), 235, 520, 30, 0, .25, -.08, 1.75), at(submarine('#ffb81c'), 985, 330, 30, 0, Math.PI - .25, 0, 1.55), at(ring(92, 22, mat('#ffcb2e', { roughness: .2, clearcoat: 1, emissive: '#ffb000', emissiveIntensity: .4 })), 600, 285, 60, .1, .5), place('ördek', 985, 268, 52, 0, 30)) }),
   // Oyunun kendi çizimi: sağdaki resimde balon başka renkte.

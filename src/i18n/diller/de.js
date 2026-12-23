@@ -71,6 +71,7 @@ export default {
       circuit: 'Tippe auf ein Kabel, dreh es und lass die Lampe leuchten',
       differ: 'Tippe auf die Stelle, die anders ist',
       beam: 'Die linke Hälfte lenkt das linke U-Boot, die rechte das rechte',
+      scale: 'Zieh ein Gewicht auf die rechte Schale',
       simon: 'Tippe die Farben in derselben Reihenfolge an',
       rps: 'Tippe auf Stein, Papier oder Schere',
       beat: 'Tippe auf den Ring, wenn die Kugel ankommt',
@@ -101,6 +102,7 @@ export default {
     songs: { jingle: 'Jingle Bells', nese: 'Ode an die Freude', yildiz: 'Funkel, funkel, kleiner Stern', saints: 'When the Saints', elise: 'Für Elise', turk: 'Türkischer Marsch', cancan: 'Cancan', jacques: 'Bruder Jakob' },
     alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZÄÖÜ',
     versions: {
+      scale: { kolay: 'Leicht: ab 7 Jahren', gizli: 'Geheimes Gewicht', iki: 'Beide Schalen', zor: 'Schwer' },
       beam: { minik: 'Für Kleine: 4–5', kolay: 'Leicht: ab 6 Jahren', zor: 'Schwer', robot: 'Mit Roboter' },
       differ: { kolay: 'Leicht: 6–7 Jahre', orta: 'Mittel: ab 8 Jahren', zor: 'Schwer', ayna: 'Spiegel' },
       circuit: { kolay: 'Leicht: 6–8 Jahre', orta: 'Mittel: ab 9 Jahren', zor: 'Schwer', usta: 'Profi' },
@@ -342,6 +344,12 @@ export default {
       about: 'Das Meer ist dunkel, und die zwei U-Boote haben nur einen Lichtring. Schicke ihn hinüber, lenke ihn durch den Stern und fange ihn auf der anderen Seite. Mit jedem Fang wird das Meer heller, und Fische tauchen auf. Spiele zu zweit, allein mit beiden Händen oder mit dem Roboter. Niemand verliert, ihr seid ein Team.',
       steps: ['Wähle die Variante, die zu dir passt.', 'Ein Finger in der linken Bildhälfte lenkt das linke U-Boot, ein Finger in der rechten das rechte. Mit dem Roboter gehört dir nur das linke.', 'Der Ring startet von selbst. Die Punkte zeigen seinen Weg.', 'Bring das andere U-Boot ans Ende des Weges und fange den Ring. Es gibt sechzehn Pässe.'],
       tips: ['Bewege dich, bevor der Ring startet, damit die Punkte durch den Stern laufen.', 'Zu zweit steht einer links und einer rechts.', 'Trifft der Ring eine Qualle, geht er aus. Halte Abstand.', 'Auf der Tastatur lenken W und S links, die Pfeile hoch und runter rechts.'],
+    },
+    scale: {
+      name: 'Waage im Gleichgewicht', how: 'Lege Gewichte auf die Schale und mach beide Seiten gleich schwer',
+      about: 'Auf der linken Schale sitzt ein Spielzeug. Wähle die passenden Gewichte und lege sie auf die rechte Schale, bis die Waage gerade steht. Die Waage zeigt den Unterschied: Je größer er ist, desto schräger steht der Balken. Beim geheimen Gewicht findest du durch Wiegen heraus, wie schwer das Spielzeug ist. Bei beiden Schalen musst du auch neben das Spielzeug Gewichte legen.',
+      steps: ['Wähle die Variante, die zu dir passt.', 'Greife ein Gewicht mit den Fingern und öffne die Hand über der Schale. Ohne Kamera ziehst du es oder tippst erst auf das Gewicht und dann auf die Schale.', 'Schau auf das Zeichen in der Mitte: größer, kleiner oder gleich.', 'Sind beide Seiten gleich schwer, kommt das nächste Spielzeug. Es gibt acht.'],
+      tips: ['Rechne erst und lege dann: Wenige Züge geben mehr Punkte.', 'Zu schwer? Nimm ein Gewicht herunter und lege es aufs Tablett.', 'Ein Gewicht neben dem Spielzeug wirkt wie Minus: 9 = 6 + 3.', 'Kommst du nicht weiter, zeigt das Fragezeichen den Platz eines Gewichts, das kostet aber Punkte.'],
     },
     simon: {
       name: 'Farben merken', how: 'Wiederhol die Farben in der gleichen Reihenfolge',

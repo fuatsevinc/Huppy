@@ -73,6 +73,7 @@ export default {
       circuit: 'Kabloya dokun, dönsün; ampulü yak',
       differ: 'Farklı olan yere dokun',
       beam: 'Sol yarı soldaki denizaltıyı, sağ yarı sağdakini oynatır',
+      scale: 'Ağırlığı sürükle, sağ kefeye bırak',
       simon: 'Yanan renklere aynı sırayla dokun',
       rps: 'Taşa, kağıda ya da makasa dokun',
       beat: 'Top halkaya gelince halkaya dokun',
@@ -103,6 +104,7 @@ export default {
     songs: { jingle: 'Jingle Bells', nese: 'Neşeye övgü', yildiz: 'Küçük yıldız', saints: 'When the Saints', elise: 'Für Elise', turk: 'Türk Marşı', cancan: 'Kankan', jacques: 'Frère Jacques' },
     alphabet: 'ABCÇDEFGĞHIİJKLMNOÖPRSŞTUÜVYZ',
     versions: {
+      scale: { kolay: 'Kolay: 7 yaş üstü', gizli: 'Gizli ağırlık', iki: 'İki kefe', zor: 'Zor' },
       beam: { minik: 'Minik: 4–5 yaş', kolay: 'Kolay: 6 yaş üstü', zor: 'Zor', robot: 'Robotla' },
       differ: { kolay: 'Kolay: 6–7 yaş', orta: 'Orta: 8 yaş üstü', zor: 'Zor', ayna: 'Ayna' },
       circuit: { kolay: 'Kolay: 6–8 yaş', orta: 'Orta: 9 yaş üstü', zor: 'Zor', usta: 'Usta' },
@@ -344,6 +346,12 @@ export default {
       about: 'Deniz kapkaranlık ve iki denizaltının tek bir ışık halkası var. Halkayı birbirine yolla, yıldızdan geçir, karşıda yakala. Her yakalayışta deniz biraz daha aydınlanır ve balıklar ortaya çıkar. Yanındakiyle birlikte, tek başına iki elinle ya da robotla oynayabilirsin. Kaybeden yoktur, ikiniz aynı takımdasınız.',
       steps: ['Sana uygun sürümü seç.', 'Ekranın sol yarısında tuttuğun parmak soldaki denizaltıyı, sağ yarısındaki parmak sağdakini götürür. Robotla oynarken yalnızca soldaki senindir.', 'Halka kendiliğinden yola çıkar. Noktalar gideceği yolu gösterir.', 'Karşıdaki denizaltıyı yolun sonuna getir ve halkayı yakala. On altı pas var.'],
       tips: ['Yollamadan önce denizaltını oynat, noktalar yıldızdan geçsin.', 'İki kişi oynarken biri solda, biri sağda dursun.', 'Denizanasına çarpan halka söner, yolunu ondan uzak tut.', 'Klavyede soldaki için W ve S, sağdaki için yukarı ve aşağı oklar var.'],
+    },
+    scale: {
+      name: 'Terazi', how: 'Ağırlıkları kefeye koy, iki tarafı eşitle',
+      about: 'Sol kefede bir oyuncak var. Tepsideki ağırlıklardan doğru olanları seçip sağ kefeye koy, terazi dengeye gelsin. Terazi farkı gösterir: fark büyüdükçe kol daha çok yatar. Gizli ağırlıkta oyuncağın kaç geldiğini tartarak sen bulursun. İki kefeli sürümde oyuncağın yanına da ağırlık koyman gerekir.',
+      steps: ['Sana uygun sürümü seç.', 'Ağırlığı parmaklarınla tut, kefenin üstünde elini aç. Kamerasız oynarken sürükle ya da önce ağırlığa, sonra kefeye dokun.', 'Ortadaki işarete bak: büyük, küçük ya da eşit.', 'İki taraf eşit olunca sıradaki oyuncak gelir. Sekiz oyuncak var.'],
+      tips: ['Önce toplayıp düşün, sonra koy: az hamleyle çözmek daha çok puan verir.', 'Fazla geldiyse ağırlığı kefeden alıp tepsiye bırak.', 'İki kefede oyuncağın yanına konan ağırlık çıkarma gibi çalışır: 9 = 6 + 3.', 'Takılırsan soru işareti bir ağırlığın yerini gösterir, ama puanı azaltır.'],
     },
     simon: {
       name: 'Renk hafızası', how: 'Yanan renkleri aynı sırayla tekrarla',

@@ -97,6 +97,7 @@ export const PROPS = {
   küp: [() => at(G(box(104, 104, 104, 12, mat('#2f8bff')), at(box(82, 82, 4, 8, mat('#fff')), 0, 0, 54), at(text('B', 74, 0), 0, 2, 60), at(box(82, 82, 4, 8, mat('#ffcb2e')), 54, 0, 0, 0, Math.PI / 2), at(box(82, 82, 4, 8, mat('#ff5d7a')), 0, -54, 0, -Math.PI / 2)), 0, 0, 0, .42, -.55, 0)],
   gemi: [() => G(at(slab([[-74, 0], [74, 0], [48, 42], [-48, 42]], 34, 6, mat('#ff5a2a')), 0, 26, 0), at(slab([[-70, 0], [70, 0], [66, 9], [-66, 9]], 38, 4, mat('#fff')), 0, 26, 0), bar(V(-4, 24), V(-4, -72), 4.5, mat('#8a5a30')), at(slab([[0, 0], [0, 78], [56, 78]], 4, 3, mat('#fff')), 6, -64, 0), at(slab([[0, 0], [0, 60], [-44, 60]], 4, 3, mat('#3fc4ff')), -14, -48, 0), at(slab([[0, 0], [26, 8], [0, 16]], 3, 2, mat('#ffcb2e')), -2, -84, 0))],
   harf: [() => G(at(text('A', 150, 0), -8, 4, 40), at(ball(20, mat('#ffcb2e')), 52, 58, 90))],
+  terazi: [() => at(balance(.16, 1), 0, 4, 0, 0, 0, 0, .3)],
   ışık: [() => G(at(ring(66, 17, mat('#ffcb2e', { roughness: .2, clearcoat: 1, emissive: '#ffb000', emissiveIntensity: .35 })), 0, 0, 0, .1, .35), at(star(), 0, 2, 0, 0, 0, 0, .52))],
   fark: [() => at(magnifier('yıldız', '#ff3151'), -10, -12, 0, 0, 0, 0, .8)],
   devre: [() => G(at(bulb(), 0, -16, 10, 0, 0, 0, .92), tube([V(-18, 62, 0), V(-60, 70, 0), V(-74, 30, 0)], 7, mat('#ff3151')), tube([V(18, 62, 0), V(60, 70, 0), V(74, 30, 0)], 7, mat('#1f78ff')))],
@@ -108,6 +109,13 @@ export const PROPS = {
 export function prop(name, scale = 1.6) { const [make, opt = {}] = PROPS[name]; return render(G(make()), 200, 200, { scale, cx: 0, cy: 0, flat: true, ...opt }); }
 // Aynı nesneyi kapak sahnesine koyar; eğik çizilenler sahnede de eğik durur.
 export { ring };
+// Terazi: ortada ayak, iki yanda asılı kefe. a: kolun eğimi. load: kefeler dolu.
+export const block = (n, c) => G(at(box(70, 64, 56, 10, mat(c, { roughness: .25, clearcoat: 1 })), 0, 10, 0), at(ring(17, 6, mat('#d8d4ea', { metalness: .6, roughness: .3 })), 0, -36, 0), at(text(n, 52, 0), 0, 12, 32));
+export const balance = (a = 0, load = 0) => {
+  const y = mat('#ffcb2e', { roughness: .25, clearcoat: 1 }), w = mat('#8a4b2a', { roughness: .5 }), g = G(bar(V(0, -190, 0), V(0, 200, 0), 13, y), at(box(190, 34, 90, 12, w), 0, 215, 0), at(ball(24, mat('#ff3151')), 0, -190, 20), bar(V(-Math.cos(a) * 200, -190 - Math.sin(a) * 200, 0), V(Math.cos(a) * 200, -190 + Math.sin(a) * 200, 0), 11, y));
+  for (const s of [-1, 1]) { const X = s * Math.cos(a) * 200, Y = -190 + s * Math.sin(a) * 200, m = mat(s < 0 ? '#ff7f96' : '#5b9bff', { roughness: .3 }); g.add(...[-1, 1].map(k => bar(V(X, Y, 0), V(X + k * 92, Y + 190, 0), 3, mat('#5b5676'))), at(lathe([[0, 26], [60, 20], [98, 0], [92, -4], [56, 10], [0, 14]], m), X, Y + 195, 0, .25)); if (load) g.add(s < 0 ? at(ball(46, mat('#ff8a14')), X, Y + 142, 0) : at(block('5', '#1fa84a'), X, Y + 145, 0, 0, 0, 0, 1.15)); }
+  return g;
+};
 // Oyuncak denizaltı: burnu +x yönünde, üstünde saydam kubbe.
 export const submarine = c => { const m = mat(c, { roughness: .25, clearcoat: 1 }), y = mat('#ffcb2e', { roughness: .25 }), glass = mat('#aee6ff', { roughness: .1 }); return G(at(ball(1, m), 0, 24, 0, 0, 0, 0, [92, 50, 50]), at(ball(54, mat('#e6fbff', { transparent: true, opacity: .32, roughness: .03, clearcoat: 1, depthWrite: false })), 0, -36, 0), at(ring(52, 6, y), 0, -4, 0, Math.PI / 2), ...[-42, 4].map(X => G(at(ring(16, 5, y), X, 26, 48), at(ball(15, glass), X, 26, 44, 0, 0, 0, [1, 1, .4]))), at(ball(17, mat('#fff3a8', { emissive: '#ffd040', emissiveIntensity: .8 })), 88, 24, 0), at(box(26, 30, 26, 8, mat('#5b5676')), -92, 24, 0), ...[-1, 1].map(s => at(ball(1, y), -110, 24 + s * 26, 0, 0, 0, 0, [8, 26, 12]))); };
 // Büyüteç: içinde bir oyun resmi durur.
