@@ -4,7 +4,9 @@ const TAU = Math.PI * 2, GLOW = [[196, 110, 255], [70, 225, 255], [214, 255, 70]
 const NOTES = [0, 3, 5, 7, 10, 12, 15, 17, 19, 22, 24, 27, 29, 31].map(n => 110 * 2 ** (n / 12));
 
 export class Sound {
-  constructor() { const A = window.AudioContext || window.webkitAudioContext; this.ctx = new A(); this.bus = this.ctx.createGain(); this.bus.gain.value = .5; this.out = this.ctx.createDynamicsCompressor(); this.out.threshold.value = -10; this.out.ratio.value = 12; this.bus.connect(this.out); this.out.connect(this.ctx.destination); this.cache = {}; }
+  constructor() { const A = window.AudioContext || window.webkitAudioContext; this.ctx = new A(); this.bus = this.ctx.createGain(); this.bus.gain.value = .5; const press = this.ctx.createDynamicsCompressor(); press.threshold.value = -10; press.ratio.value = 12; this.bus.connect(press); this.out = this.limit(press); this.out.connect(this.ctx.destination); this.cache = {}; }
+  // Üst üste binen sesler cızırdamasın: 0,7'ye kadar olduğu gibi geçer, üstü yumuşakça 1'in altında kalır. Eğri -2 ile 2 arasını kapsar.
+  limit(from) { const half = this.ctx.createGain(), s = this.ctx.createWaveShaper(), n = 2049; half.gain.value = .5; s.curve = Float32Array.from({ length: n }, (_, i) => { const v = (i / (n - 1) * 2 - 1) * 2, a = Math.abs(v); return a < .7 ? v : Math.sign(v) * (.7 + .28 * Math.tanh((a - .7) / .28)); }); from.connect(half).connect(s); return s; }
   mute(on) { this.bus.gain.value = on ? 0 : .5; }
   // Ses askıdaysa (telefon araması, dokunuşsuz açılış) kısa süre açılmasını bekler; açılmazsa false döner.
   async awake() { if (this.ctx.state !== 'running') await Promise.race([this.ctx.resume().catch(() => {}), new Promise(r => setTimeout(r, 500))]); return this.ctx.state === 'running'; }
@@ -23,8 +25,8 @@ export class Sound {
     const c = this.ctx, q = name === 'pop' ? 1 : k; let t = c.currentTime;   // k: perde çarpanı
     for (const [a, b, d, type, noise] of F) {
       const env = v => { const g = c.createGain(); g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.001, t + d); g.connect(this.bus); return g; };
-      const o = c.createOscillator(); o.type = type; o.frequency.setValueAtTime(a * q, t); o.frequency.exponentialRampToValueAtTime(b * q, t + d); o.connect(env(type === 'square' ? .12 : .4)); o.start(t); o.stop(t + d);
-      if (noise) { if (!this.hiss) { this.hiss = c.createBuffer(1, c.sampleRate, c.sampleRate); const z = this.hiss.getChannelData(0); for (let i = 0; i < z.length; i++) z[i] = Math.random() * 2 - 1; } const s = c.createBufferSource(); s.buffer = this.hiss; s.connect(env(noise * .4)); s.start(t); s.stop(t + d); }
+      const o = c.createOscillator(); o.type = type; o.frequency.setValueAtTime(a * q, t); o.frequency.exponentialRampToValueAtTime(b * q, t + d); o.connect(env(type === 'square' ? .2 : .72)); o.start(t); o.stop(t + d);
+      if (noise) { if (!this.hiss) { this.hiss = c.createBuffer(1, c.sampleRate, c.sampleRate); const z = this.hiss.getChannelData(0); for (let i = 0; i < z.length; i++) z[i] = Math.random() * 2 - 1; } const s = c.createBufferSource(); s.buffer = this.hiss; s.connect(env(noise * .45)); s.start(t); s.stop(t + d); }
       t += d * .8;
     }
   }

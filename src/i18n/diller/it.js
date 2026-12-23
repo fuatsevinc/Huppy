@@ -50,6 +50,7 @@ export default {
     handShow: 'Mostra la mano alla fotocamera', handWait: 'Mostra la mano, il gioco ti aspetta', level: 'Livello {n}', missed: 'Mancato', series: '{n} di fila!',
     record: 'Nuovo record!', over: 'Partita finita', toStar: 'Ancora {p} per la stella {n}', allStars: 'Tutte e tre le stelle sono tue', longest: 'Serie più lunga: {n}',
     notes: ['Do', 'Re', 'Mi', 'Fa', 'Sol', 'La', 'Si'],
+    inks: { neon: 'Neon', gitar: 'Chitarra', davul: 'Batteria', keman: 'Violino', saz: 'Saz', flut: 'Flauto' },
     // Kamerasız oynarken gösterilen kısa anlatım
     touch: {
       catch: 'Tocca la frutta che cade, ma non la bomba',
@@ -225,7 +226,7 @@ export default {
     sketch: {
       name: 'Disegna la musica', how: 'Unisci due dita, disegna nell’aria e ascolta',
       about: 'Ogni linea che disegni nell’aria diventa musica. Unisci pollice e indice e dalla mano esce un tubo verde lucente. Una luce rosa attraversa lo schermo da sinistra a destra e fa suonare la linea dove la tocca: in alto acuto, in basso grave. La melodia gira senza fermarsi e ogni nuova linea si aggiunge.',
-      steps: ['Mostra la mano alla fotocamera. Sulla punta delle dita compaiono due quadratini.', 'Unisci pollice e indice e muovi la mano. Apri le dita per finire la linea.', 'Segui la luce rosa e ascolta il tuo disegno. Aggiungi altre linee.', 'Premi il pulsante per cancellare e ricominciare.'],
+      steps: ['Mostra la mano alla fotocamera. Sulla punta delle dita compaiono due quadratini.', 'Unisci pollice e indice e muovi la mano. Apri le dita per finire la linea.', 'Segui la luce rosa e ascolta il tuo disegno. Aggiungi altre linee.', 'Scegli lo strumento con i colori in alto: rosa chitarra, rosso batteria, blu violino, giallo saz, bianco flauto. Unisci le dita lì sopra o tocca lo schermo.', 'Premi il pulsante per cancellare e ricominciare.'],
       tips: ['Le note stanno sempre bene insieme, è difficile sbagliare.', 'Un tocco breve è una nota sola; una fila di punti fa un ritmo.', 'Una linea piatta è un suono lungo, una linea ondulata è una melodia.', 'Disegna un anello e sentirai due note insieme.', 'Scrivi il tuo nome, ascolta come suona e registra un video.'],
     },
     sax: {
