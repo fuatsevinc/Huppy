@@ -1757,3 +1757,12 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - **Fuat'ın sözü:** "Birde videolar kişinin resimler kısmına kayıt edilmeli nereye kayıt oluyor ise bulamıyorum videoları"
 - iPhone'da kaydetme düğmesi, içinde "Videoyu Kaydet" seçeneği olan paylaşma ekranını açacak. O ekranda WhatsApp da olduğu için büyük sorusunun arkasında kalacak.
+
+### 2026-12-24 | Claude (ses konuşması) | HUP-159 | Bitti, Fuat'ın iPhone denemesi ve onayı bekleniyor | Oyunlarda ses ve efektler | PR 92
+
+- **Deneme:** https://claude-project-thread-d2wk8t.huppio.pages.dev/tr/oyun/kaleci/
+- iPhone ve iPad'de kayıt mikrofonu açmaz, videoda yalnızca oyun sesi olur. Saati duran ses kendini yeniler.
+- 22 katmanlı efekt ve üç fon müziği, hepsi `src/engine/sfx.js` içinde kodla üretilir. Dışarıdan ses alınmadı.
+- **Yeni oyunlar için:** `this.say('ad')` yalnızca `sfx.js` içindeki efektleri kullansın (test denetler). Müzik `tuneOf` ile seçilir; ritim ya da ses dinlenen oyun `QUIET` listesine yazılır.
+- **Testler:** `npm test` 404, derleme, iki ses denemesi, sekiz oyunda video. Tarayıcı ve reklam testinin tamamını GitHub çalıştırıyor. Gerçek iPhone'da denenmedi, sesleri kulakla dinleyen olmadı.
+- **Rapor:** Bütün oyunlara dolgun efektler ve hafif fon müziği eklendi, iPhone'da video çekerken sesin kısılması düzeltildi, yayın Fuat'ın denemesini bekliyor.
