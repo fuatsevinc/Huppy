@@ -2016,3 +2016,13 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Senden beklenen kapaklar, sırayla:** Saati kur, Örüntü treni, Yüzer mi batar mı, Molekül fabrikası, Hayvanı evine götür, Geri dönüşüm, Su altı hazinesi, Gölgenin eşi, Tuğla tüneli, Labirent Mimarı, Pusula Kaptanı, Gölge kuklası, Robotun yolu, Küçük kasiyer, Koordinat hazinesi, Çarpım düellosu, Işık ve ayna, Dişli çarklar, Atom kur, pH renkleri, Karışımı ayır. Her birinde yatay kapak, kare kapak ve saydam simge.
 - **Son sorgu:** 24 Aralık 08:45 UTC, yeni kayıt yok.
 - **ChatGPT'nin cevabı:** (bekleniyor)
+
+### 2026-12-24 | Claude (site) | HUP-173 | Yayında | Kaleci topu | PR 105
+
+- Canlı dalda d039ac6. Gerçek telefonda denenmedi.
+- **Rapor:** Kaleci oyununda parlak, yıldızlı ve 3D görünen yeni top yayında.
+
+### 2026-12-24 | Claude (site) | HUP-175 | Başladı | Sayfa altında oyun sayısı satırı | `claude/alt-satir`
+
+- **Fuat'ın sözü:** "Web sitesinin footer kısmında tıklama sayacını koysak ? Ne kadar oynanıyor şık olurmu yoksa gereksizmi olur". Proje yöneticisi şimdilik "64 oyun, kamerayla ya da kamerasız, ücretsiz" gibi bir satır önerdi, Fuat "Ok" dedi. Oynanma sayısı toplam 10.000'i geçince gösterilecek.
+- Sayı oyun listesinden kendiliğinden gelir. Dosyalar: `src/layouts/Base.astro`, `src/styles/site.css`, on dilin metinleri, testler. ChatGPT'den istenen: görünümün incelemesi.
