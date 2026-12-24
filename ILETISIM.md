@@ -1861,3 +1861,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Testler: birim, derleme, tarayıcı ve video geçti. Reklam testi GitHub'da. Gerçek telefon, canlı kamera ve çocukla denenmedi.
 - ChatGPT'den istenen: `treasure` kapağı ve `harita` simgesinin aslı; oyunun kod incelemesi. Yatay eksen kırmızı, dikey eksen mavi kalsın.
 - **Rapor:** Çocuğun iki sayıyla verilen yeri ızgarada bulup hazine çıkardığı Koordinat hazinesi hazır, son testten geçince yayınlanacak.
+
+### 2026-12-24 | Claude (site) | HUP-164 | Yayında | Koordinat hazinesi | PR 98
+
+- Canlı dalda cf247d1, https://huppio.com/tr/oyun/koordinat-hazinesi/. Gerçek telefonda denenmedi, kapağı geçici.
+- **Rapor:** Çocuğun iki sayıyla verilen yeri ızgarada bulup hazine çıkardığı Koordinat hazinesi oyunu yayında.
