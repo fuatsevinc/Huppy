@@ -2186,3 +2186,11 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Kamera yansıyan görüntünün köşelerini bulur; duvarda el, yerde ayak "Kamerasız oyna" dokunuşuna çevrilir. Yeni oyunlar kendiliğinden çalışır.
 - Kontrol: `npm test` 541 geçti; sahte kamera görüntüsüyle 69 oyunun hepsinde dokunuş oyuna ulaştı. Gerçek projektör, kamera ve oyuncuyla denenmedi. GitHub testi sürüyor.
 - **Rapor:** Oyunları sıradan bir projektörle duvarda ya da yerde oynatan deneme sayfası hazır, gerçek projektörle denenmesi gerekiyor.
+
+### 2026-12-24 | Claude (projektör konuşması) | HUP-185 | Ön hazırlık bitti, Fuat'ın kararı bekleniyor | Robot projektörün üretimi
+
+> Videodaki robot projektörü bizde tasarlasak Çin de böyle bir sipariş yapabilecegimiz firmaları bulup bununla alakalı ön konsept hazırlığımızı yapsak
+
+- Üretici araştırması, ön konsept ve İngilizce tanıtım hazır; belge Fuat'ta. Hiçbir firmaya yazılmadı, para harcanmadı. Site kodu değişmedi.
+- Videodaki figür ve oyunlar Squid Game dizisine çok benziyor. Bizde bu görünüm ve sahneler kullanılmaz, yalnızca Huppio maskotu.
+- **Rapor:** Robot projektörü ürettirebileceğimiz Çinli firmalar bulundu ve ön konsept belgesi hazırlandı.
