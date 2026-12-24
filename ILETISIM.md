@@ -1825,3 +1825,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Testler: birim, derleme, tarayıcı ve video geçti. Reklam testi GitHub'da. Gerçek telefon, canlı kamera ve çocukla denenmedi.
 - ChatGPT'den istenen: `route` kapağı ve `rota` simgesinin aslı; oyunun kod incelemesi.
 - **Rapor:** Çocuğun komut dizerek robotu yıldıza götürdüğü ilk kodlama oyunu Robotun yolu hazır, son testten geçince yayınlanacak.
+
+### 2026-12-24 | Claude (site) | HUP-162 | Yayında | Robotun yolu | PR 96
+
+- Canlı dalda a8e0a77, https://huppio.com/tr/oyun/robotun-yolu/. Gerçek telefonda denenmedi, kapağı geçici.
+- **Rapor:** Çocuğun komut dizerek robotu yıldıza götürdüğü ilk kodlama oyunu Robotun yolu yayında.
