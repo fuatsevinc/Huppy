@@ -89,6 +89,9 @@ const text = (t, size, z, color = '#fff', line = '#1c1430') => { const m = new T
 
 // ad: [kuran işlev, çizim ayarı]
 // Harf küpü: ön, sağ ve üst yüzünde aynı harf. z ekseninde öne bakar, boyu 72.
+// At nalı mıknatıs, uçları aşağıda.
+export const horseshoe = (c = '#f0394a') => { const m = mat(c, { roughness: .22, clearcoat: 1 }), tip = mat('#eef2fa', { roughness: .2, metalness: .35, clearcoat: 1 }), arc = new THREE.Mesh(new THREE.TorusGeometry(36, 13, 24, 48, Math.PI), m), leg = (x, y, h, k) => at(new THREE.Mesh(new THREE.CylinderGeometry(13, 13, h, 32), k), x, y, 0); return G(at(arc, 0, -8, 0), leg(-36, 6, 28, m), leg(36, 6, 28, m), leg(-36, 31, 22, tip), leg(36, 31, 22, tip)); };
+export const iron = () => new THREE.Mesh(new THREE.CapsuleGeometry(3.6, 15, 6, 12), mat('#565e74', { roughness: .3, metalness: .5 }));
 // Deney tüpü: renkli sıvı, üstünde saydam boş cam ve ağız halkası.
 export const vial = c => {
   const pts = [[0, 74]]; for (let i = 0; i <= 10; i++) { const a = i / 10 * Math.PI / 2; pts.push([Math.sin(a) * 24, 50 + Math.cos(a) * 24]); } const turn = p => new THREE.LatheGeometry(p.map(([x, y]) => new THREE.Vector2(x, -y)), 48);
@@ -162,6 +165,8 @@ export const PROPS = {
   hazine: [() => at(G(at(G(SEA_ART['s-sandık']()), -4, 14, 0, 0, 0, 0, .92), at(G(ANIMALS.balık()), 40, 52, 60, 0, 0, -.12, .42)), 0, 0)],
   // Ördek ve arkasındaki gölgesi.
   gölge: [() => G(at(G(PROPS.ördek[0]()), -16, 16, 40, 0, 0, 0, .8), at(dark(G(PROPS.ördek[0]())), 14, -14, -60, 0, 0, 0, .84))],
+  // At nalı mıknatıs ve ona gelen demir parçaları.
+  miknatis: [() => G(at(horseshoe(), 0, -12, 0, .1, -.2, .12, .95), ...[[-34, 62, .4], [-14, 70, 1.3], [18, 66, -.5], [40, 60, .9], [4, 54, .1]].map(([x, y, a]) => at(iron(), x, y, 10, 0, 0, a)))],
   // Üç renkli deney tüpü.
   tup: [() => G(at(vial('#f03e28'), -44, 4, 0, .1, .1, .22, .82), at(vial('#4cbf4a'), 0, 0, 10, .1, .1, 0, .9), at(vial('#6a3fc8'), 44, 4, 0, .1, .1, -.22, .82))],
   // Çekirdeği ve üç yörüngesi olan atom.

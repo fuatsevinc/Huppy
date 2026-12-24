@@ -96,6 +96,7 @@ export default {
       gears: 'Tippe auf die Löcher, setz Zahnräder ein und dreh das goldene Rad in Pfeilrichtung',
       atom: 'Tippe auf die Kugeln, füge Teilchen hinzu und bau das Atom auf der Karte',
       acid: 'Tippe nacheinander auf zwei Röhrchen, sie tauschen die Plätze: von sauer nach basisch',
+      split: 'Schau dir das Gemisch an und tippe auf das passende Werkzeug',
       simon: 'Tippe die Farben in derselben Reihenfolge an',
       rps: 'Tippe auf Stein, Papier oder Schere',
       beat: 'Tippe auf den Ring, wenn die Kugel ankommt',
@@ -125,7 +126,7 @@ export default {
     xrayParts: ['Daumen', 'Zeigefinger', 'Mittelfinger', 'Ringfinger', 'Kleiner Finger', 'Handgelenk', 'Handfläche'], xrayOnly: 'Nur das soll im Fenster sein: {part}', xrayHa: 'Ha ha ha!', xrayNote: 'Das ist eine Zeichnung, kein echtes Röntgenbild',
     xrayTasks: { el: 'Bring eine ganze Hand ins Fenster', kafa: 'Bring einen Kopf ins Fenster', gozler: 'Nur die Augen ins Fenster, der Mund bleibt draußen', disler: 'Nur die Zähne ins Fenster, die Augen bleiben draußen', agiz: 'Mach im Fenster den Mund ganz weit auf', elkafa: 'Ein Kopf und eine Hand in dasselbe Fenster', kafalar: 'Zwei Köpfe in ein Fenster', gulus: 'Alle machen im Fenster den Mund weit auf' },
     xrayFacts: ['Deine Hand hat 27 Knochen.', 'Dein Daumen hat 2 Knochen, jeder andere Finger hat 3.', 'In deinem Handgelenk sind 8 kleine Knochen.', 'In deiner Handfläche sind 5 lange Knochen.', 'Mehr als die Hälfte deiner Knochen sind in Händen und Füßen.', 'Babys haben mehr Knochen als Erwachsene. Beim Wachsen verbinden sich manche.', 'Dein kleinster Knochen ist im Ohr.'],
-    minutes: '{n} Min.', elements: ['Wasserstoff', 'Helium', 'Lithium', 'Beryllium', 'Bor', 'Kohlenstoff', 'Stickstoff', 'Sauerstoff', 'Fluor', 'Neon', 'Natrium', 'Magnesium'], particles: ['Proton', 'Neutron', 'Elektron'], liquids: ['Magensäure', 'Zitronensaft', 'Essig', 'Orangensaft', 'Tomatensaft', 'Kaffee', 'Milch', 'Reines Wasser', 'Meerwasser', 'Seifenwasser', 'Ammoniakwasser', 'Kalkwasser'], acidic: 'sauer', basic: 'basisch', molecules: ['Wasserstoff', 'Sauerstoff', 'Stickstoff', 'Wasser', 'Kohlenstoffdioxid', 'Ammoniak', 'Methan', 'Wasserstoffperoxid', 'Ethin (Acetylen)', 'Ethen', 'Ethan', 'Harnstoff', 'Kohlensäure', 'Essigsäure', 'Propan'], floats: 'Schwimmt', sinks: 'Sinkt', goal: 'Tor!', hit: 'Getroffen!', jump: 'Spring', duck: 'Duck dich', goRight: 'Nach rechts', goLeft: 'Nach links', punch: 'Schlag', kick: 'Tritt',
+    minutes: '{n} Min.', elements: ['Wasserstoff', 'Helium', 'Lithium', 'Beryllium', 'Bor', 'Kohlenstoff', 'Stickstoff', 'Sauerstoff', 'Fluor', 'Neon', 'Natrium', 'Magnesium'], particles: ['Proton', 'Neutron', 'Elektron'], liquids: ['Magensäure', 'Zitronensaft', 'Essig', 'Orangensaft', 'Tomatensaft', 'Kaffee', 'Milch', 'Reines Wasser', 'Meerwasser', 'Seifenwasser', 'Ammoniakwasser', 'Kalkwasser'], acidic: 'sauer', basic: 'basisch', stuff: ['Eisenspäne', 'Sand', 'Kies', 'Salz', 'Wasser', 'Öl'], splitTools: ['Magnet', 'Sieb', 'Filterpapier', 'Erhitzen', 'Scheidetrichter', 'Wasser dazu'], molecules: ['Wasserstoff', 'Sauerstoff', 'Stickstoff', 'Wasser', 'Kohlenstoffdioxid', 'Ammoniak', 'Methan', 'Wasserstoffperoxid', 'Ethin (Acetylen)', 'Ethen', 'Ethan', 'Harnstoff', 'Kohlensäure', 'Essigsäure', 'Propan'], floats: 'Schwimmt', sinks: 'Sinkt', goal: 'Tor!', hit: 'Getroffen!', jump: 'Spring', duck: 'Duck dich', goRight: 'Nach rechts', goLeft: 'Nach links', punch: 'Schlag', kick: 'Tritt',
     bins: { paper: 'Papier', plastic: 'Plastik', metal: 'Metall', pack: 'Verpackung', mix: 'Papier und Verpackung', glass: 'Glas', bio: 'Bio', rest: 'Restmüll' },
     pullCorner: 'Greif die rote Ecke und zieh, bis die Fläche stimmt', withAdult: 'Spiel mit einem Erwachsenen', makeArea: 'Mach die Fläche {n} Quadrate groß', area: 'Fläche {n}', edge: 'Umfang {n}', sameEdge: 'Gleicher Umfang, andere Fläche!',
     modes: 'Wie spielen wir?', version: 'Version: {name}', film: 'Spielen und filmen', filmEnd: 'Video beenden und teilen', bothHands: 'Zeig beide Hände und nimm das Instrument', otherHand: 'Zeig auch die andere Hand', tuneDone: 'Bravo, gern noch mal von vorn', perfect: 'Perfekt', good: 'Gut',
@@ -133,6 +134,7 @@ export default {
     compass: ['N', 'O', 'S', 'W'],
     alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZÄÖÜ',
     versions: {
+      split: { kolay: 'Ein Schritt: ab 9 Jahren', zor: 'Mehrere Schritte: ab 11 Jahren', usta: 'Profi: ab 13 Jahren' },
       acid: { kolay: 'Farben ansehen: ab 10 Jahren', zor: 'Stoffe kennen: ab 12 Jahren', usta: 'H⁺-Konzentration: ab 14' },
       atom: { kolay: 'Zahlen sichtbar: ab 11 Jahren', zor: 'Karte lesen: ab 13 Jahren', iyon: 'Ionen: ab 14 Jahren' },
       gears: { kolay: 'Ein Rad: ab 7 Jahren', zor: 'Zwei Räder: ab 10 Jahren', iki: 'Gemeinsam: 2 Spieler' },
@@ -555,6 +557,12 @@ export default {
       about: 'Zitrone schmeckt sauer, weil sie eine Säure enthält. Seifenwasser ist glitschig, weil es basisch ist. Der Indikator in den Röhrchen wird in Säure rot, in reinem Wasser grün und in einer Base violett. Sortiere die Röhrchen von ganz sauer bis ganz basisch.',
       steps: ['Wähle die Variante: Farben ansehen, Stoffe am Namen erkennen oder die H⁺-Konzentration lesen.', 'Halte den Finger kurz über ein Röhrchen, dann ist es ausgewählt. Halte ihn danach über ein zweites, und sie tauschen die Plätze. Ohne Kamera genügt ein Tippen.', 'Die sauerste Flüssigkeit steht am Anfang, die basischste am Ende. Die Farbskala zeigt die Reihenfolge.', 'Stimmt die Reihenfolge, erscheinen die pH-Werte. Es gibt acht Regale.'],
       tips: ['Rot und Orange sind sauer, Grün ist neutral, Blau und Violett sind basisch.', 'Helfen dir die Namen nicht, nimm den violetten Tropfen: Die Farben erscheinen, aber ein Stern geht weg.', 'Bei der Konzentration ist 10⁻² größer als 10⁻⁵, also saurer.', 'Das ist nur ein Spiel. Echte Putzmittel niemals probieren, daran riechen oder mischen.'],
+    },
+    split: {
+      name: 'Gemische trennen', how: 'Wähle das richtige Werkzeug und trenne das Gemisch',
+      about: 'Sand und Eisenspäne sind vermischt, und das Salz ist im Wasser verschwunden. Mit Magnet, Sieb, Filterpapier und Hitze trennst du alles wieder. Jeder Stoff hat seine Eigenschaft: Eisen wird vom Magneten angezogen, Kies passt nicht durch das Sieb, Salz löst sich in Wasser. Findest du die richtige Eigenschaft, ist das Gemisch getrennt.',
+      steps: ['Wähle die Variante: Gemische mit einem Schritt, mit mehreren Schritten oder Profi.', 'Schau auf die Liste: Welche Stoffe sind im Becher?', 'Halte den Finger kurz über ein Werkzeug, dann legt es los. Ohne Kamera genügt ein Tippen.', 'Ist jeder Stoff in seinem Glas, hast du es geschafft. Es gibt acht Gemische.'],
+      tips: ['Filterpapier hält Sand zurück, aber kein in Wasser gelöstes Salz. Lass für das Salz das Wasser verdampfen.', 'Öl schwimmt auf Wasser, der Scheidetrichter trennt die beiden.', 'Um trockenen Sand und Salz zu trennen, gib zuerst Wasser dazu.', 'Das ist nur ein Spiel. Versuche mit Hitze machst du nur zusammen mit Erwachsenen.'],
     },
     simon: {
       name: 'Farben merken', how: 'Wiederhol die Farben in der gleichen Reihenfolge',

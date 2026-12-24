@@ -31,6 +31,7 @@ export const scenes = {
   sling:  ['#ffa45c','#a8321a','topbot1 yildiz robot-sevinc'],
   brick:  ['#7a4df0','#1c1046',''],
   sketch: ['#6a2bd0','#180833',''],
+  split: ['#3fb49c','#0f4f48',''],
   acid: ['#5b93dc','#1d3f7c',''],
   atom: ['#5a40cc','#1a1050',''],
   gears: ['#17968a','#0a3f48',''],
@@ -372,6 +373,13 @@ export function paint(ctx, id, time, target) {
       if(X>0){ run('#ffd9fb',4,max(12,X-11),Math.min(86,X)); line('#ff2fe650',4,X,0,X,100); line('#ff4fe9',1.3,X,0,X,100); if(X>12&&X<86){ oval('#ff18e060',X,at(X),10); oval('#ff18e0',X,at(X),6.5); oval('#fff',X,at(X),2.2); note(X+5,at(X)-13-3*beat,'#ffeb59'); } }
       else { oval('#c8ff3c',end,at(end),3.4); oval('#fff',end,at(end),1.4); }
       break;
+    }
+    case 'split': {
+      // Mıknatıs iner, kumdaki demirler ona gelir, birlikte yükselir.
+      const d=t<.35?t/.35:t<.5?1:t<.85?1-(t-.5)/.35:0, X=50, Y=6+d*16, on=t>.4&&t<.97, r=n=>{ const v=sin(n*127.1)*43758.5; return v-Math.floor(v); };
+      for(let i=0;i<70;i++) { x.fillStyle=i%3?'#e3b464':'#c9953f'; x.beginPath(); x.arc(14+r(i)*72,70-r(i+99)*13,2.6,0,tau); x.fill(); }
+      for(let i=0;i<12;i++) { const a=on?X+(i%2?1:-1)*(8+r(i)*8):18+r(i)*64, b=on?Y+29+r(i+7)*7:62+r(i+7)*8, g=r(i+3)*3; line('#3a4154',2.4,a-Math.cos(g)*3,b-sin(g)*3,a+Math.cos(g)*3,b+sin(g)*3); }
+      x.lineCap='butt'; x.strokeStyle='#1c1430'; x.lineWidth=10; x.beginPath(); x.moveTo(X-12,Y+28); x.lineTo(X-12,Y+10); x.arc(X,Y+10,12,Math.PI,0); x.lineTo(X+12,Y+28); x.stroke(); x.strokeStyle='#f0394a'; x.lineWidth=7.4; x.beginPath(); x.moveTo(X-12,Y+20); x.lineTo(X-12,Y+10); x.arc(X,Y+10,12,Math.PI,0); x.lineTo(X+12,Y+20); x.stroke(); x.strokeStyle='#eef2fa'; x.beginPath(); x.moveTo(X-12,Y+20); x.lineTo(X-12,Y+27); x.moveTo(X+12,Y+20); x.lineTo(X+12,Y+27); x.stroke(); break;
     }
     case 'acid': {
       // Ortadaki iki tüp yer değiştirir, renkler sıraya girer.

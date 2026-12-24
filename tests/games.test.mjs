@@ -17,6 +17,7 @@ import { drawFront } from '../src/engine/hand.js';
 import { apart, newCount } from '../src/engine/count.js';
 import { jellyAt, makeThrow, path, RULES as BEAM, THROWS } from '../src/engine/beam.js';
 import { flow, wrong } from '../src/engine/circuit.js';
+import { RULES as SPLITS, STUFF, TOOLS, act as splitAct, helps as splitHelps, steps as splitSteps } from '../src/engine/split.js';
 import { LIQUIDS, RULES as ACIDS, fewestSwaps, inOrder, newShelf, tone } from '../src/engine/acid.js';
 import { MOST as ATOM_MOST, RULES as ATOM_RULES, SYMBOLS as ATOM_SYMBOLS, charge as chargeText, need as atomNeed, shellOf } from '../src/engine/atom.js';
 import { RULES as GEARS, NEAR as GEAR_NEAR, answers as gearAnswers, machine as gearMachine, newLevel as newMachine, works as gearsWork } from '../src/engine/gears.js';
@@ -1842,4 +1843,35 @@ test('pH renkleri: kamerada geçmek seçmez, durmak bir kez seçer; kaybolan el 
 
 test('pH renkleri: tüpler ekrana sığar, birbirine ve düğmelere binmez', () => {
   for (const [W, H] of [[1280, 720], [1280, 640], [1280, 590], [960, 720], [640, 1280], [720, 1280], [640, 960], [720, 960]]) for (const n of [3, 5, 7]) { const g = new Game('acid', W, H, null, { touch: true, mode: 'zor' }); g.wait = 0; g.update(1 / 60, []); Object.assign(g.acid_, { ph: LIQUIDS.slice(0, n), slide: Array(n).fill(0) }); const P = g.acidPlace(), S = g.acidSpots(), m = `${W}x${H} ${n}`; assert.equal(S.length, n + 1); for (const a of S) { assert.ok(a.x - a.w / 2 >= 0 && a.x + a.w / 2 <= W && a.y - a.h / 2 > 0 && a.y + a.h / 2 < H * .88, `${m} ${a.id}`); assert.ok(Math.min(a.w, a.h) > g.U * .083, `${m} ${a.id} ${Math.min(a.w, a.h) / g.U}`); for (const b of S) if (a !== b) assert.ok(Math.abs(a.x - b.x) >= (a.w + b.w) / 2 || Math.abs(a.y - b.y) >= (a.h + b.h) / 2, `${m} ${a.id} ${b.id}`); } if (W > H) assert.ok(S[0].y - S[0].h / 2 > H * .3, m); else assert.ok(P.bar.x + P.bar.w < S[0].x - S[0].w / 2, m); }
+});
+
+// --- Karışımı ayır ---
+const splitter = (mode, W = 1280, H = 720) => { const g = new Game('split', W, H, null, { touch: true, mode }), t = new Touch(), step = (n = 1) => { for (let i = 0; i < n && !g.over; i++) g.update(1 / 60, t.hands(g, 1 / 60)); }; g.wait = 0; step(2); return { g, t, step }; };
+const useTool = (s, id) => { const b = s.g.splitSpots().find(b => b.id === id); tap(s, b.x, b.y); s.step(1); };
+
+test('karışımı ayır: araçlar gerçek yöntemler gibi davranır', () => {
+  assert.equal(splitAct('magnet', ['iron', 'sand']).out, 'iron'); assert.equal(splitAct('magnet', ['sand', 'salt']), null); assert.equal(splitAct('sieve', ['pebble', 'sand', 'water']).out, 'pebble'); assert.equal(splitAct('paper', ['sand', 'salt', 'water']).out, 'sand'); assert.equal(splitAct('paper', ['salt', 'water']), null); assert.equal(splitAct('paper', ['sand', 'iron', 'water']), null); assert.equal(splitAct('paper', ['sand', 'salt']), null); assert.equal(splitAct('heat', ['salt', 'water']).out, 'water'); assert.equal(splitAct('heat', ['oil', 'water']), null); assert.equal(splitAct('funnel', ['oil', 'water', 'salt']).out, 'oil'); assert.equal(splitAct('funnel', ['oil', 'water', 'sand']), null); assert.deepEqual(splitAct('pour', ['sand', 'salt']), { out: null, rest: ['sand', 'salt', 'water'] }); assert.equal(splitAct('pour', ['salt', 'water']), null);
+  assert.equal(splitSteps(['sand', 'salt'], 6), 3); assert.equal(splitSteps(['sand', 'salt'], 5), Infinity); assert.ok(!splitHelps('heat', ['sand', 'salt', 'water'], 5)); assert.ok(splitHelps('paper', ['sand', 'salt', 'water'], 5));
+});
+
+test('karışımı ayır: her karışım çözülür, kolay sürüm tek adımdır', () => {
+  for (const mode in SPLITS) { const R = SPLITS[mode]; assert.equal(R.maps.length, 8); for (const l of R.maps) for (const s of l) { const n = splitSteps(s, R.tools); assert.ok(s.every(k => STUFF.includes(k)) && n >= 1 && n < 9, s.join()); if (mode === 'kolay') assert.equal(n, 1); assert.ok(TOOLS.slice(0, R.tools).some(t => splitHelps(t, s, R.tools)) && TOOLS.slice(0, R.tools).some(t => !splitHelps(t, s, R.tools))); } }
+});
+
+test('karışımı ayır: yanlışsız oynayan tam puan alır, her madde kavanoza girer', () => {
+  for (const mode in SPLITS) for (const [W, H] of [[1280, 720], [640, 1280], [720, 960]]) { const s = splitter(mode, W, H), { g } = s, n = SPLITS[mode].tools; let k = 0; while (!g.over && k++ < 900) { const Q = g.split_; if (Q.phase === 'plan') useTool(s, TOOLS.slice(0, n).filter(t => splitHelps(t, Q.mix, n)).at(-1)); else s.step(8); if (Q.phase === 'won') assert.deepEqual([...Q.jars].sort(), [...Q.all].sort()); } assert.ok(g.over, mode); assert.equal(g.score, 24, mode); }
+});
+
+test('karışımı ayır: yanlış araç yıldız götürür, karışım bozulmaz, ipucu gelir', () => {
+  const s = splitter('zor'), { g } = s, Q = g.split_; assert.deepEqual(Q.mix.length, 2); useTool(s, 'magnet'); assert.equal(Q.wrong, 1); assert.equal(Q.phase, 'plan'); assert.equal(Q.mix.length, 2); assert.equal(g.splitStars(), 2); assert.equal(g.splitHint(), null); s.step(20); useTool(s, 'paper'); assert.equal(g.splitHint(), 'funnel'); s.step(20); useTool(s, 'sieve'); assert.equal(g.splitStars(), 1); const f = splitter('zor').g; f.split_.idle = 21; assert.equal(f.splitHint(), 'funnel');
+});
+
+test('karışımı ayır: kamerada geçmek çalıştırmaz, durmak bir kez çalıştırır; kaybolan el sayılmaz', () => {
+  const g = new Game('split', 1280, 720, null, { mode: 'zor' }), h = { hs: 90, l: [] }, pose = p => { h.l = Array.from({ length: 21 }, () => ({ x: p.x, y: p.y })); }, go = n => { for (let i = 0; i < n; i++) g.update(1 / 60, [h]); }, away = { x: 640, y: 200 }; pose(away); g.wait = 0; go(5); const Q = g.split_, S = g.splitSpots();
+  for (const b of S) { pose(b); go(8); } assert.equal(Q.wrong, 0); assert.equal(Q.phase, 'plan'); pose(away); go(40); h.lost = true; pose(S[0]); go(60); assert.equal(Q.wrong, 0); h.lost = false; go(45); assert.equal(Q.wrong, 1); go(200); assert.equal(Q.wrong, 1); assert.equal(g.turned(390, 844).split_, Q);
+});
+
+test('karışımı ayır: kap, liste, kavanozlar ve araçlar birbirine binmez', () => {
+  for (const mode in SPLITS) for (const [W, H] of [[1280, 720], [1280, 640], [1280, 590], [960, 720], [640, 1280], [720, 1280], [640, 960], [720, 960]]) { const g = new Game('split', W, H, null, { touch: true, mode }); g.wait = 0; g.update(1 / 60, []); const P = g.splitPlace(), S = g.splitSpots(), m = `${mode} ${W}x${H}`, L = P.list, pot = P.pot; assert.equal(S.length, SPLITS[mode].tools); assert.ok(pot.x - pot.w * .54 > L.x + L.w && pot.x + pot.w * .54 <= (W > H ? P.jars.x : W), `${m} kap`); assert.ok(pot.h > g.U * .26, `${m} ${pot.h / g.U}`); assert.ok(L.y + L.h * 5 < (W > H ? S[0].y - S[0].h / 2 : P.jars.y - P.jars.s / 2), `${m} liste`); if (W > H) assert.ok(P.jars.y - P.jars.s / 2 > H * .29, m); assert.ok(P.jars.y + P.jars.s / 2 < S[0].y - S[0].h / 2 && pot.y + pot.h / 2 < (W > H ? S[0].y - S[0].h / 2 : P.jars.y - P.jars.s / 2), `${m} kavanoz`);
+    for (const a of S) { assert.ok(a.x - a.w / 2 >= 0 && a.x + a.w / 2 <= W && a.y + a.h / 2 < H * .88, `${m} ${a.id}`); assert.ok(Math.min(a.w, a.h) > g.U * .13, `${m} ${a.id}`); for (const b of S) if (a !== b) assert.ok(Math.abs(a.x - b.x) >= (a.w + b.w) / 2 || Math.abs(a.y - b.y) >= (a.h + b.h) / 2, m); } }
 });

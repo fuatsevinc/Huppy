@@ -43,6 +43,7 @@ import './prism.js';
 import './gears.js';
 import './atom.js';
 import './acid.js';
+import './split.js';
 import './brick.js';
 import './sling.js';
 import './sketch.js';

@@ -96,6 +96,7 @@ export default {
       gears: 'Touche les trous pour poser des engrenages et fais tourner la roue dorée dans le sens de la flèche',
       atom: 'Touche les boules pour ajouter des particules et construis l’atome de la carte',
       acid: 'Touche deux tubes pour les échanger et range-les de l’acide au basique',
+      split: 'Regarde le mélange et touche l’outil qui le sépare',
       simon: 'Touche les couleurs dans le même ordre',
       rps: 'Touche pierre, feuille ou ciseaux',
       beat: 'Touche l’anneau quand la boule arrive',
@@ -125,7 +126,7 @@ export default {
     xrayParts: ['Pouce', 'Index', 'Majeur', 'Annulaire', 'Auriculaire', 'Poignet', 'Paume'], xrayOnly: 'Montre seulement ceci dans la fenêtre : {part}', xrayHa: 'Ha ha ha !', xrayNote: 'C’est un dessin, pas une vraie radio',
     xrayTasks: { el: 'Mets une main entière dans la fenêtre', kafa: 'Mets une tête dans la fenêtre', gozler: 'Montre seulement les yeux, la bouche reste dehors', disler: 'Montre seulement les dents, les yeux restent dehors', agiz: 'Ouvre grand la bouche dans la fenêtre', elkafa: 'Mets une tête et une main dans la même fenêtre', kafalar: 'Mettez deux têtes dans une seule fenêtre', gulus: 'Ouvrez tous grand la bouche dans une fenêtre' },
     xrayFacts: ['Ta main a 27 os.', 'Ton pouce a 2 os, chaque autre doigt en a 3.', 'Ton poignet a 8 petits os.', 'Ta paume a 5 os longs.', 'Plus de la moitié de tes os sont dans tes mains et tes pieds.', 'Les bébés ont plus d’os que les adultes. Certains se soudent en grandissant.', 'Ton plus petit os est dans ton oreille.'],
-    minutes: '{n} min', elements: ['Hydrogène', 'Hélium', 'Lithium', 'Béryllium', 'Bore', 'Carbone', 'Azote', 'Oxygène', 'Fluor', 'Néon', 'Sodium', 'Magnésium'], particles: ['proton', 'neutron', 'électron'], liquids: ['Acide de l’estomac', 'Jus de citron', 'Vinaigre', 'Jus d’orange', 'Jus de tomate', 'Café', 'Lait', 'Eau pure', 'Eau de mer', 'Eau savonneuse', 'Eau ammoniaquée', 'Eau de chaux'], acidic: 'acide', basic: 'basique', molecules: ['Dihydrogène', 'Dioxygène', 'Diazote', 'Eau', 'Dioxyde de carbone', 'Ammoniac', 'Méthane', 'Peroxyde d’hydrogène', 'Acétylène', 'Éthylène', 'Éthane', 'Urée', 'Acide carbonique', 'Acide acétique', 'Propane'], floats: 'Flotte', sinks: 'Coule', goal: 'But !', hit: 'Touché !', jump: 'Saute', duck: 'Baisse-toi', goRight: 'À droite', goLeft: 'À gauche', punch: 'Poing', kick: 'Pied',
+    minutes: '{n} min', elements: ['Hydrogène', 'Hélium', 'Lithium', 'Béryllium', 'Bore', 'Carbone', 'Azote', 'Oxygène', 'Fluor', 'Néon', 'Sodium', 'Magnésium'], particles: ['proton', 'neutron', 'électron'], liquids: ['Acide de l’estomac', 'Jus de citron', 'Vinaigre', 'Jus d’orange', 'Jus de tomate', 'Café', 'Lait', 'Eau pure', 'Eau de mer', 'Eau savonneuse', 'Eau ammoniaquée', 'Eau de chaux'], acidic: 'acide', basic: 'basique', stuff: ['Limaille de fer', 'Sable', 'Cailloux', 'Sel', 'Eau', 'Huile'], splitTools: ['Aimant', 'Tamis', 'Papier filtre', 'Chauffer', 'Ampoule à décanter', 'Ajouter de l’eau'], molecules: ['Dihydrogène', 'Dioxygène', 'Diazote', 'Eau', 'Dioxyde de carbone', 'Ammoniac', 'Méthane', 'Peroxyde d’hydrogène', 'Acétylène', 'Éthylène', 'Éthane', 'Urée', 'Acide carbonique', 'Acide acétique', 'Propane'], floats: 'Flotte', sinks: 'Coule', goal: 'But !', hit: 'Touché !', jump: 'Saute', duck: 'Baisse-toi', goRight: 'À droite', goLeft: 'À gauche', punch: 'Poing', kick: 'Pied',
     bins: { paper: 'Papier', plastic: 'Plastique', metal: 'Métal', pack: 'Emballages', mix: 'Papiers et emballages', glass: 'Verre', bio: 'Restes de repas', rest: 'Autres' },
     pullCorner: 'Attrape le coin rouge et tire pour trouver la bonne aire', withAdult: 'Joue avec un adulte', makeArea: 'Fais une aire de {n} carrés', area: 'Aire {n}', edge: 'Périmètre {n}', sameEdge: 'Même périmètre, aire différente !',
     modes: 'Comment veux-tu jouer ?', version: 'Version : {name}', film: 'Jouer et filmer', filmEnd: 'Terminer et partager', bothHands: 'Montre tes deux mains pour tenir l’instrument', otherHand: 'Montre aussi l’autre main', tuneDone: 'Bravo, tu peux recommencer', perfect: 'Parfait', good: 'Bien',
@@ -133,6 +134,7 @@ export default {
     compass: ['N', 'E', 'S', 'O'],
     alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
     versions: {
+      split: { kolay: 'Une étape : dès 9 ans', zor: 'Plusieurs étapes : dès 11 ans', usta: 'Expert : dès 13 ans' },
       acid: { kolay: 'Regarde la couleur : dès 10 ans', zor: 'Reconnais le liquide : dès 12 ans', usta: 'Concentration H⁺ : dès 14 ans' },
       atom: { kolay: 'Nombres affichés : dès 11 ans', zor: 'Lis la carte : dès 13 ans', iyon: 'Ions : dès 14 ans' },
       gears: { kolay: 'Une roue : dès 7 ans', zor: 'Deux roues : dès 10 ans', iki: 'Ensemble : 2 joueurs' },
@@ -555,6 +557,12 @@ export default {
       about: 'Le citron est aigre parce qu’il est acide. L’eau savonneuse glisse parce qu’elle est basique. Dans les tubes, l’indicateur devient rouge dans un acide, vert dans l’eau pure et violet dans une base. Range les tubes du plus acide au plus basique.',
       steps: ['Choisis la version : regarder la couleur, reconnaître le liquide par son nom ou lire la concentration en H⁺.', 'Garde le doigt un instant sur un tube pour le choisir. Garde-le ensuite sur un deuxième et ils échangent leur place. Sans caméra, il suffit de toucher.', 'Le liquide le plus acide va au début, le plus basique à la fin. L’échelle de couleurs montre l’ordre.', 'Quand l’ordre est juste, les valeurs de pH apparaissent. Il y a huit étagères.'],
       tips: ['Le rouge et l’orange sont acides, le vert est neutre, le bleu et le violet sont basiques.', 'Si les noms ne suffisent pas, prends la goutte violette : les couleurs apparaissent, mais tu perds une étoile.', 'Pour la concentration, 10⁻² est plus grand que 10⁻⁵, donc plus acide.', 'Ce n’est qu’un jeu. Ne goûte, ne sens et ne mélange jamais de vrais produits ménagers.'],
+    },
+    split: {
+      name: 'Sépare le mélange', how: 'Choisis le bon outil et sépare le mélange',
+      about: 'Le sable et la limaille de fer sont mélangés, et le sel a disparu dans l’eau. Avec un aimant, un tamis, du papier filtre et de la chaleur, sépare tout à nouveau. Chaque matière a sa propriété : le fer est attiré par l’aimant, les cailloux ne passent pas dans le tamis, le sel se dissout dans l’eau. Trouve la bonne propriété et le mélange est résolu.',
+      steps: ['Choisis la version : mélanges en une étape, en plusieurs étapes ou expert.', 'Regarde la liste : quelles matières sont dans le bécher ?', 'Garde le doigt un instant sur un outil et il se met au travail. Sans caméra, il suffit de toucher.', 'Quand chaque matière est dans son bocal, le mélange est résolu. Il y a huit mélanges.'],
+      tips: ['Le papier filtre retient le sable, mais pas le sel dissous dans l’eau. Pour le sel, fais évaporer l’eau.', 'L’huile flotte sur l’eau, l’ampoule à décanter sépare les deux.', 'Pour séparer du sable et du sel secs, ajoute d’abord de l’eau.', 'Ce n’est qu’un jeu. Ne fais des expériences avec la chaleur qu’avec un adulte.'],
     },
     simon: {
       name: 'Mémoire des couleurs', how: 'Répète les couleurs dans le même ordre',

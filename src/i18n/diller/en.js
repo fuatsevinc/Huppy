@@ -96,6 +96,7 @@ export default {
       gears: 'Tap the holes to add gears and turn the golden wheel the way the arrow points',
       atom: 'Tap the balls to add particles and build the atom on the card',
       acid: 'Tap two tubes to swap them and sort from acid to base',
+      split: 'Look at the mixture and tap the tool that separates it',
       simon: 'Tap the colors in the same order',
       rps: 'Tap rock, paper or scissors',
       beat: 'Tap the ring when the ball reaches it',
@@ -125,7 +126,7 @@ export default {
     xrayParts: ['Thumb', 'Index finger', 'Middle finger', 'Ring finger', 'Little finger', 'Wrist', 'Palm'], xrayOnly: 'Show only this in the window: {part}', xrayHa: 'Ha ha ha!', xrayNote: 'This is a drawing, not a real X-ray',
     xrayTasks: { el: 'Fit a whole hand in the window', kafa: 'Fit a head in the window', gozler: 'Show only the eyes, keep the mouth outside', disler: 'Show only the teeth, keep the eyes outside', agiz: 'Open your mouth wide inside the window', elkafa: 'Put a head and a hand in the same window', kafalar: 'Fit two heads in one window', gulus: 'Everyone, open your mouth wide in a window' },
     xrayFacts: ['Your hand has 27 bones.', 'Your thumb has 2 bones, every other finger has 3.', 'Your wrist has 8 small bones.', 'Your palm has 5 long bones.', 'More than half of your bones are in your hands and feet.', 'Babies have more bones than adults. Some join together as they grow.', 'Your smallest bone is inside your ear.'],
-    minutes: '{n} min', elements: ['Hydrogen', 'Helium', 'Lithium', 'Beryllium', 'Boron', 'Carbon', 'Nitrogen', 'Oxygen', 'Fluorine', 'Neon', 'Sodium', 'Magnesium'], particles: ['proton', 'neutron', 'electron'], liquids: ['Stomach acid', 'Lemon juice', 'Vinegar', 'Orange juice', 'Tomato juice', 'Coffee', 'Milk', 'Pure water', 'Sea water', 'Soapy water', 'Ammonia water', 'Limewater'], acidic: 'acid', basic: 'base', molecules: ['Hydrogen', 'Oxygen', 'Nitrogen', 'Water', 'Carbon dioxide', 'Ammonia', 'Methane', 'Hydrogen peroxide', 'Acetylene', 'Ethylene', 'Ethane', 'Urea', 'Carbonic acid', 'Acetic acid', 'Propane'], floats: 'Floats', sinks: 'Sinks', goal: 'Goal!', hit: 'You got hit!', jump: 'Jump', duck: 'Duck', goRight: 'Go right', goLeft: 'Go left', punch: 'Punch', kick: 'Kick',
+    minutes: '{n} min', elements: ['Hydrogen', 'Helium', 'Lithium', 'Beryllium', 'Boron', 'Carbon', 'Nitrogen', 'Oxygen', 'Fluorine', 'Neon', 'Sodium', 'Magnesium'], particles: ['proton', 'neutron', 'electron'], liquids: ['Stomach acid', 'Lemon juice', 'Vinegar', 'Orange juice', 'Tomato juice', 'Coffee', 'Milk', 'Pure water', 'Sea water', 'Soapy water', 'Ammonia water', 'Limewater'], acidic: 'acid', basic: 'base', stuff: ['Iron filings', 'Sand', 'Pebbles', 'Salt', 'Water', 'Oil'], splitTools: ['Magnet', 'Sieve', 'Filter paper', 'Heat', 'Separating funnel', 'Add water'], molecules: ['Hydrogen', 'Oxygen', 'Nitrogen', 'Water', 'Carbon dioxide', 'Ammonia', 'Methane', 'Hydrogen peroxide', 'Acetylene', 'Ethylene', 'Ethane', 'Urea', 'Carbonic acid', 'Acetic acid', 'Propane'], floats: 'Floats', sinks: 'Sinks', goal: 'Goal!', hit: 'You got hit!', jump: 'Jump', duck: 'Duck', goRight: 'Go right', goLeft: 'Go left', punch: 'Punch', kick: 'Kick',
     bins: { paper: 'Paper', plastic: 'Plastic', metal: 'Metal', pack: 'Packaging', mix: 'Paper and packaging', glass: 'Glass', bio: 'Food waste', rest: 'Other' },
     pullCorner: 'Grab the red corner and pull to find the right area', withAdult: 'Play with a grown-up', makeArea: 'Make the area {n} squares', area: 'Area {n}', edge: 'Perimeter {n}', sameEdge: 'Same perimeter, different area!',
     modes: 'How shall we play?', version: 'Version: {name}', film: 'Play and film it', filmEnd: 'Finish and share video', bothHands: 'Show both hands to hold the instrument', otherHand: 'Show your other hand too', tuneDone: 'Bravo, play it again if you like', perfect: 'Perfect', good: 'Good',
@@ -133,6 +134,7 @@ export default {
     compass: ['N', 'E', 'S', 'W'],
     alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
     versions: {
+      split: { kolay: 'One step: 9 and up', zor: 'A few steps: 11 and up', usta: 'Expert: 13 and up' },
       acid: { kolay: 'Look at the colour: 10 and up', zor: 'Know the liquid: 12 and up', usta: 'H⁺ concentration: 14 and up' },
       atom: { kolay: 'Numbers shown: 11 and up', zor: 'Read the card: 13 and up', iyon: 'Ions: 14 and up' },
       gears: { kolay: 'One wheel: 7 and up', zor: 'Two wheels: 10 and up', iki: 'Together: 2 players' },
@@ -555,6 +557,12 @@ export default {
       about: 'Lemon tastes sour because it is an acid. Soapy water feels slippery because it is a base. The indicator in the tubes turns red in acid, green in pure water and purple in a base. Sort the tubes from the most acidic to the most basic.',
       steps: ['Choose a version: look at the colour, know the liquid by name, or read the H⁺ concentration.', 'Hold your finger over a tube for a moment to pick it. Then hold it over a second tube and they swap places. Without a camera, just tap.', 'The most acidic liquid goes first and the most basic one last. The colour scale shows the order.', 'When the order is right, the pH numbers appear. There are eight shelves.'],
       tips: ['Red and orange are acids, green is neutral, blue and purple are bases.', 'If the names do not help, use the purple drop: the colours appear, but you lose a star.', 'For concentration, 10⁻² is bigger than 10⁻⁵, so it is more acidic.', 'This is only a game. Never taste, smell or mix real cleaning products.'],
+    },
+    split: {
+      name: 'Separate the Mixture', how: 'Pick the right tool and split the mixture into its parts',
+      about: 'Sand and iron filings are mixed up, and the salt has vanished into the water. Use a magnet, a sieve, filter paper and heat to get everything apart again. Every material has its own property: iron is pulled by a magnet, pebbles do not fit through a sieve, and salt dissolves in water. Find the right property and the mixture is solved.',
+      steps: ['Choose a version: one-step mixtures, mixtures with a few steps, or expert.', 'Look at the list: which materials are in the beaker?', 'Hold your finger over a tool for a moment and it goes to work. Without a camera, just tap.', 'When every material is in its own jar, the mixture is solved. There are eight mixtures.'],
+      tips: ['Filter paper holds back sand, but not salt dissolved in water. For the salt, let the water evaporate.', 'Oil floats on water, and the separating funnel splits the two.', 'To separate dry sand and salt, add water first.', 'This is only a game. Do heating experiments only with an adult.'],
     },
     simon: {
       name: 'Colour memory', how: 'Repeat the colours in the same order',
