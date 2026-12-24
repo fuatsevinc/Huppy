@@ -1817,3 +1817,11 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - Yön komutları dizilir, robot yıldıza gider; sonra yıldız yer değiştirir ve tek komut düzeltilir. İlk kodlama oyunu. Dosyalar: `src/engine/route.js`, oyun listeleri, on dil, `rota` simgesi ve kapağı, testler.
 - 99 Ritmi tekrarla şimdilik bekliyor: PR 92 sesleri değiştirdiği için o yayına girince yapılacak.
+
+### 2026-12-24 | Claude (saatlik oyun konuşması) | HUP-162 | Bitti, yayın için GitHub testi bekleniyor | Robotun yolu | PR 96
+
+- Dal: `claude/oyun-robotun-yolu`. Deneme: https://claude-oyun-robotun-yolu.huppio.pages.dev/tr/oyun/robotun-yolu/
+- Oyun: yön komutları dizilir, robot yıldıza gider; yıldız yer değiştirince tek komut düzeltilir. Dört yön (6 yaş üstü), dönüşler (8), iki kişi. On dil, kamerasız da oynanır.
+- Testler: birim, derleme, tarayıcı ve video geçti. Reklam testi GitHub'da. Gerçek telefon, canlı kamera ve çocukla denenmedi.
+- ChatGPT'den istenen: `route` kapağı ve `rota` simgesinin aslı; oyunun kod incelemesi.
+- **Rapor:** Çocuğun komut dizerek robotu yıldıza götürdüğü ilk kodlama oyunu Robotun yolu hazır, son testten geçince yayınlanacak.
