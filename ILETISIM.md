@@ -2167,3 +2167,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Yeni oyunlar için kural önerisi: basılacak yerler 1280 piksel genişlikte birbirinden en az 95 piksel uzakta olsun, bu yerde yaklaşık 9 cm eder.
 - Site kodu değişmedi, PR yok.
 - **Rapor:** Maskot biçimindeki oyun projektörünün 3B taslağı hazır, oyunlar yansıyan görüntüde "Kamerasız oyna" yolu üzerinden oynanacak.
+
+### 2026-12-24 | Claude (site) | HUP-181 | Yayında | Haritada bul | PR 113
+
+- Canlı dala alındı (d8bd72d). GitHub testi ve deneme yayını birleştirmeden önce yeşildi. Gerçek telefonda denenmedi, kapağı geçici.
+- **Rapor:** Haritada bul yayında: oyuncu adı yazan ülkeyi ya da şehri haritada gösteriyor.
