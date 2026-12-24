@@ -18,6 +18,7 @@ import { drawFront } from '../src/engine/hand.js';
 import { apart, newCount } from '../src/engine/count.js';
 import { jellyAt, makeThrow, path, RULES as BEAM, THROWS } from '../src/engine/beam.js';
 import { flow, wrong } from '../src/engine/circuit.js';
+import { newDig, DINOS as FOSSILS, RULES as DIG_RULES } from '../src/engine/dig.js';
 import { newCase, RULES as SLEUTH_RULES, solve as solveClue } from '../src/engine/sleuth.js';
 import { LANGS as LINGO_LANGS, pool as lingoPool, romaji, WORDS as LEXICON } from '../src/engine/lingo.js';
 import { alike, NAMES as ONSET, newSounds, PICS as SOUND_PICS, RULES as SOUND_RULES } from '../src/engine/onset.js';
@@ -2205,4 +2206,35 @@ test('dedektif odası: kamerada geçen ve kaybolan el seçmez, okta duran parmak
 
 test('dedektif odası: her ekranda eşyalar, kâğıtlar ve oklar ayrı durur', () => {
   for (const mode in SLEUTH_RULES) for (const [W, H] of [[1280, 720], [1280, 640], [1280, 590], [960, 720], [640, 1280], [720, 1280], [640, 960], [720, 960]]) { const g = new Game('sleuth', W, H, null, { touch: true, mode }); g.sleuthDeal(); const P = g.sleuthPlace(), m = `${mode} ${W}x${H}`; for (const phase of mode === 'iki' ? ['coz'] : ['ara', 'coz']) { g.sleuth_.phase = phase; const S = g.sleuthSpots(), all = [...S, ...(phase === 'coz' ? g.sleuth_.clues.map((_, i) => ({ ...P.cards.at(i), hw: P.cards.hw, hh: P.cards.hh })) : [])]; all.forEach((a, i) => { assert.ok(a.x - a.hw > 0 && a.x + a.hw < W, `${m} ${phase} yan ${i}`); assert.ok(a.y - a.hh > P.text.y + P.text.z * .55, `${m} yazı ${i}`); assert.ok(a.y + a.hh < H * .89, `${m} alt ${i}`); all.slice(i + 1).forEach(b => { assert.ok(Math.abs(a.x - b.x) >= a.hw + b.hw || Math.abs(a.y - b.y) >= a.hh + b.hh, `${m} ${phase} çakışma ${a.id} ${b.id}`); if (W === 1280 && H === 720 && a.id && b.id) assert.ok(Math.hypot(a.x - b.x, a.y - b.y) >= 95, `${m} ara ${a.id} ${b.id} ${Math.hypot(a.x - b.x, a.y - b.y)}`); }); }); for (const b of S) assert.ok(b.hh > g.U * .025 && b.hw > g.U * .038, `${m} küçük ${b.id} ${b.hw} ${b.hh}`); } }
+});
+
+// --- Dinozor kazısı ---
+const digging = (mode, W = 1280, H = 720) => { const g = new Game('dig', W, H, null, { touch: true, mode }), t = new Touch(), step = (n = 1) => { for (let i = 0; i < n && !g.over; i++) g.update(1 / 60, t.hands(g, 1 / 60)); }; g.wait = 0; step(40); return { g, t, step }; };
+// Kazı alanını soldan sağa, yukarıdan aşağıya basılı parmakla süpürür; until doğru olunca durur.
+const sweepAll = (s, until) => { const { site: S } = s.g.digPlace(), r = DIG_RULES[s.g.mode.id].brush * S.h; s.t.press(1, S.x - S.w * .45, S.y - S.h * .42); s.step(2); let side = 1; for (let y = S.y - S.h * .42; y < S.y + S.h * .46 && !until(); y += r * 1.3, side = -side) for (let k = 0; k <= 12 && !until(); k++) { s.t.move(1, S.x + side * S.w * .45 * (k / 6 - 1), y); s.step(1); } s.t.release(1); s.step(2); };
+const pickDino = (s, id) => { const b = s.g.digSpots().find(b => b.dino === id); assert.ok(b, id); tap(s, b.x, b.y); s.step(2); };
+
+test('dinozor kazısı: kartlar doğru dinozoru bir kez içerir, resimler ve on dilin adları hazırdır', async () => {
+  for (const mode in DIG_RULES) for (let i = 0; i < 300; i++) { const d = i % FOSSILS.length, c = newDig(mode, d), me = FOSSILS[d]; assert.equal(c.length, DIG_RULES[mode].cards); assert.equal(new Set(c).size, c.length); assert.ok(c.includes(me.id)); const like = c.filter(id => me.like.includes(id)).length; if (mode === 'kolay') assert.equal(like, 0); else assert.ok(like >= 1); }
+  const { existsSync } = await import('node:fs'); for (const k of GAMES.find(g => g.id === 'dig').art) assert.ok(existsSync(new URL(`../public/sprites/${k}.webp`, import.meta.url)), k); for (const f of FOSSILS) for (const l of f.like) assert.ok(FOSSILS.some(o => o.id === l && o !== f));
+  for (const l of ['tr', 'de', 'en', 'fr', 'es', 'it', 'nl', 'pt', 'vi', 'ja']) { const find = o => o?.digWords ? o : o && typeof o === 'object' ? Object.values(o).map(find).find(Boolean) : null, w = find({ ...(await import(`../src/i18n/diller/${l}.js`)) }); assert.equal(w.digWords.length, 4, l); assert.equal(new Set(w.digNames).size, FOSSILS.length, l); }
+});
+
+test('dinozor kazısı: toprağı süpürüp doğru bilen her ekranda tam puan alır', () => {
+  for (const [W, H] of [[1280, 720], [640, 1280], [720, 960]]) { const s = digging('kolay', W, H), { g } = s; let n = 0; const seen = new Set(); while (!g.over && n++ < 900) { const Q = g.dig_; seen.add(Q.me); if (Q.phase === 'kaz' && Q.t > .4 && Q.ask === 0) { assert.equal(g.digSpots().length, 0); sweepAll(s, () => Q.phase !== 'kaz'); assert.equal(Q.phase, 'sor', `${W}x${H} ${Q.dug}`); } else if (Q.phase === 'sor' && Q.t > 1) pickDino(s, Q.me); else s.step(10); } assert.ok(g.over); assert.equal(g.score, 15); assert.equal(seen.size, 5); }
+});
+
+test('dinozor kazısı: zor sürümde az kazan çok yıldız alır, yanlış kart yıldız düşürür', () => {
+  for (const [until, wrong, stars] of [[.2, 0, 3], [.5, 0, 2], [.9, 0, 1], [.2, 1, 2], [.2, 3, 1]]) { const s = digging('zor'), { g } = s, Q = g.dig_; s.step(30); sweepAll(s, () => Q.dug >= until); assert.equal(Q.phase, 'kaz'); for (let i = 0; i < wrong; i++) { pickDino(s, Q.cards.find(c => c !== Q.me && !Q.out.includes(c))); s.step(5); } assert.equal(g.digSpots().length, 4 - wrong); if (wrong > 1) assert.equal(Q.cards[g.digHint()], Q.me); pickDino(s, Q.me); assert.equal(Q.phase, 'won'); assert.equal(g.score, stars, `${until} ${wrong}`); s.step(60); assert.ok(Q.sand.every(v => v === 0)); }
+});
+
+test('dinozor kazısı: duran, kaybolan ve bir anda sıçrayan el toprak kaldırmaz', () => {
+  const g = new Game('dig', 1280, 720, null, { mode: 'zor' }), h = { hs: 90, l: [] }, pose = (x, y) => { h.l = Array.from({ length: 21 }, (_, i) => ({ x, y: y + (i === 0 ? 90 : 0) })); }, go = n => { for (let i = 0; i < n; i++) g.update(1 / 60, [h]); }; pose(20, 20); g.wait = 0; go(60); const Q = g.dig_, { site: S, card: c } = g.digPlace();
+  pose(S.x, S.y); go(30); assert.equal(Q.dug, 0); h.lost = true; pose(S.x + 60, S.y); go(5); assert.equal(Q.dug, 0); h.lost = false; go(3); pose(S.x + 120, S.y); go(3); assert.ok(Q.dug > .01); const d = Q.dug; go(60); assert.equal(Q.dug, d);
+  // Kartın üstünden geçmek seçmez, beklemek seçer; parmak çekilmeden ikinci kez seçilmez.
+  const w = Q.cards.findIndex(id => id !== Q.me), p = c.at(w); pose(p.x, p.y); go(8); pose(20, 20); go(40); assert.equal(Q.out.length, 0); pose(p.x, p.y); go(50); assert.deepEqual(Q.out, [Q.cards[w]]); go(100); assert.equal(Q.out.length, 1); const r = c.at(Q.cards.indexOf(Q.me)); pose(r.x, r.y); go(50); assert.equal(Q.phase, 'won'); assert.equal(g.turned(390, 844).dig_, Q);
+});
+
+test('dinozor kazısı: her ekranda kazı alanı ve kartlar ayrı durur', () => {
+  for (const mode in DIG_RULES) for (const [W, H] of [[1280, 720], [1280, 640], [1280, 590], [960, 720], [640, 1280], [720, 1280], [640, 960], [720, 960]]) { const g = new Game('dig', W, H, null, { touch: true, mode }); g.digDeal(); for (const ask of [0, 1]) { const P = g.digPlace(ask), n = DIG_RULES[mode].cards, m = `${mode} ${W}x${H} ${ask}`, all = [{ ...P.site, hw: P.site.w / 2, hh: P.site.h / 2 }, ...(ask ? Array.from({ length: n }, (_, i) => ({ ...P.card.at(i), hw: P.card.hw, hh: P.card.hh })) : [])]; all.forEach((a, i) => { assert.ok(a.x - a.hw > 0 && a.x + a.hw < W * .98, `${m} yan ${i}`); assert.ok(a.y - a.hh > P.text.y + P.text.z * .5, `${m} yazı ${i}`); assert.ok(a.y + a.hh < H * .89, `${m} alt ${i}`); if (i) assert.ok(a.hw > g.U * .09 && a.hh > g.U * .09, `${m} küçük ${a.hw} ${a.hh}`); all.slice(i + 1).forEach((b, j) => { assert.ok(Math.abs(a.x - b.x) >= a.hw + b.hw || Math.abs(a.y - b.y) >= a.hh + b.hh, `${m} çakışma ${i} ${j}`); if (W === 1280 && H === 720) assert.ok(Math.hypot(a.x - b.x, a.y - b.y) >= 95); }); }); } }
 });

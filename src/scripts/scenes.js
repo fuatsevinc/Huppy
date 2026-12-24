@@ -31,6 +31,7 @@ export const scenes = {
   sling:  ['#ffa45c','#a8321a','topbot1 yildiz robot-sevinc'],
   brick:  ['#7a4df0','#1c1046',''],
   sketch: ['#6a2bd0','#180833',''],
+  dig: ['#e59a4e','#8a4d1e','k-trex d-trex'],
   sleuth: ['#8d63d8','#3b2f7a','s-tac'],
   lingo: ['#5fdccb','#2f6fe0','elma h-ari'],
   onset: ['#ffb27a','#e0526b','top h-kopek balon0'],
@@ -382,6 +383,12 @@ export function paint(ctx, id, time, target) {
       if(X>0){ run('#ffd9fb',4,max(12,X-11),Math.min(86,X)); line('#ff2fe650',4,X,0,X,100); line('#ff4fe9',1.3,X,0,X,100); if(X>12&&X<86){ oval('#ff18e060',X,at(X),10); oval('#ff18e0',X,at(X),6.5); oval('#fff',X,at(X),2.2); note(X+5,at(X)-13-3*beat,'#ffeb59'); } }
       else { oval('#c8ff3c',end,at(end),3.4); oval('#fff',end,at(end),1.4); }
       break;
+    }
+    case 'dig': {
+      // Fırça gider gelir, kum açılır, kemikler görünür, sonra dinozor canlanır. Kısa döngüye sığmadığı için gerçek süreyle ilerler.
+      const t=time, u=t%4, k=Math.min(1,u/2.3), alive=u>2.7, Y=16+k*66, X=50+Math.sin(u*7)*32; x.beginPath(); x.roundRect(6,8,88,76,8); x.fillStyle='#7a4a28'; x.fill();
+      if(alive) draw('d-trex',50,46-Math.abs(Math.sin(t*6))*4,82); else { draw('k-trex',50,46,82); x.save(); x.beginPath(); x.roundRect(6,8,88,76,8); x.clip(); x.beginPath(); x.moveTo(0,100); for(let i=0;i<=10;i++) x.lineTo(i*10,Y+Math.sin(i*1.9)*4); x.lineTo(100,100); x.closePath(); x.fillStyle='#ecc07a'; x.fill(); x.strokeStyle='#b97f3a'; x.lineWidth=2; x.stroke(); x.restore(); if(k<1){ line('#e0483c',6,X+6,Y-19,X+2,Y-6); line('#ffd98a',11,X-3,Y,X+5,Y+1); } }
+      x.beginPath(); x.roundRect(6,8,88,76,8); x.strokeStyle='#ffdf9e'; x.lineWidth=3; x.stroke(); break;
     }
     case 'sleuth': {
       // Rakamlar döner, şifre tutunca çekmece açılır. Kısa döngüye sığmadığı için gerçek süreyle ilerler.
