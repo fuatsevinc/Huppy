@@ -97,6 +97,7 @@ export default {
       atom: 'Tap the balls to add particles and build the atom on the card',
       acid: 'Tap two tubes to swap them and sort from acid to base',
       split: 'Look at the mixture and tap the tool that separates it',
+      echo: 'When the robot is done, tap the drums in the same rhythm',
       simon: 'Tap the colors in the same order',
       rps: 'Tap rock, paper or scissors',
       beat: 'Tap the ring when the ball reaches it',
@@ -126,7 +127,7 @@ export default {
     xrayParts: ['Thumb', 'Index finger', 'Middle finger', 'Ring finger', 'Little finger', 'Wrist', 'Palm'], xrayOnly: 'Show only this in the window: {part}', xrayHa: 'Ha ha ha!', xrayNote: 'This is a drawing, not a real X-ray',
     xrayTasks: { el: 'Fit a whole hand in the window', kafa: 'Fit a head in the window', gozler: 'Show only the eyes, keep the mouth outside', disler: 'Show only the teeth, keep the eyes outside', agiz: 'Open your mouth wide inside the window', elkafa: 'Put a head and a hand in the same window', kafalar: 'Fit two heads in one window', gulus: 'Everyone, open your mouth wide in a window' },
     xrayFacts: ['Your hand has 27 bones.', 'Your thumb has 2 bones, every other finger has 3.', 'Your wrist has 8 small bones.', 'Your palm has 5 long bones.', 'More than half of your bones are in your hands and feet.', 'Babies have more bones than adults. Some join together as they grow.', 'Your smallest bone is inside your ear.'],
-    minutes: '{n} min', elements: ['Hydrogen', 'Helium', 'Lithium', 'Beryllium', 'Boron', 'Carbon', 'Nitrogen', 'Oxygen', 'Fluorine', 'Neon', 'Sodium', 'Magnesium'], particles: ['proton', 'neutron', 'electron'], liquids: ['Stomach acid', 'Lemon juice', 'Vinegar', 'Orange juice', 'Tomato juice', 'Coffee', 'Milk', 'Pure water', 'Sea water', 'Soapy water', 'Ammonia water', 'Limewater'], acidic: 'acid', basic: 'base', stuff: ['Iron filings', 'Sand', 'Pebbles', 'Salt', 'Water', 'Oil'], splitTools: ['Magnet', 'Sieve', 'Filter paper', 'Heat', 'Separating funnel', 'Add water'], molecules: ['Hydrogen', 'Oxygen', 'Nitrogen', 'Water', 'Carbon dioxide', 'Ammonia', 'Methane', 'Hydrogen peroxide', 'Acetylene', 'Ethylene', 'Ethane', 'Urea', 'Carbonic acid', 'Acetic acid', 'Propane'], floats: 'Floats', sinks: 'Sinks', goal: 'Goal!', hit: 'You got hit!', jump: 'Jump', duck: 'Duck', goRight: 'Go right', goLeft: 'Go left', punch: 'Punch', kick: 'Kick',
+    minutes: '{n} min', elements: ['Hydrogen', 'Helium', 'Lithium', 'Beryllium', 'Boron', 'Carbon', 'Nitrogen', 'Oxygen', 'Fluorine', 'Neon', 'Sodium', 'Magnesium'], particles: ['proton', 'neutron', 'electron'], liquids: ['Stomach acid', 'Lemon juice', 'Vinegar', 'Orange juice', 'Tomato juice', 'Coffee', 'Milk', 'Pure water', 'Sea water', 'Soapy water', 'Ammonia water', 'Limewater'], acidic: 'acid', basic: 'base', stuff: ['Iron filings', 'Sand', 'Pebbles', 'Salt', 'Water', 'Oil'], splitTools: ['Magnet', 'Sieve', 'Filter paper', 'Heat', 'Separating funnel', 'Add water'], echoWords: ['Listen!', 'Your turn!', 'Different drum, listen again', 'Right on the beat!', 'Right drums, mind the beat'], molecules: ['Hydrogen', 'Oxygen', 'Nitrogen', 'Water', 'Carbon dioxide', 'Ammonia', 'Methane', 'Hydrogen peroxide', 'Acetylene', 'Ethylene', 'Ethane', 'Urea', 'Carbonic acid', 'Acetic acid', 'Propane'], floats: 'Floats', sinks: 'Sinks', goal: 'Goal!', hit: 'You got hit!', jump: 'Jump', duck: 'Duck', goRight: 'Go right', goLeft: 'Go left', punch: 'Punch', kick: 'Kick',
     bins: { paper: 'Paper', plastic: 'Plastic', metal: 'Metal', pack: 'Packaging', mix: 'Paper and packaging', glass: 'Glass', bio: 'Food waste', rest: 'Other' },
     pullCorner: 'Grab the red corner and pull to find the right area', withAdult: 'Play with a grown-up', makeArea: 'Make the area {n} squares', area: 'Area {n}', edge: 'Perimeter {n}', sameEdge: 'Same perimeter, different area!',
     modes: 'How shall we play?', version: 'Version: {name}', film: 'Play and film it', filmEnd: 'Finish and share video', bothHands: 'Show both hands to hold the instrument', otherHand: 'Show your other hand too', tuneDone: 'Bravo, play it again if you like', perfect: 'Perfect', good: 'Good',
@@ -134,6 +135,7 @@ export default {
     compass: ['N', 'E', 'S', 'W'],
     alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
     versions: {
+      echo: { kolay: 'Two drums: 5 and up', zor: 'Three drums: 8 and up', usta: 'Play by ear: 10 and up' },
       split: { kolay: 'One step: 9 and up', zor: 'A few steps: 11 and up', usta: 'Expert: 13 and up' },
       acid: { kolay: 'Look at the colour: 10 and up', zor: 'Know the liquid: 12 and up', usta: 'H⁺ concentration: 14 and up' },
       atom: { kolay: 'Numbers shown: 11 and up', zor: 'Read the card: 13 and up', iyon: 'Ions: 14 and up' },
@@ -563,6 +565,12 @@ export default {
       about: 'Sand and iron filings are mixed up, and the salt has vanished into the water. Use a magnet, a sieve, filter paper and heat to get everything apart again. Every material has its own property: iron is pulled by a magnet, pebbles do not fit through a sieve, and salt dissolves in water. Find the right property and the mixture is solved.',
       steps: ['Choose a version: one-step mixtures, mixtures with a few steps, or expert.', 'Look at the list: which materials are in the beaker?', 'Hold your finger over a tool for a moment and it goes to work. Without a camera, just tap.', 'When every material is in its own jar, the mixture is solved. There are eight mixtures.'],
       tips: ['Filter paper holds back sand, but not salt dissolved in water. For the salt, let the water evaporate.', 'Oil floats on water, and the separating funnel splits the two.', 'To separate dry sand and salt, add water first.', 'This is only a game. Do heating experiments only with an adult.'],
+    },
+    echo: {
+      name: 'Repeat the Rhythm', how: 'Play the robot’s rhythm back on the drums',
+      about: 'The robot plays a short rhythm on the drums, then it is your turn. Hit the same drums in the same order and with the same gaps. The notes on the strip show the rhythm: notes close together come fast, notes far apart come slowly. The rhythm gets a little longer every round.',
+      steps: ['Choose a version: two drums, three drums, or playing by ear without seeing the notes.', 'Listen to the robot and watch which drums light up.', 'When it is your turn, strike down on the drums. Without a camera, just tap.', 'At the end, a green line on the strip marks a hit in time and an orange line a hit that was off. There are eight rhythms.'],
+      tips: ['Tap your foot while the robot plays.', 'You can play a little faster or slower. What counts is the gap between the hits.', 'Forgot the rhythm? Wait without hitting and the robot plays it again.', 'Use both hands in turn for quick hits.'],
     },
     simon: {
       name: 'Colour memory', how: 'Repeat the colours in the same order',

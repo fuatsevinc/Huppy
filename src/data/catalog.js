@@ -42,6 +42,7 @@ import '../engine/gears.js';
 import '../engine/atom.js';
 import '../engine/acid.js';
 import '../engine/split.js';
+import '../engine/echo.js';
 import '../engine/brick.js';
 import '../engine/sling.js';
 import '../engine/sketch.js';
@@ -92,6 +93,7 @@ const CONTENT = {
   row: { slug: 'uclu-sira', category: 'zihin', color: '#c2410c' },
   hockey: { slug: 'hava-hokeyi', category: 'hizli', color: '#0b5fa5' },
   color: { slug: 'boyama-kitabi', category: 'zihin', color: '#b4236f' },
+  echo: { slug: 'ritmi-tekrarla', category: 'muzik', color: '#c2388f' },
   split: { slug: 'karisimi-ayir', category: 'zihin', color: '#1f9a83' },
   acid: { slug: 'ph-renkleri', category: 'zihin', color: '#2f6fc4' },
   atom: { slug: 'atom-kur', category: 'zihin', color: '#4b35b8' },

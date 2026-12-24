@@ -97,6 +97,7 @@ export default {
       atom: 'Tippe auf die Kugeln, füge Teilchen hinzu und bau das Atom auf der Karte',
       acid: 'Tippe nacheinander auf zwei Röhrchen, sie tauschen die Plätze: von sauer nach basisch',
       split: 'Schau dir das Gemisch an und tippe auf das passende Werkzeug',
+      echo: 'Hör dem Roboter zu und tippe die Trommeln im gleichen Rhythmus',
       simon: 'Tippe die Farben in derselben Reihenfolge an',
       rps: 'Tippe auf Stein, Papier oder Schere',
       beat: 'Tippe auf den Ring, wenn die Kugel ankommt',
@@ -126,7 +127,7 @@ export default {
     xrayParts: ['Daumen', 'Zeigefinger', 'Mittelfinger', 'Ringfinger', 'Kleiner Finger', 'Handgelenk', 'Handfläche'], xrayOnly: 'Nur das soll im Fenster sein: {part}', xrayHa: 'Ha ha ha!', xrayNote: 'Das ist eine Zeichnung, kein echtes Röntgenbild',
     xrayTasks: { el: 'Bring eine ganze Hand ins Fenster', kafa: 'Bring einen Kopf ins Fenster', gozler: 'Nur die Augen ins Fenster, der Mund bleibt draußen', disler: 'Nur die Zähne ins Fenster, die Augen bleiben draußen', agiz: 'Mach im Fenster den Mund ganz weit auf', elkafa: 'Ein Kopf und eine Hand in dasselbe Fenster', kafalar: 'Zwei Köpfe in ein Fenster', gulus: 'Alle machen im Fenster den Mund weit auf' },
     xrayFacts: ['Deine Hand hat 27 Knochen.', 'Dein Daumen hat 2 Knochen, jeder andere Finger hat 3.', 'In deinem Handgelenk sind 8 kleine Knochen.', 'In deiner Handfläche sind 5 lange Knochen.', 'Mehr als die Hälfte deiner Knochen sind in Händen und Füßen.', 'Babys haben mehr Knochen als Erwachsene. Beim Wachsen verbinden sich manche.', 'Dein kleinster Knochen ist im Ohr.'],
-    minutes: '{n} Min.', elements: ['Wasserstoff', 'Helium', 'Lithium', 'Beryllium', 'Bor', 'Kohlenstoff', 'Stickstoff', 'Sauerstoff', 'Fluor', 'Neon', 'Natrium', 'Magnesium'], particles: ['Proton', 'Neutron', 'Elektron'], liquids: ['Magensäure', 'Zitronensaft', 'Essig', 'Orangensaft', 'Tomatensaft', 'Kaffee', 'Milch', 'Reines Wasser', 'Meerwasser', 'Seifenwasser', 'Ammoniakwasser', 'Kalkwasser'], acidic: 'sauer', basic: 'basisch', stuff: ['Eisenspäne', 'Sand', 'Kies', 'Salz', 'Wasser', 'Öl'], splitTools: ['Magnet', 'Sieb', 'Filterpapier', 'Erhitzen', 'Scheidetrichter', 'Wasser dazu'], molecules: ['Wasserstoff', 'Sauerstoff', 'Stickstoff', 'Wasser', 'Kohlenstoffdioxid', 'Ammoniak', 'Methan', 'Wasserstoffperoxid', 'Ethin (Acetylen)', 'Ethen', 'Ethan', 'Harnstoff', 'Kohlensäure', 'Essigsäure', 'Propan'], floats: 'Schwimmt', sinks: 'Sinkt', goal: 'Tor!', hit: 'Getroffen!', jump: 'Spring', duck: 'Duck dich', goRight: 'Nach rechts', goLeft: 'Nach links', punch: 'Schlag', kick: 'Tritt',
+    minutes: '{n} Min.', elements: ['Wasserstoff', 'Helium', 'Lithium', 'Beryllium', 'Bor', 'Kohlenstoff', 'Stickstoff', 'Sauerstoff', 'Fluor', 'Neon', 'Natrium', 'Magnesium'], particles: ['Proton', 'Neutron', 'Elektron'], liquids: ['Magensäure', 'Zitronensaft', 'Essig', 'Orangensaft', 'Tomatensaft', 'Kaffee', 'Milch', 'Reines Wasser', 'Meerwasser', 'Seifenwasser', 'Ammoniakwasser', 'Kalkwasser'], acidic: 'sauer', basic: 'basisch', stuff: ['Eisenspäne', 'Sand', 'Kies', 'Salz', 'Wasser', 'Öl'], splitTools: ['Magnet', 'Sieb', 'Filterpapier', 'Erhitzen', 'Scheidetrichter', 'Wasser dazu'], echoWords: ['Hör zu!', 'Du bist dran!', 'Andere Trommel, hör noch mal', 'Genau im Takt!', 'Trommeln richtig, achte auf den Takt'], molecules: ['Wasserstoff', 'Sauerstoff', 'Stickstoff', 'Wasser', 'Kohlenstoffdioxid', 'Ammoniak', 'Methan', 'Wasserstoffperoxid', 'Ethin (Acetylen)', 'Ethen', 'Ethan', 'Harnstoff', 'Kohlensäure', 'Essigsäure', 'Propan'], floats: 'Schwimmt', sinks: 'Sinkt', goal: 'Tor!', hit: 'Getroffen!', jump: 'Spring', duck: 'Duck dich', goRight: 'Nach rechts', goLeft: 'Nach links', punch: 'Schlag', kick: 'Tritt',
     bins: { paper: 'Papier', plastic: 'Plastik', metal: 'Metall', pack: 'Verpackung', mix: 'Papier und Verpackung', glass: 'Glas', bio: 'Bio', rest: 'Restmüll' },
     pullCorner: 'Greif die rote Ecke und zieh, bis die Fläche stimmt', withAdult: 'Spiel mit einem Erwachsenen', makeArea: 'Mach die Fläche {n} Quadrate groß', area: 'Fläche {n}', edge: 'Umfang {n}', sameEdge: 'Gleicher Umfang, andere Fläche!',
     modes: 'Wie spielen wir?', version: 'Version: {name}', film: 'Spielen und filmen', filmEnd: 'Video beenden und teilen', bothHands: 'Zeig beide Hände und nimm das Instrument', otherHand: 'Zeig auch die andere Hand', tuneDone: 'Bravo, gern noch mal von vorn', perfect: 'Perfekt', good: 'Gut',
@@ -134,6 +135,7 @@ export default {
     compass: ['N', 'O', 'S', 'W'],
     alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZÄÖÜ',
     versions: {
+      echo: { kolay: 'Zwei Trommeln: ab 5 Jahren', zor: 'Drei Trommeln: ab 8 Jahren', usta: 'Nach Gehör: ab 10 Jahren' },
       split: { kolay: 'Ein Schritt: ab 9 Jahren', zor: 'Mehrere Schritte: ab 11 Jahren', usta: 'Profi: ab 13 Jahren' },
       acid: { kolay: 'Farben ansehen: ab 10 Jahren', zor: 'Stoffe kennen: ab 12 Jahren', usta: 'H⁺-Konzentration: ab 14' },
       atom: { kolay: 'Zahlen sichtbar: ab 11 Jahren', zor: 'Karte lesen: ab 13 Jahren', iyon: 'Ionen: ab 14 Jahren' },
@@ -563,6 +565,12 @@ export default {
       about: 'Sand und Eisenspäne sind vermischt, und das Salz ist im Wasser verschwunden. Mit Magnet, Sieb, Filterpapier und Hitze trennst du alles wieder. Jeder Stoff hat seine Eigenschaft: Eisen wird vom Magneten angezogen, Kies passt nicht durch das Sieb, Salz löst sich in Wasser. Findest du die richtige Eigenschaft, ist das Gemisch getrennt.',
       steps: ['Wähle die Variante: Gemische mit einem Schritt, mit mehreren Schritten oder Profi.', 'Schau auf die Liste: Welche Stoffe sind im Becher?', 'Halte den Finger kurz über ein Werkzeug, dann legt es los. Ohne Kamera genügt ein Tippen.', 'Ist jeder Stoff in seinem Glas, hast du es geschafft. Es gibt acht Gemische.'],
       tips: ['Filterpapier hält Sand zurück, aber kein in Wasser gelöstes Salz. Lass für das Salz das Wasser verdampfen.', 'Öl schwimmt auf Wasser, der Scheidetrichter trennt die beiden.', 'Um trockenen Sand und Salz zu trennen, gib zuerst Wasser dazu.', 'Das ist nur ein Spiel. Versuche mit Hitze machst du nur zusammen mit Erwachsenen.'],
+    },
+    echo: {
+      name: 'Rhythmus nachspielen', how: 'Spiele den Rhythmus des Roboters auf den Trommeln nach',
+      about: 'Der Roboter spielt einen kurzen Rhythmus auf den Trommeln, dann bist du dran. Schlage dieselben Trommeln in derselben Reihenfolge und mit denselben Abständen. Die Noten auf dem Streifen zeigen den Rhythmus: Noten nah beieinander kommen schnell, weit auseinander langsam. Mit jeder Runde wird der Rhythmus etwas länger.',
+      steps: ['Wähle die Variante: zwei Trommeln, drei Trommeln oder nach Gehör ohne sichtbare Noten.', 'Hör dem Roboter zu und schau, welche Trommeln leuchten.', 'Wenn du dran bist, schlage von oben auf die Trommeln. Ohne Kamera genügt ein Tippen.', 'Am Ende zeigt ein grüner Strich einen Schlag im Takt, ein oranger einen Schlag daneben. Es gibt acht Rhythmen.'],
+      tips: ['Wippe mit dem Fuß mit, während der Roboter spielt.', 'Du darfst etwas schneller oder langsamer spielen. Wichtig ist der Abstand zwischen den Schlägen.', 'Rhythmus vergessen? Warte, ohne zu schlagen, dann spielt der Roboter noch einmal.', 'Schnelle Schläge spielst du abwechselnd mit beiden Händen.'],
     },
     simon: {
       name: 'Farben merken', how: 'Wiederhol die Farben in der gleichen Reihenfolge',
