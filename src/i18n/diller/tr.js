@@ -94,6 +94,7 @@ export default {
       cashier: 'Paralara dokunup tutarı tablaya koy, sonra yeşil düğmeyle müşteriye ver',
       treasure: 'İpucundaki noktaya dokun: ilk sayı sağa sola, ikinci sayı yukarı aşağı',
       tug: 'Çarpımın sonucunu taşıyan karta rakibinden önce dokun',
+      prism: 'Aynalara dokunup çevir, ışığı kristale ulaştır',
       simon: 'Yanan renklere aynı sırayla dokun',
       rps: 'Taşa, kağıda ya da makasa dokun',
       beat: 'Top halkaya gelince halkaya dokun',
@@ -131,6 +132,7 @@ export default {
     compass: ['K', 'D', 'G', 'B'],
     alphabet: 'ABCÇDEFGĞHIİJKLMNOÖPRSŞTUÜVYZ',
     versions: {
+      prism: { kolay: 'Tek ışık: 7 yaş üstü', zor: 'Bölünen ışık: 10 yaş üstü', iki: 'İki ışık: birlikte' },
       tug: { kolay: 'Kolay tablolar: 7 yaş üstü', zor: 'Zor tablolar: 9 yaş üstü', iki: 'İki kişi' },
       treasure: { kolay: 'Kum adası: 8 yaş üstü', zor: 'Dört bölge: 11 yaş üstü', iki: 'İki kişi: gizli hazine' },
       cashier: { kolay: 'Tam para: 6 yaş üstü', zor: 'Para üstü: 8 yaş üstü', iki: 'İki kişi' },
@@ -525,6 +527,12 @@ export default {
       about: 'Bu bir halat çekme yarışı, ama gücün kafanda. Çarpma sorusunun cevabını rakibinden önce bulursan halat sana doğru gelir. Dört adım çeken raundu alır, öbürü çamura düşer. Robota karşı ya da bir arkadaşınla yarışabilirsin.',
       steps: ['Sürümü seç: kolay tablolar, zor tablolar ya da iki kişi.', 'Yukarıdaki çarpma sorusuna bak ve sonucu bul.', 'Parmağını doğru kartın üstünde kısa süre tut. Kamerasız oynarken dokunman yeter.', 'Üç raunt oynanır. İki kişi oynarken soldaki kartlar bir oyuncunun, sağdakiler öbürünündür.'],
       tips: ['Yanlış karta dokunursan kısa süre beklersin, acele etme.', 'Bilemediğin çarpım biraz sonra yeniden gelir.', 'Robot da bazen yanılır, üstünde soru işareti çıkar.', 'İki kişi klavyeyle de oynar: soldaki oyuncu 1, 2, 3, sağdaki 4, 5, 6 tuşlarını kullanır.'],
+    },
+    prism: {
+      name: 'Işık ve ayna', how: 'Aynaları çevir, ışık kristale ulaşsın',
+      about: 'Karanlık mağarada bir fener yanıyor. Işık düz gider, aynaya çarpınca döner. Aynaları doğru yöne çevirirsen ışık kristale ulaşır ve kristal parlar. Ne kadar az çevirirsen o kadar çok yıldız kalır.',
+      steps: ['Sürümü seç: tek ışık, bölünen ışık ya da birlikte oynanan iki ışık.', 'Fenerden çıkan ışığı gözünle izle: hangi aynaya çarpıyor, oradan nereye gidiyor?', 'Parmağını bir aynanın üstünde kısa süre tut, ayna döner. Kamerasız oynarken dokunman yeter.', 'Bütün kristaller yanınca harita biter. Sekiz harita var.'],
+      tips: ['Kaya ışığı durdurur, etrafından dolaştırman gerekir.', 'Pembe cam ayna ışığı ikiye böler: bir kısmı düz geçer, bir kısmı döner.', 'İki ışıkta her kristal kendi rengini ister. Biriniz sarıyı, biriniz maviyi izleyin.', 'Takılırsan biraz bekle, çevirmen gereken bir ayna parlar.'],
     },
     simon: {
       name: 'Renk hafızası', how: 'Yanan renkleri aynı sırayla tekrarla',

@@ -31,6 +31,7 @@ export const scenes = {
   sling:  ['#ffa45c','#a8321a','topbot1 yildiz robot-sevinc'],
   brick:  ['#7a4df0','#1c1046',''],
   sketch: ['#6a2bd0','#180833',''],
+  prism: ['#4a38a8','#120c33',''],
   tug: ['#4fbdf2','#1c7a3a','ordek robot-merhaba'],
   treasure: ['#18a7d8','#0b5c96','s-sandik'],
   cashier: ['#0ea39b','#075e63','h-ayi roket'],
@@ -368,6 +369,13 @@ export function paint(ctx, id, time, target) {
       if(X>0){ run('#ffd9fb',4,max(12,X-11),Math.min(86,X)); line('#ff2fe650',4,X,0,X,100); line('#ff4fe9',1.3,X,0,X,100); if(X>12&&X<86){ oval('#ff18e060',X,at(X),10); oval('#ff18e0',X,at(X),6.5); oval('#fff',X,at(X),2.2); note(X+5,at(X)-13-3*beat,'#ffeb59'); } }
       else { oval('#c8ff3c',end,at(end),3.4); oval('#fff',end,at(end),1.4); }
       break;
+    }
+    case 'prism': {
+      // Ayna döner, ışık kristale ulaşır.
+      const u=Math.max(0,Math.min(1,(t-.3)/.12)), on=t>.42&&t<.95, a=(on?1:u)*tau/4+(tau/8), beam=(...p)=>{ line('#ffd23f55',7,...p); line('#ffd23f',2.6,...p); line('#ffffff',1,...p); };
+      beam(8,50,62,50); if(on) beam(62,50,62,16); else beam(62,50,62,70); x.fillStyle='#ff5a4f'; x.fillRect(4,45,10,10); x.fillStyle='#fff'; x.beginPath(); x.moveTo(14,45); x.lineTo(20,41); x.lineTo(20,59); x.lineTo(14,55); x.closePath(); x.fill();
+      const r=on?9+sin(t*tau*4):7.5; if(on) { x.fillStyle='#ffd23f44'; x.beginPath(); x.arc(62,15,16,0,tau); x.fill(); } x.fillStyle=on?'#ffd23f':'#8a7430'; x.beginPath(); x.moveTo(62-r*.55,15-r*.75); x.lineTo(62+r*.55,15-r*.75); x.lineTo(62+r,15-r*.2); x.lineTo(62,15+r); x.lineTo(62-r,15-r*.2); x.closePath(); x.fill();
+      const c=Math.cos(a)*11, s=sin(a)*11; line('#1c1430',6,62-c,50-s,62+c,50+s); line('#c9d6ee',3.6,62-c,50-s,62+c,50+s); break;
     }
     case 'tug': {
       // Halat bir o yana bir bu yana gider, sonunda ördeğe gelir.

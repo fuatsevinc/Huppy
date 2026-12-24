@@ -92,6 +92,7 @@ export default {
       cashier: 'Tocca le monete per mettere la somma sul vassoio, poi consegnala con il pulsante verde',
       treasure: 'Tocca il punto dell’indizio: il primo numero va a sinistra o a destra, il secondo in alto o in basso',
       tug: 'Tocca la carta con il risultato prima del tuo avversario',
+      prism: 'Tocca gli specchi per girarli e guida la luce fino al cristallo',
       simon: 'Tocca i colori nello stesso ordine',
       rps: 'Tocca sasso, carta o forbici',
       beat: 'Tocca l’anello quando arriva la pallina',
@@ -129,6 +130,7 @@ export default {
     compass: ['N', 'E', 'S', 'O'],
     alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
     versions: {
+      prism: { kolay: 'Una luce: da 7 anni', zor: 'Luce divisa: da 10 anni', iki: 'Due luci: insieme' },
       tug: { kolay: 'Tabelline facili: da 7 anni', zor: 'Tabelline difficili: da 9 anni', iki: 'Due giocatori' },
       treasure: { kolay: 'Isola di sabbia: da 8 anni', zor: 'Quattro quadranti: da 11 anni', iki: 'Due giocatori: tesoro nascosto' },
       cashier: { kolay: 'Soldi giusti: da 6 anni', zor: 'Dare il resto: da 8 anni', iki: 'Due giocatori' },
@@ -523,6 +525,12 @@ export default {
       about: 'È un tiro alla fune, ma la forza sta nella testa. Se trovi il risultato della moltiplicazione prima dell’avversario, la corda si sposta verso di te. Chi la tira di quattro passi vince il round e l’altro finisce nel fango. Gioca contro il robot o contro un amico.',
       steps: ['Scegli la versione: tabelline facili, tabelline difficili o due giocatori.', 'Guarda la moltiplicazione in alto e calcola il risultato.', 'Tieni il dito per un momento sulla carta giusta. Senza fotocamera basta toccare.', 'Si giocano tre round. In due, le carte a sinistra sono di uno e quelle a destra dell’altro.'],
       tips: ['Una carta sbagliata ti fa aspettare un momento, quindi non avere fretta.', 'Una moltiplicazione che non sapevi torna poco dopo.', 'Anche il robot a volte sbaglia: allora sopra di lui compare un punto interrogativo.', 'In due potete usare anche la tastiera: 1, 2, 3 a sinistra e 4, 5, 6 a destra.'],
+    },
+    prism: {
+      name: 'Luce e specchi', how: 'Gira gli specchi e porta la luce al cristallo',
+      about: 'Nella grotta buia brilla una lampada. La luce va dritta e gira quando colpisce uno specchio. Se orienti bene gli specchi, raggiunge il cristallo e lo fa splendere. Meno giri fai, più stelle ti restano.',
+      steps: ['Scegli la versione: una luce, luce divisa o due luci da guidare insieme.', 'Segui con gli occhi la luce della lampada: quale specchio colpisce e dove va poi?', 'Tieni il dito per un momento su uno specchio e quello gira. Senza fotocamera basta toccare.', 'Quando tutti i cristalli splendono, la mappa è completata. Le mappe sono otto.'],
+      tips: ['Una roccia ferma la luce, quindi devi aggirarla.', 'Lo specchio di vetro rosa divide la luce: una parte va dritta e una parte gira.', 'Con due luci ogni cristallo vuole il suo colore. Uno segue il giallo, l’altro il blu.', 'Se sei bloccato, aspetta un po’: uno specchio da girare comincia a brillare.'],
     },
     simon: {
       name: 'Memoria dei colori', how: 'Ripeti i colori nello stesso ordine',
