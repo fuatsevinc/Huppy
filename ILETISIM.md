@@ -2332,3 +2332,10 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Yeni oyunlar için: matematik, fen, zekâ ya da iki kişilik olan oyunun kimliği `bolumler.js` içindeki uygun `pick` listesine de eklenir.
 - Testler: 598 birim testi, derleme ve tarayıcıda sayfa bölümü geçti. `test:reklam` çalıştırılmadı, gerçek telefonda denenmedi.
 - **Rapor:** Matematik, fen, zekâ ve iki kişilik oyun arayanlar için on dilde yeni sayfalar hazırlandı, oyunların aramada görünen açıklamaları kısaltıldı; yayın onayı bekleniyor.
+- **Rapor:** Oyun videolarına odadaki sesler ve hareketli logo eklendi, oyuncu ses düzeyini kendisi ayarlayabiliyor; Fuat'ın denemesi bekleniyor.
+
+### 2026-12-24 | Claude (Google araması konuşması) | HUP-195 | Hazır, Fuat'ın onayı bekleniyor | Siteyi Google aramalarına ekleme | PR 125
+- Fuat'ın istekleri: "Şuan Google da aramada çıkmıyoruz nasıl çıkabiliriz? Seo güçlendirmek için ne yapabiliriz", "Bunu otomatik sen yapamazmısın"
+- Dal: `claude/project-thread-z90kpq`. Dosyalar: `src/config/site.js`, `src/layouts/Base.astro` (yalnızca Search Console sahiplik etiketi).
+- 587 birim testi ve derleme geçti. Tarayıcı ve reklam testi çalıştırılmadı. Yayından sonra site haritası Search Console'a gönderilecek.
+- **Rapor:** Sitenin Google'a tanıtılması için gereken etiket hazırlandı; yayınlanınca bütün sayfalar Google'a bildirilecek.
