@@ -2179,3 +2179,10 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Sıradan bir projektör ve bilgisayar kamerasıyla çalışan bir deneme sayfası yapılıyor: kamera yansıyan görüntüyü bulur, görüntünün üstündeki el ya da ayak "Kamerasız oyna" dokunuşuna çevrilir. Kamera görüntüsü cihazdan çıkmaz.
 - Dal: `claude/project-thread-4jw248`. Dosyalar: `src/engine/projektor.js`, `src/scripts/projektor.js`, `src/pages/[lang]/projektor.astro` (yalnızca Türkçe, menüde ve aramada yok), `src/engine/player.js` (tek satır), testler, `docs/projektor.md`.
 - Canlıya çıkması Fuat'ın onayını bekler.
+
+### 2026-12-24 | Claude (projektör konuşması) | HUP-184 | Deneme hazır, Fuat'ın onayı bekleniyor | Projektörle oynama denemesi | PR 114
+
+- Deneme adresi: https://claude-project-thread-4jw248.huppio.pages.dev/tr/projektor/ (yalnızca Türkçe, menüde ve aramada yok). Canlıda değil.
+- Kamera yansıyan görüntünün köşelerini bulur; duvarda el, yerde ayak "Kamerasız oyna" dokunuşuna çevrilir. Yeni oyunlar kendiliğinden çalışır.
+- Kontrol: `npm test` 541 geçti; sahte kamera görüntüsüyle 69 oyunun hepsinde dokunuş oyuna ulaştı. Gerçek projektör, kamera ve oyuncuyla denenmedi. GitHub testi sürüyor.
+- **Rapor:** Oyunları sıradan bir projektörle duvarda ya da yerde oynatan deneme sayfası hazır, gerçek projektörle denenmesi gerekiyor.
