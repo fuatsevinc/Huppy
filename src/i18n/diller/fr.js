@@ -91,6 +91,7 @@ export default {
       route: 'Touche les flèches pour préparer le chemin, puis le bouton vert pour envoyer le robot vers l’étoile',
       cashier: 'Touche les pièces pour mettre la somme sur le plateau, puis donne-la avec le bouton vert',
       treasure: 'Touche le point de l’indice : le premier nombre va à gauche ou à droite, le second en haut ou en bas',
+      tug: 'Touche la carte avec le résultat avant ton adversaire',
       simon: 'Touche les couleurs dans le même ordre',
       rps: 'Touche pierre, feuille ou ciseaux',
       beat: 'Touche l’anneau quand la boule arrive',
@@ -128,6 +129,7 @@ export default {
     compass: ['N', 'E', 'S', 'O'],
     alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
     versions: {
+      tug: { kolay: 'Tables faciles : dès 7 ans', zor: 'Tables difficiles : dès 9 ans', iki: 'Deux joueurs' },
       treasure: { kolay: 'Île de sable : dès 8 ans', zor: 'Quatre quadrants : dès 11 ans', iki: 'Deux joueurs : trésor caché' },
       cashier: { kolay: 'Compte juste : dès 6 ans', zor: 'Rendre la monnaie : dès 8 ans', iki: 'Deux joueurs' },
       route: { kolay: 'Quatre directions : dès 6 ans', zor: 'Virages : dès 8 ans', iki: 'Deux joueurs' },
@@ -515,6 +517,12 @@ export default {
       about: 'Des trésors sont cachés sous le sable et le robot t’indique où avec deux nombres. Le nombre rouge dit de combien aller à gauche ou à droite, le bleu de combien monter ou descendre. Trouve le point sur la grille et creuse. Pour les derniers trésors, il faut aussi suivre des flèches à partir du point.',
       steps: ['Choisis la version : île de sable, quatre quadrants avec des nombres négatifs ou deux joueurs.', 'Regarde l’indice. Va d’abord sur le côté selon le nombre rouge, puis monte ou descends selon le nombre bleu.', 'Garde le doigt un instant sur le point pour y creuser. Sans caméra, il suffit de toucher.', 'Si l’indice contient aussi des flèches, trouve d’abord le point, avance du nombre de pas indiqué, puis creuse.'],
       tips: ['Si tu creuses au mauvais endroit, ses nombres s’affichent. Compare-les avec l’indice.', 'L’ordre compte : (3, 1) et (1, 3) ne sont pas au même endroit.', 'À deux, le trésor est caché. Le nombre affiché là où tu as creusé dit à combien de pas il se trouve.', 'Un trésor trouvé du premier coup rapporte trois points.'],
+    },
+    tug: {
+      name: 'Le duel des tables', how: 'Trouve le résultat en premier et tire la corde vers toi',
+      about: 'C’est un tir à la corde, mais la force est dans ta tête. Trouve le résultat de la multiplication avant ton adversaire et la corde vient vers toi. Celui qui la tire de quatre pas gagne la manche et l’autre tombe dans la boue. Joue contre le robot ou contre un ami.',
+      steps: ['Choisis la version : tables faciles, tables difficiles ou deux joueurs.', 'Regarde la multiplication en haut et cherche le résultat.', 'Garde le doigt un instant sur la bonne carte. Sans caméra, il suffit de toucher.', 'Il y a trois manches. À deux, les cartes de gauche sont à l’un et celles de droite à l’autre.'],
+      tips: ['Une mauvaise carte te fait attendre un moment, alors ne te précipite pas.', 'Un calcul que tu n’as pas trouvé revient un peu plus tard.', 'Le robot se trompe aussi parfois : un point d’interrogation apparaît alors au-dessus de lui.', 'À deux, vous pouvez utiliser le clavier : 1, 2, 3 à gauche et 4, 5, 6 à droite.'],
     },
     simon: {
       name: 'Mémoire des couleurs', how: 'Répète les couleurs dans le même ordre',

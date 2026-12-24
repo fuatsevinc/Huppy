@@ -91,6 +91,7 @@ export default {
       route: 'Toca las flechas para preparar el camino y luego el botón verde para enviar el robot a la estrella',
       cashier: 'Toca las monedas para poner la cantidad en la bandeja y entrégala con el botón verde',
       treasure: 'Toca el punto de la pista: el primer número va a izquierda o derecha y el segundo arriba o abajo',
+      tug: 'Toca la carta con el resultado antes que tu rival',
       simon: 'Toca los colores en el mismo orden',
       rps: 'Toca piedra, papel o tijera',
       beat: 'Toca el aro cuando llegue la bola',
@@ -128,6 +129,7 @@ export default {
     compass: ['N', 'E', 'S', 'O'],
     alphabet: 'ABCDEFGHIJKLMNÑOPQRSTUVWXYZ',
     versions: {
+      tug: { kolay: 'Tablas fáciles: desde 7 años', zor: 'Tablas difíciles: desde 9 años', iki: 'Dos jugadores' },
       treasure: { kolay: 'Isla de arena: desde 8 años', zor: 'Cuatro cuadrantes: desde 11 años', iki: 'Dos jugadores: tesoro oculto' },
       cashier: { kolay: 'Dinero justo: desde 6 años', zor: 'Dar el cambio: desde 8 años', iki: 'Dos jugadores' },
       route: { kolay: 'Cuatro direcciones: desde 6 años', zor: 'Giros: desde 8 años', iki: 'Dos jugadores' },
@@ -515,6 +517,12 @@ export default {
       about: 'Hay tesoros bajo la arena y el robot te dice dónde con dos números. El número rojo indica cuánto ir a la izquierda o a la derecha y el azul cuánto subir o bajar. Encuentra el punto en la cuadrícula y cava. En los últimos tesoros también tienes que seguir unas flechas desde el punto.',
       steps: ['Elige la versión: isla de arena, cuatro cuadrantes con números negativos o dos jugadores.', 'Mira la pista. Primero muévete hacia un lado según el número rojo y luego sube o baja según el azul.', 'Mantén el dedo un momento sobre el punto para cavar allí. Sin cámara basta con tocar.', 'Si la pista también tiene flechas, busca primero el punto, avanza los pasos que indican y cava allí.'],
       tips: ['Si cavas en el lugar equivocado, verás sus números. Compáralos con la pista.', 'El orden importa: (3, 1) y (1, 3) no son el mismo lugar.', 'Con dos jugadores el tesoro está oculto. El número donde has cavado dice a cuántos pasos está.', 'Un tesoro encontrado a la primera da tres puntos.'],
+    },
+    tug: {
+      name: 'Duelo de multiplicar', how: 'Acierta primero y tira de la cuerda hacia ti',
+      about: 'Es el juego de tirar de la cuerda, pero la fuerza está en tu cabeza. Si encuentras el resultado antes que tu rival, la cuerda se mueve hacia ti. Quien la arrastra cuatro pasos gana la ronda y el otro cae al barro. Juega contra el robot o contra un amigo.',
+      steps: ['Elige la versión: tablas fáciles, tablas difíciles o dos jugadores.', 'Mira la multiplicación de arriba y calcula el resultado.', 'Mantén el dedo un momento sobre la carta correcta. Sin cámara basta con tocar.', 'Se juegan tres rondas. Con dos jugadores, las cartas de la izquierda son de uno y las de la derecha del otro.'],
+      tips: ['Si tocas una carta equivocada tienes que esperar un momento, así que no te precipites.', 'Una multiplicación que no supiste vuelve un poco después.', 'El robot también se equivoca a veces y entonces aparece un signo de interrogación sobre él.', 'Dos jugadores también pueden usar el teclado: 1, 2, 3 a la izquierda y 4, 5, 6 a la derecha.'],
     },
     simon: {
       name: 'Memoria de colores', how: 'Repite los colores en el mismo orden',

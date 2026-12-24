@@ -31,6 +31,7 @@ export const scenes = {
   sling:  ['#ffa45c','#a8321a','topbot1 yildiz robot-sevinc'],
   brick:  ['#7a4df0','#1c1046',''],
   sketch: ['#6a2bd0','#180833',''],
+  tug: ['#4fbdf2','#1c7a3a','ordek robot-merhaba'],
   treasure: ['#18a7d8','#0b5c96','s-sandik'],
   cashier: ['#0ea39b','#075e63','h-ayi roket'],
   route: ['#6a4fd8','#2a1b6b','robot-merhaba yildiz'],
@@ -367,6 +368,12 @@ export function paint(ctx, id, time, target) {
       if(X>0){ run('#ffd9fb',4,max(12,X-11),Math.min(86,X)); line('#ff2fe650',4,X,0,X,100); line('#ff4fe9',1.3,X,0,X,100); if(X>12&&X<86){ oval('#ff18e060',X,at(X),10); oval('#ff18e0',X,at(X),6.5); oval('#fff',X,at(X),2.2); note(X+5,at(X)-13-3*beat,'#ffeb59'); } }
       else { oval('#c8ff3c',end,at(end),3.4); oval('#fff',end,at(end),1.4); }
       break;
+    }
+    case 'tug': {
+      // Halat bir o yana bir bu yana gider, sonunda ördeğe gelir.
+      const p=t<.3?-sin(t/.3*Math.PI)*5:Math.min(1,(t-.3)/.45)*-11, w=sin(t*tau*5)*1; x.fillStyle='#58c24c'; x.fillRect(0,50,100,50); x.fillStyle='#7a4a1c'; x.beginPath(); x.ellipse(50,52,10,2.6,0,0,tau); x.fill();
+      line('#1c1430',3.4,12+p,36,88+p,36); line('#e9b872',2,12+p,36,88+p,36); x.fillStyle='#ffcb2e'; x.beginPath(); x.moveTo(46+p,36); x.lineTo(54+p,36); x.lineTo(50+p,44); x.closePath(); x.fill(); draw('ordek',22+p+w,34,34,-.16); draw('robot-merhaba',78+p-w,34,34,.16);
+      const done=t>.75; x.fillStyle=done?'#1fa84a':'#fff'; x.fillRect(27,5,46,14); x.fillStyle=done?'#fff':'#1c1430'; x.font='800 9.5px Rubik,sans-serif'; x.textAlign='center'; x.textBaseline='middle'; x.fillText(done?'7×8=56':'7 × 8',50,12.6); break;
     }
     case 'treasure': {
       // Önce sağa, sonra yukarı gidilir; kesişen yerden hazine çıkar.

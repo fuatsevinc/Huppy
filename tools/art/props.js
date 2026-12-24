@@ -122,6 +122,8 @@ export const PROPS = {
   hazine: [() => at(G(at(G(SEA_ART['s-sandık']()), -4, 14, 0, 0, 0, 0, .92), at(G(ANIMALS.balık()), 40, 52, 60, 0, 0, -.12, .42)), 0, 0)],
   // Ördek ve arkasındaki gölgesi.
   gölge: [() => G(at(G(PROPS.ördek[0]()), -16, 16, 40, 0, 0, 0, .8), at(dark(G(PROPS.ördek[0]())), 14, -14, -60, 0, 0, 0, .84))],
+  // Çarpım küpleri.
+  carpim: [() => G(letterCube('7', '#1e7bff', -40, -38, 0, .3, .98), letterCube('×', '#ffb31a', 42, -30, 8, -.25, .8), letterCube('8', '#ff3d5a', 4, 42, 30, -.1, 1.02))],
   // Hazine haritası: ızgara, kesik yol ve çarpı.
   harita: [() => G(at(chart(), 0, 0, 0, -.12, -.22, -.06), at(G(PROPS['s-sandık'][0]()), 42, 44, 40, 0, -.2, 0, .5))],
   // Yazar kasa ve önünde iki para.

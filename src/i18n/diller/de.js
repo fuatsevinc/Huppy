@@ -91,6 +91,7 @@ export default {
       route: 'Tippe auf die Pfeile, leg den Weg und drück den grünen Knopf: Der Roboter läuft zum Stern',
       cashier: 'Tippe auf die Münzen, leg den Betrag auf das Tablett und gib ihn mit dem grünen Knopf weiter',
       treasure: 'Tippe auf den Punkt aus dem Hinweis: Die erste Zahl geht nach links oder rechts, die zweite nach oben oder unten',
+      tug: 'Tippe vor deinem Gegner auf die Karte mit dem Ergebnis',
       simon: 'Tippe die Farben in derselben Reihenfolge an',
       rps: 'Tippe auf Stein, Papier oder Schere',
       beat: 'Tippe auf den Ring, wenn die Kugel ankommt',
@@ -128,6 +129,7 @@ export default {
     compass: ['N', 'O', 'S', 'W'],
     alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZÄÖÜ',
     versions: {
+      tug: { kolay: 'Leichte Reihen: ab 7 Jahren', zor: 'Schwere Reihen: ab 9 Jahren', iki: 'Zu zweit' },
       treasure: { kolay: 'Sandinsel: ab 8 Jahren', zor: 'Vier Quadranten: ab 11 Jahren', iki: 'Zu zweit: versteckter Schatz' },
       cashier: { kolay: 'Passend zahlen: ab 6 Jahren', zor: 'Wechselgeld: ab 8 Jahren', iki: 'Zu zweit' },
       route: { kolay: 'Vier Richtungen: ab 6 Jahren', zor: 'Drehungen: ab 8 Jahren', iki: 'Zu zweit' },
@@ -515,6 +517,12 @@ export default {
       about: 'Unter dem Sand liegen Schätze und der Roboter verrät dir mit zwei Zahlen, wo. Die rote Zahl zeigt, wie weit es nach links oder rechts geht, die blaue, wie weit nach oben oder unten. Such den Punkt im Gitter und grab. Bei den letzten Schätzen gehst du vom Punkt aus noch den Pfeilen nach.',
       steps: ['Wähle die Variante: Sandinsel, vier Quadranten mit negativen Zahlen oder zu zweit.', 'Schau auf den Hinweis. Geh zuerst um die rote Zahl zur Seite, dann um die blaue nach oben oder unten.', 'Halte den Finger kurz über den Punkt, dann wird dort gegraben. Ohne Kamera genügt ein Tippen.', 'Stehen im Hinweis auch Pfeile, such zuerst den Punkt, geh dann so viele Schritte wie angegeben und grab dort.'],
       tips: ['Gräbst du an der falschen Stelle, siehst du die Zahlen dieser Stelle. Vergleiche sie mit dem Hinweis.', 'Die Reihenfolge ist wichtig: (3, 1) und (1, 3) sind nicht dieselbe Stelle.', 'Zu zweit ist der Schatz versteckt. Die Zahl an deiner Grabstelle sagt, wie viele Schritte es noch bis dorthin sind.', 'Ein Schatz beim ersten Versuch bringt drei Punkte.'],
+    },
+    tug: {
+      name: 'Einmaleins-Duell', how: 'Rechne schneller und zieh das Seil zu dir',
+      about: 'Das ist Tauziehen, aber die Kraft steckt im Kopf. Findest du das Ergebnis vor deinem Gegner, wandert das Seil zu dir. Wer es vier Schritte weit zieht, gewinnt die Runde, und der andere landet im Matsch. Spiel gegen den Roboter oder gegen einen Freund.',
+      steps: ['Wähle die Variante: leichte Reihen, schwere Reihen oder zu zweit.', 'Schau dir die Malaufgabe oben an und rechne das Ergebnis aus.', 'Halte den Finger kurz über die richtige Karte. Ohne Kamera genügt ein Tippen.', 'Gespielt werden drei Runden. Zu zweit gehören die linken Karten dem einen, die rechten dem anderen.'],
+      tips: ['Nach einer falschen Karte musst du kurz warten, also nicht hetzen.', 'Eine Aufgabe, die du nicht wusstest, kommt etwas später noch einmal.', 'Auch der Roboter irrt sich manchmal, dann erscheint über ihm ein Fragezeichen.', 'Zu zweit geht es auch mit der Tastatur: links 1, 2, 3 und rechts 4, 5, 6.'],
     },
     simon: {
       name: 'Farben merken', how: 'Wiederhol die Farben in der gleichen Reihenfolge',

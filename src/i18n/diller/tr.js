@@ -93,6 +93,7 @@ export default {
       route: 'Oklara dokunup yolu diz, sonra yeşil düğmeye bas; robot yıldıza gitsin',
       cashier: 'Paralara dokunup tutarı tablaya koy, sonra yeşil düğmeyle müşteriye ver',
       treasure: 'İpucundaki noktaya dokun: ilk sayı sağa sola, ikinci sayı yukarı aşağı',
+      tug: 'Çarpımın sonucunu taşıyan karta rakibinden önce dokun',
       simon: 'Yanan renklere aynı sırayla dokun',
       rps: 'Taşa, kağıda ya da makasa dokun',
       beat: 'Top halkaya gelince halkaya dokun',
@@ -130,6 +131,7 @@ export default {
     compass: ['K', 'D', 'G', 'B'],
     alphabet: 'ABCÇDEFGĞHIİJKLMNOÖPRSŞTUÜVYZ',
     versions: {
+      tug: { kolay: 'Kolay tablolar: 7 yaş üstü', zor: 'Zor tablolar: 9 yaş üstü', iki: 'İki kişi' },
       treasure: { kolay: 'Kum adası: 8 yaş üstü', zor: 'Dört bölge: 11 yaş üstü', iki: 'İki kişi: gizli hazine' },
       cashier: { kolay: 'Tam para: 6 yaş üstü', zor: 'Para üstü: 8 yaş üstü', iki: 'İki kişi' },
       route: { kolay: 'Dört yön: 6 yaş üstü', zor: 'Dönüşler: 8 yaş üstü', iki: 'İki kişi' },
@@ -517,6 +519,12 @@ export default {
       about: 'Kumun altında hazineler var ve robot sana yerlerini iki sayıyla söylüyor. Kırmızı sayı sağa sola, mavi sayı yukarı aşağı kaç adım gideceğini gösterir. Noktayı ızgarada bul ve kaz. Son hazinelerde noktadan sonra oklarla da yürümen gerekir.',
       steps: ['Sürümü seç: kum adası, eksi sayıların da olduğu dört bölge ya da iki kişi.', 'İpucuna bak. Önce kırmızı sayı kadar yana, sonra mavi sayı kadar yukarı ya da aşağı git.', 'Parmağını noktanın üstünde kısa süre tut, orası kazılır. Kamerasız oynarken dokunman yeter.', 'İpucunda oklar da varsa önce noktayı bul, sonra oklar kadar ilerleyip orayı kaz.'],
       tips: ['Yanlış yeri kazarsan o yerin sayıları görünür. İpucuyla karşılaştır.', 'Sayıların sırası önemlidir: (3, 1) ile (1, 3) aynı yer değildir.', 'İki kişi oynarken hazinenin yeri gizlidir. Kazdığın yerde yazan sayı, hazineye kaç adım kaldığını söyler.', 'İlk denemede bulduğun hazine üç puan getirir.'],
+    },
+    tug: {
+      name: 'Çarpım düellosu', how: 'Çarpımı önce bil, halatı kendine çek',
+      about: 'Bu bir halat çekme yarışı, ama gücün kafanda. Çarpma sorusunun cevabını rakibinden önce bulursan halat sana doğru gelir. Dört adım çeken raundu alır, öbürü çamura düşer. Robota karşı ya da bir arkadaşınla yarışabilirsin.',
+      steps: ['Sürümü seç: kolay tablolar, zor tablolar ya da iki kişi.', 'Yukarıdaki çarpma sorusuna bak ve sonucu bul.', 'Parmağını doğru kartın üstünde kısa süre tut. Kamerasız oynarken dokunman yeter.', 'Üç raunt oynanır. İki kişi oynarken soldaki kartlar bir oyuncunun, sağdakiler öbürünündür.'],
+      tips: ['Yanlış karta dokunursan kısa süre beklersin, acele etme.', 'Bilemediğin çarpım biraz sonra yeniden gelir.', 'Robot da bazen yanılır, üstünde soru işareti çıkar.', 'İki kişi klavyeyle de oynar: soldaki oyuncu 1, 2, 3, sağdaki 4, 5, 6 tuşlarını kullanır.'],
     },
     simon: {
       name: 'Renk hafızası', how: 'Yanan renkleri aynı sırayla tekrarla',

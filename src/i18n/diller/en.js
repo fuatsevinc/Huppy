@@ -91,6 +91,7 @@ export default {
       route: 'Tap the arrows to line up the route, then press the green button to send the robot to the star',
       cashier: 'Tap the coins to put the amount on the tray, then press the green button to hand it over',
       treasure: 'Tap the point in the clue: the first number goes left or right, the second up or down',
+      tug: 'Tap the card with the answer before your rival does',
       simon: 'Tap the colors in the same order',
       rps: 'Tap rock, paper or scissors',
       beat: 'Tap the ring when the ball reaches it',
@@ -128,6 +129,7 @@ export default {
     compass: ['N', 'E', 'S', 'W'],
     alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
     versions: {
+      tug: { kolay: 'Easy tables: 7 and up', zor: 'Hard tables: 9 and up', iki: 'Two players' },
       treasure: { kolay: 'Sand island: 8 and up', zor: 'Four quadrants: 11 and up', iki: 'Two players: hidden treasure' },
       cashier: { kolay: 'Exact money: 6 and up', zor: 'Giving change: 8 and up', iki: 'Two players' },
       route: { kolay: 'Four directions: 6 and up', zor: 'Turns: 8 and up', iki: 'Two players' },
@@ -515,6 +517,12 @@ export default {
       about: 'There is treasure under the sand and the robot tells you where with two numbers. The red number shows how far to go left or right, the blue number how far up or down. Find the point on the grid and dig. For the last treasures you also follow arrows from the point.',
       steps: ['Choose a version: sand island, four quadrants with negative numbers, or two players.', 'Look at the clue. First go sideways by the red number, then up or down by the blue number.', 'Hold your finger over the point for a moment to dig there. Without a camera, just tap.', 'If the clue has arrows too, find the point first, then move as many steps as the arrows say and dig there.'],
       tips: ['If you dig in the wrong place, you see the numbers of that place. Compare them with the clue.', 'The order matters: (3, 1) and (1, 3) are not the same place.', 'With two players the treasure is hidden. The number where you dug tells you how many steps away it is.', 'A treasure found on the first try earns three points.'],
+    },
+    tug: {
+      name: 'Times Table Tug of War', how: 'Answer first and pull the rope your way',
+      about: 'This is a tug of war, but the strength is in your head. Find the answer to the multiplication before your rival and the rope moves towards you. Pull it four steps to win the round and the other side lands in the mud. Play against the robot or a friend.',
+      steps: ['Choose a version: easy tables, hard tables or two players.', 'Look at the multiplication at the top and work out the answer.', 'Hold your finger over the right card for a moment. Without a camera, just tap.', 'There are three rounds. With two players, the cards on the left belong to one player and those on the right to the other.'],
+      tips: ['A wrong card makes you wait for a moment, so do not rush.', 'A question you missed comes back a little later.', 'The robot makes mistakes too, and then a question mark appears above it.', 'Two players can also use the keyboard: 1, 2, 3 for the left player and 4, 5, 6 for the right.'],
     },
     simon: {
       name: 'Colour memory', how: 'Repeat the colours in the same order',
