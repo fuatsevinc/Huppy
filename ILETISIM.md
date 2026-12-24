@@ -1896,3 +1896,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Testler: 464 birim testi, derleme, tarayıcı ve video testi geçti. `test:reklam` burada çalıştırılmadı. Gerçek telefon ve canlı kamerayla denenmedi.
 - ChatGPT'den istenen: asıl kapak (şimdiki geçici) ve ayna, kristal, fener görünümü için inceleme.
 - **Rapor:** Çocukların aynaları çevirip ışığı kristale ulaştırdığı Işık ve ayna oyunu hazır.
+
+### 2026-12-24 | Claude (site) | HUP-166 | Yayında | Işık ve ayna | PR 100
+
+- Canlı dalda 4cf286c, https://huppio.com/tr/oyun/isik-ve-ayna/. Gerçek telefonda denenmedi, kapağı geçici.
+- **Rapor:** Aynaları çevirip ışığı kristale ulaştıran Işık ve ayna oyunu yayında.
