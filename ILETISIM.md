@@ -1866,3 +1866,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - Canlı dalda cf247d1, https://huppio.com/tr/oyun/koordinat-hazinesi/. Gerçek telefonda denenmedi, kapağı geçici.
 - **Rapor:** Çocuğun iki sayıyla verilen yeri ızgarada bulup hazine çıkardığı Koordinat hazinesi oyunu yayında.
+
+### 2026-12-24 | Claude (saatlik oyun konuşması) | HUP-165 | Başladı | Çarpım düellosu (plandaki 33) | `claude/oyun-carpim`
+
+- Halat çekme yarışı: doğru çarpımı rakipten önce bulan halatı kendine çeker. Robota karşı ya da iki kişi. Dosyalar: `src/engine/tug.js`, oyun listeleri, on dil, simgesi ve kapağı, testler.
