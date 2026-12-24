@@ -31,6 +31,7 @@ export const scenes = {
   sling:  ['#ffa45c','#a8321a','topbot1 yildiz robot-sevinc'],
   brick:  ['#7a4df0','#1c1046',''],
   sketch: ['#6a2bd0','#180833',''],
+  lamp: ['#2b2a72','#141040','h-tilki h-tavsan h-ayi'],
   dig: ['#e59a4e','#8a4d1e','k-trex d-trex'],
   sleuth: ['#8d63d8','#3b2f7a','s-tac'],
   lingo: ['#5fdccb','#2f6fe0','elma h-ari'],
@@ -383,6 +384,12 @@ export function paint(ctx, id, time, target) {
       if(X>0){ run('#ffd9fb',4,max(12,X-11),Math.min(86,X)); line('#ff2fe650',4,X,0,X,100); line('#ff4fe9',1.3,X,0,X,100); if(X>12&&X<86){ oval('#ff18e060',X,at(X),10); oval('#ff18e0',X,at(X),6.5); oval('#fff',X,at(X),2.2); note(X+5,at(X)-13-3*beat,'#ffeb59'); } }
       else { oval('#c8ff3c',end,at(end),3.4); oval('#fff',end,at(end),1.4); }
       break;
+    }
+    case 'lamp': {
+      // Işık üç hayvanın arasında dolaşır; karanlıkta kalanın yalnızca gözleri parlar. Kısa döngüye sığmadığı için gerçek süreyle ilerler.
+      const t=time, u=t%4.8, who=[['h-tilki',24,60],['h-tavsan',52,34],['h-ayi',78,62]], i=Math.floor(u/1.6), n=(i+1)%3, k=Math.max(0,Math.min(1,(u-i*1.6-1.1)/.5)), e=k*k*(3-2*k), X=who[i][1]+(who[n][1]-who[i][1])*e, Y=who[i][2]+(who[n][2]-who[i][2])*e;
+      for(const [,a,b] of who){ x.fillStyle='#f6ff8a'; for(const s of [-1,1]){ x.beginPath(); x.ellipse(a+s*3.4,b-2,2.3,2.7,0,0,7); x.fill(); } }
+      x.save(); x.beginPath(); x.arc(X,Y,23,0,7); x.fillStyle='#ffeFa0'; x.fill(); x.clip(); x.fillStyle='#8fd65a'; x.fillRect(X-24,Y+8,48,20); for(const [p,a,b] of who) draw(p,a,b-Math.abs(Math.sin(t*6))*1.5,32); x.restore(); x.beginPath(); x.arc(X,Y,23,0,7); x.strokeStyle='#ffe14d'; x.lineWidth=2; x.stroke(); break;
     }
     case 'dig': {
       // Fırça gider gelir, kum açılır, kemikler görünür, sonra dinozor canlanır. Kısa döngüye sığmadığı için gerçek süreyle ilerler.

@@ -54,6 +54,7 @@ import './onset.js';
 import './lingo.js';
 import './sleuth.js';
 import './dig.js';
+import './lamp.js';
 import './brick.js';
 import './sling.js';
 import './sketch.js';
