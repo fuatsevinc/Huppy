@@ -88,6 +88,7 @@ export default {
       brick: 'Kéo thanh đỡ sang trái phải và đưa bóng vào đường hầm',
       compass: 'Chạm vào bánh lái khi kim chỉ về phía phao',
       puppet: 'Chạm vào bàn tay tạo ra con vật trên thẻ, rồi dẫn con vật đến món nó thích',
+      route: 'Chạm vào các mũi tên để xếp đường đi, rồi nhấn nút xanh lá để robot đi đến ngôi sao',
       simon: 'Chạm vào các màu theo đúng thứ tự',
       rps: 'Chạm vào búa, bao hoặc kéo',
       beat: 'Chạm vào vòng tròn khi bóng rơi tới',
@@ -125,6 +126,7 @@ export default {
     compass: ['B', 'Đ', 'N', 'T'],
     alphabet: 'AĂÂBCDĐEÊGHIKLMNOÔƠPQRSTUƯVXY',
     versions: {
+      route: { kolay: 'Bốn hướng: từ 6 tuổi', zor: 'Rẽ hướng: từ 8 tuổi', iki: 'Hai người' },
       puppet: { kolay: 'Bóng dễ: từ 4 tuổi', usta: 'Bậc thầy bóng tay: từ 6 tuổi', dizi: 'Chuỗi bóng: từ 7 tuổi' },
       compass: { kolay: 'Một mình: từ 7 tuổi', robot: 'Đua với robot: từ 9 tuổi', iki: 'Hai người' },
       maze: { kolay: 'Robot dễ: từ 7 tuổi', zor: 'Robot khó: từ 9 tuổi', iki: 'Hai người' },
@@ -491,6 +493,12 @@ export default {
       about: 'Đèn đã bật và bàn tay bạn thành chiếc bóng trên tường. Hãy dùng ngón tay tạo hình thỏ, chim, nhím, chó hoặc hươu cao cổ. Giữ đúng hình, chiếc bóng sẽ sống dậy và đi theo tay bạn. Hãy dẫn nó đến món nó thích.',
       steps: ['Chọn kiểu chơi: bóng dễ, bậc thầy bóng tay hoặc chuỗi bóng.', 'Giơ hai ngón tay để làm thỏ, xòe bàn tay để làm chim, nắm tay lại để làm nhím. Hươu cao cổ là một ngón tay. Với chó, xoay bàn tay sang ngang, ngón cái hướng lên.', 'Giữ nguyên hình đến khi vòng tròn đầy. Khi con vật sống dậy, di chuyển tay để dẫn nó đến thức ăn hoặc quả bóng. Khi không dùng camera, chạm vào hình bàn tay đúng rồi dùng ngón tay dẫn con vật.', 'Ở chuỗi bóng, xem các con vật theo thứ tự rồi làm lại đúng thứ tự đó.'],
       tips: ['Đưa tay rõ ràng trước camera và tách các ngón tay ra.', 'Ở bậc thầy bóng tay, hình bàn tay hiện ra muộn hơn một chút. Làm trước lúc đó sẽ được nhiều điểm hơn.', 'Nếu làm sai trong chuỗi, các con vật sẽ được chiếu lại từ đầu.', 'Hãy chơi cùng gia đình: một người nói tên con vật, người kia làm bóng.'],
+    },
+    route: {
+      name: 'Đường đi của robot', how: 'Xếp các lệnh để robot đến được ngôi sao',
+      about: 'Robot chỉ làm đúng những lệnh bạn xếp. Hãy đặt các mũi tên theo đúng thứ tự, nhấn nút xanh lá và xem robot đi đến ngôi sao. Sau đó ngôi sao đổi chỗ. Bạn không cần xếp lại cả đường, chỉ cần sửa một lệnh là đủ.',
+      steps: ['Chọn kiểu chơi: bốn hướng, rẽ hướng hoặc hai người.', 'Tìm xem robot đi qua những ô nào để đến ngôi sao. Robot không đi xuyên qua đá được.', 'Lần lượt giữ ngón tay trên từng mũi tên một chút, các lệnh sẽ xếp vào ô. Sau đó đưa tay đến nút xanh lá. Khi không dùng camera, chỉ cần chạm.', 'Khi ngôi sao đổi chỗ, chọn ô cần sửa, đặt mũi tên mới và cho robot chạy lại.'],
+      tips: ['Nếu robot va phải vật cản, lệnh đó hiện màu đỏ. Hãy thay bằng mũi tên khác.', 'Ở kiểu rẽ hướng, robot đi theo hướng nó đang nhìn. Các mũi tên hai bên làm robot xoay tại chỗ.', 'Khi chơi hai người, một người xếp đường, người kia chọn chỗ mới cho ngôi sao. Sau đó đổi vai.', 'Đường đi đúng ngay lần đầu được ba điểm.'],
     },
     simon: {
       name: 'Nhớ màu sắc', how: 'Lặp lại các màu theo đúng thứ tự',

@@ -88,6 +88,7 @@ export default {
       brick: 'Arraste a barra para os lados e mande a bola para o túnel',
       compass: 'Toque no leme quando a agulha apontar para a boia',
       puppet: 'Toque na mão que forma o animal do cartão e depois leve o animal até a comida',
+      route: 'Toque nas setas para montar o caminho e depois no botão verde para enviar o robô até a estrela',
       simon: 'Toque nas cores na mesma ordem',
       rps: 'Toque em pedra, papel ou tesoura',
       beat: 'Toque no anel quando a bola chegar',
@@ -125,6 +126,7 @@ export default {
     compass: ['N', 'L', 'S', 'O'],
     alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
     versions: {
+      route: { kolay: 'Quatro direções: a partir de 6', zor: 'Curvas: a partir de 8', iki: 'Dois jogadores' },
       puppet: { kolay: 'Sombras fáceis: a partir de 4', usta: 'Mestre das sombras: a partir de 6', dizi: 'Sequência de sombras: a partir de 7' },
       compass: { kolay: 'Sozinho: a partir de 7', robot: 'Corrida contra o robô: a partir de 9', iki: 'Dois jogadores' },
       maze: { kolay: 'Robô fácil: a partir de 7', zor: 'Robô difícil: a partir de 9', iki: 'Dois jogadores' },
@@ -491,6 +493,12 @@ export default {
       about: 'A lâmpada está acesa e a sua mão virou uma sombra na parede. Com os dedos, faça um coelho, um pássaro, um ouriço, um cachorro ou uma girafa. Se você mantiver a forma certa, a sombra ganha vida e segue a sua mão. Leve-a até o que ela gosta.',
       steps: ['Escolha a versão: sombras fáceis, mestre das sombras ou sequência de sombras.', 'Levante dois dedos para o coelho, abra a mão para o pássaro e feche o punho para o ouriço. A girafa é um dedo só. Para o cachorro, vire a mão de lado com o polegar para cima.', 'Mantenha a forma até o anel ficar cheio. Quando o animal ganhar vida, mova a mão e leve-o até a comida ou a bola. Sem câmera, toque na imagem da mão certa e guie o animal com o dedo.', 'Na sequência de sombras, veja os animais em ordem e depois faça na mesma ordem.'],
       tips: ['Mostre bem a mão para a câmera e deixe os dedos separados.', 'No mestre das sombras, a imagem da mão aparece um pouco depois. Faça a forma antes para ganhar mais pontos.', 'Se errar na sequência, os animais aparecem de novo desde o começo.', 'Joguem em família: um diz o animal, o outro faz a sombra.'],
+    },
+    route: {
+      name: 'O caminho do robô', how: 'Organize os comandos e leve o robô até a estrela',
+      about: 'O robô faz exatamente o que você manda, nada mais. Coloque as setas na ordem certa, aperte o botão verde e veja o robô ir até a estrela. Depois a estrela muda de lugar. Não é preciso refazer o caminho todo: basta corrigir um comando.',
+      steps: ['Escolha a versão: quatro direções, curvas ou dois jogadores.', 'Pense por quais casas o robô pode chegar à estrela. Ele não atravessa pedras.', 'Segure o dedo um instante sobre cada seta, uma depois da outra, e os comandos enchem os espaços. Depois vá até o botão verde. Sem câmera, basta tocar.', 'Quando a estrela mudar de lugar, escolha o espaço que quer trocar, coloque a nova seta e rode de novo.'],
+      tips: ['Se o robô bater, aquele comando fica vermelho. Troque por outra seta.', 'Na versão curvas, o robô anda para onde está olhando. As setas laterais fazem ele girar no lugar.', 'Com dois jogadores, um monta o caminho e o outro escolhe o novo lugar da estrela. Depois vocês trocam.', 'Um caminho certo na primeira tentativa vale três pontos.'],
     },
     simon: {
       name: 'Memória das cores', how: 'Repita as cores na mesma ordem',

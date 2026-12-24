@@ -74,6 +74,8 @@ const text = (t, size, z, color = '#fff', line = '#1c1430') => { const m = new T
 
 // ad: [kuran işlev, çizim ayarı]
 // Harf küpü: ön, sağ ve üst yüzünde aynı harf. z ekseninde öne bakar, boyu 72.
+// Komut küpü: d yön, 0 yukarı, saat yönünde.
+export const arrowCube = (d, color, x, y, z = 0, ry = 0, s = 1) => { const m = mat('#fff', { map: texture(256, 256, q => { q.fillStyle = color; q.fillRect(0, 0, 256, 256); q.translate(128, 128); q.rotate(d * Math.PI / 2); q.strokeStyle = '#fff'; q.lineWidth = 34; q.lineCap = q.lineJoin = 'round'; q.beginPath(); q.moveTo(0, 72); q.lineTo(0, -70); q.moveTo(-58, -14); q.lineTo(0, -74); q.lineTo(58, -14); q.stroke(); }), roughness: .3, clearcoat: 1 }), b = box(72, 72, 72, 9, mat(color, { roughness: .3, clearcoat: 1 })), Z = new THREE.Box3().setFromObject(b).max.z + .5; return at(G(b, at(new THREE.Mesh(new THREE.PlaneGeometry(62, 62), m), 0, 0, Z)), x, y, z, .1, ry, 0, s); };
 export const letterCube = (c, color, x, y, z = 0, ry = 0, s = 1) => { const m = mat('#fff', { map: texture(256, 256, (q, w) => { q.fillStyle = color; q.fillRect(0, 0, w, w); q.fillStyle = '#fff7e2'; q.beginPath(); q.roundRect(24, 24, 208, 208, 40); q.fill(); q.fillStyle = color; q.font = '800 176px Rubik'; q.textAlign = 'center'; q.textBaseline = 'middle'; q.fillText(c, 128, 142); }), roughness: .3, clearcoat: 1 }), f = () => new THREE.Mesh(new THREE.PlaneGeometry(62, 62), m); const b = box(72, 72, 72, 9, mat(color, { roughness: .3, clearcoat: 1 })), q = new THREE.Box3().setFromObject(b).max, X = q.x + .5, Y = q.y + .5, Z = q.z + .5; return at(G(b, at(f(), 0, 0, Z), at(f(), X, 0, 0, 0, Math.PI / 2), at(f(), -X, 0, 0, 0, -Math.PI / 2), at(f(), 0, -Y, 0, -Math.PI / 2)), x, y, z, 0, ry, 0, s); };
 export const PROPS = {
   elma: [() => G(at(lathe([[0, 50], [10, 56], [34, 67], [60, 56], [75, 22], [72, -14], [54, -50], [30, -68], [12, -64], [0, -58]], mat(FRUIT.elma[0], { roughness: .2, clearcoat: 1 })), 0, 4, 0, .28), stem(0, -50, 26), leaf(26, -72, 8, .35))],
@@ -113,6 +115,8 @@ export const PROPS = {
   hazine: [() => at(G(at(G(SEA_ART['s-sandık']()), -4, 14, 0, 0, 0, 0, .92), at(G(ANIMALS.balık()), 40, 52, 60, 0, 0, -.12, .42)), 0, 0)],
   // Ördek ve arkasındaki gölgesi.
   gölge: [() => G(at(G(PROPS.ördek[0]()), -16, 16, 40, 0, 0, 0, .8), at(dark(G(PROPS.ördek[0]())), 14, -14, -60, 0, 0, 0, .84))],
+  // Üç ok küpü.
+  rota: [() => G(arrowCube(0, '#1e7bff', -40, 40, 0, -.42, .98), arrowCube(1, '#ff3d5a', 42, 36, 14, -.26, .98), arrowCube(3, '#ff9a1f', 2, -42, 4, -.34, .98))],
   // Lambanın ışığında tavşan gölgesi.
   kukla: [() => { const m = mat('#2b1420', { roughness: .6 }), e = (x, y, w, h, r = 0) => at(ball(1, m, 40), x, y, 14, 0, 0, r, [w, h, 9]), d = new THREE.Mesh(new THREE.CylinderGeometry(76, 76, 14, 90), mat('#ffd272', { roughness: .4, emissive: '#ffb53a', emissiveIntensity: .35 })); d.rotation.x = Math.PI / 2; return at(G(d, at(new THREE.Mesh(new THREE.TorusGeometry(76, 7, 18, 90), mat('#d8233f', { roughness: .25, clearcoat: 1 })), 0, 0, 2), e(-10, 26, 34, 24, -.15), e(22, 0, 20, 18), e(11, -34, 7.5, 25, -.28), e(28, -35, 7.5, 25, .16), e(-43, 20, 10, 10), e(-16, 47, 20, 7), e(18, 47, 12, 7), at(ball(3.4, mat('#fff0bf')), 28, -4, 24)), 0, 0, 0, .16, -.28, 0, 1.02); }],
   // Pirinç pusula.

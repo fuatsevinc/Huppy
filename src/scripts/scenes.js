@@ -31,6 +31,7 @@ export const scenes = {
   sling:  ['#ffa45c','#a8321a','topbot1 yildiz robot-sevinc'],
   brick:  ['#7a4df0','#1c1046',''],
   sketch: ['#6a2bd0','#180833',''],
+  route: ['#6a4fd8','#2a1b6b','robot-merhaba','yildiz'],
   puppet: ['#ffcf7a','#a34f1e','havuc'],
   compass: ['#37b3ea','#0d5f9a','tekne','ordek'],
   maze: ['#3d4fae','#1b2a63','ordek'],
@@ -364,6 +365,13 @@ export function paint(ctx, id, time, target) {
       if(X>0){ run('#ffd9fb',4,max(12,X-11),Math.min(86,X)); line('#ff2fe650',4,X,0,X,100); line('#ff4fe9',1.3,X,0,X,100); if(X>12&&X<86){ oval('#ff18e060',X,at(X),10); oval('#ff18e0',X,at(X),6.5); oval('#fff',X,at(X),2.2); note(X+5,at(X)-13-3*beat,'#ffeb59'); } }
       else { oval('#c8ff3c',end,at(end),3.4); oval('#fff',end,at(end),1.4); }
       break;
+    }
+    case 'route': {
+      // Oklar sırayla dizilir, robot yıldıza yürür.
+      const put=Math.min(3,Math.floor(t/.1)), go=t<.38?0:Math.min(1,(t-.38)/.42), a=Math.min(1,go*1.5), b=Math.max(0,go*3-2);
+      for(let i=0;i<6;i++) { x.fillStyle=i%2?'#8fd3ff':'#b5e4ff'; x.fillRect(12+(i%3)*26,8+(i/3|0)*26,24.5,24.5); }
+      const X=24+a*52, Y=46-b*26; if(b<1) draw('yildiz',76,20-Math.abs(sin(t*tau*2))*2,20,0); draw('robot-merhaba',X,Y-(b===1?Math.abs(sin(t*tau*4))*4:0),25,0);
+      for(let i=0;i<3;i++) { const cx=26+i*24, on=i<put, k=i===2; x.fillStyle=on?(k?'#1e7bff':'#ff3d5a'):'#ffffff33'; x.fillRect(cx-10,64,20,20); if(on) { if(k) { line('#fff',3,cx,80,cx,69); line('#fff',3,cx-5,73,cx,68); line('#fff',3,cx+5,73,cx,68); } else { line('#fff',3,cx-6,74,cx+6,74); line('#fff',3,cx+2,69,cx+7,74); line('#fff',3,cx+2,79,cx+7,74); } } } break;
     }
     case 'puppet': {
       // El tavşan biçimini alır, gölge zıplayarak uzaklaşır.

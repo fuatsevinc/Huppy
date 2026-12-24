@@ -90,6 +90,7 @@ export default {
       brick: 'Çubuğu sağa sola sürükle, topu tünele yolla',
       compass: 'İbre şamandıranın yönünü gösterince dümene dokun',
       puppet: 'Karttaki hayvanı yapan ele dokun, sonra hayvanı yemeğine götür',
+      route: 'Oklara dokunup yolu diz, sonra yeşil düğmeye bas; robot yıldıza gitsin',
       simon: 'Yanan renklere aynı sırayla dokun',
       rps: 'Taşa, kağıda ya da makasa dokun',
       beat: 'Top halkaya gelince halkaya dokun',
@@ -127,6 +128,7 @@ export default {
     compass: ['K', 'D', 'G', 'B'],
     alphabet: 'ABCÇDEFGĞHIİJKLMNOÖPRSŞTUÜVYZ',
     versions: {
+      route: { kolay: 'Dört yön: 6 yaş üstü', zor: 'Dönüşler: 8 yaş üstü', iki: 'İki kişi' },
       puppet: { kolay: 'Kolay gölgeler: 4 yaş üstü', usta: 'Gölge ustası: 6 yaş üstü', dizi: 'Gölge dizisi: 7 yaş üstü' },
       compass: { kolay: 'Tek başına: 7 yaş üstü', robot: 'Robotla yarış: 9 yaş üstü', iki: 'İki kişi' },
       maze: { kolay: 'Kolay robot: 7 yaş üstü', zor: 'Zor robot: 9 yaş üstü', iki: 'İki kişi' },
@@ -493,6 +495,12 @@ export default {
       about: 'Işık yandı, elin duvarda bir gölge oldu. Parmaklarınla tavşan, kuş, kirpi, köpek ya da zürafa yap. Doğru biçimi tutunca gölge canlanır ve elini izler. Onu sevdiği şeye götür.',
       steps: ['Sürümü seç: kolay gölgeler, gölge ustası ya da gölge dizisi.', 'Tavşan için iki parmağını kaldır, kuş için elini aç, kirpi için yumruk yap. Zürafa tek parmaktır. Köpek için elini yana çevir, başparmağın yukarıda kalsın.', 'Elini halka dolana kadar öyle tut. Hayvan canlanınca elini gezdir ve onu yemeğine ya da topuna götür. Kamerasız oynarken doğru el resmine dokun, sonra hayvanı parmağınla götür.', 'Gölge dizisinde hayvanları sırasıyla izle, sonra aynı sırayla kendin yap.'],
       tips: ['Elini kameraya açıkça göster, parmakların üst üste gelmesin.', 'Gölge ustasında el resmi biraz sonra çıkar. Ondan önce yaparsan daha çok puan alırsın.', 'Dizide yanlış yaparsan hayvanlar baştan gösterilir.', 'Ailece oynayın: biri hayvanın adını söylesin, öbürü gölgesini yapsın.'],
+    },
+    route: {
+      name: 'Robotun yolu', how: 'Komutları diz, robot yıldıza ulaşsın',
+      about: 'Robot yalnızca senin dizdiğin komutları yapar. Okları doğru sıraya koy, yeşil düğmeye bas ve robotun yıldıza gidişini izle. Sonra yıldız yer değiştirir. Bütün yolu yeniden kurman gerekmez, tek komutu düzeltmen yeter.',
+      steps: ['Sürümü seç: dört yön, dönüşler ya da iki kişi.', 'Robotun yıldıza hangi karelerden gideceğini bul. Kayaların içinden geçemez.', 'Parmağını sırayla okların üstünde kısa süre tut, komutlar kutulara dizilir. Sonra yeşil düğmeye git. Kamerasız oynarken dokunman yeter.', 'Yıldız yer değiştirince değişecek kutuyu seç, yeni oku koy ve yeniden çalıştır.'],
+      tips: ['Robot çarparsa o komut kırmızı görünür, yerine başka bir ok koy.', 'Dönüşler sürümünde robot baktığı yöne yürür. Yan oklar onu olduğu yerde döndürür.', 'İki kişi oynarken biri yolu dizer, öbürü yıldızın yeni yerini seçer. Sonra yer değiştirirsiniz.', 'İlk denemede doğru olan yol üç puan getirir.'],
     },
     simon: {
       name: 'Renk hafızası', how: 'Yanan renkleri aynı sırayla tekrarla',

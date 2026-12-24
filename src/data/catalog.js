@@ -33,6 +33,7 @@ import '../engine/shade.js';
 import '../engine/maze.js';
 import '../engine/compass.js';
 import '../engine/puppet.js';
+import '../engine/route.js';
 import '../engine/brick.js';
 import '../engine/sling.js';
 import '../engine/sketch.js';
@@ -83,6 +84,7 @@ const CONTENT = {
   row: { slug: 'uclu-sira', category: 'zihin', color: '#c2410c' },
   hockey: { slug: 'hava-hokeyi', category: 'hizli', color: '#0b5fa5' },
   color: { slug: 'boyama-kitabi', category: 'zihin', color: '#b4236f' },
+  route: { slug: 'robotun-yolu', category: 'zihin', color: '#6a4fd8' },
   puppet: { slug: 'golge-kuklasi', category: 'zihin', color: '#e08a2a' },
   compass: { slug: 'pusula-kaptani', category: 'zihin', color: '#0f7fb0' },
   maze: { slug: 'labirent-mimari', category: 'zihin', color: '#2f9e55' },

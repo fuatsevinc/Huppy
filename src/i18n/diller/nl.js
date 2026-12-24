@@ -88,6 +88,7 @@ export default {
       brick: 'Sleep de plank heen en weer en stuur de bal de tunnel in',
       compass: 'Tik op het stuurwiel als de naald naar de boei wijst',
       puppet: 'Tik op de hand die het dier op de kaart maakt en breng het dier dan naar zijn eten',
+      route: 'Tik op de pijlen om de route te leggen en druk dan op de groene knop: de robot loopt naar de ster',
       simon: 'Tik de kleuren in dezelfde volgorde aan',
       rps: 'Tik op steen, papier of schaar',
       beat: 'Tik op de ring als de bal er is',
@@ -125,6 +126,7 @@ export default {
     compass: ['N', 'O', 'Z', 'W'],
     alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
     versions: {
+      route: { kolay: 'Vier richtingen: vanaf 6', zor: 'Draaien: vanaf 8', iki: 'Met z’n tweeën' },
       puppet: { kolay: 'Makkelijke schaduwen: vanaf 4', usta: 'Schaduwmeester: vanaf 6', dizi: 'Schaduwreeks: vanaf 7' },
       compass: { kolay: 'Alleen: vanaf 7', robot: 'Race tegen de robot: vanaf 9', iki: 'Met z’n tweeën' },
       maze: { kolay: 'Makkelijke robot: vanaf 7', zor: 'Moeilijke robot: vanaf 9', iki: 'Met z’n tweeën' },
@@ -491,6 +493,12 @@ export default {
       about: 'De lamp is aan en je hand is een schaduw op de muur. Maak met je vingers een konijn, een vogel, een egel, een hond of een giraf. Houd de goede vorm vast en de schaduw komt tot leven en volgt je hand. Breng hem naar wat hij lekker of leuk vindt.',
       steps: ['Kies de versie: makkelijke schaduwen, schaduwmeester of schaduwreeks.', 'Steek twee vingers op voor het konijn, open je hand voor de vogel, maak een vuist voor de egel. De giraf is één vinger. Draai voor de hond je hand opzij met je duim omhoog.', 'Houd de vorm vast tot de ring vol is. Komt het dier tot leven, beweeg dan je hand en breng het naar zijn eten of zijn bal. Zonder camera tik je op het goede handplaatje en leid je het dier met je vinger.', 'Bij de schaduwreeks kijk je naar de dieren op volgorde en maak je ze daarna in dezelfde volgorde.'],
       tips: ['Laat je hand duidelijk aan de camera zien en houd je vingers uit elkaar.', 'Bij schaduwmeester verschijnt het handplaatje iets later. Ben je sneller, dan krijg je meer punten.', 'Maak je een fout in de reeks, dan worden de dieren opnieuw getoond.', 'Speel met het gezin: de een noemt het dier, de ander maakt de schaduw.'],
+    },
+    route: {
+      name: 'De robotroute', how: 'Leg de opdrachten op volgorde en breng de robot naar de ster',
+      about: 'De robot doet precies wat jij neerlegt, meer niet. Zet de pijlen in de goede volgorde, druk op de groene knop en kijk hoe hij naar de ster loopt. Daarna springt de ster naar een andere plek. Je hoeft niet alles opnieuw te leggen, één opdracht verbeteren is genoeg.',
+      steps: ['Kies de versie: vier richtingen, draaien of met z’n tweeën.', 'Bedenk over welke vakjes de robot bij de ster komt. Door rotsen kan hij niet.', 'Houd je vinger een voor een even boven de pijlen, dan vullen de opdrachten de vakjes. Ga daarna naar de groene knop. Zonder camera is tikken genoeg.', 'Verspringt de ster, kies dan het vakje dat je wilt veranderen, zet de nieuwe pijl erin en start opnieuw.'],
+      tips: ['Botst de robot, dan wordt die opdracht rood. Vervang hem door een andere pijl.', 'Bij draaien loopt de robot de kant op die hij kijkt. De pijlen opzij draaien hem op zijn plek.', 'Met z’n tweeën legt de een de route en kiest de ander de nieuwe plek van de ster. Daarna wisselen jullie.', 'Een route die meteen klopt, levert drie punten op.'],
     },
     simon: {
       name: 'Kleuren onthouden', how: 'Herhaal de kleuren in dezelfde volgorde',
