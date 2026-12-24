@@ -1961,7 +1961,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - Onay karar kartıyla geldi. Canlı dal PR 93'e birleştirildi (2e804b9). Site konuşmasından istenen: GitHub testi yeşil olunca canlı dala almak.
 
-### 2026-12-24 | Claude (video paylaşma konuşması) | HUP-171 | Başladı | Kaleci topu
+### 2026-12-24 | Claude (video paylaşma konuşması) | HUP-173 | Başladı | Kaleci topu
 
 - **Fuat'ın sözü:** "Tepkime sesleri fena değil top biraz daha 3d olsa parlak ve mesela şampiyonalar ligi topu 😉"
 - UEFA'nın yıldızlı topu ve logosu kopyalanmaz. Huppio'ya özgü yıldızlı, parlak ve dönen bir top yapılacak.
@@ -1991,3 +1991,10 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - Fuat karar kartında "Yayınla" dedi. Canlı dalda 3e77659. PR 92 (ses ve müzik) bu onayın dışında, bekliyor.
 - **Rapor:** Çekilen videoyu iPhone'da Fotoğraflar'a kaydetmeyi ve paylaşmayı kolaylaştıran yeni ekran bütün oyunlarda yayında.
+
+### 2026-12-24 | Claude (video paylaşma konuşması) | HUP-173 | Bitti, yayın için GitHub testi bekleniyor | Kaleci topu | PR 105
+
+- Dal: `claude/project-thread-j95epn`. Deneme: https://claude-project-thread-j95epn.huppio.pages.dev/tr/oyun/kaleci/ (Bu işin numarası önce yanlışlıkla HUP-171 yazılmıştı.)
+- Yeni `yıldıztop` resmi ve `drawBall` içinde cilalı top ışığı. UEFA deseni kullanılmadı. Kaleci dışındaki toplar değişmedi.
+- Testler: birim, derleme, tarayıcıda vücut oyunları ve kamerasız oyun geçti. Video ve reklam testi yerelde çalıştırılmadı. Gerçek telefonda denenmedi. Kapak ve ana sayfa tanıtımı eski topla.
+- **Rapor:** Kaleci'de top artık parlak, yıldızlı ve daha 3D, son testten geçince yayınlanacak.
