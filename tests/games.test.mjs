@@ -18,6 +18,7 @@ import { drawFront } from '../src/engine/hand.js';
 import { apart, newCount } from '../src/engine/count.js';
 import { jellyAt, makeThrow, path, RULES as BEAM, THROWS } from '../src/engine/beam.js';
 import { flow, wrong } from '../src/engine/circuit.js';
+import { LANGS as LINGO_LANGS, pool as lingoPool, romaji, WORDS as LEXICON } from '../src/engine/lingo.js';
 import { alike, NAMES as ONSET, newSounds, PICS as SOUND_PICS, RULES as SOUND_RULES } from '../src/engine/onset.js';
 import { voiceFor } from '../src/engine/speak.js';
 import { newForecast, RULES as CLOSET, SKIES, SKY_KEYS } from '../src/engine/weather.js';
@@ -2137,4 +2138,39 @@ test('ilk ses: kamerada geçen ve kaybolan el seçmez, duran el bir kez seçer',
 
 test('ilk ses: her ekranda kart ve resimler ayrı durur, yazının altında ve düğmelerin üstünde kalır', () => {
   for (const mode in SOUND_RULES) for (const [W, H] of [[1280, 720], [1280, 640], [1280, 590], [960, 720], [640, 1280], [720, 1280], [640, 960], [720, 960]]) { const g = new Game('onset', W, H, null, { touch: true, mode }); g.onsetDeal(); g.onset_.voice = true; const P = g.onsetPlace(), S = g.onsetSpots(), m = `${mode} ${W}x${H}`; assert.equal(S.length, SOUND_RULES[mode].n + 1); assert.ok(P.r > g.U * .08, `${m} ${P.r}`); assert.ok(P.card.y - P.card.r > P.text.y + P.text.z * .55, `${m} yazı`); S.forEach((a, i) => { assert.ok(a.x - a.r > 0 && a.x + a.r < W, m); assert.ok(a.y + a.r < H * .89, `${m} alt`); S.slice(i + 1).forEach(b => { assert.ok(Math.max(Math.abs(a.x - b.x), Math.abs(a.y - b.y)) > a.r + b.r, `${m} çakışma`); if (W === 1280) assert.ok(Math.hypot(a.x - b.x, a.y - b.y) >= 95, m); }); }); }
+});
+
+// --- Sözcük eşleri ---
+const pupil = (mode, W = 1280, H = 720, kind = 'en') => { const g = new Game('lingo', W, H, null, { touch: true, mode, kind }), t = new Touch(), step = (n = 1) => { for (let i = 0; i < n && !g.over; i++) g.update(1 / 60, t.hands(g, 1 / 60)); }; g.wait = 0; step(60); return { g, t, step }; };
+const pickWord = (s, ok, w = 0) => { const b = s.g.lingoSpots().find(b => b.w === w && b.o?.ok === ok); tap(s, b.x, b.y); s.step(2); return b; };
+
+test('sözcük eşleri: on dilde sözcükler tekrarsızdır, her dil çiftinde yeterince resim vardır', async () => {
+  for (const a of LINGO_LANGS) { const v = Object.values(LEXICON[a]); assert.equal(new Set(v).size, v.length, a); assert.ok(Object.keys(LEXICON[a]).every(k => SOUND_PICS.includes(k)), a); for (const b of LINGO_LANGS) if (a !== b) assert.ok(lingoPool(a, b).length >= 35, a + b); }
+  assert.equal(romaji('きかんしゃ'), 'kikansha'); assert.equal(romaji('ちょうちょ'), 'choucho'); assert.equal(romaji('ボール'), 'booru'); assert.ok(Object.values(LEXICON.ja).every(w => /^[a-z]{3,}$/.test(romaji(w))));
+  for (const l of LINGO_LANGS) { const L = (await import(`../src/i18n/diller/${l}.js`)), find = (o, k) => o?.[k] ? o : o && typeof o === 'object' ? Object.values(o).map(v => find(v, k)).find(Boolean) : null, w = find({ ...L }, 'lingoWords').lingoWords, V = find({ ...L }, 'versions').versions.lingo; assert.equal(w.length, 4, l); assert.ok(w[2].includes('{l}'), l); for (const k of LINGO_LANGS) assert.ok(V[k], l + k); assert.ok(V.title, l); }
+});
+
+test('sözcük eşleri: altı yeni sözcük, sonra yanılınanlar; hiçbiri art arda gelmez', () => {
+  for (let i = 0; i < 12; i++) { const s = pupil('resim', 1280, 720, LINGO_LANGS.filter(l => l !== 'tr')[i % 9]), { g } = s, seen = []; let n = 0, k = -1; while (!g.over && n++ < 900) { const Q = g.lingo_; if (g.lingoSpots().length && Q.t > .5) { if (Q.k !== k) { k = Q.k; seen.push(Q.pic); assert.equal(Q.sides[0].opts.filter(o => o.ok).length, 1); assert.equal(new Set(Q.sides[0].opts.map(o => o.pic)).size, 4); if (k === 1 || k === 3) { pickWord(s, false); continue; } } pickWord(s, true); } else s.step(10); } assert.ok(g.over); assert.equal(seen.length, 10); assert.equal(new Set(seen.slice(0, 6)).size, 6); assert.ok(seen.slice(6).includes(seen[1]) && seen.slice(6).includes(seen[3])); assert.equal(new Set(seen.slice(6)).size, 4); seen.forEach((p, j) => assert.notEqual(p, seen[j - 1])); assert.equal(g.score, 28); }
+});
+
+test('sözcük eşleri: yanlışsız oynayan tam puan alır', () => {
+  for (const mode of ['resim', 'ceviri', 'sozcuk']) for (const [W, H] of [[1280, 720], [640, 1280], [720, 960]]) { const s = pupil(mode, W, H, 'ja'), { g } = s; let n = 0; while (!g.over && n++ < 900) if (g.lingoSpots().length && g.lingo_.t > .5) pickWord(s, true); else s.step(10); assert.ok(g.over, mode); assert.equal(g.score, 30, mode); }
+});
+
+test('sözcük eşleri: iki kişide ilk bulan puanı alır, yanılan kısa süre bekler', () => {
+  const s = pupil('iki'), { g } = s; let Q = g.lingo_; pickWord(s, false, 0); assert.ok(Q.sides[0].wait > 1); assert.equal(g.lingoSpots().filter(b => b.w === 0).length, 0); assert.equal(g.lingoSpots().filter(b => b.w === 1).length, 3); pickWord(s, true, 1); assert.deepEqual(Q.pts, [0, 1]); assert.equal(Q.phase, 'won');
+  let n = 0; while (!g.over && n++ < 900) { Q = g.lingo_; if (g.lingoSpots().length && Q.t > .5) pickWord(s, true, Q.k % 3 ? 0 : 1); else s.step(10); } assert.ok(g.over); assert.deepEqual(Q.pts, [6, 3]); assert.equal(g.score, 6);
+});
+
+test('sözcük eşleri: kamerada geçen ve kaybolan el seçmez, iki el aynı anda oynayabilir', () => {
+  const g = new Game('lingo', 1280, 720, null, { mode: 'iki' }), hand = () => ({ hs: 90, l: [] }), a = hand(), b = hand(), pose = (h, p) => { h.l = Array.from({ length: 21 }, (_, i) => ({ x: p.x, y: p.y + (i === 0 ? 90 : 0) })); }, go = n => { for (let i = 0; i < n; i++) g.update(1 / 60, [a, b]); }; pose(a, { x: 300, y: 20 }); pose(b, { x: 900, y: 20 }); g.wait = 0; go(60); const Q = g.lingo_, P = g.lingoPlace(), right = w => Q.sides[w].opts.findIndex(o => o.ok), wrong = w => Q.sides[w].opts.findIndex(o => !o.ok);
+  for (let i = 0; i < 3; i++) { pose(a, P.at(i, 0)); pose(b, P.at(i, 1)); go(9); } assert.ok(Q.sides.every(s => s.opts.every(o => !o.at))); pose(a, { x: 300, y: 20 }); pose(b, { x: 900, y: 20 }); go(40);
+  a.lost = true; pose(a, P.at(right(0), 0)); go(60); assert.equal(Q.phase, 'plan'); a.lost = false; pose(a, P.at(wrong(0), 0)); go(10); pose(b, P.at(right(1), 1)); go(45); assert.equal(Q.phase, 'won'); assert.equal(Q.by, 1); assert.ok(Q.sides[0].wait > 0); assert.equal(g.turned(390, 844).lingo_, Q);
+});
+
+test('sözcük eşleri: iki yanlıştan sonra ipucu çıkar', () => { const s = pupil('ceviri'), { g } = s; pickWord(s, false); assert.ok(!g.lingoHint()); pickWord(s, false); assert.ok(g.lingoHint()); assert.equal(g.lingoStars(), 1); tap(s, 640, 20); s.step(3); assert.equal(g.lingo_.wrong, 2); });
+
+test('sözcük eşleri: her ekranda seçenekler ayrı durur, yazının altında ve düğmelerin üstünde kalır', () => {
+  for (const mode of ['resim', 'ceviri', 'sozcuk', 'iki']) for (const [W, H] of [[1280, 720], [1280, 640], [1280, 590], [960, 720], [640, 1280], [720, 1280], [640, 960], [720, 960]]) { const g = new Game('lingo', W, H, null, { touch: true, mode }); g.lingoDeal(); g.lingo_.voice = true; const P = g.lingoPlace(), S = g.lingoSpots(), m = `${mode} ${W}x${H}`; assert.ok(P.hh > g.U * .042 && P.hw > g.U * .07, `${m} ${P.hw} ${P.hh}`); assert.ok(P.ask.y - P.ask.hh > P.text.y + P.text.z * .55, `${m} yazı`); S.forEach((a, i) => { assert.ok(a.x - a.hw > 0 && a.x + a.hw < W, m); if (mode === 'iki' && a.o) assert.ok(a.w ? a.x - a.hw > W / 2 : a.x + a.hw < W / 2, m); assert.ok(a.y + a.hh < H * .89, `${m} alt`); S.slice(i + 1).forEach(b => { assert.ok(Math.abs(a.x - b.x) > a.hw + b.hw || Math.abs(a.y - b.y) > a.hh + b.hh, `${m} çakışma`); if (W === 1280) assert.ok(Math.hypot(a.x - b.x, a.y - b.y) >= (H < 700 ? 85 : 95), `${m} ara`); }); }); }
 });

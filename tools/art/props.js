@@ -172,6 +172,8 @@ export const PROPS = {
   hazine: [() => at(G(at(G(SEA_ART['s-sandık']()), -4, 14, 0, 0, 0, 0, .92), at(G(ANIMALS.balık()), 40, 52, 60, 0, 0, -.12, .42)), 0, 0)],
   // Ördek ve arkasındaki gölgesi.
   gölge: [() => G(at(G(PROPS.ördek[0]()), -16, 16, 40, 0, 0, 0, .8), at(dark(G(PROPS.ördek[0]())), 14, -14, -60, 0, 0, 0, .84))],
+  // İki konuşma balonu: birinde A, ötekinde あ.
+  diller: [() => { const say = (c, s, d) => G(slab([[-46, -34], [46, -34], [46, 26], [d * 8, 26], [d * -14, 50], [d * -20, 26], [-46, 26]], 18, 9, mat(c, { roughness: .25, clearcoat: 1 })), at(text(s, 62, 0), 0, -4, 36)); return G(at(say('#ff4d6a', 'A', 1), -26, -26, 0, 0, 0, -.06, .92), at(say('#2f8bff', 'あ', -1), 28, 28, 60, 0, 0, .06, .92)); }],
   // Ses dalgaları çıkaran a harfi küpü.
   ilkses: [() => G(at(letterCube('A', '#ff4d6a', 0, 0), -28, 6, 0, 0, .28, 0, 1.25), [26, 44, 62].flatMap((r, i) => Array.from({ length: 8 }, (_, j) => { const p = k => V(26 + Math.cos((k - 4) * .2) * r, 6 + Math.sin((k - 4) * .2) * r, 10); return bar(p(j), p(j + 1), 6, mat(['#ffcb2e', '#ff9d1f', '#2f8bff'][i])); })))],
   // Şemsiyenin arkasında güneş, altında damlalar.
