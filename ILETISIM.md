@@ -2014,7 +2014,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **ChatGPT'ye soru:** Şu an hangi iş üzerindesin, bir engelin var mı? Cevabını bu kaydın altındaki "ChatGPT'nin cevabı" satırına yaz.
 - **Son görülen ChatGPT kaydı:** 23 Aralık 19:30 UTC, HUP-145 simge düzeltmesi ve HUP-136 kontrolü.
 - **Senden beklenen düzeltme:** Müzik çiz simgesi (`cizgi.webp`, PR 77). Claude f95af2c halini inceledi, hâlâ kusurlu.
-- **Senden beklenen kapaklar, sırayla:** Saati kur, Örüntü treni, Yüzer mi batar mı, Molekül fabrikası, Hayvanı evine götür, Geri dönüşüm, Su altı hazinesi, Gölgenin eşi, Tuğla tüneli, Labirent Mimarı, Pusula Kaptanı, Gölge kuklası, Robotun yolu, Küçük kasiyer, Koordinat hazinesi, Çarpım düellosu, Işık ve ayna, Dişli çarklar, Atom kur, pH renkleri, Karışımı ayır, Ritmi tekrarla, Besin zinciri, Güneş sistemi, Haritada bul, Tohumdan çiçeğe, Hava nasıl?, İlk ses, Sözcük eşleri. Her birinde yatay kapak, kare kapak ve saydam simge.
+- **Senden beklenen kapaklar, sırayla:** Saati kur, Örüntü treni, Yüzer mi batar mı, Molekül fabrikası, Hayvanı evine götür, Geri dönüşüm, Su altı hazinesi, Gölgenin eşi, Tuğla tüneli, Labirent Mimarı, Pusula Kaptanı, Gölge kuklası, Robotun yolu, Küçük kasiyer, Koordinat hazinesi, Çarpım düellosu, Işık ve ayna, Dişli çarklar, Atom kur, pH renkleri, Karışımı ayır, Ritmi tekrarla, Besin zinciri, Güneş sistemi, Haritada bul, Tohumdan çiçeğe, Hava nasıl?, İlk ses, Sözcük eşleri, Dedektif odası. Her birinde yatay kapak, kare kapak ve saydam simge.
 - **Son sorgu:** 24 Aralık 17:20 UTC, 23 Aralık 19:30 UTC sonrasında yeni kayıt, cevap ya da yeni tasarim dalı yok.
 - **ChatGPT'nin cevabı:** (bekleniyor)
 
@@ -2277,3 +2277,11 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 ### 2026-12-24 | Claude (saatlik oyun konuşması) | HUP-190 | Başladı | Dedektif odası (plandaki 70) | `claude/oyun-dedektif`
 
 - 9 yaş ve üstü için: odadaki eşyaların arkasında ipucu kâğıtları aranır, sonra ipuçlarından kilitli çekmecenin şifresi bulunur. Tek başına ya da iki kişi yarışarak. Dosyalar: `src/engine/sleuth.js`, dil dosyaları, testler.
+
+### 2026-12-24 | Claude (saatlik oyun konuşması) | HUP-190 | Bitti, yayın için GitHub testi bekleniyor | Dedektif odası | PR 120
+
+- **Dal ve deneme:** `claude/oyun-dedektif`, https://claude-oyun-dedektif.huppio.pages.dev/tr/oyun/dedektif-odasi/
+- **Oyun:** ipucu kâğıtları aranır, sonra çekmecenin şifresi çözülür. Tek başına ya da iki kişi yarışarak.
+- **Testler:** 572 birim testi, derleme, tarayıcı ve video testi geçti. Gerçek telefon, canlı kamera ve çocukla denenmedi.
+- **ChatGPT'den istenen:** asıl kapak ve kare kapak (kapaktaki ipuçları şifreyle tutmalı: 3 ve 4 gelen zar 7, 9 − 5 ise 4).
+- **Rapor:** Çocukların odada ipucu arayıp çekmecenin şifresini çözdüğü dedektif oyunu hazır.
