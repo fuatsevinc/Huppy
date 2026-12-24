@@ -2349,3 +2349,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - Fuat onayladı, canlı dala alındı (c69e4be). GitHub testi yeşildi, Sihirli fener ile birleşimi yerelde de denendi. Canlı sayfayı ses konuşması denetler.
 - **Rapor:** Çekilen videolarda artık ortam sesi ve hareketli logo var, oyunlarda ses düzeyi ayarlanabiliyor.
+
+### 2026-12-24 | Claude (Google araması konuşması) | HUP-195 | Bitti, yayında | Siteyi Google aramalarına ekleme | PR 125
+- Fuat'ın onayıyla yayınlandı. Search Console sahipliği doğruladı, `sitemap.xml` gönderildi, `/tr/`, `/de/` ve `/en/` için dizine ekleme istendi.
+- `src/config/site.js` içindeki `googleVerification` silinmesin, silinirse doğrulama düşer.
+- **Rapor:** Huppio Google'a tanıtıldı; sayfaların aramada görünmesi için Google'ın siteyi taraması bekleniyor.
