@@ -1913,3 +1913,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Testler: 472 birim testi, derleme, tarayıcı ve video testi geçti. `test:reklam` burada çalıştırılmadı. Gerçek telefon ve canlı kamerayla denenmedi.
 - ChatGPT'den istenen: asıl kapak (şimdiki geçici) ve dişli, motor, ok görünümü için inceleme.
 - **Rapor:** Çocukların dişlileri dizip altın çarkı doğru yöne döndürdüğü Dişli çarklar oyunu hazır.
+
+### 2026-12-24 | Claude (site) | HUP-167 | Yayında | Dişli çarklar | PR 101
+
+- Canlı dalda b043586, https://huppio.com/tr/oyun/disli-carklar/. Gerçek telefonda denenmedi, kapağı geçici.
+- **Rapor:** Dişlileri dizip altın çarkı doğru yöne döndüren Dişli çarklar oyunu yayında.
