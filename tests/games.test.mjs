@@ -17,6 +17,7 @@ import { drawFront } from '../src/engine/hand.js';
 import { apart, newCount } from '../src/engine/count.js';
 import { jellyAt, makeThrow, path, RULES as BEAM, THROWS } from '../src/engine/beam.js';
 import { flow, wrong } from '../src/engine/circuit.js';
+import { RULES as GEARS, NEAR as GEAR_NEAR, answers as gearAnswers, machine as gearMachine, newLevel as newMachine, works as gearsWork } from '../src/engine/gears.js';
 import { RULES as MIRRORS, answers as mirrorAnswers, bounce, nearest, newLevel as newCave, solved as lightsUp, trace as traceLight } from '../src/engine/prism.js';
 import { RULES as TABLES, newCards, newTask } from '../src/engine/tug.js';
 import { RULES as SANDS, newClues, points, steps } from '../src/engine/treasure.js';
@@ -1753,4 +1754,36 @@ test('ışık ve ayna: kamerada geçmek çevirmez, durmak bir kez çevirir; kayb
 
 test('ışık ve ayna: tahta ve fenerler ekrana sığar, aynalar seçilecek kadar büyük', () => {
   for (const mode in MIRRORS) for (const [W, H] of [[1280, 720], [1280, 640], [1280, 590], [960, 720], [640, 1280], [720, 1280], [720, 960]]) { const g = new Game('prism', W, H, null, { touch: true, mode }), P = g.prismPlace(), m = `${mode} ${W}x${H}`; assert.ok(P.s > g.U * .115, `${m} ${P.s / g.U}`); assert.ok(P.x - P.s * .95 >= 0 && P.x + P.s * 6.95 <= (W > H ? W * .77 : W), m); assert.ok(P.y > (W > H ? H * .16 : P.stars.y + P.stars.r) && P.y + P.s * 5 < H * .88, `${m} ${P.y}`); }
+});
+
+// --- Dişli çarklar ---
+const gearer = (mode, W = 1280, H = 720) => { const g = new Game('gears', W, H, null, { touch: true, mode }), t = new Touch(), step = (n = 1) => { for (let i = 0; i < n && !g.over; i++) g.update(1 / 60, t.hands(g, 1 / 60)); }; g.wait = 0; step(2); return { g, t, step }; };
+const peg = (s, c) => { const p = s.g.gearsAt(c); tap(s, p.x, p.y); s.step(1); };
+
+test('dişli çarklar: komşular ters döner, üç dişli birbirine değerse sıkışır', () => {
+  for (let a = 0; a < 25; a++) { assert.ok(GEAR_NEAR[a].length >= 2 && GEAR_NEAR[a].length <= 6); for (const b of GEAR_NEAR[a]) assert.ok(GEAR_NEAR[b].includes(a)); }
+  const L = { motor: 0, goals: [{ c: 3, dir: -1 }], pegs: [1, 2, 5, 6] }; let M = gearMachine(L, [1, 2]); assert.deepEqual([0, 1, 2, 3].map(c => M.sign.get(c)), [1, -1, 1, -1]); assert.ok(gearsWork(L, [1, 2])); assert.ok(!gearsWork(L, [1])); L.goals[0].dir = 1; assert.ok(!gearsWork(L, [1, 2]));
+  M = gearMachine(L, [1, 5]); assert.ok(M.jam); assert.ok(M.clash.size >= 2); assert.ok(!gearMachine(L, [1, 7]).sign.has(20));
+});
+
+test('dişli çarklar: her makine çözülür, söylenen sayıda dişli yeter ve daha azı yetmez', () => {
+  for (const mode in GEARS) for (const m of GEARS[mode].maps) for (let i = 0; i < 12; i++) { const L = newMachine(m, GEARS[mode]), all = [L.motor, ...L.goals.map(g => g.c), ...L.pegs]; assert.equal(new Set(all).size, all.length); assert.equal(all.length, 25 - m[1]); assert.equal(L.goals.length, GEARS[mode].goals || 1); assert.ok(!gearsWork(L, [])); for (const a of L.answers) { assert.equal(a.length, m[0]); assert.ok(a.every(c => L.pegs.includes(c))); assert.ok(gearsWork(L, a)); } assert.equal(gearAnswers(L, m[0] - 1).length, 0); if (mode === 'iki') assert.ok(L.goals[0].c % 5 < 2 && L.goals[1].c % 5 > 2); }
+});
+
+test('dişli çarklar: en az dişliyle kuran tam puan alır', () => {
+  for (const mode in GEARS) for (const [W, H] of [[1280, 720], [640, 1280], [720, 960]]) { const s = gearer(mode, W, H), { g } = s; let n = 0; while (!g.over && n++ < 900) { const Q = g.gears_; if (Q.phase === 'plan') peg(s, Q.level.answers[0].find(c => !Q.placed.includes(c))); else s.step(5); } assert.ok(g.over, mode); assert.equal(g.score, 24, mode); }
+});
+
+test('dişli çarklar: dişli takılır ve çıkar, fazlası yıldız götürür, takılana ipucu gelir', () => {
+  const s = gearer('zor'), { g } = s, Q = g.gears_, c = Q.level.answers[0][0]; peg(s, c); assert.deepEqual(Q.placed, [c]); s.step(20); peg(s, c); assert.deepEqual(Q.placed, []); assert.equal(g.gearsHint(), -1); Q.idle = 31; assert.ok(Q.level.answers.some(a => a.includes(g.gearsHint())));
+  const bad = Q.level.pegs.find(p => !Q.level.answers.some(a => a.includes(p))); Q.placed = [bad]; assert.equal(g.gearsHint(), bad); Q.placed = Q.level.pegs.slice(0, Q.level.par + 1); assert.equal(g.gearsStars(), 2); Q.placed = Q.level.pegs.slice(0, Q.level.par + 3); assert.equal(g.gearsStars(), 1);
+});
+
+test('dişli çarklar: kamerada geçmek takmaz, durmak bir kez takar; kaybolan el sayılmaz', () => {
+  const g = new Game('gears', 1280, 720, null, { mode: 'zor' }), h = { hs: 90, l: [] }, pose = p => { h.l = Array.from({ length: 21 }, () => ({ x: p.x, y: p.y })); }, go = n => { for (let i = 0; i < n; i++) g.update(1 / 60, [h]); }, away = { x: 1200, y: 700 }; pose(away); g.wait = 0; go(8); const Q = g.gears_, c = Q.level.pegs[0];
+  for (const b of g.gearsSpots()) { pose(b); go(8); } assert.equal(Q.moves, 0); pose(away); go(40); h.lost = true; pose(g.gearsAt(c)); go(60); assert.equal(Q.moves, 0); h.lost = false; go(40); assert.deepEqual(Q.placed, [c]); go(150); assert.equal(Q.moves, 1); assert.equal(g.turned(390, 844).gears_, Q);
+});
+
+test('dişli çarklar: makine ekrana sığar, delikler seçilecek kadar büyük', () => {
+  for (const mode in GEARS) for (const [W, H] of [[1280, 720], [1280, 640], [1280, 590], [960, 720], [640, 1280], [720, 1280], [720, 960]]) { const g = new Game('gears', W, H, null, { touch: true, mode }), P = g.gearsPlace(), m = `${mode} ${W}x${H}`; assert.ok(P.s > g.U * .13, `${m} ${P.s / g.U}`); assert.ok(P.x >= 0 && P.x + P.w <= (W > H ? W * .77 : W), m); assert.ok(P.y > (W > H ? H * .16 : P.stars.y + P.stars.r) && P.y + P.h < H * .88, `${m} ${P.y}`); for (let c = 0; c < 25; c++) { const p = g.gearsAt(c); assert.ok(p.x - P.s * .54 > P.x && p.x + P.s * .54 < P.x + P.w && p.y - P.s * .54 > P.y && p.y + P.s * .54 < P.y + P.h, m + c); } }
 });

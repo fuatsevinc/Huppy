@@ -93,6 +93,7 @@ export default {
       treasure: 'Toca el punto de la pista: el primer número va a izquierda o derecha y el segundo arriba o abajo',
       tug: 'Toca la carta con el resultado antes que tu rival',
       prism: 'Toca los espejos para girarlos y lleva la luz hasta el cristal',
+      gears: 'Toca los agujeros para poner engranajes y haz girar la rueda dorada como indica la flecha',
       simon: 'Toca los colores en el mismo orden',
       rps: 'Toca piedra, papel o tijera',
       beat: 'Toca el aro cuando llegue la bola',
@@ -130,6 +131,7 @@ export default {
     compass: ['N', 'E', 'S', 'O'],
     alphabet: 'ABCDEFGHIJKLMNÑOPQRSTUVWXYZ',
     versions: {
+      gears: { kolay: 'Una rueda: desde 7 años', zor: 'Dos ruedas: desde 10 años', iki: 'Juntos: 2 jugadores' },
       prism: { kolay: 'Una luz: desde 7 años', zor: 'Luz dividida: desde 10 años', iki: 'Dos luces: juntos' },
       tug: { kolay: 'Tablas fáciles: desde 7 años', zor: 'Tablas difíciles: desde 9 años', iki: 'Dos jugadores' },
       treasure: { kolay: 'Isla de arena: desde 8 años', zor: 'Cuatro cuadrantes: desde 11 años', iki: 'Dos jugadores: tesoro oculto' },
@@ -531,6 +533,12 @@ export default {
       about: 'Una linterna brilla en la cueva oscura. La luz va recta y cambia de dirección al chocar con un espejo. Si giras bien los espejos, llega al cristal y lo hace brillar. Cuantos menos giros hagas, más estrellas conservas.',
       steps: ['Elige la versión: una luz, luz dividida o dos luces para resolver juntos.', 'Sigue con la vista la luz de la linterna: ¿en qué espejo choca y adónde va después?', 'Mantén el dedo un momento sobre un espejo y girará. Sin cámara basta con tocar.', 'Cuando todos los cristales brillan, el mapa está resuelto. Hay ocho mapas.'],
       tips: ['Una roca detiene la luz, así que tienes que rodearla.', 'El espejo de cristal rosa divide la luz: una parte sigue recta y otra gira.', 'Con dos luces, cada cristal quiere su propio color. Uno sigue el amarillo y el otro el azul.', 'Si te atascas, espera un poco: empezará a brillar un espejo que tienes que girar.'],
+    },
+    gears: {
+      name: 'Máquina de engranajes', how: 'Coloca los engranajes para que la rueda dorada gire bien',
+      about: 'El motor naranja gira, pero la rueda dorada está esperando. Pon engranajes en medio para llevarle el movimiento. Dos engranajes que se tocan giran en sentidos contrarios, así que importa cuántos pones. Cuando la rueda dorada gira como indica su flecha, la máquina funciona.',
+      steps: ['Elige la versión: una rueda, dos ruedas o una máquina para montar juntos.', 'Mira el motor naranja y la flecha de la rueda dorada.', 'Mantén el dedo un momento sobre un agujero vacío para poner un engranaje. Mantenlo sobre un engranaje para quitarlo. Sin cámara basta con tocar.', 'Cuando la rueda dorada se pone verde, la máquina está lista. Hay ocho máquinas.'],
+      tips: ['Si la rueda dorada está roja, gira al revés. Prueba a alargar el camino con un engranaje más.', 'Si tres engranajes se tocan entre sí, la máquina se atasca. Quita uno.', 'Cuantos menos engranajes uses, más estrellas conservas.', 'Si te atascas, espera un poco: el lugar correcto empezará a brillar.'],
     },
     simon: {
       name: 'Memoria de colores', how: 'Repite los colores en el mismo orden',

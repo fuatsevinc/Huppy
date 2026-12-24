@@ -95,6 +95,7 @@ export default {
       treasure: 'İpucundaki noktaya dokun: ilk sayı sağa sola, ikinci sayı yukarı aşağı',
       tug: 'Çarpımın sonucunu taşıyan karta rakibinden önce dokun',
       prism: 'Aynalara dokunup çevir, ışığı kristale ulaştır',
+      gears: 'Deliklere dokunup dişli tak, altın çarkı ok yönünde döndür',
       simon: 'Yanan renklere aynı sırayla dokun',
       rps: 'Taşa, kağıda ya da makasa dokun',
       beat: 'Top halkaya gelince halkaya dokun',
@@ -132,6 +133,7 @@ export default {
     compass: ['K', 'D', 'G', 'B'],
     alphabet: 'ABCÇDEFGĞHIİJKLMNOÖPRSŞTUÜVYZ',
     versions: {
+      gears: { kolay: 'Tek çark: 7 yaş üstü', zor: 'İki çark: 10 yaş üstü', iki: 'Birlikte: 2 oyuncu' },
       prism: { kolay: 'Tek ışık: 7 yaş üstü', zor: 'Bölünen ışık: 10 yaş üstü', iki: 'İki ışık: birlikte' },
       tug: { kolay: 'Kolay tablolar: 7 yaş üstü', zor: 'Zor tablolar: 9 yaş üstü', iki: 'İki kişi' },
       treasure: { kolay: 'Kum adası: 8 yaş üstü', zor: 'Dört bölge: 11 yaş üstü', iki: 'İki kişi: gizli hazine' },
@@ -533,6 +535,12 @@ export default {
       about: 'Karanlık mağarada bir fener yanıyor. Işık düz gider, aynaya çarpınca döner. Aynaları doğru yöne çevirirsen ışık kristale ulaşır ve kristal parlar. Ne kadar az çevirirsen o kadar çok yıldız kalır.',
       steps: ['Sürümü seç: tek ışık, bölünen ışık ya da birlikte oynanan iki ışık.', 'Fenerden çıkan ışığı gözünle izle: hangi aynaya çarpıyor, oradan nereye gidiyor?', 'Parmağını bir aynanın üstünde kısa süre tut, ayna döner. Kamerasız oynarken dokunman yeter.', 'Bütün kristaller yanınca harita biter. Sekiz harita var.'],
       tips: ['Kaya ışığı durdurur, etrafından dolaştırman gerekir.', 'Pembe cam ayna ışığı ikiye böler: bir kısmı düz geçer, bir kısmı döner.', 'İki ışıkta her kristal kendi rengini ister. Biriniz sarıyı, biriniz maviyi izleyin.', 'Takılırsan biraz bekle, çevirmen gereken bir ayna parlar.'],
+    },
+    gears: {
+      name: 'Dişli çarklar', how: 'Dişlileri diz, altın çark ok yönünde dönsün',
+      about: 'Turuncu motor dönüyor, altın çark ise bekliyor. Araya dişli takarak dönüşü altın çarka ulaştır. Yan yana iki dişli ters yöne döner, bu yüzden kaç dişli koyduğun önemlidir. Altın çark okun gösterdiği yöne dönünce makine çalışır.',
+      steps: ['Sürümü seç: tek çark, iki çark ya da birlikte kurulan makine.', 'Turuncu motora ve altın çarktaki oka bak.', 'Parmağını boş bir deliğin üstünde kısa süre tut, dişli takılır. Takılı dişlide tutarsan çıkar. Kamerasız oynarken dokunman yeter.', 'Altın çark yeşil olunca makine tamamdır. Sekiz makine var.'],
+      tips: ['Altın çark kırmızıysa ters yöne dönüyor demektir. Yolu bir dişli uzatmayı dene.', 'Üç dişli birbirine değerse makine sıkışır, birini çıkar.', 'Ne kadar az dişli kullanırsan o kadar çok yıldız kalır.', 'Takılırsan biraz bekle, doğru yer parlar.'],
     },
     simon: {
       name: 'Renk hafızası', how: 'Yanan renkleri aynı sırayla tekrarla',
