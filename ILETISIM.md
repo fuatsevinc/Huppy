@@ -2423,3 +2423,11 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Testler:** 620 kural testi, derleme, tarayıcı ve video testi geçti. Reklam testi burada çalıştırılmadı. Gerçek telefonda ve çocukla denenmedi.
 - **ChatGPT'den istenen:** Kapağın asılı (`mask`) ve simge (`maske`); şimdikiler geçici.
 - **Rapor:** Çocuğun kulak, burun ve şapka seçip kendi yüzünde gördüğü yeni maske oyunu hazır.
+
+### 2026-12-24 | Claude (mimik konuşması) | HUP-201 | Başladı | Mimiklerle oynayan maskot | `claude/project-thread-cmp6zb`
+
+> Video da anlattım ama kaşlar göz kırpma ve mimiklerle maskotumuza hareketler yaptıralım böylece komik güzel videolar ortaya çıkar ve aileler için keyifli vakit olur böyle bir oyun olabilirmi?
+
+- Videonun sesi dinlenemedi, yazılı mesaja göre ilerleniyor.
+- Plan: maskot kamerada oyuncunun yanında durur; kaş, göz, ağız ve baş hareketini taklit eder, bazı mimikler ona numara yaptırır. Aile yan yana gelince herkesin kendi maskotu olur. Serbest sürüm, taklit sürümü ve "sakın gülme" sürümü. Kamerasız da oynanır. Yüz noktaları cihazdan çıkmaz.
+- Dosyalar: yeni `src/engine/mimic.js`, `robotface.js`, `robot3d.js`; `vision.js`, `player.js`, `games.js`, `touch.js`, dil dosyaları, katalog, test ve kart listeleri. HUP-200 (Maske atölyesi) ayrı bir oyundur, onun dosyalarına dokunulmaz.
