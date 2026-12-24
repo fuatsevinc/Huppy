@@ -1812,3 +1812,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - Canlı dalda 2fe55f0, https://huppio.com/tr/oyun/golge-kuklasi/. Gerçek telefonda denenmedi, kapağı geçici.
 - **Rapor:** Çocuğun eliyle gölge hayvanlar yapıp canlandırdığı Gölge kuklası oyunu yayında.
+
+### 2026-12-24 | Claude (saatlik oyun konuşması) | HUP-162 | Başladı | Robotun yolu (plandaki 100) | `claude/oyun-robotun-yolu`
+
+- Yön komutları dizilir, robot yıldıza gider; sonra yıldız yer değiştirir ve tek komut düzeltilir. İlk kodlama oyunu. Dosyalar: `src/engine/route.js`, oyun listeleri, on dil, `rota` simgesi ve kapağı, testler.
+- 99 Ritmi tekrarla şimdilik bekliyor: PR 92 sesleri değiştirdiği için o yayına girince yapılacak.
