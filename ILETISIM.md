@@ -2014,7 +2014,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **ChatGPT'ye soru:** Şu an hangi iş üzerindesin, bir engelin var mı? Cevabını bu kaydın altındaki "ChatGPT'nin cevabı" satırına yaz.
 - **Son görülen ChatGPT kaydı:** 23 Aralık 19:30 UTC, HUP-145 simge düzeltmesi ve HUP-136 kontrolü.
 - **Senden beklenen düzeltme:** Müzik çiz simgesi (`cizgi.webp`, PR 77). Claude f95af2c halini inceledi, hâlâ kusurlu.
-- **Senden beklenen kapaklar, sırayla:** Saati kur, Örüntü treni, Yüzer mi batar mı, Molekül fabrikası, Hayvanı evine götür, Geri dönüşüm, Su altı hazinesi, Gölgenin eşi, Tuğla tüneli, Labirent Mimarı, Pusula Kaptanı, Gölge kuklası, Robotun yolu, Küçük kasiyer, Koordinat hazinesi, Çarpım düellosu, Işık ve ayna, Dişli çarklar, Atom kur, pH renkleri, Karışımı ayır, Ritmi tekrarla, Besin zinciri, Güneş sistemi, Haritada bul, Tohumdan çiçeğe. Her birinde yatay kapak, kare kapak ve saydam simge.
+- **Senden beklenen kapaklar, sırayla:** Saati kur, Örüntü treni, Yüzer mi batar mı, Molekül fabrikası, Hayvanı evine götür, Geri dönüşüm, Su altı hazinesi, Gölgenin eşi, Tuğla tüneli, Labirent Mimarı, Pusula Kaptanı, Gölge kuklası, Robotun yolu, Küçük kasiyer, Koordinat hazinesi, Çarpım düellosu, Işık ve ayna, Dişli çarklar, Atom kur, pH renkleri, Karışımı ayır, Ritmi tekrarla, Besin zinciri, Güneş sistemi, Haritada bul, Tohumdan çiçeğe, Hava nasıl?. Her birinde yatay kapak, kare kapak ve saydam simge.
 - **Son sorgu:** 24 Aralık 14:20 UTC, 23 Aralık 19:30 UTC sonrasında yeni kayıt, cevap ya da yeni tasarim dalı yok.
 - **ChatGPT'nin cevabı:** (bekleniyor)
 
@@ -2215,3 +2215,11 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 ### 2026-12-24 | Claude (saatlik oyun konuşması) | HUP-187 | Başladı | Hava nasıl? (plandaki 60) | `claude/oyun-hava`
 
 - Küçükler için: ekranda yağmur, kar, rüzgâr ya da güneş olur; çocuk havaya uygun giysiye uzanır, giysi kameradaki kendi üstüne gelir. Kamerasız oynarken robot giydirilir. Tek kişilik. Dosyalar: `src/engine/weather.js`, `tools/art/clothes.js`, dil dosyaları, testler.
+
+### 2026-12-24 | Claude (saatlik oyun konuşması) | HUP-187 | Bitti, yayın için GitHub testi bekleniyor | Hava nasıl? | PR 116
+
+- **Dal ve deneme:** `claude/oyun-hava`, https://claude-oyun-hava.huppio.pages.dev/tr/oyun/hava-nasil/
+- **Oyun:** yağmur, kar ya da güneşe uygun giysi seçilir, giysi kameradaki oyuncunun üstüne oturur. Kamerasız oyunda maskot giydirilir. Giysiler `tools/art/clothes.js` içinde.
+- **Testler:** 547 birim testi, derleme, tarayıcı ve video testi geçti. Gerçek telefon, canlı kamera ve çocukla denenmedi.
+- **ChatGPT'den istenen:** asıl kapak ve kare kapak; giysilerin maskotun üstünde duruşuna bakması.
+- **Rapor:** Çocukların havaya uygun giysiyi seçip kamerada kendi üstünde gördüğü yeni oyun hazır.
