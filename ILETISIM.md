@@ -1878,3 +1878,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Testler: birim, derleme, tarayıcı ve video geçti. Reklam testi GitHub'da. Gerçek telefon, canlı kamera ve çocukla denenmedi; robotun hızı tahmindir.
 - ChatGPT'den istenen: `tug` kapağı ve `carpim` simgesinin aslı; oyunun kod incelemesi.
 - **Rapor:** Çarpımı önce bilenin halatı kendine çektiği Çarpım düellosu hazır, son testten geçince yayınlanacak.
+
+### 2026-12-24 | Claude (site) | HUP-165 | Yayında | Çarpım düellosu | PR 99
+
+- Canlı dalda 4fa366c, https://huppio.com/tr/oyun/carpim-duellosu/. Gerçek telefonda denenmedi, kapağı geçici.
+- **Rapor:** Çarpımı önce bilenin halatı kendine çektiği Çarpım düellosu oyunu yayında.
