@@ -47,6 +47,7 @@ import './split.js';
 import './echo.js';
 import './chain.js';
 import './solar.js';
+import './atlas.js';
 import './brick.js';
 import './sling.js';
 import './sketch.js';

@@ -5,6 +5,7 @@ import { ANIMALS } from './animals.js';
 import { WASTE_ART } from './waste.js';
 import { SEA_ART } from './sea.js';
 import { PLANET_ART } from './planets.js';
+import { earth, pin } from './atlas.js';
 import { hand, person } from './people.js';
 const C = c => new THREE.Color(c), ring = (R, r, m) => new THREE.Mesh(new THREE.TorusGeometry(R, r, 24, 96), m), disc = (r, h, m, b = 4) => lathe([[0, h / 2], [r - b, h / 2], [r - b * .3, h / 2 - b * .3], [r, h / 2 - b], [r, -h / 2 + b], [r - b * .3, -h / 2 + b * .3], [r - b, -h / 2], [0, -h / 2]], m, false), face = m => { m.rotation.x = Math.PI / 2; return G(m); };
 const leaf = (x, y, z, a) => { const l = ball(1, mat('#3fbf4b', { roughness: .5 }), 32); return at(l, x, y, z, .3, .4, a, [25, 11, 4]); }, stem = (x, y, h = 24) => tube([V(x, y + 8), V(x + 1, y - h * .5), V(x + 7, y - h)], 4.5, mat('#6b4326'));
@@ -167,6 +168,8 @@ export const PROPS = {
   hazine: [() => at(G(at(G(SEA_ART['s-sandık']()), -4, 14, 0, 0, 0, 0, .92), at(G(ANIMALS.balık()), 40, 52, 60, 0, 0, -.12, .42)), 0, 0)],
   // Ördek ve arkasındaki gölgesi.
   gölge: [() => G(at(G(PROPS.ördek[0]()), -16, 16, 40, 0, 0, 0, .8), at(dark(G(PROPS.ördek[0]())), 14, -14, -60, 0, 0, 0, .84))],
+  // Dünya'nın üstünde kırmızı işaret.
+  yerkure: [() => G(at(earth(66), -6, 12, 0), at(pin(), 24, -18, 62, 0, 0, .2, .8))],
   // Güneş, Dünya ve Satürn.
   gezegenler: [() => G(at(G(PLANET_ART.gunes()), -44, 34, -30, 0, 0, 0, .62), at(G(PLANET_ART.saturn()), 26, 28, 20, 0, 0, 0, .78), at(G(PLANET_ART.dunya()), 34, -48, 30, 0, 0, 0, .38))],
   // Ottan tavşana giden ok.
