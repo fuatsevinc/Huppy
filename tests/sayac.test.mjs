@@ -10,6 +10,7 @@ import { front, order } from '../src/data/populer.js';
 import { CATALOG, FEATURED } from '../src/data/catalog.js';
 import { onRequestPost } from '../functions/api/sayac.js';
 import { onRequestGet as populer } from '../functions/api/populer.js';
+import { onRequestGet as ozet } from '../functions/api/ozet.js';
 import { onRequestGet as sayfa } from '../functions/istatistik/index.js';
 import { onRequest } from '../functions/_middleware.js';
 
@@ -92,4 +93,17 @@ test('bağlantıyla gelenler ayrı tabloda toplanır ve istatistikte görünür'
 });
 test('eski veritabanında yeni tablo kendiliğinden kurulur', async () => {
   const s = setup(); await s.post({ oyun: 'pop', tur: 1, saniye: 9 }); await s.env.DB.prepare('DROP TABLE ziyaret').run(); assert.equal((await s.see()).status, 200); assert.equal(s.rows().length, 1);
+});
+test('sayfa açılışları yalnızca günlük toplam olarak sayılır', async () => {
+  const s = setup(); for (const [b, u, h] of [[{ sayfa: true }], [{ sayfa: true, oyun: 'pop', tur: 1, saniye: 9 }, UA.mac], [{ sayfa: 5 }], [{ sayfa: true }, 'Googlebot/2.1'], [{ sayfa: true }, UA.mac, { dnt: '1' }], [{ sayfa: true }, UA.mac, { origin: 'https://kotu.dev' }]]) assert.equal((await s.post(b, u, h)).status, 204);
+  assert.deepEqual((await s.env.DB.prepare('SELECT * FROM sayfa').all()).results.map(r => ({ ...r })), [{ gun: day(), acilis: 2 }]);
+  assert.match(await (await s.see('?gun=7')).text(), /Sayfa açılışları<\/h2><p><b>2<\/b>/);
+});
+test('herkese açık özet günlük toplamları ve popülerleri verir, başka bir şey vermez', async () => {
+  const s = setup(), ask = env => ozet({ env, request: new Request(HOST + '/api/ozet?x=1'), waitUntil() {} }); assert.equal((await ask({})).status, 503);
+  let d = await (await ask(s.env)).json(); assert.equal(d.gunler.length, 28); assert.equal(d.gunler.at(-1).gun, day()); assert.deepEqual(d.oyunlar, []);
+  await s.post({ sayfa: true }); await s.post({ oyun: 'pop', tur: 2, saniye: 30, kaynak: 'tiktok' }); await s.post({ oyun: 'pop', tur: 1, saniye: 9 }, UA.mac); await s.post({ oyun: 'kick', tur: 1, saniye: 50 });
+  const r = await ask(s.env); assert.match(r.headers.get('cache-control'), /max-age=300/); d = await r.json();
+  assert.deepEqual(Object.keys(d), ['zaman', 'gunler', 'oyunlar']); assert.deepEqual(d.gunler.at(-1), { gun: day(), sayfa: 1, tur: 4, saniye: 89 }); assert.deepEqual(d.gunler[0], { gun: day(27), sayfa: 0, tur: 0, saniye: 0 });
+  assert.deepEqual(d.oyunlar, [{ ad: KNOWN.pop.name, adres: `/tr/oyun/${KNOWN.pop.slug}/`, tur: 3 }, { ad: KNOWN.kick.name, adres: `/tr/oyun/${KNOWN.kick.slug}/`, tur: 1 }]);
 });

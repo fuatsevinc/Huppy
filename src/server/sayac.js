@@ -17,7 +17,8 @@ export const robot = (ua = '') => !ua || /bot\b|crawl|spider|headless|lighthouse
 export const day = (back = 0, now = Date.now()) => { const d = new Date(new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Berlin' }).format(now) + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() - back); return d.toISOString().slice(0, 10); };
 
 const TABLES = ['CREATE TABLE IF NOT EXISTS oynanma (gun TEXT NOT NULL, oyun TEXT NOT NULL, cihaz TEXT NOT NULL, dokunma INTEGER NOT NULL, tur INTEGER NOT NULL, saniye INTEGER NOT NULL, PRIMARY KEY (gun, oyun, cihaz, dokunma)) WITHOUT ROWID',
-  'CREATE TABLE IF NOT EXISTS ziyaret (gun TEXT NOT NULL, kaynak TEXT NOT NULL, acilis INTEGER NOT NULL, basladi INTEGER NOT NULL, tur INTEGER NOT NULL, saniye INTEGER NOT NULL, PRIMARY KEY (gun, kaynak)) WITHOUT ROWID'];
+  'CREATE TABLE IF NOT EXISTS ziyaret (gun TEXT NOT NULL, kaynak TEXT NOT NULL, acilis INTEGER NOT NULL, basladi INTEGER NOT NULL, tur INTEGER NOT NULL, saniye INTEGER NOT NULL, PRIMARY KEY (gun, kaynak)) WITHOUT ROWID',
+  'CREATE TABLE IF NOT EXISTS sayfa (gun TEXT PRIMARY KEY, acilis INTEGER NOT NULL) WITHOUT ROWID'];
 // Tablolar ilk kullanımda kendiliğinden kurulur; veritabanını açmaktan başka hazırlık gerekmez.
 export async function query(db, sql, ...values) {
   const run = () => db.prepare(sql).bind(...values).all();
@@ -28,6 +29,9 @@ export const add = (db, r) => query(db, 'INSERT INTO oynanma VALUES (?, ?, ?, ?,
 // Bağlantıyla gelenler: kaç geliş, kaçında oyuna başlandı, kaç tur ve saniye. Hangi oyun olduğu kaynakla birlikte yazılmaz.
 export const visit = (db, r) => query(db, 'INSERT INTO ziyaret VALUES (?, ?, ?, ?, ?, ?) ON CONFLICT DO UPDATE SET acilis = acilis + excluded.acilis, basladi = basladi + excluded.basladi, tur = tur + excluded.tur, saniye = saniye + excluded.saniye', r.gun, r.kaynak, r.acilis || 0, r.basladi || 0, r.tur || 0, r.saniye || 0);
 
+// Sayfa açılışları: yalnızca günün toplamı. Hangi sayfa olduğu yazılmaz.
+export const open = (db, gun) => query(db, 'INSERT INTO sayfa VALUES (?, 1) ON CONFLICT DO UPDATE SET acilis = acilis + 1', gun);
+
 // Oyunların listesi derlemede yazılır (src/pages/oyunlar.json.js); yeni oyun için burada bir şey değişmez.
 let list = null;
 export async function games(env, url) { if (!list) { const r = await env.ASSETS.fetch(new URL('/oyunlar.json', url)); if (!r.ok) throw new Error('oyunlar.json yok'); list = await r.json(); } return list; }
@@ -35,6 +39,7 @@ export async function games(env, url) { if (!list) { const r = await env.ASSETS.
 // Gelen iletiyi denetler. Uymayan ileti sayılmaz.
 export function read(text, known) {
   let d; try { d = JSON.parse(text); } catch { return null; }
+  if (d?.sayfa === true) return { sayfa: 1 };
   const kaynak = typeof d?.kaynak === 'string' && Object.hasOwn(SOURCES, d.kaynak) ? d.kaynak : '';
   if (d?.acilis === true) return kaynak ? { kaynak, acilis: 1 } : null;
   const whole = (n, max) => Number.isInteger(n) && n >= 0 && n <= max;
