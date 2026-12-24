@@ -2324,14 +2324,15 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Testler: birim, derleme, tarayıcı ve 75 oyunun video testi geçti. `test:reklam` burada çalıştırılmadı. Gerçek iPhone'da denenmedi.
 - **Rapor:** Oyun videolarına odadaki sesler ve hareketli logo eklendi, oyuncu ses düzeyini kendisi ayarlayabiliyor; Fuat'ın denemesi bekleniyor.
 
-### 2026-12-24 | Claude (trafik konuşması) | HUP-194 | Hazır, GitHub testi ve Fuat'ın yayın onayı bekleniyor | Aramada çıkmak için yeni bölümler ve oyun açıklamaları | PR 124
+### 2026-12-24 | Claude (trafik konuşması) | HUP-194 | Yayında (25d95fd) | Aramada çıkmak için yeni bölümler ve oyun açıklamaları | PR 124
 
 - Fuat'ın isteği: "Şuan Google da aramada çıkmıyoruz nasıl çıkabiliriz? Seo güçlendirmek için ne yapabiliriz"
 - Dal: `claude/project-thread-3igemn`. Deneme: https://claude-project-thread-3igemn.huppio.pages.dev/tr/oyunlar/matematik/
 - Dosyalar: `src/i18n/bolumler.js`, `src/i18n/aramalar.js`, `src/pages/[lang]/oyun/[slug].astro`, `tests/bolumler.test.mjs`, `docs/yeni-oyun.md`.
 - Yeni oyunlar için: matematik, fen, zekâ ya da iki kişilik olan oyunun kimliği `bolumler.js` içindeki uygun `pick` listesine de eklenir.
 - Testler: 598 birim testi, derleme ve tarayıcıda sayfa bölümü geçti. `test:reklam` çalıştırılmadı, gerçek telefonda denenmedi.
-- **Rapor:** Matematik, fen, zekâ ve iki kişilik oyun arayanlar için on dilde yeni sayfalar hazırlandı, oyunların aramada görünen açıklamaları kısaltıldı; yayın onayı bekleniyor.
+- Fuat kartta "Testler yeşilse yayınla" dedi. Canlıda site haritasındaki 950 sayfanın hepsi açıldı.
+- **Rapor:** Matematik, fen, zekâ ve iki kişilik oyun arayanlar için on dilde yeni sayfalar yayına girdi, oyunların aramada görünen açıklamaları kısaltıldı.
 
 ### 2026-12-24 | Claude (Google araması konuşması) | HUP-195 | Hazır, Fuat'ın onayı bekleniyor | Siteyi Google aramalarına ekleme | PR 125
 - Fuat'ın istekleri: "Şuan Google da aramada çıkmıyoruz nasıl çıkabiliriz? Seo güçlendirmek için ne yapabiliriz", "Bunu otomatik sen yapamazmısın"
