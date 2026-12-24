@@ -75,6 +75,12 @@ const text = (t, size, z, color = '#fff', line = '#1c1430') => { const m = new T
 
 // ad: [kuran işlev, çizim ayarı]
 // Harf küpü: ön, sağ ve üst yüzünde aynı harf. z ekseninde öne bakar, boyu 72.
+// Deney tüpü: renkli sıvı, üstünde saydam boş cam ve ağız halkası.
+export const vial = c => {
+  const pts = [[0, 74]]; for (let i = 0; i <= 10; i++) { const a = i / 10 * Math.PI / 2; pts.push([Math.sin(a) * 24, 50 + Math.cos(a) * 24]); } const turn = p => new THREE.LatheGeometry(p.map(([x, y]) => new THREE.Vector2(x, -y)), 48);
+  const liquid = new THREE.Mesh(turn([...pts, [24, -18], [0, -18]]), mat(c, { roughness: .15, clearcoat: 1, side: THREE.DoubleSide, emissive: c, emissiveIntensity: .2 })), glass = new THREE.Mesh(turn([[24.5, -18], [24.5, -62]]), mat('#cfeaff', { transparent: true, opacity: .6, roughness: .08, clearcoat: 1, side: THREE.DoubleSide })), shine = new THREE.Mesh(new THREE.CapsuleGeometry(3, 62, 8, 16), mat('#fff', { roughness: .2, emissive: '#fff', emissiveIntensity: .5 }));
+  return G(liquid, glass, at(ring(25, 4.5, mat('#e6f4ff', { roughness: .15, clearcoat: 1 })), 0, -62, 0, Math.PI / 2), at(shine, -12, 6, 20.5));
+};
 // Atom: ortada proton ve nötronlar, çevresinde eğik halkalarda elektronlar.
 export const atomic = () => {
   const m = c => mat(c, { roughness: .22, clearcoat: 1 }), dot = (r, c, x, y, z) => at(new THREE.Mesh(new THREE.SphereGeometry(r, 40, 28), m(c)), x, y, z);
@@ -142,6 +148,8 @@ export const PROPS = {
   hazine: [() => at(G(at(G(SEA_ART['s-sandık']()), -4, 14, 0, 0, 0, 0, .92), at(G(ANIMALS.balık()), 40, 52, 60, 0, 0, -.12, .42)), 0, 0)],
   // Ördek ve arkasındaki gölgesi.
   gölge: [() => G(at(G(PROPS.ördek[0]()), -16, 16, 40, 0, 0, 0, .8), at(dark(G(PROPS.ördek[0]())), 14, -14, -60, 0, 0, 0, .84))],
+  // Üç renkli deney tüpü.
+  tup: [() => G(at(vial('#f03e28'), -44, 4, 0, .1, .1, .22, .82), at(vial('#4cbf4a'), 0, 0, 10, .1, .1, 0, .9), at(vial('#6a3fc8'), 44, 4, 0, .1, .1, -.22, .82))],
   // Çekirdeği ve üç yörüngesi olan atom.
   cekirdek: [() => atomic()],
   // İç içe geçmiş iki dişli.

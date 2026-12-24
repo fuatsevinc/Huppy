@@ -31,6 +31,7 @@ export const scenes = {
   sling:  ['#ffa45c','#a8321a','topbot1 yildiz robot-sevinc'],
   brick:  ['#7a4df0','#1c1046',''],
   sketch: ['#6a2bd0','#180833',''],
+  acid: ['#5b93dc','#1d3f7c',''],
   atom: ['#5a40cc','#1a1050',''],
   gears: ['#17968a','#0a3f48',''],
   prism: ['#4a38a8','#120c33',''],
@@ -371,6 +372,12 @@ export function paint(ctx, id, time, target) {
       if(X>0){ run('#ffd9fb',4,max(12,X-11),Math.min(86,X)); line('#ff2fe650',4,X,0,X,100); line('#ff4fe9',1.3,X,0,X,100); if(X>12&&X<86){ oval('#ff18e060',X,at(X),10); oval('#ff18e0',X,at(X),6.5); oval('#fff',X,at(X),2.2); note(X+5,at(X)-13-3*beat,'#ffeb59'); } }
       else { oval('#c8ff3c',end,at(end),3.4); oval('#fff',end,at(end),1.4); }
       break;
+    }
+    case 'acid': {
+      // Ortadaki iki tüp yer değiştirir, renkler sıraya girer.
+      const k=t<.25?0:t<.5?(1-Math.cos((t-.25)/.25*Math.PI))/2:t<.95?1:0, up=sin(k*Math.PI)*9, set=[['#e32636',0],['#4cbf4a',2-k],['#ff9628',1+k],['#6a3fc8',3]];
+      x.fillStyle='#8a5a34'; x.fillRect(6,66,88,5);
+      set.forEach(([c,i],n)=>{ const X=17+i*22, Y=8+(n===1?-up*.5:n===2?up*.6:0); x.fillStyle='#ffffff66'; x.beginPath(); x.roundRect(X-7,Y,14,56,[2,2,7,7]); x.fill(); x.fillStyle=c; x.beginPath(); x.roundRect(X-6,Y+14,12,41,[0,0,6,6]); x.fill(); x.fillStyle='#ffffff90'; x.fillRect(X-4,Y+6,2,36); x.strokeStyle='#1c1430'; x.lineWidth=1.3; x.beginPath(); x.roundRect(X-7,Y,14,56,[2,2,7,7]); x.stroke(); x.fillStyle='#eaf4ff'; x.beginPath(); x.roundRect(X-8.5,Y-2,17,4,2); x.fill(); x.stroke(); }); break;
     }
     case 'atom': {
       // Çekirdek büyür, elektronlar kabuklarda döner.

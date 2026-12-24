@@ -95,6 +95,7 @@ export default {
       prism: 'Tippe auf die Spiegel, dreh sie und lenk das Licht zum Kristall',
       gears: 'Tippe auf die Löcher, setz Zahnräder ein und dreh das goldene Rad in Pfeilrichtung',
       atom: 'Tippe auf die Kugeln, füge Teilchen hinzu und bau das Atom auf der Karte',
+      acid: 'Tippe nacheinander auf zwei Röhrchen, sie tauschen die Plätze: von sauer nach basisch',
       simon: 'Tippe die Farben in derselben Reihenfolge an',
       rps: 'Tippe auf Stein, Papier oder Schere',
       beat: 'Tippe auf den Ring, wenn die Kugel ankommt',
@@ -124,7 +125,7 @@ export default {
     xrayParts: ['Daumen', 'Zeigefinger', 'Mittelfinger', 'Ringfinger', 'Kleiner Finger', 'Handgelenk', 'Handfläche'], xrayOnly: 'Nur das soll im Fenster sein: {part}', xrayHa: 'Ha ha ha!', xrayNote: 'Das ist eine Zeichnung, kein echtes Röntgenbild',
     xrayTasks: { el: 'Bring eine ganze Hand ins Fenster', kafa: 'Bring einen Kopf ins Fenster', gozler: 'Nur die Augen ins Fenster, der Mund bleibt draußen', disler: 'Nur die Zähne ins Fenster, die Augen bleiben draußen', agiz: 'Mach im Fenster den Mund ganz weit auf', elkafa: 'Ein Kopf und eine Hand in dasselbe Fenster', kafalar: 'Zwei Köpfe in ein Fenster', gulus: 'Alle machen im Fenster den Mund weit auf' },
     xrayFacts: ['Deine Hand hat 27 Knochen.', 'Dein Daumen hat 2 Knochen, jeder andere Finger hat 3.', 'In deinem Handgelenk sind 8 kleine Knochen.', 'In deiner Handfläche sind 5 lange Knochen.', 'Mehr als die Hälfte deiner Knochen sind in Händen und Füßen.', 'Babys haben mehr Knochen als Erwachsene. Beim Wachsen verbinden sich manche.', 'Dein kleinster Knochen ist im Ohr.'],
-    minutes: '{n} Min.', elements: ['Wasserstoff', 'Helium', 'Lithium', 'Beryllium', 'Bor', 'Kohlenstoff', 'Stickstoff', 'Sauerstoff', 'Fluor', 'Neon', 'Natrium', 'Magnesium'], particles: ['Proton', 'Neutron', 'Elektron'], molecules: ['Wasserstoff', 'Sauerstoff', 'Stickstoff', 'Wasser', 'Kohlenstoffdioxid', 'Ammoniak', 'Methan', 'Wasserstoffperoxid', 'Ethin (Acetylen)', 'Ethen', 'Ethan', 'Harnstoff', 'Kohlensäure', 'Essigsäure', 'Propan'], floats: 'Schwimmt', sinks: 'Sinkt', goal: 'Tor!', hit: 'Getroffen!', jump: 'Spring', duck: 'Duck dich', goRight: 'Nach rechts', goLeft: 'Nach links', punch: 'Schlag', kick: 'Tritt',
+    minutes: '{n} Min.', elements: ['Wasserstoff', 'Helium', 'Lithium', 'Beryllium', 'Bor', 'Kohlenstoff', 'Stickstoff', 'Sauerstoff', 'Fluor', 'Neon', 'Natrium', 'Magnesium'], particles: ['Proton', 'Neutron', 'Elektron'], liquids: ['Magensäure', 'Zitronensaft', 'Essig', 'Orangensaft', 'Tomatensaft', 'Kaffee', 'Milch', 'Reines Wasser', 'Meerwasser', 'Seifenwasser', 'Ammoniakwasser', 'Kalkwasser'], acidic: 'sauer', basic: 'basisch', molecules: ['Wasserstoff', 'Sauerstoff', 'Stickstoff', 'Wasser', 'Kohlenstoffdioxid', 'Ammoniak', 'Methan', 'Wasserstoffperoxid', 'Ethin (Acetylen)', 'Ethen', 'Ethan', 'Harnstoff', 'Kohlensäure', 'Essigsäure', 'Propan'], floats: 'Schwimmt', sinks: 'Sinkt', goal: 'Tor!', hit: 'Getroffen!', jump: 'Spring', duck: 'Duck dich', goRight: 'Nach rechts', goLeft: 'Nach links', punch: 'Schlag', kick: 'Tritt',
     bins: { paper: 'Papier', plastic: 'Plastik', metal: 'Metall', pack: 'Verpackung', mix: 'Papier und Verpackung', glass: 'Glas', bio: 'Bio', rest: 'Restmüll' },
     pullCorner: 'Greif die rote Ecke und zieh, bis die Fläche stimmt', withAdult: 'Spiel mit einem Erwachsenen', makeArea: 'Mach die Fläche {n} Quadrate groß', area: 'Fläche {n}', edge: 'Umfang {n}', sameEdge: 'Gleicher Umfang, andere Fläche!',
     modes: 'Wie spielen wir?', version: 'Version: {name}', film: 'Spielen und filmen', filmEnd: 'Video beenden und teilen', bothHands: 'Zeig beide Hände und nimm das Instrument', otherHand: 'Zeig auch die andere Hand', tuneDone: 'Bravo, gern noch mal von vorn', perfect: 'Perfekt', good: 'Gut',
@@ -132,6 +133,7 @@ export default {
     compass: ['N', 'O', 'S', 'W'],
     alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZÄÖÜ',
     versions: {
+      acid: { kolay: 'Farben ansehen: ab 10 Jahren', zor: 'Stoffe kennen: ab 12 Jahren', usta: 'H⁺-Konzentration: ab 14' },
       atom: { kolay: 'Zahlen sichtbar: ab 11 Jahren', zor: 'Karte lesen: ab 13 Jahren', iyon: 'Ionen: ab 14 Jahren' },
       gears: { kolay: 'Ein Rad: ab 7 Jahren', zor: 'Zwei Räder: ab 10 Jahren', iki: 'Gemeinsam: 2 Spieler' },
       prism: { kolay: 'Ein Licht: ab 7 Jahren', zor: 'Geteiltes Licht: ab 10 Jahren', iki: 'Zwei Lichter: gemeinsam' },
@@ -547,6 +549,12 @@ export default {
       about: 'Alles besteht aus Atomen. Füge Protonen, Neutronen und Elektronen hinzu, um das Atom auf der Karte zu bauen. Protonen und Neutronen kommen in den Kern, die Elektronen ordnen sich in den Schalen darum an. Ändert sich die Zahl der Protonen, ändert sich auch das Element.',
       steps: ['Wähle die Variante: leicht mit sichtbaren Zahlen, mit Karte zum Ablesen oder Ionen.', 'Schau auf die Karte: Die Zahl rechts oben ist die Zahl der Protonen, die Zahl links oben zählt Protonen und Neutronen zusammen.', 'Halte den Finger über eine Kugel, dann kommen nach und nach Teilchen dazu. Das Minus nimmt eins zurück. Ohne Kamera genügt ein Tippen.', 'Stimmen alle drei Zahlen, ist das Atom fertig. Es gibt sechs Atome.'],
       tips: ['Für die Neutronen ziehst du die rechte Zahl von der linken ab.', 'Ein Atom ohne Ladung hat genauso viele Elektronen wie Protonen.', 'Beim Ion bedeutet ein Plus fehlende Elektronen und ein Minus zusätzliche.', 'In die erste Schale passen zwei Elektronen, in die zweite acht. Ohne Zurücknehmen behältst du drei Sterne.'],
+    },
+    acid: {
+      name: 'pH-Farben', how: 'Sortiere die Flüssigkeiten von sauer nach basisch',
+      about: 'Zitrone schmeckt sauer, weil sie eine Säure enthält. Seifenwasser ist glitschig, weil es basisch ist. Der Indikator in den Röhrchen wird in Säure rot, in reinem Wasser grün und in einer Base violett. Sortiere die Röhrchen von ganz sauer bis ganz basisch.',
+      steps: ['Wähle die Variante: Farben ansehen, Stoffe am Namen erkennen oder die H⁺-Konzentration lesen.', 'Halte den Finger kurz über ein Röhrchen, dann ist es ausgewählt. Halte ihn danach über ein zweites, und sie tauschen die Plätze. Ohne Kamera genügt ein Tippen.', 'Die sauerste Flüssigkeit steht am Anfang, die basischste am Ende. Die Farbskala zeigt die Reihenfolge.', 'Stimmt die Reihenfolge, erscheinen die pH-Werte. Es gibt acht Regale.'],
+      tips: ['Rot und Orange sind sauer, Grün ist neutral, Blau und Violett sind basisch.', 'Helfen dir die Namen nicht, nimm den violetten Tropfen: Die Farben erscheinen, aber ein Stern geht weg.', 'Bei der Konzentration ist 10⁻² größer als 10⁻⁵, also saurer.', 'Das ist nur ein Spiel. Echte Putzmittel niemals probieren, daran riechen oder mischen.'],
     },
     simon: {
       name: 'Farben merken', how: 'Wiederhol die Farben in der gleichen Reihenfolge',

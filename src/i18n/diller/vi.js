@@ -95,6 +95,7 @@ export default {
       prism: 'Chạm vào gương để xoay và đưa ánh sáng đến viên pha lê',
       gears: 'Chạm vào các lỗ để lắp bánh răng và làm bánh xe vàng quay theo mũi tên',
       atom: 'Chạm vào các quả bóng để thêm hạt và dựng nguyên tử trên thẻ',
+      acid: 'Chạm lần lượt vào hai ống để đổi chỗ, xếp từ axit đến bazơ',
       simon: 'Chạm vào các màu theo đúng thứ tự',
       rps: 'Chạm vào búa, bao hoặc kéo',
       beat: 'Chạm vào vòng tròn khi bóng rơi tới',
@@ -124,7 +125,7 @@ export default {
     xrayParts: ['Ngón cái', 'Ngón trỏ', 'Ngón giữa', 'Ngón áp út', 'Ngón út', 'Cổ tay', 'Lòng bàn tay'], xrayOnly: 'Chỉ để thấy phần này trong cửa sổ: {part}', xrayHa: 'Ha ha ha!', xrayNote: 'Đây là hình vẽ, không phải ảnh X-quang thật',
     xrayTasks: { el: 'Đưa cả bàn tay vào cửa sổ', kafa: 'Đưa một cái đầu vào cửa sổ', gozler: 'Chỉ để thấy mắt, miệng ở ngoài', disler: 'Chỉ để thấy răng, mắt ở ngoài', agiz: 'Há miệng thật to trong cửa sổ', elkafa: 'Một cái đầu và một bàn tay trong cùng cửa sổ', kafalar: 'Hai cái đầu trong một cửa sổ', gulus: 'Mọi người cùng há miệng thật to trong cửa sổ' },
     xrayFacts: ['Mỗi bàn tay của bạn có 27 xương.', 'Ngón cái có 2 xương, mỗi ngón khác có 3 xương.', 'Cổ tay của bạn có 8 xương nhỏ.', 'Lòng bàn tay của bạn có 5 xương dài.', 'Hơn một nửa số xương của bạn nằm ở bàn tay và bàn chân.', 'Em bé có nhiều xương hơn người lớn. Khi lớn lên, một số xương dính liền lại.', 'Xương nhỏ nhất của bạn nằm trong tai.'],
-    minutes: '{n} phút', elements: ['Hydro', 'Heli', 'Lithi', 'Beryli', 'Bo', 'Carbon', 'Nitơ', 'Oxy', 'Flo', 'Neon', 'Natri', 'Magie'], particles: ['proton', 'neutron', 'electron'], molecules: ['Hydro', 'Oxy', 'Nitơ', 'Nước', 'Cacbon đioxit', 'Amoniac', 'Metan', 'Hydro peroxit', 'Axetilen', 'Etilen', 'Etan', 'Urê', 'Axit cacbonic', 'Axit axetic', 'Propan'], floats: 'Nổi', sinks: 'Chìm', goal: 'Vào rồi!', hit: 'Bạn bị trúng rồi!', jump: 'Nhảy', duck: 'Cúi xuống', goRight: 'Sang phải', goLeft: 'Sang trái', punch: 'Đấm', kick: 'Đá',
+    minutes: '{n} phút', elements: ['Hydro', 'Heli', 'Lithi', 'Beryli', 'Bo', 'Carbon', 'Nitơ', 'Oxy', 'Flo', 'Neon', 'Natri', 'Magie'], particles: ['proton', 'neutron', 'electron'], liquids: ['Axit dạ dày', 'Nước chanh', 'Giấm', 'Nước cam', 'Nước cà chua', 'Cà phê', 'Sữa', 'Nước tinh khiết', 'Nước biển', 'Nước xà phòng', 'Nước amoniac', 'Nước vôi trong'], acidic: 'axit', basic: 'bazơ', molecules: ['Hydro', 'Oxy', 'Nitơ', 'Nước', 'Cacbon đioxit', 'Amoniac', 'Metan', 'Hydro peroxit', 'Axetilen', 'Etilen', 'Etan', 'Urê', 'Axit cacbonic', 'Axit axetic', 'Propan'], floats: 'Nổi', sinks: 'Chìm', goal: 'Vào rồi!', hit: 'Bạn bị trúng rồi!', jump: 'Nhảy', duck: 'Cúi xuống', goRight: 'Sang phải', goLeft: 'Sang trái', punch: 'Đấm', kick: 'Đá',
     bins: { paper: 'Giấy', plastic: 'Nhựa', metal: 'Kim loại', pack: 'Bao bì', mix: 'Giấy và bao bì', glass: 'Thủy tinh', bio: 'Thức ăn thừa', rest: 'Rác khác' },
     pullCorner: 'Nắm góc đỏ và kéo để tìm diện tích đúng', withAdult: 'Chơi cùng người lớn', makeArea: 'Tạo diện tích {n} ô', area: 'Diện tích {n}', edge: 'Chu vi {n}', sameEdge: 'Cùng chu vi, khác diện tích!',
     modes: 'Chơi thế nào đây?', version: 'Phiên bản: {name}', film: 'Chơi và quay video', filmEnd: 'Kết thúc và chia sẻ video', bothHands: 'Đưa cả hai tay ra để cầm nhạc cụ', otherHand: 'Đưa cả tay kia ra nữa', tuneDone: 'Hoan hô, chơi lại nếu bạn muốn', perfect: 'Hoàn hảo', good: 'Tốt',
@@ -132,6 +133,7 @@ export default {
     compass: ['B', 'Đ', 'N', 'T'],
     alphabet: 'AĂÂBCDĐEÊGHIKLMNOÔƠPQRSTUƯVXY',
     versions: {
+      acid: { kolay: 'Nhìn màu: từ 10 tuổi', zor: 'Nhận biết chất lỏng: từ 12 tuổi', usta: 'Nồng độ H⁺: từ 14 tuổi' },
       atom: { kolay: 'Hiện sẵn số: từ 11 tuổi', zor: 'Đọc thẻ: từ 13 tuổi', iyon: 'Ion: từ 14 tuổi' },
       gears: { kolay: 'Một bánh xe: từ 7 tuổi', zor: 'Hai bánh xe: từ 10 tuổi', iki: 'Cùng chơi: 2 người' },
       prism: { kolay: 'Một luồng sáng: từ 7 tuổi', zor: 'Ánh sáng tách đôi: từ 10 tuổi', iki: 'Hai luồng sáng: cùng chơi' },
@@ -547,6 +549,12 @@ export default {
       about: 'Mọi thứ đều được tạo nên từ nguyên tử. Hãy thêm proton, neutron và electron để dựng nguyên tử trên thẻ. Proton và neutron vào hạt nhân, còn electron xếp vào các lớp vỏ xung quanh. Khi số proton thay đổi, nguyên tố cũng thay đổi.',
       steps: ['Chọn kiểu chơi: dễ với số hiện sẵn, tự đọc thẻ hoặc ion.', 'Nhìn thẻ: số ở góc trên bên phải là số proton, số ở góc trên bên trái là tổng proton và neutron.', 'Giữ ngón tay trên quả bóng, các hạt sẽ lần lượt được thêm vào. Nút trừ bớt đi một hạt. Khi không dùng camera, chỉ cần chạm.', 'Khi cả ba số đều đúng, nguyên tử hoàn thành. Có sáu nguyên tử.'],
       tips: ['Để tìm số neutron, lấy số bên trái trừ số bên phải.', 'Nguyên tử không mang điện có số electron bằng số proton.', 'Ở ion, dấu cộng nghĩa là thiếu electron, dấu trừ nghĩa là thừa electron.', 'Lớp thứ nhất chứa hai electron, lớp thứ hai chứa tám. Dựng mà không bớt hạt nào thì giữ được ba sao.'],
+    },
+    acid: {
+      name: 'Sắc màu pH', how: 'Xếp các chất lỏng từ axit nhất đến bazơ nhất',
+      about: 'Chanh có vị chua vì là axit. Nước xà phòng trơn vì là bazơ. Chất chỉ thị trong ống có màu đỏ khi gặp axit, màu xanh lá trong nước tinh khiết và màu tím khi gặp bazơ. Hãy xếp các ống từ axit nhất đến bazơ nhất.',
+      steps: ['Chọn kiểu chơi: nhìn màu, nhận biết chất lỏng qua tên hoặc đọc nồng độ H⁺.', 'Giữ ngón tay trên một ống một chút để chọn. Sau đó giữ trên ống thứ hai, hai ống sẽ đổi chỗ. Khi không dùng camera, chỉ cần chạm.', 'Chất axit nhất đứng đầu, chất bazơ nhất đứng cuối. Thang màu cho biết thứ tự.', 'Khi thứ tự đúng, các giá trị pH hiện ra. Có tám kệ.'],
+      tips: ['Đỏ và cam là axit, xanh lá là trung tính, xanh dương và tím là bazơ.', 'Nếu tên không giúp được, hãy dùng giọt màu tím: màu sẽ hiện ra nhưng bạn mất một sao.', 'Về nồng độ, 10⁻² lớn hơn 10⁻⁵ nên axit hơn.', 'Đây chỉ là trò chơi. Đừng bao giờ nếm, ngửi hay trộn chất tẩy rửa thật.'],
     },
     simon: {
       name: 'Nhớ màu sắc', how: 'Lặp lại các màu theo đúng thứ tự',

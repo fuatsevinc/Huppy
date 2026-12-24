@@ -97,6 +97,7 @@ export default {
       prism: 'Aynalara dokunup çevir, ışığı kristale ulaştır',
       gears: 'Deliklere dokunup dişli tak, altın çarkı ok yönünde döndür',
       atom: 'Toplara dokunup parçacık ekle, karttaki atomu kur',
+      acid: 'İki tüpe sırayla dokun, yerleri değişsin; asitten baza diz',
       simon: 'Yanan renklere aynı sırayla dokun',
       rps: 'Taşa, kağıda ya da makasa dokun',
       beat: 'Top halkaya gelince halkaya dokun',
@@ -126,7 +127,7 @@ export default {
     xrayParts: ['Başparmak', 'İşaret parmağı', 'Orta parmak', 'Yüzük parmağı', 'Serçe parmak', 'Bilek', 'Avuç'], xrayOnly: 'Pencerede yalnız bu görünsün: {part}', xrayHa: 'Ha ha ha!', xrayNote: 'Bu bir çizim, gerçek röntgen değil',
     xrayTasks: { el: 'Bütün bir eli pencereye sığdır', kafa: 'Bir kafayı pencereye sığdır', gozler: 'Yalnız gözler görünsün, ağız dışarıda kalsın', disler: 'Yalnız dişler görünsün, gözler dışarıda kalsın', agiz: 'Pencerenin içinde ağzını kocaman aç', elkafa: 'Bir kafa ve bir el aynı pencerede olsun', kafalar: 'İki kafa tek pencereye sığsın', gulus: 'Herkes pencerede ağzını kocaman açsın' },
     xrayFacts: ['Bir elinde 27 kemik var.', 'Başparmağında 2, öbür parmaklarında 3 kemik var.', 'Bileğinde 8 küçük kemik var.', 'Avucunun içinde 5 uzun kemik var.', 'Kemiklerinin yarısından fazlası ellerinde ve ayaklarındadır.', 'Bebeklerin kemikleri büyüklerden fazladır. Büyürken bazıları birleşir.', 'En küçük kemiğin kulağının içindedir.'],
-    minutes: '{n} dk', elements: ['Hidrojen', 'Helyum', 'Lityum', 'Berilyum', 'Bor', 'Karbon', 'Azot', 'Oksijen', 'Flor', 'Neon', 'Sodyum', 'Magnezyum'], particles: ['proton', 'nötron', 'elektron'], molecules: ['Hidrojen', 'Oksijen', 'Azot', 'Su', 'Karbondioksit', 'Amonyak', 'Metan', 'Hidrojen peroksit', 'Asetilen', 'Etilen', 'Etan', 'Üre', 'Karbonik asit', 'Asetik asit', 'Propan'], floats: 'Yüzer', sinks: 'Batar', goal: 'Gol!', hit: 'Çarptın!', jump: 'Zıpla', duck: 'Eğil', goRight: 'Sağa geç', goLeft: 'Sola geç', punch: 'Yumruk', kick: 'Tekme',
+    minutes: '{n} dk', elements: ['Hidrojen', 'Helyum', 'Lityum', 'Berilyum', 'Bor', 'Karbon', 'Azot', 'Oksijen', 'Flor', 'Neon', 'Sodyum', 'Magnezyum'], particles: ['proton', 'nötron', 'elektron'], liquids: ['Mide asidi', 'Limon suyu', 'Sirke', 'Portakal suyu', 'Domates suyu', 'Kahve', 'Süt', 'Saf su', 'Deniz suyu', 'Sabunlu su', 'Amonyaklı su', 'Kireç suyu'], acidic: 'asit', basic: 'baz', molecules: ['Hidrojen', 'Oksijen', 'Azot', 'Su', 'Karbondioksit', 'Amonyak', 'Metan', 'Hidrojen peroksit', 'Asetilen', 'Etilen', 'Etan', 'Üre', 'Karbonik asit', 'Asetik asit', 'Propan'], floats: 'Yüzer', sinks: 'Batar', goal: 'Gol!', hit: 'Çarptın!', jump: 'Zıpla', duck: 'Eğil', goRight: 'Sağa geç', goLeft: 'Sola geç', punch: 'Yumruk', kick: 'Tekme',
     bins: { paper: 'Kâğıt', plastic: 'Plastik', metal: 'Metal', pack: 'Ambalaj', mix: 'Kâğıt ve ambalaj', glass: 'Cam', bio: 'Yemek artığı', rest: 'Diğer' },
     pullCorner: 'Kırmızı köşeyi tut ve çek, istenen alanı bul', withAdult: 'Bir büyüğünle oyna', makeArea: 'Alanı {n} kare yap', area: 'Alan {n}', edge: 'Çevre {n}', sameEdge: 'Çevre aynı, alan farklı!',
     modes: 'Nasıl oynayalım?', version: 'Sürüm: {name}', film: 'Videoya çekerek oyna', filmEnd: 'Videoyu bitir ve paylaş', bothHands: 'İki elini göster, çalgıyı tut', otherHand: 'Öbür elini de göster', tuneDone: 'Bravo, baştan çalabilirsin', perfect: 'Harika', good: 'Güzel',
@@ -134,6 +135,7 @@ export default {
     compass: ['K', 'D', 'G', 'B'],
     alphabet: 'ABCÇDEFGĞHIİJKLMNOÖPRSŞTUÜVYZ',
     versions: {
+      acid: { kolay: 'Renge bak: 10 yaş üstü', zor: 'Maddeyi tanı: 12 yaş üstü', usta: 'H⁺ derişimi: 14 yaş üstü' },
       atom: { kolay: 'Sayılar belli: 11 yaş üstü', zor: 'Kartı oku: 13 yaş üstü', iyon: 'İyonlar: 14 yaş üstü' },
       gears: { kolay: 'Tek çark: 7 yaş üstü', zor: 'İki çark: 10 yaş üstü', iki: 'Birlikte: 2 oyuncu' },
       prism: { kolay: 'Tek ışık: 7 yaş üstü', zor: 'Bölünen ışık: 10 yaş üstü', iki: 'İki ışık: birlikte' },
@@ -549,6 +551,12 @@ export default {
       about: 'Her şey atomlardan oluşur. Karttaki atomu kurmak için proton, nötron ve elektron ekle. Proton ile nötron çekirdeğe gider, elektronlar çevredeki kabuklara dizilir. Proton sayısı değiştikçe elementin adı da değişir.',
       steps: ['Sürümü seç: sayıların yazdığı kolay sürüm, kartı okuduğun sürüm ya da iyonlar.', 'Karta bak: sağ üstteki sayı proton sayısı, sol üstteki sayı proton ile nötronun toplamıdır.', 'Parmağını bir topun üstünde tut, durdukça parçacık eklenir. Eksi düğmesi bir tanesini geri alır. Kamerasız oynarken dokunman yeter.', 'Üç sayı da doğru olunca atom tamamlanır. Altı atom var.'],
       tips: ['Nötron sayısını bulmak için soldaki sayıdan sağdakini çıkar.', 'Yüksüz atomda elektron sayısı proton sayısına eşittir.', 'İyonda artı işareti eksik elektronu, eksi işareti fazla elektronu gösterir.', 'İlk kabuk iki, ikinci kabuk sekiz elektron alır. Geri almadan kurarsan üç yıldız kalır.'],
+    },
+    acid: {
+      name: 'pH renkleri', how: 'Sıvıları en asitten en baza doğru sırala',
+      about: 'Limon ekşidir, çünkü asittir. Sabunlu su ise kaygandır, çünkü bazdır. Tüplere damlatılan ayıraç asitte kırmızı, saf suda yeşil, bazda mor olur. Tüpleri en asitten en baza doğru sırala.',
+      steps: ['Sürümü seç: renge bak, maddeyi adından tanı ya da H⁺ derişimini oku.', 'Parmağını bir tüpün üstünde kısa süre tut, tüp seçilir. Sonra ikinci tüpün üstünde tut, yerleri değişir. Kamerasız oynarken dokunman yeter.', 'En asit sıvı başta, en baz sıvı sonda durmalı. Renk cetveli sırayı gösterir.', 'Sıra doğru olunca pH sayıları görünür. Sekiz raf var.'],
+      tips: ['Kırmızı ve turuncu asit, yeşil nötr, mavi ve mor bazdır.', 'Adlardan bulamazsan mor damlaya dokun: renkler görünür ama bir yıldız gider.', 'Derişimde 10⁻² sayısı 10⁻⁵ sayısından büyüktür, yani daha asittir.', 'Bu oyun sanaldır. Gerçek temizlik maddelerini tatma, koklama ve karıştırma.'],
     },
     simon: {
       name: 'Renk hafızası', how: 'Yanan renkleri aynı sırayla tekrarla',

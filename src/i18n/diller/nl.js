@@ -95,6 +95,7 @@ export default {
       prism: 'Tik op de spiegels om ze te draaien en breng het licht naar het kristal',
       gears: 'Tik op de gaten om tandwielen te plaatsen en laat het gouden wiel met de pijl mee draaien',
       atom: 'Tik op de ballen om deeltjes toe te voegen en bouw het atoom op de kaart',
+      acid: 'Tik op twee buisjes om ze te wisselen en sorteer van zuur naar basisch',
       simon: 'Tik de kleuren in dezelfde volgorde aan',
       rps: 'Tik op steen, papier of schaar',
       beat: 'Tik op de ring als de bal er is',
@@ -124,7 +125,7 @@ export default {
     xrayParts: ['Duim', 'Wijsvinger', 'Middelvinger', 'Ringvinger', 'Pink', 'Pols', 'Handpalm'], xrayOnly: 'Laat alleen dit in het venster zien: {part}', xrayHa: 'Ha ha ha!', xrayNote: 'Dit is een tekening, geen echte röntgenfoto',
     xrayTasks: { el: 'Krijg een hele hand in het venster', kafa: 'Krijg een hoofd in het venster', gozler: 'Alleen de ogen in het venster, de mond erbuiten', disler: 'Alleen de tanden in het venster, de ogen erbuiten', agiz: 'Doe in het venster je mond wijd open', elkafa: 'Een hoofd en een hand in hetzelfde venster', kafalar: 'Twee hoofden in één venster', gulus: 'Allemaal de mond wijd open in een venster' },
     xrayFacts: ['Je hand heeft 27 botjes.', 'Je duim heeft 2 botjes, elke andere vinger heeft er 3.', 'Je pols heeft 8 kleine botjes.', 'Je handpalm heeft 5 lange botten.', 'Meer dan de helft van je botten zit in je handen en voeten.', 'Baby’s hebben meer botten dan volwassenen. Sommige groeien aan elkaar.', 'Je kleinste botje zit in je oor.'],
-    minutes: '{n} min', elements: ['Waterstof', 'Helium', 'Lithium', 'Beryllium', 'Boor', 'Koolstof', 'Stikstof', 'Zuurstof', 'Fluor', 'Neon', 'Natrium', 'Magnesium'], particles: ['proton', 'neutron', 'elektron'], molecules: ['Waterstof', 'Zuurstof', 'Stikstof', 'Water', 'Koolstofdioxide', 'Ammoniak', 'Methaan', 'Waterstofperoxide', 'Ethyn (acetyleen)', 'Etheen', 'Ethaan', 'Ureum', 'Koolzuur', 'Azijnzuur', 'Propaan'], floats: 'Drijft', sinks: 'Zinkt', goal: 'Doelpunt!', hit: 'Geraakt!', jump: 'Spring', duck: 'Buk', goRight: 'Naar rechts', goLeft: 'Naar links', punch: 'Stoot', kick: 'Trap',
+    minutes: '{n} min', elements: ['Waterstof', 'Helium', 'Lithium', 'Beryllium', 'Boor', 'Koolstof', 'Stikstof', 'Zuurstof', 'Fluor', 'Neon', 'Natrium', 'Magnesium'], particles: ['proton', 'neutron', 'elektron'], liquids: ['Maagzuur', 'Citroensap', 'Azijn', 'Sinaasappelsap', 'Tomatensap', 'Koffie', 'Melk', 'Zuiver water', 'Zeewater', 'Zeepwater', 'Ammoniakwater', 'Kalkwater'], acidic: 'zuur', basic: 'basisch', molecules: ['Waterstof', 'Zuurstof', 'Stikstof', 'Water', 'Koolstofdioxide', 'Ammoniak', 'Methaan', 'Waterstofperoxide', 'Ethyn (acetyleen)', 'Etheen', 'Ethaan', 'Ureum', 'Koolzuur', 'Azijnzuur', 'Propaan'], floats: 'Drijft', sinks: 'Zinkt', goal: 'Doelpunt!', hit: 'Geraakt!', jump: 'Spring', duck: 'Buk', goRight: 'Naar rechts', goLeft: 'Naar links', punch: 'Stoot', kick: 'Trap',
     bins: { paper: 'Papier', plastic: 'Plastic', metal: 'Metaal', pack: 'Verpakking', mix: 'Papier en verpakking', glass: 'Glas', bio: 'Etensresten', rest: 'Restafval' },
     pullCorner: 'Pak de rode hoek en trek tot de oppervlakte klopt', withAdult: 'Speel samen met een volwassene', makeArea: 'Maak een oppervlakte van {n} vierkantjes', area: 'Oppervlakte {n}', edge: 'Omtrek {n}', sameEdge: 'Zelfde omtrek, andere oppervlakte!',
     modes: 'Hoe wil je spelen?', version: 'Versie: {name}', film: 'Spelen en filmen', filmEnd: 'Video stoppen en delen', bothHands: 'Laat beide handen zien en pak het instrument', otherHand: 'Laat ook je andere hand zien', tuneDone: 'Bravo, speel het gerust nog eens', perfect: 'Perfect', good: 'Goed',
@@ -132,6 +133,7 @@ export default {
     compass: ['N', 'O', 'Z', 'W'],
     alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
     versions: {
+      acid: { kolay: 'Kijk naar de kleur: vanaf 10', zor: 'Ken de vloeistof: vanaf 12', usta: 'H⁺-concentratie: vanaf 14' },
       atom: { kolay: 'Getallen zichtbaar: vanaf 11', zor: 'Lees de kaart: vanaf 13', iyon: 'Ionen: vanaf 14' },
       gears: { kolay: 'Eén wiel: vanaf 7', zor: 'Twee wielen: vanaf 10', iki: 'Samen: 2 spelers' },
       prism: { kolay: 'Eén licht: vanaf 7', zor: 'Gesplitst licht: vanaf 10', iki: 'Twee lichten: samen' },
@@ -547,6 +549,12 @@ export default {
       about: 'Alles bestaat uit atomen. Voeg protonen, neutronen en elektronen toe om het atoom op de kaart te bouwen. Protonen en neutronen gaan naar de kern, elektronen komen in de schillen eromheen. Verandert het aantal protonen, dan verandert ook het element.',
       steps: ['Kies de versie: makkelijk met zichtbare getallen, met een kaart om te lezen of ionen.', 'Kijk naar de kaart: het getal rechtsboven is het aantal protonen, het getal linksboven telt protonen en neutronen samen.', 'Houd je vinger boven een bal en er komen steeds deeltjes bij. De min haalt er één weg. Zonder camera is tikken genoeg.', 'Kloppen alle drie de getallen, dan is het atoom klaar. Er zijn zes atomen.'],
       tips: ['Voor de neutronen trek je het rechter getal van het linker af.', 'Een atoom zonder lading heeft evenveel elektronen als protonen.', 'Bij een ion betekent een plus dat er elektronen missen en een min dat er extra zijn.', 'In de eerste schil passen twee elektronen, in de tweede acht. Haal niets weg en je houdt drie sterren.'],
+    },
+    acid: {
+      name: 'pH-kleuren', how: 'Sorteer de vloeistoffen van zuur naar basisch',
+      about: 'Citroen smaakt zuur omdat het een zuur is. Zeepwater voelt glad omdat het basisch is. De indicator in de buisjes wordt rood in zuur, groen in zuiver water en paars in een base. Sorteer de buisjes van het zuurst naar het meest basisch.',
+      steps: ['Kies de versie: kijk naar de kleur, herken de vloeistof aan de naam of lees de H⁺-concentratie.', 'Houd je vinger even boven een buisje om het te kiezen. Houd hem daarna boven een tweede en ze wisselen van plaats. Zonder camera is tikken genoeg.', 'De zuurste vloeistof staat vooraan, de meest basische achteraan. De kleurenschaal laat de volgorde zien.', 'Klopt de volgorde, dan verschijnen de pH-waarden. Er zijn acht rekken.'],
+      tips: ['Rood en oranje zijn zuur, groen is neutraal, blauw en paars zijn basisch.', 'Helpen de namen niet, gebruik dan de paarse druppel: de kleuren verschijnen, maar je verliest een ster.', 'Bij de concentratie is 10⁻² groter dan 10⁻⁵, dus zuurder.', 'Dit is maar een spel. Proef, ruik of meng nooit echte schoonmaakmiddelen.'],
     },
     simon: {
       name: 'Kleuren onthouden', how: 'Herhaal de kleuren in dezelfde volgorde',
