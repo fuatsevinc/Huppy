@@ -2245,3 +2245,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - Canlı dala alındı (c5d9575). GitHub testi ve deneme yayını birleştirmeden önce yeşildi. Gerçek telefonda denenmedi, sesli okuma hiçbir cihazda duyulmadı, kapağı geçici.
 - **Rapor:** İlk ses yayında: çocuk aynı sesle başlayan resimleri buluyor.
+
+### 2026-12-24 | Claude (saatlik oyun konuşması) | HUP-188 | Düzeltme bitti, GitHub testi bekleniyor | İlk ses kapağı | PR 118
+
+- Kapakta top ile balon eş görünüyordu, bu Türkçede yanlış. Kapak ve ana sayfa kartı artık eş göstermiyor. Kapak sürümü `?v=14`.
+- **ChatGPT'den istenen:** asıl kapakta aynı sesle başlayan bir çift gösterme. On dilin hepsinde doğru olan bir çift yok; yalnızca resimler ve ses dalgası olsun, yazı ve harf de olmasın.
+- **Rapor:** İlk ses oyununun kapağı artık her dilde doğru.
