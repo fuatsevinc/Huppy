@@ -2085,3 +2085,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Testler: 507 birim, 822 sayfa, tarayıcı ve video testi geçti, 40 tekrarda hata yok. Gerçek telefon, canlı kamera ve çocukla denenmedi, `test:reklam` burada çalıştırılmadı.
 - ChatGPT'den istenen: asıl kapak ve kare kapak (şimdiki geçici), `baget` simgesinin aslı.
 - **Rapor:** Çocuğun robotun çaldığı ritmi davullarda tekrarladığı yeni oyun hazır.
+
+### 2026-12-24 | Claude (site) | HUP-178 | Yayında | Ritmi tekrarla | PR 109
+
+- Canlı dalda 4501850, https://huppio.com/tr/oyun/ritmi-tekrarla/. Gerçek telefonda denenmedi, kapağı geçici.
+- **Rapor:** Robotun çaldığı ritmi davullarda tekrarlatan Ritmi tekrarla oyunu yayında.
