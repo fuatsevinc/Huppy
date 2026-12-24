@@ -1,0 +1,8 @@
+// "Haritada bul" oyununun küresi, işareti ve kapaktaki düz harita. Kıyılar oyunun kendi verisinden çizilir.
+import { THREE, G, at, ball, lathe, mat, texture } from './kit.js';
+import { LAND } from '../../src/engine/atlas-data.js';
+const coast = (x, px) => { x.beginPath(); for (const r of LAND) { let a = 0, b = 0; for (let i = 0; i < r.length; i += 2) { a += r[i]; b += r[i + 1]; const [u, v] = px(a / 10, b / 10); x[i ? 'lineTo' : 'moveTo'](u, v); } x.closePath(); } };
+export const earth = r => { const m = ball(r, mat('#fff', { map: texture(2048, 1024, (x, w, h) => { x.fillStyle = '#2f9bea'; x.fillRect(0, 0, w, h); for (const s of [0, -w]) { coast(x, (a, b) => [(a + 180) / 360 * w + s, (90 - b) / 180 * h]); x.fillStyle = '#5fc94e'; x.fill(); x.strokeStyle = '#f6ecc9'; x.lineWidth = 7; x.stroke(); } x.fillStyle = '#f4fbff'; x.fillRect(0, h * .94, w, h); }), roughness: .35, clearcoat: .8 }), 96); m.rotation.set(.45, -Math.PI / 2 - .35, 0); return G(m); };
+// Harita işareti: ucu (0, 0) noktasındadır, yukarı doğru uzanır.
+export const pin = (c = '#ff3b5c') => G(lathe([[0, 0], [6, 14], [26, 48], [34, 68], [33, 84], [24, 99], [10, 106], [0, 107]], mat(c, { roughness: .25, clearcoat: 1 })), at(ball(13, mat('#fff', { roughness: .3 })), 0, -72, 26));
+export const flat = x => { const g = x.createLinearGradient(0, 0, 0, 800); g.addColorStop(0, '#5cc3f5'); g.addColorStop(1, '#2a86d8'); x.fillStyle = g; x.fillRect(0, 0, 1200, 800); const px = d => (a, b) => [600 + (a - 17) * 7.6 * .82, 330 - (b - 38) * 7.6 + d]; for (const [d, f, s] of [[14, '#1c6fae', 0], [0, '#f6ecc9', 1]]) { coast(x, px(d)); x.fillStyle = f; x.fill(); if (s) { x.lineJoin = 'round'; x.strokeStyle = '#1c1430'; x.lineWidth = 5; x.stroke(); } } };

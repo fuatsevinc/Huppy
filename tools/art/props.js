@@ -4,6 +4,11 @@ import { coin } from '../../src/engine/cashier.js';
 import { ANIMALS } from './animals.js';
 import { WASTE_ART } from './waste.js';
 import { SEA_ART } from './sea.js';
+import { PLANET_ART } from './planets.js';
+import { GROWTH } from './growth.js';
+import { FOSSILS } from './fossils.js';
+import { CLOTHES } from './clothes.js';
+import { earth, pin } from './atlas.js';
 import { hand, person } from './people.js';
 const C = c => new THREE.Color(c), ring = (R, r, m) => new THREE.Mesh(new THREE.TorusGeometry(R, r, 24, 96), m), disc = (r, h, m, b = 4) => lathe([[0, h / 2], [r - b, h / 2], [r - b * .3, h / 2 - b * .3], [r, h / 2 - b], [r, -h / 2 + b], [r - b * .3, -h / 2 + b * .3], [r - b, -h / 2], [0, -h / 2]], m, false), face = m => { m.rotation.x = Math.PI / 2; return G(m); };
 const leaf = (x, y, z, a) => { const l = ball(1, mat('#3fbf4b', { roughness: .5 }), 32); return at(l, x, y, z, .3, .4, a, [25, 11, 4]); }, stem = (x, y, h = 24) => tube([V(x, y + 8), V(x + 1, y - h * .5), V(x + 7, y - h)], 4.5, mat('#6b4326'));
@@ -159,12 +164,40 @@ export const PROPS = {
   tuğla: [() => G(...[0, 1, 2, 3, 4].flatMap(r => [0, 1, 2, 3, 4].map(c => { const wall = r > 1 && (c === 1 || c === 3); return r > 1 && c === 2 ? null : at(box(28, 28, 26, 5, mat(wall ? '#b9b4d6' : ['#ff4d6a', '#ff9a2e', '#ffd23f', '#3ccf6e', '#3d8bff'][r], { roughness: .25, clearcoat: 1 })), (c - 2) * 31, (r - 2) * 31 - 8); })), at(ball(15, mat('#fff', { roughness: .1, clearcoat: 1, emissive: '#7ff3ff', emissiveIntensity: .25 })), 0, 32, 14), at(box(92, 17, 22, 8, mat('#ff4d63', { roughness: .2, clearcoat: 1 })), 0, 80, 10))],
   sapan: [() => G(at(slingshot(), 0, 24, 0, 0, 0, 0, .3), at(ballBot('#12b8c0'), 0, -44, 26, 0, 0, 0, .5))],
   çizgi: [() => { const m = mat('#9dff12', { metalness: .85, roughness: .1, clearcoat: 1, emissive: '#9dff12', emissiveIntensity: .3, envMap: STUDIO, envMapIntensity: .9 }); return G(tube([V(-66, 44), V(-48, -30), V(-20, -52), V(-2, 0), V(14, 46), V(44, 34), V(64, -40)], 13, m), at(ball(13, m), -66, 44), at(ball(13, m), 64, -40), at(ball(21, mat('#ff2fe0', { clearcoat: 1 })), -2, 0, 14)); }],
+  ...Object.fromEntries(Object.entries(CLOTHES).map(([k, f]) => ['c-' + k, [f]])),
+  ...Object.fromEntries(Object.entries(GROWTH).map(([k, f]) => ['y-' + k, [f]])),
+  ...Object.fromEntries(Object.entries(FOSSILS).map(([k, f]) => [k, [f]])),
+  ...Object.fromEntries(Object.entries(PLANET_ART).map(([k, f]) => ['g-' + k, [f]])),
   ...Object.fromEntries(Object.entries(ANIMALS).map(([k, f]) => ['h-' + k, [f]])),
   ...Object.fromEntries(Object.entries(WASTE_ART).map(([k, f]) => ['a-' + k, [f]])),
   ...Object.fromEntries(Object.entries(SEA_ART).map(([k, f]) => [k, [f]])),
   hazine: [() => at(G(at(G(SEA_ART['s-sandık']()), -4, 14, 0, 0, 0, 0, .92), at(G(ANIMALS.balık()), 40, 52, 60, 0, 0, -.12, .42)), 0, 0)],
   // Ördek ve arkasındaki gölgesi.
   gölge: [() => G(at(G(PROPS.ördek[0]()), -16, 16, 40, 0, 0, 0, .8), at(dark(G(PROPS.ördek[0]())), 14, -14, -60, 0, 0, 0, .84))],
+  // Dört direk, üç çit ve ortada çim: dördüncü çit bekleniyor.
+  cit: [() => { const post = mat('#fff4d6', { roughness: .35, clearcoat: .8 }), P = [[-50, -50], [50, -50], [50, 50], [-50, 50]]; return G(at(box(92, 92, 8, 8, mat('#7ccf5e', { roughness: .6 })), 0, 0, -8), [['#1e7bff', 0, 1], ['#ff3d5a', 1, 2], ['#1e7bff', 3, 0]].map(([c, a, b]) => bar(V(...P[a], 4), V(...P[b], 4), 9, mat(c, { roughness: .25, clearcoat: 1 }))), [-20, 20].map(x => at(ball(5, mat('#ffffff'), 20), x, 50, 4)), P.map(([x, y]) => at(ball(17, post, 48), x, y, 8))); }],
+  // El feneri ve ışığı.
+  fener: [() => at(G(at(slab([[-16, -12], [-62, -84], [62, -84], [16, -12]], 4, 2, mat('#ffe98a', { roughness: .3, emissive: '#ffd84a', emissiveIntensity: .45 })), 0, 0, -10), at(lathe([[0, 14], [15, 14], [18, 0], [34, -18], [36, -26], [0, -26]].map(([a, b]) => [a, -b]), mat('#ff5d3d', { roughness: .25, clearcoat: 1 })), 0, 6, 6), at(lathe([[0, 0], [17, 0], [17, 58], [13, 64], [0, 64]].map(([a, b]) => [a, -b]), mat('#3b3a8f', { roughness: .25, clearcoat: 1 })), 0, 16, 6), at(ball(6.5, mat('#ffe14d', { roughness: .2, clearcoat: 1 }), 24), 0, 38, 23)), 0, 0, 0, .12, 0, .55)],
+  // Taşın içinde ammonit fosili.
+  fosil: [() => G(blob([egg(V(0, 4), 70, 62, 20)], 4, mat('#a8693a')), at(ball(1, mat('#7a4a28'), 48), 0, 4, 12, 0, 0, 0, [58, 51, 12]), Array.from({ length: 62 }, (_, i) => { const a = i * .29, r = 47 * Math.exp(-i * .043), s = 1.5 + r * .29; return at(ball(1, mat(i % 2 ? '#fff0c8' : '#e2bd7e', { roughness: .4, clearcoat: .6 }), 24), Math.cos(a + .6) * r, 4 - Math.sin(a + .6) * r, 22 + (47 - r) * .12, 0, 0, a + .6, [s, s * .62, s * .8]); }))],
+  // Büyüteç, içinde bir anahtar deliği.
+  buyutec: [() => G(at(ball(1, mat('#bfeaff', { roughness: .05, clearcoat: 1 }), 48), -14, -14, -4, 0, 0, 0, [44, 44, 8]), at(ring(46, 9, mat('#ffc21f', { roughness: .2, clearcoat: 1 })), -14, -14, 0), bar(V(22, 22, 0), V(62, 62, 0), 12, mat('#8a4dff', { roughness: .25, clearcoat: 1 })), at(ball(12, mat('#1c1430')), -14, -24, 8), bar(V(-14, -18, 8), V(-14, 6, 8), 7, mat('#1c1430')))],
+  // İki konuşma balonu: birinde A, ötekinde あ.
+  diller: [() => { const say = (c, s, d) => G(slab([[-46, -34], [46, -34], [46, 26], [d * 8, 26], [d * -14, 50], [d * -20, 26], [-46, 26]], 18, 9, mat(c, { roughness: .25, clearcoat: 1 })), at(text(s, 62, 0), 0, -4, 36)); return G(at(say('#ff4d6a', 'A', 1), -26, -26, 0, 0, 0, -.06, .92), at(say('#2f8bff', 'あ', -1), 28, 28, 60, 0, 0, .06, .92)); }],
+  // Ses dalgaları çıkaran a harfi küpü.
+  ilkses: [() => G(at(letterCube('A', '#ff4d6a', 0, 0), -28, 6, 0, 0, .28, 0, 1.25), [26, 44, 62].flatMap((r, i) => Array.from({ length: 8 }, (_, j) => { const p = k => V(26 + Math.cos((k - 4) * .2) * r, 6 + Math.sin((k - 4) * .2) * r, 10); return bar(p(j), p(j + 1), 6, mat(['#ffcb2e', '#ff9d1f', '#2f8bff'][i])); })))],
+  // Şemsiyenin arkasında güneş, altında damlalar.
+  havalar: [() => G(at(ball(34, mat('#ffcb2e', { roughness: .3, clearcoat: 1 })), 40, -44, -40), Array.from({ length: 9 }, (_, i) => { const a = i / 9 * TAU; return bar(V(40 + Math.cos(a) * 44, -44 + Math.sin(a) * 44, -40), V(40 + Math.cos(a) * 54, -44 + Math.sin(a) * 54, -40), 5, mat('#ffb400')); }), at(CLOTHES.semsiye(), -8, 10, 20, 0, 0, -.18, .9), [[-58, 44], [38, 40], [56, 62]].map(([x, y]) => at(ball(1, mat('#2f9bff', { roughness: .1, clearcoat: 1 }), 32), x, y, 20, 0, 0, 0, [7, 11, 7])))],
+  // Saksıda gülen ayçiçeği.
+  saksi: [() => G(at(GROWTH.aycicegi(), 0, -20, 0, 0, 0, 0, [.8, .86, .5]), at(lathe([[0, -34], [32, -34], [42, 10], [50, 10], [50, 28], [0, 28]], mat('#e8703a', { roughness: .4, clearcoat: .6 })), 0, 48, 16))],
+  // Dünya'nın üstünde kırmızı işaret.
+  yerkure: [() => G(at(earth(66), -6, 12, 0), at(pin(), 24, -18, 62, 0, 0, .2, .8))],
+  // Güneş, Dünya ve Satürn.
+  gezegenler: [() => G(at(G(PLANET_ART.gunes()), -44, 34, -30, 0, 0, 0, .62), at(G(PLANET_ART.saturn()), 26, 28, 20, 0, 0, 0, .78), at(G(PLANET_ART.dunya()), 34, -48, 30, 0, 0, 0, .38))],
+  // Ottan tavşana giden ok.
+  besin: [() => G(at(G(ANIMALS.ot()), -46, 26, -10, 0, 0, 0, .6), at(G(ANIMALS.tavşan()), 40, 12, 10, 0, 0, 0, .74), at(slab([[-26, -8], [4, -8], [4, -22], [30, 0], [4, 22], [4, 8], [-26, 8]], 12, 4, mat('#ffcb2e', { roughness: .25, clearcoat: 1 })), -28, -52, 40, 0, 0, -.12, 1.1))],
+  // Yan yana iki davul ve bir çift baget.
+  baget: [() => G(at(drum('#2f86ff'), -34, 6, -20, 0, 0, 0, .62), at(drum('#ff8412'), 40, -22, 30, 0, 0, 0, .62), ...[[-24, -78, 40, 60], [48, 88, 60, 80]].map(([a, b, c, d]) => { const w = mat('#e8b56a'); return G(bar(V(a, -30, c), V(b, -96, d), 5.5, w), at(ball(10, w, 24), a, -30, c)); })), S],
   // At nalı mıknatıs ve ona gelen demir parçaları.
   miknatis: [() => G(at(horseshoe(), 0, -12, 0, .1, -.2, .12, .95), ...[[-34, 62, .4], [-14, 70, 1.3], [18, 66, -.5], [40, 60, .9], [4, 54, .1]].map(([x, y, a]) => at(iron(), x, y, 10, 0, 0, a)))],
   // Üç renkli deney tüpü.

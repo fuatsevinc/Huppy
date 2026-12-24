@@ -18,6 +18,20 @@ import { drawFront } from '../src/engine/hand.js';
 import { apart, newCount } from '../src/engine/count.js';
 import { jellyAt, makeThrow, path, RULES as BEAM, THROWS } from '../src/engine/beam.js';
 import { flow, wrong } from '../src/engine/circuit.js';
+import { fences, gift, robotFence, RULES as BOX_RULES } from '../src/engine/boxes.js';
+import { SPOTS as LAMP_SPOTS, RULES as LAMP_RULES } from '../src/engine/lamp.js';
+import { newDig, DINOS as FOSSILS, RULES as DIG_RULES } from '../src/engine/dig.js';
+import { newCase, RULES as SLEUTH_RULES, solve as solveClue } from '../src/engine/sleuth.js';
+import { LANGS as LINGO_LANGS, pool as lingoPool, romaji, WORDS as LEXICON } from '../src/engine/lingo.js';
+import { alike, NAMES as ONSET, newSounds, PICS as SOUND_PICS, RULES as SOUND_RULES } from '../src/engine/onset.js';
+import { voiceFor } from '../src/engine/speak.js';
+import { newForecast, RULES as CLOSET, SKIES, SKY_KEYS } from '../src/engine/weather.js';
+import { KINDS as LIFE_KINDS, LIVES, newGarden, RULES as GARDEN } from '../src/engine/grow.js';
+import { apart as apartOnMap, CITIES, GAP as MAP_GAP, newAtlas, RULES as ATLAS, spotOf, VIEWS } from '../src/engine/atlas.js';
+import { COUNTRIES } from '../src/engine/atlas-data.js';
+import { FACTS, newTrip, PLANETS, RULES as TRIPS, SIZES as GLOBES } from '../src/engine/solar.js';
+import { ALSO, BEINGS, EATS, RULES as CHAINS, chains, eats, might, newChain } from '../src/engine/chain.js';
+import { RULES as ECHOES, deal as echoDeal, drift } from '../src/engine/echo.js';
 import { RULES as SPLITS, STUFF, TOOLS, act as splitAct, helps as splitHelps, steps as splitSteps } from '../src/engine/split.js';
 import { LIQUIDS, RULES as ACIDS, fewestSwaps, inOrder, newShelf, tone } from '../src/engine/acid.js';
 import { MOST as ATOM_MOST, RULES as ATOM_RULES, SYMBOLS as ATOM_SYMBOLS, charge as chargeText, need as atomNeed, shellOf } from '../src/engine/atom.js';
@@ -1422,8 +1436,9 @@ test('gölgenin eşi: kamerada gölgenin üstüne gelince yerleşir, yanlışta 
 const architect = (mode, W = 1280, H = 720) => { const g = new Game('maze', W, H, null, { touch: true, mode }), t = new Touch(), step = (n = 1) => { for (let i = 0; i < n && !g.over; i++) g.update(1 / 60, t.hands(g, 1 / 60)); }; g.wait = 0; step(50); return { g, t, step }; };
 const turnTile = (s, i) => { const a = s.g.mazeAt(i); tap(s, a.x, a.y); s.step(3); };
 
-test('labirent mimarı: yeni tahtada yol hazır değildir, iki oyuncunun yolu yakın uzunluktadır, uzaklık doğru hesaplanır', () => {
-  let stuck = 0;
+test('labirent mimarı: yeni tahtada yol hazır değildir, iki oyuncunun yolu yakın uzunluktadır, uzaklık doğru hesaplanır', t => {
+  // Sabit tohum: labirentler her çalışmada aynıdır. Rastgeleyken 480 labirentte ortalama 27 takılma, yüzde bir olasılıkla 40'ı aşıyordu.
+  let stuck = 0, seed = 7; t.mock.method(Math, 'random', () => { seed = seed + 0x6D2B79F5 | 0; let v = Math.imul(seed ^ seed >>> 15, 1 | seed); v = v + Math.imul(v ^ v >>> 7, 61 | v) ^ v; return ((v ^ v >>> 14) >>> 0) / 4294967296; });
   for (const n of [4, 5]) for (const side of [true, false]) for (const who of [0, 1]) for (let k = 0; k < 60; k++) {
     const T = newMaze(n, side, who), a = away(n, T, gates(n, side, who)), b = away(n, T, gates(n, side, 1 - who)); assert.ok(b >= 4 && a >= b && a <= b + 1 && a <= 6); assert.ok(!reach(n, T, gates(n, side, 0)).path && !reach(n, T, gates(n, side, 1)).path);
     // Uzaklığı azaltan çevirme vardır ve sonunda yol tamamlanır.
@@ -1903,4 +1918,408 @@ test('karışımı ayır: kamerada geçmek çalıştırmaz, durmak bir kez çal�
 test('karışımı ayır: kap, liste, kavanozlar ve araçlar birbirine binmez', () => {
   for (const mode in SPLITS) for (const [W, H] of [[1280, 720], [1280, 640], [1280, 590], [960, 720], [640, 1280], [720, 1280], [640, 960], [720, 960]]) { const g = new Game('split', W, H, null, { touch: true, mode }); g.wait = 0; g.update(1 / 60, []); const P = g.splitPlace(), S = g.splitSpots(), m = `${mode} ${W}x${H}`, L = P.list, pot = P.pot; assert.equal(S.length, SPLITS[mode].tools); assert.ok(pot.x - pot.w * .54 > L.x + L.w && pot.x + pot.w * .54 <= (W > H ? P.jars.x : W), `${m} kap`); assert.ok(pot.h > g.U * .26, `${m} ${pot.h / g.U}`); assert.ok(L.y + L.h * 5 < (W > H ? S[0].y - S[0].h / 2 : P.jars.y - P.jars.s / 2), `${m} liste`); if (W > H) assert.ok(P.jars.y - P.jars.s / 2 > H * .29, m); assert.ok(P.jars.y + P.jars.s / 2 < S[0].y - S[0].h / 2 && pot.y + pot.h / 2 < (W > H ? S[0].y - S[0].h / 2 : P.jars.y - P.jars.s / 2), `${m} kavanoz`);
     for (const a of S) { assert.ok(a.x - a.w / 2 >= 0 && a.x + a.w / 2 <= W && a.y + a.h / 2 < H * .88, `${m} ${a.id}`); assert.ok(Math.min(a.w, a.h) > g.U * .13, `${m} ${a.id}`); for (const b of S) if (a !== b) assert.ok(Math.abs(a.x - b.x) >= (a.w + b.w) / 2 || Math.abs(a.y - b.y) >= (a.h + b.h) / 2, m); } }
+});
+
+// --- Ritmi tekrarla ---
+const drummer = (mode, W = 1280, H = 720) => { const g = new Game('echo', W, H, null, { touch: true, mode }), t = new Touch(), step = (n = 1) => { for (let i = 0; i < n && !g.over; i++) g.update(1 / 60, t.hands(g, 1 / 60)); }; g.wait = 0; step(2); return { g, t, step }; };
+// Sırası gelen vuruşları istenen anda çalar. warp: kalıptaki sekizliği çalınan zamana çevirir.
+const playEcho = (s, warp = a => a) => { const { g } = s, Q = g.echo_; let k = 0; while (Q.phase === 'show' && k++ < 900) s.step(); s.step(5); const from = Q.t; for (const n of [...Q.notes]) { while (Q.t < from + warp(n.at) * g.echoLen() - 1e-6) s.step(); const p = g.echoSpots()[n.d]; s.t.press(1, p.x, p.y); s.t.release(1); s.step(); if (Q.phase !== 'turn') break; } };
+
+test('ritmi tekrarla: kalıplar birden çok davul kullanır ve giderek uzar', () => {
+  for (const mode in ECHOES) { const R = ECHOES[mode]; assert.equal(R.maps.length, 8); const size = m => Math.max(...m.map(b => [...b].filter(c => c === 'x').length)); assert.ok(size(R.maps[7]) > size(R.maps[0]), mode);
+    for (const m of R.maps) for (const b of m) { assert.match(b, /^x[x-]*x$/); const l = echoDeal(b, R.pads.map((_, i) => i)); assert.ok(l.length >= 3 && l[0].at === 0 && new Set(l.map(n => n.d)).size > 1); assert.ok(l.every((n, i) => !i || n.at > l[i - 1].at)); if (mode === 'kolay') assert.ok(!b.includes('xx')); } }
+});
+
+test('ritmi tekrarla: kayma ölçüsü hızdan ve gecikmeden etkilenmez, yanlış aralığı bulur', () => {
+  const w = [0, 2, 3, 6]; for (const f of [a => a, a => a + 5, a => a * 1.2 + 1, a => a * .85]) assert.ok(drift(w, w.map(f)).every(v => Math.abs(v) < 1e-9)); assert.ok(drift(w, [0, 1, 3, 6]).some(v => Math.abs(v) > .6)); const slow = drift([0, 2, 4], [0, 8, 16]); assert.ok(slow.some(v => Math.abs(v) > 1), 'çok yavaş çalmak ritimde sayılmaz');
+});
+
+test('ritmi tekrarla: ritimde çalan tam puan alır, biraz yavaş ya da hızlı çalmak bozmaz', () => {
+  for (const mode in ECHOES) for (const [W, H] of [[1280, 720], [640, 1280], [720, 960]]) { const s = drummer(mode, W, H), { g } = s, warp = a => a * ({ 1280: 1, 640: 1.15, 720: .9 }[W]); let k = 0; while (!g.over && k++ < 60) { playEcho(s, warp); assert.equal(g.echo_.wrong, 0); s.step(30); assert.equal(g.echo_.phase, 'won'); assert.equal(g.echoStars(), 3, `${mode} ${W}`); s.step(140); } assert.ok(g.over, mode); assert.equal(g.score, 24, mode); }
+});
+
+test('ritmi tekrarla: sırası doğru ama ritmi bozuk çalan daha az yıldız alır, takılmaz', () => {
+  const s = drummer('kolay'), { g } = s; g.echo_.k = 0; g.echoDeal(); const Q = g.echo_, a = Q.notes.map(n => n.at); playEcho(s, v => a.indexOf(v) * 2); s.step(30); assert.equal(Q.phase, 'won'); assert.ok(g.echoStars() < 3 && g.score >= 1); assert.equal(g.series, 0);
+});
+
+test('ritmi tekrarla: yanlış davulda robot yeniden çalar, beklemek ceza değildir', () => {
+  const s = drummer('zor'), { g } = s, Q = g.echo_; while (Q.phase === 'show') s.step(); const p = g.echoSpots()[(Q.notes[0].d + 1) % 3]; tap(s, p.x, p.y); assert.equal(Q.phase, 'miss'); assert.equal(Q.wrong, 1); s.step(95); assert.equal(Q.phase, 'show'); assert.equal(Q.got.length, 0); assert.equal(g.echoStars(), 2);
+  while (Q.phase === 'show') s.step(); s.step(430); assert.equal(Q.phase, 'show'); assert.equal(Q.wrong, 1); playEcho(s); s.step(30); assert.equal(Q.phase, 'won'); assert.equal(g.score, 2);
+});
+
+test('ritmi tekrarla: robot çalarken vurmak sayılmaz, sesler sırayla ve bir kez gelir', () => {
+  const s = drummer('usta'), { g } = s, log = []; g.sound = { drum: (n, v, kit, wait) => log.push([n, wait]), fx() {} }; g.echoShow(); const Q = g.echo_; s.step(20); const p = g.echoSpots()[0]; tap(s, p.x, p.y); assert.equal(Q.got.length, 0); assert.equal(Q.wrong, 0); while (Q.phase === 'show') s.step(); assert.deepEqual(log.map(l => l[0]), Q.notes.map(n => ['floor', 'tom1', 'snare', 'hat'][n.d])); assert.ok(log.every(l => l[1] >= 0 && l[1] < .13));
+});
+
+test('ritmi tekrarla: kamerada davulun üstünde duran el vurmaz, inen el bir kez vurur, kaybolan el sayılmaz', () => {
+  const g = new Game('echo', 1280, 720, null, { mode: 'kolay' }), h = hand(0, 0, 160), move = (x, y) => { h.l = handAt('open', x, y, 160); }, go = n => { for (let i = 0; i < n; i++) g.update(1 / 60, [h]); }; g.wait = 0; move(640, 250); go(3); const Q = g.echo_, p = g.echoSpots()[Q.notes[0].d]; move(p.x, p.y + 80); while (Q.phase === 'show') go(1); go(60); assert.equal(Q.got.length + Q.wrong, 0, 'duran el vurdu');
+  move(p.x, p.y - 330); go(20); assert.equal(Q.got.length + Q.wrong, 0, 'kalkan el vurdu'); for (let y = p.y - 330; y <= p.y + 90; y += 30) { move(p.x, y); go(1); } go(15); assert.equal(Q.got.length, 1); assert.equal(Q.wrong, 0);
+  h.lost = true; const n = Q.got.length + Q.wrong; move(p.x, p.y - 330); go(15); for (let y = p.y - 330; y <= p.y + 90; y += 30) { move(p.x, y); go(1); } assert.equal(Q.got.length + Q.wrong, n); assert.equal(g.turned(390, 844).echo_, Q);
+});
+
+test('ritmi tekrarla: davullar, şerit, robot ve yazı birbirine binmez', () => {
+  for (const mode in ECHOES) for (const [W, H] of [[1280, 720], [1280, 640], [1280, 590], [960, 720], [640, 1280], [720, 1280], [640, 960], [720, 960]]) { const g = new Game('echo', W, H, null, { touch: true, mode }); g.wait = 0; g.update(1 / 60, []); const P = g.echoPlace(), S = g.echoSpots(), m = `${mode} ${W}x${H}`, L = P.lane, B = P.robot; assert.equal(S.length, ECHOES[mode].pads.length); assert.ok(L.x >= 0 && L.x + L.w <= W, m); assert.ok(P.text.y + P.text.z * .6 < L.y && P.text.x - P.text.w / 2 > B.x + B.z * .4, `${m} yazı`); if (W > H) { assert.ok(L.y > H * .29 && B.x + B.z / 2 < L.x + 1, `${m} şerit`); } else assert.ok(B.y + B.z / 2 <= L.y + 2, `${m} robot`);
+    for (const a of S) { assert.ok(a.r > g.U * .1, `${m} ${a.r / g.U}`); assert.ok(a.x - a.r >= 0 && a.x + a.r <= W && a.y - a.r * .5 > L.y + L.h && a.y + a.r * .8 < H * .88, `${m} ${a.i}`); for (const b of S) if (a !== b) assert.ok(Math.abs(a.x - b.x) >= a.r + b.r || Math.abs(a.y - b.y) >= a.r * 1.2, m); } }
+});
+
+// --- Besin zinciri ---
+const feeder = (mode, W = 1280, H = 720) => { const g = new Game('chain', W, H, null, { touch: true, mode }), t = new Touch(), step = (n = 1) => { for (let i = 0; i < n && !g.over; i++) g.update(1 / 60, t.hands(g, 1 / 60)); }; g.wait = 0; step(2); return { g, t, step }; };
+const pickCard = (s, id) => { const b = s.g.chainSpots().find(b => b.id === id); tap(s, b.x, b.y); s.step(1); };
+
+test('besin zinciri: ilişkiler tutarlı, karşılıklı yeme yok', () => {
+  for (const map of [EATS, ALSO]) for (const k in map) for (const v of map[k]) { assert.ok(BEINGS.includes(k) && BEINGS.includes(v), k); assert.ok(!might(v, k), `${k} ${v}`); } assert.ok(!Object.keys(ALSO).some(k => ALSO[k].some(v => EATS[k]?.includes(v)))); assert.deepEqual(BEINGS.filter(k => !EATS[k]), ['ot', 'yosun']);
+});
+
+test('besin zinciri: her zincirin tek doğru cevabı var, bitkiyle başlar', () => {
+  for (const mode in CHAINS) { const R = CHAINS[mode]; assert.equal(R.maps.length, 8); const seen = new Set(); let last; for (const m of R.maps) for (let i = 0; i < 25; i++) { const { line, cards } = newChain(m, last); last = line; seen.add(line.join()); assert.equal(line.length, m[0]); assert.equal(cards.length, m[0] + m[1]); assert.equal(new Set(cards).size, cards.length); assert.ok(!EATS[line[0]]); assert.ok(line.every((k, j) => !j || eats(k, line[j - 1])), line.join()); assert.deepEqual(chains(cards, m[0]), [line]); } assert.ok(seen.size > 12, `${mode} ${seen.size}`); }
+});
+
+test('besin zinciri: yanlışsız oynayan tam puan alır', () => {
+  for (const mode in CHAINS) for (const [W, H] of [[1280, 720], [640, 1280], [720, 960]]) { const s = feeder(mode, W, H), { g } = s; let k = 0; while (!g.over && k++ < 900) { const Q = g.chain_; if (Q.phase === 'plan') pickCard(s, Q.line[Q.got.length]); else s.step(8); } assert.ok(g.over, mode); assert.equal(g.score, 24, mode); }
+});
+
+test('besin zinciri: yanlış kart yerleşmez, nedeni yazar, iki yanlıştan sonra ipucu gelir', () => {
+  const s = feeder('zor'), { g } = s, Q = g.chain_; Object.assign(Q, { line: ['ot', 'cekirge', 'kurbaga', 'yilan', 'kartal'], deck: ['yilan', 'ot', 'kartal', 'tavsan', 'cekirge', 'kurbaga'], got: [] }); pickCard(s, 'yilan'); assert.equal(Q.wrong, 1); assert.equal(Q.why, 0); assert.equal(Q.got.length, 0); assert.equal(g.chainHint(), null); pickCard(s, 'ot'); assert.deepEqual(Q.got, ['ot']); assert.equal(g.chainSpots().some(b => b.id === 'ot'), false);
+  pickCard(s, 'tavsan'); assert.equal(Q.why, 2, 'tavşan ot yer ama zincir yarım kalır'); assert.equal(g.chainHint(), 'cekirge'); assert.equal(g.chainStars(), 1); pickCard(s, 'kartal'); assert.equal(Q.why, 1); assert.equal(g.chainStars(), 1); for (const k of ['cekirge', 'kurbaga', 'yilan', 'kartal']) pickCard(s, k); assert.equal(Q.phase, 'won'); assert.equal(g.score, 1);
+  const e = feeder('kolay').g; assert.equal(e.chain_.got.length, 1); assert.ok(!e.chain_.deck.includes(e.chain_.line[0])); e.chain_.idle = 21; assert.equal(e.chainHint(), e.chain_.line[1]);
+});
+
+test('besin zinciri: kamerada geçmek seçmez, durmak bir kez seçer; kaybolan el sayılmaz', () => {
+  const g = new Game('chain', 1280, 720, null, { mode: 'zor' }), h = { hs: 90, l: [] }, pose = p => { h.l = Array.from({ length: 21 }, () => ({ x: p.x, y: p.y })); }, go = n => { for (let i = 0; i < n; i++) g.update(1 / 60, [h]); }, away = { x: 640, y: 150 }; pose(away); g.wait = 0; go(5); const Q = g.chain_, S = g.chainSpots(), bad = S.find(b => b.id !== Q.line[0]);
+  for (const b of S) { pose(b); go(8); } assert.equal(Q.wrong + Q.got.length, 0); pose(away); go(40); h.lost = true; pose(bad); go(60); assert.equal(Q.wrong, 0); h.lost = false; go(45); assert.equal(Q.wrong, 1); go(200); assert.equal(Q.wrong, 1); assert.equal(g.turned(390, 844).chain_, Q);
+});
+
+test('besin zinciri: halkalar, kartlar ve yazı ekrana sığar, birbirine binmez', () => {
+  for (const mode in CHAINS) for (let k = 0; k < 8; k++) for (const [W, H] of [[1280, 720], [1280, 640], [1280, 590], [960, 720], [640, 1280], [720, 1280], [640, 960], [720, 960]]) { const g = new Game('chain', W, H, null, { touch: true, mode }); g.wait = 0; g.update(1 / 60, []); g.chain_.k = k - 1; g.chainDeal(); const P = g.chainPlace(), Q = g.chain_, A = Q.line.map((_, i) => P.slot(i)), B = Q.deck.map((_, i) => P.card(i)), m = `${mode} ${k} ${W}x${H}`, all = [...A, ...B];
+    for (const a of all) { assert.ok(a.x - a.w / 2 >= -1 && a.x + a.w / 2 <= W + 1 && a.y + a.h / 2 < H * .88, m); assert.ok(a.y - a.h / 2 > P.text.y + P.text.z * .5, `${m} yazı`); if (W > H) assert.ok(a.y - a.h / 2 > H * .29, m); for (const b of all) if (a !== b) assert.ok(Math.abs(a.x - b.x) >= (a.w + b.w) / 2 - 1 || Math.abs(a.y - b.y) >= (a.h + b.h) / 2 - 1, m); }
+    for (const b of B) assert.ok(Math.min(b.w, b.h) > g.U * .13, `${m} ${b.w / g.U} ${b.h / g.U}`); for (const a of A) assert.ok(Math.min(a.w, a.h) > g.U * .1, `${m} halka ${a.w / g.U} ${a.h / g.U}`); }
+});
+
+// --- Güneş sistemi ---
+const orbiter = (mode, W = 1280, H = 720) => { const g = new Game('solar', W, H, null, { touch: true, mode }), t = new Touch(), step = (n = 1) => { for (let i = 0; i < n && !g.over; i++) g.update(1 / 60, t.hands(g, 1 / 60)); }; g.wait = 0; step(80); return { g, t, step }; };
+const toOrbit = (s, o, i) => { const { g, t, step } = s, from = { x: o.x, y: o.y }, to = g.solarPlace().at(i); t.press(1, from.x, from.y); step(2); for (let k = 1; k <= 8; k++) { t.move(1, from.x + (to.x - from.x) * k / 8, from.y + (to.y - from.y) * k / 8); step(); } step(4); assert.ok(g.carried(o)); t.release(1); step(2); };
+const orderOf = k => PLANETS.indexOf(k), answerPlanet = (s, k) => { const p = s.g.solarPlace().at(orderOf(k)); tap(s, p.x, p.y); s.step(2); };
+
+test('güneş sistemi: turlar kurallara uyar, büyüklük sırası doğru', () => {
+  assert.deepEqual(PLANETS.toSorted((a, b) => GLOBES[b] - GLOBES[a]), ['jupiter', 'saturn', 'uranus', 'neptun', 'dunya', 'venus', 'mars', 'merkur']); assert.ok(FACTS.every(k => PLANETS.includes(k)));
+  for (const mode in TRIPS) for (let i = 0; i < 40; i++) { const R = TRIPS[mode], list = newTrip(mode), asks = list.filter(q => q.ask !== undefined); assert.equal(list.length, 8); list.forEach((q, k) => { if (R.maps[k]) { assert.equal(new Set(q.put).size, R.maps[k]); assert.ok(q.put.some((p, j) => j && orderOf(p) < orderOf(q.put[j - 1])), 'sıralı gelmez'); } else assert.ok(R.facts.includes(q.ask)); }); assert.equal(new Set(asks.map(q => FACTS[q.ask])).size, asks.length); }
+});
+
+test('güneş sistemi: yanlışsız oynayan tam puan alır', () => {
+  for (const mode in TRIPS) for (const [W, H] of [[1280, 720], [640, 1280], [720, 960]]) { const s = orbiter(mode, W, H), { g } = s; let n = 0; while (!g.over && n++ < 700) { const Q = g.solar_; if (Q.phase !== 'plan') s.step(10); else if (Q.ask !== undefined) answerPlanet(s, FACTS[Q.ask]); else { s.step(40); const o = Q.things[0]; toOrbit(s, o, orderOf(o.kind)); assert.ok(Q.in.has(o.kind)); } assert.equal(Q.wrong, 0); } assert.ok(g.over, mode); assert.equal(g.score, 24, mode); }
+});
+
+test('güneş sistemi: yanlış yörüngede yönü söyler, gezegen geri döner, ipucu gelir', () => {
+  const s = orbiter('kolay'), { g } = s, Q = g.solar_; Q.things = ['mars', 'jupiter'].map((kind, i) => ({ kind, i, r: 1, x: 640, y: 600, on: 0 })); Q.in = new Map(PLANETS.filter(k => k !== 'mars' && k !== 'jupiter').map(k => [k, -9])); s.step(60); const [m, j] = Q.things;
+  toOrbit(s, m, 4); assert.equal(Q.wrong, 1); assert.equal(Q.why, 1, 'Mars daha yakın'); assert.equal(Q.in.has('mars'), false); s.step(60); assert.ok(Math.hypot(m.x - m.hx, m.y - m.hy) < 3); toOrbit(s, j, 3); assert.equal(Q.why, 0, 'Jüpiter daha uzak'); s.step(60); assert.equal(g.solarHint(), null);
+  tap(s, m.x, m.y); s.step(3); assert.equal(g.chosen, m); const p = g.solarPlace().at(3); tap(s, p.x, p.y); s.step(3); assert.ok(Q.in.has('mars')); Q.slips.jupiter = 2; tap(s, j.x, j.y); s.step(3); assert.equal(g.solarHint(), 'jupiter'); const q = g.solarPlace().at(4); tap(s, q.x, q.y); s.step(3); assert.equal(Q.phase, 'won'); assert.equal(g.score, 1);
+});
+
+test('güneş sistemi: soruda yanlış cevap yıldız götürür, sonra ipucu çıkar', () => {
+  const s = orbiter('zor'), { g } = s; g.solarDeal(); const Q = g.solar_, right = FACTS[Q.ask], bad = PLANETS.find(k => k !== right); answerPlanet(s, bad); assert.equal(Q.wrong, 1); assert.equal(g.solarHint(), null); answerPlanet(s, bad); assert.equal(g.solarHint(), right); answerPlanet(s, right); assert.equal(Q.phase, 'won'); assert.equal(g.score, 1);
+});
+
+test('güneş sistemi: kamerada durunca tutar ve bırakır; geçerken yerleşmez, kaybolan el sayılmaz', () => {
+  const g = new Game('solar', 1280, 720, null, { mode: 'kolay' }), h = { id: 1, hs: 90, l: [] }, pose = p => { h.l = Array.from({ length: 21 }, (_, i) => ({ x: p.x + (i % 4 - 1.5) * 40, y: p.y + (i === 0 ? 100 : i >= 8 ? -80 : 0) })); h.l[8] = { ...p }; h.l[4] = { x: p.x - 90, y: p.y + 40 }; h.c = p; }, go = n => { for (let i = 0; i < n; i++) g.update(1 / 60, [h]); }; pose({ x: 640, y: 40 }); g.wait = 0; go(90);
+  const Q = g.solar_, o = Q.things[0], P = g.solarPlace(), i = orderOf(o.kind); h.lost = true; pose({ x: o.hx, y: o.hy }); go(60); assert.ok(!g.carried(o)); h.lost = false; go(20); assert.ok(g.carried(o)); for (let k = 0; k < 8; k++) { pose(P.at(k)); go(12); } assert.equal(Q.wrong, 0); assert.ok(!Q.in.has(o.kind)); pose(P.at(i)); go(60); assert.ok(Q.in.has(o.kind)); assert.equal(g.turned(390, 844).solar_, Q);
+  const z = new Game('solar', 1280, 720, null, { mode: 'zor' }); z.wait = 0; z.solarDeal(); z.solarDeal(); const S = z.solar_, w = PLANETS.findIndex(k => k !== FACTS[S.ask]); pose(z.solarPlace().at(w)); for (let k = 0; k < 200; k++) z.update(1 / 60, [h]); assert.equal(S.wrong, 1);
+});
+
+test('güneş sistemi: gezegenler, tabla ve yazılar ekrana sığar, birbirine binmez', () => {
+  for (const mode in TRIPS) for (let k = 0; k < 8; k++) for (const [W, H] of [[1280, 720], [1280, 640], [1280, 590], [960, 720], [640, 1280], [720, 1280], [640, 960], [720, 960]]) { const g = new Game('solar', W, H, null, { touch: true, mode }); g.wait = 0; g.update(1 / 60, []); g.solar_.k = k - 1; g.solarDeal(); const P = g.solarPlace(), Q = g.solar_, m = `${mode} ${k} ${W}x${H}`, A = PLANETS.map((p, i) => ({ ...P.at(i), r: P.big })), B = Q.things.map(t => ({ x: t.hx, y: t.hy, r: t.r * 1.08 })), D = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
+    for (const a of A) { assert.ok(a.x + a.r <= W + 1 && a.x - a.r > 0, m); assert.ok(a.y - a.r > P.text.y + P.text.z * .6, `${m} yazı`); } A.forEach((a, i) => A.forEach((b, j) => i < j && assert.ok(D(a, b) > a.r * 1.7, `${m} ${i} ${j}`))); const low = Math.max(...A.map(a => a.y + a.r + g.U * .032));
+    for (const b of B) { assert.ok(b.x - b.r > 0 && b.x + b.r < W && b.y + b.r * 1.35 < H * .885, `${m} tabla ${b.y}`); assert.ok(b.y - b.r * .85 > low - 1, `${m} tabla üst ${b.y - b.r} ${low}`); for (const c of B) if (c !== b) assert.ok(D(b, c) > b.r * 1.4, m); } if (Q.ask !== undefined) { assert.ok(P.card.y - P.card.h / 2 > low - 1, `${m} kart ${P.card.y - P.card.h / 2} ${low}`); assert.ok(P.card.y + P.card.h / 2 < H * .88, m); } }
+});
+
+// --- Haritada bul ---
+const mapper = (mode, W = 1280, H = 720) => { const g = new Game('atlas', W, H, null, { touch: true, mode }), t = new Touch(), step = (n = 1) => { for (let i = 0; i < n && !g.over; i++) g.update(1 / 60, t.hands(g, 1 / 60)); }; g.wait = 0; step(60); return { g, t, step }; };
+const pointAt = (s, k) => { const p = s.g.atlasXY(spotOf(k)); tap(s, p.x, p.y); s.step(2); };
+
+test('haritada bul: sorular kurallara uyar, seçenekler birbirinden ayrı', () => {
+  for (const mode in ATLAS) for (let i = 0; i < 40; i++) { const R = ATLAS[mode], list = newAtlas(mode); assert.equal(list.length, 12); assert.equal(new Set(list.map(q => q.target)).size, 12); for (const q of list) { assert.equal(q.cards.length, R.n); assert.ok(q.cards.includes(q.target)); assert.ok(q.cards.every(k => R.pools[q.view].includes(k))); q.cards.forEach((a, m) => q.cards.forEach((b, n) => m < n && assert.ok(apartOnMap(q.view, a, b) >= MAP_GAP, `${a} ${b}`))); } }
+  // Sınırı tartışmalı ülkeler sorulmaz ve veride durmaz.
+  for (const k of ['RU', 'UA', 'IL', 'PS', 'CY', 'IN', 'PK', 'CN', 'TW', 'MA', 'EH', 'RS', 'XK', 'GE', 'AM', 'AZ']) assert.ok(!(k in COUNTRIES), k);
+});
+
+test('haritada bul: her yerin adı on dilde var, işareti kendi bölgesinde', async () => {
+  for (const mode in ATLAS) for (const [v, pool] of Object.entries(ATLAS[mode].pools)) for (const k of pool) { const [a, b, c, d] = VIEWS[v], [x, y] = spotOf(k); assert.ok(x > a && x < c && y > b && y < d, `${v} ${k}`); }
+  const need = new Set(Object.values(ATLAS).filter(R => !R.cities).flatMap(R => Object.values(R.pools).flat())); for (const l of ['tr', 'de', 'en', 'fr', 'es', 'it', 'nl', 'pt', 'vi', 'ja']) { const find = o => o?.atlasWords ? o : o && typeof o === 'object' ? Object.values(o).map(find).find(Boolean) : null, D = find({ ...(await import(`../src/i18n/diller/${l}.js`)) }); assert.equal(D.cities.length, Object.keys(CITIES).length, l); for (const k of need) assert.ok(D.countries[k], `${l} ${k}`); }
+});
+
+test('haritada bul: yanlışsız oynayan tam puan alır', () => {
+  for (const mode in ATLAS) for (const [W, H] of [[1280, 720], [640, 1280], [720, 960]]) { const s = mapper(mode, W, H), { g } = s; let n = 0; while (!g.over && n++ < 700) { const Q = g.atlas_; if (Q.phase === 'plan' && g.atlasCam().still) { pointAt(s, Q.target); assert.equal(Q.wrong.length, 0, `${mode} ${Q.target}`); } else s.step(6); } assert.ok(g.over, mode); assert.equal(g.score, 24, mode); }
+});
+
+test('haritada bul: yanlış yer adıyla kalır, bir daha seçilmez, sonra ipucu çıkar', () => {
+  const s = mapper('zor'), { g } = s, Q = g.atlas_, [a, b] = Q.cards.filter(k => k !== Q.target); pointAt(s, a); assert.deepEqual(Q.wrong, [a]); pointAt(s, a); assert.deepEqual(Q.wrong, [a]); assert.equal(g.atlasHint(), null); pointAt(s, b); assert.equal(g.atlasHint(), Q.target); assert.equal(g.atlasSpots().length, 4); pointAt(s, Q.target); assert.equal(Q.phase, 'won'); assert.equal(g.score, 1); tap(s, 5, 5); s.step(5); assert.equal(g.score, 1);
+});
+
+test('haritada bul: ülkenin içi de sayılır; kamerada geçmek seçmez, kaybolan el sayılmaz', () => {
+  const g = new Game('atlas', 1280, 720, null, { mode: 'kolay' }), h = { hs: 90, l: [] }, pose = p => { h.l = Array.from({ length: 21 }, () => ({ x: p.x, y: p.y })); }, go = n => { for (let i = 0; i < n; i++) g.update(1 / 60, [h]); }; pose({ x: 640, y: 20 }); g.wait = 0; go(5); const Q = g.atlas_; Object.assign(Q, { view: 'dunya', target: 'BR', cards: ['BR', 'AU', 'US', 'ZA'] }); Q.list[0].view = 'dunya'; go(60);
+  assert.equal(g.atlasOver(g.atlasXY([120, -28])), 'AU'); assert.equal(g.atlasOver(g.atlasXY([-30, 0])), null); for (const k of Q.cards) { pose(g.atlasXY(spotOf(k))); go(10); } assert.equal(Q.wrong.length, 0); assert.equal(Q.phase, 'plan'); h.lost = true; pose(g.atlasXY(spotOf('AU'))); go(60); assert.equal(Q.wrong.length, 0); h.lost = false; go(40); assert.deepEqual(Q.wrong, ['AU']); go(120); assert.equal(Q.wrong.length, 1); assert.equal(g.turned(390, 844).atlas_, Q);
+});
+
+test('haritada bul: her ekranda işaretler görünür yerde ve parmakla ayrılır', () => {
+  for (const mode in ATLAS) for (const v in ATLAS[mode].pools) for (const [W, H] of [[1280, 720], [1280, 640], [1280, 590], [960, 720], [640, 1280], [720, 1280], [640, 960], [720, 960]]) { const g = new Game('atlas', W, H, null, { touch: true, mode }), P = g.atlasPlace(); g.atlasDeal(); g.atlas_.view = g.atlas_.list[0].view = v; const m = `${mode} ${v} ${W}x${H}`; for (const k of ATLAS[mode].pools[v]) { const p = g.atlasXY(spotOf(k)); assert.ok(p.x > 8 && p.x < W - 8, `${m} ${k}`); assert.ok(p.y > P.text.y + P.text.z * .6 && p.y < H * .885, `${m} ${k} ${p.y / H}`); } }
+});
+
+// --- Tohumdan çiçeğe ---
+const gardener = (mode, W = 1280, H = 720) => { const g = new Game('grow', W, H, null, { touch: true, mode }), t = new Touch(), step = (n = 1) => { for (let i = 0; i < n && !g.over; i++) g.update(1 / 60, t.hands(g, 1 / 60)); }; g.wait = 0; step(80); return { g, t, step }; };
+const plantAt = (s, o, i) => { const { g, t, step } = s, from = { x: o.x, y: o.y }, to = g.growPlace().slot(i); t.press(1, from.x, from.y); step(2); for (let k = 1; k <= 8; k++) { t.move(1, from.x + (to.x - from.x) * k / 8, from.y + (to.y - from.y) * k / 8); step(); } step(4); assert.ok(g.carried(o)); t.release(1); step(2); };
+
+test('tohumdan çiçeğe: turlar kurallara uyar, sıra hep baştan sona büyür', () => {
+  for (const mode in GARDEN) for (let i = 0; i < 60; i++) { const list = newGarden(mode); assert.equal(list.length, 8); assert.equal(new Set(list.slice(0, 7).map(r => r.life)).size, 7); list.forEach((r, j) => { const all = LIVES[r.life]; assert.equal(r.pics.length, Math.min(GARDEN[mode].n, all.length)); assert.equal(r.pics[0], all[0]); assert.equal(r.pics.at(-1), all.at(-1)); const at = r.pics.map(p => all.indexOf(p)); assert.deepEqual(at, [...at].sort((a, b) => a - b)); if (j) assert.notEqual(r.life, list[j - 1].life); }); }
+});
+
+test('tohumdan çiçeğe: canlıların adı on dilde var, resimleri yerinde', async () => {
+  const { existsSync } = await import('node:fs'); for (const k of new Set(Object.values(LIVES).flat())) assert.ok(existsSync(new URL(`../public/sprites/${k}.webp`, import.meta.url)), k);
+  for (const l of ['tr', 'de', 'en', 'fr', 'es', 'it', 'nl', 'pt', 'vi', 'ja']) { const find = o => o?.growWords ? o : o && typeof o === 'object' ? Object.values(o).map(find).find(Boolean) : null, D = find({ ...(await import(`../src/i18n/diller/${l}.js`)) }); assert.equal(D.growNames.length, LIFE_KINDS.length, l); assert.equal(D.growWords.length, 4, l); }
+});
+
+test('tohumdan çiçeğe: yanlışsız oynayan tam puan alır', () => {
+  for (const mode in GARDEN) for (const [W, H] of [[1280, 720], [640, 1280], [720, 960]]) { const s = gardener(mode, W, H), { g } = s; let n = 0; while (!g.over && n++ < 900) { const Q = g.grow_; if (Q.phase === 'plan' && Q.t > 1.5) { const o = Q.things[0]; plantAt(s, o, o.at); assert.equal(Q.wrong, 0); } else s.step(10); } assert.ok(g.over, mode); assert.equal(g.score, 24, mode); }
+});
+
+test('tohumdan çiçeğe: yanlış yer kabul edilmez, söz doğru yönü söyler, sonra ipucu çıkar', () => {
+  const s = gardener('zor'), { g } = s, Q = g.grow_, first = Q.things.find(o => o.at === 0), last = Q.things.find(o => o.at === 3); s.step(30); plantAt(s, first, 2); assert.equal(Q.wrong, 1); assert.equal(Q.why, 0); assert.ok(Q.things.includes(first)); s.step(60); plantAt(s, first, 1); s.step(60); assert.equal(Q.wrong, 2); assert.equal(g.growHint(), -1); tap(s, first.x, first.y); assert.equal(g.growHint(), 0); const to = g.growPlace().slot(0); tap(s, to.x, to.y); assert.ok(Q.in.has(0)); s.step(60); plantAt(s, last, 1); assert.equal(Q.why, 1); assert.equal(g.growStars(), 1);
+});
+
+test('tohumdan çiçeğe: kamerada resim ele gelir ve durunca yerleşir, geçerken yerleşmez, kaybolan el sayılmaz', () => {
+  const g = new Game('grow', 1280, 720, null, { mode: 'kolay' }), h = { id: 1, hs: 90, c: { x: 0, y: 0 }, l: [] }, pose = p => { h.c = { ...p }; h.l = Array.from({ length: 21 }, (_, i) => ({ x: p.x + (i === 4 ? -80 : i && i !== 8 ? 30 : 0), y: p.y + (i === 0 ? 170 : 0) })); }, go = n => { for (let i = 0; i < n; i++) g.update(1 / 60, [h]); }; pose({ x: 640, y: 30 }); g.wait = 0; go(90); const Q = g.grow_, o = Q.things.find(o => o.at === 2), P = g.growPlace(); assert.deepEqual([...Q.in.keys()], [0]);
+  h.lost = true; pose(o); go(40); assert.ok(!g.carried(o)); h.lost = false; go(30); assert.ok(g.carried(o)); pose(P.slot(1)); go(18); assert.equal(Q.wrong, 0); pose(P.slot(2)); go(80); assert.ok(Q.in.has(2)); assert.equal(Q.wrong, 0); assert.equal(g.turned(390, 844).grow_, Q);
+});
+
+test('tohumdan çiçeğe: her ekranda kartlar ayrı durur, yazının altında ve düğmelerin üstünde kalır', () => {
+  for (const mode in GARDEN) for (const [W, H] of [[1280, 720], [1280, 640], [1280, 590], [960, 720], [640, 1280], [720, 1280], [640, 960], [720, 960]]) { const g = new Game('grow', W, H, null, { touch: true, mode }); g.growDeal(); for (let k = 0; k < 8; k++) { g.grow_.k = k; const P = g.growPlace(), { pics, given } = g.grow_.list[k], all = [...pics.map((_, i) => P.slot(i)), ...pics.slice(given).map((_, i) => P.tray(i))], m = `${mode} ${W}x${H} ${pics.length}`; assert.ok(P.r > g.U * .07, `${m} ${P.r}`); all.forEach((a, i) => { assert.ok(a.x - P.r > 2 && a.x + P.r < W - 2, m); assert.ok(a.y - P.r > P.text.y + P.text.z * .55, `${m} yazı`); assert.ok(a.y + P.r < H * .885, `${m} alt`); all.slice(i + 1).forEach(b => { assert.ok(Math.max(Math.abs(a.x - b.x), Math.abs(a.y - b.y)) > P.r * 2.04, `${m} çakışma`); if (W === 1280) assert.ok(Math.hypot(a.x - b.x, a.y - b.y) >= 95, m); }); }); } }
+});
+
+// --- Hava nasıl? ---
+const dresser = (mode, W = 1280, H = 720) => { const g = new Game('weather', W, H, null, { touch: true, mode }), t = new Touch(), step = (n = 1) => { for (let i = 0; i < n && !g.over; i++) g.update(1 / 60, t.hands(g, 1 / 60)); }; g.wait = 0; step(60); return { g, t, step }; };
+const wearOne = (s, ok) => { const b = s.g.weatherSpots().find(b => b.ok === ok); tap(s, b.x, b.y); s.step(2); return b; };
+
+test('hava nasıl: turlar kurallara uyar, yanlış giysi o havada gerçekten yanlıştır', () => {
+  for (const k of SKY_KEYS) assert.ok(!SKIES[k].yes.some(c => SKIES[k].no.includes(c)), k);
+  for (const mode in CLOSET) for (let i = 0; i < 60; i++) { const list = newForecast(mode); assert.equal(list.length, 8); for (const k of SKY_KEYS) assert.ok(list.filter(r => r.sky === k).length >= 2); list.forEach((r, j) => { if (j) assert.notEqual(r.sky, list[j - 1].sky); const all = r.steps.flat(); assert.equal(new Set(all.map(o => o.kind)).size, all.length); r.steps.forEach((s, n) => { const [a, b] = CLOSET[mode].steps[n]; assert.equal(s.filter(o => o.ok).length, a); assert.equal(s.filter(o => !o.ok).length, b); }); for (const o of all) assert.ok(SKIES[r.sky][o.ok ? 'yes' : 'no'].includes(o.kind)); }); }
+});
+
+test('hava nasıl: resimler yerinde, yazılar on dilde var', async () => {
+  const { existsSync } = await import('node:fs'); for (const k of GAMES.find(g => g.id === 'weather').art) assert.ok(existsSync(new URL(`../public/sprites/${k}.webp`, import.meta.url)), k);
+  for (const l of ['tr', 'de', 'en', 'fr', 'es', 'it', 'nl', 'pt', 'vi', 'ja']) { const find = o => o?.weatherWords ? o : o && typeof o === 'object' ? Object.values(o).map(find).find(Boolean) : null; assert.equal(find({ ...(await import(`../src/i18n/diller/${l}.js`)) }).weatherWords.length, 7, l); }
+});
+
+test('hava nasıl: yanlışsız oynayan tam puan alır', () => {
+  for (const mode in CLOSET) for (const [W, H] of [[1280, 720], [640, 1280], [720, 960]]) { const s = dresser(mode, W, H), { g } = s; let n = 0; while (!g.over && n++ < 900) { if (g.weatherSpots().length && g.weather_.st > .5) { wearOne(s, true); assert.equal(g.weather_.wrong, 0); } else s.step(10); } assert.ok(g.over, mode); assert.equal(g.score, 24, mode); }
+});
+
+test('hava nasıl: yanlış giysi giyilmez, iki yanlıştan sonra ipucu çıkar', () => {
+  const s = dresser('usta'), { g } = s, Q = g.weather_; wearOne(s, false); assert.equal(Q.worn.length, 0); assert.equal(Q.wrong, 1); assert.equal(g.weatherHint(), -1); wearOne(s, false); assert.ok(Q.opts[g.weatherHint()].ok); assert.equal(g.weatherStars(), 1); wearOne(s, true); assert.equal(Q.worn.length, 1); assert.equal(g.weatherSpots().length, 5); tap(s, 640, 20); s.step(3); assert.equal(Q.worn.length, 1); assert.equal(Q.wrong, 2);
+});
+
+test('hava nasıl: kamerada giysi yüzü izler, geçen ve kaybolan el seçmez, yüz gidince maskot gelir', () => {
+  const g = new Game('weather', 1280, 720, null, { mode: 'zor' }), h = { hs: 90, l: [] }, pose = p => { h.l = Array.from({ length: 21 }, (_, i) => ({ x: p.x, y: p.y + (i === 0 ? 90 : 0) })); }, go = (n, f = 640) => { for (let i = 0; i < n; i++) { g.faces = f ? [{ id: 0, p: faceAt(f, 300, 150) }, { id: 1, p: faceAt(200, 300, 60) }] : []; g.update(1 / 60, [h]); } }; pose({ x: 640, y: 30 }); g.wait = 0; go(60); const Q = g.weather_, P = g.weatherPlace();
+  Q.opts = [{ kind: 'bere', ok: true }, { kind: 'simit', ok: false }, { kind: 'mont', ok: true }, { kind: 'tisort', ok: false }]; for (let i = 0; i < 4; i++) { pose(P.at(i)); go(9); } assert.equal(Q.wrong + Q.worn.length, 0); pose({ x: 640, y: 30 }); go(30); h.lost = true; pose(P.at(0)); go(60); assert.equal(Q.worn.length, 0); h.lost = false; go(45); assert.deepEqual(Q.worn.map(w => w.kind), ['bere']);
+  const [a] = g.weatherOn('bere'); assert.ok(Math.abs(a.x - 640) < 5); assert.ok(a.y < 260); const [m] = g.weatherOn('mont'); assert.ok(m.y > 400 && m.s > a.s); go(60, 800); assert.ok(Math.abs(g.weatherOn('bere')[0].x - 800) < 5); assert.equal(g.weatherOn('eldiven').length, 1); go(80, 0); assert.equal(Q.face, null); assert.equal(g.weatherOn('eldiven').length, 2); assert.equal(g.turned(390, 844).weather_, Q);
+});
+
+test('hava nasıl: her ekranda seçenekler ayrı durur, yazının altında ve düğmelerin üstünde kalır', () => {
+  for (const mode in CLOSET) for (const [W, H] of [[1280, 720], [1280, 640], [1280, 590], [960, 720], [640, 1280], [720, 1280], [640, 960], [720, 960]]) { const g = new Game('weather', W, H, null, { touch: true, mode }); g.weatherDeal(); const P = g.weatherPlace(), S = g.weatherSpots(), m = `${mode} ${W}x${H}`; assert.ok(P.r > g.U * .07, `${m} ${P.r}`); S.forEach((a, i) => { assert.ok(a.x - a.r > 0 && a.x + a.r < W, m); assert.ok(a.y - a.r > P.text.y + P.text.z * .55, `${m} yazı`); assert.ok(a.y + a.r < H * .89, `${m} alt`); S.slice(i + 1).forEach(b => { const d = Math.hypot(a.x - b.x, a.y - b.y); assert.ok(d > a.r * 2.05, `${m} çakışma`); if (W === 1280) assert.ok(d >= 95, m); }); }); }
+});
+
+// --- İlk ses ---
+const listener = (mode, W = 1280, H = 720) => { const g = new Game('onset', W, H, null, { touch: true, mode }), t = new Touch(), step = (n = 1) => { for (let i = 0; i < n && !g.over; i++) g.update(1 / 60, t.hands(g, 1 / 60)); }; g.wait = 0; step(60); return { g, t, step }; };
+const hearPick = (s, ok) => { const b = s.g.onsetSpots().find(b => b.o?.ok === ok); tap(s, b.x, b.y); s.step(2); return b; };
+
+test('ilk ses: on dilde kelimeler resimlerle eşleşir ve sorular kurallara uyar', async () => {
+  const { existsSync } = await import('node:fs'); for (const k of GAMES.find(g => g.id === 'onset').art) assert.ok(existsSync(new URL(`../public/sprites/${k}.webp`, import.meta.url)), k);
+  for (const l of ['tr', 'de', 'en', 'fr', 'es', 'it', 'nl', 'pt', 'vi', 'ja']) {
+    assert.ok(ONSET[l].length >= 38 && ONSET[l].every(o => SOUND_PICS.includes(o.pic) && o.word && o.key), l); assert.equal(new Set(ONSET[l].map(o => o.word)).size, ONSET[l].length, l);
+    for (const mode in SOUND_RULES) for (let i = 0; i < 40; i++) { const list = newSounds(mode, l), R = SOUND_RULES[mode]; assert.equal(list.length, 8); assert.equal(new Set(list.map(q => q.card.pic)).size, 8, `${l} ${mode} kart`); list.forEach((q, j) => { if (j) assert.notEqual(q.key, list[j - 1].key); const yes = q.opts.filter(o => o.ok); assert.equal(q.opts.length, R.n); assert.ok(yes.length >= R.yes[0] && yes.length <= R.yes[1]); assert.equal(new Set([q.card, ...q.opts].map(o => o.pic)).size, R.n + 1); for (const o of q.opts) assert.ok(o.ok ? o.key === q.key : !alike(o.key, q.key, l), `${l} ${q.card.word} ${o.word}`); }); }
+    const find = o => o?.onsetWords ? o : o && typeof o === 'object' ? Object.values(o).map(find).find(Boolean) : null, w = find({ ...(await import(`../src/i18n/diller/${l}.js`)) }).onsetWords; assert.equal(w.length, 4, l); assert.ok(w[1].includes('{n}') && w[2].includes('{x}') && w[3].includes('{x}'), l);
+  }
+  assert.ok(alike('k', 'g', 'tr') && alike('s', 'sch', 'de') && alike('か', 'が', 'ja') && alike('ch', 'tr', 'vi') && !alike('a', 'k', 'tr'));
+});
+
+test('ilk ses: yalnızca cihazda duran ses kullanılır', () => {
+  const v = (lang, localService) => ({ lang, localService }); assert.equal(voiceFor('tr', [v('tr-TR', false), v('en-US', true)]), null); assert.equal(voiceFor('tr', [v('tr-TR', false), v('tr_TR', true)]).lang, 'tr_TR'); assert.equal(voiceFor('en', [v('en-GB', true), v('en-US', true)]).lang, 'en-US'); assert.equal(voiceFor('pt', []), null);
+});
+
+test('ilk ses: yanlışsız oynayan tam puan alır', () => {
+  for (const mode in SOUND_RULES) for (const [W, H] of [[1280, 720], [640, 1280], [720, 960]]) { const s = listener(mode, W, H), { g } = s; let n = 0; while (!g.over && n++ < 900) { if (g.onsetSpots().length && g.onset_.t > .5) { hearPick(s, true); assert.equal(g.onset_.wrong, 0); } else s.step(10); } assert.ok(g.over, mode); assert.equal(g.score, 24, mode); }
+});
+
+test('ilk ses: yanlış resim yıldız düşürür, iki yanlıştan sonra ipucu çıkar', () => {
+  const s = listener('usta'), { g } = s, Q = g.onset_; hearPick(s, false); assert.equal(Q.wrong, 1); assert.equal(g.onsetHint(), -1); assert.equal(g.onsetSpots().length, 5); hearPick(s, false); assert.ok(Q.opts[g.onsetHint()].ok); assert.equal(g.onsetStars(), 1); const left = g.onsetLeft(); hearPick(s, true); assert.equal(g.onsetLeft(), left - 1); tap(s, 640, 20); s.step(3); assert.equal(Q.wrong, 2);
+});
+
+test('ilk ses: kamerada geçen ve kaybolan el seçmez, duran el bir kez seçer', () => {
+  const g = new Game('onset', 1280, 720, null, { mode: 'usta' }), h = { hs: 90, l: [] }, pose = p => { h.l = Array.from({ length: 21 }, (_, i) => ({ x: p.x, y: p.y + (i === 0 ? 90 : 0) })); }, go = n => { for (let i = 0; i < n; i++) g.update(1 / 60, [h]); }; pose({ x: 640, y: 20 }); g.wait = 0; go(60); const Q = g.onset_, P = g.onsetPlace(), picked = () => Q.opts.filter(o => o.at).length;
+  for (let i = 0; i < 6; i++) { pose(P.at(i)); go(9); } assert.equal(picked(), 0); pose({ x: 640, y: 20 }); go(40); h.lost = true; pose(P.at(1)); go(60); assert.equal(picked(), 0); h.lost = false; go(120); assert.equal(picked(), 1); assert.ok(Q.opts[1].at); assert.equal(g.turned(390, 844).onset_, Q);
+});
+
+test('ilk ses: her ekranda kart ve resimler ayrı durur, yazının altında ve düğmelerin üstünde kalır', () => {
+  for (const mode in SOUND_RULES) for (const [W, H] of [[1280, 720], [1280, 640], [1280, 590], [960, 720], [640, 1280], [720, 1280], [640, 960], [720, 960]]) { const g = new Game('onset', W, H, null, { touch: true, mode }); g.onsetDeal(); g.onset_.voice = true; const P = g.onsetPlace(), S = g.onsetSpots(), m = `${mode} ${W}x${H}`; assert.equal(S.length, SOUND_RULES[mode].n + 1); assert.ok(P.r > g.U * .08, `${m} ${P.r}`); assert.ok(P.card.y - P.card.r > P.text.y + P.text.z * .55, `${m} yazı`); S.forEach((a, i) => { assert.ok(a.x - a.r > 0 && a.x + a.r < W, m); assert.ok(a.y + a.r < H * .89, `${m} alt`); S.slice(i + 1).forEach(b => { assert.ok(Math.max(Math.abs(a.x - b.x), Math.abs(a.y - b.y)) > a.r + b.r, `${m} çakışma`); if (W === 1280) assert.ok(Math.hypot(a.x - b.x, a.y - b.y) >= 95, m); }); }); }
+});
+
+// --- Sözcük eşleri ---
+const pupil = (mode, W = 1280, H = 720, kind = 'en') => { const g = new Game('lingo', W, H, null, { touch: true, mode, kind }), t = new Touch(), step = (n = 1) => { for (let i = 0; i < n && !g.over; i++) g.update(1 / 60, t.hands(g, 1 / 60)); }; g.wait = 0; step(60); return { g, t, step }; };
+const pickWord = (s, ok, w = 0) => { const b = s.g.lingoSpots().find(b => b.w === w && b.o?.ok === ok); tap(s, b.x, b.y); s.step(2); return b; };
+
+test('sözcük eşleri: on dilde sözcükler tekrarsızdır, her dil çiftinde yeterince resim vardır', async () => {
+  for (const a of LINGO_LANGS) { const v = Object.values(LEXICON[a]); assert.equal(new Set(v).size, v.length, a); assert.ok(Object.keys(LEXICON[a]).every(k => SOUND_PICS.includes(k)), a); for (const b of LINGO_LANGS) if (a !== b) assert.ok(lingoPool(a, b).length >= 35, a + b); }
+  assert.equal(romaji('きかんしゃ'), 'kikansha'); assert.equal(romaji('ちょうちょ'), 'choucho'); assert.equal(romaji('ボール'), 'booru'); assert.ok(Object.values(LEXICON.ja).every(w => /^[a-z]{3,}$/.test(romaji(w))));
+  for (const l of LINGO_LANGS) { const L = (await import(`../src/i18n/diller/${l}.js`)), find = (o, k) => o?.[k] ? o : o && typeof o === 'object' ? Object.values(o).map(v => find(v, k)).find(Boolean) : null, w = find({ ...L }, 'lingoWords').lingoWords, V = find({ ...L }, 'versions').versions.lingo; assert.equal(w.length, 4, l); assert.ok(w[2].includes('{l}'), l); for (const k of LINGO_LANGS) assert.ok(V[k], l + k); assert.ok(V.title, l); }
+});
+
+test('sözcük eşleri: altı yeni sözcük, sonra yanılınanlar; hiçbiri art arda gelmez', () => {
+  for (let i = 0; i < 12; i++) { const s = pupil('resim', 1280, 720, LINGO_LANGS.filter(l => l !== 'tr')[i % 9]), { g } = s, seen = []; let n = 0, k = -1; while (!g.over && n++ < 900) { const Q = g.lingo_; if (g.lingoSpots().length && Q.t > .5) { if (Q.k !== k) { k = Q.k; seen.push(Q.pic); assert.equal(Q.sides[0].opts.filter(o => o.ok).length, 1); assert.equal(new Set(Q.sides[0].opts.map(o => o.pic)).size, 4); if (k === 1 || k === 3) { pickWord(s, false); continue; } } pickWord(s, true); } else s.step(10); } assert.ok(g.over); assert.equal(seen.length, 10); assert.equal(new Set(seen.slice(0, 6)).size, 6); assert.ok(seen.slice(6).includes(seen[1]) && seen.slice(6).includes(seen[3])); assert.equal(new Set(seen.slice(6)).size, 4); seen.forEach((p, j) => assert.notEqual(p, seen[j - 1])); assert.equal(g.score, 28); }
+});
+
+test('sözcük eşleri: yanlışsız oynayan tam puan alır', () => {
+  for (const mode of ['resim', 'ceviri', 'sozcuk']) for (const [W, H] of [[1280, 720], [640, 1280], [720, 960]]) { const s = pupil(mode, W, H, 'ja'), { g } = s; let n = 0; while (!g.over && n++ < 900) if (g.lingoSpots().length && g.lingo_.t > .5) pickWord(s, true); else s.step(10); assert.ok(g.over, mode); assert.equal(g.score, 30, mode); }
+});
+
+test('sözcük eşleri: iki kişide ilk bulan puanı alır, yanılan kısa süre bekler', () => {
+  const s = pupil('iki'), { g } = s; let Q = g.lingo_; pickWord(s, false, 0); assert.ok(Q.sides[0].wait > 1); assert.equal(g.lingoSpots().filter(b => b.w === 0).length, 0); assert.equal(g.lingoSpots().filter(b => b.w === 1).length, 3); pickWord(s, true, 1); assert.deepEqual(Q.pts, [0, 1]); assert.equal(Q.phase, 'won');
+  let n = 0; while (!g.over && n++ < 900) { Q = g.lingo_; if (g.lingoSpots().length && Q.t > .5) pickWord(s, true, Q.k % 3 ? 0 : 1); else s.step(10); } assert.ok(g.over); assert.deepEqual(Q.pts, [6, 3]); assert.equal(g.score, 6);
+});
+
+test('sözcük eşleri: kamerada geçen ve kaybolan el seçmez, iki el aynı anda oynayabilir', () => {
+  const g = new Game('lingo', 1280, 720, null, { mode: 'iki' }), hand = () => ({ hs: 90, l: [] }), a = hand(), b = hand(), pose = (h, p) => { h.l = Array.from({ length: 21 }, (_, i) => ({ x: p.x, y: p.y + (i === 0 ? 90 : 0) })); }, go = n => { for (let i = 0; i < n; i++) g.update(1 / 60, [a, b]); }; pose(a, { x: 300, y: 20 }); pose(b, { x: 900, y: 20 }); g.wait = 0; go(60); const Q = g.lingo_, P = g.lingoPlace(), right = w => Q.sides[w].opts.findIndex(o => o.ok), wrong = w => Q.sides[w].opts.findIndex(o => !o.ok);
+  for (let i = 0; i < 3; i++) { pose(a, P.at(i, 0)); pose(b, P.at(i, 1)); go(9); } assert.ok(Q.sides.every(s => s.opts.every(o => !o.at))); pose(a, { x: 300, y: 20 }); pose(b, { x: 900, y: 20 }); go(40);
+  a.lost = true; pose(a, P.at(right(0), 0)); go(60); assert.equal(Q.phase, 'plan'); a.lost = false; pose(a, P.at(wrong(0), 0)); go(10); pose(b, P.at(right(1), 1)); go(45); assert.equal(Q.phase, 'won'); assert.equal(Q.by, 1); assert.ok(Q.sides[0].wait > 0); assert.equal(g.turned(390, 844).lingo_, Q);
+});
+
+test('sözcük eşleri: iki yanlıştan sonra ipucu çıkar', () => { const s = pupil('ceviri'), { g } = s; pickWord(s, false); assert.ok(!g.lingoHint()); pickWord(s, false); assert.ok(g.lingoHint()); assert.equal(g.lingoStars(), 1); tap(s, 640, 20); s.step(3); assert.equal(g.lingo_.wrong, 2); });
+
+test('sözcük eşleri: her ekranda seçenekler ayrı durur, yazının altında ve düğmelerin üstünde kalır', () => {
+  for (const mode of ['resim', 'ceviri', 'sozcuk', 'iki']) for (const [W, H] of [[1280, 720], [1280, 640], [1280, 590], [960, 720], [640, 1280], [720, 1280], [640, 960], [720, 960]]) { const g = new Game('lingo', W, H, null, { touch: true, mode }); g.lingoDeal(); g.lingo_.voice = true; const P = g.lingoPlace(), S = g.lingoSpots(), m = `${mode} ${W}x${H}`; assert.ok(P.hh > g.U * .042 && P.hw > g.U * .07, `${m} ${P.hw} ${P.hh}`); assert.ok(P.ask.y - P.ask.hh > P.text.y + P.text.z * .55, `${m} yazı`); S.forEach((a, i) => { assert.ok(a.x - a.hw > 0 && a.x + a.hw < W, m); if (mode === 'iki' && a.o) assert.ok(a.w ? a.x - a.hw > W / 2 : a.x + a.hw < W / 2, m); assert.ok(a.y + a.hh < H * .89, `${m} alt`); S.slice(i + 1).forEach(b => { assert.ok(Math.abs(a.x - b.x) > a.hw + b.hw || Math.abs(a.y - b.y) > a.hh + b.hh, `${m} çakışma`); if (W === 1280) assert.ok(Math.hypot(a.x - b.x, a.y - b.y) >= (H < 700 ? 85 : 95), `${m} ara`); }); }); }
+});
+
+// --- Dedektif odası ---
+const sleuthing = (mode, W = 1280, H = 720) => { const g = new Game('sleuth', W, H, null, { touch: true, mode }), t = new Touch(), step = (n = 1) => { for (let i = 0; i < n && !g.over; i++) g.update(1 / 60, t.hands(g, 1 / 60)); }; g.wait = 0; step(60); return { g, t, step }; };
+const pressSpot = (s, id) => { const b = s.g.sleuthSpots().find(b => b.id === id); assert.ok(b, id); tap(s, b.x, b.y); s.step(2); }, dialIn = (s, code, w = 0) => { code.forEach((v, i) => { for (let k = 0; k < 9 && s.g.sleuth_.sides[w].dial[i] !== v; k++) pressSpot(s, `${w}:${i}:1`); }); pressSpot(s, w + ':kol'); }, searchRoom = s => { const Q = s.g.sleuth_; Q.things.forEach((o, i) => { if (o.clue >= 0) pressSpot(s, 'e' + i); }); s.step(130); assert.equal(Q.phase, 'coz'); };
+
+test('dedektif odası: her şifre yalnızca kâğıtlarda yazandan çözülür', async () => {
+  for (const mode in SLEUTH_RULES) for (let i = 0; i < 400; i++) { const c = newCase(mode), n = SLEUTH_RULES[mode].n; assert.equal(c.code.length, n); assert.equal(new Set(c.code).size, n); const got = c.clues.map(k => k.kind === 'komsu' ? null : solveClue(k)); c.clues.forEach((k, j) => { if (k.kind === 'komsu') { assert.notEqual(k.of, j); assert.notEqual(got[k.of], null); got[j] = solveClue(k, got); } }); assert.deepEqual(got, c.code, JSON.stringify(c)); assert.ok(c.clues.filter(k => k.kind === 'komsu').length === (mode === 'zor' ? 1 : 0)); for (const k of c.clues) { if (k.kind === 'zar') assert.ok(k.a >= 1 && k.a <= 6 && k.b >= 1 && k.b <= 6); if (k.row) assert.ok(k.row.filter(v => v === null).length === 1 && k.row.every(v => v === null || v > 0)); } }
+  const { existsSync } = await import('node:fs'); for (const k of GAMES.find(g => g.id === 'sleuth').art) assert.ok(existsSync(new URL(`../public/sprites/${k}.webp`, import.meta.url)), k);
+  for (const l of ['tr', 'de', 'en', 'fr', 'es', 'it', 'nl', 'pt', 'vi', 'ja']) { const find = o => o?.sleuthWords ? o : o && typeof o === 'object' ? Object.values(o).map(find).find(Boolean) : null, w = find({ ...(await import(`../src/i18n/diller/${l}.js`)) }).sleuthWords; assert.equal(w.length, 6, l); assert.ok(w[0].includes('{n}'), l); }
+});
+
+test('dedektif odası: yanlışsız çözen tam puan alır', () => {
+  for (const mode of ['kolay', 'zor']) for (const [W, H] of [[1280, 720], [640, 1280], [720, 960]]) { const s = sleuthing(mode, W, H), { g } = s; let n = 0; while (!g.over && n++ < 900) { const Q = g.sleuth_; if (Q.phase === 'ara' && Q.t > .5 && g.sleuthLeft()) searchRoom(s); else if (Q.phase === 'coz' && Q.t > .5) dialIn(s, Q.code); else s.step(10); } assert.ok(g.over, mode); assert.equal(g.score, 15, mode); }
+});
+
+test('dedektif odası: boş eşya ceza vermez, yanlış şifre yıldız düşürür ve haneleri gösterir', () => {
+  const s = sleuthing('kolay'), { g } = s, Q = g.sleuth_; pressSpot(s, 'e' + Q.things.findIndex(o => o.clue < 0)); assert.equal(g.sleuthLeft(), 3); assert.equal(g.sleuthStars(), 3); searchRoom(s); s.step(40); const bad = [Q.code[0], Q.code[1], Q.code[2] % 9 + 1]; dialIn(s, bad); assert.equal(Q.phase, 'coz'); assert.deepEqual(Q.sides[0].ok, [true, true, false]); assert.equal(g.sleuthStars(), 2); assert.equal(g.sleuthHint(), -1); s.step(40); pressSpot(s, '0:kol'); assert.equal(g.sleuthHint(), 2); s.step(40); pressSpot(s, '0:2:-1'); assert.equal(Q.sides[0].dial[2], Q.code[2]); pressSpot(s, '0:kol'); assert.equal(Q.phase, 'won'); assert.equal(g.score, 1);
+});
+
+test('dedektif odası: iki kişide ilk çözen puanı alır, yanılan bekler', () => {
+  const s = sleuthing('iki'), { g } = s; let Q = g.sleuth_; assert.equal(Q.phase, 'coz'); pressSpot(s, '0:kol'); assert.ok(Q.sides[0].wait > 2); assert.ok(g.sleuthSpots().every(b => b.w === 1)); dialIn(s, Q.code, 1); assert.deepEqual(Q.pts, [0, 1]); let n = 0; while (!g.over && n++ < 900) { Q = g.sleuth_; if (Q.phase === 'coz' && Q.t > .5) dialIn(s, Q.code, Q.k % 2); else s.step(10); } assert.ok(g.over); assert.deepEqual(Q.pts, [2, 3]); assert.equal(g.score, 3);
+});
+
+test('dedektif odası: kamerada geçen ve kaybolan el seçmez, okta duran parmak rakamı ilerletir, kol bir kez çekilir', () => {
+  const g = new Game('sleuth', 1280, 720, null, { mode: 'iki' }), h = { hs: 90, l: [] }, pose = p => { h.l = Array.from({ length: 21 }, (_, i) => ({ x: p.x, y: p.y + (i === 0 ? 90 : 0) })); }, go = n => { for (let i = 0; i < n; i++) g.update(1 / 60, [h]); }, off = { x: 640, y: 20 }; pose(off); g.wait = 0; go(60); const Q = g.sleuth_, S = Q.sides[0], at = id => g.sleuthSpots().find(b => b.id === id);
+  for (const b of g.sleuthSpots()) { pose(b); go(6); } assert.deepEqual(S.dial, [1, 1, 1]); assert.equal(S.wait, 0); pose(off); go(40); h.lost = true; pose(at('0:0:1')); go(60); assert.equal(S.dial[0], 1); h.lost = false; go(100); assert.equal(S.dial[0], 4); pose(off); go(40); pose(at('0:kol')); go(40); assert.ok(S.wait > 2); go(200); assert.equal(S.wait, 0); assert.ok(S.no > 3); assert.equal(g.turned(390, 844).sleuth_, Q);
+});
+
+test('dedektif odası: her ekranda eşyalar, kâğıtlar ve oklar ayrı durur', () => {
+  for (const mode in SLEUTH_RULES) for (const [W, H] of [[1280, 720], [1280, 640], [1280, 590], [960, 720], [640, 1280], [720, 1280], [640, 960], [720, 960]]) { const g = new Game('sleuth', W, H, null, { touch: true, mode }); g.sleuthDeal(); const P = g.sleuthPlace(), m = `${mode} ${W}x${H}`; for (const phase of mode === 'iki' ? ['coz'] : ['ara', 'coz']) { g.sleuth_.phase = phase; const S = g.sleuthSpots(), all = [...S, ...(phase === 'coz' ? g.sleuth_.clues.map((_, i) => ({ ...P.cards.at(i), hw: P.cards.hw, hh: P.cards.hh })) : [])]; all.forEach((a, i) => { assert.ok(a.x - a.hw > 0 && a.x + a.hw < W, `${m} ${phase} yan ${i}`); assert.ok(a.y - a.hh > P.text.y + P.text.z * .55, `${m} yazı ${i}`); assert.ok(a.y + a.hh < H * .89, `${m} alt ${i}`); all.slice(i + 1).forEach(b => { assert.ok(Math.abs(a.x - b.x) >= a.hw + b.hw || Math.abs(a.y - b.y) >= a.hh + b.hh, `${m} ${phase} çakışma ${a.id} ${b.id}`); if (W === 1280 && H === 720 && a.id && b.id) assert.ok(Math.hypot(a.x - b.x, a.y - b.y) >= 95, `${m} ara ${a.id} ${b.id} ${Math.hypot(a.x - b.x, a.y - b.y)}`); }); }); for (const b of S) assert.ok(b.hh > g.U * .025 && b.hw > g.U * .038, `${m} küçük ${b.id} ${b.hw} ${b.hh}`); } }
+});
+
+// --- Dinozor kazısı ---
+const digging = (mode, W = 1280, H = 720) => { const g = new Game('dig', W, H, null, { touch: true, mode }), t = new Touch(), step = (n = 1) => { for (let i = 0; i < n && !g.over; i++) g.update(1 / 60, t.hands(g, 1 / 60)); }; g.wait = 0; step(40); return { g, t, step }; };
+// Kazı alanını soldan sağa, yukarıdan aşağıya basılı parmakla süpürür; until doğru olunca durur.
+const sweepAll = (s, until) => { const { site: S } = s.g.digPlace(), r = DIG_RULES[s.g.mode.id].brush * S.h; s.t.press(1, S.x - S.w * .45, S.y - S.h * .42); s.step(2); let side = 1; for (let y = S.y - S.h * .42; y < S.y + S.h * .46 && !until(); y += r * 1.3, side = -side) for (let k = 0; k <= 12 && !until(); k++) { s.t.move(1, S.x + side * S.w * .45 * (k / 6 - 1), y); s.step(1); } s.t.release(1); s.step(2); };
+const pickDino = (s, id) => { const b = s.g.digSpots().find(b => b.dino === id); assert.ok(b, id); tap(s, b.x, b.y); s.step(2); };
+
+test('dinozor kazısı: kartlar doğru dinozoru bir kez içerir, resimler ve on dilin adları hazırdır', async () => {
+  for (const mode in DIG_RULES) for (let i = 0; i < 300; i++) { const d = i % FOSSILS.length, c = newDig(mode, d), me = FOSSILS[d]; assert.equal(c.length, DIG_RULES[mode].cards); assert.equal(new Set(c).size, c.length); assert.ok(c.includes(me.id)); const like = c.filter(id => me.like.includes(id)).length; if (mode === 'kolay') assert.equal(like, 0); else assert.ok(like >= 1); }
+  const { existsSync } = await import('node:fs'); for (const k of GAMES.find(g => g.id === 'dig').art) assert.ok(existsSync(new URL(`../public/sprites/${k}.webp`, import.meta.url)), k); for (const f of FOSSILS) for (const l of f.like) assert.ok(FOSSILS.some(o => o.id === l && o !== f));
+  for (const l of ['tr', 'de', 'en', 'fr', 'es', 'it', 'nl', 'pt', 'vi', 'ja']) { const find = o => o?.digWords ? o : o && typeof o === 'object' ? Object.values(o).map(find).find(Boolean) : null, w = find({ ...(await import(`../src/i18n/diller/${l}.js`)) }); assert.equal(w.digWords.length, 4, l); assert.equal(new Set(w.digNames).size, FOSSILS.length, l); }
+});
+
+test('dinozor kazısı: toprağı süpürüp doğru bilen her ekranda tam puan alır', () => {
+  for (const [W, H] of [[1280, 720], [640, 1280], [720, 960]]) { const s = digging('kolay', W, H), { g } = s; let n = 0; const seen = new Set(); while (!g.over && n++ < 900) { const Q = g.dig_; seen.add(Q.me); if (Q.phase === 'kaz' && Q.t > .4 && Q.ask === 0) { assert.equal(g.digSpots().length, 0); sweepAll(s, () => Q.phase !== 'kaz'); assert.equal(Q.phase, 'sor', `${W}x${H} ${Q.dug}`); } else if (Q.phase === 'sor' && Q.t > 1) pickDino(s, Q.me); else s.step(10); } assert.ok(g.over); assert.equal(g.score, 15); assert.equal(seen.size, 5); }
+});
+
+test('dinozor kazısı: zor sürümde az kazan çok yıldız alır, yanlış kart yıldız düşürür', () => {
+  for (const [until, wrong, stars] of [[.2, 0, 3], [.5, 0, 2], [.9, 0, 1], [.2, 1, 2], [.2, 3, 1]]) { const s = digging('zor'), { g } = s, Q = g.dig_; s.step(30); sweepAll(s, () => Q.dug >= until); assert.equal(Q.phase, 'kaz'); for (let i = 0; i < wrong; i++) { pickDino(s, Q.cards.find(c => c !== Q.me && !Q.out.includes(c))); s.step(5); } assert.equal(g.digSpots().length, 4 - wrong); if (wrong > 1) assert.equal(Q.cards[g.digHint()], Q.me); pickDino(s, Q.me); assert.equal(Q.phase, 'won'); assert.equal(g.score, stars, `${until} ${wrong}`); s.step(60); assert.ok(Q.sand.every(v => v === 0)); }
+});
+
+test('dinozor kazısı: duran, kaybolan ve bir anda sıçrayan el toprak kaldırmaz', () => {
+  const g = new Game('dig', 1280, 720, null, { mode: 'zor' }), h = { hs: 90, l: [] }, pose = (x, y) => { h.l = Array.from({ length: 21 }, (_, i) => ({ x, y: y + (i === 0 ? 90 : 0) })); }, go = n => { for (let i = 0; i < n; i++) g.update(1 / 60, [h]); }; pose(20, 20); g.wait = 0; go(60); const Q = g.dig_, { site: S, card: c } = g.digPlace();
+  pose(S.x, S.y); go(30); assert.equal(Q.dug, 0); h.lost = true; pose(S.x + 60, S.y); go(5); assert.equal(Q.dug, 0); h.lost = false; go(3); pose(S.x + 120, S.y); go(3); assert.ok(Q.dug > .01); const d = Q.dug; go(60); assert.equal(Q.dug, d);
+  // Kartın üstünden geçmek seçmez, beklemek seçer; parmak çekilmeden ikinci kez seçilmez.
+  const w = Q.cards.findIndex(id => id !== Q.me), p = c.at(w); pose(p.x, p.y); go(8); pose(20, 20); go(40); assert.equal(Q.out.length, 0); pose(p.x, p.y); go(50); assert.deepEqual(Q.out, [Q.cards[w]]); go(100); assert.equal(Q.out.length, 1); const r = c.at(Q.cards.indexOf(Q.me)); pose(r.x, r.y); go(50); assert.equal(Q.phase, 'won'); assert.equal(g.turned(390, 844).dig_, Q);
+});
+
+test('dinozor kazısı: her ekranda kazı alanı ve kartlar ayrı durur', () => {
+  for (const mode in DIG_RULES) for (const [W, H] of [[1280, 720], [1280, 640], [1280, 590], [960, 720], [640, 1280], [720, 1280], [640, 960], [720, 960]]) { const g = new Game('dig', W, H, null, { touch: true, mode }); g.digDeal(); for (const ask of [0, 1]) { const P = g.digPlace(ask), n = DIG_RULES[mode].cards, m = `${mode} ${W}x${H} ${ask}`, all = [{ ...P.site, hw: P.site.w / 2, hh: P.site.h / 2 }, ...(ask ? Array.from({ length: n }, (_, i) => ({ ...P.card.at(i), hw: P.card.hw, hh: P.card.hh })) : [])]; all.forEach((a, i) => { assert.ok(a.x - a.hw > 0 && a.x + a.hw < W * .98, `${m} yan ${i}`); assert.ok(a.y - a.hh > P.text.y + P.text.z * .5, `${m} yazı ${i}`); assert.ok(a.y + a.hh < H * .89, `${m} alt ${i}`); if (i) assert.ok(a.hw > g.U * .09 && a.hh > g.U * .09, `${m} küçük ${a.hw} ${a.hh}`); all.slice(i + 1).forEach((b, j) => { assert.ok(Math.abs(a.x - b.x) >= a.hw + b.hw || Math.abs(a.y - b.y) >= a.hh + b.hh, `${m} çakışma ${i} ${j}`); if (W === 1280 && H === 720) assert.ok(Math.hypot(a.x - b.x, a.y - b.y) >= 95); }); }); } }
+});
+
+// --- Sihirli fener ---
+const lighting = (mode, W = 1280, H = 720) => { const g = new Game('lamp', W, H, null, { touch: true, mode }), t = new Touch(), step = (n = 1) => { for (let i = 0; i < n && !g.over; i++) g.update(1 / 60, t.hands(g, 1 / 60)); }; g.wait = 0; step(60); return { g, t, step }; };
+const lightOn = (s, id) => { const b = s.g.lampSpots().find(b => b.id === id); assert.ok(b, id); tap(s, b.x, b.y); s.step(2); };
+// Gördüğü hayvanı bekler, görmediği yeri geçer; saklanma yerlerini önceden bilmez.
+const huntNight = s => { const { g } = s, Q = g.lamp_, hard = g.mode.id === 'renk'; for (let r = 0; r < 4 && Q.phase === 'ara'; r++) for (let i = 0; i < LAMP_SPOTS && Q.phase === 'ara'; i++) { lightOn(s, 'y' + i); s.step(18); const here = () => Q.beasts.find(b => b.at === i && !b.found); if (hard && here()) for (let c = 0; c < 3 && g.lampBlack(); c++) lightOn(s, 'f' + (Q.color + 1) % 3); for (let n = 0; n < 70 && here() && Q.phase === 'ara'; n++) s.step(1); } };
+
+test('sihirli fener: her gecenin hayvanları ayrı yerdedir, on dilin yazıları hazırdır', async () => {
+  for (const mode in LAMP_RULES) for (let r = 0; r < 60; r++) { const g = new Game('lamp', 1280, 720, null, { touch: true, mode }); for (let k = 0; k < 5; k++) { g.lampDeal(); const B = g.lamp_.beasts; assert.equal(B.length, LAMP_RULES[mode].n[k]); assert.equal(new Set(B.map(b => b.at)).size, B.length); assert.equal(new Set(B.map(b => b.pic)).size, B.length); assert.ok(B.every(b => b.at < LAMP_SPOTS && (mode === 'renk' ? b.c >= 0 && b.c < 3 : b.c === -1))); assert.equal(B.filter(b => b.shy).length, k >= LAMP_RULES[mode].shy ? 1 : 0); if (mode === 'renk') assert.equal(new Set(B.map(b => b.c)).size, 3); } }
+  const { existsSync } = await import('node:fs'); for (const k of GAMES.find(g => g.id === 'lamp').art) assert.ok(existsSync(new URL(`../public/sprites/${k}.webp`, import.meta.url)), k);
+  for (const l of ['tr', 'de', 'en', 'fr', 'es', 'it', 'nl', 'pt', 'vi', 'ja']) { const find = o => o?.lampWords ? o : o && typeof o === 'object' ? Object.values(o).map(find).find(Boolean) : null, w = find({ ...(await import(`../src/i18n/diller/${l}.js`)) }).lampWords; assert.equal(w.length, 4, l); assert.ok(w[0].includes('{n}'), l); }
+});
+
+test('sihirli fener: ormanı sırayla tarayan pil yarılanmadan hepsini bulur', () => {
+  for (const mode in LAMP_RULES) for (const [W, H] of [[1280, 720], [640, 1280], [720, 960]]) { const s = lighting(mode, W, H), { g } = s; let n = 0; while (!g.over && n++ < 200) { const Q = g.lamp_; if (Q.phase === 'ara' && Q.t > .8) { huntNight(s); assert.equal(Q.phase, 'sabah', `${mode} ${W}x${H} ${Q.k}`); } else s.step(10); } assert.ok(g.over); assert.equal(g.score, 15, `${mode} ${W}x${H}`); }
+});
+
+test('sihirli fener: ürkek hayvan bir kez kaçar, biten pil yalnızca yıldız düşürür', () => {
+  const s = lighting('kolay'), { g } = s; g.lampDeal(); g.lampDeal(); const Q = g.lamp_; assert.equal(Q.k, 2); Q.light = { x: 0, y: 0 }; s.step(60); const b = Q.beasts.find(b => b.shy), from = b.at; lightOn(s, 'y' + from); s.step(30); assert.notEqual(b.at, from); assert.equal(b.found, 0); assert.equal(b.shy, false); s.step(50); lightOn(s, 'y' + b.at); s.step(60); assert.ok(b.found); Q.power = 0; assert.equal(g.lampStars(), 1); huntNight(s); assert.equal(Q.phase, 'sabah'); assert.equal(g.score, 1);
+});
+
+test('sihirli fener: hayvan yalnızca kendi renginde bulunur', () => {
+  const s = lighting('renk'), { g } = s, Q = g.lamp_, b = Q.beasts[0], wrong = (b.c + 1) % 3; lightOn(s, 'f' + wrong); assert.equal(Q.color, wrong); const light = { ...Q.light }; lightOn(s, 'y' + b.at); s.step(120); assert.equal(b.found, 0); assert.ok(g.lampBlack()); assert.notDeepEqual(Q.light, light); lightOn(s, 'f' + b.c); assert.ok(!g.lampBlack()); s.step(60); assert.ok(b.found);
+});
+
+test('sihirli fener: kamerada kaybolan el bulmaz, renk düğmesi beklemeyle basılır', () => {
+  const g = new Game('lamp', 1280, 720, null, { mode: 'renk' }), h = { hs: 90, l: [] }, pose = p => { h.l = Array.from({ length: 21 }, (_, i) => ({ x: p.x, y: p.y + (i === 0 ? 90 : 0) })); }, go = n => { for (let i = 0; i < n; i++) g.update(1 / 60, [h]); }, off = { x: 640, y: 20 }; pose(off); g.wait = 0; go(90); const Q = g.lamp_, P = g.lampPlace(), b = Q.beasts[0]; Q.color = b.c; const next = (b.c + 1) % 3;
+  pose(P.lamps[next]); go(10); assert.equal(Q.color, b.c); go(40); assert.equal(Q.color, next); pose(off); go(20); pose(P.lamps[b.c]); go(60); assert.equal(Q.color, b.c); pose(P.at(b.at)); h.lost = true; go(90); assert.equal(b.found, 0); h.lost = false; go(90); assert.ok(b.found); assert.equal(g.turned(390, 844).lamp_, Q);
+});
+
+test('sihirli fener: her ekranda saklanma yerleri ve renk düğmeleri ayrı durur', () => {
+  for (const mode in LAMP_RULES) for (const [W, H] of [[1280, 720], [1280, 640], [1280, 590], [960, 720], [640, 1280], [720, 1280], [640, 960], [720, 960]]) { const g = new Game('lamp', W, H, null, { touch: true, mode }); g.lampDeal(); const P = g.lampPlace(), S = g.lampSpots(), m = `${mode} ${W}x${H}`; assert.equal(S.length, LAMP_SPOTS + (mode === 'renk' ? 3 : 0)); S.forEach((a, i) => { assert.ok(a.x - a.r > 0 && a.x + a.r < W * .98, `${m} yan ${a.id}`); assert.ok(a.y - a.r > P.text.y + P.text.z * .5, `${m} yazı ${a.id}`); assert.ok(a.y + a.r < H * .89, `${m} alt ${a.id}`); assert.ok(a.r > g.U * .055, `${m} küçük ${a.id} ${a.r / g.U}`); S.slice(i + 1).forEach(b => { const d = Math.hypot(a.x - b.x, a.y - b.y); assert.ok(d > (a.r + b.r) * .9, `${m} çakışma ${a.id} ${b.id}`); if (W === 1280 && H === 720) assert.ok(d >= 95, `${m} ara ${a.id} ${b.id} ${d}`); }); }); }
+});
+
+// --- Nokta ve kutu ---
+const fencing = (mode, W = 1280, H = 720) => { const g = new Game('boxes', W, H, null, { touch: true, mode }), t = new Touch(), step = (n = 1) => { for (let i = 0; i < n && !g.over; i++) g.update(1 / 60, t.hands(g, 1 / 60)); }; g.wait = 0; step(40); return { g, t, step }; };
+const putFence = (s, i) => { const c = s.g.boxesSpots().find(c => c.i === i); assert.ok(c, 'çit ' + i); tap(s, c.x, c.y); s.step(1); assert.equal(s.g.boxes_.up[i], 1); };
+// Tahtayı tek başına, robotun kendi kurallarıyla oynatır; kazananı verir.
+const boxMatch = (a, b, first) => { const R = BOX_RULES.zor, F = fences(R.cols, R.rows), n = 15, up = F.map(() => 0), pts = [0, 0], S = () => { const q = Array(n).fill(0); F.forEach((f, i) => { if (up[i]) f.boxes.forEach(b => q[b]++); }); return q; }; let who = first, before = S(); while (up.includes(0)) { const i = robotFence(who ? b : a, F, up, n); assert.equal(up[i], 0); up[i] = 1; const now = S(), got = now.filter((v, k) => v === 4 && before[k] < 4).length; before = now; pts[who] += got; if (!got) who = 1 - who; } assert.equal(pts[0] + pts[1], n); return pts; };
+
+test('nokta ve kutu: her bahçenin dört çiti vardır, on dilin yazıları hazırdır', async () => {
+  for (const mode in BOX_RULES) { const { cols, rows } = BOX_RULES[mode], F = fences(cols, rows), n = Array(cols * rows).fill(0); F.forEach(f => { assert.ok(f.boxes.length === 1 || f.boxes.length === 2); f.boxes.forEach(b => n[b]++); }); assert.ok(n.every(v => v === 4)); assert.equal(F.length, cols * (rows + 1) + rows * (cols + 1)); assert.equal(n.length % 2, 1); }
+  const { existsSync } = await import('node:fs'); for (const k of GAMES.find(g => g.id === 'boxes').art) assert.ok(existsSync(new URL(`../public/sprites/${k}.webp`, import.meta.url)), k);
+  for (const l of ['tr', 'de', 'en', 'fr', 'es', 'it', 'nl', 'pt', 'vi', 'ja']) { const find = o => o?.boxesWords ? o : o && typeof o === 'object' ? Object.values(o).map(find).find(Boolean) : null; assert.equal(find({ ...(await import(`../src/i18n/diller/${l}.js`)) }).boxesWords.length, 9, l); }
+});
+
+test('nokta ve kutu: zor robot kolayı açıkça yener, hazır bahçeyi almadan geçmez', () => {
+  let won = 0; for (let i = 0; i < 200; i++) { const p = boxMatch('zor', 'kolay', i % 2); if (p[0] > p[1]) won++; } assert.ok(won > 160, String(won));
+  const F = fences(3, 3), up = F.map(() => 0), four = F.map((f, i) => [f, i]).filter(([f]) => f.boxes.includes(0)).map(([, i]) => i); four.slice(0, 3).forEach(i => { up[i] = 1; }); for (let i = 0; i < 40; i++) assert.equal(robotFence('zor', F, up, 9), four[3]); assert.equal(gift(F, F.map(() => 0), 9, 0), 0); const two = F.map(() => 0); four.slice(0, 2).forEach(i => { two[i] = 1; }); assert.ok(gift(F, two, 9, four[2]) >= 1);
+});
+
+test('nokta ve kutu: iki kişide kapatan bahçeyi alır ve bir daha oynar, sonunda çok bahçesi olan kazanır', () => {
+  const s = fencing('iki'), { g } = s, Q = g.boxes_, box = Q.F.map((f, i) => [f, i]).filter(([f]) => f.boxes.includes(0)).map(([, i]) => i); assert.equal(Q.turn, 0); putFence(s, box[0]); assert.equal(Q.turn, 1); putFence(s, box[1]); putFence(s, box[2]); assert.equal(Q.turn, 1); putFence(s, box[3]); assert.equal(Q.turn, 1); assert.deepEqual(Q.pts, [0, 1]); assert.equal(Q.own[0], 1);
+  let n = 0; while (Q.phase === 'oyun' && n++ < 60) putFence(s, g.boxesSpots()[0].i); assert.equal(Q.pts[0] + Q.pts[1], 15); assert.equal(g.score, Math.max(...Q.pts)); assert.equal(Q.pts[Q.won], g.score); s.step(200); assert.ok(g.over);
+});
+
+test('nokta ve kutu: robota karşı maç her ekranda biter, sıra robottayken dokunuş sayılmaz', () => {
+  for (const mode of ['kolay', 'zor']) for (const [W, H] of [[1280, 720], [640, 1280], [720, 960]]) { const s = fencing(mode, W, H), { g } = s; let n = 0, mine = 0; while (!g.over && n++ < 3000) { const Q = g.boxes_; if (g.boxesMine()) { const before = Q.pts[0], i = robotFence('zor', Q.F, Q.up, Q.n); putFence(s, i); mine += Q.pts[0] - before; } else { if (Q.phase === 'oyun') assert.equal(g.boxesSpots().length, 0); s.step(10); } } assert.ok(g.over, mode); assert.equal(g.score, mine + 3 * g.boxes_.wins[0]); assert.equal(g.boxes_.wins[0] + g.boxes_.wins[1], BOX_RULES[mode].boards); }
+});
+
+test('nokta ve kutu: kamerada geçen ve kaybolan el çit çekmez, bekleyen çeker', () => {
+  const g = new Game('boxes', 1280, 720, null, { mode: 'iki' }), h = { hs: 90, l: [] }, pose = p => { h.l = Array.from({ length: 21 }, (_, i) => ({ x: p.x, y: p.y + (i === 0 ? 90 : 0) })); }, go = n => { for (let i = 0; i < n; i++) g.update(1 / 60, [h]); }; pose({ x: 640, y: 20 }); g.wait = 0; go(40); const Q = g.boxes_, S = g.boxesSpots(); for (const c of S) { pose(c); go(5); } assert.ok(Q.up.every(v => !v)); pose({ x: 640, y: 20 }); go(40); h.lost = true; pose(S[4]); go(80); assert.ok(!Q.up[4]); h.lost = false; go(45); assert.ok(Q.up[4]); assert.equal(Q.up.filter(Boolean).length, 1); go(100); assert.equal(Q.up.filter(Boolean).length, 1); assert.equal(g.turned(390, 844).boxes_, Q);
+});
+
+test('nokta ve kutu: tahta her ekrana sığar, çitler ayrı durur', () => {
+  for (const mode in BOX_RULES) for (const [W, H] of [[1280, 720], [1280, 640], [1280, 590], [960, 720], [640, 1280], [720, 1280], [640, 960], [720, 960]]) { const g = new Game('boxes', W, H, null, { touch: true, mode }); g.boxesDeal(); g.boxes_.t = 1; g.boxes_.turn = 0; const P = g.boxesPlace(), S = g.boxesSpots(), m = `${mode} ${W}x${H}`; assert.equal(S.length, g.boxes_.F.length); assert.ok(P.x0 - P.s * .08 > 0 && P.x0 + P.w + P.s * .08 < W, `${m} yan`); assert.ok(P.y0 - P.s * .08 > P.text.y + P.text.z * .5, `${m} yazı`); assert.ok(P.y0 + P.h + P.s * .08 < H * .895, `${m} alt`); S.forEach((a, i) => S.slice(i + 1).forEach(b => { const d = Math.hypot(a.x - b.x, a.y - b.y); assert.ok(d > a.r * 1.9, `${m} ara`); if (W === 1280 && H === 720) assert.ok(d >= 95, `${m} ${d}`); })); assert.ok(P.s > g.U * .1, `${m} küçük ${P.s / g.U}`); }
 });

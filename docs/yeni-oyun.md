@@ -15,10 +15,10 @@ Bir oyun dört parçadan oluşur. Örnek: `kaleci`.
 
 **Sürümlü oyun** için tanıma `modes: [{ id: 'serbest' }, { id: 'jingle', song: 'jingle' }]`, istersen üst sıra için `kinds` yaz. Adları her dilde `play.versions.<oyun>` ve `play.songs` içindedir. Oyunda `this.mode` ve `this.kind` ile okunur, rekor sürüme göre tutulur. Ezgiler `src/engine/music.js` içindeki `SONGS` listesindedir; yalnızca telifi bitmiş ya da bize ait ezgi ekle.
 
-**Elde tutulan çalgı** için `held: true, music: true` yaz, modeli `src/engine/stage3d.js` içindeki `MODELS` listesine ekle. `music: true` olan oyunda video çekerken mikrofon açılmaz. Her yeni oyundan sonra `npm run test:video -- kimlik` ile videoyu dene.
+**Elde tutulan çalgı** için `held: true, music: true` yaz, modeli `src/engine/stage3d.js` içindeki `MODELS` listesine ekle. Video çekerken bütün oyunlarda ortam sesi de kaydedilir; yankı engelleme hoparlörden çıkan sesi mikrofondan siler. Her yeni oyundan sonra `npm run test:video -- kimlik` ile videoyu dene.
 
 Öne çıkan altı oyun `src/data/catalog.js` içindeki `FEATURED` listesinden gelir; yeterince oynanma sayılınca yerlerini en çok oynananlar alır ([istatistik.md](istatistik.md)).
 
 Sayfa, menü, site haritası ve kural testi kendiliğinden oluşur. Eksik içerik `npm test` ve `npm run build` sırasında hata verir.
 
-Oyunun arama kutusuna yazılan adını `src/i18n/aramalar.js` içine bütün dillerde ekle (ör. "Balon patlatma oyunu"). Başlıkta ve sayfada görünür. Başka bir oyunun ya da markanın adını yazma.
+Oyunun arama kutusuna yazılan adını `src/i18n/aramalar.js` içine bütün dillerde ekle (ör. "Balon patlatma oyunu"). Başlıkta ve sayfada görünür. Başka bir oyunun ya da markanın adını yazma. Oyun matematik, fen, zekâ ya da aynı ekranda iki kişilikse kimliğini `src/i18n/bolumler.js` içindeki uygun `pick` listesine de ekle.

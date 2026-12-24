@@ -42,6 +42,18 @@ import '../engine/gears.js';
 import '../engine/atom.js';
 import '../engine/acid.js';
 import '../engine/split.js';
+import '../engine/echo.js';
+import '../engine/chain.js';
+import '../engine/solar.js';
+import '../engine/atlas.js';
+import '../engine/grow.js';
+import '../engine/weather.js';
+import '../engine/onset.js';
+import '../engine/lingo.js';
+import '../engine/sleuth.js';
+import '../engine/dig.js';
+import '../engine/lamp.js';
+import '../engine/boxes.js';
 import '../engine/brick.js';
 import '../engine/sling.js';
 import '../engine/sketch.js';
@@ -92,6 +104,18 @@ const CONTENT = {
   row: { slug: 'uclu-sira', category: 'zihin', color: '#c2410c' },
   hockey: { slug: 'hava-hokeyi', category: 'hizli', color: '#0b5fa5' },
   color: { slug: 'boyama-kitabi', category: 'zihin', color: '#b4236f' },
+  boxes: { slug: 'nokta-ve-kutu', category: 'zihin', color: '#4c9a3f' },
+  lamp: { slug: 'sihirli-fener', category: 'zihin', color: '#3b3a8f' },
+  dig: { slug: 'dinozor-kazisi', category: 'zihin', color: '#d9843c' },
+  sleuth: { slug: 'dedektif-odasi', category: 'zihin', color: '#7b52c9' },
+  lingo: { slug: 'sozcuk-esleri', category: 'zihin', color: '#1fa9a0' },
+  onset: { slug: 'ilk-ses', category: 'zihin', color: '#ff7a59' },
+  weather: { slug: 'hava-nasil', category: 'zihin', color: '#3f8fd8' },
+  grow: { slug: 'tohumdan-cicege', category: 'zihin', color: '#3fa34a' },
+  atlas: { slug: 'haritada-bul', category: 'zihin', color: '#2a86d8' },
+  solar: { slug: 'gunes-sistemi', category: 'zihin', color: '#3b2f9e' },
+  chain: { slug: 'besin-zinciri', category: 'zihin', color: '#4a9e3f' },
+  echo: { slug: 'ritmi-tekrarla', category: 'muzik', color: '#c2388f' },
   split: { slug: 'karisimi-ayir', category: 'zihin', color: '#1f9a83' },
   acid: { slug: 'ph-renkleri', category: 'zihin', color: '#2f6fc4' },
   atom: { slug: 'atom-kur', category: 'zihin', color: '#4b35b8' },
