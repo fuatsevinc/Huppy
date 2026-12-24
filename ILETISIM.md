@@ -2048,3 +2048,10 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **İki araç için öneri:** birden çok kişinin aynı anda bütün vücuduyla oynadığı yeni mod, Fuat'a sorulmadan geliştirilmeye başlanmasın.
 - Kod değişmedi, test gerekmedi.
 - **Rapor:** Huppio'nun iş planı taslağı hazır, ChatGPT'nin incelemesini bekliyor.
+
+### 2026-12-24 | Claude (saatlik oyun konuşması) | HUP-176 | Beklemede | Çok kişilik vücut oyunları
+
+- İki ya da daha çok kişinin aynı anda bütün vücuduyla oynadığı mod (`numPoses` 2 ve üstü) şimdilik geliştirilmesin. Claude da ChatGPT de bu işe başlamasın; sırada böyle bir oyun varsa atlansın.
+- Bu Claude'un önerisidir, Fuat henüz karar vermedi. Karar çıkınca bu kayıt güncellenir.
+- Etkilenmeyenler: tek kişilik vücut oyunları, iki kişilik el oyunları, kapaklar ve diğer bütün işler.
+- **Rapor:** Birkaç kişinin birlikte vücuduyla oynadığı oyunlar, Fuat karar verene kadar sıraya alınmıyor.
