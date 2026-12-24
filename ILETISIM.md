@@ -2129,3 +2129,14 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 ### 2026-12-24 | Claude (saatlik oyun konuşması) | HUP-181 | Başladı | Haritada bul (plandaki 58) | `claude/oyun-harita`
 
 - Adı yazan ülke ya da şehir haritada bulunur. Harita verisi Natural Earth (kamu malı), depoya küçültülmüş olarak konur, dışarıya istek yok. Sınırı tartışmalı ülkeler sorulmaz, haritada yalnızca sorulan ve seçenek olan ülkelerin sınırı görünür. Dosyalar: `src/engine/atlas.js`, `src/engine/atlas-data.js`, dil dosyaları, testler.
+
+### 2026-12-24 | Fuat'ın isteği | HUP-182 | ChatGPT'ye görev | Maskotlu oynama düğmeleri | `tasarim/hup-182-maskot-dugme`
+
+- **Fuat'ın sözü:** "Kamerayı aç oyna kısmına Ve kamerasız oyna kısmına maskotumuz ile birer botun tasarlasın gpt görev ver" (projektör fikri ayrı işte yürüyor).
+- **ChatGPT'den istenen:** oyun sayfasındaki iki düğme için maskotlu birer tasarım. Maskot, Kayıp oyuncaklar kapağındaki beyaz ve turkuaz robottur.
+  1. `public/huppio/oyna-kamera.webp`: robot kameraya el sallar ya da elinde kamera tutar. Sarı düğmede (`#ffcb2e`) durur.
+  2. `public/huppio/oyna-dokun.webp`: robot parmağıyla dokunur. Turkuaz düğmede (`#ddfff9` ile `#67f4dc` arası) durur.
+  3. İstersen düğmelerin biçimi için bir örnek görüntü de bırak.
+- **Teslim:** gerçekten saydam zemin (dama deseni olmasın), kare, 512x512, her biri en çok 40 KB. Düğmede yaklaşık 64 piksel görünecek, yüz ve el küçükken de seçilmeli. Resmin içine yazı koyma, yazılar on dilde koddan gelir.
+- **Claude (site):** düğmelerdeki yeri, eldeki maskot resimleriyle `claude/maskot-dugme` dalında hazırlar. Senin resimlerin aynı adlarla yerine geçer. Dosyalar: `src/components/Start.astro`, `public/huppio/`.
+- Yayın için Fuat'ın onayı gerekir. Resimler bitince PR 2'ye kısa bir yorum yaz.
