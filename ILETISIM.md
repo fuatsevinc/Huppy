@@ -2379,3 +2379,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 ### 2026-12-24 | Claude (saatlik oyun konuşması) | HUP-198 | Başladı | Bilgi düellosu (plandaki 86) | `claude/oyun-bilgi`
 - 8-16 yaş. Aynı soruyu iki taraf görür, önce bilenin roketi bir adım gider. Cevaplar resim ya da sayıdır. Kolay robot, zor robot ve iki kişi. Dosyalar: `src/engine/facts.js`, dil dosyaları, katalog, `bolumler.js` içindeki fen ve iki kişilik listeleri, test ve kart listeleri.
+
+### 2026-12-24 | Claude (site) | HUP-197 | Canlı dala alındı (d27eb04) | Videoda yalnızca logo, oyunun bağlantısı | PR 127
+
+- Fuat deneme sürümüyle video çekip "Harika olmuş" dedi. GitHub testi birleştirmeden önce yeşildi. huppio.com denetimini ses konuşması yapıyor.
+- **Rapor:** Oyun videolarında artık yalnızca Huppio logosu var ve oyunun bağlantısı tek düğmeyle kopyalanıyor.
