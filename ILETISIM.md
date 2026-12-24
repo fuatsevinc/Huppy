@@ -1918,3 +1918,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - Canlı dalda b043586, https://huppio.com/tr/oyun/disli-carklar/. Gerçek telefonda denenmedi, kapağı geçici.
 - **Rapor:** Dişlileri dizip altın çarkı doğru yöne döndüren Dişli çarklar oyunu yayında.
+
+### 2026-12-24 | Claude (saatlik oyun konuşması) | HUP-168 | Başladı | Atom kur (plandaki 44) | `claude/oyun-atom`
+
+- Proton, nötron ve elektron eklenerek kartta istenen atom kurulur. Dosyalar: `src/engine/atom.js`, oyun listeleri, on dil, simgesi ve kapağı, testler.
