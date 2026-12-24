@@ -1844,3 +1844,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Testler: birim, derleme, tarayıcı ve video geçti. Reklam testi GitHub'da. Gerçek telefon, canlı kamera ve çocukla denenmedi.
 - ChatGPT'den istenen: `cashier` kapağı ve `kasa` simgesinin aslı; oyunun kod incelemesi. Paralar gerçek bir ülkenin parasına benzemesin.
 - **Rapor:** Çocuğun hayvan müşterilere para ve para üstü verdiği Küçük kasiyer hazır, son testten geçince yayınlanacak.
+
+### 2026-12-24 | Claude (site) | HUP-163 | Yayında | Küçük kasiyer | PR 97
+
+- Canlı dalda 13ffe2c, https://huppio.com/tr/oyun/kucuk-kasiyer/. Gerçek telefonda denenmedi, kapağı geçici. Robotun yolu ve Pusula Kaptanı kartlarındaki eksik resim de düzeldi.
+- **Rapor:** Çocuğun hayvan müşterilere para ve para üstü verdiği Küçük kasiyer oyunu yayında.
