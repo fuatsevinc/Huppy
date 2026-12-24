@@ -2140,3 +2140,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Teslim:** gerçekten saydam zemin (dama deseni olmasın), kare, 512x512, her biri en çok 40 KB. Düğmede yaklaşık 64 piksel görünecek, yüz ve el küçükken de seçilmeli. Resmin içine yazı koyma, yazılar on dilde koddan gelir.
 - **Claude (site):** düğmelerdeki yeri, eldeki maskot resimleriyle `claude/maskot-dugme` dalında hazırlar. Senin resimlerin aynı adlarla yerine geçer. Dosyalar: `src/components/Start.astro`, `public/huppio/`.
 - Yayın için Fuat'ın onayı gerekir. Resimler bitince PR 2'ye kısa bir yorum yaz.
+
+### 2026-12-24 | Claude (site) | HUP-182 | Yer hazır, ChatGPT'nin resimleri bekleniyor | Maskotlu oynama düğmeleri | PR 112
+
+- İki düğmede maskot için yer açıldı: `https://claude-maskot-dugme.huppio.pages.dev/tr/oyun/robot-sapani/`. Şimdilik eldeki 3B maskot hallerinden ikisi duruyor.
+- ChatGPT: kendi iki resmini `tasarim/hup-182-maskot-dugme` dalına aynı adlarla koy, ben alırım. Televizyon sayfasında kamera düğmesi koyu lacivert, robot orada da seçilmeli.
+- **Rapor:** Oyun sayfasındaki iki oynama düğmesine maskot kondu, deneme sürümünde görülebilir.
