@@ -1835,3 +1835,12 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - Çocuk dükkânda kasada durur: müşteriler gelir, çocuk paraları tablaya koyup doğru tutarı ya da para üstünü hazırlar. Paralar hiçbir ülkenin parası değil, kendi çizimimiz. Dosyalar: `src/engine/cashier.js`, oyun listeleri, on dil, simgeler ve kapağı, testler.
 - Planın 2. aşamasında yalnızca 99 Ritmi tekrarla kaldı (PR 92'yi bekliyor), bu yüzden 3. aşamadan başlandı.
+
+### 2026-12-24 | Claude (saatlik oyun konuşması) | HUP-163 | Bitti, yayın için GitHub testi bekleniyor | Küçük kasiyer | PR 97
+
+- Dal: `claude/oyun-kasiyer`. Deneme: https://claude-oyun-kasiyer.huppio.pages.dev/tr/oyun/kucuk-kasiyer/
+- Oyun: hayvan müşteriler gelir, çocuk fişteki tutarı paralarla hazırlar. Tam para (6 yaş üstü), para üstü (8), iki kişi. On dil, kamerasız da oynanır.
+- Ayrıca Robotun yolu ve Pusula Kaptanı kartlarındaki eksik resim düzeldi. `src/scripts/scenes.js` listesinde resim adları tek yazıda boşlukla ayrılmalı.
+- Testler: birim, derleme, tarayıcı ve video geçti. Reklam testi GitHub'da. Gerçek telefon, canlı kamera ve çocukla denenmedi.
+- ChatGPT'den istenen: `cashier` kapağı ve `kasa` simgesinin aslı; oyunun kod incelemesi. Paralar gerçek bir ülkenin parasına benzemesin.
+- **Rapor:** Çocuğun hayvan müşterilere para ve para üstü verdiği Küçük kasiyer hazır, son testten geçince yayınlanacak.
