@@ -36,7 +36,7 @@ export default {
     again: 'Jogar de novo', other: 'Outro jogo', clear: 'Limpar', recStart: 'Começar a gravar', recStop: 'Parar de gravar',
     linesOn: 'Linhas no vídeo', linesOff: 'Linhas ocultas', linesOnNote: 'As linhas das mãos e as escalas também aparecem no vídeo.', linesOffNote: 'Só você vê as linhas das mãos e as escalas.',
     pick: 'Escolha um jogo', pickNote: 'Toque, use o controle remoto ou deixe o dedo parado sobre um jogo.', games: 'Jogos', close: 'Fechar', best: 'Seu recorde: {n}',
-    mute: 'Desligar o som', unmute: 'Ligar o som', full: 'Tela cheia', exit: 'Sair do jogo',
+    volume: 'Volume', sound: 'Ajustes de som', mute: 'Desligar o som', unmute: 'Ligar o som', full: 'Tela cheia', exit: 'Sair do jogo',
     share: 'Compartilhar', save: 'Baixar vídeo', back: 'Voltar ao jogo', social: 'Compartilhar nas redes sociais', upload: 'Envie por aqui:',
     camAsk: 'Pedindo permissão para a câmera…', camNone: 'Nenhuma câmera foi encontrada neste aparelho. Tente com um celular, tablet ou computador com câmera.', camBusy: 'Outro aplicativo está usando a câmera. Feche-o e tente de novo.',
     camFail: 'Não foi possível abrir a câmera. Permita a câmera na barra de endereço do navegador. Se você abriu o link dentro de um aplicativo, abra no Safari ou no Chrome.',
@@ -674,7 +674,7 @@ export default {
 <h2>Se a câmera não abrir</h2>
 <ul><li><strong>Se você não deu permissão:</strong> toque no cadeado ou no ícone de ajustes da barra de endereço, permita a câmera e recarregue a página.</li><li><strong>Se você abriu o link dentro de outro aplicativo:</strong> o navegador das redes sociais muitas vezes não consegue abrir a câmera. Copie o link e abra no Safari ou no Chrome.</li><li><strong>Se outro programa está usando a câmera:</strong> feche o aplicativo de videochamada.</li></ul>
 <h2>Gravar um vídeo</h2>
-<p>Durante o jogo, aperte o botão vermelho. Na primeira gravação é pedida permissão para o microfone. Se você não der, o vídeo fica só com o som do jogo. O vídeo permanece no seu aparelho até você compartilhar. Nos jogos de música o microfone fica desligado. No iPhone e no iPad o microfone fica sempre desligado e o vídeo leva o som do jogo, porque senão o aparelho abaixaria o som do jogo.</p>
+<p>Durante o jogo, aperte o botão vermelho. Na primeira gravação é pedida permissão para o microfone. Se você não der, o vídeo fica só com o som do jogo. O vídeo permanece no seu aparelho até você compartilhar. O microfone só fica ligado durante a gravação, então as vozes e as risadas ao seu redor também entram no vídeo. Quando você joga sem câmera, o microfone fica desligado.</p>
 <h2>Compartilhar o vídeo nas redes sociais</h2>
 <ul><li><strong>No celular:</strong> aperte Compartilhar e escolha um aplicativo instalado, como Instagram, TikTok ou WhatsApp.</li><li><strong>No computador:</strong> aperte o nome do site. O vídeo é baixado e o site abre em uma nova aba. Escolha o vídeo baixado para enviar.</li></ul>
 <h2>Para crianças</h2>

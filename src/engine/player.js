@@ -122,11 +122,11 @@ if ($('go2')) $('go2').onclick = async () => {
 const live = () => !!(stream || touch);
 // Ses ancak dokunuşla açılabilir, bu yüzden başlatma düğmesinde hazırlanır.
 function openSound() {
-  try { if (!sound) { sound = new Sound(); sound.ctx.onstatechange = wakeSound; } sound.mute(muted); routeSound(); sound.ctx.resume().catch(() => {}); } catch (e) { console.warn(e); }
+  try { if (!sound) { sound = new Sound(); sound.ctx.onstatechange = wakeSound; } sound.mute(muted); sound.level(volume); routeSound(); sound.ctx.resume().catch(() => {}); } catch (e) { console.warn(e); }
 }
 // iPhone, sessizdeyken oyun sesini de kısar. Ses türü "playback" olunca video gibi çalar. Mikrofon açıkken bu tür kaydı keseceği için "play-and-record" gerekir.
 // Ses düğmesi kapalıyken "ambient": başka uygulamada çalan müzik kesilmez. Yalnızca Safari'de vardır.
-const soundType = () => stream?.getAudioTracks().some(t => t.readyState === 'live') ? 'play-and-record' : muted ? 'ambient' : 'playback';
+const soundType = () => mic ? 'play-and-record' : muted ? 'ambient' : 'playback';
 function routeSound(type = soundType()) { try { if (navigator.audioSession) navigator.audioSession.type = type; } catch (e) { console.warn(e); } }
 function closeSound() { sound?.ctx.suspend().catch(() => {}); routeSound('auto'); }
 // Telefon araması, başka uygulamaya geçiş ya da kameranın açılması sesi durdurabilir. Oyun sürüyorsa ses yeniden açılır.
@@ -138,10 +138,17 @@ function checkSound(now) {
   if (!sound || now - beatAt < 1500) return; const t = sound.ctx.currentTime, stuck = sound.ctx.state === 'running' && t === beatWas; beatAt = now; beatWas = t;
   if (stuck) sound.ctx.suspend().then(wakeSound, () => {});
 }
-// Ses düğmesi. Seçim yalnızca düğmeye basılınca bu cihazda saklanır.
+// Ses ayarı: düğme küçük bir pencere açar, içinde düzey çubuğu ve sesi kapatma düğmesi vardır. Seçim yalnızca değiştirilince bu cihazda saklanır.
 let muted = false; try { muted = localStorage.getItem('ses') === 'kapali'; } catch { /* depo kapalı, ses açık başlar */ }
-function showMute() { const b = $('mute'); b.setAttribute('aria-pressed', muted); b.setAttribute('aria-label', muted ? T.unmute : T.mute); }
-showMute(); $('mute').onclick = () => { muted = !muted; sound?.mute(muted); showMute(); routeSound(); wakeSound(); try { localStorage.setItem('ses', muted ? 'kapali' : 'acik'); } catch { /* seçim bu sayfayla sınırlı kalır */ } };
+let volume = .8; try { const v = parseFloat(localStorage.getItem('ses-duzeyi')); if (v > 0 && v <= 1) volume = v; } catch { /* depo kapalı */ }
+function showMute() { $('mute').classList.toggle('sessiz', muted); $('hush').textContent = muted ? T.unmute : T.mute; $('vol').value = muted ? 0 : Math.round(volume * 100); }
+function setMute(on) { muted = on; sound?.mute(on); showMute(); routeSound(); wakeSound(); try { localStorage.setItem('ses', on ? 'kapali' : 'acik'); } catch { /* seçim bu sayfayla sınırlı kalır */ } }
+function volPanel(open) { $('volbox').hidden = !open; $('mute').setAttribute('aria-expanded', open); }
+showMute(); $('mute').onclick = () => { volPanel($('volbox').hidden); if (!$('volbox').hidden) $('vol').focus({ preventScroll: true }); }; $('hush').onclick = () => setMute(!muted);
+$('vol').oninput = e => { const v = e.target.value / 100; if (!v) { if (!muted) setMute(true); return; } volume = v; if (muted) setMute(false); sound?.level(v); try { localStorage.setItem('ses-duzeyi', v); } catch { /* seçim bu sayfayla sınırlı kalır */ } };
+$('vol').onchange = () => { if (!muted && game?.def.music !== true) sound?.fx('catch'); };   // seçilen düzey duyulsun
+addEventListener('pointerdown', e => { if (!$('volbox').hidden && !e.target.closest('#volbox,#mute')) volPanel(false); }, true);
+$('volbox').onkeydown = e => { if (e.key === 'Escape') { e.stopPropagation(); volPanel(false); $('mute').focus(); } };
 // Vücut oyunları beden takibiyle, ötekiler el takibiyle oynanır. Televizyonda eller de uzaktan görülsün diye hep beden izlenir.
 const tv = 'tv' in shell.dataset, onTv = g => !g.fingers, usesBody = id => { const g = GAMES.find(g => g.id === id); return !!g.body || tv; };
 // Üç boyutlu sahne yalnızca elde tutulan çalgılarda iner. Açılamazsa oyun çalgısız, sesle sürer.
@@ -170,9 +177,9 @@ async function reopen() {
   const old = stream; let s; old?.getTracks().forEach(t => t.stop());
   try { s = await openCamera(); } catch (e) { if (trouble) { $('fnote').textContent = camError(e); $('fix').disabled = false; } return; }
   if (!trouble || stream !== old) { s.getTracks().forEach(t => t.stop()); return; }   // bu arada oyundan çıkıldı
-  stream = s; micAsked = false; routeSound(); video.srcObject = s; await video.play().catch(() => {}); wakeSound(); watch(); calm(); lastT = -1; body = null; tracks = []; game?.hold();
+  stream = s; routeSound(); video.srcObject = s; await video.play().catch(() => {}); wakeSound(); watch(); calm(); lastT = -1; body = null; tracks = []; game?.hold();
 }
-function stopCamera() { stream?.getTracks().forEach(t => t.stop()); stream = null; video.srcObject = null; micAsked = false; }
+function stopCamera() { stream?.getTracks().forEach(t => t.stop()); stream = null; video.srcObject = null; closeMic(); }
 // Oyundan çıkınca kamera kapanır. İçeride başka oyuna geçildiyse onun sayfasına gidilir.
 function exit() {
   if (rec) { rec.m.stop(); return; }
@@ -239,13 +246,26 @@ function tick() {
 }
 function finishFrame(now) {
   checkSound(now);
-  if (rec) signature();
+  if (rec) signature(now);
   if (rec) $('time').textContent = clock(now - rec.t0);
   if (!touch) handButtons(now);
 }
-// Paylaşılan videolarda sitenin adı görünür.
+// Paylaşılan videolarda sağ üstte logo ve site adresi görünür: sol üstte puan vardır, altı da sosyal medyanın kendi yazıları kapatır.
+// Oyunlar bu köşeyi ekrandaki düğmeler için boş bırakır. Logo hafifçe sallanır, beş saniyede bir zıplar.
 const ADDRESS = SITE.url ? new URL(SITE.url).host : SITE.name;   // videoyu gören siteyi bulsun
-function signature() { ox.font = `700 ${U * .036}px Rubik,system-ui,sans-serif`; ox.textAlign = 'right'; ox.textBaseline = 'alphabetic'; ox.lineJoin = 'round'; ox.lineWidth = U * .008; ox.strokeStyle = '#1c1430'; ox.strokeText(ADDRESS, W - U * .03, H - U * .03); ox.fillStyle = '#ffcb2e'; ox.fillText(ADDRESS, W - U * .03, H - U * .03); }
+let badge = null;
+// Logo her zeminde seçilsin diye çevresine bir kez beyaz çizgi çekilir. Dosya inmezse yalnızca adres yazılır.
+function loadBadge() {
+  if (badge) return; badge = {}; const i = new Image();
+  i.onload = () => { const w = 480, h = w * i.height / i.width, e = 12, c = document.createElement('canvas'), k = document.createElement('canvas'); c.width = k.width = w + e * 2; c.height = k.height = h + e * 2; const x = c.getContext('2d'), y = k.getContext('2d'); y.drawImage(i, e, e, w, h); y.globalCompositeOperation = 'source-in'; y.fillStyle = '#fff'; y.fillRect(0, 0, k.width, k.height); for (let a = 0; a < 24; a++) x.drawImage(k, Math.cos(a / 24 * 2 * Math.PI) * 7, Math.sin(a / 24 * 2 * Math.PI) * 7); x.drawImage(i, e, e, w, h); badge.art = c; };
+  i.onerror = () => { badge = null; }; i.src = ROOT + 'huppio/logo.webp';
+}
+function signature(now) {
+  const t = (now - rec.t0) / 1000, art = badge?.art, w = U * .32, h = art ? w * art.height / art.width : 0, X = W - U * .025 - w / 2, top = U * .035; ox.save();
+  if (art) { const q = t % 5 / .7, hop = q < 1 ? Math.sin(q * Math.PI) : 0, s = 1 + Math.sin(t * 2.4) * .02 + hop * .07; ox.save(); ox.translate(X, top + h / 2 - hop * U * .012); ox.rotate(Math.sin(t * 1.7) * .035 + hop * Math.sin(q * 12) * .05); ox.scale(s, s); ox.drawImage(art, -w / 2, -h / 2, w, h); ox.restore(); }
+  ox.font = `700 ${U * .036}px Rubik,system-ui,sans-serif`; ox.textAlign = 'center'; ox.textBaseline = 'alphabetic'; ox.lineJoin = 'round'; ox.lineWidth = U * .008; ox.strokeStyle = '#1c1430'; ox.fillStyle = '#ffcb2e'; ox.strokeText(ADDRESS, X, top + h + U * .04); ox.fillText(ADDRESS, X, top + h + U * .04);
+  ox.restore();
+}
 const clock = ms => { const s = ms / 1000 | 0; return (s / 60 | 0) + ':' + String(s % 60).padStart(2, '0'); };
 
 // Kamerasız "Tel ve boya".
@@ -260,7 +280,7 @@ function playGame(now, dt) {
   if (touch) { if (on && !game.over) { if (game.def.body) { body = touch.body(game, dt); tracks = []; } else tracks = touch.hands(game, dt); } else tracks = []; }
   else if (game.def.family) trackFamily(now); else (usesBody(mode) ? trackBody : trackHands)(now); for (const t of tracks) { t.aim = t.size = t.grab = null; t.onStrip = t.busy = false; }
   if (on) { const t = game.t; game.body = body; game.faces = faces; game.update(Math.min(dt, .12), game.def.body ? [] : tracks); counter.add(game.t - t); }
-  sound?.music(on && !game.over ? tuneOf(game.def) : null, !!rec && !quiet(), paceOf(game));
+  sound?.music(on && !game.over ? tuneOf(game.def) : null, false, paceOf(game));
   ox.drawImage(frame, 0, 0); if (touch && body) { touch.drawPlayer(ox, body.p, touch.S); if (mode === 'pose') touch.drawGrips(ox, body.p, touch.S); } else if (body && game.def.body) skeleton(ox, body.p, U * .006);
   // El çizgileri oyunun altında kalır, yazıların ve resimlerin üstünü örtmez. Ekranı kaplayan tahtada (front) ise el ve çizgileri öne gelir.
   // Resimlerin elin altında kalmaması gereken oyunda (behind) el, zeminin üstüne ama resimlerin arkasına çizilir: oyun uygun yerde handsBehind'ı çağırır.
@@ -527,26 +547,27 @@ function label(t, X, Y, al) { hx.font = `700 ${U * .045}px Rubik,system-ui,sans-
 $('clear').onclick = () => game ? game.wipe() : clearAll();
 $('hudbtn').onclick = e => { hudInVideo = !hudInVideo; e.currentTarget.setAttribute('aria-pressed', hudInVideo); e.currentTarget.textContent = hudInVideo ? T.linesOn : T.linesOff; toast(hudInVideo ? T.linesOnNote : T.linesOffNote); };
 let rec = null, clip = null;
-let micAsked = false;
-// Mikrofon yalnızca ilk kayıtta istenir; izin verilmezse oyun sesiyle kaydedilir.
+// Mikrofon yalnızca kayıt sürerken açıktır; izin verilmezse video oyun sesiyle çekilir ve sayfa kapanana kadar yeniden sorulmaz.
+// Yankı engelleme açık olmalı: hoparlörden çıkan oyun sesini kayıttan siler. iPhone'da ayrıca sesi kulaklık hoparlörü yerine büyük hoparlörden verir (WebKit hatası 326286).
+let mic = null, micNo = false;
 async function askMic() {
-  if (micAsked) return; micAsked = true; routeSound('play-and-record');
-  try { const m = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false } }); if (stream) m.getAudioTracks().forEach(t => stream.addTrack(t)); else m.getTracks().forEach(t => t.stop()); }
-  catch (e) { console.warn(e); }
-  routeSound(); wakeSound();
+  if (mic || micNo) return; routeSound('play-and-record');
+  try { const m = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: false, autoGainControl: true } }); if (stream) mic = m; else m.getTracks().forEach(t => t.stop()); }
+  catch (e) { console.warn(e); micNo = e.name === 'NotAllowedError'; }
+  // iPhone ve iPad mikrofon açıkken sayfanın sesini kısar (WebKit hatası 236219); hoparlör kolu o sürede yükseltilir.
+  if (mic && apple) sound?.level(volume, 1.7); routeSound(); wakeSound();
 }
+// Kayıt bitince mikrofon hemen kapanır: hem kimse dinlenmez hem telefon oyunun sesini eski haline getirir.
+function closeMic() { if (!mic) return; mic.getTracks().forEach(t => t.stop()); mic = null; sound?.level(volume, 1); if (running || live()) routeSound(); wakeSound(); }
 $('rec').onclick = () => rec ? rec.m.stop() : record();
-// Müzik oyunlarında mikrofon açılmaz: hoparlörden çıkan ses ikinci kez kaydedilir, müzik yankılanırdı.
-// iPhone ve iPad'de de açılmaz: mikrofon açıkken sistem oyunun sesini kısar ya da kulaklık hoparlörüne verir (WebKit hatası 236219), oyuncu oynarken ses duymaz.
-const quiet = () => apple || !!touch || !!game?.def.music;
 async function record() {
   const type = ['video/mp4;codecs=avc1.42E01F,mp4a.40.2', 'video/mp4', 'video/webm;codecs=vp9,opus', 'video/webm'].find(t => window.MediaRecorder?.isTypeSupported(t));
   if (!type || !out.captureStream) { toast(T.noRec); return; }
-  $('rec').disabled = true; if (!quiet()) await askMic(); const heard = sound && await sound.awake(); $('rec').disabled = false; if (!live() || rec) return;
-  const s = out.captureStream(30), mic = quiet() ? [] : stream.getAudioTracks(), au = heard ? sound.mix(mic) : null; (au?.tracks || mic).forEach(t => s.addTrack(t));
+  loadBadge(); $('rec').disabled = true; if (!touch) await askMic(); const heard = sound && await sound.awake(); $('rec').disabled = false; if (!live() || rec) { if (!rec) closeMic(); return; }
+  const s = out.captureStream(30), near = mic?.getAudioTracks() || [], au = heard ? sound.mix(near) : null; (au?.tracks || near).forEach(t => s.addTrack(t));
   const m = new MediaRecorder(s, { mimeType: type, videoBitsPerSecond: 8e6 }), parts = [];
   m.ondataavailable = e => { if (e.data.size) parts.push(e.data); };
-  m.onstop = () => { au?.end(); s.getVideoTracks().forEach(t => t.stop()); rec = null; $('rec').classList.remove('on'); $('rec').setAttribute('aria-label', T.recStart); $('time').hidden = true; finish(new Blob(parts, { type: type.split(';')[0] })); };
+  m.onstop = () => { au?.end(); closeMic(); s.getVideoTracks().forEach(t => t.stop()); rec = null; $('rec').classList.remove('on'); $('rec').setAttribute('aria-label', T.recStart); $('time').hidden = true; finish(new Blob(parts, { type: type.split(';')[0] })); };
   m.start(1000); rec = { m, t0: performance.now() }; $('rec').classList.add('on'); $('rec').setAttribute('aria-label', T.recStop); $('time').hidden = false;
 }
 function finish(blob) {

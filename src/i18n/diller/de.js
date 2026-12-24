@@ -36,7 +36,7 @@ export default {
     again: 'Nochmal spielen', other: 'Anderes Spiel', clear: 'Löschen', recStart: 'Aufnahme starten', recStop: 'Aufnahme beenden',
     linesOn: 'Linien im Video', linesOff: 'Linien aus', linesOnNote: 'Handlinien und Skalen sind auch im Video zu sehen.', linesOffNote: 'Handlinien und Skalen siehst nur du.',
     pick: 'Wähle ein Spiel', pickNote: 'Tippen, mit der Fernbedienung wählen oder den Finger über einem Spiel halten.', games: 'Spiele', close: 'Schließen', best: 'Dein Rekord: {n}',
-    mute: 'Ton ausschalten', unmute: 'Ton einschalten', full: 'Vollbild', exit: 'Spiel verlassen',
+    volume: 'Lautstärke', sound: 'Toneinstellungen', mute: 'Ton ausschalten', unmute: 'Ton einschalten', full: 'Vollbild', exit: 'Spiel verlassen',
     share: 'Teilen', save: 'Video speichern', back: 'Zurück zum Spiel', social: 'In sozialen Medien teilen', upload: 'Hier hochladen:',
     camAsk: 'Kamera-Erlaubnis wird abgefragt…', camNone: 'Auf diesem Gerät wurde keine Kamera gefunden. Probier es mit einem Handy, Tablet oder Computer mit Kamera.', camBusy: 'Eine andere App benutzt gerade die Kamera. Schließ sie und versuch es noch einmal.',
     camFail: 'Die Kamera konnte nicht geöffnet werden. Erlaube sie in der Adressleiste deines Browsers. Wenn du den Link in einer App geöffnet hast, öffne ihn in Safari oder Chrome.',
@@ -674,7 +674,7 @@ export default {
 <h2>Wenn die Kamera nicht aufgeht</h2>
 <ul><li><strong>Wenn du sie nicht erlaubt hast:</strong> Tipp auf das Schloss- oder Einstellungssymbol in der Adressleiste, erlaube die Kamera und lade die Seite neu.</li><li><strong>Wenn du den Link in einer anderen App geöffnet hast:</strong> Die Browser in Social-Media-Apps können die Kamera oft nicht öffnen. Kopier den Link und öffne ihn in Safari oder Chrome.</li><li><strong>Wenn ein anderes Programm die Kamera benutzt:</strong> Schließ die App für Videoanrufe.</li></ul>
 <h2>Video aufnehmen</h2>
-<p>Drück im Spiel auf den roten Knopf. Bei der ersten Aufnahme wirst du nach dem Mikrofon gefragt. Erlaubst du es nicht, hat das Video nur den Ton des Spiels. Das Video bleibt auf deinem Gerät, bis du es teilst. In Musikspielen bleibt das Mikrofon aus. Auf iPhone und iPad bleibt das Mikrofon immer aus und das Video hat den Ton des Spiels, denn sonst würde das Gerät den Spielton leiser stellen.</p>
+<p>Drück im Spiel auf den roten Knopf. Bei der ersten Aufnahme wirst du nach dem Mikrofon gefragt. Erlaubst du es nicht, hat das Video nur den Ton des Spiels. Das Video bleibt auf deinem Gerät, bis du es teilst. Das Mikrofon ist nur während der Aufnahme an, so sind auch die Stimmen und das Lachen um dich herum im Video. Spielst du ohne Kamera, bleibt das Mikrofon aus.</p>
 <h2>Video in sozialen Medien teilen</h2>
 <ul><li><strong>Am Handy:</strong> Drück auf Teilen und wähl eine installierte App wie Instagram, TikTok oder WhatsApp.</li><li><strong>Am Computer:</strong> Drück auf den Namen der Seite. Das Video wird gespeichert und die Seite öffnet sich in einem neuen Tab. Wähl dort das gespeicherte Video zum Hochladen aus.</li></ul>
 <h2>Für Kinder</h2>

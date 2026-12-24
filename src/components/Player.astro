@@ -16,7 +16,8 @@ const SOCIAL = [['Instagram', 'https://www.instagram.com/'], ['TikTok', 'https:/
     <div id="tools"><button id="clear">{t.clear}</button><button id="rec" aria-label={t.recStart}><i></i></button><button id="hudbtn" aria-pressed="true">{t.linesOn}</button></div>
     <div id="menu" hidden><div><h2>{t.pick}</h2><p>{t.pickNote}</p><div id="list"></div></div></div>
     <div id="pick" hidden><div><h2 id="ptitle"></h2><h3 id="ktitle"></h3><div id="kinds"></div><h3>{t.modes}</h3><div id="modes"></div></div></div>
-    <div id="topbar"><button id="games" data-h>{t.games}</button><button id="mute" aria-label={t.mute} aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="on" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="off" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button><button id="full" aria-label={t.full} hidden><svg viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button><button id="exit" aria-label={t.exit}><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
+    <div id="topbar"><button id="games" data-h>{t.games}</button><button id="mute" aria-label={t.sound} aria-expanded="false" aria-controls="volbox"><svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="on" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="off" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button><button id="full" aria-label={t.full} hidden><svg viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button><button id="exit" aria-label={t.exit}><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+      <div id="volbox" role="group" aria-label={t.sound} hidden><label for="vol">{t.volume}</label><input id="vol" type="range" min="0" max="100" step="5"><button id="hush">{t.mute}</button></div></div>
   </div>
   <div id="cursor" hidden></div>
   <div id="fault" role="alertdialog" aria-labelledby="ftitle" aria-describedby="fnote" hidden><div><h2 id="ftitle"></h2><p id="fnote"></p><button id="fix"></button><button id="fother"></button></div></div>
@@ -44,7 +45,8 @@ const SOCIAL = [['Instagram', 'https://www.instagram.com/'], ['TikTok', 'https:/
 [data-h]{position:relative;overflow:hidden;--p:0}[data-h]::after{content:"";position:absolute;inset:0;background:#ff3d5a;opacity:.35;transform:scaleX(var(--p));transform-origin:0 50%;pointer-events:none}
 #topbar{position:absolute;right:12px;top:12px;z-index:3;display:flex;gap:8px}#cam #games{background:var(--sun)}
 #cam #mute,#cam #full,#cam #exit{width:48px;padding:0;background:#0d0a16c9;display:grid;place-items:center}#topbar svg{width:22px;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
-#mute .off,#mute[aria-pressed=true] .on{display:none}#mute[aria-pressed=true] .off{display:inline}
+#mute .off,#mute.sessiz .on{display:none}#mute.sessiz .off{display:inline}
+#volbox{position:absolute;right:0;top:56px;width:min(280px,calc(100vw - 16px));box-sizing:border-box;padding:16px;border-radius:22px;background:#0d0a16f0;display:grid;gap:10px;font-weight:600}#volbox[hidden]{display:none}#vol{width:100%;height:44px;margin:0;accent-color:var(--sun);cursor:pointer;touch-action:none}#vol:focus-visible{outline:4px solid #fff;outline-offset:3px;border-radius:12px}
 @media(max-width:640px){#topbar{gap:6px;right:8px}#cam #games{padding:0 14px}}
 #menu{position:absolute;inset:0;z-index:2;background:#0d0a16b8;overflow:auto;padding:72px 14px 20px;scroll-padding:72px 0 20px;display:grid;align-content:safe center}.liste #menu,.liste #topbar{position:fixed}
 #menu h2{margin:0 0 4px;font-size:26px;text-align:center}#menu p{margin:0 0 14px;text-align:center;font-size:15px}
