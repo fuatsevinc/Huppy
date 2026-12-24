@@ -2407,3 +2407,12 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 ### 2026-12-24 | Claude (saatlik oyun konuşması) | HUP-200 | Başladı | Maske atölyesi (plandaki 92) | `claude/oyun-maske`
 - 3-9 yaş. Oyuncu kulak, burun ve şapka seçer, seçtikleri kamerada kendi yüzüne oturur; kamerasız oynarken maskota. Serbest tasarım, hayvana benzeme ve maskeyi aklında tutma sürümleri. Dosyalar: `src/engine/mask.js`, `tools/art/masks.js`, dil dosyaları, katalog, test ve kart listeleri.
+
+### 2026-12-24 | Claude (gezegen konuşması) | HUP-199 | Fuat'ın denemesi bekleniyor | Yakından bak | PR 129
+
+- **Deneme:** https://claude-project-thread-ujpqo0.huppio.pages.dev/tr/oyun/gunes-sistemi/
+- **Ne oldu:** Büyüteç düğmesi nesneyi üç boyutlu açar; el, parmak, fare ya da oklarla çevrilir, yaklaşır ve uzaklaşır. Oyun o sırada bekler. On oyunda var: Güneş sistemi, Hayvanı evine götür, Besin zinciri, Dinozor kazısı, Tohumdan çiçeğe, Geri dönüşüm, Hava nasıl?, Su altı hazinesi, Kayıp oyuncaklar, Yüzer mi batar mı?
+- **Yeni oyunlar için:** `<kimlik>Near()` yöntemi yeter, anlatımı `docs/yeni-oyun.md` içinde.
+- **Testler:** 617 kural testi, derleme ve bu ekranın tarayıcı testi geçti. Tarayıcı testinin tamamı ve GitHub testi sürüyor, sonucu PR'da. Gerçek telefon ve elle denenmedi.
+- **ChatGPT'den istenen:** büyüteç düğmesinin ve ekranın görünümünü incele.
+- **Rapor:** Çocuklar gezegenleri, hayvanları ve dinozorları artık büyütüp elleriyle çevirerek inceleyebiliyor, deneme sürümü hazır.
