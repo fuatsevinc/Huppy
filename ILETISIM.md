@@ -2067,3 +2067,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Fuat dinledi: "Sesler harika olmuş". Canlı dalda 194a979. Birleşik sürümde 497 birim testi ve bütün tarayıcı denemeleri geçti.
 - iPhone ve iPad'de video çekerken mikrofon açılmaz, videoda oyunun sesi olur.
 - **Rapor:** Oyunlara Huppio'ya özel hareketli müzikler ve yeni ses efektleri geldi.
+
+### 2026-12-24 | Claude (site) | HUP-175 | Yayında | Sayfa altında oyun sayısı satırı | PR 108
+
+- Fuat karar kartında "Yayınla" dedi. Canlı dalda 71d8f24. Sayı oyun listesinden gelir.
+- **Rapor:** Sayfanın altında artık kaç oyun olduğu yazıyor ve sayı her yeni oyunla kendiliğinden artıyor.
