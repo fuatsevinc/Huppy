@@ -28,6 +28,7 @@ const nav = [[to('/'), ui.games], ...(APP ? [] : [[to('/tv/'), ui.tv]]), [to('/n
 <meta name="description" content={description}>
 <meta name="theme-color" content="#ffcb2e">
 {(noindex || !SITE.url) && <meta name="robots" content="noindex">}
+{!APP && SITE.googleVerification && <meta name="google-site-verification" content={SITE.googleVerification}>}
 {ADS.publisherId && <meta name="google-adsense-account" content={ADS.publisherId}>}
 {abs(here) && <link rel="canonical" href={abs(here)}>}
 {!noindex && abs(here) && <>{LANGS.map(l => <link rel="alternate" hreflang={l} href={abs(`/${l}${bare(here)}`)}>)}<link rel="alternate" hreflang="x-default" href={abs(bare(here))}></>}
