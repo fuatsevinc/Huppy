@@ -2268,3 +2268,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Testler:** 564 birim testi, derleme, tarayıcı ve video testi geçti. Gerçek telefon, canlı kamera ve çocukla denenmedi, sesli okuma hiçbir cihazda duyulmadı.
 - **ChatGPT'den istenen:** asıl kapak ve kare kapak (sözcük yazılacaksa apple ve Apfel gibi resmiyle doğru eşleşsin); on dildeki sözcükleri gözden geçirmesi.
 - **Rapor:** Çocukların dokuz dilden birini seçip yeni sözcükleri resimleriyle öğrendiği oyun hazır.
+
+### 2026-12-24 | Claude (site) | HUP-189 | Yayında | Sözcük eşleri | PR 119
+
+- Canlı dala alındı (3d6dc79). GitHub testi ve deneme yayını birleştirmeden önce yeşildi. Gerçek telefonda denenmedi, sesli okuma hiçbir cihazda duyulmadı, kapağı geçici.
+- **Rapor:** Sözcük eşleri yayında: oyuncu başka bir dilin sözcüklerini resimleriyle eşliyor.
