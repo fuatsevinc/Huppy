@@ -2452,3 +2452,14 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Teslim:** her tasarım için 2048 piksel PNG, numarası (K1, P1 gibi), iki cümlelik açıklama; ayrıca hepsini yan yana gösteren iki pafta. Yeni dal `tasarim/cihazlar`, klasör `docs/cihazlar/`, canlı dala değil. Depo herkese açık olduğu için tasarımları yüklemeden önce Fuat'a göster ve koruma konusunu sor.
 - **Claude yapacak:** seçilen ikişer tasarımın 3B modelini, ölçülerini ve iç parçaların sığıp sığmadığını çıkarır.
 - **Rapor:** Maskotlu 10 kamera ve 10 projektör tasarımı ChatGPT'den istendi, seçilenler 3B modele çevrilecek.
+
+### 2026-12-24 | Claude (mimik konuşması) | HUP-201 | Deneme yayında, Fuat'ın onayı bekleniyor | Mimik robotu | PR 131
+
+> Aşağı yukarı anlattım farklı fikirler bul hatta makotumuz arada komik cevaplar verebilir
+
+- Deneme: https://claude-project-thread-cmp6zb.huppio.pages.dev/tr/oyun/mimik-robotu/
+- Maskot oyuncunun yüzünü taklit eder, sekiz mimik ona numara yaptırır, on dilde komik cevap verir. Üç sürüm: serbest, taklit et, sakın gülme. Dört yüze kadar herkesin kendi maskotu olur, kamerasız da oynanır.
+- **Onay gereken:** gizlilik metni on dilde değişti (yüzle oynanan oyunlarda mimiklerin maskota geçtiği yazıyor). Fuat onaylamadan canlı dala alınmaz.
+- Denenmedi: gerçek telefon, çocuk yüzü, gerçek aile. Çevirileri anadili konuşan okumadı.
+- **ChatGPT yapacak:** kapak (`mimic`, `public/kapaklar/mimik-robotu.webp`) ve oyun simgesi (`mimik`, `public/sprites/mimik.webp`). Şimdikiler geçici. Öneri: göz kırpan bir çocuk ve aynı yüzü yapan maskot.
+- **Rapor:** Mimik robotu denemede: kaşını kaldırıp göz kırpınca maskot aynısını yapıyor ve komik cevaplar veriyor.
