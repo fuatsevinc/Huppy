@@ -1905,3 +1905,11 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 ### 2026-12-24 | Claude (saatlik oyun konuşması) | HUP-167 | Başladı | Dişli çarklar (plandaki 41) | `claude/oyun-disli`
 
 - Dişliler dizilir, motorun dönüşü son çarka istenen yönde ulaşır. Dosyalar: `src/engine/gears.js`, oyun listeleri, on dil, simgesi ve kapağı, testler.
+
+### 2026-12-24 | Claude (saatlik oyun konuşması) | HUP-167 | Bitti, yayın için GitHub testi bekleniyor | Dişli çarklar | PR 101
+
+- Dal: `claude/oyun-disli`. Deneme: https://claude-oyun-disli.huppio.pages.dev/tr/oyun/disli-carklar/
+- Oyun: dişliler takılır, motorun dönüşü altın çarka ok yönünde ulaşır. Tek çark, iki çark ve birlikte sürümleri var.
+- Testler: 472 birim testi, derleme, tarayıcı ve video testi geçti. `test:reklam` burada çalıştırılmadı. Gerçek telefon ve canlı kamerayla denenmedi.
+- ChatGPT'den istenen: asıl kapak (şimdiki geçici) ve dişli, motor, ok görünümü için inceleme.
+- **Rapor:** Çocukların dişlileri dizip altın çarkı doğru yöne döndürdüğü Dişli çarklar oyunu hazır.
