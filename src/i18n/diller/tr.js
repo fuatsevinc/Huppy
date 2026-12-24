@@ -100,6 +100,7 @@ export default {
       acid: 'İki tüpe sırayla dokun, yerleri değişsin; asitten baza diz',
       split: 'Karışıma bak, onu ayıracak araca dokun',
       echo: 'Robot çalınca davullara aynı ritimle dokun',
+      chain: 'Sıradaki canlıyı kim yiyorsa ona dokun',
       simon: 'Yanan renklere aynı sırayla dokun',
       rps: 'Taşa, kağıda ya da makasa dokun',
       beat: 'Top halkaya gelince halkaya dokun',
@@ -129,7 +130,7 @@ export default {
     xrayParts: ['Başparmak', 'İşaret parmağı', 'Orta parmak', 'Yüzük parmağı', 'Serçe parmak', 'Bilek', 'Avuç'], xrayOnly: 'Pencerede yalnız bu görünsün: {part}', xrayHa: 'Ha ha ha!', xrayNote: 'Bu bir çizim, gerçek röntgen değil',
     xrayTasks: { el: 'Bütün bir eli pencereye sığdır', kafa: 'Bir kafayı pencereye sığdır', gozler: 'Yalnız gözler görünsün, ağız dışarıda kalsın', disler: 'Yalnız dişler görünsün, gözler dışarıda kalsın', agiz: 'Pencerenin içinde ağzını kocaman aç', elkafa: 'Bir kafa ve bir el aynı pencerede olsun', kafalar: 'İki kafa tek pencereye sığsın', gulus: 'Herkes pencerede ağzını kocaman açsın' },
     xrayFacts: ['Bir elinde 27 kemik var.', 'Başparmağında 2, öbür parmaklarında 3 kemik var.', 'Bileğinde 8 küçük kemik var.', 'Avucunun içinde 5 uzun kemik var.', 'Kemiklerinin yarısından fazlası ellerinde ve ayaklarındadır.', 'Bebeklerin kemikleri büyüklerden fazladır. Büyürken bazıları birleşir.', 'En küçük kemiğin kulağının içindedir.'],
-    minutes: '{n} dk', elements: ['Hidrojen', 'Helyum', 'Lityum', 'Berilyum', 'Bor', 'Karbon', 'Azot', 'Oksijen', 'Flor', 'Neon', 'Sodyum', 'Magnezyum'], particles: ['proton', 'nötron', 'elektron'], liquids: ['Mide asidi', 'Limon suyu', 'Sirke', 'Portakal suyu', 'Domates suyu', 'Kahve', 'Süt', 'Saf su', 'Deniz suyu', 'Sabunlu su', 'Amonyaklı su', 'Kireç suyu'], acidic: 'asit', basic: 'baz', stuff: ['Demir tozu', 'Kum', 'Çakıl', 'Tuz', 'Su', 'Yağ'], splitTools: ['Mıknatıs', 'Elek', 'Süzgeç kâğıdı', 'Isıt', 'Ayırma hunisi', 'Su ekle'], echoWords: ['Dinle!', 'Sıra sende!', 'Başka davuldu, yeniden dinle', 'Tam ritminde!', 'Davullar doğru, ritme dikkat'], molecules: ['Hidrojen', 'Oksijen', 'Azot', 'Su', 'Karbondioksit', 'Amonyak', 'Metan', 'Hidrojen peroksit', 'Asetilen', 'Etilen', 'Etan', 'Üre', 'Karbonik asit', 'Asetik asit', 'Propan'], floats: 'Yüzer', sinks: 'Batar', goal: 'Gol!', hit: 'Çarptın!', jump: 'Zıpla', duck: 'Eğil', goRight: 'Sağa geç', goLeft: 'Sola geç', punch: 'Yumruk', kick: 'Tekme',
+    minutes: '{n} dk', elements: ['Hidrojen', 'Helyum', 'Lityum', 'Berilyum', 'Bor', 'Karbon', 'Azot', 'Oksijen', 'Flor', 'Neon', 'Sodyum', 'Magnezyum'], particles: ['proton', 'nötron', 'elektron'], liquids: ['Mide asidi', 'Limon suyu', 'Sirke', 'Portakal suyu', 'Domates suyu', 'Kahve', 'Süt', 'Saf su', 'Deniz suyu', 'Sabunlu su', 'Amonyaklı su', 'Kireç suyu'], acidic: 'asit', basic: 'baz', stuff: ['Demir tozu', 'Kum', 'Çakıl', 'Tuz', 'Su', 'Yağ'], splitTools: ['Mıknatıs', 'Elek', 'Süzgeç kâğıdı', 'Isıt', 'Ayırma hunisi', 'Su ekle'], echoWords: ['Dinle!', 'Sıra sende!', 'Başka davuldu, yeniden dinle', 'Tam ritminde!', 'Davullar doğru, ritme dikkat'], beings: ['Ot', 'Çekirge', 'Tırtıl', 'Tavşan', 'Fare', 'Kurbağa', 'Kuş', 'Yılan', 'Tilki', 'Kartal', 'Yosun', 'Karides', 'Balık', 'Penguen', 'Fok', 'Orka'], chainWords: ['Zincir bitkiyle başlar', '{x}: Bunu kim yer?', 'Önce bitkiyi bul', 'O bunu yemez', 'Yer ama zincir yarım kalır', 'Zincir tamam!'], molecules: ['Hidrojen', 'Oksijen', 'Azot', 'Su', 'Karbondioksit', 'Amonyak', 'Metan', 'Hidrojen peroksit', 'Asetilen', 'Etilen', 'Etan', 'Üre', 'Karbonik asit', 'Asetik asit', 'Propan'], floats: 'Yüzer', sinks: 'Batar', goal: 'Gol!', hit: 'Çarptın!', jump: 'Zıpla', duck: 'Eğil', goRight: 'Sağa geç', goLeft: 'Sola geç', punch: 'Yumruk', kick: 'Tekme',
     bins: { paper: 'Kâğıt', plastic: 'Plastik', metal: 'Metal', pack: 'Ambalaj', mix: 'Kâğıt ve ambalaj', glass: 'Cam', bio: 'Yemek artığı', rest: 'Diğer' },
     pullCorner: 'Kırmızı köşeyi tut ve çek, istenen alanı bul', withAdult: 'Bir büyüğünle oyna', makeArea: 'Alanı {n} kare yap', area: 'Alan {n}', edge: 'Çevre {n}', sameEdge: 'Çevre aynı, alan farklı!',
     modes: 'Nasıl oynayalım?', version: 'Sürüm: {name}', film: 'Videoya çekerek oyna', filmEnd: 'Videoyu bitir ve paylaş', bothHands: 'İki elini göster, çalgıyı tut', otherHand: 'Öbür elini de göster', tuneDone: 'Bravo, baştan çalabilirsin', perfect: 'Harika', good: 'Güzel',
@@ -137,6 +138,7 @@ export default {
     compass: ['K', 'D', 'G', 'B'],
     alphabet: 'ABCÇDEFGĞHIİJKLMNOÖPRSŞTUÜVYZ',
     versions: {
+      chain: { kolay: 'Üç dört halka: 8 yaş üstü', zor: 'Beş halka: 10 yaş üstü', usta: 'Uzun zincir: 12 yaş üstü' },
       echo: { kolay: 'İki davul: 5 yaş üstü', zor: 'Üç davul: 8 yaş üstü', usta: 'Kulaktan çal: 10 yaş üstü' },
       split: { kolay: 'Tek adım: 9 yaş üstü', zor: 'Birkaç adım: 11 yaş üstü', usta: 'Uzman: 13 yaş üstü' },
       acid: { kolay: 'Renge bak: 10 yaş üstü', zor: 'Maddeyi tanı: 12 yaş üstü', usta: 'H⁺ derişimi: 14 yaş üstü' },
@@ -573,6 +575,12 @@ export default {
       about: 'Robot davullarda kısa bir ritim çalar, sonra sıra sana gelir. Aynı davullara aynı sırayla ve aynı aralıklarla vur. Renkli şeritteki notalar ritmi gösterir: yakın duran notalar hızlı, uzak duranlar yavaş gelir. Her turda ritim biraz uzar.',
       steps: ['Sürümü seç: iki davul, üç davul ya da notaları görmeden kulaktan çalma.', 'Robotu dinle ve hangi davulların yandığını izle.', 'Sıra sana gelince davullara yukarıdan aşağı vur. Kamerasız oynarken dokunman yeter.', 'Bitince şeritte yeşil çizgi ritimde, turuncu çizgi kaçık vuruşu gösterir. Sekiz ritim var.'],
       tips: ['Robot çalarken ayağınla tempo tut.', 'Biraz hızlı ya da yavaş çalabilirsin, önemli olan vuruşların arası.', 'Ritmi unutursan vurmadan bekle, robot yeniden çalar.', 'Üst üste gelen vuruşları iki elinle sırayla çal.'],
+    },
+    chain: {
+      name: 'Besin zinciri', how: 'Canlıları kim kimi yer sırasına diz',
+      about: 'Güneş otu büyütür, çekirge otu yer, kurbağa çekirgeyi, yılan da kurbağayı yer. Çayırdaki ve denizdeki canlıları doğru sıraya diz, zinciri tamamla. Oklar yenenden yiyene gider, yani enerjinin yolunu gösterir. Bazı kartlar zincire uymaz, dikkat et.',
+      steps: ['Sürümü seç: kısa zincirler, beş halkalı zincirler ya da uzun zincirler.', 'Zincir bitkiyle başlar: çayırda ot, denizde yosun.', 'Son canlıyı kimin yediğini bul ve parmağını kartının üstünde kısa süre tut. Kamerasız oynarken dokunman yeter.', 'Bütün halkalar dolunca zincir tamamlanır. Sekiz zincir var.'],
+      tips: ['Doğru cevabı seçmeden önce bütün kartlara bak, bazıları zinciri yarım bırakır.', 'Kutup denizinde küçük karidesler çok önemlidir, onları balıklar, penguenler ve foklar yer.', 'Zincirin en üstündeki canlıyı doğada çok az hayvan avlar.', 'Gerçek doğada zincirler birleşip besin ağı olur, bir hayvan birçok şey yiyebilir.'],
     },
     simon: {
       name: 'Renk hafızası', how: 'Yanan renkleri aynı sırayla tekrarla',
