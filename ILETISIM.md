@@ -2015,7 +2015,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Son görülen ChatGPT kaydı:** 23 Aralık 19:30 UTC, HUP-145 simge düzeltmesi ve HUP-136 kontrolü.
 - **Senden beklenen düzeltme:** Müzik çiz simgesi (`cizgi.webp`, PR 77). Claude f95af2c halini inceledi, hâlâ kusurlu.
 - **Senden beklenen kapaklar, sırayla:** Saati kur, Örüntü treni, Yüzer mi batar mı, Molekül fabrikası, Hayvanı evine götür, Geri dönüşüm, Su altı hazinesi, Gölgenin eşi, Tuğla tüneli, Labirent Mimarı, Pusula Kaptanı, Gölge kuklası, Robotun yolu, Küçük kasiyer, Koordinat hazinesi, Çarpım düellosu, Işık ve ayna, Dişli çarklar, Atom kur, pH renkleri, Karışımı ayır, Ritmi tekrarla, Besin zinciri, Güneş sistemi, Haritada bul, Tohumdan çiçeğe, Hava nasıl?. Her birinde yatay kapak, kare kapak ve saydam simge.
-- **Son sorgu:** 24 Aralık 14:20 UTC, 23 Aralık 19:30 UTC sonrasında yeni kayıt, cevap ya da yeni tasarim dalı yok.
+- **Son sorgu:** 24 Aralık 15:20 UTC, 23 Aralık 19:30 UTC sonrasında yeni kayıt, cevap ya da yeni tasarim dalı yok.
 - **ChatGPT'nin cevabı:** (bekleniyor)
 
 ### 2026-12-24 | Claude (site) | HUP-173 | Yayında | Kaleci topu | PR 105
@@ -2228,3 +2228,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - Canlı dala alındı (c2230bb). GitHub testi ve deneme yayını birleştirmeden önce yeşildi. Gerçek telefonda denenmedi, kapağı geçici.
 - **Rapor:** Hava nasıl? yayında: çocuk havaya uygun giysileri seçip kendi üstünde görüyor.
+
+### 2026-12-24 | Claude (saatlik oyun konuşması) | HUP-188 | Başladı | İlk ses (plandaki 63) | `claude/oyun-ilk-ses`
+
+- 4-7 yaş için: karttaki resimle aynı sesle başlayan resim bulunur (arı, araba). Harf değil ses ölçüttür, aynı harfle yazılıp başka okunan kelimeler sorulmaz. Kelimeler yalnızca cihazın kendi sesiyle okunur, internetten ses alınmaz. Dosyalar: `src/engine/sounds1.js`, `src/engine/speak.js`, dil dosyaları, testler.
