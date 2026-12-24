@@ -212,7 +212,7 @@ function paintReady() {
   segModel ??= loadObjects().catch(e => { console.error(e); segModel = null; toast(T.objFail); });
   const w = W, h = H; segModel.then(m => { if (m && w === W && h === H) seg = new Segmenter(m, W, H); });
 }
-function layout() { if (!W) return; const s = Math.min(innerWidth / W, innerHeight / H); $('stage').style.width = W * s + 'px'; $('stage').style.height = H * s + 'px'; }
+function layout() { if (!W) return; const s = Math.min(innerWidth / W, innerHeight / H); $('stage').style.width = W * s + 'px'; $('stage').style.height = H * s + 'px'; if (rec) placeBadge(); }
 addEventListener('resize', layout);
 function clearAll() { objs.forEach(o => R.gl.deleteTexture(o.tex)); objs = []; studio = touch && mode === 'free' ? new Studio(W, H, { strs, strip: onStrip, use: s => useStrip(s, performance.now()), focus: o => focus(o, performance.now()), active: () => active }) : null; strs.list = []; strs.sparks = []; making = null; active = null; want = null; hudA = 0; }
 
@@ -252,9 +252,11 @@ function finishFrame(now) {
   if (!touch) handButtons(now);
 }
 // Paylaşılan videolarda sağ üstte logo görünür: sol üstte puan vardır, altı da sosyal medyanın kendi yazıları kapatır.
-// Oyunlar bu köşeyi ekrandaki düğmeler için boş bırakır. Logo hafifçe sallanır, beş saniyede bir zıplar.
+// Logo hafifçe sallanır, beş saniyede bir zıplar.
 const ADDRESS = SITE.url ? new URL(SITE.url).host : SITE.name;   // videoyu gören siteyi bulsun
-let badge = null;
+let badge = null, badgeTop = 0;
+// Logo ekrandaki üst düğmelerin altında durur, çekerken de görünür. Düğmelerin alt kenarı video ölçüsüne çevrilir.
+function placeBadge() { const b = $('topbar'); badgeTop = Math.min((b.offsetTop + b.offsetHeight) * W / $('stage').clientWidth || 0, H * .2); }
 // Logo her zeminde seçilsin diye çevresine bir kez beyaz çizgi çekilir. Dosya inmezse adres yazılır.
 function loadBadge() {
   if (badge) return; badge = {}; const i = new Image();
@@ -262,7 +264,7 @@ function loadBadge() {
   i.onerror = () => { badge = null; }; i.src = ROOT + 'huppio/logo.webp';
 }
 function signature(now) {
-  const t = (now - rec.t0) / 1000, art = badge?.art, w = U * .32, h = art ? w * art.height / art.width : 0, X = W - U * .025 - w / 2, top = U * .035; ox.save();
+  const t = (now - rec.t0) / 1000, art = badge?.art, w = U * .32, h = art ? w * art.height / art.width : 0, left = mode === 'pose', X = left ? U * .035 + w / 2 : W - U * .025 - w / 2, top = left ? U * .26 : badgeTop + U * .02; ox.save();   // Poz ver'de sağ üstte taklit edilecek figür durur
   if (art) { const q = t % 5 / .7, hop = q < 1 ? Math.sin(q * Math.PI) : 0, s = 1 + Math.sin(t * 2.4) * .02 + hop * .07; ox.save(); ox.translate(X, top + h / 2 - hop * U * .012); ox.rotate(Math.sin(t * 1.7) * .035 + hop * Math.sin(q * 12) * .05); ox.scale(s, s); ox.drawImage(art, -w / 2, -h / 2, w, h); ox.restore(); }
   // Logo inmediyse yerine site adresi yazılır.
   else { ox.font = `700 ${U * .036}px Rubik,system-ui,sans-serif`; ox.textAlign = 'center'; ox.textBaseline = 'alphabetic'; ox.lineJoin = 'round'; ox.lineWidth = U * .008; ox.strokeStyle = '#1c1430'; ox.fillStyle = '#ffcb2e'; ox.strokeText(ADDRESS, X, top + U * .04); ox.fillText(ADDRESS, X, top + U * .04); }
@@ -569,8 +571,8 @@ async function record() {
   const s = out.captureStream(30), near = mic?.getAudioTracks() || [], au = heard ? sound.mix(near) : null; (au?.tracks || near).forEach(t => s.addTrack(t));
   const m = new MediaRecorder(s, { mimeType: type, videoBitsPerSecond: 8e6 }), parts = [];
   m.ondataavailable = e => { if (e.data.size) parts.push(e.data); };
-  m.onstop = () => { au?.end(); closeMic(); s.getVideoTracks().forEach(t => t.stop()); rec = null; $('rec').classList.remove('on'); $('rec').setAttribute('aria-label', T.recStart); $('time').hidden = true; finish(new Blob(parts, { type: type.split(';')[0] })); };
-  m.start(1000); rec = { m, t0: performance.now() }; $('rec').classList.add('on'); $('rec').setAttribute('aria-label', T.recStop); $('time').hidden = false;
+  m.onstop = () => { au?.end(); closeMic(); s.getVideoTracks().forEach(t => t.stop()); rec = null; shell.classList.remove('kayit'); $('rec').classList.remove('on'); $('rec').setAttribute('aria-label', T.recStart); $('time').hidden = true; finish(new Blob(parts, { type: type.split(';')[0] })); };
+  m.start(1000); rec = { m, t0: performance.now() }; placeBadge(); shell.classList.add('kayit'); $('rec').classList.add('on'); $('rec').setAttribute('aria-label', T.recStop); $('time').hidden = false;
 }
 function finish(blob) {
   const ext = blob.type.includes('mp4') ? 'mp4' : 'webm', d = new Date(), z = v => String(v).padStart(2, '0');
@@ -625,4 +627,4 @@ $('again').onclick = () => { gate(false); $('play').pause(); URL.revokeObjectURL
 addEventListener('pagehide', () => counter.flush());
 document.addEventListener('visibilitychange', () => { if (document.hidden) { counter.flush(); game?.stop(); sound?.ctx.suspend().catch(() => {}); } if (document.hidden && rec) rec.m.stop(); else if (!document.hidden && live()) { wakeSound(); game?.hold(); if (stream) video.play().catch(() => {}); } });
 // Test için iç durum.
-if (location.hostname === 'localhost') window.__app = { get sound() { return sound; }, get objs() { return objs; }, get tracks() { return tracks; }, get active() { return active; }, get game() { return game; }, play, get strs() { return strs; }, get touch() { return touch; }, get hands() { return hands; }, get poser() { return poser; }, get facer() { return facer; }, get faces() { return faces; }, get body() { return body; }, get segReady() { return !!seg; }, get segCost() { return segCost; }, strip, rotate, get trouble() { return !!trouble; }, get W() { return W; }, get H() { return H; } };
+if (location.hostname === 'localhost') window.__app = { get badgeTop() { return badgeTop; }, get sound() { return sound; }, get objs() { return objs; }, get tracks() { return tracks; }, get active() { return active; }, get game() { return game; }, play, get strs() { return strs; }, get touch() { return touch; }, get hands() { return hands; }, get poser() { return poser; }, get facer() { return facer; }, get faces() { return faces; }, get body() { return body; }, get segReady() { return !!seg; }, get segCost() { return segCost; }, strip, rotate, get trouble() { return !!trouble; }, get W() { return W; }, get H() { return H; } };

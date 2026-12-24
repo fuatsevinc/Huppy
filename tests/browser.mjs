@@ -266,7 +266,7 @@ const jobs = {
       const beep = setInterval(() => p.evaluate(() => window.__app.sound.fx('star')).catch(() => {}), 300); await p.waitForTimeout(2500); clearInterval(beep); await p.click('#rec'); await p.waitForSelector('#done:not([hidden])');
       const peak = await p.evaluate(async () => { const b = await (await fetch(document.getElementById('play').src)).arrayBuffer(), a = await new OfflineAudioContext(1, 48000, 48000).decodeAudioData(b); return a.getChannelData(0).reduce((m, v) => Math.max(m, Math.abs(v)), 0); });
       assert.ok(peak > .05, `${platform}: videoda oyun sesi yok (${peak})`); assert.deepEqual(await p.evaluate(() => [window.mic, window.track.readyState, navigator.audioSession.type]), [1, 'ended', 'playback'], platform); await p.waitForFunction(() => window.__app.sound.speaker.gain.value < 1);
-      await shot(p, 'video-logo'); await ctx.close();
+      assert.ok(await p.evaluate(() => { const b = document.getElementById('topbar').getBoundingClientRect(), s = document.getElementById('stage').getBoundingClientRect(), c = document.getElementById('out'); return window.__app.badgeTop >= (b.bottom - s.top) * c.width / s.width - 1; }), 'logo düğmelerin arkasında'); await shot(p, 'video-logo'); await ctx.close();
     }
   },
   async 'televizyon kumandayla kullanılır'() {
