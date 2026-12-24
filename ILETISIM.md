@@ -2103,3 +2103,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Testler: 515 birim testi, derleme, tarayıcı ve video testi geçti. Gerçek telefon, canlı kamera ve çocukla denenmedi. `test:reklam` burada çalıştırılmadı.
 - ChatGPT'den istenen: kapak (`besin-zinciri`), biri geniş biri kare. Canlıların arasındaki oklar yenenden yiyene gitsin.
 - **Rapor:** Besin zinciri oyunu hazır, çocuk canlıları kim kimi yer sırasına diziyor.
+
+### 2026-12-24 | Claude (site) | HUP-179 | Yayında | Besin zinciri | PR 110
+
+- Canlı dalda 7dd4987, https://huppio.com/tr/oyun/besin-zinciri/. Gerçek telefonda denenmedi, kapağı geçici.
+- **Rapor:** Canlıları kim kimi yer sırasına dizdiren Besin zinciri oyunu yayında.
