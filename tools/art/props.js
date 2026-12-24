@@ -174,6 +174,8 @@ export const PROPS = {
   hazine: [() => at(G(at(G(SEA_ART['s-sandık']()), -4, 14, 0, 0, 0, 0, .92), at(G(ANIMALS.balık()), 40, 52, 60, 0, 0, -.12, .42)), 0, 0)],
   // Ördek ve arkasındaki gölgesi.
   gölge: [() => G(at(G(PROPS.ördek[0]()), -16, 16, 40, 0, 0, 0, .8), at(dark(G(PROPS.ördek[0]())), 14, -14, -60, 0, 0, 0, .84))],
+  // Yanan ampul: bilgi sorusunun simgesi.
+  ampul: [() => { const glass = mat('#ffd42e', { roughness: .18, clearcoat: 1, emissive: '#ffb400', emissiveIntensity: .35 }), metal = mat('#9aa3b8', { metalness: .6, roughness: .3 }); return at(G(lathe([[0, 78], [30, 72], [50, 50], [55, 26], [46, 2], [28, -20], [24, -34], [0, -34]], glass), [-40, -50, -60].map(y => at(lathe([[0, 6], [20, 6], [25, 0], [20, -6], [0, -6]], metal), 0, -y, 0)), at(ball(13, mat('#3b3357'), 32), 0, 70, 0), at(ball(9, mat('#ffffff'), 24), -24, -44, 38)), 0, 2, 0, 0, 0, .12); }],
   // Dört direk, üç çit ve ortada çim: dördüncü çit bekleniyor.
   cit: [() => { const post = mat('#fff4d6', { roughness: .35, clearcoat: .8 }), P = [[-50, -50], [50, -50], [50, 50], [-50, 50]]; return G(at(box(92, 92, 8, 8, mat('#7ccf5e', { roughness: .6 })), 0, 0, -8), [['#1e7bff', 0, 1], ['#ff3d5a', 1, 2], ['#1e7bff', 3, 0]].map(([c, a, b]) => bar(V(...P[a], 4), V(...P[b], 4), 9, mat(c, { roughness: .25, clearcoat: 1 }))), [-20, 20].map(x => at(ball(5, mat('#ffffff'), 20), x, 50, 4)), P.map(([x, y]) => at(ball(17, post, 48), x, y, 8))); }],
   // El feneri ve ışığı.

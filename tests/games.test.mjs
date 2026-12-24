@@ -18,6 +18,7 @@ import { drawFront } from '../src/engine/hand.js';
 import { apart, newCount } from '../src/engine/count.js';
 import { jellyAt, makeThrow, path, RULES as BEAM, THROWS } from '../src/engine/beam.js';
 import { flow, wrong } from '../src/engine/circuit.js';
+import { FACTS as QUESTIONS, RULES as FACT_RULES, wrapText } from '../src/engine/facts.js';
 import { fences, gift, robotFence, RULES as BOX_RULES } from '../src/engine/boxes.js';
 import { SPOTS as LAMP_SPOTS, RULES as LAMP_RULES } from '../src/engine/lamp.js';
 import { newDig, DINOS as FOSSILS, RULES as DIG_RULES } from '../src/engine/dig.js';
@@ -2307,4 +2308,37 @@ test('nokta ve kutu: kamerada geçen ve kaybolan el çit çekmez, bekleyen çeke
 
 test('nokta ve kutu: tahta her ekrana sığar, çitler ayrı durur', () => {
   for (const mode in BOX_RULES) for (const [W, H] of [[1280, 720], [1280, 640], [1280, 590], [960, 720], [640, 1280], [720, 1280], [640, 960], [720, 960]]) { const g = new Game('boxes', W, H, null, { touch: true, mode }); g.boxesDeal(); g.boxes_.t = 1; g.boxes_.turn = 0; const P = g.boxesPlace(), S = g.boxesSpots(), m = `${mode} ${W}x${H}`; assert.equal(S.length, g.boxes_.F.length); assert.ok(P.x0 - P.s * .08 > 0 && P.x0 + P.w + P.s * .08 < W, `${m} yan`); assert.ok(P.y0 - P.s * .08 > P.text.y + P.text.z * .5, `${m} yazı`); assert.ok(P.y0 + P.h + P.s * .08 < H * .895, `${m} alt`); S.forEach((a, i) => S.slice(i + 1).forEach(b => { const d = Math.hypot(a.x - b.x, a.y - b.y); assert.ok(d > a.r * 1.9, `${m} ara`); if (W === 1280 && H === 720) assert.ok(d >= 95, `${m} ${d}`); })); assert.ok(P.s > g.U * .1, `${m} küçük ${P.s / g.U}`); }
+});
+
+// --- Bilgi düellosu ---
+const factor = (mode, W = 1280, H = 720) => { const g = new Game('facts', W, H, null, { touch: true, mode }), t = new Touch(), step = (n = 1) => { for (let i = 0; i < n && !g.over; i++) g.update(1 / 60, t.hands(g, 1 / 60)); }; g.wait = 0; step(2); return { g, t, step }; };
+const factCard = (s, side, right) => { const Q = s.g.facts_, c = s.g.factsSpots().find(c => c.side === side && (c.v === QUESTIONS[Q.n][0]) === right && !Q.bad.includes(c.id)); assert.ok(c); tap(s, c.x, c.y); s.step(1); return c; };
+
+test('bilgi düellosu: kırk sorunun üçer ayrı cevabı, resimleri ve on dilde yazısı var', async () => {
+  const { existsSync } = await import('node:fs'); assert.equal(QUESTIONS.length, 40); for (const f of QUESTIONS) { assert.equal(new Set(f).size, 3); const pics = f.filter(v => /^[a-z]/.test(v)); assert.ok(pics.length === 0 || pics.length === 3); for (const k of pics) assert.ok(existsSync(new URL(`../public/sprites/${k}.webp`, import.meta.url)), k); }
+  const find = o => o?.factsAsk ? o : o && typeof o === 'object' ? Object.values(o).map(find).find(Boolean) : null;
+  for (const l of ['tr', 'de', 'en', 'fr', 'es', 'it', 'nl', 'pt', 'vi', 'ja']) { const w = find({ ...(await import(`../src/i18n/diller/${l}.js`)) }); assert.equal(new Set(w.factsAsk).size, 40, l); assert.equal(w.factsWords.length, 4, l); QUESTIONS.forEach((f, i) => { if (!/^[a-z]/.test(f[0])) assert.ok(!w.factsAsk[i].includes(f[0]) || i === 32, `${l} ${i} cevabı söylüyor`); }); }
+});
+
+test('bilgi düellosu: önce bilenin roketi ilerler, yanlış dokunan o soruda bekler', () => {
+  const s = factor('iki'), { g } = s, Q = g.facts_; factCard(s, 0, false); assert.ok(Q.out[0]); assert.equal(g.factsSpots().filter(c => c.side === 0).length, 0); factCard(s, 1, true); assert.deepEqual(Q.at, [0, 1]); assert.equal(Q.phase, 'show'); const n = Q.n; s.step(130); assert.equal(Q.phase, 'ask'); assert.notEqual(Q.n, n);
+  factCard(s, 0, false); factCard(s, 1, false); assert.equal(Q.won, -1); assert.deepEqual(Q.at, [0, 1]); s.step(130); assert.equal(Q.phase, 'ask');
+  let k = 0; while (!g.over && k++ < 90) { if (Q.phase === 'ask') factCard(s, 0, true); s.step(20); } assert.ok(g.over); assert.equal(g.score, 7); assert.deepEqual(Q.wins, [1, 0]);
+});
+
+test('bilgi düellosu: robota karşı bilen kazanır, hiç dokunmayan kaybeder, sorular yarışta tekrarlanmaz', () => {
+  for (const mode of ['kolay', 'zor']) { const s = factor(mode), { g } = s, Q = g.facts_, seen = []; let k = 0; while (!g.over && k++ < 400) { if (Q.phase === 'ask') { seen.push(Q.n); factCard(s, 0, true); } s.step(10); } assert.ok(g.over); assert.equal(g.score, 20); assert.equal(new Set(seen).size, seen.length); assert.ok(seen.every(n => (n < 20) === (mode === 'kolay')));
+    const b = factor(mode); let n = 0; while (!b.g.over && n++ < 60 * 400) b.step(1); assert.ok(b.g.over, mode); assert.equal(b.g.score, 0); assert.deepEqual(b.g.facts_.wins, [0, 2]); }
+});
+
+test('bilgi düellosu: kamerada geçen, kaybolan ve önceden duran parmak cevap vermez, bekleyen verir', () => {
+  const g = new Game('facts', 1280, 720, null, { mode: 'iki' }), h = { hs: 90, l: [] }, pose = p => { h.l = Array.from({ length: 21 }, () => ({ x: p.x, y: p.y })); }, go = n => { for (let i = 0; i < n; i++) g.update(1 / 60, [h]); }, away = { x: 640, y: 380 }; pose(away); g.wait = 0; go(3); const Q = g.facts_, S = () => g.factsSpots();
+  for (const c of S()) { pose(c); go(6); pose(away); go(3); } assert.ok(!Q.out[0] && !Q.out[1] && Q.phase === 'ask'); h.lost = true; pose(S()[0]); go(60); assert.equal(Q.phase, 'ask'); assert.ok(!Q.out[0]); h.lost = false; pose(away); go(20);
+  const c = S().find(c => c.side === 0 && c.v === QUESTIONS[Q.n][0]); pose(c); go(40); assert.equal(Q.at[0], 1); go(150); assert.equal(Q.phase, 'ask'); assert.ok(!Q.out[0]); assert.equal(Q.at[0], 1); go(120); assert.ok(!Q.out[0]); assert.equal(Q.at[0], 1);
+  const d = S().find(c => c.side === 0 && c.v === QUESTIONS[Q.n][0]); pose(away); go(3); pose(d); go(40); assert.equal(Q.at[0], 2); assert.equal(g.turned(390, 844).facts_, Q);
+});
+
+test('bilgi düellosu: soru, yarış ve kartlar her ekrana sığar', () => {
+  for (const mode in FACT_RULES) for (const [W, H] of [[1280, 720], [1280, 640], [1280, 590], [960, 720], [640, 1280], [720, 1280], [640, 960], [720, 960]]) { const g = new Game('facts', W, H, null, { touch: true, mode }), { ask: a, race: r, cards: C } = g.factsPlace(), m = `${mode} ${W}x${H}`; assert.ok(a.y - a.h / 2 >= (W > H ? 0 : g.U * .3), `${m} soru`); assert.ok(a.y + a.h / 2 < r.y + r.h * .1, `${m} yarış`); assert.equal(C.length, mode === 'iki' ? 6 : 3); C.forEach((c, i) => { assert.ok(c.x - c.w / 2 > 0 && c.x + c.w / 2 < W && c.y - c.h / 2 > r.y + r.h && c.y + c.h / 2 < H * .895, `${m} kart`); assert.ok(Math.min(c.w, c.h) > g.U * .11, `${m} küçük`); C.slice(i + 1).forEach(b => assert.ok(Math.abs(b.x - c.x) >= (b.w + c.w) / 2 || Math.abs(b.y - c.y) >= (b.h + c.h) / 2, `${m} üst üste`)); }); }
+  const x = { measureText(s) { return { width: s.length * parseFloat(this.font.split(' ')[1]) * .55 }; } }, o = wrapText(x, 'En quelle année a-t-on marché sur la Lune pour la première fois ?', 540, 120, 44); assert.ok(o.lines.length > 1 && o.lines.length * o.z * 1.12 <= 120 && o.z > 20);
 });
