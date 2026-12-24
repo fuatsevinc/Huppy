@@ -31,6 +31,7 @@ export const scenes = {
   sling:  ['#ffa45c','#a8321a','topbot1 yildiz robot-sevinc'],
   brick:  ['#7a4df0','#1c1046',''],
   sketch: ['#6a2bd0','#180833',''],
+  solar: ['#3a2390','#0c0d38','g-gunes g-dunya g-mars g-jupiter g-saturn'],
   chain: ['#7fd3ff','#2f8a3a','h-ot h-cekirge h-kurbaga h-yilan'],
   echo: ['#ee6fbd','#5a1d78','d-floor d-tom1 d-snare robot-merhaba'],
   split: ['#3fb49c','#0f4f48',''],
@@ -375,6 +376,11 @@ export function paint(ctx, id, time, target) {
       if(X>0){ run('#ffd9fb',4,max(12,X-11),Math.min(86,X)); line('#ff2fe650',4,X,0,X,100); line('#ff4fe9',1.3,X,0,X,100); if(X>12&&X<86){ oval('#ff18e060',X,at(X),10); oval('#ff18e0',X,at(X),6.5); oval('#fff',X,at(X),2.2); note(X+5,at(X)-13-3*beat,'#ffeb59'); } }
       else { oval('#c8ff3c',end,at(end),3.4); oval('#fff',end,at(end),1.4); }
       break;
+    }
+    case 'solar': {
+      // Dört gezegen Güneş'in çevresinde döner; yakın olan daha hızlı.
+      const P=[['g-mars',17,11,3],['g-dunya',26,14,2],['g-jupiter',36,22,1.2],['g-saturn',45,30,.7]]; x.strokeStyle='#ffffff50'; x.lineWidth=.7; P.forEach(p=>{ x.beginPath(); x.ellipse(50,42,p[1],p[1]*.72,0,0,7); x.stroke(); });
+      const at=P.map(([n,r,s,w],i)=>[n,50+Math.cos(t*w+i*1.7)*r,42+sin(t*w+i*1.7)*r*.72,s]); at.filter(p=>p[2]<42).forEach(p=>draw(...p)); draw('g-gunes',50,42,28); at.filter(p=>p[2]>=42).forEach(p=>draw(...p)); break;
     }
     case 'chain': {
       // Dört canlı sırayla gelir, oklar yanar, sonra zincir hep birlikte zıplar.
