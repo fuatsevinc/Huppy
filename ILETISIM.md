@@ -2338,3 +2338,13 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Dal: `claude/project-thread-z90kpq`. Dosyalar: `src/config/site.js`, `src/layouts/Base.astro` (yalnızca Search Console sahiplik etiketi).
 - 587 birim testi ve derleme geçti. Tarayıcı ve reklam testi çalıştırılmadı. Yayından sonra site haritası Search Console'a gönderilecek.
 - **Rapor:** Sitenin Google'a tanıtılması için gereken etiket hazırlandı; yayınlanınca bütün sayfalar Google'a bildirilecek.
+
+### 2026-12-24 | Claude (site) | HUP-192 | Yayında | Sihirli fener | PR 122
+
+- Canlı dala alındı (d65a2f0). GitHub testi ve deneme yayını birleştirmeden önce yeşildi. Gerçek telefonda denenmedi, kapağı geçici.
+- **Rapor:** Sihirli fener yayında: çocuğun eli fener oluyor, karanlık ormanda saklanan hayvanları buluyor.
+
+### 2026-12-24 | Claude (site) | HUP-193 | Yayında | Videoda ortam sesi ve logo, ses ayarı | PR 123
+
+- Fuat onayladı, canlı dala alındı (c69e4be). GitHub testi yeşildi, Sihirli fener ile birleşimi yerelde de denendi. Canlı sayfayı ses konuşması denetler.
+- **Rapor:** Çekilen videolarda artık ortam sesi ve hareketli logo var, oyunlarda ses düzeyi ayarlanabiliyor.
