@@ -18,6 +18,7 @@ import { drawFront } from '../src/engine/hand.js';
 import { apart, newCount } from '../src/engine/count.js';
 import { jellyAt, makeThrow, path, RULES as BEAM, THROWS } from '../src/engine/beam.js';
 import { flow, wrong } from '../src/engine/circuit.js';
+import { newForecast, RULES as CLOSET, SKIES, SKY_KEYS } from '../src/engine/weather.js';
 import { KINDS as LIFE_KINDS, LIVES, newGarden, RULES as GARDEN } from '../src/engine/grow.js';
 import { apart as apartOnMap, CITIES, GAP as MAP_GAP, newAtlas, RULES as ATLAS, spotOf, VIEWS } from '../src/engine/atlas.js';
 import { COUNTRIES } from '../src/engine/atlas-data.js';
@@ -2067,4 +2068,36 @@ test('tohumdan çiçeğe: kamerada resim ele gelir ve durunca yerleşir, geçerk
 
 test('tohumdan çiçeğe: her ekranda kartlar ayrı durur, yazının altında ve düğmelerin üstünde kalır', () => {
   for (const mode in GARDEN) for (const [W, H] of [[1280, 720], [1280, 640], [1280, 590], [960, 720], [640, 1280], [720, 1280], [640, 960], [720, 960]]) { const g = new Game('grow', W, H, null, { touch: true, mode }); g.growDeal(); for (let k = 0; k < 8; k++) { g.grow_.k = k; const P = g.growPlace(), { pics, given } = g.grow_.list[k], all = [...pics.map((_, i) => P.slot(i)), ...pics.slice(given).map((_, i) => P.tray(i))], m = `${mode} ${W}x${H} ${pics.length}`; assert.ok(P.r > g.U * .07, `${m} ${P.r}`); all.forEach((a, i) => { assert.ok(a.x - P.r > 2 && a.x + P.r < W - 2, m); assert.ok(a.y - P.r > P.text.y + P.text.z * .55, `${m} yazı`); assert.ok(a.y + P.r < H * .885, `${m} alt`); all.slice(i + 1).forEach(b => { assert.ok(Math.max(Math.abs(a.x - b.x), Math.abs(a.y - b.y)) > P.r * 2.04, `${m} çakışma`); if (W === 1280) assert.ok(Math.hypot(a.x - b.x, a.y - b.y) >= 95, m); }); }); } }
+});
+
+// --- Hava nasıl? ---
+const dresser = (mode, W = 1280, H = 720) => { const g = new Game('weather', W, H, null, { touch: true, mode }), t = new Touch(), step = (n = 1) => { for (let i = 0; i < n && !g.over; i++) g.update(1 / 60, t.hands(g, 1 / 60)); }; g.wait = 0; step(60); return { g, t, step }; };
+const wearOne = (s, ok) => { const b = s.g.weatherSpots().find(b => b.ok === ok); tap(s, b.x, b.y); s.step(2); return b; };
+
+test('hava nasıl: turlar kurallara uyar, yanlış giysi o havada gerçekten yanlıştır', () => {
+  for (const k of SKY_KEYS) assert.ok(!SKIES[k].yes.some(c => SKIES[k].no.includes(c)), k);
+  for (const mode in CLOSET) for (let i = 0; i < 60; i++) { const list = newForecast(mode); assert.equal(list.length, 8); for (const k of SKY_KEYS) assert.ok(list.filter(r => r.sky === k).length >= 2); list.forEach((r, j) => { if (j) assert.notEqual(r.sky, list[j - 1].sky); const all = r.steps.flat(); assert.equal(new Set(all.map(o => o.kind)).size, all.length); r.steps.forEach((s, n) => { const [a, b] = CLOSET[mode].steps[n]; assert.equal(s.filter(o => o.ok).length, a); assert.equal(s.filter(o => !o.ok).length, b); }); for (const o of all) assert.ok(SKIES[r.sky][o.ok ? 'yes' : 'no'].includes(o.kind)); }); }
+});
+
+test('hava nasıl: resimler yerinde, yazılar on dilde var', async () => {
+  const { existsSync } = await import('node:fs'); for (const k of GAMES.find(g => g.id === 'weather').art) assert.ok(existsSync(new URL(`../public/sprites/${k}.webp`, import.meta.url)), k);
+  for (const l of ['tr', 'de', 'en', 'fr', 'es', 'it', 'nl', 'pt', 'vi', 'ja']) { const find = o => o?.weatherWords ? o : o && typeof o === 'object' ? Object.values(o).map(find).find(Boolean) : null; assert.equal(find({ ...(await import(`../src/i18n/diller/${l}.js`)) }).weatherWords.length, 7, l); }
+});
+
+test('hava nasıl: yanlışsız oynayan tam puan alır', () => {
+  for (const mode in CLOSET) for (const [W, H] of [[1280, 720], [640, 1280], [720, 960]]) { const s = dresser(mode, W, H), { g } = s; let n = 0; while (!g.over && n++ < 900) { if (g.weatherSpots().length && g.weather_.st > .5) { wearOne(s, true); assert.equal(g.weather_.wrong, 0); } else s.step(10); } assert.ok(g.over, mode); assert.equal(g.score, 24, mode); }
+});
+
+test('hava nasıl: yanlış giysi giyilmez, iki yanlıştan sonra ipucu çıkar', () => {
+  const s = dresser('usta'), { g } = s, Q = g.weather_; wearOne(s, false); assert.equal(Q.worn.length, 0); assert.equal(Q.wrong, 1); assert.equal(g.weatherHint(), -1); wearOne(s, false); assert.ok(Q.opts[g.weatherHint()].ok); assert.equal(g.weatherStars(), 1); wearOne(s, true); assert.equal(Q.worn.length, 1); assert.equal(g.weatherSpots().length, 5); tap(s, 640, 20); s.step(3); assert.equal(Q.worn.length, 1); assert.equal(Q.wrong, 2);
+});
+
+test('hava nasıl: kamerada giysi yüzü izler, geçen ve kaybolan el seçmez, yüz gidince maskot gelir', () => {
+  const g = new Game('weather', 1280, 720, null, { mode: 'zor' }), h = { hs: 90, l: [] }, pose = p => { h.l = Array.from({ length: 21 }, (_, i) => ({ x: p.x, y: p.y + (i === 0 ? 90 : 0) })); }, go = (n, f = 640) => { for (let i = 0; i < n; i++) { g.faces = f ? [{ id: 0, p: faceAt(f, 300, 150) }, { id: 1, p: faceAt(200, 300, 60) }] : []; g.update(1 / 60, [h]); } }; pose({ x: 640, y: 30 }); g.wait = 0; go(60); const Q = g.weather_, P = g.weatherPlace();
+  Q.opts = [{ kind: 'bere', ok: true }, { kind: 'simit', ok: false }, { kind: 'mont', ok: true }, { kind: 'tisort', ok: false }]; for (let i = 0; i < 4; i++) { pose(P.at(i)); go(9); } assert.equal(Q.wrong + Q.worn.length, 0); pose({ x: 640, y: 30 }); go(30); h.lost = true; pose(P.at(0)); go(60); assert.equal(Q.worn.length, 0); h.lost = false; go(45); assert.deepEqual(Q.worn.map(w => w.kind), ['bere']);
+  const [a] = g.weatherOn('bere'); assert.ok(Math.abs(a.x - 640) < 5); assert.ok(a.y < 260); const [m] = g.weatherOn('mont'); assert.ok(m.y > 400 && m.s > a.s); go(60, 800); assert.ok(Math.abs(g.weatherOn('bere')[0].x - 800) < 5); assert.equal(g.weatherOn('eldiven').length, 1); go(80, 0); assert.equal(Q.face, null); assert.equal(g.weatherOn('eldiven').length, 2); assert.equal(g.turned(390, 844).weather_, Q);
+});
+
+test('hava nasıl: her ekranda seçenekler ayrı durur, yazının altında ve düğmelerin üstünde kalır', () => {
+  for (const mode in CLOSET) for (const [W, H] of [[1280, 720], [1280, 640], [1280, 590], [960, 720], [640, 1280], [720, 1280], [640, 960], [720, 960]]) { const g = new Game('weather', W, H, null, { touch: true, mode }); g.weatherDeal(); const P = g.weatherPlace(), S = g.weatherSpots(), m = `${mode} ${W}x${H}`; assert.ok(P.r > g.U * .07, `${m} ${P.r}`); S.forEach((a, i) => { assert.ok(a.x - a.r > 0 && a.x + a.r < W, m); assert.ok(a.y - a.r > P.text.y + P.text.z * .55, `${m} yazı`); assert.ok(a.y + a.r < H * .89, `${m} alt`); S.slice(i + 1).forEach(b => { const d = Math.hypot(a.x - b.x, a.y - b.y); assert.ok(d > a.r * 2.05, `${m} çakışma`); if (W === 1280) assert.ok(d >= 95, m); }); }); }
 });

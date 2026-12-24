@@ -49,6 +49,7 @@ import './chain.js';
 import './solar.js';
 import './atlas.js';
 import './grow.js';
+import './weather.js';
 import './brick.js';
 import './sling.js';
 import './sketch.js';

@@ -31,6 +31,7 @@ export const scenes = {
   sling:  ['#ffa45c','#a8321a','topbot1 yildiz robot-sevinc'],
   brick:  ['#7a4df0','#1c1046',''],
   sketch: ['#6a2bd0','#180833',''],
+  weather: ['#7fb8f0','#2f62a8','robot-sevinc c-yagmurluk c-yagmur-sapkasi c-mont c-bere c-tisort c-gunes-gozlugu'],
   grow: ['#8fdcff','#4aa83e','y-aycekirdegi y-filiz y-aycicegi-fide y-aycicegi-tomurcuk y-aycicegi'],
   atlas: ['#5cc3f5','#1f6fc0','yerkure'],
   solar: ['#3a2390','#0c0d38','g-gunes g-dunya g-mars g-jupiter g-saturn'],
@@ -379,16 +380,26 @@ export function paint(ctx, id, time, target) {
       else { oval('#c8ff3c',end,at(end),3.4); oval('#fff',end,at(end),1.4); }
       break;
     }
+    case 'weather': {
+      // Yağmur, kar ve güneş sırayla gelir, robot her birine göre giyinir. Kısa döngüye sığmadığı için gerçek süreyle ilerler.
+      const t=time;
+      const u=t*1.1%3, i=Math.floor(u), k=Math.min(1,(u-i)*4), y=52+sin(t*4)*1.2, [c,h]=[['c-yagmurluk','c-yagmur-sapkasi'],['c-mont','c-bere'],['c-tisort','c-gunes-gozlugu']][i];
+      if(i===2){ for(let j=0;j<10;j++){ const a=j/10*6.283+t; line('#ffe14d',3,86+Math.cos(a)*14,14+Math.sin(a)*14,86+Math.cos(a)*18,14+Math.sin(a)*18); } x.beginPath(); x.arc(86,14,10,0,7); x.fillStyle='#ffd83d'; x.fill(); }
+      draw('robot-sevinc',50,y,74); draw(c,50,y+22,54*k+.1); draw(h,50,y+[-29,-31,-13][i],[56,50,47][i]*k+.1);
+      if(i<2) for(let j=0;j<14;j++){ const f=(t*(i?.35:1.5)+j*.37)%1, a=(j*61.8)%100; if(i){ x.beginPath(); x.arc(a,f*100,1.4+j%3*.5,0,7); x.fillStyle='#fff'; x.fill(); } else line('#d8efff',1.6,a,f*100,a-1,f*100+6); } break;
+    }
     case 'grow': {
-      // Tohum yağmurla büyür, çiçek açınca güneş ışınları döner.
+      // Tohum yağmurla büyür, çiçek açınca güneş ışınları döner. Kısa döngüye sığmadığı için gerçek süreyle ilerler.
+      const t=time;
       const A=['y-aycekirdegi','y-filiz','y-aycicegi-fide','y-aycicegi-tomurcuk','y-aycicegi'], u=(t*1.7)%7, i=Math.min(4,Math.floor(u)), k=Math.min(1,(u-i)*3.5), last=i===4;
       if(last) for(let j=0;j<10;j++){ const a=j/10*6.283+t; line('#ffe14d',4,50+Math.cos(a)*37,44+Math.sin(a)*37,50+Math.cos(a)*45,44+Math.sin(a)*45); }
       else for(let j=0;j<9;j++){ const f=(t*1.4+j*.37)%1, a=14+(j*61.8)%74; line('#1f8fff',2.6,a,8+f*62,a,13+f*62); }
       draw(A[i],50,50,82+sin(k*Math.PI)*8,last?sin(t*5)*.06:0); break;
     }
     case 'atlas': {
-      // Küre sallanır, işaretler sırayla düşer.
-      draw('yerkure',50,44+sin(t*1.6)*1.5,70,sin(t*1.1)*.09); [['#ffcb2e',20,30],['#34c759',82,34],['#ff8fc8',76,72]].forEach(([c,u,v],i)=>{ const k=max(0,Math.min(1,t*1.5-i*1.1)), y=v-(1-k)*18, r=5.4; if(!k) return; x.globalAlpha=k; x.beginPath(); x.moveTo(u,y+r*2.3); x.quadraticCurveTo(u-r*1.25,y+r*.9,u-r,y); x.arc(u,y,r,Math.PI,0); x.quadraticCurveTo(u+r*1.25,y+r*.9,u,y+r*2.3); x.fillStyle=c; x.fill(); x.strokeStyle='#1c1430'; x.lineWidth=1.3; x.stroke(); x.beginPath(); x.arc(u,y,r*.42,0,7); x.fillStyle='#fff'; x.fill(); x.globalAlpha=1; }); break;
+      // Küre sallanır, işaretler sırayla düşer. Kısa döngüye sığmadığı için gerçek süreyle ilerler.
+      const t=time%4;
+      draw('yerkure',50,44+sin(time*1.6)*1.5,70,sin(time*1.1)*.09); [['#ffcb2e',20,30],['#34c759',82,34],['#ff8fc8',76,72]].forEach(([c,u,v],i)=>{ const k=max(0,Math.min(1,t*1.5-i*1.1)), y=v-(1-k)*18, r=5.4; if(!k) return; x.globalAlpha=k; x.beginPath(); x.moveTo(u,y+r*2.3); x.quadraticCurveTo(u-r*1.25,y+r*.9,u-r,y); x.arc(u,y,r,Math.PI,0); x.quadraticCurveTo(u+r*1.25,y+r*.9,u,y+r*2.3); x.fillStyle=c; x.fill(); x.strokeStyle='#1c1430'; x.lineWidth=1.3; x.stroke(); x.beginPath(); x.arc(u,y,r*.42,0,7); x.fillStyle='#fff'; x.fill(); x.globalAlpha=1; }); break;
     }
     case 'solar': {
       // Dört gezegen Güneş'in çevresinde döner; yakın olan daha hızlı.
