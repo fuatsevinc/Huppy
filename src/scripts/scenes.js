@@ -31,6 +31,7 @@ export const scenes = {
   sling:  ['#ffa45c','#a8321a','topbot1 yildiz robot-sevinc'],
   brick:  ['#7a4df0','#1c1046',''],
   sketch: ['#6a2bd0','#180833',''],
+  treasure: ['#18a7d8','#0b5c96','s-sandik'],
   cashier: ['#0ea39b','#075e63','h-ayi roket'],
   route: ['#6a4fd8','#2a1b6b','robot-merhaba yildiz'],
   puppet: ['#ffcf7a','#a34f1e','havuc'],
@@ -366,6 +367,12 @@ export function paint(ctx, id, time, target) {
       if(X>0){ run('#ffd9fb',4,max(12,X-11),Math.min(86,X)); line('#ff2fe650',4,X,0,X,100); line('#ff4fe9',1.3,X,0,X,100); if(X>12&&X<86){ oval('#ff18e060',X,at(X),10); oval('#ff18e0',X,at(X),6.5); oval('#fff',X,at(X),2.2); note(X+5,at(X)-13-3*beat,'#ffeb59'); } }
       else { oval('#c8ff3c',end,at(end),3.4); oval('#fff',end,at(end),1.4); }
       break;
+    }
+    case 'treasure': {
+      // Önce sağa, sonra yukarı gidilir; kesişen yerden hazine çıkar.
+      const a=Math.min(1,t/.25), b=Math.max(0,Math.min(1,(t-.28)/.22)), up=Math.max(0,Math.min(1,(t-.56)/.12)); x.fillStyle='#f6d48a'; x.fillRect(10,6,80,62);
+      for(let i=1;i<5;i++) { line('#b9772a80',.9,20+i*15,10,20+i*15,60); if(i<4) line('#b9772a80',.9,20,60-i*14,86,60-i*14); } line('#e3264a',2,20,60,86,60); line('#1766e0',2,20,60,20,10);
+      const X=20+45*a, Y=60-28*b; line('#e3264a',2.6,20,60,X,60); if(b) line('#1766e0',2.6,65,60,65,Y); if(up<1) { x.fillStyle='#fff'; x.beginPath(); x.arc(X,Y,3.6,0,tau); x.fill(); } if(up) draw('s-sandik',65,32-up*4-Math.abs(sin(t*tau*4))*2,16+18*up,0); break;
     }
     case 'cashier': {
       // Paralar tablaya gelir, müşteri oyuncağını alıp sevinir.

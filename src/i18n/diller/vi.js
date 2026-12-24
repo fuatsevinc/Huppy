@@ -90,6 +90,7 @@ export default {
       puppet: 'Chạm vào bàn tay tạo ra con vật trên thẻ, rồi dẫn con vật đến món nó thích',
       route: 'Chạm vào các mũi tên để xếp đường đi, rồi nhấn nút xanh lá để robot đi đến ngôi sao',
       cashier: 'Chạm vào các đồng tiền để đặt đủ số tiền lên khay, rồi nhấn nút xanh lá để đưa cho khách',
+      treasure: 'Chạm vào điểm trong gợi ý: số đầu là sang trái hoặc phải, số sau là lên hoặc xuống',
       simon: 'Chạm vào các màu theo đúng thứ tự',
       rps: 'Chạm vào búa, bao hoặc kéo',
       beat: 'Chạm vào vòng tròn khi bóng rơi tới',
@@ -127,6 +128,7 @@ export default {
     compass: ['B', 'Đ', 'N', 'T'],
     alphabet: 'AĂÂBCDĐEÊGHIKLMNOÔƠPQRSTUƯVXY',
     versions: {
+      treasure: { kolay: 'Đảo cát: từ 8 tuổi', zor: 'Bốn góc phần tư: từ 11 tuổi', iki: 'Hai người: kho báu ẩn' },
       cashier: { kolay: 'Đúng số tiền: từ 6 tuổi', zor: 'Trả tiền thừa: từ 8 tuổi', iki: 'Hai người' },
       route: { kolay: 'Bốn hướng: từ 6 tuổi', zor: 'Rẽ hướng: từ 8 tuổi', iki: 'Hai người' },
       puppet: { kolay: 'Bóng dễ: từ 4 tuổi', usta: 'Bậc thầy bóng tay: từ 6 tuổi', dizi: 'Chuỗi bóng: từ 7 tuổi' },
@@ -507,6 +509,12 @@ export default {
       about: 'Các khách hàng động vật đang đến cửa hàng và bạn đứng ở quầy thu ngân. Hãy xem giá trên hóa đơn, đặt tiền lên khay rồi nhấn nút xanh lá để đưa. Ở kiểu chơi cho bé lớn, khách đưa dư tiền và bạn tính tiền thừa. Tiền trong trò chơi không phải tiền thật, trên đó chỉ có các con số.',
       steps: ['Chọn kiểu chơi: đúng số tiền, trả tiền thừa hoặc hai người.', 'Xem hóa đơn. Phía trên là giá món đồ chơi. Khi trả tiền thừa, phía dưới là số tiền khách đã đưa.', 'Giữ ngón tay trên đồng tiền một chút, đồng tiền sẽ chuyển sang khay. Khi không dùng camera, chỉ cần chạm. Muốn lấy lại đồng nào, hãy đưa tay đến đồng đó trên khay.', 'Khi đã đủ tiền, đưa tay đến nút xanh lá. Khách nhận đồ chơi và vui vẻ ra về.'],
       tips: ['Nếu chưa đúng, hãy nhìn mũi tên: mũi tên lên là cần thêm tiền, mũi tên xuống là cần bớt tiền.', 'Bạn có thể tìm tiền thừa bằng cách đếm tiếp từ giá: từ 7 đến 10 là 3.', 'Dùng ít đồng tiền nhất có thể, bạn được thêm một điểm.', 'Khi chơi hai người, một người làm khách chọn đồ chơi, người kia đứng quầy. Sau đó đổi vai.'],
+    },
+    treasure: {
+      name: 'Kho báu tọa độ', how: 'Tìm điểm trên lưới và đào kho báu',
+      about: 'Dưới lớp cát có kho báu và robot cho bạn biết vị trí bằng hai con số. Số màu đỏ cho biết đi sang trái hay phải bao nhiêu bước, số màu xanh cho biết đi lên hay xuống bao nhiêu bước. Hãy tìm điểm trên lưới và đào. Với những kho báu cuối, bạn còn phải đi theo mũi tên từ điểm đó.',
+      steps: ['Chọn kiểu chơi: đảo cát, bốn góc phần tư có số âm hoặc hai người.', 'Xem gợi ý. Trước tiên đi ngang theo số màu đỏ, sau đó đi lên hoặc xuống theo số màu xanh.', 'Giữ ngón tay trên điểm đó một chút để đào. Khi không dùng camera, chỉ cần chạm.', 'Nếu gợi ý có thêm mũi tên, hãy tìm điểm trước, rồi đi đúng số bước theo mũi tên và đào ở đó.'],
+      tips: ['Nếu đào sai chỗ, bạn sẽ thấy hai con số của chỗ đó. Hãy so sánh với gợi ý.', 'Thứ tự rất quan trọng: (3, 1) và (1, 3) không phải là cùng một chỗ.', 'Khi chơi hai người, kho báu được giấu kín. Con số ở chỗ bạn đào cho biết còn cách kho báu bao nhiêu bước.', 'Kho báu tìm được ngay lần đầu được ba điểm.'],
     },
     simon: {
       name: 'Nhớ màu sắc', how: 'Lặp lại các màu theo đúng thứ tự',

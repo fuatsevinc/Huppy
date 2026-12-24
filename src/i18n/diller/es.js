@@ -90,6 +90,7 @@ export default {
       puppet: 'Toca la mano que forma el animal de la tarjeta y luego lleva al animal hasta su comida',
       route: 'Toca las flechas para preparar el camino y luego el botón verde para enviar el robot a la estrella',
       cashier: 'Toca las monedas para poner la cantidad en la bandeja y entrégala con el botón verde',
+      treasure: 'Toca el punto de la pista: el primer número va a izquierda o derecha y el segundo arriba o abajo',
       simon: 'Toca los colores en el mismo orden',
       rps: 'Toca piedra, papel o tijera',
       beat: 'Toca el aro cuando llegue la bola',
@@ -127,6 +128,7 @@ export default {
     compass: ['N', 'E', 'S', 'O'],
     alphabet: 'ABCDEFGHIJKLMNÑOPQRSTUVWXYZ',
     versions: {
+      treasure: { kolay: 'Isla de arena: desde 8 años', zor: 'Cuatro cuadrantes: desde 11 años', iki: 'Dos jugadores: tesoro oculto' },
       cashier: { kolay: 'Dinero justo: desde 6 años', zor: 'Dar el cambio: desde 8 años', iki: 'Dos jugadores' },
       route: { kolay: 'Cuatro direcciones: desde 6 años', zor: 'Giros: desde 8 años', iki: 'Dos jugadores' },
       puppet: { kolay: 'Sombras fáciles: desde 4 años', usta: 'Maestro de sombras: desde 6 años', dizi: 'Serie de sombras: desde 7 años' },
@@ -507,6 +509,12 @@ export default {
       about: 'Llegan animales a la tienda y tú estás en la caja. Mira el precio en el recibo, pon las monedas en la bandeja y entrégalas con el botón verde. En la versión para mayores, el cliente paga de más y tú calculas el cambio. El dinero del juego no es dinero de verdad, solo muestra números.',
       steps: ['Elige la versión: dinero justo, dar el cambio o dos jugadores.', 'Mira el recibo. Arriba está el precio del juguete. Si hay que dar el cambio, debajo aparece el dinero que entregó el cliente.', 'Mantén el dedo un momento sobre una moneda y pasará a la bandeja. Sin cámara basta con tocar. Para quitar una moneda, ve a ella en la bandeja.', 'Cuando la cantidad sea correcta, ve al botón verde. El cliente recoge su juguete y se va contento.'],
       tips: ['Si no era correcto, mira la flecha: hacia arriba falta dinero, hacia abajo sobra.', 'Puedes hallar el cambio contando desde el precio: de 7 a 10 van 3.', 'Si usas el menor número de monedas posible, ganas un punto más.', 'Con dos jugadores, uno es el cliente y elige un juguete, y el otro está en la caja. Después cambiáis.'],
+    },
+    treasure: {
+      name: 'El tesoro de las coordenadas', how: 'Encuentra el punto en la cuadrícula y desentierra el tesoro',
+      about: 'Hay tesoros bajo la arena y el robot te dice dónde con dos números. El número rojo indica cuánto ir a la izquierda o a la derecha y el azul cuánto subir o bajar. Encuentra el punto en la cuadrícula y cava. En los últimos tesoros también tienes que seguir unas flechas desde el punto.',
+      steps: ['Elige la versión: isla de arena, cuatro cuadrantes con números negativos o dos jugadores.', 'Mira la pista. Primero muévete hacia un lado según el número rojo y luego sube o baja según el azul.', 'Mantén el dedo un momento sobre el punto para cavar allí. Sin cámara basta con tocar.', 'Si la pista también tiene flechas, busca primero el punto, avanza los pasos que indican y cava allí.'],
+      tips: ['Si cavas en el lugar equivocado, verás sus números. Compáralos con la pista.', 'El orden importa: (3, 1) y (1, 3) no son el mismo lugar.', 'Con dos jugadores el tesoro está oculto. El número donde has cavado dice a cuántos pasos está.', 'Un tesoro encontrado a la primera da tres puntos.'],
     },
     simon: {
       name: 'Memoria de colores', how: 'Repite los colores en el mismo orden',

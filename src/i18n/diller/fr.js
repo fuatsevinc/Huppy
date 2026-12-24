@@ -90,6 +90,7 @@ export default {
       puppet: 'Touche la main qui fait l’animal de la carte, puis mène l’animal à son repas',
       route: 'Touche les flèches pour préparer le chemin, puis le bouton vert pour envoyer le robot vers l’étoile',
       cashier: 'Touche les pièces pour mettre la somme sur le plateau, puis donne-la avec le bouton vert',
+      treasure: 'Touche le point de l’indice : le premier nombre va à gauche ou à droite, le second en haut ou en bas',
       simon: 'Touche les couleurs dans le même ordre',
       rps: 'Touche pierre, feuille ou ciseaux',
       beat: 'Touche l’anneau quand la boule arrive',
@@ -127,6 +128,7 @@ export default {
     compass: ['N', 'E', 'S', 'O'],
     alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
     versions: {
+      treasure: { kolay: 'Île de sable : dès 8 ans', zor: 'Quatre quadrants : dès 11 ans', iki: 'Deux joueurs : trésor caché' },
       cashier: { kolay: 'Compte juste : dès 6 ans', zor: 'Rendre la monnaie : dès 8 ans', iki: 'Deux joueurs' },
       route: { kolay: 'Quatre directions : dès 6 ans', zor: 'Virages : dès 8 ans', iki: 'Deux joueurs' },
       puppet: { kolay: 'Ombres faciles : dès 4 ans', usta: 'Maître des ombres : dès 6 ans', dizi: 'Suite d’ombres : dès 7 ans' },
@@ -507,6 +509,12 @@ export default {
       about: 'Des animaux viennent au magasin et c’est toi qui tiens la caisse. Regarde le prix sur le ticket, mets les pièces sur le plateau et donne-les avec le bouton vert. Dans la version des plus grands, le client donne trop et tu calcules la monnaie à rendre. L’argent du jeu n’est pas de la vraie monnaie, il ne montre que des nombres.',
       steps: ['Choisis la version : compte juste, rendre la monnaie ou deux joueurs.', 'Regarde le ticket. Le prix du jouet est en haut. Quand il faut rendre la monnaie, l’argent donné par le client est en dessous.', 'Garde le doigt un instant sur une pièce et elle passe sur le plateau. Sans caméra, il suffit de toucher. Pour reprendre une pièce, va dessus sur le plateau.', 'Quand la somme est bonne, va sur le bouton vert. Le client prend son jouet et repart tout content.'],
       tips: ['Si ce n’est pas bon, regarde la flèche : vers le haut, il faut plus d’argent, vers le bas, moins.', 'Pour trouver la monnaie, compte à partir du prix : de 7 à 10, il y a 3.', 'Avec le moins de pièces possible, tu gagnes un point de plus.', 'À deux, l’un est le client et choisit un jouet, l’autre tient la caisse. Puis vous échangez.'],
+    },
+    treasure: {
+      name: 'Le trésor des coordonnées', how: 'Trouve le point sur la grille et déterre le trésor',
+      about: 'Des trésors sont cachés sous le sable et le robot t’indique où avec deux nombres. Le nombre rouge dit de combien aller à gauche ou à droite, le bleu de combien monter ou descendre. Trouve le point sur la grille et creuse. Pour les derniers trésors, il faut aussi suivre des flèches à partir du point.',
+      steps: ['Choisis la version : île de sable, quatre quadrants avec des nombres négatifs ou deux joueurs.', 'Regarde l’indice. Va d’abord sur le côté selon le nombre rouge, puis monte ou descends selon le nombre bleu.', 'Garde le doigt un instant sur le point pour y creuser. Sans caméra, il suffit de toucher.', 'Si l’indice contient aussi des flèches, trouve d’abord le point, avance du nombre de pas indiqué, puis creuse.'],
+      tips: ['Si tu creuses au mauvais endroit, ses nombres s’affichent. Compare-les avec l’indice.', 'L’ordre compte : (3, 1) et (1, 3) ne sont pas au même endroit.', 'À deux, le trésor est caché. Le nombre affiché là où tu as creusé dit à combien de pas il se trouve.', 'Un trésor trouvé du premier coup rapporte trois points.'],
     },
     simon: {
       name: 'Mémoire des couleurs', how: 'Répète les couleurs dans le même ordre',

@@ -90,6 +90,7 @@ export default {
       puppet: 'Toque na mão que forma o animal do cartão e depois leve o animal até a comida',
       route: 'Toque nas setas para montar o caminho e depois no botão verde para enviar o robô até a estrela',
       cashier: 'Toque nas moedas para colocar o valor na bandeja e entregue com o botão verde',
+      treasure: 'Toque no ponto da pista: o primeiro número vai para a esquerda ou direita, o segundo para cima ou para baixo',
       simon: 'Toque nas cores na mesma ordem',
       rps: 'Toque em pedra, papel ou tesoura',
       beat: 'Toque no anel quando a bola chegar',
@@ -127,6 +128,7 @@ export default {
     compass: ['N', 'L', 'S', 'O'],
     alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
     versions: {
+      treasure: { kolay: 'Ilha de areia: a partir de 8', zor: 'Quatro quadrantes: a partir de 11', iki: 'Dois jogadores: tesouro escondido' },
       cashier: { kolay: 'Valor exato: a partir de 6', zor: 'Dar o troco: a partir de 8', iki: 'Dois jogadores' },
       route: { kolay: 'Quatro direções: a partir de 6', zor: 'Curvas: a partir de 8', iki: 'Dois jogadores' },
       puppet: { kolay: 'Sombras fáceis: a partir de 4', usta: 'Mestre das sombras: a partir de 6', dizi: 'Sequência de sombras: a partir de 7' },
@@ -507,6 +509,12 @@ export default {
       about: 'Clientes animais chegam à loja e quem está no caixa é você. Veja o preço no recibo, coloque as moedas na bandeja e entregue com o botão verde. Na versão para os maiores, o cliente paga a mais e você calcula o troco. O dinheiro do jogo não é dinheiro de verdade, ele só mostra números.',
       steps: ['Escolha a versão: valor exato, dar o troco ou dois jogadores.', 'Olhe o recibo. Em cima está o preço do brinquedo. Na hora do troco, embaixo aparece o dinheiro que o cliente deu.', 'Segure o dedo um instante sobre uma moeda e ela vai para a bandeja. Sem câmera, basta tocar. Para tirar uma moeda, vá até ela na bandeja.', 'Quando o valor estiver certo, vá até o botão verde. O cliente pega o brinquedo e sai feliz.'],
       tips: ['Se não deu certo, olhe a seta: para cima é mais dinheiro, para baixo é menos.', 'Dá para achar o troco contando a partir do preço: de 7 até 10 são 3.', 'Usando o menor número de moedas possível, você ganha um ponto a mais.', 'Com dois jogadores, um é o cliente e escolhe um brinquedo, o outro fica no caixa. Depois vocês trocam.'],
+    },
+    treasure: {
+      name: 'O tesouro das coordenadas', how: 'Ache o ponto na grade e desenterre o tesouro',
+      about: 'Há tesouros debaixo da areia e o robô diz onde com dois números. O número vermelho mostra quanto ir para a esquerda ou para a direita, e o azul quanto subir ou descer. Ache o ponto na grade e cave. Nos últimos tesouros você também segue setas a partir do ponto.',
+      steps: ['Escolha a versão: ilha de areia, quatro quadrantes com números negativos ou dois jogadores.', 'Olhe a pista. Primeiro ande para o lado conforme o número vermelho, depois suba ou desça conforme o azul.', 'Segure o dedo um instante sobre o ponto para cavar ali. Sem câmera, basta tocar.', 'Se a pista também tiver setas, ache primeiro o ponto, ande os passos indicados e cave ali.'],
+      tips: ['Se você cavar no lugar errado, os números dele aparecem. Compare com a pista.', 'A ordem importa: (3, 1) e (1, 3) não são o mesmo lugar.', 'Com dois jogadores, o tesouro fica escondido. O número onde você cavou diz a quantos passos ele está.', 'Um tesouro achado na primeira tentativa vale três pontos.'],
     },
     simon: {
       name: 'Memória das cores', how: 'Repita as cores na mesma ordem',

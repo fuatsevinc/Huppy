@@ -90,6 +90,7 @@ export default {
       puppet: 'Tippe auf die Hand für das Tier auf der Karte und führ das Tier dann zu seinem Futter',
       route: 'Tippe auf die Pfeile, leg den Weg und drück den grünen Knopf: Der Roboter läuft zum Stern',
       cashier: 'Tippe auf die Münzen, leg den Betrag auf das Tablett und gib ihn mit dem grünen Knopf weiter',
+      treasure: 'Tippe auf den Punkt aus dem Hinweis: Die erste Zahl geht nach links oder rechts, die zweite nach oben oder unten',
       simon: 'Tippe die Farben in derselben Reihenfolge an',
       rps: 'Tippe auf Stein, Papier oder Schere',
       beat: 'Tippe auf den Ring, wenn die Kugel ankommt',
@@ -127,6 +128,7 @@ export default {
     compass: ['N', 'O', 'S', 'W'],
     alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZÄÖÜ',
     versions: {
+      treasure: { kolay: 'Sandinsel: ab 8 Jahren', zor: 'Vier Quadranten: ab 11 Jahren', iki: 'Zu zweit: versteckter Schatz' },
       cashier: { kolay: 'Passend zahlen: ab 6 Jahren', zor: 'Wechselgeld: ab 8 Jahren', iki: 'Zu zweit' },
       route: { kolay: 'Vier Richtungen: ab 6 Jahren', zor: 'Drehungen: ab 8 Jahren', iki: 'Zu zweit' },
       puppet: { kolay: 'Leichte Schatten: ab 4 Jahren', usta: 'Schattenmeister: ab 6 Jahren', dizi: 'Schattenfolge: ab 7 Jahren' },
@@ -507,6 +509,12 @@ export default {
       about: 'Tiere kommen in deinen Kaufladen und du stehst an der Kasse. Schau auf den Preis auf dem Bon, leg die Münzen auf das Tablett und gib sie mit dem grünen Knopf weiter. In der Variante für Größere zahlt der Kunde zu viel und du rechnest das Wechselgeld aus. Das Geld im Spiel ist kein echtes Geld, es zeigt nur Zahlen.',
       steps: ['Wähle die Variante: passend zahlen, Wechselgeld oder zu zweit.', 'Schau auf den Bon. Oben steht der Preis des Spielzeugs, beim Wechselgeld darunter das Geld, das der Kunde gegeben hat.', 'Halte den Finger kurz über eine Münze, dann wandert sie auf das Tablett. Ohne Kamera genügt ein Tippen. Willst du eine Münze zurücknehmen, geh auf dem Tablett zu ihr.', 'Stimmt der Betrag, geh zum grünen Knopf. Der Kunde nimmt sein Spielzeug und zieht fröhlich weiter.'],
       tips: ['Hat es nicht gepasst, hilft der Pfeil: nach oben heißt mehr Geld, nach unten weniger.', 'Das Wechselgeld findest du, wenn du vom Preis aus weiterzählst: Von 7 bis 10 sind es 3.', 'Mit möglichst wenigen Münzen bekommst du einen Punkt extra.', 'Zu zweit ist einer Kunde und sucht ein Spielzeug aus, der andere sitzt an der Kasse. Danach tauscht ihr.'],
+    },
+    treasure: {
+      name: 'Koordinatenschatz', how: 'Finde den Punkt im Gitter und grab den Schatz aus',
+      about: 'Unter dem Sand liegen Schätze und der Roboter verrät dir mit zwei Zahlen, wo. Die rote Zahl zeigt, wie weit es nach links oder rechts geht, die blaue, wie weit nach oben oder unten. Such den Punkt im Gitter und grab. Bei den letzten Schätzen gehst du vom Punkt aus noch den Pfeilen nach.',
+      steps: ['Wähle die Variante: Sandinsel, vier Quadranten mit negativen Zahlen oder zu zweit.', 'Schau auf den Hinweis. Geh zuerst um die rote Zahl zur Seite, dann um die blaue nach oben oder unten.', 'Halte den Finger kurz über den Punkt, dann wird dort gegraben. Ohne Kamera genügt ein Tippen.', 'Stehen im Hinweis auch Pfeile, such zuerst den Punkt, geh dann so viele Schritte wie angegeben und grab dort.'],
+      tips: ['Gräbst du an der falschen Stelle, siehst du die Zahlen dieser Stelle. Vergleiche sie mit dem Hinweis.', 'Die Reihenfolge ist wichtig: (3, 1) und (1, 3) sind nicht dieselbe Stelle.', 'Zu zweit ist der Schatz versteckt. Die Zahl an deiner Grabstelle sagt, wie viele Schritte es noch bis dorthin sind.', 'Ein Schatz beim ersten Versuch bringt drei Punkte.'],
     },
     simon: {
       name: 'Farben merken', how: 'Wiederhol die Farben in der gleichen Reihenfolge',

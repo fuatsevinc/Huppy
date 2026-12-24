@@ -75,6 +75,8 @@ const text = (t, size, z, color = '#fff', line = '#1c1430') => { const m = new T
 
 // ad: [kuran işlev, çizim ayarı]
 // Harf küpü: ön, sağ ve üst yüzünde aynı harf. z ekseninde öne bakar, boyu 72.
+// Hazine haritası.
+export const chart = () => { const m = mat('#fff', { map: texture(512, 448, (q, w, h) => { q.fillStyle = '#f8d992'; q.fillRect(0, 0, w, h); q.strokeStyle = '#b9772a90'; q.lineWidth = 6; for (let i = 1; i < 6; i++) { q.beginPath(); q.moveTo(40 + i * 78, 30); q.lineTo(40 + i * 78, 400); q.moveTo(40, 400 - i * 70); q.lineTo(480, 400 - i * 70); q.stroke(); } q.lineCap = 'round'; q.lineWidth = 16; q.strokeStyle = '#e3264a'; q.beginPath(); q.moveTo(40, 400); q.lineTo(490, 400); q.stroke(); q.strokeStyle = '#1766e0'; q.beginPath(); q.moveTo(40, 400); q.lineTo(40, 28); q.stroke(); q.setLineDash([2, 28]); q.strokeStyle = '#5b3416'; q.beginPath(); q.moveTo(40, 400); q.lineTo(196, 400); q.lineTo(196, 190); q.stroke(); q.setLineDash([]); q.strokeStyle = '#e3264a'; q.lineWidth = 26; q.beginPath(); q.moveTo(160, 154); q.lineTo(232, 226); q.moveTo(232, 154); q.lineTo(160, 226); q.stroke(); }), roughness: .6 }); const b = box(152, 134, 10, 8, mat('#e0ab55', { roughness: .6 })), Z = new THREE.Box3().setFromObject(b).max.z + .5; return G(b, at(new THREE.Mesh(new THREE.PlaneGeometry(142, 124), m), 0, 0, Z)); };
 // Oyunun parası: önü oyundaki çizimin aynısı.
 export const money3 = v => { const face = new THREE.Mesh(new THREE.CircleGeometry(72, 72), mat('#fff', { map: texture(512, 512, q => coin(q, 256, 256, 262 / { 1: .8, 2: .88, 5: .95, 10: 1 }[v], v)), roughness: .3, clearcoat: 1 })), d = new THREE.Mesh(new THREE.CylinderGeometry(76, 76, 18, 72), mat({ 1: '#a85a28', 2: '#8d95ad', 5: '#c98a00', 10: '#1e7bff' }[v], { roughness: .3, clearcoat: 1 })); d.rotation.x = Math.PI / 2; return G(d, at(face, 0, 0, 9.6)); };
 // Yazar kasa: gövde, eğik tuş takımı, ekran ve çekmece.
@@ -120,6 +122,8 @@ export const PROPS = {
   hazine: [() => at(G(at(G(SEA_ART['s-sandık']()), -4, 14, 0, 0, 0, 0, .92), at(G(ANIMALS.balık()), 40, 52, 60, 0, 0, -.12, .42)), 0, 0)],
   // Ördek ve arkasındaki gölgesi.
   gölge: [() => G(at(G(PROPS.ördek[0]()), -16, 16, 40, 0, 0, 0, .8), at(dark(G(PROPS.ördek[0]())), 14, -14, -60, 0, 0, 0, .84))],
+  // Hazine haritası: ızgara, kesik yol ve çarpı.
+  harita: [() => G(at(chart(), 0, 0, 0, -.12, -.22, -.06), at(G(PROPS['s-sandık'][0]()), 42, 44, 40, 0, -.2, 0, .5))],
   // Yazar kasa ve önünde iki para.
   kasa: [() => G(at(register('#ff5a4f'), 0, -8, 0, .12, -.4, 0, .98), at(money3(5), -44, 58, 62, .1, .2, 0, .42), at(money3(10), 34, 66, 70, .1, -.2, 0, .36))],
   // Üç ok küpü.
