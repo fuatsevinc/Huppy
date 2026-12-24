@@ -2396,3 +2396,11 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - GitHub testi birleştirmeden önce yeşildi. PR 127 ile birleşimi yerelde denendi: 613 kural testi ve derleme geçti. Kırk sorunun cevaplarına bakıldı. Gerçek telefonda denenmedi, kapağı geçici.
 - **Rapor:** Bilgi düellosu yayında: soruyu rakibinden önce bilen oyuncunun roketi gezegene doğru ilerliyor.
+
+### 2026-12-24 | Claude (gezegen konuşması) | HUP-199 | Başladı | Gezegenleri elle çevir ve yakınlaştır | `claude/project-thread-ujpqo0`
+
+> Bu oyunda el ile 3 boyutlu gezegeni çevirebilmek ve yaklaşma uzaklaşma olmalı diğer oyunlardada olmalı
+
+- Fuat bunu Güneş sistemi oyunundan çektiği bir videoyla yazdı. "Diğer oyunlar" sözünü, üç boyutlu resmi olan ve buna uyan oyunlar diye okuyoruz.
+- Plan: her oyunun açabileceği ortak bir "yakından bak" ekranı. Nesne büyür, elle ya da parmakla çevrilir, yaklaşır ve uzaklaşır. Önce Güneş sistemi, sonra hayvanlar, dinozorlar ve benzerleri.
+- Dosyalar: yeni `src/engine/closeup.js` ve `closeup3d.js`, `src/engine/solar.js`, `touch.js`, `player.js`, `games.js`, `tools/art/kit.js`, dil dosyaları, testler.
