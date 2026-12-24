@@ -18,6 +18,8 @@ import { drawFront } from '../src/engine/hand.js';
 import { apart, newCount } from '../src/engine/count.js';
 import { jellyAt, makeThrow, path, RULES as BEAM, THROWS } from '../src/engine/beam.js';
 import { flow, wrong } from '../src/engine/circuit.js';
+import { alike, NAMES as ONSET, newSounds, PICS as SOUND_PICS, RULES as SOUND_RULES } from '../src/engine/onset.js';
+import { voiceFor } from '../src/engine/speak.js';
 import { newForecast, RULES as CLOSET, SKIES, SKY_KEYS } from '../src/engine/weather.js';
 import { KINDS as LIFE_KINDS, LIVES, newGarden, RULES as GARDEN } from '../src/engine/grow.js';
 import { apart as apartOnMap, CITIES, GAP as MAP_GAP, newAtlas, RULES as ATLAS, spotOf, VIEWS } from '../src/engine/atlas.js';
@@ -2100,4 +2102,39 @@ test('hava nasıl: kamerada giysi yüzü izler, geçen ve kaybolan el seçmez, y
 
 test('hava nasıl: her ekranda seçenekler ayrı durur, yazının altında ve düğmelerin üstünde kalır', () => {
   for (const mode in CLOSET) for (const [W, H] of [[1280, 720], [1280, 640], [1280, 590], [960, 720], [640, 1280], [720, 1280], [640, 960], [720, 960]]) { const g = new Game('weather', W, H, null, { touch: true, mode }); g.weatherDeal(); const P = g.weatherPlace(), S = g.weatherSpots(), m = `${mode} ${W}x${H}`; assert.ok(P.r > g.U * .07, `${m} ${P.r}`); S.forEach((a, i) => { assert.ok(a.x - a.r > 0 && a.x + a.r < W, m); assert.ok(a.y - a.r > P.text.y + P.text.z * .55, `${m} yazı`); assert.ok(a.y + a.r < H * .89, `${m} alt`); S.slice(i + 1).forEach(b => { const d = Math.hypot(a.x - b.x, a.y - b.y); assert.ok(d > a.r * 2.05, `${m} çakışma`); if (W === 1280) assert.ok(d >= 95, m); }); }); }
+});
+
+// --- İlk ses ---
+const listener = (mode, W = 1280, H = 720) => { const g = new Game('onset', W, H, null, { touch: true, mode }), t = new Touch(), step = (n = 1) => { for (let i = 0; i < n && !g.over; i++) g.update(1 / 60, t.hands(g, 1 / 60)); }; g.wait = 0; step(60); return { g, t, step }; };
+const hearPick = (s, ok) => { const b = s.g.onsetSpots().find(b => b.o?.ok === ok); tap(s, b.x, b.y); s.step(2); return b; };
+
+test('ilk ses: on dilde kelimeler resimlerle eşleşir ve sorular kurallara uyar', async () => {
+  const { existsSync } = await import('node:fs'); for (const k of GAMES.find(g => g.id === 'onset').art) assert.ok(existsSync(new URL(`../public/sprites/${k}.webp`, import.meta.url)), k);
+  for (const l of ['tr', 'de', 'en', 'fr', 'es', 'it', 'nl', 'pt', 'vi', 'ja']) {
+    assert.ok(ONSET[l].length >= 38 && ONSET[l].every(o => SOUND_PICS.includes(o.pic) && o.word && o.key), l); assert.equal(new Set(ONSET[l].map(o => o.word)).size, ONSET[l].length, l);
+    for (const mode in SOUND_RULES) for (let i = 0; i < 40; i++) { const list = newSounds(mode, l), R = SOUND_RULES[mode]; assert.equal(list.length, 8); assert.equal(new Set(list.map(q => q.card.pic)).size, 8, `${l} ${mode} kart`); list.forEach((q, j) => { if (j) assert.notEqual(q.key, list[j - 1].key); const yes = q.opts.filter(o => o.ok); assert.equal(q.opts.length, R.n); assert.ok(yes.length >= R.yes[0] && yes.length <= R.yes[1]); assert.equal(new Set([q.card, ...q.opts].map(o => o.pic)).size, R.n + 1); for (const o of q.opts) assert.ok(o.ok ? o.key === q.key : !alike(o.key, q.key, l), `${l} ${q.card.word} ${o.word}`); }); }
+    const find = o => o?.onsetWords ? o : o && typeof o === 'object' ? Object.values(o).map(find).find(Boolean) : null, w = find({ ...(await import(`../src/i18n/diller/${l}.js`)) }).onsetWords; assert.equal(w.length, 4, l); assert.ok(w[1].includes('{n}') && w[2].includes('{x}') && w[3].includes('{x}'), l);
+  }
+  assert.ok(alike('k', 'g', 'tr') && alike('s', 'sch', 'de') && alike('か', 'が', 'ja') && alike('ch', 'tr', 'vi') && !alike('a', 'k', 'tr'));
+});
+
+test('ilk ses: yalnızca cihazda duran ses kullanılır', () => {
+  const v = (lang, localService) => ({ lang, localService }); assert.equal(voiceFor('tr', [v('tr-TR', false), v('en-US', true)]), null); assert.equal(voiceFor('tr', [v('tr-TR', false), v('tr_TR', true)]).lang, 'tr_TR'); assert.equal(voiceFor('en', [v('en-GB', true), v('en-US', true)]).lang, 'en-US'); assert.equal(voiceFor('pt', []), null);
+});
+
+test('ilk ses: yanlışsız oynayan tam puan alır', () => {
+  for (const mode in SOUND_RULES) for (const [W, H] of [[1280, 720], [640, 1280], [720, 960]]) { const s = listener(mode, W, H), { g } = s; let n = 0; while (!g.over && n++ < 900) { if (g.onsetSpots().length && g.onset_.t > .5) { hearPick(s, true); assert.equal(g.onset_.wrong, 0); } else s.step(10); } assert.ok(g.over, mode); assert.equal(g.score, 24, mode); }
+});
+
+test('ilk ses: yanlış resim yıldız düşürür, iki yanlıştan sonra ipucu çıkar', () => {
+  const s = listener('usta'), { g } = s, Q = g.onset_; hearPick(s, false); assert.equal(Q.wrong, 1); assert.equal(g.onsetHint(), -1); assert.equal(g.onsetSpots().length, 5); hearPick(s, false); assert.ok(Q.opts[g.onsetHint()].ok); assert.equal(g.onsetStars(), 1); const left = g.onsetLeft(); hearPick(s, true); assert.equal(g.onsetLeft(), left - 1); tap(s, 640, 20); s.step(3); assert.equal(Q.wrong, 2);
+});
+
+test('ilk ses: kamerada geçen ve kaybolan el seçmez, duran el bir kez seçer', () => {
+  const g = new Game('onset', 1280, 720, null, { mode: 'usta' }), h = { hs: 90, l: [] }, pose = p => { h.l = Array.from({ length: 21 }, (_, i) => ({ x: p.x, y: p.y + (i === 0 ? 90 : 0) })); }, go = n => { for (let i = 0; i < n; i++) g.update(1 / 60, [h]); }; pose({ x: 640, y: 20 }); g.wait = 0; go(60); const Q = g.onset_, P = g.onsetPlace(), picked = () => Q.opts.filter(o => o.at).length;
+  for (let i = 0; i < 6; i++) { pose(P.at(i)); go(9); } assert.equal(picked(), 0); pose({ x: 640, y: 20 }); go(40); h.lost = true; pose(P.at(1)); go(60); assert.equal(picked(), 0); h.lost = false; go(120); assert.equal(picked(), 1); assert.ok(Q.opts[1].at); assert.equal(g.turned(390, 844).onset_, Q);
+});
+
+test('ilk ses: her ekranda kart ve resimler ayrı durur, yazının altında ve düğmelerin üstünde kalır', () => {
+  for (const mode in SOUND_RULES) for (const [W, H] of [[1280, 720], [1280, 640], [1280, 590], [960, 720], [640, 1280], [720, 1280], [640, 960], [720, 960]]) { const g = new Game('onset', W, H, null, { touch: true, mode }); g.onsetDeal(); g.onset_.voice = true; const P = g.onsetPlace(), S = g.onsetSpots(), m = `${mode} ${W}x${H}`; assert.equal(S.length, SOUND_RULES[mode].n + 1); assert.ok(P.r > g.U * .08, `${m} ${P.r}`); assert.ok(P.card.y - P.card.r > P.text.y + P.text.z * .55, `${m} yazı`); S.forEach((a, i) => { assert.ok(a.x - a.r > 0 && a.x + a.r < W, m); assert.ok(a.y + a.r < H * .89, `${m} alt`); S.slice(i + 1).forEach(b => { assert.ok(Math.max(Math.abs(a.x - b.x), Math.abs(a.y - b.y)) > a.r + b.r, `${m} çakışma`); if (W === 1280) assert.ok(Math.hypot(a.x - b.x, a.y - b.y) >= 95, m); }); }); }
 });

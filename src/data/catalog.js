@@ -48,6 +48,7 @@ import '../engine/solar.js';
 import '../engine/atlas.js';
 import '../engine/grow.js';
 import '../engine/weather.js';
+import '../engine/onset.js';
 import '../engine/brick.js';
 import '../engine/sling.js';
 import '../engine/sketch.js';
@@ -98,6 +99,7 @@ const CONTENT = {
   row: { slug: 'uclu-sira', category: 'zihin', color: '#c2410c' },
   hockey: { slug: 'hava-hokeyi', category: 'hizli', color: '#0b5fa5' },
   color: { slug: 'boyama-kitabi', category: 'zihin', color: '#b4236f' },
+  onset: { slug: 'ilk-ses', category: 'zihin', color: '#ff7a59' },
   weather: { slug: 'hava-nasil', category: 'zihin', color: '#3f8fd8' },
   grow: { slug: 'tohumdan-cicege', category: 'zihin', color: '#3fa34a' },
   atlas: { slug: 'haritada-bul', category: 'zihin', color: '#2a86d8' },
