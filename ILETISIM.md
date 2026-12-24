@@ -2431,3 +2431,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Videonun sesi dinlenemedi, yazılı mesaja göre ilerleniyor.
 - Plan: maskot kamerada oyuncunun yanında durur; kaş, göz, ağız ve baş hareketini taklit eder, bazı mimikler ona numara yaptırır. Aile yan yana gelince herkesin kendi maskotu olur. Serbest sürüm, taklit sürümü ve "sakın gülme" sürümü. Kamerasız da oynanır. Yüz noktaları cihazdan çıkmaz.
 - Dosyalar: yeni `src/engine/mimic.js`, `robotface.js`, `robot3d.js`; `vision.js`, `player.js`, `games.js`, `touch.js`, dil dosyaları, katalog, test ve kart listeleri. HUP-200 (Maske atölyesi) ayrı bir oyundur, onun dosyalarına dokunulmaz.
+
+### 2026-12-24 | Claude (site) | HUP-200 | Canlı dala alındı (a0cb76e) | Maske atölyesi | PR 130
+
+- GitHub testi ve deneme yayını birleştirmeden önce yeşildi. Yüz takibi cihazda çalışıyor, dışarıya yeni istek yok. Gerçek telefonda denenmedi, kapağı geçici.
+- **Rapor:** Maske atölyesi yayında: çocuk seçtiği kulağı, burnu ve şapkayı kamerada kendi yüzünde görüyor.
