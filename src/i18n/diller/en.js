@@ -92,6 +92,7 @@ export default {
       cashier: 'Tap the coins to put the amount on the tray, then press the green button to hand it over',
       treasure: 'Tap the point in the clue: the first number goes left or right, the second up or down',
       tug: 'Tap the card with the answer before your rival does',
+      prism: 'Tap the mirrors to turn them and guide the light to the crystal',
       simon: 'Tap the colors in the same order',
       rps: 'Tap rock, paper or scissors',
       beat: 'Tap the ring when the ball reaches it',
@@ -129,6 +130,7 @@ export default {
     compass: ['N', 'E', 'S', 'W'],
     alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
     versions: {
+      prism: { kolay: 'One light: 7 and up', zor: 'Split light: 10 and up', iki: 'Two lights: together' },
       tug: { kolay: 'Easy tables: 7 and up', zor: 'Hard tables: 9 and up', iki: 'Two players' },
       treasure: { kolay: 'Sand island: 8 and up', zor: 'Four quadrants: 11 and up', iki: 'Two players: hidden treasure' },
       cashier: { kolay: 'Exact money: 6 and up', zor: 'Giving change: 8 and up', iki: 'Two players' },
@@ -523,6 +525,12 @@ export default {
       about: 'This is a tug of war, but the strength is in your head. Find the answer to the multiplication before your rival and the rope moves towards you. Pull it four steps to win the round and the other side lands in the mud. Play against the robot or a friend.',
       steps: ['Choose a version: easy tables, hard tables or two players.', 'Look at the multiplication at the top and work out the answer.', 'Hold your finger over the right card for a moment. Without a camera, just tap.', 'There are three rounds. With two players, the cards on the left belong to one player and those on the right to the other.'],
       tips: ['A wrong card makes you wait for a moment, so do not rush.', 'A question you missed comes back a little later.', 'The robot makes mistakes too, and then a question mark appears above it.', 'Two players can also use the keyboard: 1, 2, 3 for the left player and 4, 5, 6 for the right.'],
+    },
+    prism: {
+      name: 'Light and Mirrors', how: 'Turn the mirrors and bring the light to the crystal',
+      about: 'A lamp is shining in the dark cave. Light travels straight and turns when it hits a mirror. Turn the mirrors the right way and the light reaches the crystal and makes it glow. The fewer turns you need, the more stars you keep.',
+      steps: ['Choose a version: one light, split light, or two lights to solve together.', 'Follow the light from the lamp with your eyes: which mirror does it hit, and where does it go from there?', 'Hold your finger over a mirror for a moment and it turns. Without a camera, just tap.', 'When all the crystals glow, the map is done. There are eight maps.'],
+      tips: ['A rock stops the light, so you have to go around it.', 'The pink glass mirror splits the light: some goes straight on and some turns.', 'With two lights, every crystal wants its own colour. One of you follows yellow, the other blue.', 'If you get stuck, wait a little and a mirror you need to turn starts to glow.'],
     },
     simon: {
       name: 'Colour memory', how: 'Repeat the colours in the same order',

@@ -17,6 +17,7 @@ import { drawFront } from '../src/engine/hand.js';
 import { apart, newCount } from '../src/engine/count.js';
 import { jellyAt, makeThrow, path, RULES as BEAM, THROWS } from '../src/engine/beam.js';
 import { flow, wrong } from '../src/engine/circuit.js';
+import { RULES as MIRRORS, answers as mirrorAnswers, bounce, nearest, newLevel as newCave, solved as lightsUp, trace as traceLight } from '../src/engine/prism.js';
 import { RULES as TABLES, newCards, newTask } from '../src/engine/tug.js';
 import { RULES as SANDS, newClues, points, steps } from '../src/engine/treasure.js';
 import { RULES as TILLS, fewest as fewCoins } from '../src/engine/cashier.js';
@@ -1721,4 +1722,35 @@ test('çarpım düellosu: soru, halat ve kartlar ekrana sığar, birbirine binme
   for (const mode in TABLES) for (const [W, H] of [[1280, 720], [1280, 640], [1280, 590], [960, 720], [640, 1280], [720, 1280], [720, 960]]) {
     const g = new Game('tug', W, H, null, { touch: true, mode }), { ask: a, rope: r, cards: C } = g.tugPlace(), m = `${mode} ${W}x${H}`; assert.ok(a.y - a.h / 2 >= (W > H ? 0 : g.U * .3) && a.y + a.h / 2 < r.y - r.z * .42, `${m} soru`); assert.ok(W < H || a.x + a.w / 2 < W * .63, m); assert.ok(r.z > g.U * .16, `${m} ${r.z / g.U}`); for (const c of C) { assert.ok(c.h > g.U * .09 && c.w > g.U * .13, `${m} ${c.w / g.U} ${c.h / g.U}`); assert.ok(c.x - c.w / 2 > 0 && c.x + c.w / 2 < W && c.y - c.h / 2 > r.y + r.z * .5 && c.y + c.h / 2 < H * .89, `${m} kart`); } C.forEach((c, i) => C.forEach((d, j) => { if (j > i) assert.ok(Math.abs(c.x - d.x) >= c.w || Math.abs(c.y - d.y) >= c.h, m); }));
   }
+});
+
+// --- Işık ve ayna ---
+const mirrorer = (mode, W = 1280, H = 720) => { const g = new Game('prism', W, H, null, { touch: true, mode }), t = new Touch(), step = (n = 1) => { for (let i = 0; i < n && !g.over; i++) g.update(1 / 60, t.hands(g, 1 / 60)); }; g.wait = 0; step(2); return { g, t, step }; };
+const turnMirror = (s, i) => { const c = s.g.prismAt(s.g.prism_.level.mirrors[i]); tap(s, c.x, c.y); s.step(1); };
+
+test('ışık ve ayna: ışık düz gider, aynada döner, kayada durur, camda bölünür', () => {
+  for (const w of [0, 1]) for (let d = 0; d < 4; d++) { const b = bounce(d, w); assert.equal((b - d + 4) % 2, 1); assert.equal(bounce((b + 2) % 4, w), (d + 2) % 4); }
+  const L = { lamps: [{ x: -1, y: 2, d: 1 }], mirrors: [{ x: 3, y: 2 }], rocks: [], gems: [{ x: 3, y: 0, c: 0 }] }; assert.ok(lightsUp(L, [0])); assert.ok(!lightsUp(L, [1])); L.rocks = [{ x: 3, y: 1 }]; assert.ok(!lightsUp(L, [0])); L.rocks = []; L.gems.push({ x: 5, y: 2, c: 0 }); assert.ok(!lightsUp(L, [0])); L.mirrors[0].glass = true; assert.ok(lightsUp(L, [0])); L.gems[1].c = 1; assert.ok(!lightsUp(L, [0]));
+  const loop = { lamps: [{ x: -1, y: 1, d: 1 }], mirrors: [{ x: 1, y: 1, glass: true }, { x: 3, y: 1 }, { x: 3, y: 3 }, { x: 1, y: 3 }], rocks: [], gems: [] }; for (let i = 0; i < 16; i++) assert.ok(traceLight(loop, [0, 1, 2, 3].map(k => i >> k & 1)).segs.length < 40);
+});
+
+test('ışık ve ayna: her harita çözülür, söylenen sayıda çevirme gerekir', () => {
+  for (const mode in MIRRORS) for (const m of MIRRORS[mode].maps) for (let i = 0; i < 25; i++) { const L = newCave(m, MIRRORS[mode].lights), A = mirrorAnswers(L), all = [...L.mirrors, ...L.rocks, ...L.gems].map(o => o.x + ',' + o.y); assert.equal(new Set(all).size, all.length); assert.ok(!lightsUp(L, L.start)); assert.equal(Math.min(...A.map(a => a.filter((v, k) => v !== L.start[k]).length)), m[1]); assert.equal(L.gems.length, (MIRRORS[mode].lights || 1) + (m[3] || 0)); if (mode === 'iki') assert.equal(new Set(L.gems.map(g => g.c)).size, 2); }
+});
+
+test('ışık ve ayna: en az çevirmeyle oynayan tam puan alır', () => {
+  for (const mode in MIRRORS) for (const [W, H] of [[1280, 720], [640, 1280], [720, 960]]) { const s = mirrorer(mode, W, H), { g } = s; let n = 0; while (!g.over && n++ < 900) { const Q = g.prism_; if (Q.phase === 'plan') { const w = nearest(Q.level.answers, Q.ways); turnMirror(s, w.findIndex((v, i) => v !== Q.ways[i])); } else s.step(5); } assert.ok(g.over, mode); assert.equal(g.score, 24, mode); }
+});
+
+test('ışık ve ayna: fazla çevirme yıldız götürür, takılana ipucu gelir', () => {
+  const s = mirrorer('kolay'), { g } = s, Q = g.prism_; assert.equal(g.prismStars(), 3); assert.equal(g.prismHint(), -1); Q.flips = Q.level.par + 1; assert.equal(g.prismStars(), 2); Q.flips = Q.level.par + 3; assert.equal(g.prismStars(), 1); assert.equal(g.prismHint(), -1); Q.flips = Q.level.par + 4; const h = g.prismHint(); assert.ok(h >= 0); assert.notEqual(nearest(Q.level.answers, Q.ways)[h], Q.ways[h]); Q.flips = 0; Q.idle = 31; assert.ok(g.prismHint() >= 0);
+});
+
+test('ışık ve ayna: kamerada geçmek çevirmez, durmak bir kez çevirir; kaybolan el sayılmaz', () => {
+  const g = new Game('prism', 1280, 720, null, { mode: 'zor' }), h = { hs: 90, l: [] }, pose = p => { h.l = Array.from({ length: 21 }, () => ({ x: p.x, y: p.y })); }, go = n => { for (let i = 0; i < n; i++) g.update(1 / 60, [h]); }, away = { x: 1200, y: 700 }; pose(away); g.wait = 0; go(8); const Q = g.prism_, L = Q.level, i = L.mirrors.findIndex((_, k) => !lightsUp(L, Q.ways.map((v, j) => j === k ? 1 - v : v)));
+  for (const b of g.prismSpots()) { pose(b); go(8); } assert.equal(Q.flips, 0); pose(away); go(40); h.lost = true; pose(g.prismAt(L.mirrors[i])); go(60); assert.equal(Q.flips, 0); h.lost = false; go(40); assert.equal(Q.flips, 1); go(150); assert.equal(Q.flips, 1); assert.equal(g.turned(390, 844).prism_, Q);
+});
+
+test('ışık ve ayna: tahta ve fenerler ekrana sığar, aynalar seçilecek kadar büyük', () => {
+  for (const mode in MIRRORS) for (const [W, H] of [[1280, 720], [1280, 640], [1280, 590], [960, 720], [640, 1280], [720, 1280], [720, 960]]) { const g = new Game('prism', W, H, null, { touch: true, mode }), P = g.prismPlace(), m = `${mode} ${W}x${H}`; assert.ok(P.s > g.U * .115, `${m} ${P.s / g.U}`); assert.ok(P.x - P.s * .95 >= 0 && P.x + P.s * 6.95 <= (W > H ? W * .77 : W), m); assert.ok(P.y > (W > H ? H * .16 : P.stars.y + P.stars.r) && P.y + P.s * 5 < H * .88, `${m} ${P.y}`); }
 });

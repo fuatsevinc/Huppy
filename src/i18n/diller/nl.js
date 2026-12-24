@@ -92,6 +92,7 @@ export default {
       cashier: 'Tik op de munten om het bedrag op het bakje te leggen en geef het met de groene knop',
       treasure: 'Tik op het punt uit de aanwijzing: het eerste getal gaat naar links of rechts, het tweede omhoog of omlaag',
       tug: 'Tik eerder dan je tegenstander op de kaart met het antwoord',
+      prism: 'Tik op de spiegels om ze te draaien en breng het licht naar het kristal',
       simon: 'Tik de kleuren in dezelfde volgorde aan',
       rps: 'Tik op steen, papier of schaar',
       beat: 'Tik op de ring als de bal er is',
@@ -129,6 +130,7 @@ export default {
     compass: ['N', 'O', 'Z', 'W'],
     alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
     versions: {
+      prism: { kolay: 'Eén licht: vanaf 7', zor: 'Gesplitst licht: vanaf 10', iki: 'Twee lichten: samen' },
       tug: { kolay: 'Makkelijke tafels: vanaf 7', zor: 'Moeilijke tafels: vanaf 9', iki: 'Met z’n tweeën' },
       treasure: { kolay: 'Zandeiland: vanaf 8', zor: 'Vier kwadranten: vanaf 11', iki: 'Met z’n tweeën: verborgen schat' },
       cashier: { kolay: 'Gepast betalen: vanaf 6', zor: 'Wisselgeld: vanaf 8', iki: 'Met z’n tweeën' },
@@ -523,6 +525,12 @@ export default {
       about: 'Dit is touwtrekken, maar de kracht zit in je hoofd. Vind je het antwoord op de keersom eerder dan je tegenstander, dan komt het touw jouw kant op. Wie het vier stappen trekt, wint de ronde en de ander valt in de modder. Speel tegen de robot of tegen een vriend.',
       steps: ['Kies de versie: makkelijke tafels, moeilijke tafels of met z’n tweeën.', 'Kijk naar de keersom bovenaan en reken het antwoord uit.', 'Houd je vinger even boven de goede kaart. Zonder camera is tikken genoeg.', 'Er zijn drie rondes. Met z’n tweeën zijn de kaarten links van de een en die rechts van de ander.'],
       tips: ['Na een verkeerde kaart moet je even wachten, dus haast je niet.', 'Een som die je niet wist, komt iets later terug.', 'De robot vergist zich ook weleens, dan staat er een vraagteken boven hem.', 'Met z’n tweeën kan het ook op het toetsenbord: links 1, 2, 3 en rechts 4, 5, 6.'],
+    },
+    prism: {
+      name: 'Licht en spiegels', how: 'Draai de spiegels en breng het licht naar het kristal',
+      about: 'In de donkere grot schijnt een lamp. Licht gaat rechtdoor en buigt af als het een spiegel raakt. Draai je de spiegels goed, dan bereikt het licht het kristal en gaat dat stralen. Hoe minder je draait, hoe meer sterren je houdt.',
+      steps: ['Kies de versie: één licht, gesplitst licht of twee lichten die jullie samen sturen.', 'Volg het licht van de lamp met je ogen: welke spiegel raakt het en waar gaat het daarna heen?', 'Houd je vinger even boven een spiegel, dan draait hij. Zonder camera is tikken genoeg.', 'Stralen alle kristallen, dan is de kaart klaar. Er zijn acht kaarten.'],
+      tips: ['Een rots houdt het licht tegen, dus je moet eromheen.', 'De roze glazen spiegel splitst het licht: een deel gaat rechtdoor en een deel buigt af.', 'Bij twee lichten wil elk kristal zijn eigen kleur. De een volgt geel, de ander blauw.', 'Kom je er niet uit, wacht dan even: een spiegel die je moet draaien, gaat stralen.'],
     },
     simon: {
       name: 'Kleuren onthouden', how: 'Herhaal de kleuren in dezelfde volgorde',

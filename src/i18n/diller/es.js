@@ -92,6 +92,7 @@ export default {
       cashier: 'Toca las monedas para poner la cantidad en la bandeja y entrégala con el botón verde',
       treasure: 'Toca el punto de la pista: el primer número va a izquierda o derecha y el segundo arriba o abajo',
       tug: 'Toca la carta con el resultado antes que tu rival',
+      prism: 'Toca los espejos para girarlos y lleva la luz hasta el cristal',
       simon: 'Toca los colores en el mismo orden',
       rps: 'Toca piedra, papel o tijera',
       beat: 'Toca el aro cuando llegue la bola',
@@ -129,6 +130,7 @@ export default {
     compass: ['N', 'E', 'S', 'O'],
     alphabet: 'ABCDEFGHIJKLMNÑOPQRSTUVWXYZ',
     versions: {
+      prism: { kolay: 'Una luz: desde 7 años', zor: 'Luz dividida: desde 10 años', iki: 'Dos luces: juntos' },
       tug: { kolay: 'Tablas fáciles: desde 7 años', zor: 'Tablas difíciles: desde 9 años', iki: 'Dos jugadores' },
       treasure: { kolay: 'Isla de arena: desde 8 años', zor: 'Cuatro cuadrantes: desde 11 años', iki: 'Dos jugadores: tesoro oculto' },
       cashier: { kolay: 'Dinero justo: desde 6 años', zor: 'Dar el cambio: desde 8 años', iki: 'Dos jugadores' },
@@ -523,6 +525,12 @@ export default {
       about: 'Es el juego de tirar de la cuerda, pero la fuerza está en tu cabeza. Si encuentras el resultado antes que tu rival, la cuerda se mueve hacia ti. Quien la arrastra cuatro pasos gana la ronda y el otro cae al barro. Juega contra el robot o contra un amigo.',
       steps: ['Elige la versión: tablas fáciles, tablas difíciles o dos jugadores.', 'Mira la multiplicación de arriba y calcula el resultado.', 'Mantén el dedo un momento sobre la carta correcta. Sin cámara basta con tocar.', 'Se juegan tres rondas. Con dos jugadores, las cartas de la izquierda son de uno y las de la derecha del otro.'],
       tips: ['Si tocas una carta equivocada tienes que esperar un momento, así que no te precipites.', 'Una multiplicación que no supiste vuelve un poco después.', 'El robot también se equivoca a veces y entonces aparece un signo de interrogación sobre él.', 'Dos jugadores también pueden usar el teclado: 1, 2, 3 a la izquierda y 4, 5, 6 a la derecha.'],
+    },
+    prism: {
+      name: 'Luz y espejos', how: 'Gira los espejos y lleva la luz al cristal',
+      about: 'Una linterna brilla en la cueva oscura. La luz va recta y cambia de dirección al chocar con un espejo. Si giras bien los espejos, llega al cristal y lo hace brillar. Cuantos menos giros hagas, más estrellas conservas.',
+      steps: ['Elige la versión: una luz, luz dividida o dos luces para resolver juntos.', 'Sigue con la vista la luz de la linterna: ¿en qué espejo choca y adónde va después?', 'Mantén el dedo un momento sobre un espejo y girará. Sin cámara basta con tocar.', 'Cuando todos los cristales brillan, el mapa está resuelto. Hay ocho mapas.'],
+      tips: ['Una roca detiene la luz, así que tienes que rodearla.', 'El espejo de cristal rosa divide la luz: una parte sigue recta y otra gira.', 'Con dos luces, cada cristal quiere su propio color. Uno sigue el amarillo y el otro el azul.', 'Si te atascas, espera un poco: empezará a brillar un espejo que tienes que girar.'],
     },
     simon: {
       name: 'Memoria de colores', how: 'Repite los colores en el mismo orden',

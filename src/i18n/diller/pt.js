@@ -92,6 +92,7 @@ export default {
       cashier: 'Toque nas moedas para colocar o valor na bandeja e entregue com o botão verde',
       treasure: 'Toque no ponto da pista: o primeiro número vai para a esquerda ou direita, o segundo para cima ou para baixo',
       tug: 'Toque na carta com o resultado antes do seu rival',
+      prism: 'Toque nos espelhos para girá-los e leve a luz até o cristal',
       simon: 'Toque nas cores na mesma ordem',
       rps: 'Toque em pedra, papel ou tesoura',
       beat: 'Toque no anel quando a bola chegar',
@@ -129,6 +130,7 @@ export default {
     compass: ['N', 'L', 'S', 'O'],
     alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
     versions: {
+      prism: { kolay: 'Uma luz: a partir de 7', zor: 'Luz dividida: a partir de 10', iki: 'Duas luzes: juntos' },
       tug: { kolay: 'Tabuadas fáceis: a partir de 7', zor: 'Tabuadas difíceis: a partir de 9', iki: 'Dois jogadores' },
       treasure: { kolay: 'Ilha de areia: a partir de 8', zor: 'Quatro quadrantes: a partir de 11', iki: 'Dois jogadores: tesouro escondido' },
       cashier: { kolay: 'Valor exato: a partir de 6', zor: 'Dar o troco: a partir de 8', iki: 'Dois jogadores' },
@@ -523,6 +525,12 @@ export default {
       about: 'É um cabo de guerra, mas a força está na cabeça. Se você achar o resultado da multiplicação antes do rival, a corda vem para o seu lado. Quem puxar quatro passos ganha a rodada e o outro cai na lama. Jogue contra o robô ou contra um amigo.',
       steps: ['Escolha a versão: tabuadas fáceis, tabuadas difíceis ou dois jogadores.', 'Olhe a multiplicação em cima e calcule o resultado.', 'Segure o dedo um instante sobre a carta certa. Sem câmera, basta tocar.', 'São três rodadas. Com dois jogadores, as cartas da esquerda são de um e as da direita, do outro.'],
       tips: ['Uma carta errada faz você esperar um pouco, então não tenha pressa.', 'Uma conta que você não soube volta um pouco depois.', 'O robô também erra às vezes, e aí aparece um ponto de interrogação em cima dele.', 'Dois jogadores também podem usar o teclado: 1, 2, 3 na esquerda e 4, 5, 6 na direita.'],
+    },
+    prism: {
+      name: 'Luz e espelhos', how: 'Gire os espelhos e leve a luz até o cristal',
+      about: 'Uma lanterna brilha na caverna escura. A luz anda em linha reta e vira quando bate em um espelho. Se você girar os espelhos do jeito certo, ela chega ao cristal e faz ele brilhar. Quanto menos giros, mais estrelas você guarda.',
+      steps: ['Escolha a versão: uma luz, luz dividida ou duas luzes para resolver juntos.', 'Acompanhe com os olhos a luz da lanterna: em qual espelho ela bate e para onde vai depois?', 'Segure o dedo um instante sobre um espelho e ele gira. Sem câmera, basta tocar.', 'Quando todos os cristais brilham, o mapa está resolvido. São oito mapas.'],
+      tips: ['Uma pedra para a luz, então é preciso dar a volta nela.', 'O espelho de vidro rosa divide a luz: uma parte segue reto e outra vira.', 'Com duas luzes, cada cristal quer a sua cor. Um de vocês acompanha a amarela e o outro, a azul.', 'Se você travar, espere um pouco: um espelho que precisa girar começa a brilhar.'],
     },
     simon: {
       name: 'Memória das cores', how: 'Repita as cores na mesma ordem',

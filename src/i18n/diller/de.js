@@ -92,6 +92,7 @@ export default {
       cashier: 'Tippe auf die Münzen, leg den Betrag auf das Tablett und gib ihn mit dem grünen Knopf weiter',
       treasure: 'Tippe auf den Punkt aus dem Hinweis: Die erste Zahl geht nach links oder rechts, die zweite nach oben oder unten',
       tug: 'Tippe vor deinem Gegner auf die Karte mit dem Ergebnis',
+      prism: 'Tippe auf die Spiegel, dreh sie und lenk das Licht zum Kristall',
       simon: 'Tippe die Farben in derselben Reihenfolge an',
       rps: 'Tippe auf Stein, Papier oder Schere',
       beat: 'Tippe auf den Ring, wenn die Kugel ankommt',
@@ -129,6 +130,7 @@ export default {
     compass: ['N', 'O', 'S', 'W'],
     alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZÄÖÜ',
     versions: {
+      prism: { kolay: 'Ein Licht: ab 7 Jahren', zor: 'Geteiltes Licht: ab 10 Jahren', iki: 'Zwei Lichter: gemeinsam' },
       tug: { kolay: 'Leichte Reihen: ab 7 Jahren', zor: 'Schwere Reihen: ab 9 Jahren', iki: 'Zu zweit' },
       treasure: { kolay: 'Sandinsel: ab 8 Jahren', zor: 'Vier Quadranten: ab 11 Jahren', iki: 'Zu zweit: versteckter Schatz' },
       cashier: { kolay: 'Passend zahlen: ab 6 Jahren', zor: 'Wechselgeld: ab 8 Jahren', iki: 'Zu zweit' },
@@ -523,6 +525,12 @@ export default {
       about: 'Das ist Tauziehen, aber die Kraft steckt im Kopf. Findest du das Ergebnis vor deinem Gegner, wandert das Seil zu dir. Wer es vier Schritte weit zieht, gewinnt die Runde, und der andere landet im Matsch. Spiel gegen den Roboter oder gegen einen Freund.',
       steps: ['Wähle die Variante: leichte Reihen, schwere Reihen oder zu zweit.', 'Schau dir die Malaufgabe oben an und rechne das Ergebnis aus.', 'Halte den Finger kurz über die richtige Karte. Ohne Kamera genügt ein Tippen.', 'Gespielt werden drei Runden. Zu zweit gehören die linken Karten dem einen, die rechten dem anderen.'],
       tips: ['Nach einer falschen Karte musst du kurz warten, also nicht hetzen.', 'Eine Aufgabe, die du nicht wusstest, kommt etwas später noch einmal.', 'Auch der Roboter irrt sich manchmal, dann erscheint über ihm ein Fragezeichen.', 'Zu zweit geht es auch mit der Tastatur: links 1, 2, 3 und rechts 4, 5, 6.'],
+    },
+    prism: {
+      name: 'Licht und Spiegel', how: 'Dreh die Spiegel und bring das Licht zum Kristall',
+      about: 'In der dunklen Höhle leuchtet eine Lampe. Licht läuft geradeaus und biegt ab, wenn es auf einen Spiegel trifft. Drehst du die Spiegel richtig, erreicht es den Kristall und lässt ihn leuchten. Je seltener du drehst, desto mehr Sterne behältst du.',
+      steps: ['Wähle die Variante: ein Licht, geteiltes Licht oder zwei Lichter, die ihr gemeinsam lenkt.', 'Verfolge das Licht der Lampe mit den Augen: Auf welchen Spiegel trifft es und wohin geht es von dort?', 'Halte den Finger kurz über einen Spiegel, dann dreht er sich. Ohne Kamera genügt ein Tippen.', 'Leuchten alle Kristalle, ist die Karte geschafft. Es gibt acht Karten.'],
+      tips: ['Ein Felsen hält das Licht auf, du musst es darum herumlenken.', 'Der rosa Glasspiegel teilt das Licht: Ein Teil läuft geradeaus weiter, ein Teil biegt ab.', 'Bei zwei Lichtern will jeder Kristall seine eigene Farbe. Einer verfolgt Gelb, der andere Blau.', 'Kommst du nicht weiter, warte kurz: Ein Spiegel, den du drehen musst, beginnt zu leuchten.'],
     },
     simon: {
       name: 'Farben merken', how: 'Wiederhol die Farben in der gleichen Reihenfolge',

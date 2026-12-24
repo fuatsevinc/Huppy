@@ -39,6 +39,7 @@ import './route.js';
 import './cashier.js';
 import './treasure.js';
 import './tug.js';
+import './prism.js';
 import './brick.js';
 import './sling.js';
 import './sketch.js';

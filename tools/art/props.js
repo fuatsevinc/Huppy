@@ -75,6 +75,15 @@ const text = (t, size, z, color = '#fff', line = '#1c1430') => { const m = new T
 
 // ad: [kuran işlev, çizim ayarı]
 // Harf küpü: ön, sağ ve üst yüzünde aynı harf. z ekseninde öne bakar, boyu 72.
+// Ayaklı, köşeli ayna. Yuvarlak ve saplı olunca büyüteç sanılıyordu.
+export const looking = c => {
+  const m = mat(c, { roughness: .25, clearcoat: 1 }), sq = (w, h, r) => { const s = new THREE.Shape(); s.moveTo(-w + r, -h); s.lineTo(w - r, -h); s.quadraticCurveTo(w, -h, w, -h + r); s.lineTo(w, h - r); s.quadraticCurveTo(w, h, w - r, h); s.lineTo(-w + r, h); s.quadraticCurveTo(-w, h, -w, h - r); s.lineTo(-w, -h + r); s.quadraticCurveTo(-w, -h, -w + r, -h); return s; };
+  const back = new THREE.Mesh(new THREE.ExtrudeGeometry(sq(46, 58, 16), { depth: 8, bevelEnabled: true, bevelSize: 4, bevelThickness: 4, bevelSegments: 5 }), m), geo = new THREE.ShapeGeometry(sq(37, 49, 10), 12), p = geo.attributes.position, uv = geo.attributes.uv; for (let i = 0; i < p.count; i++) uv.setXY(i, (p.getX(i) + 37) / 74, (p.getY(i) + 49) / 98);
+  const face = new THREE.Mesh(geo, mat('#fff', { map: texture(256, 256, q => { const g = q.createLinearGradient(0, 0, 256, 256); g.addColorStop(0, '#e8f8ff'); g.addColorStop(.5, '#8fcdf0'); g.addColorStop(1, '#d9f3ff'); q.fillStyle = g; q.fillRect(0, 0, 256, 256); q.strokeStyle = '#ffffffe0'; q.lineCap = 'round'; for (const [k, w] of [[0, 26], [52, 12]]) { q.lineWidth = w; q.beginPath(); q.moveTo(40 + k, 170 + k * .5); q.lineTo(140 + k, 70 + k * .5); q.stroke(); } }), roughness: .08, clearcoat: 1 }));
+  return G(at(back, 0, -14, -8), at(face, 0, -14, 5), at(new THREE.Mesh(new THREE.CapsuleGeometry(7, 18, 10, 24), m), 0, 58, 0), at(new THREE.Mesh(new THREE.CapsuleGeometry(9, 56, 10, 24), m), 0, 74, 4, 0, 0, Math.PI / 2));
+};
+// Kristal: iki ucu sivri altıgen taş.
+export const crystal = c => { const m = mat(c, { roughness: .08, clearcoat: 1, flatShading: true, emissive: c, emissiveIntensity: .25 }); return G(at(new THREE.Mesh(new THREE.CylinderGeometry(34, 60, 30, 6), m), 0, -32, 0), at(new THREE.Mesh(new THREE.CylinderGeometry(60, 0, 84, 6), m), 0, 25, 0)); };
 // Hazine haritası.
 export const chart = () => { const m = mat('#fff', { map: texture(512, 448, (q, w, h) => { q.fillStyle = '#f8d992'; q.fillRect(0, 0, w, h); q.strokeStyle = '#b9772a90'; q.lineWidth = 6; for (let i = 1; i < 6; i++) { q.beginPath(); q.moveTo(40 + i * 78, 30); q.lineTo(40 + i * 78, 400); q.moveTo(40, 400 - i * 70); q.lineTo(480, 400 - i * 70); q.stroke(); } q.lineCap = 'round'; q.lineWidth = 16; q.strokeStyle = '#e3264a'; q.beginPath(); q.moveTo(40, 400); q.lineTo(490, 400); q.stroke(); q.strokeStyle = '#1766e0'; q.beginPath(); q.moveTo(40, 400); q.lineTo(40, 28); q.stroke(); q.setLineDash([2, 28]); q.strokeStyle = '#5b3416'; q.beginPath(); q.moveTo(40, 400); q.lineTo(196, 400); q.lineTo(196, 190); q.stroke(); q.setLineDash([]); q.strokeStyle = '#e3264a'; q.lineWidth = 26; q.beginPath(); q.moveTo(160, 154); q.lineTo(232, 226); q.moveTo(232, 154); q.lineTo(160, 226); q.stroke(); }), roughness: .6 }); const b = box(152, 134, 10, 8, mat('#e0ab55', { roughness: .6 })), Z = new THREE.Box3().setFromObject(b).max.z + .5; return G(b, at(new THREE.Mesh(new THREE.PlaneGeometry(142, 124), m), 0, 0, Z)); };
 // Oyunun parası: önü oyundaki çizimin aynısı.
@@ -122,6 +131,8 @@ export const PROPS = {
   hazine: [() => at(G(at(G(SEA_ART['s-sandık']()), -4, 14, 0, 0, 0, 0, .92), at(G(ANIMALS.balık()), 40, 52, 60, 0, 0, -.12, .42)), 0, 0)],
   // Ördek ve arkasındaki gölgesi.
   gölge: [() => G(at(G(PROPS.ördek[0]()), -16, 16, 40, 0, 0, 0, .8), at(dark(G(PROPS.ördek[0]())), 14, -14, -60, 0, 0, 0, .84))],
+  // El aynası, üstüne gelen ışık ve kristal.
+  ayna: [() => G(at(looking('#8a4dff'), -14, 4, 0, .1, -.25, -.5, .95), at(crystal('#4fd8ff'), 48, 40, 40, .1, .3, .12, .48))],
   // Çarpım küpleri.
   carpim: [() => G(letterCube('7', '#1e7bff', -40, -38, 0, .3, .98), letterCube('×', '#ffb31a', 42, -30, 8, -.25, .8), letterCube('8', '#ff3d5a', 4, 42, 30, -.1, 1.02))],
   // Hazine haritası: ızgara, kesik yol ve çarpı.

@@ -92,6 +92,7 @@ export default {
       cashier: 'Touche les pièces pour mettre la somme sur le plateau, puis donne-la avec le bouton vert',
       treasure: 'Touche le point de l’indice : le premier nombre va à gauche ou à droite, le second en haut ou en bas',
       tug: 'Touche la carte avec le résultat avant ton adversaire',
+      prism: 'Touche les miroirs pour les tourner et guider la lumière jusqu’au cristal',
       simon: 'Touche les couleurs dans le même ordre',
       rps: 'Touche pierre, feuille ou ciseaux',
       beat: 'Touche l’anneau quand la boule arrive',
@@ -129,6 +130,7 @@ export default {
     compass: ['N', 'E', 'S', 'O'],
     alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
     versions: {
+      prism: { kolay: 'Une lumière : dès 7 ans', zor: 'Lumière partagée : dès 10 ans', iki: 'Deux lumières : ensemble' },
       tug: { kolay: 'Tables faciles : dès 7 ans', zor: 'Tables difficiles : dès 9 ans', iki: 'Deux joueurs' },
       treasure: { kolay: 'Île de sable : dès 8 ans', zor: 'Quatre quadrants : dès 11 ans', iki: 'Deux joueurs : trésor caché' },
       cashier: { kolay: 'Compte juste : dès 6 ans', zor: 'Rendre la monnaie : dès 8 ans', iki: 'Deux joueurs' },
@@ -523,6 +525,12 @@ export default {
       about: 'C’est un tir à la corde, mais la force est dans ta tête. Trouve le résultat de la multiplication avant ton adversaire et la corde vient vers toi. Celui qui la tire de quatre pas gagne la manche et l’autre tombe dans la boue. Joue contre le robot ou contre un ami.',
       steps: ['Choisis la version : tables faciles, tables difficiles ou deux joueurs.', 'Regarde la multiplication en haut et cherche le résultat.', 'Garde le doigt un instant sur la bonne carte. Sans caméra, il suffit de toucher.', 'Il y a trois manches. À deux, les cartes de gauche sont à l’un et celles de droite à l’autre.'],
       tips: ['Une mauvaise carte te fait attendre un moment, alors ne te précipite pas.', 'Un calcul que tu n’as pas trouvé revient un peu plus tard.', 'Le robot se trompe aussi parfois : un point d’interrogation apparaît alors au-dessus de lui.', 'À deux, vous pouvez utiliser le clavier : 1, 2, 3 à gauche et 4, 5, 6 à droite.'],
+    },
+    prism: {
+      name: 'Lumière et miroirs', how: 'Tourne les miroirs et mène la lumière au cristal',
+      about: 'Une lampe brille dans la grotte sombre. La lumière va tout droit et tourne quand elle touche un miroir. Si tu orientes bien les miroirs, elle atteint le cristal et le fait briller. Moins tu tournes de miroirs, plus tu gardes d’étoiles.',
+      steps: ['Choisis la version : une lumière, lumière partagée ou deux lumières à guider ensemble.', 'Suis des yeux la lumière de la lampe : quel miroir touche-t-elle et où va-t-elle ensuite ?', 'Garde le doigt un instant sur un miroir et il tourne. Sans caméra, il suffit de toucher.', 'Quand tous les cristaux brillent, la carte est réussie. Il y a huit cartes.'],
+      tips: ['Un rocher arrête la lumière, il faut le contourner.', 'Le miroir en verre rose partage la lumière : une partie continue tout droit, l’autre tourne.', 'Avec deux lumières, chaque cristal veut sa couleur. L’un de vous suit le jaune, l’autre le bleu.', 'Si tu es bloqué, attends un peu : un miroir à tourner se met à briller.'],
     },
     simon: {
       name: 'Mémoire des couleurs', how: 'Répète les couleurs dans le même ordre',

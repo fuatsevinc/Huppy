@@ -92,6 +92,7 @@ export default {
       cashier: 'Chạm vào các đồng tiền để đặt đủ số tiền lên khay, rồi nhấn nút xanh lá để đưa cho khách',
       treasure: 'Chạm vào điểm trong gợi ý: số đầu là sang trái hoặc phải, số sau là lên hoặc xuống',
       tug: 'Chạm vào thẻ có kết quả trước đối thủ',
+      prism: 'Chạm vào gương để xoay và đưa ánh sáng đến viên pha lê',
       simon: 'Chạm vào các màu theo đúng thứ tự',
       rps: 'Chạm vào búa, bao hoặc kéo',
       beat: 'Chạm vào vòng tròn khi bóng rơi tới',
@@ -129,6 +130,7 @@ export default {
     compass: ['B', 'Đ', 'N', 'T'],
     alphabet: 'AĂÂBCDĐEÊGHIKLMNOÔƠPQRSTUƯVXY',
     versions: {
+      prism: { kolay: 'Một luồng sáng: từ 7 tuổi', zor: 'Ánh sáng tách đôi: từ 10 tuổi', iki: 'Hai luồng sáng: cùng chơi' },
       tug: { kolay: 'Bảng nhân dễ: từ 7 tuổi', zor: 'Bảng nhân khó: từ 9 tuổi', iki: 'Hai người' },
       treasure: { kolay: 'Đảo cát: từ 8 tuổi', zor: 'Bốn góc phần tư: từ 11 tuổi', iki: 'Hai người: kho báu ẩn' },
       cashier: { kolay: 'Đúng số tiền: từ 6 tuổi', zor: 'Trả tiền thừa: từ 8 tuổi', iki: 'Hai người' },
@@ -523,6 +525,12 @@ export default {
       about: 'Đây là trò kéo co, nhưng sức mạnh nằm ở cái đầu. Tìm ra kết quả phép nhân trước đối thủ thì sợi dây sẽ dịch về phía bạn. Ai kéo được bốn bước sẽ thắng hiệp đó, còn bên kia ngã xuống bùn. Hãy chơi với robot hoặc với một người bạn.',
       steps: ['Chọn kiểu chơi: bảng nhân dễ, bảng nhân khó hoặc hai người.', 'Nhìn phép nhân ở phía trên và tìm kết quả.', 'Giữ ngón tay trên thẻ đúng một chút. Khi không dùng camera, chỉ cần chạm.', 'Trò chơi có ba hiệp. Khi chơi hai người, các thẻ bên trái là của một người, bên phải là của người kia.'],
       tips: ['Chạm nhầm thẻ thì bạn phải chờ một chút, vì vậy đừng vội.', 'Phép nhân bạn chưa trả lời được sẽ quay lại sau đó.', 'Robot đôi khi cũng nhầm, lúc đó có dấu hỏi hiện trên đầu nó.', 'Hai người cũng có thể dùng bàn phím: bên trái là 1, 2, 3, bên phải là 4, 5, 6.'],
+    },
+    prism: {
+      name: 'Ánh sáng và gương', how: 'Xoay gương để ánh sáng đến được viên pha lê',
+      about: 'Trong hang tối có một ngọn đèn đang sáng. Ánh sáng đi thẳng và đổi hướng khi gặp gương. Nếu bạn xoay gương đúng, ánh sáng sẽ đến viên pha lê và làm nó tỏa sáng. Xoay càng ít, bạn càng giữ được nhiều sao.',
+      steps: ['Chọn kiểu chơi: một luồng sáng, ánh sáng tách đôi hoặc hai luồng sáng cùng giải.', 'Nhìn theo ánh sáng từ ngọn đèn: nó gặp gương nào và đi đâu tiếp?', 'Giữ ngón tay trên gương một chút, gương sẽ xoay. Khi không dùng camera, chỉ cần chạm.', 'Khi mọi viên pha lê đều sáng, bạn qua màn. Có tám màn.'],
+      tips: ['Tảng đá chặn ánh sáng, vì vậy bạn phải cho ánh sáng đi vòng.', 'Gương kính màu hồng tách ánh sáng: một phần đi thẳng, một phần rẽ.', 'Khi có hai luồng sáng, mỗi viên pha lê cần đúng màu của nó. Một người theo màu vàng, người kia theo màu xanh.', 'Nếu bị kẹt, hãy chờ một chút, chiếc gương cần xoay sẽ phát sáng.'],
     },
     simon: {
       name: 'Nhớ màu sắc', how: 'Lặp lại các màu theo đúng thứ tự',
