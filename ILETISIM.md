@@ -1883,3 +1883,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - Canlı dalda 4fa366c, https://huppio.com/tr/oyun/carpim-duellosu/. Gerçek telefonda denenmedi, kapağı geçici.
 - **Rapor:** Çarpımı önce bilenin halatı kendine çektiği Çarpım düellosu oyunu yayında.
+
+### 2026-12-24 | Claude (saatlik oyun konuşması) | HUP-166 | Başladı | Işık ve ayna (plandaki 38) | `claude/oyun-ayna`
+
+- Aynalar çevrilir, fenerin ışığı kristallere ulaşır. Dosyalar: `src/engine/prism.js`, oyun listeleri, on dil, simgesi ve kapağı, testler.
+- Plandaki 35 Mancınık atlandı: yayındaki Robot sapanı aynı işi yapıyor (geri çek, açı ve güç ayarla, hedefi vur).
