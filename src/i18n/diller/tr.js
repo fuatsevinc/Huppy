@@ -91,6 +91,7 @@ export default {
       compass: 'İbre şamandıranın yönünü gösterince dümene dokun',
       puppet: 'Karttaki hayvanı yapan ele dokun, sonra hayvanı yemeğine götür',
       route: 'Oklara dokunup yolu diz, sonra yeşil düğmeye bas; robot yıldıza gitsin',
+      cashier: 'Paralara dokunup tutarı tablaya koy, sonra yeşil düğmeyle müşteriye ver',
       simon: 'Yanan renklere aynı sırayla dokun',
       rps: 'Taşa, kağıda ya da makasa dokun',
       beat: 'Top halkaya gelince halkaya dokun',
@@ -128,6 +129,7 @@ export default {
     compass: ['K', 'D', 'G', 'B'],
     alphabet: 'ABCÇDEFGĞHIİJKLMNOÖPRSŞTUÜVYZ',
     versions: {
+      cashier: { kolay: 'Tam para: 6 yaş üstü', zor: 'Para üstü: 8 yaş üstü', iki: 'İki kişi' },
       route: { kolay: 'Dört yön: 6 yaş üstü', zor: 'Dönüşler: 8 yaş üstü', iki: 'İki kişi' },
       puppet: { kolay: 'Kolay gölgeler: 4 yaş üstü', usta: 'Gölge ustası: 6 yaş üstü', dizi: 'Gölge dizisi: 7 yaş üstü' },
       compass: { kolay: 'Tek başına: 7 yaş üstü', robot: 'Robotla yarış: 9 yaş üstü', iki: 'İki kişi' },
@@ -501,6 +503,12 @@ export default {
       about: 'Robot yalnızca senin dizdiğin komutları yapar. Okları doğru sıraya koy, yeşil düğmeye bas ve robotun yıldıza gidişini izle. Sonra yıldız yer değiştirir. Bütün yolu yeniden kurman gerekmez, tek komutu düzeltmen yeter.',
       steps: ['Sürümü seç: dört yön, dönüşler ya da iki kişi.', 'Robotun yıldıza hangi karelerden gideceğini bul. Kayaların içinden geçemez.', 'Parmağını sırayla okların üstünde kısa süre tut, komutlar kutulara dizilir. Sonra yeşil düğmeye git. Kamerasız oynarken dokunman yeter.', 'Yıldız yer değiştirince değişecek kutuyu seç, yeni oku koy ve yeniden çalıştır.'],
       tips: ['Robot çarparsa o komut kırmızı görünür, yerine başka bir ok koy.', 'Dönüşler sürümünde robot baktığı yöne yürür. Yan oklar onu olduğu yerde döndürür.', 'İki kişi oynarken biri yolu dizer, öbürü yıldızın yeni yerini seçer. Sonra yer değiştirirsiniz.', 'İlk denemede doğru olan yol üç puan getirir.'],
+    },
+    cashier: {
+      name: 'Küçük kasiyer', how: 'Paraları say, müşteriye doğru tutarı ver',
+      about: 'Dükkâna hayvan müşteriler geliyor ve kasada sen varsın. Fişteki fiyata bak, paraları tablaya koy ve yeşil düğmeyle ver. Büyüklerin sürümünde müşteri fazla para uzatır, sen de para üstünü hesaplarsın. Oyundaki paralar gerçek para değildir, üstlerinde yalnızca sayılar vardır.',
+      steps: ['Sürümü seç: tam para, para üstü ya da iki kişi.', 'Fişe bak. Üstte oyuncağın fiyatı, para üstü sürümünde altta müşterinin verdiği para yazar.', 'Parmağını paranın üstünde kısa süre tut, para tablaya geçer. Kamerasız oynarken dokunman yeter. Fazla koyduğun parayı geri almak için ona git.', 'Tutar tamamsa yeşil düğmeye git. Müşteri oyuncağını alıp sevinçle gider.'],
+      tips: ['Olmadıysa oka bak: yukarı ok daha çok, aşağı ok daha az para demektir.', 'Para üstünü fiyattan başlayıp yukarı sayarak bulabilirsin: 7’den 10’a 3 eder.', 'Tutarı en az sayıda parayla verirsen bir puan fazla alırsın.', 'İki kişi oynarken biri müşteri olup oyuncak seçer, öbürü kasada durur. Sonra yer değiştirirsiniz.'],
     },
     simon: {
       name: 'Renk hafızası', how: 'Yanan renkleri aynı sırayla tekrarla',

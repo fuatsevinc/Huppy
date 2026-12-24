@@ -89,6 +89,7 @@ export default {
       compass: 'Chạm vào bánh lái khi kim chỉ về phía phao',
       puppet: 'Chạm vào bàn tay tạo ra con vật trên thẻ, rồi dẫn con vật đến món nó thích',
       route: 'Chạm vào các mũi tên để xếp đường đi, rồi nhấn nút xanh lá để robot đi đến ngôi sao',
+      cashier: 'Chạm vào các đồng tiền để đặt đủ số tiền lên khay, rồi nhấn nút xanh lá để đưa cho khách',
       simon: 'Chạm vào các màu theo đúng thứ tự',
       rps: 'Chạm vào búa, bao hoặc kéo',
       beat: 'Chạm vào vòng tròn khi bóng rơi tới',
@@ -126,6 +127,7 @@ export default {
     compass: ['B', 'Đ', 'N', 'T'],
     alphabet: 'AĂÂBCDĐEÊGHIKLMNOÔƠPQRSTUƯVXY',
     versions: {
+      cashier: { kolay: 'Đúng số tiền: từ 6 tuổi', zor: 'Trả tiền thừa: từ 8 tuổi', iki: 'Hai người' },
       route: { kolay: 'Bốn hướng: từ 6 tuổi', zor: 'Rẽ hướng: từ 8 tuổi', iki: 'Hai người' },
       puppet: { kolay: 'Bóng dễ: từ 4 tuổi', usta: 'Bậc thầy bóng tay: từ 6 tuổi', dizi: 'Chuỗi bóng: từ 7 tuổi' },
       compass: { kolay: 'Một mình: từ 7 tuổi', robot: 'Đua với robot: từ 9 tuổi', iki: 'Hai người' },
@@ -499,6 +501,12 @@ export default {
       about: 'Robot chỉ làm đúng những lệnh bạn xếp. Hãy đặt các mũi tên theo đúng thứ tự, nhấn nút xanh lá và xem robot đi đến ngôi sao. Sau đó ngôi sao đổi chỗ. Bạn không cần xếp lại cả đường, chỉ cần sửa một lệnh là đủ.',
       steps: ['Chọn kiểu chơi: bốn hướng, rẽ hướng hoặc hai người.', 'Tìm xem robot đi qua những ô nào để đến ngôi sao. Robot không đi xuyên qua đá được.', 'Lần lượt giữ ngón tay trên từng mũi tên một chút, các lệnh sẽ xếp vào ô. Sau đó đưa tay đến nút xanh lá. Khi không dùng camera, chỉ cần chạm.', 'Khi ngôi sao đổi chỗ, chọn ô cần sửa, đặt mũi tên mới và cho robot chạy lại.'],
       tips: ['Nếu robot va phải vật cản, lệnh đó hiện màu đỏ. Hãy thay bằng mũi tên khác.', 'Ở kiểu rẽ hướng, robot đi theo hướng nó đang nhìn. Các mũi tên hai bên làm robot xoay tại chỗ.', 'Khi chơi hai người, một người xếp đường, người kia chọn chỗ mới cho ngôi sao. Sau đó đổi vai.', 'Đường đi đúng ngay lần đầu được ba điểm.'],
+    },
+    cashier: {
+      name: 'Thu ngân nhí', how: 'Đếm tiền và đưa đúng số tiền cho khách',
+      about: 'Các khách hàng động vật đang đến cửa hàng và bạn đứng ở quầy thu ngân. Hãy xem giá trên hóa đơn, đặt tiền lên khay rồi nhấn nút xanh lá để đưa. Ở kiểu chơi cho bé lớn, khách đưa dư tiền và bạn tính tiền thừa. Tiền trong trò chơi không phải tiền thật, trên đó chỉ có các con số.',
+      steps: ['Chọn kiểu chơi: đúng số tiền, trả tiền thừa hoặc hai người.', 'Xem hóa đơn. Phía trên là giá món đồ chơi. Khi trả tiền thừa, phía dưới là số tiền khách đã đưa.', 'Giữ ngón tay trên đồng tiền một chút, đồng tiền sẽ chuyển sang khay. Khi không dùng camera, chỉ cần chạm. Muốn lấy lại đồng nào, hãy đưa tay đến đồng đó trên khay.', 'Khi đã đủ tiền, đưa tay đến nút xanh lá. Khách nhận đồ chơi và vui vẻ ra về.'],
+      tips: ['Nếu chưa đúng, hãy nhìn mũi tên: mũi tên lên là cần thêm tiền, mũi tên xuống là cần bớt tiền.', 'Bạn có thể tìm tiền thừa bằng cách đếm tiếp từ giá: từ 7 đến 10 là 3.', 'Dùng ít đồng tiền nhất có thể, bạn được thêm một điểm.', 'Khi chơi hai người, một người làm khách chọn đồ chơi, người kia đứng quầy. Sau đó đổi vai.'],
     },
     simon: {
       name: 'Nhớ màu sắc', how: 'Lặp lại các màu theo đúng thứ tự',

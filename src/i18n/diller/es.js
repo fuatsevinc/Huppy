@@ -89,6 +89,7 @@ export default {
       compass: 'Toca el timón cuando la aguja señale la boya',
       puppet: 'Toca la mano que forma el animal de la tarjeta y luego lleva al animal hasta su comida',
       route: 'Toca las flechas para preparar el camino y luego el botón verde para enviar el robot a la estrella',
+      cashier: 'Toca las monedas para poner la cantidad en la bandeja y entrégala con el botón verde',
       simon: 'Toca los colores en el mismo orden',
       rps: 'Toca piedra, papel o tijera',
       beat: 'Toca el aro cuando llegue la bola',
@@ -126,6 +127,7 @@ export default {
     compass: ['N', 'E', 'S', 'O'],
     alphabet: 'ABCDEFGHIJKLMNÑOPQRSTUVWXYZ',
     versions: {
+      cashier: { kolay: 'Dinero justo: desde 6 años', zor: 'Dar el cambio: desde 8 años', iki: 'Dos jugadores' },
       route: { kolay: 'Cuatro direcciones: desde 6 años', zor: 'Giros: desde 8 años', iki: 'Dos jugadores' },
       puppet: { kolay: 'Sombras fáciles: desde 4 años', usta: 'Maestro de sombras: desde 6 años', dizi: 'Serie de sombras: desde 7 años' },
       compass: { kolay: 'En solitario: desde 7 años', robot: 'Carrera contra el robot: desde 9 años', iki: 'Dos jugadores' },
@@ -499,6 +501,12 @@ export default {
       about: 'El robot hace exactamente lo que tú le ordenas, nada más. Pon las flechas en el orden correcto, pulsa el botón verde y mira cómo va hacia la estrella. Después la estrella cambia de sitio. No hace falta rehacer todo el camino: basta con corregir un comando.',
       steps: ['Elige la versión: cuatro direcciones, giros o dos jugadores.', 'Piensa por qué casillas puede llegar el robot a la estrella. No puede atravesar las rocas.', 'Mantén el dedo un momento sobre cada flecha, una tras otra, y los comandos llenarán las casillas. Luego ve al botón verde. Sin cámara basta con tocar.', 'Cuando la estrella cambie de sitio, elige la casilla que quieres cambiar, pon la flecha nueva y vuelve a empezar.'],
       tips: ['Si el robot choca, ese comando se pone rojo. Cámbialo por otra flecha.', 'En la versión de giros, el robot camina hacia donde mira. Las flechas laterales lo hacen girar en el sitio.', 'Con dos jugadores, uno prepara el camino y el otro elige el nuevo sitio de la estrella. Después cambiáis.', 'Un camino correcto a la primera da tres puntos.'],
+    },
+    cashier: {
+      name: 'El pequeño cajero', how: 'Cuenta las monedas y entrega la cantidad correcta',
+      about: 'Llegan animales a la tienda y tú estás en la caja. Mira el precio en el recibo, pon las monedas en la bandeja y entrégalas con el botón verde. En la versión para mayores, el cliente paga de más y tú calculas el cambio. El dinero del juego no es dinero de verdad, solo muestra números.',
+      steps: ['Elige la versión: dinero justo, dar el cambio o dos jugadores.', 'Mira el recibo. Arriba está el precio del juguete. Si hay que dar el cambio, debajo aparece el dinero que entregó el cliente.', 'Mantén el dedo un momento sobre una moneda y pasará a la bandeja. Sin cámara basta con tocar. Para quitar una moneda, ve a ella en la bandeja.', 'Cuando la cantidad sea correcta, ve al botón verde. El cliente recoge su juguete y se va contento.'],
+      tips: ['Si no era correcto, mira la flecha: hacia arriba falta dinero, hacia abajo sobra.', 'Puedes hallar el cambio contando desde el precio: de 7 a 10 van 3.', 'Si usas el menor número de monedas posible, ganas un punto más.', 'Con dos jugadores, uno es el cliente y elige un juguete, y el otro está en la caja. Después cambiáis.'],
     },
     simon: {
       name: 'Memoria de colores', how: 'Repite los colores en el mismo orden',

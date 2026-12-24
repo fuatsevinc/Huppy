@@ -89,6 +89,7 @@ export default {
       compass: 'Tocca il timone quando l’ago indica la boa',
       puppet: 'Tocca la mano che forma l’animale sulla carta, poi porta l’animale al suo cibo',
       route: 'Tocca le frecce per preparare il percorso, poi il pulsante verde per mandare il robot alla stella',
+      cashier: 'Tocca le monete per mettere la somma sul vassoio, poi consegnala con il pulsante verde',
       simon: 'Tocca i colori nello stesso ordine',
       rps: 'Tocca sasso, carta o forbici',
       beat: 'Tocca l’anello quando arriva la pallina',
@@ -126,6 +127,7 @@ export default {
     compass: ['N', 'E', 'S', 'O'],
     alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
     versions: {
+      cashier: { kolay: 'Soldi giusti: da 6 anni', zor: 'Dare il resto: da 8 anni', iki: 'Due giocatori' },
       route: { kolay: 'Quattro direzioni: da 6 anni', zor: 'Svolte: da 8 anni', iki: 'Due giocatori' },
       puppet: { kolay: 'Ombre facili: da 4 anni', usta: 'Maestro delle ombre: da 6 anni', dizi: 'Sequenza di ombre: da 7 anni' },
       compass: { kolay: 'Da solo: da 7 anni', robot: 'Gara contro il robot: da 9 anni', iki: 'Due giocatori' },
@@ -499,6 +501,12 @@ export default {
       about: 'Il robot fa esattamente quello che gli dici, niente di più. Metti le frecce nell’ordine giusto, premi il pulsante verde e guardalo andare verso la stella. Poi la stella cambia posto. Non serve rifare tutto il percorso: basta correggere un comando.',
       steps: ['Scegli la versione: quattro direzioni, svolte o due giocatori.', 'Pensa da quali caselle il robot può arrivare alla stella. Non può attraversare le rocce.', 'Tieni il dito per un momento su ogni freccia, una dopo l’altra, e i comandi riempiono i riquadri. Poi vai sul pulsante verde. Senza fotocamera basta toccare.', 'Quando la stella cambia posto, scegli il riquadro da cambiare, metti la nuova freccia e fai ripartire il robot.'],
       tips: ['Se il robot sbatte, quel comando diventa rosso. Sostituiscilo con un’altra freccia.', 'Nella versione svolte il robot cammina nella direzione in cui guarda. Le frecce laterali lo fanno girare sul posto.', 'In due, uno prepara il percorso e l’altro sceglie il nuovo posto della stella. Poi vi scambiate.', 'Un percorso giusto al primo tentativo vale tre punti.'],
+    },
+    cashier: {
+      name: 'Il piccolo cassiere', how: 'Conta le monete e consegna la somma giusta',
+      about: 'Nel negozio arrivano clienti animali e alla cassa ci sei tu. Guarda il prezzo sullo scontrino, metti le monete sul vassoio e consegnale con il pulsante verde. Nella versione per i più grandi il cliente paga di più e tu calcoli il resto. I soldi del gioco non sono soldi veri, mostrano solo dei numeri.',
+      steps: ['Scegli la versione: soldi giusti, dare il resto o due giocatori.', 'Guarda lo scontrino. In alto c’è il prezzo del giocattolo. Quando devi dare il resto, sotto trovi i soldi dati dal cliente.', 'Tieni il dito per un momento su una moneta e passa sul vassoio. Senza fotocamera basta toccare. Per riprendere una moneta, vai su di essa nel vassoio.', 'Quando la somma è giusta, vai sul pulsante verde. Il cliente prende il giocattolo e se ne va contento.'],
+      tips: ['Se non era giusto, guarda la freccia: verso l’alto servono più soldi, verso il basso meno.', 'Puoi trovare il resto contando a partire dal prezzo: da 7 a 10 fa 3.', 'Se usi il minor numero di monete possibile, guadagni un punto in più.', 'In due, uno fa il cliente e sceglie un giocattolo, l’altro sta alla cassa. Poi vi scambiate.'],
     },
     simon: {
       name: 'Memoria dei colori', how: 'Ripeti i colori nello stesso ordine',
