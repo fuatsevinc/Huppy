@@ -98,6 +98,7 @@ export default {
       acid: 'Toque em dois tubos para trocá-los e ordene do ácido ao básico',
       split: 'Olhe a mistura e toque na ferramenta que a separa',
       echo: 'Ouça o robô e toque os tambores no mesmo ritmo',
+      chain: 'Toque no ser vivo que come o último',
       simon: 'Toque nas cores na mesma ordem',
       rps: 'Toque em pedra, papel ou tesoura',
       beat: 'Toque no anel quando a bola chegar',
@@ -127,7 +128,7 @@ export default {
     xrayParts: ['Polegar', 'Indicador', 'Dedo médio', 'Anelar', 'Mindinho', 'Pulso', 'Palma'], xrayOnly: 'Mostre só isto na janela: {part}', xrayHa: 'Ha ha ha!', xrayNote: 'É um desenho, não um raio X de verdade',
     xrayTasks: { el: 'Coloque uma mão inteira na janela', kafa: 'Coloque uma cabeça na janela', gozler: 'Mostre só os olhos, com a boca para fora', disler: 'Mostre só os dentes, com os olhos para fora', agiz: 'Abra bem a boca dentro da janela', elkafa: 'Uma cabeça e uma mão na mesma janela', kafalar: 'Duas cabeças em uma janela só', gulus: 'Todos com a boca bem aberta em uma janela' },
     xrayFacts: ['Sua mão tem 27 ossos.', 'Seu polegar tem 2 ossos, cada um dos outros dedos tem 3.', 'Seu pulso tem 8 ossos pequenos.', 'Sua palma tem 5 ossos longos.', 'Mais da metade dos seus ossos está nas mãos e nos pés.', 'Os bebês têm mais ossos que os adultos. Alguns se juntam quando eles crescem.', 'Seu menor osso fica dentro do ouvido.'],
-    minutes: '{n} min', elements: ['Hidrogênio', 'Hélio', 'Lítio', 'Berílio', 'Boro', 'Carbono', 'Nitrogênio', 'Oxigênio', 'Flúor', 'Neônio', 'Sódio', 'Magnésio'], particles: ['próton', 'nêutron', 'elétron'], liquids: ['Ácido do estômago', 'Suco de limão', 'Vinagre', 'Suco de laranja', 'Suco de tomate', 'Café', 'Leite', 'Água pura', 'Água do mar', 'Água com sabão', 'Água com amônia', 'Água de cal'], acidic: 'ácido', basic: 'básico', stuff: ['Limalha de ferro', 'Areia', 'Pedrinhas', 'Sal', 'Água', 'Óleo'], splitTools: ['Ímã', 'Peneira', 'Papel de filtro', 'Aquecer', 'Funil de separação', 'Pôr água'], echoWords: ['Escute!', 'Sua vez!', 'Era outro tambor, escute de novo', 'Bem no ritmo!', 'Tambores certos, atenção ao ritmo'], molecules: ['Hidrogênio', 'Oxigênio', 'Nitrogênio', 'Água', 'Dióxido de carbono', 'Amônia', 'Metano', 'Peróxido de hidrogênio', 'Acetileno', 'Etileno', 'Etano', 'Ureia', 'Ácido carbônico', 'Ácido acético', 'Propano'], floats: 'Flutua', sinks: 'Afunda', goal: 'Gol!', hit: 'Bateu!', jump: 'Pule', duck: 'Abaixe', goRight: 'Para a direita', goLeft: 'Para a esquerda', punch: 'Soco', kick: 'Chute',
+    minutes: '{n} min', elements: ['Hidrogênio', 'Hélio', 'Lítio', 'Berílio', 'Boro', 'Carbono', 'Nitrogênio', 'Oxigênio', 'Flúor', 'Neônio', 'Sódio', 'Magnésio'], particles: ['próton', 'nêutron', 'elétron'], liquids: ['Ácido do estômago', 'Suco de limão', 'Vinagre', 'Suco de laranja', 'Suco de tomate', 'Café', 'Leite', 'Água pura', 'Água do mar', 'Água com sabão', 'Água com amônia', 'Água de cal'], acidic: 'ácido', basic: 'básico', stuff: ['Limalha de ferro', 'Areia', 'Pedrinhas', 'Sal', 'Água', 'Óleo'], splitTools: ['Ímã', 'Peneira', 'Papel de filtro', 'Aquecer', 'Funil de separação', 'Pôr água'], echoWords: ['Escute!', 'Sua vez!', 'Era outro tambor, escute de novo', 'Bem no ritmo!', 'Tambores certos, atenção ao ritmo'], beings: ['Capim', 'Gafanhoto', 'Lagarta', 'Coelho', 'Rato', 'Sapo', 'Passarinho', 'Cobra', 'Raposa', 'Águia', 'Algas', 'Krill', 'Peixe', 'Pinguim', 'Foca', 'Orca'], chainWords: ['A cadeia começa com uma planta', '{x}: quem come isso?', 'Ache a planta primeiro', 'Esse não come isso', 'Come, mas a cadeia fica incompleta', 'Cadeia completa!'], molecules: ['Hidrogênio', 'Oxigênio', 'Nitrogênio', 'Água', 'Dióxido de carbono', 'Amônia', 'Metano', 'Peróxido de hidrogênio', 'Acetileno', 'Etileno', 'Etano', 'Ureia', 'Ácido carbônico', 'Ácido acético', 'Propano'], floats: 'Flutua', sinks: 'Afunda', goal: 'Gol!', hit: 'Bateu!', jump: 'Pule', duck: 'Abaixe', goRight: 'Para a direita', goLeft: 'Para a esquerda', punch: 'Soco', kick: 'Chute',
     bins: { paper: 'Papel', plastic: 'Plástico', metal: 'Metal', pack: 'Embalagens', mix: 'Papel e embalagens', glass: 'Vidro', bio: 'Restos de comida', rest: 'Outros' },
     pullCorner: 'Segure o canto vermelho e puxe até achar a área', withAdult: 'Brinque com um adulto', makeArea: 'Faça uma área de {n} quadrados', area: 'Área {n}', edge: 'Perímetro {n}', sameEdge: 'Mesmo perímetro, área diferente!',
     modes: 'Como você quer jogar?', version: 'Versão: {name}', film: 'Jogar e filmar', filmEnd: 'Terminar e compartilhar', bothHands: 'Mostre as duas mãos para segurar o instrumento', otherHand: 'Mostre a outra mão também', tuneDone: 'Bravo, pode tocar de novo', perfect: 'Perfeito', good: 'Bom',
@@ -135,6 +136,7 @@ export default {
     compass: ['N', 'L', 'S', 'O'],
     alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
     versions: {
+      chain: { kolay: 'Três ou quatro elos: a partir de 8', zor: 'Cinco elos: a partir de 10', usta: 'Cadeia longa: a partir de 12' },
       echo: { kolay: 'Dois tambores: a partir de 5', zor: 'Três tambores: a partir de 8', usta: 'De ouvido: a partir de 10' },
       split: { kolay: 'Um passo: a partir de 9', zor: 'Vários passos: a partir de 11', usta: 'Especialista: a partir de 13' },
       acid: { kolay: 'Veja a cor: a partir de 10', zor: 'Conheça o líquido: a partir de 12', usta: 'Concentração de H⁺: 14 ou mais' },
@@ -571,6 +573,12 @@ export default {
       about: 'O robô toca um ritmo curto nos tambores e depois é a sua vez. Bata nos mesmos tambores, na mesma ordem e com os mesmos intervalos. As notas na faixa mostram o ritmo: as próximas vêm rápido, as distantes vêm devagar. A cada rodada o ritmo fica um pouco maior.',
       steps: ['Escolha a versão: dois tambores, três tambores ou de ouvido, sem ver as notas.', 'Ouça o robô e veja quais tambores acendem.', 'Na sua vez, bata nos tambores de cima para baixo. Sem câmera, basta tocar.', 'No fim, uma linha verde marca a batida no ritmo e uma laranja, a batida fora dele. São oito ritmos.'],
       tips: ['Marque o tempo com o pé enquanto o robô toca.', 'Você pode tocar um pouco mais rápido ou devagar. O que conta é o intervalo entre as batidas.', 'Esqueceu o ritmo? Espere sem bater e o robô toca de novo.', 'Nas batidas rápidas, alterne as duas mãos.'],
+    },
+    chain: {
+      name: 'Cadeia alimentar', how: 'Ponha os seres vivos em ordem: quem come quem?',
+      about: 'O sol faz o capim crescer, o gafanhoto come o capim, o sapo come o gafanhoto e a cobra come o sapo. Ponha os seres vivos do campo e do mar na ordem certa e complete a cadeia. As setas vão do alimento para quem o come, ou seja, mostram o caminho da energia. Cuidado: algumas cartas não se encaixam.',
+      steps: ['Escolha a versão: cadeias curtas, cadeias de cinco elos ou cadeias longas.', 'A cadeia começa com capim no campo e com algas no mar.', 'Descubra quem come o último e segure o dedo um instante sobre a carta. Sem câmera, basta tocar.', 'Quando todos os elos estão cheios, a cadeia está completa. São oito cadeias.'],
+      tips: ['Olhe todas as cartas antes de escolher, algumas deixam a cadeia incompleta.', 'O minúsculo krill é muito importante nos mares polares: peixes, pinguins e focas o comem.', 'Pouquíssimos animais caçam aquele que está no fim da cadeia.', 'Na natureza, as cadeias se juntam em uma teia, e um animal pode comer muitas coisas.'],
     },
     simon: {
       name: 'Memória das cores', how: 'Repita as cores na mesma ordem',

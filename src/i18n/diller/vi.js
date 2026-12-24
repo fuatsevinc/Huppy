@@ -98,6 +98,7 @@ export default {
       acid: 'Chạm lần lượt vào hai ống để đổi chỗ, xếp từ axit đến bazơ',
       split: 'Quan sát hỗn hợp và chạm vào dụng cụ tách được nó',
       echo: 'Nghe robot rồi chạm vào trống theo đúng nhịp đó',
+      chain: 'Chạm vào sinh vật ăn sinh vật cuối cùng',
       simon: 'Chạm vào các màu theo đúng thứ tự',
       rps: 'Chạm vào búa, bao hoặc kéo',
       beat: 'Chạm vào vòng tròn khi bóng rơi tới',
@@ -127,7 +128,7 @@ export default {
     xrayParts: ['Ngón cái', 'Ngón trỏ', 'Ngón giữa', 'Ngón áp út', 'Ngón út', 'Cổ tay', 'Lòng bàn tay'], xrayOnly: 'Chỉ để thấy phần này trong cửa sổ: {part}', xrayHa: 'Ha ha ha!', xrayNote: 'Đây là hình vẽ, không phải ảnh X-quang thật',
     xrayTasks: { el: 'Đưa cả bàn tay vào cửa sổ', kafa: 'Đưa một cái đầu vào cửa sổ', gozler: 'Chỉ để thấy mắt, miệng ở ngoài', disler: 'Chỉ để thấy răng, mắt ở ngoài', agiz: 'Há miệng thật to trong cửa sổ', elkafa: 'Một cái đầu và một bàn tay trong cùng cửa sổ', kafalar: 'Hai cái đầu trong một cửa sổ', gulus: 'Mọi người cùng há miệng thật to trong cửa sổ' },
     xrayFacts: ['Mỗi bàn tay của bạn có 27 xương.', 'Ngón cái có 2 xương, mỗi ngón khác có 3 xương.', 'Cổ tay của bạn có 8 xương nhỏ.', 'Lòng bàn tay của bạn có 5 xương dài.', 'Hơn một nửa số xương của bạn nằm ở bàn tay và bàn chân.', 'Em bé có nhiều xương hơn người lớn. Khi lớn lên, một số xương dính liền lại.', 'Xương nhỏ nhất của bạn nằm trong tai.'],
-    minutes: '{n} phút', elements: ['Hydro', 'Heli', 'Lithi', 'Beryli', 'Bo', 'Carbon', 'Nitơ', 'Oxy', 'Flo', 'Neon', 'Natri', 'Magie'], particles: ['proton', 'neutron', 'electron'], liquids: ['Axit dạ dày', 'Nước chanh', 'Giấm', 'Nước cam', 'Nước cà chua', 'Cà phê', 'Sữa', 'Nước tinh khiết', 'Nước biển', 'Nước xà phòng', 'Nước amoniac', 'Nước vôi trong'], acidic: 'axit', basic: 'bazơ', stuff: ['Mạt sắt', 'Cát', 'Sỏi', 'Muối', 'Nước', 'Dầu'], splitTools: ['Nam châm', 'Rây', 'Giấy lọc', 'Đun nóng', 'Phễu chiết', 'Thêm nước'], echoWords: ['Nghe nhé!', 'Đến lượt bạn!', 'Nhầm trống rồi, nghe lại nhé', 'Đúng nhịp!', 'Đúng trống, chú ý nhịp nhé'], molecules: ['Hydro', 'Oxy', 'Nitơ', 'Nước', 'Cacbon đioxit', 'Amoniac', 'Metan', 'Hydro peroxit', 'Axetilen', 'Etilen', 'Etan', 'Urê', 'Axit cacbonic', 'Axit axetic', 'Propan'], floats: 'Nổi', sinks: 'Chìm', goal: 'Vào rồi!', hit: 'Bạn bị trúng rồi!', jump: 'Nhảy', duck: 'Cúi xuống', goRight: 'Sang phải', goLeft: 'Sang trái', punch: 'Đấm', kick: 'Đá',
+    minutes: '{n} phút', elements: ['Hydro', 'Heli', 'Lithi', 'Beryli', 'Bo', 'Carbon', 'Nitơ', 'Oxy', 'Flo', 'Neon', 'Natri', 'Magie'], particles: ['proton', 'neutron', 'electron'], liquids: ['Axit dạ dày', 'Nước chanh', 'Giấm', 'Nước cam', 'Nước cà chua', 'Cà phê', 'Sữa', 'Nước tinh khiết', 'Nước biển', 'Nước xà phòng', 'Nước amoniac', 'Nước vôi trong'], acidic: 'axit', basic: 'bazơ', stuff: ['Mạt sắt', 'Cát', 'Sỏi', 'Muối', 'Nước', 'Dầu'], splitTools: ['Nam châm', 'Rây', 'Giấy lọc', 'Đun nóng', 'Phễu chiết', 'Thêm nước'], echoWords: ['Nghe nhé!', 'Đến lượt bạn!', 'Nhầm trống rồi, nghe lại nhé', 'Đúng nhịp!', 'Đúng trống, chú ý nhịp nhé'], beings: ['Cỏ', 'Châu chấu', 'Sâu bướm', 'Thỏ', 'Chuột', 'Ếch', 'Chim nhỏ', 'Rắn', 'Cáo', 'Đại bàng', 'Tảo', 'Nhuyễn thể', 'Cá', 'Chim cánh cụt', 'Hải cẩu', 'Cá voi sát thủ'], chainWords: ['Chuỗi bắt đầu bằng thực vật', '{x}: ai ăn nó?', 'Hãy tìm thực vật trước', 'Con đó không ăn thứ này', 'Có ăn, nhưng chuỗi sẽ dang dở', 'Chuỗi đã hoàn thành!'], molecules: ['Hydro', 'Oxy', 'Nitơ', 'Nước', 'Cacbon đioxit', 'Amoniac', 'Metan', 'Hydro peroxit', 'Axetilen', 'Etilen', 'Etan', 'Urê', 'Axit cacbonic', 'Axit axetic', 'Propan'], floats: 'Nổi', sinks: 'Chìm', goal: 'Vào rồi!', hit: 'Bạn bị trúng rồi!', jump: 'Nhảy', duck: 'Cúi xuống', goRight: 'Sang phải', goLeft: 'Sang trái', punch: 'Đấm', kick: 'Đá',
     bins: { paper: 'Giấy', plastic: 'Nhựa', metal: 'Kim loại', pack: 'Bao bì', mix: 'Giấy và bao bì', glass: 'Thủy tinh', bio: 'Thức ăn thừa', rest: 'Rác khác' },
     pullCorner: 'Nắm góc đỏ và kéo để tìm diện tích đúng', withAdult: 'Chơi cùng người lớn', makeArea: 'Tạo diện tích {n} ô', area: 'Diện tích {n}', edge: 'Chu vi {n}', sameEdge: 'Cùng chu vi, khác diện tích!',
     modes: 'Chơi thế nào đây?', version: 'Phiên bản: {name}', film: 'Chơi và quay video', filmEnd: 'Kết thúc và chia sẻ video', bothHands: 'Đưa cả hai tay ra để cầm nhạc cụ', otherHand: 'Đưa cả tay kia ra nữa', tuneDone: 'Hoan hô, chơi lại nếu bạn muốn', perfect: 'Hoàn hảo', good: 'Tốt',
@@ -135,6 +136,7 @@ export default {
     compass: ['B', 'Đ', 'N', 'T'],
     alphabet: 'AĂÂBCDĐEÊGHIKLMNOÔƠPQRSTUƯVXY',
     versions: {
+      chain: { kolay: 'Ba bốn mắt xích: từ 8 tuổi', zor: 'Năm mắt xích: từ 10 tuổi', usta: 'Chuỗi dài: từ 12 tuổi' },
       echo: { kolay: 'Hai trống: từ 5 tuổi', zor: 'Ba trống: từ 8 tuổi', usta: 'Chơi bằng tai: từ 10 tuổi' },
       split: { kolay: 'Một bước: từ 9 tuổi', zor: 'Vài bước: từ 11 tuổi', usta: 'Chuyên gia: từ 13 tuổi' },
       acid: { kolay: 'Nhìn màu: từ 10 tuổi', zor: 'Nhận biết chất lỏng: từ 12 tuổi', usta: 'Nồng độ H⁺: từ 14 tuổi' },
@@ -571,6 +573,12 @@ export default {
       about: 'Robot gõ một nhịp ngắn trên trống, sau đó đến lượt bạn. Hãy gõ đúng những chiếc trống đó, đúng thứ tự và đúng khoảng cách. Các nốt trên dải cho thấy nhịp điệu: nốt gần nhau thì nhanh, nốt xa nhau thì chậm. Mỗi vòng nhịp lại dài thêm một chút.',
       steps: ['Chọn kiểu chơi: hai trống, ba trống hoặc nghe bằng tai mà không thấy nốt.', 'Nghe robot và xem trống nào sáng lên.', 'Đến lượt bạn, hãy gõ trống từ trên xuống. Khi không dùng camera, chỉ cần chạm.', 'Cuối vòng, vạch xanh là gõ đúng nhịp, vạch cam là gõ lệch nhịp. Có tám nhịp điệu.'],
       tips: ['Nhịp chân theo khi robot đang gõ.', 'Bạn có thể gõ nhanh hoặc chậm hơn một chút. Điều quan trọng là khoảng cách giữa các tiếng gõ.', 'Quên nhịp? Hãy chờ, đừng gõ, robot sẽ gõ lại.', 'Khi gõ nhanh, hãy dùng luân phiên hai tay.'],
+    },
+    chain: {
+      name: 'Chuỗi thức ăn', how: 'Xếp các sinh vật theo thứ tự ai ăn ai',
+      about: 'Mặt trời giúp cỏ lớn, châu chấu ăn cỏ, ếch ăn châu chấu và rắn ăn ếch. Hãy xếp các sinh vật trên đồng cỏ và dưới biển theo đúng thứ tự để hoàn thành chuỗi. Mũi tên đi từ thức ăn đến kẻ ăn, tức là cho thấy đường đi của năng lượng. Cẩn thận: có những thẻ không thuộc chuỗi.',
+      steps: ['Chọn kiểu chơi: chuỗi ngắn, chuỗi năm mắt xích hoặc chuỗi dài.', 'Chuỗi bắt đầu bằng cỏ trên đồng và bằng tảo dưới biển.', 'Tìm xem ai ăn sinh vật cuối cùng rồi giữ ngón tay trên thẻ đó một chút. Khi không dùng camera, chỉ cần chạm.', 'Khi mọi mắt xích đã đầy, chuỗi hoàn thành. Có tám chuỗi.'],
+      tips: ['Hãy xem hết các thẻ trước khi chọn, có thẻ làm chuỗi dang dở.', 'Nhuyễn thể tí hon rất quan trọng ở biển vùng cực: cá, chim cánh cụt và hải cẩu đều ăn chúng.', 'Trong tự nhiên, rất ít loài săn con vật ở cuối chuỗi.', 'Ngoài thiên nhiên, các chuỗi nối với nhau thành lưới thức ăn, một con vật có thể ăn nhiều thứ.'],
     },
     simon: {
       name: 'Nhớ màu sắc', how: 'Lặp lại các màu theo đúng thứ tự',

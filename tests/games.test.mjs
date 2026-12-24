@@ -18,6 +18,7 @@ import { drawFront } from '../src/engine/hand.js';
 import { apart, newCount } from '../src/engine/count.js';
 import { jellyAt, makeThrow, path, RULES as BEAM, THROWS } from '../src/engine/beam.js';
 import { flow, wrong } from '../src/engine/circuit.js';
+import { ALSO, BEINGS, EATS, RULES as CHAINS, chains, eats, might, newChain } from '../src/engine/chain.js';
 import { RULES as ECHOES, deal as echoDeal, drift } from '../src/engine/echo.js';
 import { RULES as SPLITS, STUFF, TOOLS, act as splitAct, helps as splitHelps, steps as splitSteps } from '../src/engine/split.js';
 import { LIQUIDS, RULES as ACIDS, fewestSwaps, inOrder, newShelf, tone } from '../src/engine/acid.js';
@@ -1931,4 +1932,37 @@ test('ritmi tekrarla: kamerada davulun üstünde duran el vurmaz, inen el bir ke
 test('ritmi tekrarla: davullar, şerit, robot ve yazı birbirine binmez', () => {
   for (const mode in ECHOES) for (const [W, H] of [[1280, 720], [1280, 640], [1280, 590], [960, 720], [640, 1280], [720, 1280], [640, 960], [720, 960]]) { const g = new Game('echo', W, H, null, { touch: true, mode }); g.wait = 0; g.update(1 / 60, []); const P = g.echoPlace(), S = g.echoSpots(), m = `${mode} ${W}x${H}`, L = P.lane, B = P.robot; assert.equal(S.length, ECHOES[mode].pads.length); assert.ok(L.x >= 0 && L.x + L.w <= W, m); assert.ok(P.text.y + P.text.z * .6 < L.y && P.text.x - P.text.w / 2 > B.x + B.z * .4, `${m} yazı`); if (W > H) { assert.ok(L.y > H * .29 && B.x + B.z / 2 < L.x + 1, `${m} şerit`); } else assert.ok(B.y + B.z / 2 <= L.y + 2, `${m} robot`);
     for (const a of S) { assert.ok(a.r > g.U * .1, `${m} ${a.r / g.U}`); assert.ok(a.x - a.r >= 0 && a.x + a.r <= W && a.y - a.r * .5 > L.y + L.h && a.y + a.r * .8 < H * .88, `${m} ${a.i}`); for (const b of S) if (a !== b) assert.ok(Math.abs(a.x - b.x) >= a.r + b.r || Math.abs(a.y - b.y) >= a.r * 1.2, m); } }
+});
+
+// --- Besin zinciri ---
+const feeder = (mode, W = 1280, H = 720) => { const g = new Game('chain', W, H, null, { touch: true, mode }), t = new Touch(), step = (n = 1) => { for (let i = 0; i < n && !g.over; i++) g.update(1 / 60, t.hands(g, 1 / 60)); }; g.wait = 0; step(2); return { g, t, step }; };
+const pickCard = (s, id) => { const b = s.g.chainSpots().find(b => b.id === id); tap(s, b.x, b.y); s.step(1); };
+
+test('besin zinciri: ilişkiler tutarlı, karşılıklı yeme yok', () => {
+  for (const map of [EATS, ALSO]) for (const k in map) for (const v of map[k]) { assert.ok(BEINGS.includes(k) && BEINGS.includes(v), k); assert.ok(!might(v, k), `${k} ${v}`); } assert.ok(!Object.keys(ALSO).some(k => ALSO[k].some(v => EATS[k]?.includes(v)))); assert.deepEqual(BEINGS.filter(k => !EATS[k]), ['ot', 'yosun']);
+});
+
+test('besin zinciri: her zincirin tek doğru cevabı var, bitkiyle başlar', () => {
+  for (const mode in CHAINS) { const R = CHAINS[mode]; assert.equal(R.maps.length, 8); const seen = new Set(); let last; for (const m of R.maps) for (let i = 0; i < 25; i++) { const { line, cards } = newChain(m, last); last = line; seen.add(line.join()); assert.equal(line.length, m[0]); assert.equal(cards.length, m[0] + m[1]); assert.equal(new Set(cards).size, cards.length); assert.ok(!EATS[line[0]]); assert.ok(line.every((k, j) => !j || eats(k, line[j - 1])), line.join()); assert.deepEqual(chains(cards, m[0]), [line]); } assert.ok(seen.size > 12, `${mode} ${seen.size}`); }
+});
+
+test('besin zinciri: yanlışsız oynayan tam puan alır', () => {
+  for (const mode in CHAINS) for (const [W, H] of [[1280, 720], [640, 1280], [720, 960]]) { const s = feeder(mode, W, H), { g } = s; let k = 0; while (!g.over && k++ < 900) { const Q = g.chain_; if (Q.phase === 'plan') pickCard(s, Q.line[Q.got.length]); else s.step(8); } assert.ok(g.over, mode); assert.equal(g.score, 24, mode); }
+});
+
+test('besin zinciri: yanlış kart yerleşmez, nedeni yazar, iki yanlıştan sonra ipucu gelir', () => {
+  const s = feeder('zor'), { g } = s, Q = g.chain_; Object.assign(Q, { line: ['ot', 'cekirge', 'kurbaga', 'yilan', 'kartal'], deck: ['yilan', 'ot', 'kartal', 'tavsan', 'cekirge', 'kurbaga'], got: [] }); pickCard(s, 'yilan'); assert.equal(Q.wrong, 1); assert.equal(Q.why, 0); assert.equal(Q.got.length, 0); assert.equal(g.chainHint(), null); pickCard(s, 'ot'); assert.deepEqual(Q.got, ['ot']); assert.equal(g.chainSpots().some(b => b.id === 'ot'), false);
+  pickCard(s, 'tavsan'); assert.equal(Q.why, 2, 'tavşan ot yer ama zincir yarım kalır'); assert.equal(g.chainHint(), 'cekirge'); assert.equal(g.chainStars(), 1); pickCard(s, 'kartal'); assert.equal(Q.why, 1); assert.equal(g.chainStars(), 1); for (const k of ['cekirge', 'kurbaga', 'yilan', 'kartal']) pickCard(s, k); assert.equal(Q.phase, 'won'); assert.equal(g.score, 1);
+  const e = feeder('kolay').g; assert.equal(e.chain_.got.length, 1); assert.ok(!e.chain_.deck.includes(e.chain_.line[0])); e.chain_.idle = 21; assert.equal(e.chainHint(), e.chain_.line[1]);
+});
+
+test('besin zinciri: kamerada geçmek seçmez, durmak bir kez seçer; kaybolan el sayılmaz', () => {
+  const g = new Game('chain', 1280, 720, null, { mode: 'zor' }), h = { hs: 90, l: [] }, pose = p => { h.l = Array.from({ length: 21 }, () => ({ x: p.x, y: p.y })); }, go = n => { for (let i = 0; i < n; i++) g.update(1 / 60, [h]); }, away = { x: 640, y: 150 }; pose(away); g.wait = 0; go(5); const Q = g.chain_, S = g.chainSpots(), bad = S.find(b => b.id !== Q.line[0]);
+  for (const b of S) { pose(b); go(8); } assert.equal(Q.wrong + Q.got.length, 0); pose(away); go(40); h.lost = true; pose(bad); go(60); assert.equal(Q.wrong, 0); h.lost = false; go(45); assert.equal(Q.wrong, 1); go(200); assert.equal(Q.wrong, 1); assert.equal(g.turned(390, 844).chain_, Q);
+});
+
+test('besin zinciri: halkalar, kartlar ve yazı ekrana sığar, birbirine binmez', () => {
+  for (const mode in CHAINS) for (let k = 0; k < 8; k++) for (const [W, H] of [[1280, 720], [1280, 640], [1280, 590], [960, 720], [640, 1280], [720, 1280], [640, 960], [720, 960]]) { const g = new Game('chain', W, H, null, { touch: true, mode }); g.wait = 0; g.update(1 / 60, []); g.chain_.k = k - 1; g.chainDeal(); const P = g.chainPlace(), Q = g.chain_, A = Q.line.map((_, i) => P.slot(i)), B = Q.deck.map((_, i) => P.card(i)), m = `${mode} ${k} ${W}x${H}`, all = [...A, ...B];
+    for (const a of all) { assert.ok(a.x - a.w / 2 >= -1 && a.x + a.w / 2 <= W + 1 && a.y + a.h / 2 < H * .88, m); assert.ok(a.y - a.h / 2 > P.text.y + P.text.z * .5, `${m} yazı`); if (W > H) assert.ok(a.y - a.h / 2 > H * .29, m); for (const b of all) if (a !== b) assert.ok(Math.abs(a.x - b.x) >= (a.w + b.w) / 2 - 1 || Math.abs(a.y - b.y) >= (a.h + b.h) / 2 - 1, m); }
+    for (const b of B) assert.ok(Math.min(b.w, b.h) > g.U * .13, `${m} ${b.w / g.U} ${b.h / g.U}`); for (const a of A) assert.ok(Math.min(a.w, a.h) > g.U * .1, `${m} halka ${a.w / g.U} ${a.h / g.U}`); }
 });

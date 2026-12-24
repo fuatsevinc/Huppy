@@ -31,6 +31,7 @@ export const scenes = {
   sling:  ['#ffa45c','#a8321a','topbot1 yildiz robot-sevinc'],
   brick:  ['#7a4df0','#1c1046',''],
   sketch: ['#6a2bd0','#180833',''],
+  chain: ['#7fd3ff','#2f8a3a','h-ot h-cekirge h-kurbaga h-yilan'],
   echo: ['#ee6fbd','#5a1d78','d-floor d-tom1 d-snare robot-merhaba'],
   split: ['#3fb49c','#0f4f48',''],
   acid: ['#5b93dc','#1d3f7c',''],
@@ -374,6 +375,12 @@ export function paint(ctx, id, time, target) {
       if(X>0){ run('#ffd9fb',4,max(12,X-11),Math.min(86,X)); line('#ff2fe650',4,X,0,X,100); line('#ff4fe9',1.3,X,0,X,100); if(X>12&&X<86){ oval('#ff18e060',X,at(X),10); oval('#ff18e0',X,at(X),6.5); oval('#fff',X,at(X),2.2); note(X+5,at(X)-13-3*beat,'#ffeb59'); } }
       else { oval('#c8ff3c',end,at(end),3.4); oval('#fff',end,at(end),1.4); }
       break;
+    }
+    case 'chain': {
+      // Dört canlı sırayla gelir, oklar yanar, sonra zincir hep birlikte zıplar.
+      const A=['h-ot','h-cekirge','h-kurbaga','h-yilan'], P=[[21,28],[66,28],[34,62],[79,62]], u=t*6;
+      [[P[0],P[1]],[P[2],P[3]]].forEach(([a,b],i)=>{ if(u>i*2+1){ const m=(a[0]+b[0])/2, y=a[1]; line('#1c1430',5,m-6,y,m+5,y); line('#ffcb2e',3,m-6,y,m+5,y); x.fillStyle='#ffcb2e'; x.strokeStyle='#1c1430'; x.lineWidth=1.2; x.beginPath(); x.moveTo(m+10,y); x.lineTo(m+3,y-5.5); x.lineTo(m+3,y+5.5); x.closePath(); x.fill(); x.stroke(); } });
+      A.forEach((n,i)=>{ const k=max(0,Math.min(1,(u-i)*2.5)), hop=u>4.3?Math.abs(sin((u-4.3)*4+i))*4:0; if(k) draw(n,P[i][0],P[i][1]-hop,34*k); }); break;
     }
     case 'echo': {
       // Robot dört vuruş çalar, eller aynısını tekrarlar.

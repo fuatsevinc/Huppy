@@ -165,6 +165,8 @@ export const PROPS = {
   hazine: [() => at(G(at(G(SEA_ART['s-sandık']()), -4, 14, 0, 0, 0, 0, .92), at(G(ANIMALS.balık()), 40, 52, 60, 0, 0, -.12, .42)), 0, 0)],
   // Ördek ve arkasındaki gölgesi.
   gölge: [() => G(at(G(PROPS.ördek[0]()), -16, 16, 40, 0, 0, 0, .8), at(dark(G(PROPS.ördek[0]())), 14, -14, -60, 0, 0, 0, .84))],
+  // Ottan tavşana giden ok.
+  besin: [() => G(at(G(ANIMALS.ot()), -46, 26, -10, 0, 0, 0, .6), at(G(ANIMALS.tavşan()), 40, 12, 10, 0, 0, 0, .74), at(slab([[-26, -8], [4, -8], [4, -22], [30, 0], [4, 22], [4, 8], [-26, 8]], 12, 4, mat('#ffcb2e', { roughness: .25, clearcoat: 1 })), -28, -52, 40, 0, 0, -.12, 1.1))],
   // Yan yana iki davul ve bir çift baget.
   baget: [() => G(at(drum('#2f86ff'), -34, 6, -20, 0, 0, 0, .62), at(drum('#ff8412'), 40, -22, 30, 0, 0, 0, .62), ...[[-24, -78, 40, 60], [48, 88, 60, 80]].map(([a, b, c, d]) => { const w = mat('#e8b56a'); return G(bar(V(a, -30, c), V(b, -96, d), 5.5, w), at(ball(10, w, 24), a, -30, c)); })), S],
   // At nalı mıknatıs ve ona gelen demir parçaları.

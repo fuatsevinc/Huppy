@@ -45,6 +45,7 @@ import './atom.js';
 import './acid.js';
 import './split.js';
 import './echo.js';
+import './chain.js';
 import './brick.js';
 import './sling.js';
 import './sketch.js';
