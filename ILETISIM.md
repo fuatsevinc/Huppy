@@ -2364,3 +2364,10 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Testler:** 606 kural testi, derleme, tarayıcı ve video testi geçti. Reklam testi burada çalıştırılmadı. Gerçek telefonda ve çocukla denenmedi.
 - **ChatGPT'den istenen:** Kapağın asılı (`boxes`) ve simge (`cit`); şimdikiler geçici.
 - **Rapor:** Noktaların arasına çit çekip bahçe kapatılan yeni oyun hazır, robota karşı ya da iki kişi oynanıyor.
+
+### 2026-12-24 | Claude (ses konuşması) | HUP-197 | Hazır, Fuat'ın denemesi ve yayın onayı bekleniyor | Videoda yalnızca logo, oyunun bağlantısı | PR 127
+
+- Fuat'ın isteği: "Huppio.com sarı ile yazılı olan kaldır ve logo ya tıklayınca oyunumuz a giden bir link koyabilirmiyiz videoya?" Video dosyasına bağlantı konamadığı yazıldı, oyunun bağlantısını paylaşma önerisine "Aynen öyle" dedi.
+- Dal: `claude/project-thread-d2wk8t`. Deneme: https://claude-project-thread-d2wk8t.huppio.pages.dev/tr/oyun/slime/ Dosyalar: `player.js`, `Player.astro`, on dil, `tests/browser.mjs`.
+- Testler: birim, derleme, ilgili iki tarayıcı testi ve iki oyunun video testi geçti. Bütün tarayıcı testi ve `test:reklam` burada çalıştırılmadı. Gerçek telefonda denenmedi.
+- **Rapor:** Videodaki huppio.com yazısı kalktı, videoyla birlikte oyunun bağlantısını göndermek kolaylaştı; Fuat'ın denemesi bekleniyor.
