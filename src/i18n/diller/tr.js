@@ -9,7 +9,7 @@ export default {
   ui: {
     skip: 'İçeriğe geç', mainMenu: 'Ana menü', language: 'Dil',
     games: 'Oyunlar', tv: 'Televizyon', how: 'Nasıl çalışır',
-    footNote: 'Kameranın görüntüsü cihazından çıkmaz. El takibi tarayıcının içinde yapılır.',
+    footCount: '{n} oyun, kamerayla ya da kamerasız, ücretsiz', footNote: 'Kameranın görüntüsü cihazından çıkmaz. El takibi tarayıcının içinde yapılır.',
     allGames: 'Bütün oyunlar', playOnTv: 'Televizyonda oyna', about: 'Hakkında ve iletişim',
     imprint: 'Impressum', privacy: 'Gizlilik', cookies: 'Çerezler', terms: 'Kullanım koşulları', cookiePrefs: 'Çerez tercihleri',
     consent: 'Çerez izni', consentText: 'Oyunlar ücretsiz, geliri reklamdan geliyor. Kabul edersen Google reklam göstermek için çerez kullanır. Reddedersen reklam yüklenmez, oyunlar aynen çalışır. 16 yaşından küçüksen bu seçimi ailen yapmalı.',

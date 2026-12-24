@@ -8,7 +8,7 @@ export default {
   ui: {
     skip: 'Aller au contenu', mainMenu: 'Menu principal', language: 'Langue',
     games: 'Jeux', tv: 'Télé', how: 'Comment ça marche',
-    footNote: 'L’image de ta caméra ne quitte pas ton appareil. Le suivi des mains se fait dans ton navigateur.',
+    footCount: '{n} jeux, avec ou sans caméra, gratuits', footNote: 'L’image de ta caméra ne quitte pas ton appareil. Le suivi des mains se fait dans ton navigateur.',
     allGames: 'Tous les jeux', playOnTv: 'Jouer sur la télé', about: 'À propos et contact',
     imprint: 'Mentions légales', privacy: 'Confidentialité', cookies: 'Cookies', terms: 'Conditions d’utilisation', cookiePrefs: 'Réglages des cookies',
     consent: 'Consentement aux cookies', consentText: 'Les jeux sont gratuits et financés par la publicité. Si tu acceptes, Google utilise des cookies pour afficher des annonces. Si tu refuses, aucune publicité n’est chargée et les jeux marchent tout aussi bien. Si tu as moins de 16 ans, c’est à tes parents de choisir.',

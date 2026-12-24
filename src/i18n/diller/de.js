@@ -8,7 +8,7 @@ export default {
   ui: {
     skip: 'Zum Inhalt', mainMenu: 'Hauptmenü', language: 'Sprache',
     games: 'Spiele', tv: 'Fernseher', how: 'So geht’s',
-    footNote: 'Dein Kamerabild verlässt dein Gerät nicht. Die Handerkennung läuft in deinem Browser.',
+    footCount: '{n} Spiele, mit oder ohne Kamera, kostenlos', footNote: 'Dein Kamerabild verlässt dein Gerät nicht. Die Handerkennung läuft in deinem Browser.',
     allGames: 'Alle Spiele', playOnTv: 'Am Fernseher spielen', about: 'Über uns und Kontakt',
     imprint: 'Impressum', privacy: 'Datenschutz', cookies: 'Cookies', terms: 'Nutzungsbedingungen', cookiePrefs: 'Cookie-Einstellungen',
     consent: 'Cookie-Einwilligung', consentText: 'Die Spiele sind kostenlos und werden durch Werbung bezahlt. Wenn du zustimmst, verwendet Google Cookies, um Werbung zu zeigen. Wenn du ablehnst, wird keine Werbung geladen und die Spiele funktionieren genauso. Bist du unter 16, müssen deine Eltern das entscheiden.',

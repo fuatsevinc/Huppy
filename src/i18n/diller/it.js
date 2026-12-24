@@ -8,7 +8,7 @@ export default {
   ui: {
     skip: 'Vai al contenuto', mainMenu: 'Menu principale', language: 'Lingua',
     games: 'Giochi', tv: 'TV', how: 'Come funziona',
-    footNote: 'L’immagine della fotocamera non lascia il tuo dispositivo. Il riconoscimento delle mani avviene nel tuo browser.',
+    footCount: '{n} giochi, con o senza fotocamera, gratis', footNote: 'L’immagine della fotocamera non lascia il tuo dispositivo. Il riconoscimento delle mani avviene nel tuo browser.',
     allGames: 'Tutti i giochi', playOnTv: 'Gioca sulla TV', about: 'Chi siamo e contatti',
     imprint: 'Note legali', privacy: 'Privacy', cookies: 'Cookie', terms: 'Condizioni d’uso', cookiePrefs: 'Impostazioni dei cookie',
     consent: 'Consenso ai cookie', consentText: 'I giochi sono gratis e si pagano con la pubblicità. Se accetti, Google usa i cookie per mostrare annunci. Se rifiuti, non viene caricata pubblicità e i giochi funzionano lo stesso. Se hai meno di 16 anni, devono scegliere i tuoi genitori.',

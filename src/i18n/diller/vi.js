@@ -8,7 +8,7 @@ export default {
   ui: {
     skip: 'Đến nội dung chính', mainMenu: 'Menu chính', language: 'Ngôn ngữ',
     games: 'Trò chơi', tv: 'TV', how: 'Cách hoạt động',
-    footNote: 'Hình ảnh từ camera không bao giờ rời khỏi thiết bị của bạn. Việc theo dõi bàn tay chạy ngay trong trình duyệt.',
+    footCount: '{n} trò chơi, có hoặc không cần camera, miễn phí', footNote: 'Hình ảnh từ camera không bao giờ rời khỏi thiết bị của bạn. Việc theo dõi bàn tay chạy ngay trong trình duyệt.',
     allGames: 'Tất cả trò chơi', playOnTv: 'Chơi trên TV', about: 'Giới thiệu và liên hệ',
     imprint: 'Thông tin pháp lý', privacy: 'Quyền riêng tư', cookies: 'Cookie', terms: 'Điều khoản sử dụng', cookiePrefs: 'Cài đặt cookie',
     consent: 'Đồng ý sử dụng cookie', consentText: 'Trò chơi miễn phí nhờ có quảng cáo. Nếu bạn đồng ý, Google dùng cookie để hiển thị quảng cáo. Nếu bạn từ chối, quảng cáo không được tải và trò chơi vẫn hoạt động như thường. Nếu bạn dưới 16 tuổi, hãy để cha mẹ chọn.',

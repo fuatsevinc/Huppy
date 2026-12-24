@@ -6,7 +6,7 @@ import '@fontsource/rubik/latin-800.css'; import '@fontsource/rubik/latin-ext-80
 import '../styles/site.css';
 // Rubik'te Vietnamca harf yok. Vietnamca sayfada aynı adla Nunito verilir, böylece oyun ekranındaki yazılar da onu kullanır. Japoncada cihazın kendi yazı tipi görünür.
 import viLatin from '@fontsource-variable/nunito/files/nunito-latin-wght-normal.woff2?url'; import viExt from '@fontsource-variable/nunito/files/nunito-vietnamese-wght-normal.woff2?url';
-import { SITE, ADS } from '../config/site.js'; import Languages from '../components/Languages.astro'; import { texts, bare, LANGS, INFO } from '../i18n/index.js'; import { groups, TEXTS } from '../i18n/bolumler.js'; import { QUESTIONS } from '../i18n/sorular.js'; import { FAMILIES } from '../i18n/aileler.js'; import { APP, APP_TEXTS } from '../i18n/uygulama.js';
+import { SITE, ADS } from '../config/site.js'; import Languages from '../components/Languages.astro'; import { texts, bare, LANGS, INFO } from '../i18n/index.js'; import { groups, TEXTS } from '../i18n/bolumler.js'; import { QUESTIONS } from '../i18n/sorular.js'; import { FAMILIES } from '../i18n/aileler.js'; import { APP, APP_TEXTS } from '../i18n/uygulama.js'; import { CATALOG } from '../data/catalog.js';
 const { lang } = Astro.params, { site, ui } = texts(lang), to = p => `/${lang}${p}`;
 const { title, description = site.description, image = `/og/${lang}.jpg`, wide = false, schema = null, noindex = false } = Astro.props;
 const full = title ? `${title} | ${SITE.name}` : `${SITE.name}: ${site.title}`;
@@ -15,6 +15,8 @@ const here = Astro.url.pathname;
 const showConsent = !!ADS.publisherId || !!import.meta.env.PUBLIC_REKLAM_ONIZLEME;
 const face = (url, range) => [400, 600, 700, 800].map(w => `@font-face{font-family:Rubik;font-weight:${w};font-display:swap;src:url(${url}) format('woff2');unicode-range:${range}}`).join('');
 const viFont = lang === 'vi' && face(viLatin, 'U+0000-00FF,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212') + face(viExt, 'U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+1EA0-1EF9,U+20AB');
+// Oyun sayısı listeden gelir, yeni oyun eklenince satır kendiliğinden değişir.
+const [countStart, countEnd] = ui.footCount.split('{n}');
 const nav = [[to('/'), ui.games], ...(APP ? [] : [[to('/tv/'), ui.tv]]), [to('/nasil-calisir/'), ui.how]];
 ---
 <!doctype html>
@@ -45,7 +47,7 @@ const nav = [[to('/'), ui.games], ...(APP ? [] : [[to('/tv/'), ui.tv]]), [to('/n
 </div></header>}
 <slot />
 {!wide && <footer class="end"><div class="wrap">
-  <div class="first"><a class="logo" href={to('/')}><img src="/huppio/logo.webp" width="144" height="48" alt={SITE.name} /></a><p>{APP ? APP_TEXTS[lang].foot : ui.footNote}</p></div>
+  <div class="first"><a class="logo" href={to('/')}><img src="/huppio/logo.webp" width="144" height="48" alt={SITE.name} /></a><p class="count">{countStart}<b>{CATALOG.length}</b>{countEnd}</p><p>{APP ? APP_TEXTS[lang].foot : ui.footNote}</p></div>
   <ul><li><a href={to('/#oyunlar')}>{ui.allGames}</a></li>{!APP && <li><a href={to('/tv/')}>{ui.playOnTv}</a></li>}<li><a href={to('/nasil-calisir/')}>{ui.how}</a></li>{!APP && <li><a href={to('/sorular/')}>{QUESTIONS[lang].title}</a></li>}<li><a href={to('/aileler/')}>{FAMILIES[lang].name}</a></li><li><a href={to('/hakkinda/')}>{ui.about}</a></li></ul>
   <ul aria-label={TEXTS[lang].more}>{groups(lang).map(g => <li><a href={g.url}>{g.name}</a></li>)}</ul>
   <ul><li><a href={to('/impressum/')}>{ui.imprint}</a></li><li><a href={to('/gizlilik/')}>{ui.privacy}</a></li>{!APP && <li><a href={to('/cerezler/')}>{ui.cookies}</a></li>}<li><a href={to('/kosullar/')}>{ui.terms}</a></li>{showConsent && <li><button data-izin-ac>{ui.cookiePrefs}</button></li>}</ul>

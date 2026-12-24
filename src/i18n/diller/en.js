@@ -8,7 +8,7 @@ export default {
   ui: {
     skip: 'Skip to content', mainMenu: 'Main menu', language: 'Language',
     games: 'Games', tv: 'TV', how: 'How it works',
-    footNote: 'Your camera picture never leaves your device. Hand tracking runs inside your browser.',
+    footCount: '{n} games, with or without a camera, free', footNote: 'Your camera picture never leaves your device. Hand tracking runs inside your browser.',
     allGames: 'All games', playOnTv: 'Play on TV', about: 'About and contact',
     imprint: 'Legal notice', privacy: 'Privacy', cookies: 'Cookies', terms: 'Terms of use', cookiePrefs: 'Cookie settings',
     consent: 'Cookie consent', consentText: 'The games are free and paid for by ads. If you accept, Google uses cookies to show ads. If you decline, no ads are loaded and the games work just the same. If you are under 16, a parent should make this choice.',
