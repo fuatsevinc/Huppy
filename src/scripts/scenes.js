@@ -31,6 +31,7 @@ export const scenes = {
   sling:  ['#ffa45c','#a8321a','topbot1 yildiz robot-sevinc'],
   brick:  ['#7a4df0','#1c1046',''],
   sketch: ['#6a2bd0','#180833',''],
+  facts: ['#7a5bd6','#2a1f66','ordek ayi roket g-saturn g-gunes h-penguen g-mars'],
   boxes: ['#8fdcf7','#4c9a3f','ordek ayi'],
   lamp: ['#2b2a72','#141040','h-tilki h-tavsan h-ayi'],
   dig: ['#e59a4e','#8a4d1e','k-trex d-trex'],
@@ -385,6 +386,12 @@ export function paint(ctx, id, time, target) {
       if(X>0){ run('#ffd9fb',4,max(12,X-11),Math.min(86,X)); line('#ff2fe650',4,X,0,X,100); line('#ff4fe9',1.3,X,0,X,100); if(X>12&&X<86){ oval('#ff18e060',X,at(X),10); oval('#ff18e0',X,at(X),6.5); oval('#fff',X,at(X),2.2); note(X+5,at(X)-13-3*beat,'#ffeb59'); } }
       else { oval('#c8ff3c',end,at(end),3.4); oval('#fff',end,at(end),1.4); }
       break;
+    }
+    case 'facts': {
+      // Soru gelir, doğru kart yeşillenir, ördeğin roketi gezegene doğru bir adım gider.
+      const t=time, u=t%2.6, n=Math.floor(t/2.6)%3, ok=u>1.1, d=ok?Math.min(1,(u-1.1)*2):0, X=20+(n+d)*15, ship=(who,X,Y)=>{ draw('roket',X,Y,19,Math.PI/2); draw(who,X-10,Y-1,13); };
+      x.fillStyle='#ffffffb0'; for(let i=0;i<14;i++) x.fillRect(i*37%100,i*23%60,1,1); draw('g-saturn',87,16,24); if(d>0&&d<1){ x.fillStyle='#ffcb2e'; x.beginPath(); x.arc(X-18,10,3.4,0,7); x.fill(); } ship('ordek',X,10); ship('ayi',33,25);
+      ['h-penguen','g-gunes','g-mars'].forEach((k,i)=>{ const hit=ok&&i===n, c=20+i*30; x.beginPath(); x.roundRect(c-13,36,26,22,5); x.fillStyle=hit?'#b9f5c2':'#fff'; x.fill(); if(hit){ x.strokeStyle='#1a9a43'; x.lineWidth=2; x.stroke(); } draw(k,c,47,hit?22:19); }); break;
     }
     case 'boxes': {
       // Çitler sırayla çekilir, kapanan bahçeye sahibi gelir. Kısa döngüye sığmadığı için gerçek süreyle ilerler.
