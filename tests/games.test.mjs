@@ -18,6 +18,7 @@ import { drawFront } from '../src/engine/hand.js';
 import { apart, newCount } from '../src/engine/count.js';
 import { jellyAt, makeThrow, path, RULES as BEAM, THROWS } from '../src/engine/beam.js';
 import { flow, wrong } from '../src/engine/circuit.js';
+import { SPOTS as LAMP_SPOTS, RULES as LAMP_RULES } from '../src/engine/lamp.js';
 import { newDig, DINOS as FOSSILS, RULES as DIG_RULES } from '../src/engine/dig.js';
 import { newCase, RULES as SLEUTH_RULES, solve as solveClue } from '../src/engine/sleuth.js';
 import { LANGS as LINGO_LANGS, pool as lingoPool, romaji, WORDS as LEXICON } from '../src/engine/lingo.js';
@@ -2237,4 +2238,37 @@ test('dinozor kazısı: duran, kaybolan ve bir anda sıçrayan el toprak kaldır
 
 test('dinozor kazısı: her ekranda kazı alanı ve kartlar ayrı durur', () => {
   for (const mode in DIG_RULES) for (const [W, H] of [[1280, 720], [1280, 640], [1280, 590], [960, 720], [640, 1280], [720, 1280], [640, 960], [720, 960]]) { const g = new Game('dig', W, H, null, { touch: true, mode }); g.digDeal(); for (const ask of [0, 1]) { const P = g.digPlace(ask), n = DIG_RULES[mode].cards, m = `${mode} ${W}x${H} ${ask}`, all = [{ ...P.site, hw: P.site.w / 2, hh: P.site.h / 2 }, ...(ask ? Array.from({ length: n }, (_, i) => ({ ...P.card.at(i), hw: P.card.hw, hh: P.card.hh })) : [])]; all.forEach((a, i) => { assert.ok(a.x - a.hw > 0 && a.x + a.hw < W * .98, `${m} yan ${i}`); assert.ok(a.y - a.hh > P.text.y + P.text.z * .5, `${m} yazı ${i}`); assert.ok(a.y + a.hh < H * .89, `${m} alt ${i}`); if (i) assert.ok(a.hw > g.U * .09 && a.hh > g.U * .09, `${m} küçük ${a.hw} ${a.hh}`); all.slice(i + 1).forEach((b, j) => { assert.ok(Math.abs(a.x - b.x) >= a.hw + b.hw || Math.abs(a.y - b.y) >= a.hh + b.hh, `${m} çakışma ${i} ${j}`); if (W === 1280 && H === 720) assert.ok(Math.hypot(a.x - b.x, a.y - b.y) >= 95); }); }); } }
+});
+
+// --- Sihirli fener ---
+const lighting = (mode, W = 1280, H = 720) => { const g = new Game('lamp', W, H, null, { touch: true, mode }), t = new Touch(), step = (n = 1) => { for (let i = 0; i < n && !g.over; i++) g.update(1 / 60, t.hands(g, 1 / 60)); }; g.wait = 0; step(60); return { g, t, step }; };
+const lightOn = (s, id) => { const b = s.g.lampSpots().find(b => b.id === id); assert.ok(b, id); tap(s, b.x, b.y); s.step(2); };
+// Gördüğü hayvanı bekler, görmediği yeri geçer; saklanma yerlerini önceden bilmez.
+const huntNight = s => { const { g } = s, Q = g.lamp_, hard = g.mode.id === 'renk'; for (let r = 0; r < 4 && Q.phase === 'ara'; r++) for (let i = 0; i < LAMP_SPOTS && Q.phase === 'ara'; i++) { lightOn(s, 'y' + i); s.step(18); const here = () => Q.beasts.find(b => b.at === i && !b.found); if (hard && here()) for (let c = 0; c < 3 && g.lampBlack(); c++) lightOn(s, 'f' + (Q.color + 1) % 3); for (let n = 0; n < 70 && here() && Q.phase === 'ara'; n++) s.step(1); } };
+
+test('sihirli fener: her gecenin hayvanları ayrı yerdedir, on dilin yazıları hazırdır', async () => {
+  for (const mode in LAMP_RULES) for (let r = 0; r < 60; r++) { const g = new Game('lamp', 1280, 720, null, { touch: true, mode }); for (let k = 0; k < 5; k++) { g.lampDeal(); const B = g.lamp_.beasts; assert.equal(B.length, LAMP_RULES[mode].n[k]); assert.equal(new Set(B.map(b => b.at)).size, B.length); assert.equal(new Set(B.map(b => b.pic)).size, B.length); assert.ok(B.every(b => b.at < LAMP_SPOTS && (mode === 'renk' ? b.c >= 0 && b.c < 3 : b.c === -1))); assert.equal(B.filter(b => b.shy).length, k >= LAMP_RULES[mode].shy ? 1 : 0); if (mode === 'renk') assert.equal(new Set(B.map(b => b.c)).size, 3); } }
+  const { existsSync } = await import('node:fs'); for (const k of GAMES.find(g => g.id === 'lamp').art) assert.ok(existsSync(new URL(`../public/sprites/${k}.webp`, import.meta.url)), k);
+  for (const l of ['tr', 'de', 'en', 'fr', 'es', 'it', 'nl', 'pt', 'vi', 'ja']) { const find = o => o?.lampWords ? o : o && typeof o === 'object' ? Object.values(o).map(find).find(Boolean) : null, w = find({ ...(await import(`../src/i18n/diller/${l}.js`)) }).lampWords; assert.equal(w.length, 4, l); assert.ok(w[0].includes('{n}'), l); }
+});
+
+test('sihirli fener: ormanı sırayla tarayan pil yarılanmadan hepsini bulur', () => {
+  for (const mode in LAMP_RULES) for (const [W, H] of [[1280, 720], [640, 1280], [720, 960]]) { const s = lighting(mode, W, H), { g } = s; let n = 0; while (!g.over && n++ < 200) { const Q = g.lamp_; if (Q.phase === 'ara' && Q.t > .8) { huntNight(s); assert.equal(Q.phase, 'sabah', `${mode} ${W}x${H} ${Q.k}`); } else s.step(10); } assert.ok(g.over); assert.equal(g.score, 15, `${mode} ${W}x${H}`); }
+});
+
+test('sihirli fener: ürkek hayvan bir kez kaçar, biten pil yalnızca yıldız düşürür', () => {
+  const s = lighting('kolay'), { g } = s; g.lampDeal(); g.lampDeal(); const Q = g.lamp_; assert.equal(Q.k, 2); Q.light = { x: 0, y: 0 }; s.step(60); const b = Q.beasts.find(b => b.shy), from = b.at; lightOn(s, 'y' + from); s.step(30); assert.notEqual(b.at, from); assert.equal(b.found, 0); assert.equal(b.shy, false); s.step(50); lightOn(s, 'y' + b.at); s.step(60); assert.ok(b.found); Q.power = 0; assert.equal(g.lampStars(), 1); huntNight(s); assert.equal(Q.phase, 'sabah'); assert.equal(g.score, 1);
+});
+
+test('sihirli fener: hayvan yalnızca kendi renginde bulunur', () => {
+  const s = lighting('renk'), { g } = s, Q = g.lamp_, b = Q.beasts[0], wrong = (b.c + 1) % 3; lightOn(s, 'f' + wrong); assert.equal(Q.color, wrong); const light = { ...Q.light }; lightOn(s, 'y' + b.at); s.step(120); assert.equal(b.found, 0); assert.ok(g.lampBlack()); assert.notDeepEqual(Q.light, light); lightOn(s, 'f' + b.c); assert.ok(!g.lampBlack()); s.step(60); assert.ok(b.found);
+});
+
+test('sihirli fener: kamerada kaybolan el bulmaz, renk düğmesi beklemeyle basılır', () => {
+  const g = new Game('lamp', 1280, 720, null, { mode: 'renk' }), h = { hs: 90, l: [] }, pose = p => { h.l = Array.from({ length: 21 }, (_, i) => ({ x: p.x, y: p.y + (i === 0 ? 90 : 0) })); }, go = n => { for (let i = 0; i < n; i++) g.update(1 / 60, [h]); }, off = { x: 640, y: 20 }; pose(off); g.wait = 0; go(90); const Q = g.lamp_, P = g.lampPlace(), b = Q.beasts[0]; Q.color = b.c; const next = (b.c + 1) % 3;
+  pose(P.lamps[next]); go(10); assert.equal(Q.color, b.c); go(40); assert.equal(Q.color, next); pose(off); go(20); pose(P.lamps[b.c]); go(60); assert.equal(Q.color, b.c); pose(P.at(b.at)); h.lost = true; go(90); assert.equal(b.found, 0); h.lost = false; go(90); assert.ok(b.found); assert.equal(g.turned(390, 844).lamp_, Q);
+});
+
+test('sihirli fener: her ekranda saklanma yerleri ve renk düğmeleri ayrı durur', () => {
+  for (const mode in LAMP_RULES) for (const [W, H] of [[1280, 720], [1280, 640], [1280, 590], [960, 720], [640, 1280], [720, 1280], [640, 960], [720, 960]]) { const g = new Game('lamp', W, H, null, { touch: true, mode }); g.lampDeal(); const P = g.lampPlace(), S = g.lampSpots(), m = `${mode} ${W}x${H}`; assert.equal(S.length, LAMP_SPOTS + (mode === 'renk' ? 3 : 0)); S.forEach((a, i) => { assert.ok(a.x - a.r > 0 && a.x + a.r < W * .98, `${m} yan ${a.id}`); assert.ok(a.y - a.r > P.text.y + P.text.z * .5, `${m} yazı ${a.id}`); assert.ok(a.y + a.r < H * .89, `${m} alt ${a.id}`); assert.ok(a.r > g.U * .055, `${m} küçük ${a.id} ${a.r / g.U}`); S.slice(i + 1).forEach(b => { const d = Math.hypot(a.x - b.x, a.y - b.y); assert.ok(d > (a.r + b.r) * .9, `${m} çakışma ${a.id} ${b.id}`); if (W === 1280 && H === 720) assert.ok(d >= 95, `${m} ara ${a.id} ${b.id} ${d}`); }); }); }
 });
