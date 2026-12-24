@@ -132,6 +132,7 @@ export default {
       pose: 'Sleep de handen en voeten in de juiste houding',
       free: 'Tik op een plaatje om te verven, sleep op een lege plek voor een snaar',
     },
+    near: 'Van dichtbij bekijken', nearBack: 'Terug naar het spel', nearIn: 'Dichterbij', nearOut: 'Verder weg', nearNext: 'Volgende', nearPrev: 'Vorige', nearHand: 'Draai met je hand, haal je handen uit elkaar om in te zoomen', nearTouch: 'Draai met je vinger, zoom met twee vingers',
     watch: 'Kijk', turn: 'Jouw beurt', rewatch: 'Kijk nog eens', bravo: 'Goed zo!',
     rpsCount: ['Steen', 'Papier', 'Schaar', 'Nu!'], rpsResult: ['Gelijk', 'Gewonnen!', 'Verloren'], rpsHand: 'Laat je hand zien', you: 'Jij', computer: 'Computer',
     bodyLost: 'Ik zie je niet, kom terug', bodyFront: 'Ga voor de camera staan', bodyFeet: 'Ga achteruit, laat je voeten zien', bodyHead: 'Ga achteruit, laat je hoofd zien', bodyRight: 'Iets naar rechts', bodyLeft: 'Iets naar links', bodyNear: 'Kom iets dichterbij', bodyGood: 'Mooi, blijf zo staan',

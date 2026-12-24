@@ -19,6 +19,8 @@ Object.assign(Game.prototype, {
   },
   // Oyuncakların dokunulan yerleri.
   seekSpots() { const S = this.seek_, P = this.seekPlace(); return S ? S.toys.map(t => ({ t, x: P.at[t.at].x, y: P.at[t.at].y - P.ch * (LIFT[t.at] || 0), r: P.r * (SMALL[t.at] || 1) })) : []; },
+  // Yakından bakılabilecekler (closeup.js). Aranan oyuncak belli olmasın diye odadaki bütün oyuncaklar gösterilir.
+  seekNear() { return (this.seek_?.toys || []).map(t => ({ name: t.kind })); },
   seekRoom() {
     const hide = this.mode.id === 'dolap', n = hide ? 8 : COUNT[Math.min(4, this.level - 1)], kinds = mixed(TOYS).slice(0, n), last = this.seek_?.target;
     this.seek_ = { toys: mixed([...Array(hide ? 8 : 10).keys()]).slice(0, n).map((at, i) => ({ at, kind: kinds[i], hold: 0, open: 0, show: 0, no: 0 })), target: kinds.find(k => k !== last), found: 0, goal: hide ? 4 : Math.max(3, n - 2), fly: null, age: 0 };

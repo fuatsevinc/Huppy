@@ -38,6 +38,8 @@ Object.assign(Game.prototype, {
   homesAt(i) { const P = this.homesPlace(), n = this.homes_.homes.length, row = i / P.cols | 0, rows = Math.ceil(n / P.cols), count = Math.min(P.cols, n - row * P.cols); return { x: P.cx + (i % P.cols - (count - 1) / 2) * P.gap, y: P.cy + (row - (rows - 1) / 2) * P.rowGap, s: P.s }; },
   homesOver(p, pad = .5) { const S = this.homes_, i = S.homes.findIndex((k, i) => { const h = this.homesAt(i); return !S.in.has(k) && Math.abs(p.x - h.x) < h.s * pad && Math.abs(p.y - h.y) < h.s * pad; }); return i < 0 ? undefined : i; },
   homesSpots() { const S = this.homes_; return S ? [...S.things, ...S.homes.map((k, i) => this.homesAt(i)).filter((_, i) => !S.in.has(S.homes[i])), this.homesPlace().hint] : []; },
+  // Yakından bakılabilecekler (closeup.js).
+  homesNear() { const S = this.homes_; return !S || S.won ? [] : [...S.things.map(t => t.kind), ...S.in.keys()].map(k => ({ name: 'h-' + k })); },
   homesDeal(k) {
     const old = this.homes_, list = old?.list || newVillage(this.mode.id), q = list[k]; this.grips?.clear(); this.chosen = null;
     this.homes_ = { list, k, homes: q.homes, in: new Map(), t: 0, idle: 0, wrong: 0, hints: 0, glow: null, no: 9, won: 0, over: 0, things: q.pets.map((kind, i) => ({ kind, i, r: 1, x: this.W / 2, y: this.H * 1.2, on: 0 })) }; this.homesHome();

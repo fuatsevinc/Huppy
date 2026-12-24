@@ -132,6 +132,7 @@ export default {
       pose: 'Trascina mani e piedi per copiare la posa',
       free: 'Tocca una figura per colorarla, trascina nel vuoto per tendere una corda',
     },
+    near: 'Guarda da vicino', nearBack: 'Torna al gioco', nearIn: 'Più vicino', nearOut: 'Più lontano', nearNext: 'Successivo', nearPrev: 'Precedente', nearHand: 'Giralo con la mano, allarga le mani per avvicinarlo', nearTouch: 'Giralo con un dito, ingrandisci con due dita',
     watch: 'Guarda', turn: 'Tocca a te', rewatch: 'Guarda ancora', bravo: 'Ottimo!',
     rpsCount: ['Sasso', 'Carta', 'Forbici', 'Mostra!'], rpsResult: ['Pareggio', 'Hai vinto!', 'Hai perso'], rpsHand: 'Mostra la mano', you: 'Tu', computer: 'Computer',
     bodyLost: 'Non ti vedo, torna davanti', bodyFront: 'Mettiti davanti alla fotocamera', bodyFeet: 'Vai indietro, mostra i piedi', bodyHead: 'Vai indietro, mostra la testa', bodyRight: 'Un po’ a destra', bodyLeft: 'Un po’ a sinistra', bodyNear: 'Avvicinati un po’', bodyGood: 'Perfetto, resta così',

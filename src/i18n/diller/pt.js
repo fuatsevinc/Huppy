@@ -132,6 +132,7 @@ export default {
       pose: 'Arraste as mãos e os pés para copiar a pose',
       free: 'Toque em um desenho para pintar, arraste no vazio para esticar uma corda',
     },
+    near: 'Ver de perto', nearBack: 'Voltar ao jogo', nearIn: 'Mais perto', nearOut: 'Mais longe', nearNext: 'Próximo', nearPrev: 'Anterior', nearHand: 'Gire com a mão, afaste as duas mãos para aproximar', nearTouch: 'Gire com um dedo, aproxime com dois dedos',
     watch: 'Observe', turn: 'Sua vez', rewatch: 'Observe de novo', bravo: 'Muito bem!',
     rpsCount: ['Pedra', 'Papel', 'Tesoura', 'Já!'], rpsResult: ['Empate', 'Você ganhou!', 'Você perdeu'], rpsHand: 'Mostre a mão', you: 'Você', computer: 'Computador',
     bodyLost: 'Não vejo você, volte para a tela', bodyFront: 'Fique na frente da câmera', bodyFeet: 'Afaste-se para mostrar os pés', bodyHead: 'Afaste-se para mostrar a cabeça', bodyRight: 'Um pouco para a direita', bodyLeft: 'Um pouco para a esquerda', bodyNear: 'Chegue um pouco mais perto', bodyGood: 'Ótimo, fique assim',

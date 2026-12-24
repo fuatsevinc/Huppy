@@ -22,3 +22,7 @@ Bir oyun dört parçadan oluşur. Örnek: `kaleci`.
 Sayfa, menü, site haritası ve kural testi kendiliğinden oluşur. Eksik içerik `npm test` ve `npm run build` sırasında hata verir.
 
 Oyunun arama kutusuna yazılan adını `src/i18n/aramalar.js` içine bütün dillerde ekle (ör. "Balon patlatma oyunu"). Başlıkta ve sayfada görünür. Başka bir oyunun ya da markanın adını yazma. Oyun matematik, fen, zekâ ya da aynı ekranda iki kişilikse kimliğini `src/i18n/bolumler.js` içindeki uygun `pick` listesine de ekle.
+
+## Yakından bak
+
+Üç boyutlu resmi olan nesneler büyütülüp elle çevrilebilir (`src/engine/closeup.js`). Oyunda bunu açmak için `<kimlik>Near()` yöntemi yeter: o anda bakılabilecek nesnelerin listesini döndürür, `[{ name: 'h-kopek', label: 'Köpek' }]`. `name`, `tools/art/props.js` içindeki resim adıdır; `label` boş kalabilir. Bakmak cevabı ele verecekse boş liste döndür. Liste doluysa büyüteç düğmesi kendiliğinden çıkar, bakarken oyun bekler. Oyun doğrudan bir nesneyi açmak isterse `this.look = 'h-kopek'` yazar.

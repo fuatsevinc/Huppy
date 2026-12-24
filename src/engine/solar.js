@@ -3,7 +3,7 @@ import './carry.js';
 import { GAMES, Game, SPRITES, sticker } from './games.js';
 import { T } from '../i18n/oyun.js';
 const TAU = Math.PI * 2, INK = '#1c1430', FONT = 'Rubik,system-ui,sans-serif', clamp = (v, a, b) => Math.min(b, Math.max(a, v)), mixed = a => { const b = [...a]; for (let i = b.length; --i > 0;) { const j = Math.random() * (i + 1) | 0; [b[i], b[j]] = [b[j], b[i]]; } return b; };
-export const HOLD = .55;
+export const HOLD = .55, PEEK = 1.3;
 // Güneş'e uzaklık sırası. Adlar dil dosyalarında bu sırayla durur. SIZES: gezegenin gövdesinin yarıçapı; gerçek oranlar ekrana sığmaz, yalnızca büyüklük sırası doğrudur.
 export const PLANETS = ['merkur', 'venus', 'dunya', 'mars', 'jupiter', 'saturn', 'uranus', 'neptun'];
 export const SIZES = { merkur: .5, venus: .6, dunya: .63, mars: .55, jupiter: 1.05, saturn: .82, uranus: .72, neptun: .69 };
@@ -37,6 +37,15 @@ Object.assign(Game.prototype, {
   // Parmağın üstünde olduğu yörünge yeri. all: dolu olanlar da sayılır (soru turu).
   solarOver(p, all = false) { const Q = this.solar_, P = this.solarPlace(), near = PLANETS.map((k, i) => [Math.hypot(P.at(i).x - p.x, P.at(i).y - p.y), i, k]).filter(([d, , k]) => d < P.big * 1.15 && (all || !Q.in.has(k))).sort((a, b) => a[0] - b[0])[0]; return near ? near[1] : -1; },
   solarSpots() { const Q = this.solar_; if (Q?.phase !== 'plan') return []; const P = this.solarPlace(), S = PLANETS.map((k, i) => ({ id: k, i, r: P.big, ...P.at(i) })); return Q.ask === undefined ? [...Q.things, ...S.filter(s => !Q.in.has(s.id))] : S; },
+  // Yakından bakılabilecekler (closeup.js).
+  solarNear() { const Q = this.solar_; if (Q?.phase !== 'plan') return []; const { named } = RULES[this.mode.id]; return [...Q.things.map(t => t.kind), ...PLANETS.filter(k => Q.in.has(k))].map(k => ({ name: 'g-' + k, label: named ? T.planets[PLANETS.indexOf(k)] : '' })); },
+  // Yerindeki gezegene dokununca ya da parmak üstünde uzunca durunca gezegen yakından açılır. Taşırken ve soru turunda açılmaz.
+  solarPeek(dt, hands) {
+    const Q = this.solar_, P = this.solarPlace(); if (Q.ask !== undefined || this.chosen || Q.things.some(t => this.carried(t))) { Q.peek = null; return; }
+    const at = h => PLANETS.find((k, i) => { const a = P.at(i); return Q.in.has(k) && Math.hypot(a.x - h.l[8].x, a.y - h.l[8].y) < Math.max(P.ring * .8, P.big * SIZES[k]); });
+    if (this.touch) { const k = hands.filter(h => h.tap).map(at).find(Boolean); if (k) this.look = 'g-' + k; return; }
+    const k = hands.map(at).find(Boolean); if (!k) { Q.peek = null; Q.seen = null; } else if (k !== Q.seen) { if (Q.peek?.k !== k) Q.peek = { k, t: 0 }; if ((Q.peek.t += dt) > PEEK) { Q.peek = null; Q.seen = k; this.look = 'g-' + k; } }
+  },
   solarDeal() {
     const o = this.solar_, k = (o?.k ?? -1) + 1, list = o?.list || newTrip(this.mode.id), { put = [], ask } = list[k]; this.grips?.clear(); this.chosen = null;
     this.solar_ = { k, list, ask, in: new Map(PLANETS.filter(p => !put.includes(p)).map(p => [p, -9])), things: put.map((kind, i) => ({ kind, i, r: 1, x: this.W / 2, y: this.H * 1.2, on: 0 })), wrong: 0, slips: {}, no: 9, why: 0, bad: null, phase: 'plan', t: 0, idle: 0, hold: {}, lock: null, over: false }; this.solarHome();
@@ -52,7 +61,7 @@ Object.assign(Game.prototype, {
       const P = this.solarPlace(), over = (h, b) => Math.hypot(h.l[8].x - b.x, h.l[8].y - b.y) < P.big * 1.05; if (Q.lock && !seen.some(h => over(h, Q.lock))) Q.lock = null;
       for (const b of this.solarSpots()) { const on = Q.lock?.id !== b.id && seen.some(h => over(h, b) && (!this.touch || h.tap)); if (!on) { if (Q.hold[b.id]) Q.hold[b.id] = Math.max(0, Q.hold[b.id] - dt * 3); continue; } Q.hold[b.id] = this.touch ? 1 : (Q.hold[b.id] || 0) + dt / HOLD; if (Q.hold[b.id] >= 1) { Q.hold = {}; if (!this.touch) Q.lock = b; this.solarAnswer(b.id); return; } } return;
     }
-    if (Q.t < .5) return; for (const { thing, x, y } of this.carry(dt, seen, Q.things, { magnet: true })) { const i = this.solarOver({ x, y }); if (i >= 0) this.solarPut(thing, i); if (Q.phase === 'won') return; }
+    if (Q.t < .5) return; this.solarPeek(dt, seen); for (const { thing, x, y } of this.carry(dt, seen, Q.things, { magnet: true })) { const i = this.solarOver({ x, y }); if (i >= 0) this.solarPut(thing, i); if (Q.phase === 'won') return; }
     // Kamerada gezegen yörüngesinin üstünde kısa süre durunca yerleşir. Doğru ve yanlış yer aynı süreyi ister, yoksa gezdirerek bulunurdu.
     if (!this.touch) for (const t of [...Q.things]) { const i = this.carried(t) ? this.solarOver(t) : -1; t.on = i < 0 || i !== t.aim ? 0 : t.on + dt; t.aim = i; if (i >= 0 && t.on > HOLD) { this.solarPut(t, i); if (Q.phase === 'won') return; } }
   },
@@ -87,6 +96,7 @@ Object.assign(Game.prototype, {
         const o = Q.things.find(o => o.aim === i && o.on > .05); if (o) { x.beginPath(); x.arc(a.x, a.y, s * 1.18, -TAU / 4, -TAU / 4 + TAU * clamp(o.on / HOLD, 0, 1)); x.strokeStyle = '#ffcb2e'; x.lineWidth = U * .012; x.stroke(); } return;
       }
       const pop = 1 + .35 * Math.max(0, 1 - (t - placed) / .35), h = Q.hold[k] || 0; if (lit || bad) { x.beginPath(); x.arc(a.x + dx, a.y, P.big * 1.12, 0, TAU); x.fillStyle = bad ? '#ff5a7080' : '#ffcb2e80'; x.fill(); } planet(k, a.x + dx, a.y + Math.sin(t * 1.4 + i) * U * .003, r * pop);
+      if (Q.peek?.k === k && Q.peek.t > .35) { x.beginPath(); x.arc(a.x, a.y, P.big * 1.1, -TAU / 4, -TAU / 4 + TAU * clamp((Q.peek.t - .35) / (PEEK - .35), 0, 1)); x.strokeStyle = '#4fe3ff'; x.lineWidth = U * .012; x.stroke(); }
       if (h > .03 && cam) { x.beginPath(); x.arc(a.x, a.y, P.big * 1.1, -TAU / 4, -TAU / 4 + TAU * clamp(h, 0, 1)); x.strokeStyle = '#ffcb2e'; x.lineWidth = U * .012; x.stroke(); }
       if (R.named || Q.ask === undefined) label(T.planets[i], a.x, a.y + P.big * .98 + U * .016, U * .029, W > H ? W * .13 : W * .185);
     });
