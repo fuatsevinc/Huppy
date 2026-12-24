@@ -174,6 +174,8 @@ export const PROPS = {
   hazine: [() => at(G(at(G(SEA_ART['s-sandık']()), -4, 14, 0, 0, 0, 0, .92), at(G(ANIMALS.balık()), 40, 52, 60, 0, 0, -.12, .42)), 0, 0)],
   // Ördek ve arkasındaki gölgesi.
   gölge: [() => G(at(G(PROPS.ördek[0]()), -16, 16, 40, 0, 0, 0, .8), at(dark(G(PROPS.ördek[0]())), 14, -14, -60, 0, 0, 0, .84))],
+  // El feneri ve ışığı.
+  fener: [() => at(G(at(slab([[-16, -12], [-62, -84], [62, -84], [16, -12]], 4, 2, mat('#ffe98a', { roughness: .3, emissive: '#ffd84a', emissiveIntensity: .45 })), 0, 0, -10), at(lathe([[0, 14], [15, 14], [18, 0], [34, -18], [36, -26], [0, -26]].map(([a, b]) => [a, -b]), mat('#ff5d3d', { roughness: .25, clearcoat: 1 })), 0, 6, 6), at(lathe([[0, 0], [17, 0], [17, 58], [13, 64], [0, 64]].map(([a, b]) => [a, -b]), mat('#3b3a8f', { roughness: .25, clearcoat: 1 })), 0, 16, 6), at(ball(6.5, mat('#ffe14d', { roughness: .2, clearcoat: 1 }), 24), 0, 38, 23)), 0, 0, 0, .12, 0, .55)],
   // Taşın içinde ammonit fosili.
   fosil: [() => G(blob([egg(V(0, 4), 70, 62, 20)], 4, mat('#a8693a')), at(ball(1, mat('#7a4a28'), 48), 0, 4, 12, 0, 0, 0, [58, 51, 12]), Array.from({ length: 62 }, (_, i) => { const a = i * .29, r = 47 * Math.exp(-i * .043), s = 1.5 + r * .29; return at(ball(1, mat(i % 2 ? '#fff0c8' : '#e2bd7e', { roughness: .4, clearcoat: .6 }), 24), Math.cos(a + .6) * r, 4 - Math.sin(a + .6) * r, 22 + (47 - r) * .12, 0, 0, a + .6, [s, s * .62, s * .8]); }))],
   // Büyüteç, içinde bir anahtar deliği.
