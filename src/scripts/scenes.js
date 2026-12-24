@@ -31,6 +31,7 @@ export const scenes = {
   sling:  ['#ffa45c','#a8321a','topbot1 yildiz robot-sevinc'],
   brick:  ['#7a4df0','#1c1046',''],
   sketch: ['#6a2bd0','#180833',''],
+  onset: ['#ffb27a','#e0526b','top h-kopek balon0'],
   weather: ['#7fb8f0','#2f62a8','robot-sevinc c-yagmurluk c-yagmur-sapkasi c-mont c-bere c-tisort c-gunes-gozlugu'],
   grow: ['#8fdcff','#4aa83e','y-aycekirdegi y-filiz y-aycicegi-fide y-aycicegi-tomurcuk y-aycicegi'],
   atlas: ['#5cc3f5','#1f6fc0','yerkure'],
@@ -379,6 +380,13 @@ export function paint(ctx, id, time, target) {
       if(X>0){ run('#ffd9fb',4,max(12,X-11),Math.min(86,X)); line('#ff2fe650',4,X,0,X,100); line('#ff4fe9',1.3,X,0,X,100); if(X>12&&X<86){ oval('#ff18e060',X,at(X),10); oval('#ff18e0',X,at(X),6.5); oval('#fff',X,at(X),2.2); note(X+5,at(X)-13-3*beat,'#ffeb59'); } }
       else { oval('#c8ff3c',end,at(end),3.4); oval('#fff',end,at(end),1.4); }
       break;
+    }
+    case 'onset': {
+      // Karttan ses dalgası yayılır, aynı sesle başlayan resim öne çıkar. Kısa döngüye sığmadığı için gerçek süreyle ilerler.
+      const t=time, u=t%2.6, hit=u>1.2, box=(X,Y,r,c,e)=>{ x.beginPath(); x.roundRect(X-r,Y-r,r*2,r*2,r*.36); x.fillStyle=c; x.fill(); x.strokeStyle=e; x.lineWidth=2; x.stroke(); };
+      if(!hit) for(let i=0;i<3;i++){ const f=(u*1.2+i/3)%1; for(const s of [-1,1]){ x.beginPath(); x.arc(50+s*14,27,12+f*20,s<0?Math.PI-.6:-.6,s<0?Math.PI+.6:.6); x.strokeStyle='rgba(255,255,255,'+(1-f)+')'; x.lineWidth=2.4; x.stroke(); } }
+      box(50,27,20,'#fff3b8','#ff8a00'); draw('top',50,27,33);
+      const j=hit?Math.abs(sin((u-1.2)*9))*5*Math.max(0,1-(u-1.2)):0; box(27,73,19,'#fffdf4','#1c1430'); draw('h-kopek',27,73,32); box(73,73-j,19,hit?'#d6f8c8':'#fffdf4',hit?'#2f9e3c':'#1c1430'); draw('balon0',73,73-j,33); break;
     }
     case 'weather': {
       // Yağmur, kar ve güneş sırayla gelir, robot her birine göre giyinir. Kısa döngüye sığmadığı için gerçek süreyle ilerler.

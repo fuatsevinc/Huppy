@@ -172,6 +172,8 @@ export const PROPS = {
   hazine: [() => at(G(at(G(SEA_ART['s-sandık']()), -4, 14, 0, 0, 0, 0, .92), at(G(ANIMALS.balık()), 40, 52, 60, 0, 0, -.12, .42)), 0, 0)],
   // Ördek ve arkasındaki gölgesi.
   gölge: [() => G(at(G(PROPS.ördek[0]()), -16, 16, 40, 0, 0, 0, .8), at(dark(G(PROPS.ördek[0]())), 14, -14, -60, 0, 0, 0, .84))],
+  // Ses dalgaları çıkaran a harfi küpü.
+  ilkses: [() => G(at(letterCube('A', '#ff4d6a', 0, 0), -28, 6, 0, 0, .28, 0, 1.25), [26, 44, 62].flatMap((r, i) => Array.from({ length: 8 }, (_, j) => { const p = k => V(26 + Math.cos((k - 4) * .2) * r, 6 + Math.sin((k - 4) * .2) * r, 10); return bar(p(j), p(j + 1), 6, mat(['#ffcb2e', '#ff9d1f', '#2f8bff'][i])); })))],
   // Şemsiyenin arkasında güneş, altında damlalar.
   havalar: [() => G(at(ball(34, mat('#ffcb2e', { roughness: .3, clearcoat: 1 })), 40, -44, -40), Array.from({ length: 9 }, (_, i) => { const a = i / 9 * TAU; return bar(V(40 + Math.cos(a) * 44, -44 + Math.sin(a) * 44, -40), V(40 + Math.cos(a) * 54, -44 + Math.sin(a) * 54, -40), 5, mat('#ffb400')); }), at(CLOTHES.semsiye(), -8, 10, 20, 0, 0, -.18, .9), [[-58, 44], [38, 40], [56, 62]].map(([x, y]) => at(ball(1, mat('#2f9bff', { roughness: .1, clearcoat: 1 }), 32), x, y, 20, 0, 0, 0, [7, 11, 7])))],
   // Saksıda gülen ayçiçeği.
