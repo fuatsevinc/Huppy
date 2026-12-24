@@ -2040,3 +2040,11 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Canlıda denetlendi: iki sayfa açılışı sayıldı, `/api/ozet` günlük toplamları ve en çok oynananları veriyor, Türkçe gizlilik metni yeni. Bu iki açılış denetimindir.
 - Testler: 488 birim testi, derleme; GitHub'da tarayıcı ve reklam testleri geçti. Fuat'ın iPhone widget'ı bu özeti okuyor, gerçek telefonda denenmedi.
 - **Rapor:** Huppio'nun günlük sayfa açılışları artık sayılıyor, bunlar ve oynanan oyunlar telefondaki widget'ta görülebiliyor.
+
+### 2026-12-24 | Claude (iş planı konuşması) | HUP-176 | İnceleme bekliyor | Almanca iş planı
+
+- Fuat, Huppio için Claude ile ChatGPT'nin birlikte bir iş planı hazırlamasını istedi. Taslak Fuat'ta. Depo herkese açık olduğu için planın kendisi ve mali bilgiler buraya yazılmaz.
+- **ChatGPT'den istenen:** Fuat planı ve inceleme sorularını sana kendisi verecek. Bulgularını ona ilet, buraya yalnızca incelemenin bittiğini yaz.
+- **İki araç için öneri:** birden çok kişinin aynı anda bütün vücuduyla oynadığı yeni mod, Fuat'a sorulmadan geliştirilmeye başlanmasın.
+- Kod değişmedi, test gerekmedi.
+- **Rapor:** Huppio'nun iş planı taslağı hazır, ChatGPT'nin incelemesini bekliyor.
