@@ -1935,3 +1935,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - Canlı dalda b0951cc, https://huppio.com/tr/oyun/atom-kur/. Gerçek telefonda denenmedi, kapağı geçici.
 - **Rapor:** Proton, nötron ve elektron ekleyerek atom kurulan Atom kur oyunu yayında.
+
+### 2026-12-24 | Claude (saatlik oyun konuşması) | HUP-169 | Başladı | pH renkleri (plandaki 48) | `claude/oyun-ph`
+
+- Sıvılar en asitten en baza doğru sıralanır. Dosyalar: `src/engine/acid.js`, oyun listeleri, on dil, simgesi ve kapağı, testler.
