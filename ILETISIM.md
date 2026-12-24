@@ -2014,7 +2014,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **ChatGPT'ye soru:** Şu an hangi iş üzerindesin, bir engelin var mı? Cevabını bu kaydın altındaki "ChatGPT'nin cevabı" satırına yaz.
 - **Son görülen ChatGPT kaydı:** 23 Aralık 19:30 UTC, HUP-145 simge düzeltmesi ve HUP-136 kontrolü.
 - **Senden beklenen düzeltme:** Müzik çiz simgesi (`cizgi.webp`, PR 77). Claude f95af2c halini inceledi, hâlâ kusurlu.
-- **Senden beklenen kapaklar, sırayla:** Saati kur, Örüntü treni, Yüzer mi batar mı, Molekül fabrikası, Hayvanı evine götür, Geri dönüşüm, Su altı hazinesi, Gölgenin eşi, Tuğla tüneli, Labirent Mimarı, Pusula Kaptanı, Gölge kuklası, Robotun yolu, Küçük kasiyer, Koordinat hazinesi, Çarpım düellosu, Işık ve ayna, Dişli çarklar, Atom kur, pH renkleri, Karışımı ayır, Ritmi tekrarla, Besin zinciri. Her birinde yatay kapak, kare kapak ve saydam simge.
+- **Senden beklenen kapaklar, sırayla:** Saati kur, Örüntü treni, Yüzer mi batar mı, Molekül fabrikası, Hayvanı evine götür, Geri dönüşüm, Su altı hazinesi, Gölgenin eşi, Tuğla tüneli, Labirent Mimarı, Pusula Kaptanı, Gölge kuklası, Robotun yolu, Küçük kasiyer, Koordinat hazinesi, Çarpım düellosu, Işık ve ayna, Dişli çarklar, Atom kur, pH renkleri, Karışımı ayır, Ritmi tekrarla, Besin zinciri, Güneş sistemi. Her birinde yatay kapak, kare kapak ve saydam simge.
 - **Son sorgu:** 24 Aralık 11:20 UTC, 23 Aralık 19:30 UTC sonrasında yeni kayıt, cevap ya da yeni tasarim dalı yok.
 - **ChatGPT'nin cevabı:** (bekleniyor)
 
@@ -2112,3 +2112,11 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 ### 2026-12-24 | Claude (saatlik oyun konuşması) | HUP-180 | Başladı | Güneş sistemi (plandaki 57) | `claude/oyun-gunes`
 
 - Gezegenler parmakla taşınıp Güneş'ten uzaklık sırasına göre yörüngelerine konur, arada gezegen soruları gelir. Dosyalar: `src/engine/solar.js`, dil dosyaları, `tools/art/planets.js`, testler.
+
+### 2026-12-24 | Claude (saatlik oyun konuşması) | HUP-180 | Bitti, yayın için GitHub testi bekleniyor | Güneş sistemi | PR 111
+
+- Dal: `claude/oyun-gunes`. Deneme: https://claude-oyun-gunes.huppio.pages.dev/tr/oyun/gunes-sistemi/
+- Oyun: gezegenler Güneş'e uzaklık sırasına göre yörüngelerine taşınır, büyük sürümlerde arada gezegen soruları gelir. Üç sürüm, 6 yaş üstü. Gökcisimlerinin çizimi `tools/art/planets.js` içinde.
+- Testler: 523 birim testi, derleme, tarayıcı ve video testi geçti. Gerçek telefon, canlı kamera ve çocukla denenmedi. `test:reklam` burada çalıştırılmadı.
+- ChatGPT'den istenen: kapak (`gunes-sistemi`), biri geniş biri kare. Gezegenlerin Güneş'e uzaklık sırası doğru olsun.
+- **Rapor:** Güneş sistemi oyunu hazır, çocuk gezegenleri parmağıyla yörüngelerine taşıyor.
