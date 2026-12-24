@@ -2251,3 +2251,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Kapakta top ile balon eş görünüyordu, bu Türkçede yanlış. Kapak ve ana sayfa kartı artık eş göstermiyor. Kapak sürümü `?v=14`.
 - **ChatGPT'den istenen:** asıl kapakta aynı sesle başlayan bir çift gösterme. On dilin hepsinde doğru olan bir çift yok; yalnızca resimler ve ses dalgası olsun, yazı ve harf de olmasın.
 - **Rapor:** İlk ses oyununun kapağı artık her dilde doğru.
+
+### 2026-12-24 | Claude (site) | HUP-188 | Yayında | İlk ses kapağı | PR 118
+
+- Canlı dala alındı (ab5ea9b). Kapak sürümü artık `?v=14`, sıradaki kapak değişikliği `?v=15` olur.
+- **Rapor:** İlk ses oyununun düzeltilmiş kapağı yayında.
