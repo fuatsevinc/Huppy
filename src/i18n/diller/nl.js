@@ -90,6 +90,7 @@ export default {
       puppet: 'Tik op de hand die het dier op de kaart maakt en breng het dier dan naar zijn eten',
       route: 'Tik op de pijlen om de route te leggen en druk dan op de groene knop: de robot loopt naar de ster',
       cashier: 'Tik op de munten om het bedrag op het bakje te leggen en geef het met de groene knop',
+      treasure: 'Tik op het punt uit de aanwijzing: het eerste getal gaat naar links of rechts, het tweede omhoog of omlaag',
       simon: 'Tik de kleuren in dezelfde volgorde aan',
       rps: 'Tik op steen, papier of schaar',
       beat: 'Tik op de ring als de bal er is',
@@ -127,6 +128,7 @@ export default {
     compass: ['N', 'O', 'Z', 'W'],
     alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
     versions: {
+      treasure: { kolay: 'Zandeiland: vanaf 8', zor: 'Vier kwadranten: vanaf 11', iki: 'Met z’n tweeën: verborgen schat' },
       cashier: { kolay: 'Gepast betalen: vanaf 6', zor: 'Wisselgeld: vanaf 8', iki: 'Met z’n tweeën' },
       route: { kolay: 'Vier richtingen: vanaf 6', zor: 'Draaien: vanaf 8', iki: 'Met z’n tweeën' },
       puppet: { kolay: 'Makkelijke schaduwen: vanaf 4', usta: 'Schaduwmeester: vanaf 6', dizi: 'Schaduwreeks: vanaf 7' },
@@ -507,6 +509,12 @@ export default {
       about: 'Er komen dieren in de winkel en jij staat achter de kassa. Kijk naar de prijs op de bon, leg de munten op het bakje en geef ze met de groene knop. In de versie voor grotere kinderen betaalt de klant te veel en reken jij het wisselgeld uit. Het geld in het spel is geen echt geld, er staan alleen getallen op.',
       steps: ['Kies de versie: gepast betalen, wisselgeld of met z’n tweeën.', 'Kijk naar de bon. Bovenaan staat de prijs van het speelgoed. Bij wisselgeld staat eronder wat de klant heeft gegeven.', 'Houd je vinger even boven een munt, dan gaat hij naar het bakje. Zonder camera is tikken genoeg. Wil je een munt terug, ga er dan op het bakje naartoe.', 'Klopt het bedrag, ga dan naar de groene knop. De klant pakt het speelgoed en gaat blij weg.'],
       tips: ['Klopte het niet, kijk dan naar de pijl: omhoog is meer geld, omlaag is minder.', 'Je vindt het wisselgeld door vanaf de prijs door te tellen: van 7 naar 10 is 3.', 'Met zo min mogelijk munten verdien je een extra punt.', 'Met z’n tweeën is de een klant en kiest speelgoed, de ander staat achter de kassa. Daarna wisselen jullie.'],
+    },
+    treasure: {
+      name: 'Coördinatenschat', how: 'Zoek het punt in het rooster en graaf de schat op',
+      about: 'Onder het zand liggen schatten en de robot vertelt met twee getallen waar. Het rode getal zegt hoe ver je naar links of rechts gaat, het blauwe hoe ver omhoog of omlaag. Zoek het punt in het rooster en graaf. Bij de laatste schatten volg je vanaf het punt ook nog pijlen.',
+      steps: ['Kies de versie: zandeiland, vier kwadranten met negatieve getallen of met z’n tweeën.', 'Kijk naar de aanwijzing. Ga eerst opzij met het rode getal en dan omhoog of omlaag met het blauwe.', 'Houd je vinger even boven het punt, dan wordt daar gegraven. Zonder camera is tikken genoeg.', 'Staan er ook pijlen bij, zoek dan eerst het punt, zet het aantal stappen en graaf daar.'],
+      tips: ['Graaf je op de verkeerde plek, dan zie je de getallen van die plek. Vergelijk ze met de aanwijzing.', 'De volgorde telt: (3, 1) en (1, 3) zijn niet dezelfde plek.', 'Met z’n tweeën is de schat verborgen. Het getal op de plek waar je groef, zegt hoeveel stappen het nog is.', 'Een schat die je meteen vindt, levert drie punten op.'],
     },
     simon: {
       name: 'Kleuren onthouden', how: 'Herhaal de kleuren in dezelfde volgorde',

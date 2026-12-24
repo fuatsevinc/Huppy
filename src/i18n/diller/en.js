@@ -90,6 +90,7 @@ export default {
       puppet: 'Tap the hand that makes the animal on the card, then lead the animal to its food',
       route: 'Tap the arrows to line up the route, then press the green button to send the robot to the star',
       cashier: 'Tap the coins to put the amount on the tray, then press the green button to hand it over',
+      treasure: 'Tap the point in the clue: the first number goes left or right, the second up or down',
       simon: 'Tap the colors in the same order',
       rps: 'Tap rock, paper or scissors',
       beat: 'Tap the ring when the ball reaches it',
@@ -127,6 +128,7 @@ export default {
     compass: ['N', 'E', 'S', 'W'],
     alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
     versions: {
+      treasure: { kolay: 'Sand island: 8 and up', zor: 'Four quadrants: 11 and up', iki: 'Two players: hidden treasure' },
       cashier: { kolay: 'Exact money: 6 and up', zor: 'Giving change: 8 and up', iki: 'Two players' },
       route: { kolay: 'Four directions: 6 and up', zor: 'Turns: 8 and up', iki: 'Two players' },
       puppet: { kolay: 'Easy shadows: 4 and up', usta: 'Shadow master: 6 and up', dizi: 'Shadow sequence: 7 and up' },
@@ -507,6 +509,12 @@ export default {
       about: 'Animal customers are coming to the shop and you are at the till. Look at the price on the receipt, put the coins on the tray and hand them over with the green button. In the version for older kids the customer pays too much and you work out the change. The money in the game is not real currency, it only shows numbers.',
       steps: ['Choose a version: exact money, giving change or two players.', 'Look at the receipt. The price of the toy is at the top. When you give change, the money the customer paid is below it.', 'Hold your finger over a coin for a moment and it moves to the tray. Without a camera, just tap. To take a coin back, go to it on the tray.', 'When the amount is right, go to the green button. The customer takes the toy and leaves happily.'],
       tips: ['If it was not right, look at the arrow: up means more money, down means less.', 'You can find the change by counting up from the price: from 7 to 10 is 3.', 'Use the fewest coins possible and you earn an extra point.', 'With two players, one is the customer and picks a toy, the other runs the till. Then you swap.'],
+    },
+    treasure: {
+      name: 'Treasure Coordinates', how: 'Find the point on the grid and dig up the treasure',
+      about: 'There is treasure under the sand and the robot tells you where with two numbers. The red number shows how far to go left or right, the blue number how far up or down. Find the point on the grid and dig. For the last treasures you also follow arrows from the point.',
+      steps: ['Choose a version: sand island, four quadrants with negative numbers, or two players.', 'Look at the clue. First go sideways by the red number, then up or down by the blue number.', 'Hold your finger over the point for a moment to dig there. Without a camera, just tap.', 'If the clue has arrows too, find the point first, then move as many steps as the arrows say and dig there.'],
+      tips: ['If you dig in the wrong place, you see the numbers of that place. Compare them with the clue.', 'The order matters: (3, 1) and (1, 3) are not the same place.', 'With two players the treasure is hidden. The number where you dug tells you how many steps away it is.', 'A treasure found on the first try earns three points.'],
     },
     simon: {
       name: 'Colour memory', how: 'Repeat the colours in the same order',
