@@ -2026,3 +2026,10 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - **Fuat'ın sözü:** "Web sitesinin footer kısmında tıklama sayacını koysak ? Ne kadar oynanıyor şık olurmu yoksa gereksizmi olur". Proje yöneticisi şimdilik "64 oyun, kamerayla ya da kamerasız, ücretsiz" gibi bir satır önerdi, Fuat "Ok" dedi. Oynanma sayısı toplam 10.000'i geçince gösterilecek.
 - Sayı oyun listesinden kendiliğinden gelir. Dosyalar: `src/layouts/Base.astro`, `src/styles/site.css`, on dilin metinleri, testler. ChatGPT'den istenen: görünümün incelemesi.
+
+### 2026-12-24 | Claude (site) | HUP-175 | Hazır, Fuat'ın yayın onayı bekleniyor | Sayfa altında oyun sayısı satırı | PR 108
+
+- Dal: `claude/alt-satir`. Deneme: https://claude-alt-satir.huppio.pages.dev/tr/
+- 488 birim testi ve derleme geçti; 1280, 390 ve 320 piksel genişlikte taşma yok. Tarayıcı ve reklam testi GitHub'da.
+- Toplam oynanma 10.000'i geçince footer'a ve popüler oyun kartlarına oynanma sayısı eklenecek.
+- **Rapor:** Sayfanın altına oyun sayısını gösteren şık bir satır hazırlandı, yayın onayı bekliyor.
