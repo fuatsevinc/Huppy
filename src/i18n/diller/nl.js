@@ -94,6 +94,7 @@ export default {
       tug: 'Tik eerder dan je tegenstander op de kaart met het antwoord',
       prism: 'Tik op de spiegels om ze te draaien en breng het licht naar het kristal',
       gears: 'Tik op de gaten om tandwielen te plaatsen en laat het gouden wiel met de pijl mee draaien',
+      atom: 'Tik op de ballen om deeltjes toe te voegen en bouw het atoom op de kaart',
       simon: 'Tik de kleuren in dezelfde volgorde aan',
       rps: 'Tik op steen, papier of schaar',
       beat: 'Tik op de ring als de bal er is',
@@ -123,7 +124,7 @@ export default {
     xrayParts: ['Duim', 'Wijsvinger', 'Middelvinger', 'Ringvinger', 'Pink', 'Pols', 'Handpalm'], xrayOnly: 'Laat alleen dit in het venster zien: {part}', xrayHa: 'Ha ha ha!', xrayNote: 'Dit is een tekening, geen echte röntgenfoto',
     xrayTasks: { el: 'Krijg een hele hand in het venster', kafa: 'Krijg een hoofd in het venster', gozler: 'Alleen de ogen in het venster, de mond erbuiten', disler: 'Alleen de tanden in het venster, de ogen erbuiten', agiz: 'Doe in het venster je mond wijd open', elkafa: 'Een hoofd en een hand in hetzelfde venster', kafalar: 'Twee hoofden in één venster', gulus: 'Allemaal de mond wijd open in een venster' },
     xrayFacts: ['Je hand heeft 27 botjes.', 'Je duim heeft 2 botjes, elke andere vinger heeft er 3.', 'Je pols heeft 8 kleine botjes.', 'Je handpalm heeft 5 lange botten.', 'Meer dan de helft van je botten zit in je handen en voeten.', 'Baby’s hebben meer botten dan volwassenen. Sommige groeien aan elkaar.', 'Je kleinste botje zit in je oor.'],
-    minutes: '{n} min', molecules: ['Waterstof', 'Zuurstof', 'Stikstof', 'Water', 'Koolstofdioxide', 'Ammoniak', 'Methaan', 'Waterstofperoxide', 'Ethyn (acetyleen)', 'Etheen', 'Ethaan', 'Ureum', 'Koolzuur', 'Azijnzuur', 'Propaan'], floats: 'Drijft', sinks: 'Zinkt', goal: 'Doelpunt!', hit: 'Geraakt!', jump: 'Spring', duck: 'Buk', goRight: 'Naar rechts', goLeft: 'Naar links', punch: 'Stoot', kick: 'Trap',
+    minutes: '{n} min', elements: ['Waterstof', 'Helium', 'Lithium', 'Beryllium', 'Boor', 'Koolstof', 'Stikstof', 'Zuurstof', 'Fluor', 'Neon', 'Natrium', 'Magnesium'], particles: ['proton', 'neutron', 'elektron'], molecules: ['Waterstof', 'Zuurstof', 'Stikstof', 'Water', 'Koolstofdioxide', 'Ammoniak', 'Methaan', 'Waterstofperoxide', 'Ethyn (acetyleen)', 'Etheen', 'Ethaan', 'Ureum', 'Koolzuur', 'Azijnzuur', 'Propaan'], floats: 'Drijft', sinks: 'Zinkt', goal: 'Doelpunt!', hit: 'Geraakt!', jump: 'Spring', duck: 'Buk', goRight: 'Naar rechts', goLeft: 'Naar links', punch: 'Stoot', kick: 'Trap',
     bins: { paper: 'Papier', plastic: 'Plastic', metal: 'Metaal', pack: 'Verpakking', mix: 'Papier en verpakking', glass: 'Glas', bio: 'Etensresten', rest: 'Restafval' },
     pullCorner: 'Pak de rode hoek en trek tot de oppervlakte klopt', withAdult: 'Speel samen met een volwassene', makeArea: 'Maak een oppervlakte van {n} vierkantjes', area: 'Oppervlakte {n}', edge: 'Omtrek {n}', sameEdge: 'Zelfde omtrek, andere oppervlakte!',
     modes: 'Hoe wil je spelen?', version: 'Versie: {name}', film: 'Spelen en filmen', filmEnd: 'Video stoppen en delen', bothHands: 'Laat beide handen zien en pak het instrument', otherHand: 'Laat ook je andere hand zien', tuneDone: 'Bravo, speel het gerust nog eens', perfect: 'Perfect', good: 'Goed',
@@ -131,6 +132,7 @@ export default {
     compass: ['N', 'O', 'Z', 'W'],
     alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
     versions: {
+      atom: { kolay: 'Getallen zichtbaar: vanaf 11', zor: 'Lees de kaart: vanaf 13', iyon: 'Ionen: vanaf 14' },
       gears: { kolay: 'Eén wiel: vanaf 7', zor: 'Twee wielen: vanaf 10', iki: 'Samen: 2 spelers' },
       prism: { kolay: 'Eén licht: vanaf 7', zor: 'Gesplitst licht: vanaf 10', iki: 'Twee lichten: samen' },
       tug: { kolay: 'Makkelijke tafels: vanaf 7', zor: 'Moeilijke tafels: vanaf 9', iki: 'Met z’n tweeën' },
@@ -539,6 +541,12 @@ export default {
       about: 'De oranje motor draait, maar het gouden wiel wacht nog. Zet er tandwielen tussen om de beweging door te geven. Twee tandwielen die elkaar raken, draaien tegengesteld, dus het aantal telt. Draait het gouden wiel zoals de pijl wijst, dan werkt de machine.',
       steps: ['Kies de versie: één wiel, twee wielen of een machine die jullie samen bouwen.', 'Kijk naar de oranje motor en naar de pijl op het gouden wiel.', 'Houd je vinger even boven een leeg gat om een tandwiel te plaatsen. Boven een tandwiel haal je het weer weg. Zonder camera is tikken genoeg.', 'Wordt het gouden wiel groen, dan is de machine klaar. Er zijn acht machines.'],
       tips: ['Is het gouden wiel rood, dan draait het de verkeerde kant op. Maak de weg één tandwiel langer.', 'Raken drie tandwielen elkaar allemaal, dan loopt de machine vast. Haal er één weg.', 'Hoe minder tandwielen je gebruikt, hoe meer sterren je houdt.', 'Kom je er niet uit, wacht dan even: de juiste plek gaat stralen.'],
+    },
+    atom: {
+      name: 'Bouw een atoom', how: 'Voeg protonen, neutronen en elektronen toe en bouw het atoom',
+      about: 'Alles bestaat uit atomen. Voeg protonen, neutronen en elektronen toe om het atoom op de kaart te bouwen. Protonen en neutronen gaan naar de kern, elektronen komen in de schillen eromheen. Verandert het aantal protonen, dan verandert ook het element.',
+      steps: ['Kies de versie: makkelijk met zichtbare getallen, met een kaart om te lezen of ionen.', 'Kijk naar de kaart: het getal rechtsboven is het aantal protonen, het getal linksboven telt protonen en neutronen samen.', 'Houd je vinger boven een bal en er komen steeds deeltjes bij. De min haalt er één weg. Zonder camera is tikken genoeg.', 'Kloppen alle drie de getallen, dan is het atoom klaar. Er zijn zes atomen.'],
+      tips: ['Voor de neutronen trek je het rechter getal van het linker af.', 'Een atoom zonder lading heeft evenveel elektronen als protonen.', 'Bij een ion betekent een plus dat er elektronen missen en een min dat er extra zijn.', 'In de eerste schil passen twee elektronen, in de tweede acht. Haal niets weg en je houdt drie sterren.'],
     },
     simon: {
       name: 'Kleuren onthouden', how: 'Herhaal de kleuren in dezelfde volgorde',

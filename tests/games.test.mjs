@@ -17,6 +17,7 @@ import { drawFront } from '../src/engine/hand.js';
 import { apart, newCount } from '../src/engine/count.js';
 import { jellyAt, makeThrow, path, RULES as BEAM, THROWS } from '../src/engine/beam.js';
 import { flow, wrong } from '../src/engine/circuit.js';
+import { MOST as ATOM_MOST, RULES as ATOM_RULES, SYMBOLS as ATOM_SYMBOLS, charge as chargeText, need as atomNeed, shellOf } from '../src/engine/atom.js';
 import { RULES as GEARS, NEAR as GEAR_NEAR, answers as gearAnswers, machine as gearMachine, newLevel as newMachine, works as gearsWork } from '../src/engine/gears.js';
 import { RULES as MIRRORS, answers as mirrorAnswers, bounce, nearest, newLevel as newCave, solved as lightsUp, trace as traceLight } from '../src/engine/prism.js';
 import { RULES as TABLES, newCards, newTask } from '../src/engine/tug.js';
@@ -1786,4 +1787,31 @@ test('dişli çarklar: kamerada geçmek takmaz, durmak bir kez takar; kaybolan e
 
 test('dişli çarklar: makine ekrana sığar, delikler seçilecek kadar büyük', () => {
   for (const mode in GEARS) for (const [W, H] of [[1280, 720], [1280, 640], [1280, 590], [960, 720], [640, 1280], [720, 1280], [720, 960]]) { const g = new Game('gears', W, H, null, { touch: true, mode }), P = g.gearsPlace(), m = `${mode} ${W}x${H}`; assert.ok(P.s > g.U * .13, `${m} ${P.s / g.U}`); assert.ok(P.x >= 0 && P.x + P.w <= (W > H ? W * .77 : W), m); assert.ok(P.y > (W > H ? H * .16 : P.stars.y + P.stars.r) && P.y + P.h < H * .88, `${m} ${P.y}`); for (let c = 0; c < 25; c++) { const p = g.gearsAt(c); assert.ok(p.x - P.s * .54 > P.x && p.x + P.s * .54 < P.x + P.w && p.y - P.s * .54 > P.y && p.y + P.s * .54 < P.y + P.h, m + c); } }
+});
+
+// --- Atom kur ---
+const atomer = (mode, W = 1280, H = 720) => { const g = new Game('atom', W, H, null, { touch: true, mode }), t = new Touch(), step = (n = 1) => { for (let i = 0; i < n && !g.over; i++) g.update(1 / 60, t.hands(g, 1 / 60)); }; g.wait = 0; step(2); return { g, t, step }; };
+const particle = (s, id) => { const b = s.g.atomSpots().find(b => b.id === id); tap(s, b.x, b.y); s.step(1); };
+
+test('atom kur: parçacık sayıları, yük yazısı ve kabuklar doğru', () => {
+  assert.deepEqual(atomNeed([6, 12]), { p: 6, n: 6, e: 6 }); assert.deepEqual(atomNeed([11, 23, 1]), { p: 11, n: 12, e: 10 }); assert.deepEqual(atomNeed([8, 16, -2]), { p: 8, n: 8, e: 10 }); assert.deepEqual([1, 2, -1, -3, 0].map(chargeText), ['⁺', '²⁺', '⁻', '³⁻', '']); assert.deepEqual([0, 1, 2, 9, 10].map(i => shellOf(i).s), [0, 0, 1, 1, 2]);
+  for (const mode in ATOM_RULES) for (const list of ATOM_RULES[mode]) for (const a of list) { const n = atomNeed(a); for (const k of ['p', 'n', 'e']) assert.ok(n[k] >= 0 && n[k] <= ATOM_MOST[k]); assert.equal(!!a[2], mode === 'iyon'); if (mode === 'iyon') assert.ok([0, 2, 10].includes(n.e)); assert.ok(ATOM_SYMBOLS[a[0] - 1]); }
+});
+
+test('atom kur: geri almadan kuran tam puan alır, bütün ekranlarda oynanır', () => {
+  for (const mode in ATOM_RULES) for (const [W, H] of [[1280, 720], [640, 1280], [720, 960]]) { const s = atomer(mode, W, H), { g } = s; let n = 0; while (!g.over && n++ < 900) { const Q = g.atom_, k = ['e', 'n', 'p'].find(k => Q.have[k] < Q.want[k]); if (Q.phase === 'plan') particle(s, k + '+'); else s.step(10); } assert.ok(g.over, mode); assert.equal(g.score, 18, mode); }
+});
+
+test('atom kur: eksi geri alır ve yıldız götürür, takılana ipucu gelir', () => {
+  const s = atomer('zor'), { g } = s, Q = g.atom_; particle(s, 'p-'); assert.equal(Q.back, 0); particle(s, 'p+'); assert.equal(Q.have.p, 1); assert.equal(g.atomStars(), 3); particle(s, 'p-'); assert.equal(Q.have.p, 0); assert.equal(g.atomStars(), 2); Q.back = 3; assert.equal(g.atomStars(), 1); assert.equal(g.atomHint(), null); Q.idle = 21; assert.equal(g.atomHint(), 'p+'); Q.have.p = Q.want.p + 1; assert.equal(g.atomHint(), 'p-'); Q.have = { ...Q.want, e: Q.want.e - 1 }; assert.equal(g.atomHint(), 'e+');
+});
+
+test('atom kur: kamerada geçmek eklemez, durdukça eklenir; kaybolan el sayılmaz, kolayda sayı dolunca durur', () => {
+  const g = new Game('atom', 1280, 720, null, { mode: 'kolay' }), h = { hs: 90, l: [] }, pose = p => { h.l = Array.from({ length: 21 }, () => ({ x: p.x, y: p.y })); }, go = n => { for (let i = 0; i < n; i++) g.update(1 / 60, [h]); }, away = { x: 640, y: 40 }; pose(away); g.wait = 0; go(5); g.atom_.k = 3; g.atomDeal(); const Q = g.atom_, at = id => g.atomSpots().find(b => b.id === id);
+  for (const b of g.atomSpots()) { pose(b); go(8); } assert.deepEqual(Q.have, { p: 0, n: 0, e: 0 }); pose(away); go(5); h.lost = true; pose(at('p+')); go(60); assert.equal(Q.have.p, 0); h.lost = false; go(40); assert.equal(Q.have.p, 1); go(32); assert.equal(Q.have.p, 2); go(400); assert.equal(Q.have.p, Q.want.p); pose(away); go(3); pose(at('p+')); go(60); assert.ok(Q.have.p >= Q.want.p); assert.equal(g.turned(390, 844).atom_, Q);
+});
+
+test('atom kur: atom, kart ve düğmeler ekrana sığar, birbirine binmez', () => {
+  for (const [W, H] of [[1280, 720], [1280, 640], [1280, 590], [960, 720], [640, 1280], [720, 1280], [640, 960], [720, 960]]) { const g = new Game('atom', W, H, null, { touch: true, mode: 'kolay' }); g.wait = 0; g.update(1 / 60, []); const P = g.atomPlace(), m = `${W}x${H}`, B = P.rows; assert.ok(P.R > g.U * .19, `${m} ${P.R / g.U}`); assert.ok(P.x - P.R >= 0 && P.y - P.R >= 0 && P.y + P.R < H * .88, m); if (W > H) assert.ok(P.x - P.R > P.card.x + P.card.s / 2 && P.x + P.R < B[0].x - B[0].w / 2 && B[0].y - B[0].h / 2 > H * .29 && P.card.x - P.card.s / 2 > 0, m); else assert.ok(P.y - P.R > P.card.y + P.card.s / 2, m);
+    for (const b of B) assert.ok(b.x - b.w / 2 > 0 && b.x + b.w / 2 < W && b.y + b.h / 2 < H * .86, m); const S = g.atomSpots(); for (const a of S) { assert.ok(a.r > g.U * .035, `${m} ${a.id} ${a.r / g.U}`); for (const b of S) if (a !== b) assert.ok(Math.hypot(a.x - b.x, a.y - b.y) > (a.r + b.r) * 1.05, `${m} ${a.id} ${b.id}`); } }
 });

@@ -96,6 +96,7 @@ export default {
       tug: 'Çarpımın sonucunu taşıyan karta rakibinden önce dokun',
       prism: 'Aynalara dokunup çevir, ışığı kristale ulaştır',
       gears: 'Deliklere dokunup dişli tak, altın çarkı ok yönünde döndür',
+      atom: 'Toplara dokunup parçacık ekle, karttaki atomu kur',
       simon: 'Yanan renklere aynı sırayla dokun',
       rps: 'Taşa, kağıda ya da makasa dokun',
       beat: 'Top halkaya gelince halkaya dokun',
@@ -125,7 +126,7 @@ export default {
     xrayParts: ['Başparmak', 'İşaret parmağı', 'Orta parmak', 'Yüzük parmağı', 'Serçe parmak', 'Bilek', 'Avuç'], xrayOnly: 'Pencerede yalnız bu görünsün: {part}', xrayHa: 'Ha ha ha!', xrayNote: 'Bu bir çizim, gerçek röntgen değil',
     xrayTasks: { el: 'Bütün bir eli pencereye sığdır', kafa: 'Bir kafayı pencereye sığdır', gozler: 'Yalnız gözler görünsün, ağız dışarıda kalsın', disler: 'Yalnız dişler görünsün, gözler dışarıda kalsın', agiz: 'Pencerenin içinde ağzını kocaman aç', elkafa: 'Bir kafa ve bir el aynı pencerede olsun', kafalar: 'İki kafa tek pencereye sığsın', gulus: 'Herkes pencerede ağzını kocaman açsın' },
     xrayFacts: ['Bir elinde 27 kemik var.', 'Başparmağında 2, öbür parmaklarında 3 kemik var.', 'Bileğinde 8 küçük kemik var.', 'Avucunun içinde 5 uzun kemik var.', 'Kemiklerinin yarısından fazlası ellerinde ve ayaklarındadır.', 'Bebeklerin kemikleri büyüklerden fazladır. Büyürken bazıları birleşir.', 'En küçük kemiğin kulağının içindedir.'],
-    minutes: '{n} dk', molecules: ['Hidrojen', 'Oksijen', 'Azot', 'Su', 'Karbondioksit', 'Amonyak', 'Metan', 'Hidrojen peroksit', 'Asetilen', 'Etilen', 'Etan', 'Üre', 'Karbonik asit', 'Asetik asit', 'Propan'], floats: 'Yüzer', sinks: 'Batar', goal: 'Gol!', hit: 'Çarptın!', jump: 'Zıpla', duck: 'Eğil', goRight: 'Sağa geç', goLeft: 'Sola geç', punch: 'Yumruk', kick: 'Tekme',
+    minutes: '{n} dk', elements: ['Hidrojen', 'Helyum', 'Lityum', 'Berilyum', 'Bor', 'Karbon', 'Azot', 'Oksijen', 'Flor', 'Neon', 'Sodyum', 'Magnezyum'], particles: ['proton', 'nötron', 'elektron'], molecules: ['Hidrojen', 'Oksijen', 'Azot', 'Su', 'Karbondioksit', 'Amonyak', 'Metan', 'Hidrojen peroksit', 'Asetilen', 'Etilen', 'Etan', 'Üre', 'Karbonik asit', 'Asetik asit', 'Propan'], floats: 'Yüzer', sinks: 'Batar', goal: 'Gol!', hit: 'Çarptın!', jump: 'Zıpla', duck: 'Eğil', goRight: 'Sağa geç', goLeft: 'Sola geç', punch: 'Yumruk', kick: 'Tekme',
     bins: { paper: 'Kâğıt', plastic: 'Plastik', metal: 'Metal', pack: 'Ambalaj', mix: 'Kâğıt ve ambalaj', glass: 'Cam', bio: 'Yemek artığı', rest: 'Diğer' },
     pullCorner: 'Kırmızı köşeyi tut ve çek, istenen alanı bul', withAdult: 'Bir büyüğünle oyna', makeArea: 'Alanı {n} kare yap', area: 'Alan {n}', edge: 'Çevre {n}', sameEdge: 'Çevre aynı, alan farklı!',
     modes: 'Nasıl oynayalım?', version: 'Sürüm: {name}', film: 'Videoya çekerek oyna', filmEnd: 'Videoyu bitir ve paylaş', bothHands: 'İki elini göster, çalgıyı tut', otherHand: 'Öbür elini de göster', tuneDone: 'Bravo, baştan çalabilirsin', perfect: 'Harika', good: 'Güzel',
@@ -133,6 +134,7 @@ export default {
     compass: ['K', 'D', 'G', 'B'],
     alphabet: 'ABCÇDEFGĞHIİJKLMNOÖPRSŞTUÜVYZ',
     versions: {
+      atom: { kolay: 'Sayılar belli: 11 yaş üstü', zor: 'Kartı oku: 13 yaş üstü', iyon: 'İyonlar: 14 yaş üstü' },
       gears: { kolay: 'Tek çark: 7 yaş üstü', zor: 'İki çark: 10 yaş üstü', iki: 'Birlikte: 2 oyuncu' },
       prism: { kolay: 'Tek ışık: 7 yaş üstü', zor: 'Bölünen ışık: 10 yaş üstü', iki: 'İki ışık: birlikte' },
       tug: { kolay: 'Kolay tablolar: 7 yaş üstü', zor: 'Zor tablolar: 9 yaş üstü', iki: 'İki kişi' },
@@ -541,6 +543,12 @@ export default {
       about: 'Turuncu motor dönüyor, altın çark ise bekliyor. Araya dişli takarak dönüşü altın çarka ulaştır. Yan yana iki dişli ters yöne döner, bu yüzden kaç dişli koyduğun önemlidir. Altın çark okun gösterdiği yöne dönünce makine çalışır.',
       steps: ['Sürümü seç: tek çark, iki çark ya da birlikte kurulan makine.', 'Turuncu motora ve altın çarktaki oka bak.', 'Parmağını boş bir deliğin üstünde kısa süre tut, dişli takılır. Takılı dişlide tutarsan çıkar. Kamerasız oynarken dokunman yeter.', 'Altın çark yeşil olunca makine tamamdır. Sekiz makine var.'],
       tips: ['Altın çark kırmızıysa ters yöne dönüyor demektir. Yolu bir dişli uzatmayı dene.', 'Üç dişli birbirine değerse makine sıkışır, birini çıkar.', 'Ne kadar az dişli kullanırsan o kadar çok yıldız kalır.', 'Takılırsan biraz bekle, doğru yer parlar.'],
+    },
+    atom: {
+      name: 'Atom kur', how: 'Proton, nötron ve elektron ekleyip atomu kur',
+      about: 'Her şey atomlardan oluşur. Karttaki atomu kurmak için proton, nötron ve elektron ekle. Proton ile nötron çekirdeğe gider, elektronlar çevredeki kabuklara dizilir. Proton sayısı değiştikçe elementin adı da değişir.',
+      steps: ['Sürümü seç: sayıların yazdığı kolay sürüm, kartı okuduğun sürüm ya da iyonlar.', 'Karta bak: sağ üstteki sayı proton sayısı, sol üstteki sayı proton ile nötronun toplamıdır.', 'Parmağını bir topun üstünde tut, durdukça parçacık eklenir. Eksi düğmesi bir tanesini geri alır. Kamerasız oynarken dokunman yeter.', 'Üç sayı da doğru olunca atom tamamlanır. Altı atom var.'],
+      tips: ['Nötron sayısını bulmak için soldaki sayıdan sağdakini çıkar.', 'Yüksüz atomda elektron sayısı proton sayısına eşittir.', 'İyonda artı işareti eksik elektronu, eksi işareti fazla elektronu gösterir.', 'İlk kabuk iki, ikinci kabuk sekiz elektron alır. Geri almadan kurarsan üç yıldız kalır.'],
     },
     simon: {
       name: 'Renk hafızası', how: 'Yanan renkleri aynı sırayla tekrarla',

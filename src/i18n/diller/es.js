@@ -94,6 +94,7 @@ export default {
       tug: 'Toca la carta con el resultado antes que tu rival',
       prism: 'Toca los espejos para girarlos y lleva la luz hasta el cristal',
       gears: 'Toca los agujeros para poner engranajes y haz girar la rueda dorada como indica la flecha',
+      atom: 'Toca las bolas para añadir partículas y construye el átomo de la tarjeta',
       simon: 'Toca los colores en el mismo orden',
       rps: 'Toca piedra, papel o tijera',
       beat: 'Toca el aro cuando llegue la bola',
@@ -123,7 +124,7 @@ export default {
     xrayParts: ['Pulgar', 'Índice', 'Dedo corazón', 'Anular', 'Meñique', 'Muñeca', 'Palma'], xrayOnly: 'Que en la ventana solo se vea esto: {part}', xrayHa: '¡Ja, ja, ja!', xrayNote: 'Es un dibujo, no una radiografía real',
     xrayTasks: { el: 'Mete una mano entera en la ventana', kafa: 'Mete una cabeza en la ventana', gozler: 'Que se vean solo los ojos, la boca fuera', disler: 'Que se vean solo los dientes, los ojos fuera', agiz: 'Abre mucho la boca dentro de la ventana', elkafa: 'Una cabeza y una mano en la misma ventana', kafalar: 'Dos cabezas en una sola ventana', gulus: 'Abrid todos mucho la boca en una ventana' },
     xrayFacts: ['Tu mano tiene 27 huesos.', 'Tu pulgar tiene 2 huesos y cada uno de los otros dedos tiene 3.', 'Tu muñeca tiene 8 huesos pequeños.', 'Tu palma tiene 5 huesos largos.', 'Más de la mitad de tus huesos están en las manos y los pies.', 'Los bebés tienen más huesos que los adultos. Algunos se unen al crecer.', 'Tu hueso más pequeño está dentro del oído.'],
-    minutes: '{n} min', molecules: ['Hidrógeno', 'Oxígeno', 'Nitrógeno', 'Agua', 'Dióxido de carbono', 'Amoniaco', 'Metano', 'Peróxido de hidrógeno', 'Acetileno', 'Etileno', 'Etano', 'Urea', 'Ácido carbónico', 'Ácido acético', 'Propano'], floats: 'Flota', sinks: 'Se hunde', goal: '¡Gol!', hit: '¡Te dio!', jump: 'Salta', duck: 'Agáchate', goRight: 'A la derecha', goLeft: 'A la izquierda', punch: 'Puño', kick: 'Patada',
+    minutes: '{n} min', elements: ['Hidrógeno', 'Helio', 'Litio', 'Berilio', 'Boro', 'Carbono', 'Nitrógeno', 'Oxígeno', 'Flúor', 'Neón', 'Sodio', 'Magnesio'], particles: ['protón', 'neutrón', 'electrón'], molecules: ['Hidrógeno', 'Oxígeno', 'Nitrógeno', 'Agua', 'Dióxido de carbono', 'Amoniaco', 'Metano', 'Peróxido de hidrógeno', 'Acetileno', 'Etileno', 'Etano', 'Urea', 'Ácido carbónico', 'Ácido acético', 'Propano'], floats: 'Flota', sinks: 'Se hunde', goal: '¡Gol!', hit: '¡Te dio!', jump: 'Salta', duck: 'Agáchate', goRight: 'A la derecha', goLeft: 'A la izquierda', punch: 'Puño', kick: 'Patada',
     bins: { paper: 'Papel', plastic: 'Plástico', metal: 'Metal', pack: 'Envases', mix: 'Papel y envases', glass: 'Vidrio', bio: 'Restos de comida', rest: 'Resto' },
     pullCorner: 'Agarra la esquina roja y tira hasta encontrar el área', withAdult: 'Juega con una persona adulta', makeArea: 'Haz un área de {n} cuadrados', area: 'Área {n}', edge: 'Perímetro {n}', sameEdge: '¡Mismo perímetro, distinta área!',
     modes: '¿Cómo quieres jugar?', version: 'Versión: {name}', film: 'Jugar y grabar', filmEnd: 'Terminar y compartir', bothHands: 'Enseña las dos manos para coger el instrumento', otherHand: 'Enseña también la otra mano', tuneDone: '¡Bravo! Puedes tocarla otra vez', perfect: 'Perfecto', good: 'Bien',
@@ -131,6 +132,7 @@ export default {
     compass: ['N', 'E', 'S', 'O'],
     alphabet: 'ABCDEFGHIJKLMNÑOPQRSTUVWXYZ',
     versions: {
+      atom: { kolay: 'Números a la vista: desde 11', zor: 'Lee la tarjeta: desde 13', iyon: 'Iones: desde 14 años' },
       gears: { kolay: 'Una rueda: desde 7 años', zor: 'Dos ruedas: desde 10 años', iki: 'Juntos: 2 jugadores' },
       prism: { kolay: 'Una luz: desde 7 años', zor: 'Luz dividida: desde 10 años', iki: 'Dos luces: juntos' },
       tug: { kolay: 'Tablas fáciles: desde 7 años', zor: 'Tablas difíciles: desde 9 años', iki: 'Dos jugadores' },
@@ -539,6 +541,12 @@ export default {
       about: 'El motor naranja gira, pero la rueda dorada está esperando. Pon engranajes en medio para llevarle el movimiento. Dos engranajes que se tocan giran en sentidos contrarios, así que importa cuántos pones. Cuando la rueda dorada gira como indica su flecha, la máquina funciona.',
       steps: ['Elige la versión: una rueda, dos ruedas o una máquina para montar juntos.', 'Mira el motor naranja y la flecha de la rueda dorada.', 'Mantén el dedo un momento sobre un agujero vacío para poner un engranaje. Mantenlo sobre un engranaje para quitarlo. Sin cámara basta con tocar.', 'Cuando la rueda dorada se pone verde, la máquina está lista. Hay ocho máquinas.'],
       tips: ['Si la rueda dorada está roja, gira al revés. Prueba a alargar el camino con un engranaje más.', 'Si tres engranajes se tocan entre sí, la máquina se atasca. Quita uno.', 'Cuantos menos engranajes uses, más estrellas conservas.', 'Si te atascas, espera un poco: el lugar correcto empezará a brillar.'],
+    },
+    atom: {
+      name: 'Construye un átomo', how: 'Añade protones, neutrones y electrones para construir el átomo',
+      about: 'Todo está hecho de átomos. Añade protones, neutrones y electrones para construir el átomo de la tarjeta. Los protones y neutrones van al núcleo y los electrones se colocan en las capas de alrededor. Cuando cambia el número de protones, también cambia el elemento.',
+      steps: ['Elige la versión: fácil con los números a la vista, leyendo la tarjeta o con iones.', 'Mira la tarjeta: el número de arriba a la derecha son los protones y el de arriba a la izquierda, los protones y neutrones juntos.', 'Mantén el dedo sobre una bola y se irán añadiendo partículas. El botón menos quita una. Sin cámara basta con tocar.', 'Cuando los tres números son correctos, el átomo está listo. Hay seis átomos.'],
+      tips: ['Para saber los neutrones, resta el número de la derecha al de la izquierda.', 'Un átomo sin carga tiene tantos electrones como protones.', 'En un ion, el signo más indica que faltan electrones y el menos, que sobran.', 'En la primera capa caben dos electrones y en la segunda, ocho. Si no quitas nada, conservas tres estrellas.'],
     },
     simon: {
       name: 'Memoria de colores', how: 'Repite los colores en el mismo orden',

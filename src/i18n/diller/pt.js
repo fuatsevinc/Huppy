@@ -94,6 +94,7 @@ export default {
       tug: 'Toque na carta com o resultado antes do seu rival',
       prism: 'Toque nos espelhos para girá-los e leve a luz até o cristal',
       gears: 'Toque nos furos para colocar engrenagens e gire a roda dourada no sentido da seta',
+      atom: 'Toque nas bolas para adicionar partículas e monte o átomo do cartão',
       simon: 'Toque nas cores na mesma ordem',
       rps: 'Toque em pedra, papel ou tesoura',
       beat: 'Toque no anel quando a bola chegar',
@@ -123,7 +124,7 @@ export default {
     xrayParts: ['Polegar', 'Indicador', 'Dedo médio', 'Anelar', 'Mindinho', 'Pulso', 'Palma'], xrayOnly: 'Mostre só isto na janela: {part}', xrayHa: 'Ha ha ha!', xrayNote: 'É um desenho, não um raio X de verdade',
     xrayTasks: { el: 'Coloque uma mão inteira na janela', kafa: 'Coloque uma cabeça na janela', gozler: 'Mostre só os olhos, com a boca para fora', disler: 'Mostre só os dentes, com os olhos para fora', agiz: 'Abra bem a boca dentro da janela', elkafa: 'Uma cabeça e uma mão na mesma janela', kafalar: 'Duas cabeças em uma janela só', gulus: 'Todos com a boca bem aberta em uma janela' },
     xrayFacts: ['Sua mão tem 27 ossos.', 'Seu polegar tem 2 ossos, cada um dos outros dedos tem 3.', 'Seu pulso tem 8 ossos pequenos.', 'Sua palma tem 5 ossos longos.', 'Mais da metade dos seus ossos está nas mãos e nos pés.', 'Os bebês têm mais ossos que os adultos. Alguns se juntam quando eles crescem.', 'Seu menor osso fica dentro do ouvido.'],
-    minutes: '{n} min', molecules: ['Hidrogênio', 'Oxigênio', 'Nitrogênio', 'Água', 'Dióxido de carbono', 'Amônia', 'Metano', 'Peróxido de hidrogênio', 'Acetileno', 'Etileno', 'Etano', 'Ureia', 'Ácido carbônico', 'Ácido acético', 'Propano'], floats: 'Flutua', sinks: 'Afunda', goal: 'Gol!', hit: 'Bateu!', jump: 'Pule', duck: 'Abaixe', goRight: 'Para a direita', goLeft: 'Para a esquerda', punch: 'Soco', kick: 'Chute',
+    minutes: '{n} min', elements: ['Hidrogênio', 'Hélio', 'Lítio', 'Berílio', 'Boro', 'Carbono', 'Nitrogênio', 'Oxigênio', 'Flúor', 'Neônio', 'Sódio', 'Magnésio'], particles: ['próton', 'nêutron', 'elétron'], molecules: ['Hidrogênio', 'Oxigênio', 'Nitrogênio', 'Água', 'Dióxido de carbono', 'Amônia', 'Metano', 'Peróxido de hidrogênio', 'Acetileno', 'Etileno', 'Etano', 'Ureia', 'Ácido carbônico', 'Ácido acético', 'Propano'], floats: 'Flutua', sinks: 'Afunda', goal: 'Gol!', hit: 'Bateu!', jump: 'Pule', duck: 'Abaixe', goRight: 'Para a direita', goLeft: 'Para a esquerda', punch: 'Soco', kick: 'Chute',
     bins: { paper: 'Papel', plastic: 'Plástico', metal: 'Metal', pack: 'Embalagens', mix: 'Papel e embalagens', glass: 'Vidro', bio: 'Restos de comida', rest: 'Outros' },
     pullCorner: 'Segure o canto vermelho e puxe até achar a área', withAdult: 'Brinque com um adulto', makeArea: 'Faça uma área de {n} quadrados', area: 'Área {n}', edge: 'Perímetro {n}', sameEdge: 'Mesmo perímetro, área diferente!',
     modes: 'Como você quer jogar?', version: 'Versão: {name}', film: 'Jogar e filmar', filmEnd: 'Terminar e compartilhar', bothHands: 'Mostre as duas mãos para segurar o instrumento', otherHand: 'Mostre a outra mão também', tuneDone: 'Bravo, pode tocar de novo', perfect: 'Perfeito', good: 'Bom',
@@ -131,6 +132,7 @@ export default {
     compass: ['N', 'L', 'S', 'O'],
     alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
     versions: {
+      atom: { kolay: 'Números à vista: a partir de 11', zor: 'Leia o cartão: a partir de 13', iyon: 'Íons: a partir de 14' },
       gears: { kolay: 'Uma roda: a partir de 7', zor: 'Duas rodas: a partir de 10', iki: 'Juntos: 2 jogadores' },
       prism: { kolay: 'Uma luz: a partir de 7', zor: 'Luz dividida: a partir de 10', iki: 'Duas luzes: juntos' },
       tug: { kolay: 'Tabuadas fáceis: a partir de 7', zor: 'Tabuadas difíceis: a partir de 9', iki: 'Dois jogadores' },
@@ -539,6 +541,12 @@ export default {
       about: 'O motor laranja está girando, mas a roda dourada espera. Coloque engrenagens no meio para levar o movimento até ela. Duas engrenagens que se tocam giram em sentidos opostos, por isso a quantidade importa. Quando a roda dourada gira no sentido da seta, a máquina funciona.',
       steps: ['Escolha a versão: uma roda, duas rodas ou uma máquina para montar juntos.', 'Olhe o motor laranja e a seta na roda dourada.', 'Segure o dedo um instante sobre um furo vazio para colocar uma engrenagem. Segure sobre uma engrenagem para tirá-la. Sem câmera, basta tocar.', 'Quando a roda dourada fica verde, a máquina está pronta. São oito máquinas.'],
       tips: ['Se a roda dourada está vermelha, ela gira ao contrário. Tente deixar o caminho uma engrenagem mais longo.', 'Se três engrenagens se tocam entre si, a máquina trava. Tire uma.', 'Quanto menos engrenagens você usar, mais estrelas guarda.', 'Se você travar, espere um pouco: o lugar certo começa a brilhar.'],
+    },
+    atom: {
+      name: 'Monte um átomo', how: 'Adicione prótons, nêutrons e elétrons e monte o átomo',
+      about: 'Tudo é feito de átomos. Adicione prótons, nêutrons e elétrons para montar o átomo do cartão. Prótons e nêutrons vão para o núcleo, e os elétrons ficam nas camadas em volta. Quando o número de prótons muda, o elemento também muda.',
+      steps: ['Escolha a versão: fácil com os números à vista, lendo o cartão ou com íons.', 'Olhe o cartão: o número no alto à direita é o de prótons, e o do alto à esquerda soma prótons e nêutrons.', 'Segure o dedo sobre uma bola e as partículas vão sendo adicionadas. O botão de menos tira uma. Sem câmera, basta tocar.', 'Quando os três números estão certos, o átomo está pronto. São seis átomos.'],
+      tips: ['Para achar os nêutrons, tire o número da direita do número da esquerda.', 'Um átomo sem carga tem tantos elétrons quanto prótons.', 'No íon, o sinal de mais mostra que faltam elétrons, e o de menos, que há elétrons a mais.', 'A primeira camada recebe dois elétrons e a segunda, oito. Monte sem tirar nada para guardar três estrelas.'],
     },
     simon: {
       name: 'Memória das cores', how: 'Repita as cores na mesma ordem',

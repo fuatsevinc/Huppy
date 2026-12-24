@@ -94,6 +94,7 @@ export default {
       tug: 'Touche la carte avec le résultat avant ton adversaire',
       prism: 'Touche les miroirs pour les tourner et guider la lumière jusqu’au cristal',
       gears: 'Touche les trous pour poser des engrenages et fais tourner la roue dorée dans le sens de la flèche',
+      atom: 'Touche les boules pour ajouter des particules et construis l’atome de la carte',
       simon: 'Touche les couleurs dans le même ordre',
       rps: 'Touche pierre, feuille ou ciseaux',
       beat: 'Touche l’anneau quand la boule arrive',
@@ -123,7 +124,7 @@ export default {
     xrayParts: ['Pouce', 'Index', 'Majeur', 'Annulaire', 'Auriculaire', 'Poignet', 'Paume'], xrayOnly: 'Montre seulement ceci dans la fenêtre : {part}', xrayHa: 'Ha ha ha !', xrayNote: 'C’est un dessin, pas une vraie radio',
     xrayTasks: { el: 'Mets une main entière dans la fenêtre', kafa: 'Mets une tête dans la fenêtre', gozler: 'Montre seulement les yeux, la bouche reste dehors', disler: 'Montre seulement les dents, les yeux restent dehors', agiz: 'Ouvre grand la bouche dans la fenêtre', elkafa: 'Mets une tête et une main dans la même fenêtre', kafalar: 'Mettez deux têtes dans une seule fenêtre', gulus: 'Ouvrez tous grand la bouche dans une fenêtre' },
     xrayFacts: ['Ta main a 27 os.', 'Ton pouce a 2 os, chaque autre doigt en a 3.', 'Ton poignet a 8 petits os.', 'Ta paume a 5 os longs.', 'Plus de la moitié de tes os sont dans tes mains et tes pieds.', 'Les bébés ont plus d’os que les adultes. Certains se soudent en grandissant.', 'Ton plus petit os est dans ton oreille.'],
-    minutes: '{n} min', molecules: ['Dihydrogène', 'Dioxygène', 'Diazote', 'Eau', 'Dioxyde de carbone', 'Ammoniac', 'Méthane', 'Peroxyde d’hydrogène', 'Acétylène', 'Éthylène', 'Éthane', 'Urée', 'Acide carbonique', 'Acide acétique', 'Propane'], floats: 'Flotte', sinks: 'Coule', goal: 'But !', hit: 'Touché !', jump: 'Saute', duck: 'Baisse-toi', goRight: 'À droite', goLeft: 'À gauche', punch: 'Poing', kick: 'Pied',
+    minutes: '{n} min', elements: ['Hydrogène', 'Hélium', 'Lithium', 'Béryllium', 'Bore', 'Carbone', 'Azote', 'Oxygène', 'Fluor', 'Néon', 'Sodium', 'Magnésium'], particles: ['proton', 'neutron', 'électron'], molecules: ['Dihydrogène', 'Dioxygène', 'Diazote', 'Eau', 'Dioxyde de carbone', 'Ammoniac', 'Méthane', 'Peroxyde d’hydrogène', 'Acétylène', 'Éthylène', 'Éthane', 'Urée', 'Acide carbonique', 'Acide acétique', 'Propane'], floats: 'Flotte', sinks: 'Coule', goal: 'But !', hit: 'Touché !', jump: 'Saute', duck: 'Baisse-toi', goRight: 'À droite', goLeft: 'À gauche', punch: 'Poing', kick: 'Pied',
     bins: { paper: 'Papier', plastic: 'Plastique', metal: 'Métal', pack: 'Emballages', mix: 'Papiers et emballages', glass: 'Verre', bio: 'Restes de repas', rest: 'Autres' },
     pullCorner: 'Attrape le coin rouge et tire pour trouver la bonne aire', withAdult: 'Joue avec un adulte', makeArea: 'Fais une aire de {n} carrés', area: 'Aire {n}', edge: 'Périmètre {n}', sameEdge: 'Même périmètre, aire différente !',
     modes: 'Comment veux-tu jouer ?', version: 'Version : {name}', film: 'Jouer et filmer', filmEnd: 'Terminer et partager', bothHands: 'Montre tes deux mains pour tenir l’instrument', otherHand: 'Montre aussi l’autre main', tuneDone: 'Bravo, tu peux recommencer', perfect: 'Parfait', good: 'Bien',
@@ -131,6 +132,7 @@ export default {
     compass: ['N', 'E', 'S', 'O'],
     alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
     versions: {
+      atom: { kolay: 'Nombres affichés : dès 11 ans', zor: 'Lis la carte : dès 13 ans', iyon: 'Ions : dès 14 ans' },
       gears: { kolay: 'Une roue : dès 7 ans', zor: 'Deux roues : dès 10 ans', iki: 'Ensemble : 2 joueurs' },
       prism: { kolay: 'Une lumière : dès 7 ans', zor: 'Lumière partagée : dès 10 ans', iki: 'Deux lumières : ensemble' },
       tug: { kolay: 'Tables faciles : dès 7 ans', zor: 'Tables difficiles : dès 9 ans', iki: 'Deux joueurs' },
@@ -539,6 +541,12 @@ export default {
       about: 'Le moteur orange tourne, mais la roue dorée attend. Place des engrenages entre les deux pour lui transmettre le mouvement. Deux engrenages qui se touchent tournent en sens inverse, alors leur nombre compte. Quand la roue dorée tourne dans le sens de sa flèche, la machine marche.',
       steps: ['Choisis la version : une roue, deux roues ou une machine à construire ensemble.', 'Regarde le moteur orange et la flèche sur la roue dorée.', 'Garde le doigt un instant sur un trou vide pour poser un engrenage. Garde-le sur un engrenage pour l’enlever. Sans caméra, il suffit de toucher.', 'Quand la roue dorée devient verte, la machine est finie. Il y a huit machines.'],
       tips: ['Si la roue dorée est rouge, elle tourne dans le mauvais sens. Essaie d’allonger le chemin d’un engrenage.', 'Si trois engrenages se touchent tous, la machine se bloque. Enlèves-en un.', 'Moins tu utilises d’engrenages, plus tu gardes d’étoiles.', 'Si tu es bloqué, attends un peu : le bon endroit se met à briller.'],
+    },
+    atom: {
+      name: 'Construis un atome', how: 'Ajoute protons, neutrons et électrons pour construire l’atome',
+      about: 'Tout est fait d’atomes. Ajoute des protons, des neutrons et des électrons pour construire l’atome de la carte. Les protons et les neutrons vont dans le noyau, les électrons se rangent sur les couches autour. Quand le nombre de protons change, l’élément change aussi.',
+      steps: ['Choisis la version : facile avec les nombres affichés, avec la carte à lire, ou les ions.', 'Regarde la carte : le nombre en haut à droite est le nombre de protons, celui en haut à gauche compte les protons et les neutrons ensemble.', 'Garde le doigt sur une boule et les particules s’ajoutent une à une. Le bouton moins en retire une. Sans caméra, il suffit de toucher.', 'Quand les trois nombres sont justes, l’atome est terminé. Il y a six atomes.'],
+      tips: ['Pour trouver les neutrons, soustrais le nombre de droite de celui de gauche.', 'Un atome sans charge a autant d’électrons que de protons.', 'Dans un ion, un plus indique des électrons en moins et un moins des électrons en plus.', 'La première couche contient deux électrons, la deuxième huit. Construis sans rien retirer pour garder trois étoiles.'],
     },
     simon: {
       name: 'Mémoire des couleurs', how: 'Répète les couleurs dans le même ordre',

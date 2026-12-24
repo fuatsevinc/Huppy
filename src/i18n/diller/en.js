@@ -94,6 +94,7 @@ export default {
       tug: 'Tap the card with the answer before your rival does',
       prism: 'Tap the mirrors to turn them and guide the light to the crystal',
       gears: 'Tap the holes to add gears and turn the golden wheel the way the arrow points',
+      atom: 'Tap the balls to add particles and build the atom on the card',
       simon: 'Tap the colors in the same order',
       rps: 'Tap rock, paper or scissors',
       beat: 'Tap the ring when the ball reaches it',
@@ -123,7 +124,7 @@ export default {
     xrayParts: ['Thumb', 'Index finger', 'Middle finger', 'Ring finger', 'Little finger', 'Wrist', 'Palm'], xrayOnly: 'Show only this in the window: {part}', xrayHa: 'Ha ha ha!', xrayNote: 'This is a drawing, not a real X-ray',
     xrayTasks: { el: 'Fit a whole hand in the window', kafa: 'Fit a head in the window', gozler: 'Show only the eyes, keep the mouth outside', disler: 'Show only the teeth, keep the eyes outside', agiz: 'Open your mouth wide inside the window', elkafa: 'Put a head and a hand in the same window', kafalar: 'Fit two heads in one window', gulus: 'Everyone, open your mouth wide in a window' },
     xrayFacts: ['Your hand has 27 bones.', 'Your thumb has 2 bones, every other finger has 3.', 'Your wrist has 8 small bones.', 'Your palm has 5 long bones.', 'More than half of your bones are in your hands and feet.', 'Babies have more bones than adults. Some join together as they grow.', 'Your smallest bone is inside your ear.'],
-    minutes: '{n} min', molecules: ['Hydrogen', 'Oxygen', 'Nitrogen', 'Water', 'Carbon dioxide', 'Ammonia', 'Methane', 'Hydrogen peroxide', 'Acetylene', 'Ethylene', 'Ethane', 'Urea', 'Carbonic acid', 'Acetic acid', 'Propane'], floats: 'Floats', sinks: 'Sinks', goal: 'Goal!', hit: 'You got hit!', jump: 'Jump', duck: 'Duck', goRight: 'Go right', goLeft: 'Go left', punch: 'Punch', kick: 'Kick',
+    minutes: '{n} min', elements: ['Hydrogen', 'Helium', 'Lithium', 'Beryllium', 'Boron', 'Carbon', 'Nitrogen', 'Oxygen', 'Fluorine', 'Neon', 'Sodium', 'Magnesium'], particles: ['proton', 'neutron', 'electron'], molecules: ['Hydrogen', 'Oxygen', 'Nitrogen', 'Water', 'Carbon dioxide', 'Ammonia', 'Methane', 'Hydrogen peroxide', 'Acetylene', 'Ethylene', 'Ethane', 'Urea', 'Carbonic acid', 'Acetic acid', 'Propane'], floats: 'Floats', sinks: 'Sinks', goal: 'Goal!', hit: 'You got hit!', jump: 'Jump', duck: 'Duck', goRight: 'Go right', goLeft: 'Go left', punch: 'Punch', kick: 'Kick',
     bins: { paper: 'Paper', plastic: 'Plastic', metal: 'Metal', pack: 'Packaging', mix: 'Paper and packaging', glass: 'Glass', bio: 'Food waste', rest: 'Other' },
     pullCorner: 'Grab the red corner and pull to find the right area', withAdult: 'Play with a grown-up', makeArea: 'Make the area {n} squares', area: 'Area {n}', edge: 'Perimeter {n}', sameEdge: 'Same perimeter, different area!',
     modes: 'How shall we play?', version: 'Version: {name}', film: 'Play and film it', filmEnd: 'Finish and share video', bothHands: 'Show both hands to hold the instrument', otherHand: 'Show your other hand too', tuneDone: 'Bravo, play it again if you like', perfect: 'Perfect', good: 'Good',
@@ -131,6 +132,7 @@ export default {
     compass: ['N', 'E', 'S', 'W'],
     alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
     versions: {
+      atom: { kolay: 'Numbers shown: 11 and up', zor: 'Read the card: 13 and up', iyon: 'Ions: 14 and up' },
       gears: { kolay: 'One wheel: 7 and up', zor: 'Two wheels: 10 and up', iki: 'Together: 2 players' },
       prism: { kolay: 'One light: 7 and up', zor: 'Split light: 10 and up', iki: 'Two lights: together' },
       tug: { kolay: 'Easy tables: 7 and up', zor: 'Hard tables: 9 and up', iki: 'Two players' },
@@ -539,6 +541,12 @@ export default {
       about: 'The orange motor is turning, but the golden wheel is waiting. Put gears in between to carry the motion to it. Two gears that touch turn in opposite directions, so the number of gears matters. When the golden wheel turns the way its arrow points, the machine works.',
       steps: ['Choose a version: one wheel, two wheels, or a machine you build together.', 'Look at the orange motor and at the arrow on the golden wheel.', 'Hold your finger over an empty hole for a moment to add a gear. Hold it over a gear to take it out. Without a camera, just tap.', 'When the golden wheel turns green, the machine is done. There are eight machines.'],
       tips: ['If the golden wheel is red, it is turning the wrong way. Try making the path one gear longer.', 'If three gears all touch each other, the machine jams. Take one out.', 'The fewer gears you use, the more stars you keep.', 'If you get stuck, wait a little and the right place starts to glow.'],
+    },
+    atom: {
+      name: 'Build an Atom', how: 'Add protons, neutrons and electrons to build the atom',
+      about: 'Everything is made of atoms. Add protons, neutrons and electrons to build the atom on the card. Protons and neutrons go into the nucleus, and electrons line up in the shells around it. When the number of protons changes, the element changes too.',
+      steps: ['Choose a version: the easy one with the numbers shown, the one where you read the card, or ions.', 'Look at the card: the number at the top right is the number of protons, and the one at the top left is protons and neutrons together.', 'Hold your finger over a ball and particles keep being added. The minus button takes one back. Without a camera, just tap.', 'When all three numbers are right, the atom is finished. There are six atoms.'],
+      tips: ['To find the neutrons, take the number on the right away from the number on the left.', 'An atom without a charge has as many electrons as protons.', 'In an ion, a plus sign means electrons are missing and a minus sign means there are extra ones.', 'The first shell holds two electrons and the second holds eight. Build without taking anything back to keep three stars.'],
     },
     simon: {
       name: 'Colour memory', how: 'Repeat the colours in the same order',

@@ -31,6 +31,7 @@ export const scenes = {
   sling:  ['#ffa45c','#a8321a','topbot1 yildiz robot-sevinc'],
   brick:  ['#7a4df0','#1c1046',''],
   sketch: ['#6a2bd0','#180833',''],
+  atom: ['#5a40cc','#1a1050',''],
   gears: ['#17968a','#0a3f48',''],
   prism: ['#4a38a8','#120c33',''],
   tug: ['#4fbdf2','#1c7a3a','ordek robot-merhaba'],
@@ -370,6 +371,13 @@ export function paint(ctx, id, time, target) {
       if(X>0){ run('#ffd9fb',4,max(12,X-11),Math.min(86,X)); line('#ff2fe650',4,X,0,X,100); line('#ff4fe9',1.3,X,0,X,100); if(X>12&&X<86){ oval('#ff18e060',X,at(X),10); oval('#ff18e0',X,at(X),6.5); oval('#fff',X,at(X),2.2); note(X+5,at(X)-13-3*beat,'#ffeb59'); } }
       else { oval('#c8ff3c',end,at(end),3.4); oval('#fff',end,at(end),1.4); }
       break;
+    }
+    case 'atom': {
+      // Çekirdek büyür, elektronlar kabuklarda döner.
+      const n=1+Math.floor(Math.min(.99,t*1.15)*6), X=50, Y=38, dot=(a,b,r,c)=>{ x.fillStyle=c; x.strokeStyle='#1c1430'; x.lineWidth=1; x.beginPath(); x.arc(a,b,r,0,tau); x.fill(); x.stroke(); };
+      x.strokeStyle='#ffffff66'; x.lineWidth=1.2; for(const r of [19,30]) { x.beginPath(); x.arc(X,Y,r,0,tau); x.stroke(); }
+      for(let i=n*2;i--;) { const a=i*2.4, r=Math.sqrt(i+.4)*3.4; dot(X+Math.cos(a)*r,Y+sin(a)*r,4,i%2?'#c3cbe0':'#ff5a5f'); }
+      for(let i=0;i<n;i++) { const s=i<2?0:1, a=(i<2?i/2:(i-2)/4)*tau+(s?-t:t)*tau, r=s?30:19; dot(X+Math.cos(a)*r,Y+sin(a)*r,3.2,'#4fc3ff'); } break;
     }
     case 'gears': {
       // Ortadaki dişli yerine oturur, üçü birden döner.
