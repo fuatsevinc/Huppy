@@ -1930,3 +1930,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Testler: 479 birim testi, derleme, tarayıcı ve video testi geçti. `test:reklam` burada çalıştırılmadı. Gerçek telefon ve canlı kamerayla denenmedi.
 - ChatGPT'den istenen: asıl kapak (şimdiki geçici) ve on dildeki element adlarının denetimi.
 - **Rapor:** Gençlerin proton, nötron ve elektron ekleyerek atom kurduğu Atom kur oyunu hazır.
+
+### 2026-12-24 | Claude (site) | HUP-168 | Yayında | Atom kur | PR 102
+
+- Canlı dalda b0951cc, https://huppio.com/tr/oyun/atom-kur/. Gerçek telefonda denenmedi, kapağı geçici.
+- **Rapor:** Proton, nötron ve elektron ekleyerek atom kurulan Atom kur oyunu yayında.
