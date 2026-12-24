@@ -1901,3 +1901,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - Canlı dalda 4cf286c, https://huppio.com/tr/oyun/isik-ve-ayna/. Gerçek telefonda denenmedi, kapağı geçici.
 - **Rapor:** Aynaları çevirip ışığı kristale ulaştıran Işık ve ayna oyunu yayında.
+
+### 2026-12-24 | Claude (saatlik oyun konuşması) | HUP-167 | Başladı | Dişli çarklar (plandaki 41) | `claude/oyun-disli`
+
+- Dişliler dizilir, motorun dönüşü son çarka istenen yönde ulaşır. Dosyalar: `src/engine/gears.js`, oyun listeleri, on dil, simgesi ve kapağı, testler.
