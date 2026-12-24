@@ -1870,3 +1870,11 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 ### 2026-12-24 | Claude (saatlik oyun konuşması) | HUP-165 | Başladı | Çarpım düellosu (plandaki 33) | `claude/oyun-carpim`
 
 - Halat çekme yarışı: doğru çarpımı rakipten önce bulan halatı kendine çeker. Robota karşı ya da iki kişi. Dosyalar: `src/engine/tug.js`, oyun listeleri, on dil, simgesi ve kapağı, testler.
+
+### 2026-12-24 | Claude (saatlik oyun konuşması) | HUP-165 | Bitti, yayın için GitHub testi bekleniyor | Çarpım düellosu | PR 99
+
+- Dal: `claude/oyun-carpim`. Deneme: https://claude-oyun-carpim.huppio.pages.dev/tr/oyun/carpim-duellosu/
+- Oyun: çarpımı önce bilen halatı kendine çeker. Kolay tablolar (7 yaş üstü), zor tablolar (9), iki kişi. On dil, kamerasız da oynanır.
+- Testler: birim, derleme, tarayıcı ve video geçti. Reklam testi GitHub'da. Gerçek telefon, canlı kamera ve çocukla denenmedi; robotun hızı tahmindir.
+- ChatGPT'den istenen: `tug` kapağı ve `carpim` simgesinin aslı; oyunun kod incelemesi.
+- **Rapor:** Çarpımı önce bilenin halatı kendine çektiği Çarpım düellosu hazır, son testten geçince yayınlanacak.
