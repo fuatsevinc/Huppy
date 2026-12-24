@@ -18,6 +18,7 @@ import { drawFront } from '../src/engine/hand.js';
 import { apart, newCount } from '../src/engine/count.js';
 import { jellyAt, makeThrow, path, RULES as BEAM, THROWS } from '../src/engine/beam.js';
 import { flow, wrong } from '../src/engine/circuit.js';
+import { FACTS, newTrip, PLANETS, RULES as TRIPS, SIZES as GLOBES } from '../src/engine/solar.js';
 import { ALSO, BEINGS, EATS, RULES as CHAINS, chains, eats, might, newChain } from '../src/engine/chain.js';
 import { RULES as ECHOES, deal as echoDeal, drift } from '../src/engine/echo.js';
 import { RULES as SPLITS, STUFF, TOOLS, act as splitAct, helps as splitHelps, steps as splitSteps } from '../src/engine/split.js';
@@ -1965,4 +1966,40 @@ test('besin zinciri: halkalar, kartlar ve yazı ekrana sığar, birbirine binmez
   for (const mode in CHAINS) for (let k = 0; k < 8; k++) for (const [W, H] of [[1280, 720], [1280, 640], [1280, 590], [960, 720], [640, 1280], [720, 1280], [640, 960], [720, 960]]) { const g = new Game('chain', W, H, null, { touch: true, mode }); g.wait = 0; g.update(1 / 60, []); g.chain_.k = k - 1; g.chainDeal(); const P = g.chainPlace(), Q = g.chain_, A = Q.line.map((_, i) => P.slot(i)), B = Q.deck.map((_, i) => P.card(i)), m = `${mode} ${k} ${W}x${H}`, all = [...A, ...B];
     for (const a of all) { assert.ok(a.x - a.w / 2 >= -1 && a.x + a.w / 2 <= W + 1 && a.y + a.h / 2 < H * .88, m); assert.ok(a.y - a.h / 2 > P.text.y + P.text.z * .5, `${m} yazı`); if (W > H) assert.ok(a.y - a.h / 2 > H * .29, m); for (const b of all) if (a !== b) assert.ok(Math.abs(a.x - b.x) >= (a.w + b.w) / 2 - 1 || Math.abs(a.y - b.y) >= (a.h + b.h) / 2 - 1, m); }
     for (const b of B) assert.ok(Math.min(b.w, b.h) > g.U * .13, `${m} ${b.w / g.U} ${b.h / g.U}`); for (const a of A) assert.ok(Math.min(a.w, a.h) > g.U * .1, `${m} halka ${a.w / g.U} ${a.h / g.U}`); }
+});
+
+// --- Güneş sistemi ---
+const orbiter = (mode, W = 1280, H = 720) => { const g = new Game('solar', W, H, null, { touch: true, mode }), t = new Touch(), step = (n = 1) => { for (let i = 0; i < n && !g.over; i++) g.update(1 / 60, t.hands(g, 1 / 60)); }; g.wait = 0; step(80); return { g, t, step }; };
+const toOrbit = (s, o, i) => { const { g, t, step } = s, from = { x: o.x, y: o.y }, to = g.solarPlace().at(i); t.press(1, from.x, from.y); step(2); for (let k = 1; k <= 8; k++) { t.move(1, from.x + (to.x - from.x) * k / 8, from.y + (to.y - from.y) * k / 8); step(); } step(4); assert.ok(g.carried(o)); t.release(1); step(2); };
+const orderOf = k => PLANETS.indexOf(k), answerPlanet = (s, k) => { const p = s.g.solarPlace().at(orderOf(k)); tap(s, p.x, p.y); s.step(2); };
+
+test('güneş sistemi: turlar kurallara uyar, büyüklük sırası doğru', () => {
+  assert.deepEqual(PLANETS.toSorted((a, b) => GLOBES[b] - GLOBES[a]), ['jupiter', 'saturn', 'uranus', 'neptun', 'dunya', 'venus', 'mars', 'merkur']); assert.ok(FACTS.every(k => PLANETS.includes(k)));
+  for (const mode in TRIPS) for (let i = 0; i < 40; i++) { const R = TRIPS[mode], list = newTrip(mode), asks = list.filter(q => q.ask !== undefined); assert.equal(list.length, 8); list.forEach((q, k) => { if (R.maps[k]) { assert.equal(new Set(q.put).size, R.maps[k]); assert.ok(q.put.some((p, j) => j && orderOf(p) < orderOf(q.put[j - 1])), 'sıralı gelmez'); } else assert.ok(R.facts.includes(q.ask)); }); assert.equal(new Set(asks.map(q => FACTS[q.ask])).size, asks.length); }
+});
+
+test('güneş sistemi: yanlışsız oynayan tam puan alır', () => {
+  for (const mode in TRIPS) for (const [W, H] of [[1280, 720], [640, 1280], [720, 960]]) { const s = orbiter(mode, W, H), { g } = s; let n = 0; while (!g.over && n++ < 700) { const Q = g.solar_; if (Q.phase !== 'plan') s.step(10); else if (Q.ask !== undefined) answerPlanet(s, FACTS[Q.ask]); else { s.step(40); const o = Q.things[0]; toOrbit(s, o, orderOf(o.kind)); assert.ok(Q.in.has(o.kind)); } assert.equal(Q.wrong, 0); } assert.ok(g.over, mode); assert.equal(g.score, 24, mode); }
+});
+
+test('güneş sistemi: yanlış yörüngede yönü söyler, gezegen geri döner, ipucu gelir', () => {
+  const s = orbiter('kolay'), { g } = s, Q = g.solar_; Q.things = ['mars', 'jupiter'].map((kind, i) => ({ kind, i, r: 1, x: 640, y: 600, on: 0 })); Q.in = new Map(PLANETS.filter(k => k !== 'mars' && k !== 'jupiter').map(k => [k, -9])); s.step(60); const [m, j] = Q.things;
+  toOrbit(s, m, 4); assert.equal(Q.wrong, 1); assert.equal(Q.why, 1, 'Mars daha yakın'); assert.equal(Q.in.has('mars'), false); s.step(60); assert.ok(Math.hypot(m.x - m.hx, m.y - m.hy) < 3); toOrbit(s, j, 3); assert.equal(Q.why, 0, 'Jüpiter daha uzak'); s.step(60); assert.equal(g.solarHint(), null);
+  tap(s, m.x, m.y); s.step(3); assert.equal(g.chosen, m); const p = g.solarPlace().at(3); tap(s, p.x, p.y); s.step(3); assert.ok(Q.in.has('mars')); Q.slips.jupiter = 2; tap(s, j.x, j.y); s.step(3); assert.equal(g.solarHint(), 'jupiter'); const q = g.solarPlace().at(4); tap(s, q.x, q.y); s.step(3); assert.equal(Q.phase, 'won'); assert.equal(g.score, 1);
+});
+
+test('güneş sistemi: soruda yanlış cevap yıldız götürür, sonra ipucu çıkar', () => {
+  const s = orbiter('zor'), { g } = s; g.solarDeal(); const Q = g.solar_, right = FACTS[Q.ask], bad = PLANETS.find(k => k !== right); answerPlanet(s, bad); assert.equal(Q.wrong, 1); assert.equal(g.solarHint(), null); answerPlanet(s, bad); assert.equal(g.solarHint(), right); answerPlanet(s, right); assert.equal(Q.phase, 'won'); assert.equal(g.score, 1);
+});
+
+test('güneş sistemi: kamerada durunca tutar ve bırakır; geçerken yerleşmez, kaybolan el sayılmaz', () => {
+  const g = new Game('solar', 1280, 720, null, { mode: 'kolay' }), h = { id: 1, hs: 90, l: [] }, pose = p => { h.l = Array.from({ length: 21 }, (_, i) => ({ x: p.x + (i % 4 - 1.5) * 40, y: p.y + (i === 0 ? 100 : i >= 8 ? -80 : 0) })); h.l[8] = { ...p }; h.l[4] = { x: p.x - 90, y: p.y + 40 }; h.c = p; }, go = n => { for (let i = 0; i < n; i++) g.update(1 / 60, [h]); }; pose({ x: 640, y: 40 }); g.wait = 0; go(90);
+  const Q = g.solar_, o = Q.things[0], P = g.solarPlace(), i = orderOf(o.kind); h.lost = true; pose({ x: o.hx, y: o.hy }); go(60); assert.ok(!g.carried(o)); h.lost = false; go(20); assert.ok(g.carried(o)); for (let k = 0; k < 8; k++) { pose(P.at(k)); go(12); } assert.equal(Q.wrong, 0); assert.ok(!Q.in.has(o.kind)); pose(P.at(i)); go(60); assert.ok(Q.in.has(o.kind)); assert.equal(g.turned(390, 844).solar_, Q);
+  const z = new Game('solar', 1280, 720, null, { mode: 'zor' }); z.wait = 0; z.solarDeal(); z.solarDeal(); const S = z.solar_, w = PLANETS.findIndex(k => k !== FACTS[S.ask]); pose(z.solarPlace().at(w)); for (let k = 0; k < 200; k++) z.update(1 / 60, [h]); assert.equal(S.wrong, 1);
+});
+
+test('güneş sistemi: gezegenler, tabla ve yazılar ekrana sığar, birbirine binmez', () => {
+  for (const mode in TRIPS) for (let k = 0; k < 8; k++) for (const [W, H] of [[1280, 720], [1280, 640], [1280, 590], [960, 720], [640, 1280], [720, 1280], [640, 960], [720, 960]]) { const g = new Game('solar', W, H, null, { touch: true, mode }); g.wait = 0; g.update(1 / 60, []); g.solar_.k = k - 1; g.solarDeal(); const P = g.solarPlace(), Q = g.solar_, m = `${mode} ${k} ${W}x${H}`, A = PLANETS.map((p, i) => ({ ...P.at(i), r: P.big })), B = Q.things.map(t => ({ x: t.hx, y: t.hy, r: t.r * 1.08 })), D = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
+    for (const a of A) { assert.ok(a.x + a.r <= W + 1 && a.x - a.r > 0, m); assert.ok(a.y - a.r > P.text.y + P.text.z * .6, `${m} yazı`); } A.forEach((a, i) => A.forEach((b, j) => i < j && assert.ok(D(a, b) > a.r * 1.7, `${m} ${i} ${j}`))); const low = Math.max(...A.map(a => a.y + a.r + g.U * .032));
+    for (const b of B) { assert.ok(b.x - b.r > 0 && b.x + b.r < W && b.y + b.r * 1.35 < H * .885, `${m} tabla ${b.y}`); assert.ok(b.y - b.r * .85 > low - 1, `${m} tabla üst ${b.y - b.r} ${low}`); for (const c of B) if (c !== b) assert.ok(D(b, c) > b.r * 1.4, m); } if (Q.ask !== undefined) { assert.ok(P.card.y - P.card.h / 2 > low - 1, `${m} kart ${P.card.y - P.card.h / 2} ${low}`); assert.ok(P.card.y + P.card.h / 2 < H * .88, m); } }
 });

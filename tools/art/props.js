@@ -4,6 +4,7 @@ import { coin } from '../../src/engine/cashier.js';
 import { ANIMALS } from './animals.js';
 import { WASTE_ART } from './waste.js';
 import { SEA_ART } from './sea.js';
+import { PLANET_ART } from './planets.js';
 import { hand, person } from './people.js';
 const C = c => new THREE.Color(c), ring = (R, r, m) => new THREE.Mesh(new THREE.TorusGeometry(R, r, 24, 96), m), disc = (r, h, m, b = 4) => lathe([[0, h / 2], [r - b, h / 2], [r - b * .3, h / 2 - b * .3], [r, h / 2 - b], [r, -h / 2 + b], [r - b * .3, -h / 2 + b * .3], [r - b, -h / 2], [0, -h / 2]], m, false), face = m => { m.rotation.x = Math.PI / 2; return G(m); };
 const leaf = (x, y, z, a) => { const l = ball(1, mat('#3fbf4b', { roughness: .5 }), 32); return at(l, x, y, z, .3, .4, a, [25, 11, 4]); }, stem = (x, y, h = 24) => tube([V(x, y + 8), V(x + 1, y - h * .5), V(x + 7, y - h)], 4.5, mat('#6b4326'));
@@ -159,12 +160,15 @@ export const PROPS = {
   tuğla: [() => G(...[0, 1, 2, 3, 4].flatMap(r => [0, 1, 2, 3, 4].map(c => { const wall = r > 1 && (c === 1 || c === 3); return r > 1 && c === 2 ? null : at(box(28, 28, 26, 5, mat(wall ? '#b9b4d6' : ['#ff4d6a', '#ff9a2e', '#ffd23f', '#3ccf6e', '#3d8bff'][r], { roughness: .25, clearcoat: 1 })), (c - 2) * 31, (r - 2) * 31 - 8); })), at(ball(15, mat('#fff', { roughness: .1, clearcoat: 1, emissive: '#7ff3ff', emissiveIntensity: .25 })), 0, 32, 14), at(box(92, 17, 22, 8, mat('#ff4d63', { roughness: .2, clearcoat: 1 })), 0, 80, 10))],
   sapan: [() => G(at(slingshot(), 0, 24, 0, 0, 0, 0, .3), at(ballBot('#12b8c0'), 0, -44, 26, 0, 0, 0, .5))],
   çizgi: [() => { const m = mat('#9dff12', { metalness: .85, roughness: .1, clearcoat: 1, emissive: '#9dff12', emissiveIntensity: .3, envMap: STUDIO, envMapIntensity: .9 }); return G(tube([V(-66, 44), V(-48, -30), V(-20, -52), V(-2, 0), V(14, 46), V(44, 34), V(64, -40)], 13, m), at(ball(13, m), -66, 44), at(ball(13, m), 64, -40), at(ball(21, mat('#ff2fe0', { clearcoat: 1 })), -2, 0, 14)); }],
+  ...Object.fromEntries(Object.entries(PLANET_ART).map(([k, f]) => ['g-' + k, [f]])),
   ...Object.fromEntries(Object.entries(ANIMALS).map(([k, f]) => ['h-' + k, [f]])),
   ...Object.fromEntries(Object.entries(WASTE_ART).map(([k, f]) => ['a-' + k, [f]])),
   ...Object.fromEntries(Object.entries(SEA_ART).map(([k, f]) => [k, [f]])),
   hazine: [() => at(G(at(G(SEA_ART['s-sandık']()), -4, 14, 0, 0, 0, 0, .92), at(G(ANIMALS.balık()), 40, 52, 60, 0, 0, -.12, .42)), 0, 0)],
   // Ördek ve arkasındaki gölgesi.
   gölge: [() => G(at(G(PROPS.ördek[0]()), -16, 16, 40, 0, 0, 0, .8), at(dark(G(PROPS.ördek[0]())), 14, -14, -60, 0, 0, 0, .84))],
+  // Güneş, Dünya ve Satürn.
+  gezegenler: [() => G(at(G(PLANET_ART.gunes()), -44, 34, -30, 0, 0, 0, .62), at(G(PLANET_ART.saturn()), 26, 28, 20, 0, 0, 0, .78), at(G(PLANET_ART.dunya()), 34, -48, 30, 0, 0, 0, .38))],
   // Ottan tavşana giden ok.
   besin: [() => G(at(G(ANIMALS.ot()), -46, 26, -10, 0, 0, 0, .6), at(G(ANIMALS.tavşan()), 40, 12, 10, 0, 0, 0, .74), at(slab([[-26, -8], [4, -8], [4, -22], [30, 0], [4, 22], [4, 8], [-26, 8]], 12, 4, mat('#ffcb2e', { roughness: .25, clearcoat: 1 })), -28, -52, 40, 0, 0, -.12, 1.1))],
   // Yan yana iki davul ve bir çift baget.
