@@ -97,6 +97,7 @@ export default {
       atom: 'Tik op de ballen om deeltjes toe te voegen en bouw het atoom op de kaart',
       acid: 'Tik op twee buisjes om ze te wisselen en sorteer van zuur naar basisch',
       split: 'Bekijk het mengsel en tik op het gereedschap dat het scheidt',
+      echo: 'Luister naar de robot en tik de trommels in hetzelfde ritme',
       simon: 'Tik de kleuren in dezelfde volgorde aan',
       rps: 'Tik op steen, papier of schaar',
       beat: 'Tik op de ring als de bal er is',
@@ -126,7 +127,7 @@ export default {
     xrayParts: ['Duim', 'Wijsvinger', 'Middelvinger', 'Ringvinger', 'Pink', 'Pols', 'Handpalm'], xrayOnly: 'Laat alleen dit in het venster zien: {part}', xrayHa: 'Ha ha ha!', xrayNote: 'Dit is een tekening, geen echte röntgenfoto',
     xrayTasks: { el: 'Krijg een hele hand in het venster', kafa: 'Krijg een hoofd in het venster', gozler: 'Alleen de ogen in het venster, de mond erbuiten', disler: 'Alleen de tanden in het venster, de ogen erbuiten', agiz: 'Doe in het venster je mond wijd open', elkafa: 'Een hoofd en een hand in hetzelfde venster', kafalar: 'Twee hoofden in één venster', gulus: 'Allemaal de mond wijd open in een venster' },
     xrayFacts: ['Je hand heeft 27 botjes.', 'Je duim heeft 2 botjes, elke andere vinger heeft er 3.', 'Je pols heeft 8 kleine botjes.', 'Je handpalm heeft 5 lange botten.', 'Meer dan de helft van je botten zit in je handen en voeten.', 'Baby’s hebben meer botten dan volwassenen. Sommige groeien aan elkaar.', 'Je kleinste botje zit in je oor.'],
-    minutes: '{n} min', elements: ['Waterstof', 'Helium', 'Lithium', 'Beryllium', 'Boor', 'Koolstof', 'Stikstof', 'Zuurstof', 'Fluor', 'Neon', 'Natrium', 'Magnesium'], particles: ['proton', 'neutron', 'elektron'], liquids: ['Maagzuur', 'Citroensap', 'Azijn', 'Sinaasappelsap', 'Tomatensap', 'Koffie', 'Melk', 'Zuiver water', 'Zeewater', 'Zeepwater', 'Ammoniakwater', 'Kalkwater'], acidic: 'zuur', basic: 'basisch', stuff: ['IJzervijlsel', 'Zand', 'Kiezels', 'Zout', 'Water', 'Olie'], splitTools: ['Magneet', 'Zeef', 'Filterpapier', 'Verwarmen', 'Scheitrechter', 'Water erbij'], molecules: ['Waterstof', 'Zuurstof', 'Stikstof', 'Water', 'Koolstofdioxide', 'Ammoniak', 'Methaan', 'Waterstofperoxide', 'Ethyn (acetyleen)', 'Etheen', 'Ethaan', 'Ureum', 'Koolzuur', 'Azijnzuur', 'Propaan'], floats: 'Drijft', sinks: 'Zinkt', goal: 'Doelpunt!', hit: 'Geraakt!', jump: 'Spring', duck: 'Buk', goRight: 'Naar rechts', goLeft: 'Naar links', punch: 'Stoot', kick: 'Trap',
+    minutes: '{n} min', elements: ['Waterstof', 'Helium', 'Lithium', 'Beryllium', 'Boor', 'Koolstof', 'Stikstof', 'Zuurstof', 'Fluor', 'Neon', 'Natrium', 'Magnesium'], particles: ['proton', 'neutron', 'elektron'], liquids: ['Maagzuur', 'Citroensap', 'Azijn', 'Sinaasappelsap', 'Tomatensap', 'Koffie', 'Melk', 'Zuiver water', 'Zeewater', 'Zeepwater', 'Ammoniakwater', 'Kalkwater'], acidic: 'zuur', basic: 'basisch', stuff: ['IJzervijlsel', 'Zand', 'Kiezels', 'Zout', 'Water', 'Olie'], splitTools: ['Magneet', 'Zeef', 'Filterpapier', 'Verwarmen', 'Scheitrechter', 'Water erbij'], echoWords: ['Luister!', 'Jouw beurt!', 'Andere trommel, luister nog eens', 'Precies in de maat!', 'Trommels goed, let op het ritme'], molecules: ['Waterstof', 'Zuurstof', 'Stikstof', 'Water', 'Koolstofdioxide', 'Ammoniak', 'Methaan', 'Waterstofperoxide', 'Ethyn (acetyleen)', 'Etheen', 'Ethaan', 'Ureum', 'Koolzuur', 'Azijnzuur', 'Propaan'], floats: 'Drijft', sinks: 'Zinkt', goal: 'Doelpunt!', hit: 'Geraakt!', jump: 'Spring', duck: 'Buk', goRight: 'Naar rechts', goLeft: 'Naar links', punch: 'Stoot', kick: 'Trap',
     bins: { paper: 'Papier', plastic: 'Plastic', metal: 'Metaal', pack: 'Verpakking', mix: 'Papier en verpakking', glass: 'Glas', bio: 'Etensresten', rest: 'Restafval' },
     pullCorner: 'Pak de rode hoek en trek tot de oppervlakte klopt', withAdult: 'Speel samen met een volwassene', makeArea: 'Maak een oppervlakte van {n} vierkantjes', area: 'Oppervlakte {n}', edge: 'Omtrek {n}', sameEdge: 'Zelfde omtrek, andere oppervlakte!',
     modes: 'Hoe wil je spelen?', version: 'Versie: {name}', film: 'Spelen en filmen', filmEnd: 'Video stoppen en delen', bothHands: 'Laat beide handen zien en pak het instrument', otherHand: 'Laat ook je andere hand zien', tuneDone: 'Bravo, speel het gerust nog eens', perfect: 'Perfect', good: 'Goed',
@@ -134,6 +135,7 @@ export default {
     compass: ['N', 'O', 'Z', 'W'],
     alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
     versions: {
+      echo: { kolay: 'Twee trommels: vanaf 5', zor: 'Drie trommels: vanaf 8', usta: 'Op gehoor: vanaf 10' },
       split: { kolay: 'Eén stap: vanaf 9', zor: 'Meer stappen: vanaf 11', usta: 'Expert: vanaf 13' },
       acid: { kolay: 'Kijk naar de kleur: vanaf 10', zor: 'Ken de vloeistof: vanaf 12', usta: 'H⁺-concentratie: vanaf 14' },
       atom: { kolay: 'Getallen zichtbaar: vanaf 11', zor: 'Lees de kaart: vanaf 13', iyon: 'Ionen: vanaf 14' },
@@ -563,6 +565,12 @@ export default {
       about: 'Zand en ijzervijlsel zitten door elkaar en het zout is in het water verdwenen. Haal alles weer uit elkaar met een magneet, een zeef, filterpapier en warmte. Elke stof heeft een eigenschap: ijzer wordt aangetrokken door een magneet, kiezels passen niet door een zeef en zout lost op in water. Vind de juiste eigenschap en het mengsel is opgelost.',
       steps: ['Kies de versie: mengsels met één stap, met meer stappen of expert.', 'Kijk naar de lijst: welke stoffen zitten in het bekerglas?', 'Houd je vinger even boven een gereedschap en het gaat aan het werk. Zonder camera is tikken genoeg.', 'Zit elke stof in zijn eigen pot, dan is het klaar. Er zijn acht mengsels.'],
       tips: ['Filterpapier houdt zand tegen, maar geen zout dat in water is opgelost. Laat voor het zout het water verdampen.', 'Olie drijft op water en de scheitrechter haalt ze uit elkaar.', 'Doe eerst water bij droog zand en zout om ze te scheiden.', 'Dit is maar een spel. Doe proefjes met warmte alleen samen met een volwassene.'],
+    },
+    echo: {
+      name: 'Speel het ritme na', how: 'Speel het ritme van de robot na op de trommels',
+      about: 'De robot speelt een kort ritme op de trommels, daarna ben jij aan de beurt. Sla op dezelfde trommels, in dezelfde volgorde en met dezelfde tussenpozen. De noten op de strook laten het ritme zien: noten dicht bij elkaar gaan snel, noten ver uit elkaar gaan langzaam. Elke ronde wordt het ritme iets langer.',
+      steps: ['Kies de versie: twee trommels, drie trommels of op gehoor, zonder de noten te zien.', 'Luister naar de robot en kijk welke trommels oplichten.', 'Sla van boven op de trommels als je aan de beurt bent. Zonder camera is tikken genoeg.', 'Aan het eind staat een groene streep voor een slag in de maat en een oranje voor een slag ernaast. Er zijn acht ritmes.'],
+      tips: ['Tik met je voet mee terwijl de robot speelt.', 'Je mag iets sneller of langzamer spelen. Het gaat om de tijd tussen de slagen.', 'Ritme vergeten? Wacht zonder te slaan, dan speelt de robot het opnieuw.', 'Gebruik om en om beide handen voor snelle slagen.'],
     },
     simon: {
       name: 'Kleuren onthouden', how: 'Herhaal de kleuren in dezelfde volgorde',

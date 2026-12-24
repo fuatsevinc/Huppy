@@ -165,6 +165,8 @@ export const PROPS = {
   hazine: [() => at(G(at(G(SEA_ART['s-sandık']()), -4, 14, 0, 0, 0, 0, .92), at(G(ANIMALS.balık()), 40, 52, 60, 0, 0, -.12, .42)), 0, 0)],
   // Ördek ve arkasındaki gölgesi.
   gölge: [() => G(at(G(PROPS.ördek[0]()), -16, 16, 40, 0, 0, 0, .8), at(dark(G(PROPS.ördek[0]())), 14, -14, -60, 0, 0, 0, .84))],
+  // Yan yana iki davul ve bir çift baget.
+  baget: [() => G(at(drum('#2f86ff'), -34, 6, -20, 0, 0, 0, .62), at(drum('#ff8412'), 40, -22, 30, 0, 0, 0, .62), ...[[-24, -78, 40, 60], [48, 88, 60, 80]].map(([a, b, c, d]) => { const w = mat('#e8b56a'); return G(bar(V(a, -30, c), V(b, -96, d), 5.5, w), at(ball(10, w, 24), a, -30, c)); })), S],
   // At nalı mıknatıs ve ona gelen demir parçaları.
   miknatis: [() => G(at(horseshoe(), 0, -12, 0, .1, -.2, .12, .95), ...[[-34, 62, .4], [-14, 70, 1.3], [18, 66, -.5], [40, 60, .9], [4, 54, .1]].map(([x, y, a]) => at(iron(), x, y, 10, 0, 0, a)))],
   // Üç renkli deney tüpü.

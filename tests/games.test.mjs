@@ -18,6 +18,7 @@ import { drawFront } from '../src/engine/hand.js';
 import { apart, newCount } from '../src/engine/count.js';
 import { jellyAt, makeThrow, path, RULES as BEAM, THROWS } from '../src/engine/beam.js';
 import { flow, wrong } from '../src/engine/circuit.js';
+import { RULES as ECHOES, deal as echoDeal, drift } from '../src/engine/echo.js';
 import { RULES as SPLITS, STUFF, TOOLS, act as splitAct, helps as splitHelps, steps as splitSteps } from '../src/engine/split.js';
 import { LIQUIDS, RULES as ACIDS, fewestSwaps, inOrder, newShelf, tone } from '../src/engine/acid.js';
 import { MOST as ATOM_MOST, RULES as ATOM_RULES, SYMBOLS as ATOM_SYMBOLS, charge as chargeText, need as atomNeed, shellOf } from '../src/engine/atom.js';
@@ -1888,4 +1889,46 @@ test('karışımı ayır: kamerada geçmek çalıştırmaz, durmak bir kez çal�
 test('karışımı ayır: kap, liste, kavanozlar ve araçlar birbirine binmez', () => {
   for (const mode in SPLITS) for (const [W, H] of [[1280, 720], [1280, 640], [1280, 590], [960, 720], [640, 1280], [720, 1280], [640, 960], [720, 960]]) { const g = new Game('split', W, H, null, { touch: true, mode }); g.wait = 0; g.update(1 / 60, []); const P = g.splitPlace(), S = g.splitSpots(), m = `${mode} ${W}x${H}`, L = P.list, pot = P.pot; assert.equal(S.length, SPLITS[mode].tools); assert.ok(pot.x - pot.w * .54 > L.x + L.w && pot.x + pot.w * .54 <= (W > H ? P.jars.x : W), `${m} kap`); assert.ok(pot.h > g.U * .26, `${m} ${pot.h / g.U}`); assert.ok(L.y + L.h * 5 < (W > H ? S[0].y - S[0].h / 2 : P.jars.y - P.jars.s / 2), `${m} liste`); if (W > H) assert.ok(P.jars.y - P.jars.s / 2 > H * .29, m); assert.ok(P.jars.y + P.jars.s / 2 < S[0].y - S[0].h / 2 && pot.y + pot.h / 2 < (W > H ? S[0].y - S[0].h / 2 : P.jars.y - P.jars.s / 2), `${m} kavanoz`);
     for (const a of S) { assert.ok(a.x - a.w / 2 >= 0 && a.x + a.w / 2 <= W && a.y + a.h / 2 < H * .88, `${m} ${a.id}`); assert.ok(Math.min(a.w, a.h) > g.U * .13, `${m} ${a.id}`); for (const b of S) if (a !== b) assert.ok(Math.abs(a.x - b.x) >= (a.w + b.w) / 2 || Math.abs(a.y - b.y) >= (a.h + b.h) / 2, m); } }
+});
+
+// --- Ritmi tekrarla ---
+const drummer = (mode, W = 1280, H = 720) => { const g = new Game('echo', W, H, null, { touch: true, mode }), t = new Touch(), step = (n = 1) => { for (let i = 0; i < n && !g.over; i++) g.update(1 / 60, t.hands(g, 1 / 60)); }; g.wait = 0; step(2); return { g, t, step }; };
+// Sırası gelen vuruşları istenen anda çalar. warp: kalıptaki sekizliği çalınan zamana çevirir.
+const playEcho = (s, warp = a => a) => { const { g } = s, Q = g.echo_; let k = 0; while (Q.phase === 'show' && k++ < 900) s.step(); s.step(5); const from = Q.t; for (const n of [...Q.notes]) { while (Q.t < from + warp(n.at) * g.echoLen() - 1e-6) s.step(); const p = g.echoSpots()[n.d]; s.t.press(1, p.x, p.y); s.t.release(1); s.step(); if (Q.phase !== 'turn') break; } };
+
+test('ritmi tekrarla: kalıplar birden çok davul kullanır ve giderek uzar', () => {
+  for (const mode in ECHOES) { const R = ECHOES[mode]; assert.equal(R.maps.length, 8); const size = m => Math.max(...m.map(b => [...b].filter(c => c === 'x').length)); assert.ok(size(R.maps[7]) > size(R.maps[0]), mode);
+    for (const m of R.maps) for (const b of m) { assert.match(b, /^x[x-]*x$/); const l = echoDeal(b, R.pads.map((_, i) => i)); assert.ok(l.length >= 3 && l[0].at === 0 && new Set(l.map(n => n.d)).size > 1); assert.ok(l.every((n, i) => !i || n.at > l[i - 1].at)); if (mode === 'kolay') assert.ok(!b.includes('xx')); } }
+});
+
+test('ritmi tekrarla: kayma ölçüsü hızdan ve gecikmeden etkilenmez, yanlış aralığı bulur', () => {
+  const w = [0, 2, 3, 6]; for (const f of [a => a, a => a + 5, a => a * 1.2 + 1, a => a * .85]) assert.ok(drift(w, w.map(f)).every(v => Math.abs(v) < 1e-9)); assert.ok(drift(w, [0, 1, 3, 6]).some(v => Math.abs(v) > .6)); const slow = drift([0, 2, 4], [0, 8, 16]); assert.ok(slow.some(v => Math.abs(v) > 1), 'çok yavaş çalmak ritimde sayılmaz');
+});
+
+test('ritmi tekrarla: ritimde çalan tam puan alır, biraz yavaş ya da hızlı çalmak bozmaz', () => {
+  for (const mode in ECHOES) for (const [W, H] of [[1280, 720], [640, 1280], [720, 960]]) { const s = drummer(mode, W, H), { g } = s, warp = a => a * ({ 1280: 1, 640: 1.15, 720: .9 }[W]); let k = 0; while (!g.over && k++ < 60) { playEcho(s, warp); assert.equal(g.echo_.wrong, 0); s.step(30); assert.equal(g.echo_.phase, 'won'); assert.equal(g.echoStars(), 3, `${mode} ${W}`); s.step(140); } assert.ok(g.over, mode); assert.equal(g.score, 24, mode); }
+});
+
+test('ritmi tekrarla: sırası doğru ama ritmi bozuk çalan daha az yıldız alır, takılmaz', () => {
+  const s = drummer('kolay'), { g } = s; g.echo_.k = 0; g.echoDeal(); const Q = g.echo_, a = Q.notes.map(n => n.at); playEcho(s, v => a.indexOf(v) * 2); s.step(30); assert.equal(Q.phase, 'won'); assert.ok(g.echoStars() < 3 && g.score >= 1); assert.equal(g.series, 0);
+});
+
+test('ritmi tekrarla: yanlış davulda robot yeniden çalar, beklemek ceza değildir', () => {
+  const s = drummer('zor'), { g } = s, Q = g.echo_; while (Q.phase === 'show') s.step(); const p = g.echoSpots()[(Q.notes[0].d + 1) % 3]; tap(s, p.x, p.y); assert.equal(Q.phase, 'miss'); assert.equal(Q.wrong, 1); s.step(95); assert.equal(Q.phase, 'show'); assert.equal(Q.got.length, 0); assert.equal(g.echoStars(), 2);
+  while (Q.phase === 'show') s.step(); s.step(430); assert.equal(Q.phase, 'show'); assert.equal(Q.wrong, 1); playEcho(s); s.step(30); assert.equal(Q.phase, 'won'); assert.equal(g.score, 2);
+});
+
+test('ritmi tekrarla: robot çalarken vurmak sayılmaz, sesler sırayla ve bir kez gelir', () => {
+  const s = drummer('usta'), { g } = s, log = []; g.sound = { drum: (n, v, kit, wait) => log.push([n, wait]), fx() {} }; g.echoShow(); const Q = g.echo_; s.step(20); const p = g.echoSpots()[0]; tap(s, p.x, p.y); assert.equal(Q.got.length, 0); assert.equal(Q.wrong, 0); while (Q.phase === 'show') s.step(); assert.deepEqual(log.map(l => l[0]), Q.notes.map(n => ['floor', 'tom1', 'snare', 'hat'][n.d])); assert.ok(log.every(l => l[1] >= 0 && l[1] < .13));
+});
+
+test('ritmi tekrarla: kamerada davulun üstünde duran el vurmaz, inen el bir kez vurur, kaybolan el sayılmaz', () => {
+  const g = new Game('echo', 1280, 720, null, { mode: 'kolay' }), h = hand(0, 0, 160), move = (x, y) => { h.l = handAt('open', x, y, 160); }, go = n => { for (let i = 0; i < n; i++) g.update(1 / 60, [h]); }; g.wait = 0; move(640, 250); go(3); const Q = g.echo_, p = g.echoSpots()[Q.notes[0].d]; move(p.x, p.y + 80); while (Q.phase === 'show') go(1); go(60); assert.equal(Q.got.length + Q.wrong, 0, 'duran el vurdu');
+  move(p.x, p.y - 330); go(20); assert.equal(Q.got.length + Q.wrong, 0, 'kalkan el vurdu'); for (let y = p.y - 330; y <= p.y + 90; y += 30) { move(p.x, y); go(1); } go(15); assert.equal(Q.got.length, 1); assert.equal(Q.wrong, 0);
+  h.lost = true; const n = Q.got.length + Q.wrong; move(p.x, p.y - 330); go(15); for (let y = p.y - 330; y <= p.y + 90; y += 30) { move(p.x, y); go(1); } assert.equal(Q.got.length + Q.wrong, n); assert.equal(g.turned(390, 844).echo_, Q);
+});
+
+test('ritmi tekrarla: davullar, şerit, robot ve yazı birbirine binmez', () => {
+  for (const mode in ECHOES) for (const [W, H] of [[1280, 720], [1280, 640], [1280, 590], [960, 720], [640, 1280], [720, 1280], [640, 960], [720, 960]]) { const g = new Game('echo', W, H, null, { touch: true, mode }); g.wait = 0; g.update(1 / 60, []); const P = g.echoPlace(), S = g.echoSpots(), m = `${mode} ${W}x${H}`, L = P.lane, B = P.robot; assert.equal(S.length, ECHOES[mode].pads.length); assert.ok(L.x >= 0 && L.x + L.w <= W, m); assert.ok(P.text.y + P.text.z * .6 < L.y && P.text.x - P.text.w / 2 > B.x + B.z * .4, `${m} yazı`); if (W > H) { assert.ok(L.y > H * .29 && B.x + B.z / 2 < L.x + 1, `${m} şerit`); } else assert.ok(B.y + B.z / 2 <= L.y + 2, `${m} robot`);
+    for (const a of S) { assert.ok(a.r > g.U * .1, `${m} ${a.r / g.U}`); assert.ok(a.x - a.r >= 0 && a.x + a.r <= W && a.y - a.r * .5 > L.y + L.h && a.y + a.r * .8 < H * .88, `${m} ${a.i}`); for (const b of S) if (a !== b) assert.ok(Math.abs(a.x - b.x) >= a.r + b.r || Math.abs(a.y - b.y) >= a.r * 1.2, m); } }
 });

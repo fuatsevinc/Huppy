@@ -97,6 +97,7 @@ export default {
       atom: 'Toque nas bolas para adicionar partículas e monte o átomo do cartão',
       acid: 'Toque em dois tubos para trocá-los e ordene do ácido ao básico',
       split: 'Olhe a mistura e toque na ferramenta que a separa',
+      echo: 'Ouça o robô e toque os tambores no mesmo ritmo',
       simon: 'Toque nas cores na mesma ordem',
       rps: 'Toque em pedra, papel ou tesoura',
       beat: 'Toque no anel quando a bola chegar',
@@ -126,7 +127,7 @@ export default {
     xrayParts: ['Polegar', 'Indicador', 'Dedo médio', 'Anelar', 'Mindinho', 'Pulso', 'Palma'], xrayOnly: 'Mostre só isto na janela: {part}', xrayHa: 'Ha ha ha!', xrayNote: 'É um desenho, não um raio X de verdade',
     xrayTasks: { el: 'Coloque uma mão inteira na janela', kafa: 'Coloque uma cabeça na janela', gozler: 'Mostre só os olhos, com a boca para fora', disler: 'Mostre só os dentes, com os olhos para fora', agiz: 'Abra bem a boca dentro da janela', elkafa: 'Uma cabeça e uma mão na mesma janela', kafalar: 'Duas cabeças em uma janela só', gulus: 'Todos com a boca bem aberta em uma janela' },
     xrayFacts: ['Sua mão tem 27 ossos.', 'Seu polegar tem 2 ossos, cada um dos outros dedos tem 3.', 'Seu pulso tem 8 ossos pequenos.', 'Sua palma tem 5 ossos longos.', 'Mais da metade dos seus ossos está nas mãos e nos pés.', 'Os bebês têm mais ossos que os adultos. Alguns se juntam quando eles crescem.', 'Seu menor osso fica dentro do ouvido.'],
-    minutes: '{n} min', elements: ['Hidrogênio', 'Hélio', 'Lítio', 'Berílio', 'Boro', 'Carbono', 'Nitrogênio', 'Oxigênio', 'Flúor', 'Neônio', 'Sódio', 'Magnésio'], particles: ['próton', 'nêutron', 'elétron'], liquids: ['Ácido do estômago', 'Suco de limão', 'Vinagre', 'Suco de laranja', 'Suco de tomate', 'Café', 'Leite', 'Água pura', 'Água do mar', 'Água com sabão', 'Água com amônia', 'Água de cal'], acidic: 'ácido', basic: 'básico', stuff: ['Limalha de ferro', 'Areia', 'Pedrinhas', 'Sal', 'Água', 'Óleo'], splitTools: ['Ímã', 'Peneira', 'Papel de filtro', 'Aquecer', 'Funil de separação', 'Pôr água'], molecules: ['Hidrogênio', 'Oxigênio', 'Nitrogênio', 'Água', 'Dióxido de carbono', 'Amônia', 'Metano', 'Peróxido de hidrogênio', 'Acetileno', 'Etileno', 'Etano', 'Ureia', 'Ácido carbônico', 'Ácido acético', 'Propano'], floats: 'Flutua', sinks: 'Afunda', goal: 'Gol!', hit: 'Bateu!', jump: 'Pule', duck: 'Abaixe', goRight: 'Para a direita', goLeft: 'Para a esquerda', punch: 'Soco', kick: 'Chute',
+    minutes: '{n} min', elements: ['Hidrogênio', 'Hélio', 'Lítio', 'Berílio', 'Boro', 'Carbono', 'Nitrogênio', 'Oxigênio', 'Flúor', 'Neônio', 'Sódio', 'Magnésio'], particles: ['próton', 'nêutron', 'elétron'], liquids: ['Ácido do estômago', 'Suco de limão', 'Vinagre', 'Suco de laranja', 'Suco de tomate', 'Café', 'Leite', 'Água pura', 'Água do mar', 'Água com sabão', 'Água com amônia', 'Água de cal'], acidic: 'ácido', basic: 'básico', stuff: ['Limalha de ferro', 'Areia', 'Pedrinhas', 'Sal', 'Água', 'Óleo'], splitTools: ['Ímã', 'Peneira', 'Papel de filtro', 'Aquecer', 'Funil de separação', 'Pôr água'], echoWords: ['Escute!', 'Sua vez!', 'Era outro tambor, escute de novo', 'Bem no ritmo!', 'Tambores certos, atenção ao ritmo'], molecules: ['Hidrogênio', 'Oxigênio', 'Nitrogênio', 'Água', 'Dióxido de carbono', 'Amônia', 'Metano', 'Peróxido de hidrogênio', 'Acetileno', 'Etileno', 'Etano', 'Ureia', 'Ácido carbônico', 'Ácido acético', 'Propano'], floats: 'Flutua', sinks: 'Afunda', goal: 'Gol!', hit: 'Bateu!', jump: 'Pule', duck: 'Abaixe', goRight: 'Para a direita', goLeft: 'Para a esquerda', punch: 'Soco', kick: 'Chute',
     bins: { paper: 'Papel', plastic: 'Plástico', metal: 'Metal', pack: 'Embalagens', mix: 'Papel e embalagens', glass: 'Vidro', bio: 'Restos de comida', rest: 'Outros' },
     pullCorner: 'Segure o canto vermelho e puxe até achar a área', withAdult: 'Brinque com um adulto', makeArea: 'Faça uma área de {n} quadrados', area: 'Área {n}', edge: 'Perímetro {n}', sameEdge: 'Mesmo perímetro, área diferente!',
     modes: 'Como você quer jogar?', version: 'Versão: {name}', film: 'Jogar e filmar', filmEnd: 'Terminar e compartilhar', bothHands: 'Mostre as duas mãos para segurar o instrumento', otherHand: 'Mostre a outra mão também', tuneDone: 'Bravo, pode tocar de novo', perfect: 'Perfeito', good: 'Bom',
@@ -134,6 +135,7 @@ export default {
     compass: ['N', 'L', 'S', 'O'],
     alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
     versions: {
+      echo: { kolay: 'Dois tambores: a partir de 5', zor: 'Três tambores: a partir de 8', usta: 'De ouvido: a partir de 10' },
       split: { kolay: 'Um passo: a partir de 9', zor: 'Vários passos: a partir de 11', usta: 'Especialista: a partir de 13' },
       acid: { kolay: 'Veja a cor: a partir de 10', zor: 'Conheça o líquido: a partir de 12', usta: 'Concentração de H⁺: 14 ou mais' },
       atom: { kolay: 'Números à vista: a partir de 11', zor: 'Leia o cartão: a partir de 13', iyon: 'Íons: a partir de 14' },
@@ -563,6 +565,12 @@ export default {
       about: 'A areia e a limalha de ferro estão misturadas, e o sal sumiu na água. Use ímã, peneira, papel de filtro e calor para separar tudo de novo. Cada material tem sua propriedade: o ferro é atraído pelo ímã, as pedrinhas não passam pela peneira e o sal se dissolve na água. Ache a propriedade certa e a mistura está resolvida.',
       steps: ['Escolha a versão: misturas de um passo, de vários passos ou especialista.', 'Olhe a lista: quais materiais estão no copo?', 'Segure o dedo um instante sobre uma ferramenta e ela começa a trabalhar. Sem câmera, basta tocar.', 'Quando cada material está no seu pote, a mistura está resolvida. São oito misturas.'],
       tips: ['O papel de filtro segura a areia, mas não o sal dissolvido na água. Para o sal, faça a água evaporar.', 'O óleo flutua na água, e o funil de separação divide os dois.', 'Para separar areia e sal secos, ponha água primeiro.', 'É só um jogo. Faça experiências com calor apenas com um adulto.'],
+    },
+    echo: {
+      name: 'Repita o ritmo', how: 'Toque nos tambores o mesmo ritmo do robô',
+      about: 'O robô toca um ritmo curto nos tambores e depois é a sua vez. Bata nos mesmos tambores, na mesma ordem e com os mesmos intervalos. As notas na faixa mostram o ritmo: as próximas vêm rápido, as distantes vêm devagar. A cada rodada o ritmo fica um pouco maior.',
+      steps: ['Escolha a versão: dois tambores, três tambores ou de ouvido, sem ver as notas.', 'Ouça o robô e veja quais tambores acendem.', 'Na sua vez, bata nos tambores de cima para baixo. Sem câmera, basta tocar.', 'No fim, uma linha verde marca a batida no ritmo e uma laranja, a batida fora dele. São oito ritmos.'],
+      tips: ['Marque o tempo com o pé enquanto o robô toca.', 'Você pode tocar um pouco mais rápido ou devagar. O que conta é o intervalo entre as batidas.', 'Esqueceu o ritmo? Espere sem bater e o robô toca de novo.', 'Nas batidas rápidas, alterne as duas mãos.'],
     },
     simon: {
       name: 'Memória das cores', how: 'Repita as cores na mesma ordem',
