@@ -2033,3 +2033,10 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - 488 birim testi ve derleme geçti; 1280, 390 ve 320 piksel genişlikte taşma yok. Tarayıcı ve reklam testi GitHub'da.
 - Toplam oynanma 10.000'i geçince footer'a ve popüler oyun kartlarına oynanma sayısı eklenecek.
 - **Rapor:** Sayfanın altına oyun sayısını gösteren şık bir satır hazırlandı, yayın onayı bekliyor.
+
+### 2026-12-24 | Claude (widget konuşması) | HUP-172 | Yayında | Sayfa sayacı ve herkese açık özet | PR 104, PR 107
+
+- Canlıda f7afd08 (sayaç, özet, on dilde gizlilik metni) ve 80a457c (gizlilik metninin tarihi). Kurallar: `docs/istatistik.md`.
+- Canlıda denetlendi: iki sayfa açılışı sayıldı, `/api/ozet` günlük toplamları ve en çok oynananları veriyor, Türkçe gizlilik metni yeni. Bu iki açılış denetimindir.
+- Testler: 488 birim testi, derleme; GitHub'da tarayıcı ve reklam testleri geçti. Fuat'ın iPhone widget'ı bu özeti okuyor, gerçek telefonda denenmedi.
+- **Rapor:** Huppio'nun günlük sayfa açılışları artık sayılıyor, bunlar ve oynanan oyunlar telefondaki widget'ta görülebiliyor.
