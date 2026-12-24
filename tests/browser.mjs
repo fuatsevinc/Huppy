@@ -10,6 +10,7 @@ import { handAt } from '../src/engine/hand.js';
 import { bodyAt } from '../src/engine/body.js';
 import { FACE, faceAt } from '../src/engine/face.js';
 import { TOUCH } from '../src/engine/touch.js';
+import { homography, project } from '../src/engine/projektor.js';
 
 const srv = await preview({ root: new URL('..', import.meta.url).pathname, server: { host: 'localhost', port: 4399 }, logLevel: 'error' });
 const URL_ = `http://localhost:${srv.port}`, SHOTS = process.env.SHOTS;
@@ -261,6 +262,39 @@ const jobs = {
       const peak = await p.evaluate(async () => { const b = await (await fetch(document.getElementById('play').src)).arrayBuffer(), a = await new OfflineAudioContext(1, 48000, 48000).decodeAudioData(b); return a.getChannelData(0).reduce((m, v) => Math.max(m, Math.abs(v)), 0); });
       assert.ok(peak > .05, `${platform}: videoda oyun sesi yok (${peak})`); assert.equal(await p.evaluate(() => window.mic), 0, platform + ': mikrofon istendi'); await ctx.close();
     }
+  },
+  async 'projektörde görüntü bulunur, el ve ayak oyunu oynatır'() {
+    // Sahte kamera: karanlık odada, eğik duran yansıyan görüntü. Işığı sayfanın o anki ekranından alır.
+    const Q = [{ x: .2, y: .16 }, { x: .82, y: .24 }, { x: .78, y: .8 }, { x: .24, y: .72 }], M = homography([{ x: 0, y: 0 }, { x: 1, y: 0 }, { x: 1, y: 1 }, { x: 0, y: 1 }], Q);
+    const ctx = await browser.newContext({ viewport: { width: 1280, height: 720 }, permissions: ['camera'] }), p = await ctx.newPage(); p.outside = []; p.on('pageerror', e => errors.push('projektör ' + e.message)); p.on('request', r => { if (/^http/.test(r.url()) && !r.url().startsWith(URL_)) p.outside.push(r.url()); });
+    await p.addInitScript(({ Q, half }) => {
+      const c = document.createElement('canvas'), x = c.getContext('2d'); c.width = 1280; c.height = 720; const fill = (q, s) => { x.fillStyle = s; x.beginPath(); q.forEach(a => x.lineTo(a.x * 1280, a.y * 720)); x.fill(); };
+      setInterval(() => { const l = document.getElementById('isik')?.dataset.isik; x.fillStyle = '#2a2a30'; x.fillRect(0, 0, 1280, 720); fill(Q, '#33333a'); if (l && !window.karanlik) fill(l === 'tam' ? Q : half[l], '#c8c8d0'); }, 30);
+      navigator.mediaDevices.getUserMedia = async () => c.captureStream(30);
+    }, { Q, half: { sol: [Q[0], project(M, { x: .5, y: 0 }), project(M, { x: .5, y: 1 }), Q[3]], ust: [Q[0], Q[1], project(M, { x: 1, y: .5 }), project(M, { x: 0, y: .5 })] } });
+    await p.goto(URL_ + '/tr/projektor/'); assert.match(await p.getAttribute('meta[name=robots]', 'content'), /noindex/); await shot(p, 'projektor');
+    // Eli ya da ayağı ekranın bir yerine götürür: nokta, kameranın onu göreceği yere konur.
+    const reach = (x, y, i = 19) => p.evaluate(([q, i]) => { window.__projektor.poser.detectForVideo = () => ({ landmarks: q ? [Array.from({ length: 33 }, (_, n) => n === i ? { ...q, visibility: 1 } : { x: 0, y: 0, visibility: 0 })] : [] }); }, [x == null ? null : project(M, { x: x / 1280, y: y / 720 }), i]);
+    const over = async s => { const b = await p.locator(s).boundingBox(); return [b.x + b.width / 2, b.y + b.height / 2]; };
+    const begin = async () => { await p.click('#basla'); await p.waitForSelector('#kontrol:not([hidden])', { timeout: 60000 }); };
+    await begin(); assert.equal(await p.getAttribute('#kontrol', 'data-bulundu'), 'evet'); (await p.evaluate(() => window.__projektor.quad)).forEach((a, i) => assert.ok(Math.hypot(a.x - Q[i].x, a.y - Q[i].y) < .012, `köşe ${i}`)); await shot(p, 'projektor-ayar');
+    await reach(null); await p.click('#tamam'); await p.waitForSelector('#menu:not([hidden])', { timeout: 40000 });
+    // Uzun listede el alt kenarda durunca liste kayar, sonra düğme elle seçilir.
+    await reach(300, 700); await p.waitForFunction(() => document.getElementById('menu').scrollTop > 60); await reach(null); await p.waitForFunction(() => document.querySelector('#eller i').hidden);
+    await p.evaluate(() => document.getElementById('g-pairs').scrollIntoView({ block: 'center' })); await reach(...await over('#g-pairs')); await p.waitForFunction(() => window.__app.game?.id === 'pairs', null, { timeout: 20000 }); await reach(null); await shot(p, 'projektor-secim');
+    // Oyunda: duran el basar ve bırakır, taşınan el sürükler.
+    await p.evaluate(() => { window.__app.play('homes'); window.log = []; for (const n of ['press', 'release']) { const t = window.__app.touch, f = t[n].bind(t); t[n] = (...a) => { window.log.push([n, a[1], a[2]]); return f(...a); }; } }); await p.waitForTimeout(400);
+    await reach(500, 400); await p.waitForFunction(() => window.log.length === 2, null, { timeout: 15000 }); const [d, u] = await p.evaluate(() => window.log); assert.equal(d[0] + u[0], 'pressrelease'); const W = await p.evaluate(() => window.__app.W); assert.ok(Math.hypot(d[1] - 500 / 1280 * W, d[2] - 400 / 1280 * W) < 8, String(d)); await shot(p, 'projektor-oyun');
+    await reach(null); await p.waitForFunction(() => document.querySelector('#eller i').hidden); await reach(800, 300); await p.waitForFunction(() => window.log.length === 3, null, { timeout: 15000 }); await reach(420, 520);
+    await p.waitForFunction(() => window.log.length === 4, null, { timeout: 15000 }); assert.equal(await p.evaluate(() => window.log[3][0]), 'release');
+    // Kapatma düğmesinde beklemek oyundan çıkarır ve kamerayı kapatır.
+    await reach(...await over('#exit')); await p.waitForSelector('#cam', { state: 'hidden', timeout: 20000 }); assert.ok(await p.isHidden('#ayar')); assert.ok(await p.isHidden('#eller i >> nth=0'));
+    // Yerde ayakla; görüntü bulunamazsa köşeler elle konur.
+    await p.evaluate(() => { window.karanlik = true; }); await p.check('[value=yer]'); await begin(); assert.equal(await p.getAttribute('#kontrol', 'data-bulundu'), 'hayir');
+    await p.reload(); await p.evaluate(() => { window.karanlik = true; }); await p.check('[value=yer]'); await begin();
+    for (let i = 0; i < 4; i++) { const k = await p.locator('#kare').boundingBox(), [x, y] = await over(`[data-kose="${i}"]`); await p.mouse.move(x, y); await p.mouse.down(); await p.mouse.move(k.x + Q[i].x * k.width, k.y + Q[i].y * k.height, { steps: 4 }); await p.mouse.up(); }
+    await reach(null); await p.click('#tamam'); await p.waitForSelector('#menu:not([hidden])', { timeout: 40000 }); await p.evaluate(() => document.getElementById('g-mole').scrollIntoView({ block: 'center' })); await reach(...await over('#g-mole'), 31); await p.waitForFunction(() => window.__app.game?.id === 'mole', null, { timeout: 20000 });
+    assert.deepEqual(p.outside, []); await ctx.close();
   },
   async 'televizyon kumandayla kullanılır'() {
     // Kimse görünmez: havada bekleyen bir el, kumandadan önce başka oyun seçmesin.

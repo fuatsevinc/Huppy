@@ -1,0 +1,47 @@
+---
+// Projektörle oynama denemesi. Yalnızca Türkçe; menüde, site haritasında ve aramada yok. Ayrıntı: docs/projektor.md
+import Base from '../../layouts/Base.astro'; import Player from '../../components/Player.astro'; import Start from '../../components/Start.astro';
+import { SITE } from '../../config/site.js';
+export const getStaticPaths = () => [{ params: { lang: 'tr' } }];
+---
+<Base title="Projektörle oyna (deneme)" wide noindex>
+<main id="icerik">
+  <a class="logo" href="/tr/"><img width="216" height="72" src="/huppio/logo.webp" alt={SITE.name} /></a>
+  <h1>Projektörle oyna</h1>
+  <p class="lead">Oyunu duvara ya da yere yansıt, yansıyan görüntünün üstünde elinle ya da ayağınla oyna. Bu bir deneme sayfasıdır.</p>
+  <ol>
+    <li>Projektörü bilgisayara bağla ve ekranı <b>yansıt</b> (iki ekranda da aynı görüntü olsun). Odayı biraz karart.</li>
+    <li>Kamera, yansıyan görüntünün dört köşesini ve oyuncunun bütün vücudunu görsün. USB kamera varsa projektörün yanına koy.</li>
+    <li>Kamera ve projektör oyun boyunca kımıldamasın.</li>
+    <li>Projektörün ışığına bakma. Görüntünün önünde değil, yanında dur, yoksa gölgen düşer.</li>
+  </ol>
+  <fieldset><legend>Nereye yansıtıyorsun?</legend><label><input type="radio" name="yer" value="duvar" checked> Duvara, elimle oynayacağım</label><label><input type="radio" name="yer" value="yer"> Yere, ayağımla oynayacağım</label></fieldset>
+  <button id="basla" class="btn">Kamerayı aç ve ayarla</button><p id="durum" role="status"></p>
+  <p class="note">Kameranın görüntüsü bu cihazdan çıkmaz, kaydedilmez.</p>
+  <div hidden><Start /></div>
+</main>
+<div id="ayar" hidden>
+  <div id="isik"></div>
+  <div id="kontrol" hidden>
+    <h2 id="soru"></h2>
+    <div id="kare"><canvas id="goruntu"></canvas><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polygon id="cerceve" /></svg>
+      {['Sol üst köşe', 'Sağ üst köşe', 'Sağ alt köşe', 'Sol alt köşe'].map((ad, i) => <button class="kose" data-kose={i} aria-label={ad}>{i + 1}</button>)}</div>
+    <div class="alt"><button id="tamam" class="btn">Doğru, oyna</button><button id="yeniden" class="btn light">Yeniden bul</button><label id="secim" hidden>Kamera <select id="kamera"></select></label><button id="vazgec" class="btn light">Vazgeç</button></div>
+  </div>
+</div>
+<div id="eller" aria-hidden="true"><i hidden></i><i hidden></i></div>
+<Player />
+</Base>
+<script>import '../../scripts/projektor.js';</script>
+<style>
+main{min-height:100vh;background:var(--sun);padding:clamp(20px,4vw,56px);display:grid;justify-items:start;align-content:center;gap:16px}main>*{max-width:820px}main>.lead{font-size:20px;line-height:1.45;margin:0}
+.logo{background:white;border-radius:20px;padding:6px 16px}h1{font-size:clamp(36px,5vw,64px);margin:0}ol{margin:0;padding-left:1.3em;font-size:18px;line-height:1.5}li+li{margin-top:6px}
+fieldset{border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:10px}legend{font-weight:700;font-size:18px;margin-bottom:8px}fieldset label{display:flex;gap:10px;align-items:center;min-height:52px;padding:0 18px;border-radius:26px;background:#fff;font-weight:600;cursor:pointer}input{width:20px;height:20px;accent-color:var(--ink)}
+#durum{margin:0;font-weight:600}#durum:empty{display:none}.note{margin:0;font-size:15px}
+#ayar{position:fixed;inset:0;z-index:20;background:#000;color:#fff}#isik{position:absolute;inset:0;background:#000}#isik[data-isik=tam]{background:#fff}#isik[data-isik=sol]{background:linear-gradient(90deg,#fff 50%,#000 50%)}#isik[data-isik=ust]{background:linear-gradient(#fff 50%,#000 50%)}
+#kontrol{position:absolute;inset:0;background:#1c1430;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:14px;justify-items:center;padding:20px}#kontrol[hidden]{display:none}#kontrol h2{margin:0;font-size:clamp(18px,2.4vw,30px);text-align:center;max-width:30em;line-height:1.3}
+#kare{position:relative;align-self:center;max-width:100%;max-height:100%;aspect-ratio:var(--oran,16/9);height:100%;touch-action:none}#kare canvas,#kare svg{position:absolute;inset:0;width:100%;height:100%;border-radius:10px}#cerceve{fill:#ffcb2e2e;stroke:#ffcb2e;stroke-width:4;vector-effect:non-scaling-stroke}
+.kose{position:absolute;width:48px;height:48px;margin:-24px 0 0 -24px;padding:0;border:3px solid #fff;border-radius:50%;background:#ff3d5acc;color:#fff;font:700 18px/1 Rubik,system-ui,sans-serif;cursor:grab;touch-action:none}.kose:focus-visible{outline:4px solid #fff;outline-offset:3px}
+.alt{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:center}#tamam{background:var(--sun);color:var(--ink)}select{font:inherit;min-height:44px;border-radius:12px;padding:0 10px;max-width:240px}
+#eller i{--p:0;position:fixed;left:-32px;top:-32px;width:64px;height:64px;border-radius:50%;z-index:15;pointer-events:none;background:conic-gradient(#ffcb2e calc(var(--p)*360deg),#ffffff66 0);-webkit-mask:radial-gradient(closest-side,transparent 74%,#000 76%);mask:radial-gradient(closest-side,transparent 74%,#000 76%)}#eller i.basili{background:#ff3d5a}
+</style>
