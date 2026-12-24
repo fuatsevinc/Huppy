@@ -27,6 +27,20 @@ const softball = () => { const cols = ['#f5203f', '#fdfdff', '#1268f0', '#fdfdff
 const football = () => { const g = (1 + Math.sqrt(5)) / 2, I = [], F = []; for (const a of [-1, 1]) for (const b of [-g, g]) I.push([0, a, b], [a, b, 0], [b, 0, a]); for (const a of [-1, 1]) for (const b of [-1, 1]) for (const c of [-1, 1]) F.push([a, b, c]); for (const a of [-1 / g, 1 / g]) for (const b of [-g, g]) F.push([a, 0, b], [0, b, a], [b, a, 0]); const N = l => l.map(v => new THREE.Vector3(...v).normalize()), P = N(I), H = N(F);
   const m = mat('#fff', { roughness: .36, clearcoat: .45, clearcoatRoughness: .3 }); m.bumpMap = grain(2048, 26000, 1, 2.6); m.bumpScale = .5;
   return sphere(n => { let p = -1, a = -1, b = -1; for (const v of P) p = Math.max(p, n.dot(v)); for (const v of H) { const d = n.dot(v); if (d > a) { b = a; a = d; } else if (d > b) b = d; } const e = p * 1.017 - a, s = e > 0 ? e : Math.min(-e, (a - b) * .62); return [col('#5e5b6c', e > 0 ? '#17151f' : '#fbfbfd', step(.002, .011, s)), 1 - step(0, 1, 1 - step(0, .05, s))]; }, m, 2.6); };
+// Huppio'nun yıldızlı topu: inci gibi parlak yüzey, altı büyük ve sekiz küçük kabartma yıldız, kıvrılan dikişler. Bilinen turnuva toplarının deseni değildir.
+const starball = () => {
+  const N = l => l.map(([v, r, c, turn]) => { const n = new THREE.Vector3(...v).normalize(), u = new THREE.Vector3(.31, .87, .39).cross(n).normalize(); return { n, u, w: new THREE.Vector3().crossVectors(n, u), r, c, turn }; });
+  const big = N([[[1, 0, 0], .56, '#00a3d6', .2], [[-1, 0, 0], .56, '#5a22c8', .9], [[0, 1, 0], .56, '#5a22c8', .4], [[0, -1, 0], .56, '#00a3d6', 1.1], [[0, 0, 1], .56, '#f0197d', .1], [[0, 0, -1], .56, '#f0197d', .7]]), small = N([-1, 1].flatMap(x => [-1, 1].flatMap(y => [-1, 1].map(z => [[x, y, z], .2, '#ff9d00', x * y * z * .4])))), stars = [...big, ...small];
+  // Köşeleri yuvarlak beş kollu yıldızın kenarına uzaklık; içeride artı.
+  const edge = (n, s) => { const c = n.dot(s.n); if (c < .5) return -1; const d = Math.acos(Math.min(1, c)), a = Math.atan2(n.dot(s.w), n.dot(s.u)) + s.turn, k = TAU / 5, b = Math.abs(((a % k) + k) % k - k / 2), x = d * Math.cos(b), y = d * Math.sin(b), R = s.r, q = R * .5, ex = q * Math.cos(k / 2) - R, ey = q * Math.sin(k / 2), L = Math.hypot(ex, ey); return ((R - x) * ey + y * ex) / L * 1 + R * .05; };
+  const m = mat('#fff', { roughness: .1, clearcoat: 1, clearcoatRoughness: .03, envMap: STUDIO, iridescence: .55, iridescenceIOR: 1.35, iridescenceThicknessRange: [180, 420] }), q = new THREE.Vector3();
+  return film(sphere(n => {
+    let e = -1, c = null; for (const s of stars) { const d = edge(n, s); if (d > e) { e = d; c = s.c; } }
+    const t = .5 * Math.sin(2.2 * n.y), X = n.x * Math.cos(t) - n.z * Math.sin(t), Z = n.x * Math.sin(t) + n.z * Math.cos(t); q.set(Math.abs(X), Math.abs(n.y), Math.abs(Z)); const o = [q.x, q.y, q.z].sort((a, b) => b - a), seam = o[0] - o[1];
+    const rim = step(-.026, -.012, e), fill = step(.002, .012, e), base = col('#8f97bd', '#eef0fb', step(.008, .034, seam));
+    return [e > -.03 ? (e > 0 ? col('#ffffff', c, fill) : base.lerp(new THREE.Color('#ffffff'), rim)) : base, 1 + .7 * step(-.03, .05, e) - .7 * (1 - step(0, .1, seam)) * (1 - rim)];
+  }, m, 3.2), 1, .97, .5);
+};
 const tennis = () => { const m = mat('#fff', { roughness: .95, clearcoat: 0, sheen: 1, sheenColor: '#f0ff9a', sheenRoughness: .35 }); m.bumpMap = grain(2048, 60000, .8, 2.2); m.bumpScale = 2.4;
   return sphere(n => { const s = Math.abs(n.z - .52 * Math.sin(2 * Math.atan2(n.y, n.x))) * .8; return [col('#fbfbf2', '#c4ec1c', step(.035, .055, s)), step(.02, .075, s)]; }, m, 1.8); };
 // İnce, gerilmiş yüzey: ortası ışığı geçirir ve biraz saydamdır, kenarları koyu ve doludur.
@@ -115,7 +129,7 @@ export const PROPS = {
   portakal: [() => G(ball(77, peel('portakal', 1.6), 96), stem(0, -74, 12), leaf(22, -78, 14, .2))], karpuz: [() => at(melon(), 0, 0, 0, .35, .3, .5)],
   limon: [() => G(at(lathe([[0, 86], [7, 82], [13, 72], [34, 58], [55, 30], [60, 0], [55, -30], [34, -58], [13, -72], [7, -80], [0, -83]], peel('limon', 1.2)), 0, 0, 0, 0, 0, Math.PI / 2 - .25))],
   erik: [() => G(at(lathe([[0, 62], [12, 68], [42, 64], [70, 34], [76, 0], [66, -38], [38, -66], [0, -74]], mat(FRUIT.erik[0], { roughness: .35, clearcoat: .7 })), 0, 4, 0, .2), stem(0, -62, 22), leaf(24, -76, 10, .3))],
-  ...Object.fromEntries(Object.keys(FRUIT).map(n => ['iç-' + n, [() => half(n)]])), bomba: [bomb], yıldız: [star], top: [() => at(softball(), 0, 0, 0, .5, .3, .35)], futbol: [() => at(football(), 0, 0, 0, .3, .25, .1)], tenis: [() => at(tennis(), 0, 0, 0, .4, .5, .3)],
+  ...Object.fromEntries(Object.keys(FRUIT).map(n => ['iç-' + n, [() => half(n)]])), bomba: [bomb], yıldız: [star], top: [() => at(softball(), 0, 0, 0, .5, .3, .35)], futbol: [() => at(football(), 0, 0, 0, .3, .25, .1)], yıldıztop: [() => at(starball(), 0, 0, 0, .35, .5, .1)], tenis: [() => at(tennis(), 0, 0, 0, .4, .5, .3)],
   ...Object.fromEntries(['#ff3151', '#1f78ff', '#1fbf48', '#ff8412', '#a944ff'].map((c, i) => ['balon' + i, [() => balloon(c)]])), balon9: [() => G(balloon('#ffc21f'), at(text('+5', 56, 0), 0, -12, 72))],
   köstebek: [() => mole('#a2683a', '#eec79a')], altınköstebek: [() => mole('#ffc21f', '#fff0bd')], kirpi: [hog], taş: [rock], kağıt: [paper], makas: [scissors], boks: [boxing], raket: [racket], engel: [hurdle], piyano: [pianoIcon], dalga: [waves], tel: [wires],
   eldiven: [() => { const h = hand('open', 0, 62, 118, 0, false, { tone: '#ffcb2e', sleeve: '#e5263c', cuff: '#fff', z: 0 }); return at(h, 2, 6, 0, 0, 0, 0, 1.0); }], el: [() => hand('open', 0, 60, 132, 0, false, { z: 0 })],
@@ -269,7 +283,7 @@ export const dark = g => { const m = new THREE.MeshBasicMaterial({ color: '#3a2f
 export const place = (name, x, y, r, rz = 0, z = 40, rx = 0, ry = 0) => { const g = G(PROPS[name][0]()), t = G(g); if (name.startsWith('balon')) g.add(tube([V(0, 84), V(-7, 96), V(6, 112), V(-4, 128)], 1.3, mat('#fff'))); at(g, 0, 0, 0, rx + (PROPS[name][1]?.tilt || 0), ry, 0); return at(t, x, y, z, 0, 0, rz, r / 80); };
 
 // Yuvarlanan toplar: top kendi ekseninde döner, ışık yerinde kalır. Kareler 6 sütun 4 satır, yarıçap karenin %44'ü.
-export const ROLL = { top: [softball, 256], futbol: [football, 256], tenis: [tennis, 128] };
+export const ROLL = { top: [softball, 256], futbol: [football, 256], tenis: [tennis, 128], yıldıztop: [starball, 320] };
 export function roll(name) {
   const [make, s] = ROLL[name], m = make(), [c, x] = cv(s * 6, s * 4), axis = new THREE.Vector3(.42, .5, 1).normalize(), base = new THREE.Quaternion().setFromEuler(new THREE.Euler(.5, .3, .35));
   for (let i = 0; i < 24; i++) { m.quaternion.setFromAxisAngle(axis, -i / 24 * TAU).multiply(base); x.imageSmoothingQuality = 'high'; x.drawImage(render(G(m), 80 / .44, 80 / .44, { scale: s * 2 / (80 / .44), cx: 0, cy: 0, flat: true }), i % 6 * s, (i / 6 | 0) * s, s, s); }

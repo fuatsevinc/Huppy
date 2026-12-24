@@ -106,7 +106,7 @@ Object.assign(Game.prototype, {
   keeperDraw(x) {
     if (!this.base) return; const { S } = this, g = this.goal(); x.strokeStyle = '#ffffff40'; x.lineWidth = S * .005; x.beginPath(); for (let i = 1; i < 12; i++) { const X = g.l + (g.r - g.l) * i / 12; x.moveTo(X, g.t); x.lineTo(X, g.b); } for (let i = 1; i < 8; i++) { const Y = g.t + (g.b - g.t) * i / 8; x.moveTo(g.l, Y); x.lineTo(g.r, Y); } x.stroke();
     for (const [c, w] of [[INK, .045], ['#fff', .028]]) { x.strokeStyle = c; x.lineWidth = S * w; x.lineJoin = 'round'; x.beginPath(); x.moveTo(g.l, g.b); x.lineTo(g.l, g.t); x.lineTo(g.r, g.t); x.lineTo(g.r, g.b); x.stroke(); }
-    for (const s of this.shots || []) { const k = s.t / s.T, e = k * k, r = S * (.025 + .085 * e), X = s.sx + (s.x - s.sx) * k, Y = s.sy + (s.y - s.sy) * k - Math.sin(k * Math.PI) * S * .12; x.strokeStyle = k > .7 ? '#ff3d5a' : '#ffcb2e'; x.lineWidth = S * .012; x.beginPath(); x.arc(s.x, s.y, S * (.11 + .16 * (1 - k)), 0, TAU); x.stroke(); drawBall(x, 'futbol', X, Y, r, s.a); }
+    for (const s of this.shots || []) { const k = s.t / s.T, e = k * k, r = S * (.025 + .085 * e), X = s.sx + (s.x - s.sx) * k, Y = s.sy + (s.y - s.sy) * k - Math.sin(k * Math.PI) * S * .12; x.strokeStyle = k > .7 ? '#ff3d5a' : '#ffcb2e'; x.lineWidth = S * .012; x.beginPath(); x.arc(s.x, s.y, S * (.11 + .16 * (1 - k)), 0, TAU); x.stroke(); x.fillStyle = `rgba(13,10,22,${(.1 + .3 * e).toFixed(2)})`; x.beginPath(); x.ellipse(X, g.b - S * .02 * (1 - k), r * 1.05, r * .24, 0, 0, TAU); x.fill(); drawBall(x, 'yıldıztop', X, Y, r, s.a, s); }
   },
 
   // ---- zıpla, eğil, kenara kay
@@ -164,4 +164,4 @@ Object.assign(Game.prototype, {
   bodyAsk(x) { if (!this.ask) return; const { W, H, U } = this, ok = this.ask === T.bodyGood; if (!this.base) { const s = H * .78, p = bodyAt({ ar: 20, fr: 16, al: 20, fl: 16, tr: 5, tl: 5 }, W / 2, H * .1 + s * .45, s); const c = this.ghost ||= document.createElement('canvas'), y = c.getContext('2d'); if (c.width !== W) { c.width = W; c.height = H; } y.clearRect(0, 0, W, H); drawBody(y, p, s, { fill: ok ? '#1fc24a' : '#fff', edge: null, bones: false }); x.globalAlpha = .32; x.drawImage(c, 0, 0); x.globalAlpha = 1; } this.label(x, this.ask, W / 2, H * .5, Math.min(U * .085, W / this.ask.length * 1.6), ok ? '#7dff9b' : '#ffcb2e'); },
 });
 
-SPRITES.push('futbol', 'eldiven', 'engel', 'boks', 'poz', 'hedef0', 'hedef1');
+SPRITES.push('futbol', 'yıldıztop', 'eldiven', 'engel', 'boks', 'poz', 'hedef0', 'hedef1');
