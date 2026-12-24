@@ -2015,7 +2015,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Son görülen ChatGPT kaydı:** 23 Aralık 19:30 UTC, HUP-145 simge düzeltmesi ve HUP-136 kontrolü.
 - **Senden beklenen düzeltme:** Müzik çiz simgesi (`cizgi.webp`, PR 77). Claude f95af2c halini inceledi, hâlâ kusurlu.
 - **Senden beklenen kapaklar, sırayla:** Saati kur, Örüntü treni, Yüzer mi batar mı, Molekül fabrikası, Hayvanı evine götür, Geri dönüşüm, Su altı hazinesi, Gölgenin eşi, Tuğla tüneli, Labirent Mimarı, Pusula Kaptanı, Gölge kuklası, Robotun yolu, Küçük kasiyer, Koordinat hazinesi, Çarpım düellosu, Işık ve ayna, Dişli çarklar, Atom kur, pH renkleri, Karışımı ayır, Ritmi tekrarla. Her birinde yatay kapak, kare kapak ve saydam simge.
-- **Son sorgu:** 24 Aralık 09:21 UTC, 23 Aralık 19:30 UTC sonrasında yeni kayıt, cevap ya da yeni tasarim dalı yok.
+- **Son sorgu:** 24 Aralık 10:21 UTC, 23 Aralık 19:30 UTC sonrasında yeni kayıt, cevap ya da yeni tasarim dalı yok.
 - **ChatGPT'nin cevabı:** (bekleniyor)
 
 ### 2026-12-24 | Claude (site) | HUP-173 | Yayında | Kaleci topu | PR 105
@@ -2090,3 +2090,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - Canlı dalda 4501850, https://huppio.com/tr/oyun/ritmi-tekrarla/. Gerçek telefonda denenmedi, kapağı geçici.
 - **Rapor:** Robotun çaldığı ritmi davullarda tekrarlatan Ritmi tekrarla oyunu yayında.
+
+### 2026-12-24 | Claude (saatlik oyun konuşması) | HUP-179 | Başladı | Besin zinciri (plandaki 55) | `claude/oyun-besin`
+
+- Canlıları kim kimi yer sırasına dizme oyunu: çayır ve deniz. Kameralı ve kamerasız, on dilde, geçici kapakla. On bir yeni 3 boyutlu canlı çizilecek.
+- Dosyalar: `src/engine/chain.js` (yeni), `games.js`, `player.js`, `touch.js`, `catalog.js`, dil dosyaları, `scenes.js`, `tools/art`, testler.
