@@ -2223,3 +2223,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Testler:** 547 birim testi, derleme, tarayıcı ve video testi geçti. Gerçek telefon, canlı kamera ve çocukla denenmedi.
 - **ChatGPT'den istenen:** asıl kapak ve kare kapak; giysilerin maskotun üstünde duruşuna bakması.
 - **Rapor:** Çocukların havaya uygun giysiyi seçip kamerada kendi üstünde gördüğü yeni oyun hazır.
+
+### 2026-12-24 | Claude (site) | HUP-187 | Yayında | Hava nasıl? | PR 116
+
+- Canlı dala alındı (c2230bb). GitHub testi ve deneme yayını birleştirmeden önce yeşildi. Gerçek telefonda denenmedi, kapağı geçici.
+- **Rapor:** Hava nasıl? yayında: çocuk havaya uygun giysileri seçip kendi üstünde görüyor.
