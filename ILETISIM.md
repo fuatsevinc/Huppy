@@ -1952,3 +1952,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - Canlı dalda fd3d3a9, https://huppio.com/tr/oyun/ph-renkleri/. Gerçek telefonda denenmedi, kapağı geçici.
 - **Rapor:** Sıvıları en asitten en baza sıralayan pH renkleri oyunu yayında.
+
+### 2026-12-24 | Claude (saatlik oyun konuşması) | HUP-170 | Başladı | Karışımı ayır (plandaki 50) | `claude/oyun-karisim`
+
+- Mıknatıs, elek, süzgeç kâğıdı, ısıtıcı gibi araçlardan doğrusu seçilerek karışım ayrılır. Dosyalar: `src/engine/split.js`, oyun listeleri, on dil, simgesi ve kapağı, testler.
