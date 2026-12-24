@@ -7,6 +7,8 @@ import { beast } from '../../src/engine/puppet.js';
 import { film } from '../../src/engine/foam.js';
 import { Game } from '../../src/engine/games.js';
 import '../../src/engine/slime.js';
+import { BotStage } from '../../src/engine/robot3d.js';
+import { BASE, POSE } from '../../src/engine/mimic.js';
 import { paintSlime } from '../../src/engine/slime-gl.js';
 import { THREE, V, G, at, render, cv, tube, bar, slab, box, ball, mat, blob, egg, TAU, rand, reseed, lerp, STUDIO } from './kit.js';
 import { earth, flat, pin } from './atlas.js';
@@ -78,6 +80,10 @@ export const ART = {
   // Uzay yarışı: ördek ve ayı roketleriyle halkalı gezegene gider, robot soruyu düşünür.
   facts: () => ({ wall: null, bg(x) { sky(x, '#3a2a86', 600, 380, { dots: 6 }); x.fillStyle = '#fff'; for (let i = 0; i < 60; i++) { x.beginPath(); x.arc(i * 741 % 1200, i * 457 % 800, 2 + i % 4, 0, 7); x.fill(); } for (const [X, Y] of [[250, 235], [330, 560]]) { const g = x.createLinearGradient(X - 210, 0, X + 60, 0); g.addColorStop(0, '#ff9d2e00'); g.addColorStop(1, '#ffd42e'); x.fillStyle = g; x.beginPath(); x.moveTo(X - 210, Y); x.lineTo(X + 60, Y - 46); x.lineTo(X + 60, Y + 46); x.fill(); } },
     g: G(place('g-saturn', 985, 205, 190, 0, -40), place('roket', 440, 235, 150, -Math.PI / 2, 0), place('ördek', 300, 160, 88, 0, 90), place('roket', 520, 560, 150, -Math.PI / 2, 0), place('ayı', 380, 485, 88, 0, 90), place('ampul', 760, 395, 105, -.1, 60)), fg(x) { x.drawImage(bots.dusun, 770, 350, 460, 460); } }),
+  // Yüzün yaptığını robot da yapıyor: ikisinin de bir kaşı havada, bir gözü kapalı.
+  mimic: () => ({ wall: null, bg(x) { sky(x, '#0e9f9a', 640, 300, { dots: 10 }); x.strokeStyle = '#ffffffb0'; x.lineWidth = 12; x.lineCap = 'round'; for (const k of [-1, 0, 1]) { x.beginPath(); x.arc(330, 300, 250 + k * 34, -.34 + Math.abs(k) * .06, .34 - Math.abs(k) * .06); x.stroke(); } },
+    g: G(place('mimik', 335, 290, 190, 0, 0, 0, .18)),
+    fg(x) { const s = new BotStage(), v = s.draw(900, { ...BASE, ...POSE.kas, hy: -.3, hr: .12, face: { up: [1, 0], shut: [0, 1], smile: 1, open: .5 } }, .6, 'parti'); x.drawImage(v.image, 430, 10, 820, 820); } }),
   // Çitli bahçeler: ördek ve ayı birer bahçe almış, son çit robotun elinde.
   boxes: () => ({ wall: null, bg(x) { sky(x, '#56bdf0', 600, 200, { dots: 6 }); x.fillStyle = '#5fb84f'; x.strokeStyle = '#1c1430'; x.lineWidth = 14; x.beginPath(); x.roundRect(330, 60, 810, 680, 60); x.fill(); x.stroke(); for (const [c, r, f] of [[0, 0, '#b9dcff'], [1, 0, '#8ada6a'], [0, 1, '#8ada6a'], [1, 1, '#ffc2cd']]) { x.fillStyle = f; x.beginPath(); x.roundRect(430 + c * 310, 125 + r * 285, 270, 245, 26); x.fill(); } },
     g: G([[410, 105, 720, 105, '#1e7bff'], [410, 105, 410, 390, '#ff3d5a'], [720, 105, 720, 390, '#1e7bff'], [410, 390, 720, 390, '#1e7bff'], [720, 390, 1030, 390, '#ff3d5a'], [1030, 390, 1030, 680, '#ff3d5a'], [720, 390, 720, 680, '#ff3d5a'], [720, 680, 1030, 680, '#1e7bff'], [1030, 105, 1030, 390, '#ff3d5a']].map(([a, b, c, d, m]) => bar(V(a, b, 30), V(c, d, 30), 17, mat(m, { roughness: .25, clearcoat: 1 }))), [410, 720, 1030].flatMap(x => [105, 390, 680].map(y => at(ball(33, mat('#fff4d6', { roughness: .35, clearcoat: .8 }), 48), x, y, 36))), place('ördek', 565, 250, 105, 0, 20), place('ayı', 875, 538, 105, 0, 20)), fg(x) { x.drawImage(bots.dusun, -40, 330, 480, 480); } }),

@@ -9,7 +9,7 @@ export const KINDS = ['kas', 'kirp', 'gul', 'cat', 'agiz', 'opucuk', 'uyku', 'sa
 const HATS = ['', 'parti', 'sapka', 'tac', 'kulaklik', 'bere'], FOOD = ['elma', 'karpuz', 'portakal', 'havuc', 'uzum'];
 // Son yarıda iki mimik birden istenir. salla ve uyku başka mimikle birlikte yapılamaz.
 export const PAIRS = [['kas', 'agiz'], ['kas', 'gul'], ['cat', 'opucuk'], ['kas', 'opucuk']];
-export const HOLD = .3, PATIENCE = 8, GAGS = 12, CAUGHT = .35;
+export const HOLD = .3, PATIENCE = 8, GAGS = 12, CAUGHT = .5;
 GAMES.push({ id: 'mimic', icon: 'mimik', art: [...FOOD, 'robot-merhaba', 'robot-sevinc', 'robot-uyku', 'robot-uzgun'], free: true, fingers: true, bare: true, family: true, faces: true, bot: true, modes: [{ id: 'serbest' }, { id: 'taklit', def: { free: false, time: 60 }, stars: [10, 22, 36] }, { id: 'gulme', def: { free: false, lives: 3 }, stars: [4, 8, 12] }] });
 SPRITES.push('mimik');
 
@@ -20,7 +20,7 @@ export function readMimic(f) {
   const F = readFace(f.p), s = k => f.s?.[k] || 0, { right: r, down: d } = F, side = (F.oval[8].x + F.oval[28].x) / 2, mid = { x: side, y: (F.oval[8].y + F.oval[28].y) / 2 }, n = F.nose;
   return {
     h: F.h, c: F.c, top: F.top, chin: F.chin, w: F.w, blink: [s('eyeBlinkRight'), s('eyeBlinkLeft')], raise: [mean(s('browInnerUp'), s('browOuterUpRight')), mean(s('browInnerUp'), s('browOuterUpLeft'))], frown: mean(s('browDownLeft'), s('browDownRight')), grin: mean(s('mouthSmileLeft'), s('mouthSmileRight')), jaw: Math.max(s('jawOpen'), f.s ? 0 : F.open * 2), puck: Math.max(s('mouthPucker'), s('mouthFunnel') * .9),
-    yaw: clamp(((n.x - mid.x) * r.x + (n.y - mid.y) * r.y) / (F.w || 1) * 2.4, -1, 1), roll: clamp(Math.atan2(r.y, r.x), -.8, .8), pitch: clamp((((n.x - F.c.x) * d.x + (n.y - F.c.y) * d.y) / F.h - .27) * 5, -1, 1),
+    yaw: clamp(((n.x - mid.x) * r.x + (n.y - mid.y) * r.y) / (F.w || 1) * 2.4, -1, 1), roll: clamp(Math.atan2(r.y, r.x), -.8, .8), pitch: clamp((((n.x - F.c.x) * d.x + (n.y - F.c.y) * d.y) / F.h - .23) * 5, -1, 1),
   };
 }
 const still = () => ({ up: [0, 0], down: 0, shut: [0, 0], smile: 0, open: 0, kiss: 0, yaw: 0, roll: 0, pitch: 0 });
@@ -35,12 +35,12 @@ export class Mimics {
     // Göz kırpma: tek göz belirgin kapanır ya da göz, kaş çatılarak sıkıca yumulur. Olağan göz kırpışı iki gözde birden ve daha kısadır.
     const one = !twist && Math.abs(d - this.asym) > .2 && Math.max(l, r) > .4, squeeze = !twist && Math.max(l, r) > .5 && Math.min(l, r) > .3 && m.frown > .45; this.hold = one || squeeze ? this.hold + dt * (one ? 1 : .7) : Math.max(0, this.hold - dt * 2);
     if (this.hold > .07 && this.wink <= 0) { this.wink = .7; this.side = d - this.asym > 0 ? 1 : 0; } else if (!one && !squeeze) this.wink = Math.max(0, this.wink - dt);
-    const w = this.wink > 0, to = { up: m.raise.map((v, i) => less('up' + i, v, .08, .45)), down: w ? 0 : less('down', m.frown, .12, .45), shut: w ? [this.side ? 0 : 1, this.side ? 1 : 0] : m.blink.map(v => twist ? 0 : lift(v, .24, .5)), smile: less('smile', m.grin, .15, .6), open: lift(m.jaw, .06, .42), kiss: less('kiss', m.puck, .12, .5), yaw: m.yaw, roll: m.roll, pitch: m.pitch };
+    const w = this.wink > 0, to = { up: m.raise.map((v, i) => less('up' + i, v, .08, .45)), down: w ? 0 : less('down', m.frown, .12, .45), shut: w ? [this.side ? 0 : 1, this.side ? 1 : 0] : m.blink.map(v => twist ? 0 : lift(v, .24, .5)), smile: less('smile', m.grin, .15, .66), open: lift(m.jaw, .06, .42), kiss: less('kiss', m.puck, .12, .5), yaw: m.yaw, roll: m.roll, pitch: m.pitch };
     for (const k in V) V[k] = mix(V[k], to[k], e);
     // Baş sallama: kısa sürede sağa sola en az üç dönüş.
     if (this.dir >= 0 ? m.yaw > this.edge : m.yaw < this.edge) this.edge = m.yaw; else if (Math.abs(m.yaw - this.edge) > .35) { this.dir = this.dir >= 0 ? -1 : 1; this.edge = m.yaw; this.swings.push(this.t); }
     this.swings = this.swings.filter(t => this.t - t < 1.5); if (this.swings.length > 2) { this.swings = []; this.shook = .8; } this.shook = Math.max(0, (this.shook || 0) - dt);
-    this.closed = !w && Math.min(...V.shut) > .6 && V.down < .6 ? this.closed + dt : 0; const up = mean(...V.up), on = { kas: up > .55, kirp: w, gul: V.smile > .6, cat: V.down > .6 && !w, agiz: V.open > .7, opucuk: V.kiss > .5 && V.open < .5, uyku: this.closed > .9, salla: this.shook > 0 };
+    this.closed = !w && Math.min(...V.shut) > .6 && V.down < .6 ? this.closed + dt : 0; const up = mean(...V.up), on = { kas: up > .55, kirp: w, gul: V.smile > .6 && !w, cat: V.down > .6 && !w, agiz: V.open > .7, opucuk: V.kiss > .5 && V.open < .5, uyku: this.closed > .9, salla: this.shook > 0 };
     for (const k of KINDS) this.time[k] = on[k] ? this.time[k] + dt : 0; return this.on = new Set(KINDS.filter(k => on[k]));
   }
 }
@@ -49,8 +49,8 @@ export function posed(on, t = 0) { const v = still(), o = new Set(on); if (o.has
 
 // ---- maskotun duruşları. R, izleyicinin solundaki elidir; el yeri gövdeye göredir.
 const OPEN = [0, 0, 0, 0, 0], FIST = [1, 1, 1, 1, 1], SOFT = [.2, .25, .3, .35, .4];
-const BASE = { x: 0, y: 0, z: 0, yaw: 0, pitch: 0, roll: 0, hy: 0, hp: 0, hr: 0, s: 1, R: [-.84, -.72, .22], L: [.84, -.72, .22], Rp: [1, 0, -.35], Lp: [-1, 0, -.35], Rc: SOFT, Lc: SOFT, Rb: [0, 0], Lb: [0, 0], swirl: 1, lit: 1 };
-const POSE = {
+export const BASE = { x: 0, y: 0, z: 0, yaw: 0, pitch: 0, roll: 0, hy: 0, hp: 0, hr: 0, s: 1, R: [-.84, -.72, .22], L: [.84, -.72, .22], Rp: [1, 0, -.35], Lp: [-1, 0, -.35], Rc: SOFT, Lc: SOFT, Rb: [0, 0], Lb: [0, 0], swirl: 1, lit: 1 };
+export const POSE = {
   kas: { R: [-.98, -.02, .5], Rp: [1, 0, .5], Rc: OPEN, L: [.98, -.02, .5], Lp: [-1, 0, .5], Lc: OPEN },
   kirp: { R: [-.62, -.32, .85], Rp: [1, 0, .1], Rc: [-.35, 1, 1, 1, 1], hr: .1 },
   gul: { R: [-1.05, .4, .2], Rp: [.3, 0, 1], Rc: OPEN, L: [1.05, .4, .2], Lp: [-.3, 0, 1], Lc: OPEN },
@@ -105,7 +105,7 @@ Object.assign(Game.prototype, {
     const Q = this.mimic_, copy = this.mode.id === 'taklit'; if (p.born < 1) { p.was = new Set(on); return; }
     if (p.act?.k === 'uyku' && !on.has('uyku') && p.act.t > .5) { this.mimicDo(p, 'uyan', !copy); p.was = new Set(on); return; }
     for (const k of ['salla', 'kirp', 'uyku', 'agiz', 'opucuk', 'cat', 'kas', 'gul']) {
-      if (!on.has(k) || p.was.has(k) || this.clock - (p.last[k] ?? -9) < 1.3 || !['kirp', 'salla', 'uyku'].includes(k) && !this.touch && p.face.time[k] < .14) continue; if (p.act && p.act.k !== 'selam' && p.act.t < .45) break;
+      if (!on.has(k) || p.was.has(k) || this.clock - (p.last[k] ?? -9) < 1.3 || !['kirp', 'salla', 'uyku'].includes(k) && !this.touch && p.face.time[k] < (k === 'gul' ? .3 : .14)) continue; if (p.act && p.act.k !== 'selam' && p.act.t < .45) break;
       p.last[k] = this.clock; p.was.add(k); const mate = !copy && Q.pals.find(q => q !== p && !q.solo && q.last[k] !== undefined && this.clock - q.last[k] < 1); this.mimicDo(p, k, !copy && !mate && !(p.say && this.clock - p.say.at < 1.2));
       if (mate && this.clock - (Q.both ?? -9) > 4) { Q.both = this.clock; this.mimicSay(p, 'birlikte'); this.burst((p.seat.x + mate.seat.x) / 2, Math.min(p.seat.y, mate.seat.y), '#ffcb2e', 30, 1.3); this.say('cheer'); } break;
     }
@@ -150,7 +150,7 @@ Object.assign(Game.prototype, {
   // ---- yerler: tek kişide maskot yüzün boş yanında, ailede herkesin önünde durur
   mimicSeats(dt) {
     const Q = this.mimic_, { U, W, H } = this, tall = H > W, L = Q.pals, n = L.length, solo = L[0]?.solo && (this.touch || this.mode.id === 'gulme' || L[0].id === 'bekler'), P = this.mimicPlace(); if (!n) return;
-    const S = this.touch ? P.bot.s : n === 1 ? tall ? Math.min(W * .8, H * .42) : H * .68 : tall ? Math.min(W / n * 1.25, H * .36) : Math.min(W / n * 1.1, H * .5), y = this.touch ? P.bot.y : H - S * (tall ? .5 : .46) - (tall ? U * .12 : 0); let list;
+    const S = this.touch ? P.bot.s : n === 1 ? tall ? Math.min(W * .8, H * .42) : Math.min(H * .6, W * .6) : tall ? Math.min(W / n * 1.25, H * .36) : Math.min(W / n * 1.1, H * .5), y = this.touch ? P.bot.y : H - S * (tall ? .5 : .46) - (tall ? U * .12 : 0); let list;
     if (this.touch) list = [[L[0], P.bot.x]];
     else if (n === 1) { const c = L[0].m || Q.near; if (c) { const x = c.c.x / W; if (Q.side == null || x > .58) Q.side = x > .5 ? -1 : 1; else if (x < .42) Q.side = 1; } const far = tall ? .2 : .3; list = [[L[0], solo && !c ? W / 2 : W / 2 + (Q.side ?? 1) * W * far]]; }
     else { const o = [...L].sort((a, b) => (a.m?.c.x ?? 0) - (b.m?.c.x ?? 0)), xs = o.map(p => clamp(p.m?.c.x ?? W / 2, S * .4, W - S * .4)), gap = Math.min(S * .8, (W - S * .8) / (n - 1)); for (let i = 1; i < n; i++) xs[i] = Math.max(xs[i], xs[i - 1] + gap); const over = xs[n - 1] - (W - S * .4); if (over > 0) { xs[n - 1] -= over; for (let i = n - 2; i >= 0; i--) xs[i] = Math.min(xs[i], xs[i + 1] - gap); } list = o.map((p, i) => [p, xs[i]]); }
@@ -227,12 +227,12 @@ Object.assign(Game.prototype, {
   },
   // Başın üstündeki gülme ölçeri: dolarsa can gider.
   mimicMeter(x, s) {
-    const { U } = this, m = s.m, w = m.h * .9, h = Math.max(U * .022, m.h * .09), X = clamp(m.top.x, w / 2 + U * .02, this.W - w / 2 - U * .02), Y = Math.max(U * .16, m.top.y - m.h * .32), q = clamp(s.v / .62, 0, 1); x.beginPath(); x.roundRect(X - w / 2, Y - h / 2, w, h, h / 2); x.fillStyle = '#1c1430b0'; x.fill();
+    const { U } = this, m = s.m, w = m.h * .9, h = Math.max(U * .022, m.h * .09), X = clamp(m.top.x, w / 2 + U * .02, this.W - w / 2 - U * .02), Y = Math.max(U * .32, m.top.y - m.h * .32), q = clamp(s.v / .62, 0, 1); x.beginPath(); x.roundRect(X - w / 2, Y - h / 2, w, h, h / 2); x.fillStyle = '#1c1430b0'; x.fill();
     if (q > .05) { x.beginPath(); x.roundRect(X - w / 2, Y - h / 2, Math.max(h, w * q), h, h / 2); x.fillStyle = q > .85 ? '#ff3d5a' : q > .5 ? '#ffcb2e' : '#3ddc6b'; x.fill(); } x.beginPath(); x.roundRect(X - w / 2, Y - h / 2, w, h, h / 2); x.strokeStyle = '#fff'; x.lineWidth = U * .005; x.stroke();
   },
   mimicBubble(x, p) {
     const { U, W } = this, S = p.seat.s, n = this.mimic_.pals.length, z = U * (n > 1 ? .036 : .043), max = Math.min(W * .8, n > 1 ? S * .95 : U * .62), t = this.clock - p.say.at, k = clamp(t * 6, 0, 1), e = 1 + 2.7 * (k - 1) ** 3 + 1.7 * (k - 1) ** 2; x.font = `700 ${z}px ${FONT}`; const lines = wrap(p.say.text, max, s => x.measureText(s).width || 0), w = Math.max(...lines.map(l => x.measureText(l).width)) + z * 1.4, h = lines.length * z * 1.25 + z * .9;
-    const tip = { x: p.seat.x, y: p.seat.y - S * (p.hat ? .4 : .34) }, X = clamp(tip.x, w / 2 + U * .02, W - w / 2 - U * .02), Y = Math.max(U * .16 + h / 2, tip.y - h / 2 - z * .5); x.save(); x.translate(tip.x, tip.y); x.scale(Math.max(.01, e), Math.max(.01, e)); x.translate(-tip.x, -tip.y); if (p.say.long - t < .25) x.globalAlpha = Math.max(0, (p.say.long - t) / .25);
+    const tip = { x: p.seat.x, y: p.seat.y - S * (p.hat ? .4 : .34) }, X = clamp(tip.x, w / 2 + U * .02, W - w / 2 - U * .02), Y = Math.max(U * .3 + h / 2, tip.y - h / 2 - z * .5); x.save(); x.translate(tip.x, tip.y); x.scale(Math.max(.01, e), Math.max(.01, e)); x.translate(-tip.x, -tip.y); if (p.say.long - t < .25) x.globalAlpha = Math.max(0, (p.say.long - t) / .25);
     x.beginPath(); x.roundRect(X - w / 2, Y - h / 2, w, h, z * .8); x.moveTo(tip.x - z * .5, Y + h / 2 - 1); x.lineTo(tip.x, Y + h / 2 + z * .8); x.lineTo(tip.x + z * .5, Y + h / 2 - 1); x.strokeStyle = INK; x.lineWidth = U * .012; x.stroke(); x.fillStyle = '#fff'; x.fill(); x.fillStyle = INK; x.textAlign = 'center'; x.textBaseline = 'middle'; lines.forEach((l, i) => x.fillText(l, X, Y + (i - (lines.length - 1) / 2) * z * 1.25)); x.restore();
   },
 });

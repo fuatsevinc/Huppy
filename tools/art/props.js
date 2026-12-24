@@ -174,6 +174,11 @@ export const PROPS = {
   hazine: [() => at(G(at(G(SEA_ART['s-sandık']()), -4, 14, 0, 0, 0, 0, .92), at(G(ANIMALS.balık()), 40, 52, 60, 0, 0, -.12, .42)), 0, 0)],
   // Ördek ve arkasındaki gölgesi.
   gölge: [() => G(at(G(PROPS.ördek[0]()), -16, 16, 40, 0, 0, 0, .8), at(dark(G(PROPS.ördek[0]())), 14, -14, -60, 0, 0, 0, .84))],
+  // Bir kaşı havada göz kırpan yüz: mimik oyununun simgesi.
+  mimik: [() => { const ink = mat('#2a1c3e', { roughness: .3 }), on = (x, y, k = 1) => V(x, -y, Math.sqrt(Math.max(0, 78 * 78 - x * x - y * y)) * k), arc = (r, ...p) => tube(p.map(([x, y]) => on(x, y)), r, ink);
+    return G(ball(78, mat('#ffcf33', { roughness: .22, clearcoat: 1 })), [[-26, 10]].map(([x, y]) => { const e = ball(11, ink, 32); e.position.copy(on(x, y, .97)); e.scale.set(1, 1.35, .5); const h = ball(3.6, new THREE.MeshBasicMaterial({ color: '#fff' }), 16); h.position.copy(on(x + 3, y + 6, 1.06)); return G(e, h); }),
+      arc(4.5, [14, 8], [28, 14], [42, 6]), arc(5.5, [-44, 38], [-30, 50], [-12, 44]), arc(5.5, [14, 26], [28, 27], [44, 20]), arc(5.5, [-32, -20], [-6, -40], [22, -34], [38, -14]),
+      [-1, 1].map(k => { const b = ball(10, mat('#ff8a5c'), 32); b.position.copy(on(k * 48, -16, .95)); b.scale.set(1, .7, .4); return b; })); }],
   // Yanan ampul: bilgi sorusunun simgesi.
   ampul: [() => { const glass = mat('#ffd42e', { roughness: .18, clearcoat: 1, emissive: '#ffb400', emissiveIntensity: .35 }), metal = mat('#9aa3b8', { metalness: .6, roughness: .3 }); return at(G(lathe([[0, 78], [30, 72], [50, 50], [55, 26], [46, 2], [28, -20], [24, -34], [0, -34]], glass), [-40, -50, -60].map(y => at(lathe([[0, 6], [20, 6], [25, 0], [20, -6], [0, -6]], metal), 0, -y, 0)), at(ball(13, mat('#3b3357'), 32), 0, 70, 0), at(ball(9, mat('#ffffff'), 24), -24, -44, 38)), 0, 2, 0, 0, 0, .12); }],
   // Dört direk, üç çit ve ortada çim: dördüncü çit bekleniyor.
