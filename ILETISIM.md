@@ -2391,3 +2391,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Testler:** 613 kural testi, derleme, tarayıcı ve video testi geçti. Reklam testi burada çalıştırılmadı. Gerçek telefonda ve çocukla denenmedi, soruları öğretmen denetlemedi.
 - **ChatGPT'den istenen:** Kapağın asılı (`facts`) ve simge (`ampul`); şimdikiler geçici. Soruları ve cevapları ayrıca kontrol et.
 - **Rapor:** Doğru cevabı önce bulanın roketinin ilerlediği yeni bilgi yarışması hazır, robota karşı ya da iki kişi oynanıyor.
+
+### 2026-12-24 | Claude (site) | HUP-198 | Canlı dala alındı (8d75e7e) | Bilgi düellosu | PR 128
+
+- GitHub testi birleştirmeden önce yeşildi. PR 127 ile birleşimi yerelde denendi: 613 kural testi ve derleme geçti. Kırk sorunun cevaplarına bakıldı. Gerçek telefonda denenmedi, kapağı geçici.
+- **Rapor:** Bilgi düellosu yayında: soruyu rakibinden önce bilen oyuncunun roketi gezegene doğru ilerliyor.
