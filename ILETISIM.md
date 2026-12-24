@@ -2240,3 +2240,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Testler:** 555 birim testi, derleme, tarayıcı ve video testi geçti. Gerçek telefon, canlı kamera ve çocukla denenmedi, sesli okuma hiçbir cihazda duyulmadı.
 - **ChatGPT'den istenen:** asıl kapak ve kare kapak; on dildeki kelimelerin ilk seslerini gözden geçirmesi.
 - **Rapor:** Çocukların kelimelerin ilk sesini duyup aynı sesle başlayan resmi bulduğu, okumaya hazırlık oyunu hazır.
+
+### 2026-12-24 | Claude (site) | HUP-188 | Yayında | İlk ses | PR 117
+
+- Canlı dala alındı (c5d9575). GitHub testi ve deneme yayını birleştirmeden önce yeşildi. Gerçek telefonda denenmedi, sesli okuma hiçbir cihazda duyulmadı, kapağı geçici.
+- **Rapor:** İlk ses yayında: çocuk aynı sesle başlayan resimleri buluyor.
