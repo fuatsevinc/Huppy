@@ -51,6 +51,7 @@ import '../engine/weather.js';
 import '../engine/onset.js';
 import '../engine/lingo.js';
 import '../engine/sleuth.js';
+import '../engine/dig.js';
 import '../engine/brick.js';
 import '../engine/sling.js';
 import '../engine/sketch.js';
@@ -101,6 +102,7 @@ const CONTENT = {
   row: { slug: 'uclu-sira', category: 'zihin', color: '#c2410c' },
   hockey: { slug: 'hava-hokeyi', category: 'hizli', color: '#0b5fa5' },
   color: { slug: 'boyama-kitabi', category: 'zihin', color: '#b4236f' },
+  dig: { slug: 'dinozor-kazisi', category: 'zihin', color: '#d9843c' },
   sleuth: { slug: 'dedektif-odasi', category: 'zihin', color: '#7b52c9' },
   lingo: { slug: 'sozcuk-esleri', category: 'zihin', color: '#1fa9a0' },
   onset: { slug: 'ilk-ses', category: 'zihin', color: '#ff7a59' },

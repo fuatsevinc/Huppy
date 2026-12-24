@@ -53,6 +53,7 @@ import './weather.js';
 import './onset.js';
 import './lingo.js';
 import './sleuth.js';
+import './dig.js';
 import './brick.js';
 import './sling.js';
 import './sketch.js';

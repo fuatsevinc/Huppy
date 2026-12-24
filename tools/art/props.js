@@ -6,6 +6,7 @@ import { WASTE_ART } from './waste.js';
 import { SEA_ART } from './sea.js';
 import { PLANET_ART } from './planets.js';
 import { GROWTH } from './growth.js';
+import { FOSSILS } from './fossils.js';
 import { CLOTHES } from './clothes.js';
 import { earth, pin } from './atlas.js';
 import { hand, person } from './people.js';
@@ -165,6 +166,7 @@ export const PROPS = {
   çizgi: [() => { const m = mat('#9dff12', { metalness: .85, roughness: .1, clearcoat: 1, emissive: '#9dff12', emissiveIntensity: .3, envMap: STUDIO, envMapIntensity: .9 }); return G(tube([V(-66, 44), V(-48, -30), V(-20, -52), V(-2, 0), V(14, 46), V(44, 34), V(64, -40)], 13, m), at(ball(13, m), -66, 44), at(ball(13, m), 64, -40), at(ball(21, mat('#ff2fe0', { clearcoat: 1 })), -2, 0, 14)); }],
   ...Object.fromEntries(Object.entries(CLOTHES).map(([k, f]) => ['c-' + k, [f]])),
   ...Object.fromEntries(Object.entries(GROWTH).map(([k, f]) => ['y-' + k, [f]])),
+  ...Object.fromEntries(Object.entries(FOSSILS).map(([k, f]) => [k, [f]])),
   ...Object.fromEntries(Object.entries(PLANET_ART).map(([k, f]) => ['g-' + k, [f]])),
   ...Object.fromEntries(Object.entries(ANIMALS).map(([k, f]) => ['h-' + k, [f]])),
   ...Object.fromEntries(Object.entries(WASTE_ART).map(([k, f]) => ['a-' + k, [f]])),
@@ -172,6 +174,8 @@ export const PROPS = {
   hazine: [() => at(G(at(G(SEA_ART['s-sandık']()), -4, 14, 0, 0, 0, 0, .92), at(G(ANIMALS.balık()), 40, 52, 60, 0, 0, -.12, .42)), 0, 0)],
   // Ördek ve arkasındaki gölgesi.
   gölge: [() => G(at(G(PROPS.ördek[0]()), -16, 16, 40, 0, 0, 0, .8), at(dark(G(PROPS.ördek[0]())), 14, -14, -60, 0, 0, 0, .84))],
+  // Taşın içinde ammonit fosili.
+  fosil: [() => G(blob([egg(V(0, 4), 70, 62, 20)], 4, mat('#a8693a')), at(ball(1, mat('#7a4a28'), 48), 0, 4, 12, 0, 0, 0, [58, 51, 12]), Array.from({ length: 62 }, (_, i) => { const a = i * .29, r = 47 * Math.exp(-i * .043), s = 1.5 + r * .29; return at(ball(1, mat(i % 2 ? '#fff0c8' : '#e2bd7e', { roughness: .4, clearcoat: .6 }), 24), Math.cos(a + .6) * r, 4 - Math.sin(a + .6) * r, 22 + (47 - r) * .12, 0, 0, a + .6, [s, s * .62, s * .8]); }))],
   // Büyüteç, içinde bir anahtar deliği.
   buyutec: [() => G(at(ball(1, mat('#bfeaff', { roughness: .05, clearcoat: 1 }), 48), -14, -14, -4, 0, 0, 0, [44, 44, 8]), at(ring(46, 9, mat('#ffc21f', { roughness: .2, clearcoat: 1 })), -14, -14, 0), bar(V(22, 22, 0), V(62, 62, 0), 12, mat('#8a4dff', { roughness: .25, clearcoat: 1 })), at(ball(12, mat('#1c1430')), -14, -24, 8), bar(V(-14, -18, 8), V(-14, 6, 8), 7, mat('#1c1430')))],
   // İki konuşma balonu: birinde A, ötekinde あ.
