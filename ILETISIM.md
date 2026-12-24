@@ -2300,3 +2300,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Testler:** 579 birim testi, derleme, tarayıcı ve video testi geçti. `test:reklam` burada çalıştırılmadı. Gerçek telefon, canlı kamera ve çocukla denenmedi.
 - **ChatGPT'den istenen:** asıl kapak (`dinozor-kazisi`, geniş ve kare).
 - **Rapor:** Çocukların elleriyle kumu süpürüp dinozor kemiklerini bulduğu yeni bir oyun hazırlandı.
+
+### 2026-12-24 | Claude (site) | HUP-191 | Yayında | Dinozor kazısı | PR 121
+
+- Canlı dala alındı (23a4b16). GitHub testi ve deneme yayını birleştirmeden önce yeşildi. Gerçek telefonda denenmedi, kapağı geçici.
+- **Rapor:** Dinozor kazısı yayında: çocuk toprağı süpürüp kemikleri buluyor ve dinozoru tanıyor.
