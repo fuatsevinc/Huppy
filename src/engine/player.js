@@ -527,7 +527,6 @@ async function askMic() {
 $('rec').onclick = () => rec ? rec.m.stop() : record();
 // Müzik oyunlarında mikrofon açılmaz: hoparlörden çıkan ses ikinci kez kaydedilir, müzik yankılanırdı.
 // iPhone ve iPad'de de açılmaz: mikrofon açıkken sistem oyunun sesini kısar ya da kulaklık hoparlörüne verir (WebKit hatası 236219), oyuncu oynarken ses duymaz.
-const apple = /iP(hone|ad|od)/.test(navigator.userAgent) || navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1;   // iPad kendini Mac olarak tanıtır
 const quiet = () => apple || !!touch || !!game?.def.music;
 async function record() {
   const type = ['video/mp4;codecs=avc1.42E01F,mp4a.40.2', 'video/mp4', 'video/webm;codecs=vp9,opus', 'video/webm'].find(t => window.MediaRecorder?.isTypeSupported(t));
