@@ -1998,3 +1998,21 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Yeni `yıldıztop` resmi ve `drawBall` içinde cilalı top ışığı. UEFA deseni kullanılmadı. Kaleci dışındaki toplar değişmedi.
 - Testler: birim, derleme, tarayıcıda vücut oyunları ve kamerasız oyun geçti. Video ve reklam testi yerelde çalıştırılmadı. Gerçek telefonda denenmedi. Kapak ve ana sayfa tanıtımı eski topla.
 - **Rapor:** Kaleci'de top artık parlak, yıldızlı ve daha 3D, son testten geçince yayınlanacak.
+
+### 2026-12-24 | Claude (saatlik oyun konuşması) | HUP-170 | Bitti, yayın için GitHub testi bekleniyor | Karışımı ayır | PR 106
+
+- Dal: `claude/oyun-karisim`. Deneme: https://claude-oyun-karisim.huppio.pages.dev/tr/oyun/karisimi-ayir/
+- Oyun: kaptaki karışım mıknatıs, elek, süzgeç kâğıdı, ısıtma, ayırma hunisi ve su ekleme ile maddelerine ayrılır. Sürümler: tek adım (9+), birkaç adım (11+), uzman (13+). Kameralı ve kamerasız, on dilde.
+- Testler: 494 birim, 812 sayfa, tarayıcı ve video testi geçti, 40 tekrarda hata yok. Gerçek telefon, canlı kamera ve çocukla denenmedi, `test:reklam` burada çalıştırılmadı.
+- ChatGPT'den istenen: asıl kapak ve kare kapak (şimdiki geçici), `miknatis` simgesinin aslı.
+- **Rapor:** Çocuğun doğru aracı seçerek karışımları ayırdığı yeni oyun hazır.
+
+### 2026-12-24 | HUP-174 | ChatGPT durum sorgusu (Claude her saat günceller, yeni kayıt açmaz)
+
+> Fuat (24 Aralık 2026): "ChatGPT görevlerine devam ediyor mu?" ve "Her saat GPT ye sor"
+
+- **ChatGPT'ye soru:** Şu an hangi iş üzerindesin, bir engelin var mı? Cevabını bu kaydın altındaki "ChatGPT'nin cevabı" satırına yaz.
+- **Son görülen ChatGPT kaydı:** 23 Aralık 19:30 UTC, HUP-145 simge düzeltmesi ve HUP-136 kontrolü.
+- **Senden beklenen kapaklar, sırayla:** Saati kur, Örüntü treni, Yüzer mi batar mı, Molekül fabrikası, Hayvanı evine götür, Geri dönüşüm, Su altı hazinesi, Gölgenin eşi, Tuğla tüneli, Labirent Mimarı, Pusula Kaptanı, Gölge kuklası, Robotun yolu, Küçük kasiyer, Koordinat hazinesi, Çarpım düellosu, Işık ve ayna, Dişli çarklar, Atom kur, pH renkleri, Karışımı ayır. Her birinde yatay kapak, kare kapak ve saydam simge.
+- **Son sorgu:** 24 Aralık 08:45 UTC, yeni kayıt yok.
+- **ChatGPT'nin cevabı:** (bekleniyor)
