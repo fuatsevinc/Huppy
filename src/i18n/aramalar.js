@@ -17,3 +17,14 @@ export const SEARCH = {
 };
 // Başlığın devamı: "Balon patlatma oyunu: ücretsiz online oyna"
 export const FREE = { tr: 'ücretsiz online oyna', de: 'kostenlos online spielen', en: 'play free online', fr: 'jouer gratuitement en ligne', es: 'jugar gratis online', it: 'gioca gratis online', nl: 'gratis online spelen', pt: 'jogar grátis online', vi: 'chơi miễn phí online', ja: '無料オンライン' };
+// Açıklamanın sonu: oyunun nasıl oynandığı.
+export const PLAY = { tr: 'Ücretsiz, kamerayla ya da dokunarak oyna.', de: 'Kostenlos, mit Kamera oder durch Berühren.', en: 'Free, by camera or touch.', fr: 'Gratuit, avec ou sans caméra.', es: 'Gratis, con cámara o tocando la pantalla.', it: 'Gratis, con fotocamera o tocco.', nl: 'Gratis, met camera of aanraken.', pt: 'Grátis, com câmera ou toque.', vi: 'Miễn phí, bằng camera hoặc chạm.', ja: '無料。カメラでもタッチでもあそべます。' };
+
+// Aramada görünen başlık ve açıklama. Google uzun olanı ortasından keser, bu yüzden sığmayan bölüm baştan yazılmaz.
+export function heading(name, lang) { const full = `${name}${lang === 'fr' ? ' ' : ''}: ${FREE[lang]}`; return full.length <= 60 ? full : name; }
+const MAX = { ja: 90 };
+export function summary(game, lang, stop = '.') {
+  const gap = lang === 'ja' ? '' : ' ', room = (MAX[lang] || 160) - PLAY[lang].length - gap.length; let text = game.how + stop;
+  for (const s of game.about.match(/[^.!?。！？]+[.!?。！？]+[”»’")]*/g) || []) { const next = text + gap + s.trim(); if (next.length > room) break; text = next; }
+  return text + gap + PLAY[lang];
+}
