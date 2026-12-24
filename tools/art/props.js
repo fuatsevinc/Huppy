@@ -8,6 +8,7 @@ import { PLANET_ART } from './planets.js';
 import { GROWTH } from './growth.js';
 import { FOSSILS } from './fossils.js';
 import { CLOTHES } from './clothes.js';
+import { MASKS } from './masks.js';
 import { earth, pin } from './atlas.js';
 import { hand, person } from './people.js';
 const C = c => new THREE.Color(c), ring = (R, r, m) => new THREE.Mesh(new THREE.TorusGeometry(R, r, 24, 96), m), disc = (r, h, m, b = 4) => lathe([[0, h / 2], [r - b, h / 2], [r - b * .3, h / 2 - b * .3], [r, h / 2 - b], [r, -h / 2 + b], [r - b * .3, -h / 2 + b * .3], [r - b, -h / 2], [0, -h / 2]], m, false), face = m => { m.rotation.x = Math.PI / 2; return G(m); };
@@ -165,6 +166,7 @@ export const PROPS = {
   sapan: [() => G(at(slingshot(), 0, 24, 0, 0, 0, 0, .3), at(ballBot('#12b8c0'), 0, -44, 26, 0, 0, 0, .5))],
   çizgi: [() => { const m = mat('#9dff12', { metalness: .85, roughness: .1, clearcoat: 1, emissive: '#9dff12', emissiveIntensity: .3, envMap: STUDIO, envMapIntensity: .9 }); return G(tube([V(-66, 44), V(-48, -30), V(-20, -52), V(-2, 0), V(14, 46), V(44, 34), V(64, -40)], 13, m), at(ball(13, m), -66, 44), at(ball(13, m), 64, -40), at(ball(21, mat('#ff2fe0', { clearcoat: 1 })), -2, 0, 14)); }],
   ...Object.fromEntries(Object.entries(CLOTHES).map(([k, f]) => ['c-' + k, [f]])),
+  ...Object.fromEntries(Object.entries(MASKS).map(([k, f]) => ['m-' + k, [f]])),
   ...Object.fromEntries(Object.entries(GROWTH).map(([k, f]) => ['y-' + k, [f]])),
   ...Object.fromEntries(Object.entries(FOSSILS).map(([k, f]) => [k, [f]])),
   ...Object.fromEntries(Object.entries(PLANET_ART).map(([k, f]) => ['g-' + k, [f]])),
@@ -179,6 +181,8 @@ export const PROPS = {
     return G(ball(78, mat('#ffcf33', { roughness: .22, clearcoat: 1 })), [[-26, 10]].map(([x, y]) => { const e = ball(11, ink, 32); e.position.copy(on(x, y, .97)); e.scale.set(1, 1.35, .5); const h = ball(3.6, new THREE.MeshBasicMaterial({ color: '#fff' }), 16); h.position.copy(on(x + 3, y + 6, 1.06)); return G(e, h); }),
       arc(4.5, [14, 8], [28, 14], [42, 6]), arc(5.5, [-44, 38], [-30, 50], [-12, 44]), arc(5.5, [14, 26], [28, 27], [44, 20]), arc(5.5, [-32, -20], [-6, -40], [22, -34], [38, -14]),
       [-1, 1].map(k => { const b = ball(10, mat('#ff8a5c'), 32); b.position.copy(on(k * 48, -16, .95)); b.scale.set(1, .7, .4); return b; })); }],
+  // Tilki maskesi ve sapı.
+  maske: [() => G(at(MASKS['k-tilki'](), 40, -40, -8, 0, 0, .2, .52), at(MASKS['k-tilki'](), -40, -40, -8, 0, Math.PI, -.2, .52), bar(V(34, 20, -6), V(58, 78, -6), 4.5, mat('#ffcb2e', { roughness: .3, clearcoat: 1 })), blob([egg(V(0, 0), 58, 40, 14), egg(V(0, 26), 34, 26, 16)], 14, mat('#ff8630', { roughness: .5 })), [-1, 1].map(s => at(ball(1, mat('#2a2140'), 40), s * 25, -5, 13, 0, 0, s * .25, [14, 10, 4])), at(MASKS['b-tilki'](), 0, 26, 12, 0, 0, 0, .55))],
   // Yanan ampul: bilgi sorusunun simgesi.
   ampul: [() => { const glass = mat('#ffd42e', { roughness: .18, clearcoat: 1, emissive: '#ffb400', emissiveIntensity: .35 }), metal = mat('#9aa3b8', { metalness: .6, roughness: .3 }); return at(G(lathe([[0, 78], [30, 72], [50, 50], [55, 26], [46, 2], [28, -20], [24, -34], [0, -34]], glass), [-40, -50, -60].map(y => at(lathe([[0, 6], [20, 6], [25, 0], [20, -6], [0, -6]], metal), 0, -y, 0)), at(ball(13, mat('#3b3357'), 32), 0, 70, 0), at(ball(9, mat('#ffffff'), 24), -24, -44, 38)), 0, 2, 0, 0, 0, .12); }],
   // Dört direk, üç çit ve ortada çim: dördüncü çit bekleniyor.

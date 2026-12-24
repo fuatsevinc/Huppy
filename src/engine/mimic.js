@@ -81,7 +81,7 @@ Object.assign(Game.prototype, {
       p.born += dt; p.quiet += dt; const m = byId.get(p.id); let on = new Set();
       if (this.touch && !solo) { on = new Set(Q.press.keys()); const to = posed(on, this.clock); for (const k in p.v) p.v[k] = mix(p.v[k], to[k], 1 - Math.exp(-dt * 16)); }
       else if (m) { p.gone = 0; p.m = m; on = p.face.step(m, dt); p.v = p.face.v; }
-      else { p.gone += dt; for (const k in p.v) p.v[k] = mix(p.v[k], still()[k], 1 - Math.exp(-dt * 4)); }
+      else { p.gone += dt; p.face.wink = p.face.hold = p.face.shook = 0; for (const k in p.v) p.v[k] = mix(p.v[k], still()[k], 1 - Math.exp(-dt * 4)); }
       p.on = on; if (!solo) this.mimicReact(p, on); this.mimicMove(p, dt);
     }
     Q.pals = Q.pals.filter(p => p.solo || p.gone < 2.5); this.mimicSeats(dt);
@@ -158,6 +158,8 @@ Object.assign(Game.prototype, {
   },
   mimicPlace() {
     const { U, W, H } = this, tall = H > W, slim = H > W * 1.5, step = tall ? W * .225 : Math.min(W * .098, H * .165), r = step * .44, low = tall ? H - U * (slim ? .36 : .33) : H * .8, cx = tall ? W / 2 : W * .43, card = tall ? { x: W / 2, y: U * (slim ? .52 : .47), h: U * .25 } : { x: W * .43, y: H * .15, h: H * .22 };
+    // Kısa dik görüntüde (3:4 gibi) iki sıra düğme maskota yer bırakmaz; düğmeler iki yanına dizilir.
+    if (tall && !slim) { const top = card.y + card.h * .5 + U * .03, gap = Math.min((H * .885 - top) / 4, U * .19), R = gap * .43; return { r: R, card, bot: { x: cx, y: (top + H * .885) / 2, s: Math.min(W * .74, H * .885 - top) }, at: i => ({ x: i < 4 ? R + U * .03 : W - R - U * .03, y: top + gap * (i % 4 + .5) }) }; }
     const s = tall ? Math.min(W * .95, (low - step * 1.5 - card.y - card.h * .5) * 1.1) : H * .62; return { r, card, bot: { x: cx, y: tall ? low - step - r - s * .5 : H * .43, s }, at: i => tall ? { x: cx + (i % 4 - 1.5) * step, y: low + ((i / 4 | 0) - 1) * step } : { x: cx + (i - 3.5) * step, y: low } };
   },
 
@@ -231,9 +233,11 @@ Object.assign(Game.prototype, {
     if (q > .05) { x.beginPath(); x.roundRect(X - w / 2, Y - h / 2, Math.max(h, w * q), h, h / 2); x.fillStyle = q > .85 ? '#ff3d5a' : q > .5 ? '#ffcb2e' : '#3ddc6b'; x.fill(); } x.beginPath(); x.roundRect(X - w / 2, Y - h / 2, w, h, h / 2); x.strokeStyle = '#fff'; x.lineWidth = U * .005; x.stroke();
   },
   mimicBubble(x, p) {
-    const { U, W } = this, S = p.seat.s, n = this.mimic_.pals.length, z = U * (n > 1 ? .036 : .043), max = Math.min(W * .8, n > 1 ? S * .95 : U * .62), t = this.clock - p.say.at, k = clamp(t * 6, 0, 1), e = 1 + 2.7 * (k - 1) ** 3 + 1.7 * (k - 1) ** 2; x.font = `700 ${z}px ${FONT}`; const lines = wrap(p.say.text, max, s => x.measureText(s).width || 0), w = Math.max(...lines.map(l => x.measureText(l).width)) + z * 1.4, h = lines.length * z * 1.25 + z * .9;
-    const tip = { x: p.seat.x, y: p.seat.y - S * (p.hat ? .4 : .34) }, X = clamp(tip.x, w / 2 + U * .02, W - w / 2 - U * .02), Y = Math.max(U * .3 + h / 2, tip.y - h / 2 - z * .5); x.save(); x.translate(tip.x, tip.y); x.scale(Math.max(.01, e), Math.max(.01, e)); x.translate(-tip.x, -tip.y); if (p.say.long - t < .25) x.globalAlpha = Math.max(0, (p.say.long - t) / .25);
-    x.beginPath(); x.roundRect(X - w / 2, Y - h / 2, w, h, z * .8); x.moveTo(tip.x - z * .5, Y + h / 2 - 1); x.lineTo(tip.x, Y + h / 2 + z * .8); x.lineTo(tip.x + z * .5, Y + h / 2 - 1); x.strokeStyle = INK; x.lineWidth = U * .012; x.stroke(); x.fillStyle = '#fff'; x.fill(); x.fillStyle = INK; x.textAlign = 'center'; x.textBaseline = 'middle'; lines.forEach((l, i) => x.fillText(l, X, Y + (i - (lines.length - 1) / 2) * z * 1.25)); x.restore();
+    const { U, W, H } = this, S = p.seat.s, n = this.mimic_.pals.length, wide = this.touch && W > H, copy = this.touch && !wide && this.mode.id === 'taklit'; if (copy) return;   // dik ekranda istek kartı balonun yerindedir
+    const z = U * (n > 1 ? .036 : .043), max = wide ? U * .5 : Math.min(W * .8, n > 1 ? S * .95 : U * .62), t = this.clock - p.say.at, k = clamp(t * 6, 0, 1), e = 1 + 2.7 * (k - 1) ** 3 + 1.7 * (k - 1) ** 2; x.font = `700 ${z}px ${FONT}`; const lines = wrap(p.say.text, max, s => x.measureText(s).width || 0), w = Math.max(...lines.map(l => x.measureText(l).width)) + z * 1.4, h = lines.length * z * 1.25 + z * .9;
+    // Yatay ekranda düğmelerle oynarken maskotun üstünde yer yoktur, balon soluna açılır.
+    const tip = wide ? { x: p.seat.x - S * .32, y: p.seat.y - S * .14 } : { x: p.seat.x, y: p.seat.y - S * (p.hat ? .4 : .34) }, X = wide ? Math.max(w / 2 + U * .02, tip.x - z * .8 - w / 2) : clamp(tip.x, w / 2 + U * .02, W - w / 2 - U * .02), Y = wide ? tip.y : Math.max(U * .3 + h / 2, tip.y - h / 2 - z * .5); x.save(); x.translate(tip.x, tip.y); x.scale(Math.max(.01, e), Math.max(.01, e)); x.translate(-tip.x, -tip.y); if (p.say.long - t < .25) x.globalAlpha = Math.max(0, (p.say.long - t) / .25);
+    x.beginPath(); x.roundRect(X - w / 2, Y - h / 2, w, h, z * .8); if (wide) { x.moveTo(X + w / 2 - 1, Y - z * .5); x.lineTo(X + w / 2 + z * .8, Y); x.lineTo(X + w / 2 - 1, Y + z * .5); } else { x.moveTo(tip.x - z * .5, Y + h / 2 - 1); x.lineTo(tip.x, Y + h / 2 + z * .8); x.lineTo(tip.x + z * .5, Y + h / 2 - 1); } x.strokeStyle = INK; x.lineWidth = U * .012; x.stroke(); x.fillStyle = '#fff'; x.fill(); x.fillStyle = INK; x.textAlign = 'center'; x.textBaseline = 'middle'; lines.forEach((l, i) => x.fillText(l, X, Y + (i - (lines.length - 1) / 2) * z * 1.25)); x.restore();
   },
 });
 // Japoncada sözcük arası boşluk yoktur, orada harf harf bölünür.
