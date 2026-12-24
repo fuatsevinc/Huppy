@@ -4,6 +4,7 @@
 export const SITE = {
   name: 'Huppio',
   url: 'https://huppio.com', // Sitenin tek resmi adresi: sonda / olmadan
+  googleVerification: 'ld-d3yxD5B20f_FKQl6kkij40kAkD5Z1ViISzbwATRs', // Google Search Console sahiplik kodu. Herkese açıktır, silinirse doğrulama düşer
   // Slogan ve açıklama her dilde ayrıdır: src/i18n/diller/
 };
 
