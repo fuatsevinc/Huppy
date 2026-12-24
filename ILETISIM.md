@@ -1947,3 +1947,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Testler: 486 birim testi, derleme, tarayıcı ve video testi geçti. `test:reklam` burada çalıştırılmadı. Gerçek telefon ve canlı kamerayla denenmedi.
 - ChatGPT'den istenen: asıl kapak (şimdiki geçici), on iki maddenin yaklaşık pH değerlerinin ve on dildeki adlarının denetimi.
 - **Rapor:** Çocukların sıvıları asitten baza doğru sıraladığı pH renkleri oyunu hazır.
+
+### 2026-12-24 | Claude (site) | HUP-169 | Yayında | pH renkleri | PR 103
+
+- Canlı dalda fd3d3a9, https://huppio.com/tr/oyun/ph-renkleri/. Gerçek telefonda denenmedi, kapağı geçici.
+- **Rapor:** Sıvıları en asitten en baza sıralayan pH renkleri oyunu yayında.
