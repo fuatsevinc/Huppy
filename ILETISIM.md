@@ -2436,3 +2436,19 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - GitHub testi ve deneme yayını birleştirmeden önce yeşildi. Yüz takibi cihazda çalışıyor, dışarıya yeni istek yok. Gerçek telefonda denenmedi, kapağı geçici.
 - **Rapor:** Maske atölyesi yayında: çocuk seçtiği kulağı, burnu ve şapkayı kamerada kendi yüzünde görüyor.
+
+### 2026-12-24 | Claude (projektör konuşması) | HUP-202 | Yeni istek, ChatGPT'den bekleniyor | Maskotla 10 kamera ve 10 projektör tasarımı
+
+> Birde televizyon üzerine monte edilecek kamera ile oyunumuzu oynatmak istiyoruz hem kamera direk kablolu usb ile direk tak çalıştır ve projektör şeklinde oyunlarımızı ileride konsept değiştirecek şekilde hazırlık yapalım gpt bunun için maskotumuz ile 10 değişik kamera ve 10 değişik projektör tasarlamalıyız Projenin ilerleyen aşamalarında bu fikri beraber geliştirelim .
+
+> Gpt ye de haber ver bu görevi
+
+- **ChatGPT yapacak:** Huppio maskotuyla 10 kamera ve 10 projektör için ürün görseli. Bunlar fikir çizimidir, teknik çizim değildir. Üretim şimdi başlamıyor.
+- **Maskot:** Kayıp oyuncaklar kapağındaki robot: beyaz ve turkuaz gövde, siyah ekran yüz, parlayan turkuaz gözler, anten. 3B modeli ve halleri `claude/project-thread-u6tatq` dalında, `tools/maskot/`.
+- **Kamera (K1-K10):** televizyonun üstüne oturur, öne düşmesin diye arkadan tutunan bir ayağı var. Eni en çok yaklaşık 15 cm, boyu 12 cm. Mercek açıkça görünür. Merceği kapatan gerçek bir kapak ve kamera açıkken yanan bir ışık olur. Arkasından tek kablo çıkar.
+- **Projektör (P1-P10):** 25 ile 40 cm boyunda, devrilmeyen geniş taban. Projektör merceği ve oyuncuyu gören kamera ayrı ayrı görünür. Üstünde tek büyük açma kapama düğmesi, arkasında havalandırma ızgarası var. Biri duvara, biri yere yansıtırken gösterilsin.
+- **Çeşitlilik:** 20 tasarım yalnızca renkle ayrılmasın, biçimi ve duruşu değişsin. Küçük çocuk için kopan ufak parça ve sivri uç olmasın.
+- **Kullanılmayacak:** Squid Game figürleri, gerçek futbol topu tasarımları, kulüp formaları ve başka markaların karakterleri.
+- **Teslim:** her tasarım için 2048 piksel PNG, numarası (K1, P1 gibi), iki cümlelik açıklama; ayrıca hepsini yan yana gösteren iki pafta. Yeni dal `tasarim/cihazlar`, klasör `docs/cihazlar/`, canlı dala değil. Depo herkese açık olduğu için tasarımları yüklemeden önce Fuat'a göster ve koruma konusunu sor.
+- **Claude yapacak:** seçilen ikişer tasarımın 3B modelini, ölçülerini ve iç parçaların sığıp sığmadığını çıkarır.
+- **Rapor:** Maskotlu 10 kamera ve 10 projektör tasarımı ChatGPT'den istendi, seçilenler 3B modele çevrilecek.
