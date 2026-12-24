@@ -38,6 +38,7 @@ import './puppet.js';
 import './route.js';
 import './cashier.js';
 import './treasure.js';
+import './tug.js';
 import './brick.js';
 import './sling.js';
 import './sketch.js';

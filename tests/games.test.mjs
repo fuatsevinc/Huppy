@@ -17,6 +17,7 @@ import { drawFront } from '../src/engine/hand.js';
 import { apart, newCount } from '../src/engine/count.js';
 import { jellyAt, makeThrow, path, RULES as BEAM, THROWS } from '../src/engine/beam.js';
 import { flow, wrong } from '../src/engine/circuit.js';
+import { RULES as TABLES, newCards, newTask } from '../src/engine/tug.js';
 import { RULES as SANDS, newClues, points, steps } from '../src/engine/treasure.js';
 import { RULES as TILLS, fewest as fewCoins } from '../src/engine/cashier.js';
 import { RULES as ROUTES, moves as routeMoves, newLevel, run as routeRun, solve as routeSolve } from '../src/engine/route.js';
@@ -1683,5 +1684,41 @@ test('koordinat hazinesi: kamerada geçmek kazmaz, durmak kazar; kaybolan el say
 test('koordinat hazinesi: ızgara ve ipucu ekrana sığar, noktalar seçilecek kadar aralıklı', () => {
   for (const mode in SANDS) for (const [W, H] of [[1280, 720], [1280, 640], [1280, 590], [960, 720], [640, 1280], [720, 1280], [720, 960]]) {
     const g = new Game('treasure', W, H, null, { touch: true, mode }), P = g.treasurePlace(), m = `${mode} ${W}x${H}`, C = P.clue; assert.ok(P.s > g.U * .08, `${m} ${P.s / g.U}`); assert.ok(P.x >= 0 && P.x + P.w <= W + .01 && P.y > H * .14 && P.y + P.h < H * .88, `${m} ${P.y / H} ${(P.y + P.h) / H}`); assert.ok(W > H ? P.x + P.w < C.x : C.y + C.h < P.y, m); assert.ok(C.x + C.w < W, m); for (const p of points(SANDS[mode])) { const c = g.treasureAt(p); assert.ok(c.x > P.x + P.s * .3 && c.x < P.x + P.w - P.s * .3 && c.y > P.y + P.s * .3 && c.y < P.y + P.h - P.s * .3, m); }
+  }
+});
+
+// --- Çarpım düellosu ---
+const tugger = (mode, W = 1280, H = 720) => { const g = new Game('tug', W, H, null, { touch: true, mode }), t = new Touch(), step = (n = 1) => { for (let i = 0; i < n && !g.over; i++) g.update(1 / 60, t.hands(g, 1 / 60)); }; g.wait = 0; step(2); return { g, t, step }; };
+const tapCard = (s, ok, side = 0) => { const c = s.g.tugSpots().find(c => c.side === side && (c.v === s.g.tug_.task.n) === ok); assert.ok(c); tap(s, c.x, c.y); s.step(1); };
+
+test('çarpım düellosu: kartlar farklı, tek doğru var, sayılar tablodan', () => {
+  for (const mode in TABLES) for (const T of TABLES[mode].tables) for (let i = 0, last; i < 200; i++) { const q = newTask(T, last); assert.equal(q.a * q.b, q.n); assert.ok(T.includes(q.a) || T.includes(q.b)); assert.ok(q.a >= 2 && q.b >= 2 && q.a <= 10 && q.b <= 10); if (last) assert.notEqual(q.n, last.n); for (const n of [3, 4]) { const c = newCards(q, n); assert.equal(c.length, n); assert.equal(new Set(c).size, n); assert.equal(c.filter(v => v === q.n).length, 1); assert.ok(c.every(v => v > 1)); } last = q; }
+});
+
+test('çarpım düellosu: hep önce bilen üç raundu alır', () => {
+  for (const mode of ['kolay', 'zor']) for (const [W, H] of [[1280, 720], [640, 1280], [720, 960]]) { const s = tugger(mode, W, H), { g } = s; let n = 0; while (!g.over && n++ < 900) { if (g.tug_.phase === 'ask') tapCard(s, true); else s.step(5); } assert.ok(g.over); assert.deepEqual(g.tug_.wins, [3, 0]); assert.equal(g.score, 42); }
+});
+
+test('çarpım düellosu: hiç oynanmazsa robot kazanır, oyun biter', () => {
+  const s = tugger('kolay'); s.step(60 * 260); assert.ok(s.g.over); assert.deepEqual(s.g.tug_.wins, [0, 3]); assert.equal(s.g.score, 0);
+});
+
+test('çarpım düellosu: yanlış kart bekletir, bilinemeyen soru geri gelir', () => {
+  const s = tugger('kolay'), { g } = s, Q = g.tug_, first = Q.task; Q.bot = 99; tapCard(s, false); assert.equal(Q.phase, 'ask'); assert.equal(g.tugSpots().length, 0); s.step(85); assert.equal(g.tugSpots().length, 3); tapCard(s, true); assert.equal(Q.p, 1); assert.equal(Q.again.length, 1); s.step(75); Q.bot = 99; tapCard(s, true); s.step(75); Q.bot = 99; if (Q.task !== first) { tapCard(s, true); s.step(75); } assert.equal(Q.task, first);
+});
+
+test('çarpım düellosu: iki kişide her kart kendi oyuncusunun, uzayan raunt biter', () => {
+  const s = tugger('iki'), { g } = s, Q = g.tug_; tapCard(s, false, 0); assert.ok(g.tugSpots().every(c => c.side === 1)); tapCard(s, true, 1); assert.equal(Q.p, -1); assert.deepEqual(Q.pts, [0, 1]); s.step(75); let k = 0, n = 0; while (Q.bout === 0 && n++ < 900) { if (Q.phase === 'ask') tapCard(s, true, k++ % 2); else s.step(5); } assert.ok(k >= 10 && k <= 14, k); while (!g.over && n++ < 2000) { if (g.tug_.phase === 'ask') tapCard(s, true, 1); else s.step(5); } assert.ok(g.over); assert.equal(Q.wins[0] + Q.wins[1], 3); assert.equal(g.score, Math.max(...Q.pts));
+  const z = tugger('iki'), i = z.g.tugSpots().findIndex(c => c.side === 1 && c.v === z.g.tug_.task.n); tapCard(z, false, 0); z.t.key(String(i + 1), true, z.g); z.step(1); assert.equal(z.g.tug_.won, 1);
+});
+
+test('çarpım düellosu: kamerada geçmek seçmez, durmak seçer; kaybolan el sayılmaz', () => {
+  const g = new Game('tug', 1280, 720, null, { mode: 'kolay' }), h = { hs: 90, l: [] }, pose = p => { h.l = Array.from({ length: 21 }, () => ({ x: p.x, y: p.y })); }, go = n => { for (let i = 0; i < n; i++) { if (g.tug_) g.tug_.bot = 99; g.update(1 / 60, [h]); } }; pose({ x: 20, y: 700 }); g.wait = 0; go(8); const Q = g.tug_, right = g.tugSpots().find(c => c.v === Q.task.n);
+  for (const c of g.tugSpots()) { pose(c); go(9); } assert.deepEqual(Q.out, []); assert.equal(Q.phase, 'ask'); pose({ x: 20, y: 700 }); go(40); h.lost = true; pose(right); go(60); assert.equal(Q.phase, 'ask'); h.lost = false; go(30); assert.equal(Q.phase, 'show'); assert.equal(Q.p, 1); assert.equal(g.turned(390, 844).tug_, Q);
+});
+
+test('çarpım düellosu: soru, halat ve kartlar ekrana sığar, birbirine binmez', () => {
+  for (const mode in TABLES) for (const [W, H] of [[1280, 720], [1280, 640], [1280, 590], [960, 720], [640, 1280], [720, 1280], [720, 960]]) {
+    const g = new Game('tug', W, H, null, { touch: true, mode }), { ask: a, rope: r, cards: C } = g.tugPlace(), m = `${mode} ${W}x${H}`; assert.ok(a.y - a.h / 2 >= (W > H ? 0 : g.U * .3) && a.y + a.h / 2 < r.y - r.z * .42, `${m} soru`); assert.ok(W < H || a.x + a.w / 2 < W * .63, m); assert.ok(r.z > g.U * .16, `${m} ${r.z / g.U}`); for (const c of C) { assert.ok(c.h > g.U * .09 && c.w > g.U * .13, `${m} ${c.w / g.U} ${c.h / g.U}`); assert.ok(c.x - c.w / 2 > 0 && c.x + c.w / 2 < W && c.y - c.h / 2 > r.y + r.z * .5 && c.y + c.h / 2 < H * .89, `${m} kart`); } C.forEach((c, i) => C.forEach((d, j) => { if (j > i) assert.ok(Math.abs(c.x - d.x) >= c.w || Math.abs(c.y - d.y) >= c.h, m); }));
   }
 });

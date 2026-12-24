@@ -91,6 +91,7 @@ export default {
       route: 'Tocca le frecce per preparare il percorso, poi il pulsante verde per mandare il robot alla stella',
       cashier: 'Tocca le monete per mettere la somma sul vassoio, poi consegnala con il pulsante verde',
       treasure: 'Tocca il punto dell’indizio: il primo numero va a sinistra o a destra, il secondo in alto o in basso',
+      tug: 'Tocca la carta con il risultato prima del tuo avversario',
       simon: 'Tocca i colori nello stesso ordine',
       rps: 'Tocca sasso, carta o forbici',
       beat: 'Tocca l’anello quando arriva la pallina',
@@ -128,6 +129,7 @@ export default {
     compass: ['N', 'E', 'S', 'O'],
     alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
     versions: {
+      tug: { kolay: 'Tabelline facili: da 7 anni', zor: 'Tabelline difficili: da 9 anni', iki: 'Due giocatori' },
       treasure: { kolay: 'Isola di sabbia: da 8 anni', zor: 'Quattro quadranti: da 11 anni', iki: 'Due giocatori: tesoro nascosto' },
       cashier: { kolay: 'Soldi giusti: da 6 anni', zor: 'Dare il resto: da 8 anni', iki: 'Due giocatori' },
       route: { kolay: 'Quattro direzioni: da 6 anni', zor: 'Svolte: da 8 anni', iki: 'Due giocatori' },
@@ -515,6 +517,12 @@ export default {
       about: 'Sotto la sabbia ci sono dei tesori e il robot ti dice dove con due numeri. Il numero rosso indica di quanto andare a sinistra o a destra, quello blu di quanto salire o scendere. Trova il punto sulla griglia e scava. Per gli ultimi tesori devi anche seguire le frecce a partire dal punto.',
       steps: ['Scegli la versione: isola di sabbia, quattro quadranti con numeri negativi o due giocatori.', 'Guarda l’indizio. Prima spostati di lato secondo il numero rosso, poi sali o scendi secondo quello blu.', 'Tieni il dito per un momento sul punto e lì si scava. Senza fotocamera basta toccare.', 'Se nell’indizio ci sono anche delle frecce, trova prima il punto, poi avanza dei passi indicati e scava lì.'],
       tips: ['Se scavi nel posto sbagliato, compaiono i suoi numeri. Confrontali con l’indizio.', 'L’ordine conta: (3, 1) e (1, 3) non sono lo stesso posto.', 'In due il tesoro è nascosto. Il numero dove hai scavato dice a quanti passi si trova.', 'Un tesoro trovato al primo tentativo vale tre punti.'],
+    },
+    tug: {
+      name: 'Duello di tabelline', how: 'Rispondi per primo e tira la corda verso di te',
+      about: 'È un tiro alla fune, ma la forza sta nella testa. Se trovi il risultato della moltiplicazione prima dell’avversario, la corda si sposta verso di te. Chi la tira di quattro passi vince il round e l’altro finisce nel fango. Gioca contro il robot o contro un amico.',
+      steps: ['Scegli la versione: tabelline facili, tabelline difficili o due giocatori.', 'Guarda la moltiplicazione in alto e calcola il risultato.', 'Tieni il dito per un momento sulla carta giusta. Senza fotocamera basta toccare.', 'Si giocano tre round. In due, le carte a sinistra sono di uno e quelle a destra dell’altro.'],
+      tips: ['Una carta sbagliata ti fa aspettare un momento, quindi non avere fretta.', 'Una moltiplicazione che non sapevi torna poco dopo.', 'Anche il robot a volte sbaglia: allora sopra di lui compare un punto interrogativo.', 'In due potete usare anche la tastiera: 1, 2, 3 a sinistra e 4, 5, 6 a destra.'],
     },
     simon: {
       name: 'Memoria dei colori', how: 'Ripeti i colori nello stesso ordine',

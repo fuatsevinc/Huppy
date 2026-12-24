@@ -91,6 +91,7 @@ export default {
       route: 'Chạm vào các mũi tên để xếp đường đi, rồi nhấn nút xanh lá để robot đi đến ngôi sao',
       cashier: 'Chạm vào các đồng tiền để đặt đủ số tiền lên khay, rồi nhấn nút xanh lá để đưa cho khách',
       treasure: 'Chạm vào điểm trong gợi ý: số đầu là sang trái hoặc phải, số sau là lên hoặc xuống',
+      tug: 'Chạm vào thẻ có kết quả trước đối thủ',
       simon: 'Chạm vào các màu theo đúng thứ tự',
       rps: 'Chạm vào búa, bao hoặc kéo',
       beat: 'Chạm vào vòng tròn khi bóng rơi tới',
@@ -128,6 +129,7 @@ export default {
     compass: ['B', 'Đ', 'N', 'T'],
     alphabet: 'AĂÂBCDĐEÊGHIKLMNOÔƠPQRSTUƯVXY',
     versions: {
+      tug: { kolay: 'Bảng nhân dễ: từ 7 tuổi', zor: 'Bảng nhân khó: từ 9 tuổi', iki: 'Hai người' },
       treasure: { kolay: 'Đảo cát: từ 8 tuổi', zor: 'Bốn góc phần tư: từ 11 tuổi', iki: 'Hai người: kho báu ẩn' },
       cashier: { kolay: 'Đúng số tiền: từ 6 tuổi', zor: 'Trả tiền thừa: từ 8 tuổi', iki: 'Hai người' },
       route: { kolay: 'Bốn hướng: từ 6 tuổi', zor: 'Rẽ hướng: từ 8 tuổi', iki: 'Hai người' },
@@ -515,6 +517,12 @@ export default {
       about: 'Dưới lớp cát có kho báu và robot cho bạn biết vị trí bằng hai con số. Số màu đỏ cho biết đi sang trái hay phải bao nhiêu bước, số màu xanh cho biết đi lên hay xuống bao nhiêu bước. Hãy tìm điểm trên lưới và đào. Với những kho báu cuối, bạn còn phải đi theo mũi tên từ điểm đó.',
       steps: ['Chọn kiểu chơi: đảo cát, bốn góc phần tư có số âm hoặc hai người.', 'Xem gợi ý. Trước tiên đi ngang theo số màu đỏ, sau đó đi lên hoặc xuống theo số màu xanh.', 'Giữ ngón tay trên điểm đó một chút để đào. Khi không dùng camera, chỉ cần chạm.', 'Nếu gợi ý có thêm mũi tên, hãy tìm điểm trước, rồi đi đúng số bước theo mũi tên và đào ở đó.'],
       tips: ['Nếu đào sai chỗ, bạn sẽ thấy hai con số của chỗ đó. Hãy so sánh với gợi ý.', 'Thứ tự rất quan trọng: (3, 1) và (1, 3) không phải là cùng một chỗ.', 'Khi chơi hai người, kho báu được giấu kín. Con số ở chỗ bạn đào cho biết còn cách kho báu bao nhiêu bước.', 'Kho báu tìm được ngay lần đầu được ba điểm.'],
+    },
+    tug: {
+      name: 'Kéo co bảng nhân', how: 'Trả lời trước để kéo dây về phía mình',
+      about: 'Đây là trò kéo co, nhưng sức mạnh nằm ở cái đầu. Tìm ra kết quả phép nhân trước đối thủ thì sợi dây sẽ dịch về phía bạn. Ai kéo được bốn bước sẽ thắng hiệp đó, còn bên kia ngã xuống bùn. Hãy chơi với robot hoặc với một người bạn.',
+      steps: ['Chọn kiểu chơi: bảng nhân dễ, bảng nhân khó hoặc hai người.', 'Nhìn phép nhân ở phía trên và tìm kết quả.', 'Giữ ngón tay trên thẻ đúng một chút. Khi không dùng camera, chỉ cần chạm.', 'Trò chơi có ba hiệp. Khi chơi hai người, các thẻ bên trái là của một người, bên phải là của người kia.'],
+      tips: ['Chạm nhầm thẻ thì bạn phải chờ một chút, vì vậy đừng vội.', 'Phép nhân bạn chưa trả lời được sẽ quay lại sau đó.', 'Robot đôi khi cũng nhầm, lúc đó có dấu hỏi hiện trên đầu nó.', 'Hai người cũng có thể dùng bàn phím: bên trái là 1, 2, 3, bên phải là 4, 5, 6.'],
     },
     simon: {
       name: 'Nhớ màu sắc', how: 'Lặp lại các màu theo đúng thứ tự',

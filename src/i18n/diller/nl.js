@@ -91,6 +91,7 @@ export default {
       route: 'Tik op de pijlen om de route te leggen en druk dan op de groene knop: de robot loopt naar de ster',
       cashier: 'Tik op de munten om het bedrag op het bakje te leggen en geef het met de groene knop',
       treasure: 'Tik op het punt uit de aanwijzing: het eerste getal gaat naar links of rechts, het tweede omhoog of omlaag',
+      tug: 'Tik eerder dan je tegenstander op de kaart met het antwoord',
       simon: 'Tik de kleuren in dezelfde volgorde aan',
       rps: 'Tik op steen, papier of schaar',
       beat: 'Tik op de ring als de bal er is',
@@ -128,6 +129,7 @@ export default {
     compass: ['N', 'O', 'Z', 'W'],
     alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
     versions: {
+      tug: { kolay: 'Makkelijke tafels: vanaf 7', zor: 'Moeilijke tafels: vanaf 9', iki: 'Met z’n tweeën' },
       treasure: { kolay: 'Zandeiland: vanaf 8', zor: 'Vier kwadranten: vanaf 11', iki: 'Met z’n tweeën: verborgen schat' },
       cashier: { kolay: 'Gepast betalen: vanaf 6', zor: 'Wisselgeld: vanaf 8', iki: 'Met z’n tweeën' },
       route: { kolay: 'Vier richtingen: vanaf 6', zor: 'Draaien: vanaf 8', iki: 'Met z’n tweeën' },
@@ -515,6 +517,12 @@ export default {
       about: 'Onder het zand liggen schatten en de robot vertelt met twee getallen waar. Het rode getal zegt hoe ver je naar links of rechts gaat, het blauwe hoe ver omhoog of omlaag. Zoek het punt in het rooster en graaf. Bij de laatste schatten volg je vanaf het punt ook nog pijlen.',
       steps: ['Kies de versie: zandeiland, vier kwadranten met negatieve getallen of met z’n tweeën.', 'Kijk naar de aanwijzing. Ga eerst opzij met het rode getal en dan omhoog of omlaag met het blauwe.', 'Houd je vinger even boven het punt, dan wordt daar gegraven. Zonder camera is tikken genoeg.', 'Staan er ook pijlen bij, zoek dan eerst het punt, zet het aantal stappen en graaf daar.'],
       tips: ['Graaf je op de verkeerde plek, dan zie je de getallen van die plek. Vergelijk ze met de aanwijzing.', 'De volgorde telt: (3, 1) en (1, 3) zijn niet dezelfde plek.', 'Met z’n tweeën is de schat verborgen. Het getal op de plek waar je groef, zegt hoeveel stappen het nog is.', 'Een schat die je meteen vindt, levert drie punten op.'],
+    },
+    tug: {
+      name: 'Tafelduel', how: 'Weet het als eerste en trek het touw naar je toe',
+      about: 'Dit is touwtrekken, maar de kracht zit in je hoofd. Vind je het antwoord op de keersom eerder dan je tegenstander, dan komt het touw jouw kant op. Wie het vier stappen trekt, wint de ronde en de ander valt in de modder. Speel tegen de robot of tegen een vriend.',
+      steps: ['Kies de versie: makkelijke tafels, moeilijke tafels of met z’n tweeën.', 'Kijk naar de keersom bovenaan en reken het antwoord uit.', 'Houd je vinger even boven de goede kaart. Zonder camera is tikken genoeg.', 'Er zijn drie rondes. Met z’n tweeën zijn de kaarten links van de een en die rechts van de ander.'],
+      tips: ['Na een verkeerde kaart moet je even wachten, dus haast je niet.', 'Een som die je niet wist, komt iets later terug.', 'De robot vergist zich ook weleens, dan staat er een vraagteken boven hem.', 'Met z’n tweeën kan het ook op het toetsenbord: links 1, 2, 3 en rechts 4, 5, 6.'],
     },
     simon: {
       name: 'Kleuren onthouden', how: 'Herhaal de kleuren in dezelfde volgorde',

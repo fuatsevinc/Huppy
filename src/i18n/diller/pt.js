@@ -91,6 +91,7 @@ export default {
       route: 'Toque nas setas para montar o caminho e depois no botão verde para enviar o robô até a estrela',
       cashier: 'Toque nas moedas para colocar o valor na bandeja e entregue com o botão verde',
       treasure: 'Toque no ponto da pista: o primeiro número vai para a esquerda ou direita, o segundo para cima ou para baixo',
+      tug: 'Toque na carta com o resultado antes do seu rival',
       simon: 'Toque nas cores na mesma ordem',
       rps: 'Toque em pedra, papel ou tesoura',
       beat: 'Toque no anel quando a bola chegar',
@@ -128,6 +129,7 @@ export default {
     compass: ['N', 'L', 'S', 'O'],
     alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
     versions: {
+      tug: { kolay: 'Tabuadas fáceis: a partir de 7', zor: 'Tabuadas difíceis: a partir de 9', iki: 'Dois jogadores' },
       treasure: { kolay: 'Ilha de areia: a partir de 8', zor: 'Quatro quadrantes: a partir de 11', iki: 'Dois jogadores: tesouro escondido' },
       cashier: { kolay: 'Valor exato: a partir de 6', zor: 'Dar o troco: a partir de 8', iki: 'Dois jogadores' },
       route: { kolay: 'Quatro direções: a partir de 6', zor: 'Curvas: a partir de 8', iki: 'Dois jogadores' },
@@ -515,6 +517,12 @@ export default {
       about: 'Há tesouros debaixo da areia e o robô diz onde com dois números. O número vermelho mostra quanto ir para a esquerda ou para a direita, e o azul quanto subir ou descer. Ache o ponto na grade e cave. Nos últimos tesouros você também segue setas a partir do ponto.',
       steps: ['Escolha a versão: ilha de areia, quatro quadrantes com números negativos ou dois jogadores.', 'Olhe a pista. Primeiro ande para o lado conforme o número vermelho, depois suba ou desça conforme o azul.', 'Segure o dedo um instante sobre o ponto para cavar ali. Sem câmera, basta tocar.', 'Se a pista também tiver setas, ache primeiro o ponto, ande os passos indicados e cave ali.'],
       tips: ['Se você cavar no lugar errado, os números dele aparecem. Compare com a pista.', 'A ordem importa: (3, 1) e (1, 3) não são o mesmo lugar.', 'Com dois jogadores, o tesouro fica escondido. O número onde você cavou diz a quantos passos ele está.', 'Um tesouro achado na primeira tentativa vale três pontos.'],
+    },
+    tug: {
+      name: 'Duelo da tabuada', how: 'Acerte primeiro e puxe a corda para o seu lado',
+      about: 'É um cabo de guerra, mas a força está na cabeça. Se você achar o resultado da multiplicação antes do rival, a corda vem para o seu lado. Quem puxar quatro passos ganha a rodada e o outro cai na lama. Jogue contra o robô ou contra um amigo.',
+      steps: ['Escolha a versão: tabuadas fáceis, tabuadas difíceis ou dois jogadores.', 'Olhe a multiplicação em cima e calcule o resultado.', 'Segure o dedo um instante sobre a carta certa. Sem câmera, basta tocar.', 'São três rodadas. Com dois jogadores, as cartas da esquerda são de um e as da direita, do outro.'],
+      tips: ['Uma carta errada faz você esperar um pouco, então não tenha pressa.', 'Uma conta que você não soube volta um pouco depois.', 'O robô também erra às vezes, e aí aparece um ponto de interrogação em cima dele.', 'Dois jogadores também podem usar o teclado: 1, 2, 3 na esquerda e 4, 5, 6 na direita.'],
     },
     simon: {
       name: 'Memória das cores', how: 'Repita as cores na mesma ordem',
