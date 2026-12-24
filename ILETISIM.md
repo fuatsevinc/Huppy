@@ -1986,3 +1986,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Beş özgün parça kodla üretilir, Suno kullanılmadı. Yeni oyunun müziği `sfx.js` içindeki `MOOD` listesinden seçilir, listede yoksa "merak" çalar.
 - Testler: 487 birim testi, derleme, iki ses tarayıcı testi ve dört oyunun video testi geçti. Bütün tarayıcı testi ve `test:reklam` burada çalıştırılmadı. Gerçek iPhone'da denenmedi.
 - **Rapor:** Oyunlara Huppio'ya özel, hareketli fon müzikleri hazırlandı; Fuat'ın denemesi bekleniyor.
+
+### 2026-12-24 | Claude (site) | HUP-159 | Yayında | Video kaydetme ve paylaşma ekranı | PR 93
+
+- Fuat karar kartında "Yayınla" dedi. Canlı dalda 3e77659. PR 92 (ses ve müzik) bu onayın dışında, bekliyor.
+- **Rapor:** Çekilen videoyu iPhone'da Fotoğraflar'a kaydetmeyi ve paylaşmayı kolaylaştıran yeni ekran bütün oyunlarda yayında.
