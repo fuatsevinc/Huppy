@@ -94,6 +94,7 @@ export default {
       tug: 'Tocca la carta con il risultato prima del tuo avversario',
       prism: 'Tocca gli specchi per girarli e guida la luce fino al cristallo',
       gears: 'Tocca i fori per mettere gli ingranaggi e fai girare la ruota dorata nel verso della freccia',
+      atom: 'Tocca le palline per aggiungere particelle e costruisci l’atomo della carta',
       simon: 'Tocca i colori nello stesso ordine',
       rps: 'Tocca sasso, carta o forbici',
       beat: 'Tocca l’anello quando arriva la pallina',
@@ -123,7 +124,7 @@ export default {
     xrayParts: ['Pollice', 'Indice', 'Medio', 'Anulare', 'Mignolo', 'Polso', 'Palmo'], xrayOnly: 'Nella finestra si veda solo questo: {part}', xrayHa: 'Ah ah ah!', xrayNote: 'È un disegno, non una vera radiografia',
     xrayTasks: { el: 'Metti una mano intera nella finestra', kafa: 'Metti una testa nella finestra', gozler: 'Solo gli occhi nella finestra, la bocca fuori', disler: 'Solo i denti nella finestra, gli occhi fuori', agiz: 'Spalanca la bocca dentro la finestra', elkafa: 'Una testa e una mano nella stessa finestra', kafalar: 'Due teste in una sola finestra', gulus: 'Spalancate tutti la bocca in una finestra' },
     xrayFacts: ['La tua mano ha 27 ossa.', 'Il pollice ha 2 ossa, ogni altro dito ne ha 3.', 'Il tuo polso ha 8 piccole ossa.', 'Il tuo palmo ha 5 ossa lunghe.', 'Più della metà delle tue ossa è nelle mani e nei piedi.', 'I neonati hanno più ossa degli adulti. Alcune si uniscono crescendo.', 'Il tuo osso più piccolo è dentro l’orecchio.'],
-    minutes: '{n} min', molecules: ['Idrogeno', 'Ossigeno', 'Azoto', 'Acqua', 'Anidride carbonica', 'Ammoniaca', 'Metano', 'Perossido di idrogeno', 'Acetilene', 'Etilene', 'Etano', 'Urea', 'Acido carbonico', 'Acido acetico', 'Propano'], floats: 'Galleggia', sinks: 'Affonda', goal: 'Gol!', hit: 'Colpito!', jump: 'Salta', duck: 'Abbassati', goRight: 'A destra', goLeft: 'A sinistra', punch: 'Pugno', kick: 'Calcio',
+    minutes: '{n} min', elements: ['Idrogeno', 'Elio', 'Litio', 'Berillio', 'Boro', 'Carbonio', 'Azoto', 'Ossigeno', 'Fluoro', 'Neon', 'Sodio', 'Magnesio'], particles: ['protone', 'neutrone', 'elettrone'], molecules: ['Idrogeno', 'Ossigeno', 'Azoto', 'Acqua', 'Anidride carbonica', 'Ammoniaca', 'Metano', 'Perossido di idrogeno', 'Acetilene', 'Etilene', 'Etano', 'Urea', 'Acido carbonico', 'Acido acetico', 'Propano'], floats: 'Galleggia', sinks: 'Affonda', goal: 'Gol!', hit: 'Colpito!', jump: 'Salta', duck: 'Abbassati', goRight: 'A destra', goLeft: 'A sinistra', punch: 'Pugno', kick: 'Calcio',
     bins: { paper: 'Carta', plastic: 'Plastica', metal: 'Metallo', pack: 'Imballaggi', mix: 'Carta e imballaggi', glass: 'Vetro', bio: 'Organico', rest: 'Altro' },
     pullCorner: 'Afferra l’angolo rosso e tira per trovare l’area giusta', withAdult: 'Gioca con un adulto', makeArea: 'Forma un’area di {n} quadrati', area: 'Area {n}', edge: 'Perimetro {n}', sameEdge: 'Stesso perimetro, area diversa!',
     modes: 'Come vuoi giocare?', version: 'Versione: {name}', film: 'Gioca e filma', filmEnd: 'Termina e condividi', bothHands: 'Mostra le due mani per tenere lo strumento', otherHand: 'Mostra anche l’altra mano', tuneDone: 'Bravo, puoi suonarla di nuovo', perfect: 'Perfetto', good: 'Bene',
@@ -131,6 +132,7 @@ export default {
     compass: ['N', 'E', 'S', 'O'],
     alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
     versions: {
+      atom: { kolay: 'Numeri visibili: da 11 anni', zor: 'Leggi la carta: da 13 anni', iyon: 'Ioni: da 14 anni' },
       gears: { kolay: 'Una ruota: da 7 anni', zor: 'Due ruote: da 10 anni', iki: 'Insieme: 2 giocatori' },
       prism: { kolay: 'Una luce: da 7 anni', zor: 'Luce divisa: da 10 anni', iki: 'Due luci: insieme' },
       tug: { kolay: 'Tabelline facili: da 7 anni', zor: 'Tabelline difficili: da 9 anni', iki: 'Due giocatori' },
@@ -539,6 +541,12 @@ export default {
       about: 'Il motore arancione gira, ma la ruota dorata aspetta. Metti degli ingranaggi in mezzo per portarle il movimento. Due ingranaggi che si toccano girano in versi opposti, quindi conta quanti ne usi. Quando la ruota dorata gira nel verso della freccia, la macchina funziona.',
       steps: ['Scegli la versione: una ruota, due ruote o una macchina da costruire insieme.', 'Guarda il motore arancione e la freccia sulla ruota dorata.', 'Tieni il dito per un momento su un foro vuoto per mettere un ingranaggio. Tienilo su un ingranaggio per toglierlo. Senza fotocamera basta toccare.', 'Quando la ruota dorata diventa verde, la macchina è pronta. Le macchine sono otto.'],
       tips: ['Se la ruota dorata è rossa, gira al contrario. Prova ad allungare il percorso di un ingranaggio.', 'Se tre ingranaggi si toccano tutti tra loro, la macchina si blocca. Togline uno.', 'Meno ingranaggi usi, più stelle ti restano.', 'Se sei bloccato, aspetta un po’: il punto giusto comincia a brillare.'],
+    },
+    atom: {
+      name: 'Costruisci un atomo', how: 'Aggiungi protoni, neutroni ed elettroni e costruisci l’atomo',
+      about: 'Tutto è fatto di atomi. Aggiungi protoni, neutroni ed elettroni per costruire l’atomo della carta. Protoni e neutroni vanno nel nucleo, gli elettroni si dispongono nei gusci intorno. Quando cambia il numero di protoni, cambia anche l’elemento.',
+      steps: ['Scegli la versione: facile con i numeri visibili, con la carta da leggere oppure gli ioni.', 'Guarda la carta: il numero in alto a destra indica i protoni, quello in alto a sinistra protoni e neutroni insieme.', 'Tieni il dito su una pallina e le particelle si aggiungono una dopo l’altra. Il tasto meno ne toglie una. Senza fotocamera basta toccare.', 'Quando i tre numeri sono giusti, l’atomo è completo. Gli atomi sono sei.'],
+      tips: ['Per trovare i neutroni, sottrai il numero a destra da quello a sinistra.', 'Un atomo senza carica ha tanti elettroni quanti protoni.', 'In uno ione il segno più indica elettroni mancanti, il segno meno elettroni in più.', 'Il primo guscio contiene due elettroni, il secondo otto. Se non togli nulla ti restano tre stelle.'],
     },
     simon: {
       name: 'Memoria dei colori', how: 'Ripeti i colori nello stesso ordine',

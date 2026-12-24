@@ -39,6 +39,7 @@ import '../engine/treasure.js';
 import '../engine/tug.js';
 import '../engine/prism.js';
 import '../engine/gears.js';
+import '../engine/atom.js';
 import '../engine/brick.js';
 import '../engine/sling.js';
 import '../engine/sketch.js';
@@ -89,6 +90,7 @@ const CONTENT = {
   row: { slug: 'uclu-sira', category: 'zihin', color: '#c2410c' },
   hockey: { slug: 'hava-hokeyi', category: 'hizli', color: '#0b5fa5' },
   color: { slug: 'boyama-kitabi', category: 'zihin', color: '#b4236f' },
+  atom: { slug: 'atom-kur', category: 'zihin', color: '#4b35b8' },
   gears: { slug: 'disli-carklar', category: 'zihin', color: '#0f8a7a' },
   prism: { slug: 'isik-ve-ayna', category: 'zihin', color: '#4a38a8' },
   tug: { slug: 'carpim-duellosu', category: 'zihin', color: '#3aa84a' },

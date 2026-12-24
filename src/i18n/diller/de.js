@@ -94,6 +94,7 @@ export default {
       tug: 'Tippe vor deinem Gegner auf die Karte mit dem Ergebnis',
       prism: 'Tippe auf die Spiegel, dreh sie und lenk das Licht zum Kristall',
       gears: 'Tippe auf die Löcher, setz Zahnräder ein und dreh das goldene Rad in Pfeilrichtung',
+      atom: 'Tippe auf die Kugeln, füge Teilchen hinzu und bau das Atom auf der Karte',
       simon: 'Tippe die Farben in derselben Reihenfolge an',
       rps: 'Tippe auf Stein, Papier oder Schere',
       beat: 'Tippe auf den Ring, wenn die Kugel ankommt',
@@ -123,7 +124,7 @@ export default {
     xrayParts: ['Daumen', 'Zeigefinger', 'Mittelfinger', 'Ringfinger', 'Kleiner Finger', 'Handgelenk', 'Handfläche'], xrayOnly: 'Nur das soll im Fenster sein: {part}', xrayHa: 'Ha ha ha!', xrayNote: 'Das ist eine Zeichnung, kein echtes Röntgenbild',
     xrayTasks: { el: 'Bring eine ganze Hand ins Fenster', kafa: 'Bring einen Kopf ins Fenster', gozler: 'Nur die Augen ins Fenster, der Mund bleibt draußen', disler: 'Nur die Zähne ins Fenster, die Augen bleiben draußen', agiz: 'Mach im Fenster den Mund ganz weit auf', elkafa: 'Ein Kopf und eine Hand in dasselbe Fenster', kafalar: 'Zwei Köpfe in ein Fenster', gulus: 'Alle machen im Fenster den Mund weit auf' },
     xrayFacts: ['Deine Hand hat 27 Knochen.', 'Dein Daumen hat 2 Knochen, jeder andere Finger hat 3.', 'In deinem Handgelenk sind 8 kleine Knochen.', 'In deiner Handfläche sind 5 lange Knochen.', 'Mehr als die Hälfte deiner Knochen sind in Händen und Füßen.', 'Babys haben mehr Knochen als Erwachsene. Beim Wachsen verbinden sich manche.', 'Dein kleinster Knochen ist im Ohr.'],
-    minutes: '{n} Min.', molecules: ['Wasserstoff', 'Sauerstoff', 'Stickstoff', 'Wasser', 'Kohlenstoffdioxid', 'Ammoniak', 'Methan', 'Wasserstoffperoxid', 'Ethin (Acetylen)', 'Ethen', 'Ethan', 'Harnstoff', 'Kohlensäure', 'Essigsäure', 'Propan'], floats: 'Schwimmt', sinks: 'Sinkt', goal: 'Tor!', hit: 'Getroffen!', jump: 'Spring', duck: 'Duck dich', goRight: 'Nach rechts', goLeft: 'Nach links', punch: 'Schlag', kick: 'Tritt',
+    minutes: '{n} Min.', elements: ['Wasserstoff', 'Helium', 'Lithium', 'Beryllium', 'Bor', 'Kohlenstoff', 'Stickstoff', 'Sauerstoff', 'Fluor', 'Neon', 'Natrium', 'Magnesium'], particles: ['Proton', 'Neutron', 'Elektron'], molecules: ['Wasserstoff', 'Sauerstoff', 'Stickstoff', 'Wasser', 'Kohlenstoffdioxid', 'Ammoniak', 'Methan', 'Wasserstoffperoxid', 'Ethin (Acetylen)', 'Ethen', 'Ethan', 'Harnstoff', 'Kohlensäure', 'Essigsäure', 'Propan'], floats: 'Schwimmt', sinks: 'Sinkt', goal: 'Tor!', hit: 'Getroffen!', jump: 'Spring', duck: 'Duck dich', goRight: 'Nach rechts', goLeft: 'Nach links', punch: 'Schlag', kick: 'Tritt',
     bins: { paper: 'Papier', plastic: 'Plastik', metal: 'Metall', pack: 'Verpackung', mix: 'Papier und Verpackung', glass: 'Glas', bio: 'Bio', rest: 'Restmüll' },
     pullCorner: 'Greif die rote Ecke und zieh, bis die Fläche stimmt', withAdult: 'Spiel mit einem Erwachsenen', makeArea: 'Mach die Fläche {n} Quadrate groß', area: 'Fläche {n}', edge: 'Umfang {n}', sameEdge: 'Gleicher Umfang, andere Fläche!',
     modes: 'Wie spielen wir?', version: 'Version: {name}', film: 'Spielen und filmen', filmEnd: 'Video beenden und teilen', bothHands: 'Zeig beide Hände und nimm das Instrument', otherHand: 'Zeig auch die andere Hand', tuneDone: 'Bravo, gern noch mal von vorn', perfect: 'Perfekt', good: 'Gut',
@@ -131,6 +132,7 @@ export default {
     compass: ['N', 'O', 'S', 'W'],
     alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZÄÖÜ',
     versions: {
+      atom: { kolay: 'Zahlen sichtbar: ab 11 Jahren', zor: 'Karte lesen: ab 13 Jahren', iyon: 'Ionen: ab 14 Jahren' },
       gears: { kolay: 'Ein Rad: ab 7 Jahren', zor: 'Zwei Räder: ab 10 Jahren', iki: 'Gemeinsam: 2 Spieler' },
       prism: { kolay: 'Ein Licht: ab 7 Jahren', zor: 'Geteiltes Licht: ab 10 Jahren', iki: 'Zwei Lichter: gemeinsam' },
       tug: { kolay: 'Leichte Reihen: ab 7 Jahren', zor: 'Schwere Reihen: ab 9 Jahren', iki: 'Zu zweit' },
@@ -539,6 +541,12 @@ export default {
       about: 'Der orange Motor dreht sich, aber das goldene Rad wartet noch. Setz Zahnräder dazwischen, damit die Drehung dort ankommt. Zwei Zahnräder, die sich berühren, drehen sich entgegengesetzt, deshalb kommt es auf die Anzahl an. Dreht sich das goldene Rad in Pfeilrichtung, läuft die Maschine.',
       steps: ['Wähle die Variante: ein Rad, zwei Räder oder eine Maschine, die ihr gemeinsam baut.', 'Schau dir den orangen Motor und den Pfeil auf dem goldenen Rad an.', 'Halte den Finger kurz über ein leeres Loch, dann sitzt dort ein Zahnrad. Über einem Zahnrad nimmst du es wieder heraus. Ohne Kamera genügt ein Tippen.', 'Wird das goldene Rad grün, ist die Maschine fertig. Es gibt acht Maschinen.'],
       tips: ['Ist das goldene Rad rot, dreht es sich falsch herum. Mach den Weg um ein Zahnrad länger.', 'Berühren sich drei Zahnräder gegenseitig, klemmt die Maschine. Nimm eines heraus.', 'Je weniger Zahnräder du brauchst, desto mehr Sterne behältst du.', 'Kommst du nicht weiter, warte kurz: Die richtige Stelle beginnt zu leuchten.'],
+    },
+    atom: {
+      name: 'Atom bauen', how: 'Füge Protonen, Neutronen und Elektronen hinzu und bau das Atom',
+      about: 'Alles besteht aus Atomen. Füge Protonen, Neutronen und Elektronen hinzu, um das Atom auf der Karte zu bauen. Protonen und Neutronen kommen in den Kern, die Elektronen ordnen sich in den Schalen darum an. Ändert sich die Zahl der Protonen, ändert sich auch das Element.',
+      steps: ['Wähle die Variante: leicht mit sichtbaren Zahlen, mit Karte zum Ablesen oder Ionen.', 'Schau auf die Karte: Die Zahl rechts oben ist die Zahl der Protonen, die Zahl links oben zählt Protonen und Neutronen zusammen.', 'Halte den Finger über eine Kugel, dann kommen nach und nach Teilchen dazu. Das Minus nimmt eins zurück. Ohne Kamera genügt ein Tippen.', 'Stimmen alle drei Zahlen, ist das Atom fertig. Es gibt sechs Atome.'],
+      tips: ['Für die Neutronen ziehst du die rechte Zahl von der linken ab.', 'Ein Atom ohne Ladung hat genauso viele Elektronen wie Protonen.', 'Beim Ion bedeutet ein Plus fehlende Elektronen und ein Minus zusätzliche.', 'In die erste Schale passen zwei Elektronen, in die zweite acht. Ohne Zurücknehmen behältst du drei Sterne.'],
     },
     simon: {
       name: 'Farben merken', how: 'Wiederhol die Farben in der gleichen Reihenfolge',

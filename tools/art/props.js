@@ -75,6 +75,12 @@ const text = (t, size, z, color = '#fff', line = '#1c1430') => { const m = new T
 
 // ad: [kuran işlev, çizim ayarı]
 // Harf küpü: ön, sağ ve üst yüzünde aynı harf. z ekseninde öne bakar, boyu 72.
+// Atom: ortada proton ve nötronlar, çevresinde eğik halkalarda elektronlar.
+export const atomic = () => {
+  const m = c => mat(c, { roughness: .22, clearcoat: 1 }), dot = (r, c, x, y, z) => at(new THREE.Mesh(new THREE.SphereGeometry(r, 40, 28), m(c)), x, y, z);
+  const orbit = (a, c, k) => { const o = G(ring(66, 3.2, m(c)), dot(9, '#4fc3ff', Math.cos(k) * 66, Math.sin(k) * 66, 0)); o.rotation.set(1.15, 0, 0); const g = G(o); g.rotation.z = a; return g; };
+  return G(dot(15, '#ff5a5f', -11, -8, 8), dot(15, '#c3cbe0', 12, -9, 6), dot(15, '#ff5a5f', 9, 12, 10), dot(15, '#c3cbe0', -10, 12, 6), dot(15, '#ff5a5f', 0, 1, 18), orbit(0, '#ffcb2e', .4), orbit(Math.PI / 3, '#ffcb2e', 2.6), orbit(-Math.PI / 3, '#ffcb2e', 4.4));
+};
 // Dişli çark: on iki diş, ortasında göbek.
 export const cogwheel = (c, hub = '#fff') => {
   const p = []; for (let i = 0; i < 12; i++) for (const [k, q] of [[-.3, 54], [-.17, 68], [.17, 68], [.3, 54]]) { const v = (i + k) * Math.PI / 6; p.push([Math.cos(v) * q, Math.sin(v) * q]); }
@@ -136,6 +142,8 @@ export const PROPS = {
   hazine: [() => at(G(at(G(SEA_ART['s-sandık']()), -4, 14, 0, 0, 0, 0, .92), at(G(ANIMALS.balık()), 40, 52, 60, 0, 0, -.12, .42)), 0, 0)],
   // Ördek ve arkasındaki gölgesi.
   gölge: [() => G(at(G(PROPS.ördek[0]()), -16, 16, 40, 0, 0, 0, .8), at(dark(G(PROPS.ördek[0]())), 14, -14, -60, 0, 0, 0, .84))],
+  // Çekirdeği ve üç yörüngesi olan atom.
+  cekirdek: [() => atomic()],
   // İç içe geçmiş iki dişli.
   disli: [() => G(at(cogwheel('#ffcb2e'), -20, 18, 0, .15, .25, 0, .8), at(cogwheel('#6fb4ff'), 42, -42, 0, .15, .25, Math.PI / 12, .55))],
   // El aynası, üstüne gelen ışık ve kristal.
