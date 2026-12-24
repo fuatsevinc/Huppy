@@ -1,5 +1,6 @@
 // Oyun nesneleri. Her resim 200 birimlik karede, ortası (0, 0) ve yarıçapı 80 olacak biçimde kurulur.
 import { THREE, V, G, at, ball, lathe, tube, bar, slab, box, blob, cap, egg, mat, texture, globe, render, cv, STUDIO, TAU, rand, reseed, lerp } from './kit.js';
+import { coin } from '../../src/engine/cashier.js';
 import { ANIMALS } from './animals.js';
 import { WASTE_ART } from './waste.js';
 import { SEA_ART } from './sea.js';
@@ -74,6 +75,40 @@ const text = (t, size, z, color = '#fff', line = '#1c1430') => { const m = new T
 
 // ad: [kuran işlev, çizim ayarı]
 // Harf küpü: ön, sağ ve üst yüzünde aynı harf. z ekseninde öne bakar, boyu 72.
+// Deney tüpü: renkli sıvı, üstünde saydam boş cam ve ağız halkası.
+export const vial = c => {
+  const pts = [[0, 74]]; for (let i = 0; i <= 10; i++) { const a = i / 10 * Math.PI / 2; pts.push([Math.sin(a) * 24, 50 + Math.cos(a) * 24]); } const turn = p => new THREE.LatheGeometry(p.map(([x, y]) => new THREE.Vector2(x, -y)), 48);
+  const liquid = new THREE.Mesh(turn([...pts, [24, -18], [0, -18]]), mat(c, { roughness: .15, clearcoat: 1, side: THREE.DoubleSide, emissive: c, emissiveIntensity: .2 })), glass = new THREE.Mesh(turn([[24.5, -18], [24.5, -62]]), mat('#cfeaff', { transparent: true, opacity: .6, roughness: .08, clearcoat: 1, side: THREE.DoubleSide })), shine = new THREE.Mesh(new THREE.CapsuleGeometry(3, 62, 8, 16), mat('#fff', { roughness: .2, emissive: '#fff', emissiveIntensity: .5 }));
+  return G(liquid, glass, at(ring(25, 4.5, mat('#e6f4ff', { roughness: .15, clearcoat: 1 })), 0, -62, 0, Math.PI / 2), at(shine, -12, 6, 20.5));
+};
+// Atom: ortada proton ve nötronlar, çevresinde eğik halkalarda elektronlar.
+export const atomic = () => {
+  const m = c => mat(c, { roughness: .22, clearcoat: 1 }), dot = (r, c, x, y, z) => at(new THREE.Mesh(new THREE.SphereGeometry(r, 40, 28), m(c)), x, y, z);
+  const orbit = (a, c, k) => { const o = G(ring(66, 3.2, m(c)), dot(9, '#4fc3ff', Math.cos(k) * 66, Math.sin(k) * 66, 0)); o.rotation.set(1.15, 0, 0); const g = G(o); g.rotation.z = a; return g; };
+  return G(dot(15, '#ff5a5f', -11, -8, 8), dot(15, '#c3cbe0', 12, -9, 6), dot(15, '#ff5a5f', 9, 12, 10), dot(15, '#c3cbe0', -10, 12, 6), dot(15, '#ff5a5f', 0, 1, 18), orbit(0, '#ffcb2e', .4), orbit(Math.PI / 3, '#ffcb2e', 2.6), orbit(-Math.PI / 3, '#ffcb2e', 4.4));
+};
+// Dişli çark: on iki diş, ortasında göbek.
+export const cogwheel = (c, hub = '#fff') => {
+  const p = []; for (let i = 0; i < 12; i++) for (const [k, q] of [[-.3, 54], [-.17, 68], [.17, 68], [.3, 54]]) { const v = (i + k) * Math.PI / 6; p.push([Math.cos(v) * q, Math.sin(v) * q]); }
+  return G(slab(p, 18, 4, mat(c, { roughness: .28, clearcoat: 1 })), at(ring(36, 4, mat(c, { roughness: .28, clearcoat: 1 })), 0, 0, 13), at(new THREE.Mesh(new THREE.SphereGeometry(18, 40, 28), mat(hub, { roughness: .25, clearcoat: 1 })), 0, 0, 12, 0, 0, 0, [1, 1, .5]));
+};
+// Ayaklı, köşeli ayna. Yuvarlak ve saplı olunca büyüteç sanılıyordu.
+export const looking = c => {
+  const m = mat(c, { roughness: .25, clearcoat: 1 }), sq = (w, h, r) => { const s = new THREE.Shape(); s.moveTo(-w + r, -h); s.lineTo(w - r, -h); s.quadraticCurveTo(w, -h, w, -h + r); s.lineTo(w, h - r); s.quadraticCurveTo(w, h, w - r, h); s.lineTo(-w + r, h); s.quadraticCurveTo(-w, h, -w, h - r); s.lineTo(-w, -h + r); s.quadraticCurveTo(-w, -h, -w + r, -h); return s; };
+  const back = new THREE.Mesh(new THREE.ExtrudeGeometry(sq(46, 58, 16), { depth: 8, bevelEnabled: true, bevelSize: 4, bevelThickness: 4, bevelSegments: 5 }), m), geo = new THREE.ShapeGeometry(sq(37, 49, 10), 12), p = geo.attributes.position, uv = geo.attributes.uv; for (let i = 0; i < p.count; i++) uv.setXY(i, (p.getX(i) + 37) / 74, (p.getY(i) + 49) / 98);
+  const face = new THREE.Mesh(geo, mat('#fff', { map: texture(256, 256, q => { const g = q.createLinearGradient(0, 0, 256, 256); g.addColorStop(0, '#e8f8ff'); g.addColorStop(.5, '#8fcdf0'); g.addColorStop(1, '#d9f3ff'); q.fillStyle = g; q.fillRect(0, 0, 256, 256); q.strokeStyle = '#ffffffe0'; q.lineCap = 'round'; for (const [k, w] of [[0, 26], [52, 12]]) { q.lineWidth = w; q.beginPath(); q.moveTo(40 + k, 170 + k * .5); q.lineTo(140 + k, 70 + k * .5); q.stroke(); } }), roughness: .08, clearcoat: 1 }));
+  return G(at(back, 0, -14, -8), at(face, 0, -14, 5), at(new THREE.Mesh(new THREE.CapsuleGeometry(7, 18, 10, 24), m), 0, 58, 0), at(new THREE.Mesh(new THREE.CapsuleGeometry(9, 56, 10, 24), m), 0, 74, 4, 0, 0, Math.PI / 2));
+};
+// Kristal: iki ucu sivri altıgen taş.
+export const crystal = c => { const m = mat(c, { roughness: .08, clearcoat: 1, flatShading: true, emissive: c, emissiveIntensity: .25 }); return G(at(new THREE.Mesh(new THREE.CylinderGeometry(34, 60, 30, 6), m), 0, -32, 0), at(new THREE.Mesh(new THREE.CylinderGeometry(60, 0, 84, 6), m), 0, 25, 0)); };
+// Hazine haritası.
+export const chart = () => { const m = mat('#fff', { map: texture(512, 448, (q, w, h) => { q.fillStyle = '#f8d992'; q.fillRect(0, 0, w, h); q.strokeStyle = '#b9772a90'; q.lineWidth = 6; for (let i = 1; i < 6; i++) { q.beginPath(); q.moveTo(40 + i * 78, 30); q.lineTo(40 + i * 78, 400); q.moveTo(40, 400 - i * 70); q.lineTo(480, 400 - i * 70); q.stroke(); } q.lineCap = 'round'; q.lineWidth = 16; q.strokeStyle = '#e3264a'; q.beginPath(); q.moveTo(40, 400); q.lineTo(490, 400); q.stroke(); q.strokeStyle = '#1766e0'; q.beginPath(); q.moveTo(40, 400); q.lineTo(40, 28); q.stroke(); q.setLineDash([2, 28]); q.strokeStyle = '#5b3416'; q.beginPath(); q.moveTo(40, 400); q.lineTo(196, 400); q.lineTo(196, 190); q.stroke(); q.setLineDash([]); q.strokeStyle = '#e3264a'; q.lineWidth = 26; q.beginPath(); q.moveTo(160, 154); q.lineTo(232, 226); q.moveTo(232, 154); q.lineTo(160, 226); q.stroke(); }), roughness: .6 }); const b = box(152, 134, 10, 8, mat('#e0ab55', { roughness: .6 })), Z = new THREE.Box3().setFromObject(b).max.z + .5; return G(b, at(new THREE.Mesh(new THREE.PlaneGeometry(142, 124), m), 0, 0, Z)); };
+// Oyunun parası: önü oyundaki çizimin aynısı.
+export const money3 = v => { const face = new THREE.Mesh(new THREE.CircleGeometry(72, 72), mat('#fff', { map: texture(512, 512, q => coin(q, 256, 256, 262 / { 1: .8, 2: .88, 5: .95, 10: 1 }[v], v)), roughness: .3, clearcoat: 1 })), d = new THREE.Mesh(new THREE.CylinderGeometry(76, 76, 18, 72), mat({ 1: '#a85a28', 2: '#8d95ad', 5: '#c98a00', 10: '#1e7bff' }[v], { roughness: .3, clearcoat: 1 })); d.rotation.x = Math.PI / 2; return G(d, at(face, 0, 0, 9.6)); };
+// Yazar kasa: gövde, eğik tuş takımı, ekran ve çekmece.
+export const register = c => { const m = mat(c, { roughness: .28, clearcoat: 1 }), w = mat('#fff7e6', { roughness: .4 }), d = mat('#2f2a4a', { roughness: .35 }); const keys = []; for (let i = 0; i < 12; i++) keys.push(at(box(17, 12, 9, 4, mat(['#ffcb2e', '#1e7bff', '#1fc24a', '#ffffff'][i % 4], { roughness: .3, clearcoat: 1 })), -34 + i % 4 * 23, -16 + (i / 4 | 0) * 16, 6)); return G(at(box(142, 44, 104, 10, m), 0, 44, 0), at(box(118, 24, 8, 5, w), 0, 45, 53), at(ball(6, d, 24), 0, 45, 60), at(G(box(124, 62, 40, 12, m), at(G(...keys), 0, 6, 20)), 0, -6, 10, -.5, 0, 0), at(box(14, 34, 14, 5, d), 0, -46, -22), at(G(box(96, 38, 20, 9, w), at(box(80, 24, 4, 5, d), 0, 0, 10)), 0, -70, -18, -.1, 0, 0)); };
+// Komut küpü: d yön, 0 yukarı, saat yönünde.
+export const arrowCube = (d, color, x, y, z = 0, ry = 0, s = 1) => { const m = mat('#fff', { map: texture(256, 256, q => { q.fillStyle = color; q.fillRect(0, 0, 256, 256); q.translate(128, 128); q.rotate(d * Math.PI / 2); q.strokeStyle = '#fff'; q.lineWidth = 34; q.lineCap = q.lineJoin = 'round'; q.beginPath(); q.moveTo(0, 72); q.lineTo(0, -70); q.moveTo(-58, -14); q.lineTo(0, -74); q.lineTo(58, -14); q.stroke(); }), roughness: .3, clearcoat: 1 }), b = box(72, 72, 72, 9, mat(color, { roughness: .3, clearcoat: 1 })), Z = new THREE.Box3().setFromObject(b).max.z + .5; return at(G(b, at(new THREE.Mesh(new THREE.PlaneGeometry(62, 62), m), 0, 0, Z)), x, y, z, .1, ry, 0, s); };
 export const letterCube = (c, color, x, y, z = 0, ry = 0, s = 1) => { const m = mat('#fff', { map: texture(256, 256, (q, w) => { q.fillStyle = color; q.fillRect(0, 0, w, w); q.fillStyle = '#fff7e2'; q.beginPath(); q.roundRect(24, 24, 208, 208, 40); q.fill(); q.fillStyle = color; q.font = '800 176px Rubik'; q.textAlign = 'center'; q.textBaseline = 'middle'; q.fillText(c, 128, 142); }), roughness: .3, clearcoat: 1 }), f = () => new THREE.Mesh(new THREE.PlaneGeometry(62, 62), m); const b = box(72, 72, 72, 9, mat(color, { roughness: .3, clearcoat: 1 })), q = new THREE.Box3().setFromObject(b).max, X = q.x + .5, Y = q.y + .5, Z = q.z + .5; return at(G(b, at(f(), 0, 0, Z), at(f(), X, 0, 0, 0, Math.PI / 2), at(f(), -X, 0, 0, 0, -Math.PI / 2), at(f(), 0, -Y, 0, -Math.PI / 2)), x, y, z, 0, ry, 0, s); };
 export const PROPS = {
   elma: [() => G(at(lathe([[0, 50], [10, 56], [34, 67], [60, 56], [75, 22], [72, -14], [54, -50], [30, -68], [12, -64], [0, -58]], mat(FRUIT.elma[0], { roughness: .2, clearcoat: 1 })), 0, 4, 0, .28), stem(0, -50, 26), leaf(26, -72, 8, .35))],
@@ -113,6 +148,24 @@ export const PROPS = {
   hazine: [() => at(G(at(G(SEA_ART['s-sandık']()), -4, 14, 0, 0, 0, 0, .92), at(G(ANIMALS.balık()), 40, 52, 60, 0, 0, -.12, .42)), 0, 0)],
   // Ördek ve arkasındaki gölgesi.
   gölge: [() => G(at(G(PROPS.ördek[0]()), -16, 16, 40, 0, 0, 0, .8), at(dark(G(PROPS.ördek[0]())), 14, -14, -60, 0, 0, 0, .84))],
+  // Üç renkli deney tüpü.
+  tup: [() => G(at(vial('#f03e28'), -44, 4, 0, .1, .1, .22, .82), at(vial('#4cbf4a'), 0, 0, 10, .1, .1, 0, .9), at(vial('#6a3fc8'), 44, 4, 0, .1, .1, -.22, .82))],
+  // Çekirdeği ve üç yörüngesi olan atom.
+  cekirdek: [() => atomic()],
+  // İç içe geçmiş iki dişli.
+  disli: [() => G(at(cogwheel('#ffcb2e'), -20, 18, 0, .15, .25, 0, .8), at(cogwheel('#6fb4ff'), 42, -42, 0, .15, .25, Math.PI / 12, .55))],
+  // El aynası, üstüne gelen ışık ve kristal.
+  ayna: [() => G(at(looking('#8a4dff'), -14, 4, 0, .1, -.25, -.5, .95), at(crystal('#4fd8ff'), 48, 40, 40, .1, .3, .12, .48))],
+  // Çarpım küpleri.
+  carpim: [() => G(letterCube('7', '#1e7bff', -40, -38, 0, .3, .98), letterCube('×', '#ffb31a', 42, -30, 8, -.25, .8), letterCube('8', '#ff3d5a', 4, 42, 30, -.1, 1.02))],
+  // Hazine haritası: ızgara, kesik yol ve çarpı.
+  harita: [() => G(at(chart(), 0, 0, 0, -.12, -.22, -.06), at(G(PROPS['s-sandık'][0]()), 42, 44, 40, 0, -.2, 0, .5))],
+  // Yazar kasa ve önünde iki para.
+  kasa: [() => G(at(register('#ff5a4f'), 0, -8, 0, .12, -.4, 0, .98), at(money3(5), -44, 58, 62, .1, .2, 0, .42), at(money3(10), 34, 66, 70, .1, -.2, 0, .36))],
+  // Üç ok küpü.
+  rota: [() => G(arrowCube(0, '#1e7bff', -40, 40, 0, -.42, .98), arrowCube(1, '#ff3d5a', 42, 36, 14, -.26, .98), arrowCube(3, '#ff9a1f', 2, -42, 4, -.34, .98))],
+  // Lambanın ışığında tavşan gölgesi.
+  kukla: [() => { const m = mat('#2b1420', { roughness: .6 }), e = (x, y, w, h, r = 0) => at(ball(1, m, 40), x, y, 14, 0, 0, r, [w, h, 9]), d = new THREE.Mesh(new THREE.CylinderGeometry(76, 76, 14, 90), mat('#ffd272', { roughness: .4, emissive: '#ffb53a', emissiveIntensity: .35 })); d.rotation.x = Math.PI / 2; return at(G(d, at(new THREE.Mesh(new THREE.TorusGeometry(76, 7, 18, 90), mat('#d8233f', { roughness: .25, clearcoat: 1 })), 0, 0, 2), e(-10, 26, 34, 24, -.15), e(22, 0, 20, 18), e(11, -34, 7.5, 25, -.28), e(28, -35, 7.5, 25, .16), e(-43, 20, 10, 10), e(-16, 47, 20, 7), e(18, 47, 12, 7), at(ball(3.4, mat('#fff0bf')), 28, -4, 24)), 0, 0, 0, .16, -.28, 0, 1.02); }],
   // Pirinç pusula.
   pusula: [() => at(compass3(), 0, 4, 0, .38, -.3, 0, .98)],
   // Dönemeçli yol karosu ve yanan fener.
