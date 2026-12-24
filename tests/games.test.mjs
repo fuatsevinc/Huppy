@@ -18,6 +18,7 @@ import { drawFront } from '../src/engine/hand.js';
 import { apart, newCount } from '../src/engine/count.js';
 import { jellyAt, makeThrow, path, RULES as BEAM, THROWS } from '../src/engine/beam.js';
 import { flow, wrong } from '../src/engine/circuit.js';
+import { newCase, RULES as SLEUTH_RULES, solve as solveClue } from '../src/engine/sleuth.js';
 import { LANGS as LINGO_LANGS, pool as lingoPool, romaji, WORDS as LEXICON } from '../src/engine/lingo.js';
 import { alike, NAMES as ONSET, newSounds, PICS as SOUND_PICS, RULES as SOUND_RULES } from '../src/engine/onset.js';
 import { voiceFor } from '../src/engine/speak.js';
@@ -2173,4 +2174,35 @@ test('sözcük eşleri: iki yanlıştan sonra ipucu çıkar', () => { const s = 
 
 test('sözcük eşleri: her ekranda seçenekler ayrı durur, yazının altında ve düğmelerin üstünde kalır', () => {
   for (const mode of ['resim', 'ceviri', 'sozcuk', 'iki']) for (const [W, H] of [[1280, 720], [1280, 640], [1280, 590], [960, 720], [640, 1280], [720, 1280], [640, 960], [720, 960]]) { const g = new Game('lingo', W, H, null, { touch: true, mode }); g.lingoDeal(); g.lingo_.voice = true; const P = g.lingoPlace(), S = g.lingoSpots(), m = `${mode} ${W}x${H}`; assert.ok(P.hh > g.U * .042 && P.hw > g.U * .07, `${m} ${P.hw} ${P.hh}`); assert.ok(P.ask.y - P.ask.hh > P.text.y + P.text.z * .55, `${m} yazı`); S.forEach((a, i) => { assert.ok(a.x - a.hw > 0 && a.x + a.hw < W, m); if (mode === 'iki' && a.o) assert.ok(a.w ? a.x - a.hw > W / 2 : a.x + a.hw < W / 2, m); assert.ok(a.y + a.hh < H * .89, `${m} alt`); S.slice(i + 1).forEach(b => { assert.ok(Math.abs(a.x - b.x) > a.hw + b.hw || Math.abs(a.y - b.y) > a.hh + b.hh, `${m} çakışma`); if (W === 1280) assert.ok(Math.hypot(a.x - b.x, a.y - b.y) >= (H < 700 ? 85 : 95), `${m} ara`); }); }); }
+});
+
+// --- Dedektif odası ---
+const sleuthing = (mode, W = 1280, H = 720) => { const g = new Game('sleuth', W, H, null, { touch: true, mode }), t = new Touch(), step = (n = 1) => { for (let i = 0; i < n && !g.over; i++) g.update(1 / 60, t.hands(g, 1 / 60)); }; g.wait = 0; step(60); return { g, t, step }; };
+const pressSpot = (s, id) => { const b = s.g.sleuthSpots().find(b => b.id === id); assert.ok(b, id); tap(s, b.x, b.y); s.step(2); }, dialIn = (s, code, w = 0) => { code.forEach((v, i) => { for (let k = 0; k < 9 && s.g.sleuth_.sides[w].dial[i] !== v; k++) pressSpot(s, `${w}:${i}:1`); }); pressSpot(s, w + ':kol'); }, searchRoom = s => { const Q = s.g.sleuth_; Q.things.forEach((o, i) => { if (o.clue >= 0) pressSpot(s, 'e' + i); }); s.step(130); assert.equal(Q.phase, 'coz'); };
+
+test('dedektif odası: her şifre yalnızca kâğıtlarda yazandan çözülür', async () => {
+  for (const mode in SLEUTH_RULES) for (let i = 0; i < 400; i++) { const c = newCase(mode), n = SLEUTH_RULES[mode].n; assert.equal(c.code.length, n); assert.equal(new Set(c.code).size, n); const got = c.clues.map(k => k.kind === 'komsu' ? null : solveClue(k)); c.clues.forEach((k, j) => { if (k.kind === 'komsu') { assert.notEqual(k.of, j); assert.notEqual(got[k.of], null); got[j] = solveClue(k, got); } }); assert.deepEqual(got, c.code, JSON.stringify(c)); assert.ok(c.clues.filter(k => k.kind === 'komsu').length === (mode === 'zor' ? 1 : 0)); for (const k of c.clues) { if (k.kind === 'zar') assert.ok(k.a >= 1 && k.a <= 6 && k.b >= 1 && k.b <= 6); if (k.row) assert.ok(k.row.filter(v => v === null).length === 1 && k.row.every(v => v === null || v > 0)); } }
+  const { existsSync } = await import('node:fs'); for (const k of GAMES.find(g => g.id === 'sleuth').art) assert.ok(existsSync(new URL(`../public/sprites/${k}.webp`, import.meta.url)), k);
+  for (const l of ['tr', 'de', 'en', 'fr', 'es', 'it', 'nl', 'pt', 'vi', 'ja']) { const find = o => o?.sleuthWords ? o : o && typeof o === 'object' ? Object.values(o).map(find).find(Boolean) : null, w = find({ ...(await import(`../src/i18n/diller/${l}.js`)) }).sleuthWords; assert.equal(w.length, 6, l); assert.ok(w[0].includes('{n}'), l); }
+});
+
+test('dedektif odası: yanlışsız çözen tam puan alır', () => {
+  for (const mode of ['kolay', 'zor']) for (const [W, H] of [[1280, 720], [640, 1280], [720, 960]]) { const s = sleuthing(mode, W, H), { g } = s; let n = 0; while (!g.over && n++ < 900) { const Q = g.sleuth_; if (Q.phase === 'ara' && Q.t > .5 && g.sleuthLeft()) searchRoom(s); else if (Q.phase === 'coz' && Q.t > .5) dialIn(s, Q.code); else s.step(10); } assert.ok(g.over, mode); assert.equal(g.score, 15, mode); }
+});
+
+test('dedektif odası: boş eşya ceza vermez, yanlış şifre yıldız düşürür ve haneleri gösterir', () => {
+  const s = sleuthing('kolay'), { g } = s, Q = g.sleuth_; pressSpot(s, 'e' + Q.things.findIndex(o => o.clue < 0)); assert.equal(g.sleuthLeft(), 3); assert.equal(g.sleuthStars(), 3); searchRoom(s); s.step(40); const bad = [Q.code[0], Q.code[1], Q.code[2] % 9 + 1]; dialIn(s, bad); assert.equal(Q.phase, 'coz'); assert.deepEqual(Q.sides[0].ok, [true, true, false]); assert.equal(g.sleuthStars(), 2); assert.equal(g.sleuthHint(), -1); s.step(40); pressSpot(s, '0:kol'); assert.equal(g.sleuthHint(), 2); s.step(40); pressSpot(s, '0:2:-1'); assert.equal(Q.sides[0].dial[2], Q.code[2]); pressSpot(s, '0:kol'); assert.equal(Q.phase, 'won'); assert.equal(g.score, 1);
+});
+
+test('dedektif odası: iki kişide ilk çözen puanı alır, yanılan bekler', () => {
+  const s = sleuthing('iki'), { g } = s; let Q = g.sleuth_; assert.equal(Q.phase, 'coz'); pressSpot(s, '0:kol'); assert.ok(Q.sides[0].wait > 2); assert.ok(g.sleuthSpots().every(b => b.w === 1)); dialIn(s, Q.code, 1); assert.deepEqual(Q.pts, [0, 1]); let n = 0; while (!g.over && n++ < 900) { Q = g.sleuth_; if (Q.phase === 'coz' && Q.t > .5) dialIn(s, Q.code, Q.k % 2); else s.step(10); } assert.ok(g.over); assert.deepEqual(Q.pts, [2, 3]); assert.equal(g.score, 3);
+});
+
+test('dedektif odası: kamerada geçen ve kaybolan el seçmez, okta duran parmak rakamı ilerletir, kol bir kez çekilir', () => {
+  const g = new Game('sleuth', 1280, 720, null, { mode: 'iki' }), h = { hs: 90, l: [] }, pose = p => { h.l = Array.from({ length: 21 }, (_, i) => ({ x: p.x, y: p.y + (i === 0 ? 90 : 0) })); }, go = n => { for (let i = 0; i < n; i++) g.update(1 / 60, [h]); }, off = { x: 640, y: 20 }; pose(off); g.wait = 0; go(60); const Q = g.sleuth_, S = Q.sides[0], at = id => g.sleuthSpots().find(b => b.id === id);
+  for (const b of g.sleuthSpots()) { pose(b); go(6); } assert.deepEqual(S.dial, [1, 1, 1]); assert.equal(S.wait, 0); pose(off); go(40); h.lost = true; pose(at('0:0:1')); go(60); assert.equal(S.dial[0], 1); h.lost = false; go(100); assert.equal(S.dial[0], 4); pose(off); go(40); pose(at('0:kol')); go(40); assert.ok(S.wait > 2); go(200); assert.equal(S.wait, 0); assert.ok(S.no > 3); assert.equal(g.turned(390, 844).sleuth_, Q);
+});
+
+test('dedektif odası: her ekranda eşyalar, kâğıtlar ve oklar ayrı durur', () => {
+  for (const mode in SLEUTH_RULES) for (const [W, H] of [[1280, 720], [1280, 640], [1280, 590], [960, 720], [640, 1280], [720, 1280], [640, 960], [720, 960]]) { const g = new Game('sleuth', W, H, null, { touch: true, mode }); g.sleuthDeal(); const P = g.sleuthPlace(), m = `${mode} ${W}x${H}`; for (const phase of mode === 'iki' ? ['coz'] : ['ara', 'coz']) { g.sleuth_.phase = phase; const S = g.sleuthSpots(), all = [...S, ...(phase === 'coz' ? g.sleuth_.clues.map((_, i) => ({ ...P.cards.at(i), hw: P.cards.hw, hh: P.cards.hh })) : [])]; all.forEach((a, i) => { assert.ok(a.x - a.hw > 0 && a.x + a.hw < W, `${m} ${phase} yan ${i}`); assert.ok(a.y - a.hh > P.text.y + P.text.z * .55, `${m} yazı ${i}`); assert.ok(a.y + a.hh < H * .89, `${m} alt ${i}`); all.slice(i + 1).forEach(b => { assert.ok(Math.abs(a.x - b.x) >= a.hw + b.hw || Math.abs(a.y - b.y) >= a.hh + b.hh, `${m} ${phase} çakışma ${a.id} ${b.id}`); if (W === 1280 && H === 720 && a.id && b.id) assert.ok(Math.hypot(a.x - b.x, a.y - b.y) >= 95, `${m} ara ${a.id} ${b.id} ${Math.hypot(a.x - b.x, a.y - b.y)}`); }); }); for (const b of S) assert.ok(b.hh > g.U * .025 && b.hw > g.U * .038, `${m} küçük ${b.id} ${b.hw} ${b.hh}`); } }
 });

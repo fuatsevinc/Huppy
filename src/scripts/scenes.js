@@ -31,6 +31,7 @@ export const scenes = {
   sling:  ['#ffa45c','#a8321a','topbot1 yildiz robot-sevinc'],
   brick:  ['#7a4df0','#1c1046',''],
   sketch: ['#6a2bd0','#180833',''],
+  sleuth: ['#8d63d8','#3b2f7a','s-tac'],
   lingo: ['#5fdccb','#2f6fe0','elma h-ari'],
   onset: ['#ffb27a','#e0526b','top h-kopek balon0'],
   weather: ['#7fb8f0','#2f62a8','robot-sevinc c-yagmurluk c-yagmur-sapkasi c-mont c-bere c-tisort c-gunes-gozlugu'],
@@ -381,6 +382,14 @@ export function paint(ctx, id, time, target) {
       if(X>0){ run('#ffd9fb',4,max(12,X-11),Math.min(86,X)); line('#ff2fe650',4,X,0,X,100); line('#ff4fe9',1.3,X,0,X,100); if(X>12&&X<86){ oval('#ff18e060',X,at(X),10); oval('#ff18e0',X,at(X),6.5); oval('#fff',X,at(X),2.2); note(X+5,at(X)-13-3*beat,'#ffeb59'); } }
       else { oval('#c8ff3c',end,at(end),3.4); oval('#fff',end,at(end),1.4); }
       break;
+    }
+    case 'sleuth': {
+      // Rakamlar döner, şifre tutunca çekmece açılır. Kısa döngüye sığmadığı için gerçek süreyle ilerler.
+      const t=time, u=t%3.4, code=[7,4,9], open=u>2.1, box=(X,Y,a,b,c)=>{ x.beginPath(); x.roundRect(X-a,Y-b,a*2,b*2,5); x.fillStyle=c; x.fill(); x.strokeStyle='#1c1430'; x.lineWidth=2; x.stroke(); };
+      box(50,46,43,34,'#b8743a');
+      if(open){ const k=Math.min(1,(u-2.1)*3.5); box(50,46,36,27,'#3a2112'); for(let j=0;j<10;j++){ const a=j/10*6.283+t; line('#ffe14d',2.4,50+Math.cos(a)*18*k,46+Math.sin(a)*18*k,50+Math.cos(a)*25*k,46+Math.sin(a)*25*k); } draw('s-tac',50,46,40*k+.1); break; }
+      code.forEach((v,i)=>{ const X=23+i*27, stop=.5+i*.5, n=u>stop?v:1+Math.floor(t*14+i*3)%9; box(X,40,11.5,17,['#ff4d6a','#2f8bff','#ffc21f'][i]); box(X,40,8.5,13,'#fffdf4'); x.fillStyle='#1c1430'; x.font='800 19px Rubik,system-ui,sans-serif'; x.textAlign='center'; x.textBaseline='middle'; x.fillText(String(n),X,41); });
+      box(50,68+(u>1.8?1.5:0),17,5.5,'#ffc21f'); break;
     }
     case 'lingo': {
       // Aynı sözcük dil dil değişir, elma her seferinde öne çıkar. Kısa döngüye sığmadığı için gerçek süreyle ilerler.
