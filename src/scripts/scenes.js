@@ -382,11 +382,11 @@ export function paint(ctx, id, time, target) {
       break;
     }
     case 'onset': {
-      // Karttan ses dalgası yayılır, aynı sesle başlayan resim öne çıkar. Kısa döngüye sığmadığı için gerçek süreyle ilerler.
-      const t=time, u=t%2.6, hit=u>1.2, box=(X,Y,r,c,e)=>{ x.beginPath(); x.roundRect(X-r,Y-r,r*2,r*2,r*.36); x.fillStyle=c; x.fill(); x.strokeStyle=e; x.lineWidth=2; x.stroke(); };
+      // Karttan ses dalgası yayılır, sonra resimler sırayla zıplar. Eş gösterilmez, çünkü doğru resim her dilde başkadır. Kısa döngüye sığmadığı için gerçek süreyle ilerler.
+      const t=time, u=t%2.6, hit=u>1.2, hop=k=>{ const v=(u-1.2-k*.6)/.6; return v>0&&v<1?sin(v*Math.PI)*6:0; }, box=(X,Y,r,c,e)=>{ x.beginPath(); x.roundRect(X-r,Y-r,r*2,r*2,r*.36); x.fillStyle=c; x.fill(); x.strokeStyle=e; x.lineWidth=2; x.stroke(); };
       if(!hit) for(let i=0;i<3;i++){ const f=(u*1.2+i/3)%1; for(const s of [-1,1]){ x.beginPath(); x.arc(50+s*14,27,12+f*20,s<0?Math.PI-.6:-.6,s<0?Math.PI+.6:.6); x.strokeStyle='rgba(255,255,255,'+(1-f)+')'; x.lineWidth=2.4; x.stroke(); } }
       box(50,27,20,'#fff3b8','#ff8a00'); draw('top',50,27,33);
-      const j=hit?Math.abs(sin((u-1.2)*9))*5*Math.max(0,1-(u-1.2)):0; box(27,73,19,'#fffdf4','#1c1430'); draw('h-kopek',27,73,32); box(73,73-j,19,hit?'#d6f8c8':'#fffdf4',hit?'#2f9e3c':'#1c1430'); draw('balon0',73,73-j,33); break;
+      [['h-kopek',27],['balon0',73]].forEach(([n,X],k)=>{ const Y=73-hop(k); box(X,Y,19,'#fffdf4','#1c1430'); draw(n,X,Y,32); }); break;
     }
     case 'weather': {
       // Yağmur, kar ve güneş sırayla gelir, robot her birine göre giyinir. Kısa döngüye sığmadığı için gerçek süreyle ilerler.
