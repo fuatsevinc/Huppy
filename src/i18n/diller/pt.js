@@ -93,6 +93,7 @@ export default {
       treasure: 'Toque no ponto da pista: o primeiro número vai para a esquerda ou direita, o segundo para cima ou para baixo',
       tug: 'Toque na carta com o resultado antes do seu rival',
       prism: 'Toque nos espelhos para girá-los e leve a luz até o cristal',
+      gears: 'Toque nos furos para colocar engrenagens e gire a roda dourada no sentido da seta',
       simon: 'Toque nas cores na mesma ordem',
       rps: 'Toque em pedra, papel ou tesoura',
       beat: 'Toque no anel quando a bola chegar',
@@ -130,6 +131,7 @@ export default {
     compass: ['N', 'L', 'S', 'O'],
     alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
     versions: {
+      gears: { kolay: 'Uma roda: a partir de 7', zor: 'Duas rodas: a partir de 10', iki: 'Juntos: 2 jogadores' },
       prism: { kolay: 'Uma luz: a partir de 7', zor: 'Luz dividida: a partir de 10', iki: 'Duas luzes: juntos' },
       tug: { kolay: 'Tabuadas fáceis: a partir de 7', zor: 'Tabuadas difíceis: a partir de 9', iki: 'Dois jogadores' },
       treasure: { kolay: 'Ilha de areia: a partir de 8', zor: 'Quatro quadrantes: a partir de 11', iki: 'Dois jogadores: tesouro escondido' },
@@ -531,6 +533,12 @@ export default {
       about: 'Uma lanterna brilha na caverna escura. A luz anda em linha reta e vira quando bate em um espelho. Se você girar os espelhos do jeito certo, ela chega ao cristal e faz ele brilhar. Quanto menos giros, mais estrelas você guarda.',
       steps: ['Escolha a versão: uma luz, luz dividida ou duas luzes para resolver juntos.', 'Acompanhe com os olhos a luz da lanterna: em qual espelho ela bate e para onde vai depois?', 'Segure o dedo um instante sobre um espelho e ele gira. Sem câmera, basta tocar.', 'Quando todos os cristais brilham, o mapa está resolvido. São oito mapas.'],
       tips: ['Uma pedra para a luz, então é preciso dar a volta nela.', 'O espelho de vidro rosa divide a luz: uma parte segue reto e outra vira.', 'Com duas luzes, cada cristal quer a sua cor. Um de vocês acompanha a amarela e o outro, a azul.', 'Se você travar, espere um pouco: um espelho que precisa girar começa a brilhar.'],
+    },
+    gears: {
+      name: 'Máquina de engrenagens', how: 'Coloque as engrenagens para a roda dourada girar certo',
+      about: 'O motor laranja está girando, mas a roda dourada espera. Coloque engrenagens no meio para levar o movimento até ela. Duas engrenagens que se tocam giram em sentidos opostos, por isso a quantidade importa. Quando a roda dourada gira no sentido da seta, a máquina funciona.',
+      steps: ['Escolha a versão: uma roda, duas rodas ou uma máquina para montar juntos.', 'Olhe o motor laranja e a seta na roda dourada.', 'Segure o dedo um instante sobre um furo vazio para colocar uma engrenagem. Segure sobre uma engrenagem para tirá-la. Sem câmera, basta tocar.', 'Quando a roda dourada fica verde, a máquina está pronta. São oito máquinas.'],
+      tips: ['Se a roda dourada está vermelha, ela gira ao contrário. Tente deixar o caminho uma engrenagem mais longo.', 'Se três engrenagens se tocam entre si, a máquina trava. Tire uma.', 'Quanto menos engrenagens você usar, mais estrelas guarda.', 'Se você travar, espere um pouco: o lugar certo começa a brilhar.'],
     },
     simon: {
       name: 'Memória das cores', how: 'Repita as cores na mesma ordem',

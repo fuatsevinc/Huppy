@@ -93,6 +93,7 @@ export default {
       treasure: 'Tocca il punto dell’indizio: il primo numero va a sinistra o a destra, il secondo in alto o in basso',
       tug: 'Tocca la carta con il risultato prima del tuo avversario',
       prism: 'Tocca gli specchi per girarli e guida la luce fino al cristallo',
+      gears: 'Tocca i fori per mettere gli ingranaggi e fai girare la ruota dorata nel verso della freccia',
       simon: 'Tocca i colori nello stesso ordine',
       rps: 'Tocca sasso, carta o forbici',
       beat: 'Tocca l’anello quando arriva la pallina',
@@ -130,6 +131,7 @@ export default {
     compass: ['N', 'E', 'S', 'O'],
     alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
     versions: {
+      gears: { kolay: 'Una ruota: da 7 anni', zor: 'Due ruote: da 10 anni', iki: 'Insieme: 2 giocatori' },
       prism: { kolay: 'Una luce: da 7 anni', zor: 'Luce divisa: da 10 anni', iki: 'Due luci: insieme' },
       tug: { kolay: 'Tabelline facili: da 7 anni', zor: 'Tabelline difficili: da 9 anni', iki: 'Due giocatori' },
       treasure: { kolay: 'Isola di sabbia: da 8 anni', zor: 'Quattro quadranti: da 11 anni', iki: 'Due giocatori: tesoro nascosto' },
@@ -531,6 +533,12 @@ export default {
       about: 'Nella grotta buia brilla una lampada. La luce va dritta e gira quando colpisce uno specchio. Se orienti bene gli specchi, raggiunge il cristallo e lo fa splendere. Meno giri fai, più stelle ti restano.',
       steps: ['Scegli la versione: una luce, luce divisa o due luci da guidare insieme.', 'Segui con gli occhi la luce della lampada: quale specchio colpisce e dove va poi?', 'Tieni il dito per un momento su uno specchio e quello gira. Senza fotocamera basta toccare.', 'Quando tutti i cristalli splendono, la mappa è completata. Le mappe sono otto.'],
       tips: ['Una roccia ferma la luce, quindi devi aggirarla.', 'Lo specchio di vetro rosa divide la luce: una parte va dritta e una parte gira.', 'Con due luci ogni cristallo vuole il suo colore. Uno segue il giallo, l’altro il blu.', 'Se sei bloccato, aspetta un po’: uno specchio da girare comincia a brillare.'],
+    },
+    gears: {
+      name: 'Macchina a ingranaggi', how: 'Metti gli ingranaggi e fai girare la ruota dorata nel verso giusto',
+      about: 'Il motore arancione gira, ma la ruota dorata aspetta. Metti degli ingranaggi in mezzo per portarle il movimento. Due ingranaggi che si toccano girano in versi opposti, quindi conta quanti ne usi. Quando la ruota dorata gira nel verso della freccia, la macchina funziona.',
+      steps: ['Scegli la versione: una ruota, due ruote o una macchina da costruire insieme.', 'Guarda il motore arancione e la freccia sulla ruota dorata.', 'Tieni il dito per un momento su un foro vuoto per mettere un ingranaggio. Tienilo su un ingranaggio per toglierlo. Senza fotocamera basta toccare.', 'Quando la ruota dorata diventa verde, la macchina è pronta. Le macchine sono otto.'],
+      tips: ['Se la ruota dorata è rossa, gira al contrario. Prova ad allungare il percorso di un ingranaggio.', 'Se tre ingranaggi si toccano tutti tra loro, la macchina si blocca. Togline uno.', 'Meno ingranaggi usi, più stelle ti restano.', 'Se sei bloccato, aspetta un po’: il punto giusto comincia a brillare.'],
     },
     simon: {
       name: 'Memoria dei colori', how: 'Ripeti i colori nello stesso ordine',

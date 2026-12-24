@@ -75,6 +75,11 @@ const text = (t, size, z, color = '#fff', line = '#1c1430') => { const m = new T
 
 // ad: [kuran işlev, çizim ayarı]
 // Harf küpü: ön, sağ ve üst yüzünde aynı harf. z ekseninde öne bakar, boyu 72.
+// Dişli çark: on iki diş, ortasında göbek.
+export const cogwheel = (c, hub = '#fff') => {
+  const p = []; for (let i = 0; i < 12; i++) for (const [k, q] of [[-.3, 54], [-.17, 68], [.17, 68], [.3, 54]]) { const v = (i + k) * Math.PI / 6; p.push([Math.cos(v) * q, Math.sin(v) * q]); }
+  return G(slab(p, 18, 4, mat(c, { roughness: .28, clearcoat: 1 })), at(ring(36, 4, mat(c, { roughness: .28, clearcoat: 1 })), 0, 0, 13), at(new THREE.Mesh(new THREE.SphereGeometry(18, 40, 28), mat(hub, { roughness: .25, clearcoat: 1 })), 0, 0, 12, 0, 0, 0, [1, 1, .5]));
+};
 // Ayaklı, köşeli ayna. Yuvarlak ve saplı olunca büyüteç sanılıyordu.
 export const looking = c => {
   const m = mat(c, { roughness: .25, clearcoat: 1 }), sq = (w, h, r) => { const s = new THREE.Shape(); s.moveTo(-w + r, -h); s.lineTo(w - r, -h); s.quadraticCurveTo(w, -h, w, -h + r); s.lineTo(w, h - r); s.quadraticCurveTo(w, h, w - r, h); s.lineTo(-w + r, h); s.quadraticCurveTo(-w, h, -w, h - r); s.lineTo(-w, -h + r); s.quadraticCurveTo(-w, -h, -w + r, -h); return s; };
@@ -131,6 +136,8 @@ export const PROPS = {
   hazine: [() => at(G(at(G(SEA_ART['s-sandık']()), -4, 14, 0, 0, 0, 0, .92), at(G(ANIMALS.balık()), 40, 52, 60, 0, 0, -.12, .42)), 0, 0)],
   // Ördek ve arkasındaki gölgesi.
   gölge: [() => G(at(G(PROPS.ördek[0]()), -16, 16, 40, 0, 0, 0, .8), at(dark(G(PROPS.ördek[0]())), 14, -14, -60, 0, 0, 0, .84))],
+  // İç içe geçmiş iki dişli.
+  disli: [() => G(at(cogwheel('#ffcb2e'), -20, 18, 0, .15, .25, 0, .8), at(cogwheel('#6fb4ff'), 42, -42, 0, .15, .25, Math.PI / 12, .55))],
   // El aynası, üstüne gelen ışık ve kristal.
   ayna: [() => G(at(looking('#8a4dff'), -14, 4, 0, .1, -.25, -.5, .95), at(crystal('#4fd8ff'), 48, 40, 40, .1, .3, .12, .48))],
   // Çarpım küpleri.

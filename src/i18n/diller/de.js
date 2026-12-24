@@ -93,6 +93,7 @@ export default {
       treasure: 'Tippe auf den Punkt aus dem Hinweis: Die erste Zahl geht nach links oder rechts, die zweite nach oben oder unten',
       tug: 'Tippe vor deinem Gegner auf die Karte mit dem Ergebnis',
       prism: 'Tippe auf die Spiegel, dreh sie und lenk das Licht zum Kristall',
+      gears: 'Tippe auf die Löcher, setz Zahnräder ein und dreh das goldene Rad in Pfeilrichtung',
       simon: 'Tippe die Farben in derselben Reihenfolge an',
       rps: 'Tippe auf Stein, Papier oder Schere',
       beat: 'Tippe auf den Ring, wenn die Kugel ankommt',
@@ -130,6 +131,7 @@ export default {
     compass: ['N', 'O', 'S', 'W'],
     alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZÄÖÜ',
     versions: {
+      gears: { kolay: 'Ein Rad: ab 7 Jahren', zor: 'Zwei Räder: ab 10 Jahren', iki: 'Gemeinsam: 2 Spieler' },
       prism: { kolay: 'Ein Licht: ab 7 Jahren', zor: 'Geteiltes Licht: ab 10 Jahren', iki: 'Zwei Lichter: gemeinsam' },
       tug: { kolay: 'Leichte Reihen: ab 7 Jahren', zor: 'Schwere Reihen: ab 9 Jahren', iki: 'Zu zweit' },
       treasure: { kolay: 'Sandinsel: ab 8 Jahren', zor: 'Vier Quadranten: ab 11 Jahren', iki: 'Zu zweit: versteckter Schatz' },
@@ -531,6 +533,12 @@ export default {
       about: 'In der dunklen Höhle leuchtet eine Lampe. Licht läuft geradeaus und biegt ab, wenn es auf einen Spiegel trifft. Drehst du die Spiegel richtig, erreicht es den Kristall und lässt ihn leuchten. Je seltener du drehst, desto mehr Sterne behältst du.',
       steps: ['Wähle die Variante: ein Licht, geteiltes Licht oder zwei Lichter, die ihr gemeinsam lenkt.', 'Verfolge das Licht der Lampe mit den Augen: Auf welchen Spiegel trifft es und wohin geht es von dort?', 'Halte den Finger kurz über einen Spiegel, dann dreht er sich. Ohne Kamera genügt ein Tippen.', 'Leuchten alle Kristalle, ist die Karte geschafft. Es gibt acht Karten.'],
       tips: ['Ein Felsen hält das Licht auf, du musst es darum herumlenken.', 'Der rosa Glasspiegel teilt das Licht: Ein Teil läuft geradeaus weiter, ein Teil biegt ab.', 'Bei zwei Lichtern will jeder Kristall seine eigene Farbe. Einer verfolgt Gelb, der andere Blau.', 'Kommst du nicht weiter, warte kurz: Ein Spiegel, den du drehen musst, beginnt zu leuchten.'],
+    },
+    gears: {
+      name: 'Zahnrad-Maschine', how: 'Setz die Zahnräder so, dass sich das goldene Rad richtig dreht',
+      about: 'Der orange Motor dreht sich, aber das goldene Rad wartet noch. Setz Zahnräder dazwischen, damit die Drehung dort ankommt. Zwei Zahnräder, die sich berühren, drehen sich entgegengesetzt, deshalb kommt es auf die Anzahl an. Dreht sich das goldene Rad in Pfeilrichtung, läuft die Maschine.',
+      steps: ['Wähle die Variante: ein Rad, zwei Räder oder eine Maschine, die ihr gemeinsam baut.', 'Schau dir den orangen Motor und den Pfeil auf dem goldenen Rad an.', 'Halte den Finger kurz über ein leeres Loch, dann sitzt dort ein Zahnrad. Über einem Zahnrad nimmst du es wieder heraus. Ohne Kamera genügt ein Tippen.', 'Wird das goldene Rad grün, ist die Maschine fertig. Es gibt acht Maschinen.'],
+      tips: ['Ist das goldene Rad rot, dreht es sich falsch herum. Mach den Weg um ein Zahnrad länger.', 'Berühren sich drei Zahnräder gegenseitig, klemmt die Maschine. Nimm eines heraus.', 'Je weniger Zahnräder du brauchst, desto mehr Sterne behältst du.', 'Kommst du nicht weiter, warte kurz: Die richtige Stelle beginnt zu leuchten.'],
     },
     simon: {
       name: 'Farben merken', how: 'Wiederhol die Farben in der gleichen Reihenfolge',

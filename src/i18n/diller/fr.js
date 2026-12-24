@@ -93,6 +93,7 @@ export default {
       treasure: 'Touche le point de l’indice : le premier nombre va à gauche ou à droite, le second en haut ou en bas',
       tug: 'Touche la carte avec le résultat avant ton adversaire',
       prism: 'Touche les miroirs pour les tourner et guider la lumière jusqu’au cristal',
+      gears: 'Touche les trous pour poser des engrenages et fais tourner la roue dorée dans le sens de la flèche',
       simon: 'Touche les couleurs dans le même ordre',
       rps: 'Touche pierre, feuille ou ciseaux',
       beat: 'Touche l’anneau quand la boule arrive',
@@ -130,6 +131,7 @@ export default {
     compass: ['N', 'E', 'S', 'O'],
     alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
     versions: {
+      gears: { kolay: 'Une roue : dès 7 ans', zor: 'Deux roues : dès 10 ans', iki: 'Ensemble : 2 joueurs' },
       prism: { kolay: 'Une lumière : dès 7 ans', zor: 'Lumière partagée : dès 10 ans', iki: 'Deux lumières : ensemble' },
       tug: { kolay: 'Tables faciles : dès 7 ans', zor: 'Tables difficiles : dès 9 ans', iki: 'Deux joueurs' },
       treasure: { kolay: 'Île de sable : dès 8 ans', zor: 'Quatre quadrants : dès 11 ans', iki: 'Deux joueurs : trésor caché' },
@@ -531,6 +533,12 @@ export default {
       about: 'Une lampe brille dans la grotte sombre. La lumière va tout droit et tourne quand elle touche un miroir. Si tu orientes bien les miroirs, elle atteint le cristal et le fait briller. Moins tu tournes de miroirs, plus tu gardes d’étoiles.',
       steps: ['Choisis la version : une lumière, lumière partagée ou deux lumières à guider ensemble.', 'Suis des yeux la lumière de la lampe : quel miroir touche-t-elle et où va-t-elle ensuite ?', 'Garde le doigt un instant sur un miroir et il tourne. Sans caméra, il suffit de toucher.', 'Quand tous les cristaux brillent, la carte est réussie. Il y a huit cartes.'],
       tips: ['Un rocher arrête la lumière, il faut le contourner.', 'Le miroir en verre rose partage la lumière : une partie continue tout droit, l’autre tourne.', 'Avec deux lumières, chaque cristal veut sa couleur. L’un de vous suit le jaune, l’autre le bleu.', 'Si tu es bloqué, attends un peu : un miroir à tourner se met à briller.'],
+    },
+    gears: {
+      name: 'Machine à engrenages', how: 'Place les engrenages pour que la roue dorée tourne dans le bon sens',
+      about: 'Le moteur orange tourne, mais la roue dorée attend. Place des engrenages entre les deux pour lui transmettre le mouvement. Deux engrenages qui se touchent tournent en sens inverse, alors leur nombre compte. Quand la roue dorée tourne dans le sens de sa flèche, la machine marche.',
+      steps: ['Choisis la version : une roue, deux roues ou une machine à construire ensemble.', 'Regarde le moteur orange et la flèche sur la roue dorée.', 'Garde le doigt un instant sur un trou vide pour poser un engrenage. Garde-le sur un engrenage pour l’enlever. Sans caméra, il suffit de toucher.', 'Quand la roue dorée devient verte, la machine est finie. Il y a huit machines.'],
+      tips: ['Si la roue dorée est rouge, elle tourne dans le mauvais sens. Essaie d’allonger le chemin d’un engrenage.', 'Si trois engrenages se touchent tous, la machine se bloque. Enlèves-en un.', 'Moins tu utilises d’engrenages, plus tu gardes d’étoiles.', 'Si tu es bloqué, attends un peu : le bon endroit se met à briller.'],
     },
     simon: {
       name: 'Mémoire des couleurs', how: 'Répète les couleurs dans le même ordre',

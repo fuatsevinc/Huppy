@@ -31,6 +31,7 @@ export const scenes = {
   sling:  ['#ffa45c','#a8321a','topbot1 yildiz robot-sevinc'],
   brick:  ['#7a4df0','#1c1046',''],
   sketch: ['#6a2bd0','#180833',''],
+  gears: ['#17968a','#0a3f48',''],
   prism: ['#4a38a8','#120c33',''],
   tug: ['#4fbdf2','#1c7a3a','ordek robot-merhaba'],
   treasure: ['#18a7d8','#0b5c96','s-sandik'],
@@ -369,6 +370,11 @@ export function paint(ctx, id, time, target) {
       if(X>0){ run('#ffd9fb',4,max(12,X-11),Math.min(86,X)); line('#ff2fe650',4,X,0,X,100); line('#ff4fe9',1.3,X,0,X,100); if(X>12&&X<86){ oval('#ff18e060',X,at(X),10); oval('#ff18e0',X,at(X),6.5); oval('#fff',X,at(X),2.2); note(X+5,at(X)-13-3*beat,'#ffeb59'); } }
       else { oval('#c8ff3c',end,at(end),3.4); oval('#fff',end,at(end),1.4); }
       break;
+    }
+    case 'gears': {
+      // Ortadaki dişli yerine oturur, üçü birden döner.
+      const on=t>.32&&t<.95, k=t>.95?0:Math.max(0,Math.min(1,(t-.2)/.12)), spin=on?(t-.32)*tau*1.1:0, wheel=(X,Y,r,c,a,hub)=>{ x.fillStyle=c; x.strokeStyle='#1c1430'; x.lineWidth=1.6; x.beginPath(); for(let i=0;i<12;i++) for(const [q,z] of [[-.3,.8],[-.17,1],[.17,1],[.3,.8]]) { const v=a+(i+q)*tau/12; x.lineTo(X+Math.cos(v)*r*z,Y+sin(v)*r*z); } x.closePath(); x.fill(); x.stroke(); x.fillStyle=hub; x.beginPath(); x.arc(X,Y,r*.42,0,tau); x.fill(); x.stroke(); x.strokeStyle='#fff'; x.lineWidth=2; x.beginPath(); x.moveTo(X,Y); x.lineTo(X+Math.cos(a)*r*.36,Y+sin(a)*r*.36); x.stroke(); };
+      wheel(20,40,17,'#ff9a2e',on?spin:t*tau*1.1,'#3a2a6e'); wheel(81,40,17,'#ffcb2e',spin,on?'#2fbf5b':'#8a7a9a'); if(k>0) wheel(50.5,40-(1-k)*34,17,'#6fb4ff',-spin+tau/24,'#1f5fae'); else { x.fillStyle='#072a33'; x.beginPath(); x.arc(50.5,40,5,0,tau); x.fill(); } break;
     }
     case 'prism': {
       // Ayna döner, ışık kristale ulaşır.

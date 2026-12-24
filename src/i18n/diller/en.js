@@ -93,6 +93,7 @@ export default {
       treasure: 'Tap the point in the clue: the first number goes left or right, the second up or down',
       tug: 'Tap the card with the answer before your rival does',
       prism: 'Tap the mirrors to turn them and guide the light to the crystal',
+      gears: 'Tap the holes to add gears and turn the golden wheel the way the arrow points',
       simon: 'Tap the colors in the same order',
       rps: 'Tap rock, paper or scissors',
       beat: 'Tap the ring when the ball reaches it',
@@ -130,6 +131,7 @@ export default {
     compass: ['N', 'E', 'S', 'W'],
     alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
     versions: {
+      gears: { kolay: 'One wheel: 7 and up', zor: 'Two wheels: 10 and up', iki: 'Together: 2 players' },
       prism: { kolay: 'One light: 7 and up', zor: 'Split light: 10 and up', iki: 'Two lights: together' },
       tug: { kolay: 'Easy tables: 7 and up', zor: 'Hard tables: 9 and up', iki: 'Two players' },
       treasure: { kolay: 'Sand island: 8 and up', zor: 'Four quadrants: 11 and up', iki: 'Two players: hidden treasure' },
@@ -531,6 +533,12 @@ export default {
       about: 'A lamp is shining in the dark cave. Light travels straight and turns when it hits a mirror. Turn the mirrors the right way and the light reaches the crystal and makes it glow. The fewer turns you need, the more stars you keep.',
       steps: ['Choose a version: one light, split light, or two lights to solve together.', 'Follow the light from the lamp with your eyes: which mirror does it hit, and where does it go from there?', 'Hold your finger over a mirror for a moment and it turns. Without a camera, just tap.', 'When all the crystals glow, the map is done. There are eight maps.'],
       tips: ['A rock stops the light, so you have to go around it.', 'The pink glass mirror splits the light: some goes straight on and some turns.', 'With two lights, every crystal wants its own colour. One of you follows yellow, the other blue.', 'If you get stuck, wait a little and a mirror you need to turn starts to glow.'],
+    },
+    gears: {
+      name: 'Gear Machine', how: 'Place the gears so the golden wheel turns the right way',
+      about: 'The orange motor is turning, but the golden wheel is waiting. Put gears in between to carry the motion to it. Two gears that touch turn in opposite directions, so the number of gears matters. When the golden wheel turns the way its arrow points, the machine works.',
+      steps: ['Choose a version: one wheel, two wheels, or a machine you build together.', 'Look at the orange motor and at the arrow on the golden wheel.', 'Hold your finger over an empty hole for a moment to add a gear. Hold it over a gear to take it out. Without a camera, just tap.', 'When the golden wheel turns green, the machine is done. There are eight machines.'],
+      tips: ['If the golden wheel is red, it is turning the wrong way. Try making the path one gear longer.', 'If three gears all touch each other, the machine jams. Take one out.', 'The fewer gears you use, the more stars you keep.', 'If you get stuck, wait a little and the right place starts to glow.'],
     },
     simon: {
       name: 'Colour memory', how: 'Repeat the colours in the same order',

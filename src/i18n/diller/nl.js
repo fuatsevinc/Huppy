@@ -93,6 +93,7 @@ export default {
       treasure: 'Tik op het punt uit de aanwijzing: het eerste getal gaat naar links of rechts, het tweede omhoog of omlaag',
       tug: 'Tik eerder dan je tegenstander op de kaart met het antwoord',
       prism: 'Tik op de spiegels om ze te draaien en breng het licht naar het kristal',
+      gears: 'Tik op de gaten om tandwielen te plaatsen en laat het gouden wiel met de pijl mee draaien',
       simon: 'Tik de kleuren in dezelfde volgorde aan',
       rps: 'Tik op steen, papier of schaar',
       beat: 'Tik op de ring als de bal er is',
@@ -130,6 +131,7 @@ export default {
     compass: ['N', 'O', 'Z', 'W'],
     alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
     versions: {
+      gears: { kolay: 'Eén wiel: vanaf 7', zor: 'Twee wielen: vanaf 10', iki: 'Samen: 2 spelers' },
       prism: { kolay: 'Eén licht: vanaf 7', zor: 'Gesplitst licht: vanaf 10', iki: 'Twee lichten: samen' },
       tug: { kolay: 'Makkelijke tafels: vanaf 7', zor: 'Moeilijke tafels: vanaf 9', iki: 'Met z’n tweeën' },
       treasure: { kolay: 'Zandeiland: vanaf 8', zor: 'Vier kwadranten: vanaf 11', iki: 'Met z’n tweeën: verborgen schat' },
@@ -531,6 +533,12 @@ export default {
       about: 'In de donkere grot schijnt een lamp. Licht gaat rechtdoor en buigt af als het een spiegel raakt. Draai je de spiegels goed, dan bereikt het licht het kristal en gaat dat stralen. Hoe minder je draait, hoe meer sterren je houdt.',
       steps: ['Kies de versie: één licht, gesplitst licht of twee lichten die jullie samen sturen.', 'Volg het licht van de lamp met je ogen: welke spiegel raakt het en waar gaat het daarna heen?', 'Houd je vinger even boven een spiegel, dan draait hij. Zonder camera is tikken genoeg.', 'Stralen alle kristallen, dan is de kaart klaar. Er zijn acht kaarten.'],
       tips: ['Een rots houdt het licht tegen, dus je moet eromheen.', 'De roze glazen spiegel splitst het licht: een deel gaat rechtdoor en een deel buigt af.', 'Bij twee lichten wil elk kristal zijn eigen kleur. De een volgt geel, de ander blauw.', 'Kom je er niet uit, wacht dan even: een spiegel die je moet draaien, gaat stralen.'],
+    },
+    gears: {
+      name: 'Tandwielmachine', how: 'Plaats de tandwielen zodat het gouden wiel goed draait',
+      about: 'De oranje motor draait, maar het gouden wiel wacht nog. Zet er tandwielen tussen om de beweging door te geven. Twee tandwielen die elkaar raken, draaien tegengesteld, dus het aantal telt. Draait het gouden wiel zoals de pijl wijst, dan werkt de machine.',
+      steps: ['Kies de versie: één wiel, twee wielen of een machine die jullie samen bouwen.', 'Kijk naar de oranje motor en naar de pijl op het gouden wiel.', 'Houd je vinger even boven een leeg gat om een tandwiel te plaatsen. Boven een tandwiel haal je het weer weg. Zonder camera is tikken genoeg.', 'Wordt het gouden wiel groen, dan is de machine klaar. Er zijn acht machines.'],
+      tips: ['Is het gouden wiel rood, dan draait het de verkeerde kant op. Maak de weg één tandwiel langer.', 'Raken drie tandwielen elkaar allemaal, dan loopt de machine vast. Haal er één weg.', 'Hoe minder tandwielen je gebruikt, hoe meer sterren je houdt.', 'Kom je er niet uit, wacht dan even: de juiste plek gaat stralen.'],
     },
     simon: {
       name: 'Kleuren onthouden', how: 'Herhaal de kleuren in dezelfde volgorde',

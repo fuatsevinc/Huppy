@@ -93,6 +93,7 @@ export default {
       treasure: 'Chạm vào điểm trong gợi ý: số đầu là sang trái hoặc phải, số sau là lên hoặc xuống',
       tug: 'Chạm vào thẻ có kết quả trước đối thủ',
       prism: 'Chạm vào gương để xoay và đưa ánh sáng đến viên pha lê',
+      gears: 'Chạm vào các lỗ để lắp bánh răng và làm bánh xe vàng quay theo mũi tên',
       simon: 'Chạm vào các màu theo đúng thứ tự',
       rps: 'Chạm vào búa, bao hoặc kéo',
       beat: 'Chạm vào vòng tròn khi bóng rơi tới',
@@ -130,6 +131,7 @@ export default {
     compass: ['B', 'Đ', 'N', 'T'],
     alphabet: 'AĂÂBCDĐEÊGHIKLMNOÔƠPQRSTUƯVXY',
     versions: {
+      gears: { kolay: 'Một bánh xe: từ 7 tuổi', zor: 'Hai bánh xe: từ 10 tuổi', iki: 'Cùng chơi: 2 người' },
       prism: { kolay: 'Một luồng sáng: từ 7 tuổi', zor: 'Ánh sáng tách đôi: từ 10 tuổi', iki: 'Hai luồng sáng: cùng chơi' },
       tug: { kolay: 'Bảng nhân dễ: từ 7 tuổi', zor: 'Bảng nhân khó: từ 9 tuổi', iki: 'Hai người' },
       treasure: { kolay: 'Đảo cát: từ 8 tuổi', zor: 'Bốn góc phần tư: từ 11 tuổi', iki: 'Hai người: kho báu ẩn' },
@@ -531,6 +533,12 @@ export default {
       about: 'Trong hang tối có một ngọn đèn đang sáng. Ánh sáng đi thẳng và đổi hướng khi gặp gương. Nếu bạn xoay gương đúng, ánh sáng sẽ đến viên pha lê và làm nó tỏa sáng. Xoay càng ít, bạn càng giữ được nhiều sao.',
       steps: ['Chọn kiểu chơi: một luồng sáng, ánh sáng tách đôi hoặc hai luồng sáng cùng giải.', 'Nhìn theo ánh sáng từ ngọn đèn: nó gặp gương nào và đi đâu tiếp?', 'Giữ ngón tay trên gương một chút, gương sẽ xoay. Khi không dùng camera, chỉ cần chạm.', 'Khi mọi viên pha lê đều sáng, bạn qua màn. Có tám màn.'],
       tips: ['Tảng đá chặn ánh sáng, vì vậy bạn phải cho ánh sáng đi vòng.', 'Gương kính màu hồng tách ánh sáng: một phần đi thẳng, một phần rẽ.', 'Khi có hai luồng sáng, mỗi viên pha lê cần đúng màu của nó. Một người theo màu vàng, người kia theo màu xanh.', 'Nếu bị kẹt, hãy chờ một chút, chiếc gương cần xoay sẽ phát sáng.'],
+    },
+    gears: {
+      name: 'Cỗ máy bánh răng', how: 'Lắp bánh răng để bánh xe vàng quay đúng chiều',
+      about: 'Động cơ màu cam đang quay, còn bánh xe vàng đang chờ. Hãy lắp bánh răng vào giữa để truyền chuyển động đến nó. Hai bánh răng chạm nhau sẽ quay ngược chiều nhau, vì vậy số bánh răng rất quan trọng. Khi bánh xe vàng quay theo mũi tên, cỗ máy hoạt động.',
+      steps: ['Chọn kiểu chơi: một bánh xe, hai bánh xe hoặc cỗ máy cùng nhau lắp.', 'Nhìn động cơ màu cam và mũi tên trên bánh xe vàng.', 'Giữ ngón tay trên lỗ trống một chút để lắp bánh răng. Giữ trên bánh răng để tháo ra. Khi không dùng camera, chỉ cần chạm.', 'Khi bánh xe vàng chuyển sang màu xanh lá, cỗ máy đã xong. Có tám cỗ máy.'],
+      tips: ['Nếu bánh xe vàng màu đỏ, nó đang quay ngược chiều. Hãy thử thêm một bánh răng cho đường dài hơn.', 'Nếu ba bánh răng cùng chạm nhau, cỗ máy sẽ bị kẹt. Hãy tháo một cái ra.', 'Dùng càng ít bánh răng, bạn càng giữ được nhiều sao.', 'Nếu bị kẹt, hãy chờ một chút, vị trí đúng sẽ phát sáng.'],
     },
     simon: {
       name: 'Nhớ màu sắc', how: 'Lặp lại các màu theo đúng thứ tự',
