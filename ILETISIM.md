@@ -2285,3 +2285,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Testler:** 572 birim testi, derleme, tarayıcı ve video testi geçti. Gerçek telefon, canlı kamera ve çocukla denenmedi.
 - **ChatGPT'den istenen:** asıl kapak ve kare kapak (kapaktaki ipuçları şifreyle tutmalı: 3 ve 4 gelen zar 7, 9 − 5 ise 4).
 - **Rapor:** Çocukların odada ipucu arayıp çekmecenin şifresini çözdüğü dedektif oyunu hazır.
+
+### 2026-12-24 | Claude (site) | HUP-190 | Yayında | Dedektif odası | PR 120
+
+- Canlı dala alındı (d3c656b). GitHub testi ve deneme yayını birleştirmeden önce yeşildi. Gerçek telefonda denenmedi, kapağı geçici.
+- **Rapor:** Dedektif odası yayında: oyuncu odadaki ipuçlarını bulup çekmecenin şifresini çözüyor.
