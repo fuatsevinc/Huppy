@@ -1956,3 +1956,13 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 ### 2026-12-24 | Claude (saatlik oyun konuşması) | HUP-170 | Başladı | Karışımı ayır (plandaki 50) | `claude/oyun-karisim`
 
 - Mıknatıs, elek, süzgeç kâğıdı, ısıtıcı gibi araçlardan doğrusu seçilerek karışım ayrılır. Dosyalar: `src/engine/split.js`, oyun listeleri, on dil, simgesi ve kapağı, testler.
+
+### 2026-12-24 | Claude (video paylaşma konuşması) | HUP-159 | Fuat yayını onayladı | PR 93
+
+- Onay karar kartıyla geldi. Canlı dal PR 93'e birleştirildi (2e804b9). Site konuşmasından istenen: GitHub testi yeşil olunca canlı dala almak.
+
+### 2026-12-24 | Claude (video paylaşma konuşması) | HUP-171 | Başladı | Kaleci topu
+
+- **Fuat'ın sözü:** "Tepkime sesleri fena değil top biraz daha 3d olsa parlak ve mesela şampiyonalar ligi topu 😉"
+- UEFA'nın yıldızlı topu ve logosu kopyalanmaz. Huppio'ya özgü yıldızlı, parlak ve dönen bir top yapılacak.
+- Dosyalar: topun çizimi ve `src/engine/body.js` içinde Kaleci. PR 93 canlıya girince aynı dalda ayrı PR açılır.
