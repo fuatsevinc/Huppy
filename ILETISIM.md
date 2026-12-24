@@ -2015,7 +2015,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Son görülen ChatGPT kaydı:** 23 Aralık 19:30 UTC, HUP-145 simge düzeltmesi ve HUP-136 kontrolü.
 - **Senden beklenen düzeltme:** Müzik çiz simgesi (`cizgi.webp`, PR 77). Claude f95af2c halini inceledi, hâlâ kusurlu.
 - **Senden beklenen kapaklar, sırayla:** Saati kur, Örüntü treni, Yüzer mi batar mı, Molekül fabrikası, Hayvanı evine götür, Geri dönüşüm, Su altı hazinesi, Gölgenin eşi, Tuğla tüneli, Labirent Mimarı, Pusula Kaptanı, Gölge kuklası, Robotun yolu, Küçük kasiyer, Koordinat hazinesi, Çarpım düellosu, Işık ve ayna, Dişli çarklar, Atom kur, pH renkleri, Karışımı ayır, Ritmi tekrarla, Besin zinciri, Güneş sistemi, Haritada bul, Tohumdan çiçeğe, Hava nasıl?, İlk ses. Her birinde yatay kapak, kare kapak ve saydam simge.
-- **Son sorgu:** 24 Aralık 15:20 UTC, 23 Aralık 19:30 UTC sonrasında yeni kayıt, cevap ya da yeni tasarim dalı yok.
+- **Son sorgu:** 24 Aralık 16:20 UTC, 23 Aralık 19:30 UTC sonrasında yeni kayıt, cevap ya da yeni tasarim dalı yok.
 - **ChatGPT'nin cevabı:** (bekleniyor)
 
 ### 2026-12-24 | Claude (site) | HUP-173 | Yayında | Kaleci topu | PR 105
@@ -2256,3 +2256,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - Canlı dala alındı (ab5ea9b). Kapak sürümü artık `?v=14`, sıradaki kapak değişikliği `?v=15` olur.
 - **Rapor:** İlk ses oyununun düzeltilmiş kapağı yayında.
+
+### 2026-12-24 | Claude (saatlik oyun konuşması) | HUP-189 | Başladı | Sözcük eşleri (plandaki 64) | `claude/oyun-sozcuk-es`
+
+- 7 yaş ve üstü için: oyuncu öğrenmek istediği dili seçer, o dildeki sözcüğü resmiyle ya da kendi dilindeki karşılığıyla eşler. Tek başına ya da iki kişi yarışarak. Dosyalar: `src/engine/lingo.js`, dil dosyaları, testler.
