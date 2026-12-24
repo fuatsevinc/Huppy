@@ -1,0 +1,29 @@
+// "Maske atölyesi" parçaları: kulaklar (k-), burunlar (b-) ve şapkalar. Kulak tek çizilir, oyunda aynalanıp iki yana konur; buradaki sağ kulaktır.
+// Ölçüler props.js ile aynıdır: ortası (0, 0), yarıçapı 80.
+import { THREE, V, G, at, ball, tube, bar, lathe, blob, cap, egg, mat, TAU } from './kit.js';
+import { DARK, oval, PINK, smile, soft, WHITE } from './animals.js';
+const gloss = (c, o = {}) => mat(c, { roughness: .2, clearcoat: 1, ...o }), ring = (R, r, m, y, sq = .32) => at(new THREE.Mesh(new THREE.TorusGeometry(R, r, 20, 80), m), 0, y, 0, 0, 0, 0, [1, sq, 1]);
+const whiskers = (c, y = 6) => [-1, 1].flatMap(s => [-1, 0, 1].map(k => tube([V(s * 24, y + k * 5, 22), V(s * 48, y + k * 12 - 3, 20), V(s * 74, y + k * 21, 12)], 1.9, c))), muzzle = c => [-1, 1].map(s => oval(soft(c), s * 19, 8, 8, 27, 24, 18));
+const flower = (c, x, y, z, r = 13) => G([0, 1, 2, 3, 4].map(i => oval(soft(c), x + Math.cos(i / 5 * TAU) * r, y + Math.sin(i / 5 * TAU) * r, z, r * .74, r * .74, 5)), oval(gloss('#ffcb2e'), x, y, z + 5, r * .55, r * .55, 5));
+export const MASKS = {
+  'k-ayi': () => G(blob([egg(V(0, 0), 60, 58, 26), cap(V(-14, 40), V(-20, 60), 34, 30)], 8, soft('#9b6238')), oval(soft('#e0b27c'), 4, 2, 20, 34, 33, 12)),
+  'k-kopek': () => blob([cap(V(-24, -48), V(18, 34), 24, 34)], 2, soft('#8d5128')),
+  'k-tavsan': () => G(blob([egg(V(0, -6), 27, 72, 20), cap(V(0, 40), V(-4, 62), 24, 20)], 6, soft('#f4effb')), oval(PINK, 1, -8, 16, 14, 50, 8)),
+  'k-fare': () => G(oval(soft('#a9a6bd'), 0, 0, 0, 74, 72, 20), oval(PINK, 0, 3, 15, 52, 51, 9)),
+  'k-inek': () => G(blob([cap(V(-40, 34), V(-26, -34), 17, 9), cap(V(-26, -34), V(-34, -56), 9, 6)], 4, soft('#f6d58a')), blob([cap(V(-30, 46), V(48, 30), 18, 21)], 2, soft('#4a3a45')), oval(PINK, 24, 36, 18, 28, 10, 7, -.2)),
+  'k-tilki': () => G(blob([cap(V(-6, 46), V(8, -58), 46, 9)], 2, soft('#ff8630')), at(blob([cap(V(-3, 44), V(6, -26), 27, 6)], 2, soft('#fff4e6')), 0, 0, 30), at(blob([cap(V(7, -52), V(8, -62), 13, 9)], 2, soft('#5a2c1c')), 0, 0, 1)),
+  'k-kedi': () => G(blob([cap(V(-6, 40), V(6, -46), 50, 10)], 2, soft('#8f97a8')), at(blob([cap(V(-3, 42), V(5, -16), 28, 7)], 2, PINK), 0, 0, 34)),
+  'k-fil': () => G(blob([egg(V(6, -14), 66, 58, 14), egg(V(-6, 32), 46, 44, 14)], 14, soft('#8fa6c9')), blob([egg(V(10, -10), 44, 38, 8), egg(V(0, 26), 30, 30, 8)].map(e => ({ ...e, c: V(e.c.x, e.c.y, 14) })), 12, soft('#f5b9cc'))),
+  'b-ayi': () => G(oval(soft('#e0b27c'), 0, 10, 0, 62, 48, 28), oval(DARK, 0, -10, 27, 25, 18, 14), oval(WHITE, -8, -16, 40, 6, 4, 2), smile(18, 29, 19)),
+  'b-kopek': () => G(oval(mat('#ff5d7d', { roughness: .3, clearcoat: .8 }), 0, 48, 18, 15, 24, 8), muzzle('#fff0d6'), oval(DARK, 0, -14, 28, 24, 17, 14), oval(WHITE, -7, -20, 41, 6, 4, 2)),
+  'b-tavsan': () => G([-1, 1].map(s => at(blob([cap(V(0, 30), V(0, 46), 9, 9)], 2, mat('#ffffff', { roughness: .15, clearcoat: 1 })), s * 9.5, 4, 12)), muzzle('#ffffff'), oval(PINK, 0, -12, 28, 15, 11, 10), whiskers(soft('#c9bfe0'))),
+  'b-fare': () => G(oval(soft('#c4c1d6'), 0, 8, 0, 42, 32, 24), oval(PINK, 0, -6, 30, 19, 16, 15), oval(WHITE, -6, -12, 44, 5, 4, 2), whiskers(soft('#6d6a80'), 10)),
+  'b-inek': () => G(oval(soft('#ff9bb4'), 0, 6, 0, 72, 46, 26), [-1, 1].map(s => oval(soft('#c9506f'), s * 28, -2, 23, 10, 13, 5)), smile(24, 25, 20)),
+  'b-tilki': () => G([-1, 1].map(s => at(blob([cap(V(0, 0), V(s * 26, 6), 25, 17)], 2, soft('#fffaf0')), s * 12, 10, 4)), at(blob([cap(V(0, 0), V(0, -34), 22, 12)], 2, soft('#ff8630')), 0, -8, 4), oval(DARK, 0, 0, 32, 20, 15, 13), oval(WHITE, -6, -5, 44, 5, 3.5, 2)),
+  'b-kedi': () => G(muzzle('#ffffff'), at(blob([cap(V(-8, 0), V(8, 0), 9, 9), cap(V(0, 0), V(0, 7), 10, 6)], 4, PINK), 0, -14, 28), whiskers(soft('#5d6476'))),
+  'b-fil': () => { const g = soft('#8fa6c9'), P = [V(0, -52, 6), V(2, -22, 22), V(0, 10, 28), V(6, 38, 26), V(28, 54, 24), V(50, 42, 24)], w = soft('#7288ac'); return G(blob([cap(P[0], P[1], 27, 25), cap(P[1], P[2], 25, 22), cap(P[2], P[3], 22, 19), cap(P[3], P[4], 19, 17), cap(P[4], P[5], 17, 17)], 8, g), [[1, -26, 45, 15], [1, -6, 48, 14], [1, 14, 48, 13]].map(([x, y, z, r]) => tube([V(x - r, y - 2, z - 5), V(x, y + 3, z + 1), V(x + r, y - 2, z - 5)], 1.8, w)), oval(soft('#5d6f92'), 55, 30, 27, 8, 5, 8)); },
+  parti: () => G(at(lathe([[0, 78], [4, 74], [50, -46], [48, -50], [0, -50]], gloss('#7a4dff')), 0, 6, 0, .1), [[-13, 26, 27, '#ffcb2e'], [16, 34, 26, '#ff4f8f'], [2, 0, 24, '#34d1c4'], [-26, 44, 24, '#ff4f8f'], [30, 48, 22, '#ffcb2e'], [6, 46, 36, '#ffffff'], [5, -28, 14, '#ffcb2e']].map(([x, y, z, c]) => oval(gloss(c), x, y, z + 5, 7, 7, 5)), at(ball(15, soft('#ffcb2e'), 32), 0, -70, 0), Array.from({ length: 14 }, (_, i) => { const a = i / 14 * TAU; return at(ball(8, soft(i % 2 ? '#ffcb2e' : '#ff4f8f'), 24), Math.cos(a) * 48, 56 + Math.sin(a) * 9, Math.sin(a) * 30); })),
+  silindir: () => G(at(lathe([[0, 62], [46, 62], [50, 56], [44, 0], [43, -40], [76, -44], [80, -50], [74, -54], [0, -54]], gloss('#2a2140')), 0, 2, 0, .18), at(lathe([[44.5, -16], [46, -18], [45, -38], [43, -39]], gloss('#ff3d5a')), 0, 2, 0, .18), flower('#ffffff', 28, 22, 40, 10)),
+  korsan: () => G(blob([egg(V(0, 0), 52, 44, 20), egg(V(-44, 22), 30, 20, 16), egg(V(44, 22), 30, 20, 16)], 14, soft('#231a38')), tube([V(-74, 24, 14), V(-46, -4, 18), V(0, -40, 18), V(46, -4, 18), V(74, 24, 14)], 4.5, gloss('#ffcb2e')), oval(WHITE, 0, -4, 20, 17, 16, 7), oval(WHITE, 0, 10, 20, 10, 8, 6), [-1, 1].map(s => oval(DARK, s * 6.5, -4, 26, 4.5, 5.5, 3)), [-1, 1].map(s => bar(V(-22 * s, 14, 20), V(22 * s, 30, 20), 3.6, WHITE))),
+  cicek: () => G(ring(66, 7, soft('#46a83c'), 10, .3), [['#ff4f8f', -62, 14, 14], ['#ffffff', -38, 26, 26], ['#ffa51f', -9, 31, 34], ['#ff4f8f', 21, 30, 32], ['#8c5cf0', 47, 23, 24], ['#ffffff', 66, 10, 10]].map(([c, x, y, z], i) => flower(c, x, y - 4, z, i === 2 ? 15 : 13)), [-52, -23, 7, 35].map((x, i) => oval(soft('#5fc94f'), x, 6 + i % 2 * 4, 22, 9, 5, 4, i % 2 ? .6 : -.6))),
+};

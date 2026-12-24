@@ -31,6 +31,7 @@ export const scenes = {
   sling:  ['#ffa45c','#a8321a','topbot1 yildiz robot-sevinc'],
   brick:  ['#7a4df0','#1c1046',''],
   sketch: ['#6a2bd0','#180833',''],
+  mask: ['#ffb3cf','#d6417f','robot-sevinc m-k-tavsan m-b-kedi m-parti m-k-fare m-b-ayi m-korsan m-k-kedi m-b-inek m-cicek'],
   facts: ['#7a5bd6','#2a1f66','ordek ayi roket g-saturn g-gunes h-penguen g-mars'],
   boxes: ['#8fdcf7','#4c9a3f','ordek ayi'],
   lamp: ['#2b2a72','#141040','h-tilki h-tavsan h-ayi'],
@@ -386,6 +387,11 @@ export function paint(ctx, id, time, target) {
       if(X>0){ run('#ffd9fb',4,max(12,X-11),Math.min(86,X)); line('#ff2fe650',4,X,0,X,100); line('#ff4fe9',1.3,X,0,X,100); if(X>12&&X<86){ oval('#ff18e060',X,at(X),10); oval('#ff18e0',X,at(X),6.5); oval('#fff',X,at(X),2.2); note(X+5,at(X)-13-3*beat,'#ffeb59'); } }
       else { oval('#c8ff3c',end,at(end),3.4); oval('#fff',end,at(end),1.4); }
       break;
+    }
+    case 'mask': {
+      // Robot sırayla üç maske takar: önce kulaklar, sonra burun ve şapka gelir.
+      const t=time, u=t/2.2%3, i=Math.floor(u), v=u-i, y=62+sin(t*4)*1, k=a=>Math.min(1,Math.max(0,(v-a)*7))+.001, [e,b,h]=[['tavsan','kedi','parti'],['fare','ayi','korsan'],['kedi','inek','cicek']][i], [d,q,s]=[[13,33,54],[25,25,32],[18,25,31]][i], ear=j=>{ x.save(); x.translate(50+j*d,y-q-3); x.rotate(j*(.08+sin(t*6)*.05)); x.scale(j,1); draw('m-k-'+e,0,0,s*k(.05)); x.restore(); };
+      draw('robot-sevinc',50,y,84); draw('m-'+h,50,y-[47,36,31][i],[38,56,46][i]*k(.4)); ear(-1); ear(1); draw('m-b-'+b,50,y-8,[31,24,28][i]*k(.22)); break;
     }
     case 'facts': {
       // Soru gelir, doğru kart yeşillenir, ördeğin roketi gezegene doğru bir adım gider.
