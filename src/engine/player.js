@@ -57,6 +57,7 @@ import './dig.js';
 import './lamp.js';
 import './boxes.js';
 import './facts.js';
+import './mimic.js';
 import './brick.js';
 import './sling.js';
 import './sketch.js';
@@ -155,10 +156,11 @@ $('volbox').onkeydown = e => { if (e.key === 'Escape') { e.stopPropagation(); vo
 // Vücut oyunları beden takibiyle, ötekiler el takibiyle oynanır. Televizyonda eller de uzaktan görülsün diye hep beden izlenir.
 const tv = 'tv' in shell.dataset, onTv = g => !g.fingers, usesBody = id => { const g = GAMES.find(g => g.id === id); return !!g.body || tv; };
 // Üç boyutlu sahne yalnızca elde tutulan çalgılarda iner. Açılamazsa oyun çalgısız, sesle sürer.
-let stage = null; const held = id => !!GAMES.find(g => g.id === id).held, family = id => !!GAMES.find(g => g.id === id).family, loaded = id => (touch || (usesBody(id) ? poser : hands && crowd === (family(id) ? 4 : 2) && (facer || !family(id)))) && (!held(id) || stage != null);
-async function need(id, progress) { await Promise.all([loadSprites(ROOT), loadSprites(ROOT, GAMES.find(g => g.id === id)?.art || [])]); if (held(id)) stage ??= await import('./stage3d.js').then(m => new m.Stage(2, 2)).catch(e => { console.error(e); return false; }); if (touch) return; if (usesBody(id)) { poser ??= await loadBody(progress); return; }
+let stage = null, bot = null, mimics = false; const held = id => !!GAMES.find(g => g.id === id).held, has = (id, k) => !!GAMES.find(g => g.id === id)[k], family = id => !!GAMES.find(g => g.id === id).family, loaded = id => (touch || (usesBody(id) ? poser : hands && crowd === (family(id) ? 4 : 2) && (facer || !family(id)))) && (!held(id) || stage != null) && (!has(id, 'bot') || bot != null) && (touch || !facer || mimics === has(id, 'faces'));
+async function need(id, progress) { await Promise.all([loadSprites(ROOT), loadSprites(ROOT, GAMES.find(g => g.id === id)?.art || [])]); if (held(id)) stage ??= await import('./stage3d.js').then(m => new m.Stage(2, 2)).catch(e => { console.error(e); return false; }); if (has(id, 'bot')) bot ??= await import('./robot3d.js').then(m => new m.BotStage()).catch(e => { console.error(e); return false; }); if (touch) return; if (usesBody(id)) { poser ??= await loadBody(progress); return; }
   // Ailece oynanan oyunda dört el ve dört yüz izlenir; ötekilerde iki el yeter ve daha hızlıdır.
   const fam = family(id); hands ??= await loadHands(fam && progress ? p => progress(p * .8) : progress); if (fam) facer ??= await loadFaces(p => progress?.(.8 + p * .2));
+  if (facer && mimics !== has(id, 'faces')) { await facer.setOptions({ outputFaceBlendshapes: has(id, 'faces') }); mimics = has(id, 'faces'); }
   const n = fam ? 4 : 2; if (crowd !== n) { await hands.setOptions({ numHands: n }); crowd = n; } }
 function openCamera() {
   const md = navigator.mediaDevices; if (!md) throw new Error('kamera yok');
@@ -205,7 +207,7 @@ const screenSize = () => { const r = clamp(innerWidth / innerHeight, .5, 2); ret
 // Telefon dönünce ölçüler değişir. Puan, can ve süre korunur; alan yeni ekrana göre kurulur ve oyun geri sayımla sürer.
 function rotate() {
   setup(); body = null; tracks = []; if (!game) return;
-  game.stop(); game = game.turned(W, H, picks[mode]); game.view = { frame, get stage() { return stage; } };
+  game.stop(); game = game.turned(W, H, picks[mode]); game.view = { frame, get stage() { return stage; }, get bot() { return bot; } };
 }
 // Nesne boyama yalnızca "Tel ve boya" açılınca hazırlanır; öbür oyunlar 6 MB daha az indirir.
 let segModel = null;
@@ -298,7 +300,7 @@ function playGame(now, dt) {
   $('film').textContent = rec ? T.filmEnd : T.film; $('again2').hidden = !game.over || menuOpen || choosing || game.clock - game.endAt < 1.3; finishFrame(now);
 }
 function play(id) {
-  game?.stop(); mode = id; counter.start(id, { dokunma: !!touch, tv }); body = null; if (touch) { touch.clear(); document.activeElement?.blur(); } if (ROLLS[id]) loadSprites(ROOT, [ROLLS[id]]); menu(false); clearAll(); tracks = []; toastUntil = 0; choose(false); game = id === 'free' ? null : new Game(id, W, H, sound, { ...picks[id], touch: !!touch }); if (game) game.view = { frame, get stage() { return stage; } }; $('hudbtn').style.visibility = touch || game?.def.held || game?.def.bare || game?.def.plain ? 'hidden' : ''; versionButton(); if (!game && !touch) { try { paintReady(); } catch (e) { console.error(e); toast(T.paintFail); } } $('clear').style.visibility = game && !game.def.bare ? 'hidden' : ''; $('clear').toggleAttribute('data-h', id === 'sketch'); faces = []; shell.classList.toggle('tuval', !game || !!game.def.bare); $('again2').hidden = true;
+  game?.stop(); mode = id; counter.start(id, { dokunma: !!touch, tv }); body = null; if (touch) { touch.clear(); document.activeElement?.blur(); } if (ROLLS[id]) loadSprites(ROOT, [ROLLS[id]]); menu(false); clearAll(); tracks = []; toastUntil = 0; choose(false); game = id === 'free' ? null : new Game(id, W, H, sound, { ...picks[id], touch: !!touch }); if (game) game.view = { frame, get stage() { return stage; }, get bot() { return bot; } }; $('hudbtn').style.visibility = touch || game?.def.held || game?.def.bare || game?.def.plain ? 'hidden' : ''; versionButton(); if (!game && !touch) { try { paintReady(); } catch (e) { console.error(e); toast(T.paintFail); } } $('clear').style.visibility = game && !game.def.bare ? 'hidden' : ''; $('clear').toggleAttribute('data-h', id === 'sketch'); faces = []; shell.classList.toggle('tuval', !game || !!game.def.bare); $('again2').hidden = true;
 }
 // ---- sürümler: üst sırada çalgı ya da zorluk, altında oyunun sürümleri. Seçim bu açılış boyunca hatırlanır.
 const picks = {}; let choosing = false;
@@ -401,14 +403,16 @@ function onStrip(p) {
 function useStrip([k, t], now) { k === 'color' ? setColor(t, now) : setSize(1 - t, now); }
 
 // ---- eller
-let body = null, faces = [], faceTurn = false, costH = 0, costF = 0, faceId = 0;
+let body = null, faces = [], faceTurn = 0, costH = 0, costF = 0, faceId = 0;
 // Aile: eller ve yüzler. Cihaz ikisine birden yetişemiyorsa sırayla birer kare izlenir.
 function trackFamily(now) {
+  // Yüzle oynanan oyunda yüz her karede, eller yalnızca düğmeler için seyrek izlenir.
+  if (game.def.faces) { trackFaces(now); if (++faceTurn % 6 === 0) trackHands(now); return; }
   const both = costH + costF < 24; faceTurn = !faceTurn; let t = performance.now(); if (both || !faceTurn) { trackHands(now); costH += (performance.now() - t - costH) * .15; t = performance.now(); } if (both || faceTurn) { trackFaces(now); costF += (performance.now() - t - costF) * .15; }
 }
 function trackFaces(now) {
-  const found = (facer?.detectForVideo(frame, now).faceLandmarks || []).map(l => FACE.map(i => ({ x: l[i].x * W, y: l[i].y * H }))), next = [], mid = p => ({ x: (p[0].x + p[18].x) / 2, y: (p[0].y + p[18].y) / 2 });
-  for (const p of found) { const c = mid(p), f = faces.filter(f => !next.includes(f)).sort((a, b) => dist(mid(a.p), c) - dist(mid(b.p), c))[0], same = f && dist(mid(f.p), c) < dist(p[0], p[18]) * .9; next.push(same ? Object.assign(f, { p, seen: now }) : { id: faceId++, p, seen: now }); }
+  const seen = facer?.detectForVideo(frame, now), scores = (seen?.faceBlendshapes || []).map(b => Object.fromEntries(b.categories.map(c => [c.categoryName, c.score]))), found = (seen?.faceLandmarks || []).map(l => FACE.map(i => ({ x: l[i].x * W, y: l[i].y * H }))), next = [], mid = p => ({ x: (p[0].x + p[18].x) / 2, y: (p[0].y + p[18].y) / 2 });
+  for (const [i, p] of found.entries()) { const s = scores[i], c = mid(p), f = faces.filter(f => !next.includes(f)).sort((a, b) => dist(mid(a.p), c) - dist(mid(b.p), c))[0], same = f && dist(mid(f.p), c) < dist(p[0], p[18]) * .9; next.push(same ? Object.assign(f, { p, s, seen: now }) : { id: faceId++, p, s, seen: now }); }
   for (const f of faces) if (!next.includes(f) && now - f.seen < 250 && next.length < 4) next.push(f); faces = next;
 }
 // Beden: 33 nokta. El oyunları için bileklerin yerine çizilmiş birer el konur; uzaktan gerçek parmaklar seçilemez.

@@ -88,7 +88,7 @@ export class Game {
   // Ekran dönünce aynı oyunun yeni ölçülerdeki hâli. Konumlar yeniden kurulur, ilerleme taşınır.
   turned(W, H, pick) {
     const g = new Game(this.id, W, H, this.sound, { ...pick, kind: this.kind?.id, mode: this.mode?.id, touch: this.touch });
-    for (const k of ['score', 'lives', 'left', 't', 'clock', 'level', 'series', 'bestSeries', 'lastGood', 'met', 'over', 'endAt', 'record', 'best', 'party', 'ending', 'seq', 'chart', 'stars', 'tune', 'lesson', 'board', 'round', 'wonAt', 'idle', 'quiz_', 'right_', 'trace_', 'seek_', 'pairs_', 'row_', 'hockey_', 'color_', 'rooms_', 'count_', 'up_', 'circuit_', 'differ_', 'beam_', 'scale_', 'pizza_', 'hours_', 'train_', 'float_', 'molecule_', 'homes_', 'recycle_', 'words_', 'sea_', 'shade_', 'maze_', 'compass_', 'puppet_', 'route_', 'cashier_', 'treasure_', 'tug_', 'prism_', 'gears_', 'atom_', 'acid_', 'split_', 'echo_', 'chain_', 'solar_', 'atlas_', 'grow_', 'weather_', 'onset_', 'lingo_', 'sleuth_', 'dig_', 'lamp_', 'boxes_', 'facts_', 'sling_', 'brick_', 'found_', 'last_', 'sketch_']) if (this[k] !== undefined) g[k] = this[k];
+    for (const k of ['score', 'lives', 'left', 't', 'clock', 'level', 'series', 'bestSeries', 'lastGood', 'met', 'over', 'endAt', 'record', 'best', 'party', 'ending', 'seq', 'chart', 'stars', 'tune', 'lesson', 'board', 'round', 'wonAt', 'idle', 'quiz_', 'right_', 'trace_', 'seek_', 'pairs_', 'row_', 'hockey_', 'color_', 'rooms_', 'count_', 'up_', 'circuit_', 'differ_', 'beam_', 'scale_', 'pizza_', 'hours_', 'train_', 'float_', 'molecule_', 'homes_', 'recycle_', 'words_', 'sea_', 'shade_', 'maze_', 'compass_', 'puppet_', 'route_', 'cashier_', 'treasure_', 'tug_', 'prism_', 'gears_', 'atom_', 'acid_', 'split_', 'echo_', 'chain_', 'solar_', 'atlas_', 'grow_', 'weather_', 'onset_', 'lingo_', 'sleuth_', 'dig_', 'lamp_', 'boxes_', 'facts_', 'mimic_', 'sling_', 'brick_', 'found_', 'last_', 'sketch_']) if (this[k] !== undefined) g[k] = this[k];
     if (g.seq) { g.show = 0; g.at = 0; g.next = .6; } g.demo = this.demo; if (g.t) { g.wait = 0; g.hold(); } return g;
   }
   how() { return this.mode?.how ? T[this.mode.how] : this.touch && T.touch[this.id] || howOf(this.id); }
@@ -116,8 +116,8 @@ export class Game {
   ready(dt, n) {
     if (this.over || this.demo || this.def.free || this.touch) return true;
     this.away = n ? 0 : this.away + dt; this.met ||= n > 0;
-    if (!this.met) { this.ask = T.handShow; return false; }
-    if (this.away > 1.5) { this.ask = T.handWait; return false; }
+    if (!this.met) { this.ask = this.def.faces ? T.mimicWords[0] : T.handShow; return false; }
+    if (this.away > 1.5) { this.ask = this.def.faces ? T.mimicWords[1] : T.handWait; return false; }
     if (this.ask) { this.ask = ''; if (this.t > 0) this.hold(1); }
     return true;
   }
