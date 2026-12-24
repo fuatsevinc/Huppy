@@ -31,6 +31,7 @@ export const scenes = {
   sling:  ['#ffa45c','#a8321a','topbot1 yildiz robot-sevinc'],
   brick:  ['#7a4df0','#1c1046',''],
   sketch: ['#6a2bd0','#180833',''],
+  atlas: ['#5cc3f5','#1f6fc0','yerkure'],
   solar: ['#3a2390','#0c0d38','g-gunes g-dunya g-mars g-jupiter g-saturn'],
   chain: ['#7fd3ff','#2f8a3a','h-ot h-cekirge h-kurbaga h-yilan'],
   echo: ['#ee6fbd','#5a1d78','d-floor d-tom1 d-snare robot-merhaba'],
@@ -376,6 +377,10 @@ export function paint(ctx, id, time, target) {
       if(X>0){ run('#ffd9fb',4,max(12,X-11),Math.min(86,X)); line('#ff2fe650',4,X,0,X,100); line('#ff4fe9',1.3,X,0,X,100); if(X>12&&X<86){ oval('#ff18e060',X,at(X),10); oval('#ff18e0',X,at(X),6.5); oval('#fff',X,at(X),2.2); note(X+5,at(X)-13-3*beat,'#ffeb59'); } }
       else { oval('#c8ff3c',end,at(end),3.4); oval('#fff',end,at(end),1.4); }
       break;
+    }
+    case 'atlas': {
+      // Küre sallanır, işaretler sırayla düşer.
+      draw('yerkure',50,44+sin(t*1.6)*1.5,70,sin(t*1.1)*.09); [['#ffcb2e',20,30],['#34c759',82,34],['#ff8fc8',76,72]].forEach(([c,u,v],i)=>{ const k=max(0,Math.min(1,t*1.5-i*1.1)), y=v-(1-k)*18, r=5.4; if(!k) return; x.globalAlpha=k; x.beginPath(); x.moveTo(u,y+r*2.3); x.quadraticCurveTo(u-r*1.25,y+r*.9,u-r,y); x.arc(u,y,r,Math.PI,0); x.quadraticCurveTo(u+r*1.25,y+r*.9,u,y+r*2.3); x.fillStyle=c; x.fill(); x.strokeStyle='#1c1430'; x.lineWidth=1.3; x.stroke(); x.beginPath(); x.arc(u,y,r*.42,0,7); x.fillStyle='#fff'; x.fill(); x.globalAlpha=1; }); break;
     }
     case 'solar': {
       // Dört gezegen Güneş'in çevresinde döner; yakın olan daha hızlı.

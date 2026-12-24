@@ -18,6 +18,8 @@ import { drawFront } from '../src/engine/hand.js';
 import { apart, newCount } from '../src/engine/count.js';
 import { jellyAt, makeThrow, path, RULES as BEAM, THROWS } from '../src/engine/beam.js';
 import { flow, wrong } from '../src/engine/circuit.js';
+import { apart as apartOnMap, CITIES, GAP as MAP_GAP, newAtlas, RULES as ATLAS, spotOf, VIEWS } from '../src/engine/atlas.js';
+import { COUNTRIES } from '../src/engine/atlas-data.js';
 import { FACTS, newTrip, PLANETS, RULES as TRIPS, SIZES as GLOBES } from '../src/engine/solar.js';
 import { ALSO, BEINGS, EATS, RULES as CHAINS, chains, eats, might, newChain } from '../src/engine/chain.js';
 import { RULES as ECHOES, deal as echoDeal, drift } from '../src/engine/echo.js';
@@ -2002,4 +2004,36 @@ test('güneş sistemi: gezegenler, tabla ve yazılar ekrana sığar, birbirine b
   for (const mode in TRIPS) for (let k = 0; k < 8; k++) for (const [W, H] of [[1280, 720], [1280, 640], [1280, 590], [960, 720], [640, 1280], [720, 1280], [640, 960], [720, 960]]) { const g = new Game('solar', W, H, null, { touch: true, mode }); g.wait = 0; g.update(1 / 60, []); g.solar_.k = k - 1; g.solarDeal(); const P = g.solarPlace(), Q = g.solar_, m = `${mode} ${k} ${W}x${H}`, A = PLANETS.map((p, i) => ({ ...P.at(i), r: P.big })), B = Q.things.map(t => ({ x: t.hx, y: t.hy, r: t.r * 1.08 })), D = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
     for (const a of A) { assert.ok(a.x + a.r <= W + 1 && a.x - a.r > 0, m); assert.ok(a.y - a.r > P.text.y + P.text.z * .6, `${m} yazı`); } A.forEach((a, i) => A.forEach((b, j) => i < j && assert.ok(D(a, b) > a.r * 1.7, `${m} ${i} ${j}`))); const low = Math.max(...A.map(a => a.y + a.r + g.U * .032));
     for (const b of B) { assert.ok(b.x - b.r > 0 && b.x + b.r < W && b.y + b.r * 1.35 < H * .885, `${m} tabla ${b.y}`); assert.ok(b.y - b.r * .85 > low - 1, `${m} tabla üst ${b.y - b.r} ${low}`); for (const c of B) if (c !== b) assert.ok(D(b, c) > b.r * 1.4, m); } if (Q.ask !== undefined) { assert.ok(P.card.y - P.card.h / 2 > low - 1, `${m} kart ${P.card.y - P.card.h / 2} ${low}`); assert.ok(P.card.y + P.card.h / 2 < H * .88, m); } }
+});
+
+// --- Haritada bul ---
+const mapper = (mode, W = 1280, H = 720) => { const g = new Game('atlas', W, H, null, { touch: true, mode }), t = new Touch(), step = (n = 1) => { for (let i = 0; i < n && !g.over; i++) g.update(1 / 60, t.hands(g, 1 / 60)); }; g.wait = 0; step(60); return { g, t, step }; };
+const pointAt = (s, k) => { const p = s.g.atlasXY(spotOf(k)); tap(s, p.x, p.y); s.step(2); };
+
+test('haritada bul: sorular kurallara uyar, seçenekler birbirinden ayrı', () => {
+  for (const mode in ATLAS) for (let i = 0; i < 40; i++) { const R = ATLAS[mode], list = newAtlas(mode); assert.equal(list.length, 12); assert.equal(new Set(list.map(q => q.target)).size, 12); for (const q of list) { assert.equal(q.cards.length, R.n); assert.ok(q.cards.includes(q.target)); assert.ok(q.cards.every(k => R.pools[q.view].includes(k))); q.cards.forEach((a, m) => q.cards.forEach((b, n) => m < n && assert.ok(apartOnMap(q.view, a, b) >= MAP_GAP, `${a} ${b}`))); } }
+  // Sınırı tartışmalı ülkeler sorulmaz ve veride durmaz.
+  for (const k of ['RU', 'UA', 'IL', 'PS', 'CY', 'IN', 'PK', 'CN', 'TW', 'MA', 'EH', 'RS', 'XK', 'GE', 'AM', 'AZ']) assert.ok(!(k in COUNTRIES), k);
+});
+
+test('haritada bul: her yerin adı on dilde var, işareti kendi bölgesinde', async () => {
+  for (const mode in ATLAS) for (const [v, pool] of Object.entries(ATLAS[mode].pools)) for (const k of pool) { const [a, b, c, d] = VIEWS[v], [x, y] = spotOf(k); assert.ok(x > a && x < c && y > b && y < d, `${v} ${k}`); }
+  const need = new Set(Object.values(ATLAS).filter(R => !R.cities).flatMap(R => Object.values(R.pools).flat())); for (const l of ['tr', 'de', 'en', 'fr', 'es', 'it', 'nl', 'pt', 'vi', 'ja']) { const find = o => o?.atlasWords ? o : o && typeof o === 'object' ? Object.values(o).map(find).find(Boolean) : null, D = find({ ...(await import(`../src/i18n/diller/${l}.js`)) }); assert.equal(D.cities.length, Object.keys(CITIES).length, l); for (const k of need) assert.ok(D.countries[k], `${l} ${k}`); }
+});
+
+test('haritada bul: yanlışsız oynayan tam puan alır', () => {
+  for (const mode in ATLAS) for (const [W, H] of [[1280, 720], [640, 1280], [720, 960]]) { const s = mapper(mode, W, H), { g } = s; let n = 0; while (!g.over && n++ < 700) { const Q = g.atlas_; if (Q.phase === 'plan' && g.atlasCam().still) { pointAt(s, Q.target); assert.equal(Q.wrong.length, 0, `${mode} ${Q.target}`); } else s.step(6); } assert.ok(g.over, mode); assert.equal(g.score, 24, mode); }
+});
+
+test('haritada bul: yanlış yer adıyla kalır, bir daha seçilmez, sonra ipucu çıkar', () => {
+  const s = mapper('zor'), { g } = s, Q = g.atlas_, [a, b] = Q.cards.filter(k => k !== Q.target); pointAt(s, a); assert.deepEqual(Q.wrong, [a]); pointAt(s, a); assert.deepEqual(Q.wrong, [a]); assert.equal(g.atlasHint(), null); pointAt(s, b); assert.equal(g.atlasHint(), Q.target); assert.equal(g.atlasSpots().length, 4); pointAt(s, Q.target); assert.equal(Q.phase, 'won'); assert.equal(g.score, 1); tap(s, 5, 5); s.step(5); assert.equal(g.score, 1);
+});
+
+test('haritada bul: ülkenin içi de sayılır; kamerada geçmek seçmez, kaybolan el sayılmaz', () => {
+  const g = new Game('atlas', 1280, 720, null, { mode: 'kolay' }), h = { hs: 90, l: [] }, pose = p => { h.l = Array.from({ length: 21 }, () => ({ x: p.x, y: p.y })); }, go = n => { for (let i = 0; i < n; i++) g.update(1 / 60, [h]); }; pose({ x: 640, y: 20 }); g.wait = 0; go(5); const Q = g.atlas_; Object.assign(Q, { view: 'dunya', target: 'BR', cards: ['BR', 'AU', 'US', 'ZA'] }); Q.list[0].view = 'dunya'; go(60);
+  assert.equal(g.atlasOver(g.atlasXY([120, -28])), 'AU'); assert.equal(g.atlasOver(g.atlasXY([-30, 0])), null); for (const k of Q.cards) { pose(g.atlasXY(spotOf(k))); go(10); } assert.equal(Q.wrong.length, 0); assert.equal(Q.phase, 'plan'); h.lost = true; pose(g.atlasXY(spotOf('AU'))); go(60); assert.equal(Q.wrong.length, 0); h.lost = false; go(40); assert.deepEqual(Q.wrong, ['AU']); go(120); assert.equal(Q.wrong.length, 1); assert.equal(g.turned(390, 844).atlas_, Q);
+});
+
+test('haritada bul: her ekranda işaretler görünür yerde ve parmakla ayrılır', () => {
+  for (const mode in ATLAS) for (const v in ATLAS[mode].pools) for (const [W, H] of [[1280, 720], [1280, 640], [1280, 590], [960, 720], [640, 1280], [720, 1280], [640, 960], [720, 960]]) { const g = new Game('atlas', W, H, null, { touch: true, mode }), P = g.atlasPlace(); g.atlasDeal(); g.atlas_.view = g.atlas_.list[0].view = v; const m = `${mode} ${v} ${W}x${H}`; for (const k of ATLAS[mode].pools[v]) { const p = g.atlasXY(spotOf(k)); assert.ok(p.x > 8 && p.x < W - 8, `${m} ${k}`); assert.ok(p.y > P.text.y + P.text.z * .6 && p.y < H * .885, `${m} ${k} ${p.y / H}`); } }
 });

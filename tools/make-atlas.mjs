@@ -1,0 +1,23 @@
+// "Haritada bul" oyununun haritasını üretir: src/engine/atlas-data.js. Oyun için gerekmez, yalnızca ülke listesi değişince çalışır.
+// Kaynak: Natural Earth (kamu malı), world-atlas paketiyle. Paketler siteye eklenmez, ayrı bir klasöre kurulur:
+//   npm i --prefix /tmp/geo world-atlas@2 topojson-client@3 topojson-simplify@3 && node tools/make-atlas.mjs /tmp/geo
+import { createRequire } from 'node:module';
+import { readFileSync, writeFileSync } from 'node:fs';
+const dir = process.argv[2], need = createRequire(dir + '/package.json'), { feature } = need('topojson-client'), { presimplify, simplify, quantile, filter, filterWeight } = need('topojson-simplify');
+// Sınırı tartışmalı ülkeler bilerek yok: oyun onları sormaz, haritada da sınırları görünmez.
+export const ASKED = { TR: 792, DE: 276, FR: 250, ES: 724, IT: 380, GB: 826, PL: 616, SE: 752, NO: 578, FI: 246, RO: 642, GR: 300, PT: 620, IE: 372, AT: 40, HU: 348, BG: 100, CZ: 203, US: 840, CA: 124, MX: 484, CU: 192, BR: 76, AR: 32, CL: 152, PE: 604, CO: 170, BO: 68, PY: 600, UY: 858, EC: 218, EG: 818, DZ: 12, LY: 434, ZA: 710, MG: 450, NG: 566, KE: 404, TZ: 834, AO: 24, ML: 466, NE: 562, TD: 148, NA: 516, ZM: 894, MZ: 508, BW: 72, SA: 682, IR: 364, KZ: 398, MN: 496, TH: 764, VN: 704, ID: 360, JP: 392, PH: 608, UZ: 860, AF: 4, YE: 887, AU: 36 };
+const raw = JSON.parse(readFileSync(need.resolve('world-atlas/countries-50m.json'))), pre = presimplify(raw), world = filter(simplify(pre, Number(process.argv[3] || .12)), filterWeight(pre, .12));
+const area = r => Math.abs(r.reduce((s, [x, y], i) => { const [u, v] = r[(i + 1) % r.length]; return s + x * v - u * y; }, 0)) / 2, polys = g => g.type === 'Polygon' ? g.coordinates : g.type === 'MultiPolygon' ? g.coordinates.flat() : [];
+// 180. boylamı aşan halka doğuya doğru sürer, haritayı boydan boya kesmez.
+const unroll = r => { let d = 0; const out = r.map((p, i) => { if (i) { const j = p[0] - r[i - 1][0]; if (j < -180) d += 360; else if (j > 180) d -= 360; } return [p[0] + d, p[1]]; }), min = Math.min(...out.map(p => p[0])); return min < -181 ? out.map(([x, y]) => [x + 360, y]) : out; };
+const rings = g => polys(g).map(unroll);
+// Halka: ilk nokta, sonra farklar. Birim onda bir derece, kuzey artı.
+const pack = r => { let a = 0, b = 0; const out = []; for (const [x, y] of r.slice(0, -1)) { const u = Math.round(x * 10), v = Math.round(y * 10); if (out.length && u === a && v === b) continue; out.push(u - a, v - b); a = u; b = v; } return out; };
+const packed = (g, least) => rings(g).filter(r => area(r) > least && r.some(p => p[1] > -58)).map(pack).filter(r => r.length > 5);
+// Ülkenin en içteki noktası: yazı ve dokunma yeri.
+const inside = (p, R) => { let c = false; for (const r of R) for (let i = 0, j = r.length - 1; i < r.length; j = i++) if (r[i][1] > p[1] !== r[j][1] > p[1] && p[0] < (r[j][0] - r[i][0]) * (p[1] - r[i][1]) / (r[j][1] - r[i][1]) + r[i][0]) c = !c; return c; };
+const heart = g => { const big = rings(g).sort((a, b) => area(b) - area(a))[0], X = big.map(p => p[0]), Y = big.map(p => p[1]), x0 = Math.min(...X), x1 = Math.max(...X), y0 = Math.min(...Y), y1 = Math.max(...Y), k = Math.cos((y0 + y1) / 2 * Math.PI / 180); let best = [0, 0, -1]; for (let i = 1; i < 60; i++) for (let j = 1; j < 60; j++) { const p = [x0 + (x1 - x0) * i / 60, y0 + (y1 - y0) * j / 60]; if (!inside(p, [big])) continue; const d = Math.min(...big.slice(1).map((q, i) => { const o = big[i], ax = (o[0] - p[0]) * k, ay = o[1] - p[1], bx = (q[0] - o[0]) * k, by = q[1] - o[1], t = Math.min(1, Math.max(0, -(ax * bx + ay * by) / (bx * bx + by * by || 1))); return Math.hypot(ax + bx * t, ay + by * t); })); if (d > best[2]) best = [...p, d]; } return best.map(v => Math.round(v * 10)); };
+const all = feature(world, world.objects.countries).features, land = feature(world, world.objects.land), geo = land.type === 'FeatureCollection' ? land.features.map(f => f.geometry) : [land.geometry], out = {};
+for (const [k, id] of Object.entries(ASKED)) { const f = all.find(f => +f.id === id && rings(f.geometry).length); if (!f) throw Error(k); out[k] = { at: heart(f.geometry), rings: packed(f.geometry, .25) }; }
+const js = `// tools/make-atlas.mjs üretir, elle değiştirme. Kaynak: Natural Earth (kamu malı).\n// Halkalar: ilk nokta, sonra farklar; birim onda bir derece. at: ülkenin içinde yazı yeri ve oradaki yarıçap.\nexport const LAND = ${JSON.stringify(geo.flatMap(g => packed(g, .3)))};\nexport const COUNTRIES = ${JSON.stringify(out)};\n`;
+writeFileSync('src/engine/atlas-data.js', js); console.log((js.length / 1024).toFixed(0), 'KB', geo.flatMap(g => packed(g, .3)).reduce((s, r) => s + r.length / 2, 0), 'kıyı noktası');
