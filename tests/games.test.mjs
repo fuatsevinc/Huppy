@@ -8,7 +8,7 @@ import { handAt, handUp, raised } from '../src/engine/hand.js';
 import { bodyAt } from '../src/engine/body.js';
 import { Touch, TOUCH } from '../src/engine/touch.js';
 import '../src/engine/handsfree.js';
-import { EFFECTS, TUNES, tuneOf } from '../src/engine/sfx.js';
+import { EFFECTS, TUNES, paceOf, tuneOf } from '../src/engine/sfx.js';
 import { sameColor, loose } from '../src/engine/aim.js';
 import { newQuestion } from '../src/engine/quiz.js';
 import { strokes, symbols } from '../src/engine/trace.js';
@@ -1498,7 +1498,12 @@ test('ses: oyunların istediği her efekt var, her oyunun fon müziği bellidir'
   for (const f of readdirSync(dir)) for (const [, args] of readFileSync(new URL(f, dir), 'utf8').matchAll(/this\.say\(([^,)]*)/g)) for (const [, n] of args.matchAll(/'([a-z]+)'/g)) wanted.add(n);
   assert.ok(wanted.size > 10); assert.deepEqual([...wanted].filter(n => !EFFECTS.includes(n)), []);
   for (const g of GAMES) { const t = tuneOf(g); assert.equal(t === null, !!g.music || ['simon', 'free'].includes(g.id), g.id); if (t) assert.ok(TUNES[t], g.id); }
-  for (const [id, t] of Object.entries(TUNES)) { assert.equal(t.chords.length, 8, id); assert.equal(t.notes.length, 8, id); for (const b of t.notes) assert.equal(b.length, 8, id); }
+  for (const [id, t] of Object.entries(TUNES)) {
+    assert.ok([8, 16].includes(t.chords.length) && t.chords.every(Boolean), id); assert.equal(t.notes.length, t.chords.length * 8, id);
+    // Vurgulu yerlerde ezgi akora uyar: ölçü başındaki nota her zaman akor sesidir.
+    t.chords.forEach((c, b) => { const n = t.notes[b * 8]; if (n) assert.ok([...c, c[0] + 7].some(m => (m - n.m) % 12 === 0), `${id} ölçü ${b + 1}`); });
+  }
+  assert.equal(paceOf({ level: 1, left: 0, def: {} }), 1); assert.ok(paceOf({ level: 5, left: 5, def: { time: 60 } }) < 1.3);
 });
 
 // --- Pusula Kaptanı ---

@@ -51,18 +51,40 @@ const FX = {
 };
 export const EFFECTS = Object.keys(FX);
 
-// ---- fon müziği. Her parça sekiz ölçü, Do majör: efektlerle uyumlu kalsın diye. Sayılar MIDI notasıdır, 0 sus demektir.
-// lead: ölçü başına sekiz sekizlik. chords: [kök, üçlü, beşli].
-const C = [48, 64, 67], F = [53, 65, 69], G = [55, 62, 67], A = [57, 64, 72], D = [50, 65, 69], E = [52, 64, 71];
+// ---- fon müziği. Besteler Huppio'ya aittir, başka bir oyunun ezgisinden alınmaz. Do majör ve yakınları: efektlerle uyumlu kalsın diye.
+// tune: ölçü başına sekiz sekizlik; nota adı, "-" uzatır, "." susar. İlk sekiz ölçü ana bölüm, sonraki sekizi yükselen bölüm.
+const CHORDS = { C: [48, 64, 67], F: [53, 65, 69], G: [55, 62, 71], Am: [57, 64, 72], Dm: [50, 65, 69], Em: [52, 64, 71], E: [52, 64, 68] };
+const SEMI = { c: 0, d: 2, e: 4, f: 5, g: 7, a: 9, b: 11 };
+const midi = s => SEMI[s[0]] + (s[1] === '#' ? 1 : 0) + 12 * (+s.at(-1) + 1);
+// Ezgiyi [adım] = { m, n } biçimine çevirir; n: kaç sekizlik sürdüğü.
+const read = bars => { const k = bars.join(' ').split(/\s+/), out = k.map(() => null); let last = null; k.forEach((s, i) => { if (s === '-') { if (last) last.n++; } else last = s === '.' ? null : out[i] = { m: midi(s), n: 1 }; }); return out; };
+const tune = (o, chords, bars) => ({ ...o, chords: chords.split(' ').map(k => CHORDS[k]), notes: read(bars) });
 export const TUNES = {
-  neseli: { bpm: 122, drum: 'yürü', lead: 'marimba', chords: [C, A, F, G, C, E, F, G], notes: [[76, 0, 79, 76, 0, 72, 74, 0], [72, 0, 76, 72, 0, 69, 0, 0], [69, 72, 0, 77, 76, 0, 74, 72], [74, 0, 71, 74, 79, 0, 0, 0], [76, 0, 79, 84, 0, 79, 76, 0], [79, 0, 76, 71, 0, 76, 0, 0], [77, 76, 74, 72, 0, 69, 72, 0], [74, 0, 79, 0, 71, 0, 0, 0]] },
-  spor: { bpm: 132, drum: 'alkış', lead: 'synth', chords: [A, F, C, G, A, F, G, C], notes: [[76, 76, 0, 76, 0, 74, 72, 0], [72, 0, 69, 72, 0, 77, 0, 0], [79, 79, 0, 76, 0, 74, 72, 0], [74, 0, 71, 74, 0, 79, 0, 0], [81, 0, 79, 76, 0, 74, 76, 0], [77, 0, 76, 72, 0, 69, 0, 0], [74, 74, 0, 79, 0, 78, 79, 0], [84, 0, 79, 0, 72, 0, 0, 0]] },
-  sakin: { bpm: 88, drum: '', lead: 'kutu', chords: [C, E, F, C, A, D, G, C], notes: [[76, 0, 0, 79, 0, 0, 84, 0], [83, 0, 0, 79, 0, 0, 0, 0], [81, 0, 0, 77, 0, 0, 72, 0], [76, 0, 0, 0, 79, 0, 0, 0], [84, 0, 0, 81, 0, 0, 76, 0], [77, 0, 0, 81, 0, 0, 0, 0], [79, 0, 0, 74, 0, 0, 71, 0], [72, 0, 0, 0, 0, 0, 0, 0]] },
+  // Zıp zıp: yakalama ve patlatma oyunları.
+  neseli: tune({ bpm: 152, swing: .14, drum: 'zıp', lead: 'pulse', bass: 'zıp' }, 'C Am F G C E Dm C F G Em Am Dm G C G', [
+    'g4 . c5 d5 e5 . g5 .', 'a5 . e5 . c5 - . .', 'a4 . c5 d5 f5 . a5 .', 'g5 . d5 . b4 - . .', 'c5 . e5 g5 c6 . g5 .', 'b5 . g#5 . e5 - . .', 'a5 g5 f5 e5 d5 . f5 .', 'c5 - . g4 c5 . . .',
+    'c6 . a5 . f5 . a5 c6', 'b5 . g5 . d5 . g5 .', 'b5 . g5 e5 . e5 g5 .', 'a5 - - . . e5 a5 .', 'f5 . a5 . d6 . a5 f5', 'g5 . b5 . d6 . b5 g5', 'e6 . c6 . g5 . e5 .', 'd5 . g5 . b5 - . .']),
+  // Koşu: top, spor ve yarış.
+  spor: tune({ bpm: 164, swing: 0, drum: 'koşu', lead: 'pulse', bass: 'koşu' }, 'Am F C G Am F Dm E F G Am Am F G C E', [
+    'a4 . . c5 . . e5 .', 'f5 . e5 . c5 . a4 .', 'g4 . . c5 . . e5 .', 'd5 - - . b4 . g4 .', 'a4 . . c5 . . e5 .', 'a5 . g5 . f5 . c5 .', 'd5 . f5 . a5 . f5 .', 'e5 - - . g#5 - - .',
+    'c6 . . a5 . . f5 .', 'b5 . . g5 . . d5 .', 'c6 . b5 . a5 . e5 .', 'a5 - - - . . . .', 'a5 . . c6 . . a5 .', 'b5 . . d6 . . b5 .', 'c6 . g5 . e5 . g5 .', 'b5 - - . g#5 . e5 .']),
+  // Yolculuk: hazine, labirent, deniz.
+  macera: tune({ bpm: 140, swing: 0, drum: 'zıp', lead: 'pulse', bass: 'koşu' }, 'C G Am F C G F G Am Em F C Dm Am G G', [
+    'c5 . . d5 e5 . g5 .', 'd5 - - . . b4 d5 .', 'c5 . . d5 e5 . a5 .', 'f5 - - . . e5 c5 .', 'e5 . . f5 g5 . c6 .', 'b5 - - . g5 . a5 .', 'a5 . g5 . f5 . c5 .', 'd5 - - . g5 - - .',
+    'a5 . e5 . a5 b5 c6 .', 'b5 . g5 . e5 - . .', 'f5 . c5 . f5 g5 a5 .', 'g5 . e5 . c5 - . .', 'd5 . f5 . a5 . d6 .', 'c6 . a5 . e5 . a5 .', 'b5 . a5 . g5 . d5 .', 'g5 - - . b5 . d6 .']),
+  // Merak: düşünme ve öğrenme oyunları; neşeli ama dikkat dağıtmayacak kadar yumuşak.
+  merak: tune({ bpm: 118, swing: .2, drum: 'şık', lead: 'marimba', bass: 'zıp' }, 'C Dm G C C Am Dm G F C F G F Em Dm G', [
+    'e5 . . g5 . . e5 .', 'f5 . . a5 . f5 . .', 'd5 . . g5 . . b4 .', 'c5 . e5 . g5 . . .', 'e5 . . g5 . . c6 .', 'a5 . . e5 . c5 . .', 'd5 . f5 . a5 . f5 .', 'g5 . d5 . b4 . . .',
+    'a5 . f5 . c5 . f5 .', 'g5 . e5 . c5 . . .', 'a5 . c6 . a5 . f5 .', 'g5 . b5 . d5 . . .', 'c6 . . a5 . . f5 .', 'b5 . . g5 . . e5 .', 'a5 . . f5 . . d5 .', 'g5 . a5 . b5 . . .']),
+  sakin: tune({ bpm: 88, swing: 0, drum: '', lead: 'kutu', bass: '' }, 'C Em F C Am Dm G C', [
+    'e5 . . g5 . . c6 .', 'b5 . . g5 . . . .', 'a5 . . f5 . . c5 .', 'e5 . . . g5 . . .', 'c6 . . a5 . . e5 .', 'f5 . . a5 . . . .', 'g5 . . d5 . . b4 .', 'c5 . . . . . . .']),
 };
 // Çocuğun dinlemesi ya da ritim tutması gereken oyunlarda müzik olmaz: çalgılar, renk hafızası, tel ve boya.
-const QUIET = new Set(['simon', 'free']), SPORT = new Set(['kick', 'keeper', 'dodge', 'fight', 'hockey', 'pong', 'ball', 'brick']);
-const LIVELY = new Set(['catch', 'pop', 'slice', 'mole', 'aim', 'sling', 'rps', 'rooms', 'row', 'seek', 'beam', 'maze']);
-export const tuneOf = def => def.music || QUIET.has(def.id) ? null : SPORT.has(def.id) ? 'spor' : LIVELY.has(def.id) ? 'neseli' : 'sakin';
+const QUIET = new Set(['simon', 'free']), MOOD = {};
+for (const [t, ids] of Object.entries({ spor: 'kick keeper dodge fight hockey pong ball brick tug', neseli: 'catch pop slice mole aim rps row recycle', macera: 'sling rooms seek beam maze sea treasure compass route prism', sakin: 'color foam slime trace shapes xray' })) for (const id of ids.split(' ')) MOOD[id] = t;
+export const tuneOf = def => def.music || QUIET.has(def.id) ? null : MOOD[def.id] || 'merak';
+// Seviye arttıkça müzik biraz hızlanır, süreli oyunun son on saniyesinde koşturur.
+export const paceOf = g => 1 + .025 * ((g.level || 1) - 1) + (g.def.time && g.left > 0 && g.left <= 10 ? .12 : 0);
 
 const BED = .7, AHEAD = .3;
 Object.assign(Sound.prototype, {
@@ -72,26 +94,45 @@ Object.assign(Sound.prototype, {
     FX[name](kit(this, name === 'pop' ? .7 + k * .4 : k)); this.duck();
   },
   // Efekt çalarken müzik geri çekilir.
-  duck() { const g = this.bed?.duck.gain, t = this.ctx.currentTime; if (!g) return; g.cancelScheduledValues(t); g.setTargetAtTime(.45, t, .02); g.setTargetAtTime(1, t + .3, .25); },
-  // Her karede çağrılır. name boşsa müzik yumuşakça susar. soft: mikrofon açıkken hoparlörden ikinci kez kaydedilmesin diye kısılır.
-  music(name, soft = false) {
+  duck() { const g = this.bed?.duck.gain, t = this.ctx.currentTime; if (!g) return; g.cancelScheduledValues(t); g.setTargetAtTime(.5, t, .02); g.setTargetAtTime(1, t + .25, .2); },
+  // Her karede çağrılır. name boşsa müzik yumuşakça susar. soft: mikrofon açıkken hoparlörden ikinci kez kaydedilmesin diye kısılır. pace: hız çarpanı.
+  music(name, soft = false, pace = 1) {
     const c = this.ctx; if (c.state !== 'running') return; const t = c.currentTime;
     if (name !== this.tuneName) { this.tuneName = name; this.bed?.fade.gain.setTargetAtTime(0, t, .12); const old = this.bed; if (old) setTimeout(() => old.duck.disconnect(), 1500); this.bed = null; if (name) { const fade = c.createGain(), duck = c.createGain(); fade.gain.setValueAtTime(.0001, t); fade.connect(duck).connect(this.bus); this.bed = { fade, duck, step: 0, at: t + .15, soft: null }; } }
     const B = this.bed; if (!B) return;
     if (B.soft !== soft) { B.soft = soft; B.fade.gain.setTargetAtTime(soft ? BED * .35 : BED, t, .3); }
-    const S = TUNES[name], len = 30 / S.bpm; if (B.at < t - .1) B.at = t + .05;   // kare atlanınca biriken notalar birden çalınmaz
+    const S = TUNES[name], len = 30 / S.bpm / pace; if (B.at < t - .1) B.at = t + .05;   // kare atlanınca biriken notalar birden çalınmaz
     while (B.at < t + AHEAD) { this.bar(S, B.step++, B.at, len, B.fade); B.at += len; }
   },
-  // Parçanın bir sekizliği. Dört turda bir döner: ezgi ikinci turda seyrekleşir, dördüncüde susar ki uzun oyunda bıktırmasın.
+  // Dar darbe dalgası: eski oyun konsollarının parlak sesi.
+  pulse() { if (this.wave) return this.wave; const n = 24, re = new Float32Array(n), im = new Float32Array(n); for (let i = 1; i < n; i++) re[i] = 2 / (i * Math.PI) * Math.sin(i * Math.PI * .25); return this.wave = this.ctx.createPeriodicWave(re, im); },
+  // Parçanın bir sekizliği. Üç turda bir döner: önce yalın ezgi, sonra ikinci sesle, sonra ana bölümde ezgisiz; uzun oyunda bıktırmasın.
   bar(S, step, at, len, out) {
-    const c = this.ctx, i = step % 8, n = step >> 3, [root, third, fifth] = S.chords[n % 8], turn = (n >> 3) % 4, m = turn === 1 && n % 2 || turn === 3 ? 0 : S.notes[n % 8][i];
-    const play = (f, d, v, type, up = .006, cut = 0) => { const o = c.createOscillator(), g = c.createGain(); o.type = type; o.frequency.value = f; fade(g.gain, at, d, v, up); if (cut) { const l = c.createBiquadFilter(); l.type = 'lowpass'; l.frequency.value = cut; o.connect(l).connect(g); } else o.connect(g); g.connect(out); o.start(at); o.stop(at + d); };
+    const c = this.ctx, bars = S.chords.length, i = step % 8, b = (step >> 3) % bars, turn = Math.floor(step / (bars * 8)) % 3, [root, third, fifth] = S.chords[b], high = b >= 8;
+    if (i % 2) at += len * S.swing;
+    const N = turn === 2 && !high ? null : S.notes[b * 8 + i], fill = S.drum && b % 8 === 7 && i >= 4;
+    const play = (f, d, v, type, up = .006, cut = 0, to = 0) => { const o = c.createOscillator(), g = c.createGain(); if (type === 'pulse') o.setPeriodicWave(this.pulse()); else o.type = type; o.frequency.setValueAtTime(f, at); if (to) o.frequency.exponentialRampToValueAtTime(to, at + d * .6); fade(g.gain, at, d, v, up); if (cut) { const l = c.createBiquadFilter(); l.type = 'lowpass'; l.frequency.value = cut; o.connect(l).connect(g); } else o.connect(g); g.connect(out); o.start(at); o.stop(at + d); };
     const hiss = (type, f, d, v) => { const s = this.noise(), q = c.createBiquadFilter(), g = c.createGain(); q.type = type; q.frequency.value = f; fade(g.gain, at, d, v, .002); s.connect(q).connect(g).connect(out); s.start(at, Math.random() * .4); s.stop(at + d); };
-    if (m) { const f = hz(m); if (S.lead === 'marimba') { play(f, .32, .3, 'sine'); play(f * 3.9, .08, .07, 'sine'); } else if (S.lead === 'synth') play(f, .22, .24, 'square', .008, 3200); else { play(f, 1.3, .2, 'sine'); play(f * 2, .9, .07, 'sine'); play(f * 5.4, .3, .025, 'sine'); } }
+    if (N) {
+      const f = hz(N.m), d = len * N.n;
+      if (S.lead === 'marimba') { play(f, .34, .3, 'sine'); play(f * 2, .16, .08, 'triangle'); play(f * 3.9, .07, .07, 'sine'); }
+      else if (S.lead === 'pulse') {
+        play(f, d + .1, .25, 'pulse', .005, 5200);
+        // İkinci ses: ezginin altındaki en yakın akor sesi.
+        if (turn === 1 || high) { const under = [root, third, fifth].flatMap(m => [m - 12, m, m + 12, m + 24]).filter(m => m <= N.m - 3).sort((x, y) => y - x)[0]; if (under) play(hz(under), d + .06, .1, 'pulse', .005, 3600); }
+      } else { play(f, 1.3, .2, 'sine'); play(f * 2, .9, .07, 'sine'); play(f * 5.4, .3, .025, 'sine'); }
+    }
     if (!S.drum) { const arp = [root + 12, fifth, third + 12, fifth]; if (i % 2 === 0) play(hz(arp[i / 2]), 1, .11, 'triangle', .02); if (i === 0) for (const q of [root, third, fifth]) play(hz(q), len * 8, .05, 'triangle', len * 2); return; }
-    if (i % 4 === 0) play(hz(root), len * 1.6, .24, 'triangle'); else if (i === 3 || i === 6) play(hz(root + (i === 6 ? 7 : 0)), len, .17, 'triangle');
-    if (i % 2) for (const q of [third, fifth]) play(hz(q), .13, .075, 'triangle');   // tersine vuran akor
-    if (S.drum === 'yürü') { hiss('highpass', 7500, .04, i % 2 ? .1 : .05); if (i % 4 === 2) hiss('bandpass', 1900, .06, .16); }
-    else { if (i % 2 === 0) { play(150, .12, .3, 'sine', .003); hiss('bandpass', 900, .02, .12); } hiss('highpass', 8000, .035, i % 2 ? .13 : .05); if (i % 4 === 2) { hiss('bandpass', 1500, .11, .28); } }
+    // Bas: zıp kök ve beşli arasında seker, koşu her sekizlikte sekizli atlar. Tiz kat telefonda duyulsun diyedir.
+    const low = S.bass === 'koşu' ? (i % 2 ? root + 12 : root) : i % 4 === 0 ? root : i % 4 === 2 ? root + 7 : i === 7 ? root + 12 : 0;
+    if (low) { play(hz(low), len * .95, .26, 'triangle'); play(hz(low), len * .6, .05, 'square', .004, 1600); }
+    if (i % 2) for (const q of [third, fifth]) play(hz(q), len * .7, S.drum === 'şık' ? .07 : .055, S.drum === 'şık' ? 'triangle' : 'pulse', .004, 3000);
+    // Yükselen bölümde pırıltılı koşu.
+    if (high && S.drum !== 'şık') play(hz([root, third, fifth, third][i % 4] + (i % 4 ? 12 : 24)), len * .5, .045, 'triangle');
+    if (S.drum === 'şık') { hiss('highpass', 7500, .035, i % 2 ? .08 : .04); if (i % 4 === 2) hiss('bandpass', 2100, .05, .15); if (i === 0) play(150, .11, .22, 'sine', .003, 0, 60); return; }
+    if (S.drum === 'koşu' ? i % 2 === 0 : i % 4 === 0 || i === 5) { play(170, .12, .32, 'sine', .002, 0, 55); hiss('bandpass', 1000, .02, .12); }
+    if (i % 4 === 2 || fill) { hiss('bandpass', 1700 + (fill ? i * 120 : 0), .1, .27); play(240, .07, .12, 'triangle', .002, 0, 150); }
+    hiss('highpass', 8000, i % 2 ? .05 : .03, i % 2 ? .12 : .06);
+    if (i === 0 && b % 8 === 0) hiss('highpass', 5200, .7, .13);
   },
 });
