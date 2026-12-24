@@ -1,6 +1,9 @@
 // Oyun bölümü sayfaları (/tr/oyunlar/muzik/): hangi oyunlar girer ve bütün dillerdeki yazıları.
 // Her sayfa gerçekten işe yarayan ayrı bir seçki olmalı. Yalnızca arama sözcüğü için birbirine benzeyen sayfa açma, Google bunu spam sayar.
+// Yazıların içindeki {kimlik} o oyunun o dildeki adıyla, {touch} kamerasız oynama düğmesinin yazısıyla dolar.
 // name: bağlantılarda, head: sayfa başlığında ve aramada, qa: soru ve cevaplar. Yeni yazı bütün dillere eklenir (npm test eksikleri söyler).
+
+import { texts } from './index.js';
 
 // pick: elle seçilmiş sıra. match: o bölümdeki bütün oyunlar, yeni oyun kendiliğinden girer.
 const GROUPS = {
@@ -9,6 +12,11 @@ const GROUPS = {
   muzik: { slug: 'muzik', color: '#6a22c0', match: g => g.category === 'muzik' },
   kucukler: { slug: 'kucukler', color: '#c2410c', pick: ['foam', 'pop', 'catch', 'drums', 'piano', 'wave'] },
   sinif: { slug: 'sinifta-hareket-molasi', color: '#0b7a72', pick: ['pose', 'dodge', 'keeper', 'kick', 'pop', 'simon'] },
+  matematik: { slug: 'matematik', color: '#a8431a', pick: ['quiz', 'count', 'shapes', 'train', 'hours', 'cashier', 'scale', 'pizza', 'tug', 'treasure'] },
+  fen: { slug: 'fen-ve-doga', color: '#1d6fa8', pick: ['solar', 'float', 'grow', 'dig', 'recycle', 'homes', 'weather', 'chain', 'circuit', 'split', 'molecule', 'atom', 'acid'] },
+  zeka: { slug: 'zeka-ve-bulmaca', color: '#5b3bb8', pick: ['maze', 'rooms', 'route', 'sleuth', 'prism', 'gears', 'pairs', 'simon', 'differ', 'shade', 'seek', 'row'] },
+  // Yalnızca aynı ekranda iki kişilik sürümü olan oyunlar.
+  ikili: { slug: 'iki-kisilik', color: '#b02a6b', pick: ['hockey', 'row', 'pairs', 'tug', 'maze', 'beam', 'compass', 'cashier', 'treasure', 'route', 'sleuth', 'lingo'] },
 };
 
 export const TEXTS = {
@@ -39,6 +47,26 @@ export const TEXTS = {
       intro: 'Akıllı tahtaya ya da projeksiyona bağlı, kameralı tek bir bilgisayar yeter. Bir öğrenci kameranın karşısında oynar, ötekiler yerlerinde aynı hareketi yapar.',
       qa: [['Molayı nasıl düzenlerim?', 'Poz ver ile başla, çünkü bütün sınıf aynı duruşu yerinde yapabilir. Kamera bir oyuncuyu izler, bu yüzden her turda oyuncuyu değiştir.'], ['Öğrencilerin görüntüsü bir yere gider mi?', 'Hayır, hareket takibi tarayıcının içinde yapılır ve üyelik istenmez. Video kaydını açma ve okulunun kamera kurallarına uy.'], ['Önceden ne hazırlamalıyım?', 'Oyunu dersten önce bir kez aç, takip dosyaları insin. Oyuncunun çevresinde boş yer aç ve ayakta görünüp görünmediğini dene.']],
     },
+    matematik: {
+      name: 'Matematik', head: 'Çocuklar için matematik oyunları', description: 'Say, topla, çarp, kesirleri pizzayla öğren, saati kur, para üstü ver. Ücretsiz matematik oyunları, kamerayla ya da dokunarak, üyelik yok.',
+      intro: 'Saymadan çarpım tablosuna, kesirlerden koordinatlara kadar her oyunun ayrı bir konusu var. Cevabı parmağınla gösterirsin, yanlış yapınca doğrusunu görür ya da yeniden denersin.',
+      qa: [['Hangi oyunla başlamalı?', 'Saymayı öğrenenler {count} ile başlasın. Toplama ve çıkarma için {quiz}, kesirler için {pizza}, çarpım tablosu için {tug} uygundur.'], ['Kamera olmadan oynanır mı?', 'Evet. Her oyunda “{touch}” düğmesi vardır, sonra dokunarak ya da fareyle oynarsın.']],
+    },
+    fen: {
+      name: 'Fen ve doğa', head: 'Çocuklar için fen ve doğa oyunları', description: 'Gezegenleri sırala, devre kur, molekül yap, yüzeni batanı bul. Ücretsiz fen oyunları, kamerayla ya da dokunarak, tarayıcıda.',
+      intro: 'Uzay, elektrik, maddeler, hayvanlar ve bitkiler: her oyunda bir konuyu deneyerek öğrenirsin. Yanlış denemeler de oyunun parçasıdır.',
+      qa: [['Hangi konular var?', '{solar} gezegenleri, {circuit} elektriği, {float} yüzmeyi ve batmayı, {molecule} molekülleri konu alır. Geri dönüşüm, besin zinciri ve bitkilerin büyümesi de var.'], ['Deney malzemesi gerekir mi?', 'Hayır, bütün deneyler ekrandadır. Evde gerçek bir deney yapmak isterseniz yanınızda bir yetişkin olsun.']],
+    },
+    zeka: {
+      name: 'Zekâ ve bulmaca', head: 'Zekâ, mantık ve bulmaca oyunları', description: 'Labirent kur, şifre çöz, farkı bul, kart eşleştir, robotu programla. Ücretsiz zekâ oyunları, kamerayla ya da dokunarak, indirme yok.',
+      intro: 'Bu oyunlarda hızlı olmak değil düşünmek kazandırır: yolu bul, sırayı çöz, aklında tut. Çoğunda kolay ve zor sürüm vardır.',
+      qa: [['Hangisi daha kolay?', '{shade} ve {seek} kolay başlar. {rooms} ve {maze} daha çok düşünmek ister.'], ['Tek başıma oynayabilir miyim?', 'Evet, hepsi tek başına oynanır. {maze}, {row} ve {pairs} iki kişiyle de oynanır.']],
+    },
+    ikili: {
+      name: 'İki kişilik', head: 'Aynı ekranda iki kişilik oyunlar', description: 'Arkadaşınla ya da ailenle aynı ekranda oyna: hava hokeyi, üçlü sıra, kart eşleştirme, çarpım yarışı. Ücretsiz, üyelik ve indirme yok.',
+      intro: 'Tek ekran iki oyuncuya yeter. Kiminde yarışır, kiminde birlikte çözersiniz.',
+      qa: [['İki kişilik oyun nasıl açılır?', 'Oyunu başlatınca sürümler arasından iki kişilik olanı seçin. Bazı oyunlarda sırayla, bazılarında aynı anda oynarsınız.'], ['İnternetten başkalarıyla oynanır mı?', 'Hayır. İki oyuncu da aynı ekranın başındadır, yabancılarla eşleşme ve sohbet yoktur.']],
+    },
   },
   de: {
     more: 'Spielbereiche',
@@ -66,6 +94,26 @@ export const TEXTS = {
       name: 'Bewegungspause im Unterricht', head: 'Bewegungspausen für den Unterricht', description: 'Ein paar Minuten Bewegung zwischendurch: Posen, springen, ducken, Tor halten. Ein Computer mit Kamera genügt. Kostenlos, ohne Anmeldung.',
       intro: 'Ein einziger Computer mit Kamera an der digitalen Tafel oder am Beamer genügt. Ein Kind spielt vor der Kamera, die anderen machen die Bewegung am Platz mit.',
       qa: [['Wie gestalte ich die Pause?', 'Beginnen Sie mit dem Posenspiel, denn dabei kann die ganze Klasse am Platz mitmachen. Die Kamera verfolgt eine Person, wechseln Sie deshalb nach jeder Runde.'], ['Werden Bilder der Kinder übertragen?', 'Nein, die Bewegungserkennung läuft im Browser und es gibt keine Anmeldung. Lassen Sie die Videoaufnahme aus und beachten Sie die Kameraregeln Ihrer Schule.'], ['Was sollte ich vorbereiten?', 'Öffnen Sie das Spiel einmal vor der Stunde, damit die Dateien geladen sind. Schaffen Sie Platz um das spielende Kind und prüfen Sie, ob es ganz im Bild ist.']],
+    },
+    matematik: {
+      name: 'Mathe', head: 'Mathe-Spiele für Kinder', description: 'Zählen, rechnen, Einmaleins, Brüche mit Pizza, Uhr stellen, Wechselgeld geben. Kostenlose Mathe-Spiele, mit Kamera oder durch Berühren.',
+      intro: 'Vom Zählen bis zum Einmaleins, von Brüchen bis zu Koordinaten: Jedes Spiel hat sein eigenes Thema. Du zeigst mit dem Finger auf die Antwort, und wenn sie falsch ist, siehst du die Lösung oder versuchst es noch einmal.',
+      qa: [['Mit welchem Spiel fange ich an?', 'Wer gerade zählen lernt, beginnt mit „{count}“. Für Plus und Minus passt „{quiz}“, für Brüche „{pizza}“ und für das Einmaleins „{tug}“.'], ['Geht es auch ohne Kamera?', 'Ja. In jedem Spiel gibt es den Knopf „{touch}“, danach spielst du durch Berühren oder mit der Maus.']],
+    },
+    fen: {
+      name: 'Natur und Technik', head: 'Natur- und Technikspiele für Kinder', description: 'Planeten ordnen, Stromkreise bauen, Moleküle zusammensetzen, testen, was schwimmt. Kostenlos im Browser, mit Kamera oder durch Berühren.',
+      intro: 'Weltall, Strom, Stoffe, Tiere und Pflanzen: In jedem Spiel lernst du ein Thema durch Ausprobieren kennen. Fehlversuche gehören dazu.',
+      qa: [['Welche Themen gibt es?', 'In „{solar}“ geht es um Planeten, in „{circuit}“ um Strom, in „{float}“ ums Schwimmen und Sinken und in „{molecule}“ um Moleküle. Auch Mülltrennung, Nahrungsketten und das Wachsen von Pflanzen sind dabei.'], ['Braucht man Material zum Experimentieren?', 'Nein, alle Versuche finden auf dem Bildschirm statt. Wenn ihr zu Hause echte Versuche machen wollt, sollte eine erwachsene Person dabei sein.']],
+    },
+    zeka: {
+      name: 'Denken und Knobeln', head: 'Denkspiele und Rätsel für Kinder', description: 'Wege bauen, Codes knacken, Fehler finden, Paare suchen, Roboter programmieren. Kostenlose Denkspiele, mit Kamera oder durch Berühren.',
+      intro: 'Hier gewinnt nicht, wer schnell ist, sondern wer nachdenkt: den Weg finden, die Reihe erkennen, sich etwas merken. Die meisten Spiele gibt es leicht und schwer.',
+      qa: [['Welche Spiele sind leichter?', '„{shade}“ und „{seek}“ fangen leicht an. Bei „{rooms}“ und „{maze}“ muss man mehr überlegen.'], ['Kann ich allein spielen?', 'Ja, alle Spiele gehen allein. „{maze}“, „{row}“ und „{pairs}“ könnt ihr auch zu zweit spielen.']],
+    },
+    ikili: {
+      name: 'Zu zweit', head: 'Spiele für zwei an einem Bildschirm', description: 'Spielt zu zweit an einem Bildschirm: Airhockey, Drei in einer Reihe, Paare finden, Einmaleins-Duell. Kostenlos, ohne Anmeldung und Download.',
+      intro: 'Ein Bildschirm reicht für zwei. Mal tretet ihr gegeneinander an, mal löst ihr etwas gemeinsam.',
+      qa: [['Wie starten wir ein Spiel zu zweit?', 'Startet das Spiel und wählt die Variante für zwei. In manchen Spielen seid ihr abwechselnd dran, in anderen gleichzeitig.'], ['Spielt man mit Fremden im Internet?', 'Nein. Beide sitzen oder stehen vor demselben Bildschirm, es gibt keine Spielersuche und keinen Chat.']],
     },
   },
   en: {
@@ -95,6 +143,26 @@ export const TEXTS = {
       intro: 'One computer with a camera, connected to a smartboard or projector, is enough. One pupil plays in front of the camera while the others copy the moves at their places.',
       qa: [['How do I run the break?', 'Start with the pose game, because the whole class can copy each pose on the spot. The camera follows one player, so swap players after each round.'], ['Are pictures of pupils sent anywhere?', 'No, motion tracking runs inside the browser and there is no sign-up. Leave video recording off and follow your school’s camera rules.'], ['What should I prepare?', 'Open the game once before the lesson so the tracking files are downloaded. Clear space around the player and check that they fit in the picture from head to toe.']],
     },
+    matematik: {
+      name: 'Maths', head: 'Maths games for kids', description: 'Count, add, multiply, learn fractions with pizza, set the clock, give change. Free maths games, played by camera or touch, no sign-up.',
+      intro: 'From counting to times tables, from fractions to coordinates, each game has its own topic. You point at the answer, and if it is wrong you see the right one or try again.',
+      qa: [['Which game should we start with?', 'If you are learning to count, start with {count}. {quiz} is good for adding and subtracting, {pizza} for fractions and {tug} for times tables.'], ['Can I play without a camera?', 'Yes. Every game has a “{touch}” button, and then you play by touch or with a mouse.']],
+    },
+    fen: {
+      name: 'Science and nature', head: 'Science and nature games for kids', description: 'Put the planets in order, build a circuit, make molecules, test what floats. Free science games in your browser, by camera or touch.',
+      intro: 'Space, electricity, materials, animals and plants: each game lets you learn one topic by trying things out. Wrong guesses are part of the fun.',
+      qa: [['What topics are there?', '{solar} is about planets, {circuit} about electricity, {float} about floating and sinking, and {molecule} about molecules. There is also recycling, food chains and how plants grow.'], ['Do we need any lab materials?', 'No, every experiment happens on the screen. If you want to try a real experiment at home, have a grown-up with you.']],
+    },
+    zeka: {
+      name: 'Puzzles and logic', head: 'Puzzle and logic games for kids', description: 'Build paths, crack codes, spot the difference, match cards, program a robot. Free puzzle games, by camera or touch, no download.',
+      intro: 'Here thinking beats speed: find the path, work out the pattern, remember where things are. Most games have an easy and a hard version.',
+      qa: [['Which ones are easier?', '{shade} and {seek} start off easy. {rooms} and {maze} need more thinking.'], ['Can I play on my own?', 'Yes, you can play them all alone. {maze}, {row} and {pairs} also work with two players.']],
+    },
+    ikili: {
+      name: 'Two players', head: 'Two player games on one screen', description: 'Play with a friend or your family on one screen: air hockey, three in a row, matching pairs, a times table duel. Free, no sign-up, no download.',
+      intro: 'One screen is enough for two. In some games you compete, in others you solve things together.',
+      qa: [['How do we start a two player game?', 'Start the game and choose the version for two players. In some games you take turns, in others you both play at once.'], ['Do we play with strangers online?', 'No. Both players are at the same screen, and there is no matchmaking and no chat.']],
+    },
   },
   fr: {
     more: 'Collections de jeux',
@@ -122,6 +190,26 @@ export const TEXTS = {
       name: 'Pause active en classe', head: 'Jeux de pause active pour la classe', description: 'Quelques minutes de mouvement entre deux leçons : poses, sauts, but à garder. Un ordinateur avec caméra suffit. Gratuit, sans inscription.',
       intro: 'Un seul ordinateur avec caméra, relié au tableau numérique ou au vidéoprojecteur, suffit. Un élève joue devant la caméra et les autres imitent les gestes à leur place.',
       qa: [['Comment organiser la pause ?', 'Commencez par le jeu des poses, que toute la classe peut imiter sur place. La caméra suit une seule personne : changez de joueur à chaque tour.'], ['Les images des élèves sont-elles envoyées ?', 'Non, le suivi se fait dans le navigateur, sans inscription. Laissez l’enregistrement vidéo désactivé et respectez les règles de votre école sur les caméras.'], ['Que faut-il préparer ?', 'Ouvrez le jeu une fois avant le cours pour charger les fichiers. Dégagez l’espace autour du joueur et vérifiez qu’il apparaît de la tête aux pieds.']],
+    },
+    matematik: {
+      name: 'Maths', head: 'Jeux de maths pour enfants', description: 'Compter, calculer, multiplier, découvrir les fractions avec une pizza, régler l’heure, rendre la monnaie. Gratuit, avec ou sans caméra.',
+      intro: 'Du comptage aux tables de multiplication, des fractions aux coordonnées, chaque jeu a son thème. Tu montres la réponse du doigt, et si elle est fausse, tu vois la bonne ou tu réessaies.',
+      qa: [['Par quel jeu commencer ?', 'Pour apprendre à compter, commence par « {count} ». « {quiz} » convient aux additions et soustractions, « {pizza} » aux fractions et « {tug} » aux tables de multiplication.'], ['Peut-on jouer sans caméra ?', 'Oui. Chaque jeu a un bouton « {touch} » : tu joues alors en touchant l’écran ou à la souris.']],
+    },
+    fen: {
+      name: 'Sciences et nature', head: 'Jeux de sciences et nature pour enfants', description: 'Range les planètes, monte un circuit, construis des molécules, teste ce qui flotte. Gratuit dans le navigateur, avec ou sans caméra.',
+      intro: 'L’espace, l’électricité, la matière, les animaux et les plantes : chaque jeu fait découvrir un thème en essayant. Se tromper fait partie du jeu.',
+      qa: [['Quels thèmes y a-t-il ?', '« {solar} » parle des planètes, « {circuit} » de l’électricité, « {float} » de ce qui flotte et « {molecule} » des molécules. Il y a aussi le tri des déchets, les chaînes alimentaires et la croissance des plantes.'], ['Faut-il du matériel d’expérience ?', 'Non, toutes les expériences se passent à l’écran. Pour une vraie expérience à la maison, demandez à un adulte d’être présent.']],
+    },
+    zeka: {
+      name: 'Réflexion et énigmes', head: 'Jeux de réflexion et de logique', description: 'Construis des chemins, perce des codes, trouve les différences, programme un robot. Jeux de logique gratuits, avec ou sans caméra.',
+      intro: 'Ici, réfléchir compte plus qu’aller vite : trouve le chemin, devine la suite, retiens où sont les choses. La plupart des jeux ont une version facile et une difficile.',
+      qa: [['Lesquels sont les plus faciles ?', '« {shade} » et « {seek} » commencent en douceur. « {rooms} » et « {maze} » demandent plus de réflexion.'], ['Puis-je jouer seul ?', 'Oui, tous se jouent seul. « {maze} », « {row} » et « {pairs} » se jouent aussi à deux.']],
+    },
+    ikili: {
+      name: 'À deux', head: 'Jeux à deux sur le même écran', description: 'Jouez à deux sur un seul écran : air hockey, trois en ligne, paires, duel de tables de multiplication. Gratuit, sans inscription.',
+      intro: 'Un seul écran suffit pour deux. Parfois vous vous affrontez, parfois vous cherchez ensemble.',
+      qa: [['Comment lancer une partie à deux ?', 'Démarrez le jeu et choisissez la version pour deux joueurs. Dans certains jeux vous jouez à tour de rôle, dans d’autres en même temps.'], ['Joue-t-on avec des inconnus en ligne ?', 'Non. Les deux joueurs sont devant le même écran, il n’y a ni recherche d’adversaire ni chat.']],
     },
   },
   es: {
@@ -151,6 +239,26 @@ export const TEXTS = {
       intro: 'Basta un ordenador con cámara conectado a la pizarra digital o al proyector. Un alumno juega ante la cámara y los demás imitan los movimientos en su sitio.',
       qa: [['¿Cómo organizo la pausa?', 'Empieza por el juego de las poses, porque toda la clase puede imitarlas sin moverse del sitio. La cámara sigue a una persona, así que cambia de jugador en cada ronda.'], ['¿Se envían imágenes de los alumnos?', 'No, el seguimiento se hace dentro del navegador y no hay registro. Deja apagada la grabación de vídeo y sigue las normas de tu centro sobre cámaras.'], ['¿Qué debo preparar?', 'Abre el juego una vez antes de la clase para que se descarguen los archivos. Deja espacio alrededor del jugador y comprueba que se le ve de la cabeza a los pies.']],
     },
+    matematik: {
+      name: 'Matemáticas', head: 'Juegos de matemáticas para niños', description: 'Cuenta, suma, multiplica, aprende fracciones con pizza, pon el reloj en hora, da el cambio. Gratis, con cámara o tocando la pantalla.',
+      intro: 'De contar a las tablas de multiplicar, de las fracciones a las coordenadas: cada juego tiene su tema. Señalas la respuesta con el dedo y, si fallas, ves la correcta o lo intentas otra vez.',
+      qa: [['¿Con qué juego empezamos?', 'Para aprender a contar, empieza con «{count}». «{quiz}» va bien para sumar y restar, «{pizza}» para las fracciones y «{tug}» para las tablas.'], ['¿Se puede jugar sin cámara?', 'Sí. Cada juego tiene el botón «{touch}», y entonces juegas tocando la pantalla o con el ratón.']],
+    },
+    fen: {
+      name: 'Ciencia y naturaleza', head: 'Juegos de ciencia y naturaleza para niños', description: 'Ordena los planetas, monta un circuito, crea moléculas, prueba qué flota. Juegos de ciencia gratis, con cámara o tocando la pantalla.',
+      intro: 'Espacio, electricidad, materiales, animales y plantas: en cada juego descubres un tema probando. Equivocarse también es parte del juego.',
+      qa: [['¿Qué temas hay?', '«{solar}» trata de los planetas, «{circuit}» de la electricidad, «{float}» de lo que flota y «{molecule}» de las moléculas. También hay reciclaje, cadenas alimentarias y crecimiento de las plantas.'], ['¿Hace falta material de laboratorio?', 'No, todos los experimentos ocurren en la pantalla. Si queréis hacer uno de verdad en casa, que haya un adulto con vosotros.']],
+    },
+    zeka: {
+      name: 'Ingenio y lógica', head: 'Juegos de ingenio y lógica', description: 'Construye caminos, descifra códigos, encuentra diferencias, programa un robot. Juegos de lógica gratis, con cámara o tocando la pantalla.',
+      intro: 'Aquí pensar vale más que correr: encuentra el camino, descubre la serie, recuerda dónde está cada cosa. La mayoría tiene versión fácil y difícil.',
+      qa: [['¿Cuáles son más fáciles?', '«{shade}» y «{seek}» empiezan fácil. «{rooms}» y «{maze}» hacen pensar más.'], ['¿Puedo jugar solo?', 'Sí, a todos se puede jugar solo. «{maze}», «{row}» y «{pairs}» también son para dos.']],
+    },
+    ikili: {
+      name: 'Para dos', head: 'Juegos para dos en la misma pantalla', description: 'Jugad dos en una sola pantalla: hockey de aire, tres en línea, parejas, duelo de multiplicar. Gratis, sin registro ni descargas.',
+      intro: 'Con una pantalla basta para dos. En unos juegos competís y en otros resolvéis juntos.',
+      qa: [['¿Cómo empezamos una partida para dos?', 'Iniciad el juego y elegid la versión para dos jugadores. En unos juegos vais por turnos y en otros jugáis a la vez.'], ['¿Se juega con desconocidos por internet?', 'No. Los dos jugadores están ante la misma pantalla y no hay búsqueda de rivales ni chat.']],
+    },
   },
   it: {
     more: 'Raccolte di giochi',
@@ -178,6 +286,26 @@ export const TEXTS = {
       name: 'Pausa attiva in classe', head: 'Giochi per la pausa attiva in classe', description: 'Qualche minuto di movimento tra una lezione e l’altra: pose, salti, porta da difendere. Basta un computer con fotocamera. Gratis, senza registrazione.',
       intro: 'Basta un solo computer con fotocamera collegato alla lavagna digitale o al proiettore. Un alunno gioca davanti alla fotocamera e gli altri imitano i movimenti al loro posto.',
       qa: [['Come organizzo la pausa?', 'Inizia dal gioco delle pose, perché tutta la classe può imitarle sul posto. La fotocamera segue una persona, quindi cambia giocatore a ogni turno.'], ['Le immagini degli alunni vengono inviate?', 'No, il rilevamento avviene nel browser e non serve registrarsi. Lascia spenta la registrazione video e rispetta le regole della scuola sulle fotocamere.'], ['Che cosa devo preparare?', 'Apri il gioco una volta prima della lezione, così i file si scaricano. Libera lo spazio intorno a chi gioca e controlla che si veda dalla testa ai piedi.']],
+    },
+    matematik: {
+      name: 'Matematica', head: 'Giochi di matematica per bambini', description: 'Conta, somma, moltiplica, impara le frazioni con la pizza, regola l’orologio, dai il resto. Gratis, con la fotocamera o toccando lo schermo.',
+      intro: 'Dal contare alle tabelline, dalle frazioni alle coordinate: ogni gioco ha il suo argomento. Indichi la risposta con il dito e, se sbagli, vedi quella giusta o riprovi.',
+      qa: [['Da quale gioco cominciare?', 'Chi impara a contare può iniziare da “{count}”. “{quiz}” va bene per addizioni e sottrazioni, “{pizza}” per le frazioni e “{tug}” per le tabelline.'], ['Si può giocare senza fotocamera?', 'Sì. Ogni gioco ha il pulsante “{touch}”, poi giochi toccando lo schermo o con il mouse.']],
+    },
+    fen: {
+      name: 'Scienze e natura', head: 'Giochi di scienze e natura per bambini', description: 'Ordina i pianeti, costruisci un circuito, crea molecole, scopri che cosa galleggia. Gratis nel browser, con fotocamera o tocco.',
+      intro: 'Spazio, elettricità, materiali, animali e piante: ogni gioco fa scoprire un argomento provando. Anche sbagliare fa parte del gioco.',
+      qa: [['Quali argomenti ci sono?', '“{solar}” parla dei pianeti, “{circuit}” dell’elettricità, “{float}” di ciò che galleggia e “{molecule}” delle molecole. Ci sono anche il riciclo, le catene alimentari e la crescita delle piante.'], ['Serve materiale per gli esperimenti?', 'No, tutti gli esperimenti avvengono sullo schermo. Se volete farne uno vero a casa, fatelo insieme a un adulto.']],
+    },
+    zeka: {
+      name: 'Logica e rompicapo', head: 'Giochi di logica e rompicapo', description: 'Costruisci percorsi, decifra codici, trova le differenze, programma un robot. Giochi di logica gratis, con fotocamera o tocco.',
+      intro: 'Qui conta pensare, non correre: trova la strada, scopri la sequenza, ricorda dove sono le cose. Quasi tutti hanno una versione facile e una difficile.',
+      qa: [['Quali sono i più facili?', '“{shade}” e “{seek}” iniziano in modo semplice. “{rooms}” e “{maze}” fanno pensare di più.'], ['Posso giocare da solo?', 'Sì, si può giocare da soli a tutti. “{maze}”, “{row}” e “{pairs}” si giocano anche in due.']],
+    },
+    ikili: {
+      name: 'In due', head: 'Giochi per due sullo stesso schermo', description: 'Giocate in due su un solo schermo: air hockey, tre in fila, coppie, duello di tabelline. Gratis, senza registrazione né download.',
+      intro: 'Uno schermo basta per due. In alcuni giochi vi sfidate, in altri risolvete insieme.',
+      qa: [['Come si avvia una partita in due?', 'Avviate il gioco e scegliete la versione per due giocatori. In alcuni giochi si va a turni, in altri si gioca insieme.'], ['Si gioca con sconosciuti su internet?', 'No. I due giocatori sono davanti allo stesso schermo, senza ricerca di avversari e senza chat.']],
     },
   },
   nl: {
@@ -207,6 +335,26 @@ export const TEXTS = {
       intro: 'Eén computer met camera, aangesloten op het digibord of de beamer, is genoeg. Eén leerling speelt voor de camera en de anderen doen de bewegingen op hun plek na.',
       qa: [['Hoe pak ik de pauze aan?', 'Begin met het posespel, want de hele klas kan de poses op de plek nadoen. De camera volgt één speler, dus wissel na elke ronde.'], ['Worden beelden van leerlingen verstuurd?', 'Nee, de bewegingsherkenning werkt in de browser en er is geen account nodig. Laat de video-opname uit en houd je aan de cameraregels van je school.'], ['Wat moet ik voorbereiden?', 'Open het spel een keer voor de les, zodat de bestanden geladen zijn. Maak ruimte rond de speler en kijk of die van top tot teen in beeld is.']],
     },
+    matematik: {
+      name: 'Rekenen', head: 'Rekenspelletjes voor kinderen', description: 'Tellen, optellen, tafels oefenen, breuken leren met pizza, klokkijken, wisselgeld geven. Gratis, met de camera of door aan te raken.',
+      intro: 'Van tellen tot tafels, van breuken tot coördinaten: elk spel heeft een eigen onderwerp. Je wijst het antwoord aan, en als het fout is, zie je het goede of probeer je het opnieuw.',
+      qa: [['Met welk spel beginnen we?', 'Leer je tellen, begin dan met ‘{count}’. ‘{quiz}’ past bij plus en min, ‘{pizza}’ bij breuken en ‘{tug}’ bij de tafels.'], ['Kan het ook zonder camera?', 'Ja. Elk spel heeft de knop ‘{touch}’, daarna speel je door aan te raken of met de muis.']],
+    },
+    fen: {
+      name: 'Natuur en techniek', head: 'Natuur- en techniekspelletjes voor kinderen', description: 'Zet planeten op volgorde, bouw een stroomkring, maak moleculen, test wat drijft. Gratis in je browser, met camera of aanraken.',
+      intro: 'Ruimte, stroom, stoffen, dieren en planten: in elk spel leer je een onderwerp door te proberen. Foute pogingen horen erbij.',
+      qa: [['Welke onderwerpen zijn er?', '‘{solar}’ gaat over planeten, ‘{circuit}’ over stroom, ‘{float}’ over drijven en zinken en ‘{molecule}’ over moleculen. Ook afval scheiden, voedselketens en groeiende planten komen langs.'], ['Heb je proefjesmateriaal nodig?', 'Nee, alle proefjes gebeuren op het scherm. Wil je thuis een echt proefje doen, doe dat dan samen met een volwassene.']],
+    },
+    zeka: {
+      name: 'Puzzels en logica', head: 'Denkspelletjes en puzzels voor kinderen', description: 'Bouw paden, kraak codes, zoek de verschillen, programmeer een robot. Gratis denkspelletjes, met camera of aanraken, zonder download.',
+      intro: 'Hier wint nadenken van snelheid: vind de weg, ontdek de reeks, onthoud waar alles ligt. De meeste spellen hebben een makkelijke en een moeilijke versie.',
+      qa: [['Welke zijn makkelijker?', '‘{shade}’ en ‘{seek}’ beginnen makkelijk. Bij ‘{rooms}’ en ‘{maze}’ moet je meer nadenken.'], ['Kan ik alleen spelen?', 'Ja, je kunt ze allemaal alleen spelen. ‘{maze}’, ‘{row}’ en ‘{pairs}’ kunnen ook met zijn tweeën.']],
+    },
+    ikili: {
+      name: 'Met zijn tweeën', head: 'Spelletjes voor twee op één scherm', description: 'Speel samen op één scherm: airhockey, drie op een rij, paren zoeken, tafelduel. Gratis, zonder account en zonder download.',
+      intro: 'Eén scherm is genoeg voor twee. Soms speel je tegen elkaar, soms los je samen iets op.',
+      qa: [['Hoe starten we een spel voor twee?', 'Start het spel en kies de versie voor twee spelers. In sommige spellen ben je om de beurt, in andere speel je tegelijk.'], ['Speel je met vreemden op internet?', 'Nee. Beide spelers zitten of staan voor hetzelfde scherm, er worden geen tegenstanders gezocht en er is geen chat.']],
+    },
   },
   pt: {
     more: 'Coleções de jogos',
@@ -234,6 +382,26 @@ export const TEXTS = {
       name: 'Pausa ativa na sala de aula', head: 'Jogos de pausa ativa para a sala de aula', description: 'Alguns minutos de movimento entre as aulas: poses, pulos, defender o gol. Basta um computador com câmera. Grátis, sem cadastro.',
       intro: 'Basta um computador com câmera ligado à lousa digital ou ao projetor. Um aluno joga na frente da câmera e os outros imitam os movimentos no lugar.',
       qa: [['Como organizo a pausa?', 'Comece pelo jogo de poses, porque a turma toda pode imitar cada pose no lugar. A câmera acompanha uma pessoa, então troque de jogador a cada rodada.'], ['As imagens dos alunos são enviadas?', 'Não, o rastreamento funciona dentro do navegador e não há cadastro. Deixe a gravação de vídeo desligada e siga as regras da escola sobre câmeras.'], ['O que devo preparar?', 'Abra o jogo uma vez antes da aula para baixar os arquivos. Libere espaço em volta do jogador e confira se ele aparece da cabeça aos pés.']],
+    },
+    matematik: {
+      name: 'Matemática', head: 'Jogos de matemática para crianças', description: 'Conte, some, multiplique, aprenda frações com pizza, acerte o relógio, dê o troco. Grátis, com a câmera ou tocando na tela.',
+      intro: 'De contar à tabuada, das frações às coordenadas: cada jogo tem seu assunto. Você aponta a resposta com o dedo e, se errar, vê a certa ou tenta de novo.',
+      qa: [['Por qual jogo começar?', 'Quem está aprendendo a contar pode começar por “{count}”. “{quiz}” serve para somar e subtrair, “{pizza}” para frações e “{tug}” para a tabuada.'], ['Dá para jogar sem câmera?', 'Sim. Todo jogo tem o botão “{touch}”, e aí você joga tocando na tela ou com o mouse.']],
+    },
+    fen: {
+      name: 'Ciências e natureza', head: 'Jogos de ciências e natureza para crianças', description: 'Ordene os planetas, monte um circuito, crie moléculas, teste o que flutua. Jogos de ciências grátis, com a câmera ou tocando na tela.',
+      intro: 'Espaço, eletricidade, materiais, animais e plantas: em cada jogo você descobre um assunto experimentando. Errar também faz parte.',
+      qa: [['Quais assuntos existem?', '“{solar}” fala dos planetas, “{circuit}” da eletricidade, “{float}” do que flutua e “{molecule}” das moléculas. Também há reciclagem, cadeias alimentares e o crescimento das plantas.'], ['Precisa de material de laboratório?', 'Não, todas as experiências acontecem na tela. Se quiserem fazer uma de verdade em casa, chamem um adulto.']],
+    },
+    zeka: {
+      name: 'Lógica e desafios', head: 'Jogos de lógica e raciocínio', description: 'Construa caminhos, decifre códigos, ache as diferenças, programe um robô. Jogos de lógica grátis, com a câmera ou tocando na tela.',
+      intro: 'Aqui pensar vale mais do que correr: ache o caminho, descubra a sequência, lembre onde está cada coisa. A maioria tem versão fácil e difícil.',
+      qa: [['Quais são mais fáceis?', '“{shade}” e “{seek}” começam fáceis. “{rooms}” e “{maze}” exigem mais raciocínio.'], ['Posso jogar sozinho?', 'Sim, dá para jogar todos sozinho. “{maze}”, “{row}” e “{pairs}” também funcionam em dupla.']],
+    },
+    ikili: {
+      name: 'Para dois', head: 'Jogos para dois na mesma tela', description: 'Joguem em dupla em uma só tela: hóquei de ar, três em linha, pares, duelo da tabuada. Grátis, sem cadastro e sem baixar nada.',
+      intro: 'Uma tela basta para dois. Em alguns jogos vocês competem, em outros resolvem juntos.',
+      qa: [['Como começar um jogo para dois?', 'Iniciem o jogo e escolham a versão para dois jogadores. Em alguns jogos vocês se revezam, em outros jogam ao mesmo tempo.'], ['Joga-se com estranhos pela internet?', 'Não. Os dois jogadores ficam diante da mesma tela, sem busca de adversários e sem chat.']],
     },
   },
   vi: {
@@ -263,6 +431,26 @@ export const TEXTS = {
       intro: 'Chỉ cần một máy tính có camera nối với bảng thông minh hoặc máy chiếu. Một học sinh chơi trước camera, các bạn khác làm theo động tác tại chỗ.',
       qa: [['Tổ chức giờ giải lao thế nào?', 'Hãy bắt đầu với trò tạo dáng, vì cả lớp có thể làm theo từng tư thế ngay tại chỗ. Camera theo dõi một người chơi, nên hãy đổi người sau mỗi lượt.'], ['Hình ảnh học sinh có bị gửi đi đâu không?', 'Không, việc theo dõi chuyển động chạy trong trình duyệt và không cần đăng ký. Đừng bật quay video và hãy theo quy định về camera của trường.'], ['Cần chuẩn bị gì?', 'Mở trò chơi một lần trước giờ học để các tệp theo dõi được tải xuống. Dọn trống quanh người chơi và kiểm tra khung hình thấy được từ đầu đến chân.']],
     },
+    matematik: {
+      name: 'Toán', head: 'Trò chơi toán học cho trẻ em', description: 'Đếm, cộng, nhân, học phân số với pizza, chỉnh đồng hồ, trả tiền thừa. Miễn phí, chơi bằng camera hoặc chạm màn hình.',
+      intro: 'Từ đếm số đến bảng nhân, từ phân số đến tọa độ, mỗi trò có một chủ đề riêng. Bạn chỉ vào đáp án, nếu sai thì xem đáp án đúng hoặc thử lại.',
+      qa: [['Nên bắt đầu với trò nào?', 'Bé đang học đếm nên bắt đầu với “{count}”. “{quiz}” hợp với phép cộng và trừ, “{pizza}” với phân số, “{tug}” với bảng nhân.'], ['Chơi không cần camera được không?', 'Được. Trò nào cũng có nút “{touch}”, sau đó bạn chơi bằng cách chạm hoặc dùng chuột.']],
+    },
+    fen: {
+      name: 'Khoa học và thiên nhiên', head: 'Trò chơi khoa học và thiên nhiên cho trẻ', description: 'Xếp các hành tinh, lắp mạch điện, ghép phân tử, thử xem vật nào nổi. Miễn phí trên trình duyệt, bằng camera hoặc chạm màn hình.',
+      intro: 'Vũ trụ, điện, các chất, động vật và cây cối: mỗi trò giúp bạn khám phá một chủ đề bằng cách thử. Đoán sai cũng là một phần của trò chơi.',
+      qa: [['Có những chủ đề nào?', '“{solar}” nói về các hành tinh, “{circuit}” về điện, “{float}” về vật nổi và vật chìm, “{molecule}” về phân tử. Còn có tái chế, chuỗi thức ăn và sự lớn lên của cây.'], ['Có cần dụng cụ thí nghiệm không?', 'Không, mọi thí nghiệm đều diễn ra trên màn hình. Nếu muốn làm thí nghiệm thật ở nhà, hãy làm cùng người lớn.']],
+    },
+    zeka: {
+      name: 'Trí tuệ và giải đố', head: 'Trò chơi trí tuệ và giải đố', description: 'Nối đường, giải mật mã, tìm điểm khác nhau, lập trình cho robot. Trò chơi trí tuệ miễn phí, bằng camera hoặc chạm, không cần tải.',
+      intro: 'Ở đây suy nghĩ quan trọng hơn tốc độ: tìm đường, đoán quy luật, nhớ vị trí. Phần lớn trò chơi có bản dễ và bản khó.',
+      qa: [['Trò nào dễ hơn?', '“{shade}” và “{seek}” bắt đầu dễ. “{rooms}” và “{maze}” cần suy nghĩ nhiều hơn.'], ['Chơi một mình được không?', 'Được, trò nào cũng chơi một mình được. “{maze}”, “{row}” và “{pairs}” còn chơi được hai người.']],
+    },
+    ikili: {
+      name: 'Hai người', head: 'Trò chơi hai người trên cùng màn hình', description: 'Chơi cùng bạn bè hoặc gia đình trên một màn hình: khúc côn cầu, ba quân thẳng hàng, tìm cặp, đấu bảng nhân. Miễn phí, không cần đăng ký.',
+      intro: 'Một màn hình là đủ cho hai người. Có trò thi đấu với nhau, có trò cùng nhau giải.',
+      qa: [['Mở trò chơi hai người thế nào?', 'Bắt đầu trò chơi rồi chọn bản dành cho hai người. Có trò chơi lần lượt, có trò cả hai chơi cùng lúc.'], ['Có chơi với người lạ trên mạng không?', 'Không. Cả hai người chơi đều ở trước cùng một màn hình, không ghép đối thủ và không có trò chuyện.']],
+    },
   },
   ja: {
     more: 'ゲームのコーナー',
@@ -291,14 +479,41 @@ export const TEXTS = {
       intro: 'カメラ付きのパソコン1台を、電子黒板やプロジェクターにつなぐだけです。1人がカメラの前であそび、ほかの子は自分の場所で動きをまねします。',
       qa: [['どう進めればいいですか？', 'まずはポーズのゲームがおすすめです。クラス全員がその場でまねできます。カメラが追うのは1人なので、1回ごとに交代しましょう。'], ['子どもたちの映像はどこかに送られますか？', '送られません。動きの読み取りはブラウザの中で行われ、登録もいりません。録画は使わず、カメラについての学校の決まりを守ってください。'], ['準備するものは？', '授業の前に一度ゲームを開いて、読み取り用ファイルをダウンロードしておきます。あそぶ人のまわりを片づけ、頭から足までうつるかたしかめてください。']],
     },
+    matematik: {
+      name: '算数', head: '子ども向けの算数ゲーム', description: '数える、足す、かける、ピザで分数、時計合わせ、おつりの計算。無料の算数ゲームを、カメラでもタッチでもあそべます。登録なし。',
+      intro: '数えることから九九まで、分数から座標まで、ゲームごとにテーマがちがいます。答えを指でさし、まちがえたら正しい答えを見るか、もう一度ためせます。',
+      qa: [['どのゲームから始めればいいですか？', '数え方を習っている子は「{count}」から始めましょう。足し算と引き算には「{quiz}」、分数には「{pizza}」、九九には「{tug}」が向いています。'], ['カメラなしでもあそべますか？', 'はい。どのゲームにも「{touch}」ボタンがあり、タッチやマウスであそべます。']],
+    },
+    fen: {
+      name: '理科と自然', head: '子ども向けの理科と自然のゲーム', description: '惑星をならべる、回路をつなぐ、分子を作る、うくものを調べる。無料の理科ゲームをブラウザで。カメラでもタッチでもあそべます。',
+      intro: '宇宙、電気、物質、動物、植物。ゲームごとに1つのテーマを、ためしながら学べます。まちがえるのもあそびのうちです。',
+      qa: [['どんなテーマがありますか？', '「{solar}」は惑星、「{circuit}」は電気、「{float}」はうくものとしずむもの、「{molecule}」は分子のゲームです。リサイクル、食物連鎖、植物の成長もあります。'], ['実験の道具は必要ですか？', 'いいえ、実験はすべて画面の中で行います。家で本物の実験をするときは、大人といっしょにしてください。']],
+    },
+    zeka: {
+      name: 'パズルと考えるゲーム', head: '考える力を使うパズルゲーム', description: '道をつなぐ、暗号をとく、間違いをさがす、ロボットに命令する。無料のパズルゲームを、カメラでもタッチでも。ダウンロードなし。',
+      intro: '速さより、考えることが大切なゲームです。道を見つけ、ならび方のきまりを見ぬき、場所をおぼえましょう。多くのゲームに、やさしい版とむずかしい版があります。',
+      qa: [['やさしいのはどれですか？', '「{shade}」と「{seek}」はやさしく始まります。「{rooms}」と「{maze}」は、もっとよく考えるゲームです。'], ['1人でもあそべますか？', 'はい、どれも1人であそべます。「{maze}」「{row}」「{pairs}」は2人でもあそべます。']],
+    },
+    ikili: {
+      name: '2人であそぶ', head: '同じ画面であそべる2人用ゲーム', description: '友だちや家族と1つの画面で。エアホッケー、3つならべ、ペアさがし、九九の対決。無料、登録もダウンロードもなし。',
+      intro: '画面が1つあれば2人であそべます。競争するゲームも、力を合わせるゲームもあります。',
+      qa: [['2人用はどうやって始めますか？', 'ゲームを始めて、2人用の版を選んでください。順番にあそぶゲームと、同時にあそぶゲームがあります。'], ['ネットで知らない人とあそびますか？', 'いいえ。2人とも同じ画面の前であそびます。対戦相手をさがす機能もチャットもありません。']],
+    },
   },
 };
 
 export const GROUP_IDS = Object.keys(GROUPS);
-const link = (id, lang) => ({ id, slug: GROUPS[id].slug, color: GROUPS[id].color, url: `/${lang}/oyunlar/${GROUPS[id].slug}/`, ...TEXTS[lang][id] });
+const named = (s, lang) => { const { games, ui } = texts(lang); return s.replace(/\{(\w+)\}/g, (_, id) => id === 'touch' ? ui.startTouch : games[id].name); };
+const link = (id, lang) => { const t = TEXTS[lang][id]; return { id, slug: GROUPS[id].slug, color: GROUPS[id].color, url: `/${lang}/oyunlar/${GROUPS[id].slug}/`, ...t, qa: t.qa.map(p => p.map(s => named(s, lang))) }; };
 export const groups = lang => GROUP_IDS.map(id => link(id, lang));
 export const groupGames = (id, games) => { const { pick, match } = GROUPS[id]; return pick ? pick.map(p => games.find(g => g.id === p)) : games.filter(match); };
 // Oyun sayfasının üstündeki yol için: oyunun asıl bölümü.
-export const homeGroup = (game, lang) => link(['beden', 'muzik'].includes(game.category) ? game.category : 'el', lang);
+export const homeGroup = (game, lang) => link(['beden', 'muzik'].includes(game.category) ? game.category : ['matematik', 'fen', 'zeka'].find(id => GROUPS[id].pick.includes(game.id)) || 'el', lang);
+// Oyun sayfasının altındaki öneriler: aynı bölümde bu oyundan sonra gelenler, yetmezse sıradaki öteki oyunlar. Sıra döner, böylece her oyuna başka oyunlardan bağlantı gelir.
+export function neighbours(game, games, n) {
+  const after = list => { const i = list.indexOf(game); return [...list.slice(i + 1), ...list.slice(0, i)]; };
+  const home = g => homeGroup(g, 'tr').id, mine = home(game);
+  return [...new Set([...after(games.filter(g => home(g) === mine)), ...after(games)])].slice(0, n);
+}
 // Arama motorlarına sayfanın yerini anlatır: Huppio › Müzik › Bateri
 export const crumbs = (site, list) => ({ '@type': 'BreadcrumbList', itemListElement: list.map(([name, url], i) => ({ '@type': 'ListItem', position: i + 1, name, item: site + url })) });
