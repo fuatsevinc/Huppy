@@ -36,6 +36,7 @@ import './maze.js';
 import './compass.js';
 import './puppet.js';
 import './route.js';
+import './cashier.js';
 import './brick.js';
 import './sling.js';
 import './sketch.js';

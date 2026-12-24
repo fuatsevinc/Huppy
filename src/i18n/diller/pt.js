@@ -89,6 +89,7 @@ export default {
       compass: 'Toque no leme quando a agulha apontar para a boia',
       puppet: 'Toque na mão que forma o animal do cartão e depois leve o animal até a comida',
       route: 'Toque nas setas para montar o caminho e depois no botão verde para enviar o robô até a estrela',
+      cashier: 'Toque nas moedas para colocar o valor na bandeja e entregue com o botão verde',
       simon: 'Toque nas cores na mesma ordem',
       rps: 'Toque em pedra, papel ou tesoura',
       beat: 'Toque no anel quando a bola chegar',
@@ -126,6 +127,7 @@ export default {
     compass: ['N', 'L', 'S', 'O'],
     alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
     versions: {
+      cashier: { kolay: 'Valor exato: a partir de 6', zor: 'Dar o troco: a partir de 8', iki: 'Dois jogadores' },
       route: { kolay: 'Quatro direções: a partir de 6', zor: 'Curvas: a partir de 8', iki: 'Dois jogadores' },
       puppet: { kolay: 'Sombras fáceis: a partir de 4', usta: 'Mestre das sombras: a partir de 6', dizi: 'Sequência de sombras: a partir de 7' },
       compass: { kolay: 'Sozinho: a partir de 7', robot: 'Corrida contra o robô: a partir de 9', iki: 'Dois jogadores' },
@@ -499,6 +501,12 @@ export default {
       about: 'O robô faz exatamente o que você manda, nada mais. Coloque as setas na ordem certa, aperte o botão verde e veja o robô ir até a estrela. Depois a estrela muda de lugar. Não é preciso refazer o caminho todo: basta corrigir um comando.',
       steps: ['Escolha a versão: quatro direções, curvas ou dois jogadores.', 'Pense por quais casas o robô pode chegar à estrela. Ele não atravessa pedras.', 'Segure o dedo um instante sobre cada seta, uma depois da outra, e os comandos enchem os espaços. Depois vá até o botão verde. Sem câmera, basta tocar.', 'Quando a estrela mudar de lugar, escolha o espaço que quer trocar, coloque a nova seta e rode de novo.'],
       tips: ['Se o robô bater, aquele comando fica vermelho. Troque por outra seta.', 'Na versão curvas, o robô anda para onde está olhando. As setas laterais fazem ele girar no lugar.', 'Com dois jogadores, um monta o caminho e o outro escolhe o novo lugar da estrela. Depois vocês trocam.', 'Um caminho certo na primeira tentativa vale três pontos.'],
+    },
+    cashier: {
+      name: 'O pequeno caixa', how: 'Conte as moedas e entregue o valor certo',
+      about: 'Clientes animais chegam à loja e quem está no caixa é você. Veja o preço no recibo, coloque as moedas na bandeja e entregue com o botão verde. Na versão para os maiores, o cliente paga a mais e você calcula o troco. O dinheiro do jogo não é dinheiro de verdade, ele só mostra números.',
+      steps: ['Escolha a versão: valor exato, dar o troco ou dois jogadores.', 'Olhe o recibo. Em cima está o preço do brinquedo. Na hora do troco, embaixo aparece o dinheiro que o cliente deu.', 'Segure o dedo um instante sobre uma moeda e ela vai para a bandeja. Sem câmera, basta tocar. Para tirar uma moeda, vá até ela na bandeja.', 'Quando o valor estiver certo, vá até o botão verde. O cliente pega o brinquedo e sai feliz.'],
+      tips: ['Se não deu certo, olhe a seta: para cima é mais dinheiro, para baixo é menos.', 'Dá para achar o troco contando a partir do preço: de 7 até 10 são 3.', 'Usando o menor número de moedas possível, você ganha um ponto a mais.', 'Com dois jogadores, um é o cliente e escolhe um brinquedo, o outro fica no caixa. Depois vocês trocam.'],
     },
     simon: {
       name: 'Memória das cores', how: 'Repita as cores na mesma ordem',

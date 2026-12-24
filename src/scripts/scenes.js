@@ -31,9 +31,10 @@ export const scenes = {
   sling:  ['#ffa45c','#a8321a','topbot1 yildiz robot-sevinc'],
   brick:  ['#7a4df0','#1c1046',''],
   sketch: ['#6a2bd0','#180833',''],
-  route: ['#6a4fd8','#2a1b6b','robot-merhaba','yildiz'],
+  cashier: ['#0ea39b','#075e63','h-ayi roket'],
+  route: ['#6a4fd8','#2a1b6b','robot-merhaba yildiz'],
   puppet: ['#ffcf7a','#a34f1e','havuc'],
-  compass: ['#37b3ea','#0d5f9a','tekne','ordek'],
+  compass: ['#37b3ea','#0d5f9a','tekne ordek'],
   maze: ['#3d4fae','#1b2a63','ordek'],
   shade: ['#8a5fc4','#4a3a9c','ordek'],
   sea: ['#38c6f0','#0c4bb0','s-sandik h-balik b-mavi'],
@@ -365,6 +366,12 @@ export function paint(ctx, id, time, target) {
       if(X>0){ run('#ffd9fb',4,max(12,X-11),Math.min(86,X)); line('#ff2fe650',4,X,0,X,100); line('#ff4fe9',1.3,X,0,X,100); if(X>12&&X<86){ oval('#ff18e060',X,at(X),10); oval('#ff18e0',X,at(X),6.5); oval('#fff',X,at(X),2.2); note(X+5,at(X)-13-3*beat,'#ffeb59'); } }
       else { oval('#c8ff3c',end,at(end),3.4); oval('#fff',end,at(end),1.4); }
       break;
+    }
+    case 'cashier': {
+      // Paralar tablaya gelir, müşteri oyuncağını alıp sevinir.
+      const done=t>.66, hop=done?Math.abs(sin((t-.66)*tau*6))*7:0; draw('h-ayi',27,32-hop,46,0); draw('roket',done?46:72,done?36-hop:26,done?22:34,0);
+      x.fillStyle=done?'#1fa84a':'#8a5526'; x.fillRect(14,60,72,22);
+      for(let i=0;i<3;i++) { const u=Math.max(0,Math.min(1,(t-.08-i*.17)/.14)); if(u<=0) continue; const e=u*u*(3-2*u), X=92+(28+i*22-92)*e, Y=100+(71-100)*e-sin(e*Math.PI)*16; x.fillStyle=['#c98a00','#8d95ad','#a85a28'][i]; x.beginPath(); x.arc(X,Y,9.4,0,tau); x.fill(); x.fillStyle=['#ffd23f','#dfe3ee','#d98a4e'][i]; x.beginPath(); x.arc(X,Y,7.4,0,tau); x.fill(); x.fillStyle='#1c1430'; x.font='800 10px Rubik,sans-serif'; x.textAlign='center'; x.textBaseline='middle'; x.fillText([5,2,1][i],X,Y+.6); } break;
     }
     case 'route': {
       // Oklar sırayla dizilir, robot yıldıza yürür.

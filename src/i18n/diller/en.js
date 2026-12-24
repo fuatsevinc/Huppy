@@ -89,6 +89,7 @@ export default {
       compass: 'Tap the wheel when the needle points to the buoy',
       puppet: 'Tap the hand that makes the animal on the card, then lead the animal to its food',
       route: 'Tap the arrows to line up the route, then press the green button to send the robot to the star',
+      cashier: 'Tap the coins to put the amount on the tray, then press the green button to hand it over',
       simon: 'Tap the colors in the same order',
       rps: 'Tap rock, paper or scissors',
       beat: 'Tap the ring when the ball reaches it',
@@ -126,6 +127,7 @@ export default {
     compass: ['N', 'E', 'S', 'W'],
     alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
     versions: {
+      cashier: { kolay: 'Exact money: 6 and up', zor: 'Giving change: 8 and up', iki: 'Two players' },
       route: { kolay: 'Four directions: 6 and up', zor: 'Turns: 8 and up', iki: 'Two players' },
       puppet: { kolay: 'Easy shadows: 4 and up', usta: 'Shadow master: 6 and up', dizi: 'Shadow sequence: 7 and up' },
       compass: { kolay: 'Solo: 7 and up', robot: 'Race the robot: 9 and up', iki: 'Two players' },
@@ -499,6 +501,12 @@ export default {
       about: 'The robot does exactly what you line up, nothing else. Put the arrows in the right order, press the green button and watch the robot go to the star. Then the star moves. You do not have to build the whole route again, fixing one command is enough.',
       steps: ['Choose a version: four directions, turns or two players.', 'Work out which squares lead the robot to the star. It cannot go through rocks.', 'Hold your finger over the arrows one after another and the commands fill the boxes. Then move to the green button. Without a camera, just tap.', 'When the star moves, pick the box to change, put in the new arrow and run it again.'],
       tips: ['If the robot bumps into something, that command turns red. Swap it for another arrow.', 'In the turns version the robot walks the way it faces. The side arrows turn it on the spot.', 'With two players, one lines up the route and the other picks the star’s new place. Then you swap.', 'A route that works the first time earns three points.'],
+    },
+    cashier: {
+      name: 'Little Cashier', how: 'Count the coins and hand over the right amount',
+      about: 'Animal customers are coming to the shop and you are at the till. Look at the price on the receipt, put the coins on the tray and hand them over with the green button. In the version for older kids the customer pays too much and you work out the change. The money in the game is not real currency, it only shows numbers.',
+      steps: ['Choose a version: exact money, giving change or two players.', 'Look at the receipt. The price of the toy is at the top. When you give change, the money the customer paid is below it.', 'Hold your finger over a coin for a moment and it moves to the tray. Without a camera, just tap. To take a coin back, go to it on the tray.', 'When the amount is right, go to the green button. The customer takes the toy and leaves happily.'],
+      tips: ['If it was not right, look at the arrow: up means more money, down means less.', 'You can find the change by counting up from the price: from 7 to 10 is 3.', 'Use the fewest coins possible and you earn an extra point.', 'With two players, one is the customer and picks a toy, the other runs the till. Then you swap.'],
     },
     simon: {
       name: 'Colour memory', how: 'Repeat the colours in the same order',

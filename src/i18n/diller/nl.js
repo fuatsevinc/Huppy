@@ -89,6 +89,7 @@ export default {
       compass: 'Tik op het stuurwiel als de naald naar de boei wijst',
       puppet: 'Tik op de hand die het dier op de kaart maakt en breng het dier dan naar zijn eten',
       route: 'Tik op de pijlen om de route te leggen en druk dan op de groene knop: de robot loopt naar de ster',
+      cashier: 'Tik op de munten om het bedrag op het bakje te leggen en geef het met de groene knop',
       simon: 'Tik de kleuren in dezelfde volgorde aan',
       rps: 'Tik op steen, papier of schaar',
       beat: 'Tik op de ring als de bal er is',
@@ -126,6 +127,7 @@ export default {
     compass: ['N', 'O', 'Z', 'W'],
     alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
     versions: {
+      cashier: { kolay: 'Gepast betalen: vanaf 6', zor: 'Wisselgeld: vanaf 8', iki: 'Met z’n tweeën' },
       route: { kolay: 'Vier richtingen: vanaf 6', zor: 'Draaien: vanaf 8', iki: 'Met z’n tweeën' },
       puppet: { kolay: 'Makkelijke schaduwen: vanaf 4', usta: 'Schaduwmeester: vanaf 6', dizi: 'Schaduwreeks: vanaf 7' },
       compass: { kolay: 'Alleen: vanaf 7', robot: 'Race tegen de robot: vanaf 9', iki: 'Met z’n tweeën' },
@@ -499,6 +501,12 @@ export default {
       about: 'De robot doet precies wat jij neerlegt, meer niet. Zet de pijlen in de goede volgorde, druk op de groene knop en kijk hoe hij naar de ster loopt. Daarna springt de ster naar een andere plek. Je hoeft niet alles opnieuw te leggen, één opdracht verbeteren is genoeg.',
       steps: ['Kies de versie: vier richtingen, draaien of met z’n tweeën.', 'Bedenk over welke vakjes de robot bij de ster komt. Door rotsen kan hij niet.', 'Houd je vinger een voor een even boven de pijlen, dan vullen de opdrachten de vakjes. Ga daarna naar de groene knop. Zonder camera is tikken genoeg.', 'Verspringt de ster, kies dan het vakje dat je wilt veranderen, zet de nieuwe pijl erin en start opnieuw.'],
       tips: ['Botst de robot, dan wordt die opdracht rood. Vervang hem door een andere pijl.', 'Bij draaien loopt de robot de kant op die hij kijkt. De pijlen opzij draaien hem op zijn plek.', 'Met z’n tweeën legt de een de route en kiest de ander de nieuwe plek van de ster. Daarna wisselen jullie.', 'Een route die meteen klopt, levert drie punten op.'],
+    },
+    cashier: {
+      name: 'De kleine kassa', how: 'Tel de munten en geef het juiste bedrag',
+      about: 'Er komen dieren in de winkel en jij staat achter de kassa. Kijk naar de prijs op de bon, leg de munten op het bakje en geef ze met de groene knop. In de versie voor grotere kinderen betaalt de klant te veel en reken jij het wisselgeld uit. Het geld in het spel is geen echt geld, er staan alleen getallen op.',
+      steps: ['Kies de versie: gepast betalen, wisselgeld of met z’n tweeën.', 'Kijk naar de bon. Bovenaan staat de prijs van het speelgoed. Bij wisselgeld staat eronder wat de klant heeft gegeven.', 'Houd je vinger even boven een munt, dan gaat hij naar het bakje. Zonder camera is tikken genoeg. Wil je een munt terug, ga er dan op het bakje naartoe.', 'Klopt het bedrag, ga dan naar de groene knop. De klant pakt het speelgoed en gaat blij weg.'],
+      tips: ['Klopte het niet, kijk dan naar de pijl: omhoog is meer geld, omlaag is minder.', 'Je vindt het wisselgeld door vanaf de prijs door te tellen: van 7 naar 10 is 3.', 'Met zo min mogelijk munten verdien je een extra punt.', 'Met z’n tweeën is de een klant en kiest speelgoed, de ander staat achter de kassa. Daarna wisselen jullie.'],
     },
     simon: {
       name: 'Kleuren onthouden', how: 'Herhaal de kleuren in dezelfde volgorde',
