@@ -98,6 +98,7 @@ export default {
       gears: 'Deliklere dokunup dişli tak, altın çarkı ok yönünde döndür',
       atom: 'Toplara dokunup parçacık ekle, karttaki atomu kur',
       acid: 'İki tüpe sırayla dokun, yerleri değişsin; asitten baza diz',
+      split: 'Karışıma bak, onu ayıracak araca dokun',
       simon: 'Yanan renklere aynı sırayla dokun',
       rps: 'Taşa, kağıda ya da makasa dokun',
       beat: 'Top halkaya gelince halkaya dokun',
@@ -127,7 +128,7 @@ export default {
     xrayParts: ['Başparmak', 'İşaret parmağı', 'Orta parmak', 'Yüzük parmağı', 'Serçe parmak', 'Bilek', 'Avuç'], xrayOnly: 'Pencerede yalnız bu görünsün: {part}', xrayHa: 'Ha ha ha!', xrayNote: 'Bu bir çizim, gerçek röntgen değil',
     xrayTasks: { el: 'Bütün bir eli pencereye sığdır', kafa: 'Bir kafayı pencereye sığdır', gozler: 'Yalnız gözler görünsün, ağız dışarıda kalsın', disler: 'Yalnız dişler görünsün, gözler dışarıda kalsın', agiz: 'Pencerenin içinde ağzını kocaman aç', elkafa: 'Bir kafa ve bir el aynı pencerede olsun', kafalar: 'İki kafa tek pencereye sığsın', gulus: 'Herkes pencerede ağzını kocaman açsın' },
     xrayFacts: ['Bir elinde 27 kemik var.', 'Başparmağında 2, öbür parmaklarında 3 kemik var.', 'Bileğinde 8 küçük kemik var.', 'Avucunun içinde 5 uzun kemik var.', 'Kemiklerinin yarısından fazlası ellerinde ve ayaklarındadır.', 'Bebeklerin kemikleri büyüklerden fazladır. Büyürken bazıları birleşir.', 'En küçük kemiğin kulağının içindedir.'],
-    minutes: '{n} dk', elements: ['Hidrojen', 'Helyum', 'Lityum', 'Berilyum', 'Bor', 'Karbon', 'Azot', 'Oksijen', 'Flor', 'Neon', 'Sodyum', 'Magnezyum'], particles: ['proton', 'nötron', 'elektron'], liquids: ['Mide asidi', 'Limon suyu', 'Sirke', 'Portakal suyu', 'Domates suyu', 'Kahve', 'Süt', 'Saf su', 'Deniz suyu', 'Sabunlu su', 'Amonyaklı su', 'Kireç suyu'], acidic: 'asit', basic: 'baz', molecules: ['Hidrojen', 'Oksijen', 'Azot', 'Su', 'Karbondioksit', 'Amonyak', 'Metan', 'Hidrojen peroksit', 'Asetilen', 'Etilen', 'Etan', 'Üre', 'Karbonik asit', 'Asetik asit', 'Propan'], floats: 'Yüzer', sinks: 'Batar', goal: 'Gol!', hit: 'Çarptın!', jump: 'Zıpla', duck: 'Eğil', goRight: 'Sağa geç', goLeft: 'Sola geç', punch: 'Yumruk', kick: 'Tekme',
+    minutes: '{n} dk', elements: ['Hidrojen', 'Helyum', 'Lityum', 'Berilyum', 'Bor', 'Karbon', 'Azot', 'Oksijen', 'Flor', 'Neon', 'Sodyum', 'Magnezyum'], particles: ['proton', 'nötron', 'elektron'], liquids: ['Mide asidi', 'Limon suyu', 'Sirke', 'Portakal suyu', 'Domates suyu', 'Kahve', 'Süt', 'Saf su', 'Deniz suyu', 'Sabunlu su', 'Amonyaklı su', 'Kireç suyu'], acidic: 'asit', basic: 'baz', stuff: ['Demir tozu', 'Kum', 'Çakıl', 'Tuz', 'Su', 'Yağ'], splitTools: ['Mıknatıs', 'Elek', 'Süzgeç kâğıdı', 'Isıt', 'Ayırma hunisi', 'Su ekle'], molecules: ['Hidrojen', 'Oksijen', 'Azot', 'Su', 'Karbondioksit', 'Amonyak', 'Metan', 'Hidrojen peroksit', 'Asetilen', 'Etilen', 'Etan', 'Üre', 'Karbonik asit', 'Asetik asit', 'Propan'], floats: 'Yüzer', sinks: 'Batar', goal: 'Gol!', hit: 'Çarptın!', jump: 'Zıpla', duck: 'Eğil', goRight: 'Sağa geç', goLeft: 'Sola geç', punch: 'Yumruk', kick: 'Tekme',
     bins: { paper: 'Kâğıt', plastic: 'Plastik', metal: 'Metal', pack: 'Ambalaj', mix: 'Kâğıt ve ambalaj', glass: 'Cam', bio: 'Yemek artığı', rest: 'Diğer' },
     pullCorner: 'Kırmızı köşeyi tut ve çek, istenen alanı bul', withAdult: 'Bir büyüğünle oyna', makeArea: 'Alanı {n} kare yap', area: 'Alan {n}', edge: 'Çevre {n}', sameEdge: 'Çevre aynı, alan farklı!',
     modes: 'Nasıl oynayalım?', version: 'Sürüm: {name}', film: 'Videoya çekerek oyna', filmEnd: 'Videoyu bitir ve paylaş', bothHands: 'İki elini göster, çalgıyı tut', otherHand: 'Öbür elini de göster', tuneDone: 'Bravo, baştan çalabilirsin', perfect: 'Harika', good: 'Güzel',
@@ -135,6 +136,7 @@ export default {
     compass: ['K', 'D', 'G', 'B'],
     alphabet: 'ABCÇDEFGĞHIİJKLMNOÖPRSŞTUÜVYZ',
     versions: {
+      split: { kolay: 'Tek adım: 9 yaş üstü', zor: 'Birkaç adım: 11 yaş üstü', usta: 'Uzman: 13 yaş üstü' },
       acid: { kolay: 'Renge bak: 10 yaş üstü', zor: 'Maddeyi tanı: 12 yaş üstü', usta: 'H⁺ derişimi: 14 yaş üstü' },
       atom: { kolay: 'Sayılar belli: 11 yaş üstü', zor: 'Kartı oku: 13 yaş üstü', iyon: 'İyonlar: 14 yaş üstü' },
       gears: { kolay: 'Tek çark: 7 yaş üstü', zor: 'İki çark: 10 yaş üstü', iki: 'Birlikte: 2 oyuncu' },
@@ -557,6 +559,12 @@ export default {
       about: 'Limon ekşidir, çünkü asittir. Sabunlu su ise kaygandır, çünkü bazdır. Tüplere damlatılan ayıraç asitte kırmızı, saf suda yeşil, bazda mor olur. Tüpleri en asitten en baza doğru sırala.',
       steps: ['Sürümü seç: renge bak, maddeyi adından tanı ya da H⁺ derişimini oku.', 'Parmağını bir tüpün üstünde kısa süre tut, tüp seçilir. Sonra ikinci tüpün üstünde tut, yerleri değişir. Kamerasız oynarken dokunman yeter.', 'En asit sıvı başta, en baz sıvı sonda durmalı. Renk cetveli sırayı gösterir.', 'Sıra doğru olunca pH sayıları görünür. Sekiz raf var.'],
       tips: ['Kırmızı ve turuncu asit, yeşil nötr, mavi ve mor bazdır.', 'Adlardan bulamazsan mor damlaya dokun: renkler görünür ama bir yıldız gider.', 'Derişimde 10⁻² sayısı 10⁻⁵ sayısından büyüktür, yani daha asittir.', 'Bu oyun sanaldır. Gerçek temizlik maddelerini tatma, koklama ve karıştırma.'],
+    },
+    split: {
+      name: 'Karışımı ayır', how: 'Doğru aracı seç, karışımı maddelerine ayır',
+      about: 'Kum ile demir tozu karışmış, tuz da suda kaybolmuş. Mıknatıs, elek, süzgeç kâğıdı ve ısıtıcı ile her şeyi yeniden ayır. Her maddenin bir özelliği vardır: demir mıknatısa gelir, çakıl elekten geçmez, tuz suda çözünür. Doğru özelliği bulunca karışım çözülür.',
+      steps: ['Sürümü seç: tek adımlık karışımlar, birkaç adımlık karışımlar ya da uzman.', 'Listeye bak: kapta hangi maddeler var?', 'Parmağını bir aracın üstünde kısa süre tut, araç çalışır. Kamerasız oynarken dokunman yeter.', 'Her madde kendi kavanozuna girince karışım çözülür. Sekiz karışım var.'],
+      tips: ['Süzgeç kâğıdı kumu tutar ama suda çözünmüş tuzu tutmaz. Tuz için suyu buharlaştır.', 'Yağ suyun üstünde kalır, ayırma hunisi ikisini ayırır.', 'Kuru kum ile tuzu ayırmak için önce su ekle.', 'Bu oyun sanaldır. Isıtma deneylerini yalnızca bir yetişkinle yap.'],
     },
     simon: {
       name: 'Renk hafızası', how: 'Yanan renkleri aynı sırayla tekrarla',

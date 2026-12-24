@@ -96,6 +96,7 @@ export default {
       gears: 'Toque nos furos para colocar engrenagens e gire a roda dourada no sentido da seta',
       atom: 'Toque nas bolas para adicionar partículas e monte o átomo do cartão',
       acid: 'Toque em dois tubos para trocá-los e ordene do ácido ao básico',
+      split: 'Olhe a mistura e toque na ferramenta que a separa',
       simon: 'Toque nas cores na mesma ordem',
       rps: 'Toque em pedra, papel ou tesoura',
       beat: 'Toque no anel quando a bola chegar',
@@ -125,7 +126,7 @@ export default {
     xrayParts: ['Polegar', 'Indicador', 'Dedo médio', 'Anelar', 'Mindinho', 'Pulso', 'Palma'], xrayOnly: 'Mostre só isto na janela: {part}', xrayHa: 'Ha ha ha!', xrayNote: 'É um desenho, não um raio X de verdade',
     xrayTasks: { el: 'Coloque uma mão inteira na janela', kafa: 'Coloque uma cabeça na janela', gozler: 'Mostre só os olhos, com a boca para fora', disler: 'Mostre só os dentes, com os olhos para fora', agiz: 'Abra bem a boca dentro da janela', elkafa: 'Uma cabeça e uma mão na mesma janela', kafalar: 'Duas cabeças em uma janela só', gulus: 'Todos com a boca bem aberta em uma janela' },
     xrayFacts: ['Sua mão tem 27 ossos.', 'Seu polegar tem 2 ossos, cada um dos outros dedos tem 3.', 'Seu pulso tem 8 ossos pequenos.', 'Sua palma tem 5 ossos longos.', 'Mais da metade dos seus ossos está nas mãos e nos pés.', 'Os bebês têm mais ossos que os adultos. Alguns se juntam quando eles crescem.', 'Seu menor osso fica dentro do ouvido.'],
-    minutes: '{n} min', elements: ['Hidrogênio', 'Hélio', 'Lítio', 'Berílio', 'Boro', 'Carbono', 'Nitrogênio', 'Oxigênio', 'Flúor', 'Neônio', 'Sódio', 'Magnésio'], particles: ['próton', 'nêutron', 'elétron'], liquids: ['Ácido do estômago', 'Suco de limão', 'Vinagre', 'Suco de laranja', 'Suco de tomate', 'Café', 'Leite', 'Água pura', 'Água do mar', 'Água com sabão', 'Água com amônia', 'Água de cal'], acidic: 'ácido', basic: 'básico', molecules: ['Hidrogênio', 'Oxigênio', 'Nitrogênio', 'Água', 'Dióxido de carbono', 'Amônia', 'Metano', 'Peróxido de hidrogênio', 'Acetileno', 'Etileno', 'Etano', 'Ureia', 'Ácido carbônico', 'Ácido acético', 'Propano'], floats: 'Flutua', sinks: 'Afunda', goal: 'Gol!', hit: 'Bateu!', jump: 'Pule', duck: 'Abaixe', goRight: 'Para a direita', goLeft: 'Para a esquerda', punch: 'Soco', kick: 'Chute',
+    minutes: '{n} min', elements: ['Hidrogênio', 'Hélio', 'Lítio', 'Berílio', 'Boro', 'Carbono', 'Nitrogênio', 'Oxigênio', 'Flúor', 'Neônio', 'Sódio', 'Magnésio'], particles: ['próton', 'nêutron', 'elétron'], liquids: ['Ácido do estômago', 'Suco de limão', 'Vinagre', 'Suco de laranja', 'Suco de tomate', 'Café', 'Leite', 'Água pura', 'Água do mar', 'Água com sabão', 'Água com amônia', 'Água de cal'], acidic: 'ácido', basic: 'básico', stuff: ['Limalha de ferro', 'Areia', 'Pedrinhas', 'Sal', 'Água', 'Óleo'], splitTools: ['Ímã', 'Peneira', 'Papel de filtro', 'Aquecer', 'Funil de separação', 'Pôr água'], molecules: ['Hidrogênio', 'Oxigênio', 'Nitrogênio', 'Água', 'Dióxido de carbono', 'Amônia', 'Metano', 'Peróxido de hidrogênio', 'Acetileno', 'Etileno', 'Etano', 'Ureia', 'Ácido carbônico', 'Ácido acético', 'Propano'], floats: 'Flutua', sinks: 'Afunda', goal: 'Gol!', hit: 'Bateu!', jump: 'Pule', duck: 'Abaixe', goRight: 'Para a direita', goLeft: 'Para a esquerda', punch: 'Soco', kick: 'Chute',
     bins: { paper: 'Papel', plastic: 'Plástico', metal: 'Metal', pack: 'Embalagens', mix: 'Papel e embalagens', glass: 'Vidro', bio: 'Restos de comida', rest: 'Outros' },
     pullCorner: 'Segure o canto vermelho e puxe até achar a área', withAdult: 'Brinque com um adulto', makeArea: 'Faça uma área de {n} quadrados', area: 'Área {n}', edge: 'Perímetro {n}', sameEdge: 'Mesmo perímetro, área diferente!',
     modes: 'Como você quer jogar?', version: 'Versão: {name}', film: 'Jogar e filmar', filmEnd: 'Terminar e compartilhar', bothHands: 'Mostre as duas mãos para segurar o instrumento', otherHand: 'Mostre a outra mão também', tuneDone: 'Bravo, pode tocar de novo', perfect: 'Perfeito', good: 'Bom',
@@ -133,6 +134,7 @@ export default {
     compass: ['N', 'L', 'S', 'O'],
     alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
     versions: {
+      split: { kolay: 'Um passo: a partir de 9', zor: 'Vários passos: a partir de 11', usta: 'Especialista: a partir de 13' },
       acid: { kolay: 'Veja a cor: a partir de 10', zor: 'Conheça o líquido: a partir de 12', usta: 'Concentração de H⁺: 14 ou mais' },
       atom: { kolay: 'Números à vista: a partir de 11', zor: 'Leia o cartão: a partir de 13', iyon: 'Íons: a partir de 14' },
       gears: { kolay: 'Uma roda: a partir de 7', zor: 'Duas rodas: a partir de 10', iki: 'Juntos: 2 jogadores' },
@@ -555,6 +557,12 @@ export default {
       about: 'O limão é azedo porque é ácido. A água com sabão escorrega porque é básica. O indicador nos tubos fica vermelho no ácido, verde na água pura e roxo na base. Ordene os tubos do mais ácido ao mais básico.',
       steps: ['Escolha a versão: ver a cor, conhecer o líquido pelo nome ou ler a concentração de H⁺.', 'Segure o dedo um instante sobre um tubo para escolhê-lo. Depois segure sobre outro e eles trocam de lugar. Sem câmera, basta tocar.', 'O líquido mais ácido fica no começo e o mais básico, no fim. A escala de cores mostra a ordem.', 'Quando a ordem está certa, aparecem os valores de pH. São oito prateleiras.'],
       tips: ['Vermelho e laranja são ácidos, verde é neutro, azul e roxo são básicos.', 'Se os nomes não ajudarem, use a gota roxa: as cores aparecem, mas você perde uma estrela.', 'Na concentração, 10⁻² é maior que 10⁻⁵, então é mais ácido.', 'É só um jogo. Nunca prove, cheire ou misture produtos de limpeza de verdade.'],
+    },
+    split: {
+      name: 'Separe a mistura', how: 'Escolha a ferramenta certa e separe a mistura',
+      about: 'A areia e a limalha de ferro estão misturadas, e o sal sumiu na água. Use ímã, peneira, papel de filtro e calor para separar tudo de novo. Cada material tem sua propriedade: o ferro é atraído pelo ímã, as pedrinhas não passam pela peneira e o sal se dissolve na água. Ache a propriedade certa e a mistura está resolvida.',
+      steps: ['Escolha a versão: misturas de um passo, de vários passos ou especialista.', 'Olhe a lista: quais materiais estão no copo?', 'Segure o dedo um instante sobre uma ferramenta e ela começa a trabalhar. Sem câmera, basta tocar.', 'Quando cada material está no seu pote, a mistura está resolvida. São oito misturas.'],
+      tips: ['O papel de filtro segura a areia, mas não o sal dissolvido na água. Para o sal, faça a água evaporar.', 'O óleo flutua na água, e o funil de separação divide os dois.', 'Para separar areia e sal secos, ponha água primeiro.', 'É só um jogo. Faça experiências com calor apenas com um adulto.'],
     },
     simon: {
       name: 'Memória das cores', how: 'Repita as cores na mesma ordem',

@@ -96,6 +96,7 @@ export default {
       gears: 'Tocca i fori per mettere gli ingranaggi e fai girare la ruota dorata nel verso della freccia',
       atom: 'Tocca le palline per aggiungere particelle e costruisci l’atomo della carta',
       acid: 'Tocca due provette per scambiarle e ordinale da acido a basico',
+      split: 'Guarda il miscuglio e tocca lo strumento che lo separa',
       simon: 'Tocca i colori nello stesso ordine',
       rps: 'Tocca sasso, carta o forbici',
       beat: 'Tocca l’anello quando arriva la pallina',
@@ -125,7 +126,7 @@ export default {
     xrayParts: ['Pollice', 'Indice', 'Medio', 'Anulare', 'Mignolo', 'Polso', 'Palmo'], xrayOnly: 'Nella finestra si veda solo questo: {part}', xrayHa: 'Ah ah ah!', xrayNote: 'È un disegno, non una vera radiografia',
     xrayTasks: { el: 'Metti una mano intera nella finestra', kafa: 'Metti una testa nella finestra', gozler: 'Solo gli occhi nella finestra, la bocca fuori', disler: 'Solo i denti nella finestra, gli occhi fuori', agiz: 'Spalanca la bocca dentro la finestra', elkafa: 'Una testa e una mano nella stessa finestra', kafalar: 'Due teste in una sola finestra', gulus: 'Spalancate tutti la bocca in una finestra' },
     xrayFacts: ['La tua mano ha 27 ossa.', 'Il pollice ha 2 ossa, ogni altro dito ne ha 3.', 'Il tuo polso ha 8 piccole ossa.', 'Il tuo palmo ha 5 ossa lunghe.', 'Più della metà delle tue ossa è nelle mani e nei piedi.', 'I neonati hanno più ossa degli adulti. Alcune si uniscono crescendo.', 'Il tuo osso più piccolo è dentro l’orecchio.'],
-    minutes: '{n} min', elements: ['Idrogeno', 'Elio', 'Litio', 'Berillio', 'Boro', 'Carbonio', 'Azoto', 'Ossigeno', 'Fluoro', 'Neon', 'Sodio', 'Magnesio'], particles: ['protone', 'neutrone', 'elettrone'], liquids: ['Acido dello stomaco', 'Succo di limone', 'Aceto', 'Succo d’arancia', 'Succo di pomodoro', 'Caffè', 'Latte', 'Acqua pura', 'Acqua di mare', 'Acqua e sapone', 'Acqua e ammoniaca', 'Acqua di calce'], acidic: 'acido', basic: 'basico', molecules: ['Idrogeno', 'Ossigeno', 'Azoto', 'Acqua', 'Anidride carbonica', 'Ammoniaca', 'Metano', 'Perossido di idrogeno', 'Acetilene', 'Etilene', 'Etano', 'Urea', 'Acido carbonico', 'Acido acetico', 'Propano'], floats: 'Galleggia', sinks: 'Affonda', goal: 'Gol!', hit: 'Colpito!', jump: 'Salta', duck: 'Abbassati', goRight: 'A destra', goLeft: 'A sinistra', punch: 'Pugno', kick: 'Calcio',
+    minutes: '{n} min', elements: ['Idrogeno', 'Elio', 'Litio', 'Berillio', 'Boro', 'Carbonio', 'Azoto', 'Ossigeno', 'Fluoro', 'Neon', 'Sodio', 'Magnesio'], particles: ['protone', 'neutrone', 'elettrone'], liquids: ['Acido dello stomaco', 'Succo di limone', 'Aceto', 'Succo d’arancia', 'Succo di pomodoro', 'Caffè', 'Latte', 'Acqua pura', 'Acqua di mare', 'Acqua e sapone', 'Acqua e ammoniaca', 'Acqua di calce'], acidic: 'acido', basic: 'basico', stuff: ['Limatura di ferro', 'Sabbia', 'Sassolini', 'Sale', 'Acqua', 'Olio'], splitTools: ['Calamita', 'Setaccio', 'Carta da filtro', 'Scaldare', 'Imbuto separatore', 'Aggiungi acqua'], molecules: ['Idrogeno', 'Ossigeno', 'Azoto', 'Acqua', 'Anidride carbonica', 'Ammoniaca', 'Metano', 'Perossido di idrogeno', 'Acetilene', 'Etilene', 'Etano', 'Urea', 'Acido carbonico', 'Acido acetico', 'Propano'], floats: 'Galleggia', sinks: 'Affonda', goal: 'Gol!', hit: 'Colpito!', jump: 'Salta', duck: 'Abbassati', goRight: 'A destra', goLeft: 'A sinistra', punch: 'Pugno', kick: 'Calcio',
     bins: { paper: 'Carta', plastic: 'Plastica', metal: 'Metallo', pack: 'Imballaggi', mix: 'Carta e imballaggi', glass: 'Vetro', bio: 'Organico', rest: 'Altro' },
     pullCorner: 'Afferra l’angolo rosso e tira per trovare l’area giusta', withAdult: 'Gioca con un adulto', makeArea: 'Forma un’area di {n} quadrati', area: 'Area {n}', edge: 'Perimetro {n}', sameEdge: 'Stesso perimetro, area diversa!',
     modes: 'Come vuoi giocare?', version: 'Versione: {name}', film: 'Gioca e filma', filmEnd: 'Termina e condividi', bothHands: 'Mostra le due mani per tenere lo strumento', otherHand: 'Mostra anche l’altra mano', tuneDone: 'Bravo, puoi suonarla di nuovo', perfect: 'Perfetto', good: 'Bene',
@@ -133,6 +134,7 @@ export default {
     compass: ['N', 'E', 'S', 'O'],
     alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
     versions: {
+      split: { kolay: 'Un passo: da 9 anni', zor: 'Più passi: da 11 anni', usta: 'Esperto: da 13 anni' },
       acid: { kolay: 'Guarda il colore: da 10 anni', zor: 'Riconosci il liquido: da 12', usta: 'Concentrazione H⁺: da 14 anni' },
       atom: { kolay: 'Numeri visibili: da 11 anni', zor: 'Leggi la carta: da 13 anni', iyon: 'Ioni: da 14 anni' },
       gears: { kolay: 'Una ruota: da 7 anni', zor: 'Due ruote: da 10 anni', iki: 'Insieme: 2 giocatori' },
@@ -555,6 +557,12 @@ export default {
       about: 'Il limone è aspro perché è acido. L’acqua e sapone è scivolosa perché è basica. L’indicatore nelle provette diventa rosso in un acido, verde nell’acqua pura e viola in una base. Ordina le provette dalla più acida alla più basica.',
       steps: ['Scegli la versione: guardare il colore, riconoscere il liquido dal nome o leggere la concentrazione di H⁺.', 'Tieni il dito per un momento su una provetta per sceglierla. Poi tienilo su una seconda e si scambiano di posto. Senza fotocamera basta toccare.', 'Il liquido più acido va all’inizio, il più basico alla fine. La scala dei colori mostra l’ordine.', 'Quando l’ordine è giusto compaiono i valori di pH. Gli scaffali sono otto.'],
       tips: ['Rosso e arancione sono acidi, il verde è neutro, blu e viola sono basici.', 'Se i nomi non bastano, usa la goccia viola: compaiono i colori, ma perdi una stella.', 'Nella concentrazione 10⁻² è maggiore di 10⁻⁵, quindi è più acido.', 'È solo un gioco. Non assaggiare, annusare o mescolare mai veri detersivi.'],
+    },
+    split: {
+      name: 'Separa il miscuglio', how: 'Scegli lo strumento giusto e separa il miscuglio',
+      about: 'Sabbia e limatura di ferro sono mescolate e il sale è sparito nell’acqua. Con calamita, setaccio, carta da filtro e calore separa di nuovo tutto. Ogni materiale ha la sua proprietà: il ferro è attratto dalla calamita, i sassolini non passano dal setaccio, il sale si scioglie nell’acqua. Trova la proprietà giusta e il miscuglio è risolto.',
+      steps: ['Scegli la versione: miscugli in un passo, in più passi oppure esperto.', 'Guarda la lista: quali materiali ci sono nel becher?', 'Tieni il dito per un momento su uno strumento e si mette al lavoro. Senza fotocamera basta toccare.', 'Quando ogni materiale è nel suo barattolo, il miscuglio è risolto. I miscugli sono otto.'],
+      tips: ['La carta da filtro trattiene la sabbia, ma non il sale sciolto nell’acqua. Per il sale, fai evaporare l’acqua.', 'L’olio galleggia sull’acqua e l’imbuto separatore divide i due.', 'Per separare sabbia e sale asciutti, aggiungi prima l’acqua.', 'È solo un gioco. Fai esperimenti con il calore solo insieme a un adulto.'],
     },
     simon: {
       name: 'Memoria dei colori', how: 'Ripeti i colori nello stesso ordine',
