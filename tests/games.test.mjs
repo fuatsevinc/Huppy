@@ -18,6 +18,7 @@ import { drawFront } from '../src/engine/hand.js';
 import { apart, newCount } from '../src/engine/count.js';
 import { jellyAt, makeThrow, path, RULES as BEAM, THROWS } from '../src/engine/beam.js';
 import { flow, wrong } from '../src/engine/circuit.js';
+import { newMasks, PARTS, RULES as MASK_RULES } from '../src/engine/mask.js';
 import { FACTS as QUESTIONS, RULES as FACT_RULES, wrapText } from '../src/engine/facts.js';
 import { fences, gift, robotFence, RULES as BOX_RULES } from '../src/engine/boxes.js';
 import { SPOTS as LAMP_SPOTS, RULES as LAMP_RULES } from '../src/engine/lamp.js';
@@ -2371,4 +2372,34 @@ test('Yakından bak: el çevirir, iki el ve çimdik yaklaştırır, sınırlar a
   c = mk(); hold('open', 5); hold('pinch', 5); for (let i = 1; i <= 8; i++) hold('pinch', 1, 640 + i * 14); hold('open', 5, 752); assert.equal(c.want, 1, 'tutup çevirdikten sonra açılan el boyu değiştirmez');
   for (let i = 0; i < 20; i++) c.closer(2); assert.equal(c.want, NEAREST); for (let i = 0; i < 20; i++) c.closer(.5); assert.equal(c.want, FARTHEST); for (let i = 0; i < 90; i++) c.step(1 / 30, [], W, H, { keys: { x: 0, y: 1 } }); assert.ok(c.pitch <= TILT); c.next(-1); assert.equal(c.item.name, 'g-dunya'); assert.equal(c.want, 1);
   const f = { x: 640, y: 380 }; c = mk(); c.step(1 / 30, [f], W, H, { touch: true }); y = c.yaw; f.x += 40; c.step(1 / 30, [f], W, H, { touch: true }); assert.ok(c.yaw > y);
+});
+
+// --- Maske atölyesi ---
+const masker = (mode, W = 1280, H = 720) => { const g = new Game('mask', W, H, null, { touch: true, mode }), t = new Touch(), step = (n = 1) => { for (let i = 0; i < n && !g.over; i++) g.update(1 / 60, t.hands(g, 1 / 60)); }; g.wait = 0; step(2); return { g, t, step }; };
+const maskPut = (s, right = true) => { const Q = s.g.mask_, slot = s.g.maskSlot(), c = s.g.maskSpots().find(c => !Q.want || (c.k === Q.want[slot]) === right); assert.ok(c, slot); tap(s, c.x, c.y); s.step(1); return c; };
+const maskReady = s => { let n = 0; while (s.g.mask_.phase !== 'plan' || s.g.mask_.t < .45) { s.step(1); assert.ok(n++ < 600 && !s.g.over); } };
+
+test('maske atölyesi: turlarda doğru parça hep vardır, resimler ve on dilin yazıları yerinde', async () => {
+  const { existsSync } = await import('node:fs'); for (const k of GAMES.find(g => g.id === 'mask').art) assert.ok(existsSync(new URL(`../public/sprites/${k}.webp`, import.meta.url)), k);
+  for (const mode in MASK_RULES) for (let i = 0; i < 60; i++) { const R = MASK_RULES[mode], list = newMasks(mode); assert.equal(list.length, R.n); for (const { want, opts } of list) { assert.equal(opts.length, R.slots.length); opts.forEach((o, j) => { assert.equal(new Set(o).size, o.length); assert.ok(o.length === 2 || o.length === 4); o.forEach(k => assert.ok(PARTS[R.slots[j]].includes(k))); if (want) assert.ok(o.includes(want[R.slots[j]])); }); } if (mode === 'hayvan') assert.equal(new Set(list.map(l => l.want.kulak)).size, 6); }
+  const find = o => o?.maskWords ? o : o && typeof o === 'object' ? Object.values(o).map(find).find(Boolean) : null; for (const l of ['tr', 'de', 'en', 'fr', 'es', 'it', 'nl', 'pt', 'vi', 'ja']) assert.equal(find({ ...(await import(`../src/i18n/diller/${l}.js`)) }).maskWords.length, 9, l);
+});
+
+test('maske atölyesi: serbest tasarımda her seçim doğrudur, bitiren üç yıldız alır', () => {
+  const s = masker('serbest'), { g } = s; for (let k = 0; k < 5; k++) { for (const slot of MASK_RULES.serbest.slots) { maskReady(s); assert.equal(g.maskSlot(), slot); const c = maskPut(s); assert.equal(g.mask_.worn[slot].k, c.k); } assert.equal(g.mask_.phase, 'won'); s.step(230); } assert.ok(g.over); assert.equal(g.score, 15); assert.equal(g.stars[2], 15);
+});
+
+test('maske atölyesi: yanlış parça takılmaz, iki yanlıştan sonra ipucu çıkar, yanlışsız oyun tam puandır', () => {
+  for (const mode of ['hayvan', 'akilda']) { const s = masker(mode), { g } = s; if (mode === 'akilda') { assert.equal(g.mask_.phase, 'look'); assert.equal(g.maskSpots().length, 0); } let n = 0; while (!g.over && n++ < 60) { maskReady(s); maskPut(s); if (g.mask_.phase === 'won') s.step(230); } assert.ok(g.over); assert.equal(g.score, 18); }
+  const s = masker('hayvan'), { g } = s; maskReady(s); maskPut(s, false); assert.deepEqual(g.mask_.worn, {}); assert.equal(g.maskHint(), -1); s.step(20); maskPut(s, false); assert.equal(g.mask_.opts[g.maskHint()], g.mask_.want.kulak); assert.equal(g.maskStars(), 1);
+});
+
+test('maske atölyesi: maske yüzü izler, geçen ve kaybolan el seçmez, yüz gidince maskot gelir', () => {
+  const g = new Game('mask', 1280, 720, null, { mode: 'serbest' }), h = { hs: 90, l: [] }, pose = p => { h.l = Array.from({ length: 21 }, (_, i) => ({ x: p.x, y: p.y + (i === 0 ? 90 : 0) })); }, go = (n, f = 640) => { for (let i = 0; i < n; i++) { g.faces = f ? [{ id: 0, p: faceAt(f, 320, 170, { roll: .2 }) }, { id: 1, p: faceAt(200, 300, 60) }] : []; g.update(1 / 60, [h]); } }; pose({ x: 640, y: 30 }); g.wait = 0; go(40); const Q = g.mask_, S = g.maskSpots();
+  assert.ok(Math.abs(Q.face.nose.x - 640) < 40 && Math.abs(Q.face.a - .2) < .05); go(80, 760); assert.ok(Math.abs(Q.face.nose.x - 760) < 40); for (const c of S) { pose(c); go(5); } assert.deepEqual(Q.worn, {}); pose({ x: 640, y: 30 }); go(30); h.lost = true; pose(S[1]); go(80); assert.deepEqual(Q.worn, {}); h.lost = false; go(40); assert.equal(Q.worn.kulak.k, S[1].k);
+  go(200); assert.equal(Q.worn.burun, undefined, 'duran parmak ikinci parçayı seçmez'); go(80, 0); assert.equal(Q.face, null); assert.equal(g.turned(390, 844).mask_, Q);
+});
+
+test('maske atölyesi: seçenekler, örnek ve maskot her ekranda ayrı durur', () => {
+  for (const mode in MASK_RULES) for (const [W, H] of [[1280, 720], [1280, 640], [1280, 590], [960, 720], [640, 1280], [720, 1280], [640, 960], [720, 960]]) { const s = masker(mode, W, H), { g } = s, m = `${mode} ${W}x${H}`; maskReady(s); const P = g.maskPlace(), S = g.maskSpots(), M = MASK_RULES[mode].show && P.model; for (const a of S) { assert.ok(a.x - a.r >= 0 && a.x + a.r <= W && a.y - a.r > P.text.y + P.text.z * .5 && a.y + a.r < H * .895, `${m} sığar`); assert.ok(a.r > g.U * .07, `${m} küçük`); if (M) assert.ok(Math.hypot(a.x - M.x, a.y - M.y) > a.r + M.r, `${m} örnek`); } S.forEach((a, i) => S.slice(i + 1).forEach(b => assert.ok(Math.hypot(a.x - b.x, a.y - b.y) > a.r * 2.1, `${m} ara`))); if (M) assert.ok(M.y + M.r < H * .895 && M.y - M.r > P.text.y + P.text.z * .5, `${m} örnek yeri`); }
 });

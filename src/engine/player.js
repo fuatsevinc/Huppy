@@ -57,6 +57,7 @@ import './dig.js';
 import './lamp.js';
 import './boxes.js';
 import './facts.js';
+import './mask.js';
 import './brick.js';
 import './sling.js';
 import './sketch.js';
