@@ -1419,8 +1419,9 @@ test('gölgenin eşi: kamerada gölgenin üstüne gelince yerleşir, yanlışta 
 const architect = (mode, W = 1280, H = 720) => { const g = new Game('maze', W, H, null, { touch: true, mode }), t = new Touch(), step = (n = 1) => { for (let i = 0; i < n && !g.over; i++) g.update(1 / 60, t.hands(g, 1 / 60)); }; g.wait = 0; step(50); return { g, t, step }; };
 const turnTile = (s, i) => { const a = s.g.mazeAt(i); tap(s, a.x, a.y); s.step(3); };
 
-test('labirent mimarı: yeni tahtada yol hazır değildir, iki oyuncunun yolu yakın uzunluktadır, uzaklık doğru hesaplanır', () => {
-  let stuck = 0;
+test('labirent mimarı: yeni tahtada yol hazır değildir, iki oyuncunun yolu yakın uzunluktadır, uzaklık doğru hesaplanır', t => {
+  // Sabit tohum: labirentler her çalışmada aynıdır. Rastgeleyken 480 labirentte ortalama 27 takılma, yüzde bir olasılıkla 40'ı aşıyordu.
+  let stuck = 0, seed = 7; t.mock.method(Math, 'random', () => { seed = seed + 0x6D2B79F5 | 0; let v = Math.imul(seed ^ seed >>> 15, 1 | seed); v = v + Math.imul(v ^ v >>> 7, 61 | v) ^ v; return ((v ^ v >>> 14) >>> 0) / 4294967296; });
   for (const n of [4, 5]) for (const side of [true, false]) for (const who of [0, 1]) for (let k = 0; k < 60; k++) {
     const T = newMaze(n, side, who), a = away(n, T, gates(n, side, who)), b = away(n, T, gates(n, side, 1 - who)); assert.ok(b >= 4 && a >= b && a <= b + 1 && a <= 6); assert.ok(!reach(n, T, gates(n, side, 0)).path && !reach(n, T, gates(n, side, 1)).path);
     // Uzaklığı azaltan çevirme vardır ve sonunda yol tamamlanır.
