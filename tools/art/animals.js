@@ -1,9 +1,9 @@
 // Hayvanlar: iri başlı oyuncak hayvanlar. Ölçüler props.js ile aynıdır: ortası (0, 0), yarıçapı 80.
 import { THREE, V, G, at, ball, tube, bar, slab, blob, cap, egg, mat, globe } from './kit.js';
-const DARK = mat('#1a1026', { roughness: .1, clearcoat: 1 }), WHITE = mat('#ffffff', { roughness: .3 }), SHINE = new THREE.MeshBasicMaterial({ color: '#fff' }), PINK = mat('#ff8fb0', { roughness: .4 }), BEAK = mat('#ff9a1f', { roughness: .3, clearcoat: .8 });
-const soft = (c, o = {}) => mat(c, { roughness: .55, clearcoat: .2, ...o }), oval = (m, x, y, z, w, h, d, rz = 0) => at(ball(1, m, 48), x, y, z, 0, 0, rz, [w, h, d]);
-const eyes = (x, y, z, r = 8) => [-1, 1].flatMap(s => [oval(DARK, s * x, y, z, r, r * 1.2, r * .6), at(ball(r * .34, SHINE, 16), s * x - r * .3, y - r * .45, z + r * .55)]);
-const smile = (y, z, w = 9, m = DARK) => tube([V(-w, y, z - 1), V(-w * .5, y + w * .5, z), V(0, y + w * .65, z + 1), V(w * .5, y + w * .5, z), V(w, y, z - 1)], 1.8, m), cheeks = (x, y, z) => [-1, 1].map(s => oval(PINK, s * x, y, z, 7, 5, 3));
+export const DARK = mat('#1a1026', { roughness: .1, clearcoat: 1 }), WHITE = mat('#ffffff', { roughness: .3 }), SHINE = new THREE.MeshBasicMaterial({ color: '#fff' }), PINK = mat('#ff8fb0', { roughness: .4 }), BEAK = mat('#ff9a1f', { roughness: .3, clearcoat: .8 });
+export const soft = (c, o = {}) => mat(c, { roughness: .55, clearcoat: .2, ...o }), oval = (m, x, y, z, w, h, d, rz = 0) => at(ball(1, m, 48), x, y, z, 0, 0, rz, [w, h, d]);
+export const eyes = (x, y, z, r = 8) => [-1, 1].flatMap(s => [oval(DARK, s * x, y, z, r, r * 1.2, r * .6), at(ball(r * .34, SHINE, 16), s * x - r * .3, y - r * .45, z + r * .55)]);
+export const smile = (y, z, w = 9, m = DARK) => tube([V(-w, y, z - 1), V(-w * .5, y + w * .5, z), V(0, y + w * .65, z + 1), V(w * .5, y + w * .5, z), V(w, y, z - 1)], 1.8, m), cheeks = (x, y, z) => [-1, 1].map(s => oval(PINK, s * x, y, z, 7, 5, 3));
 // Oturan hayvanın ortak gövdesi: gövde, baş, kollar ve ayaklar tek yumuşak parça.
 const sitter = (c, belly, { head = [46, 39, 38], parts = [], paw = c } = {}) => [blob([egg(V(0, 42), 36, 33, 30), egg(V(0, -16), ...head), cap(V(-28, 30, 8), V(-36, 48, 16), 11, 10), cap(V(28, 30, 8), V(36, 48, 16), 11, 10), ...parts], 9, soft(c)), oval(soft(belly), 0, 46, 14, 23, 24, 18.5), ...[-1, 1].map(s => oval(soft(paw), s * 22, 70, 18, 16, 10, 16))];
 export const ANIMALS = {

@@ -31,6 +31,7 @@ export const scenes = {
   sling:  ['#ffa45c','#a8321a','topbot1 yildiz robot-sevinc'],
   brick:  ['#7a4df0','#1c1046',''],
   sketch: ['#6a2bd0','#180833',''],
+  grow: ['#8fdcff','#4aa83e','y-aycekirdegi y-filiz y-aycicegi-fide y-aycicegi-tomurcuk y-aycicegi'],
   atlas: ['#5cc3f5','#1f6fc0','yerkure'],
   solar: ['#3a2390','#0c0d38','g-gunes g-dunya g-mars g-jupiter g-saturn'],
   chain: ['#7fd3ff','#2f8a3a','h-ot h-cekirge h-kurbaga h-yilan'],
@@ -377,6 +378,13 @@ export function paint(ctx, id, time, target) {
       if(X>0){ run('#ffd9fb',4,max(12,X-11),Math.min(86,X)); line('#ff2fe650',4,X,0,X,100); line('#ff4fe9',1.3,X,0,X,100); if(X>12&&X<86){ oval('#ff18e060',X,at(X),10); oval('#ff18e0',X,at(X),6.5); oval('#fff',X,at(X),2.2); note(X+5,at(X)-13-3*beat,'#ffeb59'); } }
       else { oval('#c8ff3c',end,at(end),3.4); oval('#fff',end,at(end),1.4); }
       break;
+    }
+    case 'grow': {
+      // Tohum yağmurla büyür, çiçek açınca güneş ışınları döner.
+      const A=['y-aycekirdegi','y-filiz','y-aycicegi-fide','y-aycicegi-tomurcuk','y-aycicegi'], u=(t*1.7)%7, i=Math.min(4,Math.floor(u)), k=Math.min(1,(u-i)*3.5), last=i===4;
+      if(last) for(let j=0;j<10;j++){ const a=j/10*6.283+t; line('#ffe14d',4,50+Math.cos(a)*37,44+Math.sin(a)*37,50+Math.cos(a)*45,44+Math.sin(a)*45); }
+      else for(let j=0;j<9;j++){ const f=(t*1.4+j*.37)%1, a=14+(j*61.8)%74; line('#1f8fff',2.6,a,8+f*62,a,13+f*62); }
+      draw(A[i],50,50,82+sin(k*Math.PI)*8,last?sin(t*5)*.06:0); break;
     }
     case 'atlas': {
       // Küre sallanır, işaretler sırayla düşer.

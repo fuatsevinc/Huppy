@@ -18,6 +18,7 @@ import { drawFront } from '../src/engine/hand.js';
 import { apart, newCount } from '../src/engine/count.js';
 import { jellyAt, makeThrow, path, RULES as BEAM, THROWS } from '../src/engine/beam.js';
 import { flow, wrong } from '../src/engine/circuit.js';
+import { KINDS as LIFE_KINDS, LIVES, newGarden, RULES as GARDEN } from '../src/engine/grow.js';
 import { apart as apartOnMap, CITIES, GAP as MAP_GAP, newAtlas, RULES as ATLAS, spotOf, VIEWS } from '../src/engine/atlas.js';
 import { COUNTRIES } from '../src/engine/atlas-data.js';
 import { FACTS, newTrip, PLANETS, RULES as TRIPS, SIZES as GLOBES } from '../src/engine/solar.js';
@@ -2036,4 +2037,34 @@ test('haritada bul: ülkenin içi de sayılır; kamerada geçmek seçmez, kaybol
 
 test('haritada bul: her ekranda işaretler görünür yerde ve parmakla ayrılır', () => {
   for (const mode in ATLAS) for (const v in ATLAS[mode].pools) for (const [W, H] of [[1280, 720], [1280, 640], [1280, 590], [960, 720], [640, 1280], [720, 1280], [640, 960], [720, 960]]) { const g = new Game('atlas', W, H, null, { touch: true, mode }), P = g.atlasPlace(); g.atlasDeal(); g.atlas_.view = g.atlas_.list[0].view = v; const m = `${mode} ${v} ${W}x${H}`; for (const k of ATLAS[mode].pools[v]) { const p = g.atlasXY(spotOf(k)); assert.ok(p.x > 8 && p.x < W - 8, `${m} ${k}`); assert.ok(p.y > P.text.y + P.text.z * .6 && p.y < H * .885, `${m} ${k} ${p.y / H}`); } }
+});
+
+// --- Tohumdan çiçeğe ---
+const gardener = (mode, W = 1280, H = 720) => { const g = new Game('grow', W, H, null, { touch: true, mode }), t = new Touch(), step = (n = 1) => { for (let i = 0; i < n && !g.over; i++) g.update(1 / 60, t.hands(g, 1 / 60)); }; g.wait = 0; step(80); return { g, t, step }; };
+const plantAt = (s, o, i) => { const { g, t, step } = s, from = { x: o.x, y: o.y }, to = g.growPlace().slot(i); t.press(1, from.x, from.y); step(2); for (let k = 1; k <= 8; k++) { t.move(1, from.x + (to.x - from.x) * k / 8, from.y + (to.y - from.y) * k / 8); step(); } step(4); assert.ok(g.carried(o)); t.release(1); step(2); };
+
+test('tohumdan çiçeğe: turlar kurallara uyar, sıra hep baştan sona büyür', () => {
+  for (const mode in GARDEN) for (let i = 0; i < 60; i++) { const list = newGarden(mode); assert.equal(list.length, 8); assert.equal(new Set(list.slice(0, 7).map(r => r.life)).size, 7); list.forEach((r, j) => { const all = LIVES[r.life]; assert.equal(r.pics.length, Math.min(GARDEN[mode].n, all.length)); assert.equal(r.pics[0], all[0]); assert.equal(r.pics.at(-1), all.at(-1)); const at = r.pics.map(p => all.indexOf(p)); assert.deepEqual(at, [...at].sort((a, b) => a - b)); if (j) assert.notEqual(r.life, list[j - 1].life); }); }
+});
+
+test('tohumdan çiçeğe: canlıların adı on dilde var, resimleri yerinde', async () => {
+  const { existsSync } = await import('node:fs'); for (const k of new Set(Object.values(LIVES).flat())) assert.ok(existsSync(new URL(`../public/sprites/${k}.webp`, import.meta.url)), k);
+  for (const l of ['tr', 'de', 'en', 'fr', 'es', 'it', 'nl', 'pt', 'vi', 'ja']) { const find = o => o?.growWords ? o : o && typeof o === 'object' ? Object.values(o).map(find).find(Boolean) : null, D = find({ ...(await import(`../src/i18n/diller/${l}.js`)) }); assert.equal(D.growNames.length, LIFE_KINDS.length, l); assert.equal(D.growWords.length, 4, l); }
+});
+
+test('tohumdan çiçeğe: yanlışsız oynayan tam puan alır', () => {
+  for (const mode in GARDEN) for (const [W, H] of [[1280, 720], [640, 1280], [720, 960]]) { const s = gardener(mode, W, H), { g } = s; let n = 0; while (!g.over && n++ < 900) { const Q = g.grow_; if (Q.phase === 'plan' && Q.t > 1.5) { const o = Q.things[0]; plantAt(s, o, o.at); assert.equal(Q.wrong, 0); } else s.step(10); } assert.ok(g.over, mode); assert.equal(g.score, 24, mode); }
+});
+
+test('tohumdan çiçeğe: yanlış yer kabul edilmez, söz doğru yönü söyler, sonra ipucu çıkar', () => {
+  const s = gardener('zor'), { g } = s, Q = g.grow_, first = Q.things.find(o => o.at === 0), last = Q.things.find(o => o.at === 3); s.step(30); plantAt(s, first, 2); assert.equal(Q.wrong, 1); assert.equal(Q.why, 0); assert.ok(Q.things.includes(first)); s.step(60); plantAt(s, first, 1); s.step(60); assert.equal(Q.wrong, 2); assert.equal(g.growHint(), -1); tap(s, first.x, first.y); assert.equal(g.growHint(), 0); const to = g.growPlace().slot(0); tap(s, to.x, to.y); assert.ok(Q.in.has(0)); s.step(60); plantAt(s, last, 1); assert.equal(Q.why, 1); assert.equal(g.growStars(), 1);
+});
+
+test('tohumdan çiçeğe: kamerada resim ele gelir ve durunca yerleşir, geçerken yerleşmez, kaybolan el sayılmaz', () => {
+  const g = new Game('grow', 1280, 720, null, { mode: 'kolay' }), h = { id: 1, hs: 90, c: { x: 0, y: 0 }, l: [] }, pose = p => { h.c = { ...p }; h.l = Array.from({ length: 21 }, (_, i) => ({ x: p.x + (i === 4 ? -80 : i && i !== 8 ? 30 : 0), y: p.y + (i === 0 ? 170 : 0) })); }, go = n => { for (let i = 0; i < n; i++) g.update(1 / 60, [h]); }; pose({ x: 640, y: 30 }); g.wait = 0; go(90); const Q = g.grow_, o = Q.things.find(o => o.at === 2), P = g.growPlace(); assert.deepEqual([...Q.in.keys()], [0]);
+  h.lost = true; pose(o); go(40); assert.ok(!g.carried(o)); h.lost = false; go(30); assert.ok(g.carried(o)); pose(P.slot(1)); go(18); assert.equal(Q.wrong, 0); pose(P.slot(2)); go(80); assert.ok(Q.in.has(2)); assert.equal(Q.wrong, 0); assert.equal(g.turned(390, 844).grow_, Q);
+});
+
+test('tohumdan çiçeğe: her ekranda kartlar ayrı durur, yazının altında ve düğmelerin üstünde kalır', () => {
+  for (const mode in GARDEN) for (const [W, H] of [[1280, 720], [1280, 640], [1280, 590], [960, 720], [640, 1280], [720, 1280], [640, 960], [720, 960]]) { const g = new Game('grow', W, H, null, { touch: true, mode }); g.growDeal(); for (let k = 0; k < 8; k++) { g.grow_.k = k; const P = g.growPlace(), { pics, given } = g.grow_.list[k], all = [...pics.map((_, i) => P.slot(i)), ...pics.slice(given).map((_, i) => P.tray(i))], m = `${mode} ${W}x${H} ${pics.length}`; assert.ok(P.r > g.U * .07, `${m} ${P.r}`); all.forEach((a, i) => { assert.ok(a.x - P.r > 2 && a.x + P.r < W - 2, m); assert.ok(a.y - P.r > P.text.y + P.text.z * .55, `${m} yazı`); assert.ok(a.y + P.r < H * .885, `${m} alt`); all.slice(i + 1).forEach(b => { assert.ok(Math.max(Math.abs(a.x - b.x), Math.abs(a.y - b.y)) > P.r * 2.04, `${m} çakışma`); if (W === 1280) assert.ok(Math.hypot(a.x - b.x, a.y - b.y) >= 95, m); }); }); } }
 });
