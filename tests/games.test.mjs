@@ -18,6 +18,7 @@ import { drawFront } from '../src/engine/hand.js';
 import { apart, newCount } from '../src/engine/count.js';
 import { jellyAt, makeThrow, path, RULES as BEAM, THROWS } from '../src/engine/beam.js';
 import { flow, wrong } from '../src/engine/circuit.js';
+import { fences, gift, robotFence, RULES as BOX_RULES } from '../src/engine/boxes.js';
 import { SPOTS as LAMP_SPOTS, RULES as LAMP_RULES } from '../src/engine/lamp.js';
 import { newDig, DINOS as FOSSILS, RULES as DIG_RULES } from '../src/engine/dig.js';
 import { newCase, RULES as SLEUTH_RULES, solve as solveClue } from '../src/engine/sleuth.js';
@@ -2272,4 +2273,38 @@ test('sihirli fener: kamerada kaybolan el bulmaz, renk düğmesi beklemeyle bas�
 
 test('sihirli fener: her ekranda saklanma yerleri ve renk düğmeleri ayrı durur', () => {
   for (const mode in LAMP_RULES) for (const [W, H] of [[1280, 720], [1280, 640], [1280, 590], [960, 720], [640, 1280], [720, 1280], [640, 960], [720, 960]]) { const g = new Game('lamp', W, H, null, { touch: true, mode }); g.lampDeal(); const P = g.lampPlace(), S = g.lampSpots(), m = `${mode} ${W}x${H}`; assert.equal(S.length, LAMP_SPOTS + (mode === 'renk' ? 3 : 0)); S.forEach((a, i) => { assert.ok(a.x - a.r > 0 && a.x + a.r < W * .98, `${m} yan ${a.id}`); assert.ok(a.y - a.r > P.text.y + P.text.z * .5, `${m} yazı ${a.id}`); assert.ok(a.y + a.r < H * .89, `${m} alt ${a.id}`); assert.ok(a.r > g.U * .055, `${m} küçük ${a.id} ${a.r / g.U}`); S.slice(i + 1).forEach(b => { const d = Math.hypot(a.x - b.x, a.y - b.y); assert.ok(d > (a.r + b.r) * .9, `${m} çakışma ${a.id} ${b.id}`); if (W === 1280 && H === 720) assert.ok(d >= 95, `${m} ara ${a.id} ${b.id} ${d}`); }); }); }
+});
+
+// --- Nokta ve kutu ---
+const fencing = (mode, W = 1280, H = 720) => { const g = new Game('boxes', W, H, null, { touch: true, mode }), t = new Touch(), step = (n = 1) => { for (let i = 0; i < n && !g.over; i++) g.update(1 / 60, t.hands(g, 1 / 60)); }; g.wait = 0; step(40); return { g, t, step }; };
+const putFence = (s, i) => { const c = s.g.boxesSpots().find(c => c.i === i); assert.ok(c, 'çit ' + i); tap(s, c.x, c.y); s.step(1); assert.equal(s.g.boxes_.up[i], 1); };
+// Tahtayı tek başına, robotun kendi kurallarıyla oynatır; kazananı verir.
+const boxMatch = (a, b, first) => { const R = BOX_RULES.zor, F = fences(R.cols, R.rows), n = 15, up = F.map(() => 0), pts = [0, 0], S = () => { const q = Array(n).fill(0); F.forEach((f, i) => { if (up[i]) f.boxes.forEach(b => q[b]++); }); return q; }; let who = first, before = S(); while (up.includes(0)) { const i = robotFence(who ? b : a, F, up, n); assert.equal(up[i], 0); up[i] = 1; const now = S(), got = now.filter((v, k) => v === 4 && before[k] < 4).length; before = now; pts[who] += got; if (!got) who = 1 - who; } assert.equal(pts[0] + pts[1], n); return pts; };
+
+test('nokta ve kutu: her bahçenin dört çiti vardır, on dilin yazıları hazırdır', async () => {
+  for (const mode in BOX_RULES) { const { cols, rows } = BOX_RULES[mode], F = fences(cols, rows), n = Array(cols * rows).fill(0); F.forEach(f => { assert.ok(f.boxes.length === 1 || f.boxes.length === 2); f.boxes.forEach(b => n[b]++); }); assert.ok(n.every(v => v === 4)); assert.equal(F.length, cols * (rows + 1) + rows * (cols + 1)); assert.equal(n.length % 2, 1); }
+  const { existsSync } = await import('node:fs'); for (const k of GAMES.find(g => g.id === 'boxes').art) assert.ok(existsSync(new URL(`../public/sprites/${k}.webp`, import.meta.url)), k);
+  for (const l of ['tr', 'de', 'en', 'fr', 'es', 'it', 'nl', 'pt', 'vi', 'ja']) { const find = o => o?.boxesWords ? o : o && typeof o === 'object' ? Object.values(o).map(find).find(Boolean) : null; assert.equal(find({ ...(await import(`../src/i18n/diller/${l}.js`)) }).boxesWords.length, 9, l); }
+});
+
+test('nokta ve kutu: zor robot kolayı açıkça yener, hazır bahçeyi almadan geçmez', () => {
+  let won = 0; for (let i = 0; i < 200; i++) { const p = boxMatch('zor', 'kolay', i % 2); if (p[0] > p[1]) won++; } assert.ok(won > 160, String(won));
+  const F = fences(3, 3), up = F.map(() => 0), four = F.map((f, i) => [f, i]).filter(([f]) => f.boxes.includes(0)).map(([, i]) => i); four.slice(0, 3).forEach(i => { up[i] = 1; }); for (let i = 0; i < 40; i++) assert.equal(robotFence('zor', F, up, 9), four[3]); assert.equal(gift(F, F.map(() => 0), 9, 0), 0); const two = F.map(() => 0); four.slice(0, 2).forEach(i => { two[i] = 1; }); assert.ok(gift(F, two, 9, four[2]) >= 1);
+});
+
+test('nokta ve kutu: iki kişide kapatan bahçeyi alır ve bir daha oynar, sonunda çok bahçesi olan kazanır', () => {
+  const s = fencing('iki'), { g } = s, Q = g.boxes_, box = Q.F.map((f, i) => [f, i]).filter(([f]) => f.boxes.includes(0)).map(([, i]) => i); assert.equal(Q.turn, 0); putFence(s, box[0]); assert.equal(Q.turn, 1); putFence(s, box[1]); putFence(s, box[2]); assert.equal(Q.turn, 1); putFence(s, box[3]); assert.equal(Q.turn, 1); assert.deepEqual(Q.pts, [0, 1]); assert.equal(Q.own[0], 1);
+  let n = 0; while (Q.phase === 'oyun' && n++ < 60) putFence(s, g.boxesSpots()[0].i); assert.equal(Q.pts[0] + Q.pts[1], 15); assert.equal(g.score, Math.max(...Q.pts)); assert.equal(Q.pts[Q.won], g.score); s.step(200); assert.ok(g.over);
+});
+
+test('nokta ve kutu: robota karşı maç her ekranda biter, sıra robottayken dokunuş sayılmaz', () => {
+  for (const mode of ['kolay', 'zor']) for (const [W, H] of [[1280, 720], [640, 1280], [720, 960]]) { const s = fencing(mode, W, H), { g } = s; let n = 0, mine = 0; while (!g.over && n++ < 3000) { const Q = g.boxes_; if (g.boxesMine()) { const before = Q.pts[0], i = robotFence('zor', Q.F, Q.up, Q.n); putFence(s, i); mine += Q.pts[0] - before; } else { if (Q.phase === 'oyun') assert.equal(g.boxesSpots().length, 0); s.step(10); } } assert.ok(g.over, mode); assert.equal(g.score, mine + 3 * g.boxes_.wins[0]); assert.equal(g.boxes_.wins[0] + g.boxes_.wins[1], BOX_RULES[mode].boards); }
+});
+
+test('nokta ve kutu: kamerada geçen ve kaybolan el çit çekmez, bekleyen çeker', () => {
+  const g = new Game('boxes', 1280, 720, null, { mode: 'iki' }), h = { hs: 90, l: [] }, pose = p => { h.l = Array.from({ length: 21 }, (_, i) => ({ x: p.x, y: p.y + (i === 0 ? 90 : 0) })); }, go = n => { for (let i = 0; i < n; i++) g.update(1 / 60, [h]); }; pose({ x: 640, y: 20 }); g.wait = 0; go(40); const Q = g.boxes_, S = g.boxesSpots(); for (const c of S) { pose(c); go(5); } assert.ok(Q.up.every(v => !v)); pose({ x: 640, y: 20 }); go(40); h.lost = true; pose(S[4]); go(80); assert.ok(!Q.up[4]); h.lost = false; go(45); assert.ok(Q.up[4]); assert.equal(Q.up.filter(Boolean).length, 1); go(100); assert.equal(Q.up.filter(Boolean).length, 1); assert.equal(g.turned(390, 844).boxes_, Q);
+});
+
+test('nokta ve kutu: tahta her ekrana sığar, çitler ayrı durur', () => {
+  for (const mode in BOX_RULES) for (const [W, H] of [[1280, 720], [1280, 640], [1280, 590], [960, 720], [640, 1280], [720, 1280], [640, 960], [720, 960]]) { const g = new Game('boxes', W, H, null, { touch: true, mode }); g.boxesDeal(); g.boxes_.t = 1; g.boxes_.turn = 0; const P = g.boxesPlace(), S = g.boxesSpots(), m = `${mode} ${W}x${H}`; assert.equal(S.length, g.boxes_.F.length); assert.ok(P.x0 - P.s * .08 > 0 && P.x0 + P.w + P.s * .08 < W, `${m} yan`); assert.ok(P.y0 - P.s * .08 > P.text.y + P.text.z * .5, `${m} yazı`); assert.ok(P.y0 + P.h + P.s * .08 < H * .895, `${m} alt`); S.forEach((a, i) => S.slice(i + 1).forEach(b => { const d = Math.hypot(a.x - b.x, a.y - b.y); assert.ok(d > a.r * 1.9, `${m} ara`); if (W === 1280 && H === 720) assert.ok(d >= 95, `${m} ${d}`); })); assert.ok(P.s > g.U * .1, `${m} küçük ${P.s / g.U}`); }
 });

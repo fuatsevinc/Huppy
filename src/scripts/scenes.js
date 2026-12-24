@@ -31,6 +31,7 @@ export const scenes = {
   sling:  ['#ffa45c','#a8321a','topbot1 yildiz robot-sevinc'],
   brick:  ['#7a4df0','#1c1046',''],
   sketch: ['#6a2bd0','#180833',''],
+  boxes: ['#8fdcf7','#4c9a3f','ordek ayi'],
   lamp: ['#2b2a72','#141040','h-tilki h-tavsan h-ayi'],
   dig: ['#e59a4e','#8a4d1e','k-trex d-trex'],
   sleuth: ['#8d63d8','#3b2f7a','s-tac'],
@@ -384,6 +385,13 @@ export function paint(ctx, id, time, target) {
       if(X>0){ run('#ffd9fb',4,max(12,X-11),Math.min(86,X)); line('#ff2fe650',4,X,0,X,100); line('#ff4fe9',1.3,X,0,X,100); if(X>12&&X<86){ oval('#ff18e060',X,at(X),10); oval('#ff18e0',X,at(X),6.5); oval('#fff',X,at(X),2.2); note(X+5,at(X)-13-3*beat,'#ffeb59'); } }
       else { oval('#c8ff3c',end,at(end),3.4); oval('#fff',end,at(end),1.4); }
       break;
+    }
+    case 'boxes': {
+      // Çitler sırayla çekilir, kapanan bahçeye sahibi gelir. Kısa döngüye sığmadığı için gerçek süreyle ilerler.
+      const t=time, u=t%5.2, s=37, X=c=>13+c*s, Y=r=>14+r*s, F=[[0,0,1,0,0],[1,1,2,1,1],[0,0,0,1,0],[2,0,2,1,1],[1,0,1,1,0],[1,0,2,0,1],[0,1,1,1,0]], done=i=>u>.35+i*.5;
+      x.beginPath(); x.roundRect(6,7,88,51,8); x.fillStyle='#5fb84f'; x.fill(); for(const c of [0,1]){ const own=c?done(5):done(6); x.beginPath(); x.roundRect(X(c)+4,Y(0)+4,s-8,s-8,4); x.fillStyle=own?(c?'#ffc2cd':'#b9dcff'):'#8ada6a'; x.fill(); if(own) draw(c?'ayi':'ordek',X(c)+s/2,Y(0)+s/2-Math.abs(Math.sin(t*6))*2,27); }
+      F.forEach(([a,b,c,d,w],i)=>{ if(!done(i)) return; const k=Math.min(1,(u-.35-i*.5)*4); line('#1c1430',7,X(a),Y(b),X(a)+(X(c)-X(a))*k,Y(b)+(Y(d)-Y(b))*k); line(w?'#ff3d5a':'#1e7bff',4.6,X(a),Y(b),X(a)+(X(c)-X(a))*k,Y(b)+(Y(d)-Y(b))*k); });
+      for(const c of [0,1,2]) for(const r of [0,1]){ x.beginPath(); x.arc(X(c),Y(r),4.2,0,7); x.fillStyle='#fff4d6'; x.fill(); x.strokeStyle='#1c1430'; x.lineWidth=1.4; x.stroke(); } break;
     }
     case 'lamp': {
       // Işık üç hayvanın arasında dolaşır; karanlıkta kalanın yalnızca gözleri parlar. Kısa döngüye sığmadığı için gerçek süreyle ilerler.

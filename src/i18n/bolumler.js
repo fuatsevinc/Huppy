@@ -14,9 +14,9 @@ const GROUPS = {
   sinif: { slug: 'sinifta-hareket-molasi', color: '#0b7a72', pick: ['pose', 'dodge', 'keeper', 'kick', 'pop', 'simon'] },
   matematik: { slug: 'matematik', color: '#a8431a', pick: ['quiz', 'count', 'shapes', 'train', 'hours', 'cashier', 'scale', 'pizza', 'tug', 'treasure'] },
   fen: { slug: 'fen-ve-doga', color: '#1d6fa8', pick: ['solar', 'float', 'grow', 'dig', 'recycle', 'homes', 'weather', 'chain', 'circuit', 'split', 'molecule', 'atom', 'acid'] },
-  zeka: { slug: 'zeka-ve-bulmaca', color: '#5b3bb8', pick: ['maze', 'rooms', 'route', 'sleuth', 'prism', 'gears', 'pairs', 'simon', 'differ', 'shade', 'seek', 'row'] },
+  zeka: { slug: 'zeka-ve-bulmaca', color: '#5b3bb8', pick: ['maze', 'rooms', 'route', 'boxes', 'sleuth', 'prism', 'gears', 'pairs', 'simon', 'differ', 'shade', 'seek', 'row'] },
   // Yalnızca aynı ekranda iki kişilik sürümü olan oyunlar.
-  ikili: { slug: 'iki-kisilik', color: '#b02a6b', pick: ['hockey', 'row', 'pairs', 'tug', 'maze', 'beam', 'compass', 'cashier', 'treasure', 'route', 'sleuth', 'lingo'] },
+  ikili: { slug: 'iki-kisilik', color: '#b02a6b', pick: ['hockey', 'row', 'boxes', 'pairs', 'tug', 'maze', 'beam', 'compass', 'cashier', 'treasure', 'route', 'sleuth', 'lingo'] },
 };
 
 export const TEXTS = {
