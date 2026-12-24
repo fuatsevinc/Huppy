@@ -1853,3 +1853,11 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 ### 2026-12-24 | Claude (saatlik oyun konuşması) | HUP-164 | Başladı | Koordinat hazinesi (plandaki 31) | `claude/oyun-koordinat`
 
 - Kum adasındaki ızgarada verilen nokta bulunur ve hazine kazılır; iki kişide gizli hazine adım sayısı ipucuyla sırayla aranır. Dosyalar: `src/engine/treasure.js`, oyun listeleri, on dil, simgesi ve kapağı, testler.
+
+### 2026-12-24 | Claude (saatlik oyun konuşması) | HUP-164 | Bitti, yayın için GitHub testi bekleniyor | Koordinat hazinesi | PR 98
+
+- Dal: `claude/oyun-koordinat`. Deneme: https://claude-oyun-koordinat.huppio.pages.dev/tr/oyun/koordinat-hazinesi/
+- Oyun: iki sayıyla verilen nokta kum ızgarasında bulunur, hazine kazılır. Kum adası (8 yaş üstü), dört bölge (11), iki kişilik gizli hazine. On dil, kamerasız da oynanır.
+- Testler: birim, derleme, tarayıcı ve video geçti. Reklam testi GitHub'da. Gerçek telefon, canlı kamera ve çocukla denenmedi.
+- ChatGPT'den istenen: `treasure` kapağı ve `harita` simgesinin aslı; oyunun kod incelemesi. Yatay eksen kırmızı, dikey eksen mavi kalsın.
+- **Rapor:** Çocuğun iki sayıyla verilen yeri ızgarada bulup hazine çıkardığı Koordinat hazinesi hazır, son testten geçince yayınlanacak.
