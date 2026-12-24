@@ -538,23 +538,41 @@ function finish(blob) {
 let saved = null;
 // Uygulamada (uygulama/kaynak/uygulama.js) video galeriye yazılır, tarayıcıda iner.
 function download() { if (saved === clip) return; saved = clip; if (window.huppioApp) return window.huppioApp.save(clip); const a = document.createElement('a'); a.href = $('play').src; a.download = clip.name; a.click(); }
+// iPhone ve iPad'de bir site Fotoğraflar'a doğrudan yazamaz. Tek yol sistemin paylaşma ekranındaki "Videoyu Kaydet"tir. iPad kendini Mac diye tanıtır.
+const apple = /iPhone|iPad|iPod/.test(navigator.userAgent) || /Mac/.test(navigator.platform) && navigator.maxTouchPoints > 1;
+const canShare = () => !!navigator.canShare?.({ files: [clip] }), touchy = matchMedia('(pointer: coarse)'), photos = () => apple && !window.huppioApp && canShare();
 function shareOptions() {
-  const can = !!navigator.canShare?.({ files: [clip] }), touch = matchMedia('(pointer: coarse)').matches;
-  $('share').hidden = !grown || !can; $('social').hidden = !grown || can && touch; $('adult').hidden = grown; $('gate').hidden = true;
-  $('smsg').textContent = !grown ? '' : clip.type.includes('mp4') ? T.permit : T.webm;
+  const can = canShare(), touch = touchy.matches;
+  $('share').hidden = !grown || !can; $('social').hidden = !grown || can && touch; $('adult').hidden = grown; gate(false);
+  $('save').textContent = photos() ? T.savePhotos : T.save;
+  $('smsg').textContent = [photos() ? T.photosHint : grown && can && touch && T.shareHint, grown && (clip.type.includes('mp4') ? T.permit : T.webm)].filter(Boolean).join(' ');
   $(grown && can ? 'share' : 'save').focus({ preventScroll: true });
 }
 // Paylaşma bir büyüğün işidir: önce çarpma sorusu. Küçük çocukları durdurur, yaş doğrulaması değildir. Cevap hiçbir yere yazılmaz, sayfa kapanınca unutulur.
-let grown = false, answer = 0;
-$('adult').onclick = () => { const n = () => 6 + (Math.random() * 4 | 0), a = n(), b = n(); answer = a * b; $('gask').textContent = fill(T.adultAsk, { a, b }); $('gnum').value = ''; $('smsg').textContent = ''; $('gate').hidden = false; $('adult').hidden = true; $('gnum').focus(); };
-$('gate').onsubmit = e => { e.preventDefault(); if (+$('gnum').value === answer) { grown = true; shareOptions(); } else { $('gate').hidden = true; $('adult').hidden = false; $('smsg').textContent = T.adultNo; $('adult').focus(); } };
-$('share').onclick = async () => {
-  try { await navigator.share({ files: [clip] }); }
-  catch (e) { if (e.name === 'AbortError') return; console.warn(e); download(); $('smsg').textContent = T.shareFail; }
+// Yanlış cevapta soru ekranda kalır ve değişmez, büyük neyin yanlış olduğunu görür. Doğru cevapta telefonda istenen ekran hemen açılır.
+let grown = false, sum = null;
+function gate(open) { $('done').classList.toggle('soru', open); $('gate').hidden = !open; }
+function ask() {
+  const n = () => 6 + (Math.random() * 4 | 0); sum ||= { a: n(), b: n() }; $('gsum').textContent = `${sum.a} × ${sum.b} = ?`;
+  $('gnum').value = $('gmsg').textContent = $('smsg').textContent = ''; $('play').pause(); gate(true); $('gnum').focus();
+}
+$('adult').onclick = ask;
+$('gate').onsubmit = e => {
+  e.preventDefault(); const said = $('gnum').value.trim();
+  if (+said === sum.a * sum.b) { grown = true; $('gnum').blur(); shareOptions(); if (canShare() && touchy.matches) sheet(); return; }
+  $('gmsg').textContent = fill(T.adultNo, { n: said, ...sum }); $('gnum').value = ''; $('gnum').focus();
 };
-$('save').onclick = async () => { saved = null; try { await download(); $('smsg').textContent = T.saved; } catch (e) { console.warn(e); saved = null; $('smsg').textContent = T.saveFail; } };
+$('gback').onclick = () => { shareOptions(); $('play').play().catch(() => {}); };
+async function sheet() {
+  try { await navigator.share({ files: [clip] }); }
+  catch (e) { if (e.name === 'AbortError') return; console.warn(e); try { await download(); $('smsg').textContent = T.shareFail; } catch (e) { console.warn(e); saved = null; $('smsg').textContent = T.saveFail; } }
+}
+$('share').onclick = sheet;
+// Video nereye gitti: uygulamada galeriye, paylaşma ekranı olmayan iPhone'da Dosyalar uygulamasına, ötekilerde İndirilenler klasörüne.
+const savedText = () => window.huppioApp ? T.savedApp : apple ? T.savedIos : T.saved;
+$('save').onclick = async () => { if (photos()) return grown ? sheet() : ask(); saved = null; try { await download(); $('smsg').textContent = savedText(); } catch (e) { console.warn(e); saved = null; $('smsg').textContent = T.saveFail; } };
 for (const a of $('social').querySelectorAll('a')) a.onclick = () => { download(); $('smsg').textContent = fill(T.savedOpen, { name: a.textContent }); };
-$('again').onclick = () => { $('play').pause(); URL.revokeObjectURL($('play').src); $('play').removeAttribute('src'); $('done').hidden = true; clip = null; running = true; wakeSound(); game?.hold(); lastUse = performance.now(); requestAnimationFrame(tick); };
+$('again').onclick = () => { gate(false); $('play').pause(); URL.revokeObjectURL($('play').src); $('play').removeAttribute('src'); $('done').hidden = true; clip = null; running = true; wakeSound(); game?.hold(); lastUse = performance.now(); requestAnimationFrame(tick); };
 addEventListener('pagehide', () => counter.flush());
 document.addEventListener('visibilitychange', () => { if (document.hidden) { counter.flush(); game?.stop(); sound?.ctx.suspend().catch(() => {}); } if (document.hidden && rec) rec.m.stop(); else if (!document.hidden && live()) { wakeSound(); game?.hold(); if (stream) video.play().catch(() => {}); } });
 // Test için iç durum.

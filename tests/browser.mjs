@@ -78,6 +78,12 @@ const jobs = {
     }));
     assert.deepEqual(bad, []);
   },
+  async 'site yazı tipi inmeden de sayfa yana taşmaz'() {
+    // Yedek yazı tipi Rubik'ten geniş olabilir; en genişiyle denenir (GitHub makinesindeki DejaVu Sans).
+    const p = await open('/nl/', { width: 320, height: 800 }); await p.route('**/*.woff2', r => r.abort());
+    for (const l of LANGS) { await p.goto(`${URL_}/${l}/oyun/tas-kagit-makas/`); await p.addStyleTag({ content: '*{font-family:"DejaVu Sans"!important}' }); assert.equal(await p.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth), 0, l); }
+    await p.context().close();
+  },
   async 'sayfalar açılır ve bağlantılar sağlam'() {
     const p = await open('/'), seen = new Set(['/']), queue = ['/'];
     while (queue.length) { const u = queue.pop(), r = await p.request.get(URL_ + u); assert.equal(r.status(), 200, u); for (const [, h] of (await r.text()).matchAll(/(?:href|src)="(\/[^"#]*)/g)) if (!seen.has(h)) { seen.add(h); if (h.endsWith('/')) queue.push(h); else assert.equal((await p.request.get(URL_ + h)).status(), 200, h); } }
@@ -123,9 +129,11 @@ const jobs = {
     const p = await open('/tr/oyun/bateri/'); await start(p); await hands(p); await p.click('#rec'); await p.waitForSelector('#rec.on'); await p.waitForTimeout(2500); await shot(p, 'kayit'); await p.click('#rec');
     await p.waitForSelector('#done:not([hidden])'); await p.waitForFunction(() => document.getElementById('play').readyState > 1, null, { timeout: 20000 }); 
     // Paylaşma önce kapalıdır: yanlış cevap açmaz, doğru cevap açar.
-    assert.ok(await p.isHidden('#social') && await p.isHidden('#share') && await p.isVisible('#save')); const reply = async wrong => { await p.click('#adult'); const [a, b] = (await p.textContent('#gask')).match(/\d+/g); await p.fill('#gnum', String(a * b + wrong)); await p.press('#gnum', 'Enter'); };
-    await reply(1); assert.ok(await p.isHidden('#social')); assert.match(await p.textContent('#smsg'), /büyüğünden/); await shot(p, 'kapi'); await reply(0); assert.ok(await p.isVisible('#social'));
+    assert.ok(await p.isHidden('#social') && await p.isHidden('#share') && await p.isVisible('#save')); const reply = async wrong => { const [a, b] = (await p.textContent('#gsum')).match(/\d+/g); await p.fill('#gnum', String(a * b + wrong)); await p.press('#gnum', 'Enter'); };
+    await p.click('#adult'); assert.ok(await p.isHidden('#play')); const ask = await p.textContent('#gsum'); await reply(1); assert.ok(await p.isVisible('#gate') && await p.isHidden('#social')); assert.equal(await p.textContent('#gsum'), ask, 'yanlış cevapta soru değişmez'); assert.match(await p.textContent('#gmsg'), /doğru değil/); await shot(p, 'kapi');
+    await p.click('#gback'); assert.ok(await p.isVisible('#play') && await p.isHidden('#share')); await p.click('#adult'); await reply(0); assert.ok(await p.isVisible('#social'));
     const [file, tab] = await Promise.all([p.waitForEvent('download'), p.waitForEvent('popup'), p.click('#social a:has-text("TikTok")')]); assert.match(file.suggestedFilename(), /^drums-.*\.(mp4|webm)$/); await tab.close(); assert.match(await p.textContent('#smsg'), /TikTok yeni sekmede/);
+    await Promise.all([p.waitForEvent('download'), p.click('#save')]); assert.match(await p.textContent('#smsg'), /İndirilenler/);
     await p.evaluate(() => { navigator.canShare = () => true; navigator.share = async d => { window.shared = d.files[0].size; }; document.getElementById('share').hidden = false; }); await p.click('#share'); assert.ok(await p.evaluate(() => window.shared > 1000)); await shot(p, 'paylas');
     await p.click('#again'); assert.ok(await p.isHidden('#done'));
     await p.click('#exit'); assert.ok(await p.isHidden('#cam')); await start(p); assert.ok(await p.isVisible('#stage'), 'ikinci açılış');
@@ -205,6 +213,16 @@ const jobs = {
     await p.evaluate(() => { const m = navigator.mediaDevices, real = m.getUserMedia.bind(m); let n = 0; m.getUserMedia = o => n++ ? real(o) : Promise.reject(new DOMException('', 'NotReadableError')); });
     await p.click('#fix'); await p.waitForFunction(() => /başka bir uygulama kullanıyor/.test(document.getElementById('fnote').textContent)); await p.click('#fix'); await p.waitForSelector('#fault', { state: 'hidden' });
     await p.waitForFunction(x => window.__app.game.t > x + .5, t, { timeout: 60000 }); assert.ok(await p.evaluate(() => window.__app.game.score >= 21)); await cut(); await p.click('#fother'); assert.ok(await p.isHidden('#cam')); await p.context().close();
+  },
+  async 'iPhone: kaydetme büyük sorusundan sonra paylaşma ekranını açar, video ekranı düğmeleri örtmez'() {
+    // Chromium iPhone gibi tanıtılır; "Videoyu Kaydet" seçeneği iPhone'un kendi ekranındadır, burada denenemez.
+    const ctx = await browser.newContext({ viewport: { width: 393, height: 660 }, permissions: ['camera', 'microphone'], hasTouch: true, isMobile: true, userAgent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 26_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) CriOS/140.0 Mobile/15E148 Safari/604.1' }), p = await ctx.newPage(); p.on('pageerror', e => errors.push('iPhone ' + e.message));
+    await p.addInitScript(() => { window.shares = []; navigator.canShare = () => true; navigator.share = async d => { window.shares.push([d.files[0].size, navigator.userActivation.isActive]); }; });
+    await p.goto(URL_ + '/tr/oyun/balon-patlat/'); await start(p); await hands(p); await p.click('#rec'); await p.waitForSelector('#rec.on'); await p.waitForTimeout(1500); await p.click('#rec'); await p.waitForSelector('#done:not([hidden])');
+    assert.equal(await p.textContent('#save'), 'Fotoğraflar’a kaydet'); assert.match(await p.textContent('#smsg'), /Videoyu Kaydet/); const box = s => p.locator(s).boundingBox(), v = await box('#play'); for (const s of ['#save', '#again', '#adult', '#smsg']) { const b = await box(s); assert.ok(b.y >= v.y + v.height && b.y + b.height <= 660, s); } await shot(p, 'iphone-kayit');
+    await p.click('#save'); assert.equal(await p.evaluate(() => window.shares.length), 0); const [a, b] = (await p.textContent('#gsum')).match(/\d+/g); await p.fill('#gnum', '25'); await p.click('#gate button:not([type])'); assert.match(await p.textContent('#gmsg'), /^25 doğru değil/); await shot(p, 'iphone-soru');
+    await p.fill('#gnum', String(a * b)); await p.click('#gate button:not([type])'); await p.waitForFunction(() => window.shares.length === 1); await p.click('#save'); await p.waitForFunction(() => window.shares.length === 2); const sent = await p.evaluate(() => window.shares); assert.ok(sent.every(([n, active]) => n > 1000 && active)); await shot(p, 'iphone-paylas');
+    await p.click('#again'); assert.ok(await p.isHidden('#done'));
   },
   async 'oyunun dosyası inmezse söylenir, yeniden denenir'() {
     const p = await open('/tr/oyun/balon-patlat/'); await start(p); await p.evaluate(() => { window.__app.hands.detectForVideo = () => ({ landmarks: [] }); }); let cut = true;   // gerçek model yavaş makinede sayfayı kilitler
