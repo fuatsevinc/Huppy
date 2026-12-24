@@ -36,7 +36,7 @@ export default {
     again: 'Jugar otra vez', other: 'Otro juego', clear: 'Borrar', recStart: 'Empezar a grabar', recStop: 'Parar de grabar',
     linesOn: 'Líneas en el vídeo', linesOff: 'Líneas ocultas', linesOnNote: 'Las líneas de las manos y las escalas también salen en el vídeo.', linesOffNote: 'Solo tú ves las líneas de las manos y las escalas.',
     pick: 'Elige un juego', pickNote: 'Toca, usa el mando o deja el dedo sobre un juego.', games: 'Juegos', close: 'Cerrar', best: 'Tu récord: {n}',
-    mute: 'Quitar el sonido', unmute: 'Activar el sonido', full: 'Pantalla completa', exit: 'Salir del juego',
+    volume: 'Volumen', sound: 'Ajustes de sonido', mute: 'Quitar el sonido', unmute: 'Activar el sonido', full: 'Pantalla completa', exit: 'Salir del juego',
     share: 'Compartir', save: 'Descargar vídeo', back: 'Volver al juego', social: 'Compartir en redes sociales', upload: 'Súbelo aquí:',
     camAsk: 'Pidiendo permiso para la cámara…', camNone: 'No se encontró ninguna cámara en este dispositivo. Prueba con un teléfono, una tableta o un ordenador con cámara.', camBusy: 'Otra aplicación está usando la cámara. Ciérrala e inténtalo de nuevo.',
     camFail: 'No se pudo abrir la cámara. Permítela en la barra de direcciones del navegador. Si abriste el enlace dentro de una aplicación, ábrelo en Safari o Chrome.',
@@ -682,7 +682,7 @@ export default {
 <h2>Si la cámara no se abre</h2>
 <ul><li><strong>Si no diste permiso:</strong> toca el candado o el icono de ajustes de la barra de direcciones, permite la cámara y recarga la página.</li><li><strong>Si abriste el enlace dentro de otra aplicación:</strong> el navegador de las redes sociales a menudo no puede abrir la cámara. Copia el enlace y ábrelo en Safari o Chrome.</li><li><strong>Si otro programa usa la cámara:</strong> cierra la aplicación de videollamadas.</li></ul>
 <h2>Grabar un vídeo</h2>
-<p>Durante el juego, pulsa el botón rojo. En la primera grabación se pide permiso para el micrófono. Si no lo das, el vídeo solo lleva el sonido del juego. El vídeo se queda en tu dispositivo hasta que lo compartas. En los juegos de música el micrófono no se activa. En iPhone y iPad el micrófono nunca se activa y el vídeo lleva el sonido del juego, porque si no el dispositivo bajaría el volumen del juego.</p>
+<p>Durante el juego, pulsa el botón rojo. En la primera grabación se pide permiso para el micrófono. Si no lo das, el vídeo solo lleva el sonido del juego. El vídeo se queda en tu dispositivo hasta que lo compartas. El micrófono solo está encendido mientras grabas, así que las voces y las risas de tu alrededor también salen en el vídeo. Si juegas sin cámara, el micrófono queda apagado.</p>
 <h2>Compartir el vídeo en redes sociales</h2>
 <ul><li><strong>En el teléfono:</strong> pulsa Compartir y elige una aplicación instalada, como Instagram, TikTok o WhatsApp.</li><li><strong>En el ordenador:</strong> pulsa el nombre del sitio. El vídeo se descarga y el sitio se abre en una pestaña nueva. Elige el vídeo descargado para subirlo.</li></ul>
 <h2>Para niños</h2>

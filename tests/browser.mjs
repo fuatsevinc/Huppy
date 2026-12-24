@@ -244,22 +244,28 @@ const jobs = {
     await p.evaluate(() => window.__app.play('drums')); await p.waitForFunction(() => !window.snd.bed); await p.evaluate(() => window.__app.play('catch')); await p.waitForFunction(() => window.snd.bed);
     await p.evaluate(() => { const c = window.snd.ctx, stop = c.suspend.bind(c); window.kicks = 0; Object.defineProperty(c, 'currentTime', { configurable: true, value: 7 }); c.suspend = () => { window.kicks++; delete c.currentTime; return stop(); }; });
     await p.waitForFunction(() => window.kicks === 1, null, { timeout: 9000 }); await state('running');   // saati duran ses kapatılıp açılır
-    await p.click('#mute'); assert.equal(await type(), 'ambient'); await p.click('#mute'); assert.equal(await type(), 'playback');
-    await p.click('#rec'); await p.waitForSelector('#rec.on'); assert.equal(await type(), 'play-and-record', 'kayıtta mikrofon kesilir'); await p.waitForTimeout(1200); await p.click('#rec'); await p.waitForSelector('#done:not([hidden])'); await p.click('#again'); await state('running');
+    // Ses ayarı: çubuk yalnızca hoparlörü değiştirir, sıfır sesi kapatır, seçim sonraki girişte de geçerlidir.
+    const vol = v => p.evaluate(v => { const e = document.getElementById('vol'); e.value = v; e.dispatchEvent(new Event('input', { bubbles: true })); }, v), gain = (a, b) => p.waitForFunction(([a, b]) => { const g = window.snd.speaker.gain.value; return g >= a && g <= b; }, [a, b], { timeout: 5000 });
+    await gain(.7, .8); await p.click('#mute'); await p.waitForSelector('#volbox:not([hidden])'); await shot(p, 'ses-ayari'); await vol(30); await gain(.18, .24); assert.equal(await type(), 'playback');
+    await vol(0); assert.equal(await type(), 'ambient'); assert.equal(await p.evaluate(() => window.snd.bus.gain.value), 0); await p.click('#hush'); assert.equal(await type(), 'playback'); assert.equal(await p.inputValue('#vol'), '30');
+    await vol(80); await p.mouse.click(300, 400); await p.waitForSelector('#volbox', { state: 'hidden' });
+    await p.click('#rec'); await p.waitForSelector('#rec.on'); assert.equal(await type(), 'play-and-record', 'kayıtta mikrofon kesilir'); await p.waitForTimeout(1200); await p.click('#rec'); await p.waitForSelector('#done:not([hidden])'); assert.equal(await type(), 'playback', 'mikrofon kayıttan sonra kapanır'); await p.click('#again'); await state('running');
     await p.click('#exit'); assert.equal(await type(), 'auto'); await state('suspended');
     await start(p); assert.equal(await type(), 'playback'); await state('running'); await p.context().close();
   },
-  async 'ses: iPhone ve iPad kayıtta mikrofonu açmaz, video oyun sesiyle çekilir'() {
+  async 'ses: iPhone ve iPad videosunda ortam sesi de olur, oyun sesi yükseltilir, mikrofon kayıtla kapanır'() {
     for (const [ua, platform, touches] of [['Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 Safari/604.1', 'iPhone', 5], ['Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 Safari/605.1.15', 'MacIntel', 5]]) {
       const ctx = await browser.newContext({ userAgent: ua, viewport: { width: 1280, height: 720 }, permissions: ['camera', 'microphone'] }), p = await ctx.newPage(); p.on('pageerror', e => errors.push('iPhone ' + e.message));
       await p.addInitScript(([platform, touches]) => {
         for (const [k, value] of Object.entries({ platform, maxTouchPoints: touches, audioSession: { type: 'auto' } })) Object.defineProperty(navigator, k, { value });
-        window.mic = 0; const md = navigator.mediaDevices, real = md.getUserMedia.bind(md); md.getUserMedia = c => { if (c.audio) window.mic++; return real(c); };
+        window.mic = 0; const md = navigator.mediaDevices, real = md.getUserMedia.bind(md); md.getUserMedia = c => { const r = real(c); if (c.audio) { window.mic++; window.ask = c.audio; r.then(s => { window.track = s.getAudioTracks()[0]; }); } return r; };
       }, [platform, touches]);
-      await p.goto(URL_ + '/tr/oyun/kaleci/'); await start(p); await p.click('#rec'); await p.waitForSelector('#rec.on'); assert.equal(await p.evaluate(() => navigator.audioSession.type), 'playback', platform); assert.equal(await p.evaluate(() => window.__app.sound.ctx.state), 'running');
+      await p.goto(URL_ + '/tr/oyun/kaleci/'); await start(p); await p.click('#rec'); await p.waitForSelector('#rec.on'); assert.equal(await p.evaluate(() => navigator.audioSession.type), 'play-and-record', platform); assert.equal(await p.evaluate(() => window.__app.sound.ctx.state), 'running');
+      assert.deepEqual(await p.evaluate(() => [window.ask.echoCancellation, window.track.readyState]), [true, 'live']); assert.equal(await p.evaluate(async () => (await fetch('/huppio/logo.webp')).ok && performance.getEntriesByType('resource').some(r => r.initiatorType === 'img' && new URL(r.name).pathname === '/huppio/logo.webp')), true, 'videoda logo yok'); await p.waitForFunction(() => window.__app.sound.speaker.gain.value > 1.2);   // yankı engelleme kapalıyken iPhone sesi kulaklığa verir
       const beep = setInterval(() => p.evaluate(() => window.__app.sound.fx('star')).catch(() => {}), 300); await p.waitForTimeout(2500); clearInterval(beep); await p.click('#rec'); await p.waitForSelector('#done:not([hidden])');
       const peak = await p.evaluate(async () => { const b = await (await fetch(document.getElementById('play').src)).arrayBuffer(), a = await new OfflineAudioContext(1, 48000, 48000).decodeAudioData(b); return a.getChannelData(0).reduce((m, v) => Math.max(m, Math.abs(v)), 0); });
-      assert.ok(peak > .05, `${platform}: videoda oyun sesi yok (${peak})`); assert.equal(await p.evaluate(() => window.mic), 0, platform + ': mikrofon istendi'); await ctx.close();
+      assert.ok(peak > .05, `${platform}: videoda oyun sesi yok (${peak})`); assert.deepEqual(await p.evaluate(() => [window.mic, window.track.readyState, navigator.audioSession.type]), [1, 'ended', 'playback'], platform); await p.waitForFunction(() => window.__app.sound.speaker.gain.value < 1);
+      await shot(p, 'video-logo'); await ctx.close();
     }
   },
   async 'televizyon kumandayla kullanılır'() {

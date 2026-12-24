@@ -36,7 +36,7 @@ export default {
     again: 'Play again', other: 'Other game', clear: 'Clear', recStart: 'Start recording', recStop: 'Stop recording',
     linesOn: 'Lines in video', linesOff: 'Lines hidden', linesOnNote: 'The hand lines and scales are also shown in the video.', linesOffNote: 'Only you can see the hand lines and scales.',
     pick: 'Choose a game', pickNote: 'Tap, use the remote, or hold your finger over a game.', games: 'Games', close: 'Close', best: 'Your best: {n}',
-    mute: 'Mute sound', unmute: 'Turn sound on', full: 'Full screen', exit: 'Leave game',
+    volume: 'Volume', sound: 'Sound settings', mute: 'Mute sound', unmute: 'Turn sound on', full: 'Full screen', exit: 'Leave game',
     share: 'Share', save: 'Download video', back: 'Back to game', social: 'Share on social media', upload: 'Upload here:',
     camAsk: 'Asking for camera permission…', camNone: 'No camera was found on this device. Try a phone, tablet or computer with a camera.', camBusy: 'Another app is using the camera. Close it and try again.',
     camFail: 'The camera could not be opened. Allow the camera from the address bar of your browser. If you opened the link inside an app, open it in Safari or Chrome.',
@@ -682,7 +682,7 @@ export default {
 <h2>If the camera doesn’t open</h2>
 <ul><li><strong>If you didn’t give permission:</strong> tap the lock or settings icon in the address bar, allow the camera and reload the page.</li><li><strong>If you opened the link inside another app:</strong> the built-in browsers of social media apps often can’t open the camera. Copy the link and open it in Safari or Chrome.</li><li><strong>If another program is using the camera:</strong> close your video call app.</li></ul>
 <h2>Recording a video</h2>
-<p>Press the red button during a game. The first recording asks for permission to use the microphone. If you say no, the video is recorded with the game sound only. The video stays on your device until you share it. In music games the microphone stays off. On iPhone and iPad the microphone always stays off and the video has the game sound, because otherwise the device would turn the game sound down.</p>
+<p>Press the red button during a game. The first recording asks for permission to use the microphone. If you say no, the video is recorded with the game sound only. The video stays on your device until you share it. The microphone is only on while you record, so the voices and laughter around you are in the video too. When you play without a camera, the microphone stays off.</p>
 <h2>Sharing your video on social media</h2>
 <ul><li><strong>On a phone:</strong> press Share and pick an installed app such as Instagram, TikTok or WhatsApp from the list.</li><li><strong>On a computer:</strong> press the name of the site. The video downloads and the site opens in a new tab. Choose the downloaded video to upload it.</li></ul>
 <h2>For children</h2>

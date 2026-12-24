@@ -15,7 +15,7 @@ Bir oyun dört parçadan oluşur. Örnek: `kaleci`.
 
 **Sürümlü oyun** için tanıma `modes: [{ id: 'serbest' }, { id: 'jingle', song: 'jingle' }]`, istersen üst sıra için `kinds` yaz. Adları her dilde `play.versions.<oyun>` ve `play.songs` içindedir. Oyunda `this.mode` ve `this.kind` ile okunur, rekor sürüme göre tutulur. Ezgiler `src/engine/music.js` içindeki `SONGS` listesindedir; yalnızca telifi bitmiş ya da bize ait ezgi ekle.
 
-**Elde tutulan çalgı** için `held: true, music: true` yaz, modeli `src/engine/stage3d.js` içindeki `MODELS` listesine ekle. `music: true` olan oyunda video çekerken mikrofon açılmaz. Her yeni oyundan sonra `npm run test:video -- kimlik` ile videoyu dene.
+**Elde tutulan çalgı** için `held: true, music: true` yaz, modeli `src/engine/stage3d.js` içindeki `MODELS` listesine ekle. Video çekerken bütün oyunlarda ortam sesi de kaydedilir; yankı engelleme hoparlörden çıkan sesi mikrofondan siler. Her yeni oyundan sonra `npm run test:video -- kimlik` ile videoyu dene.
 
 Öne çıkan altı oyun `src/data/catalog.js` içindeki `FEATURED` listesinden gelir; yeterince oynanma sayılınca yerlerini en çok oynananlar alır ([istatistik.md](istatistik.md)).
 

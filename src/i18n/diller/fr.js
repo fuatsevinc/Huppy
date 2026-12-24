@@ -36,7 +36,7 @@ export default {
     again: 'Rejouer', other: 'Autre jeu', clear: 'Effacer', recStart: 'Commencer l’enregistrement', recStop: 'Arrêter l’enregistrement',
     linesOn: 'Lignes dans la vidéo', linesOff: 'Lignes cachées', linesOnNote: 'Les lignes des mains et les échelles apparaissent aussi dans la vidéo.', linesOffNote: 'Les lignes des mains et les échelles ne sont visibles que pour toi.',
     pick: 'Choisis un jeu', pickNote: 'Touche, utilise la télécommande ou garde ton doigt sur un jeu.', games: 'Jeux', close: 'Fermer', best: 'Ton record : {n}',
-    mute: 'Couper le son', unmute: 'Activer le son', full: 'Plein écran', exit: 'Quitter le jeu',
+    volume: 'Volume', sound: 'Réglages du son', mute: 'Couper le son', unmute: 'Activer le son', full: 'Plein écran', exit: 'Quitter le jeu',
     share: 'Partager', save: 'Télécharger la vidéo', back: 'Retour au jeu', social: 'Partager sur les réseaux sociaux', upload: 'Publier ici :',
     camAsk: 'Demande d’accès à la caméra…', camNone: 'Aucune caméra trouvée sur cet appareil. Essaie avec un téléphone, une tablette ou un ordinateur qui en a une.', camBusy: 'Une autre application utilise la caméra. Ferme-la et réessaie.',
     camFail: 'Impossible d’ouvrir la caméra. Autorise-la dans la barre d’adresse du navigateur. Si tu as ouvert le lien dans une application, ouvre-le dans Safari ou Chrome.',
@@ -682,7 +682,7 @@ export default {
 <h2>Si la caméra ne s’ouvre pas</h2>
 <ul><li><strong>Si tu ne l’as pas autorisée :</strong> touche le cadenas ou l’icône de réglages dans la barre d’adresse, autorise la caméra et recharge la page.</li><li><strong>Si tu as ouvert le lien dans une autre application :</strong> le navigateur intégré des réseaux sociaux ne peut souvent pas ouvrir la caméra. Copie le lien et ouvre-le dans Safari ou Chrome.</li><li><strong>Si un autre programme utilise la caméra :</strong> ferme ton application d’appel vidéo.</li></ul>
 <h2>Filmer une vidéo</h2>
-<p>Pendant le jeu, appuie sur le bouton rouge. Au premier enregistrement, l’accès au micro est demandé. Si tu refuses, la vidéo ne contient que le son du jeu. Elle reste sur ton appareil tant que tu ne la partages pas. Dans les jeux de musique, le micro reste coupé. Sur iPhone et iPad, le micro reste toujours éteint et la vidéo contient le son du jeu, car sinon l’appareil baisserait le son du jeu.</p>
+<p>Pendant le jeu, appuie sur le bouton rouge. Au premier enregistrement, l’accès au micro est demandé. Si tu refuses, la vidéo ne contient que le son du jeu. Elle reste sur ton appareil tant que tu ne la partages pas. Le micro n’est allumé que pendant l’enregistrement : les voix et les rires autour de toi sont aussi dans la vidéo. Quand tu joues sans caméra, le micro reste éteint.</p>
 <h2>Partager la vidéo sur les réseaux sociaux</h2>
 <ul><li><strong>Sur un téléphone :</strong> appuie sur Partager et choisis une application installée comme Instagram, TikTok ou WhatsApp.</li><li><strong>Sur un ordinateur :</strong> appuie sur le nom du site. La vidéo se télécharge et le site s’ouvre dans un nouvel onglet. Choisis la vidéo téléchargée pour la publier.</li></ul>
 <h2>Pour les enfants</h2>

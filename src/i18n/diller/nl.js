@@ -36,7 +36,7 @@ export default {
     again: 'Opnieuw spelen', other: 'Ander spelletje', clear: 'Wissen', recStart: 'Opname starten', recStop: 'Opname stoppen',
     linesOn: 'Lijnen in video', linesOff: 'Lijnen verborgen', linesOnNote: 'De handlijnen en schalen zijn ook in de video te zien.', linesOffNote: 'Alleen jij ziet de handlijnen en schalen.',
     pick: 'Kies een spelletje', pickNote: 'Tik, gebruik de afstandsbediening of houd je vinger boven een spelletje.', games: 'Spelletjes', close: 'Sluiten', best: 'Jouw record: {n}',
-    mute: 'Geluid uitzetten', unmute: 'Geluid aanzetten', full: 'Volledig scherm', exit: 'Spel verlaten',
+    volume: 'Volume', sound: 'Geluidsinstellingen', mute: 'Geluid uitzetten', unmute: 'Geluid aanzetten', full: 'Volledig scherm', exit: 'Spel verlaten',
     share: 'Delen', save: 'Video downloaden', back: 'Terug naar het spel', social: 'Delen op sociale media', upload: 'Hier uploaden:',
     camAsk: 'Toestemming voor de camera vragen…', camNone: 'Er is geen camera gevonden op dit apparaat. Probeer een telefoon, tablet of computer met camera.', camBusy: 'Een andere app gebruikt de camera. Sluit die app en probeer het opnieuw.',
     camFail: 'De camera kon niet worden geopend. Sta de camera toe in de adresbalk van je browser. Heb je de link in een app geopend, open hem dan in Safari of Chrome.',
@@ -682,7 +682,7 @@ export default {
 <h2>Als de camera niet opent</h2>
 <ul><li><strong>Als je geen toestemming gaf:</strong> tik op het slotje of het instellingenpictogram in de adresbalk, sta de camera toe en laad de pagina opnieuw.</li><li><strong>Als je de link in een andere app hebt geopend:</strong> de browser in sociale-media-apps kan de camera vaak niet openen. Kopieer de link en open hem in Safari of Chrome.</li><li><strong>Als een ander programma de camera gebruikt:</strong> sluit de app voor videobellen.</li></ul>
 <h2>Een video opnemen</h2>
-<p>Druk tijdens het spel op de rode knop. Bij de eerste opname wordt toestemming voor de microfoon gevraagd. Geef je die niet, dan heeft de video alleen het geluid van het spel. De video blijft op je apparaat tot je hem deelt. Bij muziekspelletjes blijft de microfoon uit. Op iPhone en iPad blijft de microfoon altijd uit en heeft de video het geluid van het spel, omdat het apparaat het spelgeluid anders zachter zet.</p>
+<p>Druk tijdens het spel op de rode knop. Bij de eerste opname wordt toestemming voor de microfoon gevraagd. Geef je die niet, dan heeft de video alleen het geluid van het spel. De video blijft op je apparaat tot je hem deelt. De microfoon staat alleen aan tijdens het opnemen, zo hoor je ook de stemmen en het gelach om je heen in de video. Speel je zonder camera, dan blijft de microfoon uit.</p>
 <h2>De video delen op sociale media</h2>
 <ul><li><strong>Op je telefoon:</strong> druk op Delen en kies een app die je hebt, zoals Instagram, TikTok of WhatsApp.</li><li><strong>Op de computer:</strong> druk op de naam van de site. De video wordt gedownload en de site opent in een nieuw tabblad. Kies de gedownloade video om hem te uploaden.</li></ul>
 <h2>Voor kinderen</h2>

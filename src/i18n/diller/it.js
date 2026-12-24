@@ -36,7 +36,7 @@ export default {
     again: 'Gioca ancora', other: 'Altro gioco', clear: 'Cancella', recStart: 'Avvia registrazione', recStop: 'Ferma registrazione',
     linesOn: 'Linee nel video', linesOff: 'Linee nascoste', linesOnNote: 'Le linee delle mani e le scale si vedono anche nel video.', linesOffNote: 'Le linee delle mani e le scale le vedi solo tu.',
     pick: 'Scegli un gioco', pickNote: 'Tocca, usa il telecomando o tieni il dito fermo su un gioco.', games: 'Giochi', close: 'Chiudi', best: 'Il tuo record: {n}',
-    mute: 'Disattiva l’audio', unmute: 'Attiva l’audio', full: 'Schermo intero', exit: 'Esci dal gioco',
+    volume: 'Volume', sound: 'Impostazioni audio', mute: 'Disattiva l’audio', unmute: 'Attiva l’audio', full: 'Schermo intero', exit: 'Esci dal gioco',
     share: 'Condividi', save: 'Scarica il video', back: 'Torna al gioco', social: 'Condividi sui social', upload: 'Carica qui:',
     camAsk: 'Richiesta di accesso alla fotocamera…', camNone: 'Nessuna fotocamera trovata su questo dispositivo. Prova con un telefono, un tablet o un computer che ne ha una.', camBusy: 'Un’altra app sta usando la fotocamera. Chiudila e riprova.',
     camFail: 'Impossibile aprire la fotocamera. Consenti l’accesso dalla barra degli indirizzi del browser. Se hai aperto il link dentro un’app, aprilo in Safari o Chrome.',
@@ -682,7 +682,7 @@ export default {
 <h2>Se la fotocamera non si apre</h2>
 <ul><li><strong>Se non hai dato il permesso:</strong> tocca il lucchetto o l’icona delle impostazioni nella barra degli indirizzi, consenti la fotocamera e ricarica la pagina.</li><li><strong>Se hai aperto il link dentro un’altra app:</strong> il browser interno dei social spesso non può aprire la fotocamera. Copia il link e aprilo in Safari o Chrome.</li><li><strong>Se un altro programma usa la fotocamera:</strong> chiudi l’app per le videochiamate.</li></ul>
 <h2>Registrare un video</h2>
-<p>Durante il gioco premi il pulsante rosso. Alla prima registrazione viene chiesto l’accesso al microfono. Se non lo dai, il video ha solo l’audio del gioco. Il video resta sul tuo dispositivo finché non lo condividi. Nei giochi musicali il microfono resta spento. Su iPhone e iPad il microfono resta sempre spento e il video ha l’audio del gioco, perché altrimenti il dispositivo abbasserebbe il volume del gioco.</p>
+<p>Durante il gioco premi il pulsante rosso. Alla prima registrazione viene chiesto l’accesso al microfono. Se non lo dai, il video ha solo l’audio del gioco. Il video resta sul tuo dispositivo finché non lo condividi. Il microfono è acceso solo durante la registrazione, così nel video ci sono anche le voci e le risate intorno a te. Quando giochi senza fotocamera, il microfono resta spento.</p>
 <h2>Condividere il video sui social</h2>
 <ul><li><strong>Sul telefono:</strong> premi Condividi e scegli un’app installata come Instagram, TikTok o WhatsApp.</li><li><strong>Sul computer:</strong> premi il nome del sito. Il video si scarica e il sito si apre in una nuova scheda. Scegli il video scaricato per caricarlo.</li></ul>
 <h2>Per i bambini</h2>

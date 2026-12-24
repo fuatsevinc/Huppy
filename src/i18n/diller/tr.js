@@ -38,7 +38,7 @@ export default {
     again: 'Tekrar oyna', other: 'Başka oyun', clear: 'Temizle', recStart: 'Kaydı başlat', recStop: 'Kaydı bitir',
     linesOn: 'Çizgiler videoda', linesOff: 'Çizgiler gizli', linesOnNote: 'El çizgileri ve skala videoda da görünür.', linesOffNote: 'El çizgilerini ve skalayı yalnızca sen görürsün.',
     pick: 'Oyun seç', pickNote: 'Dokun, kumandayla seç ya da parmağını oyunun üstünde beklet.', games: 'Oyunlar', close: 'Kapat', best: 'Rekorun {n}',
-    mute: 'Sesi kapat', unmute: 'Sesi aç', full: 'Tam ekran', exit: 'Oyundan çık',
+    volume: 'Ses düzeyi', sound: 'Ses ayarı', mute: 'Sesi kapat', unmute: 'Sesi aç', full: 'Tam ekran', exit: 'Oyundan çık',
     share: 'Paylaş', save: 'Videoyu indir', back: 'Oyuna dön', social: 'Sosyal medyada paylaş', upload: 'Buradan yükle:',
     camAsk: 'Kamera izni isteniyor…', camNone: 'Bu cihazda kamera bulunamadı. Kameralı bir telefon, tablet ya da bilgisayarla dene.', camBusy: 'Kamerayı başka bir uygulama kullanıyor. Onu kapatıp tekrar dene.',
     camFail: 'Kamera açılamadı. Tarayıcının adres çubuğundan kameraya izin ver. Bağlantıyı bir uygulamanın içinde açtıysan Safari ya da Chrome’da aç.',
@@ -685,7 +685,7 @@ export default {
 <h2>Kamera açılmıyorsa</h2>
 <ul><li><strong>İzin vermediysen:</strong> adres çubuğundaki kilit ya da ayar simgesine dokun, kameraya izin ver ve sayfayı yenile.</li><li><strong>Bağlantıyı başka bir uygulamanın içinde açtıysan:</strong> sosyal medya uygulamalarının iç tarayıcısı çoğu zaman kamera açmaz. Bağlantıyı kopyalayıp Safari ya da Chrome'da aç.</li><li><strong>Kamerayı başka bir program kullanıyorsa:</strong> görüntülü görüşme uygulamasını kapat.</li></ul>
 <h2>Video çekmek</h2>
-<p>Oyundayken kırmızı düğmeye bas. İlk kayıtta mikrofon izni istenir. İzin vermezsen video yalnızca oyunun sesiyle çekilir. Video sen paylaşana kadar cihazında kalır. Müzik oyunlarında mikrofon açılmaz. iPhone ve iPad’de mikrofon hiç açılmaz, video oyunun sesiyle çekilir; açılsaydı telefon oyunun sesini kısardı.</p>
+<p>Oyundayken kırmızı düğmeye bas. İlk kayıtta mikrofon izni istenir. İzin vermezsen video yalnızca oyunun sesiyle çekilir. Video sen paylaşana kadar cihazında kalır. Mikrofon yalnızca kayıt sürerken açıktır; yanındakilerin gülüşü ve sesi de videoya girer. Kamerasız oynarken mikrofon açılmaz.</p>
 <h2>Videoyu sosyal medyada paylaşmak</h2>
 <ul><li><strong>Telefonda:</strong> Paylaş'a bas ve açılan listeden Instagram, TikTok ya da WhatsApp gibi yüklü bir uygulamayı seç.</li><li><strong>Bilgisayarda:</strong> sitenin adına bas. Video iner, site yeni sekmede açılır. Yüklemek için indirilen videoyu seç.</li></ul>
 <h2>Çocuklar için</h2>
