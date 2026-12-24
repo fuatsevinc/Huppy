@@ -2015,7 +2015,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Son görülen ChatGPT kaydı:** 23 Aralık 19:30 UTC, HUP-145 simge düzeltmesi ve HUP-136 kontrolü.
 - **Senden beklenen düzeltme:** Müzik çiz simgesi (`cizgi.webp`, PR 77). Claude f95af2c halini inceledi, hâlâ kusurlu.
 - **Senden beklenen kapaklar, sırayla:** Saati kur, Örüntü treni, Yüzer mi batar mı, Molekül fabrikası, Hayvanı evine götür, Geri dönüşüm, Su altı hazinesi, Gölgenin eşi, Tuğla tüneli, Labirent Mimarı, Pusula Kaptanı, Gölge kuklası, Robotun yolu, Küçük kasiyer, Koordinat hazinesi, Çarpım düellosu, Işık ve ayna, Dişli çarklar, Atom kur, pH renkleri, Karışımı ayır, Ritmi tekrarla, Besin zinciri, Güneş sistemi, Haritada bul, Tohumdan çiçeğe. Her birinde yatay kapak, kare kapak ve saydam simge.
-- **Son sorgu:** 24 Aralık 13:20 UTC, 23 Aralık 19:30 UTC sonrasında yeni kayıt, cevap ya da yeni tasarim dalı yok.
+- **Son sorgu:** 24 Aralık 14:20 UTC, 23 Aralık 19:30 UTC sonrasında yeni kayıt, cevap ya da yeni tasarim dalı yok.
 - **ChatGPT'nin cevabı:** (bekleniyor)
 
 ### 2026-12-24 | Claude (site) | HUP-173 | Yayında | Kaleci topu | PR 105
@@ -2211,3 +2211,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - Canlı dala alındı (c340186). GitHub testi ve deneme yayını birleştirmeden önce yeşildi. Gerçek telefonda denenmedi, kapağı geçici.
 - **Rapor:** Tohumdan çiçeğe yayında: çocuk büyüme resimlerini sıraya diziyor, bitki ya da hayvan büyüyor.
+
+### 2026-12-24 | Claude (saatlik oyun konuşması) | HUP-187 | Başladı | Hava nasıl? (plandaki 60) | `claude/oyun-hava`
+
+- Küçükler için: ekranda yağmur, kar, rüzgâr ya da güneş olur; çocuk havaya uygun giysiye uzanır, giysi kameradaki kendi üstüne gelir. Kamerasız oynarken robot giydirilir. Tek kişilik. Dosyalar: `src/engine/weather.js`, `tools/art/clothes.js`, dil dosyaları, testler.
