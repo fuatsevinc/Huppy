@@ -10,5 +10,5 @@ export function speak(words, lang, on = () => {}) {
   words.forEach((w, i) => { const u = new SpeechSynthesisUtterance(w.toLocaleLowerCase(lang)); u.voice = voice; u.lang = voice.lang; u.rate = .8; u.onstart = () => { if (mine === turn) on(i); }; if (i === words.length - 1) u.onend = () => { if (mine === turn) on(-1); }; s.speak(u); }); return true;
 }
 export function hush() { turn++; try { S()?.cancel(); } catch { /* ses yok */ } }
-// iPhone, ilk okumayı ancak bir dokunuşun içinde kabul eder; ilk dokunuşta boş bir okuma yapılır.
-if (S() && globalThis.document?.getElementById('cam')?.dataset.game === 'onset') document.addEventListener('click', () => { try { S().getVoices(); const u = new SpeechSynthesisUtterance(' '); u.volume = 0; if (voiceFor((document.documentElement.lang || 'tr').slice(0, 2))) S().speak(u); } catch { /* ses yok */ } }, { once: true, capture: true });
+// iPhone, ilk okumayı ancak bir dokunuşun içinde kabul eder; kelime okuyan oyunlarda ilk dokunuşta sessiz bir okuma yapılır.
+if (S() && ['onset', 'lingo'].includes(globalThis.document?.getElementById('cam')?.dataset.game)) document.addEventListener('click', () => { try { const voice = S().getVoices().find(v => v.localService === true); if (!voice) return; const u = new SpeechSynthesisUtterance(' '); u.voice = voice; u.volume = 0; S().speak(u); } catch { /* ses yok */ } }, { once: true, capture: true });

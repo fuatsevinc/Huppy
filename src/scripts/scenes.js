@@ -31,6 +31,7 @@ export const scenes = {
   sling:  ['#ffa45c','#a8321a','topbot1 yildiz robot-sevinc'],
   brick:  ['#7a4df0','#1c1046',''],
   sketch: ['#6a2bd0','#180833',''],
+  lingo: ['#5fdccb','#2f6fe0','elma h-ari'],
   onset: ['#ffb27a','#e0526b','top h-kopek balon0'],
   weather: ['#7fb8f0','#2f62a8','robot-sevinc c-yagmurluk c-yagmur-sapkasi c-mont c-bere c-tisort c-gunes-gozlugu'],
   grow: ['#8fdcff','#4aa83e','y-aycekirdegi y-filiz y-aycicegi-fide y-aycicegi-tomurcuk y-aycicegi'],
@@ -380,6 +381,13 @@ export function paint(ctx, id, time, target) {
       if(X>0){ run('#ffd9fb',4,max(12,X-11),Math.min(86,X)); line('#ff2fe650',4,X,0,X,100); line('#ff4fe9',1.3,X,0,X,100); if(X>12&&X<86){ oval('#ff18e060',X,at(X),10); oval('#ff18e0',X,at(X),6.5); oval('#fff',X,at(X),2.2); note(X+5,at(X)-13-3*beat,'#ffeb59'); } }
       else { oval('#c8ff3c',end,at(end),3.4); oval('#fff',end,at(end),1.4); }
       break;
+    }
+    case 'lingo': {
+      // Aynı sözcük dil dil değişir, elma her seferinde öne çıkar. Kısa döngüye sığmadığı için gerçek süreyle ilerler.
+      const t=time, W=['apple','Apfel','pomme','manzana','mela','elma','りんご'], u=t%1.5/1.5, w=W[Math.floor(t/1.5)%W.length], k=Math.min(1,u*6), hop=u>.35?Math.abs(sin((u-.35)*14))*6*Math.max(0,1-(u-.35)*1.8):0;
+      const box=(X,Y,a,b,c,e)=>{ x.beginPath(); x.roundRect(X-a,Y-b,a*2,b*2,7); x.fillStyle=c; x.fill(); x.strokeStyle=e; x.lineWidth=2; x.stroke(); };
+      x.save(); x.translate(50,25); x.scale(.7+.3*k,.7+.3*k); box(0,0,38,14,'#fff3b8','#ff8a00'); x.fillStyle='#1c1430'; x.font='800 '+(w.length>6?15:18)+'px Rubik,system-ui,sans-serif'; x.textAlign='center'; x.textBaseline='middle'; x.fillText(w,0,1); x.restore();
+      box(27,71,19,19,'#fffdf4','#1c1430'); draw('h-ari',27,71,32); box(73,71-hop,19,19,u>.35?'#d6f8c8':'#fffdf4',u>.35?'#2f9e3c':'#1c1430'); draw('elma',73,71-hop,32); break;
     }
     case 'onset': {
       // Karttan ses dalgası yayılır, sonra resimler sırayla zıplar. Eş gösterilmez, çünkü doğru resim her dilde başkadır. Kısa döngüye sığmadığı için gerçek süreyle ilerler.
