@@ -66,7 +66,7 @@ Object.assign(Game.prototype, {
   },
   slingFire(p) {
     const S = this.sling_, l = Math.hypot(p.x, p.y); S.grip = null; if (l < .45 || p.x > -.12) { this.say('tick'); return false; }
-    S.main = shoot(S.w, p, S.queue.shift()); S.pull = { ...p }; S.shake = 0; S.phase = 'uçuş'; S.t = 0; S.idle = 0; S.shots++; S.aim = null; this.say('slice', .8); return true;
+    S.main = shoot(S.w, p, S.queue.shift()); S.pull = { ...p }; S.shake = 0; S.phase = 'uçuş'; S.t = 0; S.idle = 0; S.shots++; S.aim = null; this.say('launch'); return true;
   },
   // Lastiği tutan el ya da parmak. Bırakınca parmaklar açılmadan hemen önceki çekiş geçerlidir: açılan el yana kayar.
   slingHands(dt, hands) {

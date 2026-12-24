@@ -239,10 +239,28 @@ const jobs = {
     await start(p); await p.evaluate(() => { window.snd = window.__app.sound; }); assert.equal(await type(), 'playback'); await state('running');
     await hide(true); await state('suspended'); await hide(false); await state('running');
     await p.evaluate(() => window.snd.ctx.suspend()); await state('running');   // telefon araması gibi dışarıdan gelen kesinti
+    // Fon müziği oyunla başlar, listede susar, çalgılarda hiç çalmaz.
+    await p.waitForFunction(() => window.snd.bed?.step > 2, null, { timeout: 15000 }); await p.click('#games'); await p.waitForFunction(() => !window.snd.bed); await p.click('#games'); await p.waitForFunction(() => window.snd.bed);
+    await p.evaluate(() => window.__app.play('drums')); await p.waitForFunction(() => !window.snd.bed); await p.evaluate(() => window.__app.play('catch')); await p.waitForFunction(() => window.snd.bed);
+    await p.evaluate(() => { const c = window.snd.ctx, stop = c.suspend.bind(c); window.kicks = 0; Object.defineProperty(c, 'currentTime', { configurable: true, value: 7 }); c.suspend = () => { window.kicks++; delete c.currentTime; return stop(); }; });
+    await p.waitForFunction(() => window.kicks === 1, null, { timeout: 9000 }); await state('running');   // saati duran ses kapatılıp açılır
     await p.click('#mute'); assert.equal(await type(), 'ambient'); await p.click('#mute'); assert.equal(await type(), 'playback');
     await p.click('#rec'); await p.waitForSelector('#rec.on'); assert.equal(await type(), 'play-and-record', 'kayıtta mikrofon kesilir'); await p.waitForTimeout(1200); await p.click('#rec'); await p.waitForSelector('#done:not([hidden])'); await p.click('#again'); await state('running');
     await p.click('#exit'); assert.equal(await type(), 'auto'); await state('suspended');
     await start(p); assert.equal(await type(), 'playback'); await state('running'); await p.context().close();
+  },
+  async 'ses: iPhone ve iPad kayıtta mikrofonu açmaz, video oyun sesiyle çekilir'() {
+    for (const [ua, platform, touches] of [['Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 Safari/604.1', 'iPhone', 5], ['Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 Safari/605.1.15', 'MacIntel', 5]]) {
+      const ctx = await browser.newContext({ userAgent: ua, viewport: { width: 1280, height: 720 }, permissions: ['camera', 'microphone'] }), p = await ctx.newPage(); p.on('pageerror', e => errors.push('iPhone ' + e.message));
+      await p.addInitScript(([platform, touches]) => {
+        for (const [k, value] of Object.entries({ platform, maxTouchPoints: touches, audioSession: { type: 'auto' } })) Object.defineProperty(navigator, k, { value });
+        window.mic = 0; const md = navigator.mediaDevices, real = md.getUserMedia.bind(md); md.getUserMedia = c => { if (c.audio) window.mic++; return real(c); };
+      }, [platform, touches]);
+      await p.goto(URL_ + '/tr/oyun/kaleci/'); await start(p); await p.click('#rec'); await p.waitForSelector('#rec.on'); assert.equal(await p.evaluate(() => navigator.audioSession.type), 'playback', platform); assert.equal(await p.evaluate(() => window.__app.sound.ctx.state), 'running');
+      const beep = setInterval(() => p.evaluate(() => window.__app.sound.fx('star')).catch(() => {}), 300); await p.waitForTimeout(2500); clearInterval(beep); await p.click('#rec'); await p.waitForSelector('#done:not([hidden])');
+      const peak = await p.evaluate(async () => { const b = await (await fetch(document.getElementById('play').src)).arrayBuffer(), a = await new OfflineAudioContext(1, 48000, 48000).decodeAudioData(b); return a.getChannelData(0).reduce((m, v) => Math.max(m, Math.abs(v)), 0); });
+      assert.ok(peak > .05, `${platform}: videoda oyun sesi yok (${peak})`); assert.equal(await p.evaluate(() => window.mic), 0, platform + ': mikrofon istendi'); await ctx.close();
+    }
   },
   async 'televizyon kumandayla kullanılır'() {
     // Kimse görünmez: havada bekleyen bir el, kumandadan önce başka oyun seçmesin.

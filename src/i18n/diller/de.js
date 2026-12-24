@@ -594,7 +594,7 @@ export default {
 <h2>Wenn die Kamera nicht aufgeht</h2>
 <ul><li><strong>Wenn du sie nicht erlaubt hast:</strong> Tipp auf das Schloss- oder Einstellungssymbol in der Adressleiste, erlaube die Kamera und lade die Seite neu.</li><li><strong>Wenn du den Link in einer anderen App geöffnet hast:</strong> Die Browser in Social-Media-Apps können die Kamera oft nicht öffnen. Kopier den Link und öffne ihn in Safari oder Chrome.</li><li><strong>Wenn ein anderes Programm die Kamera benutzt:</strong> Schließ die App für Videoanrufe.</li></ul>
 <h2>Video aufnehmen</h2>
-<p>Drück im Spiel auf den roten Knopf. Bei der ersten Aufnahme wirst du nach dem Mikrofon gefragt. Erlaubst du es nicht, hat das Video nur den Ton des Spiels. Das Video bleibt auf deinem Gerät, bis du es teilst. In Musikspielen bleibt das Mikrofon aus.</p>
+<p>Drück im Spiel auf den roten Knopf. Bei der ersten Aufnahme wirst du nach dem Mikrofon gefragt. Erlaubst du es nicht, hat das Video nur den Ton des Spiels. Das Video bleibt auf deinem Gerät, bis du es teilst. In Musikspielen bleibt das Mikrofon aus. Auf iPhone und iPad bleibt das Mikrofon immer aus und das Video hat den Ton des Spiels, denn sonst würde das Gerät den Spielton leiser stellen.</p>
 <h2>Video in sozialen Medien teilen</h2>
 <ul><li><strong>Am Handy:</strong> Drück auf Teilen und wähl eine installierte App wie Instagram, TikTok oder WhatsApp.</li><li><strong>Am Computer:</strong> Drück auf den Namen der Seite. Das Video wird gespeichert und die Seite öffnet sich in einem neuen Tab. Wähl dort das gespeicherte Video zum Hochladen aus.</li></ul>
 <h2>Für Kinder</h2>

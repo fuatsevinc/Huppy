@@ -594,7 +594,7 @@ export default {
 <h2>Se la fotocamera non si apre</h2>
 <ul><li><strong>Se non hai dato il permesso:</strong> tocca il lucchetto o l’icona delle impostazioni nella barra degli indirizzi, consenti la fotocamera e ricarica la pagina.</li><li><strong>Se hai aperto il link dentro un’altra app:</strong> il browser interno dei social spesso non può aprire la fotocamera. Copia il link e aprilo in Safari o Chrome.</li><li><strong>Se un altro programma usa la fotocamera:</strong> chiudi l’app per le videochiamate.</li></ul>
 <h2>Registrare un video</h2>
-<p>Durante il gioco premi il pulsante rosso. Alla prima registrazione viene chiesto l’accesso al microfono. Se non lo dai, il video ha solo l’audio del gioco. Il video resta sul tuo dispositivo finché non lo condividi. Nei giochi musicali il microfono resta spento.</p>
+<p>Durante il gioco premi il pulsante rosso. Alla prima registrazione viene chiesto l’accesso al microfono. Se non lo dai, il video ha solo l’audio del gioco. Il video resta sul tuo dispositivo finché non lo condividi. Nei giochi musicali il microfono resta spento. Su iPhone e iPad il microfono resta sempre spento e il video ha l’audio del gioco, perché altrimenti il dispositivo abbasserebbe il volume del gioco.</p>
 <h2>Condividere il video sui social</h2>
 <ul><li><strong>Sul telefono:</strong> premi Condividi e scegli un’app installata come Instagram, TikTok o WhatsApp.</li><li><strong>Sul computer:</strong> premi il nome del sito. Il video si scarica e il sito si apre in una nuova scheda. Scegli il video scaricato per caricarlo.</li></ul>
 <h2>Per i bambini</h2>

@@ -594,7 +594,7 @@ export default {
 <h2>Si la caméra ne s’ouvre pas</h2>
 <ul><li><strong>Si tu ne l’as pas autorisée :</strong> touche le cadenas ou l’icône de réglages dans la barre d’adresse, autorise la caméra et recharge la page.</li><li><strong>Si tu as ouvert le lien dans une autre application :</strong> le navigateur intégré des réseaux sociaux ne peut souvent pas ouvrir la caméra. Copie le lien et ouvre-le dans Safari ou Chrome.</li><li><strong>Si un autre programme utilise la caméra :</strong> ferme ton application d’appel vidéo.</li></ul>
 <h2>Filmer une vidéo</h2>
-<p>Pendant le jeu, appuie sur le bouton rouge. Au premier enregistrement, l’accès au micro est demandé. Si tu refuses, la vidéo ne contient que le son du jeu. Elle reste sur ton appareil tant que tu ne la partages pas. Dans les jeux de musique, le micro reste coupé.</p>
+<p>Pendant le jeu, appuie sur le bouton rouge. Au premier enregistrement, l’accès au micro est demandé. Si tu refuses, la vidéo ne contient que le son du jeu. Elle reste sur ton appareil tant que tu ne la partages pas. Dans les jeux de musique, le micro reste coupé. Sur iPhone et iPad, le micro reste toujours éteint et la vidéo contient le son du jeu, car sinon l’appareil baisserait le son du jeu.</p>
 <h2>Partager la vidéo sur les réseaux sociaux</h2>
 <ul><li><strong>Sur un téléphone :</strong> appuie sur Partager et choisis une application installée comme Instagram, TikTok ou WhatsApp.</li><li><strong>Sur un ordinateur :</strong> appuie sur le nom du site. La vidéo se télécharge et le site s’ouvre dans un nouvel onglet. Choisis la vidéo téléchargée pour la publier.</li></ul>
 <h2>Pour les enfants</h2>

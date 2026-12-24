@@ -19,17 +19,6 @@ export class Sound {
     for (let i = 1; i < n; i++) d[i] = d[i - 1] * .35 + d[i] * .65 * Math.min(1, (n - i) / 4000);
     return this.cache[k] = b;
   }
-  // Oyun sesleri: [başlangıç Hz, bitiş Hz, süre, dalga, gürültü payı]
-  fx(name, k = 1) {
-    const F = { tick: [[520, 520, .12, 'square', 0]], go: [[880, 880, .35, 'square', 0]], catch: [[520, 900, .12, 'triangle', 0]], star: [[660, 660, .1, 'triangle', 0], [880, 880, .1, 'triangle', 0], [1320, 1320, .22, 'triangle', 0]], pop: [[900 * k, 180 * k, .09, 'sine', .8]], slice: [[1800, 500, .13, 'sine', .7]], boom: [[130, 35, .6, 'sawtooth', 1]], bounce: [[230, 420, .13, 'sine', 0]], level: [[660, 660, .09, 'triangle', 0], [990, 990, .2, 'triangle', 0]], cheer: [[523, 523, .12, 'triangle', 0], [659, 659, .12, 'triangle', 0], [784, 784, .12, 'triangle', 0], [1047, 1047, .2, 'triangle', 0], [784, 784, .1, 'triangle', 0], [1047, 1047, .5, 'triangle', 0]], miss: [[300, 120, .3, 'triangle', 0]], end: [[523, 523, .15, 'triangle', 0], [659, 659, .15, 'triangle', 0], [784, 784, .45, 'triangle', 0]] }[name];
-    const c = this.ctx, q = name === 'pop' ? 1 : k; let t = c.currentTime;   // k: perde çarpanı
-    for (const [a, b, d, type, noise] of F) {
-      const env = v => { const g = c.createGain(); g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.001, t + d); g.connect(this.bus); return g; };
-      const o = c.createOscillator(); o.type = type; o.frequency.setValueAtTime(a * q, t); o.frequency.exponentialRampToValueAtTime(b * q, t + d); o.connect(env(type === 'square' ? .2 : .72)); o.start(t); o.stop(t + d);
-      if (noise) { if (!this.hiss) { this.hiss = c.createBuffer(1, c.sampleRate, c.sampleRate); const z = this.hiss.getChannelData(0); for (let i = 0; i < z.length; i++) z[i] = Math.random() * 2 - 1; } const s = c.createBufferSource(); s.buffer = this.hiss; s.connect(env(noise * .45)); s.start(t); s.stop(t + d); }
-      t += d * .8;
-    }
-  }
   pluck(rel, vol) { const k = Math.round((1 - Math.min(1, rel)) * (NOTES.length - 1)), s = this.ctx.createBufferSource(), g = this.ctx.createGain(); s.buffer = this.buffer(k); g.gain.value = vol; s.connect(g).connect(this.bus); s.start(); }
 }
 

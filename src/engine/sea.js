@@ -43,7 +43,7 @@ Object.assign(Game.prototype, {
       const away = Math.atan2(f.y - p.y, f.x - p.x); let best = -Infinity; if (fresh) n++;
       for (let j = 0; j < 32; j++) { const a = j / 16 * TAU + f.seed, d = R * (j < 16 ? 1.35 : 1.9), q = { x: p.x + Math.cos(a) * d, y: p.y + Math.sin(a) * d }, out = q.x < r || q.x > this.W - r || q.y < r || q.y > this.H - r, v = Math.min(1.5, ...left.map(o => D(o, q) / r)) * 2 + Math.cos(a - away) * .8 - (out ? 1 : 0); if (v > best) { best = v; f.to = q; } }
     }
-    if (n) this.say('pop', .35);
+    if (n) this.say('splash');
   },
   seaPick(i) {
     const S = this.sea_, a = this.seaAt(i), k = S.loot[i]; S.idle = 0; if (S.got.has(i) || S.won) return;

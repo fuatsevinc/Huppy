@@ -594,7 +594,7 @@ export default {
 <h2>Nếu camera không mở</h2>
 <ul><li><strong>Nếu bạn chưa cấp quyền:</strong> chạm vào biểu tượng ổ khóa hoặc cài đặt ở thanh địa chỉ, cho phép camera rồi tải lại trang.</li><li><strong>Nếu bạn mở liên kết trong một ứng dụng khác:</strong> trình duyệt có sẵn trong các ứng dụng mạng xã hội thường không mở được camera. Hãy sao chép liên kết và mở bằng Safari hoặc Chrome.</li><li><strong>Nếu chương trình khác đang dùng camera:</strong> hãy đóng ứng dụng gọi video.</li></ul>
 <h2>Quay video</h2>
-<p>Nhấn nút đỏ trong lúc chơi. Lần quay đầu tiên sẽ xin quyền dùng micro. Nếu bạn từ chối, video chỉ có âm thanh của trò chơi. Video ở lại trên thiết bị cho đến khi bạn chia sẻ. Trong các trò chơi âm nhạc, micro luôn tắt.</p>
+<p>Nhấn nút đỏ trong lúc chơi. Lần quay đầu tiên sẽ xin quyền dùng micro. Nếu bạn từ chối, video chỉ có âm thanh của trò chơi. Video ở lại trên thiết bị cho đến khi bạn chia sẻ. Trong các trò chơi âm nhạc, micro luôn tắt. Trên iPhone và iPad, micrô luôn tắt và video có âm thanh của trò chơi, vì nếu không thiết bị sẽ giảm âm lượng trò chơi.</p>
 <h2>Chia sẻ video lên mạng xã hội</h2>
 <ul><li><strong>Trên điện thoại:</strong> nhấn Chia sẻ và chọn một ứng dụng đã cài như Instagram, TikTok hoặc WhatsApp trong danh sách.</li><li><strong>Trên máy tính:</strong> nhấn vào tên trang mạng xã hội. Video được tải xuống và trang đó mở trong thẻ mới. Hãy chọn video vừa tải để đăng lên.</li></ul>
 <h2>Dành cho trẻ em</h2>
