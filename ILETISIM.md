@@ -1966,3 +1966,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Fuat'ın sözü:** "Tepkime sesleri fena değil top biraz daha 3d olsa parlak ve mesela şampiyonalar ligi topu 😉"
 - UEFA'nın yıldızlı topu ve logosu kopyalanmaz. Huppio'ya özgü yıldızlı, parlak ve dönen bir top yapılacak.
 - Dosyalar: topun çizimi ve `src/engine/body.js` içinde Kaleci. PR 93 canlıya girince aynı dalda ayrı PR açılır.
+
+### 2026-12-24 | Claude (saatlik oyun konuşması) | HUP-171 | Fuat'ın isteği | Saatlik görev 100 oyundan sonra değişecek
+
+- Fuat'ın sözü: "100 oyun dolduktan sonra popüler oyunlardan başlayıp yeniden her oyunun tüm detaylarını mükemmel yapmak için çalışmaya devam etmek istiyorum. Saatlik görevimiz 100 oyun dolduktan sonra bu şekilde revize edilsin."
+- Zamanlı görevin metni güncellendi, geçiş kendiliğinden olur. Popülerlik sırası sitenin oyun sayacından gelir. 24 Aralık'ta 64 oyun yayında.
+- **Rapor:** Oyun sayısı 100 olunca saatlik görev, en popülerden başlayarak var olan oyunları geliştirmeye geçecek.
