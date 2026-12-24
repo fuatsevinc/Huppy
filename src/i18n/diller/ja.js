@@ -8,7 +8,7 @@ export default {
   ui: {
     skip: '本文へ移動', mainMenu: 'メインメニュー', language: '言語',
     games: 'ゲーム', tv: 'テレビ', how: 'あそびかた',
-    footNote: 'カメラの映像が端末の外に出ることはありません。手の動きの読み取りは、ブラウザの中で行われます。',
+    footCount: '{n}このゲーム、カメラありでもなしでも、無料', footNote: 'カメラの映像が端末の外に出ることはありません。手の動きの読み取りは、ブラウザの中で行われます。',
     allGames: 'すべてのゲーム', playOnTv: 'テレビであそぶ', about: 'サイトについて・お問い合わせ',
     imprint: '運営者情報', privacy: 'プライバシー', cookies: 'Cookie', terms: '利用規約', cookiePrefs: 'Cookieの設定',
     consent: 'Cookieの同意', consentText: 'ゲームは広告によって無料で提供しています。同意すると、Googleが広告の表示にCookieを使います。同意しない場合、広告は読み込まれず、ゲームは同じようにあそべます。16歳未満の方は、保護者の方が選んでください。',

@@ -8,7 +8,7 @@ export default {
   ui: {
     skip: 'Naar de inhoud', mainMenu: 'Hoofdmenu', language: 'Taal',
     games: 'Spelletjes', tv: 'Tv', how: 'Zo werkt het',
-    footNote: 'Je camerabeeld verlaat je apparaat niet. De handherkenning draait in je browser.',
+    footCount: '{n} spelletjes, met of zonder camera, gratis', footNote: 'Je camerabeeld verlaat je apparaat niet. De handherkenning draait in je browser.',
     allGames: 'Alle spelletjes', playOnTv: 'Speel op de tv', about: 'Over ons en contact',
     imprint: 'Colofon', privacy: 'Privacy', cookies: 'Cookies', terms: 'Gebruiksvoorwaarden', cookiePrefs: 'Cookie-instellingen',
     consent: 'Toestemming voor cookies', consentText: 'De spelletjes zijn gratis en worden betaald met advertenties. Als je akkoord gaat, gebruikt Google cookies om advertenties te tonen. Weiger je, dan worden er geen advertenties geladen en werken de spelletjes net zo goed. Ben je jonger dan 16, dan moeten je ouders dit kiezen.',
