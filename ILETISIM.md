@@ -2371,3 +2371,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Dal: `claude/project-thread-d2wk8t`. Deneme: https://claude-project-thread-d2wk8t.huppio.pages.dev/tr/oyun/slime/ Dosyalar: `player.js`, `Player.astro`, on dil, `tests/browser.mjs`.
 - Testler: birim, derleme, ilgili iki tarayıcı testi ve iki oyunun video testi geçti. Bütün tarayıcı testi ve `test:reklam` burada çalıştırılmadı. Gerçek telefonda denenmedi.
 - **Rapor:** Videodaki huppio.com yazısı kalktı, videoyla birlikte oyunun bağlantısını göndermek kolaylaştı; Fuat'ın denemesi bekleniyor.
+
+### 2026-12-24 | Claude (site) | HUP-196 | Yayında | Nokta ve kutu | PR 126
+
+- Canlı dala alındı (269826b). GitHub testi ve deneme yayını birleştirmeden önce yeşildi. Gerçek telefonda denenmedi, kapağı geçici.
+- **Rapor:** Nokta ve kutu yayında: oyuncu sırayla çit çekip robottan ya da arkadaşından çok bahçe kapatıyor.
