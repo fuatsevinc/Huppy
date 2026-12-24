@@ -40,12 +40,12 @@ export default {
     share: 'Delen', save: 'Video downloaden', back: 'Terug naar het spel', social: 'Delen op sociale media', upload: 'Hier uploaden:',
     camAsk: 'Toestemming voor de camera vragen…', camNone: 'Er is geen camera gevonden op dit apparaat. Probeer een telefoon, tablet of computer met camera.', camBusy: 'Een andere app gebruikt de camera. Sluit die app en probeer het opnieuw.',
     camFail: 'De camera kon niet worden geopend. Sta de camera toe in de adresbalk van je browser. Heb je de link in een app geopend, open hem dan in Safari of Chrome.',
-    camLost: 'De camera staat uit', camLostNote: 'Misschien gebruikt een andere app de camera of zit de kabel los. Je score blijft bewaard.', camAgain: 'Camera weer aanzetten', netLost: 'Het spel kon niet laden', netLostNote: 'Controleer je internetverbinding en probeer het opnieuw.', retry: 'Opnieuw proberen', adult: 'Voor volwassenen: delen', adultAsk: 'Een volwassene moet delen toestaan. Hoeveel is {a} × {b}?', adultOk: 'OK', adultNo: 'Dat klopt niet. Vraag een volwassene om hulp.',
+    camLost: 'De camera staat uit', camLostNote: 'Misschien gebruikt een andere app de camera of zit de kabel los. Je score blijft bewaard.', camAgain: 'Camera weer aanzetten', netLost: 'Het spel kon niet laden', netLostNote: 'Controleer je internetverbinding en probeer het opnieuw.', retry: 'Opnieuw proberen', adult: 'Voor volwassenen: delen', adultAsk: 'Een volwassene moet dit ontgrendelen. Typ de uitkomst van de keersom.', adultOk: 'OK', adultNo: '{n} klopt niet. Vermenigvuldig {a} met {b} en typ de uitkomst.', gateBack: 'Terug naar de video',
     trackFirst: 'Bewegingsherkenning laden (alleen de eerste keer)…', preparing: 'Bijna klaar…', trackFail: 'De bewegingsherkenning kon niet worden geladen. Controleer je verbinding en probeer het opnieuw.', trackWait: 'Bewegingsherkenning laden…',
     objFail: 'De voorwerpherkenning kon niet worden geladen. Snaren maken kan nog wel.', paintFail: 'Voorwerpen kleuren werkt niet op dit apparaat, snaren maken wel.', objWait: 'De voorwerpherkenning wordt geladen, probeer het zo nog eens.', objMiss: 'Ik kon het voorwerp niet herkennen. Houd het dichterbij en wijs het midden aan.', objGone: 'Het voorwerp is uit beeld.', sizeSet: 'Grootte vastgezet.',
     hintPoint: 'Wijs met je wijsvinger naar een voorwerp en wacht', hintPinch: 'Knijp met beide handen, trek ze uit elkaar en laat los: een snaar in de lucht', hintScale: 'Kies rechts de kleur en links de grootte', hintString: 'Tik de snaren aan; wijs naar een voorwerp of snaar voor de schalen', percent: '{n}%',
     noRec: 'Deze browser kan geen video opnemen.', permit: 'Staan er anderen in de video, vraag dan eerst of je hem mag delen.', webm: 'Deze browser neemt op in WebM, en dat accepteren sommige sociale media niet. Met een actuele Safari of Chrome wordt het MP4.',
-    shareFail: 'Het deelscherm kon niet worden geopend, de video is gedownload. Je kunt hem in de app kiezen om te delen.', saved: 'Video gedownload.', savedOpen: 'Video gedownload. {name} is geopend in een nieuw tabblad. Kies daar de video uit de map Downloads.',
+    shareFail: 'Het deelscherm kon niet worden geopend, de video is gedownload. Je kunt hem in de app kiezen om te delen.', saved: 'Video gedownload. Je vindt hem in de map Downloads.', savedIos: 'Sta de download toe als de browser erom vraagt. De video komt in de map Downloads in de app Bestanden.', savePhotos: 'Bewaar in Foto’s', photosHint: 'Kies “Bewaar video” in het volgende scherm, dan komt de video in Foto’s.', savedApp: 'Video opgeslagen in de galerij.', shareHint: 'Tik op Delen. Daarna zie je WhatsApp, Instagram en de andere apps op je telefoon.', savedOpen: 'Video gedownload. {name} is geopend in een nieuw tabblad. Kies daar de video uit de map Downloads.',
     adBreak: 'Voorbeeld: hier komt de advertentie op volledig scherm tussen spelletjes', adGo: 'Verder',
     handShow: 'Laat je hand aan de camera zien', handWait: 'Laat je hand zien, het spel wacht', level: 'Level {n}', missed: 'Gemist', series: '{n} op rij!',
     record: 'Nieuw record!', over: 'Spel afgelopen', toStar: 'Nog {p} tot ster {n}', allStars: 'Alle drie de sterren zijn van jou', longest: 'Langste reeks: {n}',
@@ -93,6 +93,11 @@ export default {
       cashier: 'Tik op de munten om het bedrag op het bakje te leggen en geef het met de groene knop',
       treasure: 'Tik op het punt uit de aanwijzing: het eerste getal gaat naar links of rechts, het tweede omhoog of omlaag',
       tug: 'Tik eerder dan je tegenstander op de kaart met het antwoord',
+      prism: 'Tik op de spiegels om ze te draaien en breng het licht naar het kristal',
+      gears: 'Tik op de gaten om tandwielen te plaatsen en laat het gouden wiel met de pijl mee draaien',
+      atom: 'Tik op de ballen om deeltjes toe te voegen en bouw het atoom op de kaart',
+      acid: 'Tik op twee buisjes om ze te wisselen en sorteer van zuur naar basisch',
+      split: 'Bekijk het mengsel en tik op het gereedschap dat het scheidt',
       simon: 'Tik de kleuren in dezelfde volgorde aan',
       rps: 'Tik op steen, papier of schaar',
       beat: 'Tik op de ring als de bal er is',
@@ -122,7 +127,7 @@ export default {
     xrayParts: ['Duim', 'Wijsvinger', 'Middelvinger', 'Ringvinger', 'Pink', 'Pols', 'Handpalm'], xrayOnly: 'Laat alleen dit in het venster zien: {part}', xrayHa: 'Ha ha ha!', xrayNote: 'Dit is een tekening, geen echte röntgenfoto',
     xrayTasks: { el: 'Krijg een hele hand in het venster', kafa: 'Krijg een hoofd in het venster', gozler: 'Alleen de ogen in het venster, de mond erbuiten', disler: 'Alleen de tanden in het venster, de ogen erbuiten', agiz: 'Doe in het venster je mond wijd open', elkafa: 'Een hoofd en een hand in hetzelfde venster', kafalar: 'Twee hoofden in één venster', gulus: 'Allemaal de mond wijd open in een venster' },
     xrayFacts: ['Je hand heeft 27 botjes.', 'Je duim heeft 2 botjes, elke andere vinger heeft er 3.', 'Je pols heeft 8 kleine botjes.', 'Je handpalm heeft 5 lange botten.', 'Meer dan de helft van je botten zit in je handen en voeten.', 'Baby’s hebben meer botten dan volwassenen. Sommige groeien aan elkaar.', 'Je kleinste botje zit in je oor.'],
-    minutes: '{n} min', molecules: ['Waterstof', 'Zuurstof', 'Stikstof', 'Water', 'Koolstofdioxide', 'Ammoniak', 'Methaan', 'Waterstofperoxide', 'Ethyn (acetyleen)', 'Etheen', 'Ethaan', 'Ureum', 'Koolzuur', 'Azijnzuur', 'Propaan'], floats: 'Drijft', sinks: 'Zinkt', goal: 'Doelpunt!', hit: 'Geraakt!', jump: 'Spring', duck: 'Buk', goRight: 'Naar rechts', goLeft: 'Naar links', punch: 'Stoot', kick: 'Trap',
+    minutes: '{n} min', elements: ['Waterstof', 'Helium', 'Lithium', 'Beryllium', 'Boor', 'Koolstof', 'Stikstof', 'Zuurstof', 'Fluor', 'Neon', 'Natrium', 'Magnesium'], particles: ['proton', 'neutron', 'elektron'], liquids: ['Maagzuur', 'Citroensap', 'Azijn', 'Sinaasappelsap', 'Tomatensap', 'Koffie', 'Melk', 'Zuiver water', 'Zeewater', 'Zeepwater', 'Ammoniakwater', 'Kalkwater'], acidic: 'zuur', basic: 'basisch', stuff: ['IJzervijlsel', 'Zand', 'Kiezels', 'Zout', 'Water', 'Olie'], splitTools: ['Magneet', 'Zeef', 'Filterpapier', 'Verwarmen', 'Scheitrechter', 'Water erbij'], molecules: ['Waterstof', 'Zuurstof', 'Stikstof', 'Water', 'Koolstofdioxide', 'Ammoniak', 'Methaan', 'Waterstofperoxide', 'Ethyn (acetyleen)', 'Etheen', 'Ethaan', 'Ureum', 'Koolzuur', 'Azijnzuur', 'Propaan'], floats: 'Drijft', sinks: 'Zinkt', goal: 'Doelpunt!', hit: 'Geraakt!', jump: 'Spring', duck: 'Buk', goRight: 'Naar rechts', goLeft: 'Naar links', punch: 'Stoot', kick: 'Trap',
     bins: { paper: 'Papier', plastic: 'Plastic', metal: 'Metaal', pack: 'Verpakking', mix: 'Papier en verpakking', glass: 'Glas', bio: 'Etensresten', rest: 'Restafval' },
     pullCorner: 'Pak de rode hoek en trek tot de oppervlakte klopt', withAdult: 'Speel samen met een volwassene', makeArea: 'Maak een oppervlakte van {n} vierkantjes', area: 'Oppervlakte {n}', edge: 'Omtrek {n}', sameEdge: 'Zelfde omtrek, andere oppervlakte!',
     modes: 'Hoe wil je spelen?', version: 'Versie: {name}', film: 'Spelen en filmen', filmEnd: 'Video stoppen en delen', bothHands: 'Laat beide handen zien en pak het instrument', otherHand: 'Laat ook je andere hand zien', tuneDone: 'Bravo, speel het gerust nog eens', perfect: 'Perfect', good: 'Goed',
@@ -130,6 +135,11 @@ export default {
     compass: ['N', 'O', 'Z', 'W'],
     alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
     versions: {
+      split: { kolay: 'Eén stap: vanaf 9', zor: 'Meer stappen: vanaf 11', usta: 'Expert: vanaf 13' },
+      acid: { kolay: 'Kijk naar de kleur: vanaf 10', zor: 'Ken de vloeistof: vanaf 12', usta: 'H⁺-concentratie: vanaf 14' },
+      atom: { kolay: 'Getallen zichtbaar: vanaf 11', zor: 'Lees de kaart: vanaf 13', iyon: 'Ionen: vanaf 14' },
+      gears: { kolay: 'Eén wiel: vanaf 7', zor: 'Twee wielen: vanaf 10', iki: 'Samen: 2 spelers' },
+      prism: { kolay: 'Eén licht: vanaf 7', zor: 'Gesplitst licht: vanaf 10', iki: 'Twee lichten: samen' },
       tug: { kolay: 'Makkelijke tafels: vanaf 7', zor: 'Moeilijke tafels: vanaf 9', iki: 'Met z’n tweeën' },
       treasure: { kolay: 'Zandeiland: vanaf 8', zor: 'Vier kwadranten: vanaf 11', iki: 'Met z’n tweeën: verborgen schat' },
       cashier: { kolay: 'Gepast betalen: vanaf 6', zor: 'Wisselgeld: vanaf 8', iki: 'Met z’n tweeën' },
@@ -525,6 +535,36 @@ export default {
       steps: ['Kies de versie: makkelijke tafels, moeilijke tafels of met z’n tweeën.', 'Kijk naar de keersom bovenaan en reken het antwoord uit.', 'Houd je vinger even boven de goede kaart. Zonder camera is tikken genoeg.', 'Er zijn drie rondes. Met z’n tweeën zijn de kaarten links van de een en die rechts van de ander.'],
       tips: ['Na een verkeerde kaart moet je even wachten, dus haast je niet.', 'Een som die je niet wist, komt iets later terug.', 'De robot vergist zich ook weleens, dan staat er een vraagteken boven hem.', 'Met z’n tweeën kan het ook op het toetsenbord: links 1, 2, 3 en rechts 4, 5, 6.'],
     },
+    prism: {
+      name: 'Licht en spiegels', how: 'Draai de spiegels en breng het licht naar het kristal',
+      about: 'In de donkere grot schijnt een lamp. Licht gaat rechtdoor en buigt af als het een spiegel raakt. Draai je de spiegels goed, dan bereikt het licht het kristal en gaat dat stralen. Hoe minder je draait, hoe meer sterren je houdt.',
+      steps: ['Kies de versie: één licht, gesplitst licht of twee lichten die jullie samen sturen.', 'Volg het licht van de lamp met je ogen: welke spiegel raakt het en waar gaat het daarna heen?', 'Houd je vinger even boven een spiegel, dan draait hij. Zonder camera is tikken genoeg.', 'Stralen alle kristallen, dan is de kaart klaar. Er zijn acht kaarten.'],
+      tips: ['Een rots houdt het licht tegen, dus je moet eromheen.', 'De roze glazen spiegel splitst het licht: een deel gaat rechtdoor en een deel buigt af.', 'Bij twee lichten wil elk kristal zijn eigen kleur. De een volgt geel, de ander blauw.', 'Kom je er niet uit, wacht dan even: een spiegel die je moet draaien, gaat stralen.'],
+    },
+    gears: {
+      name: 'Tandwielmachine', how: 'Plaats de tandwielen zodat het gouden wiel goed draait',
+      about: 'De oranje motor draait, maar het gouden wiel wacht nog. Zet er tandwielen tussen om de beweging door te geven. Twee tandwielen die elkaar raken, draaien tegengesteld, dus het aantal telt. Draait het gouden wiel zoals de pijl wijst, dan werkt de machine.',
+      steps: ['Kies de versie: één wiel, twee wielen of een machine die jullie samen bouwen.', 'Kijk naar de oranje motor en naar de pijl op het gouden wiel.', 'Houd je vinger even boven een leeg gat om een tandwiel te plaatsen. Boven een tandwiel haal je het weer weg. Zonder camera is tikken genoeg.', 'Wordt het gouden wiel groen, dan is de machine klaar. Er zijn acht machines.'],
+      tips: ['Is het gouden wiel rood, dan draait het de verkeerde kant op. Maak de weg één tandwiel langer.', 'Raken drie tandwielen elkaar allemaal, dan loopt de machine vast. Haal er één weg.', 'Hoe minder tandwielen je gebruikt, hoe meer sterren je houdt.', 'Kom je er niet uit, wacht dan even: de juiste plek gaat stralen.'],
+    },
+    atom: {
+      name: 'Bouw een atoom', how: 'Voeg protonen, neutronen en elektronen toe en bouw het atoom',
+      about: 'Alles bestaat uit atomen. Voeg protonen, neutronen en elektronen toe om het atoom op de kaart te bouwen. Protonen en neutronen gaan naar de kern, elektronen komen in de schillen eromheen. Verandert het aantal protonen, dan verandert ook het element.',
+      steps: ['Kies de versie: makkelijk met zichtbare getallen, met een kaart om te lezen of ionen.', 'Kijk naar de kaart: het getal rechtsboven is het aantal protonen, het getal linksboven telt protonen en neutronen samen.', 'Houd je vinger boven een bal en er komen steeds deeltjes bij. De min haalt er één weg. Zonder camera is tikken genoeg.', 'Kloppen alle drie de getallen, dan is het atoom klaar. Er zijn zes atomen.'],
+      tips: ['Voor de neutronen trek je het rechter getal van het linker af.', 'Een atoom zonder lading heeft evenveel elektronen als protonen.', 'Bij een ion betekent een plus dat er elektronen missen en een min dat er extra zijn.', 'In de eerste schil passen twee elektronen, in de tweede acht. Haal niets weg en je houdt drie sterren.'],
+    },
+    acid: {
+      name: 'pH-kleuren', how: 'Sorteer de vloeistoffen van zuur naar basisch',
+      about: 'Citroen smaakt zuur omdat het een zuur is. Zeepwater voelt glad omdat het basisch is. De indicator in de buisjes wordt rood in zuur, groen in zuiver water en paars in een base. Sorteer de buisjes van het zuurst naar het meest basisch.',
+      steps: ['Kies de versie: kijk naar de kleur, herken de vloeistof aan de naam of lees de H⁺-concentratie.', 'Houd je vinger even boven een buisje om het te kiezen. Houd hem daarna boven een tweede en ze wisselen van plaats. Zonder camera is tikken genoeg.', 'De zuurste vloeistof staat vooraan, de meest basische achteraan. De kleurenschaal laat de volgorde zien.', 'Klopt de volgorde, dan verschijnen de pH-waarden. Er zijn acht rekken.'],
+      tips: ['Rood en oranje zijn zuur, groen is neutraal, blauw en paars zijn basisch.', 'Helpen de namen niet, gebruik dan de paarse druppel: de kleuren verschijnen, maar je verliest een ster.', 'Bij de concentratie is 10⁻² groter dan 10⁻⁵, dus zuurder.', 'Dit is maar een spel. Proef, ruik of meng nooit echte schoonmaakmiddelen.'],
+    },
+    split: {
+      name: 'Scheid het mengsel', how: 'Kies het juiste gereedschap en scheid het mengsel',
+      about: 'Zand en ijzervijlsel zitten door elkaar en het zout is in het water verdwenen. Haal alles weer uit elkaar met een magneet, een zeef, filterpapier en warmte. Elke stof heeft een eigenschap: ijzer wordt aangetrokken door een magneet, kiezels passen niet door een zeef en zout lost op in water. Vind de juiste eigenschap en het mengsel is opgelost.',
+      steps: ['Kies de versie: mengsels met één stap, met meer stappen of expert.', 'Kijk naar de lijst: welke stoffen zitten in het bekerglas?', 'Houd je vinger even boven een gereedschap en het gaat aan het werk. Zonder camera is tikken genoeg.', 'Zit elke stof in zijn eigen pot, dan is het klaar. Er zijn acht mengsels.'],
+      tips: ['Filterpapier houdt zand tegen, maar geen zout dat in water is opgelost. Laat voor het zout het water verdampen.', 'Olie drijft op water en de scheitrechter haalt ze uit elkaar.', 'Doe eerst water bij droog zand en zout om ze te scheiden.', 'Dit is maar een spel. Doe proefjes met warmte alleen samen met een volwassene.'],
+    },
     simon: {
       name: 'Kleuren onthouden', how: 'Herhaal de kleuren in dezelfde volgorde',
       about: 'Vier kleuren lichten na elkaar op en jij herhaalt de volgorde met je handen. Elke ronde komt er een kleur bij.',
@@ -555,7 +595,7 @@ export default {
 <h2>Als de camera niet opent</h2>
 <ul><li><strong>Als je geen toestemming gaf:</strong> tik op het slotje of het instellingenpictogram in de adresbalk, sta de camera toe en laad de pagina opnieuw.</li><li><strong>Als je de link in een andere app hebt geopend:</strong> de browser in sociale-media-apps kan de camera vaak niet openen. Kopieer de link en open hem in Safari of Chrome.</li><li><strong>Als een ander programma de camera gebruikt:</strong> sluit de app voor videobellen.</li></ul>
 <h2>Een video opnemen</h2>
-<p>Druk tijdens het spel op de rode knop. Bij de eerste opname wordt toestemming voor de microfoon gevraagd. Geef je die niet, dan heeft de video alleen het geluid van het spel. De video blijft op je apparaat tot je hem deelt. Bij muziekspelletjes blijft de microfoon uit.</p>
+<p>Druk tijdens het spel op de rode knop. Bij de eerste opname wordt toestemming voor de microfoon gevraagd. Geef je die niet, dan heeft de video alleen het geluid van het spel. De video blijft op je apparaat tot je hem deelt. Bij muziekspelletjes blijft de microfoon uit. Op iPhone en iPad blijft de microfoon altijd uit en heeft de video het geluid van het spel, omdat het apparaat het spelgeluid anders zachter zet.</p>
 <h2>De video delen op sociale media</h2>
 <ul><li><strong>Op je telefoon:</strong> druk op Delen en kies een app die je hebt, zoals Instagram, TikTok of WhatsApp.</li><li><strong>Op de computer:</strong> druk op de naam van de site. De video wordt gedownload en de site opent in een nieuw tabblad. Kies de gedownloade video om hem te uploaden.</li></ul>
 <h2>Voor kinderen</h2>
@@ -592,6 +632,7 @@ export default {
 <h2>Spelteller</h2>
 <p>We tellen gespeelde spelletjes om te zien welke populair zijn. Speel je een spel minstens 5 seconden, dan stuurt de site naar onze server de naam van het spel, het aantal rondes en seconden, of je met de camera of met aanraken speelde en of het op de tv-pagina was. Aan het browsertype dat je browser bij elk verzoek vanzelf meestuurt, ziet de server of het een telefoon, tablet, computer of tv is. We bewaren alleen totalen per dag, bij Cloudflare. Je IP-adres, je browsertype of een nummer dat jou identificeert slaan we niet op, en we gebruiken hiervoor geen cookies. De rechtsgrond is ons gerechtvaardigd belang om de site te verbeteren (art. 6 lid 1 onder f AVG). Stuurt je browser het signaal ‘Global Privacy Control’ of ‘Do Not Track’, dan wordt je spel niet geteld.</p>
 <p>Kom je via een video, een advertentie of een artikel over ons, dan kan aan het eind van het adres de naam van die link staan, bijvoorbeeld <code>?k=tiktok</code>. Dan tellen we ook, als totaal per dag, hoe vaak iemand via die link kwam, hoe vaak er een spel werd gestart en hoeveel er werd gespeeld. Terwijl je de site bekijkt, staat die naam alleen in het adres en wordt er niets op je apparaat opgeslagen. Dezelfde regels als hierboven gelden.</p>
+<p>We tellen ook hoe vaak pagina’s worden geopend: bij het openen meldt de site onze server alleen dat er een pagina is geopend, niet welke. Ook hiervan bewaren we alleen het totaal per dag. Totalen per dag en de meest gespeelde spelletjes kunnen we openbaar tonen; ze maken niemand herkenbaar. Dezelfde regels als hierboven gelden.</p>
 <h2>Advertenties</h2>
 {ads}
 <h2>Kinderen</h2>

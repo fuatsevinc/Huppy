@@ -40,12 +40,12 @@ export default {
     share: 'Teilen', save: 'Video speichern', back: 'Zurück zum Spiel', social: 'In sozialen Medien teilen', upload: 'Hier hochladen:',
     camAsk: 'Kamera-Erlaubnis wird abgefragt…', camNone: 'Auf diesem Gerät wurde keine Kamera gefunden. Probier es mit einem Handy, Tablet oder Computer mit Kamera.', camBusy: 'Eine andere App benutzt gerade die Kamera. Schließ sie und versuch es noch einmal.',
     camFail: 'Die Kamera konnte nicht geöffnet werden. Erlaube sie in der Adressleiste deines Browsers. Wenn du den Link in einer App geöffnet hast, öffne ihn in Safari oder Chrome.',
-    camLost: 'Die Kamera ist aus', camLostNote: 'Vielleicht nutzt eine andere App die Kamera oder das Kabel ist lose. Deine Punkte bleiben erhalten.', camAgain: 'Kamera wieder einschalten', netLost: 'Das Spiel konnte nicht geladen werden', netLostNote: 'Prüfe deine Internetverbindung und versuche es noch einmal.', retry: 'Noch einmal versuchen', adult: 'Für Erwachsene: teilen', adultAsk: 'Teilen muss ein Erwachsener freigeben. Wie viel ist {a} × {b}?', adultOk: 'OK', adultNo: 'Das stimmt nicht. Bitte einen Erwachsenen um Hilfe.',
+    camLost: 'Die Kamera ist aus', camLostNote: 'Vielleicht nutzt eine andere App die Kamera oder das Kabel ist lose. Deine Punkte bleiben erhalten.', camAgain: 'Kamera wieder einschalten', netLost: 'Das Spiel konnte nicht geladen werden', netLostNote: 'Prüfe deine Internetverbindung und versuche es noch einmal.', retry: 'Noch einmal versuchen', adult: 'Für Erwachsene: teilen', adultAsk: 'Das muss ein Erwachsener freigeben. Gib das Ergebnis der Malaufgabe ein.', adultOk: 'OK', adultNo: '{n} stimmt nicht. Rechne {a} mal {b} und gib das Ergebnis ein.', gateBack: 'Zurück zum Video',
     trackFirst: 'Bewegungserkennung wird geladen (nur beim ersten Mal)…', preparing: 'Gleich geht’s los…', trackFail: 'Die Bewegungserkennung konnte nicht geladen werden. Prüf deine Verbindung und versuch es noch einmal.', trackWait: 'Bewegungserkennung wird geladen…',
     objFail: 'Die Objekterkennung konnte nicht geladen werden. Saiten kannst du trotzdem ziehen.', paintFail: 'Gegenstände anmalen geht auf diesem Gerät nicht, Saiten ziehen schon.', objWait: 'Die Objekterkennung lädt noch, versuch es gleich noch einmal.', objMiss: 'Ich konnte den Gegenstand nicht erkennen. Halt ihn näher und zeig auf die Mitte.', objGone: 'Der Gegenstand ist nicht mehr im Bild.', sizeSet: 'Größe festgelegt.',
     hintPoint: 'Zeig mit dem Zeigefinger auf einen Gegenstand und warte', hintPinch: 'Mit beiden Händen greifen, auseinanderziehen, loslassen: eine Saite in der Luft', hintScale: 'Rechts wählst du die Farbe, links die Größe', hintString: 'Tipp die Saiten an; für die Skalen auf Gegenstand oder Saite zeigen', percent: '{n} %',
     noRec: 'Dieser Browser kann keine Videos aufnehmen.', permit: 'Sind andere im Video, frag sie, bevor du es teilst.', webm: 'Dieser Browser nimmt WebM-Videos auf, die manche sozialen Netzwerke nicht annehmen. Mit aktuellem Safari oder Chrome wird es MP4.',
-    shareFail: 'Das Teilen-Menü ließ sich nicht öffnen, das Video wurde gespeichert. Du kannst es in der App auswählen und teilen.', saved: 'Video gespeichert.', savedOpen: 'Video gespeichert. {name} ist in einem neuen Tab offen. Wähl dort das Video aus dem Ordner Downloads.',
+    shareFail: 'Das Teilen-Menü ließ sich nicht öffnen, das Video wurde gespeichert. Du kannst es in der App auswählen und teilen.', saved: 'Video gespeichert. Du findest es im Ordner Downloads.', savedIos: 'Wenn der Browser fragt, erlaube den Download. Das Video liegt dann in der App „Dateien“ im Ordner Downloads.', savePhotos: 'In Fotos sichern', photosHint: 'Wähle im nächsten Menü „Video sichern“, dann liegt das Video in „Fotos“.', savedApp: 'Video in der Galerie gespeichert.', shareHint: 'Tippe auf „Teilen“. Dann erscheinen WhatsApp, Instagram und die anderen Apps auf deinem Handy.', savedOpen: 'Video gespeichert. {name} ist in einem neuen Tab offen. Wähl dort das Video aus dem Ordner Downloads.',
     adBreak: 'Beispiel: Hier erscheint die ganzseitige Werbung zwischen den Spielen', adGo: 'Weiter',
     handShow: 'Zeig der Kamera deine Hand', handWait: 'Zeig deine Hand, das Spiel wartet', level: 'Level {n}', missed: 'Verpasst', series: '{n} in Folge!',
     record: 'Neuer Rekord!', over: 'Spiel vorbei', toStar: 'Noch {p} bis Stern {n}', allStars: 'Alle drei Sterne gehören dir', longest: 'Längste Serie: {n}',
@@ -93,6 +93,11 @@ export default {
       cashier: 'Tippe auf die Münzen, leg den Betrag auf das Tablett und gib ihn mit dem grünen Knopf weiter',
       treasure: 'Tippe auf den Punkt aus dem Hinweis: Die erste Zahl geht nach links oder rechts, die zweite nach oben oder unten',
       tug: 'Tippe vor deinem Gegner auf die Karte mit dem Ergebnis',
+      prism: 'Tippe auf die Spiegel, dreh sie und lenk das Licht zum Kristall',
+      gears: 'Tippe auf die Löcher, setz Zahnräder ein und dreh das goldene Rad in Pfeilrichtung',
+      atom: 'Tippe auf die Kugeln, füge Teilchen hinzu und bau das Atom auf der Karte',
+      acid: 'Tippe nacheinander auf zwei Röhrchen, sie tauschen die Plätze: von sauer nach basisch',
+      split: 'Schau dir das Gemisch an und tippe auf das passende Werkzeug',
       simon: 'Tippe die Farben in derselben Reihenfolge an',
       rps: 'Tippe auf Stein, Papier oder Schere',
       beat: 'Tippe auf den Ring, wenn die Kugel ankommt',
@@ -122,7 +127,7 @@ export default {
     xrayParts: ['Daumen', 'Zeigefinger', 'Mittelfinger', 'Ringfinger', 'Kleiner Finger', 'Handgelenk', 'Handfläche'], xrayOnly: 'Nur das soll im Fenster sein: {part}', xrayHa: 'Ha ha ha!', xrayNote: 'Das ist eine Zeichnung, kein echtes Röntgenbild',
     xrayTasks: { el: 'Bring eine ganze Hand ins Fenster', kafa: 'Bring einen Kopf ins Fenster', gozler: 'Nur die Augen ins Fenster, der Mund bleibt draußen', disler: 'Nur die Zähne ins Fenster, die Augen bleiben draußen', agiz: 'Mach im Fenster den Mund ganz weit auf', elkafa: 'Ein Kopf und eine Hand in dasselbe Fenster', kafalar: 'Zwei Köpfe in ein Fenster', gulus: 'Alle machen im Fenster den Mund weit auf' },
     xrayFacts: ['Deine Hand hat 27 Knochen.', 'Dein Daumen hat 2 Knochen, jeder andere Finger hat 3.', 'In deinem Handgelenk sind 8 kleine Knochen.', 'In deiner Handfläche sind 5 lange Knochen.', 'Mehr als die Hälfte deiner Knochen sind in Händen und Füßen.', 'Babys haben mehr Knochen als Erwachsene. Beim Wachsen verbinden sich manche.', 'Dein kleinster Knochen ist im Ohr.'],
-    minutes: '{n} Min.', molecules: ['Wasserstoff', 'Sauerstoff', 'Stickstoff', 'Wasser', 'Kohlenstoffdioxid', 'Ammoniak', 'Methan', 'Wasserstoffperoxid', 'Ethin (Acetylen)', 'Ethen', 'Ethan', 'Harnstoff', 'Kohlensäure', 'Essigsäure', 'Propan'], floats: 'Schwimmt', sinks: 'Sinkt', goal: 'Tor!', hit: 'Getroffen!', jump: 'Spring', duck: 'Duck dich', goRight: 'Nach rechts', goLeft: 'Nach links', punch: 'Schlag', kick: 'Tritt',
+    minutes: '{n} Min.', elements: ['Wasserstoff', 'Helium', 'Lithium', 'Beryllium', 'Bor', 'Kohlenstoff', 'Stickstoff', 'Sauerstoff', 'Fluor', 'Neon', 'Natrium', 'Magnesium'], particles: ['Proton', 'Neutron', 'Elektron'], liquids: ['Magensäure', 'Zitronensaft', 'Essig', 'Orangensaft', 'Tomatensaft', 'Kaffee', 'Milch', 'Reines Wasser', 'Meerwasser', 'Seifenwasser', 'Ammoniakwasser', 'Kalkwasser'], acidic: 'sauer', basic: 'basisch', stuff: ['Eisenspäne', 'Sand', 'Kies', 'Salz', 'Wasser', 'Öl'], splitTools: ['Magnet', 'Sieb', 'Filterpapier', 'Erhitzen', 'Scheidetrichter', 'Wasser dazu'], molecules: ['Wasserstoff', 'Sauerstoff', 'Stickstoff', 'Wasser', 'Kohlenstoffdioxid', 'Ammoniak', 'Methan', 'Wasserstoffperoxid', 'Ethin (Acetylen)', 'Ethen', 'Ethan', 'Harnstoff', 'Kohlensäure', 'Essigsäure', 'Propan'], floats: 'Schwimmt', sinks: 'Sinkt', goal: 'Tor!', hit: 'Getroffen!', jump: 'Spring', duck: 'Duck dich', goRight: 'Nach rechts', goLeft: 'Nach links', punch: 'Schlag', kick: 'Tritt',
     bins: { paper: 'Papier', plastic: 'Plastik', metal: 'Metall', pack: 'Verpackung', mix: 'Papier und Verpackung', glass: 'Glas', bio: 'Bio', rest: 'Restmüll' },
     pullCorner: 'Greif die rote Ecke und zieh, bis die Fläche stimmt', withAdult: 'Spiel mit einem Erwachsenen', makeArea: 'Mach die Fläche {n} Quadrate groß', area: 'Fläche {n}', edge: 'Umfang {n}', sameEdge: 'Gleicher Umfang, andere Fläche!',
     modes: 'Wie spielen wir?', version: 'Version: {name}', film: 'Spielen und filmen', filmEnd: 'Video beenden und teilen', bothHands: 'Zeig beide Hände und nimm das Instrument', otherHand: 'Zeig auch die andere Hand', tuneDone: 'Bravo, gern noch mal von vorn', perfect: 'Perfekt', good: 'Gut',
@@ -130,6 +135,11 @@ export default {
     compass: ['N', 'O', 'S', 'W'],
     alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZÄÖÜ',
     versions: {
+      split: { kolay: 'Ein Schritt: ab 9 Jahren', zor: 'Mehrere Schritte: ab 11 Jahren', usta: 'Profi: ab 13 Jahren' },
+      acid: { kolay: 'Farben ansehen: ab 10 Jahren', zor: 'Stoffe kennen: ab 12 Jahren', usta: 'H⁺-Konzentration: ab 14' },
+      atom: { kolay: 'Zahlen sichtbar: ab 11 Jahren', zor: 'Karte lesen: ab 13 Jahren', iyon: 'Ionen: ab 14 Jahren' },
+      gears: { kolay: 'Ein Rad: ab 7 Jahren', zor: 'Zwei Räder: ab 10 Jahren', iki: 'Gemeinsam: 2 Spieler' },
+      prism: { kolay: 'Ein Licht: ab 7 Jahren', zor: 'Geteiltes Licht: ab 10 Jahren', iki: 'Zwei Lichter: gemeinsam' },
       tug: { kolay: 'Leichte Reihen: ab 7 Jahren', zor: 'Schwere Reihen: ab 9 Jahren', iki: 'Zu zweit' },
       treasure: { kolay: 'Sandinsel: ab 8 Jahren', zor: 'Vier Quadranten: ab 11 Jahren', iki: 'Zu zweit: versteckter Schatz' },
       cashier: { kolay: 'Passend zahlen: ab 6 Jahren', zor: 'Wechselgeld: ab 8 Jahren', iki: 'Zu zweit' },
@@ -525,6 +535,36 @@ export default {
       steps: ['Wähle die Variante: leichte Reihen, schwere Reihen oder zu zweit.', 'Schau dir die Malaufgabe oben an und rechne das Ergebnis aus.', 'Halte den Finger kurz über die richtige Karte. Ohne Kamera genügt ein Tippen.', 'Gespielt werden drei Runden. Zu zweit gehören die linken Karten dem einen, die rechten dem anderen.'],
       tips: ['Nach einer falschen Karte musst du kurz warten, also nicht hetzen.', 'Eine Aufgabe, die du nicht wusstest, kommt etwas später noch einmal.', 'Auch der Roboter irrt sich manchmal, dann erscheint über ihm ein Fragezeichen.', 'Zu zweit geht es auch mit der Tastatur: links 1, 2, 3 und rechts 4, 5, 6.'],
     },
+    prism: {
+      name: 'Licht und Spiegel', how: 'Dreh die Spiegel und bring das Licht zum Kristall',
+      about: 'In der dunklen Höhle leuchtet eine Lampe. Licht läuft geradeaus und biegt ab, wenn es auf einen Spiegel trifft. Drehst du die Spiegel richtig, erreicht es den Kristall und lässt ihn leuchten. Je seltener du drehst, desto mehr Sterne behältst du.',
+      steps: ['Wähle die Variante: ein Licht, geteiltes Licht oder zwei Lichter, die ihr gemeinsam lenkt.', 'Verfolge das Licht der Lampe mit den Augen: Auf welchen Spiegel trifft es und wohin geht es von dort?', 'Halte den Finger kurz über einen Spiegel, dann dreht er sich. Ohne Kamera genügt ein Tippen.', 'Leuchten alle Kristalle, ist die Karte geschafft. Es gibt acht Karten.'],
+      tips: ['Ein Felsen hält das Licht auf, du musst es darum herumlenken.', 'Der rosa Glasspiegel teilt das Licht: Ein Teil läuft geradeaus weiter, ein Teil biegt ab.', 'Bei zwei Lichtern will jeder Kristall seine eigene Farbe. Einer verfolgt Gelb, der andere Blau.', 'Kommst du nicht weiter, warte kurz: Ein Spiegel, den du drehen musst, beginnt zu leuchten.'],
+    },
+    gears: {
+      name: 'Zahnrad-Maschine', how: 'Setz die Zahnräder so, dass sich das goldene Rad richtig dreht',
+      about: 'Der orange Motor dreht sich, aber das goldene Rad wartet noch. Setz Zahnräder dazwischen, damit die Drehung dort ankommt. Zwei Zahnräder, die sich berühren, drehen sich entgegengesetzt, deshalb kommt es auf die Anzahl an. Dreht sich das goldene Rad in Pfeilrichtung, läuft die Maschine.',
+      steps: ['Wähle die Variante: ein Rad, zwei Räder oder eine Maschine, die ihr gemeinsam baut.', 'Schau dir den orangen Motor und den Pfeil auf dem goldenen Rad an.', 'Halte den Finger kurz über ein leeres Loch, dann sitzt dort ein Zahnrad. Über einem Zahnrad nimmst du es wieder heraus. Ohne Kamera genügt ein Tippen.', 'Wird das goldene Rad grün, ist die Maschine fertig. Es gibt acht Maschinen.'],
+      tips: ['Ist das goldene Rad rot, dreht es sich falsch herum. Mach den Weg um ein Zahnrad länger.', 'Berühren sich drei Zahnräder gegenseitig, klemmt die Maschine. Nimm eines heraus.', 'Je weniger Zahnräder du brauchst, desto mehr Sterne behältst du.', 'Kommst du nicht weiter, warte kurz: Die richtige Stelle beginnt zu leuchten.'],
+    },
+    atom: {
+      name: 'Atom bauen', how: 'Füge Protonen, Neutronen und Elektronen hinzu und bau das Atom',
+      about: 'Alles besteht aus Atomen. Füge Protonen, Neutronen und Elektronen hinzu, um das Atom auf der Karte zu bauen. Protonen und Neutronen kommen in den Kern, die Elektronen ordnen sich in den Schalen darum an. Ändert sich die Zahl der Protonen, ändert sich auch das Element.',
+      steps: ['Wähle die Variante: leicht mit sichtbaren Zahlen, mit Karte zum Ablesen oder Ionen.', 'Schau auf die Karte: Die Zahl rechts oben ist die Zahl der Protonen, die Zahl links oben zählt Protonen und Neutronen zusammen.', 'Halte den Finger über eine Kugel, dann kommen nach und nach Teilchen dazu. Das Minus nimmt eins zurück. Ohne Kamera genügt ein Tippen.', 'Stimmen alle drei Zahlen, ist das Atom fertig. Es gibt sechs Atome.'],
+      tips: ['Für die Neutronen ziehst du die rechte Zahl von der linken ab.', 'Ein Atom ohne Ladung hat genauso viele Elektronen wie Protonen.', 'Beim Ion bedeutet ein Plus fehlende Elektronen und ein Minus zusätzliche.', 'In die erste Schale passen zwei Elektronen, in die zweite acht. Ohne Zurücknehmen behältst du drei Sterne.'],
+    },
+    acid: {
+      name: 'pH-Farben', how: 'Sortiere die Flüssigkeiten von sauer nach basisch',
+      about: 'Zitrone schmeckt sauer, weil sie eine Säure enthält. Seifenwasser ist glitschig, weil es basisch ist. Der Indikator in den Röhrchen wird in Säure rot, in reinem Wasser grün und in einer Base violett. Sortiere die Röhrchen von ganz sauer bis ganz basisch.',
+      steps: ['Wähle die Variante: Farben ansehen, Stoffe am Namen erkennen oder die H⁺-Konzentration lesen.', 'Halte den Finger kurz über ein Röhrchen, dann ist es ausgewählt. Halte ihn danach über ein zweites, und sie tauschen die Plätze. Ohne Kamera genügt ein Tippen.', 'Die sauerste Flüssigkeit steht am Anfang, die basischste am Ende. Die Farbskala zeigt die Reihenfolge.', 'Stimmt die Reihenfolge, erscheinen die pH-Werte. Es gibt acht Regale.'],
+      tips: ['Rot und Orange sind sauer, Grün ist neutral, Blau und Violett sind basisch.', 'Helfen dir die Namen nicht, nimm den violetten Tropfen: Die Farben erscheinen, aber ein Stern geht weg.', 'Bei der Konzentration ist 10⁻² größer als 10⁻⁵, also saurer.', 'Das ist nur ein Spiel. Echte Putzmittel niemals probieren, daran riechen oder mischen.'],
+    },
+    split: {
+      name: 'Gemische trennen', how: 'Wähle das richtige Werkzeug und trenne das Gemisch',
+      about: 'Sand und Eisenspäne sind vermischt, und das Salz ist im Wasser verschwunden. Mit Magnet, Sieb, Filterpapier und Hitze trennst du alles wieder. Jeder Stoff hat seine Eigenschaft: Eisen wird vom Magneten angezogen, Kies passt nicht durch das Sieb, Salz löst sich in Wasser. Findest du die richtige Eigenschaft, ist das Gemisch getrennt.',
+      steps: ['Wähle die Variante: Gemische mit einem Schritt, mit mehreren Schritten oder Profi.', 'Schau auf die Liste: Welche Stoffe sind im Becher?', 'Halte den Finger kurz über ein Werkzeug, dann legt es los. Ohne Kamera genügt ein Tippen.', 'Ist jeder Stoff in seinem Glas, hast du es geschafft. Es gibt acht Gemische.'],
+      tips: ['Filterpapier hält Sand zurück, aber kein in Wasser gelöstes Salz. Lass für das Salz das Wasser verdampfen.', 'Öl schwimmt auf Wasser, der Scheidetrichter trennt die beiden.', 'Um trockenen Sand und Salz zu trennen, gib zuerst Wasser dazu.', 'Das ist nur ein Spiel. Versuche mit Hitze machst du nur zusammen mit Erwachsenen.'],
+    },
     simon: {
       name: 'Farben merken', how: 'Wiederhol die Farben in der gleichen Reihenfolge',
       about: 'Vier Farben leuchten nacheinander auf und du wiederholst die Reihenfolge mit den Händen. Jede Runde kommt eine Farbe dazu.',
@@ -555,7 +595,7 @@ export default {
 <h2>Wenn die Kamera nicht aufgeht</h2>
 <ul><li><strong>Wenn du sie nicht erlaubt hast:</strong> Tipp auf das Schloss- oder Einstellungssymbol in der Adressleiste, erlaube die Kamera und lade die Seite neu.</li><li><strong>Wenn du den Link in einer anderen App geöffnet hast:</strong> Die Browser in Social-Media-Apps können die Kamera oft nicht öffnen. Kopier den Link und öffne ihn in Safari oder Chrome.</li><li><strong>Wenn ein anderes Programm die Kamera benutzt:</strong> Schließ die App für Videoanrufe.</li></ul>
 <h2>Video aufnehmen</h2>
-<p>Drück im Spiel auf den roten Knopf. Bei der ersten Aufnahme wirst du nach dem Mikrofon gefragt. Erlaubst du es nicht, hat das Video nur den Ton des Spiels. Das Video bleibt auf deinem Gerät, bis du es teilst. In Musikspielen bleibt das Mikrofon aus.</p>
+<p>Drück im Spiel auf den roten Knopf. Bei der ersten Aufnahme wirst du nach dem Mikrofon gefragt. Erlaubst du es nicht, hat das Video nur den Ton des Spiels. Das Video bleibt auf deinem Gerät, bis du es teilst. In Musikspielen bleibt das Mikrofon aus. Auf iPhone und iPad bleibt das Mikrofon immer aus und das Video hat den Ton des Spiels, denn sonst würde das Gerät den Spielton leiser stellen.</p>
 <h2>Video in sozialen Medien teilen</h2>
 <ul><li><strong>Am Handy:</strong> Drück auf Teilen und wähl eine installierte App wie Instagram, TikTok oder WhatsApp.</li><li><strong>Am Computer:</strong> Drück auf den Namen der Seite. Das Video wird gespeichert und die Seite öffnet sich in einem neuen Tab. Wähl dort das gespeicherte Video zum Hochladen aus.</li></ul>
 <h2>Für Kinder</h2>
@@ -592,6 +632,7 @@ export default {
 <h2>Spielzähler</h2>
 <p>Wir zählen gespielte Spiele, um zu sehen, welche beliebt sind. Spielst du ein Spiel mindestens 5 Sekunden, sendet die Seite an unseren Server den Namen des Spiels, die Zahl der Runden und Sekunden, ob mit Kamera oder durch Berühren und ob auf der Fernsehseite gespielt wurde. Der Server erkennt am Browsertyp, den dein Browser bei jeder Anfrage von selbst mitsendet, ob es ein Handy, Tablet, Computer oder Fernseher ist. Gespeichert werden nur Tagessummen, sie liegen bei Cloudflare. IP-Adresse, Browsertyp oder eine Kennung, die dich identifiziert, speichern wir nicht, und wir verwenden dafür keine Cookies. Rechtsgrundlage ist unser berechtigtes Interesse, die Seite zu verbessern (Art. 6 Abs. 1 lit. f DSGVO). Sendet dein Browser das Signal „Global Privacy Control“ oder „Do Not Track“, wird dein Spiel nicht gezählt.</p>
 <p>Kommst du über ein Video, eine Anzeige oder einen Hinweis auf unsere Seite, kann am Ende der Adresse der Name dieses Links stehen, zum Beispiel <code>?k=tiktok</code>. Dann zählen wir auch als Tagessumme, wie oft jemand über diesen Link kam, wie oft danach ein Spiel begonnen wurde und wie viel gespielt wurde. Der Name wird beim Weiterklicken nur in der Adresse mitgeführt, auf deinem Gerät wird nichts gespeichert. Es gelten dieselben Regeln wie oben.</p>
+<p>Wir zählen auch, wie oft Seiten geöffnet werden: Beim Öffnen teilt die Website unserem Server nur mit, dass eine Seite geöffnet wurde, nicht welche. Auch davon speichern wir nur die Tagessumme. Tagessummen und die meistgespielten Spiele können wir öffentlich zeigen, sie lassen keine Person erkennen. Es gelten dieselben Regeln wie oben.</p>
 <h2>Werbung</h2>
 {ads}
 <h2>Kinder</h2>

@@ -40,12 +40,12 @@ export default {
     share: 'Share', save: 'Download video', back: 'Back to game', social: 'Share on social media', upload: 'Upload here:',
     camAsk: 'Asking for camera permission…', camNone: 'No camera was found on this device. Try a phone, tablet or computer with a camera.', camBusy: 'Another app is using the camera. Close it and try again.',
     camFail: 'The camera could not be opened. Allow the camera from the address bar of your browser. If you opened the link inside an app, open it in Safari or Chrome.',
-    camLost: 'The camera is off', camLostNote: 'Another app may be using it, or the cable came loose. Your score is safe.', camAgain: 'Turn the camera back on', netLost: 'The game could not load', netLostNote: 'Check your internet connection and try again.', retry: 'Try again', adult: 'For grown-ups: share', adultAsk: 'A grown-up needs to unlock sharing. What is {a} × {b}?', adultOk: 'OK', adultNo: 'Not quite. Ask a grown-up for help.',
+    camLost: 'The camera is off', camLostNote: 'Another app may be using it, or the cable came loose. Your score is safe.', camAgain: 'Turn the camera back on', netLost: 'The game could not load', netLostNote: 'Check your internet connection and try again.', retry: 'Try again', adult: 'For grown-ups: share', adultAsk: 'A grown-up needs to unlock this. Type the answer to the multiplication.', adultOk: 'OK', adultNo: '{n} is not right. Multiply {a} by {b} and type the answer.', gateBack: 'Back to video',
     trackFirst: 'Loading motion tracking (first time only)…', preparing: 'Getting ready…', trackFail: 'Motion tracking could not be loaded. Check your connection and try again.', trackWait: 'Loading motion tracking…',
     objFail: 'Object recognition could not be loaded. You can still draw strings.', paintFail: 'Painting objects doesn’t work on this device, but you can draw strings.', objWait: 'Object recognition is loading, try again in a moment.', objMiss: 'I couldn’t pick out the object. Bring it closer and point at its middle.', objGone: 'The object left the picture.', sizeSet: 'Size locked.',
     hintPoint: 'Point at an object with your index finger and wait', hintPinch: 'Pinch with both hands, pull apart and let go: draw a string in the air', hintScale: 'Choose the colour on the right and the size on the left', hintString: 'Tap the strings with your finger; point at an object or string for the scales', percent: '{n}%',
     noRec: 'This browser doesn’t support video recording.', permit: 'If other people are in the video, ask them before you share it.', webm: 'This browser records WebM video, which some social media sites don’t accept. An up-to-date Safari or Chrome records MP4.',
-    shareFail: 'The share screen could not be opened, so the video was downloaded. You can pick it from inside the app to share it.', saved: 'Video downloaded.', savedOpen: 'Video downloaded. {name} opened in a new tab. Choose the video from your Downloads folder there.',
+    shareFail: 'The share screen could not be opened, so the video was downloaded. You can pick it from inside the app to share it.', saved: 'Video downloaded. You’ll find it in your Downloads folder.', savedIos: 'If the browser asks, allow the download. The video goes to the Downloads folder in the Files app.', savePhotos: 'Save to Photos', photosHint: 'Choose “Save Video” on the next screen and the video goes to Photos.', savedApp: 'Video saved to your gallery.', shareHint: 'Tap Share. WhatsApp, Instagram and the other apps on your phone appear on the next screen.', savedOpen: 'Video downloaded. {name} opened in a new tab. Choose the video from your Downloads folder there.',
     adBreak: 'Sample: the full-screen ad between games will appear here', adGo: 'Continue',
     handShow: 'Show your hand to the camera', handWait: 'Show your hand, the game is waiting', level: 'Level {n}', missed: 'Missed', series: '{n} in a row!',
     record: 'New record!', over: 'Game over', toStar: '{p} more for star {n}', allStars: 'All three stars are yours', longest: 'Longest streak: {n}',
@@ -93,6 +93,11 @@ export default {
       cashier: 'Tap the coins to put the amount on the tray, then press the green button to hand it over',
       treasure: 'Tap the point in the clue: the first number goes left or right, the second up or down',
       tug: 'Tap the card with the answer before your rival does',
+      prism: 'Tap the mirrors to turn them and guide the light to the crystal',
+      gears: 'Tap the holes to add gears and turn the golden wheel the way the arrow points',
+      atom: 'Tap the balls to add particles and build the atom on the card',
+      acid: 'Tap two tubes to swap them and sort from acid to base',
+      split: 'Look at the mixture and tap the tool that separates it',
       simon: 'Tap the colors in the same order',
       rps: 'Tap rock, paper or scissors',
       beat: 'Tap the ring when the ball reaches it',
@@ -122,7 +127,7 @@ export default {
     xrayParts: ['Thumb', 'Index finger', 'Middle finger', 'Ring finger', 'Little finger', 'Wrist', 'Palm'], xrayOnly: 'Show only this in the window: {part}', xrayHa: 'Ha ha ha!', xrayNote: 'This is a drawing, not a real X-ray',
     xrayTasks: { el: 'Fit a whole hand in the window', kafa: 'Fit a head in the window', gozler: 'Show only the eyes, keep the mouth outside', disler: 'Show only the teeth, keep the eyes outside', agiz: 'Open your mouth wide inside the window', elkafa: 'Put a head and a hand in the same window', kafalar: 'Fit two heads in one window', gulus: 'Everyone, open your mouth wide in a window' },
     xrayFacts: ['Your hand has 27 bones.', 'Your thumb has 2 bones, every other finger has 3.', 'Your wrist has 8 small bones.', 'Your palm has 5 long bones.', 'More than half of your bones are in your hands and feet.', 'Babies have more bones than adults. Some join together as they grow.', 'Your smallest bone is inside your ear.'],
-    minutes: '{n} min', molecules: ['Hydrogen', 'Oxygen', 'Nitrogen', 'Water', 'Carbon dioxide', 'Ammonia', 'Methane', 'Hydrogen peroxide', 'Acetylene', 'Ethylene', 'Ethane', 'Urea', 'Carbonic acid', 'Acetic acid', 'Propane'], floats: 'Floats', sinks: 'Sinks', goal: 'Goal!', hit: 'You got hit!', jump: 'Jump', duck: 'Duck', goRight: 'Go right', goLeft: 'Go left', punch: 'Punch', kick: 'Kick',
+    minutes: '{n} min', elements: ['Hydrogen', 'Helium', 'Lithium', 'Beryllium', 'Boron', 'Carbon', 'Nitrogen', 'Oxygen', 'Fluorine', 'Neon', 'Sodium', 'Magnesium'], particles: ['proton', 'neutron', 'electron'], liquids: ['Stomach acid', 'Lemon juice', 'Vinegar', 'Orange juice', 'Tomato juice', 'Coffee', 'Milk', 'Pure water', 'Sea water', 'Soapy water', 'Ammonia water', 'Limewater'], acidic: 'acid', basic: 'base', stuff: ['Iron filings', 'Sand', 'Pebbles', 'Salt', 'Water', 'Oil'], splitTools: ['Magnet', 'Sieve', 'Filter paper', 'Heat', 'Separating funnel', 'Add water'], molecules: ['Hydrogen', 'Oxygen', 'Nitrogen', 'Water', 'Carbon dioxide', 'Ammonia', 'Methane', 'Hydrogen peroxide', 'Acetylene', 'Ethylene', 'Ethane', 'Urea', 'Carbonic acid', 'Acetic acid', 'Propane'], floats: 'Floats', sinks: 'Sinks', goal: 'Goal!', hit: 'You got hit!', jump: 'Jump', duck: 'Duck', goRight: 'Go right', goLeft: 'Go left', punch: 'Punch', kick: 'Kick',
     bins: { paper: 'Paper', plastic: 'Plastic', metal: 'Metal', pack: 'Packaging', mix: 'Paper and packaging', glass: 'Glass', bio: 'Food waste', rest: 'Other' },
     pullCorner: 'Grab the red corner and pull to find the right area', withAdult: 'Play with a grown-up', makeArea: 'Make the area {n} squares', area: 'Area {n}', edge: 'Perimeter {n}', sameEdge: 'Same perimeter, different area!',
     modes: 'How shall we play?', version: 'Version: {name}', film: 'Play and film it', filmEnd: 'Finish and share video', bothHands: 'Show both hands to hold the instrument', otherHand: 'Show your other hand too', tuneDone: 'Bravo, play it again if you like', perfect: 'Perfect', good: 'Good',
@@ -130,6 +135,11 @@ export default {
     compass: ['N', 'E', 'S', 'W'],
     alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
     versions: {
+      split: { kolay: 'One step: 9 and up', zor: 'A few steps: 11 and up', usta: 'Expert: 13 and up' },
+      acid: { kolay: 'Look at the colour: 10 and up', zor: 'Know the liquid: 12 and up', usta: 'H⁺ concentration: 14 and up' },
+      atom: { kolay: 'Numbers shown: 11 and up', zor: 'Read the card: 13 and up', iyon: 'Ions: 14 and up' },
+      gears: { kolay: 'One wheel: 7 and up', zor: 'Two wheels: 10 and up', iki: 'Together: 2 players' },
+      prism: { kolay: 'One light: 7 and up', zor: 'Split light: 10 and up', iki: 'Two lights: together' },
       tug: { kolay: 'Easy tables: 7 and up', zor: 'Hard tables: 9 and up', iki: 'Two players' },
       treasure: { kolay: 'Sand island: 8 and up', zor: 'Four quadrants: 11 and up', iki: 'Two players: hidden treasure' },
       cashier: { kolay: 'Exact money: 6 and up', zor: 'Giving change: 8 and up', iki: 'Two players' },
@@ -525,6 +535,36 @@ export default {
       steps: ['Choose a version: easy tables, hard tables or two players.', 'Look at the multiplication at the top and work out the answer.', 'Hold your finger over the right card for a moment. Without a camera, just tap.', 'There are three rounds. With two players, the cards on the left belong to one player and those on the right to the other.'],
       tips: ['A wrong card makes you wait for a moment, so do not rush.', 'A question you missed comes back a little later.', 'The robot makes mistakes too, and then a question mark appears above it.', 'Two players can also use the keyboard: 1, 2, 3 for the left player and 4, 5, 6 for the right.'],
     },
+    prism: {
+      name: 'Light and Mirrors', how: 'Turn the mirrors and bring the light to the crystal',
+      about: 'A lamp is shining in the dark cave. Light travels straight and turns when it hits a mirror. Turn the mirrors the right way and the light reaches the crystal and makes it glow. The fewer turns you need, the more stars you keep.',
+      steps: ['Choose a version: one light, split light, or two lights to solve together.', 'Follow the light from the lamp with your eyes: which mirror does it hit, and where does it go from there?', 'Hold your finger over a mirror for a moment and it turns. Without a camera, just tap.', 'When all the crystals glow, the map is done. There are eight maps.'],
+      tips: ['A rock stops the light, so you have to go around it.', 'The pink glass mirror splits the light: some goes straight on and some turns.', 'With two lights, every crystal wants its own colour. One of you follows yellow, the other blue.', 'If you get stuck, wait a little and a mirror you need to turn starts to glow.'],
+    },
+    gears: {
+      name: 'Gear Machine', how: 'Place the gears so the golden wheel turns the right way',
+      about: 'The orange motor is turning, but the golden wheel is waiting. Put gears in between to carry the motion to it. Two gears that touch turn in opposite directions, so the number of gears matters. When the golden wheel turns the way its arrow points, the machine works.',
+      steps: ['Choose a version: one wheel, two wheels, or a machine you build together.', 'Look at the orange motor and at the arrow on the golden wheel.', 'Hold your finger over an empty hole for a moment to add a gear. Hold it over a gear to take it out. Without a camera, just tap.', 'When the golden wheel turns green, the machine is done. There are eight machines.'],
+      tips: ['If the golden wheel is red, it is turning the wrong way. Try making the path one gear longer.', 'If three gears all touch each other, the machine jams. Take one out.', 'The fewer gears you use, the more stars you keep.', 'If you get stuck, wait a little and the right place starts to glow.'],
+    },
+    atom: {
+      name: 'Build an Atom', how: 'Add protons, neutrons and electrons to build the atom',
+      about: 'Everything is made of atoms. Add protons, neutrons and electrons to build the atom on the card. Protons and neutrons go into the nucleus, and electrons line up in the shells around it. When the number of protons changes, the element changes too.',
+      steps: ['Choose a version: the easy one with the numbers shown, the one where you read the card, or ions.', 'Look at the card: the number at the top right is the number of protons, and the one at the top left is protons and neutrons together.', 'Hold your finger over a ball and particles keep being added. The minus button takes one back. Without a camera, just tap.', 'When all three numbers are right, the atom is finished. There are six atoms.'],
+      tips: ['To find the neutrons, take the number on the right away from the number on the left.', 'An atom without a charge has as many electrons as protons.', 'In an ion, a plus sign means electrons are missing and a minus sign means there are extra ones.', 'The first shell holds two electrons and the second holds eight. Build without taking anything back to keep three stars.'],
+    },
+    acid: {
+      name: 'pH Colours', how: 'Sort the liquids from most acidic to most basic',
+      about: 'Lemon tastes sour because it is an acid. Soapy water feels slippery because it is a base. The indicator in the tubes turns red in acid, green in pure water and purple in a base. Sort the tubes from the most acidic to the most basic.',
+      steps: ['Choose a version: look at the colour, know the liquid by name, or read the H⁺ concentration.', 'Hold your finger over a tube for a moment to pick it. Then hold it over a second tube and they swap places. Without a camera, just tap.', 'The most acidic liquid goes first and the most basic one last. The colour scale shows the order.', 'When the order is right, the pH numbers appear. There are eight shelves.'],
+      tips: ['Red and orange are acids, green is neutral, blue and purple are bases.', 'If the names do not help, use the purple drop: the colours appear, but you lose a star.', 'For concentration, 10⁻² is bigger than 10⁻⁵, so it is more acidic.', 'This is only a game. Never taste, smell or mix real cleaning products.'],
+    },
+    split: {
+      name: 'Separate the Mixture', how: 'Pick the right tool and split the mixture into its parts',
+      about: 'Sand and iron filings are mixed up, and the salt has vanished into the water. Use a magnet, a sieve, filter paper and heat to get everything apart again. Every material has its own property: iron is pulled by a magnet, pebbles do not fit through a sieve, and salt dissolves in water. Find the right property and the mixture is solved.',
+      steps: ['Choose a version: one-step mixtures, mixtures with a few steps, or expert.', 'Look at the list: which materials are in the beaker?', 'Hold your finger over a tool for a moment and it goes to work. Without a camera, just tap.', 'When every material is in its own jar, the mixture is solved. There are eight mixtures.'],
+      tips: ['Filter paper holds back sand, but not salt dissolved in water. For the salt, let the water evaporate.', 'Oil floats on water, and the separating funnel splits the two.', 'To separate dry sand and salt, add water first.', 'This is only a game. Do heating experiments only with an adult.'],
+    },
     simon: {
       name: 'Colour memory', how: 'Repeat the colours in the same order',
       about: 'Four colours light up one after another and you repeat the order with your hands. Each round adds one more colour.',
@@ -555,7 +595,7 @@ export default {
 <h2>If the camera doesn’t open</h2>
 <ul><li><strong>If you didn’t give permission:</strong> tap the lock or settings icon in the address bar, allow the camera and reload the page.</li><li><strong>If you opened the link inside another app:</strong> the built-in browsers of social media apps often can’t open the camera. Copy the link and open it in Safari or Chrome.</li><li><strong>If another program is using the camera:</strong> close your video call app.</li></ul>
 <h2>Recording a video</h2>
-<p>Press the red button during a game. The first recording asks for permission to use the microphone. If you say no, the video is recorded with the game sound only. The video stays on your device until you share it. In music games the microphone stays off.</p>
+<p>Press the red button during a game. The first recording asks for permission to use the microphone. If you say no, the video is recorded with the game sound only. The video stays on your device until you share it. In music games the microphone stays off. On iPhone and iPad the microphone always stays off and the video has the game sound, because otherwise the device would turn the game sound down.</p>
 <h2>Sharing your video on social media</h2>
 <ul><li><strong>On a phone:</strong> press Share and pick an installed app such as Instagram, TikTok or WhatsApp from the list.</li><li><strong>On a computer:</strong> press the name of the site. The video downloads and the site opens in a new tab. Choose the downloaded video to upload it.</li></ul>
 <h2>For children</h2>
@@ -592,6 +632,7 @@ export default {
 <h2>Play counter</h2>
 <p>We count the games that are played to see which ones people like. If you play a game for at least 5 seconds, the site sends our server the name of the game, the number of rounds and seconds, whether it was played with the camera or by touch, and whether it was played on the TV page. From the browser type that your browser sends by itself with every request, the server tells whether the device is a phone, tablet, computer or TV. Only daily totals are stored, and they are kept at Cloudflare. We do not store your IP address, your browser type or any number that identifies you, and we use no cookies for this. The legal basis is our legitimate interest in improving the site (Art. 6(1)(f) GDPR). If your browser sends the “Global Privacy Control” or “Do Not Track” signal, your game is not counted.</p>
 <p>If you come from a video, an ad or an article about us, the address may end with the name of that link, for example <code>?k=tiktok</code>. In that case we also count, as daily totals, how many times people came through that link, how often a game was started and how much was played. As you move around the site, the name is carried only in the address, and nothing is saved on your device. The same rules apply as above.</p>
+<p>We also count how often pages are opened: when a page opens, the site tells our server only that a page was opened, not which one. Of this, too, we store only the daily total. We may show daily totals and the most played games publicly; they do not identify anyone. The same rules apply as above.</p>
 <h2>Ads</h2>
 {ads}
 <h2>Children</h2>

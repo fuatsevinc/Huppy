@@ -34,7 +34,7 @@ const cache = {};
 export const SPRITES = ['bomba', 'yıldız', 'top', 'el', ...Object.keys(FRUIT).flatMap(f => [f, 'iç-' + f]), ...[0, 1, 2, 3, 4, 9].map(k => 'balon' + k), 'tel'];
 // İnmeyen resim oyunu durdurmaz; yerine renkli bir daire çizilir.
 // Yuvarlanan topların 24 karesi; yalnızca o oyun açılınca iner.
-export const ROLLS = { ball: 'top-tur', kick: 'futbol-tur', keeper: 'futbol-tur', pong: 'tenis-tur' };
+export const ROLLS = { ball: 'top-tur', kick: 'futbol-tur', keeper: 'yıldıztop-tur', pong: 'tenis-tur' };
 export async function loadSprites(root, names = SPRITES) {
   await Promise.all(names.filter(n => !cache[n]).map(async n => { const i = new Image(); i.src = root + spriteUrl(n); try { await i.decode(); cache[n] = i; } catch { console.warn('resim inmedi: ' + n); } }));
 }
@@ -53,6 +53,14 @@ export function sticker(name) {
 }
 
 let dim; const shadowDot = () => { if (!dim) { dim = document.createElement('canvas'); dim.width = dim.height = 128; const x = dim.getContext('2d'), g = x.createRadialGradient(64, 64, 34, 64, 64, 64); g.addColorStop(0, '#0d0a1690'); g.addColorStop(1, '#0d0a1600'); x.fillStyle = g; x.fillRect(0, 0, 128, 128); } return dim; };
+// Cilalı topların ışığı: altı gölgede, sol üstte pencere yansıması ve parıltı. Top dönerken yerinde kaldığı için topu yuvarlak gösterir. r = 100 için bir kez çizilir.
+const GLOSSY = new Set(['yıldıztop']); let gloss; function shine() {
+  if (gloss) return gloss; gloss = document.createElement('canvas'); gloss.width = gloss.height = 256; const x = gloss.getContext('2d'); x.translate(128, 128);
+  let g = x.createRadialGradient(-34, -42, 20, 0, 0, 101); g.addColorStop(0, '#1a104000'); g.addColorStop(.62, '#1a104010'); g.addColorStop(1, '#1a1040a8'); x.fillStyle = g; x.beginPath(); x.arc(0, 0, 100, 0, TAU); x.fill();
+  g = x.createRadialGradient(-38, -46, 0, -38, -46, 46); g.addColorStop(0, '#ffffffd0'); g.addColorStop(.35, '#ffffff60'); g.addColorStop(1, '#ffffff00'); x.fillStyle = g; x.beginPath(); x.arc(0, 0, 100, 0, TAU); x.fill();
+  x.strokeStyle = '#9fe8ff90'; x.lineWidth = 5; x.lineCap = 'round'; x.beginPath(); x.arc(0, 0, 92, .35, 1.25); x.stroke();
+  x.fillStyle = '#fff'; x.translate(-40, -48); x.beginPath(); for (let i = 0; i < 8; i++) { const a = i / 8 * TAU, d = i % 2 ? 5 : 25; x.lineTo(Math.cos(a) * d, Math.sin(a) * d); } x.closePath(); x.fill(); return gloss;
+}
 // Top: kendi ekseninde döner ama ışığı yerinde kalır. o: topun nesnesi; hitAt ve hitN varsa sekme anında ezilip geri açılır, hızlıysa iz bırakır.
 export function drawBall(x, name, X, Y, r, a = 0, o = null, clock = 0) {
   const sheet = cache[name + '-tur'], f = ((a / TAU % 1 + 1) % 1) * 24, k = f | 0, mix = clamp((f - k) * 2 - .5, 0, 1), cell = sheet ? sheet.naturalWidth / 6 : 0, s = sheet ? r / .44 : r / 80 * 200;
@@ -60,7 +68,7 @@ export function drawBall(x, name, X, Y, r, a = 0, o = null, clock = 0) {
   if (o) { const T = o.trail ||= []; T.push([X, Y]); if (T.length > 7) T.shift(); if (Math.hypot(X - T[0][0], Y - T[0][1]) > r * 1.1) T.slice(0, -1).forEach(([p, q], i) => { x.save(); x.globalAlpha = base * .035 * (i + 1); x.translate(p, q); const z = .7 + .05 * i; x.scale(z, z); one(k); x.restore(); }); }
   x.save(); x.translate(X, Y); x.drawImage(shadowDot(), -r * 1.2, -r * 1.04, r * 2.44, r * 2.44);
   const t = o?.hitAt == null ? 9 : clock - o.hitAt; if (t < .5) { const q = .17 * Math.exp(-t * 9) * Math.cos(t * 26); x.rotate(o.hitN); x.scale(1 - q, 1 + q * .7); x.rotate(-o.hitN); }
-  one(k); if (mix > .08 && sheet) { x.globalAlpha = base * mix; one((k + 1) % 24); } x.restore();
+  one(k); if (mix > .08 && sheet) { x.globalAlpha = base * mix; one((k + 1) % 24); x.globalAlpha = base; } if (GLOSSY.has(name)) x.drawImage(shine(), -r * 1.28, -r * 1.28, r * 2.56, r * 2.56); x.restore();
 }
 // Balon ipi: düğümden sarkar, balon ilerledikçe dalgalanır.
 function string(x, X, Y, r, a, w) {
@@ -80,7 +88,7 @@ export class Game {
   // Ekran dönünce aynı oyunun yeni ölçülerdeki hâli. Konumlar yeniden kurulur, ilerleme taşınır.
   turned(W, H, pick) {
     const g = new Game(this.id, W, H, this.sound, { ...pick, kind: this.kind?.id, mode: this.mode?.id, touch: this.touch });
-    for (const k of ['score', 'lives', 'left', 't', 'clock', 'level', 'series', 'bestSeries', 'lastGood', 'met', 'over', 'endAt', 'record', 'best', 'party', 'ending', 'seq', 'chart', 'stars', 'tune', 'lesson', 'board', 'round', 'wonAt', 'idle', 'quiz_', 'right_', 'trace_', 'seek_', 'pairs_', 'row_', 'hockey_', 'color_', 'rooms_', 'count_', 'up_', 'circuit_', 'differ_', 'beam_', 'scale_', 'pizza_', 'hours_', 'train_', 'float_', 'molecule_', 'homes_', 'recycle_', 'words_', 'sea_', 'shade_', 'maze_', 'compass_', 'puppet_', 'route_', 'cashier_', 'treasure_', 'tug_', 'sling_', 'brick_', 'found_', 'last_', 'sketch_']) if (this[k] !== undefined) g[k] = this[k];
+    for (const k of ['score', 'lives', 'left', 't', 'clock', 'level', 'series', 'bestSeries', 'lastGood', 'met', 'over', 'endAt', 'record', 'best', 'party', 'ending', 'seq', 'chart', 'stars', 'tune', 'lesson', 'board', 'round', 'wonAt', 'idle', 'quiz_', 'right_', 'trace_', 'seek_', 'pairs_', 'row_', 'hockey_', 'color_', 'rooms_', 'count_', 'up_', 'circuit_', 'differ_', 'beam_', 'scale_', 'pizza_', 'hours_', 'train_', 'float_', 'molecule_', 'homes_', 'recycle_', 'words_', 'sea_', 'shade_', 'maze_', 'compass_', 'puppet_', 'route_', 'cashier_', 'treasure_', 'tug_', 'prism_', 'gears_', 'atom_', 'acid_', 'split_', 'sling_', 'brick_', 'found_', 'last_', 'sketch_']) if (this[k] !== undefined) g[k] = this[k];
     if (g.seq) { g.show = 0; g.at = 0; g.next = .6; } g.demo = this.demo; if (g.t) { g.wait = 0; g.hold(); } return g;
   }
   how() { return this.mode?.how ? T[this.mode.how] : this.touch && T.touch[this.id] || howOf(this.id); }
@@ -126,7 +134,7 @@ export class Game {
     if (this.party > 0 && this.clock > this.endAt + (6 - this.party) * .3) { this.party--; this.confetti(); }
     for (const a of [this.bits, this.pops]) for (let i = a.length - 1; i >= 0; i--) { const b = a[i]; b.age += dt; if (b.age > (b.life || .9)) a.splice(i, 1); else if (b.vx !== undefined) { b.vy += U * 1.6 * dt; b.x += b.vx * dt; b.y += b.vy * dt; b.a = (b.a || 0) + (b.spin || 0) * dt; } }
     if (this.def.body ? !this.fit(dt) : !this.ready(dt, hs.length + (this.def.family ? (this.faces?.length || 0) + (this.windows?.length || 0) : 0))) return;
-    if (this.wait > 0) { this.wait -= dt; const n = Math.ceil(this.wait); if (n < this.beep && n >= 0) { this.beep = n; this.say(n ? 'tick' : 'go'); } return; }
+    if (this.wait > 0) { this.wait -= dt; const n = Math.ceil(this.wait); if (n < this.beep && n >= 0) { this.beep = n; this.say(n ? 'tick' : this.def.start || 'go'); } return; }
     if (this.over) return; if (this.ending > 0 && (this.ending -= dt) <= 0) { this.finish(); return; }
     this.t += dt; if (this.def.time) { const s = Math.ceil(this.left); this.left -= dt; if (this.left <= 0) { this.left = 0; this.finish(); return; } if (this.left < 5 && Math.ceil(this.left) < s) this.say('tick'); }
     if (LEVELS.has(this.id) && !this.demo) { const n = Math.min(5, 1 + (this.t / 15 | 0)); if (n > this.level) { this.level = n; this.banner = { t: fill(T.level, { n }), at: this.clock }; this.say('level'); } }
@@ -201,7 +209,7 @@ export class Game {
     for (const i of this.items) if (ROLL_KINDS.has(i.kind)) drawBall(x, i.kind, i.x, i.y, i.r, i.a, i, this.clock); else { if (i.w !== undefined) string(x, i.x, i.y, i.r, i.a, i.w); put(i.kind, i.x, i.y, i.r, i.a); }
     const bits = () => {
       for (const b of this.bits) {
-        if (b.ball) drawBall(x, 'futbol', b.x, b.y, b.r, b.a, b, this.clock);
+        if (b.ball) drawBall(x, 'yıldıztop', b.x, b.y, b.r, b.a, b, this.clock);
         else if (b.ring) { const f = b.age / b.life; x.globalAlpha = 1 - f; x.strokeStyle = '#fff'; x.lineWidth = b.r * .22 * (1 - f); x.beginPath(); x.arc(b.x, b.y, b.r * (.8 + f * .9), 0, TAU); x.stroke(); }
         else if (b.shred) { x.save(); x.globalAlpha = Math.min(1, (b.life - b.age) * 4); x.translate(b.x, b.y); x.rotate(b.a); x.scale(1, b.k); x.fillStyle = b.c; x.beginPath(); x.moveTo(-b.r, 0); x.quadraticCurveTo(-b.r * .2, -b.r * 1.1, b.r, -b.r * .3); x.quadraticCurveTo(b.r * .3, b.r * .1, b.r * .5, b.r * .7); x.quadraticCurveTo(-b.r * .3, b.r * .2, -b.r, 0); x.fill(); x.fillStyle = '#ffffff70'; x.beginPath(); x.ellipse(-b.r * .1, -b.r * .32, b.r * .42, b.r * .1, .2, 0, TAU); x.fill(); x.restore(); }
         else if (b.half) { x.save(); x.globalAlpha = Math.min(1, (b.life - b.age) * 3); x.translate(b.x, b.y); x.rotate(b.cut + b.a); x.beginPath(); x.rect(-b.r * 1.5, b.half > 0 ? 0 : -b.r * 1.5, b.r * 3, b.r * 1.5); x.clip(); const s = b.r / 80 * 200; x.drawImage(sprite('iç-' + b.kind), -s / 2, -s / 2, s, s); x.restore(); }

@@ -40,12 +40,12 @@ export default {
     share: 'Compartir', save: 'Descargar vídeo', back: 'Volver al juego', social: 'Compartir en redes sociales', upload: 'Súbelo aquí:',
     camAsk: 'Pidiendo permiso para la cámara…', camNone: 'No se encontró ninguna cámara en este dispositivo. Prueba con un teléfono, una tableta o un ordenador con cámara.', camBusy: 'Otra aplicación está usando la cámara. Ciérrala e inténtalo de nuevo.',
     camFail: 'No se pudo abrir la cámara. Permítela en la barra de direcciones del navegador. Si abriste el enlace dentro de una aplicación, ábrelo en Safari o Chrome.',
-    camLost: 'La cámara se ha apagado', camLostNote: 'Puede que otra aplicación la esté usando o que el cable se haya soltado. Tu puntuación se conserva.', camAgain: 'Volver a encender la cámara', netLost: 'No se pudo cargar el juego', netLostNote: 'Comprueba tu conexión a internet e inténtalo de nuevo.', retry: 'Intentar de nuevo', adult: 'Para adultos: compartir', adultAsk: 'Un adulto debe permitir compartir. ¿Cuánto es {a} × {b}?', adultOk: 'OK', adultNo: 'No es correcto. Pide ayuda a un adulto.',
+    camLost: 'La cámara se ha apagado', camLostNote: 'Puede que otra aplicación la esté usando o que el cable se haya soltado. Tu puntuación se conserva.', camAgain: 'Volver a encender la cámara', netLost: 'No se pudo cargar el juego', netLostNote: 'Comprueba tu conexión a internet e inténtalo de nuevo.', retry: 'Intentar de nuevo', adult: 'Para adultos: compartir', adultAsk: 'Un adulto debe desbloquear esto. Escribe el resultado de la multiplicación.', adultOk: 'OK', adultNo: '{n} no es correcto. Multiplica {a} por {b} y escribe el resultado.', gateBack: 'Volver al vídeo',
     trackFirst: 'Cargando el seguimiento de movimiento (solo la primera vez)…', preparing: 'Preparando…', trackFail: 'No se pudo cargar el seguimiento de movimiento. Revisa tu conexión e inténtalo de nuevo.', trackWait: 'Cargando el seguimiento de movimiento…',
     objFail: 'No se pudo cargar el reconocimiento de objetos. Puedes seguir creando cuerdas.', paintFail: 'Pintar objetos no funciona en este dispositivo, pero puedes crear cuerdas.', objWait: 'El reconocimiento de objetos se está cargando, prueba en un momento.', objMiss: 'No pude separar el objeto. Acércalo un poco y señala el centro.', objGone: 'El objeto salió de la imagen.', sizeSet: 'Tamaño fijado.',
     hintPoint: 'Señala un objeto con el índice y espera', hintPinch: 'Pellizca con las dos manos, sepáralas y suelta: queda una cuerda en el aire', hintScale: 'Elige el color a la derecha y el tamaño a la izquierda', hintString: 'Toca las cuerdas con el dedo; señala un objeto o una cuerda para ver las escalas', percent: '{n} %',
     noRec: 'Este navegador no permite grabar vídeo.', permit: 'Si sale otra persona en el vídeo, pídele permiso antes de compartirlo.', webm: 'Este navegador graba en WebM, un formato que algunas redes sociales no aceptan. Con Safari o Chrome actualizados se graba en MP4.',
-    shareFail: 'No se pudo abrir la pantalla de compartir y el vídeo se descargó. Puedes elegirlo desde la aplicación para compartirlo.', saved: 'Vídeo descargado.', savedOpen: 'Vídeo descargado. {name} se abrió en una pestaña nueva. Elige allí el vídeo de la carpeta Descargas.',
+    shareFail: 'No se pudo abrir la pantalla de compartir y el vídeo se descargó. Puedes elegirlo desde la aplicación para compartirlo.', saved: 'Vídeo descargado. Está en la carpeta Descargas.', savedIos: 'Si el navegador pregunta, acepta la descarga. El vídeo va a la carpeta Descargas de la app Archivos.', savePhotos: 'Guardar en Fotos', photosHint: 'Elige «Guardar vídeo» en la pantalla siguiente y el vídeo irá a Fotos.', savedApp: 'Vídeo guardado en la galería.', shareHint: 'Toca Compartir. En la pantalla siguiente aparecen WhatsApp, Instagram y las demás aplicaciones de tu teléfono.', savedOpen: 'Vídeo descargado. {name} se abrió en una pestaña nueva. Elige allí el vídeo de la carpeta Descargas.',
     adBreak: 'Ejemplo: aquí aparecerá el anuncio a pantalla completa entre juegos', adGo: 'Continuar',
     handShow: 'Enseña la mano a la cámara', handWait: 'Enseña la mano, el juego te espera', level: 'Nivel {n}', missed: 'Se escapó', series: '¡{n} seguidos!',
     record: '¡Nuevo récord!', over: 'Fin del juego', toStar: '{p} más para la estrella {n}', allStars: 'Las tres estrellas son tuyas', longest: 'Mejor racha: {n}',
@@ -93,6 +93,11 @@ export default {
       cashier: 'Toca las monedas para poner la cantidad en la bandeja y entrégala con el botón verde',
       treasure: 'Toca el punto de la pista: el primer número va a izquierda o derecha y el segundo arriba o abajo',
       tug: 'Toca la carta con el resultado antes que tu rival',
+      prism: 'Toca los espejos para girarlos y lleva la luz hasta el cristal',
+      gears: 'Toca los agujeros para poner engranajes y haz girar la rueda dorada como indica la flecha',
+      atom: 'Toca las bolas para añadir partículas y construye el átomo de la tarjeta',
+      acid: 'Toca dos tubos para cambiarlos de sitio y ordénalos de ácido a básico',
+      split: 'Mira la mezcla y toca la herramienta que la separa',
       simon: 'Toca los colores en el mismo orden',
       rps: 'Toca piedra, papel o tijera',
       beat: 'Toca el aro cuando llegue la bola',
@@ -122,7 +127,7 @@ export default {
     xrayParts: ['Pulgar', 'Índice', 'Dedo corazón', 'Anular', 'Meñique', 'Muñeca', 'Palma'], xrayOnly: 'Que en la ventana solo se vea esto: {part}', xrayHa: '¡Ja, ja, ja!', xrayNote: 'Es un dibujo, no una radiografía real',
     xrayTasks: { el: 'Mete una mano entera en la ventana', kafa: 'Mete una cabeza en la ventana', gozler: 'Que se vean solo los ojos, la boca fuera', disler: 'Que se vean solo los dientes, los ojos fuera', agiz: 'Abre mucho la boca dentro de la ventana', elkafa: 'Una cabeza y una mano en la misma ventana', kafalar: 'Dos cabezas en una sola ventana', gulus: 'Abrid todos mucho la boca en una ventana' },
     xrayFacts: ['Tu mano tiene 27 huesos.', 'Tu pulgar tiene 2 huesos y cada uno de los otros dedos tiene 3.', 'Tu muñeca tiene 8 huesos pequeños.', 'Tu palma tiene 5 huesos largos.', 'Más de la mitad de tus huesos están en las manos y los pies.', 'Los bebés tienen más huesos que los adultos. Algunos se unen al crecer.', 'Tu hueso más pequeño está dentro del oído.'],
-    minutes: '{n} min', molecules: ['Hidrógeno', 'Oxígeno', 'Nitrógeno', 'Agua', 'Dióxido de carbono', 'Amoniaco', 'Metano', 'Peróxido de hidrógeno', 'Acetileno', 'Etileno', 'Etano', 'Urea', 'Ácido carbónico', 'Ácido acético', 'Propano'], floats: 'Flota', sinks: 'Se hunde', goal: '¡Gol!', hit: '¡Te dio!', jump: 'Salta', duck: 'Agáchate', goRight: 'A la derecha', goLeft: 'A la izquierda', punch: 'Puño', kick: 'Patada',
+    minutes: '{n} min', elements: ['Hidrógeno', 'Helio', 'Litio', 'Berilio', 'Boro', 'Carbono', 'Nitrógeno', 'Oxígeno', 'Flúor', 'Neón', 'Sodio', 'Magnesio'], particles: ['protón', 'neutrón', 'electrón'], liquids: ['Ácido del estómago', 'Zumo de limón', 'Vinagre', 'Zumo de naranja', 'Zumo de tomate', 'Café', 'Leche', 'Agua pura', 'Agua de mar', 'Agua con jabón', 'Agua con amoniaco', 'Agua de cal'], acidic: 'ácido', basic: 'básico', stuff: ['Limaduras de hierro', 'Arena', 'Piedritas', 'Sal', 'Agua', 'Aceite'], splitTools: ['Imán', 'Tamiz', 'Papel de filtro', 'Calentar', 'Embudo de decantación', 'Añadir agua'], molecules: ['Hidrógeno', 'Oxígeno', 'Nitrógeno', 'Agua', 'Dióxido de carbono', 'Amoniaco', 'Metano', 'Peróxido de hidrógeno', 'Acetileno', 'Etileno', 'Etano', 'Urea', 'Ácido carbónico', 'Ácido acético', 'Propano'], floats: 'Flota', sinks: 'Se hunde', goal: '¡Gol!', hit: '¡Te dio!', jump: 'Salta', duck: 'Agáchate', goRight: 'A la derecha', goLeft: 'A la izquierda', punch: 'Puño', kick: 'Patada',
     bins: { paper: 'Papel', plastic: 'Plástico', metal: 'Metal', pack: 'Envases', mix: 'Papel y envases', glass: 'Vidrio', bio: 'Restos de comida', rest: 'Resto' },
     pullCorner: 'Agarra la esquina roja y tira hasta encontrar el área', withAdult: 'Juega con una persona adulta', makeArea: 'Haz un área de {n} cuadrados', area: 'Área {n}', edge: 'Perímetro {n}', sameEdge: '¡Mismo perímetro, distinta área!',
     modes: '¿Cómo quieres jugar?', version: 'Versión: {name}', film: 'Jugar y grabar', filmEnd: 'Terminar y compartir', bothHands: 'Enseña las dos manos para coger el instrumento', otherHand: 'Enseña también la otra mano', tuneDone: '¡Bravo! Puedes tocarla otra vez', perfect: 'Perfecto', good: 'Bien',
@@ -130,6 +135,11 @@ export default {
     compass: ['N', 'E', 'S', 'O'],
     alphabet: 'ABCDEFGHIJKLMNÑOPQRSTUVWXYZ',
     versions: {
+      split: { kolay: 'Un paso: desde 9 años', zor: 'Varios pasos: desde 11 años', usta: 'Experto: desde 13 años' },
+      acid: { kolay: 'Mira el color: desde 10 años', zor: 'Conoce el líquido: desde 12', usta: 'Concentración de H⁺: desde 14' },
+      atom: { kolay: 'Números a la vista: desde 11', zor: 'Lee la tarjeta: desde 13', iyon: 'Iones: desde 14 años' },
+      gears: { kolay: 'Una rueda: desde 7 años', zor: 'Dos ruedas: desde 10 años', iki: 'Juntos: 2 jugadores' },
+      prism: { kolay: 'Una luz: desde 7 años', zor: 'Luz dividida: desde 10 años', iki: 'Dos luces: juntos' },
       tug: { kolay: 'Tablas fáciles: desde 7 años', zor: 'Tablas difíciles: desde 9 años', iki: 'Dos jugadores' },
       treasure: { kolay: 'Isla de arena: desde 8 años', zor: 'Cuatro cuadrantes: desde 11 años', iki: 'Dos jugadores: tesoro oculto' },
       cashier: { kolay: 'Dinero justo: desde 6 años', zor: 'Dar el cambio: desde 8 años', iki: 'Dos jugadores' },
@@ -525,6 +535,36 @@ export default {
       steps: ['Elige la versión: tablas fáciles, tablas difíciles o dos jugadores.', 'Mira la multiplicación de arriba y calcula el resultado.', 'Mantén el dedo un momento sobre la carta correcta. Sin cámara basta con tocar.', 'Se juegan tres rondas. Con dos jugadores, las cartas de la izquierda son de uno y las de la derecha del otro.'],
       tips: ['Si tocas una carta equivocada tienes que esperar un momento, así que no te precipites.', 'Una multiplicación que no supiste vuelve un poco después.', 'El robot también se equivoca a veces y entonces aparece un signo de interrogación sobre él.', 'Dos jugadores también pueden usar el teclado: 1, 2, 3 a la izquierda y 4, 5, 6 a la derecha.'],
     },
+    prism: {
+      name: 'Luz y espejos', how: 'Gira los espejos y lleva la luz al cristal',
+      about: 'Una linterna brilla en la cueva oscura. La luz va recta y cambia de dirección al chocar con un espejo. Si giras bien los espejos, llega al cristal y lo hace brillar. Cuantos menos giros hagas, más estrellas conservas.',
+      steps: ['Elige la versión: una luz, luz dividida o dos luces para resolver juntos.', 'Sigue con la vista la luz de la linterna: ¿en qué espejo choca y adónde va después?', 'Mantén el dedo un momento sobre un espejo y girará. Sin cámara basta con tocar.', 'Cuando todos los cristales brillan, el mapa está resuelto. Hay ocho mapas.'],
+      tips: ['Una roca detiene la luz, así que tienes que rodearla.', 'El espejo de cristal rosa divide la luz: una parte sigue recta y otra gira.', 'Con dos luces, cada cristal quiere su propio color. Uno sigue el amarillo y el otro el azul.', 'Si te atascas, espera un poco: empezará a brillar un espejo que tienes que girar.'],
+    },
+    gears: {
+      name: 'Máquina de engranajes', how: 'Coloca los engranajes para que la rueda dorada gire bien',
+      about: 'El motor naranja gira, pero la rueda dorada está esperando. Pon engranajes en medio para llevarle el movimiento. Dos engranajes que se tocan giran en sentidos contrarios, así que importa cuántos pones. Cuando la rueda dorada gira como indica su flecha, la máquina funciona.',
+      steps: ['Elige la versión: una rueda, dos ruedas o una máquina para montar juntos.', 'Mira el motor naranja y la flecha de la rueda dorada.', 'Mantén el dedo un momento sobre un agujero vacío para poner un engranaje. Mantenlo sobre un engranaje para quitarlo. Sin cámara basta con tocar.', 'Cuando la rueda dorada se pone verde, la máquina está lista. Hay ocho máquinas.'],
+      tips: ['Si la rueda dorada está roja, gira al revés. Prueba a alargar el camino con un engranaje más.', 'Si tres engranajes se tocan entre sí, la máquina se atasca. Quita uno.', 'Cuantos menos engranajes uses, más estrellas conservas.', 'Si te atascas, espera un poco: el lugar correcto empezará a brillar.'],
+    },
+    atom: {
+      name: 'Construye un átomo', how: 'Añade protones, neutrones y electrones para construir el átomo',
+      about: 'Todo está hecho de átomos. Añade protones, neutrones y electrones para construir el átomo de la tarjeta. Los protones y neutrones van al núcleo y los electrones se colocan en las capas de alrededor. Cuando cambia el número de protones, también cambia el elemento.',
+      steps: ['Elige la versión: fácil con los números a la vista, leyendo la tarjeta o con iones.', 'Mira la tarjeta: el número de arriba a la derecha son los protones y el de arriba a la izquierda, los protones y neutrones juntos.', 'Mantén el dedo sobre una bola y se irán añadiendo partículas. El botón menos quita una. Sin cámara basta con tocar.', 'Cuando los tres números son correctos, el átomo está listo. Hay seis átomos.'],
+      tips: ['Para saber los neutrones, resta el número de la derecha al de la izquierda.', 'Un átomo sin carga tiene tantos electrones como protones.', 'En un ion, el signo más indica que faltan electrones y el menos, que sobran.', 'En la primera capa caben dos electrones y en la segunda, ocho. Si no quitas nada, conservas tres estrellas.'],
+    },
+    acid: {
+      name: 'Los colores del pH', how: 'Ordena los líquidos del más ácido al más básico',
+      about: 'El limón es agrio porque es ácido. El agua con jabón resbala porque es básica. El indicador de los tubos se pone rojo en un ácido, verde en agua pura y morado en una base. Ordena los tubos del más ácido al más básico.',
+      steps: ['Elige la versión: mirar el color, conocer el líquido por su nombre o leer la concentración de H⁺.', 'Mantén el dedo un momento sobre un tubo para elegirlo. Luego mantenlo sobre otro y cambiarán de sitio. Sin cámara basta con tocar.', 'El líquido más ácido va al principio y el más básico, al final. La escala de colores muestra el orden.', 'Cuando el orden es correcto, aparecen los valores de pH. Hay ocho estantes.'],
+      tips: ['El rojo y el naranja son ácidos, el verde es neutro y el azul y el morado son básicos.', 'Si los nombres no te ayudan, usa la gota morada: aparecen los colores, pero pierdes una estrella.', 'En la concentración, 10⁻² es mayor que 10⁻⁵, así que es más ácido.', 'Es solo un juego. Nunca pruebes, huelas ni mezcles productos de limpieza de verdad.'],
+    },
+    split: {
+      name: 'Separa la mezcla', how: 'Elige la herramienta correcta y separa la mezcla',
+      about: 'La arena y las limaduras de hierro están mezcladas, y la sal ha desaparecido en el agua. Usa un imán, un tamiz, papel de filtro y calor para separarlo todo. Cada material tiene su propiedad: el imán atrae el hierro, las piedritas no pasan por el tamiz y la sal se disuelve en agua. Encuentra la propiedad correcta y resolverás la mezcla.',
+      steps: ['Elige la versión: mezclas de un paso, de varios pasos o experto.', 'Mira la lista: ¿qué materiales hay en el vaso?', 'Mantén el dedo un momento sobre una herramienta y se pondrá a trabajar. Sin cámara basta con tocar.', 'Cuando cada material está en su tarro, la mezcla está resuelta. Hay ocho mezclas.'],
+      tips: ['El papel de filtro retiene la arena, pero no la sal disuelta en agua. Para la sal, evapora el agua.', 'El aceite flota en el agua y el embudo de decantación separa los dos.', 'Para separar arena y sal secas, añade agua primero.', 'Es solo un juego. Haz experimentos con calor únicamente con un adulto.'],
+    },
     simon: {
       name: 'Memoria de colores', how: 'Repite los colores en el mismo orden',
       about: 'Cuatro colores se encienden uno tras otro y tú repites el orden con las manos. En cada ronda se añade un color más.',
@@ -555,7 +595,7 @@ export default {
 <h2>Si la cámara no se abre</h2>
 <ul><li><strong>Si no diste permiso:</strong> toca el candado o el icono de ajustes de la barra de direcciones, permite la cámara y recarga la página.</li><li><strong>Si abriste el enlace dentro de otra aplicación:</strong> el navegador de las redes sociales a menudo no puede abrir la cámara. Copia el enlace y ábrelo en Safari o Chrome.</li><li><strong>Si otro programa usa la cámara:</strong> cierra la aplicación de videollamadas.</li></ul>
 <h2>Grabar un vídeo</h2>
-<p>Durante el juego, pulsa el botón rojo. En la primera grabación se pide permiso para el micrófono. Si no lo das, el vídeo solo lleva el sonido del juego. El vídeo se queda en tu dispositivo hasta que lo compartas. En los juegos de música el micrófono no se activa.</p>
+<p>Durante el juego, pulsa el botón rojo. En la primera grabación se pide permiso para el micrófono. Si no lo das, el vídeo solo lleva el sonido del juego. El vídeo se queda en tu dispositivo hasta que lo compartas. En los juegos de música el micrófono no se activa. En iPhone y iPad el micrófono nunca se activa y el vídeo lleva el sonido del juego, porque si no el dispositivo bajaría el volumen del juego.</p>
 <h2>Compartir el vídeo en redes sociales</h2>
 <ul><li><strong>En el teléfono:</strong> pulsa Compartir y elige una aplicación instalada, como Instagram, TikTok o WhatsApp.</li><li><strong>En el ordenador:</strong> pulsa el nombre del sitio. El vídeo se descarga y el sitio se abre en una pestaña nueva. Elige el vídeo descargado para subirlo.</li></ul>
 <h2>Para niños</h2>
@@ -592,6 +632,7 @@ export default {
 <h2>Contador de partidas</h2>
 <p>Contamos las partidas para saber qué juegos gustan más. Si juegas al menos 5 segundos, el sitio envía a nuestro servidor el nombre del juego, el número de partidas y de segundos, si jugaste con la cámara o tocando la pantalla y si fue en la página para televisión. Por el tipo de navegador que tu navegador envía por sí mismo en cada solicitud, el servidor distingue si es un teléfono, una tableta, un ordenador o un televisor. Solo se guardan totales por día, en Cloudflare. No guardamos tu dirección IP, tu tipo de navegador ni ningún número que te identifique, y no usamos cookies para esto. La base jurídica es nuestro interés legítimo en mejorar el sitio (art. 6.1.f del RGPD). Si tu navegador envía la señal «Global Privacy Control» o «Do Not Track», tu partida no se cuenta.</p>
 <p>Si llegas desde un vídeo, un anuncio o un artículo sobre nosotros, la dirección puede terminar con el nombre de ese enlace, por ejemplo <code>?k=tiktok</code>. En ese caso también contamos, como totales por día, cuántas veces se llegó por ese enlace, cuántas veces se empezó un juego y cuánto se jugó. Mientras navegas por el sitio, el nombre va solo en la dirección y no se guarda nada en tu dispositivo. Se aplican las mismas reglas que arriba.</p>
+<p>También contamos cuántas veces se abren páginas: al abrirse una, el sitio solo comunica a nuestro servidor que se ha abierto una página, no cuál. También de esto guardamos solo el total por día. Podemos mostrar públicamente los totales por día y los juegos más jugados; no identifican a nadie. Se aplican las mismas reglas que arriba.</p>
 <h2>Publicidad</h2>
 {ads}
 <h2>Menores</h2>

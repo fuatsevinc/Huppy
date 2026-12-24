@@ -27,6 +27,20 @@ const softball = () => { const cols = ['#f5203f', '#fdfdff', '#1268f0', '#fdfdff
 const football = () => { const g = (1 + Math.sqrt(5)) / 2, I = [], F = []; for (const a of [-1, 1]) for (const b of [-g, g]) I.push([0, a, b], [a, b, 0], [b, 0, a]); for (const a of [-1, 1]) for (const b of [-1, 1]) for (const c of [-1, 1]) F.push([a, b, c]); for (const a of [-1 / g, 1 / g]) for (const b of [-g, g]) F.push([a, 0, b], [0, b, a], [b, a, 0]); const N = l => l.map(v => new THREE.Vector3(...v).normalize()), P = N(I), H = N(F);
   const m = mat('#fff', { roughness: .36, clearcoat: .45, clearcoatRoughness: .3 }); m.bumpMap = grain(2048, 26000, 1, 2.6); m.bumpScale = .5;
   return sphere(n => { let p = -1, a = -1, b = -1; for (const v of P) p = Math.max(p, n.dot(v)); for (const v of H) { const d = n.dot(v); if (d > a) { b = a; a = d; } else if (d > b) b = d; } const e = p * 1.017 - a, s = e > 0 ? e : Math.min(-e, (a - b) * .62); return [col('#5e5b6c', e > 0 ? '#17151f' : '#fbfbfd', step(.002, .011, s)), 1 - step(0, 1, 1 - step(0, .05, s))]; }, m, 2.6); };
+// Huppio'nun yıldızlı topu: inci gibi parlak yüzey, altı büyük ve sekiz küçük kabartma yıldız, kıvrılan dikişler. Bilinen turnuva toplarının deseni değildir.
+const starball = () => {
+  const N = l => l.map(([v, r, c, turn]) => { const n = new THREE.Vector3(...v).normalize(), u = new THREE.Vector3(.31, .87, .39).cross(n).normalize(); return { n, u, w: new THREE.Vector3().crossVectors(n, u), r, c, turn }; });
+  const big = N([[[1, 0, 0], .56, '#00a3d6', .2], [[-1, 0, 0], .56, '#5a22c8', .9], [[0, 1, 0], .56, '#5a22c8', .4], [[0, -1, 0], .56, '#00a3d6', 1.1], [[0, 0, 1], .56, '#f0197d', .1], [[0, 0, -1], .56, '#f0197d', .7]]), small = N([-1, 1].flatMap(x => [-1, 1].flatMap(y => [-1, 1].map(z => [[x, y, z], .2, '#ff9d00', x * y * z * .4])))), stars = [...big, ...small];
+  // Köşeleri yuvarlak beş kollu yıldızın kenarına uzaklık; içeride artı.
+  const edge = (n, s) => { const c = n.dot(s.n); if (c < .5) return -1; const d = Math.acos(Math.min(1, c)), a = Math.atan2(n.dot(s.w), n.dot(s.u)) + s.turn, k = TAU / 5, b = Math.abs(((a % k) + k) % k - k / 2), x = d * Math.cos(b), y = d * Math.sin(b), R = s.r, q = R * .5, ex = q * Math.cos(k / 2) - R, ey = q * Math.sin(k / 2), L = Math.hypot(ex, ey); return ((R - x) * ey + y * ex) / L * 1 + R * .05; };
+  const m = mat('#fff', { roughness: .1, clearcoat: 1, clearcoatRoughness: .03, envMap: STUDIO, iridescence: .55, iridescenceIOR: 1.35, iridescenceThicknessRange: [180, 420] }), q = new THREE.Vector3();
+  return film(sphere(n => {
+    let e = -1, c = null; for (const s of stars) { const d = edge(n, s); if (d > e) { e = d; c = s.c; } }
+    const t = .5 * Math.sin(2.2 * n.y), X = n.x * Math.cos(t) - n.z * Math.sin(t), Z = n.x * Math.sin(t) + n.z * Math.cos(t); q.set(Math.abs(X), Math.abs(n.y), Math.abs(Z)); const o = [q.x, q.y, q.z].sort((a, b) => b - a), seam = o[0] - o[1];
+    const rim = step(-.026, -.012, e), fill = step(.002, .012, e), base = col('#8f97bd', '#eef0fb', step(.008, .034, seam));
+    return [e > -.03 ? (e > 0 ? col('#ffffff', c, fill) : base.lerp(new THREE.Color('#ffffff'), rim)) : base, 1 + .7 * step(-.03, .05, e) - .7 * (1 - step(0, .1, seam)) * (1 - rim)];
+  }, m, 3.2), 1, .97, .5);
+};
 const tennis = () => { const m = mat('#fff', { roughness: .95, clearcoat: 0, sheen: 1, sheenColor: '#f0ff9a', sheenRoughness: .35 }); m.bumpMap = grain(2048, 60000, .8, 2.2); m.bumpScale = 2.4;
   return sphere(n => { const s = Math.abs(n.z - .52 * Math.sin(2 * Math.atan2(n.y, n.x))) * .8; return [col('#fbfbf2', '#c4ec1c', step(.035, .055, s)), step(.02, .075, s)]; }, m, 1.8); };
 // İnce, gerilmiş yüzey: ortası ışığı geçirir ve biraz saydamdır, kenarları koyu ve doludur.
@@ -75,6 +89,35 @@ const text = (t, size, z, color = '#fff', line = '#1c1430') => { const m = new T
 
 // ad: [kuran işlev, çizim ayarı]
 // Harf küpü: ön, sağ ve üst yüzünde aynı harf. z ekseninde öne bakar, boyu 72.
+// At nalı mıknatıs, uçları aşağıda.
+export const horseshoe = (c = '#f0394a') => { const m = mat(c, { roughness: .22, clearcoat: 1 }), tip = mat('#eef2fa', { roughness: .2, metalness: .35, clearcoat: 1 }), arc = new THREE.Mesh(new THREE.TorusGeometry(36, 13, 24, 48, Math.PI), m), leg = (x, y, h, k) => at(new THREE.Mesh(new THREE.CylinderGeometry(13, 13, h, 32), k), x, y, 0); return G(at(arc, 0, -8, 0), leg(-36, 6, 28, m), leg(36, 6, 28, m), leg(-36, 31, 22, tip), leg(36, 31, 22, tip)); };
+export const iron = () => new THREE.Mesh(new THREE.CapsuleGeometry(3.6, 15, 6, 12), mat('#565e74', { roughness: .3, metalness: .5 }));
+// Deney tüpü: renkli sıvı, üstünde saydam boş cam ve ağız halkası.
+export const vial = c => {
+  const pts = [[0, 74]]; for (let i = 0; i <= 10; i++) { const a = i / 10 * Math.PI / 2; pts.push([Math.sin(a) * 24, 50 + Math.cos(a) * 24]); } const turn = p => new THREE.LatheGeometry(p.map(([x, y]) => new THREE.Vector2(x, -y)), 48);
+  const liquid = new THREE.Mesh(turn([...pts, [24, -18], [0, -18]]), mat(c, { roughness: .15, clearcoat: 1, side: THREE.DoubleSide, emissive: c, emissiveIntensity: .2 })), glass = new THREE.Mesh(turn([[24.5, -18], [24.5, -62]]), mat('#cfeaff', { transparent: true, opacity: .6, roughness: .08, clearcoat: 1, side: THREE.DoubleSide })), shine = new THREE.Mesh(new THREE.CapsuleGeometry(3, 62, 8, 16), mat('#fff', { roughness: .2, emissive: '#fff', emissiveIntensity: .5 }));
+  return G(liquid, glass, at(ring(25, 4.5, mat('#e6f4ff', { roughness: .15, clearcoat: 1 })), 0, -62, 0, Math.PI / 2), at(shine, -12, 6, 20.5));
+};
+// Atom: ortada proton ve nötronlar, çevresinde eğik halkalarda elektronlar.
+export const atomic = () => {
+  const m = c => mat(c, { roughness: .22, clearcoat: 1 }), dot = (r, c, x, y, z) => at(new THREE.Mesh(new THREE.SphereGeometry(r, 40, 28), m(c)), x, y, z);
+  const orbit = (a, c, k) => { const o = G(ring(66, 3.2, m(c)), dot(9, '#4fc3ff', Math.cos(k) * 66, Math.sin(k) * 66, 0)); o.rotation.set(1.15, 0, 0); const g = G(o); g.rotation.z = a; return g; };
+  return G(dot(15, '#ff5a5f', -11, -8, 8), dot(15, '#c3cbe0', 12, -9, 6), dot(15, '#ff5a5f', 9, 12, 10), dot(15, '#c3cbe0', -10, 12, 6), dot(15, '#ff5a5f', 0, 1, 18), orbit(0, '#ffcb2e', .4), orbit(Math.PI / 3, '#ffcb2e', 2.6), orbit(-Math.PI / 3, '#ffcb2e', 4.4));
+};
+// Dişli çark: on iki diş, ortasında göbek.
+export const cogwheel = (c, hub = '#fff') => {
+  const p = []; for (let i = 0; i < 12; i++) for (const [k, q] of [[-.3, 54], [-.17, 68], [.17, 68], [.3, 54]]) { const v = (i + k) * Math.PI / 6; p.push([Math.cos(v) * q, Math.sin(v) * q]); }
+  return G(slab(p, 18, 4, mat(c, { roughness: .28, clearcoat: 1 })), at(ring(36, 4, mat(c, { roughness: .28, clearcoat: 1 })), 0, 0, 13), at(new THREE.Mesh(new THREE.SphereGeometry(18, 40, 28), mat(hub, { roughness: .25, clearcoat: 1 })), 0, 0, 12, 0, 0, 0, [1, 1, .5]));
+};
+// Ayaklı, köşeli ayna. Yuvarlak ve saplı olunca büyüteç sanılıyordu.
+export const looking = c => {
+  const m = mat(c, { roughness: .25, clearcoat: 1 }), sq = (w, h, r) => { const s = new THREE.Shape(); s.moveTo(-w + r, -h); s.lineTo(w - r, -h); s.quadraticCurveTo(w, -h, w, -h + r); s.lineTo(w, h - r); s.quadraticCurveTo(w, h, w - r, h); s.lineTo(-w + r, h); s.quadraticCurveTo(-w, h, -w, h - r); s.lineTo(-w, -h + r); s.quadraticCurveTo(-w, -h, -w + r, -h); return s; };
+  const back = new THREE.Mesh(new THREE.ExtrudeGeometry(sq(46, 58, 16), { depth: 8, bevelEnabled: true, bevelSize: 4, bevelThickness: 4, bevelSegments: 5 }), m), geo = new THREE.ShapeGeometry(sq(37, 49, 10), 12), p = geo.attributes.position, uv = geo.attributes.uv; for (let i = 0; i < p.count; i++) uv.setXY(i, (p.getX(i) + 37) / 74, (p.getY(i) + 49) / 98);
+  const face = new THREE.Mesh(geo, mat('#fff', { map: texture(256, 256, q => { const g = q.createLinearGradient(0, 0, 256, 256); g.addColorStop(0, '#e8f8ff'); g.addColorStop(.5, '#8fcdf0'); g.addColorStop(1, '#d9f3ff'); q.fillStyle = g; q.fillRect(0, 0, 256, 256); q.strokeStyle = '#ffffffe0'; q.lineCap = 'round'; for (const [k, w] of [[0, 26], [52, 12]]) { q.lineWidth = w; q.beginPath(); q.moveTo(40 + k, 170 + k * .5); q.lineTo(140 + k, 70 + k * .5); q.stroke(); } }), roughness: .08, clearcoat: 1 }));
+  return G(at(back, 0, -14, -8), at(face, 0, -14, 5), at(new THREE.Mesh(new THREE.CapsuleGeometry(7, 18, 10, 24), m), 0, 58, 0), at(new THREE.Mesh(new THREE.CapsuleGeometry(9, 56, 10, 24), m), 0, 74, 4, 0, 0, Math.PI / 2));
+};
+// Kristal: iki ucu sivri altıgen taş.
+export const crystal = c => { const m = mat(c, { roughness: .08, clearcoat: 1, flatShading: true, emissive: c, emissiveIntensity: .25 }); return G(at(new THREE.Mesh(new THREE.CylinderGeometry(34, 60, 30, 6), m), 0, -32, 0), at(new THREE.Mesh(new THREE.CylinderGeometry(60, 0, 84, 6), m), 0, 25, 0)); };
 // Hazine haritası.
 export const chart = () => { const m = mat('#fff', { map: texture(512, 448, (q, w, h) => { q.fillStyle = '#f8d992'; q.fillRect(0, 0, w, h); q.strokeStyle = '#b9772a90'; q.lineWidth = 6; for (let i = 1; i < 6; i++) { q.beginPath(); q.moveTo(40 + i * 78, 30); q.lineTo(40 + i * 78, 400); q.moveTo(40, 400 - i * 70); q.lineTo(480, 400 - i * 70); q.stroke(); } q.lineCap = 'round'; q.lineWidth = 16; q.strokeStyle = '#e3264a'; q.beginPath(); q.moveTo(40, 400); q.lineTo(490, 400); q.stroke(); q.strokeStyle = '#1766e0'; q.beginPath(); q.moveTo(40, 400); q.lineTo(40, 28); q.stroke(); q.setLineDash([2, 28]); q.strokeStyle = '#5b3416'; q.beginPath(); q.moveTo(40, 400); q.lineTo(196, 400); q.lineTo(196, 190); q.stroke(); q.setLineDash([]); q.strokeStyle = '#e3264a'; q.lineWidth = 26; q.beginPath(); q.moveTo(160, 154); q.lineTo(232, 226); q.moveTo(232, 154); q.lineTo(160, 226); q.stroke(); }), roughness: .6 }); const b = box(152, 134, 10, 8, mat('#e0ab55', { roughness: .6 })), Z = new THREE.Box3().setFromObject(b).max.z + .5; return G(b, at(new THREE.Mesh(new THREE.PlaneGeometry(142, 124), m), 0, 0, Z)); };
 // Oyunun parası: önü oyundaki çizimin aynısı.
@@ -89,7 +132,7 @@ export const PROPS = {
   portakal: [() => G(ball(77, peel('portakal', 1.6), 96), stem(0, -74, 12), leaf(22, -78, 14, .2))], karpuz: [() => at(melon(), 0, 0, 0, .35, .3, .5)],
   limon: [() => G(at(lathe([[0, 86], [7, 82], [13, 72], [34, 58], [55, 30], [60, 0], [55, -30], [34, -58], [13, -72], [7, -80], [0, -83]], peel('limon', 1.2)), 0, 0, 0, 0, 0, Math.PI / 2 - .25))],
   erik: [() => G(at(lathe([[0, 62], [12, 68], [42, 64], [70, 34], [76, 0], [66, -38], [38, -66], [0, -74]], mat(FRUIT.erik[0], { roughness: .35, clearcoat: .7 })), 0, 4, 0, .2), stem(0, -62, 22), leaf(24, -76, 10, .3))],
-  ...Object.fromEntries(Object.keys(FRUIT).map(n => ['iç-' + n, [() => half(n)]])), bomba: [bomb], yıldız: [star], top: [() => at(softball(), 0, 0, 0, .5, .3, .35)], futbol: [() => at(football(), 0, 0, 0, .3, .25, .1)], tenis: [() => at(tennis(), 0, 0, 0, .4, .5, .3)],
+  ...Object.fromEntries(Object.keys(FRUIT).map(n => ['iç-' + n, [() => half(n)]])), bomba: [bomb], yıldız: [star], top: [() => at(softball(), 0, 0, 0, .5, .3, .35)], futbol: [() => at(football(), 0, 0, 0, .3, .25, .1)], yıldıztop: [() => at(starball(), 0, 0, 0, .35, .5, .1)], tenis: [() => at(tennis(), 0, 0, 0, .4, .5, .3)],
   ...Object.fromEntries(['#ff3151', '#1f78ff', '#1fbf48', '#ff8412', '#a944ff'].map((c, i) => ['balon' + i, [() => balloon(c)]])), balon9: [() => G(balloon('#ffc21f'), at(text('+5', 56, 0), 0, -12, 72))],
   köstebek: [() => mole('#a2683a', '#eec79a')], altınköstebek: [() => mole('#ffc21f', '#fff0bd')], kirpi: [hog], taş: [rock], kağıt: [paper], makas: [scissors], boks: [boxing], raket: [racket], engel: [hurdle], piyano: [pianoIcon], dalga: [waves], tel: [wires],
   eldiven: [() => { const h = hand('open', 0, 62, 118, 0, false, { tone: '#ffcb2e', sleeve: '#e5263c', cuff: '#fff', z: 0 }); return at(h, 2, 6, 0, 0, 0, 0, 1.0); }], el: [() => hand('open', 0, 60, 132, 0, false, { z: 0 })],
@@ -122,6 +165,16 @@ export const PROPS = {
   hazine: [() => at(G(at(G(SEA_ART['s-sandık']()), -4, 14, 0, 0, 0, 0, .92), at(G(ANIMALS.balık()), 40, 52, 60, 0, 0, -.12, .42)), 0, 0)],
   // Ördek ve arkasındaki gölgesi.
   gölge: [() => G(at(G(PROPS.ördek[0]()), -16, 16, 40, 0, 0, 0, .8), at(dark(G(PROPS.ördek[0]())), 14, -14, -60, 0, 0, 0, .84))],
+  // At nalı mıknatıs ve ona gelen demir parçaları.
+  miknatis: [() => G(at(horseshoe(), 0, -12, 0, .1, -.2, .12, .95), ...[[-34, 62, .4], [-14, 70, 1.3], [18, 66, -.5], [40, 60, .9], [4, 54, .1]].map(([x, y, a]) => at(iron(), x, y, 10, 0, 0, a)))],
+  // Üç renkli deney tüpü.
+  tup: [() => G(at(vial('#f03e28'), -44, 4, 0, .1, .1, .22, .82), at(vial('#4cbf4a'), 0, 0, 10, .1, .1, 0, .9), at(vial('#6a3fc8'), 44, 4, 0, .1, .1, -.22, .82))],
+  // Çekirdeği ve üç yörüngesi olan atom.
+  cekirdek: [() => atomic()],
+  // İç içe geçmiş iki dişli.
+  disli: [() => G(at(cogwheel('#ffcb2e'), -20, 18, 0, .15, .25, 0, .8), at(cogwheel('#6fb4ff'), 42, -42, 0, .15, .25, Math.PI / 12, .55))],
+  // El aynası, üstüne gelen ışık ve kristal.
+  ayna: [() => G(at(looking('#8a4dff'), -14, 4, 0, .1, -.25, -.5, .95), at(crystal('#4fd8ff'), 48, 40, 40, .1, .3, .12, .48))],
   // Çarpım küpleri.
   carpim: [() => G(letterCube('7', '#1e7bff', -40, -38, 0, .3, .98), letterCube('×', '#ffb31a', 42, -30, 8, -.25, .8), letterCube('8', '#ff3d5a', 4, 42, 30, -.1, 1.02))],
   // Hazine haritası: ızgara, kesik yol ve çarpı.
@@ -235,7 +288,7 @@ export const dark = g => { const m = new THREE.MeshBasicMaterial({ color: '#3a2f
 export const place = (name, x, y, r, rz = 0, z = 40, rx = 0, ry = 0) => { const g = G(PROPS[name][0]()), t = G(g); if (name.startsWith('balon')) g.add(tube([V(0, 84), V(-7, 96), V(6, 112), V(-4, 128)], 1.3, mat('#fff'))); at(g, 0, 0, 0, rx + (PROPS[name][1]?.tilt || 0), ry, 0); return at(t, x, y, z, 0, 0, rz, r / 80); };
 
 // Yuvarlanan toplar: top kendi ekseninde döner, ışık yerinde kalır. Kareler 6 sütun 4 satır, yarıçap karenin %44'ü.
-export const ROLL = { top: [softball, 256], futbol: [football, 256], tenis: [tennis, 128] };
+export const ROLL = { top: [softball, 256], futbol: [football, 256], tenis: [tennis, 128], yıldıztop: [starball, 320] };
 export function roll(name) {
   const [make, s] = ROLL[name], m = make(), [c, x] = cv(s * 6, s * 4), axis = new THREE.Vector3(.42, .5, 1).normalize(), base = new THREE.Quaternion().setFromEuler(new THREE.Euler(.5, .3, .35));
   for (let i = 0; i < 24; i++) { m.quaternion.setFromAxisAngle(axis, -i / 24 * TAU).multiply(base); x.imageSmoothingQuality = 'high'; x.drawImage(render(G(m), 80 / .44, 80 / .44, { scale: s * 2 / (80 / .44), cx: 0, cy: 0, flat: true }), i % 6 * s, (i / 6 | 0) * s, s, s); }

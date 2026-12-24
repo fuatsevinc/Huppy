@@ -8,10 +8,14 @@ Hangi oyunun ne kadar oynandığını telefon, bilgisayar, televizyon ve tablet 
 | Kayıt | `functions/api/sayac.js`, `src/server/sayac.js` |
 | İstatistik sayfası (`/istatistik/`) | `functions/istatistik/index.js`, `src/server/istatistik.js` |
 | Bağlantıyla gelenler | `src/data/kaynaklar.js` (adlar), `src/scripts/kaynak.js`, `src/scripts/ziyaret.js` |
+| Sayfa açılışı | `src/scripts/ziyaret.js`, `sayfa` tablosu |
+| Herkese açık özet (`/api/ozet`) | `functions/api/ozet.js` |
 | Popüler sıra | `functions/api/populer.js`, `src/data/populer.js` |
 
 - **Tur:** en az 5 saniye gerçekten oynanan her oyun. Tekrar oynamak yeni turdur.
 - **Saklanan:** gün, oyun, cihaz türü, kamerayla mı dokunarak mı, tur ve saniye toplamı. Kişiye ait satır, IP adresi, tarayıcı türü, kimlik ya da çerez yoktur. Bu yüzden kişi sayısı da bilinmez.
+- **Sayfa açılışı:** her sayfa açılışı günün toplamına eklenir. Hangi sayfa olduğu yazılmaz.
+- **Herkese açık özet:** `/api/ozet` son 28 günün sayfa, tur ve süre toplamlarını, son 7 günün en çok oynanan 10 oyununu parolasız verir; telefon widget'ı bunu okur. Beş dakika önbellekte kalır. Cihaz ve kaynak bilgisi eklenmez.
 - **Bağlantıyla gelenler:** video, reklam ve tanıtım bağlantısının sonuna `?k=ad` eklenir, örneğin `https://huppio.com/tr/?k=tiktok`. O adla kaç kez gelindiği, kaçında oyuna başlandığı, tur ve süre günlük toplanır. Yalnızca `src/data/kaynaklar.js` içindeki adlar sayılır, yeni kampanya oraya bir satırdır. Ad sayfadan sayfaya adreste taşınır (`tiktok.2` geziyor, `tiktok.3` oyuna başladı), cihazda saklanmaz. Hangi oyunun oynandığı kaynakla birlikte tutulmaz.
 - **Reklam verirken:** Google Ads'te otomatik etiketleme kapatılır, yoksa adrese tıklama numarası (`gclid`) eklenir.
 - **Eklenmeyecek:** ziyaretçiyi tanıyan numara, tarayıcı parmak izi, dış ölçüm hizmeti. Bunlar izin kutusu ister ve çocuklar için uygun değildir. Ölçüm genişlerse gizlilik metinleri de değişir.

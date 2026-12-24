@@ -39,12 +39,18 @@ import './route.js';
 import './cashier.js';
 import './treasure.js';
 import './tug.js';
+import './prism.js';
+import './gears.js';
+import './atom.js';
+import './acid.js';
+import './split.js';
 import './brick.js';
 import './sling.js';
 import './sketch.js';
 import './lens.js';
 import { FACE } from './face.js';
 import './handsfree.js';
+import { paceOf, tuneOf } from './sfx.js';
 import { Studio } from './studio.js';
 import { skeleton } from './body.js';
 import { drawFront } from './hand.js';
@@ -116,9 +122,12 @@ function closeSound() { sound?.ctx.suspend().catch(() => {}); routeSound('auto')
 // Telefon araması, başka uygulamaya geçiş ya da kameranın açılması sesi durdurabilir. Oyun sürüyorsa ses yeniden açılır.
 function wakeSound() { if (sound && running && live() && !document.hidden && sound.ctx.state !== 'running') sound.ctx.resume().catch(() => {}); }
 for (const e of ['pointerdown', 'pointerup', 'keydown']) addEventListener(e, wakeSound, true);
-// Kamera açılırken iPhone'da ses "çalışıyor" görünüp saati durabilir: saat iki saniye ilerlemezse ses kapatılıp açılır.
-let clockWas = -1, clockAt = 0;
-function watchSound(now) { const c = sound?.ctx; if (!c || c.state !== 'running' || c.currentTime !== clockWas) { clockWas = c?.currentTime ?? -1; clockAt = now; } else if (now - clockAt > 2000) { clockAt = now; c.suspend().then(wakeSound, () => {}); } }
+// iPhone bazen sesi "çalışıyor" gösterir ama saati ilerlemez, hiçbir şey duyulmaz. Saat durduysa ses kapatılıp açılır.
+let beatAt = 0, beatWas = -1;
+function checkSound(now) {
+  if (!sound || now - beatAt < 1500) return; const t = sound.ctx.currentTime, stuck = sound.ctx.state === 'running' && t === beatWas; beatAt = now; beatWas = t;
+  if (stuck) sound.ctx.suspend().then(wakeSound, () => {});
+}
 // Ses düğmesi. Seçim yalnızca düğmeye basılınca bu cihazda saklanır.
 let muted = false; try { muted = localStorage.getItem('ses') === 'kapali'; } catch { /* depo kapalı, ses açık başlar */ }
 function showMute() { const b = $('mute'); b.setAttribute('aria-pressed', muted); b.setAttribute('aria-label', muted ? T.unmute : T.mute); }
@@ -221,10 +230,10 @@ function tick() {
   if (R) { R.render(frame, handC, objs); ox.drawImage(R.canvas, 0, 0); } else ox.drawImage(frame, 0, 0); strs.draw(ox, now, dt, hudA > .3 ? active : null); drawHud(now, dt); if (hudInVideo) ox.drawImage(hud, 0, 0); finishFrame(now);
 }
 function finishFrame(now) {
+  checkSound(now);
   if (rec) signature();
   if (rec) $('time').textContent = clock(now - rec.t0);
   if (!touch) handButtons(now);
-  watchSound(now);
 }
 // Paylaşılan videolarda sitenin adı görünür.
 const ADDRESS = SITE.url ? new URL(SITE.url).host : SITE.name;   // videoyu gören siteyi bulsun
@@ -243,6 +252,7 @@ function playGame(now, dt) {
   if (touch) { if (on && !game.over) { if (game.def.body) { body = touch.body(game, dt); tracks = []; } else tracks = touch.hands(game, dt); } else tracks = []; }
   else if (game.def.family) trackFamily(now); else (usesBody(mode) ? trackBody : trackHands)(now); for (const t of tracks) { t.aim = t.size = t.grab = null; t.onStrip = t.busy = false; }
   if (on) { const t = game.t; game.body = body; game.faces = faces; game.update(Math.min(dt, .12), game.def.body ? [] : tracks); counter.add(game.t - t); }
+  sound?.music(on && !game.over ? tuneOf(game.def) : null, !!rec && !quiet(), paceOf(game));
   ox.drawImage(frame, 0, 0); if (touch && body) { touch.drawPlayer(ox, body.p, touch.S); if (mode === 'pose') touch.drawGrips(ox, body.p, touch.S); } else if (body && game.def.body) skeleton(ox, body.p, U * .006);
   // El çizgileri oyunun altında kalır, yazıların ve resimlerin üstünü örtmez. Ekranı kaplayan tahtada (front) ise el ve çizgileri öne gelir.
   // Resimlerin elin altında kalmaması gereken oyunda (behind) el, zeminin üstüne ama resimlerin arkasına çizilir: oyun uygun yerde handsBehind'ı çağırır.
@@ -520,7 +530,8 @@ async function askMic() {
 }
 $('rec').onclick = () => rec ? rec.m.stop() : record();
 // Müzik oyunlarında mikrofon açılmaz: hoparlörden çıkan ses ikinci kez kaydedilir, müzik yankılanırdı.
-const quiet = () => !!touch || !!game?.def.music;
+// iPhone ve iPad'de de açılmaz: mikrofon açıkken sistem oyunun sesini kısar ya da kulaklık hoparlörüne verir (WebKit hatası 236219), oyuncu oynarken ses duymaz.
+const quiet = () => apple || !!touch || !!game?.def.music;
 async function record() {
   const type = ['video/mp4;codecs=avc1.42E01F,mp4a.40.2', 'video/mp4', 'video/webm;codecs=vp9,opus', 'video/webm'].find(t => window.MediaRecorder?.isTypeSupported(t));
   if (!type || !out.captureStream) { toast(T.noRec); return; }
@@ -541,23 +552,41 @@ function finish(blob) {
 let saved = null;
 // Uygulamada (uygulama/kaynak/uygulama.js) video galeriye yazılır, tarayıcıda iner.
 function download() { if (saved === clip) return; saved = clip; if (window.huppioApp) return window.huppioApp.save(clip); const a = document.createElement('a'); a.href = $('play').src; a.download = clip.name; a.click(); }
+// iPhone ve iPad'de bir site Fotoğraflar'a doğrudan yazamaz. Tek yol sistemin paylaşma ekranındaki "Videoyu Kaydet"tir. iPad kendini Mac diye tanıtır.
+const apple = /iPhone|iPad|iPod/.test(navigator.userAgent) || /Mac/.test(navigator.platform) && navigator.maxTouchPoints > 1;
+const canShare = () => !!navigator.canShare?.({ files: [clip] }), touchy = matchMedia('(pointer: coarse)'), photos = () => apple && !window.huppioApp && canShare();
 function shareOptions() {
-  const can = !!navigator.canShare?.({ files: [clip] }), touch = matchMedia('(pointer: coarse)').matches;
-  $('share').hidden = !grown || !can; $('social').hidden = !grown || can && touch; $('adult').hidden = grown; $('gate').hidden = true;
-  $('smsg').textContent = !grown ? '' : clip.type.includes('mp4') ? T.permit : T.webm;
+  const can = canShare(), touch = touchy.matches;
+  $('share').hidden = !grown || !can; $('social').hidden = !grown || can && touch; $('adult').hidden = grown; gate(false);
+  $('save').textContent = photos() ? T.savePhotos : T.save;
+  $('smsg').textContent = [photos() ? T.photosHint : grown && can && touch && T.shareHint, grown && (clip.type.includes('mp4') ? T.permit : T.webm)].filter(Boolean).join(' ');
   $(grown && can ? 'share' : 'save').focus({ preventScroll: true });
 }
 // Paylaşma bir büyüğün işidir: önce çarpma sorusu. Küçük çocukları durdurur, yaş doğrulaması değildir. Cevap hiçbir yere yazılmaz, sayfa kapanınca unutulur.
-let grown = false, answer = 0;
-$('adult').onclick = () => { const n = () => 6 + (Math.random() * 4 | 0), a = n(), b = n(); answer = a * b; $('gask').textContent = fill(T.adultAsk, { a, b }); $('gnum').value = ''; $('smsg').textContent = ''; $('gate').hidden = false; $('adult').hidden = true; $('gnum').focus(); };
-$('gate').onsubmit = e => { e.preventDefault(); if (+$('gnum').value === answer) { grown = true; shareOptions(); } else { $('gate').hidden = true; $('adult').hidden = false; $('smsg').textContent = T.adultNo; $('adult').focus(); } };
-$('share').onclick = async () => {
-  try { await navigator.share({ files: [clip] }); }
-  catch (e) { if (e.name === 'AbortError') return; console.warn(e); download(); $('smsg').textContent = T.shareFail; }
+// Yanlış cevapta soru ekranda kalır ve değişmez, büyük neyin yanlış olduğunu görür. Doğru cevapta telefonda istenen ekran hemen açılır.
+let grown = false, sum = null;
+function gate(open) { $('done').classList.toggle('soru', open); $('gate').hidden = !open; }
+function ask() {
+  const n = () => 6 + (Math.random() * 4 | 0); sum ||= { a: n(), b: n() }; $('gsum').textContent = `${sum.a} × ${sum.b} = ?`;
+  $('gnum').value = $('gmsg').textContent = $('smsg').textContent = ''; $('play').pause(); gate(true); $('gnum').focus();
+}
+$('adult').onclick = ask;
+$('gate').onsubmit = e => {
+  e.preventDefault(); const said = $('gnum').value.trim();
+  if (+said === sum.a * sum.b) { grown = true; $('gnum').blur(); shareOptions(); if (canShare() && touchy.matches) sheet(); return; }
+  $('gmsg').textContent = fill(T.adultNo, { n: said, ...sum }); $('gnum').value = ''; $('gnum').focus();
 };
-$('save').onclick = async () => { saved = null; try { await download(); $('smsg').textContent = T.saved; } catch (e) { console.warn(e); saved = null; $('smsg').textContent = T.saveFail; } };
+$('gback').onclick = () => { shareOptions(); $('play').play().catch(() => {}); };
+async function sheet() {
+  try { await navigator.share({ files: [clip] }); }
+  catch (e) { if (e.name === 'AbortError') return; console.warn(e); try { await download(); $('smsg').textContent = T.shareFail; } catch (e) { console.warn(e); saved = null; $('smsg').textContent = T.saveFail; } }
+}
+$('share').onclick = sheet;
+// Video nereye gitti: uygulamada galeriye, paylaşma ekranı olmayan iPhone'da Dosyalar uygulamasına, ötekilerde İndirilenler klasörüne.
+const savedText = () => window.huppioApp ? T.savedApp : apple ? T.savedIos : T.saved;
+$('save').onclick = async () => { if (photos()) return grown ? sheet() : ask(); saved = null; try { await download(); $('smsg').textContent = savedText(); } catch (e) { console.warn(e); saved = null; $('smsg').textContent = T.saveFail; } };
 for (const a of $('social').querySelectorAll('a')) a.onclick = () => { download(); $('smsg').textContent = fill(T.savedOpen, { name: a.textContent }); };
-$('again').onclick = () => { $('play').pause(); URL.revokeObjectURL($('play').src); $('play').removeAttribute('src'); $('done').hidden = true; clip = null; running = true; wakeSound(); game?.hold(); lastUse = performance.now(); requestAnimationFrame(tick); };
+$('again').onclick = () => { gate(false); $('play').pause(); URL.revokeObjectURL($('play').src); $('play').removeAttribute('src'); $('done').hidden = true; clip = null; running = true; wakeSound(); game?.hold(); lastUse = performance.now(); requestAnimationFrame(tick); };
 addEventListener('pagehide', () => counter.flush());
 document.addEventListener('visibilitychange', () => { if (document.hidden) { counter.flush(); game?.stop(); sound?.ctx.suspend().catch(() => {}); } if (document.hidden && rec) rec.m.stop(); else if (!document.hidden && live()) { wakeSound(); game?.hold(); if (stream) video.play().catch(() => {}); } });
 // Test için iç durum.

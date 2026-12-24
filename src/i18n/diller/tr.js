@@ -42,12 +42,12 @@ export default {
     share: 'Paylaş', save: 'Videoyu indir', back: 'Oyuna dön', social: 'Sosyal medyada paylaş', upload: 'Buradan yükle:',
     camAsk: 'Kamera izni isteniyor…', camNone: 'Bu cihazda kamera bulunamadı. Kameralı bir telefon, tablet ya da bilgisayarla dene.', camBusy: 'Kamerayı başka bir uygulama kullanıyor. Onu kapatıp tekrar dene.',
     camFail: 'Kamera açılamadı. Tarayıcının adres çubuğundan kameraya izin ver. Bağlantıyı bir uygulamanın içinde açtıysan Safari ya da Chrome’da aç.',
-    camLost: 'Kamera kapandı', camLostNote: 'Kamerayı başka bir uygulama almış ya da kablosu çıkmış olabilir. Puanın duruyor.', camAgain: 'Kamerayı yeniden aç', netLost: 'Oyun yüklenemedi', netLostNote: 'İnternet bağlantını kontrol edip yeniden dene.', retry: 'Yeniden dene', adult: 'Büyükler için: paylaş', adultAsk: 'Paylaşmayı bir büyük açmalı. {a} × {b} kaç eder?', adultOk: 'Tamam', adultNo: 'Olmadı. Bir büyüğünden yardım iste.',
+    camLost: 'Kamera kapandı', camLostNote: 'Kamerayı başka bir uygulama almış ya da kablosu çıkmış olabilir. Puanın duruyor.', camAgain: 'Kamerayı yeniden aç', netLost: 'Oyun yüklenemedi', netLostNote: 'İnternet bağlantını kontrol edip yeniden dene.', retry: 'Yeniden dene', adult: 'Büyükler için: paylaş', adultAsk: 'Burayı bir büyük açmalı. Çarpmanın sonucunu yaz.', adultOk: 'Tamam', adultNo: '{n} doğru değil. {a} ile {b} sayısını çarp, sonucu yaz.', gateBack: 'Videoya dön',
     trackFirst: 'Hareket takibi yükleniyor (yalnızca ilk seferde)…', preparing: 'Hazırlanıyor…', trackFail: 'Hareket takibi yüklenemedi. Bağlantını kontrol edip tekrar dene.', trackWait: 'Hareket takibi yükleniyor…',
     objFail: 'Nesne tanıma yüklenemedi. Tel çizmeye devam edebilirsin.', paintFail: 'Bu cihazda nesne boyama çalışmıyor, tel çizebilirsin.', objWait: 'Nesne tanıma yükleniyor, birazdan tekrar dene.', objMiss: 'Nesneyi ayıramadım. Biraz yaklaştırıp ortasını göster.', objGone: 'Nesne görüntüden çıktı.', sizeSet: 'Boyut sabitlendi.',
     hintPoint: 'Bir nesneyi işaret parmağınla göster ve bekle', hintPinch: 'İki elinle çimdikle, ellerini ayır ve bırak: havada tel çiz', hintScale: 'Sağdan rengini, soldan boyutunu parmağınla seç', hintString: 'Parmağınla tellere vur; skala için nesneyi ya da teli göster', percent: '%{n}',
     noRec: 'Bu tarayıcı video kaydını desteklemiyor.', permit: 'Videoda başkası varsa paylaşmadan önce izin al.', webm: 'Bu tarayıcı WebM video çeker, bazı sosyal medya siteleri bunu kabul etmez. Güncel Safari ya da Chrome ile çekersen MP4 olur.',
-    shareFail: 'Paylaşma ekranı açılamadı, video indirildi. Uygulamadan videoyu seçerek paylaşabilirsin.', saved: 'Video indirildi.', savedOpen: 'Video indirildi. {name} yeni sekmede açıldı, oradan İndirilenler klasöründeki videoyu seç.',
+    shareFail: 'Paylaşma ekranı açılamadı, video indirildi. Uygulamadan videoyu seçerek paylaşabilirsin.', saved: 'Video indirildi. İndirilenler klasöründe bulabilirsin.', savedIos: 'Tarayıcı sorarsa indirmeyi onayla. Video, Dosyalar uygulamasında İndirilenler klasörüne gider.', savePhotos: 'Fotoğraflar’a kaydet', photosHint: 'Açılan ekranda “Videoyu Kaydet”i seç, video Fotoğraflar’a gider.', savedApp: 'Video galeriye kaydedildi.', shareHint: 'Paylaş düğmesine bas. Açılan ekranda WhatsApp, Instagram ve telefonundaki diğer uygulamalar çıkar.', savedOpen: 'Video indirildi. {name} yeni sekmede açıldı, oradan İndirilenler klasöründeki videoyu seç.',
     adBreak: 'Örnek: oyunlar arasındaki tam ekran reklam burada görünecek', adGo: 'Devam et',
     handShow: 'Elini kameraya göster', handWait: 'Elini göster, oyun seni bekliyor', level: 'Seviye {n}', missed: 'Kaçtı', series: '{n} seri!',
     record: 'Yeni rekor!', over: 'Oyun bitti', toStar: '{p} puan daha: {n} yıldız', allStars: 'Üç yıldızın üçü de senin', longest: 'En uzun seri {n}',
@@ -95,6 +95,11 @@ export default {
       cashier: 'Paralara dokunup tutarı tablaya koy, sonra yeşil düğmeyle müşteriye ver',
       treasure: 'İpucundaki noktaya dokun: ilk sayı sağa sola, ikinci sayı yukarı aşağı',
       tug: 'Çarpımın sonucunu taşıyan karta rakibinden önce dokun',
+      prism: 'Aynalara dokunup çevir, ışığı kristale ulaştır',
+      gears: 'Deliklere dokunup dişli tak, altın çarkı ok yönünde döndür',
+      atom: 'Toplara dokunup parçacık ekle, karttaki atomu kur',
+      acid: 'İki tüpe sırayla dokun, yerleri değişsin; asitten baza diz',
+      split: 'Karışıma bak, onu ayıracak araca dokun',
       simon: 'Yanan renklere aynı sırayla dokun',
       rps: 'Taşa, kağıda ya da makasa dokun',
       beat: 'Top halkaya gelince halkaya dokun',
@@ -124,7 +129,7 @@ export default {
     xrayParts: ['Başparmak', 'İşaret parmağı', 'Orta parmak', 'Yüzük parmağı', 'Serçe parmak', 'Bilek', 'Avuç'], xrayOnly: 'Pencerede yalnız bu görünsün: {part}', xrayHa: 'Ha ha ha!', xrayNote: 'Bu bir çizim, gerçek röntgen değil',
     xrayTasks: { el: 'Bütün bir eli pencereye sığdır', kafa: 'Bir kafayı pencereye sığdır', gozler: 'Yalnız gözler görünsün, ağız dışarıda kalsın', disler: 'Yalnız dişler görünsün, gözler dışarıda kalsın', agiz: 'Pencerenin içinde ağzını kocaman aç', elkafa: 'Bir kafa ve bir el aynı pencerede olsun', kafalar: 'İki kafa tek pencereye sığsın', gulus: 'Herkes pencerede ağzını kocaman açsın' },
     xrayFacts: ['Bir elinde 27 kemik var.', 'Başparmağında 2, öbür parmaklarında 3 kemik var.', 'Bileğinde 8 küçük kemik var.', 'Avucunun içinde 5 uzun kemik var.', 'Kemiklerinin yarısından fazlası ellerinde ve ayaklarındadır.', 'Bebeklerin kemikleri büyüklerden fazladır. Büyürken bazıları birleşir.', 'En küçük kemiğin kulağının içindedir.'],
-    minutes: '{n} dk', molecules: ['Hidrojen', 'Oksijen', 'Azot', 'Su', 'Karbondioksit', 'Amonyak', 'Metan', 'Hidrojen peroksit', 'Asetilen', 'Etilen', 'Etan', 'Üre', 'Karbonik asit', 'Asetik asit', 'Propan'], floats: 'Yüzer', sinks: 'Batar', goal: 'Gol!', hit: 'Çarptın!', jump: 'Zıpla', duck: 'Eğil', goRight: 'Sağa geç', goLeft: 'Sola geç', punch: 'Yumruk', kick: 'Tekme',
+    minutes: '{n} dk', elements: ['Hidrojen', 'Helyum', 'Lityum', 'Berilyum', 'Bor', 'Karbon', 'Azot', 'Oksijen', 'Flor', 'Neon', 'Sodyum', 'Magnezyum'], particles: ['proton', 'nötron', 'elektron'], liquids: ['Mide asidi', 'Limon suyu', 'Sirke', 'Portakal suyu', 'Domates suyu', 'Kahve', 'Süt', 'Saf su', 'Deniz suyu', 'Sabunlu su', 'Amonyaklı su', 'Kireç suyu'], acidic: 'asit', basic: 'baz', stuff: ['Demir tozu', 'Kum', 'Çakıl', 'Tuz', 'Su', 'Yağ'], splitTools: ['Mıknatıs', 'Elek', 'Süzgeç kâğıdı', 'Isıt', 'Ayırma hunisi', 'Su ekle'], molecules: ['Hidrojen', 'Oksijen', 'Azot', 'Su', 'Karbondioksit', 'Amonyak', 'Metan', 'Hidrojen peroksit', 'Asetilen', 'Etilen', 'Etan', 'Üre', 'Karbonik asit', 'Asetik asit', 'Propan'], floats: 'Yüzer', sinks: 'Batar', goal: 'Gol!', hit: 'Çarptın!', jump: 'Zıpla', duck: 'Eğil', goRight: 'Sağa geç', goLeft: 'Sola geç', punch: 'Yumruk', kick: 'Tekme',
     bins: { paper: 'Kâğıt', plastic: 'Plastik', metal: 'Metal', pack: 'Ambalaj', mix: 'Kâğıt ve ambalaj', glass: 'Cam', bio: 'Yemek artığı', rest: 'Diğer' },
     pullCorner: 'Kırmızı köşeyi tut ve çek, istenen alanı bul', withAdult: 'Bir büyüğünle oyna', makeArea: 'Alanı {n} kare yap', area: 'Alan {n}', edge: 'Çevre {n}', sameEdge: 'Çevre aynı, alan farklı!',
     modes: 'Nasıl oynayalım?', version: 'Sürüm: {name}', film: 'Videoya çekerek oyna', filmEnd: 'Videoyu bitir ve paylaş', bothHands: 'İki elini göster, çalgıyı tut', otherHand: 'Öbür elini de göster', tuneDone: 'Bravo, baştan çalabilirsin', perfect: 'Harika', good: 'Güzel',
@@ -132,6 +137,11 @@ export default {
     compass: ['K', 'D', 'G', 'B'],
     alphabet: 'ABCÇDEFGĞHIİJKLMNOÖPRSŞTUÜVYZ',
     versions: {
+      split: { kolay: 'Tek adım: 9 yaş üstü', zor: 'Birkaç adım: 11 yaş üstü', usta: 'Uzman: 13 yaş üstü' },
+      acid: { kolay: 'Renge bak: 10 yaş üstü', zor: 'Maddeyi tanı: 12 yaş üstü', usta: 'H⁺ derişimi: 14 yaş üstü' },
+      atom: { kolay: 'Sayılar belli: 11 yaş üstü', zor: 'Kartı oku: 13 yaş üstü', iyon: 'İyonlar: 14 yaş üstü' },
+      gears: { kolay: 'Tek çark: 7 yaş üstü', zor: 'İki çark: 10 yaş üstü', iki: 'Birlikte: 2 oyuncu' },
+      prism: { kolay: 'Tek ışık: 7 yaş üstü', zor: 'Bölünen ışık: 10 yaş üstü', iki: 'İki ışık: birlikte' },
       tug: { kolay: 'Kolay tablolar: 7 yaş üstü', zor: 'Zor tablolar: 9 yaş üstü', iki: 'İki kişi' },
       treasure: { kolay: 'Kum adası: 8 yaş üstü', zor: 'Dört bölge: 11 yaş üstü', iki: 'İki kişi: gizli hazine' },
       cashier: { kolay: 'Tam para: 6 yaş üstü', zor: 'Para üstü: 8 yaş üstü', iki: 'İki kişi' },
@@ -527,6 +537,36 @@ export default {
       steps: ['Sürümü seç: kolay tablolar, zor tablolar ya da iki kişi.', 'Yukarıdaki çarpma sorusuna bak ve sonucu bul.', 'Parmağını doğru kartın üstünde kısa süre tut. Kamerasız oynarken dokunman yeter.', 'Üç raunt oynanır. İki kişi oynarken soldaki kartlar bir oyuncunun, sağdakiler öbürünündür.'],
       tips: ['Yanlış karta dokunursan kısa süre beklersin, acele etme.', 'Bilemediğin çarpım biraz sonra yeniden gelir.', 'Robot da bazen yanılır, üstünde soru işareti çıkar.', 'İki kişi klavyeyle de oynar: soldaki oyuncu 1, 2, 3, sağdaki 4, 5, 6 tuşlarını kullanır.'],
     },
+    prism: {
+      name: 'Işık ve ayna', how: 'Aynaları çevir, ışık kristale ulaşsın',
+      about: 'Karanlık mağarada bir fener yanıyor. Işık düz gider, aynaya çarpınca döner. Aynaları doğru yöne çevirirsen ışık kristale ulaşır ve kristal parlar. Ne kadar az çevirirsen o kadar çok yıldız kalır.',
+      steps: ['Sürümü seç: tek ışık, bölünen ışık ya da birlikte oynanan iki ışık.', 'Fenerden çıkan ışığı gözünle izle: hangi aynaya çarpıyor, oradan nereye gidiyor?', 'Parmağını bir aynanın üstünde kısa süre tut, ayna döner. Kamerasız oynarken dokunman yeter.', 'Bütün kristaller yanınca harita biter. Sekiz harita var.'],
+      tips: ['Kaya ışığı durdurur, etrafından dolaştırman gerekir.', 'Pembe cam ayna ışığı ikiye böler: bir kısmı düz geçer, bir kısmı döner.', 'İki ışıkta her kristal kendi rengini ister. Biriniz sarıyı, biriniz maviyi izleyin.', 'Takılırsan biraz bekle, çevirmen gereken bir ayna parlar.'],
+    },
+    gears: {
+      name: 'Dişli çarklar', how: 'Dişlileri diz, altın çark ok yönünde dönsün',
+      about: 'Turuncu motor dönüyor, altın çark ise bekliyor. Araya dişli takarak dönüşü altın çarka ulaştır. Yan yana iki dişli ters yöne döner, bu yüzden kaç dişli koyduğun önemlidir. Altın çark okun gösterdiği yöne dönünce makine çalışır.',
+      steps: ['Sürümü seç: tek çark, iki çark ya da birlikte kurulan makine.', 'Turuncu motora ve altın çarktaki oka bak.', 'Parmağını boş bir deliğin üstünde kısa süre tut, dişli takılır. Takılı dişlide tutarsan çıkar. Kamerasız oynarken dokunman yeter.', 'Altın çark yeşil olunca makine tamamdır. Sekiz makine var.'],
+      tips: ['Altın çark kırmızıysa ters yöne dönüyor demektir. Yolu bir dişli uzatmayı dene.', 'Üç dişli birbirine değerse makine sıkışır, birini çıkar.', 'Ne kadar az dişli kullanırsan o kadar çok yıldız kalır.', 'Takılırsan biraz bekle, doğru yer parlar.'],
+    },
+    atom: {
+      name: 'Atom kur', how: 'Proton, nötron ve elektron ekleyip atomu kur',
+      about: 'Her şey atomlardan oluşur. Karttaki atomu kurmak için proton, nötron ve elektron ekle. Proton ile nötron çekirdeğe gider, elektronlar çevredeki kabuklara dizilir. Proton sayısı değiştikçe elementin adı da değişir.',
+      steps: ['Sürümü seç: sayıların yazdığı kolay sürüm, kartı okuduğun sürüm ya da iyonlar.', 'Karta bak: sağ üstteki sayı proton sayısı, sol üstteki sayı proton ile nötronun toplamıdır.', 'Parmağını bir topun üstünde tut, durdukça parçacık eklenir. Eksi düğmesi bir tanesini geri alır. Kamerasız oynarken dokunman yeter.', 'Üç sayı da doğru olunca atom tamamlanır. Altı atom var.'],
+      tips: ['Nötron sayısını bulmak için soldaki sayıdan sağdakini çıkar.', 'Yüksüz atomda elektron sayısı proton sayısına eşittir.', 'İyonda artı işareti eksik elektronu, eksi işareti fazla elektronu gösterir.', 'İlk kabuk iki, ikinci kabuk sekiz elektron alır. Geri almadan kurarsan üç yıldız kalır.'],
+    },
+    acid: {
+      name: 'pH renkleri', how: 'Sıvıları en asitten en baza doğru sırala',
+      about: 'Limon ekşidir, çünkü asittir. Sabunlu su ise kaygandır, çünkü bazdır. Tüplere damlatılan ayıraç asitte kırmızı, saf suda yeşil, bazda mor olur. Tüpleri en asitten en baza doğru sırala.',
+      steps: ['Sürümü seç: renge bak, maddeyi adından tanı ya da H⁺ derişimini oku.', 'Parmağını bir tüpün üstünde kısa süre tut, tüp seçilir. Sonra ikinci tüpün üstünde tut, yerleri değişir. Kamerasız oynarken dokunman yeter.', 'En asit sıvı başta, en baz sıvı sonda durmalı. Renk cetveli sırayı gösterir.', 'Sıra doğru olunca pH sayıları görünür. Sekiz raf var.'],
+      tips: ['Kırmızı ve turuncu asit, yeşil nötr, mavi ve mor bazdır.', 'Adlardan bulamazsan mor damlaya dokun: renkler görünür ama bir yıldız gider.', 'Derişimde 10⁻² sayısı 10⁻⁵ sayısından büyüktür, yani daha asittir.', 'Bu oyun sanaldır. Gerçek temizlik maddelerini tatma, koklama ve karıştırma.'],
+    },
+    split: {
+      name: 'Karışımı ayır', how: 'Doğru aracı seç, karışımı maddelerine ayır',
+      about: 'Kum ile demir tozu karışmış, tuz da suda kaybolmuş. Mıknatıs, elek, süzgeç kâğıdı ve ısıtıcı ile her şeyi yeniden ayır. Her maddenin bir özelliği vardır: demir mıknatısa gelir, çakıl elekten geçmez, tuz suda çözünür. Doğru özelliği bulunca karışım çözülür.',
+      steps: ['Sürümü seç: tek adımlık karışımlar, birkaç adımlık karışımlar ya da uzman.', 'Listeye bak: kapta hangi maddeler var?', 'Parmağını bir aracın üstünde kısa süre tut, araç çalışır. Kamerasız oynarken dokunman yeter.', 'Her madde kendi kavanozuna girince karışım çözülür. Sekiz karışım var.'],
+      tips: ['Süzgeç kâğıdı kumu tutar ama suda çözünmüş tuzu tutmaz. Tuz için suyu buharlaştır.', 'Yağ suyun üstünde kalır, ayırma hunisi ikisini ayırır.', 'Kuru kum ile tuzu ayırmak için önce su ekle.', 'Bu oyun sanaldır. Isıtma deneylerini yalnızca bir yetişkinle yap.'],
+    },
     simon: {
       name: 'Renk hafızası', how: 'Yanan renkleri aynı sırayla tekrarla',
       about: 'Dört renk sırayla yanar, aynı sırayı ellerinle tekrarlarsın. Her turda diziye bir renk daha eklenir.',
@@ -558,7 +598,7 @@ export default {
 <h2>Kamera açılmıyorsa</h2>
 <ul><li><strong>İzin vermediysen:</strong> adres çubuğundaki kilit ya da ayar simgesine dokun, kameraya izin ver ve sayfayı yenile.</li><li><strong>Bağlantıyı başka bir uygulamanın içinde açtıysan:</strong> sosyal medya uygulamalarının iç tarayıcısı çoğu zaman kamera açmaz. Bağlantıyı kopyalayıp Safari ya da Chrome'da aç.</li><li><strong>Kamerayı başka bir program kullanıyorsa:</strong> görüntülü görüşme uygulamasını kapat.</li></ul>
 <h2>Video çekmek</h2>
-<p>Oyundayken kırmızı düğmeye bas. İlk kayıtta mikrofon izni istenir. İzin vermezsen video yalnızca oyunun sesiyle çekilir. Video sen paylaşana kadar cihazında kalır. Müzik oyunlarında mikrofon açılmaz.</p>
+<p>Oyundayken kırmızı düğmeye bas. İlk kayıtta mikrofon izni istenir. İzin vermezsen video yalnızca oyunun sesiyle çekilir. Video sen paylaşana kadar cihazında kalır. Müzik oyunlarında mikrofon açılmaz. iPhone ve iPad’de mikrofon hiç açılmaz, video oyunun sesiyle çekilir; açılsaydı telefon oyunun sesini kısardı.</p>
 <h2>Videoyu sosyal medyada paylaşmak</h2>
 <ul><li><strong>Telefonda:</strong> Paylaş'a bas ve açılan listeden Instagram, TikTok ya da WhatsApp gibi yüklü bir uygulamayı seç.</li><li><strong>Bilgisayarda:</strong> sitenin adına bas. Video iner, site yeni sekmede açılır. Yüklemek için indirilen videoyu seç.</li></ul>
 <h2>Çocuklar için</h2>
@@ -595,6 +635,7 @@ export default {
 <h2>Oyun sayacı</h2>
 <p>Hangi oyunların sevildiğini görmek için oynanan oyunları sayarız. Bir oyunu en az 5 saniye oynarsan site, sunucumuza oyunun adını, kaç tur ve kaç saniye oynandığını, kamerayla mı dokunarak mı ve televizyon sayfasında mı oynandığını gönderir. Sunucu, tarayıcının her istekte kendiliğinden gönderdiği tarayıcı türüne bakıp cihazı telefon, tablet, bilgisayar ya da televizyon olarak ayırır. Yalnızca günlük toplamlar saklanır, bunlar Cloudflare'de durur. IP adresini, tarayıcı türünü ya da seni tanıtacak bir numarayı kaydetmeyiz, bunun için çerez kullanmayız. Hukuki dayanağı siteyi geliştirmekteki meşru menfaattir (GDPR madde 6/1-f). Tarayıcın "Global Privacy Control" ya da "Do Not Track" sinyali gönderiyorsa oyunun sayılmaz.</p>
 <p>Bir videodan, reklamdan ya da tanıtım yazısından geldiysen adresin sonunda o bağlantının adı olabilir, örneğin <code>?k=tiktok</code>. O zaman hangi bağlantıdan kaç kez gelindiğini, kaçında oyuna başlandığını ve ne kadar oynandığını da günlük toplam olarak sayarız. Bu ad sitede gezerken yalnızca adreste taşınır, cihazına bir şey kaydedilmez. Aynı kurallar burada da geçerlidir.</p>
+<p>Sitede açılan sayfaları da sayarız: sayfa açılınca site, sunucumuza yalnızca bir sayfanın açıldığını bildirir, hangi sayfa olduğunu göndermez. Bundan da yalnızca günlük toplam saklanır. Günlük toplamları ve en çok oynanan oyunları herkese açık gösterebiliriz, bunlar kimseyi tanıtmaz. Aynı kurallar burada da geçerlidir.</p>
 <h2>Reklamlar</h2>
 {ads}
 <h2>Çocuklar</h2>

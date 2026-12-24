@@ -8,8 +8,8 @@ export const BODY_BONES = [[11, 12], [11, 13], [13, 15], [15, 19], [12, 14], [14
 const FEET = [[27, 31], [28, 32], [29, 31], [30, 32]];
 
 GAMES.unshift(
-  { id: 'kick', icon: 'futbol', lives: 3, body: true },
-  { id: 'keeper', icon: 'eldiven', lives: 3, body: true },
+  { id: 'kick', icon: 'futbol', lives: 3, body: true, start: 'whistle' },
+  { id: 'keeper', icon: 'eldiven', lives: 3, body: true, start: 'whistle' },
   { id: 'dodge', icon: 'engel', lives: 3, body: true },
   { id: 'fight', icon: 'boks', time: 60, body: true },
   { id: 'pose', icon: 'poz', lives: 3, body: true });
@@ -82,7 +82,7 @@ Object.assign(Game.prototype, {
       // Kaldırılan ayak topu bel ile baş arasına yollar; duran ayak ancak zayıf sektirir.
       const real = hit.up > S * .25 || hit.lift > S * .05, rise = Math.max(S * .2, b.y - (real ? this.base.nose - S * rnd(-.12, .1) : b.y - S * .28));
       b.vy = -Math.sqrt(2 * G * rise); b.vx = clamp((b.x - hit.x) * 1.6 + (hip.x - b.x) * .35 + rnd(-.1, .1) * S, -S * .45, S * .45); b.cool = .25; b.hitAt = this.clock; b.hitN = Math.PI / 2;
-      this.burst(b.x, b.y + b.r, '#ffcb2e', 10, .6); this.say('bounce'); if (real) this.gain(hit.v, b.x, b.y - b.r * 1.5);
+      this.burst(b.x, b.y + b.r, '#ffcb2e', 10, .6); this.say('kick', 1 + Math.min(10, this.score) * .03); if (real) this.gain(hit.v, b.x, b.y - b.r * 1.5);
     }
     if (b.y > this.floor + b.r) { b.dead = true; this.next = 1.1; this.lose(); }
   },
@@ -94,26 +94,26 @@ Object.assign(Game.prototype, {
   goal() { const { S, W } = this, c = this.cx ??= W / 2, h = Math.min(S * .95, W * .46); return { l: c - h, r: c + h, t: Math.max(S * .06, this.base.nose - S * .3), b: this.floor }; },
   keeper(dt) {
     const { S, body: { p } } = this, g = this.goal(), hip = mid(p[23], p[24]), time = Math.max(.95, 1.75 - this.t * .012); this.next -= dt;
-    if (this.next <= 0) { const side = Math.random() < .5 ? -1 : 1, x = clamp(hip.x + side * S * rnd(.22, .62), g.l + S * .12, g.r - S * .12); this.shots = [...this.shots || [], { x, y: rnd(g.t + S * .15, g.b - S * .1), sx: this.cx + rnd(-.3, .3) * S, sy: g.t + S * .35, t: 0, T: time, a: 0 }]; this.next = time * rnd(.75, 1.05); }
+    if (this.next <= 0) { const side = Math.random() < .5 ? -1 : 1, x = clamp(hip.x + side * S * rnd(.22, .62), g.l + S * .12, g.r - S * .12); this.shots = [...this.shots || [], { x, y: rnd(g.t + S * .15, g.b - S * .1), sx: this.cx + rnd(-.3, .3) * S, sy: g.t + S * .35, t: 0, T: time, a: 0 }]; this.next = time * rnd(.75, 1.05); this.say('kick'); }
     for (const s of this.shots || []) {
       s.t += dt; s.a += dt * 7; if (s.t < s.T) continue; s.dead = true; const R = S * .17;
       const hit = BODY_BONES.some(([a, b]) => seg(s, p[a], p[b]) < R) || Math.hypot(s.x - p[0].x, s.y - p[0].y) < R || Math.abs(s.x - hip.x) < S * .1 && s.y > p[11].y && s.y < hip.y;
-      if (hit) { this.gain(1, s.x, s.y); this.burst(s.x, s.y, '#ffcb2e', 24); this.say('catch'); this.bits.push({ ball: true, x: s.x, y: s.y, vx: (s.x - hip.x) * 2.5, vy: -S * .7, r: S * .1, age: 0, life: .8, a: 0, spin: 6 }); }
-      else { this.pops.push({ t: T.goal, x: s.x, y: s.y, age: 0, c: '#ff5a6e' }); this.lose(); if (this.over) return; }
+      if (hit) { this.gain(1, s.x, s.y); this.burst(s.x, s.y, '#ffcb2e', 24); this.say('save'); this.bits.push({ ball: true, x: s.x, y: s.y, vx: (s.x - hip.x) * 2.5, vy: -S * .7, r: S * .1, age: 0, life: .8, a: 0, spin: 6 }); }
+      else { this.pops.push({ t: T.goal, x: s.x, y: s.y, age: 0, c: '#ff5a6e' }); this.say('goal'); this.lose(); if (this.over) return; }
     }
     this.shots = (this.shots || []).filter(s => !s.dead);
   },
   keeperDraw(x) {
     if (!this.base) return; const { S } = this, g = this.goal(); x.strokeStyle = '#ffffff40'; x.lineWidth = S * .005; x.beginPath(); for (let i = 1; i < 12; i++) { const X = g.l + (g.r - g.l) * i / 12; x.moveTo(X, g.t); x.lineTo(X, g.b); } for (let i = 1; i < 8; i++) { const Y = g.t + (g.b - g.t) * i / 8; x.moveTo(g.l, Y); x.lineTo(g.r, Y); } x.stroke();
     for (const [c, w] of [[INK, .045], ['#fff', .028]]) { x.strokeStyle = c; x.lineWidth = S * w; x.lineJoin = 'round'; x.beginPath(); x.moveTo(g.l, g.b); x.lineTo(g.l, g.t); x.lineTo(g.r, g.t); x.lineTo(g.r, g.b); x.stroke(); }
-    for (const s of this.shots || []) { const k = s.t / s.T, e = k * k, r = S * (.025 + .085 * e), X = s.sx + (s.x - s.sx) * k, Y = s.sy + (s.y - s.sy) * k - Math.sin(k * Math.PI) * S * .12; x.strokeStyle = k > .7 ? '#ff3d5a' : '#ffcb2e'; x.lineWidth = S * .012; x.beginPath(); x.arc(s.x, s.y, S * (.11 + .16 * (1 - k)), 0, TAU); x.stroke(); drawBall(x, 'futbol', X, Y, r, s.a); }
+    for (const s of this.shots || []) { const k = s.t / s.T, e = k * k, r = S * (.025 + .085 * e), X = s.sx + (s.x - s.sx) * k, Y = s.sy + (s.y - s.sy) * k - Math.sin(k * Math.PI) * S * .12; x.strokeStyle = k > .7 ? '#ff3d5a' : '#ffcb2e'; x.lineWidth = S * .012; x.beginPath(); x.arc(s.x, s.y, S * (.11 + .16 * (1 - k)), 0, TAU); x.stroke(); x.fillStyle = `rgba(13,10,22,${(.1 + .3 * e).toFixed(2)})`; x.beginPath(); x.ellipse(X, g.b - S * .02 * (1 - k), r * 1.05, r * .24, 0, 0, TAU); x.fill(); drawBall(x, 'yıldıztop', X, Y, r, s.a, s); }
   },
 
   // ---- zıpla, eğil, kenara kay
   dodge(dt) {
     const { S, W, base, body: { p } } = this, hip = mid(p[23], p[24]); this.log = [...(this.log || []).filter(l => this.t - l.t < .45), { t: this.t, up: base.hip - hip.y, down: p[0].y - base.nose, foot: base.foot - Math.max(p[27].y, p[28].y) }]; this.next -= dt;
     const time = Math.max(1.35, 2.4 - this.t * .014);
-    if (this.next <= 0) { const q = Math.random(), kind = this.t > 12 && q < .3 ? 'yan' : q < .65 ? 'alt' : 'üst'; this.walls = [...this.walls || [], { kind, side: hip.x < W / 2 ? -1 : 1, t: 0, T: time }]; this.next = time * .85; }
+    if (this.next <= 0) { const q = Math.random(), kind = this.t > 12 && q < .3 ? 'yan' : q < .65 ? 'alt' : 'üst'; this.walls = [...this.walls || [], { kind, side: hip.x < W / 2 ? -1 : 1, t: 0, T: time }]; this.next = time * .85; this.say('whoosh'); }
     for (const w of this.walls || []) {
       w.t += dt; if (w.t < w.T || w.done) { if (w.t > w.T + .3) w.dead = true; continue; }
       if (w.t < w.T + .15) continue;   // biraz geç kalan zıplama da sayılır
@@ -142,7 +142,7 @@ Object.assign(Game.prototype, {
     }
     for (const t of this.pads_) {
       t.age += dt; if (t.age > t.life) { t.dead = true; continue; }
-      for (const i of t.foot ? [31, 32, 27, 28] : [19, 20, 15, 16]) { const j = this.joint(i), v = Math.hypot(j.x - j.px, j.y - j.py) / dt; if (v < S * .45 || seg(t, { x: j.px, y: j.py }, j) > t.r * 1.15) continue; t.dead = true; const n = t.age < t.life * .4 ? 2 : 1; this.gain(n, t.x, t.y); this.burst(t.x, t.y, t.foot ? '#1e7bff' : '#ff3d5a', 24, 1.1); this.streak(t.x, t.y - t.r); this.say('pop', t.foot ? .5 : .8); break; }
+      for (const i of t.foot ? [31, 32, 27, 28] : [19, 20, 15, 16]) { const j = this.joint(i), v = Math.hypot(j.x - j.px, j.y - j.py) / dt; if (v < S * .45 || seg(t, { x: j.px, y: j.py }, j) > t.r * 1.15) continue; t.dead = true; const n = t.age < t.life * .4 ? 2 : 1; this.gain(n, t.x, t.y); this.burst(t.x, t.y, t.foot ? '#1e7bff' : '#ff3d5a', 24, 1.1); this.streak(t.x, t.y - t.r); this.say('punch', t.foot ? .8 : 1.1); break; }
     }
     this.pads_ = this.pads_.filter(t => !t.dead);
   },
@@ -164,4 +164,4 @@ Object.assign(Game.prototype, {
   bodyAsk(x) { if (!this.ask) return; const { W, H, U } = this, ok = this.ask === T.bodyGood; if (!this.base) { const s = H * .78, p = bodyAt({ ar: 20, fr: 16, al: 20, fl: 16, tr: 5, tl: 5 }, W / 2, H * .1 + s * .45, s); const c = this.ghost ||= document.createElement('canvas'), y = c.getContext('2d'); if (c.width !== W) { c.width = W; c.height = H; } y.clearRect(0, 0, W, H); drawBody(y, p, s, { fill: ok ? '#1fc24a' : '#fff', edge: null, bones: false }); x.globalAlpha = .32; x.drawImage(c, 0, 0); x.globalAlpha = 1; } this.label(x, this.ask, W / 2, H * .5, Math.min(U * .085, W / this.ask.length * 1.6), ok ? '#7dff9b' : '#ffcb2e'); },
 });
 
-SPRITES.push('futbol', 'eldiven', 'engel', 'boks', 'poz', 'hedef0', 'hedef1');
+SPRITES.push('futbol', 'yıldıztop', 'eldiven', 'engel', 'boks', 'poz', 'hedef0', 'hedef1');

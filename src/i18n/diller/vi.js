@@ -40,12 +40,12 @@ export default {
     share: 'Chia sẻ', save: 'Tải video', back: 'Quay lại trò chơi', social: 'Chia sẻ lên mạng xã hội', upload: 'Tải lên ở đây:',
     camAsk: 'Đang xin quyền dùng camera…', camNone: 'Không tìm thấy camera trên thiết bị này. Hãy thử điện thoại, máy tính bảng hoặc máy tính có camera.', camBusy: 'Một ứng dụng khác đang dùng camera. Hãy đóng ứng dụng đó rồi thử lại.',
     camFail: 'Không mở được camera. Hãy cho phép camera ở thanh địa chỉ của trình duyệt. Nếu bạn mở liên kết trong một ứng dụng khác, hãy mở nó bằng Safari hoặc Chrome.',
-    camLost: 'Camera đã tắt', camLostNote: 'Có thể ứng dụng khác đang dùng camera, hoặc cáp bị lỏng. Điểm của bạn vẫn còn.', camAgain: 'Bật lại camera', netLost: 'Không tải được trò chơi', netLostNote: 'Kiểm tra kết nối mạng rồi thử lại.', retry: 'Thử lại', adult: 'Dành cho người lớn: chia sẻ', adultAsk: 'Cần người lớn mở khóa phần chia sẻ. {a} × {b} bằng bao nhiêu?', adultOk: 'OK', adultNo: 'Chưa đúng. Hãy nhờ người lớn giúp.',
+    camLost: 'Camera đã tắt', camLostNote: 'Có thể ứng dụng khác đang dùng camera, hoặc cáp bị lỏng. Điểm của bạn vẫn còn.', camAgain: 'Bật lại camera', netLost: 'Không tải được trò chơi', netLostNote: 'Kiểm tra kết nối mạng rồi thử lại.', retry: 'Thử lại', adult: 'Dành cho người lớn: chia sẻ', adultAsk: 'Cần người lớn mở khóa bước này. Hãy nhập kết quả phép nhân.', adultOk: 'OK', adultNo: '{n} chưa đúng. Hãy nhân {a} với {b} rồi nhập kết quả.', gateBack: 'Quay lại video',
     trackFirst: 'Đang tải phần theo dõi chuyển động (chỉ lần đầu)…', preparing: 'Đang chuẩn bị…', trackFail: 'Không tải được phần theo dõi chuyển động. Kiểm tra kết nối rồi thử lại.', trackWait: 'Đang tải phần theo dõi chuyển động…',
     objFail: 'Không tải được phần nhận diện đồ vật. Bạn vẫn có thể kéo dây.', paintFail: 'Thiết bị này không tô màu đồ vật được, nhưng bạn vẫn có thể kéo dây.', objWait: 'Đang tải phần nhận diện đồ vật, hãy thử lại sau giây lát.', objMiss: 'Không tách được đồ vật. Hãy đưa nó lại gần và chỉ vào chính giữa.', objGone: 'Đồ vật đã ra khỏi khung hình.', sizeSet: 'Đã khóa kích thước.',
     hintPoint: 'Chỉ ngón trỏ vào một đồ vật và chờ', hintPinch: 'Chụm ngón ở cả hai tay, kéo ra rồi thả: bạn có một sợi dây trong không trung', hintScale: 'Chọn màu ở bên phải và kích thước ở bên trái', hintString: 'Gảy dây bằng ngón tay; chỉ vào đồ vật hoặc dây để hiện thanh chọn', percent: '{n}%',
     noRec: 'Trình duyệt này không hỗ trợ quay video.', permit: 'Nếu trong video có người khác, hãy hỏi họ trước khi chia sẻ.', webm: 'Trình duyệt này quay video WebM, một số mạng xã hội không nhận định dạng này. Safari hoặc Chrome bản mới sẽ quay MP4.',
-    shareFail: 'Không mở được màn hình chia sẻ nên video đã được tải xuống. Bạn có thể chọn video ngay trong ứng dụng để chia sẻ.', saved: 'Đã tải video xuống.', savedOpen: 'Đã tải video xuống. {name} đã mở trong thẻ mới. Hãy chọn video từ thư mục Tải xuống ở đó.',
+    shareFail: 'Không mở được màn hình chia sẻ nên video đã được tải xuống. Bạn có thể chọn video ngay trong ứng dụng để chia sẻ.', saved: 'Đã tải video xuống. Video nằm trong thư mục Tải xuống.', savedIos: 'Nếu trình duyệt hỏi, hãy cho phép tải xuống. Video nằm trong thư mục tải về của ứng dụng Tệp.', savePhotos: 'Lưu vào Ảnh', photosHint: 'Chọn “Lưu video” ở màn hình tiếp theo, video sẽ vào ứng dụng Ảnh.', savedApp: 'Đã lưu video vào thư viện.', shareHint: 'Chạm vào Chia sẻ. WhatsApp, Instagram và các ứng dụng khác trên điện thoại sẽ hiện ra.', savedOpen: 'Đã tải video xuống. {name} đã mở trong thẻ mới. Hãy chọn video từ thư mục Tải xuống ở đó.',
     adBreak: 'Mẫu: quảng cáo toàn màn hình giữa các trò chơi sẽ hiện ở đây', adGo: 'Tiếp tục',
     handShow: 'Đưa tay ra trước camera', handWait: 'Đưa tay ra, trò chơi đang chờ', level: 'Cấp {n}', missed: 'Trượt rồi', series: '{n} lần liên tiếp!',
     record: 'Kỷ lục mới!', over: 'Hết lượt', toStar: 'Thêm {p} điểm để được sao thứ {n}', allStars: 'Bạn đã có đủ ba sao', longest: 'Chuỗi dài nhất: {n}',
@@ -93,6 +93,11 @@ export default {
       cashier: 'Chạm vào các đồng tiền để đặt đủ số tiền lên khay, rồi nhấn nút xanh lá để đưa cho khách',
       treasure: 'Chạm vào điểm trong gợi ý: số đầu là sang trái hoặc phải, số sau là lên hoặc xuống',
       tug: 'Chạm vào thẻ có kết quả trước đối thủ',
+      prism: 'Chạm vào gương để xoay và đưa ánh sáng đến viên pha lê',
+      gears: 'Chạm vào các lỗ để lắp bánh răng và làm bánh xe vàng quay theo mũi tên',
+      atom: 'Chạm vào các quả bóng để thêm hạt và dựng nguyên tử trên thẻ',
+      acid: 'Chạm lần lượt vào hai ống để đổi chỗ, xếp từ axit đến bazơ',
+      split: 'Quan sát hỗn hợp và chạm vào dụng cụ tách được nó',
       simon: 'Chạm vào các màu theo đúng thứ tự',
       rps: 'Chạm vào búa, bao hoặc kéo',
       beat: 'Chạm vào vòng tròn khi bóng rơi tới',
@@ -122,7 +127,7 @@ export default {
     xrayParts: ['Ngón cái', 'Ngón trỏ', 'Ngón giữa', 'Ngón áp út', 'Ngón út', 'Cổ tay', 'Lòng bàn tay'], xrayOnly: 'Chỉ để thấy phần này trong cửa sổ: {part}', xrayHa: 'Ha ha ha!', xrayNote: 'Đây là hình vẽ, không phải ảnh X-quang thật',
     xrayTasks: { el: 'Đưa cả bàn tay vào cửa sổ', kafa: 'Đưa một cái đầu vào cửa sổ', gozler: 'Chỉ để thấy mắt, miệng ở ngoài', disler: 'Chỉ để thấy răng, mắt ở ngoài', agiz: 'Há miệng thật to trong cửa sổ', elkafa: 'Một cái đầu và một bàn tay trong cùng cửa sổ', kafalar: 'Hai cái đầu trong một cửa sổ', gulus: 'Mọi người cùng há miệng thật to trong cửa sổ' },
     xrayFacts: ['Mỗi bàn tay của bạn có 27 xương.', 'Ngón cái có 2 xương, mỗi ngón khác có 3 xương.', 'Cổ tay của bạn có 8 xương nhỏ.', 'Lòng bàn tay của bạn có 5 xương dài.', 'Hơn một nửa số xương của bạn nằm ở bàn tay và bàn chân.', 'Em bé có nhiều xương hơn người lớn. Khi lớn lên, một số xương dính liền lại.', 'Xương nhỏ nhất của bạn nằm trong tai.'],
-    minutes: '{n} phút', molecules: ['Hydro', 'Oxy', 'Nitơ', 'Nước', 'Cacbon đioxit', 'Amoniac', 'Metan', 'Hydro peroxit', 'Axetilen', 'Etilen', 'Etan', 'Urê', 'Axit cacbonic', 'Axit axetic', 'Propan'], floats: 'Nổi', sinks: 'Chìm', goal: 'Vào rồi!', hit: 'Bạn bị trúng rồi!', jump: 'Nhảy', duck: 'Cúi xuống', goRight: 'Sang phải', goLeft: 'Sang trái', punch: 'Đấm', kick: 'Đá',
+    minutes: '{n} phút', elements: ['Hydro', 'Heli', 'Lithi', 'Beryli', 'Bo', 'Carbon', 'Nitơ', 'Oxy', 'Flo', 'Neon', 'Natri', 'Magie'], particles: ['proton', 'neutron', 'electron'], liquids: ['Axit dạ dày', 'Nước chanh', 'Giấm', 'Nước cam', 'Nước cà chua', 'Cà phê', 'Sữa', 'Nước tinh khiết', 'Nước biển', 'Nước xà phòng', 'Nước amoniac', 'Nước vôi trong'], acidic: 'axit', basic: 'bazơ', stuff: ['Mạt sắt', 'Cát', 'Sỏi', 'Muối', 'Nước', 'Dầu'], splitTools: ['Nam châm', 'Rây', 'Giấy lọc', 'Đun nóng', 'Phễu chiết', 'Thêm nước'], molecules: ['Hydro', 'Oxy', 'Nitơ', 'Nước', 'Cacbon đioxit', 'Amoniac', 'Metan', 'Hydro peroxit', 'Axetilen', 'Etilen', 'Etan', 'Urê', 'Axit cacbonic', 'Axit axetic', 'Propan'], floats: 'Nổi', sinks: 'Chìm', goal: 'Vào rồi!', hit: 'Bạn bị trúng rồi!', jump: 'Nhảy', duck: 'Cúi xuống', goRight: 'Sang phải', goLeft: 'Sang trái', punch: 'Đấm', kick: 'Đá',
     bins: { paper: 'Giấy', plastic: 'Nhựa', metal: 'Kim loại', pack: 'Bao bì', mix: 'Giấy và bao bì', glass: 'Thủy tinh', bio: 'Thức ăn thừa', rest: 'Rác khác' },
     pullCorner: 'Nắm góc đỏ và kéo để tìm diện tích đúng', withAdult: 'Chơi cùng người lớn', makeArea: 'Tạo diện tích {n} ô', area: 'Diện tích {n}', edge: 'Chu vi {n}', sameEdge: 'Cùng chu vi, khác diện tích!',
     modes: 'Chơi thế nào đây?', version: 'Phiên bản: {name}', film: 'Chơi và quay video', filmEnd: 'Kết thúc và chia sẻ video', bothHands: 'Đưa cả hai tay ra để cầm nhạc cụ', otherHand: 'Đưa cả tay kia ra nữa', tuneDone: 'Hoan hô, chơi lại nếu bạn muốn', perfect: 'Hoàn hảo', good: 'Tốt',
@@ -130,6 +135,11 @@ export default {
     compass: ['B', 'Đ', 'N', 'T'],
     alphabet: 'AĂÂBCDĐEÊGHIKLMNOÔƠPQRSTUƯVXY',
     versions: {
+      split: { kolay: 'Một bước: từ 9 tuổi', zor: 'Vài bước: từ 11 tuổi', usta: 'Chuyên gia: từ 13 tuổi' },
+      acid: { kolay: 'Nhìn màu: từ 10 tuổi', zor: 'Nhận biết chất lỏng: từ 12 tuổi', usta: 'Nồng độ H⁺: từ 14 tuổi' },
+      atom: { kolay: 'Hiện sẵn số: từ 11 tuổi', zor: 'Đọc thẻ: từ 13 tuổi', iyon: 'Ion: từ 14 tuổi' },
+      gears: { kolay: 'Một bánh xe: từ 7 tuổi', zor: 'Hai bánh xe: từ 10 tuổi', iki: 'Cùng chơi: 2 người' },
+      prism: { kolay: 'Một luồng sáng: từ 7 tuổi', zor: 'Ánh sáng tách đôi: từ 10 tuổi', iki: 'Hai luồng sáng: cùng chơi' },
       tug: { kolay: 'Bảng nhân dễ: từ 7 tuổi', zor: 'Bảng nhân khó: từ 9 tuổi', iki: 'Hai người' },
       treasure: { kolay: 'Đảo cát: từ 8 tuổi', zor: 'Bốn góc phần tư: từ 11 tuổi', iki: 'Hai người: kho báu ẩn' },
       cashier: { kolay: 'Đúng số tiền: từ 6 tuổi', zor: 'Trả tiền thừa: từ 8 tuổi', iki: 'Hai người' },
@@ -525,6 +535,36 @@ export default {
       steps: ['Chọn kiểu chơi: bảng nhân dễ, bảng nhân khó hoặc hai người.', 'Nhìn phép nhân ở phía trên và tìm kết quả.', 'Giữ ngón tay trên thẻ đúng một chút. Khi không dùng camera, chỉ cần chạm.', 'Trò chơi có ba hiệp. Khi chơi hai người, các thẻ bên trái là của một người, bên phải là của người kia.'],
       tips: ['Chạm nhầm thẻ thì bạn phải chờ một chút, vì vậy đừng vội.', 'Phép nhân bạn chưa trả lời được sẽ quay lại sau đó.', 'Robot đôi khi cũng nhầm, lúc đó có dấu hỏi hiện trên đầu nó.', 'Hai người cũng có thể dùng bàn phím: bên trái là 1, 2, 3, bên phải là 4, 5, 6.'],
     },
+    prism: {
+      name: 'Ánh sáng và gương', how: 'Xoay gương để ánh sáng đến được viên pha lê',
+      about: 'Trong hang tối có một ngọn đèn đang sáng. Ánh sáng đi thẳng và đổi hướng khi gặp gương. Nếu bạn xoay gương đúng, ánh sáng sẽ đến viên pha lê và làm nó tỏa sáng. Xoay càng ít, bạn càng giữ được nhiều sao.',
+      steps: ['Chọn kiểu chơi: một luồng sáng, ánh sáng tách đôi hoặc hai luồng sáng cùng giải.', 'Nhìn theo ánh sáng từ ngọn đèn: nó gặp gương nào và đi đâu tiếp?', 'Giữ ngón tay trên gương một chút, gương sẽ xoay. Khi không dùng camera, chỉ cần chạm.', 'Khi mọi viên pha lê đều sáng, bạn qua màn. Có tám màn.'],
+      tips: ['Tảng đá chặn ánh sáng, vì vậy bạn phải cho ánh sáng đi vòng.', 'Gương kính màu hồng tách ánh sáng: một phần đi thẳng, một phần rẽ.', 'Khi có hai luồng sáng, mỗi viên pha lê cần đúng màu của nó. Một người theo màu vàng, người kia theo màu xanh.', 'Nếu bị kẹt, hãy chờ một chút, chiếc gương cần xoay sẽ phát sáng.'],
+    },
+    gears: {
+      name: 'Cỗ máy bánh răng', how: 'Lắp bánh răng để bánh xe vàng quay đúng chiều',
+      about: 'Động cơ màu cam đang quay, còn bánh xe vàng đang chờ. Hãy lắp bánh răng vào giữa để truyền chuyển động đến nó. Hai bánh răng chạm nhau sẽ quay ngược chiều nhau, vì vậy số bánh răng rất quan trọng. Khi bánh xe vàng quay theo mũi tên, cỗ máy hoạt động.',
+      steps: ['Chọn kiểu chơi: một bánh xe, hai bánh xe hoặc cỗ máy cùng nhau lắp.', 'Nhìn động cơ màu cam và mũi tên trên bánh xe vàng.', 'Giữ ngón tay trên lỗ trống một chút để lắp bánh răng. Giữ trên bánh răng để tháo ra. Khi không dùng camera, chỉ cần chạm.', 'Khi bánh xe vàng chuyển sang màu xanh lá, cỗ máy đã xong. Có tám cỗ máy.'],
+      tips: ['Nếu bánh xe vàng màu đỏ, nó đang quay ngược chiều. Hãy thử thêm một bánh răng cho đường dài hơn.', 'Nếu ba bánh răng cùng chạm nhau, cỗ máy sẽ bị kẹt. Hãy tháo một cái ra.', 'Dùng càng ít bánh răng, bạn càng giữ được nhiều sao.', 'Nếu bị kẹt, hãy chờ một chút, vị trí đúng sẽ phát sáng.'],
+    },
+    atom: {
+      name: 'Dựng nguyên tử', how: 'Thêm proton, neutron và electron để dựng nguyên tử',
+      about: 'Mọi thứ đều được tạo nên từ nguyên tử. Hãy thêm proton, neutron và electron để dựng nguyên tử trên thẻ. Proton và neutron vào hạt nhân, còn electron xếp vào các lớp vỏ xung quanh. Khi số proton thay đổi, nguyên tố cũng thay đổi.',
+      steps: ['Chọn kiểu chơi: dễ với số hiện sẵn, tự đọc thẻ hoặc ion.', 'Nhìn thẻ: số ở góc trên bên phải là số proton, số ở góc trên bên trái là tổng proton và neutron.', 'Giữ ngón tay trên quả bóng, các hạt sẽ lần lượt được thêm vào. Nút trừ bớt đi một hạt. Khi không dùng camera, chỉ cần chạm.', 'Khi cả ba số đều đúng, nguyên tử hoàn thành. Có sáu nguyên tử.'],
+      tips: ['Để tìm số neutron, lấy số bên trái trừ số bên phải.', 'Nguyên tử không mang điện có số electron bằng số proton.', 'Ở ion, dấu cộng nghĩa là thiếu electron, dấu trừ nghĩa là thừa electron.', 'Lớp thứ nhất chứa hai electron, lớp thứ hai chứa tám. Dựng mà không bớt hạt nào thì giữ được ba sao.'],
+    },
+    acid: {
+      name: 'Sắc màu pH', how: 'Xếp các chất lỏng từ axit nhất đến bazơ nhất',
+      about: 'Chanh có vị chua vì là axit. Nước xà phòng trơn vì là bazơ. Chất chỉ thị trong ống có màu đỏ khi gặp axit, màu xanh lá trong nước tinh khiết và màu tím khi gặp bazơ. Hãy xếp các ống từ axit nhất đến bazơ nhất.',
+      steps: ['Chọn kiểu chơi: nhìn màu, nhận biết chất lỏng qua tên hoặc đọc nồng độ H⁺.', 'Giữ ngón tay trên một ống một chút để chọn. Sau đó giữ trên ống thứ hai, hai ống sẽ đổi chỗ. Khi không dùng camera, chỉ cần chạm.', 'Chất axit nhất đứng đầu, chất bazơ nhất đứng cuối. Thang màu cho biết thứ tự.', 'Khi thứ tự đúng, các giá trị pH hiện ra. Có tám kệ.'],
+      tips: ['Đỏ và cam là axit, xanh lá là trung tính, xanh dương và tím là bazơ.', 'Nếu tên không giúp được, hãy dùng giọt màu tím: màu sẽ hiện ra nhưng bạn mất một sao.', 'Về nồng độ, 10⁻² lớn hơn 10⁻⁵ nên axit hơn.', 'Đây chỉ là trò chơi. Đừng bao giờ nếm, ngửi hay trộn chất tẩy rửa thật.'],
+    },
+    split: {
+      name: 'Tách hỗn hợp', how: 'Chọn đúng dụng cụ để tách hỗn hợp',
+      about: 'Cát và mạt sắt lẫn vào nhau, còn muối đã tan mất trong nước. Hãy dùng nam châm, rây, giấy lọc và nhiệt để tách mọi thứ ra. Mỗi chất có một tính chất riêng: sắt bị nam châm hút, sỏi không lọt qua rây, muối tan trong nước. Tìm đúng tính chất là tách được hỗn hợp.',
+      steps: ['Chọn kiểu chơi: hỗn hợp một bước, vài bước hoặc chuyên gia.', 'Nhìn danh sách: trong cốc có những chất nào?', 'Giữ ngón tay trên dụng cụ một chút, nó sẽ làm việc. Khi không dùng camera, chỉ cần chạm.', 'Khi mỗi chất nằm trong lọ riêng, hỗn hợp đã được tách. Có tám hỗn hợp.'],
+      tips: ['Giấy lọc giữ lại cát nhưng không giữ được muối đã tan trong nước. Muốn lấy muối, hãy cho nước bay hơi.', 'Dầu nổi trên nước, phễu chiết sẽ tách hai chất.', 'Để tách cát và muối khô, hãy thêm nước trước.', 'Đây chỉ là trò chơi. Chỉ làm thí nghiệm đun nóng cùng người lớn.'],
+    },
     simon: {
       name: 'Nhớ màu sắc', how: 'Lặp lại các màu theo đúng thứ tự',
       about: 'Bốn màu lần lượt sáng lên và bạn lặp lại thứ tự bằng tay. Mỗi vòng thêm một màu.',
@@ -555,7 +595,7 @@ export default {
 <h2>Nếu camera không mở</h2>
 <ul><li><strong>Nếu bạn chưa cấp quyền:</strong> chạm vào biểu tượng ổ khóa hoặc cài đặt ở thanh địa chỉ, cho phép camera rồi tải lại trang.</li><li><strong>Nếu bạn mở liên kết trong một ứng dụng khác:</strong> trình duyệt có sẵn trong các ứng dụng mạng xã hội thường không mở được camera. Hãy sao chép liên kết và mở bằng Safari hoặc Chrome.</li><li><strong>Nếu chương trình khác đang dùng camera:</strong> hãy đóng ứng dụng gọi video.</li></ul>
 <h2>Quay video</h2>
-<p>Nhấn nút đỏ trong lúc chơi. Lần quay đầu tiên sẽ xin quyền dùng micro. Nếu bạn từ chối, video chỉ có âm thanh của trò chơi. Video ở lại trên thiết bị cho đến khi bạn chia sẻ. Trong các trò chơi âm nhạc, micro luôn tắt.</p>
+<p>Nhấn nút đỏ trong lúc chơi. Lần quay đầu tiên sẽ xin quyền dùng micro. Nếu bạn từ chối, video chỉ có âm thanh của trò chơi. Video ở lại trên thiết bị cho đến khi bạn chia sẻ. Trong các trò chơi âm nhạc, micro luôn tắt. Trên iPhone và iPad, micrô luôn tắt và video có âm thanh của trò chơi, vì nếu không thiết bị sẽ giảm âm lượng trò chơi.</p>
 <h2>Chia sẻ video lên mạng xã hội</h2>
 <ul><li><strong>Trên điện thoại:</strong> nhấn Chia sẻ và chọn một ứng dụng đã cài như Instagram, TikTok hoặc WhatsApp trong danh sách.</li><li><strong>Trên máy tính:</strong> nhấn vào tên trang mạng xã hội. Video được tải xuống và trang đó mở trong thẻ mới. Hãy chọn video vừa tải để đăng lên.</li></ul>
 <h2>Dành cho trẻ em</h2>
@@ -592,6 +632,7 @@ export default {
 <h2>Bộ đếm lượt chơi</h2>
 <p>Chúng tôi đếm số lượt chơi để biết trò nào được yêu thích. Nếu bạn chơi một trò ít nhất 5 giây, trang web gửi đến máy chủ của chúng tôi tên trò chơi, số lượt và số giây đã chơi, bạn chơi bằng camera hay bằng cách chạm, và có chơi trên trang dành cho TV hay không. Dựa vào loại trình duyệt mà trình duyệt của bạn tự gửi trong mỗi yêu cầu, máy chủ biết đó là điện thoại, máy tính bảng, máy tính hay TV. Chúng tôi chỉ lưu tổng số theo ngày, đặt tại Cloudflare. Chúng tôi không lưu địa chỉ IP, loại trình duyệt hay bất kỳ mã số nào nhận ra bạn, và không dùng cookie cho việc này. Cơ sở pháp lý là lợi ích chính đáng của chúng tôi trong việc cải thiện trang web (Điều 6(1)(f) GDPR). Nếu trình duyệt của bạn gửi tín hiệu “Global Privacy Control” hoặc “Do Not Track”, lượt chơi của bạn không được đếm.</p>
 <p>Nếu bạn đến từ một video, quảng cáo hoặc bài viết về chúng tôi, cuối địa chỉ có thể có tên của liên kết đó, ví dụ <code>?k=tiktok</code>. Khi đó, chúng tôi cũng đếm tổng số theo ngày: bao nhiêu lần có người đến qua liên kết này, bao nhiêu lần một trò chơi được bắt đầu và đã chơi bao lâu. Khi bạn xem các trang khác, tên này chỉ nằm trong địa chỉ và không có gì được lưu trên thiết bị của bạn. Các quy tắc ở trên cũng được áp dụng.</p>
+<p>Chúng tôi cũng đếm số lần trang được mở: khi một trang mở ra, trang web chỉ báo cho máy chủ của chúng tôi rằng có một trang vừa được mở, không cho biết đó là trang nào. Chúng tôi cũng chỉ lưu tổng số theo ngày. Chúng tôi có thể hiển thị công khai tổng số theo ngày và các trò được chơi nhiều nhất; chúng không nhận ra ai cả. Các quy tắc ở trên cũng được áp dụng.</p>
 <h2>Quảng cáo</h2>
 {ads}
 <h2>Trẻ em</h2>
