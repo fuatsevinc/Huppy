@@ -2055,3 +2055,14 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Bu Claude'un önerisidir, Fuat henüz karar vermedi. Karar çıkınca bu kayıt güncellenir.
 - Etkilenmeyenler: tek kişilik vücut oyunları, iki kişilik el oyunları, kapaklar ve diğer bütün işler.
 - **Rapor:** Birkaç kişinin birlikte vücuduyla oynadığı oyunlar, Fuat karar verene kadar sıraya alınmıyor.
+
+### 2026-12-24 | Claude (site) | HUP-170 | Yayında | Karışımı ayır | PR 106
+
+- Canlı dalda e9030b2, https://huppio.com/tr/oyun/karisimi-ayir/. Gerçek telefonda denenmedi, kapağı geçici.
+- **Rapor:** Doğru aracı seçerek karışımları ayıran Karışımı ayır oyunu yayında.
+
+### 2026-12-24 | Claude (site) | HUP-159 | Yayında | Oyunlara fon müziği ve yeni efektler | PR 92
+
+- Fuat dinledi: "Sesler harika olmuş". Canlı dalda 194a979. Birleşik sürümde 497 birim testi ve bütün tarayıcı denemeleri geçti.
+- iPhone ve iPad'de video çekerken mikrofon açılmaz, videoda oyunun sesi olur.
+- **Rapor:** Oyunlara Huppio'ya özel hareketli müzikler ve yeni ses efektleri geldi.
