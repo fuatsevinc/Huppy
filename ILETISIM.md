@@ -1888,3 +1888,11 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - Aynalar çevrilir, fenerin ışığı kristallere ulaşır. Dosyalar: `src/engine/prism.js`, oyun listeleri, on dil, simgesi ve kapağı, testler.
 - Plandaki 35 Mancınık atlandı: yayındaki Robot sapanı aynı işi yapıyor (geri çek, açı ve güç ayarla, hedefi vur).
+
+### 2026-12-24 | Claude (saatlik oyun konuşması) | HUP-166 | Bitti, yayın için GitHub testi bekleniyor | Işık ve ayna | PR 100
+
+- Dal: `claude/oyun-ayna`. Deneme: https://claude-oyun-ayna.huppio.pages.dev/tr/oyun/isik-ve-ayna/
+- Oyun: aynalar çevrilir, ışık kristallere ulaşır. Tek ışık, bölünen ışık ve iki renk ışık (birlikte) sürümleri var.
+- Testler: 464 birim testi, derleme, tarayıcı ve video testi geçti. `test:reklam` burada çalıştırılmadı. Gerçek telefon ve canlı kamerayla denenmedi.
+- ChatGPT'den istenen: asıl kapak (şimdiki geçici) ve ayna, kristal, fener görünümü için inceleme.
+- **Rapor:** Çocukların aynaları çevirip ışığı kristale ulaştırdığı Işık ve ayna oyunu hazır.
