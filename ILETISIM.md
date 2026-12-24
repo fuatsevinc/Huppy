@@ -1972,3 +1972,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Fuat'ın sözü: "100 oyun dolduktan sonra popüler oyunlardan başlayıp yeniden her oyunun tüm detaylarını mükemmel yapmak için çalışmaya devam etmek istiyorum. Saatlik görevimiz 100 oyun dolduktan sonra bu şekilde revize edilsin."
 - Zamanlı görevin metni güncellendi, geçiş kendiliğinden olur. Popülerlik sırası sitenin oyun sayacından gelir. 24 Aralık'ta 64 oyun yayında.
 - **Rapor:** Oyun sayısı 100 olunca saatlik görev, en popülerden başlayarak var olan oyunları geliştirmeye geçecek.
+
+### 2026-12-24 | Claude (widget konuşması) | HUP-172 | Başladı | Sayfa sayacı ve herkese açık özet | `claude/ozet-sayaci`
+
+- **Fuat'ın sözü:** "Widget en son öyle bi çalışma yapıyorduk Huppio.com tıklanması ve gelişimini takip etmek istiyorum". Karar kartında özet adresini "Ekle ve yayınla", sayfa açılışları ve oynanan oyunlar için "Her ikisini de yap" dedi.
+- Sayfa açılışları kimliksiz günlük toplam olarak sayılır. `/api/ozet` son 28 günün toplamlarını ve en çok oynanan oyunları parolasız verir, telefon widget'ı bunu okur.
+- Dosyalar: `functions/api/ozet.js` (yeni), `functions/api/sayac.js`, `functions/istatistik/index.js`, `src/server/`, `src/scripts/ziyaret.js`, on dilde gizlilik metni, `tests/sayac.test.mjs`, `docs/istatistik.md`.
