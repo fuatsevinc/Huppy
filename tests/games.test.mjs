@@ -17,6 +17,7 @@ import { drawFront } from '../src/engine/hand.js';
 import { apart, newCount } from '../src/engine/count.js';
 import { jellyAt, makeThrow, path, RULES as BEAM, THROWS } from '../src/engine/beam.js';
 import { flow, wrong } from '../src/engine/circuit.js';
+import { LIQUIDS, RULES as ACIDS, fewestSwaps, inOrder, newShelf, tone } from '../src/engine/acid.js';
 import { MOST as ATOM_MOST, RULES as ATOM_RULES, SYMBOLS as ATOM_SYMBOLS, charge as chargeText, need as atomNeed, shellOf } from '../src/engine/atom.js';
 import { RULES as GEARS, NEAR as GEAR_NEAR, answers as gearAnswers, machine as gearMachine, newLevel as newMachine, works as gearsWork } from '../src/engine/gears.js';
 import { RULES as MIRRORS, answers as mirrorAnswers, bounce, nearest, newLevel as newCave, solved as lightsUp, trace as traceLight } from '../src/engine/prism.js';
@@ -1814,4 +1815,31 @@ test('atom kur: kamerada geçmek eklemez, durdukça eklenir; kaybolan el sayılm
 test('atom kur: atom, kart ve düğmeler ekrana sığar, birbirine binmez', () => {
   for (const [W, H] of [[1280, 720], [1280, 640], [1280, 590], [960, 720], [640, 1280], [720, 1280], [640, 960], [720, 960]]) { const g = new Game('atom', W, H, null, { touch: true, mode: 'kolay' }); g.wait = 0; g.update(1 / 60, []); const P = g.atomPlace(), m = `${W}x${H}`, B = P.rows; assert.ok(P.R > g.U * .19, `${m} ${P.R / g.U}`); assert.ok(P.x - P.R >= 0 && P.y - P.R >= 0 && P.y + P.R < H * .88, m); if (W > H) assert.ok(P.x - P.R > P.card.x + P.card.s / 2 && P.x + P.R < B[0].x - B[0].w / 2 && B[0].y - B[0].h / 2 > H * .29 && P.card.x - P.card.s / 2 > 0, m); else assert.ok(P.y - P.R > P.card.y + P.card.s / 2, m);
     for (const b of B) assert.ok(b.x - b.w / 2 > 0 && b.x + b.w / 2 < W && b.y + b.h / 2 < H * .86, m); const S = g.atomSpots(); for (const a of S) { assert.ok(a.r > g.U * .035, `${m} ${a.id} ${a.r / g.U}`); for (const b of S) if (a !== b) assert.ok(Math.hypot(a.x - b.x, a.y - b.y) > (a.r + b.r) * 1.05, `${m} ${a.id} ${b.id}`); } }
+});
+
+// --- pH renkleri ---
+const sorter = (mode, W = 1280, H = 720) => { const g = new Game('acid', W, H, null, { touch: true, mode }), t = new Touch(), step = (n = 1) => { for (let i = 0; i < n && !g.over; i++) g.update(1 / 60, t.hands(g, 1 / 60)); }; g.wait = 0; step(2); return { g, t, step }; };
+const pickTube = (s, i) => { const b = s.g.acidSpots().find(b => b.id === i); tap(s, b.x, b.y); s.step(1); };
+const swapStep = Q => { const want = [...Q.ph].sort((a, b) => a - b), i = Q.ph.findIndex((v, k) => v !== want[k]); return [i, Q.ph.indexOf(want[i])]; };
+
+test('pH renkleri: en az yer değiştirme sayısı doğru, sıvılar artan pH sırasında', () => {
+  assert.equal(fewestSwaps([1, 2, 3]), 0); assert.equal(fewestSwaps([2, 1, 3]), 1); assert.equal(fewestSwaps([2, 3, 1]), 2); assert.equal(fewestSwaps([4, 3, 2, 1]), 2); assert.ok(inOrder(LIQUIDS)); assert.equal(LIQUIDS[7], 7); assert.notEqual(tone(1), tone(13));
+  for (const mode in ACIDS) for (const m of ACIDS[mode].maps) for (let i = 0; i < 40; i++) { const { ph, par } = newShelf(m, ACIDS[mode]), s = [...ph].sort((a, b) => a - b); assert.equal(ph.length, m[0]); assert.ok(!inOrder(ph)); assert.equal(par, fewestSwaps(ph)); s.forEach((v, k) => k && assert.ok(v - s[k - 1] >= m[1] - 1e-9)); if (mode === 'zor') assert.ok(ph.every(v => LIQUIDS.includes(v))); else assert.ok(ph.every(v => v >= 1 && v <= 13)); }
+});
+
+test('pH renkleri: en az değiştirmeyle sıralayan tam puan alır', () => {
+  for (const mode in ACIDS) for (const [W, H] of [[1280, 720], [640, 1280], [720, 960]]) { const s = sorter(mode, W, H), { g } = s; let n = 0; while (!g.over && n++ < 900) { const Q = g.acid_; if (Q.phase === 'plan') { const [i, j] = swapStep(Q); pickTube(s, i); assert.equal(Q.pick, i); pickTube(s, j); } else s.step(8); } assert.ok(g.over, mode); assert.equal(g.score, 24, mode); }
+});
+
+test('pH renkleri: aynı tüp seçimi bırakır, damla renkleri açar ve yıldız götürür, takılana ipucu gelir', () => {
+  const s = sorter('zor'), { g } = s, Q = g.acid_; assert.equal(Q.open, false); pickTube(s, 1); pickTube(s, 1); assert.equal(Q.pick, null); assert.equal(Q.swaps, 0); assert.equal(g.acidStars(), 3); pickTube(s, 'drop'); assert.ok(Q.open); assert.equal(g.acidStars(), 2); assert.ok(!g.acidSpots().some(b => b.id === 'drop')); assert.deepEqual(g.acidHint(), []); Q.idle = 26; assert.deepEqual(g.acidHint(), swapStep(Q)); Q.swaps = Q.par + 5; assert.equal(g.acidStars(), 1); assert.ok(sorter('kolay').g.acid_.open);
+});
+
+test('pH renkleri: kamerada geçmek seçmez, durmak bir kez seçer; kaybolan el sayılmaz', () => {
+  const g = new Game('acid', 1280, 720, null, { mode: 'zor' }), h = { hs: 90, l: [] }, pose = p => { h.l = Array.from({ length: 21 }, () => ({ x: p.x, y: p.y })); }, go = n => { for (let i = 0; i < n; i++) g.update(1 / 60, [h]); }, away = { x: 900, y: 60 }; pose(away); g.wait = 0; go(5); const Q = g.acid_, S = g.acidSpots();
+  for (const b of S) { pose(b); go(8); } assert.equal(Q.pick, null); assert.equal(Q.open, false); pose(away); go(40); h.lost = true; pose(S[0]); go(60); assert.equal(Q.pick, null); h.lost = false; go(40); assert.equal(Q.pick, 0); go(150); assert.equal(Q.pick, 0); assert.equal(Q.swaps, 0); pose(S[1]); go(40); assert.equal(Q.swaps, 1); assert.equal(g.turned(390, 844).acid_, Q);
+});
+
+test('pH renkleri: tüpler ekrana sığar, birbirine ve düğmelere binmez', () => {
+  for (const [W, H] of [[1280, 720], [1280, 640], [1280, 590], [960, 720], [640, 1280], [720, 1280], [640, 960], [720, 960]]) for (const n of [3, 5, 7]) { const g = new Game('acid', W, H, null, { touch: true, mode: 'zor' }); g.wait = 0; g.update(1 / 60, []); Object.assign(g.acid_, { ph: LIQUIDS.slice(0, n), slide: Array(n).fill(0) }); const P = g.acidPlace(), S = g.acidSpots(), m = `${W}x${H} ${n}`; assert.equal(S.length, n + 1); for (const a of S) { assert.ok(a.x - a.w / 2 >= 0 && a.x + a.w / 2 <= W && a.y - a.h / 2 > 0 && a.y + a.h / 2 < H * .88, `${m} ${a.id}`); assert.ok(Math.min(a.w, a.h) > g.U * .083, `${m} ${a.id} ${Math.min(a.w, a.h) / g.U}`); for (const b of S) if (a !== b) assert.ok(Math.abs(a.x - b.x) >= (a.w + b.w) / 2 || Math.abs(a.y - b.y) >= (a.h + b.h) / 2, `${m} ${a.id} ${b.id}`); } if (W > H) assert.ok(S[0].y - S[0].h / 2 > H * .3, m); else assert.ok(P.bar.x + P.bar.w < S[0].x - S[0].w / 2, m); }
 });

@@ -95,6 +95,7 @@ export default {
       prism: 'Toca los espejos para girarlos y lleva la luz hasta el cristal',
       gears: 'Toca los agujeros para poner engranajes y haz girar la rueda dorada como indica la flecha',
       atom: 'Toca las bolas para añadir partículas y construye el átomo de la tarjeta',
+      acid: 'Toca dos tubos para cambiarlos de sitio y ordénalos de ácido a básico',
       simon: 'Toca los colores en el mismo orden',
       rps: 'Toca piedra, papel o tijera',
       beat: 'Toca el aro cuando llegue la bola',
@@ -124,7 +125,7 @@ export default {
     xrayParts: ['Pulgar', 'Índice', 'Dedo corazón', 'Anular', 'Meñique', 'Muñeca', 'Palma'], xrayOnly: 'Que en la ventana solo se vea esto: {part}', xrayHa: '¡Ja, ja, ja!', xrayNote: 'Es un dibujo, no una radiografía real',
     xrayTasks: { el: 'Mete una mano entera en la ventana', kafa: 'Mete una cabeza en la ventana', gozler: 'Que se vean solo los ojos, la boca fuera', disler: 'Que se vean solo los dientes, los ojos fuera', agiz: 'Abre mucho la boca dentro de la ventana', elkafa: 'Una cabeza y una mano en la misma ventana', kafalar: 'Dos cabezas en una sola ventana', gulus: 'Abrid todos mucho la boca en una ventana' },
     xrayFacts: ['Tu mano tiene 27 huesos.', 'Tu pulgar tiene 2 huesos y cada uno de los otros dedos tiene 3.', 'Tu muñeca tiene 8 huesos pequeños.', 'Tu palma tiene 5 huesos largos.', 'Más de la mitad de tus huesos están en las manos y los pies.', 'Los bebés tienen más huesos que los adultos. Algunos se unen al crecer.', 'Tu hueso más pequeño está dentro del oído.'],
-    minutes: '{n} min', elements: ['Hidrógeno', 'Helio', 'Litio', 'Berilio', 'Boro', 'Carbono', 'Nitrógeno', 'Oxígeno', 'Flúor', 'Neón', 'Sodio', 'Magnesio'], particles: ['protón', 'neutrón', 'electrón'], molecules: ['Hidrógeno', 'Oxígeno', 'Nitrógeno', 'Agua', 'Dióxido de carbono', 'Amoniaco', 'Metano', 'Peróxido de hidrógeno', 'Acetileno', 'Etileno', 'Etano', 'Urea', 'Ácido carbónico', 'Ácido acético', 'Propano'], floats: 'Flota', sinks: 'Se hunde', goal: '¡Gol!', hit: '¡Te dio!', jump: 'Salta', duck: 'Agáchate', goRight: 'A la derecha', goLeft: 'A la izquierda', punch: 'Puño', kick: 'Patada',
+    minutes: '{n} min', elements: ['Hidrógeno', 'Helio', 'Litio', 'Berilio', 'Boro', 'Carbono', 'Nitrógeno', 'Oxígeno', 'Flúor', 'Neón', 'Sodio', 'Magnesio'], particles: ['protón', 'neutrón', 'electrón'], liquids: ['Ácido del estómago', 'Zumo de limón', 'Vinagre', 'Zumo de naranja', 'Zumo de tomate', 'Café', 'Leche', 'Agua pura', 'Agua de mar', 'Agua con jabón', 'Agua con amoniaco', 'Agua de cal'], acidic: 'ácido', basic: 'básico', molecules: ['Hidrógeno', 'Oxígeno', 'Nitrógeno', 'Agua', 'Dióxido de carbono', 'Amoniaco', 'Metano', 'Peróxido de hidrógeno', 'Acetileno', 'Etileno', 'Etano', 'Urea', 'Ácido carbónico', 'Ácido acético', 'Propano'], floats: 'Flota', sinks: 'Se hunde', goal: '¡Gol!', hit: '¡Te dio!', jump: 'Salta', duck: 'Agáchate', goRight: 'A la derecha', goLeft: 'A la izquierda', punch: 'Puño', kick: 'Patada',
     bins: { paper: 'Papel', plastic: 'Plástico', metal: 'Metal', pack: 'Envases', mix: 'Papel y envases', glass: 'Vidrio', bio: 'Restos de comida', rest: 'Resto' },
     pullCorner: 'Agarra la esquina roja y tira hasta encontrar el área', withAdult: 'Juega con una persona adulta', makeArea: 'Haz un área de {n} cuadrados', area: 'Área {n}', edge: 'Perímetro {n}', sameEdge: '¡Mismo perímetro, distinta área!',
     modes: '¿Cómo quieres jugar?', version: 'Versión: {name}', film: 'Jugar y grabar', filmEnd: 'Terminar y compartir', bothHands: 'Enseña las dos manos para coger el instrumento', otherHand: 'Enseña también la otra mano', tuneDone: '¡Bravo! Puedes tocarla otra vez', perfect: 'Perfecto', good: 'Bien',
@@ -132,6 +133,7 @@ export default {
     compass: ['N', 'E', 'S', 'O'],
     alphabet: 'ABCDEFGHIJKLMNÑOPQRSTUVWXYZ',
     versions: {
+      acid: { kolay: 'Mira el color: desde 10 años', zor: 'Conoce el líquido: desde 12', usta: 'Concentración de H⁺: desde 14' },
       atom: { kolay: 'Números a la vista: desde 11', zor: 'Lee la tarjeta: desde 13', iyon: 'Iones: desde 14 años' },
       gears: { kolay: 'Una rueda: desde 7 años', zor: 'Dos ruedas: desde 10 años', iki: 'Juntos: 2 jugadores' },
       prism: { kolay: 'Una luz: desde 7 años', zor: 'Luz dividida: desde 10 años', iki: 'Dos luces: juntos' },
@@ -547,6 +549,12 @@ export default {
       about: 'Todo está hecho de átomos. Añade protones, neutrones y electrones para construir el átomo de la tarjeta. Los protones y neutrones van al núcleo y los electrones se colocan en las capas de alrededor. Cuando cambia el número de protones, también cambia el elemento.',
       steps: ['Elige la versión: fácil con los números a la vista, leyendo la tarjeta o con iones.', 'Mira la tarjeta: el número de arriba a la derecha son los protones y el de arriba a la izquierda, los protones y neutrones juntos.', 'Mantén el dedo sobre una bola y se irán añadiendo partículas. El botón menos quita una. Sin cámara basta con tocar.', 'Cuando los tres números son correctos, el átomo está listo. Hay seis átomos.'],
       tips: ['Para saber los neutrones, resta el número de la derecha al de la izquierda.', 'Un átomo sin carga tiene tantos electrones como protones.', 'En un ion, el signo más indica que faltan electrones y el menos, que sobran.', 'En la primera capa caben dos electrones y en la segunda, ocho. Si no quitas nada, conservas tres estrellas.'],
+    },
+    acid: {
+      name: 'Los colores del pH', how: 'Ordena los líquidos del más ácido al más básico',
+      about: 'El limón es agrio porque es ácido. El agua con jabón resbala porque es básica. El indicador de los tubos se pone rojo en un ácido, verde en agua pura y morado en una base. Ordena los tubos del más ácido al más básico.',
+      steps: ['Elige la versión: mirar el color, conocer el líquido por su nombre o leer la concentración de H⁺.', 'Mantén el dedo un momento sobre un tubo para elegirlo. Luego mantenlo sobre otro y cambiarán de sitio. Sin cámara basta con tocar.', 'El líquido más ácido va al principio y el más básico, al final. La escala de colores muestra el orden.', 'Cuando el orden es correcto, aparecen los valores de pH. Hay ocho estantes.'],
+      tips: ['El rojo y el naranja son ácidos, el verde es neutro y el azul y el morado son básicos.', 'Si los nombres no te ayudan, usa la gota morada: aparecen los colores, pero pierdes una estrella.', 'En la concentración, 10⁻² es mayor que 10⁻⁵, así que es más ácido.', 'Es solo un juego. Nunca pruebes, huelas ni mezcles productos de limpieza de verdad.'],
     },
     simon: {
       name: 'Memoria de colores', how: 'Repite los colores en el mismo orden',
