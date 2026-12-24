@@ -172,6 +172,8 @@ export const PROPS = {
   hazine: [() => at(G(at(G(SEA_ART['s-sandık']()), -4, 14, 0, 0, 0, 0, .92), at(G(ANIMALS.balık()), 40, 52, 60, 0, 0, -.12, .42)), 0, 0)],
   // Ördek ve arkasındaki gölgesi.
   gölge: [() => G(at(G(PROPS.ördek[0]()), -16, 16, 40, 0, 0, 0, .8), at(dark(G(PROPS.ördek[0]())), 14, -14, -60, 0, 0, 0, .84))],
+  // Büyüteç, içinde bir anahtar deliği.
+  buyutec: [() => G(at(ball(1, mat('#bfeaff', { roughness: .05, clearcoat: 1 }), 48), -14, -14, -4, 0, 0, 0, [44, 44, 8]), at(ring(46, 9, mat('#ffc21f', { roughness: .2, clearcoat: 1 })), -14, -14, 0), bar(V(22, 22, 0), V(62, 62, 0), 12, mat('#8a4dff', { roughness: .25, clearcoat: 1 })), at(ball(12, mat('#1c1430')), -14, -24, 8), bar(V(-14, -18, 8), V(-14, 6, 8), 7, mat('#1c1430')))],
   // İki konuşma balonu: birinde A, ötekinde あ.
   diller: [() => { const say = (c, s, d) => G(slab([[-46, -34], [46, -34], [46, 26], [d * 8, 26], [d * -14, 50], [d * -20, 26], [-46, 26]], 18, 9, mat(c, { roughness: .25, clearcoat: 1 })), at(text(s, 62, 0), 0, -4, 36)); return G(at(say('#ff4d6a', 'A', 1), -26, -26, 0, 0, 0, -.06, .92), at(say('#2f8bff', 'あ', -1), 28, 28, 60, 0, 0, .06, .92)); }],
   // Ses dalgaları çıkaran a harfi küpü.
