@@ -251,11 +251,11 @@ function finishFrame(now) {
   if (rec) $('time').textContent = clock(now - rec.t0);
   if (!touch) handButtons(now);
 }
-// Paylaşılan videolarda sağ üstte logo ve site adresi görünür: sol üstte puan vardır, altı da sosyal medyanın kendi yazıları kapatır.
+// Paylaşılan videolarda sağ üstte logo görünür: sol üstte puan vardır, altı da sosyal medyanın kendi yazıları kapatır.
 // Oyunlar bu köşeyi ekrandaki düğmeler için boş bırakır. Logo hafifçe sallanır, beş saniyede bir zıplar.
 const ADDRESS = SITE.url ? new URL(SITE.url).host : SITE.name;   // videoyu gören siteyi bulsun
 let badge = null;
-// Logo her zeminde seçilsin diye çevresine bir kez beyaz çizgi çekilir. Dosya inmezse yalnızca adres yazılır.
+// Logo her zeminde seçilsin diye çevresine bir kez beyaz çizgi çekilir. Dosya inmezse adres yazılır.
 function loadBadge() {
   if (badge) return; badge = {}; const i = new Image();
   i.onload = () => { const w = 480, h = w * i.height / i.width, e = 12, c = document.createElement('canvas'), k = document.createElement('canvas'); c.width = k.width = w + e * 2; c.height = k.height = h + e * 2; const x = c.getContext('2d'), y = k.getContext('2d'); y.drawImage(i, e, e, w, h); y.globalCompositeOperation = 'source-in'; y.fillStyle = '#fff'; y.fillRect(0, 0, k.width, k.height); for (let a = 0; a < 24; a++) x.drawImage(k, Math.cos(a / 24 * 2 * Math.PI) * 7, Math.sin(a / 24 * 2 * Math.PI) * 7); x.drawImage(i, e, e, w, h); badge.art = c; };
@@ -264,7 +264,8 @@ function loadBadge() {
 function signature(now) {
   const t = (now - rec.t0) / 1000, art = badge?.art, w = U * .32, h = art ? w * art.height / art.width : 0, X = W - U * .025 - w / 2, top = U * .035; ox.save();
   if (art) { const q = t % 5 / .7, hop = q < 1 ? Math.sin(q * Math.PI) : 0, s = 1 + Math.sin(t * 2.4) * .02 + hop * .07; ox.save(); ox.translate(X, top + h / 2 - hop * U * .012); ox.rotate(Math.sin(t * 1.7) * .035 + hop * Math.sin(q * 12) * .05); ox.scale(s, s); ox.drawImage(art, -w / 2, -h / 2, w, h); ox.restore(); }
-  ox.font = `700 ${U * .036}px Rubik,system-ui,sans-serif`; ox.textAlign = 'center'; ox.textBaseline = 'alphabetic'; ox.lineJoin = 'round'; ox.lineWidth = U * .008; ox.strokeStyle = '#1c1430'; ox.fillStyle = '#ffcb2e'; ox.strokeText(ADDRESS, X, top + h + U * .04); ox.fillText(ADDRESS, X, top + h + U * .04);
+  // Logo inmediyse yerine site adresi yazılır.
+  else { ox.font = `700 ${U * .036}px Rubik,system-ui,sans-serif`; ox.textAlign = 'center'; ox.textBaseline = 'alphabetic'; ox.lineJoin = 'round'; ox.lineWidth = U * .008; ox.strokeStyle = '#1c1430'; ox.fillStyle = '#ffcb2e'; ox.strokeText(ADDRESS, X, top + U * .04); ox.fillText(ADDRESS, X, top + U * .04); }
   ox.restore();
 }
 const clock = ms => { const s = ms / 1000 | 0; return (s / 60 | 0) + ':' + String(s % 60).padStart(2, '0'); };
@@ -607,10 +608,15 @@ $('gate').onsubmit = e => {
 };
 $('gback').onclick = () => { shareOptions(); $('play').play().catch(() => {}); };
 async function sheet() {
-  try { await navigator.share({ files: [clip] }); }
+  // iPhone'da video ile metin birlikte verilince metin ya da video kaybolabiliyor (WebKit hatası 251500); orada bağlantı düğmeyle kopyalanır.
+  const data = { files: [clip], text: gameUrl() };
+  try { await navigator.share(!apple && !window.huppioApp && navigator.canShare(data) ? data : { files: [clip] }); }
   catch (e) { if (e.name === 'AbortError') return; console.warn(e); try { await download(); $('smsg').textContent = T.shareFail; } catch (e) { console.warn(e); saved = null; $('smsg').textContent = T.saveFail; } }
 }
 $('share').onclick = sheet;
+// Video dosyasının içine tıklanan bağlantı konamaz. Oyunun adresi videoyla birlikte gönderilsin diye kopyalanır.
+const gameUrl = () => { const slug = shell.dataset.slugs.split(' ').find(s => s.startsWith(mode + ':')).split(':')[1]; return `${(SITE.url || location.origin).replace(/\/$/, '')}/${document.documentElement.lang}/oyun/${slug}/`; };
+$('link').onclick = async () => { const url = gameUrl(); try { await navigator.clipboard.writeText(url); $('smsg').textContent = T.linkDone; } catch (e) { console.warn(e); $('smsg').textContent = fill(T.linkFail, { url }); } };
 // Video nereye gitti: uygulamada galeriye, paylaşma ekranı olmayan iPhone'da Dosyalar uygulamasına, ötekilerde İndirilenler klasörüne.
 const savedText = () => window.huppioApp ? T.savedApp : apple ? T.savedIos : T.saved;
 $('save').onclick = async () => { if (photos()) return grown ? sheet() : ask(); saved = null; try { await download(); $('smsg').textContent = savedText(); } catch (e) { console.warn(e); saved = null; $('smsg').textContent = T.saveFail; } };
