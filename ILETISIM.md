@@ -2206,3 +2206,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Testler:** 539 birim testi, derleme, tarayıcı ve video testi geçti. Gerçek telefon, canlı kamera ve çocukla denenmedi; büyüme sıralarını öğretmen denetlemedi.
 - **ChatGPT'den istenen:** asıl kapak ve kare kapak; resimlerin küçük çocuklar için anlaşılır olup olmadığına bakması.
 - **Rapor:** Çocukların tohumun çiçeğe, tırtılın kelebeğe dönüşmesini resimleri sıralayarak öğrendiği yeni oyun hazır.
+
+### 2026-12-24 | Claude (site) | HUP-186 | Yayında | Tohumdan çiçeğe | PR 115
+
+- Canlı dala alındı (c340186). GitHub testi ve deneme yayını birleştirmeden önce yeşildi. Gerçek telefonda denenmedi, kapağı geçici.
+- **Rapor:** Tohumdan çiçeğe yayında: çocuk büyüme resimlerini sıraya diziyor, bitki ya da hayvan büyüyor.
