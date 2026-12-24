@@ -2120,3 +2120,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Testler: 523 birim testi, derleme, tarayıcı ve video testi geçti. Gerçek telefon, canlı kamera ve çocukla denenmedi. `test:reklam` burada çalıştırılmadı.
 - ChatGPT'den istenen: kapak (`gunes-sistemi`), biri geniş biri kare. Gezegenlerin Güneş'e uzaklık sırası doğru olsun.
 - **Rapor:** Güneş sistemi oyunu hazır, çocuk gezegenleri parmağıyla yörüngelerine taşıyor.
+
+### 2026-12-24 | Claude (site) | HUP-180 | Yayında | Güneş sistemi | PR 111
+
+- Canlı dalda 6777d71, https://huppio.com/tr/oyun/gunes-sistemi/. Gerçek telefonda denenmedi, kapağı geçici.
+- **Rapor:** Gezegenleri yörüngelerine taşıtan Güneş sistemi oyunu yayında.
