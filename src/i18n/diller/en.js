@@ -88,6 +88,7 @@ export default {
       brick: 'Drag the paddle left and right and send the ball into the tunnel',
       compass: 'Tap the wheel when the needle points to the buoy',
       puppet: 'Tap the hand that makes the animal on the card, then lead the animal to its food',
+      route: 'Tap the arrows to line up the route, then press the green button to send the robot to the star',
       simon: 'Tap the colors in the same order',
       rps: 'Tap rock, paper or scissors',
       beat: 'Tap the ring when the ball reaches it',
@@ -125,6 +126,7 @@ export default {
     compass: ['N', 'E', 'S', 'W'],
     alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
     versions: {
+      route: { kolay: 'Four directions: 6 and up', zor: 'Turns: 8 and up', iki: 'Two players' },
       puppet: { kolay: 'Easy shadows: 4 and up', usta: 'Shadow master: 6 and up', dizi: 'Shadow sequence: 7 and up' },
       compass: { kolay: 'Solo: 7 and up', robot: 'Race the robot: 9 and up', iki: 'Two players' },
       maze: { kolay: 'Easy robot: 7 and up', zor: 'Hard robot: 9 and up', iki: 'Two players' },
@@ -491,6 +493,12 @@ export default {
       about: 'The lamp is on and your hand is a shadow on the wall. Use your fingers to make a rabbit, a bird, a hedgehog, a dog or a giraffe. Hold the right shape and the shadow comes to life and follows your hand. Lead it to the thing it loves.',
       steps: ['Choose a version: easy shadows, shadow master or shadow sequence.', 'Raise two fingers for the rabbit, open your hand for the bird, make a fist for the hedgehog. The giraffe is one finger. For the dog, turn your hand sideways with the thumb up.', 'Hold the shape until the ring is full. When the animal comes to life, move your hand and lead it to its food or its ball. Without a camera, tap the right hand picture, then lead the animal with your finger.', 'In the shadow sequence, watch the animals in order, then make them in the same order.'],
       tips: ['Show your hand clearly to the camera and keep your fingers apart.', 'In shadow master the hand picture appears a little later. Make the shape before that for more points.', 'If you slip up in the sequence, the animals are shown again from the start.', 'Play as a family: one says the animal, the other makes its shadow.'],
+    },
+    route: {
+      name: 'Robot Route', how: 'Line up the commands and get the robot to the star',
+      about: 'The robot does exactly what you line up, nothing else. Put the arrows in the right order, press the green button and watch the robot go to the star. Then the star moves. You do not have to build the whole route again, fixing one command is enough.',
+      steps: ['Choose a version: four directions, turns or two players.', 'Work out which squares lead the robot to the star. It cannot go through rocks.', 'Hold your finger over the arrows one after another and the commands fill the boxes. Then move to the green button. Without a camera, just tap.', 'When the star moves, pick the box to change, put in the new arrow and run it again.'],
+      tips: ['If the robot bumps into something, that command turns red. Swap it for another arrow.', 'In the turns version the robot walks the way it faces. The side arrows turn it on the spot.', 'With two players, one lines up the route and the other picks the star’s new place. Then you swap.', 'A route that works the first time earns three points.'],
     },
     simon: {
       name: 'Colour memory', how: 'Repeat the colours in the same order',

@@ -88,6 +88,7 @@ export default {
       brick: 'Zieh den Schläger hin und her und schick den Ball in den Tunnel',
       compass: 'Tippe auf das Steuerrad, wenn die Nadel zur Boje zeigt',
       puppet: 'Tippe auf die Hand für das Tier auf der Karte und führ das Tier dann zu seinem Futter',
+      route: 'Tippe auf die Pfeile, leg den Weg und drück den grünen Knopf: Der Roboter läuft zum Stern',
       simon: 'Tippe die Farben in derselben Reihenfolge an',
       rps: 'Tippe auf Stein, Papier oder Schere',
       beat: 'Tippe auf den Ring, wenn die Kugel ankommt',
@@ -125,6 +126,7 @@ export default {
     compass: ['N', 'O', 'S', 'W'],
     alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZÄÖÜ',
     versions: {
+      route: { kolay: 'Vier Richtungen: ab 6 Jahren', zor: 'Drehungen: ab 8 Jahren', iki: 'Zu zweit' },
       puppet: { kolay: 'Leichte Schatten: ab 4 Jahren', usta: 'Schattenmeister: ab 6 Jahren', dizi: 'Schattenfolge: ab 7 Jahren' },
       compass: { kolay: 'Allein: ab 7 Jahren', robot: 'Rennen gegen den Roboter: ab 9 Jahren', iki: 'Zu zweit' },
       maze: { kolay: 'Leichter Roboter: ab 7 Jahren', zor: 'Starker Roboter: ab 9 Jahren', iki: 'Zu zweit' },
@@ -491,6 +493,12 @@ export default {
       about: 'Die Lampe ist an und deine Hand wirft einen Schatten an die Wand. Mach mit den Fingern einen Hasen, einen Vogel, einen Igel, einen Hund oder eine Giraffe. Hältst du die richtige Form, wird der Schatten lebendig und folgt deiner Hand. Führ ihn zu dem, was er mag.',
       steps: ['Wähle die Variante: leichte Schatten, Schattenmeister oder Schattenfolge.', 'Für den Hasen streckst du zwei Finger hoch, für den Vogel öffnest du die Hand, für den Igel machst du eine Faust. Die Giraffe ist ein Finger. Für den Hund drehst du die Hand zur Seite, der Daumen zeigt nach oben.', 'Halte die Form, bis der Ring voll ist. Wird das Tier lebendig, beweg die Hand und führ es zu seinem Futter oder Ball. Ohne Kamera tippst du auf das richtige Handbild und führst das Tier dann mit dem Finger.', 'Bei der Schattenfolge schaust du dir die Tiere der Reihe nach an und machst sie dann in derselben Reihenfolge.'],
       tips: ['Zeig der Kamera deine Hand deutlich und halte die Finger auseinander.', 'Beim Schattenmeister erscheint das Handbild etwas später. Bist du schneller, gibt es mehr Punkte.', 'Machst du in der Folge einen Fehler, werden die Tiere noch einmal gezeigt.', 'Spielt mit der Familie: Einer nennt das Tier, der andere macht den Schatten.'],
+    },
+    route: {
+      name: 'Roboterweg', how: 'Leg die Befehle aneinander und bring den Roboter zum Stern',
+      about: 'Der Roboter macht genau das, was du ihm vorgibst. Leg die Pfeile in die richtige Reihenfolge, drück den grünen Knopf und schau, wie er zum Stern läuft. Danach springt der Stern auf ein anderes Feld. Du musst nicht alles neu legen, ein geänderter Befehl genügt.',
+      steps: ['Wähle die Variante: vier Richtungen, Drehungen oder zu zweit.', 'Überleg, über welche Felder der Roboter zum Stern kommt. Durch Felsen kann er nicht.', 'Halte den Finger nacheinander kurz über die Pfeile, dann füllen die Befehle die Kästchen. Geh danach zum grünen Knopf. Ohne Kamera genügt ein Tippen.', 'Springt der Stern weiter, wähle das Kästchen, das du ändern willst, setz den neuen Pfeil ein und starte noch einmal.'],
+      tips: ['Stößt der Roboter an, wird dieser Befehl rot. Tausch ihn gegen einen anderen Pfeil.', 'Bei den Drehungen läuft der Roboter dorthin, wohin er schaut. Die seitlichen Pfeile drehen ihn auf der Stelle.', 'Zu zweit legt einer den Weg, der andere wählt den neuen Platz des Sterns. Danach tauscht ihr.', 'Ein Weg, der beim ersten Versuch klappt, bringt drei Punkte.'],
     },
     simon: {
       name: 'Farben merken', how: 'Wiederhol die Farben in der gleichen Reihenfolge',

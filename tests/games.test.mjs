@@ -17,6 +17,7 @@ import { drawFront } from '../src/engine/hand.js';
 import { apart, newCount } from '../src/engine/count.js';
 import { jellyAt, makeThrow, path, RULES as BEAM, THROWS } from '../src/engine/beam.js';
 import { flow, wrong } from '../src/engine/circuit.js';
+import { RULES as ROUTES, moves as routeMoves, newLevel, run as routeRun, solve as routeSolve } from '../src/engine/route.js';
 import { RULES as PUPPETS, poseOf, shapeOf } from '../src/engine/puppet.js';
 import { COLS as MAPW, ROWS as MAPH, bearing, newChart, off, robotSlip, starsFor } from '../src/engine/compass.js';
 import { LIMIT, SIZES, away, free, gates, newMaze, reach, robotTurn } from '../src/engine/maze.js';
@@ -1560,5 +1561,49 @@ test('gölge kuklası: kart, hayvan ve el düğmeleri ekrana sığar, birbirine 
   for (const mode of ['kolay', 'usta', 'dizi']) for (const [W, H] of [[1280, 720], [1280, 640], [1280, 590], [960, 720], [640, 1280], [720, 1280], [720, 960]]) {
     const g = new Game('puppet', W, H, null, { touch: true, mode }), P = g.puppetPlace(), m = `${mode} ${W}x${H}`, z = P.size / 2, n = mode === 'dizi' ? 4 : 2; assert.ok(P.area.y1 > P.area.y0 && P.area.x1 > P.area.x0, m); assert.ok(P.area.x0 - z >= 0 && P.area.x1 + z <= W, m); assert.ok(P.area.y0 - z > P.card.y + P.card.h / 2 - g.U * .02, m); assert.ok(P.area.y1 + z < H * .97, m);
     const w = P.card.h * (.95 * n + .15) / 2; assert.ok(P.card.x - w > (W > H ? W * .08 : 0) && P.card.x + w < (W > H ? W * .73 : W), m); P.buttons.forEach((b, i) => { assert.ok(b.r > g.U * .055, `${m} ${b.r / g.U}`); assert.ok(b.x - b.r >= 0 && b.x + b.r <= (W > H ? W * .85 : W) && b.y + b.r < H * .9, m); if (i) assert.ok(b.x - P.buttons[i - 1].x > b.r * 2, m); });
+  }
+});
+
+// --- Robotun yolu ---
+const coder = (mode, W = 1280, H = 720) => { const g = new Game('route', W, H, null, { touch: true, mode }), t = new Touch(), step = (n = 1) => { for (let i = 0; i < n && !g.over; i++) g.update(1 / 60, t.hands(g, 1 / 60)); }; g.wait = 0; step(2); return { g, t, step }; };
+const pressOn = (s, id) => { const b = s.g.routeSpots().find(b => b.id === id); assert.ok(b, `düğme yok: ${id}`); tap(s, b.x, b.y); s.step(1); };
+const lineUp = (s, prog) => prog.forEach((c, k) => { const Q = s.g.route_; if (Q.prog[k] === c) return; if (Q.at !== k) pressOn(s, 'kutu' + k); pressOn(s, c); });
+
+test('robotun yolu: komutlar doğru çalışır, kaya ve kenar durdurur', () => {
+  const L = { start: { i: 0, d: 1 }, star: 7, rocks: [6] }; assert.deepEqual(routeRun(L, [1, 1, 2]).got, 2); assert.equal(routeRun(L, [2, 1, 1]).bump, 1); assert.equal(routeRun(L, [0]).bump, 0); assert.equal(routeRun(L, [3]).bump, 0); assert.equal(routeRun(L, ['F', 'F', 'R', 'F']).got, 3); assert.equal(routeRun(L, ['L', 'F']).bump, 1); assert.deepEqual(routeRun(L, [1, null, 2]).trace.length, 2);
+});
+
+test('robotun yolu: her harita çözülür, yıldızın yeni yeri tek komutla ulaşılır', () => {
+  for (const mode in ROUTES) for (const long of ROUTES[mode].long) for (let i = 0; i < 40; i++) { const { rocks, turns } = ROUTES[mode], L = newLevel(long, rocks, turns), p = routeSolve(L, turns); assert.equal(p.length, long); assert.equal(routeRun(L, p).got, long - 1); assert.ok(!L.rocks.includes(L.star) && !L.rocks.includes(L.start.i)); const O = routeMoves(L, p, turns); assert.ok(O.length >= 2); for (const o of O) { assert.equal(o.prog.filter((c, k) => c !== p[k]).length, 1); const Z = { ...L, star: o.star }; assert.ok(routeRun(Z, o.prog).got >= 0); assert.equal(routeRun(Z, p).got, -1); } }
+});
+
+test('robotun yolu: hatasız oyun tam puan alır, yıldız değişince bir kutu düzeltilir', () => {
+  for (const mode of ['kolay', 'zor']) for (const [W, H] of [[1280, 720], [640, 1280], [720, 960]]) { const s = coder(mode, W, H), { g } = s; let guard = 0; while (!g.over && guard++ < 600) { const Q = g.route_; if (Q.phase === 'plan') { lineUp(s, Q.answer); pressOn(s, 'git'); } else s.step(10); } assert.ok(g.over, mode); assert.equal(g.score, 24, mode); }
+});
+
+test('robotun yolu: yanlış yolda robot başa döner, puan azalır, ipucu açılır; silme çalışır', () => {
+  const s = coder('kolay'), { g } = s, Q = g.route_, L = Q.level; Q.level = { start: { i: 0, d: 1 }, star: 7, rocks: [5] }; Q.answer = [1, 1, 2]; pressOn(s, 2); pressOn(s, 'git'); s.step(60); assert.equal(Q.phase, 'back'); s.step(90); assert.equal(Q.phase, 'plan'); assert.equal(Q.bad, 0); assert.equal(Q.at, 0); assert.equal(Q.hint, null);
+  pressOn(s, 1); assert.equal(Q.prog[0], 1); pressOn(s, 'git'); s.step(150); assert.equal(Q.tries, 2); assert.deepEqual(Q.hint, [1, 1, 2]); pressOn(s, 3); assert.equal(Q.prog[1], 3); pressOn(s, 'kutu0'); pressOn(s, 'sil'); assert.deepEqual(Q.prog, [3, null, null]); pressOn(s, 'sil'); assert.deepEqual(Q.prog, [null, null, null]); assert.ok(!g.routeSpots().some(b => b.id === 'git'));
+  for (const c of [1, 1, 2]) pressOn(s, c); pressOn(s, 'git'); s.step(100); assert.equal(g.score, 1); assert.ok(L);
+});
+
+test('robotun yolu: iki kişide yıldızın yerini öbür oyuncu seçer, roller değişir', () => {
+  const s = coder('iki'), { g } = s; let guard = 0, picks = 0; while (!g.over && guard++ < 700) { const Q = g.route_; assert.equal(Q.who, Q.round % 2); if (Q.phase === 'plan') { lineUp(s, Q.answer); pressOn(s, 'git'); } else if (Q.phase === 'pick') { picks++; const o = Q.options.at(-1); pressOn(s, 'yer' + o.star); assert.equal(Q.level.star, o.star); } else s.step(10); } assert.ok(g.over); assert.equal(picks, 4); assert.deepEqual(g.route_.pts, [12, 12]); assert.equal(g.score, 12);
+});
+
+test('robotun yolu: ok tuşları komut dizer, boşluk çalıştırır', () => {
+  const s = coder('zor'), Q = s.g.route_; for (const k of ['ArrowUp', 'ArrowLeft', 'ArrowRight']) { s.t.key(k, true, s.g); s.step(1); s.t.key(k, false, s.g); s.step(1); } assert.deepEqual(Q.prog.slice(0, 3), ['F', 'L', 'R']); s.t.key(' ', true, s.g); s.step(1); assert.equal(Q.phase, 'run');
+  const z = coder('kolay'); z.t.key('ArrowDown', true, z.g); z.step(1); assert.equal(z.g.route_.prog[0], 2);
+});
+
+test('robotun yolu: kamerada geçmek seçmez, durmak ekler, biraz daha durmak aynı oku bir kez daha ekler; kaybolan el sayılmaz', () => {
+  const g = new Game('route', 1280, 720, null, { mode: 'kolay' }), h = { hs: 90, l: [] }, pose = p => { h.l = Array.from({ length: 21 }, () => ({ x: p.x, y: p.y })); }, go = n => { for (let i = 0; i < n; i++) g.update(1 / 60, [h]); }; pose({ x: 20, y: 700 }); g.wait = 0; go(8); const Q = g.route_, b = id => g.routePlace().buttons.find(b => b.id === id);
+  for (const c of [0, 1, 2, 3]) { pose(b(c)); go(8); } pose({ x: 20, y: 700 }); go(60); assert.equal(Q.prog[0], null); h.lost = true; pose(b(1)); go(60); assert.equal(Q.prog[0], null); h.lost = false; go(40); assert.equal(Q.prog[0], 1); assert.equal(Q.prog[1], null); go(70); assert.equal(Q.prog[1], 1); assert.equal(g.turned(390, 844).route_, Q);
+});
+
+test('robotun yolu: tahta, kutular ve düğmeler ekrana sığar, birbirine binmez', () => {
+  for (const mode in ROUTES) for (const [W, H] of [[1280, 720], [1280, 640], [1280, 590], [960, 720], [640, 1280], [720, 1280], [720, 960]]) {
+    const g = new Game('route', W, H, null, { touch: true, mode }), P = g.routePlace(), m = `${mode} ${W}x${H}`, B = P.board, S = P.slots, bw = B.s * 5, bh = B.s * 4; assert.ok(B.s > g.U * .07, `${m} ${B.s / g.U}`); assert.ok(S.s > g.U * .075, `${m} ${S.s / g.U}`); assert.ok(B.x >= B.s * .08 && B.x + bw < W && B.y > g.U * (mode === 'iki' ? .17 : .15) && B.y + bh < H * .92, m); assert.ok(S.x > 0 && S.x + S.s * 7 < W, m); assert.ok(W > H ? S.x > B.x + bw && S.y > H * .28 : S.y > B.y + bh, m);
+    P.buttons.forEach((b, i) => { assert.ok(b.r > g.U * .055, `${m} ${b.r / g.U}`); assert.ok(b.x - b.r > (W > H ? B.x + bw : 0) && b.x + b.r < W && b.y - b.r > S.y + S.s && b.y + b.r < H * .91, `${m} ${b.id}`); P.buttons.forEach((c, j) => { if (j > i) assert.ok(Math.hypot(b.x - c.x, b.y - c.y) > b.r + c.r, `${m} ${b.id} ${c.id}`); }); });
   }
 });

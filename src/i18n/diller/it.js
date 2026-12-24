@@ -88,6 +88,7 @@ export default {
       brick: 'Trascina la barra e manda la palla nel tunnel',
       compass: 'Tocca il timone quando l’ago indica la boa',
       puppet: 'Tocca la mano che forma l’animale sulla carta, poi porta l’animale al suo cibo',
+      route: 'Tocca le frecce per preparare il percorso, poi il pulsante verde per mandare il robot alla stella',
       simon: 'Tocca i colori nello stesso ordine',
       rps: 'Tocca sasso, carta o forbici',
       beat: 'Tocca l’anello quando arriva la pallina',
@@ -125,6 +126,7 @@ export default {
     compass: ['N', 'E', 'S', 'O'],
     alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
     versions: {
+      route: { kolay: 'Quattro direzioni: da 6 anni', zor: 'Svolte: da 8 anni', iki: 'Due giocatori' },
       puppet: { kolay: 'Ombre facili: da 4 anni', usta: 'Maestro delle ombre: da 6 anni', dizi: 'Sequenza di ombre: da 7 anni' },
       compass: { kolay: 'Da solo: da 7 anni', robot: 'Gara contro il robot: da 9 anni', iki: 'Due giocatori' },
       maze: { kolay: 'Robot facile: da 7 anni', zor: 'Robot difficile: da 9 anni', iki: 'Due giocatori' },
@@ -491,6 +493,12 @@ export default {
       about: 'La lampada è accesa e la tua mano diventa un’ombra sul muro. Con le dita crea un coniglio, un uccello, un riccio, un cane o una giraffa. Se tieni la forma giusta, l’ombra prende vita e segue la tua mano. Portala da ciò che le piace.',
       steps: ['Scegli la versione: ombre facili, maestro delle ombre o sequenza di ombre.', 'Alza due dita per il coniglio, apri la mano per l’uccello, chiudi il pugno per il riccio. La giraffa è un dito solo. Per il cane gira la mano di lato con il pollice in alto.', 'Tieni la forma finché l’anello è pieno. Quando l’animale prende vita, muovi la mano e portalo al suo cibo o alla sua palla. Senza fotocamera tocca l’immagine della mano giusta, poi guida l’animale con il dito.', 'Nella sequenza di ombre guarda gli animali in ordine, poi rifalli nello stesso ordine.'],
       tips: ['Mostra bene la mano alla fotocamera e tieni le dita separate.', 'Nel maestro delle ombre l’immagine della mano appare un po’ più tardi. Se fai la forma prima, ottieni più punti.', 'Se sbagli nella sequenza, gli animali vengono mostrati di nuovo.', 'Giocate in famiglia: uno dice l’animale, l’altro ne fa l’ombra.'],
+    },
+    route: {
+      name: 'Il percorso del robot', how: 'Metti in fila i comandi e porta il robot alla stella',
+      about: 'Il robot fa esattamente quello che gli dici, niente di più. Metti le frecce nell’ordine giusto, premi il pulsante verde e guardalo andare verso la stella. Poi la stella cambia posto. Non serve rifare tutto il percorso: basta correggere un comando.',
+      steps: ['Scegli la versione: quattro direzioni, svolte o due giocatori.', 'Pensa da quali caselle il robot può arrivare alla stella. Non può attraversare le rocce.', 'Tieni il dito per un momento su ogni freccia, una dopo l’altra, e i comandi riempiono i riquadri. Poi vai sul pulsante verde. Senza fotocamera basta toccare.', 'Quando la stella cambia posto, scegli il riquadro da cambiare, metti la nuova freccia e fai ripartire il robot.'],
+      tips: ['Se il robot sbatte, quel comando diventa rosso. Sostituiscilo con un’altra freccia.', 'Nella versione svolte il robot cammina nella direzione in cui guarda. Le frecce laterali lo fanno girare sul posto.', 'In due, uno prepara il percorso e l’altro sceglie il nuovo posto della stella. Poi vi scambiate.', 'Un percorso giusto al primo tentativo vale tre punti.'],
     },
     simon: {
       name: 'Memoria dei colori', how: 'Ripeti i colori nello stesso ordine',

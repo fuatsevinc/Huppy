@@ -88,6 +88,7 @@ export default {
       brick: 'Arrastra la barra a los lados y manda la bola al túnel',
       compass: 'Toca el timón cuando la aguja señale la boya',
       puppet: 'Toca la mano que forma el animal de la tarjeta y luego lleva al animal hasta su comida',
+      route: 'Toca las flechas para preparar el camino y luego el botón verde para enviar el robot a la estrella',
       simon: 'Toca los colores en el mismo orden',
       rps: 'Toca piedra, papel o tijera',
       beat: 'Toca el aro cuando llegue la bola',
@@ -125,6 +126,7 @@ export default {
     compass: ['N', 'E', 'S', 'O'],
     alphabet: 'ABCDEFGHIJKLMNÑOPQRSTUVWXYZ',
     versions: {
+      route: { kolay: 'Cuatro direcciones: desde 6 años', zor: 'Giros: desde 8 años', iki: 'Dos jugadores' },
       puppet: { kolay: 'Sombras fáciles: desde 4 años', usta: 'Maestro de sombras: desde 6 años', dizi: 'Serie de sombras: desde 7 años' },
       compass: { kolay: 'En solitario: desde 7 años', robot: 'Carrera contra el robot: desde 9 años', iki: 'Dos jugadores' },
       maze: { kolay: 'Robot fácil: desde 7 años', zor: 'Robot difícil: desde 9 años', iki: 'Dos jugadores' },
@@ -491,6 +493,12 @@ export default {
       about: 'La lámpara está encendida y tu mano es una sombra en la pared. Haz con los dedos un conejo, un pájaro, un erizo, un perro o una jirafa. Si mantienes la forma correcta, la sombra cobra vida y sigue tu mano. Llévala hasta lo que le gusta.',
       steps: ['Elige la versión: sombras fáciles, maestro de sombras o serie de sombras.', 'Levanta dos dedos para el conejo, abre la mano para el pájaro y cierra el puño para el erizo. La jirafa es un solo dedo. Para el perro, gira la mano de lado con el pulgar arriba.', 'Mantén la forma hasta que se llene el anillo. Cuando el animal cobre vida, mueve la mano y llévalo hasta su comida o su pelota. Sin cámara, toca la imagen de mano correcta y guía al animal con el dedo.', 'En la serie de sombras, mira los animales en orden y luego hazlos en el mismo orden.'],
       tips: ['Muestra bien la mano a la cámara y separa los dedos.', 'En maestro de sombras, la imagen de la mano aparece un poco más tarde. Si haces la forma antes, ganas más puntos.', 'Si te equivocas en la serie, los animales se muestran otra vez.', 'Jugad en familia: uno dice el animal y otro hace su sombra.'],
+    },
+    route: {
+      name: 'El camino del robot', how: 'Ordena los comandos y lleva el robot a la estrella',
+      about: 'El robot hace exactamente lo que tú le ordenas, nada más. Pon las flechas en el orden correcto, pulsa el botón verde y mira cómo va hacia la estrella. Después la estrella cambia de sitio. No hace falta rehacer todo el camino: basta con corregir un comando.',
+      steps: ['Elige la versión: cuatro direcciones, giros o dos jugadores.', 'Piensa por qué casillas puede llegar el robot a la estrella. No puede atravesar las rocas.', 'Mantén el dedo un momento sobre cada flecha, una tras otra, y los comandos llenarán las casillas. Luego ve al botón verde. Sin cámara basta con tocar.', 'Cuando la estrella cambie de sitio, elige la casilla que quieres cambiar, pon la flecha nueva y vuelve a empezar.'],
+      tips: ['Si el robot choca, ese comando se pone rojo. Cámbialo por otra flecha.', 'En la versión de giros, el robot camina hacia donde mira. Las flechas laterales lo hacen girar en el sitio.', 'Con dos jugadores, uno prepara el camino y el otro elige el nuevo sitio de la estrella. Después cambiáis.', 'Un camino correcto a la primera da tres puntos.'],
     },
     simon: {
       name: 'Memoria de colores', how: 'Repite los colores en el mismo orden',

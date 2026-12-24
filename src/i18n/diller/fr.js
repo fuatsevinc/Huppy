@@ -88,6 +88,7 @@ export default {
       brick: 'Fais glisser la barre et envoie la balle dans le tunnel',
       compass: 'Touche la barre quand l’aiguille montre la bouée',
       puppet: 'Touche la main qui fait l’animal de la carte, puis mène l’animal à son repas',
+      route: 'Touche les flèches pour préparer le chemin, puis le bouton vert pour envoyer le robot vers l’étoile',
       simon: 'Touche les couleurs dans le même ordre',
       rps: 'Touche pierre, feuille ou ciseaux',
       beat: 'Touche l’anneau quand la boule arrive',
@@ -125,6 +126,7 @@ export default {
     compass: ['N', 'E', 'S', 'O'],
     alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
     versions: {
+      route: { kolay: 'Quatre directions : dès 6 ans', zor: 'Virages : dès 8 ans', iki: 'Deux joueurs' },
       puppet: { kolay: 'Ombres faciles : dès 4 ans', usta: 'Maître des ombres : dès 6 ans', dizi: 'Suite d’ombres : dès 7 ans' },
       compass: { kolay: 'En solo : dès 7 ans', robot: 'Course contre le robot : dès 9 ans', iki: 'Deux joueurs' },
       maze: { kolay: 'Robot facile : dès 7 ans', zor: 'Robot difficile : dès 9 ans', iki: 'Deux joueurs' },
@@ -491,6 +493,12 @@ export default {
       about: 'La lampe est allumée et ta main devient une ombre sur le mur. Avec tes doigts, fais un lapin, un oiseau, un hérisson, un chien ou une girafe. Si tu gardes la bonne forme, l’ombre prend vie et suit ta main. Mène-la vers ce qu’elle aime.',
       steps: ['Choisis la version : ombres faciles, maître des ombres ou suite d’ombres.', 'Lève deux doigts pour le lapin, ouvre la main pour l’oiseau, ferme le poing pour le hérisson. La girafe, c’est un seul doigt. Pour le chien, tourne la main sur le côté, le pouce en haut.', 'Garde la forme jusqu’à ce que l’anneau soit plein. Quand l’animal prend vie, bouge la main et mène-le à son repas ou à sa balle. Sans caméra, touche la bonne image de main, puis guide l’animal avec le doigt.', 'Dans la suite d’ombres, regarde les animaux dans l’ordre, puis refais-les dans le même ordre.'],
       tips: ['Montre bien ta main à la caméra, les doigts écartés.', 'Chez le maître des ombres, l’image de la main arrive un peu plus tard. Fais la forme avant pour gagner plus de points.', 'Si tu te trompes dans la suite, les animaux sont montrés à nouveau.', 'Jouez en famille : l’un dit l’animal, l’autre fait son ombre.'],
+    },
+    route: {
+      name: 'Le chemin du robot', how: 'Aligne les commandes et mène le robot à l’étoile',
+      about: 'Le robot fait exactement ce que tu lui demandes, rien de plus. Mets les flèches dans le bon ordre, appuie sur le bouton vert et regarde-le aller vers l’étoile. Ensuite, l’étoile change de place. Pas besoin de tout refaire : une seule commande à corriger suffit.',
+      steps: ['Choisis la version : quatre directions, virages ou deux joueurs.', 'Cherche par quelles cases le robot peut rejoindre l’étoile. Il ne traverse pas les rochers.', 'Garde le doigt un instant sur chaque flèche, l’une après l’autre : les commandes remplissent les cases. Va ensuite sur le bouton vert. Sans caméra, il suffit de toucher.', 'Quand l’étoile change de place, choisis la case à modifier, mets la nouvelle flèche et relance le robot.'],
+      tips: ['Si le robot se cogne, la commande devient rouge. Remplace-la par une autre flèche.', 'Dans la version virages, le robot avance dans la direction où il regarde. Les flèches de côté le font tourner sur place.', 'À deux, l’un prépare le chemin et l’autre choisit la nouvelle place de l’étoile. Puis vous échangez.', 'Un chemin réussi du premier coup rapporte trois points.'],
     },
     simon: {
       name: 'Mémoire des couleurs', how: 'Répète les couleurs dans le même ordre',
