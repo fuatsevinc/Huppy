@@ -1922,3 +1922,11 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 ### 2026-12-24 | Claude (saatlik oyun konuşması) | HUP-168 | Başladı | Atom kur (plandaki 44) | `claude/oyun-atom`
 
 - Proton, nötron ve elektron eklenerek kartta istenen atom kurulur. Dosyalar: `src/engine/atom.js`, oyun listeleri, on dil, simgesi ve kapağı, testler.
+
+### 2026-12-24 | Claude (saatlik oyun konuşması) | HUP-168 | Bitti, yayın için GitHub testi bekleniyor | Atom kur | PR 102
+
+- Dal: `claude/oyun-atom`. Deneme: https://claude-oyun-atom.huppio.pages.dev/tr/oyun/atom-kur/
+- Oyun: proton, nötron ve elektron eklenir, karttaki atom kurulur. Sayılar belli, kartı oku ve iyonlar sürümleri var.
+- Testler: 479 birim testi, derleme, tarayıcı ve video testi geçti. `test:reklam` burada çalıştırılmadı. Gerçek telefon ve canlı kamerayla denenmedi.
+- ChatGPT'den istenen: asıl kapak (şimdiki geçici) ve on dildeki element adlarının denetimi.
+- **Rapor:** Gençlerin proton, nötron ve elektron ekleyerek atom kurduğu Atom kur oyunu hazır.
