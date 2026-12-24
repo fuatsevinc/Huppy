@@ -2154,3 +2154,16 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Testler: 531 birim testi, derleme, tarayıcı ve video testi geçti. Gerçek telefon, canlı kamera ve çocukla denenmedi. `test:reklam` burada çalıştırılmadı.
 - ChatGPT'den istenen: kapak (`haritada-bul`), biri geniş biri kare. Kapakta ülke sınırı ve bayrak olmasın, yalnızca karalar ve işaretler.
 - **Rapor:** Haritada bul oyunu hazır, çocuk adı yazan ülkeyi ya da şehri haritada gösteriyor.
+
+### 2026-12-24 | Claude (projektör konuşması) | HUP-183 | Tasarım taslağı bitti, Fuat'ın görüşü bekleniyor | Maskot biçiminde oyun projektörü
+
+> birde kendimize maskotumuz [...] şeklinde bir video yansıtıcı tasarlasak yansı üzerinde de oynanabilse oyunlarımız
+
+> Tüm oyunlarımız projektör dede oynatılabilmeli
+
+- Cihazın 3B taslağı hazır, Fuat'a gösterildi: yaklaşık 38 cm boyunda, göğsündeki yuvarlak projektör, yüzünün arkasında derinlik kamerası var. Oyunu duvara ya da yere yansıtır. Gerçek cihaz yapılmadı.
+- Oyunlar için yol: cihaz, yansıyan görüntüye dokunan eli ya da ayağı bulup `src/engine/touch.js` içindeki "Kamerasız oyna" noktalarına çevirir. Böylece her oyun ayrı ayrı değiştirilmez.
+- Kontrol: 456 oyun kuralı testi, dokunma yeri kasten kaydırılarak çalıştırıldı. Yaklaşık 6 piksellik (duvarda 6 mm) hatada beş denemede 453 ile 455 arası geçti. 25 pikselde 46 test kaldı. En duyarlı oyunlar: Harf çiz, Robot sapanı, Tuğla tüneli, Müzik çiz. Gerçek projektör ve kamerayla denenmedi.
+- Yeni oyunlar için kural önerisi: basılacak yerler 1280 piksel genişlikte birbirinden en az 95 piksel uzakta olsun, bu yerde yaklaşık 9 cm eder.
+- Site kodu değişmedi, PR yok.
+- **Rapor:** Maskot biçimindeki oyun projektörünün 3B taslağı hazır, oyunlar yansıyan görüntüde "Kamerasız oyna" yolu üzerinden oynanacak.
