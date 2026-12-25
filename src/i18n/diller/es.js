@@ -24,6 +24,11 @@ export default {
     unseenHand: 'Pon la luz delante de ti, no detrás, y quédate a un brazo de distancia de la cámara. Tu mano debe verse en la imagen.',
     moreHelp: 'Más ayuda', nextGame: 'Siguiente juego', platform: 'Navegador web',
     lost: 'Página no encontrada', lostHead: 'Esta página no existe', lostText: 'Puede que la dirección haya cambiado. Prueba con uno de estos:',
+    // Hatırlanan oyunlar ve arama
+    mine: 'Tus juegos', mineNote: 'Los que más juegas van primero', fav: 'Tu favorito',
+    remember: '¿Recordamos tus juegos?', rememberText: 'Los juegos que más juegas estarán arriba del todo en la página de inicio. Esto se queda solo en este dispositivo y no se nos envía.',
+    rememberYes: 'Sí, recordar', rememberOn: '¡Listo! Cuando juegues, tus favoritos aparecerán arriba en la página de inicio.', rememberFail: 'Este navegador no permite recordar los juegos.', forget: 'Olvidar', forgot: 'Olvidado. Tu lista de juegos ya no está en este dispositivo.',
+    search: 'Buscar un juego', found: 'Juegos encontrados: {n}', none: 'No hay ningún juego con ese nombre. Prueba con otra palabra.', seeAll: 'Ver todos', showAll: 'Mostrar todos los juegos ({n})',
   },
   tv: {
     description: 'Juega con la cámara en el televisor, a distancia, con la mano o con el mando a distancia.',
@@ -911,6 +916,7 @@ export default {
 <p>El sitio se abre en el idioma del país en el que estás. Para ello, el servidor usa el código de país obtenido de tu dirección IP y, en los países con varios idiomas oficiales, también el idioma de tu navegador. No guardamos esta información. Si eliges el idioma en el menú, tu elección se guarda un año en una cookie llamada «dil». La base jurídica es nuestro interés legítimo en ofrecer el sitio en un idioma que entiendas (art. 6.1.f del RGPD). La cookie es necesaria para la función que has pedido (§ 25, ap. 2, n.º 2 de la TDDDG).</p>
 <h2>Qué se guarda en tu dispositivo</h2>
 <p>Tus récords, tu ajuste de sonido y tu elección de cookies están en el almacenamiento local del navegador. Un récord se guarda solo cuando terminas un juego; el sonido y las cookies, solo cuando eliges. Nada de esto contiene un número que te identifique. Es necesario para las funciones que has pedido (§ 25, ap. 2, n.º 2 de la TDDDG). Si borras los datos del navegador, también se borra.</p>
+<p>Si pulsas «Sí, recordar», también guardamos en tu dispositivo el nombre de cada juego, cuánto tiempo has jugado aproximadamente y el último día que jugaste, para poner primero los juegos que más juegas. Nada de esto se guarda antes de pulsar el botón. La lista no se nos envía y puedes borrarla cuando quieras con el botón «Olvidar» de la página de inicio.</p>
 <h2>Registros del servidor</h2>
 <p>El sitio se publica desde servidores de Cloudflare, Inc. (EE. UU.). Por seguridad y para detectar errores, Cloudflare puede guardar durante poco tiempo datos técnicos como la dirección IP y el tipo de navegador. La base jurídica es nuestro interés legítimo en que el sitio funcione de forma segura (art. 6.1.f del RGPD). Detalles: <a href="https://www.cloudflare.com/privacypolicy/">política de privacidad de Cloudflare</a>.</p>
 <h2>Contador de partidas</h2>
@@ -931,7 +937,7 @@ export default {
       html: `<p>Última actualización: {updated}</p>
 <h2>Siempre en uso</h2>
 <p>No son cookies, sino datos en el almacenamiento local de tu navegador, y no se nos envían.</p>
-<ul><li><strong>rekor-…</strong> Tu mejor puntuación en cada juego.</li><li><strong>ses</strong> Tu elección si quitaste o activaste el sonido.</li><li><strong>reklam-izni</strong> Tu elección sobre las cookies publicitarias.</li></ul>
+<ul><li><strong>rekor-…</strong> Tu mejor puntuación en cada juego.</li><li><strong>ses</strong> Tu elección si quitaste o activaste el sonido.</li><li><strong>oyunlarim</strong> Si elegiste «Sí, recordar»: los juegos que has jugado, el tiempo aproximado y el último día. El botón «Olvidar» lo borra.</li><li><strong>reklam-izni</strong> Tu elección sobre las cookies publicitarias.</li></ul>
 <h2>Si eliges tú el idioma</h2>
 <ul><li><strong>dil</strong> El idioma que elegiste en el menú. Es una cookie. Dura un año y se envía a nuestro servidor para que el sitio se abra en el mismo idioma la próxima vez.</li></ul>
 <h2>En uso si das permiso</h2>

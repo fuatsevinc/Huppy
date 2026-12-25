@@ -24,6 +24,11 @@ export default {
     unseenHand: 'Have the light in front of you, not behind you, and stay about an arm’s length from the camera. Your hand must be in the picture.',
     moreHelp: 'More help', nextGame: 'Next game', platform: 'Web browser',
     lost: 'Page not found', lostHead: 'This page doesn’t exist', lostText: 'The address may have changed. Try one of these:',
+    // Hatırlanan oyunlar ve arama
+    mine: 'Your games', mineNote: 'The ones you play most come first', fav: 'Your favourite',
+    remember: 'Shall we remember your games?', rememberText: 'The games you play most will be at the very top of the home page. This stays on this device only and is not sent to us.',
+    rememberYes: 'Yes, remember', rememberOn: 'Done! As you play, your favourites will show up at the top of the home page.', rememberFail: 'This browser does not allow us to remember.', forget: 'Forget', forgot: 'Forgotten. Your list of games is no longer on this device.',
+    search: 'Search games', found: 'Games found: {n}', none: 'We found no game with that name. Try another word.', seeAll: 'See all', showAll: 'Show all games ({n})',
   },
   tv: {
     description: 'Play camera games on your TV screen, from a distance with your hand or with the remote.',
@@ -911,6 +916,7 @@ export default {
 <p>The site opens in the language of the country you are in. To do this, the server uses the country code derived from your IP address and, in countries with several official languages, the language setting of your browser. We do not store this information. If you choose a language yourself from the menu, your choice is kept for one year in a cookie named “dil”. The legal basis is our legitimate interest in offering the site in a language you understand (Art. 6(1)(f) GDPR). The cookie is necessary for the function you asked for (Section 25(2) no. 2 TDDDG).</p>
 <h2>What is stored on your device</h2>
 <p>Your game records, your sound setting and your cookie choice are kept in your browser’s local storage. A record is written only when you finish a game, the sound and cookie choices only when you make them. None of them contains a number that identifies you. They are necessary for the functions you asked for (Section 25(2) no. 2 TDDDG). When you clear your browser data, they are deleted too.</p>
+<p>If you press “Yes, remember”, we also keep on your device the name of each game, roughly how long you played it and the last day you played, so that your most played games come first. None of this is written before you press the button. The list is not sent to us, and you can delete it at any time with the “Forget” button on the home page.</p>
 <h2>Server logs</h2>
 <p>The site is served by Cloudflare, Inc. (USA). For security and troubleshooting, Cloudflare may keep technical records such as IP address and browser type for a short time. The legal basis is our legitimate interest in running the site securely (Art. 6(1)(f) GDPR). Details: <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare privacy policy</a>.</p>
 <h2>Play counter</h2>
@@ -931,7 +937,7 @@ export default {
       html: `<p>Last updated: {updated}</p>
 <h2>Always used</h2>
 <p>These are not cookies but entries in your browser’s local storage, and they are not sent to us.</p>
-<ul><li><strong>rekor-…</strong> Your highest score in each game.</li><li><strong>ses</strong> Your choice if you turned the game sound off or on.</li><li><strong>reklam-izni</strong> Your choice about advertising cookies.</li></ul>
+<ul><li><strong>rekor-…</strong> Your highest score in each game.</li><li><strong>ses</strong> Your choice if you turned the game sound off or on.</li><li><strong>oyunlarim</strong> If you chose “Yes, remember”: the games you played, roughly how long, and the last day you played. The “Forget” button deletes it.</li><li><strong>reklam-izni</strong> Your choice about advertising cookies.</li></ul>
 <h2>If you choose the language yourself</h2>
 <ul><li><strong>dil</strong> The language you chose from the menu. This is a cookie. It stays for one year and is sent to our server so that the site opens in the same language next time.</li></ul>
 <h2>Used if you consent</h2>

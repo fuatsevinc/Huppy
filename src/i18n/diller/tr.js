@@ -25,6 +25,11 @@ export default {
     unseenHand: 'Işığı arkana değil önüne al ve kameradan bir kol boyu uzakta dur. Elin görüntünün içinde olmalı.',
     moreHelp: 'Daha fazla yardım', nextGame: 'Sıradaki oyun', platform: 'Web tarayıcısı',
     lost: 'Sayfa bulunamadı', lostHead: 'Bu sayfa yok', lostText: 'Adres değişmiş olabilir. Şunlardan birini dene:',
+    // Hatırlanan oyunlar ve arama
+    mine: 'Senin oyunların', mineNote: 'En çok oynadıkların önde', fav: 'Favorin',
+    remember: 'Oyunlarını hatırlayalım mı?', rememberText: 'En çok oynadığın oyunlar ana sayfanın en başında durur. Bu bilgi yalnızca bu cihazda kalır, bize gönderilmez.',
+    rememberYes: 'Evet, hatırla', rememberOn: 'Tamam! Oynadıkça favorilerin ana sayfanın başında görünecek.', rememberFail: 'Bu tarayıcı hatırlamaya izin vermiyor.', forget: 'Unut', forgot: 'Unuttuk. Bu cihazda oyun listen kalmadı.',
+    search: 'Oyun ara', found: 'Bulunan oyun: {n}', none: 'Bu adla oyun bulamadık. Başka bir sözcük dene.', seeAll: 'Hepsini gör', showAll: 'Bütün oyunları göster ({n})',
   },
   tv: {
     description: 'Kameralı oyunları televizyon ekranında, uzaktan elinle ya da kumandayla oyna.',
@@ -914,6 +919,7 @@ export default {
 <p>Site, bulunduğun ülkenin diliyle açılır. Bunun için sunucu, IP adresinden bulunan ülke kodunu, birden çok resmi dili olan ülkelerde tarayıcının dil ayarını da kullanır. Bu bilgiyi kaydetmeyiz. Dili menüden kendin seçersen seçimin "dil" adlı çerezde bir yıl saklanır. Hukuki dayanağı siteyi anlayacağın dilde sunmaktaki meşru menfaattir (GDPR madde 6/1-f), çerez istediğin işlev için gereklidir (§ 25 Abs. 2 Nr. 2 TDDDG).</p>
 <h2>Cihazında saklananlar</h2>
 <p>Oyun rekorların, ses seçimin ve çerez seçimin tarayıcının yerel deposunda durur. Rekor ancak bir oyunu bitirince, ses ve çerez seçimin ancak seçim yapınca yazılır. Hiçbiri seni tanıtacak bir numara içermez; istediğin işlev için gereklidir (§ 25 Abs. 2 Nr. 2 TDDDG). Tarayıcı verilerini silince onlar da silinir.</p>
+<p>"Evet, hatırla" düğmesine basarsan en çok oynadığın oyunları öne almak için her oyunun adını, yaklaşık oynama süreni ve son oynadığın günü de cihazında saklarız. Düğmeye basmadan bunların hiçbiri yazılmaz. Liste bize gönderilmez; ana sayfadaki "Unut" düğmesiyle istediğin an silebilirsin.</p>
 <h2>Sunucu kayıtları</h2>
 <p>Site, Cloudflare, Inc. (ABD) sunucularından yayınlanır. Cloudflare, güvenlik ve hata takibi için IP adresi ve tarayıcı türü gibi teknik kayıtları kısa süre tutabilir. Hukuki dayanağı sitenin güvenle çalışmasındaki meşru menfaattir (GDPR madde 6/1-f). Ayrıntılar: <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare gizlilik metni</a>.</p>
 <h2>Oyun sayacı</h2>
@@ -934,7 +940,7 @@ export default {
       html: `<p>Son güncelleme: {updated}</p>
 <h2>Her zaman kullanılanlar</h2>
 <p>Bunlar çerez değil, tarayıcının yerel deposundaki kayıtlardır ve bize gönderilmez.</p>
-<ul><li><strong>rekor-…</strong> Her oyundaki en yüksek puanın.</li><li><strong>ses</strong> Oyun sesini kapattıysan ya da açtıysan seçimin.</li><li><strong>reklam-izni</strong> Reklam çerezleri için yaptığın seçim.</li></ul>
+<ul><li><strong>rekor-…</strong> Her oyundaki en yüksek puanın.</li><li><strong>ses</strong> Oyun sesini kapattıysan ya da açtıysan seçimin.</li><li><strong>oyunlarim</strong> "Evet, hatırla" dediysen oynadığın oyunlar, yaklaşık süreleri ve son oynadığın gün. "Unut" düğmesiyle silinir.</li><li><strong>reklam-izni</strong> Reklam çerezleri için yaptığın seçim.</li></ul>
 <h2>Dili kendin seçersen</h2>
 <ul><li><strong>dil</strong> Menüden seçtiğin dil. Bu bir çerezdir, bir yıl kalır ve siteyi yeniden açtığında aynı dilin gelmesi için sunucumuza gönderilir.</li></ul>
 <h2>İzin verirsen kullanılanlar</h2>

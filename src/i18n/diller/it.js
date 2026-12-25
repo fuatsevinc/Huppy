@@ -24,6 +24,11 @@ export default {
     unseenHand: 'Tieni la luce davanti a te, non dietro, e resta a un braccio di distanza dalla fotocamera. La mano deve essere nell’immagine.',
     moreHelp: 'Altro aiuto', nextGame: 'Prossimo gioco', platform: 'Browser web',
     lost: 'Pagina non trovata', lostHead: 'Questa pagina non esiste', lostText: 'Forse l’indirizzo è cambiato. Prova uno di questi:',
+    // Hatırlanan oyunlar ve arama
+    mine: 'I tuoi giochi', mineNote: 'Prima quelli a cui giochi di più', fav: 'Il tuo preferito',
+    remember: 'Ricordiamo i tuoi giochi?', rememberText: 'I giochi a cui giochi di più staranno in cima alla pagina iniziale. Questo resta solo su questo dispositivo e non ci viene inviato.',
+    rememberYes: 'Sì, ricorda', rememberOn: 'Fatto! Man mano che giochi, i tuoi preferiti appariranno in cima alla pagina iniziale.', rememberFail: 'Questo browser non permette di ricordare i giochi.', forget: 'Dimentica', forgot: 'Dimenticato. La tua lista di giochi non è più su questo dispositivo.',
+    search: 'Cerca un gioco', found: 'Giochi trovati: {n}', none: 'Nessun gioco con questo nome. Prova con un’altra parola.', seeAll: 'Vedi tutti', showAll: 'Mostra tutti i giochi ({n})',
   },
   tv: {
     description: 'Gioca con la fotocamera sulla TV, da lontano, con la mano o con il telecomando.',
@@ -911,6 +916,7 @@ export default {
 <p>Il sito si apre nella lingua del Paese in cui ti trovi. Per questo il server usa il codice del Paese ricavato dal tuo indirizzo IP e, nei Paesi con più lingue ufficiali, anche la lingua impostata nel browser. Non salviamo queste informazioni. Se scegli tu la lingua dal menu, la scelta resta per un anno in un cookie chiamato «dil». La base giuridica è il nostro legittimo interesse a offrire il sito in una lingua che capisci (art. 6, par. 1, lett. f GDPR). Il cookie è necessario per la funzione che hai richiesto (§ 25, comma 2, n. 2 TDDDG).</p>
 <h2>Cosa viene salvato sul tuo dispositivo</h2>
 <p>I tuoi record, l’impostazione dell’audio e la scelta sui cookie si trovano nella memoria locale del browser. Un record viene scritto solo quando finisci una partita, le scelte su audio e cookie solo quando le fai. Nessuno di questi dati contiene un numero che ti identifica. Sono necessari per le funzioni che hai richiesto (§ 25, comma 2, n. 2 TDDDG). Se cancelli i dati del browser, si cancellano anche questi.</p>
+<p>Se premi «Sì, ricorda», conserviamo sul tuo dispositivo anche il nome di ogni gioco, più o meno per quanto tempo hai giocato e l’ultimo giorno in cui hai giocato, per mettere davanti i giochi a cui giochi di più. Prima di premere il pulsante non viene salvato nulla di tutto questo. La lista non ci viene inviata e puoi cancellarla quando vuoi con il pulsante «Dimentica» nella pagina iniziale.</p>
 <h2>Registri del server</h2>
 <p>Il sito è pubblicato dai server di Cloudflare, Inc. (USA). Per sicurezza e per trovare errori, Cloudflare può conservare per breve tempo dati tecnici come l’indirizzo IP e il tipo di browser. La base giuridica è il nostro legittimo interesse al funzionamento sicuro del sito (art. 6, par. 1, lett. f GDPR). Dettagli: <a href="https://www.cloudflare.com/privacypolicy/">informativa sulla privacy di Cloudflare</a>.</p>
 <h2>Contatore delle partite</h2>
@@ -931,7 +937,7 @@ export default {
       html: `<p>Ultimo aggiornamento: {updated}</p>
 <h2>Sempre in uso</h2>
 <p>Non sono cookie, ma dati nella memoria locale del browser, e non ci vengono inviati.</p>
-<ul><li><strong>rekor-…</strong> Il tuo punteggio più alto in ogni gioco.</li><li><strong>ses</strong> La tua scelta se hai disattivato o attivato l’audio.</li><li><strong>reklam-izni</strong> La tua scelta sui cookie pubblicitari.</li></ul>
+<ul><li><strong>rekor-…</strong> Il tuo punteggio più alto in ogni gioco.</li><li><strong>ses</strong> La tua scelta se hai disattivato o attivato l’audio.</li><li><strong>oyunlarim</strong> Se hai scelto «Sì, ricorda»: i giochi a cui hai giocato, la durata approssimativa e l’ultimo giorno di gioco. Il pulsante «Dimentica» li cancella.</li><li><strong>reklam-izni</strong> La tua scelta sui cookie pubblicitari.</li></ul>
 <h2>Se scegli tu la lingua</h2>
 <ul><li><strong>dil</strong> La lingua scelta dal menu. Questo è un cookie. Dura un anno e viene inviato al nostro server, così la prossima volta il sito si apre nella stessa lingua.</li></ul>
 <h2>In uso se dai il consenso</h2>

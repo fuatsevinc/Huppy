@@ -36,12 +36,12 @@ const jobs = {
     await p.emulateMedia({ reducedMotion: 'no-preference' });
     await p.waitForSelector('#motion:visible');
     assert.equal(await p.locator('.wall canvas').count(), CATALOG.length);
-    await p.locator('.wall').scrollIntoViewIfNeeded();
-    const card = p.locator('.wall [data-scene="kick"]');
-    await p.waitForFunction(() => document.querySelector('.wall [data-scene="kick"]').getContext('2d').getImageData(1,1,1,1).data[3] > 0);
+    await p.locator('.vitrin').scrollIntoViewIfNeeded();
+    const card = p.locator('.vitrin [data-scene="kick"]');
+    await p.waitForFunction(() => document.querySelector('.vitrin [data-scene="kick"]').getContext('2d').getImageData(1,1,1,1).data[3] > 0);
     const frame = () => card.evaluate(c => c.toDataURL());
     const before = await frame();
-    await p.waitForFunction(old => document.querySelector('.wall [data-scene="kick"]').toDataURL() !== old, before);
+    await p.waitForFunction(old => document.querySelector('.vitrin [data-scene="kick"]').toDataURL() !== old, before);
     await p.click('#motion');
     assert.equal(await p.locator('[data-scene]:visible').count(), 0);
     await p.click('#motion');
@@ -64,13 +64,25 @@ const jobs = {
     assert.deepEqual(await p.evaluate(() => [localStorage.length, sessionStorage.length, document.cookie]), [0, 0, '']); assert.deepEqual(p.outside, []);
     await p.goto(URL_ + '/tr/?k=bilinmeyen'); await p.click('nav a[href*="nasil-calisir"]'); await p.waitForURL('**/tr/nasil-calisir/'); await p.context().close();
   },
+  async 'en çok oynanan oyun ancak istenince hatırlanır, ana sayfada öne geçer ve unutulur'() {
+    const p = await open('/tr/oyun/balon-patlat/'), stored = () => p.evaluate(() => Object.keys(localStorage)); await p.click('#go2'); await p.click('#modes [data-v=klasik]');
+    await p.waitForFunction(() => window.__app.game.t > 6, null, { timeout: 60000 }); assert.deepEqual(await stored(), []); await p.click('#exit'); await p.waitForSelector('#hatirla:visible'); assert.deepEqual(await stored(), []);
+    await p.click('#evet'); assert.deepEqual(await stored(), ['oyunlarim']); assert.ok(await p.evaluate(() => JSON.parse(localStorage.oyunlarim).pop[0] >= 5));
+    await p.goto(URL_ + '/tr/'); await p.waitForSelector('#benim li'); assert.equal(await p.locator('#benim li').count(), 1); assert.match(await p.getAttribute('#ilk', 'href'), /balon-patlat/); assert.ok(await p.isHidden('#hatirla')); await shot(p, 'favori');
+    await p.click('#unut2'); assert.deepEqual(await stored(), []); assert.ok(await p.isHidden('#benim') && await p.isVisible('#evet')); assert.match(await p.getAttribute('#ilk', 'href'), /robot-sapani/); assert.deepEqual(p.outside, []); await p.context().close();
+  },
+  async 'arama oyunu aksansız da bulur, bulamayınca söyler'() {
+    const p = await open('/tr/', { width: 390, height: 844 }), seen = p.locator('#hepsi li:visible'); await p.fill('#ara', 'kopuk'); assert.equal(await seen.count(), 1); assert.ok(await p.isHidden('.band >> nth=0') && await p.isHidden('.say')); assert.match(await p.textContent('#bulunan'), /1/);
+    await p.fill('#ara', 'qqq'); assert.equal(await seen.count(), 0); assert.equal(await p.textContent('#bulunan'), texts('tr').ui.none); await p.press('#ara', 'Escape'); assert.ok(await p.isVisible('.say'));
+    assert.ok(await seen.count() < CATALOG.length); await p.click('#goster'); assert.equal(await seen.count(), CATALOG.length); await p.context().close();
+  },
   async 'uzun dillerde sayfa yana taşmaz'() {
     const bad = [];
     await Promise.all([320, 390, 600, 768, 1440].map(async width => {
       const p = await open('/en/', { width, height: 800 });
       for (const l of LANGS) for (const path of ['', 'oyun/tas-kagit-makas/', 'oyunlar/sinifta-hareket-molasi/', 'aileler/', 'ilkeler/', 'tv/', 'gizlilik/']) {
         await p.goto(`${URL_}/${l}/${path}`, { waitUntil: 'domcontentloaded' }); await p.click('.diller summary');
-        const over = await p.evaluate(() => { const W = document.documentElement.clientWidth; return [...document.querySelectorAll('header *,main *,footer *')].filter(e => !e.closest('.band ul,.skip')).map(e => [e.getBoundingClientRect(), e]).filter(([r]) => r.width && (r.right > W + 1 || r.left < -1)).map(([r, e]) => `${e.tagName}.${e.className} ${Math.round(r.right - W)}`)
+        const over = await p.evaluate(() => { const W = document.documentElement.clientWidth; return [...document.querySelectorAll('header *,main *,footer *')].filter(e => !e.closest('.band ul,.find ul,.mine ul,.skip')).map(e => [e.getBoundingClientRect(), e]).filter(([r]) => r.width && (r.right > W + 1 || r.left < -1)).map(([r, e]) => `${e.tagName}.${e.className} ${Math.round(r.right - W)}`)
           .concat(document.documentElement.scrollWidth > W ? `sayfa ${document.documentElement.scrollWidth - W}` : []).slice(0, 3); });
         if (over.length) bad.push(`${l}/${path} ${width}: ${over.join(', ')}`);
       }

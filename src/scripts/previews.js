@@ -34,12 +34,13 @@ function frame(now) {
     const dt = Math.min(.09,(now-last)/1000);
     last = now;
     for(const card of visible) {
-      if (!card.ready) continue;
+      if (!card.ready || (card.small && !card.target && !card.focus)) continue;   // küçük karede ancak seçilince görünür
       const {canvas,ctx} = card;
       card.time += dt * (card.target || card.focus ? 1.22 : 1);
       const k = canvas.width/100;
       ctx.setTransform(k,0,0,k,0,0);
       paint(ctx,card.id,card.time,card.target);
+      card.canvas.classList.add('hazir');
     }
   }
   schedule();
@@ -77,7 +78,7 @@ for (const img of document.querySelectorAll('img[data-game]')) {
   const ctx=canvas.getContext('2d');
   if(!ctx) continue;
   img.after(canvas);
-  const card={id,canvas,ctx,time:++index*.37};
+  const card={id,canvas,ctx,time:++index*.37,small:!!img.closest('.wall')};
   const link=img.closest('a');
   link.addEventListener('pointermove',e=>{
     if(!enabled || e.pointerType==='touch') return;

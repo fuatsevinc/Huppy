@@ -1,0 +1,17 @@
+---
+// "Oyunlarını hatırlayalım mı?" kartı. after: ancak bir oyun oynanınca görünür (oyun sayfası). Davranışı: src/scripts/benim.js
+import { texts } from '../i18n/index.js';
+const { after = false } = Astro.props, { ui } = texts(Astro.params.lang);
+---
+<section class="ask" id="hatirla" data-after={after ? '' : undefined} data-on={ui.rememberOn} data-fail={ui.rememberFail} data-forgot={ui.forgot} aria-label={ui.mine} hidden>
+  <svg aria-hidden="true" viewBox="0 0 48 48"><path d="M24 4l6 12.4 13.6 1.9-9.9 9.5 2.4 13.6L24 34.9l-12.1 6.5 2.4-13.6-9.9-9.5L18 16.4z" /></svg>
+  <div><p role="status"><b>{ui.remember}</b></p><p class="note">{ui.rememberText}</p></div>
+  <button id="evet" class="btn" type="button">{ui.rememberYes}</button><button id="unut" class="btn light" type="button" hidden>{ui.forget}</button>
+</section>
+<script>import '../scripts/benim.js';</script>
+<style>
+.ask{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin-block:22px;padding:16px 20px;border-radius:24px;background:#fff;color:var(--ink);border:3px solid #e6dffa}
+svg{flex:none;width:46px;fill:var(--sun);stroke:var(--ink);stroke-width:3;stroke-linejoin:round}
+.ask>div{flex:1 1 260px}b{font-size:19px;line-height:1.25}.note{font-size:15px;line-height:1.45;color:var(--mute);margin-top:2px}.btn.light{border:2px solid var(--line)}
+@media(max-width:560px){svg{display:none}.btn{width:100%}.ask>div{flex-basis:100%}}
+</style>

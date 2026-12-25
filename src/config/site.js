@@ -36,5 +36,5 @@ export const LEGAL = {
   phone: '',                   // İsteğe bağlı
   register: '',                // Varsa: 'Amtsgericht Berlin, HRB 12345'
   vatId: '',                   // Varsa: USt-IdNr. ya da W-IdNr. (vergi numarası, Steuernummer, yazılmaz)
-  updated: '2026-12-24',       // Gizlilik metinlerinin son güncellenme tarihi, her dilde kendi biçimiyle yazılır
+  updated: '2026-12-26',       // Gizlilik metinlerinin son güncellenme tarihi, her dilde kendi biçimiyle yazılır
 };

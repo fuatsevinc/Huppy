@@ -75,6 +75,8 @@ footer.end .logo {width:fit-content;background:white;padding:6px 14px;border-rad
   transform:none;box-shadow:none;
 }
 .still #tanitim {display:none}
+/* Tanıtım çizilmeden boş çerçeve görünmez. Küçük karelerde kapağı örtmesin diye ancak seçilince açılır. */
+.sq canvas[data-scene]:not(.hazir),.wall .sq:not(:hover,:focus-visible) canvas[data-scene] {display:none}
 /* Top ve hedef sağ üstteyse küçük pencereyi diğer kenara taşı. */
 .sq canvas:is([data-scene="fight"],[data-scene="ball"],[data-scene="kick"],[data-scene="free"],[data-scene="catch"],[data-scene="pop"]),.sq #tanitim {
   transform-origin:bottom right;
