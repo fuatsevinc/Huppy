@@ -68,8 +68,18 @@ import '../engine/equation.js';
 import '../engine/matter.js';
 import '../engine/germs.js';
 import '../engine/organs.js';
+import '../engine/syllables.js';
+import '../engine/story.js';
+import '../engine/typo.js';
+import '../engine/station.js';
+import '../engine/ages.js';
+import '../engine/eyes.js';
+import '../engine/checkers.js';
+import '../engine/chess.js';
+import '../engine/depot.js';
 import '../engine/brick.js';
 import '../engine/sling.js';
+import '../engine/balloons.js';
 import '../engine/sketch.js';
 import '../engine/lens.js';
 import { texts, playTexts, fill } from '../i18n/index.js';
@@ -118,6 +128,15 @@ const CONTENT = {
   row: { slug: 'uclu-sira', category: 'zihin', color: '#c2410c' },
   hockey: { slug: 'hava-hokeyi', category: 'hizli', color: '#0b5fa5' },
   color: { slug: 'boyama-kitabi', category: 'zihin', color: '#b4236f' },
+  depot: { slug: 'robot-deposu', category: 'zihin', color: '#a5652f' },
+  chess: { slug: 'satranc', category: 'zihin', color: '#2d4f86' },
+  checkers: { slug: 'dama', category: 'zihin', color: '#a5633a' },
+  eyes: { slug: 'hayvan-gozu', category: 'zihin', color: '#148a8f' },
+  timetrip: { slug: 'zaman-yolcusu', category: 'zihin', color: '#6a35d8' },
+  station: { slug: 'uzay-istasyonu', category: 'zihin', color: '#3b3f9e' },
+  typo: { slug: 'yazim-avcisi', category: 'zihin', color: '#17826f' },
+  story: { slug: 'hikaye-sirala', category: 'zihin', color: '#d9577a' },
+  syllables: { slug: 'hece-vagonu', category: 'zihin', color: '#e8493f' },
   organs: { slug: 'icimde-ne-var', category: 'zihin', color: '#e0567f' },
   germs: { slug: 'mikrop-avi', category: 'zihin', color: '#1f8fae' },
   matter: { slug: 'kati-sivi-gaz', category: 'zihin', color: '#4a3cc9' },

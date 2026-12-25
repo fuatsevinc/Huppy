@@ -9,7 +9,7 @@ const INK = '#1c1430', TIPS = [4, 8, 12, 16, 20];
 export const GAMES = [
   { id: 'free', icon: 'tel', fingers: true },
   { id: 'catch', icon: 'elma', time: 60 },
-  { id: 'pop', icon: 'balon1', time: 45 },
+  { id: 'pop', icon: 'balon1', time: 45, modes: [{ id: 'klasik', stars: [20, 50, 85] }, { id: 'sakin', def: { time: 60, calm: true }, stars: [15, 35, 60] }, { id: 'renk', how: 'popColor', def: { time: 0, lives: 3 }, stars: [10, 30, 60] }] },   // kuralları balloons.js içinde
   { id: 'slice', icon: 'karpuz', lives: 3 },
   { id: 'ball', icon: 'top', lives: 3, tips: true },
 ];
@@ -20,11 +20,10 @@ const STARS = {
 };
 // Süre ilerledikçe zorlaşan oyunlarda her 15 saniyede bir seviye yazısı çıkar.
 const LEVELS = new Set(['catch', 'pop', 'slice', 'mole', 'keeper', 'dodge', 'fight']);
-const FRUIT = {
+export const FRUIT = {
   elma: { skin: '#e5263c', dark: '#a8142a', flesh: '#fff3cf', seed: '#5a2f16' }, portakal: { skin: '#ff8a14', dark: '#d96400', flesh: '#ffb84a', seed: '#fff0c8' },
   karpuz: { skin: '#239a45', dark: '#12632b', flesh: '#ff4a5e', seed: '#231318' }, limon: { skin: '#ffdc26', dark: '#dba900', flesh: '#fff29a', seed: '#d9b43a' }, erik: { skin: '#7a35c8', dark: '#4f1b90', flesh: '#ffc56b', seed: '#7a4620' },
 };
-const BALLOON = ['#ff3d5a', '#1e7bff', '#1fc24a', '#ff8a14', '#b14bff'];
 
 // Resimler public/sprites içindedir, tools/art ile üretilir: 200 birimlik kare, orta 100,100, yarıçap 80.
 export const spriteFile = name => 'sprites/' + name.toLocaleLowerCase('tr').replace(/[çğıöşü]/g, c => 'cgiosu'['çğıöşü'.indexOf(c)]) + '.webp';
@@ -71,7 +70,7 @@ export function drawBall(x, name, X, Y, r, a = 0, o = null, clock = 0) {
   one(k); if (mix > .08 && sheet) { x.globalAlpha = base * mix; one((k + 1) % 24); x.globalAlpha = base; } if (GLOSSY.has(name)) x.drawImage(shine(), -r * 1.28, -r * 1.28, r * 2.56, r * 2.56); x.restore();
 }
 // Balon ipi: düğümden sarkar, balon ilerledikçe dalgalanır.
-function string(x, X, Y, r, a, w) {
+export function string(x, X, Y, r, a, w) {
   x.save(); x.translate(X, Y); x.rotate(a); x.lineCap = 'round'; const y = r * 1.06, path = d => { x.beginPath(); x.moveTo(d, y); x.bezierCurveTo(r * .2 * Math.sin(w * 1.7) + d, y + r * .45, r * -.24 * Math.sin(w * 1.7 + .8) + d, y + r * .8, r * .2 * Math.sin(w * 1.7 + 1.9) - r * a + d, y + r * 1.3); x.stroke(); };
   x.strokeStyle = '#1c143070'; x.lineWidth = r * .045; path(r * .02); x.strokeStyle = '#ffffff'; x.lineWidth = r * .026; path(0); x.restore();
 }
@@ -88,7 +87,7 @@ export class Game {
   // Ekran dönünce aynı oyunun yeni ölçülerdeki hâli. Konumlar yeniden kurulur, ilerleme taşınır.
   turned(W, H, pick) {
     const g = new Game(this.id, W, H, this.sound, { ...pick, kind: this.kind?.id, mode: this.mode?.id, touch: this.touch });
-    for (const k of ['score', 'lives', 'left', 't', 'clock', 'level', 'series', 'bestSeries', 'lastGood', 'met', 'over', 'endAt', 'record', 'best', 'party', 'ending', 'seq', 'chart', 'stars', 'tune', 'lesson', 'board', 'round', 'wonAt', 'idle', 'quiz_', 'right_', 'trace_', 'seek_', 'pairs_', 'row_', 'hockey_', 'color_', 'rooms_', 'count_', 'up_', 'circuit_', 'differ_', 'beam_', 'scale_', 'pizza_', 'hours_', 'train_', 'float_', 'molecule_', 'homes_', 'recycle_', 'words_', 'sea_', 'shade_', 'maze_', 'compass_', 'puppet_', 'route_', 'cashier_', 'treasure_', 'tug_', 'prism_', 'gears_', 'atom_', 'acid_', 'split_', 'echo_', 'chain_', 'solar_', 'atlas_', 'grow_', 'weather_', 'onset_', 'lingo_', 'sleuth_', 'dig_', 'lamp_', 'boxes_', 'facts_', 'mask_', 'statue_', 'angle_', 'graph_', 'lever_', 'orbit_', 'bridge_', 'magnet_', 'periodic_', 'equation_', 'matter_', 'germs_', 'organs_', 'sling_', 'brick_', 'found_', 'last_', 'sketch_']) if (this[k] !== undefined) g[k] = this[k];
+    for (const k of ['score', 'lives', 'left', 't', 'clock', 'level', 'series', 'bestSeries', 'lastGood', 'met', 'over', 'endAt', 'record', 'best', 'party', 'ending', 'seq', 'chart', 'stars', 'tune', 'lesson', 'board', 'round', 'wonAt', 'idle', 'quiz_', 'right_', 'trace_', 'seek_', 'pairs_', 'row_', 'hockey_', 'color_', 'rooms_', 'count_', 'up_', 'circuit_', 'differ_', 'beam_', 'scale_', 'pizza_', 'hours_', 'train_', 'float_', 'molecule_', 'homes_', 'recycle_', 'words_', 'sea_', 'shade_', 'maze_', 'compass_', 'puppet_', 'route_', 'cashier_', 'treasure_', 'tug_', 'prism_', 'gears_', 'atom_', 'acid_', 'split_', 'echo_', 'chain_', 'solar_', 'atlas_', 'grow_', 'weather_', 'onset_', 'lingo_', 'sleuth_', 'dig_', 'lamp_', 'boxes_', 'facts_', 'mask_', 'statue_', 'angle_', 'graph_', 'lever_', 'orbit_', 'bridge_', 'magnet_', 'periodic_', 'equation_', 'matter_', 'germs_', 'organs_', 'syllables_', 'story_', 'typo_', 'station_', 'timetrip_', 'eyes_', 'checkers_', 'chess_', 'depot_', 'pop_', 'sling_', 'brick_', 'found_', 'last_', 'sketch_']) if (this[k] !== undefined) g[k] = this[k];
     if (g.seq) { g.show = 0; g.at = 0; g.next = .6; } g.demo = this.demo; if (g.t) { g.wait = 0; g.hold(); } return g;
   }
   how() { return this.mode?.how ? T[this.mode.how] : this.touch && T.touch[this.id] || howOf(this.id); }
@@ -137,7 +136,7 @@ export class Game {
     if (this.wait > 0) { this.wait -= dt; const n = Math.ceil(this.wait); if (n < this.beep && n >= 0) { this.beep = n; this.say(n ? 'tick' : this.def.start || 'go'); } return; }
     if (this.over) return; if (this.ending > 0 && (this.ending -= dt) <= 0) { this.finish(); return; }
     this.t += dt; if (this.def.time) { const s = Math.ceil(this.left); this.left -= dt; if (this.left <= 0) { this.left = 0; this.finish(); return; } if (this.left < 5 && Math.ceil(this.left) < s) this.say('tick'); }
-    if (LEVELS.has(this.id) && !this.demo) { const n = Math.min(5, 1 + (this.t / 15 | 0)); if (n > this.level) { this.level = n; this.banner = { t: fill(T.level, { n }), at: this.clock }; this.say('level'); } }
+    if (LEVELS.has(this.id) && !this.demo && !this.def.calm) { const n = Math.min(5, 1 + (this.t / 15 | 0)); if (n > this.level) { this.level = n; this.banner = { t: fill(T.level, { n }), at: this.clock }; this.say('level'); } }
     this[this.id](dt, hs); this.items = this.items.filter(i => !i.dead);
   }
   confetti() { const { U, W, H } = this, x = rnd(W * .15, W * .85), y = rnd(H * .12, H * .4); for (let i = 0; i < 34; i++) { const a = Math.random() * TAU, v = U * rnd(.2, .9); this.bits.push({ paper: true, x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - U * .3, r: U * rnd(.008, .016), c: pickOne(['#ff3d5a', '#1e7bff', '#ffcb2e', '#1fc24a', '#b14bff']), a: rnd(0, 6), spin: rnd(-9, 9), age: 0, life: rnd(1.2, 2.2) }); } }
@@ -150,15 +149,6 @@ export class Game {
       i.y += i.vy * dt; i.a += i.spin * dt; if (i.y > H + i.r) { i.dead = true; continue; }
       if (!hands.some(h => this.touches(h, i))) continue; i.dead = true;
       if (i.kind === 'bomba') { this.gain(-5, i.x, i.y); this.series = 0; this.flash = 1; this.hurt(i.x, i.y); } else { const star = i.kind === 'yıldız'; this.gain(star ? 5 : 1, i.x, i.y); this.burst(i.x, i.y, star ? '#ffcb2e' : FRUIT[i.kind].skin, star ? 26 : 12); const k = this.streak(i.x, i.y); this.say(star ? 'star' : 'catch', k); }
-    }
-  }
-  pop(dt, hands) {
-    const { U, W, H } = this, hard = 1 + this.t / 50; this.next -= dt;
-    if (this.next <= 0) { this.next = rnd(.3, .65) / hard * Math.min(1, 1.2 * U / W + .3); const gold = Math.random() < .1, k = Math.random() * BALLOON.length | 0, r = U * (gold ? .07 : rnd(.08, .115)); this.items.push({ kind: 'balon' + (gold ? 9 : k), gold, col: gold ? '#ffcb2e' : BALLOON[k], r, x: rnd(r, W - r), y: H + r, vy: U * rnd(.24, .4) * hard * (gold ? 1.5 : 1), w: rnd(0, TAU), a: 0 }); }
-    for (const i of this.items) {
-      i.w += dt * 2; i.y -= i.vy * dt; i.x += Math.sin(i.w) * U * .06 * dt; i.a = Math.sin(i.w) * .12; if (i.y < -i.r * 1.4) { i.dead = true; continue; }
-      const c = { x: i.x, y: i.y - i.r * .14 }; if (!hands.some(h => TIPS.some(k => segD(c, h.p[k], h.l[k]) < i.r * .85))) continue;
-      i.dead = true; this.gain(i.gold ? 5 : 1, i.x, i.y); this.popped(i.x, i.y - i.r * .14, i.col, i.r); this.streak(i.x, i.y); this.say('pop', i.gold ? 1.5 : 1.15 - i.r / U * 2);
     }
   }
   slice(dt, hands) {
@@ -206,7 +196,7 @@ export class Game {
     const put = (name, X, Y, r, a) => { x.save(); x.translate(X, Y); x.rotate(a || 0); const s = r / 80 * 240; x.drawImage(sticker(name), -s / 2, -s / 2, s, s); x.restore(); };
     this[this.id + 'Draw']?.(x, dt);
     for (const p of this.tips || []) { x.fillStyle = '#ffcb2e'; x.strokeStyle = '#fff'; x.lineWidth = U * .006; x.beginPath(); x.arc(p.x, p.y, Math.max(p.r, U * .012), 0, TAU); x.fill(); x.stroke(); }
-    for (const i of this.items) if (ROLL_KINDS.has(i.kind)) drawBall(x, i.kind, i.x, i.y, i.r, i.a, i, this.clock); else { if (i.w !== undefined) string(x, i.x, i.y, i.r, i.a, i.w); put(i.kind, i.x, i.y, i.r, i.a); }
+    for (const i of this.items) if (i.own) continue; else if (ROLL_KINDS.has(i.kind)) drawBall(x, i.kind, i.x, i.y, i.r, i.a, i, this.clock); else { if (i.w !== undefined) string(x, i.x, i.y, i.r, i.a, i.w); put(i.kind, i.x, i.y, i.r, i.a); }
     const bits = () => {
       for (const b of this.bits) {
         if (b.ball) drawBall(x, 'yıldıztop', b.x, b.y, b.r, b.a, b, this.clock);
