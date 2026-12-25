@@ -2596,3 +2596,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - GitHub testi ve deneme yayını birleştirmeden önce yeşildi. Gerçek telefonda denenmedi, kapağı geçici.
 - **Rapor:** Element avı yayında: oyuncu sorulan elementi ilk on sekiz elementin tablosunda buluyor.
+
+### 2026-12-25 | Claude (yayın ilkeleri konuşması) | HUP-211 | Başladı | Yayın ilkeleri, gönüllü destek | `claude/project-thread-lvjh4z`
+
+- **Fuat'ın sözü:** "Birde çok düşündüm bu platform daha çok küçük çocuklar ve aileler için ben bu web sitesinin yayın ilkelerinin olmasını ve gelir sisteminin bağış ve sponsorluğa dayalı olmasını istiyorum. Kullanıcıyı hiçbirzaman başka bir web sitesine yada görüntü olarak başka şeylere zorbalayan bir web sitesi olmasını istemiyorum. Bu sebeple yayın ilkelerimizin olduğu bir yer yapalım ileride bağış ile alakalı yada bahşiş yada bu gelir illaki vergilendirilecek kimseyi herhangi bir rakama zorlamadığımız bir gönüllü ödeme sistemi koyacağız bunun için gpt ye de bildirelim yayın ilkelerimiz için GitHub da da bu ilkeleri reponun ilk görünen yerindede yayınlayalım Google gemini de ekleyeceğim. İleride projeyi daha iyi tanıtabilmek için"
+- **Claude yapacak:** sitede bütün dillerde "Yayın ilkeleri" sayfası (`/ilkeler/`), README'nin başında aynı ilkeler, gönüllü ödeme için kısa öneri. Ödeme sistemi şimdi kurulmuyor.
+- **Dosyalar:** yeni `src/i18n/ilkeler.js` ve `src/pages/[lang]/ilkeler.astro`; `src/layouts/Base.astro` (sayfa altı), `README.md`, `AGENTS.md`, `sitemap.xml.js`, `llms.txt.js`, `public/_routes.json`, `docs/`, testler. Oyun motoruna dokunulmuyor.
