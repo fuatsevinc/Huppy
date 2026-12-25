@@ -1,4 +1,5 @@
 // Oyun kapakları. Alan 1200 x 800; kare kapakta SQUARE listesindeki bölüm kullanılır, sol alt köşe oyunun adına ayrılır.
+import { drawBug } from '../../src/engine/typo.js';
 import { drawTale } from '../../src/engine/tales.js';
 import { drawCrate, drawWagon } from '../../src/engine/syllables.js';
 import { STAGES } from '../../src/engine/germs.js';
@@ -92,6 +93,11 @@ export const ART = {
     return { wall: -160, bg(x) { sky(x, '#3b1478', 600, 360, { rays: false, dots: 16 }); x.fillStyle = '#ffffff20'; for (let i = 1; i < 6; i++) x.fillRect(0, i * 133, W, 3); for (let i = 1; i < 8; i++) x.fillRect(i * 150, 0, 3, H); x.save(); x.filter = 'blur(20px)'; x.strokeStyle = '#9dff1290'; x.lineWidth = 70; x.lineCap = x.lineJoin = 'round'; x.beginPath(); path.forEach((p, i) => i ? x.lineTo(p.x, -p.y) : x.moveTo(p.x, -p.y)); x.stroke(); x.fillStyle = '#ff18e0'; x.fillRect(X - 26, 0, 52, H); x.restore(); x.fillStyle = '#ff4fe9'; x.fillRect(X - 9, 0, 18, H); x.fillStyle = '#ffd9fb'; x.fillRect(X - 3, 0, 6, H); },
       g: G(tube(path, 27, lime), at(ball(27, lime), 150, 500), at(ball(27, lime), 800, 350), hand('pinch', 985, 625, 440, -.02, true, { sleeve: '#ffcb2e', z: 60 })),
       fg(x) { soft(x, X, Y, 150, '#ff18e0'); soft(x, X, Y, 90, '#ff18e0'); x.fillStyle = '#fff'; x.beginPath(); x.arc(X, Y, 25, 0, 7); x.fill(); for (const [u, v, r] of [[470, 440, 22], [380, 600, 16], [470, 650, 24], [520, 380, 13]]) { x.beginPath(); for (let i = 0; i < 8; i++) { const q = i % 2 ? r * .25 : r, a = i / 8 * 6.283; x.lineTo(u + Math.cos(a) * q, v + Math.sin(a) * q); } x.fill(); } x.drawImage(bots.merhaba, 40, 550, 230, 230); } }; },
+  // Yazım avcısı: sözcük kartlarına saklanan böcek, kavanoz ve robot. Kartlarda sözcük yazmaz, dile bağlı olmasın.
+  typo: () => ({ wall: null, bg(x) {
+    const g = x.createLinearGradient(0, 0, 0, 800); g.addColorStop(0, '#35bfa4'); g.addColorStop(1, '#1f5c96'); x.fillStyle = g; x.fillRect(0, 0, 1200, 800); x.lineCap = x.lineJoin = 'round'; const card = (X, Y, w, a, edge) => { x.save(); x.translate(X, Y); x.rotate(a); x.beginPath(); x.roundRect(-w / 2, -62, w, 124, 26); x.fillStyle = '#fffaf0'; x.fill(); x.strokeStyle = edge; x.lineWidth = 12; x.stroke(); x.beginPath(); for (let i = 0; i <= 40; i++) x.lineTo(-w / 2 + 46 + (w - 92) * i / 40, Math.sin(i * w / 520) * 17); x.strokeStyle = '#1c1430'; x.lineWidth = 13; x.stroke(); x.restore(); };
+    card(345, 170, 250, -.05, '#1c1430'); card(640, 160, 270, .03, '#1c1430'); card(905, 185, 190, -.04, '#1c1430'); card(690, 370, 380, .02, '#ff5a6e'); drawBug(x, 690, 330, 250, '#ff5a6e', .3); x.drawImage(bots.dusun, 205, 350, 380, 380);
+    x.beginPath(); x.roundRect(760, 520, 210, 215, 44); x.fillStyle = '#e9fbff70'; x.fill(); drawBug(x, 822, 668, 92, '#8a5bff', 1, -.2); drawBug(x, 912, 664, 92, '#ff9d3d', 2, .2); drawBug(x, 868, 596, 88, '#19b38a', 3); x.strokeStyle = '#fff'; x.lineWidth = 11; x.beginPath(); x.roundRect(760, 520, 210, 215, 44); x.stroke(); x.beginPath(); x.roundRect(748, 488, 234, 42, 14); x.fillStyle = '#ffcb2e'; x.fill(); x.strokeStyle = '#1c1430'; x.lineWidth = 8; x.stroke(); }, g: G() }),
   // Hikâye sırala: kardan adamın üç resmi ve robot.
   story: () => ({ wall: null, bg(x) {
     const g = x.createLinearGradient(0, 0, 0, 800); g.addColorStop(0, '#ff9f6b'); g.addColorStop(1, '#8a3fa8'); x.fillStyle = g; x.fillRect(0, 0, 1200, 800); const put = (k, X, Y, s, a) => { x.save(); x.translate(X, Y); x.rotate(a); drawTale(x, 'kardan', k, 0, 0, s, {}); x.restore(); };

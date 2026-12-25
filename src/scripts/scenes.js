@@ -18,6 +18,7 @@ import { bigHand, drawGerm } from '../engine/germs.js';
 import { drawOrgan } from '../engine/organs.js';
 import { drawCrate, drawWagon } from '../engine/syllables.js';
 import { drawTale } from '../engine/tales.js';
+import { BUGS, drawBug } from '../engine/typo.js';
 
 export const scenes = {
   sax: ['#ad57ea','#311261','saksafon'],
@@ -46,6 +47,7 @@ export const scenes = {
   sling:  ['#ffa45c','#a8321a','topbot1 yildiz robot-sevinc'],
   brick:  ['#7a4df0','#1c1046',''],
   sketch: ['#6a2bd0','#180833',''],
+  typo: ['#35bfa4','#1f5c96','buyutec'],
   story: ['#ff9f6b','#8a3fa8','robot-dusun'],
   syllables: ['#7cc8ff','#3f9a45','robot-tamam'],
   organs: ['#ff9ec0','#8a2f7d','robot-sevinc'],
@@ -395,6 +397,13 @@ export function paint(ctx, id, time, target) {
       if(X>0){ run('#ffd9fb',4,max(12,X-11),Math.min(86,X)); line('#ff2fe650',4,X,0,X,100); line('#ff4fe9',1.3,X,0,X,100); if(X>12&&X<86){ oval('#ff18e060',X,at(X),10); oval('#ff18e0',X,at(X),6.5); oval('#fff',X,at(X),2.2); note(X+5,at(X)-13-3*beat,'#ffeb59'); } }
       else { oval('#c8ff3c',end,at(end),3.4); oval('#fff',end,at(end),1.4); }
       break;
+    }
+    case 'typo': {
+      // Büyüteç kartları gezer, böcek saklandığı karttan zıplar.
+      const t=time%4.5, r=Math.floor(time/4.5), spot=[[26,17],[72,17],[30,39],[74,39]], k=(r*3+1)%4, p=Math.min(1,t/2), found=t>2.2, a=[50,60], e=p*p*(3-2*p);
+      spot.forEach(([X,Y],i)=>{ x.beginPath(); x.roundRect(X-20,Y-8.5,40,17,4); x.fillStyle='#fffaf0'; x.fill(); x.strokeStyle=i===k&&found?'#ff5a6e':'#1c1430'; x.lineWidth=1.8; x.stroke(); x.beginPath(); for(let j=0;j<=20;j++) x.lineTo(X-14+28*j/20,Y+Math.sin(j*1.3+i)*2.4); x.lineWidth=2; x.strokeStyle='#1c1430'; x.stroke(); });
+      if(found) drawBug(x,spot[k][0],spot[k][1]-2-Math.abs(Math.sin(t*6))*5,25,BUGS[r%6],time);
+      draw('buyutec',a[0]+(spot[k][0]+6-a[0])*e+Math.sin(time*3)*2,a[1]+(spot[k][1]+9-a[1])*e,found?0.01:27); break;
     }
     case 'story': {
       // Üç resim sırayla yerine gelir, hikâye değişir.

@@ -22,6 +22,7 @@ import { FAR as GERM_FAR, NEAR as GERM_NEAR, ROUNDS as GERM_ROUNDS, RULES as GER
 import { T as ORGAN_T } from '../src/i18n/oyun.js';
 import { ROUNDS as TALE_ROUNDS, RULES as TALE_RULES } from '../src/engine/story.js';
 import { TALES } from '../src/engine/tales.js';
+import { ROUNDS as HUNT_ROUNDS, SENTENCES } from '../src/engine/typo.js';
 import { newRow, pool as ridePool, ROUNDS as RIDE_ROUNDS, RULES as RIDE_RULES, WORDS as RIDE_WORDS } from '../src/engine/syllables.js';
 import { ORGANS, ROUNDS as ORGAN_ROUNDS, RULES as ORGAN_RULES } from '../src/engine/organs.js';
 import { COUNT as MATTER_COUNT, degrees, ROUNDS as MATTER_ROUNDS, RULES as MATTER_RULES, stateAt, THINGS as MATTER_THINGS } from '../src/engine/matter.js';
@@ -2835,4 +2836,27 @@ test('hikâye sırala: kamerada bekleyerek seçilir, geçerken seçilmez, kaybol
 test('hikâye sırala: resimler her ekrana sığar, on dilin cümleleri tamdır', async () => {
   for (const [W, H] of [[1280, 720], [1280, 640], [1280, 590], [960, 720], [640, 1280], [720, 1280], [640, 960], [720, 960]]) for (const mode of Object.keys(TALE_RULES)) { const { g } = tale(mode, W, H), P = g.storyPlace(), m = `${W}x${H} ${mode}`, U = g.U, all = [...P.slots, ...P.tray]; for (const [i, a] of all.entries()) { assert.ok(a.x - a.s / 2 > 0 && a.x + a.s / 2 < W * (W > H && a.y > H * .6 ? .915 : 1) && a.y + a.s / 2 < (W > H ? H * .885 : H - U * .22), `${m} taşma`); assert.ok(a.y - a.s / 2 > P.text.y + P.text.z * .5, `${m} yazı`); for (const b of all.slice(i + 1)) assert.ok(Math.abs(a.x - b.x) >= (a.s + b.s) / 2 || Math.abs(a.y - b.y) >= (a.s + b.s) / 2, `${m} üst üste`); } assert.ok(P.tray[0].s > U * .17, `${m} küçük ${P.tray[0].s / U}`); const F = P.film; assert.ok(F.y + F.s / 2 - P.line.z * .3 < P.line.y - P.line.z * .5 && F.y - F.s / 2 - P.line.z * .3 > P.text.y + P.text.z * .5, `${m} film`); if (P.bot) assert.ok(P.bot.x + P.bot.s / 2 < P.slots[0].x - P.slots[0].s * .6, `${m} robot`); assert.equal(g.turned(H, W).story_, g.story_); }
   const find = o => o?.storyWords ? o : o && typeof o === 'object' ? Object.values(o).map(find).find(Boolean) : null; for (const l of ['tr', 'de', 'en', 'fr', 'es', 'it', 'nl', 'pt', 'vi', 'ja']) { const t = find({ ...(await import(`../src/i18n/diller/${l}.js`)) }); assert.equal(t.storyWords.length, 5, l); assert.equal(t.storyLines.length, TALES.length, l); }
+});
+// --- Yazım avcısı ---
+const hunt = (mode, W = 1280, H = 720) => { const g = new Game('typo', W, H, null, { touch: true, mode }), t = new Touch(), step = (n = 1) => { for (let i = 0; i < n && !g.over; i++) g.update(1 / 60, t.hands(g, 1 / 60)); }, pick = i => { const s = g.typoSpots().find(p => p.i === i); t.press(1, s.x, s.y); step(2); t.release(1); step(4); }, goal = () => g.typo_.s.clean ? g.typo_.s.words.length : g.typo_.s.at; g.wait = 0; step(30); return { g, t, step, pick, goal }; };
+
+test('yazım avcısı: her dilde her sürümün sekiz cümlesi var, tek yanlış sözcük doğrusundan farklıdır', () => {
+  assert.equal(Object.keys(SENTENCES).length, 10); for (const [l, by] of Object.entries(SENTENCES)) for (const mode of ['kolay', 'orta', 'zor']) { assert.equal(by[mode].length, 8, `${l} ${mode}`); assert.equal(new Set(by[mode].map(s => s.words.join(' '))).size, 8); for (const s of by[mode]) { const m = `${l} ${s.words.join(' ')}`; assert.ok(s.at >= 0 && s.words.length >= 3 && s.words.length <= 8, m); assert.notEqual(s.bad, s.words[s.at], m); assert.ok(!/[{}/|]/.test(s.words.join(' ') + s.bad), m); assert.ok(!s.words.includes(s.bad), m); assert.match(s.words.join(' '), /[.!?。]$/, m); } }
+});
+
+test('yazım avcısı: yanlış sözcük yakalanınca böcek kavanoza girer, altı cümle on sekiz puandır', () => {
+  for (const mode of ['kolay', 'orta', 'zor']) { const s = hunt(mode), { g } = s, clean = g.typo_.list.filter(q => q.clean).length; assert.equal(clean, mode === 'zor' ? 2 : 0); assert.ok(!g.typo_.list[0].clean); for (let k = 0; k < HUNT_ROUNDS; k++) { const Q = g.typo_; assert.equal(Q.k, k); assert.equal(g.typoWords().includes(Q.s.bad), !Q.s.clean); s.pick(s.goal()); assert.equal(Q.phase, 'won'); assert.equal(Q.n, 3); assert.deepEqual(g.typoWords(), Q.s.words); for (let i = 0; i < 400 && g.typo_ === Q && !g.over; i++) s.step(); s.step(30); } assert.ok(g.over); assert.equal(g.score, 18); assert.equal(g.typo_.bugs.length, 6 - clean); }
+});
+
+test('yazım avcısı: doğru sözcük seçilince puan düşer, iki yanlıştan sonra ipucu gelir', () => {
+  const s = hunt('zor'), { g } = s, Q = g.typo_, n = Q.s.words.length; s.pick(n); assert.equal(Q.wrong, 1); assert.equal(g.typoWord(), ORGAN_T.typoWords[6]); assert.ok(!g.typoHint()); s.pick(Q.s.at ? 0 : 1); assert.equal(Q.wrong, 2); assert.equal(g.typoWord(), ORGAN_T.typoWords[4]); assert.ok(g.typoHint()); s.pick(Q.s.at); assert.equal(Q.phase, 'won'); assert.equal(Q.n, 1);
+});
+
+test('yazım avcısı: kamerada bekleyerek seçilir, geçerken seçilmez, kaybolan el sayılmaz', () => {
+  for (const mode of ['kolay', 'orta', 'zor']) { const g = new Game('typo', 1280, 720, null, { mode }), h = { hs: 90, l: [], c: { x: 0, y: 0 } }, go = (n, p) => { for (let i = 0; i < n; i++) { const q = { x: p.x + Math.random() * 14 - 7, y: p.y + Math.random() * 14 - 7 }; h.l = Array.from({ length: 21 }, () => q); h.c = q; g.update(1 / 60, [h]); } }, off = { x: 20, y: 20 }; go(1, off); g.wait = 0; go(40, off); const Q = g.typo_, at = i => g.typoSpots().find(p => p.i === i); for (const p of g.typoSpots()) go(25, p); assert.equal(Q.phase, 'plan'); assert.equal(Q.wrong, 0); h.lost = true; go(120, at(Q.s.at)); assert.equal(Q.phase, 'plan'); h.lost = false; go(200, at(Q.s.at ? 0 : 1)); assert.equal(Q.wrong, 1); go(80, at(Q.s.at)); assert.equal(Q.phase, 'won', mode); }
+});
+
+test('yazım avcısı: on dilin bütün cümleleri her ekrana sığar', async () => {
+  for (const [W, H] of [[1280, 720], [1280, 640], [1280, 590], [960, 720], [640, 1280], [720, 1280], [640, 960], [720, 960]]) for (const mode of ['kolay', 'orta', 'zor']) { const { g } = hunt(mode, W, H), U = g.U; for (const [l, by] of Object.entries(SENTENCES)) for (const s of by[mode]) { g.typo_.s = { ...s, clean: false }; const P = g.typoPlace(), all = g.typoSpots(), m = `${W}x${H} ${l} ${s.words.join(' ')}`; assert.equal(all.length, s.words.length + (mode === 'zor')); for (const [i, a] of all.entries()) { assert.ok(a.x - a.w / 2 > (P.bot ? P.bot.x + P.bot.s / 2 : 0) && a.x + a.w / 2 < W * (W > H ? .915 : 1), `${m} yan`); assert.ok(a.y - a.h / 2 > P.text.y + P.text.z * .5 && a.y + a.h / 2 <= (W > H ? H * .885 : H - U * .24), `${m} dik`); assert.ok(a.h > U * .085, `${m} küçük ${a.h / U}`); for (const b of all.slice(i + 1)) assert.ok(Math.abs(a.x - b.x) >= (a.w + b.w) / 2 - .01 || Math.abs(a.y - b.y) >= (a.h + b.h) / 2 - .01, `${m} üst üste`); } } assert.equal(g.turned(H, W).typo_, g.typo_); }
+  const find = o => o?.typoWords ? o : o && typeof o === 'object' ? Object.values(o).map(find).find(Boolean) : null; for (const l of Object.keys(SENTENCES)) assert.equal(find({ ...(await import(`../src/i18n/diller/${l}.js`)) }).typoWords.length, 7, l);
 });
