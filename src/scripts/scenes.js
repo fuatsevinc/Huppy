@@ -19,6 +19,7 @@ import { drawOrgan } from '../engine/organs.js';
 import { drawCrate, drawWagon } from '../engine/syllables.js';
 import { drawTale } from '../engine/tales.js';
 import { BUGS, drawBug } from '../engine/typo.js';
+import { drawHub, drawModule } from '../engine/station.js';
 
 export const scenes = {
   sax: ['#ad57ea','#311261','saksafon'],
@@ -47,6 +48,7 @@ export const scenes = {
   sling:  ['#ffa45c','#a8321a','topbot1 yildiz robot-sevinc'],
   brick:  ['#7a4df0','#1c1046',''],
   sketch: ['#6a2bd0','#180833',''],
+  station: ['#2b2f86','#120c3c','robot-merhaba'],
   typo: ['#35bfa4','#1f5c96','buyutec'],
   story: ['#ff9f6b','#8a3fa8','robot-dusun'],
   syllables: ['#7cc8ff','#3f9a45','robot-tamam'],
@@ -397,6 +399,12 @@ export function paint(ctx, id, time, target) {
       if(X>0){ run('#ffd9fb',4,max(12,X-11),Math.min(86,X)); line('#ff2fe650',4,X,0,X,100); line('#ff4fe9',1.3,X,0,X,100); if(X>12&&X<86){ oval('#ff18e060',X,at(X),10); oval('#ff18e0',X,at(X),6.5); oval('#fff',X,at(X),2.2); note(X+5,at(X)-13-3*beat,'#ffeb59'); } }
       else { oval('#c8ff3c',end,at(end),3.4); oval('#fff',end,at(end),1.4); }
       break;
+    }
+    case 'station': {
+      // Modüller sırayla uçup istasyona takılır.
+      x.fillStyle='#ffffffb0'; for(let i=0;i<16;i++){ x.beginPath(); x.arc((i*37)%100,(i*23)%58,.5+(i%3)*.25,0,Math.PI*2); x.fill(); }
+      const t=time%7, S=19, ids=['anten','kubbe','panel']; ids.forEach((id,i)=>{ const p=Math.max(0,Math.min(1,(t-.4-i*1.5)/1.1)), e=p*p*(3-2*p), X=50+(i-1)*S*1.13, Y=41-S*.93; if(p>0) drawModule(x,id,X+(1-e)*(i-1.4)*50,Y-(1-e)*34,S,{}); });
+      drawHub(x,50,41+Math.sin(time*1.4)*.4,S,{t:time,lit:Math.floor(Math.max(0,Math.min(3,(t-.4)/1.5)))*2}); draw('robot-merhaba',50,42,13); break;
     }
     case 'typo': {
       // Büyüteç kartları gezer, böcek saklandığı karttan zıplar.
