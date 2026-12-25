@@ -231,6 +231,7 @@ export default {
       float: { kolay: 'Cosas conocidas: desde 4 años', sasirtan: 'Cosas sorprendentes', uclu: 'Tres a la vez' },
       train: { renk: 'Colores: desde 4 años', sekil: 'Formas', ikisi: 'Color y forma', sayi: 'Números: desde 6 años' },
       kick: { klasik: 'Clásico: 3 vidas', kolay: 'Fácil: desde 4 años', numara: 'Trucos: pie, rodilla, cabeza' },
+      keeper: { klasik: 'Clásico: 3 vidas', kolay: 'Fácil: desde 4 años', penalti: 'Penaltis: 10 tiros' },
       pop: { klasik: 'Clásico: 45 segundos', sakin: 'Tranquilo: desde 2 años', renk: 'Caza de colores: 3 vidas' },
       sling: { kolay: 'Fácil: desde 5 años', cam: 'Medio: cristal y muelles', usta: 'Experto: 3 vidas' },
       xray: { serbest: 'Libre: para toda la familia', gorev: 'Con retos: 90 segundos' },
@@ -277,9 +278,9 @@ export default {
     },
     keeper: {
       name: 'Portería', how: 'Para los balones con manos, pies y cuerpo',
-      about: 'Estás en la portería y los balones vienen hacia ti. Lleva la mano, el pie o el cuerpo hasta el aro y para el tiro. Con tres goles en contra se acaba el juego.',
+      about: 'Estás en la portería y los balones vienen hacia ti. Lleva la mano, el pie o el cuerpo hasta el aro y para el tiro. En la versión clásica tienes tres vidas, y los tiros son cada vez más rápidos y con efecto. En la fácil el balón es grande y lento y no pierdes vidas. En los penaltis hay diez tiros y el aro aparece tarde.',
       steps: ['Ponte en el centro de la portería.', 'Mira el aro: muestra dónde llegará el balón.', 'Llega con el brazo o la pierna antes de que se cierre el aro.'],
-      tips: ['Cuando el aro se pone rojo, el balón está a punto de llegar.', 'Vuelve al centro después de cada parada.', 'Para los balones bajos, estira el pie en vez de agacharte.'],
+      tips: ['Cuando el aro se pone rojo, el balón está a punto de llegar.', 'Vuelve al centro después de cada parada.', 'Para los balones bajos, estira el pie en vez de agacharte.', 'Mira al robot que tira: el balón sale de ahí.', 'El aro dorado con estrella vale 3 puntos. En los penaltis, el último tiro es dorado.', 'Con la cámara, atrapar el balón con las dos manos da 1 punto más.', 'En la versión clásica, cada veinte paradas recuperas una vida perdida.'],
     },
     dodge: {
       name: 'Salta y agáchate', how: 'Salta el obstáculo bajo, agáchate bajo el alto',

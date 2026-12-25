@@ -83,6 +83,7 @@ import './brick.js';
 import './sling.js';
 import './balloons.js';
 import './juggle.js';
+import './keeper.js';
 import './sketch.js';
 import './lens.js';
 import { FACE } from './face.js';

@@ -231,6 +231,7 @@ export default {
       float: { kolay: 'Bekannte Dinge: ab 4 Jahren', sasirtan: 'Überraschende Dinge', uclu: 'Drei auf einmal' },
       train: { renk: 'Farben: ab 4 Jahren', sekil: 'Formen', ikisi: 'Farbe und Form', sayi: 'Zahlen: ab 6 Jahren' },
       kick: { klasik: 'Klassisch: 3 Leben', kolay: 'Leicht: ab 4 Jahren', numara: 'Tricks: Fuß, Knie, Kopf' },
+      keeper: { klasik: 'Klassisch: 3 Leben', kolay: 'Leicht: ab 4 Jahren', penalti: 'Elfmeter: 10 Schüsse' },
       pop: { klasik: 'Klassisch: 45 Sekunden', sakin: 'Ruhig: ab 2 Jahren', renk: 'Farbenjagd: 3 Leben' },
       sling: { kolay: 'Leicht: ab 5 Jahren', cam: 'Mittel: Glas und Federn', usta: 'Meister: 3 Leben' },
       xray: { serbest: 'Frei: Spaß für alle', gorev: 'Mit Aufgaben: 90 Sekunden' },
@@ -277,9 +278,9 @@ export default {
     },
     keeper: {
       name: 'Torwart', how: 'Halt die Bälle mit Händen, Füßen und Körper',
-      about: 'Du stehst im Tor und die Bälle fliegen auf dich zu. Streck Hand, Fuß oder Körper zum Ring und halt den Ball. Nach drei Gegentoren ist das Spiel vorbei.',
+      about: 'Du stehst im Tor und die Bälle fliegen auf dich zu. Streck Hand, Fuß oder Körper zum Ring und halt den Ball. Klassisch hast du drei Leben, die Schüsse werden schneller und fliegen Kurven. In der leichten Version ist der Ball groß und langsam und du verlierst kein Leben. Beim Elfmeter kommen zehn Schüsse und der Ring erscheint erst spät.',
       steps: ['Stell dich in die Mitte des Tors.', 'Achte auf den Ring, er zeigt, wo der Ball ankommt.', 'Streck Arm oder Bein dorthin, bevor sich der Ring schließt.'],
-      tips: ['Wird der Ring rot, ist der Ball gleich da.', 'Geh nach jeder Parade zurück in die Mitte.', 'Streck bei flachen Bällen den Fuß aus, statt dich zu bücken.'],
+      tips: ['Wird der Ring rot, ist der Ball gleich da.', 'Geh nach jeder Parade zurück in die Mitte.', 'Streck bei flachen Bällen den Fuß aus, statt dich zu bücken.', 'Achte auf den Roboter, der schießt: Von dort kommt der Ball.', 'Der goldene Ring mit Stern bringt 3 Punkte. Beim Elfmeter ist der letzte Schuss golden.', 'Fängst du den Ball vor der Kamera mit beiden Händen, gibt es 1 Punkt extra.', 'In der klassischen Version bringt jede zwanzigste Parade ein verlorenes Leben zurück.'],
     },
     dodge: {
       name: 'Springen und ducken', how: 'Spring über das niedrige, duck dich unter das hohe Hindernis',

@@ -231,6 +231,7 @@ export default {
       float: { kolay: 'Coisas conhecidas: a partir de 4', sasirtan: 'Coisas surpreendentes', uclu: 'Três de uma vez' },
       train: { renk: 'Cores: a partir de 4', sekil: 'Formas', ikisi: 'Cor e forma', sayi: 'Números: a partir de 6' },
       kick: { klasik: 'Clássico: 3 vidas', kolay: 'Fácil: a partir de 4 anos', numara: 'Truques: pé, joelho, cabeça' },
+      keeper: { klasik: 'Clássico: 3 vidas', kolay: 'Fácil: a partir de 4 anos', penalti: 'Pênaltis: 10 chutes' },
       pop: { klasik: 'Clássico: 45 segundos', sakin: 'Calmo: a partir de 2 anos', renk: 'Caça às cores: 3 vidas' },
       sling: { kolay: 'Fácil: a partir de 5', cam: 'Médio: vidro e molas', usta: 'Mestre: 3 vidas' },
       xray: { serbest: 'Livre: diversão para todos', gorev: 'Com missões: 90 segundos' },
@@ -277,9 +278,9 @@ export default {
     },
     keeper: {
       name: 'No gol', how: 'Defenda as bolas com mãos, pés e corpo',
-      about: 'Você está no gol e as bolas vêm na sua direção. Leve a mão, o pé ou o corpo até o anel e defenda. Com três gols sofridos, o jogo acaba.',
+      about: 'Você está no gol e as bolas vêm na sua direção. Leve a mão, o pé ou o corpo até o anel e defenda. Na versão clássica você tem três vidas, e os chutes ficam mais rápidos e com efeito. Na fácil a bola é grande e lenta e você não perde vidas. Nos pênaltis são dez chutes e o anel aparece tarde.',
       steps: ['Fique no meio do gol.', 'Olhe para o anel: ele mostra onde a bola vai chegar.', 'Chegue lá com o braço ou a perna antes de o anel fechar.'],
-      tips: ['Quando o anel fica vermelho, a bola está quase chegando.', 'Volte para o meio depois de cada defesa.', 'Nas bolas baixas, estique o pé em vez de se abaixar.'],
+      tips: ['Quando o anel fica vermelho, a bola está quase chegando.', 'Volte para o meio depois de cada defesa.', 'Nas bolas baixas, estique o pé em vez de se abaixar.', 'Olhe para o robô que chuta: a bola sai dali.', 'O anel dourado com estrela vale 3 pontos. Nos pênaltis, o último chute é dourado.', 'Com a câmera, pegar a bola com as duas mãos dá 1 ponto a mais.', 'Na versão clássica, a cada vinte defesas você recupera uma vida perdida.'],
     },
     dodge: {
       name: 'Pule e abaixe', how: 'Pule o obstáculo baixo, passe por baixo do alto',

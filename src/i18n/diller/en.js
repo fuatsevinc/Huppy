@@ -231,6 +231,7 @@ export default {
       float: { kolay: 'Everyday things: 4 and up', sasirtan: 'Surprising things', uclu: 'Three at once' },
       train: { renk: 'Colours: 4 and up', sekil: 'Shapes', ikisi: 'Colour and shape', sayi: 'Numbers: 6 and up' },
       kick: { klasik: 'Classic: 3 lives', kolay: 'Easy: 4 and up', numara: 'Tricks: foot, knee, head' },
+      keeper: { klasik: 'Classic: 3 lives', kolay: 'Easy: 4 and up', penalti: 'Penalties: 10 shots' },
       pop: { klasik: 'Classic: 45 seconds', sakin: 'Calm: 2 and up', renk: 'Color hunt: 3 lives' },
       sling: { kolay: 'Easy: 5 and up', cam: 'Medium: glass and springs', usta: 'Master: 3 lives' },
       xray: { serbest: 'Free play: fun for everyone', gorev: 'Tasks: 90 seconds' },
@@ -277,9 +278,9 @@ export default {
     },
     keeper: {
       name: 'Goalkeeper', how: 'Save the shots with your hands, feet and body',
-      about: 'You are in goal and the balls are coming at you. Reach for the ring with your hand, foot or body and save the shot. Let in three goals and the game is over.',
+      about: 'You are in goal and the balls are coming at you. Reach for the ring with your hand, foot or body and save the shot. In the classic version you have three lives, and the shots get faster and start to curve. In the easy version the ball is big and slow and you never lose a life. In penalties you face ten shots and the ring shows up late.',
       steps: ['Stand in the middle of the goal.', 'Watch the ring that shows where the ball will arrive.', 'Reach there with your arm or leg before the ring closes.'],
-      tips: ['When the ring turns red, the ball is about to arrive.', 'Go back to the middle after each save.', 'For low balls, stretch out your foot instead of bending down.'],
+      tips: ['When the ring turns red, the ball is about to arrive.', 'Go back to the middle after each save.', 'For low balls, stretch out your foot instead of bending down.', 'Watch the robot that shoots: the ball comes from there.', 'The golden ring with a star is worth 3 points. In penalties the last shot is golden.', 'When you play with the camera, catching the ball with both hands gives 1 extra point.', 'In the classic version every twentieth save gives back a lost life.'],
     },
     dodge: {
       name: 'Jump and duck', how: 'Jump over the low bar, duck under the high one',

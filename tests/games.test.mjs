@@ -83,6 +83,7 @@ import { newTrain, same, WAGONS } from '../src/engine/train.js';
 import { LEVELS, PULL, REST, advance, build, power, shoot as launch } from '../src/engine/sling.js';
 import '../src/engine/balloons.js';
 import { RULES as JUGGLE } from '../src/engine/juggle.js';
+import { PENALTIES, RULES as KEEPER } from '../src/engine/keeper.js';
 import { LOOP, MOST, notesAt, pitchAt, STEP, STEPS } from '../src/engine/sketch.js';
 import { digital, newTime, RULES as HOURS } from '../src/engine/hours.js';
 import { fewest, newOrder } from '../src/engine/pizza.js';
@@ -3162,4 +3163,31 @@ test('top sektir: numara sürümünde istenen yer 3, başka yer 1 puan verir, is
 test('top sektir: kolayda düşen top can götürmez, süre biter; klasikte yıldız 3 puan verir, düşünce seri sıfırlanır', () => {
   const a = juggler('kolay'); for (let i = 0; i < 3 && !a.g.over; i++) { a.g.next = 0; a.step(2); Object.assign(a.g.items[0], { x: a.g.S * .2, y: a.g.floor }); a.step(30); assert.ok(!a.g.over); } a.step(61 * 60); assert.ok(a.g.over); assert.equal(a.g.lives, 0);
   const { g, step } = juggler('klasik'), Q = g.kick_; Q.star = { x: 300, y: 200, t: 1 }; ball(g, { x: 300, y: 200 }); step(); assert.equal(g.score, 3); assert.equal(Q.star, null); Q.run = 4; g.items[0].y = g.floor + g.S; step(); assert.equal(Q.run, 0); assert.equal(g.lives, 2); assert.equal(Q.gone.length, 1);
+});
+
+// ---- Kaleci
+const goalie = (mode, W = 1280, H = 720) => { const g = new Game('keeper', W, H, null, { mode, touch: true }), t = new Touch(), step = (n = 1) => { for (let i = 0; i < n && !g.over; i++) { g.body = t.body(g, 1 / 60); g.update(1 / 60, []); } }; while (!g.keeper_) step(); g.shots = []; g.next = 99; return { g, t, step }; };
+const shot = (g, o = {}) => { const s = { x: g.W / 2 + g.S * .45, y: g.base.hip - g.S * .3, sx: g.W / 2, sy: g.goal().t + g.S * .2, t: 0, T: .6, a: 0, gold: false, curve: 0, ...o }; g.shots.push(s); return s; };
+
+test('kaleci: altın şut 3, öteki 1 puan verir; kaçan şut klasikte can götürür, kolayda ve penaltıda götürmez', () => {
+  for (const [mode, gold, pts] of [['klasik', false, 1], ['klasik', true, 3], ['kolay', false, 1], ['penalti', true, 3]]) { const { g, t, step } = goalie(mode), s = shot(g, { gold }); t.press(1, s.x, s.y); step(45); assert.equal(g.score, pts, mode); assert.equal(g.keeper_.marks.at(-1), true); assert.equal(g.series, 1); }
+  for (const [mode, lives] of [['klasik', 2], ['kolay', 0], ['penalti', 0]]) { const { g, step } = goalie(mode); shot(g, { x: g.goal().r - g.S * .12, y: g.goal().t + g.S * .15 }); step(60); assert.equal(g.score, 0, mode); assert.equal(g.lives, lives, mode); assert.ok(!g.over); assert.equal(g.pops.some(p => p.t === texts('tr').play.goal), mode !== 'kolay', mode); }
+});
+test('kaleci: penaltı tam on atıştır, son atış altındır, ekran dönse de sayı şaşmaz', () => {
+  let { g, step } = goalie('penalti'); const golds = []; g.next = 0; for (let i = 0, turned = false; i < 60 * 90 && !g.over; i++) { step(); const s = g.shots?.[0]; if (s && !golds.includes(s)) golds.push(s); if (!turned && g.keeper_.marks.length === 4 && s) { turned = true; golds.pop(); const t = new Touch(); g = g.turned(720, 1280, {}); const ink = new Proxy({}, { get: () => () => {}, set: () => true }); g.base = { hip: 700, nose: 400, foot: 1100, S: 700 }; g.S = 700; g.floor = 1150; g.keeperDraw(ink); g.base = null; step = () => { g.body = t.body(g, 1 / 60); g.update(1 / 60, []); }; } }
+  assert.ok(g.over); assert.equal(g.keeper_.marks.length, PENALTIES); assert.deepEqual(golds.map(s => s.gold), Array.from({ length: PENALTIES }, (_, i) => i === PENALTIES - 1));
+});
+test('kaleci: şutlar kaleye gelir, oyuncunun üstüne düşmez ve yer olmayan yana çekilmez', () => {
+  for (const [W, H] of [[1280, 720], [390, 844], [844, 390], [768, 1024]]) for (const mode of Object.keys(KEEPER)) { const { g } = goalie(mode, W, H), R = KEEPER[mode], o = g.goal(), S = g.S; for (const at of [o.l + S * .1, W / 2, o.r - S * .1]) for (let i = 0; i < 80; i++) { const s = g.keeperAim(R, { x: at, y: g.base.hip }); assert.ok(s.x > o.l && s.x < o.r && s.y > o.t && s.y < o.b); assert.ok(s.y >= g.keeperClear(s.x)); assert.ok(Math.abs(s.x - at) > S * .25, `${mode} ${W} ${Math.abs(s.x - at) / S}`); } const k = g.keeperShooter(); assert.ok(Math.abs(k.x - W / 2) - k.r > S * .08 && k.x - k.r > 0 && k.x + k.r < W, `robot ${W}`); }
+});
+test('kaleci: hızlı uzanan el ve az geç kalan el sayılır, çok geç kalan sayılmaz', () => {
+  for (const [late, pts] of [[0, 1], [.08, 1], [.3, 0]]) { const g = new Game('keeper', 1280, 720, null, { mode: 'klasik' }), a = bodyAt({}, X, HIP, S), b = bodyAt({ ar: 90, fr: 90 }, X, HIP, S); let prev = null; const go = p => { g.body = { p, prev }; prev = p; g.update(.02, []); }; while (!g.keeper_) go(a); g.next = 99; g.shots = [{ x: b[19].x, y: b[19].y, sx: 640, sy: 100, t: 0, T: .4, a: 0, curve: 0 }]; const T0 = g.t; for (let i = 0; i < 60; i++) go(g.t - T0 >= .4 + late - .001 ? b : a); assert.equal(g.score, pts, String(late)); }
+});
+test('kaleci: iki elle tutmak 1 puan ekler, yirminci kurtarış eksik canı geri verir ama üçü geçmez', () => {
+  const { g } = goalie('klasik'), Q = g.keeper_, p = bodyAt({}, 640, g.base.hip, g.S), s = shot(g), hip = { x: 640, y: g.base.hip }; for (const i of [19, 20]) p[i] = { x: s.x, y: s.y, v: 1 }; g.keeperSave(s, p, hip, Q, KEEPER.klasik); assert.equal(g.score, 2);
+  g.lives = 2; Q.saves = 19; g.keeperSave(shot(g), bodyAt({}, 640, g.base.hip, g.S), hip, Q, KEEPER.klasik); assert.equal(g.lives, 3); Q.saves = 39; g.keeperSave(shot(g), p, hip, Q, KEEPER.klasik); assert.equal(g.lives, 3);
+});
+test('kaleci: kamerasız klasik oyun gittikçe hızlanır ve biter, kolay oyunu sürenin sonunda biter', () => {
+  const tired = mode => { const { g, t, step } = goalie(mode), seen = new Set(); g.next = 0; for (let i = 0; i < 60 * 200 && !g.over; i++) { const s = g.shots.find(s => s.t > .45 && !seen.has(s)); if (s) { seen.add(s); t.press(1, s.x, s.y); } step(); } return g; };
+  const a = tired('klasik'); assert.ok(a.over, 'bitmedi'); assert.ok(a.score >= 15, `puan ${a.score}`); const b = tired('kolay'); assert.ok(b.over); assert.ok(b.t < 61); assert.ok(b.score >= 12, `puan ${b.score}`);
 });

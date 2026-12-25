@@ -55,7 +55,7 @@ const jobs = {
     const p = await open('/'); await p.waitForURL('**/en/');   // yedek yol: burada sunucu kodu yok
     await p.click('.diller summary'); await p.click('[data-dil=de]'); await p.waitForURL('**/de/'); assert.equal(await p.getAttribute('html', 'lang'), 'de');
     await p.goto(URL_ + '/'); await p.waitForURL('**/de/');
-    await p.goto(URL_ + '/de/oyun/kaleci/'); await start(p); await p.waitForFunction(t => window.__app.game.ask === t, texts('de').play.bodyFront);
+    await p.goto(URL_ + '/de/oyun/kaleci/'); await start(p); await p.click('#modes [data-v=klasik]'); await p.waitForFunction(t => window.__app.game.ask === t, texts('de').play.bodyFront);
     await p.click('#games'); assert.equal(await p.textContent('#g-pop b'), texts('de').games.pop.name); await p.click('#g-pop'); await p.waitForFunction(() => window.__app.game.id === 'pop'); await p.click('#exit'); await p.waitForURL('**/de/oyun/balon-patlat/');
   },
   async 'kaynak adı adreste taşınır, cihazda saklanmaz'() {
@@ -275,7 +275,7 @@ const jobs = {
         for (const [k, value] of Object.entries({ platform, maxTouchPoints: touches, audioSession: { type: 'auto' } })) Object.defineProperty(navigator, k, { value });
         window.mic = 0; const md = navigator.mediaDevices, real = md.getUserMedia.bind(md); md.getUserMedia = c => { const r = real(c); if (c.audio) { window.mic++; window.ask = c.audio; r.then(s => { window.track = s.getAudioTracks()[0]; }); } return r; };
       }, [platform, touches]);
-      await p.goto(URL_ + '/tr/oyun/kaleci/'); await start(p); await p.click('#rec'); await p.waitForSelector('#rec.on'); assert.equal(await p.evaluate(() => navigator.audioSession.type), 'play-and-record', platform); assert.equal(await p.evaluate(() => window.__app.sound.ctx.state), 'running');
+      await p.goto(URL_ + '/tr/oyun/kaleci/'); await start(p); await p.click('#modes [data-v=klasik]'); await p.click('#rec'); await p.waitForSelector('#rec.on'); assert.equal(await p.evaluate(() => navigator.audioSession.type), 'play-and-record', platform); assert.equal(await p.evaluate(() => window.__app.sound.ctx.state), 'running');
       assert.deepEqual(await p.evaluate(() => [window.ask.echoCancellation, window.track.readyState]), [true, 'live']); assert.equal(await p.evaluate(async () => (await fetch('/huppio/logo.webp')).ok && performance.getEntriesByType('resource').some(r => r.initiatorType === 'img' && new URL(r.name).pathname === '/huppio/logo.webp')), true, 'videoda logo yok'); await p.waitForFunction(() => window.__app.sound.speaker.gain.value > 1.2);   // yankı engelleme kapalıyken iPhone sesi kulaklığa verir
       const beep = setInterval(() => p.evaluate(() => window.__app.sound.fx('star')).catch(() => {}), 300); await p.waitForTimeout(2500); clearInterval(beep); await p.click('#rec'); await p.waitForSelector('#done:not([hidden])');
       const peak = await p.evaluate(async () => { const b = await (await fetch(document.getElementById('play').src)).arrayBuffer(), a = await new OfflineAudioContext(1, 48000, 48000).decodeAudioData(b); return a.getChannelData(0).reduce((m, v) => Math.max(m, Math.abs(v)), 0); });
