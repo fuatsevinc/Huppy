@@ -1,4 +1,5 @@
 // Oyun kapakları. Alan 1200 x 800; kare kapakta SQUARE listesindeki bölüm kullanılır, sol alt köşe oyunun adına ayrılır.
+import { drawMolecule } from '../../src/engine/equation.js';
 import { elementTile } from '../../src/engine/periodic.js';
 import { magnetShape, steel } from '../../src/engine/magnet.js';
 import { beam, river } from '../../src/engine/bridge.js';
@@ -84,6 +85,12 @@ export const ART = {
     return { wall: -160, bg(x) { sky(x, '#3b1478', 600, 360, { rays: false, dots: 16 }); x.fillStyle = '#ffffff20'; for (let i = 1; i < 6; i++) x.fillRect(0, i * 133, W, 3); for (let i = 1; i < 8; i++) x.fillRect(i * 150, 0, 3, H); x.save(); x.filter = 'blur(20px)'; x.strokeStyle = '#9dff1290'; x.lineWidth = 70; x.lineCap = x.lineJoin = 'round'; x.beginPath(); path.forEach((p, i) => i ? x.lineTo(p.x, -p.y) : x.moveTo(p.x, -p.y)); x.stroke(); x.fillStyle = '#ff18e0'; x.fillRect(X - 26, 0, 52, H); x.restore(); x.fillStyle = '#ff4fe9'; x.fillRect(X - 9, 0, 18, H); x.fillStyle = '#ffd9fb'; x.fillRect(X - 3, 0, 6, H); },
       g: G(tube(path, 27, lime), at(ball(27, lime), 150, 500), at(ball(27, lime), 800, 350), hand('pinch', 985, 625, 440, -.02, true, { sleeve: '#ffcb2e', z: 60 })),
       fg(x) { soft(x, X, Y, 150, '#ff18e0'); soft(x, X, Y, 90, '#ff18e0'); x.fillStyle = '#fff'; x.beginPath(); x.arc(X, Y, 25, 0, 7); x.fill(); for (const [u, v, r] of [[470, 440, 22], [380, 600, 16], [470, 650, 24], [520, 380, 13]]) { x.beginPath(); for (let i = 0; i < 8; i++) { const q = i % 2 ? r * .25 : r, a = i / 8 * 6.283; x.lineTo(u + Math.cos(a) * q, v + Math.sin(a) * q); } x.fill(); } x.drawImage(bots.merhaba, 40, 550, 230, 230); } }; },
+  // Denklemi dengele: iki hidrojen ve bir oksijen molekülünden iki su çıkar, robot sevinir.
+  equation: () => ({ wall: null, bg(x) {
+    const g = x.createLinearGradient(0, 0, 0, 800); g.addColorStop(0, '#ff7a55'); g.addColorStop(1, '#7a1f66'); x.fillStyle = g; x.fillRect(0, 0, 1200, 800); const card = (a, b, w, h) => { x.beginPath(); x.roundRect(a, b, w, h, 34); x.fillStyle = '#fff6e6'; x.fill(); x.strokeStyle = '#1c1430'; x.lineWidth = 9; x.stroke(); };
+    card(225, 330, 190, 330); drawMolecule(x, 'H2', 320, 420, 105); drawMolecule(x, 'H2', 320, 570, 105); card(475, 330, 170, 330); drawMolecule(x, 'O2', 560, 495, 78); card(775, 330, 205, 330); drawMolecule(x, 'H2O', 877, 412, 84); drawMolecule(x, 'H2O', 877, 568, 84);
+    x.lineCap = x.lineJoin = 'round'; for (const [c, w] of [['#1c1430', 44], ['#ffe14d', 24]]) { x.strokeStyle = c; x.lineWidth = w; x.beginPath(); x.moveTo(675, 495); x.lineTo(745, 495); x.moveTo(718, 465); x.lineTo(747, 495); x.lineTo(718, 525); x.stroke(); } for (const [c, w] of [['#1c1430', 34], ['#fff', 18]]) { x.strokeStyle = c; x.lineWidth = w; x.beginPath(); x.moveTo(427, 495); x.lineTo(463, 495); x.moveTo(445, 477); x.lineTo(445, 513); x.stroke(); }
+    x.drawImage(bots.sevinc, 445, 15, 310, 310); }, g: G() }),
   // Element avı: robot tablodan bir kutu gösterir.
   periodic: () => ({ wall: null, bg(x) {
     const g = x.createLinearGradient(0, 0, 0, 800); g.addColorStop(0, '#26a8b5'); g.addColorStop(1, '#123a6e'); x.fillStyle = g; x.fillRect(0, 0, 1200, 800); const s = 150, X = 300, Y = 335; for (const [z, c, r] of [[5, 0, 0], [6, 1, 0], [7, 2, 0], [8, 3, 0], [9, 4, 0], [13, 0, 1], [14, 1, 1], [15, 2, 1], [16, 3, 1], [17, 4, 1]]) if (z !== 8) elementTile(x, X + c * s, Y + r * s + 60, s * .93, z);

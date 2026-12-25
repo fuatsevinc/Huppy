@@ -18,6 +18,7 @@ import { drawFront } from '../src/engine/hand.js';
 import { apart, newCount } from '../src/engine/count.js';
 import { jellyAt, makeThrow, path, RULES as BEAM, THROWS } from '../src/engine/beam.js';
 import { flow, wrong } from '../src/engine/circuit.js';
+import { atomsIn, EQUATIONS, MOST as EQUATION_MOST, parse as parseEquation, ROUNDS as EQUATION_ROUNDS, shapeOf as moleculeShape, tally } from '../src/engine/equation.js';
 import { ASKS as ELEMENT_ASKS, elementName, HINTED, MARKS, MODES as ELEMENT_MODES, newAsks, place as elementPlace } from '../src/engine/periodic.js';
 import { BALL as STEEL_R, MAZES as MAGNET_MAZES, newMagnetMaze, pathTo as magnetPath, roll as magnetRoll } from '../src/engine/magnet.js';
 import { LEVELS as SPANS, TRIES as SPAN_TRIES } from '../src/engine/bridge.js';
@@ -2621,4 +2622,38 @@ test('element avı: kamerada bekleyen parmak seçer, geçen ve kaybolan el seçm
 test('element avı: tablo her ekrana sığar, on dilin yazıları tamdır', async () => {
   for (const [W, H] of [[1280, 720], [1280, 640], [1280, 590], [960, 720], [640, 1280], [720, 1280], [640, 960], [720, 960]]) { const s = elements('ad', W, H), { g } = s, P = g.periodicPlace(), m = `${W}x${H}`; assert.ok(P.x >= 0 && P.y + P.h * 3 < H * .897, `${m} sığmıyor`); assert.ok(P.y > P.dots.y + g.U * .02, `${m} noktalar`); assert.ok(P.w >= W * .1 && P.h > g.U * .15, `${m} küçük ${P.w} ${P.h}`); for (const [i] of MARKS.entries()) for (const [j] of MARKS.entries()) if (i !== j) { const a = g.periodicAt(i + 1), b = g.periodicAt(j + 1); assert.ok(Math.abs(a.x - b.x) > P.w * .99 || Math.abs(a.y - b.y) > P.h * .99); } const a = g.periodicAt(1), b = g.periodicAt(2); assert.ok(P.ask.x - P.ask.w / 2 > a.x + P.w / 2 && P.ask.x + P.ask.w / 2 < b.x - P.w / 2 && P.ask.y + P.ask.h / 2 < P.y + P.h, `${m} soru`); assert.equal(g.turned(H, W).periodic_, g.periodic_); }
   const find = o => o?.elementWords ? o : o && typeof o === 'object' ? Object.values(o).map(find).find(Boolean) : null; for (const l of ['tr', 'de', 'en', 'fr', 'es', 'it', 'nl', 'pt', 'vi', 'ja']) { const t = find({ ...(await import(`../src/i18n/diller/${l}.js`)) }), names = [...t.elements, ...t.elementsMore]; assert.equal(t.elementWords.length, 9, l); assert.equal(new Set(names).size, 18, l); assert.equal(new Set(t.elementClues).size, HINTED.length, l); HINTED.forEach((z, i) => assert.ok(!t.elementClues[i].toLowerCase().includes(names[z - 1].toLowerCase()), `${l} ipucu cevabı söylüyor: ${names[z - 1]}`)); } assert.equal(elementName(11), 'Sodyum'); assert.equal(elementName(17), 'Klor');
+});
+// --- Denklemi dengele ---
+const lab = (mode, W = 1280, H = 720) => { const g = new Game('equation', W, H, null, { touch: true, mode }), t = new Touch(), step = (n = 1) => { for (let i = 0; i < n && !g.over; i++) g.update(1 / 60, t.hands(g, 1 / 60)); }, press = id => { const p = g.equationSpots().find(s => s.id === id); t.press(1, p.x, p.y); step(2); t.release(1); step(2); }, next = Q => { for (let i = 0; i < 400 && g.equation_ === Q && !g.over; i++) step(); step(30); }; g.wait = 0; step(40); return { g, t, step, press, next }; };
+
+test('denklemi dengele: her denklemin yazılan çözümü doğrudur ve en küçük tam sayılardır, baştan dengeli olan yoktur', () => {
+  const div = (a, b) => b ? div(b, a % b) : a, seen = new Set(); for (const [mode, groups] of Object.entries(EQUATIONS)) { assert.equal(groups.reduce((s, g) => s + Math.min(2, g.length), 0), EQUATION_ROUNDS, mode); for (const e of groups.flat()) { assert.ok(!seen.has(e)); seen.add(e); const terms = parseEquation(e), n = terms.map(t => t.n); assert.ok(terms.length >= 2 && terms.length <= 4); assert.ok(terms.every(t => t.n <= EQUATION_MOST)); assert.ok(tally(terms, n).every(([, a, b]) => a === b), e); assert.equal(n.reduce(div), 1, e); assert.ok(!tally(terms, n.map(() => 1)).every(([, a, b]) => a === b), e);
+    // Başka bir en küçük çözüm yok: oyuncunun bulduğu doğru sayılmamazlık etmez.
+    const all = []; const walk = (h, i) => { if (i === n.length) { if (h.reduce(div) === 1 && tally(terms, h).every(([, a, b]) => a === b)) all.push(h.join()); return; } for (let v = 1; v <= EQUATION_MOST; v++) walk([...h, v], i + 1); }; walk([], 0); assert.deepEqual(all, [n.join()], e);
+    for (const { f } of terms) { const m = moleculeShape(f), c = {}; for (const [a] of m.atoms) c[a] = (c[a] || 0) + 1; assert.deepEqual(c, atomsIn(f), f); } } }
+  assert.deepEqual(atomsIn('C2H4O2'), { C: 2, H: 4, O: 2 });
+});
+
+test('denklemi dengele: doğru sayılar üç puan getirir, fazla deneme puanı düşürür, oyun on sekizle biter', () => {
+  for (const mode of Object.keys(EQUATIONS)) { const s = lab(mode), { g } = s; for (let k = 0; k < EQUATION_ROUNDS; k++) { const Q = g.equation_; assert.equal(Q.k, k); Q.terms.forEach((m, i) => { for (let j = 1; j < m.n; j++) s.press(i + '+'); }); assert.equal(Q.phase, 'won', Q.list[k]); assert.equal(Q.n, 3); s.next(Q); } assert.ok(g.over); assert.equal(g.score, 18); }
+  const s = lab('orta'), { g } = s, Q = g.equation_; for (let i = 0; i < 3; i++) { s.press('0+'); s.press('0-'); } assert.equal(g.equationStars(), 3 - (6 - Q.terms.reduce((a, t) => a + t.n - 1, 0) > 2)); for (let i = 0; i < 6; i++) { s.press('0+'); s.press('0-'); } assert.equal(g.equationStars(), 1);
+});
+
+test('denklemi dengele: katı alınmış sayılar dengeli ama bitmiş sayılmaz, sayı birin altına ve üst sınırın üstüne çıkmaz', async () => {
+  const { T: Texts } = await import('../src/i18n/oyun.js');
+  const s = lab('kolay'), { g } = s, Q = g.equation_; Q.terms = parseEquation('2 H2 + O2 = 2 H2O'); Q.have = [3, 2, 4]; s.press('0+'); assert.equal(g.equationState(), 'büyük'); assert.equal(Q.phase, 'plan'); assert.equal(g.equationWord(), Texts.equationWords[3]); s.press('0-'); s.press('0-'); s.press('1-'); s.press('2-'); assert.equal(Q.phase, 'plan'); s.press('2-'); assert.equal(Q.phase, 'won');
+  const r = lab('zor'), R = r.g.equation_; r.press('0-'); assert.equal(R.have[0], 1); assert.equal(R.moves, 0); R.terms[0].n = 99; for (let i = 0; i < 12; i++) r.press('0+'); assert.ok(R.have[0] <= EQUATION_MOST);
+});
+
+test('denklemi dengele: kendiliğinden bir şey olmaz, uzun bekleyince ipucu parlar', () => {
+  const s = lab('orta'), { g } = s, Q = g.equation_; assert.equal(g.equationHint(), null); s.step(1300); assert.equal(Q.phase, 'plan'); assert.ok(Q.have.every(n => n === 1)); for (let i = 0; i < 30 && Q.phase === 'plan'; i++) { Q.idle = 20; const h = g.equationHint(); assert.ok(h); s.press(h); } assert.equal(Q.phase, 'won'); assert.equal(Q.n, 3);
+});
+
+test('denklemi dengele: kamerada bekleyen parmak birer birer ekler, geçen ve kaybolan el eklemez', () => {
+  for (const mode of Object.keys(EQUATIONS)) { const g = new Game('equation', 1280, 720, null, { mode }), h = { hs: 90, l: [] }, go = (n, p) => { for (let i = 0; i < n; i++) { const q = { x: p.x + Math.random() * 12 - 6, y: p.y + Math.random() * 12 - 6 }; h.l = Array.from({ length: 21 }, () => q); g.update(1 / 60, [h]); } }, away = { x: 20, y: 20 }, at = id => g.equationSpots().find(s => s.id === id); go(1, away); g.wait = 0; go(40, away); const Q = g.equation_; for (const s of g.equationSpots()) go(15, s); assert.ok(Q.have.every(n => n === 1), 'geçen el'); h.lost = true; go(200, at('0+')); assert.equal(Q.have[0], 1); h.lost = false; go(10, away); Q.terms.forEach((m, i) => { for (let k = 0; k < 900 && Q.phase === 'plan' && Q.have[i] < m.n; k++) go(1, at(i + '+')); go(5, away); }); assert.equal(Q.phase, 'won', mode); assert.equal(Q.n, 3); }
+});
+
+test('denklemi dengele: her denklem her ekrana sığar, düğmeler ayrıdır, on dilin yazıları tamdır', async () => {
+  for (const [W, H] of [[1280, 720], [1280, 640], [1280, 590], [960, 720], [640, 1280], [720, 1280], [640, 960], [720, 960]]) for (const mode of Object.keys(EQUATIONS)) { const { g } = lab(mode, W, H); for (const e of EQUATIONS[mode].flat()) { g.equation_.terms = parseEquation(e); const P = g.equationPlace(), m = `${W}x${H} ${e}`, spots = g.equationSpots(); assert.equal(spots.length, g.equation_.terms.length * 2); for (const s of spots) assert.ok(s.x - s.r > 0 && s.x + s.r < W && s.y + s.r < P.sums.y, `${m} düğme`); assert.ok(spots[0].r > g.U * .045, `${m} küçük ${spots[0].r / g.U}`); spots.forEach((a, i) => spots.slice(i + 1).forEach(b => assert.ok(Math.hypot(a.x - b.x, a.y - b.y) > a.r * 2, `${m} ${a.id} ${b.id}`))); for (const c of P.terms) assert.ok(c.y - c.h / 2 > P.text.y + P.text.z * .5 && c.x - c.w / 2 > 0, `${m} kart`); assert.ok(P.sums.y + P.sums.h / 2 < H * .897, `${m} terazi`); } assert.equal(g.turned(H, W).equation_, g.equation_); }
+  const find = o => o?.equationWords ? o : o && typeof o === 'object' ? Object.values(o).map(find).find(Boolean) : null; for (const l of ['tr', 'de', 'en', 'fr', 'es', 'it', 'nl', 'pt', 'vi', 'ja']) assert.equal(find({ ...(await import(`../src/i18n/diller/${l}.js`)) }).equationWords.length, 6, l);
 });
