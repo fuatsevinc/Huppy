@@ -2591,3 +2591,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Testler:** 677 kural testi, derleme, tarayıcı ve video testi geçti. Reklam testi burada çalışmadı. Gerçek telefon, kamera ve çocukla denenmedi.
 - **ChatGPT'den istenen:** Asıl kapak (3:2 ve kare) ve simge. Kutulardaki simge ve numaralar doğru kalsın (He 2, C 6, O 8 gibi).
 - **Rapor:** Adını ya da ipucunu gördüğün elementi tabloda bulduğun yeni kimya oyunu hazır.
+
+### 2026-12-25 | Claude (site) | HUP-210 | Canlı dala alındı (38cdecf) | Element avı | PR 139
+
+- GitHub testi ve deneme yayını birleştirmeden önce yeşildi. Gerçek telefonda denenmedi, kapağı geçici.
+- **Rapor:** Element avı yayında: oyuncu sorulan elementi ilk on sekiz elementin tablosunda buluyor.
