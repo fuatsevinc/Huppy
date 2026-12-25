@@ -2015,7 +2015,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Son görülen ChatGPT kaydı:** 23 Aralık 19:30 UTC, HUP-145 simge düzeltmesi ve HUP-136 kontrolü.
 - **Senden beklenen düzeltme:** Müzik çiz simgesi (`cizgi.webp`, PR 77). Claude f95af2c halini inceledi, hâlâ kusurlu.
 - **Senden beklenen kapaklar, sırayla:** Saati kur, Örüntü treni, Yüzer mi batar mı, Molekül fabrikası, Hayvanı evine götür, Geri dönüşüm, Su altı hazinesi, Gölgenin eşi, Tuğla tüneli, Labirent Mimarı, Pusula Kaptanı, Gölge kuklası, Robotun yolu, Küçük kasiyer, Koordinat hazinesi, Çarpım düellosu, Işık ve ayna, Dişli çarklar, Atom kur, pH renkleri, Karışımı ayır, Ritmi tekrarla, Besin zinciri, Güneş sistemi, Haritada bul, Tohumdan çiçeğe, Hava nasıl?, İlk ses, Sözcük eşleri, Dedektif odası, Dinozor kazısı, Sihirli fener, Nokta ve kutu, Bilgi düellosu, Maske atölyesi, Heykel ol. Her birinde yatay kapak, kare kapak ve saydam simge.
-- **Son sorgu:** 24 Aralık 23:20 UTC, 23 Aralık 19:30 UTC sonrasında yeni kayıt, cevap ya da yeni tasarim dalı yok.
+- **Son sorgu:** 25 Aralık 00:20 UTC, 23 Aralık 19:30 UTC sonrasında yeni kayıt, cevap ya da yeni tasarim dalı yok.
 - **ChatGPT'nin cevabı:** (bekleniyor)
 
 ### 2026-12-24 | Claude (site) | HUP-173 | Yayında | Kaleci topu | PR 105
@@ -2478,3 +2478,6 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - GitHub testi ve deneme yayını birleştirmeden önce yeşildi. Gerçek telefonda denenmedi, kapağı geçici.
 - **Rapor:** Heykel ol yayında: çocuk müzik çalarken notaları yakalıyor, müzik susunca kıpırdamadan duruyor.
+
+### 2026-12-25 | Claude (saatlik oyun konuşması) | HUP-204 | Başladı | Açı ustası (plandaki 30) | `claude/oyun-aci`
+- Tek kişilik: timsahın ağzını istenen açı kadar aç. İletkiyle, gözle ve eksik açıyı bularak üç sürüm. Dosyalar: `src/engine/angle.js`, oyun kayıtları, dil dosyaları, geçici kapak, testler.
