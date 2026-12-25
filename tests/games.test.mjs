@@ -18,6 +18,7 @@ import { drawFront } from '../src/engine/hand.js';
 import { apart, newCount } from '../src/engine/count.js';
 import { jellyAt, makeThrow, path, RULES as BEAM, THROWS } from '../src/engine/beam.js';
 import { flow, wrong } from '../src/engine/circuit.js';
+import { ASKS as ELEMENT_ASKS, elementName, HINTED, MARKS, MODES as ELEMENT_MODES, newAsks, place as elementPlace } from '../src/engine/periodic.js';
 import { BALL as STEEL_R, MAZES as MAGNET_MAZES, newMagnetMaze, pathTo as magnetPath, roll as magnetRoll } from '../src/engine/magnet.js';
 import { LEVELS as SPANS, TRIES as SPAN_TRIES } from '../src/engine/bridge.js';
 import { holds as spanHolds, plan as spanPlan } from '../src/engine/truss.js';
@@ -2593,4 +2594,31 @@ test('mıknatıs labirenti: uzak ve kaybolan el topu götürmez, kamerada da oyn
 test('mıknatıs labirenti: her labirent her ekrana sığar, on dilin yazıları tamdır', async () => {
   for (const [W, H] of [[1280, 720], [1280, 640], [1280, 590], [960, 720], [640, 1280], [720, 1280], [640, 960], [720, 960]]) for (const mode of Object.keys(MAGNET_MAZES)) { const { g } = magnetGame(mode, W, H); for (let k = 0; k < 5; k++) { g.magnet_.k = k - 1; g.magnetDeal(); const P = g.magnetPlace(), { a, b } = g.magnet_.M, p = g.magnetAt({ x: 0, y: 0 }), q = g.magnetAt({ x: a, y: b }), m = `${W}x${H} ${mode} ${k}`, e = P.u * .12; assert.ok(p.x - e >= 0 && q.x + e <= W && q.y + e < H * .905, `${m} sahne ${(q.y + e) / H}`); assert.ok(p.y - e > P.text.y + P.text.z * .5, `${m} yazı`); assert.ok(P.u > g.U * .12, `${m} küçük ${P.u / g.U}`); const r = g.magnetFrom(g.magnetAt({ x: 1.2, y: 2.3 })); assert.ok(Math.abs(r.x - 1.2) + Math.abs(r.y - 2.3) < 1e-6); } assert.equal(g.turned(H, W).magnet_, g.magnet_); }
   const find = o => o?.magnetWords ? o : o && typeof o === 'object' ? Object.values(o).map(find).find(Boolean) : null; for (const l of ['tr', 'de', 'en', 'fr', 'es', 'it', 'nl', 'pt', 'vi', 'ja']) assert.equal(find({ ...(await import(`../src/i18n/diller/${l}.js`)) }).magnetWords.length, 8, l);
+});
+// --- Element avı ---
+const elements = (mode, W = 1280, H = 720) => { const g = new Game('periodic', W, H, null, { touch: true, mode }), t = new Touch(), step = (n = 1) => { for (let i = 0; i < n && !g.over; i++) g.update(1 / 60, t.hands(g, 1 / 60)); }, press = Z => { const p = g.periodicAt(Z); t.press(1, p.x, p.y); step(2); t.release(1); step(2); }, next = Q => { for (let i = 0; i < 400 && g.periodic_ === Q && !g.over; i++) step(); step(30); }; g.wait = 0; step(40); return { g, t, step, press, next }; };
+
+test('element avı: tablo gerçek periyodik tablonun ana gruplarıdır, sorular tekrarsızdır', () => {
+  assert.equal(MARKS.join(' '), 'H He Li Be B C N O F Ne Na Mg Al Si P S Cl Ar'); const at = Object.fromEntries(MARKS.map((m, i) => [m, elementPlace(i + 1).join()])); assert.equal(at.H, '0,0'); assert.equal(at.He, '7,0'); for (const [col, list] of [[0, 'Li Na'], [1, 'Be Mg'], [2, 'B Al'], [3, 'C Si'], [4, 'N P'], [5, 'O S'], [6, 'F Cl'], [7, 'Ne Ar']]) list.split(' ').forEach((m, r) => assert.equal(at[m], `${col},${r + 1}`));
+  assert.deepEqual(HINTED.map(z => MARKS[z - 1]), 'H He Li C N O F Ne Al Si S Cl'.split(' ')); for (const mode of ELEMENT_MODES) for (let i = 0; i < 50; i++) { const l = newAsks(mode); assert.equal(new Set(l).size, ELEMENT_ASKS); if (mode === 'ipucu') assert.ok(l.every(z => HINTED.includes(z))); }
+});
+
+test('element avı: ilk seferde iki, ikincide bir puan; iki yanlıştan sonra doğrusu görünür', () => {
+  for (const mode of ELEMENT_MODES) { const s = elements(mode), { g } = s; for (let k = 0; k < ELEMENT_ASKS; k++) { const Q = g.periodic_; assert.equal(Q.k, k); s.press(Q.z); assert.equal(Q.phase, 'show'); assert.equal(Q.n, 2); s.next(Q); } assert.ok(g.over); assert.equal(g.score, 20); }
+  const s = elements('ad'), { g } = s, Q = g.periodic_, no = [1, 2, 3].filter(z => z !== Q.z); s.press(no[0]); assert.equal(Q.phase, 'ask'); s.press(no[0]); assert.equal(Q.wrong.length, 1, 'aynı yanlış iki kez sayılmaz'); s.press(Q.z); assert.equal(g.score, 1); s.next(Q); const R = g.periodic_, bad = [1, 2, 3].filter(z => z !== R.z); s.press(bad[0]); s.press(bad[1]); assert.equal(R.phase, 'show'); assert.equal(R.n, 0); assert.equal(g.score, 1); s.next(R); assert.equal(g.periodic_.k, 2);
+});
+
+test('element avı: soru kendiliğinden geçmez, boşluğa dokunmak sayılmaz', () => {
+  const s = elements('yer'), { g, t } = s, Q = g.periodic_; s.step(1800); assert.equal(g.periodic_, Q); assert.equal(Q.phase, 'ask'); const a = g.periodicPlace().ask; t.press(1, a.x, a.y); s.step(4); t.release(1); s.step(4); assert.equal(Q.wrong.length, 0); assert.equal(Q.phase, 'ask');
+});
+
+test('element avı: kamerada bekleyen parmak seçer, geçen ve kaybolan el seçmez, yanlış kutu yeniden sayılmaz', () => {
+  for (const mode of ELEMENT_MODES) { const g = new Game('periodic', 1280, 720, null, { mode }), h = { hs: 90, l: [] }, go = (n, p) => { for (let i = 0; i < n; i++) { const q = { x: p.x + Math.random() * 14 - 7, y: p.y + Math.random() * 14 - 7 }; h.l = Array.from({ length: 21 }, () => q); g.update(1 / 60, [h]); } }, away = { x: 20, y: 20 }; go(1, away); g.wait = 0; go(40, away); const Q = g.periodic_, bad = Q.z === 5 ? 6 : 5; for (let z = 3; z < 11; z++) go(8, g.periodicAt(z)); go(20, away); assert.equal(Q.wrong.length, 0, 'geçen el'); h.lost = true; go(120, g.periodicAt(Q.z)); assert.equal(Q.phase, 'ask'); h.lost = false; go(300, g.periodicAt(bad)); assert.deepEqual(Q.wrong, [bad]); assert.equal(Q.phase, 'ask'); go(90, g.periodicAt(Q.z)); assert.equal(Q.phase, 'show'); assert.equal(g.score, 1); }
+  // Kutunun kenarında titreyen parmak da seçebilir.
+  const g = new Game('periodic', 1280, 720, null, { mode: 'ad' }), h = { hs: 90, l: [{}] }; h.l = Array.from({ length: 21 }, () => ({ x: 20, y: 20 })); g.update(1 / 60, [h]); g.wait = 0; for (let i = 0; i < 40; i++) g.update(1 / 60, [h]); const Q = g.periodic_, p = g.periodicAt(Q.z), w = g.periodicPlace().w; for (let i = 0; i < 200 && Q.phase === 'ask'; i++) { const x = p.x + (i % 8 === 7 ? w * .56 : w * .4) * (Q.z === 2 || Q.z % 8 === 2 ? -1 : 1); h.l = Array.from({ length: 21 }, () => ({ x, y: p.y })); g.update(1 / 60, [h]); } assert.equal(Q.phase, 'show'); assert.equal(Q.n, 2);
+});
+
+test('element avı: tablo her ekrana sığar, on dilin yazıları tamdır', async () => {
+  for (const [W, H] of [[1280, 720], [1280, 640], [1280, 590], [960, 720], [640, 1280], [720, 1280], [640, 960], [720, 960]]) { const s = elements('ad', W, H), { g } = s, P = g.periodicPlace(), m = `${W}x${H}`; assert.ok(P.x >= 0 && P.y + P.h * 3 < H * .897, `${m} sığmıyor`); assert.ok(P.y > P.dots.y + g.U * .02, `${m} noktalar`); assert.ok(P.w >= W * .1 && P.h > g.U * .15, `${m} küçük ${P.w} ${P.h}`); for (const [i] of MARKS.entries()) for (const [j] of MARKS.entries()) if (i !== j) { const a = g.periodicAt(i + 1), b = g.periodicAt(j + 1); assert.ok(Math.abs(a.x - b.x) > P.w * .99 || Math.abs(a.y - b.y) > P.h * .99); } const a = g.periodicAt(1), b = g.periodicAt(2); assert.ok(P.ask.x - P.ask.w / 2 > a.x + P.w / 2 && P.ask.x + P.ask.w / 2 < b.x - P.w / 2 && P.ask.y + P.ask.h / 2 < P.y + P.h, `${m} soru`); assert.equal(g.turned(H, W).periodic_, g.periodic_); }
+  const find = o => o?.elementWords ? o : o && typeof o === 'object' ? Object.values(o).map(find).find(Boolean) : null; for (const l of ['tr', 'de', 'en', 'fr', 'es', 'it', 'nl', 'pt', 'vi', 'ja']) { const t = find({ ...(await import(`../src/i18n/diller/${l}.js`)) }), names = [...t.elements, ...t.elementsMore]; assert.equal(t.elementWords.length, 9, l); assert.equal(new Set(names).size, 18, l); assert.equal(new Set(t.elementClues).size, HINTED.length, l); HINTED.forEach((z, i) => assert.ok(!t.elementClues[i].toLowerCase().includes(names[z - 1].toLowerCase()), `${l} ipucu cevabı söylüyor: ${names[z - 1]}`)); } assert.equal(elementName(11), 'Sodyum'); assert.equal(elementName(17), 'Klor');
 });

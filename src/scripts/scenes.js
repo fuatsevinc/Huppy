@@ -9,6 +9,7 @@ import { seesaw } from '../engine/lever.js';
 import { satellite, space } from '../engine/orbit.js';
 import { beam, river } from '../engine/bridge.js';
 import { magnetShape, steel } from '../engine/magnet.js';
+import { elementTile } from '../engine/periodic.js';
 
 export const scenes = {
   sax: ['#ad57ea','#311261','saksafon'],
@@ -37,6 +38,7 @@ export const scenes = {
   sling:  ['#ffa45c','#a8321a','topbot1 yildiz robot-sevinc'],
   brick:  ['#7a4df0','#1c1046',''],
   sketch: ['#6a2bd0','#180833',''],
+  periodic: ['#26a8b5','#123a6e','robot-dusun robot-sevinc'],
   magnet: ['#6b4bdc','#2a1f78','robot-sevinc yıldız'],
   bridge: ['#49aef0','#ffe3b0','robot-merhaba'],
   orbit: ['#1a1350','#4a2a8c','g-dunya robot-sevinc yıldız'],
@@ -400,6 +402,12 @@ export function paint(ctx, id, time, target) {
       if(X>0){ run('#ffd9fb',4,max(12,X-11),Math.min(86,X)); line('#ff2fe650',4,X,0,X,100); line('#ff4fe9',1.3,X,0,X,100); if(X>12&&X<86){ oval('#ff18e060',X,at(X),10); oval('#ff18e0',X,at(X),6.5); oval('#fff',X,at(X),2.2); note(X+5,at(X)-13-3*beat,'#ffeb59'); } }
       else { oval('#c8ff3c',end,at(end),3.4); oval('#fff',end,at(end),1.4); }
       break;
+    }
+    case 'periodic': {
+      // Robot düşünür, kutular sırayla yoklanır, aranan kutu parlar.
+      const t=time%4.5, list=[5,6,7,8,9], find=3, i=t<2.4?[0,2,1,4,3,3][Math.floor(t/.4)]:find, won=t>2.4;
+      list.forEach((z,k)=>{ const hot=k===i; elementTile(x,13+k*18.5,46-(hot?2+(won?Math.abs(Math.sin(time*6))*2:0):0),hot?20:16.5,z,hot&&won?1:0); if(hot&&!won){ x.beginPath(); x.roundRect(3+k*18.5,34,20,20,3); x.strokeStyle='#ffcb2e'; x.lineWidth=1.6; x.stroke(); } });
+      draw(won?'robot-sevinc':'robot-dusun',50,19+Math.sin(time*2.5),31); break;
     }
     case 'magnet': {
       // Mıknatıs yolu gezer, çelik top arkasından gelir ve yıldızı alıp robota varır.

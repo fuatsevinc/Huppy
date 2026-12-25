@@ -65,6 +65,7 @@ import './lever.js';
 import './orbit.js';
 import './bridge.js';
 import './magnet.js';
+import './periodic.js';
 import './brick.js';
 import './sling.js';
 import './sketch.js';

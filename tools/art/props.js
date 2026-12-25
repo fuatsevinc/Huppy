@@ -176,6 +176,8 @@ export const PROPS = {
   hazine: [() => at(G(at(G(SEA_ART['s-sandık']()), -4, 14, 0, 0, 0, 0, .92), at(G(ANIMALS.balık()), 40, 52, 60, 0, 0, -.12, .42)), 0, 0)],
   // Ördek ve arkasındaki gölgesi.
   gölge: [() => G(at(G(PROPS.ördek[0]()), -16, 16, 40, 0, 0, 0, .8), at(dark(G(PROPS.ördek[0]())), 14, -14, -60, 0, 0, 0, .84))],
+  // Element kutuları: üç renkli küp, üstlerinde simgeleri.
+  element: [() => { const tile = (s, n, c, X, Y, a) => at(G(at(box(74, 74, 30, 12, mat(c, { roughness: .3, clearcoat: 1 })), 0, 0, 0), at(text(s, 50, 0, '#1c1430', c), 0, 6, 26), at(text(n, 17, 0, '#1c1430', c), 0, -24, 26)), X, Y, 0, .12, -.25, a); return G(tile('He', '2', '#d3b0ff', -36, 38, -.1), tile('C', '6', '#ffe873', 42, 34, .1), tile('O', '8', '#8fdcc0', 2, -42, .03)); }],
   // Eğik nal mıknatıs ve ona doğru yuvarlanan çelik top.
   nal: [() => G(at(horseshoe('#1fc24a'), 18, -22, 0, .15, -.2, .75, .95), at(ball(23, mat('#c3cddf', { roughness: .12, metalness: .55, clearcoat: 1 }), 48), -48, 50, 14), ...[[-58, 8, -.5], [-24, 22, -.9], [-8, 62, -.4]].map(([x, y, a]) => at(new THREE.Mesh(new THREE.CapsuleGeometry(3.4, 13, 6, 12), mat('#ffcb2e', { roughness: .3 })), x, y, 6, 0, 0, a)))],
   // Köprü: iki taş ayak, yol ve üstünde üçgen çubuklar.

@@ -11,4 +11,4 @@ export function speak(words, lang, on = () => {}) {
 }
 export function hush() { turn++; try { S()?.cancel(); } catch { /* ses yok */ } }
 // iPhone, ilk okumayı ancak bir dokunuşun içinde kabul eder; kelime okuyan oyunlarda ilk dokunuşta sessiz bir okuma yapılır.
-if (S() && ['onset', 'lingo'].includes(globalThis.document?.getElementById('cam')?.dataset.game)) document.addEventListener('click', () => { try { const voice = S().getVoices().find(v => v.localService === true); if (!voice) return; const u = new SpeechSynthesisUtterance(' '); u.voice = voice; u.volume = 0; S().speak(u); } catch { /* ses yok */ } }, { once: true, capture: true });
+if (S() && ['onset', 'lingo', 'periodic'].includes(globalThis.document?.getElementById('cam')?.dataset.game)) document.addEventListener('click', () => { try { const voice = S().getVoices().find(v => v.localService === true); if (!voice) return; const u = new SpeechSynthesisUtterance(' '); u.voice = voice; u.volume = 0; S().speak(u); } catch { /* ses yok */ } }, { once: true, capture: true });
