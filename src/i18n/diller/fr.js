@@ -226,7 +226,7 @@ export default {
       molecule: { resim: 'Regarde l’image', formul: 'Lis la formule', buyuk: 'Grandes molécules' },
       float: { kolay: 'Objets connus : dès 4 ans', sasirtan: 'Objets surprenants', uclu: 'Trois à la fois' },
       train: { renk: 'Couleurs : dès 4 ans', sekil: 'Formes', ikisi: 'Couleur et forme', sayi: 'Nombres : dès 6 ans' },
-      sling: { kolay: 'Facile : dès 5 ans', usta: 'Expert : 3 vies' },
+      sling: { kolay: 'Facile : dès 5 ans', cam: 'Moyen : verre et ressorts', usta: 'Expert : 3 vies' },
       xray: { serbest: 'Libre : pour toute la famille', gorev: 'Missions : 90 secondes' },
       hours: { tam: 'Heures pile : dès 6 ans', bucuk: 'Demies et quarts', dakika: 'Cinq minutes', sonra: 'Combien plus tard ?' },
       pizza: { kolay: 'Facile : dès 7 ans', denk: 'Fractions égales', topla: 'Addition', karisik: 'Parts mélangées' },
@@ -499,9 +499,9 @@ export default {
     },
     sling: {
       name: 'Le lance-robot', how: 'Tiens le robot, tire en arrière, ouvre les doigts',
-      about: 'Un grand lance-pierre flotte devant toi. Tiens le robot avec tes doigts, tire l’élastique et lâche : le robot s’envole, renverse les tours colorées et réveille les étoiles endormies. Le robot violet se divise en trois dans les airs, le robot orange accélère d’un coup. Les tours changent à chaque niveau.',
+      about: 'Un grand lance-pierre flotte devant toi. Tiens le robot avec tes doigts, tire l’élastique et lâche : le robot s’envole, renverse les tours colorées et réveille les étoiles endormies. Le robot violet se divise en trois dans les airs, le robot orange accélère d’un coup. Les tours changent à chaque niveau. Dans la version moyenne, les caisses en verre se brisent et les ressorts font rebondir le robot.',
       steps: ['Approche ta main du robot et joins le pouce et l’index, ou ferme le poing.', 'Tire la main en arrière. Les points montrent où le robot va voler.', 'Ouvre les doigts pour lancer le robot. Quand toutes les étoiles sont réveillées, tu passes au niveau suivant.'],
-      tips: ['Plus tu tires, plus le robot va loin.', 'Baisse la main pour que le robot vole vers le haut.', 'Pince encore quand le robot violet ou orange vole pour utiliser son pouvoir.', 'Chaque robot restant rapporte 5 points.', 'Sans caméra, fais glisser le robot et lâche. Au clavier, vise avec les flèches et lance avec Entrée.'],
+      tips: ['Plus tu tires, plus le robot va loin.', 'Baisse la main pour que le robot vole vers le haut.', 'La trace de ton dernier tir reste à l’écran. Sers-t’en pour mieux viser.', 'Réveille plusieurs étoiles d’un seul tir pour gagner plus de points.', 'Pince encore quand le robot violet ou orange vole pour utiliser son pouvoir.', 'Chaque robot restant rapporte 5 points.', 'Sans caméra, fais glisser le robot et lâche. Au clavier, vise avec les flèches et lance avec Entrée.'],
     },
     xray: {
       name: 'Loupe à rayons X', how: 'Pince, tire une fenêtre et regarde les os',

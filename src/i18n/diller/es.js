@@ -226,7 +226,7 @@ export default {
       molecule: { resim: 'Mira el dibujo', formul: 'Lee la fórmula', buyuk: 'Moléculas grandes' },
       float: { kolay: 'Cosas conocidas: desde 4 años', sasirtan: 'Cosas sorprendentes', uclu: 'Tres a la vez' },
       train: { renk: 'Colores: desde 4 años', sekil: 'Formas', ikisi: 'Color y forma', sayi: 'Números: desde 6 años' },
-      sling: { kolay: 'Fácil: desde 5 años', usta: 'Experto: 3 vidas' },
+      sling: { kolay: 'Fácil: desde 5 años', cam: 'Medio: cristal y muelles', usta: 'Experto: 3 vidas' },
       xray: { serbest: 'Libre: para toda la familia', gorev: 'Con retos: 90 segundos' },
       hours: { tam: 'Horas en punto: desde 6', bucuk: 'Media y cuarto', dakika: 'Cinco minutos', sonra: '¿Cuánto después?' },
       pizza: { kolay: 'Fácil: desde 7 años', denk: 'Fracciones iguales', topla: 'Sumar', karisik: 'Porciones mezcladas' },
@@ -499,9 +499,9 @@ export default {
     },
     sling: {
       name: 'El tirachinas de robots', how: 'Agarra el robot, tira hacia atrás y abre los dedos',
-      about: 'Un gran tirachinas flota delante de ti. Agarra el robot con los dedos, tira de la goma y suelta: el robot sale volando, derriba las torres de colores y despierta a las estrellas dormidas. El robot morado se divide en tres en el aire y el naranja acelera de golpe. En cada nivel las torres son distintas.',
+      about: 'Un gran tirachinas flota delante de ti. Agarra el robot con los dedos, tira de la goma y suelta: el robot sale volando, derriba las torres de colores y despierta a las estrellas dormidas. El robot morado se divide en tres en el aire y el naranja acelera de golpe. En cada nivel las torres son distintas. En la versión media las cajas de cristal se rompen y los muelles hacen rebotar al robot.',
       steps: ['Lleva la mano al robot del tirachinas y junta el pulgar y el índice, o cierra el puño.', 'Tira de la mano hacia atrás. Los puntos muestran adónde volará el robot.', 'Abre los dedos para lanzar el robot. Cuando todas las estrellas despiertan, pasas al nivel siguiente.'],
-      tips: ['Cuanto más tires, más lejos llega el robot.', 'Baja la mano para que el robot vuele hacia arriba.', 'Junta los dedos otra vez mientras vuela el robot morado o naranja para usar su poder.', 'Cada robot que te sobre da 5 puntos.', 'Sin cámara, arrastra el robot y suelta. Con el teclado, apunta con las flechas y lanza con Enter.'],
+      tips: ['Cuanto más tires, más lejos llega el robot.', 'Baja la mano para que el robot vuele hacia arriba.', 'El rastro de tu último tiro se queda en la pantalla. Úsalo para apuntar mejor.', 'Si despiertas varias estrellas de un solo tiro, ganas más puntos.', 'Junta los dedos otra vez mientras vuela el robot morado o naranja para usar su poder.', 'Cada robot que te sobre da 5 puntos.', 'Sin cámara, arrastra el robot y suelta. Con el teclado, apunta con las flechas y lanza con Enter.'],
     },
     xray: {
       name: 'Lupa de rayos X', how: 'Junta los dedos, abre una ventana y mira los huesos',

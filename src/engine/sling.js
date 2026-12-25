@@ -12,7 +12,7 @@ export const REST = { x: 4.4, y: -2.15 }, PULL = 1.9, FAST = 13.5, R = .36;
 const BOTS = { n: { art: 'topbot1', c: '#19c3c9' }, u: { art: 'topbot2', c: '#9a4bf2' }, r: { art: 'topbot3', c: '#ff7a1c' } };
 const PAINT = ['#ff4d6a', '#2f86ff', '#ffc21f', '#2bbf62', '#a259ff', '#ff8a2a'];
 
-// ---- bölümler. Kutu: [orta x, alt, en, boy]; yıldız: [x, alt]. Alt, yerden yüksekliktir.
+// ---- bölümler. Kutu: [orta x, alt, en, boy, tür]; yıldız: [x, alt]. Alt, yerden yüksekliktir. Tür c cam (çarpınca kırılır), y yaydır (zıplatır, yerinden oynamaz).
 const cube = (x, y, s = .8) => [x, y, s, s], gate = (x, y, span = 1.5, h = 1.2) => [[x - span / 2, y, .36, h], [x + span / 2, y, .36, h], [x, y + h, span + .7, .3]];
 export const LEVELS = [
   { bots: 'nnn', blocks: [cube(8.4, 0, 1.1)], stars: [[8.4, 1.1]] },
@@ -27,16 +27,25 @@ export const LEVELS = [
   { bots: 'nurnr', blocks: [[8, 0, .36, 1.2], [9.6, 0, .36, 1.2], [11.2, 0, .36, 1.2], [8.7, 1.2, 1.78, .3], [10.5, 1.2, 1.78, .3], ...gate(9.7, 1.5, 1.4, 1)], stars: [[8.8, 0], [10.4, 0], [9.7, 1.5], [9.7, 2.8]] },
   { bots: 'nrn', blocks: [[7.3, 0, .34, 2], [8.4, 0, .34, 2], [9.5, 0, .34, 2], [10.6, 0, .34, 2], cube(12, 0)], stars: [[12, .8], [7.85, 0]] },
   { bots: 'nurunru', blocks: [...gate(8, 0, 1.4, 1), ...gate(11.3, 0, 1.4, 1), ...gate(8, 1.3, 1.1, .9), ...gate(11.3, 1.3, 1.1, .9), cube(9.65, 0, .9), cube(9.65, .9, .9)], stars: [[8, 0], [11.3, 0], [8, 1.3], [11.3, 1.3]] },
+  // Cam ve yay bölümleri
+  { bots: 'nnn', blocks: [cube(8.4, 0, 1.2).concat('c')], stars: [[8.4, 1.2]] },
+  { bots: 'nnn', blocks: [[8, 0, .4, 1.9, 'c'], [9.2, 0, .4, 1.9, 'c'], cube(11.6, 0)], stars: [[10.3, 0], [11.6, .8]] },
+  { bots: 'nnn', blocks: [[8.9, 0, .4, 1.3, 'c'], [10.5, 0, .4, 1.3, 'c'], [9.7, 1.3, 2.4, .3]], stars: [[9.7, 0], [9.7, 1.6]] },
+  { bots: 'nnnn', blocks: [[7.7, 0, 1.7, .6, 'y'], [9.4, 0, .5, 1.9], [11.2, 0, 1, 2.2]], stars: [[11.2, 2.2], [10.2, 0]] },
+  { bots: 'nun', blocks: [...[8.7, 9.6, 10.5].map(x => cube(x, 0).concat('c')), ...[9.15, 10.05].map(x => cube(x, .8).concat('c')), cube(9.6, 1.6)], stars: [[7.4, 0], [9.6, 2.4], [11.6, 0]] },
+  { bots: 'nrnn', blocks: [[8.2, 0, .35, 2.2, 'c'], [9.2, 0, .4, 1.8], [10.8, 0, .4, 1.8], [10, 1.8, 2.1, .3, 'c'], cube(10, 2.1, .7)], stars: [[10, 0], [10, 2.8]] },
+  { bots: 'nunr', blocks: [[7.5, 0, 1.5, .6, 'y'], ...gate(10.2, 0, 1.6, 1.3), [9.5, 1.6, .35, 1.1, 'c'], [10.9, 1.6, .35, 1.1, 'c'], [10.2, 2.7, 2, .28]], stars: [[10.2, 0], [10.2, 1.6], [10.2, 2.98]] },
+  { bots: 'nurnu', blocks: [[7.4, 0, .35, 1.6, 'c'], ...gate(8.9, 0, 1.4, 1.1), cube(8.9, 1.4, .8).concat('c'), [10.6, 0, 1.2, .6, 'y'], [12, 0, .8, 2.6]], stars: [[8.9, 0], [8.9, 2.2], [12, 2.6]] },
 ];
-const PLAN = { kolay: [0, 1, 2, 3, 4, 5, 6, 7], usta: [4, 5, 6, 7, 8, 9, 10, 11] };
+const PLAN = { kolay: [0, 1, 2, 3, 4, 5, 6, 7], cam: [12, 13, 14, 15, 16, 17, 18, 19], usta: [4, 5, 6, 7, 8, 9, 10, 11] };
 // Bütün yıldızlar bir yıldız eder; ikinci ve üçüncü yıldız artan robotlarla gelir.
 const goals = id => { const n = PLAN[id].reduce((s, k) => s + LEVELS[k].stars.length, 0) * 10; return [n * .6 | 0, n + 20, n + 50]; };
-GAMES.push({ id: 'sling', icon: 'sapan', art: [...Object.values(BOTS).map(b => b.art), 'robot-sevinc', 'robot-uzgun'], front: true, modes: [{ id: 'kolay', stars: goals('kolay') }, { id: 'usta', def: { lives: 3 }, stars: goals('usta') }] });
+GAMES.push({ id: 'sling', icon: 'sapan', art: [...Object.values(BOTS).map(b => b.art), 'robot-sevinc', 'robot-uzgun'], front: true, modes: [{ id: 'kolay', stars: goals('kolay') }, { id: 'cam', stars: goals('cam') }, { id: 'usta', def: { lives: 3 }, stars: goals('usta') }] });
 SPRITES.push('sapan');
 
 export function build(k) {
   const w = new World(), L = LEVELS[k]; w.add(box(6, 5, 60, 10, { im: 0, ii: 0, type: 'yer' }));
-  L.blocks.forEach(([x, y, a, b], i) => w.add(box(x, -y - b / 2, a, b, { type: 'kutu', fr: .75, density: 1.3, c: PAINT[(i + k) % PAINT.length] }))); L.stars.forEach(([x, y]) => w.add(disc(x, -y - .36, .36, { type: 'yıldız', density: .5, damp: 5 }))); w.asleep = true; return w;
+  L.blocks.forEach(([x, y, a, b, kind], i) => w.add(box(x, -y - b / 2, a, b, kind === 'y' ? { im: 0, ii: 0, type: 'yay', e: 1.05, hop: 9 } : { type: 'kutu', cam: kind === 'c', fr: .75, density: kind === 'c' ? .8 : 1.3, c: PAINT[(i + k) % PAINT.length] }))); L.stars.forEach(([x, y]) => w.add(disc(x, -y - .36, .36, { type: 'yıldız', density: .5, damp: 5 }))); w.asleep = true; return w;
 }
 const limit = p => { const l = Math.hypot(p.x, p.y), k = l > PULL ? PULL / l : 1; return { x: p.x * k, y: Math.min(p.y * k, -REST.y - R - .05) }; };
 export const speedOf = p => ({ vx: -p.x / PULL * FAST, vy: -p.y / PULL * FAST });
@@ -47,12 +56,13 @@ export function power(w, b) {
   if (b.kind === 'r') { const k = Math.min(20, v * 1.4 + 6) / v; b.vx *= k; b.vy *= k; return []; }
   return [-.22, .22].map(a => w.add(disc(b.x, b.y, R * .8, { type: 'robot', kind: 'u', free: true, used: true, density: 1.5, damp: 1.5, age: 0, hit: 0, vx: b.vx * Math.cos(a) - b.vy * Math.sin(a), vy: b.vx * Math.sin(a) + b.vy * Math.cos(a) })));
 }
-// Sahneyi bir adım yürütür. Döndürdüğü: uyanan yıldızlar, çarpmalar ve kaybolan robotlar.
+// Sahneyi bir adım yürütür. Döndürdüğü: uyanan yıldızlar, çarpmalar, kaybolan robotlar ve kırılan camlar. Camı kıran robot hızının çoğuyla yoluna devam eder.
 export function advance(w, dt) {
-  w.hits = []; w.step(dt); const woke = new Set(), gone = [];
-  for (const h of w.hits) for (const [a, b] of [[h.a, h.b], [h.b, h.a]]) { if (a.type === 'robot') a.hit ||= .001; if (a.type === 'yıldız' && (b.type === 'robot' || h.speed > 3.2)) woke.add(a); }
+  w.hits = []; const was = new Map(w.bodies.filter(b => b.type === 'robot').map(b => [b, { vx: b.vx, vy: b.vy }])); w.step(dt); const woke = new Set(), gone = [], broken = new Set();
+  for (const h of w.hits) for (const [a, b] of [[h.a, h.b], [h.b, h.a]]) { if (a.cam && h.speed > (b.type === 'robot' ? 1.5 : 4)) { broken.add(a); const v = was.get(b); if (v) { b.vx = v.vx * .8; b.vy = v.vy * .8; b.w = 0; } } }
+  for (const h of w.hits) for (const [a, b] of [[h.a, h.b], [h.b, h.a]]) { if (b.type === 'yay' && h.speed > 1) b.hop = 0; if (a.type === 'robot' && !broken.has(b)) a.hit ||= .001; if (a.type === 'yıldız' && (b.type === 'robot' || h.speed > 3.2)) woke.add(a); }
   for (const b of w.bodies) { if (b.type === 'yıldız' && (b.x < -1 || b.x > 15)) woke.add(b); if (b.type !== 'robot') continue; b.age += dt; if (b.hit) b.hit += dt; if (b.hit > 1.7 || b.hit > .8 && Math.hypot(b.vx, b.vy) < .5 || b.x > 16 || b.x < -2 || b.age > 8) gone.push(b); }
-  for (const b of [...woke, ...gone]) w.remove(b); return { woke: [...woke], hits: w.hits, gone };
+  for (const b of [...woke, ...gone, ...broken]) w.remove(b); return { woke: [...woke], hits: w.hits, gone, broken: [...broken] };
 }
 
 Object.assign(Game.prototype, {
@@ -60,13 +70,13 @@ Object.assign(Game.prototype, {
   slingView() { const { W, H } = this, tall = H > W, s = tall ? W / 12.5 : Math.min(W / WIDE, H / 7.2), x = tall ? -s * .15 : (W - WIDE * s) / 2, y = tall ? H * .74 : H * .875; return { s, x, y, px: p => ({ x: x + p.x * s, y: y + p.y * s }) }; },
   slingLoad(at, tries = 0) {
     const k = PLAN[this.mode.id][at], L = LEVELS[k], old = this.sling_; if (tries) this.score = old.base;
-    // Kolayda her yeni denemede bir robot fazladan gelir.
-    const extra = this.mode.id === 'kolay' ? Math.min(3, tries) : 0; this.sling_ = { at, k, tries, w: build(k), queue: [...L.bots, ...'n'.repeat(extra)], total: L.stars.length, base: this.score, phase: 'nişan', t: 0, pull: { x: 0, y: 0 }, grip: null, shut: old?.shut || new Map(), shake: 9, rest: 0, acc: 0, up: [], dust: [], taught: old?.taught || {}, idle: 0, extra, shots: old?.shots || 0 };
+    // Canı olmayan sürümlerde her yeni denemede bir robot fazladan gelir.
+    const extra = this.mode.id === 'usta' ? 0 : Math.min(3, tries); this.sling_ = { at, k, tries, w: build(k), queue: [...L.bots, ...'n'.repeat(extra)], total: L.stars.length, base: this.score, phase: 'nişan', t: 0, pull: { x: 0, y: 0 }, grip: null, shut: old?.shut || new Map(), shake: 9, rest: 0, acc: 0, up: [], dust: [], taught: old?.taught || {}, idle: 0, extra, shots: old?.shots || 0, trail: old?.k === k ? old.trail : [], woke: 0, glass: [] };
     this.banner = { t: T.level.replace('{n}', at + 1), at: this.clock };
   },
   slingFire(p) {
     const S = this.sling_, l = Math.hypot(p.x, p.y); S.grip = null; if (l < .45 || p.x > -.12) { this.say('tick'); return false; }
-    S.main = shoot(S.w, p, S.queue.shift()); S.pull = { ...p }; S.shake = 0; S.phase = 'uçuş'; S.t = 0; S.idle = 0; S.shots++; S.aim = null; this.say('launch'); return true;
+    S.main = shoot(S.w, p, S.queue.shift()); S.pull = { ...p }; S.shake = 0; S.phase = 'uçuş'; S.t = 0; S.idle = 0; S.shots++; S.aim = null; S.trail = []; S.woke = 0; this.say('launch'); return true;
   },
   // Lastiği tutan el ya da parmak. Bırakınca parmaklar açılmadan hemen önceki çekiş geçerlidir: açılan el yana kayar.
   slingHands(dt, hands) {
@@ -95,12 +105,15 @@ Object.assign(Game.prototype, {
     if (!this.sling_) this.slingLoad(0); this.stars = this.mode.stars; const S = this.sling_, V = this.slingView(); S.t += dt; S.idle += dt; S.shake += dt;
     this.slingHands(dt, hands); this.fire_ = false; S.acc = Math.min(S.acc + dt, .13);
     while (S.acc >= STEP) {
-      S.acc -= STEP; const { woke, hits, gone } = advance(S.w, STEP);
-      for (const s of woke) { const p = V.px(s); this.gain(10, p.x, p.y - V.s * .5); this.burst(p.x, p.y, '#ffe27a', 22); S.up.push({ x: s.x, y: s.y, t: 0, a: s.a }); this.say('star'); }
+      S.acc -= STEP; const { woke, hits, gone, broken } = advance(S.w, STEP);
+      if (S.main && !S.main.hit) { const e = S.trail.at(-1); if (!e || Math.hypot(e.x - S.main.x, e.y - S.main.y) > .55) S.trail.push({ x: S.main.x, y: S.main.y }); }
+      for (const b of broken) { const n = 5 + Math.min(5, b.hw * b.hh * 12) | 0; for (let i = 0; i < n; i++) { const u = (Math.random() - .5) * 2 * b.hw, v = (Math.random() - .5) * 2 * b.hh, c = Math.cos(b.a), q = Math.sin(b.a); S.glass.push({ x: b.x + u * c - v * q, y: b.y + u * q + v * c, vx: b.vx + 1.5 + (Math.random() - .5) * 5, vy: b.vy - Math.random() * 3, a: Math.random() * 6, w: (Math.random() - .5) * 14, r: .1 + Math.random() * .16, t: 0 }); } this.say('pop', 1.1); this.chime(19 + (Math.random() * 5 | 0), .35); }
+      // Aynı atışta uyanan ikinci ve sonraki yıldızlar daha çok puan verir.
+      for (const s of woke) { const p = V.px(s); this.gain(10 + 5 * Math.min(2, S.woke++), p.x, p.y - V.s * .5); this.burst(p.x, p.y, '#ffe27a', 22); S.up.push({ x: s.x, y: s.y, t: 0, a: s.a }); this.say('star'); }
       for (const h of hits) if (h.speed > 2 && (h.a.type !== 'yer' || h.b.type !== 'yer')) { const v = Math.min(1, h.speed / 9); if (this.clock - (S.knock ?? -9) > .06) { S.knock = this.clock; this.say('bounce', .55 + Math.random() * .5 - v * .15); } if (h.a.type === 'robot' || h.b.type === 'robot') { if (h.speed > 5) this.shake = Math.max(this.shake, v * .16); if (S.dust.length < 24) for (let i = 0; i < 3; i++) S.dust.push({ x: h.x, y: h.y, vx: (Math.random() - .5) * 2.4, vy: -Math.random() * 1.4, t: 0 }); } }
       for (const b of gone) { const p = V.px(b); if (b.x > -1 && b.x < 14) this.burst(p.x, p.y, BOTS[b.kind].c, 10, .7); if (b === S.main) S.main = null; }
     }
-    for (const u of S.up) u.t += dt; S.up = S.up.filter(u => u.t < 1.2); for (const d of S.dust) { d.t += dt; d.x += d.vx * dt; d.y += d.vy * dt; } S.dust = S.dust.filter(d => d.t < .5);
+    for (const u of S.up) u.t += dt; S.up = S.up.filter(u => u.t < 1.2); for (const d of S.dust) { d.t += dt; d.x += d.vx * dt; d.y += d.vy * dt; } S.dust = S.dust.filter(d => d.t < .5); for (const g of S.glass) { g.t += dt; g.vy += 10 * dt; g.x += g.vx * dt; g.y = Math.min(-.05, g.y + g.vy * dt); g.a += g.w * dt; if (g.y === -.05) g.vx = g.w = 0; } S.glass = S.glass.filter(g => g.t < 1); for (const b of S.w.bodies) if (b.type === 'yay') b.hop += dt;
     const left = S.w.bodies.some(b => b.type === 'yıldız'), flying = S.w.bodies.some(b => b.type === 'robot');
     if (S.phase === 'bitti') { if (S.t > 2.3) { if (S.at + 1 >= PLAN[this.mode.id].length) this.finish(); else this.slingLoad(S.at + 1); } return; }
     if (S.phase === 'olmadı') { if (S.t > 2) this.slingLoad(S.at, S.tries + 1); return; }
@@ -126,21 +139,33 @@ Object.assign(Game.prototype, {
     x.globalAlpha = this.touch ? 1 : .8; x.fillStyle = '#56d07c'; x.fillRect(L, 0, Wd, .16); x.globalAlpha = 1; x.strokeStyle = INK; x.lineWidth = .05; x.beginPath(); x.moveTo(L, 0); x.lineTo(L + Wd, 0); x.stroke();
     // Bekleyen robotlar sapanın arkasında sıraya girer.
     const wait = S.phase === 'nişan' ? S.queue.slice(1) : S.queue; wait.forEach((k, i) => this.slingBot(x, k, REST.x - .95 - i * .62, -.29 - Math.abs(Math.sin(t * 2.4 + i * 1.3)) * .07, .28));
-    for (const b of S.w.bodies) if (b.type === 'kutu') {
+    for (const b of S.w.bodies) if (b.type === 'yay') this.slingSpring(x, b); else if (b.cam) this.slingGlass(x, b); else if (b.type === 'kutu') {
       const w = b.hw * 2, h = b.hh * 2, r = Math.min(.09, Math.min(w, h) * .25), m = Math.min(w, h) * .2; x.save(); x.translate(b.x, b.y); x.rotate(b.a); x.beginPath(); x.roundRect(-b.hw + .02, -b.hh + .02, w - .04, h - .04, r); fin(b.c); x.beginPath(); x.roundRect(-b.hw + m, -b.hh + m, w - 2 * m, h - 2 * m, r * .7); x.fillStyle = '#ffffff30'; x.fill(); x.strokeStyle = '#ffffff70'; x.lineWidth = .045; x.beginPath(); x.moveTo(-b.hw + .1, -b.hh + .075); x.lineTo(b.hw - .1, -b.hh + .075); x.stroke(); x.fillStyle = '#1c143026'; x.fillRect(-b.hw + .05, b.hh - .1, w - .1, .06); x.restore();
-    } else if (b.type === 'yıldız') this.slingStar(x, b.x, b.y, b.r, b.a, t);
+    } else if (b.type === 'yıldız') this.slingStar(x, b.x, b.y, b.r, b.a, t, S.w.bodies.some(o => o.type === 'robot' && Math.hypot(o.x - b.x, o.y - b.y) < 2.4));
+    // Önceki atışın izi: nişanı ona bakarak düzeltirsin.
+    if (S.phase === 'nişan') for (const p of S.trail) { x.beginPath(); x.arc(p.x, p.y, .06, 0, TAU); x.fillStyle = '#ffffffb0'; x.fill(); x.strokeStyle = '#1c143080'; x.lineWidth = .025; x.stroke(); }
     this.slingFork(x, false); if (this.touch || !S.grip) this.slingBand(x); this.slingFork(x, true);
     for (const b of S.w.bodies) if (b.type === 'robot') { const v = Math.hypot(b.vx, b.vy); if (!b.hit && v > 4) for (let i = 1; i < 5; i++) { x.globalAlpha = .28 - i * .055; x.beginPath(); x.arc(b.x - b.vx * i * .022, b.y - b.vy * i * .022, b.r * (1 - i * .12), 0, TAU); x.fillStyle = b.used && b.kind === 'r' ? '#ffd23f' : '#fff'; x.fill(); } x.globalAlpha = 1; this.slingBot(x, b.kind, b.x, b.y, b.r, b.hit ? b.a : Math.atan2(b.vy, b.vx) * .5); }
+    for (const g of S.glass) { x.save(); x.globalAlpha = Math.min(1, (1 - g.t) * 2); x.translate(g.x, g.y); x.rotate(g.a); x.beginPath(); x.moveTo(-g.r, g.r * .6); x.lineTo(g.r * .2, -g.r); x.lineTo(g.r, g.r * .7); x.closePath(); fin('#c9f4ff', .03); x.restore(); }
     for (const d of S.dust) { x.globalAlpha = .5 * (1 - d.t * 2); x.beginPath(); x.arc(d.x, d.y, .1 + d.t * .4, 0, TAU); x.fillStyle = '#fff'; x.fill(); } x.globalAlpha = 1;
     for (const u of S.up) { const k = u.t / 1.2, r = .42 * (1 + Math.sin(Math.min(1, u.t * 4) * Math.PI) * .6), s = r / 80 * 200; x.save(); x.globalAlpha = Math.min(1, (1 - k) * 3); x.translate(u.x, u.y - k * 2.2); x.rotate(u.a * (1 - k) + k * 5); x.drawImage(sprite('yıldız'), -s / 2, -s / 2, s, s); x.restore(); }
     // Uzun süre dokunmayana hareket gösterilir: el robotu tutar, geri çeker.
     if (S.phase === 'nişan' && !S.grip && !S.aim && S.idle > (S.shots ? 9 : 1.2)) { const k = (t * .45) % 1, e = clamp((k - .15) / .5, 0, 1), g = e * e * (3 - 2 * e); x.globalAlpha = k < .1 ? k * 10 : k > .8 ? (1 - k) * 5 : 1; x.drawImage(sprite('el'), REST.x - 1.5 * g - .5, REST.y + .7 * g - .1, 1.2, 1.2); x.globalAlpha = 1; }
     x.restore(); this.slingHud(x, S, V);
   },
-  slingStar(x, X, Y, r, a, t) {
-    const s = r * .98 / 80 * 200; x.save(); x.translate(X, Y); x.beginPath(); x.arc(0, 0, r, 0, TAU); x.fillStyle = '#8fe4ff66'; x.fill(); x.rotate(a); x.drawImage(sprite('yıldız'), -s / 2, -s / 2, s, s); x.strokeStyle = INK; x.lineWidth = r * .1; for (const k of [-1, 1]) { x.beginPath(); x.arc(k * r * .24, r * .02, r * .12, .2, Math.PI - .2); x.stroke(); } x.beginPath(); x.arc(0, r * .26, r * .06, 0, TAU); x.fillStyle = INK; x.fill(); x.rotate(-a);
+  slingGlass(x, b) {
+    const w = b.hw * 2, h = b.hh * 2; x.save(); x.translate(b.x, b.y); x.rotate(b.a); x.beginPath(); x.roundRect(-b.hw + .02, -b.hh + .02, w - .04, h - .04, .06); x.fillStyle = '#a9ecffa0'; x.fill(); x.strokeStyle = INK; x.lineWidth = .05; x.stroke(); x.save(); x.clip(); x.fillStyle = '#ffffff90'; const k = Math.min(w, h);
+    for (const [u, q] of [[-.35, .16], [.02, .07]]) { x.beginPath(); x.moveTo(k * u + h * .3, -b.hh); x.lineTo(k * (u + q) + h * .3, -b.hh); x.lineTo(k * (u + q) - h * .3, b.hh); x.lineTo(k * u - h * .3, b.hh); x.fill(); } x.restore(); x.beginPath(); x.roundRect(-b.hw + .07, -b.hh + .07, w - .14, h - .14, .04); x.strokeStyle = '#ffffffb0'; x.lineWidth = .035; x.stroke(); x.restore();
+  },
+  slingSpring(x, b) {
+    const k = b.hop < .5 ? Math.exp(-b.hop * 7) * Math.cos(b.hop * 30) * .12 : 0, top = b.y - b.hh + k, w = b.hw; x.save(); x.translate(b.x, 0); for (const [q, c] of [[.1, INK], [.05, '#dfe6f5']]) { x.strokeStyle = c; x.lineWidth = q; for (const u of [-.5, 0, .5]) { x.beginPath(); for (let i = 0; i <= 5; i++) x.lineTo(u * w * 1.3 + (i % 2 ? .12 : -.12), top + .12 + (b.y + b.hh - .06 - top - .12) * i / 5); x.stroke(); } }
+    for (const [y, h, c] of [[b.y + b.hh - .09, .09, '#7a55e0'], [top, .15, '#ff3d8b']]) { x.beginPath(); x.roundRect(-w, y, w * 2, h, .06); x.fillStyle = c; x.fill(); x.strokeStyle = INK; x.lineWidth = .045; x.stroke(); } x.restore();
+  },
+  // near: robot yaklaşınca yıldız gözlerini açar.
+  slingStar(x, X, Y, r, a, t, near) {
+    const s = r * .98 / 80 * 200; x.save(); x.translate(X, Y); x.beginPath(); x.arc(0, 0, r, 0, TAU); x.fillStyle = '#8fe4ff66'; x.fill(); x.rotate(a); x.drawImage(sprite('yıldız'), -s / 2, -s / 2, s, s); x.strokeStyle = INK; x.lineWidth = r * .1; for (const k of [-1, 1]) { x.beginPath(); if (near) { x.arc(k * r * .24, r * .02, r * .13, 0, TAU); x.fillStyle = INK; x.fill(); x.beginPath(); x.arc(k * r * .24 - r * .04, -r * .03, r * .045, 0, TAU); x.fillStyle = '#fff'; x.fill(); } else { x.arc(k * r * .24, r * .02, r * .12, .2, Math.PI - .2); x.stroke(); } } x.beginPath(); x.arc(0, r * (near ? .3 : .26), r * (near ? .1 : .06), 0, TAU); x.fillStyle = INK; x.fill(); x.rotate(-a);
     x.beginPath(); x.arc(0, 0, r, 0, TAU); x.strokeStyle = '#e9fbff'; x.lineWidth = r * .11; x.stroke(); x.beginPath(); x.arc(0, 0, r * .8, -2.6, -1.8); x.strokeStyle = '#fff'; x.lineWidth = r * .14; x.stroke();
-    const z = (t * .5 + X) % 1; x.globalAlpha = Math.sin(z * Math.PI); x.font = `800 ${r * (.5 + z * .3)}px Rubik,system-ui,sans-serif`; x.lineWidth = r * .14; x.strokeStyle = INK; x.strokeText('z', r * (.7 + z * .5), -r * (.8 + z * .7)); x.fillStyle = '#fff'; x.fillText('z', r * (.7 + z * .5), -r * (.8 + z * .7)); x.restore();
+    if (near) { x.restore(); return; } const z = (t * .5 + X) % 1; x.globalAlpha = Math.sin(z * Math.PI); x.font = `800 ${r * (.5 + z * .3)}px Rubik,system-ui,sans-serif`; x.lineWidth = r * .14; x.strokeStyle = INK; x.strokeText('z', r * (.7 + z * .5), -r * (.8 + z * .7)); x.fillStyle = '#fff'; x.fillText('z', r * (.7 + z * .5), -r * (.8 + z * .7)); x.restore();
   },
   // front: yalnız öndeki çatal. Lastik iki çatalın arasında gerilir.
   slingFork(x, front) {
@@ -153,18 +178,18 @@ Object.assign(Game.prototype, {
     const S = this.sling_, { x: X, y: Y } = REST, snap = S.phase === 'nişan' ? 0 : Math.exp(-S.shake * 7) * Math.cos(S.shake * 38), aim = S.phase === 'nişan' && S.queue.length, p = aim ? S.pull : { x: -S.pull.x * .35 * -snap, y: -S.pull.y * .35 * -snap }, l = Math.hypot(p.x, p.y), u = l > .05 ? { x: p.x / l, y: p.y / l } : { x: -1, y: 0 }, cx = X + p.x + u.x * R * .8, cy = Y + p.y + u.y * R * .8, w = .2 - .09 * l / PULL;
     const line = k => { for (const [e, c] of [[.07, INK], [0, k > 0 ? '#c41f3c' : '#ff3d5a']]) { x.strokeStyle = c; x.lineWidth = w + e; x.beginPath(); x.moveTo(X + k * .42, Y - .12); x.lineTo(aim ? cx : X + p.x, aim ? cy : Y + p.y); x.stroke(); } };
     line(1); if (aim) {
-      // Nişan noktaları: kolayda yolun tamamı, ustada yalnız başı görünür.
-      if (l > .4 && p.x < -.12) { const v = speedOf(p), end = this.mode.id === 'kolay' ? 1.5 : .42; for (let q = .06, i = 0; q < end; q += .07, i++) { const a = X + p.x + v.vx * q, b = Y + p.y + v.vy * q + 5 * q * q; if (b > -.05) break; x.beginPath(); x.arc(a, b, .085 * (1 - q / end * .5), 0, TAU); x.fillStyle = i % 2 ? '#fff' : '#ffcb2e'; x.fill(); x.strokeStyle = INK; x.lineWidth = .03; x.stroke(); } }
+      // Nişan noktaları: kolayda yolun tamamı, ortada çoğu, ustada yalnız başı görünür.
+      if (l > .4 && p.x < -.12) { const v = speedOf(p), end = { kolay: 1.5, cam: 1, usta: .42 }[this.mode.id]; for (let q = .06, i = 0; q < end; q += .07, i++) { const a = X + p.x + v.vx * q, b = Y + p.y + v.vy * q + 5 * q * q; if (b > -.05) break; x.beginPath(); x.arc(a, b, .085 * (1 - q / end * .5), 0, TAU); x.fillStyle = i % 2 ? '#fff' : '#ffcb2e'; x.fill(); x.strokeStyle = INK; x.lineWidth = .03; x.stroke(); } }
       const hop = S.t < .25 && !S.grip ? Math.sin(S.t * 4 * Math.PI) * .3 : 0; this.slingBot(x, S.queue[0], X + p.x, Y + p.y - hop, R, l > .3 ? Math.atan2(-p.y, -p.x) * .5 : 0);
       if (l > .2) { x.strokeStyle = INK; x.lineWidth = .17; x.beginPath(); x.arc(X + p.x, Y + p.y, R, Math.atan2(p.y, p.x) - .55, Math.atan2(p.y, p.x) + .55); x.stroke(); x.strokeStyle = '#7a3b1d'; x.lineWidth = .11; x.stroke(); }
     } line(-1);
   },
   slingHud(x, S, V) {
-    const { U, W, H } = this, tall = H > W, y = tall ? U * .37 : H * .065, plan = PLAN[this.mode.id], X = tall ? W * .4 : W * .42, text = (t, a, b, s, c = '#fff') => { x.font = `800 ${s}px Rubik,system-ui,sans-serif`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.lineJoin = 'round'; x.lineWidth = s * .2; x.strokeStyle = INK; x.strokeText(t, a, b); x.fillStyle = c; x.fillText(t, a, b); };
+    const { U, W, H } = this, tall = H > W, y = tall ? Math.max(U * .37, H * .2 + U * .115) : H * .065, plan = PLAN[this.mode.id], X = tall ? W * .4 : W * .42, text = (t, a, b, s, c = '#fff') => { x.font = `800 ${s}px Rubik,system-ui,sans-serif`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.lineJoin = 'round'; x.lineWidth = s * .2; x.strokeStyle = INK; x.strokeText(t, a, b); x.fillStyle = c; x.fillText(t, a, b); };
     x.save(); plan.forEach((_, i) => { x.beginPath(); x.arc(X + (i - (plan.length - 1) / 2) * U * .042, y, U * .014, 0, TAU); x.fillStyle = i < S.at || i === S.at && S.phase === 'bitti' ? '#3ed35c' : i === S.at ? '#ffcb2e' : '#ffffff70'; x.fill(); x.strokeStyle = INK; x.lineWidth = U * .005; x.stroke(); });
     const n = S.w.bodies.filter(b => b.type === 'yıldız').length, sx = X + U * .235, z = U * .085; x.drawImage(sprite('yıldız'), sx - z / 2, y - z / 2, z, z); text(n, sx + U * .062, y + U * .003, U * .05);
     // Yeni güç ilk geldiğinde nasıl kullanılacağı yazar.
-    const kind = S.phase === 'nişan' ? S.queue[0] : S.main && !S.main.hit && !S.main.used ? S.main.kind : 'n', tip = kind !== 'n' && !S.taught[kind] && this.clock - (this.banner?.at ?? -9) > 1.4 ? T.slingTips[(this.touch ? 't' : 'k') + kind] : ''; if (tip) text(tip, W / 2, tall ? H * .3 : H * .17, Math.min(U * .052, W / tip.length * 1.6), '#ffe27a');
+    const kind = S.phase === 'nişan' ? S.queue[0] : S.main && !S.main.hit && !S.main.used ? S.main.kind : 'n', tip = kind !== 'n' && !S.taught[kind] && this.clock - (this.banner?.at ?? -9) > 1.4 ? T.slingTips[(this.touch ? 't' : 'k') + kind] : ''; if (tip) text(tip, W / 2, tall ? Math.max(H * .3, y + U * .1) : H * .17, Math.min(U * .052, W / tip.length * 1.6), '#ffe27a');
     if (S.phase === 'bitti' || S.phase === 'olmadı') { const won = S.phase === 'bitti', k = clamp(S.t * 4, 0, 1), s = U * .34 * k, q = sprite(won ? 'robot-sevinc' : 'robot-uzgun'), c = tall ? H * .36 : H * .36; x.drawImage(q, W / 2 - s / 2, c - s / 2 - (won ? Math.abs(Math.sin(this.clock * 7)) * U * .04 : 0), s, s); if (!won) text(T.slingAgain, W / 2, c + U * .22, U * .06, '#ffe27a'); }
     x.restore();
   },

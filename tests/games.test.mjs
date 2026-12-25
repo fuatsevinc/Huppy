@@ -1079,6 +1079,12 @@ test('robot sapanı: kamerada çimdik tutar, parmaklar açılınca son çekişle
   pull(); const p = { ...S.pull }; pose(c.x - 90, c.y - 60, false); go(4); assert.equal(S.queue.length, n - 1); assert.ok(Math.abs(S.pull.x - p.x) < .15 && Math.abs(S.pull.y - p.y) < .15, 'açılan el nişanı bozdu');
 });
 
+test('robot sapanı: cam çarpınca kırılır ve robot yoluna devam eder, yay zıplatır, önceki atışın izi kalır', () => {
+  const w = build(12), b = launch(w, { x: -1.8, y: .3 }, 'n'); b.y = -.6; b.x = 6.5; b.vx = 10; b.vy = 0; let broken = 0; for (let i = 0; i < 40 && !broken; i++) broken += advance(w, 1 / 120).broken.length; assert.equal(broken, 1); assert.ok(b.vx > 7); assert.equal(b.hit, 0); let woke = 0; for (let i = 0; i < 240; i++) woke += advance(w, 1 / 120).woke.length; assert.equal(woke, 1);
+  const y = build(15), c = launch(y, { x: -1, y: 0 }, 'n'); c.x = 7.7; c.y = -3; c.vx = 0; c.vy = 0; let up = 0; for (let i = 0; i < 160; i++) { advance(y, 1 / 120); up = Math.min(up, c.vy); } assert.ok(up < -4, `${up}`);
+  const s = slingGame(); fling(s, { x: -.55, y: .02 }); s.step(200); assert.equal(s.g.sling_.phase, 'nişan'); assert.ok(s.g.sling_.trail.length > 2);
+});
+
 // --- Müzik çiz ---
 const sheet = (o = {}) => { const g = new Game('sketch', o.W || 1280, o.H || 720, o.sound || null, { touch: o.touch ?? true }), t = new Touch(), step = (n = 1, dt = 1 / 60) => { for (let i = 0; i < n; i++) g.update(dt, t.hands(g, dt)); }; return { g, t, step }; };
 const drawLine = ({ t, step }, pts) => { t.press(1, ...pts[0]); step(2); for (let i = 1; i < pts.length; i++) for (let k = 1; k <= 8; k++) { t.move(1, pts[i - 1][0] + (pts[i][0] - pts[i - 1][0]) * k / 8, pts[i - 1][1] + (pts[i][1] - pts[i - 1][1]) * k / 8); step(); } t.release(1); step(2); };

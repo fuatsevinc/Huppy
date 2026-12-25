@@ -226,7 +226,7 @@ export default {
       molecule: { resim: 'Nhìn hình', formul: 'Đọc công thức', buyuk: 'Phân tử lớn' },
       float: { kolay: 'Đồ vật quen thuộc: từ 4 tuổi', sasirtan: 'Đồ vật bất ngờ', uclu: 'Ba món cùng lúc' },
       train: { renk: 'Màu sắc: từ 4 tuổi', sekil: 'Hình dạng', ikisi: 'Màu và hình', sayi: 'Số: từ 6 tuổi' },
-      sling: { kolay: 'Dễ: từ 5 tuổi', usta: 'Cao thủ: 3 mạng' },
+      sling: { kolay: 'Dễ: từ 5 tuổi', cam: 'Vừa: kính và lò xo', usta: 'Cao thủ: 3 mạng' },
       xray: { serbest: 'Tự do: cả nhà cùng vui', gorev: 'Nhiệm vụ: 90 giây' },
       hours: { tam: 'Giờ đúng: từ 6 tuổi', bucuk: 'Giờ rưỡi và 15 phút', dakika: 'Từng năm phút', sonra: 'Bao lâu sau?' },
       pizza: { kolay: 'Dễ: từ 7 tuổi', denk: 'Phân số bằng nhau', topla: 'Phép cộng', karisik: 'Miếng to nhỏ' },
@@ -499,9 +499,9 @@ export default {
     },
     sling: {
       name: 'Ná bắn robot', how: 'Giữ robot, kéo về sau, mở ngón tay',
-      about: 'Một chiếc ná lớn lơ lửng trước mặt bạn. Dùng ngón tay giữ robot, kéo dây thun về sau rồi thả: robot bay đi, làm đổ những tòa tháp đầy màu sắc và đánh thức các ngôi sao đang ngủ. Robot tím tách làm ba trên không, robot cam đột ngột tăng tốc. Mỗi màn có những tòa tháp khác nhau.',
+      about: 'Một chiếc ná lớn lơ lửng trước mặt bạn. Dùng ngón tay giữ robot, kéo dây thun về sau rồi thả: robot bay đi, làm đổ những tòa tháp đầy màu sắc và đánh thức các ngôi sao đang ngủ. Robot tím tách làm ba trên không, robot cam đột ngột tăng tốc. Mỗi màn có những tòa tháp khác nhau. Ở bản vừa, hộp kính sẽ vỡ còn lò xo làm robot nảy lên.',
       steps: ['Đưa tay đến robot trên ná rồi chụm ngón cái và ngón trỏ, hoặc nắm tay lại.', 'Kéo tay về sau. Các chấm cho biết robot sẽ bay tới đâu.', 'Mở ngón tay để phóng robot. Khi mọi ngôi sao đã thức, bạn sang màn tiếp theo.'],
-      tips: ['Kéo càng xa, robot bay càng xa.', 'Hạ tay xuống để robot bay lên cao.', 'Chụm ngón tay lần nữa khi robot tím hoặc cam đang bay để dùng sức mạnh của nó.', 'Mỗi robot còn lại được 5 điểm.', 'Không có camera thì kéo robot rồi thả. Với bàn phím, ngắm bằng phím mũi tên và bắn bằng Enter.'],
+      tips: ['Kéo càng xa, robot bay càng xa.', 'Hạ tay xuống để robot bay lên cao.', 'Vệt của lần bắn trước vẫn còn trên màn hình. Hãy nhìn nó để ngắm chuẩn hơn.', 'Đánh thức nhiều ngôi sao bằng một lần bắn sẽ được nhiều điểm hơn.', 'Chụm ngón tay lần nữa khi robot tím hoặc cam đang bay để dùng sức mạnh của nó.', 'Mỗi robot còn lại được 5 điểm.', 'Không có camera thì kéo robot rồi thả. Với bàn phím, ngắm bằng phím mũi tên và bắn bằng Enter.'],
     },
     xray: {
       name: 'Kính X-quang', how: 'Chụm ngón tay, kéo mở cửa sổ và xem xương',

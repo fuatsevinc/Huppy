@@ -226,7 +226,7 @@ export default {
       molecule: { resim: 'Schau auf das Bild', formul: 'Lies die Formel', buyuk: 'Große Moleküle' },
       float: { kolay: 'Bekannte Dinge: ab 4 Jahren', sasirtan: 'Überraschende Dinge', uclu: 'Drei auf einmal' },
       train: { renk: 'Farben: ab 4 Jahren', sekil: 'Formen', ikisi: 'Farbe und Form', sayi: 'Zahlen: ab 6 Jahren' },
-      sling: { kolay: 'Leicht: ab 5 Jahren', usta: 'Meister: 3 Leben' },
+      sling: { kolay: 'Leicht: ab 5 Jahren', cam: 'Mittel: Glas und Federn', usta: 'Meister: 3 Leben' },
       xray: { serbest: 'Frei: Spaß für alle', gorev: 'Mit Aufgaben: 90 Sekunden' },
       hours: { tam: 'Volle Stunden: ab 6', bucuk: 'Halb und Viertel', dakika: 'Fünf Minuten', sonra: 'Wie viel später?' },
       pizza: { kolay: 'Leicht: ab 7 Jahren', denk: 'Gleiche Brüche', topla: 'Addieren', karisik: 'Gemischte Stücke' },
@@ -499,9 +499,9 @@ export default {
     },
     sling: {
       name: 'Roboter-Schleuder', how: 'Roboter festhalten, zurückziehen, Finger öffnen',
-      about: 'Vor dir schwebt eine große Schleuder. Halte den Roboter mit den Fingern fest, zieh das Gummi zurück und lass los: Der Roboter fliegt, wirft die bunten Türme um und weckt die schlafenden Sterne. Der lila Roboter teilt sich in der Luft in drei, der orange wird plötzlich schneller. In jedem Level stehen die Türme anders.',
+      about: 'Vor dir schwebt eine große Schleuder. Halte den Roboter mit den Fingern fest, zieh das Gummi zurück und lass los: Der Roboter fliegt, wirft die bunten Türme um und weckt die schlafenden Sterne. Der lila Roboter teilt sich in der Luft in drei, der orange wird plötzlich schneller. In jedem Level stehen die Türme anders. In der mittleren Version zerspringen Glaskisten und Federn lassen den Roboter hüpfen.',
       steps: ['Führe deine Hand zum Roboter in der Schleuder und drücke Daumen und Zeigefinger zusammen oder mach eine Faust.', 'Zieh die Hand zurück. Die Punkte zeigen, wohin der Roboter fliegt.', 'Öffne die Finger, dann fliegt der Roboter los. Sind alle Sterne wach, kommt das nächste Level.'],
-      tips: ['Je weiter du ziehst, desto weiter fliegt der Roboter.', 'Wenn du die Hand senkst, fliegt der Roboter nach oben.', 'Drücke die Finger noch mal zusammen, während der lila oder orange Roboter fliegt. Dann wirkt seine Kraft.', 'Jeder übrige Roboter bringt 5 Punkte.', 'Ohne Kamera ziehst du den Roboter und lässt los. Mit der Tastatur zielst du mit den Pfeilen und schießt mit Enter.'],
+      tips: ['Je weiter du ziehst, desto weiter fliegt der Roboter.', 'Wenn du die Hand senkst, fliegt der Roboter nach oben.', 'Die Spur deines letzten Schusses bleibt zu sehen. Ziele danach genauer.', 'Weckst du mehrere Sterne mit einem Schuss, gibt es mehr Punkte.', 'Drücke die Finger noch mal zusammen, während der lila oder orange Roboter fliegt. Dann wirkt seine Kraft.', 'Jeder übrige Roboter bringt 5 Punkte.', 'Ohne Kamera ziehst du den Roboter und lässt los. Mit der Tastatur zielst du mit den Pfeilen und schießt mit Enter.'],
     },
     xray: {
       name: 'Röntgenlupe', how: 'Finger zusammen, aufziehen und Knochen sehen',

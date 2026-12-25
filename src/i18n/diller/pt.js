@@ -226,7 +226,7 @@ export default {
       molecule: { resim: 'Olhe o desenho', formul: 'Leia a fórmula', buyuk: 'Moléculas grandes' },
       float: { kolay: 'Coisas conhecidas: a partir de 4', sasirtan: 'Coisas surpreendentes', uclu: 'Três de uma vez' },
       train: { renk: 'Cores: a partir de 4', sekil: 'Formas', ikisi: 'Cor e forma', sayi: 'Números: a partir de 6' },
-      sling: { kolay: 'Fácil: a partir de 5', usta: 'Mestre: 3 vidas' },
+      sling: { kolay: 'Fácil: a partir de 5', cam: 'Médio: vidro e molas', usta: 'Mestre: 3 vidas' },
       xray: { serbest: 'Livre: diversão para todos', gorev: 'Com missões: 90 segundos' },
       hours: { tam: 'Horas cheias: a partir de 6', bucuk: 'Meia e quartos', dakika: 'Cinco minutos', sonra: 'Quanto depois?' },
       pizza: { kolay: 'Fácil: a partir de 7', denk: 'Frações iguais', topla: 'Somar', karisik: 'Fatias misturadas' },
@@ -499,9 +499,9 @@ export default {
     },
     sling: {
       name: 'Estilingue de robôs', how: 'Segure o robô, puxe para trás e abra os dedos',
-      about: 'Um grande estilingue flutua na sua frente. Segure o robô com os dedos, puxe o elástico e solte: o robô sai voando, derruba as torres coloridas e acorda as estrelas que dormem. O robô roxo se divide em três no ar e o laranja acelera de repente. Em cada fase as torres são diferentes.',
+      about: 'Um grande estilingue flutua na sua frente. Segure o robô com os dedos, puxe o elástico e solte: o robô sai voando, derruba as torres coloridas e acorda as estrelas que dormem. O robô roxo se divide em três no ar e o laranja acelera de repente. Em cada fase as torres são diferentes. Na versão média, as caixas de vidro quebram e as molas fazem o robô pular.',
       steps: ['Leve a mão até o robô no estilingue e junte o polegar e o indicador, ou feche a mão.', 'Puxe a mão para trás. Os pontos mostram para onde o robô vai voar.', 'Abra os dedos para lançar o robô. Quando todas as estrelas acordam, você passa para a próxima fase.'],
-      tips: ['Quanto mais você puxa, mais longe o robô vai.', 'Abaixe a mão para o robô voar para cima.', 'Junte os dedos de novo enquanto o robô roxo ou laranja voa para usar o poder dele.', 'Cada robô que sobrar vale 5 pontos.', 'Sem câmera, arraste o robô e solte. No teclado, mire com as setas e lance com Enter.'],
+      tips: ['Quanto mais você puxa, mais longe o robô vai.', 'Abaixe a mão para o robô voar para cima.', 'O rastro do último tiro fica na tela. Use-o para mirar melhor.', 'Se acordar várias estrelas com um só tiro, você ganha mais pontos.', 'Junte os dedos de novo enquanto o robô roxo ou laranja voa para usar o poder dele.', 'Cada robô que sobrar vale 5 pontos.', 'Sem câmera, arraste o robô e solte. No teclado, mire com as setas e lance com Enter.'],
     },
     xray: {
       name: 'Lente de raio X', how: 'Junte os dedos, abra uma janela e veja os ossos',
