@@ -2701,3 +2701,11 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Testler:** 706 kural testi, derleme, tarayıcı ve video testi geçti. Gerçek telefon ve kamerada denenmedi, bilgileri öğretmen okumadı.
 - **ChatGPT'den istenen:** Asıl kapak ve simge.
 - **Rapor:** Elini kaldırıp indirerek suyu buz, sıvı ya da gaz yapan yeni oyun denemeye hazır.
+
+### 2026-12-25 | Claude (tanıtım videosu konuşması) | HUP-214 | Üç video hazır, Fuat'ın görüşü bekleniyor | Adsız tanıtım videoları
+
+- **Fuat'ın isteği:** "Benim adım hiç geçmesin ve birkaç farklı video hazırla amaç platformu tanıtmak ilkelerimizden bahsedelim"
+- **Yapılan:** Maskotun kendi sesiyle anlattığı üç Türkçe video: genel tanıtım (60 saniye), yayın ilkelerimiz (47,5 saniye), ailece oyun (36 saniye, dikey). Hiçbirinde kişi adı yok, üçünde de ilkeler geçiyor.
+- **Dosya:** Depoda kod değişmedi, videolar depoya konmadı ve hiçbir yerde yayınlanmadı. Paylaşım Fuat'ın ayrı onayını bekler.
+- **Denenen:** Kareler gözle, konuşma yazıya çeviren programla kontrol edildi. Ses tonunu bir insan dinlemedi.
+- **Rapor:** Huppio'yu, sözlerimizi ve ailece oyunu anlatan üç kısa video hazır, izlemeni bekliyor.
