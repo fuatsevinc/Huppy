@@ -64,6 +64,7 @@ import '../engine/orbit.js';
 import '../engine/bridge.js';
 import '../engine/magnet.js';
 import '../engine/periodic.js';
+import '../engine/equation.js';
 import '../engine/brick.js';
 import '../engine/sling.js';
 import '../engine/sketch.js';
@@ -114,6 +115,7 @@ const CONTENT = {
   row: { slug: 'uclu-sira', category: 'zihin', color: '#c2410c' },
   hockey: { slug: 'hava-hokeyi', category: 'hizli', color: '#0b5fa5' },
   color: { slug: 'boyama-kitabi', category: 'zihin', color: '#b4236f' },
+  equation: { slug: 'denklemi-dengele', category: 'zihin', color: '#d0483f' },
   periodic: { slug: 'element-avi', category: 'zihin', color: '#1f8f9c' },
   magnet: { slug: 'miknatis-labirenti', category: 'zihin', color: '#5b3fc4' },
   bridge: { slug: 'kopru-muhendisi', category: 'zihin', color: '#2f8fd0' },

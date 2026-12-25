@@ -66,6 +66,7 @@ import './orbit.js';
 import './bridge.js';
 import './magnet.js';
 import './periodic.js';
+import './equation.js';
 import './brick.js';
 import './sling.js';
 import './sketch.js';

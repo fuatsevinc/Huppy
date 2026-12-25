@@ -176,6 +176,8 @@ export const PROPS = {
   hazine: [() => at(G(at(G(SEA_ART['s-sandık']()), -4, 14, 0, 0, 0, 0, .92), at(G(ANIMALS.balık()), 40, 52, 60, 0, 0, -.12, .42)), 0, 0)],
   // Ördek ve arkasındaki gölgesi.
   gölge: [() => G(at(G(PROPS.ördek[0]()), -16, 16, 40, 0, 0, 0, .8), at(dark(G(PROPS.ördek[0]())), 14, -14, -60, 0, 0, 0, .84))],
+  // Eşit kollu terazi: bir yanda su molekülü, öbür yanda atomları.
+  denklem: [() => { const red = '#ff4a55', white = '#f4f6ff', gold = mat('#ffc83d', { metalness: .5, roughness: .3 }), pan = X => G(at(box(74, 9, 40, 4, gold), X, 26, 0)); return G(at(box(12, 96, 12, 5, gold), 0, 34, -8), at(box(84, 13, 40, 6, mat('#7a4dff')), 0, 84, -4), at(box(150, 10, 12, 5, gold), 0, -16, -8), at(box(5, 40, 5, 2, gold), -52, 4, -8), at(box(5, 40, 5, 2, gold), 52, 4, -8), pan(-52), pan(52), at(ball(17, mat(red)), -52, 2, 6), at(ball(11, mat(white)), -70, 12, 12), at(ball(11, mat(white)), -34, 12, 12), at(ball(17, mat(red)), 40, 5, 6), at(ball(11, mat(white)), 66, 11, 10), at(ball(11, mat(white)), 60, -9, 6), at(ball(14, mat('#ffc83d')), 0, -26, -4)); }],
   // Element kutuları: üç renkli küp, üstlerinde simgeleri.
   element: [() => { const tile = (s, n, c, X, Y, a) => at(G(at(box(74, 74, 30, 12, mat(c, { roughness: .3, clearcoat: 1 })), 0, 0, 0), at(text(s, 50, 0, '#1c1430', c), 0, 6, 26), at(text(n, 17, 0, '#1c1430', c), 0, -24, 26)), X, Y, 0, .12, -.25, a); return G(tile('He', '2', '#d3b0ff', -36, 38, -.1), tile('C', '6', '#ffe873', 42, 34, .1), tile('O', '8', '#8fdcc0', 2, -42, .03)); }],
   // Eğik nal mıknatıs ve ona doğru yuvarlanan çelik top.

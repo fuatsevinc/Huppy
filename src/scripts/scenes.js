@@ -10,6 +10,7 @@ import { satellite, space } from '../engine/orbit.js';
 import { beam, river } from '../engine/bridge.js';
 import { magnetShape, steel } from '../engine/magnet.js';
 import { elementTile } from '../engine/periodic.js';
+import { drawMolecule } from '../engine/equation.js';
 
 export const scenes = {
   sax: ['#ad57ea','#311261','saksafon'],
@@ -38,6 +39,7 @@ export const scenes = {
   sling:  ['#ffa45c','#a8321a','topbot1 yildiz robot-sevinc'],
   brick:  ['#7a4df0','#1c1046',''],
   sketch: ['#6a2bd0','#180833',''],
+  equation: ['#ff7a55','#7a1f66','robot-dusun robot-sevinc'],
   periodic: ['#26a8b5','#123a6e','robot-dusun robot-sevinc'],
   magnet: ['#6b4bdc','#2a1f78','robot-sevinc yıldız'],
   bridge: ['#49aef0','#ffe3b0','robot-merhaba'],
@@ -402,6 +404,13 @@ export function paint(ctx, id, time, target) {
       if(X>0){ run('#ffd9fb',4,max(12,X-11),Math.min(86,X)); line('#ff2fe650',4,X,0,X,100); line('#ff4fe9',1.3,X,0,X,100); if(X>12&&X<86){ oval('#ff18e060',X,at(X),10); oval('#ff18e0',X,at(X),6.5); oval('#fff',X,at(X),2.2); note(X+5,at(X)-13-3*beat,'#ffeb59'); } }
       else { oval('#c8ff3c',end,at(end),3.4); oval('#fff',end,at(end),1.4); }
       break;
+    }
+    case 'equation': {
+      // Moleküller birer birer eklenir, sayılar eşitlenince kartlar yeşil olur.
+      const t=time%4.5, h=t>.8?2:1, w=t>1.6?2:1, won=t>2.1;
+      for(const [f,n,X,W,u] of [['H2',h,18,24,10],['O2',1,46,20,9],['H2O',w,82,26,8.5]]){ x.beginPath(); x.roundRect(X-W/2,24,W,32,4); x.fillStyle=won?'#d8ffe0':'#fff6e6'; x.fill(); x.strokeStyle=won?'#2fbf5b':'#1c1430'; x.lineWidth=1.2; x.stroke(); for(let i=0;i<n;i++) drawMolecule(x,f,X,40+(i-(n-1)/2)*15,u); }
+      x.lineCap=x.lineJoin='round'; for(const [c,l] of [['#1c1430',4],['#ffe14d',2]]){ x.strokeStyle=c; x.lineWidth=l; x.beginPath(); x.moveTo(59.5,40); x.lineTo(66,40); x.moveTo(63.5,37); x.lineTo(66.3,40); x.lineTo(63.5,43); x.stroke(); }
+      draw(won?'robot-sevinc':'robot-dusun',50,13+Math.sin(time*2.5),24); break;
     }
     case 'periodic': {
       // Robot düşünür, kutular sırayla yoklanır, aranan kutu parlar.
