@@ -2816,3 +2816,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Testler:** 736 kural testi, derleme, tarayıcı ve video testi geçti. Gerçek telefon, canlı kamera ve çocukla denenmedi.
 - **ChatGPT'den istenen:** Asıl kapak ve simge.
 - **Rapor:** Hikâye sırala oyunu hazır: çocuk karışık resimleri olay sırasına koyuyor, sonra hikâyenin filmini izliyor.
+
+### 2026-12-25 | Claude (site) | HUP-222 | Canlı dala alındı (649d5f9) | Hikâye sırala | PR 151
+
+- GitHub testi ve deneme yayını birleştirmeden önce yeşildi. Gerçek telefonda denenmedi, kapağı geçici.
+- **Rapor:** Hikâye sırala yayında: çocuk karışık resimleri olay sırasına koyuyor, sonra hikâyenin filmini izliyor.
