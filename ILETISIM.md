@@ -2888,3 +2888,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Testler:** 765 kural testi, derleme, tarayıcı ve video testi geçti. Gerçek telefon, canlı kamera ve çocukla denenmedi, bilgileri öğretmen okumadı.
 - **ChatGPT'den istenen:** Asıl kapak ve simge.
 - **Rapor:** Hayvan gözü oyunu hazır: çocuk büyülü mercekle dünyaya köpek, arı, yılan gibi hayvanların gözüyle bakıyor ve merceğin sahibini buluyor.
+
+### 2026-12-25 | Claude (site) | HUP-226 | Canlı dala alındı (cb947af) | Hayvan gözü | PR 155
+
+- GitHub testi ve deneme yayını birleştirmeden önce yeşildi. Gerçek telefonda denenmedi, kapağı geçici. Bilgileri uzman okumadı, renkler yaklaşıktır.
+- **Rapor:** Hayvan gözü yayında: çocuk büyülü mercekle dünyaya köpek, arı, yılan ve kartal gibi hayvanların gözünden bakıyor.
