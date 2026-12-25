@@ -3,6 +3,8 @@ import { sprite } from '../engine/games.js';
 import { drawBones } from '../engine/lens.js';
 import { drawPerson, drawSkull, faceAt, readFace } from '../engine/face.js';
 import { handAt } from '../engine/hand.js';
+import { bodyAt } from '../engine/body.js';
+import { drawKukla, drawLines } from '../engine/kukla.js';
 import { croc } from '../engine/angle.js';
 import { cart } from '../engine/graph.js';
 import { seesaw } from '../engine/lever.js';
@@ -19,11 +21,11 @@ export const scenes = {
   guitar: ['#ed5ca6','#571345','gitar'],
   violin: ['#476dff','#21094e','keman'],
   beat: ['#8244ee','#19063d','nota'],
-  kick:   ['#1ea7ff','#132e9b','futbol'],
-  keeper: ['#39d8fa','#224dcb','futbol eldiven'],
-  dodge:  ['#ac66ff','#4223a0','engel'],
-  fight:  ['#ff9550','#aa1651','boks hedef0 hedef1'],
-  pose:   ['#55cfff','#4f38b8','yildiz'],
+  kick:   ['#1ea7ff','#132e9b','futbol maskot-cocuk'],
+  keeper: ['#39d8fa','#224dcb','futbol maskot-cocuk'],
+  dodge:  ['#ac66ff','#4223a0','engel maskot-cocuk'],
+  fight:  ['#ff9550','#aa1651','hedef0 hedef1 maskot-cocuk'],
+  pose:   ['#55cfff','#4f38b8','yildiz maskot-cocuk'],
   pop:    ['#8953ed','#311965','balon0 balon1 balon3 el'],
   aim:    ['#27b8e8','#0c4a8f','balon0 balon1 balon4'],
   catch:  ['#28e5bf','#006378','elma portakal erik el'],
@@ -105,7 +107,7 @@ export const scenes = {
   free:   ['#704ced','#241154','']
 };
 const tau = Math.PI * 2;
-const {sin, cos, max, abs} = Math;
+const {sin, cos, max, min, abs} = Math;
 const jump = t => 4*t*(1-t);
 
 export function paint(ctx, id, time, target) {
@@ -137,36 +139,11 @@ export function paint(ctx, id, time, target) {
   const note = (u,v,c) => {
     oval(c,u,v,3.8,2.7); line(c,2,u+3,v,u+3,v-11,u+8,v-10);
   };
-  // Eklemler ayrı hareket eder. Ayak yere basarken diz bükülür.
-  function kid(u,v,kick,reach,arms) {
-    x.save(); x.translate(u,v);
-    const navy='#26194f';
-    const finish=(u,v,r,color,lo,hi)=>{
-      const g=x.createRadialGradient(u-r*.35,v-r*.36,0,u,v,r);
-      g.addColorStop(0,hi); g.addColorStop(.58,color); g.addColorStop(1,lo);
-      return g;
-    };
-    const skin='#ffac70';
-    for(const d of [-1,1]) {
-      const k=d>0?kick:0, foot=10*d+18*k;
-      line(navy,6,4*d,0,8*d+5*k,10-8*k,foot,19-14*k);
-      line('white',5,foot,20-14*k,foot+4*d,20-14*k);
-      const hand=19*d+reach*4, h=-14+arms*d-5*reach;
-      line(skin,5,6*d,-12,13*d,-11+arms*d*.6,hand,h);
-      oval(skin,hand,h,3.4);
-    }
-    box(navy,-8,-4,16,8,3);
-    box(finish(0,-10,11,'#ff9123','#cc430b','#ffca68'),-9,-19,18,18,5);
-    line('white',1.8,-3,-17,0,-15,3,-17);
-    line('#ffce4d',2,-5,-16,-5,-9);
-    oval('#3b2140',0,-28,11,11);
-    oval(finish(0,-26,10,skin,'#d96f41','#ffdaab'),0,-26,10,9);
-    for(const d of [-1,1]) oval('#f98460',d*6,-24,1.8,1);
-    for(const d of [-1,1]) oval(navy,d*4,-26,1.3,1.8);
-    for(const [i,j] of [[-6,-34],[0,-36],[6,-35]]) oval(finish(i,j,5,'#48273a','#271328','#905442'),i,j,5,4);
-    line(navy,1,-2,-22,0,-21,2,-22);
-    x.restore();
-  }
+  // Maskot, oyundaki gibi eklemlerinden hareket eder; takip çizgileri üstünde görünür. u, v: kalçanın yeri, S: boyu.
+  const bot = (u,v,S,q,look={},fix) => {
+    const p=bodyAt(q,u,v,S); fix?.(p);
+    drawKukla(x,p,S,look); drawLines(x,p,S,look);
+  };
   x.lineCap=x.lineJoin='round';
   const [light,dark]=scenes[id];
   const bg=x.createRadialGradient(44,34,3,50,45,79);
@@ -229,8 +206,8 @@ export function paint(ctx, id, time, target) {
       break;
     }
     case 'kick': {
-      oval('#13326d55',36,81,23,3);
-      kid(32,59,max(0,beat),0,3*swing);
+      oval('#13326d55',36,84,21,3);
+      bot(33,46,64,{ar:40,fr:60,al:40,fl:60,tr:58*max(0,beat),sr:8-20*max(0,beat)},{face:lift<.3?'sevinc':'bak'});
       draw('futbol',62+9*sin(a/2),52-33*lift,31,phase*tau);
       spark(62,63,10*max(0,1-lift*5));
       break;
@@ -239,11 +216,14 @@ export function paint(ctx, id, time, target) {
       for(let j=10;j<95;j+=8) line('#ffffff55',.7,j,16,j,68);
       for(let j=17;j<69;j+=8) line('#ffffff55',.7,9,j,91,j);
       line('white',3,8,68,8,15,92,15,92,68);
-      const u=target?aim:50+23*sin(phase*Math.PI),v=23+27*lift;
-      draw('eldiven',u-15,58+4*beat,36,-.45);
-      draw('eldiven',u+15,58+4*beat,36,.45);
-      draw('futbol',u,v,17+18*lift,phase*5);
-      spark(u,50,18*max(0,1-abs(t-.5)*12));
+      const u=target?aim:50+37*sin(phase*Math.PI),v=9+25*lift;
+      // Kaleci topun geldiği yana uzanır.
+      const r=max(-1,min(1,(u-50)/37)), cx=50+11*r, up=max(0,sin(t*Math.PI)), arm=d=>{
+        const g=Math.atan2((u-cx)*d-7,v-33.5)*180/Math.PI, k=d*r>0?up:0, h=35+15*up; return h+(g-h)*k;
+      };
+      bot(cx,54,62,{ar:arm(1),fr:arm(1),al:arm(-1),fl:arm(-1),tr:8,tl:8},{hands:'eldiven',tilt:.12*r,face:abs(t-.5)<.15?'sevinc':'bak'});
+      draw('futbol',u,v,9+12*lift,phase*5);
+      spark(u,v,18*max(0,1-abs(t-.5)*12));
       break;
     }
     case 'dodge': {
@@ -251,24 +231,25 @@ export function paint(ctx, id, time, target) {
       const low=Math.floor(phase)%2===0;
       const move=max(0,1-abs(t-.5)*3);
       oval('#27115255',49,79,16,3);
-      x.save(); x.translate(48,79); x.scale(1,low?1:1-.48*move);
-      kid(0,-22-(low?19*move:0),0,move,5*move); x.restore();
+      // Alçak engelde zıplar, yüksek engelde dizlerini kırıp eğilir.
+      const d=low?0:move, z=low?16*move:0, h=60*(.27*cos(.95*d)+.28*cos(.95*d));
+      bot(48,79-h-z,60,low?{ar:20+85*move,fr:20+105*move,al:20+85*move,fl:20+105*move,tr:14*move,sr:-8*move,tl:14*move,sl:-8*move}:{ar:20,fr:16,al:20,fl:16,tr:4+50*d,sr:2-50*d,tl:4+50*d,sl:2-50*d});
       draw('engel',123-146*t,low?71:30,34);
       break;
     }
     case 'fight': {
       const punch=max(0,beat)**4;
-      draw('hedef1',79,23+3*swing,28,.2+swing*.1);
-      draw('hedef0',64+8*punch,48,57+6*punch);
-      spark(52,49,21*punch);
-      draw('boks',24+20*punch,62-12*punch+3*swing,52,1+.12*swing);
+      draw('hedef1',84,76+3*swing,24,.2+swing*.1);
+      draw('hedef0',72+4*punch,35,38+6*punch);
+      spark(57,35,18*punch);
+      bot(27,56,66,{ar:55+38*punch,fr:110-18*punch,al:35,fl:120,tr:10,tl:14},{hands:'yumruk',face:punch>.4?'sevinc':'bak'});
       break;
     }
     case 'pose':
       line('#b3ffff',2,10,28,10,12,26,12);
       line('#b3ffff',2,74,12,90,12,90,28);
-      kid(50+6*swing,58,0,1,16*swing);
-      draw('yildiz',50+34*swing,12+2*beat,16,swing);
+      bot(50,49,66,{ar:90+55*swing,fr:90+80*swing,al:90+55*swing,fl:90+80*swing,tr:14+10*swing,sr:14+10*swing,tl:14+10*swing,sl:14+10*swing},{face:swing>.4?'sevinc':'bak'});
+      draw('yildiz',20,82+2*beat,13,swing); draw('yildiz',82,82-2*beat,13,-swing);
       break;
     case 'pop':
       for(let j=0;j<3;j++) draw(['balon0','balon1','balon3'][j],22+28*j,80-65*((t+j/3)%1),34);

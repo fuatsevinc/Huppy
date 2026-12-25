@@ -2704,3 +2704,13 @@ test('katı, sıvı, gaz: klavye ısıyı değiştirir, her ekrana sığar, on d
   for (const [W, H] of [[1280, 720], [1280, 640], [1280, 590], [960, 720], [640, 1280], [720, 1280], [640, 960], [720, 960]]) { const { g } = boiler('orta', W, H), { jar: j, bar: b, card: c, flame: f, text } = g.matterPlace(), m = `${W}x${H}`; assert.ok(j.w > g.U * .3, `${m} kap ${j.w / g.U}`); assert.ok(b.h > g.U * .28, `${m} çubuk ${b.h / g.U}`); assert.ok(f.y + f.z * .3 < H * .9, `${m} ocak`); assert.ok(b.x - b.w * 1.1 > j.x + j.w * 1.04 && b.x + b.w * 1.2 < W, `${m} çubuk yeri`); assert.ok(text.y + text.z * .5 < Math.min(c.y, j.y), `${m} yazı`); assert.ok(W > H ? c.x + c.w < j.x - j.w * .04 : c.y + c.h < j.y - j.w * .04, `${m} kart`); assert.equal(g.turned(H, W).matter_, g.matter_); }
   const find = o => o?.matterWords ? o : o && typeof o === 'object' ? Object.values(o).map(find).find(Boolean) : null; for (const l of ['tr', 'de', 'en', 'fr', 'es', 'it', 'nl', 'pt', 'vi', 'ja']) { const t = find({ ...(await import(`../src/i18n/diller/${l}.js`)) }); assert.deepEqual([t.matterWords, t.matterThings, t.matterGoals, t.matterStates, t.matterFacts, t.matterPoints].map(a => a.length), [5, MATTER_THINGS.length, 5, 3, 5, 2], l); }
 });
+
+test('maskot kartlarda ve başlama ekranında: gereken parçalar iner, düz figür kalmaz', async () => {
+  const { paint, scenes } = await import('../src/scripts/scenes.js'), { KUKLA } = await import('../src/engine/kukla.js');
+  for (const id of ['kick', 'keeper', 'dodge', 'fight', 'pose']) {
+    assert.ok(scenes[id][2].split(' ').includes(KUKLA.cocuk), id); let bad = 0;
+    const ok = v => typeof v !== 'number' || Number.isFinite(v), x = new Proxy({}, { get: (_, k) => (...a) => { if (!a.every(ok)) bad++; return { addColorStop() {} }; }, set: () => true });
+    globalThis.document ||= { createElement: () => ({ getContext: () => x }) };
+    for (let t = 0; t < 7; t += .13) for (const target of [null, { x: 5, y: 50 }, { x: 95, y: 50 }]) paint(x, id, t, target); assert.equal(bad, 0, id);
+  }
+});

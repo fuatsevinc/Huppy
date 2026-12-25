@@ -35,9 +35,15 @@ export function drawLines(x, p, S, { who = 'cocuk', hands = 'el', good = null } 
   dots([sh, hip, ...[11, 12, 13, 14, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32].map(i => p[i])], w * 1.45);
   for (const [s, o] of [[1, 0], [-1, 1]]) {
     const a = p[15 + o], r = turn(a, p[19 + o]), c = Math.cos(r), n = Math.sin(r), h = (pts[hands] || pts.el).map(([X, Y]) => ({ x: a.x + (X * s * c - Y * n) * u, y: a.y + (X * s * n + Y * c) * u }));
-    x.strokeStyle = '#2be04a'; x.lineWidth = w * .5; path(HAND.map(l => l.map(i => h[i]))); dots(h, w * .62); dots([a], w * 1.45);
+    handLines(x, h, w * .5); dots([a], w * 1.45);
   }
   x.restore();
+}
+
+// Elin 21 noktası: el takibinin gösterdiği çizgi ve noktalar.
+export function handLines(x, l, w) {
+  x.lineCap = x.lineJoin = 'round'; x.strokeStyle = '#2be04a'; x.lineWidth = w; x.beginPath(); for (const c of HAND) c.forEach((i, k) => k ? x.lineTo(l[i].x, l[i].y) : x.moveTo(l[i].x, l[i].y)); x.stroke();
+  x.fillStyle = '#ff2d46'; for (const q of l) { x.beginPath(); x.arc(q.x, q.y, w * 1.24, 0, 2 * Math.PI); x.fill(); }
 }
 
 // Oyuncunun yüzü oyunu izler: puan alınca sevinir, can gidince şaşırır, arada göz kırpar. Kafa, gittiği yöne biraz yatar.
