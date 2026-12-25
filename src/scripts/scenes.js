@@ -21,6 +21,8 @@ import { drawTale } from '../engine/tales.js';
 import { BUGS, drawBug } from '../engine/typo.js';
 import { drawHub, drawModule } from '../engine/station.js';
 import { drawGate, drawThing } from '../engine/ages.js';
+import { drawEye, drawWorld, sceneFor } from '../engine/eyes.js';
+const eyeScenes = {};
 
 export const scenes = {
   sax: ['#ad57ea','#311261','saksafon'],
@@ -49,6 +51,7 @@ export const scenes = {
   sling:  ['#ffa45c','#a8321a','topbot1 yildiz robot-sevinc'],
   brick:  ['#7a4df0','#1c1046',''],
   sketch: ['#6a2bd0','#180833',''],
+  eyes: ['#8fd8ff','#6cc24a','h-kopek h-yilan h-salyangoz'],
   timetrip: ['#59bdf0','#e8a94f','zaman'],
   station: ['#2b2f86','#120c3c','robot-merhaba'],
   typo: ['#35bfa4','#1f5c96','buyutec'],
@@ -401,6 +404,12 @@ export function paint(ctx, id, time, target) {
       if(X>0){ run('#ffd9fb',4,max(12,X-11),Math.min(86,X)); line('#ff2fe650',4,X,0,X,100); line('#ff4fe9',1.3,X,0,X,100); if(X>12&&X<86){ oval('#ff18e060',X,at(X),10); oval('#ff18e0',X,at(X),6.5); oval('#fff',X,at(X),2.2); note(X+5,at(X)-13-3*beat,'#ffeb59'); } }
       else { oval('#c8ff3c',end,at(end),3.4); oval('#fff',end,at(end),1.4); }
       break;
+    }
+    case 'eyes': {
+      // Mercek çayırda gezer; sahibi değiştikçe görüntü de değişir.
+      const who=[0,2,6][Math.floor(time/3.6)%3], S=(eyeScenes[who] ||= sceneFor(who)), K=.72, ox=-7, X=50+sin(time*.9)*24, Y=38+sin(time*1.4)*9, R=19; x.save(); x.translate(ox,-12); x.scale(K,K); drawWorld(x,S,time); x.restore();
+      x.save(); x.beginPath(); x.arc(X,Y,R,0,tau); x.clip(); x.translate(ox,-12); x.scale(K,K); drawEye(x,S,who,(X-ox)/K,(Y+12)/K,time); x.restore();
+      for(const [f,w] of [['#1c1430',3.6],['#ffcb2e',2.2]]){ x.beginPath(); x.arc(X,Y,R,0,tau); x.strokeStyle=f; x.lineWidth=w; x.stroke(); } draw(['h-kopek','','h-yilan','','','','h-salyangoz'][who],82,16,25); break;
     }
     case 'timetrip': {
       // Yanlış çağdaki eşya zaman kapısına çekilir.

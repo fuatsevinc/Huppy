@@ -176,6 +176,8 @@ export const PROPS = {
   hazine: [() => at(G(at(G(SEA_ART['s-sandık']()), -4, 14, 0, 0, 0, 0, .92), at(G(ANIMALS.balık()), 40, 52, 60, 0, 0, -.12, .42)), 0, 0)],
   // Ördek ve arkasındaki gölgesi.
   gölge: [() => G(at(G(PROPS.ördek[0]()), -16, 16, 40, 0, 0, 0, .8), at(dark(G(PROPS.ördek[0]())), 14, -14, -60, 0, 0, 0, .84))],
+  // Hayvan gözü: içinden kocaman bir göz bakan mercek.
+  goz: [() => { const gold = mat('#ffcb2e', { roughness: .25, clearcoat: .9 }), iris = mat('#19b39a', { roughness: .2, clearcoat: 1 }); return at(G(bar(V(32, 32, 0), V(66, 66, 0), 11, mat('#8a4dff', { roughness: .35 })), at(new THREE.Mesh(new THREE.TorusGeometry(47, 8.5, 32, 96), gold), 0, 0, 0), at(ball(1, mat('#ffffff', { roughness: .15, clearcoat: 1 }), 96), 0, 0, 0, 0, 0, 0, [44, 44, 16]), at(ball(1, iris, 64), -2, 0, 10, 0, 0, 0, [26, 26, 10]), at(ball(1, mat('#120a1e', { roughness: .1, clearcoat: 1 }), 64), -3, 0, 16, 0, 0, 0, [12, 19, 6]), at(ball(5.5, mat('#ffffff')), -13, -11, 21)), -10, -10, 0); }],
   // Zaman yolcusu: kum saati.
   zaman: [() => { const wood = mat('#8a4dff', { roughness: .35 }), gold = mat('#ffcb2e'), glass = mat('#c9f3ff', { roughness: .1, transparent: true, opacity: .55 }), sand = mat('#ff9d3d'), bulb = Y => { const o = ball(25, glass); o.scale.set(1, .95, 1); return at(o, 0, Y, 0); }; return G(at(box(72, 11, 60, 5, wood), 0, -48, 0), at(box(72, 11, 60, 5, wood), 0, 48, 0), ...[-1, 1].map(m => bar(V(m * 30, -42, 0), V(m * 30, 42, 0), 3.5, gold)), at(ball(17, sand), 0, 27, 0), at(ball(11, sand), 0, -17, 0), bar(V(0, -12, 0), V(0, 20, 0), 2, sand), bulb(-21), bulb(21), at(ball(5, gold), 0, 0, 0)); }],
   // Uzay istasyonu: gövde, dört güneş paneli ve kubbe.
