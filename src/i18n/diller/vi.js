@@ -230,6 +230,7 @@ export default {
       float: { kolay: 'Đồ vật quen thuộc: từ 4 tuổi', sasirtan: 'Đồ vật bất ngờ', uclu: 'Ba món cùng lúc' },
       train: { renk: 'Màu sắc: từ 4 tuổi', sekil: 'Hình dạng', ikisi: 'Màu và hình', sayi: 'Số: từ 6 tuổi' },
       kick: { klasik: 'Cổ điển: 3 mạng', kolay: 'Dễ: từ 4 tuổi', numara: 'Kỹ thuật: chân, gối, đầu' },
+      keeper: { klasik: 'Cổ điển: 3 mạng', kolay: 'Dễ: từ 4 tuổi', penalti: 'Phạt đền: 10 cú sút' },
       pop: { klasik: 'Cổ điển: 45 giây', sakin: 'Nhẹ nhàng: từ 2 tuổi', renk: 'Săn màu: 3 mạng' },
       sling: { kolay: 'Dễ: từ 5 tuổi', cam: 'Vừa: kính và lò xo', usta: 'Cao thủ: 3 mạng' },
       xray: { serbest: 'Tự do: cả nhà cùng vui', gorev: 'Nhiệm vụ: 90 giây' },
@@ -276,9 +277,9 @@ export default {
     },
     keeper: {
       name: 'Thủ môn', how: 'Cản bóng bằng tay, chân và thân người',
-      about: 'Bạn đứng trong khung thành và bóng đang bay tới. Đưa tay, chân hoặc thân người vào vòng tròn để cản bóng. Để lọt ba bàn thì hết lượt.',
+      about: 'Bạn đứng trong khung thành và bóng đang bay tới. Đưa tay, chân hoặc thân người vào vòng tròn để cản bóng. Bản cổ điển có ba mạng, cú sút ngày càng nhanh và bay cong. Ở bản dễ, bóng to và chậm, bạn không mất mạng. Phạt đền có mười cú sút và vòng tròn hiện ra muộn.',
       steps: ['Đứng ở giữa khung thành.', 'Nhìn vòng tròn cho biết bóng sẽ bay tới đâu.', 'Vươn tay hoặc chân tới đó trước khi vòng tròn khép lại.'],
-      tips: ['Khi vòng tròn chuyển sang đỏ là bóng sắp tới.', 'Trở về giữa sau mỗi lần cản bóng.', 'Với bóng thấp, hãy duỗi chân ra thay vì cúi xuống.'],
+      tips: ['Khi vòng tròn chuyển sang đỏ là bóng sắp tới.', 'Trở về giữa sau mỗi lần cản bóng.', 'Với bóng thấp, hãy duỗi chân ra thay vì cúi xuống.', 'Hãy nhìn robot sút bóng: bóng bay ra từ đó.', 'Vòng tròn vàng có ngôi sao được 3 điểm. Ở phạt đền, cú sút cuối là cú vàng.', 'Khi chơi với camera, bắt bóng bằng hai tay được thêm 1 điểm.', 'Ở bản cổ điển, cứ hai mươi lần cản bóng bạn được trả lại một mạng đã mất.'],
     },
     dodge: {
       name: 'Nhảy và cúi', how: 'Nhảy qua thanh thấp, cúi dưới thanh cao',

@@ -230,6 +230,7 @@ export default {
       float: { kolay: 'Bekende dingen: vanaf 4', sasirtan: 'Verrassende dingen', uclu: 'Drie tegelijk' },
       train: { renk: 'Kleuren: vanaf 4', sekil: 'Vormen', ikisi: 'Kleur en vorm', sayi: 'Getallen: vanaf 6' },
       kick: { klasik: 'Klassiek: 3 levens', kolay: 'Makkelijk: vanaf 4 jaar', numara: 'Trucs: voet, knie, hoofd' },
+      keeper: { klasik: 'Klassiek: 3 levens', kolay: 'Makkelijk: vanaf 4 jaar', penalti: 'Strafschoppen: 10 schoten' },
       pop: { klasik: 'Klassiek: 45 seconden', sakin: 'Rustig: vanaf 2 jaar', renk: 'Kleurenjacht: 3 levens' },
       sling: { kolay: 'Makkelijk: vanaf 5', cam: 'Gemiddeld: glas en veren', usta: 'Meester: 3 levens' },
       xray: { serbest: 'Vrij: plezier voor iedereen', gorev: 'Met opdrachten: 90 seconden' },
@@ -276,9 +277,9 @@ export default {
     },
     keeper: {
       name: 'Keeper', how: 'Stop de ballen met je handen, voeten en lichaam',
-      about: 'Je staat in het doel en de ballen komen op je af. Reik met je hand, voet of lichaam naar de ring en stop de bal. Na drie tegendoelpunten is het spel afgelopen.',
+      about: 'Je staat in het doel en de ballen komen op je af. Reik met je hand, voet of lichaam naar de ring en stop de bal. In de klassieke versie heb je drie levens en worden de schoten sneller en krommer. In de makkelijke versie is de bal groot en langzaam en verlies je geen leven. Bij strafschoppen krijg je tien schoten en zie je de ring pas laat.',
       steps: ['Ga midden in het doel staan.', 'Kijk naar de ring: die laat zien waar de bal aankomt.', 'Wees er met je arm of been voordat de ring dichtgaat.'],
-      tips: ['Wordt de ring rood, dan is de bal er bijna.', 'Ga na elke redding terug naar het midden.', 'Strek bij lage ballen je voet uit in plaats van te bukken.'],
+      tips: ['Wordt de ring rood, dan is de bal er bijna.', 'Ga na elke redding terug naar het midden.', 'Strek bij lage ballen je voet uit in plaats van te bukken.', 'Let op de robot die schiet: daar komt de bal vandaan.', 'De gouden ring met ster is 3 punten waard. Bij strafschoppen is het laatste schot goud.', 'Vang je de bal voor de camera met twee handen, dan krijg je 1 punt extra.', 'In de klassieke versie krijg je bij elke twintigste redding een verloren leven terug.'],
     },
     dodge: {
       name: 'Spring en buk', how: 'Spring over het lage obstakel, buk onder het hoge',

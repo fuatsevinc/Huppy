@@ -230,6 +230,7 @@ export default {
       float: { kolay: 'Oggetti conosciuti: da 4 anni', sasirtan: 'Oggetti sorprendenti', uclu: 'Tre alla volta' },
       train: { renk: 'Colori: da 4 anni', sekil: 'Forme', ikisi: 'Colore e forma', sayi: 'Numeri: da 6 anni' },
       kick: { klasik: 'Classico: 3 vite', kolay: 'Facile: da 4 anni', numara: 'Numeri: piede, ginocchio, testa' },
+      keeper: { klasik: 'Classico: 3 vite', kolay: 'Facile: da 4 anni', penalti: 'Rigori: 10 tiri' },
       pop: { klasik: 'Classico: 45 secondi', sakin: 'Tranquillo: da 2 anni', renk: 'Caccia al colore: 3 vite' },
       sling: { kolay: 'Facile: da 5 anni', cam: 'Medio: vetro e molle', usta: 'Esperto: 3 vite' },
       xray: { serbest: 'Libero: per tutta la famiglia', gorev: 'Con missioni: 90 secondi' },
@@ -276,9 +277,9 @@ export default {
     },
     keeper: {
       name: 'In porta', how: 'Para i tiri con mani, piedi e corpo',
-      about: 'Sei in porta e i palloni ti arrivano addosso. Allunga la mano, il piede o il corpo verso l’anello e para il tiro. Al terzo gol subito la partita finisce.',
+      about: 'Sei in porta e i palloni ti arrivano addosso. Allunga la mano, il piede o il corpo verso l’anello e para il tiro. Nella versione classica hai tre vite, i tiri diventano più veloci e a effetto. In quella facile il pallone è grande e lento e non perdi vite. Ai rigori ci sono dieci tiri e l’anello compare tardi.',
       steps: ['Mettiti al centro della porta.', 'Guarda l’anello: indica dove arriverà il pallone.', 'Arriva con il braccio o la gamba prima che l’anello si chiuda.'],
-      tips: ['Quando l’anello diventa rosso, il pallone sta per arrivare.', 'Torna al centro dopo ogni parata.', 'Per i tiri bassi allunga il piede invece di chinarti.'],
+      tips: ['Quando l’anello diventa rosso, il pallone sta per arrivare.', 'Torna al centro dopo ogni parata.', 'Per i tiri bassi allunga il piede invece di chinarti.', 'Guarda il robot che tira: il pallone parte da lì.', 'L’anello dorato con la stella vale 3 punti. Ai rigori l’ultimo tiro è dorato.', 'Con la fotocamera, prendere il pallone con due mani dà 1 punto in più.', 'Nella versione classica ogni venti parate recuperi una vita persa.'],
     },
     dodge: {
       name: 'Salta e abbassati', how: 'Salta l’ostacolo basso, passa sotto quello alto',
