@@ -2504,3 +2504,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Testler:** 640 kural testi, tarayıcı ve video testi geçti. Gerçek telefon ve oyuncuyla denenmedi, soruları öğretmen denetlemedi.
 - **ChatGPT'den istenen:** Asıl kapak (geniş ve kare). Kapaktaki eğri ile yazılan fonksiyon aynı olmalı.
 - **Rapor:** 12 yaş üstü için, çizdiğin grafiğin üstünden hız treni geçen yeni bir matematik oyunu hazır.
+
+### 2026-12-25 | Claude (site) | HUP-205 | Canlı dala alındı (cc1248f) | Grafik çizeri | PR 134
+
+- GitHub testi ve deneme yayını birleştirmeden önce yeşildi. Açı ustası'ndaki titreme düzeltmesi de içinde. Gerçek telefonda denenmedi, kapağı geçici.
+- **Rapor:** Grafik çizeri yayında: oyuncu fonksiyonun grafiğini çiziyor, robot vagonuyla üstünden geçiyor.
