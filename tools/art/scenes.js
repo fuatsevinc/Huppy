@@ -1,4 +1,5 @@
 // Oyun kapakları. Alan 1200 x 800; kare kapakta SQUARE listesindeki bölüm kullanılır, sol alt köşe oyunun adına ayrılır.
+import { drawTale } from '../../src/engine/tales.js';
 import { drawCrate, drawWagon } from '../../src/engine/syllables.js';
 import { STAGES } from '../../src/engine/germs.js';
 import { open as openHand } from '../../src/engine/germs3d.js';
@@ -91,6 +92,10 @@ export const ART = {
     return { wall: -160, bg(x) { sky(x, '#3b1478', 600, 360, { rays: false, dots: 16 }); x.fillStyle = '#ffffff20'; for (let i = 1; i < 6; i++) x.fillRect(0, i * 133, W, 3); for (let i = 1; i < 8; i++) x.fillRect(i * 150, 0, 3, H); x.save(); x.filter = 'blur(20px)'; x.strokeStyle = '#9dff1290'; x.lineWidth = 70; x.lineCap = x.lineJoin = 'round'; x.beginPath(); path.forEach((p, i) => i ? x.lineTo(p.x, -p.y) : x.moveTo(p.x, -p.y)); x.stroke(); x.fillStyle = '#ff18e0'; x.fillRect(X - 26, 0, 52, H); x.restore(); x.fillStyle = '#ff4fe9'; x.fillRect(X - 9, 0, 18, H); x.fillStyle = '#ffd9fb'; x.fillRect(X - 3, 0, 6, H); },
       g: G(tube(path, 27, lime), at(ball(27, lime), 150, 500), at(ball(27, lime), 800, 350), hand('pinch', 985, 625, 440, -.02, true, { sleeve: '#ffcb2e', z: 60 })),
       fg(x) { soft(x, X, Y, 150, '#ff18e0'); soft(x, X, Y, 90, '#ff18e0'); x.fillStyle = '#fff'; x.beginPath(); x.arc(X, Y, 25, 0, 7); x.fill(); for (const [u, v, r] of [[470, 440, 22], [380, 600, 16], [470, 650, 24], [520, 380, 13]]) { x.beginPath(); for (let i = 0; i < 8; i++) { const q = i % 2 ? r * .25 : r, a = i / 8 * 6.283; x.lineTo(u + Math.cos(a) * q, v + Math.sin(a) * q); } x.fill(); } x.drawImage(bots.merhaba, 40, 550, 230, 230); } }; },
+  // Hikâye sırala: kardan adamın üç resmi ve robot.
+  story: () => ({ wall: null, bg(x) {
+    const g = x.createLinearGradient(0, 0, 0, 800); g.addColorStop(0, '#ff9f6b'); g.addColorStop(1, '#8a3fa8'); x.fillStyle = g; x.fillRect(0, 0, 1200, 800); const put = (k, X, Y, s, a) => { x.save(); x.translate(X, Y); x.rotate(a); drawTale(x, 'kardan', k, 0, 0, s, {}); x.restore(); };
+    put(0, 355, 215, 270, -.12); put(3, 660, 240, 310, .04); put(4, 860, 560, 300, .1); x.drawImage(bots.dusun, 215, 370, 350, 350); x.lineCap = x.lineJoin = 'round'; for (const [c, w] of [['#1c1430', 34], ['#ffe14d', 18]]) { x.strokeStyle = c; x.lineWidth = w; x.beginPath(); x.moveTo(880, 205); x.quadraticCurveTo(965, 230, 950, 335); x.moveTo(905, 300); x.lineTo(948, 345); x.lineTo(985, 292); x.stroke(); } }, g: G() }),
   // Hece vagonu: robot vagonuyla rayda, karşıdan hece sandıkları geliyor.
   syllables: () => ({ wall: null, bg(x) {
     const g = x.createLinearGradient(0, 0, 0, 330); g.addColorStop(0, '#3f8cf0'); g.addColorStop(1, '#bfe9ff'); x.fillStyle = g; x.fillRect(0, 0, 1200, 331); const e = x.createLinearGradient(0, 330, 0, 800); e.addColorStop(0, '#8fdc6a'); e.addColorStop(1, '#3f9a45'); x.fillStyle = e; x.fillRect(0, 330, 1200, 470); x.fillStyle = '#6cc457'; for (const [a, b] of [[150, 220], [560, 260], [1010, 240]]) { x.beginPath(); x.ellipse(a, 333, b, 90, 0, Math.PI, 7); x.fill(); }

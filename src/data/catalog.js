@@ -69,6 +69,7 @@ import '../engine/matter.js';
 import '../engine/germs.js';
 import '../engine/organs.js';
 import '../engine/syllables.js';
+import '../engine/story.js';
 import '../engine/brick.js';
 import '../engine/sling.js';
 import '../engine/sketch.js';
@@ -119,6 +120,7 @@ const CONTENT = {
   row: { slug: 'uclu-sira', category: 'zihin', color: '#c2410c' },
   hockey: { slug: 'hava-hokeyi', category: 'hizli', color: '#0b5fa5' },
   color: { slug: 'boyama-kitabi', category: 'zihin', color: '#b4236f' },
+  story: { slug: 'hikaye-sirala', category: 'zihin', color: '#d9577a' },
   syllables: { slug: 'hece-vagonu', category: 'zihin', color: '#e8493f' },
   organs: { slug: 'icimde-ne-var', category: 'zihin', color: '#e0567f' },
   germs: { slug: 'mikrop-avi', category: 'zihin', color: '#1f8fae' },

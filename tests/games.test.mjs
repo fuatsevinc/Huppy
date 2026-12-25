@@ -20,6 +20,8 @@ import { jellyAt, makeThrow, path, RULES as BEAM, THROWS } from '../src/engine/b
 import { flow, wrong } from '../src/engine/circuit.js';
 import { FAR as GERM_FAR, NEAR as GERM_NEAR, ROUNDS as GERM_ROUNDS, RULES as GERM_RULES, STAGES as GERM_STAGES } from '../src/engine/germs.js';
 import { T as ORGAN_T } from '../src/i18n/oyun.js';
+import { ROUNDS as TALE_ROUNDS, RULES as TALE_RULES } from '../src/engine/story.js';
+import { TALES } from '../src/engine/tales.js';
 import { newRow, pool as ridePool, ROUNDS as RIDE_ROUNDS, RULES as RIDE_RULES, WORDS as RIDE_WORDS } from '../src/engine/syllables.js';
 import { ORGANS, ROUNDS as ORGAN_ROUNDS, RULES as ORGAN_RULES } from '../src/engine/organs.js';
 import { COUNT as MATTER_COUNT, degrees, ROUNDS as MATTER_ROUNDS, RULES as MATTER_RULES, stateAt, THINGS as MATTER_THINGS } from '../src/engine/matter.js';
@@ -2814,4 +2816,23 @@ test('hece vagonu: on dilde kelimeler ve çeldiriciler doğrudur, yazılar tamd�
 
 test('hece vagonu: raylar, kart ve vagon her ekrana sığar', () => {
   for (const [W, H] of [[1280, 720], [1280, 640], [1280, 590], [960, 720], [640, 1280], [720, 1280], [640, 960], [720, 960]]) for (const mode of Object.keys(RIDE_RULES)) { const { g } = ride(mode, W, H), P = g.syllablesPlace(), c = P.card, m = `${W}x${H} ${mode}`; for (const p of g.syllablesSpots()) { assert.ok(p.x - P.lane * .41 > (P.tall ? 0 : c.x + c.w) && p.x + P.lane * .41 < W, m); assert.ok(p.y < H * .9 && P.lane > g.U * .22, m); } assert.ok(P.near - P.far > g.U * .26, `${m} yol kısa ${(P.near - P.far) / g.U}`); for (const w of [2, 3, 4]) { g.syllables_.word = { pic: 'elma', parts: Array(w).fill('a') }; const C = g.syllablesCard(); for (const s of C.slots) assert.ok(s.x - s.w / 2 >= c.x && s.x + s.w / 2 <= c.x + c.w + 1 && s.y + s.h * .7 < c.y + c.h, `${m} vagon`); assert.ok(C.slots[0].h > g.U * .05, `${m} küçük ${C.slots[0].h / g.U}`); } assert.equal(g.turned(H, W).syllables_, g.syllables_); }
+});
+// --- Hikâye sırala ---
+const tale = (mode, W = 1280, H = 720) => { const g = new Game('story', W, H, null, { touch: true, mode }), t = new Touch(), step = (n = 1) => { for (let i = 0; i < n && !g.over; i++) g.update(1 / 60, t.hands(g, 1 / 60)); }, pick = v => { const s = g.storySpots().find(p => g.story_.tiles[p.i] === v); t.press(1, s.x, s.y); step(2); t.release(1); step(4); }; g.wait = 0; step(30); return { g, t, step, pick }; };
+
+test('hikâye sırala: olay sırasıyla seçince beş ayrı hikâye biter, her biri üç puandır', () => {
+  for (const [mode, right] of Object.entries(TALE_RULES)) { const s = tale(mode), { g } = s, seen = new Set(); for (let k = 0; k < TALE_ROUNDS; k++) { const Q = g.story_; assert.equal(Q.k, k); seen.add(Q.id); assert.notDeepEqual(Q.tiles, right); assert.deepEqual([...Q.tiles].sort(), right); for (const v of right) s.pick(v); assert.equal(Q.phase, 'won'); assert.equal(Q.n, 3); for (let i = 0; i < 600 && g.story_ === Q && !g.over; i++) s.step(); s.step(30); } assert.equal(seen.size, TALE_ROUNDS); assert.ok(g.over); assert.equal(g.score, 15); }
+});
+
+test('hikâye sırala: yanlış resim yerinde kalır, puan düşer, iki yanlıştan sonra ipucu gelir', () => {
+  const s = tale('zor'), { g } = s, Q = g.story_; s.pick(4); assert.equal(Q.put.length, 0); assert.equal(Q.wrong, 1); assert.equal(g.storyWord(), ORGAN_T.storyWords[4]); assert.ok(!g.storyHint()); s.pick(2); assert.equal(Q.wrong, 2); assert.ok(g.storyHint()); for (const v of [0, 1, 2, 3, 4]) s.pick(v); assert.equal(Q.phase, 'won'); assert.equal(Q.n, 1);
+});
+
+test('hikâye sırala: kamerada bekleyerek seçilir, geçerken seçilmez, kaybolan el sayılmaz, yanlışta duran el bir kez sayılır', () => {
+  for (const [mode, right] of Object.entries(TALE_RULES)) { const g = new Game('story', 1280, 720, null, { mode }), h = { hs: 90, l: [], c: { x: 0, y: 0 } }, go = (n, p) => { for (let i = 0; i < n; i++) { const q = { x: p.x + Math.random() * 14 - 7, y: p.y + Math.random() * 14 - 7 }; h.l = Array.from({ length: 21 }, () => q); h.c = q; g.update(1 / 60, [h]); } }, off = { x: 20, y: 20 }, at = v => g.storySpots().find(p => g.story_.tiles[p.i] === v); go(1, off); g.wait = 0; go(40, off); const Q = g.story_; for (const p of g.storySpots()) go(25, p); assert.equal(Q.put.length + Q.wrong, 0); h.lost = true; go(120, at(0)); assert.equal(Q.put.length, 0); h.lost = false; go(200, at(4)); assert.equal(Q.wrong, 1); for (const v of right) go(60, at(v)); assert.equal(Q.phase, 'won', mode); }
+});
+
+test('hikâye sırala: resimler her ekrana sığar, on dilin cümleleri tamdır', async () => {
+  for (const [W, H] of [[1280, 720], [1280, 640], [1280, 590], [960, 720], [640, 1280], [720, 1280], [640, 960], [720, 960]]) for (const mode of Object.keys(TALE_RULES)) { const { g } = tale(mode, W, H), P = g.storyPlace(), m = `${W}x${H} ${mode}`, U = g.U, all = [...P.slots, ...P.tray]; for (const [i, a] of all.entries()) { assert.ok(a.x - a.s / 2 > 0 && a.x + a.s / 2 < W * (W > H && a.y > H * .6 ? .915 : 1) && a.y + a.s / 2 < (W > H ? H * .885 : H - U * .22), `${m} taşma`); assert.ok(a.y - a.s / 2 > P.text.y + P.text.z * .5, `${m} yazı`); for (const b of all.slice(i + 1)) assert.ok(Math.abs(a.x - b.x) >= (a.s + b.s) / 2 || Math.abs(a.y - b.y) >= (a.s + b.s) / 2, `${m} üst üste`); } assert.ok(P.tray[0].s > U * .17, `${m} küçük ${P.tray[0].s / U}`); const F = P.film; assert.ok(F.y + F.s / 2 - P.line.z * .3 < P.line.y - P.line.z * .5 && F.y - F.s / 2 - P.line.z * .3 > P.text.y + P.text.z * .5, `${m} film`); if (P.bot) assert.ok(P.bot.x + P.bot.s / 2 < P.slots[0].x - P.slots[0].s * .6, `${m} robot`); assert.equal(g.turned(H, W).story_, g.story_); }
+  const find = o => o?.storyWords ? o : o && typeof o === 'object' ? Object.values(o).map(find).find(Boolean) : null; for (const l of ['tr', 'de', 'en', 'fr', 'es', 'it', 'nl', 'pt', 'vi', 'ja']) { const t = find({ ...(await import(`../src/i18n/diller/${l}.js`)) }); assert.equal(t.storyWords.length, 5, l); assert.equal(t.storyLines.length, TALES.length, l); }
 });

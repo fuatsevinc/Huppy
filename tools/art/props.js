@@ -176,6 +176,8 @@ export const PROPS = {
   hazine: [() => at(G(at(G(SEA_ART['s-sandık']()), -4, 14, 0, 0, 0, 0, .92), at(G(ANIMALS.balık()), 40, 52, 60, 0, 0, -.12, .42)), 0, 0)],
   // Ördek ve arkasındaki gölgesi.
   gölge: [() => G(at(G(PROPS.ördek[0]()), -16, 16, 40, 0, 0, 0, .8), at(dark(G(PROPS.ördek[0]())), 14, -14, -60, 0, 0, 0, .84))],
+  // Hikâye sırala: film klaketi.
+  film: [() => { const dark = mat('#2b2350', { roughness: .4 }), white = mat('#ffffff'), pink = mat('#ff6f91'), gold = mat('#ffcb2e'), bar_ = () => G(at(box(88, 15, 16, 3, dark), 0, 0, 0), ...[-30, -8, 14, 36].map(X => at(box(11, 16.5, 20, 1, white), X - 3, 0, 0))), upper = bar_(); return G(at(box(88, 54, 16, 6, dark), 0, 20, 0), at(box(74, 38, 20, 4, pink), 0, 22, 0), at(ball(10, gold), 0, 22, 10), at(bar_(), 0, -14, 0), at(upper, 3, -39, 0, 0, 0, .24)); }],
   // Hece vagonu: sarı kenarlı kırmızı vagon, içinde renkli sandıklar.
   vagon: [() => { const red = mat('#ff4d6a', { roughness: .4 }), gold = mat('#ffcb2e'), dark = mat('#3b4358'), hub = mat('#ffe9a8'), wheel = X => G(at(ball(13, dark), X, 28, 26), at(ball(6, hub), X, 28, 37)); return G(at(box(28, 26, 26, 4, mat('#ff9d3d')), -19, -20, 0), at(box(28, 30, 26, 4, mat('#4fb3ff')), 14, -22, 0), at(box(84, 34, 44, 7, red), 0, 6, 0), at(box(92, 9, 50, 4, gold), 0, -11, 0), wheel(-24), wheel(24)); }],
   // İçimizdeki organlar: gülen kalp ve damarları.
