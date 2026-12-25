@@ -59,6 +59,7 @@ export const scenes = {
   compass: ['#37b3ea','#0d5f9a','tekne ordek'],
   maze: ['#3d4fae','#1b2a63','ordek'],
   shade: ['#8a5fc4','#4a3a9c','ordek'],
+  mimic:  ['#35d0c4','#0a5a66','robot-merhaba robot-sevinc robot-uyku robot-uzgun'],
   sea: ['#38c6f0','#0c4bb0','s-sandik h-balik b-mavi'],
   words: ['#a77bff','#5b2bc4','ordek robot-merhaba'],
   recycle: ['#ffd04a','#1f8a4c','a-gazete a-kavanoz robot-merhaba'],
@@ -419,6 +420,15 @@ export function paint(ctx, id, time, target) {
       const t=time, u=t%4.8, who=[['h-tilki',24,60],['h-tavsan',52,34],['h-ayi',78,62]], i=Math.floor(u/1.6), n=(i+1)%3, k=Math.max(0,Math.min(1,(u-i*1.6-1.1)/.5)), e=k*k*(3-2*k), X=who[i][1]+(who[n][1]-who[i][1])*e, Y=who[i][2]+(who[n][2]-who[i][2])*e;
       for(const [,a,b] of who){ x.fillStyle='#f6ff8a'; for(const s of [-1,1]){ x.beginPath(); x.ellipse(a+s*3.4,b-2,2.3,2.7,0,0,7); x.fill(); } }
       x.save(); x.beginPath(); x.arc(X,Y,23,0,7); x.fillStyle='#ffeFa0'; x.fill(); x.clip(); x.fillStyle='#8fd65a'; x.fillRect(X-24,Y+8,48,20); for(const [p,a,b] of who) draw(p,a,b-Math.abs(Math.sin(t*6))*1.5,32); x.restore(); x.beginPath(); x.arc(X,Y,23,0,7); x.strokeStyle='#ffe14d'; x.lineWidth=2; x.stroke(); break;
+    }
+    case 'mimic': {
+      // Yüz bir mimik yapar, robot hemen ardından ona uyar. Kısa döngüye sığmadığı için gerçek süreyle ilerler.
+      const t=time, u=t%6.4, i=Math.floor(u/1.6), k=u-i*1.6, on=k>.25&&k<1.4, bot=on&&k>.5, X=26, Y=50+sin(t*3), up=on&&i===0, wink=on&&i===1, wow=on&&i===2, sad=on&&i===3;
+      oval('#1c1430',X,Y,21.6); oval('#ffcf33',X,Y,20); oval('#ffe684',X-6,Y-9,7,4);
+      for(const s of [-1,1]) { const e=X+s*7.5, y=Y-3; x.lineCap='round'; if(wink&&s>0) line('#2a1c3e',2.4,e-3.6,y,e,y+1.4,e+3.6,y); else oval('#2a1c3e',e,y,2.6,3.5); const b=y-7-(up?4.5:0); line('#2a1c3e',2.2,e-3.6,b+(sad?s*-2:.8),e,b-(sad?0:.8),e+3.6,b+(sad?s*2:.8)); }
+      if(wow) { oval('#2a1c3e',X,Y+10,5,6); oval('#ff6f8a',X,Y+13,3.4,2.4); } else { x.strokeStyle='#2a1c3e'; x.lineWidth=2.4; x.beginPath(); if(sad) x.arc(X,Y+15,7,Math.PI*1.2,Math.PI*1.8); else x.arc(X,Y+5,8,.35,Math.PI-.35); x.stroke(); }
+      const hop=bot?Math.abs(sin((k-.5)*7))*(i===3?1:8):0; draw(['robot-merhaba','robot-sevinc','robot-sevinc','robot-uzgun'][bot?i:0],71,53-hop,56,bot&&i===1?sin((k-.5)*7)*.22:0);
+      if(bot&&i<3) spark(71,53-hop,24+(k-.5)*8); break;
     }
     case 'dig': {
       // Fırça gider gelir, kum açılır, kemikler görünür, sonra dinozor canlanır. Kısa döngüye sığmadığı için gerçek süreyle ilerler.

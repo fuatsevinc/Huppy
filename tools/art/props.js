@@ -176,6 +176,11 @@ export const PROPS = {
   hazine: [() => at(G(at(G(SEA_ART['s-sandık']()), -4, 14, 0, 0, 0, 0, .92), at(G(ANIMALS.balık()), 40, 52, 60, 0, 0, -.12, .42)), 0, 0)],
   // Ördek ve arkasındaki gölgesi.
   gölge: [() => G(at(G(PROPS.ördek[0]()), -16, 16, 40, 0, 0, 0, .8), at(dark(G(PROPS.ördek[0]())), 14, -14, -60, 0, 0, 0, .84))],
+  // Bir kaşı havada göz kırpan yüz: mimik oyununun simgesi.
+  mimik: [() => { const ink = mat('#2a1c3e', { roughness: .3 }), on = (x, y, k = 1) => V(x, -y, Math.sqrt(Math.max(0, 78 * 78 - x * x - y * y)) * k), arc = (r, ...p) => tube(p.map(([x, y]) => on(x, y)), r, ink);
+    return G(ball(78, mat('#ffcf33', { roughness: .22, clearcoat: 1 })), [[-26, 10]].map(([x, y]) => { const e = ball(11, ink, 32); e.position.copy(on(x, y, .97)); e.scale.set(1, 1.35, .5); const h = ball(3.6, new THREE.MeshBasicMaterial({ color: '#fff' }), 16); h.position.copy(on(x + 3, y + 6, 1.06)); return G(e, h); }),
+      arc(4.5, [14, 8], [28, 14], [42, 6]), arc(5.5, [-44, 38], [-30, 50], [-12, 44]), arc(5.5, [14, 26], [28, 27], [44, 20]), arc(5.5, [-32, -20], [-6, -40], [22, -34], [38, -14]),
+      [-1, 1].map(k => { const b = ball(10, mat('#ff8a5c'), 32); b.position.copy(on(k * 48, -16, .95)); b.scale.set(1, .7, .4); return b; })); }],
   // Taş kaidesinde dans ederken donmuş küçük robot heykeli.
   heykel: [() => { const st = mat('#b9c0d0', { roughness: .55 }), dk = mat('#8d93a8', { roughness: .6 }), eye = mat('#4b5068', { roughness: .4 }), b = V; return at(G(at(box(120, 26, 70, 8, dk), 0, -76, 0), at(box(94, 22, 56, 7, st), 0, -54, 0), bar(b(-12, -44, 0), b(-10, -20, 0), 9, st), bar(b(12, -44, 0), b(30, -28, 6), 9, st), at(ball(1, st, 40), 0, -4, 0, 0, 0, 0, [27, 29, 22]), bar(b(-22, 6, 0), b(-52, 34, 4), 8, st), bar(b(22, 4, 0), b(54, 16, 4), 8, st), at(ball(12, st, 30), -56, 38, 4), at(ball(12, st, 30), 58, 18, 4), at(ball(1, st, 40), 0, 48, 0, 0, 0, .12, [40, 32, 30]), at(ball(1, dk, 40), 2, 47, 14, 0, 0, .12, [30, 21, 20]), at(ball(5, eye, 20), -9, 49, 33), at(ball(5, eye, 20), 15, 52, 33), bar(b(-4, 78, 0), b(-6, 92, 0), 3, dk), at(ball(8, st, 24), -6, 96, 0)), 0, 8, 0, 0, 0, Math.PI, .92); }],
   // Tilki maskesi ve sapı.

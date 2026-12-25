@@ -30,7 +30,7 @@ export async function loadBody(progress) {
   const [, buf] = await download([WASM, BODY], progress);
   return make('PoseLandmarker', () => ({ modelAssetBuffer: buf.slice() }), { runningMode: 'VIDEO', numPoses: 1 });
 }
-// Yüz noktaları yalnızca Röntgen merceği'nde kullanılır. El takibinden sonra yüklenir, ortak dosya ikinci kez inmesin.
+// Yüz noktaları yalnızca yüzle oynanan oyunlarda kullanılır (family). Mimik puanları ayrıca açılır (player.js, faces). El takibinden sonra yüklenir, ortak dosya ikinci kez inmesin.
 export async function loadFaces(progress) {
   const [buf] = await download([FACES], progress);
   return make('FaceLandmarker', () => ({ modelAssetBuffer: buf.slice() }), { runningMode: 'VIDEO', numFaces: 4 });

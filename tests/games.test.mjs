@@ -18,6 +18,7 @@ import { drawFront } from '../src/engine/hand.js';
 import { apart, newCount } from '../src/engine/count.js';
 import { jellyAt, makeThrow, path, RULES as BEAM, THROWS } from '../src/engine/beam.js';
 import { flow, wrong } from '../src/engine/circuit.js';
+import { BASE, CAUGHT, GAGS, KINDS as MIMICS, Mimics, PAIRS as MIMIC_PAIRS, wrap as wrapMimic } from '../src/engine/mimic.js';
 import { LEAST as LEAST_NOTES, RULES as STATUES } from '../src/engine/statue.js';
 import { newMasks, PARTS, RULES as MASK_RULES } from '../src/engine/mask.js';
 import { FACTS as QUESTIONS, RULES as FACT_RULES, wrapText } from '../src/engine/facts.js';
@@ -2373,6 +2374,60 @@ test('maske atölyesi: maske yüzü izler, geçen ve kaybolan el seçmez, yüz g
 
 test('maske atölyesi: seçenekler, örnek ve maskot her ekranda ayrı durur', () => {
   for (const mode in MASK_RULES) for (const [W, H] of [[1280, 720], [1280, 640], [1280, 590], [960, 720], [640, 1280], [720, 1280], [640, 960], [720, 960]]) { const s = masker(mode, W, H), { g } = s, m = `${mode} ${W}x${H}`; maskReady(s); const P = g.maskPlace(), S = g.maskSpots(), M = MASK_RULES[mode].show && P.model; for (const a of S) { assert.ok(a.x - a.r >= 0 && a.x + a.r <= W && a.y - a.r > P.text.y + P.text.z * .5 && a.y + a.r < H * .895, `${m} sığar`); assert.ok(a.r > g.U * .07, `${m} küçük`); if (M) assert.ok(Math.hypot(a.x - M.x, a.y - M.y) > a.r + M.r, `${m} örnek`); } S.forEach((a, i) => S.slice(i + 1).forEach(b => assert.ok(Math.hypot(a.x - b.x, a.y - b.y) > a.r * 2.1, `${m} ara`))); if (M) assert.ok(M.y + M.r < H * .895 && M.y - M.r > P.text.y + P.text.z * .5, `${m} örnek yeri`); }
+});
+
+// --- Mimik robotu ---
+// Yüz takibinin verdiği puanlar: durgun yüz küçük değerlerle, mimik büyük değerlerle.
+const both = (k, v) => ({ [k + 'Left']: v, [k + 'Right']: v }), CALM_FACE = { ...both('eyeBlink', .06), ...both('mouthSmile', .1), ...both('browDown', .1), ...both('browOuterUp', .02), browInnerUp: .02, jawOpen: .02, mouthPucker: .03 };
+const LOOKS = { kas: { browInnerUp: .6, ...both('browOuterUp', .6) }, kirp: { eyeBlinkRight: .55, eyeBlinkLeft: .14 }, gul: both('mouthSmile', .8), cat: both('browDown', .7), agiz: { jawOpen: .5 }, opucuk: { mouthPucker: .7 }, uyku: both('eyeBlink', .65) };
+const mimicker = (mode, W = 1280, H = 720) => {
+  const g = new Game('mimic', W, H, null, { mode }), say = {}, s = { g, look: say, at: [{ id: 0, x: W / 2 }], roll: 0, step(n = 1) { for (let i = 0; i < n && !g.over; i++) { g.faces = s.at.map(a => ({ id: a.id, p: faceAt(a.x, H * .42, a.r || Math.min(W, H) * .16, { roll: s.roll, yaw: a.yaw || 0 }), s: { ...CALM_FACE, ...(say[a.id] || {}) } })); g.update(1 / 60, []); } }, make(k, n = 24, id = 0) { say[id] = Object.assign({}, ...[k].flat().map(k => LOOKS[k])); s.step(n); say[id] = {}; } }; g.wait = 0; s.step(80); return s;
+};
+const pal = (g, id = 0) => g.mimic_.pals.find(p => p.id === id);
+const mimicTouch = (mode, W = 1280, H = 720) => { const g = new Game('mimic', W, H, null, { touch: true, mode }), t = new Touch(), step = (n = 1) => { for (let i = 0; i < n && !g.over; i++) g.update(1 / 60, t.hands(g, 1 / 60)); }; g.wait = 0; step(2); return { g, t, step }; };
+
+test('mimik robotu: her mimik tanınır ve kendi numarasını başlatır, durgun yüz hiçbirini başlatmaz', () => {
+  const s = mimicker('serbest'); s.step(200); assert.equal(pal(s.g).on.size, 0); for (const k of Object.keys(LOOKS)) { s.step(200); s.make(k, k === 'uyku' ? 100 : 30); const p = pal(s.g); assert.equal(p.last[k] !== undefined, true, k); assert.ok([k, 'uyan'].includes(p.act?.k), `${k}: ${p.act?.k}`); assert.ok(p.say?.text, k); for (const n in BASE) assert.ok([p.pose[n]].flat().every(Number.isFinite), n); }
+});
+
+test('mimik robotu: olağan göz kırpışı ve konuşurken kıpırdayan ağız numara başlatmaz, baş sallama tanınır', () => {
+  const s = mimicker('serbest'); s.step(200); s.look[0] = both('eyeBlink', .7); s.step(9); s.look[0] = {}; s.step(60); for (let i = 0; i < 6; i++) { s.look[0] = both('mouthSmile', .5); s.step(12); s.look[0] = { jawOpen: .18 }; s.step(12); } assert.deepEqual(Object.keys(pal(s.g).last), []);
+  const m = new Mimics(), f = yaw => ({ blink: [0, 0], raise: [0, 0], frown: 0, grin: 0, jaw: 0, puck: 0, yaw, roll: 0, pitch: 0 }); let seen = false; for (let i = 0; i < 60; i++) seen ||= m.step(f(Math.sin(i / 60 * Math.PI * 5) * .6), 1 / 60).has('salla'); assert.ok(seen); const slow = new Mimics(); for (let i = 0; i < 300; i++) assert.ok(!slow.step(f(Math.sin(i / 60 * 1.2) * .6), 1 / 60).has('salla'));
+});
+
+test('mimik robotu: ailede herkesin kendi maskotu olur, giden yüzün maskotu gider, dönen şapkasını bulur', () => {
+  const s = mimicker('serbest'), { g } = s; s.at = [0, 1, 2, 3].map(i => ({ id: i, x: 200 + i * 290, r: 70 })); s.step(120); assert.equal(g.mimic_.pals.length, 4); const xs = [0, 1, 2, 3].map(i => pal(g, i).seat.x); assert.deepEqual(xs, xs.toSorted((a, b) => a - b)); assert.ok(xs.every((x, i) => !i || x - xs[i - 1] > pal(g, 0).seat.s * .5));
+  s.make('kirp', 24, 2); assert.equal(pal(g, 2).hat, 1); assert.equal(pal(g, 1).hat, 0); const at = s.at; s.at = at.filter(a => a.id !== 2); s.step(60); s.at = [...s.at, { ...at[2], id: 9 }]; s.step(5); assert.equal(pal(g, 9).hat, 1, 'yeni numarayla dönen yüz'); s.at = [at[0]]; s.step(200); assert.deepEqual(g.mimic_.pals.map(p => p.id), [0]); s.at = []; s.step(200); assert.deepEqual(g.mimic_.pals.map(p => p.id), ['bekler']); assert.equal(g.turned(390, 844).mimic_, g.mimic_);
+});
+
+test('mimik robotu: taklitte istenen yüz puan getirir, başka yüz getirmez, ikinci oyuncu da puan alır', () => {
+  const s = mimicker('taklit'), { g } = s; g.left = 60; const Q = g.mimic_; Q.want = ['kas']; Q.t = 0; Q.got.clear(); s.make('agiz', 60); assert.equal(g.score, 0); s.make('kas', 40); assert.ok(g.score >= 2); assert.equal(Q.phase, 'ok');
+  for (const pair of MIMIC_PAIRS) { s.step(120); Object.assign(Q, { want: pair, t: 0, phase: 'ask', got: new Set() }); const was = g.score; s.make(pair[0], 40); assert.equal(g.score, was, pair.join()); s.step(20); s.make(pair, 60); assert.ok(g.score > was, pair.join('+')); }
+  const d = mimicker('taklit'); d.at = [{ id: 0, x: 400, r: 90 }, { id: 1, x: 900, r: 90 }]; d.step(80); Object.assign(d.g.mimic_, { want: ['gul'], t: 0, phase: 'ask', got: new Set() }); d.make('gul', 40, 0); const one = d.g.score; assert.ok(one); d.make('gul', 40, 1); assert.equal(d.g.score, one + 1);
+});
+
+test('mimik robotu: taklitte sıra değişir, aynı istek üst üste gelmez, süre dolunca oyun biter', () => {
+  const s = mimicker('taklit'), { g } = s, seen = []; let n = 0; while (!g.over && n++ < 6000) { const w = g.mimic_.want?.join(); if (w) seen.push(w); s.step(1); } assert.ok(g.over); const order = seen.filter((w, i) => w !== seen[i - 1]); assert.ok(order.length >= 5); assert.equal(order[0], 'kas');
+});
+
+test('mimik robotu: gülmeyen bütün şakaları geçer, gülen can kaybeder, kısa kıpırtı saydırmaz', () => {
+  const s = mimicker('gulme'), { g } = s; let n = 0; while (!g.over && n++ < 9000) { s.look[0] = n % 200 < CAUGHT * 60 * .6 ? both('mouthSmile', .8) : {}; s.step(1); } assert.ok(g.over); assert.equal(g.score, GAGS); assert.equal(g.lives, 3);
+  const l = mimicker('gulme'); l.step(60); l.look[0] = both('mouthSmile', .8); let k = 0; while (!l.g.over && k++ < 6000) l.step(1); assert.ok(l.g.over); assert.equal(l.g.lives, 0);
+});
+
+test('mimik robotu: kamerasız üç sürüm de oynanır', () => {
+  const s = mimicTouch('serbest'), press = (s, k) => { const b = s.g.mimicSpots().find(b => b.k === k); tap(s, b.x, b.y); s.step(12); }; s.step(80); for (const k of MIMICS) { press(s, k); assert.ok(s.g.mimic_.pals[0].last[k] !== undefined, k); s.step(200); }
+  const t = mimicTouch('taklit'); t.g.left = 60; let n = 0; while (!t.g.over && n++ < 900) { const Q = t.g.mimic_; if (Q.phase === 'ask' && Q.t > .4) for (const k of Q.want) press(t, k); t.step(5); } assert.ok(t.g.over); assert.ok(t.g.score >= t.g.stars[2], String(t.g.score));
+  const h = mimicTouch('gulme'); n = 0; while (!h.g.over && n++ < 9000) { const b = h.g.mimicSpots()[0]; if (b && b.h.t > .3) tap(h, b.x, b.y); h.step(1); } assert.equal(h.g.score, GAGS); assert.equal(h.g.lives, 3); const lose = mimicTouch('gulme'); lose.step(6000); assert.ok(lose.g.over); assert.equal(lose.g.lives, 0);
+});
+
+test('mimik robotu: düğmeler, kart ve maskot her ekranda ayrı durur', () => {
+  for (const [W, H] of [[1280, 720], [1280, 640], [1280, 590], [960, 720], [640, 1280], [720, 1280], [640, 960], [720, 960]]) { const { g } = mimicTouch('taklit', W, H), P = g.mimicPlace(), S = g.mimicSpots(), m = `${W}x${H}`; assert.equal(S.length, 8); for (const b of S) { assert.ok(b.x - b.r > 0 && b.x + b.r < W && b.y + b.r < H * .9, `${m} sığar`); assert.ok(b.r > g.U * .055, `${m} küçük`); assert.ok(b.y - b.r > P.card.y + P.card.h / 2, `${m} kart`); } S.forEach((a, i) => S.slice(i + 1).forEach(b => assert.ok(Math.hypot(a.x - b.x, a.y - b.y) > a.r * 2.1, `${m} ara`))); assert.ok(P.bot.s > g.U * .3, `${m} maskot ${P.bot.s / g.U}`); }
+});
+
+test('mimik robotu: on dilde bütün laflar var, balona sığacak kadar kısa', async () => {
+  const find = o => o?.mimicTalk ? o : o && typeof o === 'object' ? Object.values(o).map(find).find(Boolean) : null, tr = find({ ...(await import('../src/i18n/diller/tr.js')) });
+  for (const l of LANGS) { const T = find({ ...(await import(`../src/i18n/diller/${l}.js`)) }); assert.deepEqual(Object.keys(T.mimicTalk), Object.keys(tr.mimicTalk), l); assert.equal(T.mimicAsk.length, MIMICS.length, l); assert.equal(T.mimicWords.length, 3, l); assert.equal(T.mimicJokes.length, 10, l); for (const t of [...Object.values(T.mimicTalk).flat(), ...T.mimicJokes, ...T.mimicYes, ...T.mimicCaught]) { assert.match(t, /\S/); assert.ok(wrapMimic(t, 14.5, s => s.length * (l === 'ja' ? 1 : .52)).length <= 4, `${l}: ${t}`); } }
 });
 
 // --- Heykel ol ---
