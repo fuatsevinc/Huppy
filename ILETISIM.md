@@ -2714,3 +2714,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - GitHub testi ve deneme yayını birleştirmeden önce yeşildi. Gerçek telefonda denenmedi, kapağı geçici.
 - **Rapor:** Katı, sıvı, gaz yayında: çocuk ısıyı eliyle ayarlayıp maddenin nasıl eridiğini ve kaynadığını görüyor.
+
+### 2026-12-25 | Claude (site) | HUP-215 | Canlı dala alındı (859f7d2) | Maskot oyuncu ve takip çizgileri | PR 143
+
+- Fuat karar kartında "Testler geçince yayınla" seçeneğini seçti. GitHub testi birleştirmeden önce yeşildi. Gerçek telefonda denenmedi.
+- **Rapor:** Kamerasız oynanan beş beden oyununda oyuncu artık maskotumuz, takip çizgileri de üstünde görünüyor.
