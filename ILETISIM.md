@@ -2625,3 +2625,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Claude yapacak:** on dilde `/odeme/` sayfası. Tutarı ödeyen yazar, yetişkin sorusundan sonra ödeme sağlayıcısının sayfası açılır. Fuat hesabı açıp bağlantıyı verene kadar kapalı kalır.
 - **Dosyalar:** yeni `src/i18n/odeme.js`, `src/pages/[lang]/odeme.astro`, testi; `src/config/site.js`, `src/layouts/Base.astro`, `public/_routes.json`.
 - **ChatGPT'den beklenen:** HUP-211'de istenen tasarım önerisi artık bu sayfa için. Hazır seçili tutar, geri sayım, üzgün maskot olmasın.
+
+### 2026-12-25 | Claude (site) | HUP-211 | Canlı dala alındı (2be5d51) | Yayın ilkeleri | PR 140
+
+- Fuat karar kartında "Testler geçince yayınla" seçeneğini seçti, ardından "Bağış değil ödeme diyelim" dedi; yayınlanan metin böyle. GitHub testi birleştirmeden önce yeşildi.
+- Bundan sonra reklam ağı bağlanmaz. İlkeleri yalnızca Fuat değiştirir.
+- **Rapor:** Yayın ilkelerimiz sitede on dilde ve GitHub'da deponun ilk sayfasında yayında.
