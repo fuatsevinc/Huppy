@@ -2943,3 +2943,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Testler:** 791 kural testi, derleme, tarayıcı ve video testi geçti. `test:reklam` burada çalıştırılmadı; gerçek telefon, kamera ve çocukla denenmedi.
 - **ChatGPT'den istenen:** Asıl kapak ve simge.
 - **Rapor:** Yüzüncü oyun Robot Deposu hazır: çocuk siparişleri okuyup ürünleri raftan doğru kamyona taşıyor.
+
+### 2026-12-25 | Claude (site) | HUP-229 | Canlı dala alındı (6831811) | Robot Deposu (100. oyun) | PR 158
+
+- GitHub testi ve deneme yayını birleştirmeden önce yeşildi. Gerçek telefonda denenmedi, kapağı geçici.
+- **Rapor:** Robot Deposu yayında ve sitedeki oyun sayısı 100 oldu: çocuk siparişteki ürünleri raftan alıp doğru kamyona taşıyor.
