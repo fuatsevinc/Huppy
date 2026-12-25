@@ -155,6 +155,7 @@ export default {
       pose: 'Kéo tay và chân cho giống tư thế mẫu',
       free: 'Chạm vào hình để tô màu, kéo ở chỗ trống để tạo dây',
     },
+    near: 'Nhìn gần', nearBack: 'Trở lại trò chơi', nearIn: 'Gần hơn', nearOut: 'Xa hơn', nearNext: 'Tiếp theo', nearPrev: 'Trước đó', nearHand: 'Xoay bằng tay, dang hai tay để phóng to', nearTouch: 'Xoay bằng một ngón, phóng to bằng hai ngón',
     watch: 'Hãy xem', turn: 'Đến lượt bạn', rewatch: 'Xem lại nhé', bravo: 'Giỏi lắm!',
     rpsCount: ['Búa', 'Bao', 'Kéo', 'Ra tay!'], rpsResult: ['Hòa', 'Bạn thắng!', 'Bạn thua'], rpsHand: 'Đưa tay ra', you: 'Bạn', computer: 'Máy tính',
     bodyLost: 'Không thấy bạn, hãy quay lại', bodyFront: 'Đứng trước camera', bodyFeet: 'Lùi lại để thấy bàn chân', bodyHead: 'Lùi lại để thấy đầu', bodyRight: 'Sang phải một chút', bodyLeft: 'Sang trái một chút', bodyNear: 'Lại gần một chút', bodyGood: 'Tốt lắm, đứng yên đó',

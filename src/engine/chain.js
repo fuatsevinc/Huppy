@@ -38,6 +38,8 @@ Object.assign(Game.prototype, {
     return { slot: grid(n, two ? Math.ceil(n / 2) : n, W * .52, top, W * .92, ch, slim && !two ? .76 : .72, U * .31), card: grid(m, cols, W * .5, y1, W * .96, Math.min(end - y1, U * (m > cols ? .56 : .3)), .94, U * .3), sun: { x: W * .1, y: U * (slim ? .52 : .43), r: U * .038 }, text: { x: W * .54, y: U * (slim ? .55 : .455), z: U * .05, w: W * .74 }, stars: { x: W * .5, y: U * (slim ? .45 : .385), r: U * .034 }, robot: null };
   },
   chainSpots() { const Q = this.chain_; if (Q?.phase !== 'plan') return []; const P = this.chainPlace(); return Q.deck.map((k, i) => ({ id: k, i, ...P.card(i) })).filter(b => !Q.got.includes(b.id)).map(b => ({ ...b, r: Math.min(b.w, b.h) / 2 })); },
+  // Yakından bakılabilecekler (closeup.js).
+  chainCloseups() { const Q = this.chain_; return Q?.phase !== 'plan' ? [] : [...Q.got, ...Q.deck.filter(k => !Q.got.includes(k))].map(k => ({ name: 'h-' + k, label: T.beings[BEINGS.indexOf(k)] })); },
   chainDeal() { const o = this.chain_, R = RULES[this.mode.id], k = (o?.k ?? -1) + 1, { line, cards } = newChain(R.maps[k], o?.line); this.chain_ = { k, line, deck: R.give ? cards.filter(c => c !== line[0]) : cards, got: R.give ? [line[0]] : [], at: [0], wrong: 0, no: 9, bad: null, why: 2, phase: 'plan', t: 0, idle: 0, hold: {}, lock: null, over: false }; },
   chainStars() { return Math.max(1, 3 - this.chain_.wrong); },
   chain(dt, hands) {

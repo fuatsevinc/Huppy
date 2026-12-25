@@ -34,6 +34,8 @@ Object.assign(Game.prototype, {
     const Z = wide ? H * .64 : Math.min(W * .62, (end - top) * .95);
     return { r, at: i => ({ x: i % 2 ? W - (wide ? W * .12 : r * 1.2) : wide ? W * .12 : r * 1.2, y: mid + ((i / 2 | 0) - (rows - 1) / 2) * gap }), bot: { x: W / 2, y: wide ? H * .6 : mid, z: Z }, text: wide ? { x: W * .4, y: H * .2, z: H * .055, w: W * .42 } : { x: W * .5, y: U * (slim ? .55 : .455), z: U * .05, w: W * .9 }, stars: wide ? { x: W * .4, y: H * .085, r: Math.min(H * .035, W * .022) } : { x: W * .5, y: U * (slim ? .45 : .385), r: U * .034 } };
   },
+  // Yakından bakılabilecekler (closeup.js).
+  weatherCloseups() { return this.weatherSpots().map(b => ({ name: 'c-' + b.kind })); },
   weatherSpots() { const Q = this.weather_; if (Q?.phase !== 'plan') return []; const P = this.weatherPlace(); return Q.opts.map((o, i) => ({ ...o, id: i, o, r: P.r, ...P.at(i) })).filter(b => !b.o.used); },
   weatherDeal() { const o = this.weather_, k = (o?.k ?? -1) + 1, list = o?.list || newForecast(this.mode.id); this.weather_ = { k, list, sky: list[k].sky, step: 0, opts: list[k].steps[0].map(q => ({ ...q })), worn: [], wrong: 0, miss: 0, no: 9, bad: -1, phase: 'plan', t: 0, st: 0, idle: 0, hold: {}, lock: null, face: o?.face, over: false }; },
   weatherStars() { return Math.max(1, 3 - this.weather_.wrong); },

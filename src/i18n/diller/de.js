@@ -155,6 +155,7 @@ export default {
       pose: 'Ziehe Hände und Füße in die gezeigte Pose',
       free: 'Tippe ein Bild an und färbe es, ziehe im Freien eine Saite',
     },
+    near: 'Aus der Nähe ansehen', nearBack: 'Zurück zum Spiel', nearIn: 'Näher', nearOut: 'Weiter weg', nearNext: 'Weiter', nearPrev: 'Zurück', nearHand: 'Dreh es mit der Hand, zieh beide Hände auseinander', nearTouch: 'Dreh es mit dem Finger, zoome mit zwei Fingern',
     watch: 'Schau zu', turn: 'Du bist dran', rewatch: 'Schau noch mal', bravo: 'Super!',
     rpsCount: ['Schere', 'Stein', 'Papier', 'Zeig!'], rpsResult: ['Unentschieden', 'Gewonnen!', 'Verloren'], rpsHand: 'Zeig deine Hand', you: 'Du', computer: 'Computer',
     bodyLost: 'Ich sehe dich nicht, komm zurück', bodyFront: 'Stell dich vor die Kamera', bodyFeet: 'Geh zurück, bis man deine Füße sieht', bodyHead: 'Geh zurück, bis man deinen Kopf sieht', bodyRight: 'Etwas nach rechts', bodyLeft: 'Etwas nach links', bodyNear: 'Komm etwas näher', bodyGood: 'Super, bleib so',

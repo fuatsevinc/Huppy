@@ -157,6 +157,7 @@ export default {
       pose: 'Ellerini ve ayaklarını sürükle, pozu yap',
       free: 'Resme dokunup boya, boş yerden çekip tel ger',
     },
+    near: 'Yakından bak', nearBack: 'Oyuna dön', nearIn: 'Yaklaştır', nearOut: 'Uzaklaştır', nearNext: 'Sonraki', nearPrev: 'Önceki', nearHand: 'Elinle çevir, iki elini açınca yaklaşır', nearTouch: 'Parmağınla çevir, iki parmakla yaklaştır',
     watch: 'İzle', turn: 'Sıra sende', rewatch: 'Tekrar izle', bravo: 'Bravo!',
     rpsCount: ['Taş', 'Kağıt', 'Makas', 'Göster!'], rpsResult: ['Berabere', 'Kazandın!', 'Kaybettin'], rpsHand: 'Elini göster', you: 'Sen', computer: 'Bilgisayar',
     bodyLost: 'Seni göremiyorum, ekrana dön', bodyFront: 'Kameranın karşısına geç', bodyFeet: 'Geri çekil, ayakların görünsün', bodyHead: 'Geri çekil, başın görünsün', bodyRight: 'Biraz sağa gel', bodyLeft: 'Biraz sola gel', bodyNear: 'Biraz yaklaş', bodyGood: 'Harika, öyle kal',
