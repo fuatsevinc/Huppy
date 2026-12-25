@@ -56,6 +56,7 @@ import '../engine/lamp.js';
 import '../engine/boxes.js';
 import '../engine/facts.js';
 import '../engine/mask.js';
+import '../engine/statue.js';
 import '../engine/brick.js';
 import '../engine/sling.js';
 import '../engine/sketch.js';
@@ -106,6 +107,7 @@ const CONTENT = {
   row: { slug: 'uclu-sira', category: 'zihin', color: '#c2410c' },
   hockey: { slug: 'hava-hokeyi', category: 'hizli', color: '#0b5fa5' },
   color: { slug: 'boyama-kitabi', category: 'zihin', color: '#b4236f' },
+  statue: { slug: 'heykel-ol', category: 'beden', color: '#3c7fb8' },
   mask: { slug: 'maske-atolyesi', category: 'zihin', color: '#d6417f' },
   facts: { slug: 'bilgi-duellosu', category: 'zihin', color: '#4b2f8f' },
   boxes: { slug: 'nokta-ve-kutu', category: 'zihin', color: '#4c9a3f' },

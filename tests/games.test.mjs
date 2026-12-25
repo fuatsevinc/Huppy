@@ -18,6 +18,7 @@ import { drawFront } from '../src/engine/hand.js';
 import { apart, newCount } from '../src/engine/count.js';
 import { jellyAt, makeThrow, path, RULES as BEAM, THROWS } from '../src/engine/beam.js';
 import { flow, wrong } from '../src/engine/circuit.js';
+import { LEAST as LEAST_NOTES, RULES as STATUES } from '../src/engine/statue.js';
 import { newMasks, PARTS, RULES as MASK_RULES } from '../src/engine/mask.js';
 import { FACTS as QUESTIONS, RULES as FACT_RULES, wrapText } from '../src/engine/facts.js';
 import { fences, gift, robotFence, RULES as BOX_RULES } from '../src/engine/boxes.js';
@@ -2372,4 +2373,32 @@ test('maske atölyesi: maske yüzü izler, geçen ve kaybolan el seçmez, yüz g
 
 test('maske atölyesi: seçenekler, örnek ve maskot her ekranda ayrı durur', () => {
   for (const mode in MASK_RULES) for (const [W, H] of [[1280, 720], [1280, 640], [1280, 590], [960, 720], [640, 1280], [720, 1280], [640, 960], [720, 960]]) { const s = masker(mode, W, H), { g } = s, m = `${mode} ${W}x${H}`; maskReady(s); const P = g.maskPlace(), S = g.maskSpots(), M = MASK_RULES[mode].show && P.model; for (const a of S) { assert.ok(a.x - a.r >= 0 && a.x + a.r <= W && a.y - a.r > P.text.y + P.text.z * .5 && a.y + a.r < H * .895, `${m} sığar`); assert.ok(a.r > g.U * .07, `${m} küçük`); if (M) assert.ok(Math.hypot(a.x - M.x, a.y - M.y) > a.r + M.r, `${m} örnek`); } S.forEach((a, i) => S.slice(i + 1).forEach(b => assert.ok(Math.hypot(a.x - b.x, a.y - b.y) > a.r * 2.1, `${m} ara`))); if (M) assert.ok(M.y + M.r < H * .895 && M.y - M.r > P.text.y + P.text.z * .5, `${m} örnek yeri`); }
+});
+
+// --- Heykel ol ---
+const dancer = (mode, W = 1280, H = 720) => { const g = new Game('statue', W, H, null, { touch: true, mode }), t = new Touch(), step = (n = 1) => { for (let i = 0; i < n && !g.over; i++) g.update(1 / 60, t.hands(g, 1 / 60)); }; g.wait = 0; step(2); return { g, t, step }; };
+const danceOn = s => { let n = 0; while (s.g.statue_.phase === 'dance') { const c = s.g.statueSpots()[0]; if (c && n % 12 === 0) tap(s, c.x, c.y); s.step(1); assert.ok(n++ < 3000 && !s.g.over); } };
+
+test('heykel ol: dans, donma ve bitiş; hep duran oyuncu bütün heykelleri kazanır', () => {
+  for (const mode in STATUES) { const s = dancer(mode), { g } = s, R = STATUES[mode]; let notes = 0; for (let k = 0; k < R.n; k++) { assert.equal(g.statue_.k, k); assert.equal(g.hush, false); danceOn(s); assert.equal(g.hush, true, 'müzik susar'); assert.ok(g.statue_.got >= LEAST_NOTES); notes += g.statue_.got; assert.deepEqual(g.statueSpots(), []); s.step(Math.ceil((R.grace + R.still) * 60) + 4); assert.equal(g.statue_.phase, 'won', mode); s.step(140); } assert.ok(g.over); assert.equal(g.score, notes + R.n * 3); }
+});
+
+test('heykel ol: nota yakalanmadan müzik susmaz, robot kendi kendine yıldız vermez', () => {
+  const s = dancer('kolay'); s.step(60 * 40); assert.equal(s.g.statue_.phase, 'dance'); assert.equal(s.g.score, 0); assert.ok(s.g.statue_.notes.length <= 3);
+});
+
+test('heykel ol: süre tanınırken kıpırdamak serbest, sonra başka yere basmak ya da kaymak turu bitirir, oyun sürer', () => {
+  const s = dancer('orta'), { g, t } = s; danceOn(s); t.press(1, 300, 300); s.step(10); t.move(1, 700, 400); s.step(50); assert.equal(g.statue_.phase, 'freeze'); s.step(30); assert.equal(g.statue_.phase, 'freeze'); t.move(1, 706, 403); s.step(5); assert.equal(g.statue_.phase, 'freeze', 'küçük titreme sayılmaz'); t.move(1, 900, 400); s.step(2); assert.equal(g.statue_.phase, 'lost'); assert.equal(g.statue_.stars[0], false); t.release(1); s.step(150); assert.equal(g.statue_.phase, 'dance'); assert.equal(g.statue_.k, 1);
+  danceOn(s); s.step(60); tap(s, 640, 360); assert.equal(g.statue_.phase, 'lost');
+});
+
+test('heykel ol: kamerada titreyen el heykeldir, uzağa giden el değildir, kaybolan elin süresi işlemez', () => {
+  const run = (move, lost = () => false) => { const g = new Game('statue', 1280, 720, null, { mode: 'zor' }), h = { hs: 90, l: [] }; g.wait = 0; let i = 0; const at = (x, y) => { h.l = Array.from({ length: 21 }, (_, j) => ({ x: x + j % 3, y: y + j })); }; at(640, 400); g.update(1 / 60, [h]); while (g.statue_.phase === 'dance') { const c = g.statueSpots()[0]; if (c) at(c.x, c.y); g.update(1 / 60, [h]); assert.ok(i++ < 3000); } for (let k = 0; k < 320 && g.statue_.phase === 'freeze'; k++) { const [x, y] = move(k); h.lost = lost(k); at(640 + x, 400 + y); g.update(1 / 60, [h]); } return g.statue_; };
+  for (let k = 0; k < 20; k++) assert.equal(run(() => [(Math.random() - .5) * 24, (Math.random() - .5) * 24]).phase, 'won'); assert.equal(run(k => [k > 60 ? 60 : 0, 0]).phase, 'lost'); assert.equal(run(k => [k * .6, 0]).phase, 'lost', 'yavaş kayma da sayılır');
+  const Q = run(() => [0, 0], k => k > 60); assert.equal(Q.phase, 'freeze'); assert.ok(Q.still < 1);
+});
+
+test('heykel ol: notalar her ekranda sığar, birbirinden ve robottan ayrıdır, on dilin yazıları tamdır', async () => {
+  for (const [W, H] of [[1280, 720], [1280, 640], [1280, 590], [960, 720], [640, 1280], [720, 1280], [640, 960], [720, 960]]) { const s = dancer('zor', W, H), { g } = s, m = `${W}x${H}`; for (let k = 0; k < 40; k++) { s.step(8); const P = g.statuePlace(), S = g.statueSpots(); for (const a of S) { assert.ok(a.x - a.r >= 0 && a.x + a.r <= W && a.y - a.r * 1.17 > P.text.y + P.text.z * .5 && a.y + a.r < H * .895, `${m} sığar`); assert.ok(Math.hypot(a.x - P.bot.x, a.y - P.bot.y) > P.bot.z * .56 + a.r * .8, `${m} robot`); S.filter(b => b.id > a.id).forEach(b => assert.ok(Math.hypot(a.x - b.x, a.y - b.y) > a.r * 2.1, `${m} ara`)); } if (k % 4 === 3 && S[0]) { tap(s, S[0].x, S[0].y); if (g.statue_.phase !== 'dance') break; } } const P = g.statuePlace(); assert.ok(P.bot.y + P.bot.z * .5 < H * .895 && P.bot.x - P.bot.z / 2 >= 0, `${m} kaide`); }
+  const s = dancer('zor'); danceOn(s); assert.equal(s.g.turned(720, 1280).statue_, s.g.statue_); const find = o => o?.statueWords ? o : o && typeof o === 'object' ? Object.values(o).map(find).find(Boolean) : null; for (const l of ['tr', 'de', 'en', 'fr', 'es', 'it', 'nl', 'pt', 'vi', 'ja']) assert.equal(find({ ...(await import(`../src/i18n/diller/${l}.js`)) }).statueWords.length, 5, l);
 });
