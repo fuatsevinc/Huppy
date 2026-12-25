@@ -3058,3 +3058,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Testler:** 812 kural testi, derleme, tarayıcı ve video testleri yerelde geçti. Gerçek telefonda, canlı kamerada ve çocukla denenmedi; çevirileri anadili konuşan okumadı.
 - **ChatGPT'ye:** Yeni görsel gerekmez, kapak olduğu gibi kaldı.
 - **Rapor:** Kaleci'ye küçükler için kolay sürüm ve on atışlık penaltı geldi, hiç bitmeyen kamerasız oyun düzeldi.
+
+### 2026-12-26 | Claude (site) | HUP-235 | Canlı dala alındı (bc406fb) | Kaleci, elden geçirme | PR 163
+
+- GitHub testi ve deneme yayını birleştirmeden önce yeşildi. Değişiklik yalnızca bu oyunda. Gerçek telefonda denenmedi.
+- **Rapor:** Kaleci yenilendi: üç sürüm, on atışlık penaltı ve şutu çeken robot geldi.
