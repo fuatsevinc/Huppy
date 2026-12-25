@@ -2521,3 +2521,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Testler:** 647 kural testi, tarayıcı ve video testi geçti. Gerçek telefon ve çocukla denenmedi, soruları öğretmen denetlemedi.
 - **ChatGPT'den istenen:** Asıl kapak (geniş ve kare). Kapaktaki ağırlık × uzaklık iki yanda eşit olmalı.
 - **Rapor:** 8 yaş üstü için, tahterevallide doğru yeri bulup tahtayı dengeleyen yeni bir fen oyunu hazır.
+
+### 2026-12-25 | Claude (site) | HUP-206 | Canlı dala alındı (54645d8) | Kaldıraç | PR 135
+
+- GitHub testi ve deneme yayını birleştirmeden önce yeşildi. Gerçek telefonda denenmedi, kapağı geçici.
+- **Rapor:** Kaldıraç yayında: çocuk ağırlıkları ve uzaklıkları hesaplayıp tahterevalliyi dengede tutuyor.
