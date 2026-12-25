@@ -234,7 +234,7 @@ const jobs = {
     await p.route('**/pose_landmarker_lite.task', r => cut ? r.abort() : r.continue()); const pick = async () => { await p.click('#games'); await p.click('#g-kick'); await p.waitForSelector('#fault:not([hidden])', { timeout: 30000 }); };
     await pick(); assert.equal(await p.textContent('#ftitle'), 'Oyun yüklenemedi'); await shot(p, 'dosya-yok'); const again = p.waitForRequest('**/pose_landmarker_lite.task'); await p.click('#fix'); await again; await p.waitForFunction(() => !document.getElementById('fault').hidden && !document.getElementById('fix').disabled, null, { timeout: 30000 });
     await p.click('#fother'); await p.waitForSelector('#menu:not([hidden])'); await p.click('#games'); await p.waitForSelector('#fault:not([hidden])', { timeout: 30000 });   // menüyü seçim yapmadan kapatmak da boş ekranda bırakmaz
-    cut = false; await p.click('#fix'); await p.waitForFunction(() => window.__app.poser, null, { timeout: 60000 }); assert.ok(await p.isHidden('#fault')); await p.waitForFunction(() => window.__app.game.ask, null, { timeout: 30000 }); await p.context().close();
+    cut = false; await p.click('#fix'); await p.waitForFunction(() => window.__app.poser, null, { timeout: 60000 }); assert.ok(await p.isHidden('#fault')); if (await p.isVisible('#pick')) await p.click('#modes [data-v=klasik]'); await p.waitForFunction(() => window.__app.game.ask, null, { timeout: 30000 }); await p.context().close();
   },
   async 'ses: iPhone sessizdeyken de duyulacak türde açılır, kesilince geri gelir, çıkınca kapanır'() {
     // Chromium'da navigator.audioSession yoktur; yerine değeri saklayan bir nesne konur. Gerçek iPhone'un sessiz düğmesi burada denenemez.

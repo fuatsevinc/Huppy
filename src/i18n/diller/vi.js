@@ -158,6 +158,7 @@ export default {
     rpsCount: ['Búa', 'Bao', 'Kéo', 'Ra tay!'], rpsResult: ['Hòa', 'Bạn thắng!', 'Bạn thua'], rpsHand: 'Đưa tay ra', you: 'Bạn', computer: 'Máy tính',
     bodyLost: 'Không thấy bạn, hãy quay lại', bodyFront: 'Đứng trước camera', bodyFeet: 'Lùi lại để thấy bàn chân', bodyHead: 'Lùi lại để thấy đầu', bodyRight: 'Sang phải một chút', bodyLeft: 'Sang trái một chút', bodyNear: 'Lại gần một chút', bodyGood: 'Tốt lắm, đứng yên đó',
     robots: 'Bắt robot nào!', roomsRule: ['Mỗi hàng, cột và màu chỉ có một robot', 'Các robot không được chạm nhau'],
+    juggleHow: 'Chạm bóng bằng chỗ sáng lên ở hình bên trái', juggle: { ayak: 'Chân', diz: 'Đầu gối', kafa: 'Đầu' },
     popColor: 'Chỉ làm nổ bóng có màu ở phía trên',
     slingTips: { ku: 'Chụm tay lần nữa khi đang bay: tách làm ba', kr: 'Chụm tay lần nữa khi đang bay: tăng tốc', tu: 'Chạm khi đang bay: tách làm ba', tr: 'Chạm khi đang bay: tăng tốc' }, slingAgain: 'Thử lại nhé!',
     xrayParts: ['Ngón cái', 'Ngón trỏ', 'Ngón giữa', 'Ngón áp út', 'Ngón út', 'Cổ tay', 'Lòng bàn tay'], xrayOnly: 'Chỉ để thấy phần này trong cửa sổ: {part}', xrayHa: 'Ha ha ha!', xrayNote: 'Đây là hình vẽ, không phải ảnh X-quang thật',
@@ -227,6 +228,7 @@ export default {
       molecule: { resim: 'Nhìn hình', formul: 'Đọc công thức', buyuk: 'Phân tử lớn' },
       float: { kolay: 'Đồ vật quen thuộc: từ 4 tuổi', sasirtan: 'Đồ vật bất ngờ', uclu: 'Ba món cùng lúc' },
       train: { renk: 'Màu sắc: từ 4 tuổi', sekil: 'Hình dạng', ikisi: 'Màu và hình', sayi: 'Số: từ 6 tuổi' },
+      kick: { klasik: 'Cổ điển: 3 mạng', kolay: 'Dễ: từ 4 tuổi', numara: 'Kỹ thuật: chân, gối, đầu' },
       pop: { klasik: 'Cổ điển: 45 giây', sakin: 'Nhẹ nhàng: từ 2 tuổi', renk: 'Săn màu: 3 mạng' },
       sling: { kolay: 'Dễ: từ 5 tuổi', cam: 'Vừa: kính và lò xo', usta: 'Cao thủ: 3 mạng' },
       xray: { serbest: 'Tự do: cả nhà cùng vui', gorev: 'Nhiệm vụ: 90 giây' },
@@ -267,9 +269,9 @@ export default {
   games: {
     kick: {
       name: 'Tâng bóng bằng chân', how: 'Giữ bóng trên không bằng chân, đầu gối và đầu',
-      about: 'Bóng rơi từ trên xuống, bạn tâng bóng bằng chân, đầu gối hoặc đầu. Mỗi lần tâng được 1 điểm, đánh đầu được 2 điểm. Bóng chạm đất ba lần thì hết lượt.',
+      about: 'Bóng rơi từ trên xuống, bạn giữ bóng trên không bằng chân, đầu gối hoặc đầu. Ở bản cổ điển, bạn có ba mạng và bóng ngày càng nhanh. Ở bản dễ, bóng to và chậm, bạn không mất mạng. Ở bản kỹ thuật, chạm đúng chỗ được yêu cầu thì được 3 điểm.',
       steps: ['Lùi lại cho đến khi thấy được từ đầu đến chân.', 'Khi bóng rơi xuống, nhấc chân lên và đưa vào dưới bóng.', 'Tâng bóng liên tục, đừng để bóng chạm đất.'],
-      tips: ['Chỉ cần nhấc chân nhẹ, không cần đá mạnh.', 'Bước một bước về phía bóng đang rơi.', 'Chân đứng yên chỉ làm bóng nảy yếu và không có điểm.'],
+      tips: ['Chỉ cần nhấc chân nhẹ, không cần đá mạnh.', 'Bước một bước về phía bóng đang rơi.', 'Chân đứng yên chỉ làm bóng nảy yếu và không có điểm.', 'Cứ năm lần chạm liên tiếp không để bóng rơi được thêm 3 điểm.', 'Ở bản cổ điển, để bóng chạm ngôi sao lơ lửng thì được 3 điểm.', 'Khi chơi không camera, độ cao chỗ chạm rất quan trọng: thấp là chân, ngang hông là gối, ngang đầu là đầu.'],
     },
     keeper: {
       name: 'Thủ môn', how: 'Cản bóng bằng tay, chân và thân người',
