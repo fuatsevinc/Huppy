@@ -44,6 +44,8 @@ Object.assign(Game.prototype, {
     const { tank: K, signs } = this.floatPlace(); for (const [k, s] of Object.entries(signs)) if (Math.abs(p.x - s.x) < s.w / 2 && Math.abs(p.y - s.y) < s.h / 2) return k;
     return p.y > K.rim - this.U * .03 && p.y < K.floor + this.U * .05 && p.x > K.l && p.x < K.r && Math.abs(p.x - K.mid) > K.dead ? p.x < K.mid ? 'up' : 'down' : undefined;
   },
+  // Yakından bakılabilecekler (closeup.js).
+  floatCloseups() { const S = this.float_; return !S || S.won ? [] : S.things.map(t => ({ name: t.kind })); },
   floatSpots() { const S = this.float_; if (!S) return []; const { tank: K, hint } = this.floatPlace(), y = (K.top + K.floor) / 2; return [...S.things.filter(t => !t.side), { x: (K.l + K.mid) / 2, y }, { x: (K.r + K.mid) / 2, y }, hint]; },
   floatDeal(k) {
     const old = this.float_, list = old?.list || newPool(this.mode.id); this.grips?.clear(); this.chosen = null;

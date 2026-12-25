@@ -154,6 +154,7 @@ export default {
       pose: 'Drag the hands and feet to match the pose',
       free: 'Tap a picture to paint it, drag on empty space to make a string',
     },
+    near: 'Look closely', nearBack: 'Back to the game', nearIn: 'Closer', nearOut: 'Farther', nearNext: 'Next', nearPrev: 'Previous', nearHand: 'Turn it with your hand, spread both hands to zoom', nearTouch: 'Turn it with a finger, zoom with two fingers',
     watch: 'Watch', turn: 'Your turn', rewatch: 'Watch again', bravo: 'Well done!',
     rpsCount: ['Rock', 'Paper', 'Scissors', 'Show!'], rpsResult: ['Draw', 'You win!', 'You lose'], rpsHand: 'Show your hand', you: 'You', computer: 'Computer',
     bodyLost: 'I can’t see you, come back', bodyFront: 'Stand in front of the camera', bodyFeet: 'Step back to show your feet', bodyHead: 'Step back to show your head', bodyRight: 'Move a little to the right', bodyLeft: 'Move a little to the left', bodyNear: 'Come a little closer', bodyGood: 'Great, stay there',

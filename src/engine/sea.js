@@ -28,6 +28,8 @@ Object.assign(Game.prototype, {
   // i'inci hazinenin yeri: satırlar ortalanır, sıra düz durmasın diye biraz oynatılır.
   seaAt(i) { const P = this.seaPlace(), n = DIVE[this.mode.id].n, row = i / P.cols | 0, rows = Math.ceil(n / P.cols), count = Math.min(P.cols, n - row * P.cols), k = Math.sin(i * 7.3 + 1); return { x: P.x0 + (i % P.cols - (count - 1) / 2) * P.gap, y: P.y0 + (row - (rows - 1) / 2) * P.row + k * Math.max(0, P.row / 2 - P.r * 1.12) * .7, r: P.r }; },
   seaSpots() { const S = this.sea_; return S ? [...S.loot.map((_, i) => this.seaAt(i)).filter((_, i) => !S.got.has(i)), this.seaPlace().hint] : []; },
+  // Yakından bakılabilecekler (closeup.js).
+  seaCloseups() { const S = this.sea_; return !S || S.won || S.peek <= 0 ? [] : S.want.map(name => ({ name })); },
   seaDeal(k) {
     const old = this.sea_, list = old?.list || newDives(this.mode.id), q = list[k], M = DIVE[this.mode.id], n = Math.round(M.fish * M.n);
     this.sea_ = { list, k, loot: q.loot, want: q.want, got: new Map(), t: 0, idle: 0, wrong: 0, hints: 0, glow: null, over: 0, no: 9, won: 0, peek: M.hide || Infinity, hold: q.loot.map(() => 0), lock: q.loot.map(() => false), nope: q.loot.map(() => 9), fish: [] }; const S = this.sea_, order = mixed(q.loot.map((_, i) => i));

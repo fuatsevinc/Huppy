@@ -154,6 +154,7 @@ export default {
       pose: 'Fais glisser les mains et les pieds pour copier la pose',
       free: 'Touche une image pour la peindre, glisse dans le vide pour tendre une corde',
     },
+    near: 'Regarder de près', nearBack: 'Retour au jeu', nearIn: 'Plus près', nearOut: 'Plus loin', nearNext: 'Suivant', nearPrev: 'Précédent', nearHand: 'Tourne avec la main, écarte les deux mains pour zoomer', nearTouch: 'Tourne avec un doigt, zoome avec deux doigts',
     watch: 'Regarde', turn: 'À toi', rewatch: 'Regarde encore', bravo: 'Bravo !',
     rpsCount: ['Pierre', 'Feuille', 'Ciseaux', 'Montre !'], rpsResult: ['Égalité', 'Gagné !', 'Perdu'], rpsHand: 'Montre ta main', you: 'Toi', computer: 'Ordinateur',
     bodyLost: 'Je ne te vois plus, reviens', bodyFront: 'Place-toi devant la caméra', bodyFeet: 'Recule, on doit voir tes pieds', bodyHead: 'Recule, on doit voir ta tête', bodyRight: 'Un peu à droite', bodyLeft: 'Un peu à gauche', bodyNear: 'Approche-toi un peu', bodyGood: 'Parfait, reste comme ça',

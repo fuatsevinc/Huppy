@@ -55,6 +55,7 @@ import { newForecast, RULES as CLOSET, SKIES, SKY_KEYS } from '../src/engine/wea
 import { KINDS as LIFE_KINDS, LIVES, newGarden, RULES as GARDEN } from '../src/engine/grow.js';
 import { apart as apartOnMap, CITIES, GAP as MAP_GAP, newAtlas, RULES as ATLAS, spotOf, VIEWS } from '../src/engine/atlas.js';
 import { COUNTRIES } from '../src/engine/atlas-data.js';
+import { Closeup, FARTHEST, NEAREST, TILT } from '../src/engine/closeup.js';
 import { FACTS, newTrip, PLANETS, RULES as TRIPS, SIZES as GLOBES } from '../src/engine/solar.js';
 import { ALSO, BEINGS, EATS, RULES as CHAINS, chains, eats, might, newChain } from '../src/engine/chain.js';
 import { RULES as ECHOES, deal as echoDeal, drift } from '../src/engine/echo.js';
@@ -2375,6 +2376,37 @@ test('bilgi düellosu: kamerada geçen, kaybolan ve önceden duran parmak cevap 
 test('bilgi düellosu: soru, yarış ve kartlar her ekrana sığar', () => {
   for (const mode in FACT_RULES) for (const [W, H] of [[1280, 720], [1280, 640], [1280, 590], [960, 720], [640, 1280], [720, 1280], [640, 960], [720, 960]]) { const g = new Game('facts', W, H, null, { touch: true, mode }), { ask: a, race: r, cards: C } = g.factsPlace(), m = `${mode} ${W}x${H}`; assert.ok(a.y - a.h / 2 >= (W > H ? 0 : g.U * .3), `${m} soru`); assert.ok(a.y + a.h / 2 < r.y + r.h * .1, `${m} yarış`); assert.equal(C.length, mode === 'iki' ? 6 : 3); C.forEach((c, i) => { assert.ok(c.x - c.w / 2 > 0 && c.x + c.w / 2 < W && c.y - c.h / 2 > r.y + r.h && c.y + c.h / 2 < H * .895, `${m} kart`); assert.ok(Math.min(c.w, c.h) > g.U * .11, `${m} küçük`); C.slice(i + 1).forEach(b => assert.ok(Math.abs(b.x - c.x) >= (b.w + c.w) / 2 || Math.abs(b.y - c.y) >= (b.h + c.h) / 2, `${m} üst üste`)); }); }
   const x = { measureText(s) { return { width: s.length * parseFloat(this.font.split(' ')[1]) * .55 }; } }, o = wrapText(x, 'En quelle année a-t-on marché sur la Lune pour la première fois ?', 540, 120, 44); assert.ok(o.lines.length > 1 && o.lines.length * o.z * 1.12 <= 120 && o.z > 20);
+});
+
+// ---- Yakından bak
+const NEARS = ['solar', 'homes', 'chain', 'dig', 'grow', 'recycle', 'weather', 'sea', 'seek', 'float'];
+test('Yakından bak: on oyunun her sürümünde bakılacak nesne vardır, resmi durur', () => {
+  // Kanca her karede bağımsız değişkensiz çağrılır: aynı adlı başka bir yöntem oyunu durdurur.
+  assert.deepEqual(GAMES.filter(g => Game.prototype[g.id + 'Closeups']).map(g => g.id).sort(), [...NEARS].sort()); for (const id of NEARS) assert.equal(Game.prototype[id + 'Closeups'].length, 0, id);
+  for (const id of NEARS) for (const m of GAMES.find(g => g.id === id).modes) {
+    const g = new Game(id, 720, 1280, null, { touch: true, mode: m.id }); g.wait = 0; let list = []; for (let i = 0; i < 90; i++) { g.update(1 / 30, []); list = g[id + 'Closeups'](); if (list.length) break; }
+    if (id === 'dig' && m.id === 'kolay') { assert.equal(list.length, 0, 'kazı bitmeden dinozorlar gösterilmez'); g.dig_.phase = 'sor'; for (let i = 0; i < 40; i++) g.update(1 / 30, []); list = g.digCloseups(); }
+    assert.ok(list.length, `${id} ${m.id}`); for (const o of list) { assert.ok(existsSync(new URL('../public/' + spriteFile(o.name), import.meta.url)), o.name); if (['chain', 'dig'].includes(id)) assert.ok(o.label, o.name); }
+  }
+  for (const k of ['gunes', ...PLANETS]) assert.ok(existsSync(new URL(`../public/${spriteFile('kure-' + k)}`, import.meta.url)), k);
+});
+test('Yakından bak: adsız sürümde gezegenin adı yazmaz, yerindeki gezegene dokununca açılır', () => {
+  assert.ok(orbiter('kolay').g.solarCloseups().every(o => o.label)); assert.ok(orbiter('usta').g.solarCloseups().every(o => !o.label));
+  const s = orbiter('kolay'), { g } = s, k = PLANETS.find(k => g.solar_.in.has(k)), p = g.solarPlace().at(PLANETS.indexOf(k)); tap(s, p.x, p.y); s.step(2); assert.equal(g.look, 'g-' + k); assert.equal(g.solar_.wrong, 0);
+});
+test('Yakından bak: kamerada yerindeki gezegenin üstünde durunca bir kez açılır, geçerken açılmaz', () => {
+  const g = new Game('solar', 1280, 720, null, { mode: 'kolay' }), h = { id: 1, hs: 90, l: [] }, pose = p => { h.l = Array.from({ length: 21 }, (_, i) => ({ x: p.x + (i % 4 - 1.5) * 40, y: p.y + (i === 0 ? 100 : i >= 8 ? -80 : 0) })); h.l[8] = { ...p }; h.l[4] = { x: p.x - 90, y: p.y + 40 }; }, go = n => { for (let i = 0; i < n; i++) g.update(1 / 60, [h]); };
+  pose({ x: 640, y: 40 }); g.wait = 0; g.met = true; go(60); const i = PLANETS.findIndex(k => g.solar_.in.has(k)); pose(g.solarPlace().at(i)); go(30); assert.ok(!g.look); pose({ x: 640, y: 40 }); go(5); pose(g.solarPlace().at(i)); go(100); assert.equal(g.look, 'g-' + PLANETS[i]); g.look = null; go(200); assert.ok(!g.look, 'el çekilmeden yeniden açılmaz');
+});
+test('Yakından bak: el çevirir, iki el ve çimdik yaklaştırır, sınırlar aşılmaz', () => {
+  const W = 1280, H = 720, list = [{ name: 'g-mars' }, { name: 'g-dunya' }], mk = () => { const c = new Closeup(list); c.step(1 / 30, [], W, H); return c; }, hand = (pose, x, y) => { const l = handAt(pose, x, y, 200); return { l, hs: Math.hypot(l[9].x - l[0].x, l[9].y - l[0].y) }; }, move = (h, pose, x, y) => Object.assign(h, hand(pose, x, y));
+  let c = mk(), h = hand('open', 560, 460); c.step(1 / 30, [h], W, H); let y = c.yaw; for (let i = 1; i <= 10; i++) { move(h, 'open', 560 + i * 12, 460); c.step(1 / 30, [h], W, H); } assert.ok(c.yaw > y + .4); assert.equal(c.want, 1, 'tek el boyu değiştirmez');
+  y = c.yaw; c.step(1 / 30, [], W, H); assert.ok(c.yaw > y, 'bırakınca biraz daha döner'); for (let i = 0; i < 200; i++) c.step(1 / 30, [], W, H); y = c.yaw; c.step(1 / 30, [], W, H); assert.ok(c.yaw - y < .001, 'sonra durur');
+  c = mk(); const a = hand('open', 500, 460), b = hand('open', 780, 460); c.step(1 / 30, [a, b], W, H); y = c.yaw; move(a, 'open', 360, 460); move(b, 'open', 920, 460); c.step(1 / 30, [a, b], W, H); assert.ok(Math.abs(c.want - 2) < .05); assert.equal(c.yaw, y, 'iki el çevirmez');
+  c = mk(); h = hand('open', 640, 460); const hold = (pose, n, x = 640) => { for (let i = 0; i < n; i++) { move(h, pose, x, 460); c.step(1 / 30, [h], W, H); } }; hold('open', 5); hold('pinch', 5); assert.equal(c.want, 1); hold('open', 5); assert.ok(c.want > 1.3, 'çimdiği açmak yaklaştırır');
+  c = mk(); hold('open', 5); hold('pinch', 5); for (let i = 1; i <= 8; i++) hold('pinch', 1, 640 + i * 14); hold('open', 5, 752); assert.equal(c.want, 1, 'tutup çevirdikten sonra açılan el boyu değiştirmez');
+  for (let i = 0; i < 20; i++) c.closer(2); assert.equal(c.want, NEAREST); for (let i = 0; i < 20; i++) c.closer(.5); assert.equal(c.want, FARTHEST); for (let i = 0; i < 90; i++) c.step(1 / 30, [], W, H, { keys: { x: 0, y: 1 } }); assert.ok(c.pitch <= TILT); c.next(-1); assert.equal(c.item.name, 'g-dunya'); assert.equal(c.want, 1);
+  const f = { x: 640, y: 380 }; c = mk(); c.step(1 / 30, [f], W, H, { touch: true }); y = c.yaw; f.x += 40; c.step(1 / 30, [f], W, H, { touch: true }); assert.ok(c.yaw > y);
 });
 
 // --- Maske atölyesi ---

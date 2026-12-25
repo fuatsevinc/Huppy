@@ -1,4 +1,4 @@
-// Kapaklar ve oyun resimleri için küçük 3B atölyesi. Yalnızca üretim sırasında çalışır, siteye girmez.
+// Kapaklar ve oyun resimleri için küçük 3B atölyesi. Resimler üretim sırasında çizilir; aynı modelleri sitede "yakından bak" ekranı da kurar (src/engine/closeup3d.js).
 // Birim pikseldir: x sağa, y aşağı, z izleyiciye doğru. Sahne içinde y ters çevrilir.
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
@@ -8,9 +8,9 @@ export const cv = (w, h) => { const c = document.createElement('canvas'); c.widt
 export const V = (x, y, z = 0) => new THREE.Vector3(x, -y, z);
 let seed = 7; export const rand = (a = 0, b = 1) => { seed = (seed * 16807) % 2147483647; return a + seed / 2147483647 * (b - a); }; export const reseed = n => { seed = n; };
 
-const R = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
+export const RENDERER = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true }), R = RENDERER;
 R.toneMapping = THREE.NeutralToneMapping; R.toneMappingExposure = 1.02; R.shadowMap.enabled = true; R.localClippingEnabled = true; R.shadowMap.type = THREE.VSMShadowMap;
-const ENV = new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(), .035).texture;
+export const ENV = new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(), .035).texture;
 
 // Parlak yüzeyler için stüdyo: solda büyük bir ışık kutusu, sağda ince bir şerit, altta yumuşak yansıma.
 export const STUDIO = (() => { const s = new THREE.Scene(); s.background = new THREE.Color('#7f8794'); const p = (w, h, x, y, z, k) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(k, k, k), side: THREE.DoubleSide })); m.position.set(x, y, z); m.lookAt(0, 0, 0); s.add(m); }; p(5, 6, -6, 6, 7, 11); p(1.2, 9, 9, 1, 3, 6); p(14, 14, 0, 11, -2, 1.6); p(12, 5, 2, -9, 4, .9); return new THREE.PMREMGenerator(R).fromScene(s, .01).texture; })();
@@ -44,9 +44,15 @@ export const texture = (w, h, f) => { const [c, x] = cv(w, h); f(x, w, h); const
 // Küre yüzeyini yön vektörüne göre boyar.
 export const globe = (f, size = 1024) => texture(size, size / 2, (x, w, h) => { const d = x.createImageData(w, h), c = new THREE.Color(), n = new THREE.Vector3(); for (let j = 0, i = 0; j < h; j++) for (let k = 0; k < w; k++, i += 4) { const u = k / w * TAU, v = (j + .5) / h * Math.PI; n.set(-Math.cos(u) * Math.sin(v), Math.cos(v), Math.sin(u) * Math.sin(v)); c.set(f(n)); d.data.set([c.r ** (1 / 2.2) * 255, c.g ** (1 / 2.2) * 255, c.b ** (1 / 2.2) * 255, 255], i); } x.putImageData(d, 0, 0); });
 
+// Hazır boyanmış yüzey varsa (SKINS) o kullanılır, yoksa burada boyanır.
+export const SKINS = new Map(), skin = (name, f, size) => { const i = SKINS.get(name); if (!i) return globe(f, size); const t = new THREE.Texture(i); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; t.needsUpdate = true; return t; };
+
 // ---- yumuşak birleşen biçimler: uzaklık alanından yüzey çıkarır (surface nets)
 export const cap = (a, b, ra, rb = ra) => ({ a, b, ra, rb }), egg = (c, x, y, z) => ({ c, r: new THREE.Vector3(x, y, z) });
+// Oyun sırasında kurulan modellerde yüzey biraz daha seyrek örülür, telefon beklemesin.
+let fine = 1; export const detail = k => { fine = k; };
 export function blob(parts, k, m, res = 84) {
+  res = Math.round(res * fine);
   const lo = new THREE.Vector3(1e9, 1e9, 1e9), hi = lo.clone().negate();
   for (const p of parts) for (const [c, r] of p.c ? [[p.c, p.r]] : [[p.a, new THREE.Vector3().setScalar(p.ra)], [p.b, new THREE.Vector3().setScalar(p.rb)]]) { lo.min(c.clone().sub(r)); hi.max(c.clone().add(r)); }
   lo.subScalar(k + 2); hi.addScalar(k + 2); const L = hi.clone().sub(lo), h = Math.max(L.x, L.y, L.z) / res, nx = Math.ceil(L.x / h) + 2, ny = Math.ceil(L.y / h) + 2, nz = Math.ceil(L.z / h) + 2;

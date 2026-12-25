@@ -154,6 +154,7 @@ export default {
       pose: '手と足を動かして、お手本と同じポーズにしよう',
       free: '絵をタップすると色がぬれるよ。何もない所を引っぱると糸になるよ',
     },
+    near: '近くで見る', nearBack: 'ゲームにもどる', nearIn: '近づける', nearOut: '遠ざける', nearNext: 'つぎ', nearPrev: 'まえ', nearHand: '手で回そう。両手を広げると近づくよ', nearTouch: '指で回そう。2本の指で大きくできるよ',
     watch: 'よく見てね', turn: 'きみの番だよ', rewatch: 'もう一回見てね', bravo: 'よくできました！',
     rpsCount: ['グー', 'パー', 'チョキ', 'ポン！'], rpsResult: ['あいこ', '勝ち！', '負け'], rpsHand: '手を見せてね', you: 'きみ', computer: 'コンピューター',
     bodyLost: '見えないよ。もどってきてね', bodyFront: 'カメラの前に立ってね', bodyFeet: '足がうつるまで下がってね', bodyHead: '頭がうつるまで下がってね', bodyRight: '少し右に動いてね', bodyLeft: '少し左に動いてね', bodyNear: '少し近づいてね', bodyGood: 'いいね、そのままで',

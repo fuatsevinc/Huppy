@@ -48,6 +48,8 @@ Object.assign(Game.prototype, {
   },
   recycleAt(i) { const P = this.recyclePlace(), n = this.recycle_.bins.length, row = i / P.cols | 0, rows = Math.ceil(n / P.cols), count = Math.min(P.cols, n - row * P.cols); return { x: P.cx + (i % P.cols - (count - 1) / 2) * P.gap, y: P.cy + (row - (rows - 1) / 2) * P.rowGap, s: P.s }; },
   recycleOver(p, pad = .52) { const i = this.recycle_.bins.findIndex((_, i) => { const b = this.recycleAt(i); return Math.abs(p.x - b.x) < b.s * pad && Math.abs(p.y - b.y) < b.s * (pad + .06); }); return i < 0 ? undefined : i; },
+  // Yakından bakılabilecekler (closeup.js).
+  recycleCloseups() { const S = this.recycle_; return !S || S.won ? [] : S.things.map(t => ({ name: 'a-' + t.kind })); },
   recycleSpots() { const S = this.recycle_; return S ? [...S.things, ...S.bins.map((_, i) => this.recycleAt(i)), this.recyclePlace().hint] : []; },
   recycleDeal(k) {
     const old = this.recycle_, lang = old?.lang || globalThis.document?.documentElement?.lang || 'tr', list = old?.list || newShift(this.mode.id, lang), q = list[k]; this.grips?.clear(); this.chosen = null;

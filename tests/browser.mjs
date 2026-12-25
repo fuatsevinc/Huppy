@@ -125,6 +125,16 @@ const jobs = {
     await go({ x: .1, y: .9 }); await p.click('#clear'); assert.equal(await p.evaluate(() => window.__app.game.windows.length), 0);
     await p.click('#games'); await p.click('#g-pop'); await p.click('#modes [data-v=klasik]'); await p.waitForFunction(() => window.__app.game.id === 'pop' && window.__app.game.t > .5, null, { timeout: 60000 }); assert.deepEqual(p.outside, []);
   },
+  async 'yakından bak: gezegen büyür, elle ve parmakla döner, yaklaşır, oyun bekler'() {
+    const p = await open('/tr/oyun/gunes-sistemi/', { width: 390, height: 844 }); await p.click('#go2'); await p.click('#modes [data-v=kolay]'); await p.waitForSelector('#near:not([hidden])', { timeout: 30000 });
+    await p.click('#near'); await p.waitForFunction(() => window.__app.viewing, null, { timeout: 60000 }); const t = await p.evaluate(() => window.__app.game.t), look = k => p.evaluate(k => window.__app.look?.[k], k);
+    await p.mouse.move(150, 420); await p.mouse.down(); for (let i = 1; i <= 6; i++) { await p.mouse.move(150 + i * 15, 420); await settle(p, 60); } await p.mouse.up(); assert.ok(await look('yaw') > .4); await p.mouse.wheel(0, -200); await settle(p, 100); assert.ok(await look('want') > 1.2); await p.click('#lout'); await p.click('#lout'); await settle(p, 100); assert.ok(await look('want') < 1.1);
+    const name = await p.evaluate(() => window.__app.look.item.name); await p.click('#lnext'); assert.notEqual(await p.evaluate(() => window.__app.look.item.name), name); await p.waitForFunction(() => window.__app.viewing, null, { timeout: 60000 }); await shot(p, 'yakindan'); assert.equal(await p.evaluate(() => window.__app.game.t), t, 'oyun beklemedi');
+    await p.keyboard.press('Escape'); assert.ok(await p.isHidden('#look')); await p.waitForFunction(t => window.__app.game.t > t, t, { timeout: 20000 }); assert.deepEqual(p.outside, []); await p.context().close();
+    const c = await open('/tr/oyun/gunes-sistemi/'); await start(c); await c.evaluate(l => { window.at = [[.5, .6]]; window.__app.hands.detectForVideo = () => ({ landmarks: window.at.map(([x, y]) => l.map(q => ({ x: q.x + x, y: q.y + y }))) }); }, handAt('open', 0, 0, 200).map(q => ({ x: q.x / 1280, y: q.y / 720 })));
+    await c.click('#modes [data-v=kolay]'); await c.waitForSelector('#near:not([hidden])', { timeout: 60000 }); await c.click('#near'); await c.waitForFunction(() => window.__app.viewing, null, { timeout: 60000 }); const to = async (...a) => { await c.evaluate(a => { window.at = a; }, a); await settle(c, 150); };
+    await to([.45, .7]); const yaw = await c.evaluate(() => window.__app.look.yaw); for (let i = 1; i <= 5; i++) await to([.45 + i * .02, .7]); assert.ok(await c.evaluate(() => window.__app.look.yaw) > yaw + .15, 'el çevirmedi'); await to([.4, .7], [.6, .7]); await to([.3, .7], [.7, .7]); assert.ok(await c.evaluate(() => window.__app.look.want) > 1.5, 'iki el yaklaştırmadı'); await shot(c, 'yakindan-el');
+  },
   async 'video kaydedilir'() {
     const p = await open('/tr/oyun/bateri/'); await start(p); await hands(p); await p.click('#rec'); await p.waitForSelector('#rec.on'); await p.waitForTimeout(2500); await shot(p, 'kayit'); await p.click('#rec');
     await p.waitForSelector('#done:not([hidden])'); await p.waitForFunction(() => document.getElementById('play').readyState > 1, null, { timeout: 20000 }); 
