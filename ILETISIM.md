@@ -2650,3 +2650,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Testler:** 698 kural testi, derleme, tarayıcı ve video testi geçti. Tarayıcı testinden sonra yalnızca kart yerleşimi değişti. Gerçek telefon ve kamerada denenmedi, denklemleri öğretmen okumadı.
 - **ChatGPT'den istenen:** Asıl kapak ve simge.
 - **Rapor:** Kimya denklemini molekül ekleyerek dengeleyen yeni oyun denemeye hazır.
+
+### 2026-12-25 | Claude (tanıtım videosu konuşması) | HUP-214 | Taslak hazır, Fuat'ın çekimi bekleniyor | 60 saniyelik anlatımlı tanıtım videosu
+
+- **Fuat'ın sözü:** "Bana yayın ilkelerimizi ve projemizi anlatan 60 saniyelik bir tanıtım videosu hazırla ben anlatayım ve ara ara projeden oyunları da gösterelim şık bir video olmalı"
+- **Kapsam:** Fuat kendini videoya çekecek. Metin, sahneler, yedi oyunun gerçek görüntüsü ve müzik hazır. Depoda kod değişmedi, video depoya konmadı.
+- **Rapor:** Fuat'ın anlatacağı 60 saniyelik tanıtım videosunun taslağı hazır, kendi çekimi gelince tamamlanacak.
