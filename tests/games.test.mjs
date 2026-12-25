@@ -27,6 +27,7 @@ import { ROUNDS as CREW_ROUNDS, RULES as CREW_RULES } from '../src/engine/statio
 import { ERAS, FIRST as AGE_FIRST, ROUNDS as AGE_ROUNDS, RULES as AGE_RULES, strangers } from '../src/engine/ages.js';
 import { BEASTS, planFor as eyePlan, ROUNDS as EYE_ROUNDS, sceneFor as eyeScene, SEE } from '../src/engine/eyes.js';
 import { legal as damaLegal, play as damaPlay, robotTurn as damaRobot, RULES as DAMA_RULES, setup as damaSetup, turns as damaTurns } from '../src/engine/checkers.js';
+import { codeOf as depotCode, DEPOT, FIRST as FIRST_DEPOT, GOODS, newOrder as depotOrder } from '../src/engine/depot.js';
 import { keyOf as chessKey, legal as chessLegal, make as chessMake, robotMove as chessRobot, start as chessStart, verdict as chessEnd } from '../src/engine/chess-rules.js';
 import { newRow, pool as ridePool, ROUNDS as RIDE_ROUNDS, RULES as RIDE_RULES, WORDS as RIDE_WORDS } from '../src/engine/syllables.js';
 import { ORGANS, ROUNDS as ORGAN_ROUNDS, RULES as ORGAN_RULES } from '../src/engine/organs.js';
@@ -3016,4 +3017,36 @@ test('satranç: kamerada taş çimdikle taşınır, kaybolan el taş almaz', () 
 test('satranç: tahta her ekrana sığar, on dilin yazıları tamdır', async () => {
   for (const [W, H] of [[1280, 720], [1280, 640], [1280, 590], [960, 720], [640, 1280], [720, 1280], [640, 960], [720, 960]]) { const { g } = chessGame('s1', W, H), P = g.chessPlace(), e = P.s * .25; assert.ok(P.x - e > 0 && P.y - e > 0 && P.x + P.w + e < W && P.y + P.w + e < (W > H ? H : H - g.U * .22) && P.s >= g.U * .07, `${W}x${H}`); assert.equal(g.turned(H, W).chess_, g.chess_); }
   const find = o => o?.chessWords ? o : o && typeof o === 'object' ? Object.values(o).map(find).find(Boolean) : null; for (const l of ['tr', 'de', 'en', 'fr', 'es', 'it', 'nl', 'pt', 'vi', 'ja']) { const t = find({ ...(await import(`../src/i18n/diller/${l}.js`)) }); assert.equal(new Set(t.chessWords).size, 12, l); assert.equal(new Set(t.chessHow).size, 6, l); }
+});
+// --- Robot Deposu ---
+const depotGame = (mode, W = 1280, H = 720) => { const g = new Game('depot', W, H, null, { touch: true, mode }), t = new Touch(), step = (n = 1) => { for (let i = 0; i < n && !g.over; i++) g.update(1 / 60, t.hands(g, 1 / 60)); }, drag = (o, i) => { const q = g.depotBay(i); t.press(1, o.x, o.y); step(2); for (let k = 1; k <= 8; k++) { t.move(1, o.x + (q.x - o.x) * .4, o.y + (q.y - o.y) * .4); t.move(1, q.x, q.y); step(); } t.release(1); step(4); }, tap = p => { t.press(1, p.x, p.y); step(2); t.release(1); step(4); }; g.wait = 0; step(60); return { g, step, drag, tap, item: k => g.depot_.things.find(o => o.kind === k) }; };
+
+test('robot deposu: siparişler raftaki ürünlerden kurulur, zorda ikisi adresle yazılır', () => {
+  for (const mode of Object.keys(DEPOT)) for (let k = 0; k < 40; k++) { const R = DEPOT[mode], shelf = GOODS.slice(0, R.rows * R.cols), o = depotOrder(mode, shelf); assert.equal(new Set(o.map(l => l.kind)).size, R.lines.length); assert.deepEqual(o.map(l => l.need).sort(), [...R.lines].sort()); assert.equal(o.filter(l => l.slot >= 0).length, R.codes); for (const l of o) { assert.ok(shelf.includes(l.kind)); if (l.slot >= 0) assert.equal(shelf[l.slot], l.kind); } }
+  assert.equal(depotCode(0, 4), 'A1'); assert.equal(depotCode(6, 4), 'B3'); assert.equal(depotCode(11, 4), 'C4');
+});
+
+test('robot deposu: her sürüm sonuna kadar oynanır, yanlışsız oyun üç yıldız alır', () => {
+  for (const mode of Object.keys(DEPOT)) {
+    const s = depotGame(mode), { g } = s; let n = 0; while (!g.depot_.end && n++ < 80) { const i = g.depot_.bays.findIndex(b => b.phase === 'dur'); if (i < 0) { s.step(10); continue; } const l = g.depot_.bays[i].order.find(l => l.got < l.need); if (l.slot >= 0) assert.equal(s.item(l.kind).slot, l.slot); const had = l.got; s.drag(s.item(l.kind), i); assert.equal(l.got, had + 1); }
+    assert.ok(g.depot_.end); assert.ok(g.score >= g.stars[2], `${mode} ${g.score}`); s.step(240); assert.ok(g.over); if (mode !== 'iki') assert.equal(g.depot_.sent, DEPOT[mode].orders); else assert.equal(Math.max(...g.depot_.won), FIRST_DEPOT);
+  }
+});
+
+test('robot deposu: yanlış kamyon ürünü geri verir ve puanı düşürür, dokunarak da taşınır', () => {
+  const s = depotGame('kolay'), { g } = s, b = g.depot_.bays[0], bad = g.depot_.things.find(o => !b.order.some(l => l.kind === o.kind)); s.drag(bad, 0); assert.equal(g.score, 0); assert.ok(g.depot_.no < 1); assert.equal(g.depotWord(), ORGAN_T.depotWords[2]); s.step(60);
+  const home = g.depotSlot(bad.slot); assert.ok(Math.hypot(bad.x - home.x, bad.y - home.y) < 3); s.tap(s.item(b.order[0].kind)); assert.equal(g.chosen?.kind, b.order[0].kind); s.tap(g.depotBay(0)); assert.equal(b.order[0].got, 1); assert.equal(g.score, 1); s.drag(s.item(b.order[1].kind), 0); assert.equal(g.score, 3); assert.equal(b.phase, 'hazir'); s.step(200); assert.notEqual(g.depot_.bays[0], b); assert.equal(g.depot_.bays[0].phase, 'dur');
+});
+
+test('robot deposu: robot yalnızca siparişte olmayan ürünlerin yerini değiştirir', () => {
+  for (let k = 0; k < 30; k++) { const { g } = depotGame('zor'), Q = g.depot_, was = g.depotShelf(); g.depotSwap(); const now = g.depotShelf(), moved = was.filter((v, i) => v !== now[i]), busy = Q.bays.flatMap(b => b.order.map(l => l.kind)); assert.ok(moved.length === 2 || moved.length === 0); for (const v of moved) assert.ok(!busy.includes(v)); assert.equal(new Set(now).size, now.length); }
+});
+
+test('robot deposu: kamerada çimdikle taşınır, doğru kamyonda kendiliğinden yüklenir, kaybolan el almaz', () => {
+  const g = new Game('depot', 1280, 720, null, { mode: 'kolay' }), h = { id: 1, hs: 90, l: [], c: { x: 0, y: 0 } }, go = (n, p, shut) => { for (let i = 0; i < n; i++) { h.l = Array.from({ length: 21 }, (_, k) => ({ x: p.x + (k === 4 ? shut ? 5 : -70 : k === 0 ? -20 : 0), y: p.y + (k === 0 ? 170 : 0) })); h.c = { x: p.x, y: p.y + 90 }; h.p = h.l; h.pc = h.c; g.update(1 / 60, [h]); } }, off = { x: 1200, y: 330 }; go(1, off); g.wait = 0; go(60, off); const l = g.depot_.bays[0].order[0], o = g.depot_.things.find(t => t.kind === l.kind), p = { x: o.x, y: o.y }; h.lost = true; go(8, p, true); assert.equal(g.grips?.size || 0, 0); h.lost = false; go(20, off); go(5, p); go(8, p, true); assert.equal(g.grips.size, 1); go(40, g.depotBay(0), true); assert.equal(l.got, 1); assert.equal(g.grips.size, 0);
+});
+
+test('robot deposu: raf ve kamyonlar her ekrana sığar, on dilin yazıları tamdır', async () => {
+  for (const mode of Object.keys(DEPOT)) for (const [W, H] of [[1280, 720], [1280, 640], [1280, 590], [960, 720], [640, 1280], [720, 1280], [640, 960], [720, 960]]) for (const touch of [true, false]) { const g = new Game('depot', W, H, null, { touch, mode }), P = g.depotPlace(), S = P.shelf; assert.ok(P.r >= g.U * .045, `${mode} ${W}x${H} ${P.r / g.U}`); for (let i = 0; i < P.R.bays; i++) { const b = g.depot_ ? 0 : { x: P.cx + (i - (P.R.bays - 1) / 2) * P.step, y: P.cy }; assert.ok(b.x - P.bw / 2 > 0 && b.x + P.bw / 2 < W && b.y - P.bh / 2 >= S.y + S.h && b.y + P.bh / 2 < H * (W > H ? .95 : .9), `${mode} ${W}x${H}`); } assert.ok(P.step >= P.bw); }
+  const find = o => o?.depotWords ? o : o && typeof o === 'object' ? Object.values(o).map(find).find(Boolean) : null; for (const l of ['tr', 'de', 'en', 'fr', 'es', 'it', 'nl', 'pt', 'vi', 'ja']) assert.equal(new Set(find({ ...(await import(`../src/i18n/diller/${l}.js`)) }).depotWords).size, 9, l);
 });
