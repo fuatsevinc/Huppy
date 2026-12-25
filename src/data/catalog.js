@@ -71,6 +71,7 @@ import '../engine/organs.js';
 import '../engine/syllables.js';
 import '../engine/story.js';
 import '../engine/typo.js';
+import '../engine/station.js';
 import '../engine/brick.js';
 import '../engine/sling.js';
 import '../engine/sketch.js';
@@ -121,6 +122,7 @@ const CONTENT = {
   row: { slug: 'uclu-sira', category: 'zihin', color: '#c2410c' },
   hockey: { slug: 'hava-hokeyi', category: 'hizli', color: '#0b5fa5' },
   color: { slug: 'boyama-kitabi', category: 'zihin', color: '#b4236f' },
+  station: { slug: 'uzay-istasyonu', category: 'zihin', color: '#3b3f9e' },
   typo: { slug: 'yazim-avcisi', category: 'zihin', color: '#17826f' },
   story: { slug: 'hikaye-sirala', category: 'zihin', color: '#d9577a' },
   syllables: { slug: 'hece-vagonu', category: 'zihin', color: '#e8493f' },
