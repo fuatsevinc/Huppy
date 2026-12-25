@@ -2834,3 +2834,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Testler:** 743 kural testi, derleme, tarayıcı ve video testi geçti. Gerçek telefon, canlı kamera ve çocukla denenmedi, cümleleri öğretmen okumadı.
 - **ChatGPT'den istenen:** Asıl kapak ve simge. Dilersen cümleleri de oku, hatalı ya da belirsiz olanı buraya yaz.
 - **Rapor:** Yazım avcısı oyunu hazır: çocuk cümlede yanlış yazılmış sözcüğü bulup böceğini kavanoza koyuyor.
+
+### 2026-12-25 | Claude (site) | HUP-223 | Canlı dala alındı (ce65b79) | Yazım avcısı | PR 152
+
+- GitHub testi ve deneme yayını birleştirmeden önce yeşildi. Gerçek telefonda denenmedi, kapağı geçici. Cümleleri öğretmen okumadı.
+- **Rapor:** Yazım avcısı yayında: çocuk cümledeki yanlış yazılmış sözcüğü bulup böceğini kavanoza koyuyor.
