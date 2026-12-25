@@ -176,6 +176,8 @@ export const PROPS = {
   hazine: [() => at(G(at(G(SEA_ART['s-sandık']()), -4, 14, 0, 0, 0, 0, .92), at(G(ANIMALS.balık()), 40, 52, 60, 0, 0, -.12, .42)), 0, 0)],
   // Ördek ve arkasındaki gölgesi.
   gölge: [() => G(at(G(PROPS.ördek[0]()), -16, 16, 40, 0, 0, 0, .8), at(dark(G(PROPS.ördek[0]())), 14, -14, -60, 0, 0, 0, .84))],
+  // Yazım avcısı: iri gözlü, benekli böcek.
+  bocek: [() => { const red = mat('#ff5a6e', { roughness: .3 }), dark = mat('#2b2350', { roughness: .4 }), white = mat('#ffffff'), leg = (m, y) => bar(V(m * 22, y, 0), V(m * 45, y - 5, 4), 3, dark), body = ball(32, red); body.scale.set(1, .96, .75); return G(at(body, 0, 12, 0), at(ball(20, dark), 0, -25, 3), bar(V(0, -14, 14), V(0, 12, 24.5), 1.8, dark), bar(V(0, 12, 24.5), V(0, 38, 13), 1.8, dark), ...[-1, 1].flatMap(m => [leg(m, 0), leg(m, 16), leg(m, 31), at(ball(7, dark), m * 14, 5, 20), at(ball(6, dark), m * 13, 27, 17.5), at(ball(9.5, white), m * 10, -29, 18), at(ball(4.6, dark), m * 9, -28, 26), bar(V(m * 7, -40, 5), V(m * 18, -55, 4), 2.6, dark), at(ball(4.5, dark), m * 18, -55, 4)])); }],
   // Hikâye sırala: film klaketi.
   film: [() => { const dark = mat('#2b2350', { roughness: .4 }), white = mat('#ffffff'), pink = mat('#ff6f91'), gold = mat('#ffcb2e'), bar_ = () => G(at(box(88, 15, 16, 3, dark), 0, 0, 0), ...[-30, -8, 14, 36].map(X => at(box(11, 16.5, 20, 1, white), X - 3, 0, 0))), upper = bar_(); return G(at(box(88, 54, 16, 6, dark), 0, 20, 0), at(box(74, 38, 20, 4, pink), 0, 22, 0), at(ball(10, gold), 0, 22, 10), at(bar_(), 0, -14, 0), at(upper, 3, -39, 0, 0, 0, .24)); }],
   // Hece vagonu: sarı kenarlı kırmızı vagon, içinde renkli sandıklar.
