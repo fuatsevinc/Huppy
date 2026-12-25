@@ -226,7 +226,7 @@ export default {
       molecule: { resim: 'Look at the picture', formul: 'Read the formula', buyuk: 'Big molecules' },
       float: { kolay: 'Everyday things: 4 and up', sasirtan: 'Surprising things', uclu: 'Three at once' },
       train: { renk: 'Colours: 4 and up', sekil: 'Shapes', ikisi: 'Colour and shape', sayi: 'Numbers: 6 and up' },
-      sling: { kolay: 'Easy: 5 and up', usta: 'Master: 3 lives' },
+      sling: { kolay: 'Easy: 5 and up', cam: 'Medium: glass and springs', usta: 'Master: 3 lives' },
       xray: { serbest: 'Free play: fun for everyone', gorev: 'Tasks: 90 seconds' },
       hours: { tam: 'Full hours: 6 and up', bucuk: 'Half and quarter', dakika: 'Five minutes', sonra: 'How much later?' },
       pizza: { kolay: 'Easy: 7 and up', denk: 'Equal fractions', topla: 'Adding', karisik: 'Mixed slices' },
@@ -499,9 +499,9 @@ export default {
     },
     sling: {
       name: 'Robot slingshot', how: 'Hold the robot, pull back, open your fingers',
-      about: 'A big slingshot floats in front of you. Hold the robot with your fingers, pull the band back and let go: the robot flies off, knocks over the colourful towers and wakes the sleeping stars. The purple robot splits in three in the air, the orange one suddenly speeds up. The towers are built differently in every level.',
+      about: 'A big slingshot floats in front of you. Hold the robot with your fingers, pull the band back and let go: the robot flies off, knocks over the colourful towers and wakes the sleeping stars. The purple robot splits in three in the air, the orange one suddenly speeds up. The towers are built differently in every level. In the medium version glass boxes shatter and springs make the robot bounce.',
       steps: ['Move your hand to the robot in the slingshot and pinch your thumb and index finger together, or make a fist.', 'Pull your hand back. The dots show where the robot will fly.', 'Open your fingers to launch the robot. When all the stars are awake, you go to the next level.'],
-      tips: ['The further you pull, the further the robot flies.', 'Lower your hand to make the robot fly upwards.', 'Pinch again while the purple or orange robot is flying to use its power.', 'Every robot you have left gives you 5 points.', 'Without a camera, drag the robot and let go. On a keyboard, aim with the arrows and launch with Enter.'],
+      tips: ['The further you pull, the further the robot flies.', 'Lower your hand to make the robot fly upwards.', 'The trail of your last shot stays on the screen. Use it to correct your aim.', 'Wake several stars with one shot to earn more points.', 'Pinch again while the purple or orange robot is flying to use its power.', 'Every robot you have left gives you 5 points.', 'Without a camera, drag the robot and let go. On a keyboard, aim with the arrows and launch with Enter.'],
     },
     xray: {
       name: 'X-ray lens', how: 'Pinch, pull a window open and see the bones',

@@ -226,7 +226,7 @@ export default {
       molecule: { resim: 'Guarda il disegno', formul: 'Leggi la formula', buyuk: 'Molecole grandi' },
       float: { kolay: 'Oggetti conosciuti: da 4 anni', sasirtan: 'Oggetti sorprendenti', uclu: 'Tre alla volta' },
       train: { renk: 'Colori: da 4 anni', sekil: 'Forme', ikisi: 'Colore e forma', sayi: 'Numeri: da 6 anni' },
-      sling: { kolay: 'Facile: da 5 anni', usta: 'Esperto: 3 vite' },
+      sling: { kolay: 'Facile: da 5 anni', cam: 'Medio: vetro e molle', usta: 'Esperto: 3 vite' },
       xray: { serbest: 'Libero: per tutta la famiglia', gorev: 'Con missioni: 90 secondi' },
       hours: { tam: 'Ore intere: da 6 anni', bucuk: 'Mezza e quarti', dakika: 'Cinque minuti', sonra: 'Quanto dopo?' },
       pizza: { kolay: 'Facile: da 7 anni', denk: 'Frazioni uguali', topla: 'Somma', karisik: 'Fette miste' },
@@ -499,9 +499,9 @@ export default {
     },
     sling: {
       name: 'La fionda dei robot', how: 'Tieni il robot, tira indietro, apri le dita',
-      about: 'Una grande fionda è sospesa davanti a te. Tieni il robot con le dita, tira l’elastico e lascia: il robot vola via, butta giù le torri colorate e sveglia le stelle addormentate. Il robot viola si divide in tre in aria, quello arancione accelera di colpo. In ogni livello le torri sono diverse.',
+      about: 'Una grande fionda è sospesa davanti a te. Tieni il robot con le dita, tira l’elastico e lascia: il robot vola via, butta giù le torri colorate e sveglia le stelle addormentate. Il robot viola si divide in tre in aria, quello arancione accelera di colpo. In ogni livello le torri sono diverse. Nella versione media le casse di vetro si rompono e le molle fanno rimbalzare il robot.',
       steps: ['Porta la mano sul robot nella fionda e unisci pollice e indice, oppure chiudi il pugno.', 'Tira indietro la mano. I puntini mostrano dove volerà il robot.', 'Apri le dita per lanciare il robot. Quando tutte le stelle sono sveglie, passi al livello successivo.'],
-      tips: ['Più tiri, più lontano va il robot.', 'Abbassa la mano per far volare il robot verso l’alto.', 'Unisci ancora le dita mentre vola il robot viola o arancione per usare il suo potere.', 'Ogni robot avanzato vale 5 punti.', 'Senza fotocamera trascina il robot e lascia. Con la tastiera mira con le frecce e lancia con Invio.'],
+      tips: ['Più tiri, più lontano va il robot.', 'Abbassa la mano per far volare il robot verso l’alto.', 'La scia dell’ultimo tiro resta sullo schermo. Usala per mirare meglio.', 'Se svegli più stelle con un tiro solo, ottieni più punti.', 'Unisci ancora le dita mentre vola il robot viola o arancione per usare il suo potere.', 'Ogni robot avanzato vale 5 punti.', 'Senza fotocamera trascina il robot e lascia. Con la tastiera mira con le frecce e lancia con Invio.'],
     },
     xray: {
       name: 'Lente a raggi X', how: 'Unisci le dita, apri una finestra e guarda le ossa',

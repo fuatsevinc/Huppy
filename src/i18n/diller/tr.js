@@ -228,7 +228,7 @@ export default {
       molecule: { resim: 'Resme bak', formul: 'Formülü oku', buyuk: 'Büyük moleküller' },
       float: { kolay: 'Bildik eşyalar: 4 yaş üstü', sasirtan: 'Şaşırtan eşyalar', uclu: 'Üçü birden' },
       train: { renk: 'Renkler: 4 yaş üstü', sekil: 'Şekiller', ikisi: 'Renk ve şekil', sayi: 'Sayılar: 6 yaş üstü' },
-      sling: { kolay: 'Kolay: 5 yaş üstü', usta: 'Usta: 3 can' },
+      sling: { kolay: 'Kolay: 5 yaş üstü', cam: 'Orta: cam ve yay', usta: 'Usta: 3 can' },
       xray: { serbest: 'Serbest: ailece eğlen', gorev: 'Görevli: 90 saniye' },
       hours: { tam: 'Tam saatler: 6 yaş üstü', bucuk: 'Buçuk ve çeyrek', dakika: 'Beşer dakika', sonra: 'Kaç dakika sonra?' },
       pizza: { kolay: 'Kolay: 7 yaş üstü', denk: 'Denk kesirler', topla: 'Toplama', karisik: 'Karışık dilimler' },
@@ -501,9 +501,9 @@ export default {
     },
     sling: {
       name: 'Robot sapanı', how: 'Robotu tut, geri çek, parmaklarını aç',
-      about: 'Havada kocaman bir sapan duruyor. Robotu parmaklarınla tut, lastiği geri çek ve bırak: robot uçar, renkli kuleleri devirir ve uyuyan yıldızları uyandırır. Mor robot havada üçe bölünür, turuncu robot birden hızlanır. Her bölümde kuleler başka türlü kurulur.',
+      about: 'Havada kocaman bir sapan duruyor. Robotu parmaklarınla tut, lastiği geri çek ve bırak: robot uçar, renkli kuleleri devirir ve uyuyan yıldızları uyandırır. Mor robot havada üçe bölünür, turuncu robot birden hızlanır. Her bölümde kuleler başka türlü kurulur. Orta sürümde cam kutular kırılır, yaylar robotu zıplatır.',
       steps: ['Elini sapandaki robota götür, başparmağınla işaret parmağını birleştir ya da yumruk yap.', 'Elini geri çek. Noktalar robotun nereye uçacağını gösterir.', 'Parmaklarını aç, robot fırlasın. Bütün yıldızlar uyanınca sonraki bölüme geçersin.'],
-      tips: ['Ne kadar çok çekersen robot o kadar uzağa gider.', 'Elini aşağı indirirsen robot yukarı doğru uçar.', 'Mor ya da turuncu robot uçarken parmaklarını bir daha birleştir, gücü çalışır.', 'Artan her robot 5 puan getirir.', 'Kamerasız oynarken robotu sürükleyip bırak. Klavyede oklarla nişan al, Enter ile at.'],
+      tips: ['Ne kadar çok çekersen robot o kadar uzağa gider.', 'Elini aşağı indirirsen robot yukarı doğru uçar.', 'Önceki atışının izi ekranda kalır. Ona bakıp nişanını düzelt.', 'Tek atışta birkaç yıldız uyandırırsan daha çok puan alırsın.', 'Mor ya da turuncu robot uçarken parmaklarını bir daha birleştir, gücü çalışır.', 'Artan her robot 5 puan getirir.', 'Kamerasız oynarken robotu sürükleyip bırak. Klavyede oklarla nişan al, Enter ile at.'],
     },
     xray: {
       name: 'Röntgen merceği', how: 'Parmaklarını birleştir, çek, pencereden kemiklere bak',
