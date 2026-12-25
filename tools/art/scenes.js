@@ -1,4 +1,5 @@
 // Oyun kapakları. Alan 1200 x 800; kare kapakta SQUARE listesindeki bölüm kullanılır, sol alt köşe oyunun adına ayrılır.
+import { drawCrate, drawWagon } from '../../src/engine/syllables.js';
 import { drawOrgan } from '../../src/engine/organs.js';
 import { bigHand, drawGerm } from '../../src/engine/germs.js';
 import { heater, jarShape, particle } from '../../src/engine/matter.js';
@@ -88,6 +89,12 @@ export const ART = {
     return { wall: -160, bg(x) { sky(x, '#3b1478', 600, 360, { rays: false, dots: 16 }); x.fillStyle = '#ffffff20'; for (let i = 1; i < 6; i++) x.fillRect(0, i * 133, W, 3); for (let i = 1; i < 8; i++) x.fillRect(i * 150, 0, 3, H); x.save(); x.filter = 'blur(20px)'; x.strokeStyle = '#9dff1290'; x.lineWidth = 70; x.lineCap = x.lineJoin = 'round'; x.beginPath(); path.forEach((p, i) => i ? x.lineTo(p.x, -p.y) : x.moveTo(p.x, -p.y)); x.stroke(); x.fillStyle = '#ff18e0'; x.fillRect(X - 26, 0, 52, H); x.restore(); x.fillStyle = '#ff4fe9'; x.fillRect(X - 9, 0, 18, H); x.fillStyle = '#ffd9fb'; x.fillRect(X - 3, 0, 6, H); },
       g: G(tube(path, 27, lime), at(ball(27, lime), 150, 500), at(ball(27, lime), 800, 350), hand('pinch', 985, 625, 440, -.02, true, { sleeve: '#ffcb2e', z: 60 })),
       fg(x) { soft(x, X, Y, 150, '#ff18e0'); soft(x, X, Y, 90, '#ff18e0'); x.fillStyle = '#fff'; x.beginPath(); x.arc(X, Y, 25, 0, 7); x.fill(); for (const [u, v, r] of [[470, 440, 22], [380, 600, 16], [470, 650, 24], [520, 380, 13]]) { x.beginPath(); for (let i = 0; i < 8; i++) { const q = i % 2 ? r * .25 : r, a = i / 8 * 6.283; x.lineTo(u + Math.cos(a) * q, v + Math.sin(a) * q); } x.fill(); } x.drawImage(bots.merhaba, 40, 550, 230, 230); } }; },
+  // Hece vagonu: robot vagonuyla rayda, karşıdan hece sandıkları geliyor.
+  syllables: () => ({ wall: null, bg(x) {
+    const g = x.createLinearGradient(0, 0, 0, 330); g.addColorStop(0, '#3f8cf0'); g.addColorStop(1, '#bfe9ff'); x.fillStyle = g; x.fillRect(0, 0, 1200, 331); const e = x.createLinearGradient(0, 330, 0, 800); e.addColorStop(0, '#8fdc6a'); e.addColorStop(1, '#3f9a45'); x.fillStyle = e; x.fillRect(0, 330, 1200, 470); x.fillStyle = '#6cc457'; for (const [a, b] of [[150, 220], [560, 260], [1010, 240]]) { x.beginPath(); x.ellipse(a, 333, b, 90, 0, Math.PI, 7); x.fill(); }
+    const at = (o, f) => ({ x: 600 + o * (90 + 240 * f), y: 330 + 470 * f, s: .27 + .73 * f }), quad = (o, w, a, b, c) => { const p = at(o - w, a), q = at(o + w, a), u = at(o + w, b), v = at(o - w, b); x.beginPath(); x.moveTo(p.x, p.y); x.lineTo(q.x, q.y); x.lineTo(u.x, u.y); x.lineTo(v.x, v.y); x.closePath(); x.fillStyle = c; x.fill(); };
+    for (const o of [-1, 0, 1]) { quad(o, .45, 0, 1, o ? '#d9b98a' : '#ffe58a'); for (let k = 1; k < 9; k++) quad(o, .34, (k / 9) ** 1.5, (k / 9) ** 1.5 + .012 + k * .004, '#8a5a3a'); for (const s of [-.24, .24]) quad(o + s, .03, 0, 1, '#5b6478'); }
+    drawCrate(x, 600, 330, 150, 'lo', '#4fb3ff'); drawCrate(x, 330, 455, 230, 'ma', '#ff9d3d'); drawCrate(x, 870, 455, 230, 'ti', '#b98bff'); drawWagon(x, 600, 745, 270, bots.sevinc); }, g: G() }),
   // İçimde ne var?: robotun elindeki büyük mercekte atan kalp, çevresinde akciğer, beyin ve mide.
   organs: () => ({ wall: null, bg(x) {
     const g = x.createLinearGradient(0, 0, 0, 800); g.addColorStop(0, '#ff9ec0'); g.addColorStop(1, '#8a2f7d'); x.fillStyle = g; x.fillRect(0, 0, 1200, 800); drawOrgan(x, 'beyin', 330, 170, 230, 1); drawOrgan(x, 'akciger', 905, 590, 300, 1); drawOrgan(x, 'mide', 900, 175, 190, 0);

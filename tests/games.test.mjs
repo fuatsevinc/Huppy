@@ -19,6 +19,7 @@ import { apart, newCount } from '../src/engine/count.js';
 import { jellyAt, makeThrow, path, RULES as BEAM, THROWS } from '../src/engine/beam.js';
 import { flow, wrong } from '../src/engine/circuit.js';
 import { T as ORGAN_T } from '../src/i18n/oyun.js';
+import { newRow, pool as ridePool, ROUNDS as RIDE_ROUNDS, RULES as RIDE_RULES, WORDS as RIDE_WORDS } from '../src/engine/syllables.js';
 import { ORGANS, ROUNDS as ORGAN_ROUNDS, RULES as ORGAN_RULES } from '../src/engine/organs.js';
 import { CELLS as GERM_CELLS, HIDES as GERM_HIDES, onHand, ROUNDS as GERM_ROUNDS, RULES as GERM_RULES } from '../src/engine/germs.js';
 import { COUNT as MATTER_COUNT, degrees, ROUNDS as MATTER_ROUNDS, RULES as MATTER_RULES, stateAt, THINGS as MATTER_THINGS } from '../src/engine/matter.js';
@@ -2755,4 +2756,35 @@ test('içimde ne var: kamerada organlar yüze göre yerleşir, çok yakında ve 
 test('içimde ne var: çocuk her ekrana sığar, organlar ayırt edilir, on dilin yazıları tamdır', async () => {
   for (const [W, H] of [[1280, 720], [1280, 640], [1280, 590], [960, 720], [640, 1280], [720, 1280], [640, 960], [720, 960]]) { const { g } = clinic('kolay', W, H), { card: c, text, low } = g.organsPlace(), m = `${W}x${H}`, pts = ORGANS.flatMap((o, i) => o.at.map(a => ({ ...g.organsAt(a), i }))), b = g.organsBody(); assert.ok(b.h > g.U * .13, `${m} küçük ${b.h / g.U}`); for (const p of pts) { assert.ok(p.x > b.h * .5 && p.x < W - b.h * .5 && p.y < low, `${m} ${ORGANS[p.i].id}`); assert.ok(p.x - b.h * .4 > c.x + c.w || p.y - b.h * .3 > c.y + c.h, `${m} kart ${ORGANS[p.i].id}`); assert.equal(g.organsUnder(p), p.i); for (const q of pts) if (q.i !== p.i) assert.ok(Math.hypot(p.x - q.x, p.y - q.y) > b.h * .4, `${m} ${ORGANS[p.i].id} ${ORGANS[q.i].id}`); } assert.ok(b.y - b.h * 1.2 > text.y + text.z * .5, `${m} baş`); assert.ok(text.y + text.z / 2 < c.y); assert.equal(g.turned(H, W).organs_, g.organs_); }
   const find = o => o?.organsWords ? o : o && typeof o === 'object' ? Object.values(o).map(find).find(Boolean) : null; for (const l of ['tr', 'de', 'en', 'fr', 'es', 'it', 'nl', 'pt', 'vi', 'ja']) { const t = find({ ...(await import(`../src/i18n/diller/${l}.js`)) }); assert.deepEqual([t.organsWords, t.organsNames, t.organsFinds, t.organsClues, t.organsFacts].map(a => a.length), [5, 6, 6, 6, 6], l); }
+});
+// --- Hece vagonu ---
+const ride = (mode, W = 1280, H = 720) => { const g = new Game('syllables', W, H, null, { touch: true, mode }), t = new Touch(), step = (n = 1) => { for (let i = 0; i < n && !g.over; i++) g.update(1 / 60, t.hands(g, 1 / 60)); }, go = i => { const p = g.syllablesSpots()[i]; t.press(1, p.x, p.y); step(2); t.release(1); step(1); }; g.wait = 0; step(2); return { g, t, step, go }; };
+const nextRow = s => { for (let i = 0; i < 900 && !(s.g.syllables_.row?.hit === -1); i++) s.step(); return s.g.syllables_.row; };
+const crate = (s, good = true) => { const R = nextRow(s), Q = s.g.syllables_, want = Q.word.parts[Q.got]; s.go(R.parts.findIndex(p => (p === want) === good)); for (let i = 0; i < 900 && R.hit < 0; i++) s.step(); };
+
+test('hece vagonu: heceler sırayla toplanınca altı kelime biter, yanılmadan her biri üç puandır', () => {
+  for (const mode of Object.keys(RIDE_RULES)) { const s = ride(mode), { g } = s; let last = 0; for (let k = 0; k < RIDE_ROUNDS; k++) { const Q = g.syllables_, n = Q.word.parts.length; assert.equal(Q.k, k); assert.ok(n >= last); last = n; for (let i = 0; i < n; i++) { assert.equal(Q.got, i); crate(s); } assert.equal(Q.phase, 'won'); assert.equal(Q.n, 3); for (let i = 0; i < 400 && g.syllables_ === Q && !g.over; i++) s.step(); } assert.ok(g.over); assert.equal(g.score, 18); }
+});
+
+test('hece vagonu: yanlış hece puanı düşürür, doğrusu yeniden gelir ve kartta görünür', () => {
+  const s = ride('orta'), { g } = s, Q = g.syllables_; crate(s, false); assert.equal(Q.got, 0); assert.equal(Q.wrong, 1); assert.ok(Q.help); assert.equal(g.syllablesWord(), ORGAN_T.syllablesWords[3]); assert.ok(nextRow(s).parts.includes(Q.word.parts[0])); for (let i = 0; i < Q.word.parts.length; i++) crate(s); assert.equal(Q.phase, 'won'); assert.equal(Q.n, 2);
+});
+
+test('hece vagonu: oyuncu gelmeden hece toplanmaz, avuç titrerken ray değişmez, kaybolan el sayılmaz', () => {
+  const s = ride('kolay'); s.step(1200); assert.equal(s.g.syllables_.wrong + s.g.syllables_.got, 0);
+  for (const mode of Object.keys(RIDE_RULES)) { const g = new Game('syllables', 1280, 720, null, { mode }), h = { hs: 90, l: [], c: { x: 0, y: 0 } }, go = (n, x) => { for (let i = 0; i < n; i++) { const q = { x: x + Math.random() * 24 - 12, y: 400 }; h.l = Array.from({ length: 21 }, () => q); h.c = q; g.update(1 / 60, [h]); } }, P = () => g.syllablesPlace(), n = RIDE_RULES[mode].lanes; go(1, P().cx); g.wait = 0; go(3, g.syllablesSpots()[0].x); assert.equal(g.syllables_.lane, 0); const seen = new Set(); for (let i = 0; i < 90; i++) { go(1, g.syllablesSpots()[0].x + P().lane * .5); seen.add(g.syllables_.lane); } assert.equal(seen.size, 1, 'sınırda titreme'); go(3, g.syllablesSpots()[n - 1].x); assert.equal(g.syllables_.lane, n - 1);
+    h.lost = true; const Q = g.syllables_; Q.row = null; Q.gap = 0; go(900, g.syllablesSpots()[0].x); assert.equal(g.syllables_.lane, n - 1); assert.equal(Q.got + Q.wrong, 0); assert.equal(g.syllablesWord(), ORGAN_T.syllablesWords[4]); }
+});
+
+test('hece vagonu: on dilde kelimeler ve çeldiriciler doğrudur, yazılar tamdır', async () => {
+  const { existsSync } = await import('node:fs'); assert.equal(Object.keys(RIDE_WORDS).length, 10);
+  for (const [lang, all] of Object.entries(RIDE_WORDS)) { assert.equal(new Set(all.map(w => w.pic)).size, all.length, lang); for (const w of all) { assert.ok(existsSync(`public/sprites/${w.pic}.webp`), w.pic); assert.ok(w.parts.length >= 2 && w.parts.length <= 4 && w.parts.every(Boolean), `${lang} ${w.parts}`); }
+    for (const [mode, r] of Object.entries(RIDE_RULES)) { assert.ok(ridePool(mode, lang).length >= 8, `${lang} ${mode}`); for (const w of ridePool(mode, lang)) for (let k = 0; k < w.parts.length; k++) { const row = newRow(w, k, r.lanes, lang); assert.equal(row.length, r.lanes); assert.equal(new Set(row).size, r.lanes); assert.equal(row.filter(p => p === w.parts[k]).length, 1); } }
+    // İlk ses oyunundaki adlarla aynı resim aynı kelimedir.
+    for (const w of all) { const o = ONSET[lang].find(n => n.pic === w.pic); if (o) assert.equal(w.parts.join(lang === 'vi' ? ' ' : '').toLocaleLowerCase(lang), o.word.toLocaleLowerCase(lang), `${lang} ${w.pic}`); } }
+  const find = o => o?.syllablesWords ? o : o && typeof o === 'object' ? Object.values(o).map(find).find(Boolean) : null; for (const l of ['tr', 'de', 'en', 'fr', 'es', 'it', 'nl', 'pt', 'vi', 'ja']) assert.equal(find({ ...(await import(`../src/i18n/diller/${l}.js`)) }).syllablesWords.length, 5, l);
+});
+
+test('hece vagonu: raylar, kart ve vagon her ekrana sığar', () => {
+  for (const [W, H] of [[1280, 720], [1280, 640], [1280, 590], [960, 720], [640, 1280], [720, 1280], [640, 960], [720, 960]]) for (const mode of Object.keys(RIDE_RULES)) { const { g } = ride(mode, W, H), P = g.syllablesPlace(), c = P.card, m = `${W}x${H} ${mode}`; for (const p of g.syllablesSpots()) { assert.ok(p.x - P.lane * .41 > (P.tall ? 0 : c.x + c.w) && p.x + P.lane * .41 < W, m); assert.ok(p.y < H * .9 && P.lane > g.U * .22, m); } assert.ok(P.near - P.far > g.U * .26, `${m} yol kısa ${(P.near - P.far) / g.U}`); for (const w of [2, 3, 4]) { g.syllables_.word = { pic: 'elma', parts: Array(w).fill('a') }; const C = g.syllablesCard(); for (const s of C.slots) assert.ok(s.x - s.w / 2 >= c.x && s.x + s.w / 2 <= c.x + c.w + 1 && s.y + s.h * .7 < c.y + c.h, `${m} vagon`); assert.ok(C.slots[0].h > g.U * .05, `${m} küçük ${C.slots[0].h / g.U}`); } assert.equal(g.turned(H, W).syllables_, g.syllables_); }
 });
