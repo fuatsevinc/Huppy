@@ -61,6 +61,7 @@ import './mask.js';
 import './statue.js';
 import './angle.js';
 import './graph.js';
+import './lever.js';
 import './brick.js';
 import './sling.js';
 import './sketch.js';

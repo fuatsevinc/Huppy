@@ -176,6 +176,8 @@ export const PROPS = {
   hazine: [() => at(G(at(G(SEA_ART['s-sandık']()), -4, 14, 0, 0, 0, 0, .92), at(G(ANIMALS.balık()), 40, 52, 60, 0, 0, -.12, .42)), 0, 0)],
   // Ördek ve arkasındaki gölgesi.
   gölge: [() => G(at(G(PROPS.ördek[0]()), -16, 16, 40, 0, 0, 0, .8), at(dark(G(PROPS.ördek[0]())), 14, -14, -60, 0, 0, 0, .84))],
+  // Tahterevalli: uzakta küçük top, yakında büyük küp.
+  kaldirac: [() => { const wood = mat('#e2a35a', { roughness: .55 }), p = (s, h) => [Math.cos(-.16) * s - Math.sin(-.16) * h, Math.sin(-.16) * s + Math.cos(-.16) * h]; return G(at(lathe([[0, 0], [30, 0], [0, 44]], mat('#ff7a3d', { roughness: .3, clearcoat: 1 })), 0, 58, 0), at(box(150, 12, 40, 5, wood), 0, 8, 0, 0, 0, .16), at(box(46, 46, 40, 8, mat('#1e7bff', { roughness: .3, clearcoat: 1 })), p(-38, -30)[0], 8 + p(-38, -30)[1], 0, 0, 0, .16), at(ball(15, mat('#ff3d5a', { roughness: .25, clearcoat: 1 }), 32), p(60, -22)[0], 8 + p(60, -22)[1], 0)); }],
   // Eksenler ve üstünden vagon geçen eğri.
   grafik: [() => { const ink = mat('#3a2f63', { roughness: .4 }), red = mat('#ff3d5a', { roughness: .3, clearcoat: 1 }), P = Array.from({ length: 13 }, (_, i) => { const x = -52 + i * 8.7; return V(x, 34 - ((x / 52) ** 2) * 74, 6); }); return G(bar(V(-74, 52, 0), V(74, 52, 0), 4, ink), bar(V(-62, -66, 0), V(-62, 68, 0), 4, ink), tube(P, 6, mat('#1fc24a', { roughness: .3, clearcoat: 1 })), at(box(46, 24, 26, 6, red), 0, 4, 14), [-1, 1].map(s => at(ball(7, mat('#ffcb2e', { roughness: .3 }), 24), s * 13, 19, 26))); }],
   // Ağzını açmış timsah başı.
