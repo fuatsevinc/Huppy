@@ -1,4 +1,5 @@
 // Oyun kapakları. Alan 1200 x 800; kare kapakta SQUARE listesindeki bölüm kullanılır, sol alt köşe oyunun adına ayrılır.
+import { satellite, space } from '../../src/engine/orbit.js';
 import { seesaw } from '../../src/engine/lever.js';
 import { cart } from '../../src/engine/graph.js';
 import { croc } from '../../src/engine/angle.js';
@@ -80,6 +81,10 @@ export const ART = {
     return { wall: -160, bg(x) { sky(x, '#3b1478', 600, 360, { rays: false, dots: 16 }); x.fillStyle = '#ffffff20'; for (let i = 1; i < 6; i++) x.fillRect(0, i * 133, W, 3); for (let i = 1; i < 8; i++) x.fillRect(i * 150, 0, 3, H); x.save(); x.filter = 'blur(20px)'; x.strokeStyle = '#9dff1290'; x.lineWidth = 70; x.lineCap = x.lineJoin = 'round'; x.beginPath(); path.forEach((p, i) => i ? x.lineTo(p.x, -p.y) : x.moveTo(p.x, -p.y)); x.stroke(); x.fillStyle = '#ff18e0'; x.fillRect(X - 26, 0, 52, H); x.restore(); x.fillStyle = '#ff4fe9'; x.fillRect(X - 9, 0, 18, H); x.fillStyle = '#ffd9fb'; x.fillRect(X - 3, 0, 6, H); },
       g: G(tube(path, 27, lime), at(ball(27, lime), 150, 500), at(ball(27, lime), 800, 350), hand('pinch', 985, 625, 440, -.02, true, { sleeve: '#ffcb2e', z: 60 })),
       fg(x) { soft(x, X, Y, 150, '#ff18e0'); soft(x, X, Y, 90, '#ff18e0'); x.fillStyle = '#fff'; x.beginPath(); x.arc(X, Y, 25, 0, 7); x.fill(); for (const [u, v, r] of [[470, 440, 22], [380, 600, 16], [470, 650, 24], [520, 380, 13]]) { x.beginPath(); for (let i = 0; i < 8; i++) { const q = i % 2 ? r * .25 : r, a = i / 8 * 6.283; x.lineTo(u + Math.cos(a) * q, v + Math.sin(a) * q); } x.fill(); } x.drawImage(bots.merhaba, 40, 550, 230, 230); } }; },
+  // Yörünge: robotun uydusu Dünya'nın çevresinde, yıldızlar yolun üstünde.
+  orbit: () => ({ wall: null, bg(x) {
+    space(x, 1200, 800, 1); const at = a => [600 + Math.cos(a) * 345, 410 + Math.sin(a) * 300], arc = (a, b, c, w, dash) => { x.beginPath(); for (let i = 0; i <= 60; i++) x.lineTo(...at(a + (b - a) * i / 60)); x.setLineDash(dash); x.strokeStyle = c; x.lineWidth = w; x.lineCap = 'round'; x.stroke(); x.setLineDash([]); }; arc(0, Math.PI * 2, '#ffffff70', 7, [4, 26]); arc(1.9, 3.85, '#7fe9ff', 16, []); const [X, Y] = at(3.95); satellite(x, X, Y, 270, -.35, bots.sevinc); },
+    g: G(place('g-dunya', 600, 410, 160), ...[5.4, .35, 1.75].map(a => place('yıldız', 600 + Math.cos(a) * 345, 410 + Math.sin(a) * 300, 62, 0, 20))) }),
   // Kaldıraç: küçük robot uzakta, büyük ayı desteğe yakın; tahta dengede (6 × 2 = 3 × 4).
   lever: () => ({ wall: null, bg(x) {
     const g = x.createLinearGradient(0, 0, 0, 660); g.addColorStop(0, '#3fa9ee'); g.addColorStop(1, '#fff1cf'); x.fillStyle = g; x.fillRect(0, 0, 1200, 800); x.fillStyle = '#9ad97a'; for (let i = 0; i < 6; i++) { x.beginPath(); x.arc(i * 240, 690, 150, 0, Math.PI * 2); x.fill(); } x.fillStyle = '#58b04a'; x.fillRect(0, 670, 1200, 130);
