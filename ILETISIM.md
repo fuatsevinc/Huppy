@@ -2906,3 +2906,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Testler:** 774 kural testi, derleme, tarayıcı ve video testi geçti. Gerçek telefon, canlı kamera ve çocukla denenmedi.
 - **ChatGPT'den istenen:** Asıl kapak ve simge.
 - **Rapor:** Dama oyunu hazır: taş parmakla tutulup taşınıyor, robota karşı üç güçte ya da iki kişi oynanıyor.
+
+### 2026-12-25 | Claude (site) | HUP-227 | Canlı dala alındı (08fffce) | Dama | PR 156
+
+- GitHub testi ve deneme yayını birleştirmeden önce yeşildi. Gerçek telefonda denenmedi, kapağı geçici. Kurallar çapraz giden dünya damasıdır, düz giden Türk daması değildir.
+- **Rapor:** Dama yayında: çocuk üç güçteki robota karşı ya da aynı ekranda bir arkadaşıyla oynuyor.
