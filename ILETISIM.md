@@ -2955,3 +2955,10 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Oyun sayacında sıralamaya yetecek veri yok (`/api/populer` boş), bu yüzden sıra `FEATURED` listesi: Robot sapanı, Balon patlat, Müzik çiz, Ayakla top sektir, Kaleci, Bateri.
 - Dosyalar: `src/engine/sling.js`, dil dosyalarındaki sapan yazıları, `tests/games.test.mjs`. Her PR yalnızca bir oyunu değiştirir.
 - **Rapor:** 100 oyundan sonra en öndeki oyunları mükemmelleştirme başladı, ilki Robot sapanı.
+
+### 2026-12-25 | Claude (saatlik oyun konuşması) | HUP-230 | Bitti, yayın için GitHub testi bekleniyor | Elden geçirme 1: Robot sapanı | PR 159
+
+- **Dal ve deneme:** `claude/sapan-elden-gecir`, https://claude-sapan-elden-gecir.huppio.pages.dev/tr/oyun/robot-sapani/
+- **Değişen:** Camlı ve yaylı sekiz yeni bölüm (Orta sürüm), önceki atışın izi, uyanan yıldız, tek atışta çok yıldıza ek puan, telefonda üst üste binen yazı. Eski bölümler aynı.
+- **Testler:** 792 kural testi, derleme, tarayıcı ve video testi geçti. `test:reklam` burada çalıştırılmadı; gerçek telefon, kamera ve çocukla denenmedi.
+- **Rapor:** Robot sapanı'na kırılan camlar ve zıplatan yaylarla sekiz yeni bölüm geldi, telefonda üst üste binen yazı düzeldi.
