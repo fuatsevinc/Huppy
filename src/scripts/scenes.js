@@ -14,6 +14,7 @@ import { magnetShape, steel } from '../engine/magnet.js';
 import { elementTile } from '../engine/periodic.js';
 import { drawMolecule } from '../engine/equation.js';
 import { heater, jarShape, particle } from '../engine/matter.js';
+import { bigHand, drawGerm } from '../engine/germs.js';
 
 export const scenes = {
   sax: ['#ad57ea','#311261','saksafon'],
@@ -42,6 +43,7 @@ export const scenes = {
   sling:  ['#ffa45c','#a8321a','topbot1 yildiz robot-sevinc'],
   brick:  ['#7a4df0','#1c1046',''],
   sketch: ['#6a2bd0','#180833',''],
+  germs: ['#3fc6d6','#17588f','robot-merhaba'],
   matter: ['#6a5cf0','#241a63','robot-merhaba robot-sevinc'],
   equation: ['#ff7a55','#7a1f66','robot-dusun robot-sevinc'],
   periodic: ['#26a8b5','#123a6e','robot-dusun robot-sevinc'],
@@ -387,6 +389,13 @@ export function paint(ctx, id, time, target) {
       if(X>0){ run('#ffd9fb',4,max(12,X-11),Math.min(86,X)); line('#ff2fe650',4,X,0,X,100); line('#ff4fe9',1.3,X,0,X,100); if(X>12&&X<86){ oval('#ff18e060',X,at(X),10); oval('#ff18e0',X,at(X),6.5); oval('#fff',X,at(X),2.2); note(X+5,at(X)-13-3*beat,'#ffeb59'); } }
       else { oval('#c8ff3c',end,at(end),3.4); oval('#fff',end,at(end),1.4); }
       break;
+    }
+    case 'germs': {
+      // Mercek elin üstünde gezer, altındaki mikrop büyür.
+      const s=62, at=(u,v)=>({x:30+(u-.455)*s,y:3+v*s}), bugs=[[.26,.25,'#7be04a'],[.65,.2,'#c06bff'],[.5,.82,'#35c9d6']], hand=()=>bigHand(x,at,s,['#f2b98f','#d08d63'],false,1), t=time%6, k=Math.floor(t/2), a=bugs[k], b=bugs[(k+1)%3], m=Math.max(0,Math.min(1,(t%2-1.2)/.8)), e=m*m*(3-2*m), p=at(a[0]+(b[0]-a[0])*e,a[1]+(b[1]-a[1])*e), R=13;
+      hand(); x.save(); x.beginPath(); x.arc(p.x,p.y,R,0,7); x.fillStyle='#d9f6ff'; x.fill(); x.clip(); x.translate(p.x,p.y); x.scale(1.5,1.5); x.translate(-p.x,-p.y); hand(); for(const [u,v,c] of bugs){ const q=at(u,v); drawGerm(x,q.x,q.y,5,c,time,'gul'); } x.restore();
+      x.lineCap='round'; for(const [c,w] of [['#1c1430',3.4],['#ff9d3d',2]]){ x.strokeStyle=c; x.lineWidth=w; x.beginPath(); x.moveTo(p.x+R*.75,p.y+R*.75); x.lineTo(p.x+R*1.35,p.y+R*1.35); x.stroke(); } for(const [c,w] of [['#1c1430',2.4],['#ffe9b8',1.3]]){ x.beginPath(); x.arc(p.x,p.y,R,0,7); x.strokeStyle=c; x.lineWidth=w; x.stroke(); }
+      draw('robot-merhaba',79,30+Math.sin(time*2.5),36); break;
     }
     case 'matter': {
       // Kap ısınır: dizili tanecikler önce kayar, sonra bütün kaba dağılır.

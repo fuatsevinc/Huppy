@@ -68,6 +68,7 @@ import './magnet.js';
 import './periodic.js';
 import './equation.js';
 import './matter.js';
+import './germs.js';
 import './brick.js';
 import './sling.js';
 import './sketch.js';

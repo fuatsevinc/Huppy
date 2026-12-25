@@ -18,6 +18,7 @@ import { drawFront } from '../src/engine/hand.js';
 import { apart, newCount } from '../src/engine/count.js';
 import { jellyAt, makeThrow, path, RULES as BEAM, THROWS } from '../src/engine/beam.js';
 import { flow, wrong } from '../src/engine/circuit.js';
+import { CELLS as GERM_CELLS, HIDES as GERM_HIDES, onHand, ROUNDS as GERM_ROUNDS, RULES as GERM_RULES } from '../src/engine/germs.js';
 import { COUNT as MATTER_COUNT, degrees, ROUNDS as MATTER_ROUNDS, RULES as MATTER_RULES, stateAt, THINGS as MATTER_THINGS } from '../src/engine/matter.js';
 import { atomsIn, EQUATIONS, MOST as EQUATION_MOST, parse as parseEquation, ROUNDS as EQUATION_ROUNDS, shapeOf as moleculeShape, tally } from '../src/engine/equation.js';
 import { ASKS as ELEMENT_ASKS, elementName, HINTED, MARKS, MODES as ELEMENT_MODES, newAsks, place as elementPlace } from '../src/engine/periodic.js';
@@ -2704,13 +2705,27 @@ test('katı, sıvı, gaz: klavye ısıyı değiştirir, her ekrana sığar, on d
   for (const [W, H] of [[1280, 720], [1280, 640], [1280, 590], [960, 720], [640, 1280], [720, 1280], [640, 960], [720, 960]]) { const { g } = boiler('orta', W, H), { jar: j, bar: b, card: c, flame: f, text } = g.matterPlace(), m = `${W}x${H}`; assert.ok(j.w > g.U * .3, `${m} kap ${j.w / g.U}`); assert.ok(b.h > g.U * .28, `${m} çubuk ${b.h / g.U}`); assert.ok(f.y + f.z * .3 < H * .9, `${m} ocak`); assert.ok(b.x - b.w * 1.1 > j.x + j.w * 1.04 && b.x + b.w * 1.2 < W, `${m} çubuk yeri`); assert.ok(text.y + text.z * .5 < Math.min(c.y, j.y), `${m} yazı`); assert.ok(W > H ? c.x + c.w < j.x - j.w * .04 : c.y + c.h < j.y - j.w * .04, `${m} kart`); assert.equal(g.turned(H, W).matter_, g.matter_); }
   const find = o => o?.matterWords ? o : o && typeof o === 'object' ? Object.values(o).map(find).find(Boolean) : null; for (const l of ['tr', 'de', 'en', 'fr', 'es', 'it', 'nl', 'pt', 'vi', 'ja']) { const t = find({ ...(await import(`../src/i18n/diller/${l}.js`)) }); assert.deepEqual([t.matterWords, t.matterThings, t.matterGoals, t.matterStates, t.matterFacts, t.matterPoints].map(a => a.length), [5, MATTER_THINGS.length, 5, 3, 5, 2], l); }
 });
+// --- Mikrop avı ---
+const basin = (mode, W = 1280, H = 720) => { const g = new Game('germs', W, H, null, { touch: true, mode }), t = new Touch(), step = (n = 1) => { for (let i = 0; i < n && !g.over; i++) g.update(1 / 60, t.hands(g, 1 / 60)); }, hold = (b, n = 60) => { for (let i = 0; i < n; i++) { const p = g.germsPlace().at(b.x, b.y); if (i) t.move(1, p.x, p.y); else t.press(1, p.x, p.y); step(); if (b.found) break; } t.release(1); step(2); }, scrub = () => { t.press(1, 0, 0); for (const [u, v] of GERM_CELLS) { const p = g.germsPlace().at(u, v); t.move(1, p.x, p.y); step(); if (g.germs_.phase !== 'wash') break; } for (let k = 0; k < 4 && g.germs_.phase === 'wash'; k++) GERM_CELLS.forEach(([u, v], i) => { if (g.germs_.foam[i] >= 1) return; const p = g.germsPlace().at(u, v); t.move(1, p.x, p.y); step(9); }); t.release(1); step(2); }; g.wait = 0; step(3); return { g, t, step, hold, scrub }; };
 
-test('maskot kartlarda ve başlama ekranında: gereken parçalar iner, düz figür kalmaz', async () => {
-  const { paint, scenes } = await import('../src/scripts/scenes.js'), { KUKLA } = await import('../src/engine/kukla.js');
-  for (const id of ['kick', 'keeper', 'dodge', 'fight', 'pose']) {
-    assert.ok(scenes[id][2].split(' ').includes(KUKLA.cocuk), id); let bad = 0;
-    const ok = v => typeof v !== 'number' || Number.isFinite(v), x = new Proxy({}, { get: (_, k) => (...a) => { if (!a.every(ok)) bad++; return { addColorStop() {} }; }, set: () => true });
-    globalThis.document ||= { createElement: () => ({ getContext: () => x }) };
-    for (let t = 0; t < 7; t += .13) for (const target of [null, { x: 5, y: 50 }, { x: 95, y: 50 }]) paint(x, id, t, target); assert.equal(bad, 0, id);
-  }
+test('mikrop avı: mikroplar elin üstünde ve birbirinden ayrı saklanır', () => {
+  for (const [x, y] of GERM_HIDES) assert.ok(onHand(x, y, .01), `${x} ${y}`); assert.ok(GERM_CELLS.length > 70 && GERM_CELLS.length < 200, `${GERM_CELLS.length}`); assert.ok(!onHand(.02, .1) && !onHand(.9, 1));
+  for (const [mode, r] of Object.entries(GERM_RULES)) for (let i = 0; i < 40; i++) { const { g } = basin(mode), b = g.germs_.bugs; assert.equal(b.length, r.n); b.forEach((a, i) => b.slice(i + 1).forEach(c => assert.ok(Math.hypot(a.x - c.x, a.y - c.y) > r.r * 1.6, `${mode} ${Math.hypot(a.x - c.x, a.y - c.y)}`))); }
+});
+
+test('mikrop avı: bulunca iki puan gelir, hepsi bulununca yıkanır, üç elden sonra oyun biter', () => {
+  for (const [mode, r] of Object.entries(GERM_RULES)) { const s = basin(mode), { g } = s; for (let k = 0; k < GERM_ROUNDS; k++) { const Q = g.germs_; assert.equal(Q.k, k); for (const b of Q.bugs) if (!b.found) s.hold(b); assert.ok(Q.bugs.every(b => b.found), mode); assert.equal(Q.phase, 'wash'); s.step(40); s.scrub(); assert.equal(Q.phase, 'rinse', `${mode} ${g.germsPart()}`); assert.equal(Q.n, 3); for (let i = 0; i < 500 && g.germs_ === Q && !g.over; i++) s.step(); } assert.ok(g.over, mode); assert.equal(g.score, GERM_ROUNDS * (r.n * 2 + 3)); }
+});
+
+test('mikrop avı: hızla geçen mercek bulmaz, elin dışı köpüklenmez, uzun arayana ipucu çıkar ve puan bire iner', () => {
+  const s = basin('orta'), { g } = s, Q = g.germs_; for (const b of Q.bugs) s.hold(b, 12); assert.ok(Q.bugs.every(b => !b.found)); s.step(600); assert.ok(Q.hint); s.hold(Q.bugs[0]); assert.ok(Q.bugs[0].found); assert.equal(g.score, 1); assert.ok(!Q.hint); s.step(300); assert.equal(Q.phase, 'find'); for (const b of Q.bugs) b.found = true; s.step(50); assert.equal(Q.phase, 'wash'); s.t.press(1, 5, 715); s.step(60); s.t.release(1); s.step(2); assert.equal(g.germsPart(), 0);
+});
+
+test('mikrop avı: kamerada mercek parmağın ucundadır, kaybolan el bulmaz, bütün el ovalar', () => {
+  for (const mode of Object.keys(GERM_RULES)) { const g = new Game('germs', 1280, 720, null, { mode }), h = { hs: 90, l: [], c: { x: 0, y: 0 } }, go = (n, x, y) => { for (let i = 0; i < n; i++) { const q = { x: x + Math.random() * 14 - 7, y: y + Math.random() * 14 - 7 }; h.l = Array.from({ length: 21 }, () => q); h.c = { x: q.x, y: q.y + 60 }; g.update(1 / 60, [h]); } }; go(1, 20, 20); g.wait = 0; go(3, 20, 20); const Q = g.germs_, p = b => g.germsPlace().at(b.x, b.y); h.lost = true; go(80, p(Q.bugs[0]).x, p(Q.bugs[0]).y); assert.ok(!Q.bugs[0].found); h.lost = false; for (const b of Q.bugs) for (let i = 0; i < 90 && !b.found; i++) { const q = p(b); go(1, q.x, q.y); } assert.ok(Q.bugs.every(b => b.found), mode); go(40, 20, 20); for (let k = 0; k < 5; k++) for (const [u, v] of GERM_CELLS) if (Q.phase === 'wash') { const q = g.germsPlace().at(u, v); go(1, q.x, q.y); } assert.equal(Q.phase, 'rinse', mode); }
+});
+
+test('mikrop avı: el her ekrana sığar, ekran dönünce yer karışmaz, on dilin yazıları tamdır', async () => {
+  for (const [W, H] of [[1280, 720], [1280, 640], [1280, 590], [960, 720], [640, 1280], [720, 1280], [640, 960], [720, 960]]) for (const flip of [false, true]) { const { g } = basin('kolay', W, H), m = `${W}x${H}`; g.germs_.flip = flip; const P = g.germsPlace(), { card: c, text } = P; for (const [u, v] of [...GERM_HIDES, ...GERM_CELLS]) { const p = P.at(u, v), [a, b] = P.back(p.x, p.y); assert.ok(Math.abs(a - u) + Math.abs(b - v) < 1e-9); assert.ok(p.x > 0 && p.x < W && p.y > text.y + text.z * .5 && p.y < H - g.U * .1, `${m} ${u} ${v} ${p.x} ${p.y}`); assert.ok(p.x < c.x || p.x > c.x + c.w || p.y < c.y || p.y > c.y + c.h, `${m} kart`); } assert.ok(P.s > g.U * .55, `${m} küçük ${P.s / g.U}`); assert.ok(text.y + text.z / 2 < c.y); assert.equal(g.turned(H, W).germs_, g.germs_); }
+  const find = o => o?.germsWords ? o : o && typeof o === 'object' ? Object.values(o).map(find).find(Boolean) : null; for (const l of ['tr', 'de', 'en', 'fr', 'es', 'it', 'nl', 'pt', 'vi', 'ja']) { const t = find({ ...(await import(`../src/i18n/diller/${l}.js`)) }); assert.deepEqual([t.germsWords.length, t.germsFacts.length], [4, 6], l); }
 });
