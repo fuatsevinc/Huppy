@@ -1,4 +1,5 @@
 // Oyun kapakları. Alan 1200 x 800; kare kapakta SQUARE listesindeki bölüm kullanılır, sol alt köşe oyunun adına ayrılır.
+import { drawMan } from '../../src/engine/chess.js';
 import { drawBoard, drawPiece } from '../../src/engine/checkers.js';
 import { drawEye, drawWorld } from '../../src/engine/eyes.js';
 import { drawGate, drawThing } from '../../src/engine/ages.js';
@@ -97,6 +98,10 @@ export const ART = {
     return { wall: -160, bg(x) { sky(x, '#3b1478', 600, 360, { rays: false, dots: 16 }); x.fillStyle = '#ffffff20'; for (let i = 1; i < 6; i++) x.fillRect(0, i * 133, W, 3); for (let i = 1; i < 8; i++) x.fillRect(i * 150, 0, 3, H); x.save(); x.filter = 'blur(20px)'; x.strokeStyle = '#9dff1290'; x.lineWidth = 70; x.lineCap = x.lineJoin = 'round'; x.beginPath(); path.forEach((p, i) => i ? x.lineTo(p.x, -p.y) : x.moveTo(p.x, -p.y)); x.stroke(); x.fillStyle = '#ff18e0'; x.fillRect(X - 26, 0, 52, H); x.restore(); x.fillStyle = '#ff4fe9'; x.fillRect(X - 9, 0, 18, H); x.fillStyle = '#ffd9fb'; x.fillRect(X - 3, 0, 6, H); },
       g: G(tube(path, 27, lime), at(ball(27, lime), 150, 500), at(ball(27, lime), 800, 350), hand('pinch', 985, 625, 440, -.02, true, { sleeve: '#ffcb2e', z: 60 })),
       fg(x) { soft(x, X, Y, 150, '#ff18e0'); soft(x, X, Y, 90, '#ff18e0'); x.fillStyle = '#fff'; x.beginPath(); x.arc(X, Y, 25, 0, 7); x.fill(); for (const [u, v, r] of [[470, 440, 22], [380, 600, 16], [470, 650, 24], [520, 380, 13]]) { x.beginPath(); for (let i = 0; i < 8; i++) { const q = i % 2 ? r * .25 : r, a = i / 8 * 6.283; x.lineTo(u + Math.cos(a) * q, v + Math.sin(a) * q); } x.fill(); } x.drawImage(bots.merhaba, 40, 550, 230, 230); } }; },
+  // Satranç: eğik tahtada taşlar, ortada şah ve at, yanda robot.
+  chess: () => ({ wall: null, bg(x) {
+    const g = x.createLinearGradient(0, 0, 1200, 800); g.addColorStop(0, '#2a3f96'); g.addColorStop(1, '#0f8f98'); x.fillStyle = g; x.fillRect(0, 0, 1200, 800); x.save(); x.translate(620, 450); x.rotate(-.12); const s = 150, P = (r, c) => [(c - 2.5) * s, (r - 2) * s]; drawBoard(x, -3 * s, -2.5 * s, s, 6, 1, ['#5b8fc9', '#eaf3ff', '#2d4f86']);
+    for (const [r, c, side, k] of [[0, 1, 1, 3], [0, 2, 1, 5], [0, 3, 1, 6], [0, 4, 1, 3], [1, 1, 1, 1], [1, 3, 1, 1], [2, 4, 1, 2], [3, 1, 0, 1], [3, 2, 0, 1], [4, 1, 0, 4], [4, 4, 0, 3]]) drawMan(x, side, k, ...P(r, c), s * .96); const [X, Y] = P(2, 2); for (const [f, w] of [['#1c1430', 20], ['#ff5a6e', 12]]) { x.beginPath(); x.arc(...P(0, 3), s * .45, 0, 7); x.strokeStyle = f; x.lineWidth = w; x.stroke(); } drawMan(x, 0, 2, X, Y, s * 1.35, 1); x.restore(); x.drawImage(bots.dusun, 690, 380, 370, 370); }, g: G() }),
   // Dama: eğik tahta, taçlı taş ve robot.
   checkers: () => ({ wall: null, bg(x) {
     const g = x.createLinearGradient(0, 0, 1200, 800); g.addColorStop(0, '#6b46d8'); g.addColorStop(1, '#148a9f'); x.fillStyle = g; x.fillRect(0, 0, 1200, 800); x.save(); x.translate(640, 455); x.rotate(-.16); const s = 138, P = (r, c) => [(c - 2.5) * s, (r - 2) * s]; drawBoard(x, -3 * s, -2.5 * s, s, 6); for (const [r, c, side, k] of [[0, 1, 1], [0, 3, 1], [0, 5, 1], [1, 4, 1], [3, 0, 0], [4, 1, 0], [4, 5, 0], [3, 4, 0]]) drawPiece(x, side, k, ...P(r, c), s * .86);
