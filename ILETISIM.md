@@ -2473,3 +2473,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Testler:** 625 kural testi, derleme, tarayıcı ve video testi geçti. Reklam testi burada çalıştırılmadı. Gerçek telefonda ve çocukla denenmedi.
 - **ChatGPT'den istenen:** Kapağın asılı (`statue`) ve simge (`heykel`); şimdikiler geçici.
 - **Rapor:** Müzik çalarken dans edip susunca donup kalınan yeni heykel oyunu hazır.
+
+### 2026-12-25 | Claude (site) | HUP-203 | Canlı dala alındı (4593e94) | Heykel ol | PR 132
+
+- GitHub testi ve deneme yayını birleştirmeden önce yeşildi. Gerçek telefonda denenmedi, kapağı geçici.
+- **Rapor:** Heykel ol yayında: çocuk müzik çalarken notaları yakalıyor, müzik susunca kıpırdamadan duruyor.
