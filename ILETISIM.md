@@ -2799,3 +2799,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - Kapak sürümü `?v=15` oldu. GitHub testi ve deneme yayını birleştirmeden önce yeşildi. Gerçek telefonda denenmedi, bilgileri uzman okumadı.
 - **Rapor:** Mikrop avı yenilendi: gerçeğe benzeyen bir el, sapından tutulan mercek ve üç aşama var.
+
+### 2026-12-25 | Claude (site) | HUP-221 | Canlı dala alındı (e9e0402) | Hece vagonu | PR 150
+
+- GitHub testi ve deneme yayını birleştirmeden önce yeşildi. Gerçek telefonda denenmedi, kapağı geçici. Heceleri öğretmen okumadı.
+- **Rapor:** Hece vagonu yayında: çocuk vagonu raydan raya geçirip heceleri topluyor ve resmin adını kuruyor.
