@@ -2751,3 +2751,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - **Oyun:** Mercek gövdede gezdirilir; atan kalp, nefes alan akciğer, guruldayan mide ve öteki organlar bulunur. Röntgen merceğinden farkı: kemik değil organ, serbest pencere değil soru.
 - **Dosyalar:** `src/engine/organs.js`, dil dosyaları, katalog, kart, geçici kapak ve simge, testler.
+
+### 2026-12-25 | Claude (mikrop avı konuşması) | HUP-220 | Başladı | Mikrop avı gerçekçi oluyor | `claude/project-thread-j8fg3w`
+
+- **Fuat'ın sözü:** "Bu oyunda ekranda duran el gerçekçi olmalı ve bakteri olan yer kirli durmalı 3d 8K gerçeklik tam olmalı mercek ise kişi sapından tutmalı ileri geri yapıldığında mercek büyümeli küçülmeli 3 boyutlu hareket ve oyunun aşamalarında değişik oranlarda araştırma devam etmeli aşamalı olarak"
+- **Sorumlu:** Claude.
+- **Dosyalar:** `src/engine/germs.js`, yeni üç boyutlu sahne dosyası, `player.js` ve `touch.js` içinde küçük ekler, dil dosyalarındaki germs yazıları, testler.
