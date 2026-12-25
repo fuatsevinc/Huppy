@@ -17,6 +17,15 @@ import { heater, jarShape, particle } from '../engine/matter.js';
 import { bigHand, drawGerm } from '../engine/germs.js';
 import { drawOrgan } from '../engine/organs.js';
 import { drawCrate, drawWagon } from '../engine/syllables.js';
+import { drawTale } from '../engine/tales.js';
+import { BUGS, drawBug } from '../engine/typo.js';
+import { drawHub, drawModule } from '../engine/station.js';
+import { drawGate, drawThing } from '../engine/ages.js';
+import { drawEye, drawWorld, sceneFor } from '../engine/eyes.js';
+import { drawBoard, drawPiece } from '../engine/checkers.js';
+import { drawMan } from '../engine/chess.js';
+import { drawTruck } from '../engine/depot.js';
+const eyeScenes = {};
 
 export const scenes = {
   sax: ['#ad57ea','#311261','saksafon'],
@@ -45,6 +54,14 @@ export const scenes = {
   sling:  ['#ffa45c','#a8321a','topbot1 yildiz robot-sevinc'],
   brick:  ['#7a4df0','#1c1046',''],
   sketch: ['#6a2bd0','#180833',''],
+  depot: ['#3a4a8c','#6d8fd0','ayi roket ordek robot-merhaba'],
+  chess: ['#2a3f96','#0f8f98','robot-dusun'],
+  checkers: ['#6b46d8','#148a9f','robot-dusun'],
+  eyes: ['#8fd8ff','#6cc24a','h-kopek h-yilan h-salyangoz'],
+  timetrip: ['#59bdf0','#e8a94f','zaman'],
+  station: ['#2b2f86','#120c3c','robot-merhaba'],
+  typo: ['#35bfa4','#1f5c96','buyutec'],
+  story: ['#ff9f6b','#8a3fa8','robot-dusun'],
   syllables: ['#7cc8ff','#3f9a45','robot-tamam'],
   organs: ['#ff9ec0','#8a2f7d','robot-sevinc'],
   germs: ['#3fc6d6','#17588f','robot-merhaba'],
@@ -393,6 +410,51 @@ export function paint(ctx, id, time, target) {
       if(X>0){ run('#ffd9fb',4,max(12,X-11),Math.min(86,X)); line('#ff2fe650',4,X,0,X,100); line('#ff4fe9',1.3,X,0,X,100); if(X>12&&X<86){ oval('#ff18e060',X,at(X),10); oval('#ff18e0',X,at(X),6.5); oval('#fff',X,at(X),2.2); note(X+5,at(X)-13-3*beat,'#ffeb59'); } }
       else { oval('#c8ff3c',end,at(end),3.4); oval('#fff',end,at(end),1.4); }
       break;
+    }
+    case 'depot': {
+      // Raftaki ayı kamyona taşınır, kamyon yola çıkar.
+      const t=time%4.4, e=Math.max(0,Math.min(1,(t-.7)/1)), k=e*e*(3-2*e), go=Math.max(0,t-2.6)**2*60; x.fillStyle='#e9d2a8'; x.fillRect(6,6,88,24); x.fillStyle='#b5733c'; x.fillRect(4,28,92,4); draw('roket',22,18,20); draw('ordek',78,18,20); if(e<1) draw('ayi',50+(45-50)*k,18+(45-18)*k,20+Math.sin(k*Math.PI)*5);
+      x.save(); x.translate(45-go,48); drawTruck(x,46,30,'#f0394a','#a81f30',[{kind:'ayi',slot:-1,need:1,got:t>1.7?1:0},{kind:'roket',slot:-1,need:1,got:1}],{pic:sprite}); x.restore(); draw('robot-merhaba',84,48,24); break;
+    }
+    case 'chess': {
+      // At L biçiminde sıçrar, sonra piyonu alır.
+      const t=time%4.8, S=22, bx=6, by=7, at=(r,c)=>[bx+(c+.5)*S,by+(r+.5)*S], hop=[[3,0],[1,1],[0,3]], u=Math.max(0,Math.min(1.999,(t-.8)/.9)), k=t<.8?0:Math.floor(u), f=t<.8?0:u-k, a=at(...hop[k]), b=at(...hop[k+1]), e=f*f*(3-2*f); drawBoard(x,bx,by,S,4,1,['#5b8fc9','#eaf3ff','#2d4f86']);
+      drawMan(x,1,6,...at(0,1),S); drawMan(x,1,1,...at(1,2),S); if(u<1.8) drawMan(x,1,5,...at(0,3),S); drawMan(x,0,1,...at(2,3),S); if(f>0&&u<1.95) { x.fillStyle='#ffe14d88'; x.fillRect(b[0]-S/2,b[1]-S/2,S,S); } drawMan(x,0,2,a[0]+(b[0]-a[0])*e,a[1]+(b[1]-a[1])*e-Math.sin(f*Math.PI)*10,S*(1+Math.sin(f*Math.PI)*.25),f?1:0); break;
+    }
+    case 'checkers': {
+      // Mavi taş iki kırmızının üstünden atlar ve dama olur.
+      const t=time%4.4, S=18, bx=5, by=6, at=(r,c)=>[bx+(c+.5)*S,by+(r+.5)*S], hop=[[4,1],[2,3],[0,1]], u=Math.max(0,Math.min(1.999,(t-.7)/.7)), k=t<.7?0:Math.floor(u), f=t<.7?0:u-k, a=at(...hop[k]), b=at(...hop[k+1]), e=f*f*(3-2*f); drawBoard(x,bx,by,S,5);
+      if(u<.6) drawPiece(x,1,false,...at(3,2),S*.86); if(u<1.6) drawPiece(x,1,false,...at(1,2),S*.86); drawPiece(x,1,false,...at(1,4),S*.86); drawPiece(x,0,false,...at(4,3),S*.86);
+      drawPiece(x,0,u>1.95,a[0]+(b[0]-a[0])*e,a[1]+(b[1]-a[1])*e-Math.sin(f*Math.PI)*9,S*(.86+Math.sin(f*Math.PI)*.25),f?1:0); break;
+    }
+    case 'eyes': {
+      // Mercek çayırda gezer; sahibi değiştikçe görüntü de değişir.
+      const who=[0,2,6][Math.floor(time/3.6)%3], S=(eyeScenes[who] ||= sceneFor(who)), K=.72, ox=-7, X=50+sin(time*.9)*24, Y=38+sin(time*1.4)*9, R=19; x.save(); x.translate(ox,-12); x.scale(K,K); drawWorld(x,S,time); x.restore();
+      x.save(); x.beginPath(); x.arc(X,Y,R,0,tau); x.clip(); x.translate(ox,-12); x.scale(K,K); drawEye(x,S,who,(X-ox)/K,(Y+12)/K,time); x.restore();
+      for(const [f,w] of [['#1c1430',3.6],['#ffcb2e',2.2]]){ x.beginPath(); x.arc(X,Y,R,0,tau); x.strokeStyle=f; x.lineWidth=w; x.stroke(); } draw(['h-kopek','','h-yilan','','','','h-salyangoz'][who],82,16,25); break;
+    }
+    case 'timetrip': {
+      // Yanlış çağdaki eşya zaman kapısına çekilir.
+      const t=time%4.2, r=Math.floor(time/4.2)%3, own=[['piramit','firavun'],['mamut','ates'],['kale','degirmen']][r], odd=['tv','telefon','ucak'][r], k=Math.max(0,Math.min(1,(t-1.8)/1.1)), e=k*k;
+      drawThing(x,own[0],25,22,34); drawThing(x,own[1],76,20,28); drawGate(x,50,44,27,time,k); if(k<1){ x.save(); x.translate(50+(1-e)*0,20+e*24-Math.abs(Math.sin(t*5))*3*(1-k)); x.rotate(k*6); drawThing(x,odd,0,0,25*(1-e*.85)); x.restore(); } break;
+    }
+    case 'station': {
+      // Modüller sırayla uçup istasyona takılır.
+      x.fillStyle='#ffffffb0'; for(let i=0;i<16;i++){ x.beginPath(); x.arc((i*37)%100,(i*23)%58,.5+(i%3)*.25,0,Math.PI*2); x.fill(); }
+      const t=time%7, S=19, ids=['anten','kubbe','panel']; ids.forEach((id,i)=>{ const p=Math.max(0,Math.min(1,(t-.4-i*1.5)/1.1)), e=p*p*(3-2*p), X=50+(i-1)*S*1.13, Y=41-S*.93; if(p>0) drawModule(x,id,X+(1-e)*(i-1.4)*50,Y-(1-e)*34,S,{}); });
+      drawHub(x,50,41+Math.sin(time*1.4)*.4,S,{t:time,lit:Math.floor(Math.max(0,Math.min(3,(t-.4)/1.5)))*2}); draw('robot-merhaba',50,42,13); break;
+    }
+    case 'typo': {
+      // Büyüteç kartları gezer, böcek saklandığı karttan zıplar.
+      const t=time%4.5, r=Math.floor(time/4.5), spot=[[26,17],[72,17],[30,39],[74,39]], k=(r*3+1)%4, p=Math.min(1,t/2), found=t>2.2, a=[50,60], e=p*p*(3-2*p);
+      spot.forEach(([X,Y],i)=>{ x.beginPath(); x.roundRect(X-20,Y-8.5,40,17,4); x.fillStyle='#fffaf0'; x.fill(); x.strokeStyle=i===k&&found?'#ff5a6e':'#1c1430'; x.lineWidth=1.8; x.stroke(); x.beginPath(); for(let j=0;j<=20;j++) x.lineTo(X-14+28*j/20,Y+Math.sin(j*1.3+i)*2.4); x.lineWidth=2; x.strokeStyle='#1c1430'; x.stroke(); });
+      if(found) drawBug(x,spot[k][0],spot[k][1]-2-Math.abs(Math.sin(t*6))*5,25,BUGS[r%6],time);
+      draw('buyutec',a[0]+(spot[k][0]+6-a[0])*e+Math.sin(time*3)*2,a[1]+(spot[k][1]+9-a[1])*e,found?0.01:27); break;
+    }
+    case 'story': {
+      // Üç resim sırayla yerine gelir, hikâye değişir.
+      const t=time%8, id=t<4?'kardan':'balon', u=t%4; [[0,18,18],[3,50,24],[4,82,18]].forEach(([k,X,Y],i)=>{ const p=Math.max(0,Math.min(1,(u-i*.6)/.45)), e=p*p*(3-2*p); if(p>0) drawTale(x,id,k,X,Y+(1-e)*50,29*(.6+.4*e),{edge:u>2.2?'#ffe14d':'#fff'}); });
+      draw('robot-dusun',50,51+Math.sin(time*2.5),22); break;
     }
     case 'syllables': {
       // Vagon raydan raya geçer, sandıkları toplar.
