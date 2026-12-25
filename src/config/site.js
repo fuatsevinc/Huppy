@@ -24,6 +24,12 @@ export const ADS = {
   ageTreatment: 1,
 };
 
+// Gönüllü ödeme (/odeme/). Bağlantı boşken sayfa kapalıdır ve hiçbir yerden bağlantı verilmez. Açmadan önce: docs/gonullu-odeme.md
+export const PAY = {
+  provider: 'Stripe',
+  link: '',                    // Stripe ödeme bağlantısı: 'https://buy.stripe.com/…'
+};
+
 // Almanya'da § 5 DDG gereği künye (Impressum) sayfasında herkese açık görünür.
 export const LEGAL = {
   owner: 'Fuat Sevinc',                 // Siteyi işleten kişinin adı soyadı ya da şirketin tam unvanı
