@@ -1,6 +1,7 @@
 <!doctype html><meta charset="utf8"><script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js"}}</script><script type="module">
 // Maskotun kollu bacaklı halinin parçaları. Her parça önden, tek başına çizilir; oyun onları eklem noktalarına takar (src/engine/kukla.js).
 // Birim: oyuncunun boyunun (S) onda biri. Parçanın eklemi (0, 0) noktasındadır, uzuvlar aşağı (-y) uzar.
+import { bodyAt } from '/src/engine/body.js'; import { drawLines, handLines } from '/src/engine/kukla.js';
 import { Robot, light, drawFace, handPoints, mats, THREE } from './robot.js';
 const PPU = 84, G = () => new THREE.Group(), V2 = (x, y) => new THREE.Vector2(x, y), { SphereGeometry: Ball, TorusGeometry: Ring, CylinderGeometry: Cyl, LatheGeometry, SplineCurve, MeshPhysicalMaterial } = THREE;
 const r = new THREE.WebGLRenderer({ alpha: true, antialias: true, preserveDrawingBuffer: true }); r.setClearColor('#000', 0); r.toneMapping = THREE.NeutralToneMapping;
@@ -61,6 +62,15 @@ window.sheet = name => {
   for (const [n, f, k] of [['bak', 'bak'], ['kirp', 'bak', 1], ['sevinc', 'sevinc'], ['saskin', 'saskin']]) P[n] = shot(head(b.head, f, k), -2.4, 2.4, -1.6, 2.5);
   const W = 1024, list = Object.entries(P).sort((p, q) => q[1].o.height - p[1].o.height), at = {}; let x = 0, y = 0, row = 0; for (const [n, p] of list) { if (x + p.o.width > W) { x = 0; y += row; row = 0; } at[n] = [x, y, p.o.width, p.o.height, p.ax, p.ay]; x += p.o.width; row = Math.max(row, p.o.height); }
   const o = document.createElement('canvas'); o.width = W; o.height = y + row; const q = o.getContext('2d'); for (const [n, p] of list) q.drawImage(p.o, at[n][0], at[n][1]); return { png: o.toDataURL('image/png'), at, pts, ppu: PPU };
+};
+// Tek başına kullanılan resimler: tanıtımlardaki el, kaleci eldiveni ve Poz ver simgesi. Kare, 400 piksel; bilek alttan beşte bir yukarıda durur.
+window.single = async n => {
+  const o = document.createElement('canvas'); o.width = o.height = 400; const x = o.getContext('2d'); x.imageSmoothingQuality = 'high'; x.lineCap = x.lineJoin = 'round';
+  if (n === 'poz') { const { KUKLA, drawKukla } = await import('/src/engine/kukla.js'), { loadSprites } = await import('/src/engine/games.js'); await loadSprites('/public/', [KUKLA.cocuk]); const p = bodyAt({ ar: 145, fr: 145, al: 145, fl: 145, tr: 20, sr: 20, tl: 20, sl: 20 }, 200, 218, 300); drawKukla(x, p, 300, { face: 'sevinc' }); drawLines(x, p, 300); return o.toDataURL('image/png'); }
+  // El yukarı bakar: uzuvlar için aşağı çizilen el ters çevrilir.
+  const k = n === 'el' ? 7.7 : 6.4, g = n === 'el' ? hand(k, .05) : glove(G(), k), c = G(); g.updateMatrixWorld(true); const l = n === 'el' ? handPoints(bot, 'R').map(p => ({ x: p.x, y: p.y })) : null; g.rotation.z = Math.PI; c.add(g); if (n === 'el') { put(c, new Cyl(.62, .72, .9, 48), M.white, 0, -.55, -.1); hoop(c, -.12, .64, .13); }
+  const cam = new THREE.OrthographicCamera(-2.4, 2.4, 3.75, -1.05, .1, 60); cam.position.z = 20; r.setSize(800, 800, false); scene.add(c); r.render(scene, cam); scene.remove(c); x.drawImage(r.domElement, 0, 0, 400, 400);
+  if (l) handLines(x, l.map(p => ({ x: 200 - p.x * 400 / 4.8, y: 400 * (3.75 + p.y) / 4.8 })), 7); return o.toDataURL('image/png');
 };
 window.ready = true;
 </script>
