@@ -81,6 +81,7 @@ import './chess.js';
 import './depot.js';
 import './brick.js';
 import './sling.js';
+import './balloons.js';
 import './sketch.js';
 import './lens.js';
 import { FACE } from './face.js';

@@ -158,6 +158,7 @@ export default {
     rpsCount: ['Pedra', 'Papel', 'Tesoura', 'Já!'], rpsResult: ['Empate', 'Você ganhou!', 'Você perdeu'], rpsHand: 'Mostre a mão', you: 'Você', computer: 'Computador',
     bodyLost: 'Não vejo você, volte para a tela', bodyFront: 'Fique na frente da câmera', bodyFeet: 'Afaste-se para mostrar os pés', bodyHead: 'Afaste-se para mostrar a cabeça', bodyRight: 'Um pouco para a direita', bodyLeft: 'Um pouco para a esquerda', bodyNear: 'Chegue um pouco mais perto', bodyGood: 'Ótimo, fique assim',
     robots: 'Pegue os robôs!', roomsRule: ['Um robô por linha, coluna e cor', 'Os robôs não podem se encostar'],
+    popColor: 'Estoure só a cor mostrada no alto',
     slingTips: { ku: 'Belisque de novo no voo: ele se divide em três', kr: 'Belisque de novo no voo: ele acelera', tu: 'Toque durante o voo: ele se divide em três', tr: 'Toque durante o voo: ele acelera' }, slingAgain: 'Tente de novo!',
     xrayParts: ['Polegar', 'Indicador', 'Dedo médio', 'Anelar', 'Mindinho', 'Pulso', 'Palma'], xrayOnly: 'Mostre só isto na janela: {part}', xrayHa: 'Ha ha ha!', xrayNote: 'É um desenho, não um raio X de verdade',
     xrayTasks: { el: 'Coloque uma mão inteira na janela', kafa: 'Coloque uma cabeça na janela', gozler: 'Mostre só os olhos, com a boca para fora', disler: 'Mostre só os dentes, com os olhos para fora', agiz: 'Abra bem a boca dentro da janela', elkafa: 'Uma cabeça e uma mão na mesma janela', kafalar: 'Duas cabeças em uma janela só', gulus: 'Todos com a boca bem aberta em uma janela' },
@@ -226,6 +227,7 @@ export default {
       molecule: { resim: 'Olhe o desenho', formul: 'Leia a fórmula', buyuk: 'Moléculas grandes' },
       float: { kolay: 'Coisas conhecidas: a partir de 4', sasirtan: 'Coisas surpreendentes', uclu: 'Três de uma vez' },
       train: { renk: 'Cores: a partir de 4', sekil: 'Formas', ikisi: 'Cor e forma', sayi: 'Números: a partir de 6' },
+      pop: { klasik: 'Clássico: 45 segundos', sakin: 'Calmo: a partir de 2 anos', renk: 'Caça às cores: 3 vidas' },
       sling: { kolay: 'Fácil: a partir de 5', cam: 'Médio: vidro e molas', usta: 'Mestre: 3 vidas' },
       xray: { serbest: 'Livre: diversão para todos', gorev: 'Com missões: 90 segundos' },
       hours: { tam: 'Horas cheias: a partir de 6', bucuk: 'Meia e quartos', dakika: 'Cinco minutos', sonra: 'Quanto depois?' },
@@ -295,9 +297,9 @@ export default {
     },
     pop: {
       name: 'Estoura-balões', how: 'Toque nos balões com a ponta dos dedos',
-      about: 'Os balões sobem e você os estoura com a ponta dos dedos. Você tem 45 segundos e eles ficam cada vez mais rápidos.',
-      steps: ['Fique na frente da câmera com as mãos na imagem.', 'Toque em um balão com a ponta de qualquer dedo.', 'Estoure o máximo que puder antes de o tempo acabar.'],
-      tips: ['Os balões dourados com +5 fogem mais rápido, vá primeiro neles.', 'Cada quinto balão sem pausa soma 3 pontos.', 'Os cinco dedos contam: com a mão aberta você alcança mais.', 'Use as duas mãos, uma para cada metade da tela.'],
+      about: 'Os balões sobem e você os estoura com a ponta dos dedos. No clássico você tem 45 segundos e eles ficam cada vez mais rápidos. No calmo, balões grandes sobem devagar e soltam frutas e estrelas. Na caça às cores você estoura só a cor pedida.',
+      steps: ['Fique na frente da câmera com as mãos na imagem.', 'Toque em um balão com a ponta de qualquer dedo.', 'Estoure o máximo que puder antes de o tempo ou as vidas acabarem.'],
+      tips: ['Os balões dourados com +5 fogem mais rápido, vá primeiro neles.', 'Cada quinto balão sem pausa soma 3 pontos.', 'Os cinco dedos contam: com a mão aberta você alcança mais.', 'Use as duas mãos, uma para cada metade da tela.', 'O balão com estrela estoura todos os balões da tela, e o gigante precisa de três toques.', 'Na caça às cores cada cor também tem uma forma, então você pode se guiar por ela.'],
     },
     aim: {
       name: 'Tiro aos balões', how: 'Mire com o dedo e junte três balões da mesma cor',

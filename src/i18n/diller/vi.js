@@ -158,6 +158,7 @@ export default {
     rpsCount: ['Búa', 'Bao', 'Kéo', 'Ra tay!'], rpsResult: ['Hòa', 'Bạn thắng!', 'Bạn thua'], rpsHand: 'Đưa tay ra', you: 'Bạn', computer: 'Máy tính',
     bodyLost: 'Không thấy bạn, hãy quay lại', bodyFront: 'Đứng trước camera', bodyFeet: 'Lùi lại để thấy bàn chân', bodyHead: 'Lùi lại để thấy đầu', bodyRight: 'Sang phải một chút', bodyLeft: 'Sang trái một chút', bodyNear: 'Lại gần một chút', bodyGood: 'Tốt lắm, đứng yên đó',
     robots: 'Bắt robot nào!', roomsRule: ['Mỗi hàng, cột và màu chỉ có một robot', 'Các robot không được chạm nhau'],
+    popColor: 'Chỉ làm nổ bóng có màu ở phía trên',
     slingTips: { ku: 'Chụm tay lần nữa khi đang bay: tách làm ba', kr: 'Chụm tay lần nữa khi đang bay: tăng tốc', tu: 'Chạm khi đang bay: tách làm ba', tr: 'Chạm khi đang bay: tăng tốc' }, slingAgain: 'Thử lại nhé!',
     xrayParts: ['Ngón cái', 'Ngón trỏ', 'Ngón giữa', 'Ngón áp út', 'Ngón út', 'Cổ tay', 'Lòng bàn tay'], xrayOnly: 'Chỉ để thấy phần này trong cửa sổ: {part}', xrayHa: 'Ha ha ha!', xrayNote: 'Đây là hình vẽ, không phải ảnh X-quang thật',
     xrayTasks: { el: 'Đưa cả bàn tay vào cửa sổ', kafa: 'Đưa một cái đầu vào cửa sổ', gozler: 'Chỉ để thấy mắt, miệng ở ngoài', disler: 'Chỉ để thấy răng, mắt ở ngoài', agiz: 'Há miệng thật to trong cửa sổ', elkafa: 'Một cái đầu và một bàn tay trong cùng cửa sổ', kafalar: 'Hai cái đầu trong một cửa sổ', gulus: 'Mọi người cùng há miệng thật to trong cửa sổ' },
@@ -226,6 +227,7 @@ export default {
       molecule: { resim: 'Nhìn hình', formul: 'Đọc công thức', buyuk: 'Phân tử lớn' },
       float: { kolay: 'Đồ vật quen thuộc: từ 4 tuổi', sasirtan: 'Đồ vật bất ngờ', uclu: 'Ba món cùng lúc' },
       train: { renk: 'Màu sắc: từ 4 tuổi', sekil: 'Hình dạng', ikisi: 'Màu và hình', sayi: 'Số: từ 6 tuổi' },
+      pop: { klasik: 'Cổ điển: 45 giây', sakin: 'Nhẹ nhàng: từ 2 tuổi', renk: 'Săn màu: 3 mạng' },
       sling: { kolay: 'Dễ: từ 5 tuổi', cam: 'Vừa: kính và lò xo', usta: 'Cao thủ: 3 mạng' },
       xray: { serbest: 'Tự do: cả nhà cùng vui', gorev: 'Nhiệm vụ: 90 giây' },
       hours: { tam: 'Giờ đúng: từ 6 tuổi', bucuk: 'Giờ rưỡi và 15 phút', dakika: 'Từng năm phút', sonra: 'Bao lâu sau?' },
@@ -295,9 +297,9 @@ export default {
     },
     pop: {
       name: 'Nổ bóng bay', how: 'Chạm vào bóng bay bằng đầu ngón tay',
-      about: 'Bóng bay từ dưới màn hình bay lên và bạn làm nổ bằng đầu ngón tay. Bạn có 45 giây và bóng bay ngày càng nhanh.',
-      steps: ['Đứng trước camera, để hai tay trong khung hình.', 'Chạm vào quả bóng đang bay lên bằng đầu ngón tay bất kỳ.', 'Làm nổ càng nhiều bóng càng tốt trước khi hết giờ.'],
-      tips: ['Bóng vàng ghi +5 bay nhanh hơn, hãy với tới chúng trước.', 'Cứ năm quả nổ liên tiếp không ngắt được thêm 3 điểm.', 'Cả năm ngón đều được tính: xòe tay ra thì chạm được rộng hơn.', 'Dùng cả hai tay, mỗi tay lo một nửa màn hình.'],
+      about: 'Bóng bay từ dưới màn hình bay lên và bạn làm nổ bằng đầu ngón tay. Ở bản cổ điển, bạn có 45 giây và bóng bay ngày càng nhanh. Ở bản nhẹ nhàng, bóng to bay lên chậm rãi, trái cây và ngôi sao rơi ra. Ở bản săn màu, bạn chỉ làm nổ màu được yêu cầu.',
+      steps: ['Đứng trước camera, để hai tay trong khung hình.', 'Chạm vào quả bóng đang bay lên bằng đầu ngón tay bất kỳ.', 'Làm nổ càng nhiều bóng càng tốt trước khi hết giờ hoặc hết mạng.'],
+      tips: ['Bóng vàng ghi +5 bay nhanh hơn, hãy với tới chúng trước.', 'Cứ năm quả nổ liên tiếp không ngắt được thêm 3 điểm.', 'Cả năm ngón đều được tính: xòe tay ra thì chạm được rộng hơn.', 'Dùng cả hai tay, mỗi tay lo một nửa màn hình.', 'Bóng có ngôi sao làm nổ mọi quả bóng trên màn hình, còn bóng khổng lồ phải chạm ba lần.', 'Trong săn màu, mỗi màu còn có một hình riêng, bạn có thể nhìn hình để chọn.'],
     },
     aim: {
       name: 'Bắn bóng bay màu', how: 'Ngắm bằng ngón tay và ghép ba quả bóng cùng màu',

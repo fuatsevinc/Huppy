@@ -158,6 +158,7 @@ export default {
     rpsCount: ['Steen', 'Papier', 'Schaar', 'Nu!'], rpsResult: ['Gelijk', 'Gewonnen!', 'Verloren'], rpsHand: 'Laat je hand zien', you: 'Jij', computer: 'Computer',
     bodyLost: 'Ik zie je niet, kom terug', bodyFront: 'Ga voor de camera staan', bodyFeet: 'Ga achteruit, laat je voeten zien', bodyHead: 'Ga achteruit, laat je hoofd zien', bodyRight: 'Iets naar rechts', bodyLeft: 'Iets naar links', bodyNear: 'Kom iets dichterbij', bodyGood: 'Mooi, blijf zo staan',
     robots: 'Vang de robots!', roomsRule: ['Eén robot per rij, kolom en kleur', 'Robots mogen elkaar niet raken'],
+    popColor: 'Laat alleen de kleur bovenaan knappen',
     slingTips: { ku: 'Knijp nog eens in de vlucht: hij splitst in drie', kr: 'Knijp nog eens in de vlucht: hij versnelt', tu: 'Tik in de vlucht: hij splitst in drie', tr: 'Tik in de vlucht: hij versnelt' }, slingAgain: 'Probeer het nog eens!',
     xrayParts: ['Duim', 'Wijsvinger', 'Middelvinger', 'Ringvinger', 'Pink', 'Pols', 'Handpalm'], xrayOnly: 'Laat alleen dit in het venster zien: {part}', xrayHa: 'Ha ha ha!', xrayNote: 'Dit is een tekening, geen echte röntgenfoto',
     xrayTasks: { el: 'Krijg een hele hand in het venster', kafa: 'Krijg een hoofd in het venster', gozler: 'Alleen de ogen in het venster, de mond erbuiten', disler: 'Alleen de tanden in het venster, de ogen erbuiten', agiz: 'Doe in het venster je mond wijd open', elkafa: 'Een hoofd en een hand in hetzelfde venster', kafalar: 'Twee hoofden in één venster', gulus: 'Allemaal de mond wijd open in een venster' },
@@ -226,6 +227,7 @@ export default {
       molecule: { resim: 'Kijk naar het plaatje', formul: 'Lees de formule', buyuk: 'Grote moleculen' },
       float: { kolay: 'Bekende dingen: vanaf 4', sasirtan: 'Verrassende dingen', uclu: 'Drie tegelijk' },
       train: { renk: 'Kleuren: vanaf 4', sekil: 'Vormen', ikisi: 'Kleur en vorm', sayi: 'Getallen: vanaf 6' },
+      pop: { klasik: 'Klassiek: 45 seconden', sakin: 'Rustig: vanaf 2 jaar', renk: 'Kleurenjacht: 3 levens' },
       sling: { kolay: 'Makkelijk: vanaf 5', cam: 'Gemiddeld: glas en veren', usta: 'Meester: 3 levens' },
       xray: { serbest: 'Vrij: plezier voor iedereen', gorev: 'Met opdrachten: 90 seconden' },
       hours: { tam: 'Hele uren: vanaf 6', bucuk: 'Half en kwart', dakika: 'Vijf minuten', sonra: 'Hoeveel later?' },
@@ -295,9 +297,9 @@ export default {
     },
     pop: {
       name: 'Ballonnen knallen', how: 'Raak de ballonnen aan met je vingertoppen',
-      about: 'Ballonnen stijgen op van onderen en jij laat ze knappen met je vingertoppen. Je hebt 45 seconden en de ballonnen gaan steeds sneller.',
-      steps: ['Ga voor de camera staan met je handen in beeld.', 'Raak een ballon aan met de top van een vinger.', 'Laat zoveel mogelijk ballonnen knappen voordat de tijd om is.'],
-      tips: ['Gouden ballonnen met +5 zijn sneller weg, pak die eerst.', 'Elke vijfde ballon zonder pauze geeft 3 punten extra.', 'Al je vijf vingers tellen: met een open hand bereik je meer.', 'Gebruik beide handen, elk voor een helft van het scherm.'],
+      about: 'Ballonnen stijgen op van onderen en jij laat ze knappen met je vingertoppen. Bij klassiek heb je 45 seconden en gaan de ballonnen steeds sneller. Bij rustig zweven grote ballonnen langzaam omhoog en vallen er fruit en sterren uit. Bij de kleurenjacht laat je alleen de gevraagde kleur knappen.',
+      steps: ['Ga voor de camera staan met je handen in beeld.', 'Raak een ballon aan met de top van een vinger.', 'Laat zoveel mogelijk ballonnen knappen voordat je tijd of levens op zijn.'],
+      tips: ['Gouden ballonnen met +5 zijn sneller weg, pak die eerst.', 'Elke vijfde ballon zonder pauze geeft 3 punten extra.', 'Al je vijf vingers tellen: met een open hand bereik je meer.', 'Gebruik beide handen, elk voor een helft van het scherm.', 'De sterballon laat alle ballonnen op het scherm knappen, de reuzenballon moet je drie keer aanraken.', 'Bij de kleurenjacht heeft elke kleur ook een eigen vorm, dus je kunt op de vorm letten.'],
     },
     aim: {
       name: 'Ballonnen schieten', how: 'Richt met je vinger en breng drie ballonnen van één kleur samen',

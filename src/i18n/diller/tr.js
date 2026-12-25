@@ -160,6 +160,7 @@ export default {
     rpsCount: ['Taş', 'Kağıt', 'Makas', 'Göster!'], rpsResult: ['Berabere', 'Kazandın!', 'Kaybettin'], rpsHand: 'Elini göster', you: 'Sen', computer: 'Bilgisayar',
     bodyLost: 'Seni göremiyorum, ekrana dön', bodyFront: 'Kameranın karşısına geç', bodyFeet: 'Geri çekil, ayakların görünsün', bodyHead: 'Geri çekil, başın görünsün', bodyRight: 'Biraz sağa gel', bodyLeft: 'Biraz sola gel', bodyNear: 'Biraz yaklaş', bodyGood: 'Harika, öyle kal',
     robots: 'Robotları yakala!', roomsRule: ['Her satır, sütun ve renkte tek robot', 'Robotlar yan yana ve çapraz duramaz'],
+    popColor: 'Yukarıdaki renkte olan balonları patlat',
     slingTips: { ku: 'Uçarken yeniden çimdikle: üçe bölünür', kr: 'Uçarken yeniden çimdikle: hızlanır', tu: 'Uçarken dokun: üçe bölünür', tr: 'Uçarken dokun: hızlanır' }, slingAgain: 'Bir daha dene!',
     xrayParts: ['Başparmak', 'İşaret parmağı', 'Orta parmak', 'Yüzük parmağı', 'Serçe parmak', 'Bilek', 'Avuç'], xrayOnly: 'Pencerede yalnız bu görünsün: {part}', xrayHa: 'Ha ha ha!', xrayNote: 'Bu bir çizim, gerçek röntgen değil',
     xrayTasks: { el: 'Bütün bir eli pencereye sığdır', kafa: 'Bir kafayı pencereye sığdır', gozler: 'Yalnız gözler görünsün, ağız dışarıda kalsın', disler: 'Yalnız dişler görünsün, gözler dışarıda kalsın', agiz: 'Pencerenin içinde ağzını kocaman aç', elkafa: 'Bir kafa ve bir el aynı pencerede olsun', kafalar: 'İki kafa tek pencereye sığsın', gulus: 'Herkes pencerede ağzını kocaman açsın' },
@@ -228,6 +229,7 @@ export default {
       molecule: { resim: 'Resme bak', formul: 'Formülü oku', buyuk: 'Büyük moleküller' },
       float: { kolay: 'Bildik eşyalar: 4 yaş üstü', sasirtan: 'Şaşırtan eşyalar', uclu: 'Üçü birden' },
       train: { renk: 'Renkler: 4 yaş üstü', sekil: 'Şekiller', ikisi: 'Renk ve şekil', sayi: 'Sayılar: 6 yaş üstü' },
+      pop: { klasik: 'Klasik: 45 saniye', sakin: 'Sakin: 2 yaş üstü', renk: 'Renk avı: 3 can' },
       sling: { kolay: 'Kolay: 5 yaş üstü', cam: 'Orta: cam ve yay', usta: 'Usta: 3 can' },
       xray: { serbest: 'Serbest: ailece eğlen', gorev: 'Görevli: 90 saniye' },
       hours: { tam: 'Tam saatler: 6 yaş üstü', bucuk: 'Buçuk ve çeyrek', dakika: 'Beşer dakika', sonra: 'Kaç dakika sonra?' },
@@ -297,9 +299,9 @@ export default {
     },
     pop: {
       name: 'Balon patlat', how: 'Balonlara parmak uçlarınla dokun',
-      about: 'Balonlar ekranın altından yükselir, sen parmak uçlarınla dokunup patlatırsın. 45 saniyen var ve balonlar gittikçe hızlanır.',
-      steps: ['Kameranın karşısına geç, ellerin görüntüde olsun.', 'Yükselen balona herhangi bir parmağının ucuyla dokun.', 'Süre bitmeden olabildiğince çok balon patlat.'],
-      tips: ['Üstünde +5 yazan altın balonlar daha hızlı kaçar, önce onlara uzan.', 'Ara vermeden patlattığın her beşinci balon 3 puan ekler.', 'Beş parmağın da sayılır: elini açık tutarsan daha geniş alana yetişirsin.', 'İki elini birden kullan, ekranın bir yarısını her ele bırak.'],
+      about: 'Balonlar ekranın altından yükselir, sen parmak uçlarınla dokunup patlatırsın. Klasik sürümde 45 saniyen var ve balonlar gittikçe hızlanır. Sakin sürümde iri balonlar yavaşça süzülür, içlerinden meyve ve yıldız düşer. Renk avında yalnızca istenen rengi patlatırsın.',
+      steps: ['Kameranın karşısına geç, ellerin görüntüde olsun.', 'Yükselen balona herhangi bir parmağının ucuyla dokun.', 'Süre ya da canların bitmeden olabildiğince çok balon patlat.'],
+      tips: ['Üstünde +5 yazan altın balonlar daha hızlı kaçar, önce onlara uzan.', 'Ara vermeden patlattığın her beşinci balon 3 puan ekler.', 'Beş parmağın da sayılır: elini açık tutarsan daha geniş alana yetişirsin.', 'İki elini birden kullan, ekranın bir yarısını her ele bırak.', 'Yıldızlı balon ekrandaki bütün balonları patlatır, dev balona üç kez dokunman gerekir.', 'Renk avında her rengin bir şekli de vardır, rengi seçemezsen şekle bak.'],
     },
     aim: {
       name: 'Renkli balon atışı', how: 'Parmağınla nişan al, aynı renkten üç balonu buluştur',

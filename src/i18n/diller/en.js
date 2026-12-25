@@ -158,6 +158,7 @@ export default {
     rpsCount: ['Rock', 'Paper', 'Scissors', 'Show!'], rpsResult: ['Draw', 'You win!', 'You lose'], rpsHand: 'Show your hand', you: 'You', computer: 'Computer',
     bodyLost: 'I can’t see you, come back', bodyFront: 'Stand in front of the camera', bodyFeet: 'Step back to show your feet', bodyHead: 'Step back to show your head', bodyRight: 'Move a little to the right', bodyLeft: 'Move a little to the left', bodyNear: 'Come a little closer', bodyGood: 'Great, stay there',
     robots: 'Catch the robots!', roomsRule: ['One robot per row, column and color', 'Robots can’t touch, not even diagonally'],
+    popColor: 'Pop only the color shown at the top',
     slingTips: { ku: 'Pinch again in flight: it splits in three', kr: 'Pinch again in flight: it speeds up', tu: 'Tap in flight: it splits in three', tr: 'Tap in flight: it speeds up' }, slingAgain: 'Try again!',
     xrayParts: ['Thumb', 'Index finger', 'Middle finger', 'Ring finger', 'Little finger', 'Wrist', 'Palm'], xrayOnly: 'Show only this in the window: {part}', xrayHa: 'Ha ha ha!', xrayNote: 'This is a drawing, not a real X-ray',
     xrayTasks: { el: 'Fit a whole hand in the window', kafa: 'Fit a head in the window', gozler: 'Show only the eyes, keep the mouth outside', disler: 'Show only the teeth, keep the eyes outside', agiz: 'Open your mouth wide inside the window', elkafa: 'Put a head and a hand in the same window', kafalar: 'Fit two heads in one window', gulus: 'Everyone, open your mouth wide in a window' },
@@ -226,6 +227,7 @@ export default {
       molecule: { resim: 'Look at the picture', formul: 'Read the formula', buyuk: 'Big molecules' },
       float: { kolay: 'Everyday things: 4 and up', sasirtan: 'Surprising things', uclu: 'Three at once' },
       train: { renk: 'Colours: 4 and up', sekil: 'Shapes', ikisi: 'Colour and shape', sayi: 'Numbers: 6 and up' },
+      pop: { klasik: 'Classic: 45 seconds', sakin: 'Calm: 2 and up', renk: 'Color hunt: 3 lives' },
       sling: { kolay: 'Easy: 5 and up', cam: 'Medium: glass and springs', usta: 'Master: 3 lives' },
       xray: { serbest: 'Free play: fun for everyone', gorev: 'Tasks: 90 seconds' },
       hours: { tam: 'Full hours: 6 and up', bucuk: 'Half and quarter', dakika: 'Five minutes', sonra: 'How much later?' },
@@ -295,9 +297,9 @@ export default {
     },
     pop: {
       name: 'Balloon pop', how: 'Touch the balloons with your fingertips',
-      about: 'Balloons rise from the bottom of the screen and you pop them with your fingertips. You have 45 seconds and the balloons keep getting faster.',
-      steps: ['Stand in front of the camera with your hands in the picture.', 'Touch a rising balloon with the tip of any finger.', 'Pop as many balloons as you can before time runs out.'],
-      tips: ['Golden balloons marked +5 escape faster, so reach for them first.', 'Every fifth balloon you pop without a break adds 3 points.', 'All five fingers count: with an open hand you cover more space.', 'Use both hands and give each one half of the screen.'],
+      about: 'Balloons rise from the bottom of the screen and you pop them with your fingertips. In classic you have 45 seconds and the balloons keep getting faster. In calm, big balloons float up slowly and drop fruit and stars. In color hunt you pop only the color you are asked for.',
+      steps: ['Stand in front of the camera with your hands in the picture.', 'Touch a rising balloon with the tip of any finger.', 'Pop as many balloons as you can before your time or lives run out.'],
+      tips: ['Golden balloons marked +5 escape faster, so reach for them first.', 'Every fifth balloon you pop without a break adds 3 points.', 'All five fingers count: with an open hand you cover more space.', 'Use both hands and give each one half of the screen.', 'The star balloon pops every balloon on the screen, and the giant one needs three touches.', 'In color hunt every color also has its own shape, so you can go by the shape.'],
     },
     aim: {
       name: 'Balloon shooter', how: 'Aim with your finger and bring three balloons of one colour together',
