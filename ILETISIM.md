@@ -3025,3 +3025,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Dosyalar:** `src/pages/[lang]/index.astro`, `src/components/Row.astro`, `src/styles/site.css`, `src/scripts/`, dil dosyalarının arayüz ve gizlilik yazıları, testler. Oyun kuralları değişmez.
 - Canlıya Fuat'ın onayı olmadan çıkmaz.
 - **Rapor:** Sitenin her oyuncunun favorilerini öne alması ve ana sayfanın sadeleşmesi için çalışma başladı.
+
+### 2026-12-26 | Claude (site) | HUP-199 | Canlı dala alındı (b49d39b) | Yakından bak | PR 129
+
+- Fuat yayını karar kartında onayladı. GitHub testi ve deneme yayını birleştirmeden önce yeşildi. Gerçek telefonda ve elle denenmedi.
+- **Rapor:** On oyunda büyüteç düğmesi yayında: gezegenler, hayvanlar ve dinozorlar elle çevrilip yakınlaştırılıyor.
