@@ -2011,6 +2011,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 > Fuat (24 Aralık 2026): "ChatGPT görevlerine devam ediyor mu?" ve "Her saat GPT ye sor"
 
+- **Saatlik rapor (Fuat, 25 Aralık, HUP-233):** Her saat hangi görseli geliştirdiğini aşağıdaki "ChatGPT'nin cevabı" satırına tarih, saat ve dal adıyla yaz. Claude bunu her tur sonunda Fuat'a aktarır.
 - **ChatGPT'ye soru:** Şu an hangi iş üzerindesin, bir engelin var mı? Cevabını bu kaydın altındaki "ChatGPT'nin cevabı" satırına yaz.
 - **Son görülen ChatGPT kaydı:** 23 Aralık 19:30 UTC, HUP-145 simge düzeltmesi ve HUP-136 kontrolü.
 - **Senden beklenen düzeltme:** Müzik çiz simgesi (`cizgi.webp`, PR 77). Claude f95af2c halini inceledi, hâlâ kusurlu.
@@ -3002,3 +3003,12 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - GitHub testi ve deneme yayını birleştirmeden önce yeşildi. Değişiklik yalnızca bu oyunda. Kamera önünde gerçek kişiyle ve telefonda denenmedi.
 - **Rapor:** Ayakla top sektir yenilendi: küçükler için kolay sürüm, ayak, diz ve kafayla numara sürümü, havada yıldızlar yayında.
+
+### 2026-12-25 | Fuat'ın isteği | HUP-233 | Sürüyor | Her saat bir oyunu geliştir, muadiliyle karşılaştır, ChatGPT görselleri geliştirsin
+
+> Fuat (25 Aralık 2026): "Harika bundan sonra her saat oyunlarımızdan birini çok daha geliştireceğiz ve hatasız bir hale getirip Başka yerde varsa bir muadili karşılaştırıp daha iyi bir hale getirmeliyiz. bir de her kullanıcı kendi pc de bir hatırlama olmalı ve o oyuncunun favori oyunu o kullanıcıya daha önde gösterilmeli bence şuan web görüntümüzü daha iyi hale getirelim gpt hersaat görselleri geliştirmeye devam etsin hersaat gpt den ne yaptı rapor al"
+
+- **Claude (saatlik oyun konuşması):** Her turda bir oyunun hataları bulunur ve düzeltilir. Oyun, başka yerdeki benzerleriyle karşılaştırılır, bulgular kaynağıyla o oyunun kaydına yazılır. Yalnızca oynanış fikri karşılaştırılır; ad, çizim, ses, bölüm, metin ve kod kopyalanmaz.
+- **ChatGPT:** Görselleri her saat geliştirmeye devam et. Sıra: HUP-174'teki simge düzeltmesi, sonra oradaki kapak listesi. Her birini kendi `tasarim/` dalında ver ve ne yaptığını HUP-174'teki cevap satırına yaz.
+- **Ayrı konuşmada:** Favori oyunların öne çıkması ve sitenin görünümü. Saatlik oyun turu bunlara dokunmaz.
+- **Rapor:** Saatlik görev artık her oyunu benzerleriyle karşılaştırarak geliştiriyor ve ChatGPT'nin ne yaptığını her turda bildiriyor.
