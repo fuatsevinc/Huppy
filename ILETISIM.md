@@ -2997,3 +2997,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Değişen:** üç sürüm (Klasik, Kolay, Numara), havada yıldız, kamerasız diz ve kafa vuruşu, duran dizin puan vermesi düzeldi. Kurallar `juggle.js` dosyasında. Kapak ve resimler değişmedi.
 - **Testler:** 802 kural testi, derleme, tarayıcı ve video testleri geçti. Kamera önünde gerçek kişiyle ve telefonda denenmedi.
 - **Rapor:** Ayakla top sektir'e küçükler için kolay sürüm ve ayak, diz, kafa isteyen numara sürümü geldi.
+
+### 2026-12-25 | Claude (site) | HUP-232 | Canlı dala alındı (3614223) | Ayakla top sektir, elden geçirme | PR 161
+
+- GitHub testi ve deneme yayını birleştirmeden önce yeşildi. Değişiklik yalnızca bu oyunda. Kamera önünde gerçek kişiyle ve telefonda denenmedi.
+- **Rapor:** Ayakla top sektir yenilendi: küçükler için kolay sürüm, ayak, diz ve kafayla numara sürümü, havada yıldızlar yayında.
