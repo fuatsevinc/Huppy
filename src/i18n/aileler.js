@@ -13,7 +13,7 @@ export const FAMILIES = {
       ['Hareketli oyunlardan önce ne yapmalıyız?', 'Çevrede bir kol boyu boşluk bırakın, yerdeki eşyaları kaldırın ve kaymayan bir zeminde oynayın. Ara verin. Ağrı, baş dönmesi ya da yorgunluk olursa oyunu bırakın. Bazı oyunlarda renkler hızlı değişir, ışığa duyarlı çocuklarda dikkatli olun.'],
       ['Hangi oyunla başlayalım?', 'Küçükler için Köpük patlat uygundur: süre, puan ve kaybetme yoktur. Yanında oturun ve sırayla oynayın.'],
     ],
-    adsOff: 'Şu anda sitede reklam yok.', adsOn: 'Sitede reklam var. Yalnızca izin verilirse yüklenir, kişiselleştirilmez ve çocuklara uygun olarak işaretlenir.',
+    adsOff: 'Sitede reklam yok.', adsOn: 'Sitede reklam var. Yalnızca izin verilirse yüklenir, kişiselleştirilmez ve çocuklara uygun olarak işaretlenir.',
   },
   de: {
     name: 'Für Eltern', title: 'Spiele für Kinder: Infos für Eltern', description: 'Huppio hat keine Anmeldung, keinen Chat und keine Käufe, das Kamerabild bleibt auf dem Gerät. Was Sie vor dem Spielen wissen sollten.',
@@ -26,7 +26,7 @@ export const FAMILIES = {
       ['Was ist vor Bewegungsspielen zu tun?', 'Halten Sie rundum eine Armlänge frei, räumen Sie den Boden auf und lassen Sie auf rutschfestem Untergrund spielen. Machen Sie Pausen. Bei Schmerzen, Schwindel oder Müdigkeit bitte aufhören. In manchen Spielen wechseln Farben schnell, seien Sie bei lichtempfindlichen Kindern vorsichtig.'],
       ['Mit welchem Spiel fangen wir an?', 'Für die Kleinen passt Seifenblasen: ohne Zeit, ohne Punkte und ohne Verlieren. Setzen Sie sich dazu und spielen Sie abwechselnd.'],
     ],
-    adsOff: 'Zurzeit gibt es auf der Seite keine Werbung.', adsOn: 'Auf der Seite gibt es Werbung. Sie wird nur mit Einwilligung geladen, ist nicht personalisiert und als für Kinder geeignet gekennzeichnet.',
+    adsOff: 'Auf der Seite gibt es keine Werbung.', adsOn: 'Auf der Seite gibt es Werbung. Sie wird nur mit Einwilligung geladen, ist nicht personalisiert und als für Kinder geeignet gekennzeichnet.',
   },
   en: {
     name: 'For parents', title: 'Games for children: information for parents', description: 'Huppio has no accounts, no chat and no purchases, and the camera picture stays on the device. What to know before you play.',
@@ -39,7 +39,7 @@ export const FAMILIES = {
       ['What should we do before active games?', 'Keep an arm’s length clear all around, pick things up off the floor and play on a surface that isn’t slippery. Take breaks. Stop if there is pain, dizziness or tiredness. Colours change quickly in some games, so take care with children who are sensitive to light.'],
       ['Which game should we start with?', 'Pop the bubbles suits the youngest: no timer, no points and no losing. Sit together and take turns.'],
     ],
-    adsOff: 'There are no ads on the site at the moment.', adsOn: 'There are ads on the site. They load only with consent, are not personalised and are marked as suitable for children.',
+    adsOff: 'There are no ads on the site.', adsOn: 'There are ads on the site. They load only with consent, are not personalised and are marked as suitable for children.',
   },
   fr: {
     name: 'Pour les parents', title: 'Jeux pour enfants : infos pour les parents', description: 'Huppio n’a ni compte, ni messagerie, ni achats, et l’image de la caméra reste sur l’appareil. Ce qu’il faut savoir avant de jouer.',
@@ -52,7 +52,7 @@ export const FAMILIES = {
       ['Que faire avant les jeux de mouvement ?', 'Laissez une longueur de bras libre tout autour, dégagez le sol et jouez sur une surface non glissante. Faites des pauses. Arrêtez en cas de douleur, de vertige ou de fatigue. Dans certains jeux, les couleurs changent vite : soyez prudents avec les enfants sensibles à la lumière.'],
       ['Par quel jeu commencer ?', 'Éclate les bulles convient aux plus petits : sans chronomètre, sans points et sans défaite. Installez-vous ensemble et jouez chacun votre tour.'],
     ],
-    adsOff: 'Il n’y a pas de publicité sur le site actuellement.', adsOn: 'Le site affiche de la publicité. Elle ne se charge qu’avec votre accord, n’est pas personnalisée et est signalée comme adaptée aux enfants.',
+    adsOff: 'Il n’y a pas de publicité sur le site.', adsOn: 'Le site affiche de la publicité. Elle ne se charge qu’avec votre accord, n’est pas personnalisée et est signalée comme adaptée aux enfants.',
   },
   es: {
     name: 'Para familias', title: 'Juegos para niños: información para familias', description: 'Huppio no tiene cuentas, chat ni compras, y la imagen de la cámara se queda en el dispositivo. Lo que conviene saber antes de jugar.',
@@ -65,7 +65,7 @@ export const FAMILIES = {
       ['¿Qué hacer antes de los juegos de movimiento?', 'Deja libre un brazo de distancia alrededor, recoge el suelo y jugad donde no resbale. Haced pausas. Parad si hay dolor, mareo o cansancio. En algunos juegos los colores cambian rápido: ten cuidado con los niños sensibles a la luz.'],
       ['¿Con qué juego empezamos?', 'Explota burbujas va bien para los más pequeños: sin tiempo, sin puntos y sin perder. Sentaos juntos y jugad por turnos.'],
     ],
-    adsOff: 'Ahora mismo no hay anuncios en la web.', adsOn: 'La web tiene anuncios. Solo se cargan con permiso, no son personalizados y están marcados como aptos para niños.',
+    adsOff: 'En la web no hay anuncios.', adsOn: 'La web tiene anuncios. Solo se cargan con permiso, no son personalizados y están marcados como aptos para niños.',
   },
   it: {
     name: 'Per i genitori', title: 'Giochi per bambini: informazioni per i genitori', description: 'Su Huppio non ci sono account, chat o acquisti, e l’immagine della fotocamera resta sul dispositivo. Cosa sapere prima di giocare.',
@@ -78,7 +78,7 @@ export const FAMILIES = {
       ['Che cosa fare prima dei giochi di movimento?', 'Lascia libero lo spazio di un braccio tutto intorno, sgombra il pavimento e fai giocare dove non si scivola. Fate delle pause. Fermatevi in caso di dolore, capogiri o stanchezza. In alcuni giochi i colori cambiano in fretta: attenzione ai bambini sensibili alla luce.'],
       ['Con quale gioco iniziamo?', 'Scoppia le bolle va bene per i più piccoli: senza tempo, senza punti e senza sconfitte. Sedetevi insieme e giocate a turno.'],
     ],
-    adsOff: 'Al momento sul sito non c’è pubblicità.', adsOn: 'Sul sito c’è pubblicità. Si carica solo con il consenso, non è personalizzata ed è contrassegnata come adatta ai bambini.',
+    adsOff: 'Sul sito non c’è pubblicità.', adsOn: 'Sul sito c’è pubblicità. Si carica solo con il consenso, non è personalizzata ed è contrassegnata come adatta ai bambini.',
   },
   nl: {
     name: 'Voor ouders', title: 'Spelletjes voor kinderen: info voor ouders', description: 'Huppio heeft geen accounts, geen chat en geen aankopen, en het camerabeeld blijft op het apparaat. Wat u vooraf moet weten.',
@@ -91,7 +91,7 @@ export const FAMILIES = {
       ['Wat doen we voor de beweegspelletjes?', 'Houd rondom een armlengte vrij, ruim de vloer op en laat spelen op een ondergrond die niet glad is. Neem pauzes. Stop bij pijn, duizeligheid of vermoeidheid. In sommige spelletjes wisselen kleuren snel: let op bij kinderen die gevoelig zijn voor licht.'],
       ['Met welk spel beginnen we?', 'Bellen knallen past bij de kleinsten: geen tijd, geen punten en niet verliezen. Ga erbij zitten en speel om de beurt.'],
     ],
-    adsOff: 'Er staan nu geen advertenties op de site.', adsOn: 'Er staan advertenties op de site. Ze laden alleen met toestemming, zijn niet gepersonaliseerd en zijn gemarkeerd als geschikt voor kinderen.',
+    adsOff: 'Er staan geen advertenties op de site.', adsOn: 'Er staan advertenties op de site. Ze laden alleen met toestemming, zijn niet gepersonaliseerd en zijn gemarkeerd als geschikt voor kinderen.',
   },
   pt: {
     name: 'Para famílias', title: 'Jogos para crianças: informações para famílias', description: 'O Huppio não tem cadastro, chat nem compras, e a imagem da câmera fica no aparelho. O que saber antes de jogar.',
@@ -104,7 +104,7 @@ export const FAMILIES = {
       ['O que fazer antes dos jogos de movimento?', 'Deixe um braço de distância livre ao redor, tire as coisas do chão e joguem onde não escorregue. Façam pausas. Parem se houver dor, tontura ou cansaço. Em alguns jogos as cores mudam rápido: cuidado com crianças sensíveis à luz.'],
       ['Com qual jogo começar?', 'Estoure as bolhas combina com os menores: sem tempo, sem pontos e sem perder. Sentem juntos e joguem um de cada vez.'],
     ],
-    adsOff: 'No momento não há anúncios no site.', adsOn: 'O site tem anúncios. Eles só carregam com permissão, não são personalizados e são marcados como adequados para crianças.',
+    adsOff: 'Não há anúncios no site.', adsOn: 'O site tem anúncios. Eles só carregam com permissão, não são personalizados e são marcados como adequados para crianças.',
   },
   vi: {
     name: 'Dành cho phụ huynh', title: 'Trò chơi cho trẻ em: thông tin cho phụ huynh', description: 'Huppio không có tài khoản, không có trò chuyện, không bán gì, và hình ảnh camera ở lại trên thiết bị. Những điều nên biết trước khi chơi.',
@@ -117,7 +117,7 @@ export const FAMILIES = {
       ['Cần làm gì trước các trò vận động?', 'Chừa khoảng trống bằng một cánh tay ở mọi phía, dọn đồ trên sàn và chơi trên mặt sàn không trơn. Hãy nghỉ giữa chừng. Dừng lại nếu thấy đau, chóng mặt hoặc mệt. Ở một số trò, màu sắc thay đổi nhanh, hãy cẩn thận với trẻ nhạy cảm với ánh sáng.'],
       ['Nên bắt đầu với trò nào?', 'Trò Nổ bong bóng hợp với các bé nhỏ nhất: không tính giờ, không tính điểm và không có thua. Hãy ngồi cùng bé và thay phiên nhau.'],
     ],
-    adsOff: 'Hiện tại trang không có quảng cáo.', adsOn: 'Trang có quảng cáo. Quảng cáo chỉ được tải khi có sự đồng ý, không được cá nhân hóa và được đánh dấu là phù hợp với trẻ em.',
+    adsOff: 'Trang không có quảng cáo.', adsOn: 'Trang có quảng cáo. Quảng cáo chỉ được tải khi có sự đồng ý, không được cá nhân hóa và được đánh dấu là phù hợp với trẻ em.',
   },
   ja: {
     name: '保護者の方へ', title: '子ども向けゲーム：保護者の方へのご案内', description: 'Huppioには会員登録もチャットも課金もなく、カメラの映像は端末の外に出ません。あそぶ前に知っておきたいことをまとめました。',
@@ -130,6 +130,6 @@ export const FAMILIES = {
       ['体を動かすゲームの前にすることは？', 'まわりに腕の長さくらいのすき間をあけ、床の物を片づけて、すべらない場所であそんでください。休けいをとり、痛み、めまい、つかれを感じたらやめてください。色がすばやく変わるゲームもあるので、光に敏感なお子さまはご注意ください。'],
       ['どのゲームから始めればいいですか？', 'いちばん小さい子には「あわ割り」が合っています。時間も点数も負けもありません。いっしょにすわって、順番にあそんでください。'],
     ],
-    adsOff: '現在、サイトに広告はありません。', adsOn: 'サイトには広告があります。同意したときだけ読み込まれ、個人向けに調整されず、子ども向けとして扱うよう指定されています。',
+    adsOff: 'サイトに広告はありません。', adsOn: 'サイトには広告があります。同意したときだけ読み込まれ、個人向けに調整されず、子ども向けとして扱うよう指定されています。',
   },
 };

@@ -1,0 +1,15 @@
+---
+import Base from '../../layouts/Base.astro'; import { PRINCIPLES, UPDATED } from '../../i18n/ilkeler.js'; import { LEGAL } from '../../config/site.js'; import { langPaths, longDate } from '../../i18n/index.js';
+export const getStaticPaths = langPaths;
+const { lang } = Astro.params, t = PRINCIPLES[lang], [before, after] = t.contact.split('{email}');
+---
+<Base title={t.title} description={t.description}>
+<main id="icerik" class="wrap page"><article class="prose">
+<h1>{t.title}</h1>
+<p>{t.intro}</p>
+{t.items.map(([head, text]) => <><h2>{head}</h2><p>{text}</p></>)}
+<p class="contact">{before}<a href={`mailto:${LEGAL.email}`}>{LEGAL.email}</a>{after}</p>
+<p>{t.updated.replace('{updated}', longDate(UPDATED, lang))}</p>
+</article></main>
+</Base>
+<style>.contact{margin-top:34px}</style>

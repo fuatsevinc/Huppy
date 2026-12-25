@@ -2,6 +2,8 @@
 
 Kurallar 22 Aralık 2026'da okunan kaynaklara dayanır. Bu belge hukuki görüş değildir; reklam açılmadan önce gizlilik metinlerini bir avukat okumalı.
 
+**Karar (Fuat, 25 Aralık 2026):** Gelir reklamdan değil, gönüllü destek ve sponsorluktan sağlanacak. [Yayın ilkeleri](../README.md#yayın-ilkelerimiz) reklam ağını dışarıda bırakır, bu yüzden aşağıdaki 2. ve 3. bölümler uygulanmaz. Reklam kodu duruyor ama kapalı, `tests/ilkeler.test.mjs` açılmasını engeller. Yeni gelir planı: [gönüllü destek ve sponsorluk](gonullu-destek.md).
+
 ## 1. Yayınlama
 
 Site düz dosyalardan ve iki küçük sunucu işinden (dil yönlendirme, [oyun sayacı](istatistik.md)) oluşur. Önerilen yer Cloudflare Pages: depoyu bağla, komut `npm run build`, çıktı klasörü `dist`. Dosya başına sınırı 25 MiB, bizim en büyük dosyamız 11 MB ([sınırlar](https://developers.cloudflare.com/pages/platform/limits)). `public/_headers` dosyasını kendiliğinden kullanır.

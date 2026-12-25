@@ -19,7 +19,7 @@ Bütün yazılar `src/i18n/diller/` içindedir, her dil bir dosya. Yeni yazıyı
 ## Dil ekleme
 
 1. `src/i18n/diller/en.js` dosyasını kopyala, çevir.
-2. Oyun bölümlerinin yazılarını `src/i18n/bolumler.js`, soru cevap sayfasını `src/i18n/sorular.js`, ailelere bilgiyi `src/i18n/aileler.js`, oyunların aranan adlarını `src/i18n/aramalar.js` içine aynı biçimde ekle.
+2. Oyun bölümlerinin yazılarını `src/i18n/bolumler.js`, soru cevap sayfasını `src/i18n/sorular.js`, ailelere bilgiyi `src/i18n/aileler.js`, yayın ilkelerini `src/i18n/ilkeler.js`, oyunların aranan adlarını `src/i18n/aramalar.js` içine aynı biçimde ekle.
 3. Kodunu `src/i18n/ulkeler.js` içindeki `LANGS` listesine, adını `src/i18n/index.js` içindeki tabloya ekle. Ülke tablosuna dokunma, ülkeler kendiliğinden o dile geçer.
 4. `npm run thumbs -- og` ile paylaşım görselini üret.
 5. Rubik'te o dilin harfleri yoksa `src/layouts/Base.astro` içindeki Vietnamca örneğine bak: yalnızca o dilin sayfalarında aynı adla başka bir yazı tipi verilir (Nunito). Japonca için dosya inmez, cihazın yazı tipi kullanılır. Paylaşım görselinin yazı tipi `tools/thumbs.html` içindeki `FONT` listesindedir. Cümle sonu nokta değilse `index.js` tablosuna `stop` yazılır.
