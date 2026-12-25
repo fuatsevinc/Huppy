@@ -1,4 +1,16 @@
 // Oyun kapakları. Alan 1200 x 800; kare kapakta SQUARE listesindeki bölüm kullanılır, sol alt köşe oyunun adına ayrılır.
+import { STAGES } from '../../src/engine/germs.js';
+import { open as openHand } from '../../src/engine/germs3d.js';
+import { drawOrgan } from '../../src/engine/organs.js';
+import { heater, jarShape, particle } from '../../src/engine/matter.js';
+import { drawMolecule } from '../../src/engine/equation.js';
+import { elementTile } from '../../src/engine/periodic.js';
+import { magnetShape, steel } from '../../src/engine/magnet.js';
+import { beam, river } from '../../src/engine/bridge.js';
+import { satellite, space } from '../../src/engine/orbit.js';
+import { seesaw } from '../../src/engine/lever.js';
+import { cart } from '../../src/engine/graph.js';
+import { croc } from '../../src/engine/angle.js';
 import { bin } from '../../src/engine/recycle.js';
 import { paint } from '../../src/engine/homes.js';
 import { PICTURES, paintPicture } from '../../src/engine/color.js';
@@ -13,6 +25,9 @@ import { earth, flat, pin } from './atlas.js';
 import { hand, person, SKIN } from './people.js';
 import { arrowCube, money3, register, looking, crystal, cogwheel, atomic, vial, horseshoe, iron, letterCube, molecule, ballBot, slingshot, prop, alarm, balance, block, bulb, engine, wagon, magnifier, pizza, ring, submarine, place, dark, compass3, lantern3, plank, mallet, puck, crayon } from './props.js';
 // Maskotun hazır halleri: oyundaki resimlerin aynısı.
+const fishPic = new Image(); fishPic.src = '/public/sprites/h-balik.webp'; await fishPic.decode();
+const notePic = new Image(); notePic.src = '/public/sprites/nota.webp'; await notePic.decode();
+const lab = await openHand('/public/', STAGES.slice(0, 1));
 const bots = Object.fromEntries(await Promise.all(['sevinc', 'merhaba', 'tamam', 'dusun'].map(async n => { const i = new Image(); i.src = '/public/sprites/robot-' + n + '.webp'; await i.decode(); return [n, i]; })));
 const disc = (r, h, m) => new THREE.Mesh(new THREE.CylinderGeometry(r, r, h, 96), m);
 export const W = 1200, H = 800;
@@ -75,6 +90,76 @@ export const ART = {
     return { wall: -160, bg(x) { sky(x, '#3b1478', 600, 360, { rays: false, dots: 16 }); x.fillStyle = '#ffffff20'; for (let i = 1; i < 6; i++) x.fillRect(0, i * 133, W, 3); for (let i = 1; i < 8; i++) x.fillRect(i * 150, 0, 3, H); x.save(); x.filter = 'blur(20px)'; x.strokeStyle = '#9dff1290'; x.lineWidth = 70; x.lineCap = x.lineJoin = 'round'; x.beginPath(); path.forEach((p, i) => i ? x.lineTo(p.x, -p.y) : x.moveTo(p.x, -p.y)); x.stroke(); x.fillStyle = '#ff18e0'; x.fillRect(X - 26, 0, 52, H); x.restore(); x.fillStyle = '#ff4fe9'; x.fillRect(X - 9, 0, 18, H); x.fillStyle = '#ffd9fb'; x.fillRect(X - 3, 0, 6, H); },
       g: G(tube(path, 27, lime), at(ball(27, lime), 150, 500), at(ball(27, lime), 800, 350), hand('pinch', 985, 625, 440, -.02, true, { sleeve: '#ffcb2e', z: 60 })),
       fg(x) { soft(x, X, Y, 150, '#ff18e0'); soft(x, X, Y, 90, '#ff18e0'); x.fillStyle = '#fff'; x.beginPath(); x.arc(X, Y, 25, 0, 7); x.fill(); for (const [u, v, r] of [[470, 440, 22], [380, 600, 16], [470, 650, 24], [520, 380, 13]]) { x.beginPath(); for (let i = 0; i < 8; i++) { const q = i % 2 ? r * .25 : r, a = i / 8 * 6.283; x.lineTo(u + Math.cos(a) * q, v + Math.sin(a) * q); } x.fill(); } x.drawImage(bots.merhaba, 40, 550, 230, 230); } }; },
+  // İçimde ne var?: robotun elindeki büyük mercekte atan kalp, çevresinde akciğer, beyin ve mide.
+  organs: () => ({ wall: null, bg(x) {
+    const g = x.createLinearGradient(0, 0, 0, 800); g.addColorStop(0, '#ff9ec0'); g.addColorStop(1, '#8a2f7d'); x.fillStyle = g; x.fillRect(0, 0, 1200, 800); drawOrgan(x, 'beyin', 330, 170, 230, 1); drawOrgan(x, 'akciger', 905, 590, 300, 1); drawOrgan(x, 'mide', 900, 175, 190, 0);
+    x.drawImage(bots.sevinc, 215, 340, 380, 380); const X = 640, Y = 330, R = 165; x.lineCap = 'round'; for (const [c, w] of [['#1c1430', 52], ['#3a7bff', 30]]) { x.beginPath(); x.moveTo(X - R * .75, Y + R * .75); x.lineTo(X - R * 1.2, Y + R * 1.2); x.strokeStyle = c; x.lineWidth = w; x.stroke(); } x.beginPath(); x.arc(X, Y, R, 0, 7); x.fillStyle = '#fff0e2'; x.fill(); drawOrgan(x, 'kalp', X - 5, Y + 5, 255, 0); for (const [c, w] of [['#1c1430', 38], ['#e8f0ff', 20]]) { x.beginPath(); x.arc(X, Y, R, 0, 7); x.strokeStyle = c; x.lineWidth = w; x.stroke(); } }, g: G() }),
+  // Mikrop avı: oyunun kendi sahnesi. Kirli el, üstünde sapından tutulan mercek.
+  germs: () => ({ wall: null, bg(x) {
+    const g = x.createLinearGradient(0, 0, 0, 800); g.addColorStop(0, '#8fe0ea'); g.addColorStop(1, '#14567c'); x.fillStyle = g; x.fillRect(0, 0, 1200, 800); const S = STAGES[0], s = 385, X = 690, Y = 60 + 1.85 * s, [a, b, c] = [S.spots[1], S.spots[13], S.spots[3]], at = ([u, v]) => ({ x: X + u * s, y: Y - v * s }), p = at(b);
+    const Q = { k: 0, phase: 'find', t: 9, skin: 0, foam: [], bugs: [a, b, c].map(([x, y, r], i) => ({ x, y, x0: x, y0: y, r, kind: [2, 0, 1][i], found: false, held: 0, age: 9 })), lens: { x: p.x + 20, y: p.y + 10, R: 165, k: 1.8, dx: -.62, dy: -.78, turn: .25, tip: -.2, show: 1 } };
+    x.drawImage(lab.render({ W: 1200, H: 800, U: 800, P: { s, flip: 1, X, Y, mid: { x: X, y: 430 } }, Q, t: 2, back: x.canvas, line: 9, need: 0, hold: 1 }), 0, 0, 1200, 800); x.drawImage(bots.merhaba, 30, 170, 330, 330); }, g: G() }),
+  // Katı, sıvı, gaz: soldan sağa ısınan üç kap, robot önlerinde uçar.
+  matter: () => ({ wall: null, bg(x) {
+    const g = x.createLinearGradient(0, 0, 0, 800); g.addColorStop(0, '#6a5cf0'); g.addColorStop(1, '#241a63'); x.fillStyle = g; x.fillRect(0, 0, 1200, 800); const s = 218, R = s * .058, fly = [[.15, .2], [.45, .1], [.8, .18], [.3, .42], [.62, .36], [.88, .5], [.14, .66], [.5, .66], [.78, .82], [.34, .9]];
+    [0, 1, 2].forEach(k => { const X = 235 + k * 256, Y = 380; heater(x, X + s / 2, Y + s * 1.05 + 62, 74, s, [0, .45, 1][k], k ? 0 : 1, .3); jarShape(x, X, Y, s, s * 1.05, '#fff', '#e9f6ff50'); for (let i = 0; i < 16; i++) { if (k === 2 && i >= fly.length) break; const p = k === 0 ? [.32 + (i % 4) * .12, .99 - (i / 4 | 0) * .12] : k === 1 ? [.08 + (i % 8) * .12 + (i > 7 ? .03 : 0), .99 - (i / 8 | 0) * .115 - (i * 7 % 3) * .012] : fly[i]; particle(x, X + p[0] * s, Y + p[1] * s, R, '#3fb0ff'); } });
+    x.drawImage(bots.sevinc, 440, 20, 330, 330); }, g: G() }),
+  // Denklemi dengele: iki hidrojen ve bir oksijen molekülünden iki su çıkar, robot sevinir.
+  equation: () => ({ wall: null, bg(x) {
+    const g = x.createLinearGradient(0, 0, 0, 800); g.addColorStop(0, '#ff7a55'); g.addColorStop(1, '#7a1f66'); x.fillStyle = g; x.fillRect(0, 0, 1200, 800); const card = (a, b, w, h) => { x.beginPath(); x.roundRect(a, b, w, h, 34); x.fillStyle = '#fff6e6'; x.fill(); x.strokeStyle = '#1c1430'; x.lineWidth = 9; x.stroke(); };
+    card(225, 330, 190, 330); drawMolecule(x, 'H2', 320, 420, 105); drawMolecule(x, 'H2', 320, 570, 105); card(475, 330, 170, 330); drawMolecule(x, 'O2', 560, 495, 78); card(775, 330, 205, 330); drawMolecule(x, 'H2O', 877, 412, 84); drawMolecule(x, 'H2O', 877, 568, 84);
+    x.lineCap = x.lineJoin = 'round'; for (const [c, w] of [['#1c1430', 44], ['#ffe14d', 24]]) { x.strokeStyle = c; x.lineWidth = w; x.beginPath(); x.moveTo(675, 495); x.lineTo(745, 495); x.moveTo(718, 465); x.lineTo(747, 495); x.lineTo(718, 525); x.stroke(); } for (const [c, w] of [['#1c1430', 34], ['#fff', 18]]) { x.strokeStyle = c; x.lineWidth = w; x.beginPath(); x.moveTo(427, 495); x.lineTo(463, 495); x.moveTo(445, 477); x.lineTo(445, 513); x.stroke(); }
+    x.drawImage(bots.sevinc, 445, 15, 310, 310); }, g: G() }),
+  // Element avı: robot tablodan bir kutu gösterir.
+  periodic: () => ({ wall: null, bg(x) {
+    const g = x.createLinearGradient(0, 0, 0, 800); g.addColorStop(0, '#26a8b5'); g.addColorStop(1, '#123a6e'); x.fillStyle = g; x.fillRect(0, 0, 1200, 800); const s = 150, X = 300, Y = 335; for (const [z, c, r] of [[5, 0, 0], [6, 1, 0], [7, 2, 0], [8, 3, 0], [9, 4, 0], [13, 0, 1], [14, 1, 1], [15, 2, 1], [16, 3, 1], [17, 4, 1]]) if (z !== 8) elementTile(x, X + c * s, Y + r * s + 60, s * .93, z);
+    elementTile(x, X + 4 * s, Y - s + 60, s * .93, 2); x.shadowColor = '#ffffffc0'; x.shadowBlur = 50; elementTile(x, X + 3 * s, Y + 60, s * 1.25, 8, 1); x.shadowBlur = 0; x.drawImage(bots.sevinc, 330, 20, 330, 330); }, g: G() }),
+  // Mıknatıs labirenti: mıknatıs çelik topu robota götürür.
+  magnet: () => ({ wall: null, bg(x) {
+    const g = x.createLinearGradient(0, 0, 0, 800); g.addColorStop(0, '#6b4bdc'); g.addColorStop(1, '#2a1f78'); x.fillStyle = g; x.fillRect(0, 0, 1200, 800); x.save(); x.translate(600, 395); x.rotate(-.05); x.scale(.92, .92); x.translate(-380, -285); x.lineCap = x.lineJoin = 'round';
+    x.beginPath(); x.roundRect(-28, -28, 816, 626, 44); x.fillStyle = '#fff3d6'; x.fill(); x.fillStyle = '#ffe3a8'; for (let i = 0; i < 12; i++) if ((i % 4 + (i / 4 | 0)) % 2) x.fillRect(i % 4 * 190, (i / 4 | 0) * 190, 190, 190);
+    x.beginPath(); x.arc(665, 95, 78, 0, 7); x.fillStyle = '#3ed35c90'; x.fill(); x.strokeStyle = '#fff'; x.lineWidth = 8; x.stroke(); x.drawImage(bots.sevinc, 575, 5, 180, 180); x.beginPath(); x.arc(95, 95, 58, 0, 7); x.fillStyle = '#2b1d44'; x.fill();
+    for (const [c, w] of [['#1c1430', 34], ['#2f7bff', 22], ['#8fc0ff', 6]]) { x.beginPath(); for (const [a, b, c, d] of [[0, 0, 4, 0], [0, 3, 4, 3], [0, 0, 0, 3], [4, 0, 4, 3], [1, 0, 1, 1], [0, 2, 1, 2], [2, 0, 2, 1], [2, 1, 3, 1], [1, 2, 2, 2], [3, 2, 3, 3]]) { x.moveTo(a * 190, b * 190); x.lineTo(c * 190, d * 190); } x.strokeStyle = c; x.lineWidth = w; x.stroke(); }
+    for (const k of [-1, 0, 1]) { x.beginPath(); x.moveTo(330, 290); x.quadraticCurveTo(420, 290 + k * 62, 530, 285); x.setLineDash([12, 20]); x.strokeStyle = '#10963c'; x.lineWidth = 9; x.stroke(); } x.setLineDash([]); steel(x, 285, 290, 50, .4); magnetShape(x, 560, 285, 190, Math.PI / 2); x.restore(); },
+    g: G(place('yıldız', 351, 574, 52, 0, 20), place('yıldız', 692, 561, 52, 0, 20)) }),
+  // Köprü mühendisi: robotun arabası üçgenlerden kurulu köprünün üstünde.
+  bridge: () => ({ wall: null, bg(x) {
+    const g = x.createLinearGradient(0, 0, 0, 660); g.addColorStop(0, '#3fa6f0'); g.addColorStop(1, '#ffe9c4'); x.fillStyle = g; x.fillRect(0, 0, 1200, 800); x.fillStyle = '#ffffffb0'; for (const [X, Y, r] of [[330, 130, 40], [385, 115, 54], [445, 135, 38], [820, 95, 34], [868, 82, 46], [920, 100, 32]]) { x.beginPath(); x.arc(X, Y, r, 0, 7); x.fill(); }
+    river(x, { l: 285, r: 915, y: 505, sea: 650, W: 1200, H: 800, U: 800 }); const N = [[285, 505], [495, 505], [705, 505], [915, 505], [495, 265], [705, 265]].map(([a, b]) => ({ x: a, y: b })), rod = (a, b, c, w = 26) => beam(x, N[a], N[b], w, c);
+    for (const [a, b, c] of [[0, 4, '#3ed35c'], [1, 4, '#ffcb2e'], [4, 5, '#ff9d3d'], [2, 5, '#ffcb2e'], [3, 5, '#3ed35c'], [1, 5, '#ff7a3d']]) rod(a, b, c); for (const i of [0, 1, 2]) rod(i, i + 1, '#6f6a86', 34); cart(x, 600, 488, 150, 0, () => x.drawImage(bots.sevinc, -100, -245, 190, 190)); for (const p of N) { x.beginPath(); x.arc(p.x, p.y, 17, 0, 7); x.fillStyle = '#fff'; x.fill(); x.strokeStyle = '#1c1430'; x.lineWidth = 6; x.stroke(); } }, g: G() }),
+  // Yörünge: robotun uydusu Dünya'nın çevresinde, yıldızlar yolun üstünde.
+  orbit: () => ({ wall: null, bg(x) {
+    space(x, 1200, 800, 1); const at = a => [600 + Math.cos(a) * 345, 410 + Math.sin(a) * 300], arc = (a, b, c, w, dash) => { x.beginPath(); for (let i = 0; i <= 60; i++) x.lineTo(...at(a + (b - a) * i / 60)); x.setLineDash(dash); x.strokeStyle = c; x.lineWidth = w; x.lineCap = 'round'; x.stroke(); x.setLineDash([]); }; arc(0, Math.PI * 2, '#ffffff70', 7, [4, 26]); arc(1.9, 3.85, '#7fe9ff', 16, []); const [X, Y] = at(3.95); satellite(x, X, Y, 270, -.35, bots.sevinc); },
+    g: G(place('g-dunya', 600, 410, 160), ...[5.4, .35, 1.75].map(a => place('yıldız', 600 + Math.cos(a) * 345, 410 + Math.sin(a) * 300, 62, 0, 20))) }),
+  // Kaldıraç: küçük robot uzakta, büyük ayı desteğe yakın; tahta dengede (6 × 2 = 3 × 4).
+  lever: () => ({ wall: null, bg(x) {
+    const g = x.createLinearGradient(0, 0, 0, 660); g.addColorStop(0, '#3fa9ee'); g.addColorStop(1, '#fff1cf'); x.fillStyle = g; x.fillRect(0, 0, 1200, 800); x.fillStyle = '#9ad97a'; for (let i = 0; i < 6; i++) { x.beginPath(); x.arc(i * 240, 690, 150, 0, Math.PI * 2); x.fill(); } x.fillStyle = '#58b04a'; x.fillRect(0, 670, 1200, 130);
+    x.beginPath(); x.moveTo(600, 480); x.lineTo(690, 680); x.lineTo(510, 680); x.closePath(); x.fillStyle = '#ff7a3d'; x.fill(); x.strokeStyle = '#1c1430'; x.lineWidth = 9; x.lineJoin = 'round'; x.stroke(); seesaw(x, { x: 600, y: 480, u: 72, thick: 54 }, 1000); x.drawImage(bots.sevinc, 600 + 4 * 72 - 95, 294, 190, 190);
+    }, g: G(place('ayı', 456, 335, 138, 0, 40)), fg(x) { const c = (n, X, Y, r) => { x.beginPath(); x.arc(X, Y, r, 0, Math.PI * 2); x.fillStyle = '#fff'; x.fill(); x.strokeStyle = '#1c1430'; x.lineWidth = 8; x.stroke(); x.fillStyle = '#1c1430'; x.font = `800 ${r * 1.4}px Rubik,system-ui,sans-serif`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(n, X, Y + r * .08); }; c(6, 456, 130, 54); c(3, 888, 245, 42); } }),
+  // Grafik çizeri: koordinat ızgarasında hız treni rayı, robot vagonuyla tepeden iner.
+  graph: () => ({ wall: null, bg(x) {
+    const g = x.createLinearGradient(0, 0, 0, 800); g.addColorStop(0, '#4b3bb8'); g.addColorStop(1, '#ff9fc0'); x.fillStyle = g; x.fillRect(0, 0, 1200, 800); x.strokeStyle = '#ffffff40'; x.lineWidth = 4; x.beginPath(); for (let i = 0; i <= 12; i++) { x.moveTo(i * 100, 0); x.lineTo(i * 100, 800); } for (let i = 0; i <= 8; i++) { x.moveTo(0, i * 100); x.lineTo(1200, i * 100); } x.stroke(); x.strokeStyle = '#fff'; x.lineWidth = 12; x.beginPath(); x.moveTo(0, 510); x.lineTo(1200, 510); x.moveTo(389, 0); x.lineTo(389, 800); x.stroke();
+    const f = X => 510 - 190 * Math.sin((X - 130) / 165); x.lineCap = x.lineJoin = 'round'; x.strokeStyle = '#b8763c'; x.lineWidth = 12; x.beginPath(); for (let X = 30; X <= 1200; X += 65) { x.moveTo(X, f(X)); x.lineTo(X, 800); } x.stroke(); for (const [c, w] of [['#1c1430', 40], ['#1fc24a', 24]]) { x.beginPath(); for (let X = -20; X <= 1220; X += 10) X < 0 ? x.moveTo(X, f(X)) : x.lineTo(X, f(X)); x.strokeStyle = c; x.lineWidth = w; x.stroke(); }
+    const X = 505; cart(x, X, f(X) - 14, 200, Math.atan2(f(X + 5) - f(X - 5), 10), () => x.drawImage(bots.sevinc, -125, -290, 250, 250)); }, g: G(), fg(x) { x.fillStyle = '#2a2050'; x.strokeStyle = '#fff'; x.lineWidth = 9; x.beginPath(); x.roundRect(705, 50, 280, 108, 32); x.fill(); x.stroke(); x.fillStyle = '#ffe27a'; x.font = '800 64px Rubik,system-ui,sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('2 cos x', 845, 108); } }),
+  // Açı ustası: iletkinin önünde ağzını 60 derece açmış timsah, balık ağzına atlıyor.
+  angles: () => ({ wall: null, bg(x) {
+    sky(x, '#4ab8ee', 600, 420, { dots: 6 }); const v = { x: 400, y: 640 }, R = 520, D = Math.PI / 180, p = (a, r) => [v.x + Math.cos(a * D) * r, v.y - Math.sin(a * D) * r]; x.lineJoin = x.lineCap = 'round';
+    x.beginPath(); x.moveTo(v.x - R, v.y); x.arc(v.x, v.y, R, Math.PI, 0); x.closePath(); x.fillStyle = '#ffffffd0'; x.fill(); x.strokeStyle = '#1c1430'; x.lineWidth = 9; x.stroke(); for (let a = 0; a <= 180; a += 10) { const b = a % 30 === 0; x.beginPath(); x.moveTo(...p(a, R)); x.lineTo(...p(a, R - (b ? 46 : 26))); x.lineWidth = b ? 10 : 6; x.stroke(); }
+    x.beginPath(); x.moveTo(v.x, v.y); x.arc(v.x, v.y, 420, 0, -60 * D, true); x.closePath(); x.fillStyle = '#e8506a'; x.fill(); x.beginPath(); x.moveTo(v.x, v.y); x.arc(v.x, v.y, 170, 0, -60 * D, true); x.closePath(); x.fillStyle = '#ffe14d'; x.fill(); x.lineWidth = 8; x.stroke();
+    croc(x, v, 540, 60); x.fillStyle = '#1f9fd6'; x.beginPath(); x.moveTo(0, 800); for (let i = 0; i <= 40; i++) x.lineTo(i * 30, 706 + Math.sin(i * 1.1) * 9); x.lineTo(1200, 800); x.fill(); x.strokeStyle = '#d5f5ff'; x.lineWidth = 9; x.stroke(); }, g: G(), fg(x) { x.save(); x.translate(800, 440); x.rotate(-.3); x.drawImage(fishPic, -120, -120, 240, 240); x.restore(); x.drawImage(bots.sevinc, 985, 50, 205, 205); } }),
+  // Heykel ol: soldaki robot notalarla dans eder, sağdaki kaidesinde taş kesilmiş ve buz tutmuş.
+  statue: () => ({ wall: null, bg(x) {
+    sky(x, '#7a3cff', 350, 420, { dots: 8 }); x.save(); x.beginPath(); x.moveTo(650, 0); x.lineTo(1200, 0); x.lineTo(1200, 800); x.lineTo(510, 800); x.closePath(); x.clip(); const g = x.createLinearGradient(0, 0, 0, 800); g.addColorStop(0, '#5fb4ea'); g.addColorStop(1, '#e2f6ff'); x.fillStyle = g; x.fillRect(500, 0, 700, 800); x.fillStyle = '#ffffffb0'; for (let i = 0; i < 26; i++) { x.beginPath(); x.arc(600 + i * 271 % 600, i * 157 % 760, 4 + i % 5, 0, 7); x.fill(); } x.restore(); x.strokeStyle = '#fff'; x.lineWidth = 16; x.beginPath(); x.moveTo(650, -10); x.lineTo(510, 810); x.stroke();
+    x.save(); x.translate(350, 420); x.rotate(-.14); x.drawImage(bots.sevinc, -215, -215, 430, 430); x.restore();
+    const c = document.createElement('canvas'), y = c.getContext('2d'); c.width = c.height = 600; y.drawImage(bots.merhaba, 0, 0, 600, 600); y.globalCompositeOperation = 'saturation'; y.fillStyle = '#808080'; y.fillRect(0, 0, 600, 600); y.globalCompositeOperation = 'multiply'; y.fillStyle = '#c9cfdd'; y.fillRect(0, 0, 600, 600); y.globalCompositeOperation = 'destination-in'; y.drawImage(bots.merhaba, 0, 0, 600, 600);
+    x.fillStyle = '#8f8aa8'; x.strokeStyle = '#1c1430'; x.lineWidth = 10; for (const [w, Y, h] of [[330, 700, 80], [260, 640, 62]]) { x.beginPath(); x.roundRect(810 - w / 2, Y, w, h, 16); x.fill(); x.stroke(); } x.drawImage(c, 590, 190, 450, 450);
+    for (const [X, Y, r, k] of [[130, 160, 72, '#ff4f8f'], [500, 110, 74, '#ffb21a'], [90, 620, 64, '#1fc2a4'], [430, 690, 60, '#2f8cff']]) { x.beginPath(); x.arc(X, Y, r, 0, 7); x.fillStyle = k; x.fill(); x.strokeStyle = '#fff'; x.lineWidth = 9; x.stroke(); x.drawImage(notePic, X - r * .78, Y - r * .78, r * 1.56, r * 1.56); } }, g: G() }),
+  // Maske atölyesi: robot fare kulağı, kedi burnu ve parti şapkası takmış, öteki parçalar çevresinde uçar.
+  mask: () => ({ wall: null, bg(x) { sky(x, '#ff7fb0', 600, 420, { dots: 8 }); x.drawImage(bots.sevinc, 290, 210, 620, 620); },
+    g: G(place('m-parti', 600, 175, 150, 0, 10), place('m-k-fare', 400, 230, 118, 0, 20), place('m-k-fare', 800, 230, 118, 0, 20), place('m-b-kedi', 600, 455, 122, 0, 60), place('m-korsan', 190, 250, 150, -.15, 30), place('m-b-fil', 1040, 560, 140, .1, 30), place('m-k-tavsan', 1045, 235, 145, .25, 30), place('m-cicek', 190, 600, 150, .12, 30)) }),
+  // Uzay yarışı: ördek ve ayı roketleriyle halkalı gezegene gider, robot soruyu düşünür.
+  facts: () => ({ wall: null, bg(x) { sky(x, '#3a2a86', 600, 380, { dots: 6 }); x.fillStyle = '#fff'; for (let i = 0; i < 60; i++) { x.beginPath(); x.arc(i * 741 % 1200, i * 457 % 800, 2 + i % 4, 0, 7); x.fill(); } for (const [X, Y] of [[250, 235], [330, 560]]) { const g = x.createLinearGradient(X - 210, 0, X + 60, 0); g.addColorStop(0, '#ff9d2e00'); g.addColorStop(1, '#ffd42e'); x.fillStyle = g; x.beginPath(); x.moveTo(X - 210, Y); x.lineTo(X + 60, Y - 46); x.lineTo(X + 60, Y + 46); x.fill(); } },
+    g: G(place('g-saturn', 985, 205, 190, 0, -40), place('roket', 440, 235, 150, -Math.PI / 2, 0), place('ördek', 300, 160, 88, 0, 90), place('roket', 520, 560, 150, -Math.PI / 2, 0), place('ayı', 380, 485, 88, 0, 90), place('ampul', 760, 395, 105, -.1, 60)), fg(x) { x.drawImage(bots.dusun, 770, 350, 460, 460); } }),
   // Çitli bahçeler: ördek ve ayı birer bahçe almış, son çit robotun elinde.
   boxes: () => ({ wall: null, bg(x) { sky(x, '#56bdf0', 600, 200, { dots: 6 }); x.fillStyle = '#5fb84f'; x.strokeStyle = '#1c1430'; x.lineWidth = 14; x.beginPath(); x.roundRect(330, 60, 810, 680, 60); x.fill(); x.stroke(); for (const [c, r, f] of [[0, 0, '#b9dcff'], [1, 0, '#8ada6a'], [0, 1, '#8ada6a'], [1, 1, '#ffc2cd']]) { x.fillStyle = f; x.beginPath(); x.roundRect(430 + c * 310, 125 + r * 285, 270, 245, 26); x.fill(); } },
     g: G([[410, 105, 720, 105, '#1e7bff'], [410, 105, 410, 390, '#ff3d5a'], [720, 105, 720, 390, '#1e7bff'], [410, 390, 720, 390, '#1e7bff'], [720, 390, 1030, 390, '#ff3d5a'], [1030, 390, 1030, 680, '#ff3d5a'], [720, 390, 720, 680, '#ff3d5a'], [720, 680, 1030, 680, '#1e7bff'], [1030, 105, 1030, 390, '#ff3d5a']].map(([a, b, c, d, m]) => bar(V(a, b, 30), V(c, d, 30), 17, mat(m, { roughness: .25, clearcoat: 1 }))), [410, 720, 1030].flatMap(x => [105, 390, 680].map(y => at(ball(33, mat('#fff4d6', { roughness: .35, clearcoat: .8 }), 48), x, y, 36))), place('ördek', 565, 250, 105, 0, 20), place('ayı', 875, 538, 105, 0, 20)), fg(x) { x.drawImage(bots.dusun, -40, 330, 480, 480); } }),

@@ -6,3 +6,4 @@ onizleme/
 .env.*
 .DS_Store
 ekranlar/
+__pycache__/

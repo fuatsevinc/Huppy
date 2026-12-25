@@ -54,6 +54,20 @@ import '../engine/sleuth.js';
 import '../engine/dig.js';
 import '../engine/lamp.js';
 import '../engine/boxes.js';
+import '../engine/facts.js';
+import '../engine/mask.js';
+import '../engine/statue.js';
+import '../engine/angle.js';
+import '../engine/graph.js';
+import '../engine/lever.js';
+import '../engine/orbit.js';
+import '../engine/bridge.js';
+import '../engine/magnet.js';
+import '../engine/periodic.js';
+import '../engine/equation.js';
+import '../engine/matter.js';
+import '../engine/germs.js';
+import '../engine/organs.js';
 import '../engine/brick.js';
 import '../engine/sling.js';
 import '../engine/sketch.js';
@@ -104,6 +118,20 @@ const CONTENT = {
   row: { slug: 'uclu-sira', category: 'zihin', color: '#c2410c' },
   hockey: { slug: 'hava-hokeyi', category: 'hizli', color: '#0b5fa5' },
   color: { slug: 'boyama-kitabi', category: 'zihin', color: '#b4236f' },
+  organs: { slug: 'icimde-ne-var', category: 'zihin', color: '#e0567f' },
+  germs: { slug: 'mikrop-avi', category: 'zihin', color: '#1f8fae' },
+  matter: { slug: 'kati-sivi-gaz', category: 'zihin', color: '#4a3cc9' },
+  equation: { slug: 'denklemi-dengele', category: 'zihin', color: '#d0483f' },
+  periodic: { slug: 'element-avi', category: 'zihin', color: '#1f8f9c' },
+  magnet: { slug: 'miknatis-labirenti', category: 'zihin', color: '#5b3fc4' },
+  bridge: { slug: 'kopru-muhendisi', category: 'zihin', color: '#2f8fd0' },
+  orbit: { slug: 'yorunge', category: 'zihin', color: '#3a2a8c' },
+  lever: { slug: 'kaldirac', category: 'zihin', color: '#2f8fd0' },
+  graph: { slug: 'grafik-cizeri', category: 'zihin', color: '#5a3fc0' },
+  angles: { slug: 'aci-ustasi', category: 'zihin', color: '#2c8a3c' },
+  statue: { slug: 'heykel-ol', category: 'beden', color: '#3c7fb8' },
+  mask: { slug: 'maske-atolyesi', category: 'zihin', color: '#d6417f' },
+  facts: { slug: 'bilgi-duellosu', category: 'zihin', color: '#4b2f8f' },
   boxes: { slug: 'nokta-ve-kutu', category: 'zihin', color: '#4c9a3f' },
   lamp: { slug: 'sihirli-fener', category: 'zihin', color: '#3b3a8f' },
   dig: { slug: 'dinozor-kazisi', category: 'zihin', color: '#d9843c' },

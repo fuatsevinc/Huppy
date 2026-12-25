@@ -1,6 +1,7 @@
 // Tüm vücutla oynanan oyunlar. this.body: { p: 33 nokta (x, y, v), prev: önceki kare }. Ölçü birimi this.S: burundan ayak bileğine boy.
 import { GAMES, Game, SPRITES, sprite, drawBall } from './games.js';
 import { T } from '../i18n/oyun.js';
+import { KUKLA, drawKukla, drawLines } from './kukla.js';
 const TAU = Math.PI * 2, INK = '#1c1430', clamp = (v, a, b) => Math.min(b, Math.max(a, v)), rnd = (a, b) => a + Math.random() * (b - a), mid = (a, b) => ({ x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 });
 const seg = (p, a, b) => { const dx = b.x - a.x, dy = b.y - a.y, t = clamp(((p.x - a.x) * dx + (p.y - a.y) * dy) / (dx * dx + dy * dy || 1), 0, 1); return Math.hypot(p.x - a.x - t * dx, p.y - a.y - t * dy); };
 // Ayna görüntüsünde 11, 13, 15… ekranın sağında, 12, 14, 16… solundadır.
@@ -12,7 +13,7 @@ GAMES.unshift(
   { id: 'keeper', icon: 'eldiven', lives: 3, body: true, start: 'whistle' },
   { id: 'dodge', icon: 'engel', lives: 3, body: true },
   { id: 'fight', icon: 'boks', time: 60, body: true },
-  { id: 'pose', icon: 'poz', lives: 3, body: true });
+  { id: 'pose', icon: 'poz', art: [KUKLA.buyuk], lives: 3, body: true });
 
 // ---- duruştan nokta üretme: hedef figür, kapak resimleri ve testler. Açılar derece: 0 aşağı, 90 yana, 180 yukarı.
 export function bodyAt({ ar = 12, fr = 8, al = 12, fl = 8, tr = 4, sr = 2, tl = 4, sl = 2 } = {}, x, hipY, S) {
@@ -159,9 +160,10 @@ Object.assign(Game.prototype, {
   poseDraw(x) {
     if (!this.want || this.over) return; const { W, H, U } = this, wide = W > H, s = wide ? H * .5 : H * .26, cx = wide ? W * .845 : W * .76, hy = wide ? H * .52 : H * .27, w = s * .92, h = s * 1.28;
     x.fillStyle = '#0d0a16b0'; x.beginPath(); x.roundRect(cx - w / 2, hy - s * .6, w, h, U * .03); x.fill(); x.fillStyle = '#ffcb2e'; x.beginPath(); x.roundRect(cx - w / 2 + U * .02, hy + s * .6, (w - U * .04) * Math.max(0, this.time / this.full), U * .016, U * .008); x.fill();
-    drawBody(x, bodyAt(this.want, cx, hy, s), s, { bones: false, good: this.good });
+    // Pozu maskotun büyük hali gösterir; doğru duran kol ve bacak yeşil parlar.
+    const p = bodyAt(this.want, cx, hy, s); if (drawKukla(x, p, s, { who: 'buyuk' })) drawLines(x, p, s, { who: 'buyuk', good: this.good }); else drawBody(x, p, s, { bones: false, good: this.good });
   },
-  bodyAsk(x) { if (!this.ask) return; const { W, H, U } = this, ok = this.ask === T.bodyGood; if (!this.base) { const s = H * .78, p = bodyAt({ ar: 20, fr: 16, al: 20, fl: 16, tr: 5, tl: 5 }, W / 2, H * .1 + s * .45, s); const c = this.ghost ||= document.createElement('canvas'), y = c.getContext('2d'); if (c.width !== W) { c.width = W; c.height = H; } y.clearRect(0, 0, W, H); drawBody(y, p, s, { fill: ok ? '#1fc24a' : '#fff', edge: null, bones: false }); x.globalAlpha = .32; x.drawImage(c, 0, 0); x.globalAlpha = 1; } this.label(x, this.ask, W / 2, H * .5, Math.min(U * .085, W / this.ask.length * 1.6), ok ? '#7dff9b' : '#ffcb2e'); },
+  bodyAsk(x) { if (!this.ask) return; const { W, H, U } = this, ok = this.ask === T.bodyGood; if (!this.base) { const s = H * .78, p = bodyAt({ ar: 20, fr: 16, al: 20, fl: 16, tr: 5, tl: 5 }, W / 2, H * .1 + s * .45, s); const c = this.ghost ||= document.createElement('canvas'), y = c.getContext('2d'); if (c.width !== W) { c.width = W; c.height = H; } y.clearRect(0, 0, W, H); const m = drawKukla(y, p, s); if (m) drawLines(y, p, s, { good: ok ? LIMBS.map(l => [[[l[2], l[3]]], true]) : null }); else drawBody(y, p, s, { fill: ok ? '#1fc24a' : '#fff', edge: null, bones: false }); x.globalAlpha = m ? .5 : .32; x.drawImage(c, 0, 0); x.globalAlpha = 1; } this.label(x, this.ask, W / 2, H * .5, Math.min(U * .085, W / this.ask.length * 1.6), ok ? '#7dff9b' : '#ffcb2e'); },
 });
 
 SPRITES.push('futbol', 'yıldıztop', 'eldiven', 'engel', 'boks', 'poz', 'hedef0', 'hedef1');

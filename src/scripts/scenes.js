@@ -3,6 +3,19 @@ import { sprite } from '../engine/games.js';
 import { drawBones } from '../engine/lens.js';
 import { drawPerson, drawSkull, faceAt, readFace } from '../engine/face.js';
 import { handAt } from '../engine/hand.js';
+import { bodyAt } from '../engine/body.js';
+import { drawKukla, drawLines } from '../engine/kukla.js';
+import { croc } from '../engine/angle.js';
+import { cart } from '../engine/graph.js';
+import { seesaw } from '../engine/lever.js';
+import { satellite, space } from '../engine/orbit.js';
+import { beam, river } from '../engine/bridge.js';
+import { magnetShape, steel } from '../engine/magnet.js';
+import { elementTile } from '../engine/periodic.js';
+import { drawMolecule } from '../engine/equation.js';
+import { heater, jarShape, particle } from '../engine/matter.js';
+import { bigHand, drawGerm } from '../engine/germs.js';
+import { drawOrgan } from '../engine/organs.js';
 
 export const scenes = {
   sax: ['#ad57ea','#311261','saksafon'],
@@ -10,11 +23,11 @@ export const scenes = {
   guitar: ['#ed5ca6','#571345','gitar'],
   violin: ['#476dff','#21094e','keman'],
   beat: ['#8244ee','#19063d','nota'],
-  kick:   ['#1ea7ff','#132e9b','futbol'],
-  keeper: ['#39d8fa','#224dcb','futbol eldiven'],
-  dodge:  ['#ac66ff','#4223a0','engel'],
-  fight:  ['#ff9550','#aa1651','boks hedef0 hedef1'],
-  pose:   ['#55cfff','#4f38b8','yildiz'],
+  kick:   ['#1ea7ff','#132e9b','futbol maskot-cocuk'],
+  keeper: ['#39d8fa','#224dcb','futbol maskot-cocuk'],
+  dodge:  ['#ac66ff','#4223a0','engel maskot-cocuk'],
+  fight:  ['#ff9550','#aa1651','hedef0 hedef1 maskot-cocuk'],
+  pose:   ['#55cfff','#4f38b8','yildiz maskot-cocuk'],
   pop:    ['#8953ed','#311965','balon0 balon1 balon3 el'],
   aim:    ['#27b8e8','#0c4a8f','balon0 balon1 balon4'],
   catch:  ['#28e5bf','#006378','elma portakal erik el'],
@@ -31,6 +44,20 @@ export const scenes = {
   sling:  ['#ffa45c','#a8321a','topbot1 yildiz robot-sevinc'],
   brick:  ['#7a4df0','#1c1046',''],
   sketch: ['#6a2bd0','#180833',''],
+  organs: ['#ff9ec0','#8a2f7d','robot-sevinc'],
+  germs: ['#3fc6d6','#17588f','robot-merhaba'],
+  matter: ['#6a5cf0','#241a63','robot-merhaba robot-sevinc'],
+  equation: ['#ff7a55','#7a1f66','robot-dusun robot-sevinc'],
+  periodic: ['#26a8b5','#123a6e','robot-dusun robot-sevinc'],
+  magnet: ['#6b4bdc','#2a1f78','robot-sevinc yıldız'],
+  bridge: ['#49aef0','#ffe3b0','robot-merhaba'],
+  orbit: ['#1a1350','#4a2a8c','g-dunya robot-sevinc yıldız'],
+  lever: ['#57b9f0','#9ad97a','robot-sevinc ayı'],
+  graph: ['#7a63e8','#ff9fc0','robot-sevinc'],
+  angles: ['#a8e4ff','#2c8a3c','h-balik'],
+  statue: ['#a9dcff','#3c7fb8','robot-sevinc robot-merhaba nota heykel'],
+  mask: ['#ffb3cf','#d6417f','robot-sevinc m-k-tavsan m-b-kedi m-parti m-k-fare m-b-ayi m-korsan m-k-kedi m-b-inek m-cicek'],
+  facts: ['#7a5bd6','#2a1f66','ordek ayi roket g-saturn g-gunes h-penguen g-mars'],
   boxes: ['#8fdcf7','#4c9a3f','ordek ayi'],
   lamp: ['#2b2a72','#141040','h-tilki h-tavsan h-ayi'],
   dig: ['#e59a4e','#8a4d1e','k-trex d-trex'],
@@ -84,7 +111,7 @@ export const scenes = {
   free:   ['#704ced','#241154','']
 };
 const tau = Math.PI * 2;
-const {sin, cos, max, abs} = Math;
+const {sin, cos, max, min, abs} = Math;
 const jump = t => 4*t*(1-t);
 
 export function paint(ctx, id, time, target) {
@@ -116,36 +143,11 @@ export function paint(ctx, id, time, target) {
   const note = (u,v,c) => {
     oval(c,u,v,3.8,2.7); line(c,2,u+3,v,u+3,v-11,u+8,v-10);
   };
-  // Eklemler ayrı hareket eder. Ayak yere basarken diz bükülür.
-  function kid(u,v,kick,reach,arms) {
-    x.save(); x.translate(u,v);
-    const navy='#26194f';
-    const finish=(u,v,r,color,lo,hi)=>{
-      const g=x.createRadialGradient(u-r*.35,v-r*.36,0,u,v,r);
-      g.addColorStop(0,hi); g.addColorStop(.58,color); g.addColorStop(1,lo);
-      return g;
-    };
-    const skin='#ffac70';
-    for(const d of [-1,1]) {
-      const k=d>0?kick:0, foot=10*d+18*k;
-      line(navy,6,4*d,0,8*d+5*k,10-8*k,foot,19-14*k);
-      line('white',5,foot,20-14*k,foot+4*d,20-14*k);
-      const hand=19*d+reach*4, h=-14+arms*d-5*reach;
-      line(skin,5,6*d,-12,13*d,-11+arms*d*.6,hand,h);
-      oval(skin,hand,h,3.4);
-    }
-    box(navy,-8,-4,16,8,3);
-    box(finish(0,-10,11,'#ff9123','#cc430b','#ffca68'),-9,-19,18,18,5);
-    line('white',1.8,-3,-17,0,-15,3,-17);
-    line('#ffce4d',2,-5,-16,-5,-9);
-    oval('#3b2140',0,-28,11,11);
-    oval(finish(0,-26,10,skin,'#d96f41','#ffdaab'),0,-26,10,9);
-    for(const d of [-1,1]) oval('#f98460',d*6,-24,1.8,1);
-    for(const d of [-1,1]) oval(navy,d*4,-26,1.3,1.8);
-    for(const [i,j] of [[-6,-34],[0,-36],[6,-35]]) oval(finish(i,j,5,'#48273a','#271328','#905442'),i,j,5,4);
-    line(navy,1,-2,-22,0,-21,2,-22);
-    x.restore();
-  }
+  // Maskot, oyundaki gibi eklemlerinden hareket eder; takip çizgileri üstünde görünür. u, v: kalçanın yeri, S: boyu.
+  const bot = (u,v,S,q,look={},fix) => {
+    const p=bodyAt(q,u,v,S); fix?.(p);
+    drawKukla(x,p,S,look); drawLines(x,p,S,look);
+  };
   x.lineCap=x.lineJoin='round';
   const [light,dark]=scenes[id];
   const bg=x.createRadialGradient(44,34,3,50,45,79);
@@ -208,8 +210,8 @@ export function paint(ctx, id, time, target) {
       break;
     }
     case 'kick': {
-      oval('#13326d55',36,81,23,3);
-      kid(32,59,max(0,beat),0,3*swing);
+      oval('#13326d55',36,84,21,3);
+      bot(33,46,64,{ar:40,fr:60,al:40,fl:60,tr:58*max(0,beat),sr:8-20*max(0,beat)},{face:lift<.3?'sevinc':'bak'});
       draw('futbol',62+9*sin(a/2),52-33*lift,31,phase*tau);
       spark(62,63,10*max(0,1-lift*5));
       break;
@@ -218,11 +220,14 @@ export function paint(ctx, id, time, target) {
       for(let j=10;j<95;j+=8) line('#ffffff55',.7,j,16,j,68);
       for(let j=17;j<69;j+=8) line('#ffffff55',.7,9,j,91,j);
       line('white',3,8,68,8,15,92,15,92,68);
-      const u=target?aim:50+23*sin(phase*Math.PI),v=23+27*lift;
-      draw('eldiven',u-15,58+4*beat,36,-.45);
-      draw('eldiven',u+15,58+4*beat,36,.45);
-      draw('futbol',u,v,17+18*lift,phase*5);
-      spark(u,50,18*max(0,1-abs(t-.5)*12));
+      const u=target?aim:50+37*sin(phase*Math.PI),v=9+25*lift;
+      // Kaleci topun geldiği yana uzanır.
+      const r=max(-1,min(1,(u-50)/37)), cx=50+11*r, up=max(0,sin(t*Math.PI)), arm=d=>{
+        const g=Math.atan2((u-cx)*d-7,v-33.5)*180/Math.PI, k=d*r>0?up:0, h=35+15*up; return h+(g-h)*k;
+      };
+      bot(cx,54,62,{ar:arm(1),fr:arm(1),al:arm(-1),fl:arm(-1),tr:8,tl:8},{hands:'eldiven',tilt:.12*r,face:abs(t-.5)<.15?'sevinc':'bak'});
+      draw('futbol',u,v,9+12*lift,phase*5);
+      spark(u,v,18*max(0,1-abs(t-.5)*12));
       break;
     }
     case 'dodge': {
@@ -230,24 +235,25 @@ export function paint(ctx, id, time, target) {
       const low=Math.floor(phase)%2===0;
       const move=max(0,1-abs(t-.5)*3);
       oval('#27115255',49,79,16,3);
-      x.save(); x.translate(48,79); x.scale(1,low?1:1-.48*move);
-      kid(0,-22-(low?19*move:0),0,move,5*move); x.restore();
+      // Alçak engelde zıplar, yüksek engelde dizlerini kırıp eğilir.
+      const d=low?0:move, z=low?16*move:0, h=60*(.27*cos(.95*d)+.28*cos(.95*d));
+      bot(48,79-h-z,60,low?{ar:20+85*move,fr:20+105*move,al:20+85*move,fl:20+105*move,tr:14*move,sr:-8*move,tl:14*move,sl:-8*move}:{ar:20,fr:16,al:20,fl:16,tr:4+50*d,sr:2-50*d,tl:4+50*d,sl:2-50*d});
       draw('engel',123-146*t,low?71:30,34);
       break;
     }
     case 'fight': {
       const punch=max(0,beat)**4;
-      draw('hedef1',79,23+3*swing,28,.2+swing*.1);
-      draw('hedef0',64+8*punch,48,57+6*punch);
-      spark(52,49,21*punch);
-      draw('boks',24+20*punch,62-12*punch+3*swing,52,1+.12*swing);
+      draw('hedef1',84,76+3*swing,24,.2+swing*.1);
+      draw('hedef0',72+4*punch,35,38+6*punch);
+      spark(57,35,18*punch);
+      bot(27,56,66,{ar:55+38*punch,fr:110-18*punch,al:35,fl:120,tr:10,tl:14},{hands:'yumruk',face:punch>.4?'sevinc':'bak'});
       break;
     }
     case 'pose':
       line('#b3ffff',2,10,28,10,12,26,12);
       line('#b3ffff',2,74,12,90,12,90,28);
-      kid(50+6*swing,58,0,1,16*swing);
-      draw('yildiz',50+34*swing,12+2*beat,16,swing);
+      bot(50,49,66,{ar:90+55*swing,fr:90+80*swing,al:90+55*swing,fl:90+80*swing,tr:14+10*swing,sr:14+10*swing,tl:14+10*swing,sl:14+10*swing},{face:swing>.4?'sevinc':'bak'});
+      draw('yildiz',20,82+2*beat,13,swing); draw('yildiz',82,82-2*beat,13,-swing);
       break;
     case 'pop':
       for(let j=0;j<3;j++) draw(['balon0','balon1','balon3'][j],22+28*j,80-65*((t+j/3)%1),34);
@@ -385,6 +391,95 @@ export function paint(ctx, id, time, target) {
       if(X>0){ run('#ffd9fb',4,max(12,X-11),Math.min(86,X)); line('#ff2fe650',4,X,0,X,100); line('#ff4fe9',1.3,X,0,X,100); if(X>12&&X<86){ oval('#ff18e060',X,at(X),10); oval('#ff18e0',X,at(X),6.5); oval('#fff',X,at(X),2.2); note(X+5,at(X)-13-3*beat,'#ffeb59'); } }
       else { oval('#c8ff3c',end,at(end),3.4); oval('#fff',end,at(end),1.4); }
       break;
+    }
+    case 'organs': {
+      // Mercek bir organdan ötekine geçer, altındaki organ büyür.
+      const all=[['beyin',24,16,20],['akciger',50,38,27],['mide',22,46,18]], t=time%6, k=Math.floor(t/2), a=all[k], b=all[(k+1)%3], m=Math.max(0,Math.min(1,(t%2-1.2)/.8)), e=m*m*(3-2*m), X=a[1]+(b[1]-a[1])*e, Y=a[2]+(b[2]-a[2])*e, R=14, row=()=>all.forEach(([n,u,v,s])=>drawOrgan(x,n,u,v,s,time));
+      row(); x.save(); x.beginPath(); x.arc(X,Y,R,0,7); x.fillStyle='#fff0e2'; x.fill(); x.clip(); x.translate(X,Y); x.scale(1.3,1.3); x.translate(-X,-Y); row(); x.restore();
+      x.lineCap='round'; for(const [c,w] of [['#1c1430',3.4],['#3a7bff',2]]){ x.strokeStyle=c; x.lineWidth=w; x.beginPath(); x.moveTo(X+R*.75,Y+R*.75); x.lineTo(X+R*1.3,Y+R*1.3); x.stroke(); } for(const [c,w] of [['#1c1430',2.4],['#e8f0ff',1.3]]){ x.beginPath(); x.arc(X,Y,R,0,7); x.strokeStyle=c; x.lineWidth=w; x.stroke(); }
+      draw('robot-sevinc',80,30+Math.sin(time*2.5),36); break;
+    }
+    case 'germs': {
+      // Mercek elin üstünde gezer, altındaki mikrop büyür.
+      const s=62, at=(u,v)=>({x:30+(u-.455)*s,y:3+v*s}), bugs=[[.26,.25,'#7be04a'],[.65,.2,'#c06bff'],[.5,.82,'#35c9d6']], hand=()=>bigHand(x,at,s,['#f2b98f','#d08d63'],false,1), t=time%6, k=Math.floor(t/2), a=bugs[k], b=bugs[(k+1)%3], m=Math.max(0,Math.min(1,(t%2-1.2)/.8)), e=m*m*(3-2*m), p=at(a[0]+(b[0]-a[0])*e,a[1]+(b[1]-a[1])*e), R=13;
+      hand(); x.save(); x.beginPath(); x.arc(p.x,p.y,R,0,7); x.fillStyle='#d9f6ff'; x.fill(); x.clip(); x.translate(p.x,p.y); x.scale(1.5,1.5); x.translate(-p.x,-p.y); hand(); for(const [u,v,c] of bugs){ const q=at(u,v); drawGerm(x,q.x,q.y,5,c,time,'gul'); } x.restore();
+      x.lineCap='round'; for(const [c,w] of [['#1c1430',3.4],['#ff9d3d',2]]){ x.strokeStyle=c; x.lineWidth=w; x.beginPath(); x.moveTo(p.x+R*.75,p.y+R*.75); x.lineTo(p.x+R*1.35,p.y+R*1.35); x.stroke(); } for(const [c,w] of [['#1c1430',2.4],['#ffe9b8',1.3]]){ x.beginPath(); x.arc(p.x,p.y,R,0,7); x.strokeStyle=c; x.lineWidth=w; x.stroke(); }
+      draw('robot-merhaba',79,30+Math.sin(time*2.5),36); break;
+    }
+    case 'matter': {
+      // Kap ısınır: dizili tanecikler önce kayar, sonra bütün kaba dağılır.
+      const t=time%6, u=t<3?t/3:Math.max(0,1-(t-3)/2.4), w=38, X=9, Y=9;
+      heater(x,X+w/2,Y+w*1.05+8,8,w,u<.2?0:u,u<.2?1:0,time); jarShape(x,X,Y,w,w*1.05,'#fff','#e9f6ff50');
+      for(let i=0;i<16;i++){ const m=Math.max(0,Math.min(1,(u-.2)*5)), g=Math.max(0,Math.min(1,(u-.6)*5)), a=[.26+(i%4)*.16+Math.sin(time*30+i*2)*.006,.97-Math.floor(i/4)*.16], b=[.08+(i%8)*.12+Math.sin(time*2.4+i)*.03,.97-Math.floor(i/8)*.15+Math.cos(time*3+i*2)*.015], f=[.5+.41*Math.sin(time*(.9+i%5*.17)+i*2.1),.53+.44*Math.sin(time*(1.1+i%4*.21)+i*1.3)], q=k=>(a[k]*(1-m)+b[k]*m)*(1-g)+f[k]*g; particle(x,X+q(0)*w,Y+q(1)*w,2.6,'#3fb0ff'); }
+      draw(u>.7?'robot-sevinc':'robot-merhaba',75,32+Math.sin(time*2.5),40); break;
+    }
+    case 'equation': {
+      // Moleküller birer birer eklenir, sayılar eşitlenince kartlar yeşil olur.
+      const t=time%4.5, h=t>.8?2:1, w=t>1.6?2:1, won=t>2.1;
+      for(const [f,n,X,W,u] of [['H2',h,18,24,10],['O2',1,46,20,9],['H2O',w,82,26,8.5]]){ x.beginPath(); x.roundRect(X-W/2,24,W,32,4); x.fillStyle=won?'#d8ffe0':'#fff6e6'; x.fill(); x.strokeStyle=won?'#2fbf5b':'#1c1430'; x.lineWidth=1.2; x.stroke(); for(let i=0;i<n;i++) drawMolecule(x,f,X,40+(i-(n-1)/2)*15,u); }
+      x.lineCap=x.lineJoin='round'; for(const [c,l] of [['#1c1430',4],['#ffe14d',2]]){ x.strokeStyle=c; x.lineWidth=l; x.beginPath(); x.moveTo(59.5,40); x.lineTo(66,40); x.moveTo(63.5,37); x.lineTo(66.3,40); x.lineTo(63.5,43); x.stroke(); }
+      draw(won?'robot-sevinc':'robot-dusun',50,13+Math.sin(time*2.5),24); break;
+    }
+    case 'periodic': {
+      // Robot düşünür, kutular sırayla yoklanır, aranan kutu parlar.
+      const t=time%4.5, list=[5,6,7,8,9], find=3, i=t<2.4?[0,2,1,4,3,3][Math.floor(t/.4)]:find, won=t>2.4;
+      list.forEach((z,k)=>{ const hot=k===i; elementTile(x,13+k*18.5,46-(hot?2+(won?Math.abs(Math.sin(time*6))*2:0):0),hot?20:16.5,z,hot&&won?1:0); if(hot&&!won){ x.beginPath(); x.roundRect(3+k*18.5,34,20,20,3); x.strokeStyle='#ffcb2e'; x.lineWidth=1.6; x.stroke(); } });
+      draw(won?'robot-sevinc':'robot-dusun',50,19+Math.sin(time*2.5),31); break;
+    }
+    case 'magnet': {
+      // Mıknatıs yolu gezer, çelik top arkasından gelir ve yıldızı alıp robota varır.
+      const t=time%5.2, P=[[16,56],[16,34],[39,34],[39,56],[62,56],[62,34],[84,34]], at=d=>{ const s=Math.max(0,Math.min(5.999,d)), i=s|0, f=s-i; return [P[i][0]+(P[i+1][0]-P[i][0])*f,P[i][1]+(P[i+1][1]-P[i][1])*f]; }, d=t*1.45, B=at(d-.62), M=at(d);
+      x.save(); x.translate(0,-10); x.lineCap=x.lineJoin='round'; x.beginPath(); x.roundRect(3,21,94,48,5); x.fillStyle='#fff3d6'; x.fill();
+      for(const [c,w] of [['#1c1430',4],['#2f7bff',2.6]]){ x.beginPath(); for(const [a,b,e,f] of [[4,22,96,22],[4,68,96,68],[4,22,4,68],[96,22,96,68],[27.5,45,27.5,68],[50.5,22,50.5,45],[73,45,73,68],[73,45,96,45]]){ x.moveTo(a,b); x.lineTo(e,f); } x.strokeStyle=c; x.lineWidth=w; x.stroke(); }
+      if(d-.62<2.9) draw('yıldız',39,56,13); draw('robot-sevinc',84,33+(d>6.4?sin(time*9):0),21); x.beginPath(); x.moveTo(...M); x.lineTo(...B); x.setLineDash([1,2.4]); x.strokeStyle='#10963c'; x.lineWidth=1.2; x.stroke(); x.setLineDash([]);
+      steel(x,...B,4.6,t*4); magnetShape(x,...M,15,Math.atan2(B[1]-M[1],B[0]-M[0])-Math.PI/2); x.restore(); break;
+    }
+    case 'bridge': {
+      // Çubuklar sırayla takılır, araba köprüden geçerken zorlanan çubuklar kızarır.
+      const t=time%6, N=[[14,52],[38,52],[62,52],[86,52],[38,27],[62,27]].map(([a,b])=>({x:a,y:b})), at=-8+Math.max(0,t-2.6)*36;
+      river(x,{l:14,r:86,y:52,sea:64,W:100,H:100,U:100,t});
+      [[0,4],[1,4],[1,5],[4,5],[2,5],[3,5]].forEach(([a,b],i)=>{ const k=Math.min(1,Math.max(0,(t-.3-i*.32)*4)); if(!k) return; const near=Math.max(0,1-Math.abs(at-(N[a].x+N[b].x)/2)/26); beam(x,N[a],{x:N[a].x+(N[b].x-N[a].x)*k,y:N[a].y+(N[b].y-N[a].y)*k},3.2,t<2.6?'#e2a35a':`hsl(${130-120*near} 85% 52%)`); });
+      for(let i=0;i<3;i++) beam(x,N[i],N[i+1],4,'#6f6a86'); cart(x,at,50.4,13,0,()=>x.drawImage(sprite('robot-merhaba'),-8.5,-21,16.5,16.5),t); for(const p of N){ x.beginPath(); x.arc(p.x,p.y,2,0,7); x.fillStyle='#fff'; x.fill(); x.strokeStyle='#1c1430'; x.lineWidth=.7; x.stroke(); } break;
+    }
+    case 'orbit': {
+      // Uydu gezegenin çevresinde döner, geçtiği yıldızları toplar.
+      const t=time, a=t*1.5, p=b=>[50+cos(b)*33,44+sin(b)*27], turn=a%6.283; space(x,100,100,t); x.beginPath(); for(let i=0;i<=40;i++) x.lineTo(...p(i/40*6.283)); x.setLineDash([.6,3]); x.lineCap='round'; x.strokeStyle='#ffffff90'; x.lineWidth=.9; x.stroke(); x.setLineDash([]);
+      draw('g-dunya',50,44,36); for(const b of [1.6,3.2,4.8]) if(turn<b) draw('yıldız',...p(b),13); const [X,Y]=p(a); satellite(x,X,Y,27,cos(a)*.15,sprite('robot-sevinc')); break;
+    }
+    case 'lever': {
+      // Robot tahtada dışa doğru yürür, doğru çizgide tahta dengeye gelir.
+      const t=time, u=t%4, s=u<1.4?1+u/1.4*3:4, a=u<1.4?-.2*(1-u/1.4*.8):-.04*Math.exp(-(u-1.4)*3)*cos((u-1.4)*11);
+      x.fillStyle='#58b04a'; x.fillRect(0,66,100,34); x.beginPath(); x.moveTo(50,46); x.lineTo(57,67); x.lineTo(43,67); x.closePath(); x.fillStyle='#ff7a3d'; x.fill(); x.strokeStyle='#1c1430'; x.lineWidth=.8; x.stroke();
+      x.save(); x.translate(50,48); x.rotate(a); x.translate(-50,-48); seesaw(x, { x: 50,y:45,u:8.4,thick:6},100); draw('ayı',33,33,27); const hop=u>1.7?Math.abs(sin(t*7))*2:0; draw('robot-sevinc',50+s*8.4,36.5-hop,18); x.restore(); break;
+    }
+    case 'graph': {
+      // Eğri çizilir, sonra robot vagonuyla üstünden geçer.
+      const t=time, u=t%3.4, f=X=>50-18*sin((X-8)/14), n=Math.min(1,u/1.1), line=(c,w)=>{ x.beginPath(); for(let i=0;i<=50*n;i++){ const X=i*2; i?x.lineTo(X,f(X)):x.moveTo(X,f(X)); } x.strokeStyle=c; x.lineWidth=w; x.stroke(); };
+      x.strokeStyle='#ffffff60'; x.lineWidth=.6; x.beginPath(); for(let i=1;i<10;i++){ x.moveTo(i*10,0); x.lineTo(i*10,100); x.moveTo(0,i*10); x.lineTo(100,i*10); } x.stroke(); x.lineCap='round'; line('#1c1430',5); line(u<1.1?'#ff4f8f':'#1fc24a',3);
+      if(u>1.1){ const X=-12+(u-1.1)/2.3*124; cart(x,X,f(X)-1.5,20,Math.atan2(f(X+1)-f(X-1),2),()=>draw('robot-sevinc',0,-15,24)); } break;
+    }
+    case 'angles': {
+      // Timsah ağzını açar, balık atlar, ağız kapanır.
+      const t=time, u=t%2.6, a=u<1.5?8+62*Math.min(1,u/.8):u<1.65?70-62*(u-1.5)/.15:8, f=Math.min(1,Math.max(0,(u-.8)/.7)), v={x:26,y:72}; x.beginPath(); x.moveTo(v.x,v.y); x.arc(v.x,v.y,50,0,-a*Math.PI/180,true); x.fillStyle='#e8506a'; x.fill(); x.beginPath(); x.moveTo(v.x,v.y); x.arc(v.x,v.y,20,0,-a*Math.PI/180,true); x.fillStyle='#ffe14d'; x.fill();
+      if(u<1.6) draw('h-balik',98-f*42,70-f*14-sin(f*3.14)*26,20); croc(x,v,68,a,1,{t,happy:u>1.6}); break;
+    }
+    case 'statue': {
+      // Robot notalarla dans eder, sonra müzik susar: ortalık buz mavisi olur, yerinde heykeli durur.
+      const t=time, u=t%4.2, still=u>2.7, f=still?0:u, b=Math.abs(sin(f*6));
+      if (still) { x.fillStyle='#d9f3ffb0'; x.fillRect(0,0,100,100); x.strokeStyle='#ffffff'; x.lineWidth=5; x.strokeRect(0,0,100,100); draw('heykel',50,56,78+3*Math.max(0,1-(u-2.7)*5)); }
+      else { x.save(); x.translate(50,58-b*6); x.rotate(sin(f*6)*.2); draw(sin(f*3)>0?'robot-sevinc':'robot-merhaba',0,0,70); x.restore(); [[16,28,'#ff4f8f'],[84,24,'#ffb21a'],[84,74,'#1fc2a4'],[15,74,'#2f8cff']].forEach(([X,Y,c],i)=>{ const y=Y+sin(f*4+i*1.7)*4; x.beginPath(); x.arc(X,y,9.5,0,7); x.fillStyle=c; x.fill(); draw('nota',X,y,14); }); }
+      break;
+    }
+    case 'mask': {
+      // Robot sırayla üç maske takar: önce kulaklar, sonra burun ve şapka gelir.
+      const t=time, u=t/2.2%3, i=Math.floor(u), v=u-i, y=62+sin(t*4)*1, k=a=>Math.min(1,Math.max(0,(v-a)*7))+.001, [e,b,h]=[['tavsan','kedi','parti'],['fare','ayi','korsan'],['kedi','inek','cicek']][i], [d,q,s]=[[13,33,54],[25,25,32],[18,25,31]][i], ear=j=>{ x.save(); x.translate(50+j*d,y-q-3); x.rotate(j*(.08+sin(t*6)*.05)); x.scale(j,1); draw('m-k-'+e,0,0,s*k(.05)); x.restore(); };
+      draw('robot-sevinc',50,y,84); draw('m-'+h,50,y-[47,36,31][i],[38,56,46][i]*k(.4)); ear(-1); ear(1); draw('m-b-'+b,50,y-8,[31,24,28][i]*k(.22)); break;
+    }
+    case 'facts': {
+      // Soru gelir, doğru kart yeşillenir, ördeğin roketi gezegene doğru bir adım gider.
+      const t=time, u=t%2.6, n=Math.floor(t/2.6)%3, ok=u>1.1, d=ok?Math.min(1,(u-1.1)*2):0, X=20+(n+d)*15, ship=(who,X,Y)=>{ draw('roket',X,Y,19,Math.PI/2); draw(who,X-10,Y-1,13); };
+      x.fillStyle='#ffffffb0'; for(let i=0;i<14;i++) x.fillRect(i*37%100,i*23%60,1,1); draw('g-saturn',87,16,24); if(d>0&&d<1){ x.fillStyle='#ffcb2e'; x.beginPath(); x.arc(X-18,10,3.4,0,7); x.fill(); } ship('ordek',X,10); ship('ayi',33,25);
+      ['h-penguen','g-gunes','g-mars'].forEach((k,i)=>{ const hit=ok&&i===n, c=20+i*30; x.beginPath(); x.roundRect(c-13,36,26,22,5); x.fillStyle=hit?'#b9f5c2':'#fff'; x.fill(); if(hit){ x.strokeStyle='#1a9a43'; x.lineWidth=2; x.stroke(); } draw(k,c,47,hit?22:19); }); break;
     }
     case 'boxes': {
       // Çitler sırayla çekilir, kapanan bahçeye sahibi gelir. Kısa döngüye sığmadığı için gerçek süreyle ilerler.
