@@ -2488,3 +2488,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Testler:** 633 kural testi, derleme, tarayıcı ve video testi geçti. Reklam testi burada çalıştırılmadı. Gerçek telefonda ve çocukla denenmedi.
 - **ChatGPT'den istenen:** Kapağın asılı (`angles`) ve simge (`timsah`); şimdikiler geçici.
 - **Rapor:** Timsahın ağzını doğru açıda açarak açıları öğreten yeni matematik oyunu hazır.
+
+### 2026-12-25 | Claude (site) | HUP-204 | Canlı dala alındı (ed7cfb9) | Açı ustası | PR 133
+
+- GitHub testi ve deneme yayını birleştirmeden önce yeşildi. Gerçek telefonda denenmedi, kapağı geçici.
+- **Rapor:** Açı ustası yayında: çocuk timsahın ağzını istenen açı kadar açarak açıları öğreniyor.
