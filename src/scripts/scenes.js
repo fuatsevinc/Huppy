@@ -31,6 +31,7 @@ export const scenes = {
   sling:  ['#ffa45c','#a8321a','topbot1 yildiz robot-sevinc'],
   brick:  ['#7a4df0','#1c1046',''],
   sketch: ['#6a2bd0','#180833',''],
+  statue: ['#a9dcff','#3c7fb8','robot-sevinc robot-merhaba nota heykel'],
   mask: ['#ffb3cf','#d6417f','robot-sevinc m-k-tavsan m-b-kedi m-parti m-k-fare m-b-ayi m-korsan m-k-kedi m-b-inek m-cicek'],
   facts: ['#7a5bd6','#2a1f66','ordek ayi roket g-saturn g-gunes h-penguen g-mars'],
   boxes: ['#8fdcf7','#4c9a3f','ordek ayi'],
@@ -387,6 +388,13 @@ export function paint(ctx, id, time, target) {
       for(let i=1;i<5;i++) line('#ffffff22',.6,0,i*20,100,i*20); run('#a6ff2a40',12,12,end); run('#3f6410',7,12,end); run('#a9f51c',4.6,12,end,1); run('#f4ffd8',1.2,12,end,-1.4);
       if(X>0){ run('#ffd9fb',4,max(12,X-11),Math.min(86,X)); line('#ff2fe650',4,X,0,X,100); line('#ff4fe9',1.3,X,0,X,100); if(X>12&&X<86){ oval('#ff18e060',X,at(X),10); oval('#ff18e0',X,at(X),6.5); oval('#fff',X,at(X),2.2); note(X+5,at(X)-13-3*beat,'#ffeb59'); } }
       else { oval('#c8ff3c',end,at(end),3.4); oval('#fff',end,at(end),1.4); }
+      break;
+    }
+    case 'statue': {
+      // Robot notalarla dans eder, sonra müzik susar: ortalık buz mavisi olur, yerinde heykeli durur.
+      const t=time, u=t%4.2, still=u>2.7, f=still?0:u, b=Math.abs(sin(f*6));
+      if (still) { x.fillStyle='#d9f3ffb0'; x.fillRect(0,0,100,100); x.strokeStyle='#ffffff'; x.lineWidth=5; x.strokeRect(0,0,100,100); draw('heykel',50,56,78+3*Math.max(0,1-(u-2.7)*5)); }
+      else { x.save(); x.translate(50,58-b*6); x.rotate(sin(f*6)*.2); draw(sin(f*3)>0?'robot-sevinc':'robot-merhaba',0,0,70); x.restore(); [[16,28,'#ff4f8f'],[84,24,'#ffb21a'],[84,74,'#1fc2a4'],[15,74,'#2f8cff']].forEach(([X,Y,c],i)=>{ const y=Y+sin(f*4+i*1.7)*4; x.beginPath(); x.arc(X,y,9.5,0,7); x.fillStyle=c; x.fill(); draw('nota',X,y,14); }); }
       break;
     }
     case 'mask': {

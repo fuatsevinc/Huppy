@@ -59,6 +59,7 @@ import './boxes.js';
 import './facts.js';
 import './mimic.js';
 import './mask.js';
+import './statue.js';
 import './brick.js';
 import './sling.js';
 import './sketch.js';
@@ -289,7 +290,7 @@ function playGame(now, dt) {
   if (touch) { if (on && !game.over) { if (game.def.body) { body = touch.body(game, dt); tracks = []; } else tracks = touch.hands(game, dt); } else tracks = []; }
   else if (game.def.family) trackFamily(now); else (usesBody(mode) ? trackBody : trackHands)(now); for (const t of tracks) { t.aim = t.size = t.grab = null; t.onStrip = t.busy = false; }
   if (on) { const t = game.t; game.body = body; game.faces = faces; game.update(Math.min(dt, .12), game.def.body ? [] : tracks); counter.add(game.t - t); }
-  sound?.music(on && !game.over ? tuneOf(game.def) : null, false, paceOf(game));
+  sound?.music(on && !game.over && !game.hush ? game.tune || tuneOf(game.def) : null, false, paceOf(game));
   ox.drawImage(frame, 0, 0); if (touch && body) { touch.drawPlayer(ox, body.p, touch.S); if (mode === 'pose') touch.drawGrips(ox, body.p, touch.S); } else if (body && game.def.body) skeleton(ox, body.p, U * .006);
   // El çizgileri oyunun altında kalır, yazıların ve resimlerin üstünü örtmez. Ekranı kaplayan tahtada (front) ise el ve çizgileri öne gelir.
   // Resimlerin elin altında kalmaması gereken oyunda (behind) el, zeminin üstüne ama resimlerin arkasına çizilir: oyun uygun yerde handsBehind'ı çağırır.
