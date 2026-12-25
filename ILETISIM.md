@@ -3048,3 +3048,13 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Dosyalar:** src/engine/keeper.js (yeni, kurallar body.js'ten buraya taşınır), src/engine/body.js, src/engine/touch.js (yalnızca kaleci), src/engine/games.js, on dil dosyası, tests/.
 - **Yapılacak:** Önce hatalar listelenir, benzer oyunlarla karşılaştırılır, sonra sürümler eklenir.
 - **Rapor:** Kaleci oyunu elden geçiriliyor.
+
+### 2026-12-25 | Claude (saatlik oyun konuşması) | HUP-235 | Bitti, yayın için GitHub testi bekleniyor | Elden geçirme 4: Kaleci | PR 163
+
+- **Dal ve deneme:** `claude/kaleci-elden-gecir`, https://claude-kaleci-elden-gecir.huppio.pages.dev/tr/oyun/kaleci/
+- **Karşılaştırma:** [Goalkeeper Wiz](https://www.crazygames.com/game/goalkeeper-wiz) (fareyle, maç başına on atış), [Kinect Penalty Saver](https://www.trueachievements.com/game/Penalty-Saver/walkthrough) (bedenle; puan arttıkça hızlanır, her 20 puanda can), [Camera Goalkeeper](https://matsogas.itch.io/camera-goalkeeper) (indirilen kameralı deneme). Bizde eksik olan sayılı atış, geri kazanılan can ve kolay sürüm eklendi. Bu sayfalarda oyuncu şikâyeti yoktu; oyunların kendisi oynanmadı, yalnızca tanıtımları okundu.
+- **Düzelen hatalar:** Kamerasız oyun hiç bitmiyordu. Kenarda duran emeksiz kurtarıyordu. Hızlı uzanan ya da az geç kalan el sayılmıyordu. Şut puanın ve düğmelerin altına gelebiliyordu. Aynı anda iki köşe istenebiliyordu.
+- **Yeni:** Klasik (falso, altın top, geri kazanılan can), Kolay (can gitmez), Penaltı (on atış). Şutu çeken robot, iki elle tutma puanı.
+- **Testler:** 812 kural testi, derleme, tarayıcı ve video testleri yerelde geçti. Gerçek telefonda, canlı kamerada ve çocukla denenmedi; çevirileri anadili konuşan okumadı.
+- **ChatGPT'ye:** Yeni görsel gerekmez, kapak olduğu gibi kaldı.
+- **Rapor:** Kaleci'ye küçükler için kolay sürüm ve on atışlık penaltı geldi, hiç bitmeyen kamerasız oyun düzeldi.
