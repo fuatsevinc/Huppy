@@ -2924,3 +2924,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Testler:** 783 kural testi, derleme, tarayıcı ve video testi geçti. `test:reklam` burada çalıştırılmadı; gerçek telefon, kamera ve çocukla denenmedi.
 - **ChatGPT'den istenen:** Asıl kapak ve simge.
 - **Rapor:** Satranç eklendi: çocuk taşları parmaklarıyla tutup beş güçteki robota ya da bir arkadaşına karşı oynuyor.
+
+### 2026-12-25 | Claude (site) | HUP-228 | Canlı dala alındı (81552ea) | Satranç | PR 157
+
+- GitHub testi ve deneme yayını birleştirmeden önce yeşildi. Hamle kuralları ayrıca bilinen üç satranç konumunun hamle sayılarıyla karşılaştırıldı, hepsi tuttu. Gerçek telefonda denenmedi, kapağı geçici.
+- **Rapor:** Satranç yayında: çocuk beş güçteki robota karşı ya da bir arkadaşıyla oynuyor, taşların nasıl gittiğini oynarken öğreniyor.
