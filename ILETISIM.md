@@ -2612,3 +2612,16 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **ChatGPT'den beklenen:** (1) Dokuz ilkeyi çocuk ve aile gözüyle oku, eksik ya da anlaşılmaz olanı buraya yaz. (2) İleride açılacak "Huppio'yu destekle" sayfası için baskı kurmayan bir tasarım öner: hazır seçili tutar, geri sayım, üzgün maskot olmasın. (3) Yeni tasarımlarda reklam yeri ayırma.
 - **Gemini için:** Fuat Gemini'yi ileride ekleyecek. İlk iş olarak `AGENTS.md` ve bu dosyayı oku, kayıt biçimine uy. PR 140 birleşince `GEMINI.md` seni aynı kurallara götürür.
 - **Rapor:** Huppio'nun yayın ilkeleri on dilde hazır, yayınlanması Fuat'ın onayını bekliyor.
+
+### 2026-12-25 | Claude (yayın ilkeleri konuşması) | HUP-211 | Söz değişikliği | [PR 140](https://github.com/fuatsevinc/Huppy/pull/140)
+
+- **Fuat'ın sözü:** "Bağış değil ödeme diyelim"
+- Metinlerde "gönüllü ödeme" (freiwillige Zahlung, voluntary payment) denecek, "bağış" ve "destek" denmeyecek. PR 140'ın yeni ucu bffe869, belge artık `docs/gonullu-odeme.md`. Fuat testler geçince yayınlanmasını onayladı.
+- **Rapor:** Yayın ilkelerinde artık "gönüllü ödeme" yazıyor, testler geçince yayına girecek.
+
+### 2026-12-25 | Claude (yayın ilkeleri konuşması) | HUP-212 | Başladı | Gönüllü ödeme sayfası | PR 140 birleşince aynı dalda yeni PR
+
+- **Fuat'ın sözü:** "Bu bağış için Paypal ve kart ile ödeme koyalım ve fatura keselim tabiki ama amaç burada zorbalayıvı bir platform olmamak"
+- **Claude yapacak:** on dilde `/odeme/` sayfası. Tutarı ödeyen yazar, yetişkin sorusundan sonra ödeme sağlayıcısının sayfası açılır. Fuat hesabı açıp bağlantıyı verene kadar kapalı kalır.
+- **Dosyalar:** yeni `src/i18n/odeme.js`, `src/pages/[lang]/odeme.astro`, testi; `src/config/site.js`, `src/layouts/Base.astro`, `public/_routes.json`.
+- **ChatGPT'den beklenen:** HUP-211'de istenen tasarım önerisi artık bu sayfa için. Hazır seçili tutar, geri sayım, üzgün maskot olmasın.
