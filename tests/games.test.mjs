@@ -18,6 +18,8 @@ import { drawFront } from '../src/engine/hand.js';
 import { apart, newCount } from '../src/engine/count.js';
 import { jellyAt, makeThrow, path, RULES as BEAM, THROWS } from '../src/engine/beam.js';
 import { flow, wrong } from '../src/engine/circuit.js';
+import { LEVELS as SPANS, TRIES as SPAN_TRIES } from '../src/engine/bridge.js';
+import { holds as spanHolds, plan as spanPlan } from '../src/engine/truss.js';
 import { fall, MODES as ORBIT_MODES, newOrbits, ROUNDS as ORBIT_ROUNDS } from '../src/engine/orbit.js';
 import { MODES as LEVER_MODES, newLevers, ROUNDS as LEVER_ROUNDS, sides, spotsOf } from '../src/engine/lever.js';
 import { helpers, MODES as GRAPH_MODES, newGraphs, ROUNDS as GRAPH_ROUNDS } from '../src/engine/graph.js';
@@ -2530,4 +2532,31 @@ test('yörünge: kamerada uydu tutulmadan ok çıkmaz, duran parmak fırlatır, 
 test('yörünge: sahne her ekrana sığar, on dilin yazıları tamdır', async () => {
   for (const [W, H] of [[1280, 720], [1280, 640], [1280, 590], [960, 720], [640, 1280], [720, 1280], [640, 960], [720, 960]]) { const s = launcher('elips', W, H), { g } = s, P = g.orbitPlace(), m = `${W}x${H}`; assert.ok(P.x - P.S * .97 >= 0 && P.y + P.S * .97 < H * .897, `${m} sahne`); assert.ok(P.y - P.S * .97 > P.text.y + P.text.z * .5, `${m} yazı`); assert.ok(P.S > g.U * .28, `${m} küçük ${P.S / g.U}`); assert.ok(P.left.y + P.left.dy * 2 + P.left.z / 2 < H && P.left.x + P.left.z / 2 < (W > H ? P.x - P.S : W), `${m} haklar`); assert.ok(g.orbitSpots().length >= 4); assert.equal(g.turned(H, W).orbit_, g.orbit_); }
   const find = o => o?.orbitWords ? o : o && typeof o === 'object' ? Object.values(o).map(find).find(Boolean) : null; for (const l of ['tr', 'de', 'en', 'fr', 'es', 'it', 'nl', 'pt', 'vi', 'ja']) assert.equal(find({ ...(await import(`../src/i18n/diller/${l}.js`)) }).orbitWords.length, 8, l);
+});
+// --- Köprü mühendisi ---
+const span = (mode, W = 1280, H = 720) => { const g = new Game('bridge', W, H, null, { touch: true, mode }), t = new Touch(), step = (n = 1) => { for (let i = 0; i < n && !g.over; i++) g.update(1 / 60, t.hands(g, 1 / 60)); }, press = id => { const p = g.bridgeSpots().find(s => s.id === id); t.press(1, p.x, p.y); step(2); t.release(1); step(2); }; g.wait = 0; step(40); return { g, t, step, press, until: k => { for (let i = 0; i < 1500 && !g.over && !k(); i++) step(); } }; };
+// Verilen çubuk sayısıyla ayakta kalan en küçük köprü, oyunun kendi çözümünden bağımsız aranır.
+const spanBest = L => { const p = spanPlan(L), n = p.slots.length; return Array.from({ length: 1 << n }, (_, i) => p.slots.map((_, j) => j).filter(j => i >> j & 1)).sort((a, b) => a.length - b.length).find(s => s.length <= L.most && spanHolds(p, [...p.road, ...s.map(j => p.slots[j])], L.limit)); };
+
+test('köprü mühendisi: her bölüm verilen çubuklarla kurulur, ilk denemede on beş puan gelir', () => {
+  for (const [mode, levels] of Object.entries(SPANS)) { const s = span(mode), { g } = s; levels.forEach((L, k) => { const Q = g.bridge_, best = spanBest(L); assert.equal(Q.k, k); assert.ok(best, `${mode} ${k}`); for (const i of best) s.press(i); assert.deepEqual([...Q.on].sort((a, b) => a - b), best, `${mode} ${k}`); s.press('go'); assert.equal(Q.phase, 'ride'); s.until(() => Q.phase !== 'ride'); assert.equal(Q.phase, 'won', `${mode} ${k}`); assert.equal(Q.n, 3); s.until(() => g.bridge_ !== Q); if (!g.over) s.step(30); }); assert.ok(g.over); assert.equal(g.score, 15); }
+});
+
+test('köprü mühendisi: eksik köprü yıkılır, çubuklar kalır, üçüncüden sonra çözüm gösterilir ve o da ayakta kalır', () => {
+  for (const [mode, levels] of Object.entries(SPANS)) { const s = span(mode), { g } = s; levels.forEach((L, k) => { const Q = g.bridge_; s.press(spanBest(L)[0]); const kept = [...Q.on]; if (spanHolds(Q.p, [...Q.p.road, ...kept.map(j => Q.p.slots[j])], L.limit)) { s.press('go'); s.until(() => g.bridge_ !== Q); s.step(30); return; } for (let i = 1; i <= SPAN_TRIES; i++) { s.press('go'); s.until(() => Q.phase === 'fall'); assert.equal(Q.phase, 'fall', `${mode} ${k}`); assert.equal(Q.tries, i); for (let j = 0; j < 100; j++) { s.step(); assert.ok((Q.fall?.pts || []).every(p => Number.isFinite(p.x + p.y) && Math.abs(p.x) < 20 && Math.abs(p.y) < 20), 'savrulma'); } s.until(() => Q.phase !== 'fall'); if (i < SPAN_TRIES) { assert.equal(Q.phase, 'plan'); assert.deepEqual(Q.on, kept); s.step(30); } } assert.ok(Q.told); assert.equal(Q.fall, null, 'yıkık köprü çizilmez'); s.until(() => Q.phase !== 'ride'); assert.equal(Q.phase, 'won', `${mode} ${k} çözüm`); assert.equal(Q.n, 0); s.until(() => g.bridge_ !== Q); if (!g.over) s.step(30); }); assert.ok(g.over); }
+});
+
+test('köprü mühendisi: ikinci deneme iki puandır, çubuk sayısı aşılmaz, basılan çubuk sökülür, araba kendi başına yola çıkmaz', () => {
+  const s = span('kolay'), { g } = s, Q = g.bridge_; s.step(600); assert.equal(Q.phase, 'plan'); s.press('go'); assert.equal(Q.phase, 'plan', 'çubuksuz'); s.press(0); s.press(1); s.press(1); assert.deepEqual(Q.on, [0]); s.press('go'); s.until(() => Q.phase === 'fall'); s.until(() => Q.phase === 'plan'); s.step(30); s.press(1); s.press(2); s.press('go'); s.until(() => Q.phase === 'won'); assert.equal(g.score, 2);
+  s.until(() => g.bridge_ !== Q); s.step(30); const R = g.bridge_; assert.equal(R.L.most, 2); for (const i of [0, 1, 2]) s.press(i); assert.deepEqual(R.on, [0, 1]); assert.ok(R.empty > 0);
+});
+
+test('köprü mühendisi: kamerada bekleyen parmak bir kez takar, titreme bozmaz, kaybolan el saymaz', () => {
+  for (const mode of Object.keys(SPANS)) { const g = new Game('bridge', 1280, 720, null, { mode }), h = { hs: 90, l: [] }, go = (n, p) => { for (let i = 0; i < n; i++) { if (p) { const q = { x: p.x + Math.random() * 14 - 7, y: p.y + Math.random() * 14 - 7 }; h.l = Array.from({ length: 21 }, () => q); } g.update(1 / 60, [h]); } }, away = { x: 60, y: 60 }, spot = id => g.bridgeSpots().find(s => s.id === id); go(1, away); g.wait = 0; go(60, away); const Q = g.bridge_; assert.equal(Q.phase, 'plan'); go(20, spot(0)); go(20, away); assert.deepEqual(Q.on, [], 'geçen el'); go(200, spot(0)); assert.deepEqual(Q.on, [0], 'tek kez'); go(10, away); go(80, spot(0)); assert.deepEqual(Q.on, [], 'söküldü'); h.lost = true; go(200, spot(1)); assert.deepEqual(Q.on, []); h.lost = false; go(10, away); for (const i of spanBest(Q.L)) { go(80, spot(i)); go(5, away); } go(110, spot('go')); assert.equal(Q.phase, 'ride'); for (let i = 0; i < 600 && Q.phase === 'ride'; i++) go(1, away); assert.equal(Q.phase, 'won', mode); }
+});
+
+test('köprü mühendisi: her bölüm her ekrana sığar, noktalar birbirinden ayrılır, on dilin yazıları tamdır', async () => {
+  for (const [W, H] of [[1280, 720], [1280, 640], [1280, 590], [960, 720], [640, 1280], [720, 1280], [640, 960], [720, 960]]) for (const [mode, levels] of Object.entries(SPANS)) { const s = span(mode, W, H), { g } = s; levels.forEach((L, k) => { g.bridge_.k = k - 1; g.bridgeDeal(); const P = g.bridgePlace(), Q = g.bridge_, m = `${W}x${H} ${mode} ${k}`, at = Q.p.nodes.map(p => g.bridgeAt(p, P)), spots = g.bridgeSpots(); assert.ok(at.every(p => p.x > W * .02 && p.x < W * .98 && p.y < H * .897), `${m} sahne`); assert.ok(Math.min(...at.map(p => p.y)) - P.u * .1 > P.text.y + P.text.z * .5, `${m} yazı`); assert.ok(P.go.y + P.go.r < H * .9 && P.go.x + P.go.r < W, `${m} düğme`);
+    spots.forEach((a, i) => spots.slice(i + 1).forEach(b => assert.ok(Math.hypot(a.x - b.x, a.y - b.y) > g.U * .058, `${m} ${a.id} ${b.id} ${Math.hypot(a.x - b.x, a.y - b.y) / g.U}`))); assert.ok(P.y - P.u * .95 > P.text.y, `${m} robot`); }); assert.equal(g.turned(H, W).bridge_, g.bridge_); }
+  const find = o => o?.bridgeWords ? o : o && typeof o === 'object' ? Object.values(o).map(find).find(Boolean) : null; for (const l of ['tr', 'de', 'en', 'fr', 'es', 'it', 'nl', 'pt', 'vi', 'ja']) assert.equal(find({ ...(await import(`../src/i18n/diller/${l}.js`)) }).bridgeWords.length, 8, l);
 });

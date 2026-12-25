@@ -7,6 +7,7 @@ import { croc } from '../engine/angle.js';
 import { cart } from '../engine/graph.js';
 import { seesaw } from '../engine/lever.js';
 import { satellite, space } from '../engine/orbit.js';
+import { beam, river } from '../engine/bridge.js';
 
 export const scenes = {
   sax: ['#ad57ea','#311261','saksafon'],
@@ -35,6 +36,7 @@ export const scenes = {
   sling:  ['#ffa45c','#a8321a','topbot1 yildiz robot-sevinc'],
   brick:  ['#7a4df0','#1c1046',''],
   sketch: ['#6a2bd0','#180833',''],
+  bridge: ['#49aef0','#ffe3b0','robot-merhaba'],
   orbit: ['#1a1350','#4a2a8c','g-dunya robot-sevinc yıldız'],
   lever: ['#57b9f0','#9ad97a','robot-sevinc ayı'],
   graph: ['#7a63e8','#ff9fc0','robot-sevinc'],
@@ -396,6 +398,13 @@ export function paint(ctx, id, time, target) {
       if(X>0){ run('#ffd9fb',4,max(12,X-11),Math.min(86,X)); line('#ff2fe650',4,X,0,X,100); line('#ff4fe9',1.3,X,0,X,100); if(X>12&&X<86){ oval('#ff18e060',X,at(X),10); oval('#ff18e0',X,at(X),6.5); oval('#fff',X,at(X),2.2); note(X+5,at(X)-13-3*beat,'#ffeb59'); } }
       else { oval('#c8ff3c',end,at(end),3.4); oval('#fff',end,at(end),1.4); }
       break;
+    }
+    case 'bridge': {
+      // Çubuklar sırayla takılır, araba köprüden geçerken zorlanan çubuklar kızarır.
+      const t=time%6, N=[[14,52],[38,52],[62,52],[86,52],[38,27],[62,27]].map(([a,b])=>({x:a,y:b})), at=-8+Math.max(0,t-2.6)*36;
+      river(x,{l:14,r:86,y:52,sea:64,W:100,H:100,U:100,t});
+      [[0,4],[1,4],[1,5],[4,5],[2,5],[3,5]].forEach(([a,b],i)=>{ const k=Math.min(1,Math.max(0,(t-.3-i*.32)*4)); if(!k) return; const near=Math.max(0,1-Math.abs(at-(N[a].x+N[b].x)/2)/26); beam(x,N[a],{x:N[a].x+(N[b].x-N[a].x)*k,y:N[a].y+(N[b].y-N[a].y)*k},3.2,t<2.6?'#e2a35a':`hsl(${130-120*near} 85% 52%)`); });
+      for(let i=0;i<3;i++) beam(x,N[i],N[i+1],4,'#6f6a86'); cart(x,at,50.4,13,0,()=>x.drawImage(sprite('robot-merhaba'),-8.5,-21,16.5,16.5),t); for(const p of N){ x.beginPath(); x.arc(p.x,p.y,2,0,7); x.fillStyle='#fff'; x.fill(); x.strokeStyle='#1c1430'; x.lineWidth=.7; x.stroke(); } break;
     }
     case 'orbit': {
       // Uydu gezegenin çevresinde döner, geçtiği yıldızları toplar.

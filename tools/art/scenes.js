@@ -1,4 +1,5 @@
 // Oyun kapakları. Alan 1200 x 800; kare kapakta SQUARE listesindeki bölüm kullanılır, sol alt köşe oyunun adına ayrılır.
+import { beam, river } from '../../src/engine/bridge.js';
 import { satellite, space } from '../../src/engine/orbit.js';
 import { seesaw } from '../../src/engine/lever.js';
 import { cart } from '../../src/engine/graph.js';
@@ -81,6 +82,11 @@ export const ART = {
     return { wall: -160, bg(x) { sky(x, '#3b1478', 600, 360, { rays: false, dots: 16 }); x.fillStyle = '#ffffff20'; for (let i = 1; i < 6; i++) x.fillRect(0, i * 133, W, 3); for (let i = 1; i < 8; i++) x.fillRect(i * 150, 0, 3, H); x.save(); x.filter = 'blur(20px)'; x.strokeStyle = '#9dff1290'; x.lineWidth = 70; x.lineCap = x.lineJoin = 'round'; x.beginPath(); path.forEach((p, i) => i ? x.lineTo(p.x, -p.y) : x.moveTo(p.x, -p.y)); x.stroke(); x.fillStyle = '#ff18e0'; x.fillRect(X - 26, 0, 52, H); x.restore(); x.fillStyle = '#ff4fe9'; x.fillRect(X - 9, 0, 18, H); x.fillStyle = '#ffd9fb'; x.fillRect(X - 3, 0, 6, H); },
       g: G(tube(path, 27, lime), at(ball(27, lime), 150, 500), at(ball(27, lime), 800, 350), hand('pinch', 985, 625, 440, -.02, true, { sleeve: '#ffcb2e', z: 60 })),
       fg(x) { soft(x, X, Y, 150, '#ff18e0'); soft(x, X, Y, 90, '#ff18e0'); x.fillStyle = '#fff'; x.beginPath(); x.arc(X, Y, 25, 0, 7); x.fill(); for (const [u, v, r] of [[470, 440, 22], [380, 600, 16], [470, 650, 24], [520, 380, 13]]) { x.beginPath(); for (let i = 0; i < 8; i++) { const q = i % 2 ? r * .25 : r, a = i / 8 * 6.283; x.lineTo(u + Math.cos(a) * q, v + Math.sin(a) * q); } x.fill(); } x.drawImage(bots.merhaba, 40, 550, 230, 230); } }; },
+  // Köprü mühendisi: robotun arabası üçgenlerden kurulu köprünün üstünde.
+  bridge: () => ({ wall: null, bg(x) {
+    const g = x.createLinearGradient(0, 0, 0, 660); g.addColorStop(0, '#3fa6f0'); g.addColorStop(1, '#ffe9c4'); x.fillStyle = g; x.fillRect(0, 0, 1200, 800); x.fillStyle = '#ffffffb0'; for (const [X, Y, r] of [[330, 130, 40], [385, 115, 54], [445, 135, 38], [820, 95, 34], [868, 82, 46], [920, 100, 32]]) { x.beginPath(); x.arc(X, Y, r, 0, 7); x.fill(); }
+    river(x, { l: 285, r: 915, y: 505, sea: 650, W: 1200, H: 800, U: 800 }); const N = [[285, 505], [495, 505], [705, 505], [915, 505], [495, 265], [705, 265]].map(([a, b]) => ({ x: a, y: b })), rod = (a, b, c, w = 26) => beam(x, N[a], N[b], w, c);
+    for (const [a, b, c] of [[0, 4, '#3ed35c'], [1, 4, '#ffcb2e'], [4, 5, '#ff9d3d'], [2, 5, '#ffcb2e'], [3, 5, '#3ed35c'], [1, 5, '#ff7a3d']]) rod(a, b, c); for (const i of [0, 1, 2]) rod(i, i + 1, '#6f6a86', 34); cart(x, 600, 488, 150, 0, () => x.drawImage(bots.sevinc, -100, -245, 190, 190)); for (const p of N) { x.beginPath(); x.arc(p.x, p.y, 17, 0, 7); x.fillStyle = '#fff'; x.fill(); x.strokeStyle = '#1c1430'; x.lineWidth = 6; x.stroke(); } }, g: G() }),
   // Yörünge: robotun uydusu Dünya'nın çevresinde, yıldızlar yolun üstünde.
   orbit: () => ({ wall: null, bg(x) {
     space(x, 1200, 800, 1); const at = a => [600 + Math.cos(a) * 345, 410 + Math.sin(a) * 300], arc = (a, b, c, w, dash) => { x.beginPath(); for (let i = 0; i <= 60; i++) x.lineTo(...at(a + (b - a) * i / 60)); x.setLineDash(dash); x.strokeStyle = c; x.lineWidth = w; x.lineCap = 'round'; x.stroke(); x.setLineDash([]); }; arc(0, Math.PI * 2, '#ffffff70', 7, [4, 26]); arc(1.9, 3.85, '#7fe9ff', 16, []); const [X, Y] = at(3.95); satellite(x, X, Y, 270, -.35, bots.sevinc); },
