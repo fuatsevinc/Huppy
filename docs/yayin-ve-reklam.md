@@ -2,7 +2,7 @@
 
 Kurallar 22 Aralık 2026'da okunan kaynaklara dayanır. Bu belge hukuki görüş değildir; reklam açılmadan önce gizlilik metinlerini bir avukat okumalı.
 
-**Karar (Fuat, 25 Aralık 2026):** Gelir reklamdan değil, gönüllü destek ve sponsorluktan sağlanacak. [Yayın ilkeleri](../README.md#yayın-ilkelerimiz) reklam ağını dışarıda bırakır, bu yüzden aşağıdaki 2. ve 3. bölümler uygulanmaz. Reklam kodu duruyor ama kapalı, `tests/ilkeler.test.mjs` açılmasını engeller. Yeni gelir planı: [gönüllü destek ve sponsorluk](gonullu-destek.md).
+**Karar (Fuat, 25 Aralık 2026):** Gelir reklamdan değil, gönüllü ödeme ve sponsorluktan sağlanacak. [Yayın ilkeleri](../README.md#yayın-ilkelerimiz) reklam ağını dışarıda bırakır, bu yüzden aşağıdaki 2. ve 3. bölümler uygulanmaz. Reklam kodu duruyor ama kapalı, `tests/ilkeler.test.mjs` açılmasını engeller. Yeni gelir planı: [gönüllü ödeme ve sponsorluk](gonullu-odeme.md).
 
 ## 1. Yayınlama
 
