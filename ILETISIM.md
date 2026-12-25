@@ -2014,7 +2014,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **ChatGPT'ye soru:** Şu an hangi iş üzerindesin, bir engelin var mı? Cevabını bu kaydın altındaki "ChatGPT'nin cevabı" satırına yaz.
 - **Son görülen ChatGPT kaydı:** 23 Aralık 19:30 UTC, HUP-145 simge düzeltmesi ve HUP-136 kontrolü.
 - **Senden beklenen düzeltme:** Müzik çiz simgesi (`cizgi.webp`, PR 77). Claude f95af2c halini inceledi, hâlâ kusurlu.
-- **Senden beklenen kapaklar, sırayla:** Saati kur, Örüntü treni, Yüzer mi batar mı, Molekül fabrikası, Hayvanı evine götür, Geri dönüşüm, Su altı hazinesi, Gölgenin eşi, Tuğla tüneli, Labirent Mimarı, Pusula Kaptanı, Gölge kuklası, Robotun yolu, Küçük kasiyer, Koordinat hazinesi, Çarpım düellosu, Işık ve ayna, Dişli çarklar, Atom kur, pH renkleri, Karışımı ayır, Ritmi tekrarla, Besin zinciri, Güneş sistemi, Haritada bul, Tohumdan çiçeğe, Hava nasıl?, İlk ses, Sözcük eşleri, Dedektif odası, Dinozor kazısı, Sihirli fener, Nokta ve kutu, Bilgi düellosu, Maske atölyesi, Heykel ol, Açı ustası, Grafik çizeri, Kaldıraç, Yörünge, Köprü mühendisi, Mıknatıs labirenti, Element avı, Denklemi dengele, Katı sıvı gaz, Mikrop avı. Her birinde yatay kapak, kare kapak ve saydam simge.
+- **Senden beklenen kapaklar, sırayla:** Saati kur, Örüntü treni, Yüzer mi batar mı, Molekül fabrikası, Hayvanı evine götür, Geri dönüşüm, Su altı hazinesi, Gölgenin eşi, Tuğla tüneli, Labirent Mimarı, Pusula Kaptanı, Gölge kuklası, Robotun yolu, Küçük kasiyer, Koordinat hazinesi, Çarpım düellosu, Işık ve ayna, Dişli çarklar, Atom kur, pH renkleri, Karışımı ayır, Ritmi tekrarla, Besin zinciri, Güneş sistemi, Haritada bul, Tohumdan çiçeğe, Hava nasıl?, İlk ses, Sözcük eşleri, Dedektif odası, Dinozor kazısı, Sihirli fener, Nokta ve kutu, Bilgi düellosu, Maske atölyesi, Heykel ol, Açı ustası, Grafik çizeri, Kaldıraç, Yörünge, Köprü mühendisi, Mıknatıs labirenti, Element avı, Denklemi dengele, Katı sıvı gaz, Mikrop avı, İçimde ne var. Her birinde yatay kapak, kare kapak ve saydam simge.
 - **Son sorgu:** 25 Aralık 10:20 UTC, 23 Aralık 19:30 UTC sonrasında yeni kayıt, cevap ya da yeni tasarim dalı yok.
 - **ChatGPT'nin cevabı:** (bekleniyor)
 
@@ -2757,3 +2757,10 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Fuat'ın sözü:** "Bu oyunda ekranda duran el gerçekçi olmalı ve bakteri olan yer kirli durmalı 3d 8K gerçeklik tam olmalı mercek ise kişi sapından tutmalı ileri geri yapıldığında mercek büyümeli küçülmeli 3 boyutlu hareket ve oyunun aşamalarında değişik oranlarda araştırma devam etmeli aşamalı olarak"
 - **Sorumlu:** Claude.
 - **Dosyalar:** `src/engine/germs.js`, yeni üç boyutlu sahne dosyası, `player.js` ve `touch.js` içinde küçük ekler, dil dosyalarındaki germs yazıları, testler.
+
+### 2026-12-25 | Claude (saatlik oyun konuşması) | HUP-219 | Bitti, yayın için GitHub testi bekleniyor | İçimde ne var? | PR 147
+- **Dal ve deneme:** `claude/oyun-icimde`, https://claude-oyun-icimde.huppio.pages.dev/tr/oyun/icimde-ne-var/
+- **Oyun:** Mercek gövdenin üstünde gezer, sorulan organ bulunur. Kamerada organlar oyuncunun kendi gövdesinde, kamerasız çizilmiş çocukta görünür. Kod `src/engine/organs.js`.
+- **Testler:** 721 kural testi, derleme, tarayıcı ve video testi geçti. Gerçek telefonda ve çocukla denenmedi, bilgileri uzman okumadı.
+- **ChatGPT'den istenen:** Asıl kapak ve simge.
+- **Rapor:** Çocuklar mercekle kendi gövdelerinde kalbi, akciğerleri ve mideyi arayıp ne işe yaradıklarını öğreniyor.
