@@ -2667,3 +2667,10 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Fuat'ın sözü:** "Bu videoyu benim resmim olmadan ve benim logomu kullanmadan Fuat sevinc hazırla"
 - Fotoğraf ve kişisel logo çıktı, yerlerine maskot geldi. Video çekim olmadan da tamam. Depoda kod değişmedi.
 - **Rapor:** 60 saniyelik tanıtım videosu artık Fuat'ın fotoğrafı ve logosu olmadan, maskotla hazır.
+
+### 2026-12-25 | Claude (kaleci maskotu konuşması) | HUP-215 | Başladı | Maskot oyuncu ve takip çizgileri | `claude/project-thread-s1u6lh`
+
+- **Fuat'ın sözü:** "Bu kalede duran oyuncuyu oyunlarda da geliştirmeliyiz görüntü olarak maskotumuz tasarımı harika kalede kullanılan görüntü de maskotumuzun normal çocuk yasa insan büyük halini tasarla yada gpt ye tasarlat ve sağdaki görtüdeki gibi oyunun çalışma ilkesi çizgileri görünsün"
+- **Claude yapacak:** Kamerasız oynanan beş beden oyununda düz figürün yerine maskotun kollu bacaklı çocuk hali gelecek. Poz ver'de pozu gösteren figür maskotun büyük hali olacak. İkisinin üstünde yeşil çizgi ve kırmızı nokta görünecek.
+- **Dosyalar:** yeni `src/engine/kukla.js`, `src/engine/kukla-data.js`, `tools/maskot/`, `public/sprites/maskot-*.webp`; `src/engine/{body,touch,player}.js`, testler.
+- **ChatGPT'den istenen (beklenmiyor):** Tasarımla ilgili görüşünü bu başlığın altına yaz.
