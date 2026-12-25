@@ -1,4 +1,5 @@
 // Oyun kapakları. Alan 1200 x 800; kare kapakta SQUARE listesindeki bölüm kullanılır, sol alt köşe oyunun adına ayrılır.
+import { drawBoard, drawPiece } from '../../src/engine/checkers.js';
 import { drawEye, drawWorld } from '../../src/engine/eyes.js';
 import { drawGate, drawThing } from '../../src/engine/ages.js';
 import { drawHub, drawModule, PORTS as STATION_PORTS } from '../../src/engine/station.js';
@@ -96,6 +97,10 @@ export const ART = {
     return { wall: -160, bg(x) { sky(x, '#3b1478', 600, 360, { rays: false, dots: 16 }); x.fillStyle = '#ffffff20'; for (let i = 1; i < 6; i++) x.fillRect(0, i * 133, W, 3); for (let i = 1; i < 8; i++) x.fillRect(i * 150, 0, 3, H); x.save(); x.filter = 'blur(20px)'; x.strokeStyle = '#9dff1290'; x.lineWidth = 70; x.lineCap = x.lineJoin = 'round'; x.beginPath(); path.forEach((p, i) => i ? x.lineTo(p.x, -p.y) : x.moveTo(p.x, -p.y)); x.stroke(); x.fillStyle = '#ff18e0'; x.fillRect(X - 26, 0, 52, H); x.restore(); x.fillStyle = '#ff4fe9'; x.fillRect(X - 9, 0, 18, H); x.fillStyle = '#ffd9fb'; x.fillRect(X - 3, 0, 6, H); },
       g: G(tube(path, 27, lime), at(ball(27, lime), 150, 500), at(ball(27, lime), 800, 350), hand('pinch', 985, 625, 440, -.02, true, { sleeve: '#ffcb2e', z: 60 })),
       fg(x) { soft(x, X, Y, 150, '#ff18e0'); soft(x, X, Y, 90, '#ff18e0'); x.fillStyle = '#fff'; x.beginPath(); x.arc(X, Y, 25, 0, 7); x.fill(); for (const [u, v, r] of [[470, 440, 22], [380, 600, 16], [470, 650, 24], [520, 380, 13]]) { x.beginPath(); for (let i = 0; i < 8; i++) { const q = i % 2 ? r * .25 : r, a = i / 8 * 6.283; x.lineTo(u + Math.cos(a) * q, v + Math.sin(a) * q); } x.fill(); } x.drawImage(bots.merhaba, 40, 550, 230, 230); } }; },
+  // Dama: eğik tahta, taçlı taş ve robot.
+  checkers: () => ({ wall: null, bg(x) {
+    const g = x.createLinearGradient(0, 0, 1200, 800); g.addColorStop(0, '#6b46d8'); g.addColorStop(1, '#148a9f'); x.fillStyle = g; x.fillRect(0, 0, 1200, 800); x.save(); x.translate(640, 455); x.rotate(-.16); const s = 138, P = (r, c) => [(c - 2.5) * s, (r - 2) * s]; drawBoard(x, -3 * s, -2.5 * s, s, 6); for (const [r, c, side, k] of [[0, 1, 1], [0, 3, 1], [0, 5, 1], [1, 4, 1], [3, 0, 0], [4, 1, 0], [4, 5, 0], [3, 4, 0]]) drawPiece(x, side, k, ...P(r, c), s * .86);
+    x.beginPath(); x.moveTo(...P(3, 2)); x.quadraticCurveTo(P(2, 3)[0] - 50, P(2, 3)[1] - 170, ...P(1, 2)); x.setLineDash([22, 20]); x.lineCap = 'round'; x.strokeStyle = '#fff'; x.lineWidth = 12; x.stroke(); x.setLineDash([]); drawPiece(x, 1, false, ...P(2, 1), s * .86); drawPiece(x, 0, true, ...P(1, 2), s * 1.12, 1); x.restore(); x.drawImage(bots.dusun, 700, 330, 390, 390); }, g: G() }),
   // Hayvan gözü: çayırda köpeğin merceği.
   eyes: () => ({ wall: null, bg(x) {
     const S = { who: 0, dark: false, seed: 2, goal: null, items: [{ k: 'tavsan', x: 103, y: 80, s: 1.7 }, { k: 'top', x: 88, y: 90, s: 1.7, c: '#2f6bff' }, { k: 'top', x: 119, y: 92, s: 1.7, c: '#e8402f' }, { k: 'cicek', x: 42, y: 74, s: 1.5, c: '#e8314a', nectar: true }, { k: 'cicek', x: 135, y: 78, s: 1.5, c: '#ffd21f', nectar: true }] };

@@ -74,6 +74,7 @@ import '../engine/typo.js';
 import '../engine/station.js';
 import '../engine/ages.js';
 import '../engine/eyes.js';
+import '../engine/checkers.js';
 import '../engine/brick.js';
 import '../engine/sling.js';
 import '../engine/sketch.js';
@@ -124,6 +125,7 @@ const CONTENT = {
   row: { slug: 'uclu-sira', category: 'zihin', color: '#c2410c' },
   hockey: { slug: 'hava-hokeyi', category: 'hizli', color: '#0b5fa5' },
   color: { slug: 'boyama-kitabi', category: 'zihin', color: '#b4236f' },
+  checkers: { slug: 'dama', category: 'zihin', color: '#a5633a' },
   eyes: { slug: 'hayvan-gozu', category: 'zihin', color: '#148a8f' },
   timetrip: { slug: 'zaman-yolcusu', category: 'zihin', color: '#6a35d8' },
   station: { slug: 'uzay-istasyonu', category: 'zihin', color: '#3b3f9e' },
