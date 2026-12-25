@@ -176,6 +176,8 @@ export const PROPS = {
   hazine: [() => at(G(at(G(SEA_ART['s-sandık']()), -4, 14, 0, 0, 0, 0, .92), at(G(ANIMALS.balık()), 40, 52, 60, 0, 0, -.12, .42)), 0, 0)],
   // Ördek ve arkasındaki gölgesi.
   gölge: [() => G(at(G(PROPS.ördek[0]()), -16, 16, 40, 0, 0, 0, .8), at(dark(G(PROPS.ördek[0]())), 14, -14, -60, 0, 0, 0, .84))],
+  // Eğik nal mıknatıs ve ona doğru yuvarlanan çelik top.
+  nal: [() => G(at(horseshoe('#1fc24a'), 18, -22, 0, .15, -.2, .75, .95), at(ball(23, mat('#c3cddf', { roughness: .12, metalness: .55, clearcoat: 1 }), 48), -48, 50, 14), ...[[-58, 8, -.5], [-24, 22, -.9], [-8, 62, -.4]].map(([x, y, a]) => at(new THREE.Mesh(new THREE.CapsuleGeometry(3.4, 13, 6, 12), mat('#ffcb2e', { roughness: .3 })), x, y, 6, 0, 0, a)))],
   // Köprü: iki taş ayak, yol ve üstünde üçgen çubuklar.
   kopru: [() => { const wood = mat('#ff9d3d', { roughness: .45, clearcoat: .6 }), road = mat('#5a6fd8', { roughness: .4 }), stone = mat('#cfc6dd', { roughness: .8 }), pin = mat('#ffcb2e', { roughness: .3, clearcoat: 1 }), P = [[-66, 22], [0, 22], [66, 22], [-33, -36], [33, -36]], rail = z => [[0, 3], [3, 1], [1, 4], [4, 2], [3, 4]].map(([a, b]) => bar(V(...P[a], z), V(...P[b], z), 5.5, wood)); return at(G(at(box(160, 11, 48, 5, road), 0, 27, 0), ...[-1, 1].map(d => at(box(24, 38, 54, 5, stone), d * 66, 51, 0)), ...rail(-20), ...rail(20), ...P.flatMap(([a, b]) => [-20, 20].map(z => at(ball(8, pin, 20), a, b, z)))), 0, -8, 0, .22, -.42, 0); }],
   // Uydu: altın gövde, iki güneş paneli ve çanak anten.

@@ -8,6 +8,7 @@ import { cart } from '../engine/graph.js';
 import { seesaw } from '../engine/lever.js';
 import { satellite, space } from '../engine/orbit.js';
 import { beam, river } from '../engine/bridge.js';
+import { magnetShape, steel } from '../engine/magnet.js';
 
 export const scenes = {
   sax: ['#ad57ea','#311261','saksafon'],
@@ -36,6 +37,7 @@ export const scenes = {
   sling:  ['#ffa45c','#a8321a','topbot1 yildiz robot-sevinc'],
   brick:  ['#7a4df0','#1c1046',''],
   sketch: ['#6a2bd0','#180833',''],
+  magnet: ['#6b4bdc','#2a1f78','robot-sevinc yıldız'],
   bridge: ['#49aef0','#ffe3b0','robot-merhaba'],
   orbit: ['#1a1350','#4a2a8c','g-dunya robot-sevinc yıldız'],
   lever: ['#57b9f0','#9ad97a','robot-sevinc ayı'],
@@ -398,6 +400,14 @@ export function paint(ctx, id, time, target) {
       if(X>0){ run('#ffd9fb',4,max(12,X-11),Math.min(86,X)); line('#ff2fe650',4,X,0,X,100); line('#ff4fe9',1.3,X,0,X,100); if(X>12&&X<86){ oval('#ff18e060',X,at(X),10); oval('#ff18e0',X,at(X),6.5); oval('#fff',X,at(X),2.2); note(X+5,at(X)-13-3*beat,'#ffeb59'); } }
       else { oval('#c8ff3c',end,at(end),3.4); oval('#fff',end,at(end),1.4); }
       break;
+    }
+    case 'magnet': {
+      // Mıknatıs yolu gezer, çelik top arkasından gelir ve yıldızı alıp robota varır.
+      const t=time%5.2, P=[[16,56],[16,34],[39,34],[39,56],[62,56],[62,34],[84,34]], at=d=>{ const s=Math.max(0,Math.min(5.999,d)), i=s|0, f=s-i; return [P[i][0]+(P[i+1][0]-P[i][0])*f,P[i][1]+(P[i+1][1]-P[i][1])*f]; }, d=t*1.45, B=at(d-.62), M=at(d);
+      x.save(); x.translate(0,-10); x.lineCap=x.lineJoin='round'; x.beginPath(); x.roundRect(3,21,94,48,5); x.fillStyle='#fff3d6'; x.fill();
+      for(const [c,w] of [['#1c1430',4],['#2f7bff',2.6]]){ x.beginPath(); for(const [a,b,e,f] of [[4,22,96,22],[4,68,96,68],[4,22,4,68],[96,22,96,68],[27.5,45,27.5,68],[50.5,22,50.5,45],[73,45,73,68],[73,45,96,45]]){ x.moveTo(a,b); x.lineTo(e,f); } x.strokeStyle=c; x.lineWidth=w; x.stroke(); }
+      if(d-.62<2.9) draw('yıldız',39,56,13); draw('robot-sevinc',84,33+(d>6.4?sin(time*9):0),21); x.beginPath(); x.moveTo(...M); x.lineTo(...B); x.setLineDash([1,2.4]); x.strokeStyle='#10963c'; x.lineWidth=1.2; x.stroke(); x.setLineDash([]);
+      steel(x,...B,4.6,t*4); magnetShape(x,...M,15,Math.atan2(B[1]-M[1],B[0]-M[0])-Math.PI/2); x.restore(); break;
     }
     case 'bridge': {
       // Çubuklar sırayla takılır, araba köprüden geçerken zorlanan çubuklar kızarır.
