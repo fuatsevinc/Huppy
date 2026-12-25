@@ -1,6 +1,7 @@
 // Oyun kapakları. Alan 1200 x 800; kare kapakta SQUARE listesindeki bölüm kullanılır, sol alt köşe oyunun adına ayrılır.
+import { STAGES } from '../../src/engine/germs.js';
+import { open as openHand } from '../../src/engine/germs3d.js';
 import { drawOrgan } from '../../src/engine/organs.js';
-import { bigHand, drawGerm } from '../../src/engine/germs.js';
 import { heater, jarShape, particle } from '../../src/engine/matter.js';
 import { drawMolecule } from '../../src/engine/equation.js';
 import { elementTile } from '../../src/engine/periodic.js';
@@ -26,6 +27,7 @@ import { arrowCube, money3, register, looking, crystal, cogwheel, atomic, vial, 
 // Maskotun hazır halleri: oyundaki resimlerin aynısı.
 const fishPic = new Image(); fishPic.src = '/public/sprites/h-balik.webp'; await fishPic.decode();
 const notePic = new Image(); notePic.src = '/public/sprites/nota.webp'; await notePic.decode();
+const lab = await openHand('/public/', STAGES.slice(0, 1));
 const bots = Object.fromEntries(await Promise.all(['sevinc', 'merhaba', 'tamam', 'dusun'].map(async n => { const i = new Image(); i.src = '/public/sprites/robot-' + n + '.webp'; await i.decode(); return [n, i]; })));
 const disc = (r, h, m) => new THREE.Mesh(new THREE.CylinderGeometry(r, r, h, 96), m);
 export const W = 1200, H = 800;
@@ -92,11 +94,11 @@ export const ART = {
   organs: () => ({ wall: null, bg(x) {
     const g = x.createLinearGradient(0, 0, 0, 800); g.addColorStop(0, '#ff9ec0'); g.addColorStop(1, '#8a2f7d'); x.fillStyle = g; x.fillRect(0, 0, 1200, 800); drawOrgan(x, 'beyin', 330, 170, 230, 1); drawOrgan(x, 'akciger', 905, 590, 300, 1); drawOrgan(x, 'mide', 900, 175, 190, 0);
     x.drawImage(bots.sevinc, 215, 340, 380, 380); const X = 640, Y = 330, R = 165; x.lineCap = 'round'; for (const [c, w] of [['#1c1430', 52], ['#3a7bff', 30]]) { x.beginPath(); x.moveTo(X - R * .75, Y + R * .75); x.lineTo(X - R * 1.2, Y + R * 1.2); x.strokeStyle = c; x.lineWidth = w; x.stroke(); } x.beginPath(); x.arc(X, Y, R, 0, 7); x.fillStyle = '#fff0e2'; x.fill(); drawOrgan(x, 'kalp', X - 5, Y + 5, 255, 0); for (const [c, w] of [['#1c1430', 38], ['#e8f0ff', 20]]) { x.beginPath(); x.arc(X, Y, R, 0, 7); x.strokeStyle = c; x.lineWidth = w; x.stroke(); } }, g: G() }),
-  // Mikrop avı: köpüklü büyük el, üstünde mikroplar, yanında mercekli robot.
+  // Mikrop avı: oyunun kendi sahnesi. Kirli el, üstünde sapından tutulan mercek.
   germs: () => ({ wall: null, bg(x) {
-    const g = x.createLinearGradient(0, 0, 0, 800); g.addColorStop(0, '#3fc6d6'); g.addColorStop(1, '#17588f'); x.fillStyle = g; x.fillRect(0, 0, 1200, 800); const s = 660, at = (u, v) => ({ x: 775 + (u - .455) * s, y: 60 + v * s }), bug = (u, v, r, c, m) => { const p = at(u, v); drawGerm(x, p.x, p.y, r, c, u * 9, m); }; bigHand(x, at, s, ['#f2b98f', '#d08d63'], false, 9);
-    bug(.65, .22, 42, '#c06bff', 'saskin'); bug(.83, .42, 36, '#ff7a59', 'gul'); bug(.6, .9, 52, '#35c9d6', 'saskin'); for (let i = 0; i < 26; i++) { const p = at(.2 + (i * .618 % 1) * .52, 1 + (i * .37 % 1) * .14); x.beginPath(); x.arc(p.x, p.y, 24 + i % 4 * 8, 0, 7); x.fillStyle = '#ffffffee'; x.fill(); x.strokeStyle = '#8fd8f5'; x.lineWidth = 4; x.stroke(); }
-    x.drawImage(bots.merhaba, 215, 330, 360, 360); const X = 640, Y = 260; x.lineCap = 'round'; for (const [c, w] of [['#1c1430', 48], ['#ff9d3d', 28]]) { x.beginPath(); x.moveTo(X - 95, Y + 95); x.lineTo(X - 165, Y + 165); x.strokeStyle = c; x.lineWidth = w; x.stroke(); } x.beginPath(); x.arc(X, Y, 128, 0, 7); x.fillStyle = '#d9f6ff'; x.fill(); drawGerm(x, X, Y, 78, '#7be04a', 1, 'gul'); for (const [c, w] of [['#1c1430', 34], ['#ffe9b8', 18]]) { x.beginPath(); x.arc(X, Y, 128, 0, 7); x.strokeStyle = c; x.lineWidth = w; x.stroke(); } }, g: G() }),
+    const g = x.createLinearGradient(0, 0, 0, 800); g.addColorStop(0, '#8fe0ea'); g.addColorStop(1, '#14567c'); x.fillStyle = g; x.fillRect(0, 0, 1200, 800); const S = STAGES[0], s = 385, X = 690, Y = 60 + 1.85 * s, [a, b, c] = [S.spots[1], S.spots[13], S.spots[3]], at = ([u, v]) => ({ x: X + u * s, y: Y - v * s }), p = at(b);
+    const Q = { k: 0, phase: 'find', t: 9, skin: 0, foam: [], bugs: [a, b, c].map(([x, y, r], i) => ({ x, y, x0: x, y0: y, r, kind: [2, 0, 1][i], found: false, held: 0, age: 9 })), lens: { x: p.x + 20, y: p.y + 10, R: 165, k: 1.8, dx: -.62, dy: -.78, turn: .25, tip: -.2, show: 1 } };
+    x.drawImage(lab.render({ W: 1200, H: 800, U: 800, P: { s, flip: 1, X, Y, mid: { x: X, y: 430 } }, Q, t: 2, back: x.canvas, line: 9, need: 0, hold: 1 }), 0, 0, 1200, 800); x.drawImage(bots.merhaba, 30, 170, 330, 330); }, g: G() }),
   // Katı, sıvı, gaz: soldan sağa ısınan üç kap, robot önlerinde uçar.
   matter: () => ({ wall: null, bg(x) {
     const g = x.createLinearGradient(0, 0, 0, 800); g.addColorStop(0, '#6a5cf0'); g.addColorStop(1, '#241a63'); x.fillStyle = g; x.fillRect(0, 0, 1200, 800); const s = 218, R = s * .058, fly = [[.15, .2], [.45, .1], [.8, .18], [.3, .42], [.62, .36], [.88, .5], [.14, .66], [.5, .66], [.78, .82], [.34, .9]];
