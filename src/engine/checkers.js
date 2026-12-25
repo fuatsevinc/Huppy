@@ -48,15 +48,24 @@ export function drawPiece(x, side, king, X, Y, s, lift = 0) {
   else if (side) { x.beginPath(); for (let i = 0; i < 10; i++) { const r = i % 2 ? 7 : 16, t = i * TAU / 10 - TAU / 4; x.lineTo(Math.cos(t) * r, -2 + Math.sin(t) * r); } x.closePath(); x.fillStyle = l; x.fill(); } else { x.beginPath(); x.arc(0, -2, 13, 0, TAU); x.strokeStyle = l; x.lineWidth = 7; x.stroke(); }
   x.restore();
 }
-export function drawBoard(x, X, Y, s, n, a = 1) { x.save(); const m = s * .24, w = s * n; x.globalAlpha *= a; x.beginPath(); x.roundRect(X - m, Y - m, w + 2 * m, w + 2 * m, s * .28); x.fillStyle = '#a5633a'; x.fill(); x.strokeStyle = INK; x.lineWidth = s * .07; x.stroke(); for (let i = 0; i < n * n; i++) { const r = i / n | 0, c = i % n; x.fillStyle = (r + c) % 2 ? '#3f7f5f' : '#fbeccb'; x.fillRect(X + c * s, Y + r * s, s + .5, s + .5); } x.restore(); }
+export function drawBoard(x, X, Y, s, n, a = 1, [dark, light, rim] = ['#3f7f5f', '#fbeccb', '#a5633a']) { x.save(); const m = s * .24, w = s * n; x.globalAlpha *= a; x.beginPath(); x.roundRect(X - m, Y - m, w + 2 * m, w + 2 * m, s * .28); x.fillStyle = rim; x.fill(); x.strokeStyle = INK; x.lineWidth = s * .07; x.stroke(); for (let i = 0; i < n * n; i++) { const r = i / n | 0, c = i % n; x.fillStyle = (r + c) % 2 ? dark : light; x.fillRect(X + c * s, Y + r * s, s + .5, s + .5); } x.restore(); }
+
+// Tahta, oyuncu kutuları ve yazının yeri; satranç da kullanır.
+export function boardPlace({ U, W, H, touch }, n) {
+  const wide = W > H, slim = H > W * 1.5;
+  // Kamerada alt ortada kayıt düğmesi durur; tahta onun üstünde biter.
+  if (wide) { const cam = !touch, s = Math.min(H * (cam ? .835 : .9), W * .5) / (n + .5), w = s * n, x = W * .375 - w / 2; return { s, n, w, x, y: H * (cam ? .447 : .5) - w / 2, chips: { x: W * .775, y: H * .43, h: Math.min(H * .11, W * .06) }, text: { x: W * .775, y: H * .64, z: H * .05, w: W * .23, lines: 4 } }; }
+  const top = U * (slim ? .62 : .5), end = H - U * (slim ? .3 : .23), s = Math.min(end - top, W * .95) / (n + .5), w = s * n; return { s, n, w, x: (W - w) / 2, y: top + s * .25 + (slim ? (end - top - w - s * .5) * .35 : 0), chips: { x: W * .5, y: U * (slim ? .45 : .385), h: U * .085 }, text: { x: W * .5, y: U * (slim ? .55 : .46), z: U * .047, w: W * .94, lines: 1 } };
+}
+// Yazı dar yerde satırlara bölünür; satır sayısı yetmezse harfler küçülür.
+export function boardText(x, str, L, color = '#fff') {
+  let z = L.z, rows; const wide = v => x.measureText(v).width || 1;
+  for (;; z *= .92) { x.font = `800 ${z}px ${FONT}`; rows = ['']; for (const w of L.lines > 1 ? str.split(' ') : [str]) { const v = rows.at(-1) ? rows.at(-1) + ' ' + w : w; if (rows.at(-1) && wide(v) > L.w) rows.push(w); else rows[rows.length - 1] = v; } if (z < L.z * .45 || rows.length <= L.lines && rows.every(r => wide(r) <= L.w)) break; }
+  x.textAlign = 'center'; x.textBaseline = 'middle'; rows.forEach((r, i) => { const Y = L.y + (i - (rows.length - 1) / 2) * z * 1.2; x.strokeStyle = INK; x.lineWidth = z * .22; x.strokeText(r, L.x, Y); x.fillStyle = color; x.fillText(r, L.x, Y); });
+}
 
 Object.assign(Game.prototype, {
-  checkersPlace() {
-    const { U, W, H } = this, n = RULES[this.mode.id].n, wide = W > H, slim = H > W * 1.5;
-    // Kamerada alt ortada kayıt düğmesi durur; tahta onun üstünde biter.
-    if (wide) { const cam = !this.touch, s = Math.min(H * (cam ? .835 : .9), W * .5) / (n + .5), w = s * n, x = W * .375 - w / 2; return { s, n, w, x, y: H * (cam ? .447 : .5) - w / 2, chips: { x: W * .775, y: H * .43, h: Math.min(H * .11, W * .06) }, text: { x: W * .775, y: H * .64, z: H * .05, w: W * .23, lines: 4 } }; }
-    const top = U * (slim ? .62 : .5), end = H - U * (slim ? .3 : .23), s = Math.min(end - top, W * .95) / (n + .5), w = s * n; return { s, n, w, x: (W - w) / 2, y: top + s * .25 + (slim ? (end - top - w - s * .5) * .35 : 0), chips: { x: W * .5, y: U * (slim ? .45 : .385), h: U * .085 }, text: { x: W * .5, y: U * (slim ? .55 : .46), z: U * .047, w: W * .94, lines: 1 } };
-  },
+  checkersPlace() { return boardPlace(this, RULES[this.mode.id].n); },
   checkersAt(i, P = this.checkersPlace()) { return { x: P.x + (i % P.n + .5) * P.s, y: P.y + ((i / P.n | 0) + .5) * P.s }; },
   checkersMine() { const Q = this.checkers_; return Q.phase === 'oyun' && Q.t > .4 && Q.busy <= 0 && (this.mode.id === 'iki' || Q.turn === 0); },
   checkersMoves() { const Q = this.checkers_; return Q.moves ||= legal(Q.B, Q.n, Q.turn, Q.chain); },
@@ -93,8 +102,6 @@ Object.assign(Game.prototype, {
   // ---- çizim
   checkersDraw(x) {
     const Q = this.checkers_; if (!Q || this.over) return; const { U, W, H } = this, P = this.checkersPlace(), { s } = P, t = this.clock, cam = !this.touch, duo = this.mode.id === 'iki', mine = this.checkersMine(), M = mine ? this.checkersMoves() : [], must = this.checkersMust(), hint = this.checkersHint(), held = Q.men.find(m => this.carried(m)) || this.chosen;
-    // Yazı dar yerde satırlara bölünür; satır sayısı yetmezse harfler küçülür.
-    const write = (str, L) => { let z = L.z, rows; for (;; z *= .92) { x.font = `800 ${z}px ${FONT}`; rows = ['']; for (const w of L.lines > 1 ? str.split(' ') : [str]) { const v = rows.at(-1) ? rows.at(-1) + ' ' + w : w; if (rows.at(-1) && (x.measureText(v).width || 1) > L.w) rows.push(w); else rows[rows.length - 1] = v; } if (z < L.z * .45 || rows.length <= L.lines && rows.every(r => (x.measureText(r).width || 1) <= L.w)) break; } x.textAlign = 'center'; x.textBaseline = 'middle'; rows.forEach((r, i) => { const Y = L.y + (i - (rows.length - 1) / 2) * z * 1.2; x.strokeStyle = INK; x.lineWidth = z * .22; x.strokeText(r, L.x, Y); x.fillStyle = Q.no < 1 ? '#ffd0d6' : '#fff'; x.fillText(r, L.x, Y); }); };
     const ring = (X, Y, r, c, w, a = 1) => { x.save(); x.globalAlpha *= a; x.beginPath(); x.arc(X, Y, r, 0, TAU); x.strokeStyle = c; x.lineWidth = w; x.stroke(); x.restore(); };
     x.save(); x.lineCap = x.lineJoin = 'round'; x.save(); x.globalAlpha *= cam ? .38 : 1; const g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#5b3bb8'); g.addColorStop(1, '#1d7a8c'); x.fillStyle = g; x.fillRect(0, 0, W, H); x.restore(); drawBoard(x, P.x, P.y, s, P.n, cam ? .62 : 1);
     if (Q.last) for (const i of [Q.last.from, Q.last.to]) { const p = this.checkersAt(i, P); x.fillStyle = '#ffe14d38'; x.fillRect(p.x - s / 2, p.y - s / 2, s, s); }
@@ -104,6 +111,6 @@ Object.assign(Game.prototype, {
     for (const e of Q.gone) { const k = e.t / .5; x.save(); x.globalAlpha *= 1 - k; drawPiece(x, e.v > 0 ? 0 : 1, Math.abs(e.v) === 2, e.x, e.y - k * s * .5, s * .84 * (1 + k * .4)); x.restore(); }
     // Oyuncular ve aldıkları taş sayısı; sırası gelen büyür.
     const C = P.chips; for (const w of [0, 1]) { const on = Q.phase === 'bitti' ? Q.won === w : Q.turn === w, h = C.h * (on ? 1.08 + .03 * Math.sin(t * 6) : .86), bw = h * 2, X = C.x + (w ? 1 : -1) * C.h * 1.16; x.save(); x.globalAlpha *= on ? 1 : .7; x.beginPath(); x.roundRect(X - bw / 2, C.y - h / 2, bw, h, h / 2); x.fillStyle = TEAM[w][1]; x.fill(); x.strokeStyle = on ? '#fff' : INK; x.lineWidth = U * .006; x.stroke(); if (w && !duo) { const im = Q.phase === 'bitti' ? Q.won === 1 ? 'robot-sevinc' : 'robot-uzgun' : 'robot-dusun'; x.drawImage(sticker(im), X - bw * .5, C.y - h * .62, h * 1.15, h * 1.15); } else drawPiece(x, w, false, X - bw * .24, C.y, h * .84); x.font = `800 ${h * .66}px ${FONT}`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillStyle = '#fff'; x.fillText(String(Q.got[w]), X + bw * .24, C.y + h * .04); x.restore(); }
-    write(this.checkersWord(), P.text); x.restore();
+    boardText(x, this.checkersWord(), P.text, Q.no < 1 ? '#ffd0d6' : '#fff'); x.restore();
   },
 });

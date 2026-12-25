@@ -23,6 +23,7 @@ import { drawHub, drawModule } from '../engine/station.js';
 import { drawGate, drawThing } from '../engine/ages.js';
 import { drawEye, drawWorld, sceneFor } from '../engine/eyes.js';
 import { drawBoard, drawPiece } from '../engine/checkers.js';
+import { drawMan } from '../engine/chess.js';
 const eyeScenes = {};
 
 export const scenes = {
@@ -52,6 +53,7 @@ export const scenes = {
   sling:  ['#ffa45c','#a8321a','topbot1 yildiz robot-sevinc'],
   brick:  ['#7a4df0','#1c1046',''],
   sketch: ['#6a2bd0','#180833',''],
+  chess: ['#2a3f96','#0f8f98','robot-dusun'],
   checkers: ['#6b46d8','#148a9f','robot-dusun'],
   eyes: ['#8fd8ff','#6cc24a','h-kopek h-yilan h-salyangoz'],
   timetrip: ['#59bdf0','#e8a94f','zaman'],
@@ -406,6 +408,11 @@ export function paint(ctx, id, time, target) {
       if(X>0){ run('#ffd9fb',4,max(12,X-11),Math.min(86,X)); line('#ff2fe650',4,X,0,X,100); line('#ff4fe9',1.3,X,0,X,100); if(X>12&&X<86){ oval('#ff18e060',X,at(X),10); oval('#ff18e0',X,at(X),6.5); oval('#fff',X,at(X),2.2); note(X+5,at(X)-13-3*beat,'#ffeb59'); } }
       else { oval('#c8ff3c',end,at(end),3.4); oval('#fff',end,at(end),1.4); }
       break;
+    }
+    case 'chess': {
+      // At L biçiminde sıçrar, sonra piyonu alır.
+      const t=time%4.8, S=22, bx=6, by=7, at=(r,c)=>[bx+(c+.5)*S,by+(r+.5)*S], hop=[[3,0],[1,1],[0,3]], u=Math.max(0,Math.min(1.999,(t-.8)/.9)), k=t<.8?0:Math.floor(u), f=t<.8?0:u-k, a=at(...hop[k]), b=at(...hop[k+1]), e=f*f*(3-2*f); drawBoard(x,bx,by,S,4,1,['#5b8fc9','#eaf3ff','#2d4f86']);
+      drawMan(x,1,6,...at(0,1),S); drawMan(x,1,1,...at(1,2),S); if(u<1.8) drawMan(x,1,5,...at(0,3),S); drawMan(x,0,1,...at(2,3),S); if(f>0&&u<1.95) { x.fillStyle='#ffe14d88'; x.fillRect(b[0]-S/2,b[1]-S/2,S,S); } drawMan(x,0,2,a[0]+(b[0]-a[0])*e,a[1]+(b[1]-a[1])*e-Math.sin(f*Math.PI)*10,S*(1+Math.sin(f*Math.PI)*.25),f?1:0); break;
     }
     case 'checkers': {
       // Mavi taş iki kırmızının üstünden atlar ve dama olur.

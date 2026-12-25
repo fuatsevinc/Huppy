@@ -27,6 +27,7 @@ import { ROUNDS as CREW_ROUNDS, RULES as CREW_RULES } from '../src/engine/statio
 import { ERAS, FIRST as AGE_FIRST, ROUNDS as AGE_ROUNDS, RULES as AGE_RULES, strangers } from '../src/engine/ages.js';
 import { BEASTS, planFor as eyePlan, ROUNDS as EYE_ROUNDS, sceneFor as eyeScene, SEE } from '../src/engine/eyes.js';
 import { legal as damaLegal, play as damaPlay, robotTurn as damaRobot, RULES as DAMA_RULES, setup as damaSetup, turns as damaTurns } from '../src/engine/checkers.js';
+import { keyOf as chessKey, legal as chessLegal, make as chessMake, robotMove as chessRobot, start as chessStart, verdict as chessEnd } from '../src/engine/chess-rules.js';
 import { newRow, pool as ridePool, ROUNDS as RIDE_ROUNDS, RULES as RIDE_RULES, WORDS as RIDE_WORDS } from '../src/engine/syllables.js';
 import { ORGANS, ROUNDS as ORGAN_ROUNDS, RULES as ORGAN_RULES } from '../src/engine/organs.js';
 import { COUNT as MATTER_COUNT, degrees, ROUNDS as MATTER_ROUNDS, RULES as MATTER_RULES, stateAt, THINGS as MATTER_THINGS } from '../src/engine/matter.js';
@@ -2977,4 +2978,42 @@ test('dama: kamerada taş çimdikle taşınır, açık el geçerken taş almaz',
 test('dama: tahta, taşlar ve yazı her ekrana sığar, on dilin yazıları tamdır', async () => {
   for (const [W, H] of [[1280, 720], [1280, 640], [1280, 590], [960, 720], [640, 1280], [720, 1280], [640, 960], [720, 960]]) for (const mode of Object.keys(DAMA_RULES)) { const { g } = draughts(mode, W, H), P = g.checkersPlace(), m = `${W}x${H} ${mode}`, U = g.U, e = P.s * .25; assert.ok(P.x - e > 0 && P.y - e > 0 && P.x + P.w + e < W && P.y + P.w + e < (W > H ? H : H - U * .22), `${m} tahta`); assert.ok(P.s > U * .07, `${m} kare ${P.s / U}`); if (W > H) assert.ok(P.x - e > W * .11 && P.x + P.w + e < Math.min(W * .64, P.text.x - P.text.w / 2) && P.chips.y - P.chips.h > H * .3, `${m} yan`); else assert.ok(P.y - e > P.text.y + P.text.z * .6, `${m} yazı`); assert.equal(g.turned(H, W).checkers_, g.checkers_); }
   const find = o => o?.checkersWords ? o : o && typeof o === 'object' ? Object.values(o).map(find).find(Boolean) : null; for (const l of ['tr', 'de', 'en', 'fr', 'es', 'it', 'nl', 'pt', 'vi', 'ja']) assert.equal(new Set(find({ ...(await import(`../src/i18n/diller/${l}.js`)) }).checkersWords).size, 12, l);
+});
+// --- Satranç ---
+const fen = f => { const [b, t, c, e] = f.split(' '), B = []; for (const ch of b.replaceAll('/', '')) if (+ch) B.push(...Array(+ch).fill(0)); else { const k = 'pnbrqk'.indexOf(ch.toLowerCase()) + 1; B.push(ch < 'a' ? k : -k); } return { B, turn: t === 'w' ? 1 : -1, c: ['K', 'Q', 'k', 'q'].reduce((s, x, i) => s + (c.includes(x) ? 1 << i : 0), 0), ep: e === '-' ? -1 : (8 - e[1]) * 8 + 'abcdefgh'.indexOf(e[0]), half: 0 }; };
+const perft = (S, d) => { const L = chessLegal(S); return d < 2 ? L.length : L.reduce((n, m) => n + perft(chessMake(S, m), d - 1), 0); };
+const chessGame = (mode, W = 1280, H = 720, f) => { const g = new Game('chess', W, H, null, { touch: true, mode }), t = new Touch(), step = (n = 1) => { for (let i = 0; i < n && !g.over; i++) g.update(1 / 60, t.hands(g, 1 / 60)); }, sq = v => typeof v === 'string' ? (8 - v[1]) * 8 + 'abcdefgh'.indexOf(v[0]) : v, tap = v => { const p = g.chessAt(sq(v)); t.press(1, p.x, p.y); step(2); t.release(1); step(4); }, drag = (a, b) => { const p = g.chessAt(sq(a)), q = g.chessAt(sq(b)); t.press(1, p.x, p.y); step(2); for (let i = 1; i <= 8; i++) { t.move(1, p.x + (q.x - p.x) * i / 8, p.y + (q.y - p.y) * i / 8); step(); } t.release(1); step(4); }; g.wait = 0; step(40); if (f) { g.chess_ = null; g.chessSet(fen(f)); g.chess_.men = g.chess_.S.B.flatMap((v, at) => v ? [{ at, v }] : []); step(40); } return { g, step, tap, drag }; };
+
+test('satranç: hamle sayıları bilinen satranç sayılarıyla aynıdır (rok, geçerken alma, vezir çıkma, şah koruma)', () => {
+  assert.equal(perft(chessStart(), 3), 8902); assert.equal(perft(fen('r3k2r/p1ppqpb1/bn2pnp1/3PN3/1p2P3/2N2Q1p/PPPBBPPP/R3K2R w KQkq -'), 2), 2039); assert.equal(perft(fen('8/2p5/3p4/KP5r/1R3p1k/8/4P1P1/8 w - -'), 3), 2812);
+});
+
+test('satranç: mat, pat, tekrar, az taş ve elli hamle tanınır', () => {
+  const end = f => chessEnd(fen(f)); assert.equal(end('rnb1kbnr/pppp1ppp/8/4p3/6Pq/5P2/PPPPP2P/RNBQKBNR w KQkq -'), 'mat'); assert.equal(end('7k/5Q2/6K1/8/8/8/8/8 b - -'), 'pat'); assert.equal(end('7k/8/6K1/8/8/8/8/6N1 b - -'), 'az'); assert.equal(end('7k/8/6K1/8/8/8/8/6R1 b - -'), null); assert.equal(chessEnd({ ...fen('7k/8/6K1/8/8/8/8/6R1 b - -'), half: 100 }), 'elli'); const S = chessStart(); assert.equal(chessEnd(S, new Map([[chessKey(S), 3]])), 'tekrar');
+});
+
+test('satranç: robot tek hamlelik matı görür, vezirini boşa vermez; beş seviye de kurallı oynar', () => {
+  for (const l of [2, 3, 4]) for (let i = 0; i < 4; i++) { const S = fen('6k1/5ppp/8/8/8/8/5PPP/3R2K1 w - -'); if (l > 2) assert.equal(chessEnd(chessMake(S, chessRobot(S, l))), 'mat'); } for (let i = 0; i < 4; i++) { const S = fen('4k3/8/2p5/3q4/4P3/8/8/4K3 b - -'), m = chessRobot(S, 3); assert.equal(S.B[m.from], -5); }
+  for (const l of [0, 1, 2, 3]) { let S = chessStart(); const seen = new Map(); for (let k = 0; k < 30 && !chessEnd(S, seen); k++) { const m = chessRobot(S, l, seen), ok = chessLegal(S).some(v => v.from === m.from && v.to === m.to); assert.ok(ok, `seviye ${l + 1}`); S = chessMake(S, m); } }
+});
+
+test('satranç: sürükleyerek ve dokunarak oynanır, olmayan hamle geri döner, sonra robot oynar', () => {
+  const { g, step, tap, drag } = chessGame('s2'); drag('e2', 'e5'); assert.equal(g.chess_.S.turn, 1); assert.ok(g.chess_.no < 1); step(30); drag('e2', 'e4'); assert.equal(g.chess_.S.B[36], 1); assert.equal(g.chess_.S.turn, -1); assert.equal(g.chessSpots().length, 0); for (let i = 0; i < 400 && g.chess_.S.turn < 0; i++) step(); step(60); assert.equal(g.chess_.S.turn, 1);
+  tap('g1'); assert.equal(g.chosen?.at, 62); assert.equal(g.chessWord(), ORGAN_T.chessHow[1]); const to = g.chessSpots().map(p => p.i); assert.ok(to.length >= 2); tap(to[0]); assert.equal(g.chess_.S.B[to[0]], 2); for (const m of g.chess_.men) assert.equal(g.chess_.S.B[m.at], m.v); assert.equal(g.chess_.men.length, g.chess_.S.B.filter(Boolean).length);
+});
+
+test('satranç: şah, mat, rok, geçerken alma ve vezir çıkma oyunda işler', () => {
+  let s = chessGame('s5', 1280, 720, '6k1/5ppp/8/8/8/8/5PPP/3R2K1 w - -'); s.drag('d1', 'd8'); assert.equal(s.g.chess_.end, 'mat'); assert.equal(s.g.chessWord(), ORGAN_T.chessWords[3]); assert.equal(s.g.score, 10); s.step(300); assert.ok(s.g.over);
+  s = chessGame('iki', 1280, 720, '4k3/3p4/8/4P3/8/8/8/R3K2R w KQ -'); s.drag('e1', 'g1'); assert.equal(s.g.chess_.S.B[61], 4); assert.ok(s.g.chess_.men.some(m => m.at === 61 && m.v === 4)); s.step(30); s.drag('d7', 'd5'); s.step(30); s.drag('e5', 'd6'); assert.equal(s.g.chess_.S.B[27], 0); assert.equal(s.g.chess_.got[0], 1); assert.ok(!s.g.chess_.men.some(m => m.at === 27));
+  s = chessGame('iki', 1280, 720, '7k/P7/8/8/8/8/8/K7 w - -'); s.drag('a7', 'a8'); assert.equal(s.g.chess_.S.B[0], 5); assert.equal(s.g.chessWord(), ORGAN_T.chessWords[11]); assert.ok(s.g.chess_.check); s.step(130); assert.equal(s.g.chessWord(), ORGAN_T.chessWords[2]);
+  s = chessGame('iki', 1280, 720, '7k/8/6K1/8/8/8/5Q2/8 w - -'); s.drag('f2', 'f7'); assert.equal(s.g.chess_.end, 'pat'); assert.equal(s.g.chessWord(), ORGAN_T.chessWords[6]);
+});
+
+test('satranç: kamerada taş çimdikle taşınır, kaybolan el taş almaz', () => {
+  const g = new Game('chess', 1280, 720, null, { mode: 's1' }), h = { id: 1, hs: 90, l: [], c: { x: 0, y: 0 } }, go = (n, p, shut) => { for (let i = 0; i < n; i++) { h.l = Array.from({ length: 21 }, (_, k) => ({ x: p.x + (k === 4 ? shut ? 5 : -70 : k === 0 ? -20 : 0), y: p.y + (k === 0 ? 170 : 0) })); h.c = { x: p.x, y: p.y + 90 }; h.p = h.l; h.pc = h.c; g.update(1 / 60, [h]); } }, off = { x: 1150, y: 300 }, a = () => g.chessAt(52), b = () => g.chessAt(36); go(1, off); g.wait = 0; go(60, off); h.lost = true; go(8, a(), true); assert.equal(g.grips.size, 0); h.lost = false; go(20, off); go(5, a()); go(8, a(), true); assert.equal(g.grips.size, 1); go(12, b(), true); go(15, b()); assert.equal(g.chess_.S.B[36], 1); assert.equal(g.chess_.S.turn, -1);
+});
+
+test('satranç: tahta her ekrana sığar, on dilin yazıları tamdır', async () => {
+  for (const [W, H] of [[1280, 720], [1280, 640], [1280, 590], [960, 720], [640, 1280], [720, 1280], [640, 960], [720, 960]]) { const { g } = chessGame('s1', W, H), P = g.chessPlace(), e = P.s * .25; assert.ok(P.x - e > 0 && P.y - e > 0 && P.x + P.w + e < W && P.y + P.w + e < (W > H ? H : H - g.U * .22) && P.s >= g.U * .07, `${W}x${H}`); assert.equal(g.turned(H, W).chess_, g.chess_); }
+  const find = o => o?.chessWords ? o : o && typeof o === 'object' ? Object.values(o).map(find).find(Boolean) : null; for (const l of ['tr', 'de', 'en', 'fr', 'es', 'it', 'nl', 'pt', 'vi', 'ja']) { const t = find({ ...(await import(`../src/i18n/diller/${l}.js`)) }); assert.equal(new Set(t.chessWords).size, 12, l); assert.equal(new Set(t.chessHow).size, 6, l); }
 });
