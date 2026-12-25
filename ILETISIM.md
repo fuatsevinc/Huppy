@@ -2972,3 +2972,10 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - Dosyalar: yeni `src/engine/balloons.js` (balon kuralları `games.js` içinden buraya taşınır), dil dosyalarındaki balon yazıları, testler. Başka oyun değişmez.
 - **Rapor:** Balon patlat elden geçiriliyor.
+
+### 2026-12-25 | Claude (saatlik oyun konuşması) | HUP-231 | Bitti, yayın için GitHub testi bekleniyor | Elden geçirme 2: Balon patlat | PR 160
+
+- **Dal ve deneme:** `claude/balon-elden-gecir`, https://claude-balon-elden-gecir.huppio.pages.dev/tr/oyun/balon-patlat/
+- **Değişen:** üç sürüm (Klasik, Sakin, Renk avı), yıldızlı ve dev balon, düğmelerin altına girmeyen balonlar. Kurallar `games.js` içinden `balloons.js` dosyasına taşındı. Kapak ve balon resimleri değişmedi.
+- **Testler:** 798 kural testi, derleme, tarayıcı ve video testleri geçti. Gerçek telefonda ve çocukla denenmedi.
+- **Rapor:** Balon patlat'a küçükler için sakin sürüm, renk avı, yıldızlı balon ve dev balon geldi.
