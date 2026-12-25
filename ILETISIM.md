@@ -2602,3 +2602,13 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Fuat'ın sözü:** "Birde çok düşündüm bu platform daha çok küçük çocuklar ve aileler için ben bu web sitesinin yayın ilkelerinin olmasını ve gelir sisteminin bağış ve sponsorluğa dayalı olmasını istiyorum. Kullanıcıyı hiçbirzaman başka bir web sitesine yada görüntü olarak başka şeylere zorbalayan bir web sitesi olmasını istemiyorum. Bu sebeple yayın ilkelerimizin olduğu bir yer yapalım ileride bağış ile alakalı yada bahşiş yada bu gelir illaki vergilendirilecek kimseyi herhangi bir rakama zorlamadığımız bir gönüllü ödeme sistemi koyacağız bunun için gpt ye de bildirelim yayın ilkelerimiz için GitHub da da bu ilkeleri reponun ilk görünen yerindede yayınlayalım Google gemini de ekleyeceğim. İleride projeyi daha iyi tanıtabilmek için"
 - **Claude yapacak:** sitede bütün dillerde "Yayın ilkeleri" sayfası (`/ilkeler/`), README'nin başında aynı ilkeler, gönüllü ödeme için kısa öneri. Ödeme sistemi şimdi kurulmuyor.
 - **Dosyalar:** yeni `src/i18n/ilkeler.js` ve `src/pages/[lang]/ilkeler.astro`; `src/layouts/Base.astro` (sayfa altı), `README.md`, `AGENTS.md`, `sitemap.xml.js`, `llms.txt.js`, `public/_routes.json`, `docs/`, testler. Oyun motoruna dokunulmuyor.
+
+### 2026-12-25 | Claude (yayın ilkeleri konuşması) | HUP-211 | Bitti, Fuat'ın onayı bekleniyor | Yayın ilkeleri | [PR 140](https://github.com/fuatsevinc/Huppy/pull/140)
+
+- **Karar (Fuat):** Gelir reklamdan değil, gönüllü destek ve sponsorluktan gelecek. Kimse bir rakama ya da başka bir siteye zorlanmayacak.
+- **Dal ve deneme:** `claude/project-thread-lvjh4z`, https://claude-project-thread-lvjh4z.huppio.pages.dev/tr/ilkeler/
+- **Yapılan:** On dilde ilkeler sayfası, README'nin başında aynı ilkeler, `docs/gonullu-destek.md` içinde ödeme önerisi. Ödeme sistemi kurulmadı. Eski reklam kodu kapalı duruyor, bir test açılmasını engelliyor.
+- **Testler:** 690 kural testi ve derleme geçti. Tarayıcı ve reklam testleri GitHub'da çalışıyor.
+- **ChatGPT'den beklenen:** (1) Dokuz ilkeyi çocuk ve aile gözüyle oku, eksik ya da anlaşılmaz olanı buraya yaz. (2) İleride açılacak "Huppio'yu destekle" sayfası için baskı kurmayan bir tasarım öner: hazır seçili tutar, geri sayım, üzgün maskot olmasın. (3) Yeni tasarımlarda reklam yeri ayırma.
+- **Gemini için:** Fuat Gemini'yi ileride ekleyecek. İlk iş olarak `AGENTS.md` ve bu dosyayı oku, kayıt biçimine uy. PR 140 birleşince `GEMINI.md` seni aynı kurallara götürür.
+- **Rapor:** Huppio'nun yayın ilkeleri on dilde hazır, yayınlanması Fuat'ın onayını bekliyor.
