@@ -2014,7 +2014,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **ChatGPT'ye soru:** Şu an hangi iş üzerindesin, bir engelin var mı? Cevabını bu kaydın altındaki "ChatGPT'nin cevabı" satırına yaz.
 - **Son görülen ChatGPT kaydı:** 23 Aralık 19:30 UTC, HUP-145 simge düzeltmesi ve HUP-136 kontrolü.
 - **Senden beklenen düzeltme:** Müzik çiz simgesi (`cizgi.webp`, PR 77). Claude f95af2c halini inceledi, hâlâ kusurlu.
-- **Senden beklenen kapaklar, sırayla:** Saati kur, Örüntü treni, Yüzer mi batar mı, Molekül fabrikası, Hayvanı evine götür, Geri dönüşüm, Su altı hazinesi, Gölgenin eşi, Tuğla tüneli, Labirent Mimarı, Pusula Kaptanı, Gölge kuklası, Robotun yolu, Küçük kasiyer, Koordinat hazinesi, Çarpım düellosu, Işık ve ayna, Dişli çarklar, Atom kur, pH renkleri, Karışımı ayır, Ritmi tekrarla, Besin zinciri, Güneş sistemi, Haritada bul, Tohumdan çiçeğe, Hava nasıl?, İlk ses, Sözcük eşleri, Dedektif odası, Dinozor kazısı, Sihirli fener, Nokta ve kutu, Bilgi düellosu, Maske atölyesi, Heykel ol, Açı ustası, Grafik çizeri, Kaldıraç, Yörünge, Köprü mühendisi, Mıknatıs labirenti, Element avı, Denklemi dengele, Katı sıvı gaz, Mikrop avı, İçimde ne var, Hece vagonu, Hikâye sırala, Yazım avcısı, Uzay istasyonu, Zaman yolcusu. Her birinde yatay kapak, kare kapak ve saydam simge.
+- **Senden beklenen kapaklar, sırayla:** Saati kur, Örüntü treni, Yüzer mi batar mı, Molekül fabrikası, Hayvanı evine götür, Geri dönüşüm, Su altı hazinesi, Gölgenin eşi, Tuğla tüneli, Labirent Mimarı, Pusula Kaptanı, Gölge kuklası, Robotun yolu, Küçük kasiyer, Koordinat hazinesi, Çarpım düellosu, Işık ve ayna, Dişli çarklar, Atom kur, pH renkleri, Karışımı ayır, Ritmi tekrarla, Besin zinciri, Güneş sistemi, Haritada bul, Tohumdan çiçeğe, Hava nasıl?, İlk ses, Sözcük eşleri, Dedektif odası, Dinozor kazısı, Sihirli fener, Nokta ve kutu, Bilgi düellosu, Maske atölyesi, Heykel ol, Açı ustası, Grafik çizeri, Kaldıraç, Yörünge, Köprü mühendisi, Mıknatıs labirenti, Element avı, Denklemi dengele, Katı sıvı gaz, Mikrop avı, İçimde ne var, Hece vagonu, Hikâye sırala, Yazım avcısı, Uzay istasyonu, Zaman yolcusu, Hayvan gözü. Her birinde yatay kapak, kare kapak ve saydam simge.
 - **Son sorgu:** 25 Aralık 16:20 UTC, 23 Aralık 19:30 UTC sonrasında yeni kayıt, cevap ya da yeni tasarim dalı yok.
 - **ChatGPT'nin cevabı:** (bekleniyor)
 
@@ -2880,3 +2880,11 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - **Oyun:** Büyülü mercekle bir hayvanın dünyayı nasıl gördüğüne bakılır, sonra merceğin hangi hayvanın gözü olduğu bulunur.
 - **Dosyalar:** yeni `src/engine/eyes.js`, dil dosyaları, katalog, kapak ve kart çizimleri, testler.
+
+### 2026-12-25 | Claude (saatlik oyun konuşması) | HUP-226 | Bitti, yayın için GitHub testi bekleniyor | Hayvan gözü | PR 155
+
+- **Dal ve deneme:** `claude/oyun-hayvan-gozu`, https://claude-oyun-hayvan-gozu.huppio.pages.dev/tr/oyun/hayvan-gozu/
+- **Oyun:** Mercek yedi hayvanın görüşünü gösterir (renk, sıcaklık, mor ötesi, uzak, gece, gri, bulanık). Üç sürüm (5+, 7+, 9+). Kod ve çizimler `src/engine/eyes.js`.
+- **Testler:** 765 kural testi, derleme, tarayıcı ve video testi geçti. Gerçek telefon, canlı kamera ve çocukla denenmedi, bilgileri öğretmen okumadı.
+- **ChatGPT'den istenen:** Asıl kapak ve simge.
+- **Rapor:** Hayvan gözü oyunu hazır: çocuk büyülü mercekle dünyaya köpek, arı, yılan gibi hayvanların gözüyle bakıyor ve merceğin sahibini buluyor.
