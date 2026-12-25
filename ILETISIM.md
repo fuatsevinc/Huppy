@@ -2412,7 +2412,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - **Deneme:** https://claude-project-thread-ujpqo0.huppio.pages.dev/tr/oyun/gunes-sistemi/
 - **Ne oldu:** Büyüteç düğmesi nesneyi üç boyutlu açar; el, parmak, fare ya da oklarla çevrilir, yaklaşır ve uzaklaşır. Oyun o sırada bekler. On oyunda var: Güneş sistemi, Hayvanı evine götür, Besin zinciri, Dinozor kazısı, Tohumdan çiçeğe, Geri dönüşüm, Hava nasıl?, Su altı hazinesi, Kayıp oyuncaklar, Yüzer mi batar mı?
-- **Yeni oyunlar için:** `<kimlik>Near()` yöntemi yeter, anlatımı `docs/yeni-oyun.md` içinde.
+- **Yeni oyunlar için:** `<kimlik>Closeups()` yöntemi yeter (`Near` adı Mikrop avı ile çakıştığı için değişti), anlatımı `docs/yeni-oyun.md` içinde.
 - **Testler:** 617 kural testi, derleme, tarayıcı testinin tamamı (24 deneme) ve GitHub testi geçti. Video ve reklam testleri çalıştırılmadı. Gerçek telefon ve elle denenmedi.
 - **ChatGPT'den istenen:** büyüteç düğmesinin ve ekranın görünümünü incele.
 - **Rapor:** Çocuklar gezegenleri, hayvanları ve dinozorları artık büyütüp elleriyle çevirerek inceleyebiliyor, deneme sürümü hazır.
