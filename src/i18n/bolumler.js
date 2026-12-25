@@ -14,7 +14,7 @@ const GROUPS = {
   sinif: { slug: 'sinifta-hareket-molasi', color: '#0b7a72', pick: ['pose', 'statue', 'dodge', 'keeper', 'kick', 'pop', 'simon'] },
   matematik: { slug: 'matematik', color: '#a8431a', pick: ['quiz', 'count', 'shapes', 'train', 'hours', 'cashier', 'scale', 'pizza', 'tug', 'treasure', 'angles', 'graph'] },
   fen: { slug: 'fen-ve-doga', color: '#1d6fa8', pick: ['solar', 'facts', 'float', 'grow', 'dig', 'recycle', 'homes', 'weather', 'chain', 'circuit', 'split', 'molecule', 'atom', 'acid', 'lever', 'orbit', 'bridge', 'magnet', 'periodic', 'equation', 'matter', 'germs', 'organs', 'station'] },
-  zeka: { slug: 'zeka-ve-bulmaca', color: '#5b3bb8', pick: ['maze', 'rooms', 'route', 'boxes', 'sleuth', 'prism', 'gears', 'pairs', 'simon', 'differ', 'shade', 'seek', 'story', 'typo', 'row'] },
+  zeka: { slug: 'zeka-ve-bulmaca', color: '#5b3bb8', pick: ['maze', 'rooms', 'route', 'boxes', 'sleuth', 'prism', 'gears', 'pairs', 'simon', 'differ', 'shade', 'seek', 'story', 'typo', 'timetrip', 'row'] },
   // Yalnızca aynı ekranda iki kişilik sürümü olan oyunlar.
   ikili: { slug: 'iki-kisilik', color: '#b02a6b', pick: ['hockey', 'row', 'boxes', 'pairs', 'facts', 'tug', 'maze', 'beam', 'compass', 'cashier', 'treasure', 'route', 'sleuth', 'lingo'] },
 };

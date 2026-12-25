@@ -176,6 +176,8 @@ export const PROPS = {
   hazine: [() => at(G(at(G(SEA_ART['s-sandık']()), -4, 14, 0, 0, 0, 0, .92), at(G(ANIMALS.balık()), 40, 52, 60, 0, 0, -.12, .42)), 0, 0)],
   // Ördek ve arkasındaki gölgesi.
   gölge: [() => G(at(G(PROPS.ördek[0]()), -16, 16, 40, 0, 0, 0, .8), at(dark(G(PROPS.ördek[0]())), 14, -14, -60, 0, 0, 0, .84))],
+  // Zaman yolcusu: kum saati.
+  zaman: [() => { const wood = mat('#8a4dff', { roughness: .35 }), gold = mat('#ffcb2e'), glass = mat('#c9f3ff', { roughness: .1, transparent: true, opacity: .55 }), sand = mat('#ff9d3d'), bulb = Y => { const o = ball(25, glass); o.scale.set(1, .95, 1); return at(o, 0, Y, 0); }; return G(at(box(72, 11, 60, 5, wood), 0, -48, 0), at(box(72, 11, 60, 5, wood), 0, 48, 0), ...[-1, 1].map(m => bar(V(m * 30, -42, 0), V(m * 30, 42, 0), 3.5, gold)), at(ball(17, sand), 0, 27, 0), at(ball(11, sand), 0, -17, 0), bar(V(0, -12, 0), V(0, 20, 0), 2, sand), bulb(-21), bulb(21), at(ball(5, gold), 0, 0, 0)); }],
   // Uzay istasyonu: gövde, dört güneş paneli ve kubbe.
   istasyon: [() => { const white = mat('#ffffff', { roughness: .35 }), grey = mat('#8f98bd'), blue = mat('#2f6fe0', { roughness: .3 }), line = mat('#bfe0ff'), gold = mat('#ffcb2e'), glass = mat('#6fd3f7', { roughness: .15 }), panel = (X, Y) => G(at(box(26, 40, 4, 2, blue), X, Y, 0), ...[-10, 0, 10].map(d => at(box(26, 1.6, 7, .5, line), X, Y + d, 0)), at(box(1.6, 40, 7, .5, line), X, Y, 0)); return G(bar(V(-46, 0, 0), V(46, 0, 0), 4, grey), panel(-39, -26), panel(39, -26), panel(-39, 26), panel(39, 26), bar(V(0, -26, 0), V(0, 26, 0), 17, white), at(ball(11, glass), 0, -4, 13), at(ball(9, gold), 0, -46, 0), at(box(38, 6, 38, 2, grey), 0, 22, 0)); }],
   // Yazım avcısı: iri gözlü, benekli böcek.

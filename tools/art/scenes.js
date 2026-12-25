@@ -1,4 +1,5 @@
 // Oyun kapakları. Alan 1200 x 800; kare kapakta SQUARE listesindeki bölüm kullanılır, sol alt köşe oyunun adına ayrılır.
+import { drawGate, drawThing } from '../../src/engine/ages.js';
 import { drawHub, drawModule, PORTS as STATION_PORTS } from '../../src/engine/station.js';
 import { drawBug } from '../../src/engine/typo.js';
 import { drawTale } from '../../src/engine/tales.js';
@@ -94,6 +95,9 @@ export const ART = {
     return { wall: -160, bg(x) { sky(x, '#3b1478', 600, 360, { rays: false, dots: 16 }); x.fillStyle = '#ffffff20'; for (let i = 1; i < 6; i++) x.fillRect(0, i * 133, W, 3); for (let i = 1; i < 8; i++) x.fillRect(i * 150, 0, 3, H); x.save(); x.filter = 'blur(20px)'; x.strokeStyle = '#9dff1290'; x.lineWidth = 70; x.lineCap = x.lineJoin = 'round'; x.beginPath(); path.forEach((p, i) => i ? x.lineTo(p.x, -p.y) : x.moveTo(p.x, -p.y)); x.stroke(); x.fillStyle = '#ff18e0'; x.fillRect(X - 26, 0, 52, H); x.restore(); x.fillStyle = '#ff4fe9'; x.fillRect(X - 9, 0, 18, H); x.fillStyle = '#ffd9fb'; x.fillRect(X - 3, 0, 6, H); },
       g: G(tube(path, 27, lime), at(ball(27, lime), 150, 500), at(ball(27, lime), 800, 350), hand('pinch', 985, 625, 440, -.02, true, { sleeve: '#ffcb2e', z: 60 })),
       fg(x) { soft(x, X, Y, 150, '#ff18e0'); soft(x, X, Y, 90, '#ff18e0'); x.fillStyle = '#fff'; x.beginPath(); x.arc(X, Y, 25, 0, 7); x.fill(); for (const [u, v, r] of [[470, 440, 22], [380, 600, 16], [470, 650, 24], [520, 380, 13]]) { x.beginPath(); for (let i = 0; i < 8; i++) { const q = i % 2 ? r * .25 : r, a = i / 8 * 6.283; x.lineTo(u + Math.cos(a) * q, v + Math.sin(a) * q); } x.fill(); } x.drawImage(bots.merhaba, 40, 550, 230, 230); } }; },
+  // Zaman yolcusu: piramidin yanında televizyon, zaman kapısı ve robot.
+  timetrip: () => ({ wall: null, bg(x) {
+    const g = x.createLinearGradient(0, 0, 0, 640); g.addColorStop(0, '#59bdf0'); g.addColorStop(1, '#ffeab5'); x.fillStyle = g; x.fillRect(0, 0, 1200, 800); x.fillStyle = '#e8c477'; x.beginPath(); x.moveTo(0, 800); for (let i = 0; i <= 30; i++) x.lineTo(i * 40, 600 + Math.sin(i * .5) * 18); x.lineTo(1200, 800); x.fill(); drawThing(x, 'piramit', 800, 300, 470); drawThing(x, 'firavun', 505, 175, 190); drawThing(x, 'tv', 830, 620, 250); drawGate(x, 410, 480, 380, .4); x.drawImage(bots.sevinc, 258, 318, 304, 304); drawThing(x, 'telefon', 640, 640, 130); }, g: G() }),
   // Uzay istasyonu: yarısı kurulmuş istasyon, halattaki güneş paneli ve robot.
   station: () => ({ wall: null, bg(x) {
     space(x, 1200, 800, 1); const s = 165, X = 650, Y = 265, put = (i, id) => { const [a, b] = STATION_PORTS[i]; drawModule(x, id, X + a * s, Y + b * s, s, { up: b < 0 ? 1 : -1 }); }; put(0, 'anten'); put(1, 'kubbe'); put(2, 'sera'); put(3, 'hava'); drawHub(x, X, Y, s, { lit: 4, face: bots.merhaba }); const [a, b] = STATION_PORTS[5], px = X + a * s, py = Y + b * s; x.beginPath(); x.roundRect(px - 82, py - 76, 164, 152, 24); x.strokeStyle = '#ffe14d'; x.lineWidth = 8; x.setLineDash([20, 15]); x.stroke(); x.setLineDash([]);

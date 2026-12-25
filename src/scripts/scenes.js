@@ -20,6 +20,7 @@ import { drawCrate, drawWagon } from '../engine/syllables.js';
 import { drawTale } from '../engine/tales.js';
 import { BUGS, drawBug } from '../engine/typo.js';
 import { drawHub, drawModule } from '../engine/station.js';
+import { drawGate, drawThing } from '../engine/ages.js';
 
 export const scenes = {
   sax: ['#ad57ea','#311261','saksafon'],
@@ -48,6 +49,7 @@ export const scenes = {
   sling:  ['#ffa45c','#a8321a','topbot1 yildiz robot-sevinc'],
   brick:  ['#7a4df0','#1c1046',''],
   sketch: ['#6a2bd0','#180833',''],
+  timetrip: ['#59bdf0','#e8a94f','zaman'],
   station: ['#2b2f86','#120c3c','robot-merhaba'],
   typo: ['#35bfa4','#1f5c96','buyutec'],
   story: ['#ff9f6b','#8a3fa8','robot-dusun'],
@@ -399,6 +401,11 @@ export function paint(ctx, id, time, target) {
       if(X>0){ run('#ffd9fb',4,max(12,X-11),Math.min(86,X)); line('#ff2fe650',4,X,0,X,100); line('#ff4fe9',1.3,X,0,X,100); if(X>12&&X<86){ oval('#ff18e060',X,at(X),10); oval('#ff18e0',X,at(X),6.5); oval('#fff',X,at(X),2.2); note(X+5,at(X)-13-3*beat,'#ffeb59'); } }
       else { oval('#c8ff3c',end,at(end),3.4); oval('#fff',end,at(end),1.4); }
       break;
+    }
+    case 'timetrip': {
+      // Yanlış çağdaki eşya zaman kapısına çekilir.
+      const t=time%4.2, r=Math.floor(time/4.2)%3, own=[['piramit','firavun'],['mamut','ates'],['kale','degirmen']][r], odd=['tv','telefon','ucak'][r], k=Math.max(0,Math.min(1,(t-1.8)/1.1)), e=k*k;
+      drawThing(x,own[0],25,22,34); drawThing(x,own[1],76,20,28); drawGate(x,50,44,27,time,k); if(k<1){ x.save(); x.translate(50+(1-e)*0,20+e*24-Math.abs(Math.sin(t*5))*3*(1-k)); x.rotate(k*6); drawThing(x,odd,0,0,25*(1-e*.85)); x.restore(); } break;
     }
     case 'station': {
       // Modüller sırayla uçup istasyona takılır.
