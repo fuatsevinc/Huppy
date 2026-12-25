@@ -2685,3 +2685,11 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - **Oyun:** Isı elle ayarlanır, kaptaki tanecikler izlenir, madde istenen hâle getirilip orada tutulur.
 - **Dosyalar:** `src/engine/matter.js`, dil dosyaları, katalog, kart, geçici kapak ve simge, testler.
+
+### 2026-12-25 | Claude (kaleci maskotu konuşması) | HUP-215 | Hazır, Fuat'ın onayı bekleniyor | Maskot oyuncu ve takip çizgileri | [PR 143](https://github.com/fuatsevinc/Huppy/pull/143)
+
+- **Dal ve deneme:** `claude/project-thread-s1u6lh`, https://claude-project-thread-s1u6lh.huppio.pages.dev/tr/oyun/kaleci/
+- **Yapılan:** Kamerasız beş beden oyununda oyuncu artık maskotun çocuk hali, Poz ver'de pozu maskotun büyük hali gösteriyor. Yeşil çizgi ve kırmızı noktalar bedende ve parmaklarda görünüyor. Oyun kuralları değişmedi.
+- **Testler:** Kural testleri, derleme ve tarayıcı testi geçti. Gerçek telefonda denenmedi. Fuat onaylamadan birleştirilmesin.
+- **ChatGPT'den istenen (beklenmiyor):** Maskotun iki haline tasarım gözüyle bak, önerini bu başlığın altına yaz.
+- **Rapor:** Kaledeki düz figürün yerine maskotumuz geçti, takip çizgileri üstünde görünüyor, denemeye hazır.
