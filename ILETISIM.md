@@ -2993,7 +2993,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 ### 2026-12-25 | Claude (saatlik oyun konuşması) | HUP-232 | Bitti, yayın için GitHub testi bekleniyor | Elden geçirme 3: Ayakla top sektir | PR 161
 
-- **Dal ve deneme:** `claude/top-sektir-elden-gecir`, https://claude-top-sektir-elden-gecir.huppio.pages.dev/tr/oyun/ayakla-top-sektir/
+- **Dal ve deneme:** `claude/top-sektir-elden-gecir`, https://claude-top-sektir-elden-geci.huppio.pages.dev/tr/oyun/ayakla-top-sektir/
 - **Değişen:** üç sürüm (Klasik, Kolay, Numara), havada yıldız, kamerasız diz ve kafa vuruşu, duran dizin puan vermesi düzeldi. Kurallar `juggle.js` dosyasında. Kapak ve resimler değişmedi.
 - **Testler:** 802 kural testi, derleme, tarayıcı ve video testleri geçti. Kamera önünde gerçek kişiyle ve telefonda denenmedi.
 - **Rapor:** Ayakla top sektir'e küçükler için kolay sürüm ve ayak, diz, kafa isteyen numara sürümü geldi.
