@@ -1,4 +1,5 @@
 // Oyun kapakları. Alan 1200 x 800; kare kapakta SQUARE listesindeki bölüm kullanılır, sol alt köşe oyunun adına ayrılır.
+import { heater, jarShape, particle } from '../../src/engine/matter.js';
 import { drawMolecule } from '../../src/engine/equation.js';
 import { elementTile } from '../../src/engine/periodic.js';
 import { magnetShape, steel } from '../../src/engine/magnet.js';
@@ -85,6 +86,11 @@ export const ART = {
     return { wall: -160, bg(x) { sky(x, '#3b1478', 600, 360, { rays: false, dots: 16 }); x.fillStyle = '#ffffff20'; for (let i = 1; i < 6; i++) x.fillRect(0, i * 133, W, 3); for (let i = 1; i < 8; i++) x.fillRect(i * 150, 0, 3, H); x.save(); x.filter = 'blur(20px)'; x.strokeStyle = '#9dff1290'; x.lineWidth = 70; x.lineCap = x.lineJoin = 'round'; x.beginPath(); path.forEach((p, i) => i ? x.lineTo(p.x, -p.y) : x.moveTo(p.x, -p.y)); x.stroke(); x.fillStyle = '#ff18e0'; x.fillRect(X - 26, 0, 52, H); x.restore(); x.fillStyle = '#ff4fe9'; x.fillRect(X - 9, 0, 18, H); x.fillStyle = '#ffd9fb'; x.fillRect(X - 3, 0, 6, H); },
       g: G(tube(path, 27, lime), at(ball(27, lime), 150, 500), at(ball(27, lime), 800, 350), hand('pinch', 985, 625, 440, -.02, true, { sleeve: '#ffcb2e', z: 60 })),
       fg(x) { soft(x, X, Y, 150, '#ff18e0'); soft(x, X, Y, 90, '#ff18e0'); x.fillStyle = '#fff'; x.beginPath(); x.arc(X, Y, 25, 0, 7); x.fill(); for (const [u, v, r] of [[470, 440, 22], [380, 600, 16], [470, 650, 24], [520, 380, 13]]) { x.beginPath(); for (let i = 0; i < 8; i++) { const q = i % 2 ? r * .25 : r, a = i / 8 * 6.283; x.lineTo(u + Math.cos(a) * q, v + Math.sin(a) * q); } x.fill(); } x.drawImage(bots.merhaba, 40, 550, 230, 230); } }; },
+  // Katı, sıvı, gaz: soldan sağa ısınan üç kap, robot önlerinde uçar.
+  matter: () => ({ wall: null, bg(x) {
+    const g = x.createLinearGradient(0, 0, 0, 800); g.addColorStop(0, '#6a5cf0'); g.addColorStop(1, '#241a63'); x.fillStyle = g; x.fillRect(0, 0, 1200, 800); const s = 218, R = s * .058, fly = [[.15, .2], [.45, .1], [.8, .18], [.3, .42], [.62, .36], [.88, .5], [.14, .66], [.5, .66], [.78, .82], [.34, .9]];
+    [0, 1, 2].forEach(k => { const X = 235 + k * 256, Y = 380; heater(x, X + s / 2, Y + s * 1.05 + 62, 74, s, [0, .45, 1][k], k ? 0 : 1, .3); jarShape(x, X, Y, s, s * 1.05, '#fff', '#e9f6ff50'); for (let i = 0; i < 16; i++) { if (k === 2 && i >= fly.length) break; const p = k === 0 ? [.32 + (i % 4) * .12, .99 - (i / 4 | 0) * .12] : k === 1 ? [.08 + (i % 8) * .12 + (i > 7 ? .03 : 0), .99 - (i / 8 | 0) * .115 - (i * 7 % 3) * .012] : fly[i]; particle(x, X + p[0] * s, Y + p[1] * s, R, '#3fb0ff'); } });
+    x.drawImage(bots.sevinc, 440, 20, 330, 330); }, g: G() }),
   // Denklemi dengele: iki hidrojen ve bir oksijen molekülünden iki su çıkar, robot sevinir.
   equation: () => ({ wall: null, bg(x) {
     const g = x.createLinearGradient(0, 0, 0, 800); g.addColorStop(0, '#ff7a55'); g.addColorStop(1, '#7a1f66'); x.fillStyle = g; x.fillRect(0, 0, 1200, 800); const card = (a, b, w, h) => { x.beginPath(); x.roundRect(a, b, w, h, 34); x.fillStyle = '#fff6e6'; x.fill(); x.strokeStyle = '#1c1430'; x.lineWidth = 9; x.stroke(); };

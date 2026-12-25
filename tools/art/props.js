@@ -176,6 +176,8 @@ export const PROPS = {
   hazine: [() => at(G(at(G(SEA_ART['s-sandık']()), -4, 14, 0, 0, 0, 0, .92), at(G(ANIMALS.balık()), 40, 52, 60, 0, 0, -.12, .42)), 0, 0)],
   // Ördek ve arkasındaki gölgesi.
   gölge: [() => G(at(G(PROPS.ördek[0]()), -16, 16, 40, 0, 0, 0, .8), at(dark(G(PROPS.ördek[0]())), 14, -14, -60, 0, 0, 0, .84))],
+  // Üç hâl: altta buz gibi dizili, ortada dağınık, üstte uçan tanecikler, cam kapta.
+  hal: [() => { const c = mat('#3fb0ff', { roughness: .2, clearcoat: 1 }), p = (X, Y, r = 13) => at(ball(r, c), X, Y, 0); return G(at(box(128, 132, 60, 22, mat('#dff3ff', { transparent: true, opacity: .32, roughness: .05, clearcoat: 1 })), 0, 0, 0), at(box(110, 14, 56, 6, mat('#ff8a3d')), 0, 78, 0), ...[-39, -13, 13, 39].flatMap(X => [p(X, 50), p(X, 24)]), p(-30, -6), p(18, -10), p(38, -42, 12), p(-12, -46, 12), p(-44, -40, 12)); }],
   // Eşit kollu terazi: bir yanda su molekülü, öbür yanda atomları.
   denklem: [() => { const red = '#ff4a55', white = '#f4f6ff', gold = mat('#ffc83d', { metalness: .5, roughness: .3 }), pan = X => G(at(box(74, 9, 40, 4, gold), X, 26, 0)); return G(at(box(12, 96, 12, 5, gold), 0, 34, -8), at(box(84, 13, 40, 6, mat('#7a4dff')), 0, 84, -4), at(box(150, 10, 12, 5, gold), 0, -16, -8), at(box(5, 40, 5, 2, gold), -52, 4, -8), at(box(5, 40, 5, 2, gold), 52, 4, -8), pan(-52), pan(52), at(ball(17, mat(red)), -52, 2, 6), at(ball(11, mat(white)), -70, 12, 12), at(ball(11, mat(white)), -34, 12, 12), at(ball(17, mat(red)), 40, 5, 6), at(ball(11, mat(white)), 66, 11, 10), at(ball(11, mat(white)), 60, -9, 6), at(ball(14, mat('#ffc83d')), 0, -26, -4)); }],
   // Element kutuları: üç renkli küp, üstlerinde simgeleri.
