@@ -81,7 +81,7 @@ export const TUNES = {
 };
 // Çocuğun dinlemesi ya da ritim tutması gereken oyunlarda müzik olmaz: çalgılar, renk hafızası, tel ve boya.
 const QUIET = new Set(['simon', 'free']), MOOD = {};
-for (const [t, ids] of Object.entries({ spor: 'kick keeper dodge fight hockey pong ball brick tug', neseli: 'lever statue weather catch pop slice mole aim rps row recycle', macera: 'graph sling rooms seek beam maze sea treasure compass route prism dig', sakin: 'color foam slime trace shapes xray lamp' })) for (const id of ids.split(' ')) MOOD[id] = t;
+for (const [t, ids] of Object.entries({ spor: 'kick keeper dodge fight hockey pong ball brick tug', neseli: 'lever statue weather catch pop slice mole aim rps row recycle', macera: 'graph sling rooms seek beam maze sea treasure compass route prism dig', sakin: 'orbit color foam slime trace shapes xray lamp' })) for (const id of ids.split(' ')) MOOD[id] = t;
 export const tuneOf = def => def.music || QUIET.has(def.id) ? null : MOOD[def.id] || 'merak';
 // Seviye arttıkça müzik biraz hızlanır, süreli oyunun son on saniyesinde koşturur.
 export const paceOf = g => 1 + .025 * ((g.level || 1) - 1) + (g.def.time && g.left > 0 && g.left <= 10 ? .12 : 0);

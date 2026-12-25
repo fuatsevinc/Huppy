@@ -6,6 +6,7 @@ import { handAt } from '../engine/hand.js';
 import { croc } from '../engine/angle.js';
 import { cart } from '../engine/graph.js';
 import { seesaw } from '../engine/lever.js';
+import { satellite, space } from '../engine/orbit.js';
 
 export const scenes = {
   sax: ['#ad57ea','#311261','saksafon'],
@@ -34,6 +35,7 @@ export const scenes = {
   sling:  ['#ffa45c','#a8321a','topbot1 yildiz robot-sevinc'],
   brick:  ['#7a4df0','#1c1046',''],
   sketch: ['#6a2bd0','#180833',''],
+  orbit: ['#1a1350','#4a2a8c','g-dunya robot-sevinc yıldız'],
   lever: ['#57b9f0','#9ad97a','robot-sevinc ayı'],
   graph: ['#7a63e8','#ff9fc0','robot-sevinc'],
   angles: ['#a8e4ff','#2c8a3c','h-balik'],
@@ -394,6 +396,11 @@ export function paint(ctx, id, time, target) {
       if(X>0){ run('#ffd9fb',4,max(12,X-11),Math.min(86,X)); line('#ff2fe650',4,X,0,X,100); line('#ff4fe9',1.3,X,0,X,100); if(X>12&&X<86){ oval('#ff18e060',X,at(X),10); oval('#ff18e0',X,at(X),6.5); oval('#fff',X,at(X),2.2); note(X+5,at(X)-13-3*beat,'#ffeb59'); } }
       else { oval('#c8ff3c',end,at(end),3.4); oval('#fff',end,at(end),1.4); }
       break;
+    }
+    case 'orbit': {
+      // Uydu gezegenin çevresinde döner, geçtiği yıldızları toplar.
+      const t=time, a=t*1.5, p=b=>[50+cos(b)*33,44+sin(b)*27], turn=a%6.283; space(x,100,100,t); x.beginPath(); for(let i=0;i<=40;i++) x.lineTo(...p(i/40*6.283)); x.setLineDash([.6,3]); x.lineCap='round'; x.strokeStyle='#ffffff90'; x.lineWidth=.9; x.stroke(); x.setLineDash([]);
+      draw('g-dunya',50,44,36); for(const b of [1.6,3.2,4.8]) if(turn<b) draw('yıldız',...p(b),13); const [X,Y]=p(a); satellite(x,X,Y,27,cos(a)*.15,sprite('robot-sevinc')); break;
     }
     case 'lever': {
       // Robot tahtada dışa doğru yürür, doğru çizgide tahta dengeye gelir.

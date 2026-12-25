@@ -176,6 +176,8 @@ export const PROPS = {
   hazine: [() => at(G(at(G(SEA_ART['s-sandık']()), -4, 14, 0, 0, 0, 0, .92), at(G(ANIMALS.balık()), 40, 52, 60, 0, 0, -.12, .42)), 0, 0)],
   // Ördek ve arkasındaki gölgesi.
   gölge: [() => G(at(G(PROPS.ördek[0]()), -16, 16, 40, 0, 0, 0, .8), at(dark(G(PROPS.ördek[0]())), 14, -14, -60, 0, 0, 0, .84))],
+  // Uydu: altın gövde, iki güneş paneli ve çanak anten.
+  uydu: [() => { const gold = mat('#ffcb2e', { roughness: .3, clearcoat: 1 }), blue = mat('#2f7bff', { roughness: .25, clearcoat: 1 }), steel = mat('#dfe6f5', { roughness: .3 }); return at(G(at(box(40, 46, 36, 8, gold), 0, 0, 0), bar(V(-72, 0, 0), V(72, 0, 0), 4, steel), ...[-1, 1].flatMap(d => [0, 1].map(i => at(box(24, 40, 5, 2, blue), d * (36 + i * 27), 0, 3))), bar(V(0, -22, 0), V(0, -46, 0), 3, steel), at(ball(8, mat('#ff3d5a', { roughness: .3, clearcoat: 1 }), 24), 0, -50, 0), at(ball(9, mat('#1c1430', { roughness: .2 }), 24), 0, 2, 17)), 0, 6, 0, .2, .35, -.3); }],
   // Tahterevalli: uzakta küçük top, yakında büyük küp.
   kaldirac: [() => { const wood = mat('#e2a35a', { roughness: .55 }), p = (s, h) => [Math.cos(-.16) * s - Math.sin(-.16) * h, Math.sin(-.16) * s + Math.cos(-.16) * h]; return G(at(lathe([[0, 0], [30, 0], [0, 44]], mat('#ff7a3d', { roughness: .3, clearcoat: 1 })), 0, 58, 0), at(box(150, 12, 40, 5, wood), 0, 8, 0, 0, 0, .16), at(box(46, 46, 40, 8, mat('#1e7bff', { roughness: .3, clearcoat: 1 })), p(-38, -30)[0], 8 + p(-38, -30)[1], 0, 0, 0, .16), at(ball(15, mat('#ff3d5a', { roughness: .25, clearcoat: 1 }), 32), p(60, -22)[0], 8 + p(60, -22)[1], 0)); }],
   // Eksenler ve üstünden vagon geçen eğri.

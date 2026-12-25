@@ -18,6 +18,7 @@ import { drawFront } from '../src/engine/hand.js';
 import { apart, newCount } from '../src/engine/count.js';
 import { jellyAt, makeThrow, path, RULES as BEAM, THROWS } from '../src/engine/beam.js';
 import { flow, wrong } from '../src/engine/circuit.js';
+import { fall, MODES as ORBIT_MODES, newOrbits, ROUNDS as ORBIT_ROUNDS } from '../src/engine/orbit.js';
 import { MODES as LEVER_MODES, newLevers, ROUNDS as LEVER_ROUNDS, sides, spotsOf } from '../src/engine/lever.js';
 import { helpers, MODES as GRAPH_MODES, newGraphs, ROUNDS as GRAPH_ROUNDS } from '../src/engine/graph.js';
 import { newAngles, ROUNDS as ANGLE_ROUNDS, RULES as ANGLES, worth } from '../src/engine/angle.js';
@@ -2494,4 +2495,39 @@ test('kaldıraç: kamerada duran parmak cevap verir; gezen, kaybolan ve önceki 
 test('kaldıraç: tahta, yükler ve hesap her ekranda sığar, on dilin yazıları tamdır', async () => {
   for (const [W, H] of [[1280, 720], [1280, 640], [1280, 590], [960, 720], [640, 1280], [720, 1280], [640, 960], [720, 960]]) for (const mode of LEVER_MODES) { const s = leverer(mode, W, H), { g } = s, P = g.leverPlace(), m = `${W}x${H} ${mode}`; assert.ok(P.x - P.u * 5.45 > 0 && P.x + P.u * 5.45 < W, `${m} en`); assert.ok(P.sum.y + P.sum.z * .6 < H * .897, `${m} hesap`); const low = P.text.y + P.text.z * .6; for (const at of spotsOf(mode, g.lever_.q)) for (const way of [-1, 1]) { g.lever_.at = at; const a = g.leverLimit(P, way), f = g.lever_.q.m ? 0 : at; assert.ok(a > .07, `${m} az yatar ${a}`); assert.ok(P.y - Math.sin(a) * P.u * (5 + way * f) - P.z * 1.42 > low, `${m} yazı ${at}`); } if (W >= 1280) assert.ok(P.u >= 95, m); assert.equal(g.turned(H, W).lever_, g.lever_); }
   const find = o => o?.leverWords ? o : o && typeof o === 'object' ? Object.values(o).map(find).find(Boolean) : null; for (const l of ['tr', 'de', 'en', 'fr', 'es', 'it', 'nl', 'pt', 'vi', 'ja']) assert.equal(find({ ...(await import(`../src/i18n/diller/${l}.js`)) }).leverWords.length, 8, l);
+});
+
+// --- Yörünge ---
+const launcher = (mode, W = 1280, H = 720) => { const g = new Game('orbit', W, H, null, { touch: true, mode }), t = new Touch(), step = (n = 1) => { for (let i = 0; i < n && !g.over; i++) g.update(1 / 60, t.hands(g, 1 / 60)); }; g.wait = 0; step(30); return { g, t, step }; };
+const flyTo = (s, v) => { const Q = s.g.orbit_, a = s.g.orbitTo(Q.q.start), b = s.g.orbitTip(v); s.t.press(1, a.x, a.y); s.step(2); s.t.move(1, b.x, b.y); s.step(2); s.t.release(1); s.step(2); };
+const settle = (s, k) => { for (let i = 0; i < 2600 && !s.g.over && !k(); i++) s.step(); };
+const nudge = (v, f, a = 0) => ({ x: (v.x * Math.cos(a) - v.y * Math.sin(a)) * f, y: (v.x * Math.sin(a) + v.y * Math.cos(a)) * f });
+
+test('yörünge: her sorunun doğru hızı yörüngeye oturur, üç yıldızdan geçer ve ekranda kalır', () => {
+  for (const mode of ORBIT_MODES) for (let i = 0; i < 60; i++) { const L = newOrbits(mode); assert.equal(L.length, ORBIT_ROUNDS); for (const q of L) { const s = { ...q.start, vx: q.v0.x, vy: q.v0.y }, near = q.stars.map(() => 9); let low = 9, high = 0; for (let k = 0; k < 1500; k++) { fall(s, q.mu, .01); const r = Math.hypot(s.x, s.y); low = Math.min(low, r); high = Math.max(high, r); q.stars.forEach((p, j) => { near[j] = Math.min(near[j], Math.hypot(p.x - s.x, p.y - s.y)); }); } assert.ok(near.every(d => d < .02), `${mode} ${near}`); assert.ok(low > q.r + .2 && high < .86, `${mode} ${low} ${high}`); assert.ok(Math.hypot(q.v0.x, q.v0.y) < 2.3 && Math.hypot(q.v0.x, q.v0.y) > .6); } }
+});
+
+test('yörünge: doğru okla bütün yıldızlar toplanır, elin küçük sapması affedilir', () => {
+  for (const mode of ORBIT_MODES) for (const off of [[1, 0], [1.08, 0], [.93, 0], [1, .08], [1.04, -.06]]) { const s = launcher(mode), { g } = s; for (let k = 0; k < ORBIT_ROUNDS; k++) { const Q = g.orbit_; assert.equal(Q.k, k); s.step(30); flyTo(s, nudge(Q.q.v0, ...off)); assert.equal(Q.phase, 'fly'); settle(s, () => Q.end); assert.equal(Q.end, 'tam', `${mode} ${off} ${Q.end} ${Q.hit}`); settle(s, () => g.orbit_ !== Q); } assert.ok(g.over); assert.equal(g.score, 15); }
+});
+
+test('yörünge: yavaş uydu düşer, hızlısı kaçar, üç denemeden sonra doğrusu görünür', () => {
+  const s = launcher('cember'), { g } = s, Q = g.orbit_, v = Q.q.v0; flyTo(s, nudge(v, .48)); settle(s, () => Q.end); assert.equal(Q.end, 'düştü'); settle(s, () => Q.phase === 'plan'); assert.equal(Q.tries, 1); assert.equal(Q.old.length, 1); s.step(30);
+  flyTo(s, nudge(v, 1.6)); settle(s, () => Q.end); assert.equal(Q.end, 'kaçtı'); settle(s, () => Q.phase === 'plan'); s.step(30); flyTo(s, nudge(v, -1.6)); settle(s, () => Q.phase === 'show'); assert.equal(Q.phase, 'show'); assert.equal(g.score, Q.n); assert.ok(Q.n < 3); settle(s, () => g.orbit_.k === 1); assert.equal(g.orbit_.k, 1);
+});
+
+test('yörünge: kısa çekiş fırlatmaz, kendiliğinden başlamaz; oklar ve Enter çalışır', () => {
+  const s = launcher('elips'), { g } = s, Q = g.orbit_; s.step(400); assert.equal(Q.phase, 'plan'); flyTo(s, { x: .2, y: 0 }); assert.equal(Q.phase, 'plan'); g.fire_ = true; g.update(1 / 60, []); assert.equal(Q.phase, 'plan', 'ok seçilmeden Enter');
+  for (let i = 0; i < 400; i++) { const d = Q.v ? { x: Q.q.v0.x - Q.v.x, y: Q.q.v0.y - Q.v.y } : { x: 0, y: 1 }; g.arrow = { x: Math.abs(d.x) > .02 ? Math.sign(d.x) : 0, y: Math.abs(d.y) > .02 ? Math.sign(d.y) : 0 }; g.update(1 / 60, []); } g.arrow = null; g.fire_ = true; g.update(1 / 60, []); assert.equal(Q.phase, 'fly'); settle(s, () => Q.end); assert.equal(Q.end, 'tam');
+});
+
+test('yörünge: kamerada uydu tutulmadan ok çıkmaz, duran parmak fırlatır, kaybolan el fırlatmaz', () => {
+  for (const mode of ORBIT_MODES) { const g = new Game('orbit', 1280, 720, null, { mode }), h = { hs: 90, l: [] }, at = p => { h.l = Array.from({ length: 21 }, () => ({ x: p.x, y: p.y })); }, go = (n, f) => { for (let i = 0; i < n; i++) { if (f) at(f(i)); g.update(1 / 60, [h]); } }, shake = p => ({ x: p.x + Math.random() * 12 - 6, y: p.y + Math.random() * 12 - 6 }); at({ x: 30, y: 30 }); g.wait = 0; go(240); const Q = g.orbit_, tip = () => g.orbitTip(Q.q.v0), s0 = () => g.orbitTo(Q.q.start); assert.equal(Q.phase, 'plan'); assert.ok(!Q.v);
+    go(40, () => shake(s0())); assert.ok(Q.on, 'tutuldu'); go(200, () => shake(s0())); assert.equal(Q.phase, 'plan', 'uydunun üstünde bekleyen'); go(40, i => ({ x: s0().x + (tip().x - s0().x) * i / 39, y: s0().y + (tip().y - s0().y) * i / 39 })); h.lost = true; go(30, () => tip()); assert.equal(Q.phase, 'plan'); assert.ok(Q.on, 'kısa kayıp'); h.lost = false; go(130, () => shake(tip())); assert.equal(Q.phase, 'fly'); for (let i = 0; i < 1200 && !Q.end; i++) go(1); assert.equal(Q.end, 'tam', mode); }
+  const g = new Game('orbit', 1280, 720, null, { mode: 'cember' }), h = { hs: 90, l: Array.from({ length: 21 }, () => ({ x: 20, y: 20 })), lost: false }; g.wait = 0; for (let i = 0; i < 60; i++) g.update(1 / 60, [h]); const p = g.orbitTo(g.orbit_.q.start); h.l = Array.from({ length: 21 }, () => p); for (let i = 0; i < 60; i++) g.update(1 / 60, [h]); assert.ok(g.orbit_.on); h.lost = true; for (let i = 0; i < 90; i++) g.update(1 / 60, [h]); assert.ok(!g.orbit_.on, 'uzun kayıp bırakır');
+});
+
+test('yörünge: sahne her ekrana sığar, on dilin yazıları tamdır', async () => {
+  for (const [W, H] of [[1280, 720], [1280, 640], [1280, 590], [960, 720], [640, 1280], [720, 1280], [640, 960], [720, 960]]) { const s = launcher('elips', W, H), { g } = s, P = g.orbitPlace(), m = `${W}x${H}`; assert.ok(P.x - P.S * .97 >= 0 && P.y + P.S * .97 < H * .897, `${m} sahne`); assert.ok(P.y - P.S * .97 > P.text.y + P.text.z * .5, `${m} yazı`); assert.ok(P.S > g.U * .28, `${m} küçük ${P.S / g.U}`); assert.ok(P.left.y + P.left.dy * 2 + P.left.z / 2 < H && P.left.x + P.left.z / 2 < (W > H ? P.x - P.S : W), `${m} haklar`); assert.ok(g.orbitSpots().length >= 4); assert.equal(g.turned(H, W).orbit_, g.orbit_); }
+  const find = o => o?.orbitWords ? o : o && typeof o === 'object' ? Object.values(o).map(find).find(Boolean) : null; for (const l of ['tr', 'de', 'en', 'fr', 'es', 'it', 'nl', 'pt', 'vi', 'ja']) assert.equal(find({ ...(await import(`../src/i18n/diller/${l}.js`)) }).orbitWords.length, 8, l);
 });
