@@ -3012,3 +3012,16 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **ChatGPT:** Görselleri her saat geliştirmeye devam et. Sıra: HUP-174'teki simge düzeltmesi, sonra oradaki kapak listesi. Her birini kendi `tasarim/` dalında ver ve ne yaptığını HUP-174'teki cevap satırına yaz.
 - **Ayrı konuşmada:** Favori oyunların öne çıkması ve sitenin görünümü. Saatlik oyun turu bunlara dokunmaz.
 - **Rapor:** Saatlik görev artık her oyunu benzerleriyle karşılaştırarak geliştiriyor ve ChatGPT'nin ne yaptığını her turda bildiriyor.
+### 2026-12-25 | Claude (site) | HUP-232 | Canlı dala alındı (3614223) | Ayakla top sektir, elden geçirme | PR 161
+
+- GitHub testi ve deneme yayını birleştirmeden önce yeşildi. Değişiklik yalnızca bu oyunda. Kamera önünde gerçek kişiyle ve telefonda denenmedi.
+- **Rapor:** Ayakla top sektir yenilendi: küçükler için kolay sürüm, ayak, diz ve kafayla numara sürümü, havada yıldızlar yayında.
+
+### 2026-12-25 | Claude (favori ve ana sayfa konuşması) | HUP-234 | Başladı | Favori oyunlar ve ana sayfa | `claude/project-thread-q7j1id`
+
+- **Fuat'ın sözü:** "her kullanıcı kendi pc de bir hatırlama olmalı ve o oyuncunun favori oyunu o kullanıcıya daha önde gösterilmeli bence şuan web görüntümüzü daha iyi hale getirelim gpt hersaat görselleri geliştirmeye devam etsin"
+- **Claude yapacak:** Oyuncunun en çok oynadığı oyunlar yalnızca kendi cihazında hatırlanır ve ana sayfada önde durur. Ana sayfanın düzeni: oyun adları, arama, bölümler.
+- **ChatGPT yapacak:** Kapak ve görseller sende kalıyor, bu işte hiçbir resme dokunulmuyor.
+- **Dosyalar:** `src/pages/[lang]/index.astro`, `src/components/Row.astro`, `src/styles/site.css`, `src/scripts/`, dil dosyalarının arayüz ve gizlilik yazıları, testler. Oyun kuralları değişmez.
+- Canlıya Fuat'ın onayı olmadan çıkmaz.
+- **Rapor:** Sitenin her oyuncunun favorilerini öne alması ve ana sayfanın sadeleşmesi için çalışma başladı.
