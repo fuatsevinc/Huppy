@@ -1,4 +1,5 @@
 // Oyun kapakları. Alan 1200 x 800; kare kapakta SQUARE listesindeki bölüm kullanılır, sol alt köşe oyunun adına ayrılır.
+import { croc } from '../../src/engine/angle.js';
 import { bin } from '../../src/engine/recycle.js';
 import { paint } from '../../src/engine/homes.js';
 import { PICTURES, paintPicture } from '../../src/engine/color.js';
@@ -13,6 +14,7 @@ import { earth, flat, pin } from './atlas.js';
 import { hand, person, SKIN } from './people.js';
 import { arrowCube, money3, register, looking, crystal, cogwheel, atomic, vial, horseshoe, iron, letterCube, molecule, ballBot, slingshot, prop, alarm, balance, block, bulb, engine, wagon, magnifier, pizza, ring, submarine, place, dark, compass3, lantern3, plank, mallet, puck, crayon } from './props.js';
 // Maskotun hazır halleri: oyundaki resimlerin aynısı.
+const fishPic = new Image(); fishPic.src = '/public/sprites/h-balik.webp'; await fishPic.decode();
 const notePic = new Image(); notePic.src = '/public/sprites/nota.webp'; await notePic.decode();
 const bots = Object.fromEntries(await Promise.all(['sevinc', 'merhaba', 'tamam', 'dusun'].map(async n => { const i = new Image(); i.src = '/public/sprites/robot-' + n + '.webp'; await i.decode(); return [n, i]; })));
 const disc = (r, h, m) => new THREE.Mesh(new THREE.CylinderGeometry(r, r, h, 96), m);
@@ -76,6 +78,12 @@ export const ART = {
     return { wall: -160, bg(x) { sky(x, '#3b1478', 600, 360, { rays: false, dots: 16 }); x.fillStyle = '#ffffff20'; for (let i = 1; i < 6; i++) x.fillRect(0, i * 133, W, 3); for (let i = 1; i < 8; i++) x.fillRect(i * 150, 0, 3, H); x.save(); x.filter = 'blur(20px)'; x.strokeStyle = '#9dff1290'; x.lineWidth = 70; x.lineCap = x.lineJoin = 'round'; x.beginPath(); path.forEach((p, i) => i ? x.lineTo(p.x, -p.y) : x.moveTo(p.x, -p.y)); x.stroke(); x.fillStyle = '#ff18e0'; x.fillRect(X - 26, 0, 52, H); x.restore(); x.fillStyle = '#ff4fe9'; x.fillRect(X - 9, 0, 18, H); x.fillStyle = '#ffd9fb'; x.fillRect(X - 3, 0, 6, H); },
       g: G(tube(path, 27, lime), at(ball(27, lime), 150, 500), at(ball(27, lime), 800, 350), hand('pinch', 985, 625, 440, -.02, true, { sleeve: '#ffcb2e', z: 60 })),
       fg(x) { soft(x, X, Y, 150, '#ff18e0'); soft(x, X, Y, 90, '#ff18e0'); x.fillStyle = '#fff'; x.beginPath(); x.arc(X, Y, 25, 0, 7); x.fill(); for (const [u, v, r] of [[470, 440, 22], [380, 600, 16], [470, 650, 24], [520, 380, 13]]) { x.beginPath(); for (let i = 0; i < 8; i++) { const q = i % 2 ? r * .25 : r, a = i / 8 * 6.283; x.lineTo(u + Math.cos(a) * q, v + Math.sin(a) * q); } x.fill(); } x.drawImage(bots.merhaba, 40, 550, 230, 230); } }; },
+  // Açı ustası: iletkinin önünde ağzını 60 derece açmış timsah, balık ağzına atlıyor.
+  angles: () => ({ wall: null, bg(x) {
+    sky(x, '#4ab8ee', 600, 420, { dots: 6 }); const v = { x: 400, y: 640 }, R = 520, D = Math.PI / 180, p = (a, r) => [v.x + Math.cos(a * D) * r, v.y - Math.sin(a * D) * r]; x.lineJoin = x.lineCap = 'round';
+    x.beginPath(); x.moveTo(v.x - R, v.y); x.arc(v.x, v.y, R, Math.PI, 0); x.closePath(); x.fillStyle = '#ffffffd0'; x.fill(); x.strokeStyle = '#1c1430'; x.lineWidth = 9; x.stroke(); for (let a = 0; a <= 180; a += 10) { const b = a % 30 === 0; x.beginPath(); x.moveTo(...p(a, R)); x.lineTo(...p(a, R - (b ? 46 : 26))); x.lineWidth = b ? 10 : 6; x.stroke(); }
+    x.beginPath(); x.moveTo(v.x, v.y); x.arc(v.x, v.y, 420, 0, -60 * D, true); x.closePath(); x.fillStyle = '#e8506a'; x.fill(); x.beginPath(); x.moveTo(v.x, v.y); x.arc(v.x, v.y, 170, 0, -60 * D, true); x.closePath(); x.fillStyle = '#ffe14d'; x.fill(); x.lineWidth = 8; x.stroke();
+    croc(x, v, 540, 60); x.fillStyle = '#1f9fd6'; x.beginPath(); x.moveTo(0, 800); for (let i = 0; i <= 40; i++) x.lineTo(i * 30, 706 + Math.sin(i * 1.1) * 9); x.lineTo(1200, 800); x.fill(); x.strokeStyle = '#d5f5ff'; x.lineWidth = 9; x.stroke(); }, g: G(), fg(x) { x.save(); x.translate(800, 440); x.rotate(-.3); x.drawImage(fishPic, -120, -120, 240, 240); x.restore(); x.drawImage(bots.sevinc, 985, 50, 205, 205); } }),
   // Heykel ol: soldaki robot notalarla dans eder, sağdaki kaidesinde taş kesilmiş ve buz tutmuş.
   statue: () => ({ wall: null, bg(x) {
     sky(x, '#7a3cff', 350, 420, { dots: 8 }); x.save(); x.beginPath(); x.moveTo(650, 0); x.lineTo(1200, 0); x.lineTo(1200, 800); x.lineTo(510, 800); x.closePath(); x.clip(); const g = x.createLinearGradient(0, 0, 0, 800); g.addColorStop(0, '#5fb4ea'); g.addColorStop(1, '#e2f6ff'); x.fillStyle = g; x.fillRect(500, 0, 700, 800); x.fillStyle = '#ffffffb0'; for (let i = 0; i < 26; i++) { x.beginPath(); x.arc(600 + i * 271 % 600, i * 157 % 760, 4 + i % 5, 0, 7); x.fill(); } x.restore(); x.strokeStyle = '#fff'; x.lineWidth = 16; x.beginPath(); x.moveTo(650, -10); x.lineTo(510, 810); x.stroke();
