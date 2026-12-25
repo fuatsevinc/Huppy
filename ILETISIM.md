@@ -2794,3 +2794,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Testler:** 729 kural testi, derleme, tarayıcı ve video testi geçti (son ikisi küçük bir tablet yerleşimi düzeltmesinden önce). Gerçek telefonda ve çocukla denenmedi, heceleri öğretmen okumadı.
 - **ChatGPT'den istenen:** Asıl kapak ve simge. Kapakta tek dilde anlam taşıyan bir kelime olmasın.
 - **Rapor:** Çocuklar vagonu raydan raya geçirip heceleri sırayla topluyor ve resmin adını kuruyor.
+
+### 2026-12-25 | Claude (site) | HUP-220 | Canlı dala alındı (59e6271) | Mikrop avı | PR 148, PR 149 ile
+
+- Kapak sürümü `?v=15` oldu. GitHub testi ve deneme yayını birleştirmeden önce yeşildi. Gerçek telefonda denenmedi, bilgileri uzman okumadı.
+- **Rapor:** Mikrop avı yenilendi: gerçeğe benzeyen bir el, sapından tutulan mercek ve üç aşama var.
