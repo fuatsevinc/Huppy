@@ -232,6 +232,7 @@ export default {
       float: { kolay: 'Bildik eşyalar: 4 yaş üstü', sasirtan: 'Şaşırtan eşyalar', uclu: 'Üçü birden' },
       train: { renk: 'Renkler: 4 yaş üstü', sekil: 'Şekiller', ikisi: 'Renk ve şekil', sayi: 'Sayılar: 6 yaş üstü' },
       kick: { klasik: 'Klasik: 3 can', kolay: 'Kolay: 4 yaş üstü', numara: 'Numara yap: ayak, diz, kafa' },
+      keeper: { klasik: 'Klasik: 3 can', kolay: 'Kolay: 4 yaş üstü', penalti: 'Penaltı: 10 atış' },
       pop: { klasik: 'Klasik: 45 saniye', sakin: 'Sakin: 2 yaş üstü', renk: 'Renk avı: 3 can' },
       sling: { kolay: 'Kolay: 5 yaş üstü', cam: 'Orta: cam ve yay', usta: 'Usta: 3 can' },
       xray: { serbest: 'Serbest: ailece eğlen', gorev: 'Görevli: 90 saniye' },
@@ -278,9 +279,9 @@ export default {
     },
     keeper: {
       name: 'Kaleci', how: 'Kaleye gelen topları elinle, ayağınla, gövdenle kurtar',
-      about: 'Kaledesin ve toplar üstüne geliyor. Halkanın olduğu yere elini, ayağını ya da gövdeni uzat, topu kurtar. Üç gol yersen oyun biter.',
+      about: 'Kaledesin ve toplar üstüne geliyor. Halkanın olduğu yere elini, ayağını ya da gövdeni uzat, topu kurtar. Klasik sürümde üç canın var, şutlar gittikçe hızlanır ve kavis alır. Kolay sürümde top iri ve yavaştır, gol yiyince can gitmez. Penaltıda on atış vardır ve halka geç görünür.',
       steps: ['Kalenin ortasında dur.', 'Topun geleceği yeri gösteren halkaya bak.', 'Halka daralmadan kolunla ya da bacağınla oraya uzan.'],
-      tips: ['Halka kırmızıya dönünce top varmak üzeredir.', 'Kurtarıştan sonra ortaya dön.', 'Alçak toplara eğilmek yerine ayağını uzat.'],
+      tips: ['Halka kırmızıya dönünce top varmak üzeredir.', 'Kurtarıştan sonra ortaya dön.', 'Alçak toplara eğilmek yerine ayağını uzat.', 'Şutu çeken robotu izle, top onun olduğu yerden gelir.', 'Yıldızlı altın halka 3 puan verir. Penaltıda son atış altındır.', 'Kamerayla oynarken topu iki elinle tutarsan 1 puan fazla alırsın.', 'Klasik sürümde her yirminci kurtarış, eksik bir canını geri verir.'],
     },
     dodge: {
       name: 'Zıpla ve eğil', how: 'Alçak engelden zıpla, yüksek engelin altından eğil',

@@ -1,5 +1,5 @@
 // Tüm vücutla oynanan oyunlar. this.body: { p: 33 nokta (x, y, v), prev: önceki kare }. Ölçü birimi this.S: burundan ayak bileğine boy.
-import { GAMES, Game, SPRITES, sprite, drawBall } from './games.js';
+import { GAMES, Game, SPRITES, sprite } from './games.js';
 import { T } from '../i18n/oyun.js';
 import { KUKLA, drawKukla, drawLines } from './kukla.js';
 const TAU = Math.PI * 2, INK = '#1c1430', clamp = (v, a, b) => Math.min(b, Math.max(a, v)), rnd = (a, b) => a + Math.random() * (b - a), mid = (a, b) => ({ x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 });
@@ -9,7 +9,7 @@ export const BODY_BONES = [[11, 12], [11, 13], [13, 15], [15, 19], [12, 14], [14
 
 GAMES.unshift(
   { id: 'kick', icon: 'futbol', lives: 3, body: true, start: 'whistle', modes: [{ id: 'klasik', stars: [8, 25, 50] }, { id: 'kolay', def: { lives: 0, time: 60 }, stars: [8, 25, 50] }, { id: 'numara', how: 'juggleHow', stars: [10, 30, 60] }] },   // kuralları juggle.js içinde
-  { id: 'keeper', icon: 'eldiven', lives: 3, body: true, start: 'whistle' },
+  { id: 'keeper', icon: 'eldiven', art: ['robot-merhaba', 'robot-tamam', 'robot-sevinc'], lives: 3, body: true, start: 'whistle', modes: [{ id: 'klasik', stars: [8, 20, 40] }, { id: 'kolay', def: { lives: 0, time: 60, calm: true }, stars: [4, 8, 12] }, { id: 'penalti', def: { lives: 0, calm: true }, stars: [4, 7, 10] }] },   // kuralları keeper.js içinde
   { id: 'dodge', icon: 'engel', lives: 3, body: true },
   { id: 'fight', icon: 'boks', time: 60, body: true },
   { id: 'pose', icon: 'poz', art: [KUKLA.buyuk], lives: 3, body: true });
@@ -67,25 +67,6 @@ Object.assign(Game.prototype, {
   joint(i) { const p = this.body.p[i], q = this.body.prev?.[i] || p; return { x: p.x, y: p.y, px: q.x, py: q.y }; },
 
   ground(x) { if (!this.base) return; const { W, S } = this; x.strokeStyle = '#ffffffb0'; x.lineWidth = S * .012; x.setLineDash([S * .05, S * .05]); x.beginPath(); x.moveTo(0, this.floor); x.lineTo(W, this.floor); x.stroke(); x.setLineDash([]); },
-
-  // ---- kaleci: top uzaktan büyüyerek gelir, vardığı anda vücut yolundaysa kurtarılır
-  goal() { const { S, W } = this, c = this.cx ??= W / 2, h = Math.min(S * .95, W * .46); return { l: c - h, r: c + h, t: Math.max(S * .06, this.base.nose - S * .3), b: this.floor }; },
-  keeper(dt) {
-    const { S, body: { p } } = this, g = this.goal(), hip = mid(p[23], p[24]), time = Math.max(.95, 1.75 - this.t * .012); this.next -= dt;
-    if (this.next <= 0) { const side = Math.random() < .5 ? -1 : 1, x = clamp(hip.x + side * S * rnd(.22, .62), g.l + S * .12, g.r - S * .12); this.shots = [...this.shots || [], { x, y: rnd(g.t + S * .15, g.b - S * .1), sx: this.cx + rnd(-.3, .3) * S, sy: g.t + S * .35, t: 0, T: time, a: 0 }]; this.next = time * rnd(.75, 1.05); this.say('kick'); }
-    for (const s of this.shots || []) {
-      s.t += dt; s.a += dt * 7; if (s.t < s.T) continue; s.dead = true; const R = S * .17;
-      const hit = BODY_BONES.some(([a, b]) => seg(s, p[a], p[b]) < R) || Math.hypot(s.x - p[0].x, s.y - p[0].y) < R || Math.abs(s.x - hip.x) < S * .1 && s.y > p[11].y && s.y < hip.y;
-      if (hit) { this.gain(1, s.x, s.y); this.burst(s.x, s.y, '#ffcb2e', 24); this.say('save'); this.bits.push({ ball: true, x: s.x, y: s.y, vx: (s.x - hip.x) * 2.5, vy: -S * .7, r: S * .1, age: 0, life: .8, a: 0, spin: 6 }); }
-      else { this.pops.push({ t: T.goal, x: s.x, y: s.y, age: 0, c: '#ff5a6e' }); this.say('goal'); this.lose(); if (this.over) return; }
-    }
-    this.shots = (this.shots || []).filter(s => !s.dead);
-  },
-  keeperDraw(x) {
-    if (!this.base) return; const { S } = this, g = this.goal(); x.strokeStyle = '#ffffff40'; x.lineWidth = S * .005; x.beginPath(); for (let i = 1; i < 12; i++) { const X = g.l + (g.r - g.l) * i / 12; x.moveTo(X, g.t); x.lineTo(X, g.b); } for (let i = 1; i < 8; i++) { const Y = g.t + (g.b - g.t) * i / 8; x.moveTo(g.l, Y); x.lineTo(g.r, Y); } x.stroke();
-    for (const [c, w] of [[INK, .045], ['#fff', .028]]) { x.strokeStyle = c; x.lineWidth = S * w; x.lineJoin = 'round'; x.beginPath(); x.moveTo(g.l, g.b); x.lineTo(g.l, g.t); x.lineTo(g.r, g.t); x.lineTo(g.r, g.b); x.stroke(); }
-    for (const s of this.shots || []) { const k = s.t / s.T, e = k * k, r = S * (.025 + .085 * e), X = s.sx + (s.x - s.sx) * k, Y = s.sy + (s.y - s.sy) * k - Math.sin(k * Math.PI) * S * .12; x.strokeStyle = k > .7 ? '#ff3d5a' : '#ffcb2e'; x.lineWidth = S * .012; x.beginPath(); x.arc(s.x, s.y, S * (.11 + .16 * (1 - k)), 0, TAU); x.stroke(); x.fillStyle = `rgba(13,10,22,${(.1 + .3 * e).toFixed(2)})`; x.beginPath(); x.ellipse(X, g.b - S * .02 * (1 - k), r * 1.05, r * .24, 0, 0, TAU); x.fill(); drawBall(x, 'yıldıztop', X, Y, r, s.a, s); }
-  },
 
   // ---- zıpla, eğil, kenara kay
   dodge(dt) {
