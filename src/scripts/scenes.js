@@ -16,6 +16,7 @@ import { drawMolecule } from '../engine/equation.js';
 import { heater, jarShape, particle } from '../engine/matter.js';
 import { bigHand, drawGerm } from '../engine/germs.js';
 import { drawOrgan } from '../engine/organs.js';
+import { drawCrate, drawWagon } from '../engine/syllables.js';
 
 export const scenes = {
   sax: ['#ad57ea','#311261','saksafon'],
@@ -44,6 +45,7 @@ export const scenes = {
   sling:  ['#ffa45c','#a8321a','topbot1 yildiz robot-sevinc'],
   brick:  ['#7a4df0','#1c1046',''],
   sketch: ['#6a2bd0','#180833',''],
+  syllables: ['#7cc8ff','#3f9a45','robot-tamam'],
   organs: ['#ff9ec0','#8a2f7d','robot-sevinc'],
   germs: ['#3fc6d6','#17588f','robot-merhaba'],
   matter: ['#6a5cf0','#241a63','robot-merhaba robot-sevinc'],
@@ -391,6 +393,12 @@ export function paint(ctx, id, time, target) {
       if(X>0){ run('#ffd9fb',4,max(12,X-11),Math.min(86,X)); line('#ff2fe650',4,X,0,X,100); line('#ff4fe9',1.3,X,0,X,100); if(X>12&&X<86){ oval('#ff18e060',X,at(X),10); oval('#ff18e0',X,at(X),6.5); oval('#fff',X,at(X),2.2); note(X+5,at(X)-13-3*beat,'#ffeb59'); } }
       else { oval('#c8ff3c',end,at(end),3.4); oval('#fff',end,at(end),1.4); }
       break;
+    }
+    case 'syllables': {
+      // Vagon raydan raya geçer, sandıkları toplar.
+      const at=(o,f)=>({x:50+o*(14+20*f),y:4+60*f,s:.45+.55*f}), t=time%6, k=Math.floor(t/2), way=[-1,1,0], u=t%2/2, m=Math.min(1,u/.35), e=m*m*(3-2*m), from=way[(k+2)%3], X=from+(way[k]-from)*e;
+      for(const o of [-1,0,1]){ x.beginPath(); for(const [w,f] of [[-.42,0],[.42,0],[.42,1.2],[-.42,1.2]]){ const p=at(o+w,f); x.lineTo(p.x,p.y); } x.fillStyle='#d9b98acc'; x.fill(); x.strokeStyle='#5b6478'; x.lineWidth=1; for(const s of [-.22,.22]){ const p=at(o+s,0), q=at(o+s,1.2); x.beginPath(); x.moveTo(p.x,p.y); x.lineTo(q.x,q.y); x.stroke(); } }
+      if(u<.9){ const p=at(way[k],u/.9*.8); drawCrate(x,p.x,p.y,22*p.s,['ma','ti','lo'][k],['#ff9d3d','#b98bff','#4fb3ff'][k]); } const c=at(X,.95); drawWagon(x,c.x,c.y,22,null); draw('robot-tamam',c.x,c.y-16+Math.sin(time*9)*.5,20); drawWagon(x,c.x,c.y,22,null); break;
     }
     case 'organs': {
       // Mercek bir organdan ötekine geçer, altındaki organ büyür.
