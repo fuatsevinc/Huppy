@@ -176,6 +176,8 @@ export const PROPS = {
   hazine: [() => at(G(at(G(SEA_ART['s-sandık']()), -4, 14, 0, 0, 0, 0, .92), at(G(ANIMALS.balık()), 40, 52, 60, 0, 0, -.12, .42)), 0, 0)],
   // Ördek ve arkasındaki gölgesi.
   gölge: [() => G(at(G(PROPS.ördek[0]()), -16, 16, 40, 0, 0, 0, .8), at(dark(G(PROPS.ördek[0]())), 14, -14, -60, 0, 0, 0, .84))],
+  // İçimizdeki organlar: gülen kalp ve damarları.
+  organ: [() => { const c = mat('#f0374f', { roughness: .3, clearcoat: 1 }), ink = mat('#1c1430'), white = mat('#ffffff'), eye = X => G(at(ball(9, white), X, -8, 34), at(ball(5, ink), X, -8, 42)); const s = new THREE.Shape(); s.moveTo(0, -46); s.bezierCurveTo(-22, -26, -50, -8, -46, 16); s.bezierCurveTo(-42, 40, -10, 42, 0, 20); s.bezierCurveTo(10, 42, 42, 40, 46, 16); s.bezierCurveTo(50, -8, 22, -26, 0, -46); const m = new THREE.Mesh(new THREE.ExtrudeGeometry(s, { depth: 20, bevelEnabled: true, bevelThickness: 14, bevelSize: 8, bevelSegments: 10, curveSegments: 24 }), c); m.position.z = -10; return G(m, eye(-14), eye(14), at(ball(5, ink), 0, 10, 36)); }],
   // Merceğin içindeki yeşil mikrop.
   mikrop: [() => { const c = mat('#7be04a', { roughness: .35, clearcoat: 1 }), ink = mat('#1c1430'), white = mat('#ffffff'), eye = X => G(at(ball(12, white), X, -8, 34), at(ball(6, ink), X, -8, 44)); return G(at(G(ball(40, c), ...Array.from({ length: 10 }, (_, i) => at(ball(9, c), Math.cos(i * .628) * 43, Math.sin(i * .628) * 43, 0)), eye(-15), eye(15), at(ball(7, ink), 0, 17, 38)), -12, -12, 0)); }],
   // Üç hâl: altta buz gibi dizili, ortada dağınık, üstte uçan tanecikler, cam kapta.

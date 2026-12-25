@@ -13,6 +13,7 @@ import { elementTile } from '../engine/periodic.js';
 import { drawMolecule } from '../engine/equation.js';
 import { heater, jarShape, particle } from '../engine/matter.js';
 import { bigHand, drawGerm } from '../engine/germs.js';
+import { drawOrgan } from '../engine/organs.js';
 
 export const scenes = {
   sax: ['#ad57ea','#311261','saksafon'],
@@ -41,6 +42,7 @@ export const scenes = {
   sling:  ['#ffa45c','#a8321a','topbot1 yildiz robot-sevinc'],
   brick:  ['#7a4df0','#1c1046',''],
   sketch: ['#6a2bd0','#180833',''],
+  organs: ['#ff9ec0','#8a2f7d','robot-sevinc'],
   germs: ['#3fc6d6','#17588f','robot-merhaba'],
   matter: ['#6a5cf0','#241a63','robot-merhaba robot-sevinc'],
   equation: ['#ff7a55','#7a1f66','robot-dusun robot-sevinc'],
@@ -408,6 +410,13 @@ export function paint(ctx, id, time, target) {
       if(X>0){ run('#ffd9fb',4,max(12,X-11),Math.min(86,X)); line('#ff2fe650',4,X,0,X,100); line('#ff4fe9',1.3,X,0,X,100); if(X>12&&X<86){ oval('#ff18e060',X,at(X),10); oval('#ff18e0',X,at(X),6.5); oval('#fff',X,at(X),2.2); note(X+5,at(X)-13-3*beat,'#ffeb59'); } }
       else { oval('#c8ff3c',end,at(end),3.4); oval('#fff',end,at(end),1.4); }
       break;
+    }
+    case 'organs': {
+      // Mercek bir organdan ötekine geçer, altındaki organ büyür.
+      const all=[['beyin',24,16,20],['akciger',50,38,27],['mide',22,46,18]], t=time%6, k=Math.floor(t/2), a=all[k], b=all[(k+1)%3], m=Math.max(0,Math.min(1,(t%2-1.2)/.8)), e=m*m*(3-2*m), X=a[1]+(b[1]-a[1])*e, Y=a[2]+(b[2]-a[2])*e, R=14, row=()=>all.forEach(([n,u,v,s])=>drawOrgan(x,n,u,v,s,time));
+      row(); x.save(); x.beginPath(); x.arc(X,Y,R,0,7); x.fillStyle='#fff0e2'; x.fill(); x.clip(); x.translate(X,Y); x.scale(1.3,1.3); x.translate(-X,-Y); row(); x.restore();
+      x.lineCap='round'; for(const [c,w] of [['#1c1430',3.4],['#3a7bff',2]]){ x.strokeStyle=c; x.lineWidth=w; x.beginPath(); x.moveTo(X+R*.75,Y+R*.75); x.lineTo(X+R*1.3,Y+R*1.3); x.stroke(); } for(const [c,w] of [['#1c1430',2.4],['#e8f0ff',1.3]]){ x.beginPath(); x.arc(X,Y,R,0,7); x.strokeStyle=c; x.lineWidth=w; x.stroke(); }
+      draw('robot-sevinc',80,30+Math.sin(time*2.5),36); break;
     }
     case 'germs': {
       // Mercek elin üstünde gezer, altındaki mikrop büyür.
