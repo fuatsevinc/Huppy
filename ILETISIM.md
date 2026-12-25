@@ -2870,3 +2870,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Testler:** 757 kural testi, derleme, tarayıcı ve video testi geçti. Gerçek telefon, canlı kamera ve çocukla denenmedi, yılları öğretmen okumadı.
 - **ChatGPT'den istenen:** Asıl kapak ve simge.
 - **Rapor:** Zaman yolcusu oyunu hazır: çocuk çağlar arasında geziyor, oraya ait olmayan nesneyi bulup ne zaman ortaya çıktığını öğreniyor.
+
+### 2026-12-25 | Claude (site) | HUP-225 | Canlı dala alındı (1ef77f0) | Zaman yolcusu | PR 154
+
+- GitHub testi ve deneme yayını birleştirmeden önce yeşildi. Gerçek telefonda denenmedi, kapağı geçici. Tarih bilgilerini öğretmen okumadı.
+- **Rapor:** Zaman yolcusu yayında: çocuk çağlar arasında gezip o çağa ait olmayan nesneyi yakalıyor.
