@@ -19,12 +19,14 @@ const JOINTS = [{ tip: 19, a: 'ar', b: 'fr', from: 11, l1: .18, l2: .23, side: 1
 export class Touch {
   constructor() { this.clear(); }
   // Yeni oyun, menü ya da duraklama: basılı kalan hiçbir şey sonrakine taşınmaz.
-  clear() { this.points = new Map(); this.held = new Set(); this.taps = []; this.cur = null; this.x = null; this.prev = null; this.side = 1; this.lane = 0; this.up = null; this.down = 0; this.last = null; this.pick = 'taş'; this.q = null; this.mood = null; this.grab = null; }
+  clear() { this.points = new Map(); this.held = new Set(); this.taps = []; this.cur = null; this.x = null; this.prev = null; this.side = 1; this.lane = 0; this.up = null; this.down = 0; this.last = null; this.pick = 'taş'; this.q = null; this.mood = null; this.grab = null; this.wheel = 0; }
 
   // ---- parmak ve fare. x, y oyun pikselidir.
   press(id, x, y, mouse = false) { this.cur = null; this.points.set(id, { ...this.points.get(id), x, y, x0: x, y0: y, mouse, on: true, fresh: true, track: null, gone: false, swiped: false }); }
   move(id, x, y, mouse = false) { const p = this.points.get(id); if (p) Object.assign(p, { x, y }); else if (mouse) { this.cur = null; this.points.set(id, { x, y, mouse, on: false }); } }
   release(id) { const p = this.points.get(id); if (!p) return; if (p.on && !p.swiped) p.tapped = true; p.on = false; if (!p.mouse) p.gone = true; }
+  // Fare tekerleği yalnızca Mikrop avında merceği yaklaştırır.
+  roll(d, g) { if (g.id !== 'germs') return false; this.wheel += Math.min(300, Math.max(-300, d)); return true; }
   leave(id) { const p = this.points.get(id); if (p) { p.on = false; p.gone = true; } }
 
   // ---- klavye ve kumanda. Döndürdüğü true, tuşu oyunun kullandığını söyler.
@@ -39,6 +41,8 @@ export class Touch {
     if (g.id === 'route' && (arrow || hit) && g.route_?.phase !== 'pick') { const s = this.held.has(k) ? null : g.routeKey(arrow); this.held.add(k); if (s) this.taps.push({ x: s.x, y: s.y }); return true; }
     // Küçük kasiyerde boşluk ve Enter tablayı müşteriye verir.
     if (g.id === 'cashier' && hit && g.cashier_?.phase === 'plan') { const s = this.held.has(k) ? null : g.cashierSpots().find(b => b.id === 'git'); this.held.add(k); if (s) this.taps.push({ x: s.x, y: s.y }); return true; }
+    // Mikrop avında + ve − merceği yaklaştırır, uzaklaştırır.
+    if (g.id === 'germs' && '+=-_'.includes(k)) { this.held.add(k); return true; }
     if (arrow) { if (g.id === 'dodge' && !this.held.has(k)) this.act(...arrow); else if (g.id !== 'dodge') this.cur ||= { x: g.W / 2, y: g.H * (g.id === 'ball' || g.id === 'kick' ? .8 : .55) }; this.held.add(k); return true; }
     if (hit) { if (g.id === 'dodge') { if (!this.held.has(k)) this.act(0, -1); } else if (!this.held.has(k)) { this.cur ||= { x: g.W / 2, y: g.H * .55 }; Object.assign(this.cur, { on: true, fresh: true, track: null }); } this.held.add(k); return true; }
     if (n >= 0) { const s = g.id === 'tug' ? spots(g).find(c => c.id === n) : spots(g)[n]; if (!s) return g.id === 'tug'; if (!this.held.has(k)) { this.held.add(k); this.taps.push({ x: s.x, y: s.y }); } return true; }
@@ -68,6 +72,8 @@ export class Touch {
     if (g.id === 'sling') { const a = [...this.held].map(k => ARROWS[k]).filter(Boolean), c = this.cur; g.arrow = a.length ? { x: a.reduce((s, v) => s + v[0], 0), y: a.reduce((s, v) => s + v[1], 0) } : null; g.fire_ = !!c?.hit; if (c) { c.hit = false; pts.splice(0, pts.length, ...pts.filter(p => p !== c)); } }
     // Açı ustasında oklar çeneyi döndürür, kaldıraçta robotu ya da desteği kaydırır, yörüngede hız okunu çeker; Enter cevap verir.
     if (g.id === 'angles' || g.id === 'lever' || g.id === 'orbit') { const a = [...this.held].map(k => ARROWS[k]).filter(Boolean), c = this.cur; g.arrow = a.length ? { x: a.reduce((s, v) => s + v[0], 0), y: a.reduce((s, v) => s + v[1], 0) } : null; g.fire_ = !!c?.hit; if (c) { c.hit = false; pts.splice(0, pts.length, ...pts.filter(p => p !== c)); } }
+    // Mikrop avında mercek ekrana dokunarak da yaklaşır; düğmeye basan parmak merceği oynatmaz.
+    if (g.id === 'germs') { const w = this.wheel; this.wheel = 0; pts.splice(0, pts.length, ...g.germsTouch([...pts], this.held, w, dt, !!this.cur?.on)); }
     if (DUO.has(g.id)) { const sum = ks => ks.filter(k => this.held.has(k)).reduce((s, k) => ({ x: s.x + ARROWS[k][0], y: s.y + ARROWS[k][1] }), { x: 0, y: 0 }); g.pushed = [sum(['w', 'a', 's', 'd']), sum(['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'])]; }
     if (g.id === 'rps') { for (const p of [...pts, ...taps]) if (p.hit) for (const c of g.choices()) if (Math.hypot(p.x - c.x, p.y - c.y) < c.r * 1.25) this.pick = c.n; const t = this.fist ||= {}; t.l = handAt(RPS[this.pick], g.W / 2, g.H * 2, U * .3); t.hs = U * .3; return [t]; }
     return [...pts, ...taps].map(p => {

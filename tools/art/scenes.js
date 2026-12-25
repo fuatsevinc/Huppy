@@ -1,5 +1,6 @@
 // Oyun kapakları. Alan 1200 x 800; kare kapakta SQUARE listesindeki bölüm kullanılır, sol alt köşe oyunun adına ayrılır.
-import { bigHand, drawGerm } from '../../src/engine/germs.js';
+import { STAGES } from '../../src/engine/germs.js';
+import { open as openHand } from '../../src/engine/germs3d.js';
 import { heater, jarShape, particle } from '../../src/engine/matter.js';
 import { drawMolecule } from '../../src/engine/equation.js';
 import { elementTile } from '../../src/engine/periodic.js';
@@ -25,6 +26,7 @@ import { arrowCube, money3, register, looking, crystal, cogwheel, atomic, vial, 
 // Maskotun hazır halleri: oyundaki resimlerin aynısı.
 const fishPic = new Image(); fishPic.src = '/public/sprites/h-balik.webp'; await fishPic.decode();
 const notePic = new Image(); notePic.src = '/public/sprites/nota.webp'; await notePic.decode();
+const lab = await openHand('/public/', STAGES.slice(0, 1));
 const bots = Object.fromEntries(await Promise.all(['sevinc', 'merhaba', 'tamam', 'dusun'].map(async n => { const i = new Image(); i.src = '/public/sprites/robot-' + n + '.webp'; await i.decode(); return [n, i]; })));
 const disc = (r, h, m) => new THREE.Mesh(new THREE.CylinderGeometry(r, r, h, 96), m);
 export const W = 1200, H = 800;
@@ -87,11 +89,11 @@ export const ART = {
     return { wall: -160, bg(x) { sky(x, '#3b1478', 600, 360, { rays: false, dots: 16 }); x.fillStyle = '#ffffff20'; for (let i = 1; i < 6; i++) x.fillRect(0, i * 133, W, 3); for (let i = 1; i < 8; i++) x.fillRect(i * 150, 0, 3, H); x.save(); x.filter = 'blur(20px)'; x.strokeStyle = '#9dff1290'; x.lineWidth = 70; x.lineCap = x.lineJoin = 'round'; x.beginPath(); path.forEach((p, i) => i ? x.lineTo(p.x, -p.y) : x.moveTo(p.x, -p.y)); x.stroke(); x.fillStyle = '#ff18e0'; x.fillRect(X - 26, 0, 52, H); x.restore(); x.fillStyle = '#ff4fe9'; x.fillRect(X - 9, 0, 18, H); x.fillStyle = '#ffd9fb'; x.fillRect(X - 3, 0, 6, H); },
       g: G(tube(path, 27, lime), at(ball(27, lime), 150, 500), at(ball(27, lime), 800, 350), hand('pinch', 985, 625, 440, -.02, true, { sleeve: '#ffcb2e', z: 60 })),
       fg(x) { soft(x, X, Y, 150, '#ff18e0'); soft(x, X, Y, 90, '#ff18e0'); x.fillStyle = '#fff'; x.beginPath(); x.arc(X, Y, 25, 0, 7); x.fill(); for (const [u, v, r] of [[470, 440, 22], [380, 600, 16], [470, 650, 24], [520, 380, 13]]) { x.beginPath(); for (let i = 0; i < 8; i++) { const q = i % 2 ? r * .25 : r, a = i / 8 * 6.283; x.lineTo(u + Math.cos(a) * q, v + Math.sin(a) * q); } x.fill(); } x.drawImage(bots.merhaba, 40, 550, 230, 230); } }; },
-  // Mikrop avı: köpüklü büyük el, üstünde mikroplar, yanında mercekli robot.
+  // Mikrop avı: oyunun kendi sahnesi. Kirli el, üstünde sapından tutulan mercek.
   germs: () => ({ wall: null, bg(x) {
-    const g = x.createLinearGradient(0, 0, 0, 800); g.addColorStop(0, '#3fc6d6'); g.addColorStop(1, '#17588f'); x.fillStyle = g; x.fillRect(0, 0, 1200, 800); const s = 660, at = (u, v) => ({ x: 775 + (u - .455) * s, y: 60 + v * s }), bug = (u, v, r, c, m) => { const p = at(u, v); drawGerm(x, p.x, p.y, r, c, u * 9, m); }; bigHand(x, at, s, ['#f2b98f', '#d08d63'], false, 9);
-    bug(.65, .22, 42, '#c06bff', 'saskin'); bug(.83, .42, 36, '#ff7a59', 'gul'); bug(.6, .9, 52, '#35c9d6', 'saskin'); for (let i = 0; i < 26; i++) { const p = at(.2 + (i * .618 % 1) * .52, 1 + (i * .37 % 1) * .14); x.beginPath(); x.arc(p.x, p.y, 24 + i % 4 * 8, 0, 7); x.fillStyle = '#ffffffee'; x.fill(); x.strokeStyle = '#8fd8f5'; x.lineWidth = 4; x.stroke(); }
-    x.drawImage(bots.merhaba, 215, 330, 360, 360); const X = 640, Y = 260; x.lineCap = 'round'; for (const [c, w] of [['#1c1430', 48], ['#ff9d3d', 28]]) { x.beginPath(); x.moveTo(X - 95, Y + 95); x.lineTo(X - 165, Y + 165); x.strokeStyle = c; x.lineWidth = w; x.stroke(); } x.beginPath(); x.arc(X, Y, 128, 0, 7); x.fillStyle = '#d9f6ff'; x.fill(); drawGerm(x, X, Y, 78, '#7be04a', 1, 'gul'); for (const [c, w] of [['#1c1430', 34], ['#ffe9b8', 18]]) { x.beginPath(); x.arc(X, Y, 128, 0, 7); x.strokeStyle = c; x.lineWidth = w; x.stroke(); } }, g: G() }),
+    const g = x.createLinearGradient(0, 0, 0, 800); g.addColorStop(0, '#8fe0ea'); g.addColorStop(1, '#14567c'); x.fillStyle = g; x.fillRect(0, 0, 1200, 800); const S = STAGES[0], s = 385, X = 690, Y = 60 + 1.85 * s, [a, b, c] = [S.spots[1], S.spots[13], S.spots[3]], at = ([u, v]) => ({ x: X + u * s, y: Y - v * s }), p = at(b);
+    const Q = { k: 0, phase: 'find', t: 9, skin: 0, foam: [], bugs: [a, b, c].map(([x, y, r], i) => ({ x, y, x0: x, y0: y, r, kind: [2, 0, 1][i], found: false, held: 0, age: 9 })), lens: { x: p.x + 20, y: p.y + 10, R: 165, k: 1.8, dx: -.62, dy: -.78, turn: .25, tip: -.2, show: 1 } };
+    x.drawImage(lab.render({ W: 1200, H: 800, U: 800, P: { s, flip: 1, X, Y, mid: { x: X, y: 430 } }, Q, t: 2, back: x.canvas, line: 9, need: 0, hold: 1 }), 0, 0, 1200, 800); x.drawImage(bots.merhaba, 30, 170, 330, 330); }, g: G() }),
   // Katı, sıvı, gaz: soldan sağa ısınan üç kap, robot önlerinde uçar.
   matter: () => ({ wall: null, bg(x) {
     const g = x.createLinearGradient(0, 0, 0, 800); g.addColorStop(0, '#6a5cf0'); g.addColorStop(1, '#241a63'); x.fillStyle = g; x.fillRect(0, 0, 1200, 800); const s = 218, R = s * .058, fly = [[.15, .2], [.45, .1], [.8, .18], [.3, .42], [.62, .36], [.88, .5], [.14, .66], [.5, .66], [.78, .82], [.34, .9]];

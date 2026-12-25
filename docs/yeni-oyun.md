@@ -17,6 +17,8 @@ Bir oyun dört parçadan oluşur. Örnek: `kaleci`.
 
 **Elde tutulan çalgı** için `held: true, music: true` yaz, modeli `src/engine/stage3d.js` içindeki `MODELS` listesine ekle. Video çekerken bütün oyunlarda ortam sesi de kaydedilir; yankı engelleme hoparlörden çıkan sesi mikrofondan siler. Her yeni oyundan sonra `npm run test:video -- kimlik` ile videoyu dene.
 
+**Kendi üç boyutlu sahnesi olan oyun** için tanıma `load: kök => import('./sahne.js').then(m => m.open(kök))` yaz. Sahne oyun ilk açılırken iner, çizimde `this.view.scene` ile kullanılır, açılamazsa boştur ve oyun düz çizimle sürmelidir. Başka oyuna geçilince `sleep()` çağrılır, büyük resimleri orada bırak. Örnek: `src/engine/germs3d.js`; elin resimleri `tools/el/` ile üretilir.
+
 Öne çıkan altı oyun `src/data/catalog.js` içindeki `FEATURED` listesinden gelir; yeterince oynanma sayılınca yerlerini en çok oynananlar alır ([istatistik.md](istatistik.md)).
 
 Sayfa, menü, site haritası ve kural testi kendiliğinden oluşur. Eksik içerik `npm test` ve `npm run build` sırasında hata verir.
