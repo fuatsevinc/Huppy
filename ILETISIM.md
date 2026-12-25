@@ -2741,3 +2741,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Testler:** 714 kural testi, derleme, tarayıcı ve video testi geçti. Gerçek telefon ve kamerada denenmedi, bilgileri uzman okumadı.
 - **ChatGPT'den istenen:** Asıl kapak ve simge.
 - **Rapor:** Mercekle mikropları bulup eli köpükle yıkatan yeni oyun denemeye hazır.
+
+### 2026-12-25 | Claude (site) | HUP-218 | Canlı dala alındı (12eb1bd) | Mikrop avı | PR 146
+
+- GitHub testi ve deneme yayını birleştirmeden önce yeşildi. Gerçek telefonda denenmedi, kapağı geçici.
+- **Rapor:** Mikrop avı yayında: çocuk mercekle elde saklanan mikropları buluyor, sonra eli köpükle yıkıyor.
