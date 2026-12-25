@@ -44,7 +44,7 @@ Object.assign(Game.prototype, {
       if (this.arrow) { const v = this.arrow.x * -Q.dir || -this.arrow.y; Q.speed = Math.min(60, (Q.speed || 8) + dt * 50); Q.a = clamp(Q.a + v * Q.speed * dt, 2, 176); Q.rest = false; Q.keys = true; } else Q.speed = 0;
       if (Math.floor(was / 10) !== Math.floor(Q.a / 10) && !Q.rest) this.say('tick', .4);
       if (seen) Q.keys = false; const go = this.fire_ && Q.keys; this.fire_ = false;
-      if (Q.rest) Q.hold = 0; else if (this.touch) { Q.hold = seen || Q.keys ? 0 : Q.hold + dt / .7; if (go) Q.hold = 1; } else if (!seen || Math.abs(Q.a - Q.ref) > 2.5) { Q.hold = 0; Q.ref = Q.a; } else if (Q.a > REST + 6) Q.hold += dt / 1.4;
+      if (Q.rest) Q.hold = 0; else if (this.touch) { Q.hold = seen || Q.keys ? 0 : Q.hold + dt / .7; if (go) Q.hold = 1; } else if (!seen || Math.abs(Q.a - Q.ref) > 2.5) { Q.hold = 0; Q.ref = Q.a; } else if (Q.a > REST + 6) { Q.hold += dt / 1.4; Q.ref += (Q.a - Q.ref) * dt * 1.2; }
       if (Q.hold >= 1) this.angleAnswer();
     }
     Q.on = !!seen; Q.view = Q.a;
