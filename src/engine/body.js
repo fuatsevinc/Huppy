@@ -6,10 +6,9 @@ const TAU = Math.PI * 2, INK = '#1c1430', clamp = (v, a, b) => Math.min(b, Math.
 const seg = (p, a, b) => { const dx = b.x - a.x, dy = b.y - a.y, t = clamp(((p.x - a.x) * dx + (p.y - a.y) * dy) / (dx * dx + dy * dy || 1), 0, 1); return Math.hypot(p.x - a.x - t * dx, p.y - a.y - t * dy); };
 // Ayna görüntüsünde 11, 13, 15… ekranın sağında, 12, 14, 16… solundadır.
 export const BODY_BONES = [[11, 12], [11, 13], [13, 15], [15, 19], [12, 14], [14, 16], [16, 20], [11, 23], [12, 24], [23, 24], [23, 25], [25, 27], [27, 31], [24, 26], [26, 28], [28, 32]];
-const FEET = [[27, 31], [28, 32], [29, 31], [30, 32]];
 
 GAMES.unshift(
-  { id: 'kick', icon: 'futbol', lives: 3, body: true, start: 'whistle' },
+  { id: 'kick', icon: 'futbol', lives: 3, body: true, start: 'whistle', modes: [{ id: 'klasik', stars: [8, 25, 50] }, { id: 'kolay', def: { lives: 0, time: 60 }, stars: [8, 25, 50] }, { id: 'numara', how: 'juggleHow', stars: [10, 30, 60] }] },   // kuralları juggle.js içinde
   { id: 'keeper', icon: 'eldiven', lives: 3, body: true, start: 'whistle' },
   { id: 'dodge', icon: 'engel', lives: 3, body: true },
   { id: 'fight', icon: 'boks', time: 60, body: true },
@@ -67,28 +66,6 @@ Object.assign(Game.prototype, {
   },
   joint(i) { const p = this.body.p[i], q = this.body.prev?.[i] || p; return { x: p.x, y: p.y, px: q.x, py: q.y }; },
 
-  // ---- ayakla top sektirme
-  kick(dt) {
-    const { S, W, body: { p } } = this; let b = this.items[0]; const hip = mid(p[23], p[24]), G = S * (1.35 + Math.min(1.1, this.score * .035));
-    if (!b) { this.next -= dt; if (this.next > 0) return; b = { kind: 'futbol', r: S * .085, x: clamp(hip.x + (Math.random() < .5 ? -1 : 1) * S * .17, S * .1, W - S * .1), y: this.base.nose - S * .1, vx: 0, vy: 0, a: 0, cool: 0 }; this.items.push(b); this.next = 1; }
-    const n = Math.ceil(dt / .012), d = dt / n; b.cool -= dt;
-    for (let k = 0; k < n; k++) {
-      b.vy += G * d; b.x += b.vx * d; b.y += b.vy * d; b.a += b.vx / b.r * d * .6; if (b.x < b.r && b.vx < 0 || b.x > W - b.r && b.vx > 0) b.vx *= -.8;
-      if (b.cool > 0 || b.vy < -S * .1) continue; const f = (k + 1) / n, at = i => { const j = this.joint(i); return { x: j.px + (j.x - j.px) * f, y: j.py + (j.y - j.py) * f }; };
-      let hit = null; const R = b.r + S * .055;
-      for (const [q, w] of FEET) if (seg(b, at(q), at(w)) < R) { const j = this.joint(w); hit = { x: at(w).x, up: (j.py - j.y) / dt, v: 1, lift: this.base.foot - at(w).y }; break; }
-      if (!hit) for (const i of [25, 26]) if (Math.hypot(b.x - at(i).x, b.y - at(i).y) < R + S * .02) { const j = this.joint(i); hit = { x: at(i).x, up: (j.py - j.y) / dt, v: 1, lift: S * .1 }; break; }
-      if (!hit && Math.hypot(b.x - at(0).x, b.y - at(0).y) < b.r + S * .085) hit = { x: at(0).x, up: 0, v: 2, lift: S * .1 };
-      if (!hit) continue;
-      // Kaldırılan ayak topu bel ile baş arasına yollar; duran ayak ancak zayıf sektirir.
-      const real = hit.up > S * .25 || hit.lift > S * .05, rise = Math.max(S * .2, b.y - (real ? this.base.nose - S * rnd(-.12, .1) : b.y - S * .28));
-      b.vy = -Math.sqrt(2 * G * rise); b.vx = clamp((b.x - hit.x) * 1.6 + (hip.x - b.x) * .35 + rnd(-.1, .1) * S, -S * .45, S * .45); b.cool = .25; b.hitAt = this.clock; b.hitN = Math.PI / 2;
-      this.burst(b.x, b.y + b.r, '#ffcb2e', 10, .6); this.say('kick', 1 + Math.min(10, this.score) * .03); if (real) this.gain(hit.v, b.x, b.y - b.r * 1.5);
-    }
-    if (b.y > this.floor + b.r) { b.dead = true; this.next = 1.1; this.lose(); }
-  },
-  // Topun altındaki gölge yükseklikle küçülür; topun nereye ineceğini de gösterir.
-  kickDraw(x) { this.ground(x); const b = this.items[0]; if (!b || !this.base) return; const h = clamp((this.floor - b.y) / this.S, 0, 1), r = b.r * (1.35 - h * .6); x.fillStyle = '#0d0a16'; x.globalAlpha = .5 - h * .3; x.beginPath(); x.ellipse(b.x, this.floor, r, r * .24, 0, 0, TAU); x.fill(); x.globalAlpha = 1; },
   ground(x) { if (!this.base) return; const { W, S } = this; x.strokeStyle = '#ffffffb0'; x.lineWidth = S * .012; x.setLineDash([S * .05, S * .05]); x.beginPath(); x.moveTo(0, this.floor); x.lineTo(W, this.floor); x.stroke(); x.setLineDash([]); },
 
   // ---- kaleci: top uzaktan büyüyerek gelir, vardığı anda vücut yolundaysa kurtarılır

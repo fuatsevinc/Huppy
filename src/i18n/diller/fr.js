@@ -158,6 +158,7 @@ export default {
     rpsCount: ['Pierre', 'Feuille', 'Ciseaux', 'Montre !'], rpsResult: ['Égalité', 'Gagné !', 'Perdu'], rpsHand: 'Montre ta main', you: 'Toi', computer: 'Ordinateur',
     bodyLost: 'Je ne te vois plus, reviens', bodyFront: 'Place-toi devant la caméra', bodyFeet: 'Recule, on doit voir tes pieds', bodyHead: 'Recule, on doit voir ta tête', bodyRight: 'Un peu à droite', bodyLeft: 'Un peu à gauche', bodyNear: 'Approche-toi un peu', bodyGood: 'Parfait, reste comme ça',
     robots: 'Attrape les robots !', roomsRule: ['Un robot par ligne, colonne et couleur', 'Les robots ne se touchent jamais'],
+    juggleHow: 'Frappe le ballon avec la partie allumée à gauche', juggle: { ayak: 'Pied', diz: 'Genou', kafa: 'Tête' },
     popColor: 'Éclate seulement la couleur montrée en haut',
     slingTips: { ku: 'Pince encore en vol : il se divise en trois', kr: 'Pince encore en vol : il accélère', tu: 'Touche en vol : il se divise en trois', tr: 'Touche en vol : il accélère' }, slingAgain: 'Essaie encore !',
     xrayParts: ['Pouce', 'Index', 'Majeur', 'Annulaire', 'Auriculaire', 'Poignet', 'Paume'], xrayOnly: 'Montre seulement ceci dans la fenêtre : {part}', xrayHa: 'Ha ha ha !', xrayNote: 'C’est un dessin, pas une vraie radio',
@@ -227,6 +228,7 @@ export default {
       molecule: { resim: 'Regarde l’image', formul: 'Lis la formule', buyuk: 'Grandes molécules' },
       float: { kolay: 'Objets connus : dès 4 ans', sasirtan: 'Objets surprenants', uclu: 'Trois à la fois' },
       train: { renk: 'Couleurs : dès 4 ans', sekil: 'Formes', ikisi: 'Couleur et forme', sayi: 'Nombres : dès 6 ans' },
+      kick: { klasik: 'Classique : 3 vies', kolay: 'Facile : dès 4 ans', numara: 'Figures : pied, genou, tête' },
       pop: { klasik: 'Classique : 45 secondes', sakin: 'Calme : dès 2 ans', renk: 'Chasse aux couleurs : 3 vies' },
       sling: { kolay: 'Facile : dès 5 ans', cam: 'Moyen : verre et ressorts', usta: 'Expert : 3 vies' },
       xray: { serbest: 'Libre : pour toute la famille', gorev: 'Missions : 90 secondes' },
@@ -267,9 +269,9 @@ export default {
   games: {
     kick: {
       name: 'Jongles au pied', how: 'Garde le ballon en l’air avec les pieds, les genoux et la tête',
-      about: 'Le ballon tombe et tu le gardes en l’air avec le pied, le genou ou la tête. Chaque rebond vaut 1 point, une tête en vaut 2. S’il touche le sol trois fois, la partie est finie.',
+      about: 'Le ballon tombe d’en haut et tu le gardes en l’air avec le pied, le genou ou la tête. En classique, tu as trois vies et le ballon va de plus en plus vite. En facile, il est gros et lent et tu ne perds pas de vie. Dans les figures, la partie demandée rapporte 3 points.',
       steps: ['Recule jusqu’à ce qu’on te voie de la tête aux pieds.', 'Quand le ballon descend, lève le pied pour passer dessous.', 'Continue à jongler sans laisser tomber le ballon.'],
-      tips: ['Lever doucement le pied suffit, pas besoin de frapper fort.', 'Fais un pas vers l’endroit où le ballon tombe.', 'Un pied immobile donne un rebond faible et aucun point.'],
+      tips: ['Lever doucement le pied suffit, pas besoin de frapper fort.', 'Fais un pas vers l’endroit où le ballon tombe.', 'Un pied immobile donne un rebond faible et aucun point.', 'Chaque cinquième frappe sans laisser tomber le ballon ajoute 3 points.', 'En classique, envoie le ballon sur l’étoile qui flotte pour gagner 3 points.', 'Sans caméra, la hauteur compte : en bas le pied, à la taille le genou, à hauteur de tête la tête.'],
     },
     keeper: {
       name: 'Gardien de but', how: 'Arrête les ballons avec les mains, les pieds et le corps',

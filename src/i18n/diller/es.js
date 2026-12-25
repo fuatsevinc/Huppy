@@ -158,6 +158,7 @@ export default {
     rpsCount: ['Piedra', 'Papel', 'Tijera', '¡Ya!'], rpsResult: ['Empate', '¡Ganaste!', 'Perdiste'], rpsHand: 'Enseña la mano', you: 'Tú', computer: 'Ordenador',
     bodyLost: 'No te veo, vuelve a la pantalla', bodyFront: 'Ponte delante de la cámara', bodyFeet: 'Aléjate, se deben ver tus pies', bodyHead: 'Aléjate, se debe ver tu cabeza', bodyRight: 'Un poco a la derecha', bodyLeft: 'Un poco a la izquierda', bodyNear: 'Acércate un poco', bodyGood: 'Perfecto, quédate así',
     robots: '¡Atrapa los robots!', roomsRule: ['Un robot por fila, columna y color', 'Los robots no pueden tocarse'],
+    juggleHow: 'Golpea el balón con la parte que se ilumina a la izquierda', juggle: { ayak: 'Pie', diz: 'Rodilla', kafa: 'Cabeza' },
     popColor: 'Explota solo el color que se ve arriba',
     slingTips: { ku: 'Pellizca otra vez en el aire: se divide en tres', kr: 'Pellizca otra vez en el aire: acelera', tu: 'Toca en el aire: se divide en tres', tr: 'Toca en el aire: acelera' }, slingAgain: '¡Inténtalo otra vez!',
     xrayParts: ['Pulgar', 'Índice', 'Dedo corazón', 'Anular', 'Meñique', 'Muñeca', 'Palma'], xrayOnly: 'Que en la ventana solo se vea esto: {part}', xrayHa: '¡Ja, ja, ja!', xrayNote: 'Es un dibujo, no una radiografía real',
@@ -227,6 +228,7 @@ export default {
       molecule: { resim: 'Mira el dibujo', formul: 'Lee la fórmula', buyuk: 'Moléculas grandes' },
       float: { kolay: 'Cosas conocidas: desde 4 años', sasirtan: 'Cosas sorprendentes', uclu: 'Tres a la vez' },
       train: { renk: 'Colores: desde 4 años', sekil: 'Formas', ikisi: 'Color y forma', sayi: 'Números: desde 6 años' },
+      kick: { klasik: 'Clásico: 3 vidas', kolay: 'Fácil: desde 4 años', numara: 'Trucos: pie, rodilla, cabeza' },
       pop: { klasik: 'Clásico: 45 segundos', sakin: 'Tranquilo: desde 2 años', renk: 'Caza de colores: 3 vidas' },
       sling: { kolay: 'Fácil: desde 5 años', cam: 'Medio: cristal y muelles', usta: 'Experto: 3 vidas' },
       xray: { serbest: 'Libre: para toda la familia', gorev: 'Con retos: 90 segundos' },
@@ -267,9 +269,9 @@ export default {
   games: {
     kick: {
       name: 'Toques con el pie', how: 'Mantén el balón en el aire con pies, rodillas y cabeza',
-      about: 'El balón cae y tú lo mantienes en el aire con el pie, la rodilla o la cabeza. Cada toque vale 1 punto y un cabezazo, 2. Si cae al suelo tres veces, se acaba el juego.',
+      about: 'El balón cae desde arriba y tú lo mantienes en el aire con el pie, la rodilla o la cabeza. En el clásico tienes tres vidas y el balón va cada vez más rápido. En el fácil es grande y lento y no pierdes vidas. En los trucos, la parte que se pide vale 3 puntos.',
       steps: ['Aléjate hasta que se te vea de la cabeza a los pies.', 'Cuando baje el balón, levanta el pie y ponlo debajo.', 'Sigue dando toques sin que caiga al suelo.'],
-      tips: ['Basta con levantar un poco el pie, no hace falta golpear fuerte.', 'Da un paso hacia donde cae el balón.', 'Un pie quieto apenas lo hace rebotar y no da puntos.'],
+      tips: ['Basta con levantar un poco el pie, no hace falta golpear fuerte.', 'Da un paso hacia donde cae el balón.', 'Un pie quieto apenas lo hace rebotar y no da puntos.', 'Cada quinto toque sin que caiga el balón suma 3 puntos.', 'En el clásico, si el balón toca la estrella que flota ganas 3 puntos.', 'Sin cámara importa la altura a la que tocas: abajo el pie, a la cintura la rodilla y arriba la cabeza.'],
     },
     keeper: {
       name: 'Portería', how: 'Para los balones con manos, pies y cuerpo',
