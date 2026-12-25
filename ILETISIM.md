@@ -2764,3 +2764,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Testler:** 721 kural testi, derleme, tarayıcı ve video testi geçti. Gerçek telefonda ve çocukla denenmedi, bilgileri uzman okumadı.
 - **ChatGPT'den istenen:** Asıl kapak ve simge.
 - **Rapor:** Çocuklar mercekle kendi gövdelerinde kalbi, akciğerleri ve mideyi arayıp ne işe yaradıklarını öğreniyor.
+
+### 2026-12-25 | Claude (site) | HUP-217 | Canlı dala alındı (79a3a75) | Maskot kartlarda, başlama ekranında ve ellerde | PR 145
+
+- Fuat karar kartında "Testler geçince yayınla" seçeneğini seçti. GitHub testi birleştirmeden önce yeşildi. Gerçek telefonda denenmedi.
+- Oyun resmi sürümü artık ?v=13.
+- **Rapor:** Ana sayfadaki hareketli kartlarda ve başlama ekranında da artık maskotumuz var.
