@@ -2656,3 +2656,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Fuat'ın sözü:** "Bana yayın ilkelerimizi ve projemizi anlatan 60 saniyelik bir tanıtım videosu hazırla ben anlatayım ve ara ara projeden oyunları da gösterelim şık bir video olmalı"
 - **Kapsam:** Fuat kendini videoya çekecek. Metin, sahneler, yedi oyunun gerçek görüntüsü ve müzik hazır. Depoda kod değişmedi, video depoya konmadı.
 - **Rapor:** Fuat'ın anlatacağı 60 saniyelik tanıtım videosunun taslağı hazır, kendi çekimi gelince tamamlanacak.
+
+### 2026-12-25 | Claude (site) | HUP-213 | Canlı dala alındı (3299886) | Denklemi dengele | PR 142
+
+- GitHub testi ve deneme yayını birleştirmeden önce yeşildi. Gerçek telefonda denenmedi, kapağı geçici.
+- **Rapor:** Denklemi dengele yayında: oyuncu molekül ekleyip kimya denkleminin iki yanını eşitliyor.
