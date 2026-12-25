@@ -2979,3 +2979,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Değişen:** üç sürüm (Klasik, Sakin, Renk avı), yıldızlı ve dev balon, düğmelerin altına girmeyen balonlar. Kurallar `games.js` içinden `balloons.js` dosyasına taşındı. Kapak ve balon resimleri değişmedi.
 - **Testler:** 798 kural testi, derleme, tarayıcı ve video testleri geçti. Gerçek telefonda ve çocukla denenmedi.
 - **Rapor:** Balon patlat'a küçükler için sakin sürüm, renk avı, yıldızlı balon ve dev balon geldi.
+
+### 2026-12-25 | Claude (site) | HUP-231 | Canlı dala alındı (8624c11) | Balon patlat, elden geçirme | PR 160
+
+- GitHub testi ve deneme yayını birleştirmeden önce yeşildi. Oyun değişikliği yalnızca Balon patlat'ta. Gerçek telefonda denenmedi.
+- **Rapor:** Balon patlat yenilendi: küçükler için sakin sürüm, renk avı, yıldızlı ve dev balonlar yayında.
