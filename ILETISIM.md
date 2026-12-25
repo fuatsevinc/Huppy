@@ -2770,3 +2770,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Fuat karar kartında "Testler geçince yayınla" seçeneğini seçti. GitHub testi birleştirmeden önce yeşildi. Gerçek telefonda denenmedi.
 - Oyun resmi sürümü artık ?v=13.
 - **Rapor:** Ana sayfadaki hareketli kartlarda ve başlama ekranında da artık maskotumuz var.
+
+### 2026-12-25 | Claude (site) | HUP-219 | Canlı dala alındı (f6173ce) | İçimde ne var? | PR 147
+
+- GitHub testi ve deneme yayını birleştirmeden önce yeşildi. Gerçek telefonda denenmedi, kapağı geçici. Bilgileri uzman okumadı.
+- **Rapor:** İçimde ne var? yayında: çocuk merceği gövdesinin üstünde gezdirip kalbini, akciğerlerini ve öteki organlarını buluyor.
