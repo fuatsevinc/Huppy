@@ -18,6 +18,7 @@ import { drawFront } from '../src/engine/hand.js';
 import { apart, newCount } from '../src/engine/count.js';
 import { jellyAt, makeThrow, path, RULES as BEAM, THROWS } from '../src/engine/beam.js';
 import { flow, wrong } from '../src/engine/circuit.js';
+import { helpers, MODES as GRAPH_MODES, newGraphs, ROUNDS as GRAPH_ROUNDS } from '../src/engine/graph.js';
 import { newAngles, ROUNDS as ANGLE_ROUNDS, RULES as ANGLES, worth } from '../src/engine/angle.js';
 import { LEAST as LEAST_NOTES, RULES as STATUES } from '../src/engine/statue.js';
 import { newMasks, PARTS, RULES as MASK_RULES } from '../src/engine/mask.js';
@@ -2434,4 +2435,33 @@ test('açı ustası: kamerada duran parmak cevap verir, gezen ve kaybolan vermez
 test('açı ustası: iletki, tabela ve yazı her ekranda sığar, on dilin yazıları tamdır', async () => {
   for (const [W, H] of [[1280, 720], [1280, 640], [1280, 590], [960, 720], [640, 1280], [720, 1280], [640, 960], [720, 960]]) { const s = angler('eksik', W, H), { g } = s, P = g.anglePlace(), m = `${W}x${H}`; assert.ok(P.v.x - P.R * 1.2 >= 0 && P.v.x + P.R * 1.2 <= W && P.v.y + P.R * .1 < H * .896, `${m} iletki`); assert.ok(P.v.y - P.R * 1.2 > P.text.y + P.text.z * .5, `${m} üst`); assert.ok(P.R > g.U * .31, `${m} küçük ${P.R / g.U}`); const S = P.sign; assert.ok(S.x + S.r * 1.15 <= W && S.y - S.r > P.text.y + P.text.z * .5, `${m} tabela`); for (let a = 0; a <= 180; a += 5) { const p = g.angleAt(a, 1.12); assert.ok(Math.abs(p.x - S.x) > S.r * 1.15 || Math.abs(p.y - S.y) > S.r, `${m} tabela ve iletki`); } g.angleSpots().forEach((a, i, L) => L.slice(i + 1).forEach(b => assert.ok(Math.hypot(a.x - b.x, a.y - b.y) > g.U * .1))); assert.equal(g.turned(H, W).angle_, g.angle_); }
   const find = o => o?.angleWords ? o : o && typeof o === 'object' ? Object.values(o).map(find).find(Boolean) : null; for (const l of ['tr', 'de', 'en', 'fr', 'es', 'it', 'nl', 'pt', 'vi', 'ja']) { const w = find({ ...(await import(`../src/i18n/diller/${l}.js`)) }).angleWords; assert.equal(w.length, 9, l); for (const i of [0, 1, 6]) assert.ok(w[i].includes('{n}'), l); }
+});
+
+// --- Grafik çizeri ---
+const grapher = (mode, W = 1280, H = 720) => { const g = new Game('graph', W, H, null, { touch: true, mode }), t = new Touch(), step = (n = 1) => { for (let i = 0; i < n && !g.over; i++) g.update(1 / 60, t.hands(g, 1 / 60)); }; g.wait = 0; step(30); return { g, t, step }; };
+const drawIt = (s, f, n = 40) => { const { q } = s.g.graph_, at = i => { const x = q.a + (q.b - q.a) * i / n; return s.g.graphTo({ x, y: f(x) }); }, p = at(0); s.t.press(1, p.x, p.y); s.step(2); for (let i = 1; i <= n; i++) { const r = at(i); s.t.move(1, r.x, r.y); s.step(1); } s.t.release(1); s.step(3); };
+
+test('grafik çizeri: fonksiyonlar ızgarada kesintisiz durur, yazıları kuralla aynıdır', () => {
+  const value = (s, x) => Function('x', 'return ' + s.replaceAll('−', '-').replace(/\|([^|]+)\|/, 'Math.abs($1)').replace(/√\(([^)]+)\)/, 'Math.sqrt($1)').replace(/\(([^()]*)\)²/, '(($1)**2)').replace('x²', '(x**2)').replace('x³', '(x**3)').replace(/(\d) (sin|cos) x/, '$1*Math.$2(x)').replace(/(\d)x/, '$1*x'))(x);
+  for (const mode of GRAPH_MODES) for (let i = 0; i < 80; i++) { const L = newGraphs(mode); assert.equal(L.length, GRAPH_ROUNDS); assert.equal(new Set(L.map(q => q.s)).size, L.length); for (const q of L) { assert.ok(q.b - q.a >= 2.8, `${q.s} ${q.a} ${q.b}`); for (let k = 0; k <= 50; k++) { const x = q.a + (q.b - q.a) * k / 50; assert.ok(Math.abs(q.f(x)) <= 4.001, q.s); assert.ok(Math.abs(q.f(x) - value(q.s, x)) < 1e-6, q.s); } assert.ok(helpers(q, mode).length >= 2 && helpers(q, mode).every(p => Math.abs(p.y) <= 4.001), q.s); } }
+});
+
+test('grafik çizeri: doğru eğri tam puan, kaymış eğri az puan, yanlış eğri sıfır alır', () => {
+  for (const mode of GRAPH_MODES) { const s = grapher(mode), { g } = s; for (let k = 0; k < GRAPH_ROUNDS; k++) { const Q = g.graph_; assert.equal(Q.k, k); drawIt(s, Q.q.f); assert.equal(Q.phase, 'show', Q.q.s); assert.equal(Q.n, 3, Q.q.s); assert.ok(Q.like >= 95); s.step(256); } assert.ok(g.over); assert.equal(g.score, 18); }
+  const d = f => { const s = grapher('dogru'), Q = s.g.graph_; drawIt(s, x => f(Q.q.f(x), x)); return Q; }; assert.equal(d(y => Math.max(-4, Math.min(4, y + .6))).n, 2); const Q = d((y, x) => -y); assert.equal(Q.n, 0); assert.ok(Q.like < 60);
+});
+
+test('grafik çizeri: başka yere dokunmak başlatmaz, iki dokunuş doğru çizer, geri gidilen yer silinir', () => {
+  const s = grapher('dogru'), { g, t } = s, Q = g.graph_, { q } = Q, m = g.graphTo({ x: (q.a + q.b) / 2, y: 0 }); tap(s, m.x, m.y); assert.equal(Q.ink.length, 0); s.step(300); assert.equal(Q.phase, 'plan'); const a = g.graphTo({ x: q.a, y: q.f(q.a) }), b = g.graphTo({ x: q.b, y: q.f(q.b) }); tap(s, a.x, a.y); assert.equal(Q.ink.length, 1); tap(s, b.x, b.y); s.step(3); assert.equal(Q.phase, 'show'); assert.equal(Q.n, 3); s.step(256);
+  const R = g.graph_, go = x => { const p = g.graphTo({ x, y: R.q.f(x) }); t.move(1, p.x, p.y); s.step(1); }, p = g.graphTo({ x: R.q.a, y: R.q.f(R.q.a) }); t.press(1, p.x, p.y); s.step(1); for (let i = 1; i <= 10; i++) go(R.q.a + i * .3); const end = R.ink.at(-1).x; for (let i = 10; i >= 4; i--) go(R.q.a + i * .3); assert.ok(R.ink.at(-1).x < end - 1.5); assert.ok(R.ink.every((p, i, L) => !i || p.x > L[i - 1].x));
+});
+
+test('grafik çizeri: kamerada parmak başlangıçta durunca çizer, kaybolan el çizmez', () => {
+  const g = new Game('graph', 1280, 720, null, { mode: 'parabol' }), h = { hs: 90, l: [] }, at = p => { h.l = Array.from({ length: 21 }, () => ({ x: p.x, y: p.y })); }, go = (n, f) => { for (let i = 0; i < n; i++) { if (f) at(f(i)); g.update(1 / 60, [h]); } }; at({ x: 20, y: 20 }); g.wait = 0; go(40); const Q = g.graph_, { q } = Q, to = x => g.graphTo({ x, y: q.f(x) + (Math.random() - .5) * .08 });
+  go(10, () => to(q.a)); assert.equal(Q.ink.length, 0, 'geçen parmak'); go(40, () => to(q.a)); assert.ok(Q.ink.length); const half = (q.a + q.b) / 2; go(120, i => to(q.a + (half - q.a) * i / 119)); const n = Q.ink.length; h.lost = true; go(60, () => ({ x: 900, y: 200 })); assert.equal(Q.ink.length, n); h.lost = false; go(150, i => to(half + (q.b - half) * i / 149)); go(40, () => to(q.b)); assert.equal(Q.phase, 'show'); assert.equal(Q.n, 3, `${q.s} ${Q.like}`);
+});
+
+test('grafik çizeri: ızgara, denklem ve yazı her ekranda sığar, on dilin yazıları tamdır', async () => {
+  for (const [W, H] of [[1280, 720], [1280, 640], [1280, 590], [960, 720], [640, 1280], [720, 1280], [640, 960], [720, 960]]) { const s = grapher('parabol', W, H), { g } = s, P = g.graphPlace(), m = `${W}x${H}`, a = g.graphTo({ x: -5.2, y: 4.1 }), b = g.graphTo({ x: 5.2, y: -4.1 }), S = P.sign; assert.ok(a.x >= 0 && b.x <= W && a.y > P.text.y + P.text.z * .5 && b.y < H * .897, `${m} ızgara`); assert.ok(P.u > g.U * .055, `${m} küçük ${P.u / g.U}`); assert.ok(S.x + S.w / 2 <= W && S.y - S.h / 2 > P.text.y + P.text.z * .5, `${m} tabela`); assert.ok(b.x <= S.x - S.w / 2 || a.y >= S.y + S.h / 2, `${m} tabela ızgarada`); assert.equal(g.turned(H, W).graph_, g.graph_); }
+  const find = o => o?.graphWords ? o : o && typeof o === 'object' ? Object.values(o).map(find).find(Boolean) : null; for (const l of ['tr', 'de', 'en', 'fr', 'es', 'it', 'nl', 'pt', 'vi', 'ja']) assert.equal(find({ ...(await import(`../src/i18n/diller/${l}.js`)) }).graphWords.length, 7, l);
 });

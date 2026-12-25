@@ -1,4 +1,5 @@
 // Oyun kapakları. Alan 1200 x 800; kare kapakta SQUARE listesindeki bölüm kullanılır, sol alt köşe oyunun adına ayrılır.
+import { cart } from '../../src/engine/graph.js';
 import { croc } from '../../src/engine/angle.js';
 import { bin } from '../../src/engine/recycle.js';
 import { paint } from '../../src/engine/homes.js';
@@ -78,6 +79,11 @@ export const ART = {
     return { wall: -160, bg(x) { sky(x, '#3b1478', 600, 360, { rays: false, dots: 16 }); x.fillStyle = '#ffffff20'; for (let i = 1; i < 6; i++) x.fillRect(0, i * 133, W, 3); for (let i = 1; i < 8; i++) x.fillRect(i * 150, 0, 3, H); x.save(); x.filter = 'blur(20px)'; x.strokeStyle = '#9dff1290'; x.lineWidth = 70; x.lineCap = x.lineJoin = 'round'; x.beginPath(); path.forEach((p, i) => i ? x.lineTo(p.x, -p.y) : x.moveTo(p.x, -p.y)); x.stroke(); x.fillStyle = '#ff18e0'; x.fillRect(X - 26, 0, 52, H); x.restore(); x.fillStyle = '#ff4fe9'; x.fillRect(X - 9, 0, 18, H); x.fillStyle = '#ffd9fb'; x.fillRect(X - 3, 0, 6, H); },
       g: G(tube(path, 27, lime), at(ball(27, lime), 150, 500), at(ball(27, lime), 800, 350), hand('pinch', 985, 625, 440, -.02, true, { sleeve: '#ffcb2e', z: 60 })),
       fg(x) { soft(x, X, Y, 150, '#ff18e0'); soft(x, X, Y, 90, '#ff18e0'); x.fillStyle = '#fff'; x.beginPath(); x.arc(X, Y, 25, 0, 7); x.fill(); for (const [u, v, r] of [[470, 440, 22], [380, 600, 16], [470, 650, 24], [520, 380, 13]]) { x.beginPath(); for (let i = 0; i < 8; i++) { const q = i % 2 ? r * .25 : r, a = i / 8 * 6.283; x.lineTo(u + Math.cos(a) * q, v + Math.sin(a) * q); } x.fill(); } x.drawImage(bots.merhaba, 40, 550, 230, 230); } }; },
+  // Grafik çizeri: koordinat ızgarasında hız treni rayı, robot vagonuyla tepeden iner.
+  graph: () => ({ wall: null, bg(x) {
+    const g = x.createLinearGradient(0, 0, 0, 800); g.addColorStop(0, '#4b3bb8'); g.addColorStop(1, '#ff9fc0'); x.fillStyle = g; x.fillRect(0, 0, 1200, 800); x.strokeStyle = '#ffffff40'; x.lineWidth = 4; x.beginPath(); for (let i = 0; i <= 12; i++) { x.moveTo(i * 100, 0); x.lineTo(i * 100, 800); } for (let i = 0; i <= 8; i++) { x.moveTo(0, i * 100); x.lineTo(1200, i * 100); } x.stroke(); x.strokeStyle = '#fff'; x.lineWidth = 12; x.beginPath(); x.moveTo(0, 510); x.lineTo(1200, 510); x.moveTo(389, 0); x.lineTo(389, 800); x.stroke();
+    const f = X => 510 - 190 * Math.sin((X - 130) / 165); x.lineCap = x.lineJoin = 'round'; x.strokeStyle = '#b8763c'; x.lineWidth = 12; x.beginPath(); for (let X = 30; X <= 1200; X += 65) { x.moveTo(X, f(X)); x.lineTo(X, 800); } x.stroke(); for (const [c, w] of [['#1c1430', 40], ['#1fc24a', 24]]) { x.beginPath(); for (let X = -20; X <= 1220; X += 10) X < 0 ? x.moveTo(X, f(X)) : x.lineTo(X, f(X)); x.strokeStyle = c; x.lineWidth = w; x.stroke(); }
+    const X = 505; cart(x, X, f(X) - 14, 200, Math.atan2(f(X + 5) - f(X - 5), 10), () => x.drawImage(bots.sevinc, -125, -290, 250, 250)); }, g: G(), fg(x) { x.fillStyle = '#2a2050'; x.strokeStyle = '#fff'; x.lineWidth = 9; x.beginPath(); x.roundRect(705, 50, 280, 108, 32); x.fill(); x.stroke(); x.fillStyle = '#ffe27a'; x.font = '800 64px Rubik,system-ui,sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('2 cos x', 845, 108); } }),
   // Açı ustası: iletkinin önünde ağzını 60 derece açmış timsah, balık ağzına atlıyor.
   angles: () => ({ wall: null, bg(x) {
     sky(x, '#4ab8ee', 600, 420, { dots: 6 }); const v = { x: 400, y: 640 }, R = 520, D = Math.PI / 180, p = (a, r) => [v.x + Math.cos(a * D) * r, v.y - Math.sin(a * D) * r]; x.lineJoin = x.lineCap = 'round';
