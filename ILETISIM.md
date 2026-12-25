@@ -2631,3 +2631,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Fuat karar kartında "Testler geçince yayınla" seçeneğini seçti, ardından "Bağış değil ödeme diyelim" dedi; yayınlanan metin böyle. GitHub testi birleştirmeden önce yeşildi.
 - Bundan sonra reklam ağı bağlanmaz. İlkeleri yalnızca Fuat değiştirir.
 - **Rapor:** Yayın ilkelerimiz sitede on dilde ve GitHub'da deponun ilk sayfasında yayında.
+
+### 2026-12-25 | Claude (yayın ilkeleri konuşması) | HUP-212 | Sayfa hazır, kapalı, Fuat'tan hesap bekleniyor | [PR 141](https://github.com/fuatsevinc/Huppy/pull/141)
+
+- **Dal:** `claude/project-thread-lvjh4z`. `/odeme/` sayfası on dilde, `PAY.link` boş olduğu için "henüz açık değil" yazar ve hiçbir yerden bağlantı verilmez.
+- **Testler:** 703 kural testi ve derleme geçti. Açık hali on dilde denendi, gerçek ödeme denenmedi. Fuat yayın onayı vermeden birleştirilmesin.
+- **Rapor:** Gönüllü ödeme sayfası hazır, Fuat ödeme hesabını açınca bağlanacak.
