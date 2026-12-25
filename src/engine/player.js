@@ -69,6 +69,7 @@ import './periodic.js';
 import './equation.js';
 import './matter.js';
 import './germs.js';
+import './organs.js';
 import './brick.js';
 import './sling.js';
 import './sketch.js';
@@ -171,7 +172,7 @@ const tv = 'tv' in shell.dataset, onTv = g => !g.fingers, usesBody = id => { con
 const scenes = {}; let stage = null; const held = id => !!GAMES.find(g => g.id === id).held, family = id => !!GAMES.find(g => g.id === id).family, loaded = id => (touch || (usesBody(id) ? poser : hands && crowd === (family(id) ? 4 : 2) && (facer || !family(id)))) && (!held(id) || stage != null) && (!own(id) || scenes[id] != null);
 // Kendi sahnesi olan oyun: kaydındaki load(kök) ilk açılışta çağrılır, sonuç game.view.scene olur. Açılamazsa oyun düz çizimle sürer.
 function own(id) { return GAMES.find(g => g.id === id).load; }
-async function need(id, progress) { await Promise.all([loadSprites(ROOT), loadSprites(ROOT, [...GAMES.find(g => g.id === id)?.art || [], ...(touch && GAMES.find(g => g.id === id)?.body ? [KUKLA.cocuk] : [])])]); if (held(id)) stage ??= await import('./stage3d.js').then(m => new m.Stage(2, 2)).catch(e => { console.error(e); return false; }); if (own(id)) scenes[id] ??= await own(id)(ROOT).catch(e => { console.error(e); return false; }); if (touch) return; if (usesBody(id)) { poser ??= await loadBody(progress); return; }
+async function need(id, progress) { await Promise.all([loadSprites(ROOT), loadSprites(ROOT, [...GAMES.find(g => g.id === id)?.art || [], ...(GAMES.find(g => g.id === id)?.body ? [KUKLA.cocuk] : [])])]); if (held(id)) stage ??= await import('./stage3d.js').then(m => new m.Stage(2, 2)).catch(e => { console.error(e); return false; }); if (own(id)) scenes[id] ??= await own(id)(ROOT).catch(e => { console.error(e); return false; }); if (touch) return; if (usesBody(id)) { poser ??= await loadBody(progress); return; }
   // Ailece oynanan oyunda dört el ve dört yüz izlenir; ötekilerde iki el yeter ve daha hızlıdır.
   const fam = family(id); hands ??= await loadHands(fam && progress ? p => progress(p * .8) : progress); if (fam) facer ??= await loadFaces(p => progress?.(.8 + p * .2));
   const n = fam ? 4 : 2; if (crowd !== n) { await hands.setOptions({ numHands: n }); crowd = n; } }
@@ -308,7 +309,7 @@ function playGame(now, dt) {
   const live = !touch && !choosing && !game.over, front = game.def.front && live, behind = game.def.behind && live, glass = game.def.glass && live;
   // Piyanoda ve Robot odaları'nda (glass) el yarı saydamdır: hem parmaklar hem altındaki tuşlar ya da kareler görünür.
   game.handsBehind = behind ? x => { drawFront(x, frame, seenHands(), W, H); if (hudInVideo) x.drawImage(hud, 0, 0); } : null;
-  if (touch) { if (now > toastUntil) hint(''); } else if (game.def.held || game.def.bare) { hx.clearRect(0, 0, W, H); if (now > toastUntil) hint(''); } else { drawHud(now, dt); if (hudInVideo && !front && !behind) ox.drawImage(hud, 0, 0); } if (!choosing) game.draw(ox, dt); if (front) { drawFront(ox, frame, seenHands(), W, H); if (hudInVideo) ox.drawImage(hud, 0, 0); } if (glass) { ox.globalAlpha = .5; drawFront(ox, frame, seenHands(), W, H); ox.globalAlpha = 1; } if (front || behind || glass) game[mode + 'Front']?.(ox, tracks); if (touch && (!game.def.body || mode === 'pose') && game.id !== 'rps' && game.id !== 'sling' && game.id !== 'angles' && game.id !== 'sketch') touch.drawPoints(ox, tracks, U);
+  if (touch) { if (now > toastUntil) hint(''); } else if (game.def.held || game.def.bare) { hx.clearRect(0, 0, W, H); if (now > toastUntil) hint(''); } else { drawHud(now, dt); if (hudInVideo && !front && !behind) ox.drawImage(hud, 0, 0); } if (!choosing) game.draw(ox, dt); if (front) { drawFront(ox, frame, seenHands(), W, H); if (hudInVideo) ox.drawImage(hud, 0, 0); } if (glass) { ox.globalAlpha = .5; drawFront(ox, frame, seenHands(), W, H); ox.globalAlpha = 1; } if (front || behind || glass) game[mode + 'Front']?.(ox, tracks); if (touch && (!game.def.body || mode === 'pose') && game.id !== 'rps' && game.id !== 'sling' && game.id !== 'angles' && game.id !== 'sketch' && game.id !== 'organs') touch.drawPoints(ox, tracks, U);
   // Oyun biterken havada olan el düğmeye yanlışlıkla basmasın diye düğmeler biraz sonra çıkar.
   $('film').textContent = rec ? T.filmEnd : T.film; $('again2').hidden = !game.over || menuOpen || choosing || game.clock - game.endAt < 1.3; finishFrame(now);
 }

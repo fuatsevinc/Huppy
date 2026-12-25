@@ -2,6 +2,7 @@
 // Kamerada iki elin açık parmakları toplanır, sayı kısa süre sabit kalınca cevap olur. Yanlış sayı ceza değildir; robot hep gördüğü sayıyı söyler.
 // Kamerasız oyunda çizilmiş ellerin parmaklarına dokunulur, her dokunuş bir parmağı kaldırır ya da indirir.
 import { handUp, raised } from './hand.js';
+import { handLines } from './kukla.js';
 import { GAMES, Game, SPRITES, sprite } from './games.js';
 import './seek.js';
 const TAU = Math.PI * 2, INK = '#1c1430', clamp = (v, a, b) => Math.min(b, Math.max(a, v)), int = (a, b) => a + (Math.random() * (b - a + 1) | 0), pickOne = a => a[Math.random() * a.length | 0];
@@ -72,15 +73,15 @@ Object.assign(Game.prototype, {
   },
   countNote(i) { try { this.sound?.note(523 * 2 ** ([0, 2, 4, 5, 7, 9, 11, 12, 14, 16][i] / 12), .4, .45, 0, 'marimba'); } catch (e) { console.warn(e); } },
   countBadge(x, n, X, Y, r, c) { x.fillStyle = c; x.strokeStyle = '#fff'; x.lineWidth = r * .22; x.beginPath(); x.arc(X, Y, r, 0, TAU); x.fill(); x.stroke(); x.font = `800 ${r * 1.25}px Rubik,system-ui,sans-serif`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillStyle = '#fff'; x.fillText(n, X, Y + r * .08); },
-  // Çizilmiş el: koyu kenarlı beyaz eldiven. Kalkan parmağın ucu renklenir.
+  // Maskotun eli: koyu avuç, beyaz parmaklar, turkuaz bilezik ve takip çizgileri. Kalkan parmağın ucu renklenir.
   countHand(x, up, X, Y, size, flip) {
-    const l = handUp(up, X, Y, size, flip), chains = [[1, 2, 3, 4], [5, 6, 7, 8], [9, 10, 11, 12], [13, 14, 15, 16], [17, 18, 19, 20]], path = c => { x.beginPath(); c.forEach((i, k) => x[k ? 'lineTo' : 'moveTo'](l[i].x, l[i].y)); };
-    x.lineCap = x.lineJoin = 'round'; for (const [e, c] of [[size * .05, INK], [0, '#fff']]) {
-      x.strokeStyle = x.fillStyle = c; x.lineWidth = size * .34 + e; x.beginPath(); x.moveTo(l[0].x, l[0].y); x.lineTo(l[0].x, l[0].y + size * .5); x.stroke();
-      x.lineWidth = size * .15 + e; path([0, 1, 5, 9, 13, 17]); x.closePath(); x.fill(); x.stroke(); for (const f of chains) { path(f); x.stroke(); }
-    }
+    const l = handUp(up, X, Y, size, flip), chains = [[1, 2, 3, 4], [5, 6, 7, 8], [9, 10, 11, 12], [13, 14, 15, 16], [17, 18, 19, 20]], path = c => { x.beginPath(); c.forEach((i, k) => x[k ? 'lineTo' : 'moveTo'](l[i].x, l[i].y)); }, w = l[0], e = size * .05;
+    x.lineCap = x.lineJoin = 'round'; for (const [q, c] of [[e, INK], [0, '#f6efff']]) { x.strokeStyle = c; x.lineWidth = size * .34 + q; x.beginPath(); x.moveTo(w.x, w.y + size * .16); x.lineTo(w.x, w.y + size * .5); x.stroke(); }
+    for (const [q, c] of [[e, INK], [0, '#2b2747']]) { x.strokeStyle = x.fillStyle = c; x.lineWidth = size * .15 + q; path([0, 1, 5, 9, 13, 17]); x.closePath(); x.fill(); x.stroke(); }
+    for (const [q, c] of [[e, INK], [0, '#fff']]) { x.strokeStyle = c; x.lineWidth = size * .15 + q; for (const f of chains) { path(f); x.stroke(); } }
+    for (const [q, c] of [[e, INK], [0, '#12b3a8']]) { x.strokeStyle = c; x.lineWidth = size * .085 + q; x.beginPath(); x.moveTo(w.x - size * .15, w.y + size * .13); x.lineTo(w.x + size * .15, w.y + size * .13); x.stroke(); }
     x.strokeStyle = '#1c143038'; x.lineWidth = size * .014; for (const f of chains.slice(1)) if (up[chains.indexOf(f)] < .5) { x.beginPath(); x.arc(l[f[3]].x, l[f[3]].y, size * .065, 0, TAU); x.stroke(); }
-    return l;
+    handLines(x, l, size * .018); return l;
   },
   countDraw(x) {
     const C = this.count_; if (!C || this.over) return; const { U } = this, P = this.countPlace(), t = this.clock, S = P.say, ok = !!C.done, text = (s, X, Y, size, c = INK, line = '#fff') => { x.font = `800 ${size}px Rubik,system-ui,sans-serif`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.lineJoin = 'round'; x.lineWidth = size * .16; x.strokeStyle = line; x.strokeText(s, X, Y); x.fillStyle = c; x.fillText(s, X, Y); };

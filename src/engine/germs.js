@@ -56,11 +56,13 @@ Object.assign(Game.prototype, {
     const edge = dx < 0 ? step(.7, .93, g.x / W) : step(.7, .93, 1 - g.x / W), low = step(.62, .88, g.y / H); dx *= 1 - edge; dy = dy * (1 - low * .85) - edge * .5; const m = Math.hypot(dx, dy) || 1; dx /= m; dy /= m;
     const k = this.touch ? Q.wish : this.germsNear(h, dt), L = Q.lens ||= { gx: g.x, gy: g.y, dx, dy, k, vx: 0, vy: 0, turn: 0, tip: 0, show: 0, reach: 1.85 }; if (L.show <= 0) Object.assign(L, { gx: g.x, gy: g.y, dx, dy, k });
     // Titreme süzülür: yavaşta çok, hızlıda az.
-    const far = Math.hypot(g.x - L.gx, g.y - L.gy), f = this.touch ? 1 : 1 - Math.exp(-dt * (9 + far / U * 160)), q = 1 - Math.exp(-dt * 10), ox = L.gx, oy = L.gy; L.gx += (g.x - L.gx) * f; L.gy += (g.y - L.gy) * f; L.dx += (dx - L.dx) * q; L.dy += (dy - L.dy) * q; const z = Math.hypot(L.dx, L.dy) || 1; L.dx /= z; L.dy /= z; L.k += (k - L.k) * (1 - Math.exp(-dt * 8));
+    const far = Math.hypot(g.x - L.gx, g.y - L.gy), f = this.touch ? 1 : 1 - Math.exp(-dt * (9 + far / U * 160)), q = 1 - Math.exp(-dt * 10), ox = L.gx, oy = L.gy; L.gx += (g.x - L.gx) * f; L.gy += (g.y - L.gy) * f; L.dx += (dx - L.dx) * q; L.dy += (dy - L.dy) * q; const z = Math.hypot(L.dx, L.dy) || 1; L.dx /= z; L.dy /= z;
     // Hareketin hızı ve elin dönüşü camı üç boyutta eğer.
     const roll = Math.hypot(l[5].x - l[17].x, l[5].y - l[17].y) > 1 ? clamp(((l[5].z || 0) - (l[17].z || 0)) / Math.hypot(l[5].x - l[17].x, l[5].y - l[17].y), -1, 1) * .35 : 0, e = 1 - Math.exp(-dt * 6); L.turn += (clamp((L.gx - ox) / U / Math.max(dt, .001) * .45, -.55, .55) + roll - L.turn) * e; L.tip += (clamp((L.gy - oy) / U / Math.max(dt, .001) * .45, -.55, .55) - L.tip) * e;
-    L.R = U * RULES[this.mode.id].lens * L.k; L.reach += (1.85 - 1.15 * edge * low - L.reach) * q; L.x = L.gx + L.dx * L.R * L.reach; L.y = L.gy + L.dy * L.R * L.reach; L.show = Math.min(1, L.show + dt * 5); return L;
+    L.reach += (1.85 - 1.15 * edge * low - L.reach) * q; this.germsGlass(L, k, dt); L.show = Math.min(1, L.show + dt * 5); return L;
   },
+  // Camın boyu ve yeri. Kamerasız oyunda parmak kalkınca da işler: + düğmesi masada duran merceği büyütür.
+  germsGlass(L, k, dt) { L.k += (k - L.k) * (1 - Math.exp(-dt * 8)); L.R = this.U * RULES[this.mode.id].lens * L.k; L.x = L.gx + L.dx * L.R * L.reach; L.y = L.gy + L.dy * L.R * L.reach; },
   // Kamerasız: iki parmakla açma, fare tekerleği, + ve − tuşları ya da ekrandaki iki düğme merceği yaklaştırıp uzaklaştırır.
   germsPads() { const { U, W, H } = this, r = U * .06, wide = W >= H, slim = H > W * 1.5, y = wide ? H * .205 : U * (slim ? .45 : .36); return wide ? [{ s: -1, x: W * .125 - r * 1.25, y, r }, { s: 1, x: W * .125 + r * 1.25, y, r }] : [{ s: -1, x: W - r * 4, y, r }, { s: 1, x: W - r * 1.5, y, r }]; },
   germsTouch(pts, held, wheel, dt, enter) {
@@ -75,7 +77,7 @@ Object.assign(Game.prototype, {
     this.stars = this.mode.stars; if (!this.germs_) this.germsDeal(); const Q = this.germs_, P = this.germsPlace(), S = STAGES[Q.k], r = RULES[this.mode.id], live = hands.filter(h => !h.lost); Q.t += dt; Q.idle += dt; Q.close = Math.max(0, Q.close - dt); for (const b of Q.bugs) b.age += dt;
     if (Q.phase === 'find') {
       // Tek mercek vardır, onu tutan el başka el görününce değişmez.
-      const L0 = Q.lens, h = L0 ? live.toSorted((a, b) => Math.hypot(a.l[5].x - L0.gx, a.l[5].y - L0.gy) - Math.hypot(b.l[5].x - L0.gx, b.l[5].y - L0.gy))[0] : live[0], L = h ? this.germsLens(h, dt) : L0; if (!h && L) L.show = this.touch ? L.show : Math.max(0, L.show - dt * 2.5);
+      const L0 = Q.lens, h = L0 ? live.toSorted((a, b) => Math.hypot(a.l[5].x - L0.gx, a.l[5].y - L0.gy) - Math.hypot(b.l[5].x - L0.gx, b.l[5].y - L0.gy))[0] : live[0], L = h ? this.germsLens(h, dt) : L0; if (!h && L) { if (this.touch) this.germsGlass(L, Q.wish, dt); else L.show = Math.max(0, L.show - dt * 2.5); }
       const need = this.germsNeed();
       for (const b of Q.bugs) {
         if (b.found) continue; if (r.walk) { b.a += rnd(-3, 3) * dt; const x = b.x + Math.cos(b.a) * r.walk * b.r * dt, y = b.y + Math.sin(b.a) * r.walk * b.r * dt; if (Math.hypot(x - b.x0, y - b.y0) < b.r * .6 && S.on(x, y)) { b.x = x; b.y = y; } else b.a += Math.PI * rnd(.6, 1.4); }

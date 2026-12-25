@@ -1,6 +1,7 @@
 // Oyun kapakları. Alan 1200 x 800; kare kapakta SQUARE listesindeki bölüm kullanılır, sol alt köşe oyunun adına ayrılır.
 import { STAGES } from '../../src/engine/germs.js';
 import { open as openHand } from '../../src/engine/germs3d.js';
+import { drawOrgan } from '../../src/engine/organs.js';
 import { heater, jarShape, particle } from '../../src/engine/matter.js';
 import { drawMolecule } from '../../src/engine/equation.js';
 import { elementTile } from '../../src/engine/periodic.js';
@@ -89,6 +90,10 @@ export const ART = {
     return { wall: -160, bg(x) { sky(x, '#3b1478', 600, 360, { rays: false, dots: 16 }); x.fillStyle = '#ffffff20'; for (let i = 1; i < 6; i++) x.fillRect(0, i * 133, W, 3); for (let i = 1; i < 8; i++) x.fillRect(i * 150, 0, 3, H); x.save(); x.filter = 'blur(20px)'; x.strokeStyle = '#9dff1290'; x.lineWidth = 70; x.lineCap = x.lineJoin = 'round'; x.beginPath(); path.forEach((p, i) => i ? x.lineTo(p.x, -p.y) : x.moveTo(p.x, -p.y)); x.stroke(); x.fillStyle = '#ff18e0'; x.fillRect(X - 26, 0, 52, H); x.restore(); x.fillStyle = '#ff4fe9'; x.fillRect(X - 9, 0, 18, H); x.fillStyle = '#ffd9fb'; x.fillRect(X - 3, 0, 6, H); },
       g: G(tube(path, 27, lime), at(ball(27, lime), 150, 500), at(ball(27, lime), 800, 350), hand('pinch', 985, 625, 440, -.02, true, { sleeve: '#ffcb2e', z: 60 })),
       fg(x) { soft(x, X, Y, 150, '#ff18e0'); soft(x, X, Y, 90, '#ff18e0'); x.fillStyle = '#fff'; x.beginPath(); x.arc(X, Y, 25, 0, 7); x.fill(); for (const [u, v, r] of [[470, 440, 22], [380, 600, 16], [470, 650, 24], [520, 380, 13]]) { x.beginPath(); for (let i = 0; i < 8; i++) { const q = i % 2 ? r * .25 : r, a = i / 8 * 6.283; x.lineTo(u + Math.cos(a) * q, v + Math.sin(a) * q); } x.fill(); } x.drawImage(bots.merhaba, 40, 550, 230, 230); } }; },
+  // İçimde ne var?: robotun elindeki büyük mercekte atan kalp, çevresinde akciğer, beyin ve mide.
+  organs: () => ({ wall: null, bg(x) {
+    const g = x.createLinearGradient(0, 0, 0, 800); g.addColorStop(0, '#ff9ec0'); g.addColorStop(1, '#8a2f7d'); x.fillStyle = g; x.fillRect(0, 0, 1200, 800); drawOrgan(x, 'beyin', 330, 170, 230, 1); drawOrgan(x, 'akciger', 905, 590, 300, 1); drawOrgan(x, 'mide', 900, 175, 190, 0);
+    x.drawImage(bots.sevinc, 215, 340, 380, 380); const X = 640, Y = 330, R = 165; x.lineCap = 'round'; for (const [c, w] of [['#1c1430', 52], ['#3a7bff', 30]]) { x.beginPath(); x.moveTo(X - R * .75, Y + R * .75); x.lineTo(X - R * 1.2, Y + R * 1.2); x.strokeStyle = c; x.lineWidth = w; x.stroke(); } x.beginPath(); x.arc(X, Y, R, 0, 7); x.fillStyle = '#fff0e2'; x.fill(); drawOrgan(x, 'kalp', X - 5, Y + 5, 255, 0); for (const [c, w] of [['#1c1430', 38], ['#e8f0ff', 20]]) { x.beginPath(); x.arc(X, Y, R, 0, 7); x.strokeStyle = c; x.lineWidth = w; x.stroke(); } }, g: G() }),
   // Mikrop avı: oyunun kendi sahnesi. Kirli el, üstünde sapından tutulan mercek.
   germs: () => ({ wall: null, bg(x) {
     const g = x.createLinearGradient(0, 0, 0, 800); g.addColorStop(0, '#8fe0ea'); g.addColorStop(1, '#14567c'); x.fillStyle = g; x.fillRect(0, 0, 1200, 800); const S = STAGES[0], s = 385, X = 690, Y = 60 + 1.85 * s, [a, b, c] = [S.spots[1], S.spots[13], S.spots[3]], at = ([u, v]) => ({ x: X + u * s, y: Y - v * s }), p = at(b);

@@ -19,6 +19,8 @@ import { apart, newCount } from '../src/engine/count.js';
 import { jellyAt, makeThrow, path, RULES as BEAM, THROWS } from '../src/engine/beam.js';
 import { flow, wrong } from '../src/engine/circuit.js';
 import { FAR as GERM_FAR, NEAR as GERM_NEAR, ROUNDS as GERM_ROUNDS, RULES as GERM_RULES, STAGES as GERM_STAGES } from '../src/engine/germs.js';
+import { T as ORGAN_T } from '../src/i18n/oyun.js';
+import { ORGANS, ROUNDS as ORGAN_ROUNDS, RULES as ORGAN_RULES } from '../src/engine/organs.js';
 import { COUNT as MATTER_COUNT, degrees, ROUNDS as MATTER_ROUNDS, RULES as MATTER_RULES, stateAt, THINGS as MATTER_THINGS } from '../src/engine/matter.js';
 import { atomsIn, EQUATIONS, MOST as EQUATION_MOST, parse as parseEquation, ROUNDS as EQUATION_ROUNDS, shapeOf as moleculeShape, tally } from '../src/engine/equation.js';
 import { ASKS as ELEMENT_ASKS, elementName, HINTED, MARKS, MODES as ELEMENT_MODES, newAsks, place as elementPlace } from '../src/engine/periodic.js';
@@ -2735,6 +2737,8 @@ test('mikrop avı: kamerasız yaklaştırma düğmeyle, tuşla, tekerlekle, iki 
   assert.ok(near(s => { const p = s.g.germsPads().find(b => b.s > 0), x = s.g.germs_.lens.gx; s.t.press(2, p.x, p.y); s.step(20); assert.ok(Math.abs(s.g.germs_.lens.gx - x) < 1, 'düğme merceği oynatmaz'); s.t.release(2); s.step(3); }) > 1.2);
   assert.ok(near(s => { const p = s.g.germsPads().find(b => b.s < 0); s.t.press(2, p.x, p.y); s.step(20); }) < .8); assert.ok(near(s => { assert.ok(s.t.key('+', true, s.g)); s.step(20); s.t.key('+', false, s.g); s.step(20); }) > 1.2); assert.ok(near(s => { s.t.key('-', true, s.g); s.step(20); }) < .8);
   assert.ok(near(s => { assert.ok(s.t.roll(-200, s.g)); s.step(2); }) > 1.15); assert.ok(!new Touch().roll(-200, new Game('dig', 1280, 720, null, { touch: true }))); assert.ok(near(s => { s.t.press(2, 740, 500); s.step(2); s.t.move(2, 790, 500); s.step(2); }) > 1.4);
+  // Parmak kalktıktan sonra yalnız düğmeye basmak da merceği büyütür.
+  for (const mouse of [false, true]) { const { g, t, step } = basin('orta'); t.press(1, 640, 500, mouse); step(5); t.release(1); step(5); const L = g.germs_.lens, R = L.R, p = g.germsPads().find(b => b.s > 0); t.press(mouse ? 1 : 2, p.x, p.y, mouse); step(30); assert.ok(L.R > R * 1.2, `${mouse} ${L.R / R}`); }
   const s = basin('orta'); s.t.key('ArrowUp', true, s.g); s.step(5); s.t.key('ArrowUp', false, s.g); s.t.key('Enter', true, s.g); s.step(60); assert.ok(s.g.germs_.wish > 1.6); s.t.key('Enter', false, s.g); s.step(120); assert.ok(Math.abs(s.g.germs_.wish - 1) < .05);
   for (let i = 0; i < 50; i++) { s.t.roll(300, s.g); s.step(); } assert.ok(s.g.germs_.wish >= GERM_FAR);
 });
@@ -2746,11 +2750,36 @@ test('mikrop avı: kamerada mercek sapından tutulur, el yaklaşınca büyür, k
   assert.ok(Math.abs(L.k - 1) < .1, `${L.k}`); assert.ok(L.x < L.gx - R * .5 && L.y < L.gy - R * .5, 'cam sol yukarıda'); assert.ok(Math.hypot(L.gx - 520, L.gy - 1000) < 60, 'sap elde'); go(60, 520, 1000, 125); assert.ok(L.R > R * 1.4, 'yaklaşınca büyür'); go(60, 520, 1000, 70); assert.ok(L.R < R * .85, 'uzaklaşınca küçülür');
   // Çok yaklaşıp sınırı aşan el geri çekilince mercek hemen küçülür.
   go(60, 520, 1000, 260); assert.ok(L.k > GERM_NEAR * .97); go(40, 520, 1000, 200); assert.ok(L.k < GERM_NEAR * .8);
-  const b = Q.bugs[0]; const chase = n => { let x = L.gx, y = L.gy; go(60, x, y, 400); for (let i = 0; i < n && !b.found; i++) { const p = g.germsPlace().at(b.x, b.y); x += (p.x - L.x) * .12; y += (p.y - L.y) * .12; go(1, x, y, 400); } }; h.lost = true; chase(200); assert.ok(!b.found); h.lost = false; chase(400); assert.ok(b.found);
+  const b = Q.bugs.find(b => !b.found); b.held = 0; const chase = n => { let x = L.gx, y = L.gy; go(60, x, y, 400); for (let i = 0; i < n && !b.found; i++) { const p = g.germsPlace().at(b.x, b.y); x += (p.x - L.x) * .12; y += (p.y - L.y) * .12; go(1, x, y, 400); } }; h.lost = true; chase(200); assert.ok(!b.found); h.lost = false; chase(400); assert.ok(b.found);
 });
 
 test('mikrop avı: el her ekrana sığar, ekran dönünce yer karışmaz, on dilin yazıları tamdır', async () => {
   for (const [W, H] of GERM_SIZES) for (const flip of [false, true]) { const { g } = basin('kolay', W, H), m = `${W}x${H}`; for (let k = 0; k < GERM_ROUNDS; k++) { if (k) g.germsDeal(); g.germs_.flip = flip; const S = g.germsStage(), P = g.germsPlace(), { card: c, text } = P; for (const [u, v] of [...S.spots, ...S.cells]) { const p = P.at(u, v), [a, b] = P.back(p.x, p.y); assert.ok(Math.abs(a - u) + Math.abs(b - v) < 1e-9); assert.ok(p.x > 0 && p.x < W && p.y > text.y + text.z * .5 && p.y < H, `${m} ${S.id} ${u} ${v} ${p.x} ${p.y}`); assert.ok(p.x < c.x || p.x > c.x + c.w || p.y < c.y || p.y > c.y + c.h, `${m} kart`); for (const q of g.germsPads()) assert.ok(Math.hypot(q.x - p.x, q.y - p.y) > q.r, `${m} ${S.id} düğme`); }
     assert.ok(P.Y - S.win[2] * P.s >= H, `${m} ${S.id} el alt kenara iner`); assert.ok(P.s * (S.span[3] - S.span[2]) > g.U * .6, `${m} küçük`); assert.ok(W >= H || text.y + text.z / 2 < c.y); for (const q of g.germsPads()) assert.ok(q.x + q.r < W && q.x - q.r > 0 && q.y - q.r > g.U * .12 && (q.y + q.r < c.y || q.x - q.r > c.x + c.w), `${m} düğme yeri`); } assert.equal(g.turned(H, W).germs_, g.germs_); }
   const find = o => o?.germsWords ? o : o && typeof o === 'object' ? Object.values(o).map(find).find(Boolean) : null; for (const l of ['tr', 'de', 'en', 'fr', 'es', 'it', 'nl', 'pt', 'vi', 'ja']) { const t = find({ ...(await import(`../src/i18n/diller/${l}.js`)) }); assert.deepEqual([t.germsWords.length, t.germsFacts.length], [5, 6], l); }
+});
+// --- İçimde ne var? ---
+const clinic = (mode, W = 1280, H = 720) => { const g = new Game('organs', W, H, null, { touch: true, mode }), t = new Touch(), step = (n = 1) => { for (let i = 0; i < n && !g.over; i++) g.update(1 / 60, t.hands(g, 1 / 60)); }, look = (i, n = 80, k = 0) => { const p = g.organsAt(ORGANS[i].at[k]); t.press(1, p.x, p.y); step(n); t.release(1); step(2); }; g.wait = 0; step(30); return { g, t, step, look }; };
+
+test('içimde ne var: doğru organda bekleyince üç puan gelir, altı organ da birer kez sorulur', () => {
+  for (const mode of Object.keys(ORGAN_RULES)) { const s = clinic(mode), { g } = s, seen = new Set(); for (let k = 0; k < ORGAN_ROUNDS; k++) { const Q = g.organs_; assert.equal(Q.k, k); seen.add(Q.goal); s.look(Q.goal, 80, k % ORGANS[Q.goal].at.length); assert.equal(Q.phase, 'won', `${mode} ${ORGANS[Q.goal].id}`); assert.equal(Q.n, 3); for (let i = 0; i < 400 && g.organs_ === Q && !g.over; i++) s.step(); s.step(30); } assert.equal(seen.size, ORGANS.length); assert.ok(g.over); assert.equal(g.score, 18); }
+});
+
+test('içimde ne var: geçerken bakmak cevap sayılmaz, yanlış organ puanı düşürür ve bir kez sayılır, sonra ipucu çıkar', () => {
+  const s = clinic('orta'), { g } = s, Q = g.organs_, others = ORGANS.map((_, i) => i).filter(i => i !== Q.goal); for (let i = 0; i < ORGANS.length; i++) s.look(i, 40); assert.equal(Q.wrong, 0); assert.equal(Q.phase, 'plan'); s.look(others[0], 80); assert.equal(g.organsWord(), ORGAN_T.organsWords[3]); s.look(others[0], 60); s.look(others[0], 400); assert.equal(Q.wrong, 1); assert.ok(!g.organsHint()); s.look(others[1], 90); assert.equal(Q.wrong, 2); assert.ok(g.organsHint()); s.look(Q.goal); assert.equal(Q.phase, 'won'); assert.equal(Q.n, 1);
+});
+
+test('içimde ne var: organlar kişinin kendi yanındadır, kalp ortada sola yakın, karaciğer sağdadır', () => {
+  const { g } = clinic('kolay'), b = g.organsBody(), at = id => g.organsAt(ORGANS.find(o => o.id === id).at[0]); assert.ok(at('kalp').x > b.x && at('mide').x > b.x && at('karaciger').x < b.x, 'karşıdaki çocuk'); assert.ok(at('beyin').y < b.y - b.h * .5 && at('kalp').y < at('mide').y && at('mide').y < at('bagirsak').y);
+  g.touch = false; Object.assign(g.organs_, { own: true, face: { x: 600, y: 300, h: 100, k: .8, gone: 0 } }); assert.ok(at('kalp').x < 600 && at('karaciger').x > 600, 'aynadaki oyuncu');
+});
+
+test('içimde ne var: kamerada organlar yüze göre yerleşir, çok yakında ve yüzsüz çizilmiş çocuk gelir, kaybolan el bakmaz', () => {
+  for (const mode of Object.keys(ORGAN_RULES)) { const g = new Game('organs', 1280, 720, null, { mode }), h = { hs: 90, l: [], c: { x: 0, y: 0 } }, go = (n, x, y, face) => { g.faces = face ? [{ p: faceAt(...face) }] : []; for (let i = 0; i < n; i++) { const q = { x: x + Math.random() * 12 - 6, y: y + Math.random() * 12 - 6 }; h.l = Array.from({ length: 21 }, () => q); h.c = q; g.update(1 / 60, [h]); } }, far = [700, 230, 130], near = [640, 380, 420]; go(1, 20, 20); g.wait = 0; go(60, 20, 20, far); assert.ok(g.organsBody().own); go(60, 20, 20, near); assert.ok(!g.organsBody().own); assert.ok(ORGAN_T.organsWords.includes(g.organsWord())); go(120, 20, 20, null); assert.equal(g.organs_.face, null);
+    go(60, 20, 20, far); const Q = g.organs_, p = g.organsAt(ORGANS[Q.goal].at[0]); assert.ok(g.organsAt(ORGANS[5].at[0]).y < 720 * .885); h.lost = true; go(120, p.x, p.y, far); assert.equal(Q.phase, 'plan'); h.lost = false; go(100, p.x, p.y, far); assert.equal(Q.phase, 'won', mode); assert.equal(Q.n, 3); }
+});
+
+test('içimde ne var: çocuk her ekrana sığar, organlar ayırt edilir, on dilin yazıları tamdır', async () => {
+  for (const [W, H] of [[1280, 720], [1280, 640], [1280, 590], [960, 720], [640, 1280], [720, 1280], [640, 960], [720, 960]]) { const { g } = clinic('kolay', W, H), { card: c, text, low } = g.organsPlace(), m = `${W}x${H}`, pts = ORGANS.flatMap((o, i) => o.at.map(a => ({ ...g.organsAt(a), i }))), b = g.organsBody(); assert.ok(b.h > g.U * .13, `${m} küçük ${b.h / g.U}`); for (const p of pts) { assert.ok(p.x > b.h * .5 && p.x < W - b.h * .5 && p.y < low, `${m} ${ORGANS[p.i].id}`); assert.ok(p.x - b.h * .4 > c.x + c.w || p.y - b.h * .3 > c.y + c.h, `${m} kart ${ORGANS[p.i].id}`); assert.equal(g.organsUnder(p), p.i); for (const q of pts) if (q.i !== p.i) assert.ok(Math.hypot(p.x - q.x, p.y - q.y) > b.h * .4, `${m} ${ORGANS[p.i].id} ${ORGANS[q.i].id}`); } assert.ok(b.y - b.h * 1.2 > text.y + text.z * .5, `${m} baş`); assert.ok(text.y + text.z / 2 < c.y); assert.equal(g.turned(H, W).organs_, g.organs_); }
+  const find = o => o?.organsWords ? o : o && typeof o === 'object' ? Object.values(o).map(find).find(Boolean) : null; for (const l of ['tr', 'de', 'en', 'fr', 'es', 'it', 'nl', 'pt', 'vi', 'ja']) { const t = find({ ...(await import(`../src/i18n/diller/${l}.js`)) }); assert.deepEqual([t.organsWords, t.organsNames, t.organsFinds, t.organsClues, t.organsFacts].map(a => a.length), [5, 6, 6, 6, 6], l); }
 });
