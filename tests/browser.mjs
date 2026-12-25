@@ -24,7 +24,7 @@ async function open(path, size = { width: 1280, height: 720 }) {
   await p.goto(URL_ + path); return p;
 }
 const start = async p => { await p.click('#go'); await p.waitForSelector('#cam:not([hidden])', { timeout: 60000 }); };
-const hands = (p, pose = 'open') => p.evaluate(([l]) => { window.__app.hands.detectForVideo = () => { const t = performance.now() / 400, dx = Math.sin(t) * .25; return { landmarks: [l.map(q => ({ x: q.x + dx, y: q.y }))] }; }; }, [handAt(pose, .5, .85, .35).map(q => ({ x: q.x, y: q.y }))]);
+const hands = (p, pose = 'open', sway = .25, side = 0) => p.evaluate(([l, sway, side]) => { window.__app.hands.detectForVideo = () => { const t = performance.now() / 400, dx = side + Math.sin(t) * sway; return { landmarks: [l.map(q => ({ x: q.x + dx, y: q.y }))] }; }; }, [handAt(pose, .5, .85, .35).map(q => ({ x: q.x, y: q.y })), sway, side]);
 const person = p => p.evaluate(([a, b]) => { window.__app.poser.detectForVideo = () => ({ landmarks: [(performance.now() / 500 | 0) % 2 ? a : b] }); }, [{ ar: 20, al: 14 }, { ar: 110, fr: 130, tr: 26, sr: 6 }].map(q => bodyAt(q, .5 * 1280, .45 * 720, 420).map(o => ({ x: o.x / 1280, y: o.y / 720, visibility: 1 }))));
 // Oyun dokunuşu bir sonraki karede işler. Yavaş makinede kare seyrek çizilir, bu yüzden süreyle birlikte kare de beklenir.
 const settle = async (p, ms) => { await p.waitForTimeout(ms); await p.evaluate(() => new Promise(done => { let n = 3; const f = () => n-- ? requestAnimationFrame(f) : done(); f(); })); };
@@ -60,7 +60,7 @@ const jobs = {
   },
   async 'kaynak adı adreste taşınır, cihazda saklanmaz'() {
     const p = await open('/tr/?k=tiktok'); await p.waitForURL('**/tr/?k=tiktok.2'); await p.click('nav a[href*="nasil-calisir"]'); await p.waitForURL('**/tr/nasil-calisir/?k=tiktok.2');
-    await p.goto(URL_ + '/tr/oyun/balon-patlat/?k=tiktok.2'); await p.click('#go2'); await p.waitForURL('**/balon-patlat/?k=tiktok.3', { timeout: 40000 });
+    await p.goto(URL_ + '/tr/oyun/balon-patlat/?k=tiktok.2'); await p.click('#go2'); await p.click('#modes [data-v=klasik]'); await p.waitForURL('**/balon-patlat/?k=tiktok.3', { timeout: 40000 });
     assert.deepEqual(await p.evaluate(() => [localStorage.length, sessionStorage.length, document.cookie]), [0, 0, '']); assert.deepEqual(p.outside, []);
     await p.goto(URL_ + '/tr/?k=bilinmeyen'); await p.click('nav a[href*="nasil-calisir"]'); await p.waitForURL('**/tr/nasil-calisir/'); await p.context().close();
   },
@@ -90,7 +90,7 @@ const jobs = {
     assert.ok(seen.size > (CATALOG.length + 8) * LANGS.length);
   },
   async 'oyun başlar, menüden geçilir, çıkınca yeni oyunun sayfası açılır'() {
-    const p = await open('/tr/oyun/balon-patlat/'); await start(p); await hands(p);
+    const p = await open('/tr/oyun/balon-patlat/'); await start(p); await hands(p); await p.click('#modes [data-v=klasik]');
     assert.equal(await p.evaluate(() => window.__app.game.id), 'pop');
     await p.waitForFunction(() => window.__app.game.t > 6, null, { timeout: 60000 }); await shot(p, 'oyun');
     assert.ok(await p.evaluate(() => window.__app.game.score > 0 || window.__app.game.items.length > 0));
@@ -123,7 +123,7 @@ const jobs = {
     const go = o => p.evaluate(o => Object.assign(window.at, o), o); await settle(p, 300); await go({ shut: true }); await p.waitForFunction(() => window.__app.game.windows.some(w => w.by != null), null, { timeout: 15000 }); for (let i = 1; i <= 5; i++) { await go({ x: .3 + i * .09, y: .3 + i * .09 }); await settle(p, 150); } await settle(p, 500); await go({ shut: false });
     await p.waitForFunction(() => window.__app.game.windows.length === 1 && window.__app.game.windows[0].by == null, null, { timeout: 15000 }); await settle(p, 200); await shot(p, 'rontgen'); assert.ok(await p.evaluate(() => { const w = window.__app.game.windows[0]; return Math.abs(w.a.x - w.b.x) > 300 && Math.abs(w.a.y - w.b.y) > 150; }));
     await go({ x: .1, y: .9 }); await p.click('#clear'); assert.equal(await p.evaluate(() => window.__app.game.windows.length), 0);
-    await p.click('#games'); await p.click('#g-pop'); await p.waitForFunction(() => window.__app.game.id === 'pop' && window.__app.game.t > .5, null, { timeout: 60000 }); assert.deepEqual(p.outside, []);
+    await p.click('#games'); await p.click('#g-pop'); await p.click('#modes [data-v=klasik]'); await p.waitForFunction(() => window.__app.game.id === 'pop' && window.__app.game.t > .5, null, { timeout: 60000 }); assert.deepEqual(p.outside, []);
   },
   async 'video kaydedilir'() {
     const p = await open('/tr/oyun/bateri/'); await start(p); await hands(p); await p.click('#rec'); await p.waitForSelector('#rec.on'); await p.waitForTimeout(2500); await shot(p, 'kayit'); await p.click('#rec');
@@ -168,7 +168,7 @@ const jobs = {
       const ctx = await browser.newContext(opt), p = await ctx.newPage(), got = []; p.on('pageerror', e => errors.push('kamerasız ' + e.message)); p.on('request', r => got.push(r.url()));
       await p.addInitScript(() => { window.asked = 0; navigator.mediaDevices.getUserMedia = () => { window.asked++; return Promise.reject(new DOMException('', 'NotAllowedError')); }; });
       await p.goto(URL_ + '/tr/oyun/tel-ve-boya/'); assert.equal(await p.locator('#go2').count(), 1, 'her oyunda düğme olur');
-      await p.goto(URL_ + '/tr/oyun/balon-patlat/'); await shot(p, `dokun-sayfa-${name}`); await p.click('#go2'); await p.waitForSelector('#cam:not([hidden])');
+      await p.goto(URL_ + '/tr/oyun/balon-patlat/'); await shot(p, `dokun-sayfa-${name}`); await p.click('#go2'); await p.waitForSelector('#cam:not([hidden])'); await p.click('#modes [data-v=klasik]');
       const hit = (x, y) => name === 'telefon' ? p.touchscreen.tap(x, y) : p.mouse.click(x, y);
       await p.waitForFunction(() => window.__app.game.items.some(i => i.y < window.__app.H * .8), null, { timeout: 20000 });
       for (let i = 0; i < 12 && !(await p.evaluate(() => window.__app.game.score)); i++) { const b = await p.evaluate(() => { const g = window.__app.game, r = document.getElementById('out').getBoundingClientRect(), i = g.items.toSorted((a, b) => a.y - b.y)[0]; return i && { x: r.left + i.x / g.W * r.width, y: r.top + i.y / g.H * r.height }; }); if (b) await hit(b.x, b.y); await p.waitForTimeout(120); }
@@ -204,13 +204,14 @@ const jobs = {
     }
   },
   async 'telefon dönünce puan korunur'() {
-    const p = await open('/tr/oyun/balon-patlat/'); await start(p); await hands(p); await p.waitForFunction(() => window.__app.game.t > 1, null, { timeout: 60000 });
+    const p = await open('/tr/oyun/balon-patlat/'); await start(p); await hands(p); await p.click('#modes [data-v=klasik]'); await p.waitForFunction(() => window.__app.game.t > 1, null, { timeout: 60000 });
     const [t, left] = await p.evaluate(() => { const g = window.__app.game, v = document.getElementById('src'), [w, h] = [v.videoWidth, v.videoHeight]; g.score = 37; Object.defineProperty(v, 'videoWidth', { get: () => h }); Object.defineProperty(v, 'videoHeight', { get: () => w }); return [g.t, g.left]; });
     await p.waitForFunction(() => window.__app.H > window.__app.W); const g = await p.evaluate(() => { const { score, t, left } = window.__app.game; return { score, t, left }; }); assert.ok(g.score >= 37, `puan ${g.score}`); assert.ok(g.t >= t && g.left <= left); await shot(p, 'dondu');
     await p.waitForFunction(x => window.__app.game.t > x + .5, g.t, { timeout: 60000 }); await p.context().close();
   },
   async 'kamera kesilince söylenir, yeniden açılınca puanla sürer'() {
-    const p = await open('/tr/oyun/balon-patlat/', { width: 390, height: 844 }); await start(p); await hands(p); await p.waitForFunction(() => window.__app.game.t > 1, null, { timeout: 60000 });
+    const p = await open('/tr/oyun/balon-patlat/', { width: 390, height: 844 }); await start(p); await hands(p, 'open', .04, -.3); await p.click('#modes [data-v=klasik]');   // el solda durur: dar ekranda ortadaki el sürüm düğmesini seçiyordu
+    await p.waitForFunction(() => window.__app.game.t > 1, null, { timeout: 60000 });
     const cut = () => p.evaluate(() => { const t = document.getElementById('src').srcObject.getVideoTracks()[0]; t.stop(); t.dispatchEvent(new Event('ended')); window.__app.game.score = 21; });
     await cut(); await p.waitForSelector('#fault:not([hidden])'); assert.equal(await p.textContent('#ftitle'), 'Kamera kapandı'); await shot(p, 'kamera-yok'); const t = await p.evaluate(() => window.__app.game.t); await p.waitForTimeout(800); assert.equal(await p.evaluate(() => window.__app.game.t), t, 'oyun durmalı');
     await p.evaluate(() => { const m = navigator.mediaDevices, real = m.getUserMedia.bind(m); let n = 0; m.getUserMedia = o => n++ ? real(o) : Promise.reject(new DOMException('', 'NotReadableError')); });
@@ -221,7 +222,7 @@ const jobs = {
     // Chromium iPhone gibi tanıtılır; "Videoyu Kaydet" seçeneği iPhone'un kendi ekranındadır, burada denenemez.
     const ctx = await browser.newContext({ viewport: { width: 393, height: 660 }, permissions: ['camera', 'microphone'], hasTouch: true, isMobile: true, userAgent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 26_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) CriOS/140.0 Mobile/15E148 Safari/604.1' }), p = await ctx.newPage(); p.on('pageerror', e => errors.push('iPhone ' + e.message));
     await p.addInitScript(() => { window.shares = []; navigator.canShare = () => true; navigator.share = async d => { window.shares.push([d.files[0].size, navigator.userActivation.isActive && !d.text]); }; });
-    await p.goto(URL_ + '/tr/oyun/balon-patlat/'); await start(p); await hands(p); await p.click('#rec'); await p.waitForSelector('#rec.on'); await p.waitForTimeout(1500); await p.click('#rec'); await p.waitForSelector('#done:not([hidden])');
+    await p.goto(URL_ + '/tr/oyun/balon-patlat/'); await start(p); await hands(p); await p.click('#modes [data-v=klasik]'); await p.click('#rec'); await p.waitForSelector('#rec.on'); await p.waitForTimeout(1500); await p.click('#rec'); await p.waitForSelector('#done:not([hidden])');
     assert.equal(await p.textContent('#save'), 'Fotoğraflar’a kaydet'); assert.match(await p.textContent('#smsg'), /Videoyu Kaydet/); const box = s => p.locator(s).boundingBox(), v = await box('#play'); for (const s of ['#save', '#link', '#again', '#adult', '#smsg']) { const b = await box(s); assert.ok(b.y >= v.y + v.height && b.y + b.height <= 660, s); } await shot(p, 'iphone-kayit');
     await p.evaluate(() => { Object.defineProperty(navigator, 'clipboard', { value: { writeText: async t => { window.copied = t; } } }); }); await p.click('#link'); assert.match(await p.textContent('#smsg'), /^Bağlantı kopyalandı/); assert.equal(await p.evaluate(() => window.copied), 'https://huppio.com/tr/oyun/balon-patlat/');
     await p.click('#save'); assert.equal(await p.evaluate(() => window.shares.length), 0); const [a, b] = (await p.textContent('#gsum')).match(/\d+/g); await p.fill('#gnum', '25'); await p.click('#gate button:not([type])'); assert.match(await p.textContent('#gmsg'), /^25 doğru değil/); await shot(p, 'iphone-soru');

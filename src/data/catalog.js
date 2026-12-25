@@ -79,6 +79,7 @@ import '../engine/chess.js';
 import '../engine/depot.js';
 import '../engine/brick.js';
 import '../engine/sling.js';
+import '../engine/balloons.js';
 import '../engine/sketch.js';
 import '../engine/lens.js';
 import { texts, playTexts, fill } from '../i18n/index.js';

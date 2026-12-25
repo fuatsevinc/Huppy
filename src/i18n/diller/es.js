@@ -158,6 +158,7 @@ export default {
     rpsCount: ['Piedra', 'Papel', 'Tijera', '¡Ya!'], rpsResult: ['Empate', '¡Ganaste!', 'Perdiste'], rpsHand: 'Enseña la mano', you: 'Tú', computer: 'Ordenador',
     bodyLost: 'No te veo, vuelve a la pantalla', bodyFront: 'Ponte delante de la cámara', bodyFeet: 'Aléjate, se deben ver tus pies', bodyHead: 'Aléjate, se debe ver tu cabeza', bodyRight: 'Un poco a la derecha', bodyLeft: 'Un poco a la izquierda', bodyNear: 'Acércate un poco', bodyGood: 'Perfecto, quédate así',
     robots: '¡Atrapa los robots!', roomsRule: ['Un robot por fila, columna y color', 'Los robots no pueden tocarse'],
+    popColor: 'Explota solo el color que se ve arriba',
     slingTips: { ku: 'Pellizca otra vez en el aire: se divide en tres', kr: 'Pellizca otra vez en el aire: acelera', tu: 'Toca en el aire: se divide en tres', tr: 'Toca en el aire: acelera' }, slingAgain: '¡Inténtalo otra vez!',
     xrayParts: ['Pulgar', 'Índice', 'Dedo corazón', 'Anular', 'Meñique', 'Muñeca', 'Palma'], xrayOnly: 'Que en la ventana solo se vea esto: {part}', xrayHa: '¡Ja, ja, ja!', xrayNote: 'Es un dibujo, no una radiografía real',
     xrayTasks: { el: 'Mete una mano entera en la ventana', kafa: 'Mete una cabeza en la ventana', gozler: 'Que se vean solo los ojos, la boca fuera', disler: 'Que se vean solo los dientes, los ojos fuera', agiz: 'Abre mucho la boca dentro de la ventana', elkafa: 'Una cabeza y una mano en la misma ventana', kafalar: 'Dos cabezas en una sola ventana', gulus: 'Abrid todos mucho la boca en una ventana' },
@@ -226,6 +227,7 @@ export default {
       molecule: { resim: 'Mira el dibujo', formul: 'Lee la fórmula', buyuk: 'Moléculas grandes' },
       float: { kolay: 'Cosas conocidas: desde 4 años', sasirtan: 'Cosas sorprendentes', uclu: 'Tres a la vez' },
       train: { renk: 'Colores: desde 4 años', sekil: 'Formas', ikisi: 'Color y forma', sayi: 'Números: desde 6 años' },
+      pop: { klasik: 'Clásico: 45 segundos', sakin: 'Tranquilo: desde 2 años', renk: 'Caza de colores: 3 vidas' },
       sling: { kolay: 'Fácil: desde 5 años', cam: 'Medio: cristal y muelles', usta: 'Experto: 3 vidas' },
       xray: { serbest: 'Libre: para toda la familia', gorev: 'Con retos: 90 segundos' },
       hours: { tam: 'Horas en punto: desde 6', bucuk: 'Media y cuarto', dakika: 'Cinco minutos', sonra: '¿Cuánto después?' },
@@ -295,9 +297,9 @@ export default {
     },
     pop: {
       name: 'Explota globos', how: 'Toca los globos con la punta de los dedos',
-      about: 'Los globos suben desde abajo y tú los explotas con la punta de los dedos. Tienes 45 segundos y cada vez van más rápido.',
-      steps: ['Ponte delante de la cámara con las manos en la imagen.', 'Toca un globo con la punta de cualquier dedo.', 'Explota todos los que puedas antes de que acabe el tiempo.'],
-      tips: ['Los globos dorados con +5 se escapan antes, ve primero a por ellos.', 'Cada quinto globo sin pausa suma 3 puntos.', 'Cuentan los cinco dedos: con la mano abierta llegas a más sitio.', 'Usa las dos manos, una para cada mitad de la pantalla.'],
+      about: 'Los globos suben desde abajo y tú los explotas con la punta de los dedos. En el clásico tienes 45 segundos y cada vez van más rápido. En el tranquilo, globos grandes suben despacio y sueltan frutas y estrellas. En la caza de colores solo explotas el color que se pide.',
+      steps: ['Ponte delante de la cámara con las manos en la imagen.', 'Toca un globo con la punta de cualquier dedo.', 'Explota todos los que puedas antes de que se acaben el tiempo o las vidas.'],
+      tips: ['Los globos dorados con +5 se escapan antes, ve primero a por ellos.', 'Cada quinto globo sin pausa suma 3 puntos.', 'Cuentan los cinco dedos: con la mano abierta llegas a más sitio.', 'Usa las dos manos, una para cada mitad de la pantalla.', 'El globo con estrella explota todos los globos de la pantalla y el gigante necesita tres toques.', 'En la caza de colores cada color tiene también su forma, así que puedes guiarte por ella.'],
     },
     aim: {
       name: 'Dispara globos', how: 'Apunta con el dedo y junta tres globos del mismo color',

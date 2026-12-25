@@ -158,6 +158,7 @@ export default {
     rpsCount: ['Pierre', 'Feuille', 'Ciseaux', 'Montre !'], rpsResult: ['Égalité', 'Gagné !', 'Perdu'], rpsHand: 'Montre ta main', you: 'Toi', computer: 'Ordinateur',
     bodyLost: 'Je ne te vois plus, reviens', bodyFront: 'Place-toi devant la caméra', bodyFeet: 'Recule, on doit voir tes pieds', bodyHead: 'Recule, on doit voir ta tête', bodyRight: 'Un peu à droite', bodyLeft: 'Un peu à gauche', bodyNear: 'Approche-toi un peu', bodyGood: 'Parfait, reste comme ça',
     robots: 'Attrape les robots !', roomsRule: ['Un robot par ligne, colonne et couleur', 'Les robots ne se touchent jamais'],
+    popColor: 'Éclate seulement la couleur montrée en haut',
     slingTips: { ku: 'Pince encore en vol : il se divise en trois', kr: 'Pince encore en vol : il accélère', tu: 'Touche en vol : il se divise en trois', tr: 'Touche en vol : il accélère' }, slingAgain: 'Essaie encore !',
     xrayParts: ['Pouce', 'Index', 'Majeur', 'Annulaire', 'Auriculaire', 'Poignet', 'Paume'], xrayOnly: 'Montre seulement ceci dans la fenêtre : {part}', xrayHa: 'Ha ha ha !', xrayNote: 'C’est un dessin, pas une vraie radio',
     xrayTasks: { el: 'Mets une main entière dans la fenêtre', kafa: 'Mets une tête dans la fenêtre', gozler: 'Montre seulement les yeux, la bouche reste dehors', disler: 'Montre seulement les dents, les yeux restent dehors', agiz: 'Ouvre grand la bouche dans la fenêtre', elkafa: 'Mets une tête et une main dans la même fenêtre', kafalar: 'Mettez deux têtes dans une seule fenêtre', gulus: 'Ouvrez tous grand la bouche dans une fenêtre' },
@@ -226,6 +227,7 @@ export default {
       molecule: { resim: 'Regarde l’image', formul: 'Lis la formule', buyuk: 'Grandes molécules' },
       float: { kolay: 'Objets connus : dès 4 ans', sasirtan: 'Objets surprenants', uclu: 'Trois à la fois' },
       train: { renk: 'Couleurs : dès 4 ans', sekil: 'Formes', ikisi: 'Couleur et forme', sayi: 'Nombres : dès 6 ans' },
+      pop: { klasik: 'Classique : 45 secondes', sakin: 'Calme : dès 2 ans', renk: 'Chasse aux couleurs : 3 vies' },
       sling: { kolay: 'Facile : dès 5 ans', cam: 'Moyen : verre et ressorts', usta: 'Expert : 3 vies' },
       xray: { serbest: 'Libre : pour toute la famille', gorev: 'Missions : 90 secondes' },
       hours: { tam: 'Heures pile : dès 6 ans', bucuk: 'Demies et quarts', dakika: 'Cinq minutes', sonra: 'Combien plus tard ?' },
@@ -295,9 +297,9 @@ export default {
     },
     pop: {
       name: 'Éclate-ballons', how: 'Touche les ballons du bout des doigts',
-      about: 'Les ballons montent du bas de l’écran et tu les fais éclater du bout des doigts. Tu as 45 secondes et ils vont de plus en plus vite.',
-      steps: ['Place-toi devant la caméra, les mains dans l’image.', 'Touche un ballon avec le bout de n’importe quel doigt.', 'Éclates-en le plus possible avant la fin du temps.'],
-      tips: ['Les ballons dorés marqués +5 filent plus vite, vise-les d’abord.', 'Chaque cinquième ballon éclaté sans pause ajoute 3 points.', 'Tes cinq doigts comptent : main ouverte, tu couvres plus de place.', 'Utilise les deux mains, une pour chaque moitié de l’écran.'],
+      about: 'Les ballons montent du bas de l’écran et tu les fais éclater du bout des doigts. En classique, tu as 45 secondes et ils vont de plus en plus vite. En calme, de gros ballons montent doucement et laissent tomber des fruits et des étoiles. Dans la chasse aux couleurs, seule la couleur demandée compte.',
+      steps: ['Place-toi devant la caméra, les mains dans l’image.', 'Touche un ballon avec le bout de n’importe quel doigt.', 'Éclates-en le plus possible avant la fin du temps ou de tes vies.'],
+      tips: ['Les ballons dorés marqués +5 filent plus vite, vise-les d’abord.', 'Chaque cinquième ballon éclaté sans pause ajoute 3 points.', 'Tes cinq doigts comptent : main ouverte, tu couvres plus de place.', 'Utilise les deux mains, une pour chaque moitié de l’écran.', 'Le ballon étoilé fait éclater tous les ballons à l’écran, et le ballon géant demande trois touches.', 'Dans la chasse aux couleurs, chaque couleur a aussi sa forme : tu peux t’y fier.'],
     },
     aim: {
       name: 'Tir de ballons', how: 'Vise avec le doigt et réunis trois ballons de la même couleur',

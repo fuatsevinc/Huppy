@@ -80,6 +80,7 @@ import { ATOMS, MOLECULES, newOrders } from '../src/engine/molecule.js';
 import { newPool, THINGS } from '../src/engine/float.js';
 import { newTrain, same, WAGONS } from '../src/engine/train.js';
 import { LEVELS, PULL, REST, advance, build, power, shoot as launch } from '../src/engine/sling.js';
+import '../src/engine/balloons.js';
 import { LOOP, MOST, notesAt, pitchAt, STEP, STEPS } from '../src/engine/sketch.js';
 import { digital, newTime, RULES as HOURS } from '../src/engine/hours.js';
 import { fewest, newOrder } from '../src/engine/pizza.js';
@@ -131,7 +132,8 @@ const smart = {
 smart.kick = (() => { let x = 640; return g => { const b = g.items[0]; if (b) x += Math.max(-25, Math.min(25, b.x - 85 - x)); return { x, q: b && b.vy > 0 && b.y > 500 ? { tr: 24, sr: 6 } : {} }; }; })();
 smart.keeper = g => { const s = g.shots?.[0]; if (!s) return {}; const side = s.x > 640 ? 1 : -1; if (s.y > HIP + S * .13) { const a = 35, x = s.x - side * S * .37; return { x, q: side > 0 ? { tr: a, sr: a } : { tl: a, sl: a } }; } const sh = HIP - S * .33, a = Math.atan2(Math.abs(s.x - 640) - S * .11, s.y - sh) * 180 / Math.PI, x = s.x - side * (S * .11 + Math.sin(a * Math.PI / 180) * S * .3); return { x, q: side > 0 ? { ar: a, fr: a } : { al: a, fl: a } }; };
 smart.fight = (() => { let k = 0; return g => { const t = g.pads_?.[0]; k = (k + 1) % 4; if (!t || k < 2) return {}; const side = t.x > 640 ? 1 : -1, o = t.foot ? { x: 640 + side * S * .065, y: HIP } : { x: 640 + side * S * .11, y: HIP - S * .33 }, a = Math.atan2(Math.abs(t.x - o.x), t.y - o.y) * 180 / Math.PI; return { q: t.foot ? (side > 0 ? { tr: a, sr: a } : { tl: a, sl: a }) : (side > 0 ? { ar: a, fr: a } : { al: a, fl: a }) }; }; })();
-for (const id of ['kick', 'keeper', 'dodge', 'pose', 'fight']) test(`${id}: iyi oynayan puan alır`, () => { const g = playBody(id, smart[id], 60); assert.ok(g.score >= 8, `puan ${g.score}, can ${g.lives}`); });
+// Kalecide şutların yeri rastgeledir: 2000 oyunun binde beşi şanssız başlayıp 8'in altında bitti. Bu yüzden beş oyunun ortancasına bakılır.
+for (const id of ['kick', 'keeper', 'dodge', 'pose', 'fight']) test(`${id}: iyi oynayan puan alır`, () => { const all = Array.from({ length: id === 'keeper' ? 5 : 1 }, () => playBody(id, smart[id], 60).score).sort((a, b) => a - b), score = all[all.length >> 1]; assert.ok(score >= 8, `puanlar ${all}`); });
 for (const id of ['kick', 'keeper', 'dodge', 'pose']) test(`${id}: kıpırdamayan kaybeder`, () => { const g = playBody(id, null, 90); assert.ok(g.over, `bitmedi, puan ${g.score}`); });
 test('vücut görünmeden oyun başlamaz, kaybolunca durur', () => {
   const g = playBody('keeper', () => ({ hidden: true }), 5); assert.equal(g.t, 0); assert.ok(g.ask_.has('Kameranın karşısına geç'));
@@ -3055,4 +3057,39 @@ test('robot deposu: kamerada çimdikle taşınır, doğru kamyonda kendiliğinde
 test('robot deposu: raf ve kamyonlar her ekrana sığar, on dilin yazıları tamdır', async () => {
   for (const mode of Object.keys(DEPOT)) for (const [W, H] of [[1280, 720], [1280, 640], [1280, 590], [960, 720], [640, 1280], [720, 1280], [640, 960], [720, 960]]) for (const touch of [true, false]) { const g = new Game('depot', W, H, null, { touch, mode }), P = g.depotPlace(), S = P.shelf; assert.ok(P.r >= g.U * .045, `${mode} ${W}x${H} ${P.r / g.U}`); for (let i = 0; i < P.R.bays; i++) { const b = g.depot_ ? 0 : { x: P.cx + (i - (P.R.bays - 1) / 2) * P.step, y: P.cy }; assert.ok(b.x - P.bw / 2 > 0 && b.x + P.bw / 2 < W && b.y - P.bh / 2 >= S.y + S.h && b.y + P.bh / 2 < H * (W > H ? .95 : .9), `${mode} ${W}x${H}`); } assert.ok(P.step >= P.bw); }
   const find = o => o?.depotWords ? o : o && typeof o === 'object' ? Object.values(o).map(find).find(Boolean) : null; for (const l of ['tr', 'de', 'en', 'fr', 'es', 'it', 'nl', 'pt', 'vi', 'ja']) assert.equal(new Set(find({ ...(await import(`../src/i18n/diller/${l}.js`)) }).depotWords).size, 9, l);
+});
+
+// ---- Balon patlat
+const popGame = (mode, W = 1280, H = 720, touch = true) => { const g = new Game('pop', W, H, null, { mode, touch }); g.wait = 0; g.next = 99; return g; };
+const finger = (x, y, o = {}) => ({ l: Array.from({ length: 21 }, () => ({ x, y, z: 0 })), hs: 80, tap: true, ...o });
+const airball = (g, o) => { const r = g.U * .1, i = { own: true, kind: 'balon1', type: '', gold: false, c: 1, col: '#1e7bff', r, x: g.W / 2, y: g.H * .6, vy: 0, w: 0, a: 0, left: 1, hitAt: -9, ...o }; g.items.push(i); return i; };
+test('balon patlat: yıldızlı balon ekrandaki bütün balonları patlatır, ekranın altındakine dokunmaz', () => {
+  const g = popGame('klasik'), s = airball(g, { type: 'yıldızlı', x: 300 }), a = airball(g, { x: 700 }), b = airball(g, { x: 1100, gold: true }), low = airball(g, { x: 900, y: g.H * 1.2 });
+  g.update(.016, [finger(s.x, s.y)]); assert.ok(s.dead); assert.equal(g.score, 1); assert.ok(!a.dead);
+  for (let i = 0; i < 90; i++) g.update(.016, []); assert.ok(a.dead && b.dead && !low.dead); assert.equal(g.score, 7);
+});
+test('balon patlat: dev balon ayrı ayrı üç dokunuşta patlar, tek dokunuş sayılmaz', () => {
+  const g = popGame('klasik'), d = airball(g, { type: 'dev', left: 3, r: g.U * .185 }), hit = () => g.update(.016, [finger(d.x, d.y)]);
+  hit(); hit(); hit(); assert.equal(d.left, 2); for (let i = 0; i < 25; i++) g.update(.016, []); hit(); assert.equal(d.left, 1); assert.ok(!d.dead); for (let i = 0; i < 25; i++) g.update(.016, []); hit(); assert.ok(d.dead); assert.equal(g.score, 7);
+});
+test('balon patlat: renk avında doğru renk puan, yanlış renk can götürür; duran parmağa değen balon sayılmaz', () => {
+  const g = popGame('renk'); g.update(.016, []); const Q = g.pop_; assert.equal(g.lives, 3); assert.equal(g.left, 0); Q.safe = 0; const wrong = (Q.want + 1) % 5;
+  const a = airball(g, { c: wrong }); const still = finger(a.x, a.y, { tap: false }); g.update(.016, [still]); g.update(.016, [still]); assert.equal(g.lives, 3); assert.ok(!a.dead);
+  g.update(.016, [finger(a.x, a.y)]); assert.equal(g.lives, 2); assert.ok(a.dead); assert.equal(g.score, 0);
+  const b = airball(g, { c: wrong }); g.update(.016, [finger(b.x, b.y)]); assert.equal(g.lives, 2, 'yanlıştan hemen sonra bir daha can gitmez'); b.dead = true;
+  const first = Q.want; for (let i = 0; i < 5; i++) { const c = airball(g, { c: Q.want }); g.update(.016, [finger(c.x, c.y)]); assert.ok(c.dead); } assert.notEqual(Q.want, first); assert.ok(Q.safe > 1); assert.equal(g.score, 8);
+});
+test('balon patlat: sakin sürümde bütün el sayılır, hız artmaz, balondan armağan düşer', () => {
+  const g = popGame('sakin'); assert.equal(g.left, 60); const a = airball(g, { r: g.U * .15 }), h = finger(20, 20, { tap: false }); h.l[0] = { x: a.x, y: a.y, z: 0 }; g.update(.016, [h]); assert.ok(a.dead); assert.equal(g.pop_.gifts.length, 1);
+  g.next = 0; for (let i = 0; i < 3500; i++) { g.update(.016, []); for (const b of g.items) { assert.ok(b.vy <= g.U * .19 + .01); assert.equal(b.type === 'dev' || b.type === 'yıldızlı', false); } } assert.equal(g.level, 1); assert.equal(g.lives, 0);
+});
+test('balon patlat: balon düğmelerin altına girmeden solar, ortadan serbestçe çıkar', () => {
+  for (const [W, H] of [[1280, 720], [390, 844], [844, 390]]) { const g = popGame('klasik', W, H), a = airball(g, { x: g.U * .3, y: g.U * .14 }); g.update(.016, [finger(a.x, a.y)]); assert.equal(g.score, 0); a.vy = g.U; g.update(.05, []); assert.ok(a.dead); }
+  const g = popGame('klasik'), a = airball(g, { x: 500, y: 60 }); g.update(.016, [finger(a.x, a.y)]); assert.equal(g.score, 1);
+});
+test('balon patlat: balonlar ekranın yanından taşmaz; eski rekor klasik sürümde kalır; tanıtımda özel balon çıkmaz', () => {
+  for (const mode of ['klasik', 'sakin', 'renk']) for (const [W, H] of [[1280, 720], [390, 844]]) { const g = popGame(mode, W, H); g.next = 0; for (let i = 0; i < 2400 && !g.over; i++) { g.update(.016, []); for (const b of g.items) assert.ok(b.x > b.r * .9 && b.x < W - b.r * .9, `${mode} ${b.x}`); } }
+  const old = globalThis.localStorage; Object.defineProperty(globalThis, 'localStorage', { value: { getItem: k => k === 'rekor-pop' ? '41' : null, setItem() {} }, configurable: true, writable: true });
+  try { const g = popGame('klasik', 1280, 720, false); g.met = true; g.update(.016, [finger(1, 1)]); assert.equal(g.best, 41); const c = popGame('sakin', 1280, 720, false); c.met = true; c.update(.016, [finger(1, 1)]); assert.equal(c.best, 0); } finally { Object.defineProperty(globalThis, 'localStorage', { value: old, configurable: true, writable: true }); }
+  const d = new Game('pop', 600, 400, null); d.demo = true; d.wait = 0; for (let i = 0; i < 3000; i++) { d.left = 99; d.t = 20; d.update(.016, []); assert.ok(d.items.every(b => b.type === '' || b.type === 'altın')); }
 });

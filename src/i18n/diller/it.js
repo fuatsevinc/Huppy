@@ -158,6 +158,7 @@ export default {
     rpsCount: ['Sasso', 'Carta', 'Forbici', 'Mostra!'], rpsResult: ['Pareggio', 'Hai vinto!', 'Hai perso'], rpsHand: 'Mostra la mano', you: 'Tu', computer: 'Computer',
     bodyLost: 'Non ti vedo, torna davanti', bodyFront: 'Mettiti davanti alla fotocamera', bodyFeet: 'Vai indietro, mostra i piedi', bodyHead: 'Vai indietro, mostra la testa', bodyRight: 'Un po’ a destra', bodyLeft: 'Un po’ a sinistra', bodyNear: 'Avvicinati un po’', bodyGood: 'Perfetto, resta così',
     robots: 'Acchiappa i robot!', roomsRule: ['Un robot per riga, colonna e colore', 'I robot non possono toccarsi'],
+    popColor: 'Scoppia solo il colore mostrato in alto',
     slingTips: { ku: 'Pizzica ancora in volo: si divide in tre', kr: 'Pizzica ancora in volo: accelera', tu: 'Tocca in volo: si divide in tre', tr: 'Tocca in volo: accelera' }, slingAgain: 'Riprova!',
     xrayParts: ['Pollice', 'Indice', 'Medio', 'Anulare', 'Mignolo', 'Polso', 'Palmo'], xrayOnly: 'Nella finestra si veda solo questo: {part}', xrayHa: 'Ah ah ah!', xrayNote: 'È un disegno, non una vera radiografia',
     xrayTasks: { el: 'Metti una mano intera nella finestra', kafa: 'Metti una testa nella finestra', gozler: 'Solo gli occhi nella finestra, la bocca fuori', disler: 'Solo i denti nella finestra, gli occhi fuori', agiz: 'Spalanca la bocca dentro la finestra', elkafa: 'Una testa e una mano nella stessa finestra', kafalar: 'Due teste in una sola finestra', gulus: 'Spalancate tutti la bocca in una finestra' },
@@ -226,6 +227,7 @@ export default {
       molecule: { resim: 'Guarda il disegno', formul: 'Leggi la formula', buyuk: 'Molecole grandi' },
       float: { kolay: 'Oggetti conosciuti: da 4 anni', sasirtan: 'Oggetti sorprendenti', uclu: 'Tre alla volta' },
       train: { renk: 'Colori: da 4 anni', sekil: 'Forme', ikisi: 'Colore e forma', sayi: 'Numeri: da 6 anni' },
+      pop: { klasik: 'Classico: 45 secondi', sakin: 'Tranquillo: da 2 anni', renk: 'Caccia al colore: 3 vite' },
       sling: { kolay: 'Facile: da 5 anni', cam: 'Medio: vetro e molle', usta: 'Esperto: 3 vite' },
       xray: { serbest: 'Libero: per tutta la famiglia', gorev: 'Con missioni: 90 secondi' },
       hours: { tam: 'Ore intere: da 6 anni', bucuk: 'Mezza e quarti', dakika: 'Cinque minuti', sonra: 'Quanto dopo?' },
@@ -295,9 +297,9 @@ export default {
     },
     pop: {
       name: 'Scoppia palloncini', how: 'Tocca i palloncini con la punta delle dita',
-      about: 'I palloncini salgono dal basso e tu li fai scoppiare con la punta delle dita. Hai 45 secondi e diventano sempre più veloci.',
-      steps: ['Mettiti davanti alla fotocamera con le mani nell’immagine.', 'Tocca un palloncino con la punta di un dito qualsiasi.', 'Fanne scoppiare più che puoi prima che finisca il tempo.'],
-      tips: ['I palloncini dorati con +5 scappano prima, prendili per primi.', 'Ogni quinto palloncino senza pause aggiunge 3 punti.', 'Contano tutte e cinque le dita: con la mano aperta arrivi più lontano.', 'Usa due mani, una per ogni metà dello schermo.'],
+      about: 'I palloncini salgono dal basso e tu li fai scoppiare con la punta delle dita. Nel classico hai 45 secondi e diventano sempre più veloci. Nel tranquillo palloncini grandi salgono piano e lasciano cadere frutta e stelle. Nella caccia al colore scoppi solo il colore richiesto.',
+      steps: ['Mettiti davanti alla fotocamera con le mani nell’immagine.', 'Tocca un palloncino con la punta di un dito qualsiasi.', 'Fanne scoppiare più che puoi prima che finiscano il tempo o le vite.'],
+      tips: ['I palloncini dorati con +5 scappano prima, prendili per primi.', 'Ogni quinto palloncino senza pause aggiunge 3 punti.', 'Contano tutte e cinque le dita: con la mano aperta arrivi più lontano.', 'Usa due mani, una per ogni metà dello schermo.', 'Il palloncino con la stella fa scoppiare tutti quelli sullo schermo, quello gigante va toccato tre volte.', 'Nella caccia al colore ogni colore ha anche una forma: puoi guardare quella.'],
     },
     aim: {
       name: 'Spara palloncini', how: 'Mira con il dito e unisci tre palloncini dello stesso colore',

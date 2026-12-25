@@ -158,6 +158,7 @@ export default {
     rpsCount: ['Schere', 'Stein', 'Papier', 'Zeig!'], rpsResult: ['Unentschieden', 'Gewonnen!', 'Verloren'], rpsHand: 'Zeig deine Hand', you: 'Du', computer: 'Computer',
     bodyLost: 'Ich sehe dich nicht, komm zurück', bodyFront: 'Stell dich vor die Kamera', bodyFeet: 'Geh zurück, bis man deine Füße sieht', bodyHead: 'Geh zurück, bis man deinen Kopf sieht', bodyRight: 'Etwas nach rechts', bodyLeft: 'Etwas nach links', bodyNear: 'Komm etwas näher', bodyGood: 'Super, bleib so',
     robots: 'Fang die Roboter!', roomsRule: ['Ein Roboter pro Zeile, Spalte und Farbe', 'Roboter dürfen sich nicht berühren'],
+    popColor: 'Lass nur Ballons in der Farbe oben platzen',
     slingTips: { ku: 'Im Flug noch mal zusammendrücken: Er teilt sich in drei', kr: 'Im Flug noch mal zusammendrücken: Er wird schneller', tu: 'Im Flug tippen: Er teilt sich in drei', tr: 'Im Flug tippen: Er wird schneller' }, slingAgain: 'Versuch es noch mal!',
     xrayParts: ['Daumen', 'Zeigefinger', 'Mittelfinger', 'Ringfinger', 'Kleiner Finger', 'Handgelenk', 'Handfläche'], xrayOnly: 'Nur das soll im Fenster sein: {part}', xrayHa: 'Ha ha ha!', xrayNote: 'Das ist eine Zeichnung, kein echtes Röntgenbild',
     xrayTasks: { el: 'Bring eine ganze Hand ins Fenster', kafa: 'Bring einen Kopf ins Fenster', gozler: 'Nur die Augen ins Fenster, der Mund bleibt draußen', disler: 'Nur die Zähne ins Fenster, die Augen bleiben draußen', agiz: 'Mach im Fenster den Mund ganz weit auf', elkafa: 'Ein Kopf und eine Hand in dasselbe Fenster', kafalar: 'Zwei Köpfe in ein Fenster', gulus: 'Alle machen im Fenster den Mund weit auf' },
@@ -226,6 +227,7 @@ export default {
       molecule: { resim: 'Schau auf das Bild', formul: 'Lies die Formel', buyuk: 'Große Moleküle' },
       float: { kolay: 'Bekannte Dinge: ab 4 Jahren', sasirtan: 'Überraschende Dinge', uclu: 'Drei auf einmal' },
       train: { renk: 'Farben: ab 4 Jahren', sekil: 'Formen', ikisi: 'Farbe und Form', sayi: 'Zahlen: ab 6 Jahren' },
+      pop: { klasik: 'Klassisch: 45 Sekunden', sakin: 'Ruhig: ab 2 Jahren', renk: 'Farbenjagd: 3 Leben' },
       sling: { kolay: 'Leicht: ab 5 Jahren', cam: 'Mittel: Glas und Federn', usta: 'Meister: 3 Leben' },
       xray: { serbest: 'Frei: Spaß für alle', gorev: 'Mit Aufgaben: 90 Sekunden' },
       hours: { tam: 'Volle Stunden: ab 6', bucuk: 'Halb und Viertel', dakika: 'Fünf Minuten', sonra: 'Wie viel später?' },
@@ -295,9 +297,9 @@ export default {
     },
     pop: {
       name: 'Ballons platzen', how: 'Berühr die Ballons mit den Fingerspitzen',
-      about: 'Ballons steigen von unten auf und du lässt sie mit den Fingerspitzen platzen. Du hast 45 Sekunden und die Ballons werden immer schneller.',
-      steps: ['Stell dich vor die Kamera, sodass deine Hände im Bild sind.', 'Berühr einen Ballon mit der Spitze eines beliebigen Fingers.', 'Lass so viele Ballons platzen, wie du kannst, bevor die Zeit um ist.'],
-      tips: ['Goldene Ballons mit +5 sind schneller weg, hol sie dir zuerst.', 'Jeder fünfte Ballon ohne Pause bringt 3 Punkte extra.', 'Alle fünf Finger zählen: Mit offener Hand erreichst du mehr.', 'Nimm beide Hände, jede übernimmt eine Hälfte des Bildschirms.'],
+      about: 'Ballons steigen von unten auf und du lässt sie mit den Fingerspitzen platzen. Klassisch hast du 45 Sekunden und die Ballons werden immer schneller. In der ruhigen Version schweben große Ballons langsam nach oben, und Obst und Sterne fallen heraus. Bei der Farbenjagd zählt nur die gesuchte Farbe.',
+      steps: ['Stell dich vor die Kamera, sodass deine Hände im Bild sind.', 'Berühr einen Ballon mit der Spitze eines beliebigen Fingers.', 'Lass so viele Ballons platzen, wie du kannst, bevor Zeit oder Leben aufgebraucht sind.'],
+      tips: ['Goldene Ballons mit +5 sind schneller weg, hol sie dir zuerst.', 'Jeder fünfte Ballon ohne Pause bringt 3 Punkte extra.', 'Alle fünf Finger zählen: Mit offener Hand erreichst du mehr.', 'Nimm beide Hände, jede übernimmt eine Hälfte des Bildschirms.', 'Der Sternballon lässt alle Ballons auf dem Bildschirm platzen, den Riesenballon musst du dreimal berühren.', 'Bei der Farbenjagd hat jede Farbe auch eine Form, an der du sie erkennst.'],
     },
     aim: {
       name: 'Ballons abschießen', how: 'Ziele mit dem Finger und bring drei gleiche Farben zusammen',
