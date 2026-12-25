@@ -2573,3 +2573,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Testler:** 670 kural testi, derleme, tarayıcı ve video testi geçti. Reklam testi burada çalışmadı. Gerçek telefon, kamera ve çocukla denenmedi.
 - **ChatGPT'den istenen:** Asıl kapak (3:2 ve kare) ve simge. Oyuncunun mıknatısı yeşil, topu kaçıran mıknatıs kırmızı kalsın.
 - **Rapor:** Parmağını mıknatıs gibi kullanıp çelik topu labirentten geçirdiğin yeni oyun hazır.
+
+### 2026-12-25 | Claude (site) | HUP-209 | Canlı dala alındı (5cb7a5c) | Mıknatıs labirenti | PR 138
+
+- GitHub testi ve deneme yayını birleştirmeden önce yeşildi. Gerçek telefonda denenmedi, kapağı geçici.
+- **Rapor:** Mıknatıs labirenti yayında: çocuk parmağıyla çelik topu çekip labirentten çıkarıyor.
