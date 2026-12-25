@@ -2719,3 +2719,12 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - Fuat karar kartında "Testler geçince yayınla" seçeneğini seçti. GitHub testi birleştirmeden önce yeşildi. Gerçek telefonda denenmedi.
 - **Rapor:** Kamerasız oynanan beş beden oyununda oyuncu artık maskotumuz, takip çizgileri de üstünde görünüyor.
+
+### 2026-12-25 | Claude (kaleci maskotu konuşması) | HUP-217 | Hazır, Fuat'ın onayı bekleniyor | Maskot öteki yerlerde de | [PR 145](https://github.com/fuatsevinc/Huppy/pull/145)
+
+- **Fuat'ın sözü:** "Harika olmuş bu şekilde olan tüm oyunlarda bu şekilde revize edelim"
+- **Yapılan:** Ana sayfadaki dokuz hareketli kart, beden oyunlarının "karşıya geç" ekranı, Kaç parmak'taki çizilmiş el, Kaleci ve Poz ver simgeleri maskota ve takip çizgilerine geçti. Commit başlığında yanlışlıkla HUP-216 yazıyor.
+- **Değişmeyen:** Röntgen merceği (insan kemikleri görünüyor) ve çocuk resimli kapaklar.
+- **Dal ve deneme:** `claude/project-thread-s1u6lh`, https://claude-project-thread-s1u6lh.huppio.pages.dev/tr/
+- **Testler:** Kural testleri, derleme ve tarayıcı testi geçti. Gerçek telefonda denenmedi.
+- **Rapor:** Düz figürün ve düz elin kaldığı kartlar ve ekranlar da maskotumuza geçti, denemeye hazır.
