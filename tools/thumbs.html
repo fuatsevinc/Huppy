@@ -39,12 +39,14 @@ async function shareCard(lang) {
 }
 // Bu oyunların özel kapakları public/kapaklar altında tutuluyor.
 const customCovers = new Set(["sax","trumpet","guitar","violin","beat","kick","keeper","dodge","fight","pose","pop","catch","slice","mole","ball","pong","drums","piano","wave","simon","rps","free","xray"]);
+// Maskotun eli, eldiveni ve pozu tools/maskot/kukla.mjs ile üretilir.
+const mascot = new Set(['el', 'eldiven', 'poz']);
 window.names = [...CATALOG.map(g => g.id), ...Object.keys(PROPS), ...Object.keys(ROLL).map(n => n + '-tur'), ...Object.keys(PLANET_ART).map(k => 'kure-' + k), 'og', 'simge'];
 window.run = async (want = window.names) => {
   await Promise.all(['700', '800'].map(w => document.fonts.load(w + ' 40px Rubik', 'Sığ+5'))); const out = {};
   for (const n of want) {
     const g = CATALOG.find(g => g.id === n);
-    if (g && customCovers.has(g.id)) continue;
+    if (g && customCovers.has(g.id) || mascot.has(n)) continue;
     if (g) { const c = cover(n, prop), [ox, side] = SQUARE[n] || [600, 800]; out[`kapaklar/${g.slug}.webp`] = fit(c, 720, 480).toDataURL('image/webp', .86); out[`kapaklar/${g.slug}-kare.webp`] = fit(c, 640, 640, ox - side / 2, 800 - side, side, side).toDataURL('image/webp', .84); }
     else if (PROPS[n]) out[spriteFile(n)] = fit(prop(n, 4), 400, 400).toDataURL('image/webp', .88);
     else if (ROLL[n.slice(0, -4)] && n.endsWith('-tur')) out[spriteFile(n)] = roll(n.slice(0, -4)).toDataURL('image/webp', .86);

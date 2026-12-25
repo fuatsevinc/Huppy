@@ -1,16 +1,17 @@
 // Kamerasız oynama: parmak, fare ve klavye, kameranın vereceği el ve beden noktalarına çevrilir. Oyunların kuralları değişmez.
 import { bodyAt, drawBody } from './body.js';
 import { handAt } from './hand.js';
+import { Mood, drawKukla, drawLines } from './kukla.js';
 const TAU = Math.PI * 2, clamp = (v, a, b) => Math.min(b, Math.max(a, v)), RPS = { taş: 'point', kağıt: 'open', makas: 'scissors' };
 
 // Kamerasız oynanan oyunlar. Fuat'ın kararı: her oyun kamerasız da oynanır, yeni oyun bu listeye de eklenir (testi var).
-export const TOUCH = new Set(['sketch', 'catch', 'pop', 'quiz', 'trace', 'seek', 'pairs', 'row', 'hockey', 'color', 'rooms', 'count', 'circuit', 'differ', 'beam', 'scale', 'pizza', 'hours', 'train', 'float', 'molecule', 'homes', 'recycle', 'words', 'sea', 'shade', 'maze', 'brick', 'compass', 'puppet', 'route', 'cashier', 'treasure', 'tug', 'prism', 'gears', 'atom', 'acid', 'split', 'echo', 'chain', 'solar', 'atlas', 'grow', 'weather', 'onset', 'lingo', 'sleuth', 'dig', 'lamp', 'boxes', 'facts', 'mask', 'sling', 'xray', 'slice', 'ball', 'mole', 'pong', 'simon', 'rps', 'beat', 'drums', 'piano', 'wave', 'kick', 'keeper', 'dodge', 'fight', 'foam', 'sax', 'trumpet', 'guitar', 'violin', 'pose', 'free', 'shapes', 'slime', 'aim']);
+export const TOUCH = new Set(['sketch', 'catch', 'pop', 'quiz', 'trace', 'seek', 'pairs', 'row', 'hockey', 'color', 'rooms', 'count', 'circuit', 'differ', 'beam', 'scale', 'pizza', 'hours', 'train', 'float', 'molecule', 'homes', 'recycle', 'words', 'sea', 'shade', 'maze', 'brick', 'compass', 'puppet', 'route', 'cashier', 'treasure', 'tug', 'prism', 'gears', 'atom', 'acid', 'split', 'echo', 'chain', 'solar', 'atlas', 'grow', 'weather', 'onset', 'lingo', 'sleuth', 'dig', 'lamp', 'boxes', 'facts', 'mask', 'statue', 'angles', 'graph', 'lever', 'orbit', 'bridge', 'magnet', 'periodic', 'equation', 'matter', 'germs', 'sling', 'xray', 'slice', 'ball', 'mole', 'pong', 'simon', 'rps', 'beat', 'drums', 'piano', 'wave', 'kick', 'keeper', 'dodge', 'fight', 'foam', 'sax', 'trumpet', 'guitar', 'violin', 'pose', 'free', 'shapes', 'slime', 'aim']);
 // Farenin basmadan da el sayıldığı oyunlar. Ötekilerde tıklamak gerekir, yoksa üstünden geçmek vuruş olurdu.
-const HOVER = new Set(['catch', 'aim', 'seek', 'slice', 'ball', 'pong', 'kick', 'keeper', 'foam', 'hockey', 'beam', 'brick', 'dig', 'lamp']);
+const HOVER = new Set(['catch', 'germs', 'matter', 'magnet', 'aim', 'seek', 'slice', 'ball', 'pong', 'kick', 'keeper', 'foam', 'hockey', 'beam', 'brick', 'dig', 'lamp', 'statue']);
 const DUO = new Set(['hockey', 'beam', 'brick']);
 const ARROWS = { ArrowUp: [0, -1], ArrowDown: [0, 1], ArrowLeft: [-1, 0], ArrowRight: [1, 0], w: [0, -1], s: [0, 1], a: [-1, 0], d: [1, 0] };
 // Sayı tuşlarıyla doğrudan vurulan yerler.
-const spots = g => ({ color: () => g.colorSpots(), count: () => g.countSpots(), circuit: () => g.circuitSpots(), differ: () => g.differSpots(), beam: () => g.beamSpots(), scale: () => g.scaleSpots(), pizza: () => g.pizzaSpots(), hours: () => g.hoursSpots(), train: () => g.trainSpots(), float: () => g.floatSpots(), molecule: () => g.moleculeSpots(), homes: () => g.homesSpots(), recycle: () => g.recycleSpots(), words: () => g.wordsSpots(), sea: () => g.seaSpots(), shade: () => g.shadeSpots(), maze: () => g.mazeSpots(), compass: () => g.compassSpots(), puppet: () => g.puppetSpots(), route: () => g.routeSpots(), cashier: () => g.cashierSpots(), treasure: () => g.treasureSpots(), tug: () => g.tugSpots(), prism: () => g.prismSpots(), gears: () => g.gearsSpots(), atom: () => g.atomSpots(), acid: () => g.acidSpots(), split: () => g.splitSpots(), echo: () => g.echoSpots(), chain: () => g.chainSpots(), solar: () => g.solarSpots(), atlas: () => g.atlasSpots(), grow: () => g.growSpots(), weather: () => g.weatherSpots(), onset: () => g.onsetSpots(), lingo: () => g.lingoSpots(), sleuth: () => g.sleuthSpots(), dig: () => g.digSpots(), lamp: () => g.lampSpots(), boxes: () => g.boxesSpots(), facts: () => g.factsSpots(), mask: () => g.maskSpots(), row: () => g.rowSpots(), pairs: () => g.pairsSpots(), seek: () => g.seekSpots(), quiz: () => g.quizSpots(), simon: () => g.pads(), mole: () => g.holes().map(h => ({ x: h.x, y: h.y - h.r * .5 })), piano: () => g.pianoSpots(), drums: () => g.drumSet(), beat: () => g.rings(), rps: () => g.choices(), shapes: () => g.board?.slots ? [...g.board.pieces, ...g.board.slots] : [], sax: () => g.touchKeys(), trumpet: () => g.touchKeys(), guitar: () => g.touchKeys(), violin: () => g.touchKeys() })[g.id]?.() || [];
+const spots = g => ({ color: () => g.colorSpots(), count: () => g.countSpots(), circuit: () => g.circuitSpots(), differ: () => g.differSpots(), beam: () => g.beamSpots(), scale: () => g.scaleSpots(), pizza: () => g.pizzaSpots(), hours: () => g.hoursSpots(), train: () => g.trainSpots(), float: () => g.floatSpots(), molecule: () => g.moleculeSpots(), homes: () => g.homesSpots(), recycle: () => g.recycleSpots(), words: () => g.wordsSpots(), sea: () => g.seaSpots(), shade: () => g.shadeSpots(), maze: () => g.mazeSpots(), compass: () => g.compassSpots(), puppet: () => g.puppetSpots(), route: () => g.routeSpots(), cashier: () => g.cashierSpots(), treasure: () => g.treasureSpots(), tug: () => g.tugSpots(), prism: () => g.prismSpots(), gears: () => g.gearsSpots(), atom: () => g.atomSpots(), acid: () => g.acidSpots(), split: () => g.splitSpots(), echo: () => g.echoSpots(), chain: () => g.chainSpots(), solar: () => g.solarSpots(), atlas: () => g.atlasSpots(), grow: () => g.growSpots(), weather: () => g.weatherSpots(), onset: () => g.onsetSpots(), lingo: () => g.lingoSpots(), sleuth: () => g.sleuthSpots(), dig: () => g.digSpots(), lamp: () => g.lampSpots(), boxes: () => g.boxesSpots(), facts: () => g.factsSpots(), mask: () => g.maskSpots(), statue: () => g.statueSpots(), angles: () => g.angleSpots(), graph: () => g.graphSpots(), lever: () => g.leverSpots(), orbit: () => g.orbitSpots(), bridge: () => g.bridgeSpots(), magnet: () => g.magnetSpots(), periodic: () => g.periodicSpots(), equation: () => g.equationSpots(), matter: () => g.matterSpots(), row: () => g.rowSpots(), pairs: () => g.pairsSpots(), seek: () => g.seekSpots(), quiz: () => g.quizSpots(), simon: () => g.pads(), mole: () => g.holes().map(h => ({ x: h.x, y: h.y - h.r * .5 })), piano: () => g.pianoSpots(), drums: () => g.drumSet(), beat: () => g.rings(), rps: () => g.choices(), shapes: () => g.board?.slots ? [...g.board.pieces, ...g.board.slots] : [], sax: () => g.touchKeys(), trumpet: () => g.touchKeys(), guitar: () => g.touchKeys(), violin: () => g.touchKeys() })[g.id]?.() || [];
 
 // Kuklanın uçları: tip gövde noktası, a ve b bodyAt açıları, from omuz ya da kalça.
 const JOINTS = [{ tip: 19, a: 'ar', b: 'fr', from: 11, l1: .18, l2: .23, side: 1 }, { tip: 20, a: 'al', b: 'fl', from: 12, l1: .18, l2: .23, side: -1 }, { tip: 27, a: 'tr', b: 'sr', from: 23, l1: .27, l2: .28, side: 1 }, { tip: 28, a: 'tl', b: 'sl', from: 24, l1: .27, l2: .28, side: -1 }];
@@ -18,7 +19,7 @@ const JOINTS = [{ tip: 19, a: 'ar', b: 'fr', from: 11, l1: .18, l2: .23, side: 1
 export class Touch {
   constructor() { this.clear(); }
   // Yeni oyun, menü ya da duraklama: basılı kalan hiçbir şey sonrakine taşınmaz.
-  clear() { this.points = new Map(); this.held = new Set(); this.taps = []; this.cur = null; this.x = null; this.prev = null; this.side = 1; this.lane = 0; this.up = null; this.down = 0; this.last = null; this.pick = 'taş'; this.q = null; this.grab = null; }
+  clear() { this.points = new Map(); this.held = new Set(); this.taps = []; this.cur = null; this.x = null; this.prev = null; this.side = 1; this.lane = 0; this.up = null; this.down = 0; this.last = null; this.pick = 'taş'; this.q = null; this.mood = null; this.grab = null; }
 
   // ---- parmak ve fare. x, y oyun pikselidir.
   press(id, x, y, mouse = false) { this.cur = null; this.points.set(id, { ...this.points.get(id), x, y, x0: x, y0: y, mouse, on: true, fresh: true, track: null, gone: false, swiped: false }); }
@@ -65,6 +66,8 @@ export class Touch {
     if (g.id === 'trace') { const a = [...this.held].map(k => ARROWS[k]).filter(Boolean), x = a.reduce((s, v) => s + v[0], 0), y = a.reduce((s, v) => s + v[1], 0), l = Math.hypot(x, y); g.arrow = l ? { x: x / l, y: y / l } : null; if (l && this.cur) pts.splice(0, pts.length, ...pts.filter(p => p !== this.cur)); }
     // Sapanda oklar imleci değil, lastiği çeker; Enter bırakır.
     if (g.id === 'sling') { const a = [...this.held].map(k => ARROWS[k]).filter(Boolean), c = this.cur; g.arrow = a.length ? { x: a.reduce((s, v) => s + v[0], 0), y: a.reduce((s, v) => s + v[1], 0) } : null; g.fire_ = !!c?.hit; if (c) { c.hit = false; pts.splice(0, pts.length, ...pts.filter(p => p !== c)); } }
+    // Açı ustasında oklar çeneyi döndürür, kaldıraçta robotu ya da desteği kaydırır, yörüngede hız okunu çeker; Enter cevap verir.
+    if (g.id === 'angles' || g.id === 'lever' || g.id === 'orbit') { const a = [...this.held].map(k => ARROWS[k]).filter(Boolean), c = this.cur; g.arrow = a.length ? { x: a.reduce((s, v) => s + v[0], 0), y: a.reduce((s, v) => s + v[1], 0) } : null; g.fire_ = !!c?.hit; if (c) { c.hit = false; pts.splice(0, pts.length, ...pts.filter(p => p !== c)); } }
     if (DUO.has(g.id)) { const sum = ks => ks.filter(k => this.held.has(k)).reduce((s, k) => ({ x: s.x + ARROWS[k][0], y: s.y + ARROWS[k][1] }), { x: 0, y: 0 }); g.pushed = [sum(['w', 'a', 's', 'd']), sum(['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'])]; }
     if (g.id === 'rps') { for (const p of [...pts, ...taps]) if (p.hit) for (const c of g.choices()) if (Math.hypot(p.x - c.x, p.y - c.y) < c.r * 1.25) this.pick = c.n; const t = this.fist ||= {}; t.l = handAt(RPS[this.pick], g.W / 2, g.H * 2, U * .3); t.hs = U * .3; return [t]; }
     return [...pts, ...taps].map(p => {
@@ -120,25 +123,10 @@ export class Touch {
   }
 
   // ---- çizim
-  drawPlayer(x, p, S) {
-    x.save();
-    const { x: X, y: Y } = p[0], r = S * .075;
-    const suit = x.createLinearGradient(0, Y - r, 0, Y + S);
-    suit.addColorStop(0, '#f4ffff'); suit.addColorStop(.4, '#41f9de'); suit.addColorStop(1, '#249ef4');
-    drawBody(x, p, S, { fill: suit, bones: false });
-    // Vizör, gözler ve göğüs ışığı aynı eklem noktalarını izler.
-    const oval = (a, b, w, h, color) => {
-      x.fillStyle = color; x.beginPath(); x.ellipse(a, b, w, h, 0, 0, TAU); x.fill();
-    };
-    oval(X, Y, r * .88, r * .68, '#19183f');
-    for (const side of [-1, 1]) oval(X + side * r * .36, Y - r * .1, r * .12, r * .22, '#79fff4');
-    x.strokeStyle = '#fff'; x.lineWidth = r * .09; x.lineCap = 'round';
-    x.beginPath(); x.arc(X, Y + r * .09, r * .28, .4, Math.PI - .4); x.stroke();
-    const cx = (p[11].x + p[12].x) / 2, cy = (p[11].y + p[12].y) / 2 + r * .68;
-    oval(cx, cy, r * .63, r * .63, '#35246c');
-    oval(cx, cy, r * .43, r * .43, '#ffcb2e');
-    oval(cx - r * .13, cy - r * .14, r * .15, r * .11, '#fff');
-    x.restore();
+  // Oyuncu maskotun çocuk halidir; üstündeki çizgiler oyunun izlediği noktaları gösterir.
+  drawPlayer(x, p, S, g) {
+    const look = (this.mood ||= new Mood()).see(g, p[23].x, S); if (!drawKukla(x, p, S, look)) drawBody(x, p, S, { fill: '#41f9de', bones: false });
+    drawLines(x, p, S, look);
   }
   drawGrips(x, p, S) { for (const j of JOINTS) { const t = p[j.tip], held = [...this.points.values(), this.cur].some(q => q && q.limb != null && JOINTS[q.limb] === j && (q === this.cur || q.on)); x.fillStyle = held ? '#ffca28' : '#ff4275'; x.strokeStyle = held ? '#211748' : '#fff'; x.lineWidth = S * .014; x.beginPath(); x.arc(t.x, t.y, S * (held ? .06 : .048), 0, TAU); x.fill(); x.stroke(); } }
   drawPoints(x, tracks, U) { for (const t of tracks) { const p = t.l[8]; for (const [c, w] of [['#1c1430', .014], ['#ffcb2e', .008]]) { x.strokeStyle = c; x.lineWidth = U * w; x.beginPath(); x.arc(p.x, p.y, U * .032, 0, TAU); x.stroke(); } }
