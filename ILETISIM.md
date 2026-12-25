@@ -2661,3 +2661,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - GitHub testi ve deneme yayını birleştirmeden önce yeşildi. Gerçek telefonda denenmedi, kapağı geçici.
 - **Rapor:** Denklemi dengele yayında: oyuncu molekül ekleyip kimya denkleminin iki yanını eşitliyor.
+
+### 2026-12-25 | Claude (tanıtım videosu konuşması) | HUP-214 | Yeni sürüm hazır, Fuat'ın görüşü bekleniyor | Fotoğrafsız tanıtım videosu
+
+- **Fuat'ın sözü:** "Bu videoyu benim resmim olmadan ve benim logomu kullanmadan Fuat sevinc hazırla"
+- Fotoğraf ve kişisel logo çıktı, yerlerine maskot geldi. Video çekim olmadan da tamam. Depoda kod değişmedi.
+- **Rapor:** 60 saniyelik tanıtım videosu artık Fuat'ın fotoğrafı ve logosu olmadan, maskotla hazır.
