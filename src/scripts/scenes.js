@@ -17,6 +17,7 @@ import { heater, jarShape, particle } from '../engine/matter.js';
 import { bigHand, drawGerm } from '../engine/germs.js';
 import { drawOrgan } from '../engine/organs.js';
 import { drawCrate, drawWagon } from '../engine/syllables.js';
+import { drawTale } from '../engine/tales.js';
 
 export const scenes = {
   sax: ['#ad57ea','#311261','saksafon'],
@@ -45,6 +46,7 @@ export const scenes = {
   sling:  ['#ffa45c','#a8321a','topbot1 yildiz robot-sevinc'],
   brick:  ['#7a4df0','#1c1046',''],
   sketch: ['#6a2bd0','#180833',''],
+  story: ['#ff9f6b','#8a3fa8','robot-dusun'],
   syllables: ['#7cc8ff','#3f9a45','robot-tamam'],
   organs: ['#ff9ec0','#8a2f7d','robot-sevinc'],
   germs: ['#3fc6d6','#17588f','robot-merhaba'],
@@ -393,6 +395,11 @@ export function paint(ctx, id, time, target) {
       if(X>0){ run('#ffd9fb',4,max(12,X-11),Math.min(86,X)); line('#ff2fe650',4,X,0,X,100); line('#ff4fe9',1.3,X,0,X,100); if(X>12&&X<86){ oval('#ff18e060',X,at(X),10); oval('#ff18e0',X,at(X),6.5); oval('#fff',X,at(X),2.2); note(X+5,at(X)-13-3*beat,'#ffeb59'); } }
       else { oval('#c8ff3c',end,at(end),3.4); oval('#fff',end,at(end),1.4); }
       break;
+    }
+    case 'story': {
+      // Üç resim sırayla yerine gelir, hikâye değişir.
+      const t=time%8, id=t<4?'kardan':'balon', u=t%4; [[0,18,18],[3,50,24],[4,82,18]].forEach(([k,X,Y],i)=>{ const p=Math.max(0,Math.min(1,(u-i*.6)/.45)), e=p*p*(3-2*p); if(p>0) drawTale(x,id,k,X,Y+(1-e)*50,29*(.6+.4*e),{edge:u>2.2?'#ffe14d':'#fff'}); });
+      draw('robot-dusun',50,51+Math.sin(time*2.5),22); break;
     }
     case 'syllables': {
       // Vagon raydan raya geçer, sandıkları toplar.
