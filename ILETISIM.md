@@ -2962,3 +2962,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Değişen:** Camlı ve yaylı sekiz yeni bölüm (Orta sürüm), önceki atışın izi, uyanan yıldız, tek atışta çok yıldıza ek puan, telefonda üst üste binen yazı. Eski bölümler aynı.
 - **Testler:** 792 kural testi, derleme, tarayıcı ve video testi geçti. `test:reklam` burada çalıştırılmadı; gerçek telefon, kamera ve çocukla denenmedi.
 - **Rapor:** Robot sapanı'na kırılan camlar ve zıplatan yaylarla sekiz yeni bölüm geldi, telefonda üst üste binen yazı düzeldi.
+
+### 2026-12-25 | Claude (site) | HUP-230 | Canlı dala alındı (b307b06) | Robot sapanı, elden geçirme | PR 159
+
+- GitHub testi ve deneme yayını birleştirmeden önce yeşildi. Değişiklik yalnızca bu oyunda. Gerçek telefonda denenmedi.
+- **Rapor:** Robot sapanı yenilendi: kırılan camlı ve zıplatan yaylı sekiz yeni bölüm geldi, önceki atışın izi ekranda kalıyor.
