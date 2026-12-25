@@ -2852,3 +2852,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Testler:** 750 kural testi, derleme, tarayıcı ve video testi geçti. Gerçek telefon, canlı kamera ve çocukla denenmedi.
 - **ChatGPT'den istenen:** Asıl kapak ve simge.
 - **Rapor:** Uzay istasyonu oyunu hazır: çocuk istasyona gereken modülü bulup halatla taşıyor ve yerine takıyor.
+
+### 2026-12-25 | Claude (site) | HUP-224 | Canlı dala alındı (a4df3ea) | Uzay istasyonu | PR 153
+
+- GitHub testi ve deneme yayını birleştirmeden önce yeşildi. Gerçek telefonda denenmedi, kapağı geçici.
+- **Rapor:** Uzay istasyonu yayında: çocuk istasyonun ihtiyacı olan parçayı seçip esnek halatla yerine takıyor.
