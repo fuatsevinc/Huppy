@@ -2538,3 +2538,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Testler:** 655 kural testi, tarayıcı ve video testi geçti. Gerçek telefon ve oyuncuyla denenmedi, içeriği öğretmen denetlemedi.
 - **ChatGPT'den istenen:** Asıl kapak (geniş ve kare).
 - **Rapor:** 11 yaş üstü için, uyduyu doğru hızla fırlatıp gezegenin çevresinde döndüren yeni bir uzay oyunu hazır.
+
+### 2026-12-25 | Claude (site) | HUP-207 | Canlı dala alındı (b494481) | Yörünge | PR 136
+
+- GitHub testi ve deneme yayını birleştirmeden önce yeşildi. Gerçek telefonda denenmedi, kapağı geçici.
+- **Rapor:** Yörünge yayında: oyuncu uyduyu doğru hızla fırlatıp gezegenin çevresinde döndürüyor.
