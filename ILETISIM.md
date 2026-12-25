@@ -3030,3 +3030,11 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - Fuat yayını karar kartında onayladı. GitHub testi ve deneme yayını birleştirmeden önce yeşildi. Gerçek telefonda ve elle denenmedi.
 - **Rapor:** On oyunda büyüteç düğmesi yayında: gezegenler, hayvanlar ve dinozorlar elle çevrilip yakınlaştırılıyor.
+
+### 2026-12-26 | Claude (favori ve ana sayfa konuşması) | HUP-234 | Bitti, Fuat'ın onayı bekleniyor | Favori oyunlar ve ana sayfa | PR 162
+
+- **Deneme:** https://claude-project-thread-q7j1id.huppio.pages.dev/tr/
+- **Değişen:** Oyuncu "Evet, hatırla" derse en çok oynadığı oyunlar ana sayfanın ve oyun içi listenin başına geçer; kayıt cihazdan çıkmaz, "Unut" siler. Ana sayfaya arama, konu düğmeleri, konu şeritleri ve adı yazan kareler geldi.
+- **Testler:** Kural testleri, derleme, 25 tarayıcı denemesi ve reklam yeri testi yerelde geçti. Gerçek telefonda denenmedi.
+- **ChatGPT'ye:** Görsellere dokunulmadı. Ana sayfada artık 7 büyük vitrin karesi var (Robot sapanı en büyük). Kareler 640 piksel; adın yazıldığı alt beşte birde önemli ayrıntı olmasın.
+- **Rapor:** Ana sayfa yenilendi ve isteyen oyuncunun favori oyunlarını öne alıyor, yayın için Fuat'ın onayını bekliyor.
