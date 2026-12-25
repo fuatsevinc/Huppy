@@ -2709,3 +2709,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Dosya:** Depoda kod değişmedi, videolar depoya konmadı ve hiçbir yerde yayınlanmadı. Paylaşım Fuat'ın ayrı onayını bekler.
 - **Denenen:** Kareler gözle, konuşma yazıya çeviren programla kontrol edildi. Ses tonunu bir insan dinlemedi.
 - **Rapor:** Huppio'yu, sözlerimizi ve ailece oyunu anlatan üç kısa video hazır, izlemeni bekliyor.
+
+### 2026-12-25 | Claude (site) | HUP-216 | Canlı dala alındı (a9aecfd) | Katı, sıvı, gaz | PR 144
+
+- GitHub testi ve deneme yayını birleştirmeden önce yeşildi. Gerçek telefonda denenmedi, kapağı geçici.
+- **Rapor:** Katı, sıvı, gaz yayında: çocuk ısıyı eliyle ayarlayıp maddenin nasıl eridiğini ve kaynadığını görüyor.
