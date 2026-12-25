@@ -159,6 +159,7 @@ export default {
     rpsCount: ['Sasso', 'Carta', 'Forbici', 'Mostra!'], rpsResult: ['Pareggio', 'Hai vinto!', 'Hai perso'], rpsHand: 'Mostra la mano', you: 'Tu', computer: 'Computer',
     bodyLost: 'Non ti vedo, torna davanti', bodyFront: 'Mettiti davanti alla fotocamera', bodyFeet: 'Vai indietro, mostra i piedi', bodyHead: 'Vai indietro, mostra la testa', bodyRight: 'Un po’ a destra', bodyLeft: 'Un po’ a sinistra', bodyNear: 'Avvicinati un po’', bodyGood: 'Perfetto, resta così',
     robots: 'Acchiappa i robot!', roomsRule: ['Un robot per riga, colonna e colore', 'I robot non possono toccarsi'],
+    juggleHow: 'Colpisci la palla con la parte che si illumina a sinistra', juggle: { ayak: 'Piede', diz: 'Ginocchio', kafa: 'Testa' },
     popColor: 'Scoppia solo il colore mostrato in alto',
     slingTips: { ku: 'Pizzica ancora in volo: si divide in tre', kr: 'Pizzica ancora in volo: accelera', tu: 'Tocca in volo: si divide in tre', tr: 'Tocca in volo: accelera' }, slingAgain: 'Riprova!',
     xrayParts: ['Pollice', 'Indice', 'Medio', 'Anulare', 'Mignolo', 'Polso', 'Palmo'], xrayOnly: 'Nella finestra si veda solo questo: {part}', xrayHa: 'Ah ah ah!', xrayNote: 'È un disegno, non una vera radiografia',
@@ -228,6 +229,7 @@ export default {
       molecule: { resim: 'Guarda il disegno', formul: 'Leggi la formula', buyuk: 'Molecole grandi' },
       float: { kolay: 'Oggetti conosciuti: da 4 anni', sasirtan: 'Oggetti sorprendenti', uclu: 'Tre alla volta' },
       train: { renk: 'Colori: da 4 anni', sekil: 'Forme', ikisi: 'Colore e forma', sayi: 'Numeri: da 6 anni' },
+      kick: { klasik: 'Classico: 3 vite', kolay: 'Facile: da 4 anni', numara: 'Numeri: piede, ginocchio, testa' },
       pop: { klasik: 'Classico: 45 secondi', sakin: 'Tranquillo: da 2 anni', renk: 'Caccia al colore: 3 vite' },
       sling: { kolay: 'Facile: da 5 anni', cam: 'Medio: vetro e molle', usta: 'Esperto: 3 vite' },
       xray: { serbest: 'Libero: per tutta la famiglia', gorev: 'Con missioni: 90 secondi' },
@@ -268,9 +270,9 @@ export default {
   games: {
     kick: {
       name: 'Palleggi', how: 'Tieni il pallone in aria con piedi, ginocchia e testa',
-      about: 'Il pallone scende e tu lo tieni in aria con il piede, il ginocchio o la testa. Ogni tocco vale 1 punto, un colpo di testa 2. Se cade a terra tre volte, la partita finisce.',
+      about: 'La palla scende dall’alto e tu la tieni in aria con il piede, il ginocchio o la testa. Nel classico hai tre vite e la palla va sempre più veloce. Nel facile è grande e lenta e non perdi vite. Nei numeri la parte richiesta vale 3 punti.',
       steps: ['Allontanati finché ti si vede dalla testa ai piedi.', 'Quando il pallone scende, alza il piede e vai sotto.', 'Continua a palleggiare senza farlo cadere.'],
-      tips: ['Basta alzare un po’ il piede, non serve calciare forte.', 'Fai un passo verso il punto in cui cade il pallone.', 'Un piede fermo lo fa rimbalzare poco e non dà punti.'],
+      tips: ['Basta alzare un po’ il piede, non serve calciare forte.', 'Fai un passo verso il punto in cui cade il pallone.', 'Un piede fermo lo fa rimbalzare poco e non dà punti.', 'Ogni quinto tocco senza far cadere la palla aggiunge 3 punti.', 'Nel classico, se la palla tocca la stella che fluttua prendi 3 punti.', 'Senza fotocamera conta l’altezza del tocco: in basso il piede, alla vita il ginocchio, in alto la testa.'],
     },
     keeper: {
       name: 'In porta', how: 'Para i tiri con mani, piedi e corpo',

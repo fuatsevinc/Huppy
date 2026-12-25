@@ -159,6 +159,7 @@ export default {
     rpsCount: ['Schere', 'Stein', 'Papier', 'Zeig!'], rpsResult: ['Unentschieden', 'Gewonnen!', 'Verloren'], rpsHand: 'Zeig deine Hand', you: 'Du', computer: 'Computer',
     bodyLost: 'Ich sehe dich nicht, komm zurück', bodyFront: 'Stell dich vor die Kamera', bodyFeet: 'Geh zurück, bis man deine Füße sieht', bodyHead: 'Geh zurück, bis man deinen Kopf sieht', bodyRight: 'Etwas nach rechts', bodyLeft: 'Etwas nach links', bodyNear: 'Komm etwas näher', bodyGood: 'Super, bleib so',
     robots: 'Fang die Roboter!', roomsRule: ['Ein Roboter pro Zeile, Spalte und Farbe', 'Roboter dürfen sich nicht berühren'],
+    juggleHow: 'Triff den Ball mit der Stelle, die links leuchtet', juggle: { ayak: 'Fuß', diz: 'Knie', kafa: 'Kopf' },
     popColor: 'Lass nur Ballons in der Farbe oben platzen',
     slingTips: { ku: 'Im Flug noch mal zusammendrücken: Er teilt sich in drei', kr: 'Im Flug noch mal zusammendrücken: Er wird schneller', tu: 'Im Flug tippen: Er teilt sich in drei', tr: 'Im Flug tippen: Er wird schneller' }, slingAgain: 'Versuch es noch mal!',
     xrayParts: ['Daumen', 'Zeigefinger', 'Mittelfinger', 'Ringfinger', 'Kleiner Finger', 'Handgelenk', 'Handfläche'], xrayOnly: 'Nur das soll im Fenster sein: {part}', xrayHa: 'Ha ha ha!', xrayNote: 'Das ist eine Zeichnung, kein echtes Röntgenbild',
@@ -228,6 +229,7 @@ export default {
       molecule: { resim: 'Schau auf das Bild', formul: 'Lies die Formel', buyuk: 'Große Moleküle' },
       float: { kolay: 'Bekannte Dinge: ab 4 Jahren', sasirtan: 'Überraschende Dinge', uclu: 'Drei auf einmal' },
       train: { renk: 'Farben: ab 4 Jahren', sekil: 'Formen', ikisi: 'Farbe und Form', sayi: 'Zahlen: ab 6 Jahren' },
+      kick: { klasik: 'Klassisch: 3 Leben', kolay: 'Leicht: ab 4 Jahren', numara: 'Tricks: Fuß, Knie, Kopf' },
       pop: { klasik: 'Klassisch: 45 Sekunden', sakin: 'Ruhig: ab 2 Jahren', renk: 'Farbenjagd: 3 Leben' },
       sling: { kolay: 'Leicht: ab 5 Jahren', cam: 'Mittel: Glas und Federn', usta: 'Meister: 3 Leben' },
       xray: { serbest: 'Frei: Spaß für alle', gorev: 'Mit Aufgaben: 90 Sekunden' },
@@ -268,9 +270,9 @@ export default {
   games: {
     kick: {
       name: 'Ball hochhalten', how: 'Halt den Ball mit Fuß, Knie und Kopf in der Luft',
-      about: 'Der Ball kommt von oben und du hältst ihn mit Fuß, Knie oder Kopf in der Luft. Jede Berührung gibt 1 Punkt, ein Kopfball 2. Fällt er dreimal auf den Boden, ist das Spiel vorbei.',
+      about: 'Der Ball kommt von oben und du hältst ihn mit Fuß, Knie oder Kopf in der Luft. Klassisch hast du drei Leben und der Ball wird immer schneller. In der leichten Version ist der Ball groß und langsam und du verlierst kein Leben. Bei den Tricks bringt die gezeigte Stelle 3 Punkte.',
       steps: ['Geh zurück, bis du von Kopf bis Fuß zu sehen bist.', 'Heb den Fuß unter den Ball, wenn er herunterkommt.', 'Halt den Ball oben, ohne dass er den Boden berührt.'],
-      tips: ['Den Fuß leicht anheben reicht, du musst nicht fest treten.', 'Mach einen Schritt dorthin, wo der Ball herunterkommt.', 'Ein ruhiger Fuß lässt den Ball nur schwach abprallen und gibt keine Punkte.'],
+      tips: ['Den Fuß leicht anheben reicht, du musst nicht fest treten.', 'Mach einen Schritt dorthin, wo der Ball herunterkommt.', 'Ein ruhiger Fuß lässt den Ball nur schwach abprallen und gibt keine Punkte.', 'Jeder fünfte Treffer, ohne dass der Ball fällt, bringt 3 Punkte extra.', 'Berührt der Ball in der klassischen Version den Stern in der Luft, gibt es 3 Punkte.', 'Ohne Kamera zählt die Höhe, in der du tippst: unten der Fuß, auf Hüfthöhe das Knie, auf Kopfhöhe der Kopf.'],
     },
     keeper: {
       name: 'Torwart', how: 'Halt die Bälle mit Händen, Füßen und Körper',

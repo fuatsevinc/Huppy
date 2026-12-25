@@ -159,6 +159,7 @@ export default {
     rpsCount: ['Steen', 'Papier', 'Schaar', 'Nu!'], rpsResult: ['Gelijk', 'Gewonnen!', 'Verloren'], rpsHand: 'Laat je hand zien', you: 'Jij', computer: 'Computer',
     bodyLost: 'Ik zie je niet, kom terug', bodyFront: 'Ga voor de camera staan', bodyFeet: 'Ga achteruit, laat je voeten zien', bodyHead: 'Ga achteruit, laat je hoofd zien', bodyRight: 'Iets naar rechts', bodyLeft: 'Iets naar links', bodyNear: 'Kom iets dichterbij', bodyGood: 'Mooi, blijf zo staan',
     robots: 'Vang de robots!', roomsRule: ['Eén robot per rij, kolom en kleur', 'Robots mogen elkaar niet raken'],
+    juggleHow: 'Raak de bal met de plek die links oplicht', juggle: { ayak: 'Voet', diz: 'Knie', kafa: 'Hoofd' },
     popColor: 'Laat alleen de kleur bovenaan knappen',
     slingTips: { ku: 'Knijp nog eens in de vlucht: hij splitst in drie', kr: 'Knijp nog eens in de vlucht: hij versnelt', tu: 'Tik in de vlucht: hij splitst in drie', tr: 'Tik in de vlucht: hij versnelt' }, slingAgain: 'Probeer het nog eens!',
     xrayParts: ['Duim', 'Wijsvinger', 'Middelvinger', 'Ringvinger', 'Pink', 'Pols', 'Handpalm'], xrayOnly: 'Laat alleen dit in het venster zien: {part}', xrayHa: 'Ha ha ha!', xrayNote: 'Dit is een tekening, geen echte röntgenfoto',
@@ -228,6 +229,7 @@ export default {
       molecule: { resim: 'Kijk naar het plaatje', formul: 'Lees de formule', buyuk: 'Grote moleculen' },
       float: { kolay: 'Bekende dingen: vanaf 4', sasirtan: 'Verrassende dingen', uclu: 'Drie tegelijk' },
       train: { renk: 'Kleuren: vanaf 4', sekil: 'Vormen', ikisi: 'Kleur en vorm', sayi: 'Getallen: vanaf 6' },
+      kick: { klasik: 'Klassiek: 3 levens', kolay: 'Makkelijk: vanaf 4 jaar', numara: 'Trucs: voet, knie, hoofd' },
       pop: { klasik: 'Klassiek: 45 seconden', sakin: 'Rustig: vanaf 2 jaar', renk: 'Kleurenjacht: 3 levens' },
       sling: { kolay: 'Makkelijk: vanaf 5', cam: 'Gemiddeld: glas en veren', usta: 'Meester: 3 levens' },
       xray: { serbest: 'Vrij: plezier voor iedereen', gorev: 'Met opdrachten: 90 seconden' },
@@ -268,9 +270,9 @@ export default {
   games: {
     kick: {
       name: 'Bal hooghouden', how: 'Houd de bal in de lucht met je voeten, knieën en hoofd',
-      about: 'De bal komt van boven en jij houdt hem in de lucht met je voet, knie of hoofd. Elke keer is 1 punt, een kopbal 2. Valt hij drie keer op de grond, dan is het spel afgelopen.',
+      about: 'De bal valt van boven en jij houdt hem hoog met je voet, knie of hoofd. Bij klassiek heb je drie levens en gaat de bal steeds sneller. Bij makkelijk is de bal groot en langzaam en verlies je geen leven. Bij trucs levert de gevraagde plek 3 punten op.',
       steps: ['Ga achteruit tot je van top tot teen in beeld bent.', 'Til je voet op en kom onder de bal als hij daalt.', 'Houd de bal hoog zonder dat hij de grond raakt.'],
-      tips: ['Je voet een beetje optillen is genoeg, je hoeft niet hard te trappen.', 'Zet een stap naar de plek waar de bal valt.', 'Een stilstaande voet laat de bal maar zwak stuiteren en geeft geen punten.'],
+      tips: ['Je voet een beetje optillen is genoeg, je hoeft niet hard te trappen.', 'Zet een stap naar de plek waar de bal valt.', 'Een stilstaande voet laat de bal maar zwak stuiteren en geeft geen punten.', 'Elke vijfde keer zonder dat de bal valt geeft 3 punten extra.', 'Raakt de bal bij klassiek de zwevende ster, dan krijg je 3 punten.', 'Zonder camera telt de hoogte waarop je tikt: laag voor je voet, op heuphoogte je knie, op hoofdhoogte je hoofd.'],
     },
     keeper: {
       name: 'Keeper', how: 'Stop de ballen met je handen, voeten en lichaam',

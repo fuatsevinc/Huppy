@@ -159,6 +159,7 @@ export default {
     rpsCount: ['Pedra', 'Papel', 'Tesoura', 'Já!'], rpsResult: ['Empate', 'Você ganhou!', 'Você perdeu'], rpsHand: 'Mostre a mão', you: 'Você', computer: 'Computador',
     bodyLost: 'Não vejo você, volte para a tela', bodyFront: 'Fique na frente da câmera', bodyFeet: 'Afaste-se para mostrar os pés', bodyHead: 'Afaste-se para mostrar a cabeça', bodyRight: 'Um pouco para a direita', bodyLeft: 'Um pouco para a esquerda', bodyNear: 'Chegue um pouco mais perto', bodyGood: 'Ótimo, fique assim',
     robots: 'Pegue os robôs!', roomsRule: ['Um robô por linha, coluna e cor', 'Os robôs não podem se encostar'],
+    juggleHow: 'Acerte a bola com a parte que acende à esquerda', juggle: { ayak: 'Pé', diz: 'Joelho', kafa: 'Cabeça' },
     popColor: 'Estoure só a cor mostrada no alto',
     slingTips: { ku: 'Belisque de novo no voo: ele se divide em três', kr: 'Belisque de novo no voo: ele acelera', tu: 'Toque durante o voo: ele se divide em três', tr: 'Toque durante o voo: ele acelera' }, slingAgain: 'Tente de novo!',
     xrayParts: ['Polegar', 'Indicador', 'Dedo médio', 'Anelar', 'Mindinho', 'Pulso', 'Palma'], xrayOnly: 'Mostre só isto na janela: {part}', xrayHa: 'Ha ha ha!', xrayNote: 'É um desenho, não um raio X de verdade',
@@ -228,6 +229,7 @@ export default {
       molecule: { resim: 'Olhe o desenho', formul: 'Leia a fórmula', buyuk: 'Moléculas grandes' },
       float: { kolay: 'Coisas conhecidas: a partir de 4', sasirtan: 'Coisas surpreendentes', uclu: 'Três de uma vez' },
       train: { renk: 'Cores: a partir de 4', sekil: 'Formas', ikisi: 'Cor e forma', sayi: 'Números: a partir de 6' },
+      kick: { klasik: 'Clássico: 3 vidas', kolay: 'Fácil: a partir de 4 anos', numara: 'Truques: pé, joelho, cabeça' },
       pop: { klasik: 'Clássico: 45 segundos', sakin: 'Calmo: a partir de 2 anos', renk: 'Caça às cores: 3 vidas' },
       sling: { kolay: 'Fácil: a partir de 5', cam: 'Médio: vidro e molas', usta: 'Mestre: 3 vidas' },
       xray: { serbest: 'Livre: diversão para todos', gorev: 'Com missões: 90 segundos' },
@@ -268,9 +270,9 @@ export default {
   games: {
     kick: {
       name: 'Embaixadinha', how: 'Mantenha a bola no ar com pés, joelhos e cabeça',
-      about: 'A bola cai e você a mantém no ar com o pé, o joelho ou a cabeça. Cada toque vale 1 ponto e uma cabeçada, 2. Se cair no chão três vezes, o jogo acaba.',
+      about: 'A bola cai de cima e você a mantém no ar com o pé, o joelho ou a cabeça. No clássico você tem três vidas e a bola fica cada vez mais rápida. No fácil ela é grande e lenta e você não perde vidas. Nos truques, a parte pedida vale 3 pontos.',
       steps: ['Afaste-se até aparecer da cabeça aos pés.', 'Quando a bola descer, levante o pé e fique embaixo dela.', 'Continue sem deixar a bola cair no chão.'],
-      tips: ['Basta levantar um pouco o pé, não precisa chutar forte.', 'Dê um passo para onde a bola está caindo.', 'Com o pé parado a bola quase não sobe e não vale ponto.'],
+      tips: ['Basta levantar um pouco o pé, não precisa chutar forte.', 'Dê um passo para onde a bola está caindo.', 'Com o pé parado a bola quase não sobe e não vale ponto.', 'Cada quinto toque sem deixar a bola cair soma 3 pontos.', 'No clássico, se a bola tocar a estrela que flutua você ganha 3 pontos.', 'Sem câmera, a altura do toque conta: embaixo o pé, na cintura o joelho, na altura da cabeça a cabeça.'],
     },
     keeper: {
       name: 'No gol', how: 'Defenda as bolas com mãos, pés e corpo',

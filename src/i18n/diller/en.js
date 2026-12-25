@@ -159,6 +159,7 @@ export default {
     rpsCount: ['Rock', 'Paper', 'Scissors', 'Show!'], rpsResult: ['Draw', 'You win!', 'You lose'], rpsHand: 'Show your hand', you: 'You', computer: 'Computer',
     bodyLost: 'I can’t see you, come back', bodyFront: 'Stand in front of the camera', bodyFeet: 'Step back to show your feet', bodyHead: 'Step back to show your head', bodyRight: 'Move a little to the right', bodyLeft: 'Move a little to the left', bodyNear: 'Come a little closer', bodyGood: 'Great, stay there',
     robots: 'Catch the robots!', roomsRule: ['One robot per row, column and color', 'Robots can’t touch, not even diagonally'],
+    juggleHow: 'Hit the ball with the part that lights up on the left', juggle: { ayak: 'Foot', diz: 'Knee', kafa: 'Head' },
     popColor: 'Pop only the color shown at the top',
     slingTips: { ku: 'Pinch again in flight: it splits in three', kr: 'Pinch again in flight: it speeds up', tu: 'Tap in flight: it splits in three', tr: 'Tap in flight: it speeds up' }, slingAgain: 'Try again!',
     xrayParts: ['Thumb', 'Index finger', 'Middle finger', 'Ring finger', 'Little finger', 'Wrist', 'Palm'], xrayOnly: 'Show only this in the window: {part}', xrayHa: 'Ha ha ha!', xrayNote: 'This is a drawing, not a real X-ray',
@@ -228,6 +229,7 @@ export default {
       molecule: { resim: 'Look at the picture', formul: 'Read the formula', buyuk: 'Big molecules' },
       float: { kolay: 'Everyday things: 4 and up', sasirtan: 'Surprising things', uclu: 'Three at once' },
       train: { renk: 'Colours: 4 and up', sekil: 'Shapes', ikisi: 'Colour and shape', sayi: 'Numbers: 6 and up' },
+      kick: { klasik: 'Classic: 3 lives', kolay: 'Easy: 4 and up', numara: 'Tricks: foot, knee, head' },
       pop: { klasik: 'Classic: 45 seconds', sakin: 'Calm: 2 and up', renk: 'Color hunt: 3 lives' },
       sling: { kolay: 'Easy: 5 and up', cam: 'Medium: glass and springs', usta: 'Master: 3 lives' },
       xray: { serbest: 'Free play: fun for everyone', gorev: 'Tasks: 90 seconds' },
@@ -268,9 +270,9 @@ export default {
   games: {
     kick: {
       name: 'Keepy-uppy', how: 'Keep the ball in the air with your feet, knees and head',
-      about: 'The ball drops from above and you keep it up with your foot, knee or head. Each bounce is worth 1 point, a header 2. If it hits the ground three times, the game is over.',
+      about: 'The ball drops from above and you keep it up with your foot, knee or head. In classic you have three lives and the ball keeps getting faster. In easy the ball is big and slow and you never lose a life. In tricks, using the part you are asked for earns 3 points.',
       steps: ['Step back until you can be seen from head to toe.', 'As the ball comes down, lift your foot and get under it.', 'Keep bouncing the ball without letting it hit the ground.'],
-      tips: ['Lifting your foot gently is enough, no need to kick hard.', 'Take a step towards where the ball is falling.', 'A foot that stays still only gives a weak bounce and no points.'],
+      tips: ['Lifting your foot gently is enough, no need to kick hard.', 'Take a step towards where the ball is falling.', 'A foot that stays still only gives a weak bounce and no points.', 'Every fifth hit without dropping the ball adds 3 points.', 'In classic, steer the ball into the floating star for 3 points.', 'Without a camera, the height you tap matters: low for the foot, waist height for the knee, head height for a header.'],
     },
     keeper: {
       name: 'Goalkeeper', how: 'Save the shots with your hands, feet and body',

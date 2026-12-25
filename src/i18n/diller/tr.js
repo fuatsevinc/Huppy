@@ -161,6 +161,7 @@ export default {
     rpsCount: ['Taş', 'Kağıt', 'Makas', 'Göster!'], rpsResult: ['Berabere', 'Kazandın!', 'Kaybettin'], rpsHand: 'Elini göster', you: 'Sen', computer: 'Bilgisayar',
     bodyLost: 'Seni göremiyorum, ekrana dön', bodyFront: 'Kameranın karşısına geç', bodyFeet: 'Geri çekil, ayakların görünsün', bodyHead: 'Geri çekil, başın görünsün', bodyRight: 'Biraz sağa gel', bodyLeft: 'Biraz sola gel', bodyNear: 'Biraz yaklaş', bodyGood: 'Harika, öyle kal',
     robots: 'Robotları yakala!', roomsRule: ['Her satır, sütun ve renkte tek robot', 'Robotlar yan yana ve çapraz duramaz'],
+    juggleHow: 'Topa soldaki resimde yanan yerle vur', juggle: { ayak: 'Ayak', diz: 'Diz', kafa: 'Kafa' },
     popColor: 'Yukarıdaki renkte olan balonları patlat',
     slingTips: { ku: 'Uçarken yeniden çimdikle: üçe bölünür', kr: 'Uçarken yeniden çimdikle: hızlanır', tu: 'Uçarken dokun: üçe bölünür', tr: 'Uçarken dokun: hızlanır' }, slingAgain: 'Bir daha dene!',
     xrayParts: ['Başparmak', 'İşaret parmağı', 'Orta parmak', 'Yüzük parmağı', 'Serçe parmak', 'Bilek', 'Avuç'], xrayOnly: 'Pencerede yalnız bu görünsün: {part}', xrayHa: 'Ha ha ha!', xrayNote: 'Bu bir çizim, gerçek röntgen değil',
@@ -230,6 +231,7 @@ export default {
       molecule: { resim: 'Resme bak', formul: 'Formülü oku', buyuk: 'Büyük moleküller' },
       float: { kolay: 'Bildik eşyalar: 4 yaş üstü', sasirtan: 'Şaşırtan eşyalar', uclu: 'Üçü birden' },
       train: { renk: 'Renkler: 4 yaş üstü', sekil: 'Şekiller', ikisi: 'Renk ve şekil', sayi: 'Sayılar: 6 yaş üstü' },
+      kick: { klasik: 'Klasik: 3 can', kolay: 'Kolay: 4 yaş üstü', numara: 'Numara yap: ayak, diz, kafa' },
       pop: { klasik: 'Klasik: 45 saniye', sakin: 'Sakin: 2 yaş üstü', renk: 'Renk avı: 3 can' },
       sling: { kolay: 'Kolay: 5 yaş üstü', cam: 'Orta: cam ve yay', usta: 'Usta: 3 can' },
       xray: { serbest: 'Serbest: ailece eğlen', gorev: 'Görevli: 90 saniye' },
@@ -270,9 +272,9 @@ export default {
   games: {
     kick: {
       name: 'Ayakla top sektir', how: 'Topu ayağınla, dizinle ve başınla havada tut',
-      about: 'Top yukarıdan iner, sen ayağınla, dizinle ya da başınla vurup havada tutarsın. Her sekme 1, kafa vuruşu 2 puan. Üç kez yere düşerse oyun biter.',
+      about: 'Top yukarıdan iner, sen ayağınla, dizinle ya da başınla vurup havada tutarsın. Klasik sürümde üç canın var ve top gittikçe hızlanır. Kolay sürümde top iri ve yavaştır, yere düşünce can gitmez. Numara sürümünde istenen yerle vurursan 3 puan alırsın.',
       steps: ['Baştan ayağa görününceye kadar geri çekil.', 'Top inerken ayağını kaldırıp altına gir.', 'Topu yere düşürmeden sektirmeye devam et.'],
-      tips: ['Ayağını hafifçe kaldırman yeter, sert vurmana gerek yok.', 'Top nereye düşüyorsa oraya bir adım at.', 'Duran ayak topu ancak zayıf sektirir ve puan vermez.'],
+      tips: ['Ayağını hafifçe kaldırman yeter, sert vurmana gerek yok.', 'Top nereye düşüyorsa oraya bir adım at.', 'Duran ayak topu ancak zayıf sektirir ve puan vermez.', 'Yere düşürmeden yaptığın her beşinci vuruş 3 puan ekler.', 'Klasik sürümde havada beliren yıldıza topu değdirirsen 3 puan alırsın.', 'Kamerasız oynarken dokunduğun yükseklik önemlidir: altta ayak, bel hizasında diz, başın hizasında kafa vurur.'],
     },
     keeper: {
       name: 'Kaleci', how: 'Kaleye gelen topları elinle, ayağınla, gövdenle kurtar',
