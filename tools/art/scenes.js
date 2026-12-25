@@ -1,4 +1,5 @@
 // Oyun kapakları. Alan 1200 x 800; kare kapakta SQUARE listesindeki bölüm kullanılır, sol alt köşe oyunun adına ayrılır.
+import { magnetShape, steel } from '../../src/engine/magnet.js';
 import { beam, river } from '../../src/engine/bridge.js';
 import { satellite, space } from '../../src/engine/orbit.js';
 import { seesaw } from '../../src/engine/lever.js';
@@ -82,6 +83,14 @@ export const ART = {
     return { wall: -160, bg(x) { sky(x, '#3b1478', 600, 360, { rays: false, dots: 16 }); x.fillStyle = '#ffffff20'; for (let i = 1; i < 6; i++) x.fillRect(0, i * 133, W, 3); for (let i = 1; i < 8; i++) x.fillRect(i * 150, 0, 3, H); x.save(); x.filter = 'blur(20px)'; x.strokeStyle = '#9dff1290'; x.lineWidth = 70; x.lineCap = x.lineJoin = 'round'; x.beginPath(); path.forEach((p, i) => i ? x.lineTo(p.x, -p.y) : x.moveTo(p.x, -p.y)); x.stroke(); x.fillStyle = '#ff18e0'; x.fillRect(X - 26, 0, 52, H); x.restore(); x.fillStyle = '#ff4fe9'; x.fillRect(X - 9, 0, 18, H); x.fillStyle = '#ffd9fb'; x.fillRect(X - 3, 0, 6, H); },
       g: G(tube(path, 27, lime), at(ball(27, lime), 150, 500), at(ball(27, lime), 800, 350), hand('pinch', 985, 625, 440, -.02, true, { sleeve: '#ffcb2e', z: 60 })),
       fg(x) { soft(x, X, Y, 150, '#ff18e0'); soft(x, X, Y, 90, '#ff18e0'); x.fillStyle = '#fff'; x.beginPath(); x.arc(X, Y, 25, 0, 7); x.fill(); for (const [u, v, r] of [[470, 440, 22], [380, 600, 16], [470, 650, 24], [520, 380, 13]]) { x.beginPath(); for (let i = 0; i < 8; i++) { const q = i % 2 ? r * .25 : r, a = i / 8 * 6.283; x.lineTo(u + Math.cos(a) * q, v + Math.sin(a) * q); } x.fill(); } x.drawImage(bots.merhaba, 40, 550, 230, 230); } }; },
+  // Mıknatıs labirenti: mıknatıs çelik topu robota götürür.
+  magnet: () => ({ wall: null, bg(x) {
+    const g = x.createLinearGradient(0, 0, 0, 800); g.addColorStop(0, '#6b4bdc'); g.addColorStop(1, '#2a1f78'); x.fillStyle = g; x.fillRect(0, 0, 1200, 800); x.save(); x.translate(600, 395); x.rotate(-.05); x.scale(.92, .92); x.translate(-380, -285); x.lineCap = x.lineJoin = 'round';
+    x.beginPath(); x.roundRect(-28, -28, 816, 626, 44); x.fillStyle = '#fff3d6'; x.fill(); x.fillStyle = '#ffe3a8'; for (let i = 0; i < 12; i++) if ((i % 4 + (i / 4 | 0)) % 2) x.fillRect(i % 4 * 190, (i / 4 | 0) * 190, 190, 190);
+    x.beginPath(); x.arc(665, 95, 78, 0, 7); x.fillStyle = '#3ed35c90'; x.fill(); x.strokeStyle = '#fff'; x.lineWidth = 8; x.stroke(); x.drawImage(bots.sevinc, 575, 5, 180, 180); x.beginPath(); x.arc(95, 95, 58, 0, 7); x.fillStyle = '#2b1d44'; x.fill();
+    for (const [c, w] of [['#1c1430', 34], ['#2f7bff', 22], ['#8fc0ff', 6]]) { x.beginPath(); for (const [a, b, c, d] of [[0, 0, 4, 0], [0, 3, 4, 3], [0, 0, 0, 3], [4, 0, 4, 3], [1, 0, 1, 1], [0, 2, 1, 2], [2, 0, 2, 1], [2, 1, 3, 1], [1, 2, 2, 2], [3, 2, 3, 3]]) { x.moveTo(a * 190, b * 190); x.lineTo(c * 190, d * 190); } x.strokeStyle = c; x.lineWidth = w; x.stroke(); }
+    for (const k of [-1, 0, 1]) { x.beginPath(); x.moveTo(330, 290); x.quadraticCurveTo(420, 290 + k * 62, 530, 285); x.setLineDash([12, 20]); x.strokeStyle = '#10963c'; x.lineWidth = 9; x.stroke(); } x.setLineDash([]); steel(x, 285, 290, 50, .4); magnetShape(x, 560, 285, 190, Math.PI / 2); x.restore(); },
+    g: G(place('yıldız', 351, 574, 52, 0, 20), place('yıldız', 692, 561, 52, 0, 20)) }),
   // Köprü mühendisi: robotun arabası üçgenlerden kurulu köprünün üstünde.
   bridge: () => ({ wall: null, bg(x) {
     const g = x.createLinearGradient(0, 0, 0, 660); g.addColorStop(0, '#3fa6f0'); g.addColorStop(1, '#ffe9c4'); x.fillStyle = g; x.fillRect(0, 0, 1200, 800); x.fillStyle = '#ffffffb0'; for (const [X, Y, r] of [[330, 130, 40], [385, 115, 54], [445, 135, 38], [820, 95, 34], [868, 82, 46], [920, 100, 32]]) { x.beginPath(); x.arc(X, Y, r, 0, 7); x.fill(); }

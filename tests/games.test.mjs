@@ -18,6 +18,7 @@ import { drawFront } from '../src/engine/hand.js';
 import { apart, newCount } from '../src/engine/count.js';
 import { jellyAt, makeThrow, path, RULES as BEAM, THROWS } from '../src/engine/beam.js';
 import { flow, wrong } from '../src/engine/circuit.js';
+import { BALL as STEEL_R, MAZES as MAGNET_MAZES, newMagnetMaze, pathTo as magnetPath, roll as magnetRoll } from '../src/engine/magnet.js';
 import { LEVELS as SPANS, TRIES as SPAN_TRIES } from '../src/engine/bridge.js';
 import { holds as spanHolds, plan as spanPlan } from '../src/engine/truss.js';
 import { fall, MODES as ORBIT_MODES, newOrbits, ROUNDS as ORBIT_ROUNDS } from '../src/engine/orbit.js';
@@ -2559,4 +2560,37 @@ test('köprü mühendisi: her bölüm her ekrana sığar, noktalar birbirinden a
   for (const [W, H] of [[1280, 720], [1280, 640], [1280, 590], [960, 720], [640, 1280], [720, 1280], [640, 960], [720, 960]]) for (const [mode, levels] of Object.entries(SPANS)) { const s = span(mode, W, H), { g } = s; levels.forEach((L, k) => { g.bridge_.k = k - 1; g.bridgeDeal(); const P = g.bridgePlace(), Q = g.bridge_, m = `${W}x${H} ${mode} ${k}`, at = Q.p.nodes.map(p => g.bridgeAt(p, P)), spots = g.bridgeSpots(); assert.ok(at.every(p => p.x > W * .02 && p.x < W * .98 && p.y < H * .897), `${m} sahne`); assert.ok(Math.min(...at.map(p => p.y)) - P.u * .1 > P.text.y + P.text.z * .5, `${m} yazı`); assert.ok(P.go.y + P.go.r < H * .9 && P.go.x + P.go.r < W, `${m} düğme`);
     spots.forEach((a, i) => spots.slice(i + 1).forEach(b => assert.ok(Math.hypot(a.x - b.x, a.y - b.y) > g.U * .058, `${m} ${a.id} ${b.id} ${Math.hypot(a.x - b.x, a.y - b.y) / g.U}`))); assert.ok(P.y - P.u * .95 > P.text.y, `${m} robot`); }); assert.equal(g.turned(H, W).bridge_, g.bridge_); }
   const find = o => o?.bridgeWords ? o : o && typeof o === 'object' ? Object.values(o).map(find).find(Boolean) : null; for (const l of ['tr', 'de', 'en', 'fr', 'es', 'it', 'nl', 'pt', 'vi', 'ja']) assert.equal(find({ ...(await import(`../src/i18n/diller/${l}.js`)) }).bridgeWords.length, 8, l);
+});
+// --- Mıknatıs labirenti ---
+const cellMid = (a, i) => ({ x: i % a + .5, y: (i / a | 0) + .5 }), gap = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
+// Topun biraz önünden giden el. where: sıradaki kareleri gezer.
+const leader = (g, goals) => { const { M } = g.magnet_; let from = M.start, path = [], k = 0, n = 0; return () => { const b = g.magnet_.ball; while (n < goals.length && (!path.length || gap(b, cellMid(M.a, goals[n])) < .33)) { if (path.length) { from = goals[n++]; if (n >= goals.length) break; } path = magnetPath(M, from, goals[n]); k = 0; } while (k < path.length - 1 && gap(b, cellMid(M.a, path[k])) < .35) k++; const c = cellMid(M.a, path[k]), d = gap(b, c) || 1; return g.magnetAt({ x: b.x + (c.x - b.x) / d * .7, y: b.y + (c.y - b.y) / d * .7 }); }; };
+const magnetGame = (mode, W = 1280, H = 720, touch = true) => { const g = new Game('magnet', W, H, null, { touch, mode }), h = { hs: 90, l: [] }, go = (n, f) => { for (let i = 0; i < n && !g.over; i++) { const p = f?.(); if (p) h.l = Array.from({ length: 21 }, () => p); g.update(1 / 60, p ? [h] : []); } }; go(1, () => ({ x: 1, y: 1 })); g.wait = 0; go(1); return { g, h, go }; };
+
+test('mıknatıs labirenti: her labirentte robota ve yıldızlara yol var, tuzaklar yolun üstünde değil', () => {
+  for (const [mode, { size, pits, reds }] of Object.entries(MAGNET_MAZES)) for (let i = 0; i < 200; i++) { const [a, b] = size[i % 5], M = newMagnetMaze(mode, i % 5); assert.equal(M.a * M.b, a * b); assert.equal(M.open.size, a * b - 1); assert.equal(M.stars.length, 2); assert.equal(M.pits.length, pits); assert.equal(M.reds.length, reds); assert.equal(new Set([M.start, M.exit, ...M.stars, ...M.pits, ...M.reds]).size, 4 + pits + reds); for (const s of [M.exit, ...M.stars]) assert.ok(magnetPath(M, M.start, s, [...M.pits, ...M.reds])); const ball = { ...cellMid(M.a, M.start), vx: 0, vy: 0 }; for (let k = 0; k < 300; k++) magnetRoll(ball, M, null, 1 / 60); assert.ok(gap(ball, cellMid(M.a, M.start)) < .05, 'el yokken top durur'); }
+});
+
+test('mıknatıs labirenti: top duvardan geçmez, yavaş karelerde bile', () => {
+  for (const dt of [1 / 60, 1 / 15, .05]) for (let i = 0; i < 40; i++) { const M = newMagnetMaze('zor', i % 5), ball = { ...cellMid(M.a, M.start), vx: 0, vy: 0 }; let hand = { x: 1, y: 1 }, was = M.start; for (let k = 0; k < 600; k++) { if (k % 12 === 0) hand = { x: ball.x + Math.random() * 3 - 1.5, y: ball.y + Math.random() * 3 - 1.5 }; magnetRoll(ball, M, hand, dt); assert.ok(ball.x > STEEL_R && ball.x < M.a - STEEL_R && ball.y > STEEL_R && ball.y < M.b - STEEL_R); const now = (ball.y | 0) * M.a + (ball.x | 0); if (now !== was) { const p = magnetPath(M, was, now); assert.ok(p.length <= 3, `duvardan geçti ${p}`); was = now; } } }
+});
+
+test('mıknatıs labirenti: topu önden götüren el bütün yıldızları toplar, yatayda ve dikeyde', () => {
+  for (const mode of Object.keys(MAGNET_MAZES)) for (const [W, H] of [[1280, 720], [640, 1280]]) { const { g, go } = magnetGame(mode, W, H); for (let k = 0; k < 5; k++) { const Q = g.magnet_; assert.equal(Q.k, k); const f = leader(g, [...Q.M.stars, Q.M.exit]); for (let i = 0; i < 3600 && Q.phase === 'roll'; i++) go(1, f); assert.equal(Q.phase, 'won', `${mode} ${k}`); assert.equal(Q.n, 3); for (let i = 0; i < 200 && g.magnet_ === Q && !g.over; i++) go(1); } assert.ok(g.over); assert.equal(g.score, 15); }
+});
+
+test('mıknatıs labirenti: çukur ve kırmızı mıknatıs başa döndürür, yıldız kalır, süre bitince sıradaki gelir', () => {
+  const { g, go } = magnetGame('zor'), Q = g.magnet_, { M } = Q; for (const [trap, why] of [[M.pits[0], 3], [M.reds[0], 4]]) { const f = leader(g, [trap]); for (let i = 0; i < 2400 && Q.phase === 'roll'; i++) go(1, f); assert.equal(Q.phase, 'lost'); assert.equal(Q.why, why); const n = Q.got.length; go(90); assert.equal(Q.phase, 'roll'); assert.ok(gap(Q.ball, cellMid(M.a, M.start)) < .05); assert.equal(Q.got.length, n); }
+  // Yanından geçen topu kırmızı mıknatıs kendine çeker.
+  const near = Array.from({ length: M.a * M.b }, (_, i) => i).find(i => magnetPath(M, M.reds[0], i).length === 2), ball = { ...cellMid(M.a, near), vx: 0, vy: 0 }; for (let i = 0; i < 240; i++) magnetRoll(ball, M, null, 1 / 60); assert.ok(gap(ball, cellMid(M.a, M.reds[0])) < .38); const score = g.score; for (let i = 0; i < 4000 && Q.phase === 'roll'; i++) go(1); assert.equal(Q.phase, 'won'); assert.equal(Q.end, 7); assert.equal(g.score, score); go(130); assert.equal(g.magnet_.k, 1);
+});
+
+test('mıknatıs labirenti: uzak ve kaybolan el topu götürmez, kamerada da oynanır, fare basmadan götürür', () => {
+  const { g, h, go } = magnetGame('kolay', 1280, 720, false), Q = g.magnet_, s = cellMid(Q.M.a, Q.M.start); go(40, () => ({ x: 5, y: 5 })); h.lost = true; const f = leader(g, [...Q.M.stars, Q.M.exit]); go(120, f); assert.ok(gap(Q.ball, s) < .02, 'kayıp el'); h.lost = false; for (let i = 0; i < 3000 && Q.phase === 'roll'; i++) go(1, f); assert.equal(Q.n, 3);
+  const m = new Game('magnet', 1280, 720, null, { touch: true, mode: 'kolay' }), t = new Touch(); m.wait = 0; m.update(1 / 60, []); const lead = leader(m, [...m.magnet_.M.stars, m.magnet_.M.exit]), R = m.magnet_; for (let i = 0; i < 3000 && R.phase === 'roll'; i++) { const p = lead(); t.move(1, p.x, p.y, true); m.update(1 / 60, t.hands(m, 1 / 60)); } assert.equal(R.n, 3);
+});
+
+test('mıknatıs labirenti: her labirent her ekrana sığar, on dilin yazıları tamdır', async () => {
+  for (const [W, H] of [[1280, 720], [1280, 640], [1280, 590], [960, 720], [640, 1280], [720, 1280], [640, 960], [720, 960]]) for (const mode of Object.keys(MAGNET_MAZES)) { const { g } = magnetGame(mode, W, H); for (let k = 0; k < 5; k++) { g.magnet_.k = k - 1; g.magnetDeal(); const P = g.magnetPlace(), { a, b } = g.magnet_.M, p = g.magnetAt({ x: 0, y: 0 }), q = g.magnetAt({ x: a, y: b }), m = `${W}x${H} ${mode} ${k}`, e = P.u * .12; assert.ok(p.x - e >= 0 && q.x + e <= W && q.y + e < H * .905, `${m} sahne ${(q.y + e) / H}`); assert.ok(p.y - e > P.text.y + P.text.z * .5, `${m} yazı`); assert.ok(P.u > g.U * .12, `${m} küçük ${P.u / g.U}`); const r = g.magnetFrom(g.magnetAt({ x: 1.2, y: 2.3 })); assert.ok(Math.abs(r.x - 1.2) + Math.abs(r.y - 2.3) < 1e-6); } assert.equal(g.turned(H, W).magnet_, g.magnet_); }
+  const find = o => o?.magnetWords ? o : o && typeof o === 'object' ? Object.values(o).map(find).find(Boolean) : null; for (const l of ['tr', 'de', 'en', 'fr', 'es', 'it', 'nl', 'pt', 'vi', 'ja']) assert.equal(find({ ...(await import(`../src/i18n/diller/${l}.js`)) }).magnetWords.length, 8, l);
 });
