@@ -11,6 +11,7 @@ import { beam, river } from '../engine/bridge.js';
 import { magnetShape, steel } from '../engine/magnet.js';
 import { elementTile } from '../engine/periodic.js';
 import { drawMolecule } from '../engine/equation.js';
+import { heater, jarShape, particle } from '../engine/matter.js';
 
 export const scenes = {
   sax: ['#ad57ea','#311261','saksafon'],
@@ -39,6 +40,7 @@ export const scenes = {
   sling:  ['#ffa45c','#a8321a','topbot1 yildiz robot-sevinc'],
   brick:  ['#7a4df0','#1c1046',''],
   sketch: ['#6a2bd0','#180833',''],
+  matter: ['#6a5cf0','#241a63','robot-merhaba robot-sevinc'],
   equation: ['#ff7a55','#7a1f66','robot-dusun robot-sevinc'],
   periodic: ['#26a8b5','#123a6e','robot-dusun robot-sevinc'],
   magnet: ['#6b4bdc','#2a1f78','robot-sevinc yıldız'],
@@ -404,6 +406,13 @@ export function paint(ctx, id, time, target) {
       if(X>0){ run('#ffd9fb',4,max(12,X-11),Math.min(86,X)); line('#ff2fe650',4,X,0,X,100); line('#ff4fe9',1.3,X,0,X,100); if(X>12&&X<86){ oval('#ff18e060',X,at(X),10); oval('#ff18e0',X,at(X),6.5); oval('#fff',X,at(X),2.2); note(X+5,at(X)-13-3*beat,'#ffeb59'); } }
       else { oval('#c8ff3c',end,at(end),3.4); oval('#fff',end,at(end),1.4); }
       break;
+    }
+    case 'matter': {
+      // Kap ısınır: dizili tanecikler önce kayar, sonra bütün kaba dağılır.
+      const t=time%6, u=t<3?t/3:Math.max(0,1-(t-3)/2.4), w=38, X=9, Y=9;
+      heater(x,X+w/2,Y+w*1.05+8,8,w,u<.2?0:u,u<.2?1:0,time); jarShape(x,X,Y,w,w*1.05,'#fff','#e9f6ff50');
+      for(let i=0;i<16;i++){ const m=Math.max(0,Math.min(1,(u-.2)*5)), g=Math.max(0,Math.min(1,(u-.6)*5)), a=[.26+(i%4)*.16+Math.sin(time*30+i*2)*.006,.97-Math.floor(i/4)*.16], b=[.08+(i%8)*.12+Math.sin(time*2.4+i)*.03,.97-Math.floor(i/8)*.15+Math.cos(time*3+i*2)*.015], f=[.5+.41*Math.sin(time*(.9+i%5*.17)+i*2.1),.53+.44*Math.sin(time*(1.1+i%4*.21)+i*1.3)], q=k=>(a[k]*(1-m)+b[k]*m)*(1-g)+f[k]*g; particle(x,X+q(0)*w,Y+q(1)*w,2.6,'#3fb0ff'); }
+      draw(u>.7?'robot-sevinc':'robot-merhaba',75,32+Math.sin(time*2.5),40); break;
     }
     case 'equation': {
       // Moleküller birer birer eklenir, sayılar eşitlenince kartlar yeşil olur.
