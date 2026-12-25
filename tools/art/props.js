@@ -176,6 +176,8 @@ export const PROPS = {
   hazine: [() => at(G(at(G(SEA_ART['s-sandık']()), -4, 14, 0, 0, 0, 0, .92), at(G(ANIMALS.balık()), 40, 52, 60, 0, 0, -.12, .42)), 0, 0)],
   // Ördek ve arkasındaki gölgesi.
   gölge: [() => G(at(G(PROPS.ördek[0]()), -16, 16, 40, 0, 0, 0, .8), at(dark(G(PROPS.ördek[0]())), 14, -14, -60, 0, 0, 0, .84))],
+  // Köprü: iki taş ayak, yol ve üstünde üçgen çubuklar.
+  kopru: [() => { const wood = mat('#ff9d3d', { roughness: .45, clearcoat: .6 }), road = mat('#5a6fd8', { roughness: .4 }), stone = mat('#cfc6dd', { roughness: .8 }), pin = mat('#ffcb2e', { roughness: .3, clearcoat: 1 }), P = [[-66, 22], [0, 22], [66, 22], [-33, -36], [33, -36]], rail = z => [[0, 3], [3, 1], [1, 4], [4, 2], [3, 4]].map(([a, b]) => bar(V(...P[a], z), V(...P[b], z), 5.5, wood)); return at(G(at(box(160, 11, 48, 5, road), 0, 27, 0), ...[-1, 1].map(d => at(box(24, 38, 54, 5, stone), d * 66, 51, 0)), ...rail(-20), ...rail(20), ...P.flatMap(([a, b]) => [-20, 20].map(z => at(ball(8, pin, 20), a, b, z)))), 0, -8, 0, .22, -.42, 0); }],
   // Uydu: altın gövde, iki güneş paneli ve çanak anten.
   uydu: [() => { const gold = mat('#ffcb2e', { roughness: .3, clearcoat: 1 }), blue = mat('#2f7bff', { roughness: .25, clearcoat: 1 }), steel = mat('#dfe6f5', { roughness: .3 }); return at(G(at(box(40, 46, 36, 8, gold), 0, 0, 0), bar(V(-72, 0, 0), V(72, 0, 0), 4, steel), ...[-1, 1].flatMap(d => [0, 1].map(i => at(box(24, 40, 5, 2, blue), d * (36 + i * 27), 0, 3))), bar(V(0, -22, 0), V(0, -46, 0), 3, steel), at(ball(8, mat('#ff3d5a', { roughness: .3, clearcoat: 1 }), 24), 0, -50, 0), at(ball(9, mat('#1c1430', { roughness: .2 }), 24), 0, 2, 17)), 0, 6, 0, .2, .35, -.3); }],
   // Tahterevalli: uzakta küçük top, yakında büyük küp.

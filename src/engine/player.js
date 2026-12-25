@@ -63,6 +63,7 @@ import './angle.js';
 import './graph.js';
 import './lever.js';
 import './orbit.js';
+import './bridge.js';
 import './brick.js';
 import './sling.js';
 import './sketch.js';
