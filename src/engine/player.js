@@ -77,6 +77,7 @@ import './handsfree.js';
 import { paceOf, tuneOf } from './sfx.js';
 import { Studio } from './studio.js';
 import { skeleton } from './body.js';
+import { KUKLA } from './kukla.js';
 import { drawFront } from './hand.js';
 import { handAt } from './hand.js';
 import { Touch, TOUCH, backdrop } from './touch.js';
@@ -167,7 +168,7 @@ $('volbox').onkeydown = e => { if (e.key === 'Escape') { e.stopPropagation(); vo
 const tv = 'tv' in shell.dataset, onTv = g => !g.fingers, usesBody = id => { const g = GAMES.find(g => g.id === id); return !!g.body || tv; };
 // Üç boyutlu sahne yalnızca elde tutulan çalgılarda iner. Açılamazsa oyun çalgısız, sesle sürer.
 let stage = null; const held = id => !!GAMES.find(g => g.id === id).held, family = id => !!GAMES.find(g => g.id === id).family, loaded = id => (touch || (usesBody(id) ? poser : hands && crowd === (family(id) ? 4 : 2) && (facer || !family(id)))) && (!held(id) || stage != null);
-async function need(id, progress) { await Promise.all([loadSprites(ROOT), loadSprites(ROOT, GAMES.find(g => g.id === id)?.art || [])]); if (held(id)) stage ??= await import('./stage3d.js').then(m => new m.Stage(2, 2)).catch(e => { console.error(e); return false; }); if (touch) return; if (usesBody(id)) { poser ??= await loadBody(progress); return; }
+async function need(id, progress) { await Promise.all([loadSprites(ROOT), loadSprites(ROOT, [...GAMES.find(g => g.id === id)?.art || [], ...(touch && GAMES.find(g => g.id === id)?.body ? [KUKLA.cocuk] : [])])]); if (held(id)) stage ??= await import('./stage3d.js').then(m => new m.Stage(2, 2)).catch(e => { console.error(e); return false; }); if (touch) return; if (usesBody(id)) { poser ??= await loadBody(progress); return; }
   // Ailece oynanan oyunda dört el ve dört yüz izlenir; ötekilerde iki el yeter ve daha hızlıdır.
   const fam = family(id); hands ??= await loadHands(fam && progress ? p => progress(p * .8) : progress); if (fam) facer ??= await loadFaces(p => progress?.(.8 + p * .2));
   const n = fam ? 4 : 2; if (crowd !== n) { await hands.setOptions({ numHands: n }); crowd = n; } }
@@ -298,7 +299,7 @@ function playGame(now, dt) {
   else if (game.def.family) trackFamily(now); else (usesBody(mode) ? trackBody : trackHands)(now); for (const t of tracks) { t.aim = t.size = t.grab = null; t.onStrip = t.busy = false; }
   if (on) { const t = game.t; game.body = body; game.faces = faces; game.update(Math.min(dt, .12), game.def.body ? [] : tracks); counter.add(game.t - t); }
   sound?.music(on && !game.over && !game.hush ? game.tune || tuneOf(game.def) : null, false, paceOf(game));
-  ox.drawImage(frame, 0, 0); if (touch && body) { touch.drawPlayer(ox, body.p, touch.S); if (mode === 'pose') touch.drawGrips(ox, body.p, touch.S); } else if (body && game.def.body) skeleton(ox, body.p, U * .006);
+  ox.drawImage(frame, 0, 0); if (touch && body) { touch.drawPlayer(ox, body.p, touch.S, game); if (mode === 'pose') touch.drawGrips(ox, body.p, touch.S); } else if (body && game.def.body) skeleton(ox, body.p, U * .006);
   // El çizgileri oyunun altında kalır, yazıların ve resimlerin üstünü örtmez. Ekranı kaplayan tahtada (front) ise el ve çizgileri öne gelir.
   // Resimlerin elin altında kalmaması gereken oyunda (behind) el, zeminin üstüne ama resimlerin arkasına çizilir: oyun uygun yerde handsBehind'ı çağırır.
   const live = !touch && !choosing && !game.over, front = game.def.front && live, behind = game.def.behind && live, glass = game.def.glass && live;

@@ -39,7 +39,7 @@ export async function loadSprites(root, names = SPRITES) {
   await Promise.all(names.filter(n => !cache[n]).map(async n => { const i = new Image(); i.src = root + spriteUrl(n); try { await i.decode(); cache[n] = i; } catch { console.warn('resim inmedi: ' + n); } }));
 }
 let blank; const none = () => { if (!blank) { blank = document.createElement('canvas'); blank.width = blank.height = 200; const x = blank.getContext('2d'); x.fillStyle = '#ffcb2e'; x.beginPath(); x.arc(100, 100, 80, 0, TAU); x.fill(); } return blank; };
-export const sprite = name => cache[name] || none();
+export const sprite = name => cache[name] || none(), hasSprite = name => !!cache[name];
 
 // Oyun içindeki resimler beyaz kenarlı ve gölgelidir; karışık kamera görüntüsünün önünde seçilsinler diye.
 const stickers = {};
