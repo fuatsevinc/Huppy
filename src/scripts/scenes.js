@@ -3,6 +3,7 @@ import { sprite } from '../engine/games.js';
 import { drawBones } from '../engine/lens.js';
 import { drawPerson, drawSkull, faceAt, readFace } from '../engine/face.js';
 import { handAt } from '../engine/hand.js';
+import { croc } from '../engine/angle.js';
 
 export const scenes = {
   sax: ['#ad57ea','#311261','saksafon'],
@@ -31,6 +32,7 @@ export const scenes = {
   sling:  ['#ffa45c','#a8321a','topbot1 yildiz robot-sevinc'],
   brick:  ['#7a4df0','#1c1046',''],
   sketch: ['#6a2bd0','#180833',''],
+  angles: ['#a8e4ff','#2c8a3c','h-balik'],
   statue: ['#a9dcff','#3c7fb8','robot-sevinc robot-merhaba nota heykel'],
   mask: ['#ffb3cf','#d6417f','robot-sevinc m-k-tavsan m-b-kedi m-parti m-k-fare m-b-ayi m-korsan m-k-kedi m-b-inek m-cicek'],
   facts: ['#7a5bd6','#2a1f66','ordek ayi roket g-saturn g-gunes h-penguen g-mars'],
@@ -388,6 +390,11 @@ export function paint(ctx, id, time, target) {
       if(X>0){ run('#ffd9fb',4,max(12,X-11),Math.min(86,X)); line('#ff2fe650',4,X,0,X,100); line('#ff4fe9',1.3,X,0,X,100); if(X>12&&X<86){ oval('#ff18e060',X,at(X),10); oval('#ff18e0',X,at(X),6.5); oval('#fff',X,at(X),2.2); note(X+5,at(X)-13-3*beat,'#ffeb59'); } }
       else { oval('#c8ff3c',end,at(end),3.4); oval('#fff',end,at(end),1.4); }
       break;
+    }
+    case 'angles': {
+      // Timsah ağzını açar, balık atlar, ağız kapanır.
+      const t=time, u=t%2.6, a=u<1.5?8+62*Math.min(1,u/.8):u<1.65?70-62*(u-1.5)/.15:8, f=Math.min(1,Math.max(0,(u-.8)/.7)), v={x:26,y:72}; x.beginPath(); x.moveTo(v.x,v.y); x.arc(v.x,v.y,50,0,-a*Math.PI/180,true); x.fillStyle='#e8506a'; x.fill(); x.beginPath(); x.moveTo(v.x,v.y); x.arc(v.x,v.y,20,0,-a*Math.PI/180,true); x.fillStyle='#ffe14d'; x.fill();
+      if(u<1.6) draw('h-balik',98-f*42,70-f*14-sin(f*3.14)*26,20); croc(x,v,68,a,1,{t,happy:u>1.6}); break;
     }
     case 'statue': {
       // Robot notalarla dans eder, sonra müzik susar: ortalık buz mavisi olur, yerinde heykeli durur.

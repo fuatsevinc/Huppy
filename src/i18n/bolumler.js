@@ -12,7 +12,7 @@ const GROUPS = {
   muzik: { slug: 'muzik', color: '#6a22c0', match: g => g.category === 'muzik' },
   kucukler: { slug: 'kucukler', color: '#c2410c', pick: ['foam', 'pop', 'catch', 'drums', 'piano', 'wave'] },
   sinif: { slug: 'sinifta-hareket-molasi', color: '#0b7a72', pick: ['pose', 'statue', 'dodge', 'keeper', 'kick', 'pop', 'simon'] },
-  matematik: { slug: 'matematik', color: '#a8431a', pick: ['quiz', 'count', 'shapes', 'train', 'hours', 'cashier', 'scale', 'pizza', 'tug', 'treasure'] },
+  matematik: { slug: 'matematik', color: '#a8431a', pick: ['quiz', 'count', 'shapes', 'train', 'hours', 'cashier', 'scale', 'pizza', 'tug', 'treasure', 'angles'] },
   fen: { slug: 'fen-ve-doga', color: '#1d6fa8', pick: ['solar', 'facts', 'float', 'grow', 'dig', 'recycle', 'homes', 'weather', 'chain', 'circuit', 'split', 'molecule', 'atom', 'acid'] },
   zeka: { slug: 'zeka-ve-bulmaca', color: '#5b3bb8', pick: ['maze', 'rooms', 'route', 'boxes', 'sleuth', 'prism', 'gears', 'pairs', 'simon', 'differ', 'shade', 'seek', 'row'] },
   // Yalnızca aynı ekranda iki kişilik sürümü olan oyunlar.
