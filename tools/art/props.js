@@ -176,6 +176,8 @@ export const PROPS = {
   hazine: [() => at(G(at(G(SEA_ART['s-sandık']()), -4, 14, 0, 0, 0, 0, .92), at(G(ANIMALS.balık()), 40, 52, 60, 0, 0, -.12, .42)), 0, 0)],
   // Ördek ve arkasındaki gölgesi.
   gölge: [() => G(at(G(PROPS.ördek[0]()), -16, 16, 40, 0, 0, 0, .8), at(dark(G(PROPS.ördek[0]())), 14, -14, -60, 0, 0, 0, .84))],
+  // Merceğin içindeki yeşil mikrop.
+  mikrop: [() => { const c = mat('#7be04a', { roughness: .35, clearcoat: 1 }), ink = mat('#1c1430'), white = mat('#ffffff'), eye = X => G(at(ball(12, white), X, -8, 34), at(ball(6, ink), X, -8, 44)); return G(at(G(ball(40, c), ...Array.from({ length: 10 }, (_, i) => at(ball(9, c), Math.cos(i * .628) * 43, Math.sin(i * .628) * 43, 0)), eye(-15), eye(15), at(ball(7, ink), 0, 17, 38)), -12, -12, 0)); }],
   // Üç hâl: altta buz gibi dizili, ortada dağınık, üstte uçan tanecikler, cam kapta.
   hal: [() => { const c = mat('#3fb0ff', { roughness: .2, clearcoat: 1 }), p = (X, Y, r = 13) => at(ball(r, c), X, Y, 0); return G(at(box(128, 132, 60, 22, mat('#dff3ff', { transparent: true, opacity: .32, roughness: .05, clearcoat: 1 })), 0, 0, 0), at(box(110, 14, 56, 6, mat('#ff8a3d')), 0, 78, 0), ...[-39, -13, 13, 39].flatMap(X => [p(X, 50), p(X, 24)]), p(-30, -6), p(18, -10), p(38, -42, 12), p(-12, -46, 12), p(-44, -40, 12)); }],
   // Eşit kollu terazi: bir yanda su molekülü, öbür yanda atomları.
