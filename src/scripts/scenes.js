@@ -5,6 +5,7 @@ import { drawPerson, drawSkull, faceAt, readFace } from '../engine/face.js';
 import { handAt } from '../engine/hand.js';
 import { croc } from '../engine/angle.js';
 import { cart } from '../engine/graph.js';
+import { seesaw } from '../engine/lever.js';
 
 export const scenes = {
   sax: ['#ad57ea','#311261','saksafon'],
@@ -33,6 +34,7 @@ export const scenes = {
   sling:  ['#ffa45c','#a8321a','topbot1 yildiz robot-sevinc'],
   brick:  ['#7a4df0','#1c1046',''],
   sketch: ['#6a2bd0','#180833',''],
+  lever: ['#57b9f0','#9ad97a','robot-sevinc ayı'],
   graph: ['#7a63e8','#ff9fc0','robot-sevinc'],
   angles: ['#a8e4ff','#2c8a3c','h-balik'],
   statue: ['#a9dcff','#3c7fb8','robot-sevinc robot-merhaba nota heykel'],
@@ -392,6 +394,12 @@ export function paint(ctx, id, time, target) {
       if(X>0){ run('#ffd9fb',4,max(12,X-11),Math.min(86,X)); line('#ff2fe650',4,X,0,X,100); line('#ff4fe9',1.3,X,0,X,100); if(X>12&&X<86){ oval('#ff18e060',X,at(X),10); oval('#ff18e0',X,at(X),6.5); oval('#fff',X,at(X),2.2); note(X+5,at(X)-13-3*beat,'#ffeb59'); } }
       else { oval('#c8ff3c',end,at(end),3.4); oval('#fff',end,at(end),1.4); }
       break;
+    }
+    case 'lever': {
+      // Robot tahtada dışa doğru yürür, doğru çizgide tahta dengeye gelir.
+      const t=time, u=t%4, s=u<1.4?1+u/1.4*3:4, a=u<1.4?-.2*(1-u/1.4*.8):-.04*Math.exp(-(u-1.4)*3)*cos((u-1.4)*11);
+      x.fillStyle='#58b04a'; x.fillRect(0,66,100,34); x.beginPath(); x.moveTo(50,46); x.lineTo(57,67); x.lineTo(43,67); x.closePath(); x.fillStyle='#ff7a3d'; x.fill(); x.strokeStyle='#1c1430'; x.lineWidth=.8; x.stroke();
+      x.save(); x.translate(50,48); x.rotate(a); x.translate(-50,-48); seesaw(x, { x: 50,y:45,u:8.4,thick:6},100); draw('ayı',33,33,27); const hop=u>1.7?Math.abs(sin(t*7))*2:0; draw('robot-sevinc',50+s*8.4,36.5-hop,18); x.restore(); break;
     }
     case 'graph': {
       // Eğri çizilir, sonra robot vagonuyla üstünden geçer.
