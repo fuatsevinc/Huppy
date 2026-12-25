@@ -24,6 +24,7 @@ import { drawGate, drawThing } from '../engine/ages.js';
 import { drawEye, drawWorld, sceneFor } from '../engine/eyes.js';
 import { drawBoard, drawPiece } from '../engine/checkers.js';
 import { drawMan } from '../engine/chess.js';
+import { drawTruck } from '../engine/depot.js';
 const eyeScenes = {};
 
 export const scenes = {
@@ -53,6 +54,7 @@ export const scenes = {
   sling:  ['#ffa45c','#a8321a','topbot1 yildiz robot-sevinc'],
   brick:  ['#7a4df0','#1c1046',''],
   sketch: ['#6a2bd0','#180833',''],
+  depot: ['#3a4a8c','#6d8fd0','ayi roket ordek robot-merhaba'],
   chess: ['#2a3f96','#0f8f98','robot-dusun'],
   checkers: ['#6b46d8','#148a9f','robot-dusun'],
   eyes: ['#8fd8ff','#6cc24a','h-kopek h-yilan h-salyangoz'],
@@ -408,6 +410,11 @@ export function paint(ctx, id, time, target) {
       if(X>0){ run('#ffd9fb',4,max(12,X-11),Math.min(86,X)); line('#ff2fe650',4,X,0,X,100); line('#ff4fe9',1.3,X,0,X,100); if(X>12&&X<86){ oval('#ff18e060',X,at(X),10); oval('#ff18e0',X,at(X),6.5); oval('#fff',X,at(X),2.2); note(X+5,at(X)-13-3*beat,'#ffeb59'); } }
       else { oval('#c8ff3c',end,at(end),3.4); oval('#fff',end,at(end),1.4); }
       break;
+    }
+    case 'depot': {
+      // Raftaki ayı kamyona taşınır, kamyon yola çıkar.
+      const t=time%4.4, e=Math.max(0,Math.min(1,(t-.7)/1)), k=e*e*(3-2*e), go=Math.max(0,t-2.6)**2*60; x.fillStyle='#e9d2a8'; x.fillRect(6,6,88,24); x.fillStyle='#b5733c'; x.fillRect(4,28,92,4); draw('roket',22,18,20); draw('ordek',78,18,20); if(e<1) draw('ayi',50+(45-50)*k,18+(45-18)*k,20+Math.sin(k*Math.PI)*5);
+      x.save(); x.translate(45-go,48); drawTruck(x,46,30,'#f0394a','#a81f30',[{kind:'ayi',slot:-1,need:1,got:t>1.7?1:0},{kind:'roket',slot:-1,need:1,got:1}],{pic:sprite}); x.restore(); draw('robot-merhaba',84,48,24); break;
     }
     case 'chess': {
       // At L biçiminde sıçrar, sonra piyonu alır.

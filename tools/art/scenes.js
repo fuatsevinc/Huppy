@@ -1,4 +1,5 @@
 // Oyun kapakları. Alan 1200 x 800; kare kapakta SQUARE listesindeki bölüm kullanılır, sol alt köşe oyunun adına ayrılır.
+import { drawTruck } from '../../src/engine/depot.js';
 import { drawMan } from '../../src/engine/chess.js';
 import { drawBoard, drawPiece } from '../../src/engine/checkers.js';
 import { drawEye, drawWorld } from '../../src/engine/eyes.js';
@@ -36,6 +37,7 @@ import { arrowCube, money3, register, looking, crystal, cogwheel, atomic, vial, 
 const fishPic = new Image(); fishPic.src = '/public/sprites/h-balik.webp'; await fishPic.decode();
 const notePic = new Image(); notePic.src = '/public/sprites/nota.webp'; await notePic.decode();
 const lab = await openHand('/public/', STAGES.slice(0, 1));
+const goods = Object.fromEntries(await Promise.all(['roket', 'ayi', 'araba', 'davul', 'saat', 'ordek', 'karpuz', 'futbol'].map(async n => { const i = new Image(); i.src = '/public/sprites/' + n + '.webp'; await i.decode(); return [n, i]; })));
 const bots = Object.fromEntries(await Promise.all(['sevinc', 'merhaba', 'tamam', 'dusun'].map(async n => { const i = new Image(); i.src = '/public/sprites/robot-' + n + '.webp'; await i.decode(); return [n, i]; })));
 const disc = (r, h, m) => new THREE.Mesh(new THREE.CylinderGeometry(r, r, h, 96), m);
 export const W = 1200, H = 800;
@@ -98,6 +100,11 @@ export const ART = {
     return { wall: -160, bg(x) { sky(x, '#3b1478', 600, 360, { rays: false, dots: 16 }); x.fillStyle = '#ffffff20'; for (let i = 1; i < 6; i++) x.fillRect(0, i * 133, W, 3); for (let i = 1; i < 8; i++) x.fillRect(i * 150, 0, 3, H); x.save(); x.filter = 'blur(20px)'; x.strokeStyle = '#9dff1290'; x.lineWidth = 70; x.lineCap = x.lineJoin = 'round'; x.beginPath(); path.forEach((p, i) => i ? x.lineTo(p.x, -p.y) : x.moveTo(p.x, -p.y)); x.stroke(); x.fillStyle = '#ff18e0'; x.fillRect(X - 26, 0, 52, H); x.restore(); x.fillStyle = '#ff4fe9'; x.fillRect(X - 9, 0, 18, H); x.fillStyle = '#ffd9fb'; x.fillRect(X - 3, 0, 6, H); },
       g: G(tube(path, 27, lime), at(ball(27, lime), 150, 500), at(ball(27, lime), 800, 350), hand('pinch', 985, 625, 440, -.02, true, { sleeve: '#ffcb2e', z: 60 })),
       fg(x) { soft(x, X, Y, 150, '#ff18e0'); soft(x, X, Y, 90, '#ff18e0'); x.fillStyle = '#fff'; x.beginPath(); x.arc(X, Y, 25, 0, 7); x.fill(); for (const [u, v, r] of [[470, 440, 22], [380, 600, 16], [470, 650, 24], [520, 380, 13]]) { x.beginPath(); for (let i = 0; i < 8; i++) { const q = i % 2 ? r * .25 : r, a = i / 8 * 6.283; x.lineTo(u + Math.cos(a) * q, v + Math.sin(a) * q); } x.fill(); } x.drawImage(bots.merhaba, 40, 550, 230, 230); } }; },
+  // Robot Deposu: raf, sipariş yazan kamyon ve ürün taşıyan robot. Kapıdaki ürünler raftakilerle aynıdır.
+  depot: () => ({ wall: null, bg(x) {
+    const g = x.createLinearGradient(0, 0, 0, 800); g.addColorStop(0, '#3a4a8c'); g.addColorStop(.7, '#6d8fd0'); g.addColorStop(.71, '#6d7288'); g.addColorStop(1, '#4c5066'); x.fillStyle = g; x.fillRect(0, 0, 1200, 800);
+    x.lineWidth = 10; x.strokeStyle = '#1c1430'; x.fillStyle = '#e9d2a8'; x.beginPath(); x.roundRect(120, 50, 960, 330, 20); x.fill(); x.stroke(); for (const y of [195, 362]) { x.fillStyle = '#b5733c'; x.beginPath(); x.roundRect(100, y, 1000, 26, 8); x.fill(); x.stroke(); }
+    ['roket', 'ayi', 'araba', 'davul', 'saat', 'ordek', 'karpuz', 'futbol'].forEach((k, i) => x.drawImage(goods[k], 215 + i % 4 * 205, 62 + (i / 4 | 0) * 168, 136, 136)); x.save(); x.translate(430, 590); drawTruck(x, 500, 360, '#f0394a', '#a81f30', [{ kind: 'ayi', slot: -1, need: 2, got: 0 }, { kind: 'roket', slot: -1, need: 1, got: 1 }], { pic: k => goods[k] }); x.restore(); x.drawImage(bots.merhaba, 680, 390, 340, 340); x.drawImage(goods.ordek, 850, 600, 170, 170); }, g: G() }),
   // Satranç: eğik tahtada taşlar, ortada şah ve at, yanda robot.
   chess: () => ({ wall: null, bg(x) {
     const g = x.createLinearGradient(0, 0, 1200, 800); g.addColorStop(0, '#2a3f96'); g.addColorStop(1, '#0f8f98'); x.fillStyle = g; x.fillRect(0, 0, 1200, 800); x.save(); x.translate(620, 450); x.rotate(-.12); const s = 150, P = (r, c) => [(c - 2.5) * s, (r - 2) * s]; drawBoard(x, -3 * s, -2.5 * s, s, 6, 1, ['#5b8fc9', '#eaf3ff', '#2d4f86']);
