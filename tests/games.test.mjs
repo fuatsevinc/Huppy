@@ -2657,3 +2657,17 @@ test('denklemi dengele: her denklem her ekrana sığar, düğmeler ayrıdır, on
   for (const [W, H] of [[1280, 720], [1280, 640], [1280, 590], [960, 720], [640, 1280], [720, 1280], [640, 960], [720, 960]]) for (const mode of Object.keys(EQUATIONS)) { const { g } = lab(mode, W, H); for (const e of EQUATIONS[mode].flat()) { g.equation_.terms = parseEquation(e); const P = g.equationPlace(), m = `${W}x${H} ${e}`, spots = g.equationSpots(); assert.equal(spots.length, g.equation_.terms.length * 2); for (const s of spots) assert.ok(s.x - s.r > 0 && s.x + s.r < W && s.y + s.r < P.sums.y, `${m} düğme`); assert.ok(spots[0].r > g.U * .045, `${m} küçük ${spots[0].r / g.U}`); spots.forEach((a, i) => spots.slice(i + 1).forEach(b => assert.ok(Math.hypot(a.x - b.x, a.y - b.y) > a.r * 2, `${m} ${a.id} ${b.id}`))); for (const c of P.terms) assert.ok(c.y - c.h / 2 > P.text.y + P.text.z * .5 && c.x - c.w / 2 > 0, `${m} kart`); assert.ok(P.sums.y + P.sums.h / 2 < H * .897, `${m} terazi`); } assert.equal(g.turned(H, W).equation_, g.equation_); }
   const find = o => o?.equationWords ? o : o && typeof o === 'object' ? Object.values(o).map(find).find(Boolean) : null; for (const l of ['tr', 'de', 'en', 'fr', 'es', 'it', 'nl', 'pt', 'vi', 'ja']) assert.equal(find({ ...(await import(`../src/i18n/diller/${l}.js`)) }).equationWords.length, 6, l);
 });
+
+test('maskot oyuncu: parçalar, takip çizgileri ve yüz', async () => {
+  const { KUKLA, Mood, drawKukla, drawLines } = await import('../src/engine/kukla.js'), { SHEETS } = await import('../src/engine/kukla-data.js'), sharp = (await import('sharp')).default;
+  for (const [who, name] of Object.entries(KUKLA)) {
+    const file = new URL('../public/' + spriteFile(name), import.meta.url), m = await sharp(readFileSync(file)).metadata(), { at, pts } = SHEETS[who];
+    for (const n of ['govde', 'ustkol', 'onkol', 'uyluk', 'baldir', 'ayak', 'el', 'yumruk', 'eldiven', 'bak', 'kirp', 'sevinc', 'saskin']) { const [x, y, w, h] = at[n]; assert.ok(x + w <= m.width && y + h <= m.height, `${who} ${n}`); }
+    assert.equal(pts.el.length, 21);
+  }
+  assert.deepEqual(GAMES.find(g => g.id === 'pose').art, [KUKLA.buyuk]);
+  // Resim inmediyse çizilmez, çağıran düz figüre döner; çizgiler yine görünür.
+  let dots = 0; const x = new Proxy({}, { get: (_, k) => k === 'arc' ? () => dots++ : () => {}, set: () => true }), p = bodyAt({}, 400, 300, 400); assert.equal(drawKukla(x, p, 400), false); drawLines(x, p, 400); assert.ok(dots >= 16 + 42, `${dots} nokta`);
+  const d = new Mood(), g = { id: 'keeper', clock: 1, score: 0, lives: 3 }; assert.equal(d.see(g, 0, 400).face, 'bak'); assert.equal(d.see(g, 0, 400).hands, 'eldiven');
+  g.clock = 1.1; g.score = 1; assert.equal(d.see(g, 0, 400).face, 'sevinc'); g.clock = 1.2; g.lives = 2; assert.equal(d.see(g, 0, 400).face, 'saskin'); g.clock = 2.5; assert.equal(d.see(g, 0, 400).face, 'bak');
+});

@@ -1,6 +1,7 @@
 // Kamerasız oynama: parmak, fare ve klavye, kameranın vereceği el ve beden noktalarına çevrilir. Oyunların kuralları değişmez.
 import { bodyAt, drawBody } from './body.js';
 import { handAt } from './hand.js';
+import { Mood, drawKukla, drawLines } from './kukla.js';
 const TAU = Math.PI * 2, clamp = (v, a, b) => Math.min(b, Math.max(a, v)), RPS = { taş: 'point', kağıt: 'open', makas: 'scissors' };
 
 // Kamerasız oynanan oyunlar. Fuat'ın kararı: her oyun kamerasız da oynanır, yeni oyun bu listeye de eklenir (testi var).
@@ -18,7 +19,7 @@ const JOINTS = [{ tip: 19, a: 'ar', b: 'fr', from: 11, l1: .18, l2: .23, side: 1
 export class Touch {
   constructor() { this.clear(); }
   // Yeni oyun, menü ya da duraklama: basılı kalan hiçbir şey sonrakine taşınmaz.
-  clear() { this.points = new Map(); this.held = new Set(); this.taps = []; this.cur = null; this.x = null; this.prev = null; this.side = 1; this.lane = 0; this.up = null; this.down = 0; this.last = null; this.pick = 'taş'; this.q = null; this.grab = null; }
+  clear() { this.points = new Map(); this.held = new Set(); this.taps = []; this.cur = null; this.x = null; this.prev = null; this.side = 1; this.lane = 0; this.up = null; this.down = 0; this.last = null; this.pick = 'taş'; this.q = null; this.mood = null; this.grab = null; }
 
   // ---- parmak ve fare. x, y oyun pikselidir.
   press(id, x, y, mouse = false) { this.cur = null; this.points.set(id, { ...this.points.get(id), x, y, x0: x, y0: y, mouse, on: true, fresh: true, track: null, gone: false, swiped: false }); }
@@ -122,25 +123,10 @@ export class Touch {
   }
 
   // ---- çizim
-  drawPlayer(x, p, S) {
-    x.save();
-    const { x: X, y: Y } = p[0], r = S * .075;
-    const suit = x.createLinearGradient(0, Y - r, 0, Y + S);
-    suit.addColorStop(0, '#f4ffff'); suit.addColorStop(.4, '#41f9de'); suit.addColorStop(1, '#249ef4');
-    drawBody(x, p, S, { fill: suit, bones: false });
-    // Vizör, gözler ve göğüs ışığı aynı eklem noktalarını izler.
-    const oval = (a, b, w, h, color) => {
-      x.fillStyle = color; x.beginPath(); x.ellipse(a, b, w, h, 0, 0, TAU); x.fill();
-    };
-    oval(X, Y, r * .88, r * .68, '#19183f');
-    for (const side of [-1, 1]) oval(X + side * r * .36, Y - r * .1, r * .12, r * .22, '#79fff4');
-    x.strokeStyle = '#fff'; x.lineWidth = r * .09; x.lineCap = 'round';
-    x.beginPath(); x.arc(X, Y + r * .09, r * .28, .4, Math.PI - .4); x.stroke();
-    const cx = (p[11].x + p[12].x) / 2, cy = (p[11].y + p[12].y) / 2 + r * .68;
-    oval(cx, cy, r * .63, r * .63, '#35246c');
-    oval(cx, cy, r * .43, r * .43, '#ffcb2e');
-    oval(cx - r * .13, cy - r * .14, r * .15, r * .11, '#fff');
-    x.restore();
+  // Oyuncu maskotun çocuk halidir; üstündeki çizgiler oyunun izlediği noktaları gösterir.
+  drawPlayer(x, p, S, g) {
+    const look = (this.mood ||= new Mood()).see(g, p[23].x, S); if (!drawKukla(x, p, S, look)) drawBody(x, p, S, { fill: '#41f9de', bones: false });
+    drawLines(x, p, S, look);
   }
   drawGrips(x, p, S) { for (const j of JOINTS) { const t = p[j.tip], held = [...this.points.values(), this.cur].some(q => q && q.limb != null && JOINTS[q.limb] === j && (q === this.cur || q.on)); x.fillStyle = held ? '#ffca28' : '#ff4275'; x.strokeStyle = held ? '#211748' : '#fff'; x.lineWidth = S * .014; x.beginPath(); x.arc(t.x, t.y, S * (held ? .06 : .048), 0, TAU); x.fill(); x.stroke(); } }
   drawPoints(x, tracks, U) { for (const t of tracks) { const p = t.l[8]; for (const [c, w] of [['#1c1430', .014], ['#ffcb2e', .008]]) { x.strokeStyle = c; x.lineWidth = U * w; x.beginPath(); x.arc(p.x, p.y, U * .032, 0, TAU); x.stroke(); } }

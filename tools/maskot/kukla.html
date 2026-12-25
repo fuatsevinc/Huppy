@@ -1,0 +1,66 @@
+<!doctype html><meta charset="utf8"><script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js"}}</script><script type="module">
+// Maskotun kollu bacaklı halinin parçaları. Her parça önden, tek başına çizilir; oyun onları eklem noktalarına takar (src/engine/kukla.js).
+// Birim: oyuncunun boyunun (S) onda biri. Parçanın eklemi (0, 0) noktasındadır, uzuvlar aşağı (-y) uzar.
+import { Robot, light, drawFace, handPoints, mats, THREE } from './robot.js';
+const PPU = 84, G = () => new THREE.Group(), V2 = (x, y) => new THREE.Vector2(x, y), { SphereGeometry: Ball, TorusGeometry: Ring, CylinderGeometry: Cyl, LatheGeometry, SplineCurve, MeshPhysicalMaterial } = THREE;
+const r = new THREE.WebGLRenderer({ alpha: true, antialias: true, preserveDrawingBuffer: true }); r.setClearColor('#000', 0); r.toneMapping = THREE.NeutralToneMapping;
+const scene = new THREE.Scene(); light(r, scene).castShadow = false; const M = mats(), navy = new MeshPhysicalMaterial({ color: '#2b2560', roughness: .5, clearcoat: .5 }), sole = new MeshPhysicalMaterial({ color: '#ffffff', roughness: .6 }), orange = new MeshPhysicalMaterial({ color: '#ff8a1c', roughness: .5, clearcoat: .3 });
+const put = (g, geo, m, x = 0, y = 0, z = 0, s) => { const o = new THREE.Mesh(geo, m); o.position.set(x, y, z); if (s) o.scale.set(...s); g.add(o); return o; };
+// Yukarıdan aşağıya [y, yarıçap] listesinden dönel gövde.
+const turn = pts => new LatheGeometry([V2(.001, pts.at(-1)[0]), ...new SplineCurve([...pts].reverse().map(([y, q]) => V2(q, y))).getPoints(70), V2(.001, pts[0][0])], 72);
+const hoop = (g, y, q, w, m = M.teal, d = 1) => { const o = put(g, new Ring(q, w, 16, 72), m, 0, y); o.rotation.x = Math.PI / 2; o.scale.y = d; return o; };
+
+// çocuk: iri baş, tombul kol ve bacak. buyuk: küçük baş, geniş omuz, ince bel, kaslı uzuvlar.
+const BUILD = {
+  cocuk: { head: 1.38, hand: 2.35, shoe: 1, arm: [.42, .33, .29], fore: [.27, .35, .3], thigh: [.5, .45, .37], shin: [.34, .42, .45],
+    body: [[.3, .3], [.12, .72], [-.15, 1.0], [-.75, 1.06], [-1.6, .98], [-2.35, .96], [-2.95, 1.04], [-3.45, .95], [-3.8, .55]], belt: [-2.62, .985], chest: [-1.05, .42], depth: .68 },
+  buyuk: { head: .82, hand: 1.95, shoe: .95, arm: [.42, .33, .24], fore: [.23, .32, .21], thigh: [.45, .43, .3], shin: [.28, .36, .27],
+    body: [[.45, .24], [.2, .55], [-.02, 1.05], [-.6, 1.2], [-1.2, 1.06], [-2.1, .77], [-2.8, .82], [-3.3, .86], [-3.75, .5]], belt: [-2.6, .8], chest: [-.85, .34], depth: .62 },
+};
+function torso(b) {
+  const g = G(), k = G(); k.scale.z = b.depth; g.add(k); const cut = b.belt[0], c = new SplineCurve([...b.body].map(([y, q]) => V2(q, y))).getPoints(120), at = y => c.reduce((m, p) => Math.abs(p.y - y) < Math.abs(m.y - y) ? p : m).x;
+  const part = (list, m, off = 0) => put(k, new LatheGeometry(list.map(p => V2(p.x + off, p.y)).reverse(), 80), m); part(c.filter(p => p.y > cut - .05), M.white); part(c.filter(p => p.y <= cut), navy, .02);
+  hoop(k, cut, b.belt[1] + .01, .07); hoop(k, b.body[0][0] - .12, at(b.body[0][0] - .12) + .02, .1); put(g, new Cyl(.26, .3, .9, 40), M.dark, 0, b.body[0][0] + .1);
+  // Yan paneller ve göğüs ışığı.
+  for (const s of [-1, 1]) { const y0 = cut + .25, y1 = b.chest[0] - .25, n = 40, pos = [], idx = []; for (let i = 0; i <= n; i++) for (let j = 0; j <= 10; j++) { const y = y0 + (y1 - y0) * i / n, w = Math.sqrt(Math.max(0, 1 - (i / n * 2 - 1) ** 2)), a = s * (1.45 + (j / 10 - .5) * 1.1 * w), q = at(y) + .02; pos.push(Math.sin(a) * q, y, Math.cos(a) * q); } for (let i = 0; i < n; i++) for (let j = 0; j < 10; j++) { const a = i * 11 + j; idx.push(a, a + 1, a + 11, a + 1, a + 12, a + 11); } const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); geo.setIndex(idx); geo.computeVertexNormals(); const m = M.teal.clone(); m.side = THREE.DoubleSide; put(k, geo, m); }
+  const [y, q] = b.chest, z = at(y) * b.depth, d = put(g, new Cyl(q, q * 1.05, .12, 48), M.teal, 0, y, z); d.rotation.x = Math.PI / 2; put(g, new Cyl(q * .72, q * .72, .05, 48), M.dark, 0, y, z + .06).rotation.x = Math.PI / 2; put(g, new Ring(q * .5, q * .13, 16, 48), M.glow, 0, y, z + .1); return g;
+}
+function limb(L, [a, b, c], { cap = M.white, ring = 0, ball = 0, pad = 0 } = {}) {
+  const g = G(); if (ball) put(g, new Ball(ball, 40, 28), M.dark); const t = -ball * .75; if (!ball) put(g, new Ball(a, 48, 32), cap);
+  put(g, turn(ball ? [[t + .05, a * .8], [t - .12, a], [-L * .5, b], [-L * .86, c], [-L + .1, c * .86]] : [[0, a], [-L * .3, a * .97], [-L * .62, b], [-L * .93, c], [-L + .02, c * .7]]), cap);
+  if (ring) hoop(g, ring, (ring > -L * .5 ? a : c) * 1.0, .07); if (pad) { const p = put(g, new Ball(1, 40, 28), M.teal, 0, -.02, a * .55, [a * .86, a * .95, a * .62]); p.castShadow = false; } return g;
+}
+function shin(L, [a, b, c]) { const g = limb(L, [a, b, c], { ball: a * .95, pad: 1 }); hoop(g, -L + .22, c * .98, .08); return g; }
+// Ayakkabı biraz dışa bakar. Bilek (0, 0), burun sağda.
+function shoe(k) {
+  const g = G(), q = G(); g.add(q); q.rotation.y = .85; q.scale.setScalar(k); q.position.y = -.12;
+  put(q, turn([[.32, .3], [.2, .36], [-.05, .36], [-.2, .3]]), M.dark); const up = put(q, new Ball(1, 48, 32), M.white, 0, -.14, .16, [.4, .33, .62]); void up; put(q, new Ball(1, 48, 32), M.teal, 0, -.17, .5, [.385, .27, .36]);
+  put(q, new Ball(1, 48, 32), sole, 0, -.36, .22, [.46, .13, .74]); put(q, new Ball(1, 48, 32), M.teal, 0, -.42, .22, [.45, .1, .73]); for (const z of [.2, .36]) put(q, new Ring(.2, .035, 10, 30, Math.PI), M.glow, 0, .06 - (z - .2) * .45, z).rotation.x = -.5; return g;
+}
+const bot = new Robot(), hand0 = bot.arm.R.hand; bot.root.remove(hand0);   // sağ elin başparmağı gövdeye, yani uzuv aşağı bakınca sağa döner
+function hand(k, curl) { const g = G(), h = hand0.clone(true); g.add(h); hand0.curl(curl); h.traverse(() => {}); const live = hand0; g.remove(h); g.add(live); live.position.set(0, .06, 0); live.quaternion.identity(); live.scale.setScalar(k); live.rotation.z = Math.PI; put(g, new Cyl(.2, .25, .2, 32), M.dark, 0, 0); return g; }
+function glove(g, k) {
+  const h = G(); g.add(h); h.scale.setScalar(k * 1.02); h.rotation.z = Math.PI; h.position.y = .06; const t = 1, P = put(h, new Ball(1, 32, 24), orange, 0, .13, .02); P.scale.set(.2, .19, .13);
+  put(h, new Cyl(.15, .17, .12, 40), M.white, 0, -.02); put(h, new Ring(.155, .025, 12, 40), M.teal, 0, -.05).rotation.x = Math.PI / 2;
+  for (let i = 0; i < 4; i++) { const u = (1.5 - i) / 1.5, f = put(h, new THREE.CapsuleGeometry(.062, .15, 10, 24), orange, t * u * .15, .33 - Math.abs(u) * .02, .02); f.rotation.z = -t * u * .22; } put(h, new THREE.CapsuleGeometry(.064, .11, 10, 24), orange, t * .2, .16, .04).rotation.z = -.95; const pad = put(h, new Ball(1, 32, 24), M.white, 0, .13, .1); pad.scale.set(.12, .11, .06); return g;
+}
+function head(k, face, blink = 0) { bot.set({ x: 0, y: 0, z: 0, yaw: 0, pitch: 0, roll: 0, hy: 0, hp: 0, hr: 0, s: 1, R: [-1, -1, 0], L: [1, -1, 0], Rp: [1, 0, 0], Lp: [-1, 0, 0], Rc: 0, Lc: 0, Rb: [0, 0], Lb: [0, 0], look: [0, 0], face, swirl: 0 }, 0, { blink }); const g = G(); bot.head.position.set(0, .1, 0); bot.head.scale.setScalar(1); g.add(bot.head); g.scale.setScalar(k); return g; }
+
+// Parça, kırpılmış resmi ve eklemin resimdeki yeriyle döner.
+const cv = document.createElement('canvas'), cx = cv.getContext('2d', { willReadFrequently: true });
+function shot(g, x0, x1, y0, y1) {
+  const w = Math.ceil((x1 - x0) * PPU), h = Math.ceil((y1 - y0) * PPU), cam = new THREE.OrthographicCamera(x0, x1, y1, y0, .1, 60); cam.position.z = 20; r.setSize(w * 2, h * 2, false); scene.add(g); r.render(scene, cam); scene.remove(g);
+  cv.width = w; cv.height = h; cx.imageSmoothingQuality = 'high'; cx.drawImage(r.domElement, 0, 0, w, h); const d = cx.getImageData(0, 0, w, h).data; let a = w, b = 0, c = h, e = 0; for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (d[(y * w + x) * 4 + 3] > 3) { a = Math.min(a, x); b = Math.max(b, x); c = Math.min(c, y); e = Math.max(e, y); }
+  const o = document.createElement('canvas'); o.width = b - a + 3; o.height = e - c + 3; o.getContext('2d').drawImage(cv, 1 - a, 1 - c); return { o, ax: +(-x0 * PPU - a + 1).toFixed(1), ay: +(y1 * PPU - c + 1).toFixed(1) };
+}
+window.sheet = name => {
+  const b = BUILD[name], P = {}, pts = {}; P.govde = shot(torso(b), -1.6, 1.6, -4.2, 1.2); P.ustkol = shot(limb(1.8, b.arm, { ring: -.5 }), -.8, .8, -2.2, .7); P.onkol = shot(limb(1.7, b.fore, { ball: b.fore[0] * 1.0, ring: -1.52 }), -.8, .8, -2.1, .7);
+  P.uyluk = shot(limb(2.7, b.thigh, {}), -.9, .9, -3.2, .8); P.baldir = shot(shin(2.8, b.shin), -.9, .9, -3.3, .8); P.ayak = shot(shoe(b.shoe), -1.2, 1.4, -.9, .6);
+  for (const [n, c] of [['el', .12], ['yumruk', .92]]) { const g = hand(b.hand, c); scene.add(g); pts[n] = handPoints(bot, 'R').map(p => [+p.x.toFixed(2), +(-p.y).toFixed(2)]); scene.remove(g); g.updateMatrixWorld(true); pts[n] = handPoints(bot, 'R').map(p => [+p.x.toFixed(2), +(-p.y).toFixed(2)]); P[n] = shot(g, -1.3, 1.3, -2, .6); }
+  P.eldiven = shot(glove(G(), b.hand), -1.4, 1.4, -2, .7);
+  for (const [n, f, k] of [['bak', 'bak'], ['kirp', 'bak', 1], ['sevinc', 'sevinc'], ['saskin', 'saskin']]) P[n] = shot(head(b.head, f, k), -2.4, 2.4, -1.6, 2.5);
+  const W = 1024, list = Object.entries(P).sort((p, q) => q[1].o.height - p[1].o.height), at = {}; let x = 0, y = 0, row = 0; for (const [n, p] of list) { if (x + p.o.width > W) { x = 0; y += row; row = 0; } at[n] = [x, y, p.o.width, p.o.height, p.ax, p.ay]; x += p.o.width; row = Math.max(row, p.o.height); }
+  const o = document.createElement('canvas'); o.width = W; o.height = y + row; const q = o.getContext('2d'); for (const [n, p] of list) q.drawImage(p.o, at[n][0], at[n][1]); return { png: o.toDataURL('image/png'), at, pts, ppu: PPU };
+};
+window.ready = true;
+</script>
