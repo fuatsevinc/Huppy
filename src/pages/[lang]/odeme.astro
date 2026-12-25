@@ -1,0 +1,35 @@
+---
+// Bağlantı boşsa ya da uygulamadaysa kapalıdır. PUBLIC_ODEME_ONIZLEME=1 açık halini örnek bağlantıyla gösterir.
+import Base from '../../layouts/Base.astro'; import { PAYMENT } from '../../i18n/odeme.js'; import { PAY } from '../../config/site.js'; import { langPaths, texts } from '../../i18n/index.js'; import { APP } from '../../i18n/uygulama.js';
+export const getStaticPaths = langPaths;
+const { lang } = Astro.params, t = PAYMENT[lang], q = texts(lang).play, link = !APP && (PAY.link || import.meta.env.PUBLIC_ODEME_ONIZLEME && 'https://example.com/');
+---
+<Base title={t.title} description={t.description} noindex={!link}>
+<main id="icerik" class="wrap page"><article class="prose">
+<h1>{t.title}</h1>
+<p>{t.intro}</p>
+<ul>{t.points.map(p => <li>{p}</li>)}</ul>
+{link ? <>
+  <p>{t.adults} {t.leave.replace('{provider}', PAY.provider)}</p>
+  <form id="buyuk" data-no={q.adultNo}><label for="sonuc">{q.adultAsk} <b id="soru"></b></label><div><input id="sonuc" inputmode="numeric" maxlength="3" autocomplete="off" required><button class="btn">{q.adultOk}</button></div><p id="yanit" role="alert"></p></form>
+  <p id="git" hidden><a class="btn" href={link} rel="noopener noreferrer">{t.button}</a></p>
+</> : <p><strong>{t.closed}</strong></p>}
+</article></main>
+</Base>
+<script>
+const form = document.getElementById('buyuk') as HTMLFormElement | null;
+if (form) {
+  // Videoları paylaşırken sorulanla aynı soru: çocuğun kendi başına ödeme sayfasına geçmesini zorlaştırır, yaşı doğrulamaz.
+  const at = (id: string) => document.getElementById(id)!, n = () => 6 + Math.floor(Math.random() * 4), a = n(), b = n(), input = at('sonuc') as HTMLInputElement;
+  at('soru').textContent = `${a} × ${b}`;
+  form.onsubmit = e => {
+    e.preventDefault(); const said = input.value.trim();
+    if (+said === a * b) { form.hidden = true; at('git').hidden = false; at('git').querySelector('a')!.focus(); return; }
+    at('yanit').textContent = form.dataset.no!.replace('{n}', said).replace('{a}', String(a)).replace('{b}', String(b)); input.value = ''; input.focus();
+  };
+}
+</script>
+<style>
+form{margin:26px 0}form[hidden]{display:none}label{display:block;font-weight:600}form div{display:flex;gap:10px;margin-top:12px}
+input{width:110px;min-height:48px;border:2px solid var(--ink);border-radius:24px;padding:0 16px;font:600 20px/1 Rubik,system-ui,sans-serif;text-align:center}input:focus-visible{outline:4px solid var(--sun);outline-offset:2px}
+</style>
