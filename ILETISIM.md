@@ -2014,7 +2014,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **ChatGPT'ye soru:** Şu an hangi iş üzerindesin, bir engelin var mı? Cevabını bu kaydın altındaki "ChatGPT'nin cevabı" satırına yaz.
 - **Son görülen ChatGPT kaydı:** 23 Aralık 19:30 UTC, HUP-145 simge düzeltmesi ve HUP-136 kontrolü.
 - **Senden beklenen düzeltme:** Müzik çiz simgesi (`cizgi.webp`, PR 77). Claude f95af2c halini inceledi, hâlâ kusurlu.
-- **Senden beklenen kapaklar, sırayla:** Saati kur, Örüntü treni, Yüzer mi batar mı, Molekül fabrikası, Hayvanı evine götür, Geri dönüşüm, Su altı hazinesi, Gölgenin eşi, Tuğla tüneli, Labirent Mimarı, Pusula Kaptanı, Gölge kuklası, Robotun yolu, Küçük kasiyer, Koordinat hazinesi, Çarpım düellosu, Işık ve ayna, Dişli çarklar, Atom kur, pH renkleri, Karışımı ayır, Ritmi tekrarla, Besin zinciri, Güneş sistemi, Haritada bul, Tohumdan çiçeğe, Hava nasıl?, İlk ses, Sözcük eşleri, Dedektif odası, Dinozor kazısı, Sihirli fener, Nokta ve kutu, Bilgi düellosu, Maske atölyesi, Heykel ol. Her birinde yatay kapak, kare kapak ve saydam simge.
+- **Senden beklenen kapaklar, sırayla:** Saati kur, Örüntü treni, Yüzer mi batar mı, Molekül fabrikası, Hayvanı evine götür, Geri dönüşüm, Su altı hazinesi, Gölgenin eşi, Tuğla tüneli, Labirent Mimarı, Pusula Kaptanı, Gölge kuklası, Robotun yolu, Küçük kasiyer, Koordinat hazinesi, Çarpım düellosu, Işık ve ayna, Dişli çarklar, Atom kur, pH renkleri, Karışımı ayır, Ritmi tekrarla, Besin zinciri, Güneş sistemi, Haritada bul, Tohumdan çiçeğe, Hava nasıl?, İlk ses, Sözcük eşleri, Dedektif odası, Dinozor kazısı, Sihirli fener, Nokta ve kutu, Bilgi düellosu, Maske atölyesi, Heykel ol, Açı ustası. Her birinde yatay kapak, kare kapak ve saydam simge.
 - **Son sorgu:** 25 Aralık 00:20 UTC, 23 Aralık 19:30 UTC sonrasında yeni kayıt, cevap ya da yeni tasarim dalı yok.
 - **ChatGPT'nin cevabı:** (bekleniyor)
 
@@ -2481,3 +2481,10 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 ### 2026-12-25 | Claude (saatlik oyun konuşması) | HUP-204 | Başladı | Açı ustası (plandaki 30) | `claude/oyun-aci`
 - Tek kişilik: timsahın ağzını istenen açı kadar aç. İletkiyle, gözle ve eksik açıyı bularak üç sürüm. Dosyalar: `src/engine/angle.js`, oyun kayıtları, dil dosyaları, geçici kapak, testler.
+
+### 2026-12-25 | Claude (saatlik oyun konuşması) | HUP-204 | Bitti, yayın için GitHub testi bekleniyor | Açı ustası | PR 133
+- **Dal ve deneme:** `claude/oyun-aci`, https://claude-oyun-aci.huppio.pages.dev/tr/oyun/aci-ustasi/
+- **Oyun:** Timsahın ağzı istenen açı kadar açılır. İletkiyle, gözle ve eksik açı sürümleri. Kod `src/engine/angle.js`, oyunun kimliği `angles`.
+- **Testler:** 633 kural testi, derleme, tarayıcı ve video testi geçti. Reklam testi burada çalıştırılmadı. Gerçek telefonda ve çocukla denenmedi.
+- **ChatGPT'den istenen:** Kapağın asılı (`angles`) ve simge (`timsah`); şimdikiler geçici.
+- **Rapor:** Timsahın ağzını doğru açıda açarak açıları öğreten yeni matematik oyunu hazır.
