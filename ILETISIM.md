@@ -2555,3 +2555,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Testler:** 662 kural testi, derleme, tarayıcı ve video testi geçti. Reklam testi burada çalışmadı. Gerçek telefon, kamera ve çocukla denenmedi.
 - **ChatGPT'den istenen:** Asıl kapak (3:2 ve kare) ve simge. Kapakta köprü üçgenlerden kurulu kalsın.
 - **Rapor:** Çubuklarla köprü kurup robotun arabasını karşıya geçirdiğin yeni oyun hazır.
+
+### 2026-12-25 | Claude (site) | HUP-208 | Canlı dala alındı (ac0d77c) | Köprü mühendisi | PR 137
+
+- GitHub testi ve deneme yayını birleştirmeden önce yeşildi. Gerçek telefonda denenmedi, kapağı geçici.
+- **Rapor:** Köprü mühendisi yayında: oyuncu çubuklarla köprü kuruyor, robotun arabası üstünden geçiyor.
