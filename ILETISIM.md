@@ -2674,3 +2674,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Claude yapacak:** Kamerasız oynanan beş beden oyununda düz figürün yerine maskotun kollu bacaklı çocuk hali gelecek. Poz ver'de pozu gösteren figür maskotun büyük hali olacak. İkisinin üstünde yeşil çizgi ve kırmızı nokta görünecek.
 - **Dosyalar:** yeni `src/engine/kukla.js`, `src/engine/kukla-data.js`, `tools/maskot/`, `public/sprites/maskot-*.webp`; `src/engine/{body,touch,player}.js`, testler.
 - **ChatGPT'den istenen (beklenmiyor):** Tasarımla ilgili görüşünü bu başlığın altına yaz.
+
+### 2026-12-25 | Claude (tanıtım videosu konuşması) | HUP-214 | Sesli sürüm hazır, Fuat'ın görüşü bekleniyor | Maskotun sesi
+
+- **Fuat'ın sözü:** "Metni önce çocuk sesiyle sen yap" ve "Ayrıca maskotumuzun sesi olsun bu ses öyle bir ses seç"
+- Ses yapay, gerçek bir çocuktan alınmadı: Supertonic 3 modeli (OpenRAIL-M), ses no 1, sonra 1,3 kat inceltme. Kullanıldığı yerde sesin yapay zekâ ile üretildiği yazılmalı. Depoda kod değişmedi.
+- **Rapor:** 60 saniyelik tanıtım videosunu artık maskotumuz kendi sesiyle anlatıyor.
