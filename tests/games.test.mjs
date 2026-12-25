@@ -2362,15 +2362,17 @@ test('bilgi düellosu: soru, yarış ve kartlar her ekrana sığar', () => {
 // ---- Yakından bak
 const NEARS = ['solar', 'homes', 'chain', 'dig', 'grow', 'recycle', 'weather', 'sea', 'seek', 'float'];
 test('Yakından bak: on oyunun her sürümünde bakılacak nesne vardır, resmi durur', () => {
+  // Kanca her karede bağımsız değişkensiz çağrılır: aynı adlı başka bir yöntem oyunu durdurur.
+  assert.deepEqual(GAMES.filter(g => Game.prototype[g.id + 'Closeups']).map(g => g.id).sort(), [...NEARS].sort()); for (const id of NEARS) assert.equal(Game.prototype[id + 'Closeups'].length, 0, id);
   for (const id of NEARS) for (const m of GAMES.find(g => g.id === id).modes) {
-    const g = new Game(id, 720, 1280, null, { touch: true, mode: m.id }); g.wait = 0; let list = []; for (let i = 0; i < 90; i++) { g.update(1 / 30, []); list = g[id + 'Near'](); if (list.length) break; }
-    if (id === 'dig' && m.id === 'kolay') { assert.equal(list.length, 0, 'kazı bitmeden dinozorlar gösterilmez'); g.dig_.phase = 'sor'; for (let i = 0; i < 40; i++) g.update(1 / 30, []); list = g.digNear(); }
+    const g = new Game(id, 720, 1280, null, { touch: true, mode: m.id }); g.wait = 0; let list = []; for (let i = 0; i < 90; i++) { g.update(1 / 30, []); list = g[id + 'Closeups'](); if (list.length) break; }
+    if (id === 'dig' && m.id === 'kolay') { assert.equal(list.length, 0, 'kazı bitmeden dinozorlar gösterilmez'); g.dig_.phase = 'sor'; for (let i = 0; i < 40; i++) g.update(1 / 30, []); list = g.digCloseups(); }
     assert.ok(list.length, `${id} ${m.id}`); for (const o of list) { assert.ok(existsSync(new URL('../public/' + spriteFile(o.name), import.meta.url)), o.name); if (['chain', 'dig'].includes(id)) assert.ok(o.label, o.name); }
   }
   for (const k of ['gunes', ...PLANETS]) assert.ok(existsSync(new URL(`../public/${spriteFile('kure-' + k)}`, import.meta.url)), k);
 });
 test('Yakından bak: adsız sürümde gezegenin adı yazmaz, yerindeki gezegene dokununca açılır', () => {
-  assert.ok(orbiter('kolay').g.solarNear().every(o => o.label)); assert.ok(orbiter('usta').g.solarNear().every(o => !o.label));
+  assert.ok(orbiter('kolay').g.solarCloseups().every(o => o.label)); assert.ok(orbiter('usta').g.solarCloseups().every(o => !o.label));
   const s = orbiter('kolay'), { g } = s, k = PLANETS.find(k => g.solar_.in.has(k)), p = g.solarPlace().at(PLANETS.indexOf(k)); tap(s, p.x, p.y); s.step(2); assert.equal(g.look, 'g-' + k); assert.equal(g.solar_.wrong, 0);
 });
 test('Yakından bak: kamerada yerindeki gezegenin üstünde durunca bir kez açılır, geçerken açılmaz', () => {

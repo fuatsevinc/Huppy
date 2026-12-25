@@ -1,6 +1,6 @@
 // Yakından bak: oyundaki bir nesne büyür; elle, parmakla ya da tuşla çevrilir, yaklaşır ve uzaklaşır. O sırada oyun bekler.
 // Burada yalnızca hareketin kuralları ve düz çizim var. Üç boyutlu görüntü closeup3d.js'ten gelir ve ilk açılışta iner; inene kadar nesnenin resmi durur.
-// Bir oyunun bu ekranı açabilmesi için <kimlik>Near yöntemi yeter: [{ name: resim adı, label: altına yazılacak ad ya da boş }].
+// Bir oyunun bu ekranı açabilmesi için <kimlik>Closeups yöntemi yeter: [{ name: resim adı, label: altına yazılacak ad ya da boş }].
 import './carry.js';
 import { closed } from './carry.js';
 import { sticker } from './games.js';

@@ -37,7 +37,7 @@ Object.assign(Game.prototype, {
   growOver(p) { const Q = this.grow_, P = this.growPlace(), near = Q.list[Q.k].pics.map((_, i) => [Math.hypot(P.slot(i).x - p.x, P.slot(i).y - p.y), i]).filter(([d, i]) => d < P.r * 1.15 && !Q.in.has(i)).sort((a, b) => a[0] - b[0])[0]; return near ? near[1] : -1; },
   growSpots() { const Q = this.grow_; if (Q?.phase !== 'plan') return []; const P = this.growPlace(); return [...Q.things, ...Q.list[Q.k].pics.map((_, i) => ({ i, r: P.r, ...P.slot(i) })).filter(s => !Q.in.has(s.i))]; },
   // Yakından bakılabilecekler (closeup.js).
-  growNear() { const Q = this.grow_; return Q?.phase !== 'plan' ? [] : [...Q.things.map(t => t.kind), ...[...Q.in.keys()].map(i => LIVES[Q.list[Q.k].life][i])].map(name => ({ name })); },
+  growCloseups() { const Q = this.grow_; return Q?.phase !== 'plan' ? [] : [...Q.things.map(t => t.kind), ...[...Q.in.keys()].map(i => LIVES[Q.list[Q.k].life][i])].map(name => ({ name })); },
   growDeal() {
     const o = this.grow_, k = (o?.k ?? -1) + 1, list = o?.list || newGarden(this.mode.id), { pics, given } = list[k]; this.grips?.clear(); this.chosen = null;
     let order; const left = pics.map((_, i) => i).slice(given); do order = mixed(left); while (order.every((v, i) => v === left[i]));   // tepside hazır sıra durmasın

@@ -38,7 +38,7 @@ Object.assign(Game.prototype, {
   solarOver(p, all = false) { const Q = this.solar_, P = this.solarPlace(), near = PLANETS.map((k, i) => [Math.hypot(P.at(i).x - p.x, P.at(i).y - p.y), i, k]).filter(([d, , k]) => d < P.big * 1.15 && (all || !Q.in.has(k))).sort((a, b) => a[0] - b[0])[0]; return near ? near[1] : -1; },
   solarSpots() { const Q = this.solar_; if (Q?.phase !== 'plan') return []; const P = this.solarPlace(), S = PLANETS.map((k, i) => ({ id: k, i, r: P.big, ...P.at(i) })); return Q.ask === undefined ? [...Q.things, ...S.filter(s => !Q.in.has(s.id))] : S; },
   // Yakından bakılabilecekler (closeup.js).
-  solarNear() { const Q = this.solar_; if (Q?.phase !== 'plan') return []; const { named } = RULES[this.mode.id]; return [...Q.things.map(t => t.kind), ...PLANETS.filter(k => Q.in.has(k))].map(k => ({ name: 'g-' + k, label: named ? T.planets[PLANETS.indexOf(k)] : '' })); },
+  solarCloseups() { const Q = this.solar_; if (Q?.phase !== 'plan') return []; const { named } = RULES[this.mode.id]; return [...Q.things.map(t => t.kind), ...PLANETS.filter(k => Q.in.has(k))].map(k => ({ name: 'g-' + k, label: named ? T.planets[PLANETS.indexOf(k)] : '' })); },
   // Yerindeki gezegene dokununca ya da parmak üstünde uzunca durunca gezegen yakından açılır. Taşırken ve soru turunda açılmaz.
   solarPeek(dt, hands) {
     const Q = this.solar_, P = this.solarPlace(); if (Q.ask !== undefined || this.chosen || Q.things.some(t => this.carried(t))) { Q.peek = null; return; }

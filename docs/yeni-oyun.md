@@ -27,4 +27,4 @@ Oyunun arama kutusuna yazılan adını `src/i18n/aramalar.js` içine bütün dil
 
 ## Yakından bak
 
-Üç boyutlu resmi olan nesneler büyütülüp elle çevrilebilir (`src/engine/closeup.js`). Oyunda bunu açmak için `<kimlik>Near()` yöntemi yeter: o anda bakılabilecek nesnelerin listesini döndürür, `[{ name: 'h-kopek', label: 'Köpek' }]`. `name`, `tools/art/props.js` içindeki resim adıdır; `label` boş kalabilir. Bakmak cevabı ele verecekse boş liste döndür. Liste doluysa büyüteç düğmesi kendiliğinden çıkar, bakarken oyun bekler. Oyun doğrudan bir nesneyi açmak isterse `this.look = 'h-kopek'` yazar.
+Üç boyutlu resmi olan nesneler büyütülüp elle çevrilebilir (`src/engine/closeup.js`). Oyunda bunu açmak için `<kimlik>Closeups()` yöntemi yeter: o anda bakılabilecek nesnelerin listesini döndürür, `[{ name: 'h-kopek', label: 'Köpek' }]`. `name`, `tools/art/props.js` içindeki resim adıdır; `label` boş kalabilir. Bakmak cevabı ele verecekse boş liste döndür. Liste doluysa büyüteç düğmesi kendiliğinden çıkar, bakarken oyun bekler. Oyun doğrudan bir nesneyi açmak isterse `this.look = 'h-kopek'` yazar.

@@ -299,7 +299,7 @@ function playStudio(now, dt) {
 
 // ---- yakından bak: oyun beklerken bir nesne büyür, elle çevrilir (closeup.js). Üç boyutlu görüntü ilk açılışta iner.
 let look = null, viewer = null, viewing = null, lookKeys = new Set();
-const nearList = () => !game || game.over || game.wait > 0 || game.ask || menuOpen || choosing || waiting || trouble ? [] : game[mode + 'Near']?.() || [];
+const nearList = () => !game || game.over || game.wait > 0 || game.ask || menuOpen || choosing || waiting || trouble ? [] : game[mode + 'Closeups']?.() || [];
 function openLook(name) {
   const list = nearList(); if (look || !list.length) return; look = new Closeup(list, Math.max(0, list.findIndex(o => o.name === name))); lookKeys.clear(); touch?.clear(); $('look').hidden = false; shell.classList.add('yakin'); $('near').hidden = true; for (const b of ['lprev', 'lnext']) $(b).hidden = list.length < 2;
   toastUntil = 0; hint(''); game.say('pop', .8); viewer ??= import('./closeup3d.js').then(m => new m.Viewer(ROOT)).catch(e => { console.error(e); return null; }); showLook(); if (tv) $('lback').focus({ preventScroll: true }); else document.activeElement?.blur();
