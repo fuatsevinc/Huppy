@@ -22,6 +22,7 @@ import { BUGS, drawBug } from '../engine/typo.js';
 import { drawHub, drawModule } from '../engine/station.js';
 import { drawGate, drawThing } from '../engine/ages.js';
 import { drawEye, drawWorld, sceneFor } from '../engine/eyes.js';
+import { drawBoard, drawPiece } from '../engine/checkers.js';
 const eyeScenes = {};
 
 export const scenes = {
@@ -51,6 +52,7 @@ export const scenes = {
   sling:  ['#ffa45c','#a8321a','topbot1 yildiz robot-sevinc'],
   brick:  ['#7a4df0','#1c1046',''],
   sketch: ['#6a2bd0','#180833',''],
+  checkers: ['#6b46d8','#148a9f','robot-dusun'],
   eyes: ['#8fd8ff','#6cc24a','h-kopek h-yilan h-salyangoz'],
   timetrip: ['#59bdf0','#e8a94f','zaman'],
   station: ['#2b2f86','#120c3c','robot-merhaba'],
@@ -404,6 +406,12 @@ export function paint(ctx, id, time, target) {
       if(X>0){ run('#ffd9fb',4,max(12,X-11),Math.min(86,X)); line('#ff2fe650',4,X,0,X,100); line('#ff4fe9',1.3,X,0,X,100); if(X>12&&X<86){ oval('#ff18e060',X,at(X),10); oval('#ff18e0',X,at(X),6.5); oval('#fff',X,at(X),2.2); note(X+5,at(X)-13-3*beat,'#ffeb59'); } }
       else { oval('#c8ff3c',end,at(end),3.4); oval('#fff',end,at(end),1.4); }
       break;
+    }
+    case 'checkers': {
+      // Mavi taş iki kırmızının üstünden atlar ve dama olur.
+      const t=time%4.4, S=18, bx=5, by=6, at=(r,c)=>[bx+(c+.5)*S,by+(r+.5)*S], hop=[[4,1],[2,3],[0,1]], u=Math.max(0,Math.min(1.999,(t-.7)/.7)), k=t<.7?0:Math.floor(u), f=t<.7?0:u-k, a=at(...hop[k]), b=at(...hop[k+1]), e=f*f*(3-2*f); drawBoard(x,bx,by,S,5);
+      if(u<.6) drawPiece(x,1,false,...at(3,2),S*.86); if(u<1.6) drawPiece(x,1,false,...at(1,2),S*.86); drawPiece(x,1,false,...at(1,4),S*.86); drawPiece(x,0,false,...at(4,3),S*.86);
+      drawPiece(x,0,u>1.95,a[0]+(b[0]-a[0])*e,a[1]+(b[1]-a[1])*e-Math.sin(f*Math.PI)*9,S*(.86+Math.sin(f*Math.PI)*.25),f?1:0); break;
     }
     case 'eyes': {
       // Mercek çayırda gezer; sahibi değiştikçe görüntü de değişir.
