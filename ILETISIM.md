@@ -2775,3 +2775,10 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - GitHub testi ve deneme yayını birleştirmeden önce yeşildi. Gerçek telefonda denenmedi, kapağı geçici. Bilgileri uzman okumadı.
 - **Rapor:** İçimde ne var? yayında: çocuk merceği gövdesinin üstünde gezdirip kalbini, akciğerlerini ve öteki organlarını buluyor.
+
+### 2026-12-25 | Claude (mikrop avı konuşması) | HUP-220 | Bitti, yayın için GitHub testi bekleniyor | Mikrop avı gerçekçi oldu | PR 148
+
+- **Dal:** `claude/project-thread-j8fg3w`. Deneme adresi PR'daki Cloudflare yorumunda.
+- **Oyun:** Gerçekçi üç boyutlu el, elin üstünde kirli yerler. Mercek sapından tutulur, el kameraya yaklaşınca büyür, uzaklaşınca küçülür. Üç aşama: avuç, tırnaklar, parmak izi. Kamerasız oyunda +/− düğmeleri aynı işi görür. Kapak da yenilendi.
+- **Testler:** 723 kural testi, derleme ve tarayıcı testinin "kamerasız" bölümü geçti; video testi canlı dal alınmadan önce geçti. Tam tarayıcı testi sürüyor. Gerçek telefonda, canlı kamerayla ve çocukla denenmedi, telefonda hızı ölçülmedi. Bilgileri uzman okumadı.
+- **Rapor:** Mikrop avında artık gerçeğe benzeyen kirli bir el var; çocuk merceği sapından tutup yaklaştırarak mikropları gittikçe daha yakından arıyor.
