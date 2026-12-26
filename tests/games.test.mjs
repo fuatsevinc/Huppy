@@ -18,6 +18,7 @@ import { strokes, symbols } from '../src/engine/trace.js';
 import { LINES, winner } from '../src/engine/row.js';
 import { PICTURES, areaAt, labels } from '../src/engine/color.js';
 import { drawFront } from '../src/engine/hand.js';
+import { FORMS, PICTURES as SHAPE_PICTURES } from '../src/engine/shapes.js';
 import { apart, newCount } from '../src/engine/count.js';
 import { jellyAt, makeThrow, path, RULES as BEAM, THROWS } from '../src/engine/beam.js';
 import { flow, wrong } from '../src/engine/circuit.js';
@@ -332,9 +333,9 @@ test('köpük patlat: dokunulan patlar, dokunulmayan durur, puan ve bitiş yoktu
 
 // ---- Şekil yerleştir: tut, taşı, bırak
 const shapesGame = (mode, W = 1280, H = 720, touch = true) => { const g = new Game('shapes', W, H, null, { mode, touch }), t = new Touch(), step = (n = 1, dt = 1 / 60) => { for (let i = 0; i < n; i++) g.update(dt, t.hands(g, dt)); }; step(2); return { g, t, step }; };
-const slotOf = (g, p) => g.board.slots.find(s => s.s === p.s), drag = ({ t, step }, a, b) => { t.press(1, a.x, a.y); step(2); for (let i = 1; i <= 10; i++) { t.move(1, a.x + (b.x - a.x) * i / 10, a.y + (b.y - a.y) * i / 10); step(2); } step(15); t.release(1); step(2); };
+const slotOf = (g, p) => g.slotFor(p), drag = ({ t, step }, a, b) => { t.press(1, a.x, a.y); step(2); for (let i = 1; i <= 10; i++) { t.move(1, a.x + (b.x - a.x) * i / 10, a.y + (b.y - a.y) * i / 10); step(2); } step(15); t.release(1); step(2); };
 test('şekil yerleştir: doğru yuvaya oturur, yanlış yuvadan geri döner, hiçbir ekranda taşmaz', () => {
-  for (const [W, H] of [[1280, 720], [720, 1280], [640, 360], [390, 700]]) for (const mode of ['ilk', 'karisik', 'benzer']) {
+  for (const [W, H] of [[1280, 720], [720, 1280], [640, 360], [390, 700]]) for (const mode of ['ilk', 'boy', 'karisik', 'benzer']) {
     const s = shapesGame(mode, W, H), g = s.g;
     for (let round = 1; round <= 6; round++) {
       const all = [...g.board.pieces, ...g.board.slots]; for (const [i, a] of all.entries()) { assert.ok(a.x > a.r && a.x < W - a.r && a.y > a.r && a.y < H - a.r * .9, `taştı ${W} ${mode} ${round}`); for (const b of all.slice(i + 1)) assert.ok(Math.hypot(a.x - b.x, a.y - b.y) > a.r * 1.7, `üst üste ${W} ${mode} ${round}`); }
@@ -374,6 +375,15 @@ test('şekil yerleştir: aynı ipten istenen alanlar çıkar, ekran dönünce il
   }
   const s = shapesGame('karisik'), p = s.g.board.pieces[0]; drag(s, p, slotOf(s.g, p)); const t = s.g.turned(720, 1280); t.update(1 / 60, []); const q = t.board.pieces[0]; assert.ok(q.fixed); assert.ok(Math.hypot(q.x - slotOf(t, q).x, q.y - slotOf(t, q).y) < 1); assert.ok(t.board.pieces.every(p => p.x < 720));
 });
+
+test('şekil yerleştir: resimler tamamlanır, ekrana sığar, parçalar resme ve birbirine binmez', () => {
+  for (const [W, H] of [[1280, 720], [844, 390], [390, 844], [768, 1024]]) { const s = shapesGame('resim', W, H), g = s.g;
+    for (let round = 1; round <= SHAPE_PICTURES.length; round++) { const B = g.board, at = `${W}x${H} resim ${round}`; assert.ok(B.slots.every(o => o.x - o.r > -1 && o.x + o.r < W + 1 && o.y - o.r > H * .1 && o.y + o.r < H * .96), at + ' taştı');
+      for (const [i, p] of B.pieces.entries()) { assert.ok(p.x - p.r > 0 && p.x + p.r < W && p.y + p.r < H * .9, at + ' tepsi'); for (const q of B.pieces.slice(i + 1)) assert.ok(Math.hypot(p.x - q.x, p.y - q.y) > (p.r + q.r) * .93, at + ' üst üste'); for (const o of B.slots) assert.ok(Math.hypot(p.x - o.x, p.y - o.y) > (p.r + o.r) * .85, at + ' resmin üstünde'); }
+      for (const p of B.pieces) { drag(s, p, slotOf(g, p)); assert.ok(p.fixed, `${at} ${p.s}`); } assert.ok(g.wonAt); s.step(250); assert.equal(g.round, round + 1, at); } }
+});
+test('şekil yerleştir: boya göre sürümünde küçük parça büyük yuvaya oturmaz', () => { const s = shapesGame('boy'), g = s.g, [p, q] = g.board.pieces; assert.equal(p.s, q.s); drag(s, p, slotOf(g, q)); s.step(60); assert.ok(!p.fixed); drag(s, p, slotOf(g, p)); assert.ok(p.fixed); });
+test('şekil yerleştir: eski iPhone\'da olmayan toSorted kullanılmaz, her şeklin adı vardır', () => { assert.ok(!/toSorted/.test(readFileSync(new URL('../src/engine/shapes.js', import.meta.url), 'utf8'))); assert.equal(ORGAN_T.shapeNames.length, Object.keys(FORMS).length); assert.equal(ORGAN_T.shapeNames[Object.keys(FORMS).indexOf('yıldız')], 'Yıldız'); });
 
 // Slime: ölçüler akışkanın kendi birimindedir.
 const slime = (mode, W = 1280, H = 720, touch = false) => { const g = new Game('slime', W, H, null, { mode, touch }); g.update(1 / 30, []); return g; }, mid = (g, a) => g.fluid[a].reduce((s, v) => s + v, 0) / g.fluid.n;
