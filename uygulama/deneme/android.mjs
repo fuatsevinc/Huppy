@@ -34,7 +34,7 @@ try {
   const row = adb('shell', 'content', 'query', '--uri', 'content://media/external/video/media', '--projection', '_display_name:_size:is_pending:relative_path');
   assert.match(row, /_display_name=pop-.*_size=\d{5,}.*is_pending=0.*Movies\/Huppio/, `${said} | ${row}`); step('video galeriye yazıldı: ' + row.trim());
 
-  await page.evaluate(() => { document.getElementById('adult').click(); const [a, b] = document.getElementById('gask').textContent.match(/\d+/g); document.getElementById('gnum').value = a * b; document.getElementById('gate').requestSubmit(); });
+  await page.evaluate(() => { document.getElementById('adult').click(); const [a, b] = document.getElementById('gsum').textContent.match(/\d+/g); document.getElementById('gnum').value = a * b; document.getElementById('gate').requestSubmit(); });
   assert.equal(await page.evaluate(() => document.getElementById('share').hidden), false);
   await page.evaluate(() => document.getElementById('share').click()); await wait(4000); shot('paylas');
   const top = adb('shell', 'dumpsys', 'activity', 'activities').match(/(?:topResumedActivity|mResumedActivity).*/)?.[0] || ''; assert.match(top, /Chooser|Resolver/i, top); step('paylaşma ekranı açıldı');

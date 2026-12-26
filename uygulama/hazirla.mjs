@@ -10,7 +10,7 @@ const root = new URL('..', import.meta.url), out = new URL('www/', import.meta.u
 execFileSync('npx', ['astro', 'build', '--outDir', built.pathname], { cwd: root, stdio: ['ignore', 'ignore', 'inherit'], env: { ...process.env, PUBLIC_UYGULAMA: '1' } });
 
 await rm(out, { recursive: true, force: true }); await cp(built, out, { recursive: true }); await rm(built, { recursive: true });
-const drop = ['og', '_headers', '_routes.json', 'ads.txt', 'robots.txt', 'llms.txt', 'sitemap.xml', '404.html', 'icon-192.png', 'icon-512.png', ...LANGS.flatMap(l => ['404.html', 'site.webmanifest', 'tv', 'sorular', 'cerezler', 'sponsorlar'].map(p => `${l}/${p}`))];
+const drop = ['og', 'sponsorlar', '_headers', '_routes.json', 'ads.txt', 'robots.txt', 'llms.txt', 'sitemap.xml', '404.html', 'icon-192.png', 'icon-512.png', ...LANGS.flatMap(l => ['404.html', 'site.webmanifest', 'tv', 'sorular', 'cerezler', 'sponsorlar'].map(p => `${l}/${p}`))];
 for (const p of drop) await rm(new URL(p, out), { recursive: true });
 for (const f of await readdir(out)) if (/^[0-9a-f]{32}\.txt$/.test(f)) await rm(new URL(f, out));   // arama motoru anahtarı
 await cp(new URL('kaynak/uygulama.js', import.meta.url), new URL('uygulama.js', out));
