@@ -3438,3 +3438,13 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Kapsam:** On dilde `/sponsorlar/` sayfası, ana sayfanın sonunda ona giden bölüm, sayfa altında bağlantı. Yayın ilkelerine göre oyunların içinde sponsor görünmez, dışarı bağlantı yalnızca sponsor sayfasındadır.
 - **Dosyalar:** `src/i18n/sponsorlar.js`, `src/pages/[lang]/sponsorlar.astro`, `tests/sponsorlar.test.mjs` (yeni); `src/config/site.js`, `src/pages/[lang]/index.astro`, `Base.astro`, `Info.astro`, `aileler.astro`, `sitemap.xml.js`, `public/_routes.json`. Oyun motoruna dokunulmaz.
 - Logo ve ürün resmi izni gelene kadar sponsorun adı düz yazıdır.
+
+### 2026-12-26 | Claude (saatlik oyun konuşması) | HUP-249 | Bitti, yayın için GitHub testi bekleniyor | Hava tenisi, elden geçirme | PR 195
+
+- **Dal:** `claude/hava-tenisi-elden-gecir`.
+- **Karşılaştırma:** Pong Quest'te sevimli karakterler, güçlü toplar ve aynı ekranda iki kişilik oyun övülüyor, tekrara düşmesi eleştiriliyor (commonsensemedia.org). Kinect masa tenisinde iki kişilik oyun geniş yer istiyor ve takip kopuyor (geekdad.com). Boom Ball 2'de sık gelen güçler övülüyor (gaming-age.com). Bizde iki kişi yalnızca elleriyle oynar, sürprizler ve robot maskot var.
+- **Düzelen:** Düğmelerin altında kalan rakip raketi, kaybolan elde zıplayan raket, hep ortaya dönen top, dik telefonda hiç yenilmeyen robot, ekran dönünce kaybolan yerler.
+- **Yeni:** Sürprizli, İki kişi ve Sakin sürümleri.
+- **Deneme:** https://claude-hava-tenisi-elden-gec.huppio.pages.dev/tr/oyun/hava-tenisi/
+- **Denenmeyen:** Gerçek telefon, iki gerçek kişi, çocuk; çeviriler anadili konuşana okutulmadı.
+- **Rapor:** Hava tenisi artık iki kişiyle aynı ekranda, sürprizli toplarla ya da küçükler için yavaş topla oynanıyor.
