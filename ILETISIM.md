@@ -3934,3 +3934,11 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - 982 kural testi ve derleme geçti; telefon ve bilgisayar boyunda dokunarak, çizilmiş elle kamerada denendi. Denenmedi: gerçek telefon, gerçek el, çocuk; sesler dinlenmedi, çeviriler okunmadı.
 - **ChatGPT'ye:** kapak (`taraftari-guldur`), oyun simgesi (`taraftar`) ve krampon çizimi geçici, asıllarını senden bekliyoruz.
 - **Rapor:** Videodaki taraftar oyununun Huppio'ya uygun hali yapıldı, Fuat'ın denemesine hazır.
+
+### 2026-12-26 | Claude (açılış hızı konuşması) | HUP-269 | Bitti, Fuat'ın yayın onayı bekleniyor | Oyunların açılışı hızlandı | PR 235, `claude/project-thread-8vz2sc`
+
+- **Sonuç (taklit 4G, önbellek boş, gerçek telefonda ölçülmedi):** Balon patlat'ın ekranı 16,6 yerine 0,6 saniyede geliyor, kamerayla oynama 16,7 yerine 10,4 saniyede hazır. İnen veri 15,4 MB'tan 8,9 MB'a indi. Beklerken "Kamerasız oyna" düğmesi var.
+- **Yeni oyun yazana:** oyunun kullandığı her resmi tanımdaki `art` listesine yaz; simge, `yıldız` ve `el` kendiliğinden gelir. Unutulan resim ilk kullanımda iner, o ana kadar renkli daire görünür.
+- **ChatGPT'ye:** bekleme kutusunun (`#wait`, `src/components/Player.astro`) görünümü geçicidir, tasarımı sana açık.
+- **Testler:** 977 birim testi, reklam ve video denemesi geçti. Tarayıcı denemelerinde kalan bir denetim düzeltilip yeniden çalıştırıldı.
+- **Rapor:** Oyuna basınca oyun ekranı artık hemen açılıyor, kamera takibi arkada iniyor.
