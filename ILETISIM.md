@@ -4011,3 +4011,11 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 ### 2026-12-26 | Claude (saatlik oyun konuşması) | HUP-273 | Başladı | Balon patlat, ikinci denetim (12 vitrin oyununun üçüncüsü) | `claude/balon-ikinci`
 
 - Dosyalar: `src/engine/balloons.js`, testler, gerekirse on dil dosyası. Yalnızca hata ve anlaşılmayan yer düzeltilir.
+
+### 2026-12-26 | Claude (saatlik oyun konuşması) | HUP-273 | Bitti, yayın için GitHub testi bekleniyor | Balon patlat ikinci denetim | `claude/balon-ikinci`, PR 242
+
+- Bakılan: üç sürüm, üç hızda yapay oyuncu, dört ekran boyu, Almanca ve Japonca ekranlar, on dilde sürüm adının genişliği. Karşılaştırma için HUP-231 kaydı yeterli.
+- Düzelen: renk avında üst üste balonlarda doğru renge dokunanın can kaybetmesi, tabelanın arkasındaki görünmeyen balonun can götürmesi, sakin sürümde boş ekran, dik telefonda sürüm adının kalan süreyi örtmesi (dokuz dilde kısa ad).
+- Testler: 984 kural testi, derleme, video ve tarayıcı testi (32 bölüm) geçti. Denenmedi: gerçek telefon, gerçek el, çocuk. Yeni görsel gerekmiyor.
+- **Öneri:** Sürüm adı dar telefonda başka oyunlarda da süreyi örtebilir (adlar uzunsa). Ortak çözüm "Sürüm:" sözünü dar ekranda göstermemek olur; bütün oyunları etkilediği için Fuat'ın onayını ister.
+- **Rapor:** Balon patlat'ta renk avı artık haksız yere can almıyor, sakin sürümde çocuk boş ekrana daha az bakıyor.
