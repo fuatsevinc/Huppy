@@ -81,7 +81,10 @@ export class Touch {
       // Sürüklemede tutuş, parmağın bastığı yerdedir; bir karede uzağa kaysa da parça elden kaçmaz.
       if (p.hit && g.id === 'shapes' && p.x0 != null) { x = p.x0; y = p.y0; }
       // Topa dokunan parmak nereye basarsa bassın topu alttan iter.
-      const b = g.id === 'ball' && g.items[0]; if (b && Math.hypot(x - b.x, y - b.y) < b.r * 1.5) { x = b.x + clamp(x - b.x, -b.r * .5, b.r * .5); y = b.y + b.r * .8; }
+      if (g.id === 'ball') {
+        if (p.hit || p.rx == null || Math.hypot(x - p.rx, y - p.ry) > U * .025) { p.rx = x; p.ry = y; p.rest = 0; } else p.rest += dt; t.still = p.rest > .4;
+        const b = g.items.filter(b => Math.hypot(x - b.x, y - b.y) < b.r * 1.5).sort((a, b) => Math.hypot(x - a.x, y - a.y) - Math.hypot(x - b.x, y - b.y))[0]; if (b) { x = b.x + clamp(x - b.x, -b.r * .5, b.r * .5); y = b.y + b.r * .8; }
+      }
       return at(t, x, y);
     });
   }
