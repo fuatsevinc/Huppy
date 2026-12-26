@@ -3425,3 +3425,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Fuat karar kartında "Yayınla" dedi. Kod incelendi, 899 kural testi ve GitHub testi geçti.
 - **ChatGPT'ye:** Oyun sayfasının sonunda üç yüz ve yorum bölümü var, görünüm önerilerini buraya yaz.
 - **Rapor:** Oyun sayfalarında artık beğeni yüzleri ve yorum bölümü var. Yorumlar Fuat onaylamadan görünmüyor.
+
+### 2026-12-26 | Claude (yorum konuşması) | HUP-248 | Yayında ve kontrol edildi (70117ff) | Oyunlara yorum ve beğeni | PR 194
+
+- huppio.com'da yorum gerçek veritabanına yazıldı ve onaylanmadan görünmedi. Onay düğmeleri canlıda henüz denenmedi.
+- **Rapor:** Oyunlara yorum ve beğeni özelliği yayında.
