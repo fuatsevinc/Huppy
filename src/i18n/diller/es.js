@@ -503,7 +503,7 @@ export default {
       name: 'La balanza', how: 'Pon pesas en el platillo e iguala los dos lados',
       about: 'En el platillo izquierdo hay un juguete. Elige las pesas correctas y ponlas en el derecho hasta equilibrar la balanza. La balanza muestra la diferencia: cuanto mayor es, más se inclina el brazo. Con el peso secreto descubres cuánto pesa el juguete pesándolo. Con dos platillos también hay que poner pesas junto al juguete.',
       steps: ['Elige la versión que mejor te vaya.', 'Agarra una pesa con los dedos y abre la mano sobre el platillo. Sin cámara, arrástrala, o toca la pesa y después el platillo.', 'Mira el signo del centro: mayor, menor o igual.', 'Cuando los dos lados son iguales llega el siguiente juguete. Hay ocho.'],
-      tips: ['Primero suma y después coloca: con menos movimientos ganas más puntos.', '¿Pesa demasiado? Quita una pesa y déjala en la bandeja.', 'Una pesa junto al juguete funciona como una resta: 9 = 6 + 3.', 'Si te atascas, el signo de interrogación muestra dónde va una pesa, pero resta puntos.'],
+      tips: ['Primero suma y después coloca: con menos movimientos ganas más puntos.', '¿Pesa demasiado? Quita una pesa y déjala en la bandeja.', 'Una pesa junto al juguete funciona como una resta: 9 = 6 + 3.', 'Si te atascas, el signo de interrogación muestra dónde va una pesa, pero resta puntos.', 'Agarra la columna y tira hacia un lado para girar la balanza. Si acercas la mano a la cámara, la pesa también se acerca.'],
     },
     pizza: {
       name: 'Fracciones de pizza', how: 'Pon en el plato la fracción del pedido',

@@ -503,7 +503,7 @@ export default {
       name: 'A balança', how: 'Coloque pesos no prato e deixe os dois lados iguais',
       about: 'No prato da esquerda há um brinquedo. Escolha os pesos certos e coloque no prato da direita até a balança ficar equilibrada. Ela mostra a diferença: quanto maior, mais o braço se inclina. No peso secreto, você descobre quanto o brinquedo pesa. Com dois pratos, também é preciso colocar pesos ao lado do brinquedo.',
       steps: ['Escolha a versão que combina com você.', 'Segure um peso com os dedos e abra a mão em cima do prato. Sem câmera, arraste, ou toque no peso e depois no prato.', 'Olhe o sinal no meio: maior, menor ou igual.', 'Quando os dois lados ficam iguais, vem o próximo brinquedo. São oito.'],
-      tips: ['Some primeiro e coloque depois: menos jogadas dão mais pontos.', 'Pesado demais? Tire um peso e solte na bandeja.', 'Um peso ao lado do brinquedo funciona como subtração: 9 = 6 + 3.', 'Se travar, o ponto de interrogação mostra o lugar de um peso, mas custa pontos.'],
+      tips: ['Some primeiro e coloque depois: menos jogadas dão mais pontos.', 'Pesado demais? Tire um peso e solte na bandeja.', 'Um peso ao lado do brinquedo funciona como subtração: 9 = 6 + 3.', 'Se travar, o ponto de interrogação mostra o lugar de um peso, mas custa pontos.', 'Segure a coluna e puxe para o lado para girar a balança. Aproxime a mão da câmera e o peso também vem para a frente.'],
     },
     pizza: {
       name: 'Frações de pizza', how: 'Coloque no prato a fração do pedido',

@@ -505,7 +505,7 @@ export default {
       name: 'Terazi', how: 'Ağırlıkları kefeye koy, iki tarafı eşitle',
       about: 'Sol kefede bir oyuncak var. Tepsideki ağırlıklardan doğru olanları seçip sağ kefeye koy, terazi dengeye gelsin. Terazi farkı gösterir: fark büyüdükçe kol daha çok yatar. Gizli ağırlıkta oyuncağın kaç geldiğini tartarak sen bulursun. İki kefeli sürümde oyuncağın yanına da ağırlık koyman gerekir.',
       steps: ['Sana uygun sürümü seç.', 'Ağırlığı parmaklarınla tut, kefenin üstünde elini aç. Kamerasız oynarken sürükle ya da önce ağırlığa, sonra kefeye dokun.', 'Ortadaki işarete bak: büyük, küçük ya da eşit.', 'İki taraf eşit olunca sıradaki oyuncak gelir. Sekiz oyuncak var.'],
-      tips: ['Önce toplayıp düşün, sonra koy: az hamleyle çözmek daha çok puan verir.', 'Fazla geldiyse ağırlığı kefeden alıp tepsiye bırak.', 'İki kefede oyuncağın yanına konan ağırlık çıkarma gibi çalışır: 9 = 6 + 3.', 'Takılırsan soru işareti bir ağırlığın yerini gösterir, ama puanı azaltır.'],
+      tips: ['Önce toplayıp düşün, sonra koy: az hamleyle çözmek daha çok puan verir.', 'Fazla geldiyse ağırlığı kefeden alıp tepsiye bırak.', 'İki kefede oyuncağın yanına konan ağırlık çıkarma gibi çalışır: 9 = 6 + 3.', 'Takılırsan soru işareti bir ağırlığın yerini gösterir, ama puanı azaltır.', 'Direğinden tutup yana çekersen terazi döner. Elini kameraya yaklaştırırsan tuttuğun ağırlık da öne gelir.'],
     },
     pizza: {
       name: 'Pizza kesirleri', how: 'Siparişteki kesir kadar dilimi tabağa koy',

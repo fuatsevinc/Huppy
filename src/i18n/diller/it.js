@@ -503,7 +503,7 @@ export default {
       name: 'La bilancia', how: 'Metti i pesi sul piatto e rendi uguali i due lati',
       about: 'Sul piatto di sinistra c’è un giocattolo. Scegli i pesi giusti e mettili a destra finché la bilancia è in equilibrio. La bilancia mostra la differenza: più è grande, più il braccio si inclina. Con il peso segreto scopri quanto pesa il giocattolo pesandolo. Con due piatti devi mettere dei pesi anche accanto al giocattolo.',
       steps: ['Scegli la versione adatta a te.', 'Afferra un peso con le dita e apri la mano sopra il piatto. Senza fotocamera trascinalo, oppure tocca il peso e poi il piatto.', 'Guarda il segno al centro: maggiore, minore o uguale.', 'Quando i due lati sono uguali arriva il giocattolo successivo. Ce ne sono otto.'],
-      tips: ['Prima fai la somma, poi metti i pesi: con meno mosse prendi più punti.', 'Troppo pesante? Togli un peso e lascialo sul vassoio.', 'Un peso accanto al giocattolo funziona come una sottrazione: 9 = 6 + 3.', 'Se non sai andare avanti, il punto interrogativo mostra dove va un peso, ma toglie punti.'],
+      tips: ['Prima fai la somma, poi metti i pesi: con meno mosse prendi più punti.', 'Troppo pesante? Togli un peso e lascialo sul vassoio.', 'Un peso accanto al giocattolo funziona come una sottrazione: 9 = 6 + 3.', 'Se non sai andare avanti, il punto interrogativo mostra dove va un peso, ma toglie punti.', 'Afferra la colonna e tira di lato per girare la bilancia. Se avvicini la mano alla fotocamera, anche il peso viene avanti.'],
     },
     pizza: {
       name: 'Frazioni di pizza', how: 'Metti nel piatto la frazione dell’ordine',

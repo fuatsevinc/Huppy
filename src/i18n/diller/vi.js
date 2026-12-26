@@ -503,7 +503,7 @@ export default {
       name: 'Cân thăng bằng', how: 'Đặt quả cân lên đĩa để hai bên bằng nhau',
       about: 'Trên đĩa bên trái có một món đồ chơi. Hãy chọn đúng quả cân và đặt lên đĩa bên phải cho đến khi cân thăng bằng. Cân cho thấy độ chênh lệch: chênh càng nhiều, đòn cân càng nghiêng. Ở kiểu bí mật, bạn tự cân để tìm ra đồ chơi nặng bao nhiêu. Ở kiểu hai đĩa, bạn phải đặt cả quả cân bên cạnh đồ chơi.',
       steps: ['Chọn kiểu chơi hợp với bạn.', 'Dùng ngón tay nắm quả cân rồi mở tay phía trên đĩa. Khi không dùng camera, hãy kéo, hoặc chạm vào quả cân rồi chạm vào đĩa.', 'Nhìn dấu ở giữa: lớn hơn, nhỏ hơn hay bằng.', 'Khi hai bên bằng nhau, món đồ chơi tiếp theo xuất hiện. Có tám món.'],
-      tips: ['Hãy cộng trước rồi mới đặt: càng ít lượt càng nhiều điểm.', 'Nặng quá? Lấy bớt một quả cân và thả lại vào khay.', 'Quả cân đặt cạnh đồ chơi giống như phép trừ: 9 = 6 + 3.', 'Nếu bí, dấu hỏi sẽ chỉ chỗ của một quả cân, nhưng bạn bị bớt điểm.'],
+      tips: ['Hãy cộng trước rồi mới đặt: càng ít lượt càng nhiều điểm.', 'Nặng quá? Lấy bớt một quả cân và thả lại vào khay.', 'Quả cân đặt cạnh đồ chơi giống như phép trừ: 9 = 6 + 3.', 'Nếu bí, dấu hỏi sẽ chỉ chỗ của một quả cân, nhưng bạn bị bớt điểm.', 'Nắm cột cân rồi kéo sang bên để xoay cân. Đưa tay lại gần camera thì quả cân cũng tiến ra phía trước.'],
     },
     pizza: {
       name: 'Phân số pizza', how: 'Đặt lên đĩa đúng phân số trong đơn',
