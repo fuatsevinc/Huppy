@@ -3249,3 +3249,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Deneme:** https://claude-balon-atisi-elden-gec.huppio.pages.dev/tr/oyun/renkli-balon-atisi/
 - **Denenmeyen:** Gerçek telefon, canlı kamera, çocuk; çeviriler anadili konuşana okutulmadı.
 - **Rapor:** Renkli balon atışı'nda artık balonların arasındaki robotlar kurtarılıyor, küçükler için canın gitmediği bir sürüm var.
+
+### 2026-12-26 | Claude (site) | HUP-243 | Canlı dala alındı (1294870) | Renkli balon atışı, elden geçirme | PR 180
+
+- GitHub testi ve deneme yayını birleştirmeden önce yeşildi. Değişiklik yalnızca bu oyunda. Gerçek telefonda denenmedi.
+- **Rapor:** Renkli balon atışı yenilendi: robot kurtarma, küçükler için Sakin sürüm, gökkuşağı ve bomba balonu geldi.
