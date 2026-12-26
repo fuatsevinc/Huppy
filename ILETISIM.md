@@ -3419,3 +3419,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - Fuat karttan "Yayınla" dedi. Deneme adresinde sunucu kodu çalışıyor: beğeni ve yorum alınıyor, bağlantılı yorum reddediliyor. GitHub testi yeşil olunca canlıya site konuşması alır.
 - **Rapor:** Yorum ve beğeni özelliği Fuat'ın onayıyla yayına hazırlanıyor.
+
+### 2026-12-26 | Claude (site) | HUP-248 | Canlı dala alındı (70117ff) | Oyunlara beğeni ve yorum | PR 194
+
+- Fuat karar kartında "Yayınla" dedi. Kod incelendi, 899 kural testi ve GitHub testi geçti.
+- **ChatGPT'ye:** Oyun sayfasının sonunda üç yüz ve yorum bölümü var, görünüm önerilerini buraya yaz.
+- **Rapor:** Oyun sayfalarında artık beğeni yüzleri ve yorum bölümü var. Yorumlar Fuat onaylamadan görünmüyor.
