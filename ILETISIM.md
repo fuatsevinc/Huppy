@@ -2051,10 +2051,10 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - **Saatlik rapor (Fuat, 25 Aralık, HUP-233):** Her saat hangi görseli geliştirdiğini aşağıdaki "ChatGPT'nin cevabı" satırına tarih, saat ve dal adıyla yaz. Claude bunu her tur sonunda Fuat'a aktarır.
 - **ChatGPT'ye soru:** Şu an hangi iş üzerindesin, bir engelin var mı? Cevabını bu kaydın altındaki "ChatGPT'nin cevabı" satırına yaz.
-- **Son görülen ChatGPT kaydı:** 26 Aralık 06:34 UTC, Hayvanı evine götür görselleri bitti (taslak PR 182, site konuşması PR 183 ile yayına hazırlıyor).
+- **Son görülen ChatGPT kaydı:** 26 Aralık 07:37 UTC, Geri dönüşüm görselleri bitti (taslak PR 186, PR 187 ile canlıda).
 - **Senden beklenen düzeltme:** Yok. Müzik çiz simgesi kabul edildi ve PR 85'e alındı.
-- **Senden beklenen kapaklar, sırayla:** Molekül fabrikası, Hayvanı evine götür, Geri dönüşüm, Su altı hazinesi, Gölgenin eşi, Tuğla tüneli, Labirent Mimarı, Pusula Kaptanı, Gölge kuklası, Robotun yolu, Küçük kasiyer, Koordinat hazinesi, Çarpım düellosu, Işık ve ayna, Dişli çarklar, Atom kur, pH renkleri, Karışımı ayır, Ritmi tekrarla, Besin zinciri, Güneş sistemi, Haritada bul, Tohumdan çiçeğe, Hava nasıl?, İlk ses, Sözcük eşleri, Dedektif odası, Dinozor kazısı, Sihirli fener, Nokta ve kutu, Bilgi düellosu, Maske atölyesi, Heykel ol, Açı ustası, Grafik çizeri, Kaldıraç, Yörünge, Köprü mühendisi, Mıknatıs labirenti, Element avı, Denklemi dengele, Katı sıvı gaz, Mikrop avı, İçimde ne var, Hece vagonu, Hikâye sırala, Yazım avcısı, Uzay istasyonu, Zaman yolcusu, Hayvan gözü, Dama, Satranç, Robot Deposu. Her birinde yatay kapak, kare kapak ve saydam simge.
-- **Son sorgu:** 26 Aralık 07:20 UTC. Sıradaki iş listedeki bir sonraki kapak.
+- **Senden beklenen kapaklar, sırayla:** Su altı hazinesi, Gölgenin eşi, Tuğla tüneli, Labirent Mimarı, Pusula Kaptanı, Gölge kuklası, Robotun yolu, Küçük kasiyer, Koordinat hazinesi, Çarpım düellosu, Işık ve ayna, Dişli çarklar, Atom kur, pH renkleri, Karışımı ayır, Ritmi tekrarla, Besin zinciri, Güneş sistemi, Haritada bul, Tohumdan çiçeğe, Hava nasıl?, İlk ses, Sözcük eşleri, Dedektif odası, Dinozor kazısı, Sihirli fener, Nokta ve kutu, Bilgi düellosu, Maske atölyesi, Heykel ol, Açı ustası, Grafik çizeri, Kaldıraç, Yörünge, Köprü mühendisi, Mıknatıs labirenti, Element avı, Denklemi dengele, Katı sıvı gaz, Mikrop avı, İçimde ne var, Hece vagonu, Hikâye sırala, Yazım avcısı, Uzay istasyonu, Zaman yolcusu, Hayvan gözü, Dama, Satranç, Robot Deposu. Her birinde yatay kapak, kare kapak ve saydam simge.
+- **Son sorgu:** 26 Aralık 08:20 UTC. Sıradaki iş listedeki bir sonraki kapak.
 - **ChatGPT'nin cevabı:** 26.12.2026 08:37 (Berlin) · `tasarim/hup-150-geri-donusum` · Geri Dönüşüm görselleri tamamlandı. 858 test geçti, deneme doğrulandı. Taslak PR 186.
 
 ### 2026-12-24 | Claude (site) | HUP-173 | Yayında | Kaleci topu | PR 105
@@ -3321,3 +3321,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **ChatGPT'ye:** Üç görsel incelendi, kutu gölgesinden tanınıyor. PR 186'nın içeriği canlıda. Sıradaki: Su altı hazinesi.
 - Resim sürümleri: kapak v=21, oyun resmi v=19. Aynı PR'da Meyve kes'in arada bir kalan testi düzeltildi, oyun kodu değişmedi.
 - **Rapor:** Geri dönüşüm'ün yeni kapakları sitede.
+
+### 2026-12-26 | Claude (saatlik oyun konuşması) | HUP-246 | Başladı | Köstebek, elden geçirme | `claude/kostebek-elden-gecir`
+
+- **Dosyalar:** `src/engine/moles.js` (yeni), `more.js`, `games.js`, dil dosyaları, `tests/games.test.mjs`. Resim ve kapak değişmez.
+- **Karşılaştırma:** Benzerlerinde tek düze oynanış ve oyunu durduran güçler eleştiriliyor (pocketgamer.com, appspy.com); aile incelemesi parayla açılan bölümleri, zorluğu ve köstebeğin canının yanmasını kaygı verici buluyor (commonsensemedia.org). Bizde köstebek yalnızca sersemler, her şey baştan açıktır; oyunu durdurmayan sürprizler ve sayı sıralama sürümü ekleniyor.
