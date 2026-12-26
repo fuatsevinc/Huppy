@@ -4,9 +4,9 @@ Fuat'ın kararı (26 Aralık 2026): üst menüden gidilen, yalnızca logolardan 
 
 ## Nasıl çalışır
 
-- Sayfa `/sponsorlar/`. Bilgisayarda bir satır 12 kare, tablette 8, telefonda 4. Sayfa doldukça aşağı uzar.
+- Sayfa `/sponsorlar/`. Bilgisayarda bir satır 20 kare, tablette 12, telefonda 8. Sayfa doldukça aşağı uzar.
 - Bir sponsor `w` × `h` kare kaplar. Sıra, `src/config/site.js` içindeki `SPONSORS` listesinin sırasıdır, boşluklar küçük olanlarla doldurulur.
-- Alan `w` satırdan genişse tablette ve telefonda satır genişliğine iner.
+- Alan `w` satırdan genişse telefonda satır genişliğine iner.
 
 ## Sponsor eklemek
 
