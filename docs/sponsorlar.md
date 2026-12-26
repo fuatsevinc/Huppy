@@ -21,6 +21,24 @@ Fuat'ın kararı (26 Aralık 2026): üst menüden gidilen, yalnızca logolardan 
 - Marka, site, ad, e-posta, mesaj, dil ve gün saklanır. 180 gün sonra kendiliğinden silinir (günün ilk sayfa açılışında da çalışır), en çok 100 başvuru durur. Süre değişirse gizlilik metni `KEEP` değerinden kendiliğinden yenilenir.
 - Deneme adreslerinde veritabanı bağlı olmadığı için hiçbir şey kaydedilmez.
 
+## Ödeme
+
+Fuat'ın kararı (26 Aralık 2026): sponsorlar PayPal ile ödesin. Yol: başvuru, ilkelere uygunluk, anlaşma, PayPal faturası, ödeme, yayın.
+
+- Ödeme başvuru anında alınmaz: kabul edilmeyen markaya iade gerekmesin. İadede PayPal alıcıya tutarın tamamını döndürür, işlemin sabit ücretini satıcıdan keser ([ücretler](https://www.paypalobjects.com/marketing/ua/pdf/DE/de/de-de-merchant-fees-04-Nov-2026.pdf)).
+- Fatura PayPal'dan başvurandaki e-postaya gönderilir; ödeyenin PayPal hesabı olması gerekmez ([PayPal](https://www.paypal.com/de/business/accept-payments/invoice)). Siteye PayPal kodu, hesap adresi ve ödeme düğmesi konmaz.
+- Hesabı ağırlıkla satış için kullanan, işletme hesabı (Geschäftskonto) açmak zorundadır ([kullanım koşulları](https://www.paypal.com/de/legalhub/paypal/useragreement-full)).
+- Açık soru: faturadaki KDV ve zorunlu bilgiler vergi danışmanına sorulacak ([gonullu-odeme.md](gonullu-odeme.md)).
+
+## Fiyat
+
+Claude'un önerisi, Fuat "en ideal nasılsa öyle" dedi (26 Aralık 2026). Tutar `src/config/site.js` `SPONSOR_PRICE` içinde.
+
+- Bir kare yılda 25 €. Küçük 2 × 2: 100 €, orta 4 × 2: 200 €, büyük 6 × 3: 450 €. Süre bir yıl, kendiliğinden uzamaz.
+- Dayanak, yerel spor kulüplerinin sitesinde bir yıllık logo: [200 €](https://www.svgols.at/der-verein/sponsoren/) ile [1.000 €](https://fc-altdorf.de/sponsoring/) arası. Kare satan ilk site 10 × 10 pikseli en az beş yıl için [100 dolara](https://en.wikipedia.org/wiki/The_Million_Dollar_Homepage) verdi. Çok ziyaretli yazılım siteleri [ayda 100 ile 2.000 dolar](https://pixijs.com/sponsor) alıyor. Huppio yeni ve ziyaretçisi az, bu yüzden aralığın altında başlar.
+- Artış önerisi, yeni sponsorlar için: ayda 10.000 sayfa açılışında kare 50 €, 50.000'de 100 €, 200.000'de 200 €. Eski sponsor, yılı bitene kadar kendi fiyatında kalır. Sayı `/istatistik/` sayfasındadır.
+- Öneri: logoyu biz erken kaldırırsak kalan aylar iade edilir. Bu, sponsorla yapılacak yazışmada yazılmalıdır.
+
 ## Kurallar
 
 - Sayfada "Reklam" işareti durur. Almanya'da ticari iletişimin böyle olduğu ve kimin adına yapıldığı açıkça anlaşılmalıdır ([§ 6 DDG](https://www.gesetze-im-internet.de/ddg/__6.html)); "sponsored" gibi sözler tek başına mahkemede yetersiz bulundu ([özet](https://www.ra-plutte.de/2015/10/schleichwerbung-sponsored-hinweis-reicht-nicht-aus)). Hukuk danışmanlığı değildir.
