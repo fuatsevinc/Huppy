@@ -28,7 +28,7 @@ export const FRUIT = {
 // Resimler public/sprites içindedir, tools/art ile üretilir: 200 birimlik kare, orta 100,100, yarıçap 80.
 export const spriteFile = name => 'sprites/' + name.toLocaleLowerCase('tr').replace(/[çğıöşü]/g, c => 'cgiosu'['çğıöşü'.indexOf(c)]) + '.webp';
 // Resimler değişince artırılır; yoksa tarayıcılar önbellekteki eskisini gösterir. Kapak adreslerindeki ?v de aynı iş içindir.
-export const spriteUrl = name => spriteFile(name) + '?v=15';
+export const spriteUrl = name => spriteFile(name) + '?v=16';
 const cache = {};
 export const SPRITES = ['bomba', 'yıldız', 'top', 'el', ...Object.keys(FRUIT).flatMap(f => [f, 'iç-' + f]), ...[0, 1, 2, 3, 4, 9].map(k => 'balon' + k), 'tel'];
 // İnmeyen resim oyunu durdurmaz; yerine renkli bir daire çizilir.
