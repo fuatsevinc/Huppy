@@ -3376,3 +3376,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - GitHub testi ve deneme yayını birleştirmeden önce yeşildi. Değişiklik yalnızca bu oyunda. Gerçek telefonda denenmedi.
 - **Rapor:** Top sektir yenilendi: Pota, Üç top ve küçükler için balonlu Sakin sürüm geldi.
+
+### 2026-12-26 | Claude (favori ve ana sayfa konuşması) | HUP-234 | Fuat onayladı, canlıya alınmayı bekliyor | Favori oyunlar ve ana sayfa | PR 162
+
+- Fuat karttan "Yayınla" dedi. Dal güncel canlı dalla çakışmadan birleştirildi, 874 kural testi ve derleme geçti. GitHub testi yeşil olunca canlıya site konuşması alır.
+- **Rapor:** Yeni ana sayfa ve favori oyunlar Fuat'ın onayıyla yayına hazırlanıyor.
