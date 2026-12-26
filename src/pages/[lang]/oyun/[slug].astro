@@ -7,13 +7,13 @@ const others = neighbours(game, games, 6);
 const { stop } = INFO[lang];
 const asked = SEARCH[lang][game.id];   // insanların bu oyunu ararken yazdığı ad
 const group = homeGroup(game, lang), here = `/${lang}/oyun/${game.slug}/`;
-const about = { '@type': ['VideoGame', 'WebApplication'], name: game.name, ...(asked && { alternateName: asked }), description: game.about, inLanguage: lang, gamePlatform: ui.platform, applicationCategory: 'GameApplication', isAccessibleForFree: true, operatingSystem: 'Web', offers: { '@type': 'Offer', price: 0, priceCurrency: 'EUR' }, ...(SITE.url && { url: SITE.url + here, image: `${SITE.url}/kapaklar/${game.slug}.webp?v=19` }) };
+const about = { '@type': ['VideoGame', 'WebApplication'], name: game.name, ...(asked && { alternateName: asked }), description: game.about, inLanguage: lang, gamePlatform: ui.platform, applicationCategory: 'GameApplication', isAccessibleForFree: true, operatingSystem: 'Web', offers: { '@type': 'Offer', price: 0, priceCurrency: 'EUR' }, ...(SITE.url && { url: SITE.url + here, image: `${SITE.url}/kapaklar/${game.slug}.webp?v=20` }) };
 const schema = { '@context': 'https://schema.org', '@graph': [about, ...(SITE.url ? [crumbs(SITE.url, [[SITE.name, `/${lang}/`], [group.name, group.url], [game.name, here]])] : [])] };
 ---
-<Base title={heading(asked || fill(ui.playName, { name: game.name }), lang)} description={summary(game, lang, stop)} image={`/kapaklar/${game.slug}.webp?v=19`} schema={schema}>
+<Base title={heading(asked || fill(ui.playName, { name: game.name }), lang)} description={summary(game, lang, stop)} image={`/kapaklar/${game.slug}.webp?v=20`} schema={schema}>
 <main id="icerik">
   <section class="stage" style={`--c:${game.color}`}><div class="wrap">
-    <img src={`/kapaklar/${game.slug}.webp?v=19`} width="720" height="480" alt={asked || game.name}>
+    <img src={`/kapaklar/${game.slug}.webp?v=20`} width="720" height="480" alt={asked || game.name}>
     <div><p class="path"><a href={group.url}>{group.name}</a></p><h1>{game.name}</h1><p class="how">{game.how}{stop || '.'}</p>{(game.goal || game.category === 'beden') && <p class="goal">{[game.goal, game.category === 'beden' && ui.wholeBody].filter(Boolean).join(' · ')}</p>}<Start touch={TOUCH.has(game.id)} />
       <p class="safe">{ui.safe}</p></div>
   </div></section>
