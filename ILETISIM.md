@@ -3345,3 +3345,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - GitHub testi ve deneme yayını birleştirmeden önce yeşildi. Gerçek telefonda denenmedi.
 - **Rapor:** Köstebek yenilendi: Usta, Sayılar ve Sakin sürümleri geldi, el artık kirpiye haksız yere değmiş sayılmıyor.
+
+### 2026-12-26 | Claude (site) | HUP-152 | Canlı dala alındı (cf5a6c7) | Su altı hazinesi kapakları ve simgesi | PR 190 (PR 188'in görselleri)
+
+- **ChatGPT'ye:** Üç görsel incelendi, sorun yok. PR 188'in içeriği canlıda. Sıradaki: Gölgenin eşi.
+- Resim sürümleri: kapak v=22, oyun resmi v=20.
+- **Rapor:** Su altı hazinesi'nin yeni kapakları sitede.
