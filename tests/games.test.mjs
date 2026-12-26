@@ -728,6 +728,14 @@ test('meyve kes: sürümler bütün ekranlarda oynanır, meyve düğmelerin alt�
     assert.ok(top >= 10, `${mode} ${W} ${top}`); assert.equal(seen.has('bomba') || mode === 'klasik', mode !== 'sakin'); if (mode === 'sure') for (const k of ['buz', 'yıldız', 'dev']) assert.ok(seen.has(k), k);
   }
 });
+test('meyve kes: bomba ile meyve havada üst üste binmez', () => {
+  let near = 0, all = 0; for (const [W, H] of [[390, 844], [844, 390], [768, 1024]]) for (let n = 0; n < 60; n++) { const { g, go } = slicer('klasik', W, H); for (const k of n % 2 ? ['bomba', 'elma', 'erik'] : ['elma', 'erik', 'bomba']) g.sliceThrow(k); const b = g.items.find(i => i.kind === 'bomba'); let hit = false; for (let k = 0; k < 90 && !g.over; k++) { go(5, H - 5); if (b.y < H) hit ||= g.items.some(i => i !== b && i.y < H && Math.hypot(i.x - b.x, i.y - b.y) < i.r + b.r); } all++; near += hit; }
+  assert.ok(near < all * .25, `${near}/${all}`);
+});
+test('meyve kes: sakin sürümde dokunmak da keser, klasikte kesmez; hepsi kesilince yenisi hemen gelir', () => {
+  for (const mode of ['sakin', 'klasik']) { const g = new Game('slice', 390, 844, null, { mode, touch: true }); g.wait = 0; g.next = 99; const i = float(g, 'elma', 200, 400, { vy: -5 }); g.update(1 / 60, [{ hs: 80, tap: true, l: Array.from({ length: 21 }, () => ({ x: 200, y: 400 })) }]); assert.equal(!!i.dead, mode === 'sakin'); }
+  const { g, go } = slicer('sakin'); for (let n = 0; n < 24; n++) go(5, 700); assert.ok(g.items.length > 0);
+});
 test('meyve kes: yeni sürümlerin yazısı on dilde var', async () => {
   for (const l of ['tr', 'de', 'en', 'fr', 'es', 'it', 'nl', 'pt', 'vi', 'ja']) { const t = (await import(`../src/i18n/diller/${l}.js`)).default; assert.equal(new Set(t.play.sliceGifts).size, 2, l); assert.ok(t.play.sliceTimed && t.play.sliceCalm); assert.deepEqual(Object.keys(t.play.versions.slice), Object.keys(SLICING)); assert.equal(t.games.slice.tips.length, 6); }
 });

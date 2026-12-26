@@ -244,7 +244,7 @@ export default {
       pong: { klasik: 'Classique : 3 vies', surpriz: 'Surprises', cift: 'Deux joueurs', sakin: 'Calme : balle lente' },
       ball: { klasik: 'Classique : 3 vies', pota: 'Panier : vise dedans', cok: 'Trois ballons', sakin: 'Baudruches lentes' },
       mole: { klasik: 'Classique : 45 secondes', usta: 'Expert : casques', sayi: 'Nombres en ordre', sakin: 'Calme : dès 3 ans' },
-      slice: { klasik: 'Classique : 3 vies', sure: '60 secondes : glace', sakin: 'Calme : dès 3 ans' },
+      slice: { klasik: 'Classique : 3 vies', sure: '60 s : glace', sakin: 'Calme : 3 ans +' },
       pop: { klasik: 'Classique : 45 s', sakin: 'Calme : 2 ans +', renk: 'Chasse aux couleurs : 3 vies' },
       sling: { kolay: 'Facile : dès 5 ans', cam: 'Moyen : verre et ressorts', usta: 'Expert : 3 vies' },
       xray: { serbest: 'Libre : pour toute la famille', gorev: 'Missions : 90 secondes' },
