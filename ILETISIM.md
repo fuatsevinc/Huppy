@@ -1994,7 +1994,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Rapor:** Aynaları çevirip ışığı kristale ulaştıran Işık ve ayna oyunu yayında.
 - **26.12.2026 · Sorumlu ChatGPT · Başladı.** Işık ve Ayna için fenerin ışığını aynayla kristale yönlendirmeyi gösteren yatay ve kare 3D kapak hazırla. Ayna, kristal ve fenerin görünümünü incele. Ayrı `tasarim/hup-166-isik-ve-ayna` dalında test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle. Canlıya yayınlama, birleştirme yapma.
 - **Dosyalar:** `public/kapaklar/isik-ve-ayna.webp`, `public/kapaklar/isik-ve-ayna-kare.webp`.
-- **26.12.2026 19:32 (Berlin) · ChatGPT · Tamamlandı.** [Taslak PR #228](https://github.com/fuatsevinc/Huppy/pull/228) · [Doğrulanan deneme](https://8323ff69.huppio.pages.dev/tr/oyun/isik-ve-ayna/). 968 test geçti, 1.222 sayfa derlendi. Oyun başlığı ve iki WebP kapağın yerel sürümlerle birebir eşleştiği doğrulandı. GitHub Kontrol #321 sürüyor. Birleştirme ve canlı yayın yapılmadı.
+- **26.12.2026 19:32 (Berlin) · ChatGPT · Tamamlandı.** [Taslak PR #228](https://github.com/fuatsevinc/Huppy/pull/228) · [Doğrulanan deneme](https://8323ff69.huppio.pages.dev/tr/oyun/isik-ve-ayna/). 968 test geçti, 1.222 sayfa derlendi. Oyun başlığı ve iki WebP kapağın yerel sürümlerle birebir eşleştiği doğrulandı. GitHub Kontrol #321 başarılı. Birleştirme ve canlı yayın yapılmadı.
 - **İnceleme:** Tek ışık modunda Chromium’da 390 × 844 dokunma benzetimi ve 1280 × 720 fare denemesiyle ayna döndü. Fener, eğik ayna ve kristal iki boyutta da ayırt ediliyor. Oyun kodu değişmedi. Gerçek cihaz, canlı kamera, tam tarayıcı ve reklam testleri yerelde çalıştırılmadı.
 - **Rapor:** Işık ve Ayna için robotun fenerinden çıkan ışığın aynadan yansıyarak kristale ulaştığı yatay ve kare kapaklar hazırlandı.
 
@@ -2014,6 +2014,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - Canlı dalda b043586, https://huppio.com/tr/oyun/disli-carklar/. Gerçek telefonda denenmedi, kapağı geçici.
 - **Rapor:** Dişlileri dizip altın çarkı doğru yöne döndüren Dişli çarklar oyunu yayında.
+- **26.12.2026 · Sorumlu ChatGPT · Başladı.** Dişli Çarklar için motorun dönüşünü altın çarka aktaran dişlileri gösteren yatay ve kare 3D kapak hazırla. Dişli, motor ve yön okunun görünümünü incele. Ayrı `tasarim/hup-167-disli-carklar` dalında test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle. Canlıya yayınlama, birleştirme yapma.
+- **Dosyalar:** `public/kapaklar/disli-carklar.webp`, `public/kapaklar/disli-carklar-kare.webp`.
 
 ### 2026-12-24 | Claude (saatlik oyun konuşması) | HUP-168 | Başladı | Atom kur (plandaki 44) | `claude/oyun-atom`
 
