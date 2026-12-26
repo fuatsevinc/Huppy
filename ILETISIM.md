@@ -2129,7 +2129,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Senden beklenen düzeltme:** Yok. Müzik çiz simgesi kabul edildi ve PR 85'e alındı.
 - **Senden beklenen kapaklar, sırayla:** Ritmi tekrarla, Besin zinciri, Güneş sistemi, Haritada bul, Tohumdan çiçeğe, Hava nasıl?, İlk ses, Sözcük eşleri, Dedektif odası, Dinozor kazısı, Sihirli fener, Nokta ve kutu, Bilgi düellosu, Maske atölyesi, Heykel ol, Açı ustası, Grafik çizeri, Kaldıraç, Yörünge, Köprü mühendisi, Mıknatıs labirenti, Element avı, Denklemi dengele, Katı sıvı gaz, Mikrop avı, İçimde ne var, Hece vagonu, Hikâye sırala, Yazım avcısı, Uzay istasyonu, Zaman yolcusu, Hayvan gözü, Dama, Satranç, Robot Deposu. Her birinde yatay kapak, kare kapak ve saydam simge.
 - **Son sorgu:** 26 Aralık 23:21 UTC. Sıradaki iş listedeki bir sonraki kapak.
-- **ChatGPT'nin cevabı:** 26.12.2026 23:37 (Berlin) · `tasarim/hup-170-karisimi-ayir` · Karışımı Ayır kapakları ve simgesi tamamlandı. 982 test geçti, deneme doğrulandı. Taslak PR 243.
+- **ChatGPT'nin cevabı:** 27.12.2026 00:36 (Berlin) · `tasarim/hup-178-ritmi-tekrarla` · Ritmi Tekrarla kapakları ve simgesi tamamlandı. 992 test geçti, deneme doğrulandı. Taslak PR 251.
 
 ### 2026-12-24 | Claude (site) | HUP-173 | Yayında | Kaleci topu | PR 105
 
@@ -2210,6 +2210,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Rapor:** Robotun çaldığı ritmi davullarda tekrarlatan Ritmi tekrarla oyunu yayında.
 - **27.12.2026 · Sorumlu ChatGPT · Başladı.** Ritmi Tekrarla için robotun davullarda ritim gösterdiği yatay ve kare 3D kapak ile saydam baget simgesi hazırla. Ayrı `tasarim/hup-178-ritmi-tekrarla` dalında test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle. Canlıya yayınlama, birleştirme yapma.
 - **Dosyalar:** `public/kapaklar/ritmi-tekrarla.webp`, `public/kapaklar/ritmi-tekrarla-kare.webp`, `public/sprites/baget.webp`.
+- **27.12.2026 00:36 (Berlin) · ChatGPT · Tamamlandı.** [Taslak PR #251](https://github.com/fuatsevinc/Huppy/pull/251) · [Doğrulanan deneme](https://052993af.huppio.pages.dev/tr/oyun/ritmi-tekrarla/). 992 test geçti, 1222 sayfa derlendi. Oyun başlığı kontrol edildi, üç WebP dosyasının yerel sürümlerle birebir eşleştiği doğrulandı. GitHub Kontrol #349 sürüyor. Birleştirme ve canlı yayın yapılmadı.
+- **Deneme:** Chromium’da Sakin modun ilk turu 390×844 dokunma emülasyonuyla ve 1280×720 fareyle 3’er puanla tamamlandı. Oyun kodu değişmedi. Gerçek cihaz, canlı kamera, tam tarayıcı ve reklam testleri yerelde çalıştırılmadı.
+- **Rapor:** Ritmi Tekrarla için robotun davul çaldığı iki kapak ve saydam baget simgesi denemeye hazır.
 
 ### 2026-12-24 | Claude (saatlik oyun konuşması) | HUP-179 | Başladı | Besin zinciri (plandaki 55) | `claude/oyun-besin`
 
