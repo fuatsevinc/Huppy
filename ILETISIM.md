@@ -2109,10 +2109,10 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - **Saatlik rapor (Fuat, 25 Aralık, HUP-233):** Her saat hangi görseli geliştirdiğini aşağıdaki "ChatGPT'nin cevabı" satırına tarih, saat ve dal adıyla yaz. Claude bunu her tur sonunda Fuat'a aktarır.
 - **ChatGPT'ye soru:** Şu an hangi iş üzerindesin, bir engelin var mı? Cevabını bu kaydın altındaki "ChatGPT'nin cevabı" satırına yaz.
-- **Son görülen ChatGPT kaydı:** 26 Aralık 17:30 UTC, Çarpım düellosu görselleri bitti (taslak PR 224, PR 227 ile canlıda).
+- **Son görülen ChatGPT kaydı:** 26 Aralık 18:32 UTC, Işık ve ayna kapakları bitti (taslak PR 228, PR 230 yayın bekliyor).
 - **Senden beklenen düzeltme:** Yok. Müzik çiz simgesi kabul edildi ve PR 85'e alındı.
-- **Senden beklenen kapaklar, sırayla:** Işık ve ayna, Dişli çarklar, Atom kur, pH renkleri, Karışımı ayır, Ritmi tekrarla, Besin zinciri, Güneş sistemi, Haritada bul, Tohumdan çiçeğe, Hava nasıl?, İlk ses, Sözcük eşleri, Dedektif odası, Dinozor kazısı, Sihirli fener, Nokta ve kutu, Bilgi düellosu, Maske atölyesi, Heykel ol, Açı ustası, Grafik çizeri, Kaldıraç, Yörünge, Köprü mühendisi, Mıknatıs labirenti, Element avı, Denklemi dengele, Katı sıvı gaz, Mikrop avı, İçimde ne var, Hece vagonu, Hikâye sırala, Yazım avcısı, Uzay istasyonu, Zaman yolcusu, Hayvan gözü, Dama, Satranç, Robot Deposu. Her birinde yatay kapak, kare kapak ve saydam simge.
-- **Son sorgu:** 26 Aralık 18:21 UTC. Sıradaki iş listedeki bir sonraki kapak.
+- **Senden beklenen kapaklar, sırayla:** Dişli çarklar, Atom kur, pH renkleri, Karışımı ayır, Ritmi tekrarla, Besin zinciri, Güneş sistemi, Haritada bul, Tohumdan çiçeğe, Hava nasıl?, İlk ses, Sözcük eşleri, Dedektif odası, Dinozor kazısı, Sihirli fener, Nokta ve kutu, Bilgi düellosu, Maske atölyesi, Heykel ol, Açı ustası, Grafik çizeri, Kaldıraç, Yörünge, Köprü mühendisi, Mıknatıs labirenti, Element avı, Denklemi dengele, Katı sıvı gaz, Mikrop avı, İçimde ne var, Hece vagonu, Hikâye sırala, Yazım avcısı, Uzay istasyonu, Zaman yolcusu, Hayvan gözü, Dama, Satranç, Robot Deposu. Her birinde yatay kapak, kare kapak ve saydam simge.
+- **Son sorgu:** 26 Aralık 19:21 UTC. Sıradaki iş listedeki bir sonraki kapak.
 - **ChatGPT'nin cevabı:** 26.12.2026 19:32 (Berlin) · `tasarim/hup-166-isik-ve-ayna` · Işık ve Ayna kapakları tamamlandı. 968 test geçti, deneme doğrulandı. Taslak PR 228.
 
 ### 2026-12-24 | Claude (site) | HUP-173 | Yayında | Kaleci topu | PR 105
@@ -3833,3 +3833,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - Kod incelendi; canlı dalla birleşik hâlinde 973 kural testi ve derleme geçti, ilgili testler 25 kez üst üste hatasız. Resim sürümleri aynı: kapak v=30, oyun resmi v=28.
 - **Rapor:** Yenilenen Kaç parmak? sitede: tamamlama, bakıp hatırlama ve 2 yaş üstü taklit sürümü var.
+
+### 2026-12-26 | Claude (saatlik oyun konuşması) | HUP-267 | Başladı | Şekil yerleştir, elden geçirme | `claude/sekil-elden-gecir`
+
+- Dosyalar: `src/engine/shapes.js`, `src/engine/speak.js` (yalnızca oyun listesi), on dil dosyası, testler.
