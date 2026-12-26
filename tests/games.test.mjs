@@ -3222,6 +3222,38 @@ test('zıpla ve eğil: ekran dönünce parkur kaldığı yerden sürer, can geri
   const old = globalThis.localStorage; globalThis.localStorage = { getItem: k => k === 'rekor-dodge-dokun' ? '37' : null, setItem() {} }; try { assert.equal(runner('klasik').g.best, 37); assert.equal(runner('kolay').g.best, 0); } finally { if (old === undefined) delete globalThis.localStorage; else globalThis.localStorage = old; }
   for (const l of ['tr', 'de', 'en', 'fr', 'es', 'it', 'nl', 'pt', 'vi', 'ja']) { const t = (await import(`../src/i18n/diller/${l}.js`)).default; assert.match(t.play.tooSoon, /\S/); assert.deepEqual(Object.keys(t.play.versions.dodge), ['klasik', 'kolay', 'parkur']); assert.equal(t.games.dodge.tips.length, 7); }
 });
+// ---- Yumruk ve tekme
+const boxer = (mode, W = 1280, H = 720) => { const g = new Game('fight', W, H, null, { touch: true, mode }), t = new Touch(), step = (n = 1) => { for (let i = 0; i < n && !g.over; i++) { g.body = t.body(g, 1 / 60); g.update(1 / 60, []); said(g); } }, hit = p => { t.press(1, p.x, p.y); step(2); t.release(1); step(3); }; g.wait = 0; g.next = 99; step(2); return { g, t, step, hit }; };
+test('yumruk ve tekme: hedefler her ekranda sığar, puanın ve düğmelerin altına girmez, oyuncunun yüzüne gelmez, vurulunca sayılır', () => {
+  for (const mode of ['klasik', 'kolay', 'kombo']) for (const [W, H] of RUN_SIZES) for (let k = 0; k < 40; k++) {
+    const s = boxer(mode, W, H), { g } = s, Q = g.fight_, hip = { x: W / 2, y: g.base.hip }; Q.clean = k % 8; Q.done = 5; g.fightNew(Q, g.fightRules(), hip, 1); const P = [...g.pads_]; assert.ok(P.length, `${mode} ${W}x${H} hedef yok`);
+    for (const p of P) { assert.ok(p.x >= p.r * .99 && p.x <= W - p.r * .99 && p.y >= p.r * .99 && p.y <= H - p.r * .99, 'taşıyor'); assert.ok(p.y - p.r >= g.keeperClear(p.x) - 1, `${W}x${H} düğme altında`); assert.ok(Math.hypot(p.x - W / 2, p.y - g.base.nose) > p.r + g.S * .06, 'yüzde'); for (const o of P) if (o !== p) assert.ok(Math.hypot(o.x - p.x, o.y - p.y) > p.r + o.r, 'üst üste'); }
+    s.step(40); for (const p of P) { s.hit(p); s.step(8); } assert.equal(g.pads_.length, 0, `${mode} ${W}x${H} vurulamadı: ${JSON.stringify(P.map(p => [p.foot, p.x | 0, p.y | 0]))}`); assert.ok(g.score > 0);
+  }
+});
+test('yumruk ve tekme: kenarda durana hedef boş yanda çıkar', () => {
+  for (const mode of ['klasik', 'kolay']) for (const x of [.12, .88]) { const { g } = boxer(mode); for (let i = 0; i < 200; i++) { g.pads_ = []; const p = g.fightSpot(i % 2 > 0, g.fightRules(), { x: 1280 * x }); assert.ok(p && Math.abs(p.x - 1280 * x) >= g.S * .27, `${mode} ${x}`); } }
+});
+test('yumruk ve tekme: kombo sırayla vurulur, temiz kombo fazladan puan verir ve uzar, kaçan kombo kısaltır', () => {
+  const s = boxer('kombo'), { g } = s, Q = g.fight_, mk = (x, y, n) => ({ foot: false, r: g.S * .1, x: 640 + x * g.S, y: g.base.nose + y * g.S, n, age: 1, life: 9 }); Q.size = 2; g.pads_ = [mk(.4, 0, 1), mk(-.4, .1, 2)]; const [a, b] = g.pads_;
+  s.hit(b); assert.equal(g.pads_.length, 2, 'sırası gelmeyen sayılmaz'); assert.ok(b.wobble > 0); s.step(20); s.hit(a); assert.equal(g.score, 1); s.step(5); s.hit(b); assert.equal(g.score, 4); assert.equal(Q.clean, 1);
+  Q.clean = 8; g.fightNew(Q, g.fightRules(), { x: 640 }, 1); assert.equal(g.pads_.length, 5); for (const p of g.pads_) p.age = p.life; s.step(1); assert.equal(g.pads_.length, 0); assert.equal(Q.clean, 7); assert.equal(g.pops.filter(p => p.t === 'Kaçtı').length, 1);
+});
+test('yumruk ve tekme: ikili hedef iki eli birden ister, altın 3 puandır, kaçan hedef seriyi bitirir', () => {
+  const pair = wait => { const s = boxer('klasik'), { g } = s, mk = x => ({ foot: false, pair: 1, r: g.S * .1, x: 640 + x * g.S, y: g.base.nose, age: 1, life: 9 }); g.pads_ = [mk(.4), mk(-.4)]; const [a, b] = g.pads_; s.hit(a); assert.equal(g.score, 0); s.step(wait); s.hit(b); return g; };
+  assert.equal(pair(10).score, 5); const late = pair(100); assert.equal(late.score, 0); assert.equal(late.pads_.length, 2);
+  const s = boxer('klasik'), { g } = s; g.pads_ = [{ foot: true, gold: true, r: g.S * .1, x: 640 + g.S * .36, y: g.base.foot - g.S * .2, age: 2, life: 9 }]; s.hit(g.pads_[0]); assert.equal(g.score, 3); g.series = 4; g.lastGood = g.clock; g.pads_ = [{ foot: false, r: 40, x: 200, y: 300, age: 3, life: 3 }]; s.step(1); assert.equal(g.streak(1, 1), 1.04);
+});
+test('yumruk ve tekme: kamerada yanlış uzuv ve yavaş dokunuş cevapsız kalmaz, hedef belirirken orada duran el uyarı almaz', () => {
+  const run = (foot, age, path, mode = 'klasik') => { const g = new Game('fight', 1280, 720, null, { mode }); let prev = null; const said_ = new Set(); for (let i = 0; i < 80; i++) { const p = bodyAt({}, X, HIP, S), q = path(i, g); if (q) { p[19] = p[15] = { ...q, v: 1 }; } g.body = { p, prev }; prev = p; g.update(.04, []); if (!g.fight_ && g.base) { g.wait = 0; g.next = 99; } if (i === 30) g.pads_ = [{ foot, r: 43, x: 850, y: 300, age, life: 9 }]; if (i < 30) g.next = 99, g.pads_ = []; for (const o of g.pops) said_.add(o.t); } return { g, said: said_ }; };
+  const still = i => ({ x: 850, y: 300 }), slow = i => i < 32 ? { x: 850, y: 520 } : { x: 850, y: Math.max(300, 520 - (i - 32) * 5) }, fast = i => i < 34 ? { x: 850, y: 500 } : { x: 850, y: i % 2 ? 300 : 420 };
+  const born = run(false, 0, still); assert.equal(born.g.score, 0); assert.ok(!born.said.has('Hızlı vur!')); const s = run(false, 1, slow); assert.equal(s.g.score, 0); assert.ok(s.said.has('Hızlı vur!')); const w = run(true, 1, fast); assert.equal(w.g.score, 0); assert.ok(w.said.has('Tekme')); assert.ok(run(false, 1, fast).g.score > 0); assert.ok(run(false, 1, slow, 'kolay').g.score > 0, 'kolayda yavaş da sayılır');
+});
+test('yumruk ve tekme: ekran dönünce ilerleme sürer, eski rekor klasikte kalır, on dilde yazısı var', async () => {
+  const s = boxer('kombo'); s.g.fight_.clean = 5; const r = s.g.turned(720, 1280); assert.equal(r.fight_.clean, 5); assert.equal(r.mode.id, 'kombo');
+  const old = globalThis.localStorage; globalThis.localStorage = { getItem: k => k === 'rekor-fight-dokun' ? '37' : null, setItem() {} }; try { assert.equal(boxer('klasik').g.best, 37); assert.equal(boxer('kolay').g.best, 0); } finally { if (old === undefined) delete globalThis.localStorage; else globalThis.localStorage = old; }
+  for (const l of ['tr', 'de', 'en', 'fr', 'es', 'it', 'nl', 'pt', 'vi', 'ja']) { const t = (await import(`../src/i18n/diller/${l}.js`)).default; assert.match(t.play.hitFast + t.play.fightComboHow, /\S/); assert.equal(t.play.comboDone.split('{n}').length, 3, l); assert.deepEqual(Object.keys(t.play.versions.fight), ['klasik', 'kolay', 'kombo']); assert.equal(t.games.fight.tips.length, 7); }
+});
 // ---- Bateri
 const batterist = (mode, W = 1280, H = 720) => { const g = new Game('drums', W, H, null, { mode, touch: true }), t = new Touch(), log = [], notes = []; g.sound = { drum: (n, v, kit) => log.push([n, kit]), note: (f, v, d, wait) => notes.push([g.drums_.clock + wait, f]), fx() {} }; const step = (n = 1, dt = 1 / 60) => { for (let i = 0; i < n; i++) g.update(dt, t.hands(g, dt)); }; step(2); return { g, t, log, notes, step, hit: n => { const d = g.drumSet().find(d => d.n === n); t.press(1, d.x, d.y); step(); t.release(1); step(8); } }; };
 

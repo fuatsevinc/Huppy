@@ -11,7 +11,7 @@ GAMES.unshift(
   { id: 'kick', icon: 'futbol', lives: 3, body: true, start: 'whistle', modes: [{ id: 'klasik', stars: [8, 25, 50] }, { id: 'kolay', def: { lives: 0, time: 60 }, stars: [8, 25, 50] }, { id: 'numara', how: 'juggleHow', stars: [10, 30, 60] }] },   // kuralları juggle.js içinde
   { id: 'keeper', icon: 'eldiven', art: ['robot-merhaba', 'robot-tamam', 'robot-sevinc'], lives: 3, body: true, start: 'whistle', modes: [{ id: 'klasik', stars: [8, 20, 40] }, { id: 'kolay', def: { lives: 0, time: 60, calm: true }, stars: [4, 8, 12] }, { id: 'penalti', def: { lives: 0, calm: true }, stars: [4, 7, 10] }] },   // kuralları keeper.js içinde
   { id: 'dodge', icon: 'engel', art: ['robot-sevinc'], lives: 3, body: true, modes: [{ id: 'klasik', stars: [10, 30, 60] }, { id: 'kolay', def: { lives: 0, time: 60, calm: true }, stars: [8, 18, 28] }, { id: 'parkur', def: { lives: 0, calm: true }, stars: [20, 40, 55] }] },   // kuralları dodge.js içinde
-  { id: 'fight', icon: 'boks', time: 60, body: true },
+  { id: 'fight', icon: 'boks', time: 60, body: true, modes: [{ id: 'klasik', stars: [15, 40, 70] }, { id: 'kolay', def: { calm: true }, stars: [20, 50, 90] }, { id: 'kombo', how: 'fightComboHow', def: { calm: true }, stars: [15, 40, 75] }] },   // kuralları boxing.js içinde
   { id: 'pose', icon: 'poz', art: [KUKLA.buyuk], lives: 3, body: true });
 
 // ---- duruştan nokta üretme: hedef figür, kapak resimleri ve testler. Açılar derece: 0 aşağı, 90 yana, 180 yukarı.
@@ -67,21 +67,6 @@ Object.assign(Game.prototype, {
   joint(i) { const p = this.body.p[i], q = this.body.prev?.[i] || p; return { x: p.x, y: p.y, px: q.x, py: q.y }; },
 
   ground(x) { if (!this.base) return; const { W, S } = this; x.strokeStyle = '#ffffffb0'; x.lineWidth = S * .012; x.setLineDash([S * .05, S * .05]); x.beginPath(); x.moveTo(0, this.floor); x.lineTo(W, this.floor); x.stroke(); x.setLineDash([]); },
-
-  // ---- yumruk ve tekme
-  fight(dt) {
-    const { S, W, H, base, body: { p } } = this, hip = mid(p[23], p[24]), hard = 1 + this.t / 60; this.next -= dt; this.pads_ ||= [];
-    if (this.next <= 0 && this.pads_.length < 3) {
-      const foot = Math.random() < .38, side = Math.random() < .5 ? -1 : 1, r = S * .1, t = { foot, r, x: clamp(hip.x + side * S * (foot ? rnd(.3, .42) : rnd(.28, .46)), r, W - r), y: clamp(foot ? base.foot - S * rnd(.14, .32) : base.nose + S * rnd(-.12, .28), r, H - r), age: 0, life: 2.6 / hard };
-      if (!this.pads_.some(o => Math.hypot(o.x - t.x, o.y - t.y) < r * 2.4)) { this.pads_.push(t); this.next = rnd(.5, .9) / hard; }
-    }
-    for (const t of this.pads_) {
-      t.age += dt; if (t.age > t.life) { t.dead = true; continue; }
-      for (const i of t.foot ? [31, 32, 27, 28] : [19, 20, 15, 16]) { const j = this.joint(i), v = Math.hypot(j.x - j.px, j.y - j.py) / dt; if (v < S * .45 || seg(t, { x: j.px, y: j.py }, j) > t.r * 1.15) continue; t.dead = true; const n = t.age < t.life * .4 ? 2 : 1; this.gain(n, t.x, t.y); this.burst(t.x, t.y, t.foot ? '#1e7bff' : '#ff3d5a', 24, 1.1); this.streak(t.x, t.y - t.r); this.say('punch', t.foot ? .8 : 1.1); break; }
-    }
-    this.pads_ = this.pads_.filter(t => !t.dead);
-  },
-  fightDraw(x) { for (const t of this.pads_ || []) { const k = Math.min(1, t.age * 7), r = t.r * k, left = 1 - t.age / t.life; const s = r * 2.5; x.drawImage(sprite(t.foot ? 'hedef1' : 'hedef0'), t.x - s / 2, t.y - s / 2, s, s); x.strokeStyle = '#ffcb2e'; x.lineWidth = this.S * .018; x.beginPath(); x.arc(t.x, t.y, r * 1.2, -Math.PI / 2, -Math.PI / 2 + TAU * left); x.stroke(); this.label(x, t.foot ? T.kick : T.punch, t.x, t.y + r * 1.65, this.S * .042); } },
 
   // ---- poz ver
   pose(dt) {
