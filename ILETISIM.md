@@ -3354,6 +3354,16 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Resim sürümleri: kapak v=22, oyun resmi v=20.
 - **Rapor:** Su altı hazinesi'nin yeni kapakları sitede.
 
-### 2026-12-26 | Claude (saatlik oyun konuşması) | HUP-247 | Başladı | Top sektir (elle), elden geçirme | `claude/top-sektir-elden-gecir`
+### 2026-12-26 | Claude (saatlik oyun konuşması) | HUP-247 | Başladı | Top sektir (elle), elden geçirme | `claude/elle-top-sektir`
 
 - **Dosyalar:** `src/engine/bouncing.js` (yeni), `games.js`, `touch.js`, dil dosyaları, `tests/games.test.mjs`. Resim ve kapak değişmez. Ayakla top sektir ayrı oyundur, ona dokunulmuyor.
+
+### 2026-12-26 | Claude (saatlik oyun konuşması) | HUP-247 | Bitti, yayın için GitHub testi bekleniyor | Top sektir (elle), elden geçirme | PR 191
+
+- **Dal:** `claude/elle-top-sektir`.
+- **Karşılaştırma:** Balonu havada tutma oyuncağı küçüklerin hemen öğrenmesiyle övülüyor, kurulum ve pil istemesi eksisi (ttpm.com). Balon sektirmenin el göz uyumunu geliştirdiği, dokunuşları yüksek sesle saymanın ve iki üç balonla oynamanın iyi çeşitler olduğu yazılıyor (activeforlife.com). Sayan balon ve üç top sürümleri buradan; pota bizim eklememiz. Kurulum ve pil gerekmez.
+- **Düzelen:** Kaybolup dönen elin topa vurması, yüksek puanda topun yükselmemesi, duran parmağın sonsuz puan toplaması.
+- **Yeni:** Pota, Üç top ve Sakin (balonlar) sürümleri.
+- **Deneme:** https://claude-elle-top-sektir.huppio.pages.dev/tr/oyun/top-sektir/
+- **Denenmeyen:** Gerçek telefon, topa vuran gerçek el, çocuk; çeviriler anadili konuşana okutulmadı.
+- **Rapor:** Top sektir'e potalı, üç toplu ve küçükler için balonlu üç yeni sürüm geldi.
