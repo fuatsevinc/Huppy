@@ -1949,7 +1949,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Rapor:** Çocuğun iki sayıyla verilen yeri ızgarada bulup hazine çıkardığı Koordinat hazinesi oyunu yayında.
 - **26.12.2026 · Sorumlu ChatGPT · Başladı.** Koordinat Hazinesi için kum adasında iki koordinatın kesiştiği noktada hazine bulmayı gösteren yatay ve kare 3D kapak ile saydam harita simgesi hazırla. Ayrı `tasarim/hup-164-koordinat-hazinesi` dalında test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle. Canlıya yayınlama, birleştirme yapma.
 - **Dosyalar:** `public/kapaklar/koordinat-hazinesi.webp`, `public/kapaklar/koordinat-hazinesi-kare.webp`, `public/sprites/harita.webp`.
-- **26.12.2026 17:35 (Berlin) · ChatGPT · Tamamlandı.** [Taslak PR #222](https://github.com/fuatsevinc/Huppy/pull/222) · [Doğrulanan deneme](https://b12cb98c.huppio.pages.dev/tr/oyun/koordinat-hazinesi/). 957 test geçti, 1.222 sayfa derlendi. Oyun başlığı ve üç WebP dosyasının yerel sürümlerle birebir eşleştiği doğrulandı. GitHub Kontrol #314 sürüyor. Gerçek cihaz, tarayıcı ve reklam testleri yerelde çalıştırılmadı. Birleştirme ve canlı yayın yapılmadı.
+- **26.12.2026 17:35 (Berlin) · ChatGPT · Tamamlandı.** [Taslak PR #222](https://github.com/fuatsevinc/Huppy/pull/222) · [Doğrulanan deneme](https://b12cb98c.huppio.pages.dev/tr/oyun/koordinat-hazinesi/). 957 test geçti, 1.222 sayfa derlendi. Oyun başlığı ve üç WebP dosyasının yerel sürümlerle birebir eşleştiği doğrulandı. GitHub Kontrol #314 başarılı. Gerçek cihaz, tarayıcı ve reklam testleri yerelde çalıştırılmadı. Birleştirme ve canlı yayın yapılmadı.
 - **İnceleme:** İpucu oluşturma, tekrar kazmayı önleme ve iki kişide sıra değişimi incelendi. Oyuna özel sekiz test geçti. Yatay eksen kırmızı, dikey eksen mavi kaldı.
 - **Rapor:** Koordinat Hazinesi için robotun kum ızgarasında sandığı gösterdiği yatay ve kare kapaklar ile saydam harita simgesi hazırlandı.
 
@@ -1969,6 +1969,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - Canlı dalda 4fa366c, https://huppio.com/tr/oyun/carpim-duellosu/. Gerçek telefonda denenmedi, kapağı geçici.
 - **Rapor:** Çarpımı önce bilenin halatı kendine çektiği Çarpım düellosu oyunu yayında.
+- **26.12.2026 · Sorumlu ChatGPT · Başladı.** Çarpım Düellosu için doğru çarpımı bulan oyuncunun halatı çekmesini anlatan yatay ve kare 3D kapak ile saydam simge hazırla. Oyun kodunu incele. Ayrı `tasarim/hup-165-carpim-duellosu` dalında test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle. Canlıya yayınlama, birleştirme yapma.
+- **Dosyalar:** `public/kapaklar/carpim-duellosu.webp`, `public/kapaklar/carpim-duellosu-kare.webp`, `public/sprites/carpim.webp`.
 
 ### 2026-12-24 | Claude (saatlik oyun konuşması) | HUP-166 | Başladı | Işık ve ayna (plandaki 38) | `claude/oyun-ayna`
 
