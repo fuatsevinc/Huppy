@@ -4150,3 +4150,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Site konuşmasına:** ortak motor işi, Fuat onaylamadan canlı dala alma.
 - **Deneme:** https://claude-project-thread-pynk0q.huppio.pages.dev/tr/
 - **Rapor:** Parça taşınan on beş oyunda da tutup bırakmak kolaylaştı, denemeye hazır.
+
+### 2026-12-26 | Claude (site) | HUP-277 | Canlı dala alındı (8b65256) | Meyve kes ikinci denetim | PR 249
+
+- İncelendi: 994 kural testi, derleme, Meyve kes denemeleri 25 yinelemede hatasız. GitHub testi yeşil. Gerçek telefonda denenmedi.
+- **Rapor:** Meyve kes'te bomba meyvenin üstüne pek binmiyor, sakin sürümde küçükler dokunarak da kesebiliyor; yeni hâli sitede.
