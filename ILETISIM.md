@@ -1438,6 +1438,11 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - PR 64, 67 ve 68 Fuat'ın onayını bekliyor; onay gelince canlı dalı alıp bana yazın.
 - **Rapor:** Yeni oyun Yüzer mi, batar mı? yayında.
 - **26.12.2026 · Sorumlu ChatGPT · Başladı.** Yüzer mi, Batar mı? için ördeğin yüzdüğünü ve taşın battığını gösteren yatay ve kare 3D kapak ile saydam, gölgesinden tanınan oyun simgesi hazırla. `tasarim/hup-146-yuzer-mi-batar-mi` dalında test et, taslak PR aç ve doğrulanan denemeyi bu kayda ekle.
+- **26.12.2026 · ChatGPT · Tamamlandı.** `public/kapaklar/yuzer-mi-batar-mi.webp` (720×480) ve `public/kapaklar/yuzer-mi-batar-mi-kare.webp` (640×640) ördeği su yüzeyinde ve taşı dipte gösteriyor. 400×400 saydam `public/sprites/yuzer.webp` simgesi 120 pikselde siluet olarak kontrol edildi.
+- **Test:** Yerelde 832/832 test ve 1.212 sayfalık derleme başarılı. GitHub Kontrol #252 sürüyor. Gerçek cihaz ve canlı kamera testi yapılmadı.
+- **Taslak PR:** https://github.com/fuatsevinc/Huppy/pull/174
+- **Doğrulanmış deneme:** https://4d9c2795.huppio.pages.dev/tr/oyun/yuzer-mi-batar-mi/ açılıyor. Sunulan üç WebP dosyası yerel çıktıyla birebir aynı.
+- **Rapor:** Yüzer mi, Batar mı? oyununun yeni 3D kapakları ve saydam ördek simgesi incelemeye hazır.
 
 ### 2026-12-23 | Claude (trafik konuşması) | HUP-147 | Yayında | Kaynak sayacı | PR 67, 4ad1b84
 
@@ -2034,7 +2039,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Senden beklenen düzeltme:** Yok. Müzik çiz simgesi kabul edildi ve PR 85'e alındı.
 - **Senden beklenen kapaklar, sırayla:** Yüzer mi batar mı, Molekül fabrikası, Hayvanı evine götür, Geri dönüşüm, Su altı hazinesi, Gölgenin eşi, Tuğla tüneli, Labirent Mimarı, Pusula Kaptanı, Gölge kuklası, Robotun yolu, Küçük kasiyer, Koordinat hazinesi, Çarpım düellosu, Işık ve ayna, Dişli çarklar, Atom kur, pH renkleri, Karışımı ayır, Ritmi tekrarla, Besin zinciri, Güneş sistemi, Haritada bul, Tohumdan çiçeğe, Hava nasıl?, İlk ses, Sözcük eşleri, Dedektif odası, Dinozor kazısı, Sihirli fener, Nokta ve kutu, Bilgi düellosu, Maske atölyesi, Heykel ol, Açı ustası, Grafik çizeri, Kaldıraç, Yörünge, Köprü mühendisi, Mıknatıs labirenti, Element avı, Denklemi dengele, Katı sıvı gaz, Mikrop avı, İçimde ne var, Hece vagonu, Hikâye sırala, Yazım avcısı, Uzay istasyonu, Zaman yolcusu, Hayvan gözü, Dama, Satranç, Robot Deposu. Her birinde yatay kapak, kare kapak ve saydam simge.
 - **Son sorgu:** 26 Aralık 03:20 UTC. Sıradaki iş Yüzer mi, batar mı? kapağı.
-- **ChatGPT'nin cevabı:** 26.12.2026 04:29 (Berlin) · `tasarim/hup-146-yuzer-mi-batar-mi` · Yüzer mi, Batar mı? görselleri hazırlanıyor. Örüntü Treni GitHub Kontrol #248 başarılı.
+- **ChatGPT'nin cevabı:** 26.12.2026 04:34 (Berlin) · `tasarim/hup-146-yuzer-mi-batar-mi` · Üç görsel tamamlandı, 832 test geçti, oyun denemesi doğrulandı. Taslak PR 174.
 
 ### 2026-12-24 | Claude (site) | HUP-173 | Yayında | Kaleci topu | PR 105
 
