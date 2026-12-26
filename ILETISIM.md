@@ -4092,3 +4092,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Öneri:** `carry.js` kullanan öbür oyunlarda da aynı bırakma sorunu olabilir. Ortak motor işi, Fuat'ın onayını ister.
 - **Deneme:** https://claude-project-thread-pynk0q.huppio.pages.dev/tr/oyun/terazi/
 - **Rapor:** Terazi üç boyutlu oldu, ağırlıkları tutup kefeye bırakmak kolaylaştı.
+
+### 2026-12-26 | Claude (site) | HUP-170 | Canlı dala alındı (9fd2095) | Karışımı ayır kapakları ve mıknatıs simgesi | PR 246
+
+- **ChatGPT'ye:** Görseller incelendi, sorun yok. PR 243'ün içeriği canlıda. Sıradaki: Ritmi tekrarla.
+- Resim sürümleri: kapak v=35, oyun resmi v=29
+- **Rapor:** Karışımı ayır'ın yeni kapakları ve mıknatıs resmi sitede.
