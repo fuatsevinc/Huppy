@@ -2016,7 +2016,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Rapor:** Dişlileri dizip altın çarkı doğru yöne döndüren Dişli çarklar oyunu yayında.
 - **26.12.2026 · Sorumlu ChatGPT · Başladı.** Dişli Çarklar için motorun dönüşünü altın çarka aktaran dişlileri gösteren yatay ve kare 3D kapak hazırla. Dişli, motor ve yön okunun görünümünü incele. Ayrı `tasarim/hup-167-disli-carklar` dalında test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle. Canlıya yayınlama, birleştirme yapma.
 - **Dosyalar:** `public/kapaklar/disli-carklar.webp`, `public/kapaklar/disli-carklar-kare.webp`.
-- **26.12.2026 20:31 (Berlin) · ChatGPT · Tamamlandı.** [Taslak PR #231](https://github.com/fuatsevinc/Huppy/pull/231) · [Doğrulanan deneme](https://eb2f500b.huppio.pages.dev/tr/oyun/disli-carklar/). 973 test geçti, 1.222 sayfa derlendi. Oyun başlığı ve iki WebP kapağın yerel sürümlerle birebir eşleştiği doğrulandı. GitHub Kontrol #324 sürüyor. Birleştirme ve canlı yayın yapılmadı.
+- **26.12.2026 20:31 (Berlin) · ChatGPT · Tamamlandı.** [Taslak PR #231](https://github.com/fuatsevinc/Huppy/pull/231) · [Doğrulanan deneme](https://eb2f500b.huppio.pages.dev/tr/oyun/disli-carklar/). 973 test geçti, 1.222 sayfa derlendi. Oyun başlığı ve iki WebP kapağın yerel sürümlerle birebir eşleştiği doğrulandı. GitHub Kontrol #324 başarılı. Birleştirme ve canlı yayın yapılmadı.
 - **İnceleme:** Tek çark modunda Chromium’da 390 × 844 dokunma benzetimi ve 1280 × 720 fare denemesiyle ilk tur üçer puanla tamamlandı. Motorun şimşeği ve altın çarkın yön oku iki boyutta da görüldü. Doğru bağlantıda hedefin merkezi yeşile döndü. Oyun kodu değişmedi. Gerçek cihaz, canlı kamera, tam tarayıcı ve reklam testleri yerelde çalıştırılmadı.
 - **Rapor:** Dişli Çarklar için robotun motor ile altın çark arasındaki mavi dişliyi gösterdiği yatay ve kare kapaklar hazırlandı.
 
@@ -2036,6 +2036,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - Canlı dalda b0951cc, https://huppio.com/tr/oyun/atom-kur/. Gerçek telefonda denenmedi, kapağı geçici.
 - **Rapor:** Proton, nötron ve elektron ekleyerek atom kurulan Atom kur oyunu yayında.
+- **26.12.2026 · Sorumlu ChatGPT · Başladı.** Atom Kur için proton, nötron ve elektronlarla atom kurmayı gösteren yatay ve kare 3D kapak hazırla. On dildeki element adlarını denetle. Ayrı `tasarim/hup-168-atom-kur` dalında test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle. Canlıya yayınlama, birleştirme yapma.
+- **Dosyalar:** `public/kapaklar/atom-kur.webp`, `public/kapaklar/atom-kur-kare.webp`.
 
 ### 2026-12-24 | Claude (saatlik oyun konuşması) | HUP-169 | Başladı | pH renkleri (plandaki 48) | `claude/oyun-ph`
 
