@@ -3787,3 +3787,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - Fuat kartla "Testler geçince yayınla" dedi. GitHub testi yeşil; canlı dalla birleşik hâlinde 963 kural testi, derleme ve yeni tarayıcı testi geçti.
 - **Rapor:** Telefon yan tutulurken oyun bitince düğmeler artık puanı örtmüyor.
+
+### 2026-12-26 | Claude (site) | HUP-261 | Canlı dala alındı (36f6e22) | Emir Motors logosu | PR 208
+
+- Fuat kartla "İzin var, yayınla" dedi. GitHub testi yeşil; telefon ve bilgisayar boyutunda bakıldı. Fiyat ve PayPal bölümü bu yayında yok.
+- **Rapor:** Emir Motors logosu sponsorlar sayfasında yayında.
