@@ -32,7 +32,9 @@ async function open(path, size = { width: 1280, height: 720 }) {
   watch(p, path); p.on('request', r => { if (/^http/.test(r.url()) && !r.url().startsWith(URL_)) p.outside.push(r.url()); });
   await p.goto(URL_ + path); return p;
 }
-const start = async p => { await p.click('#go'); await p.waitForSelector('#cam:not([hidden])', { timeout: 60000 }); };
+// Oyun ekranı takip hazır olmadan açılır; denemeler takibin de hazır olmasını bekler.
+const ready = p => p.waitForFunction(() => window.__app && !document.getElementById('cam').hidden && !window.__app.waiting, null, { timeout: 60000 });
+const start = async p => { await p.click('#go'); await ready(p); };
 const hands = (p, pose = 'open', sway = .25, side = 0) => p.evaluate(([l, sway, side]) => { window.__app.hands.detectForVideo = () => { const t = performance.now() / 400, dx = side + Math.sin(t) * sway; return { landmarks: [l.map(q => ({ x: q.x + dx, y: q.y }))] }; }; }, [handAt(pose, .5, .85, .35).map(q => ({ x: q.x, y: q.y })), sway, side]);
 const person = p => p.evaluate(([a, b]) => { window.__app.poser.detectForVideo = () => ({ landmarks: [(performance.now() / 500 | 0) % 2 ? a : b] }); }, [{ ar: 20, al: 14 }, { ar: 110, fr: 130, tr: 26, sr: 6 }].map(q => bodyAt(q, .5 * 1280, .45 * 720, 420).map(o => ({ x: o.x / 1280, y: o.y / 720, visibility: 1 }))));
 // Oyun dokunuşu bir sonraki karede işler. Yavaş makinede kare seyrek çizilir, bu yüzden süreyle birlikte kare de beklenir.
@@ -180,7 +182,7 @@ const jobs = {
   async 'televizyon sayfasında bütün oyunlar var, resme basınca o oyun başlar'() {
     const p = await open('/tr/tv/', { width: 1440, height: 780 }); assert.equal(await p.locator('.wall li').count(), CATALOG.length);
     await p.click('[data-oyun=slice]'); await p.waitForSelector('#cam:not([hidden])', { timeout: 60000 }); assert.equal(await p.evaluate(() => window.__app.game.id), 'slice'); assert.ok(await p.isHidden('#menu')); if (await p.isVisible('#pick')) await p.click('#modes [data-v=klasik]');
-    await p.keyboard.press('Escape'); await p.waitForSelector('#menu:not([hidden])'); await p.keyboard.press('Escape'); await p.click('#go'); await p.waitForSelector('#menu:not([hidden])', { timeout: 60000 });
+    await p.keyboard.press('Escape'); await p.waitForSelector('#menu:not([hidden])'); await p.keyboard.press('Escape'); await p.click('#go'); await p.waitForSelector('#menu:not([hidden])', { timeout: 60000 }); await ready(p);
   },
   async 'telefonda dik ve yatay ekranda bütün oyunlara ve sürümlere ulaşılır'() {
     const p = await open('/tr/oyun/balon-patlat/', { width: 844, height: 390 }), bad = []; await start(p); await p.evaluate(() => { window.__app.hands.detectForVideo = () => ({ landmarks: [] }); });
@@ -309,10 +311,22 @@ const jobs = {
     await p.fill('#gnum', String(a * b)); await p.click('#gate button:not([type])'); await p.waitForFunction(() => window.shares.length === 1); await p.click('#save'); await p.waitForFunction(() => window.shares.length === 2); const sent = await p.evaluate(() => window.shares); assert.ok(sent.every(([n, active]) => n > 1000 && active)); await shot(p, 'iphone-paylas');
     await p.click('#again'); assert.ok(await p.isHidden('#done'));
   },
+  async 'oyun ekranı takip inerken açılır, beklerken kamerasız oynanır, dosyalar bir kez iner'() {
+    const p = await open('/tr/oyun/balon-patlat/', { width: 390, height: 844 }); let release; const gate = new Promise(done => { release = done; }); await p.route('**/hand_landmarker*', async r => { await gate; await r.continue(); });
+    const seen = []; p.on('request', r => seen.push(r.url().split('/').pop().split('?')[0]));
+    await p.click('#go'); await p.waitForSelector('#modes button'); assert.ok(await p.evaluate(() => window.__app.waiting && !window.__app.hands)); await p.waitForTimeout(900); await shot(p, 'bekle-secim');
+    assert.equal(await p.textContent('#wmsg'), texts('tr').play.trackFirst); await p.click('#modes [data-v=sakin]'); const clock = await p.evaluate(() => window.__app.game.clock); await p.waitForTimeout(500); assert.equal(await p.evaluate(() => window.__app.game.clock), clock, 'takip yokken oyun sürüyor'); await shot(p, 'bekle-oyun');
+    await p.click('#nocam'); await p.waitForFunction(() => window.__app.touch && window.__app.game.t > .3, null, { timeout: 30000 }); assert.ok(await p.isHidden('#wait') && await p.evaluate(() => window.__app.game.mode.id === 'sakin' && !document.getElementById('src').srcObject)); release();
+    await p.waitForFunction(() => window.__app.hands, null, { timeout: 60000 }); assert.ok(await p.evaluate(() => !!window.__app.touch && !window.__app.waiting)); await p.click('#exit'); await start(p); assert.ok(await p.evaluate(() => !window.__app.touch && !!window.__app.hands));
+    for (const f of ['vision_wasm_internal.wasm', 'hand_landmarker.task.sik']) assert.equal(seen.filter(n => n === f).length, 1, f); assert.ok(!seen.includes('hand_landmarker.task') && !seen.includes('sapan.webp'), 'başka oyunun resmi ya da büyük dosya indi'); assert.deepEqual(p.outside, []); await p.context().close();
+  },
+  async 'kamerasız oyunda takip inmez; sıkıştırılmış takip dosyası yoksa asıl dosya iner'() {
+    const p = await open('/tr/oyun/balon-patlat/'); await p.click('#go2'); await ready(p); assert.ok(!(await p.evaluate(() => performance.getEntriesByType('resource').some(r => r.name.includes('/mp/')))), 'takip gereksiz indi'); await p.click('#exit'); await p.route('**/*.sik', r => r.fulfill({ status: 404, body: '' })); const full = p.waitForRequest('**/hand_landmarker.task'); await start(p); await full; assert.ok(await p.evaluate(() => !!window.__app.hands)); await p.context().close();
+  },
   async 'oyunun dosyası inmezse söylenir, yeniden denenir'() {
     const p = await open('/tr/oyun/balon-patlat/'); await start(p); await p.evaluate(() => { window.__app.hands.detectForVideo = () => ({ landmarks: [] }); }); let cut = true;   // gerçek model yavaş makinede sayfayı kilitler
-    await p.route('**/pose_landmarker_lite.task', r => cut ? r.abort() : r.continue()); const pick = async () => { await p.click('#games'); await p.click('#g-kick'); await p.waitForSelector('#fault:not([hidden])', { timeout: 30000 }); };
-    await pick(); assert.equal(await p.textContent('#ftitle'), 'Oyun yüklenemedi'); await shot(p, 'dosya-yok'); const again = p.waitForRequest('**/pose_landmarker_lite.task'); await p.click('#fix'); await again; await p.waitForFunction(() => !document.getElementById('fault').hidden && !document.getElementById('fix').disabled, null, { timeout: 30000 });
+    await p.route('**/pose_landmarker_lite*', r => cut ? r.abort() : r.continue()); const pick = async () => { await p.click('#games'); await p.click('#g-kick'); await p.waitForSelector('#fault:not([hidden])', { timeout: 30000 }); };
+    await pick(); assert.equal(await p.textContent('#ftitle'), 'Oyun yüklenemedi'); await shot(p, 'dosya-yok'); const again = p.waitForRequest('**/pose_landmarker_lite*'); await p.click('#fix'); await again; await p.waitForFunction(() => !document.getElementById('fault').hidden && !document.getElementById('fix').disabled, null, { timeout: 30000 });
     await p.click('#fother'); await p.waitForSelector('#menu:not([hidden])'); await p.click('#games'); await p.waitForSelector('#fault:not([hidden])', { timeout: 30000 });   // menüyü seçim yapmadan kapatmak da boş ekranda bırakmaz
     cut = false; await p.click('#fix'); await p.waitForFunction(() => window.__app.poser, null, { timeout: 60000 }); assert.ok(await p.isHidden('#fault')); if (await p.isVisible('#pick')) await p.click('#modes [data-v=klasik]'); await p.waitForFunction(() => window.__app.game.ask, null, { timeout: 30000 }); await p.context().close();
   },
@@ -398,7 +412,7 @@ const jobs = {
   },
   async 'televizyon kumandayla kullanılır'() {
     // Kimse görünmez: havada bekleyen bir el, kumandadan önce başka oyun seçmesin.
-    const p = await open('/tr/tv/', { width: 1920, height: 1080 }); await p.keyboard.press('Enter'); await p.waitForSelector('#menu:not([hidden])', { timeout: 60000 }); await p.evaluate(() => { window.__app.poser.detectForVideo = () => ({ landmarks: [] }); }); await p.waitForTimeout(400); await shot(p, 'tv'); assert.ok(await p.isHidden('#g-rps'));
+    const p = await open('/tr/tv/', { width: 1920, height: 1080 }); await p.keyboard.press('Enter'); await p.waitForSelector('#menu:not([hidden])', { timeout: 60000 }); await ready(p); await p.evaluate(() => { window.__app.poser.detectForVideo = () => ({ landmarks: [] }); }); await p.waitForTimeout(400); await shot(p, 'tv'); assert.ok(await p.isHidden('#g-rps'));
     await p.keyboard.press('ArrowDown'); const id = await p.evaluate(() => document.activeElement.id); await p.keyboard.press('Enter'); await p.waitForFunction(i => window.__app.game?.id === i || i === 'free', id.slice(2));
     // Sürümü olan oyunda ilk Geri sürüm seçimini kapatır, oyun açık kalır; sonraki Geri menüyü açar.
     if (await p.isVisible('#pick')) { await p.keyboard.press('Escape'); await p.waitForSelector('#pick', { state: 'hidden' }); assert.ok(await p.isHidden('#menu')); }

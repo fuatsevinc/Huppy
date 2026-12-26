@@ -19,6 +19,8 @@ Bir oyun dört parçadan oluşur. Örnek: `kaleci`.
 
 **Kendi üç boyutlu sahnesi olan oyun** için tanıma `load: kök => import('./sahne.js').then(m => m.open(kök))` yaz. Sahne oyun ilk açılırken iner, çizimde `this.view.scene` ile kullanılır, açılamazsa boştur ve oyun düz çizimle sürmelidir. Başka oyuna geçilince `sleep()` çağrılır, büyük resimleri orada bırak. Örnek: `src/engine/germs3d.js`; elin resimleri `tools/el/` ile üretilir.
 
+**Hızlı açılış.** Oyun ekranı yalnızca o oyunun resimlerini bekler, takip dosyaları arkada iner. Oyunda kullandığın her resmi tanımdaki `art` listesine yaz; simge, `yıldız` ve `el` kendiliğinden gelir. Listede olmayan resim ilk kullanıldığında iner, o ana kadar yerinde renkli daire görünür.
+
 Öne çıkan altı oyun `src/data/catalog.js` içindeki `FEATURED` listesinden gelir; yeterince oynanma sayılınca yerlerini en çok oynananlar alır ([istatistik.md](istatistik.md)).
 
 Sayfa, menü, site haritası ve kural testi kendiliğinden oluşur. Eksik içerik `npm test` ve `npm run build` sırasında hata verir.
