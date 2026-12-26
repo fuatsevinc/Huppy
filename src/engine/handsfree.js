@@ -1,9 +1,10 @@
 // Elde tutulan çalgıların kamerasız hali: çalgı ortada durur, kenardaki büyük tuşlar notayı ya da akoru seçer.
 // this.pts: bu karede basılı noktalar (touch.js doldurur). Notaların kuralı music.js ile ortaktır.
 import { Game } from './games.js';
-import { COLORS, SHIFT, SCALES, GUITAR, STRINGS, CHORDS, chordName, noteName } from './music.js';
+import { COLORS, SHIFT, GUITAR, STRINGS, CHORDS, chordName, noteName } from './music.js';
 import { HORN, VALVES } from './wind.js';
 import './strum.js';
+import './bow.js';
 const TAU = Math.PI * 2, clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 const VALVE_DROP = [0, 2, 1, 3, 3, 5, 4, 6];
 // Çalgının modeldeki sol ve sağ ucu; at: elin tuttuğu nokta.
@@ -14,7 +15,7 @@ Object.assign(Game.prototype, {
   // Ekrandaki tuşlar. Yatayda üflemelilerin tuşları iki yanda, ötekilerinki altta durur.
   touchKeys() {
     const { W, H, U, id } = this, song = !!this.mode.song, real = this.mode.id === 'gercek', wide = W > H;
-    const names = id === 'sax' ? this.windNotes().map(m => noteName(m + SHIFT[this.kind.id])) : id === 'trumpet' ? real ? ['1', '2', '3', noteName(67), noteName(72)] : this.windNotes().map(noteName) : id === 'guitar' ? song ? [] : CHORDS.map(chordName) : SCALES[this.mode.id]?.map(noteName) || Array(5).fill('');
+    const names = id === 'sax' ? this.windNotes().map(m => noteName(m + SHIFT[this.kind.id])) : id === 'trumpet' ? real ? ['1', '2', '3', noteName(67), noteName(72)] : this.windNotes().map(noteName) : id === 'guitar' ? song ? [] : CHORDS.map(chordName) : this.bowNotes()?.map(noteName) || Array(5).fill('');
     const n = names.length, sides = wide && (id === 'sax' || id === 'trumpet'), half = Math.ceil(n / 2), rows = !wide && n > 5 ? 2 : 1, per = Math.ceil(n / rows);
     return names.map((t, i) => {
       const key = { t: song ? '' : t, c: COLORS[i % 6] };
@@ -79,8 +80,9 @@ Object.assign(Game.prototype, {
   violinTouch(dt) {
     const { W, H, U } = this, wide = W > H, k = Math.min(W * .84 / 41, H * .5 / 14), y = H * (wide ? .42 : .43); this.still(k * 8.5, { x: W / 2 - k * 9, y }, { x: W / 2 + k * 13, y });
     const was = this.padsOn, on = this.pressed(this.touchKeys()), i = on.lastIndexOf(true); let v = 0; this.bowD ??= 16; if (on.some((q, j) => q && !was?.[j])) this.turn = true;
+    if (this.mode.id === 'yanki' && this.wind_?.phase === 'tell') { this.sway = (this.sway || 0) + dt * 3.2; this.bowD += (19 + 12 * Math.sin(this.sway) - this.bowD) * Math.min(1, dt * 8); }   // robot çalarken de yay gidip gelir
     if (i >= 0) { this.note = i; v = .8; this.sway = (this.sway || 0) + dt * 3.2; this.bowD += (19 + 12 * Math.sin(this.sway) - this.bowD) * Math.min(1, dt * 8); }
-    for (const p of this.loose) { const o = p.bow; p.bow = { x: p.x, y: p.y }; if (!o || p.hit) { this.turn = true; continue; } const d = (p.x - o.x) * BOW.x + (p.y - o.y) * BOW.y, side = Math.sign(d); v = Math.max(v, Math.hypot(p.x - o.x, p.y - o.y) / Math.max(dt, .001) / U); this.bowD = clamp(this.bowD + d / k, 5, 36); if (side && Math.abs(d) > U * .004) { if (this.side && side !== this.side) this.turn = true; this.side = side; } }
+    for (const p of this.loose) { const o = p.bow; p.bow = { x: p.x, y: p.y }; if (!o || p.hit) { this.turn = true; this.side = 0; continue; } const d = (p.x - o.x) * BOW.x + (p.y - o.y) * BOW.y, side = Math.sign(d); v = Math.max(v, Math.hypot(p.x - o.x, p.y - o.y) / Math.max(dt, .001) / U); this.bowD = clamp(this.bowD + d / k, 5, 36); if (side && Math.abs(d) > U * .004) this.bowSide(side); }
     this.bowed(v, this.note || 0, dt);
   },
   bowHand(t, k) { return { x: t.x + BOW.x * k * (this.bowD ?? 16), y: t.y + BOW.y * k * (this.bowD ?? 16) }; },

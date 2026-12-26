@@ -10,6 +10,7 @@ import { Touch, TOUCH } from '../src/engine/touch.js';
 import '../src/engine/handsfree.js';
 import { HELP as SAX_HELP, LEARN as SAX_LEARN, LONGEST as SAX_LONGEST, HORN, HORN_LEARN, VALVES } from '../src/engine/wind.js';
 import { STRUM_SONGS, slots } from '../src/engine/strum.js';
+import { BOW_NOTES, BOW_SONGS } from '../src/engine/bow.js';
 import { EFFECTS, TUNES, paceOf, tuneOf } from '../src/engine/sfx.js';
 import { sameColor, loose, hits, robots, RAINBOW, BOMB, ROBOT, newBoard as aimBoard } from '../src/engine/aim.js';
 import { newQuestion } from '../src/engine/quiz.js';
@@ -425,6 +426,31 @@ test('yakala: sürümler bütün ekranlarda oynanır; sakinde bomba düşmez, es
 });
 test('yakala: yeni sürümlerin yazısı on dilde var', async () => {
   for (const l of ['tr', 'de', 'en', 'fr', 'es', 'it', 'nl', 'pt', 'vi', 'ja']) { const t = (await import(`../src/i18n/diller/${l}.js`)).default; assert.equal(new Set(t.play.catchGifts).size, 2, l); assert.ok(t.play.catchList && t.play.catchCalm); assert.deepEqual(Object.keys(t.play.versions.catch), Object.keys(CATCHING).sort((a, b) => ['klasik', 'liste', 'sakin'].indexOf(a) - ['klasik', 'liste', 'sakin'].indexOf(b))); assert.equal(t.games.catch.tips.length, 6); }
+});
+
+// ---- keman
+const fiddle = mode => { const s = band('violin', { mode }, 1280, 720); s.play = (k, wait = 40) => { const q = s.g.touchKeys()[k]; s.t.press(1, q.x, q.y); s.step(14); const m = s.g.playing; s.t.release(1); s.step(wait); return m; }; return s; };
+const fiddler = mode => { const s = sound(), g = new Game('violin', 1280, 720, s, { mode }), a = {}, b = {}; let x = 860; const put = (n, dx, lost) => { x += dx; Object.assign(a, curled(420, 400, 200, [1, 2, 3, 4].map(i => i === n ? .8 : 0))); Object.assign(b, curled(x, 520, 200)); b.lost = lost; return [a, b]; }; run(g, 1.5, () => put(0, 0)); s.log.length = 0; return { g, s, put }; };
+test('keman: ilk yay da nota çalar, her yön değişimi ve yeniden başlama birer notadır', () => {
+  const { g, put } = fiddler('nese'); run(g, .5, () => put(0, 9)); assert.equal(g.tune.i, 1); run(g, .5, () => put(0, -9)); assert.equal(g.tune.i, 2); run(g, 1, () => put(0, 0)); run(g, .5, () => put(0, -9)); assert.equal(g.tune.i, 3, 'aynı yöne yeniden başlamak');
+  const s = band('violin', { mode: 'nese' }, 1280, 720), { x, y } = s.g.held.A; for (let n = 1; n < 4; n++) { s.t.press(1, x, y); s.step(1); for (let i = 1; i <= 25; i++) { s.t.move(1, x + i * 5, y + i * 6); s.step(1); } s.t.release(1); s.step(40); assert.equal(s.g.tune.i, n, 'parmakla yay'); }
+});
+test('keman: kaybolan elin geri sıçraması ses vermez', () => {
+  const { g, s, put } = fiddler('neseli'); run(g, .1, () => put(0, 0, true)); let first = true; run(g, .3, () => { const d = first ? 260 : 0; first = false; return put(0, d); }); assert.ok(!s.log.some(m => m != null));
+});
+test('keman: ezgiler boş tel ve dört parmağa sığar, sırayla öğrenilir', () => {
+  for (let song = 0; song < BOW_SONGS.length; song++) { const { g } = fiddle('ogren'); assert.ok(g.windList({ song }).every(n => BOW_NOTES.includes(n.m)), BOW_SONGS[song]); }
+  const s = fiddle('ogren'), L = s.g.windList(); s.play((s.g.windWant() + 1) % 5); assert.equal(s.g.wind_.i, 0); for (const n of L) assert.equal(s.play(s.g.windWant()), n.m + 7); assert.equal(s.g.wind_.song, 1); assert.equal(s.g.wind_.i, 0);
+});
+test('keman: kamerada parmak ve yay ezgiyi ilerletir, yayı hiç durdurmayan da sonraki ezgiye geçer', () => {
+  const { g, put } = fiddler('ogren'), Q = g.windState(); let t = 0; const bow = (d, s, n) => run(g, s, () => { t += 1 / 30; return put(n ?? g.windWant(), Math.sin(t * 6) * 14); }); bow(0, 6); assert.ok(Q.i > 5, String(Q.i)); assert.equal(Q.wrong < 3, true); const seen = new Set(); for (let i = 0; i < 70; i++) { bow(0, 1); seen.add(Q.song); } assert.equal(seen.size, BOW_SONGS.length, 'bütün ezgiler sırayla gelir');
+});
+test('keman: yankı tekrar edilince uzar', () => {
+  const s = fiddle('yanki'), Q = s.g.windState(); for (let n = 2; n < 6; n++) { for (let i = 0; i < 60 && Q.phase !== 'play'; i++) s.step(15); assert.equal(Q.phase, 'play'); assert.equal(Q.line.length, n); for (const k of [...Q.line]) s.play(k, 8); assert.equal(Q.best, n); }
+});
+test('keman: grupta eşlik sürer; yatay telefonda şerit düğmelerin altına girmez; yazılar on dilde', async () => {
+  const s = fiddle('grup'); s.step(300); assert.ok(s.kit.length > 12); const { g } = band('violin', { mode: 'ogren' }, 844, 390), w = Math.min(g.W * .62, g.U * .95); assert.ok(g.windMid(w) + w / 2 <= g.W - g.U * .79);
+  for (const l of ['tr', 'de', 'en', 'fr', 'es', 'it', 'nl', 'pt', 'vi', 'ja']) { const t = (await import(`../src/i18n/diller/${l}.js`)).default; for (const { id, song, how } of GAMES.find(g => g.id === 'violin').modes) if (!song) { assert.ok(t.play.versions.violin[id], l + id); if (how) assert.ok(t.play[how], l + how); } assert.equal(t.games.violin.tips.length, 6); }
 });
 
 // ---- gitar
