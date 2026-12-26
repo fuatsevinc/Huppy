@@ -16,7 +16,10 @@ const SOCIAL = [['Instagram', 'https://www.instagram.com/'], ['TikTok', 'https:/
     <div id="tools"><button id="clear">{t.clear}</button><button id="rec" aria-label={t.recStart}><i></i></button><button id="hudbtn" aria-pressed="true">{t.linesOn}</button></div>
     <div id="menu" hidden><div><h2>{t.pick}</h2><p>{t.pickNote}</p><div id="list"></div></div></div>
     <div id="pick" hidden><div><h2 id="ptitle"></h2><h3 id="ktitle"></h3><div id="kinds"></div><h3>{t.modes}</h3><div id="modes"></div></div></div>
-    <div id="topbar"><button id="games" data-h>{t.games}</button><button id="mute" aria-label={t.sound} aria-expanded="false" aria-controls="volbox"><svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="on" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="off" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button><button id="full" aria-label={t.full} hidden><svg viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button><button id="exit" aria-label={t.exit}><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+    <div id="look" hidden><button id="lback" data-h>{t.nearBack}</button>
+      <div><button id="lprev" data-h aria-label={t.nearPrev}><svg viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8"/></svg></button><button id="lout" data-h aria-label={t.nearOut}><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button></div>
+      <div><button id="lnext" data-h aria-label={t.nearNext}><svg viewBox="0 0 24 24"><path d="M9 4l8 8-8 8"/></svg></button><button id="lin" data-h aria-label={t.nearIn}><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button></div></div>
+    <div id="topbar"><button id="near" data-h aria-label={t.near} title={t.near} hidden><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21M10.5 7.8v5.4M7.8 10.5h5.4"/></svg></button><button id="games" data-h>{t.games}</button><button id="mute" aria-label={t.sound} aria-expanded="false" aria-controls="volbox"><svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="on" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="off" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button><button id="full" aria-label={t.full} hidden><svg viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button><button id="exit" aria-label={t.exit}><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
       <div id="volbox" role="group" aria-label={t.sound} hidden><label for="vol">{t.volume}</label><input id="vol" type="range" min="0" max="100" step="5"><button id="hush">{t.mute}</button></div></div>
   </div>
   <div id="cursor" hidden></div>
@@ -45,6 +48,13 @@ const SOCIAL = [['Instagram', 'https://www.instagram.com/'], ['TikTok', 'https:/
 [data-h]{position:relative;overflow:hidden;--p:0}[data-h]::after{content:"";position:absolute;inset:0;background:#ff3d5a;opacity:.35;transform:scaleX(var(--p));transform-origin:0 50%;pointer-events:none}
 #topbar{position:absolute;right:12px;top:12px;z-index:3;display:flex;gap:8px}#cam #games{background:var(--sun)}
 #cam #mute,#cam #full,#cam #exit{width:48px;padding:0;background:#0d0a16c9;display:grid;place-items:center}#topbar svg{width:22px;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+#cam #near{width:48px;padding:0;background:#19d3c5;display:grid;place-items:center}#cam #near[hidden]{display:none}#cam #near svg{stroke:var(--ink)}
+/* Dar ekranda üst sırada yer yok: düğme sürüm yazısının altına iner. */
+@media(max-width:640px) and (orientation:portrait){#cam #near{position:absolute;right:0;top:108px}}
+/* Yakından bak: oklar ve yakınlık düğmeleri iki yanda, elle de basılır. */
+#look{position:absolute;inset:0;z-index:2;pointer-events:none}#look[hidden]{display:none}#look button{pointer-events:auto}#cam #lback{position:absolute;left:12px;top:12px;background:var(--sun)}
+#look div{position:absolute;top:50%;left:12px;transform:translateY(-50%);display:grid;gap:14px}#look div+div{left:auto;right:12px}#cam #look div button{width:60px;height:60px;border-radius:50%;padding:0;display:grid;place-items:center}#cam #look [hidden]{display:none}#look svg{width:28px;fill:none;stroke:var(--ink);stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
+.yakin #ver,.yakin #near,.yakin #again2,.yakin #games{display:none}
 #mute .off,#mute.sessiz .on{display:none}#mute.sessiz .off{display:inline}
 #volbox{position:absolute;right:0;top:56px;width:min(280px,calc(100vw - 16px));box-sizing:border-box;padding:16px;border-radius:22px;background:#0d0a16f0;display:grid;gap:10px;font-weight:600}#volbox[hidden]{display:none}#vol{width:100%;height:44px;margin:0;accent-color:var(--sun);cursor:pointer;touch-action:none}#vol:focus-visible{outline:4px solid #fff;outline-offset:3px;border-radius:12px}
 @media(max-width:640px){#topbar{gap:6px;right:8px}#cam #games{padding:0 14px}}

@@ -11,7 +11,7 @@ GAMES.splice(GAMES.findIndex(g => g.id === 'free') + 1, 0,
   { id: 'wave', music: true, icon: 'dalga', free: true, fingers: true });
 GAMES.push(
   { id: 'simon', icon: 'renkler', lives: 3, tips: true },
-  { id: 'mole', icon: 'köstebek', time: 45, tips: true },
+  { id: 'mole', icon: 'köstebek', time: 45, tips: true, art: ['saat', 'yıldız'], modes: [{ id: 'klasik', stars: [8, 20, 35] }, { id: 'usta', how: 'moleMaster', stars: [20, 45, 75] }, { id: 'sayi', how: 'moleNumbers', def: { time: 60, calm: true }, stars: [15, 35, 60] }, { id: 'sakin', how: 'moleCalm', def: { time: 60, calm: true }, stars: [10, 25, 40] }] },   // kuralları moles.js içinde
   { id: 'pong', icon: 'raket', lives: 3 },
   { id: 'rps', icon: 'makas', lives: 3, fingers: true });
 
@@ -54,29 +54,6 @@ Object.assign(Game.prototype, {
   label(x, t, X, Y, size, c = '#fff') { x.font = `700 ${size}px Rubik,system-ui,sans-serif`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.lineJoin = 'round'; x.lineWidth = size * .2; x.strokeStyle = INK; x.strokeText(t, X, Y); x.fillStyle = c; x.fillText(t, X, Y); },
   stop() { for (const v of Object.values(this.voices || {})) v?.end(); this.voices = {}; },
 
-  // ---- bateri
-  drumSet() {
-    const { U, W, H } = this, wide = W > H, r = U * (wide ? .125 : .135);
-    return this.set ||= (wide ? [['crash', .2, .22, 1.2], ['ride', .76, .22, 1.25], ['hat', .1, .47, 1], ['tom1', .335, .47, .9], ['tom2', .665, .47, .95], ['snare', .235, .72, 1.05], ['floor', .785, .7, 1.15], ['kick', .5, .74, 1.3]]
-      : [['crash', .22, .2, 1.2], ['ride', .76, .26, 1.2], ['hat', .15, .39, .95], ['tom1', .35, .51, .95], ['tom2', .66, .51, 1], ['snare', .2, .65, 1.05], ['floor', .8, .66, 1.1], ['kick', .5, .75, 1.2]]).map(([n, x, y, k]) => ({ n, x: x * W, y: y * H, rx: r * k, ry: r * k * (n === 'kick' ? .9 : .5), hit: 0 }));
-  },
-  drums(dt, hands) {
-    // Elips, dikeyde ölçeklenip daire gibi sınanır.
-    for (const [d, v] of this.strikes(hands, this.drumSet(), dt, (d, a, b) => { const k = d.rx / d.ry, f = p => ({ x: p.x, y: d.y + (p.y - d.y) * k }); return seg(d, f(a), f(b)) < d.rx; }, true)) { d.hit = 1; d.v = v; this.burst(d.x, d.y, CYM.has(d.n) ? '#ffe27a' : DRUM[d.n], 8 + 10 * v, .7); try { this.sound?.drum(d.n, .35 + .65 * v, this.mode?.id); } catch (e) { console.warn(e); } }
-    for (const d of this.drumSet()) d.hit = Math.max(0, d.hit - dt * 4);
-  },
-  drumsDraw(x) {
-    const { U } = this; x.lineJoin = x.lineCap = 'round';
-    for (const d of this.drumSet()) {
-      const h = d.hit, { rx, ry } = d; x.save(); x.translate(d.x, d.y + h * U * .012); 
-      const el = (a, b, y = 0) => { x.beginPath(); x.ellipse(0, y, a, b, 0, 0, TAU); }, s = rx * 2.5;
-      if (CYM.has(d.n)) { x.lineCap = 'round'; for (const [c, w] of [[INK, .016], ['#d5d5de', .009]]) { x.strokeStyle = c; x.lineWidth = U * w; x.beginPath(); x.moveTo(0, 0); x.lineTo(0, U * .17); x.stroke(); } x.rotate(Math.sin(this.clock * 32) * h * .16 + (d.n === 'crash' ? -.12 : d.n === 'ride' ? .1 : 0)); }
-      else if (d.n === 'kick') x.scale(1 + h * .06, .9 * (1 + h * .06)); else x.scale(1, 1 - h * .06);
-      x.drawImage(sprite('d-' + d.n), -s / 2, -s / 2, s, s);
-      if (h > .02) { x.globalAlpha = h; x.strokeStyle = '#fff'; x.lineWidth = U * .012; el(rx * (1.05 + (1 - h) * .35), ry * (1.05 + (1 - h) * .35)); x.stroke(); } x.restore();
-    }
-  },
-
   // ---- sihirli ses: her el ayrı bir ses, yükseklik notayı, parmak açıklığı gücü belirler
   wave(dt, hands) {
     this.voices ||= {}; this.lines = []; const used = new Set();
@@ -109,22 +86,6 @@ Object.assign(Game.prototype, {
     }
   },
   simonDraw(x) { const { U, W, H } = this; for (const p of this.pads()) { const r = p.r * (1 + p.hit * .1), s = r * 2.5; if (p.hit > .02) { x.globalAlpha = p.hit; const g = x.createRadialGradient(p.x, p.y, r * .8, p.x, p.y, r * 1.6); g.addColorStop(0, p.c); g.addColorStop(1, p.c + '00'); x.fillStyle = g; x.beginPath(); x.arc(p.x, p.y, r * 1.6, 0, TAU); x.fill(); } x.globalAlpha = .72 + p.hit * .28; x.drawImage(sprite('renk' + p.i), p.x - s / 2, p.y - s / 2, s, s); x.globalAlpha = 1; if (p.hit > .1) { x.globalAlpha = p.hit * .55; x.fillStyle = '#fff'; x.beginPath(); x.arc(p.x, p.y, r * .92, 0, TAU); x.fill(); x.globalAlpha = 1; } } if (this.wait <= 0 && !this.over) this.label(x, this.phase || '', W / 2, H * (W > H ? .57 : .53), U * .07); },
-
-  // ---- köstebek
-  holes() { const { U, W, H } = this, wide = W > H, c = wide ? 3 : 2; return this.set ||= Array.from({ length: 6 }, (_, i) => ({ x: W * (wide ? [.2, .5, .8] : [.27, .73])[i % c], y: H * (wide ? [.5, .8] : [.34, .53, .72])[i / c | 0], r: U * .12, up: 0, t: 0, life: 0 })); },
-  mole(dt, hands) {
-    const A = this.holes(), hard = 1 + this.t / 35; this.next -= dt;
-    if (this.next <= 0) { this.next = rnd(.5, .9) / hard; const f = A.filter(a => !a.life && a.up < .05); if (f.length) { const a = f[Math.random() * f.length | 0]; a.bad = Math.random() < .2; a.gold = !a.bad && Math.random() < .1; a.life = rnd(1.1, 1.6) / hard; a.hitT = 0; } }
-    const hits = this.strikes(hands, A, dt, (a, p, q) => seg({ x: a.x, y: a.y - a.r * .5 }, p, q) < a.r * (this.touch ? 1.2 : .9));
-    for (const a of A) { if (a.life > 0) a.life = Math.max(0, a.life - dt); a.up += ((a.life > 0 ? 1 : 0) - a.up) * (1 - Math.exp(-dt * 14)); a.hitT = Math.max(0, (a.hitT || 0) - dt); }
-    for (const [a] of hits) if (a.life > 0 && a.up > .35) { a.life = 0; a.hitT = .35; const y = a.y - a.r * .6; if (a.bad) { this.gain(-3, a.x, y); this.series = 0; this.flash = 1; this.shake = .3; this.say('miss'); } else { this.gain(a.gold ? 5 : 1, a.x, y); this.burst(a.x, y, a.gold ? '#ffcb2e' : '#c98a52', 18); this.streak(a.x, y); this.say(a.gold ? 'star' : 'bonk'); } }
-  },
-  moleDraw(x) {
-    const { U } = this; for (const a of this.holes()) {
-      const { r } = a, q = r * 1.12 * 2.5; x.drawImage(sprite('çukur'), a.x - q / 2, a.y - q / 2, q, q);
-      if (a.up > .03) { x.save(); x.beginPath(); x.rect(a.x - r * 1.6, a.y - r * 3, r * 3.2, r * 3); x.ellipse(a.x, a.y, r * .9, r * .34, 0, 0, Math.PI); x.clip(); const s = r * 2.1; x.drawImage(sprite(a.bad ? 'kirpi' : a.gold ? 'altınköstebek' : 'köstebek'), a.x - s / 2, a.y + r * .15 - s * .92 * a.up, s, s); x.restore(); }
-    }
-  },
 
   // ---- hava tenisi
   pong(dt, hands) {
@@ -165,5 +126,4 @@ Object.assign(Game.prototype, {
     else { this.label(x, T.rpsCount[R.beat], W / 2, H * .3, U * .13, '#ffcb2e'); if (R.live && !this.touch) { const q = U * .13; x.drawImage(sprite(R.live), W / 2 - q / 2, H * .72 - q / 2, q, q); } }
   },
 });
-const CYM = new Set(['crash', 'ride', 'hat']), DRUM = { kick: '#e5263c', snare: '#1e7bff', tom1: '#ff8a14', tom2: '#1fc24a', floor: '#7a3cff' };
 SPRITES.push('davul', 'saksafon', 'trompet', 'gitar', 'keman', 'nota', 'piyano', 'dalga', 'renkler', 'köstebek', 'altınköstebek', 'kirpi', 'raket', 'taş', 'kağıt', 'makas', 'tenis', 'çukur', 'renk0', 'renk1', 'renk2', 'renk3', ...['crash', 'ride', 'hat', 'snare', 'tom1', 'tom2', 'floor', 'kick'].map(n => 'd-' + n));

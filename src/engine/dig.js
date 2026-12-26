@@ -24,6 +24,8 @@ Object.assign(Game.prototype, {
     site.w = site.h * AR; return { top, end, site, card, text: wide ? { x: W * .4, y: H * .2, z: H * .055, w: W * .42 } : { x: W * .5, y: U * (slim ? .55 : .455), z: U * .05, w: W * .9 }, stars: wide ? { x: W * .4, y: H * .085, r: Math.min(H * .035, W * .022) } : { x: W * .5, y: U * (slim ? .45 : .385), r: U * .034 } };
   },
   digSpots() { const Q = this.dig_; if (!Q || Q.phase === 'won' || Q.phase === 'kaz' && this.mode.id === 'kolay' || Q.ask < .9) return []; const c = this.digPlace().card; return Q.cards.map((id, i) => ({ id: 'k' + i, i, dino: id, hw: c.hw, hh: c.hh, r: Math.min(c.hw, c.hh), ...c.at(i) })).filter(b => !Q.out.includes(b.dino)); },
+  // Yakından bakılabilecekler (closeup.js).
+  digCloseups() { const Q = this.dig_; return this.digSpots().length ? Q.cards.map(id => ({ name: 'd-' + id, label: T.digNames[DINOS.findIndex(d => d.id === id)] })) : []; },
   digDeal() {
     const o = this.dig_, bag = o?.bag || mixed(DINOS.map((_, i) => i)), k = (o?.k ?? -1) + 1, hard = this.mode.id === 'zor', dino = bag[k];
     this.dig_ = { k, bag, dino, me: DINOS[dino].id, cards: newDig(this.mode.id, dino), sand: new Float32Array(COLS * ROWS).fill(1), dug: 0, dirty: true, out: [], grains: [], no: 9, phase: 'kaz', ask: hard ? 1 : o ? o.ask : 0, flip: hard && Math.random() < .5, t: 0, idle: 0, rub: 0, hold: {}, locks: [], over: false };
