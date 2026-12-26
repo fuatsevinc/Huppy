@@ -245,7 +245,7 @@ export default {
       ball: { klasik: 'Classic: 3 lives', pota: 'Hoop: drop it in', cok: 'Three balls', sakin: 'Calm: balloons' },
       mole: { klasik: 'Classic: 45 seconds', usta: 'Expert: helmets', sayi: 'Numbers in order', sakin: 'Calm: 3 and up' },
       slice: { klasik: 'Classic: 3 lives', sure: '60 seconds: ice', sakin: 'Calm: 3 and up' },
-      pop: { klasik: 'Classic: 45 seconds', sakin: 'Calm: 2 and up', renk: 'Color hunt: 3 lives' },
+      pop: { klasik: 'Classic: 45 s', sakin: 'Calm: 2 and up', renk: 'Color hunt: 3 lives' },
       sling: { kolay: 'Easy: 5 and up', cam: 'Medium: glass and springs', usta: 'Master: 3 lives' },
       xray: { serbest: 'Free play: fun for everyone', gorev: 'Tasks: 90 seconds' },
       hours: { tam: 'Full hours: 6 and up', bucuk: 'Half and quarter', dakika: 'Five minutes', sonra: 'How much later?' },
