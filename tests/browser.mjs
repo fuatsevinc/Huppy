@@ -269,6 +269,20 @@ const jobs = {
       await ctx.close();
     }
   },
+  async 'bitiş ekranında düğmeler puanı ve yazıları örtmez'() {
+    for (const lang of ['tr', 'de', 'vi']) {
+      const ctx = await browser.newContext({ viewport: { width: 844, height: 390 } }), p = await ctx.newPage(); watch(p, 'bitiş ' + lang); await p.goto(URL_ + `/${lang}/oyun/balon-patlat/`); await p.click('#go2'); await p.waitForSelector('#modes button'); await p.click('#modes [data-v=klasik]'); await p.waitForFunction(() => window.__app.game.t > .2);
+      // Ekrana yazılan her yazının yeri çizilirken not edilir.
+      await p.evaluate(() => { const g = window.__app.game, P = Object.getPrototypeOf(g), draw = P.result; P.result = function (x, text) { window.texts = []; draw.call(this, x, (t, X, Y, size, c) => { text(t, X, Y, size, c); x.save(); x.font = `600 ${size}px Rubik, sans-serif`; const w = x.measureText(t).width; x.restore(); window.texts.push([String(t), X - w / 2, Y - size * .4, X + w / 2, Y + size * .4]); }); }; g.score = 57; g.best = 80; g.bestSeries = 12; g.finish(); });
+      for (const [width, height] of [[667, 375], [844, 390], [932, 430], [390, 844], [1180, 620], [1280, 720], [1920, 1080]]) {
+        await p.setViewportSize({ width, height }); await p.waitForSelector('#replay', { state: 'visible' }); await settle(p, 400);
+        const bad = await p.evaluate(() => { const g = window.__app.game, o = document.getElementById('out').getBoundingClientRect(), k = o.width / g.W, B = [...document.querySelectorAll('#again2 button')].map(b => [b.textContent, b.getBoundingClientRect()]), out = []; if (window.texts.length < 3) out.push('yazı yok');
+          for (const [n, b] of B) { if (b.left < 0 || b.top < 0 || b.right > innerWidth || b.bottom > innerHeight) out.push(n + ' taşıyor'); for (const [t, l, u, r, d] of window.texts) if (b.left < o.left + r * k && b.right > o.left + l * k && b.top < o.top + d * k && b.bottom > o.top + u * k) out.push(`${n} / ${t}`); } return out; });
+        assert.deepEqual(bad, [], `${lang} ${width}x${height}`);
+      }
+      await ctx.close();
+    }
+  },
   async 'telefon dönünce puan korunur'() {
     const p = await open('/tr/oyun/balon-patlat/'); await start(p); await hands(p); await p.click('#modes [data-v=klasik]'); await p.waitForFunction(() => window.__app.game.t > 1, null, { timeout: 60000 });
     const [t, left] = await p.evaluate(() => { const g = window.__app.game, v = document.getElementById('src'), [w, h] = [v.videoWidth, v.videoHeight]; g.score = 37; Object.defineProperty(v, 'videoWidth', { get: () => h }); Object.defineProperty(v, 'videoHeight', { get: () => w }); return [g.t, g.left]; });
