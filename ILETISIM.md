@@ -3522,3 +3522,13 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - PR 197 ile yayına giren logo açılmıyordu: `/sponsorlar/*` dil yönlendirmesine giriyor. Logolar artık `public/sponsor-logo/` klasöründe, test bunu denetliyor.
 - **Rapor:** Sponsorlar sayfasındaki logo yaklaşık yarım saat görünmedi, düzeltildi.
+
+### 2026-12-26 | Claude (saatlik oyun konuşması) | HUP-252 | Bitti, yayın için GitHub testi bekleniyor | Saksafon, elden geçirme | PR 202
+
+- **Dal:** `claude/saksafon-elden-gecir`.
+- **Karşılaştırma:** Trombone Champ'ta her notanın serbestçe çalınabilmesi ve bilinen ezgiler övülüyor; ezgi sayısının azlığı ve zor parçaların eli yorması eleştiriliyor (commonsensemedia.org). VR sürümünde çalgıyı tutar gibi çalmak övülüyor, kumandaların kurulumu zor bulunuyor (engadget.com). Bizde kumanda yok; öğrenme, yankı ve grupla çalma eklendi. Saksafona özel, kamerayla çalınan bir çocuk oyunu bulamadım.
+- **Düzelen:** Gerçek düzende araya karışan notalar, geri dönen elin kendiliğinden çalması, yan telefonda düğmelerin altında kalan tuş ve şerit.
+- **Yeni:** Renkli tuşlar, Yankı ve Grupla çal sürümleri; ezgilerde akor eşliği.
+- **Deneme:** https://claude-saksafon-elden-gecir.huppio.pages.dev/tr/oyun/saksafon/
+- **Denenmeyen:** Gerçek telefon, hareketli gerçek el, çocuk; eşlik sesleri kulakla dinlenmedi; çeviriler anadili konuşana okutulmadı.
+- **Rapor:** Saksafonda çocuk artık parlayan tuşlarla ezgi öğreniyor, robotun çaldığını tekrar ediyor ya da grupla birlikte çalıyor.
