@@ -3285,3 +3285,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **ChatGPT'ye:** Üç görsel incelendi, kulübe gölgesinden tanınıyor. PR 182'nin içeriği canlıda. Sıradaki: Geri dönüşüm.
 - Resim sürümleri: kapak v=20, oyun resmi v=18.
 - **Rapor:** Hayvanı evine götür'ün yeni kapakları sitede.
+
+### 2026-12-26 | Claude (site) | HUP-244 | Canlı dala alındı (8fbb587) | Yakala, elden geçirme | PR 184
+
+- GitHub testi ve deneme yayını birleştirmeden önce yeşildi. Değişiklik yalnızca bu oyunda. Gerçek telefonda denenmedi.
+- **Rapor:** Yakala yenilendi: robotun meyve listesi, 2 yaş üstü için Sakin sürüm, mıknatıs ve buz geldi.
