@@ -17,7 +17,7 @@ Object.assign(Game.prototype, {
   // Yerler her karede ekrana göre bulunur. bot: robotun ortası ve boyu (z), sprite'ın 400 birimlik karesi z'ye oturur.
   fansPlace() {
     const { U, W, H } = this, wide = W > H, Q = this.fans_, sway = Math.sin((Q?.clock || 0) * 1.1) * RULES[this.mode.id].sway;
-    if (wide) { const z = Math.min(H * .8, W * .48), x = W * .64 + sway * z, r = Math.min(H * .07, W * .05); return { z, x, y: H * .97 - z / 2, drum: { x: W * .4, y: H * .97 - z * .27, r: z * .25 }, tray: TOOLS.map((id, i) => ({ id, x: W * .075, y: H * (.315 + i * .15), r })), bubble: { x: W * .335, y: H * .33, w: W * .3 }, meter: { x: W * .5, y: H * .075, w: W * .3 } }; }
+    if (wide) { const z = Math.min(H * .8, W * .48), x = W * .64 + sway * z, r = Math.min(H * .07, W * .05); return { z, x, y: H * .97 - z / 2, drum: { x: W * .4, y: H * .97 - z * .27, r: z * .25 }, tray: TOOLS.map((id, i) => ({ id, x: W * .075, y: H * (.315 + i * .15), r })), bubble: { x: W * .335, y: H * .33, w: W * .3 }, meter: { x: W * .4, y: H * .075, w: W * .22 } }; }
     const trayY = H - U * (H > W * 1.5 ? .4 : .3), base = trayY - U * .13, z = Math.min(W * .86, Math.max(U * .45, base - U * .76)), x = W * .57 + sway * z;
     return { z, x, y: base - z / 2, drum: { x: W * .19, y: base - z * .2, r: Math.min(z * .22, W * .17) }, tray: TOOLS.map((id, i) => ({ id, x: W * (.115 + i * .1925), y: trayY, r: U * .076 })), bubble: { x: W * .42, y: U * .57, w: W * .76 }, meter: { x: W * .5, y: U * .42, w: W * .6 } };
   },
