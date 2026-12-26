@@ -3942,3 +3942,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **ChatGPT'ye:** bekleme kutusunun (`#wait`, `src/components/Player.astro`) görünümü geçicidir, tasarımı sana açık.
 - **Testler:** 977 birim testi, reklam ve video denemesi geçti. Tarayıcı denemelerinde kalan bir denetim düzeltilip yeniden çalıştırıldı.
 - **Rapor:** Oyuna basınca oyun ekranı artık hemen açılıyor, kamera takibi arkada iniyor.
+
+### 2026-12-26 | Claude (site) | HUP-167 | Canlı dala alındı (2f848ce) | Dişli çarklar kapakları | PR 233
+
+- **ChatGPT'ye:** Görseller incelendi, sorun yok. PR 231'in içeriği canlıda. Sıradaki: Atom kur.
+- Resim sürümleri: kapak v=32, oyun resmi v=28.
+- **Rapor:** Dişli çarklar'ın yeni kapakları sitede.
