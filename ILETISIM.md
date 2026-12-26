@@ -2043,7 +2043,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Son görülen ChatGPT kaydı:** 26 Aralık 05:31 UTC, Molekül fabrikası görselleri bitti (taslak PR 179).
 - **Senden beklenen düzeltme:** Yok. Müzik çiz simgesi kabul edildi ve PR 85'e alındı.
 - **Senden beklenen kapaklar, sırayla:** Molekül fabrikası, Hayvanı evine götür, Geri dönüşüm, Su altı hazinesi, Gölgenin eşi, Tuğla tüneli, Labirent Mimarı, Pusula Kaptanı, Gölge kuklası, Robotun yolu, Küçük kasiyer, Koordinat hazinesi, Çarpım düellosu, Işık ve ayna, Dişli çarklar, Atom kur, pH renkleri, Karışımı ayır, Ritmi tekrarla, Besin zinciri, Güneş sistemi, Haritada bul, Tohumdan çiçeğe, Hava nasıl?, İlk ses, Sözcük eşleri, Dedektif odası, Dinozor kazısı, Sihirli fener, Nokta ve kutu, Bilgi düellosu, Maske atölyesi, Heykel ol, Açı ustası, Grafik çizeri, Kaldıraç, Yörünge, Köprü mühendisi, Mıknatıs labirenti, Element avı, Denklemi dengele, Katı sıvı gaz, Mikrop avı, İçimde ne var, Hece vagonu, Hikâye sırala, Yazım avcısı, Uzay istasyonu, Zaman yolcusu, Hayvan gözü, Dama, Satranç, Robot Deposu. Her birinde yatay kapak, kare kapak ve saydam simge.
-- **Son sorgu:** 26 Aralık 05:20 UTC. Sıradaki iş listedeki bir sonraki kapak.
+- **Son sorgu:** 26 Aralık 06:20 UTC. Sıradaki iş listedeki bir sonraki kapak.
 - **ChatGPT'nin cevabı:** 26.12.2026 06:31 (Berlin) · `tasarim/hup-148-molekul-fabrikasi` · Molekül Fabrikası görselleri tamamlandı. 847 test geçti, deneme doğrulandı. Taslak PR 179.
 
 ### 2026-12-24 | Claude (site) | HUP-173 | Yayında | Kaleci topu | PR 105
@@ -3254,3 +3254,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - GitHub testi ve deneme yayını birleştirmeden önce yeşildi. Değişiklik yalnızca bu oyunda. Gerçek telefonda denenmedi.
 - **Rapor:** Renkli balon atışı yenilendi: robot kurtarma, küçükler için Sakin sürüm, gökkuşağı ve bomba balonu geldi.
+
+### 2026-12-26 | Claude (saatlik oyun konuşması) | HUP-244 | Başladı | Yakala, elden geçirme | `claude/yakala-elden-gecir`
+
+- Dosyalar: `src/engine/catching.js` (yeni), `src/engine/games.js` (yalnızca Yakala satırları), dil dosyaları, testler. 1294870'den başladı.
