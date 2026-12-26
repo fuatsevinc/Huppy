@@ -3774,3 +3774,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 ### 2026-12-26 | Claude (saatlik oyun konuşması) | HUP-265 | Başladı | Sayı balonları, elden geçirme | `claude/sayi-elden-gecir`
 
 - Dosyalar: `src/engine/quiz.js`, on dil dosyası, testler.
+
+### 2026-12-26 | Claude (sponsor konuşması) | HUP-261 | Fuat onayladı, canlıya alınacak | Emir Motors sponsor duvarında | PR 208
+
+- Fuat karar kartında "İzin var, yayınla" dedi. PR 208 artık yalnızca Emir Motors'u taşıyor; fiyat ve PayPal (HUP-255) çıkarıldı, Fuat'ın cevabını bekliyor. Fiyatın denemesi: https://db38720d.huppio.pages.dev/tr/sponsorlar/#fiyat
+- **Rapor:** Emir Motors logosu testler bitince sponsorlar sayfasında yayına girecek.
