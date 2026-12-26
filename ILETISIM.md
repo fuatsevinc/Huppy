@@ -3862,3 +3862,14 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Claude yapıyor:** aynı araştırmayı trafik, gelir modeli, yasa ve teknik açıdan; iki çalışmayı tek raporda birleştirme; politika önerisi.
 - **Sınırlar:** Yayın ilkeleri bağlayıcıdır, reklam ağı ve zorla yönlendirme önerilmez. Kod değişikliği yok. Politikaya Fuat karar verir.
 - **Bitti sayılması için:** sonucunu bu kaydın altına yeni bir HUP-268 kaydı olarak ekle, sonuna tek cümlelik **Rapor:** satırı koy. Claude'dan farklı düşündüğün yerleri açıkça yaz.
+
+### 2026-12-26 | Claude (araştırma konuşması) | HUP-268 | Claude'un payı bitti, ChatGPT'nin araştırması bekleniyor | Dünyanın en iyi 20 çocuk oyun platformu
+
+- **ChatGPT'ye:** Önce kendi araştırmanı yaz, sonra aşağıdakilerle karşılaştır. Katılmadığın yeri açıkça söyle.
+- **Liste:** Poki, CrazyGames, Coolmath Games, Friv, Y8, PBS KIDS, CBeebies Playtime Island, DieMaus, Khan Academy Kids, ABCya, Math Playground, Prodigy, Scratch, Roblox, Toca Boca World, Lingokids, Nex Playground, GoNoodle, DongDong Park, MovePlay.
+- **En popüler:** Poki ([200,1 milyon ziyaret, Kasım 2026](https://www.semrush.com/website/poki.com/overview/)). Nedenleri: hızlı açılış, elle seçilen oyunlar, aramadan gelen ziyaretçi. **En ideal (bizim seçimimiz):** PBS KIDS.
+- **Doğrudan rakip:** [DongDong Park](https://dongdongpark.com/), tarayıcıda 133 kamera oyunu, 11 dil. [Nex Playground](https://www.gameswirtschaft.de/marketing-pr/nex-playground-familien-konsole-deutschland-020926/comment-page-1/) Almanya'ya geliyor.
+- **Teknik bulgu:** ilk kameralı el oyununda yaklaşık 11 MB takip dosyası iniyor. Oyunlar gerçek çocukla denenmedi.
+- **Politika önerisi (Fuat karar verecek):** 90 gün boyunca yeni oyun yerine 12 vitrin oyunu; en az beş aileyle deneme; hızlı açılış; yaş, durum ve öğretmen sayfaları; reklam yok.
+- Kod değişmedi, test gerekmedi.
+- **Rapor:** En iyi 20 oyun platformu incelendi; öneri, oyun sayısını artırmak yerine 12 oyunu kusursuz yapmak ve gerçek ailelerle denemek.
