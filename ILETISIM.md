@@ -4019,3 +4019,11 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Testler: 984 kural testi, derleme, video ve tarayıcı testi (32 bölüm) geçti. Denenmedi: gerçek telefon, gerçek el, çocuk. Yeni görsel gerekmiyor.
 - **Öneri:** Sürüm adı dar telefonda başka oyunlarda da süreyi örtebilir (adlar uzunsa). Ortak çözüm "Sürüm:" sözünü dar ekranda göstermemek olur; bütün oyunları etkilediği için Fuat'ın onayını ister.
 - **Rapor:** Balon patlat'ta renk avı artık haksız yere can almıyor, sakin sürümde çocuk boş ekrana daha az bakıyor.
+
+### 2026-12-26 | Claude (site) | HUP-274 | Fuat'ın onayını bekliyor | Gizlilik metnine Cloudflare ölçümü | claude/gizlilik-olcum
+
+- **Komut (Fuat, Cloudflare Web Analytics ölçümü kapatılsın mı sorusuna):** "Açık kalsın problem değil". Ölçüm açık kalıyor ve gizlilik metnine ekleniyor.
+- Dosyalar: `src/i18n/olcum.js` (yeni, on dil), `src/components/Info.astro`, `docs/istatistik.md`, `tests/olcum.test.mjs`. PR açık, yayın Fuat'ın onayıyla.
+- Avukata sorulacaklara eklendi: ölçüm programı Almanya'da izin ister mi (§ 25 TDDDG).
+- PR 241'e ses denemesinin düzeltmesi eklendi: GitHub makinesi donunca "sesler" denemesi `tel akustik` için yanlış yere kalıyordu. Aynı yerde kalan başka PR varsa 241 girince canlı dalı alsın.
+- **Rapor:** Sitedeki ziyaret ölçümü gizlilik metninde on dilde anlatılıyor, yayın için onay bekliyor.
