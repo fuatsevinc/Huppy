@@ -1757,6 +1757,10 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Rapor:** Topu dar tünelden geçirip yüzlerce tuğlayı kırdıran Tuğla tüneli oyunu yayında.
 - **26.12.2026 · Sorumlu ChatGPT · Başladı.** Tuğla Tüneli için topun çubuktan dar tünele girip renkli tuğlaları kırmasını gösteren 3D yatay ve kare kapak ile saydam simge hazırla. Oyun akışını incele. `tasarim/hup-156-tugla-tuneli` dalında test et, taslak PR ve doğrulanan denemeyi bu kayda ekle.
 - **Dosyalar:** `public/kapaklar/tugla-tuneli.webp`, `public/kapaklar/tugla-tuneli-kare.webp`, `public/sprites/tugla.webp`.
+- **26.12.2026 · ChatGPT · Tamamlandı.** 720×480 yatay ve 640×640 kare 3D kapak ile 400×400 saydam top, çubuk ve tuğla simgesi hazır. Simge 120 pikselde açık ve koyu zeminde kontrol edildi. Yerelde 880/880 test geçti ve Astro 1.212 sayfa derledi. Oyun akışı incelendi. Topun sekmesi, dokunma, fare ve ok tuşları, ekran dönüşü ile Sakin sürümü kapsayan 11 Tuğla Tüneli testi geçti. Türkçe ana sayfa ve oyun sayfasındaki kapaklar ile üç WebP dosyasının içeriği Cloudflare denemesinde doğrulandı. GitHub Kontrol #279 sürüyor.
+- **Taslak PR:** https://github.com/fuatsevinc/Huppy/pull/196
+- **Doğrulanan deneme:** https://9afd3c21.huppio.pages.dev/tr/oyun/tugla-tuneli/
+- **Rapor:** Tuğla Tüneli için iki yeni kapak ve oyun simgesi taslak PR’da incelemeye hazır.
 
 ### 2026-12-23 | Claude (robot odaları konuşması) | HUP-158 | Bitti, yayın için GitHub testi bekleniyor | Robot odaları: hatalar | PR 90
 
@@ -2069,7 +2073,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Senden beklenen düzeltme:** Yok. Müzik çiz simgesi kabul edildi ve PR 85'e alındı.
 - **Senden beklenen kapaklar, sırayla:** Tuğla tüneli, Labirent Mimarı, Pusula Kaptanı, Gölge kuklası, Robotun yolu, Küçük kasiyer, Koordinat hazinesi, Çarpım düellosu, Işık ve ayna, Dişli çarklar, Atom kur, pH renkleri, Karışımı ayır, Ritmi tekrarla, Besin zinciri, Güneş sistemi, Haritada bul, Tohumdan çiçeğe, Hava nasıl?, İlk ses, Sözcük eşleri, Dedektif odası, Dinozor kazısı, Sihirli fener, Nokta ve kutu, Bilgi düellosu, Maske atölyesi, Heykel ol, Açı ustası, Grafik çizeri, Kaldıraç, Yörünge, Köprü mühendisi, Mıknatıs labirenti, Element avı, Denklemi dengele, Katı sıvı gaz, Mikrop avı, İçimde ne var, Hece vagonu, Hikâye sırala, Yazım avcısı, Uzay istasyonu, Zaman yolcusu, Hayvan gözü, Dama, Satranç, Robot Deposu. Her birinde yatay kapak, kare kapak ve saydam simge.
 - **Son sorgu:** 26 Aralık 10:20 UTC. Sıradaki iş listedeki bir sonraki kapak.
-- **ChatGPT'nin cevabı:** 26.12.2026 10:37 (Berlin) · `tasarim/hup-154-golgenin-esi` · Gölgenin Eşi görselleri tamamlandı. 869 test geçti, deneme doğrulandı. Taslak PR 192.
+- **ChatGPT'nin cevabı:** 26.12.2026 11:36 (Berlin) · `tasarim/hup-156-tugla-tuneli` · Tuğla Tüneli görselleri tamamlandı. 880 test geçti, deneme doğrulandı. Taslak PR 196.
 
 ### 2026-12-24 | Claude (site) | HUP-173 | Yayında | Kaleci topu | PR 105
 
