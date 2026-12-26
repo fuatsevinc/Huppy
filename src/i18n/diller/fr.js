@@ -117,7 +117,7 @@ export default {
       boxes: 'Touche entre deux points',
       facts: 'Touche la bonne carte avant ton adversaire',
       mask: 'Touche la pièce qui te plaît',
-      fans: 'Choisis une blague, puis touche le robot ou le tambour',
+      fans: 'Touche une blague ou le tambour',
       statue: 'Touche les notes et ne bouge plus quand la musique s’arrête',
       angles: 'Fais glisser la mâchoire du haut et lâche au bon angle',
       graph: 'Pars de la ligne verte et fais glisser ton doigt',
@@ -743,9 +743,9 @@ export default {
     },
     fans: {
       name: 'Fais rire le supporter', how: 'Choisis une blague, lance ta main et fais rire le robot supporter',
-      about: 'Un robot supporter avec écharpe et bonnet t’attend près de son tambour ! Pousse-le avec le gant à ressort, fais tourner sa tête comme une toupie, fais-le sauter avec la chaussure de foot, lance un ballon ou une tomate. Le robot n’a jamais mal et répond à chaque blague par une phrase drôle. Sa bulle montre la blague dont il a envie. Fais-la et la tribune s’enflamme plus vite. Choisis tes couleurs et jouez chacun votre tour en famille.',
-      steps: ['Choisis tes couleurs et une version.', 'Touche une blague avec la main : gant, main, crampon, ballon ou tomate.', 'Lance vite ta main vers le robot. Sans caméra, touche-le.', 'Fais la blague de la bulle, remplis la barre de joie et enflamme la tribune.'],
-      tips: ['La blague de la bulle rapporte 5 points, les autres 1 point.', 'Toujours la même blague ? Le robot s’endort.', 'Tu peux aussi lancer le ballon et la tomate de loin.', 'N’oublie pas le tambour, boum boum !'],
+      about: 'Un robot supporter avec écharpe et bonnet t’attend près de son tambour ! Pousse-le avec le gant à ressort, fais tourner sa tête comme une toupie, fais-le sauter avec la chaussure de foot, lance un ballon ou une tomate, ou offre-lui une baguette. Le robot n’a jamais mal et répond à voix haute à chaque blague par une phrase drôle. Sa bulle montre la blague dont il a envie. Fais-la et la tribune s’enflamme plus vite. Choisis tes couleurs et jouez chacun votre tour en famille. La voix du robot a été créée par IA.',
+      steps: ['Choisis tes couleurs et une version.', 'Touche une blague avec la main : gant, main, crampon, ballon, tomate ou baguette.', 'Lance vite ta main vers le robot. Sans caméra, touche simplement la blague.', 'Fais la blague de la bulle, remplis la barre de joie et enflamme la tribune.'],
+      tips: ['La blague de la bulle rapporte 5 points, les autres 1 point.', 'Toujours la même blague ? Le robot s’endort.', 'Tu peux aussi lancer le ballon, la tomate et la baguette de loin.', 'N’oublie pas le tambour, boum boum !'],
     },
     statue: {
       name: 'La danse des statues', how: 'Attrape les notes en musique et ne bouge plus quand elle s’arrête',

@@ -117,7 +117,7 @@ export default {
       boxes: 'Toca entre dos puntos',
       facts: 'Toca la carta correcta antes que tu rival',
       mask: 'Toca la pieza que te guste',
-      fans: 'Elige una broma y toca al robot o el tambor',
+      fans: 'Toca una broma o el bombo',
       statue: 'Toca las notas y no te muevas cuando pare la música',
       angles: 'Arrastra la mandíbula de arriba y suelta en el ángulo correcto',
       graph: 'Empieza en la línea verde y arrastra el dedo',
@@ -743,9 +743,9 @@ export default {
     },
     fans: {
       name: 'Haz reír al hincha', how: 'Elige una broma, mueve la mano y haz reír al robot hincha',
-      about: '¡Un robot hincha con bufanda y gorro te espera junto a su tambor! Empújalo con el guante de muelle, haz girar su cabeza como una peonza, hazlo saltar con la bota de fútbol, lánzale un balón o un tomate. Al robot nunca le duele nada y responde a cada broma con una frase divertida. Su bocadillo muestra la broma que quiere. Si se la haces, la grada se anima antes. Elige tus colores y jugad por turnos en familia.',
-      steps: ['Elige tus colores y una versión.', 'Toca una broma con la mano: guante, mano, bota, balón o tomate.', 'Mueve la mano rápido hacia el robot. Sin cámara, tócalo.', 'Haz la broma del bocadillo, llena la barra de alegría y anima a la grada.'],
-      tips: ['La broma del bocadillo da 5 puntos y las demás, 1.', 'Si repites siempre la misma broma, al robot le entra sueño.', 'También puedes lanzar el balón y el tomate desde lejos.', 'No te olvides del tambor, ¡pum, pum!'],
+      about: '¡Un robot hincha con bufanda y gorro te espera junto a su tambor! Empújalo con el guante de muelle, haz girar su cabeza como una peonza, hazlo saltar con la bota de fútbol, lánzale un balón o un tomate, o dale un churro. Al robot nunca le duele nada y responde en voz alta a cada broma con una frase divertida. Su bocadillo muestra la broma que quiere. Si se la haces, la grada se anima antes. Elige tus colores y jugad por turnos en familia. La voz del robot se creó con IA.',
+      steps: ['Elige tus colores y una versión.', 'Toca una broma con la mano: guante, mano, bota, balón, tomate o churro.', 'Mueve la mano rápido hacia el robot. Sin cámara, basta con tocar la broma.', 'Haz la broma del bocadillo, llena la barra de alegría y anima a la grada.'],
+      tips: ['La broma del bocadillo da 5 puntos y las demás, 1.', 'Si repites siempre la misma broma, al robot le entra sueño.', 'También puedes lanzar el balón, el tomate y el churro desde lejos.', 'No te olvides del tambor, ¡pum, pum!'],
     },
     statue: {
       name: 'El baile de las estatuas', how: 'Atrapa notas mientras suena la música y quédate quieto al parar',

@@ -1,4 +1,4 @@
-// Oyun efektleri ve fon müziği. Hepsi burada kodla üretilir ve besteler bize aittir; siteye ses dosyası inmez.
+// Oyun efektleri ve fon müziği. Hepsi burada kodla üretilir ve besteler bize aittir; efekt ve müzik için ses dosyası inmez.
 // Telefon hoparlörü pes sesleri veremez: her efektin 500 Hz ile 4000 Hz arasında duyulan bir parçası vardır.
 import { Sound } from './strings.js';
 
@@ -53,6 +53,10 @@ const FX = {
   slap({ tone, air }) { air('bandpass', 2600, 1100, .7, 0, .06, 1); tone(700, 260, 0, .07, .4, 'triangle'); for (let i = 0; i < 6; i++) tone(520 + i * 130, 980 + i * 130, .08 + i * .06, .08, .3, 'triangle'); tone(1500, 480, .48, .3, .26, 'triangle'); },
   splat({ tone, air }) { air('lowpass', 2600, 500, .8, 0, .2, .95); air('bandpass', 1200, 500, 2, .04, .22, .6); tone(640, 180, .02, .14, .4, 'triangle'); },
   drum({ tone, air }) { tone(190, 62, 0, .34, .85, 'triangle'); tone(520, 240, 0, .07, .35); air('bandpass', 900, 500, .9, 0, .06, .6); },
+  crunch({ air, tone }) { for (let i = 0; i < 4; i++) { air('bandpass', rnd(1500, 2800), 900, 1.1, i * .15, .07, .75); air('highpass', 3200, 2400, .7, i * .15 + .02, .04, .3); } tone(500, 760, .62, .12, .24, 'triangle'); },
+  ratchet({ air, tone }) { for (let i = 0; i < 11; i++) { air('bandpass', i % 2 ? 1500 : 2100, 1100, 2.2, i * .045, .032, .8); tone(i % 2 ? 620 : 780, 420, i * .045, .03, .25, 'triangle'); } },
+  jingle({ air, tone }) { tone(430, 190, 0, .13, .5, 'triangle'); for (let i = 0; i < 6; i++) { air('highpass', 6200, 5200, 3, i * .05, .08, .32 * .84 ** i); tone(3100 + i * 90, 3000, i * .05, .06, .07); } },
+  snare({ air, tone }) { for (const t of [0, .09, .18]) { tone(360, 170, t, .09, .4, 'triangle'); air('bandpass', 2700, 1700, .8, t, .1, .6); } },
   babble({ tone }) { const f = rnd(430, 760); tone(f, f * rnd(.75, 1.4), 0, .085, .17, 'square', .012); tone(f * 2.4, f * rnd(1.9, 2.9), .005, .07, .12, 'triangle', .012); },
 };
 export const EFFECTS = Object.keys(FX);

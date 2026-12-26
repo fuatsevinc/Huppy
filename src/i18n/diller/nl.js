@@ -117,7 +117,7 @@ export default {
       boxes: 'Tik tussen twee punten',
       facts: 'Tik eerder dan je tegenstander op de juiste kaart',
       mask: 'Tik op het onderdeel dat je leuk vindt',
-      fans: 'Kies een grap en tik op de robot of de trommel',
+      fans: 'Tik op een grap of op de trommel',
       statue: 'Tik op de noten en sta stil als de muziek stopt',
       angles: 'Sleep de bovenkaak en laat los bij de juiste hoek',
       graph: 'Begin bij de groene lijn en sleep je vinger',
@@ -743,9 +743,9 @@ export default {
     },
     fans: {
       name: 'Laat de fan lachen', how: 'Kies een grap, zwaai met je hand en laat de robotfan lachen',
-      about: 'Een robotfan met sjaal en muts staat bij zijn trommel op je te wachten! Duw hem met de veerhandschoen, laat zijn hoofd tollen, laat hem opspringen met de voetbalschoen, gooi een bal of een tomaat. De robot heeft nooit pijn en zegt bij elke grap iets grappigs. In zijn tekstballon zie je welke grap hij wil. Doe je die, dan gaat de tribune sneller los. Kies je eigen kleuren en speel om de beurt met het hele gezin.',
-      steps: ['Kies je kleuren en een versie.', 'Raak met je hand een grap aan: handschoen, hand, voetbalschoen, bal of tomaat.', 'Zwaai je hand snel naar de robot. Zonder camera tik je hem aan.', 'Doe de grap uit de tekstballon, vul de balk en laat de tribune juichen.'],
-      tips: ['De grap uit de tekstballon levert 5 punten op, een andere 1.', 'Steeds dezelfde grap maakt de robot slaperig.', 'De bal en de tomaat kun je ook van een afstand gooien.', 'Vergeet de trommel niet, boem boem!'],
+      about: 'Een robotfan met sjaal en muts staat bij zijn trommel op je te wachten! Duw hem met de veerhandschoen, laat zijn hoofd tollen, laat hem opspringen met de voetbalschoen, gooi een bal of een tomaat of geef hem een stroopwafel. De robot heeft nooit pijn en zegt bij elke grap hardop iets grappigs. In zijn tekstballon zie je welke grap hij wil. Doe je die, dan gaat de tribune sneller los. Kies je eigen kleuren en speel om de beurt met het hele gezin. De stem van de robot is met AI gemaakt.',
+      steps: ['Kies je kleuren en een versie.', 'Raak met je hand een grap aan: handschoen, hand, voetbalschoen, bal, tomaat of stroopwafel.', 'Zwaai je hand snel naar de robot. Zonder camera tik je gewoon op de grap.', 'Doe de grap uit de tekstballon, vul de balk en laat de tribune juichen.'],
+      tips: ['De grap uit de tekstballon levert 5 punten op, een andere 1.', 'Steeds dezelfde grap maakt de robot slaperig.', 'De bal, de tomaat en de stroopwafel kun je ook van een afstand gooien.', 'Vergeet de trommel niet, boem boem!'],
     },
     statue: {
       name: 'Stopdans', how: 'Vang noten terwijl de muziek speelt en sta stil als ze stopt',

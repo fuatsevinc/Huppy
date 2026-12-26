@@ -117,7 +117,7 @@ export default {
       boxes: 'Tap between two dots',
       facts: 'Tap the right card before your rival',
       mask: 'Tap the part you like',
-      fans: 'Pick a prank, then tap the robot or the drum',
+      fans: 'Tap a prank or the rattle',
       statue: 'Tap the notes, keep still when the music stops',
       angles: 'Drag the upper jaw and let go at the right angle',
       graph: 'Start at the green line and drag your finger',
@@ -743,9 +743,9 @@ export default {
     },
     fans: {
       name: 'Make the Fan Laugh', how: 'Pick a prank, swing your hand and make the robot fan laugh',
-      about: 'A robot fan in a scarf and bobble hat is waiting by his drum! Boop him with the springy glove, spin his head like a top, make him hop with the football boot, bounce a ball or throw a tomato. Nothing ever hurts the robot, and he has a funny line for every prank. His speech bubble shows the prank he wants next. Give him that one and the crowd goes wild sooner. Pick your own colours and take turns with the whole family.',
-      steps: ['Pick your colours and a version.', 'Touch a prank with your hand: glove, hand, boot, ball or tomato.', 'Swing your hand quickly towards the robot. Without a camera, tap him.', 'Do the prank in the bubble, fill the joy bar and get the crowd cheering.'],
-      tips: ['The prank in the bubble scores 5 points, any other scores 1.', 'Keep doing the same prank and the robot gets sleepy.', 'You can throw the ball and the tomato from a distance too.', 'Don’t forget the drum, boom boom!'],
+      about: 'A robot fan in a scarf and bobble hat is waiting with his football rattle! Boop him with the springy glove, spin his head like a top, make him hop with the football boot, bounce a ball, throw a tomato or hand him a pie. Nothing ever hurts the robot, and he answers every prank out loud with a funny line. His speech bubble shows the prank he wants next. Give him that one and the crowd goes wild sooner. Pick your own colours and take turns with the whole family. The robot’s voice was made with AI.',
+      steps: ['Pick your colours and a version.', 'Touch a prank with your hand: glove, hand, boot, ball, tomato or pie.', 'Swing your hand quickly towards the robot. Without a camera, just tap the prank.', 'Do the prank in the bubble, fill the joy bar and get the crowd cheering.'],
+      tips: ['The prank in the bubble scores 5 points, any other scores 1.', 'Keep doing the same prank and the robot gets sleepy.', 'You can throw the ball, the tomato and the pie from a distance too.', 'Don’t forget the rattle, clack clack!'],
     },
     statue: {
       name: 'Freeze Dance', how: 'Catch notes while the music plays, freeze when it stops',

@@ -11,5 +11,7 @@
   Cache-Control: public, max-age=86400
 /kucuk/*
   Cache-Control: public, max-age=86400
+/ses/*
+  Cache-Control: public, max-age=86400
 /sprites/*
   Cache-Control: public, max-age=86400

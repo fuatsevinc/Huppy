@@ -119,7 +119,7 @@ export default {
       boxes: 'İki noktanın arasına dokun',
       facts: 'Doğru karta rakibinden önce dokun',
       mask: 'Beğendiğin parçaya dokun',
-      fans: 'Şakanı seç, sonra robota ya da davula dokun',
+      fans: 'Şakanın düğmesine ya da davula dokun',
       statue: 'Notalara dokun, müzik susunca parmağını oynatma',
       angles: 'Üst çeneyi sürükle, doğru yerde bırak',
       graph: 'Yeşil çizgiden başlayıp parmağını sürükle',
@@ -745,9 +745,9 @@ export default {
     },
     fans: {
       name: 'Taraftarı güldür', how: 'Şakanı seç, elini savur, robot taraftarı güldür',
-      about: 'Atkısını, beresini kapmış bir robot taraftar davulunun başında seni bekliyor! Yaylı eldivenle dokun, kafasını topaç gibi döndür, kramponla havaya zıplat, top sektir ya da domates at. Robotun canı hiç yanmaz, her şakaya komik bir söz söyler. Hangi şakayı istediğini balonunda gösterir; istediğini yaparsan tribün daha çabuk coşar. Renklerini kendin seç, ailece sırayla oyna.',
-      steps: ['Renklerini ve sürümünü seç.', 'Elinle bir şaka malzemesine dokun: eldiven, el, krampon, top ya da domates.', 'Elini robota doğru hızlıca savur. Kamerasız oynarken robota dokun.', 'Balondaki şakayı yap, neşe çubuğunu doldur ve tribünü coştur.'],
-      tips: ['Balondaki şaka 5 puan, ötekiler 1 puan getirir.', 'Hep aynı şakayı yaparsan robotun uykusu gelir.', 'Topu ve domatesi uzaktan da atabilirsin.', 'Davula vurmayı unutma, güm güm!'],
+      about: 'Atkısını, beresini kapmış bir robot taraftar davulunun başında seni bekliyor! Yaylı eldivenle dokun, kafasını topaç gibi döndür, kramponla havaya zıplat, top sektir, domates at ya da simit ver. Robotun canı hiç yanmaz, her şakaya sesli ve komik bir cevap verir. Hangi şakayı istediğini balonunda gösterir; istediğini yaparsan tribün daha çabuk coşar. Renklerini kendin seç, ailece sırayla oyna. Robotun sesi yapay zekâyla hazırlandı.',
+      steps: ['Renklerini ve sürümünü seç.', 'Elinle bir şaka malzemesine dokun: eldiven, el, krampon, top, domates ya da simit.', 'Elini robota doğru hızlıca savur. Kamerasız oynarken şakanın düğmesine dokunman yeter.', 'Balondaki şakayı yap, neşe çubuğunu doldur ve tribünü coştur.'],
+      tips: ['Balondaki şaka 5 puan, ötekiler 1 puan getirir.', 'Hep aynı şakayı yaparsan robotun uykusu gelir.', 'Topu, domatesi ve simidi uzaktan da atabilirsin.', 'Davula vurmayı unutma, güm güm!'],
     },
     statue: {
       name: 'Heykel ol', how: 'Müzik çalarken notaları yakala, müzik susunca kıpırdama',

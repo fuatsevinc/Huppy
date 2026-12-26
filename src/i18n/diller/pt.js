@@ -117,7 +117,7 @@ export default {
       boxes: 'Toque entre dois pontos',
       facts: 'Toque na carta certa antes do adversário',
       mask: 'Toque na peça de que você gosta',
-      fans: 'Escolha uma brincadeira e toque no robô ou no tambor',
+      fans: 'Toque numa brincadeira ou no pandeiro',
       statue: 'Toque nas notas e fique parado quando a música parar',
       angles: 'Arraste o maxilar de cima e solte no ângulo certo',
       graph: 'Comece na linha verde e arraste o dedo',
@@ -743,9 +743,9 @@ export default {
     },
     fans: {
       name: 'Faça o torcedor rir', how: 'Escolha uma brincadeira, mexa a mão e faça o robô torcedor rir',
-      about: 'Um robô torcedor de cachecol e gorro espera você ao lado do tambor! Empurre com a luva de mola, gire a cabeça dele como um pião, faça ele pular com a chuteira, jogue uma bola ou um tomate. O robô nunca se machuca e responde a cada brincadeira com uma frase engraçada. O balão mostra a brincadeira que ele quer. Faça essa e a torcida vibra mais cedo. Escolha suas cores e joguem em família, um de cada vez.',
-      steps: ['Escolha suas cores e uma versão.', 'Toque numa brincadeira com a mão: luva, mão, chuteira, bola ou tomate.', 'Mexa a mão rápido na direção do robô. Sem câmera, toque nele.', 'Faça a brincadeira do balão, encha a barra de alegria e agite a torcida.'],
-      tips: ['A brincadeira do balão vale 5 pontos, as outras valem 1.', 'Se você repetir sempre a mesma, o robô fica com sono.', 'Você também pode jogar a bola e o tomate de longe.', 'Não se esqueça do tambor, bum bum!'],
+      about: 'Um robô torcedor de cachecol e gorro espera você com o pandeiro! Empurre com a luva de mola, gire a cabeça dele como um pião, faça ele pular com a chuteira, jogue uma bola ou um tomate, ou dê um pão de queijo. O robô nunca se machuca e responde em voz alta a cada brincadeira com uma frase engraçada. O balão mostra a brincadeira que ele quer. Faça essa e a torcida vibra mais cedo. Escolha suas cores e joguem em família, um de cada vez. A voz do robô foi criada com IA.',
+      steps: ['Escolha suas cores e uma versão.', 'Toque numa brincadeira com a mão: luva, mão, chuteira, bola, tomate ou pão de queijo.', 'Mexa a mão rápido na direção do robô. Sem câmera, basta tocar na brincadeira.', 'Faça a brincadeira do balão, encha a barra de alegria e agite a torcida.'],
+      tips: ['A brincadeira do balão vale 5 pontos, as outras valem 1.', 'Se você repetir sempre a mesma, o robô fica com sono.', 'Você também pode jogar a bola, o tomate e o pão de queijo de longe.', 'Não se esqueça do pandeiro, tchá tchá!'],
     },
     statue: {
       name: 'Dança da estátua', how: 'Pegue as notas com a música e fique parado quando ela parar',

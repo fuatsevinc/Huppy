@@ -1,5 +1,5 @@
 // Önceden hazırlanmış konuşma: bir dilin bütün sözleri tek dosyada, sitenin kendi sunucusundadır. Telefonun kendi okuma sesi kullanılmaz, çünkü her cihazda yoktur.
-// Dosya: ilk dört bayt başlığın uzunluğu, sonra başlık [[söz, bayt, saniye], ...], sonra sözlerin mp3 parçaları. tools/ses/paketle.py üretir.
+// Dosya: ilk dört bayt başlığın uzunluğu, sonra başlık [[söz, bayt, saniye], ...], sonra sözlerin mp3 parçaları. tools/ses/ ile üretilir.
 export function unpack(buffer) {
   const n = new DataView(buffer).getUint32(0, true), clips = new Map(); let at = 4 + n;
   for (const [text, bytes, time] of JSON.parse(new TextDecoder().decode(new Uint8Array(buffer, 4, n)))) { clips.set(text, { at, bytes, time }); at += bytes; }

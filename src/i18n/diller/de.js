@@ -117,7 +117,7 @@ export default {
       boxes: 'Tippe zwischen zwei Punkte',
       facts: 'Tippe vor deinem Gegner auf die richtige Karte',
       mask: 'Tippe auf das Teil, das dir gefällt',
-      fans: 'Wähle einen Streich und tippe auf den Roboter oder die Trommel',
+      fans: 'Tippe auf einen Streich oder auf die Pauke',
       statue: 'Tippe auf die Noten und halt still, wenn die Musik stoppt',
       angles: 'Zieh den Oberkiefer und lass beim richtigen Winkel los',
       graph: 'Starte an der grünen Linie und zieh den Finger',
@@ -743,9 +743,9 @@ export default {
     },
     fans: {
       name: 'Bring den Fan zum Lachen', how: 'Wähle einen Streich, schwing die Hand und bring den Roboter-Fan zum Lachen',
-      about: 'Ein Roboter-Fan mit Schal und Mütze wartet an seiner Trommel auf dich! Stups ihn mit dem Federhandschuh, dreh seinen Kopf wie einen Kreisel, lass ihn mit dem Fußballschuh hüpfen, wirf einen Ball oder eine Tomate. Dem Roboter tut nichts weh, und er hat auf jeden Streich einen lustigen Spruch. In der Sprechblase zeigt er, was er sich wünscht. Erfüllst du den Wunsch, jubelt die Tribüne schneller. Such dir deine Farben aus und spielt abwechselnd mit der ganzen Familie.',
-      steps: ['Wähle deine Farben und eine Variante.', 'Berühre mit der Hand einen Streich: Handschuh, Hand, Fußballschuh, Ball oder Tomate.', 'Schwing die Hand schnell zum Roboter. Ohne Kamera tippst du ihn an.', 'Mach den Streich aus der Sprechblase, fülle den Balken und bring die Tribüne zum Jubeln.'],
-      tips: ['Der gewünschte Streich bringt 5 Punkte, jeder andere 1 Punkt.', 'Immer derselbe Streich macht den Roboter müde.', 'Ball und Tomate kannst du auch aus der Ferne werfen.', 'Vergiss die Trommel nicht, bumm bumm!'],
+      about: 'Ein Roboter-Fan mit Schal und Mütze wartet an seiner Pauke auf dich! Stups ihn mit dem Federhandschuh, dreh seinen Kopf wie einen Kreisel, lass ihn mit dem Fußballschuh hüpfen, wirf einen Ball oder eine Tomate oder gib ihm eine Brezel. Dem Roboter tut nichts weh, und er antwortet auf jeden Streich laut mit einem lustigen Spruch. In der Sprechblase zeigt er, was er sich wünscht. Erfüllst du den Wunsch, jubelt die Tribüne schneller. Such dir deine Farben aus und spielt abwechselnd mit der ganzen Familie. Die Stimme des Roboters wurde mit KI erzeugt.',
+      steps: ['Wähle deine Farben und eine Variante.', 'Berühre mit der Hand einen Streich: Handschuh, Hand, Fußballschuh, Ball, Tomate oder Brezel.', 'Schwing die Hand schnell zum Roboter. Ohne Kamera tippst du einfach auf den Streich.', 'Mach den Streich aus der Sprechblase, fülle den Balken und bring die Tribüne zum Jubeln.'],
+      tips: ['Der gewünschte Streich bringt 5 Punkte, jeder andere 1 Punkt.', 'Immer derselbe Streich macht den Roboter müde.', 'Ball, Tomate und Brezel kannst du auch aus der Ferne werfen.', 'Vergiss die Pauke nicht, bumm bumm!'],
     },
     statue: {
       name: 'Stopptanz', how: 'Fang Noten, solange die Musik spielt, und steh still, wenn sie stoppt',

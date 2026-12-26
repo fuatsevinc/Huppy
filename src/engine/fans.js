@@ -1,16 +1,17 @@
 // Taraftarı güldür: atkılı, bereli robot taraftara yaylı eldiven, el, krampon, top ve domatesle şaka yapılır; robot hiç üzülmez, her şakaya komik bir söz söyler.
 // Kulüp adı ve arma yoktur, yalnızca renkler. Sözler ve renkler sayfanın diline göre fan-lines.js içindedir.
 import { GAMES, Game, SPRITES, sprite, sticker } from './games.js';
-import { LINES, TEAMS } from './fan-lines.js';
+import { FOOD, LINES, TEAMS } from './fan-lines.js';
+import { drawFood, drawPlay, playSound } from './fan-props.js';
 import { Voice } from './voice.js';
 import { T } from '../i18n/oyun.js';
 const TAU = Math.PI * 2, INK = '#1c1430', FONT = 'Rubik,system-ui,sans-serif', clamp = (v, a, b) => Math.min(b, Math.max(a, v)), rnd = (a, b) => a + Math.random() * (b - a), dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y), pick = a => a[Math.random() * a.length | 0];
 export const pageLang = () => { const l = (globalThis.document?.documentElement?.lang || 'tr').slice(0, 2); return LINES[l] ? l : 'en'; };
-export const TOOLS = ['glove', 'spin', 'foot', 'ball', 'tomato'];
+export const TOOLS = ['glove', 'spin', 'foot', 'ball', 'tomato', 'food'];
 // need: tribünün coşması için gereken neşe. sway: robotun iki yana gidişi, kendi boyuna göre.
 export const RULES = { klasik: { need: 12, sway: .16 }, serbest: { need: 12, sway: .05 } };
 export const WISH = 5, PARTY = 10;   // robotun istediği şakanın ve coşan tribünün puanı
-const FLY = { glove: .16, spin: .14, foot: .16, ball: .34, tomato: .34 }, COOL = .38;
+const FLY = { glove: .16, spin: .14, foot: .16, ball: .34, tomato: .34, food: .36 }, THROWN = new Set(['ball', 'tomato', 'food']), EAT = 1.5, COOL = .38;
 GAMES.push({ id: 'fans', icon: 'taraftar', art: ['robot-uzgun', 'robot-merhaba', 'robot-tamam', 'robot-sevinc', 'robot-uyku', 'boks', 'eldiven', 'futbol'], front: true, load: async root => new Voice(`${root}ses/taraftar/${pageLang()}.bin?v=1`), kinds: TEAMS[pageLang()], modes: [{ id: 'klasik', def: { time: 60 }, stars: [25, 80, 160] }, { id: 'serbest', def: { free: true } }] });
 SPRITES.push('taraftar');
 
@@ -18,9 +19,9 @@ Object.assign(Game.prototype, {
   // Yerler her karede ekrana göre bulunur. bot: robotun ortası ve boyu (z), sprite'ın 400 birimlik karesi z'ye oturur.
   fansPlace() {
     const { U, W, H } = this, wide = W > H, Q = this.fans_, sway = Math.sin((Q?.clock || 0) * 1.1) * RULES[this.mode.id].sway;
-    if (wide) { const z = Math.min(H * .8, W * .48), x = W * .64 + sway * z, r = Math.min(H * .07, W * .05); return { z, x, y: H * .97 - z / 2, drum: { x: W * .4, y: H * .97 - z * .27, r: z * .25 }, tray: TOOLS.map((id, i) => ({ id, x: W * .075, y: H * (.315 + i * .15), r })), bubble: { x: W * .335, y: H * .33, w: W * .3 }, meter: { x: W * .4, y: H * .075, w: W * .22 } }; }
+    if (wide) { const z = Math.min(H * .8, W * .48), x = W * .64 + sway * z, r = Math.min(H * .058, W * .05); return { z, x, y: H * .97 - z / 2, drum: { x: W * .4, y: H * .97 - z * .27, r: z * .25 }, tray: TOOLS.map((id, i) => ({ id, x: W * .075, y: H * (.28 + i * .13), r })), bubble: { x: W * .335, y: H * .33, w: W * .3 }, meter: { x: W * .4, y: H * .075, w: W * .22 } }; }
     const trayY = H - U * .3, base = trayY - U * .13, z = Math.min(W * .86, Math.max(U * .45, base - U * .76)), x = W * .57 + sway * z;
-    return { z, x, y: base - z / 2, drum: { x: W * .19, y: base - z * .2, r: Math.min(z * .22, W * .17) }, tray: TOOLS.map((id, i) => ({ id, x: W * (.115 + i * .1925), y: trayY, r: U * .076 })), bubble: { x: W * .42, y: U * .57, w: W * .76 }, meter: { x: W * .5, y: U * .42, w: W * .6 } };
+    return { z, x, y: base - z / 2, drum: { x: W * .19, y: base - z * .2, r: Math.min(z * .22, W * .17) }, tray: TOOLS.map((id, i) => ({ id, x: W * (.097 + i * .1612), y: trayY, r: U * .067 })), bubble: { x: W * .42, top: U * .465, w: W * .76 }, meter: { x: W * .5, y: U * .42, w: W * .6 } };
   },
   fansSpots() { const P = this.fansPlace(); return [...P.tray, { id: 'head', x: P.x, y: P.y - P.z * .14 }, { id: 'body', x: P.x, y: P.y + P.z * .24 }, { id: 'drum', x: P.drum.x, y: P.drum.y }]; },
   // Noktanın robotun neresine geldiği: baş, gövde, davul ya da boş.
@@ -37,7 +38,7 @@ Object.assign(Game.prototype, {
   // Sesli söz yarıda kesilmez: araya giren şakanın sözü bitince söylenir. Yalnızca boş laf kesilir, bir de tribün coşunca.
   fansSay(key) {
     const Q = this.fans_; if (Q.voice && Q.talk > 0 && Q.key !== 'idle' && key !== 'win') { if (key !== 'idle') Q.next = { key, at: Q.clock }; return; }
-    const L = LINES[pageLang()], all = [...L[key], ...key === 'idle' ? Q.team.lines || [] : []], fresh = all.filter(s => !Q.recent.includes(s)), s = pick(fresh.length ? fresh : all);
+    const L = LINES[pageLang()], all = [...key === 'food' ? FOOD[pageLang()].lines : L[key], ...key === 'idle' ? Q.team.lines || [] : []], fresh = all.filter(s => !Q.recent.includes(s)), s = pick(fresh.length ? fresh : all);
     Q.recent = [...Q.recent, s].slice(-4); Q.say = { s, t: 0 }; const voice = this.view?.scene?.say(s, this.sound) || 0; Q.voice = voice > 0; Q.talk = voice || clamp(s.length * .05, .6, 1.7); Q.key = key; Q.next = null; Q.beat = 0; Q.quiet = 0;
   },
   fansWish() { const Q = this.fans_; Q.wish = pick(TOOLS.filter(t => t !== Q.wish && t !== Q.last)); Q.asked = 0; },
@@ -48,7 +49,7 @@ Object.assign(Game.prototype, {
     this.stars = this.mode.stars; this.fansStart(); const Q = this.fans_, { U } = this, P = this.fansPlace(); Q.clock += dt; Q.drum += dt; Q.asked += dt; Q.quiet = Q.talk > 0 ? 0 : Q.quiet + dt; if (Q.re) Q.re.t += dt; if (Q.say) Q.say.t += dt;
     for (const s of Q.splats) s.t += dt; Q.splats = Q.splats.filter(s => s.t < 3.2);
     // Robot sözü sesli söyler (voice.js). Ses dosyası inmediyse kodla üretilen "bıdı bıdı" sesi çalar, söz yazıyla okunur.
-    if (Q.talk > 0) { Q.talk -= dt; if (Q.talk <= 0 && Q.next && Q.clock - Q.next.at < 1.2) this.fansSay(Q.next.key); else if (!Q.voice && (Q.beat -= dt) <= 0) { Q.beat = rnd(.09, .15); this.say('babble', rnd(.8, 1.45)); } }
+    if (Q.talk > 0) { Q.talk -= dt; if (Q.talk <= 0 && Q.next && Q.clock - Q.next.at < 2.5) this.fansSay(Q.next.key); else if (!Q.voice && (Q.beat -= dt) <= 0) { Q.beat = rnd(.09, .15); this.say('babble', rnd(.8, 1.45)); } }
     if (Q.party > 0 && (Q.party -= dt) <= 0) { Q.joy = 0; this.fansWish(); }
     if (Q.quiet > 4 && !(Q.party > 0)) this.fansSay('idle');
     const live = new Set(hands.map(h => h.id)); for (const m of [Q.own, Q.way, Q.cool]) for (const k of m.keys()) if (!live.has(k) && k !== 'düğme') m.delete(k);
@@ -61,16 +62,16 @@ Object.assign(Game.prototype, {
       const a = way[0], s = Math.max(.05, Q.clock - a.t), v = { x: (h.c.x - a.x) / s, y: (h.c.y - a.y) / s }, speed = Math.hypot(v.x, v.y), tool = this.fansTool(h), part = this.fansPart(h.c, h.hs * .35, P);
       if (part && speed > U * .55) { this.fansHit(tool, h.c, Math.sign(v.x) || 1); Q.cool.set(h.id, COOL); }
       // Top ve domates uzaktan da atılır: el robota doğru hızla savrulunca elden çıkar.
-      else if (!part && (tool === 'ball' || tool === 'tomato') && speed > U * 1.5) { const to = { x: P.x - h.c.x, y: P.y - h.c.y }, d = Math.hypot(to.x, to.y) || 1, cos = (v.x * to.x + v.y * to.y) / (speed * d); if (cos > .6) { const k = d / speed, aim = { x: h.c.x + v.x * k, y: h.c.y + v.y * k }; this.fansShoot(tool, h.c, { x: (aim.x + P.x * 2) / 3, y: (aim.y + (P.y - P.z * .05) * 2) / 3 }); Q.cool.set(h.id, .6); } }
+      else if (!part && THROWN.has(tool) && speed > U * 1.5) { const to = { x: P.x - h.c.x, y: P.y - h.c.y }, d = Math.hypot(to.x, to.y) || 1, cos = (v.x * to.x + v.y * to.y) / (speed * d); if (cos > .6) { const k = d / speed, aim = { x: h.c.x + v.x * k, y: h.c.y + v.y * k }; this.fansShoot(tool, h.c, { x: (aim.x + P.x * 2) / 3, y: (aim.y + (P.y - P.z * .05) * 2) / 3 }); Q.cool.set(h.id, .6); } }
     }
     for (const s of Q.shots) { s.t += dt; if (s.t >= FLY[s.tool]) { s.dead = true; this.fansHit(s.tool, s.to, Math.sign(s.to.x - s.from.x) || 1); } } Q.shots = Q.shots.filter(s => !s.dead);
   },
-  fansShoot(tool, from, to) { const Q = this.fans_; if (Q.shots.length > 4) return; Q.shots.push({ tool, from: { ...from }, to: { ...to }, t: 0 }); const thrown = tool === 'ball' || tool === 'tomato'; this.say(thrown ? 'launch' : 'whoosh', 1.3); },
+  fansShoot(tool, from, to) { const Q = this.fans_; if (Q.shots.length > 4) return; Q.shots.push({ tool, from: { ...from }, to: { ...to }, t: 0 }); const thrown = THROWN.has(tool); this.say(thrown ? 'launch' : 'whoosh', 1.3); },
   fansHit(tool, at, dir) {
     const Q = this.fans_, P = this.fansPlace(), part = this.fansPart(at, this.U * .02, P), party = Q.party > 0; if (tool === 'tomato' && part) Q.splats.push({ part, u: (at.x - (part === 'drum' ? P.drum.x : P.x)) / P.z, v: (at.y - (part === 'drum' ? P.drum.y : P.y)) / P.z, a: rnd(0, 6), t: 0 }), Q.splats.splice(0, Q.splats.length - 6);
-    if (tool === 'tomato') this.burst(at.x, at.y, '#f0352b', 18); if (tool === 'ball') this.bits.push({ ball: true, x: at.x, y: at.y, vx: -dir * this.U * rnd(.5, .9), vy: -this.U * rnd(.5, .8), r: this.U * .05, a: 0, spin: -dir * 9, age: 0, life: 1.1 });
-    if (!part) return; if (part === 'drum') { Q.drum = 0; this.say('drum'); if (tool === 'tomato') this.say('splat'); if (!party) this.fansSay('drum'); this.gain(1, P.drum.x, P.drum.y - P.drum.r); this.fansJoy(.5); return; }
-    this.say({ glove: 'boing', spin: 'slap', foot: 'kick', ball: 'bonk', tomato: 'splat' }[tool]); Q.re = { tool, part, dir, t: 0 }; Q.hits++; if (tool === 'glove' || tool === 'foot') this.burst(at.x, at.y, '#ffcb2e', 12); if (party) return;
+    if (tool === 'food' && part) this.burst(P.x, P.y - P.z * .02, '#f3c377', 14); if (tool === 'tomato') this.burst(at.x, at.y, '#f0352b', 18); if (tool === 'ball') this.bits.push({ ball: true, x: at.x, y: at.y, vx: -dir * this.U * rnd(.5, .9), vy: -this.U * rnd(.5, .8), r: this.U * .05, a: 0, spin: -dir * 9, age: 0, life: 1.1 });
+    if (!part) return; if (part === 'drum') { Q.drum = 0; this.say(playSound(pageLang())); if (tool === 'tomato') this.say('splat'); if (!party) this.fansSay('drum'); this.gain(1, P.drum.x, P.drum.y - P.drum.r); this.fansJoy(.5); return; }
+    this.say({ glove: 'boing', spin: 'slap', foot: 'kick', ball: 'bonk', tomato: 'splat', food: 'crunch' }[tool]); Q.re = { tool, part, dir, t: 0 }; Q.hits++; if (tool === 'glove' || tool === 'foot') this.burst(at.x, at.y, '#ffcb2e', 12); if (party) return;
     Q.same = tool === Q.last ? Q.same + 1 : 1; Q.last = tool; const wish = tool === Q.wish; if (wish) { this.streak(at.x, at.y); this.say('star'); this.fansWish(); } this.gain(wish ? WISH : 1, at.x, at.y - this.U * .06); this.fansSay(tool);
     this.fansJoy(wish ? 2 : Q.same > 3 ? .25 : 1);
   },
@@ -83,9 +84,9 @@ Object.assign(Game.prototype, {
   fansDraw(x) {
     if (this.over) return; if (!this.fans_) this.fansStart(); const Q = this.fans_, { U, W, H } = this, P = this.fansPlace(), t = this.clock, { a, b } = Q.team, party = Q.party > 0; x.save(); x.lineCap = x.lineJoin = 'round';
     if (this.touch) stands(x, W, H, a, b, t, party ? 1 : Q.joy / RULES[this.mode.id].need * .4);
-    drawDrum(x, P.drum.x, P.drum.y, P.drum.r, a, b, Q.drum); for (const s of Q.splats) if (s.part === 'drum') splat(x, P.drum.x + s.u * P.z, P.drum.y + s.v * P.z, P.z * .1, s);
+    if (!drawPlay(x, pageLang(), P.drum.x, P.drum.y, P.drum.r, a, b, Q.drum)) drawDrum(x, P.drum.x, P.drum.y, P.drum.r, a, b, Q.drum); else ring(x, P.drum, Q.drum); for (const s of Q.splats) if (s.part === 'drum') splat(x, P.drum.x + s.u * P.z, P.drum.y + s.v * P.z, P.z * .1, s);
     drawFan(x, P.x, P.y, P.z, { a, b, t, re: Q.re, party, talk: Q.talk > 0, mouth: Q.voice && Q.talk > 0 ? this.view?.scene?.level() || 0 : null, bored: Q.same > 3, splats: Q.splats.filter(s => s.part !== 'drum') });
-    for (const s of Q.shots) { const f = clamp(s.t / FLY[s.tool], 0, 1), arc = s.tool === 'ball' || s.tool === 'tomato' ? Math.sin(f * Math.PI) * U * .16 : 0, X = s.from.x + (s.to.x - s.from.x) * f, Y = s.from.y + (s.to.y - s.from.y) * f - arc; if (s.tool === 'glove') spring(x, s.from.x, s.from.y, X, Y, U * .03); drawTool(x, s.tool, X, Y, U * (arc ? .075 : .1), s.tool === 'glove' || s.tool === 'foot' ? Math.atan2(s.to.y - s.from.y, s.to.x - s.from.x) + TAU / 4 : f * 7); }
+    for (const s of Q.shots) { const f = clamp(s.t / FLY[s.tool], 0, 1), arc = THROWN.has(s.tool) ? Math.sin(f * Math.PI) * U * .16 : 0, X = s.from.x + (s.to.x - s.from.x) * f, Y = s.from.y + (s.to.y - s.from.y) * f - arc; if (s.tool === 'glove') spring(x, s.from.x, s.from.y, X, Y, U * .03); drawTool(x, s.tool, X, Y, U * (arc ? .075 : .1), s.tool === 'glove' || s.tool === 'foot' ? Math.atan2(s.to.y - s.from.y, s.to.x - s.from.x) + TAU / 4 : f * 7); }
     // Şaka çantası: seçili olan sarı halkalı, robotun istediği zıplar.
     for (const c of P.tray) { const on = Q.tool === c.id, wish = !party && Q.wish === c.id, r = c.r * (1 + (wish ? Math.abs(Math.sin(t * 5)) * .1 : 0)); x.beginPath(); x.arc(c.x, c.y, r, 0, TAU); x.fillStyle = on ? '#ffffff' : '#ffffffd0'; x.fill(); x.lineWidth = r * .2; x.strokeStyle = INK; x.stroke(); x.lineWidth = r * .12; x.strokeStyle = on ? '#ffcb2e' : wish ? '#7dff9b' : '#4fc8ea'; x.stroke(); drawTool(x, c.id, c.x, c.y, r * .74, 0); }
     // Tribünün neşesi: dolunca konfeti yağar.
@@ -98,12 +99,12 @@ Object.assign(Game.prototype, {
   fansBubble(x, P, say, wish) {
     if (!say && !wish) return; const { s, t } = say || { s: '', t: 1 };
     const { U, W, H } = this, b = P.bubble, k = clamp(t * 7, 0, 1), size = U * .044; x.font = `700 ${size}px ${FONT}`; const inner = b.w * .92, lines = s ? wrap(x, s, inner) : [], icon = wish ? size * 2.5 : 0, w = Math.max(0, ...lines.map(l => x.measureText(l).width), icon * 2) + size * 1.4, h = lines.length * size * 1.18 + size * (s ? 1.1 : .6) + icon, wide = W > H;
-    x.save(); x.globalAlpha = say && !wish ? Math.min(1, (3.4 - t) * 4) : 1; x.translate(b.x, b.y); x.scale(.6 + .4 * k, .6 + .4 * k); x.beginPath(); x.roundRect(-w / 2, -h / 2, w, h, size * .7); const p = new Path2D(); if (wide) { p.moveTo(w / 2 - 2, -size * .1); p.lineTo(w / 2 + size * 1.1, size * .9); p.lineTo(w / 2 - 2, size * .95); } else { p.moveTo(size * .6, h / 2 - 2); p.lineTo(size * 1.9, h / 2 + size * .9); p.lineTo(size * 1.9, h / 2 - 2); }
+    x.save(); x.globalAlpha = say && !wish ? Math.min(1, (3.4 - t) * 4) : 1; x.translate(b.x, b.y ?? b.top + h / 2); x.scale(.6 + .4 * k, .6 + .4 * k); x.beginPath(); x.roundRect(-w / 2, -h / 2, w, h, size * .7); const p = new Path2D(); if (wide) { p.moveTo(w / 2 - 2, -size * .1); p.lineTo(w / 2 + size * 1.1, size * .9); p.lineTo(w / 2 - 2, size * .95); } else { p.moveTo(size * .6, h / 2 - 2); p.lineTo(size * 1.9, h / 2 + size * .9); p.lineTo(size * 1.9, h / 2 - 2); }
     x.lineWidth = U * .012; x.strokeStyle = INK; x.stroke(); x.stroke(p); x.fillStyle = '#fff'; x.fill(); x.fill(p); x.fillStyle = INK; x.textAlign = 'center'; x.textBaseline = 'middle'; lines.forEach((l, i) => x.fillText(l, 0, -h / 2 + size * 1.12 + i * size * 1.18));
     if (wish) { const Y = h / 2 - icon * .58; x.fillStyle = '#e4fbe9'; x.beginPath(); x.roundRect(-icon * .95, Y - icon * .46, icon * 1.9, icon * .92, icon * .4); x.fill(); drawTool(x, wish, -icon * .42, Y, icon * .36, 0); x.fillStyle = '#17803a'; x.font = `700 ${size * 1.05}px ${FONT}`; x.fillText('+' + WISH, icon * .42, Y); } x.restore();
   },
   // Kamerada seçilen şaka malzemesi elin üstünde durur.
-  fansFront(x, hands) { if (!this.fans_ || this.over) return; for (const t of hands) { const o = this.prev.get(t); if (!o) continue; const id = this.fans_.own.get(this.ids.get(t)) || this.fans_.tool, { l, hs } = t, a = Math.atan2(l[9].y - l[0].y, l[9].x - l[0].x) + TAU / 4; drawTool(x, id, o.c.x, o.c.y, hs * (id === 'glove' || id === 'spin' || id === 'foot' ? .72 : .5), id === 'ball' || id === 'tomato' ? 0 : a); } },
+  fansFront(x, hands) { if (!this.fans_ || this.over) return; for (const t of hands) { const o = this.prev.get(t); if (!o) continue; const id = this.fans_.own.get(this.ids.get(t)) || this.fans_.tool, { l, hs } = t, a = Math.atan2(l[9].y - l[0].y, l[9].x - l[0].x) + TAU / 4; drawTool(x, id, o.c.x, o.c.y, hs * (id === 'glove' || id === 'spin' || id === 'foot' ? .72 : .5), THROWN.has(id) ? 0 : a); } },
 });
 
 function wrap(x, s, w) { const by = /\s/.test(s) ? s.split(/(?<=\s)/) : [...s], out = ['']; for (const p of by) { const n = out.at(-1) + p; if (out.at(-1) && x.measureText(n.trimEnd()).width > w) out.push(p); else out[out.length - 1] = n; } return out.map(l => l.trim()); }
@@ -115,7 +116,7 @@ export function tomato(x, r) {
   const g = x.createRadialGradient(-r * .35, -r * .3, r * .1, 0, 0, r * 1.05); g.addColorStop(0, '#ff8a70'); g.addColorStop(.4, '#f0352b'); g.addColorStop(1, '#a8141a'); x.beginPath(); x.ellipse(0, r * .06, r, r * .88, 0, 0, TAU); x.fillStyle = g; x.fill(); x.lineWidth = r * .07; x.strokeStyle = '#6e0c14'; x.stroke();
   x.fillStyle = '#2f9a3f'; x.strokeStyle = '#14602a'; x.beginPath(); for (let i = 0; i < 10; i++) { const a = i / 10 * TAU - TAU / 4, q = r * (i % 2 ? .16 : .56); x.lineTo(Math.cos(a) * q, -r * .66 + Math.sin(a) * q * .5); } x.closePath(); x.fill(); x.stroke(); x.lineWidth = r * .14; x.beginPath(); x.moveTo(0, -r * .68); x.quadraticCurveTo(r * .02, -r * .9, r * .14, -r); x.stroke(); x.fillStyle = '#ffffffc0'; x.beginPath(); x.ellipse(-r * .45, -r * .22, r * .17, r * .1, -.7, 0, TAU); x.fill();
 }
-export function drawTool(x, id, X, Y, r, a = 0) { x.save(); x.translate(X, Y); x.rotate(a); if (id === 'tomato') tomato(x, r * .9); else if (id === 'foot') boot(x, r); else { const s = r * 2.5; x.drawImage(sticker({ glove: 'boks', spin: 'eldiven', ball: 'futbol' }[id]), -s / 2, -s / 2, s, s); } x.restore(); }
+export function drawTool(x, id, X, Y, r, a = 0) { x.save(); x.translate(X, Y); x.rotate(a); if (id === 'food') drawFood(x, FOOD[pageLang()].id, r); else if (id === 'tomato') tomato(x, r * .9); else if (id === 'foot') boot(x, r); else { const s = r * 2.5; x.drawImage(sticker({ glove: 'boks', spin: 'eldiven', ball: 'futbol' }[id]), -s / 2, -s / 2, s, s); } x.restore(); }
 // Krampon: çizgili çorap ve ayakkabı. Ucu yukarı bakar, tekme atınca vurduğu yöne döner.
 function boot(x, r) {
   x.save(); x.rotate(-TAU / 4); x.scale(r / 50, r / 50); x.lineJoin = x.lineCap = 'round'; x.strokeStyle = INK; x.lineWidth = 5; const shoe = new Path2D('M-34 -12 L-2 -12 Q14 4 38 6 Q52 10 50 26 L-36 26 Q-42 6 -34 -12 Z'); x.fillStyle = '#ffffff'; x.beginPath(); x.roundRect(-34, -52, 32, 44, 5); x.fill(); x.save(); x.clip(); x.fillStyle = '#e5263c'; x.fillRect(-40, -46, 50, 9); x.fillRect(-40, -28, 50, 9); x.restore(); x.stroke();
@@ -130,6 +131,10 @@ export function drawDrum(x, X, Y, r, a, b, hit = 9) {
   const k = hit < .5 ? Math.exp(-hit * 9) * Math.cos(hit * 40) * .07 : 0; x.save(); x.translate(X, Y); x.scale(1 + k, 1 - k); x.lineWidth = r * .05; x.strokeStyle = INK;
   for (let i = 0; i < 12; i++) { x.beginPath(); x.arc(0, 0, r, i / 12 * TAU, (i + 1) / 12 * TAU); x.arc(0, 0, r * .74, (i + 1) / 12 * TAU, i / 12 * TAU, true); x.closePath(); x.fillStyle = i % 2 ? a : b; x.fill(); } for (const q of [1, .74]) { x.beginPath(); x.arc(0, 0, r * q, 0, TAU); x.stroke(); }
   const g = x.createRadialGradient(-r * .2, -r * .25, 0, 0, 0, r * .75); g.addColorStop(0, '#fffdf2'); g.addColorStop(1, '#efdca6'); x.beginPath(); x.arc(0, 0, r * .72, 0, TAU); x.fillStyle = g; x.fill(); x.fillStyle = a; star5(x, 0, 0, r * .3); x.restore();
+  ring(x, { x: X, y: Y, r }, hit);
+}
+// Vurunca çalgının çevresine yayılan halkalar.
+function ring(x, { x: X, y: Y, r }, hit) {
   if (hit < .45) { x.save(); x.globalAlpha *= 1 - hit / .45; x.strokeStyle = '#fff'; x.lineWidth = r * .07; for (const q of [1.1, 1.3]) { x.beginPath(); x.arc(X, Y, r * (q + hit), 0, TAU); x.stroke(); } x.restore(); }
 }
 function star5(x, X, Y, r) { x.beginPath(); for (let i = 0; i < 10; i++) { const q = i % 2 ? r * .45 : r, a = i / 10 * TAU - TAU / 4; x.lineTo(X + Math.cos(a) * q, Y + Math.sin(a) * q); } x.closePath(); x.fill(); }
@@ -159,14 +164,16 @@ export function drawFan(x, X, Y, z, { a, b, t = 0, re = null, party = false, tal
   // Tekme: robot yay gibi havaya fırlar, takla atar gibi yatar ve ayağının üstüne iner.
   if (on('foot', .9)) { const q = Math.sin(e / .9 * Math.PI); air = q * 74; bodyRot = D * Math.sin(e / .9 * TAU) * .24; rot += D * .2 * Math.sin(e / .9 * TAU); lift = Math.sin(clamp((e - .1) / .8, 0, 1) * Math.PI) * 60; }
   if (on('ball', 1.1)) { const q = Math.exp(-e * 7) * Math.cos(e * 24); sy = 1 - .22 * q; hy = 22 * q; down = 50 * clamp(e * 10, 0, 1) * clamp((1.1 - e) * 5, 0, 1); }
+  // Yiyeceği kapar, lokma lokma yer.
+  const eat = on('food', EAT) ? e / EAT : null; if (eat != null) { hy = Math.abs(Math.sin(e * 13)) * 7; rot += Math.sin(e * 6.5) * .05; if (mouth == null) mouth = Math.abs(Math.sin(e * 13)); }
   if (on('tomato', .7)) { const q = Math.exp(-e * 6) * Math.cos(e * 22); hx = D * 20 * q; rot += D * .14 * q; }
   if (re?.part === 'body' && e < .9 && !on('spin', 1.1)) { bodyRot = Math.sin(e * 34) * .09 * Math.exp(-e * 3); rot -= bodyRot; }
-  const face = party ? 'merhaba' : e < .28 ? 'uzgun' : e < 1.8 ? (re.tool === 'spin' || re.tool === 'ball' ? 'tamam' : 'merhaba') : bored && !talk ? 'uyku' : talk ? 'merhaba' : 'tamam', H = HEADS[face];
+  const face = party || eat != null ? 'merhaba' : e < .28 ? 'uzgun' : e < 1.8 ? (re.tool === 'spin' || re.tool === 'ball' ? 'tamam' : 'merhaba') : bored && !talk ? 'uyku' : talk ? 'merhaba' : 'tamam', H = HEADS[face];
   x.save(); x.translate(X, Y - (hop + air) * k); x.scale(k, k); x.translate(-200, -200); x.lineCap = x.lineJoin = 'round';
   x.save(); x.translate(200, 300); x.rotate(bodyRot); x.translate(-200, -300); x.fillStyle = '#241a3c'; x.beginPath(); x.roundRect(168, 205, 64, 50, 12); x.fill();
   if (party) { x.save(); for (const s of [-1, 1]) { x.save(); x.translate(200 + s * 60, 262); x.rotate(s * (-.9 + Math.sin(t * 11 + s) * .35)); flag(x, a, b, s, t); x.restore(); } x.restore(); }
   x.drawImage(part('body'), 0, 0, 400, 400); scarf(x, a, b, t); splats.filter(s => s.part === 'body').forEach(s => splat(x, 200 + s.u * 400, 200 + s.v * 400, 40, s)); x.restore();
-  x.translate(200 + hx, 240 + hy); x.rotate(rot); x.scale(sx, sy); x.translate(0, -95); x.drawImage(part(face), -H[0], -H[1], 400, 400); if (mouth != null && MOUTHS[face]) speak(x, MOUTHS[face][0] - H[0], MOUTHS[face][1] - H[1], mouth); splats.filter(s => s.part === 'head').forEach(s => splat(x, s.u * 400, s.v * 400 + 55, 44, s)); if (face === 'uyku') x.rotate(-.2); hat(x, a, b, t, lift, down, turn); x.restore();
+  x.translate(200 + hx, 240 + hy); x.rotate(rot); x.scale(sx, sy); x.translate(0, -95); x.drawImage(part(face), -H[0], -H[1], 400, 400); if (mouth != null && MOUTHS[face]) speak(x, MOUTHS[face][0] - H[0], MOUTHS[face][1] - H[1], mouth); splats.filter(s => s.part === 'head').forEach(s => splat(x, s.u * 400, s.v * 400 + 55, 44, s)); if (eat != null && eat < .8) { x.save(); x.translate(MOUTHS[face][0] - H[0] + 8, MOUTHS[face][1] - H[1] + 32 - Math.abs(Math.sin(e * 13)) * 10); x.rotate(-.15); drawFood(x, FOOD[pageLang()].id, 52, eat / .8); x.restore(); } if (face === 'uyku') x.rotate(-.2); hat(x, a, b, t, lift, down, turn); x.restore();
   if (re && e > .35 && e < 1.5 && ['glove', 'spin', 'foot'].includes(re.tool)) for (let i = 0; i < 4; i++) { const q = t * 5 + i * TAU / 4; x.save(); x.globalAlpha *= clamp((1.5 - e) * 3, 0, 1); x.fillStyle = '#ffe14d'; x.strokeStyle = INK; x.lineWidth = 3 * k; star5(x, X + Math.cos(q) * 150 * k, Y - (175 + hop) * k + Math.sin(q) * 34 * k, 17 * k); x.stroke(); x.restore(); }
 }
 // Konuşan ağız: resimdeki sabit ağzın üstü ekran rengiyle kapanır, yerine sese göre açılan ağız çizilir.

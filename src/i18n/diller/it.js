@@ -117,7 +117,7 @@ export default {
       boxes: 'Tocca tra due punti',
       facts: 'Tocca la carta giusta prima del tuo rivale',
       mask: 'Tocca il pezzo che ti piace',
-      fans: 'Scegli uno scherzo, poi tocca il robot o il tamburo',
+      fans: 'Tocca uno scherzo o il tamburello',
       statue: 'Tocca le note e resta fermo quando la musica si ferma',
       angles: 'Trascina la mascella e lascia all’angolo giusto',
       graph: 'Parti dalla linea verde e trascina il dito',
@@ -743,9 +743,9 @@ export default {
     },
     fans: {
       name: 'Fai ridere il tifoso', how: 'Scegli uno scherzo, muovi la mano e fai ridere il robot tifoso',
-      about: 'Un robot tifoso con sciarpa e berretto ti aspetta accanto al suo tamburo! Spingilo con il guantone a molla, fai girare la sua testa come una trottola, fallo saltare con la scarpetta da calcio, lancia un pallone o un pomodoro. Il robot non si fa mai male e risponde a ogni scherzo con una battuta. Il fumetto mostra lo scherzo che desidera. Se lo accontenti, la curva si scatena prima. Scegli i tuoi colori e giocate a turno con tutta la famiglia.',
-      steps: ['Scegli i tuoi colori e una versione.', 'Tocca uno scherzo con la mano: guantone, mano, scarpetta, pallone o pomodoro.', 'Muovi la mano veloce verso il robot. Senza fotocamera, toccalo.', 'Fai lo scherzo del fumetto, riempi la barra della gioia e scatena la curva.'],
-      tips: ['Lo scherzo del fumetto vale 5 punti, gli altri 1.', 'Se ripeti sempre lo stesso scherzo, al robot viene sonno.', 'Puoi lanciare il pallone e il pomodoro anche da lontano.', 'Non dimenticare il tamburo, bum bum!'],
+      about: 'Un robot tifoso con sciarpa e berretto ti aspetta con il suo tamburello! Spingilo con il guantone a molla, fai girare la sua testa come una trottola, fallo saltare con la scarpetta da calcio, lancia un pallone o un pomodoro, oppure offrigli una pizza. Il robot non si fa mai male e risponde a voce a ogni scherzo con una battuta. Il fumetto mostra lo scherzo che desidera. Se lo accontenti, la curva si scatena prima. Scegli i tuoi colori e giocate a turno con tutta la famiglia. La voce del robot è stata creata con l’IA.',
+      steps: ['Scegli i tuoi colori e una versione.', 'Tocca uno scherzo con la mano: guantone, mano, scarpetta, pallone, pomodoro o pizza.', 'Muovi la mano veloce verso il robot. Senza fotocamera, basta toccare lo scherzo.', 'Fai lo scherzo del fumetto, riempi la barra della gioia e scatena la curva.'],
+      tips: ['Lo scherzo del fumetto vale 5 punti, gli altri 1.', 'Se ripeti sempre lo stesso scherzo, al robot viene sonno.', 'Puoi lanciare il pallone, il pomodoro e la pizza anche da lontano.', 'Non dimenticare il tamburello, cin cin!'],
     },
     statue: {
       name: 'Il ballo delle statue', how: 'Prendi le note con la musica e fermati quando smette',

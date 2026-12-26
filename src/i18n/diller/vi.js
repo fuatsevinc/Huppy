@@ -117,7 +117,7 @@ export default {
       boxes: 'Chạm vào giữa hai chấm',
       facts: 'Chạm thẻ đúng trước đối thủ',
       mask: 'Chạm vào món bạn thích',
-      fans: 'Chọn trò đùa rồi chạm vào robot hoặc cái trống',
+      fans: 'Chạm vào trò đùa hoặc cái trống',
       statue: 'Chạm vào nốt nhạc, giữ yên khi nhạc tắt',
       angles: 'Kéo hàm trên và thả ra ở đúng góc',
       graph: 'Bắt đầu từ vạch xanh rồi kéo ngón tay',
@@ -743,9 +743,9 @@ export default {
     },
     fans: {
       name: 'Chọc cười cổ động viên', how: 'Chọn trò đùa, vung tay và chọc robot cổ động viên cười',
-      about: 'Một robot cổ động viên quàng khăn, đội mũ len đang chờ bạn bên chiếc trống! Hãy đẩy bằng găng tay lò xo, xoay đầu robot như con quay, dùng giày đá bóng cho robot nhảy lên, ném bóng hoặc cà chua. Robot không hề đau và luôn đáp lại bằng một câu vui nhộn. Bong bóng lời thoại cho biết robot thích trò đùa nào. Làm đúng trò đó thì khán đài sẽ bùng nổ nhanh hơn. Hãy chọn màu của bạn và cả nhà thay phiên nhau chơi.',
-      steps: ['Chọn màu và chế độ chơi.', 'Dùng tay chạm vào một trò đùa: găng tay, bàn tay, giày, bóng hoặc cà chua.', 'Vung tay thật nhanh về phía robot. Nếu không dùng camera, hãy chạm vào robot.', 'Làm trò đùa trong bong bóng, đổ đầy thanh niềm vui để khán đài reo hò.'],
-      tips: ['Trò đùa trong bong bóng được 5 điểm, trò khác được 1 điểm.', 'Làm mãi một trò thì robot sẽ buồn ngủ.', 'Bạn có thể ném bóng và cà chua từ xa.', 'Đừng quên đánh trống, tùng tùng!'],
+      about: 'Một robot cổ động viên quàng khăn, đội mũ len đang chờ bạn bên chiếc trống! Hãy đẩy bằng găng tay lò xo, xoay đầu robot như con quay, dùng giày đá bóng cho robot nhảy lên, ném bóng, ném cà chua hoặc mời bánh mì. Robot không hề đau và luôn đáp lại thành tiếng bằng một câu vui nhộn. Bong bóng lời thoại cho biết robot thích trò đùa nào. Làm đúng trò đó thì khán đài sẽ bùng nổ nhanh hơn. Hãy chọn màu của bạn và cả nhà thay phiên nhau chơi. Giọng nói của robot được tạo bằng AI.',
+      steps: ['Chọn màu và chế độ chơi.', 'Dùng tay chạm vào một trò đùa: găng tay, bàn tay, giày, bóng, cà chua hoặc bánh mì.', 'Vung tay thật nhanh về phía robot. Nếu không dùng camera, chỉ cần chạm vào trò đùa.', 'Làm trò đùa trong bong bóng, đổ đầy thanh niềm vui để khán đài reo hò.'],
+      tips: ['Trò đùa trong bong bóng được 5 điểm, trò khác được 1 điểm.', 'Làm mãi một trò thì robot sẽ buồn ngủ.', 'Bạn có thể ném bóng, cà chua và bánh mì từ xa.', 'Đừng quên đánh trống, tùng tùng!'],
     },
     statue: {
       name: 'Nhảy và hóa tượng', how: 'Bắt nốt nhạc khi nhạc vang lên, đứng yên khi nhạc tắt',
