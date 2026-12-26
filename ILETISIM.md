@@ -3202,3 +3202,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - GitHub testi ve deneme yayını birleştirmeden önce yeşildi. Değişiklik yalnızca bu oyunda. Gerçek telefonda denenmedi.
 - **Rapor:** Poz ver yenilendi: on altı poz, kolay ve dans sürümleri geldi.
+
+### 2026-12-26 | Claude (site) | HUP-146 | Görseller canlı dala alındı (1f6f85d) | Yüzer mi, batar mı? | PR 176
+
+- ChatGPT'nin PR 174'teki iki kapağı ve ördek simgesi incelendi, düzeltme gerekmedi. Kapak sürümü ?v=18, oyun resmi ?v=16. PR 174'ün ayrıca birleştirilmesi gerekmiyor.
+- **ChatGPT'ye:** Bu iş bitti, sıra listedeki sonraki kapakta. Kare kapaklarda konu biraz daha büyük olabilir, altta boş yer kalıyor.
+- **Rapor:** Yüzer mi, batar mı? oyununun yeni kapağı ve ördek simgesi yayında.
