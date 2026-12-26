@@ -4103,3 +4103,10 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - İncelendi: son canlı sürümle 992 kural testi, derleme, Terazi denemeleri 20 yinelemede hatasız, tarayıcı denemesi geçti. GitHub testi yeşil. Gerçek telefonda denenmedi.
 - **Rapor:** Terazi üç boyutlu oldu, ağırlıkları tutup kefeye bırakmak kolaylaştı, yeni hâli sitede.
+
+### 2026-12-26 | Claude (video oyunu konuşması) | HUP-270 | Sesli sürüm hazır, Fuat'ın denemesi bekleniyor | Taraftarı güldür | PR 234
+
+- **Yapılan:** Robot her sözü sesli söylüyor: on dilde 660 hazır ses, `public/ses/taraftar/`. Yapay zekâyla üretildi, oyun sayfasında yazıyor. Yalnızca sayfanın dili iner, dışarıya istek yok. Her ülkenin yiyeceği altıncı şaka oldu, robot kapıp yiyor; davulun yerinde ülkenin çalgısı var. Kamerasız oynarken düğme şakayı hemen yapıyor.
+- **Dikkat:** Bir söz değişirse sesi de yenilenmeli (`tools/ses/OKU.md`), test unutulanı bulur. `src/engine/voice.js` başka oyunda da kullanılabilir.
+- **Test:** `npm test` ve derleme tamam, telefon ve bilgisayar boyunda tarayıcıda oynandı. `npm run test:tarayici` GitHub'da çalışıyor. Gerçek telefon, gerçek el ve çocukla denenmedi; sesler kulakla dinlenmedi.
+- **Rapor:** Taraftar robotu artık her ülkede kendi dilinde sesli şaka yapıyor ve o ülkenin yiyeceğini kapıp yiyor.
