@@ -314,10 +314,10 @@ const jobs = {
       if (x.status === 303) return r.fulfill({ status: 200, contentType: 'text/html', body: `<meta http-equiv="refresh" content="0;url=${headers.location}">` });   // Playwright yönlendirmeyi doldurulmuş cevaptan izlemez
       return r.fulfill({ status: x.status, headers, body: Buffer.from(await x.arrayBuffer()) });
     });
-    const f = SPONSOR_TEXTS.tr.form, rows = () => sql.prepare('SELECT marka, site, eposta FROM basvuru').all().map(r => ({ ...r })), wrong = () => p.evaluate(() => document.querySelector('#basvuru-form :invalid')?.name);
+    const f = SPONSOR_TEXTS.tr.form, rows = () => sql.prepare('SELECT marka, site, eposta, metin FROM basvuru').all().map(r => ({ ...r })), wrong = () => p.evaluate(() => document.querySelector('#basvuru-form :invalid')?.name);
     await p.goto(HOST + '/tr/sponsorlar/'); await p.click('.head a[href="#basvuru"]'); await p.fill('[name=marka]', 'Örnek <b>Oyuncak</b>'); await p.fill('[name=site]', 'ornek'); await p.fill('[name=ad]', 'Ayşe Yılmaz'); await p.fill('[name=eposta]', 'ayse@ornek.com');
-    await p.click('#basvuru-form .btn'); assert.equal(await wrong(), 'site'); await p.fill('[name=site]', 'www.ornek.com'); await shot(p, 'sponsor-form'); await p.click('#basvuru-form .btn');
-    await p.waitForFunction(x => document.getElementById('basvuru-durum').textContent === x, f.sent); assert.deepEqual(rows(), [{ marka: 'Örnek <b>Oyuncak</b>', site: 'https://www.ornek.com/', eposta: 'ayse@ornek.com' }]); assert.equal(await p.inputValue('[name=marka]'), '');
+    await p.click('#basvuru-form .btn'); assert.equal(await wrong(), 'site'); await p.fill('[name=site]', 'www.ornek.com'); await p.selectOption('#basvuru-alan', { index: 2 }); await p.fill('[name=metin]', 'Merhaba'); await shot(p, 'sponsor-form'); await p.click('#basvuru-form .btn');
+    await p.waitForFunction(x => document.getElementById('basvuru-durum').textContent === x, f.sent); assert.deepEqual(rows(), [{ marka: 'Örnek <b>Oyuncak</b>', site: 'https://www.ornek.com/', eposta: 'ayse@ornek.com', metin: 'İstenen alan: 4 × 2 kare, yılda 200 € Merhaba' }]); assert.equal(await p.inputValue('[name=marka]'), '');
     await p.goto(HOST + '/istatistik/sponsorlar'); assert.equal(await p.textContent('.said-list h3'), 'Örnek <b>Oyuncak</b>'); await shot(p, 'sponsor-basvuru'); await p.click('button.no'); await p.waitForFunction(() => document.body.textContent.includes('Henüz başvuru yok')); assert.deepEqual(rows(), []); await ctx.close();
   },
   async 'yorumlar: beğeni, büyüklere soru, yazma, onay sayfası, bildirme'() {

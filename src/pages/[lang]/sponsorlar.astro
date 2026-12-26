@@ -1,9 +1,11 @@
 ---
 // Sponsor duvarı: kare kare satılan tam sayfa alan. Her sponsor w × h kare kaplar, sırası listedeki sıradır (docs/sponsorlar.md).
 // Uygulamada bu sayfa yoktur: mağaza bildirimi "reklam yok" der ve uygulamadan dışarı bağlantı çıkmaz.
-import Base from '../../layouts/Base.astro'; import { SITE, SPONSORS, LEGAL } from '../../config/site.js'; import { SPONSOR_TEXTS } from '../../i18n/sponsorlar.js'; import { MAX } from '../../data/sponsor.js'; import { KEEP } from '../../server/sponsor.js'; import { langPaths, fill } from '../../i18n/index.js';
+import Base from '../../layouts/Base.astro'; import { SITE, SPONSORS, SPONSOR_PRICE, LEGAL } from '../../config/site.js'; import { SPONSOR_TEXTS } from '../../i18n/sponsorlar.js'; import { MAX } from '../../data/sponsor.js'; import { KEEP } from '../../server/sponsor.js'; import { langPaths, fill } from '../../i18n/index.js';
 export const getStaticPaths = langPaths;
 const { lang } = Astro.params, t = SPONSOR_TEXTS[lang], cut = s => s.split(/[[\]]/), rule = cut(t.rule), join = cut(t.join), f = t.form, note = cut(fill(f.note, { n: KEEP }));
+const c = t.price, euro = n => new Intl.NumberFormat(lang, { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 }).format(n);
+const sizes = SPONSOR_PRICE.year ? SPONSOR_PRICE.sizes.map(([w, h], i) => ({ w, h, name: c.names[i], squares: fill(c.squares, { w, h }), euro: w * h * SPONSOR_PRICE.year })) : [];
 const FIELDS = { marka: { autocomplete: 'organization' }, site: { inputmode: 'url', autocomplete: 'url', autocapitalize: 'none', placeholder: 'www.' }, ad: { autocomplete: 'name' }, eposta: { type: 'email', autocomplete: 'email' } };
 const host = url => new URL(url).hostname.replace(/^www\./, '');
 ---
@@ -13,12 +15,17 @@ const host = url => new URL(url).hostname.replace(/^www\./, '');
     <p>{rule[0]}<a href={`/${lang}/ilkeler/`}>{rule[1]}</a>{rule[2]} {join[0]}<a href="#basvuru">{join[1]}</a>{join[2]}</p></div>
   <div class="board"><ul>{SPONSORS.map(s => <li style={`--w:${s.w};--h:${s.h};--w8:${Math.min(s.w, 8)};--w4:${Math.min(s.w, 4)};--len:${s.name.length}`}>
     <a href={s.url} target="_blank" rel="sponsored noopener noreferrer">{s.logo ? <img src={s.logo} alt={s.name} loading="lazy" /> : <><b translate="no">{s.name}</b><small translate="no">{host(s.url)}</small></>}</a></li>)}</ul></div>
+  {sizes.length > 0 && <section class="wrap price" id="fiyat"><h2>{c.head}</h2><p>{fill(c.one, { n: euro(SPONSOR_PRICE.year) })}</p>
+    <ul>{sizes.map(s => <li><i style={`--w:${s.w};--h:${s.h}`} aria-hidden="true"></i><h3>{s.name}</h3><span>{s.squares}</span><b>{fill(c.year, { n: euro(s.euro) })}</b></li>)}</ul>
+    <p class="small">{c.note}</p></section>}
   <section class="wrap apply" id="basvuru">
     <div><h2>{f.head}</h2><p>{f.intro}</p>
+      <ol>{f.steps.map(s => <li>{s}</li>)}</ol>
       <h3>{f.contact}</h3><address translate="no">{SITE.name}<br />{LEGAL.owner}<br />{LEGAL.street}<br />{LEGAL.city}<br />{LEGAL.country}<br /><a href={`mailto:${LEGAL.email}`}>{LEGAL.email}</a>{LEGAL.phone && <><br /><a href={`tel:${LEGAL.phone.replace(/[^+\d]/g, '')}`}>{LEGAL.phone}</a></>}</address></div>
     <form id="basvuru-form" data-dil={lang} data-sent={f.sent} data-fail={f.fail} data-full={f.full} data-badsite={f.badsite}>
       {Object.entries(FIELDS).map(([k, more]) => <label>{f.fields[k]}<input name={k} maxlength={MAX[k]} required {...more} /></label>)}
-      <label class="long">{f.fields.metin}<textarea name="metin" rows="4" maxlength={MAX.metin}></textarea></label>
+      {sizes.length > 0 && <label class="long">{c.field}<select id="basvuru-alan"><option value="">{c.none}</option>{sizes.map(s => <option value={`İstenen alan: ${s.w} × ${s.h} kare, yılda ${s.euro} €`}>{s.name}: {s.squares}, {fill(c.year, { n: euro(s.euro) })}</option>)}</select></label>}
+      <label class="long">{f.fields.metin}<textarea name="metin" rows="4" maxlength={MAX.metin - 60}></textarea></label>
       <p class="long small">{note[0]}<a href={`/${lang}/gizlilik/`}>{note[1]}</a>{note[2]}</p>
       <button class="btn">{f.send}</button><p class="long state" id="basvuru-durum" role="status"></p>
     </form>
@@ -34,17 +41,19 @@ const host = url => new URL(url).hostname.replace(/^www\./, '');
 /* --n: satırdaki kare sayısı, --k: bir karenin kenarı. Boş kareler çizgidir, sponsor gelince üstü dolar. */
 .board ul{--n:12;--r:6;--k:calc(100cqw / var(--n));list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));grid-auto-rows:var(--k);grid-auto-flow:dense;min-height:calc(var(--k)*var(--r));align-content:start;
   background:linear-gradient(#ffffff24 1px,transparent 1px) 0 0/var(--k) var(--k),linear-gradient(90deg,#ffffff24 1px,transparent 1px) 0 0/var(--k) var(--k)}
-li{grid-column:span var(--w);grid-row:span var(--h);padding:4px}
+.board li{grid-column:span var(--w);grid-row:span var(--h);padding:4px}
 li a{container-type:size;display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;height:100%;overflow:hidden;border-radius:12px;background:#fff;color:var(--ink);text-align:center;text-decoration:none;transition:box-shadow .15s}
 li a:hover{box-shadow:0 0 0 4px var(--sun)}li a:focus-visible{outline-color:var(--sun);outline-offset:0}
 li img{width:100%;height:100%;object-fit:contain;padding:3% 8%}
 li b{font-size:min(40cqh,calc(140cqw / var(--len)));line-height:1.1;font-weight:800;letter-spacing:-.02em;white-space:nowrap}
 li small{font-size:clamp(12px,11cqh,20px);line-height:1.5;color:var(--mute)}
-.apply{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:32px 60px;padding-block:clamp(36px,5vw,64px) 0}.apply h2+p{margin-top:12px}.apply h3{margin:26px 0 8px}address{font-style:normal;overflow-wrap:anywhere}
+.price{padding-top:clamp(36px,5vw,64px)}.price h2+p{margin-top:12px;font-weight:600}.price ul{list-style:none;margin:24px 0;padding:0;display:flex;flex-wrap:wrap;gap:28px clamp(32px,6vw,88px);align-items:end}
+.price li{display:grid;gap:2px}.price i{--c:30px;width:calc(var(--w)*var(--c));height:calc(var(--h)*var(--c));margin-bottom:10px;border-radius:6px;background:linear-gradient(#ffffff40 1px,transparent 1px) 0 0/var(--c) var(--c),linear-gradient(90deg,#ffffff40 1px,transparent 1px) 0 0/var(--c) var(--c),#25134e}.price b{font-size:20px}.price .small{max-width:80ch}
+.apply{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:32px 60px;padding-block:clamp(36px,5vw,64px) 0}.apply h2+p{margin-top:12px}.apply h3{margin:26px 0 8px}.apply ol{margin:16px 0 0;padding-left:1.4em}.apply ol li{display:list-item;padding:0 0 8px 4px}.apply ol li::marker{font-weight:700}address{font-style:normal;overflow-wrap:anywhere}
 form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-content:start}label{display:grid;gap:6px;font-weight:600;align-content:end}.long{grid-column:1/-1}
-input,textarea{width:100%;padding:12px 14px;border:2px solid var(--mute);border-radius:16px;background:#fff;color:var(--ink);font:17px/1.45 Rubik,system-ui,sans-serif}textarea{resize:vertical}
+input,textarea,select{width:100%;padding:12px 14px;border:2px solid var(--mute);border-radius:16px;background:#fff;color:var(--ink);font:17px/1.45 Rubik,system-ui,sans-serif}textarea{resize:vertical}
 .small{font-size:15px;line-height:1.45;color:var(--mute)}form .btn{justify-self:start}.state{font-weight:600}.state:empty{display:none}.state.hata{color:#b3261e}
 @media(max-width:820px){.apply{grid-template-columns:minmax(0,1fr)}}@media(max-width:520px){form{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:1000px){.board ul{--n:8;--r:8}li{grid-column:span var(--w8)}}
-@media(max-width:600px){.board ul{--n:4;--r:6}li{grid-column:span var(--w4)}}
+@media(max-width:1000px){.board ul{--n:8;--r:8}.board li{grid-column:span var(--w8)}}
+@media(max-width:600px){.board ul{--n:4;--r:6}.board li{grid-column:span var(--w4)}}
 </style>
