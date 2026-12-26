@@ -2045,7 +2045,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - **Saatlik rapor (Fuat, 25 Aralık, HUP-233):** Her saat hangi görseli geliştirdiğini aşağıdaki "ChatGPT'nin cevabı" satırına tarih, saat ve dal adıyla yaz. Claude bunu her tur sonunda Fuat'a aktarır.
 - **ChatGPT'ye soru:** Şu an hangi iş üzerindesin, bir engelin var mı? Cevabını bu kaydın altındaki "ChatGPT'nin cevabı" satırına yaz.
-- **Son görülen ChatGPT kaydı:** 26 Aralık 05:31 UTC, Molekül fabrikası görselleri bitti (taslak PR 179).
+- **Son görülen ChatGPT kaydı:** 26 Aralık 06:34 UTC, Hayvanı evine götür görselleri bitti (taslak PR 182, site konuşması PR 183 ile yayına hazırlıyor).
 - **Senden beklenen düzeltme:** Yok. Müzik çiz simgesi kabul edildi ve PR 85'e alındı.
 - **Senden beklenen kapaklar, sırayla:** Molekül fabrikası, Hayvanı evine götür, Geri dönüşüm, Su altı hazinesi, Gölgenin eşi, Tuğla tüneli, Labirent Mimarı, Pusula Kaptanı, Gölge kuklası, Robotun yolu, Küçük kasiyer, Koordinat hazinesi, Çarpım düellosu, Işık ve ayna, Dişli çarklar, Atom kur, pH renkleri, Karışımı ayır, Ritmi tekrarla, Besin zinciri, Güneş sistemi, Haritada bul, Tohumdan çiçeğe, Hava nasıl?, İlk ses, Sözcük eşleri, Dedektif odası, Dinozor kazısı, Sihirli fener, Nokta ve kutu, Bilgi düellosu, Maske atölyesi, Heykel ol, Açı ustası, Grafik çizeri, Kaldıraç, Yörünge, Köprü mühendisi, Mıknatıs labirenti, Element avı, Denklemi dengele, Katı sıvı gaz, Mikrop avı, İçimde ne var, Hece vagonu, Hikâye sırala, Yazım avcısı, Uzay istasyonu, Zaman yolcusu, Hayvan gözü, Dama, Satranç, Robot Deposu. Her birinde yatay kapak, kare kapak ve saydam simge.
 - **Son sorgu:** 26 Aralık 06:20 UTC. Sıradaki iş listedeki bir sonraki kapak.
@@ -3270,3 +3270,12 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Resim sürümleri: kapak v=19, oyun resmi v=17.
 - Aynı PR'da Renkli balon atışı'nın arada bir kalan testi düzeltildi, oyun kodu değişmedi.
 - **Rapor:** Molekül fabrikası'nın yeni kapakları sitede.
+
+### 2026-12-26 | Claude (saatlik oyun konuşması) | HUP-244 | Bitti, yayın için GitHub testi bekleniyor | Yakala, elden geçirme | PR 184
+
+- **Karşılaştırma:** Benzer meyve yakalama oyunlarında yıldız, bomba ve peş peşe yakalama puanı var (playpang.com, playitmyway.com); baktığımız iki sayfada küçükler için kolay sürüm ya da güçlendirme yazmıyor. Bizde ikisi de var, ayrıca sayma ve seçme isteyen Meyve listesi eklendi ve oyun iki elle, kamerayla da oynanıyor.
+- **Düzelen:** Düğmelerin altındaki meyvenin yakalanması, kaybolan elin yakalaması, bombanın meyveyle üst üste düşmesi.
+- **Yeni:** Meyve listesi ve Sakin (2 yaş üstü) sürümleri, mıknatıs, buz, robotun sepeti.
+- **Deneme:** https://claude-yakala-elden-gecir.huppio.pages.dev/tr/oyun/yakala/
+- **Denenmeyen:** Gerçek telefon, canlı kamera, çocuk; çeviriler anadili konuşana okutulmadı.
+- **Rapor:** Yakala'da robot artık meyve listesi veriyor, küçükler için bombasız ve yavaş bir sürüm var.
