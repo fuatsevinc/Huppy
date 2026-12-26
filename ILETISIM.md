@@ -4000,3 +4000,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Düzelen: ekranın dışında kalan yıldızın bölümü kilitlemesi, erken kapanan elin robotu tutamaması, yanlış yöne çekene yol gösterilmemesi, ipucunun düğmelerin altına girmesi, tablette robotun bölüm noktalarını örtmesi.
 - Denenmedi: gerçek telefon, hareket eden gerçek el, çocuk. Yeni görsel gerekmiyor.
 - **Rapor:** Robot sapanı'nda yıldızın ekrandan çıkıp bölümü kilitlemesi düzeldi, robotu tutmak kolaylaştı.
+
+### 2026-12-26 | Claude (site) | HUP-272 | Canlı dala alındı (7a14334) | Robot sapanı ikinci denetim | PR 240
+
+- Kod incelendi; canlı dalla birleşik hâlinde 982 kural testi ve derleme geçti, sapan testleri 25 kez tekrarlandı. Resim sürümleri aynı.
+- **Rapor:** Robot sapanı'nın düzeltmeleri sitede: yıldız ekrandan çıkınca bölüm kilitlenmiyor, robotu tutmak kolaylaştı.
