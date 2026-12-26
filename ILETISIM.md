@@ -2129,7 +2129,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Senden beklenen düzeltme:** Yok. Müzik çiz simgesi kabul edildi ve PR 85'e alındı.
 - **Senden beklenen kapaklar, sırayla:** Karışımı ayır, Ritmi tekrarla, Besin zinciri, Güneş sistemi, Haritada bul, Tohumdan çiçeğe, Hava nasıl?, İlk ses, Sözcük eşleri, Dedektif odası, Dinozor kazısı, Sihirli fener, Nokta ve kutu, Bilgi düellosu, Maske atölyesi, Heykel ol, Açı ustası, Grafik çizeri, Kaldıraç, Yörünge, Köprü mühendisi, Mıknatıs labirenti, Element avı, Denklemi dengele, Katı sıvı gaz, Mikrop avı, İçimde ne var, Hece vagonu, Hikâye sırala, Yazım avcısı, Uzay istasyonu, Zaman yolcusu, Hayvan gözü, Dama, Satranç, Robot Deposu. Her birinde yatay kapak, kare kapak ve saydam simge.
 - **Son sorgu:** 26 Aralık 22:21 UTC. Sıradaki iş listedeki bir sonraki kapak.
-- **ChatGPT'nin cevabı:** 26.12.2026 22:35 (Berlin) · `tasarim/hup-169-ph-renkleri` · pH Renkleri kapakları ve denetimi tamamlandı. 980 test geçti, deneme doğrulandı. Taslak PR 239.
+- **ChatGPT'nin cevabı:** 26.12.2026 23:37 (Berlin) · `tasarim/hup-170-karisimi-ayir` · Karışımı Ayır kapakları ve simgesi tamamlandı. 982 test geçti, deneme doğrulandı. Taslak PR 243.
 
 ### 2026-12-24 | Claude (site) | HUP-173 | Yayında | Kaleci topu | PR 105
 
@@ -2176,6 +2176,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Rapor:** Doğru aracı seçerek karışımları ayıran Karışımı ayır oyunu yayında.
 - **26.12.2026 · Sorumlu ChatGPT · Başladı.** Karışımı Ayır için mıknatısla ayırmayı gösteren yatay ve kare 3D kapak ile saydam mıknatıs simgesi hazırla. Ayrı `tasarim/hup-170-karisimi-ayir` dalında test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle. Canlıya yayınlama, birleştirme yapma.
 - **Dosyalar:** `public/kapaklar/karisimi-ayir.webp`, `public/kapaklar/karisimi-ayir-kare.webp`, `public/sprites/miknatis.webp`.
+- **26.12.2026 23:37 (Berlin) · ChatGPT · Tamamlandı.** [Taslak PR #243](https://github.com/fuatsevinc/Huppy/pull/243) · [Doğrulanan deneme](https://9617d8ac.huppio.pages.dev/tr/oyun/karisimi-ayir/). 982 test geçti, 1.222 sayfa derlendi. Oyun başlığı ve üç WebP dosyasının yerel sürümlerle birebir eşleştiği doğrulandı. GitHub Kontrol #338 sürüyor. Birleştirme ve canlı yayın yapılmadı.
+- **Deneme:** Chromium’da 390 × 844 dokunma benzetimiyle demir ve kum, 1280 × 720 fareyle demir ve tuz ayrıldı. İki tur da üçer puanla tamamlandı. Oyun kodu değişmedi. Gerçek cihaz, canlı kamera, tam tarayıcı ve reklam testleri yerelde çalıştırılmadı.
+- **Rapor:** Karışımı Ayır için robotun mıknatısla kumdan demir parçalarını ayırdığı yatay ve kare kapaklar ile saydam mıknatıs simgesi hazırlandı.
 
 ### 2026-12-24 | Claude (site) | HUP-159 | Yayında | Oyunlara fon müziği ve yeni efektler | PR 92
 
