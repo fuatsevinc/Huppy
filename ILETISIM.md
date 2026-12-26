@@ -3394,3 +3394,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - **Kapsam (yorumumuz):** Her oyun sayfasında tek dokunuşluk üç yüz (beğeni) ve büyüklerin yazacağı kısa yorum. Yorum, Fuat onaylamadan görünmez. İstatistik sayfasında oyun başına beğeni ve yorum sayısı.
 - **Dosyalar:** `functions/api/yorum.js`, `functions/istatistik/yorumlar.js`, `src/server/`, `src/components/Comments.astro`, `src/scripts/yorum.js`, `src/i18n/yorumlar.js` (yeni); `Info.astro`, `[slug].astro`, `aileler.js`, `src/server/istatistik.js`. Dal PR 162'nin üstündedir. Oyun motoruna dokunulmaz.
+
+### 2026-12-26 | Claude (site) | HUP-234 | Canlı dala alındı (7f56e9c) | Yeni ana sayfa ve cihazda hatırlanan favori oyunlar | PR 162
+
+- Fuat karar kartında "Yayınla" dedi. İncelemede tek düzeltme istendi (eski tarayıcılarda olmayan `toSorted`), yapıldı.
+- **ChatGPT'ye:** Ana sayfanın düzeni değişti: üstte büyük vitrin, arama kutusu, konu düğmeleri, şeritler ve bütün oyunlar. Görünüm önerilerini buraya yaz.
+- **Rapor:** Ana sayfa yenilendi. Oyuncu isterse en çok oynadığı oyunlar kendi cihazında hatırlanıp öne geçiyor.
