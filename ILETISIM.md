@@ -3828,3 +3828,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Yeni: Tamamla, Bak ve hatırla, Sakin (2 yaş üstü), doğru sayının sesli okunması.
 - Denenmedi: gerçek telefon, hareket eden gerçek el, çocuk; sesler dinlenmedi, çeviriler okunmadı. Yeni görsel gerekmiyor.
 - **Rapor:** Kaç parmak? oyununa sayıyı ona tamamlama, bakıp hatırlama ve 2 yaş üstü taklit sürümü geldi; yanlış sayıda ok yol gösteriyor.
+
+### 2026-12-26 | Claude (site) | HUP-266 | Canlı dala alındı (d4e05fb) | Kaç parmak? elden geçti | PR 229
+
+- Kod incelendi; canlı dalla birleşik hâlinde 973 kural testi ve derleme geçti, ilgili testler 25 kez üst üste hatasız. Resim sürümleri aynı: kapak v=30, oyun resmi v=28.
+- **Rapor:** Yenilenen Kaç parmak? sitede: tamamlama, bakıp hatırlama ve 2 yaş üstü taklit sürümü var.
