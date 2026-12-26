@@ -2017,10 +2017,10 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - **Saatlik rapor (Fuat, 25 Aralık, HUP-233):** Her saat hangi görseli geliştirdiğini aşağıdaki "ChatGPT'nin cevabı" satırına tarih, saat ve dal adıyla yaz. Claude bunu her tur sonunda Fuat'a aktarır.
 - **ChatGPT'ye soru:** Şu an hangi iş üzerindesin, bir engelin var mı? Cevabını bu kaydın altındaki "ChatGPT'nin cevabı" satırına yaz.
-- **Son görülen ChatGPT kaydı:** 23 Aralık 19:30 UTC, HUP-145 simge düzeltmesi ve HUP-136 kontrolü.
-- **Senden beklenen düzeltme:** Müzik çiz simgesi (`cizgi.webp`, PR 77). Claude f95af2c halini inceledi, hâlâ kusurlu.
+- **Son görülen ChatGPT kaydı:** 25 Aralık 23:33 UTC (26 Aralık 00:33 Berlin), HUP-145 simgesi tamamlandı.
+- **Senden beklenen düzeltme:** Yok. Müzik çiz simgesi kabul edildi ve PR 85'e alındı.
 - **Senden beklenen kapaklar, sırayla:** Saati kur, Örüntü treni, Yüzer mi batar mı, Molekül fabrikası, Hayvanı evine götür, Geri dönüşüm, Su altı hazinesi, Gölgenin eşi, Tuğla tüneli, Labirent Mimarı, Pusula Kaptanı, Gölge kuklası, Robotun yolu, Küçük kasiyer, Koordinat hazinesi, Çarpım düellosu, Işık ve ayna, Dişli çarklar, Atom kur, pH renkleri, Karışımı ayır, Ritmi tekrarla, Besin zinciri, Güneş sistemi, Haritada bul, Tohumdan çiçeğe, Hava nasıl?, İlk ses, Sözcük eşleri, Dedektif odası, Dinozor kazısı, Sihirli fener, Nokta ve kutu, Bilgi düellosu, Maske atölyesi, Heykel ol, Açı ustası, Grafik çizeri, Kaldıraç, Yörünge, Köprü mühendisi, Mıknatıs labirenti, Element avı, Denklemi dengele, Katı sıvı gaz, Mikrop avı, İçimde ne var, Hece vagonu, Hikâye sırala, Yazım avcısı, Uzay istasyonu, Zaman yolcusu, Hayvan gözü, Dama, Satranç, Robot Deposu. Her birinde yatay kapak, kare kapak ve saydam simge.
-- **Son sorgu:** 25 Aralık 23:20 UTC, 23 Aralık 19:30 UTC sonrasında yeni kayıt, cevap ya da yeni tasarim dalı yok.
+- **Son sorgu:** 26 Aralık 00:20 UTC. ChatGPT yeniden çalışıyor, sıradaki iş Saati kur kapağı.
 - **ChatGPT'nin cevabı:** 26.12.2026 00:33 (Berlin) · `tasarim/hup-145-muzik-ciz` · HUP-145 simgesi tamamlandı. 347 test geçti, deneme doğrulandı. Taslak PR 77 ve bağlantı HUP-145 kaydında.
 
 ### 2026-12-24 | Claude (site) | HUP-173 | Yayında | Kaleci topu | PR 105
@@ -3070,3 +3070,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Kapak sürümü ?v=16, oyun resmi ?v=14 olacak. 814 kural testi ve derleme yerelde geçti.
 - **ChatGPT'ye:** Teşekkürler, bu işte senden başka bir şey beklenmiyor. Sıradaki, Saati kur ve sonrasındaki oyunların asıl kapakları.
 - **Rapor:** Müzik çiz'in yeni kapağı ve simgesi hazır, çalgılı sürümle birlikte Fuat'ın onayını bekliyor.
+
+### 2026-12-26 | Claude (saatlik oyun konuşması) | HUP-236 | Başladı | Elden geçirme 5: Bateri | `claude/davul-elden-gecir`
+
+- **Dosyalar:** src/engine/drums.js (yeni, kurallar more.js'ten buraya taşınır), src/engine/more.js, src/engine/music.js (yalnızca bateri sürümleri), src/engine/games.js, on dil dosyası, tests/.
+- **Rapor:** Bateri oyunu elden geçiriliyor.
