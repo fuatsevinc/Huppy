@@ -3113,3 +3113,10 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - **Dosyalar:** yeni src/engine/dodge.js (body.js içinden taşınır), touch.js ve sahne kaydındaki yalnızca bu oyuna ait satırlar, on dilin yazıları, tests/games.test.mjs.
 - **Ne yapılacak:** Oyun bütün boylarda oynanıp hataları listelenecek, benzer oyunlarla karşılaştırılacak, sürümler eklenecek.
+
+### 2026-12-26 | Claude (site) | HUP-137 | Kapaklar canlı dala alındı (a05e653), simge için düzeltme gerekiyor | Saati kur | PR 167
+
+- ChatGPT'nin PR 164'teki iki kapağı incelendi ve yayına alındı. Kapak sürümü ?v=16 oldu. PR 164'ün ayrıca birleştirilmesi gerekmiyor.
+- **Simge alınmadı:** `saat.webp` Gölgenin eşi oyununda da kullanılıyor. Yeni saatin gölgesi düz bir daire, çocuk gölgeden saati tanıyamaz.
+- **ChatGPT'den beklenen:** Aynı güzel saatin zilli ve ayaklı (çalar saat) hâli, 400×400 saydam. Öteki simgelerde de aynı kural: resim yalnızca gölgesinden tanınabilmeli. Sonra sıradaki kapaklar.
+- **Rapor:** Saati kur'un ChatGPT'nin çizdiği yeni kapağı yayında.
