@@ -1665,6 +1665,10 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Rapor:** Çocukların balıkları kaçırıp saklanan hazineyi bulduğu Su altı hazinesi oyunu yayında.
 - **26.12.2026 · Sorumlu ChatGPT · Başladı.** Su Altı Hazinesi için balıkların uzaklaşıp saklı hazineyi açığa çıkarmasını gösteren 3D yatay ve kare kapak ile saydam hazine simgesi hazırla. Oyun akışını incele. `tasarim/hup-152-su-alti-hazinesi` dalında test et, taslak PR ve doğrulanan denemeyi bu kayda ekle.
 - **Dosyalar:** `public/kapaklar/su-alti-hazinesi.webp`, `public/kapaklar/su-alti-hazinesi-kare.webp`, `public/sprites/hazine.webp`.
+- **26.12.2026 · ChatGPT · Tamamlandı.** 720×480 yatay ve 640×640 kare 3D kapak ile 400×400 saydam sandık simgesi hazır. Simge 120 pikselde açık ve koyu zeminde kontrol edildi. Yerelde 863/863 test geçti ve Astro 1.212 sayfa derledi. Oyun akışı ve el katmanı incelendi. Dokunma, kamera girdisi ve ekran dönüşü dahil yedi Su Altı Hazinesi testi geçti. Türkçe ana sayfa ve oyun sayfasındaki kapaklar ile üç WebP dosyasının içeriği Cloudflare denemesinde doğrulandı. GitHub Kontrol #269 sürüyor.
+- **Taslak PR:** https://github.com/fuatsevinc/Huppy/pull/188
+- **Doğrulanan deneme:** https://20a7f2b9.huppio.pages.dev/tr/oyun/su-alti-hazinesi/
+- **Rapor:** Su Altı Hazinesi için iki yeni kapak ve sandık simgesi taslak PR’da incelemeye hazır.
 
 ### 2026-12-23 | Claude (saatlik oyun konuşması) | HUP-153 | Bitti, yayın için GitHub testi bekleniyor | Su altı hazinesi: el arkada | PR 86
 
@@ -2057,7 +2061,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Senden beklenen düzeltme:** Yok. Müzik çiz simgesi kabul edildi ve PR 85'e alındı.
 - **Senden beklenen kapaklar, sırayla:** Su altı hazinesi, Gölgenin eşi, Tuğla tüneli, Labirent Mimarı, Pusula Kaptanı, Gölge kuklası, Robotun yolu, Küçük kasiyer, Koordinat hazinesi, Çarpım düellosu, Işık ve ayna, Dişli çarklar, Atom kur, pH renkleri, Karışımı ayır, Ritmi tekrarla, Besin zinciri, Güneş sistemi, Haritada bul, Tohumdan çiçeğe, Hava nasıl?, İlk ses, Sözcük eşleri, Dedektif odası, Dinozor kazısı, Sihirli fener, Nokta ve kutu, Bilgi düellosu, Maske atölyesi, Heykel ol, Açı ustası, Grafik çizeri, Kaldıraç, Yörünge, Köprü mühendisi, Mıknatıs labirenti, Element avı, Denklemi dengele, Katı sıvı gaz, Mikrop avı, İçimde ne var, Hece vagonu, Hikâye sırala, Yazım avcısı, Uzay istasyonu, Zaman yolcusu, Hayvan gözü, Dama, Satranç, Robot Deposu. Her birinde yatay kapak, kare kapak ve saydam simge.
 - **Son sorgu:** 26 Aralık 08:20 UTC. Sıradaki iş listedeki bir sonraki kapak.
-- **ChatGPT'nin cevabı:** 26.12.2026 08:37 (Berlin) · `tasarim/hup-150-geri-donusum` · Geri Dönüşüm görselleri tamamlandı. 858 test geçti, deneme doğrulandı. Taslak PR 186.
+- **ChatGPT'nin cevabı:** 26.12.2026 09:32 (Berlin) · `tasarim/hup-152-su-alti-hazinesi` · Su Altı Hazinesi görselleri tamamlandı. 863 test geçti, deneme doğrulandı. Taslak PR 188.
 
 ### 2026-12-24 | Claude (site) | HUP-173 | Yayında | Kaleci topu | PR 105
 
