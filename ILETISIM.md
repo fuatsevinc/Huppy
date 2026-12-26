@@ -2176,7 +2176,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Rapor:** Doğru aracı seçerek karışımları ayıran Karışımı ayır oyunu yayında.
 - **26.12.2026 · Sorumlu ChatGPT · Başladı.** Karışımı Ayır için mıknatısla ayırmayı gösteren yatay ve kare 3D kapak ile saydam mıknatıs simgesi hazırla. Ayrı `tasarim/hup-170-karisimi-ayir` dalında test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle. Canlıya yayınlama, birleştirme yapma.
 - **Dosyalar:** `public/kapaklar/karisimi-ayir.webp`, `public/kapaklar/karisimi-ayir-kare.webp`, `public/sprites/miknatis.webp`.
-- **26.12.2026 23:37 (Berlin) · ChatGPT · Tamamlandı.** [Taslak PR #243](https://github.com/fuatsevinc/Huppy/pull/243) · [Doğrulanan deneme](https://9617d8ac.huppio.pages.dev/tr/oyun/karisimi-ayir/). 982 test geçti, 1.222 sayfa derlendi. Oyun başlığı ve üç WebP dosyasının yerel sürümlerle birebir eşleştiği doğrulandı. GitHub Kontrol #338 sürüyor. Birleştirme ve canlı yayın yapılmadı.
+- **26.12.2026 23:37 (Berlin) · ChatGPT · Tamamlandı.** [Taslak PR #243](https://github.com/fuatsevinc/Huppy/pull/243) · [Doğrulanan deneme](https://9617d8ac.huppio.pages.dev/tr/oyun/karisimi-ayir/). 982 test geçti, 1.222 sayfa derlendi. Oyun başlığı ve üç WebP dosyasının yerel sürümlerle birebir eşleştiği doğrulandı. GitHub Kontrol #338 başarılı. Birleştirme ve canlı yayın yapılmadı.
 - **Deneme:** Chromium’da 390 × 844 dokunma benzetimiyle demir ve kum, 1280 × 720 fareyle demir ve tuz ayrıldı. İki tur da üçer puanla tamamlandı. Oyun kodu değişmedi. Gerçek cihaz, canlı kamera, tam tarayıcı ve reklam testleri yerelde çalıştırılmadı.
 - **Rapor:** Karışımı Ayır için robotun mıknatısla kumdan demir parçalarını ayırdığı yatay ve kare kapaklar ile saydam mıknatıs simgesi hazırlandı.
 
@@ -2208,6 +2208,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - Canlı dalda 4501850, https://huppio.com/tr/oyun/ritmi-tekrarla/. Gerçek telefonda denenmedi, kapağı geçici.
 - **Rapor:** Robotun çaldığı ritmi davullarda tekrarlatan Ritmi tekrarla oyunu yayında.
+- **27.12.2026 · Sorumlu ChatGPT · Başladı.** Ritmi Tekrarla için robotun davullarda ritim gösterdiği yatay ve kare 3D kapak ile saydam baget simgesi hazırla. Ayrı `tasarim/hup-178-ritmi-tekrarla` dalında test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle. Canlıya yayınlama, birleştirme yapma.
+- **Dosyalar:** `public/kapaklar/ritmi-tekrarla.webp`, `public/kapaklar/ritmi-tekrarla-kare.webp`, `public/sprites/baget.webp`.
 
 ### 2026-12-24 | Claude (saatlik oyun konuşması) | HUP-179 | Başladı | Besin zinciri (plandaki 55) | `claude/oyun-besin`
 
