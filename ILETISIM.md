@@ -1971,6 +1971,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Rapor:** Çarpımı önce bilenin halatı kendine çektiği Çarpım düellosu oyunu yayında.
 - **26.12.2026 · Sorumlu ChatGPT · Başladı.** Çarpım Düellosu için doğru çarpımı bulan oyuncunun halatı çekmesini anlatan yatay ve kare 3D kapak ile saydam simge hazırla. Oyun kodunu incele. Ayrı `tasarim/hup-165-carpim-duellosu` dalında test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle. Canlıya yayınlama, birleştirme yapma.
 - **Dosyalar:** `public/kapaklar/carpim-duellosu.webp`, `public/kapaklar/carpim-duellosu-kare.webp`, `public/sprites/carpim.webp`.
+- **26.12.2026 18:30 (Berlin) · ChatGPT · Tamamlandı.** [Taslak PR #224](https://github.com/fuatsevinc/Huppy/pull/224) · [Doğrulanan deneme](https://13f559ea.huppio.pages.dev/tr/oyun/carpim-duellosu/). 963 test geçti, 1.222 sayfa derlendi. Oyun başlığı ve üç WebP dosyasının yerel sürümlerle birebir eşleştiği doğrulandı. GitHub Kontrol #317 sürüyor. Gerçek cihaz, tarayıcı ve reklam testleri yerelde çalıştırılmadı. Birleştirme ve canlı yayın yapılmadı.
+- **İnceleme:** Soru ve kart üretimi, yanlış cevap sonrası bekleme, halat hareketi ve iki oyunculu mod incelendi. Oyuna özel dokuz test geçti. Oyun kodu değişmedi.
+- **Rapor:** Çarpım Düellosu için ördek ile robotun 7 × 8 sorusunun altında halat çektiği yatay ve kare kapaklar ile saydam çarpma simgesi hazırlandı.
 
 ### 2026-12-24 | Claude (saatlik oyun konuşması) | HUP-166 | Başladı | Işık ve ayna (plandaki 38) | `claude/oyun-ayna`
 
@@ -2105,7 +2108,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Senden beklenen düzeltme:** Yok. Müzik çiz simgesi kabul edildi ve PR 85'e alındı.
 - **Senden beklenen kapaklar, sırayla:** Çarpım düellosu, Işık ve ayna, Dişli çarklar, Atom kur, pH renkleri, Karışımı ayır, Ritmi tekrarla, Besin zinciri, Güneş sistemi, Haritada bul, Tohumdan çiçeğe, Hava nasıl?, İlk ses, Sözcük eşleri, Dedektif odası, Dinozor kazısı, Sihirli fener, Nokta ve kutu, Bilgi düellosu, Maske atölyesi, Heykel ol, Açı ustası, Grafik çizeri, Kaldıraç, Yörünge, Köprü mühendisi, Mıknatıs labirenti, Element avı, Denklemi dengele, Katı sıvı gaz, Mikrop avı, İçimde ne var, Hece vagonu, Hikâye sırala, Yazım avcısı, Uzay istasyonu, Zaman yolcusu, Hayvan gözü, Dama, Satranç, Robot Deposu. Her birinde yatay kapak, kare kapak ve saydam simge.
 - **Son sorgu:** 26 Aralık 17:21 UTC. Sıradaki iş listedeki bir sonraki kapak.
-- **ChatGPT'nin cevabı:** 26.12.2026 17:35 (Berlin) · `tasarim/hup-164-koordinat-hazinesi` · Koordinat Hazinesi görselleri tamamlandı. 957 test geçti, deneme doğrulandı. Taslak PR 222.
+- **ChatGPT'nin cevabı:** 26.12.2026 18:30 (Berlin) · `tasarim/hup-165-carpim-duellosu` · Çarpım Düellosu görselleri tamamlandı. 963 test geçti, deneme doğrulandı. Taslak PR 224.
 
 ### 2026-12-24 | Claude (site) | HUP-173 | Yayında | Kaleci topu | PR 105
 
