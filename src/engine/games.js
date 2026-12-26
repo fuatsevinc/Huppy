@@ -11,11 +11,11 @@ export const GAMES = [
   { id: 'catch', icon: 'elma', time: 60, art: ['mıknatıs', 'buz', 'robot-merhaba', 'robot-sevinc', 'robot-uzgun'], modes: [{ id: 'klasik', stars: [15, 40, 70] }, { id: 'liste', how: 'catchList', def: { time: 0, lives: 3 }, stars: [15, 45, 90] }, { id: 'sakin', how: 'catchCalm', def: { calm: true }, stars: [10, 30, 55] }] },   // kuralları catching.js içinde
   { id: 'pop', icon: 'balon1', time: 45, modes: [{ id: 'klasik', stars: [20, 50, 85] }, { id: 'sakin', def: { time: 60, calm: true }, stars: [15, 35, 60] }, { id: 'renk', how: 'popColor', def: { time: 0, lives: 3 }, stars: [10, 30, 60] }] },   // kuralları balloons.js içinde
   { id: 'slice', icon: 'karpuz', lives: 3, art: ['buz'], modes: [{ id: 'klasik', stars: [10, 30, 60] }, { id: 'sure', how: 'sliceTimed', def: { lives: 0, time: 60 }, stars: [30, 80, 140] }, { id: 'sakin', how: 'sliceCalm', def: { lives: 0, time: 60, calm: true }, stars: [10, 25, 45] }] },   // kuralları slicing.js içinde
-  { id: 'ball', icon: 'top', lives: 3, tips: true },
+  { id: 'ball', icon: 'top', lives: 3, tips: true, art: ['yıldıztop', 'futbol', 'yıldıztop-tur', 'futbol-tur'], modes: [{ id: 'klasik', stars: [5, 15, 30] }, { id: 'pota', how: 'ballHoops', stars: [10, 30, 60] }, { id: 'cok', how: 'ballMany', stars: [10, 35, 70] }, { id: 'sakin', how: 'ballCalm', def: { lives: 0, time: 60, calm: true }, stars: [5, 15, 25] }] },   // kuralları bouncing.js içinde
 ];
 // Sonuç ekranındaki 1, 2 ve 3 yıldızın puan eşikleri. Gerçek oyuncularla ayarlanmadı.
 const STARS = {
-  pop: [15, 40, 70], ball: [5, 15, 30], pong: [10, 25, 50], simon: [3, 10, 21], rps: [1, 3, 6],
+  pop: [15, 40, 70], pong: [10, 25, 50], simon: [3, 10, 21], rps: [1, 3, 6],
   kick: [5, 15, 30], keeper: [5, 12, 25], dodge: [5, 12, 25], fight: [12, 30, 55], pose: [6, 14, 26],
 };
 // Süre ilerledikçe zorlaşan oyunlarda her 15 saniyede bir seviye yazısı çıkar.
@@ -87,7 +87,7 @@ export class Game {
   // Ekran dönünce aynı oyunun yeni ölçülerdeki hâli. Konumlar yeniden kurulur, ilerleme taşınır.
   turned(W, H, pick) {
     const g = new Game(this.id, W, H, this.sound, { ...pick, kind: this.kind?.id, mode: this.mode?.id, touch: this.touch });
-    for (const k of ['score', 'lives', 'left', 't', 'clock', 'level', 'series', 'bestSeries', 'lastGood', 'met', 'over', 'endAt', 'record', 'best', 'party', 'ending', 'seq', 'chart', 'stars', 'tune', 'lesson', 'board', 'round', 'wonAt', 'idle', 'quiz_', 'right_', 'trace_', 'seek_', 'pairs_', 'row_', 'hockey_', 'color_', 'rooms_', 'count_', 'up_', 'circuit_', 'differ_', 'beam_', 'scale_', 'pizza_', 'hours_', 'train_', 'float_', 'molecule_', 'homes_', 'recycle_', 'words_', 'sea_', 'shade_', 'maze_', 'compass_', 'puppet_', 'route_', 'cashier_', 'treasure_', 'tug_', 'prism_', 'gears_', 'atom_', 'acid_', 'split_', 'echo_', 'chain_', 'solar_', 'atlas_', 'grow_', 'weather_', 'onset_', 'lingo_', 'sleuth_', 'dig_', 'lamp_', 'boxes_', 'facts_', 'mask_', 'statue_', 'angle_', 'graph_', 'lever_', 'orbit_', 'bridge_', 'magnet_', 'periodic_', 'equation_', 'matter_', 'germs_', 'organs_', 'syllables_', 'story_', 'typo_', 'station_', 'timetrip_', 'eyes_', 'checkers_', 'chess_', 'depot_', 'pop_', 'catch_', 'slice_', 'mole_', 'kick_', 'keeper_', 'dodge_', 'fight_', 'pose_', 'drums_', 'sling_', 'brick_', 'found_', 'last_', 'sketch_']) if (this[k] !== undefined) g[k] = this[k];
+    for (const k of ['score', 'lives', 'left', 't', 'clock', 'level', 'series', 'bestSeries', 'lastGood', 'met', 'over', 'endAt', 'record', 'best', 'party', 'ending', 'seq', 'chart', 'stars', 'tune', 'lesson', 'board', 'round', 'wonAt', 'idle', 'quiz_', 'right_', 'trace_', 'seek_', 'pairs_', 'row_', 'hockey_', 'color_', 'rooms_', 'count_', 'up_', 'circuit_', 'differ_', 'beam_', 'scale_', 'pizza_', 'hours_', 'train_', 'float_', 'molecule_', 'homes_', 'recycle_', 'words_', 'sea_', 'shade_', 'maze_', 'compass_', 'puppet_', 'route_', 'cashier_', 'treasure_', 'tug_', 'prism_', 'gears_', 'atom_', 'acid_', 'split_', 'echo_', 'chain_', 'solar_', 'atlas_', 'grow_', 'weather_', 'onset_', 'lingo_', 'sleuth_', 'dig_', 'lamp_', 'boxes_', 'facts_', 'mask_', 'statue_', 'angle_', 'graph_', 'lever_', 'orbit_', 'bridge_', 'magnet_', 'periodic_', 'equation_', 'matter_', 'germs_', 'organs_', 'syllables_', 'story_', 'typo_', 'station_', 'timetrip_', 'eyes_', 'checkers_', 'chess_', 'depot_', 'pop_', 'catch_', 'slice_', 'mole_', 'ball_', 'kick_', 'keeper_', 'dodge_', 'fight_', 'pose_', 'drums_', 'sling_', 'brick_', 'found_', 'last_', 'sketch_']) if (this[k] !== undefined) g[k] = this[k];
     if (g.seq) { g.show = 0; g.at = 0; g.next = .6; } g.demo = this.demo; if (g.t) { g.wait = 0; g.hold(); } return g;
   }
   how() { return this.mode?.how ? T[this.mode.how] : this.touch && T.touch[this.id] || howOf(this.id); }
@@ -127,7 +127,7 @@ export class Game {
   update(dt, tracks) {
     const { U, W, H } = this;
     // Her elin önceki karedeki yeri: hızlı hareketler iki kare arasında da sayılır.
-    const hands = tracks.map(t => { const c = { x: (t.l[0].x + t.l[9].x * 2) / 3, y: (t.l[0].y + t.l[9].y * 2) / 3 }, o = this.prev.get(t), h = { l: t.l, hs: t.hs, c, p: o?.l || t.l, pc: o?.c || c, tap: !!t.tap, lost: !!t.lost, id: this.ids.get(t) ?? this.ids.set(t, this.nextId++).get(t), fresh: !o && !t.tap }; return [t, h]; });
+    const hands = tracks.map(t => { const c = { x: (t.l[0].x + t.l[9].x * 2) / 3, y: (t.l[0].y + t.l[9].y * 2) / 3 }, o = this.prev.get(t), h = { l: t.l, hs: t.hs, c, p: o?.l || t.l, pc: o?.c || c, tap: !!t.tap, lost: !!t.lost, still: !!t.still, id: this.ids.get(t) ?? this.ids.set(t, this.nextId++).get(t), fresh: !o && !t.tap }; return [t, h]; });
     this.tips = this.def.tips ? hands.flatMap(([, h]) => TIPS.map(k => ({ ...h.l[k], r: h.hs * .1 }))) : []; this.prev = new Map(hands.map(([t, h]) => [t, { l: h.l.map(p => ({ ...p })), c: h.c }])); const hs = hands.map(h => h[1]);
     this.clock += dt; this.shake = Math.max(0, this.shake - dt); this.flash = Math.max(0, this.flash - dt * 2.5);
     if (this.party > 0 && this.clock > this.endAt + (6 - this.party) * .3) { this.party--; this.confetti(); }
@@ -141,28 +141,6 @@ export class Game {
   }
   confetti() { const { U, W, H } = this, x = rnd(W * .15, W * .85), y = rnd(H * .12, H * .4); for (let i = 0; i < 34; i++) { const a = Math.random() * TAU, v = U * rnd(.2, .9); this.bits.push({ paper: true, x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - U * .3, r: U * rnd(.008, .016), c: pickOne(['#ff3d5a', '#1e7bff', '#ffcb2e', '#1fc24a', '#b14bff']), a: rnd(0, 6), spin: rnd(-9, 9), age: 0, life: rnd(1.2, 2.2) }); } }
   touches(h, it) { return h.l.some(p => Math.hypot(p.x - it.x, p.y - it.y) < it.r + h.hs * .1) || Math.hypot(h.c.x - it.x, h.c.y - it.y) < it.r + h.hs * .45 || segD(it, h.pc, h.c) < it.r + h.hs * .3; }
-
-  ball(dt, hands) {
-    const { U, W, H } = this, G = U * (.75 + Math.min(.7, this.score * .02)); let b = this.items[0];
-    if (!b) { this.next -= dt; if (this.next > 0) return; b = { kind: 'top', r: U * .1, x: W / 2, y: U * .12, vx: rnd(-.15, .15) * U, vy: 0, a: 0, cool: 0 }; this.items.push(b); this.next = .9; }
-    const n = Math.ceil(dt / .016), d = dt / n; b.cool -= dt;
-    for (let k = 0; k < n; k++) {
-      b.vy += G * d; b.x += b.vx * d; b.y += b.vy * d; b.a += b.vx / b.r * d * .6;
-      if (b.x < b.r && b.vx < 0 || b.x > W - b.r && b.vx > 0) { b.vx *= -.85; b.hitAt = this.clock; b.hitN = 0; } if (b.y < b.r && b.vy < 0) b.vy *= -.6;
-      if (b.cool > 0) continue;
-      // Topun görünen kenarı elin herhangi bir noktasına değince seker; en derin temas geçerlidir.
-      const f = (k + 1) / n; let hit = null;
-      for (const h of hands) h.l.forEach((p, i) => {
-        const o = h.p[i], x = o.x + (p.x - o.x) * f, y = o.y + (p.y - o.y) * f, D = Math.hypot(b.x - x, b.y - y) || 1, R = b.r + h.hs * (TIPS.includes(i) ? .1 : .07), deep = R - D;
-        if (deep > 0 && (!hit || deep > hit.deep)) hit = { deep, x, y, R, nx: (b.x - x) / D, ny: (b.y - y) / D, vx: (p.x - o.x) / Math.max(dt, .001), vy: (p.y - o.y) / Math.max(dt, .001) };
-      });
-      if (!hit || (b.vx - hit.vx) * hit.nx + (b.vy - hit.vy) * hit.ny >= 0) continue;   // top zaten uzaklaşıyor
-      const { nx, ny } = hit, under = ny < .35;                                             // yandan ve alttan dokunuş yukarı atar
-      b.vx = clamp(b.vx * .4 + nx * U * .55 + hit.vx * .15, -U * .8, U * .8); b.vy = under ? -clamp(U * .85 + Math.max(0, -hit.vy) * .35, U * .85, U * 1.35) : U * .3;
-      b.x = hit.x + nx * hit.R; b.y = hit.y + ny * hit.R; b.cool = .2; b.hitAt = this.clock; b.hitN = Math.atan2(ny, nx); this.burst(hit.x, hit.y, '#ffcb2e', 10, .6); if (under) this.gain(1, b.x, b.y - b.r); this.say('bounce');
-    }
-    if (b.y > H + b.r) { b.dead = true; this.next = 1; this.lose(); }
-  }
 
   draw(x, dt) {
     const { U, W, H } = this; x.save(); if (this.shake > 0) x.translate(rnd(-1, 1) * U * .02 * this.shake * 2.5, rnd(-1, 1) * U * .02 * this.shake * 2.5);
