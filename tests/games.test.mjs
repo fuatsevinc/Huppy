@@ -86,6 +86,7 @@ import '../src/engine/balloons.js';
 import { newList as fruitList, RULES as CATCHING } from '../src/engine/catching.js';
 import { RULES as SLICING } from '../src/engine/slicing.js';
 import { BONUS, numbersFor, RULES as MOLES } from '../src/engine/moles.js';
+import { HOOP, RULES as BOUNCE } from '../src/engine/bouncing.js';
 import { RULES as JUGGLE } from '../src/engine/juggle.js';
 import { PENALTIES, RULES as KEEPER } from '../src/engine/keeper.js';
 import { COURSE } from '../src/engine/dodge.js';
@@ -422,6 +423,39 @@ test('yakala: sürümler bütün ekranlarda oynanır; sakinde bomba düşmez, es
 test('yakala: yeni sürümlerin yazısı on dilde var', async () => {
   for (const l of ['tr', 'de', 'en', 'fr', 'es', 'it', 'nl', 'pt', 'vi', 'ja']) { const t = (await import(`../src/i18n/diller/${l}.js`)).default; assert.equal(new Set(t.play.catchGifts).size, 2, l); assert.ok(t.play.catchList && t.play.catchCalm); assert.deepEqual(Object.keys(t.play.versions.catch), Object.keys(CATCHING).sort((a, b) => ['klasik', 'liste', 'sakin'].indexOf(a) - ['klasik', 'liste', 'sakin'].indexOf(b))); assert.equal(t.games.catch.tips.length, 6); }
 });
+
+// ---- top sektir
+const bouncer = (mode, W = 1280, H = 720) => { const g = new Game('ball', W, H, null, { mode }); g.wait = 0; g.met = true; g.next = 99; const t = { hs: 90, l: [] }, go = (x, y, more) => { Object.assign(t, { lost: false, tap: false }, more, { l: Array.from({ length: 21 }, () => ({ x, y })) }); g.update(1 / 60, [t]); }; go(5, H - 5); go(5, H - 5); return { g, go }; };
+const lob = (g, x, y, vy = 100, r = 72) => { const b = { own: true, kind: 'top', r, x, y, vx: 0, vy, a: 0, cool: 0 }; g.items.push(b); return b; };
+test('top sektir: kaybolup başka yerde bulunan el topa vurmaz, yüksek puanda top yine yükselir', () => {
+  let { g, go } = bouncer('klasik'); const b = lob(g, 640, 300, 0); go(100, 340, { lost: true }); go(1200, 340); assert.equal(g.score, 0); go(1190, 440); go(640, 440); go(640, 365); assert.equal(g.score, 1); assert.ok(b.vy < 0);
+  const rise = hits => { const s = bouncer('klasik'); s.g.ball_.hits = hits; const b = lob(s.g, 640, 500); s.go(640, 700); s.go(640, 575); let top = b.y; for (let n = 0; n < 60; n++) { s.go(5, 715); top = Math.min(top, b.y); } return 500 - top; }; assert.ok(rise(60) > rise(0) * .85, `${rise(60)} ${rise(0)}`);
+});
+test('top sektir: ekranda duran parmak puan toplamaz, oynatılan ve basan parmak toplar', () => {
+  const s = play('ball'), { g } = s; g.next = 99; s.t.press(1, 640, 400); s.step(2); g.items = [{ own: true, kind: 'top', r: 72, x: 640, y: 200, vx: 0, vy: 0, a: 0, cool: 0 }]; s.step(60 * 8); assert.ok(g.score <= 1, `duran ${g.score}`); s.t.release(1); const was = g.score; g.items = [{ own: true, kind: 'top', r: 72, x: 600, y: 400, vx: 0, vy: 100, a: 0, cool: 0 }]; tap(s, 600, 370); assert.equal(g.score, was + 1);
+});
+test('top sektir: pota yalnızca yukarıdan geçen topa puan verir, düğmelerin altında açılmaz', () => {
+  for (const [W, H] of [[1280, 720], [390, 844], [844, 390], [768, 1024]]) {
+    const { g, go } = bouncer('pota', W, H), Q = g.ball_, r = g.U * .085; go(5, H - 5); for (let n = 0; n < 200; n++) { const P = g.ballHoop(); assert.ok(P.x - P.rx > 0 && P.x + P.rx < W && P.y - P.rx * 1.2 > g.U * .2 && P.y < H * .6, `${W}x${H} ${P.x | 0},${P.y | 0}`); }
+    let P = Q.hoop; const b = lob(g, P.x, P.y + r, -g.U * .8, r); for (let n = 0; n < 20; n++) go(5, H - 5); assert.equal(g.score, 0, 'alttan'); Object.assign(b, { x: P.x, y: P.y - 20, vy: 200 }); for (let n = 0; n < 12; n++) go(5, H - 5); assert.equal(g.score, HOOP); assert.notEqual(Q.hoop, P); P = Q.hoop; Object.assign(b, { x: P.x, y: P.y - 20, vy: 200 }); for (let n = 0; n < 12; n++) go(5, H - 5); assert.equal(g.score, HOOP, 'ele değmeden ikinci pota');
+  }
+});
+test('top sektir: çoklu sürümde toplar ayrı yerden gelir, düşen top can götürür ve yenisi gelir', () => {
+  const { g, go } = bouncer('cok'), Q = g.ball_; g.next = 0; go(5, 715); assert.equal(g.items.length, 1); Q.hits = BOUNCE.cok.balls[1]; g.items[0].vy = -900; for (let n = 0; n < 125; n++) { go(5, 715); g.items.forEach(b => { if (b.y > 400) b.vy = -400; }); } assert.equal(g.items.length, 3); assert.equal(new Set(g.items.map(b => b.kind)).size, 3); g.items[0].y = 900; go(5, 715); assert.equal(g.lives, 2); assert.equal(g.items.length, 2); for (let n = 0; n < 70; n++) { go(5, 715); g.items.forEach(b => { if (b.y > 400) b.vy = -400; }); } assert.equal(g.items.length, 3);
+});
+test('top sektir: sakin sürümde balon yavaş iner, düşünce can gitmez; eski rekor klasikte kalır', () => {
+  const { g, go } = bouncer('sakin'); g.next = 0; let first = 0; for (let n = 0; n < 60 * 20 && !first; n++) { go(5, 715); if (g.items[0]?.y > 700) first = n / 60; } assert.ok(first > 4, first); for (let n = 0; n < 60 * 30; n++) go(5, 715); assert.ok(!g.over); assert.equal(g.score, 0); assert.ok(g.items.length > 0);
+  const store = new Map([['rekor-ball', '27']]), old = globalThis.localStorage; Object.defineProperty(globalThis, 'localStorage', { configurable: true, value: { getItem: k => store.get(k) ?? null, setItem: (k, v) => store.set(k, v) } });
+  try { assert.equal(bouncer('klasik').g.best, 27); assert.equal(bouncer('pota').g.best, 0); } finally { Object.defineProperty(globalThis, 'localStorage', { configurable: true, value: old }); }
+});
+test('top sektir: bütün sürümler oynanır, yazılar on dilde var', async () => {
+  for (const mode of Object.keys(BOUNCE)) for (const [W, H] of [[1280, 720], [390, 844], [844, 390]]) {
+    const s = bouncer(mode, W, H), { g } = s; g.next = 0; let x = 5, y = H * .9; const sum = []; for (let n = 0; n < 60 * 90 && !g.over; n++) { const b = g.items.filter(b => b.vy > 0).sort((a, b) => b.y - a.y)[0], P = g.ball_.hoop, v = g.U * 2.2 / 60; if (b) { const side = P ? clampTo((b.x - P.x) / g.U, .5) * b.r * .8 : (b.x - W / 2) / W * b.r, tx = b.x + side, ty = b.y > H * .5 ? b.y + b.r : H * .85; x += clampTo((tx - x) / v, 1) * v; y += clampTo((ty - y) / v, 1) * v; } s.go(x, y); assert.ok(g.items.every(b => b.x > 0 && b.x < W)); }
+    if (process.env.SCORES) console.log(mode, W, g.score, g.lives, g.t | 0); assert.ok(g.score >= 5, `${mode} ${W} ${g.score}`);
+  }
+  for (const l of ['tr', 'de', 'en', 'fr', 'es', 'it', 'nl', 'pt', 'vi', 'ja']) { const t = (await import(`../src/i18n/diller/${l}.js`)).default; for (const k of ['ballHoops', 'ballMany', 'ballCalm']) assert.ok(t.play[k], l + k); assert.deepEqual(Object.keys(t.play.versions.ball), Object.keys(BOUNCE)); assert.equal(t.games.ball.tips.length, 6); }
+});
+const clampTo = (v, m) => Math.min(m, Math.max(-m, v));
 
 // ---- köstebek
 const burrow = (mode, W = 1280, H = 720, touch = false) => { const g = new Game('mole', W, H, null, { mode, touch }); g.wait = 0; g.met = true; g.next = 99; const t = { hs: 90, l: [] }, go = (x, y, more) => { Object.assign(t, { lost: false, tap: false }, more, { l: Array.from({ length: 21 }, () => ({ x, y })) }); g.update(1 / 60, [t]); }; go(5, 5); go(5, 5); return { g, go }; };
