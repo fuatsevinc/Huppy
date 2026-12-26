@@ -2,10 +2,9 @@
 // this.pts: bu karede basılı noktalar (touch.js doldurur). Notaların kuralı music.js ile ortaktır.
 import { Game } from './games.js';
 import { COLORS, SHIFT, SCALES, GUITAR, STRINGS, CHORDS, chordName, noteName } from './music.js';
-import './saxo.js';
+import { HORN, VALVES } from './wind.js';
 const TAU = Math.PI * 2, clamp = (v, a, b) => Math.min(b, Math.max(a, v));
-// Serbest trompetin sekiz notası ve her birinde basılan pistonlar (1, 2 ve 4'ün toplamı).
-const HORN = [60, 62, 64, 65, 67, 69, 71, 72], VALVES = [1, 2, 4, 3, 6, 5, 7, 0], VALVE_DROP = [0, 2, 1, 3, 3, 5, 4, 6];
+const VALVE_DROP = [0, 2, 1, 3, 3, 5, 4, 6];
 // Çalgının modeldeki sol ve sağ ucu; at: elin tuttuğu nokta.
 const SPAN = { akustik: [-33, 20, 8.8], elektro: [-33, 16.5, 7], baglama: [-33, 17, 6.2], ukulele: [-22, 14.5, 4.8] };
 const BOW = { x: .6, y: .8 };
@@ -14,12 +13,12 @@ Object.assign(Game.prototype, {
   // Ekrandaki tuşlar. Yatayda üflemelilerin tuşları iki yanda, ötekilerinki altta durur.
   touchKeys() {
     const { W, H, U, id } = this, song = !!this.mode.song, real = this.mode.id === 'gercek', wide = W > H;
-    const names = id === 'sax' ? this.saxNotes().map(m => noteName(m + SHIFT[this.kind.id])) : id === 'trumpet' ? real ? ['1', '2', '3', noteName(67), noteName(72)] : HORN.map(noteName) : id === 'guitar' ? song ? [] : CHORDS.map(chordName) : SCALES[this.mode.id]?.map(noteName) || Array(5).fill('');
+    const names = id === 'sax' ? this.windNotes().map(m => noteName(m + SHIFT[this.kind.id])) : id === 'trumpet' ? real ? ['1', '2', '3', noteName(67), noteName(72)] : this.windNotes().map(noteName) : id === 'guitar' ? song ? [] : CHORDS.map(chordName) : SCALES[this.mode.id]?.map(noteName) || Array(5).fill('');
     const n = names.length, sides = wide && (id === 'sax' || id === 'trumpet'), half = Math.ceil(n / 2), rows = !wide && n > 5 ? 2 : 1, per = Math.ceil(n / rows);
     return names.map((t, i) => {
       const key = { t: song ? '' : t, c: COLORS[i % 6] };
-      if (sides) { const left = i < half, k = left ? i : i - half, m = left ? half : n - half, sax = id === 'sax', gap = Math.min(H * .25, H * (sax ? .68 : .74) / m);   // saksafonda en üstteki tuş sürüm düğmesinin altına girmesin
-        return { ...key, r: gap * .43, x: left ? U * .19 : W - U * .3, y: H * (sax ? .64 : .57) + (k - (m - 1) / 2) * gap }; }
+      if (sides) { const left = i < half, k = left ? i : i - half, m = left ? half : n - half, gap = Math.min(H * .25, H * .68 / m);   // en üstteki tuş sürüm düğmesinin altına girmesin
+        return { ...key, r: gap * .43, x: left ? U * .19 : W - U * .3, y: H * .64 + (k - (m - 1) / 2) * gap }; }
       const gap = Math.min(U * .25, W * .96 / per); return { ...key, r: gap * .43, x: W / 2 + (i % per - (per - 1) / 2) * gap, y: H - (wide ? U * .15 : U * .31) - (rows - 1 - (i / per | 0)) * gap };
     });
   },
@@ -53,12 +52,13 @@ Object.assign(Game.prototype, {
     const { W, H, U } = this, wide = W > H, k = Math.min(H * (wide ? .76 : .42) / 47, (wide ? W - U * .8 : W * .9) / 30), y = H * (wide ? .56 : .45), x = W / 2 - k * 3; this.still(k * 9, { x, y: y - k * 7.4 }, { x, y: y + k * 6.2 });
     const on = this.pressed(this.touchKeys(), p => Math.round((p.y - y + k * 10.6) / (k * 4))), low = on.lastIndexOf(true);
     // Gerçek düzende tek parmak yeter: basılan tuşun üstündekiler de kapanır.
-    this.saxPlay(this.mode.id === 'gercek' ? on.map((_, i) => i <= low) : on, dt);
+    this.windPlay(this.mode.id === 'gercek' ? on.map((_, i) => i <= low) : on, dt);
   },
   trumpetTouch(dt) {
-    const { W, H, U } = this, wide = W > H, k = Math.min((wide ? W - U * .84 : W * .94) / 50, H * .5 / 14), real = this.mode.id === 'gercek', keys = this.touchKeys(), x0 = W / 2 - k * 4, y = H * (wide ? .55 : .47); this.still(k * 9.5, { x: x0 - k, y: y - k * 4.6 }, { x: x0 + k * 9, y: y + k * 1.5 }); this.held.angle = Math.atan2(k * 6.1, k * 10);
+    // Dik ekranda trompet, üstteki şerit ile tuşların arasına sığacak boydadır.
+    const { W, H, U } = this, wide = W > H, real = this.mode.id === 'gercek', keys = this.touchKeys(), top = keys[0].y - keys[0].r, k = Math.min((wide ? W - U * .84 : W * .94) / 50, wide ? H * .5 / 14 : (top - H * .34) / 14.5), x0 = W / 2 - k * 4, y = wide ? H * .55 : Math.min(H * .47, top - k * 6.8); this.still(k * 9.5, { x: x0 - k, y: y - k * 4.6 }, { x: x0 + k * 9, y: y + k * 1.5 }); this.held.angle = Math.atan2(k * 6.1, k * 10);
     const on = this.pressed(keys, p => real ? Math.round((p.x - x0) / (k * 3.4)) + 1 : Math.floor((p.x - x0 + k * 20) / (k * 48) * keys.length));
-    if (real) { if (on[4]) this.high = true; else if (on[3]) this.high = false; const drop = VALVE_DROP[(on[0] ? 1 : 0) + (on[1] ? 2 : 0) + (on[2] ? 4 : 0)]; this.blow(on, dt, 0, p => p.some(Boolean) ? (this.high ? 72 : 67) - drop : null, HORN); this.valves = on; } else { this.blow(on, dt, 0, () => null, HORN); const v = on.some(Boolean) ? VALVES[this.mode.song ? on.lastIndexOf(true) : this.last] : 0; this.valves = [v & 1, v & 2, v & 4]; }
+    if (real) { if (on[4]) this.high = true; else if (on[3]) this.high = false; const drop = VALVE_DROP[(on[0] ? 1 : 0) + (on[1] ? 2 : 0) + (on[2] ? 4 : 0)]; this.windPlay(on, dt, true, p => p.some(Boolean) ? (this.high ? 72 : 67) - drop : null); this.valves = on; } else { this.windPlay(on, dt); const now = this.keysOn, v = now.some(Boolean) ? VALVES[this.mode.song || !now[this.last] ? now.lastIndexOf(true) : this.last] : 0; this.valves = [v & 1, v & 2, v & 4]; }
   },
   guitarTouch(dt) {
     const { W, H, U } = this, wide = W > H, [l, r, at] = SPAN[this.kind.id], uke = this.kind.id === 'ukulele', k = wide ? Math.min(W * .94 / (r - l), H * (uke ? .8 : .62) / 17) : Math.min(W * .94 / (r + 13), H * .4 / 17), right = wide ? W / 2 + (r - l) * k / 2 : W * .97, B = { x: right - (r - at) * k, y: H * (wide ? .47 : .5) }; this.still(k * 9.5, { x: B.x - k * 20, y: B.y }, B);

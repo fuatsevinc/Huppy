@@ -31,12 +31,12 @@ const songs = (...ids) => ids.map(id => ({ id, song: id }));
 
 // ---- oyunlar. kinds: üst sıradaki seçim (çalgı ya da zorluk), modes: sürüm.
 GAMES.splice(GAMES.findIndex(g => g.id === 'drums'), 0,
-  { id: 'sax', icon: 'saksafon', free: true, fingers: true, held: true, music: true, art: ['robot-merhaba', 'robot-sevinc', 'robot-uzgun'],   // kuralları saxo.js içinde
+  { id: 'sax', icon: 'saksafon', free: true, fingers: true, held: true, music: true, art: ['robot-merhaba', 'robot-sevinc', 'robot-uzgun'],   // kuralları wind.js içinde
     kinds: [{ id: 'alto' }, { id: 'soprano' }, { id: 'bariton' }],
     modes: [{ id: 'serbest' }, { id: 'ogren', how: 'saxLearn', row: true }, { id: 'yanki', how: 'saxEcho', row: true }, { id: 'grup', how: 'saxBand', row: true }, { id: 'gercek' }, ...songs('jingle', 'nese', 'saints', 'yildiz', 'elise')] },
-  { id: 'trumpet', icon: 'trompet', free: true, fingers: true, held: true, music: true,
+  { id: 'trumpet', icon: 'trompet', free: true, fingers: true, held: true, music: true, art: ['robot-merhaba', 'robot-sevinc', 'robot-uzgun'],   // kuralları wind.js içinde
     kinds: [{ id: 'altin' }, { id: 'gumus' }, { id: 'kirmizi' }],
-    modes: [{ id: 'serbest' }, { id: 'gercek' }, ...songs('saints', 'jingle', 'nese', 'cancan')] },
+    modes: [{ id: 'serbest' }, { id: 'ogren', how: 'hornLearn', row: true }, { id: 'yanki', how: 'saxEcho', row: true }, { id: 'grup', how: 'saxBand', row: true }, { id: 'gercek' }, ...songs('saints', 'jingle', 'nese', 'cancan')] },
   { id: 'guitar', icon: 'gitar', free: true, held: true, fingers: true, music: true,
     kinds: [{ id: 'akustik' }, { id: 'elektro' }, { id: 'baglama' }, { id: 'ukulele' }],
     modes: [{ id: 'serbest' }, { id: 'tek' }, ...songs('nese', 'jingle', 'elise', 'jacques', 'turk')] },
@@ -147,7 +147,7 @@ Object.assign(Game.prototype, {
   // Ezgi sürümü: her basışta sıradaki nota gelir. Yapılan ve kalan notalar üstte bir çizgide görünür.
   songNext() { const S = this.tune ||= { s: SONGS[this.mode.song], i: 0, list: SONGS[this.mode.song].notes.filter(n => n.m != null) }; if (S.i >= S.list.length) S.i = 0; const n = S.list[S.i++]; S.at = this.clock; if (S.i === S.list.length) { S.won = this.clock; this.party = 6; this.endAt = this.clock; this.say('cheer'); } return n.m; },
   drawTune(x) {
-    if (!this.mode?.song) return; const { U, W, H } = this, S = this.tune || { s: SONGS[this.mode.song], i: 0, list: SONGS[this.mode.song].notes.filter(n => n.m != null) }, y0 = H > W ? H * .2 : H * .135, w = Math.min(W * .62, U * .95), mid = this.id === 'sax' ? this.saxMid(w) : W / 2, x0 = mid - w / 2, h = U * .1, gap = w / 8; S.sc = (S.sc ?? S.i) + (S.i - (S.sc ?? S.i)) * .2;
+    if (!this.mode?.song) return; const { U, W, H } = this, S = this.tune || { s: SONGS[this.mode.song], i: 0, list: SONGS[this.mode.song].notes.filter(n => n.m != null) }, y0 = H > W ? H * .2 : H * .135, w = Math.min(W * .62, U * .95), mid = this.id === 'sax' || this.id === 'trumpet' ? this.windMid(w) : W / 2, x0 = mid - w / 2, h = U * .1, gap = w / 8; S.sc = (S.sc ?? S.i) + (S.i - (S.sc ?? S.i)) * .2;
     x.fillStyle = '#0d0a16a8'; x.beginPath(); x.roundRect(x0 - U * .02, y0 - h * .75, w + U * .04, h * 1.5, U * .03); x.fill(); x.save(); x.beginPath(); x.rect(x0, y0 - h, w, h * 2); x.clip(); x.fillStyle = '#ffffff30'; x.fillRect(x0 + gap * 1.5 - U * .034, y0 - h * .7, U * .068, h * 1.4);
     const lo = Math.min(...S.list.map(n => n.m)), hi = Math.max(...S.list.map(n => n.m)); S.list.forEach((n, i) => { const X = x0 + gap * (1.5 + i - S.sc); if (X < x0 - gap || X > x0 + w + gap) return; const Y = y0 + h * .5 - (n.m - lo) / (hi - lo || 1) * h, r = U * (i === S.i ? .02 : .014); x.globalAlpha = i < S.i ? .35 : 1; x.fillStyle = i === S.i ? '#ffcb2e' : '#fff'; x.beginPath(); x.ellipse(X, Y, r * 1.2, r, -.3, 0, TAU); x.fill(); }); x.restore(); x.globalAlpha = 1;
     if (S.won && this.clock - S.won < 3) this.label(x, T.tuneDone, mid, y0 + h * 1.35, U * .05, '#7dff9b');
@@ -169,15 +169,6 @@ Object.assign(Game.prototype, {
   },
   // Basan parmağın ucu, tuşunun renginde parlar.
   tapsDraw(x) { const g = this.held; if (!g) return; const hs = [g.up, g.low]; g.press.forEach((on, i) => { const h = hs[i / 4 | 0]; if (!on || !h || i % 4 > 2 && this.id !== 'violin') return; const p = h.l[[8, 12, 16, 20][i % 4]], c = COLORS[(i / 4 | 0) * 3 + i % 4] || '#fff', r = h.hs * .2; x.strokeStyle = '#fff'; x.fillStyle = c; x.lineWidth = r * .22; x.globalAlpha = .85; x.beginPath(); x.arc(p.x, p.y, r * .62, 0, TAU); x.fill(); x.stroke(); x.globalAlpha = 1; }); },
-
-  // ---- trompet: soldaki el pistonlarda. Boru yukarı kalkınca ses incelir.
-  trumpet(dt, hands) {
-    if (this.touch) return this.trumpetTouch(dt);
-    const g = this.grip(hands, dt, 'x'), p = g.press.slice(0, 3), tilt = Math.atan2(g.A.y - g.B.y, g.B.x - g.A.x) * 180 / Math.PI, h = this.high ? 14 : 24; this.high = tilt > h;
-    const code = p => (p[0] ? 1 : 0) + (p[1] ? 2 : 0) + (p[2] ? 4 : 0), blown = g.press.slice(4).filter(Boolean).length > 1;
-    this.blow(p, dt, 0, p => blown ? (this.high ? 72 : 67) - [0, 2, 1, 3, 3, 5, 4, 6][code(p)] : null, p => [0, 60, 62, 65, 64, 69, 67, 71][code(p)] + (this.high ? 12 : 0));
-  },
-  trumpetDraw(x, dt) { const g = this.held, s = this.drawHeld(x, 'trumpet', this.kind.id, this.valves || this.keysOn || [], 9.5, (s, k) => s.pin(s.rig.a, g.A, Math.atan2(g.B.y - g.A.y, g.B.x - g.A.x), k, g.yaw, g.pitch)); this.windDraw(x, dt, s); },
 
   // ---- gitar ailesi: soldaki el sapta akor seçer, sağdaki el tellere vurur
   guitar(dt, hands) {
