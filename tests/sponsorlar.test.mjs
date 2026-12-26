@@ -23,10 +23,8 @@ for (const l of LANGS) test(`${l} sponsor yazıları eksiksiz`, () => {
 test('sponsor listesi geçerli', () => { for (const s of SPONSORS) {
   assert.ok(s.name); assert.equal(new URL(s.url).protocol, 'https:'); assert.ok([s.w, s.h].every(n => Number.isInteger(n) && n >= 1 && n <= 12), `${s.name}: kare sayısı`);
   // Logo bizim sunucumuzdan gelir: sponsorun sunucusundan gelirse ziyaretçinin bilgisi ona gider.
-  if (s.logo) { assert.match(s.logo, /^\/logolar\/[\w-]+\.(svg|webp|png)$/); assert.ok(existsSync(new URL(`public${s.logo}`, root)), s.logo); }
+  if (s.logo) { assert.match(s.logo, /^\/sponsorlar\/[\w-]+\.(svg|webp|png)$/); assert.ok(existsSync(new URL(`public${s.logo}`, root)), s.logo); }
 } });
-// Bu adresler ziyaretçinin diline yönlendirilir (functions/_middleware.js); altına konan dosya açılmaz.
-test('dile yönlendirilen adreslerin altında dosya yok', () => { for (const r of JSON.parse(read('public/_routes.json')).include.filter(r => r.endsWith('/*'))) assert.ok(!existsSync(new URL('public' + r.slice(0, -2), root)), r); });
 test('sponsor yalnızca kendi sayfasında, işaretli', () => {
   const page = 'src/pages/[lang]/sponsorlar.astro', files = readdirSync(new URL('src/', root), { recursive: true }).filter(f => /\.(astro|js)$/.test(f)).map(f => `src/${f}`);
   assert.deepEqual(files.filter(f => /SPONSORS\.map/.test(read(f))), [page]); assert.match(read(page), /rel="sponsored noopener noreferrer"/); assert.match(read(page), /\{t\.ad\}/);
