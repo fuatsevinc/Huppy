@@ -13,6 +13,9 @@ import { TOUCH } from '../src/engine/touch.js';
 import { DatabaseSync } from 'node:sqlite';
 import { COMMENTS } from '../src/i18n/yorumlar.js';
 import * as yorum from '../functions/api/yorum.js';
+import { SPONSOR_TEXTS } from '../src/i18n/sponsorlar.js';
+import * as sponsor from '../functions/api/sponsor.js';
+import * as basvuru from '../functions/istatistik/sponsorlar.js';
 import * as onay from '../functions/istatistik/yorumlar.js';
 
 const srv = await preview({ root: new URL('..', import.meta.url).pathname, server: { host: 'localhost', port: 4399 }, logLevel: 'error' });
@@ -298,6 +301,24 @@ const jobs = {
       assert.ok(peak > .05, `${platform}: videoda oyun sesi yok (${peak})`); assert.deepEqual(await p.evaluate(() => [window.mic, window.track.readyState, navigator.audioSession.type]), [1, 'ended', 'playback'], platform); await p.waitForFunction(() => window.__app.sound.speaker.gain.value < 1);
       assert.ok(await p.evaluate(() => { const b = document.getElementById('topbar').getBoundingClientRect(), s = document.getElementById('stage').getBoundingClientRect(), c = document.getElementById('out'); return window.__app.badgeTop >= (b.bottom - s.top) * c.width / s.width - 1; }), 'logo düğmelerin arkasında'); await shot(p, 'video-logo'); await ctx.close();
     }
+  },
+  async 'sponsor başvurusu: form, parolalı sayfa, silme'() {
+    // Site deneme adresindeymiş gibi açılır; sunucu kodu burada, SQLite ile çalışır.
+    const HOST = 'https://deneme.huppio.pages.dev', sql = new DatabaseSync(':memory:'), prepare = q => { let v = []; const s = { bind: (...a) => { v = a; return s; }, all: async () => ({ results: sql.prepare(q).all(...v) }), run: async () => sql.prepare(q).run(...v) }; return s; };
+    const env = { DB: { prepare }, ISTATISTIK_PAROLA: 'deneme', ASSETS: { fetch: () => fetch(URL_ + '/oyunlar.json') } }, ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, userAgent: 'Mozilla/5.0 (iPhone)', httpCredentials: { username: '', password: 'deneme' }, extraHTTPHeaders: { authorization: 'Basic ' + Buffer.from(':deneme').toString('base64') } }), p = await ctx.newPage();
+    p.on('pageerror', e => errors.push('sponsor ' + e.message));
+    await ctx.route(HOST + '/**', async r => {
+      const q = r.request(), u = new URL(q.url()), code = u.pathname === '/api/sponsor' ? sponsor : u.pathname === '/istatistik/sponsorlar' ? basvuru : null;
+      const x = code ? await code[q.method() === 'POST' ? 'onRequestPost' : 'onRequestGet']({ env, request: new Request(q.url(), { method: q.method(), headers: await q.allHeaders(), body: q.postData() || undefined }) }) : u.pathname.startsWith('/api/') ? new Response(null, { status: 204 }) : await fetch(URL_ + u.pathname + u.search);
+      const headers = Object.fromEntries(x.headers); delete headers['content-encoding']; delete headers['content-length'];
+      if (x.status === 303) return r.fulfill({ status: 200, contentType: 'text/html', body: `<meta http-equiv="refresh" content="0;url=${headers.location}">` });   // Playwright yönlendirmeyi doldurulmuş cevaptan izlemez
+      return r.fulfill({ status: x.status, headers, body: Buffer.from(await x.arrayBuffer()) });
+    });
+    const f = SPONSOR_TEXTS.tr.form, rows = () => sql.prepare('SELECT marka, site, eposta FROM basvuru').all().map(r => ({ ...r })), wrong = () => p.evaluate(() => document.querySelector('#basvuru-form :invalid')?.name);
+    await p.goto(HOST + '/tr/sponsorlar/'); await p.click('.head a[href="#basvuru"]'); await p.fill('[name=marka]', 'Örnek <b>Oyuncak</b>'); await p.fill('[name=site]', 'ornek'); await p.fill('[name=ad]', 'Ayşe Yılmaz'); await p.fill('[name=eposta]', 'ayse@ornek.com');
+    await p.click('#basvuru-form .btn'); assert.equal(await wrong(), 'site'); await p.fill('[name=site]', 'www.ornek.com'); await shot(p, 'sponsor-form'); await p.click('#basvuru-form .btn');
+    await p.waitForFunction(x => document.getElementById('basvuru-durum').textContent === x, f.sent); assert.deepEqual(rows(), [{ marka: 'Örnek <b>Oyuncak</b>', site: 'https://www.ornek.com/', eposta: 'ayse@ornek.com' }]); assert.equal(await p.inputValue('[name=marka]'), '');
+    await p.goto(HOST + '/istatistik/sponsorlar'); assert.equal(await p.textContent('.said-list h3'), 'Örnek <b>Oyuncak</b>'); await shot(p, 'sponsor-basvuru'); await p.click('button.no'); await p.waitForFunction(() => document.body.textContent.includes('Henüz başvuru yok')); assert.deepEqual(rows(), []); await ctx.close();
   },
   async 'yorumlar: beğeni, büyüklere soru, yazma, onay sayfası, bildirme'() {
     // Site deneme adresindeymiş gibi açılır; sunucu kodu burada, SQLite ile çalışır.

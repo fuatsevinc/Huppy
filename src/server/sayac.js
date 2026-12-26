@@ -21,6 +21,7 @@ const TABLES = ['CREATE TABLE IF NOT EXISTS oynanma (gun TEXT NOT NULL, oyun TEX
   'CREATE TABLE IF NOT EXISTS sayfa (gun TEXT PRIMARY KEY, acilis INTEGER NOT NULL) WITHOUT ROWID',
   'CREATE TABLE IF NOT EXISTS tepki (gun TEXT NOT NULL, oyun TEXT NOT NULL, tepki TEXT NOT NULL, sayi INTEGER NOT NULL, PRIMARY KEY (gun, oyun, tepki)) WITHOUT ROWID',
   'CREATE TABLE IF NOT EXISTS yorum (id INTEGER PRIMARY KEY AUTOINCREMENT, gun TEXT NOT NULL, oyun TEXT NOT NULL, dil TEXT NOT NULL, metin TEXT NOT NULL, durum TEXT NOT NULL, sikayet INTEGER NOT NULL DEFAULT 0, neden TEXT, bakildi INTEGER NOT NULL DEFAULT 0)',
+  'CREATE TABLE IF NOT EXISTS basvuru (id INTEGER PRIMARY KEY AUTOINCREMENT, gun TEXT NOT NULL, dil TEXT NOT NULL, marka TEXT NOT NULL, site TEXT NOT NULL, ad TEXT NOT NULL, eposta TEXT NOT NULL, metin TEXT NOT NULL)',
   'CREATE INDEX IF NOT EXISTS yorum_yeri ON yorum (oyun, dil, durum)', 'CREATE INDEX IF NOT EXISTS yorum_sirasi ON yorum (durum, gun)'];
 // Tablolar ilk kullanımda kendiliğinden kurulur; veritabanını açmaktan başka hazırlık gerekmez.
 export async function query(db, sql, ...values) {
