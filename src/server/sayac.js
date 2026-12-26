@@ -18,7 +18,10 @@ export const day = (back = 0, now = Date.now()) => { const d = new Date(new Intl
 
 const TABLES = ['CREATE TABLE IF NOT EXISTS oynanma (gun TEXT NOT NULL, oyun TEXT NOT NULL, cihaz TEXT NOT NULL, dokunma INTEGER NOT NULL, tur INTEGER NOT NULL, saniye INTEGER NOT NULL, PRIMARY KEY (gun, oyun, cihaz, dokunma)) WITHOUT ROWID',
   'CREATE TABLE IF NOT EXISTS ziyaret (gun TEXT NOT NULL, kaynak TEXT NOT NULL, acilis INTEGER NOT NULL, basladi INTEGER NOT NULL, tur INTEGER NOT NULL, saniye INTEGER NOT NULL, PRIMARY KEY (gun, kaynak)) WITHOUT ROWID',
-  'CREATE TABLE IF NOT EXISTS sayfa (gun TEXT PRIMARY KEY, acilis INTEGER NOT NULL) WITHOUT ROWID'];
+  'CREATE TABLE IF NOT EXISTS sayfa (gun TEXT PRIMARY KEY, acilis INTEGER NOT NULL) WITHOUT ROWID',
+  'CREATE TABLE IF NOT EXISTS tepki (gun TEXT NOT NULL, oyun TEXT NOT NULL, tepki TEXT NOT NULL, sayi INTEGER NOT NULL, PRIMARY KEY (gun, oyun, tepki)) WITHOUT ROWID',
+  'CREATE TABLE IF NOT EXISTS yorum (id INTEGER PRIMARY KEY AUTOINCREMENT, gun TEXT NOT NULL, oyun TEXT NOT NULL, dil TEXT NOT NULL, metin TEXT NOT NULL, durum TEXT NOT NULL, sikayet INTEGER NOT NULL DEFAULT 0, neden TEXT, bakildi INTEGER NOT NULL DEFAULT 0)',
+  'CREATE INDEX IF NOT EXISTS yorum_yeri ON yorum (oyun, dil, durum)', 'CREATE INDEX IF NOT EXISTS yorum_sirasi ON yorum (durum, gun)'];
 // Tablolar ilk kullanımda kendiliğinden kurulur; veritabanını açmaktan başka hazırlık gerekmez.
 export async function query(db, sql, ...values) {
   const run = () => db.prepare(sql).bind(...values).all();

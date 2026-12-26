@@ -41,7 +41,7 @@ Siteyi çocuklar da kullanabilir. Bu yüzden:
 
 - `ageTreatment: 1` her reklam isteğini çocuklara uygun olarak işaretler ([Google açıklaması](https://support.google.com/adsense/answer/3248194?hl=en)). **Zorunlu adım:** reklam açılmadan önce bütün site Search Console'dan da aynı biçimde işaretlenir, çünkü kod içindeki işaretin oyun arası reklamlara uygulandığı doğrulanmadı. Bu ayar geliri düşürebilir ama korumayı bırakmadan değiştirilmemeli.
 - ABD'nin COPPA kuralı genişledi ve uyum süresi 22 Nisan 2026'da doldu: biyometrik veriler kapsamda, çocuk verisini üçüncü kişilere vermek için ayrı ebeveyn izni gerekiyor ([özet](https://www.finnegan.com/en/insights/articles/coppas-amended-rule-is-now-in-full-effect-what-operators-need-to-know.html)).
-- El noktaları cihazdan çıkmadığı için toplanmıyor. Oyun sayacı yalnızca kimliksiz günlük toplam tutar ([istatistik.md](istatistik.md)). Üyelik, sıralama tablosu, sohbet ya da ziyaretçiyi tanıyan bir ölçüm eklenirse bu değerlendirme baştan yapılmalı.
+- El noktaları cihazdan çıkmadığı için toplanmıyor. Oyun sayacı yalnızca kimliksiz günlük toplam tutar ([istatistik.md](istatistik.md)). Yorumlar yalnızca büyüklere açıktır, ad istemez ve onaylanmadan görünmez ([yorumlar.md](yorumlar.md)). Üyelik, sıralama tablosu, sohbet ya da ziyaretçiyi tanıyan bir ölçüm eklenirse bu değerlendirme baştan yapılmalı.
 
 ## 5. Almanya'dan işletmek
 
