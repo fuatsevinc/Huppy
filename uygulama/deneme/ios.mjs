@@ -39,5 +39,5 @@ const game = await run('kamerasiz-oyun', inGame(`
   $('go2').click(); await until('oyun', () => !$('cam').hidden); await wait(1500); const b = d.querySelector('#modes button'); if (b?.offsetParent) b.click(); await wait(4000);
   const seen = { touch: !!w.__app.touch, W: w.__app.W }; $('rec').click(); await wait(5000); seen.sound = w.__app.sound?.ctx.state; $('rec').click(); await until('kayıt', () => !$('done').hidden); seen.size = (await (await w.fetch($('play').src)).blob()).size;
   $('save').click(); await until('kaydetme', () => $('smsg').textContent); seen.said = $('smsg').textContent; $('again').click(); await wait(2000); return JSON.stringify(seen);`));
-assert.equal(game.touch, true); assert.ok(game.W > 0); assert.ok(game.size > 10000, 'video boş'); assert.equal(game.said, 'Video indirildi.');
+assert.equal(game.touch, true); assert.ok(game.W > 0); assert.ok(game.size > 10000, 'video boş'); assert.equal(game.said, 'Video galeriye kaydedildi.');
 console.log('iOS denemesi geçti');
