@@ -10,6 +10,7 @@ Hangi oyunun ne kadar oynandığını telefon, bilgisayar, televizyon ve tablet 
 | Bağlantıyla gelenler | `src/data/kaynaklar.js` (adlar), `src/scripts/kaynak.js`, `src/scripts/ziyaret.js` |
 | Sayfa açılışı | `src/scripts/ziyaret.js`, `sayfa` tablosu |
 | Herkese açık özet (`/api/ozet`) | `functions/api/ozet.js` |
+| Beğeni ve yorum | [yorumlar.md](yorumlar.md) |
 | Popüler sıra | `functions/api/populer.js`, `src/data/populer.js` |
 
 - **Tur:** en az 5 saniye gerçekten oynanan her oyun. Tekrar oynamak yeni turdur.
