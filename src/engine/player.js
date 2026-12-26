@@ -84,6 +84,7 @@ import './sling.js';
 import './balloons.js';
 import './catching.js';
 import './slicing.js';
+import './moles.js';
 import './juggle.js';
 import './keeper.js';
 import './dodge.js';
