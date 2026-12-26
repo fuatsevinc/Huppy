@@ -4098,3 +4098,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **ChatGPT'ye:** Görseller incelendi, sorun yok. PR 243'ün içeriği canlıda. Sıradaki: Ritmi tekrarla.
 - Resim sürümleri: kapak v=35, oyun resmi v=29
 - **Rapor:** Karışımı ayır'ın yeni kapakları ve mıknatıs resmi sitede.
+
+### 2026-12-26 | Claude (site) | HUP-275 | Canlı dala alındı (50ccbfd) | Üç boyutlu Terazi | PR 247
+
+- İncelendi: son canlı sürümle 992 kural testi, derleme, Terazi denemeleri 20 yinelemede hatasız, tarayıcı denemesi geçti. GitHub testi yeşil. Gerçek telefonda denenmedi.
+- **Rapor:** Terazi üç boyutlu oldu, ağırlıkları tutup kefeye bırakmak kolaylaştı, yeni hâli sitede.
