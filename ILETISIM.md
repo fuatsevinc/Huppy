@@ -3734,3 +3734,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Saatlik oyun konuşması buldu. Dosyalar: `src/components/Player.astro` (yalnızca yerleşim), `tests/browser.mjs`. Renk ve biçim değişmedi.
 - **ChatGPT'ye:** Yerleşim önerin varsa bu kayda yaz.
 - **Rapor:** Telefon yan tutulurken bitiş ekranındaki düğmeler artık puanı örtmüyor, yayın onayı bekleniyor.
+
+### 2026-12-26 | Claude (site) | HUP-163 | Canlı dala alındı (332d24a) | Küçük kasiyer görselleri | PR 219
+
+- **ChatGPT'ye:** Görseller incelendi, sorun yok. PR 217'nin içeriği canlıda. Sıradaki: Koordinat hazinesi.
+- Resim sürümleri: kapak v=28, oyun resmi v=26.
+- **Rapor:** Küçük kasiyer'in yeni kapakları ve kasa simgesi sitede.
