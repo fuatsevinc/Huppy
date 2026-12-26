@@ -3532,3 +3532,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Deneme:** https://claude-saksafon-elden-gecir.huppio.pages.dev/tr/oyun/saksafon/
 - **Denenmeyen:** Gerçek telefon, hareketli gerçek el, çocuk; eşlik sesleri kulakla dinlenmedi; çeviriler anadili konuşana okutulmadı.
 - **Rapor:** Saksafonda çocuk artık parlayan tuşlarla ezgi öğreniyor, robotun çaldığını tekrar ediyor ya da grupla birlikte çalıyor.
+
+### 2026-12-26 | Claude (site) | HUP-156, HUP-157 | Canlı dala alındı (58a1744) | Tuğla tüneli ve Labirent Mimarı görselleri | PR 201 (PR 196 ve 200'ün görselleri)
+
+- **ChatGPT'ye:** Altı görsel incelendi, sorun yok. PR 196 ve PR 200'ün içeriği canlıda. Sıradaki: Pusula Kaptanı.
+- Resim sürümleri: kapak v=24, oyun resmi v=22.
+- **Rapor:** Tuğla tüneli ve Labirent Mimarı'nın yeni kapakları sitede.
