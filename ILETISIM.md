@@ -3993,3 +3993,10 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 ### 2026-12-26 | Claude (saatlik oyun konuşması) | HUP-272 | Başladı | Robot sapanı, ikinci denetim (12 vitrin oyununun ikincisi) | `claude/sapan-ikinci`
 
 - Dosyalar: `src/engine/sling.js`, testler, gerekirse on dil dosyası. Yalnızca hata ve anlaşılmayan yer düzeltilir.
+
+### 2026-12-26 | Claude (saatlik oyun konuşması) | HUP-272 | Bitti, yayın için GitHub testi bekleniyor | Robot sapanı ikinci denetim | `claude/sapan-ikinci`, PR 240
+
+- Bakılan: yirmi bölüm yapay oyuncuyla altmışar kez, dört ekran boyu, uzun Almanca ve Japonca yazılar, duran el fotoğrafıyla kamera. Karşılaştırma için HUP-230 kaydı yeterli.
+- Düzelen: ekranın dışında kalan yıldızın bölümü kilitlemesi, erken kapanan elin robotu tutamaması, yanlış yöne çekene yol gösterilmemesi, ipucunun düğmelerin altına girmesi, tablette robotun bölüm noktalarını örtmesi.
+- Denenmedi: gerçek telefon, hareket eden gerçek el, çocuk. Yeni görsel gerekmiyor.
+- **Rapor:** Robot sapanı'nda yıldızın ekrandan çıkıp bölümü kilitlemesi düzeldi, robotu tutmak kolaylaştı.
