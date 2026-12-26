@@ -10,12 +10,12 @@ export const GAMES = [
   { id: 'free', icon: 'tel', fingers: true },
   { id: 'catch', icon: 'elma', time: 60, art: ['mıknatıs', 'buz', 'robot-merhaba', 'robot-sevinc', 'robot-uzgun'], modes: [{ id: 'klasik', stars: [15, 40, 70] }, { id: 'liste', how: 'catchList', def: { time: 0, lives: 3 }, stars: [15, 45, 90] }, { id: 'sakin', how: 'catchCalm', def: { calm: true }, stars: [10, 30, 55] }] },   // kuralları catching.js içinde
   { id: 'pop', icon: 'balon1', time: 45, modes: [{ id: 'klasik', stars: [20, 50, 85] }, { id: 'sakin', def: { time: 60, calm: true }, stars: [15, 35, 60] }, { id: 'renk', how: 'popColor', def: { time: 0, lives: 3 }, stars: [10, 30, 60] }] },   // kuralları balloons.js içinde
-  { id: 'slice', icon: 'karpuz', lives: 3 },
+  { id: 'slice', icon: 'karpuz', lives: 3, art: ['buz'], modes: [{ id: 'klasik', stars: [10, 30, 60] }, { id: 'sure', how: 'sliceTimed', def: { lives: 0, time: 60 }, stars: [30, 80, 140] }, { id: 'sakin', how: 'sliceCalm', def: { lives: 0, time: 60, calm: true }, stars: [10, 25, 45] }] },   // kuralları slicing.js içinde
   { id: 'ball', icon: 'top', lives: 3, tips: true },
 ];
 // Sonuç ekranındaki 1, 2 ve 3 yıldızın puan eşikleri. Gerçek oyuncularla ayarlanmadı.
 const STARS = {
-  pop: [15, 40, 70], slice: [10, 30, 60], ball: [5, 15, 30], mole: [8, 20, 35], pong: [10, 25, 50], simon: [3, 10, 21], rps: [1, 3, 6],
+  pop: [15, 40, 70], ball: [5, 15, 30], mole: [8, 20, 35], pong: [10, 25, 50], simon: [3, 10, 21], rps: [1, 3, 6],
   kick: [5, 15, 30], keeper: [5, 12, 25], dodge: [5, 12, 25], fight: [12, 30, 55], pose: [6, 14, 26],
 };
 // Süre ilerledikçe zorlaşan oyunlarda her 15 saniyede bir seviye yazısı çıkar.
@@ -87,7 +87,7 @@ export class Game {
   // Ekran dönünce aynı oyunun yeni ölçülerdeki hâli. Konumlar yeniden kurulur, ilerleme taşınır.
   turned(W, H, pick) {
     const g = new Game(this.id, W, H, this.sound, { ...pick, kind: this.kind?.id, mode: this.mode?.id, touch: this.touch });
-    for (const k of ['score', 'lives', 'left', 't', 'clock', 'level', 'series', 'bestSeries', 'lastGood', 'met', 'over', 'endAt', 'record', 'best', 'party', 'ending', 'seq', 'chart', 'stars', 'tune', 'lesson', 'board', 'round', 'wonAt', 'idle', 'quiz_', 'right_', 'trace_', 'seek_', 'pairs_', 'row_', 'hockey_', 'color_', 'rooms_', 'count_', 'up_', 'circuit_', 'differ_', 'beam_', 'scale_', 'pizza_', 'hours_', 'train_', 'float_', 'molecule_', 'homes_', 'recycle_', 'words_', 'sea_', 'shade_', 'maze_', 'compass_', 'puppet_', 'route_', 'cashier_', 'treasure_', 'tug_', 'prism_', 'gears_', 'atom_', 'acid_', 'split_', 'echo_', 'chain_', 'solar_', 'atlas_', 'grow_', 'weather_', 'onset_', 'lingo_', 'sleuth_', 'dig_', 'lamp_', 'boxes_', 'facts_', 'mask_', 'statue_', 'angle_', 'graph_', 'lever_', 'orbit_', 'bridge_', 'magnet_', 'periodic_', 'equation_', 'matter_', 'germs_', 'organs_', 'syllables_', 'story_', 'typo_', 'station_', 'timetrip_', 'eyes_', 'checkers_', 'chess_', 'depot_', 'pop_', 'catch_', 'kick_', 'keeper_', 'dodge_', 'fight_', 'pose_', 'drums_', 'sling_', 'brick_', 'found_', 'last_', 'sketch_']) if (this[k] !== undefined) g[k] = this[k];
+    for (const k of ['score', 'lives', 'left', 't', 'clock', 'level', 'series', 'bestSeries', 'lastGood', 'met', 'over', 'endAt', 'record', 'best', 'party', 'ending', 'seq', 'chart', 'stars', 'tune', 'lesson', 'board', 'round', 'wonAt', 'idle', 'quiz_', 'right_', 'trace_', 'seek_', 'pairs_', 'row_', 'hockey_', 'color_', 'rooms_', 'count_', 'up_', 'circuit_', 'differ_', 'beam_', 'scale_', 'pizza_', 'hours_', 'train_', 'float_', 'molecule_', 'homes_', 'recycle_', 'words_', 'sea_', 'shade_', 'maze_', 'compass_', 'puppet_', 'route_', 'cashier_', 'treasure_', 'tug_', 'prism_', 'gears_', 'atom_', 'acid_', 'split_', 'echo_', 'chain_', 'solar_', 'atlas_', 'grow_', 'weather_', 'onset_', 'lingo_', 'sleuth_', 'dig_', 'lamp_', 'boxes_', 'facts_', 'mask_', 'statue_', 'angle_', 'graph_', 'lever_', 'orbit_', 'bridge_', 'magnet_', 'periodic_', 'equation_', 'matter_', 'germs_', 'organs_', 'syllables_', 'story_', 'typo_', 'station_', 'timetrip_', 'eyes_', 'checkers_', 'chess_', 'depot_', 'pop_', 'catch_', 'slice_', 'kick_', 'keeper_', 'dodge_', 'fight_', 'pose_', 'drums_', 'sling_', 'brick_', 'found_', 'last_', 'sketch_']) if (this[k] !== undefined) g[k] = this[k];
     if (g.seq) { g.show = 0; g.at = 0; g.next = .6; } g.demo = this.demo; if (g.t) { g.wait = 0; g.hold(); } return g;
   }
   how() { return this.mode?.how ? T[this.mode.how] : this.touch && T.touch[this.id] || howOf(this.id); }
@@ -142,24 +142,6 @@ export class Game {
   confetti() { const { U, W, H } = this, x = rnd(W * .15, W * .85), y = rnd(H * .12, H * .4); for (let i = 0; i < 34; i++) { const a = Math.random() * TAU, v = U * rnd(.2, .9); this.bits.push({ paper: true, x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - U * .3, r: U * rnd(.008, .016), c: pickOne(['#ff3d5a', '#1e7bff', '#ffcb2e', '#1fc24a', '#b14bff']), a: rnd(0, 6), spin: rnd(-9, 9), age: 0, life: rnd(1.2, 2.2) }); } }
   touches(h, it) { return h.l.some(p => Math.hypot(p.x - it.x, p.y - it.y) < it.r + h.hs * .1) || Math.hypot(h.c.x - it.x, h.c.y - it.y) < it.r + h.hs * .45 || segD(it, h.pc, h.c) < it.r + h.hs * .3; }
 
-  slice(dt, hands) {
-    const { U, W, H } = this, hard = 1 + Math.min(1, this.t / 70), G = U * .95; this.next -= dt;
-    if (this.next <= 0) {
-      this.next = rnd(1.3, 2.1) / hard;
-      for (let n = 1 + (Math.random() * Math.min(3, 1 + this.t / 15) | 0); n--;) { const kind = this.t > 6 && Math.random() < .16 ? 'bomba' : pickOne(Object.keys(FRUIT)), r = U * .085, x = rnd(W * .15, W * .85); this.items.push({ kind, r, x, y: H + r, vx: (W / 2 - x) * rnd(.1, .4), vy: -Math.sqrt(2 * G * H * rnd(.6, .88)), a: rnd(0, 6), spin: rnd(-3, 3) }); }
-    }
-    for (const h of hands) { const a = h.p[8], b = h.l[8], v = Math.hypot(b.x - a.x, b.y - a.y) / Math.max(dt, .001); h.fast = v > U * .9; if (h.fast) this.trails.push({ a: { ...a }, b: { ...b }, age: 0 }); }
-    for (const i of this.items) {
-      i.vy += G * dt; i.x += i.vx * dt; i.y += i.vy * dt; i.a += i.spin * dt;
-      if (i.y > H + i.r && i.vy > 0) { i.dead = true; if (i.kind !== 'bomba') { this.pops.push({ t: T.missed, x: clamp(i.x, U * .1, W - U * .1), y: H - U * .06, age: 0, c: '#ff5a6e' }); this.say('miss'); this.lose(); if (this.over) return; } continue; }
-      const h = hands.find(h => h.fast && segD(i, h.p[8], h.l[8]) < i.r); if (!h) continue; i.dead = true;
-      if (i.kind === 'bomba') { this.hurt(i.x, i.y); this.lose(); if (this.over) return; continue; }
-      const ang = Math.atan2(h.l[8].y - h.p[8].y, h.l[8].x - h.p[8].x), nx = -Math.sin(ang), ny = Math.cos(ang);
-      for (const s of [1, -1]) this.bits.push({ half: s, kind: i.kind, r: i.r, cut: ang, x: i.x, y: i.y, vx: i.vx + nx * s * U * .25, vy: i.vy * .4 + ny * s * U * .25, a: 0, spin: s * 2.5, age: 0, life: 1.4 });
-      this.combo = this.t - this.lastHit < .45 ? this.combo + 1 : 1; this.lastHit = this.t; this.bestSeries = Math.max(this.bestSeries, this.combo); this.gain(this.combo > 1 ? 2 : 1, i.x, i.y); if (this.combo === 3) this.pops.push({ t: fill(T.series, { n: 3 }), x: i.x, y: i.y - U * .1, age: 0, c: '#fff' });
-      this.burst(i.x, i.y, FRUIT[i.kind].flesh, 16); this.say('slice');
-    }
-  }
   ball(dt, hands) {
     const { U, W, H } = this, G = U * (.75 + Math.min(.7, this.score * .02)); let b = this.items[0];
     if (!b) { this.next -= dt; if (this.next > 0) return; b = { kind: 'top', r: U * .1, x: W / 2, y: U * .12, vx: rnd(-.15, .15) * U, vy: 0, a: 0, cool: 0 }; this.items.push(b); this.next = .9; }
