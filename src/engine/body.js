@@ -10,7 +10,7 @@ export const BODY_BONES = [[11, 12], [11, 13], [13, 15], [15, 19], [12, 14], [14
 GAMES.unshift(
   { id: 'kick', icon: 'futbol', lives: 3, body: true, start: 'whistle', modes: [{ id: 'klasik', stars: [8, 25, 50] }, { id: 'kolay', def: { lives: 0, time: 60 }, stars: [8, 25, 50] }, { id: 'numara', how: 'juggleHow', stars: [10, 30, 60] }] },   // kuralları juggle.js içinde
   { id: 'keeper', icon: 'eldiven', art: ['robot-merhaba', 'robot-tamam', 'robot-sevinc'], lives: 3, body: true, start: 'whistle', modes: [{ id: 'klasik', stars: [8, 20, 40] }, { id: 'kolay', def: { lives: 0, time: 60, calm: true }, stars: [4, 8, 12] }, { id: 'penalti', def: { lives: 0, calm: true }, stars: [4, 7, 10] }] },   // kuralları keeper.js içinde
-  { id: 'dodge', icon: 'engel', lives: 3, body: true },
+  { id: 'dodge', icon: 'engel', art: ['robot-sevinc'], lives: 3, body: true, modes: [{ id: 'klasik', stars: [10, 30, 60] }, { id: 'kolay', def: { lives: 0, time: 60, calm: true }, stars: [8, 18, 28] }, { id: 'parkur', def: { lives: 0, calm: true }, stars: [20, 40, 55] }] },   // kuralları dodge.js içinde
   { id: 'fight', icon: 'boks', time: 60, body: true },
   { id: 'pose', icon: 'poz', art: [KUKLA.buyuk], lives: 3, body: true });
 
@@ -67,30 +67,6 @@ Object.assign(Game.prototype, {
   joint(i) { const p = this.body.p[i], q = this.body.prev?.[i] || p; return { x: p.x, y: p.y, px: q.x, py: q.y }; },
 
   ground(x) { if (!this.base) return; const { W, S } = this; x.strokeStyle = '#ffffffb0'; x.lineWidth = S * .012; x.setLineDash([S * .05, S * .05]); x.beginPath(); x.moveTo(0, this.floor); x.lineTo(W, this.floor); x.stroke(); x.setLineDash([]); },
-
-  // ---- zıpla, eğil, kenara kay
-  dodge(dt) {
-    const { S, W, base, body: { p } } = this, hip = mid(p[23], p[24]); this.log = [...(this.log || []).filter(l => this.t - l.t < .45), { t: this.t, up: base.hip - hip.y, down: p[0].y - base.nose, foot: base.foot - Math.max(p[27].y, p[28].y) }]; this.next -= dt;
-    const time = Math.max(1.35, 2.4 - this.t * .014);
-    if (this.next <= 0) { const q = Math.random(), kind = this.t > 12 && q < .3 ? 'yan' : q < .65 ? 'alt' : 'üst'; this.walls = [...this.walls || [], { kind, side: hip.x < W / 2 ? -1 : 1, t: 0, T: time }]; this.next = time * .85; this.say('whoosh'); }
-    for (const w of this.walls || []) {
-      w.t += dt; if (w.t < w.T || w.done) { if (w.t > w.T + .3) w.dead = true; continue; }
-      if (w.t < w.T + .15) continue;   // biraz geç kalan zıplama da sayılır
-      w.done = true; const L = this.log, ok = w.kind === 'alt' ? L.some(l => l.up > S * .055 && l.foot > S * .025) : w.kind === 'üst' ? L.some(l => l.down > S * .13) : (hip.x - W / 2) * w.side < -S * .05;
-      if (ok) { this.gain(1, hip.x, base.nose - S * .15); this.say('catch'); } else { this.pops.push({ t: T.hit, x: hip.x, y: hip.y, age: 0, c: '#ff5a6e' }); this.shake = .35; this.lose(); if (this.over) return; }
-    }
-    this.walls = (this.walls || []).filter(w => !w.dead);
-  },
-  dodgeDraw(x) {
-    if (!this.base) return; const { S, W, base } = this, vx = W / 2, vy = base.nose + S * .4; this.ground(x);
-    for (const w of [...this.walls || []].reverse()) {
-      const k = Math.min(1, w.t / w.T), s = 1 / (1 + (1 - k) * 5), a = w.done ? Math.max(0, 1 - (w.t - w.T - .15) * 6) : .5 + .5 * k, px = X => vx + (X - vx) * s, py = Y => vy + (Y - vy) * s;
-      const [l, r, t, b, c] = w.kind === 'alt' ? [0, W, base.foot - S * .1, this.floor, '#ff8a14'] : w.kind === 'üst' ? [0, W, base.nose - S * .35, base.nose + S * .07, '#1e7bff'] : [w.side < 0 ? 0 : W / 2, w.side < 0 ? W / 2 : W, base.nose - S * .2, this.floor, '#b14bff'];
-      x.globalAlpha = a * .85; x.fillStyle = c; x.strokeStyle = INK; x.lineWidth = S * .02 * s; x.beginPath(); x.roundRect(px(l), py(t), (r - l) * s, (b - t) * s, S * .04 * s); x.fill(); x.stroke();
-      x.save(); x.clip(); x.fillStyle = '#ffffff50'; for (let i = -2; i < 14; i++) { const X = px(l) + i * S * .3 * s, y0 = py(t), y1 = py(b); x.beginPath(); x.moveTo(X, y1); x.lineTo(X + S * .12 * s, y1); x.lineTo(X + S * .27 * s, y0); x.lineTo(X + S * .15 * s, y0); x.fill(); } x.restore(); x.globalAlpha = 1;
-    }
-    const w = (this.walls || []).find(w => !w.done); if (w && this.wait <= 0) this.label(x, w.kind === 'alt' ? T.jump : w.kind === 'üst' ? T.duck : w.side < 0 ? T.goRight : T.goLeft, W / 2, Math.max(S * .12, this.H * .12), S * .13, w.kind === 'alt' ? '#ffb45e' : w.kind === 'üst' ? '#8fc0ff' : '#dcb0ff');
-  },
 
   // ---- yumruk ve tekme
   fight(dt) {
