@@ -100,7 +100,11 @@ Object.assign(Sound.prototype, {
     FX[name](kit(this, name === 'pop' ? .7 + k * .4 : k)); this.duck();
   },
   // Efekt çalarken müzik geri çekilir.
-  duck() { const g = this.bed?.duck.gain, t = this.ctx.currentTime; if (!g) return; g.cancelScheduledValues(t); g.setTargetAtTime(.5, t, .02); g.setTargetAtTime(1, t + .25, .2); },
+  // Konuşma sürerken (time, low) müzik söz bitene kadar daha geride kalır; araya giren efekt onu erken yükseltmez.
+  duck(time = .25, low = .5) {
+    const g = this.bed?.duck.gain, t = this.ctx.currentTime; if (low < .5) this.talkEnd = t + time; if (!g) return; const talking = t < (this.talkEnd || 0);
+    g.cancelScheduledValues(t); g.setTargetAtTime(talking ? .3 : low, t, .02); g.setTargetAtTime(1, talking ? this.talkEnd : t + time, .2);
+  },
   // Her karede çağrılır. name boşsa müzik yumuşakça susar. soft: mikrofon açıkken hoparlörden ikinci kez kaydedilmesin diye kısılır. pace: hız çarpanı.
   music(name, soft = false, pace = 1) {
     const c = this.ctx; if (c.state !== 'running') return; const t = c.currentTime;
