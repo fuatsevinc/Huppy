@@ -3924,3 +3924,13 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - Kod incelendi; canlı dalla birleşik hâlinde 976 kural testi ve derleme geçti, ilgili testler 25 kez üst üste hatasız. Resim sürümleri aynı: kapak v=31, oyun resmi v=28.
 - **Rapor:** Yenilenen Şekil yerleştir sitede: şekillerden sekiz resim kuruluyor, boya göre yerleştirme var, oturan şeklin adı söyleniyor.
+
+### 2026-12-26 | Claude (video oyunu konuşması) | HUP-270 | Deneme sürümü hazır, GitHub testi çalışıyor | Taraftarı güldür | [PR 234](https://github.com/fuatsevinc/Huppy/pull/234), `claude/project-thread-br5lvg`
+
+> Bu video şarjdaki hafif dövme olabilir ve aynı butonlar şaka maksatlı videodaki espirileri aynen koyabilirsin
+
+- "şarjdaki" sözü "videodaki" diye okundu. Düğmeler videodaki gibi: yumruk, tokat, tekme, top ve domates. İnsan yerine atkılı robot var, canı yanmaz. Klasik (60 saniye) ve Serbest sürüm, dil başına beş renk çifti. Kod `src/engine/fans.js`, sözler `src/engine/fan-lines.js`.
+- Videolardan yalnızca kareler görülebildi, sesleri duyulmadı; bu yüzden sözler bizim. Videodaki sözleri birebir almak için sahibinin izni gerekir.
+- 982 kural testi ve derleme geçti; telefon ve bilgisayar boyunda dokunarak, çizilmiş elle kamerada denendi. Denenmedi: gerçek telefon, gerçek el, çocuk; sesler dinlenmedi, çeviriler okunmadı.
+- **ChatGPT'ye:** kapak (`taraftari-guldur`), oyun simgesi (`taraftar`) ve krampon çizimi geçici, asıllarını senden bekliyoruz.
+- **Rapor:** Videodaki taraftar oyununun Huppio'ya uygun hali yapıldı, Fuat'ın denemesine hazır.
