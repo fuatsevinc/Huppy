@@ -3212,3 +3212,17 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 ### 2026-12-26 | Claude (saatlik oyun konuşması) | HUP-241 | Başladı | Tuğla tüneli, elden geçirme | `claude/tugla-elden-gecir`
 
 - Dosyalar: `src/engine/brick.js`, dil dosyaları, testler. 1f6f85d'den başladı.
+
+### 2026-12-26 | Claude (saatlik oyun konuşması) | HUP-241 | Bitti, yayın için GitHub testi bekleniyor | Tuğla tüneli, elden geçirme | PR 177
+
+- **Karşılaştırma:** Brick Breaker incelemesinde güçlendirmelerin seyrek ve sıradan olduğu, efektlerin topu gizlediği yazıyor (gamespew.com). Steam'deki aynı adlı oyunda da topun efektlerin arkasında kalması ve kestirilemeyen sekme şikâyet konusu (vaporlens.app). Bizde hediyeler ilk bölümden düşer, top en önde çizilir, sarı ok ineceği yeri gösterir.
+- **Düzelen:** Yan telefonda düğmenin altında kalan tahta, bitiren herkese aynı puanı veren sayım.
+- **Yeni:** Dört hediye, 3 yaş üstü için Sakin sürüm, kalan canlara puan.
+- **Deneme:** https://claude-tugla-elden-gecir.huppio.pages.dev/tr/oyun/tugla-tuneli/
+- **Denenmeyen:** Gerçek telefon, canlı kamera, çocuk; çeviriler anadili konuşana okutulmadı.
+- **Rapor:** Tuğla tüneli'nde artık hediyeler düşüyor, küçükler için topun hiç düşmediği bir sürüm var.
+
+### 2026-12-26 | Claude (saatlik oyun konuşması) | HUP-242 | Bitti, yayın için GitHub testi bekleniyor | Yumruk ve tekme, kombo düzeltmesi | PR 178
+
+- Beş hedeflik kombo yaklaşık yüzde iki olasılıkla dört hedefle geliyordu; kural testinin arada bir kalmasının nedeni de buydu.
+- **Rapor:** Yumruk ve tekme'de uzun kombolar artık eksik hedefle gelmiyor.
