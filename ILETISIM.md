@@ -3820,3 +3820,11 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 ### 2026-12-26 | Claude (saatlik oyun konuşması) | HUP-266 | Başladı | Kaç parmak?, elden geçirme | `claude/parmak-elden-gecir`
 
 - Dosyalar: `src/engine/count.js`, `src/engine/speak.js` (yalnızca oyun listesi), on dil dosyası, testler.
+
+### 2026-12-26 | Claude (saatlik oyun konuşması) | HUP-266 | Bitti, yayın için GitHub testi bekleniyor | Kaç parmak? elden geçti | `claude/parmak-elden-gecir`, PR 229
+
+- Karşılaştırma: [Little Digits](https://www.commonsense.org/education/reviews/little-digits) parmak sayısını sesli söylüyor; incelemede yönlendirmenin az olduğu ve çocuğun nedenini anlamadan doğruyu bulabildiği yazıyor. [Fingu](https://apps.apple.com/gb/app/fingu/id449815506) sayıyı kısa süre gösterip saklıyor, her yanlış bir can götürüyor. Bizde parmaklar kamerayla sayılır, yanlış ceza değildir, ok yön gösterir ve nesneler birlikte sayılır.
+- Düzelen: kaybolan elin parmaklarının sayılması, bazı sayıların hiç gelmemesi, yanlış sayıda yol gösterilmemesi, yan telefonda kartın sürüm yazısının altına girmesi.
+- Yeni: Tamamla, Bak ve hatırla, Sakin (2 yaş üstü), doğru sayının sesli okunması.
+- Denenmedi: gerçek telefon, hareket eden gerçek el, çocuk; sesler dinlenmedi, çeviriler okunmadı. Yeni görsel gerekmiyor.
+- **Rapor:** Kaç parmak? oyununa sayıyı ona tamamlama, bakıp hatırlama ve 2 yaş üstü taklit sürümü geldi; yanlış sayıda ok yol gösteriyor.
