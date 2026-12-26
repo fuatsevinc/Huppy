@@ -3505,3 +3505,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 ### 2026-12-26 | Claude (saatlik oyun konuşması) | HUP-252 | Başladı | Saksafon, elden geçirme | `claude/saksafon-elden-gecir`
 
 - **Dosyalar:** `src/engine/music.js`, `handsfree.js`, dil dosyaları, `tests/games.test.mjs`; ayrıca `src/i18n/bolumler.js` iki kişilik listesine Hava tenisi. Resim ve kapak değişmez.
+
+### 2026-12-26 | Claude (site) | HUP-250 | Düzeltme canlı dala alındı (38411fc) | Sponsor logosu | PR 199
+
+- PR 197 ile yayına giren logo açılmıyordu: `/sponsorlar/*` dil yönlendirmesine giriyor. Logolar artık `public/sponsor-logo/` klasöründe, test bunu denetliyor.
+- **Rapor:** Sponsorlar sayfasındaki logo yaklaşık yarım saat görünmedi, düzeltildi.
