@@ -244,7 +244,7 @@ export default {
       pong: { klasik: 'Cổ điển: 3 mạng', surpriz: 'Bất ngờ', cift: 'Hai người', sakin: 'Bóng chậm' },
       ball: { klasik: 'Cổ điển: 3 mạng', pota: 'Rổ: thả bóng vào', cok: 'Ba quả bóng', sakin: 'Bóng bay chậm' },
       mole: { klasik: 'Cổ điển: 45 giây', usta: 'Cao thủ: đội mũ', sayi: 'Số: từ bé đến lớn', sakin: 'Nhẹ nhàng: từ 3 tuổi' },
-      slice: { klasik: 'Cổ điển: 3 mạng', sure: '60 giây: có băng', sakin: 'Nhẹ nhàng: từ 3 tuổi' },
+      slice: { klasik: 'Cổ điển: 3 mạng', sure: '60 giây: băng', sakin: 'Nhẹ nhàng: 3+' },
       pop: { klasik: 'Cổ điển: 45 s', sakin: 'Nhẹ nhàng: 2+', renk: 'Săn màu: 3 mạng' },
       sling: { kolay: 'Dễ: từ 5 tuổi', cam: 'Vừa: kính và lò xo', usta: 'Cao thủ: 3 mạng' },
       xray: { serbest: 'Tự do: cả nhà cùng vui', gorev: 'Nhiệm vụ: 90 giây' },

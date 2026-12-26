@@ -20,12 +20,22 @@ Object.assign(Game.prototype, {
     if (this.mode?.id === 'klasik') this.best = Math.max(this.best, Game.best(Game.key('slice', null, null, this.touch)));
     return { wave: 0, lost: -1, gift: 0, big: 0, turn: Math.random() * 2 | 0, frost: 0, rain: 0, drip: 0, stains: [], hidden: new Set() };
   },
+  // İki atışın havadaki en yakın hâli: 1 ise birbirine değer.
+  sliceGap(a, others, G, r) {
+    const { H } = this; let best = 9;
+    for (const o of others) for (let t = 0; t < 6; t += .08) { const ay = a.y + a.vy * t + G * t * t / 2, by = o.held ? o.y : o.y + o.vy * t + G * t * t / 2; if (ay > H + r && t > .5) break; if (ay < H && by < H) best = Math.min(best, Math.hypot(a.x + a.vx * t - o.x - (o.held ? 0 : o.vx * t), ay - by) / (r + o.r)); }
+    return best;
+  },
   sliceThrow(kind, side = 0) {
     const { U, W, H } = this, R = this.sliceRules(), G = U * R.G, giant = kind === 'dev', r = U * (giant ? .2 : R.r), pad = r + U * .05;
     if (side) { const x = side < 0 ? -r : W + r, y = rnd(H * .45, H * .7); this.items.push({ kind, r, x, y, vx: -side * W * rnd(.42, .6), vy: -U * rnd(.45, .62), a: rnd(0, 6), spin: rnd(-3, 3), free: true, wave: -2 }); return; }
     // En üst noktası puanın ve düğmelerin altında kalmasın: köşeye giden meyve daha alçak fırlar.
-    const x = giant ? W / 2 : rnd(Math.max(pad, W * .15), Math.min(W - pad, W * .85)), pull = (W / 2 - x) * rnd(.1, .4), corner = W < H || x < U * .5 + r || x > W - U * .8 - r, top = Math.min(.88, (H - U * .3) / H), f = corner ? rnd(top * .76, top) : rnd(.62, .88);
-    this.items.push({ kind: giant ? 'karpuz' : kind, giant, left: GIANT, r, x, y: H + r, vx: pull, vy: -Math.sqrt(2 * G * H * (giant ? .62 : f)), a: giant ? 0 : rnd(0, 6), spin: giant ? 0 : rnd(-3, 3), wave: this.slice_.wave });
+    const aim = () => { const x = giant ? W / 2 : rnd(Math.max(pad, W * .15), Math.min(W - pad, W * .85)), pull = (W / 2 - x) * rnd(.1, .4), corner = W < H || x < U * .5 + r || x > W - U * .8 - r, top = Math.min(.88, (H - U * .3) / H), f = corner ? rnd(top * .76, top) : rnd(.62, .88);
+      return { x, y: H + r, vx: pull, vy: -Math.sqrt(2 * G * H * (giant ? .62 : f)) }; };
+    // Bomba havada meyvenin üstüne binmesin: birkaç atıştan bombayla meyveyi en uzak tutanı seçilir.
+    const others = this.items.filter(o => !o.dead && !o.free && (o.kind === 'bomba') !== (kind === 'bomba')); let go = aim();
+    if (others.length && !giant) { let far = this.sliceGap(go, others, G, r); for (let n = 0; n < 14 && far < 1.35; n++) { const o = aim(), q = this.sliceGap(o, others, G, r); if (q > far) { far = q; go = o; } } }
+    this.items.push({ kind: giant ? 'karpuz' : kind, giant, left: GIANT, r, ...go, a: giant ? 0 : rnd(0, 6), spin: giant ? 0 : rnd(-3, 3), wave: this.slice_.wave });
   },
   sliceStain(i) { const S = this.slice_; S.stains.push({ x: i.x, y: i.y, r: i.r * rnd(1, 1.35), a: rnd(0, TAU), c: FRUIT[i.kind].flesh, t: this.clock, n: Array.from({ length: 9 }, () => rnd(.65, 1.15)) }); if (S.stains.length > 10) S.stains.shift(); },
   // Kesim: iki yarı savrulur, suyu iz bırakır.
@@ -36,6 +46,8 @@ Object.assign(Game.prototype, {
   },
   slice(dt, hands) {
     const { U, W, H } = this, R = this.sliceRules(), S = this.slice_ ||= this.sliceStart(), hard = 1 + Math.min(1, this.t / R.hard), slow = this.t < S.frost ? .4 : 1, d = dt * slow, G = U * R.G; this.stars = this.mode?.stars; this.next -= d;
+    // Sakin sürümde hepsini kesen çocuk boş ekrana bakmasın.
+    if (!R.bomb && !this.items.some(i => !i.dead)) this.next = Math.min(this.next, .25);
     if (this.next <= 0) {
       this.next = rnd(...R.wait) / hard; S.wave++;
       if (R.big && this.t > R.big[S.big]) { S.big++; this.sliceThrow('dev'); this.next = 3.4; }
@@ -48,6 +60,8 @@ Object.assign(Game.prototype, {
     // Kaybolup geri gelen elin atladığı yol kesmez.
     const cuts = []; for (const h of hands) {
       const back = S.hidden.has(h.id); if (h.lost) S.hidden.add(h.id); else S.hidden.delete(h.id); if (h.lost || back || h.fresh) continue;
+      // Küçük çocuk savurmak yerine dokunur: sakin sürümde o da keser.
+      if (h.tap && !R.bomb) cuts.push([{ x: h.l[8].x - 1, y: h.l[8].y - .6 }, h.l[8]]);
       for (const k of R.tips) { const a = h.p[k], b = h.l[k], v = Math.hypot(b.x - a.x, b.y - a.y) / Math.max(dt, .001); if (v > U * R.speed) { cuts.push([a, b]); if (k === 8) this.trails.push({ a: { ...a }, b: { ...b }, age: 0 }); } }
     }
     for (const i of this.items) {
