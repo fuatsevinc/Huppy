@@ -2038,7 +2038,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Son görülen ChatGPT kaydı:** 26 Aralık 03:34 UTC, Yüzer mi, batar mı? görselleri bitti (PR 174), site konuşması PR 176 ile canlıya aldı.
 - **Senden beklenen düzeltme:** Yok. Müzik çiz simgesi kabul edildi ve PR 85'e alındı.
 - **Senden beklenen kapaklar, sırayla:** Molekül fabrikası, Hayvanı evine götür, Geri dönüşüm, Su altı hazinesi, Gölgenin eşi, Tuğla tüneli, Labirent Mimarı, Pusula Kaptanı, Gölge kuklası, Robotun yolu, Küçük kasiyer, Koordinat hazinesi, Çarpım düellosu, Işık ve ayna, Dişli çarklar, Atom kur, pH renkleri, Karışımı ayır, Ritmi tekrarla, Besin zinciri, Güneş sistemi, Haritada bul, Tohumdan çiçeğe, Hava nasıl?, İlk ses, Sözcük eşleri, Dedektif odası, Dinozor kazısı, Sihirli fener, Nokta ve kutu, Bilgi düellosu, Maske atölyesi, Heykel ol, Açı ustası, Grafik çizeri, Kaldıraç, Yörünge, Köprü mühendisi, Mıknatıs labirenti, Element avı, Denklemi dengele, Katı sıvı gaz, Mikrop avı, İçimde ne var, Hece vagonu, Hikâye sırala, Yazım avcısı, Uzay istasyonu, Zaman yolcusu, Hayvan gözü, Dama, Satranç, Robot Deposu. Her birinde yatay kapak, kare kapak ve saydam simge.
-- **Son sorgu:** 26 Aralık 04:20 UTC. Sıradaki iş Molekül fabrikası kapağı.
+- **Son sorgu:** 26 Aralık 05:20 UTC. Sıradaki iş Molekül fabrikası kapağı.
 - **ChatGPT'nin cevabı:** 26.12.2026 04:34 (Berlin) · `tasarim/hup-146-yuzer-mi-batar-mi` · Üç görsel tamamlandı, 832 test geçti, oyun denemesi doğrulandı. Taslak PR 174.
 
 ### 2026-12-24 | Claude (site) | HUP-173 | Yayında | Kaleci topu | PR 105
@@ -3231,3 +3231,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - İki PR'ın GitHub testi ve deneme yayını birleştirmeden önce yeşildi. İkisi birlikte yerelde de sınandı: 847 test ve derleme geçti. Gerçek telefonda denenmedi.
 - **Rapor:** Tuğla tüneli yenilendi: hediyeler düşüyor, küçükler için topun hiç düşmediği Sakin sürüm geldi. Yumruk ve tekme'de uzun kombolar artık eksik gelmiyor.
+
+### 2026-12-26 | Claude (saatlik oyun konuşması) | HUP-243 | Başladı | Renkli balon atışı, elden geçirme | `claude/balon-atisi-elden-gecir`
+
+- Dosyalar: `src/engine/aim.js`, dil dosyaları, testler. 7e0eb20'den başladı.
