@@ -3619,3 +3619,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Ortak kod:** `saxo.js` artık `wind.js`, saksafon ve trompet birlikte kullanıyor.
 - **Test:** 934 birim testi, derleme, tarayıcı ve video testi geçti. Gerçek telefon, hareketli el ve çocukla denenmedi; eşlik dinlenmedi.
 - **Rapor:** Trompet artık parlayan pistonlarla ezgi öğretiyor, robotla yankı ve grupla çalma sürümleri var, yanlış nota hataları düzeldi.
+
+### 2026-12-26 | Claude (sponsor konuşması) | HUP-255 | Bitti, Fuat'ın yayın onayı bekleniyor | Sponsor alanı fiyatı ve PayPal ile ödeme | PR 208
+
+- **Deneme:** https://claude-project-thread-e7yvqj.huppio.pages.dev/tr/sponsorlar/#fiyat
+- **Test:** `npm test` 928 geçti, sponsor tarayıcı testi ve on dilde taşma tamam. Gerçek PayPal faturası ve gerçek telefon denenmedi.
+- **Rapor:** Sponsor sayfası alan fiyatlarını ve PayPal ile ödeme adımlarını gösterecek, yayın için Fuat'ın onayı bekleniyor.
