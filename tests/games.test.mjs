@@ -85,6 +85,7 @@ import { LEVELS, PULL, REST, advance, build, power, shoot as launch } from '../s
 import '../src/engine/balloons.js';
 import { newList as fruitList, RULES as CATCHING } from '../src/engine/catching.js';
 import { RULES as SLICING } from '../src/engine/slicing.js';
+import { BONUS, numbersFor, RULES as MOLES } from '../src/engine/moles.js';
 import { RULES as JUGGLE } from '../src/engine/juggle.js';
 import { PENALTIES, RULES as KEEPER } from '../src/engine/keeper.js';
 import { COURSE } from '../src/engine/dodge.js';
@@ -420,6 +421,42 @@ test('yakala: sürümler bütün ekranlarda oynanır; sakinde bomba düşmez, es
 });
 test('yakala: yeni sürümlerin yazısı on dilde var', async () => {
   for (const l of ['tr', 'de', 'en', 'fr', 'es', 'it', 'nl', 'pt', 'vi', 'ja']) { const t = (await import(`../src/i18n/diller/${l}.js`)).default; assert.equal(new Set(t.play.catchGifts).size, 2, l); assert.ok(t.play.catchList && t.play.catchCalm); assert.deepEqual(Object.keys(t.play.versions.catch), Object.keys(CATCHING).sort((a, b) => ['klasik', 'liste', 'sakin'].indexOf(a) - ['klasik', 'liste', 'sakin'].indexOf(b))); assert.equal(t.games.catch.tips.length, 6); }
+});
+
+// ---- köstebek
+const burrow = (mode, W = 1280, H = 720, touch = false) => { const g = new Game('mole', W, H, null, { mode, touch }); g.wait = 0; g.met = true; g.next = 99; const t = { hs: 90, l: [] }, go = (x, y, more) => { Object.assign(t, { lost: false, tap: false }, more, { l: Array.from({ length: 21 }, () => ({ x, y })) }); g.update(1 / 60, [t]); }; go(5, 5); go(5, 5); return { g, go }; };
+const rise = (g, i, kind) => { const a = g.holes()[i]; g.moleRise(a, kind, 9); a.up = 1; return a; };
+const whack = ({ g, go }, a) => { const c = g.moleSpot(a); go(c.x, 5); go(c.x, 5); go(c.x, c.y - c.r * 1.3); go(c.x, c.y - c.r * .6); go(c.x, c.y); };
+test('köstebek: yandan geçen el kirpiye değmiş sayılmaz, yukarıdan inen parmak sayılır; kaybolan elin yolu vuruş değildir', () => {
+  let s = burrow('klasik'), g = s.g, k = rise(g, 1, 'kirpi'); g.score = 9; const y = g.moleSpot(k).y; for (let x = 200; x < 1200; x += 40) s.go(x, y); assert.equal(g.score, 9); for (let n = 0; n < 60; n++) s.go(k.x, y); assert.equal(g.score, 9, 'duran el'); whack(s, k); assert.equal(g.score, 6);
+  s = burrow('klasik'); g = s.g; const a = rise(g, 1, 'kostebek'); s.go(100, y); s.go(100, y, { lost: true }); s.go(1200, y); assert.equal(g.score, 0); s.go(1190, y); s.go(a.x, y); assert.equal(g.score, 1); assert.ok(a.stun > 0);
+});
+test('köstebek: başın tepesine değen parmak da vurur, dokunarak oynarken yalnızca basmak sayılır', () => {
+  for (const [W, H] of [[1280, 720], [390, 844], [844, 390]]) for (let i = 0; i < 6; i++) { const s = burrow('klasik', W, H), a = rise(s.g, i, 'kostebek'); s.go(a.x, a.y - a.r * 1.7); assert.equal(s.g.score, 1, `${W} ${i}`); }
+  const s = burrow('klasik', 390, 844, true), a = rise(s.g, 3, 'kirpi'), b = rise(s.g, 2, 'kostebek'); s.g.score = 5; s.go(a.x, a.y - a.r); s.go(b.x, b.y - b.r); assert.equal(s.g.score, 5); s.go(b.x, b.y - b.r, { tap: true }); assert.equal(s.g.score, 6); s.go(a.x, a.y - a.r, { tap: true }); assert.equal(s.g.score, 3);
+});
+test('köstebek: kask iki vuruş ister, saat süreyi aşmadan ekler, şölende bütün delikler dolar', () => {
+  let s = burrow('usta'), g = s.g, a = rise(g, 4, 'kask'); whack(s, a); assert.equal(g.score, 1); assert.ok(!a.helmet && a.life > 0); for (let n = 0; n < 20; n++) s.go(5, 5); whack(s, a); assert.equal(g.score, 3); assert.equal(a.life, 0);
+  g.left = 20; whack(s, rise(g, 0, 'saat')); assert.ok(g.left > 20 + BONUS - .3 && g.left <= 20 + BONUS); g.left = 44; whack(s, rise(g, 2, 'saat')); assert.ok(g.left <= 45);
+  s = burrow('usta'); g = s.g; g.t = MOLES.usta.party[0] + .01; let most = 0, bad = 0; for (let n = 0; n < 230; n++) { s.go(5, 5); most = Math.max(most, g.holes().filter(a => a.life).length); bad += g.holes().some(a => a.bad && a.life) ? 1 : 0; } assert.ok(most >= 5, most); assert.equal(bad, 0);
+});
+test('köstebek: sayılar küçükten büyüğe vurulur, yanlış sayı oyunu durdurmaz, takılınca sıradaki parlar', () => {
+  for (let r = 0; r < 14; r++) for (let n = 0; n < 40; n++) { const v = numbersFor(r); assert.equal(new Set(v).size, v.length); assert.ok(v.length >= 3 && v.length <= 6 && v[0] >= 1 && v.at(-1) <= 50); assert.deepEqual(v, [...v].sort((a, b) => a - b)); }
+  const s = burrow('sayi'), { g, go } = s, S = g.mole_, of = n => g.holes().find(a => a.n === n && a.life); for (let n = 0; n < 40; n++) go(5, 5); assert.deepEqual(S.list, [1, 2, 3]); g.score = 4; whack(s, of(2)); assert.equal(g.score, 3); assert.equal(S.at, 0); assert.ok(of(2));
+  for (const n of [1, 2, 3]) whack(s, of(n)); assert.equal(g.score, 3 + 3 + 3); for (let n = 0; n < 90; n++) go(5, 5); assert.equal(S.round, 1); assert.ok(of(1)); const h = g.moleSpot(of(1)); for (let n = 0; n < 40; n++) go(h.x, h.y); assert.equal(S.at, 1, 'üstünde beklemek seçer'); assert.equal(g.turned(390, 844).mole_, S);
+});
+test('köstebek: sakin sürümde kirpi çıkmaz, duran el de bulur; eski rekor klasikte kalır; düğmeler köstebeğin üstüne gelmez', () => {
+  const s = burrow('sakin'), { g, go } = s, c = g.moleSpot(g.holes()[1]); go(c.x, c.y); go(c.x, c.y); rise(g, 1, 'kostebek'); const was = g.score; for (let n = 0; n < 20; n++) go(c.x, c.y); assert.ok(g.score > was); g.next = 0; for (let n = 0; n < 60 * 55 && !g.over; n++) { go(5, 5); assert.ok(!g.holes().some(a => a.bad)); }
+  const store = new Map([['rekor-mole', '33']]), old = globalThis.localStorage; Object.defineProperty(globalThis, 'localStorage', { configurable: true, value: { getItem: k => store.get(k) ?? null, setItem: (k, v) => store.set(k, v) } });
+  try { assert.equal(burrow('klasik').g.best, 33); assert.equal(burrow('usta').g.best, 0); } finally { Object.defineProperty(globalThis, 'localStorage', { configurable: true, value: old }); }
+  for (const [W, H] of [[1280, 720], [390, 844], [844, 390], [768, 1024]]) { const g = burrow('usta', W, H).g; for (const a of g.holes()) { assert.ok(a.y - a.r * 2 > g.U * .2, `${W}x${H}`); assert.ok(a.y + a.r < H); } }
+});
+test('köstebek: bütün sürümler baştan sona oynanır, yazılar on dilde var', async () => {
+  for (const mode of Object.keys(MOLES)) for (const [W, H] of [[1280, 720], [390, 844]]) {
+    const s = burrow(mode, W, H), { g } = s, S = g.mole_, seen = new Set(); g.next = 0; for (let k = 0; k < 900 && !g.over; k++) { for (const a of g.holes()) if (a.life) seen.add(a.kind); const t = g.holes().filter(a => a.life > 0 && a.up > .5 && !a.bad && (a.n == null || a.n === S.list[S.at]))[0]; if (t) whack(s, t); for (let n = 0; n < 12 && !g.over; n++) s.go(5, 5); }
+    if (process.env.SCORES) console.log(mode, W, g.score, g.t | 0); assert.ok(g.over, mode); assert.ok(g.score > g.mode.stars[0], `${mode} ${g.score}`); if (mode === 'usta') for (const k of ['kask', 'saat']) assert.ok(seen.has(k), k);
+  }
+  for (const l of ['tr', 'de', 'en', 'fr', 'es', 'it', 'nl', 'pt', 'vi', 'ja']) { const t = (await import(`../src/i18n/diller/${l}.js`)).default; for (const k of ['moleParty', 'moleMaster', 'moleNumbers', 'moleCalm']) assert.ok(t.play[k], l + k); assert.deepEqual(Object.keys(t.play.versions.mole).sort(), Object.keys(MOLES).sort()); assert.equal(t.games.mole.tips.length, 6); }
 });
 
 // ---- meyve kes
