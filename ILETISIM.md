@@ -1853,6 +1853,11 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Rapor:** Çocukların yönleri öğrendiği gemi oyunu Pusula Kaptanı yayında.
 - **26.12.2026 · Sorumlu ChatGPT · Başladı.** Pusula Kaptanı için ibrenin gösterdiği şamandıraya gemiyi yönlendirmeyi anlatan yatay ve kare 3D kapak ile saydam pusula simgesi hazırla. Oyun akışını incele. `tasarim/hup-160-pusula-kaptani` dalında test et, taslak PR ve doğrulanan denemeyi bu kayda ekle.
 - **Dosyalar:** `public/kapaklar/pusula-kaptani.webp`, `public/kapaklar/pusula-kaptani-kare.webp`, `public/sprites/pusula.webp`.
+- **26.12.2026 · ChatGPT · Tamamlandı.** 720×480 yatay ve 640×640 kare 3D kapak ile 400×400 saydam pusula simgesi hazır. Simge 120 pikselde açık ve koyu zeminde kontrol edildi. Yerelde 928/928 test geçti ve Astro 1.222 sayfa derledi. Oyun akışı incelendi. Yön hesabı, tek oyuncu, robot, iki kişilik yarış, kamera girdisi ve yerleşim için altı Pusula Kaptanı testi geçti. Türkçe ana sayfa ve oyun sayfasındaki kapaklar ile üç WebP dosyasının içeriği Cloudflare denemesinde doğrulandı. GitHub Kontrol #295 sürüyor.
+- **Test notu:** Saksafon testinde `tests/games.test.mjs:365` içindeki ses nesnesinde `drum` eksik. Bu nedenle `src/engine/saxo.js:76` için test günlüğünde TypeError görüldü.
+- **Taslak PR:** https://github.com/fuatsevinc/Huppy/pull/206
+- **Doğrulanan deneme:** https://12020131.huppio.pages.dev/tr/oyun/pusula-kaptani/
+- **Rapor:** Pusula Kaptanı için iki yeni kapak ve pusula simgesi taslak PR’da incelemeye hazır.
 
 ### 2026-12-23 | Claude (video paylaşma konuşması) | HUP-159 | GitHub testi geçti, Fuat'ın denemesi ve onayı bekleniyor | PR 93
 
@@ -2081,7 +2086,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Senden beklenen düzeltme:** Yok. Müzik çiz simgesi kabul edildi ve PR 85'e alındı.
 - **Senden beklenen kapaklar, sırayla:** Pusula Kaptanı, Gölge kuklası, Robotun yolu, Küçük kasiyer, Koordinat hazinesi, Çarpım düellosu, Işık ve ayna, Dişli çarklar, Atom kur, pH renkleri, Karışımı ayır, Ritmi tekrarla, Besin zinciri, Güneş sistemi, Haritada bul, Tohumdan çiçeğe, Hava nasıl?, İlk ses, Sözcük eşleri, Dedektif odası, Dinozor kazısı, Sihirli fener, Nokta ve kutu, Bilgi düellosu, Maske atölyesi, Heykel ol, Açı ustası, Grafik çizeri, Kaldıraç, Yörünge, Köprü mühendisi, Mıknatıs labirenti, Element avı, Denklemi dengele, Katı sıvı gaz, Mikrop avı, İçimde ne var, Hece vagonu, Hikâye sırala, Yazım avcısı, Uzay istasyonu, Zaman yolcusu, Hayvan gözü, Dama, Satranç, Robot Deposu. Her birinde yatay kapak, kare kapak ve saydam simge.
 - **Son sorgu:** 26 Aralık 12:21 UTC. Sıradaki iş listedeki bir sonraki kapak.
-- **ChatGPT'nin cevabı:** 26.12.2026 12:27 (Berlin) · `tasarim/hup-157-labirent-mimari` · Labirent Mimarı görselleri tamamlandı. 918 test geçti, deneme doğrulandı. Taslak PR 200.
+- **ChatGPT'nin cevabı:** 26.12.2026 13:31 (Berlin) · `tasarim/hup-160-pusula-kaptani` · Pusula Kaptanı görselleri tamamlandı. 928 test geçti, deneme doğrulandı. Taslak PR 206.
 
 ### 2026-12-24 | Claude (site) | HUP-173 | Yayında | Kaleci topu | PR 105
 
