@@ -1,0 +1,83 @@
+// Meyve kes: alttan fırlayan meyveler parmak savrularak ikiye bölünür.
+// Klasik: üç can, kaçan meyve ve bomba can götürür. Süre: 60 saniye, kaçan meyve cezasızdır; buz, meyve yağmuru ve dev karpuz gelir. Sakin: küçükler için iri ve yavaş meyveler, bütün parmaklar keser, bomba yok.
+import { T, fill } from '../i18n/oyun.js';
+import { FRUIT, Game } from './games.js';
+import './balloons.js';
+const TAU = Math.PI * 2, rnd = (a, b) => a + Math.random() * (b - a), clamp = (v, a, b) => Math.min(b, Math.max(a, v)), pick = a => a[Math.random() * a.length | 0], KINDS = Object.keys(FRUIT), TIPS = [4, 8, 12, 16, 20];
+const segD = (p, a, b) => { const dx = b.x - a.x, dy = b.y - a.y, t = clamp(((p.x - a.x) * dx + (p.y - a.y) * dy) / (dx * dx + dy * dy || 1), 0, 1); return Math.hypot(p.x - a.x - t * dx, p.y - a.y - t * dy); };
+// G: yer çekimi, speed: kesmek için gereken hız (ikisi de U ile), hard: kaç saniyede en zora çıkar, bomb: bomba payı.
+export const RULES = {
+  klasik: { G: .95, r: .085, speed: .9, wait: [1.3, 2.1], many: 3, hard: 70, bomb: .16, calm: 6, tips: [8] },
+  sure: { G: .95, r: .085, speed: .9, wait: [.95, 1.5], many: 4, hard: 60, bomb: .13, calm: 5, tips: [8], gifts: [8, 20, 33, 47], big: [27, 52] },
+  sakin: { G: .42, r: .13, speed: .3, wait: [1.5, 2.2], many: 2, hard: Infinity, bomb: 0, calm: 0, tips: TIPS },
+};
+export const FROST = 5, RAIN = 3.5, GIANT = 3;   // buzun, meyve yağmurunun ve dev karpuzun süresi, saniye
+
+Object.assign(Game.prototype, {
+  sliceRules() { return RULES[this.mode?.id] || RULES.klasik; },
+  sliceStart() {
+    // Sürümler gelmeden önceki rekor klasik sürümde kalır.
+    if (this.mode?.id === 'klasik') this.best = Math.max(this.best, Game.best(Game.key('slice', null, null, this.touch)));
+    return { wave: 0, lost: -1, gift: 0, big: 0, turn: Math.random() * 2 | 0, frost: 0, rain: 0, drip: 0, stains: [], hidden: new Set() };
+  },
+  sliceThrow(kind, side = 0) {
+    const { U, W, H } = this, R = this.sliceRules(), G = U * R.G, giant = kind === 'dev', r = U * (giant ? .2 : R.r), pad = r + U * .05;
+    if (side) { const x = side < 0 ? -r : W + r, y = rnd(H * .45, H * .7); this.items.push({ kind, r, x, y, vx: -side * W * rnd(.42, .6), vy: -U * rnd(.45, .62), a: rnd(0, 6), spin: rnd(-3, 3), free: true, wave: -2 }); return; }
+    // En üst noktası puanın ve düğmelerin altında kalmasın: köşeye giden meyve daha alçak fırlar.
+    const x = giant ? W / 2 : rnd(Math.max(pad, W * .15), Math.min(W - pad, W * .85)), pull = (W / 2 - x) * rnd(.1, .4), corner = W < H || x < U * .5 + r || x > W - U * .8 - r, top = Math.min(.88, (H - U * .3) / H), f = corner ? rnd(top * .76, top) : rnd(.62, .88);
+    this.items.push({ kind: giant ? 'karpuz' : kind, giant, left: GIANT, r, x, y: H + r, vx: pull, vy: -Math.sqrt(2 * G * H * (giant ? .62 : f)), a: giant ? 0 : rnd(0, 6), spin: giant ? 0 : rnd(-3, 3), wave: this.slice_.wave });
+  },
+  sliceStain(i) { const S = this.slice_; S.stains.push({ x: i.x, y: i.y, r: i.r * rnd(1, 1.35), a: rnd(0, TAU), c: FRUIT[i.kind].flesh, t: this.clock, n: Array.from({ length: 9 }, () => rnd(.65, 1.15)) }); if (S.stains.length > 10) S.stains.shift(); },
+  // Kesim: iki yarı savrulur, suyu iz bırakır.
+  sliceCut(i, ang) {
+    const { U } = this, nx = -Math.sin(ang), ny = Math.cos(ang); i.dead = true;
+    for (const s of [1, -1]) this.bits.push({ half: s, kind: i.kind, r: i.r, cut: ang, x: i.x, y: i.y, vx: i.vx + nx * s * U * .25, vy: i.vy * .4 + ny * s * U * .25, a: 0, spin: s * 2.5, age: 0, life: 1.4 });
+    this.sliceStain(i); this.burst(i.x, i.y, FRUIT[i.kind].flesh, 16);
+  },
+  slice(dt, hands) {
+    const { U, W, H } = this, R = this.sliceRules(), S = this.slice_ ||= this.sliceStart(), hard = 1 + Math.min(1, this.t / R.hard), slow = this.t < S.frost ? .4 : 1, d = dt * slow, G = U * R.G; this.stars = this.mode?.stars; this.next -= d;
+    if (this.next <= 0) {
+      this.next = rnd(...R.wait) / hard; S.wave++;
+      if (R.big && this.t > R.big[S.big]) { S.big++; this.sliceThrow('dev'); this.next = 3.4; }
+      else {
+        for (let n = 1 + (Math.random() * Math.min(R.many, 1 + this.t / 15) | 0); n--;) this.sliceThrow(this.t > R.calm && Math.random() < R.bomb ? 'bomba' : pick(KINDS));
+        if (R.gifts && this.t > R.gifts[S.gift]) { S.gift++; this.sliceThrow(S.turn++ % 2 ? 'buz' : 'yıldız'); }
+      }
+    }
+    if (this.t < S.rain && (S.drip -= dt) <= 0) { S.drip = .24; this.sliceThrow(pick(KINDS), Math.random() < .5 ? -1 : 1); }
+    // Kaybolup geri gelen elin atladığı yol kesmez.
+    const cuts = []; for (const h of hands) {
+      const back = S.hidden.has(h.id); if (h.lost) S.hidden.add(h.id); else S.hidden.delete(h.id); if (h.lost || back || h.fresh) continue;
+      for (const k of R.tips) { const a = h.p[k], b = h.l[k], v = Math.hypot(b.x - a.x, b.y - a.y) / Math.max(dt, .001); if (v > U * R.speed) { cuts.push([a, b]); if (k === 8) this.trails.push({ a: { ...a }, b: { ...b }, age: 0 }); } }
+    }
+    for (const i of this.items) {
+      if (i.dead) continue; const held = i.giant && i.held;
+      if (i.giant && !i.held && i.vy > -U * .06) { i.held = true; i.vy = 0; }
+      if (held) { i.left -= dt; i.a = Math.sin(this.clock * 7) * .06; if (i.left <= 0) { this.sliceCut(i, .5); this.confetti(); this.say('cheer'); continue; } }
+      else { i.vy += G * d; i.x += i.vx * d; i.y += i.vy * d; i.a += i.spin * d; }
+      if (i.y > H + i.r && i.vy > 0) {
+        i.dead = true; if (!KINDS.includes(i.kind) || !this.def.lives) continue;
+        // Aynı atıştan kaçan birkaç meyve tek can götürür.
+        this.pops.push({ t: T.missed, x: clamp(i.x, U * .1, W - U * .1), y: H - U * .06, age: 0, c: '#ff5a6e' }); if (S.lost === i.wave) continue; S.lost = i.wave; this.say('miss'); this.lose(); if (this.over) return; continue;
+      }
+      const cut = cuts.find(([a, b]) => segD(i, a, b) < i.r); if (!cut) { i.in = false; continue; } const ang = Math.atan2(cut[1].y - cut[0].y, cut[1].x - cut[0].x);
+      if (i.giant) { if (i.in || !i.held || this.clock - (i.hitAt ?? -9) < .12) continue; i.in = true; i.hitAt = this.clock; this.gain(1, i.x + rnd(-1, 1) * i.r, i.y - i.r * rnd(.2, 1)); this.burst(i.x, i.y, FRUIT.karpuz.flesh, 10); this.say('slice', 1 + Math.random() * .3); continue; }
+      if (i.kind === 'bomba') { i.dead = true; this.hurt(i.x, i.y); if (this.def.lives) { this.lose(); if (this.over) return; } else { this.gain(-5, i.x, i.y); this.flash = 1; this.combo = 0; } continue; }
+      if (i.kind === 'buz' || i.kind === 'yıldız') { i.dead = true; const ice = i.kind === 'buz'; if (ice) S.frost = this.t + FROST; else S.rain = this.t + RAIN; this.pops.push({ t: T.sliceGifts[ice ? 0 : 1], x: clamp(i.x, U * .35, W - U * .35), y: i.y, age: -.4, c: ice ? '#7dffea' : '#ffcb2e' }); this.burst(i.x, i.y, ice ? '#9fe8ff' : '#ffcb2e', 26, 1.2); this.say('star'); continue; }
+      this.sliceCut(i, ang); this.combo = this.t - this.lastHit < .45 ? this.combo + 1 : 1; this.lastHit = this.t; this.bestSeries = Math.max(this.bestSeries, this.combo); this.gain(this.combo > 1 ? 2 : 1, clamp(i.x, U * .08, W - U * .08), i.y); if (this.combo >= 3) this.pops.push({ t: fill(T.series, { n: this.combo }), x: clamp(i.x, U * .2, W - U * .2), y: i.y - U * .1, age: 0, c: '#fff' }); this.say('slice', 1 + Math.min(6, this.combo - 1) * .06);
+    }
+  },
+  sliceDraw(x) {
+    const { U, W, H, clock } = this, S = this.slice_; if (this.demo || this.over) return;
+    if (S) {
+      S.stains = S.stains.filter(s => clock - s.t < 2.6); for (const s of S.stains) { x.globalAlpha = .5 * Math.min(1, (2.6 - clock + s.t) / 1.2); x.fillStyle = s.c; x.save(); x.translate(s.x, s.y + (clock - s.t) * U * .012); x.rotate(s.a); x.beginPath(); s.n.forEach((k, n) => { const a = n / 9 * TAU, q = (n + .5) / 9 * TAU; x.quadraticCurveTo(Math.cos(a) * s.r * k * 1.1, Math.sin(a) * s.r * k * 1.1, Math.cos(q) * s.r * .62, Math.sin(q) * s.r * .62); }); x.closePath(); x.fill(); for (let n = 0; n < 4; n++) { x.beginPath(); x.arc(Math.cos(n * 1.7) * s.r * 1.25, Math.sin(n * 1.7) * s.r * 1.25, s.r * (.06 + n % 3 * .04), 0, TAU); x.fill(); } x.restore(); } x.globalAlpha = 1;
+      if (this.t < S.frost) { x.fillStyle = '#9fe8ff24'; x.fillRect(-U * .1, -U * .1, W + U * .2, H + U * .2); }
+      const on = [[S.frost, FROST, '#7dffea'], [S.rain, RAIN, '#ffcb2e']].filter(([t]) => this.t < t); on.forEach(([t, all, c], n) => { x.fillStyle = '#0d0a16a0'; x.beginPath(); x.roundRect(U * .045, U * (H > W ? .235 : .205) + n * U * .03, U * .3, U * .02, U * .01); x.fill(); x.fillStyle = c; x.beginPath(); x.roundRect(U * .045, U * (H > W ? .235 : .205) + n * U * .03, U * .3 * (t - this.t) / all, U * .02, U * .01); x.fill(); });
+    }
+    for (const i of this.items) {
+      const glow = i.kind === 'bomba' ? '#ff2a3c' : i.kind === 'buz' ? '#7dffea' : i.kind === 'yıldız' ? '#ffcb2e' : i.giant ? '#ffffff' : ''; if (!glow) continue;
+      x.fillStyle = glow; x.globalAlpha = .28 + .14 * Math.sin(clock * 9); x.beginPath(); x.arc(i.x, i.y, i.r * (1.42 + .1 * Math.sin(clock * 9)), 0, TAU); x.fill(); x.globalAlpha = 1;
+      if (i.giant && i.held) { x.strokeStyle = '#ffcb2e'; x.lineWidth = U * .014; x.lineCap = 'round'; x.beginPath(); x.arc(i.x, i.y, i.r * 1.45, -TAU / 4, -TAU / 4 + TAU * Math.max(0, i.left / GIANT)); x.stroke(); }
+    }
+  },
+});

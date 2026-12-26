@@ -84,6 +84,7 @@ import { newTrain, same, WAGONS } from '../src/engine/train.js';
 import { LEVELS, PULL, REST, advance, build, power, shoot as launch } from '../src/engine/sling.js';
 import '../src/engine/balloons.js';
 import { newList as fruitList, RULES as CATCHING } from '../src/engine/catching.js';
+import { RULES as SLICING } from '../src/engine/slicing.js';
 import { RULES as JUGGLE } from '../src/engine/juggle.js';
 import { PENALTIES, RULES as KEEPER } from '../src/engine/keeper.js';
 import { COURSE } from '../src/engine/dodge.js';
@@ -419,6 +420,36 @@ test('yakala: sürümler bütün ekranlarda oynanır; sakinde bomba düşmez, es
 });
 test('yakala: yeni sürümlerin yazısı on dilde var', async () => {
   for (const l of ['tr', 'de', 'en', 'fr', 'es', 'it', 'nl', 'pt', 'vi', 'ja']) { const t = (await import(`../src/i18n/diller/${l}.js`)).default; assert.equal(new Set(t.play.catchGifts).size, 2, l); assert.ok(t.play.catchList && t.play.catchCalm); assert.deepEqual(Object.keys(t.play.versions.catch), Object.keys(CATCHING).sort((a, b) => ['klasik', 'liste', 'sakin'].indexOf(a) - ['klasik', 'liste', 'sakin'].indexOf(b))); assert.equal(t.games.catch.tips.length, 6); }
+});
+
+// ---- meyve kes
+const slicer = (mode, W = 1280, H = 720) => { const g = new Game('slice', W, H, null, { mode }); g.wait = 0; g.met = true; g.next = 99; const t = { hs: 90, l: [] }, go = (x, y, more) => { Object.assign(t, { lost: false }, more, { l: Array.from({ length: 21 }, () => ({ x, y })) }); g.update(1 / 60, [t]); }; go(60, 700); go(60, 700); return { g, go }; };
+const float = (g, kind, x, y = 300, more) => { const i = { kind, r: 60, x, y, vx: 0, vy: 0, a: 0, spin: 0, wave: 1, ...more }; g.items.push(i); return i; };
+test('meyve kes: hızlı hareket keser, yavaş dokunuş ve kaybolup dönen elin atladığı yol kesmez', () => {
+  let { g, go } = slicer('klasik'); go(600, 300); go(600, 300); const i = float(g, 'elma', 640, 300, { vy: -8 }); go(603, 300); assert.ok(!i.dead); go(660, 300); assert.ok(i.dead); assert.equal(g.score, 1); assert.equal(g.slice_.stains.length, 1); assert.equal(g.bits.filter(b => b.half).length, 2);
+  ({ g, go } = slicer('klasik')); const b = float(g, 'bomba', 640, 300, { vy: -8 }); go(300, 300, { lost: true }); go(1000, 300); assert.ok(!b.dead); assert.equal(g.lives, 3); go(980, 300); go(640, 300); assert.equal(g.lives, 2);
+});
+test('meyve kes: aynı atıştan kaçan iki meyve tek can götürür, ayrı atıştan kaçan yine götürür', () => {
+  const { g, go } = slicer('klasik'), drop = wave => float(g, 'erik', 640, 790, { vy: 50, wave }); drop(4); drop(4); go(60, 700); assert.equal(g.lives, 2); drop(5); go(60, 700); assert.equal(g.lives, 1); const s = slicer('sure'); float(s.g, 'erik', 640, 790, { vy: 50 }); s.go(60, 700); assert.ok(!s.g.over); assert.equal(s.g.score, 0);
+});
+test('meyve kes: 60 saniyede buz yavaşlatır, yıldız yağdırır, bomba puan götürür, dev karpuz her geçişte puan verir', () => {
+  const swipe = (s, y = 300) => { s.go(500, y); s.go(500, y); s.go(780, y); s.go(1000, 680); s.go(1000, 680); }; let s = slicer('sure'), g = s.g; float(g, 'buz', 640); swipe(s); assert.ok(g.slice_.frost > g.t + 4); const i = float(g, 'elma', 200, 200); for (let n = 0; n < 30; n++) s.go(1000, 680); assert.ok(i.y - 200 < 40, 'buzda yavaş düşmeli');
+  s = slicer('sure'); g = s.g; float(g, 'yıldız', 640); swipe(s); for (let n = 0; n < 60; n++) s.go(1200, 700); assert.ok(g.items.filter(i => i.free).length >= 3); s = slicer('sure'); g = s.g; g.score = 9; float(g, 'bomba', 640); swipe(s); assert.equal(g.score, 4); assert.ok(!g.over);
+  s = slicer('sure'); g = s.g; g.sliceThrow('dev'); const big = g.items[0]; for (let n = 0; n < 200 && !big.held; n++) s.go(60, 700); assert.ok(big.held && big.y > g.U * .3 && big.y < g.H * .75, `dev ${big.y}`); const was = g.score; for (let n = 0; n < 5; n++) { s.go(big.x - 300, big.y); s.go(big.x - 300, big.y); s.go(big.x + 300, big.y); for (let k = 0; k < 10; k++) s.go(big.x + 300, big.y); } assert.ok(g.score >= was + 5 && g.score <= was + 10, `dev ${g.score - was}`); for (let n = 0; n < 200; n++) s.go(60, 700); assert.ok(big.dead);
+});
+test('meyve kes: sürümler bütün ekranlarda oynanır, meyve düğmelerin altına girmez, eski rekor klasikte kalır', () => {
+  const store = new Map([['rekor-slice', '41']]), old = globalThis.localStorage; Object.defineProperty(globalThis, 'localStorage', { configurable: true, value: { getItem: k => store.get(k) ?? null, setItem: (k, v) => store.set(k, v) } });
+  try { assert.equal(slicer('klasik').g.best, 41); assert.equal(slicer('sakin').g.best, 0); } finally { Object.defineProperty(globalThis, 'localStorage', { configurable: true, value: old }); }
+  for (const mode of Object.keys(SLICING)) for (const [W, H] of [[1280, 720], [390, 844], [844, 390]]) {
+    const { g, go } = slicer(mode, W, H), seen = new Set(); g.next = 0; let on = null, step = 0; for (let n = 0; n < 60 * 59 && !g.over; n++) {
+      for (const i of g.items) { seen.add(i.giant ? 'dev' : i.kind); if (!i.free) { assert.ok(i.x > 0 && i.x < W, `${mode} ${W} x ${i.x}`); if (W < H || i.x > W - g.U * .7) assert.ok(i.y > g.U * .28, `${mode} ${W}x${H} ${i.kind} ${i.x | 0},${i.y | 0}`); } }
+      const t = on && !on.dead && step ? on : g.items.filter(i => i.kind !== 'bomba' && i.vy > -g.U * .3 && i.y < H * .85 && !g.items.some(b => b.kind === 'bomba' && Math.hypot(b.x - i.x, b.y - i.y) < b.r * 3)).sort((a, b) => b.y - a.y)[0]; if (!t) { go(5, H - 5); continue; } on = t; step = (step + 1) % 8; go(t.x + (step < 4 ? -1 : 1) * t.r * .8 * (step % 4 ? 1 : -1), t.y);
+    }
+    if (process.env.SCORES) console.log(mode, W, g.score, g.lives, g.t | 0); assert.ok(g.score >= 10, `${mode} ${W} ${g.score}`); assert.equal(seen.has('bomba') || mode === 'klasik', mode !== 'sakin'); if (mode === 'sure') for (const k of ['buz', 'yıldız', 'dev']) assert.ok(seen.has(k), k);
+  }
+});
+test('meyve kes: yeni sürümlerin yazısı on dilde var', async () => {
+  for (const l of ['tr', 'de', 'en', 'fr', 'es', 'it', 'nl', 'pt', 'vi', 'ja']) { const t = (await import(`../src/i18n/diller/${l}.js`)).default; assert.equal(new Set(t.play.sliceGifts).size, 2, l); assert.ok(t.play.sliceTimed && t.play.sliceCalm); assert.deepEqual(Object.keys(t.play.versions.slice), Object.keys(SLICING)); assert.equal(t.games.slice.tips.length, 6); }
 });
 
 // ---- renkli balon atışı

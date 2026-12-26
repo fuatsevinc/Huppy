@@ -2,6 +2,7 @@
 import { Game, loadSprites, sprite } from '../engine/games.js';
 import '../engine/balloons.js';
 import '../engine/catching.js';
+import '../engine/slicing.js';
 import { handAt } from '../engine/hand.js';
 import { ROOT } from './root.js';
 

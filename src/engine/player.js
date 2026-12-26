@@ -83,6 +83,7 @@ import './brick.js';
 import './sling.js';
 import './balloons.js';
 import './catching.js';
+import './slicing.js';
 import './juggle.js';
 import './keeper.js';
 import './dodge.js';
