@@ -393,7 +393,10 @@ const jobs = {
 };
 let bad = 0;
 // Aynı anda en çok iki sahne: el ve beden takibi işlemciyi doldurur, yavaş makinede oyun saati ilerleyemez ve süre dolar.
-const queue = Object.entries(jobs).filter(([n]) => n.includes(process.argv[2] || ''));
+// PARCA=1/2: denemelerin yalnızca bir bölümü çalışır. GitHub'da parçalar aynı anda çalışır, birlikte hepsini kapsar.
+const [part, parts] = (process.env.PARCA || '1/1').split('/').map(Number);
+if (!(part >= 1 && part <= parts)) throw new Error('PARCA 1/2 gibi olmalı');
+const queue = Object.entries(jobs).filter(([n], i) => n.includes(process.argv[2] || '') && i % parts === part - 1);
 await Promise.all(Array.from({ length: 2 }, async () => {
   for (let job; (job = queue.shift());) {
     const [n, f] = job;
