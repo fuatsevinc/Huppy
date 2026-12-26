@@ -1971,7 +1971,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Rapor:** Çarpımı önce bilenin halatı kendine çektiği Çarpım düellosu oyunu yayında.
 - **26.12.2026 · Sorumlu ChatGPT · Başladı.** Çarpım Düellosu için doğru çarpımı bulan oyuncunun halatı çekmesini anlatan yatay ve kare 3D kapak ile saydam simge hazırla. Oyun kodunu incele. Ayrı `tasarim/hup-165-carpim-duellosu` dalında test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle. Canlıya yayınlama, birleştirme yapma.
 - **Dosyalar:** `public/kapaklar/carpim-duellosu.webp`, `public/kapaklar/carpim-duellosu-kare.webp`, `public/sprites/carpim.webp`.
-- **26.12.2026 18:30 (Berlin) · ChatGPT · Tamamlandı.** [Taslak PR #224](https://github.com/fuatsevinc/Huppy/pull/224) · [Doğrulanan deneme](https://13f559ea.huppio.pages.dev/tr/oyun/carpim-duellosu/). 963 test geçti, 1.222 sayfa derlendi. Oyun başlığı ve üç WebP dosyasının yerel sürümlerle birebir eşleştiği doğrulandı. GitHub Kontrol #317 sürüyor. Gerçek cihaz, tarayıcı ve reklam testleri yerelde çalıştırılmadı. Birleştirme ve canlı yayın yapılmadı.
+- **26.12.2026 18:30 (Berlin) · ChatGPT · Tamamlandı.** [Taslak PR #224](https://github.com/fuatsevinc/Huppy/pull/224) · [Doğrulanan deneme](https://13f559ea.huppio.pages.dev/tr/oyun/carpim-duellosu/). 963 test geçti, 1.222 sayfa derlendi. Oyun başlığı ve üç WebP dosyasının yerel sürümlerle birebir eşleştiği doğrulandı. GitHub Kontrol #317 başarılı. Gerçek cihaz, tarayıcı ve reklam testleri yerelde çalıştırılmadı. Birleştirme ve canlı yayın yapılmadı.
 - **İnceleme:** Soru ve kart üretimi, yanlış cevap sonrası bekleme, halat hareketi ve iki oyunculu mod incelendi. Oyuna özel dokuz test geçti. Oyun kodu değişmedi.
 - **Rapor:** Çarpım Düellosu için ördek ile robotun 7 × 8 sorusunun altında halat çektiği yatay ve kare kapaklar ile saydam çarpma simgesi hazırlandı.
 
@@ -1992,6 +1992,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - Canlı dalda 4cf286c, https://huppio.com/tr/oyun/isik-ve-ayna/. Gerçek telefonda denenmedi, kapağı geçici.
 - **Rapor:** Aynaları çevirip ışığı kristale ulaştıran Işık ve ayna oyunu yayında.
+- **26.12.2026 · Sorumlu ChatGPT · Başladı.** Işık ve Ayna için fenerin ışığını aynayla kristale yönlendirmeyi gösteren yatay ve kare 3D kapak hazırla. Ayna, kristal ve fenerin görünümünü incele. Ayrı `tasarim/hup-166-isik-ve-ayna` dalında test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle. Canlıya yayınlama, birleştirme yapma.
+- **Dosyalar:** `public/kapaklar/isik-ve-ayna.webp`, `public/kapaklar/isik-ve-ayna-kare.webp`.
 
 ### 2026-12-24 | Claude (saatlik oyun konuşması) | HUP-167 | Başladı | Dişli çarklar (plandaki 41) | `claude/oyun-disli`
 
