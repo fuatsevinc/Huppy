@@ -12,7 +12,7 @@ Fuat'ın kararı (26 Aralık 2026): üst menüden gidilen, yalnızca logolardan 
 
 1. Markayı [yayın ilkeleri](../README.md#yayın-ilkelerimiz) ile karşılaştır: çocuklara uygun mu? Son karar Fuat'ındır.
 2. Logoyu kullanma iznini yazılı al. Logoyu `public/sponsor-logo/` içine koy (svg, webp ya da png). Sponsorun sunucusundan çağırma: ziyaretçinin bilgisi ona gider. `public/sponsorlar/` olmaz: o adresler dil yönlendirmesine girer ve resim açılmaz.
-3. `SPONSORS` listesine ekle: `{ name, url, w, h, logo: '/sponsor-logo/ad.svg' }`. Logo yoksa ad düz yazıyla görünür.
+3. `SPONSORS` listesine ekle: `{ name, url, w, h, logo: '/sponsor-logo/ad.svg' }`. Logo yoksa ad düz yazıyla görünür. Logonun zemini beyaz değilse kutuya aynı rengi ver: `bg: '#10100e'`.
 
 ## Başvuru formu
 

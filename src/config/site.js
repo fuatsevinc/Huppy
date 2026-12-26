@@ -24,9 +24,10 @@ export const ADS = {
   ageTreatment: 1,
 };
 
-// Sponsorlarımız sayfası: w × h, duvarda kaplanan kare sayısı. Logo izni alınınca logo: '/sponsor-logo/ad.svg' eklenir (docs/sponsorlar.md).
+// Sponsorlarımız sayfası: w × h, duvarda kaplanan kare sayısı. Logo izni alınınca logo: '/sponsor-logo/ad.svg' eklenir (docs/sponsorlar.md). bg: logonun kendi zemini renkliyse kutunun rengi.
 export const SPONSORS = [
   { name: 'Sarebaby', url: 'https://sarebaby.com/', w: 3, h: 3, logo: '/sponsor-logo/sarebaby-kare.png' },
+  { name: 'Emir Motors', url: 'https://dijitap.online/v/emir-motors', w: 4, h: 2, logo: '/sponsor-logo/emir-motors.webp', bg: '#10100e' },
 ];
 
 // Almanya'da § 5 DDG gereği künye (Impressum) sayfasında herkese açık görünür.
