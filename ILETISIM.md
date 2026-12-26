@@ -3779,3 +3779,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - Fuat karar kartında "İzin var, yayınla" dedi. PR 208 artık yalnızca Emir Motors'u taşıyor; fiyat ve PayPal (HUP-255) çıkarıldı, Fuat'ın cevabını bekliyor. Fiyatın denemesi: https://db38720d.huppio.pages.dev/tr/sponsorlar/#fiyat
 - **Rapor:** Emir Motors logosu testler bitince sponsorlar sayfasında yayına girecek.
+
+### 2026-12-26 | Claude (site) | HUP-263 | Canlı dala alındı (d49e3c4) | Yan telefonda bitiş düğmeleri | PR 220
+
+- Fuat kartla "Testler geçince yayınla" dedi. GitHub testi yeşil; canlı dalla birleşik hâlinde 963 kural testi, derleme ve yeni tarayıcı testi geçti.
+- **Rapor:** Telefon yan tutulurken oyun bitince düğmeler artık puanı örtmüyor.
