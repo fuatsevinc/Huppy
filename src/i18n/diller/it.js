@@ -245,7 +245,7 @@ export default {
       ball: { klasik: 'Classico: 3 vite', pota: 'Canestro: fai centro', cok: 'Tre palle', sakin: 'Palloncini lenti' },
       mole: { klasik: 'Classico: 45 secondi', usta: 'Esperto: caschi', sayi: 'Numeri in ordine', sakin: 'Tranquillo: da 3 anni' },
       slice: { klasik: 'Classico: 3 vite', sure: '60 secondi: gelo', sakin: 'Tranquillo: da 3 anni' },
-      pop: { klasik: 'Classico: 45 secondi', sakin: 'Tranquillo: da 2 anni', renk: 'Caccia al colore: 3 vite' },
+      pop: { klasik: 'Classico: 45 s', sakin: 'Tranquillo: 2+', renk: 'Caccia al colore: 3 vite' },
       sling: { kolay: 'Facile: da 5 anni', cam: 'Medio: vetro e molle', usta: 'Esperto: 3 vite' },
       xray: { serbest: 'Libero: per tutta la famiglia', gorev: 'Con missioni: 90 secondi' },
       hours: { tam: 'Ore intere: da 6 anni', bucuk: 'Mezza e quarti', dakika: 'Cinque minuti', sonra: 'Quanto dopo?' },

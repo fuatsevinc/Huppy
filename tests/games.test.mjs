@@ -3621,6 +3621,14 @@ test('balon patlat: balonlar ekranın yanından taşmaz; eski rekor klasik sür�
   try { const g = popGame('klasik', 1280, 720, false); g.met = true; g.update(.016, [finger(1, 1)]); assert.equal(g.best, 41); const c = popGame('sakin', 1280, 720, false); c.met = true; c.update(.016, [finger(1, 1)]); assert.equal(c.best, 0); } finally { Object.defineProperty(globalThis, 'localStorage', { value: old, configurable: true, writable: true }); }
   const d = new Game('pop', 600, 400, null); d.demo = true; d.wait = 0; for (let i = 0; i < 3000; i++) { d.left = 99; d.t = 20; d.update(.016, []); assert.ok(d.items.every(b => b.type === '' || b.type === 'altın')); }
 });
+test('balon patlat: renk avında üst üste duran balonlarda dokunuş istenen renge sayılır, tabelanın arkası can götürmez', () => {
+  for (const wrongFirst of [true, false]) { const g = popGame('renk'); g.update(.016, []); const Q = g.pop_; Q.safe = 0; const put = c => airball(g, { c }), bad = (Q.want + 1) % 5; let a, b; if (wrongFirst) { b = put(bad); a = put(Q.want); } else { a = put(Q.want); b = put(bad); }
+    g.update(.016, [finger(a.x, a.y)]); assert.ok(a.dead); assert.ok(!b.dead); assert.equal(g.lives, 3); assert.equal(g.score, 1); }
+  for (const [W, H] of [[390, 844], [1280, 720]]) { const g = popGame('renk', W, H); g.update(.016, []); const Q = g.pop_, S = g.popSign(); Q.safe = 0; airball(g, { c: (Q.want + 1) % 5, x: S.X, y: S.Y }); g.update(.016, [finger(S.X, S.Y)]); assert.equal(g.lives, 3); }
+});
+test('balon patlat: sakin sürümde balonları çabuk bitiren çocuk uzun süre boş ekrana bakmaz', () => {
+  const g = popGame('sakin'); g.update(.016, []); for (let i = 0; i < 60; i++) g.update(.016, []); assert.ok(g.items.length >= 3);
+});
 
 // ---- Ayakla top sektir
 const juggler = (mode, W = 1280, H = 720) => { const g = new Game('kick', W, H, null, { mode, touch: true }), t = new Touch(), step = (n = 1) => { for (let i = 0; i < n; i++) { g.body = t.body(g, 1 / 60); g.update(1 / 60, []); } }; while (g.t <= 0) step(); return { g, t, step }; };
