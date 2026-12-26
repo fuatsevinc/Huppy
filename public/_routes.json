@@ -1,5 +1,5 @@
 {
   "version": 1,
-  "include": ["/", "/tv/*", "/oyun/*", "/oyunlar/*", "/sorular/*", "/aileler/*", "/ilkeler/*", "/nasil-calisir/*", "/hakkinda/*", "/impressum/*", "/gizlilik/*", "/cerezler/*", "/kosullar/*", "/api/*", "/istatistik/*"],
+  "include": ["/", "/tv/*", "/oyun/*", "/oyunlar/*", "/sorular/*", "/aileler/*", "/ilkeler/*", "/sponsorlar/*", "/nasil-calisir/*", "/hakkinda/*", "/impressum/*", "/gizlilik/*", "/cerezler/*", "/kosullar/*", "/api/*", "/istatistik/*"],
   "exclude": []
 }
