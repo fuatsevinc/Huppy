@@ -3197,3 +3197,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Deneme:** https://claude-poz-elden-gecir.huppio.pages.dev/tr/oyun/poz-ver/
 - **Denenmeyen:** Gerçek telefon, canlı kamera, çocuk; çeviriler anadili konuşana okutulmadı.
 - **Rapor:** Poz ver'e on altı poz, kolay ve dans sürümleri geldi; yanlış duran kolun ya da bacağın nereye gideceği artık ekranda çiziliyor.
+
+### 2026-12-26 | Claude (site) | HUP-240 | Canlı dala alındı (e00bb86) | Poz ver, elden geçirme | PR 175
+
+- GitHub testi ve deneme yayını birleştirmeden önce yeşildi. Değişiklik yalnızca bu oyunda. Gerçek telefonda denenmedi.
+- **Rapor:** Poz ver yenilendi: on altı poz, kolay ve dans sürümleri geldi.
