@@ -84,6 +84,7 @@ import { LEVELS, PULL, REST, advance, build, power, shoot as launch } from '../s
 import '../src/engine/balloons.js';
 import { RULES as JUGGLE } from '../src/engine/juggle.js';
 import { PENALTIES, RULES as KEEPER } from '../src/engine/keeper.js';
+import { COURSE } from '../src/engine/dodge.js';
 import { BEATS, LOOPS, STEP as EIGHTH } from '../src/engine/drums.js';
 import { LOOP, MOST, notesAt, pitchAt, STEP, STEPS } from '../src/engine/sketch.js';
 import { digital, newTime, RULES as HOURS } from '../src/engine/hours.js';
@@ -3182,6 +3183,45 @@ test('kaleci: kamerasız klasik oyun gittikçe hızlanır ve biter, kolay oyunu 
   const a = tired('klasik'); assert.ok(a.over, 'bitmedi'); assert.ok(a.score >= 15, `puan ${a.score}`); const b = tired('kolay'); assert.ok(b.over); assert.ok(b.t < 61); assert.ok(b.score >= 12, `puan ${b.score}`);
 });
 
+// ---- Zıpla ve eğil
+const runner = (mode, W = 1280, H = 720) => { const g = new Game('dodge', W, H, null, { touch: true, mode }), t = new Touch(), step = (n = 1) => { for (let i = 0; i < n && !g.over; i++) { g.body = t.body(g, 1 / 60); g.update(1 / 60, []); said(g); } }; g.wait = 0; g.next = 99; step(2); return { g, t, step }; };
+const RUN_SIZES = [[1280, 720], [1280, 640], [640, 1280], [960, 1280], [1280, 960], [720, 720]];
+test('zıpla ve eğil: klasikte üç çarpma bitirir, kolayda can gitmez, parkur otuz engelde biter', () => {
+  const idle = mode => { const s = runner(mode); s.g.next = 0; s.step(60 * 90); return s.g; };
+  const k = idle('klasik'); assert.ok(k.over && k.dodge_.marks === 3 && k.score === 0); const e = idle('kolay'); assert.ok(e.over && e.dodge_.marks > 12 && e.lives === 0 && e.t > 59); const p = idle('parkur'); assert.ok(p.over); assert.equal(p.dodge_.marks, COURSE);
+});
+test('zıpla ve eğil: her engel doğru hareketle geçilir, ikili engel iki hareketi birden ister', () => {
+  for (const mode of ['klasik', 'kolay', 'parkur']) for (const [W, H] of RUN_SIZES) for (const side of [1, -1]) for (const [kind, pair, acts, ok] of [['alt', 0, [[0, -1]], 1], ['üst', 0, [[0, 1]], 1], ['yan', 0, [[-side, 0]], 1], ['yan', 0, [[side, 0]], 0], ['alt', 0, [[0, 1]], 0], ['üst', 0, [[0, -1]], 0], ['alt', 1, [[0, -1], [-side, 0]], 2], ['üst', 1, [[0, 1], [-side, 0]], 2], ['alt', 1, [[0, -1]], 0], ['üst', 1, [[-side, 0]], 0]]) {
+    const s = runner(mode, W, H); s.g.walls = [{ kind, side, pair: !!pair, t: 0, T: 1 }]; s.step(46); for (const a of acts) s.t.act(...a); s.step(50); assert.equal(s.g.score, ok, `${mode} ${W}x${H} ${kind} ${pair} ${side}`);
+  }
+});
+test('zıpla ve eğil: erken zıplayana erken olduğu söylenir, engel varınca başlayan zıplama sayılır', () => {
+  const s = runner('klasik'); s.g.walls = [{ kind: 'alt', side: 1, t: 0, T: 1 }]; s.step(8); s.t.act(0, -1); s.step(64); assert.equal(s.g.lives, 2); assert.ok(s.g.pops.some(p => p.t === 'Erken!'));
+  const z = runner('klasik'); z.g.walls = [{ kind: 'alt', side: 1, t: 0, T: 1 }]; z.step(60); z.t.act(0, -1); z.step(20); assert.equal(z.g.score, 1); assert.equal(z.g.lives, 3);
+});
+test('zıpla ve eğil: yıldıza yalnızca hareketi yapan yetişir, her ekranda', () => {
+  for (const [W, H] of RUN_SIZES) for (const kind of ['alt', 'yan']) for (const move of [true, false]) for (let i = 0; i < 6; i++) {
+    const s = runner('klasik', W, H), g = s.g; let w; do { g.walls = []; g.dodge_.starIn = 0; g.dodge_.last = []; g.dodgeNew(g.dodge_, { ...g.dodgeRules(), side: 0 }, { x: W / 2 }); w = g.walls[0]; } while (w.kind !== kind); assert.ok(w.star, 'yıldız yok'); w.pair = false; w.t = w.T - .28;
+    assert.ok(w.star.x > g.S * .08 && w.star.x < W - g.S * .08 && w.star.y > 0); if (move) s.t.act(...kind === 'alt' ? [0, -1] : [-w.side, 0]); s.step(40); assert.equal(!!w.star.got, move, `${W}x${H} ${kind} ${move}`); assert.equal(g.score, move ? 3 : 0);
+  }
+});
+test('zıpla ve eğil: levha ekrana sığar, puanı ve düğmeleri örtmez, dokununca hareketi yapar', () => {
+  for (const [W, H] of RUN_SIZES) for (const side of [1, -1]) for (const [kind, pair] of [['alt'], ['üst'], ['yan'], ['alt', true], ['üst', true]]) {
+    const s = runner('klasik', W, H), g = s.g, w = { kind, side, pair, t: 0, T: 1 }; g.walls = [w]; const C = g.dodgeCards(w); assert.equal(C.length, pair ? 2 : 1);
+    for (const c of C) assert.ok(c.x - c.r >= 0 && c.x + c.r <= W && c.y - c.r * 1.2 > g.U * .3 && c.y + c.r * 1.5 < H - g.U * .16, `${W}x${H} ${kind}`); if (pair) assert.ok(Math.abs(C[0].x - C[1].x) > C[0].r * 2);
+    s.step(44); C.forEach((c, i) => { s.t.press(i + 1, c.x, c.y); s.t.release(i + 1); }); s.step(50); assert.equal(g.score, pair ? 2 : 1, `${W}x${H} ${kind} ${pair}`);
+  }
+});
+test('zıpla ve eğil: aynı engel üç kez üst üste gelmez, arka arkaya duvarlar oyuncunun duracağı yana göre kurulur', () => {
+  const s = runner('parkur'), g = s.g, R = { ...g.dodgeRules(), side: 0 }; let kinds = [];
+  for (let i = 0; i < 3000; i++) { if (g.walls.length > 1) g.walls.shift(); const wall = g.walls.findLast(w => w.kind === 'yan' || w.pair); g.dodgeNew(g.dodge_, R, { x: 640 }); const w = g.walls.at(-1); if (wall) assert.equal(w.side, -wall.side); kinds = [...kinds, w.kind].slice(-3); assert.ok(kinds.length < 3 || new Set(kinds).size > 1 || kinds[0] === 'yan', kinds.join()); }
+});
+test('zıpla ve eğil: ekran dönünce parkur kaldığı yerden sürer, can geri gelir, eski rekor klasikte kalır, on dilde yazısı var', async () => {
+  const s = runner('parkur'); s.g.dodge_.marks = 17; const r = s.g.turned(720, 1280); assert.equal(r.dodge_.marks, 17); assert.equal(r.mode.id, 'parkur');
+  const c = runner('klasik'); c.g.lives = 2; c.g.dodge_.clean = 19; c.g.walls = [{ kind: 'alt', side: 1, t: 0, T: 1 }]; c.step(46); c.t.act(0, -1); c.step(40); assert.equal(c.g.lives, 3);
+  const old = globalThis.localStorage; globalThis.localStorage = { getItem: k => k === 'rekor-dodge-dokun' ? '37' : null, setItem() {} }; try { assert.equal(runner('klasik').g.best, 37); assert.equal(runner('kolay').g.best, 0); } finally { if (old === undefined) delete globalThis.localStorage; else globalThis.localStorage = old; }
+  for (const l of ['tr', 'de', 'en', 'fr', 'es', 'it', 'nl', 'pt', 'vi', 'ja']) { const t = (await import(`../src/i18n/diller/${l}.js`)).default; assert.match(t.play.tooSoon, /\S/); assert.deepEqual(Object.keys(t.play.versions.dodge), ['klasik', 'kolay', 'parkur']); assert.equal(t.games.dodge.tips.length, 7); }
+});
 // ---- Bateri
 const batterist = (mode, W = 1280, H = 720) => { const g = new Game('drums', W, H, null, { mode, touch: true }), t = new Touch(), log = [], notes = []; g.sound = { drum: (n, v, kit) => log.push([n, kit]), note: (f, v, d, wait) => notes.push([g.drums_.clock + wait, f]), fx() {} }; const step = (n = 1, dt = 1 / 60) => { for (let i = 0; i < n; i++) g.update(dt, t.hands(g, dt)); }; step(2); return { g, t, log, notes, step, hit: n => { const d = g.drumSet().find(d => d.n === n); t.press(1, d.x, d.y); step(); t.release(1); step(8); } }; };
 

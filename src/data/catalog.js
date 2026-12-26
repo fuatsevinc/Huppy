@@ -82,6 +82,7 @@ import '../engine/sling.js';
 import '../engine/balloons.js';
 import '../engine/juggle.js';
 import '../engine/keeper.js';
+import '../engine/dodge.js';
 import '../engine/drums.js';
 import '../engine/sketch.js';
 import '../engine/lens.js';
