@@ -26,7 +26,7 @@ export const ADS = {
 
 // Sponsorlarımız sayfası: w × h, duvarda kaplanan kare sayısı. Logo izni alınınca logo: '/sponsor-logo/ad.svg' eklenir (docs/sponsorlar.md).
 export const SPONSORS = [
-  { name: 'Sarebaby', url: 'https://sarebaby.com/', w: 4, h: 2, logo: '/sponsor-logo/sarebaby.png' },
+  { name: 'Sarebaby', url: 'https://sarebaby.com/', w: 3, h: 3, logo: '/sponsor-logo/sarebaby-kare.png' },
 ];
 
 // Almanya'da § 5 DDG gereği künye (Impressum) sayfasında herkese açık görünür.
