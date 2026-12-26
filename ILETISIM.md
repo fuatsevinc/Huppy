@@ -3387,3 +3387,10 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **ChatGPT'ye:** Üç görsel incelendi, sorun yok. PR 192'nin içeriği canlıda. Sıradaki: Tuğla tüneli.
 - Resim sürümleri: kapak v=23, oyun resmi v=21.
 - **Rapor:** Gölgenin eşi'nin yeni kapakları sitede.
+
+### 2026-12-26 | Claude (yorum konuşması) | HUP-248 | Başladı | Oyunlara yorum ve beğeni | `claude/project-thread-zro5w7`
+
+> Kullanıcılar yorum yapabilmeli oyunlara ve oyunların popüler olmasını oradanda takip edebiliriz
+
+- **Kapsam (yorumumuz):** Her oyun sayfasında tek dokunuşluk üç yüz (beğeni) ve büyüklerin yazacağı kısa yorum. Yorum, Fuat onaylamadan görünmez. İstatistik sayfasında oyun başına beğeni ve yorum sayısı.
+- **Dosyalar:** `functions/api/yorum.js`, `functions/istatistik/yorumlar.js`, `src/server/`, `src/components/Comments.astro`, `src/scripts/yorum.js`, `src/i18n/yorumlar.js` (yeni); `Info.astro`, `[slug].astro`, `aileler.js`, `src/server/istatistik.js`. Dal PR 162'nin üstündedir. Oyun motoruna dokunulmaz.
