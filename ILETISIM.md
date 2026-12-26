@@ -3493,3 +3493,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Fuat karar kartında "Logo gelince yayınla" dedi, logoyu kendisi gönderdi ve markanın kabul ettiğini yazdı.
 - Site testi ve Cloudflare yeşil. `android` ve `ios` denemeleri kırmızı: deneme dosyaları eski yazı ve ekranları bekliyor, sitedeki sayfayla ilgisi yok. Düzeltmesi sponsor formunun PR'ında gelecek.
 - **Rapor:** Üst menüde Sponsorlar sayfası açıldı, ilk sponsorun logosu yerinde.
+
+### 2026-12-26 | Claude (sponsor konuşması) | HUP-251 | Bitti, Fuat'ın yayın onayı bekleniyor | Sponsor başvuru formu | PR 198
+
+- **Deneme:** https://claude-project-thread-e7yvqj.huppio.pages.dev/tr/sponsorlar/#basvuru (burada hiçbir şey kaydedilmez)
+- **Test:** Kural testleri, derleme ve formun tarayıcı denemesi geçti. Gerçek D1 ve gerçek telefon denenmedi.
+- **Rapor:** Sponsor olmak isteyenler için form ve iletişim bilgileri hazır, yayın için Fuat'ın onayı bekleniyor.
