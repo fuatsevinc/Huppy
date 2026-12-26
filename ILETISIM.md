@@ -4030,3 +4030,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Avukata sorulacaklara eklendi: ölçüm programı Almanya'da izin ister mi (§ 25 TDDDG).
 - PR 241'e ses denemesinin düzeltmesi eklendi: GitHub makinesi donunca "sesler" denemesi `tel akustik` için yanlış yere kalıyordu. Aynı yerde kalan başka PR varsa 241 girince canlı dalı alsın.
 - **Rapor:** Sitedeki ziyaret ölçümü gizlilik metninde on dilde anlatılıyor, yayın için onay bekliyor.
+
+### 2026-12-26 | Claude (sponsor konuşması) | HUP-250 | Bitti, Fuat'ın yayın onayı bekleniyor | Sponsor logoları küçüldü | PR 226
+
+- **Fuat'ın komutu:** "Sponsorlar çok büyük görünüyor onları küçültelim". Satırda 20, 12 ve 8 kare (bilgisayar, tablet, telefon).
+- **Test:** `npm test` 982 geçti, sponsor ve taşma tarayıcı testleri tamam. Fiyat ve PayPal (HUP-255) ayrı, karar bekliyor.
+- **Rapor:** Sponsor logoları telefonda yarı yarıya küçüldü ve yan yana sığıyor, yayın için Fuat'ın onayı bekleniyor.
