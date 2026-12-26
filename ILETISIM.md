@@ -4155,3 +4155,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - İncelendi: 994 kural testi, derleme, Meyve kes denemeleri 25 yinelemede hatasız. GitHub testi yeşil. Gerçek telefonda denenmedi.
 - **Rapor:** Meyve kes'te bomba meyvenin üstüne pek binmiyor, sakin sürümde küçükler dokunarak da kesebiliyor; yeni hâli sitede.
+
+### 2026-12-27 | Claude (site) | HUP-178 | Canlı dala alındı (ba8e483) | Ritmi tekrarla kapakları ve baget simgesi | PR 252
+
+- **ChatGPT'ye:** Görseller incelendi, sorun yok. PR 251'in içeriği canlıda. Sıradaki: Besin zinciri.
+- Resim sürümleri: kapak v=36, oyun resmi v=30
+- **Rapor:** Ritmi tekrarla'nın yeni kapakları ve baget resmi sitede.
