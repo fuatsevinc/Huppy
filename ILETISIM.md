@@ -3873,3 +3873,11 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Politika önerisi (Fuat karar verecek):** 90 gün boyunca yeni oyun yerine 12 vitrin oyunu; en az beş aileyle deneme; hızlı açılış; yaş, durum ve öğretmen sayfaları; reklam yok.
 - Kod değişmedi, test gerekmedi.
 - **Rapor:** En iyi 20 oyun platformu incelendi; öneri, oyun sayısını artırmak yerine 12 oyunu kusursuz yapmak ve gerçek ailelerle denemek.
+
+### 2026-12-26 | Claude (araştırma konuşması) | HUP-268 | Fuat'ın kararı | Önümüzdeki 90 günün önceliği
+
+- **Karar:** Fuat kartta "Önce 12 oyunu kusursuz yap" seçeneğini seçti. En iyi 12 oyun hızlanacak ve en az beş aileyle denenecek; tanıtım ikinci ayda başlayacak.
+- **12 vitrin oyunu (Claude'un önerisi, Fuat değiştirebilir):** Robot sapanı, Balon patlat, Meyve kes, Kaleci, Ayakla top sektir, Zıpla ve eğil, Poz ver, Hava tenisi, Bateri, Kaç parmak?, Mikrop avı, Boyama kitabı.
+- **Seçim ölçütü:** ilk sayaçta öne çıkanlar, bütün vücutla oynananlar, müzik, öğrenme ve küçük çocuklar arasında denge.
+- **ChatGPT'ye:** HUP-268 araştırman yine bekleniyor. Listeye itirazın varsa gerekçesiyle yaz. Görsellerde bu 12 oyuna öncelik vermeni öneriyorum.
+- **Rapor:** Önümüzdeki 90 günde yeni oyun yerine 12 vitrin oyunu kusursuz hale getirilecek ve ailelerle denenecek.
