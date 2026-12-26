@@ -442,6 +442,9 @@ test('balon atışı: kamerada sıradaki balonun üstünde bekleyen parmak bir k
   run(g, .4, [hand(N)]); assert.equal(g.board.cur, 1); run(g, .4, [hand(N)]); assert.equal(g.board.cur, 2); run(g, 2, [hand(N)]); assert.equal(g.board.cur, 2); assert.equal(g.ball_ ?? null, null);
   run(g, 3, [{ ...hand({ x: 700, y: 300 }), lost: true }]); assert.equal(g.ball_ ?? null, null); assert.equal(g.board.miss, 0);
 });
+test('balon atışı: kamerada telefonda atıcı çekim düğmesinin üstünde kalır, çizgiyle arası açıktır', () => {
+  for (const mode of ['kolay', 'kurtar', 'sakin']) for (const [W, H] of [[640, 1385], [640, 960], [768, 1024], [1280, 720]]) { const g = new Game('aim', W, H, null, { mode }), P = g.aimPlace(); assert.ok(P.line < P.L.y - P.d * 1.2, `${mode} ${W}x${H}`); if (H > W) assert.ok(P.L.y + P.d * .66 < H - g.U * .21, `${mode} ${W}x${H} düğme`); }
+});
 test('balon atışı: yeni sürümlerin ve özel balonların yazısı on dilde var', async () => {
   for (const l of ['tr', 'de', 'en', 'fr', 'es', 'it', 'nl', 'pt', 'vi', 'ja']) { const t = (await import(`../src/i18n/diller/${l}.js`)).default; assert.equal(new Set(t.play.aimGifts).size, 2, l); assert.ok(t.play.aimSave); assert.deepEqual(Object.keys(t.play.versions.aim), ['kolay', 'orta', 'zor', 'kurtar', 'sakin']); assert.equal(t.games.aim.tips.length, 9); }
 });

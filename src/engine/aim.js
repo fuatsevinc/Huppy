@@ -51,9 +51,9 @@ function nextColor(B) { const left = B.rows.flat().filter(k => k !== null && k <
 Object.assign(Game.prototype, {
   // Ölçüler: d balon çapı, L atıcının yeri, x0 ve x1 yan duvarlar.
   aimPlace() {
-    const { U, W, H, touch } = this, { cols, limit } = { ...FINE, ...this.mode }, tall = H > W, d = Math.min(W / (cols + .5), H * (tall ? .062 : touch ? .087 : .08) * 9 / limit), wide = d * (cols + .5), top = tall ? Math.max(U * .31, H * .13) : H * .02;
+    const { U, W, H, touch } = this, { cols, limit } = { ...FINE, ...this.mode }, tall = H > W, d = Math.min(W / (cols + .5), H * (tall ? (touch ? .062 : .052) : touch ? .087 : .08) * 9 / limit), wide = d * (cols + .5), top = tall ? Math.max(U * .31, H * .13) : H * .02;
     // Yatay ekranda tahta biraz solda durur: sağ üstte oyun düğmeleri var. Kamerada alt ortada çekim düğmesi olduğu için atıcı daha yukarıdadır.
-    const mid = tall ? W / 2 : W * .43; return this.place ||= { d, top, x0: mid - wide / 2, x1: mid + wide / 2, line: top + d * (STEP * (limit - 1) + 1.05), L: { x: mid, y: H - U * (tall ? (touch ? .17 : .26) : touch ? .105 : .205) } };
+    const mid = tall ? W / 2 : W * .43; return this.place ||= { d, top, x0: mid - wide / 2, x1: mid + wide / 2, line: top + d * (STEP * (limit - 1) + 1.05), L: { x: mid, y: H - U * (tall ? (touch ? .17 : .33) : touch ? .105 : .205) } };
   },
   aimAt(r, c) { const P = this.aimPlace(), B = this.board; return { x: P.x0 + P.d * (c + .5 + shifted(B, r) / 2), y: P.top + P.d * (.5 + (r - B.slide) * STEP) }; },
   // Balonun yolu: duvardan seker, bir balona ya da tavana değince durur. Dönen: yolun noktaları ve konacağı göz.
