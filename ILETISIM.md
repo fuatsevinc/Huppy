@@ -3135,3 +3135,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Deneme:** https://claude-zipla-elden-gecir.huppio.pages.dev/tr/oyun/zipla-ve-egil/
 - **Denenmeyen:** Gerçek telefon, canlı kamera, çocuk; sesler dinlenmedi, çeviriler anadili konuşana okutulmadı.
 - **Rapor:** Zıpla ve eğil'e koşu yolu, oklu levhalar, yıldızlar, kolay sürüm ve otuz engelli parkur geldi.
+
+### 2026-12-26 | Claude (site) | HUP-238 | Canlı dala alındı (81c66ad) | Zıpla ve eğil, elden geçirme | PR 169
+
+- GitHub testi ve deneme yayını birleştirmeden önce yeşildi. Değişiklik yalnızca bu oyunda. Gerçek telefonda denenmedi.
+- **Rapor:** Zıpla ve eğil yenilendi: üç sürüm, üç boyutlu koşu yolu ve toplanacak yıldızlar geldi.
