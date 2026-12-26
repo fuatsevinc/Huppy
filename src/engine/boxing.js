@@ -34,7 +34,7 @@ Object.assign(Game.prototype, {
     if (R.combo) {
       // Kombo: iki hedefle başlar, her iki temiz komboda bir uzar. Eller sırayla sağ ve sol, en çok bir tekme.
       const n = Math.min(R.combo[1], R.combo[0] + (Q.clean >> 1)), kick = Q.done > 1 && Math.random() < .6 ? Math.random() * n | 0 : -1; let s = Math.random() < .5 ? -1 : 1; Q.group++;
-      for (let tries = 0; tries < 8 && this.pads_.length < n; tries++) { this.pads_.length = 0; for (let i = 0; i < n; i++, s = -s) { const p = this.fightSpot(i === kick, R, hip, s) || this.fightSpot(i === kick, R, hip); if (p) this.pads_.push({ ...p, n: this.pads_.length + 1, life: 0 }); } }
+      let best = []; for (let tries = 0; tries < 60 && this.pads_.length < n; tries++) { this.pads_.length = 0; for (let i = 0; i < n; i++, s = -s) { const p = this.fightSpot(i === kick, R, hip, s) || this.fightSpot(i === kick, R, hip); if (p) this.pads_.push({ ...p, n: this.pads_.length + 1, life: 0 }); } if (this.pads_.length > best.length) best = [...this.pads_]; } this.pads_ = best;   // dar ekranda hepsi sığmazsa en uzun dizi kalır
       const life = 2.4 + this.pads_.length * (this.touch ? 1 : 1.25); for (const p of this.pads_) { p.life = life; p.age = -(p.n - 1) * .1; } Q.missed = false; Q.size = this.pads_.length; return;
     }
     if (R.pair && --Q.pairIn < 0 && !this.pads_.length) {
