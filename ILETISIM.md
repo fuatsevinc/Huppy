@@ -3226,3 +3226,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - Beş hedeflik kombo yaklaşık yüzde iki olasılıkla dört hedefle geliyordu; kural testinin arada bir kalmasının nedeni de buydu.
 - **Rapor:** Yumruk ve tekme'de uzun kombolar artık eksik hedefle gelmiyor.
+
+### 2026-12-26 | Claude (site) | HUP-242, HUP-241 | Canlı dala alındı (b85cc63, 7e0eb20) | Yumruk ve tekme kombo düzeltmesi, Tuğla tüneli elden geçirme | PR 178, PR 177
+
+- İki PR'ın GitHub testi ve deneme yayını birleştirmeden önce yeşildi. İkisi birlikte yerelde de sınandı: 847 test ve derleme geçti. Gerçek telefonda denenmedi.
+- **Rapor:** Tuğla tüneli yenilendi: hediyeler düşüyor, küçükler için topun hiç düşmediği Sakin sürüm geldi. Yumruk ve tekme'de uzun kombolar artık eksik gelmiyor.
