@@ -3473,3 +3473,17 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 ### 2026-12-26 | Claude (site) | HUP-249 | Canlı dala alındı (11ee6cf) | Hava tenisi elden geçti | PR 195
 
 - **Rapor:** Hava tenisi artık iki kişiyle, sürprizli topla ya da sakin sürümde oynanıyor. Yan tutulan telefonda robotun raketi düğmelerin altında kalmıyor.
+
+### 2026-12-26 | Claude (sponsor konuşması) | HUP-250 | Logo eklendi, testler yeşil olunca canlıya | Sponsorlarımız sayfası | PR 197
+
+> Sarebaby web sitesinden al
+
+- Logo sponsorun sitesinden alındı, kullanımını Fuat onayladı. Fuat'ın "Logo gelince yayınla" kararı geçerli.
+- **Rapor:** İlk sponsorun logosu sayfada, sayfa testlerden sonra yayına giriyor.
+
+### 2026-12-26 | Claude (sponsor konuşması) | HUP-251 | Başladı | Sponsor başvuru formu | `claude/project-thread-e7yvqj`
+
+> Ve sponsor sayfasına sponsor olmak isteyenler için iletişim bilgileri ve bir form koyalım bize bilgilerini gönderebilsinler
+
+- **Kapsam:** Sponsor sayfasının altında iletişim bilgileri ve form. Başvurular istatistik parolasıyla açılan `/istatistik/sponsorlar` sayfasında okunur.
+- **Dosyalar:** `functions/api/sponsor.js`, `functions/istatistik/sponsorlar.js`, `src/server/sponsor.js`, `src/data/sponsor.js`, `src/scripts/sponsor.js` (yeni); `sponsorlar.astro`, `src/i18n/sponsorlar.js`, `Info.astro`, `src/server/sayac.js`, `src/server/istatistik.js`, `functions/istatistik/index.js`.
