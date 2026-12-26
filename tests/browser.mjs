@@ -22,12 +22,14 @@ const srv = await preview({ root: new URL('..', import.meta.url).pathname, serve
 const URL_ = `http://localhost:${srv.port}`, SHOTS = process.env.SHOTS;
 const browser = await chromium.launch({ args: ['--use-fake-device-for-media-stream', '--use-fake-ui-for-media-stream', '--autoplay-policy=no-user-gesture-required'] });
 const errors = [];
+// Oyun, sesin hatasını yakalayıp uyarı olarak yazar ki oyun durmasın. Kod hatasıysa deneme kalmalı. Sayfadan çıkınca yarıda kesilen indirme (Failed to fetch) kod hatası değildir.
+const watch = (p, name) => { p.on('pageerror', e => errors.push(name + ' ' + e.message)); p.on('console', m => { if (/\b(Reference|Type|Range)Error\b(?!: Failed to fetch)/.test(m.text())) errors.push(name + ' yutulan hata: ' + m.text().slice(0, 300)); }); };
 // Her deneme açtığı sayfaları bitince bırakır. Açık kalan bir oyun sayfası çizmeyi ve el takibini sürdürür, sonraki denemeleri yavaşlatır.
 const mine = new AsyncLocalStorage(), newContext = browser.newContext.bind(browser);
 browser.newContext = async o => { const ctx = await newContext(o); mine.getStore()?.push(ctx); return ctx; };
 async function open(path, size = { width: 1280, height: 720 }) {
   const ctx = await browser.newContext({ viewport: size, permissions: ['camera', 'microphone'] }), p = await ctx.newPage(); p.outside = []; await ctx.route(u => /^http/.test(u.href) && !u.href.startsWith(URL_), r => r.fulfill({ body: '' }));
-  p.on('pageerror', e => errors.push(path + ' ' + e.message)); p.on('request', r => { if (/^http/.test(r.url()) && !r.url().startsWith(URL_)) p.outside.push(r.url()); });
+  watch(p, path); p.on('request', r => { if (/^http/.test(r.url()) && !r.url().startsWith(URL_)) p.outside.push(r.url()); });
   await p.goto(URL_ + path); return p;
 }
 const start = async p => { await p.click('#go'); await p.waitForSelector('#cam:not([hidden])', { timeout: 60000 }); };
@@ -194,7 +196,7 @@ const jobs = {
   },
   async 'kamerasız: izin istenmez, model inmez, dokunarak, fareyle ve klavyeyle oynanır'() {
     for (const [name, opt] of [['telefon', { viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true }], ['bilgisayar', { viewport: { width: 1280, height: 720 } }]]) {
-      const ctx = await browser.newContext(opt), p = await ctx.newPage(), got = []; p.on('pageerror', e => errors.push('kamerasız ' + e.message)); p.on('request', r => got.push(r.url()));
+      const ctx = await browser.newContext(opt), p = await ctx.newPage(), got = []; watch(p, 'kamerasız'); p.on('request', r => got.push(r.url()));
       await p.addInitScript(() => { window.asked = 0; navigator.mediaDevices.getUserMedia = () => { window.asked++; return Promise.reject(new DOMException('', 'NotAllowedError')); }; });
       await p.goto(URL_ + '/tr/oyun/tel-ve-boya/'); assert.equal(await p.locator('#go2').count(), 1, 'her oyunda düğme olur');
       await p.goto(URL_ + '/tr/oyun/balon-patlat/'); await shot(p, `dokun-sayfa-${name}`); await p.click('#go2'); await p.waitForSelector('#cam:not([hidden])'); await p.click('#modes [data-v=klasik]');
@@ -216,6 +218,41 @@ const jobs = {
       await p.click('#go2'); await p.click('#games'); await shot(p, `dokun-menu-${name}`); assert.equal(await p.locator('#list button').count(), TOUCH.size);
       assert.equal(await p.evaluate(() => window.asked), 0, 'kamera istendi'); assert.deepEqual(got.filter(u => /\.task|vision_|wasm/.test(u) || /^http/.test(u) && !u.startsWith(URL_)), []); await ctx.close();
     }
+  },
+  // Kural testleri sahte ses kullanır ve oyun ses hatasını yutar; bu yüzden sesler burada gerçek motorla çalınıp ölçülür.
+  async 'sesler: her çalgı gerçek ses motorunda hatasız çalar ve duyulur'() {
+    const ctx = await browser.newContext({ viewport: { width: 1280, height: 720 } }), p = await ctx.newPage(); watch(p, 'sesler'); await p.goto(URL_ + '/tr/oyun/hava-gitari/'); await p.click('#go2'); await p.waitForSelector('#modes button'); await p.click('#modes [data-v=serbest]'); await p.waitForFunction(() => window.__app.game.sound?.ctx.state === 'running');
+    const heard = await p.evaluate(async () => {
+      const Sound = window.__app.game.sound.constructor, wait = ms => new Promise(r => setTimeout(r, ms)), out = {};
+      const test = async (name, play) => {
+        const s = new Sound(); await s.awake(); const a = s.ctx.createAnalyser(), d = new Float32Array(a.fftSize = 32768); s.bus.connect(a); let top = 0, stop, err = '';
+        try { stop = play(s); for (let i = 0; i < 40 && top < .003; i++) { await wait(25); a.getFloatTimeDomainData(d); for (const v of d) top = Math.max(top, Math.abs(v)); } } catch (e) { err = String(e); }
+        stop?.(); out[name] = err || top > .003; await s.ctx.close();
+      };
+      const jobs = [];
+      for (const kind of ['akustik', 'elektro', 'baglama', 'ukulele']) jobs.push([`tel ${kind}`, s => { s.wire(kind, 60, .5); }], [`tel ${kind}, aynı telde ikinci vuruş`, s => { s.wire(kind, 60, .5, 0, 0); s.wire(kind, 64, .5, .02, 0); }]);
+      for (const kind of ['alto', 'soprano', 'bariton', 'altin', 'gumus', 'kirmizi', 'klasik', 'elektro', 'cocuk']) jobs.push([`nefes ve yay ${kind}`, s => { const v = s.breath(kind); v.set(67, .3); return () => v.end(); }]);
+      for (const kind of ['piyano', 'kutu', 'org', 'marimba']) jobs.push([`nota ${kind}`, s => { s.note(440, .6, 1, 0, kind); }]);
+      for (const kit of ['rock', 'elektronik', 'dunya']) for (const n of ['kick', 'snare', 'hat']) jobs.push([`davul ${kit} ${n}`, s => { s.drum(n, .6, kit); }]);
+      for (const kind of ['sihir', 'flut', 'uzay', 'koro']) jobs.push([`ses ${kind}`, s => { const v = s.voice(kind); v.set(440, .4); return () => v.end(); }]);
+      for (const [n, f] of jobs) await test(n, f);
+      // Aynı tele yeniden vurulunca eski ses susar, yenisi sürer.
+      const s = new Sound(); await s.awake(); s.wire('akustik', 60, .5, 0, 3); const old = s.plucked[3]; s.wire('akustik', 64, .5, 0, 3); await wait(250); out['eski tel susar'] = old.gain.value < .05 && s.plucked[3].gain.value > .9; await s.ctx.close(); return out;
+    });
+    assert.deepEqual(Object.entries(heard).filter(([, v]) => v !== true), []);
+    // Gitarın her sürümünde tuşa basınca hoparlöre giden ses ölçülür.
+    for (const mode of ['serbest', 'ogren', 'yanki', 'grup', 'tek', 'nese']) {
+      if (await p.locator('#pick').isHidden()) await p.click('#ver'); await p.click(`#modes [data-v=${mode}]`); await p.waitForFunction(m => window.__app.game.mode.id === m && window.__app.game.held?.B && window.__app.game.clock > .3, mode);
+      const q = await p.evaluate(() => { const g = window.__app.game, s = g.sound, wire = s.wire, k = g.touchKeys()[0] || g.held.B, r = document.getElementById('out').getBoundingClientRect(); window.rang = 0; s.wire = function (...a) { wire.apply(this, a); window.rang++; }; return [r.left + k.x / g.W * r.width, r.top + k.y / g.H * r.height]; });
+      await p.mouse.move(...q); await p.mouse.down(); await settle(p, 200); await p.mouse.up(); assert.ok(await p.evaluate(() => { delete window.__app.game.sound.wire; return window.rang > 0; }), mode + ': gitar ses vermedi');
+    }
+    // Ezgi sürümünde ilk notadan sonra da ekran çizilmeyi sürdürür.
+    for (const [slug, mode] of [['saksafon', 'jingle'], ['trompet', 'saints'], ['hava-gitari', 'jacques'], ['keman', 'yildiz']]) {
+      await p.goto(URL_ + `/tr/oyun/${slug}/`); await p.click('#go2'); await p.waitForSelector('#modes button'); await p.click(`#modes [data-v=${mode}]`); await p.waitForFunction(() => window.__app.game.held?.B && window.__app.game.clock > .3);
+      const q = await p.evaluate(() => { const g = window.__app.game, k = g.touchKeys()[0] || g.held.B, r = document.getElementById('out').getBoundingClientRect(); return [r.left + k.x / g.W * r.width, r.top + k.y / g.H * r.height]; }); await p.mouse.move(...q); await p.mouse.down(); await settle(p, 300); await p.mouse.up();
+      assert.ok(await p.evaluate(() => { const g = window.__app.game, draw = g.draw; window.drawn = 0; g.draw = function (...a) { draw.apply(this, a); window.drawn++; }; return g.tune?.i > 0; }), slug + ': ezgi başlamadı'); await settle(p, 300); assert.ok(await p.evaluate(() => window.drawn > 1), slug + ': ilk notadan sonra ekran dondu');
+    }
+    await ctx.close();
   },
   async 'şekil yerleştir: gerçek sürüklemeyle dört sürüm de oynanır'() {
     for (const [name, viewport] of [['dikey', { width: 390, height: 844 }], ['yatay', { width: 844, height: 390 }], ['genis', { width: 1280, height: 720 }]]) {
