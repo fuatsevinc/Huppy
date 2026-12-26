@@ -3,6 +3,7 @@
 import { Game } from './games.js';
 import { COLORS, SHIFT, SCALES, GUITAR, STRINGS, CHORDS, chordName, noteName } from './music.js';
 import { HORN, VALVES } from './wind.js';
+import './strum.js';
 const TAU = Math.PI * 2, clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 const VALVE_DROP = [0, 2, 1, 3, 3, 5, 4, 6];
 // Çalgının modeldeki sol ve sağ ucu; at: elin tuttuğu nokta.
@@ -61,15 +62,17 @@ Object.assign(Game.prototype, {
     if (real) { if (on[4]) this.high = true; else if (on[3]) this.high = false; const drop = VALVE_DROP[(on[0] ? 1 : 0) + (on[1] ? 2 : 0) + (on[2] ? 4 : 0)]; this.windPlay(on, dt, true, p => p.some(Boolean) ? (this.high ? 72 : 67) - drop : null); this.valves = on; } else { this.windPlay(on, dt); const now = this.keysOn, v = now.some(Boolean) ? VALVES[this.mode.song || !now[this.last] ? now.lastIndexOf(true) : this.last] : 0; this.valves = [v & 1, v & 2, v & 4]; }
   },
   guitarTouch(dt) {
-    const { W, H, U } = this, wide = W > H, [l, r, at] = SPAN[this.kind.id], uke = this.kind.id === 'ukulele', k = wide ? Math.min(W * .94 / (r - l), H * (uke ? .8 : .62) / 17) : Math.min(W * .94 / (r + 13), H * .4 / 17), right = wide ? W / 2 + (r - l) * k / 2 : W * .97, B = { x: right - (r - at) * k, y: H * (wide ? .47 : .5) }; this.still(k * 9.5, { x: B.x - k * 20, y: B.y }, B);
+    // Yatay ekranda gövde, sağ üstteki düğmelerin altı ile akor tuşlarının üstü arasına sığar.
+    const { W, H, U } = this, wide = W > H, [l, r, at] = SPAN[this.kind.id], uke = this.kind.id === 'ukulele', k = wide ? Math.min(W * .94 / (r - l), H * (uke ? .66 : .48) / 17) : Math.min(W * .94 / (r + 13), H * .4 / 17), right = wide ? W / 2 + (r - l) * k / 2 : W * .97, B = { x: right - (r - at) * k, y: H * (wide ? .525 : .5) }; this.still(k * 9.5, { x: B.x - k * 20, y: B.y }, B);
     this.zone ??= 0; this.buzz = (this.buzz || 0) * Math.exp(-dt * 3); const was = this.padsOn, on = this.pressed(this.touchKeys()), hit = on.findIndex((v, i) => v && !was?.[i]), n = STRINGS[this.kind.id], gap = GUITAR[this.kind.id].gap * k;
     if (hit >= 0) { this.zone = hit; this.strum(.6, 1); }
     for (const p of this.loose) {
       const d = p.y - B.y, o = p.string; p.string = d; const single = this.mode.id === 'tek', string = v => clamp(Math.round(v / gap + (n - 1) / 2), 0, n - 1);
       // Dokunmak da çalar, tellerin üstünden kaydırmak da; aynı hareket iki kez sayılmaz.
-      if (p.hit || o == null) { if (Math.abs(d) < k * 4.5) { if (single) this.pick(string(d), .6, 1); else { this.strum(.6, 1); this.cool = this.clock + .25; } } continue; }
+      if (p.hit || o == null) { if (Math.abs(d) < k * 4.5) { if (single) this.pick(string(d), .6, 1); else { this.strum(.6, 1); p.done = true; } } continue; }
+      if (Math.abs(d) > k * 4.5) p.done = false;   // dokunuşla çalan parmak, tellerden çıkmadan ikinci kez saymaz
       if (d === o) continue; const v = Math.abs(d - o) / Math.max(dt, .001) / U, vol = clamp(.3 + v * .22, .3, .8), dir = Math.sign(d - o);
-      if (single) { for (let i = 0; i < n; i++) { const y = (i - (n - 1) / 2) * gap; if ((o - y) * (d - y) < 0) this.pick(i, vol, dir); } } else if (o * d <= 0 && o !== 0 && this.clock > (this.cool || 0)) { this.cool = this.clock + .11; this.strum(vol, dir); }
+      if (single) this.sweep(o, d, gap, vol); else if (o * d <= 0 && o !== 0 && this.clock > (this.cool || 0)) { if (p.done) p.done = false; else { this.cool = this.clock + .11; this.strum(vol, dir); } }
     }
   },
   // Keman: tuşa basılı tutunca yay kendiliğinden gidip gelir; yayı parmakla sürmek de olur.
