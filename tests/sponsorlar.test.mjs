@@ -23,7 +23,11 @@ for (const l of LANGS) test(`${l} sponsor yazıları eksiksiz`, () => {
 test('sponsor listesi geçerli', () => { for (const s of SPONSORS) {
   assert.ok(s.name); assert.equal(new URL(s.url).protocol, 'https:'); assert.ok([s.w, s.h].every(n => Number.isInteger(n) && n >= 1 && n <= 12), `${s.name}: kare sayısı`);
   // Logo bizim sunucumuzdan gelir: sponsorun sunucusundan gelirse ziyaretçinin bilgisi ona gider.
-  if (s.logo) { assert.match(s.logo, /^\/sponsorlar\/[\w-]+\.(svg|webp|png)$/); assert.ok(existsSync(new URL(`public${s.logo}`, root)), s.logo); }
+  if (s.logo) {
+    assert.match(s.logo, /^\/sponsor-logo\/[\w-]+\.(svg|webp|png)$/);
+    // Dil yönlendirmesine giren adresteki resim açılmaz (public/_routes.json).
+    assert.ok(!JSON.parse(read('public/_routes.json')).include.some(r => s.logo.startsWith(r.replace('*', '')) && r !== '/'), s.logo); assert.ok(existsSync(new URL(`public${s.logo}`, root)), s.logo);
+  }
 } });
 test('sponsor yalnızca kendi sayfasında, işaretli', () => {
   const page = 'src/pages/[lang]/sponsorlar.astro', files = readdirSync(new URL('src/', root), { recursive: true }).filter(f => /\.(astro|js)$/.test(f)).map(f => `src/${f}`);
