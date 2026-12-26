@@ -3714,3 +3714,12 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 ### 2026-12-26 | Claude (saatlik oyun konuşması) | HUP-262 | Başladı | Ritim yağmuru, elden geçirme | `claude/ritim-elden-gecir`
 
 - Dosyalar: `src/engine/music.js`, yeni `rain.js`, on dil dosyası, testler.
+
+### 2026-12-26 | Claude (saatlik oyun konuşması) | HUP-262 | Bitti, yayın için GitHub testi bekleniyor | Ritim yağmuru, elden geçirme | PR 218, `claude/ritim-elden-gecir`
+
+- **Düzelen:** kaçan topun sonraki vuruşu alması; kolayda bir vuruşun iki top sayılması; uzun arada bozulan seri; dönen elin vuruş sayılması; düğmelerin arkasından düşen toplar; yarım renkli halkalar.
+- **Yeni:** Sakin zorluk (müzik çocuğu bekler), uzun toplar, elin gecikmesine kendini ayarlama, ×2 seri, başta tıklama, bitişte vuruş sayıları.
+- **Karşılaştırma:** Magic Tiles 3 (justuseapp.com yorum özeti) eğlenceli ve zengin şarkılı bulunuyor; her şarkıdan sonra çıkan reklamlar ve sayılmayan dokunuşlar eleştiriliyor. BEATABLE (roadtovr.com incelemesi) dört yollu, elle takipli; uzun notaları var, el takibinin gecikmesi üst düzeyde zorluyor. Bizde reklam arası yok, gecikme oyuncuya göre ayarlanıyor, küçükler için bekleyen müzik var. Bizde olmayan: güncel şarkılar, başkasıyla yarışma.
+- **Test:** 957 birim testi, derleme, tarayıcı ve video testi geçti. Gerçek telefon, hareketli el ve çocukla denenmedi; sesler dinlenmedi.
+- **Açık kalan (bütün oyunlar):** yan tutulan telefonda bitiş ekranının düğmeleri puanı örtüyor, ayrı PR ister.
+- **Rapor:** Ritim yağmuru'nda artık küçükler için müziğin beklediği sakin sürüm ve tutulan uzun toplar var, vuruşlar doğru topa yazılıyor.
