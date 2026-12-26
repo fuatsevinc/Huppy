@@ -159,6 +159,7 @@ export default {
     rpsCount: ['Pedra', 'Papel', 'Tesoura', 'Já!'], rpsResult: ['Empate', 'Você ganhou!', 'Você perdeu'], rpsHand: 'Mostre a mão', you: 'Você', computer: 'Computador',
     bodyLost: 'Não vejo você, volte para a tela', bodyFront: 'Fique na frente da câmera', bodyFeet: 'Afaste-se para mostrar os pés', bodyHead: 'Afaste-se para mostrar a cabeça', bodyRight: 'Um pouco para a direita', bodyLeft: 'Um pouco para a esquerda', bodyNear: 'Chegue um pouco mais perto', bodyGood: 'Ótimo, fique assim',
     robots: 'Pegue os robôs!', roomsRule: ['Um robô por linha, coluna e cor', 'Os robôs não podem se encostar'],
+    drumsLearnHow: 'Bata no tambor que brilha', drumsBandHow: 'Toque no ritmo da música',
     juggleHow: 'Acerte a bola com a parte que acende à esquerda', juggle: { ayak: 'Pé', diz: 'Joelho', kafa: 'Cabeça' },
     popColor: 'Estoure só a cor mostrada no alto',
     slingTips: { ku: 'Belisque de novo no voo: ele se divide em três', kr: 'Belisque de novo no voo: ele acelera', tu: 'Toque durante o voo: ele se divide em três', tr: 'Toque durante o voo: ele acelera' }, slingAgain: 'Tente de novo!',
@@ -255,7 +256,7 @@ export default {
       guitar: { title: 'Seu instrumento', akustik: 'Violão', elektro: 'Guitarra elétrica', baglama: 'Baglama', ukulele: 'Ukulele', serbest: 'Tocar acordes', tek: 'Corda por corda' },
       violin: { title: 'Seu violino', klasik: 'Clássico', elektro: 'Elétrico', cocuk: 'Rosa, som agudo', neseli: 'Notas alegres', duygulu: 'Notas suaves', dogu: 'Notas orientais' },
       beat: { title: 'Dificuldade', kolay: 'Fácil', orta: 'Média', zor: 'Difícil' },
-      drums: { rock: 'Rock', elektronik: 'Eletrônica', dunya: 'Darbuka e pandeiro' },
+      drums: { rock: 'Rock', elektronik: 'Eletrônica', dunya: 'Darbuka e pandeiro', ogren: 'Aprenda um ritmo', grup: 'Toque com a banda' },
       piano: { piyano: 'Piano', kutu: 'Caixinha de música', org: 'Órgão', marimba: 'Marimba', ogren: 'Aprenda Estrelinha' },
       wave: { sihir: 'Mágico', flut: 'Flauta', uzay: 'Espaço', koro: 'Coral' },
       shapes: { ilk: 'Primeiras formas', karisik: 'Formas misturadas', benzer: 'Formas parecidas', alan: 'Mesmo perímetro, área diferente' },
@@ -379,9 +380,9 @@ export default {
     },
     drums: {
       name: 'Bateria', how: 'Bata nos tambores e pratos com os dedos',
-      about: 'Caixa, tons, bumbo e pratos flutuam na sua frente. Não precisa de baquetas, você toca com os dedos.',
+      about: 'Caixa, tons, bumbo e pratos flutuam na sua frente. Não precisa de baquetas, você toca com os dedos. Em “Aprenda um ritmo” o próximo tambor brilha e você toca seis ritmos passo a passo. Em “Toque com a banda” um baixo e uma marimba acompanham você.',
       steps: ['Afaste-se um pouco da câmera para mexer bem as duas mãos.', 'Desça os dedos sobre um tambor ou prato.', 'Aperte o botão de gravar e filme o que você toca.'],
-      tips: ['Uma batida rápida soa mais forte.', 'Comece fácil: bumbo, prato, caixa, prato.', 'Para bater de novo no mesmo tambor, levante um pouco a mão e desça.'],
+      tips: ['Uma batida rápida soa mais forte.', 'Comece fácil: bumbo, prato, caixa, prato.', 'Para bater de novo no mesmo tambor, levante um pouco a mão e desça.', 'Com a banda, quando você bate na hora certa, aparece um anel verde em volta do tambor.', 'No computador, as teclas de 1 a 8 também tocam os tambores.'],
     },
     piano: {
       name: 'Piano', how: 'Toque nas teclas com a ponta dos dedos',

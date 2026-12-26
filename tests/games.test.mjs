@@ -84,6 +84,7 @@ import { LEVELS, PULL, REST, advance, build, power, shoot as launch } from '../s
 import '../src/engine/balloons.js';
 import { RULES as JUGGLE } from '../src/engine/juggle.js';
 import { PENALTIES, RULES as KEEPER } from '../src/engine/keeper.js';
+import { BEATS, LOOPS, STEP as EIGHTH } from '../src/engine/drums.js';
 import { LOOP, MOST, notesAt, pitchAt, STEP, STEPS } from '../src/engine/sketch.js';
 import { digital, newTime, RULES as HOURS } from '../src/engine/hours.js';
 import { fewest, newOrder } from '../src/engine/pizza.js';
@@ -3175,3 +3176,28 @@ test('kaleci: kamerasız klasik oyun gittikçe hızlanır ve biter, kolay oyunu 
   const tired = mode => { const { g, t, step } = goalie(mode), seen = new Set(); g.next = 0; for (let i = 0; i < 60 * 200 && !g.over; i++) { const s = g.shots.find(s => s.t > .45 && !seen.has(s)); if (s) { seen.add(s); t.press(1, s.x, s.y); } step(); } return g; };
   const a = tired('klasik'); assert.ok(a.over, 'bitmedi'); assert.ok(a.score >= 15, `puan ${a.score}`); const b = tired('kolay'); assert.ok(b.over); assert.ok(b.t < 61); assert.ok(b.score >= 12, `puan ${b.score}`);
 });
+
+// ---- Bateri
+const batterist = (mode, W = 1280, H = 720) => { const g = new Game('drums', W, H, null, { mode, touch: true }), t = new Touch(), log = [], notes = []; g.sound = { drum: (n, v, kit) => log.push([n, kit]), note: (f, v, d, wait) => notes.push([g.drums_.clock + wait, f]), fx() {} }; const step = (n = 1, dt = 1 / 60) => { for (let i = 0; i < n; i++) g.update(dt, t.hands(g, dt)); }; step(2); return { g, t, log, notes, step, hit: n => { const d = g.drumSet().find(d => d.n === n); t.press(1, d.x, d.y); step(); t.release(1); step(8); } }; };
+
+test('bateri: davulun gövdesine dokunmak da çalar, tek dokunuş tek davul çalar ve her sürüm kendi sesini kullanır', () => {
+  for (const [W, H] of [[1280, 720], [1280, 590], [590, 1280], [720, 960]]) { const s = batterist('rock', W, H), { g, t, log, step } = s; for (const d of g.drumSet()) for (const f of CYMBAL.has(d.n) || d.n === 'kick' ? [0] : [0, .7]) { log.length = 0; t.press(1, d.x, d.y + d.rx * f); step(); t.release(1); step(12); assert.deepEqual(log, [[d.n, 'rock']], `${d.n} ${W}x${H} ${f}`); } }
+  for (const [mode, kit] of [['elektronik', 'elektronik'], ['dunya', 'dunya'], ['ogren', 'rock'], ['grup', 'rock']]) { const s = batterist(mode); s.hit('snare'); assert.deepEqual(s.log, [['snare', kit]]); }
+});
+const CYMBAL = new Set(['crash', 'ride', 'hat']);
+test('bateri: ziller sağ üstteki düğmelerin altında kalmaz ve davullar ekrana sığar', () => {
+  for (const [W, H] of [[1280, 720], [1280, 590], [590, 1280], [720, 960]]) { const { g } = batterist('ogren', W, H), U = g.U, P = g.drumsStrip(); for (const d of g.drumSet()) { assert.ok(d.x - d.rx > 0 && d.x + d.rx < W && d.y + d.rx < H, `${d.n} ${W}`); if (CYMBAL.has(d.n)) assert.ok(d.y - d.rx * .55 > (W > H ? U * .165 : P.y + P.h), `${d.n} ${W}x${H}`); } }
+});
+test('bateri: ritim öğrenirken yalnızca doğru davul ilerletir, iki davul her sırayla olur, altı ritim biter', () => {
+  const s = batterist('ogren'), { g } = s, Q = g.drums_; assert.deepEqual(g.drumsWant(), ['kick']); s.hit('floor'); assert.equal(Q.at, 0); s.hit('kick'); assert.equal(Q.at, 2, 'boş vuruş atlanır');
+  for (let guard = 0; guard < 300 && !g.party; guard++) { const w = g.drumsWant(); s.hit(w.at(guard % 2 ? 0 : -1)); } assert.ok(g.party > 0); assert.equal(Q.beat, 0); assert.equal(Q.loop, 0);
+  for (const b of BEATS) { assert.equal(b.length, 8); assert.ok(b[0].length); for (const l of b) for (const n of l) assert.ok(g.drumSet().some(d => d.n === n)); } assert.ok(LOOPS > 0);
+});
+test('bateri: eşlik kare hızı değişse de vuruşu kaçırmaz, duraklamadan sonra yığılmaz', () => {
+  for (const dt of [1 / 60, 1 / 25, 1 / 9]) { const s = batterist('grup'); s.notes.length = 0; s.step(Math.round(8 / dt), dt); const at = [...new Set(s.notes.map(n => Math.round(n[0] / EIGHTH)))]; for (const [t] of s.notes) assert.ok(Math.abs(t / EIGHTH - Math.round(t / EIGHTH)) < .35, `${dt} ${t / EIGHTH}`); assert.ok(at.length > 8 / EIGHTH * .8, `${at.length}`); }
+  const s = batterist('grup'); s.step(60); s.notes.length = 0; s.step(1, 5); assert.ok(s.notes.length <= 8, `${s.notes.length} nota yığıldı`);
+});
+test('bateri: grupla çalarken zamanında vuruş yeşil halka verir, arada kalan vermez', () => {
+  const s = batterist('grup'), { g } = s, Q = g.drums_, d = g.drumSet()[0]; Q.clock = EIGHTH * 10 + .03; g.drumsTime(d, Q); assert.equal(Q.run, 1); Q.clock = EIGHTH * 10.5; g.drumsTime(d, Q); assert.equal(Q.run, 0);
+});
+test('bateri: ekran dönünce öğrenilen ritim yerinde kalır', () => { const s = batterist('ogren'); s.hit('kick'); s.hit('snare'); const g = s.g.turned(720, 1280, {}); assert.equal(g.drums_.at, 4); });
