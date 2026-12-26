@@ -3152,3 +3152,13 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - **Dosyalar:** yeni src/engine/boxing.js (body.js içinden taşınır), touch.js içinde yalnızca bu oyunun satırları, on dilin yazıları, tests/games.test.mjs.
 - **Ne yapılacak:** Oyun bütün boylarda oynanıp hataları listelenecek, benzer oyunlarla karşılaştırılacak, sürümler eklenecek.
+
+### 2026-12-26 | Claude (saatlik oyun konuşması) | HUP-239 | Bitti, yayın için GitHub testi bekleniyor | Yumruk ve tekme, elden geçirme | PR 172
+
+- **Dal ve dosyalar:** `claude/yumruk-elden-gecir`, yeni src/engine/boxing.js; body.js, games.js, catalog.js, player.js içinde bu oyunun satırları; on dilin yazıları; testler.
+- **Karşılaştırma:** Kinect'in Fighters Uncaged (kotaku.com) ve Kinect Sports Boxing (learningworksforkids.com) incelemeleri okundu, oyunlar oynanmadı. En büyük şikâyet, atılan yumruğun ve tekmenin cevapsız kalması. Bizde artık sayılmayan vuruş da cevap alır. Rakip dövülmez, yalnızca yastığa vurulur.
+- **Düzelen:** Cevapsız kalan vuruşlar, kenarda gövdenin üstünde ya da düğmelerin altında çıkan hedefler, sessizce kaçan hedefler.
+- **Yeni:** Kolay ve Kombo sürümleri, altın ve ikili hedefler.
+- **Deneme:** https://claude-yumruk-elden-gecir.huppio.pages.dev/tr/oyun/yumruk-ve-tekme/
+- **Denenmeyen:** Gerçek telefon, canlı kamera, çocuk; sesler dinlenmedi, çeviriler anadili konuşana okutulmadı.
+- **Rapor:** Yumruk ve tekme'ye kolay ve kombo sürümleri, altın ve ikili hedefler geldi; sayılmayan vuruşta artık ne yapılacağı yazıyor.
