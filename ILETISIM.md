@@ -1565,6 +1565,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Canlı dalın ucu 9ade2dc. GitHub'daki kural, tarayıcı ve reklam testleri geçti. Kapağı geçici, gerçek telefonda denenmedi.
 - **Rapor:** Çocukların atıkları doğru kutuya attığı yeni oyun Geri dönüşüm yayında.
 - **26.12.2026 · Sorumlu ChatGPT · Başladı.** Geri Dönüşüm için atığın banttan doğru kutuya gittiğini gösteren 3D yatay ve kare kapak ile yüzü olan saydam kutu simgesi hazırla. `tasarim/hup-150-geri-donusum` dalında test et, taslak PR ve doğrulanan denemeyi bu kayda ekle.
+- **Dosyalar:** `public/kapaklar/geri-donusum.webp`, `public/kapaklar/geri-donusum-kare.webp`, `public/sprites/donusum.webp`.
 
 ### 2026-12-23 | Claude (site konuşması) | HUP-145 | İnceleme | Müzik çiz kapakları | PR 77
 
