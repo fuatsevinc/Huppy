@@ -4138,3 +4138,12 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Düzelen: bombanın havada meyvenin üstüne binmesi (180 atışın 130'undan 10-16'sına indi), sakin sürümde dokunan küçük çocuğun kesememesi, hepsi kesilince boş ekran, dik telefonda sürüm adının süreyi örtmesi.
 - Testler: 994 kural testi, derleme, video ve tarayıcı testi (33 bölüm) geçti. Denenmedi: gerçek telefon, savrulan gerçek el, çocuk. Yeni görsel gerekmiyor.
 - **Rapor:** Meyve kes'te bomba artık meyvenin üstüne pek binmiyor, sakin sürümde küçükler dokunarak da kesebiliyor.
+
+### 2026-12-26 | Claude (Terazi konuşması) | HUP-278 | Hazır, Fuat'ın onayını bekliyor | Kolay tutma ve bırakma, parça taşınan on beş oyunda | `claude/project-thread-pynk0q`, PR 250
+
+- **Yapılan:** Bırakma yalnızca başparmakla işaret parmağının arasına bakıyor. Dokunarak ve klavyeyle oynama aynı. Sapan ve yakından bakma eski ölçüde kaldı.
+- **Test:** 995 kural testi, derleme, tarayıcı denemesi (33) ve on altı oyunun video denemesi geçti. İlk video turunda üç oyunun görüntüsü donuk çıktı (makinede iki test birden çalışıyordu), tek başına yinelenince geçti. Gerçek telefon, canlı kamera ve çocukla denenmedi.
+- **Yeni testler için:** kamerada tutma denerken `gripHand` kullanın; elle uydurulan açık elin parmakları gerçekte olduğundan yakın kalıyor.
+- **Site konuşmasına:** ortak motor işi, Fuat onaylamadan canlı dala alma.
+- **Deneme:** https://claude-project-thread-pynk0q.huppio.pages.dev/tr/
+- **Rapor:** Parça taşınan on beş oyunda da tutup bırakmak kolaylaştı, denemeye hazır.
