@@ -65,6 +65,8 @@ export class Touch {
     const pts = this.active(g, dt), taps = this.taps.map(p => ({ ...p, hit: true })); this.taps = [];
     // Elde tutulan çalgı el değil, basılı noktaları ister. Sayı tuşu basılı kaldıkça ses sürer.
     if (g.def.held) { const s = spots(g); g.pts = [...pts, ...taps, ...[...this.held].flatMap(k => s['1234567890'.indexOf(k)] || [])]; return []; }
+    // Ritim yağmurunda uzun topu sayı tuşunu basılı tutmak da tutar.
+    if (g.id === 'beat') g.keys_ = new Set([...this.held].map(k => '1234567890'.indexOf(k)).filter(i => i >= 0));
     if (g.id === 'aim') { g.pts = pts; return []; }
     // Harf çizerken ok tuşları imleci değil, çizginin üstündeki kalemi yürütür.
     if (g.id === 'trace') { const a = [...this.held].map(k => ARROWS[k]).filter(Boolean), x = a.reduce((s, v) => s + v[0], 0), y = a.reduce((s, v) => s + v[1], 0), l = Math.hypot(x, y); g.arrow = l ? { x: x / l, y: y / l } : null; if (l && this.cur) pts.splice(0, pts.length, ...pts.filter(p => p !== this.cur)); }

@@ -82,6 +82,7 @@ import './depot.js';
 import './brick.js';
 import './sling.js';
 import './balloons.js';
+import './rain.js';
 import './catching.js';
 import './slicing.js';
 import './moles.js';
