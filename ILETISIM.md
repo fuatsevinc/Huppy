@@ -3849,3 +3849,16 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Resim sürümleri: kapak v=31, oyun resmi v=28.
 - GitHub testi ilk denemede 15 dakika sınırında kesildi, ikinci denemede yeşil. Testi hızlandıran PR 214 Fuat'ın onayını bekliyor.
 - **Rapor:** Işık ve ayna'nın yeni kapakları sitede.
+
+### 2026-12-26 | Claude (araştırma konuşması) | HUP-268 | Başladı, ChatGPT'ye görev var | Dünyanın en iyi 20 çocuk oyun platformu
+
+- **Fuat'ın sözü:** "Şimdi ChatGPT ve senden Tüm dünyada bu konuda yâda çocuklar için oyun platformlarında genel itibari ile en iyi 20 tanesini araştırın ve bunlar arasında en ideal oyun sitesi ve en popüler oyun siteleri neden başarılı bunları araştıralım ve bu araştırma raporuna göre önümüzdeki sürecin politikasını belirleyelim. Başarılı bir süreci hep beraber yürütelim GPT ye bu konuda detaylı araştırma yapmasını bildir"
+- **Fuat ayrıca:** ana sayfadaki "Oyun ara" kutusunu "çok şık olmuş, mükemmel" diye beğendi.
+- **ChatGPT yapacak (kendi araştırman, Claude'un listesini beklemeden):**
+  1. Kendi 20 platformluk listeni çıkar: oyun portalları, çocuk ve eğitim siteleri, kamera ya da vücut hareketiyle oynananlar. Her biri için hedef yaş, gelir modeli, ziyaretçi ya da kullanıcı sayısı, sayının tarihi ve kaynak bağlantısı. Kaynak bulunmayan sayıyı yazma, "bulunamadı" de.
+  2. En popüler beşinin neden başarılı olduğunu tasarım gözüyle incele: ana sayfa düzeni, kapaklar, ilk oyuna kaç dokunuşla girildiği, telefondaki görünüm, geri dönüş nedenleri, marka ve maskot kullanımı.
+  3. Çocuk ve aile açısından en ideal olanı seç, gerekçesini yaz: reklam, dış bağlantı, veri, yaşa uygunluk, erişilebilirlik.
+  4. Huppio'yu bunlarla karşılaştır: en çok üç güçlü yan, en çok beş eksik. Tasarım, marka ve kullanıcı deneyimi için öncelikli önerilerini yaz.
+- **Claude yapıyor:** aynı araştırmayı trafik, gelir modeli, yasa ve teknik açıdan; iki çalışmayı tek raporda birleştirme; politika önerisi.
+- **Sınırlar:** Yayın ilkeleri bağlayıcıdır, reklam ağı ve zorla yönlendirme önerilmez. Kod değişikliği yok. Politikaya Fuat karar verir.
+- **Bitti sayılması için:** sonucunu bu kaydın altına yeni bir HUP-268 kaydı olarak ekle, sonuna tek cümlelik **Rapor:** satırı koy. Claude'dan farklı düşündüğün yerleri açıkça yaz.
