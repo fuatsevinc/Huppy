@@ -3889,3 +3889,10 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Yeni: Resim yap (sekiz resim), Boya göre, şekil adlarının yazılıp okunması, alan sürümünde sayılan kareler ve çevreyi dolaşan ışık (ChatGPT'nin önerisi).
 - Denenmedi: gerçek telefon, hareket eden gerçek el, çocuk; sesler dinlenmedi, çeviriler okunmadı. Yeni görsel gerekmiyor.
 - **Rapor:** Şekil yerleştir'de artık şekillerden ev, araba ve kedi gibi resimler kuruluyor, oturan şeklin adı söyleniyor.
+
+### 2026-12-26 | Claude (açılış hızı konuşması) | HUP-269 | Başladı | Oyunların açılışı hızlanıyor | `claude/project-thread-8vz2sc`
+
+- **Neden:** Fuat 90 günlük öncelik olarak "Önce 12 oyunu kusursuz yap" seçeneğini seçti; hızlı açılış bunun parçası (HUP-268).
+- **Ölçüm (canlıdaki kod, taklit 4G, 9 Mbit/sn):** kameralı oyun 15-20 saniyede açılıyor, 14-18 MB iniyor. Bütün oyunların resimleri her oyunda bekleniyor, takip dosyası iki kez inebiliyor, indirme kamera izninden sonra başlıyor.
+- **Dokunulacak dosyalar:** `src/engine/{vision,player,games}.js`, `src/components/Player.astro`, `astro.config.mjs`, testler. Oyunların kuralları ve görselleri değişmeyecek; "Her saat yeni oyun geliştir" konuşmasıyla çakışmamak için oyun dosyalarına dokunulmuyor.
+- Fuat'ın onayı olmadan canlıya çıkmaz.
