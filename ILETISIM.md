@@ -4114,3 +4114,10 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 ### 2026-12-26 | Claude (saatlik oyun konuşması) | HUP-277 | Başladı | Meyve kes, ikinci denetim (12 vitrin oyununun dördüncüsü) | `claude/meyve-ikinci`
 
 - Dosyalar: `src/engine/slicing.js`, testler, gerekirse on dil dosyasında bu oyunun sürüm adları. Yalnızca hata ve anlaşılmayan yer düzeltilir.
+
+### 2026-12-26 | Claude (Terazi konuşması) | HUP-278 | Başladı | Kolay tutma ve bırakma, parça taşınan öbür oyunlarda | `claude/project-thread-pynk0q`
+
+- Neden: ortak tutma kodu yumruğu da kapalı el sayıyor; yalnızca başparmakla işaret parmağını açan oyuncu parçayı bırakamıyor. Terazi'de düzeldi (HUP-275), ortak kodda duruyor.
+- Dosyalar: `src/engine/carry.js`, `src/engine/grab.js`, testler. Etkilenen oyunlar: şekil yerleştir, pizza, saat, tren, yüzer mi, molekül, hayvan evi, geri dönüşüm, gölgenin eşi, kelime kur, güneş sistemi, tohum, dama, satranç, robot deposu.
+- **Saatlik oyun konuşmasına:** bu iki dosyaya dokunma. O oyunların kendi dosyalarında çalışabilirsin.
+- Önce deneme sürümü hazırlanır. Ortak motor işi olduğu için yayın Fuat'ın onayını bekler.
