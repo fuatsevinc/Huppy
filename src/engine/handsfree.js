@@ -1,7 +1,8 @@
 // Elde tutulan çalgıların kamerasız hali: çalgı ortada durur, kenardaki büyük tuşlar notayı ya da akoru seçer.
 // this.pts: bu karede basılı noktalar (touch.js doldurur). Notaların kuralı music.js ile ortaktır.
 import { Game } from './games.js';
-import { COLORS, FREE, SHIFT, SCALES, GUITAR, STRINGS, CHORDS, chordName, fingering, noteName } from './music.js';
+import { COLORS, SHIFT, SCALES, GUITAR, STRINGS, CHORDS, chordName, noteName } from './music.js';
+import './saxo.js';
 const TAU = Math.PI * 2, clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 // Serbest trompetin sekiz notası ve her birinde basılan pistonlar (1, 2 ve 4'ün toplamı).
 const HORN = [60, 62, 64, 65, 67, 69, 71, 72], VALVES = [1, 2, 4, 3, 6, 5, 7, 0], VALVE_DROP = [0, 2, 1, 3, 3, 5, 4, 6];
@@ -13,11 +14,12 @@ Object.assign(Game.prototype, {
   // Ekrandaki tuşlar. Yatayda üflemelilerin tuşları iki yanda, ötekilerinki altta durur.
   touchKeys() {
     const { W, H, U, id } = this, song = !!this.mode.song, real = this.mode.id === 'gercek', wide = W > H;
-    const names = id === 'sax' ? (real ? [71, 69, 67, 65, 64, 62] : FREE).map(m => noteName(m + SHIFT[this.kind.id])) : id === 'trumpet' ? real ? ['1', '2', '3', noteName(67), noteName(72)] : HORN.map(noteName) : id === 'guitar' ? song ? [] : CHORDS.map(chordName) : SCALES[this.mode.id]?.map(noteName) || Array(5).fill('');
+    const names = id === 'sax' ? this.saxNotes().map(m => noteName(m + SHIFT[this.kind.id])) : id === 'trumpet' ? real ? ['1', '2', '3', noteName(67), noteName(72)] : HORN.map(noteName) : id === 'guitar' ? song ? [] : CHORDS.map(chordName) : SCALES[this.mode.id]?.map(noteName) || Array(5).fill('');
     const n = names.length, sides = wide && (id === 'sax' || id === 'trumpet'), half = Math.ceil(n / 2), rows = !wide && n > 5 ? 2 : 1, per = Math.ceil(n / rows);
     return names.map((t, i) => {
       const key = { t: song ? '' : t, c: COLORS[i % 6] };
-      if (sides) { const left = i < half, k = left ? i : i - half, m = left ? half : n - half, gap = Math.min(H * .25, H * .74 / m); return { ...key, r: gap * .43, x: left ? U * .19 : W - U * .3, y: H * .57 + (k - (m - 1) / 2) * gap }; }
+      if (sides) { const left = i < half, k = left ? i : i - half, m = left ? half : n - half, sax = id === 'sax', gap = Math.min(H * .25, H * (sax ? .68 : .74) / m);   // saksafonda en üstteki tuş sürüm düğmesinin altına girmesin
+        return { ...key, r: gap * .43, x: left ? U * .19 : W - U * .3, y: H * (sax ? .64 : .57) + (k - (m - 1) / 2) * gap }; }
       const gap = Math.min(U * .25, W * .96 / per); return { ...key, r: gap * .43, x: W / 2 + (i % per - (per - 1) / 2) * gap, y: H - (wide ? U * .15 : U * .31) - (rows - 1 - (i / per | 0)) * gap };
     });
   },
@@ -51,7 +53,7 @@ Object.assign(Game.prototype, {
     const { W, H, U } = this, wide = W > H, k = Math.min(H * (wide ? .76 : .42) / 47, (wide ? W - U * .8 : W * .9) / 30), y = H * (wide ? .56 : .45), x = W / 2 - k * 3; this.still(k * 9, { x, y: y - k * 7.4 }, { x, y: y + k * 6.2 });
     const on = this.pressed(this.touchKeys(), p => Math.round((p.y - y + k * 10.6) / (k * 4))), low = on.lastIndexOf(true);
     // Gerçek düzende tek parmak yeter: basılan tuşun üstündekiler de kapanır.
-    this.blow(this.mode.id === 'gercek' ? on.map((_, i) => i <= low) : on, dt, SHIFT[this.kind.id], fingering, FREE);
+    this.saxPlay(this.mode.id === 'gercek' ? on.map((_, i) => i <= low) : on, dt);
   },
   trumpetTouch(dt) {
     const { W, H, U } = this, wide = W > H, k = Math.min((wide ? W - U * .84 : W * .94) / 50, H * .5 / 14), real = this.mode.id === 'gercek', keys = this.touchKeys(), x0 = W / 2 - k * 4, y = H * (wide ? .55 : .47); this.still(k * 9.5, { x: x0 - k, y: y - k * 4.6 }, { x: x0 + k * 9, y: y + k * 1.5 }); this.held.angle = Math.atan2(k * 6.1, k * 10);

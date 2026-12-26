@@ -31,9 +31,9 @@ const songs = (...ids) => ids.map(id => ({ id, song: id }));
 
 // ---- oyunlar. kinds: üst sıradaki seçim (çalgı ya da zorluk), modes: sürüm.
 GAMES.splice(GAMES.findIndex(g => g.id === 'drums'), 0,
-  { id: 'sax', icon: 'saksafon', free: true, fingers: true, held: true, music: true,
+  { id: 'sax', icon: 'saksafon', free: true, fingers: true, held: true, music: true, art: ['robot-merhaba', 'robot-sevinc', 'robot-uzgun'],   // kuralları saxo.js içinde
     kinds: [{ id: 'alto' }, { id: 'soprano' }, { id: 'bariton' }],
-    modes: [{ id: 'serbest' }, { id: 'gercek' }, ...songs('jingle', 'nese', 'saints', 'yildiz', 'elise')] },
+    modes: [{ id: 'serbest' }, { id: 'ogren', how: 'saxLearn', row: true }, { id: 'yanki', how: 'saxEcho', row: true }, { id: 'grup', how: 'saxBand', row: true }, { id: 'gercek' }, ...songs('jingle', 'nese', 'saints', 'yildiz', 'elise')] },
   { id: 'trumpet', icon: 'trompet', free: true, fingers: true, held: true, music: true,
     kinds: [{ id: 'altin' }, { id: 'gumus' }, { id: 'kirmizi' }],
     modes: [{ id: 'serbest' }, { id: 'gercek' }, ...songs('saints', 'jingle', 'nese', 'cancan')] },
@@ -147,18 +147,13 @@ Object.assign(Game.prototype, {
   // Ezgi sürümü: her basışta sıradaki nota gelir. Yapılan ve kalan notalar üstte bir çizgide görünür.
   songNext() { const S = this.tune ||= { s: SONGS[this.mode.song], i: 0, list: SONGS[this.mode.song].notes.filter(n => n.m != null) }; if (S.i >= S.list.length) S.i = 0; const n = S.list[S.i++]; S.at = this.clock; if (S.i === S.list.length) { S.won = this.clock; this.party = 6; this.endAt = this.clock; this.say('cheer'); } return n.m; },
   drawTune(x) {
-    if (!this.mode?.song) return; const { U, W, H } = this, S = this.tune || { s: SONGS[this.mode.song], i: 0, list: SONGS[this.mode.song].notes.filter(n => n.m != null) }, y0 = H > W ? H * .2 : H * .135, w = Math.min(W * .62, U * .95), x0 = W / 2 - w / 2, h = U * .1, gap = w / 8; S.sc = (S.sc ?? S.i) + (S.i - (S.sc ?? S.i)) * .2;
+    if (!this.mode?.song) return; const { U, W, H } = this, S = this.tune || { s: SONGS[this.mode.song], i: 0, list: SONGS[this.mode.song].notes.filter(n => n.m != null) }, y0 = H > W ? H * .2 : H * .135, w = Math.min(W * .62, U * .95), mid = this.id === 'sax' ? this.saxMid(w) : W / 2, x0 = mid - w / 2, h = U * .1, gap = w / 8; S.sc = (S.sc ?? S.i) + (S.i - (S.sc ?? S.i)) * .2;
     x.fillStyle = '#0d0a16a8'; x.beginPath(); x.roundRect(x0 - U * .02, y0 - h * .75, w + U * .04, h * 1.5, U * .03); x.fill(); x.save(); x.beginPath(); x.rect(x0, y0 - h, w, h * 2); x.clip(); x.fillStyle = '#ffffff30'; x.fillRect(x0 + gap * 1.5 - U * .034, y0 - h * .7, U * .068, h * 1.4);
     const lo = Math.min(...S.list.map(n => n.m)), hi = Math.max(...S.list.map(n => n.m)); S.list.forEach((n, i) => { const X = x0 + gap * (1.5 + i - S.sc); if (X < x0 - gap || X > x0 + w + gap) return; const Y = y0 + h * .5 - (n.m - lo) / (hi - lo || 1) * h, r = U * (i === S.i ? .02 : .014); x.globalAlpha = i < S.i ? .35 : 1; x.fillStyle = i === S.i ? '#ffcb2e' : '#fff'; x.beginPath(); x.ellipse(X, Y, r * 1.2, r, -.3, 0, TAU); x.fill(); }); x.restore(); x.globalAlpha = 1;
-    if (S.won && this.clock - S.won < 3) this.label(x, T.tuneDone, W / 2, y0 + h * 1.35, U * .05, '#7dff9b');
+    if (S.won && this.clock - S.won < 3) this.label(x, T.tuneDone, mid, y0 + h * 1.35, U * .05, '#7dff9b');
   },
   askHands(x, need = 2) { if (this.touch) { this.padsDraw(x); return; } const n = this.held?.hands?.length || 0, { U, W, H } = this; if (n >= need) { this.lonely = 0; return; } this.lonely = (this.lonely || 0) + 1; if (this.lonely < 12) return; const t = n ? T.otherHand : T.bothHands; this.label(x, t, W / 2, H * (H > W ? .74 : .72), Math.min(U * .06, W / t.length * 1.6), '#ffcb2e'); },
 
-  // ---- saksafon
-  sax(dt, hands) {
-    if (this.touch) return this.saxTouch(dt);
-    const g = this.grip(hands, dt, 'y'), p = [...g.press.slice(0, 3), ...g.press.slice(4, 7)]; this.blow(p, dt, SHIFT[this.kind.id], p => fingering(p), FREE);
-  },
   // Üflemeli çalgıların ortak kuralı. p: basılı tuşlar, real: gerçek düzende tuşlardan nota, free: her tuşun serbest notası.
   blow(p, dt, shift, real, free) {
     const was = this.keysOn || p.map(() => false), hit = p.findIndex((v, i) => v && !was[i]), any = p.some(Boolean); this.keysOn = p; let m = null, fresh = hit >= 0; p.forEach((v, i) => { if (v && !was[i]) this.tap = { i, at: this.clock }; });
@@ -167,9 +162,6 @@ Object.assign(Game.prototype, {
     else { if (fresh) this.last = hit; if (any && !p[this.last]) this.last = p.findLastIndex(Boolean); m = any ? (typeof free === 'function' ? free(p) : free[this.last]) : null; fresh ||= m !== this.now && m != null; this.now = m; }
     this.playing = m; try { (this.voices ||= {}).wind ||= this.sound?.breath(this.kind.id); this.voices.wind?.set(m == null ? null : m + shift, .3); } catch (e) { console.warn(e); }
     if (fresh && m != null) this.puff = { m, c: COLORS[Math.max(0, hit >= 0 ? hit : p.findLastIndex(Boolean)) % 6] };
-  },
-  saxDraw(x, dt) {
-    const s = this.drawHeld(x, 'sax', this.kind.id, this.keysOn || [], 9); this.windDraw(x, dt, s);
   },
   windDraw(x, dt, s) {
     this.tapsDraw(x); if (s) { const p = s.spot(s.rig.bell); if (this.puff) { this.fly(p, this.puff.m, this.puff.c); this.puff = null; } if (this.playing != null) { const { U } = this, r = U * (.1 + .02 * Math.sin(this.clock * 30)), g = x.createRadialGradient(p.x, p.y, 0, p.x, p.y, r); g.addColorStop(0, '#fff3b0a0'); g.addColorStop(1, '#fff3b000'); x.save(); x.globalCompositeOperation = 'lighter'; x.fillStyle = g; x.fillRect(p.x - r, p.y - r, r * 2, r * 2); x.restore(); } }
