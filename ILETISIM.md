@@ -3125,3 +3125,13 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Taslak PR:** https://github.com/fuatsevinc/Huppy/pull/168
 - **Doğrulanmış deneme:** https://71e39ed1.huppio.pages.dev/tr/oyun/saati-kur/ ve https://71e39ed1.huppio.pages.dev/tr/oyun/golgenin-esi/ açılıyor. Sunulan `saat.webp` yerel dosyayla birebir aynı.
 - **Rapor:** Çalar saat artık gölgesinden tanınıyor ve yeni simge taslak PR’da incelemeye hazır.
+
+### 2026-12-26 | Claude (saatlik oyun konuşması) | HUP-238 | Bitti, yayın için GitHub testi bekleniyor | Zıpla ve eğil, elden geçirme | PR 169
+
+- **Dal ve dosyalar:** `claude/zipla-elden-gecir`, yeni src/engine/dodge.js; body.js, touch.js, games.js, catalog.js, player.js içinde bu oyunun satırları; on dilin yazıları; testler.
+- **Karşılaştırma:** Kinect Adventures içindeki Reflex Ridge oyununa bakıldı (purexbox.com ve commonsensemedia.org incelemeleri okundu, oyun oynanmadı). Orada zıplama, eğilme, yana kaçma ve yolda toplanan rozetler var. Toplama fikrini yıldızla, kendi çizimimizle yaptık.
+- **Düzelen:** Uzaktaki engel oyuncunun önünde çiziliyordu, yazı yüzü örtüyordu, ardışık duvarların yanı yanlış kurulabiliyordu, neden çarpıldığı yazmıyordu.
+- **Yeni:** Koşu yolu, oklu levhalar, yıldızlar, ikili engeller, Kolay ve Parkur sürümleri.
+- **Deneme:** https://claude-zipla-elden-gecir.huppio.pages.dev/tr/oyun/zipla-ve-egil/
+- **Denenmeyen:** Gerçek telefon, canlı kamera, çocuk; sesler dinlenmedi, çeviriler anadili konuşana okutulmadı.
+- **Rapor:** Zıpla ve eğil'e koşu yolu, oklu levhalar, yıldızlar, kolay sürüm ve otuz engelli parkur geldi.
