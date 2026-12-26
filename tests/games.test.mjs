@@ -69,6 +69,7 @@ import { RULES as SANDS, newClues, points, steps } from '../src/engine/treasure.
 import { RULES as TILLS, fewest as fewCoins } from '../src/engine/cashier.js';
 import { RULES as ROUTES, moves as routeMoves, newLevel, run as routeRun, solve as routeSolve } from '../src/engine/route.js';
 import { RULES as PUPPETS, poseOf, shapeOf } from '../src/engine/puppet.js';
+import { POSES, RULES as POSING, flip as flipPose } from '../src/engine/posing.js';
 import { COLS as MAPW, ROWS as MAPH, bearing, newChart, off, robotSlip, starsFor } from '../src/engine/compass.js';
 import { LIMIT, SIZES, away, free, gates, newMaze, reach, robotTurn } from '../src/engine/maze.js';
 import { KIN, PLAIN, SHADES, newShades } from '../src/engine/shade.js';
@@ -3253,6 +3254,53 @@ test('yumruk ve tekme: ekran dönünce ilerleme sürer, eski rekor klasikte kal�
   const s = boxer('kombo'); s.g.fight_.clean = 5; const r = s.g.turned(720, 1280); assert.equal(r.fight_.clean, 5); assert.equal(r.mode.id, 'kombo');
   const old = globalThis.localStorage; globalThis.localStorage = { getItem: k => k === 'rekor-fight-dokun' ? '37' : null, setItem() {} }; try { assert.equal(boxer('klasik').g.best, 37); assert.equal(boxer('kolay').g.best, 0); } finally { if (old === undefined) delete globalThis.localStorage; else globalThis.localStorage = old; }
   for (const l of ['tr', 'de', 'en', 'fr', 'es', 'it', 'nl', 'pt', 'vi', 'ja']) { const t = (await import(`../src/i18n/diller/${l}.js`)).default; assert.match(t.play.hitFast + t.play.fightComboHow, /\S/); assert.equal(t.play.comboDone.split('{n}').length, 3, l); assert.deepEqual(Object.keys(t.play.versions.fight), ['klasik', 'kolay', 'kombo']); assert.equal(t.games.fight.tips.length, 7); }
+});
+// ---- Poz ver
+const poser = (mode, W = 1280, H = 720) => {
+  const g = new Game('pose', W, H, null, { touch: true, mode }), t = new Touch(), step = (n = 1) => { for (let i = 0; i < n && !g.over; i++) { g.body = t.body(g, 1 / 60); g.update(1 / 60, []); said(g); } }; g.wait = 0; step(2);
+  const strike = q => { const goal = bodyAt(q, W / 2, H * .9 - t.S * .585, t.S); for (const j of [19, 20, 27, 28]) { const from = g.body.p[j], to = goal[j]; t.press(1, from.x, from.y); step(1); for (let i = 1; i <= 5; i++) { t.move(1, from.x + (to.x - from.x) * i / 5, from.y + (to.y - from.y) * i / 5); step(1); } t.release(1); step(1); } }; return { g, t, step, strike };
+};
+// Kameradaki oyuncu: q(g, i) her karede duruşu verir.
+const poseCam = (mode, q, n, { x = 640, W = 1280, H = 720, S = 430, y = 330 } = {}) => { const g = new Game('pose', W, H, null, { mode }), words = new Set(); let prev = null; for (let i = 0; i < n && !g.over; i++) { const p = bodyAt(q(g, i), x, y, S); g.body = { p, prev }; prev = p; g.update(.04, []); said(g); for (const o of g.pops) words.add(o.t); } return { g, words }; };
+const REST_POSE = { ar: 12, fr: 8, al: 12, fl: 8, tr: 4, sr: 2, tl: 4, sl: 2 }, poseGap = (a, b) => Math.abs((a - b + 540) % 360 - 180);
+test('poz ver: hiçbir poz başka bir pozun ya da düz durmanın yerine sayılmaz', () => {
+  const all = [REST_POSE, { ...REST_POSE, ar: 28, fr: 40, al: 28, fl: 40 }, ...POSES.map(q => ({ ...REST_POSE, ...q }))];
+  for (const R of Object.values(POSING)) for (const [i, a] of all.entries()) for (const [j, b] of all.entries()) { if (i >= j || j < 2 || (R.leg === Infinity && (a.level || b.level))) continue; for (const c of [b, flipPose(b)]) assert.ok(['ar', 'fr', 'al', 'fl', 'tr', 'sr', 'tl', 'sl'].some(k => poseGap(a[k], c[k]) > (k[0] === 't' || k[0] === 's' ? R.leg : R.arm) + 5), `${i - 2} ile ${j - 2} aynı sayılır`); }
+});
+test('poz ver: kart her ekranda sığar, düğmelerin altına girmez, içindeki figür taşmaz ve oyuncunun kolları karta değmez', () => {
+  for (const [W, H] of [...RUN_SIZES, [1280, 590], [590, 1280], [720, 960], [1024, 768]]) { const { g, t } = poser('klasik', W, H);
+    for (const left of [false, true]) { const B = g.poseBox(left); assert.ok(B.x >= 0 && B.y >= 0 && B.x + B.w <= W && B.y + B.h <= H, `${W}x${H} taşıyor`); for (const x of [B.x, B.x + B.w]) assert.ok(B.y >= g.keeperClear(x), `${W}x${H} düğme altında`);
+      for (const q of POSES) for (const z of [q, flipPose({ ...REST_POSE, ...q })]) { const p = bodyAt({ ...REST_POSE, ...z }, B.x + B.w / 2, B.y + B.f * .76, B.f); for (const o of p) assert.ok(o.x > B.x && o.x < B.x + B.w && o.y > B.y && o.y < B.y + B.f * 1.42, `figür karttan taşıyor ${JSON.stringify(q)}`); } }
+    const B = g.poseBox(); for (const q of POSES) for (const z of [q, flipPose({ ...REST_POSE, ...q })]) for (const o of bodyAt({ ...REST_POSE, ...z }, W / 2, H * .9 - t.S * .585, t.S)) { assert.ok(o.x > 0 && o.x < W && o.y > 0 && o.y < H, `${W}x${H} oyuncu taşıyor`); assert.ok(o.x < B.x || o.y > B.y + B.h, `${W}x${H} oyuncu karta değiyor`); } }
+});
+test('poz ver: kenarda ya da dar görüntüde duran oyuncudan görüntünün dışına uzanması istenmez, kart öbür yana geçer', () => {
+  for (const [o, side] of [[{ x: 940 }, true], [{ x: 330 }, false], [{ x: 640 }, false], [{ x: 320, W: 640, H: 1280, S: 900, y: 640 }, false]]) { const s = poseCam('klasik', () => ({}), 125, o), { g } = s; assert.ok(g.pose_); const hip = { x: o.x, y: g.base.hip }; for (let i = 0; i < 200; i++) { const q = g.posePick(i % 3, hip); assert.ok(bodyAt(q, hip.x, hip.y, g.S).every(p => p.x > -g.S * .02 && p.x < g.W + g.S * .02), `poz ${q.n}`); } assert.equal(g.pose_.left, side); }
+});
+test('poz ver: pozlar kolaydan zora gider, aynı poz hemen geri gelmez, kolayda yalnızca kollar istenir', () => {
+  for (let k = 0; k < 10; k++) { const seen = []; poseCam('klasik', g => { if (g.want && seen.at(-1) !== g.want) seen.push(g.want); return g.want || {}; }, 1500); assert.ok(seen.slice(0, 3).every(q => q.level === 0)); assert.ok(seen.length > 14, 'poz ' + seen.length); assert.ok(seen.some(q => q.level === 1) && seen.some(q => q.level === 2)); for (let i = 1; i < seen.length; i++) assert.notEqual(seen[i].n, seen[i - 1].n); }
+  const s = poseCam('kolay', g => { if (g.want) assert.equal(g.want.level, 0); return { ...g.want, tr: 25, sr: 25, tl: 25, sl: 25 }; }, 2000); assert.ok(s.g.over); assert.ok(s.g.score > 30, 'bacak duruşu kolayda sayılmamalı ' + s.g.score);
+});
+test('poz ver: süre bitince neyin eksik olduğu yazar, kolayda can gitmez', () => {
+  assert.ok(poseCam('klasik', () => ({}), 400).words.has('Kollarına bak!'));
+  const leg = poseCam('klasik', (g, i) => { if (g.pose_) g.pose_.made = 5; return g.want && g.want.level ? { ...g.want, ...{ tr: 4, sr: 2, tl: 4, sl: 2 } } : g.want || {}; }, 900); assert.ok(leg.words.has('Bacaklarına bak!'));
+  const easy = poseCam('kolay', () => ({}), 1000); assert.equal(easy.g.lives, 0); assert.ok(easy.g.t > 30 && easy.words.has('Kollarına bak!'));
+});
+test('poz ver: sınırda titreyen kol yeşili söndürmez, peş peşe beş poz fazladan puan verir', () => {
+  const g = poseCam('klasik', g => g.want ? { ...g.want, ar: g.want.ar + ((g.shiver = !g.shiver) ? 28 : 33) } : {}, 260).g; assert.ok(g.score >= 2, 'titreyen kol sayılmadı');
+  const s = poseCam('klasik', g => g.want || {}, 420).g; assert.ok(s.pose_.run >= 5 && s.score >= s.pose_.made * 2 + 3); assert.equal(s.bestSeries, s.pose_.run);
+});
+test('poz ver: dansta pozlar gösterilir, akıldan yapılan dans fazladan puan verir, altı dans biter', () => {
+  const s = poseCam('dans', g => g.pose_?.phase === 'do' && g.want || {}, 6000), { g } = s; assert.ok(g.over); assert.equal(g.pose_.dance, 6); assert.equal(g.pose_.clean, 6); assert.equal(g.score, 18 * 3 + 18);
+  const lazy = poseCam('dans', () => ({}), 9000).g; assert.ok(lazy.over && lazy.score === 0 && lazy.pose_.clean === 0);
+  const slow = poseCam('dans', g => g.pose_?.phase === 'do' && g.pose_.hinted && g.want || {}, 9000).g; assert.ok(slow.over); assert.equal(slow.score, 18, 'ipucuyla yapılan poz 1 puan'); assert.equal(slow.pose_.clean, 0);
+});
+test('poz ver: kamerasız her sürüm sürükleyerek oynanır', () => {
+  for (const mode of ['klasik', 'kolay', 'dans']) for (const [W, H] of [[1280, 720], [1280, 590], [590, 1280], [960, 720]]) { const s = poser(mode, W, H), { g } = s; let done = 0; for (let n = 0; n < 60 && done < 8 && !g.over; n++) { for (let i = 0; i < 700 && !(g.want && g.pose_.phase === 'do') && !g.over; i++) s.step(1); if (!g.want) break; const was = g.score; s.strike(g.want); s.step(50); if (g.score > was) done++; } assert.ok(done >= 8, `${mode} ${W}x${H} ${done} poz, puan ${g.score}`); }
+});
+test('poz ver: ekran dönünce ilerleme sürer, eski rekor klasikte kalır, on dilde yazısı var', async () => {
+  const s = poser('dans'); s.step(600); s.g.pose_.dance = 3; const r = s.g.turned(720, 1280); assert.equal(r.pose_.dance, 3); assert.equal(r.mode.id, 'dans');
+  const old = globalThis.localStorage; globalThis.localStorage = { getItem: k => k === 'rekor-pose-dokun' ? '37' : null, setItem() {} }; try { assert.equal(poser('klasik').g.best, 37); assert.equal(poser('kolay').g.best, 0); } finally { if (old === undefined) delete globalThis.localStorage; else globalThis.localStorage = old; }
+  for (const l of ['tr', 'de', 'en', 'fr', 'es', 'it', 'nl', 'pt', 'vi', 'ja']) { const t = (await import(`../src/i18n/diller/${l}.js`)).default; assert.equal(new Set(t.play.poseNames).size, POSES.length, l); assert.equal(t.play.poseWords.length, 5); assert.match(t.play.poseWords[4], /\{n\}/); assert.match(t.play.poseDanceHow, /\S/); assert.deepEqual(Object.keys(t.play.versions.pose), ['klasik', 'kolay', 'dans']); assert.equal(t.games.pose.tips.length, 7); }
 });
 // ---- Bateri
 const batterist = (mode, W = 1280, H = 720) => { const g = new Game('drums', W, H, null, { mode, touch: true }), t = new Touch(), log = [], notes = []; g.sound = { drum: (n, v, kit) => log.push([n, kit]), note: (f, v, d, wait) => notes.push([g.drums_.clock + wait, f]), fx() {} }; const step = (n = 1, dt = 1 / 60) => { for (let i = 0; i < n; i++) g.update(dt, t.hands(g, dt)); }; step(2); return { g, t, log, notes, step, hit: n => { const d = g.drumSet().find(d => d.n === n); t.press(1, d.x, d.y); step(); t.release(1); step(8); } }; };

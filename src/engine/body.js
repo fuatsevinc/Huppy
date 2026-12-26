@@ -12,7 +12,7 @@ GAMES.unshift(
   { id: 'keeper', icon: 'eldiven', art: ['robot-merhaba', 'robot-tamam', 'robot-sevinc'], lives: 3, body: true, start: 'whistle', modes: [{ id: 'klasik', stars: [8, 20, 40] }, { id: 'kolay', def: { lives: 0, time: 60, calm: true }, stars: [4, 8, 12] }, { id: 'penalti', def: { lives: 0, calm: true }, stars: [4, 7, 10] }] },   // kuralları keeper.js içinde
   { id: 'dodge', icon: 'engel', art: ['robot-sevinc'], lives: 3, body: true, modes: [{ id: 'klasik', stars: [10, 30, 60] }, { id: 'kolay', def: { lives: 0, time: 60, calm: true }, stars: [8, 18, 28] }, { id: 'parkur', def: { lives: 0, calm: true }, stars: [20, 40, 55] }] },   // kuralları dodge.js içinde
   { id: 'fight', icon: 'boks', time: 60, body: true, modes: [{ id: 'klasik', stars: [15, 40, 70] }, { id: 'kolay', def: { calm: true }, stars: [20, 50, 90] }, { id: 'kombo', how: 'fightComboHow', def: { calm: true }, stars: [15, 40, 75] }] },   // kuralları boxing.js içinde
-  { id: 'pose', icon: 'poz', art: [KUKLA.buyuk], lives: 3, body: true });
+  { id: 'pose', icon: 'poz', art: [KUKLA.buyuk], lives: 3, body: true, modes: [{ id: 'klasik', stars: [12, 30, 60] }, { id: 'kolay', def: { lives: 0, time: 60, calm: true }, stars: [8, 20, 35] }, { id: 'dans', how: 'poseDanceHow', def: { lives: 0, calm: true }, stars: [20, 40, 60] }] });   // kuralları posing.js içinde
 
 // ---- duruştan nokta üretme: hedef figür, kapak resimleri ve testler. Açılar derece: 0 aşağı, 90 yana, 180 yukarı.
 export function bodyAt({ ar = 12, fr = 8, al = 12, fl = 8, tr = 4, sr = 2, tl = 4, sl = 2 } = {}, x, hipY, S) {
@@ -39,13 +39,8 @@ export function skeleton(x, p, w) {
   x.fillStyle = '#ff3d5a'; for (const i of [0, ...new Set(BODY_BONES.flat())]) { x.beginPath(); x.arc(p[i].x, p[i].y, w * 1.3, 0, TAU); x.fill(); }
 }
 
-const POSES = [
-  { ar: 90, fr: 90, al: 90, fl: 90 }, { ar: 145, fr: 145, al: 145, fl: 145 }, { ar: 90, fr: 180, al: 90, fl: 180 }, { ar: 170, fr: 175, al: 12, fl: 8 }, { ar: 120, fr: 120, al: 120, fl: 120, tr: 24, sr: 24, tl: 24, sl: 24 },
-  { ar: 90, fr: 180, al: 90, fl: 0 }, { ar: 90, fr: 90, al: 90, fl: 90, tr: 42, sr: 42 }, { ar: 55, fr: -60, al: 55, fl: -60, tr: 18, sr: 18, tl: 18, sl: 18 }, { ar: 145, fr: 145, al: 45, fl: 45, tr: 20, sr: 20, tl: 20, sl: 20 }, { ar: 175, fr: 175, al: 175, fl: 175 },
-];
-const flip = q => ({ ar: q.al, fr: q.fl, al: q.ar, fl: q.fr, tr: q.tl, sr: q.sl, tl: q.tr, sl: q.sr });
 // [açı adı, bacak mı, başlangıç, bitiş, taraf]
-const LIMBS = [['ar', 0, 11, 13, 1], ['fr', 0, 13, 15, 1], ['al', 0, 12, 14, -1], ['fl', 0, 14, 16, -1], ['tr', 1, 23, 25, 1], ['sr', 1, 25, 27, 1], ['tl', 1, 24, 26, -1], ['sl', 1, 26, 28, -1]];
+export const LIMBS = [['ar', 0, 11, 13, 1], ['fr', 0, 13, 15, 1], ['al', 0, 12, 14, -1], ['fl', 0, 14, 16, -1], ['tr', 1, 23, 25, 1], ['sr', 1, 25, 27, 1], ['tl', 1, 24, 26, -1], ['sl', 1, 26, 28, -1]];
 
 Object.assign(Game.prototype, {
   // Oyun ancak bütün vücut görününce başlar; oyuncu kaybolursa durur. Döndürdüğü false "oyunu ilerletme" demektir.
@@ -68,20 +63,6 @@ Object.assign(Game.prototype, {
 
   ground(x) { if (!this.base) return; const { W, S } = this; x.strokeStyle = '#ffffffb0'; x.lineWidth = S * .012; x.setLineDash([S * .05, S * .05]); x.beginPath(); x.moveTo(0, this.floor); x.lineTo(W, this.floor); x.stroke(); x.setLineDash([]); },
 
-  // ---- poz ver
-  pose(dt) {
-    const { S, body: { p } } = this; this.next -= dt; if (this.next > 0) return;
-    if (!this.want) { let q; do q = POSES[Math.random() * POSES.length | 0]; while (q === this.lastPose); this.lastPose = q; const z = { ar: 12, fr: 8, al: 12, fl: 8, tr: 4, sr: 2, tl: 4, sl: 2, ...q }; this.want = Math.random() < .5 ? flip(z) : z; this.time = this.full = Math.max(3.2, 7 - this.score * .15) * (this.touch ? 1.8 : 1); this.keep = 0; }
-    this.good = LIMBS.map(([k, leg, a, b, side]) => { const now = Math.atan2((p[b].x - p[a].x) * side, p[b].y - p[a].y) * 180 / Math.PI, d = Math.abs((now - this.want[k] + 540) % 360 - 180); return [[[a, b]], d < (leg ? 17 : 30)]; });
-    this.time -= dt; this.keep = this.good.every(g => g[1]) ? this.keep + dt : Math.max(0, this.keep - dt * 2);
-    const c = mid(p[11], p[12]); if (this.keep > .5) { this.gain(this.time > this.full * .6 ? 3 : 2, c.x, c.y - S * .3); this.burst(c.x, c.y, '#1fc24a', 40, 1.3); this.say('star'); this.want = null; this.next = .7; } else if (this.time <= 0) { this.want = null; this.next = 1; this.lose(); }
-  },
-  poseDraw(x) {
-    if (!this.want || this.over) return; const { W, H, U } = this, wide = W > H, s = wide ? H * .5 : H * .26, cx = wide ? W * .845 : W * .76, hy = wide ? H * .52 : H * .27, w = s * .92, h = s * 1.28;
-    x.fillStyle = '#0d0a16b0'; x.beginPath(); x.roundRect(cx - w / 2, hy - s * .6, w, h, U * .03); x.fill(); x.fillStyle = '#ffcb2e'; x.beginPath(); x.roundRect(cx - w / 2 + U * .02, hy + s * .6, (w - U * .04) * Math.max(0, this.time / this.full), U * .016, U * .008); x.fill();
-    // Pozu maskotun büyük hali gösterir; doğru duran kol ve bacak yeşil parlar.
-    const p = bodyAt(this.want, cx, hy, s); if (drawKukla(x, p, s, { who: 'buyuk' })) drawLines(x, p, s, { who: 'buyuk', good: this.good }); else drawBody(x, p, s, { bones: false, good: this.good });
-  },
   bodyAsk(x) { if (!this.ask) return; const { W, H, U } = this, ok = this.ask === T.bodyGood; if (!this.base) { const s = H * .78, p = bodyAt({ ar: 20, fr: 16, al: 20, fl: 16, tr: 5, tl: 5 }, W / 2, H * .1 + s * .45, s); const c = this.ghost ||= document.createElement('canvas'), y = c.getContext('2d'); if (c.width !== W) { c.width = W; c.height = H; } y.clearRect(0, 0, W, H); const m = drawKukla(y, p, s); if (m) drawLines(y, p, s, { good: ok ? LIMBS.map(l => [[[l[2], l[3]]], true]) : null }); else drawBody(y, p, s, { fill: ok ? '#1fc24a' : '#fff', edge: null, bones: false }); x.globalAlpha = m ? .5 : .32; x.drawImage(c, 0, 0); x.globalAlpha = 1; } this.label(x, this.ask, W / 2, H * .5, Math.min(U * .085, W / this.ask.length * 1.6), ok ? '#7dff9b' : '#ffcb2e'); },
 });
 

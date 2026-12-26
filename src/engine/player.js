@@ -86,6 +86,7 @@ import './juggle.js';
 import './keeper.js';
 import './dodge.js';
 import './boxing.js';
+import './posing.js';
 import './drums.js';
 import './sketch.js';
 import './lens.js';
