@@ -162,6 +162,7 @@ export default {
     rpsCount: ['Taş', 'Kağıt', 'Makas', 'Göster!'], rpsResult: ['Berabere', 'Kazandın!', 'Kaybettin'], rpsHand: 'Elini göster', you: 'Sen', computer: 'Bilgisayar',
     bodyLost: 'Seni göremiyorum, ekrana dön', bodyFront: 'Kameranın karşısına geç', bodyFeet: 'Geri çekil, ayakların görünsün', bodyHead: 'Geri çekil, başın görünsün', bodyRight: 'Biraz sağa gel', bodyLeft: 'Biraz sola gel', bodyNear: 'Biraz yaklaş', bodyGood: 'Harika, öyle kal',
     robots: 'Robotları yakala!', roomsRule: ['Her satır, sütun ve renkte tek robot', 'Robotlar yan yana ve çapraz duramaz'],
+    drumsLearnHow: 'Parlayan davula vur', drumsBandHow: 'Müziğe uyarak çal',
     juggleHow: 'Topa soldaki resimde yanan yerle vur', juggle: { ayak: 'Ayak', diz: 'Diz', kafa: 'Kafa' },
     popColor: 'Yukarıdaki renkte olan balonları patlat',
     slingTips: { ku: 'Uçarken yeniden çimdikle: üçe bölünür', kr: 'Uçarken yeniden çimdikle: hızlanır', tu: 'Uçarken dokun: üçe bölünür', tr: 'Uçarken dokun: hızlanır' }, slingAgain: 'Bir daha dene!',
@@ -258,7 +259,7 @@ export default {
       guitar: { title: 'Çalgın', akustik: 'Akustik gitar', elektro: 'Elektro gitar', baglama: 'Bağlama', ukulele: 'Ukulele', serbest: 'Akor çal', tek: 'Telleri tek tek çal' },
       violin: { title: 'Kemanın', klasik: 'Klasik', elektro: 'Elektro', cocuk: 'Pembe, ince ses', neseli: 'Neşeli sesler', duygulu: 'Duygulu sesler', dogu: 'Doğu sesleri' },
       beat: { title: 'Zorluk', kolay: 'Kolay', orta: 'Orta', zor: 'Zor' },
-      drums: { rock: 'Rock', elektronik: 'Elektronik', dunya: 'Darbuka ve def' },
+      drums: { rock: 'Rock', elektronik: 'Elektronik', dunya: 'Darbuka ve def', ogren: 'Ritim öğren', grup: 'Grupla çal' },
       piano: { piyano: 'Piyano', kutu: 'Müzik kutusu', org: 'Org', marimba: 'Marimba', ogren: 'Küçük yıldızı öğren' },
       wave: { sihir: 'Sihirli', flut: 'Flüt', uzay: 'Uzay', koro: 'Koro' },
       shapes: { ilk: 'İlk şekiller', karisik: 'Karışık şekiller', benzer: 'Birbirine benzeyenler', alan: 'Aynı çevre, farklı alan' },
@@ -382,9 +383,9 @@ export default {
     },
     drums: {
       name: 'Bateri', how: 'Davullara ve zillere parmaklarınla vur',
-      about: 'Trampet, tomlar, bas davul ve ziller havada önünde durur. Bagete gerek yok, parmaklarınla vurursun.',
+      about: 'Trampet, tomlar, bas davul ve ziller havada önünde durur. Bagete gerek yok, parmaklarınla vurursun. Ritim öğren sürümünde sıradaki davul parlar ve altı ritmi adım adım çalarsın. Grupla çal sürümünde bas ve marimba sana eşlik eder.',
       steps: ['Kameradan biraz uzaklaş, iki elin de rahat hareket etsin.', 'Bir davula ya da zile parmaklarını indir.', 'Kayıt düğmesine bas, çaldığını videoya al.'],
-      tips: ['Hızlı vuruş daha gür ses çıkarır.', 'Basit başla: bas davul, zil, trampet, zil.', 'Aynı davula art arda vurmak için elini hafifçe kaldırıp indir.'],
+      tips: ['Hızlı vuruş daha gür ses çıkarır.', 'Basit başla: bas davul, zil, trampet, zil.', 'Aynı davula art arda vurmak için elini hafifçe kaldırıp indir.', 'Grupla çalarken tam zamanında vurursan davulun çevresinde yeşil halka çıkar.', 'Bilgisayarda 1 ile 8 arasındaki tuşlar da davulları çalar.'],
     },
     piano: {
       name: 'Piyano', how: 'Tuşlara parmak uçlarınla dokun',

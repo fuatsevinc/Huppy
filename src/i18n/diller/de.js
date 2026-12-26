@@ -160,6 +160,7 @@ export default {
     rpsCount: ['Schere', 'Stein', 'Papier', 'Zeig!'], rpsResult: ['Unentschieden', 'Gewonnen!', 'Verloren'], rpsHand: 'Zeig deine Hand', you: 'Du', computer: 'Computer',
     bodyLost: 'Ich sehe dich nicht, komm zurück', bodyFront: 'Stell dich vor die Kamera', bodyFeet: 'Geh zurück, bis man deine Füße sieht', bodyHead: 'Geh zurück, bis man deinen Kopf sieht', bodyRight: 'Etwas nach rechts', bodyLeft: 'Etwas nach links', bodyNear: 'Komm etwas näher', bodyGood: 'Super, bleib so',
     robots: 'Fang die Roboter!', roomsRule: ['Ein Roboter pro Zeile, Spalte und Farbe', 'Roboter dürfen sich nicht berühren'],
+    drumsLearnHow: 'Schlag die Trommel, die leuchtet', drumsBandHow: 'Spiel im Takt der Musik',
     juggleHow: 'Triff den Ball mit der Stelle, die links leuchtet', juggle: { ayak: 'Fuß', diz: 'Knie', kafa: 'Kopf' },
     popColor: 'Lass nur Ballons in der Farbe oben platzen',
     slingTips: { ku: 'Im Flug noch mal zusammendrücken: Er teilt sich in drei', kr: 'Im Flug noch mal zusammendrücken: Er wird schneller', tu: 'Im Flug tippen: Er teilt sich in drei', tr: 'Im Flug tippen: Er wird schneller' }, slingAgain: 'Versuch es noch mal!',
@@ -256,7 +257,7 @@ export default {
       guitar: { title: 'Dein Instrument', akustik: 'Akustikgitarre', elektro: 'E-Gitarre', baglama: 'Baglama', ukulele: 'Ukulele', serbest: 'Akkorde spielen', tek: 'Saiten einzeln zupfen' },
       violin: { title: 'Deine Geige', klasik: 'Klassisch', elektro: 'Elektrisch', cocuk: 'Rosa, hoher Klang', neseli: 'Fröhliche Töne', duygulu: 'Gefühlvolle Töne', dogu: 'Orientalische Töne' },
       beat: { title: 'Schwierigkeit', kolay: 'Leicht', orta: 'Mittel', zor: 'Schwer' },
-      drums: { rock: 'Rock', elektronik: 'Elektronisch', dunya: 'Darbuka und Rahmentrommel' },
+      drums: { rock: 'Rock', elektronik: 'Elektronisch', dunya: 'Darbuka und Rahmentrommel', ogren: 'Rhythmus lernen', grup: 'Mit der Band' },
       piano: { piyano: 'Klavier', kutu: 'Spieluhr', org: 'Orgel', marimba: 'Marimba', ogren: 'Kleiner Stern lernen' },
       wave: { sihir: 'Zauberhaft', flut: 'Flöte', uzay: 'Weltraum', koro: 'Chor' },
       shapes: { ilk: 'Erste Formen', karisik: 'Gemischte Formen', benzer: 'Zum Verwechseln ähnlich', alan: 'Gleicher Umfang, andere Fläche' },
@@ -380,9 +381,9 @@ export default {
     },
     drums: {
       name: 'Schlagzeug', how: 'Schlag mit den Fingern auf Trommeln und Becken',
-      about: 'Snare, Toms, Bassdrum und Becken schweben vor dir in der Luft. Du brauchst keine Stöcke, du spielst mit den Fingern.',
+      about: 'Snare, Toms, Bassdrum und Becken schweben vor dir in der Luft. Du brauchst keine Stöcke, du spielst mit den Fingern. Bei „Rhythmus lernen“ leuchtet die nächste Trommel und du spielst sechs Rhythmen Schritt für Schritt. Bei „Mit der Band“ begleiten dich Bass und Marimba.',
       steps: ['Geh etwas von der Kamera weg, damit beide Hände Platz haben.', 'Schlag mit den Fingern auf eine Trommel oder ein Becken.', 'Drück den Aufnahmeknopf und filme, was du spielst.'],
-      tips: ['Ein schneller Schlag klingt lauter.', 'Fang einfach an: Bassdrum, Becken, Snare, Becken.', 'Willst du dieselbe Trommel noch mal treffen, heb die Hand kurz an.'],
+      tips: ['Ein schneller Schlag klingt lauter.', 'Fang einfach an: Bassdrum, Becken, Snare, Becken.', 'Willst du dieselbe Trommel noch mal treffen, heb die Hand kurz an.', 'Triffst du mit der Band genau im Takt, erscheint ein grüner Ring um die Trommel.', 'Am Computer spielen auch die Tasten 1 bis 8 die Trommeln.'],
     },
     piano: {
       name: 'Klavier', how: 'Berühr die Tasten mit den Fingerspitzen',

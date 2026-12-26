@@ -160,6 +160,7 @@ export default {
     rpsCount: ['Rock', 'Paper', 'Scissors', 'Show!'], rpsResult: ['Draw', 'You win!', 'You lose'], rpsHand: 'Show your hand', you: 'You', computer: 'Computer',
     bodyLost: 'I can’t see you, come back', bodyFront: 'Stand in front of the camera', bodyFeet: 'Step back to show your feet', bodyHead: 'Step back to show your head', bodyRight: 'Move a little to the right', bodyLeft: 'Move a little to the left', bodyNear: 'Come a little closer', bodyGood: 'Great, stay there',
     robots: 'Catch the robots!', roomsRule: ['One robot per row, column and color', 'Robots can’t touch, not even diagonally'],
+    drumsLearnHow: 'Hit the drum that glows', drumsBandHow: 'Play along with the music',
     juggleHow: 'Hit the ball with the part that lights up on the left', juggle: { ayak: 'Foot', diz: 'Knee', kafa: 'Head' },
     popColor: 'Pop only the color shown at the top',
     slingTips: { ku: 'Pinch again in flight: it splits in three', kr: 'Pinch again in flight: it speeds up', tu: 'Tap in flight: it splits in three', tr: 'Tap in flight: it speeds up' }, slingAgain: 'Try again!',
@@ -256,7 +257,7 @@ export default {
       guitar: { title: 'Your instrument', akustik: 'Acoustic guitar', elektro: 'Electric guitar', baglama: 'Baglama', ukulele: 'Ukulele', serbest: 'Play chords', tek: 'Pick single strings' },
       violin: { title: 'Your violin', klasik: 'Classic', elektro: 'Electric', cocuk: 'Pink, high sound', neseli: 'Cheerful notes', duygulu: 'Tender notes', dogu: 'Eastern notes' },
       beat: { title: 'Difficulty', kolay: 'Easy', orta: 'Medium', zor: 'Hard' },
-      drums: { rock: 'Rock', elektronik: 'Electronic', dunya: 'Darbuka and frame drum' },
+      drums: { rock: 'Rock', elektronik: 'Electronic', dunya: 'Darbuka and frame drum', ogren: 'Learn a rhythm', grup: 'Play with the band' },
       piano: { piyano: 'Piano', kutu: 'Music box', org: 'Organ', marimba: 'Marimba', ogren: 'Learn Little Star' },
       wave: { sihir: 'Magic', flut: 'Flute', uzay: 'Space', koro: 'Choir' },
       shapes: { ilk: 'First shapes', karisik: 'Mixed shapes', benzer: 'Look-alikes', alan: 'Same perimeter, different area' },
@@ -380,9 +381,9 @@ export default {
     },
     drums: {
       name: 'Drums', how: 'Hit the drums and cymbals with your fingers',
-      about: 'Snare, toms, bass drum and cymbals hang in the air in front of you. No sticks needed, you play with your fingers.',
+      about: 'Snare, toms, bass drum and cymbals hang in the air in front of you. No sticks needed, you play with your fingers. In “Learn a rhythm” the next drum glows and you play six rhythms step by step. In “Play with the band” a bass and a marimba play along with you.',
       steps: ['Move back from the camera a little so both hands can move freely.', 'Bring your fingers down on a drum or cymbal.', 'Press the record button and film yourself playing.'],
-      tips: ['A fast hit sounds louder.', 'Start simple: bass drum, cymbal, snare, cymbal.', 'To hit the same drum again, lift your hand slightly and bring it down.'],
+      tips: ['A fast hit sounds louder.', 'Start simple: bass drum, cymbal, snare, cymbal.', 'To hit the same drum again, lift your hand slightly and bring it down.', 'When you hit right on the beat with the band, a green ring appears around the drum.', 'On a computer, keys 1 to 8 play the drums too.'],
     },
     piano: {
       name: 'Piano', how: 'Touch the keys with your fingertips',
