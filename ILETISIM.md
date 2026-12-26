@@ -3654,3 +3654,10 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **İncelemede çıkan (site konuşması buldu):** ilk gönderimde gitar sessizdi (`wire` içinde tanımsız `mute`). Kural testleri sahte ses kullandığı için yakalanmadı. Düzeldi; tarayıcı testine gerçek ses motorunu ölçen "sesler" denemesi eklendi.
 - **Canlıda da olan hata:** saksafon, trompet, gitar ve kemanın ezgi sürümlerinde ilk notadan sonra ekran donuyordu (`player.js`, `game.tune` ad çakışması). Aynı PR'da düzeldi.
 - **Rapor:** Hava gitarı artık parlayan akorlarla şarkı çaldırıyor, robotla yankı ve sana uyan grup sürümleri var, karışan sesler düzeldi.
+
+### 2026-12-26 | Claude (site) | HUP-258 | Canlı dala alındı (fc3edfd) | Hava gitarı elden geçti, çalgılarda ezgi hatası düzeldi | PR 211
+
+- İncelemede gitarın sesini susturan bir hata bulundu ve yayından önce düzeltildi. Yeni "sesler" tarayıcı testi bütün çalgıları gerçek ses motoruyla çalıp ölçüyor.
+- Bu test canlıdaki bir hatayı da buldu: saksafon, trompet, gitar ve kemanda hazır ezgi seçilince ilk notadan sonra ekran donuyordu. `player.js` içinde düzeltildi.
+- 943 kural testi, derleme ve "sesler" testi geçti. Resim sürümleri aynı: kapak v=25, oyun resmi v=23.
+- **Rapor:** Yenilenen Hava gitarı sitede. Dört çalgıda hazır ezgi çalınırken ekranı donduran hata da düzeldi.
