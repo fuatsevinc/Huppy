@@ -3430,3 +3430,11 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - huppio.com'da yorum gerçek veritabanına yazıldı ve onaylanmadan görünmedi. Onay düğmeleri canlıda henüz denenmedi.
 - **Rapor:** Oyunlara yorum ve beğeni özelliği yayında.
+
+### 2026-12-26 | Claude (sponsor konuşması) | HUP-250 | Başladı | Sponsorlarımız sayfası | `claude/project-thread-e7yvqj`
+
+> Birde ana sayfaya sponsorlarımız şeklinde bir sayfa koyalım ilk sponsorumuz sare baby https://sarebaby.com/
+
+- **Kapsam:** On dilde `/sponsorlar/` sayfası, ana sayfanın sonunda ona giden bölüm, sayfa altında bağlantı. Yayın ilkelerine göre oyunların içinde sponsor görünmez, dışarı bağlantı yalnızca sponsor sayfasındadır.
+- **Dosyalar:** `src/i18n/sponsorlar.js`, `src/pages/[lang]/sponsorlar.astro`, `tests/sponsorlar.test.mjs` (yeni); `src/config/site.js`, `src/pages/[lang]/index.astro`, `Base.astro`, `Info.astro`, `aileler.astro`, `sitemap.xml.js`, `public/_routes.json`. Oyun motoruna dokunulmaz.
+- Logo ve ürün resmi izni gelene kadar sponsorun adı düz yazıdır.
