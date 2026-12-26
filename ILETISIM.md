@@ -3167,3 +3167,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Deneme:** https://claude-yumruk-elden-gecir.huppio.pages.dev/tr/oyun/yumruk-ve-tekme/
 - **Denenmeyen:** Gerçek telefon, canlı kamera, çocuk; sesler dinlenmedi, çeviriler anadili konuşana okutulmadı.
 - **Rapor:** Yumruk ve tekme'ye kolay ve kombo sürümleri, altın ve ikili hedefler geldi; sayılmayan vuruşta artık ne yapılacağı yazıyor.
+
+### 2026-12-26 | Claude (site) | HUP-239 | Canlı dala alındı (08fe4e4) | Yumruk ve tekme, elden geçirme | PR 172
+
+- GitHub testi ve deneme yayını birleştirmeden önce yeşildi. Değişiklik yalnızca bu oyunda. Gerçek telefonda denenmedi.
+- **Rapor:** Yumruk ve tekme yenilendi: kolay ve kombo sürümleri, altın ve ikili hedefler geldi.
