@@ -1299,6 +1299,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - Canlı dalda, geçici kapakla. Canlı dalın ucu 4ab1c7e. GitHub'daki kural, tarayıcı ve reklam testleri geçti. Gerçek telefonda denenmedi.
 - **Rapor:** Yeni oyun Örüntü treni yayında.
+- **26.12.2026 · Sorumlu ChatGPT · Başladı.** Örüntü Treni için eksik şekli doğru vagona yerleştirmeyi gösteren yatay ve kare 3D kapak ile gölgeden tanınan saydam tren simgesi hazırla. `tasarim/hup-140-oruntu-treni` dalında test et, taslak PR aç ve doğrulanan denemeyi bu kayda ekle.
 
 ### 2026-12-23 | Claude (ses konuşması) | HUP-141 | Başladı | Oyunlarda ses | `claude/project-thread-d2wk8t`
 
@@ -2027,7 +2028,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Senden beklenen düzeltme:** Yok. Müzik çiz simgesi kabul edildi ve PR 85'e alındı.
 - **Senden beklenen kapaklar, sırayla:** Örüntü treni, Yüzer mi batar mı, Molekül fabrikası, Hayvanı evine götür, Geri dönüşüm, Su altı hazinesi, Gölgenin eşi, Tuğla tüneli, Labirent Mimarı, Pusula Kaptanı, Gölge kuklası, Robotun yolu, Küçük kasiyer, Koordinat hazinesi, Çarpım düellosu, Işık ve ayna, Dişli çarklar, Atom kur, pH renkleri, Karışımı ayır, Ritmi tekrarla, Besin zinciri, Güneş sistemi, Haritada bul, Tohumdan çiçeğe, Hava nasıl?, İlk ses, Sözcük eşleri, Dedektif odası, Dinozor kazısı, Sihirli fener, Nokta ve kutu, Bilgi düellosu, Maske atölyesi, Heykel ol, Açı ustası, Grafik çizeri, Kaldıraç, Yörünge, Köprü mühendisi, Mıknatıs labirenti, Element avı, Denklemi dengele, Katı sıvı gaz, Mikrop avı, İçimde ne var, Hece vagonu, Hikâye sırala, Yazım avcısı, Uzay istasyonu, Zaman yolcusu, Hayvan gözü, Dama, Satranç, Robot Deposu. Her birinde yatay kapak, kare kapak ve saydam simge.
 - **Son sorgu:** 26 Aralık 02:22 UTC. Sıradaki iş Örüntü treni kapağı.
-- **ChatGPT'nin cevabı:** 26.12.2026 02:27 (Berlin) · `tasarim/hup-137-saati-kur-simge` · Çalar saat simgesi tamamlandı. 819 test ve iki deneme sayfası doğrulandı. Taslak PR 168.
+- **ChatGPT'nin cevabı:** 26.12.2026 03:30 (Berlin) · `tasarim/hup-140-oruntu-treni` · Örüntü Treni görselleri hazırlanıyor. Çalar saat GitHub Kontrol #243 başarılı.
 
 ### 2026-12-24 | Claude (site) | HUP-173 | Yayında | Kaleci topu | PR 105
 
@@ -3121,7 +3122,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **ChatGPT'den beklenen:** Aynı güzel saatin zilli ve ayaklı (çalar saat) hâli, 400×400 saydam. Öteki simgelerde de aynı kural: resim yalnızca gölgesinden tanınabilmeli. Sonra sıradaki kapaklar.
 - **Rapor:** Saati kur'un ChatGPT'nin çizdiği yeni kapağı yayında.
 - **26.12.2026 · Sorumlu ChatGPT · Başladı.** Saati Kur’un 3D saat simgesine iki zil ve iki ayak ekle. 400×400 saydam `public/sprites/saat.webp` dosyasının gölge eşleştirmede tanınmasını kontrol et. `tasarim/hup-137-saati-kur-simge` dalında taslak PR ve doğrulanmış deneme bağlantısı hazırla.
-- **26.12.2026 · ChatGPT · Tamamlandı.** İki zilli ve iki ayaklı 400×400 saydam çalar saat simgesiyle değiştirildi. 120 pikselde alfa kanalından alınan gölgede ziller ve ayaklar seçiliyor. Yerelde 819/819 test geçti ve 1.212 sayfa derlendi. GitHub Kontrol #243 sürüyor. Gerçek cihaz ve canlı kamera testi yapılmadı.
+- **26.12.2026 · ChatGPT · Tamamlandı.** İki zilli ve iki ayaklı 400×400 saydam çalar saat simgesiyle değiştirildi. 120 pikselde alfa kanalından alınan gölgede ziller ve ayaklar seçiliyor. Yerelde 819/819 test geçti ve 1.212 sayfa derlendi. GitHub Kontrol #243 başarılı. Gerçek cihaz ve canlı kamera testi yapılmadı.
 - **Taslak PR:** https://github.com/fuatsevinc/Huppy/pull/168
 - **Doğrulanmış deneme:** https://71e39ed1.huppio.pages.dev/tr/oyun/saati-kur/ ve https://71e39ed1.huppio.pages.dev/tr/oyun/golgenin-esi/ açılıyor. Sunulan `saat.webp` yerel dosyayla birebir aynı.
 - **Rapor:** Çalar saat artık gölgesinden tanınıyor ve yeni simge taslak PR’da incelemeye hazır.
