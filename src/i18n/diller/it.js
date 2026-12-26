@@ -159,6 +159,7 @@ export default {
     rpsCount: ['Sasso', 'Carta', 'Forbici', 'Mostra!'], rpsResult: ['Pareggio', 'Hai vinto!', 'Hai perso'], rpsHand: 'Mostra la mano', you: 'Tu', computer: 'Computer',
     bodyLost: 'Non ti vedo, torna davanti', bodyFront: 'Mettiti davanti alla fotocamera', bodyFeet: 'Vai indietro, mostra i piedi', bodyHead: 'Vai indietro, mostra la testa', bodyRight: 'Un po’ a destra', bodyLeft: 'Un po’ a sinistra', bodyNear: 'Avvicinati un po’', bodyGood: 'Perfetto, resta così',
     robots: 'Acchiappa i robot!', roomsRule: ['Un robot per riga, colonna e colore', 'I robot non possono toccarsi'],
+    drumsLearnHow: 'Colpisci il tamburo che brilla', drumsBandHow: 'Suona a tempo con la musica',
     juggleHow: 'Colpisci la palla con la parte che si illumina a sinistra', juggle: { ayak: 'Piede', diz: 'Ginocchio', kafa: 'Testa' },
     popColor: 'Scoppia solo il colore mostrato in alto',
     slingTips: { ku: 'Pizzica ancora in volo: si divide in tre', kr: 'Pizzica ancora in volo: accelera', tu: 'Tocca in volo: si divide in tre', tr: 'Tocca in volo: accelera' }, slingAgain: 'Riprova!',
@@ -255,7 +256,7 @@ export default {
       guitar: { title: 'Il tuo strumento', akustik: 'Chitarra acustica', elektro: 'Chitarra elettrica', baglama: 'Baglama', ukulele: 'Ukulele', serbest: 'Suona gli accordi', tek: 'Una corda alla volta' },
       violin: { title: 'Il tuo violino', klasik: 'Classico', elektro: 'Elettrico', cocuk: 'Rosa, suono acuto', neseli: 'Note allegre', duygulu: 'Note dolci', dogu: 'Note orientali' },
       beat: { title: 'Difficoltà', kolay: 'Facile', orta: 'Media', zor: 'Difficile' },
-      drums: { rock: 'Rock', elektronik: 'Elettronica', dunya: 'Darbuka e tamburello' },
+      drums: { rock: 'Rock', elektronik: 'Elettronica', dunya: 'Darbuka e tamburello', ogren: 'Impara un ritmo', grup: 'Suona con la band' },
       piano: { piyano: 'Pianoforte', kutu: 'Carillon', org: 'Organo', marimba: 'Marimba', ogren: 'Impara la stellina' },
       wave: { sihir: 'Magico', flut: 'Flauto', uzay: 'Spazio', koro: 'Coro' },
       shapes: { ilk: 'Prime forme', karisik: 'Forme miste', benzer: 'Forme simili', alan: 'Stesso perimetro, area diversa' },
@@ -379,9 +380,9 @@ export default {
     },
     drums: {
       name: 'Batteria', how: 'Colpisci tamburi e piatti con le dita',
-      about: 'Rullante, tom, grancassa e piatti sono sospesi davanti a te. Non servono bacchette, suoni con le dita.',
+      about: 'Rullante, tom, grancassa e piatti sono sospesi davanti a te. Non servono bacchette, suoni con le dita. In «Impara un ritmo» il prossimo tamburo brilla e suoni sei ritmi passo dopo passo. In «Suona con la band» ti accompagnano un basso e una marimba.',
       steps: ['Allontanati un po’ dalla fotocamera per muovere bene le mani.', 'Abbassa le dita su un tamburo o su un piatto.', 'Premi il pulsante di registrazione e filma quello che suoni.'],
-      tips: ['Un colpo veloce suona più forte.', 'Inizia semplice: grancassa, piatto, rullante, piatto.', 'Per colpire ancora lo stesso tamburo, alza un po’ la mano e abbassala.'],
+      tips: ['Un colpo veloce suona più forte.', 'Inizia semplice: grancassa, piatto, rullante, piatto.', 'Per colpire ancora lo stesso tamburo, alza un po’ la mano e abbassala.', 'Con la band, se colpisci a tempo compare un anello verde attorno al tamburo.', 'Al computer anche i tasti da 1 a 8 suonano i tamburi.'],
     },
     piano: {
       name: 'Pianoforte', how: 'Tocca i tasti con la punta delle dita',

@@ -159,6 +159,7 @@ export default {
     rpsCount: ['Búa', 'Bao', 'Kéo', 'Ra tay!'], rpsResult: ['Hòa', 'Bạn thắng!', 'Bạn thua'], rpsHand: 'Đưa tay ra', you: 'Bạn', computer: 'Máy tính',
     bodyLost: 'Không thấy bạn, hãy quay lại', bodyFront: 'Đứng trước camera', bodyFeet: 'Lùi lại để thấy bàn chân', bodyHead: 'Lùi lại để thấy đầu', bodyRight: 'Sang phải một chút', bodyLeft: 'Sang trái một chút', bodyNear: 'Lại gần một chút', bodyGood: 'Tốt lắm, đứng yên đó',
     robots: 'Bắt robot nào!', roomsRule: ['Mỗi hàng, cột và màu chỉ có một robot', 'Các robot không được chạm nhau'],
+    drumsLearnHow: 'Đánh chiếc trống đang sáng', drumsBandHow: 'Chơi theo điệu nhạc',
     juggleHow: 'Chạm bóng bằng chỗ sáng lên ở hình bên trái', juggle: { ayak: 'Chân', diz: 'Đầu gối', kafa: 'Đầu' },
     popColor: 'Chỉ làm nổ bóng có màu ở phía trên',
     slingTips: { ku: 'Chụm tay lần nữa khi đang bay: tách làm ba', kr: 'Chụm tay lần nữa khi đang bay: tăng tốc', tu: 'Chạm khi đang bay: tách làm ba', tr: 'Chạm khi đang bay: tăng tốc' }, slingAgain: 'Thử lại nhé!',
@@ -255,7 +256,7 @@ export default {
       guitar: { title: 'Nhạc cụ của bạn', akustik: 'Guitar thùng', elektro: 'Guitar điện', baglama: 'Baglama', ukulele: 'Ukulele', serbest: 'Chơi hợp âm', tek: 'Gảy từng dây' },
       violin: { title: 'Đàn violin của bạn', klasik: 'Cổ điển', elektro: 'Điện', cocuk: 'Hồng, âm cao', neseli: 'Nốt vui tươi', duygulu: 'Nốt sâu lắng', dogu: 'Nốt phương Đông' },
       beat: { title: 'Độ khó', kolay: 'Dễ', orta: 'Vừa', zor: 'Khó' },
-      drums: { rock: 'Rock', elektronik: 'Điện tử', dunya: 'Trống darbuka và trống khung' },
+      drums: { rock: 'Rock', elektronik: 'Điện tử', dunya: 'Trống darbuka và trống khung', ogren: 'Học nhịp trống', grup: 'Chơi cùng ban nhạc' },
       piano: { piyano: 'Piano', kutu: 'Hộp nhạc', org: 'Organ', marimba: 'Marimba', ogren: 'Học bài Little Star' },
       wave: { sihir: 'Phép thuật', flut: 'Sáo', uzay: 'Vũ trụ', koro: 'Hợp xướng' },
       shapes: { ilk: 'Hình đầu tiên', karisik: 'Hình hỗn hợp', benzer: 'Hình gần giống', alan: 'Cùng chu vi, khác diện tích' },
@@ -379,9 +380,9 @@ export default {
     },
     drums: {
       name: 'Trống', how: 'Đánh trống và chũm chọe bằng ngón tay',
-      about: 'Trống con, trống tom, trống bass và chũm chọe treo trong không trung trước mặt bạn. Không cần dùi, bạn chơi bằng ngón tay.',
+      about: 'Trống con, trống tom, trống bass và chũm chọe treo trong không trung trước mặt bạn. Không cần dùi, bạn chơi bằng ngón tay. Ở bản “Học nhịp trống”, chiếc trống tiếp theo sáng lên và bạn chơi sáu nhịp theo từng bước. Ở bản “Chơi cùng ban nhạc”, tiếng bass và marimba chơi cùng bạn.',
       steps: ['Lùi xa camera một chút để hai tay cử động thoải mái.', 'Hạ ngón tay xuống một chiếc trống hoặc chũm chọe.', 'Nhấn nút quay và quay lại lúc bạn chơi.'],
-      tips: ['Đánh nhanh thì tiếng to hơn.', 'Bắt đầu đơn giản: trống bass, chũm chọe, trống con, chũm chọe.', 'Để đánh lại cùng một trống, nhấc tay lên một chút rồi hạ xuống.'],
+      tips: ['Đánh nhanh thì tiếng to hơn.', 'Bắt đầu đơn giản: trống bass, chũm chọe, trống con, chũm chọe.', 'Để đánh lại cùng một trống, nhấc tay lên một chút rồi hạ xuống.', 'Khi chơi cùng ban nhạc, nếu bạn đánh đúng nhịp, một vòng màu xanh lá hiện quanh trống.', 'Trên máy tính, các phím từ 1 đến 8 cũng chơi được trống.'],
     },
     piano: {
       name: 'Piano', how: 'Chạm vào phím đàn bằng đầu ngón tay',

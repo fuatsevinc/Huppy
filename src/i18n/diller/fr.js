@@ -159,6 +159,7 @@ export default {
     rpsCount: ['Pierre', 'Feuille', 'Ciseaux', 'Montre !'], rpsResult: ['Égalité', 'Gagné !', 'Perdu'], rpsHand: 'Montre ta main', you: 'Toi', computer: 'Ordinateur',
     bodyLost: 'Je ne te vois plus, reviens', bodyFront: 'Place-toi devant la caméra', bodyFeet: 'Recule, on doit voir tes pieds', bodyHead: 'Recule, on doit voir ta tête', bodyRight: 'Un peu à droite', bodyLeft: 'Un peu à gauche', bodyNear: 'Approche-toi un peu', bodyGood: 'Parfait, reste comme ça',
     robots: 'Attrape les robots !', roomsRule: ['Un robot par ligne, colonne et couleur', 'Les robots ne se touchent jamais'],
+    drumsLearnHow: 'Frappe le tambour qui brille', drumsBandHow: 'Joue au rythme de la musique',
     juggleHow: 'Frappe le ballon avec la partie allumée à gauche', juggle: { ayak: 'Pied', diz: 'Genou', kafa: 'Tête' },
     popColor: 'Éclate seulement la couleur montrée en haut',
     slingTips: { ku: 'Pince encore en vol : il se divise en trois', kr: 'Pince encore en vol : il accélère', tu: 'Touche en vol : il se divise en trois', tr: 'Touche en vol : il accélère' }, slingAgain: 'Essaie encore !',
@@ -255,7 +256,7 @@ export default {
       guitar: { title: 'Ton instrument', akustik: 'Guitare acoustique', elektro: 'Guitare électrique', baglama: 'Baglama', ukulele: 'Ukulélé', serbest: 'Jouer des accords', tek: 'Corde par corde' },
       violin: { title: 'Ton violon', klasik: 'Classique', elektro: 'Électrique', cocuk: 'Rose, son aigu', neseli: 'Notes joyeuses', duygulu: 'Notes tendres', dogu: 'Notes orientales' },
       beat: { title: 'Difficulté', kolay: 'Facile', orta: 'Moyen', zor: 'Difficile' },
-      drums: { rock: 'Rock', elektronik: 'Électronique', dunya: 'Darbouka et tambourin' },
+      drums: { rock: 'Rock', elektronik: 'Électronique', dunya: 'Darbouka et tambourin', ogren: 'Apprendre un rythme', grup: 'Jouer avec le groupe' },
       piano: { piyano: 'Piano', kutu: 'Boîte à musique', org: 'Orgue', marimba: 'Marimba', ogren: 'Apprendre la petite étoile' },
       wave: { sihir: 'Magique', flut: 'Flûte', uzay: 'Espace', koro: 'Chœur' },
       shapes: { ilk: 'Premières formes', karisik: 'Formes mélangées', benzer: 'Formes qui se ressemblent', alan: 'Même périmètre, aire différente' },
@@ -379,9 +380,9 @@ export default {
     },
     drums: {
       name: 'Batterie', how: 'Frappe les tambours et les cymbales avec les doigts',
-      about: 'Caisse claire, toms, grosse caisse et cymbales flottent devant toi. Pas besoin de baguettes, tu joues avec les doigts.',
+      about: 'Caisse claire, toms, grosse caisse et cymbales flottent devant toi. Pas besoin de baguettes, tu joues avec les doigts. Dans « Apprendre un rythme », le prochain tambour brille et tu joues six rythmes pas à pas. Dans « Jouer avec le groupe », une basse et un marimba t’accompagnent.',
       steps: ['Éloigne-toi un peu de la caméra pour bouger librement les deux mains.', 'Abaisse les doigts sur un tambour ou une cymbale.', 'Appuie sur le bouton d’enregistrement et filme ce que tu joues.'],
-      tips: ['Un coup rapide sonne plus fort.', 'Commence simplement : grosse caisse, cymbale, caisse claire, cymbale.', 'Pour frapper encore le même tambour, relève un peu la main puis abaisse-la.'],
+      tips: ['Un coup rapide sonne plus fort.', 'Commence simplement : grosse caisse, cymbale, caisse claire, cymbale.', 'Pour frapper encore le même tambour, relève un peu la main puis abaisse-la.', 'Avec le groupe, si tu frappes pile en rythme, un anneau vert entoure le tambour.', 'Sur ordinateur, les touches 1 à 8 jouent aussi les tambours.'],
     },
     piano: {
       name: 'Piano', how: 'Touche les touches du bout des doigts',

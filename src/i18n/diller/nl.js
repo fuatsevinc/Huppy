@@ -159,6 +159,7 @@ export default {
     rpsCount: ['Steen', 'Papier', 'Schaar', 'Nu!'], rpsResult: ['Gelijk', 'Gewonnen!', 'Verloren'], rpsHand: 'Laat je hand zien', you: 'Jij', computer: 'Computer',
     bodyLost: 'Ik zie je niet, kom terug', bodyFront: 'Ga voor de camera staan', bodyFeet: 'Ga achteruit, laat je voeten zien', bodyHead: 'Ga achteruit, laat je hoofd zien', bodyRight: 'Iets naar rechts', bodyLeft: 'Iets naar links', bodyNear: 'Kom iets dichterbij', bodyGood: 'Mooi, blijf zo staan',
     robots: 'Vang de robots!', roomsRule: ['Eén robot per rij, kolom en kleur', 'Robots mogen elkaar niet raken'],
+    drumsLearnHow: 'Sla op de trommel die oplicht', drumsBandHow: 'Speel mee op de maat',
     juggleHow: 'Raak de bal met de plek die links oplicht', juggle: { ayak: 'Voet', diz: 'Knie', kafa: 'Hoofd' },
     popColor: 'Laat alleen de kleur bovenaan knappen',
     slingTips: { ku: 'Knijp nog eens in de vlucht: hij splitst in drie', kr: 'Knijp nog eens in de vlucht: hij versnelt', tu: 'Tik in de vlucht: hij splitst in drie', tr: 'Tik in de vlucht: hij versnelt' }, slingAgain: 'Probeer het nog eens!',
@@ -255,7 +256,7 @@ export default {
       guitar: { title: 'Jouw instrument', akustik: 'Akoestische gitaar', elektro: 'Elektrische gitaar', baglama: 'Baglama', ukulele: 'Ukelele', serbest: 'Akkoorden spelen', tek: 'Snaar voor snaar' },
       violin: { title: 'Jouw viool', klasik: 'Klassiek', elektro: 'Elektrisch', cocuk: 'Roze, hoge klank', neseli: 'Vrolijke tonen', duygulu: 'Gevoelige tonen', dogu: 'Oosterse tonen' },
       beat: { title: 'Moeilijkheid', kolay: 'Makkelijk', orta: 'Gemiddeld', zor: 'Moeilijk' },
-      drums: { rock: 'Rock', elektronik: 'Elektronisch', dunya: 'Darboeka en lijsttrommel' },
+      drums: { rock: 'Rock', elektronik: 'Elektronisch', dunya: 'Darboeka en lijsttrommel', ogren: 'Leer een ritme', grup: 'Speel met de band' },
       piano: { piyano: 'Piano', kutu: 'Speeldoos', org: 'Orgel', marimba: 'Marimba', ogren: 'Leer Kortjakje' },
       wave: { sihir: 'Magisch', flut: 'Fluit', uzay: 'Ruimte', koro: 'Koor' },
       shapes: { ilk: 'Eerste vormen', karisik: 'Gemengde vormen', benzer: 'Vormen die op elkaar lijken', alan: 'Zelfde omtrek, andere oppervlakte' },
@@ -379,9 +380,9 @@ export default {
     },
     drums: {
       name: 'Drumstel', how: 'Sla met je vingers op de trommels en bekkens',
-      about: 'De snaredrum, toms, basdrum en bekkens zweven voor je in de lucht. Je hebt geen stokken nodig, je speelt met je vingers.',
+      about: 'De snaredrum, toms, basdrum en bekkens zweven voor je in de lucht. Je hebt geen stokken nodig, je speelt met je vingers. Bij ‘Leer een ritme’ licht de volgende trommel op en speel je zes ritmes stap voor stap. Bij ‘Speel met de band’ spelen een bas en een marimba met je mee.',
       steps: ['Ga iets van de camera af, zodat beide handen de ruimte hebben.', 'Sla met je vingers op een trommel of bekken.', 'Druk op de opnameknop en film wat je speelt.'],
-      tips: ['Een snelle slag klinkt harder.', 'Begin simpel: basdrum, bekken, snaredrum, bekken.', 'Wil je dezelfde trommel nog eens raken, til je hand dan even op.'],
+      tips: ['Een snelle slag klinkt harder.', 'Begin simpel: basdrum, bekken, snaredrum, bekken.', 'Wil je dezelfde trommel nog eens raken, til je hand dan even op.', 'Sla je met de band precies op de maat, dan verschijnt er een groene ring om de trommel.', 'Op de computer speel je de trommels ook met de toetsen 1 tot en met 8.'],
     },
     piano: {
       name: 'Piano', how: 'Raak de toetsen aan met je vingertoppen',
