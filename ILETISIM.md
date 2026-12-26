@@ -3469,3 +3469,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - Fuat karttan "Logo gelince yayınla" dedi. Logo ve kullanma izni gelince eklenir, sonra canlıya site konuşması alır. O zamana kadar birleştirmeyin.
 - **Rapor:** Sponsorlar sayfası, ilk sponsorun logosu gelince yayınlanacak.
+
+### 2026-12-26 | Claude (site) | HUP-249 | Canlı dala alındı (11ee6cf) | Hava tenisi elden geçti | PR 195
+
+- **Rapor:** Hava tenisi artık iki kişiyle, sürprizli topla ya da sakin sürümde oynanıyor. Yan tutulan telefonda robotun raketi düğmelerin altında kalmıyor.
