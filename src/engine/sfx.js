@@ -1,4 +1,4 @@
-// Oyun efektleri ve fon müziği. Hepsi burada kodla üretilir ve besteler bize aittir; siteye ses dosyası inmez.
+// Oyun efektleri ve fon müziği. Hepsi burada kodla üretilir ve besteler bize aittir; efekt ve müzik için ses dosyası inmez.
 // Telefon hoparlörü pes sesleri veremez: her efektin 500 Hz ile 4000 Hz arasında duyulan bir parçası vardır.
 import { Sound } from './strings.js';
 
@@ -48,6 +48,16 @@ const FX = {
   puck({ tone, air }) { tone(1500, 1150, 0, .07, .42, 'triangle'); tone(640, 480, 0, .09, .34); air('highpass', 3000, 3000, .7, 0, .02, .4); },
   launch({ tone, air }) { tone(260, 980, 0, .22, .42, 'triangle'); for (let i = 0; i < 4; i++) tone(520 - i * 60, 430 - i * 60, .05 + i * .05, .06, .2, 'triangle'); air('bandpass', 700, 3000, 1.3, .02, .35, .4, .1); },
   splash({ tone, air }) { air('bandpass', 2700, 900, .7, 0, .42, .55, .015); for (let i = 0; i < 5; i++) { const f = rnd(500, 1100); tone(f, f * 1.8, .08 + i * .06, .07, .16); } },
+  // ---- Taraftarı güldür: yaylı eldiven, tokat, domates, tribün davulu ve robotun "bıdı bıdı" konuşması.
+  boing({ tone, air }) { for (let i = 0; i < 7; i++) tone(i % 2 ? 300 : 760 - i * 45, i % 2 ? 620 - i * 30 : 330, i * .055, .075, .5 * .84 ** i, 'triangle'); air('bandpass', 1900, 900, .9, 0, .05, .6); },
+  slap({ tone, air }) { air('bandpass', 2600, 1100, .7, 0, .06, 1); tone(700, 260, 0, .07, .4, 'triangle'); for (let i = 0; i < 6; i++) tone(520 + i * 130, 980 + i * 130, .08 + i * .06, .08, .3, 'triangle'); tone(1500, 480, .48, .3, .26, 'triangle'); },
+  splat({ tone, air }) { air('lowpass', 2600, 500, .8, 0, .2, .95); air('bandpass', 1200, 500, 2, .04, .22, .6); tone(640, 180, .02, .14, .4, 'triangle'); },
+  drum({ tone, air }) { tone(190, 62, 0, .34, .85, 'triangle'); tone(520, 240, 0, .07, .35); air('bandpass', 900, 500, .9, 0, .06, .6); },
+  crunch({ air, tone }) { for (let i = 0; i < 4; i++) { air('bandpass', rnd(1500, 2800), 900, 1.1, i * .15, .07, .75); air('highpass', 3200, 2400, .7, i * .15 + .02, .04, .3); } tone(500, 760, .62, .12, .24, 'triangle'); },
+  ratchet({ air, tone }) { for (let i = 0; i < 11; i++) { air('bandpass', i % 2 ? 1500 : 2100, 1100, 2.2, i * .045, .032, .8); tone(i % 2 ? 620 : 780, 420, i * .045, .03, .25, 'triangle'); } },
+  jingle({ air, tone }) { tone(430, 190, 0, .13, .5, 'triangle'); for (let i = 0; i < 6; i++) { air('highpass', 6200, 5200, 3, i * .05, .08, .32 * .84 ** i); tone(3100 + i * 90, 3000, i * .05, .06, .07); } },
+  snare({ air, tone }) { for (const t of [0, .09, .18]) { tone(360, 170, t, .09, .4, 'triangle'); air('bandpass', 2700, 1700, .8, t, .1, .6); } },
+  babble({ tone }) { const f = rnd(430, 760); tone(f, f * rnd(.75, 1.4), 0, .085, .17, 'square', .012); tone(f * 2.4, f * rnd(1.9, 2.9), .005, .07, .12, 'triangle', .012); },
 };
 export const EFFECTS = Object.keys(FX);
 
@@ -81,7 +91,7 @@ export const TUNES = {
 };
 // Çocuğun dinlemesi ya da ritim tutması gereken oyunlarda müzik olmaz: çalgılar, renk hafızası, tel ve boya.
 const QUIET = new Set(['simon', 'free']), MOOD = {};
-for (const [t, ids] of Object.entries({ spor: 'kick keeper dodge fight hockey pong ball brick tug', neseli: 'depot timetrip syllables germs bridge lever statue weather catch pop slice mole aim rps row recycle', macera: 'magnet graph sling rooms seek beam maze sea treasure compass route prism dig', sakin: 'chess checkers eyes station typo story organs matter equation periodic orbit color foam slime trace shapes xray lamp' })) for (const id of ids.split(' ')) MOOD[id] = t;
+for (const [t, ids] of Object.entries({ spor: 'kick keeper dodge fight hockey pong ball brick tug', neseli: 'fans depot timetrip syllables germs bridge lever statue weather catch pop slice mole aim rps row recycle', macera: 'magnet graph sling rooms seek beam maze sea treasure compass route prism dig', sakin: 'chess checkers eyes station typo story organs matter equation periodic orbit color foam slime trace shapes xray lamp' })) for (const id of ids.split(' ')) MOOD[id] = t;
 export const tuneOf = def => def.music || QUIET.has(def.id) ? null : MOOD[def.id] || 'merak';
 // Seviye arttıkça müzik biraz hızlanır, süreli oyunun son on saniyesinde koşturur.
 export const paceOf = g => 1 + .025 * ((g.level || 1) - 1) + (g.def.time && g.left > 0 && g.left <= 10 ? .12 : 0);
@@ -94,7 +104,11 @@ Object.assign(Sound.prototype, {
     FX[name](kit(this, name === 'pop' ? .7 + k * .4 : k)); this.duck();
   },
   // Efekt çalarken müzik geri çekilir.
-  duck() { const g = this.bed?.duck.gain, t = this.ctx.currentTime; if (!g) return; g.cancelScheduledValues(t); g.setTargetAtTime(.5, t, .02); g.setTargetAtTime(1, t + .25, .2); },
+  // Konuşma sürerken (time, low) müzik söz bitene kadar daha geride kalır; araya giren efekt onu erken yükseltmez.
+  duck(time = .25, low = .5) {
+    const g = this.bed?.duck.gain, t = this.ctx.currentTime; if (low < .5) this.talkEnd = t + time; if (!g) return; const talking = t < (this.talkEnd || 0);
+    g.cancelScheduledValues(t); g.setTargetAtTime(talking ? .3 : low, t, .02); g.setTargetAtTime(1, talking ? this.talkEnd : t + time, .2);
+  },
   // Her karede çağrılır. name boşsa müzik yumuşakça susar. soft: mikrofon açıkken hoparlörden ikinci kez kaydedilmesin diye kısılır. pace: hız çarpanı.
   music(name, soft = false, pace = 1) {
     const c = this.ctx; if (c.state !== 'running') return; const t = c.currentTime;

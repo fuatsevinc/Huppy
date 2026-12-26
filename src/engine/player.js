@@ -59,6 +59,7 @@ import './boxes.js';
 import './facts.js';
 import './mask.js';
 import './statue.js';
+import './fans.js';
 import './angle.js';
 import './graph.js';
 import './lever.js';

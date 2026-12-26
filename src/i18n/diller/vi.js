@@ -117,6 +117,7 @@ export default {
       boxes: 'Chạm vào giữa hai chấm',
       facts: 'Chạm thẻ đúng trước đối thủ',
       mask: 'Chạm vào món bạn thích',
+      fans: 'Chạm vào trò đùa hoặc cái trống',
       statue: 'Chạm vào nốt nhạc, giữ yên khi nhạc tắt',
       angles: 'Kéo hàm trên và thả ra ở đúng góc',
       graph: 'Bắt đầu từ vạch xanh rồi kéo ngón tay',
@@ -199,6 +200,7 @@ export default {
       lever: { agirlik: 'Đặt robot: từ 8 tuổi', destek: 'Dời điểm tựa: từ 10 tuổi', iki: 'Hai vật nặng: từ 11 tuổi' },
       graph: { dogru: 'Đường thẳng: từ 12 tuổi', parabol: 'Parabol: từ 13 tuổi', karisik: 'Tổng hợp: từ 14 tuổi' },
       angles: { kur: 'Có thước đo góc: từ 9 tuổi', goz: 'Ước lượng bằng mắt: từ 10 tuổi', eksik: 'Góc còn thiếu: từ 11 tuổi' },
+      fans: { title: 'Chọn màu của bạn', klasik: 'Cổ điển', serbest: 'Tự do' },
       statue: { kolay: 'Dễ: từ 4 tuổi', orta: 'Vừa: từ 6 tuổi', zor: 'Khó: từ 8 tuổi' },
       mask: { serbest: 'Tự do sáng tạo: từ 3 tuổi', hayvan: 'Hóa thành con vật: từ 4 tuổi', akilda: 'Ghi nhớ: từ 6 tuổi' },
       facts: { kolay: 'Robot dễ: từ 8 tuổi', zor: 'Robot khó: từ 11 tuổi', iki: 'Hai người chơi' },
@@ -738,6 +740,12 @@ export default {
       about: 'Nhìn vào gương nào: hôm nay bạn muốn là ai? Hãy chọn tai thỏ, vòi voi hoặc mũ cướp biển. Món đồ bay lên mặt bạn và chuyển động cùng bạn. Bạn có thể tự do thiết kế mặt nạ, hóa thành con vật được cho xem, hoặc ghi nhớ một mặt nạ rồi làm lại y hệt. Nếu không dùng camera, robot của chúng tôi sẽ đeo mặt nạ.',
       steps: ['Chọn phiên bản: tự do sáng tạo, hóa thành con vật hoặc ghi nhớ.', 'Đưa khuôn mặt vào camera.', 'Giữ ngón tay trên món bạn thích, nó sẽ bay lên mặt bạn. Nếu không dùng camera, chỉ cần chạm.', 'Khi mặt nạ xong, hãy tạo dáng và quay video nếu thích.'],
       tips: ['Nghiêng đầu thì đôi tai cũng nghiêng theo.', 'Khi hóa thành con vật, hãy xem tai nó nhọn hay tròn trước.', 'Để ghi nhớ, hãy đọc to từng món: tai, mũi, mũ.', 'Vòi voi rất hợp với mũ cướp biển!'],
+    },
+    fans: {
+      name: 'Chọc cười cổ động viên', how: 'Chọn trò đùa, vung tay và chọc robot cổ động viên cười',
+      about: 'Một robot cổ động viên quàng khăn, đội mũ len đang chờ bạn bên chiếc trống! Hãy đẩy bằng găng tay lò xo, xoay đầu robot như con quay, dùng giày đá bóng cho robot nhảy lên, ném bóng, ném cà chua hoặc mời bánh mì. Robot không hề đau và luôn đáp lại thành tiếng bằng một câu vui nhộn. Bong bóng lời thoại cho biết robot thích trò đùa nào. Làm đúng trò đó thì khán đài sẽ bùng nổ nhanh hơn. Hãy chọn màu của bạn và cả nhà thay phiên nhau chơi. Giọng nói của robot được tạo bằng AI.',
+      steps: ['Chọn màu và chế độ chơi.', 'Dùng tay chạm vào một trò đùa: găng tay, bàn tay, giày, bóng, cà chua hoặc bánh mì.', 'Vung tay thật nhanh về phía robot. Nếu không dùng camera, chỉ cần chạm vào trò đùa.', 'Làm trò đùa trong bong bóng, đổ đầy thanh niềm vui để khán đài reo hò.'],
+      tips: ['Trò đùa trong bong bóng được 5 điểm, trò khác được 1 điểm.', 'Làm mãi một trò thì robot sẽ buồn ngủ.', 'Bạn có thể ném bóng, cà chua và bánh mì từ xa.', 'Đừng quên đánh trống, tùng tùng!'],
     },
     statue: {
       name: 'Nhảy và hóa tượng', how: 'Bắt nốt nhạc khi nhạc vang lên, đứng yên khi nhạc tắt',

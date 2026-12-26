@@ -24,6 +24,7 @@ import { drawGate, drawThing } from '../engine/ages.js';
 import { drawEye, drawWorld, sceneFor } from '../engine/eyes.js';
 import { drawBoard, drawPiece } from '../engine/checkers.js';
 import { drawMan } from '../engine/chess.js';
+import { drawDrum, drawFan, tomato } from '../engine/fans.js';
 import { drawTruck } from '../engine/depot.js';
 const eyeScenes = {};
 
@@ -74,6 +75,7 @@ export const scenes = {
   lever: ['#57b9f0','#9ad97a','robot-sevinc ayı'],
   graph: ['#7a63e8','#ff9fc0','robot-sevinc'],
   angles: ['#a8e4ff','#2c8a3c','h-balik'],
+  fans: ['#6fd0ff','#d8432f','robot-uzgun robot-merhaba robot-tamam robot-uyku futbol boks'],
   statue: ['#a9dcff','#3c7fb8','robot-sevinc robot-merhaba nota heykel'],
   mask: ['#ffb3cf','#d6417f','robot-sevinc m-k-tavsan m-b-kedi m-parti m-k-fare m-b-ayi m-korsan m-k-kedi m-b-inek m-cicek'],
   facts: ['#7a5bd6','#2a1f66','ordek ayi roket g-saturn g-gunes h-penguen g-mars'],
@@ -532,6 +534,12 @@ export function paint(ctx, id, time, target) {
       // Timsah ağzını açar, balık atlar, ağız kapanır.
       const t=time, u=t%2.6, a=u<1.5?8+62*Math.min(1,u/.8):u<1.65?70-62*(u-1.5)/.15:8, f=Math.min(1,Math.max(0,(u-.8)/.7)), v={x:26,y:72}; x.beginPath(); x.moveTo(v.x,v.y); x.arc(v.x,v.y,50,0,-a*Math.PI/180,true); x.fillStyle='#e8506a'; x.fill(); x.beginPath(); x.moveTo(v.x,v.y); x.arc(v.x,v.y,20,0,-a*Math.PI/180,true); x.fillStyle='#ffe14d'; x.fill();
       if(u<1.6) draw('h-balik',98-f*42,70-f*14-sin(f*3.14)*26,20); croc(x,v,68,a,1,{t,happy:u>1.6}); break;
+    }
+    case 'fans': {
+      // Robot taraftara sırayla eldiven, top ve domates gelir; başı sallanır, şapkası zıplar.
+      const t=time, u=t%2.2, n=Math.floor(t/2.2)%3, tool=['glove','ball','tomato'][n], e=u-.5, f=Math.min(1,Math.max(0,u/.5)), X=4+f*42, Y=56-(n?sin(f*3.14)*16:0);
+      drawDrum(x,20,82,15,'#ffcb2e','#2456c9',t%1.1); drawFan(x,60,60,78,{a:'#ffcb2e',b:'#2456c9',t,re:e>=0?{tool,part:'head',dir:1,t:e}:null,talk:e>.3&&e<1.2,splats:n===2&&e>=0?[{part:'head',u:-.14,v:-.12,a:1,t:e}]:[]});
+      if(e<0){ x.save(); x.translate(X,Y); if(n===2) tomato(x,7); else if(n) draw('futbol',0,0,17); else draw('boks',0,0,21,1.57); x.restore(); } break;
     }
     case 'statue': {
       // Robot notalarla dans eder, sonra müzik susar: ortalık buz mavisi olur, yerinde heykeli durur.

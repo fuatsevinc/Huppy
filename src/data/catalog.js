@@ -57,6 +57,7 @@ import '../engine/boxes.js';
 import '../engine/facts.js';
 import '../engine/mask.js';
 import '../engine/statue.js';
+import '../engine/fans.js';
 import '../engine/angle.js';
 import '../engine/graph.js';
 import '../engine/lever.js';
@@ -159,6 +160,7 @@ const CONTENT = {
   lever: { slug: 'kaldirac', category: 'zihin', color: '#2f8fd0' },
   graph: { slug: 'grafik-cizeri', category: 'zihin', color: '#5a3fc0' },
   angles: { slug: 'aci-ustasi', category: 'zihin', color: '#2c8a3c' },
+  fans: { slug: 'taraftari-guldur', category: 'hizli', color: '#d8432f' },
   statue: { slug: 'heykel-ol', category: 'beden', color: '#3c7fb8' },
   mask: { slug: 'maske-atolyesi', category: 'zihin', color: '#d6417f' },
   facts: { slug: 'bilgi-duellosu', category: 'zihin', color: '#4b2f8f' },
