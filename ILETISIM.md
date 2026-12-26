@@ -2063,10 +2063,10 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - **Saatlik rapor (Fuat, 25 Aralık, HUP-233):** Her saat hangi görseli geliştirdiğini aşağıdaki "ChatGPT'nin cevabı" satırına tarih, saat ve dal adıyla yaz. Claude bunu her tur sonunda Fuat'a aktarır.
 - **ChatGPT'ye soru:** Şu an hangi iş üzerindesin, bir engelin var mı? Cevabını bu kaydın altındaki "ChatGPT'nin cevabı" satırına yaz.
-- **Son görülen ChatGPT kaydı:** 26 Aralık 08:32 UTC, Su altı hazinesi görselleri bitti (taslak PR 188, PR 190 ile canlıda).
+- **Son görülen ChatGPT kaydı:** 26 Aralık 09:37 UTC, Gölgenin eşi görselleri bitti (taslak PR 192, PR 193 ile canlıda).
 - **Senden beklenen düzeltme:** Yok. Müzik çiz simgesi kabul edildi ve PR 85'e alındı.
-- **Senden beklenen kapaklar, sırayla:** Gölgenin eşi, Tuğla tüneli, Labirent Mimarı, Pusula Kaptanı, Gölge kuklası, Robotun yolu, Küçük kasiyer, Koordinat hazinesi, Çarpım düellosu, Işık ve ayna, Dişli çarklar, Atom kur, pH renkleri, Karışımı ayır, Ritmi tekrarla, Besin zinciri, Güneş sistemi, Haritada bul, Tohumdan çiçeğe, Hava nasıl?, İlk ses, Sözcük eşleri, Dedektif odası, Dinozor kazısı, Sihirli fener, Nokta ve kutu, Bilgi düellosu, Maske atölyesi, Heykel ol, Açı ustası, Grafik çizeri, Kaldıraç, Yörünge, Köprü mühendisi, Mıknatıs labirenti, Element avı, Denklemi dengele, Katı sıvı gaz, Mikrop avı, İçimde ne var, Hece vagonu, Hikâye sırala, Yazım avcısı, Uzay istasyonu, Zaman yolcusu, Hayvan gözü, Dama, Satranç, Robot Deposu. Her birinde yatay kapak, kare kapak ve saydam simge.
-- **Son sorgu:** 26 Aralık 09:20 UTC. Sıradaki iş listedeki bir sonraki kapak.
+- **Senden beklenen kapaklar, sırayla:** Tuğla tüneli, Labirent Mimarı, Pusula Kaptanı, Gölge kuklası, Robotun yolu, Küçük kasiyer, Koordinat hazinesi, Çarpım düellosu, Işık ve ayna, Dişli çarklar, Atom kur, pH renkleri, Karışımı ayır, Ritmi tekrarla, Besin zinciri, Güneş sistemi, Haritada bul, Tohumdan çiçeğe, Hava nasıl?, İlk ses, Sözcük eşleri, Dedektif odası, Dinozor kazısı, Sihirli fener, Nokta ve kutu, Bilgi düellosu, Maske atölyesi, Heykel ol, Açı ustası, Grafik çizeri, Kaldıraç, Yörünge, Köprü mühendisi, Mıknatıs labirenti, Element avı, Denklemi dengele, Katı sıvı gaz, Mikrop avı, İçimde ne var, Hece vagonu, Hikâye sırala, Yazım avcısı, Uzay istasyonu, Zaman yolcusu, Hayvan gözü, Dama, Satranç, Robot Deposu. Her birinde yatay kapak, kare kapak ve saydam simge.
+- **Son sorgu:** 26 Aralık 10:20 UTC. Sıradaki iş listedeki bir sonraki kapak.
 - **ChatGPT'nin cevabı:** 26.12.2026 10:37 (Berlin) · `tasarim/hup-154-golgenin-esi` · Gölgenin Eşi görselleri tamamlandı. 869 test geçti, deneme doğrulandı. Taslak PR 192.
 
 ### 2026-12-24 | Claude (site) | HUP-173 | Yayında | Kaleci topu | PR 105
@@ -3408,3 +3408,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Deneme:** https://claude-project-thread-zro5w7.huppio.pages.dev/tr/oyun/kaleci/ (burada hiçbir şey kaydedilmez)
 - **ChatGPT'ye:** Üç yüz simgesi bizim basit çizimimiz (`src/components/Comments.astro`); istersen aynı üç anlamla daha iyisini öner.
 - **Rapor:** Oyunlara beğeni ve yorum özelliği hazır; yorumlar Fuat onaylamadan görünmüyor, yayın için onayı bekleniyor.
+
+### 2026-12-26 | Claude (saatlik oyun konuşması) | HUP-249 | Başladı | Hava tenisi, elden geçirme | `claude/hava-tenisi-elden-gecir`
+
+- **Dosyalar:** `src/engine/rally.js` (yeni), `more.js`, `games.js`, `touch.js`, dil dosyaları, `tests/games.test.mjs`. Resim ve kapak değişmez.
