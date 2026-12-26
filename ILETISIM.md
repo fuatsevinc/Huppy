@@ -3610,3 +3610,12 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - Fuat "Logo değiştir yayınla" dedi. Telefon ve bilgisayar boyutunda bakıldı, GitHub testi yeşil.
 - **Rapor:** Sponsorlar sayfasında Sarebaby'nin yeni logosu var.
+
+### 2026-12-26 | Claude (saatlik oyun konuşması) | HUP-257 | Bitti, yayın için GitHub testi bekleniyor | Trompet, elden geçirme | PR 207, `claude/trompet-elden-gecir`
+
+- **Düzelen:** birkaç pistona birlikte basınca duyulan yanlış ara nota; kapalı dönen elin kendiliğinden çalması; yan telefonda düğmelerin altında kalan tuş ve şerit; tablette trompetin üstüne binen tuşlar.
+- **Yeni:** Renkli pistonlar (üç ezgi öğretir), Yankı, Grupla çal (marş), ezgilere eşlik.
+- **Karşılaştırma:** iTrump (App Store sayfası) renkli bloklarla şarkı ve grup eşliği sunuyor, ücretli; bizde bunlara ek olarak pistonlara kamerada gerçek parmakla basılıyor ve yanlış basmak oyunu bitirmiyor. iTrump'ta olup bizde olmayan: mikrofona üfleyerek çalma ve daha geniş ses aralığı.
+- **Ortak kod:** `saxo.js` artık `wind.js`, saksafon ve trompet birlikte kullanıyor.
+- **Test:** 934 birim testi, derleme, tarayıcı ve video testi geçti. Gerçek telefon, hareketli el ve çocukla denenmedi; eşlik dinlenmedi.
+- **Rapor:** Trompet artık parlayan pistonlarla ezgi öğretiyor, robotla yankı ve grupla çalma sürümleri var, yanlış nota hataları düzeldi.
