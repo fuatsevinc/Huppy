@@ -17,7 +17,7 @@ export function read(text, known) {
 }
 
 export const react = (db, r) => query(db, 'INSERT INTO tepki VALUES (?, ?, ?, 1) ON CONFLICT DO UPDATE SET sayi = sayi + 1', r.gun, r.oyun, r.tepki);
-// Gizlilik metnindeki söz: bakılmayan yorum KEEP gün sonra silinir. Yorumlar her okunduğunda çalışır.
+// Gizlilik metnindeki söz: bakılmayan yorum KEEP gün sonra silinir. Yorumlar okununca ve günün ilk sayfa açılışında çalışır.
 export const sweep = db => query(db, "DELETE FROM yorum WHERE durum = 'bekliyor' AND gun < ?", day(KEEP));
 // false: sıra dolu. Aynı yazı ikinci kez gelirse yeni satır açılmaz.
 export async function write(db, r) {

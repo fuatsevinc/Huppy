@@ -9,6 +9,7 @@ import { DatabaseSync } from 'node:sqlite';
 import { MAX, address } from '../src/data/sponsor.js';
 import { day } from '../src/server/sayac.js';
 import { FULL, KEEP } from '../src/server/sponsor.js';
+import { onRequestPost as visit } from '../functions/api/sayac.js';
 import { onRequestPost as post } from '../functions/api/sponsor.js';
 import { onRequestGet as desk, onRequestPost as act } from '../functions/istatistik/sponsorlar.js';
 import { onRequestGet as stats } from '../functions/istatistik/index.js';
@@ -61,4 +62,9 @@ test('eski başvuru silinir, yer dolunca yenisi alınmaz, deneme adresinde kayde
   add.run(day(KEEP + 1), 'eski'); add.run(day(KEEP), 'sınırda'); await s.page(); assert.deepEqual(s.rows().map(r => r.marka), ['Örnek', 'sınırda']);
   for (let i = 2; i < FULL; i++) add.run(day(), 'm' + i); assert.deepEqual(await s.send({ marka: 'Yeni' }), [503, { hata: 'dolu' }]);
   delete s.env.DB; assert.deepEqual(await s.send(), [200, { tamam: true, deneme: true }]);
+});
+test('kimse başvurmasa da eski başvuru ve bakılmayan yorum günün ilk sayfa açılışında silinir', async () => {
+  const s = setup(), hit = () => visit({ env: s.env, request: new Request(HOST + '/api/sayac', { method: 'POST', body: '{"sayfa":true}', headers: { origin: HOST, 'user-agent': 'Mozilla/5.0 (iPhone)' } }) }), left = t => s.sql.prepare(`SELECT COUNT(*) AS n FROM ${t}`).get().n;
+  await s.send(); s.sql.prepare('UPDATE basvuru SET gun = ?').run(day(KEEP + 1)); const say = s.sql.prepare("INSERT INTO yorum (gun, oyun, dil, metin, durum) VALUES (?, 'a', 'tr', 'b', ?)"); say.run(day(61), 'bekliyor'); say.run(day(61), 'yayinda'); say.run(day(60), 'bekliyor');
+  await hit(); assert.equal(left('basvuru'), 0); assert.equal(left('yorum'), 2); await hit(); assert.equal(s.sql.prepare('SELECT acilis FROM sayfa').get().acilis, 2);
 });

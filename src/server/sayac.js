@@ -33,8 +33,8 @@ export const add = (db, r) => query(db, 'INSERT INTO oynanma VALUES (?, ?, ?, ?,
 // Bağlantıyla gelenler: kaç geliş, kaçında oyuna başlandı, kaç tur ve saniye. Hangi oyun olduğu kaynakla birlikte yazılmaz.
 export const visit = (db, r) => query(db, 'INSERT INTO ziyaret VALUES (?, ?, ?, ?, ?, ?) ON CONFLICT DO UPDATE SET acilis = acilis + excluded.acilis, basladi = basladi + excluded.basladi, tur = tur + excluded.tur, saniye = saniye + excluded.saniye', r.gun, r.kaynak, r.acilis || 0, r.basladi || 0, r.tur || 0, r.saniye || 0);
 
-// Sayfa açılışları: yalnızca günün toplamı. Hangi sayfa olduğu yazılmaz.
-export const open = (db, gun) => query(db, 'INSERT INTO sayfa VALUES (?, 1) ON CONFLICT DO UPDATE SET acilis = acilis + 1', gun);
+// Sayfa açılışları: yalnızca günün toplamı. Hangi sayfa olduğu yazılmaz. Günün ilk açılışında true döner.
+export const open = async (db, gun) => (await query(db, 'INSERT INTO sayfa VALUES (?, 1) ON CONFLICT DO UPDATE SET acilis = acilis + 1 RETURNING acilis', gun))[0].acilis === 1;
 
 // Oyunların listesi derlemede yazılır (src/pages/oyunlar.json.js); yeni oyun için burada bir şey değişmez.
 let list = null;
