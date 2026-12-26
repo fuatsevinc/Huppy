@@ -3,6 +3,7 @@
 import { Game, sprite } from './games.js';
 import { T } from '../i18n/oyun.js';
 import { STRUM_SONGS } from './strum.js';
+import { BOW_NOTES, BOW_SONGS, UP } from './bow.js';
 import { CHORDS as FRETS, COLORS, FREE, SHIFT, SONGS, chordName, chordNotes, fingering, noteName } from './music.js';
 const TAU = Math.PI * 2, INK = '#1c1430', none = (n = 6) => Array(n).fill(false), one = (k, n) => none(n).map((_, i) => i === k), hz = m => 440 * 2 ** ((m - 69) / 12);
 // Saksafonda öğrenilen ezgiler ve altı tuşun notaları, üstten alta ince sesten kalına.
@@ -13,16 +14,16 @@ export const SETTLE = .07, CHORD = .15, HELP = 3, LONGEST = 10;   // parmakları
 const DROP = [0, 2, 1, 3, 3, 5, 4, 6];   // pistonların notayı kaç yarım ses kalınlaştırdığı
 const SHOW = .44, REST = .16, STEP = 60 / 104 / 2, PATIENCE = 9;
 // Eşlik: her ölçüde bir akor (Do, La minör, Fa, Sol). Serbest notaların hepsi bu akorların üstüne oturur.
-const CHORDS = [[48, 60, 64], [45, 60, 64], [41, 60, 65], [43, 59, 62]], BASS = [0, null, null, 7, 0, null, 7, null], BEAT = ['kick', 'hat', 'snare', 'hat', 'kick', 'hat', 'snare', 'hat'], MARCH = ['kick', 'snare', 'hat', 'snare', 'kick', 'snare', 'hat', 'snare'];   // saksafonda caz, trompette marş
+const CHORDS = [[48, 60, 64], [45, 60, 64], [41, 60, 65], [43, 59, 62]], BASS = [0, null, null, 7, 0, null, 7, null], BEAT = ['kick', 'hat', 'snare', 'hat', 'kick', 'hat', 'snare', 'hat'], MARCH = ['kick', 'snare', 'hat', 'snare', 'kick', 'snare', 'hat', 'snare'];   // saksafonda caz, trompette ve kemanda marş
 
 Object.assign(Game.prototype, {
   windState() { return this.wind_ ||= { was: [], ids: [null, null], fresh: [0, 0], mute: [], key: '', since: 0, set: null, base: null, song: 0, i: 0, wrong: 0, won: -9, map: null, phase: 'rest', wait: 1, line: [], at: 0, miss: 0, best: 0, idle: 0, clock: 0, queued: -1, step: 0, left: 0, strum: null, band: null, glow: null, out: -1 }; },
   windNotes() {
-    const id = this.mode?.id; if (this.id === 'trumpet') return id === 'grup' ? HORN_BAND : HORN;
+    const id = this.mode?.id; if (this.id === 'violin') return BOW_NOTES; if (this.id === 'trumpet') return id === 'grup' ? HORN_BAND : HORN;
     return id === 'gercek' ? [71, 69, 67, 65, 64, 62] : id === 'ogren' ? LEARN[this.wind_?.song || 0][1] : FREE;
   },
-  windSongs() { return this.id === 'guitar' ? STRUM_SONGS : this.id === 'trumpet' ? HORN_LEARN : LEARN.map(l => l[0]); },
-  windList(Q = this.windState()) { return SONGS[this.windSongs()[Q.song]].notes.filter(n => n.m != null); },
+  windSongs() { return this.id === 'violin' ? BOW_SONGS : this.id === 'guitar' ? STRUM_SONGS : this.id === 'trumpet' ? HORN_LEARN : LEARN.map(l => l[0]); },
+  windList(Q = this.windState()) { const L = SONGS[this.windSongs()[Q.song]].notes.filter(n => n.m != null); return this.id === 'violin' ? L.map(n => n.m < 60 ? { ...n, m: n.m + 12 } : n) : L; },
   // Şimdi basılması beklenen tuş; yoksa null.
   windWant(Q = this.windState()) { const id = this.mode?.id; return id === 'ogren' ? this.windNotes().indexOf(this.windList(Q)[Q.i].m) : id === 'yanki' && Q.phase === 'play' && Q.miss ? Q.line[Q.at] : null; },
   sax(dt, hands) {
@@ -63,14 +64,15 @@ Object.assign(Game.prototype, {
     // Ezgi sürümünde her ölçünün akorunu gitar çalar.
     const S = this.tune; if (this.mode.song && S && S.i !== at) { const bar = S.list[S.i - 1].at / S.s.bar | 0; if (bar !== S.barAt || S.i === 1) { S.barAt = bar; this.windChord(S.s.acc[bar]); } }
   },
-  windChord(c) { if (c && c !== '-') try { chordNotes(c).forEach((k, i) => this.sound?.wire('akustik', k - 12, .2, i * .012)); } catch (e) { console.warn(e); } },
+  // up: çalgı ezgiyi kaç yarım ses yukarıdan çalıyorsa akor da o kadar kayar.
+  windChord(c, up = 0) { if (c && c !== '-') try { chordNotes(c).forEach((k, i) => this.sound?.wire('akustik', k - 12 + up, .2, i * .012)); } catch (e) { console.warn(e); } },
   windLearn(p, hits, Q) {
     const want = this.windWant(Q); if (Q.map && !p[Q.map.from]) Q.map = null;
     if (hits.length) {
       const help = !this.touch && Q.wrong >= HELP;
       if (hits.includes(want) || help) {
         if (!hits.includes(want)) Q.map = { from: hits[0], to: want };
-        Q.wrong = 0; const list = this.windList(Q), s = SONGS[this.windSongs()[Q.song]], bar = list[Q.i].at / s.bar | 0; if (bar !== Q.bar) { Q.bar = bar; this.windChord(s.acc[bar]); }
+        Q.wrong = 0; const list = this.windList(Q), s = SONGS[this.windSongs()[Q.song]], bar = list[Q.i].at / s.bar | 0; if (bar !== Q.bar) { Q.bar = bar; this.windChord(s.acc[bar], this.id === 'violin' ? UP : 0); }
         if (++Q.i === list.length) { Q.next = true; Q.won = this.clock; this.party = 6; this.endAt = this.clock; this.say('cheer'); Q.i = list.length - 1; }
       } else Q.wrong++;
     }
@@ -79,7 +81,7 @@ Object.assign(Game.prototype, {
     if (!Q.map) return p; const out = [...p]; out[Q.map.from] = false; out[Q.map.to] = true; return out;
   },
   // Sıradaki tuş bir öncekiyle aynı olmaz. İlk üç nota kolay tuşlardadır: saksafonda üstteki el, trompette tek piston.
-  windGrow(Q) { const last = Q.line.at(-1), most = this.id === 'guitar' ? FRETS.length : this.id === 'trumpet' && this.touch ? 8 : 6, from = Array.from({ length: Q.line.length < 3 ? 3 : most }, (_, i) => i).filter(i => i !== last); Q.line.push(from[Math.random() * from.length | 0]); },
+  windGrow(Q) { const last = Q.line.at(-1), most = this.id === 'violin' ? this.touch ? 5 : 4 : this.id === 'guitar' ? FRETS.length : this.id === 'trumpet' && this.touch ? 8 : 6, from = Array.from({ length: Q.line.length < 3 ? 3 : most }, (_, i) => i).filter(i => i !== last); Q.line.push(from[Math.random() * from.length | 0]); },
   windTell(Q, wait) { Object.assign(Q, { phase: 'rest', wait, at: 0, idle: 0 }); },
   windEcho(p, hits, dt, ready, Q) {
     while (Q.line.length < 2) this.windGrow(Q);
@@ -99,7 +101,7 @@ Object.assign(Game.prototype, {
   windBand(dt, Q) {
     Q.clock += dt; const next = Math.ceil(Q.clock / STEP); if (Q.queued < next - 2) Q.queued = next - 2;   // uzun duraklamadan sonra geride kalan notalar çalınmaz
     while ((Q.queued + 1) * STEP < Q.clock + .12) {
-      const i = ++Q.queued, k = i % 8, march = this.id === 'trumpet', d = (march ? MARCH : BEAT)[k], wait = Math.max(0, i * STEP - Q.clock) + (k % 2 && !march ? STEP * .2 : 0), [root, a, b] = CHORDS[(i / 8 | 0) % 4];
+      const i = ++Q.queued, k = i % 8, march = this.id !== 'sax', d = (march ? MARCH : BEAT)[k], wait = Math.max(0, i * STEP - Q.clock) + (k % 2 && !march ? STEP * .2 : 0), [root, a, b] = CHORDS[(i / 8 | 0) % 4];
       try { this.sound?.drum(d, d === 'hat' ? .22 : march && d === 'snare' ? .2 : .4, 'rock', wait); if (BASS[k] != null) this.sound?.note(hz(root + BASS[k]), .5, .5, wait); if (march ? k % 4 === 2 : k === 2 || k === 5) for (const m of [a, b]) this.sound?.note(hz(m), .15, .5, wait, 'marimba'); } catch (e) { console.warn(e); }
     }
     Q.step = Math.floor(Q.clock / STEP) % 32;
@@ -130,7 +132,7 @@ Object.assign(Game.prototype, {
       // Trompette hangi pistonlara basılacağını dairenin içindeki üç nokta gösterir.
       if (valves && k != null) for (let i = 0; i < 3; i++) { x.fillStyle = VALVES[k] & 1 << i ? '#fff' : '#1c143080'; x.beginPath(); x.arc(cx + (i - 1) * q * .56, y, q * .22, 0, TAU); x.fill(); } x.globalAlpha = 1; };
     const x0 = X + h * .75, span = w - h * .95; x.beginPath(); x.rect(x0 - h * .1, y - h, span + h * .2, h * 2); x.save(); x.clip();
-    if (id === 'ogren') { const chords = this.id === 'guitar', L = chords ? this.strumList(Q) : this.windList(Q), N = chords ? [] : this.windNotes(), c = span / 7, from = Math.max(0, Q.i - 1); Q.sc = (Q.sc ?? from) + (from - (Q.sc ?? from)) * .2; if (Math.abs(from - Q.sc) > 3) Q.sc = from; L.forEach((n, i) => { const cx = x0 + (i - Q.sc + .5) * c; if (cx < x0 - c || cx > x0 + span + c) return; const k = chords ? n.k : N.indexOf(n.m); disc(cx, k, i === Q.i && !Q.next, i < Q.i ? .35 : 1); if (i === Q.i && !Q.next && !valves) this.label(x, chords ? chordName(FRETS[k]) : noteName(n.m), cx, y, h * .3); }); }
+    if (id === 'ogren') { const chords = this.id === 'guitar', L = chords ? this.strumList(Q) : this.windList(Q), N = chords ? [] : this.windNotes(), c = span / 7, from = Math.max(0, Q.i - 1); Q.sc = (Q.sc ?? from) + (from - (Q.sc ?? from)) * .2; if (Math.abs(from - Q.sc) > 3) Q.sc = from; L.forEach((n, i) => { const cx = x0 + (i - Q.sc + .5) * c; if (cx < x0 - c || cx > x0 + span + c) return; const k = chords ? n.k : N.indexOf(n.m); disc(cx, k, i === Q.i && !Q.next, i < Q.i ? .35 : 1); if (i === Q.i && !Q.next && !valves) this.label(x, chords ? chordName(FRETS[k]) : this.id !== 'violin' ? noteName(n.m) : this.touch ? noteName(n.m + UP) : String(k), cx, y, h * .3); }); }
     else if (id === 'yanki') { const n = Q.line.length, c = Math.min(span / n, h * .85); Q.line.forEach((k, i) => { const now = i === Q.at && (Q.phase === 'tell' || Q.phase === 'play'), seen = Q.phase === 'tell' ? i <= Q.at : Q.phase === 'play' && i < Q.at; disc(x0 + span / 2 + (i - (n - 1) / 2) * c, seen ? k : null, now); }); }
     else for (let i = 0; i < 4; i++) disc(x0 + span * (i + .5) / 4, (Q.step / 8 | 0) === i ? Q.band : null, (Q.step / 8 | 0) === i, (Q.step / 8 | 0) === i ? .6 + .4 * beat : .7);
     x.restore(); x.drawImage(sprite(sad ? 'robot-uzgun' : happy || id === 'grup' ? 'robot-sevinc' : 'robot-merhaba'), X - r * .62, y - r * .55 - beat * h * .14, r, r);
