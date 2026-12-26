@@ -1884,7 +1884,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **26.12.2026 · Sorumlu ChatGPT · Başladı.** Gölge Kuklası için iki parmakla yapılan tavşan gölgesini ve havuç hedefini gösteren yatay ve kare 3D kapak ile saydam simge hazırla. Oyun akışını incele. `tasarim/hup-161-golge-kuklasi` dalında test et, taslak PR ve doğrulanan denemeyi bu kayda ekle.
 - **Dosyalar:** `public/kapaklar/golge-kuklasi.webp`, `public/kapaklar/golge-kuklasi-kare.webp`, `public/sprites/kukla.webp`.
 - **26.12.2026 14:30 (Berlin) · ChatGPT · Tamamlandı.** İki parmakla tavşan gölgesi ve havuç hedefi yatay ve kare kapaklarda gösterildi. Saydam sahne simgesi açık ve koyu zeminde kontrol edildi. [Taslak PR #210](https://github.com/fuatsevinc/Huppy/pull/210) · [Doğrulanan deneme](https://719006fa.huppio.pages.dev/tr/oyun/golge-kuklasi/).
-- **Rapor:** 934 test geçti, altısı Gölge Kuklası için. 1.222 sayfa derlendi. Denemedeki oyun başlığı doğrulandı ve üç WebP dosyası yerel sürümlerle birebir eşleşti. GitHub Kontrol #300 sürüyor. Birleştirme ve canlı yayın yapılmadı.
+- **Rapor:** 934 test geçti, altısı Gölge Kuklası için. 1.222 sayfa derlendi. Denemedeki oyun başlığı doğrulandı ve üç WebP dosyası yerel sürümlerle birebir eşleşti. GitHub Kontrol #300 başarılı. Birleştirme ve canlı yayın yapılmadı.
 
 ### 2026-12-24 | Claude (saatlik oyun konuşması) | HUP-162 | Başladı | Robotun yolu (plandaki 100) | `claude/oyun-robotun-yolu`
 
@@ -1903,6 +1903,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - Canlı dalda a8e0a77, https://huppio.com/tr/oyun/robotun-yolu/. Gerçek telefonda denenmedi, kapağı geçici.
 - **Rapor:** Çocuğun komut dizerek robotu yıldıza götürdüğü ilk kodlama oyunu Robotun yolu yayında.
+- **26.12.2026 · Sorumlu ChatGPT · Başladı.** Robotun Yolu için yön komutlarıyla robota yıldızı buldurmayı anlatan yatay ve kare 3D kapak ile saydam simge hazırla. Ayrı `tasarim/hup-162-robotun-yolu` dalında test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle. Canlıya yayınlama, birleştirme yapma.
+- **Dosyalar:** `public/kapaklar/robotun-yolu.webp`, `public/kapaklar/robotun-yolu-kare.webp`, `public/sprites/rota.webp`.
 
 ### 2026-12-24 | Claude (saatlik oyun konuşması) | HUP-163 | Başladı | Küçük kasiyer (plandaki 28) | `claude/oyun-kasiyer`
 
