@@ -24,7 +24,7 @@ export const FOOD_IDS = Object.keys(FOODS);
 const made = {};
 export function drawFood(x, id, r, bite = 0) {
   const N = 256; if (!made[id]) { const c = made[id] = document.createElement('canvas'), y = c.getContext('2d'); c.width = c.height = N; y.translate(N / 2, N / 2); y.scale(N / 128, N / 128); y.lineCap = y.lineJoin = 'round'; (FOODS[id] || FOODS.simit)(y); }
-  const s = r * 2.5; x.save(); if (bite > 0) { const hole = new Path2D(); hole.rect(-s, -s, s * 2, s * 2); for (let i = 0; i < 3; i++) { const q = Math.min(1, Math.max(0, bite * 3 - i)), R = r * .62 * q, X = r * [.75, .1, -.65][i], Y = r * [-.5, -.1, .25][i]; if (R > 0) { hole.moveTo(X + R, Y); hole.arc(X, Y, R, 0, TAU); } } x.clip(hole, 'evenodd'); } x.drawImage(made[id], -s / 2, -s / 2, s, s); x.restore();
+  const s = r * 2.5; x.save(); for (let i = 0; i < 3; i++) { const R = r * .62 * Math.min(1, Math.max(0, bite * 3 - i)); if (!R) break; const X = r * [.75, .1, -.65][i], Y = r * [-.5, -.1, .25][i], left = new Path2D(); left.rect(-s, -s, s * 2, s * 2); left.moveTo(X + R, Y); left.arc(X, Y, R, 0, TAU); x.clip(left, 'evenodd'); } x.drawImage(made[id], -s / 2, -s / 2, s, s); x.restore();
 }
 
 // ---- çalgılar. Hepsi X, Y ortasında r yarıçapına sığar; vurulan yer aynı kalır. hit: son vuruştan beri geçen saniye.
