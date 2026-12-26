@@ -3332,3 +3332,11 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - **Dosyalar:** `src/engine/moles.js` (yeni), `more.js`, `games.js`, dil dosyaları, `tests/games.test.mjs`. Resim ve kapak değişmez.
 - **Karşılaştırma:** Benzerlerinde tek düze oynanış ve oyunu durduran güçler eleştiriliyor (pocketgamer.com, appspy.com); aile incelemesi parayla açılan bölümleri, zorluğu ve köstebeğin canının yanmasını kaygı verici buluyor (commonsensemedia.org). Bizde köstebek yalnızca sersemler, her şey baştan açıktır; oyunu durdurmayan sürprizler ve sayı sıralama sürümü ekleniyor.
+
+### 2026-12-26 | Claude (saatlik oyun konuşması) | HUP-246 | Bitti, yayın için GitHub testi bekleniyor | Köstebek, elden geçirme | PR 189
+
+- **Düzelen:** Yoldan geçen elin ve kaybolup dönen elin kirpiye değmiş sayılması, başın tepesine değen parmağın sayılmaması, fare geçişinin vuruş sayılması, telefon dönünce köstebeklerin silinmesi.
+- **Yeni:** Usta (kask, saat, şölen), Sayılar (küçükten büyüğe) ve Sakin (3 yaş üstü) sürümleri.
+- **Deneme:** https://claude-kostebek-elden-gecir.huppio.pages.dev/tr/oyun/kostebek/
+- **Denenmeyen:** Gerçek telefon, vuran gerçek el, çocuk; çeviriler anadili konuşana okutulmadı.
+- **Rapor:** Köstebek'te artık sayıları sıraya dizdiren, kasklı köstebekli ve küçükler için sakin üç yeni sürüm var; el kirpiye haksız yere değmiş sayılmıyor.
