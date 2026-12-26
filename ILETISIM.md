@@ -1928,7 +1928,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Rapor:** Çocuğun hayvan müşterilere para ve para üstü verdiği Küçük kasiyer oyunu yayında.
 - **26.12.2026 · Sorumlu ChatGPT · Başladı.** Küçük Kasiyer için hayvan müşteriye para üstü vermeyi anlatan yatay ve kare 3D kapak ile saydam oyun simgesi hazırla. Ayrı `tasarim/hup-163-kucuk-kasiyer` dalında test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle. Canlıya yayınlama, birleştirme yapma.
 - **Dosyalar:** `public/kapaklar/kucuk-kasiyer.webp`, `public/kapaklar/kucuk-kasiyer-kare.webp`, `public/sprites/kasa.webp`.
-- **26.12.2026 16:30 (Berlin) · ChatGPT · Tamamlandı.** [Taslak PR #217](https://github.com/fuatsevinc/Huppy/pull/217) · [Doğrulanan deneme](https://a97b8b21.huppio.pages.dev/tr/oyun/kucuk-kasiyer/). 949 test geçti, 1.222 sayfa derlendi. Oyun başlığı ve üç WebP dosyasının yerel sürümlerle birebir eşleştiği doğrulandı. GitHub Kontrol #309 sürüyor. Gerçek cihaz, tarayıcı ve reklam testleri çalıştırılmadı. Birleştirme ve canlı yayın yapılmadı.
+- **26.12.2026 16:30 (Berlin) · ChatGPT · Tamamlandı.** [Taslak PR #217](https://github.com/fuatsevinc/Huppy/pull/217) · [Doğrulanan deneme](https://a97b8b21.huppio.pages.dev/tr/oyun/kucuk-kasiyer/). 949 test geçti, 1.222 sayfa derlendi. Oyun başlığı ve üç WebP dosyasının yerel sürümlerle birebir eşleştiği doğrulandı. GitHub Kontrol #309 başarılı. Gerçek cihaz, tarayıcı ve reklam testleri çalıştırılmadı. Birleştirme ve canlı yayın yapılmadı.
 - **Rapor:** Küçük Kasiyer için robotun tavşana para üstü verdiği yatay ve kare kapaklar ile saydam kasa simgesi hazırlandı.
 
 ### 2026-12-24 | Claude (saatlik oyun konuşması) | HUP-164 | Başladı | Koordinat hazinesi (plandaki 31) | `claude/oyun-koordinat`
@@ -1947,6 +1947,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - Canlı dalda cf247d1, https://huppio.com/tr/oyun/koordinat-hazinesi/. Gerçek telefonda denenmedi, kapağı geçici.
 - **Rapor:** Çocuğun iki sayıyla verilen yeri ızgarada bulup hazine çıkardığı Koordinat hazinesi oyunu yayında.
+- **26.12.2026 · Sorumlu ChatGPT · Başladı.** Koordinat Hazinesi için kum adasında iki koordinatın kesiştiği noktada hazine bulmayı gösteren yatay ve kare 3D kapak ile saydam harita simgesi hazırla. Ayrı `tasarim/hup-164-koordinat-hazinesi` dalında test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle. Canlıya yayınlama, birleştirme yapma.
+- **Dosyalar:** `public/kapaklar/koordinat-hazinesi.webp`, `public/kapaklar/koordinat-hazinesi-kare.webp`, `public/sprites/harita.webp`.
 
 ### 2026-12-24 | Claude (saatlik oyun konuşması) | HUP-165 | Başladı | Çarpım düellosu (plandaki 33) | `claude/oyun-carpim`
 
