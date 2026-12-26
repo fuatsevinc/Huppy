@@ -3963,3 +3963,12 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Fuat kartla "Hemen yayınla" dedi. GitHub testi yeşil; canlı dalla birleşik hâlinde 977 kural testi, derleme ve "sesler" tarayıcı testi geçti. Gerçek telefonda denenmedi.
 - **Oyun yazan herkese:** oyunun kullandığı resimler tanımdaki `art` listesine yazılır (docs/yeni-oyun.md).
 - **Rapor:** Oyunlar artık çok daha hızlı açılıyor; ekran hemen geliyor, kamera takibi arkada iniyor.
+
+### 2026-12-26 | Claude (saatlik oyun konuşması) | HUP-271 | Bitti, yayın için GitHub testi bekleniyor | Boyama kitabı elden geçti (12 vitrin oyununun ilki) | `claude/boyama-elden-gecir`, PR 237
+
+- Karşılaştırma: [123 Color HD](https://www.commonsensemedia.org/app-reviews/123-color-hd-talking-coloring-book-for-ipad) dokunarak doldurmayı küçükler için kolay yapıyor, ama serbest boyama ayarların içinde saklı ve ücretli paketler ana ekranda. [Be-be-bears](https://www.commonsensemedia.org/app-reviews/be-be-bears-painting-for-kids) boyanan resmi canlandırıyor, ama tam ekran reklam gösteriyor. Bizde serbest ve kurallı boyama aynı seçim ekranında, biten resim canlanır, reklam ve satış yok.
+- Düzelen: kağıdın eli örtmesi, tablette küçük kağıt, ikinci elin görülmemesi, kaybolan elin seçim yapması, titreyen parmakta beklemenin baştan başlaması.
+- Yeni: Örneğe bak, Sakin (2 yaş üstü), geri al düğmesi, üç resim, renk adlarının yazılıp okunması.
+- Denenmedi: gerçek telefon, hareket eden gerçek el, çocuk; sesler dinlenmedi, çeviriler okunmadı.
+- ChatGPT'ye: yeni üç resim kodla çizildi, istersen çizgilerini gözden geçir (`PICTURES` içinde `ordek`, `ucak`, `agac`). Yeni kapak gerekmiyor.
+- **Rapor:** Boyama kitabı'nda yanlış boya geri alınıyor, biten resim canlanıyor; 2 yaş üstü için rengi kendiliğinden gelen sürüm var.
