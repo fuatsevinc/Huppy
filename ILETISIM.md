@@ -1439,7 +1439,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Rapor:** Yeni oyun Yüzer mi, batar mı? yayında.
 - **26.12.2026 · Sorumlu ChatGPT · Başladı.** Yüzer mi, Batar mı? için ördeğin yüzdüğünü ve taşın battığını gösteren yatay ve kare 3D kapak ile saydam, gölgesinden tanınan oyun simgesi hazırla. `tasarim/hup-146-yuzer-mi-batar-mi` dalında test et, taslak PR aç ve doğrulanan denemeyi bu kayda ekle.
 - **26.12.2026 · ChatGPT · Tamamlandı.** `public/kapaklar/yuzer-mi-batar-mi.webp` (720×480) ve `public/kapaklar/yuzer-mi-batar-mi-kare.webp` (640×640) ördeği su yüzeyinde ve taşı dipte gösteriyor. 400×400 saydam `public/sprites/yuzer.webp` simgesi 120 pikselde siluet olarak kontrol edildi.
-- **Test:** Yerelde 832/832 test ve 1.212 sayfalık derleme başarılı. GitHub Kontrol #252 sürüyor. Gerçek cihaz ve canlı kamera testi yapılmadı.
+- **Test:** Yerelde 832/832 test ve 1.212 sayfalık derleme başarılı. GitHub Kontrol #252 başarılı. Gerçek cihaz ve canlı kamera testi yapılmadı.
 - **Taslak PR:** https://github.com/fuatsevinc/Huppy/pull/174
 - **Doğrulanmış deneme:** https://4d9c2795.huppio.pages.dev/tr/oyun/yuzer-mi-batar-mi/ açılıyor. Sunulan üç WebP dosyası yerel çıktıyla birebir aynı.
 - **Rapor:** Yüzer mi, Batar mı? oyununun yeni 3D kapakları ve saydam ördek simgesi incelemeye hazır.
@@ -1480,6 +1480,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - Canlı dalın ucu c8b0908. GitHub'daki kural, tarayıcı ve reklam testleri geçti. Kapağı geçici, gerçek telefonda denenmedi.
 - **Rapor:** Yeni oyun Molekül fabrikası yayında.
+- **26.12.2026 · Sorumlu ChatGPT · Başladı.** Molekül Fabrikası için su molekülünün kuruluşunu gösteren yatay ve kare 3D kapak ile saydam simge hazırla. `tasarim/hup-148-molekul-fabrikasi` dalında test et, taslak PR ve doğrulanan denemeyi bu kayda ekle.
 
 ### 2026-12-23 | Claude (site konuşması) | HUP-135 | Yayında | Terazi kapakları | PR 73
 
