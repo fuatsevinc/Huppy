@@ -3576,3 +3576,15 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - Fuat karar kartında "Yayınla" dedi. Kod incelendi, canlı dalla birleşiminde 928 kural testi geçti. Silme gerçek veritabanında gözlenmedi.
 - **Rapor:** 180 günü geçen sponsor başvuruları ve 60 gün bakılmayan yorumlar artık her gün kendiliğinden siliniyor.
+
+### 2026-12-26 | Claude (sponsor konuşması) | HUP-250 | Logo değişti, canlıya alınacak | Sarebaby'nin yeni logosu
+
+- **Fuat'ın komutu:** "Logo değiştir yayınla". Yalnızca `src/config/site.js` ve `public/sponsor-logo/` değişti.
+- **Rapor:** Sarebaby'nin yeni logosu sponsorlar sayfasına kondu, testler bitince yayına girecek.
+
+### 2026-12-26 | Claude (sponsor konuşması) | HUP-255 | Başladı | Sponsor alanı fiyatı ve PayPal ile ödeme
+
+- **Fuat'ın komutu:** Sponsor olmak isteyenler PayPal ile ödeyebilsin; fiyat için öneri hazırlansın, "En ideal nasıl ise öyle yapalım".
+- **Yol:** Ödeme başvuru kabul edilince PayPal faturasıyla alınır. Siteye PayPal kodu ve hesap adresi konmaz.
+- **Dosyalar:** `src/pages/[lang]/sponsorlar.astro`, `src/i18n/sponsorlar.js`, `src/config/site.js`, `src/scripts/sponsor.js`, `src/server/sponsor.js`, `docs/sponsorlar.md`, testler
+- **Rapor:** Sponsor sayfasına alan fiyatları ve ödeme adımları ekleniyor, yayın Fuat'ın onayıyla.
