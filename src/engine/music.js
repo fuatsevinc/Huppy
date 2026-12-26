@@ -20,7 +20,7 @@ export const SONGS = {
   jingle: { bpm: 168, bar: 4, mel: 'E4 E4 E4*2 E4 E4 E4*2 E4 G4 C4*1.5 D4*.5 E4*4 F4 F4 F4*1.5 F4*.5 F4 E4 E4 E4*.5 E4*.5 E4 D4 D4 E4 D4*2 G4*2 E4 E4 E4*2 E4 E4 E4*2 E4 G4 C4*1.5 D4*.5 E4*4 F4 F4 F4*1.5 F4*.5 F4 E4 E4 E4*.5 E4*.5 G4 G4 F4 D4 C4*4', acc: 'C C C C F C D G C C C C F C G C' },
   nese: { bpm: 116, bar: 4, mel: 'E4 E4 F4 G4 G4 F4 E4 D4 C4 C4 D4 E4 E4*1.5 D4*.5 D4*2 E4 E4 F4 G4 G4 F4 E4 D4 C4 C4 D4 E4 D4*1.5 C4*.5 C4*2 D4 D4 E4 C4 D4 E4*.5 F4*.5 E4 C4 D4 E4*.5 F4*.5 E4 D4 C4 D4 G3*2 E4 E4 F4 G4 G4 F4 E4 D4 C4 C4 D4 E4 D4*1.5 C4*.5 C4*2', acc: 'C G C G C G C C G G G G C G C C' },
   yildiz: { bpm: 104, bar: 4, mel: 'C4 C4 G4 G4 A4 A4 G4*2 F4 F4 E4 E4 D4 D4 C4*2 G4 G4 F4 F4 E4 E4 D4*2 G4 G4 F4 F4 E4 E4 D4*2 C4 C4 G4 G4 A4 A4 G4*2 F4 F4 E4 E4 D4 D4 C4*2', acc: 'C F F C C G C G C F F C' },
-  saints: { bpm: 152, bar: 4, mel: 'R C4 E4 F4 G4*4 R C4 E4 F4 G4*4 R C4 E4 F4 G4*2 E4*2 C4*2 E4*2 D4*4 E4 E4 D4*2 C4*3 C4 E4*2 G4*2 G4 F4*3 R E4*1 F4*2 G4*2 E4*2 C4*2 D4*2 C4*4', acc: 'C C C C C C G G C C F F C G C' },
+  saints: { bpm: 152, bar: 4, mel: 'R C4 E4 F4 G4*4 R C4 E4 F4 G4*4 R C4 E4 F4 G4*2 E4*2 C4*2 E4*2 D4*4 E4 E4 D4*2 C4*3 C4 E4*2 G4*2 G4 F4*3 R E4*1 F4*2 G4*2 E4*2 C4*2 D4*2 C4*4', acc: 'C C C C C C C G C C C F F C G C' },
   elise: { bpm: 132, bar: 3, mel: 'R*2 E5*.5 D#5*.5 ' + ELISE + E8('E4 G#4 B4') + ' C5*1.5 ' + E8('E4 E5 D#5') + ' ' + ELISE + E8('E4 C5 B4') + ' A4*1.5 ' + E8('B4 C5 D5') + ' E5*1.5 ' + E8('G4 F5 E5') + ' D5*1.5 ' + E8('F4 E5 D5') + ' C5*1.5 ' + E8('E4 D5 C5') + ' B4*2 ' + E8('E5 D#5') + ' ' + ELISE + E8('E4 G#4 B4') + ' C5*1.5 ' + E8('E4 E5 D#5') + ' ' + ELISE + E8('E4 C5 B4') + ' A4*3', acc: '- - Am E Am - Am E Am C G Am E - Am E Am - Am E Am' },
   turk: { bpm: 104, bar: 2, mel: Array(2).fill(E16('B4 A4 G#4 A4') + ' C5*.5 R*.5 ' + E16('D5 C5 B4 C5') + ' E5*.5 R*.5 ' + E16('F5 E5 D#5 E5 B5 A5 G#5 A5 B5 A5 G#5 A5') + ' C6 ' + E8('A5 C6 B5 A5 G5 A5 B5 A5 G5 A5 B5 A5 G5 F#5') + ' E5').join(' '), acc: 'Am Am Am Am Em Em B Em Am Am Am Am Em Em B Em' },
   cancan: { bpm: 138, bar: 4, mel: Array(3).fill('C5*2 ' + E8('D5 F5 E5 D5') + ' G5 G5 ' + E8('G5 A5 E5 F5') + ' D5 D5 ' + E8('D5 F5 E5 D5 C5 C6 B5 A5 G5 F5 E5 D5')).join(' ') + ' C5*4', acc: 'C C G C C C G C C C G C C' },
@@ -37,9 +37,9 @@ GAMES.splice(GAMES.findIndex(g => g.id === 'drums'), 0,
   { id: 'trumpet', icon: 'trompet', free: true, fingers: true, held: true, music: true, art: ['robot-merhaba', 'robot-sevinc', 'robot-uzgun'],   // kuralları wind.js içinde
     kinds: [{ id: 'altin' }, { id: 'gumus' }, { id: 'kirmizi' }],
     modes: [{ id: 'serbest' }, { id: 'ogren', how: 'hornLearn', row: true }, { id: 'yanki', how: 'saxEcho', row: true }, { id: 'grup', how: 'saxBand', row: true }, { id: 'gercek' }, ...songs('saints', 'jingle', 'nese', 'cancan')] },
-  { id: 'guitar', icon: 'gitar', free: true, held: true, fingers: true, music: true,
+  { id: 'guitar', icon: 'gitar', free: true, held: true, fingers: true, music: true, art: ['robot-merhaba', 'robot-sevinc', 'robot-uzgun'],   // kuralları strum.js içinde
     kinds: [{ id: 'akustik' }, { id: 'elektro' }, { id: 'baglama' }, { id: 'ukulele' }],
-    modes: [{ id: 'serbest' }, { id: 'tek' }, ...songs('nese', 'jingle', 'elise', 'jacques', 'turk')] },
+    modes: [{ id: 'serbest' }, { id: 'ogren', how: 'strumLearn', row: true }, { id: 'yanki', how: 'strumEcho', row: true }, { id: 'grup', how: 'strumBand', row: true }, { id: 'tek' }, ...songs('nese', 'jingle', 'elise', 'jacques', 'turk')] },
   { id: 'violin', icon: 'keman', free: true, fingers: true, held: true, music: true,
     kinds: [{ id: 'klasik' }, { id: 'elektro' }, { id: 'cocuk' }],
     modes: [{ id: 'neseli' }, { id: 'duygulu' }, { id: 'dogu' }, ...songs('nese', 'yildiz', 'elise', 'jacques')] },
@@ -57,10 +57,12 @@ const hz = m => 440 * 2 ** ((m - 69) / 12);
 Object.assign(Sound.prototype, {
   // Üflemeli ve yaylı çalgılar: tuş basılı kaldıkça süren ses.
   // Gerilmiş tel (Karplus-Strong). Örnekler bir kez hesaplanır, sonra hızı değiştirilerek çalınır.
-  wire(kind, m, vol, wait = 0) {
+  // string: aynı tele yeniden vurulunca eski ses susar; verilmezse sesler üst üste biner.
+  wire(kind, m, vol, wait = 0, string = null) {
     const c = this.ctx, sr = c.sampleRate, near = Math.round(m / 3) * 3, id = kind + near, K = { akustik: [.4985, .45, 2.6], elektro: [.4996, .3, 3.2], baglama: [.4982, .1, 1.7], ukulele: [.4968, .55, 1.3] }[kind]; this.wires ||= {};
     if (!this.wires[id]) { const p = Math.round(sr / hz(near)), n = sr * K[2] | 0, b = c.createBuffer(1, n, sr), d = b.getChannelData(0); let q = 0; for (let i = 0; i < p; i++) { q = q * K[1] + (Math.random() * 2 - 1) * (1 - K[1]); d[i] = q * (i < p * .12 ? 1.3 : 1); } for (let i = p; i < n; i++) d[i] = (d[i - p] + d[i - p + (i > p ? -1 : 0)]) * K[0]; let top = 0; for (const v of d) top = Math.max(top, Math.abs(v)); for (let i = 0; i < n; i++) d[i] = d[i] / top * Math.min(1, (n - i) / 3000); this.wires[id] = { b, f: sr / (p + .5) }; }
-    const w = this.wires[id], g = c.createGain(), t = c.currentTime + wait; g.gain.value = vol; g.connect(kind === 'elektro' ? this.amp() : this.bus);
+    const w = this.wires[id], g = c.createGain(), t = c.currentTime + wait; mute = c.createGain(); g.gain.value = vol; g.connect(mute).connect(kind === 'elektro' ? this.amp() : this.bus);
+    if (string != null) { const old = (this.plucked ||= {})[string]; if (old) old.gain.setTargetAtTime(0, t, .012); this.plucked[string] = mute; }
     for (const cents of kind === 'baglama' ? [0, 7] : [0]) { const s = c.createBufferSource(); s.buffer = w.b; s.playbackRate.value = hz(m) / w.f * 2 ** (cents / 1200); s.connect(g); s.start(t); }
     if (kind === 'elektro') { g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.001, t + 3); }
   },
@@ -147,7 +149,7 @@ Object.assign(Game.prototype, {
   // Ezgi sürümü: her basışta sıradaki nota gelir. Yapılan ve kalan notalar üstte bir çizgide görünür.
   songNext() { const S = this.tune ||= { s: SONGS[this.mode.song], i: 0, list: SONGS[this.mode.song].notes.filter(n => n.m != null) }; if (S.i >= S.list.length) S.i = 0; const n = S.list[S.i++]; S.at = this.clock; if (S.i === S.list.length) { S.won = this.clock; this.party = 6; this.endAt = this.clock; this.say('cheer'); } return n.m; },
   drawTune(x) {
-    if (!this.mode?.song) return; const { U, W, H } = this, S = this.tune || { s: SONGS[this.mode.song], i: 0, list: SONGS[this.mode.song].notes.filter(n => n.m != null) }, y0 = H > W ? H * .2 : H * .135, w = Math.min(W * .62, U * .95), mid = this.id === 'sax' || this.id === 'trumpet' ? this.windMid(w) : W / 2, x0 = mid - w / 2, h = U * .1, gap = w / 8; S.sc = (S.sc ?? S.i) + (S.i - (S.sc ?? S.i)) * .2;
+    if (!this.mode?.song) return; const { U, W, H } = this, S = this.tune || { s: SONGS[this.mode.song], i: 0, list: SONGS[this.mode.song].notes.filter(n => n.m != null) }, y0 = H > W ? H * .2 : H * .135, w = Math.min(W * .62, U * .95), mid = this.id === 'sax' || this.id === 'trumpet' || this.id === 'guitar' ? this.windMid(w) : W / 2, x0 = mid - w / 2, h = U * .1, gap = w / 8; S.sc = (S.sc ?? S.i) + (S.i - (S.sc ?? S.i)) * .2;
     x.fillStyle = '#0d0a16a8'; x.beginPath(); x.roundRect(x0 - U * .02, y0 - h * .75, w + U * .04, h * 1.5, U * .03); x.fill(); x.save(); x.beginPath(); x.rect(x0, y0 - h, w, h * 2); x.clip(); x.fillStyle = '#ffffff30'; x.fillRect(x0 + gap * 1.5 - U * .034, y0 - h * .7, U * .068, h * 1.4);
     const lo = Math.min(...S.list.map(n => n.m)), hi = Math.max(...S.list.map(n => n.m)); S.list.forEach((n, i) => { const X = x0 + gap * (1.5 + i - S.sc); if (X < x0 - gap || X > x0 + w + gap) return; const Y = y0 + h * .5 - (n.m - lo) / (hi - lo || 1) * h, r = U * (i === S.i ? .02 : .014); x.globalAlpha = i < S.i ? .35 : 1; x.fillStyle = i === S.i ? '#ffcb2e' : '#fff'; x.beginPath(); x.ellipse(X, Y, r * 1.2, r, -.3, 0, TAU); x.fill(); }); x.restore(); x.globalAlpha = 1;
     if (S.won && this.clock - S.won < 3) this.label(x, T.tuneDone, mid, y0 + h * 1.35, U * .05, '#7dff9b');
@@ -171,31 +173,35 @@ Object.assign(Game.prototype, {
   tapsDraw(x) { const g = this.held; if (!g) return; const hs = [g.up, g.low]; g.press.forEach((on, i) => { const h = hs[i / 4 | 0]; if (!on || !h || i % 4 > 2 && this.id !== 'violin') return; const p = h.l[[8, 12, 16, 20][i % 4]], c = COLORS[(i / 4 | 0) * 3 + i % 4] || '#fff', r = h.hs * .2; x.strokeStyle = '#fff'; x.fillStyle = c; x.lineWidth = r * .22; x.globalAlpha = .85; x.beginPath(); x.arc(p.x, p.y, r * .62, 0, TAU); x.fill(); x.stroke(); x.globalAlpha = 1; }); },
 
   // ---- gitar ailesi: soldaki el sapta akor seçer, sağdaki el tellere vurur
-  guitar(dt, hands) {
-    if (this.touch) return this.guitarTouch(dt);
+  guitar(dt, hands) { if (this.touch) this.guitarTouch(dt); else this.guitarHands(dt, hands); this.strumTick(dt, this.touch || hands.length > 1); },
+  guitarHands(dt, hands) {
     const g = this.grip(hands, dt, 'x', 1.6), unit = g.size / 9.5, L = GUITAR[this.kind.id], D = Math.hypot(g.A.x - g.B.x, g.A.y - g.B.y) / unit, t = clamp((D - L.near) / (L.far - L.near), 0, .999); g.angle = Math.atan2(g.B.y - g.A.y, g.B.x - g.A.x);
     const z = t * 5; if (this.zone == null || Math.abs(z - this.zone - .5) > .62) this.zone = Math.min(4, z | 0); const h = g.low; this.buzz = (this.buzz || 0) * Math.exp(-dt * 3);
-    if (!h) { this.was = null; return; } const nx = -Math.sin(g.angle), ny = Math.cos(g.angle), n = STRINGS[this.kind.id], gap = unit * .62, off = p => (p.x - g.B.x) * nx + (p.y - g.B.y) * ny;
+    // Gözden kaybolan elin yeri tahmindir; geri sıçraması tele vurmak sayılmaz.
+    if (!h || h.lost) { this.was = null; return; } const nx = -Math.sin(g.angle), ny = Math.cos(g.angle), n = STRINGS[this.kind.id], gap = unit * .62, off = p => (p.x - g.B.x) * nx + (p.y - g.B.y) * ny;
     const tip = { x: (h.l[8].x + h.l[12].x) / 2, y: (h.l[8].y + h.l[12].y) / 2 }, d = off(tip), was = this.was; this.was = { d, id: h.id }; if (!was || was.id !== h.id) return; const v = Math.abs(d - was.d) / Math.max(dt, .001) / this.U, vol = clamp(.25 + v * .22, .3, .8), dir = Math.sign(d - was.d);
-    if (this.mode.id === 'tek') { for (let i = 0; i < n; i++) { const y = (i - (n - 1) / 2) * gap * 1.9; if ((was.d - y) * (d - y) < 0 && v > .12) this.pick(i, vol, dir); } return; }
+    if (this.mode.id === 'tek') { if (v > .12) this.sweep(was.d, d, gap * 1.9, vol); return; }
     // Telin üstünden hızlı geçiş vuruştur; aynı geçiş iki kez sayılmaz.
     if (was.d * d <= 0 && was.d !== d && v > .3 && this.clock > (this.cool || 0)) { this.cool = this.clock + .11; this.strum(vol, dir); }
   },
-  pick(i, vol, dir) { this.strike([notesOf(CHORDS[this.zone], this.kind.id)[i]], vol, dir, i); },
+  pick(i, vol, dir, wait = 0) { this.strike([notesOf(CHORDS[this.zone], this.kind.id)[i]], vol, dir, i, wait); },
+  // Parmağın o ile d arasında geçtiği teller, geçiş sırasıyla çalar.
+  sweep(o, d, gap, vol) { const n = STRINGS[this.kind.id], dir = Math.sign(d - o), L = Array.from({ length: n }, (_, i) => i).filter(i => { const y = (i - (n - 1) / 2) * gap; return o < y !== d < y; }); (dir < 0 ? L.reverse() : L).forEach((i, j) => this.pick(i, vol, dir, j * .02)); },
   // Bir vuruş: ezgide sıradaki nota, serbest sürümde seçili akor.
   strum(vol, dir) {
+    if (this.mode.id === 'ogren' || this.mode.id === 'yanki' || this.mode.id === 'grup') { this.windState().strum = { k: this.zone ?? 0, vol, dir }; return; }
     if (this.mode.song) { const m = this.songNext(), S = this.tune, at = S.list[S.i - 1].at, bar = at / S.s.bar | 0; this.strike([m], .8, dir, 0); if (bar !== S.barAt) { S.barAt = bar; const c = S.s.acc[bar]; if (c && c !== '-') try { chordNotes(c).forEach((k, i) => this.sound?.wire(this.kind.id, k - 12, .22, i * .012)); } catch (e) { console.warn(e); } } } else this.strike(notesOf(CHORDS[this.zone], this.kind.id), vol, dir);
   },
-  strike(notes, vol, dir, one = null) { const L = dir > 0 ? notes : [...notes].reverse(); try { L.forEach((m, i) => this.sound?.wire(this.kind.id, m, vol * (notes.length > 1 ? .42 : .75), i * .016)); } catch (e) { console.warn(e); } this.buzz = 1; this.hitOne = one; this.puff = { m: notes.at(-1), c: COLORS[one ?? this.zone] || '#fff' }; },
+  strike(notes, vol, dir, one = null, wait = 0, chord = this.zone) { const L = notes.map((m, i) => [m, one ?? i]); if (dir < 0) L.reverse(); try { L.forEach(([m, s], i) => this.sound?.wire(this.kind.id, m, vol * (notes.length > 1 ? .42 : .75), wait + i * .016, s)); } catch (e) { console.warn(e); } this.buzz = 1; this.hitOne = one; this.puff = { m: notes.at(-1), c: COLORS[one ?? chord] || '#fff' }; },
   guitarDraw(x, dt) {
     const g = this.held, { U } = this; const s = this.drawHeld(x, 'guitar', this.kind.id, [], 9.5, (s, k) => s.pin(s.rig.b, g.B, g.angle || 0, k, g.idle > .3 ? g.yaw : clamp(g.yaw, -.35, .35), g.pitch * .5));
     if (s) {
       // Titreşen teller ve saptaki akor bölgeleri.
       x.save(); x.globalCompositeOperation = 'lighter'; if (this.buzz > .03) s.rig.strings.forEach(([a, b], i) => { if (this.hitOne != null && this.hitOne !== i) return; const p = s.spot(a), q = s.spot(b), L = Math.hypot(q.x - p.x, q.y - p.y) || 1, w = Math.sin(this.clock * 90 + i * 2) * U * .009 * this.buzz; x.strokeStyle = COLORS[i % 6]; x.globalAlpha = this.buzz * .9; x.lineWidth = U * .005; x.beginPath(); x.moveTo(p.x, p.y); x.quadraticCurveTo((p.x + q.x) / 2 - (q.y - p.y) / L * w * 2, (p.y + q.y) / 2 + (q.x - p.x) / L * w * 2, q.x, q.y); x.stroke(); }); x.restore();
-      if (!this.mode.song && !this.touch) { const L = GUITAR[this.kind.id], c = Math.cos(g.angle), q = Math.sin(g.angle), k = g.size / 9.5; for (let i = 0; i < 5; i++) { const d = (L.near + (L.far - L.near) * (i + .5) / 5) * k, on = i === this.zone, X = g.B.x - c * d + q * U * .085, Y = g.B.y - q * d - c * U * .085; x.globalAlpha = on ? 1 : .6; x.fillStyle = COLORS[i]; x.strokeStyle = '#fff'; x.lineWidth = U * .005; x.beginPath(); x.arc(X, Y, U * (on ? .042 : .026), 0, TAU); x.fill(); if (on) { x.stroke(); this.label(x, chordName(CHORDS[i]), X, Y, U * .034); } } x.globalAlpha = 1; }
+      if (!this.mode.song && !this.touch) { for (let i = 0; i < 5; i++) { const on = i === this.zone, { x: X, y: Y } = this.chordSpot(i); x.globalAlpha = on ? 1 : .6; x.fillStyle = COLORS[i]; x.strokeStyle = '#fff'; x.lineWidth = U * .005; x.beginPath(); x.arc(X, Y, U * (on ? .042 : .026), 0, TAU); x.fill(); if (on) { x.stroke(); this.label(x, chordName(CHORDS[i]), X, Y, U * .034); } } x.globalAlpha = 1; }
       if (this.puff) { this.fly(s.spot(s.rig.bell), this.puff.m, this.puff.c); this.puff = null; }
     }
-    this.drawNotes(x, dt); this.drawTune(x); this.askHands(x);
+    this.drawNotes(x, dt); this.drawTune(x); this.askHands(x); this.strumShow(x);
   },
 
   // ---- keman: soldaki el sapta parmaklarıyla notayı, sağdaki el yayın hızıyla sesi belirler
@@ -258,7 +264,7 @@ function bead(x, X, Y, r, c) { let b = beads[c]; if (!b) { b = beads[c] = docume
 // near, far: akor bölgesinin modeldeki uzaklığı; gap: iki tel arası.
 export const GUITAR = { akustik: { near: 13, far: 31, gap: .8 }, elektro: { near: 11, far: 31, gap: .78 }, baglama: { near: 11, far: 32, gap: .58 }, ukulele: { near: 8, far: 20, gap: .97 } }, STRINGS = { akustik: 6, elektro: 6, baglama: 6, ukulele: 4 };
 export const CHORDS = ['C', 'G', 'Am', 'F', 'Dm'], VOICE = { C: [48, 52, 55, 60, 64, 67], G: [43, 47, 50, 55, 59, 67], Am: [45, 52, 57, 60, 64, 69], F: [41, 48, 53, 57, 60, 65], Dm: [50, 57, 62, 65, 69, 74] };
-const notesOf = (c, kind) => { const v = VOICE[c]; return kind === 'elektro' ? [v[0], v[0] + 7, v[0] + 12, v[0] + 19, v[0] + 24, v[0] + 31] : kind === 'baglama' ? [v[0], v[0] + 7, v[0] + 12, v[0] + 12, v[0] + 19, v[0] + 24] : kind === 'ukulele' ? v.slice(2).map(m => m + (m < 60 ? 12 : 0)) : v; };
+export const notesOf = (c, kind) => { const v = VOICE[c]; return kind === 'elektro' ? [v[0], v[0] + 7, v[0] + 12, v[0] + 19, v[0] + 24, v[0] + 31] : kind === 'baglama' ? [v[0], v[0] + 7, v[0] + 12, v[0] + 12, v[0] + 19, v[0] + 24] : kind === 'ukulele' ? v.slice(2).map(m => m + (m < 60 ? 12 : 0)) : v; };
 export const chordNotes = c => { const r = 48 + STEP[c[0]] + (c[1] === '#' ? 1 : 0), m = c.endsWith('m'); return [r, r + (m ? 3 : 4), r + 7]; };
 export const SCALES = { neseli: [67, 69, 71, 74, 76], duygulu: [69, 72, 74, 76, 79], dogu: [69, 70, 73, 74, 76] };
 

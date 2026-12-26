@@ -9,6 +9,7 @@ import { bodyAt } from '../src/engine/body.js';
 import { Touch, TOUCH } from '../src/engine/touch.js';
 import '../src/engine/handsfree.js';
 import { HELP as SAX_HELP, LEARN as SAX_LEARN, LONGEST as SAX_LONGEST, HORN, HORN_LEARN, VALVES } from '../src/engine/wind.js';
+import { STRUM_SONGS, slots } from '../src/engine/strum.js';
 import { EFFECTS, TUNES, paceOf, tuneOf } from '../src/engine/sfx.js';
 import { sameColor, loose, hits, robots, RAINBOW, BOMB, ROBOT, newBoard as aimBoard } from '../src/engine/aim.js';
 import { newQuestion } from '../src/engine/quiz.js';
@@ -424,6 +425,44 @@ test('yakala: sürümler bütün ekranlarda oynanır; sakinde bomba düşmez, es
 });
 test('yakala: yeni sürümlerin yazısı on dilde var', async () => {
   for (const l of ['tr', 'de', 'en', 'fr', 'es', 'it', 'nl', 'pt', 'vi', 'ja']) { const t = (await import(`../src/i18n/diller/${l}.js`)).default; assert.equal(new Set(t.play.catchGifts).size, 2, l); assert.ok(t.play.catchList && t.play.catchCalm); assert.deepEqual(Object.keys(t.play.versions.catch), Object.keys(CATCHING).sort((a, b) => ['klasik', 'liste', 'sakin'].indexOf(a) - ['klasik', 'liste', 'sakin'].indexOf(b))); assert.equal(t.games.catch.tips.length, 6); }
+});
+
+// ---- gitar
+const strummer = (mode, kind) => { const s = band('guitar', { mode, kind }, 1280, 720); s.play = (k, wait = 20) => { const q = s.g.touchKeys()[k]; s.t.press(1, q.x, q.y); s.step(2); s.t.release(1); s.step(wait); }; return s; };
+test('gitar: ezgiler yalnızca saptaki beş akorla çalınır, bölümlerde nota kaybolmaz', () => {
+  for (const id of STRUM_SONGS) { const L = slots(id); assert.ok(L.every(s => s.k >= 0 && s.k < 5), id); assert.deepEqual(L.flatMap(s => s.notes.map(n => n.m)), SONGS[id].notes.filter(n => n.m != null).map(n => n.m), id); }
+});
+test('ezgiler: her ölçünün akoru var, When the Saints akorları ezgiyle aynı yerde', () => {
+  for (const s of Object.values(SONGS)) assert.equal(s.acc.length, Math.ceil(s.end / s.bar), s.id); assert.deepEqual([6, 7, 11, 12, 14].map(i => SONGS.saints.acc[i]), ['C', 'G', 'F', 'F', 'G']);
+});
+test('gitar: akorla şarkı doğru akorla ilerler; yanlış ve erken vuruş atlatmaz', () => {
+  const s = strummer('ogren'), Q = s.g.windState(), L = s.g.strumList(); const first = L[0].k; s.play((first + 2) % 5); assert.equal(Q.i, 0); assert.ok(s.heard.length > 3, 'yanlış akor da duyulur'); s.play(first, 1); assert.equal(Q.i, 1); assert.equal(s.g.strumWant(), null); s.play(L[1].k, 1); assert.equal(Q.i, 1);
+  for (let n = 0; n < 400 && !Q.next; n++) { s.step(10); const k = s.g.strumWant(); if (k != null) s.play(k, 1); } assert.ok(Q.next); s.step(300); assert.equal(Q.song, 1); assert.equal(Q.i, 0);
+});
+test('gitar: yankıda robotun akorları tekrar edilir ve uzar, yanlışta yeniden çalınır', () => {
+  const s = strummer('yanki'), Q = s.g.windState(), turn = () => { for (let n = 0; n < 60 && Q.phase !== 'play'; n++) s.step(15); assert.equal(Q.phase, 'play'); };
+  for (let n = 2; n < 6; n++) { turn(); assert.equal(Q.line.length, n); assert.ok(Q.line.every(k => k < 5)); for (const k of [...Q.line]) s.play(k, 4); assert.equal(Q.best, n); }
+  turn(); s.play((Q.line[0] + 1) % 5, 4); assert.equal(Q.miss, 1); turn(); assert.equal(s.g.strumWant(), Q.line[0]);
+});
+test('gitar: grup çalınan akoru izler', () => {
+  const s = strummer('grup'); s.step(120); assert.ok(s.kit.length > 5); assert.equal(s.g.windState().band, null); s.play(2, 1); assert.equal(s.g.windState().band, 2); s.play(3, 1); assert.equal(s.g.windState().band, 3);
+});
+test('gitar: tele dokunup yavaşça kaydırmak tek vuruştur; tellerden çıkıp dönmek yenisidir', () => {
+  const s = band('guitar', { mode: 'nese' }, 1280, 720), { x, y } = s.g.held.B, k = s.g.held.size / 9.5; s.t.press(1, x, y - k * 3); s.step(2); for (let i = 1; i <= 60; i++) { s.t.move(1, x, y - k * 3 + i * k * .1); s.step(1); } assert.equal(s.g.tune.i, 1);
+  for (let i = 1; i <= 20; i++) { s.t.move(1, x, y + k * 3 + i * k * .15); s.step(1); } for (let i = 1; i <= 40; i++) { s.t.move(1, x, y + k * 6 - i * k * .3); s.step(1); } assert.equal(s.g.tune.i, 2);
+});
+test('gitar: tek tek çalarken teller geçiş sırasıyla duyulur; aynı telin eski sesi susar', () => {
+  const s = band('guitar', { mode: 'tek' }, 1280, 720), { x, y } = s.g.held.B, k = s.g.held.size / 9.5; s.t.press(1, x, y + k * 5); s.step(2); s.t.move(1, x, y - k * 5); s.step(1); assert.deepEqual(s.heard, [67, 64, 60, 55, 52, 48]);
+  const keys = []; s.g.sound.wire = (k, m, v, w, string) => keys.push(string); s.g.zone = 1; s.g.strike([1, 2, 3], .5, -1); assert.deepEqual(keys, [2, 1, 0]);
+});
+test('gitar: kaybolan elin geri sıçraması tele vurmaz, elle vuruş çalar', () => {
+  const s = sound(), g = new Game('guitar', 1280, 720, s, { mode: 'serbest' }), a = {}, b = {}, put = (y, lost) => { Object.assign(a, curled(400, 420, 200)); Object.assign(b, curled(900, y, 200)); b.lost = lost; return [a, b]; };
+  run(g, 1.5, () => put(300, false)); s.log.length = 0; run(g, .1, () => put(300, true)); run(g, .02, () => put(560, false)); run(g, .3, () => put(560, false)); assert.equal(s.log.length, 0); let y = 560; run(g, .2, () => put(y -= 30, false)); assert.ok(s.log.length > 3);
+});
+test('gitar: yatay telefonda ezgi şeridi düğmelerin altına girmez; yazılar on dilde', async () => {
+  const s = band('guitar', { mode: 'ogren' }, 844, 390), { W, U } = s.g, w = Math.min(W * .62, U * .95); assert.ok(s.g.windMid(w) + w / 2 <= W - U * .79);
+  for (const kind of ['akustik', 'elektro', 'baglama', 'ukulele']) { const q = band('guitar', { mode: 'ogren', kind }, 844, 390).g, k = q.held.size / 9.5; assert.ok(q.held.B.y - k * (kind === 'ukulele' ? 6 : 8.4) > 390 * .28, kind); }
+  for (const l of ['tr', 'de', 'en', 'fr', 'es', 'it', 'nl', 'pt', 'vi', 'ja']) { const t = (await import(`../src/i18n/diller/${l}.js`)).default; for (const { id, song, how } of GAMES.find(g => g.id === 'guitar').modes) if (!song) { assert.ok(t.play.versions.guitar[id], l + id); if (how) assert.ok(t.play[how], l + how); } assert.equal(t.games.guitar.tips.length, 6); }
 });
 
 // ---- trompet
