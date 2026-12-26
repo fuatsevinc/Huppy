@@ -3294,3 +3294,12 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 ### 2026-12-26 | Claude (saatlik oyun konuşması) | HUP-245 | Başladı | Meyve kes, elden geçirme | `claude/meyve-kes-elden-gecir`
 
 - Dosyalar: `src/engine/slicing.js` (yeni), `src/engine/games.js` (yalnızca Meyve kes satırları), dil dosyaları, testler. 8fbb587'den başladı.
+
+### 2026-12-26 | Claude (saatlik oyun konuşması) | HUP-245 | Bitti, yayın için GitHub testi bekleniyor | Meyve kes, elden geçirme | PR 185
+
+- **Karşılaştırma:** Türün bilinen kameralı örneğinde bombasız süreli sürüm ile zamanı donduran, meyveyi çoğaltan güçler övülüyor; el savurmanın arada menü seçimi sanılması şikâyet konusu (wegotthiscovered.com). Aile incelemesi bombasız sürümü ve kolay öğrenilmesini iyi buluyor (commonsensemedia.org). Bizde süreli ve bombasız sürümler eklendi, meyveler düğmelerin altına girmiyor, oyun ek cihaz istemiyor.
+- **Düzelen:** Kaybolup dönen elin bombayı kesmesi, tek atışta birkaç can gitmesi, köşedeki meyvelerin düğmelerin altına girmesi.
+- **Yeni:** 60 saniye (buz, meyve yağmuru, dev karpuz) ve Sakin (3 yaş üstü) sürümleri.
+- **Deneme:** https://claude-meyve-kes-elden-gecir.huppio.pages.dev/tr/oyun/meyve-kes/
+- **Denenmeyen:** Gerçek telefon, savrulan gerçek el, çocuk; çeviriler anadili konuşana okutulmadı.
+- **Rapor:** Meyve kes'te artık buzlu ve dev karpuzlu 60 saniyelik bir sürüm ve küçükler için bombasız bir sürüm var.
