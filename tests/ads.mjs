@@ -19,7 +19,7 @@ await check('ana sayfada iki, hukuki sayfalarda ve televizyonda hiç yok', async
   const p = await browser.newPage(); await p.goto(url + '/tr/tv/'); assert.equal(await p.locator('.reklam').count(), 0); await p.click('#go'); await p.waitForSelector('#menu:not([hidden])', { timeout: 60000 }); await p.click('#g-pop'); await p.waitForTimeout(500); assert.equal(await p.locator('.reklam-ornek').count(), 0, 'televizyonda oyun arası reklam'); await p.close();
 });
 await check('tam ekran reklam yalnızca oyun değişirken çıkar, sonra oyun başlar', async () => {
-  const p = await open('/tr/oyun/balon-patlat/'); await p.click('#go'); await p.waitForFunction(() => document.getElementById('bar').hidden && !document.getElementById('cam').hidden, null, { timeout: 60000 });
+  const p = await open('/tr/oyun/balon-patlat/'); await p.click('#go'); await p.waitForFunction(() => document.getElementById('wait').hidden && !document.getElementById('cam').hidden, null, { timeout: 60000 });
   assert.equal(await p.locator('.reklam-ornek').count(), 0, 'ilk oyundan önce reklam'); await p.click('#games'); await p.click('#g-slice'); await p.waitForSelector('.reklam-ornek');
   await p.click('.reklam-ornek button'); assert.equal(await p.locator('.reklam-ornek').count(), 0); await p.waitForFunction(() => document.getElementById('g-slice').getAttribute('aria-current') || document.getElementById('menu').hidden); await p.close();
 });

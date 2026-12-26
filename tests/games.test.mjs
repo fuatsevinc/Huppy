@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { CATALOG, CATEGORIES } from '../src/data/catalog.js';
-import { Game, GAMES, SPRITES, ROLLS, spriteFile } from '../src/engine/games.js';
+import { artOf, Game, GAMES, SPRITES, ROLLS, spriteFile } from '../src/engine/games.js';
 import { handAt, handUp, raised } from '../src/engine/hand.js';
 import { bodyAt } from '../src/engine/body.js';
 import { Touch, TOUCH } from '../src/engine/touch.js';
@@ -1068,6 +1068,7 @@ test('robot odaları: kamerada kısa duruş, hızlı geçiş, kaybolan el ve iki
   const bad = Q.grid.map((_, i) => i).find(i => !Q.sol.includes(i) && g.roomsOpen(i)); Q.rule = 0; h.l[8] = at(bad); run(70); assert.equal(Q.lives, 2); assert.ok(Q.rule > 0, 'yanlıştan sonra kural görünür');
 });
 
+test('oyun yalnızca kendi resimlerini bekler', () => { let most = 0; for (const { id } of GAMES) { const list = artOf(id); most = Math.max(most, list.length); assert.ok(list.includes(GAMES.find(g => g.id === id).icon)); for (const n of list) assert.ok(existsSync(new URL('../public/' + spriteFile(n), import.meta.url)), `${id}: ${n}`); } assert.ok(most < SPRITES.length / 2, String(most)); });
 test('oyunların kendi resimleri var', () => { for (const g of GAMES) for (const n of g.art || []) assert.ok(existsSync(new URL('../public/' + spriteFile(n), import.meta.url)), n); });
 
 test('eli öne alan oyunda el, tahtanın üstüne kameradan kesilip konur; ekran dışı el sorun çıkarmaz', () => {
