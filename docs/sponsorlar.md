@@ -18,7 +18,7 @@ Fuat'ın kararı (26 Aralık 2026): üst menüden gidilen, yalnızca logolardan 
 
 - Sayfanın altında iletişim bilgileri (`LEGAL`, künyeyle aynı) ve form var. Kurallar `src/data/sponsor.js`, sunucu `functions/api/sponsor.js` ve `src/server/sponsor.js`.
 - Başvurular `/istatistik/sponsorlar` sayfasında, istatistikle aynı parolayla okunur ve silinir. E-posta bildirimi yoktur; istatistik sayfasının başında kaç başvuru olduğu yazar.
-- Marka, site, ad, e-posta, mesaj, dil ve gün saklanır. 180 gün sonra kendiliğinden silinir, en çok 100 başvuru durur. Süre değişirse gizlilik metni `KEEP` değerinden kendiliğinden yenilenir.
+- Marka, site, ad, e-posta, mesaj, dil ve gün saklanır. 180 gün sonra kendiliğinden silinir (günün ilk sayfa açılışında da çalışır), en çok 100 başvuru durur. Süre değişirse gizlilik metni `KEEP` değerinden kendiliğinden yenilenir.
 - Deneme adreslerinde veritabanı bağlı olmadığı için hiçbir şey kaydedilmez.
 
 ## Kurallar
