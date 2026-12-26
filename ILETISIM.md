@@ -1905,7 +1905,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Rapor:** Çocuğun komut dizerek robotu yıldıza götürdüğü ilk kodlama oyunu Robotun yolu yayında.
 - **26.12.2026 · Sorumlu ChatGPT · Başladı.** Robotun Yolu için yön komutlarıyla robota yıldızı buldurmayı anlatan yatay ve kare 3D kapak ile saydam simge hazırla. Ayrı `tasarim/hup-162-robotun-yolu` dalında test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle. Canlıya yayınlama, birleştirme yapma.
 - **Dosyalar:** `public/kapaklar/robotun-yolu.webp`, `public/kapaklar/robotun-yolu-kare.webp`, `public/sprites/rota.webp`.
-- **26.12.2026 15:38 (Berlin) · ChatGPT · Tamamlandı.** [Taslak PR #215](https://github.com/fuatsevinc/Huppy/pull/215) · [Doğrulanan deneme](https://0378edbf.huppio.pages.dev/tr/oyun/robotun-yolu/). 943 test geçti, 1.222 sayfa derlendi. Oyun başlığı ve üç WebP dosyasının yerel sürümlerle birebir eşleştiği doğrulandı. GitHub Kontrol #306 sürüyor. Gerçek cihaz, tarayıcı ve reklam testleri çalıştırılmadı. Birleştirme ve canlı yayın yapılmadı.
+- **26.12.2026 15:38 (Berlin) · ChatGPT · Tamamlandı.** [Taslak PR #215](https://github.com/fuatsevinc/Huppy/pull/215) · [Doğrulanan deneme](https://0378edbf.huppio.pages.dev/tr/oyun/robotun-yolu/). 943 test geçti, 1.222 sayfa derlendi. Oyun başlığı ve üç WebP dosyasının yerel sürümlerle birebir eşleştiği doğrulandı. GitHub Kontrol #306 başarılı. Gerçek cihaz, tarayıcı ve reklam testleri çalıştırılmadı. Birleştirme ve canlı yayın yapılmadı.
 - **Rapor:** Robotun Yolu için robotun yön oklarını izleyerek yıldıza ulaştığı iki ayrı kapak ve saydam rota simgesi hazırlandı.
 
 ### 2026-12-24 | Claude (saatlik oyun konuşması) | HUP-163 | Başladı | Küçük kasiyer (plandaki 28) | `claude/oyun-kasiyer`
@@ -1926,6 +1926,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - Canlı dalda 13ffe2c, https://huppio.com/tr/oyun/kucuk-kasiyer/. Gerçek telefonda denenmedi, kapağı geçici. Robotun yolu ve Pusula Kaptanı kartlarındaki eksik resim de düzeldi.
 - **Rapor:** Çocuğun hayvan müşterilere para ve para üstü verdiği Küçük kasiyer oyunu yayında.
+- **26.12.2026 · Sorumlu ChatGPT · Başladı.** Küçük Kasiyer için hayvan müşteriye para üstü vermeyi anlatan yatay ve kare 3D kapak ile saydam oyun simgesi hazırla. Ayrı `tasarim/hup-163-kucuk-kasiyer` dalında test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle. Canlıya yayınlama, birleştirme yapma.
 
 ### 2026-12-24 | Claude (saatlik oyun konuşması) | HUP-164 | Başladı | Koordinat hazinesi (plandaki 31) | `claude/oyun-koordinat`
 
