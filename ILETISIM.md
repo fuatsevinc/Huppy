@@ -1566,7 +1566,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Rapor:** Çocukların atıkları doğru kutuya attığı yeni oyun Geri dönüşüm yayında.
 - **26.12.2026 · Sorumlu ChatGPT · Başladı.** Geri Dönüşüm için atığın banttan doğru kutuya gittiğini gösteren 3D yatay ve kare kapak ile yüzü olan saydam kutu simgesi hazırla. `tasarim/hup-150-geri-donusum` dalında test et, taslak PR ve doğrulanan denemeyi bu kayda ekle.
 - **Dosyalar:** `public/kapaklar/geri-donusum.webp`, `public/kapaklar/geri-donusum-kare.webp`, `public/sprites/donusum.webp`.
-- **26.12.2026 · ChatGPT · Tamamlandı.** 720×480 yatay ve 640×640 kare 3D kapak ile 400×400 saydam kutu simgesi hazır. Simge 120 pikselde açık ve koyu zeminde kontrol edildi. Yerelde 858/858 test geçti ve Astro 1.212 sayfa derledi. Türkçe ana sayfa ve oyun sayfasındaki kapaklar ile üç WebP dosyasının içeriği Cloudflare denemesinde doğrulandı. GitHub Kontrol #267 sürüyor.
+- **26.12.2026 · ChatGPT · Tamamlandı.** 720×480 yatay ve 640×640 kare 3D kapak ile 400×400 saydam kutu simgesi hazır. Simge 120 pikselde açık ve koyu zeminde kontrol edildi. Yerelde 858/858 test geçti ve Astro 1.212 sayfa derledi. Türkçe ana sayfa ve oyun sayfasındaki kapaklar ile üç WebP dosyasının içeriği Cloudflare denemesinde doğrulandı. GitHub Kontrol #267 başarılı.
 - **Taslak PR:** https://github.com/fuatsevinc/Huppy/pull/186
 - **Doğrulanan deneme:** https://517ac181.huppio.pages.dev/tr/oyun/geri-donusum/
 - **Rapor:** Geri Dönüşüm için iki yeni kapak ve kutu simgesi taslak PR’da incelemeye hazır.
@@ -1663,6 +1663,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - Canlı dalda b4beb87, https://huppio.com/tr/oyun/su-alti-hazinesi/. Canlı dalla birleşik hâlde birim testleri ve derleme geçti. Gerçek telefonda denenmedi, kapağı geçici.
 - **Rapor:** Çocukların balıkları kaçırıp saklanan hazineyi bulduğu Su altı hazinesi oyunu yayında.
+- **26.12.2026 · Sorumlu ChatGPT · Başladı.** Su Altı Hazinesi için balıkların uzaklaşıp saklı hazineyi açığa çıkarmasını gösteren 3D yatay ve kare kapak ile saydam hazine simgesi hazırla. Oyun akışını incele. `tasarim/hup-152-su-alti-hazinesi` dalında test et, taslak PR ve doğrulanan denemeyi bu kayda ekle.
+- **Dosyalar:** `public/kapaklar/su-alti-hazinesi.webp`, `public/kapaklar/su-alti-hazinesi-kare.webp`, `public/sprites/hazine.webp`.
 
 ### 2026-12-23 | Claude (saatlik oyun konuşması) | HUP-153 | Bitti, yayın için GitHub testi bekleniyor | Su altı hazinesi: el arkada | PR 86
 
