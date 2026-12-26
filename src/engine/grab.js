@@ -10,7 +10,17 @@ export function pinchOf({ l }) {
 }
 export const SHUT = .36, OPEN = .62;
 // Takip aynı eli iki kez bulabilir; ikincisi ikinci bir ağırlık almasın. Bir şey tutan el önce gelir.
-const single = (hands, held) => [...hands].sort((a, b) => held(b) - held(a)).filter((h, i, all) => !all.slice(0, i).some(o => D(o.l[9], h.l[9]) < Math.max(o.hs, h.hs) * .8));
+export const single = (hands, held) => [...hands].sort((a, b) => held(b) - held(a)).filter((h, i, all) => !all.slice(0, i).some(o => D(o.l[9], h.l[9]) < Math.max(o.hs, h.hs) * .8));
+// Elin tutuşu: s bir önceki kareden kalan durum, p pinchOf ölçüsü. Eğik duran elde parmaklar tam birleşmez; hızlı kapanış ve yumruk da tutma sayılır.
+export function squeeze(s, p, dt) {
+  const was = s.shut; s.high = Math.max(p.gap, s.high - dt * 1.2);
+  s.shut = was ? p.gap < OPEN : p.gap < SHUT || p.gap < .55 && (p.fist < 1.02 || s.high - p.gap > .4); s.since = s.shut && !was ? 0 : s.since + dt; return was;
+}
+// Tutan parmaklar açıldı mı? Tutuş sıkıysa açılma daha erken anlaşılır. Tek karelik titreme parçayı düşürmez.
+export function letsGo(q, p, dt) {
+  q.low = Math.min(p.gap, q.low + dt * .15); if (p.gap <= Math.max(OPEN, Math.min(q.low + .28, .8))) { q.open = q.frames = 0; return false; }
+  q.open += dt; q.frames++; return q.frames > 1 && q.open > .07;
+}
 const turnBy = (a, b) => Math.atan2(Math.sin(a - b), Math.cos(a - b));
 
 Object.assign(Game.prototype, {
@@ -27,10 +37,7 @@ Object.assign(Game.prototype, {
 
     for (const h of live) {
       const p = pinchOf(h), s = M.get(h.id) || { shut: false, since: 9, high: p.gap, on: null, dwell: 0, block: false, at: { x: p.x, y: p.y } }; M.set(h.id, s);
-      const was = s.shut; s.high = Math.max(p.gap, s.high - dt * 1.2);
-      // Eğik duran elde parmaklar tam birleşmez; hızlı kapanış ve yumruk da tutma sayılır.
-      s.shut = was ? p.gap < OPEN : p.gap < SHUT || p.gap < .55 && (p.fist < 1.02 || s.high - p.gap > .4); s.since = s.shut && !was ? 0 : s.since + dt;
-      let g = gripOf(h.id);
+      const was = squeeze(s, p, dt); let g = gripOf(h.id);
       // El bir an kaybolup başka yerde bulununca ağırlık elden düşmez.
       if (!g) { g = [...G].find(([, q]) => q.lost > 0 && !hands.some(o => o.id === q.id && !o.lost) && D(q.last || q.at, p) < U * .45); if (g) g[1].id = h.id; }
       if (!g) {
@@ -48,8 +55,7 @@ Object.assign(Game.prototype, {
         q.safe = { x: p.x, y: p.y }; if (p.gap < SHUT) { q.by = 'shut'; q.low = p.gap; } if (D(p, q.at) > U * .05) { q.at = { x: p.x, y: p.y }; q.still = 0; } else q.still += dt;
         if (q.far && q.still > (zone(p.x, p.y) ? .45 : 1.3)) { letGo(); continue; }
       } else {
-        // Tutuş sıkıysa açılma daha erken anlaşılır. Tek karelik titreme ağırlığı düşürmez.
-        q.low = Math.min(p.gap, q.low + dt * .15); if (p.gap > Math.max(OPEN, Math.min(q.low + .28, .8))) { q.open += dt; q.frames++; if (q.frames > 1 && q.open > .07) { letGo(); continue; } } else { q.open = q.frames = 0; }
+        if (letsGo(q, p, dt)) { letGo(); continue; }
         // Açılan parmaklar ağırlığı yana itmesin: bırakılan yer, parmaklar açılmadan önceki yerdir.
         if (p.gap < q.low + .25) q.safe = { x: p.x, y: p.y };
       }
