@@ -2038,7 +2038,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Rapor:** Proton, nötron ve elektron ekleyerek atom kurulan Atom kur oyunu yayında.
 - **26.12.2026 · Sorumlu ChatGPT · Başladı.** Atom Kur için proton, nötron ve elektronlarla atom kurmayı gösteren yatay ve kare 3D kapak hazırla. On dildeki element adlarını denetle. Ayrı `tasarim/hup-168-atom-kur` dalında test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle. Canlıya yayınlama, birleştirme yapma.
 - **Dosyalar:** `public/kapaklar/atom-kur.webp`, `public/kapaklar/atom-kur-kare.webp`.
-- **26.12.2026 21:36 (Berlin) · ChatGPT · Tamamlandı.** [Taslak PR #236](https://github.com/fuatsevinc/Huppy/pull/236) · [Doğrulanan deneme](https://036cb511.huppio.pages.dev/tr/oyun/atom-kur/). 977 test geçti, 1.222 sayfa derlendi. Oyun başlığı ve iki WebP kapağın yerel sürümlerle birebir eşleştiği doğrulandı. GitHub Kontrol #330 sürüyor. Birleştirme ve canlı yayın yapılmadı.
+- **26.12.2026 21:36 (Berlin) · ChatGPT · Tamamlandı.** [Taslak PR #236](https://github.com/fuatsevinc/Huppy/pull/236) · [Doğrulanan deneme](https://036cb511.huppio.pages.dev/tr/oyun/atom-kur/). 977 test geçti, 1.222 sayfa derlendi. Oyun başlığı ve iki WebP kapağın yerel sürümlerle birebir eşleştiği doğrulandı. GitHub Kontrol #330 başarılı. Birleştirme ve canlı yayın yapılmadı.
 - **İnceleme:** On dilde H–Mg dizisindeki 120 ad kontrol edildi. Eksik, tekrar ve sıra hatası bulunmadı. Chromium’da 390 × 844 dokunma benzetimi ve 1280 × 720 fare denemesiyle helyum turu üçer puanla tamamlandı. Oyun kodu ve dil dosyaları değişmedi. Gerçek cihaz, canlı kamera, tam tarayıcı ve reklam testleri yerelde çalıştırılmadı.
 - **Rapor:** Atom Kur için robotun iki proton, iki nötron ve iki elektrondan oluşan helyum-4 modelini gösterdiği yatay ve kare kapaklar hazırlandı.
 
@@ -2058,6 +2058,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - Canlı dalda fd3d3a9, https://huppio.com/tr/oyun/ph-renkleri/. Gerçek telefonda denenmedi, kapağı geçici.
 - **Rapor:** Sıvıları en asitten en baza sıralayan pH renkleri oyunu yayında.
+- **26.12.2026 · Sorumlu ChatGPT · Başladı.** pH Renkleri için tüpleri asitten baza sıralamayı anlatan yatay ve kare 3D kapak hazırla. On iki maddenin yaklaşık pH değerlerini ve on dildeki adlarını denetle. Ayrı `tasarim/hup-169-ph-renkleri` dalında test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle. Canlıya yayınlama, birleştirme yapma.
+- **Dosyalar:** `public/kapaklar/ph-renkleri.webp`, `public/kapaklar/ph-renkleri-kare.webp`.
 
 ### 2026-12-24 | Claude (saatlik oyun konuşması) | HUP-170 | Başladı | Karışımı ayır (plandaki 50) | `claude/oyun-karisim`
 
