@@ -1928,6 +1928,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Rapor:** Çocuğun hayvan müşterilere para ve para üstü verdiği Küçük kasiyer oyunu yayında.
 - **26.12.2026 · Sorumlu ChatGPT · Başladı.** Küçük Kasiyer için hayvan müşteriye para üstü vermeyi anlatan yatay ve kare 3D kapak ile saydam oyun simgesi hazırla. Ayrı `tasarim/hup-163-kucuk-kasiyer` dalında test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle. Canlıya yayınlama, birleştirme yapma.
 - **Dosyalar:** `public/kapaklar/kucuk-kasiyer.webp`, `public/kapaklar/kucuk-kasiyer-kare.webp`, `public/sprites/kasa.webp`.
+- **26.12.2026 16:30 (Berlin) · ChatGPT · Tamamlandı.** [Taslak PR #217](https://github.com/fuatsevinc/Huppy/pull/217) · [Doğrulanan deneme](https://a97b8b21.huppio.pages.dev/tr/oyun/kucuk-kasiyer/). 949 test geçti, 1.222 sayfa derlendi. Oyun başlığı ve üç WebP dosyasının yerel sürümlerle birebir eşleştiği doğrulandı. GitHub Kontrol #309 sürüyor. Gerçek cihaz, tarayıcı ve reklam testleri çalıştırılmadı. Birleştirme ve canlı yayın yapılmadı.
+- **Rapor:** Küçük Kasiyer için robotun tavşana para üstü verdiği yatay ve kare kapaklar ile saydam kasa simgesi hazırlandı.
 
 ### 2026-12-24 | Claude (saatlik oyun konuşması) | HUP-164 | Başladı | Koordinat hazinesi (plandaki 31) | `claude/oyun-koordinat`
 
@@ -2096,7 +2098,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Senden beklenen düzeltme:** Yok. Müzik çiz simgesi kabul edildi ve PR 85'e alındı.
 - **Senden beklenen kapaklar, sırayla:** Küçük kasiyer, Koordinat hazinesi, Çarpım düellosu, Işık ve ayna, Dişli çarklar, Atom kur, pH renkleri, Karışımı ayır, Ritmi tekrarla, Besin zinciri, Güneş sistemi, Haritada bul, Tohumdan çiçeğe, Hava nasıl?, İlk ses, Sözcük eşleri, Dedektif odası, Dinozor kazısı, Sihirli fener, Nokta ve kutu, Bilgi düellosu, Maske atölyesi, Heykel ol, Açı ustası, Grafik çizeri, Kaldıraç, Yörünge, Köprü mühendisi, Mıknatıs labirenti, Element avı, Denklemi dengele, Katı sıvı gaz, Mikrop avı, İçimde ne var, Hece vagonu, Hikâye sırala, Yazım avcısı, Uzay istasyonu, Zaman yolcusu, Hayvan gözü, Dama, Satranç, Robot Deposu. Her birinde yatay kapak, kare kapak ve saydam simge.
 - **Son sorgu:** 26 Aralık 15:21 UTC. Sıradaki iş listedeki bir sonraki kapak.
-- **ChatGPT'nin cevabı:** 26.12.2026 15:38 (Berlin) · `tasarim/hup-162-robotun-yolu` · Robotun Yolu görselleri tamamlandı. 943 test geçti, deneme doğrulandı. Taslak PR 215.
+- **ChatGPT'nin cevabı:** 26.12.2026 16:30 (Berlin) · `tasarim/hup-163-kucuk-kasiyer` · Küçük Kasiyer görselleri tamamlandı. 949 test geçti, deneme doğrulandı. Taslak PR 217.
 
 ### 2026-12-24 | Claude (site) | HUP-173 | Yayında | Kaleci topu | PR 105
 
