@@ -1110,10 +1110,26 @@ test('müzik çiz: sürükleyince çizgi oluşur, bırakınca biter, temizleyinc
   for (let i = 0; i < 40; i++) drawLine(s, [[100 + i * 20, 300], [110 + i * 20, 320]]); assert.equal(S.strokes.length, MOST);
 });
 test('müzik çiz: tarama her turda aynı ezgiyi doğru anda sıraya koyar, süren nota kesilmez; ses kapalıyken birikmez', () => {
-  const play = fps => { const calls = [], ctx = { currentTime: 5, state: 'running' }, s = sheet({ sound: { ctx, fx() {}, neon(m, at, until) { const c = { m, at, until }; calls.push(c); return { until, hold(t) { this.until = c.until = t; }, end() {} }; } } }), run = n => { for (let i = 0; i < n * fps; i++) { ctx.currentTime += 1 / fps; s.g.update(1 / fps, []); } };
+  const play = fps => { const calls = [], ctx = { currentTime: 5, state: 'running' }, s = sheet({ sound: { ctx, fx() {}, ink(kind, m, at, until) { const c = { kind, m, at, until }; calls.push(c); return { until, hold(t) { this.until = c.until = t; }, end() {} }; } } }), run = n => { for (let i = 0; i < n * fps; i++) { ctx.currentTime += 1 / fps; s.g.update(1 / fps, []); } };
     s.g.sketch_ = { strokes: [{ raw: [], done: true, path: [{ x: .25, y: .25 }, { x: .499, y: .25 }] }, { raw: [], done: true, path: [{ x: .75, y: .5 }, { x: .751, y: .5 }] }], time: 0, step: 0, ver: 0 }; run(LOOP * 3 - .2); return { calls, ctx, run, s }; };
   for (const fps of [60, 24, 12]) { const { calls } = play(fps); assert.equal(calls.length, 6, `${fps} kare`); for (let r = 0; r < 3; r++) { const [a, b] = calls.slice(r * 2); assert.equal(a.m, 72); assert.equal(b.m, 60); const t0 = 5 + r * LOOP; assert.ok(Math.abs(a.at - t0 - 6 * STEP) < .06 && Math.abs(a.until - a.at - 6 * STEP) < .06, JSON.stringify(a)); assert.ok(Math.abs(b.at - t0 - 18 * STEP) < .06 && Math.abs(b.until - b.at - STEP) < .06); } }
   const z = play(60); z.calls.length = 0; z.ctx.state = 'suspended'; z.run(LOOP); assert.equal(z.calls.length, 0);
+});
+import { drumAt, INKS } from '../src/engine/sketch.js';
+test('müzik çiz: üstteki renk çalgıyı seçer, seçerken çizmez, eski çizgi kendi çalgısında kalır', () => {
+  for (const [W, H] of [[1280, 720], [390, 844], [844, 390]]) {
+    const picked = [], ctx = { currentTime: 5, state: 'running' }, s = sheet({ W, H, sound: { ctx, fx() {}, ink(kind, m, at, until) { picked.push([kind, m]); return { until, hold(t) { this.until = t; }, end() {} }; } } }), B = s.g.sketchInks(), tap = b => { s.t.press(1, b.x, b.y); s.step(3); s.t.release(1); s.step(2); };
+    assert.deepEqual(B.map(b => b.kind), ['neon', 'gitar', 'davul', 'keman', 'saz', 'flut']); for (const b of B) assert.ok(b.x - b.r > 0 && b.x + b.r < W && b.y - b.r > 0);
+    for (const b of B) { tap(b); assert.equal(s.g.sketch_.kind, b.kind); assert.equal(s.g.sketch_.strokes.length, 0, 'seçerken çizdi'); }
+    tap(B[1]); drawLine(s, [[W * .1, H * .6], [W * .9, H * .6]]); tap(B[2]); drawLine(s, [[W * .1, H * .9], [W * .9, H * .9]]); assert.deepEqual(s.g.sketch_.strokes.map(q => q.kind), ['gitar', 'davul']);
+    picked.length = 0; for (let i = 0; i < LOOP * 60; i++) { ctx.currentTime += 1 / 60; s.step(); } assert.ok(picked.some(([k, m]) => k === 'gitar' && m > 0) && picked.some(([k, m]) => k === 'davul' && m === 'kick')); s.g.wipe(); assert.equal(s.g.sketch_.kind, 'davul');
+    drawLine(s, [[B[0].x, H * .6], [B[0].x, B[0].y], [B[4].x, B[0].y]]); assert.equal(s.g.sketch_.kind, 'davul', 'çizerken üstünden geçmek seçti');
+    s.g.sketchTap(B[5].x, B[5].y); assert.equal(s.g.sketch_.kind, 'flut');
+  }
+  const parts = Array.from({ length: 49 }, (_, i) => drumAt(84 - i)); assert.deepEqual([...new Set(parts)], ['hat', 'tom1', 'snare', 'tom2', 'kick']); assert.equal(Object.keys(INKS).length, 6);
+});
+test('müzik çiz: kamerada çalgının üstünde çimdik seçer, bekleyen parmak yarım saniyede seçer', () => {
+  for (const [pose, n] of [['pinch', 3], ['point', 20]]) { const g = new Game('sketch', 1280, 720, null, {}), b = g.sketchInks()[3], l = handAt(pose, 0, 0, 200), tip = pose === 'pinch' ? { x: (l[4].x + l[8].x) / 2, y: (l[4].y + l[8].y) / 2 } : l[8], tr = { l: l.map(q => ({ ...q, x: q.x - tip.x + b.x, y: q.y - tip.y + b.y })), hs: Math.hypot(l[0].x - l[9].x, l[0].y - l[9].y) }; g.update(1 / 30, [tr]); if (pose === 'point') assert.equal(g.sketch_.kind, 'neon'); for (let i = 0; i < n; i++) g.update(1 / 30, [tr]); assert.equal(g.sketch_.kind, 'keman', pose); assert.equal(g.sketch_.strokes.length, 0); }
 });
 test('müzik çiz: kamerada çimdik çizer, açık el ve yumruk çizmez, aynı eli iki kez bulan takip çift çizmez', () => {
   const draw = pose => { const g = new Game('sketch', 1280, 720, null, {}), tr = { l: [], hs: 0 }; for (let i = 0; i < 40; i++) { tr.l = handAt(pose, 400 + i * 10, 500, 200); tr.hs = Math.hypot(tr.l[0].x - tr.l[9].x, tr.l[0].y - tr.l[9].y); g.update(1 / 30, [tr]); } return g; };

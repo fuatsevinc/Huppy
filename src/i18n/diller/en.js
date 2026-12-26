@@ -51,6 +51,7 @@ export default {
     handShow: 'Show your hand to the camera', handWait: 'Show your hand, the game is waiting', level: 'Level {n}', missed: 'Missed', series: '{n} in a row!',
     record: 'New record!', over: 'Game over', toStar: '{p} more for star {n}', allStars: 'All three stars are yours', longest: 'Longest streak: {n}',
     notes: ['C', 'D', 'E', 'F', 'G', 'A', 'B'],
+    inks: { neon: 'Neon', gitar: 'Guitar', davul: 'Drums', keman: 'Violin', saz: 'Saz', flut: 'Flute' },
     // Kamerasız oynarken gösterilen kısa anlatım
     touch: {
       catch: 'Tap the falling fruit, but not the bomb',
@@ -347,7 +348,7 @@ export default {
     sketch: {
       name: 'Draw music', how: 'Pinch two fingers, draw in the air and hear your line',
       about: 'Every line you draw in the air turns into music. Pinch your thumb and index finger and a shiny green tube flows from your hand. A pink light sweeps from left to right and plays your line where it touches it: high up sounds high, low down sounds low. The tune keeps looping, and every new line joins in.',
-      steps: ['Show your hand to the camera. Two small squares appear on your fingertips.', 'Pinch your thumb and index finger and move your hand. Open your fingers to end the line.', 'Follow the pink light and listen to your drawing. Add more lines on top.', 'Press the clear button to start again.'],
+      steps: ['Show your hand to the camera. Two small squares appear on your fingertips.', 'Pinch your thumb and index finger and move your hand. Open your fingers to end the line.', 'Follow the pink light and listen to your drawing. Add more lines on top.', 'Pick an instrument from the colors at the top: pink guitar, red drums, blue violin, yellow saz, white flute. Pinch over it or tap the screen.', 'Press the clear button to start again.'],
       tips: ['The notes always fit together, so it’s hard to play a wrong one.', 'A quick pinch is a single note; a row of dots makes a rhythm.', 'A flat line is one long sound, a wavy line is a tune.', 'Draw a ring and you’ll hear two notes at once.', 'Write your name, hear how it sounds, then record a video.'],
     },
     sax: {

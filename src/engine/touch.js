@@ -45,7 +45,7 @@ export class Touch {
     if (g.id === 'germs' && '+=-_'.includes(k)) { this.held.add(k); return true; }
     if (arrow) { if (g.id === 'dodge' && !this.held.has(k)) this.act(...arrow); else if (g.id !== 'dodge') this.cur ||= { x: g.W / 2, y: g.H * (g.id === 'ball' || g.id === 'kick' ? .8 : .55) }; this.held.add(k); return true; }
     if (hit) { if (g.id === 'dodge') { if (!this.held.has(k)) this.act(0, -1); } else if (!this.held.has(k)) { this.cur ||= { x: g.W / 2, y: g.H * .55 }; Object.assign(this.cur, { on: true, fresh: true, track: null }); } this.held.add(k); return true; }
-    if (n >= 0) { const s = g.id === 'tug' ? spots(g).find(c => c.id === n) : spots(g)[n]; if (!s) return g.id === 'tug'; if (!this.held.has(k)) { this.held.add(k); this.taps.push({ x: s.x, y: s.y }); } return true; }
+    if (n >= 0) { const s = g.id === 'tug' ? spots(g).find(c => c.id === n) : (g.id === 'sketch' ? g.sketchInks() : spots(g))[n]; if (!s) return g.id === 'tug'; if (!this.held.has(k)) { this.held.add(k); this.taps.push({ x: s.x, y: s.y }); } return true; }
     return false;
   }
   // Zıpla ve eğil oyununun hareketleri.

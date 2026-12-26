@@ -51,6 +51,7 @@ export default {
     handShow: 'Mostre a mão para a câmera', handWait: 'Mostre a mão, o jogo está esperando', level: 'Nível {n}', missed: 'Escapou', series: '{n} seguidos!',
     record: 'Novo recorde!', over: 'Fim de jogo', toStar: 'Mais {p} para a estrela {n}', allStars: 'As três estrelas são suas', longest: 'Maior sequência: {n}',
     notes: ['Dó', 'Ré', 'Mi', 'Fá', 'Sol', 'Lá', 'Si'],
+    inks: { neon: 'Neon', gitar: 'Violão', davul: 'Bateria', keman: 'Violino', saz: 'Saz', flut: 'Flauta' },
     // Kamerasız oynarken gösterilen kısa anlatım
     touch: {
       catch: 'Toque nas frutas que caem, mas não na bomba',
@@ -347,7 +348,7 @@ export default {
     sketch: {
       name: 'Desenhe música', how: 'Junte dois dedos, desenhe no ar e escute sua linha',
       about: 'Cada linha que você desenha no ar vira música. Junte o polegar e o indicador e um tubo verde brilhante sai da sua mão. Uma luz rosa atravessa a tela da esquerda para a direita e toca a linha onde encosta: em cima agudo, embaixo grave. A melodia fica se repetindo, e cada linha nova entra nela.',
-      steps: ['Mostre a mão para a câmera. Dois quadradinhos aparecem na ponta dos dedos.', 'Junte o polegar e o indicador e mova a mão. Abra os dedos para terminar a linha.', 'Siga a luz rosa e escute seu desenho. Coloque mais linhas por cima.', 'Aperte o botão de limpar para começar de novo.'],
+      steps: ['Mostre a mão para a câmera. Dois quadradinhos aparecem na ponta dos dedos.', 'Junte o polegar e o indicador e mova a mão. Abra os dedos para terminar a linha.', 'Siga a luz rosa e escute seu desenho. Coloque mais linhas por cima.', 'Escolha o instrumento pelas cores no alto: rosa violão, vermelho bateria, azul violino, amarelo saz, branco flauta. Junte os dedos sobre a cor ou toque na tela.', 'Aperte o botão de limpar para começar de novo.'],
       tips: ['As notas sempre combinam, é difícil errar.', 'Um toque curto é uma nota só; uma fileira de pontos vira ritmo.', 'Uma linha reta é um som longo, uma linha ondulada é uma melodia.', 'Desenhe um anel e você ouvirá duas notas juntas.', 'Escreva seu nome, ouça como ele soa e grave um vídeo.'],
     },
     sax: {

@@ -51,6 +51,7 @@ export default {
     handShow: 'Montre ta main à la caméra', handWait: 'Montre ta main, le jeu t’attend', level: 'Niveau {n}', missed: 'Raté', series: '{n} d’affilée !',
     record: 'Nouveau record !', over: 'Partie terminée', toStar: 'Encore {p} pour l’étoile {n}', allStars: 'Les trois étoiles sont à toi', longest: 'Meilleure série : {n}',
     notes: ['Do', 'Ré', 'Mi', 'Fa', 'Sol', 'La', 'Si'],
+    inks: { neon: 'Néon', gitar: 'Guitare', davul: 'Batterie', keman: 'Violon', saz: 'Saz', flut: 'Flûte' },
     // Kamerasız oynarken gösterilen kısa anlatım
     touch: {
       catch: 'Touche les fruits qui tombent, mais pas la bombe',
@@ -347,7 +348,7 @@ export default {
     sketch: {
       name: 'Dessine ta musique', how: 'Pince deux doigts, dessine dans l’air et écoute',
       about: 'Chaque trait dessiné dans l’air devient de la musique. Pince le pouce et l’index : un tube vert brillant sort de ta main. Une lumière rose balaie l’écran de gauche à droite et fait sonner ton trait là où elle le touche : aigu en haut, grave en bas. La mélodie tourne en boucle et chaque nouveau trait s’y ajoute.',
-      steps: ['Montre ta main à la caméra. Deux petits carrés apparaissent au bout de tes doigts.', 'Pince le pouce et l’index et bouge la main. Ouvre les doigts pour finir le trait.', 'Suis la lumière rose et écoute ton dessin. Ajoute d’autres traits.', 'Appuie sur le bouton pour effacer et recommencer.'],
+      steps: ['Montre ta main à la caméra. Deux petits carrés apparaissent au bout de tes doigts.', 'Pince le pouce et l’index et bouge la main. Ouvre les doigts pour finir le trait.', 'Suis la lumière rose et écoute ton dessin. Ajoute d’autres traits.', 'Choisis ton instrument avec les couleurs du haut : rose guitare, rouge batterie, bleu violon, jaune saz, blanc flûte. Pince les doigts dessus ou touche l’écran.', 'Appuie sur le bouton pour effacer et recommencer.'],
       tips: ['Les notes vont toujours ensemble, difficile de jouer faux.', 'Un petit pincement donne une seule note ; une rangée de points fait un rythme.', 'Un trait plat est un long son, une vague devient une mélodie.', 'Dessine un anneau : tu entends deux notes à la fois.', 'Écris ton prénom, écoute-le, puis filme-toi.'],
     },
     sax: {

@@ -1,4 +1,4 @@
 ---
 const { game, eager = false } = Astro.props, { lang } = Astro.params;
 ---
-<a class="tile" href={`/${lang}/oyun/${game.slug}/`} style={`--c:${game.color}`}><span class="pic"><img src={`/kapaklar/${game.slug}.webp?v=17`} width="720" height="480" alt="" loading={eager ? 'eager' : 'lazy'}></span><b>{game.name}</b><small>{game.how}</small></a>
+<a class="tile" href={`/${lang}/oyun/${game.slug}/`} style={`--c:${game.color}`}><span class="pic"><img src={`/kapaklar/${game.slug}.webp?v=18`} width="720" height="480" alt="" loading={eager ? 'eager' : 'lazy'}></span><b>{game.name}</b><small>{game.how}</small></a>
