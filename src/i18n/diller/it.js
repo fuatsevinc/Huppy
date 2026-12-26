@@ -117,6 +117,7 @@ export default {
       boxes: 'Tocca tra due punti',
       facts: 'Tocca la carta giusta prima del tuo rivale',
       mask: 'Tocca il pezzo che ti piace',
+      fans: 'Scegli uno scherzo, poi tocca il robot o il tamburo',
       statue: 'Tocca le note e resta fermo quando la musica si ferma',
       angles: 'Trascina la mascella e lascia all’angolo giusto',
       graph: 'Parti dalla linea verde e trascina il dito',
@@ -199,6 +200,7 @@ export default {
       lever: { agirlik: 'Metti il robot: 8+', destek: 'Sposta il sostegno: 10+', iki: 'Due carichi: 11+' },
       graph: { dogru: 'Rette: 12+', parabol: 'Parabole: 13+', karisik: 'Misto: 14+' },
       angles: { kur: 'Con il goniometro: 9+', goz: 'A occhio: 10+', eksik: 'Angolo mancante: 11+' },
+      fans: { title: 'Scegli i tuoi colori', klasik: 'Classico', serbest: 'Libero' },
       statue: { kolay: 'Facile: 4+', orta: 'Medio: 6+', zor: 'Difficile: 8+' },
       mask: { serbest: 'Creazione libera: 3+', hayvan: 'Diventa un animale: 4+', akilda: 'Ricordala: 6+' },
       facts: { kolay: 'Robot facile: 8+', zor: 'Robot difficile: 11+', iki: 'Due giocatori' },
@@ -738,6 +740,12 @@ export default {
       about: 'Guardati allo specchio: chi vuoi essere oggi? Scegli orecchie da coniglio, una proboscide da elefante o un cappello da pirata. Il pezzo vola sul tuo viso e si muove con te. Crea liberamente la tua maschera, diventa l’animale che vedi oppure ricorda una maschera e rifalla uguale. Senza fotocamera la maschera la indossa il nostro robot.',
       steps: ['Scegli una versione: creazione libera, diventa un animale o ricordala.', 'Mostra il viso alla fotocamera.', 'Tieni il dito sul pezzo che ti piace e volerà sul tuo viso. Senza fotocamera basta toccare.', 'Quando la maschera è pronta, mettiti in posa e gira un video se vuoi.'],
       tips: ['Inclina la testa e si inclinano anche le orecchie.', 'Per diventare un animale, guarda prima se le orecchie sono a punta o rotonde.', 'Per ricordare la maschera, di’ i pezzi ad alta voce: orecchie, naso, cappello.', 'La proboscide sta benissimo con il cappello da pirata!'],
+    },
+    fans: {
+      name: 'Fai ridere il tifoso', how: 'Scegli uno scherzo, muovi la mano e fai ridere il robot tifoso',
+      about: 'Un robot tifoso con sciarpa e berretto ti aspetta accanto al suo tamburo! Spingilo con il guantone a molla, fai girare la sua testa come una trottola, fallo saltare con la scarpetta da calcio, lancia un pallone o un pomodoro. Il robot non si fa mai male e risponde a ogni scherzo con una battuta. Il fumetto mostra lo scherzo che desidera. Se lo accontenti, la curva si scatena prima. Scegli i tuoi colori e giocate a turno con tutta la famiglia.',
+      steps: ['Scegli i tuoi colori e una versione.', 'Tocca uno scherzo con la mano: guantone, mano, scarpetta, pallone o pomodoro.', 'Muovi la mano veloce verso il robot. Senza fotocamera, toccalo.', 'Fai lo scherzo del fumetto, riempi la barra della gioia e scatena la curva.'],
+      tips: ['Lo scherzo del fumetto vale 5 punti, gli altri 1.', 'Se ripeti sempre lo stesso scherzo, al robot viene sonno.', 'Puoi lanciare il pallone e il pomodoro anche da lontano.', 'Non dimenticare il tamburo, bum bum!'],
     },
     statue: {
       name: 'Il ballo delle statue', how: 'Prendi le note con la musica e fermati quando smette',

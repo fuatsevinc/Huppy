@@ -117,6 +117,7 @@ export default {
       boxes: 'Tik tussen twee punten',
       facts: 'Tik eerder dan je tegenstander op de juiste kaart',
       mask: 'Tik op het onderdeel dat je leuk vindt',
+      fans: 'Kies een grap en tik op de robot of de trommel',
       statue: 'Tik op de noten en sta stil als de muziek stopt',
       angles: 'Sleep de bovenkaak en laat los bij de juiste hoek',
       graph: 'Begin bij de groene lijn en sleep je vinger',
@@ -199,6 +200,7 @@ export default {
       lever: { agirlik: 'Zet de robot neer: 8+', destek: 'Schuif het steunpunt: 10+', iki: 'Twee lasten: 11+' },
       graph: { dogru: 'Rechte lijnen: 12+', parabol: 'Parabolen: 13+', karisik: 'Gemengd: 14+' },
       angles: { kur: 'Met gradenboog: 9+', goz: 'Op het oog: 10+', eksik: 'Ontbrekende hoek: 11+' },
+      fans: { title: 'Kies je kleuren', klasik: 'Klassiek', serbest: 'Vrij' },
       statue: { kolay: 'Makkelijk: 4+', orta: 'Gemiddeld: 6+', zor: 'Moeilijk: 8+' },
       mask: { serbest: 'Vrij ontwerpen: 3+', hayvan: 'Word een dier: 4+', akilda: 'Onthoud het: 6+' },
       facts: { kolay: 'Makkelijke robot: 8+', zor: 'Moeilijke robot: 11+', iki: 'Twee spelers' },
@@ -738,6 +740,12 @@ export default {
       about: 'Kijk in de spiegel: wie wil je vandaag zijn? Kies konijnenoren, een olifantenslurf of een piratenhoed. Het onderdeel vliegt naar je gezicht en beweegt met je mee. Ontwerp vrij je eigen masker, word het dier dat je ziet of onthoud een masker en maak het na. Zonder camera draagt onze robot het masker.',
       steps: ['Kies een versie: vrij ontwerpen, word een dier of onthoud het.', 'Laat je gezicht aan de camera zien.', 'Houd je vinger op het onderdeel dat je leuk vindt, dan vliegt het naar je gezicht. Zonder camera tik je gewoon.', 'Is het masker klaar, poseer dan en neem een video op als je wilt.'],
       tips: ['Houd je hoofd schuin en je oren gaan ook schuin.', 'Kijk bij een dier eerst of de oren spits of rond zijn.', 'Zeg de onderdelen hardop om ze te onthouden: oren, neus, hoed.', 'Een olifantenslurf staat prachtig bij een piratenhoed!'],
+    },
+    fans: {
+      name: 'Laat de fan lachen', how: 'Kies een grap, zwaai met je hand en laat de robotfan lachen',
+      about: 'Een robotfan met sjaal en muts staat bij zijn trommel op je te wachten! Duw hem met de veerhandschoen, laat zijn hoofd tollen, laat hem opspringen met de voetbalschoen, gooi een bal of een tomaat. De robot heeft nooit pijn en zegt bij elke grap iets grappigs. In zijn tekstballon zie je welke grap hij wil. Doe je die, dan gaat de tribune sneller los. Kies je eigen kleuren en speel om de beurt met het hele gezin.',
+      steps: ['Kies je kleuren en een versie.', 'Raak met je hand een grap aan: handschoen, hand, voetbalschoen, bal of tomaat.', 'Zwaai je hand snel naar de robot. Zonder camera tik je hem aan.', 'Doe de grap uit de tekstballon, vul de balk en laat de tribune juichen.'],
+      tips: ['De grap uit de tekstballon levert 5 punten op, een andere 1.', 'Steeds dezelfde grap maakt de robot slaperig.', 'De bal en de tomaat kun je ook van een afstand gooien.', 'Vergeet de trommel niet, boem boem!'],
     },
     statue: {
       name: 'Stopdans', how: 'Vang noten terwijl de muziek speelt en sta stil als ze stopt',

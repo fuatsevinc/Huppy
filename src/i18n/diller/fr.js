@@ -117,6 +117,7 @@ export default {
       boxes: 'Touche entre deux points',
       facts: 'Touche la bonne carte avant ton adversaire',
       mask: 'Touche la pièce qui te plaît',
+      fans: 'Choisis une blague, puis touche le robot ou le tambour',
       statue: 'Touche les notes et ne bouge plus quand la musique s’arrête',
       angles: 'Fais glisser la mâchoire du haut et lâche au bon angle',
       graph: 'Pars de la ligne verte et fais glisser ton doigt',
@@ -199,6 +200,7 @@ export default {
       lever: { agirlik: 'Place le robot : dès 8 ans', destek: 'Déplace le support : dès 10 ans', iki: 'Deux charges : dès 11 ans' },
       graph: { dogru: 'Droites : dès 12 ans', parabol: 'Paraboles : dès 13 ans', karisik: 'Mélange : dès 14 ans' },
       angles: { kur: 'Avec le rapporteur : dès 9 ans', goz: 'À l’œil : dès 10 ans', eksik: 'Angle manquant : dès 11 ans' },
+      fans: { title: 'Choisis tes couleurs', klasik: 'Classique', serbest: 'Libre' },
       statue: { kolay: 'Facile : dès 4 ans', orta: 'Moyen : dès 6 ans', zor: 'Difficile : dès 8 ans' },
       mask: { serbest: 'Création libre : dès 3 ans', hayvan: 'Deviens un animal : dès 4 ans', akilda: 'Souviens-toi : dès 6 ans' },
       facts: { kolay: 'Robot facile : dès 8 ans', zor: 'Robot difficile : dès 11 ans', iki: 'À deux' },
@@ -738,6 +740,12 @@ export default {
       about: 'Regarde dans le miroir : qui veux-tu être aujourd’hui ? Choisis des oreilles de lapin, une trompe d’éléphant ou un chapeau de pirate. La pièce s’envole sur ton visage et bouge avec toi. Crée ton masque librement, deviens l’animal montré ou retiens un masque et refais le même. Sans caméra, c’est notre robot qui porte le masque.',
       steps: ['Choisis une version : création libre, deviens un animal ou souviens-toi.', 'Montre ton visage à la caméra.', 'Garde le doigt sur la pièce qui te plaît, elle s’envole sur ton visage. Sans caméra, touche simplement.', 'Quand le masque est prêt, prends la pose et filme-toi si tu veux.'],
       tips: ['Penche la tête et tes oreilles se penchent aussi.', 'Pour devenir un animal, regarde d’abord si ses oreilles sont pointues ou rondes.', 'Pour retenir un masque, dis les pièces à voix haute : oreilles, nez, chapeau.', 'Une trompe d’éléphant va très bien avec un chapeau de pirate !'],
+    },
+    fans: {
+      name: 'Fais rire le supporter', how: 'Choisis une blague, lance ta main et fais rire le robot supporter',
+      about: 'Un robot supporter avec écharpe et bonnet t’attend près de son tambour ! Pousse-le avec le gant à ressort, fais tourner sa tête comme une toupie, fais-le sauter avec la chaussure de foot, lance un ballon ou une tomate. Le robot n’a jamais mal et répond à chaque blague par une phrase drôle. Sa bulle montre la blague dont il a envie. Fais-la et la tribune s’enflamme plus vite. Choisis tes couleurs et jouez chacun votre tour en famille.',
+      steps: ['Choisis tes couleurs et une version.', 'Touche une blague avec la main : gant, main, crampon, ballon ou tomate.', 'Lance vite ta main vers le robot. Sans caméra, touche-le.', 'Fais la blague de la bulle, remplis la barre de joie et enflamme la tribune.'],
+      tips: ['La blague de la bulle rapporte 5 points, les autres 1 point.', 'Toujours la même blague ? Le robot s’endort.', 'Tu peux aussi lancer le ballon et la tomate de loin.', 'N’oublie pas le tambour, boum boum !'],
     },
     statue: {
       name: 'La danse des statues', how: 'Attrape les notes en musique et ne bouge plus quand elle s’arrête',

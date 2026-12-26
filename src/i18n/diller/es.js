@@ -117,6 +117,7 @@ export default {
       boxes: 'Toca entre dos puntos',
       facts: 'Toca la carta correcta antes que tu rival',
       mask: 'Toca la pieza que te guste',
+      fans: 'Elige una broma y toca al robot o el tambor',
       statue: 'Toca las notas y no te muevas cuando pare la música',
       angles: 'Arrastra la mandíbula de arriba y suelta en el ángulo correcto',
       graph: 'Empieza en la línea verde y arrastra el dedo',
@@ -199,6 +200,7 @@ export default {
       lever: { agirlik: 'Coloca el robot: 8+', destek: 'Mueve el apoyo: 10+', iki: 'Dos cargas: 11+' },
       graph: { dogru: 'Rectas: 12+', parabol: 'Parábolas: 13+', karisik: 'Mezcla: 14+' },
       angles: { kur: 'Con transportador: 9+', goz: 'A ojo: 10+', eksik: 'Ángulo que falta: 11+' },
+      fans: { title: 'Elige tus colores', klasik: 'Clásico', serbest: 'Libre' },
       statue: { kolay: 'Fácil: 4+', orta: 'Medio: 6+', zor: 'Difícil: 8+' },
       mask: { serbest: 'Diseño libre: 3+', hayvan: 'Sé un animal: 4+', akilda: 'Recuérdala: 6+' },
       facts: { kolay: 'Robot fácil: 8+', zor: 'Robot difícil: 11+', iki: 'Dos jugadores' },
@@ -738,6 +740,12 @@ export default {
       about: 'Mira al espejo: ¿quién quieres ser hoy? Elige orejas de conejo, trompa de elefante o sombrero de pirata. La pieza vuela a tu cara y se mueve contigo. Diseña tu máscara libremente, conviértete en el animal que ves o recuerda una máscara y haz una igual. Sin cámara, la máscara la lleva nuestro robot.',
       steps: ['Elige una versión: diseño libre, sé un animal o recuérdala.', 'Enseña tu cara a la cámara.', 'Mantén el dedo sobre la pieza que te guste y volará a tu cara. Sin cámara, solo toca.', 'Cuando la máscara esté lista, posa y graba un vídeo si quieres.'],
       tips: ['Inclina la cabeza y tus orejas también se inclinan.', 'Para ser un animal, mira primero si sus orejas son puntiagudas o redondas.', 'Para recordar la máscara, di las piezas en voz alta: orejas, nariz, sombrero.', '¡La trompa de elefante queda muy bien con el sombrero de pirata!'],
+    },
+    fans: {
+      name: 'Haz reír al hincha', how: 'Elige una broma, mueve la mano y haz reír al robot hincha',
+      about: '¡Un robot hincha con bufanda y gorro te espera junto a su tambor! Empújalo con el guante de muelle, haz girar su cabeza como una peonza, hazlo saltar con la bota de fútbol, lánzale un balón o un tomate. Al robot nunca le duele nada y responde a cada broma con una frase divertida. Su bocadillo muestra la broma que quiere. Si se la haces, la grada se anima antes. Elige tus colores y jugad por turnos en familia.',
+      steps: ['Elige tus colores y una versión.', 'Toca una broma con la mano: guante, mano, bota, balón o tomate.', 'Mueve la mano rápido hacia el robot. Sin cámara, tócalo.', 'Haz la broma del bocadillo, llena la barra de alegría y anima a la grada.'],
+      tips: ['La broma del bocadillo da 5 puntos y las demás, 1.', 'Si repites siempre la misma broma, al robot le entra sueño.', 'También puedes lanzar el balón y el tomate desde lejos.', 'No te olvides del tambor, ¡pum, pum!'],
     },
     statue: {
       name: 'El baile de las estatuas', how: 'Atrapa notas mientras suena la música y quédate quieto al parar',

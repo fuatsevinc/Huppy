@@ -117,6 +117,7 @@ export default {
       boxes: 'Toque entre dois pontos',
       facts: 'Toque na carta certa antes do adversário',
       mask: 'Toque na peça de que você gosta',
+      fans: 'Escolha uma brincadeira e toque no robô ou no tambor',
       statue: 'Toque nas notas e fique parado quando a música parar',
       angles: 'Arraste o maxilar de cima e solte no ângulo certo',
       graph: 'Comece na linha verde e arraste o dedo',
@@ -199,6 +200,7 @@ export default {
       lever: { agirlik: 'Coloque o robô: 8+', destek: 'Mova o apoio: 10+', iki: 'Duas cargas: 11+' },
       graph: { dogru: 'Retas: 12+', parabol: 'Parábolas: 13+', karisik: 'Misturado: 14+' },
       angles: { kur: 'Com transferidor: 9+', goz: 'No olho: 10+', eksik: 'Ângulo que falta: 11+' },
+      fans: { title: 'Escolha suas cores', klasik: 'Clássico', serbest: 'Livre' },
       statue: { kolay: 'Fácil: 4+', orta: 'Médio: 6+', zor: 'Difícil: 8+' },
       mask: { serbest: 'Criação livre: 3+', hayvan: 'Vire um bicho: 4+', akilda: 'Guarde na memória: 6+' },
       facts: { kolay: 'Robô fácil: 8+', zor: 'Robô difícil: 11+', iki: 'Dois jogadores' },
@@ -738,6 +740,12 @@ export default {
       about: 'Olhe no espelho: quem você quer ser hoje? Escolha orelhas de coelho, tromba de elefante ou chapéu de pirata. A peça voa até o seu rosto e se mexe com você. Crie sua máscara livremente, vire o bicho que aparece ou guarde uma máscara na memória e faça outra igual. Sem câmera, quem usa a máscara é o nosso robô.',
       steps: ['Escolha uma versão: criação livre, vire um bicho ou guarde na memória.', 'Mostre o rosto para a câmera.', 'Mantenha o dedo na peça de que você gosta e ela voa até o seu rosto. Sem câmera, é só tocar.', 'Quando a máscara ficar pronta, faça uma pose e grave um vídeo se quiser.'],
       tips: ['Incline a cabeça e suas orelhas também se inclinam.', 'Para virar um bicho, veja primeiro se as orelhas são pontudas ou redondas.', 'Para lembrar da máscara, diga as peças em voz alta: orelhas, nariz, chapéu.', 'Tromba de elefante combina muito com chapéu de pirata!'],
+    },
+    fans: {
+      name: 'Faça o torcedor rir', how: 'Escolha uma brincadeira, mexa a mão e faça o robô torcedor rir',
+      about: 'Um robô torcedor de cachecol e gorro espera você ao lado do tambor! Empurre com a luva de mola, gire a cabeça dele como um pião, faça ele pular com a chuteira, jogue uma bola ou um tomate. O robô nunca se machuca e responde a cada brincadeira com uma frase engraçada. O balão mostra a brincadeira que ele quer. Faça essa e a torcida vibra mais cedo. Escolha suas cores e joguem em família, um de cada vez.',
+      steps: ['Escolha suas cores e uma versão.', 'Toque numa brincadeira com a mão: luva, mão, chuteira, bola ou tomate.', 'Mexa a mão rápido na direção do robô. Sem câmera, toque nele.', 'Faça a brincadeira do balão, encha a barra de alegria e agite a torcida.'],
+      tips: ['A brincadeira do balão vale 5 pontos, as outras valem 1.', 'Se você repetir sempre a mesma, o robô fica com sono.', 'Você também pode jogar a bola e o tomate de longe.', 'Não se esqueça do tambor, bum bum!'],
     },
     statue: {
       name: 'Dança da estátua', how: 'Pegue as notas com a música e fique parado quando ela parar',

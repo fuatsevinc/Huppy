@@ -1,4 +1,6 @@
 // Oyun kapakları. Alan 1200 x 800; kare kapakta SQUARE listesindeki bölüm kullanılır, sol alt köşe oyunun adına ayrılır.
+import { loadSprites } from '/src/engine/games.js';
+import { drawDrum, drawFan, drawTool, stands } from '/src/engine/fans.js';
 import { drawTruck } from '../../src/engine/depot.js';
 import { drawMan } from '../../src/engine/chess.js';
 import { drawBoard, drawPiece } from '../../src/engine/checkers.js';
@@ -38,6 +40,7 @@ const fishPic = new Image(); fishPic.src = '/public/sprites/h-balik.webp'; await
 const notePic = new Image(); notePic.src = '/public/sprites/nota.webp'; await notePic.decode();
 const lab = await openHand('/public/', STAGES.slice(0, 1));
 const goods = Object.fromEntries(await Promise.all(['roket', 'ayi', 'araba', 'davul', 'saat', 'ordek', 'karpuz', 'futbol'].map(async n => { const i = new Image(); i.src = '/public/sprites/' + n + '.webp'; await i.decode(); return [n, i]; })));
+await loadSprites('/public/', ['robot-uzgun', 'robot-merhaba', 'robot-tamam', 'robot-uyku', 'boks', 'eldiven', 'futbol']);
 const bots = Object.fromEntries(await Promise.all(['sevinc', 'merhaba', 'tamam', 'dusun'].map(async n => { const i = new Image(); i.src = '/public/sprites/robot-' + n + '.webp'; await i.decode(); return [n, i]; })));
 const disc = (r, h, m) => new THREE.Mesh(new THREE.CylinderGeometry(r, r, h, 96), m);
 export const W = 1200, H = 800;
@@ -196,6 +199,8 @@ export const ART = {
     x.beginPath(); x.moveTo(v.x - R, v.y); x.arc(v.x, v.y, R, Math.PI, 0); x.closePath(); x.fillStyle = '#ffffffd0'; x.fill(); x.strokeStyle = '#1c1430'; x.lineWidth = 9; x.stroke(); for (let a = 0; a <= 180; a += 10) { const b = a % 30 === 0; x.beginPath(); x.moveTo(...p(a, R)); x.lineTo(...p(a, R - (b ? 46 : 26))); x.lineWidth = b ? 10 : 6; x.stroke(); }
     x.beginPath(); x.moveTo(v.x, v.y); x.arc(v.x, v.y, 420, 0, -60 * D, true); x.closePath(); x.fillStyle = '#e8506a'; x.fill(); x.beginPath(); x.moveTo(v.x, v.y); x.arc(v.x, v.y, 170, 0, -60 * D, true); x.closePath(); x.fillStyle = '#ffe14d'; x.fill(); x.lineWidth = 8; x.stroke();
     croc(x, v, 540, 60); x.fillStyle = '#1f9fd6'; x.beginPath(); x.moveTo(0, 800); for (let i = 0; i <= 40; i++) x.lineTo(i * 30, 706 + Math.sin(i * 1.1) * 9); x.lineTo(1200, 800); x.fill(); x.strokeStyle = '#d5f5ff'; x.lineWidth = 9; x.stroke(); }, g: G(), fg(x) { x.save(); x.translate(800, 440); x.rotate(-.3); x.drawImage(fishPic, -120, -120, 240, 240); x.restore(); x.drawImage(bots.sevinc, 985, 50, 205, 205); } }),
+  // Taraftarı güldür: tribünün önünde davullu robot taraftar, üstüne top, eldiven ve domates gelir.
+  fans: () => ({ wall: null, bg(x) { stands(x, 1200, 800, '#ffcb2e', '#2456c9', 1, .7); drawDrum(x, 330, 590, 165, '#ffcb2e', '#2456c9'); drawFan(x, 670, 480, 610, { a: '#ffcb2e', b: '#2456c9', t: .5, re: { tool: 'glove', part: 'head', dir: 1, t: .52 }, splats: [{ part: 'body', u: .1, v: .22, a: 1, t: .9 }] }); drawTool(x, 'glove', 330, 285, 105, Math.PI / 2); drawTool(x, 'ball', 1050, 240, 92); drawTool(x, 'tomato', 1040, 600, 88, .3); }, g: G() }),
   // Heykel ol: soldaki robot notalarla dans eder, sağdaki kaidesinde taş kesilmiş ve buz tutmuş.
   statue: () => ({ wall: null, bg(x) {
     sky(x, '#7a3cff', 350, 420, { dots: 8 }); x.save(); x.beginPath(); x.moveTo(650, 0); x.lineTo(1200, 0); x.lineTo(1200, 800); x.lineTo(510, 800); x.closePath(); x.clip(); const g = x.createLinearGradient(0, 0, 0, 800); g.addColorStop(0, '#5fb4ea'); g.addColorStop(1, '#e2f6ff'); x.fillStyle = g; x.fillRect(500, 0, 700, 800); x.fillStyle = '#ffffffb0'; for (let i = 0; i < 26; i++) { x.beginPath(); x.arc(600 + i * 271 % 600, i * 157 % 760, 4 + i % 5, 0, 7); x.fill(); } x.restore(); x.strokeStyle = '#fff'; x.lineWidth = 16; x.beginPath(); x.moveTo(650, -10); x.lineTo(510, 810); x.stroke();

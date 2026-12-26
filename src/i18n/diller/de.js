@@ -117,6 +117,7 @@ export default {
       boxes: 'Tippe zwischen zwei Punkte',
       facts: 'Tippe vor deinem Gegner auf die richtige Karte',
       mask: 'Tippe auf das Teil, das dir gefällt',
+      fans: 'Wähle einen Streich und tippe auf den Roboter oder die Trommel',
       statue: 'Tippe auf die Noten und halt still, wenn die Musik stoppt',
       angles: 'Zieh den Oberkiefer und lass beim richtigen Winkel los',
       graph: 'Starte an der grünen Linie und zieh den Finger',
@@ -199,6 +200,7 @@ export default {
       lever: { agirlik: 'Roboter setzen: ab 8', destek: 'Stütze schieben: ab 10', iki: 'Zwei Lasten: ab 11' },
       graph: { dogru: 'Geraden: ab 12', parabol: 'Parabeln: ab 13', karisik: 'Gemischt: ab 14' },
       angles: { kur: 'Mit Winkelmesser: ab 9', goz: 'Nach Augenmaß: ab 10', eksik: 'Fehlender Winkel: ab 11' },
+      fans: { title: 'Wähle deine Farben', klasik: 'Klassisch', serbest: 'Frei' },
       statue: { kolay: 'Leicht: ab 4', orta: 'Mittel: ab 6', zor: 'Schwer: ab 8' },
       mask: { serbest: 'Frei gestalten: ab 3', hayvan: 'Sei ein Tier: ab 4', akilda: 'Merk es dir: ab 6' },
       facts: { kolay: 'Leichter Roboter: ab 8', zor: 'Schwerer Roboter: ab 11', iki: 'Zu zweit' },
@@ -738,6 +740,12 @@ export default {
       about: 'Schau in den Spiegel: Wer willst du heute sein? Wähle Hasenohren, einen Elefantenrüssel oder einen Piratenhut. Das Teil fliegt auf dein Gesicht und bewegt sich mit dir. Gestalte deine Maske frei, werde zu dem Tier, das du siehst, oder merk dir eine Maske und mach sie nach. Ohne Kamera trägt unser Roboter die Maske.',
       steps: ['Wähle eine Version: frei gestalten, sei ein Tier oder merk es dir.', 'Zeig der Kamera dein Gesicht.', 'Halte den Finger auf das Teil, das dir gefällt, dann fliegt es auf dein Gesicht. Ohne Kamera tippst du einfach.', 'Ist die Maske fertig, mach eine Pose und nimm ein Video auf, wenn du magst.'],
       tips: ['Neig den Kopf, dann neigen sich auch deine Ohren.', 'Schau beim Tier zuerst, ob die Ohren spitz oder rund sind.', 'Sag die Teile laut, um sie dir zu merken: Ohren, Nase, Hut.', 'Ein Elefantenrüssel passt prima zum Piratenhut!'],
+    },
+    fans: {
+      name: 'Bring den Fan zum Lachen', how: 'Wähle einen Streich, schwing die Hand und bring den Roboter-Fan zum Lachen',
+      about: 'Ein Roboter-Fan mit Schal und Mütze wartet an seiner Trommel auf dich! Stups ihn mit dem Federhandschuh, dreh seinen Kopf wie einen Kreisel, lass ihn mit dem Fußballschuh hüpfen, wirf einen Ball oder eine Tomate. Dem Roboter tut nichts weh, und er hat auf jeden Streich einen lustigen Spruch. In der Sprechblase zeigt er, was er sich wünscht. Erfüllst du den Wunsch, jubelt die Tribüne schneller. Such dir deine Farben aus und spielt abwechselnd mit der ganzen Familie.',
+      steps: ['Wähle deine Farben und eine Variante.', 'Berühre mit der Hand einen Streich: Handschuh, Hand, Fußballschuh, Ball oder Tomate.', 'Schwing die Hand schnell zum Roboter. Ohne Kamera tippst du ihn an.', 'Mach den Streich aus der Sprechblase, fülle den Balken und bring die Tribüne zum Jubeln.'],
+      tips: ['Der gewünschte Streich bringt 5 Punkte, jeder andere 1 Punkt.', 'Immer derselbe Streich macht den Roboter müde.', 'Ball und Tomate kannst du auch aus der Ferne werfen.', 'Vergiss die Trommel nicht, bumm bumm!'],
     },
     statue: {
       name: 'Stopptanz', how: 'Fang Noten, solange die Musik spielt, und steh still, wenn sie stoppt',

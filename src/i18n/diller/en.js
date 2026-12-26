@@ -117,6 +117,7 @@ export default {
       boxes: 'Tap between two dots',
       facts: 'Tap the right card before your rival',
       mask: 'Tap the part you like',
+      fans: 'Pick a prank, then tap the robot or the drum',
       statue: 'Tap the notes, keep still when the music stops',
       angles: 'Drag the upper jaw and let go at the right angle',
       graph: 'Start at the green line and drag your finger',
@@ -199,6 +200,7 @@ export default {
       lever: { agirlik: 'Place the robot: 8+', destek: 'Slide the support: 10+', iki: 'Two loads: 11+' },
       graph: { dogru: 'Straight lines: 12+', parabol: 'Parabolas: 13+', karisik: 'Mixed: 14+' },
       angles: { kur: 'With a protractor: 9+', goz: 'By eye: 10+', eksik: 'Missing angle: 11+' },
+      fans: { title: 'Pick your colours', klasik: 'Classic', serbest: 'Free play' },
       statue: { kolay: 'Easy: 4+', orta: 'Medium: 6+', zor: 'Hard: 8+' },
       mask: { serbest: 'Free design: 3+', hayvan: 'Be an animal: 4+', akilda: 'Remember it: 6+' },
       facts: { kolay: 'Easy robot: 8+', zor: 'Hard robot: 11+', iki: 'Two players' },
@@ -738,6 +740,12 @@ export default {
       about: 'Look in the mirror: who do you want to be today? Choose rabbit ears, an elephant trunk or a pirate hat. The part flies onto your face and moves along with you. Design your own mask freely, turn into the animal you see, or remember a mask and make the same one. Without a camera our robot wears the mask.',
       steps: ['Pick a version: free design, be an animal or remember it.', 'Show your face to the camera.', 'Hold your finger on the part you like and it flies to your face. Without a camera, just tap.', 'When the mask is ready, strike a pose and record a video if you like.'],
       tips: ['Tilt your head and your ears tilt too.', 'To be an animal, first check whether its ears are pointed or round.', 'To remember a mask, say the parts out loud: ears, nose, hat.', 'An elephant trunk goes very well with a pirate hat!'],
+    },
+    fans: {
+      name: 'Make the Fan Laugh', how: 'Pick a prank, swing your hand and make the robot fan laugh',
+      about: 'A robot fan in a scarf and bobble hat is waiting by his drum! Boop him with the springy glove, spin his head like a top, make him hop with the football boot, bounce a ball or throw a tomato. Nothing ever hurts the robot, and he has a funny line for every prank. His speech bubble shows the prank he wants next. Give him that one and the crowd goes wild sooner. Pick your own colours and take turns with the whole family.',
+      steps: ['Pick your colours and a version.', 'Touch a prank with your hand: glove, hand, boot, ball or tomato.', 'Swing your hand quickly towards the robot. Without a camera, tap him.', 'Do the prank in the bubble, fill the joy bar and get the crowd cheering.'],
+      tips: ['The prank in the bubble scores 5 points, any other scores 1.', 'Keep doing the same prank and the robot gets sleepy.', 'You can throw the ball and the tomato from a distance too.', 'Don’t forget the drum, boom boom!'],
     },
     statue: {
       name: 'Freeze Dance', how: 'Catch notes while the music plays, freeze when it stops',

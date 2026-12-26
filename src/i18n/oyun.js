@@ -8,4 +8,4 @@ if (box) setTexts(JSON.parse(box.textContent));
 export const fill = (s, v) => s.replace(/\{(\w+)\}/g, (m, k) => v[k] ?? m);
 export const nameOf = id => T.names[id][0], howOf = id => T.names[id][1];
 // Sürümün adı: ezgiyse ezginin, değilse oyunun kendi listesinden.
-export const versionName = (id, v) => v.song ? T.songs[v.song] : T.versions[id][v.id];
+export const versionName = (id, v) => v.name ? v.name : v.song ? T.songs[v.song] : T.versions[id][v.id];

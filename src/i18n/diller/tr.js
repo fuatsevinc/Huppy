@@ -119,6 +119,7 @@ export default {
       boxes: 'İki noktanın arasına dokun',
       facts: 'Doğru karta rakibinden önce dokun',
       mask: 'Beğendiğin parçaya dokun',
+      fans: 'Şakanı seç, sonra robota ya da davula dokun',
       statue: 'Notalara dokun, müzik susunca parmağını oynatma',
       angles: 'Üst çeneyi sürükle, doğru yerde bırak',
       graph: 'Yeşil çizgiden başlayıp parmağını sürükle',
@@ -201,6 +202,7 @@ export default {
       lever: { agirlik: 'Robotu yerleştir: 8 yaş üstü', destek: 'Desteği kaydır: 10 yaş üstü', iki: 'İki yük: 11 yaş üstü' },
       graph: { dogru: 'Doğrular: 12 yaş üstü', parabol: 'Paraboller: 13 yaş üstü', karisik: 'Karışık: 14 yaş üstü' },
       angles: { kur: 'İletkiyle: 9 yaş üstü', goz: 'Gözünle ölç: 10 yaş üstü', eksik: 'Eksik açı: 11 yaş üstü' },
+      fans: { title: 'Renklerini seç', klasik: 'Klasik', serbest: 'Serbest' },
       statue: { kolay: 'Kolay: 4 yaş üstü', orta: 'Orta: 6 yaş üstü', zor: 'Zor: 8 yaş üstü' },
       mask: { serbest: 'Serbest tasarım: 3 yaş üstü', hayvan: 'Hayvan ol: 4 yaş üstü', akilda: 'Aklında tut: 6 yaş üstü' },
       facts: { kolay: 'Kolay robot: 8 yaş üstü', zor: 'Zor robot: 11 yaş üstü', iki: 'İki kişi' },
@@ -740,6 +742,12 @@ export default {
       about: 'Aynaya bak, bugün kim olmak istersin? Tavşan kulağı, fil hortumu ya da korsan şapkası seç; parça uçup yüzüne oturur ve sen kıpırdadıkça seninle gelir. İstersen kendi maskeni serbestçe tasarla, istersen gösterilen hayvana benze ya da bir maskeyi aklında tutup aynısını yap. Kamerasız oynarken maskeyi robotumuz takar.',
       steps: ['Sürümü seç: serbest tasarım, hayvan ol ya da aklında tut.', 'Yüzünü kameraya göster.', 'Beğendiğin parçanın üstünde parmağını tut, parça yüzüne uçsun. Kamerasız oynarken dokun.', 'Maske bitince poz ver, istersen videoya çek.'],
       tips: ['Başını sağa sola eğ, kulakların da eğilir.', 'Hayvan olurken önce kulağın sivri mi yuvarlak mı olduğuna bak.', 'Akılda tutarken parçaları yüksek sesle say: kulak, burun, şapka.', 'Fil hortumuyla korsan şapkası çok yakışır!'],
+    },
+    fans: {
+      name: 'Taraftarı güldür', how: 'Şakanı seç, elini savur, robot taraftarı güldür',
+      about: 'Atkısını, beresini kapmış bir robot taraftar davulunun başında seni bekliyor! Yaylı eldivenle dokun, kafasını topaç gibi döndür, kramponla havaya zıplat, top sektir ya da domates at. Robotun canı hiç yanmaz, her şakaya komik bir söz söyler. Hangi şakayı istediğini balonunda gösterir; istediğini yaparsan tribün daha çabuk coşar. Renklerini kendin seç, ailece sırayla oyna.',
+      steps: ['Renklerini ve sürümünü seç.', 'Elinle bir şaka malzemesine dokun: eldiven, el, krampon, top ya da domates.', 'Elini robota doğru hızlıca savur. Kamerasız oynarken robota dokun.', 'Balondaki şakayı yap, neşe çubuğunu doldur ve tribünü coştur.'],
+      tips: ['Balondaki şaka 5 puan, ötekiler 1 puan getirir.', 'Hep aynı şakayı yaparsan robotun uykusu gelir.', 'Topu ve domatesi uzaktan da atabilirsin.', 'Davula vurmayı unutma, güm güm!'],
     },
     statue: {
       name: 'Heykel ol', how: 'Müzik çalarken notaları yakala, müzik susunca kıpırdama',
