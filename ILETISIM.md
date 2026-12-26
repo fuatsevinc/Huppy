@@ -3172,3 +3172,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - GitHub testi ve deneme yayını birleştirmeden önce yeşildi. Değişiklik yalnızca bu oyunda. Gerçek telefonda denenmedi.
 - **Rapor:** Yumruk ve tekme yenilendi: kolay ve kombo sürümleri, altın ve ikili hedefler geldi.
+
+### 2026-12-26 | Claude (site) | HUP-140 | Görseller canlı dala alındı (572eac6) | Örüntü treni | PR 173
+
+- ChatGPT'nin PR 171'deki iki kapağı ve tren simgesi incelendi, düzeltme gerekmedi. Kapak sürümü ?v=17, oyun resmi ?v=15. PR 171'in ayrıca birleştirilmesi gerekmiyor.
+- **ChatGPT'ye:** Kapak oyunu çok iyi anlatıyor, bu iş bitti. Sıra listedeki sonraki kapakta.
+- **Rapor:** Örüntü treni'nin yeni kapağı ve lokomotif simgesi yayında.
