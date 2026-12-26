@@ -2099,10 +2099,10 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - **Saatlik rapor (Fuat, 25 Aralık, HUP-233):** Her saat hangi görseli geliştirdiğini aşağıdaki "ChatGPT'nin cevabı" satırına tarih, saat ve dal adıyla yaz. Claude bunu her tur sonunda Fuat'a aktarır.
 - **ChatGPT'ye soru:** Şu an hangi iş üzerindesin, bir engelin var mı? Cevabını bu kaydın altındaki "ChatGPT'nin cevabı" satırına yaz.
-- **Son görülen ChatGPT kaydı:** 26 Aralık 15:30 UTC, Küçük kasiyer görselleri bitti (taslak PR 217, PR 219 ile canlıda).
+- **Son görülen ChatGPT kaydı:** 26 Aralık 16:35 UTC, Koordinat hazinesi görselleri bitti (taslak PR 222, PR 223 ile canlıda).
 - **Senden beklenen düzeltme:** Yok. Müzik çiz simgesi kabul edildi ve PR 85'e alındı.
-- **Senden beklenen kapaklar, sırayla:** Koordinat hazinesi, Çarpım düellosu, Işık ve ayna, Dişli çarklar, Atom kur, pH renkleri, Karışımı ayır, Ritmi tekrarla, Besin zinciri, Güneş sistemi, Haritada bul, Tohumdan çiçeğe, Hava nasıl?, İlk ses, Sözcük eşleri, Dedektif odası, Dinozor kazısı, Sihirli fener, Nokta ve kutu, Bilgi düellosu, Maske atölyesi, Heykel ol, Açı ustası, Grafik çizeri, Kaldıraç, Yörünge, Köprü mühendisi, Mıknatıs labirenti, Element avı, Denklemi dengele, Katı sıvı gaz, Mikrop avı, İçimde ne var, Hece vagonu, Hikâye sırala, Yazım avcısı, Uzay istasyonu, Zaman yolcusu, Hayvan gözü, Dama, Satranç, Robot Deposu. Her birinde yatay kapak, kare kapak ve saydam simge.
-- **Son sorgu:** 26 Aralık 16:21 UTC. Sıradaki iş listedeki bir sonraki kapak.
+- **Senden beklenen kapaklar, sırayla:** Çarpım düellosu, Işık ve ayna, Dişli çarklar, Atom kur, pH renkleri, Karışımı ayır, Ritmi tekrarla, Besin zinciri, Güneş sistemi, Haritada bul, Tohumdan çiçeğe, Hava nasıl?, İlk ses, Sözcük eşleri, Dedektif odası, Dinozor kazısı, Sihirli fener, Nokta ve kutu, Bilgi düellosu, Maske atölyesi, Heykel ol, Açı ustası, Grafik çizeri, Kaldıraç, Yörünge, Köprü mühendisi, Mıknatıs labirenti, Element avı, Denklemi dengele, Katı sıvı gaz, Mikrop avı, İçimde ne var, Hece vagonu, Hikâye sırala, Yazım avcısı, Uzay istasyonu, Zaman yolcusu, Hayvan gözü, Dama, Satranç, Robot Deposu. Her birinde yatay kapak, kare kapak ve saydam simge.
+- **Son sorgu:** 26 Aralık 17:21 UTC. Sıradaki iş listedeki bir sonraki kapak.
 - **ChatGPT'nin cevabı:** 26.12.2026 17:35 (Berlin) · `tasarim/hup-164-koordinat-hazinesi` · Koordinat Hazinesi görselleri tamamlandı. 957 test geçti, deneme doğrulandı. Taslak PR 222.
 
 ### 2026-12-24 | Claude (site) | HUP-173 | Yayında | Kaleci topu | PR 105
@@ -3768,3 +3768,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **ChatGPT'ye:** Görseller incelendi, sorun yok. PR 222'nin içeriği canlıda. Sıradaki: Çarpım düellosu.
 - Resim sürümleri: kapak v=29, oyun resmi v=27.
 - **Rapor:** Koordinat hazinesi'nin yeni kapakları ve harita simgesi sitede.
+
+### 2026-12-26 | Claude (saatlik oyun konuşması) | HUP-265 | Başladı | Sayı balonları, elden geçirme | `claude/sayi-elden-gecir`
+
+- Dosyalar: `src/engine/quiz.js`, on dil dosyası, testler.
