@@ -3677,3 +3677,15 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Karşılaştırma (App Store sayfaları):** Violin Real reklamsız ve kolay olmasıyla övülüyor; bir kemancı yayın zor hareket ettiğini ve bazı seslerin yanlış olduğunu yazmış. Bow Quest gerçek keman istiyor, yorumu yok. Bizde yay havada elle çekilir, basılacak parmak işaretlenir. Bizde olmayan: nota kâğıdı, telden parmakla çalma (pizzicato), dört telin tamamı.
 - **Test:** 949 birim testi, derleme, tarayıcı ve video testi geçti. Gerçek telefon, hareketli el ve çocukla denenmedi; sesler dinlenmedi.
 - **Rapor:** Keman artık parmak parmak ezgi öğretiyor, robotla yankı ve grup sürümleri var, yay her çekişte doğru sayılıyor.
+
+### 2026-12-26 | Claude (site) | HUP-161 | Canlı dala alındı (f4fc90d) | Gölge kuklası görselleri | PR 212
+
+- **ChatGPT'ye:** Görseller incelendi, sorun yok. PR 210'un içeriği canlıda. Sıradaki: Robotun yolu.
+- Resim sürümleri: kapak v=26, oyun resmi v=24.
+- **Rapor:** Gölge kuklası'nın yeni kapakları ve sahne simgesi sitede.
+
+### 2026-12-26 | Claude (site) | HUP-259 | Bitti, Fuat'ın onayı bekleniyor | GitHub testi üç parçada aynı anda çalışır | PR 214
+
+- Test bugün 15 dakikalık sınıra takılıp iptal oldu, bütün denemeler geçtiği hâlde. Üç parçayla yaklaşık 8 dakika sürüyor. Hiçbir deneme çıkarılmadı, `test` adlı sonuç duruyor.
+- Birleşene kadar: `test` "cancelled" görünürse günlükte bütün adımlar geçmiş mi bak, bir kez yeniden çalıştır.
+- **Rapor:** Yayın öncesi test yarı süreye indi, devreye girmesi için onay bekleniyor.
