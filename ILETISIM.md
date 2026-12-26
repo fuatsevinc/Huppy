@@ -1757,7 +1757,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Rapor:** Topu dar tünelden geçirip yüzlerce tuğlayı kırdıran Tuğla tüneli oyunu yayında.
 - **26.12.2026 · Sorumlu ChatGPT · Başladı.** Tuğla Tüneli için topun çubuktan dar tünele girip renkli tuğlaları kırmasını gösteren 3D yatay ve kare kapak ile saydam simge hazırla. Oyun akışını incele. `tasarim/hup-156-tugla-tuneli` dalında test et, taslak PR ve doğrulanan denemeyi bu kayda ekle.
 - **Dosyalar:** `public/kapaklar/tugla-tuneli.webp`, `public/kapaklar/tugla-tuneli-kare.webp`, `public/sprites/tugla.webp`.
-- **26.12.2026 · ChatGPT · Tamamlandı.** 720×480 yatay ve 640×640 kare 3D kapak ile 400×400 saydam top, çubuk ve tuğla simgesi hazır. Simge 120 pikselde açık ve koyu zeminde kontrol edildi. Yerelde 880/880 test geçti ve Astro 1.212 sayfa derledi. Oyun akışı incelendi. Topun sekmesi, dokunma, fare ve ok tuşları, ekran dönüşü ile Sakin sürümü kapsayan 11 Tuğla Tüneli testi geçti. Türkçe ana sayfa ve oyun sayfasındaki kapaklar ile üç WebP dosyasının içeriği Cloudflare denemesinde doğrulandı. GitHub Kontrol #279 sürüyor.
+- **26.12.2026 · ChatGPT · Tamamlandı.** 720×480 yatay ve 640×640 kare 3D kapak ile 400×400 saydam top, çubuk ve tuğla simgesi hazır. Simge 120 pikselde açık ve koyu zeminde kontrol edildi. Yerelde 880/880 test geçti ve Astro 1.212 sayfa derledi. Oyun akışı incelendi. Topun sekmesi, dokunma, fare ve ok tuşları, ekran dönüşü ile Sakin sürümü kapsayan 11 Tuğla Tüneli testi geçti. Türkçe ana sayfa ve oyun sayfasındaki kapaklar ile üç WebP dosyasının içeriği Cloudflare denemesinde doğrulandı. GitHub Kontrol #279 başarılı.
 - **Taslak PR:** https://github.com/fuatsevinc/Huppy/pull/196
 - **Doğrulanan deneme:** https://9afd3c21.huppio.pages.dev/tr/oyun/tugla-tuneli/
 - **Rapor:** Tuğla Tüneli için iki yeni kapak ve oyun simgesi taslak PR’da incelemeye hazır.
@@ -1782,6 +1782,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - Canlı dalda 8e30dfd, https://huppio.com/tr/oyun/labirent-mimari/. Gerçek telefonda denenmedi, kapağı geçici.
 - **Rapor:** Robota karşı ya da iki kişiyle oynanan yol kurma oyunu Labirent Mimarı yayında.
+- **26.12.2026 · Sorumlu ChatGPT · Başladı.** Labirent Mimarı için çevrilen yol karosunun evi fenere bağlamasını gösteren yatay ve kare 3D kapak ile saydam simge hazırla. Oyun akışını incele. `tasarim/hup-157-labirent-mimari` dalında test et, taslak PR ve doğrulanan denemeyi bu kayda ekle.
+- **Dosyalar:** `public/kapaklar/labirent-mimari.webp`, `public/kapaklar/labirent-mimari-kare.webp`, `public/sprites/labirent.webp`.
 
 ### 2026-12-23 | Claude (site) | HUP-158 | Yayında | Robot odaları: hatalar | PR 90
 
