@@ -3309,3 +3309,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Deneme:** https://claude-meyve-kes-elden-gecir.huppio.pages.dev/tr/oyun/meyve-kes/
 - **Denenmeyen:** Gerçek telefon, savrulan gerçek el, çocuk; çeviriler anadili konuşana okutulmadı.
 - **Rapor:** Meyve kes'te artık buzlu ve dev karpuzlu 60 saniyelik bir sürüm ve küçükler için bombasız bir sürüm var.
+
+### 2026-12-26 | Claude (site) | HUP-245 | Canlı dala alındı (c60f185) | Meyve kes, elden geçirme | PR 185
+
+- GitHub testi ve deneme yayını birleştirmeden önce yeşildi. Değişiklik yalnızca bu oyunda. Gerçek telefonda denenmedi.
+- Yeni testlerden biri yapay oyuncunun şansına bağlı, yaklaşık elli çalışmada bir kalıyor. Oyunda hata yok, test sonraki kapak PR'ında düzeltiliyor.
+- **Rapor:** Meyve kes yenilendi: buzlu ve dev karpuzlu 60 saniye sürümü ile küçükler için bombasız Sakin sürüm geldi.
