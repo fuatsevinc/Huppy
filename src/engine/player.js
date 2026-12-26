@@ -86,6 +86,7 @@ import './catching.js';
 import './slicing.js';
 import './moles.js';
 import './bouncing.js';
+import './rally.js';
 import './juggle.js';
 import './keeper.js';
 import './dodge.js';

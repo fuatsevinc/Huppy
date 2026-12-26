@@ -87,6 +87,7 @@ import { newList as fruitList, RULES as CATCHING } from '../src/engine/catching.
 import { RULES as SLICING } from '../src/engine/slicing.js';
 import { BONUS, numbersFor, RULES as MOLES } from '../src/engine/moles.js';
 import { HOOP, RULES as BOUNCE } from '../src/engine/bouncing.js';
+import { GIFTS as PONG_GIFTS, RULES as PONG, WINS as PONG_WINS } from '../src/engine/rally.js';
 import { RULES as JUGGLE } from '../src/engine/juggle.js';
 import { PENALTIES, RULES as KEEPER } from '../src/engine/keeper.js';
 import { COURSE } from '../src/engine/dodge.js';
@@ -268,7 +269,7 @@ test('kamerasız: bir kareden kısa dokunuş bir kez sayılır', () => {
 test('kamerasız: farenin üstünden geçmesi vuruş değildir, tıklaması vuruştur', () => { const s = play('pop'); s.g.next = 99; s.g.items = [{ kind: 'balon1', col: '#fff', r: 80, x: 600, y: 400, vy: 0, w: 0, a: 0 }]; s.t.move(1, 600, 390, true); s.step(3); assert.equal(s.g.score, 0); s.t.press(1, 600, 390, true); s.step(1); assert.equal(s.g.score, 1); });
 test('kamerasız: sayı tuşu renge basar, ok tuşu raketi götürür', () => {
   const s = play('simon'); s.g.seq = [2]; s.g.show = 1; s.g.next = 0; s.g.at = 0; s.t.key('3', true, s.g); s.step(1); assert.equal(s.g.score, 1);
-  const p = play('pong'); p.step(5); const x = p.g.me; p.t.key('ArrowRight', true, p.g); p.step(30); assert.ok(p.g.me > x + 150, `${x} ${p.g.me}`);
+  const p = play('pong'); p.step(5); const x = p.g.pong_.at[0]; p.t.key('ArrowRight', true, p.g); p.step(30); assert.ok(p.g.pong_.at[0] > x + 150, `${x} ${p.g.pong_.at[0]}`);
 });
 test('kamerasız: topa üstünden dokunmak da topu yukarı atar', () => { const s = play('ball'); s.g.items = [{ kind: 'top', r: 72, x: 600, y: 400, vx: 0, vy: 100, a: 0, cool: 0 }]; tap(s, 600, 370); assert.ok(s.g.items[0].vy < 0); assert.equal(s.g.score, 1); });
 test('kamerasız: taş kağıt makasta dokunulan el oynanır', () => { const s = play('rps'), c = s.g.choices()[2]; tap(s, c.x, c.y); s.step(200); assert.equal(s.g.r.mine, 'makas'); });
@@ -422,6 +423,41 @@ test('yakala: sürümler bütün ekranlarda oynanır; sakinde bomba düşmez, es
 });
 test('yakala: yeni sürümlerin yazısı on dilde var', async () => {
   for (const l of ['tr', 'de', 'en', 'fr', 'es', 'it', 'nl', 'pt', 'vi', 'ja']) { const t = (await import(`../src/i18n/diller/${l}.js`)).default; assert.equal(new Set(t.play.catchGifts).size, 2, l); assert.ok(t.play.catchList && t.play.catchCalm); assert.deepEqual(Object.keys(t.play.versions.catch), Object.keys(CATCHING).sort((a, b) => ['klasik', 'liste', 'sakin'].indexOf(a) - ['klasik', 'liste', 'sakin'].indexOf(b))); assert.equal(t.games.catch.tips.length, 6); }
+});
+
+// ---- hava tenisi
+const court = (mode, W = 1280, H = 720) => { const g = new Game('pong', W, H, null, { mode }); g.wait = 0; g.met = true; const t = [0, 1].map(() => ({ hs: 90, l: [] })), go = (...at) => { at.forEach((p, i) => Object.assign(t[i], { lost: !!p.lost, l: Array.from({ length: 21 }, () => ({ x: p.x, y: p.y })) })); g.update(1 / 60, at.map((_, i) => t[i])); }; return { g, go, P: () => g.pongPlace() }; };
+const drive = (g, P, b, q, v) => g.pong_.balls = [{ p: b, q, vp: 0, vq: v, s: Math.abs(v), a: 0, by: 0 }];
+test('hava tenisi: kaybolan el raketi kaçırmaz, tuştan sonra duran fare raketi geri çekmez', () => {
+  let { g, go } = court('klasik'); for (let n = 0; n < 40; n++) go({ x: 400, y: 500 }); const x = g.pong_.at[0]; assert.ok(Math.abs(x - 400) < 3); for (let n = 0; n < 10; n++) go({ x: 1100, y: 500, lost: true }); assert.equal(g.pong_.at[0], x);
+  g.pushed = [{ x: 0, y: 0 }, { x: 1, y: 0 }]; for (let n = 0; n < 20; n++) go({ x: 400, y: 500 }); g.pushed = [{ x: 0, y: 0 }, { x: 0, y: 0 }]; const y = g.pong_.at[0]; assert.ok(y > x + 100); for (let n = 0; n < 20; n++) go({ x: 400, y: 500 }); assert.equal(g.pong_.at[0], y); for (let n = 0; n < 40; n++) go({ x: 300, y: 500 }); assert.ok(Math.abs(g.pong_.at[0] - 300) < 3);
+});
+test('hava tenisi: robotun raketi düğmelerin altında kalmaz, robot topu hep aynı yere düz göndermez', () => {
+  for (const [W, H] of [[1280, 720], [390, 844], [844, 390], [768, 1024]]) for (const m of Object.keys(PONG)) { const s = court(m, W, H), P = s.P(), U = Math.min(W, H); if (P.side) assert.ok(P.lo >= U * .26); else { assert.ok(P.q[1] >= U * .29, `${W}x${H}`); assert.ok(P.q[0] - P.q[1] > U * .5); } }
+  const { g, go, P } = court('klasik'), dirs = []; go({ x: 640, y: 600 }); for (let n = 0; n < 12; n++) { g.pong_.at[1] = 640; drive(g, P(), 640, P().q[1] + 40, -500); for (let k = 0; k < 8 && g.pong_.balls[0].vq < 0; k++) go({ x: 640, y: 600 }); dirs.push(g.pong_.balls[0].vp); } assert.ok(Math.max(...dirs) - Math.min(...dirs) > 80);
+});
+test('hava tenisi: hızlı top raketin içinden geçmez', () => {
+  const { g, go, P } = court('klasik'); for (let n = 0; n < 30; n++) go({ x: 640, y: 600 }); for (let k = 0; k < 40; k++) { drive(g, P(), 640, P().q[0] - 300 - k * 3, 720 * 1.5); for (let n = 0; n < 30 && g.pong_.balls[0]?.vq > 0; n++) go({ x: 640, y: 600 }); assert.ok(g.pong_.balls[0]?.vq < 0, k); } assert.equal(g.lives, 3);
+});
+test('hava tenisi: sürpriz raketi büyütür, topu yavaşlatır, ikinci top getirir; öteki top varken kaçan top can götürmez', () => {
+  const { g, go, P } = court('surpriz'), Q = () => g.pong_, give = k => { Q().gift = { k, p: 640, q: 420, r: 54, born: 0 }; drive(g, P(), 640, 470, -200); go({ x: 640, y: 600 }); go({ x: 640, y: 600 }); }; go({ x: 640, y: 600 });
+  give(PONG_GIFTS[0]); assert.ok(Q().big > g.t); assert.equal(Q().gift, null); give(PONG_GIFTS[1]); assert.ok(Q().ice > g.t); give(PONG_GIFTS[2]); assert.equal(Q().balls.length, 2); Object.assign(Q().balls[0], { p: 60, q: P().q[0] + 71, vq: 300 }); go({ x: 1100, y: 600 }); assert.equal(Q().balls.length, 1); assert.equal(g.lives, 3); Object.assign(Q().balls[0], { p: 60, q: P().q[0] + 71, vq: 300 }); go({ x: 1100, y: 600 }); assert.equal(g.lives, 2);
+});
+test('hava tenisi: iki kişide her el kendi raketini tutar, tuşlar ayrıdır, beş sayı maçı bitirir', () => {
+  for (const [W, H] of [[1280, 720], [390, 844]]) { const { g, go, P } = court('cift', W, H), p = P(), spot = (i, k) => p.at(p.lo + (p.hi - p.lo) * k, p.q[i] + (p.q[1 - i] - p.q[i]) * .1); for (let n = 0; n < 40; n++) go(spot(1, .7), spot(0, .3)); const [a, b] = g.pong_.at; assert.ok(a < b - 40, `${a} ${b}`); g.pushed = p.side ? [{ x: 0, y: -1 }, { x: 0, y: 1 }] : [{ x: -1, y: 0 }, { x: 1, y: 0 }]; for (let n = 0; n < 12; n++) go(); assert.ok(g.pong_.at[0] < a && g.pong_.at[1] > b); g.pushed = null;
+    for (let k = 0; k < PONG_WINS; k++) { drive(g, p, p.lo + 40, p.q[1] + Math.sign(p.q[1] - p.q[0]) * g.U * .11, Math.sign(p.q[1] - p.q[0]) * 200); go(); } assert.deepEqual(g.pong_.wins, [PONG_WINS, 0]); for (let n = 0; n < 130; n++) go(spot(0, .5)); assert.ok(g.over); }
+});
+test('hava tenisi: sakin sürümde top yavaştır, kaçırınca can gitmez; telefon dönünce oyun sürer; eski rekor klasikte kalır', () => {
+  const { g, go } = court('sakin'); for (let n = 0; n < 60 * 50; n++) go({ x: 5, y: 700 }); assert.ok(!g.over); assert.ok(g.pong_.balls.every(b => b.s <= 720 * .5 + 1)); const o = g.turned(390, 844); o.wait = 0; for (let n = 0; n < 80; n++) o.update(1 / 60, []); assert.ok(o.pong_.at.every(p => p > 0 && p < 390)); assert.ok(o.pong_.balls.every(b => b.p > 0 && b.p < 390 && b.q < 844));
+  const store = new Map([['rekor-pong', '31']]), old = globalThis.localStorage; Object.defineProperty(globalThis, 'localStorage', { configurable: true, value: { getItem: k => store.get(k) ?? null, setItem: (k, v) => store.set(k, v) } });
+  try { assert.equal(court('klasik').g.best, 0); const c = court('klasik'); c.go({ x: 5, y: 5 }); assert.equal(c.g.best, 31); const d = court('surpriz'); d.go({ x: 5, y: 5 }); assert.equal(d.g.best, 0); } finally { Object.defineProperty(globalThis, 'localStorage', { configurable: true, value: old }); }
+});
+test('hava tenisi: bütün sürümler oynanır, yazılar on dilde var', async () => {
+  for (const mode of ['klasik', 'surpriz', 'sakin']) for (const [W, H] of [[1280, 720], [390, 844], [844, 390]]) {
+    const { g, go, P } = court(mode, W, H); let x = W / 2, off = 0, sign = 1; for (let n = 0; n < 60 * 90 && !g.over; n++) { const b = g.pong_?.balls.filter(b => b.vq > 0).sort((a, b) => b.q - a.q)[0]; if (n % 50 === 0) off = (sign = -sign) * g.U * PONG[mode].half * .7; const to = (b ? b.p : W / 2) + off, v = g.U * 1.6 / 60; x += clampTo((to - x) / v, 1) * v; go({ x, y: H * .8 }); }
+    if (process.env.SCORES) console.log(mode, W, g.score, g.lives, g.t | 0); assert.ok(g.score >= 5, `${mode} ${W} ${g.score}`);
+  }
+  for (const l of ['tr', 'de', 'en', 'fr', 'es', 'it', 'nl', 'pt', 'vi', 'ja']) { const t = (await import(`../src/i18n/diller/${l}.js`)).default; assert.equal(new Set(t.play.pongGifts).size, 3); for (const k of ['pongSurprise', 'pongDuo', 'pongCalm']) assert.ok(t.play[k], l + k); assert.deepEqual(Object.keys(t.play.versions.pong).sort(), Object.keys(PONG).sort()); assert.equal(t.games.pong.tips.length, 6); }
 });
 
 // ---- top sektir

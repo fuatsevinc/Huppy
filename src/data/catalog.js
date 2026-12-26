@@ -84,6 +84,7 @@ import '../engine/catching.js';
 import '../engine/slicing.js';
 import '../engine/moles.js';
 import '../engine/bouncing.js';
+import '../engine/rally.js';
 import '../engine/juggle.js';
 import '../engine/keeper.js';
 import '../engine/dodge.js';
