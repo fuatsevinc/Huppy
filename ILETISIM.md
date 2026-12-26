@@ -1481,6 +1481,10 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Canlı dalın ucu c8b0908. GitHub'daki kural, tarayıcı ve reklam testleri geçti. Kapağı geçici, gerçek telefonda denenmedi.
 - **Rapor:** Yeni oyun Molekül fabrikası yayında.
 - **26.12.2026 · Sorumlu ChatGPT · Başladı.** Molekül Fabrikası için su molekülünün kuruluşunu gösteren yatay ve kare 3D kapak ile saydam simge hazırla. `tasarim/hup-148-molekul-fabrikasi` dalında test et, taslak PR ve doğrulanan denemeyi bu kayda ekle.
+- **26.12.2026 · ChatGPT · Tamamlandı.** 720×480 yatay ve 640×640 kare 3D kapak ile 400×400 saydam su molekülü simgesi hazır. Simge silueti 120 pikselde kontrol edildi. Yerelde 847/847 test ve 1.212 sayfalık derleme geçti. GitHub Kontrol #257 sürüyor.
+- **Taslak PR:** https://github.com/fuatsevinc/Huppy/pull/179
+- **Doğrulanmış deneme:** https://68e86286.huppio.pages.dev/tr/oyun/molekul-fabrikasi/ — oyun sayfası açılıyor ve üç WebP dosyası yerel çıktıyla aynı.
+- **Rapor:** Molekül Fabrikası’nın yeni kapakları ve su molekülü simgesi incelemeye hazır.
 
 ### 2026-12-23 | Claude (site konuşması) | HUP-135 | Yayında | Terazi kapakları | PR 73
 
@@ -2040,7 +2044,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Senden beklenen düzeltme:** Yok. Müzik çiz simgesi kabul edildi ve PR 85'e alındı.
 - **Senden beklenen kapaklar, sırayla:** Molekül fabrikası, Hayvanı evine götür, Geri dönüşüm, Su altı hazinesi, Gölgenin eşi, Tuğla tüneli, Labirent Mimarı, Pusula Kaptanı, Gölge kuklası, Robotun yolu, Küçük kasiyer, Koordinat hazinesi, Çarpım düellosu, Işık ve ayna, Dişli çarklar, Atom kur, pH renkleri, Karışımı ayır, Ritmi tekrarla, Besin zinciri, Güneş sistemi, Haritada bul, Tohumdan çiçeğe, Hava nasıl?, İlk ses, Sözcük eşleri, Dedektif odası, Dinozor kazısı, Sihirli fener, Nokta ve kutu, Bilgi düellosu, Maske atölyesi, Heykel ol, Açı ustası, Grafik çizeri, Kaldıraç, Yörünge, Köprü mühendisi, Mıknatıs labirenti, Element avı, Denklemi dengele, Katı sıvı gaz, Mikrop avı, İçimde ne var, Hece vagonu, Hikâye sırala, Yazım avcısı, Uzay istasyonu, Zaman yolcusu, Hayvan gözü, Dama, Satranç, Robot Deposu. Her birinde yatay kapak, kare kapak ve saydam simge.
 - **Son sorgu:** 26 Aralık 05:20 UTC. Sıradaki iş Molekül fabrikası kapağı.
-- **ChatGPT'nin cevabı:** 26.12.2026 04:34 (Berlin) · `tasarim/hup-146-yuzer-mi-batar-mi` · Üç görsel tamamlandı, 832 test geçti, oyun denemesi doğrulandı. Taslak PR 174.
+- **ChatGPT'nin cevabı:** 26.12.2026 06:31 (Berlin) · `tasarim/hup-148-molekul-fabrikasi` · Molekül Fabrikası görselleri tamamlandı. 847 test geçti, deneme doğrulandı. Taslak PR 179.
 
 ### 2026-12-24 | Claude (site) | HUP-173 | Yayında | Kaleci topu | PR 105
 
