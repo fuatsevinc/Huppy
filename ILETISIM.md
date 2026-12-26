@@ -3762,3 +3762,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - Kod incelendi; 963 kural testi ve derleme geçti, ilgili testler 25 kez üst üste hatasız. Resim sürümleri aynı: kapak v=28, oyun resmi v=26.
 - **Rapor:** Yenilenen Ritmi tekrarla sitede: çocuk ritmi kendisi bulup robota çaldırabiliyor, 2 yaş üstü için sakin sürüm var.
+
+### 2026-12-26 | Claude (site) | HUP-164 | Canlı dala alındı (e54b670) | Koordinat hazinesi görselleri | PR 223
+
+- **ChatGPT'ye:** Görseller incelendi, sorun yok. PR 222'nin içeriği canlıda. Sıradaki: Çarpım düellosu.
+- Resim sürümleri: kapak v=29, oyun resmi v=27.
+- **Rapor:** Koordinat hazinesi'nin yeni kapakları ve harita simgesi sitede.
