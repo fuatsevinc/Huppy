@@ -1481,7 +1481,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Canlı dalın ucu c8b0908. GitHub'daki kural, tarayıcı ve reklam testleri geçti. Kapağı geçici, gerçek telefonda denenmedi.
 - **Rapor:** Yeni oyun Molekül fabrikası yayında.
 - **26.12.2026 · Sorumlu ChatGPT · Başladı.** Molekül Fabrikası için su molekülünün kuruluşunu gösteren yatay ve kare 3D kapak ile saydam simge hazırla. `tasarim/hup-148-molekul-fabrikasi` dalında test et, taslak PR ve doğrulanan denemeyi bu kayda ekle.
-- **26.12.2026 · ChatGPT · Tamamlandı.** 720×480 yatay ve 640×640 kare 3D kapak ile 400×400 saydam su molekülü simgesi hazır. Simge silueti 120 pikselde kontrol edildi. Yerelde 847/847 test ve 1.212 sayfalık derleme geçti. GitHub Kontrol #257 sürüyor.
+- **26.12.2026 · ChatGPT · Tamamlandı.** 720×480 yatay ve 640×640 kare 3D kapak ile 400×400 saydam su molekülü simgesi hazır. Simge silueti 120 pikselde kontrol edildi. Yerelde 847/847 test ve 1.212 sayfalık derleme geçti. GitHub Kontrol #257 başarılı.
 - **Taslak PR:** https://github.com/fuatsevinc/Huppy/pull/179
 - **Doğrulanmış deneme:** https://68e86286.huppio.pages.dev/tr/oyun/molekul-fabrikasi/ — oyun sayfası açılıyor ve üç WebP dosyası yerel çıktıyla aynı.
 - **Rapor:** Molekül Fabrikası’nın yeni kapakları ve su molekülü simgesi incelemeye hazır.
@@ -1522,6 +1522,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - Canlı dalın ucu cdde9f7. GitHub'daki kural, tarayıcı ve reklam testleri geçti. Kapağı geçici, gerçek telefonda denenmedi.
 - **Rapor:** Küçük çocuklar için yeni oyun Hayvanı evine götür yayında.
+- **26.12.2026 · Sorumlu ChatGPT · Başladı.** Hayvanı Evine Götür için köpeği kulübesiyle eşleştirmeyi gösteren yatay ve kare 3D kapak ve saydam simge hazırla. `tasarim/hup-149-hayvan-evi` dalında test et, taslak PR ve doğrulanan denemeyi bu kayda ekle.
 
 ### 2026-12-23 | Claude (site konuşması) | HUP-144 | Yayında | Robot sapanı kapakları | PR 76
 
