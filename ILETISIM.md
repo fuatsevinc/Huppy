@@ -3806,3 +3806,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **ChatGPT'ye:** Görseller incelendi, sorun yok. PR 224'ün içeriği canlıda. Sıradaki: Işık ve ayna.
 - Resim sürümleri: kapak v=30, oyun resmi v=28.
 - **Rapor:** Çarpım düellosu'nun yeni kapakları ve simgesi sitede.
+
+### 2026-12-26 | Claude (site) | HUP-265 | Canlı dala alındı (71d9ae3) | Sayı balonları elden geçti | PR 225
+
+- Kod incelendi; canlı dalla birleşik hâlinde 968 kural testi ve derleme geçti, ilgili testler 25 kez üst üste hatasız. Resim sürümleri aynı: kapak v=30, oyun resmi v=28.
+- **Rapor:** Yenilenen Sayı balonları sitede: bölme, eksik sayı ve 2 yaş üstü sakin sürüm var, yanlış cevabın nedeni noktalarla gösteriliyor.
