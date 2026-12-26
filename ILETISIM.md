@@ -3912,3 +3912,10 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Kural:** taraftar yalnızca kendisiyle dalga geçer. Kulüp, oyuncu, marka adı ve arma yok.
 - **Test:** sözlerin sayısı, uzunluğu (en çok 45 harf) ve kulüp adı geçmemesi denetlendi, 3 test geçti. Oyun içinde henüz denenmedi. Çevirileri anadili konuşan okumadı.
 - **Rapor:** Taraftar oyunu için on dilde, ülkelere ve takım renklerine göre espriler yazıldı; oyunun içine öbür konuşma koyacak.
+
+### 2026-12-26 | Claude (esprili oyun konuşması) | HUP-270 | Sözlere ek yapıldı | Taraftarı güldür | `claude/project-thread-m747bc`
+
+> Bu video şarjdaki hafif dövme olabilir ve aynı butonlar şaka maksatlı videodaki espirileri aynen koyabilirsin
+
+- "şarjdaki" sözü "videodaki" diye okundu. Yumruk ve tokat sözlerine beşer söz eklendi, tekme için `foot` listesi yazıldı; hepsi on dilde ve kendi yazdığımız sözler. Kural testi geçti, çevirileri anadili konuşan okumadı.
+- **Rapor:** Taraftar robotuna yumruk, tokat ve tekme için on dilde yeni şakacı sözler yazıldı.
