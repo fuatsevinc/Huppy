@@ -1853,7 +1853,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Rapor:** Çocukların yönleri öğrendiği gemi oyunu Pusula Kaptanı yayında.
 - **26.12.2026 · Sorumlu ChatGPT · Başladı.** Pusula Kaptanı için ibrenin gösterdiği şamandıraya gemiyi yönlendirmeyi anlatan yatay ve kare 3D kapak ile saydam pusula simgesi hazırla. Oyun akışını incele. `tasarim/hup-160-pusula-kaptani` dalında test et, taslak PR ve doğrulanan denemeyi bu kayda ekle.
 - **Dosyalar:** `public/kapaklar/pusula-kaptani.webp`, `public/kapaklar/pusula-kaptani-kare.webp`, `public/sprites/pusula.webp`.
-- **26.12.2026 · ChatGPT · Tamamlandı.** 720×480 yatay ve 640×640 kare 3D kapak ile 400×400 saydam pusula simgesi hazır. Simge 120 pikselde açık ve koyu zeminde kontrol edildi. Yerelde 928/928 test geçti ve Astro 1.222 sayfa derledi. Oyun akışı incelendi. Yön hesabı, tek oyuncu, robot, iki kişilik yarış, kamera girdisi ve yerleşim için altı Pusula Kaptanı testi geçti. Türkçe ana sayfa ve oyun sayfasındaki kapaklar ile üç WebP dosyasının içeriği Cloudflare denemesinde doğrulandı. GitHub Kontrol #295 sürüyor.
+- **26.12.2026 · ChatGPT · Tamamlandı.** 720×480 yatay ve 640×640 kare 3D kapak ile 400×400 saydam pusula simgesi hazır. Simge 120 pikselde açık ve koyu zeminde kontrol edildi. Yerelde 928/928 test geçti ve Astro 1.222 sayfa derledi. Oyun akışı incelendi. Yön hesabı, tek oyuncu, robot, iki kişilik yarış, kamera girdisi ve yerleşim için altı Pusula Kaptanı testi geçti. Türkçe ana sayfa ve oyun sayfasındaki kapaklar ile üç WebP dosyasının içeriği Cloudflare denemesinde doğrulandı. GitHub Kontrol #295 başarılı.
 - **Test notu:** Saksafon testinde `tests/games.test.mjs:365` içindeki ses nesnesinde `drum` eksik. Bu nedenle `src/engine/saxo.js:76` için test günlüğünde TypeError görüldü.
 - **Taslak PR:** https://github.com/fuatsevinc/Huppy/pull/206
 - **Doğrulanan deneme:** https://12020131.huppio.pages.dev/tr/oyun/pusula-kaptani/
@@ -1881,6 +1881,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - Canlı dalda 2fe55f0, https://huppio.com/tr/oyun/golge-kuklasi/. Gerçek telefonda denenmedi, kapağı geçici.
 - **Rapor:** Çocuğun eliyle gölge hayvanlar yapıp canlandırdığı Gölge kuklası oyunu yayında.
+- **26.12.2026 · Sorumlu ChatGPT · Başladı.** Gölge Kuklası için iki parmakla yapılan tavşan gölgesini ve havuç hedefini gösteren yatay ve kare 3D kapak ile saydam simge hazırla. Oyun akışını incele. `tasarim/hup-161-golge-kuklasi` dalında test et, taslak PR ve doğrulanan denemeyi bu kayda ekle.
+- **Dosyalar:** `public/kapaklar/golge-kuklasi.webp`, `public/kapaklar/golge-kuklasi-kare.webp`, `public/sprites/kukla.webp`.
 
 ### 2026-12-24 | Claude (saatlik oyun konuşması) | HUP-162 | Başladı | Robotun yolu (plandaki 100) | `claude/oyun-robotun-yolu`
 
