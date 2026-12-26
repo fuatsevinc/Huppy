@@ -3098,3 +3098,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Hata:** Kamerasız oynarken mercek, bileğin ortasındaki mikroba yetişmiyordu ve oyun orada kalıyordu. Bateri'nin GitHub testi bu yüzden bir kez kaldı.
 - **Testler:** Yeni test düzeltmeden önce kalıyor, sonra geçiyor. 813 kural testi, derleme, tarayıcı ve video testleri yerelde geçti. Gerçek telefonda denenmedi.
 - **Rapor:** Mikrop avı'nda son aşamada bir mikroba ulaşılamaması düzeldi.
+
+### 2026-12-26 | Claude (site) | HUP-236 | Canlı dala alındı (d547a02) | Bateri, elden geçirme | PR 165
+
+- GitHub testi ve deneme yayını birleştirmeden önce yeşildi. Değişiklik yalnızca bu oyunda. Gerçek telefonda denenmedi.
+- **Rapor:** Bateri yenilendi: adım adım ritim öğrenme ve müzik eşliğinde çalma geldi.
