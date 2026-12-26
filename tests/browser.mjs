@@ -226,10 +226,16 @@ const jobs = {
     const ctx = await browser.newContext({ viewport: { width: 1280, height: 720 } }), p = await ctx.newPage(); watch(p, 'sesler'); await p.goto(URL_ + '/tr/oyun/hava-gitari/'); await p.click('#go2'); await p.waitForSelector('#modes button'); await p.click('#modes [data-v=serbest]'); await p.waitForFunction(() => window.__app.game.sound?.ctx.state === 'running');
     const heard = await p.evaluate(async () => {
       const Sound = window.__app.game.sound.constructor, wait = ms => new Promise(r => setTimeout(r, ms)), out = {};
+      // Ölçer yalnızca son 0,7 saniyeyi görür. Yavaş makinede sayfa daha uzun donarsa ya da ses saati ilerlemezse ölçüm geçersizdir ve yinelenir; geçerli ölçümde sessiz kalan çalgı hatadır.
       const test = async (name, play) => {
-        const s = new Sound(); await s.awake(); const a = s.ctx.createAnalyser(), d = new Float32Array(a.fftSize = 32768); s.bus.connect(a); let top = 0, stop, err = '';
-        try { stop = play(s); for (let i = 0; i < 40 && top < .003; i++) { await wait(25); a.getFloatTimeDomainData(d); for (const v of d) top = Math.max(top, Math.abs(v)); } } catch (e) { err = String(e); }
-        stop?.(); out[name] = err || top > .003; await s.ctx.close();
+        for (let turn = 1; ; turn++) {
+          const s = new Sound(); await s.awake(); const a = s.ctx.createAnalyser(), d = new Float32Array(a.fftSize = 32768); s.bus.connect(a); let top = 0, stop, err = '', gap = 0;
+          const from = s.ctx.currentTime;
+          try { let last = performance.now(); stop = play(s); for (let i = 0; i < 40 && top < .003; i++) { await wait(25); gap = Math.max(gap, performance.now() - last); last = performance.now(); a.getFloatTimeDomainData(d); for (const v of d) top = Math.max(top, Math.abs(v)); } } catch (e) { err = String(e); }
+          stop?.(); const ran = s.ctx.currentTime - from, state = s.ctx.state; await s.ctx.close();
+          if (!err && top <= .003 && turn < 6 && (gap > 600 || ran < .8)) { await wait(500); continue; }
+          out[name] = err || top > .003 || `sessiz: ses saati ${ran.toFixed(2)} sn, en uzun donma ${gap | 0} ms, ${state}, ${turn}. ölçüm`; return;
+        }
       };
       const jobs = [];
       for (const kind of ['akustik', 'elektro', 'baglama', 'ukulele']) jobs.push([`tel ${kind}`, s => { s.wire(kind, 60, .5); }], [`tel ${kind}, aynı telde ikinci vuruş`, s => { s.wire(kind, 60, .5, 0, 0); s.wire(kind, 64, .5, .02, 0); }]);
