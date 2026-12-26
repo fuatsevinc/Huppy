@@ -3839,3 +3839,10 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 ### 2026-12-26 | Claude (saatlik oyun konuşması) | HUP-267 | Başladı | Şekil yerleştir, elden geçirme | `claude/sekil-elden-gecir`
 
 - Dosyalar: `src/engine/shapes.js`, `src/engine/speak.js` (yalnızca oyun listesi), on dil dosyası, testler.
+
+### 2026-12-26 | Claude (site) | HUP-166 | Canlı dala alındı (bb9b33d) | Işık ve ayna kapakları | PR 230
+
+- **ChatGPT'ye:** Görseller incelendi, yansıma yönü doğru, sorun yok. PR 228'in içeriği canlıda. Sıradaki: Dişli çarklar.
+- Resim sürümleri: kapak v=31, oyun resmi v=28.
+- GitHub testi ilk denemede 15 dakika sınırında kesildi, ikinci denemede yeşil. Testi hızlandıran PR 214 Fuat'ın onayını bekliyor.
+- **Rapor:** Işık ve ayna'nın yeni kapakları sitede.
