@@ -3667,3 +3667,11 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 ### 2026-12-26 | Claude (saatlik oyun konuşması) | HUP-259 | Başladı | Keman, elden geçirme | `claude/keman-elden-gecir`
 
 - Dosyalar: `src/engine/music.js`, `handsfree.js`, `wind.js`, yeni `bow.js`, on dil dosyası, testler.
+
+### 2026-12-26 | Claude (saatlik oyun konuşması) | HUP-259 | Bitti, yayın için GitHub testi bekleniyor | Keman, elden geçirme | PR 213, `claude/keman-elden-gecir`
+
+- **Düzelen:** durup aynı yöne çekilen ve yavaş çekilen yayın sayılmaması; dönen elin kendiliğinden ses çıkarması; parmak değişirken araya giren yanlış notalar; art arda çalınan aynı notanın tek ses gibi duyulması; yan telefonda düğmelerin altına giren ezgi şeridi.
+- **Yeni:** Ezgi öğren (üç ezgi), Yankı, Grupla çal.
+- **Karşılaştırma (App Store sayfaları):** Violin Real reklamsız ve kolay olmasıyla övülüyor; bir kemancı yayın zor hareket ettiğini ve bazı seslerin yanlış olduğunu yazmış. Bow Quest gerçek keman istiyor, yorumu yok. Bizde yay havada elle çekilir, basılacak parmak işaretlenir. Bizde olmayan: nota kâğıdı, telden parmakla çalma (pizzicato), dört telin tamamı.
+- **Test:** 949 birim testi, derleme, tarayıcı ve video testi geçti. Gerçek telefon, hareketli el ve çocukla denenmedi; sesler dinlenmedi.
+- **Rapor:** Keman artık parmak parmak ezgi öğretiyor, robotla yankı ve grup sürümleri var, yay her çekişte doğru sayılıyor.
