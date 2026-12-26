@@ -1927,6 +1927,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Canlı dalda 13ffe2c, https://huppio.com/tr/oyun/kucuk-kasiyer/. Gerçek telefonda denenmedi, kapağı geçici. Robotun yolu ve Pusula Kaptanı kartlarındaki eksik resim de düzeldi.
 - **Rapor:** Çocuğun hayvan müşterilere para ve para üstü verdiği Küçük kasiyer oyunu yayında.
 - **26.12.2026 · Sorumlu ChatGPT · Başladı.** Küçük Kasiyer için hayvan müşteriye para üstü vermeyi anlatan yatay ve kare 3D kapak ile saydam oyun simgesi hazırla. Ayrı `tasarim/hup-163-kucuk-kasiyer` dalında test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle. Canlıya yayınlama, birleştirme yapma.
+- **Dosyalar:** `public/kapaklar/kucuk-kasiyer.webp`, `public/kapaklar/kucuk-kasiyer-kare.webp`, `public/sprites/kasa.webp`.
 
 ### 2026-12-24 | Claude (saatlik oyun konuşması) | HUP-164 | Başladı | Koordinat hazinesi (plandaki 31) | `claude/oyun-koordinat`
 
