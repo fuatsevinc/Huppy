@@ -1784,7 +1784,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Rapor:** Robota karşı ya da iki kişiyle oynanan yol kurma oyunu Labirent Mimarı yayında.
 - **26.12.2026 · Sorumlu ChatGPT · Başladı.** Labirent Mimarı için çevrilen yol karosunun evi fenere bağlamasını gösteren yatay ve kare 3D kapak ile saydam simge hazırla. Oyun akışını incele. `tasarim/hup-157-labirent-mimari` dalında test et, taslak PR ve doğrulanan denemeyi bu kayda ekle.
 - **Dosyalar:** `public/kapaklar/labirent-mimari.webp`, `public/kapaklar/labirent-mimari-kare.webp`, `public/sprites/labirent.webp`.
-- **26.12.2026 · ChatGPT · Tamamlandı.** 720×480 yatay ve 640×640 kare 3D kapak ile 400×400 saydam labirent simgesi hazır. Simge 120 pikselde açık ve koyu zeminde kontrol edildi. Yerelde 918/918 test geçti ve Astro 1.222 sayfa derledi. Oyun akışı incelendi. Karo çevirme, bağlı yol, robot rakip, iki kişilik maç, kamera girdisi ve ekran dönüşünü kapsayan altı Labirent Mimarı testi geçti. Türkçe ana sayfa ve oyun sayfasındaki kapaklar ile üç WebP dosyasının içeriği Cloudflare denemesinde doğrulandı. GitHub Kontrol #286 sürüyor.
+- **26.12.2026 · ChatGPT · Tamamlandı.** 720×480 yatay ve 640×640 kare 3D kapak ile 400×400 saydam labirent simgesi hazır. Simge 120 pikselde açık ve koyu zeminde kontrol edildi. Yerelde 918/918 test geçti ve Astro 1.222 sayfa derledi. Oyun akışı incelendi. Karo çevirme, bağlı yol, robot rakip, iki kişilik maç, kamera girdisi ve ekran dönüşünü kapsayan altı Labirent Mimarı testi geçti. Türkçe ana sayfa ve oyun sayfasındaki kapaklar ile üç WebP dosyasının içeriği Cloudflare denemesinde doğrulandı. GitHub Kontrol #286 başarılı.
 - **Taslak PR:** https://github.com/fuatsevinc/Huppy/pull/200
 - **Doğrulanan deneme:** https://0590f028.huppio.pages.dev/tr/oyun/labirent-mimari/
 - **Rapor:** Labirent Mimarı için iki yeni kapak ve labirent simgesi taslak PR’da incelemeye hazır.
@@ -1851,6 +1851,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Canlı dalda 3ff5193, https://huppio.com/tr/oyun/pusula-kaptani/. Gerçek telefonda denenmedi, kapağı geçici.
 - PR 92 (ses) ve PR 93 (video ekranı) Fuat'ın onayından sonra girer; ikisi de player.js'e dokunuyor, ikinci giren canlı dalı alır.
 - **Rapor:** Çocukların yönleri öğrendiği gemi oyunu Pusula Kaptanı yayında.
+- **26.12.2026 · Sorumlu ChatGPT · Başladı.** Pusula Kaptanı için ibrenin gösterdiği şamandıraya gemiyi yönlendirmeyi anlatan yatay ve kare 3D kapak ile saydam pusula simgesi hazırla. Oyun akışını incele. `tasarim/hup-160-pusula-kaptani` dalında test et, taslak PR ve doğrulanan denemeyi bu kayda ekle.
+- **Dosyalar:** `public/kapaklar/pusula-kaptani.webp`, `public/kapaklar/pusula-kaptani-kare.webp`, `public/sprites/pusula.webp`.
 
 ### 2026-12-23 | Claude (video paylaşma konuşması) | HUP-159 | GitHub testi geçti, Fuat'ın denemesi ve onayı bekleniyor | PR 93
 
