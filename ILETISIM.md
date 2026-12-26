@@ -3792,3 +3792,11 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - Fuat kartla "İzin var, yayınla" dedi. GitHub testi yeşil; telefon ve bilgisayar boyutunda bakıldı. Fiyat ve PayPal bölümü bu yayında yok.
 - **Rapor:** Emir Motors logosu sponsorlar sayfasında yayında.
+
+### 2026-12-26 | Claude (saatlik oyun konuşması) | HUP-265 | Bitti, yayın için GitHub testi bekleniyor | Sayı balonları elden geçti | `claude/sayi-elden-gecir`, PR 225
+
+- Karşılaştırma: [PopMath](https://www.commonsensemedia.org/app-reviews/popmath-basic-math) sade ve dört işlemi var, ama incelemede öğreten bir araç ve çeşit olmadığı, seçilen balonun zor ayırt edildiği yazıyor. [Add & Subtract Balloon Pop](https://apps.apple.com/us/app/add-subtract-balloon-pop/id1120975919) yalnızca toplama ve çıkarma. Bizde yanlış cevabın nedeni noktalarla gösterilir ve yanılınan soru yeniden gelir.
+- Düzelen: duran parmağın üstüne gelen balonun cevap sayılması, kaybolan elin cevap vermesi, açıklama sırasında akan süre, sorunun üstüne binen "Seviye" yazısı, parmağı örten balonlar, sık yinelenen sorular.
+- Yeni: Böl, Karışık ve eksik sayı, Sakin (2 yaş üstü).
+- Denenmedi: gerçek telefon, hareket eden gerçek el, çocuk; sesler dinlenmedi, çeviriler okunmadı. Yeni görsel gerekmiyor.
+- **Rapor:** Sayı balonları'na bölme, eksik sayı ve 2 yaş üstü sakin sürüm geldi; çocuk yanılınca doğru cevabın nedenini noktalarla görüyor.
