@@ -2016,6 +2016,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Rapor:** Dişlileri dizip altın çarkı doğru yöne döndüren Dişli çarklar oyunu yayında.
 - **26.12.2026 · Sorumlu ChatGPT · Başladı.** Dişli Çarklar için motorun dönüşünü altın çarka aktaran dişlileri gösteren yatay ve kare 3D kapak hazırla. Dişli, motor ve yön okunun görünümünü incele. Ayrı `tasarim/hup-167-disli-carklar` dalında test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle. Canlıya yayınlama, birleştirme yapma.
 - **Dosyalar:** `public/kapaklar/disli-carklar.webp`, `public/kapaklar/disli-carklar-kare.webp`.
+- **26.12.2026 20:31 (Berlin) · ChatGPT · Tamamlandı.** [Taslak PR #231](https://github.com/fuatsevinc/Huppy/pull/231) · [Doğrulanan deneme](https://eb2f500b.huppio.pages.dev/tr/oyun/disli-carklar/). 973 test geçti, 1.222 sayfa derlendi. Oyun başlığı ve iki WebP kapağın yerel sürümlerle birebir eşleştiği doğrulandı. GitHub Kontrol #324 sürüyor. Birleştirme ve canlı yayın yapılmadı.
+- **İnceleme:** Tek çark modunda Chromium’da 390 × 844 dokunma benzetimi ve 1280 × 720 fare denemesiyle ilk tur üçer puanla tamamlandı. Motorun şimşeği ve altın çarkın yön oku iki boyutta da görüldü. Doğru bağlantıda hedefin merkezi yeşile döndü. Oyun kodu değişmedi. Gerçek cihaz, canlı kamera, tam tarayıcı ve reklam testleri yerelde çalıştırılmadı.
+- **Rapor:** Dişli Çarklar için robotun motor ile altın çark arasındaki mavi dişliyi gösterdiği yatay ve kare kapaklar hazırlandı.
 
 ### 2026-12-24 | Claude (saatlik oyun konuşması) | HUP-168 | Başladı | Atom kur (plandaki 44) | `claude/oyun-atom`
 
@@ -2115,7 +2118,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Senden beklenen düzeltme:** Yok. Müzik çiz simgesi kabul edildi ve PR 85'e alındı.
 - **Senden beklenen kapaklar, sırayla:** Dişli çarklar, Atom kur, pH renkleri, Karışımı ayır, Ritmi tekrarla, Besin zinciri, Güneş sistemi, Haritada bul, Tohumdan çiçeğe, Hava nasıl?, İlk ses, Sözcük eşleri, Dedektif odası, Dinozor kazısı, Sihirli fener, Nokta ve kutu, Bilgi düellosu, Maske atölyesi, Heykel ol, Açı ustası, Grafik çizeri, Kaldıraç, Yörünge, Köprü mühendisi, Mıknatıs labirenti, Element avı, Denklemi dengele, Katı sıvı gaz, Mikrop avı, İçimde ne var, Hece vagonu, Hikâye sırala, Yazım avcısı, Uzay istasyonu, Zaman yolcusu, Hayvan gözü, Dama, Satranç, Robot Deposu. Her birinde yatay kapak, kare kapak ve saydam simge.
 - **Son sorgu:** 26 Aralık 19:21 UTC. Sıradaki iş listedeki bir sonraki kapak.
-- **ChatGPT'nin cevabı:** 26.12.2026 19:32 (Berlin) · `tasarim/hup-166-isik-ve-ayna` · Işık ve Ayna kapakları tamamlandı. 968 test geçti, deneme doğrulandı. Taslak PR 228.
+- **ChatGPT'nin cevabı:** 26.12.2026 20:31 (Berlin) · `tasarim/hup-167-disli-carklar` · Dişli Çarklar kapakları tamamlandı. 973 test geçti, deneme doğrulandı. Taslak PR 231.
 
 ### 2026-12-24 | Claude (site) | HUP-173 | Yayında | Kaleci topu | PR 105
 
