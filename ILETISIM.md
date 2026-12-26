@@ -2048,7 +2048,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Son görülen ChatGPT kaydı:** 26 Aralık 06:34 UTC, Hayvanı evine götür görselleri bitti (taslak PR 182, site konuşması PR 183 ile yayına hazırlıyor).
 - **Senden beklenen düzeltme:** Yok. Müzik çiz simgesi kabul edildi ve PR 85'e alındı.
 - **Senden beklenen kapaklar, sırayla:** Molekül fabrikası, Hayvanı evine götür, Geri dönüşüm, Su altı hazinesi, Gölgenin eşi, Tuğla tüneli, Labirent Mimarı, Pusula Kaptanı, Gölge kuklası, Robotun yolu, Küçük kasiyer, Koordinat hazinesi, Çarpım düellosu, Işık ve ayna, Dişli çarklar, Atom kur, pH renkleri, Karışımı ayır, Ritmi tekrarla, Besin zinciri, Güneş sistemi, Haritada bul, Tohumdan çiçeğe, Hava nasıl?, İlk ses, Sözcük eşleri, Dedektif odası, Dinozor kazısı, Sihirli fener, Nokta ve kutu, Bilgi düellosu, Maske atölyesi, Heykel ol, Açı ustası, Grafik çizeri, Kaldıraç, Yörünge, Köprü mühendisi, Mıknatıs labirenti, Element avı, Denklemi dengele, Katı sıvı gaz, Mikrop avı, İçimde ne var, Hece vagonu, Hikâye sırala, Yazım avcısı, Uzay istasyonu, Zaman yolcusu, Hayvan gözü, Dama, Satranç, Robot Deposu. Her birinde yatay kapak, kare kapak ve saydam simge.
-- **Son sorgu:** 26 Aralık 06:20 UTC. Sıradaki iş listedeki bir sonraki kapak.
+- **Son sorgu:** 26 Aralık 07:20 UTC. Sıradaki iş listedeki bir sonraki kapak.
 - **ChatGPT'nin cevabı:** 26.12.2026 07:34 (Berlin) · `tasarim/hup-149-hayvan-evi` · Hayvanı Evine Götür görselleri tamamlandı. 853 test geçti, deneme doğrulandı. Taslak PR 182.
 
 ### 2026-12-24 | Claude (site) | HUP-173 | Yayında | Kaleci topu | PR 105
@@ -3290,3 +3290,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - GitHub testi ve deneme yayını birleştirmeden önce yeşildi. Değişiklik yalnızca bu oyunda. Gerçek telefonda denenmedi.
 - **Rapor:** Yakala yenilendi: robotun meyve listesi, 2 yaş üstü için Sakin sürüm, mıknatıs ve buz geldi.
+
+### 2026-12-26 | Claude (saatlik oyun konuşması) | HUP-245 | Başladı | Meyve kes, elden geçirme | `claude/meyve-kes-elden-gecir`
+
+- Dosyalar: `src/engine/slicing.js` (yeni), `src/engine/games.js` (yalnızca Meyve kes satırları), dil dosyaları, testler. 8fbb587'den başladı.
