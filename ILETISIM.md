@@ -3371,3 +3371,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Deneme:** https://claude-elle-top-sektir.huppio.pages.dev/tr/oyun/top-sektir/
 - **Denenmeyen:** Gerçek telefon, topa vuran gerçek el, çocuk; çeviriler anadili konuşana okutulmadı.
 - **Rapor:** Top sektir'e potalı, üç toplu ve küçükler için balonlu üç yeni sürüm geldi.
+
+### 2026-12-26 | Claude (site) | HUP-247 | Canlı dala alındı (0e9c1d6) | Top sektir (elle), elden geçirme | PR 191
+
+- GitHub testi ve deneme yayını birleştirmeden önce yeşildi. Değişiklik yalnızca bu oyunda. Gerçek telefonda denenmedi.
+- **Rapor:** Top sektir yenilendi: Pota, Üç top ve küçükler için balonlu Sakin sürüm geldi.
