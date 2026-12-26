@@ -85,7 +85,7 @@ import { CLASH, HOMES, newVillage, SIZE } from '../src/engine/homes.js';
 import { ATOMS, MOLECULES, newOrders } from '../src/engine/molecule.js';
 import { newPool, THINGS } from '../src/engine/float.js';
 import { newTrain, same, WAGONS } from '../src/engine/train.js';
-import { LEVELS, PULL, REST, advance, build, power, shoot as launch } from '../src/engine/sling.js';
+import { LEVELS, PULL, REST, SEEN, advance, build, power, shoot as launch } from '../src/engine/sling.js';
 import '../src/engine/balloons.js';
 import { newList as fruitList, RULES as CATCHING } from '../src/engine/catching.js';
 import { RULES as SLICING } from '../src/engine/slicing.js';
@@ -1485,6 +1485,16 @@ test('robot sapanı: sürükleyip bırakınca robot uçar, yıldız uyanır, son
 
 test('robot sapanı: sonuna kadar çekilen robotun arkasında ele yer kalır, kuleler ekrandan taşmaz', () => {
   for (const [W, H] of [[390, 664], [390, 844], [844, 390], [768, 1024], [1280, 720]]) { const V = slingGame('kolay', W, H).g.slingView(), min = Math.min(W, H); assert.ok(V.px({ x: REST.x - PULL, y: REST.y }).x > min * .17, `${W}x${H}`); assert.ok(V.px({ x: 12.4, y: 0 }).x <= W, `${W}x${H}`); }
+});
+
+test('robot sapanı: ekranın dışına yuvarlanan yıldız bölümü kilitlemez', () => {
+  for (const [W, H] of [[390, 664], [844, 390], [768, 1024], [1280, 720]]) { const V = slingGame('kolay', W, H).g.slingView(); assert.ok(V.px({ x: SEEN - .36, y: 0 }).x < W, `${W}x${H}`); }
+  const w = build(0), b = w.bodies.find(b => b.type === 'yıldız'); b.x = SEEN + .1; assert.equal(advance(w, 1 / 120).woke.length, 1);
+});
+
+test('robot sapanı: robot sapana gelirken basılı duran parmak onu tutar, ileri çekene hareket yeniden gösterilir', () => {
+  const s = slingGame(), { g, t, step } = s, V = g.slingView(), a = V.px(REST); fling(s, { x: -.55, y: .02 }); t.press(1, a.x, a.y); for (let i = 0; i < 400 && g.sling_.phase !== 'nişan'; i++) step(); step(3); assert.ok(g.sling_.grip); t.release(1); step(3); assert.equal(g.sling_.phase, 'nişan');
+  fling(s, { x: 1.4, y: .3 }); assert.ok(g.sling_.idle > 9); step(5); assert.equal(g.sling_.phase, 'nişan');
 });
 
 test('robot sapanı: az ya da ileri çekince robot harcanmaz', () => {
