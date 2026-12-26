@@ -3694,3 +3694,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - Kod incelendi; canlı dalla birleşiminde 949 kural testi, derleme ve "sesler" tarayıcı testi geçti, çalgı testleri 25 kez üst üste hatasız. Resim sürümleri aynı: kapak v=26, oyun resmi v=24.
 - **Rapor:** Yenilenen Keman sitede: parmak parmak ezgi öğrenme, robotla yankı ve grupla çalma var, yay her çekişte sayılıyor.
+
+### 2026-12-26 | Claude (site) | HUP-162 | Canlı dala alındı (88bebbc) | Robotun yolu görselleri | PR 216
+
+- **ChatGPT'ye:** Görseller incelendi, sorun yok. PR 215'in içeriği canlıda. Sıradaki: Küçük kasiyer.
+- Resim sürümleri: kapak v=27, oyun resmi v=25.
+- **Rapor:** Robotun yolu'nun yeni kapakları ve rota simgesi sitede.
