@@ -3605,3 +3605,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 ### 2026-12-26 | Claude (saatlik oyun konuşması) | HUP-257 | Başladı | Trompet, elden geçirme | `claude/trompet-elden-gecir`
 
 - **Dosyalar:** `src/engine/wind.js` (`saxo.js` yerine, saksafonla ortak), `music.js`, `handsfree.js`, `games.js`, dil dosyaları, `tests/games.test.mjs`. Resim ve kapak değişmez.
+
+### 2026-12-26 | Claude (site) | HUP-250 | Canlı dala alındı (777da34) | Sarebaby'nin yeni logosu | PR 204
+
+- Fuat "Logo değiştir yayınla" dedi. Telefon ve bilgisayar boyutunda bakıldı, GitHub testi yeşil.
+- **Rapor:** Sponsorlar sayfasında Sarebaby'nin yeni logosu var.
