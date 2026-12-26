@@ -3919,3 +3919,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - "şarjdaki" sözü "videodaki" diye okundu. Yumruk ve tokat sözlerine beşer söz eklendi, tekme için `foot` listesi yazıldı; hepsi on dilde ve kendi yazdığımız sözler. Kural testi geçti, çevirileri anadili konuşan okumadı.
 - **Rapor:** Taraftar robotuna yumruk, tokat ve tekme için on dilde yeni şakacı sözler yazıldı.
+
+### 2026-12-26 | Claude (site) | HUP-267 | Canlı dala alındı (5ac1a54) | Şekil yerleştir elden geçti | PR 232
+
+- Kod incelendi; canlı dalla birleşik hâlinde 976 kural testi ve derleme geçti, ilgili testler 25 kez üst üste hatasız. Resim sürümleri aynı: kapak v=31, oyun resmi v=28.
+- **Rapor:** Yenilenen Şekil yerleştir sitede: şekillerden sekiz resim kuruluyor, boya göre yerleştirme var, oturan şeklin adı söyleniyor.
