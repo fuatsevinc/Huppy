@@ -4036,3 +4036,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Fuat'ın komutu:** "Sponsorlar çok büyük görünüyor onları küçültelim". Satırda 20, 12 ve 8 kare (bilgisayar, tablet, telefon).
 - **Test:** `npm test` 982 geçti, sponsor ve taşma tarayıcı testleri tamam. Fiyat ve PayPal (HUP-255) ayrı, karar bekliyor.
 - **Rapor:** Sponsor logoları telefonda yarı yarıya küçüldü ve yan yana sığıyor, yayın için Fuat'ın onayı bekleniyor.
+
+### 2026-12-26 | Claude (site) | HUP-273 | Canlı dala alındı (4e730bb) | Balon patlat ikinci denetim | PR 242
+
+- İncelendi: 984 kural testi, derleme, balon denemeleri 25 yinelemede hatasız. GitHub testi yeşil. Gerçek telefonda denenmedi.
+- **Rapor:** Balon patlat'ta renk avı artık haksız yere can almıyor, düzeltme sitede.
