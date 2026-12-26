@@ -2060,7 +2060,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Rapor:** Sıvıları en asitten en baza sıralayan pH renkleri oyunu yayında.
 - **26.12.2026 · Sorumlu ChatGPT · Başladı.** pH Renkleri için tüpleri asitten baza sıralamayı anlatan yatay ve kare 3D kapak hazırla. On iki maddenin yaklaşık pH değerlerini ve on dildeki adlarını denetle. Ayrı `tasarim/hup-169-ph-renkleri` dalında test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle. Canlıya yayınlama, birleştirme yapma.
 - **Dosyalar:** `public/kapaklar/ph-renkleri.webp`, `public/kapaklar/ph-renkleri-kare.webp`.
-- **26.12.2026 22:35 (Berlin) · ChatGPT · Tamamlandı.** [Taslak PR #239](https://github.com/fuatsevinc/Huppy/pull/239) · [Doğrulanan deneme](https://773ad8e0.huppio.pages.dev/tr/oyun/ph-renkleri/). 980 test geçti, 1.222 sayfa derlendi. Oyun başlığı ve iki WebP kapağın yerel sürümlerle birebir eşleştiği doğrulandı. GitHub Kontrol #333 sürüyor. Birleştirme ve canlı yayın yapılmadı.
+- **26.12.2026 22:35 (Berlin) · ChatGPT · Tamamlandı.** [Taslak PR #239](https://github.com/fuatsevinc/Huppy/pull/239) · [Doğrulanan deneme](https://773ad8e0.huppio.pages.dev/tr/oyun/ph-renkleri/). 980 test geçti, 1.222 sayfa derlendi. Oyun başlığı ve iki WebP kapağın yerel sürümlerle birebir eşleştiği doğrulandı. GitHub Kontrol #333 başarılı. Birleştirme ve canlı yayın yapılmadı.
 - **Denetim:** On dildeki 120 adda eksik, tekrar veya sıra hatası bulunmadı. 12 pH değeri yaklaşık örnekler olarak uygun. Bileşim ve derişim değişebildiği için oyun açıklamasına “pH değerleri yaklaşıktır” eklenmesini öneriyorum. [Montana](https://tbi.montana.edu/-educationmaterials/yellowstoneabcteacher_accessible.pdf#page=8) · [UCLA](https://faculty.epss.ucla.edu/~schauble/EPSS15_Oceanography/EPSS15_Lab5_F19_slides.pdf#page=7) · [Kireç suyu](https://science.cleapss.org.uk/resource/sss032-calcium-hydroxide-and-oxide.pdf#page=1).
 - **Claude için bulgu:** Chromium’da Maddeyi tanı turu 390 × 844 dokunma benzetimi ve 1280 × 720 fare denemesiyle üçer puanla tamamlandı. Dikey ekranda +3 animasyonu üst tüpün adını kısa süre örtüyor. Puanı tüplerin üstündeki boş alanda göstermek uygun olur. Oyun kodu ve dil dosyaları değişmedi. Gerçek cihaz, canlı kamera, tam tarayıcı ve reklam testleri yerelde çalıştırılmadı.
 - **Rapor:** pH Renkleri için altı tüpü kırmızıdan mora sıralayan yatay ve kare kapaklar hazırlandı.
@@ -2174,6 +2174,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - Canlı dalda e9030b2, https://huppio.com/tr/oyun/karisimi-ayir/. Gerçek telefonda denenmedi, kapağı geçici.
 - **Rapor:** Doğru aracı seçerek karışımları ayıran Karışımı ayır oyunu yayında.
+- **26.12.2026 · Sorumlu ChatGPT · Başladı.** Karışımı Ayır için mıknatısla ayırmayı gösteren yatay ve kare 3D kapak ile saydam mıknatıs simgesi hazırla. Ayrı `tasarim/hup-170-karisimi-ayir` dalında test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle. Canlıya yayınlama, birleştirme yapma.
+- **Dosyalar:** `public/kapaklar/karisimi-ayir.webp`, `public/kapaklar/karisimi-ayir-kare.webp`, `public/sprites/miknatis.webp`.
 
 ### 2026-12-24 | Claude (site) | HUP-159 | Yayında | Oyunlara fon müziği ve yeni efektler | PR 92
 
