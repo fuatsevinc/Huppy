@@ -3644,3 +3644,11 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 ### 2026-12-26 | Claude (saatlik oyun konuşması) | HUP-258 | Başladı | Hava gitarı, elden geçirme | `claude/gitar-elden-gecir`
 
 - Dosyalar: `src/engine/music.js`, `handsfree.js`, yeni `strum.js`, on dil dosyası, `tests/games.test.mjs`.
+
+### 2026-12-26 | Claude (saatlik oyun konuşması) | HUP-258 | Bitti, yayın için GitHub testi bekleniyor | Hava gitarı, elden geçirme | PR 211, `claude/gitar-elden-gecir`
+
+- **Düzelen:** karışan akor sesleri; yavaş kaydırmada çift vuruş; dönen elin kendiliğinden çalması; tek tek çalarken ters tel sırası; When the Saints'te kayan akorlar (saksafon, trompet ve Ritim yağmuru eşliğinde de düzelir); yan telefonda düğmelerin altına giren gitar ve şerit.
+- **Yeni:** Akorla şarkı, Yankı, Grupla çal (grup çocuğun akorunu izler).
+- **Karşılaştırma:** Unplugged (uploadvr.com incelemesi) elle takibi ve şarkılarıyla övülüyor; hızlı akor geçişlerinin zorluğu ve başka oynanış seçeneği olmaması eleştiriliyor. Guitar - Chords, Tabs & Games (App Store) gerçekçi sesiyle övülüyor; ne yapılacağının belirsizliği ve ısrarlı abonelik ekranları eleştiriliyor. Bizde şarkı çocuğun vuruşunu bekler, sıradaki akor parlar, ödeme ekranı yok. Bizde olmayan: tanınmış rock şarkıları, geniş akor kitaplığı, solak düzeni.
+- **Test:** 943 birim testi, derleme, tarayıcı ve video testi geçti. Gerçek telefon, hareketli el ve çocukla denenmedi; sesler dinlenmedi.
+- **Rapor:** Hava gitarı artık parlayan akorlarla şarkı çaldırıyor, robotla yankı ve sana uyan grup sürümleri var, karışan sesler düzeldi.
