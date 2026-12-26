@@ -2340,8 +2340,8 @@ const drummer = (mode, W = 1280, H = 720) => { const g = new Game('echo', W, H, 
 const playEcho = (s, warp = a => a) => { const { g } = s, Q = g.echo_; let k = 0; while (Q.phase === 'show' && k++ < 900) s.step(); s.step(5); const from = Q.t; for (const n of [...Q.notes]) { while (Q.t < from + warp(n.at) * g.echoLen() - 1e-6) s.step(); const p = g.echoSpots()[n.d]; s.t.press(1, p.x, p.y); s.t.release(1); s.step(); if (Q.phase !== 'turn') break; } };
 
 test('ritmi tekrarla: kalıplar birden çok davul kullanır ve giderek uzar', () => {
-  for (const mode in ECHOES) { const R = ECHOES[mode]; assert.equal(R.maps.length, 8); const size = m => Math.max(...m.map(b => [...b].filter(c => c === 'x').length)); assert.ok(size(R.maps[7]) > size(R.maps[0]), mode);
-    for (const m of R.maps) for (const b of m) { assert.match(b, /^x[x-]*x$/); const l = echoDeal(b, R.pads.map((_, i) => i)); assert.ok(l.length >= 3 && l[0].at === 0 && new Set(l.map(n => n.d)).size > 1); assert.ok(l.every((n, i) => !i || n.at > l[i - 1].at)); if (mode === 'kolay') assert.ok(!b.includes('xx')); } }
+  for (const mode in ECHOES) { const R = ECHOES[mode]; assert.equal(R.maps.length, 8); if (R.free) continue; const size = m => Math.max(...m.map(b => [...b].filter(c => c === 'x').length)); assert.ok(size(R.maps[7]) > size(R.maps[0]), mode);
+    for (const m of R.maps) for (const b of m) { assert.match(b, /^x[x-]*x$/); const l = echoDeal(b, R.pads.map((_, i) => i)); assert.ok(l.length >= (R.calm ? 2 : 3) && l[0].at === 0 && new Set(l.map(n => n.d)).size > 1); assert.ok(l.every((n, i) => !i || n.at > l[i - 1].at)); if (mode === 'kolay') assert.ok(!b.includes('xx')); } }
 });
 
 test('ritmi tekrarla: kayma ölçüsü hızdan ve gecikmeden etkilenmez, yanlış aralığı bulur', () => {
@@ -2349,7 +2349,7 @@ test('ritmi tekrarla: kayma ölçüsü hızdan ve gecikmeden etkilenmez, yanlı�
 });
 
 test('ritmi tekrarla: ritimde çalan tam puan alır, biraz yavaş ya da hızlı çalmak bozmaz', () => {
-  for (const mode in ECHOES) for (const [W, H] of [[1280, 720], [640, 1280], [720, 960]]) { const s = drummer(mode, W, H), { g } = s, warp = a => a * ({ 1280: 1, 640: 1.15, 720: .9 }[W]); let k = 0; while (!g.over && k++ < 60) { playEcho(s, warp); assert.equal(g.echo_.wrong, 0); s.step(30); assert.equal(g.echo_.phase, 'won'); assert.equal(g.echoStars(), 3, `${mode} ${W}`); s.step(140); } assert.ok(g.over, mode); assert.equal(g.score, 24, mode); }
+  for (const mode in ECHOES) if (!ECHOES[mode].free) for (const [W, H] of [[1280, 720], [640, 1280], [720, 960]]) { const s = drummer(mode, W, H), { g } = s, warp = a => a * ({ 1280: 1, 640: 1.15, 720: .9 }[W]); let k = 0; while (!g.over && k++ < 60) { playEcho(s, warp); assert.equal(g.echo_.wrong, 0); s.step(30); assert.equal(g.echo_.phase, 'won'); assert.equal(g.echoStars(), 3, `${mode} ${W}`); s.step(140); } assert.ok(g.over, mode); assert.equal(g.score, 24, mode); }
 });
 
 test('ritmi tekrarla: sırası doğru ama ritmi bozuk çalan daha az yıldız alır, takılmaz', () => {
@@ -2369,6 +2369,33 @@ test('ritmi tekrarla: kamerada davulun üstünde duran el vurmaz, inen el bir ke
   const g = new Game('echo', 1280, 720, null, { mode: 'kolay' }), h = hand(0, 0, 160), move = (x, y) => { h.l = handAt('open', x, y, 160); }, go = n => { for (let i = 0; i < n; i++) g.update(1 / 60, [h]); }; g.wait = 0; move(640, 250); go(3); const Q = g.echo_, p = g.echoSpots()[Q.notes[0].d]; move(p.x, p.y + 80); while (Q.phase === 'show') go(1); go(60); assert.equal(Q.got.length + Q.wrong, 0, 'duran el vurdu');
   move(p.x, p.y - 330); go(20); assert.equal(Q.got.length + Q.wrong, 0, 'kalkan el vurdu'); for (let y = p.y - 330; y <= p.y + 90; y += 30) { move(p.x, y); go(1); } go(15); assert.equal(Q.got.length, 1); assert.equal(Q.wrong, 0);
   h.lost = true; const n = Q.got.length + Q.wrong; move(p.x, p.y - 330); go(15); for (let y = p.y - 330; y <= p.y + 90; y += 30) { move(p.x, y); go(1); } assert.equal(Q.got.length + Q.wrong, n); assert.equal(g.turned(390, 844).echo_, Q);
+});
+
+test('ritmi tekrarla: robot biter bitmez vurulan ilk davul da sayılır', () => {
+  const s = drummer('kolay'), { g } = s, Q = g.echo_, end = .9 + Q.notes.at(-1).at * g.echoLen(); while (Q.t < end + .3) s.step(); assert.equal(Q.phase, 'show'); const p = g.echoSpots()[Q.notes[0].d]; tap(s, p.x, p.y); assert.equal(Q.phase, 'turn'); assert.equal(Q.got.length, 1); assert.equal(Q.wrong, 0);
+});
+
+test('ritmi tekrarla: iki yanlıştan sonra robot yavaşlar ve sıradaki davulu gösterir', () => {
+  const s = drummer('zor'), { g } = s, Q = g.echo_, len = g.echoLen(); for (let i = 0; i < 2; i++) { while (Q.phase !== 'turn') s.step(); assert.equal(g.echoNext(), null); const p = g.echoSpots()[(Q.notes[0].d + 1) % 3]; tap(s, p.x, p.y); s.step(5); } assert.ok(g.echoLen() > len * 1.2); while (Q.phase !== 'turn') s.step(); assert.equal(g.echoNext(), Q.notes[0].d); s.t.clear(); g.echoShow(); playEcho(s); s.step(30); assert.equal(Q.phase, 'won'); assert.ok(Q.off.every(v => Math.abs(v) < .3));
+});
+
+test('ritmi tekrarla: sakin sürümde yanlış davul ceza değil, ritim aranmaz, hep biter', () => {
+  const s = drummer('sakin'), { g } = s; let guard = 0; while (!g.over && guard++ < 9000) { const Q = g.echo_, d = g.echoNext(); if (d == null) { s.step(); continue; } const w = g.echoSpots()[1 - d], p = g.echoSpots()[d]; tap(s, w.x, w.y); s.step(9); assert.equal(Q.wrong, 0); tap(s, p.x, p.y); s.step(20 + guard % 3 * 40); } assert.ok(g.over); assert.equal(g.score, 24);
+});
+
+test('ritmi tekrarla: çocuğun ritmini robot aynı davullar ve aralıklarla çalar', () => {
+  const s = drummer('sen'), { g } = s, log = []; g.sound = { drum: (n, v, kit, wait) => log.push([n, g.clock + wait]), fx() {} }; s.step(600); assert.equal(g.echo_.phase, 'turn', 'çalmadan beklenir');
+  const Q = g.echo_, gaps = [0, 20, 9, 40, 14], d = [3, 0, 2, 2, 1]; gaps.forEach((n, i) => { s.step(n); const p = g.echoSpots()[d[i]]; tap(s, p.x, p.y); }); assert.equal(Q.notes.length, 5); const mine = log.splice(0); while (Q.phase === 'turn') s.step(); assert.equal(Q.phase, 'show'); while (Q.phase === 'show') s.step();
+  assert.deepEqual(log.map(l => l[0]), mine.map(l => l[0])); log.forEach((l, i) => assert.ok(Math.abs(l[1] - log[0][1] - (mine[i][1] - mine[0][1])) < .02, `${i}`)); assert.equal(g.score, 3); s.step(200); assert.equal(g.echo_.k, 1); assert.equal(g.echo_.notes.length, 0);
+  const p = g.echoSpots()[0]; for (let i = 0; i < 40 && g.echo_.phase === 'turn'; i++) { tap(s, p.x, p.y); s.step(12); } assert.ok(g.echo_.notes.length <= 16 && g.echo_.phase === 'show');
+});
+
+test('ritmi tekrarla: kaybolup davulun içinde dönen el vurmuş sayılmaz', () => {
+  const g = new Game('echo', 1280, 720, null, { mode: 'kolay' }), h = hand(0, 0, 160), go = (x, y, lost) => { h.l = handAt('open', x, y, 160); h.lost = lost; g.update(1 / 60, [h]); }; g.wait = 0; go(640, 200); const Q = g.echo_, p = g.echoSpots()[Q.notes[0].d]; while (Q.phase === 'show') go(640, 200); go(p.x, 200, true); go(p.x, p.y + 40); go(p.x, p.y + 40); go(p.x, p.y + 40); assert.equal(Q.got.length + Q.wrong, 0);
+});
+
+test('ritmi tekrarla: yeni sürümlerin yazıları on dilde', async () => {
+  for (const l of ['tr', 'de', 'en', 'fr', 'es', 'it', 'nl', 'pt', 'vi', 'ja']) { const t = (await import(`../src/i18n/diller/${l}.js`)).default; assert.equal(t.play.echoWords.length, 8, l); assert.ok(t.play.echoCalm && t.play.echoFree && t.play.versions.echo.sen && t.play.versions.echo.sakin, l); assert.equal(t.games.echo.tips.length, 7, l); }
 });
 
 test('ritmi tekrarla: davullar, şerit, robot ve yazı birbirine binmez', () => {
