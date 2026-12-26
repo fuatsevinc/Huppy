@@ -6,7 +6,8 @@ import { FACES } from '../data/yorum.js';
 export const PERIODS = [[1, 'Bugün'], [7, '7 gün'], [28, '28 gün'], [90, '90 gün'], [0, 'Tümü']];
 const LABEL = { telefon: 'Telefon', bilgisayar: 'Bilgisayar', televizyon: 'Televizyon', tablet: 'Tablet' };
 export const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`), num = n => Math.round(n).toLocaleString('tr-TR'), pct = (a, b) => b ? Math.round(a / b * 100) : 0;
-const time = s => s < 60 ? `${Math.round(s)} sn` : s < 3600 ? `${Math.floor(s / 60)} dk ${Math.round(s % 60)} sn` : `${num(s / 3600)} sa ${Math.floor(s % 3600 / 60)} dk`;
+// Saat ve dakika aşağı yuvarlanır: 1 saat 55 dakika, "2 sa 55 dk" görünmesin.
+export const time = t => { const s = Math.round(t); return s < 60 ? `${s} sn` : s < 3600 ? `${Math.floor(s / 60)} dk ${s % 60} sn` : `${num(Math.floor(s / 3600))} sa ${Math.floor(s % 3600 / 60)} dk`; };
 export const date = d => new Date(d + 'T12:00:00Z').toLocaleDateString('tr-TR', { day: 'numeric', month: 'short', timeZone: 'UTC' });
 
 // Satırları bir alana göre toplar: { tur, saniye, dokunma, telefon, bilgisayar, televizyon, tablet }
