@@ -3757,3 +3757,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Karşılaştırma (App Store sayfaları):** Rhythm Cat şarkıları ve çocukları içine çekmesiyle övülüyor; neyin kaçırıldığını göstermemesi, notaların yalnızca renkle ayrılması ve yavaşlatma olmaması eleştiriliyor. Beat Repeat dinle ve tekrarla türünde, tek puanı var. Bizde her vuruşun yeri çizgiyle gösterilir, davullar renk ve sayıyla ayrılır, robot gerektiğinde yavaşlar. Bizde olmayan: ezgili bölümler, nota değerleri, sıralama tablosu.
 - **Test:** 963 birim testi, derleme, tarayıcı ve video testi geçti. Gerçek telefon, hareketli el ve çocukla denenmedi; sesler dinlenmedi.
 - **Rapor:** Ritmi tekrarla'da artık çocuk kendi ritmini çalıyor, robot onu taklit ediyor; küçükler için sakin bir sürüm de var.
+
+### 2026-12-26 | Claude (site) | HUP-264 | Canlı dala alındı (03c142a) | Ritmi tekrarla elden geçti | PR 221
+
+- Kod incelendi; 963 kural testi ve derleme geçti, ilgili testler 25 kez üst üste hatasız. Resim sürümleri aynı: kapak v=28, oyun resmi v=26.
+- **Rapor:** Yenilenen Ritmi tekrarla sitede: çocuk ritmi kendisi bulup robota çaldırabiliyor, 2 yaş üstü için sakin sürüm var.
