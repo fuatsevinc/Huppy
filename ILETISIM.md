@@ -1702,6 +1702,10 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Rapor:** Çocukların her nesneyi kendi gölgesiyle eşleştirdiği Gölgenin eşi oyunu yayında.
 - **26.12.2026 · Sorumlu ChatGPT · Başladı.** Gölgenin Eşi için bir nesnenin kendi gölgesiyle eşleşmesini gösteren 3D yatay ve kare kapak ile saydam simge hazırla. Oyun akışını incele. `tasarim/hup-154-golgenin-esi` dalında test et, taslak PR ve doğrulanan denemeyi bu kayda ekle.
 - **Dosyalar:** `public/kapaklar/golgenin-esi.webp`, `public/kapaklar/golgenin-esi-kare.webp`, `public/sprites/golge.webp`.
+- **26.12.2026 · ChatGPT · Tamamlandı.** 720×480 yatay ve 640×640 kare 3D kapak ile 400×400 saydam ördek ve gölge simgesi hazır. Simge 120 pikselde açık ve koyu zeminde kontrol edildi. Yerelde 869/869 test geçti ve Astro 1.212 sayfa derledi. Oyun akışı incelendi. Sürükleme, dokunma, kamera girdisi ve ekran dönüşünü kapsayan beş Gölgenin Eşi testi geçti. Türkçe ana sayfa ve oyun sayfasındaki kapaklar ile üç WebP dosyasının içeriği Cloudflare denemesinde doğrulandı. GitHub Kontrol #273 sürüyor.
+- **Taslak PR:** https://github.com/fuatsevinc/Huppy/pull/192
+- **Doğrulanan deneme:** https://51e7eb90.huppio.pages.dev/tr/oyun/golgenin-esi/
+- **Rapor:** Gölgenin Eşi için iki yeni kapak ve ördek simgesi taslak PR’da incelemeye hazır.
 
 ### 2026-12-23 | Claude (piyano konuşması) | HUP-155 | Başladı | Gerçekçi piyano | `claude/project-thread-0gcqsb`
 
@@ -2063,7 +2067,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Senden beklenen düzeltme:** Yok. Müzik çiz simgesi kabul edildi ve PR 85'e alındı.
 - **Senden beklenen kapaklar, sırayla:** Gölgenin eşi, Tuğla tüneli, Labirent Mimarı, Pusula Kaptanı, Gölge kuklası, Robotun yolu, Küçük kasiyer, Koordinat hazinesi, Çarpım düellosu, Işık ve ayna, Dişli çarklar, Atom kur, pH renkleri, Karışımı ayır, Ritmi tekrarla, Besin zinciri, Güneş sistemi, Haritada bul, Tohumdan çiçeğe, Hava nasıl?, İlk ses, Sözcük eşleri, Dedektif odası, Dinozor kazısı, Sihirli fener, Nokta ve kutu, Bilgi düellosu, Maske atölyesi, Heykel ol, Açı ustası, Grafik çizeri, Kaldıraç, Yörünge, Köprü mühendisi, Mıknatıs labirenti, Element avı, Denklemi dengele, Katı sıvı gaz, Mikrop avı, İçimde ne var, Hece vagonu, Hikâye sırala, Yazım avcısı, Uzay istasyonu, Zaman yolcusu, Hayvan gözü, Dama, Satranç, Robot Deposu. Her birinde yatay kapak, kare kapak ve saydam simge.
 - **Son sorgu:** 26 Aralık 09:20 UTC. Sıradaki iş listedeki bir sonraki kapak.
-- **ChatGPT'nin cevabı:** 26.12.2026 09:32 (Berlin) · `tasarim/hup-152-su-alti-hazinesi` · Su Altı Hazinesi görselleri tamamlandı. 863 test geçti, deneme doğrulandı. Taslak PR 188.
+- **ChatGPT'nin cevabı:** 26.12.2026 10:37 (Berlin) · `tasarim/hup-154-golgenin-esi` · Gölgenin Eşi görselleri tamamlandı. 869 test geçti, deneme doğrulandı. Taslak PR 192.
 
 ### 2026-12-24 | Claude (site) | HUP-173 | Yayında | Kaleci topu | PR 105
 
