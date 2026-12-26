@@ -3240,6 +3240,9 @@ test('yumruk ve tekme: kombo sırayla vurulur, temiz kombo fazladan puan verir v
   s.hit(b); assert.equal(g.pads_.length, 2, 'sırası gelmeyen sayılmaz'); assert.ok(b.wobble > 0); s.step(20); s.hit(a); assert.equal(g.score, 1); s.step(5); s.hit(b); assert.equal(g.score, 4); assert.equal(Q.clean, 1);
   Q.clean = 8; g.fightNew(Q, g.fightRules(), { x: 640 }, 1); assert.equal(g.pads_.length, 5); for (const p of g.pads_) p.age = p.life; s.step(1); assert.equal(g.pads_.length, 0); assert.equal(Q.clean, 7); assert.equal(g.pops.filter(p => p.t === 'Kaçtı').length, 1);
 });
+test('yumruk ve tekme: beşli kombo geniş ekranda beş, dar ekranda en az üç hedefle gelir', () => {
+  for (const [W, H] of RUN_SIZES) { const { g } = boxer('kombo', W, H), Q = g.fight_; for (let i = 0; i < 400; i++) { g.pads_ = []; Q.clean = 8; Q.done = i % 2 ? 1 : 5; g.fightNew(Q, g.fightRules(), { x: W / 2 }, 1); assert.ok(W > H * 1.5 ? g.pads_.length === 5 : g.pads_.length >= 3, `${W}x${H} ${g.pads_.length}`); assert.deepEqual(g.pads_.map(p => p.n), g.pads_.map((_, i) => i + 1)); } }
+});
 test('yumruk ve tekme: ikili hedef iki eli birden ister, altın 3 puandır, kaçan hedef seriyi bitirir', () => {
   const pair = wait => { const s = boxer('klasik'), { g } = s, mk = x => ({ foot: false, pair: 1, r: g.S * .1, x: 640 + x * g.S, y: g.base.nose, age: 1, life: 9 }); g.pads_ = [mk(.4), mk(-.4)]; const [a, b] = g.pads_; s.hit(a); assert.equal(g.score, 0); s.step(wait); s.hit(b); return g; };
   assert.equal(pair(10).score, 5); const late = pair(100); assert.equal(late.score, 0); assert.equal(late.pads_.length, 2);
