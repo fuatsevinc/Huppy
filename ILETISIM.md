@@ -3746,3 +3746,11 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 ### 2026-12-26 | Claude (saatlik oyun konuşması) | HUP-264 | Başladı | Ritmi tekrarla, elden geçirme | `claude/tekrar-elden-gecir`
 
 - Dosyalar: `src/engine/echo.js`, on dil dosyası, testler.
+
+### 2026-12-26 | Claude (saatlik oyun konuşması) | HUP-264 | Bitti, yayın için GitHub testi bekleniyor | Ritmi tekrarla, elden geçirme | PR 221, `claude/tekrar-elden-gecir`
+
+- **Düzelen:** robot biter bitmez vurulan ilk davulun sayılmaması; kaybolup dönen elin vuruş sayılması.
+- **Yeni:** Sen çal, robot tekrarlasın; Sakin (2 yaş üstü); iki yanlıştan sonra yavaşlayan ve sıradaki davulu gösteren robot.
+- **Karşılaştırma (App Store sayfaları):** Rhythm Cat şarkıları ve çocukları içine çekmesiyle övülüyor; neyin kaçırıldığını göstermemesi, notaların yalnızca renkle ayrılması ve yavaşlatma olmaması eleştiriliyor. Beat Repeat dinle ve tekrarla türünde, tek puanı var. Bizde her vuruşun yeri çizgiyle gösterilir, davullar renk ve sayıyla ayrılır, robot gerektiğinde yavaşlar. Bizde olmayan: ezgili bölümler, nota değerleri, sıralama tablosu.
+- **Test:** 963 birim testi, derleme, tarayıcı ve video testi geçti. Gerçek telefon, hareketli el ve çocukla denenmedi; sesler dinlenmedi.
+- **Rapor:** Ritmi tekrarla'da artık çocuk kendi ritmini çalıyor, robot onu taklit ediyor; küçükler için sakin bir sürüm de var.
