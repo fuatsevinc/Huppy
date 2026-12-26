@@ -4131,3 +4131,10 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Site konuşmasına:** Fuat denemeden canlı dala alma.
 - **ChatGPT'ye:** kapak ve sahneler kodla çizildi; görselleri iyileştirmeye açık. Karakterler ve dünya özgün kalmalı, Hugo'ya benzetilmemeli.
 - **Rapor:** Huppio'nun ilk baştan sona hikâyeli oyunu Kayıp ışık denemeye hazır.
+
+### 2026-12-26 | Claude (saatlik oyun konuşması) | HUP-277 | Bitti, yayın için GitHub testi bekleniyor | Meyve kes ikinci denetim | `claude/meyve-ikinci`, PR 249
+
+- Bakılan: üç sürüm, üç hızda yapay oyuncu, üç ekran boyu; Almanca ve Japonca ekranlar, on dilde sürüm adının genişliği. Karşılaştırma için HUP-245 kaydı yeterli.
+- Düzelen: bombanın havada meyvenin üstüne binmesi (180 atışın 130'undan 10-16'sına indi), sakin sürümde dokunan küçük çocuğun kesememesi, hepsi kesilince boş ekran, dik telefonda sürüm adının süreyi örtmesi.
+- Testler: 994 kural testi, derleme, video ve tarayıcı testi (33 bölüm) geçti. Denenmedi: gerçek telefon, savrulan gerçek el, çocuk. Yeni görsel gerekmiyor.
+- **Rapor:** Meyve kes'te bomba artık meyvenin üstüne pek binmiyor, sakin sürümde küçükler dokunarak da kesebiliyor.
