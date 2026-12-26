@@ -40,7 +40,10 @@ try {
   const top = adb('shell', 'dumpsys', 'activity', 'activities').match(/(?:topResumedActivity|mResumedActivity).*/)?.[0] || ''; assert.match(top, /Chooser|Resolver/i, top); step('paylaşma ekranı açıldı');
   adb('shell', 'input', 'keyevent', 'BACK'); await wait(2000);
 
-  adb('shell', 'input', 'keyevent', 'BACK'); await page.waitForSelector('#done', { state: 'hidden' });
+  // Paylaşma ekranı ya da klavye hâlâ açıksa ilk geri tuşu onu kapatır; bu yüzden video ekranı kapanana kadar en çok üç kez basılır.
+  const open = () => page.evaluate(() => !document.getElementById('done').hidden); let backs = 0;
+  while (await open() && backs < 3) { backs++; adb('shell', 'input', 'keyevent', 'BACK'); await wait(2500); if (await open()) console.log(`geri ${backs}: video ekranı açık`, adb('shell', 'dumpsys', 'window').match(/mCurrentFocus.*/)?.[0], adb('shell', 'dumpsys', 'input_method').match(/mInputShown=\w+/)?.[0]); }
+  assert.equal(await open(), false, 'geri tuşu video ekranını kapatmadı');
   adb('shell', 'input', 'keyevent', 'BACK'); await page.waitForSelector('#cam', { state: 'hidden' }); step('geri tuşu videodan ve oyundan çıkardı');
   await page.evaluate(async () => { const s = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user' } }); await new Promise(r => setTimeout(r, 3000)); s.getTracks().forEach(t => t.stop()); }); step('kamera izni ve görüntüsü geldi');
   await page.evaluate(() => document.getElementById('go').click()); await page.waitForSelector('#cam:not([hidden])', { timeout: 240000 }); await page.waitForFunction(() => window.__app.hands && window.__app.W > 0); await begin();

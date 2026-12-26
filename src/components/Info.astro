@@ -1,14 +1,14 @@
 ---
 // Bilgi sayfası: metni src/i18n/diller/ içinden alır, bağlantıları sayfanın diline çevirir, yer tutucuları doldurur.
-import Base from '../layouts/Base.astro'; import AdSlot from './AdSlot.astro'; import { SITE, LEGAL, ADS } from '../config/site.js'; import { texts, fill, longDate } from '../i18n/index.js'; import { SPONSOR_TEXTS } from '../i18n/sponsorlar.js'; import { APP, APP_TEXTS } from '../i18n/uygulama.js'; import { COMMENTS } from '../i18n/yorumlar.js';
+import Base from '../layouts/Base.astro'; import AdSlot from './AdSlot.astro'; import { SITE, LEGAL, ADS } from '../config/site.js'; import { texts, fill, longDate } from '../i18n/index.js'; import { SPONSOR_TEXTS } from '../i18n/sponsorlar.js'; import { KEEP } from '../server/sponsor.js'; import { APP, APP_TEXTS } from '../i18n/uygulama.js'; import { COMMENTS } from '../i18n/yorumlar.js';
 const { page } = Astro.props, { lang } = Astro.params, t = texts(lang).pages[page];
-// Gizlilik: uygulama bölümü mikrofon bölümünden, yorum bölümü oyun sayacından sonra gelir. Koşullar: yorumlar videolardan sonra; uygulamada yorum yoktur. Nasıl çalışır: uygulamada tarayıcıyı anlatan bölümler çıkar, kamera izni uygulamaya göre yazılır.
-const app = APP_TEXTS[lang], talk = COMMENTS[lang], part = (head, text) => `<h2>${head}</h2>\n<p>${text}</p>\n`;
-const shape = { privacy: s => (APP ? s : s.toSpliced(8, 0, part(talk.privacyHead, talk.privacy.join('</p>\n<p>')))).toSpliced(4, 0, part(app.privacyHead, app.privacy)), terms: s => APP ? s : s.toSpliced(4, 0, part(talk.termsHead, talk.terms)), how: s => APP ? [s[0], s[1], part(app.camHead, app.cam), s[4], s[6]] : s }[page];
+// Gizlilik: uygulama bölümü mikrofon bölümünden, yorum ve sponsor başvurusu bölümleri oyun sayacından sonra gelir. Koşullar: yorumlar videolardan sonra; uygulamada yorum yoktur. Nasıl çalışır: uygulamada tarayıcıyı anlatan bölümler çıkar, kamera izni uygulamaya göre yazılır.
+const app = APP_TEXTS[lang], talk = COMMENTS[lang], sponsor = SPONSOR_TEXTS[lang], part = (head, text) => `<h2>${head}</h2>\n<p>${text}</p>\n`;
+const shape = { privacy: s => (APP ? s : s.toSpliced(8, 0, part(talk.privacyHead, talk.privacy.join('</p>\n<p>')), part(sponsor.privacyHead, fill(sponsor.privacy, { n: KEEP })))).toSpliced(4, 0, part(app.privacyHead, app.privacy)), terms: s => APP ? s : s.toSpliced(4, 0, part(talk.termsHead, talk.terms)), how: s => APP ? [s[0], s[1], part(app.camHead, app.cam), s[4], s[6]] : s }[page];
 const source = shape && t.html ? shape(t.html.split(/(?=<h2>)/)).join('') : t.html;
 const values = { site: SITE.name, owner: LEGAL.owner, email: `<a href="mailto:${LEGAL.email}">${LEGAL.email}</a>`, updated: longDate(LEGAL.updated, lang), lang };
 // Gizlilik: sponsor varken "sitede reklam yok" denmez.
-const sponsor = SPONSOR_TEXTS[lang], noAds = page === 'privacy' && !APP ? `<p>${sponsor.noAds}</p>\n<p>${sponsor.leave}</p>` : t.adsOff;
+const noAds = page === 'privacy' && !APP ? `<p>${sponsor.noAds}</p>\n<p>${sponsor.leave}</p>` : t.adsOff;
 const html = source && fill(fill(source, { ads: ADS.publisherId ? t.adsOn : noAds }), values).replaceAll('href="/', `href="/${lang}/`);
 ---
 <Base title={t.title} description={t.description}>
