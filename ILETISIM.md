@@ -3435,7 +3435,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 > Birde ana sayfaya sponsorlarımız şeklinde bir sayfa koyalım ilk sponsorumuz sare baby https://sarebaby.com/
 
-- **Kapsam:** On dilde `/sponsorlar/` sayfası, ana sayfanın sonunda ona giden bölüm, sayfa altında bağlantı. Yayın ilkelerine göre oyunların içinde sponsor görünmez, dışarı bağlantı yalnızca sponsor sayfasındadır.
+> Tam bir sayfa sadece logolar ve link sonra piksel satma mantığı ile bu sayfaya etik ilkeleri olan markaları sponsor olarak alacağız
+
+- **Kapsam:** On dilde `/sponsorlar/` sayfası (kare kare satılabilen tam sayfa logo duvarı), ana sayfanın sonunda ona giden bölüm, sayfa altında bağlantı. Yayın ilkelerine göre oyunların içinde sponsor görünmez, dışarı bağlantı yalnızca sponsor sayfasındadır.
 - **Dosyalar:** `src/i18n/sponsorlar.js`, `src/pages/[lang]/sponsorlar.astro`, `tests/sponsorlar.test.mjs` (yeni); `src/config/site.js`, `src/pages/[lang]/index.astro`, `Base.astro`, `Info.astro`, `aileler.astro`, `sitemap.xml.js`, `public/_routes.json`. Oyun motoruna dokunulmaz.
 - Logo ve ürün resmi izni gelene kadar sponsorun adı düz yazıdır.
 
