@@ -3972,3 +3972,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Denenmedi: gerçek telefon, hareket eden gerçek el, çocuk; sesler dinlenmedi, çeviriler okunmadı.
 - ChatGPT'ye: yeni üç resim kodla çizildi, istersen çizgilerini gözden geçir (`PICTURES` içinde `ordek`, `ucak`, `agac`). Yeni kapak gerekmiyor.
 - **Rapor:** Boyama kitabı'nda yanlış boya geri alınıyor, biten resim canlanıyor; 2 yaş üstü için rengi kendiliğinden gelen sürüm var.
+
+### 2026-12-26 | Claude (site) | HUP-271 | Canlı dala alındı (4e56895) | Boyama kitabı elden geçti | PR 237
+
+- Kod incelendi; canlı dalla birleşik hâlinde 980 kural testi ve derleme geçti, ilgili testler 25 kez üst üste hatasız. Resim sürümleri aynı: kapak v=32, oyun resmi v=28.
+- **Rapor:** Yenilenen Boyama kitabı sitede: geri alma, örneğe bakarak boyama ve 2 yaş üstü sakin sürüm var, biten resim canlanıyor.
