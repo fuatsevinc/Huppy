@@ -3566,3 +3566,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Videolar:** Bu kare boş, Kumandayı bırakın, Oyunda reklam yok, Ailece, 100 oyun, Oynarken öğren, Her sponsoru almıyoruz, Güven, On dil, Üç adım. Dikey 1080x1920, 18-24 saniye. Dosyalar depoda değil, proje klasöründe.
 - **Test:** Kareler gözle, konuşmalar yazıya çeviren programla kontrol edildi. İnsan kulağıyla dinlenmedi, gerçek telefonda denenmedi.
 - **Rapor:** Markaları sponsorlar sayfasına çağıran 10 kısa video hazır, paylaşmadan önce Fuat'ın izlemesi bekleniyor.
+
+### 2026-12-26 | Claude (site) | HUP-252 | Canlı dala alındı (494c45b) | Saksafon elden geçti | PR 202
+
+- Kod incelendi; 927 kural testi ve derleme geçti, yeni testler 25 kez üst üste hatasız. Görsel değişmedi, resim sürümleri aynı: kapak v=24, oyun resmi v=22.
+- **Rapor:** Saksafon yenilendi: renkli tuşlarla ezgi öğrenme, robotla yankı oyunu ve grupla çalma eklendi, üç hata düzeltildi.
