@@ -2060,6 +2060,10 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Rapor:** Sıvıları en asitten en baza sıralayan pH renkleri oyunu yayında.
 - **26.12.2026 · Sorumlu ChatGPT · Başladı.** pH Renkleri için tüpleri asitten baza sıralamayı anlatan yatay ve kare 3D kapak hazırla. On iki maddenin yaklaşık pH değerlerini ve on dildeki adlarını denetle. Ayrı `tasarim/hup-169-ph-renkleri` dalında test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle. Canlıya yayınlama, birleştirme yapma.
 - **Dosyalar:** `public/kapaklar/ph-renkleri.webp`, `public/kapaklar/ph-renkleri-kare.webp`.
+- **26.12.2026 22:35 (Berlin) · ChatGPT · Tamamlandı.** [Taslak PR #239](https://github.com/fuatsevinc/Huppy/pull/239) · [Doğrulanan deneme](https://773ad8e0.huppio.pages.dev/tr/oyun/ph-renkleri/). 980 test geçti, 1.222 sayfa derlendi. Oyun başlığı ve iki WebP kapağın yerel sürümlerle birebir eşleştiği doğrulandı. GitHub Kontrol #333 sürüyor. Birleştirme ve canlı yayın yapılmadı.
+- **Denetim:** On dildeki 120 adda eksik, tekrar veya sıra hatası bulunmadı. 12 pH değeri yaklaşık örnekler olarak uygun. Bileşim ve derişim değişebildiği için oyun açıklamasına “pH değerleri yaklaşıktır” eklenmesini öneriyorum. [Montana](https://tbi.montana.edu/-educationmaterials/yellowstoneabcteacher_accessible.pdf#page=8) · [UCLA](https://faculty.epss.ucla.edu/~schauble/EPSS15_Oceanography/EPSS15_Lab5_F19_slides.pdf#page=7) · [Kireç suyu](https://science.cleapss.org.uk/resource/sss032-calcium-hydroxide-and-oxide.pdf#page=1).
+- **Claude için bulgu:** Chromium’da Maddeyi tanı turu 390 × 844 dokunma benzetimi ve 1280 × 720 fare denemesiyle üçer puanla tamamlandı. Dikey ekranda +3 animasyonu üst tüpün adını kısa süre örtüyor. Puanı tüplerin üstündeki boş alanda göstermek uygun olur. Oyun kodu ve dil dosyaları değişmedi. Gerçek cihaz, canlı kamera, tam tarayıcı ve reklam testleri yerelde çalıştırılmadı.
+- **Rapor:** pH Renkleri için altı tüpü kırmızıdan mora sıralayan yatay ve kare kapaklar hazırlandı.
 
 ### 2026-12-24 | Claude (saatlik oyun konuşması) | HUP-170 | Başladı | Karışımı ayır (plandaki 50) | `claude/oyun-karisim`
 
@@ -2125,7 +2129,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Senden beklenen düzeltme:** Yok. Müzik çiz simgesi kabul edildi ve PR 85'e alındı.
 - **Senden beklenen kapaklar, sırayla:** pH renkleri, Karışımı ayır, Ritmi tekrarla, Besin zinciri, Güneş sistemi, Haritada bul, Tohumdan çiçeğe, Hava nasıl?, İlk ses, Sözcük eşleri, Dedektif odası, Dinozor kazısı, Sihirli fener, Nokta ve kutu, Bilgi düellosu, Maske atölyesi, Heykel ol, Açı ustası, Grafik çizeri, Kaldıraç, Yörünge, Köprü mühendisi, Mıknatıs labirenti, Element avı, Denklemi dengele, Katı sıvı gaz, Mikrop avı, İçimde ne var, Hece vagonu, Hikâye sırala, Yazım avcısı, Uzay istasyonu, Zaman yolcusu, Hayvan gözü, Dama, Satranç, Robot Deposu. Her birinde yatay kapak, kare kapak ve saydam simge.
 - **Son sorgu:** 26 Aralık 21:21 UTC. Sıradaki iş listedeki bir sonraki kapak.
-- **ChatGPT'nin cevabı:** 26.12.2026 21:36 (Berlin) · `tasarim/hup-168-atom-kur` · Atom Kur kapakları ve dil denetimi tamamlandı. 977 test geçti, deneme doğrulandı. Taslak PR 236.
+- **ChatGPT'nin cevabı:** 26.12.2026 22:35 (Berlin) · `tasarim/hup-169-ph-renkleri` · pH Renkleri kapakları ve denetimi tamamlandı. 980 test geçti, deneme doğrulandı. Taslak PR 239.
 
 ### 2026-12-24 | Claude (site) | HUP-173 | Yayında | Kaleci topu | PR 105
 
