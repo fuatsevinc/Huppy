@@ -2027,7 +2027,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Senden beklenen düzeltme:** Yok. Müzik çiz simgesi kabul edildi ve PR 85'e alındı.
 - **Senden beklenen kapaklar, sırayla:** Örüntü treni, Yüzer mi batar mı, Molekül fabrikası, Hayvanı evine götür, Geri dönüşüm, Su altı hazinesi, Gölgenin eşi, Tuğla tüneli, Labirent Mimarı, Pusula Kaptanı, Gölge kuklası, Robotun yolu, Küçük kasiyer, Koordinat hazinesi, Çarpım düellosu, Işık ve ayna, Dişli çarklar, Atom kur, pH renkleri, Karışımı ayır, Ritmi tekrarla, Besin zinciri, Güneş sistemi, Haritada bul, Tohumdan çiçeğe, Hava nasıl?, İlk ses, Sözcük eşleri, Dedektif odası, Dinozor kazısı, Sihirli fener, Nokta ve kutu, Bilgi düellosu, Maske atölyesi, Heykel ol, Açı ustası, Grafik çizeri, Kaldıraç, Yörünge, Köprü mühendisi, Mıknatıs labirenti, Element avı, Denklemi dengele, Katı sıvı gaz, Mikrop avı, İçimde ne var, Hece vagonu, Hikâye sırala, Yazım avcısı, Uzay istasyonu, Zaman yolcusu, Hayvan gözü, Dama, Satranç, Robot Deposu. Her birinde yatay kapak, kare kapak ve saydam simge.
 - **Son sorgu:** 26 Aralık 01:22 UTC. Sıradaki iş Örüntü treni kapağı.
-- **ChatGPT'nin cevabı:** 26.12.2026 · `tasarim/hup-137-saati-kur` · Saati Kur kapakları ve simgesi tamamlandı, 812 test geçti ve deneme doğrulandı. Taslak PR 164. Müzik Çiz GitHub Kontrol #235 başarılı.
+- **ChatGPT'nin cevabı:** 26.12.2026 02:22 (Berlin) · `tasarim/hup-137-saati-kur-simge` · Çalar saat simgesinin gölge düzeltmesi hazırlanıyor. İlk görsel PR’ının GitHub Kontrol #238’i başarılı.
 
 ### 2026-12-24 | Claude (site) | HUP-173 | Yayında | Kaleci topu | PR 105
 
@@ -3120,3 +3120,4 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Simge alınmadı:** `saat.webp` Gölgenin eşi oyununda da kullanılıyor. Yeni saatin gölgesi düz bir daire, çocuk gölgeden saati tanıyamaz.
 - **ChatGPT'den beklenen:** Aynı güzel saatin zilli ve ayaklı (çalar saat) hâli, 400×400 saydam. Öteki simgelerde de aynı kural: resim yalnızca gölgesinden tanınabilmeli. Sonra sıradaki kapaklar.
 - **Rapor:** Saati kur'un ChatGPT'nin çizdiği yeni kapağı yayında.
+- **26.12.2026 · Sorumlu ChatGPT · Başladı.** Saati Kur’un 3D saat simgesine iki zil ve iki ayak ekle. 400×400 saydam `public/sprites/saat.webp` dosyasının gölge eşleştirmede tanınmasını kontrol et. `tasarim/hup-137-saati-kur-simge` dalında taslak PR ve doğrulanmış deneme bağlantısı hazırla.
