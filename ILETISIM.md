@@ -3246,6 +3246,6 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Karşılaştırma:** Bilinen balon atma oyunlarında bomba ve gökkuşağı balonu, duvardan sekmeyi gösteren nişan çizgisi (arkadegame.com) ve tutsak karakter kurtarma (Snoopy Pop, justuseapp.com) var. Bir incelemede birbirine benzeyen renklerin ayrı işaretle tanınması övülüyor (gamezebo.com). Nişan çizgisi ve her rengin ayrı biçimi bizde vardı; özel balonlar ve robot kurtarma eklendi. Bizde hepsi elle, kamerayla da oynanır.
 - **Düzelen:** Kamerayla balon değiştirememe, telefonda atıcının çekim düğmesine değmesi, kaybolan elin balon atması.
 - **Yeni:** Robotları kurtar ve Sakin (3 yaş üstü) sürümleri, gökkuşağı ve bomba balonu, tepki veren robot.
-- **Deneme:** https://claude-balon-atisi-elden-ge.huppio.pages.dev/tr/oyun/renkli-balon-atisi/
+- **Deneme:** https://claude-balon-atisi-elden-gec.huppio.pages.dev/tr/oyun/renkli-balon-atisi/
 - **Denenmeyen:** Gerçek telefon, canlı kamera, çocuk; çeviriler anadili konuşana okutulmadı.
 - **Rapor:** Renkli balon atışı'nda artık balonların arasındaki robotlar kurtarılıyor, küçükler için canın gitmediği bir sürüm var.
