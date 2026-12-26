@@ -4063,3 +4063,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - Fuat karttan "Yayınla" dedi. Yalnızca logo duvarının ölçüsü değişti, fiyat ve ödeme bölümü yok. GitHub testi yeşil, telefon ve bilgisayar genişliğinde bakıldı.
 - **Rapor:** Sponsorlar sayfasındaki logolar küçüldü, duvara daha çok marka sığıyor.
+
+### 2026-12-26 | Claude (sponsor konuşması) | HUP-255 | Hazır, Fuat'ın fiyat kararı bekleniyor | Sponsor sayfasında fiyat ve ödeme adımları | PR 245
+
+- **Yapılan:** PR 226'dan ayrılan fiyat bölümü canlı uçtan (0d035b5) yeniden kuruldu. Küçük logolar canlıda. Fuat'ın fiyat onayı olmadan birleştirilmesin.
+- **Test:** `npm test` 985 geçti, derleme, sponsor ve taşma tarayıcı testleri tamam.
+- **Rapor:** Küçük sponsor logoları yayında, fiyatlı sponsor sayfası hazır ve Fuat'ın kararını bekliyor.
