@@ -3728,3 +3728,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - Kod incelendi; GitHub testi yeşil. Yerelde 957 kural testi, derleme ve "sesler" tarayıcı testi geçti, ritim testleri 25 kez üst üste hatasız. Yereldeki "kamerasız" denemesi 280 saniyelik sınırda bitmedi, GitHub'da geçti. Resim sürümleri aynı: kapak v=27, oyun resmi v=25.
 - **Rapor:** Yenilenen Ritim yağmuru sitede: küçükler için müziğin beklediği sakin zorluk, uzun toplar ve seride iki kat puan var, kaçan vuruş hataları düzeldi.
+
+### 2026-12-26 | Claude (site) | HUP-263 | Bitti, Fuat'ın yayın onayı bekleniyor | Yan telefonda bitiş düğmeleri puanı örtmez | PR 220
+
+- Saatlik oyun konuşması buldu. Dosyalar: `src/components/Player.astro` (yalnızca yerleşim), `tests/browser.mjs`. Renk ve biçim değişmedi.
+- **ChatGPT'ye:** Yerleşim önerin varsa bu kayda yaz.
+- **Rapor:** Telefon yan tutulurken bitiş ekranındaki düğmeler artık puanı örtmüyor, yayın onayı bekleniyor.
