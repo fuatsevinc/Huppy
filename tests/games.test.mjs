@@ -8,7 +8,7 @@ import { handAt, handUp, raised } from '../src/engine/hand.js';
 import { bodyAt } from '../src/engine/body.js';
 import { Touch, TOUCH } from '../src/engine/touch.js';
 import '../src/engine/handsfree.js';
-import { HELP as SAX_HELP, LEARN as SAX_LEARN, LONGEST as SAX_LONGEST } from '../src/engine/saxo.js';
+import { HELP as SAX_HELP, LEARN as SAX_LEARN, LONGEST as SAX_LONGEST, HORN, HORN_LEARN, VALVES } from '../src/engine/wind.js';
 import { EFFECTS, TUNES, paceOf, tuneOf } from '../src/engine/sfx.js';
 import { sameColor, loose, hits, robots, RAINBOW, BOMB, ROBOT, newBoard as aimBoard } from '../src/engine/aim.js';
 import { newQuestion } from '../src/engine/quiz.js';
@@ -426,8 +426,35 @@ test('yakala: yeni sürümlerin yazısı on dilde var', async () => {
   for (const l of ['tr', 'de', 'en', 'fr', 'es', 'it', 'nl', 'pt', 'vi', 'ja']) { const t = (await import(`../src/i18n/diller/${l}.js`)).default; assert.equal(new Set(t.play.catchGifts).size, 2, l); assert.ok(t.play.catchList && t.play.catchCalm); assert.deepEqual(Object.keys(t.play.versions.catch), Object.keys(CATCHING).sort((a, b) => ['klasik', 'liste', 'sakin'].indexOf(a) - ['klasik', 'liste', 'sakin'].indexOf(b))); assert.equal(t.games.catch.tips.length, 6); }
 });
 
+// ---- trompet
+const VLESS = [0, 0, 0, 0], valve = (...on) => [0, 1, 2, 3].map(i => on.includes(i) ? .8 : 0), blowHands = (a, b = VLESS) => pressHands(a, b, 'x'), bugle = (mode, s = sound()) => { const g = new Game('trumpet', 1280, 720, s, { mode }); run(g, 1, () => blowHands(VLESS)); s.log.length = 0; return { g, s, press: (k, d = .4) => { run(g, d, () => blowHands(valve(...[0, 1, 2].filter(i => VALVES[k] & 1 << i)))); const m = g.playing; run(g, .4, () => blowHands(VLESS)); return m; } }; };
+test('trompet: iki pistona birden basınca aradaki nota duyulmaz; dönen el kendiliğinden çalmaz', () => {
+  const { g, s } = bugle('serbest'); let n = 0; run(g, .5, () => { n++; return blowHands(n > 2 ? valve(0, 1) : valve(0)); }); assert.deepEqual([...new Set(s.log.filter(m => m != null))], [65]);
+  const q = bugle('saints').g; run(q, .4, []); const a = {}, b = {}, put = k => { Object.assign(a, curled(380, 420, 220, k, .4)); Object.assign(b, curled(860, 460, 220, VLESS, -.3)); return [a, b]; }; run(q, .6, () => put([1, 1, 1, 0])); assert.equal(q.playing, null); assert.equal(q.tune?.i ?? 0, 0); run(q, .5, () => put(VLESS)); run(q, .4, () => put(valve(0))); assert.equal(q.tune.i, 1);
+});
+test('trompet: yedi birleşim yedi nota verir, gerçek pistonlarda yumruk üfler', () => {
+  const t = bugle('serbest'); assert.deepEqual([0, 1, 2, 3, 4, 5, 6].map(k => t.press(k)), HORN.slice(0, 7)); const { g } = bugle('gercek'), fist = [.8, .8, .8, .8]; run(g, .5, () => blowHands(VLESS, fist)); assert.equal(g.playing, 67); run(g, .5, () => blowHands(valve(1), fist)); assert.equal(g.playing, 66); run(g, .5, () => blowHands(valve(0, 1), fist)); assert.equal(g.playing, 64); run(g, .5, () => blowHands(valve(0), VLESS)); assert.equal(g.playing, null);
+});
+test('trompet: renkli pistonlarda ezgi doğru birleşimle ilerler, parmakları sırayla kaldırmak nota sayılmaz', () => {
+  for (const id of HORN_LEARN) assert.ok(SONGS[id].notes.every(n => n.m == null || HORN.slice(0, 7).includes(n.m)), id);
+  const { g, press } = bugle('ogren'), list = g.windList(); for (let i = 0; i < 8; i++) { const k = g.windWant(); assert.equal(press(k), list[i].m); assert.equal(g.wind_.i, i + 1); assert.equal(g.wind_.wrong, 0); }
+  run(g, .4, () => blowHands(valve(0, 2))); const { i, wrong } = g.wind_; run(g, .4, () => blowHands(valve(0))); run(g, .3, () => blowHands(VLESS)); assert.equal(g.wind_.i, i); assert.equal(g.wind_.wrong, wrong);
+  const t = band('trumpet', { mode: 'ogren' }, 1280, 720), all = t.g.windList(); for (const n of all) { t.heard.length = 0; const q = t.g.touchKeys()[t.g.windWant()]; t.t.press(1, q.x, q.y); t.step(12); assert.equal(t.g.playing, n.m); t.t.release(1); t.step(12); } assert.equal(t.g.wind_.song, 1);
+});
+test('trompet: yankı kamerayla da tekrar edilir ve uzar', () => {
+  const { g, press } = bugle('yanki'), turn = () => { for (let n = 0; n < 40 && g.wind_.phase !== 'play'; n++) run(g, .25, () => blowHands(VLESS)); assert.equal(g.wind_.phase, 'play'); };
+  for (let n = 2; n < 6; n++) { turn(); assert.equal(g.wind_.line.length, n); for (const k of [...g.wind_.line]) assert.equal(press(k, .35), HORN[k]); assert.equal(g.wind_.best, n); }
+});
+test('trompet: dik ekranda tuşlar trompetin üstüne binmez', () => {
+  for (const [w, h] of [[768, 1024], [390, 844], [900, 1200]]) for (const mode of ['serbest', 'gercek', 'saints']) { const { g, step } = band('trumpet', { mode }, w, h); step(2); const { size, A } = g.held, k = size / 9.5, y = A.y + k * 4.6, key = g.touchKeys()[0]; assert.ok(k > 0 && y + k * 6 < key.y - key.r, `${w} ${mode}`); }
+});
+test('trompet: grupla çalarken notalar beş sesli diziden, tuşlar sürüm düğmesinin altında değil; yazılar on dilde', async () => {
+  const s = band('trumpet', { mode: 'grup' }, 844, 390); assert.ok(s.g.windNotes().every(m => [0, 2, 4, 7, 9].includes(m % 12))); for (const id of ['sax', 'trumpet']) assert.ok(band(id, { mode: 'serbest' }, 844, 390).g.touchKeys().every(k => k.y - k.r > 390 * .29), id);
+  for (const l of ['tr', 'de', 'en', 'fr', 'es', 'it', 'nl', 'pt', 'vi', 'ja']) { const t = (await import(`../src/i18n/diller/${l}.js`)).default; assert.ok(t.play.hornLearn); for (const { id, song } of GAMES.find(g => g.id === 'trumpet').modes) if (!song) assert.ok(t.play.versions.trumpet[id], l + id); assert.equal(t.games.trumpet.tips.length, 6); }
+});
+
 // ---- saksafon
-const saxo = (mode, W = 1280, H = 720) => { const s = band('sax', { mode }, W, H), press = (k, on = 12, off = 12) => { const q = s.g.touchKeys()[k]; s.t.press(1, q.x, q.y); s.step(on); s.t.release(1); s.step(off); }; return { ...s, press, Q: () => s.g.saxo_ }; };
+const saxo = (mode, W = 1280, H = 720) => { const s = band('sax', { mode }, W, H), press = (k, on = 12, off = 12) => { const q = s.g.touchKeys()[k]; s.t.press(1, q.x, q.y); s.step(on); s.t.release(1); s.step(off); }; return { ...s, press, Q: () => s.g.wind_ }; };
 const FLAT = [0, 0, 0, 0];
 test('saksafon: gerçek düzende birkaç parmak birlikte inerken aradaki notalar duyulmaz', () => {
   const s = sound(), g = new Game('sax', 1280, 720, s, { mode: 'gercek' }); run(g, 1, () => pressHands(FLAT, FLAT)); s.log.length = 0; let n = 0;
@@ -439,23 +466,23 @@ test('saksafon: kaybolup kapalı parmakla dönen el nota çalmaz, açıp kapayı
 });
 test('saksafon: renkli tuşlarda yalnızca doğru tuş ilerletir, ezgi bitince sıradaki gelir', () => {
   for (const [id, notes] of SAX_LEARN) { const all = SONGS[id].notes.filter(n => n.m != null); assert.ok(all.every(n => notes.includes(n.m)), id); assert.deepEqual([...notes].sort((a, b) => b - a), notes); assert.equal(notes.length, 6); }
-  const s = saxo('ogren'); let want = s.g.saxWant(); s.press((want + 1) % 6); assert.equal(s.Q().i, 0); for (let n = 0; n < 5; n++) s.press((want + 1) % 6); assert.equal(s.Q().i, 0);
-  const all = SONGS[SAX_LEARN[0][0]].notes.filter(n => n.m != null); for (const n of all) { s.heard.length = 0; s.press(s.g.saxWant()); assert.ok(s.notes().includes(n.m)); } assert.equal(s.Q().song, 1); assert.equal(s.Q().i, 0); assert.equal(s.g.over, false);
-  const g = new Game('sax', 1280, 720, sound(), { mode: 'ogren' }); run(g, 1, () => pressHands(FLAT, FLAT)); assert.equal(g.saxWant(), 5); for (let i = 0; i <= SAX_HELP; i++) { run(g, .4, () => pressHands([.8, 0, 0, 0], FLAT)); if (i === SAX_HELP) assert.equal(g.playing, 60); run(g, .4, () => pressHands(FLAT, FLAT)); } assert.equal(g.saxo_.i, 1);
+  const s = saxo('ogren'); let want = s.g.windWant(); s.press((want + 1) % 6); assert.equal(s.Q().i, 0); for (let n = 0; n < 5; n++) s.press((want + 1) % 6); assert.equal(s.Q().i, 0);
+  const all = SONGS[SAX_LEARN[0][0]].notes.filter(n => n.m != null); for (const n of all) { s.heard.length = 0; s.press(s.g.windWant()); assert.ok(s.notes().includes(n.m)); } assert.equal(s.Q().song, 1); assert.equal(s.Q().i, 0); assert.equal(s.g.over, false);
+  const g = new Game('sax', 1280, 720, sound(), { mode: 'ogren' }); run(g, 1, () => pressHands(FLAT, FLAT)); assert.equal(g.windWant(), 5); for (let i = 0; i <= SAX_HELP; i++) { run(g, .4, () => pressHands([.8, 0, 0, 0], FLAT)); if (i === SAX_HELP) assert.equal(g.playing, 60); run(g, .4, () => pressHands(FLAT, FLAT)); } assert.equal(g.wind_.i, 1);
 });
 test('saksafon: yankıda robot çalar, doğru tekrar ezgiyi uzatır, yanlış tekrar baştan dinletir', () => {
   for (let round = 0; round < 5; round++) {
-    const s = saxo('yanki'), Q = s.Q, turn = () => { for (let n = 0; n < 900 && Q().phase !== 'play'; n++) s.step(1); assert.equal(Q().phase, 'play'); }; s.step(1); turn(); assert.equal(Q().line.length, 2); const told = s.notes(); assert.deepEqual(told, Q().line.map(k => s.g.saxNotes()[k]));
+    const s = saxo('yanki'), Q = s.Q, turn = () => { for (let n = 0; n < 900 && Q().phase !== 'play'; n++) s.step(1); assert.equal(Q().phase, 'play'); }; s.step(1); turn(); assert.equal(Q().line.length, 2); const told = s.notes(); assert.deepEqual(told, Q().line.map(k => s.g.windNotes()[k]));
     for (let n = 3; n <= SAX_LONGEST; n++) { for (const k of [...Q().line]) s.press(k); assert.equal(Q().line.length, n); assert.equal(Q().best, n - 1); turn(); } assert.ok(Q().line.every((k, i, l) => k !== l[i - 1] && k >= 0 && k < 6)); for (const k of [...Q().line]) s.press(k); assert.equal(Q().line.length, 2); assert.equal(Q().best, SAX_LONGEST); turn();
-    const line = [...Q().line]; s.press((line[0] + 1) % 6); assert.deepEqual(Q().line, line); assert.notEqual(Q().phase, 'play'); turn(); assert.equal(s.g.saxWant(), line[0]); s.step(60 * 12); assert.deepEqual(Q().line, line);
+    const line = [...Q().line]; s.press((line[0] + 1) % 6); assert.deepEqual(Q().line, line); assert.notEqual(Q().phase, 'play'); turn(); assert.equal(s.g.windWant(), line[0]); s.step(60 * 12); assert.deepEqual(Q().line, line);
   }
-  const g = new Game('sax', 1280, 720, sound(), { mode: 'yanki' }); run(g, 5, []); assert.equal(g.saxo_.phase, 'rest', 'eller yokken robot çalmaz');
+  const g = new Game('sax', 1280, 720, sound(), { mode: 'yanki' }); run(g, 5, []); assert.equal(g.wind_.phase, 'rest', 'eller yokken robot çalmaz');
 });
 test('saksafon: grupla çalarken eşlik sürer, kare hızı düşünce de vuruş kaçmaz', () => {
   for (const fps of [60, 12]) { const kit = [], s = { ...sound(), drum: (n, v, k, w) => kit.push(n) }, g = new Game('sax', 1280, 720, s, { touch: true, mode: 'grup' }); for (let n = 0; n < fps * 8; n++) g.update(1 / fps, []); assert.ok(kit.length > 24 && kit.length < 32, `${fps}: ${kit.length}`); assert.equal(kit[0], 'kick'); assert.equal(kit[2], 'snare'); }
 });
 test('saksafon: ekran dönünce öğrenilen yer kalır, yazılar on dilde var', async () => {
-  const s = saxo('ogren'); for (let n = 0; n < 4; n++) s.press(s.g.saxWant()); assert.equal(s.g.turned(390, 844).saxo_.i, 4);
+  const s = saxo('ogren'); for (let n = 0; n < 4; n++) s.press(s.g.windWant()); assert.equal(s.g.turned(390, 844).wind_.i, 4);
   for (const l of ['tr', 'de', 'en', 'fr', 'es', 'it', 'nl', 'pt', 'vi', 'ja']) { const t = (await import(`../src/i18n/diller/${l}.js`)).default; for (const k of ['saxLearn', 'saxEcho', 'saxBand']) assert.ok(t.play[k], l + k); for (const { id, song } of GAMES.find(g => g.id === 'sax').modes) if (!song) assert.ok(t.play.versions.sax[id], l + id); assert.equal(t.games.sax.tips.length, 6); }
 });
 
