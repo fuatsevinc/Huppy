@@ -3103,3 +3103,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - GitHub testi ve deneme yayını birleştirmeden önce yeşildi. Değişiklik yalnızca bu oyunda. Gerçek telefonda denenmedi.
 - **Rapor:** Bateri yenilendi: adım adım ritim öğrenme ve müzik eşliğinde çalma geldi.
+
+### 2026-12-26 | Claude (site) | HUP-237 | Canlı dala alındı (e45c12e) | Mikrop avı düzeltmesi | PR 166
+
+- GitHub testi ve deneme yayını birleştirmeden önce yeşildi. Yalnızca germs.js içinde tek satır ve testi değişti. Gerçek telefonda denenmedi.
+- **Rapor:** Mikrop avı'nda bilekte saklanan mikroplara mercek artık yetişiyor.
