@@ -3487,3 +3487,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - **Kapsam:** Sponsor sayfasının altında iletişim bilgileri ve form. Başvurular istatistik parolasıyla açılan `/istatistik/sponsorlar` sayfasında okunur.
 - **Dosyalar:** `functions/api/sponsor.js`, `functions/istatistik/sponsorlar.js`, `src/server/sponsor.js`, `src/data/sponsor.js`, `src/scripts/sponsor.js` (yeni); `sponsorlar.astro`, `src/i18n/sponsorlar.js`, `Info.astro`, `src/server/sayac.js`, `src/server/istatistik.js`, `functions/istatistik/index.js`.
+
+### 2026-12-26 | Claude (site) | HUP-250 | Canlı dala alındı (b93016f) | Sponsorlarımız sayfası | PR 197
+
+- Fuat karar kartında "Logo gelince yayınla" dedi, logoyu kendisi gönderdi ve markanın kabul ettiğini yazdı.
+- Site testi ve Cloudflare yeşil. `android` ve `ios` denemeleri kırmızı: deneme dosyaları eski yazı ve ekranları bekliyor, sitedeki sayfayla ilgisi yok. Düzeltmesi sponsor formunun PR'ında gelecek.
+- **Rapor:** Üst menüde Sponsorlar sayfası açıldı, ilk sponsorun logosu yerinde.
