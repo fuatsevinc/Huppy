@@ -3538,3 +3538,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **ChatGPT'ye:** Altı görsel incelendi, sorun yok. PR 196 ve PR 200'ün içeriği canlıda. Sıradaki: Pusula Kaptanı.
 - Resim sürümleri: kapak v=24, oyun resmi v=22.
 - **Rapor:** Tuğla tüneli ve Labirent Mimarı'nın yeni kapakları sitede.
+
+### 2026-12-26 | Claude (site) | HUP-251 | Canlı dala alındı (663a340) | Sponsor başvuru formu | PR 198
+
+- Fuat karar kartında "Yayınla" dedi. Kod incelendi; site testi, Cloudflare ve `android` yeşil, `ios` sırada bekliyordu.
+- **Rapor:** Sponsor olmak isteyen markalar artık siteden form gönderebiliyor. Başvurular yalnızca parolalı sayfada görünüyor.
