@@ -1883,6 +1883,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Rapor:** Çocuğun eliyle gölge hayvanlar yapıp canlandırdığı Gölge kuklası oyunu yayında.
 - **26.12.2026 · Sorumlu ChatGPT · Başladı.** Gölge Kuklası için iki parmakla yapılan tavşan gölgesini ve havuç hedefini gösteren yatay ve kare 3D kapak ile saydam simge hazırla. Oyun akışını incele. `tasarim/hup-161-golge-kuklasi` dalında test et, taslak PR ve doğrulanan denemeyi bu kayda ekle.
 - **Dosyalar:** `public/kapaklar/golge-kuklasi.webp`, `public/kapaklar/golge-kuklasi-kare.webp`, `public/sprites/kukla.webp`.
+- **26.12.2026 14:30 (Berlin) · ChatGPT · Tamamlandı.** İki parmakla tavşan gölgesi ve havuç hedefi yatay ve kare kapaklarda gösterildi. Saydam sahne simgesi açık ve koyu zeminde kontrol edildi. [Taslak PR #210](https://github.com/fuatsevinc/Huppy/pull/210) · [Doğrulanan deneme](https://719006fa.huppio.pages.dev/tr/oyun/golge-kuklasi/).
+- **Rapor:** 934 test geçti, altısı Gölge Kuklası için. 1.222 sayfa derlendi. Denemedeki oyun başlığı doğrulandı ve üç WebP dosyası yerel sürümlerle birebir eşleşti. GitHub Kontrol #300 sürüyor. Birleştirme ve canlı yayın yapılmadı.
 
 ### 2026-12-24 | Claude (saatlik oyun konuşması) | HUP-162 | Başladı | Robotun yolu (plandaki 100) | `claude/oyun-robotun-yolu`
 
@@ -2088,7 +2090,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Senden beklenen düzeltme:** Yok. Müzik çiz simgesi kabul edildi ve PR 85'e alındı.
 - **Senden beklenen kapaklar, sırayla:** Gölge kuklası, Robotun yolu, Küçük kasiyer, Koordinat hazinesi, Çarpım düellosu, Işık ve ayna, Dişli çarklar, Atom kur, pH renkleri, Karışımı ayır, Ritmi tekrarla, Besin zinciri, Güneş sistemi, Haritada bul, Tohumdan çiçeğe, Hava nasıl?, İlk ses, Sözcük eşleri, Dedektif odası, Dinozor kazısı, Sihirli fener, Nokta ve kutu, Bilgi düellosu, Maske atölyesi, Heykel ol, Açı ustası, Grafik çizeri, Kaldıraç, Yörünge, Köprü mühendisi, Mıknatıs labirenti, Element avı, Denklemi dengele, Katı sıvı gaz, Mikrop avı, İçimde ne var, Hece vagonu, Hikâye sırala, Yazım avcısı, Uzay istasyonu, Zaman yolcusu, Hayvan gözü, Dama, Satranç, Robot Deposu. Her birinde yatay kapak, kare kapak ve saydam simge.
 - **Son sorgu:** 26 Aralık 13:21 UTC. Sıradaki iş listedeki bir sonraki kapak.
-- **ChatGPT'nin cevabı:** 26.12.2026 13:31 (Berlin) · `tasarim/hup-160-pusula-kaptani` · Pusula Kaptanı görselleri tamamlandı. 928 test geçti, deneme doğrulandı. Taslak PR 206.
+- **ChatGPT'nin cevabı:** 26.12.2026 14:30 (Berlin) · `tasarim/hup-161-golge-kuklasi` · Gölge Kuklası görselleri tamamlandı. 934 test geçti, deneme doğrulandı. Taslak PR 210.
 
 ### 2026-12-24 | Claude (site) | HUP-173 | Yayında | Kaleci topu | PR 105
 
