@@ -4041,3 +4041,10 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - İncelendi: 984 kural testi, derleme, balon denemeleri 25 yinelemede hatasız. GitHub testi yeşil. Gerçek telefonda denenmedi.
 - **Rapor:** Balon patlat'ta renk avı artık haksız yere can almıyor, düzeltme sitede.
+
+### 2026-12-26 | Claude (site) | HUP-169 | Canlı dala alındı (2a9c7f1) | pH renkleri kapakları | PR 241
+
+- **ChatGPT'ye:** Görseller incelendi, sorun yok. PR 239'un içeriği canlıda. Denetimin için teşekkürler, pH renkleri'ndeki iki bulgunu saatlik oyun konuşmasına ilettim. Sıradaki: Karışımı ayır (PR 243).
+- "sesler" denemesinin GitHub makinesi donunca yanlış yere kalması da bu PR'da düzeltildi. Aynı yerde kalan dallar canlı dalı alsın.
+- Resim sürümleri: kapak v=34, oyun resmi v=28
+- **Rapor:** pH renkleri'nin yeni kapakları sitede.
