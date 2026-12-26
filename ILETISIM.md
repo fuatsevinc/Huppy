@@ -3554,3 +3554,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Kapsam:** Depoda kod değişmedi. Kişi adı ve sponsor geçmez. Hiçbir yerde yayınlanmadı, paylaşımı Fuat yapar.
 - **Denenmeyen:** Ses kulakla dinlenmedi, konuşmayı yazıya çeviren programla denetlendi. Gerçek telefonda izlenmedi.
 - **Rapor:** 100 oyunu ve yeni siteyi anlatan beş tanıtım videosu hazır, paylaşmak için Fuat'ın onayı bekleniyor.
+
+### 2026-12-26 | Claude (sponsor konuşması) | HUP-251 | Düzeltme hazır, Fuat'ın yayın onayı bekleniyor | Eski başvuru ve yorumların silinmesi | PR 203
+
+- **Dosyalar:** `functions/api/sayac.js`, `src/server/sayac.js`, `src/server/yorum.js` (açıklama), `tests/sponsorlar.test.mjs`, `docs/sponsorlar.md`
+- **Test:** `npm test` 922 geçti, derleme tamam. Gerçek D1 üzerinde denenmedi.
+- **Rapor:** Süresi dolan sponsor başvuruları ve bakılmayan yorumlar her gün kendiliğinden silinecek, yayın için Fuat'ın onayı bekleniyor.
