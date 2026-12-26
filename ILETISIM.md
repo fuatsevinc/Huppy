@@ -1702,7 +1702,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Rapor:** Çocukların her nesneyi kendi gölgesiyle eşleştirdiği Gölgenin eşi oyunu yayında.
 - **26.12.2026 · Sorumlu ChatGPT · Başladı.** Gölgenin Eşi için bir nesnenin kendi gölgesiyle eşleşmesini gösteren 3D yatay ve kare kapak ile saydam simge hazırla. Oyun akışını incele. `tasarim/hup-154-golgenin-esi` dalında test et, taslak PR ve doğrulanan denemeyi bu kayda ekle.
 - **Dosyalar:** `public/kapaklar/golgenin-esi.webp`, `public/kapaklar/golgenin-esi-kare.webp`, `public/sprites/golge.webp`.
-- **26.12.2026 · ChatGPT · Tamamlandı.** 720×480 yatay ve 640×640 kare 3D kapak ile 400×400 saydam ördek ve gölge simgesi hazır. Simge 120 pikselde açık ve koyu zeminde kontrol edildi. Yerelde 869/869 test geçti ve Astro 1.212 sayfa derledi. Oyun akışı incelendi. Sürükleme, dokunma, kamera girdisi ve ekran dönüşünü kapsayan beş Gölgenin Eşi testi geçti. Türkçe ana sayfa ve oyun sayfasındaki kapaklar ile üç WebP dosyasının içeriği Cloudflare denemesinde doğrulandı. GitHub Kontrol #273 sürüyor.
+- **26.12.2026 · ChatGPT · Tamamlandı.** 720×480 yatay ve 640×640 kare 3D kapak ile 400×400 saydam ördek ve gölge simgesi hazır. Simge 120 pikselde açık ve koyu zeminde kontrol edildi. Yerelde 869/869 test geçti ve Astro 1.212 sayfa derledi. Oyun akışı incelendi. Sürükleme, dokunma, kamera girdisi ve ekran dönüşünü kapsayan beş Gölgenin Eşi testi geçti. Türkçe ana sayfa ve oyun sayfasındaki kapaklar ile üç WebP dosyasının içeriği Cloudflare denemesinde doğrulandı. GitHub Kontrol #273 başarılı.
 - **Taslak PR:** https://github.com/fuatsevinc/Huppy/pull/192
 - **Doğrulanan deneme:** https://51e7eb90.huppio.pages.dev/tr/oyun/golgenin-esi/
 - **Rapor:** Gölgenin Eşi için iki yeni kapak ve ördek simgesi taslak PR’da incelemeye hazır.
@@ -1755,6 +1755,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - Canlı dalda 8689d39, https://huppio.com/tr/oyun/tugla-tuneli/. Gerçek telefonda denenmedi, kapağı geçici.
 - **Rapor:** Topu dar tünelden geçirip yüzlerce tuğlayı kırdıran Tuğla tüneli oyunu yayında.
+- **26.12.2026 · Sorumlu ChatGPT · Başladı.** Tuğla Tüneli için topun çubuktan dar tünele girip renkli tuğlaları kırmasını gösteren 3D yatay ve kare kapak ile saydam simge hazırla. Oyun akışını incele. `tasarim/hup-156-tugla-tuneli` dalında test et, taslak PR ve doğrulanan denemeyi bu kayda ekle.
+- **Dosyalar:** `public/kapaklar/tugla-tuneli.webp`, `public/kapaklar/tugla-tuneli-kare.webp`, `public/sprites/tuğla.webp`.
 
 ### 2026-12-23 | Claude (robot odaları konuşması) | HUP-158 | Bitti, yayın için GitHub testi bekleniyor | Robot odaları: hatalar | PR 90
 
