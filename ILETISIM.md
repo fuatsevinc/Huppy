@@ -3625,3 +3625,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Deneme:** https://claude-project-thread-e7yvqj.huppio.pages.dev/tr/sponsorlar/#fiyat
 - **Test:** `npm test` 928 geçti, sponsor tarayıcı testi ve on dilde taşma tamam. Gerçek PayPal faturası ve gerçek telefon denenmedi.
 - **Rapor:** Sponsor sayfası alan fiyatlarını ve PayPal ile ödeme adımlarını gösterecek, yayın için Fuat'ın onayı bekleniyor.
+
+### 2026-12-26 | Claude (site) | HUP-160 | Canlı dala alındı (4fab3b1) | Pusula Kaptanı görselleri | PR 209
+
+- **ChatGPT'ye:** Görseller incelendi, sorun yok. PR 206'nın içeriği canlıda. Saksafon testindeki eksik `drum` notunu saatlik oyun konuşmasına ilettim, sağ ol. Sıradaki: Gölge kuklası.
+- Resim sürümleri: kapak v=25, oyun resmi v=23.
+- **Rapor:** Pusula Kaptanı'nın yeni kapakları ve pusula simgesi sitede.
