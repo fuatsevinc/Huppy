@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { CATALOG, CATEGORIES } from '../src/data/catalog.js';
-import { Game, GAMES, SPRITES, ROLLS, spriteFile } from '../src/engine/games.js';
+import { artOf, Game, GAMES, SPRITES, ROLLS, spriteFile } from '../src/engine/games.js';
 import { handAt, handUp, raised } from '../src/engine/hand.js';
 import { bodyAt } from '../src/engine/body.js';
 import { Touch, TOUCH } from '../src/engine/touch.js';
@@ -85,7 +85,7 @@ import { CLASH, HOMES, newVillage, SIZE } from '../src/engine/homes.js';
 import { ATOMS, MOLECULES, newOrders } from '../src/engine/molecule.js';
 import { newPool, THINGS } from '../src/engine/float.js';
 import { newTrain, same, WAGONS } from '../src/engine/train.js';
-import { LEVELS, PULL, REST, advance, build, power, shoot as launch } from '../src/engine/sling.js';
+import { LEVELS, PULL, REST, SEEN, advance, build, power, shoot as launch } from '../src/engine/sling.js';
 import '../src/engine/balloons.js';
 import { newList as fruitList, RULES as CATCHING } from '../src/engine/catching.js';
 import { RULES as SLICING } from '../src/engine/slicing.js';
@@ -1008,24 +1008,39 @@ test('hava hokeyi: ekran dönünce maç sürer', () => { const { g, Q } = icer('
 // --- Boyama kitabı ---
 const painter = (mode, W = 1280, H = 720) => { const g = new Game('color', W, H, null, { touch: true, mode }), t = new Touch(), step = (n = 1) => { for (let i = 0; i < n; i++) g.update(1 / 60, t.hands(g, 1 / 60)); }; step(2); const place = i => { const l = labels(g.color_.id)[i], P = g.colorPlace(); return { x: P.x + l.x * P.S, y: P.y + l.y * P.S }; }; return { g, t, step, place }; };
 
-test('boyama: her alan görünür ve parmağa yeter, renkleri tanımlı, her türde dört resim var', () => {
-  const kinds = {}; for (const [id, p] of Object.entries(PICTURES)) { kinds[p.on] = (kinds[p.on] || 0) + 1; assert.ok(p.areas.length >= 8 && p.areas.length <= 14, id); labels(id).forEach((l, i) => { assert.ok(l.r > .04, `${id} ${i}: ${l.r.toFixed(3)}`); assert.equal(areaAt(id, l.x, l.y), i); assert.ok(p.areas[i][1] < 9, 'beyaz verilmez'); }); } assert.deepEqual(kinds, { hayvan: 4, tasit: 4, doga: 4 });
+test('boyama: her alan görünür ve parmağa yeter, renkleri tanımlı, her türde beş resim var', () => {
+  const kinds = {}; for (const [id, p] of Object.entries(PICTURES)) { kinds[p.on] = (kinds[p.on] || 0) + 1; assert.ok(p.areas.length >= 8 && p.areas.length <= 14, id); labels(id).forEach((l, i) => { assert.ok(l.r > .04, `${id} ${i}: ${l.r.toFixed(3)}`); assert.equal(areaAt(id, l.x, l.y), i); assert.ok(p.areas[i][1] < 9, 'beyaz verilmez'); }); } assert.deepEqual(kinds, { hayvan: 5, tasit: 5, doga: 5 });
 });
 
 test('boyama: kağıt, boyalar ve ok her ekrana sığar, üst üste binmez', () => {
-  for (const [W, H] of [[1280, 720], [844, 390], [640, 1280], [390, 844], [720, 1280], [640, 480]]) { const { g } = painter('doga', W, H), P = g.colorPlace(), all = [...P.paints.map(p => ({ ...p, r: P.r * 1.1 })), { ...P.next, r: P.nr }]; all.forEach((a, i) => { assert.ok(a.x - a.r > 0 && a.x + a.r < W && a.y - a.r > 0 && a.y + a.r < H, `${W}x${H} ${i}`); const dx = Math.max(P.x - a.x, 0, a.x - P.x - P.S), dy = Math.max(P.y - a.y, 0, a.y - P.y - P.S); assert.ok(Math.hypot(dx, dy) > a.r, `${W}x${H} ${i} kağıda biniyor`); all.slice(i + 1).forEach(b => assert.ok(Math.hypot(a.x - b.x, a.y - b.y) > (a.r + b.r) * .97, `${W}x${H} ${i}`)); }); }
+  for (const m of ['doga', 'ornek', 'sakin']) for (const [W, H] of [[1280, 720], [844, 390], [640, 1280], [390, 844], [720, 1280], [640, 480], [768, 1024], [640, 960], [820, 1180]]) { const { g } = painter(m, W, H), P = g.colorPlace(), o = P.model; assert.ok(P.S > Math.min(W, H) * .54, `${m} ${W}x${H} kağıt küçük`); assert.equal(!!P.undo, m === 'doga'); assert.equal(!!o, m === 'ornek'); if (o) assert.ok(o.S > Math.min(W, H) * .16 && o.x > 0 && o.x + o.S < W && (o.x + o.S < P.x || o.x > P.x + P.S || o.y + o.S < P.y) && Math.hypot(Math.max(o.x - P.next.x, 0, P.next.x - o.x - o.S), Math.max(o.y - P.next.y, 0, P.next.y - o.y - o.S)) > P.nr, `${W}x${H} örnek`); const all = [...P.paints.map(p => ({ ...p, r: P.r * 1.1 })), { ...P.next, r: P.nr }, ...(P.undo ? [{ ...P.undo, r: P.nr }] : [])]; all.forEach((a, i) => { assert.ok(a.x - a.r > 0 && a.x + a.r < W && a.y - a.r > 0 && a.y + a.r < H, `${W}x${H} ${i}`); const dx = Math.max(P.x - a.x, 0, a.x - P.x - P.S), dy = Math.max(P.y - a.y, 0, a.y - P.y - P.S); assert.ok(Math.hypot(dx, dy) > a.r, `${W}x${H} ${i} kağıda biniyor`); all.slice(i + 1).forEach(b => assert.ok(Math.hypot(a.x - b.x, a.y - b.y) > (a.r + b.r) * .97, `${W}x${H} ${i}`)); }); }
 });
 
 test('boyama: seçilen renk dokunulan alana dolar, değiştirilir, resim bitince kutlanır ve saklanır', () => {
   const s = painter('hayvan'), { g, step, place } = s, P = g.colorPlace(), id = g.color_.id, n = PICTURES[id].areas.length; tap(s, P.paints[6].x, P.paints[6].y); assert.equal(g.color_.pick, 6); let a = place(1); tap(s, a.x, a.y); assert.equal(g.color_.paint[1], 6); tap(s, P.paints[2].x, P.paints[2].y); tap(s, a.x, a.y); assert.equal(g.color_.paint[1], 2);
-  for (let i = 0; i < n; i++) { a = place(i); tap(s, a.x, a.y); } assert.equal(g.score, 1); step(300); assert.equal(g.color_.id, id, 'biten resim kendiliğinden gitmez'); tap(s, P.next.x, P.next.y); assert.notEqual(g.color_.id, id); assert.deepEqual(g.color_.paint, {}); for (let i = 0; i < 3; i++) tap(s, P.next.x, P.next.y); assert.equal(g.color_.id, id); assert.equal(Object.keys(g.color_.paint).length, n);
+  for (let i = 0; i < n; i++) { a = place(i); tap(s, a.x, a.y); } assert.equal(g.score, 1); step(300); assert.equal(g.color_.id, id, 'biten resim kendiliğinden gitmez'); tap(s, P.next.x, P.next.y); assert.notEqual(g.color_.id, id); assert.deepEqual(g.color_.paint, {}); for (let i = 0; i < 4; i++) tap(s, P.next.x, P.next.y); assert.equal(g.color_.id, id); assert.equal(Object.keys(g.color_.paint).length, n);
 });
 
 test('boyama: sayıyla boyamada yalnızca doğru renk tutar, biten resimden sonra yenisi gelir', () => {
-  const s = painter('sayi'), { g, step, place } = s, P = g.colorPlace(), seen = new Set(); for (let k = 0; k < 13; k++) { const id = g.color_.id, areas = PICTURES[id].areas; seen.add(id); assert.deepEqual(g.color_.paint, {}); const wrong = areas.findIndex(a => a[1] !== g.color_.pick), w = place(wrong); tap(s, w.x, w.y); assert.equal(g.color_.paint[wrong], undefined); areas.forEach((a, i) => { const c = P.paints[a[1]], p = place(i); tap(s, c.x, c.y); tap(s, p.x, p.y); assert.equal(g.color_.paint[i], a[1], `${id} ${i}`); }); step(220); } assert.equal(g.score, 13); assert.equal(seen.size, 12); assert.ok(!g.over);
+  const s = painter('sayi'), { g, step, place } = s, P = g.colorPlace(), seen = new Set(); for (let k = 0; k < 16; k++) { const id = g.color_.id, areas = PICTURES[id].areas; seen.add(id); assert.deepEqual(g.color_.paint, {}); const wrong = areas.findIndex(a => a[1] !== g.color_.pick), w = place(wrong); tap(s, w.x, w.y); assert.equal(g.color_.paint[wrong], undefined); areas.forEach((a, i) => { const c = P.paints[a[1]], p = place(i); tap(s, c.x, c.y); tap(s, p.x, p.y); assert.equal(g.color_.paint[i], a[1], `${id} ${i}`); }); step(270); } assert.equal(g.score, 16); assert.equal(seen.size, 15); assert.ok(!g.over);
 });
 
 test('boyama: basılı parmak boş alanları doldurur, dolu alanı bozmaz', () => { const { g, t, step, place } = painter('tasit'); let a = place(0); t.press(1, a.x, a.y); step(3); g.color_.pick = 3; a = place(7); t.move(1, a.x, a.y); step(20); assert.equal(g.color_.paint[7], 3); a = place(0); t.move(1, a.x, a.y); step(20); assert.equal(g.color_.paint[0], 0); });
+
+test('boyama: geri al son boyayı siler, aynı resim iki kez puan vermez', () => {
+  const s = painter('hayvan'), { g, place } = s, P = g.colorPlace(), n = PICTURES[g.color_.id].areas.length, at = i => { const a = place(i); tap(s, a.x, a.y); }, undo = () => tap(s, P.undo.x, P.undo.y); at(1); tap(s, P.paints[4].x, P.paints[4].y); at(1); undo(); assert.equal(g.color_.paint[1], 0); undo(); assert.equal(g.color_.paint[1], undefined); undo();
+  for (let i = 0; i < n; i++) at(i); assert.equal(g.score, 1); undo(); assert.equal(g.color_.full, false); at(n - 1); assert.equal(g.color_.full, true); assert.equal(g.score, 1);
+});
+
+test('boyama: örneğe bakarken örnekteki renk tutar, Sakin sürümde renk kendiliğinden gelir', () => {
+  let s = painter('ornek'), { g, place, step } = s; const P = g.colorPlace(), areas = PICTURES[g.color_.id].areas, w = place(0); g.color_.pick = 9; tap(s, w.x, w.y); assert.equal(g.color_.paint[0], undefined); areas.forEach((a, i) => { const c = P.paints[a[1]], p = place(i); tap(s, c.x, c.y); tap(s, p.x, p.y); assert.equal(g.color_.paint[i], a[1]); }); assert.equal(g.score, 1);
+  s = painter('sakin'); ({ g, place, step } = s); const id = g.color_.id; PICTURES[id].areas.forEach((a, i) => { const p = place(i); tap(s, p.x, p.y); assert.equal(g.color_.paint[i], a[1]); }); assert.equal(g.score, 1); step(270); assert.notEqual(g.color_.id, id); assert.equal(ORGAN_T.paintNames.length, 10); assert.ok(g.pops.filter(o => o.paint).length <= 1, 'renk adları üst üste binmez');
+});
+
+test('boyama: kamerada boşta duran el, kaybolan el ve titreyen parmak boyamayı bozmaz', () => {
+  const g = new Game('color', 1280, 720, null, { mode: 'hayvan' }), hand = p => ({ hs: 90, l: Array.from({ length: 21 }, () => ({ ...p })) }), idle = hand({ x: 640, y: 712 }), run = (h, n) => { for (let i = 0; i < n; i++) g.update(1 / 60, h); }; run([idle], 2); const P = g.colorPlace(), l = labels(g.color_.id)[1], h = hand({ x: P.x + l.x * P.S, y: P.y + l.y * P.S });
+  run([idle, h], 40); assert.equal(g.color_.paint[1], 0, 'öbür el gösterir'); run([idle], 20); const b = hand(P.paints[5]); b.lost = true; run([b], 60); assert.equal(g.color_.pick, 0, 'kaybolan el seçmez'); b.lost = false; const o = hand({ x: P.paints[5].x + P.r * 1.4, y: P.paints[5].y }); for (let i = 0; i < 6; i++) { run([b], 9); run([o], 3); } assert.equal(g.color_.pick, 5, 'titreme beklemeyi sıfırlamaz');
+});
 
 test('boyama: kamerada parmak durunca boyar, geçerken boyamaz; ekran dönünce resim kalır', () => {
   const g = new Game('color', 1280, 720, null, { mode: 'doga' }), h = { hs: 90, l: Array.from({ length: 21 }, () => ({ x: 20, y: 700 })) }, run = n => { for (let i = 0; i < n; i++) g.update(1 / 60, [h]); }; run(2); const P = g.colorPlace(); for (let i = 0; i < 60; i++) { h.l[8] = { x: P.x + P.S * i / 60, y: P.y + P.S * .5 }; run(1); } assert.deepEqual(g.color_.paint, {}); h.l[8] = { ...P.paints[5] }; run(45); assert.equal(g.color_.pick, 5); const l = labels(g.color_.id)[0]; h.l[8] = { x: P.x + l.x * P.S, y: P.y + l.y * P.S }; run(45); assert.equal(g.color_.paint[0], 5);
@@ -1078,6 +1093,7 @@ test('robot odaları: kamerada kısa duruş, hızlı geçiş, kaybolan el ve iki
   const bad = Q.grid.map((_, i) => i).find(i => !Q.sol.includes(i) && g.roomsOpen(i)); Q.rule = 0; h.l[8] = at(bad); run(70); assert.equal(Q.lives, 2); assert.ok(Q.rule > 0, 'yanlıştan sonra kural görünür');
 });
 
+test('oyun yalnızca kendi resimlerini bekler', () => { let most = 0; for (const { id } of GAMES) { const list = artOf(id); most = Math.max(most, list.length); assert.ok(list.includes(GAMES.find(g => g.id === id).icon)); for (const n of list) assert.ok(existsSync(new URL('../public/' + spriteFile(n), import.meta.url)), `${id}: ${n}`); } assert.ok(most < SPRITES.length / 2, String(most)); });
 test('oyunların kendi resimleri var', () => { for (const g of GAMES) for (const n of g.art || []) assert.ok(existsSync(new URL('../public/' + spriteFile(n), import.meta.url)), n); });
 
 test('eli öne alan oyunda el, tahtanın üstüne kameradan kesilip konur; ekran dışı el sorun çıkarmaz', () => {
@@ -1469,6 +1485,16 @@ test('robot sapanı: sürükleyip bırakınca robot uçar, yıldız uyanır, son
 
 test('robot sapanı: sonuna kadar çekilen robotun arkasında ele yer kalır, kuleler ekrandan taşmaz', () => {
   for (const [W, H] of [[390, 664], [390, 844], [844, 390], [768, 1024], [1280, 720]]) { const V = slingGame('kolay', W, H).g.slingView(), min = Math.min(W, H); assert.ok(V.px({ x: REST.x - PULL, y: REST.y }).x > min * .17, `${W}x${H}`); assert.ok(V.px({ x: 12.4, y: 0 }).x <= W, `${W}x${H}`); }
+});
+
+test('robot sapanı: ekranın dışına yuvarlanan yıldız bölümü kilitlemez', () => {
+  for (const [W, H] of [[390, 664], [844, 390], [768, 1024], [1280, 720]]) { const V = slingGame('kolay', W, H).g.slingView(); assert.ok(V.px({ x: SEEN - .36, y: 0 }).x < W, `${W}x${H}`); }
+  const w = build(0), b = w.bodies.find(b => b.type === 'yıldız'); b.x = SEEN + .1; assert.equal(advance(w, 1 / 120).woke.length, 1);
+});
+
+test('robot sapanı: robot sapana gelirken basılı duran parmak onu tutar, ileri çekene hareket yeniden gösterilir', () => {
+  const s = slingGame(), { g, t, step } = s, V = g.slingView(), a = V.px(REST); fling(s, { x: -.55, y: .02 }); t.press(1, a.x, a.y); for (let i = 0; i < 400 && g.sling_.phase !== 'nişan'; i++) step(); step(3); assert.ok(g.sling_.grip); t.release(1); step(3); assert.equal(g.sling_.phase, 'nişan');
+  fling(s, { x: 1.4, y: .3 }); assert.ok(g.sling_.idle > 9); step(5); assert.equal(g.sling_.phase, 'nişan');
 });
 
 test('robot sapanı: az ya da ileri çekince robot harcanmaz', () => {
@@ -3594,6 +3620,14 @@ test('balon patlat: balonlar ekranın yanından taşmaz; eski rekor klasik sür�
   const old = globalThis.localStorage; Object.defineProperty(globalThis, 'localStorage', { value: { getItem: k => k === 'rekor-pop' ? '41' : null, setItem() {} }, configurable: true, writable: true });
   try { const g = popGame('klasik', 1280, 720, false); g.met = true; g.update(.016, [finger(1, 1)]); assert.equal(g.best, 41); const c = popGame('sakin', 1280, 720, false); c.met = true; c.update(.016, [finger(1, 1)]); assert.equal(c.best, 0); } finally { Object.defineProperty(globalThis, 'localStorage', { value: old, configurable: true, writable: true }); }
   const d = new Game('pop', 600, 400, null); d.demo = true; d.wait = 0; for (let i = 0; i < 3000; i++) { d.left = 99; d.t = 20; d.update(.016, []); assert.ok(d.items.every(b => b.type === '' || b.type === 'altın')); }
+});
+test('balon patlat: renk avında üst üste duran balonlarda dokunuş istenen renge sayılır, tabelanın arkası can götürmez', () => {
+  for (const wrongFirst of [true, false]) { const g = popGame('renk'); g.update(.016, []); const Q = g.pop_; Q.safe = 0; const put = c => airball(g, { c }), bad = (Q.want + 1) % 5; let a, b; if (wrongFirst) { b = put(bad); a = put(Q.want); } else { a = put(Q.want); b = put(bad); }
+    g.update(.016, [finger(a.x, a.y)]); assert.ok(a.dead); assert.ok(!b.dead); assert.equal(g.lives, 3); assert.equal(g.score, 1); }
+  for (const [W, H] of [[390, 844], [1280, 720]]) { const g = popGame('renk', W, H); g.update(.016, []); const Q = g.pop_, S = g.popSign(); Q.safe = 0; airball(g, { c: (Q.want + 1) % 5, x: S.X, y: S.Y }); g.update(.016, [finger(S.X, S.Y)]); assert.equal(g.lives, 3); }
+});
+test('balon patlat: sakin sürümde balonları çabuk bitiren çocuk uzun süre boş ekrana bakmaz', () => {
+  const g = popGame('sakin'); g.update(.016, []); for (let i = 0; i < 60; i++) g.update(.016, []); assert.ok(g.items.length >= 3);
 });
 
 // ---- Ayakla top sektir

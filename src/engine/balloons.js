@@ -49,6 +49,10 @@ Object.assign(Game.prototype, {
     if (R.palm) return this.touches(h, { ...c, r: i.r * .9 });
     return (R.need ? [8] : TIPS).some(k => segD(c, h.p[k], h.l[k]) < i.r * .85);
   },
+  // İstenen rengi gösteren tabela: çizim de dokunma da bu yeri kullanır.
+  popSign() { const { U, W, H } = this, tall = H > W; return { X: tall ? W / 2 : Math.min(W / 2, W - U * .98), Y: tall ? H * .2 + U * .165 : U * .115, w: U * .3, h: U * .2 }; },
+  // Tabelanın arkasındaki balon görünmez, ona dokunmak yanlış sayılmaz.
+  popHidden(i) { const s = this.popSign(), c = middle(i); return Math.abs(c.x - s.X) < s.w / 2 + i.r * .6 && Math.abs(c.y - s.Y) < s.h / 2 + i.r * .6; },
   popBurst(i, streak = true) {
     const Q = this.pop_, { U } = this, c = middle(i); i.dead = true;
     this.gain(i.gold || i.type === 'dev' ? 5 : 1, i.x, i.y); this.popped(c.x, c.y, i.col, i.r); if (streak) this.streak(i.x, i.y); this.say('pop', i.gold ? 1.5 : 1.15 - i.r / U * 2);
@@ -62,21 +66,25 @@ Object.assign(Game.prototype, {
   pop(dt, hands) {
     const { U, W, H } = this, R = this.popRules(), Q = this.pop_ ||= this.popStart(), hard = 1 + this.t / R.hard; this.stars = this.mode?.stars; Q.safe -= dt; this.next -= dt;
     if (R.need && this.t - Q.at > R.limit) this.popNext();
+    // Sakin sürümde çabuk patlatan çocuk boş ekrana bakmasın.
+    if (R.gifts && this.items.filter(i => !i.dead).length < 3) this.next = Math.min(this.next, .2);
     if (this.next <= 0) { this.next = rnd(...R.wait) / hard * Math.min(1, 1.2 * U / W + .3); this.popSpawn(R, hard); }
     for (const g of Q.gifts) { g.vy += U * 1.3 * dt; g.x += g.vx * dt; g.y += g.vy * dt; g.a += g.spin * dt; } Q.gifts = Q.gifts.filter(g => g.y < H + g.r * 2);
+    // Üst üste duran iki balondan biri istenen renkse dokunuş ona sayılır.
+    const right = new Set(R.need ? hands.filter(h => this.items.some(i => i.c === Q.want && this.popFade(i) >= .4 && this.popTouched(h, i, R))) : []);
     for (const i of this.items) {
       if (i.dead) continue; i.w += dt * 2; i.y -= i.vy * dt; i.x = clamp(i.x + Math.sin(i.w) * U * .06 * dt, i.r, W - i.r); i.a = Math.sin(i.w) * .12; if (i.y < -i.r * 1.4 || this.popFade(i) <= 0) { i.dead = true; continue; }
       if (i.boom) { if (this.clock >= i.boom) this.popBurst(i, false); continue; }
       if (this.popFade(i) < .4) continue; const h = hands.find(h => !h.lost && this.popTouched(h, i, R)); if (!h) continue;
       if (R.need && i.c !== Q.want) {
         // Duran parmağa kendiliğinden değen balon yanlış sayılmaz.
-        if (Q.safe > 0 || !h.tap && Math.hypot(h.l[8].x - h.p[8].x, h.l[8].y - h.p[8].y) < U * .35 * dt) continue;
+        if (Q.safe > 0 || right.has(h) || this.popHidden(i) || !h.tap && Math.hypot(h.l[8].x - h.p[8].x, h.l[8].y - h.p[8].y) < U * .35 * dt) continue;
         i.dead = true; this.popped(i.x, middle(i).y, '#9a97a8', i.r); Q.safe = 1; this.lose(); if (this.over) return; continue;
       }
       // Dev balon üç dokunuşta patlar, her dokunuşta söner.
       if (i.left > 1) { if (this.clock - i.hitAt < .28) continue; i.left--; i.hitAt = this.clock; i.r *= .87; i.y -= U * .02; this.gain(1, i.x, i.y - i.r); this.burst(i.x, i.y, i.col, 12); this.say('bounce'); continue; }
       if (i.type === 'dev' && this.clock - i.hitAt < .28) continue;
-      this.popBurst(i); if (R.need && --Q.left <= 0) this.popNext();
+      this.popBurst(i); if (R.need) { Q.safe = Math.max(Q.safe, .3); if (--Q.left <= 0) this.popNext(); }
     }
   },
   popDraw(x) {
@@ -94,7 +102,7 @@ Object.assign(Game.prototype, {
   },
   // İstenen balon: üstte, altında kalan sayı kadar nokta.
   popWanted(x, Q, put) {
-    const { U, W, H, clock } = this, tall = H > W, X = tall ? W / 2 : Math.min(W / 2, W - U * .98), Y = tall ? H * .2 + U * .165 : U * .115, r = U * .062 * (1 + Math.max(0, Q.safe) * .28 + .03 * Math.sin(clock * 6)), w = U * .3, h = U * .2;
+    const { U, clock } = this, { X, Y, w, h } = this.popSign(), r = U * .062 * (1 + Math.max(0, Q.safe) * .28 + .03 * Math.sin(clock * 6));
     x.fillStyle = '#0d0a16b0'; x.strokeStyle = '#fff'; x.lineWidth = U * .006; x.beginPath(); x.roundRect(X - w / 2, Y - h / 2, w, h, U * .05); x.fill(); x.stroke();
     put('balon' + Q.want, X - U * .06, Y + U * .005, r, 0); x.save(); x.translate(X - U * .06, Y - r * .1); mark(x, MARKS[Q.want], r * .38); x.fillStyle = '#fff'; x.fill(); x.restore();
     for (let i = 0; i < RULES.renk.need; i++) { x.beginPath(); x.arc(X + U * (.04 + i % 2 * .042), Y + U * (-.045 + (i / 2 | 0) * .042), U * .014, 0, TAU); x.fillStyle = i < RULES.renk.need - Q.left ? '#3ed35c' : '#ffffff50'; x.fill(); }
