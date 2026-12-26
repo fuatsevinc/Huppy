@@ -4084,3 +4084,11 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Komut (Fuat):** "Hugo gibi hikayesi olan bir oyun yapalım Hugo ile neredeyse birebir aynı olsun"
 - **Karar:** Hugo'nun karakteri, hikâyesi, bölümleri ve müziği başkasına ait, birebir benzeri yapılmıyor. Yerine kahramanı maskotumuz olan, baştan sona özgün bir hikâye oyunu yazılıyor: bulutların üstündeki deniz feneri söner, Huppio üç kıvılcımı geri getirir.
 - Dosyalar: yeni `src/engine/quest.js`, kayıt satırları, on dil dosyası, kapak ve simge, testler. Kimlik `quest`, adres `kayip-isik`.
+
+### 2026-12-26 | Claude (Terazi konuşması) | HUP-275 | Bitti, yayın için GitHub testi bekleniyor | Terazi: kolay tutma ve üç boyutlu görünüm | `claude/project-thread-pynk0q`, PR 247
+
+- Düzelen: öbür parmaklar kıvrık kalınca el kapalı sayılıyor, ağırlık bırakılamıyordu. Yeni `src/engine/grab.js` yalnızca başparmakla işaret parmağının arasına bakar. Sahne `src/engine/scale3d.js`.
+- Testler: 991 kural testi, derleme, Terazi'nin tarayıcı ve video testi geçti. Denenmedi: gerçek telefon.
+- **Öneri:** `carry.js` kullanan öbür oyunlarda da aynı bırakma sorunu olabilir. Ortak motor işi, Fuat'ın onayını ister.
+- **Deneme:** https://claude-project-thread-pynk0q.huppio.pages.dev/tr/oyun/terazi/
+- **Rapor:** Terazi üç boyutlu oldu, ağırlıkları tutup kefeye bırakmak kolaylaştı.
