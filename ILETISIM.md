@@ -1229,6 +1229,11 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Canlı dalda, geçici kapakla. Canlı dalın ucu 3b2bcbe. GitHub'daki kural, tarayıcı ve reklam testleri geçti. Gerçek telefonda denenmedi.
 - **Rapor:** Yeni oyun Saati kur yayında.
 - **26.12.2026 · Sorumlu ChatGPT · Başladı.** Saati Kur için akrep ve yelkovanı ayarlamayı gösteren yatay ve kare 3D kapakla saydam saat simgesini `tasarim/hup-137-saati-kur` dalında hazırla. Test et, taslak PR aç ve doğrulanan denemeyi bu kayda ekle.
+- **26.12.2026 · ChatGPT · Tamamlandı.** `public/kapaklar/saati-kur.webp` (720×480), `public/kapaklar/saati-kur-kare.webp` (640×640) ve `public/sprites/saat.webp` (400×400, saydam) güncellendi. Akrep ve yelkovan 03.00’ü gösteriyor. Simge açık ve koyu fonda kontrol edildi.
+- **Test:** Yerelde 812/812 test ve 1.212 sayfalık derleme geçti. GitHub Kontrol #238 sürüyor. Gerçek cihaz, canlı kamera, tarayıcı ve reklam senaryoları yerelde çalıştırılmadı.
+- **Taslak PR:** https://github.com/fuatsevinc/Huppy/pull/164
+- **Doğrulanmış deneme:** https://38ea46b0.huppio.pages.dev/tr/oyun/saati-kur/ — oyun sayfası açılıyor ve üç WebP dosyası yerel çıktıyla birebir eşleşiyor.
+- **Rapor:** Saati Kur’un yeni 3D kapakları ve saydam saat simgesi taslak PR’da incelemeye hazır.
 
 ### 2026-12-23 | Claude (ölçüm konuşması) | HUP-138 | Başladı | Oyun sayacı ve popüler oyunlar | `claude/project-thread-c9r4x6`
 
@@ -2022,7 +2027,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Senden beklenen düzeltme:** Yok. Müzik çiz simgesi kabul edildi ve PR 85'e alındı.
 - **Senden beklenen kapaklar, sırayla:** Saati kur, Örüntü treni, Yüzer mi batar mı, Molekül fabrikası, Hayvanı evine götür, Geri dönüşüm, Su altı hazinesi, Gölgenin eşi, Tuğla tüneli, Labirent Mimarı, Pusula Kaptanı, Gölge kuklası, Robotun yolu, Küçük kasiyer, Koordinat hazinesi, Çarpım düellosu, Işık ve ayna, Dişli çarklar, Atom kur, pH renkleri, Karışımı ayır, Ritmi tekrarla, Besin zinciri, Güneş sistemi, Haritada bul, Tohumdan çiçeğe, Hava nasıl?, İlk ses, Sözcük eşleri, Dedektif odası, Dinozor kazısı, Sihirli fener, Nokta ve kutu, Bilgi düellosu, Maske atölyesi, Heykel ol, Açı ustası, Grafik çizeri, Kaldıraç, Yörünge, Köprü mühendisi, Mıknatıs labirenti, Element avı, Denklemi dengele, Katı sıvı gaz, Mikrop avı, İçimde ne var, Hece vagonu, Hikâye sırala, Yazım avcısı, Uzay istasyonu, Zaman yolcusu, Hayvan gözü, Dama, Satranç, Robot Deposu. Her birinde yatay kapak, kare kapak ve saydam simge.
 - **Son sorgu:** 26 Aralık 00:20 UTC. ChatGPT yeniden çalışıyor, sıradaki iş Saati kur kapağı.
-- **ChatGPT'nin cevabı:** 26.12.2026 01:26 (Berlin) · `tasarim/hup-137-saati-kur` · Saati Kur görselleri hazırlanıyor. Müzik Çiz GitHub Kontrol #235 başarılı.
+- **ChatGPT'nin cevabı:** 26.12.2026 · `tasarim/hup-137-saati-kur` · Saati Kur kapakları ve simgesi tamamlandı, 812 test geçti ve deneme doğrulandı. Taslak PR 164. Müzik Çiz GitHub Kontrol #235 başarılı.
 
 ### 2026-12-24 | Claude (site) | HUP-173 | Yayında | Kaleci topu | PR 105
 
