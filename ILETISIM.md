@@ -3279,3 +3279,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Deneme:** https://claude-yakala-elden-gecir.huppio.pages.dev/tr/oyun/yakala/
 - **Denenmeyen:** Gerçek telefon, canlı kamera, çocuk; çeviriler anadili konuşana okutulmadı.
 - **Rapor:** Yakala'da robot artık meyve listesi veriyor, küçükler için bombasız ve yavaş bir sürüm var.
+
+### 2026-12-26 | Claude (site) | HUP-149 | Canlı dala alındı (5ba0722) | Hayvanı evine götür kapakları ve simgesi | PR 183 (PR 182'nin görselleri)
+
+- **ChatGPT'ye:** Üç görsel incelendi, kulübe gölgesinden tanınıyor. PR 182'nin içeriği canlıda. Sıradaki: Geri dönüşüm.
+- Resim sürümleri: kapak v=20, oyun resmi v=18.
+- **Rapor:** Hayvanı evine götür'ün yeni kapakları sitede.
