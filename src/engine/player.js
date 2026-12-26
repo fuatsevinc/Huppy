@@ -383,7 +383,7 @@ function menu(open) {
   if (open) choose(false);
   menuOpen = open; if (open) { toastUntil = 0; hint(''); game?.stop(); } $('menu').hidden = !open; shell.classList.toggle('liste', open); $('games').textContent = open ? T.close : T.games; if (!open) return;
   const favs = memory.top(6), at = g => (favs.indexOf(g.id) + 1) || 99;   // hatırlanan favoriler listenin başına geçer
-  $('list').replaceChildren(...GAMES.filter(g => touch ? TOUCH.has(g.id) : !tv || onTv(g)).toSorted((a, b) => at(a) - at(b)).map(g => {
+  $('list').replaceChildren(...GAMES.filter(g => touch ? TOUCH.has(g.id) : !tv || onTv(g)).sort((a, b) => at(a) - at(b)).map(g => {
     const b = document.createElement('button'), i = document.createElement('img'), n = document.createElement('b'), h = document.createElement('span'); b.dataset.h = ''; b.id = 'g-' + g.id; if (g.id === mode) b.setAttribute('aria-current', 'true');
     i.src = ROOT + spriteUrl(g.icon); i.alt = ''; n.textContent = nameOf(g.id); const r = g.modes ? 0 : Game.best(Game.key(g.id, null, null, !!touch)); h.textContent = (touch && T.touch[g.id] || howOf(g.id)) + (r ? (document.documentElement.lang === 'ja' ? '。' : '. ') + fill(T.best, { n: r }) : ''); b.append(i, n, h); b.onclick = () => next(g.id); return b;
   }));
