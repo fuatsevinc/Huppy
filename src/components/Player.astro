@@ -1,7 +1,7 @@
 ---
 // Oyun ekranı. game boşsa (televizyon) seçim ekranıyla açılır. Davranışı: src/engine/player.js
 import { CATALOG } from '../data/catalog.js'; import Texts from './Texts.astro'; import { texts } from '../i18n/index.js';
-const t = texts(Astro.params.lang).play;
+const { play: t, ui } = texts(Astro.params.lang);
 const { game = '', tv = false } = Astro.props;
 // Bilgisayarda: video iner, sitenin yükleme sayfası yeni sekmede açılır. Bu sitelere video ya da bilgi göndermeyiz.
 const SOCIAL = [['Instagram', 'https://www.instagram.com/'], ['TikTok', 'https://www.tiktok.com/upload'], ['YouTube', 'https://www.youtube.com/upload'], ['Facebook', 'https://www.facebook.com/'], ['X', 'https://x.com/']];
@@ -19,6 +19,7 @@ const SOCIAL = [['Instagram', 'https://www.instagram.com/'], ['TikTok', 'https:/
     <div id="look" hidden><button id="lback" data-h>{t.nearBack}</button>
       <div><button id="lprev" data-h aria-label={t.nearPrev}><svg viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8"/></svg></button><button id="lout" data-h aria-label={t.nearOut}><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button></div>
       <div><button id="lnext" data-h aria-label={t.nearNext}><svg viewBox="0 0 24 24"><path d="M9 4l8 8-8 8"/></svg></button><button id="lin" data-h aria-label={t.nearIn}><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button></div></div>
+    <div id="wait" role="status" hidden><p id="wmsg"></p><div><i id="wbar"></i></div><button id="nocam">{ui.startTouch}</button></div>
     <div id="topbar"><button id="near" data-h aria-label={t.near} title={t.near} hidden><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21M10.5 7.8v5.4M7.8 10.5h5.4"/></svg></button><button id="games" data-h>{t.games}</button><button id="mute" aria-label={t.sound} aria-expanded="false" aria-controls="volbox"><svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="on" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="off" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button><button id="full" aria-label={t.full} hidden><svg viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button><button id="exit" aria-label={t.exit}><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
       <div id="volbox" role="group" aria-label={t.sound} hidden><label for="vol">{t.volume}</label><input id="vol" type="range" min="0" max="100" step="5"><button id="hush">{t.mute}</button></div></div>
   </div>
@@ -44,6 +45,11 @@ const SOCIAL = [['Instagram', 'https://www.instagram.com/'], ['TikTok', 'https:/
 #rec i{width:56px;height:56px;border-radius:50%;background:var(--hot);transition:.2s}#rec.on i{width:28px;height:28px;border-radius:7px}
 /* Kamerasız oyunda alt orta parmağın yeridir; kayıt düğmesi köşeye çekilir. */
 .dokun #tools{left:auto;width:auto;display:block;padding:0 10px}.dokun #tools>:not(#rec){display:none}#cam.dokun.tuval #tools{display:flex;gap:10px;align-items:center}.dokun.tuval #tools>#clear{display:block}#cam.dokun #rec{width:52px;height:52px;border-width:4px}.dokun #rec i{width:36px;height:36px}.dokun #rec.on i{width:18px;height:18px}.dokun #stage{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+/* Takip dosyaları inerken: alttaki kayıt düğmelerinin yerinde durur. Dosyalar hazırsa hiç görünmesin diye yarım saniye geç belirir. */
+#wait{position:fixed;left:0;right:0;bottom:max(14px,env(safe-area-inset-bottom));z-index:3;width:fit-content;max-width:min(440px,calc(100% - 24px));margin:auto;box-sizing:border-box;padding:12px 18px;border-radius:22px;background:#0d0a16f0;display:grid;justify-items:center;gap:10px;text-align:center;font-weight:600;font-size:15px;line-height:1.35;animation:belir .3s .5s both}#wait[hidden],.liste #wait{display:none}@keyframes belir{from{opacity:0;visibility:hidden}}
+#wait p{margin:0}#wait div{width:100%;height:10px;border-radius:5px;background:#fff3;overflow:hidden}#wbar{display:block;height:100%;width:0;background:var(--sun)}#cam #nocam{background:#67f4dc}#cam #nocam[hidden]{display:none}
+.bekle #tools,.dokun.bekle #tools{display:none!important}.secim.bekle #pick{padding-bottom:176px}
+@media(max-height:560px){.secim.bekle #wait{left:auto;right:12px;width:180px;max-width:180px;padding:12px}.secim.bekle #pick{padding-bottom:12px}}
 #time{position:absolute;bottom:100px;left:50%;transform:translateX(-50%);background:var(--hot);border-radius:14px;padding:3px 12px;font-weight:600;font-variant-numeric:tabular-nums}
 [data-h]{position:relative;overflow:hidden;--p:0}[data-h]::after{content:"";position:absolute;inset:0;background:#ff3d5a;opacity:.35;transform:scaleX(var(--p));transform-origin:0 50%;pointer-events:none}
 #topbar{position:absolute;right:12px;top:12px;z-index:3;display:flex;gap:8px}#cam #games{background:var(--sun)}

@@ -7,6 +7,8 @@ import { World, box, disc } from './physics.js';
 import { T } from '../i18n/oyun.js';
 const TAU = Math.PI * 2, INK = '#1c1430', clamp = (v, a, b) => Math.min(b, Math.max(a, v)), STEP = 1 / 120, WIDE = 13;
 export const REST = { x: 4.4, y: -2.15 }, PULL = 1.9, FAST = 13.5, R = .36;
+// Dik ekranda görünen son yer. Buradan öteye yuvarlanan yıldız görünmez, bu yüzden uyanmış sayılır.
+export const SEEN = 12.7;
 // Sapan soldan uzakta durur: geri çekilen el ekrandan ve kameradan taşmasın.
 // Robotlar: n düz uçar, u havada üçe bölünür, r havada hızlanır.
 const BOTS = { n: { art: 'topbot1', c: '#19c3c9' }, u: { art: 'topbot2', c: '#9a4bf2' }, r: { art: 'topbot3', c: '#ff7a1c' } };
@@ -61,7 +63,7 @@ export function advance(w, dt) {
   w.hits = []; const was = new Map(w.bodies.filter(b => b.type === 'robot').map(b => [b, { vx: b.vx, vy: b.vy }])); w.step(dt); const woke = new Set(), gone = [], broken = new Set();
   for (const h of w.hits) for (const [a, b] of [[h.a, h.b], [h.b, h.a]]) { if (a.cam && h.speed > (b.type === 'robot' ? 1.5 : 4)) { broken.add(a); const v = was.get(b); if (v) { b.vx = v.vx * .8; b.vy = v.vy * .8; b.w = 0; } } }
   for (const h of w.hits) for (const [a, b] of [[h.a, h.b], [h.b, h.a]]) { if (b.type === 'yay' && h.speed > 1) b.hop = 0; if (a.type === 'robot' && !broken.has(b)) a.hit ||= .001; if (a.type === 'yıldız' && (b.type === 'robot' || h.speed > 3.2)) woke.add(a); }
-  for (const b of w.bodies) { if (b.type === 'yıldız' && (b.x < -1 || b.x > 15)) woke.add(b); if (b.type !== 'robot') continue; b.age += dt; if (b.hit) b.hit += dt; if (b.hit > 1.7 || b.hit > .8 && Math.hypot(b.vx, b.vy) < .5 || b.x > 16 || b.x < -2 || b.age > 8) gone.push(b); }
+  for (const b of w.bodies) { if (b.type === 'yıldız' && (b.x < .1 || b.x > SEEN)) woke.add(b); if (b.type !== 'robot') continue; b.age += dt; if (b.hit) b.hit += dt; if (b.hit > 1.7 || b.hit > .8 && Math.hypot(b.vx, b.vy) < .5 || b.x > 16 || b.x < -2 || b.age > 8) gone.push(b); }
   for (const b of [...woke, ...gone, ...broken]) w.remove(b); return { woke: [...woke], hits: w.hits, gone, broken: [...broken] };
 }
 
@@ -75,7 +77,7 @@ Object.assign(Game.prototype, {
     this.banner = { t: T.level.replace('{n}', at + 1), at: this.clock };
   },
   slingFire(p) {
-    const S = this.sling_, l = Math.hypot(p.x, p.y); S.grip = null; if (l < .45 || p.x > -.12) { this.say('tick'); return false; }
+    const S = this.sling_, l = Math.hypot(p.x, p.y); S.grip = null; if (l < .45 || p.x > -.12) { this.say('tick'); S.idle = 10; return false; }
     S.main = shoot(S.w, p, S.queue.shift()); S.pull = { ...p }; S.shake = 0; S.phase = 'uçuş'; S.t = 0; S.idle = 0; S.shots++; S.aim = null; S.trail = []; S.woke = 0; this.say('launch'); return true;
   },
   // Lastiği tutan el ya da parmak. Bırakınca parmaklar açılmadan hemen önceki çekiş geçerlidir: açılan el yana kayar.
@@ -88,9 +90,10 @@ Object.assign(Game.prototype, {
       const a = this.arrow; if (a) { S.aim ||= { x: -1.2, y: .55 }; S.aim = limit({ x: S.aim.x + a.x * dt * 1.3, y: S.aim.y + a.y * dt * 1.3 }); S.idle = 0; }
       if (S.aim && !g) { S.pull = { ...S.aim }; if (this.fire_) { this.slingFire(S.pull); return; } }
     }
+    // Robot sapana yeni gelmişken el zaten kapalıysa ya da parmak basılıysa tutar; çocuk elini açıp yeniden kapatmak zorunda kalmaz.
     if (!g && ready) for (const h of hands) {
       const p = this.touch ? h.l[8] : grip(h), c = V.px(REST), near = Math.hypot(p.x - c.x, p.y - c.y) < Math.max(V.s * 1.15, this.touch ? this.U * .13 : h.hs * .75);
-      if (near && (this.touch ? h.tap : S.shut.get(h.id).on && S.shut.get(h.id).t < .4)) { g = S.grip = { id: h.id, x: p.x, y: p.y, at: p, lost: 0, open: 0, log: [], notch: 0 }; S.aim = null; this.say('tick'); break; }
+      if (near && S.shut.get(h.id).on && (S.t < .5 || (this.touch ? h.tap : S.shut.get(h.id).t < .4))) { g = S.grip = { id: h.id, x: p.x, y: p.y, at: p, lost: 0, open: 0, log: [], notch: 0 }; S.aim = null; this.say('tick'); break; }
     }
     if (!g) { if (S.phase === 'nişan' && !S.aim) { const k = Math.exp(-dt * 14); S.pull = { x: S.pull.x * k, y: S.pull.y * k }; } return; }
     let h = hands.find(h => h.id === g.id); if (!h && !this.touch) { h = hands.find(h => Math.hypot(grip(h).x - g.at.x, grip(h).y - g.at.y) < this.U * .25); if (h) g.id = h.id; }
@@ -189,8 +192,11 @@ Object.assign(Game.prototype, {
     x.save(); plan.forEach((_, i) => { x.beginPath(); x.arc(X + (i - (plan.length - 1) / 2) * U * .042, y, U * .014, 0, TAU); x.fillStyle = i < S.at || i === S.at && S.phase === 'bitti' ? '#3ed35c' : i === S.at ? '#ffcb2e' : '#ffffff70'; x.fill(); x.strokeStyle = INK; x.lineWidth = U * .005; x.stroke(); });
     const n = S.w.bodies.filter(b => b.type === 'yıldız').length, sx = X + U * .235, z = U * .085; x.drawImage(sprite('yıldız'), sx - z / 2, y - z / 2, z, z); text(n, sx + U * .062, y + U * .003, U * .05);
     // Yeni güç ilk geldiğinde nasıl kullanılacağı yazar.
-    const kind = S.phase === 'nişan' ? S.queue[0] : S.main && !S.main.hit && !S.main.used ? S.main.kind : 'n', tip = kind !== 'n' && !S.taught[kind] && this.clock - (this.banner?.at ?? -9) > 1.4 ? T.slingTips[(this.touch ? 't' : 'k') + kind] : ''; if (tip) text(tip, W / 2, tall ? Math.max(H * .3, y + U * .1) : H * .17, Math.min(U * .052, W / tip.length * 1.6), '#ffe27a');
-    if (S.phase === 'bitti' || S.phase === 'olmadı') { const won = S.phase === 'bitti', k = clamp(S.t * 4, 0, 1), s = U * .34 * k, q = sprite(won ? 'robot-sevinc' : 'robot-uzgun'), c = tall ? H * .36 : H * .36; x.drawImage(q, W / 2 - s / 2, c - s / 2 - (won ? Math.abs(Math.sin(this.clock * 7)) * U * .04 : 0), s, s); if (!won) text(T.slingAgain, W / 2, c + U * .22, U * .06, '#ffe27a'); }
+    const kind = S.phase === 'nişan' ? S.queue[0] : S.main && !S.main.hit && !S.main.used ? S.main.kind : 'n', tip = kind !== 'n' && !S.taught[kind] && this.clock - (this.banner?.at ?? -9) > 1.4 ? T.slingTips[(this.touch ? 't' : 'k') + kind] : ''; if (tip) {
+      // Yatay ekranda uzun ipucu sağdaki düğmelerin altına girmesin diye küçülür.
+      let size = Math.min(U * .052, W / tip.length * 1.6); if (!tall) { x.font = `800 ${size}px Rubik,system-ui,sans-serif`; size *= Math.min(1, W * .5 / x.measureText(tip).width); }
+      text(tip, W * (tall ? .5 : .4), tall ? Math.max(H * .3, y + U * .1) : H * .19, size, '#ffe27a'); }
+    if (S.phase === 'bitti' || S.phase === 'olmadı') { const won = S.phase === 'bitti', k = clamp(S.t * 4, 0, 1), squat = tall && H < W * 1.7, s = U * (squat ? .26 : .34) * k, q = sprite(won ? 'robot-sevinc' : 'robot-uzgun'), c = squat ? y + U * .2 : H * .36; x.drawImage(q, W / 2 - s / 2, c - s / 2 - (won ? Math.abs(Math.sin(this.clock * 7)) * U * .04 : 0), s, s); if (!won) text(T.slingAgain, W / 2, c + U * (squat ? .18 : .22), U * .06, '#ffe27a'); }
     x.restore();
   },
   // Kamerada çekilen robot ve lastik elin de önündedir.

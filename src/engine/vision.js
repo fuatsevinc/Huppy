@@ -1,44 +1,77 @@
 // El takibi, nesne ayırma ve kareler arası nesne takibi.
 // Model dosyaları kendi sunucumuzdan gelir; kamera görüntüsü de modeller de cihazda çalışır.
 import { ROOT } from '../scripts/root.js';
-const MP = ROOT + 'mp/', WASM = MP + 'vision_wasm_internal.wasm', HAND = MP + 'hand_landmarker.task', OBJECT = MP + 'magic_touch.tflite', BODY = MP + 'pose_landmarker_lite.task', FACES = MP + 'face_landmarker.task';
-const SIZE = { [WASM]: 11153617, [HAND]: 7819105, [OBJECT]: 6227884, [BODY]: 5777746, [FACES]: 3758596 };
+const MP = ROOT + 'mp/', WASM = MP + 'vision_wasm_internal.wasm', LOADER = MP + 'vision_wasm_internal.js', HAND = MP + 'hand_landmarker.task', OBJECT = MP + 'magic_touch.tflite', BODY = MP + 'pose_landmarker_lite.task', FACES = MP + 'face_landmarker.task';
+const FULL = { [WASM]: 11153617, [HAND]: 7819105, [BODY]: 5777746, [FACES]: 3758596 };
+// İnen yaklaşık bayt; ilerleme çubuğunda her dosyanın payı budur.
+const SIZE = { [WASM]: 3.2e6, [HAND]: 5.8e6, [BODY]: 5e6, [FACES]: 3.3e6 };
 
-// Dosyaları ilerlemeyi bildirerek indirir; tarayıcı önbelleğine girdikleri için ikinci açılış hızlıdır.
-async function download(urls, progress = () => {}) {
-  const total = urls.reduce((a, u) => a + SIZE[u], 0); let got = 0;
-  return Promise.all(urls.map(async u => {
-    // Yirmi saniye hiç veri gelmezse vazgeçilir; oyuncu sonsuza dek beklemesin.
-    const stop = new AbortController(); let timer; const alive = () => { clearTimeout(timer); timer = setTimeout(() => stop.abort(), 20000); }; alive();
-    const r = await fetch(u, { signal: stop.signal }); if (!r.ok) { clearTimeout(timer); throw new Error(u + ' ' + r.status); }
-    const rd = r.body.getReader(), parts = []; let n = 0;
-    for (;;) { const { done, value } = await rd.read(); if (done) { clearTimeout(timer); break; } alive(); parts.push(value); n += value.length; got += value.length; progress(Math.min(1, got / total)); }
-    const b = new Uint8Array(n); let o = 0; for (const p of parts) { b.set(p, o); o += p.length; } return b;
-  }));
+// Yirmi saniye hiç veri gelmezse vazgeçilir; oyuncu sonsuza dek beklemesin.
+function patient() { const stop = new AbortController(); let timer; const alive = () => { clearTimeout(timer); timer = setTimeout(() => stop.abort(), 20000); }; alive(); return { signal: stop.signal, alive, end: () => clearTimeout(timer) }; }
+async function read(r, wait, total, progress) {
+  const rd = r.body.getReader(), parts = []; let n = 0;
+  for (;;) { const { done, value } = await rd.read(); if (done) break; wait.alive(); parts.push(value); n += value.length; progress(Math.min(1, n / total)); }
+  const b = new Uint8Array(n); let o = 0; for (const p of parts) { b.set(p, o); o += p.length; } return b;
 }
+// Sunucu .task dosyalarını sıkıştırmıyor. Derlemede yanlarına konan sıkıştırılmış kopya (.sik, astro.config.mjs) dörtte bir daha küçüktür.
+// Kopya yoksa ya da tarayıcı açamıyorsa asıl dosya iner. Uygulamada dosyalar zaten cihazdadır.
+const PACKED = !import.meta.env?.PUBLIC_UYGULAMA && !import.meta.env?.DEV && 'DecompressionStream' in globalThis;
+async function getModel(u, progress = () => {}) {
+  const wait = patient();
+  try {
+    const small = PACKED && await fetch(u + '.sik', { signal: wait.signal }).catch(e => { if (wait.signal.aborted) throw e; return null; });
+    if (small?.ok) try { return await read(new Response(small.body.pipeThrough(new DecompressionStream('gzip'))), wait, FULL[u], progress); } catch (e) { if (wait.signal.aborted) throw e; console.warn('sıkıştırılmış kopya açılmadı', e); }
+    wait.alive(); const r = await fetch(u, { signal: wait.signal }); if (!r.ok) throw new Error(u + ' ' + r.status); return await read(r, wait, FULL[u], progress);
+  } finally { wait.end(); }
+}
+// Takip programı bir kez iner ve inerken derlenir; el, beden ve yüz takibi aynı derlemeyi kullanır.
+// MediaPipe'a bırakılsaydı dosyayı ikinci kez ister, büyük dosyayı önbelleğe almayan tarayıcıda yeniden indirirdi.
+let program = null; const watchers = new Set();
+function getProgram(progress = () => {}) {
+  watchers.add(progress);
+  return program ??= (async () => {
+    const wait = patient();
+    try {
+      const r = await fetch(WASM, { signal: wait.signal }); if (!r.ok) throw new Error(WASM + ' ' + r.status);
+      const copy = r.clone(), built = WebAssembly.compileStreaming ? WebAssembly.compileStreaming(r).catch(e => { console.warn(e); return null; }) : null;
+      const bytes = await read(copy, wait, FULL[WASM], p => { for (const f of watchers) f(p); }); return await built || await WebAssembly.compile(bytes);
+    } catch (e) { program = null; throw e; } finally { wait.end(); }
+  })();
+}
+const bundle = () => import(/* @vite-ignore */ MP + 'vision_bundle.js');
+async function download(model, progress = () => {}) {
+  bundle().catch(() => {}); fetch(LOADER).then(r => r.arrayBuffer()).catch(() => {});   // küçük dosyalar da şimdiden insin
+  const got = {}, tell = u => p => { got[u] = p; progress((SIZE[WASM] * (got[WASM] || 0) + SIZE[model] * (got[model] || 0)) / (SIZE[WASM] + SIZE[model])); }, mine = tell(WASM);
+  try { const [module, buf] = await Promise.all([getProgram(mine), getModel(model, tell(model))]); tell(WASM)(1); return [module, buf]; } finally { watchers.delete(mine); }
+}
+// MediaPipe programı self.Module üzerinden alır ve her açılışta siler. İki takip aynı anda açılırsa birbirininkini almasın diye sıraya girerler.
+let line = Promise.resolve();
+const open = (T, name, module, options) => line = line.catch(() => {}).then(() => {
+  self.Module = { instantiateWasm(imports, done) { WebAssembly.instantiate(module, imports).then(i => done(i, module), e => { console.error(e); failed(e); }); return {}; } };
+  let failed; return Promise.race([T[name].createFromOptions({ wasmLoaderPath: LOADER, wasmBinaryPath: WASM }, options), new Promise((_, no) => { failed = no; })]);
+});
 // Bazı tarayıcılarda GPU açılmıyor; o zaman aynı model işlemcide çalışır.
-async function make(name, model, opt) {
-  const T = (await import(/* @vite-ignore */ MP + 'vision_bundle.js'))[name], set = { wasmLoaderPath: MP + 'vision_wasm_internal.js', wasmBinaryPath: WASM };
-  try { return await T.createFromOptions(set, { baseOptions: { ...model(), delegate: 'GPU' }, ...opt }); }
-  catch (e) { console.warn('GPU açılmadı, işlemci deneniyor', e); return T.createFromOptions(set, { baseOptions: { ...model(), delegate: 'CPU' }, ...opt }); }
+async function make(name, module, model, opt) {
+  const T = await bundle();
+  try { return await open(T, name, module, { baseOptions: { ...model(), delegate: 'GPU' }, ...opt }); }
+  catch (e) { console.warn('GPU açılmadı, işlemci deneniyor', e); return open(T, name, module, { baseOptions: { ...model(), delegate: 'CPU' }, ...opt }); }
 }
 export async function loadHands(progress) {
-  const [, buf] = await download([WASM, HAND], progress);
-  return make('HandLandmarker', () => ({ modelAssetBuffer: buf.slice() }), { runningMode: 'VIDEO', numHands: 2 });
+  const [module, buf] = await download(HAND, progress);
+  return make('HandLandmarker', module, () => ({ modelAssetBuffer: buf.slice() }), { runningMode: 'VIDEO', numHands: 2 });
 }
 export async function loadBody(progress) {
-  const [, buf] = await download([WASM, BODY], progress);
-  return make('PoseLandmarker', () => ({ modelAssetBuffer: buf.slice() }), { runningMode: 'VIDEO', numPoses: 1 });
+  const [module, buf] = await download(BODY, progress);
+  return make('PoseLandmarker', module, () => ({ modelAssetBuffer: buf.slice() }), { runningMode: 'VIDEO', numPoses: 1 });
 }
-// Yüz noktaları yalnızca Röntgen merceği'nde kullanılır. El takibinden sonra yüklenir, ortak dosya ikinci kez inmesin.
+// Yüz noktaları yalnızca ailece oynanan oyunlarda kullanılır.
 export async function loadFaces(progress) {
-  const [buf] = await download([FACES], progress);
-  return make('FaceLandmarker', () => ({ modelAssetBuffer: buf.slice() }), { runningMode: 'VIDEO', numFaces: 4 });
+  const [module, buf] = await download(FACES, progress);
+  return make('FaceLandmarker', module, () => ({ modelAssetBuffer: buf.slice() }), { runningMode: 'VIDEO', numFaces: 4 });
 }
 // 0.10.35 sürümünde nesne ayırıcı modelAssetBuffer ile açılmıyor, yol verilmeli.
 export async function loadObjects() {
-  await download([OBJECT]);
-  return make('InteractiveSegmenter', () => ({ modelAssetPath: OBJECT }), { outputConfidenceMasks: true, outputCategoryMask: false });
+  return make('InteractiveSegmenter', await getProgram(), () => ({ modelAssetPath: OBJECT }), { outputConfidenceMasks: true, outputCategoryMask: false });
 }
 
 const G = 128, N = 512;
