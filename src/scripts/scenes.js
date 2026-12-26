@@ -25,6 +25,7 @@ import { drawEye, drawWorld, sceneFor } from '../engine/eyes.js';
 import { drawBoard, drawPiece } from '../engine/checkers.js';
 import { drawMan } from '../engine/chess.js';
 import { drawTruck } from '../engine/depot.js';
+import { glider, puf, spark, tower } from '../engine/beacon-art.js';
 const eyeScenes = {};
 
 export const scenes = {
@@ -54,6 +55,7 @@ export const scenes = {
   sling:  ['#ffa45c','#a8321a','topbot1 yildiz robot-sevinc'],
   brick:  ['#7a4df0','#1c1046',''],
   sketch: ['#6a2bd0','#180833',''],
+  beacon: ['#1b1650','#c46fa8','robot-sevinc'],
   depot: ['#3a4a8c','#6d8fd0','ayi roket ordek robot-merhaba'],
   chess: ['#2a3f96','#0f8f98','robot-dusun'],
   checkers: ['#6b46d8','#148a9f','robot-dusun'],
@@ -410,6 +412,11 @@ export function paint(ctx, id, time, target) {
       if(X>0){ run('#ffd9fb',4,max(12,X-11),Math.min(86,X)); line('#ff2fe650',4,X,0,X,100); line('#ff4fe9',1.3,X,0,X,100); if(X>12&&X<86){ oval('#ff18e060',X,at(X),10); oval('#ff18e0',X,at(X),6.5); oval('#fff',X,at(X),2.2); note(X+5,at(X)-13-3*beat,'#ffeb59'); } }
       else { oval('#c8ff3c',end,at(end),3.4); oval('#fff',end,at(end),1.4); }
       break;
+    }
+    case 'beacon': {
+      // Huppio planörle uçar, kıvılcım fenere varınca ışık yanar.
+      const t=time%5, u=Math.min(1,t/2.2), e=u*u*(3-2*u), lit=Math.max(0,Math.min(1,(t-2.2)*2)); tower(x,76,88,66,lit,time); puf(x,20,74,11,lit,time); if(u<1) spark(x,30+46*e,40-6*e,4.5,0,time);
+      glider(x,18+36*e,46-14*Math.sin(e*Math.PI)-6*e,15,-.12+Math.sin(time*2)*.06,(y,a,b,s)=>y.drawImage(sprite('robot-sevinc'),a-s/2,b-s/2,s,s)); break;
     }
     case 'depot': {
       // Raftaki ayı kamyona taşınır, kamyon yola çıkar.

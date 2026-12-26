@@ -79,6 +79,7 @@ import './eyes.js';
 import './checkers.js';
 import './chess.js';
 import './depot.js';
+import './beacon.js';
 import './brick.js';
 import './sling.js';
 import './balloons.js';
