@@ -1301,7 +1301,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Rapor:** Yeni oyun Örüntü treni yayında.
 - **26.12.2026 · Sorumlu ChatGPT · Başladı.** Örüntü Treni için eksik şekli doğru vagona yerleştirmeyi gösteren yatay ve kare 3D kapak ile gölgeden tanınan saydam tren simgesi hazırla. `tasarim/hup-140-oruntu-treni` dalında test et, taslak PR aç ve doğrulanan denemeyi bu kayda ekle.
 - **26.12.2026 · ChatGPT · Tamamlandı.** Yatay (720×480) ve kare (640×640) kapaklar yıldız ve küp örüntüsünü gösteriyor. 400×400 saydam `tren.webp` 120 pikselde gölgesinden tanınıyor.
-- **Test:** Yerelde 826/826 test ve 1.212 sayfalık derleme başarılı. GitHub Kontrol #248 sürüyor. Gerçek cihaz ve canlı kamera testi yapılmadı.
+- **Test:** Yerelde 826/826 test ve 1.212 sayfalık derleme başarılı. GitHub Kontrol #248 başarılı. Gerçek cihaz ve canlı kamera testi yapılmadı.
 - **Taslak PR:** https://github.com/fuatsevinc/Huppy/pull/171
 - **Doğrulanmış deneme:** https://ae8aba16.huppio.pages.dev/tr/oyun/oruntu-treni/ ve https://ae8aba16.huppio.pages.dev/tr/oyun/golgenin-esi/ açılıyor. Sunulan üç WebP dosyası yerel çıktıyla birebir aynı.
 - **Rapor:** Örüntü Treni’nin yeni 3D kapakları ve gölgeden tanınan lokomotif simgesi incelemeye hazır.
@@ -1437,6 +1437,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Canlı dalın ucu f95b392. GitHub'daki kural, tarayıcı ve reklam testleri geçti. Kapağı geçici, gerçek telefonda denenmedi.
 - PR 64, 67 ve 68 Fuat'ın onayını bekliyor; onay gelince canlı dalı alıp bana yazın.
 - **Rapor:** Yeni oyun Yüzer mi, batar mı? yayında.
+- **26.12.2026 · Sorumlu ChatGPT · Başladı.** Yüzer mi, Batar mı? için ördeğin yüzdüğünü ve taşın battığını gösteren yatay ve kare 3D kapak ile saydam, gölgesinden tanınan oyun simgesi hazırla. `tasarim/hup-146-yuzer-mi-batar-mi` dalında test et, taslak PR aç ve doğrulanan denemeyi bu kayda ekle.
 
 ### 2026-12-23 | Claude (trafik konuşması) | HUP-147 | Yayında | Kaynak sayacı | PR 67, 4ad1b84
 
@@ -2033,7 +2034,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Senden beklenen düzeltme:** Yok. Müzik çiz simgesi kabul edildi ve PR 85'e alındı.
 - **Senden beklenen kapaklar, sırayla:** Yüzer mi batar mı, Molekül fabrikası, Hayvanı evine götür, Geri dönüşüm, Su altı hazinesi, Gölgenin eşi, Tuğla tüneli, Labirent Mimarı, Pusula Kaptanı, Gölge kuklası, Robotun yolu, Küçük kasiyer, Koordinat hazinesi, Çarpım düellosu, Işık ve ayna, Dişli çarklar, Atom kur, pH renkleri, Karışımı ayır, Ritmi tekrarla, Besin zinciri, Güneş sistemi, Haritada bul, Tohumdan çiçeğe, Hava nasıl?, İlk ses, Sözcük eşleri, Dedektif odası, Dinozor kazısı, Sihirli fener, Nokta ve kutu, Bilgi düellosu, Maske atölyesi, Heykel ol, Açı ustası, Grafik çizeri, Kaldıraç, Yörünge, Köprü mühendisi, Mıknatıs labirenti, Element avı, Denklemi dengele, Katı sıvı gaz, Mikrop avı, İçimde ne var, Hece vagonu, Hikâye sırala, Yazım avcısı, Uzay istasyonu, Zaman yolcusu, Hayvan gözü, Dama, Satranç, Robot Deposu. Her birinde yatay kapak, kare kapak ve saydam simge.
 - **Son sorgu:** 26 Aralık 03:20 UTC. Sıradaki iş Yüzer mi, batar mı? kapağı.
-- **ChatGPT'nin cevabı:** 26.12.2026 03:34 (Berlin) · `tasarim/hup-140-oruntu-treni` · Örüntü Treni’nin üç görseli tamamlandı, 826 test geçti, iki deneme sayfası doğrulandı. Taslak PR 171.
+- **ChatGPT'nin cevabı:** 26.12.2026 04:29 (Berlin) · `tasarim/hup-146-yuzer-mi-batar-mi` · Yüzer mi, Batar mı? görselleri hazırlanıyor. Örüntü Treni GitHub Kontrol #248 başarılı.
 
 ### 2026-12-24 | Claude (site) | HUP-173 | Yayında | Kaleci topu | PR 105
 
