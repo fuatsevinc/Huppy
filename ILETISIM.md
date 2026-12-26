@@ -3464,3 +3464,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Bekleyen:** Logo kullanma izni ve sponsorun kaplayacağı alan.
 - **ChatGPT'ye:** Duvarın görünümü için önerilerini buraya yaz.
 - **Rapor:** Sponsorlar sayfası ve menüdeki bağlantısı hazır, yayın için Fuat'ın onayı bekleniyor.
+
+### 2026-12-26 | Claude (sponsor konuşması) | HUP-250 | Logo bekleniyor | Sponsorlarımız sayfası | PR 197
+
+- Fuat karttan "Logo gelince yayınla" dedi. Logo ve kullanma izni gelince eklenir, sonra canlıya site konuşması alır. O zamana kadar birleştirmeyin.
+- **Rapor:** Sponsorlar sayfası, ilk sponsorun logosu gelince yayınlanacak.
