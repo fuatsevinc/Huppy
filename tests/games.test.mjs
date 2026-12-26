@@ -83,6 +83,7 @@ import { newPool, THINGS } from '../src/engine/float.js';
 import { newTrain, same, WAGONS } from '../src/engine/train.js';
 import { LEVELS, PULL, REST, advance, build, power, shoot as launch } from '../src/engine/sling.js';
 import '../src/engine/balloons.js';
+import { newList as fruitList, RULES as CATCHING } from '../src/engine/catching.js';
 import { RULES as JUGGLE } from '../src/engine/juggle.js';
 import { PENALTIES, RULES as KEEPER } from '../src/engine/keeper.js';
 import { COURSE } from '../src/engine/dodge.js';
@@ -381,6 +382,43 @@ test('kamerasız: poz verde elleri ve ayakları sürükleyen puan alır, dokunma
     } assert.ok(g.score >= 20, `${W}x${H} puan ${g.score}, can ${g.lives}`);
     const idle = play('pose', W, H); idle.step(60 * 60); assert.ok(idle.g.over && idle.g.score < 5, 'dokunmadan puan ' + idle.g.score);
   }
+});
+
+// ---- yakala
+const catcher = (mode, W = 1280, H = 720, touch = false) => { const g = new Game('catch', W, H, null, { mode, touch }); g.wait = 0; g.met = true; g.next = 99; return g; };
+const palm = (x, y, more) => ({ hs: 90, l: Array.from({ length: 21 }, () => ({ x, y })), ...more });
+const dropFruit = (g, kind, x, y = 400) => { const i = { own: true, kind, r: 50, x, y, vy: 0, a: 0, spin: 0 }; g.items.push(i); return i; };
+test('yakala: meyve, yıldız ve bomba; kaybolan el ve düğmelerin altı sayılmaz', () => {
+  const g = catcher('klasik'), far = palm(100, 600); g.update(1 / 60, [far]); dropFruit(g, 'elma', 700); g.update(1 / 60, [palm(700, 400, { lost: true })]); assert.equal(g.score, 0); g.update(1 / 60, [palm(700, 400)]); assert.equal(g.score, 1); assert.equal(g.catch_.fly.length, 1);
+  dropFruit(g, 'yıldız', 700); g.update(1 / 60, [palm(700, 400)]); assert.equal(g.score, 6); dropFruit(g, 'bomba', 700); g.update(1 / 60, [palm(700, 400)]); assert.equal(g.score, 1); for (let i = 0; i < 60; i++) g.update(1 / 60, [far]); assert.equal(g.catch_.pile.length, 2);
+  const p = catcher('klasik', 390, 844); p.update(1 / 60, [palm(20, 700)]); dropFruit(p, 'elma', 330, 20); p.update(1 / 60, [palm(330, 20)]); assert.equal(p.score, 0, 'düğmelerin altında yakalanmamalı');
+});
+test('yakala: mıknatıs meyveyi çeker bombayı çekmez, buz yavaşlatır, ikisi de beş saniye sürer', () => {
+  const g = catcher('klasik'), hand = palm(700, 400); g.update(1 / 60, [hand]); dropFruit(g, 'mıknatıs', 700); g.update(1 / 60, [hand]); assert.equal(g.catch_.power, 'mıknatıs'); const apple = dropFruit(g, 'elma', 950), bomb = dropFruit(g, 'bomba', 450); for (let i = 0; i < 30; i++) g.update(1 / 60, [hand]); assert.ok(apple.dead); assert.equal(g.score, 1); assert.equal(bomb.x, 450);
+  for (let i = 0; i < 300; i++) g.update(1 / 60, [hand]); const late = dropFruit(g, 'elma', 950); g.update(1 / 60, [hand]); assert.equal(late.x, 950);
+  const run = kind => { const f = catcher('klasik'); f.update(1 / 60, [hand]); if (kind) { dropFruit(f, kind, 700); f.update(1 / 60, [hand]); } const i = dropFruit(f, 'elma', 200, 100); i.vy = 100; for (let n = 0; n < 60; n++) f.update(1 / 60, [hand]); return i.y - 100; }; assert.ok(run('buz') < run() * .5);
+});
+test('yakala: listede yalnızca istenen meyve sayılır, liste bitince uzar', () => {
+  let last = ''; for (let n = 0; n < 200; n++) { const l = fruitList(n % 8, last), k = l.map(i => i.kind); assert.equal(new Set(k).size, k.length); assert.ok(l.every(i => i.need > 0)); assert.equal(l.reduce((s, i) => s + i.need, 0), [3, 4, 5, 6, 7][Math.min(n % 8, 4)]); assert.notEqual(k.toSorted().join(), last); last = k.sort().join(); }
+  for (const touch of [false, true]) {
+    const g = catcher('liste', 1280, 720, touch), away = [palm(100, 600)]; g.update(1 / 60, away); const Q = g.catch_, hit = (kind, n = 0) => { dropFruit(g, kind, 700); g.update(1 / 60, [palm(700, 400, { tap: true })]); g.items = []; for (let i = 0; i < 80 + n; i++) g.update(1 / 60, away); }; for (let i = 0; i < 80; i++) g.update(1 / 60, away);
+    Q.list = [{ kind: 'elma', need: 2, got: 0 }, { kind: 'limon', need: 1, got: 0 }]; hit('elma'); assert.equal(g.score, 1); hit('erik'); assert.equal(g.lives, 2); assert.equal(g.score, 1); hit('elma'); assert.equal(g.lives, 2); hit('elma'); assert.equal(g.lives, 1, 'tamamlanan meyve artık istenmez');
+    hit('limon', 60); assert.equal(Q.round, 1); assert.equal(g.score, 3 + 5); assert.equal(g.lives, 1); const all = Q.list.map(l => l.kind), no = ['elma', 'portakal', 'karpuz', 'limon', 'erik'].find(k => !all.includes(k)); hit(no); assert.ok(g.over);
+  }
+  // Duran ele kendiliğinden düşen yanlış meyve can götürmez; istenenle birlikte değilen de.
+  const g = catcher('liste'), still = palm(700, 400); for (let i = 0; i < 80; i++) g.update(1 / 60, [still]); g.catch_.list = [{ kind: 'elma', need: 2, got: 0 }]; dropFruit(g, 'erik', 700); g.update(1 / 60, [still]); assert.equal(g.lives, 3); dropFruit(g, 'elma', 720); g.update(1 / 60, [palm(706, 400)]); assert.equal(g.lives, 3); assert.equal(g.score, 1);
+});
+test('yakala: sürümler bütün ekranlarda oynanır; sakinde bomba düşmez, eski rekor klasikte kalır', () => {
+  const store = new Map([['rekor-catch', '37']]), old = globalThis.localStorage; Object.defineProperty(globalThis, 'localStorage', { configurable: true, value: { getItem: k => store.get(k) ?? null, setItem: (k, v) => store.set(k, v) } });
+  try { const g = catcher('klasik'); g.update(1 / 60, [palm(9, 9)]); assert.equal(g.best, 37); const s = catcher('sakin'); s.update(1 / 60, [palm(9, 9)]); assert.equal(s.best, 0); } finally { Object.defineProperty(globalThis, 'localStorage', { configurable: true, value: old }); }
+  for (const mode of ['klasik', 'liste', 'sakin']) for (const [W, H] of [[1280, 720], [390, 844], [844, 390]]) {
+    const g = catcher(mode, W, H), seen = new Set(); g.next = 0; const P = (g.update(1 / 60, [palm(W / 2, H)]), g.catchPlace()); assert.ok(P.bx + P.bs * .55 < W * .5 && P.by < H);
+    let hx = W / 2, hy = H / 2; for (let i = 0; i < 60 * 58 && !g.over; i++) { const ok = i => i.kind !== 'bomba' && i.y > H * .3 && (!g.catch_.list || g.catch_.list.some(l => l.kind === i.kind && l.got < l.need)), t = g.items.filter(ok).sort((a, b) => b.y - a.y)[0]; if (t) { const d = Math.hypot(t.x - hx, t.y - hy) || 1, v = Math.min(d, g.U * 1.2 / 60); hx += (t.x - hx) / d * v; hy += (t.y - hy) / d * v; } g.items.forEach(i => { seen.add(i.kind); assert.ok(i.x > i.r && i.x < W - i.r || g.catch_.power === 'mıknatıs'); }); g.update(1 / 60, [{ ...palm(hx, hy), hs: g.U * .13 }]); }
+    if (process.env.SCORES) console.log(mode, W, g.score, g.lives, g.t | 0); assert.ok(g.score >= 10, `${mode} ${W} ${g.score}`); assert.equal(seen.has('bomba'), mode === 'klasik'); if (mode === 'klasik') assert.ok(seen.has('mıknatıs') && seen.has('buz'));
+  }
+});
+test('yakala: yeni sürümlerin yazısı on dilde var', async () => {
+  for (const l of ['tr', 'de', 'en', 'fr', 'es', 'it', 'nl', 'pt', 'vi', 'ja']) { const t = (await import(`../src/i18n/diller/${l}.js`)).default; assert.equal(new Set(t.play.catchGifts).size, 2, l); assert.ok(t.play.catchList && t.play.catchCalm); assert.deepEqual(Object.keys(t.play.versions.catch), Object.keys(CATCHING).sort((a, b) => ['klasik', 'liste', 'sakin'].indexOf(a) - ['klasik', 'liste', 'sakin'].indexOf(b))); assert.equal(t.games.catch.tips.length, 6); }
 });
 
 // ---- renkli balon atışı

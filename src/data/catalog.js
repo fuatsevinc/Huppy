@@ -80,6 +80,7 @@ import '../engine/depot.js';
 import '../engine/brick.js';
 import '../engine/sling.js';
 import '../engine/balloons.js';
+import '../engine/catching.js';
 import '../engine/juggle.js';
 import '../engine/keeper.js';
 import '../engine/dodge.js';

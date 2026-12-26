@@ -251,12 +251,12 @@ const jobs = {
     const p = await open('/tr/oyun/yakala/'), type = () => p.evaluate(() => navigator.audioSession.type), state = s => p.waitForFunction(s => window.snd.ctx.state === s, s, { timeout: 5000 });
     await p.evaluate(() => { Object.defineProperty(navigator, 'audioSession', { value: { type: 'auto' } }); });
     const hide = on => p.evaluate(on => { Object.defineProperty(document, 'hidden', { configurable: true, value: on }); document.dispatchEvent(new Event('visibilitychange')); }, on);
-    await start(p); await p.evaluate(() => { window.snd = window.__app.sound; }); assert.equal(await type(), 'playback'); await state('running');
+    await start(p); const choose = async () => { if (await p.isVisible('#pick')) await p.click('#modes [data-v=klasik]'); }; await choose(); await p.evaluate(() => { window.snd = window.__app.sound; }); assert.equal(await type(), 'playback'); await state('running');
     await hide(true); await state('suspended'); await hide(false); await state('running');
     await p.evaluate(() => window.snd.ctx.suspend()); await state('running');   // telefon araması gibi dışarıdan gelen kesinti
     // Fon müziği oyunla başlar, listede susar, çalgılarda hiç çalmaz.
     await p.waitForFunction(() => window.snd.bed?.step > 2, null, { timeout: 15000 }); await p.click('#games'); await p.waitForFunction(() => !window.snd.bed); await p.click('#games'); await p.waitForFunction(() => window.snd.bed);
-    await p.evaluate(() => window.__app.play('drums')); await p.waitForFunction(() => !window.snd.bed); await p.evaluate(() => window.__app.play('catch')); await p.waitForFunction(() => window.snd.bed);
+    await p.evaluate(() => window.__app.play('drums')); await p.waitForFunction(() => !window.snd.bed); await p.evaluate(() => window.__app.play('catch')); await choose(); await p.waitForFunction(() => window.snd.bed);
     await p.evaluate(() => { const c = window.snd.ctx, stop = c.suspend.bind(c); window.kicks = 0; Object.defineProperty(c, 'currentTime', { configurable: true, value: 7 }); c.suspend = () => { window.kicks++; delete c.currentTime; return stop(); }; });
     await p.waitForFunction(() => window.kicks === 1, null, { timeout: 9000 }); await state('running');   // saati duran ses kapatılıp açılır
     // Ses ayarı: çubuk yalnızca hoparlörü değiştirir, sıfır sesi kapatır, seçim sonraki girişte de geçerlidir.
