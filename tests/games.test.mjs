@@ -1275,11 +1275,48 @@ test('terazi: kefeler, tepsi, düğme ve robot ekrana sığar', () => {
   }
 });
 
+// Kamerada: gerçekçi el. ip, ağırlığın tutulduğu yerdir (iki parmağın ortası). curled: öbür parmaklar kıvrık kalır.
+const scaleHand = (ip, pose, { size = 190, curled = false } = {}) => { let l = handAt(pose, 0, 0, size); if (curled) { const f = handAt('point', 0, 0, size); for (let i = 9; i < 21; i++) l[i] = f[i]; } const x = ip.x - (l[4].x + l[8].x) / 2, y = ip.y - (l[4].y + l[8].y) / 2; l = l.map(p => ({ x: p.x + x, y: p.y + y })); return { l, hs: size * .53 }; };
+const scaleCam = (mode, { deep = true, W = 720, H = 1280 } = {}) => {
+  const g = new Game('scale', W, H, null, { mode }), h = scaleHand({ x: 90, y: 90 }, 'open'), go = (n = 1, list = [h]) => { for (let i = 0; i < n; i++) g.update(1 / 60, list); }, pose = (...a) => Object.assign(h, scaleHand(...a)); if (deep) g.view = { scene: {} }; g.wait = 0; go(80);
+  const take = w => { const at = { x: w.x, y: w.y }; pose(at, 'open'); go(6); pose(at, 'pinch'); go(6); return at; }, move = (a, b, o) => { for (let i = 1; i <= 20; i++) { pose({ x: a.x + (b.x - a.x) * i / 20, y: a.y + (b.y - a.y) * i / 20 }, 'pinch', o); go(); } go(12); }; return { g, h, go, pose, take, move };
+};
+
 test('terazi: kamerada tutulan ağırlık el açılınca kefeye bırakılır; ekran dönünce oyun sürer', () => {
-  const g = new Game('scale', 1280, 720, null, { mode: 'kolay' }), h = { hs: 90, l: [] };
-  const pose = (p, shut) => { h.l = Array.from({ length: 21 }, (_, i) => ({ x: p.x + (shut ? 0 : (i % 4 - 1.5) * 40), y: p.y + (i === 0 ? 100 : shut ? 40 : i >= 8 ? -80 : 0) })); if (shut) { h.l[4] = { x: p.x, y: p.y }; h.l[8] = { x: p.x, y: p.y }; } }, go = n => { for (let i = 0; i < n; i++) g.update(1 / 60, [h]); };
-  pose({ x: 100, y: 100 }, false); g.wait = 0; go(70); const S = g.scale_, w = S.things[S.solution.indexOf(1)], from = { x: w.x, y: w.y }; pose(from, false); go(4); pose(from, true); go(6); assert.ok(g.carried(w));
-  const to = panAt(g, 1); for (let i = 1; i <= 20; i++) { pose({ x: from.x + (to.x - from.x) * i / 20, y: from.y + (to.y - from.y) * i / 20 }, true); go(1); } go(10); pose(to, false); go(20); assert.equal(w.side, 1); assert.equal(g.turned(390, 844).scale_, S);
+  for (const deep of [false, true]) for (const [W, H] of [[1280, 720], [720, 1280]]) { const { g, go, pose, take, move } = scaleCam('kolay', { deep, W, H }), S = g.scale_, w = S.things[0], at = take(w); assert.ok(g.carried(w)); const to = panAt(g, 1); move(at, to); pose(to, 'open'); go(20); assert.equal(w.side, 1, `${deep} ${W}`); assert.ok(!g.carried(w)); assert.equal(g.turned(390, 844).scale_, S); }
+});
+
+test('terazi: yalnızca başparmak ve işaret parmağı açılsa da ağırlık bırakılır', () => { const { g, go, pose, take, move } = scaleCam('kolay'), w = g.scale_.things[2], at = take(w), to = panAt(g, 1); move(at, to); pose(to, 'open', { curled: true }); go(12); assert.equal(w.side, 1); });
+
+test('terazi: kefeye tam denk getirmek gerekmez, tepside bırakılan geri döner', () => {
+  const { g, go, pose, take, move } = scaleCam('gizli'), S = g.scale_, p = g.scalePans()[1], [a, b] = S.things; let at = take(a), to = { x: p.x + g.U * .15, y: p.y - g.U * .4 }; move(at, to); pose(to, 'open'); go(20); assert.equal(a.side, 1);
+  at = take(b); to = { x: at.x + g.U * .1, y: at.y - g.U * .02 }; move(at, to); pose(to, 'open'); go(20); assert.equal(b.side, null); assert.equal(S.moves, 1);
+});
+
+test('terazi: kapalı gelen el üstünde durduğu ağırlığı alır, hızla geçerken almaz', () => {
+  const { g, go, pose, move } = scaleCam('kolay'), S = g.scale_, y = S.things[0].y, far = { x: 90, y: y - g.U * .4 }; pose(far, 'pinch'); go(40); move(far, { x: S.things[1].x, y }); assert.ok(g.carried(S.things[1])); assert.equal(g.grips.size, 1);
+  const q = scaleCam('kolay'); q.pose({ x: 20, y: y - 200 }, 'pinch'); q.go(40); for (let i = 0; i <= 12; i++) { q.pose({ x: 20 + i * 60, y }, 'pinch'); q.go(); } assert.equal(q.g.grips.size, 0);
+});
+
+test('terazi: aynı el iki kez görülürse tek ağırlık alınır, kısa süre kaybolan el ağırlığı düşürmez', () => {
+  const { g, h, go, take, pose } = scaleCam('kolay'), S = g.scale_, w = S.things[1]; take(w); const twin = scaleHand({ x: w.x + 70, y: w.y }, 'pinch'); go(40, [h, twin]); assert.equal(g.grips.size, 1); go(30, []); assert.ok(g.carried(w));
+  const back = scaleHand({ x: w.x + 60, y: w.y - 80 }, 'pinch'); go(10, [back]); assert.ok(g.carried(w)); go(80, []); assert.ok(!g.carried(w)); void pose;
+});
+
+test('terazi: el kameraya yaklaşınca ağırlık öne gelir, kefede bırakıldığı yere oturur', () => {
+  const sit = size => { const { g, go, pose, take, move } = scaleCam('kolay'), w = g.scale_.things[0], at = take(w), to = panAt(g, 1); move(at, to, { size }); go(40); const z = w.z; pose(to, 'open', { size }); go(60); assert.equal(w.side, 1); return [z, w.hz]; }, near = sit(260), away = sit(150); assert.ok(near[0] > 100 && away[0] < -100); assert.ok(near[1] > away[1]);
+});
+
+test('terazi: direğinden tutulan terazi döner, bırakılınca öne gelir; kefelerin yeri ona uyar', () => {
+  const { g, go, pose, move } = scaleCam('kolay'), S = g.scale_, P = g.scalePlace(), at = { x: P.x, y: P.top + P.drop * .5 }, was = g.scalePans()[1].x; pose(at, 'open'); go(5); pose(at, 'pinch'); go(3); move(at, { x: at.x + g.U * .3, y: at.y }); assert.ok(S.yaw > .5); assert.ok(g.scalePans()[1].x < was - 20); for (const t of S.things) assert.equal(t.side, null);
+  pose({ x: at.x + g.U * .3, y: at.y }, 'open'); go(60 * 8); assert.ok(Math.abs(S.yaw) < .05);
+});
+
+test('terazi: üç boyutlu sahnede de dokunarak çözülür, her şey ekrana sığar', () => {
+  for (const mode of Object.keys(SCALE)) for (const [W, H] of [[1280, 720], [640, 1280], [720, 960]]) {
+    const s = weigher(mode, W, H), { g, step } = s; g.view = { scene: {} }; step(40); settleLoad(s); step(80); assert.ok(g.scale_.won, `${mode} ${W}x${H}`); assert.equal(g.score, 3);
+    const P = g.scalePlace(); for (const a of [-.3, .3]) for (const yaw of [-.6, 0, .6]) { Object.assign(g.scale_, { a, yaw }); for (const p of g.scalePans()) assert.ok(p.x - P.pw * .9 >= 0 && p.x + P.pw * .9 <= W && p.y + P.pw * .36 < P.tray.y + P.r * .5, `${W}x${H} ${a} ${yaw} ${p.x} ${p.y}`); }
+  }
 });
 
 // --- Pizza kesirleri ---

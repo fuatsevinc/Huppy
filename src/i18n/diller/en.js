@@ -503,7 +503,7 @@ export default {
       name: 'Balance the scale', how: 'Put weights on the pan and make both sides equal',
       about: 'A toy sits on the left pan. Choose the right weights from the tray and put them on the right pan until the scale is level. The scale shows the difference: the bigger it is, the more the beam tips. With the secret weight you find out how heavy the toy is by weighing it. In the version with both pans you also have to put weights next to the toy.',
       steps: ['Choose the version that suits you.', 'Grab a weight with your fingers and open your hand above the pan. Without a camera, drag it, or tap the weight and then the pan.', 'Look at the sign in the middle: greater, less or equal.', 'When both sides are equal, the next toy appears. There are eight toys.'],
-      tips: ['Add up first, then place: fewer moves give more points.', 'Too heavy? Take a weight off the pan and drop it on the tray.', 'With both pans, a weight next to the toy works like subtraction: 9 = 6 + 3.', 'If you are stuck, the question mark shows where a weight goes, but it costs points.'],
+      tips: ['Add up first, then place: fewer moves give more points.', 'Too heavy? Take a weight off the pan and drop it on the tray.', 'With both pans, a weight next to the toy works like subtraction: 9 = 6 + 3.', 'If you are stuck, the question mark shows where a weight goes, but it costs points.', 'Grab the post and pull sideways to turn the scale. Move your hand closer to the camera and the weight comes forward too.'],
     },
     pizza: {
       name: 'Pizza fractions', how: 'Put the fraction on the order onto the plate',

@@ -42,6 +42,12 @@ const settle = async (p, ms) => { await p.waitForTimeout(ms); await p.evaluate((
 const shot = (p, n) => SHOTS && p.screenshot({ path: `${SHOTS}/${n}.jpg`, type: 'jpeg', quality: 80 });
 
 const jobs = {
+  async 'terazi üç boyutlu açılır, gerçek el biçimiyle ağırlık kefeye konur'() {
+    const p = await open('/tr/oyun/terazi/'); await start(p); await p.click('#modes [data-v=kolay]'); const pose = (name, at) => p.evaluate(([l, at]) => { const g = window.__app.game, x = at.x - (l[4].x + l[8].x) / 2, y = at.y - (l[4].y + l[8].y) / 2, list = [l.map(q => ({ x: (q.x + x) / g.W, y: (q.y + y) / g.H, z: 0 }))]; window.__app.hands.detectForVideo = () => ({ landmarks: list }); }, [handAt(name, 0, 0, 190), at]);
+    await pose('open', { x: 200, y: 200 }); await p.evaluate(() => { window.__app.game.wait = .1; }); await p.waitForFunction(() => window.__app.game.scale_?.t > 1.5); assert.ok(await p.evaluate(() => !!window.__app.game.view.scene), 'sahne açılmadı');
+    const at = await p.evaluate(() => { const w = window.__app.game.scale_.things[0]; return { x: w.x, y: w.y }; }), to = await p.evaluate(() => { const g = window.__app.game, q = g.scalePans()[1]; return { x: q.x, y: q.y - g.U * .1 }; }); await pose('open', at); await settle(p, 300); await pose('pinch', at); await p.waitForFunction(() => window.__app.game.carried(window.__app.game.scale_.things[0])); await shot(p, 'terazi-tutuyor');
+    for (let i = 1; i <= 6; i++) { await pose('pinch', { x: at.x + (to.x - at.x) * i / 6, y: at.y + (to.y - at.y) * i / 6 }); await settle(p, 60); } await settle(p, 400); await shot(p, 'terazi-tasiyor'); await pose('open', to); await p.waitForFunction(() => window.__app.game.scale_.things[0].side === 1); await settle(p, 600); await shot(p, 'terazi-kefede');
+  },
   async 'ana sayfa kartları hareket eder, durur ve hareket azaltma ayarını izler'() {
     const p = await open('/tr/', {width: 1200, height: 1100});
     await p.emulateMedia({ reducedMotion: 'no-preference' });

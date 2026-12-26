@@ -503,7 +503,7 @@ export default {
       name: 'De weegschaal', how: 'Leg gewichten op de schaal en maak beide kanten gelijk',
       about: 'Op de linkerschaal ligt speelgoed. Kies de juiste gewichten en leg ze op de rechterschaal tot de weegschaal recht staat. De weegschaal laat het verschil zien: hoe groter, hoe schever de arm. Bij het geheime gewicht ontdek je door te wegen hoe zwaar het speelgoed is. Bij beide schalen moet je ook gewichten naast het speelgoed leggen.',
       steps: ['Kies de versie die bij je past.', 'Pak een gewicht met je vingers en open je hand boven de schaal. Zonder camera sleep je het, of tik je eerst op het gewicht en dan op de schaal.', 'Kijk naar het teken in het midden: groter, kleiner of gelijk.', 'Zijn beide kanten gelijk, dan komt het volgende speelgoed. Er zijn er acht.'],
-      tips: ['Reken eerst en leg dan: minder zetten geven meer punten.', 'Te zwaar? Haal een gewicht eraf en leg het op het blad.', 'Een gewicht naast het speelgoed werkt als aftrekken: 9 = 6 + 3.', 'Kom je er niet uit, dan laat het vraagteken zien waar een gewicht hoort, maar dat kost punten.'],
+      tips: ['Reken eerst en leg dan: minder zetten geven meer punten.', 'Te zwaar? Haal een gewicht eraf en leg het op het blad.', 'Een gewicht naast het speelgoed werkt als aftrekken: 9 = 6 + 3.', 'Kom je er niet uit, dan laat het vraagteken zien waar een gewicht hoort, maar dat kost punten.', 'Pak de paal en trek opzij om de weegschaal te draaien. Breng je hand dichter bij de camera en het gewicht komt ook naar voren.'],
     },
     pizza: {
       name: 'Pizzabreuken', how: 'Leg zoveel pizza op het bord als de breuk zegt',

@@ -503,7 +503,7 @@ export default {
       name: 'Waage im Gleichgewicht', how: 'Lege Gewichte auf die Schale und mach beide Seiten gleich schwer',
       about: 'Auf der linken Schale sitzt ein Spielzeug. Wähle die passenden Gewichte und lege sie auf die rechte Schale, bis die Waage gerade steht. Die Waage zeigt den Unterschied: Je größer er ist, desto schräger steht der Balken. Beim geheimen Gewicht findest du durch Wiegen heraus, wie schwer das Spielzeug ist. Bei beiden Schalen musst du auch neben das Spielzeug Gewichte legen.',
       steps: ['Wähle die Variante, die zu dir passt.', 'Greife ein Gewicht mit den Fingern und öffne die Hand über der Schale. Ohne Kamera ziehst du es oder tippst erst auf das Gewicht und dann auf die Schale.', 'Schau auf das Zeichen in der Mitte: größer, kleiner oder gleich.', 'Sind beide Seiten gleich schwer, kommt das nächste Spielzeug. Es gibt acht.'],
-      tips: ['Rechne erst und lege dann: Wenige Züge geben mehr Punkte.', 'Zu schwer? Nimm ein Gewicht herunter und lege es aufs Tablett.', 'Ein Gewicht neben dem Spielzeug wirkt wie Minus: 9 = 6 + 3.', 'Kommst du nicht weiter, zeigt das Fragezeichen den Platz eines Gewichts, das kostet aber Punkte.'],
+      tips: ['Rechne erst und lege dann: Wenige Züge geben mehr Punkte.', 'Zu schwer? Nimm ein Gewicht herunter und lege es aufs Tablett.', 'Ein Gewicht neben dem Spielzeug wirkt wie Minus: 9 = 6 + 3.', 'Kommst du nicht weiter, zeigt das Fragezeichen den Platz eines Gewichts, das kostet aber Punkte.', 'Greif die Säule und zieh sie zur Seite, dann dreht sich die Waage. Kommt deine Hand näher zur Kamera, kommt auch das Gewicht nach vorn.'],
     },
     pizza: {
       name: 'Pizza-Brüche', how: 'Lege so viel Pizza auf den Teller, wie der Bruch sagt',

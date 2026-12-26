@@ -503,7 +503,7 @@ export default {
       name: 'La balance', how: 'Pose des poids sur le plateau et mets les deux côtés à égalité',
       about: 'Un jouet est posé sur le plateau de gauche. Choisis les bons poids et pose-les à droite pour équilibrer la balance. Elle montre la différence : plus elle est grande, plus le bras penche. Avec le poids secret, c’est en pesant que tu trouves combien pèse le jouet. Avec les deux plateaux, il faut aussi poser des poids à côté du jouet.',
       steps: ['Choisis la version qui te convient.', 'Attrape un poids avec les doigts et ouvre la main au-dessus du plateau. Sans caméra, fais-le glisser, ou touche le poids puis le plateau.', 'Regarde le signe au milieu : plus grand, plus petit ou égal.', 'Quand les deux côtés sont égaux, le jouet suivant arrive. Il y en a huit.'],
-      tips: ['Calcule d’abord, pose ensuite : moins de coups donnent plus de points.', 'Trop lourd ? Reprends un poids et repose-le sur la tablette.', 'Un poids posé à côté du jouet agit comme une soustraction : 9 = 6 + 3.', 'Si tu es bloqué, le point d’interrogation montre la place d’un poids, mais il coûte des points.'],
+      tips: ['Calcule d’abord, pose ensuite : moins de coups donnent plus de points.', 'Trop lourd ? Reprends un poids et repose-le sur la tablette.', 'Un poids posé à côté du jouet agit comme une soustraction : 9 = 6 + 3.', 'Si tu es bloqué, le point d’interrogation montre la place d’un poids, mais il coûte des points.', 'Attrape la colonne et tire sur le côté pour faire tourner la balance. Approche ta main de la caméra et le poids avance aussi.'],
     },
     pizza: {
       name: 'Fractions de pizza', how: 'Mets dans l’assiette la fraction demandée',
