@@ -53,7 +53,7 @@ Object.assign(Game.prototype, {
     const { U, W, H } = this, Q = this.germs_, l = h.l, u = (a, b) => { const x = a.x - b.x, y = a.y - b.y, d = Math.hypot(x, y); return d > 1 ? [x / d, y / d] : [0, 0]; }, pinch = { x: (l[4].x + l[8].x) / 2, y: (l[4].y + l[8].y) / 2 }, g = { x: (l[4].x + l[5].x + l[8].x) / 3, y: (l[4].y + l[5].y + l[8].y) / 3 };
     const [ax, ay] = u(l[5], l[17]), [bx, by] = u(pinch, l[0]); let dx = ax + bx * .6, dy = ay + by * .6; const n = Math.hypot(dx, dy); if (n < .15) { dx = -.64; dy = -.77; } else { dx /= n; dy /= n; }
     if (dy > .15) { dy = .15; dx = Math.sign(dx || -1) * .99; }   // cam aşağı sarkmaz, yanlış tanınan elde de yerinde kalır
-    const edge = dx < 0 ? step(.7, .93, g.x / W) : step(.7, .93, 1 - g.x / W), low = step(.62, .88, g.y / H); dx *= 1 - edge; dy = dy * (1 - low * .85) - edge * .5; const m = Math.hypot(dx, dy) || 1; dx /= m; dy /= m;
+    const edge = dx < 0 ? step(.7, .93, g.x / W) : step(.7, .93, 1 - g.x / W), low = step(.62, .88, g.y / H); dx *= 1 - edge; dy = dy * (1 - low * .85) - edge * .5 * (1 - low); const m = Math.hypot(dx, dy) || 1; dx /= m; dy /= m;
     const k = this.touch ? Q.wish : this.germsNear(h, dt), L = Q.lens ||= { gx: g.x, gy: g.y, dx, dy, k, vx: 0, vy: 0, turn: 0, tip: 0, show: 0, reach: 1.85 }; if (L.show <= 0) Object.assign(L, { gx: g.x, gy: g.y, dx, dy, k });
     // Titreme süzülür: yavaşta çok, hızlıda az.
     const far = Math.hypot(g.x - L.gx, g.y - L.gy), f = this.touch ? 1 : 1 - Math.exp(-dt * (9 + far / U * 160)), q = 1 - Math.exp(-dt * 10), ox = L.gx, oy = L.gy; L.gx += (g.x - L.gx) * f; L.gy += (g.y - L.gy) * f; L.dx += (dx - L.dx) * q; L.dy += (dy - L.dy) * q; const z = Math.hypot(L.dx, L.dy) || 1; L.dx /= z; L.dy /= z;

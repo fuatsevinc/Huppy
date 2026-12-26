@@ -3175,3 +3175,7 @@ test('kaleci: kamerasız klasik oyun gittikçe hızlanır ve biter, kolay oyunu 
   const tired = mode => { const { g, t, step } = goalie(mode), seen = new Set(); g.next = 0; for (let i = 0; i < 60 * 200 && !g.over; i++) { const s = g.shots.find(s => s.t > .45 && !seen.has(s)); if (s) { seen.add(s); t.press(1, s.x, s.y); } step(); } return g; };
   const a = tired('klasik'); assert.ok(a.over, 'bitmedi'); assert.ok(a.score >= 15, `puan ${a.score}`); const b = tired('kolay'); assert.ok(b.over); assert.ok(b.t < 61); assert.ok(b.score >= 12, `puan ${b.score}`);
 });
+test('mikrop avı: mercek her ekranda ve her sürümde bütün mikroplara yetişir', () => {
+  // Alt kenara yakın orta yerde cam elin üstünde kalıyor, bileğin ortasındaki mikrop bulunamıyordu.
+  for (const mode of Object.keys(GERM_RULES)) for (const [W, H] of GERM_SIZES) { const s = basin(mode, W, H), { g } = s; for (let k = 0; k < GERM_ROUNDS; k++) { if (k) g.germsDeal(); const Q = g.germs_; for (const [x, y] of GERM_STAGES[k].spots) { const b = { x, y, x0: x, y0: y, r: 0, kind: 0, a: 0, held: 0, found: false, age: 0 }; Q.phase = 'find'; Q.bugs = [b]; s.aim(b, 150); assert.ok(b.found, `${mode} ${W}x${H} aşama ${k} ${x} ${y}`); } } }
+});
