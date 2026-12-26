@@ -1,6 +1,6 @@
 ---
-import Base from '../../../layouts/Base.astro'; import GameTile from '../../../components/GameTile.astro'; import AdSlot from '../../../components/AdSlot.astro'; import Player from '../../../components/Player.astro'; import Remember from '../../../components/Remember.astro'; import Start from '../../../components/Start.astro';
-import { catalog, CATALOG } from '../../../data/catalog.js'; import { SITE } from '../../../config/site.js'; import { texts, fill, LANGS, INFO } from '../../../i18n/index.js'; import { TOUCH } from '../../../engine/touch.js'; import { homeGroup, neighbours, crumbs } from '../../../i18n/bolumler.js'; import { SEARCH, heading, summary } from '../../../i18n/aramalar.js';
+import Base from '../../../layouts/Base.astro'; import GameTile from '../../../components/GameTile.astro'; import AdSlot from '../../../components/AdSlot.astro'; import Player from '../../../components/Player.astro'; import Remember from '../../../components/Remember.astro'; import Comments from '../../../components/Comments.astro'; import Start from '../../../components/Start.astro';
+import { catalog, CATALOG } from '../../../data/catalog.js'; import { SITE } from '../../../config/site.js'; import { texts, fill, LANGS, INFO } from '../../../i18n/index.js'; import { TOUCH } from '../../../engine/touch.js'; import { homeGroup, neighbours, crumbs } from '../../../i18n/bolumler.js'; import { APP } from '../../../i18n/uygulama.js'; import { SEARCH, heading, summary } from '../../../i18n/aramalar.js';
 export const getStaticPaths = () => LANGS.flatMap(lang => CATALOG.map(({ slug }) => ({ params: { lang, slug } })));
 const { lang, slug } = Astro.params, { ui } = texts(lang), games = catalog(lang), game = games.find(g => g.slug === slug);
 const others = neighbours(game, games, 6);
@@ -25,7 +25,8 @@ const schema = { '@context': 'https://schema.org', '@graph': [about, ...(SITE.ur
       <h2>{ui.unseen}</h2><p>{game.category === 'beden' ? ui.unseenBody : ui.unseenHand} <a href={`/${lang}/nasil-calisir/`}>{ui.moreHelp}</a></p></article>
     <AdSlot slot="game" kule />
   </div>
-  <section class="wrap"><h2>{ui.nextGame}</h2><ul class="tiles">{others.map(g => <li><GameTile game={g} /></li>)}</ul></section>
+  {!APP && <Comments game={game} />}
+  <section class="wrap sonraki"><h2>{ui.nextGame}</h2><ul class="tiles">{others.map(g => <li><GameTile game={g} /></li>)}</ul></section>
   <div class="wrap"><AdSlot slot="gameEnd" /></div>
 </main>
 <Player game={game.id} />
@@ -40,4 +41,5 @@ const schema = { '@context': 'https://schema.org', '@graph': [about, ...(SITE.ur
 .safe{font-size:15px;margin-top:16px}.stage :global(.btn){background:var(--sun);color:var(--ink);min-height:60px;border-radius:30px;font-size:19px}
 .cols{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 60px;padding-block:44px}.cols :global(.kule){width:300px;margin:110px 0 0;align-self:start}/* oyun düğmesinden en az 150 px uzak */.lead{font-size:20px;line-height:1.5}
 @media(max-width:820px){.stage .wrap,.cols{grid-template-columns:minmax(0,1fr)}.cols :global(.kule){width:100%;margin-top:28px}}
+.sonraki{margin-top:56px}
 </style>
