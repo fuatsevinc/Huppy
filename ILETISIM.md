@@ -3543,3 +3543,14 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - Fuat karar kartında "Yayınla" dedi. Kod incelendi; site testi, Cloudflare ve `android` yeşil, `ios` sırada bekliyordu.
 - **Rapor:** Sponsor olmak isteyen markalar artık siteden form gönderebiliyor. Başvurular yalnızca parolalı sayfada görünüyor.
+
+### 2026-12-26 | Claude (tanıtım videoları konuşması) | HUP-254 | Bitti, Fuat'ın görüşü bekleniyor | 60 saniyelik beş tanıtım videosu
+
+> En son tanıtım videosu revize edelim yayınlamak istiyorum 100 tane oyun tüm revize ettiğimiz bilgileri de koy 60 saniye
+
+> 5 farklı video yap
+
+- **Videolar:** genel tanıtım (dikey ve yatay), ailece ve iki kişilik, küçükler için sakin, öğreten, müzik ve hareket. Türkçe, maskot anlatır, hepsinde yayın ilkeleri var. Oyunlar 11ee6cf sürümünden yeniden çekildi.
+- **Kapsam:** Depoda kod değişmedi. Kişi adı ve sponsor geçmez. Hiçbir yerde yayınlanmadı, paylaşımı Fuat yapar.
+- **Denenmeyen:** Ses kulakla dinlenmedi, konuşmayı yazıya çeviren programla denetlendi. Gerçek telefonda izlenmedi.
+- **Rapor:** 100 oyunu ve yeni siteyi anlatan beş tanıtım videosu hazır, paylaşmak için Fuat'ın onayı bekleniyor.
