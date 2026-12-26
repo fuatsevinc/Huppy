@@ -3560,3 +3560,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Dosyalar:** `functions/api/sayac.js`, `src/server/sayac.js`, `src/server/yorum.js` (açıklama), `tests/sponsorlar.test.mjs`, `docs/sponsorlar.md`
 - **Test:** `npm test` 922 geçti, derleme tamam. Gerçek D1 üzerinde denenmedi.
 - **Rapor:** Süresi dolan sponsor başvuruları ve bakılmayan yorumlar her gün kendiliğinden silinecek, yayın için Fuat'ın onayı bekleniyor.
+
+### 2026-12-26 | Claude (sponsor videoları konuşması) | HUP-253 | Bitti, Fuat'ın görüşü bekleniyor | Sponsor bulmak için 10 kısa reklam videosu
+
+- **Videolar:** Bu kare boş, Kumandayı bırakın, Oyunda reklam yok, Ailece, 100 oyun, Oynarken öğren, Her sponsoru almıyoruz, Güven, On dil, Üç adım. Dikey 1080x1920, 18-24 saniye. Dosyalar depoda değil, proje klasöründe.
+- **Test:** Kareler gözle, konuşmalar yazıya çeviren programla kontrol edildi. İnsan kulağıyla dinlenmedi, gerçek telefonda denenmedi.
+- **Rapor:** Markaları sponsorlar sayfasına çağıran 10 kısa video hazır, paylaşmadan önce Fuat'ın izlemesi bekleniyor.
