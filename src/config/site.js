@@ -29,6 +29,9 @@ export const SPONSORS = [
   { name: 'Sarebaby', url: 'https://sarebaby.com/', w: 3, h: 3, logo: '/sponsor-logo/sarebaby-kare.png' },
 ];
 
+// Sponsor alanının fiyatı: bir karenin bir yılı kaç euro, örnek alanlar [w, h]. year: 0 olursa fiyat bölümü görünmez. Gerekçe: docs/sponsorlar.md
+export const SPONSOR_PRICE = { year: 25, sizes: [[2, 2], [4, 2], [6, 3]] };
+
 // Almanya'da § 5 DDG gereği künye (Impressum) sayfasında herkese açık görünür.
 export const LEGAL = {
   owner: 'Fuat Sevinc',                 // Siteyi işleten kişinin adı soyadı ya da şirketin tam unvanı
