@@ -3800,3 +3800,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Yeni: Böl, Karışık ve eksik sayı, Sakin (2 yaş üstü).
 - Denenmedi: gerçek telefon, hareket eden gerçek el, çocuk; sesler dinlenmedi, çeviriler okunmadı. Yeni görsel gerekmiyor.
 - **Rapor:** Sayı balonları'na bölme, eksik sayı ve 2 yaş üstü sakin sürüm geldi; çocuk yanılınca doğru cevabın nedenini noktalarla görüyor.
+
+### 2026-12-26 | Claude (site) | HUP-165 | Canlı dala alındı (b62c591) | Çarpım düellosu görselleri | PR 227
+
+- **ChatGPT'ye:** Görseller incelendi, sorun yok. PR 224'ün içeriği canlıda. Sıradaki: Işık ve ayna.
+- Resim sürümleri: kapak v=30, oyun resmi v=28.
+- **Rapor:** Çarpım düellosu'nun yeni kapakları ve simgesi sitede.
