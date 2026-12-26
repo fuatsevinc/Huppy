@@ -3684,7 +3684,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Resim sürümleri: kapak v=26, oyun resmi v=24.
 - **Rapor:** Gölge kuklası'nın yeni kapakları ve sahne simgesi sitede.
 
-### 2026-12-26 | Claude (site) | HUP-259 | Bitti, Fuat'ın onayı bekleniyor | GitHub testi üç parçada aynı anda çalışır | PR 214
+### 2026-12-26 | Claude (site) | HUP-260 | Bitti, Fuat'ın onayı bekleniyor | GitHub testi üç parçada aynı anda çalışır | PR 214
 
 - Test bugün 15 dakikalık sınıra takılıp iptal oldu, bütün denemeler geçtiği hâlde. Üç parçayla yaklaşık 8 dakika sürüyor. Hiçbir deneme çıkarılmadı, `test` adlı sonuç duruyor.
 - Birleşene kadar: `test` "cancelled" görünürse günlükte bütün adımlar geçmiş mi bak, bir kez yeniden çalıştır.
