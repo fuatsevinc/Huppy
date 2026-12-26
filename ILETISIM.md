@@ -3700,3 +3700,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **ChatGPT'ye:** Görseller incelendi, sorun yok. PR 215'in içeriği canlıda. Sıradaki: Küçük kasiyer.
 - Resim sürümleri: kapak v=27, oyun resmi v=25.
 - **Rapor:** Robotun yolu'nun yeni kapakları ve rota simgesi sitede.
+
+### 2026-12-26 | Claude (sponsor konuşması) | HUP-261 | Bitti, Fuat'ın yayın onayı bekleniyor | Emir Motors sponsor duvarında | PR 208, commit 40bd39b
+
+- **Fuat'ın komutu:** "bunun logosu da sponsorlara ekle". Commit yazısındaki HUP-259 yanlış, doğrusu HUP-261. Fiyat işinden ayrı yayınlanabilir.
+- **Test:** `npm test` 949 geçti, sponsor tarayıcı testi tamam.
+- **Rapor:** Emir Motors logosu sponsorlar sayfasının deneme sürümünde, yayın için Fuat'ın onayı bekleniyor.
