@@ -88,7 +88,7 @@ export class Touch {
 
   // ---- çizilmiş oyuncu: ayakta durur, eli ya da ayağı basılan yere uzanır
   body(g, dt) {
-    const { W, H } = g, S = g.id === 'pose' && H > W ? H * .35 : Math.min(H * .66, W * .95), hipY = H * .9 - S * .585, k = 1 - Math.exp(-dt * 14); this.S = S; this.x ??= W / 2; let p, jump = false;
+    const { W, H } = g, S = g.id === 'pose' ? g.poseBox().S : Math.min(H * .66, W * .95), hipY = H * .9 - S * .585, k = 1 - Math.exp(-dt * 14); this.S = S; this.x ??= W / 2; let p, jump = false;
     if (g.id === 'pose') p = this.puppet(g, dt, hipY, S);
     else if (g.id === 'dodge') {
       for (const q of this.points.values()) { const dx = q.x - q.x0, dy = q.y - q.y0; if (q.on && !q.swiped && Math.hypot(dx, dy) > Math.min(W, H) * .06) { q.swiped = true; Math.abs(dx) > Math.abs(dy) ? this.act(Math.sign(dx), 0) : this.act(0, dy); } else if (q.tapped) this.act(...g.dodgeTap(q.x, q.y) || [0, -1]); q.tapped = false; }
