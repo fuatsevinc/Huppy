@@ -1756,7 +1756,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Canlı dalda 8689d39, https://huppio.com/tr/oyun/tugla-tuneli/. Gerçek telefonda denenmedi, kapağı geçici.
 - **Rapor:** Topu dar tünelden geçirip yüzlerce tuğlayı kırdıran Tuğla tüneli oyunu yayında.
 - **26.12.2026 · Sorumlu ChatGPT · Başladı.** Tuğla Tüneli için topun çubuktan dar tünele girip renkli tuğlaları kırmasını gösteren 3D yatay ve kare kapak ile saydam simge hazırla. Oyun akışını incele. `tasarim/hup-156-tugla-tuneli` dalında test et, taslak PR ve doğrulanan denemeyi bu kayda ekle.
-- **Dosyalar:** `public/kapaklar/tugla-tuneli.webp`, `public/kapaklar/tugla-tuneli-kare.webp`, `public/sprites/tuğla.webp`.
+- **Dosyalar:** `public/kapaklar/tugla-tuneli.webp`, `public/kapaklar/tugla-tuneli-kare.webp`, `public/sprites/tugla.webp`.
 
 ### 2026-12-23 | Claude (robot odaları konuşması) | HUP-158 | Bitti, yayın için GitHub testi bekleniyor | Robot odaları: hatalar | PR 90
 
