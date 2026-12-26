@@ -1,5 +1,6 @@
 // Oyun kapakları. Alan 1200 x 800; kare kapakta SQUARE listesindeki bölüm kullanılır, sol alt köşe oyunun adına ayrılır.
 import { drawTruck } from '../../src/engine/depot.js';
+import { glider, island, puf, sky as cloudSky, spark as ember, tower } from '../../src/engine/beacon-art.js';
 import { drawMan } from '../../src/engine/chess.js';
 import { drawBoard, drawPiece } from '../../src/engine/checkers.js';
 import { drawEye, drawWorld } from '../../src/engine/eyes.js';
@@ -41,7 +42,7 @@ const goods = Object.fromEntries(await Promise.all(['roket', 'ayi', 'araba', 'da
 const bots = Object.fromEntries(await Promise.all(['sevinc', 'merhaba', 'tamam', 'dusun'].map(async n => { const i = new Image(); i.src = '/public/sprites/robot-' + n + '.webp'; await i.decode(); return [n, i]; })));
 const disc = (r, h, m) => new THREE.Mesh(new THREE.CylinderGeometry(r, r, h, 96), m);
 export const W = 1200, H = 800;
-export const SQUARE = { treasure: [550, 800], brick: [650, 800], sling: [640, 800], sketch: [735, 800], kick: [650, 800], keeper: [660, 800], fight: [640, 800], ball: [610, 800], slice: [610, 800], pop: [640, 800], pong: [640, 800], wave: [600, 800], mole: [600, 800], catch: [600, 800] };
+export const SQUARE = { beacon: [670, 800], treasure: [550, 800], brick: [650, 800], sling: [640, 800], sketch: [735, 800], kick: [650, 800], keeper: [660, 800], fight: [640, 800], ball: [610, 800], slice: [610, 800], pop: [640, 800], pong: [640, 800], wave: [600, 800], mole: [600, 800], catch: [600, 800] };
 const lines = c => mat(c, { metalness: .85, roughness: .1, clearcoat: 1, clearcoatRoughness: .04, emissive: c, emissiveIntensity: .3, envMap: STUDIO, envMapIntensity: .9 });
 const glow = c => new THREE.MeshBasicMaterial({ color: c, toneMapped: false });
 
@@ -105,6 +106,9 @@ export const ART = {
     const g = x.createLinearGradient(0, 0, 0, 800); g.addColorStop(0, '#3a4a8c'); g.addColorStop(.7, '#6d8fd0'); g.addColorStop(.71, '#6d7288'); g.addColorStop(1, '#4c5066'); x.fillStyle = g; x.fillRect(0, 0, 1200, 800);
     x.lineWidth = 10; x.strokeStyle = '#1c1430'; x.fillStyle = '#e9d2a8'; x.beginPath(); x.roundRect(120, 50, 960, 330, 20); x.fill(); x.stroke(); for (const y of [195, 362]) { x.fillStyle = '#b5733c'; x.beginPath(); x.roundRect(100, y, 1000, 26, 8); x.fill(); x.stroke(); }
     ['roket', 'ayi', 'araba', 'davul', 'saat', 'ordek', 'karpuz', 'futbol'].forEach((k, i) => x.drawImage(goods[k], 215 + i % 4 * 205, 62 + (i / 4 | 0) * 168, 136, 136)); x.save(); x.translate(430, 590); drawTruck(x, 500, 360, '#f0394a', '#a81f30', [{ kind: 'ayi', slot: -1, need: 2, got: 0 }, { kind: 'roket', slot: -1, need: 1, got: 1 }], { pic: k => goods[k] }); x.restore(); x.drawImage(bots.merhaba, 680, 390, 340, 340); x.drawImage(goods.ordek, 850, 600, 170, 170); }, g: G() }),
+  // Kayıp ışık: bulut denizinde yanan fener, planörle gelen Huppio, küçük bulut Puf ve üç kıvılcım.
+  beacon: () => ({ wall: null, bg(x) {
+    cloudSky(x, 1200, 800, 'gece', 1); island(x, 800, 660, 230); tower(x, 800, 660, 560, 1, .2); puf(x, 960, 600, 90, 1, 0); glider(x, 440, 330, 205, -.16, (y, a, b, s) => y.drawImage(bots.sevinc, a - s / 2, b - s / 2, s, s)); [[250, 180, 40], [600, 150, 34], [560, 520, 44]].forEach(([a, b, r], i) => ember(x, a, b, r, i, .3)); }, g: G() }),
   // Satranç: eğik tahtada taşlar, ortada şah ve at, yanda robot.
   chess: () => ({ wall: null, bg(x) {
     const g = x.createLinearGradient(0, 0, 1200, 800); g.addColorStop(0, '#2a3f96'); g.addColorStop(1, '#0f8f98'); x.fillStyle = g; x.fillRect(0, 0, 1200, 800); x.save(); x.translate(620, 450); x.rotate(-.12); const s = 150, P = (r, c) => [(c - 2.5) * s, (r - 2) * s]; drawBoard(x, -3 * s, -2.5 * s, s, 6, 1, ['#5b8fc9', '#eaf3ff', '#2d4f86']);

@@ -77,6 +77,7 @@ import '../engine/eyes.js';
 import '../engine/checkers.js';
 import '../engine/chess.js';
 import '../engine/depot.js';
+import '../engine/beacon.js';
 import '../engine/brick.js';
 import '../engine/sling.js';
 import '../engine/balloons.js';
@@ -113,6 +114,7 @@ const CONTENT = {
   pose: { slug: 'poz-ver', category: 'beden', color: '#b14bff' },
   sling: { slug: 'robot-sapani', category: 'hizli', color: '#e0561b' },
   brick: { slug: 'tugla-tuneli', category: 'hizli', color: '#c22a45' },
+  beacon: { slug: 'kayip-isik', category: 'hizli', color: '#5a4699' },
   pop: { slug: 'balon-patlat', category: 'hizli', color: '#1e7bff' },
   aim: { slug: 'renkli-balon-atisi', category: 'hizli', color: '#0a7fb0' },
   catch: { slug: 'yakala', category: 'hizli', color: '#17b169' },
