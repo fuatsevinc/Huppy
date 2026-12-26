@@ -31,7 +31,7 @@ export function liked(moods, said) {
   return [...out.values()].map(o => ({ ...o, oy: FACES.reduce((n, f) => n + o[f], 0) })).sort((a, b) => b.bayildim - a.bayildim || b.guzel - a.guzel || b.yorum - a.yorum || a.sevmedim - b.sevmedim);
 }
 
-export function page({ moods = [], said = [], queue = 0, rows, before, visits = [], opens = 0, days, sort, known, today }) {
+export function page({ moods = [], said = [], queue = 0, offers = 0, rows, before, visits = [], opens = 0, days, sort, known, today }) {
   const all = sum(rows).get('') || sum([{ tur: 0, saniye: 0, cihaz: 'telefon' }]).get(''), old = sum(before, 'oyun'), oldAll = sum(before).get('');
   const by = [...sum(rows, 'oyun')].map(([id, o]) => ({ id, name: known[id]?.name || id, ...o })), key = DEVICES.includes(sort) ? sort : sort === 'sure' ? 'saniye' : 'tur';
   by.sort((a, b) => b[key] - a[key] || b.tur - a.tur); const top = by[0]?.[key] || 1, idle = Object.entries(known).filter(([id]) => !by.some(g => g.id === id)).map(([, g]) => g.name);
@@ -40,6 +40,7 @@ export function page({ moods = [], said = [], queue = 0, rows, before, visits = 
   const head = (s, t) => `<th scope="col"${key === (s === 'hepsi' ? 'tur' : s === 'sure' ? 'saniye' : s) ? ' aria-sort="descending"' : ''}><a href="${link(days, s)}">${t}</a></th>`, period = PERIODS.find(p => p[0] === days)[1], love = liked(moods, said);
   return shell(`<header><h1>Oyun istatistikleri</h1><nav aria-label="Dönem">${PERIODS.map(([n, t]) => `<a href="${link(n, esc(sort))}"${n === days ? ' aria-current="page"' : ''}>${t}</a>`).join('')}</nav></header>
 <p class="queue${queue ? ' on' : ''}"><a href="/istatistik/yorumlar">${queue ? `${num(queue)} yorum seni bekliyor` : 'Yorumlar'}</a></p>
+<p class="queue${offers ? ' on' : ''}"><a href="/istatistik/sponsorlar">${offers ? `${num(offers)} sponsor başvurusu var` : 'Sponsor başvuruları'}</a></p>
 ${!all.tur ? '<section class="card"><h2>Bu dönemde sayılan oyun yok</h2><p>Birisi bir oyunu en az 5 saniye oynayınca burada görünür.</p></section>' : `
 <section class="tiles"><div class="card"><span>Oynanan tur</span><strong>${num(all.tur)}</strong>${oldAll ? `<small>${change(all.tur, oldAll.tur)} önceki döneme göre</small>` : ''}</div><div class="card"><span>Toplam süre</span><strong>${time(all.saniye)}</strong></div><div class="card"><span>Tur başına süre</span><strong>${time(all.saniye / all.tur)}</strong></div><div class="card"><span>Kamerasız oynanan</span><strong>%${pct(all.dokunma, all.tur)}</strong></div></section>
 <section class="card"><h2>Hangi cihazla oynanıyor</h2><div class="split">${stack(all, all.tur)}</div><ul class="legend">${DEVICES.map(d => `<li><i class="${d}"></i>${LABEL[d]} <b>${num(all[d])}</b> <span>%${pct(all[d], all.tur)}</span></li>`).join('')}</ul></section>
@@ -57,7 +58,7 @@ export const shell = (body, title) => `<!doctype html><html lang="tr"><head><met
 :root{color-scheme:light dark;--bg:#f4f2fa;--card:#fff;--ink:#191919;--soft:#666;--line:#e5e1f0;--telefon:#257de0;--bilgisayar:#f47230;--televizyon:#00b894;--tablet:#f2a600;--up:#006c10;--down:#b3261e}
 @media(prefers-color-scheme:dark){:root{--bg:#0f0d15;--card:#191919;--ink:#efefef;--soft:#a5a5a5;--line:#333;--telefon:#338ced;--bilgisayar:#e76624;--televizyon:#00a888;--tablet:#d28e05;--up:#4cc963;--down:#ff8a80}}
 *{box-sizing:border-box}body{margin:0 auto;max-width:1180px;padding:20px 16px 48px;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,sans-serif;display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
-h1{font-size:26px;margin:0}h2{font-size:18px;margin:0 0 10px}p{margin:0 0 8px;max-width:75ch}header{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center}
+h1{font-size:26px;margin:0}h2{font-size:18px;margin:0 0 10px}h3{font-size:18px;margin:0}p{margin:0 0 8px;max-width:75ch}header{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center}
 nav{display:flex;flex-wrap:wrap;gap:6px}nav a{padding:10px 14px;border-radius:20px;background:var(--card);color:inherit;text-decoration:none;border:1px solid var(--line)}nav [aria-current]{background:var(--ink);color:var(--bg);font-weight:600}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}.tiles span,.tiles small,.note,.help p{color:var(--soft)}.tiles>div>span{display:block}.tiles strong{display:block;font-size:28px;line-height:1.25}.note{font-size:14px}
 .split{display:flex;gap:2px;height:14px}.split i{min-width:2px}.split i:first-child{border-radius:4px 0 0 4px}.split i:last-child{border-radius:0 4px 4px 0}.split i:only-child{border-radius:4px}
