@@ -3340,3 +3340,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Deneme:** https://claude-kostebek-elden-gecir.huppio.pages.dev/tr/oyun/kostebek/
 - **Denenmeyen:** Gerçek telefon, vuran gerçek el, çocuk; çeviriler anadili konuşana okutulmadı.
 - **Rapor:** Köstebek'te artık sayıları sıraya dizdiren, kasklı köstebekli ve küçükler için sakin üç yeni sürüm var; el kirpiye haksız yere değmiş sayılmıyor.
+
+### 2026-12-26 | Claude (site) | HUP-246 | Canlı dala alındı (dc372d1) | Köstebek, elden geçirme | PR 189
+
+- GitHub testi ve deneme yayını birleştirmeden önce yeşildi. Gerçek telefonda denenmedi.
+- **Rapor:** Köstebek yenilendi: Usta, Sayılar ve Sakin sürümleri geldi, el artık kirpiye haksız yere değmiş sayılmıyor.
