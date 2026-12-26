@@ -1520,13 +1520,13 @@ test('tuğla tüneli: her bölümde ağız vardır ve top bütün tuğlalara ula
 });
 
 test('tuğla tüneli: topu izleyen oyuncu bütün bölümleri bitirir, üç yıldız alır; top duvarın içine girmez', () => {
-  for (const [mode, W, H] of [['kolay', 1280, 720], ['kolay', 390, 844], ['usta', 1280, 720]]) {
-    const g = wallGame(mode, W, H); g.lives = 99; let off = 0;
+  for (const [mode, W, H] of [['kolay', 1280, 720], ['kolay', 390, 844], ['usta', 1280, 720], ['sakin', 1280, 720]]) {
+    const g = wallGame(mode, W, H), got = new Set(), take = g.brickTake; if (mode !== 'sakin') g.lives = 99; g.brickTake = function (o, P) { got.add(o.kind); take.call(this, o, P); }; let off = 0;
     while (!g.over && g.t < 1500) {
       const S = g.brick_, b = S.balls.filter(b => b.vy > 0).sort((a, b) => b.y - a.y)[0]; if (Math.random() < .03) off = Math.random() * 4 - 2; g.update(1 / 60, putPad(g, b ? b.x + off : S.mouths[0].x));
       for (const b of S.balls) { assert.ok(b.x > 0 && b.x < COLS && b.y > 0, `${mode} ${b.x} ${b.y}`); if (b.y < ROWS) assert.notEqual(S.g[Math.floor(b.y) * COLS + Math.floor(b.x)], WALL, `${mode} bölüm ${S.k}`); }
     }
-    assert.ok(g.over, `${mode} bitmedi`); assert.equal(g.stars.filter(v => g.score >= v).length, 3); assert.equal(g.score, g.stars[2]);
+    assert.ok(g.over, `${mode} bitmedi`); assert.equal(g.stars.filter(v => g.score >= v).length, 3); assert.ok(g.score > g.stars[2]); assert.ok(got.size >= 3, `${mode} hediye: ${[...got]}`); assert.ok(g.t < 900, `${mode} çok uzun ${g.t | 0}`); (globalThis.wallTimes ||= []).push([mode, W, g.t | 0]);
   }
 });
 
@@ -1547,6 +1547,27 @@ test('tuğla tüneli: parmak, fare ve ok tuşları çubuğu götürür; ekran d�
 
 test('tuğla tüneli: tahta ve çubuk ekrana sığar', () => {
   for (const [W, H] of [[1280, 720], [1280, 640], [1280, 590], [640, 1280], [720, 1280], [390, 844], [720, 960], [960, 720]]) { const g = wallGame('kolay', W, H), P = g.brickPlace(), m = `${W}x${H}`; assert.ok(P.x >= 0 && P.x + P.w <= W, m); assert.ok(P.y > 0 && P.y + (P.pad + 1) * P.s <= H * (H > W ? .915 : .89), m); if (W > H) assert.ok(P.x + P.w <= W * .73 && P.x > g.U * .23, m); else assert.ok(P.y > g.U * .22, m); }
+});
+test('tuğla tüneli: yan tutulan telefonda tahta düğmelerin altında kalmaz', () => {
+  const w = globalThis.innerWidth, h = globalThis.innerHeight; Object.assign(globalThis, { innerWidth: 844, innerHeight: 390 }); try { const g = wallGame('kolay', 1280, 590), P = g.brickPlace(); assert.ok(P.x + P.w <= 1280 - 590 * .85); assert.ok(P.x > 590 * .23); } finally { Object.assign(globalThis, { innerWidth: w, innerHeight: h }); }
+});
+test('tuğla tüneli: hediyeler düşer, çubukla yakalanınca işe yarar, kaçınca bir şey olmaz', () => {
+  const at = (kind, miss) => { const g = wallGame('kolay'), S = g.brick_; for (let i = 0; i < 100; i++) g.update(1 / 60, putPad(g, 18)); S.balls = [{ x: 5, y: 15, vx: 0, vy: 0, held: true, trail: [] }]; S.hold = 99; S.gifts = [{ kind, x: miss ? 34 : 18, y: ROWS + 2, t: 0 }]; for (let i = 0; i < 150; i++) g.update(1 / 60, putPad(g, 18)); return { g, S }; };
+  let s = at('uzun'); assert.equal(s.g.brickWide(), BRICKING.kolay.pad * 1.45); s.S.wide = .001; s.g.update(1 / 60, []); assert.equal(s.g.brickWide(), BRICKING.kolay.pad);
+  s = at('kalkan'); assert.equal(s.S.shield, 1); const P = s.g.brickPlace(); s.S.balls = [{ x: 3, y: P.pad, vx: 0, vy: 15, trail: [] }]; for (let i = 0; i < 20; i++) s.g.update(1 / 60, putPad(s.g, 30)); assert.equal(s.S.shield, 0); assert.equal(s.g.lives, 3); assert.ok(s.S.balls[0].vy < 0, 'kalkan topu geri yollamalı'); s.S.balls = [{ x: 3, y: P.pad, vx: 0, vy: 15, trail: [] }]; for (let i = 0; i < 40; i++) s.g.update(1 / 60, putPad(s.g, 30)); assert.equal(s.g.lives, 2, 'kalkan bir kez kurtarır');
+  s = at('toplar'); assert.ok(s.S.balls.length >= 3); const lost = at('uzun', true); assert.equal(lost.S.wide, 0); assert.equal(lost.S.gifts.length, 0); assert.equal(lost.g.lives, 3);
+  const g = wallGame('kolay'), S = g.brick_; S.balls[0].held = false; const kinds = []; S.g.forEach((v, i) => { if (v === BRICK && kinds.length < 5) { g.brickCrack(i, S.balls[0]); if (S.gifts.length) kinds.push(S.gifts.pop().kind); } }); assert.ok(kinds.length >= 3); kinds.forEach((k, i) => assert.notEqual(k, kinds[i - 1]));
+});
+test('tuğla tüneli: sarı ok topun ineceği yeri doğru gösterir', () => {
+  const g = wallGame('kolay'), S = g.brick_, P = g.brickPlace(); for (const vx of [-14, -6, 0, 9, 14]) { S.hold = 0; const b = { x: 20, y: ROWS + 2, vx, vy: 9, in: true, trail: [] }; S.balls = [b]; S.dry = 0; let last = b.x, first = null; for (let i = 0; i < 200 && b.vy > 0; i++) { if (i === 12) first = g.brickLanding(b, P); last = b.x; g.brickMove(b, 1 / 60, P); if (b.y > P.pad - R_) break; } assert.ok(Math.abs(first - last) < 2.2, `${vx}: ${first} ${last}`); }
+});
+const R_ = .42;
+test('tuğla tüneli: sakinde top hiç düşmez, can yoktur; kıpırdamayan da takılmaz', () => {
+  const g = wallGame('sakin'); assert.equal(g.lives, 0); for (let i = 0; i < 60 * 90; i++) { g.update(1 / 60, putPad(g, 0)); assert.ok(g.brick_.balls.length || g.brick_.done, 'top düştü'); } assert.ok(!g.over); assert.ok(g.score > 0);
+});
+test('tuğla tüneli: bölüm bitince kalan can puan verir, on dilde yazısı var', async () => {
+  const g = wallGame('usta'), S = g.brick_; S.g.forEach((v, i) => { if (v >= BRICK) g.brickCrack(i, null); }); const was = g.score; S.done = .001; S.left = 1; S.g[COLS + 1] = BRICK; for (let i = 0; i < 70; i++) g.update(1 / 60, []); assert.equal(g.score, was + 1 + 30);
+  for (const l of ['tr', 'de', 'en', 'fr', 'es', 'it', 'nl', 'pt', 'vi', 'ja']) { const t = (await import(`../src/i18n/diller/${l}.js`)).default; assert.equal(new Set(t.play.brickGifts).size, 4, l); assert.match(t.play.brickLives, /\{n\}/); assert.deepEqual(Object.keys(t.play.versions.brick), ['kolay', 'usta', 'sakin']); assert.equal(t.games.brick.tips.length, 7); }
 });
 
 test('ses: oyunların istediği her efekt var, her oyunun fon müziği bellidir', () => {
