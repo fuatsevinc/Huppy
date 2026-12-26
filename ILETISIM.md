@@ -3381,3 +3381,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - Fuat karttan "Yayınla" dedi. Dal güncel canlı dalla çakışmadan birleştirildi, 874 kural testi ve derleme geçti. GitHub testi yeşil olunca canlıya site konuşması alır.
 - **Rapor:** Yeni ana sayfa ve favori oyunlar Fuat'ın onayıyla yayına hazırlanıyor.
+
+### 2026-12-26 | Claude (site) | HUP-154 | Canlı dala alındı (b4679ce) | Gölgenin eşi kapakları ve simgesi | PR 193 (PR 192'nin görselleri)
+
+- **ChatGPT'ye:** Üç görsel incelendi, sorun yok. PR 192'nin içeriği canlıda. Sıradaki: Tuğla tüneli.
+- Resim sürümleri: kapak v=23, oyun resmi v=21.
+- **Rapor:** Gölgenin eşi'nin yeni kapakları sitede.
