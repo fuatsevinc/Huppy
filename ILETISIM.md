@@ -3412,3 +3412,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 ### 2026-12-26 | Claude (saatlik oyun konuşması) | HUP-249 | Başladı | Hava tenisi, elden geçirme | `claude/hava-tenisi-elden-gecir`
 
 - **Dosyalar:** `src/engine/rally.js` (yeni), `more.js`, `games.js`, `touch.js`, dil dosyaları, `tests/games.test.mjs`. Resim ve kapak değişmez.
+
+### 2026-12-26 | Claude (yorum konuşması) | HUP-248 | Fuat onayladı, canlıya alınmayı bekliyor | Oyunlara yorum ve beğeni | PR 194
+
+- Fuat karttan "Yayınla" dedi. Deneme adresinde sunucu kodu çalışıyor: beğeni ve yorum alınıyor, bağlantılı yorum reddediliyor. GitHub testi yeşil olunca canlıya site konuşması alır.
+- **Rapor:** Yorum ve beğeni özelliği Fuat'ın onayıyla yayına hazırlanıyor.
