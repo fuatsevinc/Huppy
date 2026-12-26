@@ -3188,3 +3188,12 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 ### 2026-12-26 | Claude (saatlik oyun konuşması) | HUP-240 | Başladı | Poz ver, elden geçirme | `claude/poz-elden-gecir`
 
 - Dosyalar: `src/engine/body.js` (yalnızca Poz ver bölümü), yeni `src/engine/posing.js`, `src/engine/touch.js` (kukla), dil dosyaları, testler. 572eac6'dan başladı.
+
+### 2026-12-26 | Claude (saatlik oyun konuşması) | HUP-240 | Bitti, yayın için GitHub testi bekleniyor | Poz ver, elden geçirme | PR 175
+
+- **Karşılaştırma:** Hole in the Wall (Kinect) incelemelerinde şikâyet, doğru durunca bile sayılmaması ve nedenin anlaşılmaması (gamezone.com, gamerant.com). Nex Copy Cat Deluxe'te bir aile, dikkatle taklit eden çocuğun daha az puan aldığını yazmış (feedback.nexplayground.com). Bizde her uzuv ayrı yeşerir, eksik olanın yeri oyuncunun üstünde çizilir, süre bitince neyin kaldığı yazar.
+- **Düzelen:** Karttan taşan kollar, düğmelerin altına giren kart, görüntünün dışına uzanma isteği, titreyince sönen yeşil.
+- **Yeni:** On altı adlı poz, Kolay ve Dans sürümleri.
+- **Deneme:** https://claude-poz-elden-gecir.huppio.pages.dev/tr/oyun/poz-ver/
+- **Denenmeyen:** Gerçek telefon, canlı kamera, çocuk; çeviriler anadili konuşana okutulmadı.
+- **Rapor:** Poz ver'e on altı poz, kolay ve dans sürümleri geldi; yanlış duran kolun ya da bacağın nereye gideceği artık ekranda çiziliyor.
