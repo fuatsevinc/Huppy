@@ -24,6 +24,11 @@ export default {
     unseenHand: 'Place la lumière devant toi, pas derrière, et reste à une longueur de bras de la caméra. Ta main doit être dans l’image.',
     moreHelp: 'Plus d’aide', nextGame: 'Jeu suivant', platform: 'Navigateur web',
     lost: 'Page introuvable', lostHead: 'Cette page n’existe pas', lostText: 'L’adresse a peut-être changé. Essaie plutôt :',
+    // Hatırlanan oyunlar ve arama
+    mine: 'Tes jeux', mineNote: 'Ceux auxquels tu joues le plus sont devant', fav: 'Ton préféré',
+    remember: 'On se souvient de tes jeux ?', rememberText: 'Les jeux auxquels tu joues le plus seront tout en haut de la page d’accueil. Cela reste uniquement sur cet appareil et ne nous est pas envoyé.',
+    rememberYes: 'Oui, s’en souvenir', rememberOn: 'C’est fait ! Au fil de tes parties, tes jeux préférés apparaîtront en haut de la page d’accueil.', rememberFail: 'Ce navigateur ne permet pas de s’en souvenir.', forget: 'Oublier', forgot: 'C’est oublié. Ta liste de jeux n’est plus sur cet appareil.',
+    search: 'Chercher un jeu', found: 'Jeux trouvés : {n}', none: 'Aucun jeu trouvé avec ce nom. Essaie un autre mot.', seeAll: 'Tout voir', showAll: 'Afficher tous les jeux ({n})',
   },
   tv: {
     description: 'Joue aux jeux à la caméra sur ta télé, à distance, avec la main ou la télécommande.',
@@ -921,6 +926,7 @@ export default {
 <p>Le site s’ouvre dans la langue du pays où tu te trouves. Pour cela, le serveur utilise le code du pays déduit de ton adresse IP et, dans les pays qui ont plusieurs langues officielles, la langue réglée dans ton navigateur. Nous n’enregistrons pas ces informations. Si tu choisis toi-même la langue dans le menu, ton choix est conservé un an dans un cookie nommé « dil ». La base légale est notre intérêt légitime à proposer le site dans une langue que tu comprends (art. 6, par. 1, point f du RGPD). Le cookie est nécessaire à la fonction que tu as demandée (§ 25 al. 2 n° 2 TDDDG).</p>
 <h2>Ce qui est enregistré sur ton appareil</h2>
 <p>Tes records, ton réglage du son et ton choix de cookies se trouvent dans le stockage local de ton navigateur. Un record n’est écrit que lorsque tu termines une partie, les choix du son et des cookies seulement quand tu les fais. Aucun ne contient de numéro permettant de t’identifier. Ils sont nécessaires aux fonctions que tu as demandées (§ 25 al. 2 n° 2 TDDDG). Si tu effaces les données de ton navigateur, ils sont effacés aussi.</p>
+<p>Si tu appuies sur « Oui, s’en souvenir », nous gardons aussi sur ton appareil le nom de chaque jeu, la durée approximative de tes parties et le dernier jour où tu y as joué, pour placer devant les jeux auxquels tu joues le plus. Rien de cela n’est enregistré avant. La liste ne nous est pas envoyée et tu peux l’effacer à tout moment avec le bouton « Oublier » de la page d’accueil.</p>
 <h2>Journaux du serveur</h2>
 <p>Le site est diffusé par les serveurs de Cloudflare, Inc. (États-Unis). Pour la sécurité et la recherche d’erreurs, Cloudflare peut conserver brièvement des données techniques comme l’adresse IP et le type de navigateur. La base légale est notre intérêt légitime à faire fonctionner le site en sécurité (art. 6, par. 1, point f du RGPD). Détails : <a href="https://www.cloudflare.com/privacypolicy/">politique de confidentialité de Cloudflare</a>.</p>
 <h2>Compteur de parties</h2>
@@ -941,7 +947,7 @@ export default {
       html: `<p>Dernière mise à jour : {updated}</p>
 <h2>Toujours utilisés</h2>
 <p>Ce ne sont pas des cookies, mais des données dans le stockage local de ton navigateur. Elles ne nous sont pas envoyées.</p>
-<ul><li><strong>rekor-…</strong> Ton meilleur score dans chaque jeu.</li><li><strong>ses</strong> Ton choix si tu as coupé ou activé le son.</li><li><strong>reklam-izni</strong> Ton choix pour les cookies publicitaires.</li></ul>
+<ul><li><strong>rekor-…</strong> Ton meilleur score dans chaque jeu.</li><li><strong>ses</strong> Ton choix si tu as coupé ou activé le son.</li><li><strong>oyunlarim</strong> Si tu as choisi « Oui, s’en souvenir » : tes jeux, la durée approximative et le dernier jour de jeu. Le bouton « Oublier » l’efface.</li><li><strong>reklam-izni</strong> Ton choix pour les cookies publicitaires.</li></ul>
 <h2>Si tu choisis toi-même la langue</h2>
 <ul><li><strong>dil</strong> La langue choisie dans le menu. C’est un cookie. Il reste un an et est envoyé à notre serveur pour que le site s’ouvre dans la même langue la prochaine fois.</li></ul>
 <h2>Utilisés si tu acceptes</h2>

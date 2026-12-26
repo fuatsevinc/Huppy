@@ -24,6 +24,11 @@ export default {
     unseenHand: 'Zorg voor licht vóór je en niet achter je, en blijf op een armlengte van de camera. Je hand moet in beeld zijn.',
     moreHelp: 'Meer hulp', nextGame: 'Volgende spelletje', platform: 'Webbrowser',
     lost: 'Pagina niet gevonden', lostHead: 'Deze pagina bestaat niet', lostText: 'Misschien is het adres veranderd. Probeer een van deze:',
+    // Hatırlanan oyunlar ve arama
+    mine: 'Jouw spelletjes', mineNote: 'Wat je het meest speelt staat vooraan', fav: 'Jouw favoriet',
+    remember: 'Zullen we je spelletjes onthouden?', rememberText: 'De spelletjes die je het meest speelt, staan dan bovenaan op de startpagina. Dit blijft alleen op dit apparaat en wordt niet naar ons gestuurd.',
+    rememberYes: 'Ja, onthouden', rememberOn: 'Gelukt! Als je speelt, verschijnen je favorieten bovenaan op de startpagina.', rememberFail: 'Deze browser staat onthouden niet toe.', forget: 'Vergeten', forgot: 'Vergeten. Je lijst met spelletjes staat niet meer op dit apparaat.',
+    search: 'Zoek een spelletje', found: 'Gevonden spelletjes: {n}', none: 'Geen spelletje met die naam gevonden. Probeer een ander woord.', seeAll: 'Alles bekijken', showAll: 'Toon alle spelletjes ({n})',
   },
   tv: {
     description: 'Speel cameraspelletjes op je tv, van een afstand met je hand of met de afstandsbediening.',
@@ -921,6 +926,7 @@ export default {
 <p>De site opent in de taal van het land waar je bent. Daarvoor gebruikt de server de landcode die uit je IP-adres wordt afgeleid en, in landen met meerdere officiële talen, ook de taalinstelling van je browser. We slaan deze gegevens niet op. Kies je zelf een taal in het menu, dan wordt je keuze een jaar bewaard in een cookie met de naam ‘dil’. De rechtsgrond is ons gerechtvaardigd belang om de site aan te bieden in een taal die je begrijpt (art. 6 lid 1 onder f AVG). De cookie is nodig voor de functie waar je om vroeg (§ 25 lid 2 nr. 2 TDDDG).</p>
 <h2>Wat op je apparaat wordt bewaard</h2>
 <p>Je records, je geluidsinstelling en je cookiekeuze staan in de lokale opslag van je browser. Een record wordt pas geschreven als je een spel afmaakt, de keuzes voor geluid en cookies pas als je ze maakt. Geen van deze gegevens bevat een nummer waarmee je te herkennen bent. Ze zijn nodig voor de functies waar je om vroeg (§ 25 lid 2 nr. 2 TDDDG). Wis je je browsergegevens, dan worden ze ook gewist.</p>
+<p>Als je op “Ja, onthouden” drukt, bewaren we op je apparaat ook de naam van elk spelletje, ongeveer hoelang je het speelde en de laatste dag waarop je speelde. Zo staan de spelletjes die je het meest speelt vooraan. Voordat je op de knop drukt, wordt hiervan niets opgeslagen. De lijst wordt niet naar ons gestuurd en je kunt haar altijd wissen met de knop “Vergeten” op de startpagina.</p>
 <h2>Serverlogboeken</h2>
 <p>De site wordt geleverd via servers van Cloudflare, Inc. (VS). Voor de veiligheid en om fouten te vinden kan Cloudflare technische gegevens zoals IP-adres en browsertype korte tijd bewaren. De rechtsgrond is ons gerechtvaardigd belang bij een veilige werking van de site (art. 6 lid 1 onder f AVG). Meer informatie: <a href="https://www.cloudflare.com/privacypolicy/">privacyverklaring van Cloudflare</a>.</p>
 <h2>Spelteller</h2>
@@ -941,7 +947,7 @@ export default {
       html: `<p>Laatst bijgewerkt: {updated}</p>
 <h2>Altijd in gebruik</h2>
 <p>Dit zijn geen cookies, maar gegevens in de lokale opslag van je browser. Ze worden niet naar ons gestuurd.</p>
-<ul><li><strong>rekor-…</strong> Je hoogste score in elk spelletje.</li><li><strong>ses</strong> Je keuze als je het geluid uit- of aanzette.</li><li><strong>reklam-izni</strong> Je keuze over advertentiecookies.</li></ul>
+<ul><li><strong>rekor-…</strong> Je hoogste score in elk spelletje.</li><li><strong>ses</strong> Je keuze als je het geluid uit- of aanzette.</li><li><strong>oyunlarim</strong> Als je “Ja, onthouden” koos: de spelletjes die je speelde, ongeveer hoelang en de laatste speeldag. De knop “Vergeten” wist dit.</li><li><strong>reklam-izni</strong> Je keuze over advertentiecookies.</li></ul>
 <h2>Als je zelf de taal kiest</h2>
 <ul><li><strong>dil</strong> De taal die je in het menu koos. Dit is een cookie. Hij blijft een jaar staan en wordt naar onze server gestuurd, zodat de site de volgende keer in dezelfde taal opent.</li></ul>
 <h2>In gebruik als je toestemming geeft</h2>

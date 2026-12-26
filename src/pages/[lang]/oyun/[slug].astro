@@ -1,5 +1,5 @@
 ---
-import Base from '../../../layouts/Base.astro'; import GameTile from '../../../components/GameTile.astro'; import AdSlot from '../../../components/AdSlot.astro'; import Player from '../../../components/Player.astro'; import Start from '../../../components/Start.astro';
+import Base from '../../../layouts/Base.astro'; import GameTile from '../../../components/GameTile.astro'; import AdSlot from '../../../components/AdSlot.astro'; import Player from '../../../components/Player.astro'; import Remember from '../../../components/Remember.astro'; import Start from '../../../components/Start.astro';
 import { catalog, CATALOG } from '../../../data/catalog.js'; import { SITE } from '../../../config/site.js'; import { texts, fill, LANGS, INFO } from '../../../i18n/index.js'; import { TOUCH } from '../../../engine/touch.js'; import { homeGroup, neighbours, crumbs } from '../../../i18n/bolumler.js'; import { SEARCH, heading, summary } from '../../../i18n/aramalar.js';
 export const getStaticPaths = () => LANGS.flatMap(lang => CATALOG.map(({ slug }) => ({ params: { lang, slug } })));
 const { lang, slug } = Astro.params, { ui } = texts(lang), games = catalog(lang), game = games.find(g => g.slug === slug);
@@ -17,6 +17,7 @@ const schema = { '@context': 'https://schema.org', '@graph': [about, ...(SITE.ur
     <div><p class="path"><a href={group.url}>{group.name}</a></p><h1>{game.name}</h1><p class="how">{game.how}{stop || '.'}</p>{(game.goal || game.category === 'beden') && <p class="goal">{[game.goal, game.category === 'beden' && ui.wholeBody].filter(Boolean).join(' · ')}</p>}<Start touch={TOUCH.has(game.id)} />
       <p class="safe">{ui.safe}</p></div>
   </div></section>
+  <div class="wrap"><Remember after /></div>
   <div class="wrap cols">
     <article class="prose">{asked && <h2 class="asked">{asked}</h2>}<p class="lead">{game.about}</p>
       <h2>{ui.howTo}</h2><ol>{game.steps.map(s => <li>{s}</li>)}</ol>

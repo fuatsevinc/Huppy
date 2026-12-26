@@ -24,6 +24,11 @@ export default {
     unseenHand: 'Deixe a luz na sua frente, não atrás, e fique à distância de um braço da câmera. Sua mão precisa aparecer na imagem.',
     moreHelp: 'Mais ajuda', nextGame: 'Próximo jogo', platform: 'Navegador web',
     lost: 'Página não encontrada', lostHead: 'Esta página não existe', lostText: 'O endereço pode ter mudado. Tente um destes:',
+    // Hatırlanan oyunlar ve arama
+    mine: 'Seus jogos', mineNote: 'Os que você mais joga vêm primeiro', fav: 'Seu favorito',
+    remember: 'Vamos lembrar dos seus jogos?', rememberText: 'Os jogos que você mais joga ficam no topo da página inicial. Isso fica só neste aparelho e não é enviado para nós.',
+    rememberYes: 'Sim, lembrar', rememberOn: 'Pronto! Conforme você joga, seus favoritos aparecem no topo da página inicial.', rememberFail: 'Este navegador não permite lembrar os jogos.', forget: 'Esquecer', forgot: 'Esquecido. Sua lista de jogos não está mais neste aparelho.',
+    search: 'Buscar um jogo', found: 'Jogos encontrados: {n}', none: 'Não achamos um jogo com esse nome. Tente outra palavra.', seeAll: 'Ver todos', showAll: 'Mostrar todos os jogos ({n})',
   },
   tv: {
     description: 'Jogue com a câmera na TV, de longe, com a mão ou com o controle remoto.',
@@ -921,6 +926,7 @@ export default {
 <p>O site abre no idioma do país onde você está. Para isso, o servidor usa o código do país obtido a partir do seu endereço IP e, em países com mais de um idioma oficial, também o idioma do seu navegador. Não guardamos essas informações. Se você escolher o idioma no menu, a escolha fica guardada por um ano em um cookie chamado “dil”. A base legal é nosso interesse legítimo em oferecer o site em um idioma que você entenda (art. 6.º, n.º 1, alínea f do RGPD). O cookie é necessário para a função que você pediu (§ 25, n.º 2, item 2 da TDDDG).</p>
 <h2>O que fica guardado no seu aparelho</h2>
 <p>Seus recordes, o ajuste de som e a escolha de cookies ficam no armazenamento local do navegador. Um recorde só é gravado quando você termina um jogo; o som e os cookies, só quando você escolhe. Nada disso contém um número que identifique você. São necessários para as funções que você pediu (§ 25, n.º 2, item 2 da TDDDG). Se você apagar os dados do navegador, eles também são apagados.</p>
+<p>Se você tocar em “Sim, lembrar”, também guardamos no seu aparelho o nome de cada jogo, mais ou menos quanto tempo você jogou e o último dia em que jogou, para colocar na frente os jogos que você mais joga. Nada disso é gravado antes de você tocar no botão. A lista não é enviada para nós, e você pode apagá-la quando quiser com o botão “Esquecer” na página inicial.</p>
 <h2>Registros do servidor</h2>
 <p>O site é publicado pelos servidores da Cloudflare, Inc. (EUA). Por segurança e para encontrar erros, a Cloudflare pode guardar por pouco tempo dados técnicos como endereço IP e tipo de navegador. A base legal é nosso interesse legítimo no funcionamento seguro do site (art. 6.º, n.º 1, alínea f do RGPD). Detalhes: <a href="https://www.cloudflare.com/privacypolicy/">política de privacidade da Cloudflare</a>.</p>
 <h2>Contador de partidas</h2>
@@ -941,7 +947,7 @@ export default {
       html: `<p>Última atualização: {updated}</p>
 <h2>Sempre em uso</h2>
 <p>Não são cookies, e sim dados no armazenamento local do navegador, e não são enviados para nós.</p>
-<ul><li><strong>rekor-…</strong> Sua maior pontuação em cada jogo.</li><li><strong>ses</strong> Sua escolha se você desligou ou ligou o som.</li><li><strong>reklam-izni</strong> Sua escolha sobre cookies de publicidade.</li></ul>
+<ul><li><strong>rekor-…</strong> Sua maior pontuação em cada jogo.</li><li><strong>ses</strong> Sua escolha se você desligou ou ligou o som.</li><li><strong>oyunlarim</strong> Se você escolheu “Sim, lembrar”: os jogos que jogou, o tempo aproximado e o último dia de jogo. O botão “Esquecer” apaga tudo.</li><li><strong>reklam-izni</strong> Sua escolha sobre cookies de publicidade.</li></ul>
 <h2>Se você escolher o idioma</h2>
 <ul><li><strong>dil</strong> O idioma escolhido no menu. Este é um cookie. Ele dura um ano e é enviado ao nosso servidor para o site abrir no mesmo idioma da próxima vez.</li></ul>
 <h2>Em uso se você permitir</h2>

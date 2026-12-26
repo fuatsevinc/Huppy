@@ -24,6 +24,11 @@ export default {
     unseenHand: 'Das Licht sollte vor dir sein, nicht hinter dir. Bleib etwa eine Armlänge von der Kamera entfernt. Deine Hand muss im Bild sein.',
     moreHelp: 'Mehr Hilfe', nextGame: 'Nächstes Spiel', platform: 'Webbrowser',
     lost: 'Seite nicht gefunden', lostHead: 'Diese Seite gibt es nicht', lostText: 'Vielleicht hat sich die Adresse geändert. Probier eins davon:',
+    // Hatırlanan oyunlar ve arama
+    mine: 'Deine Spiele', mineNote: 'Was du am meisten spielst, steht vorn', fav: 'Dein Favorit',
+    remember: 'Sollen wir uns deine Spiele merken?', rememberText: 'Die Spiele, die du am meisten spielst, stehen dann ganz oben auf der Startseite. Das bleibt nur auf diesem Gerät und wird nicht an uns gesendet.',
+    rememberYes: 'Ja, merken', rememberOn: 'Alles klar! Wenn du spielst, erscheinen deine Favoriten oben auf der Startseite.', rememberFail: 'Dieser Browser erlaubt das Merken nicht.', forget: 'Vergessen', forgot: 'Vergessen. Deine Spieleliste ist nicht mehr auf diesem Gerät.',
+    search: 'Spiel suchen', found: 'Gefundene Spiele: {n}', none: 'Kein Spiel mit diesem Namen gefunden. Versuch ein anderes Wort.', seeAll: 'Alle ansehen', showAll: 'Alle Spiele zeigen ({n})',
   },
   tv: {
     description: 'Spiele Kameraspiele auf dem Fernseher, aus der Ferne mit der Hand oder mit der Fernbedienung.',
@@ -921,6 +926,7 @@ export default {
 <p>Die Seite öffnet sich in der Sprache des Landes, in dem du dich befindest. Dafür verwendet der Server den aus deiner IP-Adresse ermittelten Ländercode und in Ländern mit mehreren Amtssprachen auch die Spracheinstellung deines Browsers. Wir speichern diese Angaben nicht. Wählst du die Sprache im Menü selbst, wird deine Auswahl ein Jahr lang im Cookie „dil“ gespeichert. Rechtsgrundlage ist unser berechtigtes Interesse, die Seite in einer für dich verständlichen Sprache anzubieten (Art. 6 Abs. 1 lit. f DSGVO). Das Cookie ist für die von dir gewünschte Funktion erforderlich (§ 25 Abs. 2 Nr. 2 TDDDG).</p>
 <h2>Was auf deinem Gerät gespeichert wird</h2>
 <p>Deine Rekorde, deine Toneinstellung und deine Cookie-Auswahl liegen im lokalen Speicher deines Browsers. Ein Rekord wird erst gespeichert, wenn du ein Spiel beendest, Ton- und Cookie-Auswahl erst, wenn du sie triffst. Nichts davon enthält eine Kennung, die dich identifiziert. Die Einträge sind für die von dir gewünschten Funktionen erforderlich (§ 25 Abs. 2 Nr. 2 TDDDG). Löschst du deine Browserdaten, werden auch sie gelöscht.</p>
+<p>Wenn du auf „Ja, merken“ tippst, speichern wir auf deinem Gerät außerdem den Namen jedes Spiels, ungefähr wie lange du es gespielt hast und den Tag, an dem du es zuletzt gespielt hast. So stehen deine meistgespielten Spiele vorn. Vorher wird nichts davon gespeichert. Die Liste wird nicht an uns gesendet, und du kannst sie jederzeit mit „Vergessen“ auf der Startseite löschen.</p>
 <h2>Server-Protokolle</h2>
 <p>Die Seite wird über Server von Cloudflare, Inc. (USA) ausgeliefert. Cloudflare kann zur Sicherheit und Fehlersuche technische Daten wie IP-Adresse und Browsertyp kurzzeitig speichern. Rechtsgrundlage ist unser berechtigtes Interesse am sicheren Betrieb der Seite (Art. 6 Abs. 1 lit. f DSGVO). Einzelheiten: <a href="https://www.cloudflare.com/privacypolicy/">Datenschutzerklärung von Cloudflare</a>.</p>
 <h2>Spielzähler</h2>
@@ -941,7 +947,7 @@ export default {
       html: `<p>Letzte Aktualisierung: {updated}</p>
 <h2>Immer verwendet</h2>
 <p>Das sind keine Cookies, sondern Einträge im lokalen Speicher deines Browsers. Sie werden nicht an uns gesendet.</p>
-<ul><li><strong>rekor-…</strong> Deine höchste Punktzahl in jedem Spiel.</li><li><strong>ses</strong> Deine Auswahl, wenn du den Ton aus- oder eingeschaltet hast.</li><li><strong>reklam-izni</strong> Deine Auswahl zu Werbe-Cookies.</li></ul>
+<ul><li><strong>rekor-…</strong> Deine höchste Punktzahl in jedem Spiel.</li><li><strong>ses</strong> Deine Auswahl, wenn du den Ton aus- oder eingeschaltet hast.</li><li><strong>oyunlarim</strong> Wenn du „Ja, merken“ gewählt hast: deine gespielten Spiele, die ungefähre Dauer und der letzte Spieltag. „Vergessen“ löscht den Eintrag.</li><li><strong>reklam-izni</strong> Deine Auswahl zu Werbe-Cookies.</li></ul>
 <h2>Wenn du die Sprache selbst wählst</h2>
 <ul><li><strong>dil</strong> Die Sprache, die du im Menü gewählt hast. Das ist ein Cookie. Es bleibt ein Jahr und wird an unseren Server gesendet, damit sich die Seite beim nächsten Mal in derselben Sprache öffnet.</li></ul>
 <h2>Verwendet, wenn du zustimmst</h2>

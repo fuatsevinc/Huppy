@@ -24,6 +24,11 @@ export default {
     unseenHand: 'Để ánh sáng ở phía trước, không ở phía sau, và đứng cách camera khoảng một cánh tay. Bàn tay phải nằm trong khung hình.',
     moreHelp: 'Trợ giúp thêm', nextGame: 'Trò tiếp theo', platform: 'Trình duyệt web',
     lost: 'Không tìm thấy trang', lostHead: 'Trang này không tồn tại', lostText: 'Có thể địa chỉ đã thay đổi. Hãy thử một trong các trang sau:',
+    // Hatırlanan oyunlar ve arama
+    mine: 'Trò chơi của bạn', mineNote: 'Trò bạn chơi nhiều nhất đứng đầu', fav: 'Bạn thích nhất',
+    remember: 'Ghi nhớ trò chơi của bạn nhé?', rememberText: 'Những trò bạn chơi nhiều nhất sẽ nằm ở đầu trang chủ. Thông tin này chỉ ở trên thiết bị này và không được gửi cho chúng tôi.',
+    rememberYes: 'Có, hãy nhớ', rememberOn: 'Xong! Khi bạn chơi, các trò yêu thích sẽ hiện ở đầu trang chủ.', rememberFail: 'Trình duyệt này không cho phép ghi nhớ.', forget: 'Quên đi', forgot: 'Đã quên. Danh sách trò chơi của bạn không còn trên thiết bị này.',
+    search: 'Tìm trò chơi', found: 'Số trò tìm thấy: {n}', none: 'Không tìm thấy trò chơi nào có tên đó. Hãy thử từ khác.', seeAll: 'Xem tất cả', showAll: 'Hiện tất cả trò chơi ({n})',
   },
   tv: {
     description: 'Chơi trò chơi camera trên màn hình TV, từ xa, bằng tay hoặc điều khiển.',
@@ -921,6 +926,7 @@ export default {
 <p>Trang mở bằng ngôn ngữ của quốc gia nơi bạn đang ở. Để làm điều này, máy chủ dùng mã quốc gia suy ra từ địa chỉ IP của bạn và, ở những nước có nhiều ngôn ngữ chính thức, dùng cài đặt ngôn ngữ của trình duyệt. Chúng tôi không lưu thông tin này. Nếu bạn tự chọn ngôn ngữ trong menu, lựa chọn được giữ một năm trong cookie tên “dil”. Cơ sở pháp lý là lợi ích chính đáng của chúng tôi trong việc cung cấp trang bằng ngôn ngữ bạn hiểu (Điều 6(1)(f) GDPR). Cookie này cần thiết cho chức năng bạn đã yêu cầu (Mục 25(2) số 2 TDDDG).</p>
 <h2>Những gì được lưu trên thiết bị của bạn</h2>
 <p>Kỷ lục trò chơi, cài đặt âm thanh và lựa chọn cookie được giữ trong bộ nhớ cục bộ của trình duyệt. Kỷ lục chỉ được ghi khi bạn chơi xong một trò, lựa chọn âm thanh và cookie chỉ được ghi khi bạn chọn. Không mục nào chứa mã số nhận dạng bạn. Chúng cần thiết cho các chức năng bạn đã yêu cầu (Mục 25(2) số 2 TDDDG). Khi bạn xóa dữ liệu trình duyệt, chúng cũng bị xóa.</p>
+<p>Nếu bạn bấm “Có, hãy nhớ”, chúng tôi cũng lưu trên thiết bị của bạn tên từng trò chơi, thời gian chơi ước chừng và ngày chơi gần nhất, để đưa những trò bạn chơi nhiều nhất lên đầu. Trước khi bạn bấm nút, không có gì trong số này được lưu. Danh sách không được gửi cho chúng tôi và bạn có thể xóa bất cứ lúc nào bằng nút “Quên đi” trên trang chủ.</p>
 <h2>Nhật ký máy chủ</h2>
 <p>Trang được phân phối bởi Cloudflare, Inc. (Hoa Kỳ). Để bảo mật và khắc phục sự cố, Cloudflare có thể giữ các bản ghi kỹ thuật như địa chỉ IP và loại trình duyệt trong thời gian ngắn. Cơ sở pháp lý là lợi ích chính đáng của chúng tôi trong việc vận hành trang an toàn (Điều 6(1)(f) GDPR). Chi tiết: <a href="https://www.cloudflare.com/privacypolicy/">chính sách quyền riêng tư của Cloudflare</a>.</p>
 <h2>Bộ đếm lượt chơi</h2>
@@ -941,7 +947,7 @@ export default {
       html: `<p>Cập nhật lần cuối: {updated}</p>
 <h2>Luôn được dùng</h2>
 <p>Đây không phải cookie mà là các mục trong bộ nhớ cục bộ của trình duyệt, và chúng không được gửi cho chúng tôi.</p>
-<ul><li><strong>rekor-…</strong> Điểm cao nhất của bạn trong từng trò chơi.</li><li><strong>ses</strong> Lựa chọn của bạn nếu bạn đã tắt hoặc bật tiếng trò chơi.</li><li><strong>reklam-izni</strong> Lựa chọn của bạn về cookie quảng cáo.</li></ul>
+<ul><li><strong>rekor-…</strong> Điểm cao nhất của bạn trong từng trò chơi.</li><li><strong>ses</strong> Lựa chọn của bạn nếu bạn đã tắt hoặc bật tiếng trò chơi.</li><li><strong>oyunlarim</strong> Nếu bạn đã chọn “Có, hãy nhớ”: các trò bạn đã chơi, thời gian ước chừng và ngày chơi gần nhất. Nút “Quên đi” sẽ xóa mục này.</li><li><strong>reklam-izni</strong> Lựa chọn của bạn về cookie quảng cáo.</li></ul>
 <h2>Nếu bạn tự chọn ngôn ngữ</h2>
 <ul><li><strong>dil</strong> Ngôn ngữ bạn đã chọn trong menu. Đây là một cookie. Nó được giữ một năm và gửi tới máy chủ của chúng tôi để lần sau trang mở bằng cùng ngôn ngữ.</li></ul>
 <h2>Được dùng nếu bạn đồng ý</h2>

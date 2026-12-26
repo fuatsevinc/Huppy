@@ -1,6 +1,7 @@
 // Oyun sayacı: hangi oyun kaç tur, kaç saniye oynandı. Çerez, kimlik ve cihaz bilgisi okunmaz; gönderilenlerin hepsi aşağıdaki flush ile kaynak.js içindeki arrive ve tag'dedir.
 // Karşılığı: functions/api/sayac.js. Gizlilik metni: src/i18n/diller/ içinde "privacy".
 import { visit } from './kaynak.js';
+import { played } from './hatirla.js';
 
 export const MIN_ROUND = 5;   // Bundan kısa süren tur sayılmaz: yanlışlıkla açılan oyun popüler görünmesin
 
@@ -21,4 +22,4 @@ export class Counter {
 export const counts = host => host === 'huppio.com' || host === 'huppio.pages.dev' || host.endsWith('.huppio.pages.dev');
 const live = !import.meta.env?.PUBLIC_UYGULAMA && typeof location === 'object' && counts(location.hostname);
 export const send = data => { if (live) try { navigator.sendBeacon('/api/sayac', JSON.stringify(data)); } catch { /* sayılamadı, oyun sürer */ } };
-export const counter = new Counter(data => send(visit.tag(data)), () => visit.began());
+export const counter = new Counter(data => { send(visit.tag(data)); played(data); }, () => visit.began());

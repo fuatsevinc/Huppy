@@ -109,7 +109,7 @@ import { T, fill, nameOf, howOf, versionName } from '../i18n/oyun.js';
 import { ROOT, pageUrl } from '../scripts/root.js';
 import { adBetweenGames } from '../scripts/ads.js';
 import { moveFocus } from '../scripts/spatial.js';
-import { counter } from '../scripts/sayac.js'; import { carry } from '../scripts/kaynak.js';
+import { counter } from '../scripts/sayac.js'; import { memory } from '../scripts/hatirla.js'; import { carry } from '../scripts/kaynak.js';
 
 const $ = id => document.getElementById(id), clamp = (v, a, b) => Math.min(b, Math.max(a, v)), dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
 const video = $('src'), out = $('out'), hud = $('hud'), ox = out.getContext('2d', { alpha: false }), hx = hud.getContext('2d');
@@ -382,7 +382,8 @@ function menu(open) {
   closeLook(false);
   if (open) choose(false);
   menuOpen = open; if (open) { toastUntil = 0; hint(''); game?.stop(); } $('menu').hidden = !open; shell.classList.toggle('liste', open); $('games').textContent = open ? T.close : T.games; if (!open) return;
-  $('list').replaceChildren(...GAMES.filter(g => touch ? TOUCH.has(g.id) : !tv || onTv(g)).map(g => {
+  const favs = memory.top(6), at = g => (favs.indexOf(g.id) + 1) || 99;   // hatırlanan favoriler listenin başına geçer
+  $('list').replaceChildren(...GAMES.filter(g => touch ? TOUCH.has(g.id) : !tv || onTv(g)).sort((a, b) => at(a) - at(b)).map(g => {
     const b = document.createElement('button'), i = document.createElement('img'), n = document.createElement('b'), h = document.createElement('span'); b.dataset.h = ''; b.id = 'g-' + g.id; if (g.id === mode) b.setAttribute('aria-current', 'true');
     i.src = ROOT + spriteUrl(g.icon); i.alt = ''; n.textContent = nameOf(g.id); const r = g.modes ? 0 : Game.best(Game.key(g.id, null, null, !!touch)); h.textContent = (touch && T.touch[g.id] || howOf(g.id)) + (r ? (document.documentElement.lang === 'ja' ? '。' : '. ') + fill(T.best, { n: r }) : ''); b.append(i, n, h); b.onclick = () => next(g.id); return b;
   }));

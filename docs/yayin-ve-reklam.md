@@ -33,6 +33,8 @@ Ziyaretçi "Kabul et" demeden Google'a hiçbir istek gitmez. İki düğme aynı 
 
 Avrupa Ekonomik Alanı, Birleşik Krallık ve İsviçre'de **kişiselleştirilmiş** reklam için Google onaylı bir izin aracı şart ([kural](https://support.google.com/adsense/answer/13554116?hl=en)). Biz kişiselleştirilmemiş reklam istiyoruz; bu trafik için reklam yine çıkabilir ama garanti değildir. Bu ülkeler önemli hale gelirse AdSense panelindeki "Gizlilik ve mesajlaşma" aracı açılmalı.
 
+**Hatırlanan oyunlar** (`src/scripts/hatirla.js`): en çok oynanan oyunları öne almak ek bir işlevdir. Aynı kılavuz (Rz. 76, 80, 95) ek işlevin ancak ziyaretçi onu kendisi kullanınca istenmiş sayılacağını, kaydın da o andan önce başlayamayacağını yazıyor. Bu yüzden "Evet, hatırla" düğmesine basılmadan cihaza hiçbir şey yazılmaz, "Unut" her şeyi siler. Yalnızca oyunun kimliği, yaklaşık saniye ve son gün durur; liste sunucuya gönderilmez ve reklam ya da ölçüm için kullanılmaz. Bunlardan biri değişirse izin gerekir. Gizlilik metinlerini okuyan avukata bu bölüm de sorulmalı.
+
 ## 4. Çocuklar
 
 Siteyi çocuklar da kullanabilir. Bu yüzden:
