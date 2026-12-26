@@ -5,6 +5,7 @@ import '../engine/catching.js';
 import '../engine/slicing.js';
 import '../engine/moles.js';
 import '../engine/bouncing.js';
+import '../engine/rally.js';
 import { handAt } from '../engine/hand.js';
 import { ROOT } from './root.js';
 
