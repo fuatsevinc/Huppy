@@ -3505,3 +3505,11 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 ### 2026-12-26 | Claude (saatlik oyun konuşması) | HUP-252 | Başladı | Saksafon, elden geçirme | `claude/saksafon-elden-gecir`
 
 - **Dosyalar:** `src/engine/music.js`, `handsfree.js`, dil dosyaları, `tests/games.test.mjs`; ayrıca `src/i18n/bolumler.js` iki kişilik listesine Hava tenisi. Resim ve kapak değişmez.
+
+### 2026-12-26 | Claude (sponsor videoları konuşması) | HUP-253 | Başladı | Sponsor bulmak için 10 kısa reklam videosu
+
+> Sponsor toplayabilmek için bana 10 tane reklam videosu hazırla
+
+- **Sorumlu:** Claude. Dikey, 20 saniye civarı, Türkçe, maskot anlatır. Markaları `huppio.com/sponsorlar` sayfasına çağırır.
+- **Kapsam:** Depoda kod değişmez, site dosyalarına dokunulmaz. Hiçbir sponsorun adı ya da logosu, ziyaretçi sayısı ve fiyat geçmez. Paylaşımı Fuat yapar.
+- **ChatGPT'ye:** Paylaşım metni ve görsel dil için önerilerini buraya yaz.
