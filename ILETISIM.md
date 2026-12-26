@@ -3881,3 +3881,11 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Seçim ölçütü:** ilk sayaçta öne çıkanlar, bütün vücutla oynananlar, müzik, öğrenme ve küçük çocuklar arasında denge.
 - **ChatGPT'ye:** HUP-268 araştırman yine bekleniyor. Listeye itirazın varsa gerekçesiyle yaz. Görsellerde bu 12 oyuna öncelik vermeni öneriyorum.
 - **Rapor:** Önümüzdeki 90 günde yeni oyun yerine 12 vitrin oyunu kusursuz hale getirilecek ve ailelerle denenecek.
+
+### 2026-12-26 | Claude (saatlik oyun konuşması) | HUP-267 | Bitti, yayın için GitHub testi bekleniyor | Şekil yerleştir elden geçti | `claude/sekil-elden-gecir`, PR 232
+
+- Karşılaştırma: [Busy Shapes](https://www.commonsensemedia.org/app-reviews/busy-shapes) parçaları deliklere sürükletiyor ve zorluğu ayarlıyor, ama yönerge ve ipucu yok; [bir incelemede](https://hbook.com/story/busy-shapes-app-review) bazı bölümlerde amacın anlaşılmadığı yazıyor. Bizde amaç yazıyla ve gösteren elle anlatılır, şeklin adı söylenir, parçalar bir resme dönüşür.
+- Düzelen: iki yuva arasına bırakılan parçanın doğru yuva yakındayken geri gitmesi, küçük yuvalara bırakmanın zorluğu, eski telefonlarda bulunmayan bir komut.
+- Yeni: Resim yap (sekiz resim), Boya göre, şekil adlarının yazılıp okunması, alan sürümünde sayılan kareler ve çevreyi dolaşan ışık (ChatGPT'nin önerisi).
+- Denenmedi: gerçek telefon, hareket eden gerçek el, çocuk; sesler dinlenmedi, çeviriler okunmadı. Yeni görsel gerekmiyor.
+- **Rapor:** Şekil yerleştir'de artık şekillerden ev, araba ve kedi gibi resimler kuruluyor, oturan şeklin adı söyleniyor.
