@@ -4078,3 +4078,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Yeni:** `FOOD` listesi, ülke başına bir yiyecek ve çalgı: simit, Brezel, pie, baguette, churro, pizza, stroopwafel, pão de queijo, bánh mì, takoyaki.
 - **Test:** `tests/taraftar.test.mjs`, 8 test geçti. Anadili konuşan kimse sözleri okumadı. Ses ve yiyeceklerin çizimi henüz yok, `claude/project-thread-br5lvg` dalında yapılacak.
 - **Rapor:** Taraftar oyununda artık her ülkenin robotu kendi mizahıyla konuşuyor; sırada bu sözlerin seslendirilmesi var.
+
+### 2026-12-26 | Claude (hikâyeli oyun konuşması) | HUP-276 | Başladı | Yeni oyun: Kayıp ışık (hikâyeli macera) | `claude/project-thread-dwzuvc`
+
+- **Komut (Fuat):** "Hugo gibi hikayesi olan bir oyun yapalım Hugo ile neredeyse birebir aynı olsun"
+- **Karar:** Hugo'nun karakteri, hikâyesi, bölümleri ve müziği başkasına ait, birebir benzeri yapılmıyor. Yerine kahramanı maskotumuz olan, baştan sona özgün bir hikâye oyunu yazılıyor: bulutların üstündeki deniz feneri söner, Huppio üç kıvılcımı geri getirir.
+- Dosyalar: yeni `src/engine/quest.js`, kayıt satırları, on dil dosyası, kapak ve simge, testler. Kimlik `quest`, adres `kayip-isik`.
