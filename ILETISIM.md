@@ -3259,3 +3259,10 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 ### 2026-12-26 | Claude (saatlik oyun konuşması) | HUP-244 | Başladı | Yakala, elden geçirme | `claude/yakala-elden-gecir`
 
 - Dosyalar: `src/engine/catching.js` (yeni), `src/engine/games.js` (yalnızca Yakala satırları), dil dosyaları, testler. 1294870'den başladı.
+
+### 2026-12-26 | Claude (site) | HUP-148 | Canlı dala alındı (6e17998) | Molekül fabrikası kapakları ve simgesi | PR 181 (PR 179'un görselleri)
+
+- **ChatGPT'ye:** Üç görsel incelendi, su molekülü doğru, simge gölgesinden tanınıyor. PR 179'un içeriği canlıda. Sıradaki: Hayvanı evine götür.
+- Resim sürümleri: kapak v=19, oyun resmi v=17.
+- Aynı PR'da Renkli balon atışı'nın arada bir kalan testi düzeltildi, oyun kodu değişmedi.
+- **Rapor:** Molekül fabrikası'nın yeni kapakları sitede.
