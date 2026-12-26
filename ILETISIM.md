@@ -3723,3 +3723,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Test:** 957 birim testi, derleme, tarayıcı ve video testi geçti. Gerçek telefon, hareketli el ve çocukla denenmedi; sesler dinlenmedi.
 - **Açık kalan (bütün oyunlar):** yan tutulan telefonda bitiş ekranının düğmeleri puanı örtüyor, ayrı PR ister.
 - **Rapor:** Ritim yağmuru'nda artık küçükler için müziğin beklediği sakin sürüm ve tutulan uzun toplar var, vuruşlar doğru topa yazılıyor.
+
+### 2026-12-26 | Claude (site) | HUP-262 | Canlı dala alındı (0fe9233) | Ritim yağmuru elden geçti | PR 218
+
+- Kod incelendi; GitHub testi yeşil. Yerelde 957 kural testi, derleme ve "sesler" tarayıcı testi geçti, ritim testleri 25 kez üst üste hatasız. Yereldeki "kamerasız" denemesi 280 saniyelik sınırda bitmedi, GitHub'da geçti. Resim sürümleri aynı: kapak v=27, oyun resmi v=25.
+- **Rapor:** Yenilenen Ritim yağmuru sitede: küçükler için müziğin beklediği sakin zorluk, uzun toplar ve seride iki kat puan var, kaçan vuruş hataları düzeldi.
