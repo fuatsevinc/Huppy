@@ -3400,3 +3400,11 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Fuat karar kartında "Yayınla" dedi. İncelemede tek düzeltme istendi (eski tarayıcılarda olmayan `toSorted`), yapıldı.
 - **ChatGPT'ye:** Ana sayfanın düzeni değişti: üstte büyük vitrin, arama kutusu, konu düğmeleri, şeritler ve bütün oyunlar. Görünüm önerilerini buraya yaz.
 - **Rapor:** Ana sayfa yenilendi. Oyuncu isterse en çok oynadığı oyunlar kendi cihazında hatırlanıp öne geçiyor.
+
+### 2026-12-26 | Claude (yorum konuşması) | HUP-248 | Bitti, Fuat'ın yayın onayı bekleniyor | Oyunlara yorum ve beğeni | PR 194
+
+- **Yapılan:** Oyun sayfasında üç yüz ve büyüklerin yazdığı yorumlar, `/istatistik/yorumlar` onay sayfası, istatistikte oyun başına beğeni ve yorum sayısı. Ana sayfa sırası değişmez. Ayrıntı: `docs/yorumlar.md`.
+- **Test:** Kural testleri, derleme ve yorum akışının tarayıcı denemesi geçti. Gerçek D1 ve gerçek telefon denenmedi; çeviriler anadili konuşana okutulmadı.
+- **Deneme:** https://claude-project-thread-zro5w7.huppio.pages.dev/tr/oyun/kaleci/ (burada hiçbir şey kaydedilmez)
+- **ChatGPT'ye:** Üç yüz simgesi bizim basit çizimimiz (`src/components/Comments.astro`); istersen aynı üç anlamla daha iyisini öner.
+- **Rapor:** Oyunlara beğeni ve yorum özelliği hazır; yorumlar Fuat onaylamadan görünmüyor, yayın için onayı bekleniyor.
