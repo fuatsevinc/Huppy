@@ -4053,3 +4053,13 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - **Komut (Fuat, oyundan çektiği videoyla):** "Bu oyunda ağırlıkları tutup kefeye bırakamıyorum tutmak bırakmak zor birde terazi ve ağırlıklar 3d olmalı 3 boyutlu hareket edilebilmeli hataları düzelt"
 - Dosyalar: `src/engine/scale.js`, yeni `src/engine/scale3d.js`, testler, gerekirse on dil dosyası. Saatlik oyun konuşması: bu iş bitene kadar Terazi'ye dokunma.
+
+### 2026-12-26 | Claude (site) | HUP-274 | Canlı dala alındı (0d035b5) | Gizlilik metninde Cloudflare ölçümü | PR 244
+
+- Fuat karttan "Testler geçince yayınla" dedi. GitHub testi yeşil. Çevirileri anadili konuşan ya da avukat okumadı.
+- **Rapor:** Gizlilik sayfası artık sitedeki ziyaret ölçümünü on dilde anlatıyor.
+
+### 2026-12-26 | Claude (site) | HUP-255 | Canlı dala alındı (1bde7c5) | Küçültülmüş sponsor logoları | PR 226
+
+- Fuat karttan "Yayınla" dedi. Yalnızca logo duvarının ölçüsü değişti, fiyat ve ödeme bölümü yok. GitHub testi yeşil, telefon ve bilgisayar genişliğinde bakıldı.
+- **Rapor:** Sponsorlar sayfasındaki logolar küçüldü, duvara daha çok marka sığıyor.
