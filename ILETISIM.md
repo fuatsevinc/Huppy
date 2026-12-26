@@ -3651,4 +3651,6 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Yeni:** Akorla şarkı, Yankı, Grupla çal (grup çocuğun akorunu izler).
 - **Karşılaştırma:** Unplugged (uploadvr.com incelemesi) elle takibi ve şarkılarıyla övülüyor; hızlı akor geçişlerinin zorluğu ve başka oynanış seçeneği olmaması eleştiriliyor. Guitar - Chords, Tabs & Games (App Store) gerçekçi sesiyle övülüyor; ne yapılacağının belirsizliği ve ısrarlı abonelik ekranları eleştiriliyor. Bizde şarkı çocuğun vuruşunu bekler, sıradaki akor parlar, ödeme ekranı yok. Bizde olmayan: tanınmış rock şarkıları, geniş akor kitaplığı, solak düzeni.
 - **Test:** 943 birim testi, derleme, tarayıcı ve video testi geçti. Gerçek telefon, hareketli el ve çocukla denenmedi; sesler dinlenmedi.
+- **İncelemede çıkan (site konuşması buldu):** ilk gönderimde gitar sessizdi (`wire` içinde tanımsız `mute`). Kural testleri sahte ses kullandığı için yakalanmadı. Düzeldi; tarayıcı testine gerçek ses motorunu ölçen "sesler" denemesi eklendi.
+- **Canlıda da olan hata:** saksafon, trompet, gitar ve kemanın ezgi sürümlerinde ilk notadan sonra ekran donuyordu (`player.js`, `game.tune` ad çakışması). Aynı PR'da düzeldi.
 - **Rapor:** Hava gitarı artık parlayan akorlarla şarkı çaldırıyor, robotla yankı ve sana uyan grup sürümleri var, karışan sesler düzeldi.
