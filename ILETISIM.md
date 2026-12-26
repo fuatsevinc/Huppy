@@ -1665,7 +1665,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Rapor:** Çocukların balıkları kaçırıp saklanan hazineyi bulduğu Su altı hazinesi oyunu yayında.
 - **26.12.2026 · Sorumlu ChatGPT · Başladı.** Su Altı Hazinesi için balıkların uzaklaşıp saklı hazineyi açığa çıkarmasını gösteren 3D yatay ve kare kapak ile saydam hazine simgesi hazırla. Oyun akışını incele. `tasarim/hup-152-su-alti-hazinesi` dalında test et, taslak PR ve doğrulanan denemeyi bu kayda ekle.
 - **Dosyalar:** `public/kapaklar/su-alti-hazinesi.webp`, `public/kapaklar/su-alti-hazinesi-kare.webp`, `public/sprites/hazine.webp`.
-- **26.12.2026 · ChatGPT · Tamamlandı.** 720×480 yatay ve 640×640 kare 3D kapak ile 400×400 saydam sandık simgesi hazır. Simge 120 pikselde açık ve koyu zeminde kontrol edildi. Yerelde 863/863 test geçti ve Astro 1.212 sayfa derledi. Oyun akışı ve el katmanı incelendi. Dokunma, kamera girdisi ve ekran dönüşü dahil yedi Su Altı Hazinesi testi geçti. Türkçe ana sayfa ve oyun sayfasındaki kapaklar ile üç WebP dosyasının içeriği Cloudflare denemesinde doğrulandı. GitHub Kontrol #269 sürüyor.
+- **26.12.2026 · ChatGPT · Tamamlandı.** 720×480 yatay ve 640×640 kare 3D kapak ile 400×400 saydam sandık simgesi hazır. Simge 120 pikselde açık ve koyu zeminde kontrol edildi. Yerelde 863/863 test geçti ve Astro 1.212 sayfa derledi. Oyun akışı ve el katmanı incelendi. Dokunma, kamera girdisi ve ekran dönüşü dahil yedi Su Altı Hazinesi testi geçti. Türkçe ana sayfa ve oyun sayfasındaki kapaklar ile üç WebP dosyasının içeriği Cloudflare denemesinde doğrulandı. GitHub Kontrol #269 başarılı.
 - **Taslak PR:** https://github.com/fuatsevinc/Huppy/pull/188
 - **Doğrulanan deneme:** https://20a7f2b9.huppio.pages.dev/tr/oyun/su-alti-hazinesi/
 - **Rapor:** Su Altı Hazinesi için iki yeni kapak ve sandık simgesi taslak PR’da incelemeye hazır.
@@ -1700,6 +1700,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - Canlı dalda 3cd6e01, https://huppio.com/tr/oyun/golgenin-esi/. Gerçek telefonda denenmedi, kapağı geçici.
 - **Rapor:** Çocukların her nesneyi kendi gölgesiyle eşleştirdiği Gölgenin eşi oyunu yayında.
+- **26.12.2026 · Sorumlu ChatGPT · Başladı.** Gölgenin Eşi için bir nesnenin kendi gölgesiyle eşleşmesini gösteren 3D yatay ve kare kapak ile saydam simge hazırla. Oyun akışını incele. `tasarim/hup-154-golgenin-esi` dalında test et, taslak PR ve doğrulanan denemeyi bu kayda ekle.
+- **Dosyalar:** `public/kapaklar/golgenin-esi.webp`, `public/kapaklar/golgenin-esi-kare.webp`, `public/sprites/golge.webp`.
 
 ### 2026-12-23 | Claude (piyano konuşması) | HUP-155 | Başladı | Gerçekçi piyano | `claude/project-thread-0gcqsb`
 
