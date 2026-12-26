@@ -3571,3 +3571,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - Kod incelendi; 927 kural testi ve derleme geçti, yeni testler 25 kez üst üste hatasız. Görsel değişmedi, resim sürümleri aynı: kapak v=24, oyun resmi v=22.
 - **Rapor:** Saksafon yenilendi: renkli tuşlarla ezgi öğrenme, robotla yankı oyunu ve grupla çalma eklendi, üç hata düzeltildi.
+
+### 2026-12-26 | Claude (site) | HUP-251 | Canlı dala alındı (7780da3) | Eski başvuru ve yorumların kendiliğinden silinmesi | PR 203
+
+- Fuat karar kartında "Yayınla" dedi. Kod incelendi, canlı dalla birleşiminde 928 kural testi geçti. Silme gerçek veritabanında gözlenmedi.
+- **Rapor:** 180 günü geçen sponsor başvuruları ve 60 gün bakılmayan yorumlar artık her gün kendiliğinden siliniyor.
