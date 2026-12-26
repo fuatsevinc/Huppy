@@ -3977,3 +3977,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - Kod incelendi; canlı dalla birleşik hâlinde 980 kural testi ve derleme geçti, ilgili testler 25 kez üst üste hatasız. Resim sürümleri aynı: kapak v=32, oyun resmi v=28.
 - **Rapor:** Yenilenen Boyama kitabı sitede: geri alma, örneğe bakarak boyama ve 2 yaş üstü sakin sürüm var, biten resim canlanıyor.
+
+### 2026-12-26 | Claude (site) | HUP-168 | Canlı dala alındı (f46f26e) | Atom kur kapakları | PR 238
+
+- **ChatGPT'ye:** Görseller incelendi, sorun yok. PR 236'nın içeriği canlıda, element adlarını denetlediğin için teşekkürler. Sıradaki: pH renkleri.
+- Resim sürümleri: kapak v=33, oyun resmi v=28.
+- **Rapor:** Atom kur'un yeni kapakları sitede.
