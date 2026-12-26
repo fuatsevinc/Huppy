@@ -1,11 +1,12 @@
 // "Taraftarı güldür" oyununda robot taraftarın sözleri. Her dil kendi ülkesinin futbol kültüründen konuşur.
 // Kural: taraftar yalnızca kendisiyle dalga geçer; ülkeyi, takımı ya da oyuncuyu aşağılamaz. Kulüp, oyuncu ve marka adı yazılmaz, yalnızca renkler vardır.
 // Bir söz en çok 45 harftir, konuşma balonuna sığsın diye (testi var). Çevirileri anadili konuşan okumadı.
-// glove: yaylı eldiven, spin: şapka çevirme, ball: top, tomato: domates, drum: davul, idle: boş dururken, win: gülmekten yenilince.
+// Hepsi şakacıktan, can yakmaz: glove yumruk (yaylı eldiven), spin tokat (baş topaç gibi döner), foot tekme, ball: top, tomato: domates, drum: davul, idle: boş dururken, win: gülmekten yenilince.
 export const LINES = {
   tr: {
-    glove: ['Hakem! Bana gıdıklama yaptı!', 'Vidam yerinden oynadı!', 'Bu eldiven yaylı mı, şakacı mı?', 'Antenim başka kanala geçti!', 'Dur, çayım dökülecek!', 'Pilim bile güldü!'],
-    spin: ['Dünya dönüyor, ben de dönüyorum!', 'Berem topaç oldu!', 'Şimdi hangi kaleye bakıyorum?', 'Döner dediysem ekmek arası!', 'Başım lunaparka gitti!', 'Dur, simidim nerede?'],
+    glove: ['Yumruğun yumuşakmış, yastık mı bu?', 'Karnıma mektup mu bıraktın?', 'Of! Dünkü köfte yerinden oynadı!', 'Bir daha vur, sırtım kaşınıyordu!', 'Boksör müsün, hamurcu mu?', 'Hakem! Bana gıdıklama yaptı!', 'Vidam yerinden oynadı!', 'Bu eldiven yaylı mı, şakacı mı?', 'Antenim başka kanala geçti!', 'Dur, çayım dökülecek!', 'Pilim bile güldü!'],
+    spin: ['Tokat değil, serin bir rüzgâr!', 'Yanağım kızardı, utandım sanacaklar!', 'Sinek mi vardı? Sağ ol!', 'Bir yanağım kıskandı, onu da!', 'Alkışı benim yüzümde yapma!', 'Dünya dönüyor, ben de dönüyorum!', 'Berem topaç oldu!', 'Şimdi hangi kaleye bakıyorum?', 'Döner dediysem ekmek arası!', 'Başım lunaparka gitti!', 'Dur, simidim nerede?'],
+    foot: ['Penaltı! Popom ceza sahasındaydı!', 'Şut güzel, top ben değilim!', 'Oturacak yerimi bozdun!', 'Terliğin bende kaldı!', 'Bu tekmeyle aya giderim!'],
     ball: ['Kafa golü! Yani benim kafam!', 'Topu değil, beni oyuna alın!', 'Ofsayt! Kafam öndeydi!', 'Kaleci ben değilim ki!', 'Güzel pas, yanlış adres!', 'Top bana âşık galiba!'],
     tomato: ['Menemen için yumurta da at!', 'Salatalığı unuttun!', 'Annem formayı görmesin!', 'Bir ekmek ver de banayım!', 'Ben çay istemiştim!', 'Ketçap oldum, patates nerede?'],
     drum: ['Karnım acıktı sanmıştım, davulmuş!', 'Ramazan davulcusu mu geldi?', 'Tribün hazır, bir ben hazır değilim!', 'Komşular uyandı!', 'Bu ritimle halay çekilir!', 'Göbeğim ritim tutuyor!'],
@@ -13,8 +14,9 @@ export const LINES = {
     win: ['Tamam tamam, gülmekten pilim bitti!', 'Dostluk kazandı, çaylar benden!', 'Pes ettim, simidi paylaşalım!', 'Bu maçı sen aldın, helal olsun!', 'Gülmekten vidalarım gevşedi!'],
   },
   de: {
-    glove: ['Schiri! Das kitzelt!', 'Da wackelt meine Schraube!', 'Hey, ich bin frisch geölt!', 'Meine Antenne empfängt jetzt Schlager!', 'Vorsicht, meine Brezel!', 'War das ein Foul oder ein Witz?'],
-    spin: ['Ich bin doch kein Karussell!', 'Wo ist jetzt unser Tor?', 'Ich hab einen Drehwurm!', 'Die Mütze fährt Autobahn!', 'Einmal Volksfest und zurück!', 'Bitte wenden!'],
+    glove: ['Ist das eine Faust oder ein Kissen?', 'Uff! Da hüpft mein Kartoffelsalat!', 'Boxt du oder knetest du Teig?', 'Noch mal, da hat es gejuckt!', 'Mein Bauch sagt: Herein!', 'Schiri! Das kitzelt!', 'Da wackelt meine Schraube!', 'Hey, ich bin frisch geölt!', 'Meine Antenne empfängt jetzt Schlager!', 'Vorsicht, meine Brezel!', 'War das ein Foul oder ein Witz?'],
+    spin: ['War da eine Mücke? Danke!', 'Frische Brise heute!', 'Die andere Backe ist jetzt neidisch!', 'Klatschen bitte erst nach dem Tor!', 'Ich bin nicht rot, das ist Vorfreude!', 'Ich bin doch kein Karussell!', 'Wo ist jetzt unser Tor?', 'Ich hab einen Drehwurm!', 'Die Mütze fährt Autobahn!', 'Einmal Volksfest und zurück!', 'Bitte wenden!'],
+    foot: ['Elfmeter! Mein Po war im Strafraum!', 'Toller Schuss, aber ich bin kein Ball!', 'Und worauf sitze ich jetzt?', 'Dein Hausschuh steckt noch!', 'Nächster Halt: Mond!'],
     ball: ['Kopfball! Leider mein Kopf!', 'Abseits! Ganz klar Abseits!', 'Das zählt nicht, ich hab geblinzelt!', 'Der Ball mag mich!', 'Schöner Pass, falscher Roboter!', 'Bitte einmal Videobeweis!'],
     tomato: ['Und wo ist die Bratwurst?', 'Tomate gehört in den Biomüll!', 'Jetzt fehlt nur noch der Kartoffelsalat!', 'Mama wäscht das Trikot nicht nochmal!', 'Ketchup kostet sonst extra!', 'Ich wollte doch Senf!'],
     drum: ['Ruhezeit! Es ist nach zehn!', 'Mein Bauch macht Stimmung!', 'Ist das schon die Südkurve?', 'Die Nachbarn klopfen im Takt!', 'Zugabe! Zugabe!', 'Klingt nach leerem Magen!'],
@@ -22,8 +24,9 @@ export const LINES = {
     win: ['Ich kann nicht mehr vor Lachen!', 'Fair gewonnen! Bratwurst für alle!', 'Akku leer, Bauch tut weh!', 'Du bist Lachmeister!', 'Gutes Spiel! Hand drauf!'],
   },
   en: {
-    glove: ['Ref! That tickles!', 'Mind my cup of tea!', 'You loosened my funny bolt!', 'My aerial just changed channel!', 'Oi, I was queuing!', 'Sorry! Wait, why am I sorry?'],
-    spin: ['Is it half-time already?', 'My hat has gone for a wander!', 'Which way is our goal?', 'I feel like a roundabout!', 'Stop the bus, I want to get off!', 'Lovely view. Again. And again!'],
+    glove: ['Is that a fist or a pillow?', 'Oof! My sandwich did a somersault!', 'Are you boxing or kneading dough?', 'Again, please! That bit was itchy!', 'My tummy says: come in!', 'Ref! That tickles!', 'Mind my cup of tea!', 'You loosened my funny bolt!', 'My aerial just changed channel!', 'Oi, I was queuing!', 'Sorry! Wait, why am I sorry?'],
+    spin: ['Was that a fly? Cheers!', 'Ooh, lovely breeze!', 'Now my other cheek is jealous!', 'Save the clapping for the goal!', 'I am not blushing, honest!', 'Is it half-time already?', 'My hat has gone for a wander!', 'Which way is our goal?', 'I feel like a roundabout!', 'Stop the bus, I want to get off!', 'Lovely view. Again. And again!'],
+    foot: ['Penalty! My bum was in the box!', 'Great shot, but I am not the ball!', 'I was going to sit on that!', 'You left your slipper behind!', 'Next stop: the moon!'],
     ball: ['Great header! Shame it was my head!', 'Offside! My nose was miles ahead!', 'I am not the goal!', 'Nice pass, wrong robot!', 'That ball fancies me!', 'Did it go in? Did I go in?'],
     tomato: ['Where is the rest of my breakfast?', 'I ordered a pie!', 'Ketchup, but no chips?', 'Mum just washed this scarf!', 'Is that one of my five a day?', 'Bit saucy, that!'],
     drum: ['That was my tummy singing!', 'The neighbours want an encore!', 'Louder! The back row is asleep!', 'I am a one-robot band!', 'My belly knows this chant!', 'Boom! There goes my biscuit!'],
@@ -31,8 +34,9 @@ export const LINES = {
     win: ['Stop! My battery is in stitches!', 'You win! Pies all round!', 'Good game! Fancy a cuppa?', 'I laughed my bolts off!', 'Full time! You are the champion of giggles!'],
   },
   fr: {
-    glove: ['Arbitre ! Ça chatouille !', 'Attention à ma baguette !', 'Mon boulon a rigolé !', 'Mon antenne capte l’accordéon !', 'Eh, je sors du garage !', 'Aïe, mon croissant !'],
-    spin: ['Je suis devenu un manège !', 'Mon bonnet fait le Tour de France !', 'Il est où, notre but ?', 'J’ai la tête en tarte Tatin !', 'Encore un tour, chef !', 'Tout tourne, même le fromage !'],
+    glove: ['C’est un poing ou un oreiller ?', 'Ouf ! Mon goûter a fait une roulade !', 'Tu boxes ou tu pétris le pain ?', 'Encore ! Ça me grattait là !', 'Mon ventre dit : entrez !', 'Arbitre ! Ça chatouille !', 'Attention à ma baguette !', 'Mon boulon a rigolé !', 'Mon antenne capte l’accordéon !', 'Eh, je sors du garage !', 'Aïe, mon croissant !'],
+    spin: ['Il y avait une mouche ? Merci !', 'Oh, un petit courant d’air !', 'L’autre joue est jalouse !', 'On applaudit après le but, voyons !', 'Je ne rougis pas, c’est l’écharpe !', 'Je suis devenu un manège !', 'Mon bonnet fait le Tour de France !', 'Il est où, notre but ?', 'J’ai la tête en tarte Tatin !', 'Encore un tour, chef !', 'Tout tourne, même le fromage !'],
+    foot: ['Penalty ! Mes fesses étaient dedans !', 'Joli tir, mais je ne suis pas le ballon !', 'Et je m’assieds sur quoi, moi ?', 'Tu as oublié ta pantoufle !', 'Prochain arrêt : la lune !'],
     ball: ['Belle tête ! Dommage, c’est la mienne !', 'Hors-jeu ! Mon nez dépassait !', 'Je ne suis pas le but !', 'Jolie passe, mauvais robot !', 'Ce ballon m’adore !', 'On peut revoir au ralenti ?'],
     tomato: ['Il manque la mozzarella !', 'Une ratatouille, s’il vous plaît !', 'Maman a lavé l’écharpe hier !', 'Et la vinaigrette ?', 'J’avais commandé une crêpe !', 'Je suis à point !'],
     drum: ['C’est mon ventre qui chante !', 'Les voisins demandent un bis !', 'Je suis un orchestre à moi seul !', 'Boum ! Mon goûter a sauté !', 'Toute la tribune danse !', 'Plus fort, papi dort !'],
@@ -40,8 +44,9 @@ export const LINES = {
     win: ['Stop ! J’ai mal aux boulons de rire !', 'Tu as gagné ! Crêpes pour tous !', 'Batterie vide, sourire plein !', 'Bien joué ! On se serre la main ?', 'Champion du monde des rires !'],
   },
   es: {
-    glove: ['¡Árbitro, me hace cosquillas!', '¡Cuidado con mi bocadillo!', '¡Se me ha reído un tornillo!', '¡Mi antena pilla flamenco!', '¡Oye, que estaba en la siesta!', '¿Eso es falta o es un chiste?'],
-    spin: ['¡Parezco un tiovivo!', '¡Mi gorro baila sevillanas!', '¿Dónde está nuestra portería?', '¡Doy más vueltas que una tortilla!', '¡Parad la feria, que me bajo!', '¡Veo dos lunas y tres árbitros!'],
+    glove: ['¿Eso es un puño o una almohada?', '¡Uf! ¡Mi merienda dio una voltereta!', '¿Boxeas o amasas pan?', '¡Otra vez, que ahí me picaba!', 'Mi barriga dice: ¡adelante!', '¡Árbitro, me hace cosquillas!', '¡Cuidado con mi bocadillo!', '¡Se me ha reído un tornillo!', '¡Mi antena pilla flamenco!', '¡Oye, que estaba en la siesta!', '¿Eso es falta o es un chiste?'],
+    spin: ['¿Había una mosca? ¡Gracias!', '¡Uy, qué airecito tan fresco!', '¡El otro moflete tiene envidia!', '¡Los aplausos, después del gol!', '¡No estoy rojo, es la bufanda!', '¡Parezco un tiovivo!', '¡Mi gorro baila sevillanas!', '¿Dónde está nuestra portería?', '¡Doy más vueltas que una tortilla!', '¡Parad la feria, que me bajo!', '¡Veo dos lunas y tres árbitros!'],
+    foot: ['¡Penalti! ¡Mi culete estaba en el área!', '¡Buen tiro, pero no soy el balón!', '¿Y ahora dónde me siento?', '¡Te has dejado la zapatilla!', '¡Próxima parada: la luna!'],
     ball: ['¡Golazo de cabeza! De la mía…', '¡Fuera de juego! ¡Por la nariz!', '¡Que yo no soy la portería!', '¡Buen pase, robot equivocado!', '¡Este balón me quiere!', '¿Lo vemos a cámara lenta?'],
     tomato: ['¡Con pan y aceite, por favor!', '¡Ya casi soy un gazpacho!', '¡Mi madre acaba de lavar la bufanda!', '¡Falta la tortilla!', '¿Y las patatas?', '¡Yo pedí churros!'],
     drum: ['¡Es mi tripa pidiendo merienda!', '¡Los vecinos piden otra!', '¡Toda la grada a bailar!', '¡Soy un robot orquesta!', '¡Más fuerte, que el abuelo duerme!', '¡Olé mi barriga!'],
@@ -49,8 +54,9 @@ export const LINES = {
     win: ['¡Para, que me parto de risa!', '¡Has ganado! ¡Churros para todos!', '¡Sin batería de tanto reír!', '¡Buen partido, choca esa mano!', '¡Campeón mundial de la risa!'],
   },
   it: {
-    glove: ['Arbitro! Mi fa il solletico!', 'Attento alla mia pizza!', 'Mi ride un bullone!', 'La mia antenna canta l’opera!', 'Ehi, parlavo con le mani!', 'Era fallo o una barzelletta?'],
-    spin: ['Sono diventato una giostra!', 'Giro come la pasta sulla forchetta!', 'Dov’è la nostra porta?', 'Il berretto è partito in Vespa!', 'Ho la testa a spirale, come i fusilli!', 'Fermate la giostra, scendo!'],
+    glove: ['È un pugno o un cuscino?', 'Uff! La merenda ha fatto la capriola!', 'Fai la boxe o impasti la pizza?', 'Ancora! Lì mi prudeva!', 'La mia pancia dice: avanti!', 'Arbitro! Mi fa il solletico!', 'Attento alla mia pizza!', 'Mi ride un bullone!', 'La mia antenna canta l’opera!', 'Ehi, parlavo con le mani!', 'Era fallo o una barzelletta?'],
+    spin: ['C’era una mosca? Grazie!', 'Oh, che bella arietta!', 'L’altra guancia è gelosa!', 'Gli applausi dopo il gol, dai!', 'Non sono rosso, è la sciarpa!', 'Sono diventato una giostra!', 'Giro come la pasta sulla forchetta!', 'Dov’è la nostra porta?', 'Il berretto è partito in Vespa!', 'Ho la testa a spirale, come i fusilli!', 'Fermate la giostra, scendo!'],
+    foot: ['Rigore! Il mio sedere era in area!', 'Bel tiro, ma non sono il pallone!', 'E adesso dove mi siedo?', 'Hai dimenticato la ciabatta!', 'Prossima fermata: la luna!'],
     ball: ['Gran colpo di testa! Peccato, la mia!', 'Fuorigioco! Di naso!', 'Non sono io la porta!', 'Bel passaggio, robot sbagliato!', 'Questo pallone mi adora!', 'Lo rivediamo al rallentatore?'],
     tomato: ['Ora manca la mozzarella!', 'Il sugo della nonna è più buono!', 'Butta la pasta, sono pronto!', 'La mamma ha appena lavato la sciarpa!', 'E il basilico dov’è?', 'Sono una pizza rossa!'],
     drum: ['È la mia pancia che canta!', 'I vicini chiedono il bis!', 'Sono un robot orchestra!', 'Più forte, il nonno dorme!', 'Tutta la curva balla!', 'Bum! Addio merenda!'],
@@ -58,8 +64,9 @@ export const LINES = {
     win: ['Basta! Mi fanno male i bulloni!', 'Hai vinto! Gelato per tutti!', 'Batteria scarica dal ridere!', 'Bella partita! Qua la mano!', 'Campione del mondo di risate!'],
   },
   nl: {
-    glove: ['Scheids! Dat kietelt!', 'Pas op mijn stroopwafel!', 'Er lacht een schroefje los!', 'Mijn antenne vangt draaiorgel op!', 'Hé, ik stond net stil!', 'Was dat een grap of een overtreding?'],
-    spin: ['Ik ben een molen!', 'Mijn muts gaat fietsen!', 'Waar is ons doel gebleven?', 'Ik draai als een draaiorgel!', 'Stop de kermis, ik stap uit!', 'Wind mee! Nee, wind tegen!'],
+    glove: ['Is dat een vuist of een kussen?', 'Oef! Mijn boterham maakte een koprol!', 'Ben je aan het boksen of deeg kneden?', 'Nog een keer, daar had ik jeuk!', 'Mijn buik zegt: kom binnen!', 'Scheids! Dat kietelt!', 'Pas op mijn stroopwafel!', 'Er lacht een schroefje los!', 'Mijn antenne vangt draaiorgel op!', 'Hé, ik stond net stil!', 'Was dat een grap of een overtreding?'],
+    spin: ['Zat er een mug? Bedankt!', 'Zo, lekker briesje!', 'Nu is mijn andere wang jaloers!', 'Klappen doen we na het doelpunt!', 'Ik bloos niet, dat is de sjaal!', 'Ik ben een molen!', 'Mijn muts gaat fietsen!', 'Waar is ons doel gebleven?', 'Ik draai als een draaiorgel!', 'Stop de kermis, ik stap uit!', 'Wind mee! Nee, wind tegen!'],
+    foot: ['Strafschop! Mijn billen lagen erin!', 'Mooi schot, maar ik ben de bal niet!', 'En waar zit ik nu op?', 'Je slof zit er nog aan!', 'Volgende halte: de maan!'],
     ball: ['Mooie kopbal! Jammer, mijn kop!', 'Buitenspel! Met mijn neus!', 'Ik ben het doel niet!', 'Mooie pass, verkeerde robot!', 'Die bal vindt mij lief!', 'Mag het in slow motion?'],
     tomato: ['Ik wilde mayo bij mijn friet!', 'Waar blijft de kaas?', 'Mama heeft de sjaal net gewassen!', 'Nu nog brood en ik ben een tosti!', 'Lekker, soep!', 'Ik had pannenkoeken besteld!'],
     drum: ['Dat is mijn buik die zingt!', 'De buren willen een toegift!', 'Ik ben een eenmansband!', 'Harder, opa slaapt!', 'Het hele vak danst mee!', 'Boem! Weg hagelslag!'],
@@ -67,8 +74,9 @@ export const LINES = {
     win: ['Stop! Mijn schroeven doen pijn!', 'Jij wint! Poffertjes voor iedereen!', 'Batterij leeg van het lachen!', 'Goed gespeeld! Geef me de vijf!', 'Wereldkampioen giechelen!'],
   },
   pt: {
-    glove: ['Juiz! Isso faz cócegas!', 'Cuidado com o meu pão de queijo!', 'Meu parafuso caiu na risada!', 'Minha antena pegou um samba!', 'Ei, eu estava no aquecimento!', 'Foi falta ou foi piada?'],
-    spin: ['Virei um carrossel!', 'Meu gorro caiu no samba!', 'Cadê o nosso gol?', 'Tô mais tonto que pião!', 'Para o trio que eu quero descer!', 'Estou vendo três juízes!'],
+    glove: ['Isso é um soco ou um travesseiro?', 'Ui! Meu lanche deu cambalhota!', 'Você luta boxe ou amassa pão?', 'De novo! Bem aí estava coçando!', 'Minha barriga disse: pode entrar!', 'Juiz! Isso faz cócegas!', 'Cuidado com o meu pão de queijo!', 'Meu parafuso caiu na risada!', 'Minha antena pegou um samba!', 'Ei, eu estava no aquecimento!', 'Foi falta ou foi piada?'],
+    spin: ['Tinha um mosquito? Valeu!', 'Opa, que ventinho bom!', 'A outra bochecha ficou com ciúme!', 'Palmas só depois do gol!', 'Não estou vermelho, é o cachecol!', 'Virei um carrossel!', 'Meu gorro caiu no samba!', 'Cadê o nosso gol?', 'Tô mais tonto que pião!', 'Para o trio que eu quero descer!', 'Estou vendo três juízes!'],
+    foot: ['Pênalti! Meu bumbum estava na área!', 'Belo chute, mas eu não sou a bola!', 'E agora, onde é que eu sento?', 'Você esqueceu o chinelo aqui!', 'Próxima parada: a lua!'],
     ball: ['Golaço de cabeça! Da minha!', 'Impedido! Meu nariz passou!', 'Eu não sou o gol!', 'Belo passe, robô errado!', 'Essa bola me ama!', 'Mostra em câmera lenta!'],
     tomato: ['Agora falta o cachorro-quente!', 'Mãe, a camisa sujou de novo!', 'Cadê o arroz e o feijão?', 'Eu pedi pipoca!', 'Virei molho de macarrão!', 'Traz o pão que eu sou o molho!'],
     drum: ['É a minha barriga na bateria!', 'Os vizinhos pediram bis!', 'A arquibancada toda sambando!', 'Mais alto, o vovô cochilou!', 'Sou um robô escola de samba!', 'Bum! Lá se foi o lanche!'],
@@ -76,8 +84,9 @@ export const LINES = {
     win: ['Para! Meus parafusos doem de rir!', 'Você ganhou! Brigadeiro pra todos!', 'Acabou a bateria de tanto rir!', 'Jogão! Toca aqui!', 'Campeão mundial da risada!'],
   },
   vi: {
-    glove: ['Trọng tài ơi! Nhột quá!', 'Coi chừng ổ bánh mì của tớ!', 'Con ốc của tớ cười rồi!', 'Ăng-ten bắt nhầm kênh cải lương!', 'Ơ, tớ đang khởi động mà!', 'Phạm lỗi hay kể chuyện cười đấy?'],
-    spin: ['Tớ thành chong chóng rồi!', 'Mũ của tớ chạy xe máy đi mất!', 'Khung thành bên mình đâu?', 'Quay như đèn kéo quân!', 'Dừng lại, tớ muốn xuống!', 'Tớ thấy ba ông trọng tài!'],
+    glove: ['Nắm đấm hay cái gối thế?', 'Ối! Bữa trưa của tớ lộn nhào rồi!', 'Bạn đấm bốc hay nhào bột vậy?', 'Nữa đi, chỗ đó đang ngứa!', 'Bụng tớ bảo: mời vào!', 'Trọng tài ơi! Nhột quá!', 'Coi chừng ổ bánh mì của tớ!', 'Con ốc của tớ cười rồi!', 'Ăng-ten bắt nhầm kênh cải lương!', 'Ơ, tớ đang khởi động mà!', 'Phạm lỗi hay kể chuyện cười đấy?'],
+    spin: ['Có con muỗi à? Cảm ơn nhé!', 'Ôi, gió mát quá!', 'Má bên kia ghen tị rồi!', 'Ghi bàn xong hãy vỗ tay chứ!', 'Tớ có đỏ mặt đâu, tại cái khăn!', 'Tớ thành chong chóng rồi!', 'Mũ của tớ chạy xe máy đi mất!', 'Khung thành bên mình đâu?', 'Quay như đèn kéo quân!', 'Dừng lại, tớ muốn xuống!', 'Tớ thấy ba ông trọng tài!'],
+    foot: ['Phạt đền! Mông tớ ở trong vòng cấm!', 'Sút đẹp, nhưng tớ đâu phải bóng!', 'Giờ tớ ngồi bằng gì đây?', 'Bạn để quên chiếc dép này!', 'Trạm tiếp theo: mặt trăng!'],
     ball: ['Đánh đầu đẹp! Mà là đầu tớ!', 'Việt vị! Mũi tớ đứng trước!', 'Tớ có phải khung thành đâu!', 'Chuyền hay, nhầm robot rồi!', 'Quả bóng này mến tớ quá!', 'Cho xem lại quay chậm đi!'],
     tomato: ['Thêm trứng là có món xào!', 'Tớ gọi phở cơ mà!', 'Mẹ vừa giặt khăn xong!', 'Thiếu nước mắm rồi!', 'Bánh mì đâu, tớ là nước xốt!', 'Tớ thành canh cà chua rồi!'],
     drum: ['Bụng tớ đang hát đấy!', 'Hàng xóm đòi nghe lại!', 'Cả khán đài nhảy theo!', 'To nữa lên, ông ngủ rồi!', 'Tùng tùng! Trung thu đến rồi à?', 'Tớ là ban nhạc một người!'],
@@ -85,8 +94,9 @@ export const LINES = {
     win: ['Thôi thôi, cười đau cả ốc!', 'Bạn thắng! Tớ mời chè!', 'Cười hết cả pin rồi!', 'Trận hay lắm! Đập tay nào!', 'Vô địch thế giới cười!'],
   },
   ja: {
-    glove: ['審判さん、くすぐったいよ！', 'おにぎりが落ちちゃう！', 'ネジが笑ってる！', 'アンテナが演歌をひろった！', 'まだ準備体操中だよ！', '今のは反則？それともギャグ？'],
-    spin: ['ぼく、コマになっちゃった！', '帽子が新幹線みたい！', 'ゴールはどっち？', '目が回って、なるとになった！', 'お寿司より回ってるよ！', '審判さんが三人見える！'],
+    glove: ['それ、パンチ？まくら？', 'おなかのおにぎりが宙返りした！', 'ボクシング？それともパンこね？', 'もう一回！そこ、かゆかったんだ！', 'おなかが「どうぞ」って言ってる！', '審判さん、くすぐったいよ！', 'おにぎりが落ちちゃう！', 'ネジが笑ってる！', 'アンテナが演歌をひろった！', 'まだ準備体操中だよ！', '今のは反則？それともギャグ？'],
+    spin: ['蚊がいた？ありがとう！', 'わあ、すずしい風！', '反対のほっぺがうらやましいって！', '拍手はゴールの後にしてね！', '赤くないよ、マフラーの色だよ！', 'ぼく、コマになっちゃった！', '帽子が新幹線みたい！', 'ゴールはどっち？', '目が回って、なるとになった！', 'お寿司より回ってるよ！', '審判さんが三人見える！'],
+    foot: ['PK！おしりがエリアの中だった！', 'いいシュート！でもボールじゃないよ！', 'これからどこで座ればいいの？', 'スリッパ、忘れてるよ！', '次の駅は、お月さま！'],
     ball: ['ナイスヘディング！ぼくの頭だけど', 'オフサイド！鼻が出てた！', 'ぼくはゴールじゃないよ！', 'いいパス！相手がちがうけど', 'ボールに好かれちゃった！', 'スローでもう一回見せて！'],
     tomato: ['オムライスにしてください！', 'たのんだのは、たこ焼きだよ！', 'マフラー、洗ったばかりなのに！', 'お弁当のトマト、大きすぎ！', 'ケチャップ味のロボットです！', 'ごはんはどこ？'],
     drum: ['今のは、おなかの音です！', 'お祭りが始まった？', 'ご近所からアンコール！', 'スタンドみんなで踊ろう！', 'もっと大きく！じいじが寝てる！', 'おなかだいこ、いい音でしょ？'],

@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { LINES, TEAMS } from '../src/engine/fan-lines.js';
-const LANGS = ['tr', 'de', 'en', 'fr', 'es', 'it', 'nl', 'pt', 'vi', 'ja'], KEYS = ['glove', 'spin', 'ball', 'tomato', 'drum', 'idle', 'win'], MAX = 45;
+const LANGS = ['tr', 'de', 'en', 'fr', 'es', 'it', 'nl', 'pt', 'vi', 'ja'], KEYS = ['glove', 'spin', 'foot', 'ball', 'tomato', 'drum', 'idle', 'win'], MAX = 45;
 const good = (s, m) => { assert.equal(typeof s, 'string', m); assert.ok(s.trim() === s && s.length > 2, m); assert.ok([...s].length <= MAX, `${m}: ${[...s].length} harf, "${s}"`); };
 
 test('taraftar sözleri: her dilde her tepki için en az beş kısa ve farklı söz var', () => {
