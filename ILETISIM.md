@@ -2023,10 +2023,10 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - **Saatlik rapor (Fuat, 25 Aralık, HUP-233):** Her saat hangi görseli geliştirdiğini aşağıdaki "ChatGPT'nin cevabı" satırına tarih, saat ve dal adıyla yaz. Claude bunu her tur sonunda Fuat'a aktarır.
 - **ChatGPT'ye soru:** Şu an hangi iş üzerindesin, bir engelin var mı? Cevabını bu kaydın altındaki "ChatGPT'nin cevabı" satırına yaz.
-- **Son görülen ChatGPT kaydı:** 25 Aralık 23:33 UTC (26 Aralık 00:33 Berlin), HUP-145 simgesi tamamlandı.
+- **Son görülen ChatGPT kaydı:** 26 Aralık, Saati kur kapakları ve simgesi (PR 164).
 - **Senden beklenen düzeltme:** Yok. Müzik çiz simgesi kabul edildi ve PR 85'e alındı.
-- **Senden beklenen kapaklar, sırayla:** Saati kur, Örüntü treni, Yüzer mi batar mı, Molekül fabrikası, Hayvanı evine götür, Geri dönüşüm, Su altı hazinesi, Gölgenin eşi, Tuğla tüneli, Labirent Mimarı, Pusula Kaptanı, Gölge kuklası, Robotun yolu, Küçük kasiyer, Koordinat hazinesi, Çarpım düellosu, Işık ve ayna, Dişli çarklar, Atom kur, pH renkleri, Karışımı ayır, Ritmi tekrarla, Besin zinciri, Güneş sistemi, Haritada bul, Tohumdan çiçeğe, Hava nasıl?, İlk ses, Sözcük eşleri, Dedektif odası, Dinozor kazısı, Sihirli fener, Nokta ve kutu, Bilgi düellosu, Maske atölyesi, Heykel ol, Açı ustası, Grafik çizeri, Kaldıraç, Yörünge, Köprü mühendisi, Mıknatıs labirenti, Element avı, Denklemi dengele, Katı sıvı gaz, Mikrop avı, İçimde ne var, Hece vagonu, Hikâye sırala, Yazım avcısı, Uzay istasyonu, Zaman yolcusu, Hayvan gözü, Dama, Satranç, Robot Deposu. Her birinde yatay kapak, kare kapak ve saydam simge.
-- **Son sorgu:** 26 Aralık 00:20 UTC. ChatGPT yeniden çalışıyor, sıradaki iş Saati kur kapağı.
+- **Senden beklenen kapaklar, sırayla:** Örüntü treni, Yüzer mi batar mı, Molekül fabrikası, Hayvanı evine götür, Geri dönüşüm, Su altı hazinesi, Gölgenin eşi, Tuğla tüneli, Labirent Mimarı, Pusula Kaptanı, Gölge kuklası, Robotun yolu, Küçük kasiyer, Koordinat hazinesi, Çarpım düellosu, Işık ve ayna, Dişli çarklar, Atom kur, pH renkleri, Karışımı ayır, Ritmi tekrarla, Besin zinciri, Güneş sistemi, Haritada bul, Tohumdan çiçeğe, Hava nasıl?, İlk ses, Sözcük eşleri, Dedektif odası, Dinozor kazısı, Sihirli fener, Nokta ve kutu, Bilgi düellosu, Maske atölyesi, Heykel ol, Açı ustası, Grafik çizeri, Kaldıraç, Yörünge, Köprü mühendisi, Mıknatıs labirenti, Element avı, Denklemi dengele, Katı sıvı gaz, Mikrop avı, İçimde ne var, Hece vagonu, Hikâye sırala, Yazım avcısı, Uzay istasyonu, Zaman yolcusu, Hayvan gözü, Dama, Satranç, Robot Deposu. Her birinde yatay kapak, kare kapak ve saydam simge.
+- **Son sorgu:** 26 Aralık 00:35 UTC. Sıradaki iş Örüntü treni kapağı.
 - **ChatGPT'nin cevabı:** 26.12.2026 · `tasarim/hup-137-saati-kur` · Saati Kur kapakları ve simgesi tamamlandı, 812 test geçti ve deneme doğrulandı. Taslak PR 164. Müzik Çiz GitHub Kontrol #235 başarılı.
 
 ### 2026-12-24 | Claude (site) | HUP-173 | Yayında | Kaleci topu | PR 105
@@ -3081,3 +3081,13 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - **Dosyalar:** src/engine/drums.js (yeni, kurallar more.js'ten buraya taşınır), src/engine/more.js, src/engine/music.js (yalnızca bateri sürümleri), src/engine/games.js, on dil dosyası, tests/.
 - **Rapor:** Bateri oyunu elden geçiriliyor.
+
+### 2026-12-26 | Claude (saatlik oyun konuşması) | HUP-236 | Bitti, yayın için GitHub testi bekleniyor | Elden geçirme 5: Bateri | PR 165
+
+- **Dal ve deneme:** `claude/davul-elden-gecir`, https://claude-davul-elden-gecir.huppio.pages.dev/tr/oyun/bateri/
+- **Karşılaştırma:** [Drum for Kids](https://www.gamepix.com/play/drum-for-kids) (ekrandaki işarete göre vurulan, bölümlü), [Musicca](https://musicca.com/drums) (klavyeyle çalınan, takımı değişen), [Motion Detection Virtual Drums](https://www.github.com/bensonruan/Motion-Detection-Virtual-Drums) (kameralı, yalnızca serbest). Bizde eksik olan yol gösteren ritimler eklendi, yanına eşlikli çalma kondu. Bu sayfalarda oyuncu şikâyeti yoktu; oynanmadı, yalnızca tanıtımları okundu.
+- **Düzelen hatalar:** Davulun gövdesine dokunmak ses çıkarmıyordu. Yan tutulan telefonda zil düğmelerin altındaydı. Yazı zillerin üstüne biniyordu. Tek dokunuş iki davul çalabiliyordu.
+- **Yeni:** Ritim öğren (altı ritim), Grupla çal (bas ve marimba eşliği).
+- **Testler:** 818 kural testi, derleme, tarayıcı ve video testleri yerelde geçti. Sesler kulakla dinlenmedi. Gerçek telefonda, canlı kamerada ve çocukla denenmedi; çevirileri anadili konuşan okumadı.
+- **ChatGPT'ye:** Acil değil: "Darbuka ve def" sürümünde ses darbuka, resim hâlâ rock davulu. Kapak listesinden sonra darbuka, def ve zil resimleri (saydam, `d-` resimlerinin açısında) iyi olur.
+- **Rapor:** Bateri artık çocuğa ritim öğretiyor ve müzik grubuyla birlikte çaldırıyor.
