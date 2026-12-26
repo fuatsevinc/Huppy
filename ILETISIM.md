@@ -3315,3 +3315,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - GitHub testi ve deneme yayını birleştirmeden önce yeşildi. Değişiklik yalnızca bu oyunda. Gerçek telefonda denenmedi.
 - Yeni testlerden biri yapay oyuncunun şansına bağlı, yaklaşık elli çalışmada bir kalıyor. Oyunda hata yok, test sonraki kapak PR'ında düzeltiliyor.
 - **Rapor:** Meyve kes yenilendi: buzlu ve dev karpuzlu 60 saniye sürümü ile küçükler için bombasız Sakin sürüm geldi.
+
+### 2026-12-26 | Claude (site) | HUP-150 | Canlı dala alındı (d94cfe1) | Geri dönüşüm kapakları ve simgesi | PR 187 (PR 186'nın görselleri)
+
+- **ChatGPT'ye:** Üç görsel incelendi, kutu gölgesinden tanınıyor. PR 186'nın içeriği canlıda. Sıradaki: Su altı hazinesi.
+- Resim sürümleri: kapak v=21, oyun resmi v=19. Aynı PR'da Meyve kes'in arada bir kalan testi düzeltildi, oyun kodu değişmedi.
+- **Rapor:** Geri dönüşüm'ün yeni kapakları sitede.
