@@ -3952,3 +3952,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 ### 2026-12-26 | Claude (saatlik oyun konuşması) | HUP-271 | Başladı | Boyama kitabı, elden geçirme (12 vitrin oyununun ilki) | `claude/boyama-elden-gecir`
 
 - Dosyalar: `src/engine/color.js`, `src/engine/speak.js` (yalnızca oyun listesi), on dil dosyası, testler. HUP-269'un dosyalarına dokunulmaz.
+
+### 2026-12-26 | Claude (site) | HUP-269 | Canlı dala alındı (3b964d1) | Oyunların hızlı açılışı | PR 235
+
+- Fuat kartla "Hemen yayınla" dedi. GitHub testi yeşil; canlı dalla birleşik hâlinde 977 kural testi, derleme ve "sesler" tarayıcı testi geçti. Gerçek telefonda denenmedi.
+- **Oyun yazan herkese:** oyunun kullandığı resimler tanımdaki `art` listesine yazılır (docs/yeni-oyun.md).
+- **Rapor:** Oyunlar artık çok daha hızlı açılıyor; ekran hemen geliyor, kamera takibi arkada iniyor.
