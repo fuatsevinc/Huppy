@@ -54,6 +54,7 @@ Kamera yalnızca `localhost` ya da `https` adreslerde açılır.
 - [Yeni oyun ekleme](docs/yeni-oyun.md)
 - [Yayınlama, reklam ve gizlilik](docs/yayin-ve-reklam.md)
 - [Gönüllü ödeme ve sponsorluk](docs/gonullu-odeme.md)
+- [Sponsor sayfası](docs/sponsorlar.md)
 - [Televizyon yol haritası](docs/televizyon.md)
 - [Birlikte çalışma](CONTRIBUTING.md)
 - [Kullanılan açık kaynak parçalar](THIRD_PARTY.md)

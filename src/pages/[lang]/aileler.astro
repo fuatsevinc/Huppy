@@ -1,7 +1,7 @@
 ---
-import Answers from '../../components/Answers.astro'; import { FAMILIES } from '../../i18n/aileler.js'; import { ADS } from '../../config/site.js'; import { APP } from '../../i18n/uygulama.js'; import { COMMENTS } from '../../i18n/yorumlar.js'; import { langPaths, fill } from '../../i18n/index.js';
+import Answers from '../../components/Answers.astro'; import { FAMILIES } from '../../i18n/aileler.js'; import { ADS } from '../../config/site.js'; import { SPONSOR_TEXTS } from '../../i18n/sponsorlar.js'; import { APP } from '../../i18n/uygulama.js'; import { COMMENTS } from '../../i18n/yorumlar.js'; import { langPaths, fill } from '../../i18n/index.js';
 export const getStaticPaths = langPaths;
-const { lang } = Astro.params, t = FAMILIES[lang], ads = ADS.publisherId ? t.adsOn : t.adsOff;
+const { lang } = Astro.params, t = FAMILIES[lang], ads = ADS.publisherId ? t.adsOn : APP ? t.adsOff : SPONSOR_TEXTS[lang].noAds;
 // İlk cevap çocuğun sitede kimlerle karşılaştığıdır; sitede yorumlar da olduğu için oraya eklenir.
 const more = i => i || APP ? '' : (lang === 'ja' ? '' : ' ') + COMMENTS[lang].families;
 ---
