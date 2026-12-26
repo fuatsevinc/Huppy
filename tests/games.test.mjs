@@ -9,7 +9,7 @@ import { bodyAt } from '../src/engine/body.js';
 import { Touch, TOUCH } from '../src/engine/touch.js';
 import '../src/engine/handsfree.js';
 import { EFFECTS, TUNES, paceOf, tuneOf } from '../src/engine/sfx.js';
-import { sameColor, loose } from '../src/engine/aim.js';
+import { sameColor, loose, hits, robots, RAINBOW, BOMB, ROBOT, newBoard as aimBoard } from '../src/engine/aim.js';
 import { newQuestion } from '../src/engine/quiz.js';
 import { strokes, symbols } from '../src/engine/trace.js';
 import { LINES, winner } from '../src/engine/row.js';
@@ -389,7 +389,7 @@ const board = (g, rows, cur, next = cur) => { Object.assign(g.board, { rows: row
 const shown = s => s.g.board.rows.map(r => r.map(k => k ?? '.').join(''));
 // Her açıyı dener, en çok balonu patlatanı atar. skill: kaçta kaçında iyi nişan aldığı.
 const shoot = (s, skill = 1) => {
-  const { g } = s, B = g.board; let best = [-1, 0]; if (Math.random() < skill) for (let a = -1.2; a <= 1.2; a += .04) { const { spot: [r, c] } = g.aimPath(a), copy = { ...B, rows: B.rows.map(q => [...q]) }; while (copy.rows.length <= r) copy.rows.push(Array(9).fill(null)); copy.rows[r][c] = B.cur; const n = sameColor(copy, r, c); if (n.length > 2) for (const [y, x] of n) copy.rows[y][x] = null; const v = n.length > 2 ? n.length + loose(copy).length * 2 : n.length / 9 - r / 99; if (v > best[0]) best = [v, a]; } else best = [0, Math.random() * 2.4 - 1.2];
+  const { g } = s, B = g.board; let best = [-1, 0]; if (Math.random() < skill) for (let a = -1.2; a <= 1.2; a += .04) { const { spot: [r, c] } = g.aimPath(a), copy = { ...B, rows: B.rows.map(q => [...q]) }; while (copy.rows.length <= r) copy.rows.push(Array(B.cols).fill(null)); copy.rows[r][c] = B.cur; const n = hits(copy, r, c), near = sameColor(copy, r, c).length; for (const [y, x] of n) copy.rows[y][x] = null; const v = n.length ? n.length + loose(copy).reduce((a, [y, x]) => a + (copy.rows[y][x] === ROBOT ? 20 : 2), 0) : near / 9 - r / 99; if (v > best[0]) best = [v, a]; } else best = [0, Math.random() * 2.4 - 1.2];
   const L = g.aimPlace().L, d = g.H * .3; tap(s, L.x + Math.sin(best[1]) * d, L.y - Math.cos(best[1]) * d); s.step(60);
 };
 test('balon atışı: üç aynı renk patlar, altında asılı kalan düşer, iki aynı renk durur', () => {
@@ -419,6 +419,32 @@ test('balon atışı: atıcıya dokunmak balonları değiştirir, çizgiyi geçi
   const before = shown(s), b = g.turned(640, 1280, {}); assert.deepEqual(b.board.rows.map(r => r.map(k => k ?? '.').join('')), before);
 });
 test('balon atışı: klavyeyle nişan alınır ve atılır', () => { const s = aimer('kolay'), g = s.g; s.t.key('ArrowRight', true, g); s.step(20); s.t.key('ArrowRight', false, g); assert.ok(g.angle > .2, `açı ${g.angle}`); s.t.key('Enter', true, g); s.step(3); assert.equal(g.ball_ ?? null, null); s.t.key('Enter', false, g); s.step(1); assert.ok(g.ball_); });
+
+test('balon atışı: seri gökkuşağı ve bomba kazandırır, ikisi de boşa gitmez', () => {
+  const s = aimer('kolay'), g = s.g, land = (rows, k, spot) => { board(g, rows, 1, 1); g.series = 0; g.board.rows.length = Math.max(rows.length, 1); g.aimLand({ k, spot }); };
+  land(['112200112', '000000000'], RAINBOW, [2, 4]); assert.deepEqual(shown(s), ['1122..112']); assert.equal(g.series, 1); assert.equal(g.board.miss, 0);
+  land(['1.......2'], RAINBOW, [0, 4]); assert.deepEqual(shown(s), ['1.......2'], 'boşa düşen gökkuşağı tek başına patlar'); assert.equal(g.board.miss, 0);
+  land(['012012012', '120120120', '201201201'], BOMB, [3, 4]); assert.ok(g.board.rows.length === 3 && g.board.rows[2].filter(k => k !== null).length <= 5); assert.equal(g.board.rows[0].filter(k => k !== null).length, 9, 'bomba iki sıradan yukarı çıkmaz');
+  const pop = n => { board(g, ['111222000', '012012012'], 1, 2); g.series = n; g.board.rows[1] = Array(9).fill(null); g.board.rows[0][3] = 0; g.aimLand({ k: 1, spot: [1, 1] }); return [g.board.cur, g.board.next]; }; assert.ok(pop(2).includes(RAINBOW)); assert.ok(pop(5).includes(BOMB)); assert.ok(pop(3).every(k => k < RAINBOW));
+});
+test('balon atışı: tutunduğu balonlar patlayınca robot kurtulur, son robotla bölüm biter', () => {
+  const s = aimer('kurtar'), g = s.g; assert.equal(robots(g.board), 2); assert.ok(g.board.rows[0].every(k => k !== ROBOT)); assert.equal(g.how(), ORGAN_T.aimSave);
+  board(g, ['11.222222', '88.......'], 1, 2); g.board.rows.push([1, ...Array(8).fill(null)]); g.aimLand({ k: 1, spot: [0, 2] }); assert.equal(g.level, 2, 'iki robot da düşünce bölüm biter'); assert.equal(robots(g.board), 3); assert.equal(g.falls.filter(f => f.up).length, 2); assert.equal(g.score, 3 + 2 + 20 + 6 + 20);
+  board(g, ['222222222', ...Array(8).fill('0.1.0.1.0')], 0, 0); g.board.rows[8][0] = ROBOT; g.board.rows.push(Array(9).fill(0)); g.aimOver(); assert.equal(robots(g.board), 1, 'patlayan sıradaki robot kaybolmaz'); assert.equal(g.lives, 2);
+  for (let n = 0; n < 200; n++) { const B = aimBoard({ colors: 4, robots: true }, 1 + n % 6); assert.equal(robots(B), Math.min(5, 2 + n % 6)); assert.ok(B.cur < 6 && B.next < 6); }
+  let won = 0; for (let n = 0; n < 6; n++) { const p = aimer('kurtar'); for (let i = 0; i < 90 && !p.g.over; i++) shoot(p); won += p.g.level > 1; } assert.ok(won >= 5, `kurtaran ${won}`);
+});
+test('balon atışı: sakin sürümde can gitmez, altı tahta sonra oyun kutlamayla biter', () => {
+  for (const [W, H] of [[1280, 720], [390, 844], [768, 1024]]) { const s = aimer('sakin', W, H), g = s.g, P = g.aimPlace(), big = aimer('kolay', W, H).g.aimPlace(); assert.ok(P.d > big.d * 1.2); assert.ok(P.x0 >= 0 && P.x1 <= W && P.line < P.L.y - P.d); assert.equal(g.board.rows[0].length, 7); for (let i = 0; i < 60; i++) shoot(s, 0); assert.ok(!g.over && g.lives === 0 && g.board.rows.length <= 7); for (let i = 0; i < 400 && !g.over; i++) shoot(s); assert.ok(g.over, 'bitmedi ' + g.level); assert.equal(g.level, 6); }
+});
+test('balon atışı: kamerada sıradaki balonun üstünde bekleyen parmak bir kez değiştirir, kaybolan el atmaz', () => {
+  const g = new Game('aim', 1280, 720, null, { mode: 'kolay' }), hand = p => ({ hs: 90, l: Array.from({ length: 21 }, () => ({ x: p.x, y: p.y })) }); g.wait = 0; run(g, .05, [hand({ x: 700, y: 300 })]); board(g, ['111222000'], 1, 2); const N = g.aimNext();
+  run(g, .4, [hand(N)]); assert.equal(g.board.cur, 1); run(g, .4, [hand(N)]); assert.equal(g.board.cur, 2); run(g, 2, [hand(N)]); assert.equal(g.board.cur, 2); assert.equal(g.ball_ ?? null, null);
+  run(g, 3, [{ ...hand({ x: 700, y: 300 }), lost: true }]); assert.equal(g.ball_ ?? null, null); assert.equal(g.board.miss, 0);
+});
+test('balon atışı: yeni sürümlerin ve özel balonların yazısı on dilde var', async () => {
+  for (const l of ['tr', 'de', 'en', 'fr', 'es', 'it', 'nl', 'pt', 'vi', 'ja']) { const t = (await import(`../src/i18n/diller/${l}.js`)).default; assert.equal(new Set(t.play.aimGifts).size, 2, l); assert.ok(t.play.aimSave); assert.deepEqual(Object.keys(t.play.versions.aim), ['kolay', 'orta', 'zor', 'kurtar', 'sakin']); assert.equal(t.games.aim.tips.length, 9); }
+});
 
 // --- Sayı balonları ---
 const quizzer = (mode, W = 1280, H = 720) => { const g = new Game('quiz', W, H, null, { touch: true, mode }), t = new Touch(), step = (n = 1) => { for (let i = 0; i < n; i++) g.update(1 / 60, t.hands(g, 1 / 60)); }; g.wait = 0; step(60); return { g, t, step }; };
