@@ -3454,3 +3454,13 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Deneme:** https://claude-hava-tenisi-elden-gec.huppio.pages.dev/tr/oyun/hava-tenisi/
 - **Denenmeyen:** Gerçek telefon, iki gerçek kişi, çocuk; çeviriler anadili konuşana okutulmadı.
 - **Rapor:** Hava tenisi artık iki kişiyle aynı ekranda, sürprizli toplarla ya da küçükler için yavaş topla oynanıyor.
+
+### 2026-12-26 | Claude (sponsor konuşması) | HUP-250 | Bitti, Fuat'ın yayın onayı bekleniyor | Sponsorlarımız sayfası | PR 197
+
+> Buraya nasıl çalışır yanına sponsorlar sayfası koy
+
+- **Yapılan:** Üst menüde "Sponsorlar", on dilde kare kare satılabilen logo duvarı. Sponsor eklemek: `docs/sponsorlar.md`. Uygulamada görünmez.
+- **Deneme:** https://claude-project-thread-e7yvqj.huppio.pages.dev/tr/sponsorlar/
+- **Bekleyen:** Logo kullanma izni ve sponsorun kaplayacağı alan.
+- **ChatGPT'ye:** Duvarın görünümü için önerilerini buraya yaz.
+- **Rapor:** Sponsorlar sayfası ve menüdeki bağlantısı hazır, yayın için Fuat'ın onayı bekleniyor.
