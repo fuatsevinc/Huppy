@@ -793,11 +793,11 @@ const quizzer = (mode, W = 1280, H = 720) => { const g = new Game('quiz', W, H, 
 const answer = (s, right) => { const { g, t, step } = s, { b, x, y } = g.quizSpots().find(({ b }) => (b.n === g.quiz_.n) === right); tap(s, x, y); step(2); return b.n; };
 
 test('sayı balonları: her sorunun tek doğru cevabı var, sayılar düzeye uygun', () => {
-  const top = { say: [3, 5, 7, 10, 10], topla: [5, 8, 10, 15, 20], cikar: [5, 8, 10, 15, 20], carp: [50, 100, 50, 70, 90] };
+  const top = { say: [3, 5, 7, 10, 10], topla: [5, 8, 10, 15, 20], cikar: [5, 8, 10, 15, 20], carp: [50, 100, 50, 70, 90], bol: [5, 10, 10, 10, 10], sakin: [3, 4, 5, 5, 5], karisik: [5, 8, 50, 70, 90] };
   for (const mode of Object.keys(top)) for (let L = 1; L <= 5; L++) { let last; for (let i = 0; i < 300; i++) {
-    const q = newQuestion(mode, L, last), all = q.balloons.map(b => b.n); assert.equal(all.length, mode === 'say' ? 3 : 4); assert.equal(new Set(all).size, all.length); assert.equal(all.filter(n => n === q.n).length, 1); assert.ok(all.every(n => n >= 0 && Number.isInteger(n)));
+    const q = newQuestion(mode, L, last), all = q.balloons.map(b => b.n); assert.equal(all.length, mode === 'say' || mode === 'sakin' && L > 1 ? 3 : mode === 'sakin' ? 2 : 4); if (mode === 'sakin') assert.ok(Math.max(...all) <= 5); assert.equal(new Set(all).size, all.length); assert.equal(all.filter(n => n === q.n).length, 1); assert.ok(all.every(n => n >= 0 && Number.isInteger(n)));
     assert.ok(q.n <= top[mode][L - 1], `${mode} ${L}: ${q.n}`); assert.notEqual(q.key, last); last = q.key;
-    if (q.text) { const [a, op, b] = q.text.split(' '); assert.equal({ '+': +a + +b, '−': a - b, '×': a * b }[op], q.n); }
+    if (q.text) { const [a, op, b, , c] = q.text.replace('?', q.n).split(' '); assert.equal({ '+': +a + +b, '−': a - b, '×': a * b, [ORGAN_T.quizDivide]: a / b }[op], +c); }
   } }
 });
 
@@ -806,7 +806,7 @@ test('sayı balonları: doğru dokunuş puan verir, yanlış dokunuş puanı dü
 });
 
 test('sayı balonları: balonlar soru kutusuna binmez, ekrandan taşmaz, cevap hep geri gelir', () => {
-  for (const [W, H] of [[1280, 720], [390, 844], [844, 390], [640, 480]]) for (const mode of ['say', 'carp']) { const { g, step } = quizzer(mode, W, H), P = g.quizPlace(); let seen = 0; for (let i = 0; i < 60 * 40; i++) { step(); for (const { b, x, y, r } of g.quizSpots()) { assert.ok(x - r >= 0 && x + r <= W, `${W} yatay taştı`); if (y < H) assert.ok(y - r * 1.2 > P.y + P.h / 2, `${W}x${H} kutuya bindi`); if (b.n === g.quiz_.n && y < H - r) seen++; } } assert.ok(seen > 60 * 28, `${W}x${H}: doğru balon az göründü ${seen}`); }
+  for (const [W, H] of [[1280, 720], [390, 844], [844, 390], [640, 480]]) for (const mode of ['say', 'carp', 'sakin']) { const { g, step } = quizzer(mode, W, H), P = g.quizPlace(); let seen = 0; for (let i = 0; i < 60 * 40; i++) { step(); for (const { b, x, y, r } of g.quizSpots()) { assert.ok(x - r >= 0 && x + r <= W, `${W} yatay taştı`); if (y < H) assert.ok(y - r * 1.2 > P.y + P.h / 2, `${W}x${H} kutuya bindi`); if (b.n === g.quiz_.n && y < H - r) seen++; } } assert.ok(seen > 60 * 28, `${W}x${H}: doğru balon az göründü ${seen}`); }
 });
 
 test('sayı balonları: kamerada yanından geçen parmak cevap vermez, duran parmak verir', () => {
@@ -817,6 +817,31 @@ test('sayı balonları: kamerada yanından geçen parmak cevap vermez, duran par
 
 test('sayı balonları: telefon dönünce soru ve düzey sürer', () => {
   const s = quizzer('carp', 390, 844), key = s.g.quiz_.key; const g = s.g.turned(844, 390); assert.equal(g.quiz_.key, key); g.update(1 / 60, []); assert.equal(g.quiz_.key, key);
+});
+
+// Kamerada parmak: at(x, y) kadar kare boyunca orada durur.
+const pointer = (mode = 'topla') => { const g = new Game('quiz', 1280, 720, null, { mode }), h = { hs: 90, l: Array.from({ length: 21 }, () => ({ x: 5, y: 5 })) }; g.wait = 0; const at = (x, y, n = 1) => { for (let i = 0; i < n; i++) { h.l = h.l.map(() => ({ x, y })); g.update(1 / 60, [h]); } }; at(5, 5, 60); const on = right => { const s = g.quizSpots().find(({ b }) => (b.n === g.quiz_.n) === right); return [s.x, s.y - s.r * .14]; }; return { g, h, at, on }; };
+test('sayı balonları: duran parmağın üstüne kendi gelen balon cevap vermez, parmak kıpırdayınca verir', () => {
+  const { g, at, on } = pointer(); at(g.quizSpots()[1].x, 330, 60); g.quizNext(); const x = g.quizSpots()[1].x; for (let i = 0; i < 60 * 14; i++) at(x, 330); assert.ok(!g.quiz_.done, 'duran parmak cevap verdi');
+  for (let i = 0; i < 90 && !g.quiz_.done; i++) at(...on(true)); assert.equal(g.score, 1);
+});
+test('sayı balonları: takibi kaybolan el cevap vermez, titreyen parmak baştan başlamaz', () => {
+  const a = pointer(); a.h.lost = true; for (let i = 0; i < 60; i++) a.at(...a.on(true)); assert.equal(a.g.score, 0);
+  const b = pointer(); let n = 0; for (; n < 80 && !b.g.quiz_.done; n++) { const [x, y] = b.on(true); b.at(n % 6 < 5 ? x : x + 200, y); } assert.ok(b.g.quiz_.right, 'titreyen parmak cevap veremedi');
+});
+test('sayı balonları: yanlış cevap anlatılırken süre durur, soru üç soru sonra yeniden gelir, iki yanlış kolaylaştırır', () => {
+  const s = quizzer('topla'), { g } = s; g.level = 3; const { key } = g.quiz_; answer(s, false); const left = g.left; s.step(120); assert.ok(g.quiz_.done && Math.abs(g.left - left) < .15, 'süre aktı'); s.step(100);
+  for (let i = 0; i < 2; i++) { s.step(40); assert.notEqual(g.quiz_.key, key); answer(s, true); s.step(80); } s.step(40); assert.equal(g.quiz_.key, key); assert.equal(g.level, 3); answer(s, false); s.step(260); answer(s, false); assert.equal(g.level, 2);
+});
+test('sayı balonları: yanlışın açıklaması ekrana sığar, doğru balonu örtmez', () => {
+  for (const [W, H] of [[1280, 720], [390, 844], [844, 390], [768, 1024]]) for (const why of [['+', 9, 11], ['−', 20, 3], ['×', 9, 10], ['×', 7, 7]]) {
+    const s = quizzer('topla', W, H), { g } = s; g.quiz_.why = why; answer(s, false); s.step(60); const P = g.quizPlace(), w = g.quizWhy(), end = P.y + P.h / 2 + w.h, b = g.quizSpots().find(o => o.b.n === g.quiz_.n);
+    assert.ok(w.x - w.c / 2 >= P.x - P.w / 2 && w.x + (w.cols - .5) * w.c <= P.x + P.w / 2, `${W} ${why} yandan taştı`); assert.ok(b.y - b.r * 1.15 >= end - 1 && b.y + b.r <= H, `${W}x${H} ${why} balon ${b.y} ${end}`);
+  }
+});
+test('sayı balonları: sakin sürümde süre yok, yanlış balon söner, on soruda biter', () => {
+  const s = quizzer('sakin'), { g } = s; assert.ok(!g.def.time); const { key } = g.quiz_; answer(s, false); assert.ok(!g.quiz_.done && g.quiz_.key === key && g.quiz_.balloons.some(b => b.off)); assert.equal(g.score, 0);
+  for (let i = 0; i < 10; i++) { assert.ok(!g.over, `${i}`); answer(s, true); s.step(200); } assert.ok(g.over); assert.equal(g.score, 19);
 });
 
 // --- Havada harf çiz ---
