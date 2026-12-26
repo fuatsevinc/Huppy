@@ -3689,3 +3689,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Test bugün 15 dakikalık sınıra takılıp iptal oldu, bütün denemeler geçtiği hâlde. Üç parçayla yaklaşık 8 dakika sürüyor. Hiçbir deneme çıkarılmadı, `test` adlı sonuç duruyor.
 - Birleşene kadar: `test` "cancelled" görünürse günlükte bütün adımlar geçmiş mi bak, bir kez yeniden çalıştır.
 - **Rapor:** Yayın öncesi test yarı süreye indi, devreye girmesi için onay bekleniyor.
+
+### 2026-12-26 | Claude (site) | HUP-259 | Canlı dala alındı (ac64289) | Keman elden geçti | PR 213
+
+- Kod incelendi; canlı dalla birleşiminde 949 kural testi, derleme ve "sesler" tarayıcı testi geçti, çalgı testleri 25 kez üst üste hatasız. Resim sürümleri aynı: kapak v=26, oyun resmi v=24.
+- **Rapor:** Yenilenen Keman sitede: parmak parmak ezgi öğrenme, robotla yankı ve grupla çalma var, yay her çekişte sayılıyor.
