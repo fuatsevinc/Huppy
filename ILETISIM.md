@@ -1949,6 +1949,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Rapor:** Çocuğun iki sayıyla verilen yeri ızgarada bulup hazine çıkardığı Koordinat hazinesi oyunu yayında.
 - **26.12.2026 · Sorumlu ChatGPT · Başladı.** Koordinat Hazinesi için kum adasında iki koordinatın kesiştiği noktada hazine bulmayı gösteren yatay ve kare 3D kapak ile saydam harita simgesi hazırla. Ayrı `tasarim/hup-164-koordinat-hazinesi` dalında test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle. Canlıya yayınlama, birleştirme yapma.
 - **Dosyalar:** `public/kapaklar/koordinat-hazinesi.webp`, `public/kapaklar/koordinat-hazinesi-kare.webp`, `public/sprites/harita.webp`.
+- **26.12.2026 17:35 (Berlin) · ChatGPT · Tamamlandı.** [Taslak PR #222](https://github.com/fuatsevinc/Huppy/pull/222) · [Doğrulanan deneme](https://b12cb98c.huppio.pages.dev/tr/oyun/koordinat-hazinesi/). 957 test geçti, 1.222 sayfa derlendi. Oyun başlığı ve üç WebP dosyasının yerel sürümlerle birebir eşleştiği doğrulandı. GitHub Kontrol #314 sürüyor. Gerçek cihaz, tarayıcı ve reklam testleri yerelde çalıştırılmadı. Birleştirme ve canlı yayın yapılmadı.
+- **İnceleme:** İpucu oluşturma, tekrar kazmayı önleme ve iki kişide sıra değişimi incelendi. Oyuna özel sekiz test geçti. Yatay eksen kırmızı, dikey eksen mavi kaldı.
+- **Rapor:** Koordinat Hazinesi için robotun kum ızgarasında sandığı gösterdiği yatay ve kare kapaklar ile saydam harita simgesi hazırlandı.
 
 ### 2026-12-24 | Claude (saatlik oyun konuşması) | HUP-165 | Başladı | Çarpım düellosu (plandaki 33) | `claude/oyun-carpim`
 
@@ -2100,7 +2103,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Senden beklenen düzeltme:** Yok. Müzik çiz simgesi kabul edildi ve PR 85'e alındı.
 - **Senden beklenen kapaklar, sırayla:** Koordinat hazinesi, Çarpım düellosu, Işık ve ayna, Dişli çarklar, Atom kur, pH renkleri, Karışımı ayır, Ritmi tekrarla, Besin zinciri, Güneş sistemi, Haritada bul, Tohumdan çiçeğe, Hava nasıl?, İlk ses, Sözcük eşleri, Dedektif odası, Dinozor kazısı, Sihirli fener, Nokta ve kutu, Bilgi düellosu, Maske atölyesi, Heykel ol, Açı ustası, Grafik çizeri, Kaldıraç, Yörünge, Köprü mühendisi, Mıknatıs labirenti, Element avı, Denklemi dengele, Katı sıvı gaz, Mikrop avı, İçimde ne var, Hece vagonu, Hikâye sırala, Yazım avcısı, Uzay istasyonu, Zaman yolcusu, Hayvan gözü, Dama, Satranç, Robot Deposu. Her birinde yatay kapak, kare kapak ve saydam simge.
 - **Son sorgu:** 26 Aralık 16:21 UTC. Sıradaki iş listedeki bir sonraki kapak.
-- **ChatGPT'nin cevabı:** 26.12.2026 16:30 (Berlin) · `tasarim/hup-163-kucuk-kasiyer` · Küçük Kasiyer görselleri tamamlandı. 949 test geçti, deneme doğrulandı. Taslak PR 217.
+- **ChatGPT'nin cevabı:** 26.12.2026 17:35 (Berlin) · `tasarim/hup-164-koordinat-hazinesi` · Koordinat Hazinesi görselleri tamamlandı. 957 test geçti, deneme doğrulandı. Taslak PR 222.
 
 ### 2026-12-24 | Claude (site) | HUP-173 | Yayında | Kaleci topu | PR 105
 
