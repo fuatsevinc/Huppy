@@ -552,7 +552,7 @@ test('üçlü sıra: kayan taşlarda herkesin en çok üç taşı kalır, en esk
 });
 
 test('üçlü sıra: robot kurala uyar, kolay robot çoğunlukla yenilir, zor robot yenilebilir, maç hep biter', () => {
-  const rate = {}; for (const mode of ['kolay', 'zor', 'kayan']) { let won = 0, all = 0; for (let k = 0; k < 40; k++) { const s = rower(mode), { g, step } = s; let n = 0; while (!g.over && n++ < 900) { const Q = g.row_; if (Q.turn === 0 && !Q.end) { const free = Q.B.map((v, i) => i).filter(i => Q.B[i] === null), can = who => free.find(i => { const C = [...Q.B]; if (mode === 'kayan' && Q.order[who].length === 3) C[Q.order[who][0]] = null; C[i] = who; return winner(C); }); place3(s, can(0) ?? can(1) ?? (free.includes(4) ? 4 : free[Math.random() * free.length | 0])); } step(20); } assert.ok(g.over, mode); won += g.row_.wins[0]; all += g.row_.round + 1; } rate[mode] = won / all; }
+  const rate = {}; for (const mode of ['kolay', 'zor', 'kayan']) { let won = 0, all = 0; for (let k = 0; k < 100; k++) { const s = rower(mode), { g, step } = s; let n = 0; while (!g.over && n++ < 900) { const Q = g.row_; if (Q.turn === 0 && !Q.end) { const free = Q.B.map((v, i) => i).filter(i => Q.B[i] === null), can = who => free.find(i => { const C = [...Q.B]; if (mode === 'kayan' && Q.order[who].length === 3) C[Q.order[who][0]] = null; C[i] = who; return winner(C); }); place3(s, can(0) ?? can(1) ?? (free.includes(4) ? 4 : free[Math.random() * free.length | 0])); } step(20); } assert.ok(g.over, mode); won += g.row_.wins[0]; all += g.row_.round + 1; } rate[mode] = won / all; }
   assert.ok(rate.kolay > .6 && rate.kayan > .5, JSON.stringify(rate)); assert.ok(rate.zor > .05 && rate.zor < rate.kolay, JSON.stringify(rate));
 });
 
