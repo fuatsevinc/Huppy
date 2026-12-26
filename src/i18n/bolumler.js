@@ -16,7 +16,7 @@ const GROUPS = {
   fen: { slug: 'fen-ve-doga', color: '#1d6fa8', pick: ['solar', 'facts', 'float', 'grow', 'dig', 'recycle', 'homes', 'weather', 'chain', 'circuit', 'split', 'molecule', 'atom', 'acid', 'lever', 'orbit', 'bridge', 'magnet', 'periodic', 'equation', 'matter', 'germs', 'organs', 'station', 'eyes'] },
   zeka: { slug: 'zeka-ve-bulmaca', color: '#5b3bb8', pick: ['maze', 'rooms', 'route', 'boxes', 'sleuth', 'prism', 'gears', 'pairs', 'simon', 'differ', 'shade', 'seek', 'story', 'typo', 'timetrip', 'depot', 'chess', 'checkers', 'row'] },
   // Yalnızca aynı ekranda iki kişilik sürümü olan oyunlar.
-  ikili: { slug: 'iki-kisilik', color: '#b02a6b', pick: ['hockey', 'row', 'chess', 'checkers', 'boxes', 'depot', 'pairs', 'facts', 'tug', 'maze', 'beam', 'compass', 'cashier', 'treasure', 'route', 'sleuth', 'lingo'] },
+  ikili: { slug: 'iki-kisilik', color: '#b02a6b', pick: ['hockey', 'pong', 'row', 'chess', 'checkers', 'boxes', 'depot', 'pairs', 'facts', 'tug', 'maze', 'beam', 'compass', 'cashier', 'treasure', 'route', 'sleuth', 'lingo'] },
 };
 
 export const TEXTS = {
