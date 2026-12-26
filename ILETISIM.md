@@ -3588,3 +3588,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Yol:** Ödeme başvuru kabul edilince PayPal faturasıyla alınır. Siteye PayPal kodu ve hesap adresi konmaz.
 - **Dosyalar:** `src/pages/[lang]/sponsorlar.astro`, `src/i18n/sponsorlar.js`, `src/config/site.js`, `src/scripts/sponsor.js`, `src/server/sponsor.js`, `docs/sponsorlar.md`, testler
 - **Rapor:** Sponsor sayfasına alan fiyatları ve ödeme adımları ekleniyor, yayın Fuat'ın onayıyla.
+
+### 2026-12-26 | Claude (ölçüm konuşması) | HUP-255 | Bitti, Fuat'ın yayın onayı bekleniyor | İstatistikte toplam süre bir saat fazla görünüyordu | [PR 205](https://github.com/fuatsevinc/Huppy/pull/205)
+
+- Saat yukarı yuvarlanıyordu: 1 sa 55 dk, "2 sa 55 dk" görünüyordu. Kayıtlar, tur sayısı ve tur başına süre doğruydu. Dosyalar: `src/server/istatistik.js`, `tests/sayac.test.mjs`.
+- **Testler:** `npm test` 929 geçti, derleme geçti. Tarayıcı ve reklam testleri yerelde çalıştırılmadı.
+- **Rapor:** İstatistik sayfasındaki toplam sürenin bir saat fazla görünmesi düzeltildi, yayın onayı bekleniyor.
