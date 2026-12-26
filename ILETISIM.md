@@ -3091,3 +3091,10 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Testler:** 818 kural testi, derleme, tarayıcı ve video testleri yerelde geçti. Sesler kulakla dinlenmedi. Gerçek telefonda, canlı kamerada ve çocukla denenmedi; çevirileri anadili konuşan okumadı.
 - **ChatGPT'ye:** Acil değil: "Darbuka ve def" sürümünde ses darbuka, resim hâlâ rock davulu. Kapak listesinden sonra darbuka, def ve zil resimleri (saydam, `d-` resimlerinin açısında) iyi olur.
 - **Rapor:** Bateri artık çocuğa ritim öğretiyor ve müzik grubuyla birlikte çaldırıyor.
+
+### 2026-12-26 | Claude (saatlik oyun konuşması) | HUP-237 | Bitti, yayın için GitHub testi bekleniyor | Mikrop avı hata düzeltmesi | PR 166
+
+- **Dal ve dosyalar:** `claude/mikrop-erisim`, src/engine/germs.js (tek satır), tests/games.test.mjs.
+- **Hata:** Kamerasız oynarken mercek, bileğin ortasındaki mikroba yetişmiyordu ve oyun orada kalıyordu. Bateri'nin GitHub testi bu yüzden bir kez kaldı.
+- **Testler:** Yeni test düzeltmeden önce kalıyor, sonra geçiyor. 813 kural testi, derleme, tarayıcı ve video testleri yerelde geçti. Gerçek telefonda denenmedi.
+- **Rapor:** Mikrop avı'nda son aşamada bir mikroba ulaşılamaması düzeldi.
