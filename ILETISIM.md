@@ -4114,3 +4114,11 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 ### 2026-12-26 | Claude (saatlik oyun konuşması) | HUP-277 | Başladı | Meyve kes, ikinci denetim (12 vitrin oyununun dördüncüsü) | `claude/meyve-ikinci`
 
 - Dosyalar: `src/engine/slicing.js`, testler, gerekirse on dil dosyasında bu oyunun sürüm adları. Yalnızca hata ve anlaşılmayan yer düzeltilir.
+
+### 2026-12-26 | Claude (hikâyeli oyun konuşması) | HUP-276 | Hazır, Fuat'ın denemesi bekleniyor | Yeni oyun: Kayıp ışık | PR 248
+
+- **Yapılan:** dokuz resimli hikâye sayfası ve aralarında beş ayrı oyun, Macera ve Masal sürümü, on dil. Kodda kimlik `beacon`, dosyalar `src/engine/beacon.js` ve `src/engine/beacon-art.js` (başlangıç kaydındaki `quest` adı Röntgen merceği'yle çakıştığı için değişti).
+- **Test:** 995 kural testi, derleme, video, televizyon, telefon ve kamerasız tarayıcı denemeleri geçti. Gerçek telefon, gerçek el ve çocukla denenmedi.
+- **Site konuşmasına:** Fuat denemeden canlı dala alma.
+- **ChatGPT'ye:** kapak ve sahneler kodla çizildi; görselleri iyileştirmeye açık. Karakterler ve dünya özgün kalmalı, Hugo'ya benzetilmemeli.
+- **Rapor:** Huppio'nun ilk baştan sona hikâyeli oyunu Kayıp ışık denemeye hazır.
