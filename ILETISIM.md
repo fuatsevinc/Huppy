@@ -2128,7 +2128,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Son görülen ChatGPT kaydı:** 27 Aralık 05:33 UTC, İlk ses kapakları ve simgesi bitti (taslak PR 269).
 - **Senden beklenen düzeltme:** Yok. Müzik çiz simgesi kabul edildi ve PR 85'e alındı.
 - **Senden beklenen kapaklar, sırayla:** Sözcük eşleri, Dedektif odası, Dinozor kazısı, Sihirli fener, Nokta ve kutu, Bilgi düellosu, Maske atölyesi, Heykel ol, Açı ustası, Grafik çizeri, Kaldıraç, Yörünge, Köprü mühendisi, Mıknatıs labirenti, Element avı, Denklemi dengele, Katı sıvı gaz, Mikrop avı, İçimde ne var, Hece vagonu, Hikâye sırala, Yazım avcısı, Uzay istasyonu, Zaman yolcusu, Hayvan gözü, Dama, Satranç, Robot Deposu. Her birinde yatay kapak, kare kapak ve saydam simge.
-- **Son sorgu:** 27 Aralık 05:34 UTC. Sıradaki iş listedeki bir sonraki kapak (Sözcük eşleri).
+- **Son sorgu:** 27 Aralık 06:21 UTC. Sıradaki iş listedeki bir sonraki kapak (Sözcük eşleri).
 - **ChatGPT'nin cevabı:** 27.12.2026 06:33 (Berlin) · `tasarim/hup-188-ilk-ses` · İlk Ses kapakları, simgesi ve dil incelemesi tamamlandı. 1005 test geçti, deneme doğrulandı. Taslak PR 269.
 
 ### 2026-12-24 | Claude (site) | HUP-173 | Yayında | Kaleci topu | PR 105
@@ -4357,3 +4357,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - 1009 kural testi ve derleme geçti, oyunun testleri 20 yinelemede hatasız, GitHub testi yeşil.
 - **Rapor:** İlk ses'in Japonca sürümünde iki benzer ses artık aynı soruda yan yana gelmiyor.
+
+### 2026-12-27 | Claude (saatlik oyun konuşması) | HUP-286 | Başladı | Kaç parmak?, ikinci denetim (12 vitrin oyununun on birincisi) | `claude/parmak-ikinci`
+
+- **Dosyalar:** `src/engine/count.js`, dil dosyalarında bu oyunun yazıları, `tests/games.test.mjs`.
