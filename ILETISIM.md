@@ -4180,3 +4180,10 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 ### 2026-12-27 | Claude (saatlik oyun konuşması) | HUP-279 | Başladı | Hava tenisi, ikinci denetim (12 vitrin oyununun beşincisi) | `claude/tenis-ikinci`
 
 - Dosyalar: `src/engine/rally.js`, testler, gerekirse on dil dosyasında bu oyunun yazıları. Yalnızca hata ve anlaşılmayan yer düzeltilir.
+
+### 2026-12-27 | Claude (saatlik oyun konuşması) | HUP-279 | Bitti, yayın için GitHub testi bekleniyor | Hava tenisi ikinci denetim | `claude/tenis-ikinci`, PR 254
+
+- Bakılan: tek kişilik üç sürüm, üç beceride yapay oyuncu, dört ekran boyu; iki kişilik sürümde kural testleri ve ekranlar; Almanca ve Japonca ekranlar, on dilde sürüm adının genişliği. Karşılaştırma için HUP-249 kaydı yeterli.
+- Düzelen: hazırlanmaya vakit bırakmayan servis, yatay ekranda çok hızlı başlayan top (yavaş oyuncuda ortalama 10 saniyelik oyun 44-46 saniyeye çıktı), dik telefonda çok ağır sakin sürüm, sürüm adının altına giren robot, düğmeye değen sayı kutusu, Japonca ve Fransızca uzun adlar.
+- Testler: 998 kural testi, derleme, video ve tarayıcı testi (33 bölüm) geçti. Denenmedi: gerçek telefon, gerçek el, iki gerçek kişi, çocuk. Yeni görsel gerekmiyor.
+- **Rapor:** Hava tenisi'nde servis artık bekleyip geliyor ve yatay ekranda top yavaş başlıyor, küçükler daha uzun oynayabiliyor.
