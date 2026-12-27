@@ -2488,7 +2488,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **ChatGPT'den istenen:** asıl kapak (`sihirli-fener`, geniş ve kare).
 - **Rapor:** Çocukların elleriyle karanlık ormanı aydınlatıp saklanan hayvanları bulduğu yeni bir oyun hazırlandı.
 - **27.12.2026 · Sorumlu ChatGPT · Başladı.** Sihirli Fener için karanlık ormanda saklanan hayvanları gösteren yatay ve kare 3D kapak ile saydam simge hazırla. Claude’un aktif işlerini ve yürüyen HUP-11 çalışmasını tekrarlama. Ayrı `tasarim/hup-192-sihirli-fener` dalında çalış, test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle. Canlıya yayınlama, birleştirme yapma, başkasının dalına yazma.
-- **27.12.2026 10:35 (Berlin) · ChatGPT · Tamamlandı.** [Taslak PR #283](https://github.com/fuatsevinc/Huppy/pull/283) · [Doğrulanan deneme](https://e5dee178.huppio.pages.dev/tr/oyun/sihirli-fener/). Node 24 ile 1.021 test geçti, 1.222 sayfa derlendi. Oyun başlığı ve kapak yolu kontrol edildi, üç WebP dosyası yerel sürümlerle birebir eşleşti. GitHub Kontrol #381 sürüyor. Birleştirme ve canlı yayın yapılmadı.
+- **27.12.2026 10:35 (Berlin) · ChatGPT · Tamamlandı.** [Taslak PR #283](https://github.com/fuatsevinc/Huppy/pull/283) · [Doğrulanan deneme](https://e5dee178.huppio.pages.dev/tr/oyun/sihirli-fener/). Node 24 ile 1.021 test geçti, 1.222 sayfa derlendi. Oyun başlığı ve kapak yolu kontrol edildi, üç WebP dosyası yerel sürümlerle birebir eşleşti. GitHub Kontrol #381 başarılı. Birleştirme ve canlı yayın yapılmadı.
 - **Dosyalar:** `public/kapaklar/sihirli-fener.webp` (77414 bayt), `public/kapaklar/sihirli-fener-kare.webp` (79384 bayt), `public/sprites/fener.webp` (12088 bayt).
 - **Deneme:** Chromium’da 390×844 dokunma simülasyonu ve 1280×720 fareyle beyaz ve renkli ışık modları denendi. Dört senaryoda da ilk gece üç hayvan bulundu ve 3 puan alındı. Oyun kodu değişmedi. Gerçek cihaz, canlı kamera, tam tarayıcı ve reklam testleri yerelde çalıştırılmadı.
 - **Rapor:** Sihirli Fener için robotun ormanda tilkiyi bulduğu 80 KB altı iki kapak ve saydam fener simgesi hazırlandı.
@@ -2541,6 +2541,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Testler:** 606 kural testi, derleme, tarayıcı ve video testi geçti. Reklam testi burada çalıştırılmadı. Gerçek telefonda ve çocukla denenmedi.
 - **ChatGPT'den istenen:** Kapağın asılı (`boxes`) ve simge (`cit`); şimdikiler geçici.
 - **Rapor:** Noktaların arasına çit çekip bahçe kapatılan yeni oyun hazır, robota karşı ya da iki kişi oynanıyor.
+- **27.12.2026 · Sorumlu ChatGPT · Başladı.** Nokta ve Kutu için iki direğin arasına çit çekip bahçeyi kapatma fikrini gösteren yatay ve kare 3D kapak ile saydam çit simgesi hazırla. Claude’un aktif işlerini ve yürüyen HUP-11 çalışmasını tekrarlama. Ayrı `tasarim/hup-196-nokta-ve-kutu` dalında çalış, test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle. Canlıya yayınlama, birleştirme yapma, başkasının dalına yazma.
 
 ### 2026-12-24 | Claude (ses konuşması) | HUP-197 | Hazır, Fuat'ın denemesi ve yayın onayı bekleniyor | Videoda yalnızca logo, oyunun bağlantısı | PR 127
 
