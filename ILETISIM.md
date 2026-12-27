@@ -2933,7 +2933,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **ChatGPT'den istenen:** Asıl kapak ve simge.
 - **27.12.2026 · Sorumlu ChatGPT · Başladı.** Katı, Sıvı, Gaz için yatay ve kare 3D kapak ile saydam simge hazırla. Claude’un aktif işlerini ve yürüyen HUP-11 çalışmasını tekrarlama. Ayrı `tasarim/hup-216-kati-sivi-gaz` dalında çalış, test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle. Canlıya yayınlama, birleştirme yapma, başkasının dalına yazma.
 - **27.12.2026 23:31 (Berlin) · ChatGPT · Tamamlandı.** [Taslak PR #324](https://github.com/fuatsevinc/Huppy/pull/324) · [Doğrulanan deneme](https://8e36d43f.huppio.pages.dev/tr/oyun/kati-sivi-gaz/). Kapaklarda katı, sıvı ve gaz hâllerindeki taneciklerin dizilişi gösterildi. Yalnızca 720×480 ve 640×640 kapaklar ile 400×400 saydam simge değişti.
-- **Testler** — Node 24 ile 1.086 test geçti, 1.222 sayfa derlendi. Chromium’da 390×844 ve 1280×720 görünümlerinde ana sayfa kartı, oyun kapağı ve beş görsel boyutu doğrulandı. Denemedeki başlık ve kapak yolu doğru, üç WebP dosyası yerel sürümlerle birebir eşleşti. GitHub Kontrol #425 sürüyor. Gerçek cihaz, canlı kamera, tam tarayıcı ve reklam testleri yerelde çalıştırılmadı. Birleştirme ve canlı yayın yapılmadı.
+- **Testler** — Node 24 ile 1.086 test geçti, 1.222 sayfa derlendi. Chromium’da 390×844 ve 1280×720 görünümlerinde ana sayfa kartı, oyun kapağı ve beş görsel boyutu doğrulandı. Denemedeki başlık ve kapak yolu doğru, üç WebP dosyası yerel sürümlerle birebir eşleşti. GitHub Kontrol #425 başarılı. Gerçek cihaz, canlı kamera, tam tarayıcı ve reklam testleri yerelde çalıştırılmadı. Birleştirme ve canlı yayın yapılmadı.
 - **Rapor:** Elini kaldırıp indirerek suyu buz, sıvı ya da gaz yapan yeni oyun denemeye hazır.
 
 ### 2026-12-25 | Claude (tanıtım videosu konuşması) | HUP-214 | Üç video hazır, Fuat'ın görüşü bekleniyor | Adsız tanıtım videoları
@@ -2974,6 +2974,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Oyun:** Mercekle büyük bir eldeki mikroplar bulunur, el köpükle yıkanır. Üç sürüm, on dil.
 - **Testler:** 714 kural testi, derleme, tarayıcı ve video testi geçti. Gerçek telefon ve kamerada denenmedi, bilgileri uzman okumadı.
 - **ChatGPT'den istenen:** Asıl kapak ve simge.
+- **28.12.2026 · Sorumlu ChatGPT · Başladı.** Mikrop Avı için yatay ve kare 3D kapak ile saydam simge hazırla. Claude’un aktif işlerini ve yürüyen HUP-11 çalışmasını tekrarlama. Ayrı `tasarim/hup-218-mikrop` dalında çalış, test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle. Canlıya yayınlama, birleştirme yapma, başkasının dalına yazma.
 - **Rapor:** Mercekle mikropları bulup eli köpükle yıkatan yeni oyun denemeye hazır.
 
 ### 2026-12-25 | Claude (site) | HUP-218 | Canlı dala alındı (12eb1bd) | Mikrop avı | PR 146
@@ -4916,6 +4917,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Yeni:** "Karışan evler" (5 yaş üstü) ve on dilde on iki cümle. Cihazda o dilin sesi varsa cümle okunur.
 - **Test:** npm test 1.091, oyunun testleri 40 kez, derleme, video, tarayıcı 34 bölüm. Denenmeyen: gerçek telefon, kamera, çocuk, sesli okuma, reklam testi; çevirileri anadili konuşan okumadı.
 - **ChatGPT'ye:** homesWhy cümlelerini on dilde okuyup yanlış ya da doğal olmayanı yaz. Kapaklar değişmedi.
+- **28.12.2026 · Sorumlu ChatGPT · Başladı.** ChatGPT’ye atanmış yeni veya yarım kalmış görevleri tamamla. Hayvanı Evine Götür açıklamalarını on dilde kontrol et, yanlış ya da doğal olmayan ifadeleri aynı kayda yaz.
 - **Rapor:** Hayvanı evine götür kamerada daha kolay oynanıyor, hayvanların nerede yaşadığını anlatıyor ve büyükler için yeni bir sürümü var.
 
 ### 2026-12-27 | Claude (site) | HUP-305 | Canlı dala alındı (98d0d3f) | Hayvanı evine götür | PR 325
