@@ -249,7 +249,7 @@ export default {
       sling: { kolay: 'Leicht: ab 5 Jahren', cam: 'Mittel: Glas und Federn', usta: 'Meister: 3 Leben' },
       xray: { serbest: 'Frei: Spaß für alle', gorev: 'Mit Aufgaben: 90 Sekunden' },
       hours: { tam: 'Volle Stunden: ab 6', oku: 'Wie spät ist es?', bucuk: 'Halb und Viertel', dakika: 'Fünf Minuten', sonra: 'Wie viel später?' },
-      pizza: { kolay: 'Leicht: ab 7 Jahren', denk: 'Gleiche Brüche', topla: 'Addieren', karisik: 'Gemischte Stücke' },
+      pizza: { kolay: 'Leicht: ab 7', cok: 'Was ist mehr?', denk: 'Gleiche Brüche', topla: 'Addieren', karisik: 'Gemischte Stücke' },
       scale: { kolay: 'Leicht: ab 7 Jahren', gizli: 'Geheimes Gewicht', iki: 'Beide Schalen', zor: 'Schwer' },
       beam: { minik: 'Für Kleine: 4–5', kolay: 'Leicht: ab 6 Jahren', zor: 'Schwer', robot: 'Mit Roboter' },
       differ: { kolay: 'Leicht: 6–7 Jahre', orta: 'Mittel: ab 8 Jahren', zor: 'Schwer', ayna: 'Spiegel' },
@@ -507,9 +507,9 @@ export default {
     },
     pizza: {
       name: 'Pizza-Brüche', how: 'Lege so viel Pizza auf den Teller, wie der Bruch sagt',
-      about: 'Der Roboter bestellt Pizza, schreibt die Bestellung aber als Bruch. Lege so viel Pizza auf den Teller und läute die Glocke. In der leichten Variante siehst du den Bruch auch als Bild. Bei gleichen Brüchen machst du eine Hälfte aus einer Pizza mit vier oder acht Stücken. Beim Addieren fügst du zwei Brüche zusammen. Bei gemischten Stücken sind die Stücke verschieden groß.',
+      about: 'Der Roboter bestellt Pizza, schreibt die Bestellung aber als Bruch. Lege so viel Pizza auf den Teller und läute die Glocke. In der leichten Variante siehst du den Bruch auch als Bild. Bei „Was ist mehr?“ wählst du aus drei Brüchen den größten; liegst du falsch, siehst du die Pizzen dazu. Bei gleichen Brüchen machst du eine Hälfte aus einer Pizza mit vier oder acht Stücken. Beim Addieren fügst du zwei Brüche zusammen. Bei gemischten Stücken sind die Stücke verschieden groß.',
       steps: ['Wähle die Variante, die zu dir passt.', 'Greife ein Stück mit den Fingern und öffne die Hand über dem Teller. Ohne Kamera ziehst du es oder tippst einmal darauf.', 'Ist der Teller fertig, läute die Glocke. Mit Kamera hältst du den Finger kurz über die Glocke.', 'Stimmt die Bestellung, kommt die nächste. Es gibt acht.'],
-      tips: ['Die untere Zahl sagt, in wie viele gleiche Teile die Pizza geteilt ist, die obere, wie viele gewünscht sind.', 'Erst überlegen, dann läuten: Beim ersten Versuch gibt es drei Punkte.', 'Zu viel? Nimm ein Stück wieder vom Teller.', 'Kommst du nicht weiter, zeigt das Fragezeichen, wie voll der Teller wird, das kostet aber Punkte.'],
+      tips: ['Die untere Zahl sagt, in wie viele gleiche Teile die Pizza geteilt ist, die obere, wie viele gewünscht sind.', 'Erst überlegen, dann läuten: Beim ersten Versuch gibt es drei Punkte.', 'Zu viel? Nimm ein Stück wieder vom Teller.', 'Kommst du nicht weiter, zeigt das Fragezeichen, wie voll der Teller wird, das kostet aber Punkte.', 'Sind die oberen Zahlen gleich, werden die Stücke kleiner, je größer die untere ist: 1/8 ist weniger als 1/3.'],
     },
     brick: {
       name: 'Ziegeltunnel', how: 'Schick den Ball durch den Tunnel und triff alle Steine',

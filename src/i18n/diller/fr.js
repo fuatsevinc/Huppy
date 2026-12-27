@@ -249,7 +249,7 @@ export default {
       sling: { kolay: 'Facile : dès 5 ans', cam: 'Moyen : verre et ressorts', usta: 'Expert : 3 vies' },
       xray: { serbest: 'Libre : pour toute la famille', gorev: 'Missions : 90 secondes' },
       hours: { tam: 'Heures pile : dès 6 ans', oku: 'Quelle heure est-il ?', bucuk: 'Demies et quarts', dakika: 'Cinq minutes', sonra: 'Combien plus tard ?' },
-      pizza: { kolay: 'Facile : dès 7 ans', denk: 'Fractions égales', topla: 'Addition', karisik: 'Parts mélangées' },
+      pizza: { kolay: 'Facile : 7+', cok: 'La plus grande ?', denk: 'Fractions égales', topla: 'Addition', karisik: 'Parts mélangées' },
       scale: { kolay: 'Facile : dès 7 ans', gizli: 'Poids secret', iki: 'Deux plateaux', zor: 'Difficile' },
       beam: { minik: 'Petits : 4–5 ans', kolay: 'Facile : dès 6 ans', zor: 'Difficile', robot: 'Avec le robot' },
       differ: { kolay: 'Facile : 6–7 ans', orta: 'Moyen : dès 8 ans', zor: 'Difficile', ayna: 'Miroir' },
@@ -507,9 +507,9 @@ export default {
     },
     pizza: {
       name: 'Fractions de pizza', how: 'Mets dans l’assiette la fraction demandée',
-      about: 'Le robot commande une pizza, mais il écrit sa commande avec une fraction. Pose cette quantité dans l’assiette et sonne. La version facile montre aussi la fraction en image. Avec les fractions égales, tu fais une moitié avec une pizza coupée en quatre ou en huit. Avec l’addition, tu réunis deux fractions. Avec les parts mélangées, les parts n’ont pas la même taille.',
+      about: 'Le robot commande une pizza, mais il écrit sa commande avec une fraction. Pose cette quantité dans l’assiette et sonne. La version facile montre aussi la fraction en image. Dans « La plus grande ? », tu choisis la plus grande de trois fractions ; si tu te trompes, tu vois les pizzas. Avec les fractions égales, tu fais une moitié avec une pizza coupée en quatre ou en huit. Avec l’addition, tu réunis deux fractions. Avec les parts mélangées, les parts n’ont pas la même taille.',
       steps: ['Choisis la version qui te convient.', 'Attrape une part avec les doigts et ouvre la main au-dessus de l’assiette. Sans caméra, fais-la glisser ou touche-la une fois.', 'Quand l’assiette est prête, sonne. Avec la caméra, garde ton doigt un instant sur la sonnette.', 'Si la commande est juste, la suivante arrive. Il y en a huit.'],
-      tips: ['Le nombre du bas dit en combien de parts égales la pizza est coupée, celui du haut combien il en faut.', 'Réfléchis d’abord, sonne ensuite : juste du premier coup, tu gagnes trois points.', 'Il y en a trop ? Reprends une part.', 'Si tu es bloqué, le point d’interrogation montre jusqu’où remplir l’assiette, mais il coûte des points.'],
+      tips: ['Le nombre du bas dit en combien de parts égales la pizza est coupée, celui du haut combien il en faut.', 'Réfléchis d’abord, sonne ensuite : juste du premier coup, tu gagnes trois points.', 'Il y en a trop ? Reprends une part.', 'Si tu es bloqué, le point d’interrogation montre jusqu’où remplir l’assiette, mais il coûte des points.', 'Quand les nombres du haut sont les mêmes, plus celui du bas est grand, plus la part est petite : 1/8, c’est moins que 1/3.'],
     },
     brick: {
       name: 'Tunnel de briques', how: 'Fais passer la balle dans le tunnel et casse toutes les briques',

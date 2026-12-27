@@ -249,7 +249,7 @@ export default {
       sling: { kolay: 'Dễ: từ 5 tuổi', cam: 'Vừa: kính và lò xo', usta: 'Cao thủ: 3 mạng' },
       xray: { serbest: 'Tự do: cả nhà cùng vui', gorev: 'Nhiệm vụ: 90 giây' },
       hours: { tam: 'Giờ đúng: từ 6 tuổi', oku: 'Mấy giờ rồi?', bucuk: 'Giờ rưỡi và 15 phút', dakika: 'Từng năm phút', sonra: 'Bao lâu sau?' },
-      pizza: { kolay: 'Dễ: từ 7 tuổi', denk: 'Phân số bằng nhau', topla: 'Phép cộng', karisik: 'Miếng to nhỏ' },
+      pizza: { kolay: 'Dễ: 7+', cok: 'Phần nào nhiều?', denk: 'Phân số bằng nhau', topla: 'Phép cộng', karisik: 'Miếng to nhỏ' },
       scale: { kolay: 'Dễ: từ 7 tuổi', gizli: 'Cân nặng bí mật', iki: 'Hai đĩa cân', zor: 'Khó' },
       beam: { minik: 'Bé: 4–5 tuổi', kolay: 'Dễ: từ 6 tuổi', zor: 'Khó', robot: 'Với robot' },
       differ: { kolay: 'Dễ: 6–7 tuổi', orta: 'Vừa: từ 8 tuổi', zor: 'Khó', ayna: 'Gương' },
@@ -507,9 +507,9 @@ export default {
     },
     pizza: {
       name: 'Phân số pizza', how: 'Đặt lên đĩa đúng phân số trong đơn',
-      about: 'Robot gọi pizza nhưng viết đơn bằng phân số. Hãy chuyển đúng lượng bánh đó vào đĩa rồi bấm chuông. Bản dễ có cả hình vẽ của phân số. Ở kiểu phân số bằng nhau, bạn lấy một nửa từ bánh cắt bốn hoặc tám miếng. Ở kiểu phép cộng, bạn gộp hai phân số. Ở kiểu miếng to nhỏ, các miếng có kích cỡ khác nhau.',
+      about: 'Robot gọi pizza nhưng viết đơn bằng phân số. Hãy chuyển đúng lượng bánh đó vào đĩa rồi bấm chuông. Bản dễ có cả hình vẽ của phân số. Ở kiểu “Phần nào nhiều?”, bạn chọn phân số lớn nhất trong ba phân số; nếu sai, bạn sẽ thấy hình pizza. Ở kiểu phân số bằng nhau, bạn lấy một nửa từ bánh cắt bốn hoặc tám miếng. Ở kiểu phép cộng, bạn gộp hai phân số. Ở kiểu miếng to nhỏ, các miếng có kích cỡ khác nhau.',
       steps: ['Chọn kiểu chơi hợp với bạn.', 'Dùng ngón tay nắm một miếng rồi mở tay phía trên đĩa. Khi không dùng camera, hãy kéo hoặc chạm vào miếng bánh một lần.', 'Khi đĩa đã đủ, hãy bấm chuông. Với camera, giữ ngón tay trên chuông một lát.', 'Nếu đúng, đơn tiếp theo sẽ đến. Có tám đơn.'],
-      tips: ['Số ở dưới cho biết bánh được chia thành mấy phần bằng nhau, số ở trên cho biết cần mấy phần.', 'Hãy nghĩ trước rồi mới bấm: đúng ngay lần đầu được ba điểm.', 'Nhiều quá? Lấy bớt một miếng khỏi đĩa.', 'Nếu bí, dấu hỏi sẽ chỉ đĩa cần đầy đến đâu, nhưng bạn bị bớt điểm.'],
+      tips: ['Số ở dưới cho biết bánh được chia thành mấy phần bằng nhau, số ở trên cho biết cần mấy phần.', 'Hãy nghĩ trước rồi mới bấm: đúng ngay lần đầu được ba điểm.', 'Nhiều quá? Lấy bớt một miếng khỏi đĩa.', 'Nếu bí, dấu hỏi sẽ chỉ đĩa cần đầy đến đâu, nhưng bạn bị bớt điểm.', 'Khi số ở trên giống nhau, số ở dưới càng lớn thì miếng càng nhỏ: 1/8 ít hơn 1/3.'],
     },
     brick: {
       name: 'Đường hầm gạch', how: 'Đưa bóng qua đường hầm và phá hết gạch',

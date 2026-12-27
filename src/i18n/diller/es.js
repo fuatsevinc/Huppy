@@ -249,7 +249,7 @@ export default {
       sling: { kolay: 'Fácil: desde 5 años', cam: 'Medio: cristal y muelles', usta: 'Experto: 3 vidas' },
       xray: { serbest: 'Libre: para toda la familia', gorev: 'Con retos: 90 segundos' },
       hours: { tam: 'Horas en punto: desde 6', oku: '¿Qué hora es?', bucuk: 'Media y cuarto', dakika: 'Cinco minutos', sonra: '¿Cuánto después?' },
-      pizza: { kolay: 'Fácil: desde 7 años', denk: 'Fracciones iguales', topla: 'Sumar', karisik: 'Porciones mezcladas' },
+      pizza: { kolay: 'Fácil: 7+', cok: '¿Cuál es mayor?', denk: 'Fracciones iguales', topla: 'Sumar', karisik: 'Porciones mezcladas' },
       scale: { kolay: 'Fácil: desde 7 años', gizli: 'Peso secreto', iki: 'Dos platillos', zor: 'Difícil' },
       beam: { minik: 'Peques: 4–5 años', kolay: 'Fácil: desde 6 años', zor: 'Difícil', robot: 'Con el robot' },
       differ: { kolay: 'Fácil: 6–7 años', orta: 'Medio: desde 8 años', zor: 'Difícil', ayna: 'Espejo' },
@@ -507,9 +507,9 @@ export default {
     },
     pizza: {
       name: 'Fracciones de pizza', how: 'Pon en el plato la fracción del pedido',
-      about: 'El robot pide pizza, pero escribe el pedido con una fracción. Lleva esa cantidad al plato y toca el timbre. La versión fácil también muestra un dibujo de la fracción. En fracciones iguales haces una mitad con una pizza cortada en cuatro u ocho. En sumar juntas dos fracciones. En porciones mezcladas hay porciones de distinto tamaño.',
+      about: 'El robot pide pizza, pero escribe el pedido con una fracción. Lleva esa cantidad al plato y toca el timbre. La versión fácil también muestra un dibujo de la fracción. En «¿Cuál es mayor?» eliges la mayor de tres fracciones; si fallas, ves las pizzas. En fracciones iguales haces una mitad con una pizza cortada en cuatro u ocho. En sumar juntas dos fracciones. En porciones mezcladas hay porciones de distinto tamaño.',
       steps: ['Elige la versión que mejor te vaya.', 'Agarra una porción con los dedos y abre la mano sobre el plato. Sin cámara, arrástrala o tócala una vez.', 'Cuando el plato esté listo, toca el timbre. Con la cámara, deja el dedo un momento sobre el timbre.', 'Si el pedido está bien, llega el siguiente. Hay ocho.'],
-      tips: ['El número de abajo dice en cuántas partes iguales está cortada la pizza y el de arriba cuántas quieren.', 'Piensa primero y toca después: acertar a la primera da tres puntos.', '¿Hay demasiado? Quita una porción del plato.', 'Si te atascas, el signo de interrogación muestra hasta dónde llenar el plato, pero resta puntos.'],
+      tips: ['El número de abajo dice en cuántas partes iguales está cortada la pizza y el de arriba cuántas quieren.', 'Piensa primero y toca después: acertar a la primera da tres puntos.', '¿Hay demasiado? Quita una porción del plato.', 'Si te atascas, el signo de interrogación muestra hasta dónde llenar el plato, pero resta puntos.', 'Si los números de arriba son iguales, cuanto mayor es el de abajo, más pequeña es la porción: 1/8 es menos que 1/3.'],
     },
     brick: {
       name: 'Túnel de ladrillos', how: 'Pasa la bola por el túnel y rompe todos los ladrillos',

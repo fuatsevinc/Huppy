@@ -249,7 +249,7 @@ export default {
       sling: { kolay: 'Facile: da 5 anni', cam: 'Medio: vetro e molle', usta: 'Esperto: 3 vite' },
       xray: { serbest: 'Libero: per tutta la famiglia', gorev: 'Con missioni: 90 secondi' },
       hours: { tam: 'Ore intere: da 6 anni', oku: 'Che ore sono?', bucuk: 'Mezza e quarti', dakika: 'Cinque minuti', sonra: 'Quanto dopo?' },
-      pizza: { kolay: 'Facile: da 7 anni', denk: 'Frazioni uguali', topla: 'Somma', karisik: 'Fette miste' },
+      pizza: { kolay: 'Facile: 7+', cok: 'Qual è di più?', denk: 'Frazioni uguali', topla: 'Somma', karisik: 'Fette miste' },
       scale: { kolay: 'Facile: da 7 anni', gizli: 'Peso segreto', iki: 'Due piatti', zor: 'Difficile' },
       beam: { minik: 'Piccoli: 4–5 anni', kolay: 'Facile: da 6 anni', zor: 'Difficile', robot: 'Con il robot' },
       differ: { kolay: 'Facile: 6–7 anni', orta: 'Medio: da 8 anni', zor: 'Difficile', ayna: 'Specchio' },
@@ -507,9 +507,9 @@ export default {
     },
     pizza: {
       name: 'Frazioni di pizza', how: 'Metti nel piatto la frazione dell’ordine',
-      about: 'Il robot ordina la pizza, ma scrive l’ordine con una frazione. Porta nel piatto quella quantità e suona il campanello. Nella versione facile vedi anche il disegno della frazione. Con le frazioni uguali ottieni metà da una pizza tagliata in quattro o in otto. Con la somma unisci due frazioni. Con le fette miste le fette hanno grandezze diverse.',
+      about: 'Il robot ordina la pizza, ma scrive l’ordine con una frazione. Porta nel piatto quella quantità e suona il campanello. Nella versione facile vedi anche il disegno della frazione. In «Qual è di più?» scegli la più grande di tre frazioni; se sbagli, vedi le pizze. Con le frazioni uguali ottieni metà da una pizza tagliata in quattro o in otto. Con la somma unisci due frazioni. Con le fette miste le fette hanno grandezze diverse.',
       steps: ['Scegli la versione adatta a te.', 'Afferra una fetta con le dita e apri la mano sopra il piatto. Senza fotocamera trascinala o toccala una volta.', 'Quando il piatto è pronto, suona il campanello. Con la fotocamera tieni il dito un attimo sul campanello.', 'Se l’ordine è giusto arriva il successivo. Ce ne sono otto.'],
-      tips: ['Il numero in basso dice in quante parti uguali è divisa la pizza, quello in alto quante ne servono.', 'Prima pensa, poi suona: al primo tentativo prendi tre punti.', 'Troppa pizza? Togli una fetta dal piatto.', 'Se non sai andare avanti, il punto interrogativo mostra fin dove riempire il piatto, ma toglie punti.'],
+      tips: ['Il numero in basso dice in quante parti uguali è divisa la pizza, quello in alto quante ne servono.', 'Prima pensa, poi suona: al primo tentativo prendi tre punti.', 'Troppa pizza? Togli una fetta dal piatto.', 'Se non sai andare avanti, il punto interrogativo mostra fin dove riempire il piatto, ma toglie punti.', 'Se i numeri in alto sono uguali, più grande è quello in basso, più piccola è la fetta: 1/8 è meno di 1/3.'],
     },
     brick: {
       name: 'Tunnel di mattoni', how: 'Fai passare la palla nel tunnel e rompi tutti i mattoni',
