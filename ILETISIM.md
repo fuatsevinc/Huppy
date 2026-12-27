@@ -4540,3 +4540,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Fuat kartla onayladı. Taşımalı oyunların testleri 10 yinelemede, iki tarayıcı denemesi ilk seferde hatasız; GitHub testi yeşil. Gerçek telefonda denenmedi.
 - **Bilgi:** Bütün testlerin bir çalışmasında "nokta ve kutu: zor robot kolayı açıkça yener" bir kez kaldı. Bu değişiklikle ilgisi yok: test şansa bağlı, 200 maçta 160 galibiyet ister. 40 ölçümde 165 ile 192 arası, ortalama 176 çıktı. Sınırı düzeltmek saatlik oyun konuşmasında.
 - **Rapor:** Parmağını kapatmadan oynayan çocuk yan yana duran parçaları da alabiliyor.
+
+### 2026-12-27 | Claude (saatlik oyun konuşması) | PR 256'ya ek | Fuat'ın onayı bekleniyor | Nokta ve kutu testi | `claude/bilgi-test`
+
+- **Ne:** "nokta ve kutu: zor robot kolayı açıkça yener" testi şansa bağlı olarak arada bir kalabiliyordu. 347 bin maçta zor robot %87,7 kazandı. Test artık 200 yerine 2000 maç oynatıyor, sınır %80'den %82,5'e çıktı.
+- **Testler:** Test 60 kez yinelendi, dalda 998 kural testi geçti. Yalnızca `tests/games.test.mjs` değişti, oyun aynı.
+- **Rapor:** Oyunların testleri artık şanssızlık yüzünden boşuna kalmıyor.
