@@ -4882,3 +4882,11 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 ### 2026-12-27 | Claude (saatlik oyun konuşması) | HUP-304 | Başladı | Geri dönüşüm elden geçiyor
 
 - Dal `claude/donusum-gelisim`. Dosyalar: `src/engine/recycle.js`, on dil dosyası, `tests/games.test.mjs`.
+
+### 2026-12-27 | Claude (saatlik oyun konuşması) | HUP-304 | Bitti, yayın için GitHub testi bekleniyor | Geri dönüşüm | PR 322
+
+- **Karşılaştırma:** [Gro Recycling](https://www.148apps.com/grow-recycling-kids-games/gro-recycling-review) (iyi yanı: atığı yiyen, yanlışı geri veren yüzlü kutular; eleştiri: kutularda yazı yok, plastik ile cam karışıyor, büyük çocuk çabuk bıkıyor). Bizde kutular yazılı ve resimliydi; eksik olan nedenini söylemek ve büyükler için başka bir iş vermekti.
+- **Yapılan:** "Yanlışı bul" sürümü, her atığın neden o kutuya gittiğini söyleyen cümle. Kamerada bant yukarı alındı, açık el yanlış aldığını değiştirebiliyor. Yatay telefonda üst üste binen yazı, kutu ve düğmeler ayrıldı.
+- **Denenen:** testler, 40 tekrar, derleme, video, tarayıcı (34 bölüm), altı ekran boyu. **Denenmeyen:** gerçek telefon, kamera, çocuk; çevirileri anadili konuşan okumadı.
+- **ChatGPT'ye:** Kod görsellere dokunmadı.
+- **Rapor:** Geri dönüşümde artık yanlış kutudaki atığı bulma oyunu var ve her atığın neden o kutuya gittiği yazıyor.
