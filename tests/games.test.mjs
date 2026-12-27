@@ -56,7 +56,7 @@ import { LANGS as LINGO_LANGS, pool as lingoPool, romaji, WORDS as LEXICON } fro
 import { alike, NAMES as ONSET, newSounds, PICS as SOUND_PICS, RULES as SOUND_RULES } from '../src/engine/onset.js';
 import { voiceFor } from '../src/engine/speak.js';
 import { newForecast, RULES as CLOSET, SKIES, SKY_KEYS } from '../src/engine/weather.js';
-import { KINDS as LIFE_KINDS, LIVES, newGarden, RULES as GARDEN } from '../src/engine/grow.js';
+import { STEPS as GROW_STEPS, PLANTS as PLANT_KINDS, KINDS as LIFE_KINDS, LIVES, newGarden, RULES as GARDEN } from '../src/engine/grow.js';
 import { apart as apartOnMap, CITIES, GAP as MAP_GAP, newAtlas, RULES as ATLAS, spotOf, VIEWS } from '../src/engine/atlas.js';
 import { COUNTRIES } from '../src/engine/atlas-data.js';
 import { Closeup, FARTHEST, NEAREST, TILT } from '../src/engine/closeup.js';
@@ -2894,16 +2894,16 @@ const gardener = (mode, W = 1280, H = 720) => { const g = new Game('grow', W, H,
 const plantAt = (s, o, i) => { const { g, t, step } = s, from = { x: o.x, y: o.y }, to = g.growPlace().slot(i); t.press(1, from.x, from.y); step(2); for (let k = 1; k <= 8; k++) { t.move(1, from.x + (to.x - from.x) * k / 8, from.y + (to.y - from.y) * k / 8); step(); } step(4); assert.ok(g.carried(o)); t.release(1); step(2); };
 
 test('tohumdan çiçeğe: turlar kurallara uyar, sıra hep baştan sona büyür', () => {
-  for (const mode in GARDEN) for (let i = 0; i < 60; i++) { const list = newGarden(mode); assert.equal(list.length, 8); assert.equal(new Set(list.slice(0, 7).map(r => r.life)).size, 7); list.forEach((r, j) => { const all = LIVES[r.life]; assert.equal(r.pics.length, Math.min(GARDEN[mode].n, all.length)); assert.equal(r.pics[0], all[0]); assert.equal(r.pics.at(-1), all.at(-1)); const at = r.pics.map(p => all.indexOf(p)); assert.deepEqual(at, [...at].sort((a, b) => a - b)); if (j) assert.notEqual(r.life, list[j - 1].life); }); }
+  for (const mode in GARDEN) for (let i = 0; i < 60; i++) { const list = newGarden(mode); assert.equal(list.length, 8); for (const r of list) if (GARDEN[mode].gap) { const all = new Set([r.pics[r.miss], ...r.extra]); assert.equal(all.size, 3); assert.ok(r.extra.every(k => !r.pics.includes(k) && k !== 'y-filiz')); assert.equal(r.extra.filter(k => PLANT_KINDS.some(p => LIVES[p].includes(k))).length, 1); for (const k of r.extra) for (const l of LIFE_KINDS) assert.notEqual(LIVES[l].indexOf(k), r.miss, `${r.life} ${k}`); } assert.equal(new Set(list.slice(0, 7).map(r => r.life)).size, 7); list.forEach((r, j) => { const all = LIVES[r.life]; assert.equal(r.pics.length, Math.min(GARDEN[mode].n, all.length)); assert.equal(r.pics[0], all[0]); assert.equal(r.pics.at(-1), all.at(-1)); const at = r.pics.map(p => all.indexOf(p)); assert.deepEqual(at, [...at].sort((a, b) => a - b)); if (j) assert.notEqual(r.life, list[j - 1].life); }); }
 });
 
 test('tohumdan çiçeğe: canlıların adı on dilde var, resimleri yerinde', async () => {
   const { existsSync } = await import('node:fs'); for (const k of new Set(Object.values(LIVES).flat())) assert.ok(existsSync(new URL(`../public/sprites/${k}.webp`, import.meta.url)), k);
-  for (const l of ['tr', 'de', 'en', 'fr', 'es', 'it', 'nl', 'pt', 'vi', 'ja']) { const find = o => o?.growWords ? o : o && typeof o === 'object' ? Object.values(o).map(find).find(Boolean) : null, D = find({ ...(await import(`../src/i18n/diller/${l}.js`)) }); assert.equal(D.growNames.length, LIFE_KINDS.length, l); assert.equal(D.growWords.length, 4, l); }
+  for (const l of ['tr', 'de', 'en', 'fr', 'es', 'it', 'nl', 'pt', 'vi', 'ja']) { const find = o => o?.growWords ? o : o && typeof o === 'object' ? Object.values(o).map(find).find(Boolean) : null, D = find({ ...(await import(`../src/i18n/diller/${l}.js`)) }); assert.equal(D.growNames.length, LIFE_KINDS.length, l); assert.equal(D.growWords.length, 6, l); assert.equal(D.growSteps.length, GROW_STEPS.length, l); assert.ok(D.growSteps.every(Boolean), l); for (const k of LIFE_KINDS) assert.equal(new Set(LIVES[k].map(p => D.growSteps[GROW_STEPS.indexOf(p)])).size, LIVES[k].length, `${l} ${k}`); }
 });
 
 test('tohumdan çiçeğe: yanlışsız oynayan tam puan alır', () => {
-  for (const mode in GARDEN) for (const [W, H] of [[1280, 720], [640, 1280], [720, 960]]) { const s = gardener(mode, W, H), { g } = s; let n = 0; while (!g.over && n++ < 900) { const Q = g.grow_; if (Q.phase === 'plan' && Q.t > 1.5) { const o = Q.things[0]; plantAt(s, o, o.at); assert.equal(Q.wrong, 0); } else s.step(10); } assert.ok(g.over, mode); assert.equal(g.score, 24, mode); }
+  for (const mode in GARDEN) for (const [W, H] of [[1280, 720], [640, 1280], [720, 960]]) { const s = gardener(mode, W, H), { g } = s; let n = 0; while (!g.over && n++ < 900) { const Q = g.grow_; if (Q.phase === 'plan' && Q.t > 1.5) { const o = Q.things.find(o => o.at >= 0); plantAt(s, o, o.at); assert.equal(Q.wrong, 0); } else s.step(10); } assert.ok(g.over, mode); assert.equal(g.score, 24, mode); }
 });
 
 test('tohumdan çiçeğe: yanlış yer kabul edilmez, söz doğru yönü söyler, sonra ipucu çıkar', () => {
@@ -2916,7 +2916,34 @@ test('tohumdan çiçeğe: kamerada resim ele gelir ve durunca yerleşir, geçerk
 });
 
 test('tohumdan çiçeğe: her ekranda kartlar ayrı durur, yazının altında ve düğmelerin üstünde kalır', () => {
-  for (const mode in GARDEN) for (const [W, H] of [[1280, 720], [1280, 640], [1280, 590], [960, 720], [640, 1280], [720, 1280], [640, 960], [720, 960]]) { const g = new Game('grow', W, H, null, { touch: true, mode }); g.growDeal(); for (let k = 0; k < 8; k++) { g.grow_.k = k; const P = g.growPlace(), { pics, given } = g.grow_.list[k], all = [...pics.map((_, i) => P.slot(i)), ...pics.slice(given).map((_, i) => P.tray(i))], m = `${mode} ${W}x${H} ${pics.length}`; assert.ok(P.r > g.U * .07, `${m} ${P.r}`); all.forEach((a, i) => { assert.ok(a.x - P.r > 2 && a.x + P.r < W - 2, m); assert.ok(a.y - P.r > P.text.y + P.text.z * .55, `${m} yazı`); assert.ok(a.y + P.r < H * .885, `${m} alt`); all.slice(i + 1).forEach(b => { assert.ok(Math.max(Math.abs(a.x - b.x), Math.abs(a.y - b.y)) > P.r * 2.04, `${m} çakışma`); if (W === 1280) assert.ok(Math.hypot(a.x - b.x, a.y - b.y) >= 95, m); }); }); } }
+  for (const mode in GARDEN) for (const [W, H] of [[1280, 720], [1280, 640], [1280, 590], [960, 720], [640, 1280], [720, 1280], [640, 960], [720, 960]]) { const g = new Game('grow', W, H, null, { touch: true, mode }); g.growDeal(); for (let k = 0; k < 8; k++) { g.grow_.k = k; const P = g.growPlace(), { pics, given, extra } = g.grow_.list[k], all = [...pics.map((_, i) => P.slot(i)), ...(extra ? [0, 1, 2] : pics.slice(given)).map((_, i) => P.tray(i))], m = `${mode} ${W}x${H} ${pics.length}`; assert.ok(P.r > g.U * .07, `${m} ${P.r}`); all.forEach((a, i) => { assert.ok(a.x - P.r > 2 && a.x + P.r < W - 2, m); assert.ok(a.y - P.r > P.text.y + P.text.z * .55, `${m} yazı`); assert.ok(a.y + P.r < H * .885, `${m} alt`); all.slice(i + 1).forEach(b => { assert.ok(Math.max(Math.abs(a.x - b.x), Math.abs(a.y - b.y)) > P.r * 2.04, `${m} çakışma`); if (W === 1280) assert.ok(Math.hypot(a.x - b.x, a.y - b.y) >= 95, m); }); }); } }
+});
+
+test('tohumdan çiçeğe: eksik resim sürümünde başka canlının resmi kabul edilmez, sonra doğru resim parlar', () => {
+  const s = gardener('eksik'), { g } = s, Q = g.grow_, { miss, pics } = Q.list[0], bad = Q.things.filter(o => o.at < 0), good = Q.things.find(o => o.at >= 0); assert.equal(Q.in.size, pics.length - 1); assert.equal(good.at, miss); assert.equal(g.growWord(), ORGAN_T.growWords[5]);
+  plantAt(s, bad[0], miss); assert.equal(Q.wrong, 1); assert.equal(g.growWord(), ORGAN_T.growWords[4]); assert.ok(!g.growGlow(good)); s.step(170); plantAt(s, bad[1], miss); assert.ok(g.growGlow(good)); assert.ok(!g.growGlow(bad[0])); s.step(60); plantAt(s, good, miss); assert.equal(Q.phase, 'won'); assert.equal(g.score, 1);
+});
+
+test('tohumdan çiçeğe: tutulan resmin ve büyüyen canlının her adımının adı yazar, dokununca geçilir', () => {
+  const name = k => ORGAN_T.growSteps[GROW_STEPS.indexOf(k)], s = gardener('zor'), { g } = s, Q = g.grow_, pics = Q.list[0].pics; tap(s, Q.things[0].x, Q.things[0].y); s.step(4); assert.equal(g.growWord(), name(Q.things[0].kind)); while (Q.phase === 'plan') { const o = Q.things[0]; plantAt(s, o, o.at); s.step(20); }
+  const seen = []; for (let i = 0; i < 60 * 9 && g.grow_ === Q; i++) { const w = g.growWord(); if (seen.at(-1) !== w) seen.push(w); s.step(); } assert.deepEqual(seen, [...pics.map(name), ORGAN_T.growWords[3].replace('{x}', ORGAN_T.growNames[LIFE_KINDS.indexOf(Q.list[0].life)])]);
+  const R = g.grow_; s.step(60); while (R.phase === 'plan') { const o = R.things[0]; plantAt(s, o, o.at); s.step(20); } tap(s, 640, 60); assert.equal(g.growStep(), 0); s.step(60); tap(s, 640, 60); assert.ok(g.growWord().includes(ORGAN_T.growNames[LIFE_KINDS.indexOf(R.list[1].life)])); s.step(5); tap(s, 640, 60); s.step(2); assert.equal(g.grow_.k, 2);
+});
+
+test('tohumdan çiçeğe: yan ekranda kamerada bütün kartlar yakın bir elin erişeceği yükseklikte', () => {
+  for (const mode in GARDEN) for (const [W, H] of [[1280, 720], [960, 720], [1280, 590], [720, 1280], [720, 960], [720, 1560]]) { const g = new Game('grow', W, H, null, { mode }); g.growDeal(); const P = g.growPlace(), Q = g.grow_, all = [...Q.list[0].pics.map((_, i) => P.slot(i)), ...Q.things.map(o => P.tray(o.i))]; for (const a of all) assert.ok(a.y - P.r * 1.15 < H - g.U * .4, `${mode} ${W}x${H} ${a.y / H}`); all.forEach((a, i) => all.slice(i + 1).forEach(b => assert.ok(Math.max(Math.abs(a.x - b.x), Math.abs(a.y - b.y)) > P.r * 2.04, `${mode} ${W}x${H}`))); }
+});
+
+test('tohumdan çiçeğe: yan tutulan telefonda kartlar sürüm yazısının altında, kayıt düğmesinin dışında', () => {
+  const old = [globalThis.innerWidth, globalThis.innerHeight];
+  try { for (const [w, h] of [[568, 320], [667, 375], [844, 390]]) for (const touch of [true, false]) for (const mode in GARDEN) { globalThis.innerWidth = w; globalThis.innerHeight = h; const H = 720, W = Math.min(H * w / h, 1280), q = H / h, left = (w - W / q) / 2, g = new Game('grow', W, H, null, { touch, mode }); g.growDeal(); for (let k = 0; k < 8; k++) { g.grow_.k = k; const P = g.growPlace(), { pics, given, extra } = g.grow_.list[k], n = extra ? 3 : pics.length - given, m = `${mode} ${w}x${h} ${touch}`;
+    for (let i = 0; i < pics.length; i++) assert.ok((P.slot(i).y - P.r) / q > 113, `${m} yazı`); for (let i = 0; i < n; i++) { const a = P.tray(i); assert.ok(left + (a.x + P.r) / q < w - 74 || (a.y + P.r) / q < h - 74, `${m} kayıt`); } assert.ok(left + (P.text.x + P.text.w / 2) / q < w - 206, `${m} söz`); assert.ok(P.r / q > 20, `${m} ${P.r / q}`); } } }
+  finally { [globalThis.innerWidth, globalThis.innerHeight] = old; }
+});
+
+test('tohumdan çiçeğe: kamerada yanlış alınan resim, başka resmin üstünde durunca değişir', () => {
+  const g = new Game('grow', 1280, 720, null, { mode: 'eksik' }), h = { id: 1, hs: 90, c: { x: 0, y: 0 }, l: [] }, pose = p => { h.c = { ...p }; h.l = Array.from({ length: 21 }, (_, i) => ({ x: p.x + (i === 4 ? -80 : i && i !== 8 ? 30 : 0), y: p.y + (i === 0 ? 170 : 0) })); }, go = n => { for (let i = 0; i < n; i++) g.update(1 / 60, [h]); }; pose({ x: 640, y: 30 }); g.wait = 0; go(90); const Q = g.grow_, bad = Q.things.find(o => o.at < 0), good = Q.things.find(o => o.at >= 0);
+  pose({ x: bad.hx, y: bad.hy }); go(30); assert.ok(g.carried(bad)); pose({ x: good.hx, y: good.hy }); go(90); assert.ok(g.carried(good)); assert.ok(!g.carried(bad)); assert.equal(Q.wrong, 0); pose(g.growPlace().slot(Q.list[0].miss)); go(80); assert.equal(Q.phase, 'won'); assert.equal(g.score, 3);
 });
 
 // --- Hava nasıl? ---
