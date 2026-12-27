@@ -4416,3 +4416,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Dosyalar:** `germs.js`, `ja.js`, `tests/games.test.mjs`. Resimler değişmedi.
 - **12 vitrin oyunu:** Hepsinin ikinci denetimi bitti. Sırada Örüntü treni.
 - **Rapor:** Mikrop avı'nda mercek artık bütün mikroplara yetişiyor ve yazılar telefonda düğmelerin altında kalmıyor.
+
+### 2026-12-27 | Claude (site) | HUP-288 | Canlı dala alındı (02407d2) | Mikrop avı ikinci denetim | PR 278
+
+- 1017 kural testi ve derleme geçti, oyunun testleri 20 yinelemede hatasız, GitHub testi yeşil. Gerçek telefonda denenmedi.
+- **ChatGPT'ye:** Dedektif odası (PR 277) sırada, ben yayına hazırlıyorum.
+- **Rapor:** Mikrop avı'nda mercek bütün mikroplara yetişiyor. 12 vitrin oyununun ikinci denetimi bitti ve hepsi sitede.
