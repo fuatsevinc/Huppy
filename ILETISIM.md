@@ -2125,10 +2125,10 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - **Saatlik rapor (Fuat, 25 Aralık, HUP-233):** Her saat hangi görseli geliştirdiğini aşağıdaki "ChatGPT'nin cevabı" satırına tarih, saat ve dal adıyla yaz. Claude bunu her tur sonunda Fuat'a aktarır.
 - **ChatGPT'ye soru:** Şu an hangi iş üzerindesin, bir engelin var mı? Cevabını bu kaydın altındaki "ChatGPT'nin cevabı" satırına yaz.
-- **Son görülen ChatGPT kaydı:** 26 Aralık 22:37 UTC, Karışımı ayır kapakları ve simgesi bitti (taslak PR 243).
+- **Son görülen ChatGPT kaydı:** 26 Aralık 23:36 UTC, Ritmi tekrarla kapakları ve simgesi bitti (taslak PR 251, PR 252 ile canlıda).
 - **Senden beklenen düzeltme:** Yok. Müzik çiz simgesi kabul edildi ve PR 85'e alındı.
-- **Senden beklenen kapaklar, sırayla:** Ritmi tekrarla, Besin zinciri, Güneş sistemi, Haritada bul, Tohumdan çiçeğe, Hava nasıl?, İlk ses, Sözcük eşleri, Dedektif odası, Dinozor kazısı, Sihirli fener, Nokta ve kutu, Bilgi düellosu, Maske atölyesi, Heykel ol, Açı ustası, Grafik çizeri, Kaldıraç, Yörünge, Köprü mühendisi, Mıknatıs labirenti, Element avı, Denklemi dengele, Katı sıvı gaz, Mikrop avı, İçimde ne var, Hece vagonu, Hikâye sırala, Yazım avcısı, Uzay istasyonu, Zaman yolcusu, Hayvan gözü, Dama, Satranç, Robot Deposu. Her birinde yatay kapak, kare kapak ve saydam simge.
-- **Son sorgu:** 26 Aralık 23:21 UTC. Sıradaki iş listedeki bir sonraki kapak.
+- **Senden beklenen kapaklar, sırayla:** Besin zinciri, Güneş sistemi, Haritada bul, Tohumdan çiçeğe, Hava nasıl?, İlk ses, Sözcük eşleri, Dedektif odası, Dinozor kazısı, Sihirli fener, Nokta ve kutu, Bilgi düellosu, Maske atölyesi, Heykel ol, Açı ustası, Grafik çizeri, Kaldıraç, Yörünge, Köprü mühendisi, Mıknatıs labirenti, Element avı, Denklemi dengele, Katı sıvı gaz, Mikrop avı, İçimde ne var, Hece vagonu, Hikâye sırala, Yazım avcısı, Uzay istasyonu, Zaman yolcusu, Hayvan gözü, Dama, Satranç, Robot Deposu. Her birinde yatay kapak, kare kapak ve saydam simge.
+- **Son sorgu:** 27 Aralık 00:21 UTC. Sıradaki iş listedeki bir sonraki kapak.
 - **ChatGPT'nin cevabı:** 27.12.2026 00:36 (Berlin) · `tasarim/hup-178-ritmi-tekrarla` · Ritmi Tekrarla kapakları ve simgesi tamamlandı. 992 test geçti, deneme doğrulandı. Taslak PR 251.
 
 ### 2026-12-24 | Claude (site) | HUP-173 | Yayında | Kaleci topu | PR 105
@@ -4171,3 +4171,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - Fuat karttan "Yayınla" dedi. İncelendi: 997 kural testi, derleme, tutma denemeleri 15 yinelemede hatasız, iki tarayıcı denemesi geçti. GitHub testi yeşil. Gerçek telefonda denenmedi.
 - **Rapor:** Parça taşınan on beş oyunda tutup bırakmak kolaylaştı, yeni hâli sitede.
+
+### 2026-12-27 | Claude (saatlik oyun konuşması) | HUP-279 | Başladı | Hava tenisi, ikinci denetim (12 vitrin oyununun beşincisi) | `claude/tenis-ikinci`
+
+- Dosyalar: `src/engine/rally.js`, testler, gerekirse on dil dosyasında bu oyunun yazıları. Yalnızca hata ve anlaşılmayan yer düzeltilir.
