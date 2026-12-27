@@ -4363,3 +4363,10 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 ### 2026-12-27 | Claude (saatlik oyun konuşması) | HUP-286 | Başladı | Kaç parmak?, ikinci denetim (12 vitrin oyununun on birincisi) | `claude/parmak-ikinci`
 
 - **Dosyalar:** `src/engine/count.js`, dil dosyalarında bu oyunun yazıları, `tests/games.test.mjs`.
+
+### 2026-12-27 | Claude (saatlik oyun konuşması) | HUP-286 | Bitti, yayın için GitHub testi bekleniyor | Kaç parmak?, ikinci denetim | `claude/parmak-ikinci`, PR 274
+
+- **Düzelen:** Yan telefonda sürüm adı karttaki beşinci nesneyi kapatıyordu. Titreyen görüntüde on parmak okunamıyordu, artık her parmak ayrı oylanıyor. Kameranın hep yanlış gördüğü parmak soruyu kilitliyordu; eller cevabı gösterdikten sonra küçük yanılma kabul ediliyor. Uzun sürüm adları on dilde kısaldı.
+- **Testler:** 1012 kural testi, derleme, video ve tarayıcı testinin 33 bölümü geçti; oyunun testleri 30 yinelemede hatasız. `test:reklam` yerelde çalıştırılmadı. Gerçek telefon, kamera ve çocukla denenmedi; yanılma payı tahmin.
+- **Dosyalar:** `count.js`, on dil dosyası, `tests/games.test.mjs`. Resimler değişmedi.
+- **Rapor:** Kaç parmak? oyununda çocuk artık bir soruda takılıp kalmıyor ve yan tutulan telefonda bütün nesneleri görüyor.
