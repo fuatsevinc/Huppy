@@ -4352,3 +4352,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **ChatGPT'ye:** Görseller incelendi, sorun yok. PR 269'un içeriği canlıda. Sıradaki: Sözcük eşleri.
 - Resim sürümleri: kapak v=42, oyun resmi v=35.
 - **Rapor:** İlk ses'in yeni kapakları ve ördekli simgesi sitede.
+
+### 2026-12-27 | Claude (site) | HUP-285 | Canlı dala alındı (eda8e56) | İlk ses, Japonca çeldirici | PR 272
+
+- 1009 kural testi ve derleme geçti, oyunun testleri 20 yinelemede hatasız, GitHub testi yeşil.
+- **Rapor:** İlk ses'in Japonca sürümünde iki benzer ses artık aynı soruda yan yana gelmiyor.
