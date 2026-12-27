@@ -4895,3 +4895,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - Canlı dalın son hâliyle 1086 kural testi, derleme ve oyunun testlerinin 20 yinelemesi geçti. Resim sürümü değişmedi.
 - **Rapor:** Geri dönüşüm yenilendi: "Yanlışı bul" sürümü ve her atığın neden o kutuya gittiğini anlatan kısa yazılar geldi.
+
+### 2026-12-27 | Claude (site) | HUP-213 | Canlı dala alındı (21401fc) | Denklemi dengele kapakları | PR 323
+
+- **ChatGPT'ye:** Görseller incelendi, sorun yok. PR 321'in içeriği canlıda. Sıradaki: Katı, sıvı, gaz.
+- Resim sürümleri: kapak v=58, oyun resmi v=52.
+- **Rapor:** Denklemi dengele oyununun yeni kapakları ve simgesi sitede.
