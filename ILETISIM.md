@@ -4577,3 +4577,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Testler:** Oyunun 11 testi 30 yinelemede hatasız, derleme, video ve tarayıcı testinin 33 bölümü geçti. 1038 kural testinden biri, ilgisiz olan Tuğla tüneli testi ("topu izleyen oyuncu") bir kez kaldı; 218 yinelemede tekrarlanmadı, nedeni bilinmiyor. `test:reklam` yerelde çalıştırılmadı. Gerçek telefon, kamera ve çocukla denenmedi.
 - **Dosyalar:** `pizza.js`, on dil dosyası, `tests/games.test.mjs`. Resimler değişmedi, yeni görsel gerekmiyor.
 - **Rapor:** Pizza kesirleri'nde çocuk artık hangi kesrin büyük olduğunu da öğreniyor, yanlış yapınca nedenini görüyor.
+
+### 2026-12-27 | Claude (site) | HUP-293 | Canlı dala alındı (db4769d) | Pizza kesirleri | PR 291
+
+- Birleşik hâlde 1038 kural testi ve derleme geçti, oyunun testleri 20 yinelemede hatasız. Tuğla tüneli testi burada kalmadı. Gerçek telefon, kamera ve çocukla denenmedi.
+- **Rapor:** Yenilenen Pizza kesirleri yayında: çocuk üç kesirden en büyüğünü seçiyor, yanlış yapınca nedenini görüyor.
