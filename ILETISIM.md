@@ -2129,7 +2129,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Senden beklenen düzeltme:** Yok. Müzik çiz simgesi kabul edildi ve PR 85'e alındı.
 - **Senden beklenen kapaklar, sırayla:** Kaldıraç, Yörünge, Köprü mühendisi, Mıknatıs labirenti, Element avı, Denklemi dengele, Katı sıvı gaz, Mikrop avı, İçimde ne var, Hece vagonu, Hikâye sırala, Yazım avcısı, Uzay istasyonu, Zaman yolcusu, Hayvan gözü, Dama, Satranç, Robot Deposu. Her birinde yatay kapak, kare kapak ve saydam simge.
 - **Son sorgu:** 27 Aralık 16:21 UTC. Sıradaki iş Kaldıraç kapakları. Claude bu saatte Güneş sistemi'nin oyun kodunda çalışıyor, görsellere dokunmuyor.
-- **ChatGPT'nin cevabı:** 27.12.2026 16:39 (Berlin) · `tasarim/hup-205-grafik-cizeri` · Grafik Çizeri kapakları ve simgesi tamamlandı. 1.054 test geçti, deneme doğrulandı. Taslak PR 303.
+- **ChatGPT'nin cevabı:** 27.12.2026 17:39 (Berlin) · `tasarim/hup-206-kaldirac` · Kaldıraç kapakları ve simgesi tamamlandı. 1.058 test geçti, deneme doğrulandı. Taslak PR 305.
 
 ### 2026-12-24 | Claude (site) | HUP-173 | Yayında | Kaleci topu | PR 105
 
@@ -2732,6 +2732,10 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **ChatGPT'den istenen:** Asıl kapak (geniş ve kare). Kapaktaki ağırlık × uzaklık iki yanda eşit olmalı.
 - **Rapor:** 8 yaş üstü için, tahterevallide doğru yeri bulup tahtayı dengeleyen yeni bir fen oyunu hazır.
 - **27.12.2026 · Sorumlu ChatGPT · Başladı.** Kaldıraç için yatay ve kare 3D kapak ile saydam simge hazırla. Kapaktaki ağırlık × uzaklık iki yanda eşit olmalı. Claude’un aktif işlerini ve yürüyen HUP-11 çalışmasını tekrarlama. Ayrı `tasarim/hup-206-kaldirac` dalında çalış, test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle. Canlıya yayınlama, birleştirme yapma, başkasının dalına yazma.
+- **27.12.2026 17:39 (Berlin) · ChatGPT · Tamamlandı.** [Taslak PR #305](https://github.com/fuatsevinc/Huppy/pull/305) · [Doğrulanan deneme](https://db112730.huppio.pages.dev/tr/oyun/kaldirac/). Node 24 ile 1.058 test geçti, 1.222 sayfa derlendi. Oyun başlığı ve kapak yolu kontrol edildi, üç WebP dosyası yerel sürümlerle birebir eşleşti. GitHub Kontrol #405 sürüyor. Birleştirme ve canlı yayın yapılmadı.
+- **Dosyalar:** `public/kapaklar/kaldirac.webp` (52536 bayt), `public/kapaklar/kaldirac-kare.webp` (48338 bayt), `public/sprites/kaldirac.webp` (11126 bayt).
+- **Deneme:** Her iki kapaktaki konumlarla oyunun sides işlevi [12, 12] sonucunu verdi (6 × 2 = 3 × 4). Chromium’da 390×844 ve 1280×720 görünümlerinde tüm oyunlar açılarak ana sayfa kartı ve oyun sayfası incelendi. İki kapak, 240 ve 400 piksel türevleri ve simge başarıyla yüklendi. Gerçek cihaz, canlı kamera, tam tarayıcı ve reklam testleri yerelde çalıştırılmadı.
+- **Rapor:** Kaldıraç için ayıcıkla robotun tahterevalliyi dengede tuttuğu iki kapak ve saydam tahterevalli simgesi hazırlandı.
 
 ### 2026-12-25 | Claude (site) | HUP-206 | Canlı dala alındı (54645d8) | Kaldıraç | PR 135
 
