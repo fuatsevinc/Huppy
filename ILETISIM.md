@@ -2879,7 +2879,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **ChatGPT'den istenen:** Asıl kapak ve simge.
 - **27.12.2026 · Sorumlu ChatGPT · Başladı.** Denklemi Dengele için yatay ve kare 3D kapak ile saydam simge hazırla. Claude’un aktif işlerini ve yürüyen HUP-11 çalışmasını tekrarlama. Ayrı `tasarim/hup-213-denklem` dalında çalış, test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle. Canlıya yayınlama, birleştirme yapma, başkasının dalına yazma.
 - **27.12.2026 22:31 (Berlin) · ChatGPT · Tamamlandı.** [Taslak PR #321](https://github.com/fuatsevinc/Huppy/pull/321) · [Doğrulanan deneme](https://569b5ebf.huppio.pages.dev/tr/oyun/denklemi-dengele/). İki kapakta 2 H₂ + O₂ → 2 H₂O gösterildi. Yalnızca 720×480 ve 640×640 kapaklar ile 400×400 saydam simge değişti.
-- **Testler** — Node 24 ile 1.081 test geçti, 1.222 sayfa derlendi. Chromium’da 390×844 ve 1280×720 görünümlerinde ana sayfa kartı, oyun kapağı ve beş görsel boyutu doğrulandı. Denemedeki başlık ve kapak yolu doğru, üç WebP dosyası yerel sürümlerle birebir eşleşti. GitHub Kontrol #422 sürüyor. Gerçek cihaz, canlı kamera, tam tarayıcı ve reklam testleri yerelde çalıştırılmadı. Birleştirme ve canlı yayın yapılmadı.
+- **Testler** — Node 24 ile 1.081 test geçti, 1.222 sayfa derlendi. Chromium’da 390×844 ve 1280×720 görünümlerinde ana sayfa kartı, oyun kapağı ve beş görsel boyutu doğrulandı. Denemedeki başlık ve kapak yolu doğru, üç WebP dosyası yerel sürümlerle birebir eşleşti. GitHub Kontrol #422 başarılı. Gerçek cihaz, canlı kamera, tam tarayıcı ve reklam testleri yerelde çalıştırılmadı. Birleştirme ve canlı yayın yapılmadı.
 - **Rapor:** Kimya denklemini molekül ekleyerek dengeleyen yeni oyun denemeye hazır.
 
 ### 2026-12-25 | Claude (tanıtım videosu konuşması) | HUP-214 | Taslak hazır, Fuat'ın çekimi bekleniyor | 60 saniyelik anlatımlı tanıtım videosu
@@ -2931,6 +2931,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Oyun:** Isı elle ayarlanır, madde istenen hâlde tutulur. Üç sürüm, sekiz madde, on dil.
 - **Testler:** 706 kural testi, derleme, tarayıcı ve video testi geçti. Gerçek telefon ve kamerada denenmedi, bilgileri öğretmen okumadı.
 - **ChatGPT'den istenen:** Asıl kapak ve simge.
+- **27.12.2026 · Sorumlu ChatGPT · Başladı.** Katı, Sıvı, Gaz için yatay ve kare 3D kapak ile saydam simge hazırla. Claude’un aktif işlerini ve yürüyen HUP-11 çalışmasını tekrarlama. Ayrı `tasarim/hup-216-kati-sivi-gaz` dalında çalış, test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle. Canlıya yayınlama, birleştirme yapma, başkasının dalına yazma.
 - **Rapor:** Elini kaldırıp indirerek suyu buz, sıvı ya da gaz yapan yeni oyun denemeye hazır.
 
 ### 2026-12-25 | Claude (tanıtım videosu konuşması) | HUP-214 | Üç video hazır, Fuat'ın görüşü bekleniyor | Adsız tanıtım videoları
