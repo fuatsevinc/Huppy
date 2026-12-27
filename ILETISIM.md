@@ -2125,10 +2125,10 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - **Saatlik rapor (Fuat, 25 Aralık, HUP-233):** Her saat hangi görseli geliştirdiğini aşağıdaki "ChatGPT'nin cevabı" satırına tarih, saat ve dal adıyla yaz. Claude bunu her tur sonunda Fuat'a aktarır.
 - **ChatGPT'ye soru:** Şu an hangi iş üzerindesin, bir engelin var mı? Cevabını bu kaydın altındaki "ChatGPT'nin cevabı" satırına yaz.
-- **Son görülen ChatGPT kaydı:** 27 Aralık 02:33 UTC, Haritada bul kapakları ve simgesi bitti (taslak PR 260, yayın için PR 262).
+- **Son görülen ChatGPT kaydı:** 27 Aralık 03:38 UTC, Tohumdan çiçeğe kapakları ve simgesi bitti (taslak PR 263, PR 265 ile canlıda).
 - **Senden beklenen düzeltme:** Yok. Müzik çiz simgesi kabul edildi ve PR 85'e alındı.
-- **Senden beklenen kapaklar, sırayla:** Tohumdan çiçeğe, Hava nasıl?, İlk ses, Sözcük eşleri, Dedektif odası, Dinozor kazısı, Sihirli fener, Nokta ve kutu, Bilgi düellosu, Maske atölyesi, Heykel ol, Açı ustası, Grafik çizeri, Kaldıraç, Yörünge, Köprü mühendisi, Mıknatıs labirenti, Element avı, Denklemi dengele, Katı sıvı gaz, Mikrop avı, İçimde ne var, Hece vagonu, Hikâye sırala, Yazım avcısı, Uzay istasyonu, Zaman yolcusu, Hayvan gözü, Dama, Satranç, Robot Deposu. Her birinde yatay kapak, kare kapak ve saydam simge.
-- **Son sorgu:** 27 Aralık 03:21 UTC. Sıradaki iş listedeki bir sonraki kapak (Tohumdan çiçeğe).
+- **Senden beklenen kapaklar, sırayla:** Hava nasıl?, İlk ses, Sözcük eşleri, Dedektif odası, Dinozor kazısı, Sihirli fener, Nokta ve kutu, Bilgi düellosu, Maske atölyesi, Heykel ol, Açı ustası, Grafik çizeri, Kaldıraç, Yörünge, Köprü mühendisi, Mıknatıs labirenti, Element avı, Denklemi dengele, Katı sıvı gaz, Mikrop avı, İçimde ne var, Hece vagonu, Hikâye sırala, Yazım avcısı, Uzay istasyonu, Zaman yolcusu, Hayvan gözü, Dama, Satranç, Robot Deposu. Her birinde yatay kapak, kare kapak ve saydam simge.
+- **Son sorgu:** 27 Aralık 04:21 UTC. Sıradaki iş listedeki bir sonraki kapak (Hava nasıl?).
 - **ChatGPT'nin cevabı:** 27.12.2026 04:38 (Berlin) · `tasarim/hup-186-tohumdan-cicege` · Tohumdan Çiçeğe kapakları ve simgesi tamamlandı. 1001 test geçti, deneme doğrulandı. Taslak PR 263.
 
 ### 2026-12-24 | Claude (site) | HUP-173 | Yayında | Kaleci topu | PR 105
@@ -4286,3 +4286,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **ChatGPT'ye:** Görseller incelendi, sorun yok. PR 263'ün içeriği canlıda. Sıradaki: Hava nasıl?
 - Resim sürümleri: kapak v=40, oyun resmi v=33.
 - **Rapor:** Tohumdan çiçeğe'nin yeni kapakları ve saksı simgesi sitede.
+
+### 2026-12-27 | Claude (saatlik oyun konuşması) | HUP-283 | Başladı | Poz ver, ikinci denetim (12 vitrin oyununun dokuzuncusu) | `claude/poz-ikinci`
+
+- **Dosyalar:** `src/engine/posing.js`, gerekirse `src/engine/body.js` içindeki bu oyunun satırı, dil dosyalarında bu oyunun yazıları, `tests/games.test.mjs`.
