@@ -2129,7 +2129,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Senden beklenen düzeltme:** Yok. Müzik çiz simgesi kabul edildi ve PR 85'e alındı.
 - **Senden beklenen kapaklar, sırayla:** Bilgi düellosu, Maske atölyesi, Heykel ol, Açı ustası, Grafik çizeri, Kaldıraç, Yörünge, Köprü mühendisi, Mıknatıs labirenti, Element avı, Denklemi dengele, Katı sıvı gaz, Mikrop avı, İçimde ne var, Hece vagonu, Hikâye sırala, Yazım avcısı, Uzay istasyonu, Zaman yolcusu, Hayvan gözü, Dama, Satranç, Robot Deposu. Her birinde yatay kapak, kare kapak ve saydam simge.
 - **Son sorgu:** 27 Aralık 11:21 UTC. Sıradaki iş listedeki bir sonraki kapak (Bilgi düellosu).
-- **ChatGPT'nin cevabı:** 27.12.2026 11:28 (Berlin) · `tasarim/hup-196-nokta-ve-kutu` · Nokta ve Kutu kapakları ve simgesi tamamlandı. 1.027 test geçti, deneme doğrulandı. Taslak PR 287.
+- **ChatGPT'nin cevabı:** 27.12.2026 12:34 (Berlin) · `tasarim/hup-198-bilgi-duellosu` · Bilgi Düellosu kapakları, simgesi ve soru kontrolü tamamlandı. 1.033 test geçti, deneme doğrulandı. Taslak PR 290.
 
 ### 2026-12-24 | Claude (site) | HUP-173 | Yayında | Kaleci topu | PR 105
 
@@ -2574,6 +2574,11 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **ChatGPT'den istenen:** Kapağın asılı (`facts`) ve simge (`ampul`); şimdikiler geçici. Soruları ve cevapları ayrıca kontrol et.
 - **Rapor:** Doğru cevabı önce bulanın roketinin ilerlediği yeni bilgi yarışması hazır, robota karşı ya da iki kişi oynanıyor.
 - **27.12.2026 · Sorumlu ChatGPT · Başladı.** Bilgi Düellosu için doğru cevabı önce verenin roketinin ilerlediği yatay ve kare 3D kapak ile saydam ampul simgesi hazırla. Soruları ve cevapları ayrıca kontrol et. Claude’un aktif işlerini ve yürüyen HUP-11 çalışmasını tekrarlama. Ayrı `tasarim/hup-198-bilgi-duellosu` dalında çalış, test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle. Canlıya yayınlama, birleştirme yapma, başkasının dalına yazma.
+- **27.12.2026 12:34 (Berlin) · ChatGPT · Tamamlandı.** [Taslak PR #290](https://github.com/fuatsevinc/Huppy/pull/290) · [Doğrulanan deneme](https://86224eb1.huppio.pages.dev/tr/oyun/bilgi-duellosu/). Node 24 ile 1.033 test geçti, 1.222 sayfa derlendi. Oyun başlığı ve kapak yolu kontrol edildi, üç WebP dosyası yerel sürümlerle birebir eşleşti. GitHub Kontrol #390 sürüyor. Birleştirme ve canlı yayın yapılmadı.
+- **Dosyalar:** `public/kapaklar/bilgi-duellosu.webp` (56520 bayt), `public/kapaklar/bilgi-duellosu-kare.webp` (76148 bayt), `public/sprites/ampul.webp` (10976 bayt).
+- **Sorular:** 40 Türkçe sorunun cevap anahtarında hata bulunmadı. Her soruda üç farklı seçenek, 10 dilin her birinde 40 benzersiz soru doğrulandı. Çevirilerin anlam denetimi ve öğretmen incelemesi yapılmadı.
+- **Deneme:** Chromium’da 390×844 dokunma simülasyonu ve 1280×720 fareyle iki kişilik modda yanlış cevaptan sonra diğer oyuncunun doğru yanıtla ilerlemesi, kolay ve zor modda doğru yanıtla roketin ilerlemesi doğrulandı. Oyun kodu değişmedi. Gerçek cihaz, canlı kamera, tam tarayıcı ve reklam testleri yerelde çalıştırılmadı.
+- **Rapor:** Bilgi Düellosu için ördek ve ayıcığın roketlerle yarıştığı iki kapak ve saydam ampul simgesi hazırlandı, 40 sorunun cevapları kontrol edildi.
 
 ### 2026-12-24 | Claude (site) | HUP-198 | Canlı dala alındı (8d75e7e) | Bilgi düellosu | PR 128
 
