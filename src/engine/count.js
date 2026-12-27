@@ -11,7 +11,7 @@ const ART = ['robot-merhaba', 'robot-sevinc', 'robot-dusun', 'robot-uyku', 'robo
 GAMES.push({ id: 'count', icon: 'parmak', art: ART, front: true, modes: [{ id: 'bes' }, { id: 'on' }, { id: 'topla' }, { id: 'cikar' }, { id: 'tamamla', how: 'countFill' }, { id: 'bak', how: 'countLook' }, { id: 'sakin', how: 'countCalm' }].map(m => ({ ...m, stars: STARS })) });
 SPRITES.push('parmak');
 
-export const ROUNDS = 10, HOLD = .75, COUNT = 12, SHOW = 22;   // soru sayısı, bekleme, nesneler kendini saymaya başlar, eller cevabı gösterir
+export const ROUNDS = 10, HOLD = .75, COUNT = 12, SHOW = 22, NEAR = 25;   // soru sayısı, bekleme, nesneler kendini saymaya başlar, eller cevabı gösterir, bir parmaklık yanılma da kabul edilir
 const THINGS = ['elma', 'portakal', 'limon', 'erik', 'yıldız', 'ördek', 'ayı', 'araba', 'roket', 'gemi'], TIPS = [4, 8, 12, 16, 20], COLORS = ['#ff3d5a', '#ff8a14', '#1fc24a', '#1e7bff', '#a03cff'], LIFT = .28;
 // n: gösterilecek parmak. a ve b: toplanan ya da çıkan nesneler. İlk sorular küçük sayılarla gelir.
 // tamamla: a nesne var, n tane daha gerekir (beşe, sonra ona). bak: nesneler kısa süre görünür, sonra kart kapanır.
@@ -36,11 +36,13 @@ export const apart = hands => hands.filter((h, i) => !hands.slice(0, i).some(o =
 Object.assign(Game.prototype, {
   countPlace() {
     const { U, W, H } = this, tall = H > W * 1.5, mid = !tall && H > W * 1.05, sum = SUMS.includes(this.mode.id), hands = ONE.includes(this.mode.id) ? 1 : 2;
-    const w = tall ? W * .92 : Math.min(W * .6, U * .96), h = tall ? U * .42 : mid ? U * .36 : H * .33, y = tall ? U * .4 : mid ? U * .37 : H * .175, x = W / 2 - w / 2, low = y + h;
+    // Yan telefonda sağ üstte sürüm adı durur; altında kalan nesne sayılamayacağı için kart onun soluna sığdırılır.
+    const phone = W > H && Math.min(globalThis.innerWidth || 999, globalThis.innerHeight || 999) < 500 ? W / globalThis.innerWidth : 0, edge = W - 225 * phone;
+    const w = tall ? W * .92 : phone ? Math.min(W * .6, U * .96, edge - W * .2) : Math.min(W * .6, U * .96), h = tall ? U * .42 : mid ? U * .36 : H * .33, y = tall ? U * .4 : mid ? U * .37 : H * .175, x = phone ? Math.min(W / 2, edge - w / 2) - w / 2 : W / 2 - w / 2, low = y + h, dots = phone ? Math.min(x + w / 2, W - 310 * phone - U * .19) : W / 2;
     const s = tall ? U * .27 : Math.min(x * .92, U * .34), bot = tall ? { x: W * .2, y: low + U * .19, s } : { x: x / 2, y: H * .4, s }, r = tall ? U * .085 : Math.min(U * .085, x * .34), say = tall ? { x: W * .44, y: low + U * .16, r } : { x: x / 2, y: H * .4 + s * .55 + r * 1.25, r };
     const size = hands > 1 ? Math.min(U * .44, W * .46, H * .41) : Math.min(U * .46, H * .43), wrist = tall ? H - U * .1 : H * .985;
     const ms = tall ? U * .32 : mid ? U * .26 : Math.min(x * .9, H * .33), model = tall ? { x: W * .77, y: low + U * .4, s: ms } : { x: W - Math.max(x / 2, ms * .55), y: low + ms * (mid ? 1.15 : .6), s: ms };   // sakin sürümde robotun gösterdiği el
-    return { x, y, w, h, tall, sum, bot, say, size, model, hands: hands > 1 ? [{ x: W / 2 - size * .56, y: wrist, flip: false }, { x: W / 2 + size * .56, y: wrist, flip: true }] : [{ x: W / 2 - size * .03, y: wrist, flip: false }] };
+    return { x, y, w, h, dots, tall, sum, bot, say, size, model, hands: hands > 1 ? [{ x: W / 2 - size * .56, y: wrist, flip: false }, { x: W / 2 + size * .56, y: wrist, flip: true }] : [{ x: W / 2 - size * .03, y: wrist, flip: false }] };
   },
   // Nesnelerin yerleri: beşerli sıralar, çocuk onluk çerçevesinde sayar. at: sayılırken kaçıncı olduğu; empty: doldurulacak boş yer.
   countThings() {
@@ -53,8 +55,13 @@ Object.assign(Game.prototype, {
   countSpots() {
     const P = this.countPlace(); return P.hands.flatMap((h, k) => { const l = handUp([1, 1, 1, 1, 1], h.x, h.y, P.size, h.flip), f = TIPS.map((t, i) => ({ k, i, x: (l[t].x + l[t - 1].x) / 2, y: (l[t].y + l[t - 1].y) / 2, a: l[t - 3], b: l[t] })); return h.flip ? f : f.reverse(); });
   },
+  // Her parmak ayrı oylanır: son yedi karenin çoğunda açık görünen parmak açıktır. Böylece on parmakta da titreme sayıyı aşağı çekmez.
+  countOpen(hands) {
+    const old = this.open_, now = this.open_ = new Map(), list = apart(hands); if (!list.length) return null;
+    return list.reduce((n, h) => { const past = [...(old?.get(h.id)?.past || []), raised(h.l)].slice(-7), on = TIPS.map((_, i) => past.filter(p => p[i]).length * 2 > past.length); now.set(h.id, { l: h.l, past, on }); return n + on.filter(Boolean).length; }, 0);
+  },
   countFingers(dt, hands) {
-    const C = this.count_; if (!this.touch) return hands.some(h => h.lost) ? undefined : hands.length ? apart(hands).reduce((n, h) => n + raised(h.l).filter(Boolean).length, 0) : null;
+    const C = this.count_; if (!this.touch) return hands.some(h => h.lost) ? undefined : this.countOpen(hands);
     const up = this.up_ ||= [[0, 0, 0, 0, 0], [0, 0, 0, 0, 0]], size = this.countPlace().size;
     for (const h of hands) if (h.tap && !C.done) {
       const p = h.l[8], far = s => { const dx = s.b.x - s.a.x, dy = s.b.y - s.a.y, t = clamp(((p.x - s.a.x) * dx + (p.y - s.a.y) * dy) / (dx * dx + dy * dy), 0, 1); return Math.hypot(p.x - s.a.x - dx * t, p.y - s.a.y - dy * t); }, [s] = this.countSpots().sort((a, b) => far(a) - far(b));
@@ -78,7 +85,9 @@ Object.assign(Game.prototype, {
     if (seen !== null) { C.votes = [...(C.votes || []), seen].slice(-7); const m = [...C.votes].sort((a, b) => a - b); C.seen = m[m.length >> 1]; } else if (C.away > .4) { C.seen = null; C.votes = []; }
     C.steady = C.seen === before && C.seen ? C.steady + dt : 0;
     if (C.seen === C.n) C.hold += dt; else C.hold = Math.max(0, C.hold - dt * 2.5);
-    if (C.hold >= HOLD) {
+    // Takip bir parmağı hep yanlış görürse çocuk soruda takılıp kalmasın: eller cevabı gösterdikten sonra bir eksik ya da bir fazla da kabul edilir; iki el gereken sayılarda biraz daha sonra iki.
+    if (!this.touch && C.t > NEAR && C.n > 1 && C.seen && Math.abs(C.seen - C.n) <= (C.n > 5 && C.t > NEAR + 6 ? 2 : 1)) C.near = (C.near || 0) + dt; else C.near = 0;
+    if (C.hold >= HOLD || C.near >= 2) {
       const P = this.countPlace(), g = C.helped ? 1 : 2; C.done = .001; C.at = -1; C.seen = C.n; this.gain(g, P.say.x, P.say.y - P.say.r); this.right_ = (this.right_ || 0) + 1; this.series = C.helped ? 0 : this.series + 1; this.bestSeries = Math.max(this.bestSeries, this.series); this.burst(P.say.x, P.say.y, '#ffcb2e', 20);
     }
   },
@@ -99,7 +108,7 @@ Object.assign(Game.prototype, {
   countDraw(x) {
     const C = this.count_; if (!C || this.over) return; const { U } = this, P = this.countPlace(), t = this.clock, S = P.say, ok = !!C.done, text = (s, X, Y, size, c = INK, line = '#fff') => { x.font = `800 ${size}px Rubik,system-ui,sans-serif`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.lineJoin = 'round'; x.lineWidth = size * .16; x.strokeStyle = line; x.strokeText(s, X, Y); x.fillStyle = c; x.fillText(s, X, Y); };
     x.save();
-    for (let i = 0; i < ROUNDS; i++) { x.fillStyle = i < C.k || i === C.k && ok ? '#3ed35c' : i === C.k ? '#ffcb2e' : '#ffffff70'; x.strokeStyle = INK; x.lineWidth = U * .005; x.beginPath(); x.arc(this.W / 2 + (i - (ROUNDS - 1) / 2) * U * .038, P.y - U * .035, U * .011, 0, TAU); x.fill(); x.stroke(); }
+    for (let i = 0; i < ROUNDS; i++) { x.fillStyle = i < C.k || i === C.k && ok ? '#3ed35c' : i === C.k ? '#ffcb2e' : '#ffffff70'; x.strokeStyle = INK; x.lineWidth = U * .005; x.beginPath(); x.arc(P.dots + (i - (ROUNDS - 1) / 2) * U * .038, P.y - U * .035, U * .011, 0, TAU); x.fill(); x.stroke(); }
     x.globalAlpha = this.touch ? 1 : .84; x.fillStyle = '#fff'; x.strokeStyle = ok ? '#1fc24a' : INK; x.lineWidth = U * .012; x.beginPath(); x.roundRect(P.x, P.y, P.w, P.h, U * .05); x.fill(); x.stroke(); x.globalAlpha = 1;
     // Nesneler sırayla düşer. Sayılırken sırası gelen zıplar, üstünde sayısı kalır.
     const calm = this.mode.id === 'sakin', hidden = this.countHidden(), list = this.countThings(), counting = ok || C.t > (calm ? 5 : COUNT);
@@ -125,6 +134,6 @@ Object.assign(Game.prototype, {
   },
   // Kamerada açık parmakların ucuna soldan sağa sayı yazılır. Elin önünde çizilir.
   countFront(x, hands) {
-    if (!this.count_ || this.wait > 0 && !this.t) return; const tips = apart(hands).flatMap(h => raised(h.l).map((on, i) => on && { ...h.l[TIPS[i]], r: clamp(h.hs * .13, this.U * .018, this.U * .04) }).filter(Boolean)).sort((a, b) => a.x - b.x); tips.forEach((p, i) => this.countBadge(x, i + 1, p.x, p.y, p.r, COLORS[i % 5]));
+    if (!this.count_ || this.wait > 0 && !this.t) return; const tips = apart(hands).flatMap(h => ([...this.open_?.values() || []].find(o => o.l === h.l)?.on || raised(h.l)).map((on, i) => on && { ...h.l[TIPS[i]], r: clamp(h.hs * .13, this.U * .018, this.U * .04) }).filter(Boolean)).sort((a, b) => a.x - b.x); tips.forEach((p, i) => this.countBadge(x, i + 1, p.x, p.y, p.r, COLORS[i % 5]));
   },
 });

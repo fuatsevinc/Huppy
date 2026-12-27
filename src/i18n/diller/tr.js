@@ -256,7 +256,7 @@ export default {
       beam: { minik: 'Minik: 4–5 yaş', kolay: 'Kolay: 6 yaş üstü', zor: 'Zor', robot: 'Robotla' },
       differ: { kolay: 'Kolay: 6–7 yaş', orta: 'Orta: 8 yaş üstü', zor: 'Zor', ayna: 'Ayna' },
       circuit: { kolay: 'Kolay: 6–8 yaş', orta: 'Orta: 9 yaş üstü', zor: 'Zor', usta: 'Usta' },
-      count: { bes: '1’den 5’e: 3–4 yaş', on: '1’den 10’a: 5–6 yaş', topla: 'Toplama', cikar: 'Çıkarma', tamamla: 'Tamamla', bak: 'Bak ve hatırla', sakin: 'Sakin: 2 yaş üstü' },
+      count: { bes: '1–5: 3–4 yaş', on: '1–10: 5–6 yaş', topla: 'Toplama', cikar: 'Çıkarma', tamamla: 'Tamamla', bak: 'Bak ve hatırla', sakin: 'Sakin: 2 yaş üstü' },
       rooms: { minik: 'Kolay: 2–4 yaş', kolay: 'Kolay: 5–7 yaş', zor: 'Zor: 7 yaş üstü', usta: 'Usta' },
       color: { hayvan: 'Hayvanlar', tasit: 'Taşıtlar', doga: 'Doğa', sayi: 'Sayıyla boya', ornek: 'Örneğe bak', sakin: 'Sakin: 2 yaş üstü' },
       hockey: { kolay: 'Kolay robot', zor: 'Zor robot', cift: 'İki disk', iki: 'İki kişi' },

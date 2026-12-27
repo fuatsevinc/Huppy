@@ -1172,6 +1172,20 @@ test('kaç parmak: kamerada kaybolan elin eski noktaları sayılmaz, bir anlık 
   const play = lost => { const g = new Game('count', 1280, 720, null, { mode: 'bes' }); g.wait = 0; g.update(1 / 30, handsUp(1)); const C = g.count_ = { ...newCount('bes', 5), n: 3, a: 3 }; for (let i = 0; i < 34; i++) { const h = handsUp(3); h[0].lost = lost(i); g.update(1 / 30, h); } return C; };
   const gone = play(() => true); assert.ok(!gone.done && !gone.hold); assert.ok(play(i => i % 10 === 9).done);
 });
+// Kamerada iki el: open(i) i'inci parmağın o karede açık görünüp görünmediğini söyler. Eller aynı kalır, noktaları değişir.
+const watcher = n => { const g = new Game('count', 1280, 720, null, { mode: 'on' }), T = [{ hs: 90 }, { hs: 90 }], put = open => { T.forEach((t, k) => { t.l = handUp([0, 1, 2, 3, 4].map(i => +open(k * 5 + i)), 1280 * (k ? .7 : .3), 576, 160, !!k); }); g.update(1 / 30, T); }; g.wait = 0; put(() => false); const C = g.count_ = { ...newCount('on', 5), n, a: n }; return { g, C, put }; };
+test('kaç parmak: on parmakta her karede başka bir parmak kaçsa da sayı doğru okunur', () => {
+  const { C, put } = watcher(10); for (let f = 0; f < 40; f++) put(i => (f + i) % 10 !== 0 && (f + i) % 10 !== 5); assert.equal(C.seen, 10); assert.ok(C.done);
+});
+test('kaç parmak: hep yanlış görülen parmak soruyu kilitlemez, ama yardım gelmeden yanlış sayı kabul edilmez', () => {
+  for (const [n, miss] of [[10, [0]], [10, [4, 9]], [8, [8, 9]]]) { const { g, C, put } = watcher(n); let f = 0; for (; f < 30 * 60 && !C.done; f++) put(i => !miss.includes(i) && i < (n === 8 ? 7 : 10)); assert.ok(C.done, `${n} ${miss}`); assert.ok(f / 30 > 24, `${n} erken ${f / 30}`); assert.equal(g.score, 1); }
+  const far = watcher(10); for (let f = 0; f < 30 * 50; f++) far.put(i => i < 6); assert.ok(!far.C.done, 'çok uzak sayı kabul edilmez'); const one = watcher(1); for (let f = 0; f < 30 * 50; f++) one.put(i => i < 2); assert.ok(!one.C.done);
+});
+test('kaç parmak: yan telefonda kart sürüm adının ve düğmelerin altına girmez', () => {
+  const was = [globalThis.innerWidth, globalThis.innerHeight]; try { for (const [w, h] of [[568, 320], [667, 375], [740, 360], [844, 390], [932, 430]]) for (const mode of ['bes', 'on', 'cikar', 'tamamla', 'bak', 'sakin']) { globalThis.innerWidth = w; globalThis.innerHeight = h; const { g } = counter(mode, w, h), P = g.countPlace();
+    // Sürüm adı on dilde sağdan en çok 215 piksel, düğmeler 297 piksel yer kaplar.
+    assert.ok(P.x + P.w < w - 215, `${w} ${mode}`); assert.ok(P.x > P.bot.x + P.bot.s * .3 && P.w > w * .36, `${w} ${mode} kart`); assert.ok(P.dots + g.U * .19 < w - 297, `${w} noktalar`); for (const o of g.countThings()) assert.ok(o.x - o.c / 2 >= P.x && o.x + o.c / 2 <= P.x + P.w && o.c > 20, `${w} ${mode} ${o.c}`); } } finally { [globalThis.innerWidth, globalThis.innerHeight] = was; }
+});
 test('kaç parmak: tamamla sürümünde boş yerler cevap kadardır ve sırayla dolar', () => { const s = counter('tamamla'), { g, step } = s, C = g.count_ = newCount('tamamla', 6), L = g.countThings(); assert.equal(L.length, 10); assert.equal(L.filter(o => o.empty).length, C.n); assert.deepEqual(L.filter(o => o.empty).map(o => o.at), [...Array(C.n).keys()]); show(s, C.n); step(60); assert.ok(C.done); });
 test('kaç parmak: bak ve hatırla kartı kapanır, bekleyince yeniden açılır', () => { const s = counter('bak'), { g, step } = s, C = g.count_; assert.ok(!g.countHidden()); step(60 * 5); assert.ok(g.countHidden()); step(60 * 8); assert.ok(!g.countHidden() && C.helped); show(s, C.n); step(60); assert.equal(g.score, 1); });
 test('kaç parmak: sakin sürümde yardım puan kırmaz', () => { const s = counter('sakin'), { g, step } = s, C = g.count_; step(60 * 25); assert.ok(C.at >= 0 && !C.helped); show(s, C.n); step(60); assert.equal(g.score, 2); });

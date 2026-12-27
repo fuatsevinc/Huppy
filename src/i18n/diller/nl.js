@@ -254,7 +254,7 @@ export default {
       beam: { minik: 'Kleintjes: 4–5 jaar', kolay: 'Makkelijk: vanaf 6', zor: 'Moeilijk', robot: 'Met de robot' },
       differ: { kolay: 'Makkelijk: 6–7 jaar', orta: 'Gemiddeld: vanaf 8 jaar', zor: 'Moeilijk', ayna: 'Spiegel' },
       circuit: { kolay: 'Makkelijk: 6–8 jaar', orta: 'Gemiddeld: vanaf 9 jaar', zor: 'Moeilijk', usta: 'Expert' },
-      count: { bes: '1 tot 5: 3–4 jaar', on: '1 tot 10: 5–6 jaar', topla: 'Plus', cikar: 'Min', tamamla: 'Aanvullen', bak: 'Kijken en onthouden', sakin: 'Rustig: vanaf 2 jaar' },
+      count: { bes: '1–5: 3–4 jaar', on: '1–10: 5–6 jaar', topla: 'Plus', cikar: 'Min', tamamla: 'Aanvullen', bak: 'Onthouden', sakin: 'Rustig: 2+' },
       rooms: { minik: 'Makkelijk: 2–4 jaar', kolay: 'Makkelijk: 5–7 jaar', zor: 'Moeilijk: boven 7', usta: 'Expert' },
       color: { hayvan: 'Dieren', tasit: 'Voertuigen', doga: 'Natuur', sayi: 'Kleuren op nummer', ornek: 'Kleur het na', sakin: 'Rustig: vanaf 2 jaar' },
       hockey: { kolay: 'Makkelijke robot', zor: 'Moeilijke robot', cift: 'Twee pucks', iki: 'Met z’n tweeën' },

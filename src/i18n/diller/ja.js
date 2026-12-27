@@ -254,7 +254,7 @@ export default {
       beam: { minik: 'ちいさい子：4～5さい', kolay: 'かんたん：6さいから', zor: 'むずかしい', robot: 'ロボットと' },
       differ: { kolay: 'かんたん：6～7さい', orta: 'ふつう：8さいから', zor: 'むずかしい', ayna: 'かがみ' },
       circuit: { kolay: 'かんたん：6～8さい', orta: 'ふつう：9さいから', zor: 'むずかしい', usta: 'たつじん' },
-      count: { bes: '1から5：3～4さい', on: '1から10：5～6さい', topla: 'たしざん', cikar: 'ひきざん', tamamla: 'あといくつ？', bak: '見ておぼえる', sakin: 'ゆっくり：2さいから' },
+      count: { bes: '1–5 3–4さい', on: '1–10 5–6さい', topla: 'たしざん', cikar: 'ひきざん', tamamla: 'あといくつ？', bak: '見ておぼえる', sakin: 'ゆっくり 2+' },
       rooms: { minik: 'かんたん：2～4さい', kolay: 'かんたん：5～7さい', zor: 'むずかしい：7さいより上', usta: 'たつじん' },
       color: { hayvan: 'どうぶつ', tasit: 'のりもの', doga: 'しぜん', sayi: 'すうじでぬりえ', ornek: 'おてほんどおり', sakin: 'ゆっくり：2さいから' },
       hockey: { kolay: 'やさしいロボット', zor: 'つよいロボット', cift: 'パック2つ', iki: 'ふたりで' },

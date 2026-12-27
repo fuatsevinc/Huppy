@@ -254,7 +254,7 @@ export default {
       beam: { minik: 'Bé: 4–5 tuổi', kolay: 'Dễ: từ 6 tuổi', zor: 'Khó', robot: 'Với robot' },
       differ: { kolay: 'Dễ: 6–7 tuổi', orta: 'Vừa: từ 8 tuổi', zor: 'Khó', ayna: 'Gương' },
       circuit: { kolay: 'Dễ: 6–8 tuổi', orta: 'Vừa: từ 9 tuổi', zor: 'Khó', usta: 'Bậc thầy' },
-      count: { bes: 'Từ 1 đến 5: 3–4 tuổi', on: 'Từ 1 đến 10: 5–6 tuổi', topla: 'Phép cộng', cikar: 'Phép trừ', tamamla: 'Làm cho đủ', bak: 'Nhìn và nhớ', sakin: 'Nhẹ nhàng: từ 2 tuổi' },
+      count: { bes: '1–5: 3–4 tuổi', on: '1–10: 5–6 tuổi', topla: 'Phép cộng', cikar: 'Phép trừ', tamamla: 'Làm cho đủ', bak: 'Nhìn và nhớ', sakin: 'Nhẹ nhàng: 2+' },
       rooms: { minik: 'Dễ: 2–4 tuổi', kolay: 'Dễ: 5–7 tuổi', zor: 'Khó: trên 7 tuổi', usta: 'Bậc thầy' },
       color: { hayvan: 'Động vật', tasit: 'Xe cộ', doga: 'Thiên nhiên', sayi: 'Tô màu theo số', ornek: 'Tô theo mẫu', sakin: 'Nhẹ nhàng: từ 2 tuổi' },
       hockey: { kolay: 'Robot dễ', zor: 'Robot khó', cift: 'Hai đĩa', iki: 'Hai người' },
