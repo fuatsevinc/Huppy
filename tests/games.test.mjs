@@ -1480,6 +1480,14 @@ test('saati kur: yan tutulan telefonda saat ve kartlar düğmelerin altında kal
   } } finally { [globalThis.innerWidth, globalThis.innerHeight] = old; }
 });
 
+test('taşıma: parmağını kapatmayan oyuncu bıraktığı parçaya bitişik olanı da bekleyerek alır, bıraktığını yanlışlıkla geri almaz', () => {
+  const g = new Game('words', 1280, 720, null, { mode: 'harf' }), h = { hs: 90, l: [], lost: false, id: 1 }, a = { r: 40, x: 400, y: 300, hx: 400, hy: 300 }, b = { r: 40, x: 495, y: 300, hx: 495, hy: 300 }, point = (x, y) => { const l = gripHand({ x, y }, false), d = { x: x - l[8].x, y: y - l[8].y }; h.l = l.map(q => ({ ...q, x: q.x + d.x, y: q.y + d.y })); }, go = n => { let out = []; for (let i = 0; i < n; i++) out = out.concat(g.carry(1 / 60, [h], [a, b])); return out; };
+  const slide = (x0, y0, x1, y1) => { let out = []; for (let i = 1; i <= 20; i++) { point(x0 + (x1 - x0) * i / 20, y0 + (y1 - y0) * i / 20); out = out.concat(go(1)); } return out; };
+  g.touch = false; point(400, 300); go(60); assert.ok(g.carried(a)); slide(400, 300, 400, 200); slide(400, 200, 400, 300); assert.equal(go(70)[0]?.thing, a); go(90); assert.ok(!g.carried(a));   // yerinde bekleyen el geri almaz
+  slide(400, 300, 455, 300); slide(455, 300, 400, 300); go(90); assert.ok(!g.carried(a) && !g.carried(b));   // komşuya değip dönünce de
+  slide(400, 300, 495, 300); go(70); assert.ok(g.carried(b));
+});
+
 test('saati kur: parmağını kapatmayan oyuncu bıraktığı kolun yanındaki öbür kola geçebilir, beklemek kolu oynatmaz', () => {
   const g = new Game('hours', 1280, 720, null, { mode: 'dakika' }), h = { hs: 90, l: gripHand({ x: 60, y: 60 }, false), lost: false }, go = n => { for (let i = 0; i < n; i++) g.update(1 / 60, [h]); }, point = p => { const l = gripHand(p, false), d = { x: p.x - l[8].x, y: p.y - l[8].y }; h.l = l.map(q => ({ ...q, x: q.x + d.x, y: q.y + d.y })); };
   g.wait = 0; go(80); const S = g.hours_, [hour, minute] = S.things; Object.assign(S, { now: 30, view: 30, target: 400 }); go(40); point({ x: minute.x + 12, y: minute.y }); go(70); assert.ok(g.carried(minute)); assert.equal(S.now, 30);
