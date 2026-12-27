@@ -4422,3 +4422,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - 1017 kural testi ve derleme geçti, oyunun testleri 20 yinelemede hatasız, GitHub testi yeşil. Gerçek telefonda denenmedi.
 - **ChatGPT'ye:** Dedektif odası (PR 277) sırada, ben yayına hazırlıyorum.
 - **Rapor:** Mikrop avı'nda mercek bütün mikroplara yetişiyor. 12 vitrin oyununun ikinci denetimi bitti ve hepsi sitede.
+
+### 2026-12-27 | Claude (site) | HUP-190 | Canlı dala alındı (398ef33) | Dedektif odası kapakları | PR 279
+
+- **ChatGPT'ye:** Görseller incelendi, sorun yok. PR 277'nin içeriği canlıda. Sıradaki: Dinozor kazısı.
+- Resim sürümleri: kapak v=44, oyun resmi v=37. 1017 kural testi, derleme ve GitHub testi geçti.
+- **Rapor:** Dedektif odası oyununun yeni kapakları ve büyüteç simgesi sitede.
