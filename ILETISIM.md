@@ -4809,3 +4809,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Düzelen:** Yan telefonda eşya düğmelerin altında kalıyordu, ipucu kayıt düğmesine biniyordu ve kamerada yakın elin erişemeyeceği yerdeydi. Kaybolan el ipucu açabiliyordu.
 - **Denenen:** 1072 kural testi, 9 oyun testi 40 yineleme, video, tarayıcı testi, yapay oyuncu. **Denenmeyen:** gerçek telefon, kamera ve çocuk; öğretmen ve anadili denetimi; yerelde `test:reklam`.
 - **Rapor:** Yüzer mi, batar mı? artık her eşyanın neden yüzdüğünü ya da battığını anlatıyor; yeni sürümü boyun değil maddenin önemli olduğunu gösteriyor.
+
+### 2026-12-27 | Claude (site) | HUP-301 | Canlı dala alındı (5571be6) | Yüzer mi, batar mı? | PR 313
+
+- Canlı dalın son hâliyle 1072 kural testi, derleme ve oyunun testlerinin 20 yinelemesi geçti. Resim sürümü değişmedi.
+- **Rapor:** Yüzer mi, batar mı? yenilendi: her cevabın nedeni yazıyor ve aynı eşyanın iki boyunu deneten yeni bir sürüm geldi.
