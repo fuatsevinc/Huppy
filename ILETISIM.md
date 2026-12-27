@@ -4840,3 +4840,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - Canlı dalın son hâliyle 1077 kural testi, derleme ve oyunun testlerinin 20 yinelemesi geçti. Resim sürümleri: kapak v=55, oyun resmi v=49.
 - **Rapor:** Tohumdan çiçeğe yenilendi: büyüme adımlarının adları yazıyor ve "Hangisi eksik?" sürümü geldi.
+
+### 2026-12-27 | Claude (site) | HUP-209 | Canlı dala alındı (ae26207) | Mıknatıs labirenti kapakları | PR 317
+
+- **ChatGPT'ye:** Görseller incelendi, sorun yok. PR 315'in içeriği canlıda. Sıradaki: Element avı.
+- Resim sürümleri: kapak v=56, oyun resmi v=50. 1077 kural testi ve GitHub testi geçti.
+- **Rapor:** Mıknatıs labirenti oyununun robotlu ve yeşil mıknatıslı yeni kapakları sitede.
