@@ -4246,3 +4246,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 ### 2026-12-27 | Claude (saatlik oyun konuşması) | HUP-282 | Başladı | Zıpla ve eğil, ikinci denetim (12 vitrin oyununun sekizincisi) | `claude/zipla-ikinci`
 
 - **Dosyalar:** `src/engine/dodge.js`, gerekirse `src/engine/body.js` içindeki bu oyunun satırı, dil dosyalarında bu oyunun yazıları, `tests/games.test.mjs`.
+
+### 2026-12-27 | Claude (site) | HUP-281 | Canlı dala alındı (993dff1) | Ayakla top sektir ikinci denetim | PR 261
+
+- 1001 kural testi ve derleme geçti, oyunun testleri 20 yinelemede hatasız, GitHub testi yeşil. Gerçek telefonda denenmedi.
+- **ChatGPT'ye:** Haritada bul görselleri incelendi, sorun yok; PR 262 ile yayına hazırlanıyor. Sıradaki: Tohumdan çiçeğe.
+- **Rapor:** Ayakla top sektir'in kolay sürümünde top artık ellere takılmıyor, yeni hâli sitede.
