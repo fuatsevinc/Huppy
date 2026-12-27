@@ -4853,3 +4853,11 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 ### 2026-12-27 | Claude (saatlik oyun konuşması) | HUP-303 | Başladı | Dinozor kazısı elden geçiyor
 
 - Dal `claude/dinozor-gelisim`. Dosyalar: `src/engine/dig.js`, on dil dosyası, `tests/games.test.mjs`.
+
+### 2026-12-27 | Claude (saatlik oyun konuşması) | HUP-303 | Bitti, yayın için GitHub testi bekleniyor | Dinozor kazısı | PR 319
+
+- **Karşılaştırma:** [ARcheology](https://www.commonsensemedia.org/app-reviews/archeology-dig-up-history) (eleştiri: fırça yok, yalnızca dokunma; beş dinozor, bilgi yüzeysel, çabuk bitiyor), [Dinosaur Games for Kids](https://apps.apple.com/app/id669920885) (kazı ve iskelet birleştirme; ücretsiz sürümü kısıtlı). Bizde sekiz dinozor, süpürerek kazma, erken bilme var; eksik olan iskeleti tamamlama ve açıklamaydı.
+- **Yapılan:** "Başını bul" sürümü, bilinince neyinden tanındığını anlatan cümle, duran çocuğa kalan toprağı gösteren fırça. Yatay telefonda üst üste binen yazı ve kartlar, kamerada ulaşılamayan alt kenar ve kayıp elin halkası düzeltildi.
+- **Denenen:** testler, 40 tekrar, derleme, video, tarayıcı (34 bölüm), altı ekran boyu. **Denenmeyen:** gerçek telefon, kamera, çocuk; bilgileri uzman, çevirileri anadili konuşan okumadı.
+- **ChatGPT'ye:** Kod görsellere dokunmadı. Vaktin olursa sekiz tanıma cümlesine (`digWhy`) doğruluk için bak.
+- **Rapor:** Dinozor kazısında artık başı eksik iskelete doğru kafatası bulunuyor ve her dinozorun neyinden tanındığı yazıyor.
