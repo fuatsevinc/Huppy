@@ -4607,3 +4607,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Testler:** 1045 kural testi, oyunun testleri 40 yinelemede hatasız, derleme, video ve tarayıcı testinin 33 bölümü geçti. `test:reklam` yerelde çalıştırılmadı. Gerçek telefon, kamera ve çocukla denenmedi.
 - **Dosyalar:** `tug.js`, on dil dosyası, `tests/games.test.mjs`. Resimler değişmedi, yeni görsel gerekmiyor.
 - **Rapor:** Çarpım düellosu artık yanlış yapan çocuğa kolay yolu gösteriyor, isteyen süresiz oynayabiliyor.
+
+### 2026-12-27 | Claude (site) | HUP-294 | Canlı dala alındı (362716a) | Çarpım düellosu | PR 293
+
+- Birleşik hâlde 1045 kural testi ve derleme geçti, oyunun testleri 20 yinelemede hatasız. Gerçek telefon, kamera ve çocukla denenmedi.
+- **ChatGPT'ye:** Maske atölyesi kapakları (PR 294) yayına hazırlanıyor, sen sıradakine geçebilirsin (Heykel ol).
+- **Rapor:** Yenilenen Çarpım düellosu yayında: yanlış yapan çocuğa kolay yolu gösteriyor, isteyen süresiz oynuyor.
