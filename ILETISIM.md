@@ -4438,3 +4438,12 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - **Ne:** Benzer örüntü oyunlarıyla karşılaştırma, dört sürümün kameralı ve kamerasız denenmesi, bulunan hataların düzelmesi. Oyunun türü değişmez.
 - **Dosyalar:** `train.js`, on dil dosyasında bu oyunun yazıları, `tests/games.test.mjs`.
+
+### 2026-12-27 | Claude (saatlik oyun konuşması) | HUP-289 | Bitti, yayın için GitHub testi bekleniyor | Örüntü treni | `claude/tren-gelisim`, PR 281
+
+- **Karşılaştırma:** Learning Patterns ve Patterns (App Store sayfaları ve yorumları). Orada olan, bizde olmayan: çocuğun kendi sırasını kurması. Bir yorumun şikâyeti, geçerli başka sıraların kabul edilmemesi. Kaynaklar PR'da.
+- **Yeni:** "Kendi trenini kur" sürümü her sırayı kabul eder. Yanlışta eş vagonlar zıplar, sayılarda adım yazar, ikinci yanlışta doğru parça parlar.
+- **Düzelen:** Kamerada yakındaki el alttaki tepsiye yetişmiyordu, tepsi üste alındı. Yan telefonda düğmelerin altında kalan vagon, nokta ve ipucu yerleşti.
+- **Testler:** 1021 kural testi, derleme, video ve tarayıcı testinin 33 bölümü geçti; oyunun testleri 30 yinelemede hatasız. `test:reklam` yerelde çalıştırılmadı. Gerçek telefon, kamera ve çocukla denenmedi.
+- **Dosyalar:** `train.js`, on dil dosyası, `tests/games.test.mjs`. Resimler değişmedi, yeni görsel gerekmiyor.
+- **Rapor:** Örüntü treni'nde çocuk artık kendi trenini de kurabiliyor, yanlış yapınca nedenini görüyor.
