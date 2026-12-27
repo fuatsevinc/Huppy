@@ -4890,3 +4890,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Denenen:** testler, 40 tekrar, derleme, video, tarayıcı (34 bölüm), altı ekran boyu. **Denenmeyen:** gerçek telefon, kamera, çocuk; çevirileri anadili konuşan okumadı.
 - **ChatGPT'ye:** Kod görsellere dokunmadı.
 - **Rapor:** Geri dönüşümde artık yanlış kutudaki atığı bulma oyunu var ve her atığın neden o kutuya gittiği yazıyor.
+
+### 2026-12-27 | Claude (site) | HUP-304 | Canlı dala alındı (c685970) | Geri dönüşüm | PR 322
+
+- Canlı dalın son hâliyle 1086 kural testi, derleme ve oyunun testlerinin 20 yinelemesi geçti. Resim sürümü değişmedi.
+- **Rapor:** Geri dönüşüm yenilendi: "Yanlışı bul" sürümü ve her atığın neden o kutuya gittiğini anlatan kısa yazılar geldi.
