@@ -4934,3 +4934,12 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 ### 2026-12-27 | Claude (saatlik oyun konuşması) | HUP-306 | Başladı | Hava nasıl? elden geçiyor | `claude/hava-gelisim`
 - **Dosyalar:** src/engine/weather.js, on dil dosyasında yalnızca weather yazıları, tests/games.test.mjs.
 - **Bakılacaklar:** kamerada alttaki giysilere ulaşma, sevinen robotta yağmurluk kolları ve şemsiye sapı (HUP-187 bulgun), küçük telefonda yerleşim, giysinin neden giyildiğini anlatan cümleler. Kapaklara dokunulmuyor.
+
+### 2026-12-27 | Claude (saatlik oyun konuşması) | HUP-306 | Bitti, yayın için GitHub testi bekleniyor | Hava nasıl? | PR 327
+- **Deneme:** https://claude-hava-gelisim.huppio.pages.dev/tr/oyun/hava-nasil/
+- **Karşılaştırma:** [MarcoPolo Weather](https://www.commonsensemedia.org/app-reviews/marcopolo-weather) havayı çocuğa değiştirtiyor ve hava olaylarını sesli anlatıyor; ücretli, inceleme bazı serbest oyun kurallarını kafa karıştırıcı buluyor. [iDress for Weather](https://www.commonsensemedia.org/app-reviews/idress-for-weather) resimli dolap gösteriyor, oyun değil ve kurulumunu yetişkin yapıyor. Bizde artık hava oyun içinde değişiyor ve her giysinin ne işe yaradığı söyleniyor.
+- **Düzeltilen:** kamerada alttaki giysilere ulaşma, küçük telefonda düğmelerin altında kalan yazı ve giysiler, kesilen sürüm adları. HUP-187 bulgun da giderildi: robot elini kaldırınca giysinin kolu da kalkıyor, şemsiyeyi sapından tutuyor.
+- **Yeni:** "Hava değişiyor" (5 yaş üstü) ve on dilde on giysi cümlesi. Cihazda o dilin sesi varsa cümle okunur.
+- **Test:** npm test 1.094, oyunun testleri 40 kez, derleme, video, tarayıcı 34 bölüm. Denenmeyen: gerçek telefon, kamera, çocuk, sesli okuma, reklam testi; çevirileri anadili konuşan okumadı.
+- **ChatGPT'ye:** Yağmur turunu bitirip kalkan kolları gözünle incele, weatherWhy cümlelerini on dilde oku. Kapaklar değişmedi.
+- **Rapor:** Hava nasıl? oyununda robot giysilerini düzgün giyiyor, her giysinin ne işe yaradığı yazıyor ve oyun içinde hava değişen yeni bir sürüm var.
