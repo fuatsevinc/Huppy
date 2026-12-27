@@ -4686,3 +4686,10 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - **Ne:** Benzerleriyle karşılaştırma, bütün sürümlerin kameralı ve kamerasız denenmesi, bulunan hataların düzelmesi. Oyunun türü ve çizimleri değişmez.
 - **Dosyalar:** `graph.js`, on dil dosyasında bu oyunun yazıları, `tests/games.test.mjs`.
+
+### 2026-12-27 | Claude (saatlik oyun konuşması) | HUP-297 | Bitti, yayın için GitHub testi bekleniyor | Grafik çizeri | `claude/grafik-gelisim`, PR 302
+
+- **Karşılaştırma:** Function Carnival'da öğrenci çizdiği grafiğin canlandırmasını görüp düzeltiyor (https://blog.desmos.com/articles/carnival/). Kaymanın yönünü ters okumak bilinen bir yanılgı (https://mrbartonmaths.com/sketching-quadratic-graphs-from-completed-square-form-probing-questions/); "Kuralı bul" kartları buna göre seçildi.
+- **Ne:** "Kuralı bul" sürümü, cevaptan sonra eğim basamağı ve tepe noktası, yakındaki elin ızgaranın altına yetişmesi, telefon yerleşimi. Resim değişmedi.
+- **Denenmeyen:** Gerçek telefon, gerçek kamera, çocuk.
+- **Rapor:** Grafik çizeri'nde oyuncu artık çizilmiş raya bakıp kuralını da bulabiliyor, kameraya yakın duran el ızgaranın her yerine yetişiyor.
