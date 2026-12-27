@@ -1,0 +1,15 @@
+---
+// Oyun sayfasındaki "Favori oyunum yap" düğmesi. Davranışı: src/scripts/favori.js
+import { texts } from '../i18n/index.js';
+const { game } = Astro.props, { ui } = texts(Astro.params.lang);
+---
+<button id="favori" type="button" data-oyun={game} data-ekle={ui.favAdd} data-cikar={ui.favRemove} data-tamam={ui.favDone} data-olmadi={ui.rememberFail}><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 20.5C5 15.5 2.5 12 2.5 8.4A4.9 4.9 0 0 1 12 6.6a4.9 4.9 0 0 1 9.5 1.8c0 3.6-2.5 7.1-9.5 12.1z"/></svg><span>{ui.favAdd}</span></button>
+<p id="favori-durum" role="status"></p>
+<script>import '../scripts/favori.js';</script>
+<style>
+#favori{display:flex;align-items:center;gap:10px;max-width:100%;min-height:52px;margin-top:12px;padding:6px 22px 6px 18px;border:3px solid #fff;border-radius:28px;background:#0004;color:#fff;font:700 17px/1.2 Rubik,system-ui,sans-serif;text-align:left;cursor:pointer}
+#favori:hover{background:#0007}#favori.secili{background:#fff;color:var(--ink)}
+svg{flex:none;width:26px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linejoin:round}.secili svg{fill:var(--hot);stroke:var(--hot);animation:kalp .35s}
+@keyframes kalp{50%{transform:scale(1.35)}}@media(prefers-reduced-motion:reduce){.secili svg{animation:none}}
+p{margin-top:8px;font-weight:600}p:empty{display:none}
+</style>
