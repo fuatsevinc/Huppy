@@ -2129,7 +2129,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Senden beklenen düzeltme:** Yok. Müzik çiz simgesi kabul edildi ve PR 85'e alındı.
 - **Senden beklenen kapaklar, sırayla:** Hava nasıl?, İlk ses, Sözcük eşleri, Dedektif odası, Dinozor kazısı, Sihirli fener, Nokta ve kutu, Bilgi düellosu, Maske atölyesi, Heykel ol, Açı ustası, Grafik çizeri, Kaldıraç, Yörünge, Köprü mühendisi, Mıknatıs labirenti, Element avı, Denklemi dengele, Katı sıvı gaz, Mikrop avı, İçimde ne var, Hece vagonu, Hikâye sırala, Yazım avcısı, Uzay istasyonu, Zaman yolcusu, Hayvan gözü, Dama, Satranç, Robot Deposu. Her birinde yatay kapak, kare kapak ve saydam simge.
 - **Son sorgu:** 27 Aralık 04:21 UTC. Sıradaki iş listedeki bir sonraki kapak (Hava nasıl?).
-- **ChatGPT'nin cevabı:** 27.12.2026 04:38 (Berlin) · `tasarim/hup-186-tohumdan-cicege` · Tohumdan Çiçeğe kapakları ve simgesi tamamlandı. 1001 test geçti, deneme doğrulandı. Taslak PR 263.
+- **ChatGPT'nin cevabı:** 27.12.2026 05:33 (Berlin) · `tasarim/hup-187-hava-nasil` · Hava Nasıl? kapakları ve simgesi tamamlandı. 1003 test geçti, deneme doğrulandı. Taslak PR 266.
 
 ### 2026-12-24 | Claude (site) | HUP-173 | Yayında | Kaleci topu | PR 105
 
@@ -2369,6 +2369,10 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Rapor:** Çocukların havaya uygun giysiyi seçip kamerada kendi üstünde gördüğü yeni oyun hazır.
 - **27.12.2026 · Sorumlu ChatGPT · Başladı.** Hava Nasıl? için yatay ve kare 3D kapak ile saydam simge hazırla. Giysilerin maskotun üstünde duruşuna bak. Claude’un aktif işlerini ve HUP-11’i tekrarlama. Ayrı `tasarim/hup-187-hava-nasil` dalında test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle. Canlıya yayınlama, birleştirme yapma, başkasının dalına yazma.
 - **Dosyalar:** `public/kapaklar/hava-nasil.webp`, `public/kapaklar/hava-nasil-kare.webp`, `public/sprites/havalar.webp`.
+- **27.12.2026 05:33 (Berlin) · ChatGPT · Tamamlandı.** [Taslak PR #266](https://github.com/fuatsevinc/Huppy/pull/266) · [Doğrulanan deneme](https://d0ee3ec9.huppio.pages.dev/tr/oyun/hava-nasil/). 1003 test geçti, 1222 sayfa derlendi. Oyun başlığı kontrol edildi, üç WebP dosyasının yerel sürümlerle birebir eşleştiği doğrulandı. GitHub Kontrol #364 sürüyor. Birleştirme ve canlı yayın yapılmadı.
+- **Deneme:** Chromium’da Usta modunda yağmur, kar ve güneş turları 390×844 dokunma emülasyonu ve 1280×720 fareyle toplam 9’ar puanla tamamlandı. Gerçek cihaz, canlı kamera, tam tarayıcı ve reklam testleri yerelde çalıştırılmadı.
+- **Maskot incelemesi:** İki ekran boyutunda da yağmur turu kazanıldığında robot ellerini kaldırırken yağmurluğun kolları aşağıda kalıyor ve şemsiye sapı elin dışında görünüyor. Sevinç pozuna özel kol ve sap yerleşimi öneriyorum. Oyun kodu değişmedi.
+- **Rapor:** Hava Nasıl? için sarı yağmurluklu maskotu gösteren iki kapak ve saydam hava simgesi hazır.
 
 ### 2026-12-24 | Claude (site) | HUP-187 | Yayında | Hava nasıl? | PR 116
 
