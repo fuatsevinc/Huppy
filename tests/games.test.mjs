@@ -2463,7 +2463,7 @@ test('çarpım düellosu: hep önce bilen üç raundu alır', () => {
 });
 
 test('çarpım düellosu: hiç oynanmazsa robot kazanır, oyun biter', () => {
-  const s = tugger('kolay'); s.step(60 * 260); assert.ok(s.g.over); assert.deepEqual(s.g.tug_.wins, [0, 3]); assert.equal(s.g.score, 0);
+  const s = tugger('kolay'); s.step(60 * 300); assert.ok(s.g.over); assert.deepEqual(s.g.tug_.wins, [0, 3]); assert.equal(s.g.score, 0);
 });
 
 test('çarpım düellosu: yanlış kart bekletir, bilinemeyen soru geri gelir', () => {
@@ -3141,26 +3141,49 @@ const factCard = (s, side, right) => { const Q = s.g.facts_, c = s.g.factsSpots(
 test('bilgi düellosu: kırk sorunun üçer ayrı cevabı, resimleri ve on dilde yazısı var', async () => {
   const { existsSync } = await import('node:fs'); assert.equal(QUESTIONS.length, 40); for (const f of QUESTIONS) { assert.equal(new Set(f).size, 3); const pics = f.filter(v => /^[a-z]/.test(v)); assert.ok(pics.length === 0 || pics.length === 3); for (const k of pics) assert.ok(existsSync(new URL(`../public/sprites/${k}.webp`, import.meta.url)), k); }
   const find = o => o?.factsAsk ? o : o && typeof o === 'object' ? Object.values(o).map(find).find(Boolean) : null;
-  for (const l of ['tr', 'de', 'en', 'fr', 'es', 'it', 'nl', 'pt', 'vi', 'ja']) { const w = find({ ...(await import(`../src/i18n/diller/${l}.js`)) }); assert.equal(new Set(w.factsAsk).size, 40, l); assert.equal(w.factsWords.length, 4, l); QUESTIONS.forEach((f, i) => { if (!/^[a-z]/.test(f[0])) assert.ok(!w.factsAsk[i].includes(f[0]) || i === 32, `${l} ${i} cevabı söylüyor`); }); }
+  for (const l of ['tr', 'de', 'en', 'fr', 'es', 'it', 'nl', 'pt', 'vi', 'ja']) { const w = find({ ...(await import(`../src/i18n/diller/${l}.js`)) }); assert.equal(new Set(w.factsAsk).size, 40, l); assert.equal(w.factsWords.length, 5, l); assert.equal(new Set(w.factsWhy).size, 40, l); for (const y of w.factsWhy) assert.ok(y.length > 8 && y.length < 80, `${l} ${y}`); QUESTIONS.forEach((f, i) => { if (!/^[a-z]/.test(f[0])) assert.ok(!w.factsAsk[i].includes(f[0]) || i === 32, `${l} ${i} cevabı söylüyor`); }); }
 });
 
 test('bilgi düellosu: önce bilenin roketi ilerler, yanlış dokunan o soruda bekler', () => {
-  const s = factor('iki'), { g } = s, Q = g.facts_; factCard(s, 0, false); assert.ok(Q.out[0]); assert.equal(g.factsSpots().filter(c => c.side === 0).length, 0); factCard(s, 1, true); assert.deepEqual(Q.at, [0, 1]); assert.equal(Q.phase, 'show'); const n = Q.n; s.step(130); assert.equal(Q.phase, 'ask'); assert.notEqual(Q.n, n);
-  factCard(s, 0, false); factCard(s, 1, false); assert.equal(Q.won, -1); assert.deepEqual(Q.at, [0, 1]); s.step(130); assert.equal(Q.phase, 'ask');
-  let k = 0; while (!g.over && k++ < 90) { if (Q.phase === 'ask') factCard(s, 0, true); s.step(20); } assert.ok(g.over); assert.equal(g.score, 7); assert.deepEqual(Q.wins, [1, 0]);
+  const s = factor('iki'), { g } = s, Q = g.facts_; factCard(s, 0, false); assert.ok(Q.out[0]); assert.equal(g.factsSpots().filter(c => c.side === 0).length, 0); factCard(s, 1, true); assert.deepEqual(Q.at, [0, 1]); assert.equal(Q.phase, 'show'); const n = Q.n; s.step(260); assert.equal(Q.phase, 'ask'); assert.notEqual(Q.n, n);
+  factCard(s, 0, false); factCard(s, 1, false); assert.equal(Q.won, -1); assert.deepEqual(Q.at, [0, 1]); s.step(260); assert.equal(Q.phase, 'ask');
+  let k = 0; while (!g.over && k++ < 160) { if (Q.phase === 'ask') factCard(s, 0, true); s.step(20); } assert.ok(g.over); assert.equal(g.score, 7); assert.deepEqual(Q.wins, [1, 0]);
 });
 
 test('bilgi düellosu: robota karşı bilen kazanır, hiç dokunmayan kaybeder, sorular yarışta tekrarlanmaz', () => {
-  for (const mode of ['kolay', 'zor']) { const s = factor(mode), { g } = s, Q = g.facts_, seen = []; let k = 0; while (!g.over && k++ < 400) { if (Q.phase === 'ask') { seen.push(Q.n); factCard(s, 0, true); } s.step(10); } assert.ok(g.over); assert.equal(g.score, 20); assert.equal(new Set(seen).size, seen.length); assert.ok(seen.every(n => (n < 20) === (mode === 'kolay')));
+  for (const mode of ['kolay', 'zor']) { const s = factor(mode), { g } = s, Q = g.facts_, seen = []; let k = 0; while (!g.over && k++ < 600) { if (Q.phase === 'ask') { seen.push(Q.n); factCard(s, 0, true); } s.step(10); } assert.ok(g.over); assert.equal(g.score, 20); assert.equal(new Set(seen).size, seen.length); assert.ok(seen.every(n => (n < 20) === (mode === 'kolay')));
     // Robot şanssız gidip art arda yanılırsa yarış 400 saniyeyi geçebilir; takılmayı toplam süre değil her sorunun süresi gösterir.
-    const b = factor(mode), D = b.g.facts_; let n = 0, on = 0, last = D.n, won = D.race; while (!b.g.over && n++ < 60 * 1500) { b.step(1); if (D.n !== last || D.race !== won) { last = D.n; won = D.race; on = 0; } assert.ok(++on < 60 * 22, `${mode}: soru ilerlemiyor`); } assert.ok(b.g.over, mode); assert.equal(b.g.score, 0); assert.deepEqual(b.g.facts_.wins, [0, 2]); }
+    const b = factor(mode), D = b.g.facts_; let n = 0, on = 0, last = D.n, won = D.race; while (!b.g.over && n++ < 60 * 2000) { b.step(1); if (D.n !== last || D.race !== won) { last = D.n; won = D.race; on = 0; } assert.ok(++on < 60 * 30, `${mode}: soru ilerlemiyor`); } assert.ok(b.g.over, mode); assert.equal(b.g.score, 0); assert.deepEqual(b.g.facts_.wins, [0, 2]); }
 });
 
 test('bilgi düellosu: kamerada geçen, kaybolan ve önceden duran parmak cevap vermez, bekleyen verir', () => {
-  const g = new Game('facts', 1280, 720, null, { mode: 'iki' }), h = { hs: 90, l: [] }, pose = p => { h.l = Array.from({ length: 21 }, () => ({ x: p.x, y: p.y })); }, go = n => { for (let i = 0; i < n; i++) g.update(1 / 60, [h]); }, away = { x: 640, y: 380 }; pose(away); g.wait = 0; go(3); const Q = g.facts_, S = () => g.factsSpots();
+  const g = new Game('facts', 1280, 720, null, { mode: 'iki' }), h = { hs: 90, l: [] }, pose = p => { h.l = Array.from({ length: 21 }, () => ({ x: p.x, y: p.y })); }, go = n => { for (let i = 0; i < n; i++) g.update(1 / 60, [h]); }, away = { x: 640, y: 20 }; pose(away); g.wait = 0; go(3); const Q = g.facts_, S = () => g.factsSpots();
   for (const c of S()) { pose(c); go(6); pose(away); go(3); } assert.ok(!Q.out[0] && !Q.out[1] && Q.phase === 'ask'); h.lost = true; pose(S()[0]); go(60); assert.equal(Q.phase, 'ask'); assert.ok(!Q.out[0]); h.lost = false; pose(away); go(20);
-  const c = S().find(c => c.side === 0 && c.v === QUESTIONS[Q.n][0]); pose(c); go(40); assert.equal(Q.at[0], 1); go(150); assert.equal(Q.phase, 'ask'); assert.ok(!Q.out[0]); assert.equal(Q.at[0], 1); go(120); assert.ok(!Q.out[0]); assert.equal(Q.at[0], 1);
+  const c = S().find(c => c.side === 0 && c.v === QUESTIONS[Q.n][0]); pose(c); go(40); assert.equal(Q.at[0], 1); go(270); assert.equal(Q.phase, 'ask'); assert.ok(!Q.out[0]); assert.equal(Q.at[0], 1); go(120); assert.ok(!Q.out[0]); assert.equal(Q.at[0], 1);
   const d = S().find(c => c.side === 0 && c.v === QUESTIONS[Q.n][0]); pose(away); go(3); pose(d); go(40); assert.equal(Q.at[0], 2); assert.equal(g.turned(390, 844).facts_, Q);
+});
+
+test('bilgi düellosu: sakin sürümde rakip ve süre yok, doğru kart bulunana kadar denenir', () => {
+  const s = factor('sakin'), { g } = s, Q = g.facts_; s.step(60 * 40); assert.equal(Q.phase, 'ask'); assert.deepEqual(Q.at, [0, 0]); const n = Q.n; factCard(s, 0, false); assert.equal(Q.phase, 'ask'); assert.equal(g.factsSpots().length, 2, 'yanlış kart kalkar'); factCard(s, 0, true); assert.deepEqual(Q.at, [1, 0]); assert.equal(g.score, 0, 'ilk denemede bilinen puan verir'); assert.ok(Q.deck.includes(n), 'bilinemeyen soru yeniden gelir');
+  let k = 0; while (!g.over && k++ < 400) { if (Q.phase === 'ask') factCard(s, 0, true); s.step(10); } assert.ok(g.over); assert.equal(g.score, 7);
+});
+
+test('bilgi düellosu: cevaptan sonra açıklama okunacak kadar durur, dokununca geçer', () => {
+  const s = factor('kolay'), { g } = s, Q = g.facts_; factCard(s, 0, true); s.step(200); assert.equal(Q.phase, 'show'); s.step(70); assert.equal(Q.phase, 'ask'); factCard(s, 0, true); s.step(30); tap(s, 640, 30); s.step(1); assert.equal(Q.phase, 'show', 'hemen geçmez'); s.step(70); tap(s, 640, 30); s.step(2); assert.equal(Q.phase, 'ask');
+});
+
+test('bilgi düellosu: robot yanılınca oyuncuya en az sekiz saniye kalır', () => {
+  const s = factor('kolay'), { g } = s, Q = g.facts_; Q.t = 14; Q.bot = .01; Q.slip = true; s.step(2); assert.ok(Q.out[1]); s.step(60 * 7); assert.equal(Q.phase, 'ask'); s.step(80); assert.equal(Q.phase, 'show'); assert.equal(Q.won, -1);
+});
+
+test('bilgi düellosu: kamerada titreyen ya da bir an kaybolan parmak yanlış saymaz, bekleme silinmez', () => {
+  const g = new Game('facts', 1280, 720, null, { mode: 'sakin' }), h = { hs: 90, l: [] }, pose = p => { h.l = Array.from({ length: 21 }, () => ({ x: p.x, y: p.y })); }, go = n => { for (let i = 0; i < n; i++) g.update(1 / 60, [h]); }; pose({ x: 640, y: 700 }); g.wait = 0; go(2); const Q = g.facts_, bad = g.factsSpots().find(c => c.v !== QUESTIONS[Q.n][0]); Q.rest = null;
+  for (let i = 0; i < 20; i++) { pose({ x: bad.x, y: bad.y - bad.h * (i % 2 ? .47 : .53) }); go(10); } pose(bad); go(60); assert.equal(Q.bad.length, 0, 'kenarda titreyen parmak'); pose({ x: 640, y: 700 }); go(5); const c = g.factsSpots().find(c => c.v === QUESTIONS[Q.n][0]); pose(c); go(18); h.lost = true; go(12); h.lost = false; go(16); assert.equal(Q.phase, 'show');
+});
+
+test('bilgi düellosu: kamerada kartlar yakın bir elin erişeceği yükseklikte, yan telefonda düğmelerin dışında', () => {
+  for (const mode in FACT_RULES) for (const [W, H] of [[1280, 720], [960, 720], [640, 960], [720, 960], [720, 1280], [720, 1560]]) { const g = new Game('facts', W, H, null, { mode }), P = g.factsPlace(), m = `${mode} ${W}x${H}`; for (const c of P.cards) { assert.ok(c.y <= H - g.U * .4, `${m} erişim`); assert.ok(c.y - c.h / 2 > P.ask.y + P.ask.h / 2, `${m} soru`); assert.ok(c.y + c.h / 2 < P.race.y + P.race.h * .08, `${m} yarış`); } assert.ok(P.race.y + P.race.h < H * .9, m); }
+  const w = globalThis.innerWidth, h = globalThis.innerHeight; try { for (const [iw, ih] of [[667, 375], [568, 320], [844, 390]]) for (const touch of [true, false]) for (const mode in FACT_RULES) { globalThis.innerWidth = iw; globalThis.innerHeight = ih; const H = 720, q = H / ih, W = Math.round(iw * q), P = new Game('facts', W, H, null, { touch, mode }).factsPlace(), m = `${mode} ${iw} ${touch}`; assert.ok(P.ask.x + P.ask.w / 2 < W - 245 * q, `${m} soru`); for (const c of [...P.cards, { x: P.race.x + P.race.w / 2, y: P.race.y + P.race.h / 2, w: P.race.w, h: P.race.h }]) { assert.ok(c.y - c.h / 2 > 112 * q || c.x + c.w / 2 < W - 206 * q, `${m} sürüm adı`); assert.ok(c.y + c.h / 2 < H - 74 * q || c.x + c.w / 2 < W - 74 * q, `${m} kayıt düğmesi`); assert.ok(c.y + c.h / 2 < H); } } } finally { globalThis.innerWidth = w; globalThis.innerHeight = h; }
 });
 
 test('bilgi düellosu: soru, yarış ve kartlar her ekrana sığar', () => {
