@@ -643,6 +643,12 @@ test('hava tenisi: sakin sürümde top yavaştır, kaçırınca can gitmez; tele
   const store = new Map([['rekor-pong', '31']]), old = globalThis.localStorage; Object.defineProperty(globalThis, 'localStorage', { configurable: true, value: { getItem: k => store.get(k) ?? null, setItem: (k, v) => store.set(k, v) } });
   try { assert.equal(court('klasik').g.best, 0); const c = court('klasik'); c.go({ x: 5, y: 5 }); assert.equal(c.g.best, 31); const d = court('surpriz'); d.go({ x: 5, y: 5 }); assert.equal(d.g.best, 0); } finally { Object.defineProperty(globalThis, 'localStorage', { configurable: true, value: old }); }
 });
+test('hava tenisi: servis bekleyip gelir, kısa sahada bile karşılamaya bir saniyeden çok kalır, robot yazının altında kalmaz', () => {
+  for (const mode of ['klasik', 'surpriz', 'sakin', 'cift']) for (const [W, H] of [[1280, 720], [844, 390], [667, 375], [390, 844], [768, 1024]]) {
+    const { g, go, P } = court(mode, W, H), p = P(); if (!p.side && W > H) assert.ok(p.q[1] > g.U * .33); go({ x: W / 2, y: H * .8 }); const b = g.pong_.balls[0], q = b.q; for (let n = 0; n < 36; n++) go({ x: W / 2, y: H * .8 }); assert.equal(b.q, q); assert.ok(Math.abs(b.q - p.q[1]) < Math.abs(b.q - p.q[0]));
+    const to = Math.sign(b.vq) === Math.sign(p.q[0] - p.q[1]) ? 0 : 1; assert.ok(Math.abs(p.q[to] - b.q) / Math.abs(b.vq) > .9, `${mode} ${W}x${H}`); for (let n = 0; n < 20; n++) go({ x: W / 2, y: H * .8 }); assert.notEqual(b.q, q);
+  }
+});
 test('hava tenisi: bütün sürümler oynanır, yazılar on dilde var', async () => {
   for (const mode of ['klasik', 'surpriz', 'sakin']) for (const [W, H] of [[1280, 720], [390, 844], [844, 390]]) {
     const { g, go, P } = court(mode, W, H); let x = W / 2, off = 0, sign = 1; for (let n = 0; n < 60 * 90 && !g.over; n++) { const b = g.pong_?.balls.filter(b => b.vq > 0).sort((a, b) => b.q - a.q)[0]; if (n % 50 === 0) off = (sign = -sign) * g.U * PONG[mode].half * .7; const to = (b ? b.p : W / 2) + off, v = g.U * 1.6 / 60; x += clampTo((to - x) / v, 1) * v; go({ x, y: H * .8 }); }
