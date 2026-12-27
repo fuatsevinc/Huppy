@@ -241,7 +241,7 @@ export default {
       fight: { klasik: 'クラシック：60秒', kolay: 'かんたん：4さいから', kombo: 'コンボ：じゅんばんに' },
       pose: { klasik: 'クラシック：ライフ3', kolay: 'かんたん：4さいから', dans: 'ダンス：じゅんばんをおぼえよう' },
       catch: { klasik: 'クラシック：60秒', liste: 'くだものリスト：ライフ3つ', sakin: 'ゆっくり：2さいから' },
-      pong: { klasik: 'クラシック：ライフ3', surpriz: 'サプライズ', cift: 'ふたりで', sakin: 'ゆっくりボール' },
+      pong: { klasik: 'ふつう ライフ3', surpriz: 'サプライズ', cift: 'ふたりで', sakin: 'ゆっくり' },
       ball: { klasik: 'クラシック：ライフ3', pota: 'ゴール：わに入れる', cok: 'ボール3つ', sakin: 'ゆっくり風船' },
       mole: { klasik: 'クラシック：45秒', usta: 'ヘルメットと時計', sayi: '数字じゅん', sakin: 'ゆっくり：3さいから' },
       slice: { klasik: 'ふつう ライフ3', sure: '60秒：氷', sakin: 'ゆっくり 3+' },

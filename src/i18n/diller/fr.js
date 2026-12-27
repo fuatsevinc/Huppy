@@ -241,7 +241,7 @@ export default {
       fight: { klasik: 'Classique : 60 secondes', kolay: 'Facile : dès 4 ans', kombo: 'Combo : dans l’ordre' },
       pose: { klasik: 'Classique : 3 vies', kolay: 'Facile : dès 4 ans', dans: 'Danse : retiens l’ordre' },
       catch: { klasik: 'Classique : 60 secondes', liste: 'Liste de fruits : 3 vies', sakin: 'Calme : dès 2 ans' },
-      pong: { klasik: 'Classique : 3 vies', surpriz: 'Surprises', cift: 'Deux joueurs', sakin: 'Calme : balle lente' },
+      pong: { klasik: 'Classique : 3 vies', surpriz: 'Surprises', cift: 'Deux joueurs', sakin: 'Balle lente' },
       ball: { klasik: 'Classique : 3 vies', pota: 'Panier : vise dedans', cok: 'Trois ballons', sakin: 'Baudruches lentes' },
       mole: { klasik: 'Classique : 45 secondes', usta: 'Expert : casques', sayi: 'Nombres en ordre', sakin: 'Calme : dès 3 ans' },
       slice: { klasik: 'Classique : 3 vies', sure: '60 s : glace', sakin: 'Calme : 3 ans +' },
