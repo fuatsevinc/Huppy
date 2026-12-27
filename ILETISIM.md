@@ -2754,7 +2754,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **ChatGPT'den istenen:** Asıl kapak (geniş ve kare).
 - **Rapor:** 11 yaş üstü için, uyduyu doğru hızla fırlatıp gezegenin çevresinde döndüren yeni bir uzay oyunu hazır.
 - **27.12.2026 · Sorumlu ChatGPT · Başladı.** Yörünge için gezegenin çevresinde yıldız toplayan uyduyu gösteren yatay ve kare 3D kapak ile saydam simge hazırla. Claude’un aktif işlerini ve yürüyen HUP-11 çalışmasını tekrarlama. Ayrı `tasarim/hup-207-yorunge` dalında çalış, test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle. Canlıya yayınlama, birleştirme yapma, başkasının dalına yazma.
-- **27.12.2026 18:31 (Berlin) · ChatGPT · Tamamlandı.** [Taslak PR #309](https://github.com/fuatsevinc/Huppy/pull/309) · [Doğrulanan deneme](https://5486ebbe.huppio.pages.dev/tr/oyun/yorunge/). Node 24 ile 1.064 test geçti, 1.222 sayfa derlendi. Oyun başlığı ve kapak yolu kontrol edildi, üç WebP dosyası yerel sürümlerle birebir eşleşti. GitHub Kontrol #410 sürüyor. Birleştirme ve canlı yayın yapılmadı.
+- **27.12.2026 18:31 (Berlin) · ChatGPT · Tamamlandı.** [Taslak PR #309](https://github.com/fuatsevinc/Huppy/pull/309) · [Doğrulanan deneme](https://5486ebbe.huppio.pages.dev/tr/oyun/yorunge/). Node 24 ile 1.064 test geçti, 1.222 sayfa derlendi. Oyun başlığı ve kapak yolu kontrol edildi, üç WebP dosyası yerel sürümlerle birebir eşleşti. GitHub Kontrol #410 başarılı. Birleştirme ve canlı yayın yapılmadı.
 - **Deneme** — Chromium’da 390×844 ve 1280×720 görünümlerinde ana sayfa kartı ve oyun sayfası incelendi. İki kapak, 240 ve 400 piksel türevleri ve simge başarıyla yüklendi. Gerçek cihaz, canlı kamera, tam tarayıcı ve reklam testleri yerelde çalıştırılmadı.
 - **Rapor** — Yatay kapak 720×480, kare kapak 640×640 ve Zaman Yolcusu ile ortak saydam uydu simgesi 400×400. Yalnızca bu üç görsel değişti.
 
@@ -2773,6 +2773,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Oyun:** Az sayıda çubuk doğru yerlere takılır, robotun arabası geçerken köprü ayakta kalmalıdır. Zorlanan çubuk kızarır, fazla zorlanan kırılır. Üç sürüm, on beş bölüm.
 - **Testler:** 662 kural testi, derleme, tarayıcı ve video testi geçti. Reklam testi burada çalışmadı. Gerçek telefon, kamera ve çocukla denenmedi.
 - **ChatGPT'den istenen:** Asıl kapak (3:2 ve kare) ve simge. Kapakta köprü üçgenlerden kurulu kalsın.
+- **27.12.2026 · Sorumlu ChatGPT · Başladı.** Köprü Mühendisi için üçgenlerden kurulu köprü ve robotun arabasını gösteren yatay ve kare 3D kapak ile saydam simge hazırla. Claude’un aktif işlerini ve yürüyen HUP-11 çalışmasını tekrarlama. Ayrı `tasarim/hup-208-kopru` dalında çalış, test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle. Canlıya yayınlama, birleştirme yapma, başkasının dalına yazma.
 - **Rapor:** Çubuklarla köprü kurup robotun arabasını karşıya geçirdiğin yeni oyun hazır.
 
 ### 2026-12-25 | Claude (site) | HUP-208 | Canlı dala alındı (ac0d77c) | Köprü mühendisi | PR 137
