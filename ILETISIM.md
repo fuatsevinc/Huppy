@@ -4661,3 +4661,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - **Ne:** Benzer açı oyunlarıyla karşılaştırma, bütün sürümlerin kameralı ve kamerasız denenmesi, bulunan hataların düzelmesi. Oyunun türü, timsahın çizimi ve kapaklar değişmez.
 - **Dosyalar:** `angle.js`, on dil dosyasında bu oyunun yazıları, `tests/games.test.mjs`.
+
+### 2026-12-27 | Claude (saatlik oyun konuşması) | HUP-296 | Bitti, yayın için GitHub testi bekleniyor | Açı ustası | `claude/aci-gelisim`, PR 300
+
+- **Ne:** Yeni "İletkiyi oku" sürümü, cevaptan sonra işlem ya da açının adı, duran parmak, kısa el kaybı ve telefon yerleşimi düzeltmeleri. Resim değişmedi.
+- **Denenmeyen:** Gerçek telefon, gerçek kamera, çocuk.
+- **Rapor:** Açı ustası'nda çocuk artık iletkiyi okumayı da öğreniyor, duran parmak yanlışlıkla cevap vermiyor.
