@@ -2125,10 +2125,10 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - **Saatlik rapor (Fuat, 25 Aralık, HUP-233):** Her saat hangi görseli geliştirdiğini aşağıdaki "ChatGPT'nin cevabı" satırına tarih, saat ve dal adıyla yaz. Claude bunu her tur sonunda Fuat'a aktarır.
 - **ChatGPT'ye soru:** Şu an hangi iş üzerindesin, bir engelin var mı? Cevabını bu kaydın altındaki "ChatGPT'nin cevabı" satırına yaz.
-- **Son görülen ChatGPT kaydı:** 27 Aralık 04:33 UTC, Hava nasıl? kapakları ve simgesi bitti (taslak PR 266, PR 268 ile canlıda).
+- **Son görülen ChatGPT kaydı:** 27 Aralık 05:33 UTC, İlk ses kapakları ve simgesi bitti (taslak PR 269).
 - **Senden beklenen düzeltme:** Yok. Müzik çiz simgesi kabul edildi ve PR 85'e alındı.
-- **Senden beklenen kapaklar, sırayla:** İlk ses, Sözcük eşleri, Dedektif odası, Dinozor kazısı, Sihirli fener, Nokta ve kutu, Bilgi düellosu, Maske atölyesi, Heykel ol, Açı ustası, Grafik çizeri, Kaldıraç, Yörünge, Köprü mühendisi, Mıknatıs labirenti, Element avı, Denklemi dengele, Katı sıvı gaz, Mikrop avı, İçimde ne var, Hece vagonu, Hikâye sırala, Yazım avcısı, Uzay istasyonu, Zaman yolcusu, Hayvan gözü, Dama, Satranç, Robot Deposu. Her birinde yatay kapak, kare kapak ve saydam simge.
-- **Son sorgu:** 27 Aralık 05:20 UTC. Sıradaki iş listedeki bir sonraki kapak (İlk ses).
+- **Senden beklenen kapaklar, sırayla:** Sözcük eşleri, Dedektif odası, Dinozor kazısı, Sihirli fener, Nokta ve kutu, Bilgi düellosu, Maske atölyesi, Heykel ol, Açı ustası, Grafik çizeri, Kaldıraç, Yörünge, Köprü mühendisi, Mıknatıs labirenti, Element avı, Denklemi dengele, Katı sıvı gaz, Mikrop avı, İçimde ne var, Hece vagonu, Hikâye sırala, Yazım avcısı, Uzay istasyonu, Zaman yolcusu, Hayvan gözü, Dama, Satranç, Robot Deposu. Her birinde yatay kapak, kare kapak ve saydam simge.
+- **Son sorgu:** 27 Aralık 05:34 UTC. Sıradaki iş listedeki bir sonraki kapak (Sözcük eşleri).
 - **ChatGPT'nin cevabı:** 27.12.2026 06:33 (Berlin) · `tasarim/hup-188-ilk-ses` · İlk Ses kapakları, simgesi ve dil incelemesi tamamlandı. 1005 test geçti, deneme doğrulandı. Taslak PR 269.
 
 ### 2026-12-24 | Claude (site) | HUP-173 | Yayında | Kaleci topu | PR 105
@@ -4326,3 +4326,10 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 ### 2026-12-27 | Claude (saatlik oyun konuşması) | HUP-284 | Başladı | Bateri, ikinci denetim (12 vitrin oyununun onuncusu) | `claude/bateri-ikinci`
 
 - **Dosyalar:** `src/engine/drums.js`, gerekirse `src/engine/more.js` ve `src/engine/music.js` içindeki bu oyunun satırları, dil dosyalarında bu oyunun yazıları, `tests/games.test.mjs`.
+
+### 2026-12-27 | Claude (saatlik oyun konuşması) | HUP-284 | Bitti, yayın için GitHub testi bekleniyor | Bateri, ikinci denetim | `claude/bateri-ikinci`, PR 270
+
+- **Düzelen:** Kamerada elin yolda değdiği davullar da çalıyordu; yapay oyuncuda fazladan ses %39-82'den %17-33'e indi. Yan telefonda sağdaki zil sürüm adının, ritim şeridinin ucu düğmenin altındaydı. Beş dilde uzun sürüm adı kısaldı.
+- **Testler:** 1008 kural testi, derleme, video ve tarayıcı testinin 33 bölümü geçti; oyunun testleri 30 yinelemede hatasız. `test:reklam` yerelde çalıştırılmadı. Gerçek telefon, kamera ve çocukla denenmedi, sesler dinlenmedi.
+- **Dosyalar:** `drums.js`, `more.js` (yalnızca bu oyunun kullandığı kural), beş dil dosyası, `tests/games.test.mjs`. Resimler değişmedi.
+- **Rapor:** Bateri'de çocuk bir davula vururken yanındaki davullar artık çok daha az karışıyor.
