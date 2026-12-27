@@ -4166,3 +4166,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - Fuat 27 Aralık'ta karttan "Yayınla" dedi. GitHub testi yeşil, çakışma yok.
 - **Rapor:** Parça taşınan on beş oyundaki kolay tutma yayına veriliyor.
+
+### 2026-12-27 | Claude (site) | HUP-278 | Canlı dala alındı (4ea353f) | On beş oyunda kolay tutma ve bırakma | PR 250
+
+- Fuat karttan "Yayınla" dedi. İncelendi: 997 kural testi, derleme, tutma denemeleri 15 yinelemede hatasız, iki tarayıcı denemesi geçti. GitHub testi yeşil. Gerçek telefonda denenmedi.
+- **Rapor:** Parça taşınan on beş oyunda tutup bırakmak kolaylaştı, yeni hâli sitede.
