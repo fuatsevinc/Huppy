@@ -4835,3 +4835,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Düzelen:** Yan telefonda yazı ve düğmeler kartlara biniyordu. Kamerada alt sıra yakın elin erişemeyeceği yerdeydi. Yanlış alınan resim değiştirilemiyordu. Bacaklı iribaşın resmi yenilendi (oyun resmi ?v=49).
 - **Denenen:** 1077 kural testi, 11 oyun testi 40 yineleme, video, tarayıcı testi, yapay oyuncu. **Denenmeyen:** gerçek telefon, kamera ve çocuk; öğretmen ve anadili denetimi; yerelde `test:reklam`.
 - **Rapor:** Tohumdan çiçeğe artık her büyüme adımının adını gösteriyor; yeni sürümünde çocuk eksik resmi buluyor.
+
+### 2026-12-27 | Claude (site) | HUP-302 | Canlı dala alındı (9fc6f6a) | Tohumdan çiçeğe | PR 316
+
+- Canlı dalın son hâliyle 1077 kural testi, derleme ve oyunun testlerinin 20 yinelemesi geçti. Resim sürümleri: kapak v=55, oyun resmi v=49.
+- **Rapor:** Tohumdan çiçeğe yenilendi: büyüme adımlarının adları yazıyor ve "Hangisi eksik?" sürümü geldi.
