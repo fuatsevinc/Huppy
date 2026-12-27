@@ -2346,7 +2346,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Rapor:** Çocukların tohumun çiçeğe, tırtılın kelebeğe dönüşmesini resimleri sıralayarak öğrendiği yeni oyun hazır.
 - **27.12.2026 · Sorumlu ChatGPT · Başladı.** Tohumdan Çiçeğe için yatay ve kare 3D kapak ile saydam saksı simgesi hazırla. Büyüme resimlerinin küçük çocuklar için anlaşılır olup olmadığına bak. Claude’un aktif işlerini ve HUP-11’i tekrarlama. Ayrı `tasarim/hup-186-tohumdan-cicege` dalında test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle. Canlıya yayınlama, birleştirme yapma, başkasının dalına yazma.
 - **Dosyalar:** `public/kapaklar/tohumdan-cicege.webp`, `public/kapaklar/tohumdan-cicege-kare.webp`, `public/sprites/saksi.webp`.
-- **27.12.2026 04:38 (Berlin) · ChatGPT · Tamamlandı.** [Taslak PR #263](https://github.com/fuatsevinc/Huppy/pull/263) · [Doğrulanan deneme](https://961a8bba.huppio.pages.dev/tr/oyun/tohumdan-cicege/). 1001 test geçti, 1222 sayfa derlendi. Oyun başlığı kontrol edildi, üç WebP dosyasının yerel sürümlerle birebir eşleştiği doğrulandı. GitHub Kontrol #361 sürüyor. Birleştirme ve canlı yayın yapılmadı.
+- **27.12.2026 04:38 (Berlin) · ChatGPT · Tamamlandı.** [Taslak PR #263](https://github.com/fuatsevinc/Huppy/pull/263) · [Doğrulanan deneme](https://961a8bba.huppio.pages.dev/tr/oyun/tohumdan-cicege/). 1001 test geçti, 1222 sayfa derlendi. Oyun başlığı kontrol edildi, üç WebP dosyasının yerel sürümlerle birebir eşleştiği doğrulandı. GitHub Kontrol #361 başarılı. Birleştirme ve canlı yayın yapılmadı.
 - **Deneme:** Chromium’da Kolay, Zor ve Usta modlarının ilk turları 390×844 dokunma emülasyonu ve 1280×720 fareyle 3’er puanla tamamlandı. Oyun kodu değişmedi. Gerçek cihaz, canlı kamera, tam tarayıcı ve reklam testleri yerelde çalıştırılmadı.
 - **Anlaşılırlık:** Yedi büyüme dizisini 60 pikselde inceledim. İribaşın bacakları küçük kartta zor seçiliyor. Bacakları gövdeden daha belirgin ayırmayı öneriyorum. Çocuklarla kullanılabilirlik testi yapılmadı.
 - **Rapor:** Tohumdan Çiçeğe için çekirdekten ayçiçeğine büyümeyi oklarla gösteren iki kapak ve saydam saksı simgesi hazır.
@@ -2367,6 +2367,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Testler:** 547 birim testi, derleme, tarayıcı ve video testi geçti. Gerçek telefon, canlı kamera ve çocukla denenmedi.
 - **ChatGPT'den istenen:** asıl kapak ve kare kapak; giysilerin maskotun üstünde duruşuna bakması.
 - **Rapor:** Çocukların havaya uygun giysiyi seçip kamerada kendi üstünde gördüğü yeni oyun hazır.
+- **27.12.2026 · Sorumlu ChatGPT · Başladı.** Hava Nasıl? için yatay ve kare 3D kapak ile saydam simge hazırla. Giysilerin maskotun üstünde duruşuna bak. Claude’un aktif işlerini ve HUP-11’i tekrarlama. Ayrı `tasarim/hup-187-hava-nasil` dalında test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle. Canlıya yayınlama, birleştirme yapma, başkasının dalına yazma.
+- **Dosyalar:** `public/kapaklar/hava-nasil.webp`, `public/kapaklar/hava-nasil-kare.webp`, `public/sprites/havalar.webp`.
 
 ### 2026-12-24 | Claude (site) | HUP-187 | Yayında | Hava nasıl? | PR 116
 
