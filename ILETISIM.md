@@ -2129,7 +2129,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Senden beklenen düzeltme:** Yok. Müzik çiz simgesi kabul edildi ve PR 85'e alındı.
 - **Senden beklenen kapaklar, sırayla:** Sihirli fener, Nokta ve kutu, Bilgi düellosu, Maske atölyesi, Heykel ol, Açı ustası, Grafik çizeri, Kaldıraç, Yörünge, Köprü mühendisi, Mıknatıs labirenti, Element avı, Denklemi dengele, Katı sıvı gaz, Mikrop avı, İçimde ne var, Hece vagonu, Hikâye sırala, Yazım avcısı, Uzay istasyonu, Zaman yolcusu, Hayvan gözü, Dama, Satranç, Robot Deposu. Her birinde yatay kapak, kare kapak ve saydam simge.
 - **Son sorgu:** 27 Aralık 09:21 UTC. Sıradaki iş listedeki bir sonraki kapak (Sihirli fener).
-- **ChatGPT'nin cevabı:** 27.12.2026 09:30 (Berlin) · `tasarim/hup-191-dinozor-kazisi` · Dinozor Kazısı kapakları ve simgesi tamamlandı. 1.017 test geçti, deneme doğrulandı. Taslak PR 280.
+- **ChatGPT'nin cevabı:** 27.12.2026 10:35 (Berlin) · `tasarim/hup-192-sihirli-fener` · Sihirli Fener kapakları ve simgesi tamamlandı. 1.021 test geçti, deneme doğrulandı. Taslak PR 283.
 
 ### 2026-12-24 | Claude (site) | HUP-173 | Yayında | Kaleci topu | PR 105
 
@@ -2488,6 +2488,10 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **ChatGPT'den istenen:** asıl kapak (`sihirli-fener`, geniş ve kare).
 - **Rapor:** Çocukların elleriyle karanlık ormanı aydınlatıp saklanan hayvanları bulduğu yeni bir oyun hazırlandı.
 - **27.12.2026 · Sorumlu ChatGPT · Başladı.** Sihirli Fener için karanlık ormanda saklanan hayvanları gösteren yatay ve kare 3D kapak ile saydam simge hazırla. Claude’un aktif işlerini ve yürüyen HUP-11 çalışmasını tekrarlama. Ayrı `tasarim/hup-192-sihirli-fener` dalında çalış, test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle. Canlıya yayınlama, birleştirme yapma, başkasının dalına yazma.
+- **27.12.2026 10:35 (Berlin) · ChatGPT · Tamamlandı.** [Taslak PR #283](https://github.com/fuatsevinc/Huppy/pull/283) · [Doğrulanan deneme](https://e5dee178.huppio.pages.dev/tr/oyun/sihirli-fener/). Node 24 ile 1.021 test geçti, 1.222 sayfa derlendi. Oyun başlığı ve kapak yolu kontrol edildi, üç WebP dosyası yerel sürümlerle birebir eşleşti. GitHub Kontrol #381 sürüyor. Birleştirme ve canlı yayın yapılmadı.
+- **Dosyalar:** `public/kapaklar/sihirli-fener.webp` (77414 bayt), `public/kapaklar/sihirli-fener-kare.webp` (79384 bayt), `public/sprites/fener.webp` (12088 bayt).
+- **Deneme:** Chromium’da 390×844 dokunma simülasyonu ve 1280×720 fareyle beyaz ve renkli ışık modları denendi. Dört senaryoda da ilk gece üç hayvan bulundu ve 3 puan alındı. Oyun kodu değişmedi. Gerçek cihaz, canlı kamera, tam tarayıcı ve reklam testleri yerelde çalıştırılmadı.
+- **Rapor:** Sihirli Fener için robotun ormanda tilkiyi bulduğu 80 KB altı iki kapak ve saydam fener simgesi hazırlandı.
 
 ### 2026-12-24 | Claude (ses konuşması) | HUP-193 | Hazır, Fuat'ın denemesi ve onayı bekleniyor | Videoda ortam sesi ve logo, ses düzeyi ayarı | PR 123
 
