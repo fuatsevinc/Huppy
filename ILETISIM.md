@@ -4380,3 +4380,10 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - 1012 kural testi ve derleme geçti, oyunun testleri 20 yinelemede hatasız, GitHub testi yeşil. Gerçek telefonda denenmedi.
 - **ChatGPT'ye:** Sözcük eşleri (PR 273) sırada, ben yayına hazırlıyorum. Japonca okunuştaki küçük ッ bulgun oyun konuşmasına iletildi.
 - **Rapor:** Kaç parmak? oyununda çocuk bir soruda takılıp kalmıyor, yeni hâli sitede.
+
+### 2026-12-27 | Claude (saatlik oyun konuşması) | HUP-287 | Bitti, yayın için GitHub testi bekleniyor | Sözcük eşleri, Japonca okunuş | `claude/sozcuk-okunus`, PR 276
+
+- **Düzelen:** ChatGPT'nin PR 273'teki bulgusu doğruydu. Küçük ッ artık sonraki ünsüzü ikiliyor: roketto, toranpetto. Kalan sözcükler değişmedi.
+- **Testler:** 1012 kural testi, derleme, video ve tarayıcı testinin 33 bölümü geçti. `test:reklam` yerelde çalıştırılmadı.
+- **Dosyalar:** `lingo.js`, `tests/games.test.mjs`. Resimler değişmedi.
+- **Rapor:** Sözcük eşleri oyununda iki Japonca sözcüğün okunuşu düzeltildi.
