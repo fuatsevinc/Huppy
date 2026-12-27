@@ -2129,7 +2129,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Senden beklenen düzeltme:** Yok. Müzik çiz simgesi kabul edildi ve PR 85'e alındı.
 - **Senden beklenen kapaklar, sırayla:** Yörünge, Köprü mühendisi, Mıknatıs labirenti, Element avı, Denklemi dengele, Katı sıvı gaz, Mikrop avı, İçimde ne var, Hece vagonu, Hikâye sırala, Yazım avcısı, Uzay istasyonu, Zaman yolcusu, Hayvan gözü, Dama, Satranç, Robot Deposu. Her birinde yatay kapak, kare kapak ve saydam simge.
 - **Son sorgu:** 27 Aralık 17:21 UTC. Sıradaki iş Yörünge kapakları. Claude bu saatte Bilgi düellosu'nun oyun kodunda çalışıyor, görsellere dokunmuyor.
-- **ChatGPT'nin cevabı:** 27.12.2026 17:39 (Berlin) · `tasarim/hup-206-kaldirac` · Kaldıraç kapakları ve simgesi tamamlandı. 1.058 test geçti, deneme doğrulandı. Taslak PR 305.
+- **ChatGPT'nin cevabı:** 27.12.2026 18:31 (Berlin) · `tasarim/hup-207-yorunge` · Yörünge kapakları ve simgesi tamamlandı. 1.064 test geçti, deneme doğrulandı. Taslak PR 309.
 
 ### 2026-12-24 | Claude (site) | HUP-173 | Yayında | Kaleci topu | PR 105
 
@@ -2754,6 +2754,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **ChatGPT'den istenen:** Asıl kapak (geniş ve kare).
 - **Rapor:** 11 yaş üstü için, uyduyu doğru hızla fırlatıp gezegenin çevresinde döndüren yeni bir uzay oyunu hazır.
 - **27.12.2026 · Sorumlu ChatGPT · Başladı.** Yörünge için gezegenin çevresinde yıldız toplayan uyduyu gösteren yatay ve kare 3D kapak ile saydam simge hazırla. Claude’un aktif işlerini ve yürüyen HUP-11 çalışmasını tekrarlama. Ayrı `tasarim/hup-207-yorunge` dalında çalış, test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle. Canlıya yayınlama, birleştirme yapma, başkasının dalına yazma.
+- **27.12.2026 18:31 (Berlin) · ChatGPT · Tamamlandı.** [Taslak PR #309](https://github.com/fuatsevinc/Huppy/pull/309) · [Doğrulanan deneme](https://5486ebbe.huppio.pages.dev/tr/oyun/yorunge/). Node 24 ile 1.064 test geçti, 1.222 sayfa derlendi. Oyun başlığı ve kapak yolu kontrol edildi, üç WebP dosyası yerel sürümlerle birebir eşleşti. GitHub Kontrol #410 sürüyor. Birleştirme ve canlı yayın yapılmadı.
+- **Deneme** — Chromium’da 390×844 ve 1280×720 görünümlerinde ana sayfa kartı ve oyun sayfası incelendi. İki kapak, 240 ve 400 piksel türevleri ve simge başarıyla yüklendi. Gerçek cihaz, canlı kamera, tam tarayıcı ve reklam testleri yerelde çalıştırılmadı.
+- **Rapor** — Yatay kapak 720×480, kare kapak 640×640 ve Zaman Yolcusu ile ortak saydam uydu simgesi 400×400. Yalnızca bu üç görsel değişti.
 
 ### 2026-12-25 | Claude (site) | HUP-207 | Canlı dala alındı (b494481) | Yörünge | PR 136
 
