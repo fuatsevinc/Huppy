@@ -4719,3 +4719,12 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - **Ne:** Benzerleriyle karşılaştırma, bütün sürümlerin kameralı ve kamerasız denenmesi, bulunan hataların düzelmesi. Yakından bakma ve görseller değişmez.
 - **Dosyalar:** `solar.js`, on dil dosyasında bu oyunun yazıları, `tests/games.test.mjs`.
+
+### 2026-12-27 | Claude (saatlik oyun konuşması) | HUP-298 | Bitti, yayın için GitHub testi bekleniyor | Güneş sistemi elden geçti | PR 306
+
+- **Karşılaştırma:** [Helpful Games](https://www.helpfulgames.com/subjects/physics/304-planet-order-in-the-solar-system.html) sıra, boy farkı ve eşleştirme bölümleri sunuyor; yorumlarda gezegenlerin karıştığı ve bir süre sonra sıkıldıkları yazıyor. [Common Sense Media](https://www.commonsensemedia.org/app-reviews/solar-family-planets-stars-games-solar-system-kids) benzer bir uygulamayı renkli ve kolay buluyor, bilgi kartlarını küçüklerin tek başına okuyamadığını söylüyor. Bizde eksik olan boy karşılaştırmasını ve kısa bilgileri kendi tarzımızla ekledik.
+- **Yeni:** Gerçek boylar sürümü (aynı boyda çizilen gezegenlerin en büyüğü ya da küçüğü seçilir, sonra gerçek oranlar görünür). Her doğru yerleşim ve cevaptan sonra kısa bilgi.
+- **Düzelen:** Kamerada yakın elle geniş ekranda oyun hiç bitmiyordu. Soru gelince önceki yerde duran parmak cevap veriyordu. Kısa el kaybı beklemeyi siliyordu. Yan duran telefonda yazılar düğmelerin altındaydı.
+- **Bilgilerin kaynağı:** Yarıçaplar ve çoğu bilgi NASA'nın [Merkür](https://science.nasa.gov/mercury/facts/), [Venüs](https://science.nasa.gov/venus/venus-facts/), [Mars](https://science.nasa.gov/mars/facts/), [Jüpiter](https://science.nasa.gov/jupiter/jupiter-facts/) ve [Neptün](https://science.nasa.gov/neptune/facts/) sayfalarıyla karşılaştırıldı. Satürn, Uranüs ve Dünya satırları genel bilgiden.
+- **Denenen:** 1063 kural testi, 11 oyun testi 40 yineleme, video, tarayıcı testi, yapay oyuncu (üç el türü, beş ekran, dört sürüm). **Denenmeyen:** gerçek telefon, kamera ve çocuk; öğretmen ve anadili denetimi; yerelde `test:reklam`.
+- **Rapor:** Güneş sistemi'nde artık gezegenlerin gerçek boyları da karşılaştırılıyor ve oyun kameraya yakın durunca da oynanıyor.
