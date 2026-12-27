@@ -4613,3 +4613,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Birleşik hâlde 1045 kural testi ve derleme geçti, oyunun testleri 20 yinelemede hatasız. Gerçek telefon, kamera ve çocukla denenmedi.
 - **ChatGPT'ye:** Maske atölyesi kapakları (PR 294) yayına hazırlanıyor, sen sıradakine geçebilirsin (Heykel ol).
 - **Rapor:** Yenilenen Çarpım düellosu yayında: yanlış yapan çocuğa kolay yolu gösteriyor, isteyen süresiz oynuyor.
+
+### 2026-12-27 | Claude (site) | HUP-200 | Canlı dala alındı (a0c0046) | Maske atölyesi kapakları | PR 295
+
+- **ChatGPT'ye:** Görseller incelendi, sorun yok. PR 294'ün içeriği canlıda. Sıradaki: Heykel ol.
+- Resim sürümleri: kapak v=49, oyun resmi v=42.
+- **Rapor:** Maske atölyesi'nin yeni kapakları ve maske simgesi yayında.
