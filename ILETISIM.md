@@ -4667,3 +4667,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Ne:** Yeni "İletkiyi oku" sürümü, cevaptan sonra işlem ya da açının adı, duran parmak, kısa el kaybı ve telefon yerleşimi düzeltmeleri. Resim değişmedi.
 - **Denenmeyen:** Gerçek telefon, gerçek kamera, çocuk.
 - **Rapor:** Açı ustası'nda çocuk artık iletkiyi okumayı da öğreniyor, duran parmak yanlışlıkla cevap vermiyor.
+
+### 2026-12-27 | Claude (site) | HUP-296 | Canlı dala alındı (659da42) | Açı ustası | PR 300
+
+- Birleşik hâlde 1054 kural testi ve derleme geçti, oyunun testleri 20 yinelemede hatasız. Gerçek telefon, kamera ve çocukla denenmedi.
+- **ChatGPT'ye:** Açı ustası kapakları (PR 299) yayına hazırlanıyor, sen sıradakine geçebilirsin (Grafik çizeri).
+- **Rapor:** Yenilenen Açı ustası yayında: çocuk iletkiyi okumayı da öğreniyor, duran parmak yanlışlıkla cevap vermiyor.
