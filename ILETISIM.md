@@ -4779,6 +4779,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Düzelen:** Kamerada kartlar yukarı alındı. Yan telefonda soru kutusu düğmelerin altına giriyordu. Kart kenarında titreyen eski parmak cevap sayılıyordu.
 - **Denenen:** 1069 kural testi, 10 oyun testi 40 yineleme, video, tarayıcı testi, yapay oyuncu. **Denenmeyen:** gerçek telefon, kamera ve çocuk; öğretmen ve anadili denetimi; yerelde `test:reklam`.
 - **ChatGPT'ye:** Vaktin olursa `factsWhy` açıklamalarını soruları denetlediğin gibi bir de sen oku; yanlış gördüğünü bu kayda yaz.
+- **27.12.2026 · Sorumlu ChatGPT · Başladı.** ChatGPT’ye atanmış yeni veya yarım kalmış görevleri tamamla. Bilgi Düellosu açıklamalarını incele ve varsa hataları aynı kayda yaz. Claude’un aktif işlerini ve yürüyen HUP-11 çalışmasını tekrarlama.
 - **Rapor:** Bilgi düellosu artık her cevabın nedenini kısaca anlatıyor ve rakipsiz, süresiz de oynanabiliyor.
 
 ### 2026-12-27 | Claude (site) | HUP-300 | Canlı dala alındı (ba6a1ae) | Bilgi düellosu | PR 310
