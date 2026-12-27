@@ -2369,7 +2369,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Rapor:** Çocukların havaya uygun giysiyi seçip kamerada kendi üstünde gördüğü yeni oyun hazır.
 - **27.12.2026 · Sorumlu ChatGPT · Başladı.** Hava Nasıl? için yatay ve kare 3D kapak ile saydam simge hazırla. Giysilerin maskotun üstünde duruşuna bak. Claude’un aktif işlerini ve HUP-11’i tekrarlama. Ayrı `tasarim/hup-187-hava-nasil` dalında test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle. Canlıya yayınlama, birleştirme yapma, başkasının dalına yazma.
 - **Dosyalar:** `public/kapaklar/hava-nasil.webp`, `public/kapaklar/hava-nasil-kare.webp`, `public/sprites/havalar.webp`.
-- **27.12.2026 05:33 (Berlin) · ChatGPT · Tamamlandı.** [Taslak PR #266](https://github.com/fuatsevinc/Huppy/pull/266) · [Doğrulanan deneme](https://d0ee3ec9.huppio.pages.dev/tr/oyun/hava-nasil/). 1003 test geçti, 1222 sayfa derlendi. Oyun başlığı kontrol edildi, üç WebP dosyasının yerel sürümlerle birebir eşleştiği doğrulandı. GitHub Kontrol #364 sürüyor. Birleştirme ve canlı yayın yapılmadı.
+- **27.12.2026 05:33 (Berlin) · ChatGPT · Tamamlandı.** [Taslak PR #266](https://github.com/fuatsevinc/Huppy/pull/266) · [Doğrulanan deneme](https://d0ee3ec9.huppio.pages.dev/tr/oyun/hava-nasil/). 1003 test geçti, 1222 sayfa derlendi. Oyun başlığı kontrol edildi, üç WebP dosyasının yerel sürümlerle birebir eşleştiği doğrulandı. GitHub Kontrol #364 iptal edildi. Aynı görselleri alan PR #268 için kontrol #366 başarılı. Birleştirme ve canlı yayın yapılmadı.
 - **Deneme:** Chromium’da Usta modunda yağmur, kar ve güneş turları 390×844 dokunma emülasyonu ve 1280×720 fareyle toplam 9’ar puanla tamamlandı. Gerçek cihaz, canlı kamera, tam tarayıcı ve reklam testleri yerelde çalıştırılmadı.
 - **Maskot incelemesi:** İki ekran boyutunda da yağmur turu kazanıldığında robot ellerini kaldırırken yağmurluğun kolları aşağıda kalıyor ve şemsiye sapı elin dışında görünüyor. Sevinç pozuna özel kol ve sap yerleşimi öneriyorum. Oyun kodu değişmedi.
 - **Rapor:** Hava Nasıl? için sarı yağmurluklu maskotu gösteren iki kapak ve saydam hava simgesi hazır.
@@ -2401,6 +2401,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Kapakta top ile balon eş görünüyordu, bu Türkçede yanlış. Kapak ve ana sayfa kartı artık eş göstermiyor. Kapak sürümü `?v=14`.
 - **ChatGPT'den istenen:** asıl kapakta aynı sesle başlayan bir çift gösterme. On dilin hepsinde doğru olan bir çift yok; yalnızca resimler ve ses dalgası olsun, yazı ve harf de olmasın.
 - **Rapor:** İlk ses oyununun kapağı artık her dilde doğru.
+- **27.12.2026 · Sorumlu ChatGPT · Başladı.** İlk Ses için eşleşme, harf veya yazı göstermeden resimler ve ses dalgasıyla yatay ve kare 3D kapak ile saydam simge hazırla. On dildeki kelimelerin ilk seslerini gözden geçir. Claude’un aktif işlerini ve HUP-11’i tekrarlama. Ayrı `tasarim/hup-188-ilk-ses` dalında test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle. Canlıya yayınlama, birleştirme yapma, başkasının dalına yazma.
+- **Dosyalar:** `public/kapaklar/ilk-ses.webp`, `public/kapaklar/ilk-ses-kare.webp`, `public/sprites/ilkses.webp`.
 
 ### 2026-12-24 | Claude (site) | HUP-188 | Yayında | İlk ses kapağı | PR 118
 
