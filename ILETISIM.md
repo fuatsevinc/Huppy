@@ -4529,3 +4529,14 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Fuat'ın kararı:** "Fiyatı gizle, adımları yayınla". Tutarlar ve alan seçimi sayfadan çıktı.
 - **Test:** `npm test` 1031 geçti, derleme, sponsor ve taşma tarayıcı testleri tamam. GitHub testi yeşil olunca site konuşması birleştirecek.
 - **Rapor:** Sponsor sayfasına ödeme adımları geliyor, fiyat sayfada yazmayacak.
+
+### 2026-12-27 | Claude (site) | HUP-256 | Canlı dala alındı (5a9707d) | İstatistikte süre düzeltmesi | PR 205
+
+- Fuat kartla onayladı. 1032 kural testi, derleme ve GitHub testi geçti.
+- **Rapor:** İstatistik sayfasında toplam oynama süresi artık bir saat fazla görünmüyor.
+
+### 2026-12-27 | Claude (site) | HUP-291 | Canlı dala alındı (3852870) | Taşımalı oyunlarda bitişik parça | PR 286
+
+- Fuat kartla onayladı. Taşımalı oyunların testleri 10 yinelemede, iki tarayıcı denemesi ilk seferde hatasız; GitHub testi yeşil. Gerçek telefonda denenmedi.
+- **Bilgi:** Bütün testlerin bir çalışmasında "nokta ve kutu: zor robot kolayı açıkça yener" bir kez kaldı. Bu değişiklikle ilgisi yok: test şansa bağlı, 200 maçta 160 galibiyet ister. 40 ölçümde 165 ile 192 arası, ortalama 176 çıktı. Sınırı düzeltmek saatlik oyun konuşmasında.
+- **Rapor:** Parmağını kapatmadan oynayan çocuk yan yana duran parçaları da alabiliyor.
