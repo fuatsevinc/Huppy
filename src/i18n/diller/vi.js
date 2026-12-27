@@ -293,7 +293,7 @@ export default {
       name: 'Thủ môn', how: 'Cản bóng bằng tay, chân và thân người',
       about: 'Bạn đứng trong khung thành và bóng đang bay tới. Đưa tay, chân hoặc thân người vào vòng tròn để cản bóng. Bản cổ điển có ba mạng, cú sút ngày càng nhanh và bay cong. Ở bản dễ, bóng to và chậm, bạn không mất mạng. Phạt đền có mười cú sút và vòng tròn hiện ra muộn.',
       steps: ['Đứng ở giữa khung thành.', 'Nhìn vòng tròn cho biết bóng sẽ bay tới đâu.', 'Vươn tay hoặc chân tới đó trước khi vòng tròn khép lại.'],
-      tips: ['Khi vòng tròn chuyển sang đỏ là bóng sắp tới.', 'Trở về giữa sau mỗi lần cản bóng.', 'Với bóng thấp, hãy duỗi chân ra thay vì cúi xuống.', 'Hãy nhìn robot sút bóng: bóng bay ra từ đó.', 'Vòng tròn vàng có ngôi sao được 3 điểm. Ở phạt đền, cú sút cuối là cú vàng.', 'Khi chơi với camera, bắt bóng bằng hai tay được thêm 1 điểm.', 'Ở bản cổ điển, cứ hai mươi lần cản bóng bạn được trả lại một mạng đã mất.'],
+      tips: ['Khi vòng tròn chuyển sang đỏ là bóng sắp tới.', 'Trở về giữa sau mỗi lần cản bóng.', 'Với bóng thấp, hãy duỗi chân ra thay vì cúi xuống.', 'Hãy nhìn robot sút bóng: bóng bay ra từ đó.', 'Vòng tròn vàng có ngôi sao được 3 điểm. Ở phạt đền, cú sút cuối là cú vàng.', 'Khi chơi với camera, bắt bóng bằng hai tay được thêm 1 điểm.', 'Ở bản cổ điển, cứ hai mươi lần cản bóng bạn được trả lại một mạng đã mất.', 'Nếu bạn đứng gần điện thoại dựng dọc, chỉ tay và chân mới cản được bóng.'],
     },
     dodge: {
       name: 'Nhảy và cúi', how: 'Nhảy qua thanh thấp, cúi dưới thanh cao',

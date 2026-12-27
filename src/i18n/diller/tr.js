@@ -295,7 +295,7 @@ export default {
       name: 'Kaleci', how: 'Kaleye gelen topları elinle, ayağınla, gövdenle kurtar',
       about: 'Kaledesin ve toplar üstüne geliyor. Halkanın olduğu yere elini, ayağını ya da gövdeni uzat, topu kurtar. Klasik sürümde üç canın var, şutlar gittikçe hızlanır ve kavis alır. Kolay sürümde top iri ve yavaştır, gol yiyince can gitmez. Penaltıda on atış vardır ve halka geç görünür.',
       steps: ['Kalenin ortasında dur.', 'Topun geleceği yeri gösteren halkaya bak.', 'Halka daralmadan kolunla ya da bacağınla oraya uzan.'],
-      tips: ['Halka kırmızıya dönünce top varmak üzeredir.', 'Kurtarıştan sonra ortaya dön.', 'Alçak toplara eğilmek yerine ayağını uzat.', 'Şutu çeken robotu izle, top onun olduğu yerden gelir.', 'Yıldızlı altın halka 3 puan verir. Penaltıda son atış altındır.', 'Kamerayla oynarken topu iki elinle tutarsan 1 puan fazla alırsın.', 'Klasik sürümde her yirminci kurtarış, eksik bir canını geri verir.'],
+      tips: ['Halka kırmızıya dönünce top varmak üzeredir.', 'Kurtarıştan sonra ortaya dön.', 'Alçak toplara eğilmek yerine ayağını uzat.', 'Şutu çeken robotu izle, top onun olduğu yerden gelir.', 'Yıldızlı altın halka 3 puan verir. Penaltıda son atış altındır.', 'Kamerayla oynarken topu iki elinle tutarsan 1 puan fazla alırsın.', 'Klasik sürümde her yirminci kurtarış, eksik bir canını geri verir.', 'Dik duran telefona yakınsan topu yalnızca ellerin ve ayakların kurtarır.'],
     },
     dodge: {
       name: 'Zıpla ve eğil', how: 'Alçak engelden zıpla, yüksek engelin altından eğil',

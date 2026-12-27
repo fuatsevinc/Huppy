@@ -3737,6 +3737,14 @@ test('kaleci: penaltı tam on atıştır, son atış altındır, ekran dönse de
 test('kaleci: şutlar kaleye gelir, oyuncunun üstüne düşmez ve yer olmayan yana çekilmez', () => {
   for (const [W, H] of [[1280, 720], [390, 844], [844, 390], [768, 1024]]) for (const mode of Object.keys(KEEPER)) { const { g } = goalie(mode, W, H), R = KEEPER[mode], o = g.goal(), S = g.S; for (const at of [o.l + S * .1, W / 2, o.r - S * .1]) for (let i = 0; i < 80; i++) { const s = g.keeperAim(R, { x: at, y: g.base.hip }); assert.ok(s.x > o.l && s.x < o.r && s.y > o.t && s.y < o.b); assert.ok(s.y >= g.keeperClear(s.x)); assert.ok(Math.abs(s.x - at) > S * .25, `${mode} ${W} ${Math.abs(s.x - at) / S}`); } const k = g.keeperShooter(); assert.ok(Math.abs(k.x - W / 2) - k.r > S * .08 && k.x - k.r > 0 && k.x + k.r < W, `robot ${W}`); }
 });
+test('kaleci: kıpırdamadan duran oyuncu emeksiz kurtaramaz, dik telefonda yakın dursa da; uzanan el kurtarır', () => {
+  const stand = { rest: { ar: 15, fr: 10, al: 15, fl: 10, tr: 5, tl: 5 }, open: { ar: 95, fr: 95, al: 95, fl: 95, tr: 14, tl: 14 } };
+  for (const [W, H, tall] of [[1280, 720, .5], [1280, 720, .85], [390, 844, .45], [390, 844, .8], [768, 1024, .7]]) for (const mode of Object.keys(KEEPER)) for (const [k, q] of Object.entries(stand)) {
+    const g = new Game('keeper', W, H, null, { mode }), s = H * tall, p = bodyAt(q, W / 2, H * .95 - s * .55, s), own = [...p]; const step = b => { g.body = { p: b, prev: b }; g.update(1 / 30, []); }; for (let i = 0; i < 90 && !g.keeper_; i++) step(p); if (k === 'open' && !g.keeper_) continue;
+    let saved = 0; for (let i = 0; i < 60; i++) { const o = g.keeperAim(KEEPER[mode], { x: W / 2, y: g.base.hip }), hip = { x: W / 2, y: g.base.hip }; if (g.keeperBlocks(o, p, hip, g.S * KEEPER[mode].reach)) saved++; assert.ok(o.x > g.goal().l && o.x < g.goal().r && o.y >= g.keeperClear(o.x), `${W} ${tall} ${mode}`); own[19] = { ...p[19], x: o.x, y: o.y }; assert.ok(g.keeperBlocks(o, own, hip, g.S * KEEPER[mode].reach)); }
+    assert.ok(saved <= 3, `${W}x${H} ${tall} ${mode} ${k}: ${saved}`);
+  }
+});
 test('kaleci: hızlı uzanan el ve az geç kalan el sayılır, çok geç kalan sayılmaz', () => {
   for (const [late, pts] of [[0, 1], [.08, 1], [.3, 0]]) { const g = new Game('keeper', 1280, 720, null, { mode: 'klasik' }), a = bodyAt({}, X, HIP, S), b = bodyAt({ ar: 90, fr: 90 }, X, HIP, S); let prev = null; const go = p => { g.body = { p, prev }; prev = p; g.update(.02, []); }; while (!g.keeper_) go(a); g.next = 99; g.shots = [{ x: b[19].x, y: b[19].y, sx: 640, sy: 100, t: 0, T: .4, a: 0, curve: 0 }]; const T0 = g.t; for (let i = 0; i < 60; i++) go(g.t - T0 >= .4 + late - .001 ? b : a); assert.equal(g.score, pts, String(late)); }
 });
