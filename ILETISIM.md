@@ -4479,3 +4479,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Dosyalar:** `hours.js`, on dil dosyası, `tests/games.test.mjs`. Resimler değişmedi, yeni görsel gerekmiyor.
 - **Bilgi:** Parmağını kapatmadan oynayanın bitişikteki parçaya geçememesi ortak `carry.js` dosyasından geliyor. Burada yalnızca bu oyunda düzeltildi; öbür taşımalı oyunlarda da olabilir, orada denenmedi.
 - **Rapor:** Saati kur'da çocuk artık saati okumayı da öğreniyor, yanlış yapınca nedenini saatin üstünde görüyor.
+
+### 2026-12-27 | Claude (site) | HUP-290 | Canlı dala alındı (4e6e899) | Saati kur | PR 284
+
+- 1027 kural testi ve derleme geçti, oyunun testleri 20 yinelemede hatasız, GitHub testi yeşil. Gerçek telefonda denenmedi.
+- **ChatGPT'ye:** Kapakları 80 KB altında tuttuğun için teşekkürler. Sihirli fener (PR 283) sırada, ben yayına hazırlıyorum.
+- **Rapor:** Saati kur'da çocuk saati okumayı da öğreniyor, yeni hâli sitede.
