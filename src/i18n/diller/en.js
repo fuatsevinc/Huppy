@@ -248,7 +248,7 @@ export default {
       pop: { klasik: 'Classic: 45 s', sakin: 'Calm: 2 and up', renk: 'Color hunt: 3 lives' },
       sling: { kolay: 'Easy: 5 and up', cam: 'Medium: glass and springs', usta: 'Master: 3 lives' },
       xray: { serbest: 'Free play: fun for everyone', gorev: 'Tasks: 90 seconds' },
-      hours: { tam: 'Full hours: 6 and up', bucuk: 'Half and quarter', dakika: 'Five minutes', sonra: 'How much later?' },
+      hours: { tam: 'Full hours: 6 and up', oku: 'What time is it?', bucuk: 'Half and quarter', dakika: 'Five minutes', sonra: 'How much later?' },
       pizza: { kolay: 'Easy: 7 and up', denk: 'Equal fractions', topla: 'Adding', karisik: 'Mixed slices' },
       scale: { kolay: 'Easy: 7 and up', gizli: 'Secret weight', iki: 'Both pans', zor: 'Hard' },
       beam: { minik: 'Little ones: 4–5', kolay: 'Easy: 6 and up', zor: 'Hard', robot: 'With the robot' },
@@ -531,9 +531,9 @@ export default {
     },
     hours: {
       name: 'Set the clock', how: 'Turn the hands to the time on the card',
-      about: 'Read the time on the card, then grab the hands of the big clock and turn them there. The short red hand shows the hours. The long blue hand shows the minutes. When the minute hand turns, the hour hand slowly moves along, just like on a real clock. In the hardest version you add minutes to the time or take them away.',
+      about: 'Read the time on the card, then grab the hands of the big clock and turn them there. The short red hand shows the hours. The long blue hand shows the minutes. When the minute hand turns, the hour hand slowly moves along, just like on a real clock. In “What time is it?” the clock is already set and you pick the right card. In the hardest version you add minutes to the time or take them away.',
       steps: ['Choose the version that suits you.', 'Grab the knob on a hand with your fingers, turn it and open your hand to let go. Without a camera, drag it, or tap the hand and then the number.', 'When the clock shows the time on the card, it rings and the next one comes. There are eight times.'],
-      tips: ['Set the minute hand first, then the hour hand: fewer moves give more points.', 'At half past, the hour hand stands exactly between two numbers.', 'With the minute hand on 3, fifteen minutes have passed. On 6 it is thirty.', 'If you are stuck, the question mark shows where the hands go, but it costs points.'],
+      tips: ['Set the minute hand first, then the hour hand: fewer moves give more points.', 'At half past, the hour hand stands exactly between two numbers.', 'With the minute hand on 3, fifteen minutes have passed. On 6 it is thirty.', 'If you are stuck, the question mark shows where the hands go, but it costs points.', 'When the hour hand is between two numbers, the hour is the one it has passed: between 3 and 4 it is still three.'],
     },
     train: {
       name: 'Pattern train', how: 'Find the pattern in the wagons and add the missing piece',

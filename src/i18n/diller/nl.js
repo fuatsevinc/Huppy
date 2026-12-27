@@ -248,7 +248,7 @@ export default {
       pop: { klasik: 'Klassiek: 45 s', sakin: 'Rustig: 2+', renk: 'Kleurenjacht: 3 levens' },
       sling: { kolay: 'Makkelijk: vanaf 5', cam: 'Gemiddeld: glas en veren', usta: 'Meester: 3 levens' },
       xray: { serbest: 'Vrij: plezier voor iedereen', gorev: 'Met opdrachten: 90 seconden' },
-      hours: { tam: 'Hele uren: vanaf 6', bucuk: 'Half en kwart', dakika: 'Vijf minuten', sonra: 'Hoeveel later?' },
+      hours: { tam: 'Hele uren: vanaf 6', oku: 'Hoe laat is het?', bucuk: 'Half en kwart', dakika: 'Vijf minuten', sonra: 'Hoeveel later?' },
       pizza: { kolay: 'Makkelijk: vanaf 7', denk: 'Gelijke breuken', topla: 'Optellen', karisik: 'Gemengde stukken' },
       scale: { kolay: 'Makkelijk: vanaf 7', gizli: 'Geheim gewicht', iki: 'Beide schalen', zor: 'Moeilijk' },
       beam: { minik: 'Kleintjes: 4–5 jaar', kolay: 'Makkelijk: vanaf 6', zor: 'Moeilijk', robot: 'Met de robot' },
@@ -531,9 +531,9 @@ export default {
     },
     hours: {
       name: 'Zet de klok', how: 'Draai de wijzers naar de tijd op de kaart',
-      about: 'Lees de tijd op de kaart en draai de wijzers van de grote klok daarheen. De korte rode wijzer geeft de uren aan, de lange blauwe de minuten. Draait de grote wijzer, dan schuift de kleine langzaam mee, net als bij een echte klok. In de moeilijkste versie tel je minuten op of trek je ze af.',
+      about: 'Lees de tijd op de kaart en draai de wijzers van de grote klok daarheen. De korte rode wijzer geeft de uren aan, de lange blauwe de minuten. Draait de grote wijzer, dan schuift de kleine langzaam mee, net als bij een echte klok. Bij ‘Hoe laat is het?’ staat de klok al goed en kies jij de juiste kaart. In de moeilijkste versie tel je minuten op of trek je ze af.',
       steps: ['Kies de versie die bij je past.', 'Pak de knop van de wijzer met je vingers, draai en open je hand. Zonder camera sleep je hem, of tik je eerst op de wijzer en dan op het getal.', 'Klopt de tijd, dan gaat de wekker af en komt de volgende. Er zijn er acht.'],
-      tips: ['Zet eerst de grote wijzer en dan de kleine: minder zetten geven meer punten.', 'Bij half staat de kleine wijzer precies tussen twee getallen.', 'Staat de grote wijzer op 3, dan zijn er vijftien minuten voorbij. Op 6 zijn het er dertig.', 'Kom je er niet uit, dan laat het vraagteken zien waar de wijzers horen, maar dat kost punten.'],
+      tips: ['Zet eerst de grote wijzer en dan de kleine: minder zetten geven meer punten.', 'Bij half staat de kleine wijzer precies tussen twee getallen.', 'Staat de grote wijzer op 3, dan zijn er vijftien minuten voorbij. Op 6 zijn het er dertig.', 'Kom je er niet uit, dan laat het vraagteken zien waar de wijzers horen, maar dat kost punten.', 'Staat de kleine wijzer tussen twee getallen, dan geldt het getal waar hij al voorbij is: tussen 3 en 4 is het nog drie uur.'],
     },
     train: {
       name: 'Patronentrein', how: 'Vind het patroon in de wagons en leg het ontbrekende stuk erbij',

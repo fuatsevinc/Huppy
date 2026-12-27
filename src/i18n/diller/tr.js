@@ -250,7 +250,7 @@ export default {
       pop: { klasik: 'Klasik: 45 saniye', sakin: 'Sakin: 2 yaş üstü', renk: 'Renk avı: 3 can' },
       sling: { kolay: 'Kolay: 5 yaş üstü', cam: 'Orta: cam ve yay', usta: 'Usta: 3 can' },
       xray: { serbest: 'Serbest: ailece eğlen', gorev: 'Görevli: 90 saniye' },
-      hours: { tam: 'Tam saatler: 6 yaş üstü', bucuk: 'Buçuk ve çeyrek', dakika: 'Beşer dakika', sonra: 'Kaç dakika sonra?' },
+      hours: { tam: 'Tam saatler: 6 yaş üstü', oku: 'Saat kaç?', bucuk: 'Buçuk ve çeyrek', dakika: 'Beşer dakika', sonra: 'Kaç dakika sonra?' },
       pizza: { kolay: 'Kolay: 7 yaş üstü', denk: 'Denk kesirler', topla: 'Toplama', karisik: 'Karışık dilimler' },
       scale: { kolay: 'Kolay: 7 yaş üstü', gizli: 'Gizli ağırlık', iki: 'İki kefe', zor: 'Zor' },
       beam: { minik: 'Minik: 4–5 yaş', kolay: 'Kolay: 6 yaş üstü', zor: 'Zor', robot: 'Robotla' },
@@ -533,9 +533,9 @@ export default {
     },
     hours: {
       name: 'Saati kur', how: 'Akrep ve yelkovanı karttaki saate getir',
-      about: 'Karttaki saati oku, büyük saatin kollarını tutup oraya çevir. Kısa kırmızı kol akrep, saati gösterir. Uzun mavi kol yelkovan, dakikayı gösterir. Yelkovan dönünce akrep de gerçek saatteki gibi yavaşça ilerler. En zor sürümde saatin üstüne dakika ekler ya da ondan dakika çıkarırsın.',
+      about: 'Karttaki saati oku, büyük saatin kollarını tutup oraya çevir. Kısa kırmızı kol akrep, saati gösterir. Uzun mavi kol yelkovan, dakikayı gösterir. Yelkovan dönünce akrep de gerçek saatteki gibi yavaşça ilerler. “Saat kaç?” sürümünde saat hazırdır, sen doğru kartı seçersin. En zor sürümde saatin üstüne dakika ekler ya da ondan dakika çıkarırsın.',
       steps: ['Sana uygun sürümü seç.', 'Kolun ucundaki topuzu parmaklarınla tut, çevir, elini açıp bırak. Kamerasız oynarken sürükle ya da önce kola, sonra sayıya dokun.', 'Karttaki saate gelince saat çalar ve sıradaki gelir. Sekiz saat var.'],
-      tips: ['Önce yelkovanı, sonra akrebi kur: az hamleyle çözmek daha çok puan verir.', 'Buçukta akrep iki sayının tam ortasında durur.', 'Yelkovan 3 üstündeyken on beş, 6 üstündeyken otuz dakika geçmiştir.', 'Takılırsan soru işareti kolların yerini gösterir, ama puanı azaltır.'],
+      tips: ['Önce yelkovanı, sonra akrebi kur: az hamleyle çözmek daha çok puan verir.', 'Buçukta akrep iki sayının tam ortasında durur.', 'Yelkovan 3 üstündeyken on beş, 6 üstündeyken otuz dakika geçmiştir.', 'Takılırsan soru işareti kolların yerini gösterir, ama puanı azaltır.', 'Akrep iki sayının arasındaysa saat, geçtiği sayıdır: 3 ile 4 arasında saat hâlâ üçtür.'],
     },
     train: {
       name: 'Örüntü treni', how: 'Vagonlardaki sırayı bul, eksik parçayı yerine koy',

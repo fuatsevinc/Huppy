@@ -248,7 +248,7 @@ export default {
       pop: { klasik: 'Clássico: 45 s', sakin: 'Calmo: 2+', renk: 'Caça às cores: 3 vidas' },
       sling: { kolay: 'Fácil: a partir de 5', cam: 'Médio: vidro e molas', usta: 'Mestre: 3 vidas' },
       xray: { serbest: 'Livre: diversão para todos', gorev: 'Com missões: 90 segundos' },
-      hours: { tam: 'Horas cheias: a partir de 6', bucuk: 'Meia e quartos', dakika: 'Cinco minutos', sonra: 'Quanto depois?' },
+      hours: { tam: 'Horas cheias: a partir de 6', oku: 'Que horas são?', bucuk: 'Meia e quartos', dakika: 'Cinco minutos', sonra: 'Quanto depois?' },
       pizza: { kolay: 'Fácil: a partir de 7', denk: 'Frações iguais', topla: 'Somar', karisik: 'Fatias misturadas' },
       scale: { kolay: 'Fácil: a partir de 7', gizli: 'Peso secreto', iki: 'Dois pratos', zor: 'Difícil' },
       beam: { minik: 'Pequenos: 4–5 anos', kolay: 'Fácil: a partir de 6', zor: 'Difícil', robot: 'Com o robô' },
@@ -531,9 +531,9 @@ export default {
     },
     hours: {
       name: 'Acerte o relógio', how: 'Gire os ponteiros até a hora do cartão',
-      about: 'Leia a hora no cartão e gire os ponteiros do relógio grande. O ponteiro curto e vermelho mostra as horas, o longo e azul mostra os minutos. Quando o ponteiro dos minutos gira, o das horas avança devagar, como num relógio de verdade. Na versão mais difícil, você soma ou tira minutos.',
+      about: 'Leia a hora no cartão e gire os ponteiros do relógio grande. O ponteiro curto e vermelho mostra as horas, o longo e azul mostra os minutos. Quando o ponteiro dos minutos gira, o das horas avança devagar, como num relógio de verdade. Em “Que horas são?” o relógio já está certo e você escolhe o cartão correto. Na versão mais difícil, você soma ou tira minutos.',
       steps: ['Escolha a versão que combina com você.', 'Segure o botão do ponteiro com os dedos, gire e abra a mão. Sem câmera, arraste, ou toque no ponteiro e depois no número.', 'Quando a hora está certa, o relógio toca e vem a próxima. São oito.'],
-      tips: ['Acerte primeiro os minutos e depois as horas: menos jogadas dão mais pontos.', 'Na meia hora, o ponteiro das horas fica bem entre dois números.', 'Com o ponteiro longo no 3, passaram quinze minutos. No 6, são trinta.', 'Se travar, o ponto de interrogação mostra o lugar dos ponteiros, mas custa pontos.'],
+      tips: ['Acerte primeiro os minutos e depois as horas: menos jogadas dão mais pontos.', 'Na meia hora, o ponteiro das horas fica bem entre dois números.', 'Com o ponteiro longo no 3, passaram quinze minutos. No 6, são trinta.', 'Se travar, o ponto de interrogação mostra o lugar dos ponteiros, mas custa pontos.', 'Se o ponteiro das horas está entre dois números, vale o que já passou: entre o 3 e o 4 ainda são três horas.'],
     },
     train: {
       name: 'Trem das sequências', how: 'Descubra a sequência dos vagões e coloque a peça que falta',

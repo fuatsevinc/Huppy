@@ -248,7 +248,7 @@ export default {
       pop: { klasik: 'Cổ điển: 45 s', sakin: 'Nhẹ nhàng: 2+', renk: 'Săn màu: 3 mạng' },
       sling: { kolay: 'Dễ: từ 5 tuổi', cam: 'Vừa: kính và lò xo', usta: 'Cao thủ: 3 mạng' },
       xray: { serbest: 'Tự do: cả nhà cùng vui', gorev: 'Nhiệm vụ: 90 giây' },
-      hours: { tam: 'Giờ đúng: từ 6 tuổi', bucuk: 'Giờ rưỡi và 15 phút', dakika: 'Từng năm phút', sonra: 'Bao lâu sau?' },
+      hours: { tam: 'Giờ đúng: từ 6 tuổi', oku: 'Mấy giờ rồi?', bucuk: 'Giờ rưỡi và 15 phút', dakika: 'Từng năm phút', sonra: 'Bao lâu sau?' },
       pizza: { kolay: 'Dễ: từ 7 tuổi', denk: 'Phân số bằng nhau', topla: 'Phép cộng', karisik: 'Miếng to nhỏ' },
       scale: { kolay: 'Dễ: từ 7 tuổi', gizli: 'Cân nặng bí mật', iki: 'Hai đĩa cân', zor: 'Khó' },
       beam: { minik: 'Bé: 4–5 tuổi', kolay: 'Dễ: từ 6 tuổi', zor: 'Khó', robot: 'Với robot' },
@@ -531,9 +531,9 @@ export default {
     },
     hours: {
       name: 'Chỉnh đồng hồ', how: 'Xoay kim đến đúng giờ trên thẻ',
-      about: 'Hãy đọc giờ trên thẻ rồi xoay kim của chiếc đồng hồ lớn đến giờ đó. Kim ngắn màu đỏ chỉ giờ, kim dài màu xanh chỉ phút. Khi kim phút quay, kim giờ cũng từ từ di chuyển như đồng hồ thật. Ở kiểu khó nhất, bạn cộng thêm hoặc bớt đi số phút.',
+      about: 'Hãy đọc giờ trên thẻ rồi xoay kim của chiếc đồng hồ lớn đến giờ đó. Kim ngắn màu đỏ chỉ giờ, kim dài màu xanh chỉ phút. Khi kim phút quay, kim giờ cũng từ từ di chuyển như đồng hồ thật. Ở kiểu “Mấy giờ rồi?”, đồng hồ đã chỉ sẵn giờ và bạn chọn thẻ đúng. Ở kiểu khó nhất, bạn cộng thêm hoặc bớt đi số phút.',
       steps: ['Chọn kiểu chơi hợp với bạn.', 'Dùng ngón tay nắm núm ở đầu kim, xoay rồi mở tay ra. Khi không dùng camera, hãy kéo, hoặc chạm vào kim rồi chạm vào số.', 'Khi đúng giờ, đồng hồ reo và giờ tiếp theo xuất hiện. Có tám giờ.'],
-      tips: ['Hãy chỉnh kim phút trước rồi đến kim giờ: càng ít lượt càng nhiều điểm.', 'Lúc rưỡi, kim giờ nằm đúng giữa hai số.', 'Kim dài chỉ số 3 là mười lăm phút, chỉ số 6 là ba mươi phút.', 'Nếu bí, dấu hỏi sẽ chỉ chỗ của các kim, nhưng bạn bị bớt điểm.'],
+      tips: ['Hãy chỉnh kim phút trước rồi đến kim giờ: càng ít lượt càng nhiều điểm.', 'Lúc rưỡi, kim giờ nằm đúng giữa hai số.', 'Kim dài chỉ số 3 là mười lăm phút, chỉ số 6 là ba mươi phút.', 'Nếu bí, dấu hỏi sẽ chỉ chỗ của các kim, nhưng bạn bị bớt điểm.', 'Khi kim giờ nằm giữa hai số, giờ là số mà kim đã đi qua: giữa 3 và 4 thì vẫn là ba giờ.'],
     },
     train: {
       name: 'Đoàn tàu quy luật', how: 'Tìm quy luật trên các toa và thêm mảnh còn thiếu',
