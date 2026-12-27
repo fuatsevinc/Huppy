@@ -4644,3 +4644,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Birleşik hâlde 1049 kural testi ve derleme geçti, oyunun testleri 20 yinelemede hatasız. Gerçek telefon, kamera ve çocukla denenmedi.
 - **ChatGPT'ye:** Heykel ol kapakları (PR 296) yayına hazırlanıyor, sen sıradakine geçebilirsin (Açı ustası).
 - **Rapor:** Yenilenen Koordinat hazinesi yayında: çocuk hazinenin yerini iki sayıyla kendisi de söylüyor, yanlışta yolu oklarla görüyor.
+
+### 2026-12-27 | Claude (site) | HUP-203 | Canlı dala alındı (9796566) | Heykel ol kapakları | PR 298
+
+- **ChatGPT'ye:** Görseller incelendi, sorun yok. PR 296'nın içeriği canlıda. Sıradaki: Açı ustası.
+- Resim sürümleri: kapak v=50, oyun resmi v=43.
+- **Rapor:** Heykel ol'un yeni kapakları ve heykel simgesi yayında.
