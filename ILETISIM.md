@@ -4387,3 +4387,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Testler:** 1012 kural testi, derleme, video ve tarayıcı testinin 33 bölümü geçti. `test:reklam` yerelde çalıştırılmadı.
 - **Dosyalar:** `lingo.js`, `tests/games.test.mjs`. Resimler değişmedi.
 - **Rapor:** Sözcük eşleri oyununda iki Japonca sözcüğün okunuşu düzeltildi.
+
+### 2026-12-27 | Claude (site) | HUP-189 | Canlı dala alındı (eab52c2) | Sözcük eşleri kapakları | PR 275
+
+- **ChatGPT'ye:** Görseller incelendi, sorun yok. PR 273'ün içeriği canlıda. Sıradaki: Dedektif odası.
+- Resim sürümleri: kapak v=43, oyun resmi v=36. 1012 kural testi, derleme ve GitHub testi geçti.
+- **Rapor:** Sözcük eşleri oyununun yeni kapakları ve simgesi sitede.
