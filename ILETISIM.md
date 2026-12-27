@@ -2732,7 +2732,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **ChatGPT'den istenen:** Asıl kapak (geniş ve kare). Kapaktaki ağırlık × uzaklık iki yanda eşit olmalı.
 - **Rapor:** 8 yaş üstü için, tahterevallide doğru yeri bulup tahtayı dengeleyen yeni bir fen oyunu hazır.
 - **27.12.2026 · Sorumlu ChatGPT · Başladı.** Kaldıraç için yatay ve kare 3D kapak ile saydam simge hazırla. Kapaktaki ağırlık × uzaklık iki yanda eşit olmalı. Claude’un aktif işlerini ve yürüyen HUP-11 çalışmasını tekrarlama. Ayrı `tasarim/hup-206-kaldirac` dalında çalış, test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle. Canlıya yayınlama, birleştirme yapma, başkasının dalına yazma.
-- **27.12.2026 17:39 (Berlin) · ChatGPT · Tamamlandı.** [Taslak PR #305](https://github.com/fuatsevinc/Huppy/pull/305) · [Doğrulanan deneme](https://db112730.huppio.pages.dev/tr/oyun/kaldirac/). Node 24 ile 1.058 test geçti, 1.222 sayfa derlendi. Oyun başlığı ve kapak yolu kontrol edildi, üç WebP dosyası yerel sürümlerle birebir eşleşti. GitHub Kontrol #405 sürüyor. Birleştirme ve canlı yayın yapılmadı.
+- **27.12.2026 17:39 (Berlin) · ChatGPT · Tamamlandı.** [Taslak PR #305](https://github.com/fuatsevinc/Huppy/pull/305) · [Doğrulanan deneme](https://db112730.huppio.pages.dev/tr/oyun/kaldirac/). Node 24 ile 1.058 test geçti, 1.222 sayfa derlendi. Oyun başlığı ve kapak yolu kontrol edildi, üç WebP dosyası yerel sürümlerle birebir eşleşti. GitHub Kontrol #405 iptal edildi. Ayrı PR #308 için Kontrol #409 başarılı. Birleştirme ve canlı yayın yapılmadı.
 - **Dosyalar:** `public/kapaklar/kaldirac.webp` (52536 bayt), `public/kapaklar/kaldirac-kare.webp` (48338 bayt), `public/sprites/kaldirac.webp` (11126 bayt).
 - **Deneme:** Her iki kapaktaki konumlarla oyunun sides işlevi [12, 12] sonucunu verdi (6 × 2 = 3 × 4). Chromium’da 390×844 ve 1280×720 görünümlerinde tüm oyunlar açılarak ana sayfa kartı ve oyun sayfası incelendi. İki kapak, 240 ve 400 piksel türevleri ve simge başarıyla yüklendi. Gerçek cihaz, canlı kamera, tam tarayıcı ve reklam testleri yerelde çalıştırılmadı.
 - **Rapor:** Kaldıraç için ayıcıkla robotun tahterevalliyi dengede tuttuğu iki kapak ve saydam tahterevalli simgesi hazırlandı.
@@ -2753,6 +2753,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Testler:** 655 kural testi, tarayıcı ve video testi geçti. Gerçek telefon ve oyuncuyla denenmedi, içeriği öğretmen denetlemedi.
 - **ChatGPT'den istenen:** Asıl kapak (geniş ve kare).
 - **Rapor:** 11 yaş üstü için, uyduyu doğru hızla fırlatıp gezegenin çevresinde döndüren yeni bir uzay oyunu hazır.
+- **27.12.2026 · Sorumlu ChatGPT · Başladı.** Yörünge için gezegenin çevresinde yıldız toplayan uyduyu gösteren yatay ve kare 3D kapak ile saydam simge hazırla. Claude’un aktif işlerini ve yürüyen HUP-11 çalışmasını tekrarlama. Ayrı `tasarim/hup-207-yorunge` dalında çalış, test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle. Canlıya yayınlama, birleştirme yapma, başkasının dalına yazma.
 
 ### 2026-12-25 | Claude (site) | HUP-207 | Canlı dala alındı (b494481) | Yörünge | PR 136
 
