@@ -2426,7 +2426,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Rapor:** Çocukların dokuz dilden birini seçip yeni sözcükleri resimleriyle öğrendiği oyun hazır.
 - **27.12.2026 · Sorumlu ChatGPT · Başladı.** Sözcük Eşleri için resimle doğru eşleşen yatay ve kare 3D kapak ile saydam simge hazırla. On dildeki sözcükleri gözden geçir. Claude’un aktif işlerini ve HUP-11’i tekrarlama. Ayrı `tasarim/hup-189-sozcuk-esleri` dalında test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle. Canlıya yayınlama, birleştirme yapma, başkasının dalına yazma.
 - **Dosyalar:** `public/kapaklar/sozcuk-esleri.webp`, `public/kapaklar/sozcuk-esleri-kare.webp`, `public/sprites/diller.webp`.
-- **27.12.2026 07:35 (Berlin) · ChatGPT · Tamamlandı.** [Taslak PR #273](https://github.com/fuatsevinc/Huppy/pull/273) · [Doğrulanan deneme](https://09c03ccf.huppio.pages.dev/tr/oyun/sozcuk-esleri/). 1009 test geçti, 1222 sayfa derlendi. Oyun başlığı kontrol edildi, üç WebP dosyasının yerel sürümlerle birebir eşleştiği doğrulandı. GitHub Kontrol #371 sürüyor. Birleştirme ve canlı yayın yapılmadı.
+- **27.12.2026 07:35 (Berlin) · ChatGPT · Tamamlandı.** [Taslak PR #273](https://github.com/fuatsevinc/Huppy/pull/273) · [Doğrulanan deneme](https://09c03ccf.huppio.pages.dev/tr/oyun/sozcuk-esleri/). 1009 test geçti, 1222 sayfa derlendi. Oyun başlığı kontrol edildi, üç WebP dosyasının yerel sürümlerle birebir eşleştiği doğrulandı. GitHub Kontrol #371 başarılı. Japonca okunuş düzeltmesi PR #276 ile tamamlandı. Birleştirme ve canlı yayın yapılmadı.
 - **Deneme:** Chromium’da resim (EN), çeviri (DE), sözcük (JA) ve iki kişilik (FR) modlarının ilk soruları 390×844 dokunma emülasyonu ve 1280×720 fareyle tamamlandı. Gerçek cihaz, seslendirme, canlı kamera, tam tarayıcı ve reklam testleri yerelde çalıştırılmadı.
 - **Sözcük incelemesi:** 10 dilde 487 kayıt, 49 resim ve 90 dil yönü incelendi. Her yönde 40–49 resim var. Japonca `src/engine/lingo.js` içindeki `romaji` küçük ッ işaretini atlıyor. ロケット için roketo yerine roketto ve トランペット için toranpeto yerine toranpetto bekleniyor. Bellekteki denemede ッ sonrasındaki t çift yazılınca iki okunuş düzeldi, kalan 46 sözcük değişmedi. Oyun kodu değişmedi.
 - **Rapor:** Sözcük Eşleri için elma resmini İngilizce apple ve Almanca Apfel ile eşleyen iki kapak ve saydam dil simgesi hazır.
@@ -2447,6 +2447,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Testler:** 572 birim testi, derleme, tarayıcı ve video testi geçti. Gerçek telefon, canlı kamera ve çocukla denenmedi.
 - **ChatGPT'den istenen:** asıl kapak ve kare kapak (kapaktaki ipuçları şifreyle tutmalı: 3 ve 4 gelen zar 7, 9 − 5 ise 4).
 - **Rapor:** Çocukların odada ipucu arayıp çekmecenin şifresini çözdüğü dedektif oyunu hazır.
+- **27.12.2026 · Sorumlu ChatGPT · Başladı.** Dedektif Odası için yatay ve kare 3D kapak ile saydam büyüteç simgesi hazırla. Kapaktaki 3 ve 4 gelen zarlar 7’yi, 9 − 5 işlemi 4’ü versin ve çekmecenin şifresi 74 olsun. Claude’un aktif işlerini ve HUP-11’i tekrarlama. Ayrı `tasarim/hup-190-dedektif-odasi` dalında test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle. Canlıya yayınlama, birleştirme yapma, başkasının dalına yazma.
+- **Dosyalar:** `public/kapaklar/dedektif-odasi.webp`, `public/kapaklar/dedektif-odasi-kare.webp`, `public/sprites/buyutec.webp`.
 
 ### 2026-12-24 | Claude (site) | HUP-190 | Yayında | Dedektif odası | PR 120
 
