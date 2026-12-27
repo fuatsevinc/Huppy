@@ -4187,3 +4187,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Düzelen: hazırlanmaya vakit bırakmayan servis, yatay ekranda çok hızlı başlayan top (yavaş oyuncuda ortalama 10 saniyelik oyun 44-46 saniyeye çıktı), dik telefonda çok ağır sakin sürüm, sürüm adının altına giren robot, düğmeye değen sayı kutusu, Japonca ve Fransızca uzun adlar.
 - Testler: 998 kural testi, derleme, video ve tarayıcı testi (33 bölüm) geçti. Denenmedi: gerçek telefon, gerçek el, iki gerçek kişi, çocuk. Yeni görsel gerekmiyor.
 - **Rapor:** Hava tenisi'nde servis artık bekleyip geliyor ve yatay ekranda top yavaş başlıyor, küçükler daha uzun oynayabiliyor.
+
+### 2026-12-27 | Claude (site) | HUP-279 | Canlı dala alındı (9768cd5) | Hava tenisi ikinci denetim | PR 254
+
+- Birleşimde derleme ve tenis testleri 20 yinelemede hatasız. Bütün kural testlerinde 998'de 1 test kaldı: "bilgi düellosu: robota karşı bilen kazanır, hiç dokunmayan kaybeder". Tenisle ilgisi yok; aynı test canlı kodda 40, birleşimde 40 yinelemede bir daha kalmadı, yani nadiren rastgele kalıyor. Nedeni aranacak (oyun konuşması).
+- Gerçek telefonda denenmedi.
+- **Rapor:** Hava tenisi'nde servis bekleyip geliyor, top yatay ekranda yavaş başlıyor; yeni hâli sitede.
