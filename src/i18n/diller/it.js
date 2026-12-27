@@ -219,7 +219,7 @@ export default {
       atom: { kolay: 'Numeri visibili: da 11 anni', zor: 'Leggi la carta: da 13 anni', iyon: 'Ioni: da 14 anni' },
       gears: { kolay: 'Una ruota: da 7 anni', zor: 'Due ruote: da 10 anni', iki: 'Insieme: 2 giocatori' },
       prism: { kolay: 'Una luce: da 7 anni', zor: 'Luce divisa: da 10 anni', iki: 'Due luci: insieme' },
-      tug: { kolay: 'Tabelline facili: da 7 anni', zor: 'Tabelline difficili: da 9 anni', iki: 'Due giocatori' },
+      tug: { kolay: 'Facile: da 7 anni', zor: 'Difficile: da 9 anni', sakin: 'Calma: senza tempo', iki: 'Due giocatori' },
       treasure: { kolay: 'Isola di sabbia: da 8 anni', zor: 'Quattro quadranti: da 11 anni', iki: 'Due giocatori: tesoro nascosto' },
       cashier: { kolay: 'Soldi giusti: 6+', topla: 'Somma i prezzi: 7+', zor: 'Il resto: 8+', iki: 'Due giocatori' },
       route: { kolay: 'Quattro direzioni: da 6 anni', zor: 'Svolte: da 8 anni', iki: 'Due giocatori' },
@@ -622,8 +622,8 @@ export default {
     tug: {
       name: 'Duello di tabelline', how: 'Rispondi per primo e tira la corda verso di te',
       about: 'È un tiro alla fune, ma la forza sta nella testa. Se trovi il risultato della moltiplicazione prima dell’avversario, la corda si sposta verso di te. Chi la tira di quattro passi vince il round e l’altro finisce nel fango. Gioca contro il robot o contro un amico.',
-      steps: ['Scegli la versione: tabelline facili, tabelline difficili o due giocatori.', 'Guarda la moltiplicazione in alto e calcola il risultato.', 'Tieni il dito per un momento sulla carta giusta. Senza fotocamera basta toccare.', 'Si giocano tre round. In due, le carte a sinistra sono di uno e quelle a destra dell’altro.'],
-      tips: ['Una carta sbagliata ti fa aspettare un momento, quindi non avere fretta.', 'Una moltiplicazione che non sapevi torna poco dopo.', 'Anche il robot a volte sbaglia: allora sopra di lui compare un punto interrogativo.', 'In due potete usare anche la tastiera: 1, 2, 3 a sinistra e 4, 5, 6 a destra.'],
+      steps: ['Scegli la versione: facile, difficile, calma o due giocatori. Nella versione calma non c’è tempo.', 'Guarda la moltiplicazione in alto e calcola il risultato.', 'Tieni il dito per un momento sulla carta giusta. Senza fotocamera basta toccare.', 'Si giocano tre round. In due, le carte a sinistra sono di uno e quelle a destra dell’altro.'],
+      tips: ['Dopo una carta sbagliata aspetti un momento e la moltiplicazione si divide in due più facili. Sommale.', 'Se il robot risponde prima, mostra il risultato con i puntini: guarda bene.', 'Una moltiplicazione che non sapevi torna poco dopo.', 'Anche il robot a volte sbaglia: allora sopra di lui compare un punto interrogativo.', 'In due potete usare anche la tastiera: 1, 2, 3 a sinistra e 4, 5, 6 a destra.'],
     },
     prism: {
       name: 'Luce e specchi', how: 'Gira gli specchi e porta la luce al cristallo',

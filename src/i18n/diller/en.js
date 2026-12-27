@@ -219,7 +219,7 @@ export default {
       atom: { kolay: 'Numbers shown: 11 and up', zor: 'Read the card: 13 and up', iyon: 'Ions: 14 and up' },
       gears: { kolay: 'One wheel: 7 and up', zor: 'Two wheels: 10 and up', iki: 'Together: 2 players' },
       prism: { kolay: 'One light: 7 and up', zor: 'Split light: 10 and up', iki: 'Two lights: together' },
-      tug: { kolay: 'Easy tables: 7 and up', zor: 'Hard tables: 9 and up', iki: 'Two players' },
+      tug: { kolay: 'Easy: 7 and up', zor: 'Hard: 9 and up', sakin: 'Calm: no clock', iki: 'Two players' },
       treasure: { kolay: 'Sand island: 8 and up', zor: 'Four quadrants: 11 and up', iki: 'Two players: hidden treasure' },
       cashier: { kolay: 'Exact money: 6+', topla: 'Add prices: 7+', zor: 'Give change: 8+', iki: 'Two players' },
       route: { kolay: 'Four directions: 6 and up', zor: 'Turns: 8 and up', iki: 'Two players' },
@@ -622,8 +622,8 @@ export default {
     tug: {
       name: 'Times Table Tug of War', how: 'Answer first and pull the rope your way',
       about: 'This is a tug of war, but the strength is in your head. Find the answer to the multiplication before your rival and the rope moves towards you. Pull it four steps to win the round and the other side lands in the mud. Play against the robot or a friend.',
-      steps: ['Choose a version: easy tables, hard tables or two players.', 'Look at the multiplication at the top and work out the answer.', 'Hold your finger over the right card for a moment. Without a camera, just tap.', 'There are three rounds. With two players, the cards on the left belong to one player and those on the right to the other.'],
-      tips: ['A wrong card makes you wait for a moment, so do not rush.', 'A question you missed comes back a little later.', 'The robot makes mistakes too, and then a question mark appears above it.', 'Two players can also use the keyboard: 1, 2, 3 for the left player and 4, 5, 6 for the right.'],
+      steps: ['Choose a version: easy, hard, calm or two players. In the calm version there is no clock.', 'Look at the multiplication at the top and work out the answer.', 'Hold your finger over the right card for a moment. Without a camera, just tap.', 'There are three rounds. With two players, the cards on the left belong to one player and those on the right to the other.'],
+      tips: ['After a wrong card you wait a moment, and the question splits into two easier ones. Add them up.', 'If the robot answers first, it shows the result with dots, so take a good look.', 'A question you missed comes back a little later.', 'The robot makes mistakes too, and then a question mark appears above it.', 'Two players can also use the keyboard: 1, 2, 3 for the left player and 4, 5, 6 for the right.'],
     },
     prism: {
       name: 'Light and Mirrors', how: 'Turn the mirrors and bring the light to the crystal',

@@ -219,7 +219,7 @@ export default {
       atom: { kolay: 'Zahlen sichtbar: ab 11 Jahren', zor: 'Karte lesen: ab 13 Jahren', iyon: 'Ionen: ab 14 Jahren' },
       gears: { kolay: 'Ein Rad: ab 7 Jahren', zor: 'Zwei Räder: ab 10 Jahren', iki: 'Gemeinsam: 2 Spieler' },
       prism: { kolay: 'Ein Licht: ab 7 Jahren', zor: 'Geteiltes Licht: ab 10 Jahren', iki: 'Zwei Lichter: gemeinsam' },
-      tug: { kolay: 'Leichte Reihen: ab 7 Jahren', zor: 'Schwere Reihen: ab 9 Jahren', iki: 'Zu zweit' },
+      tug: { kolay: 'Leicht: ab 7', zor: 'Schwer: ab 9', sakin: 'Ruhig: ohne Zeit', iki: 'Zu zweit' },
       treasure: { kolay: 'Sandinsel: ab 8 Jahren', zor: 'Vier Quadranten: ab 11 Jahren', iki: 'Zu zweit: versteckter Schatz' },
       cashier: { kolay: 'Passend: ab 6', topla: 'Addieren: ab 7', zor: 'Wechselgeld: ab 8', iki: 'Zu zweit' },
       route: { kolay: 'Vier Richtungen: ab 6 Jahren', zor: 'Drehungen: ab 8 Jahren', iki: 'Zu zweit' },
@@ -622,8 +622,8 @@ export default {
     tug: {
       name: 'Einmaleins-Duell', how: 'Rechne schneller und zieh das Seil zu dir',
       about: 'Das ist Tauziehen, aber die Kraft steckt im Kopf. Findest du das Ergebnis vor deinem Gegner, wandert das Seil zu dir. Wer es vier Schritte weit zieht, gewinnt die Runde, und der andere landet im Matsch. Spiel gegen den Roboter oder gegen einen Freund.',
-      steps: ['Wähle die Variante: leichte Reihen, schwere Reihen oder zu zweit.', 'Schau dir die Malaufgabe oben an und rechne das Ergebnis aus.', 'Halte den Finger kurz über die richtige Karte. Ohne Kamera genügt ein Tippen.', 'Gespielt werden drei Runden. Zu zweit gehören die linken Karten dem einen, die rechten dem anderen.'],
-      tips: ['Nach einer falschen Karte musst du kurz warten, also nicht hetzen.', 'Eine Aufgabe, die du nicht wusstest, kommt etwas später noch einmal.', 'Auch der Roboter irrt sich manchmal, dann erscheint über ihm ein Fragezeichen.', 'Zu zweit geht es auch mit der Tastatur: links 1, 2, 3 und rechts 4, 5, 6.'],
+      steps: ['Wähle die Variante: leicht, schwer, ruhig oder zu zweit. In der ruhigen Variante läuft keine Zeit.', 'Schau dir die Malaufgabe oben an und rechne das Ergebnis aus.', 'Halte den Finger kurz über die richtige Karte. Ohne Kamera genügt ein Tippen.', 'Gespielt werden drei Runden. Zu zweit gehören die linken Karten dem einen, die rechten dem anderen.'],
+      tips: ['Nach einer falschen Karte wartest du kurz, und die Aufgabe teilt sich in zwei leichtere. Zähle sie zusammen.', 'Ist der Roboter schneller, zeigt er das Ergebnis mit Punkten. Schau genau hin.', 'Eine Aufgabe, die du nicht wusstest, kommt etwas später noch einmal.', 'Auch der Roboter irrt sich manchmal, dann erscheint über ihm ein Fragezeichen.', 'Zu zweit geht es auch mit der Tastatur: links 1, 2, 3 und rechts 4, 5, 6.'],
     },
     prism: {
       name: 'Licht und Spiegel', how: 'Dreh die Spiegel und bring das Licht zum Kristall',
