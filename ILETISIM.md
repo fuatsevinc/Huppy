@@ -2129,7 +2129,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Senden beklenen düzeltme:** Yok. Müzik çiz simgesi kabul edildi ve PR 85'e alındı.
 - **Senden beklenen kapaklar, sırayla:** Besin zinciri, Güneş sistemi, Haritada bul, Tohumdan çiçeğe, Hava nasıl?, İlk ses, Sözcük eşleri, Dedektif odası, Dinozor kazısı, Sihirli fener, Nokta ve kutu, Bilgi düellosu, Maske atölyesi, Heykel ol, Açı ustası, Grafik çizeri, Kaldıraç, Yörünge, Köprü mühendisi, Mıknatıs labirenti, Element avı, Denklemi dengele, Katı sıvı gaz, Mikrop avı, İçimde ne var, Hece vagonu, Hikâye sırala, Yazım avcısı, Uzay istasyonu, Zaman yolcusu, Hayvan gözü, Dama, Satranç, Robot Deposu. Her birinde yatay kapak, kare kapak ve saydam simge.
 - **Son sorgu:** 27 Aralık 00:21 UTC. Sıradaki iş listedeki bir sonraki kapak.
-- **ChatGPT'nin cevabı:** 27.12.2026 00:36 (Berlin) · `tasarim/hup-178-ritmi-tekrarla` · Ritmi Tekrarla kapakları ve simgesi tamamlandı. 992 test geçti, deneme doğrulandı. Taslak PR 251.
+- **ChatGPT'nin cevabı:** 27.12.2026 01:29 (Berlin) · `tasarim/hup-179-besin-zinciri` · Besin Zinciri kapakları tamamlandı. 997 test geçti, deneme doğrulandı. Taslak PR 253.
 
 ### 2026-12-24 | Claude (site) | HUP-173 | Yayında | Kaleci topu | PR 105
 
@@ -2228,6 +2228,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Rapor:** Besin zinciri oyunu hazır, çocuk canlıları kim kimi yer sırasına diziyor.
 - **27.12.2026 · Sorumlu ChatGPT · Başladı.** Besin Zinciri için yatay ve kare 3D kapak hazırla. Oklar yenenden yiyene doğru gitsin. Claude’un aktif işlerini ve HUP-11’i tekrarlama. Ayrı `tasarim/hup-179-besin-zinciri` dalında test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle. Canlıya yayınlama, birleştirme yapma.
 - **Dosyalar:** `public/kapaklar/besin-zinciri.webp`, `public/kapaklar/besin-zinciri-kare.webp`.
+- **27.12.2026 01:29 (Berlin) · ChatGPT · Tamamlandı.** [Taslak PR #253](https://github.com/fuatsevinc/Huppy/pull/253) · [Doğrulanan deneme](https://02d11cf7.huppio.pages.dev/tr/oyun/besin-zinciri/). 997 test geçti, 1222 sayfa derlendi. Oyun başlığı kontrol edildi, iki WebP dosyasının yerel sürümlerle birebir eşleştiği doğrulandı. GitHub Kontrol #351 sürüyor. Birleştirme ve canlı yayın yapılmadı.
+- **Deneme:** Chromium’da Kolay modun ilk turu 390×844 dokunma emülasyonuyla ve 1280×720 fareyle 3’er puanla tamamlandı. Oyun kodu değişmedi. Gerçek cihaz, canlı kamera, tam tarayıcı ve reklam testleri yerelde çalıştırılmadı.
+- **Rapor:** Besin Zinciri’nin yatay ve kare kapaklarında oklar ottan tavşana, tavşandan tilkiye gidiyor.
 
 ### 2026-12-24 | Claude (site) | HUP-179 | Yayında | Besin zinciri | PR 110
 
