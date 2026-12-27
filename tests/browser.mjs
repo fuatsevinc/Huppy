@@ -88,6 +88,11 @@ const jobs = {
     await p.goto(URL_ + '/tr/'); await p.waitForSelector('#benim li'); assert.equal(await p.locator('#benim li').count(), 1); assert.match(await p.getAttribute('#ilk', 'href'), /balon-patlat/); assert.ok(await p.isHidden('#hatirla')); await shot(p, 'favori');
     await p.click('#unut2'); assert.deepEqual(await stored(), []); assert.ok(await p.isHidden('#benim') && await p.isVisible('#evet')); assert.match(await p.getAttribute('#ilk', 'href'), /robot-sapani/); assert.deepEqual(p.outside, []); await p.context().close();
   },
+  async 'favori düğmesi oyunu ana sayfanın başına koyar, ikinci basış çıkarır'() {
+    const p = await open('/tr/oyun/terazi/', { width: 390, height: 844 }), stored = () => p.evaluate(() => Object.keys(localStorage)); assert.deepEqual(await stored(), []); await p.click('#favori'); assert.equal(await p.textContent('#favori span'), texts('tr').ui.favRemove); assert.deepEqual(await stored(), ['favorilerim']); await shot(p, 'favori-dugme');
+    await p.goto(URL_ + '/tr/'); await p.waitForSelector('#benim li[data-id=scale]'); assert.match(await p.getAttribute('#ilk', 'href'), /terazi/); assert.ok(await p.isVisible('#hatirla')); await shot(p, 'favori-ana');
+    await p.goto(URL_ + '/tr/oyun/terazi/'); await p.click('#favori.secili'); assert.deepEqual(await stored(), []); await p.goto(URL_ + '/tr/'); assert.ok(await p.isHidden('#benim')); assert.deepEqual(p.outside, []); await p.context().close();
+  },
   async 'arama oyunu aksansız da bulur, bulamayınca söyler'() {
     const p = await open('/tr/', { width: 390, height: 844 }), seen = p.locator('#hepsi li:visible'); await p.fill('#ara', 'kopuk'); assert.equal(await seen.count(), 1); assert.ok(await p.isHidden('.band >> nth=0') && await p.isHidden('.say')); assert.match(await p.textContent('#bulunan'), /1/);
     await p.fill('#ara', 'qqq'); assert.equal(await seen.count(), 0); assert.equal(await p.textContent('#bulunan'), texts('tr').ui.none); await p.press('#ara', 'Escape'); assert.ok(await p.isVisible('.say'));
