@@ -4508,3 +4508,12 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - **Ne:** Benzer kasa oyunlarıyla karşılaştırma, bütün sürümlerin kameralı ve kamerasız denenmesi, bulunan hataların düzelmesi. Oyunun türü değişmez.
 - **Dosyalar:** `cashier.js`, on dil dosyasında bu oyunun yazıları, `tests/games.test.mjs`.
+
+### 2026-12-27 | Claude (saatlik oyun konuşması) | HUP-292 | Bitti, yayın için GitHub testi bekleniyor | Küçük kasiyer | `claude/kasiyer-gelisim`, PR 288
+
+- **Karşılaştırma:** Learn to Count Money (inceleme), Supermarket Cashier Simulator ve Counting Bills & Coins (mağaza sayfaları). Orada olan, bizde olmayan: bir müşterinin birden çok ürün alması. Kaynaklar PR'da.
+- **Yeni:** "Fiyatları topla" sürümü. Para üstünde yanlıştan sonra işlem yazılır (7 + 3 = 10), iki yanlıştan sonra geri alınacak para halkayla gösterilir.
+- **Düzelen:** Yan telefonda sürüm adı tablayı örtüyordu. Kamerada yakındaki büyük el paralara ve yeşil düğmeye yetişemiyordu. Uzun sürüm adları kesiliyordu.
+- **Testler:** 1031 kural testi, derleme, video ve tarayıcı testinin 33 bölümü geçti; oyunun testleri 30 yinelemede hatasız. `test:reklam` yerelde çalıştırılmadı. Gerçek telefon, kamera ve çocukla denenmedi.
+- **Dosyalar:** `cashier.js`, on dil dosyası, `tests/games.test.mjs`. Resimler değişmedi, yeni görsel gerekmiyor.
+- **Rapor:** Küçük kasiyer'de çocuk artık iki oyuncağın fiyatını toplayabiliyor ve paralara kamerada daha kolay yetişiyor.
