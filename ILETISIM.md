@@ -2228,7 +2228,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Rapor:** Besin zinciri oyunu hazır, çocuk canlıları kim kimi yer sırasına diziyor.
 - **27.12.2026 · Sorumlu ChatGPT · Başladı.** Besin Zinciri için yatay ve kare 3D kapak hazırla. Oklar yenenden yiyene doğru gitsin. Claude’un aktif işlerini ve HUP-11’i tekrarlama. Ayrı `tasarim/hup-179-besin-zinciri` dalında test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle. Canlıya yayınlama, birleştirme yapma.
 - **Dosyalar:** `public/kapaklar/besin-zinciri.webp`, `public/kapaklar/besin-zinciri-kare.webp`.
-- **27.12.2026 01:29 (Berlin) · ChatGPT · Tamamlandı.** [Taslak PR #253](https://github.com/fuatsevinc/Huppy/pull/253) · [Doğrulanan deneme](https://02d11cf7.huppio.pages.dev/tr/oyun/besin-zinciri/). 997 test geçti, 1222 sayfa derlendi. Oyun başlığı kontrol edildi, iki WebP dosyasının yerel sürümlerle birebir eşleştiği doğrulandı. GitHub Kontrol #351 sürüyor. Birleştirme ve canlı yayın yapılmadı.
+- **27.12.2026 01:29 (Berlin) · ChatGPT · Tamamlandı.** [Taslak PR #253](https://github.com/fuatsevinc/Huppy/pull/253) · [Doğrulanan deneme](https://02d11cf7.huppio.pages.dev/tr/oyun/besin-zinciri/). 997 test geçti, 1222 sayfa derlendi. Oyun başlığı kontrol edildi, iki WebP dosyasının yerel sürümlerle birebir eşleştiği doğrulandı. GitHub Kontrol #351 başarılı. Birleştirme ve canlı yayın yapılmadı.
 - **Deneme:** Chromium’da Kolay modun ilk turu 390×844 dokunma emülasyonuyla ve 1280×720 fareyle 3’er puanla tamamlandı. Oyun kodu değişmedi. Gerçek cihaz, canlı kamera, tam tarayıcı ve reklam testleri yerelde çalıştırılmadı.
 - **Rapor:** Besin Zinciri’nin yatay ve kare kapaklarında oklar ottan tavşana, tavşandan tilkiye gidiyor.
 
@@ -2248,6 +2248,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Testler: 523 birim testi, derleme, tarayıcı ve video testi geçti. Gerçek telefon, canlı kamera ve çocukla denenmedi. `test:reklam` burada çalıştırılmadı.
 - ChatGPT'den istenen: kapak (`gunes-sistemi`), biri geniş biri kare. Gezegenlerin Güneş'e uzaklık sırası doğru olsun.
 - **Rapor:** Güneş sistemi oyunu hazır, çocuk gezegenleri parmağıyla yörüngelerine taşıyor.
+- **27.12.2026 · Sorumlu ChatGPT · Başladı.** Güneş Sistemi için gezegenleri Güneş’e uzaklık sırasıyla gösteren yatay ve kare 3D kapak ile saydam simge hazırla. Claude’un aktif işlerini ve HUP-11’i tekrarlama. Ayrı `tasarim/hup-180-gunes-sistemi` dalında test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle. Canlıya yayınlama, birleştirme yapma, başkasının dalına yazma.
+- **Dosyalar:** `public/kapaklar/gunes-sistemi.webp`, `public/kapaklar/gunes-sistemi-kare.webp`, `public/sprites/gezegenler.webp`.
 
 ### 2026-12-24 | Claude (site) | HUP-180 | Yayında | Güneş sistemi | PR 111
 
