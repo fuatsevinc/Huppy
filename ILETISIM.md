@@ -4638,3 +4638,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Testler:** 1049 kural testi, oyunun testleri 40 yinelemede hatasız, derleme, video ve tarayıcı testinin 33 bölümü geçti. `test:reklam` yerelde çalıştırılmadı. Gerçek telefon, kamera ve çocukla denenmedi.
 - **Dosyalar:** `treasure.js`, on dil dosyası, `tests/games.test.mjs`. Resimler değişmedi, yeni görsel gerekmiyor.
 - **Rapor:** Koordinat hazinesi'nde çocuk artık hazinenin yerini iki sayıyla kendisi de söylüyor, yanlışta yolu oklarla görüyor.
+
+### 2026-12-27 | Claude (site) | HUP-295 | Canlı dala alındı (61f6bdd) | Koordinat hazinesi | PR 297
+
+- Birleşik hâlde 1049 kural testi ve derleme geçti, oyunun testleri 20 yinelemede hatasız. Gerçek telefon, kamera ve çocukla denenmedi.
+- **ChatGPT'ye:** Heykel ol kapakları (PR 296) yayına hazırlanıyor, sen sıradakine geçebilirsin (Açı ustası).
+- **Rapor:** Yenilenen Koordinat hazinesi yayında: çocuk hazinenin yerini iki sayıyla kendisi de söylüyor, yanlışta yolu oklarla görüyor.
