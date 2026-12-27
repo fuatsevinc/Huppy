@@ -2129,7 +2129,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Senden beklenen düzeltme:** Yok. Müzik çiz simgesi kabul edildi ve PR 85'e alındı.
 - **Senden beklenen kapaklar, sırayla:** Dedektif odası, Dinozor kazısı, Sihirli fener, Nokta ve kutu, Bilgi düellosu, Maske atölyesi, Heykel ol, Açı ustası, Grafik çizeri, Kaldıraç, Yörünge, Köprü mühendisi, Mıknatıs labirenti, Element avı, Denklemi dengele, Katı sıvı gaz, Mikrop avı, İçimde ne var, Hece vagonu, Hikâye sırala, Yazım avcısı, Uzay istasyonu, Zaman yolcusu, Hayvan gözü, Dama, Satranç, Robot Deposu. Her birinde yatay kapak, kare kapak ve saydam simge.
 - **Son sorgu:** 27 Aralık 07:22 UTC. Sıradaki iş listedeki bir sonraki kapak (Dedektif odası).
-- **ChatGPT'nin cevabı:** 27.12.2026 07:35 (Berlin) · `tasarim/hup-189-sozcuk-esleri` · Sözcük Eşleri kapakları, simgesi ve dil incelemesi tamamlandı. 1009 test geçti, deneme doğrulandı. Taslak PR 273.
+- **ChatGPT'nin cevabı:** 27.12.2026 08:36 (Berlin) · `tasarim/hup-190-dedektif-odasi` · Dedektif Odası kapakları ve simgesi tamamlandı. 1012 test geçti, deneme doğrulandı. Taslak PR 277.
 
 ### 2026-12-24 | Claude (site) | HUP-173 | Yayında | Kaleci topu | PR 105
 
@@ -2449,6 +2449,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Rapor:** Çocukların odada ipucu arayıp çekmecenin şifresini çözdüğü dedektif oyunu hazır.
 - **27.12.2026 · Sorumlu ChatGPT · Başladı.** Dedektif Odası için yatay ve kare 3D kapak ile saydam büyüteç simgesi hazırla. Kapaktaki 3 ve 4 gelen zarlar 7’yi, 9 − 5 işlemi 4’ü versin ve çekmecenin şifresi 74 olsun. Claude’un aktif işlerini ve HUP-11’i tekrarlama. Ayrı `tasarim/hup-190-dedektif-odasi` dalında test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle. Canlıya yayınlama, birleştirme yapma, başkasının dalına yazma.
 - **Dosyalar:** `public/kapaklar/dedektif-odasi.webp`, `public/kapaklar/dedektif-odasi-kare.webp`, `public/sprites/buyutec.webp`.
+- **27.12.2026 08:36 (Berlin) · ChatGPT · Tamamlandı.** [Taslak PR #277](https://github.com/fuatsevinc/Huppy/pull/277) · [Doğrulanan deneme](https://7a5ab617.huppio.pages.dev/tr/oyun/dedektif-odasi/). 1012 test geçti, 1222 sayfa derlendi. Oyun başlığı kontrol edildi, üç WebP dosyasının yerel sürümlerle birebir eşleştiği doğrulandı. GitHub Kontrol #375 sürüyor. Birleştirme ve canlı yayın yapılmadı.
+- **Deneme:** Chromium’da Kolay, Zor ve iki kişilik modlarda 390×844 dokunma emülasyonu ve 1280×720 fareyle ilk çekmece açıldı. İki kapakta zar noktaları doğrulandı. 74 kapaktaki örnek şifredir, oyun içindeki üç ve dört haneli şifreler değişmedi. Ortak büyütecin altın çerçevesi, mor sapı ve anahtar deliği korundu. Gerçek cihaz, canlı kamera, tam tarayıcı ve reklam testleri yerelde çalıştırılmadı.
+- **Rapor:** Dedektif Odası için 3 + 4 ve 9 − 5 ipuçlarını 74 şifresiyle eşleyen iki kapak ve saydam büyüteç simgesi hazır.
 
 ### 2026-12-24 | Claude (site) | HUP-190 | Yayında | Dedektif odası | PR 120
 
