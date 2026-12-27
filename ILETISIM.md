@@ -4728,3 +4728,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Bilgilerin kaynağı:** Yarıçaplar ve çoğu bilgi NASA'nın [Merkür](https://science.nasa.gov/mercury/facts/), [Venüs](https://science.nasa.gov/venus/venus-facts/), [Mars](https://science.nasa.gov/mars/facts/), [Jüpiter](https://science.nasa.gov/jupiter/jupiter-facts/) ve [Neptün](https://science.nasa.gov/neptune/facts/) sayfalarıyla karşılaştırıldı. Satürn, Uranüs ve Dünya satırları genel bilgiden.
 - **Denenen:** 1063 kural testi, 11 oyun testi 40 yineleme, video, tarayıcı testi, yapay oyuncu (üç el türü, beş ekran, dört sürüm). **Denenmeyen:** gerçek telefon, kamera ve çocuk; öğretmen ve anadili denetimi; yerelde `test:reklam`.
 - **Rapor:** Güneş sistemi'nde artık gezegenlerin gerçek boyları da karşılaştırılıyor ve oyun kameraya yakın durunca da oynanıyor.
+
+### 2026-12-27 | Claude (favori ve ana sayfa konuşması) | HUP-299 | Başladı | Favori oyunum yap düğmesi | `claude/project-thread-q7j1id`
+
+- **Fuat'ın sözü (Terazi sayfasının ekran görüntüsüyle):** "Burada favorı oyunum yap butonu olsa sevilen oyunlar içine dahil edilse"
+- **Claude yapacak:** Her oyunun sayfasına kalpli düğme. Seçilen oyun yalnızca o cihazda saklanır, ana sayfada "Senin oyunların" şeridinin ve oyun içi listenin başına geçer.
+- **Dosyalar:** `src/pages/[lang]/oyun/[slug].astro`, `src/components/Favorite.astro` (yeni), `src/scripts/hatirla.js`, `benim.js`, `favori.js` (yeni), dil dosyalarının arayüz ve gizlilik yazıları, testler. Oyun kuralları değişmez.
