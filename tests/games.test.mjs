@@ -44,7 +44,7 @@ import { holds as spanHolds, plan as spanPlan } from '../src/engine/truss.js';
 import { fall, MODES as ORBIT_MODES, newOrbits, ROUNDS as ORBIT_ROUNDS } from '../src/engine/orbit.js';
 import { MODES as LEVER_MODES, newLevers, ROUNDS as LEVER_ROUNDS, sides, spotsOf } from '../src/engine/lever.js';
 import { helpers, MODES as GRAPH_MODES, newGraphs, ROUNDS as GRAPH_ROUNDS } from '../src/engine/graph.js';
-import { newAngles, ROUNDS as ANGLE_ROUNDS, RULES as ANGLES, worth } from '../src/engine/angle.js';
+import { newAngles, readCards, ROUNDS as ANGLE_ROUNDS, RULES as ANGLES, worth } from '../src/engine/angle.js';
 import { LEAST as LEAST_NOTES, RULES as STATUES } from '../src/engine/statue.js';
 import { newMasks, PARTS, RULES as MASK_RULES } from '../src/engine/mask.js';
 import { FACTS as QUESTIONS, RULES as FACT_RULES, wrapText } from '../src/engine/facts.js';
@@ -3237,7 +3237,7 @@ test('açı ustası: sorular doğrudur, eksik açı toplamı tamamlar', () => {
 });
 
 test('açı ustası: doğru açı üç puan, uzak açı puan vermez, sekiz soruda biter', () => {
-  for (const mode in ANGLES) { const s = angler(mode), { g } = s; for (let k = 0; k < ANGLE_ROUNDS; k++) { const Q = g.angle_; assert.equal(Q.k, k); assert.equal(Q.dir, k % 2 ? -1 : 1); openTo(s, Q.want); assert.equal(Q.phase, 'show'); assert.equal(Q.n, 3, `${mode} ${Q.want} ${Q.a}`); s.step(200); } assert.ok(g.over); assert.equal(g.score, 24); }
+  for (const mode in ANGLES) if (mode !== 'oku') { const s = angler(mode), { g } = s; for (let k = 0; k < ANGLE_ROUNDS; k++) { const Q = g.angle_; assert.equal(Q.k, k); assert.equal(Q.dir, k % 2 ? -1 : 1); openTo(s, Q.want); assert.equal(Q.phase, 'show'); assert.equal(Q.n, 3, `${mode} ${Q.want} ${Q.a}`); s.step(200); } assert.ok(g.over); assert.equal(g.score, 24); }
   const s = angler('goz'), Q = s.g.angle_; openTo(s, Q.want > 90 ? Q.want - 40 : Q.want + 40); assert.equal(Q.n, 0); assert.equal(s.g.score, 0); s.step(200); assert.equal(s.g.angle_.k, 1);
 });
 
@@ -3256,7 +3256,36 @@ test('açı ustası: kamerada duran parmak cevap verir, gezen ve kaybolan vermez
 
 test('açı ustası: iletki, tabela ve yazı her ekranda sığar, on dilin yazıları tamdır', async () => {
   for (const [W, H] of [[1280, 720], [1280, 640], [1280, 590], [960, 720], [640, 1280], [720, 1280], [640, 960], [720, 960]]) { const s = angler('eksik', W, H), { g } = s, P = g.anglePlace(), m = `${W}x${H}`; assert.ok(P.v.x - P.R * 1.2 >= 0 && P.v.x + P.R * 1.2 <= W && P.v.y + P.R * .1 < H * .896, `${m} iletki`); assert.ok(P.v.y - P.R * 1.2 > P.text.y + P.text.z * .5, `${m} üst`); assert.ok(P.R > g.U * .31, `${m} küçük ${P.R / g.U}`); const S = P.sign; assert.ok(S.x + S.r * 1.15 <= W && S.y - S.r > P.text.y + P.text.z * .5, `${m} tabela`); for (let a = 0; a <= 180; a += 5) { const p = g.angleAt(a, 1.12); assert.ok(Math.abs(p.x - S.x) > S.r * 1.15 || Math.abs(p.y - S.y) > S.r, `${m} tabela ve iletki`); } g.angleSpots().forEach((a, i, L) => L.slice(i + 1).forEach(b => assert.ok(Math.hypot(a.x - b.x, a.y - b.y) > g.U * .1))); assert.equal(g.turned(H, W).angle_, g.angle_); }
-  const find = o => o?.angleWords ? o : o && typeof o === 'object' ? Object.values(o).map(find).find(Boolean) : null; for (const l of ['tr', 'de', 'en', 'fr', 'es', 'it', 'nl', 'pt', 'vi', 'ja']) { const w = find({ ...(await import(`../src/i18n/diller/${l}.js`)) }).angleWords; assert.equal(w.length, 9, l); for (const i of [0, 1, 6]) assert.ok(w[i].includes('{n}'), l); }
+  const find = o => o?.angleWords ? o : o && typeof o === 'object' ? Object.values(o).map(find).find(Boolean) : null; for (const l of ['tr', 'de', 'en', 'fr', 'es', 'it', 'nl', 'pt', 'vi', 'ja']) { const w = find({ ...(await import(`../src/i18n/diller/${l}.js`)) }).angleWords; assert.equal(w.length, 14, l); for (const i of [0, 1, 6]) assert.ok(w[i].includes('{n}'), l); }
+});
+
+test('açı ustası: okuma kartlarında doğrusu ve öbür sıranın sayısı vardır, ilk seçişte üç puan gelir', () => {
+  for (let a = 20; a <= 160; a += 5) if (a !== 90) for (let i = 0; i < 20; i++) { const c = readCards(a); assert.equal(new Set(c).size, 3); assert.ok(c.includes(a) && c.includes(180 - a) && c.every(n => n >= 10 && n <= 170), `${a} ${c}`); }
+  const s = angler('oku'), { g, t } = s, pick = n => { const c = g.angleSpots().find(c => c.n === n); t.press(1, c.x, c.y); s.step(2); t.release(1); s.step(2); };
+  s.step(30); let Q = g.angle_; assert.equal(g.angleWord(), ORGAN_T.angleWords[9]); pick(180 - Q.want); assert.equal(Q.phase, 'plan'); assert.equal(g.angleWord(), ORGAN_T.angleWords[10], 'öbür sıra anlatılır'); assert.equal(g.angleSpots().length, 2); pick(Q.want); assert.equal(Q.n, 1);
+  for (let k = 1; k < ANGLE_ROUNDS; k++) { s.step(230); Q = g.angle_; assert.equal(Q.k, k); pick(Q.want); assert.equal(Q.n, 3); assert.equal(Q.view, Q.want); } s.step(230); assert.ok(g.over); assert.equal(g.score, 22);
+  const b = angler('oku'), q = b.g.angle_; b.step(30); for (let i = 0; i < 2; i++) { const c = b.g.angleSpots().find(c => c.n !== q.want); b.t.press(1, c.x, c.y); b.step(2); b.t.release(1); b.step(2); } assert.equal(q.phase, 'show'); assert.equal(q.n, 0);
+});
+
+test('açı ustası: okumada kart parmak durunca seçilir, eski yerinde kalan parmak yeni soruyu okumadan cevaplamaz', () => {
+  const g = new Game('angles', 1280, 720, null, { mode: 'oku' }), h = { hs: 90, l: [] }, at = p => { h.l = Array.from({ length: 21 }, () => ({ x: p.x, y: p.y })); }, go = n => { for (let i = 0; i < n; i++) g.update(1 / 60, [h]); }; at({ x: 640, y: 300 }); g.wait = 0; go(60);
+  const Q = g.angle_, c = g.angleSpots().find(c => c.n === Q.want); at(c); go(40); assert.equal(Q.phase, 'plan'); h.lost = true; go(20); assert.ok(Q.hold > .4, 'kısa kayıp beklemeyi silmez'); h.lost = false; go(45); assert.equal(Q.n, 3);
+  const e = new Game('angles', 720, 1280, null, { mode: 'oku' }), mid = e.anglePlace().cards[1]; e.wait = 0; at(mid); for (let i = 0; i < 150; i++) e.update(1 / 60, [h]); assert.equal(e.angle_.miss.length + e.angle_.got.length, 0, 'ilk soruda kartın yerinde duran parmak'); at(c);
+  while (g.angle_.k === 0) go(1); go(150); assert.equal(g.angle_.phase, 'plan', 'duran parmak'); assert.equal(g.angle_.miss.length, 0); at({ x: 640, y: 300 }); go(5); at(g.angleSpots().find(c => c.n === g.angle_.want)); go(80); assert.equal(g.angle_.n, 3);
+});
+
+test('açı ustası: kamerada önceki cevapta duran parmak yeni soruda çeneyi tutmaz, kısa kayıp beklemeyi silmez', () => {
+  const g = new Game('angles', 1280, 720, null, { mode: 'kur' }), h = { hs: 90, l: [] }, at = p => { h.l = Array.from({ length: 21 }, () => ({ x: p.x, y: p.y })); }, go = n => { for (let i = 0; i < n; i++) g.update(1 / 60, [h]); }; at({ x: 60, y: 60 }); g.wait = 0; go(40); at(g.angleAt(g.angle_.want, .8)); go(50); h.lost = true; go(20); assert.ok(g.angle_.hold > .1); h.lost = false; go(100); assert.equal(g.angle_.phase, 'show');
+  while (g.angle_.k === 0) go(1); go(150); assert.ok(g.angle_.rest); assert.equal(g.angle_.phase, 'plan'); at(g.angleAt(g.angle_.want, .8)); go(170); assert.equal(g.angle_.phase, 'show'); assert.equal(g.angle_.n, 3);
+});
+
+test('açı ustası: kamerada büyük el küçük açılara da yetişir, okuma kartları her ekranda sığar', () => {
+  for (const [W, H] of [[1280, 720], [960, 720], [640, 1280], [720, 1280], [640, 960], [720, 960]]) for (const cam of [true, false]) { const g = new Game('angles', W, H, null, { mode: 'oku', touch: !cam }), m = `${W}x${H} ${cam}`; g.wait = 0; for (let i = 0; i < 60; i++) g.update(1 / 60, [{ hs: 90, l: Array.from({ length: 21 }, () => ({ x: W / 2, y: 5 })) }]); const P = g.anglePlace(), low = H - g.U * .4; if (cam) assert.ok(Math.asin((P.v.y - low) / (P.R * 1.6)) * 180 / Math.PI < 20, `${m} küçük açı`);
+    for (const c of P.cards) { assert.ok(c.x - c.w / 2 >= 0 && c.x + c.w / 2 <= W && c.y - c.h / 2 > g.U * .15, `${m} sığar`); if (cam) assert.ok(c.y - c.h * .25 < low, `${m} kart yüksekliği`); for (let a = 0; a <= 180; a += 5) { const p = g.angleAt(a, 1.12); assert.ok(Math.abs(p.x - c.x) > c.w / 2 || Math.abs(p.y - c.y) > c.h / 2, `${m} iletki ${a}`); } } P.cards.slice(1).forEach((c, i) => assert.ok(Math.abs(c.x - P.cards[i].x) > c.w || Math.abs(c.y - P.cards[i].y) > c.h, `${m} ayrı`)); }
+});
+
+test('açı ustası: cevaptan sonra eksik açının işlemi ya da açının adı yazar', () => {
+  const s = angler('eksik'), Q = s.g.angle_; openTo(s, Q.want); assert.ok(s.g.angleWord().endsWith(`${Q.sum} − ${Q.given.join(' − ')} = ${Q.want}°`)); const k = angler('kur'), q = k.g.angle_; openTo(k, q.want); assert.ok(k.g.angleWord().endsWith(ORGAN_T.angleWords[q.want < 90 ? 11 : q.want > 90 ? 13 : 12]));
 });
 
 // --- Grafik çizeri ---

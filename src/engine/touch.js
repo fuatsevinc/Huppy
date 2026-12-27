@@ -73,7 +73,7 @@ export class Touch {
     // Sapanda oklar imleci değil, lastiği çeker; Enter bırakır.
     if (g.id === 'sling') { const a = [...this.held].map(k => ARROWS[k]).filter(Boolean), c = this.cur; g.arrow = a.length ? { x: a.reduce((s, v) => s + v[0], 0), y: a.reduce((s, v) => s + v[1], 0) } : null; g.fire_ = !!c?.hit; if (c) { c.hit = false; pts.splice(0, pts.length, ...pts.filter(p => p !== c)); } }
     // Açı ustasında oklar çeneyi döndürür, kaldıraçta robotu ya da desteği kaydırır, yörüngede hız okunu çeker; Enter cevap verir.
-    if (g.id === 'angles' || g.id === 'lever' || g.id === 'orbit') { const a = [...this.held].map(k => ARROWS[k]).filter(Boolean), c = this.cur; g.arrow = a.length ? { x: a.reduce((s, v) => s + v[0], 0), y: a.reduce((s, v) => s + v[1], 0) } : null; g.fire_ = !!c?.hit; if (c) { c.hit = false; pts.splice(0, pts.length, ...pts.filter(p => p !== c)); } }
+    if (g.id === 'angles' && !g.angle_?.cards || g.id === 'lever' || g.id === 'orbit') { const a = [...this.held].map(k => ARROWS[k]).filter(Boolean), c = this.cur; g.arrow = a.length ? { x: a.reduce((s, v) => s + v[0], 0), y: a.reduce((s, v) => s + v[1], 0) } : null; g.fire_ = !!c?.hit; if (c) { c.hit = false; pts.splice(0, pts.length, ...pts.filter(p => p !== c)); } }
     // Mikrop avında mercek ekrana dokunarak da yaklaşır; düğmeye basan parmak merceği oynatmaz.
     if (g.id === 'germs') { const w = this.wheel; this.wheel = 0; pts.splice(0, pts.length, ...g.germsTouch([...pts], this.held, w, dt, !!this.cur?.on)); }
     if (DUO.has(g.id)) { const sum = ks => ks.filter(k => this.held.has(k)).reduce((s, k) => ({ x: s.x + ARROWS[k][0], y: s.y + ARROWS[k][1] }), { x: 0, y: 0 }); g.pushed = [sum(['w', 'a', 's', 'd']), sum(['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'])]; }
