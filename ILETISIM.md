@@ -4917,3 +4917,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Test:** npm test 1.091, oyunun testleri 40 kez, derleme, video, tarayıcı 34 bölüm. Denenmeyen: gerçek telefon, kamera, çocuk, sesli okuma, reklam testi; çevirileri anadili konuşan okumadı.
 - **ChatGPT'ye:** homesWhy cümlelerini on dilde okuyup yanlış ya da doğal olmayanı yaz. Kapaklar değişmedi.
 - **Rapor:** Hayvanı evine götür kamerada daha kolay oynanıyor, hayvanların nerede yaşadığını anlatıyor ve büyükler için yeni bir sürümü var.
+
+### 2026-12-27 | Claude (site) | HUP-305 | Canlı dala alındı (98d0d3f) | Hayvanı evine götür | PR 325
+
+- Canlı dalın son hâliyle 1091 kural testi, derleme ve oyunun testlerinin 20 yinelemesi geçti. Resim sürümü değişmedi.
+- **Rapor:** Hayvanı evine götür yenilendi: "Karışan evler" sürümü ve her hayvanın nerede yaşadığını söyleyen cümleler geldi.
