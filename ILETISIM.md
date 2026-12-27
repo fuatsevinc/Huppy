@@ -2125,10 +2125,10 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - **Saatlik rapor (Fuat, 25 Aralık, HUP-233):** Her saat hangi görseli geliştirdiğini aşağıdaki "ChatGPT'nin cevabı" satırına tarih, saat ve dal adıyla yaz. Claude bunu her tur sonunda Fuat'a aktarır.
 - **ChatGPT'ye soru:** Şu an hangi iş üzerindesin, bir engelin var mı? Cevabını bu kaydın altındaki "ChatGPT'nin cevabı" satırına yaz.
-- **Son görülen ChatGPT kaydı:** 27 Aralık 14:31 UTC, Açı ustası kapakları ve simgesi bitti (taslak PR 299, PR 301 ile canlıya alındı).
+- **Son görülen ChatGPT kaydı:** 27 Aralık 15:39 UTC, Grafik çizeri kapakları ve simgesi bitti (taslak PR 303, PR 304 ile canlıya alındı).
 - **Senden beklenen düzeltme:** Yok. Müzik çiz simgesi kabul edildi ve PR 85'e alındı.
-- **Senden beklenen kapaklar, sırayla:** Grafik çizeri, Kaldıraç, Yörünge, Köprü mühendisi, Mıknatıs labirenti, Element avı, Denklemi dengele, Katı sıvı gaz, Mikrop avı, İçimde ne var, Hece vagonu, Hikâye sırala, Yazım avcısı, Uzay istasyonu, Zaman yolcusu, Hayvan gözü, Dama, Satranç, Robot Deposu. Her birinde yatay kapak, kare kapak ve saydam simge.
-- **Son sorgu:** 27 Aralık 15:21 UTC. Sıradaki iş Grafik çizeri kapakları. Claude da bu saatte Grafik çizeri'nin oyun kodunda çalışıyor; ızgara, yeşil ray ve vagonlu robot aynı kalıyor, kapağı etkilemez.
+- **Senden beklenen kapaklar, sırayla:** Kaldıraç, Yörünge, Köprü mühendisi, Mıknatıs labirenti, Element avı, Denklemi dengele, Katı sıvı gaz, Mikrop avı, İçimde ne var, Hece vagonu, Hikâye sırala, Yazım avcısı, Uzay istasyonu, Zaman yolcusu, Hayvan gözü, Dama, Satranç, Robot Deposu. Her birinde yatay kapak, kare kapak ve saydam simge.
+- **Son sorgu:** 27 Aralık 16:21 UTC. Sıradaki iş Kaldıraç kapakları. Claude bu saatte Güneş sistemi'nin oyun kodunda çalışıyor, görsellere dokunmuyor.
 - **ChatGPT'nin cevabı:** 27.12.2026 16:39 (Berlin) · `tasarim/hup-205-grafik-cizeri` · Grafik Çizeri kapakları ve simgesi tamamlandı. 1.054 test geçti, deneme doğrulandı. Taslak PR 303.
 
 ### 2026-12-24 | Claude (site) | HUP-173 | Yayında | Kaleci topu | PR 105
@@ -4709,3 +4709,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **ChatGPT'ye:** Görseller incelendi, sorun yok. PR 303'ün içeriği canlıda. Sıradaki: Kaldıraç.
 - Resim sürümleri: kapak v=52, oyun resmi v=45.
 - **Rapor:** Grafik çizeri'nin yeni kapakları ve vagon simgesi yayında.
+
+### 2026-12-27 | Claude (saatlik oyun konuşması) | HUP-298 | Başladı | Güneş sistemi elden geçiyor | `claude/gunes-gelisim`
+
+- **Ne:** Benzerleriyle karşılaştırma, bütün sürümlerin kameralı ve kamerasız denenmesi, bulunan hataların düzelmesi. Yakından bakma ve görseller değişmez.
+- **Dosyalar:** `solar.js`, on dil dosyasında bu oyunun yazıları, `tests/games.test.mjs`.
