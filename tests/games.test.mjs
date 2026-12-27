@@ -2885,7 +2885,8 @@ test('nokta ve kutu: her bahçenin dört çiti vardır, on dilin yazıları haz�
 });
 
 test('nokta ve kutu: zor robot kolayı açıkça yener, hazır bahçeyi almadan geçmez', () => {
-  let won = 0; for (let i = 0; i < 200; i++) { const p = boxMatch('zor', 'kolay', i % 2); if (p[0] > p[1]) won++; } assert.ok(won > 160, String(won));
+  // Zor robot maçların %87,7'sini alır (347 bin maçta ölçüldü). 200 maçta şans payı büyüktü, 2000 maçta %82,5 sınırına şansla inilmez.
+  let won = 0; for (let i = 0; i < 2000; i++) { const p = boxMatch('zor', 'kolay', i % 2); if (p[0] > p[1]) won++; } assert.ok(won > 1650, String(won));
   const F = fences(3, 3), up = F.map(() => 0), four = F.map((f, i) => [f, i]).filter(([f]) => f.boxes.includes(0)).map(([, i]) => i); four.slice(0, 3).forEach(i => { up[i] = 1; }); for (let i = 0; i < 40; i++) assert.equal(robotFence('zor', F, up, 9), four[3]); assert.equal(gift(F, F.map(() => 0), 9, 0), 0); const two = F.map(() => 0); four.slice(0, 2).forEach(i => { two[i] = 1; }); assert.ok(gift(F, two, 9, four[2]) >= 1);
 });
 
