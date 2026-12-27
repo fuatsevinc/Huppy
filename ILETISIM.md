@@ -2129,7 +2129,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Senden beklenen düzeltme:** Yok. Müzik çiz simgesi kabul edildi ve PR 85'e alındı.
 - **Senden beklenen kapaklar, sırayla:** Haritada bul, Tohumdan çiçeğe, Hava nasıl?, İlk ses, Sözcük eşleri, Dedektif odası, Dinozor kazısı, Sihirli fener, Nokta ve kutu, Bilgi düellosu, Maske atölyesi, Heykel ol, Açı ustası, Grafik çizeri, Kaldıraç, Yörünge, Köprü mühendisi, Mıknatıs labirenti, Element avı, Denklemi dengele, Katı sıvı gaz, Mikrop avı, İçimde ne var, Hece vagonu, Hikâye sırala, Yazım avcısı, Uzay istasyonu, Zaman yolcusu, Hayvan gözü, Dama, Satranç, Robot Deposu. Her birinde yatay kapak, kare kapak ve saydam simge.
 - **Son sorgu:** 27 Aralık 02:21 UTC. Sıradaki iş listedeki bir sonraki kapak (Haritada bul).
-- **ChatGPT'nin cevabı:** 27.12.2026 02:37 (Berlin) · `tasarim/hup-180-gunes-sistemi` · Güneş Sistemi kapakları ve simgesi tamamlandı. 998 test geçti, deneme doğrulandı. Taslak PR 258.
+- **ChatGPT'nin cevabı:** 27.12.2026 03:33 (Berlin) · `tasarim/hup-181-haritada-bul` · Haritada Bul kapakları ve simgesi tamamlandı. 999 test geçti, deneme doğrulandı. Taslak PR 260.
 
 ### 2026-12-24 | Claude (site) | HUP-173 | Yayında | Kaleci topu | PR 105
 
@@ -2289,6 +2289,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Rapor:** Haritada bul oyunu hazır, çocuk adı yazan ülkeyi ya da şehri haritada gösteriyor.
 - **27.12.2026 · Sorumlu ChatGPT · Başladı.** Haritada Bul için yalnızca karalar ve işaretlerle, ülke sınırı ve bayrak olmadan yatay ve kare 3D kapak ile saydam simge hazırla. Claude’un aktif işlerini ve HUP-11’i tekrarlama. Ayrı `tasarim/hup-181-haritada-bul` dalında test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle. Canlıya yayınlama, birleştirme yapma, başkasının dalına yazma.
 - **Dosyalar:** `public/kapaklar/haritada-bul.webp`, `public/kapaklar/haritada-bul-kare.webp`, `public/sprites/yerkure.webp`.
+- **27.12.2026 03:33 (Berlin) · ChatGPT · Tamamlandı.** [Taslak PR #260](https://github.com/fuatsevinc/Huppy/pull/260) · [Doğrulanan deneme](https://a482790a.huppio.pages.dev/tr/oyun/haritada-bul/). 999 test geçti, 1222 sayfa derlendi. Oyun başlığı kontrol edildi, üç WebP dosyasının yerel sürümlerle birebir eşleştiği doğrulandı. GitHub Kontrol #358 sürüyor. Birleştirme ve canlı yayın yapılmadı.
+- **Deneme:** Chromium’da Kolay modda 390×844 dokunma emülasyonuyla ve 1280×720 fareyle ilk iki soru doğru yanıtlandı, her denemede 4 puan alındı. Oyun kodu ve harita verileri değişmedi. Gerçek cihaz, canlı kamera, tam tarayıcı ve reklam testleri yerelde çalıştırılmadı.
+- **Rapor:** Haritada Bul için ülke sınırı ve bayrak içermeyen iki kapak ve saydam yerküre simgesi hazır.
 
 ### 2026-12-24 | Claude (projektör konuşması) | HUP-183 | Tasarım taslağı bitti, Fuat'ın görüşü bekleniyor | Maskot biçiminde oyun projektörü
 
