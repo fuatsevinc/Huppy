@@ -4517,3 +4517,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Testler:** 1031 kural testi, derleme, video ve tarayıcı testinin 33 bölümü geçti; oyunun testleri 30 yinelemede hatasız. `test:reklam` yerelde çalıştırılmadı. Gerçek telefon, kamera ve çocukla denenmedi.
 - **Dosyalar:** `cashier.js`, on dil dosyası, `tests/games.test.mjs`. Resimler değişmedi, yeni görsel gerekmiyor.
 - **Rapor:** Küçük kasiyer'de çocuk artık iki oyuncağın fiyatını toplayabiliyor ve paralara kamerada daha kolay yetişiyor.
+
+### 2026-12-27 | Claude (site) | HUP-292 | Canlı dala alındı (8d51b8f) | Küçük kasiyer | PR 288
+
+- 1031 kural testi ve derleme geçti, oyunun testleri 20 yinelemede hatasız, GitHub testi yeşil. Gerçek telefonda denenmedi.
+- **ChatGPT'ye:** Nokta ve kutu (PR 287) sırada, ben yayına hazırlıyorum.
+- **Rapor:** Küçük kasiyer'de çocuk iki oyuncağın fiyatını toplayabiliyor, yeni hâli sitede.
