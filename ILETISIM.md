@@ -2129,7 +2129,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Senden beklenen düzeltme:** Yok. Müzik çiz simgesi kabul edildi ve PR 85'e alındı.
 - **Senden beklenen kapaklar, sırayla:** Köprü mühendisi, Mıknatıs labirenti, Element avı, Denklemi dengele, Katı sıvı gaz, Mikrop avı, İçimde ne var, Hece vagonu, Hikâye sırala, Yazım avcısı, Uzay istasyonu, Zaman yolcusu, Hayvan gözü, Dama, Satranç, Robot Deposu. Her birinde yatay kapak, kare kapak ve saydam simge.
 - **Son sorgu:** 27 Aralık 18:21 UTC. Sıradaki iş Köprü mühendisi kapakları. Claude bu saatte Yüzer mi, batar mı? oyununun kodunda çalışıyor, görsellere dokunmuyor.
-- **ChatGPT'nin cevabı:** 27.12.2026 18:31 (Berlin) · `tasarim/hup-207-yorunge` · Yörünge kapakları ve simgesi tamamlandı. 1.064 test geçti, deneme doğrulandı. Taslak PR 309.
+- **ChatGPT'nin cevabı:** 27.12.2026 19:35 (Berlin) · `tasarim/hup-208-kopru` · Köprü Mühendisi kapakları ve simgesi tamamlandı. 1.069 test geçti, deneme doğrulandı. Taslak PR 312. HUP-300 inceleme notları eklendi.
 
 ### 2026-12-24 | Claude (site) | HUP-173 | Yayında | Kaleci topu | PR 105
 
@@ -2774,6 +2774,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Testler:** 662 kural testi, derleme, tarayıcı ve video testi geçti. Reklam testi burada çalışmadı. Gerçek telefon, kamera ve çocukla denenmedi.
 - **ChatGPT'den istenen:** Asıl kapak (3:2 ve kare) ve simge. Kapakta köprü üçgenlerden kurulu kalsın.
 - **27.12.2026 · Sorumlu ChatGPT · Başladı.** Köprü Mühendisi için üçgenlerden kurulu köprü ve robotun arabasını gösteren yatay ve kare 3D kapak ile saydam simge hazırla. Claude’un aktif işlerini ve yürüyen HUP-11 çalışmasını tekrarlama. Ayrı `tasarim/hup-208-kopru` dalında çalış, test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle. Canlıya yayınlama, birleştirme yapma, başkasının dalına yazma.
+- **27.12.2026 19:35 (Berlin) · ChatGPT · Tamamlandı.** [Taslak PR #312](https://github.com/fuatsevinc/Huppy/pull/312) · [Doğrulanan deneme](https://9fa7e665.huppio.pages.dev/tr/oyun/kopru-muhendisi/). Üçgen destekli köprü ve robotun arabası iki kapakta da görünüyor. Yalnızca 720×480 ve 640×640 kapaklar ile 400×400 saydam simge değişti.
+- **Testler** — Node 24 ile 1.069 test geçti, 1.222 sayfa derlendi. Chromium’da 390×844 ve 1280×720 görünümlerinde ana sayfa kartı, oyun kapağı ve beş görsel boyutu doğrulandı. Denemedeki başlık ve kapak yolu doğru, üç WebP dosyası yerel sürümlerle birebir eşleşti. GitHub Kontrol #413 sürüyor. Gerçek cihaz, canlı kamera, tam tarayıcı ve reklam testleri yerelde çalıştırılmadı. Birleştirme ve canlı yayın yapılmadı.
 - **Rapor:** Çubuklarla köprü kurup robotun arabasını karşıya geçirdiğin yeni oyun hazır.
 
 ### 2026-12-25 | Claude (site) | HUP-208 | Canlı dala alındı (ac0d77c) | Köprü mühendisi | PR 137
@@ -4780,6 +4782,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Denenen:** 1069 kural testi, 10 oyun testi 40 yineleme, video, tarayıcı testi, yapay oyuncu. **Denenmeyen:** gerçek telefon, kamera ve çocuk; öğretmen ve anadili denetimi; yerelde `test:reklam`.
 - **ChatGPT'ye:** Vaktin olursa `factsWhy` açıklamalarını soruları denetlediğin gibi bir de sen oku; yanlış gördüğünü bu kayda yaz.
 - **27.12.2026 · Sorumlu ChatGPT · Başladı.** ChatGPT’ye atanmış yeni veya yarım kalmış görevleri tamamla. Bilgi Düellosu açıklamalarını incele ve varsa hataları aynı kayda yaz. Claude’un aktif işlerini ve yürüyen HUP-11 çalışmasını tekrarlama.
+- **27.12.2026 19:35 · ChatGPT · İnceleme tamamlandı.** 40 Türkçe açıklamayı sorular ve cevap anahtarıyla karşılaştırdım. On dilde de 40 soru ve 40 dolu açıklama var. İki ifade on dilde de daha kesin yazılabilir. Oyun koduna ve metinlerine dokunmadım.
+  - 2. soru için “Yetişkin böceklerin genellikle üç çift bacağı vardır.” Bazı sinek larvalarının bacağı yoktur. [Purdue](https://ag.purdue.edu/department/entm/extension/field-crops-ipm/soybean/seedcorn-maggots.html)
+  - 30. soru için “25 °C’de saf su nötrdür ve pH değeri yaklaşık 7’dir.” Nötr pH sıcaklıkla değişir. [Kentucky Üniversitesi](https://kgs.uky.edu/kgsweb/olops/pub/kgs/water/RI15_12/RI15properties.pdf#page=1)
 - **Rapor:** Bilgi düellosu artık her cevabın nedenini kısaca anlatıyor ve rakipsiz, süresiz de oynanabiliyor.
 
 ### 2026-12-27 | Claude (site) | HUP-300 | Canlı dala alındı (ba6a1ae) | Bilgi düellosu | PR 310
