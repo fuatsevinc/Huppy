@@ -235,7 +235,7 @@ export default {
       molecule: { resim: 'Nhìn hình', formul: 'Đọc công thức', buyuk: 'Phân tử lớn' },
       float: { kolay: 'Đồ vật quen thuộc: từ 4 tuổi', sasirtan: 'Đồ vật bất ngờ', uclu: 'Ba món cùng lúc' },
       train: { renk: 'Màu sắc: từ 4 tuổi', sekil: 'Hình dạng', ikisi: 'Màu và hình', sayi: 'Số: từ 6 tuổi' },
-      kick: { klasik: 'Cổ điển: 3 mạng', kolay: 'Dễ: từ 4 tuổi', numara: 'Kỹ thuật: chân, gối, đầu' },
+      kick: { klasik: 'Cổ điển: 3 mạng', kolay: 'Dễ: từ 4 tuổi', numara: 'Kỹ thuật: 3 mạng' },
       keeper: { klasik: 'Cổ điển: 3 mạng', kolay: 'Dễ: từ 4 tuổi', penalti: 'Phạt đền: 10 cú sút' },
       dodge: { klasik: 'Cổ điển: 3 mạng', kolay: 'Dễ: từ 4 tuổi', parkur: 'Đường chạy: 30 chướng ngại' },
       fight: { klasik: 'Cổ điển: 60 giây', kolay: 'Dễ: từ 4 tuổi', kombo: 'Combo: đánh theo thứ tự' },

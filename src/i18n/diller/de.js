@@ -235,7 +235,7 @@ export default {
       molecule: { resim: 'Schau auf das Bild', formul: 'Lies die Formel', buyuk: 'Große Moleküle' },
       float: { kolay: 'Bekannte Dinge: ab 4 Jahren', sasirtan: 'Überraschende Dinge', uclu: 'Drei auf einmal' },
       train: { renk: 'Farben: ab 4 Jahren', sekil: 'Formen', ikisi: 'Farbe und Form', sayi: 'Zahlen: ab 6 Jahren' },
-      kick: { klasik: 'Klassisch: 3 Leben', kolay: 'Leicht: ab 4 Jahren', numara: 'Tricks: Fuß, Knie, Kopf' },
+      kick: { klasik: 'Klassisch: 3 Leben', kolay: 'Leicht: ab 4', numara: 'Tricks: 3 Leben' },
       keeper: { klasik: 'Klassisch: 3 Leben', kolay: 'Leicht: ab 4', penalti: 'Elfmeter: 10 Schüsse' },
       dodge: { klasik: 'Klassisch: 3 Leben', kolay: 'Leicht: ab 4 Jahren', parkur: 'Parcours: 30 Hindernisse' },
       fight: { klasik: 'Klassisch: 60 Sekunden', kolay: 'Leicht: ab 4 Jahren', kombo: 'Kombo: der Reihe nach' },

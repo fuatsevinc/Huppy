@@ -235,7 +235,7 @@ export default {
       molecule: { resim: 'Guarda il disegno', formul: 'Leggi la formula', buyuk: 'Molecole grandi' },
       float: { kolay: 'Oggetti conosciuti: da 4 anni', sasirtan: 'Oggetti sorprendenti', uclu: 'Tre alla volta' },
       train: { renk: 'Colori: da 4 anni', sekil: 'Forme', ikisi: 'Colore e forma', sayi: 'Numeri: da 6 anni' },
-      kick: { klasik: 'Classico: 3 vite', kolay: 'Facile: da 4 anni', numara: 'Numeri: piede, ginocchio, testa' },
+      kick: { klasik: 'Classico: 3 vite', kolay: 'Facile: 4+', numara: 'Numeri: 3 vite' },
       keeper: { klasik: 'Classico: 3 vite', kolay: 'Facile: 4+', penalti: 'Rigori: 10 tiri' },
       dodge: { klasik: 'Classico: 3 vite', kolay: 'Facile: da 4 anni', parkur: 'Percorso: 30 ostacoli' },
       fight: { klasik: 'Classico: 60 secondi', kolay: 'Facile: da 4 anni', kombo: 'Combo: in ordine' },

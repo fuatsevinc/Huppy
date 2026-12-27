@@ -235,7 +235,7 @@ export default {
       molecule: { resim: '絵を見て', formul: '化学式を読んで', buyuk: '大きな分子' },
       float: { kolay: 'みぢかなもの：4さいから', sasirtan: 'びっくりするもの', uclu: '3つまとめて' },
       train: { renk: 'いろ：4さいから', sekil: 'かたち', ikisi: 'いろとかたち', sayi: '数：6さいから' },
-      kick: { klasik: 'クラシック：ライフ3つ', kolay: 'かんたん：4さいから', numara: 'わざ：足、ひざ、頭' },
+      kick: { klasik: 'ふつう ライフ3', kolay: 'かんたん 4さい〜', numara: 'わざ ライフ3' },
       keeper: { klasik: 'ふつう ライフ3', kolay: 'かんたん 4さい〜', penalti: 'PK：10本' },
       dodge: { klasik: 'クラシック：ライフ3つ', kolay: 'かんたん：4さいから', parkur: 'コース：しょうがい物30こ' },
       fight: { klasik: 'クラシック：60秒', kolay: 'かんたん：4さいから', kombo: 'コンボ：じゅんばんに' },

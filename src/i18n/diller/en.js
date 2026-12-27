@@ -235,7 +235,7 @@ export default {
       molecule: { resim: 'Look at the picture', formul: 'Read the formula', buyuk: 'Big molecules' },
       float: { kolay: 'Everyday things: 4 and up', sasirtan: 'Surprising things', uclu: 'Three at once' },
       train: { renk: 'Colours: 4 and up', sekil: 'Shapes', ikisi: 'Colour and shape', sayi: 'Numbers: 6 and up' },
-      kick: { klasik: 'Classic: 3 lives', kolay: 'Easy: 4 and up', numara: 'Tricks: foot, knee, head' },
+      kick: { klasik: 'Classic: 3 lives', kolay: 'Easy: 4 and up', numara: 'Tricks: 3 lives' },
       keeper: { klasik: 'Classic: 3 lives', kolay: 'Easy: 4 and up', penalti: 'Penalties: 10 shots' },
       dodge: { klasik: 'Classic: 3 lives', kolay: 'Easy: 4 and up', parkur: 'Course: 30 obstacles' },
       fight: { klasik: 'Classic: 60 seconds', kolay: 'Easy: 4 and up', kombo: 'Combo: hit in order' },

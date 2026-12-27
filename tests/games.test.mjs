@@ -3717,6 +3717,18 @@ test('top sektir: numara sürümünde istenen yer 3, başka yer 1 puan verir, is
   const { g } = juggler('numara'), Q = g.kick_, b = ball(g, { y: 200 }); for (let i = 0; i < 30; i++) { const want = Q.want, s = g.score, bonus = (Q.run + 1) % 5 ? 0 : 3; g.kickScore(want, b, Q, JUGGLE.numara); assert.equal(g.score - s, 3 + bonus); assert.notEqual(Q.want, want); }
   const s = g.score, want = Q.want; g.kickScore(want === 'diz' ? 'ayak' : 'diz', b, Q, JUGGLE.numara); assert.equal(g.score - s, 1); assert.equal(Q.want, want);
 });
+test('top sektir: kolayda kamerasız oyuncunun sarkık elleri topu tutmaz, ayağına basan oyuncu puan toplar', () => {
+  for (const [W, H] of [[844, 390], [390, 844], [1280, 720]]) {
+    const { g, t, step } = juggler('kolay', W, H); let id = 0, up = 0; for (let i = 0; i < 60 * 40 && !g.over; i++) { const b = g.items[0], S = g.S; if (b?.vy > 0 && !up && b.y + b.vy * .1 > g.base.foot - S * .25) { t.press(++id, b.x, Math.min(H - 2, g.base.foot - S * .12)); up = 15; } if (up && --up === 0) t.release(id); step(); }
+    assert.ok(g.score >= 20, `${W}x${H} puan ${g.score}`);
+  }
+});
+test('top sektir: dik telefonda yakın duran, kıpırdamayan oyuncunun üstünde top sonsuza dek sekmez; havada bekleyen ayak puan toplamaz', () => {
+  for (const [W, H, tall] of [[390, 844, .8], [1280, 720, .85]]) for (const mode of ['klasik', 'numara']) for (const leg of [{ tr: 4, sr: 2 }, { tr: 35, sr: -20 }]) {
+    const g = new Game('kick', W, H, null, { mode }), s = H * tall, p = bodyAt({ ar: 15, fr: 10, al: 15, fl: 10, tl: 4, sl: 2, ...leg }, W / 2, H * .95 - s * .55, s); g.wait = 0; for (let i = 0; i < 30 * 90 && !g.over; i++) { g.body = { p, prev: p }; g.update(1 / 30, []); }
+    assert.ok(g.over, `${W} ${mode} bitmedi`); assert.ok(g.score <= 9, `${W} ${mode} puan ${g.score}`);
+  }
+});
 test('top sektir: kolayda düşen top can götürmez, süre biter; klasikte yıldız 3 puan verir, düşünce seri sıfırlanır', () => {
   const a = juggler('kolay'); for (let i = 0; i < 3 && !a.g.over; i++) { a.g.next = 0; a.step(2); Object.assign(a.g.items[0], { x: a.g.S * .2, y: a.g.floor }); a.step(30); assert.ok(!a.g.over); } a.step(61 * 60); assert.ok(a.g.over); assert.equal(a.g.lives, 0);
   const { g, step } = juggler('klasik'), Q = g.kick_; Q.star = { x: 300, y: 200, t: 1 }; ball(g, { x: 300, y: 200 }); step(); assert.equal(g.score, 3); assert.equal(Q.star, null); Q.run = 4; g.items[0].y = g.floor + g.S; step(); assert.equal(Q.run, 0); assert.equal(g.lives, 2); assert.equal(Q.gone.length, 1);
