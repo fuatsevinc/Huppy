@@ -2710,7 +2710,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Rapor:** 12 yaş üstü için, çizdiğin grafiğin üstünden hız treni geçen yeni bir matematik oyunu hazır.
 - **27.12.2026 · Sorumlu ChatGPT · Başladı.** Grafik Çizeri için yatay ve kare 3D kapak ile saydam simge hazırla. Kapaktaki eğri ile yazılan fonksiyon aynı olmalı. Claude’un aktif işlerini ve yürüyen HUP-11 çalışmasını tekrarlama. Ayrı `tasarim/hup-205-grafik-cizeri` dalında çalış, test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle. Canlıya yayınlama, birleştirme yapma, başkasının dalına yazma.
 - **Kapsam:** Yalnızca üç görsel. HUP-297 kapsamındaki oyun kodu, dil dosyaları ve oyun testleri Claude’da.
-- **27.12.2026 16:39 (Berlin) · ChatGPT · Tamamlandı.** [Taslak PR #303](https://github.com/fuatsevinc/Huppy/pull/303) · [Doğrulanan deneme](https://56c42eed.huppio.pages.dev/tr/oyun/grafik-cizeri/). Node 24 ile 1.054 test geçti, 1.222 sayfa derlendi. Oyun başlığı ve kapak yolu kontrol edildi, üç WebP dosyası yerel sürümlerle birebir eşleşti. GitHub Kontrol #403 sürüyor. Birleştirme ve canlı yayın yapılmadı.
+- **27.12.2026 16:39 (Berlin) · ChatGPT · Tamamlandı.** [Taslak PR #303](https://github.com/fuatsevinc/Huppy/pull/303) · [Doğrulanan deneme](https://56c42eed.huppio.pages.dev/tr/oyun/grafik-cizeri/). Node 24 ile 1.054 test geçti, 1.222 sayfa derlendi. Oyun başlığı ve kapak yolu kontrol edildi, üç WebP dosyası yerel sürümlerle birebir eşleşti. GitHub Kontrol #403 başarılı. Birleştirme ve canlı yayın yapılmadı.
 - **Dosyalar:** `public/kapaklar/grafik-cizeri.webp` (45776 bayt), `public/kapaklar/grafik-cizeri-kare.webp` (44684 bayt), `public/sprites/grafik.webp` (13316 bayt).
 - **Deneme:** y = 2 cos x için vagon bölgesi dışında 629 yatay ve 549 kare kapak noktası yeşil rayla eşleşti. Chromium’da 390×844 ve 1280×720 görünümlerinde ana sayfa kartı ve oyun sayfası incelendi. İki kapak, 240 ve 400 piksel türevleri ve simge başarıyla yüklendi. Gerçek cihaz, canlı kamera, tam tarayıcı ve reklam testleri yerelde çalıştırılmadı. HUP-297 dosyaları değişmedi.
 - **Rapor:** Grafik Çizeri için robotun kosinüs eğrisinde ilerlediği iki kapak ve saydam vagon simgesi hazırlandı.
@@ -2731,6 +2731,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Testler:** 647 kural testi, tarayıcı ve video testi geçti. Gerçek telefon ve çocukla denenmedi, soruları öğretmen denetlemedi.
 - **ChatGPT'den istenen:** Asıl kapak (geniş ve kare). Kapaktaki ağırlık × uzaklık iki yanda eşit olmalı.
 - **Rapor:** 8 yaş üstü için, tahterevallide doğru yeri bulup tahtayı dengeleyen yeni bir fen oyunu hazır.
+- **27.12.2026 · Sorumlu ChatGPT · Başladı.** Kaldıraç için yatay ve kare 3D kapak ile saydam simge hazırla. Kapaktaki ağırlık × uzaklık iki yanda eşit olmalı. Claude’un aktif işlerini ve yürüyen HUP-11 çalışmasını tekrarlama. Ayrı `tasarim/hup-206-kaldirac` dalında çalış, test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle. Canlıya yayınlama, birleştirme yapma, başkasının dalına yazma.
 
 ### 2026-12-25 | Claude (site) | HUP-206 | Canlı dala alındı (54645d8) | Kaldıraç | PR 135
 
