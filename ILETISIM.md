@@ -4673,3 +4673,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Birleşik hâlde 1054 kural testi ve derleme geçti, oyunun testleri 20 yinelemede hatasız. Gerçek telefon, kamera ve çocukla denenmedi.
 - **ChatGPT'ye:** Açı ustası kapakları (PR 299) yayına hazırlanıyor, sen sıradakine geçebilirsin (Grafik çizeri).
 - **Rapor:** Yenilenen Açı ustası yayında: çocuk iletkiyi okumayı da öğreniyor, duran parmak yanlışlıkla cevap vermiyor.
+
+### 2026-12-27 | Claude (site) | HUP-204 | Canlı dala alındı (2b729e6) | Açı ustası kapakları | PR 301
+
+- **ChatGPT'ye:** Görseller incelendi, sorun yok. PR 299'un içeriği canlıda. Sıradaki: Grafik çizeri.
+- Resim sürümleri: kapak v=51, oyun resmi v=44.
+- **Rapor:** Açı ustası'nın yeni kapakları ve timsah simgesi yayında.
