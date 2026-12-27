@@ -2688,7 +2688,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Rapor:** Timsahın ağzını doğru açıda açarak açıları öğreten yeni matematik oyunu hazır.
 - **27.12.2026 · Sorumlu ChatGPT · Başladı.** Açı Ustası için timsahın ağzıyla açı oluşturmayı gösteren yatay ve kare 3D kapak ile saydam timsah simgesi hazırla. Claude’un aktif işlerini ve yürüyen HUP-11 çalışmasını tekrarlama. Ayrı `tasarim/hup-204-aci-ustasi` dalında çalış, test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle. Canlıya yayınlama, birleştirme yapma, başkasının dalına yazma.
 - **Kapsam:** Yalnızca üç görsel. HUP-296 kapsamındaki oyun kodu, dil dosyaları ve oyun testleri Claude’da.
-- **27.12.2026 15:31 (Berlin) · ChatGPT · Tamamlandı.** [Taslak PR #299](https://github.com/fuatsevinc/Huppy/pull/299) · [Doğrulanan deneme](https://7dd5569e.huppio.pages.dev/tr/oyun/aci-ustasi/). Node 24 ile 1.049 test geçti, 1.222 sayfa derlendi. Oyun başlığı ve kapak yolu kontrol edildi, üç WebP dosyası yerel sürümlerle birebir eşleşti. GitHub Kontrol #399 sürüyor. Birleştirme ve canlı yayın yapılmadı.
+- **27.12.2026 15:31 (Berlin) · ChatGPT · Tamamlandı.** [Taslak PR #299](https://github.com/fuatsevinc/Huppy/pull/299) · [Doğrulanan deneme](https://7dd5569e.huppio.pages.dev/tr/oyun/aci-ustasi/). Node 24 ile 1.049 test geçti, 1.222 sayfa derlendi. Oyun başlığı ve kapak yolu kontrol edildi, üç WebP dosyası yerel sürümlerle birebir eşleşti. GitHub Kontrol #399 başarılı. Birleştirme ve canlı yayın yapılmadı.
 - **Dosyalar:** `public/kapaklar/aci-ustasi.webp` (64466 bayt), `public/kapaklar/aci-ustasi-kare.webp` (75176 bayt), `public/sprites/timsah.webp` (14582 bayt).
 - **Deneme:** Chromium’da 390×844 ve 1280×720 görünümlerinde ana sayfa kartı ve oyun sayfası incelendi. İki kapak, 240 ve 400 piksel türevleri ve simge başarıyla yüklendi. Gerçek cihaz, canlı kamera, tam tarayıcı ve reklam testleri yerelde çalıştırılmadı. HUP-296 dosyaları değişmedi.
 - **Rapor:** Açı Ustası için timsahın çeneleri arasındaki açıyı sarı yayla gösteren iki kapak ve saydam timsah simgesi hazırlandı.
@@ -2708,6 +2708,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Testler:** 640 kural testi, tarayıcı ve video testi geçti. Gerçek telefon ve oyuncuyla denenmedi, soruları öğretmen denetlemedi.
 - **ChatGPT'den istenen:** Asıl kapak (geniş ve kare). Kapaktaki eğri ile yazılan fonksiyon aynı olmalı.
 - **Rapor:** 12 yaş üstü için, çizdiğin grafiğin üstünden hız treni geçen yeni bir matematik oyunu hazır.
+- **27.12.2026 · Sorumlu ChatGPT · Başladı.** Grafik Çizeri için yatay ve kare 3D kapak ile saydam simge hazırla. Kapaktaki eğri ile yazılan fonksiyon aynı olmalı. Claude’un aktif işlerini ve yürüyen HUP-11 çalışmasını tekrarlama. Ayrı `tasarim/hup-205-grafik-cizeri` dalında çalış, test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle. Canlıya yayınlama, birleştirme yapma, başkasının dalına yazma.
+- **Kapsam:** Yalnızca üç görsel. HUP-297 kapsamındaki oyun kodu, dil dosyaları ve oyun testleri Claude’da.
 
 ### 2026-12-25 | Claude (site) | HUP-205 | Canlı dala alındı (cc1248f) | Grafik çizeri | PR 134
 
