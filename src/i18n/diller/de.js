@@ -221,7 +221,7 @@ export default {
       prism: { kolay: 'Ein Licht: ab 7 Jahren', zor: 'Geteiltes Licht: ab 10 Jahren', iki: 'Zwei Lichter: gemeinsam' },
       tug: { kolay: 'Leichte Reihen: ab 7 Jahren', zor: 'Schwere Reihen: ab 9 Jahren', iki: 'Zu zweit' },
       treasure: { kolay: 'Sandinsel: ab 8 Jahren', zor: 'Vier Quadranten: ab 11 Jahren', iki: 'Zu zweit: versteckter Schatz' },
-      cashier: { kolay: 'Passend zahlen: ab 6 Jahren', zor: 'Wechselgeld: ab 8 Jahren', iki: 'Zu zweit' },
+      cashier: { kolay: 'Passend: ab 6', topla: 'Addieren: ab 7', zor: 'Wechselgeld: ab 8', iki: 'Zu zweit' },
       route: { kolay: 'Vier Richtungen: ab 6 Jahren', zor: 'Drehungen: ab 8 Jahren', iki: 'Zu zweit' },
       puppet: { kolay: 'Leichte Schatten: ab 4 Jahren', usta: 'Schattenmeister: ab 6 Jahren', dizi: 'Schattenfolge: ab 7 Jahren' },
       compass: { kolay: 'Allein: ab 7 Jahren', robot: 'Rennen gegen den Roboter: ab 9 Jahren', iki: 'Zu zweit' },
@@ -609,8 +609,8 @@ export default {
     },
     cashier: {
       name: 'Kleine Kasse', how: 'Zähl die Münzen und gib den richtigen Betrag heraus',
-      about: 'Tiere kommen in deinen Kaufladen und du stehst an der Kasse. Schau auf den Preis auf dem Bon, leg die Münzen auf das Tablett und gib sie mit dem grünen Knopf weiter. In der Variante für Größere zahlt der Kunde zu viel und du rechnest das Wechselgeld aus. Das Geld im Spiel ist kein echtes Geld, es zeigt nur Zahlen.',
-      steps: ['Wähle die Variante: passend zahlen, Wechselgeld oder zu zweit.', 'Schau auf den Bon. Oben steht der Preis des Spielzeugs, beim Wechselgeld darunter das Geld, das der Kunde gegeben hat.', 'Halte den Finger kurz über eine Münze, dann wandert sie auf das Tablett. Ohne Kamera genügt ein Tippen. Willst du eine Münze zurücknehmen, geh auf dem Tablett zu ihr.', 'Stimmt der Betrag, geh zum grünen Knopf. Der Kunde nimmt sein Spielzeug und zieht fröhlich weiter.'],
+      about: 'Tiere kommen in deinen Kaufladen und du stehst an der Kasse. Schau auf den Preis auf dem Bon, leg die Münzen auf das Tablett und gib sie mit dem grünen Knopf weiter. Beim Addieren kauft der Kunde zwei Spielzeuge auf einmal. In der Variante für Größere zahlt der Kunde zu viel und du rechnest das Wechselgeld aus. Das Geld im Spiel ist kein echtes Geld, es zeigt nur Zahlen.',
+      steps: ['Wähle die Variante: passend zahlen, zwei Preise addieren, Wechselgeld oder zu zweit.', 'Schau auf den Bon. Oben steht der Preis des Spielzeugs, beim Wechselgeld darunter das Geld, das der Kunde gegeben hat.', 'Halte den Finger kurz über eine Münze, dann wandert sie auf das Tablett. Ohne Kamera genügt ein Tippen. Willst du eine Münze zurücknehmen, geh auf dem Tablett zu ihr.', 'Stimmt der Betrag, geh zum grünen Knopf. Der Kunde nimmt sein Spielzeug und zieht fröhlich weiter.'],
       tips: ['Hat es nicht gepasst, hilft der Pfeil: nach oben heißt mehr Geld, nach unten weniger.', 'Das Wechselgeld findest du, wenn du vom Preis aus weiterzählst: Von 7 bis 10 sind es 3.', 'Mit möglichst wenigen Münzen bekommst du einen Punkt extra.', 'Zu zweit ist einer Kunde und sucht ein Spielzeug aus, der andere sitzt an der Kasse. Danach tauscht ihr.'],
     },
     treasure: {

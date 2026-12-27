@@ -2294,11 +2294,11 @@ const payWith = (s, id) => { const b = s.g.cashierSpots().find(b => b.id === id)
 const toPlan = s => { let n = 0; while (s.g.cashier_.phase !== 'plan' && !s.g.over && n++ < 900) { if (s.g.cashier_.phase === 'pick') payWith(s, 'raf1'); s.step(2); } };
 
 test('küçük kasiyer: en az para sayısı doğru, her tutar tablaya sığar', () => {
-  for (const mode in TILLS) { const { money, rounds } = TILLS[mode], best = [0]; for (let v = 1; v <= 60; v++) best[v] = 1 + Math.min(...money.filter(m => m <= v).map(m => best[v - m])); for (let v = 1; v <= 60; v++) { const f = fewCoins(v, money); assert.equal(f.reduce((a, b) => a + b), v); assert.equal(f.length, best[v]); } for (const [given, low, high] of rounds) for (let p = low; p <= high; p++) { const need = given ? given - p : p; assert.ok(need > 0 && best[need] <= 6, `${mode} ${given} ${p}`); } }
+  for (const mode in TILLS) { const { money, rounds } = TILLS[mode], best = [0]; for (let v = 1; v <= 60; v++) best[v] = 1 + Math.min(...money.filter(m => m <= v).map(m => best[v - m])); for (let v = 1; v <= 60; v++) { const f = fewCoins(v, money); assert.equal(f.reduce((a, b) => a + b), v); assert.equal(f.length, best[v]); } for (const [given, low, high] of rounds) for (let p = low * (TILLS[mode].items || 1); p <= high * (TILLS[mode].items || 1); p++) { const need = given ? given - p : p; assert.ok(need > 0 && best[need] <= 6, `${mode} ${given} ${p}`); } }
 });
 
 test('küçük kasiyer: hatasız ve az parayla oyun tam puan alır', () => {
-  for (const mode of ['kolay', 'zor']) for (const [W, H] of [[1280, 720], [640, 1280], [720, 960]]) { const s = till(mode, W, H), { g } = s; let n = 0; while (!g.over && n++ < 20) { toPlan(s); if (g.over) break; for (const v of fewCoins(g.cashierNeed(), TILLS[mode].money)) payWith(s, v); payWith(s, 'git'); assert.equal(g.cashier_.phase, 'won'); } assert.ok(g.over, mode); assert.equal(g.score, 24); }
+  for (const mode of ['kolay', 'topla', 'zor']) for (const [W, H] of [[1280, 720], [640, 1280], [720, 960]]) { const s = till(mode, W, H), { g } = s; let n = 0; while (!g.over && n++ < 20) { toPlan(s); if (g.over) break; for (const v of fewCoins(g.cashierNeed(), TILLS[mode].money)) payWith(s, v); payWith(s, 'git'); assert.equal(g.cashier_.phase, 'won'); } assert.ok(g.over, mode); assert.equal(g.score, 24); }
 });
 
 test('küçük kasiyer: yanlış tutar yön gösterir, puan azalır; para geri alınır', () => {
@@ -2327,6 +2327,27 @@ test('küçük kasiyer: müşteri, fiş, tabla ve düğmeler ekrana sığar, bir
     const g = new Game('cashier', W, H, null, { touch: true, mode }), P = g.cashierPlace(), m = `${mode} ${W}x${H}`, T = P.tray, S = P.scene, U = g.U; assert.ok(S.h > U * .28, `${m} sahne ${S.h / U}`); assert.ok(T.x > 0 && T.x + T.w < W && T.h > U * .15, `${m} ${T.h / U}`); assert.ok(W > H ? S.x + S.w < T.x && T.y > H * .19 : S.y + S.h < T.y, m); assert.ok(P.bill.x + P.bill.w <= S.x + S.w && P.buyer.x - P.buyer.z / 2 >= S.x - 1, m); for (const f of P.shelf) assert.ok(f.x - f.r >= S.x && f.x + f.r <= S.x + S.w && f.y - f.r * 1.2 >= S.y && f.y + f.r * 1.2 <= S.y + S.h, m);
     P.buttons.forEach((b, i) => { assert.ok(b.r > U * .055, `${m} ${b.id} ${b.r / U}`); assert.ok(b.x - b.r > (W > H ? S.x + S.w : 0) && b.x + b.r < W && b.y - b.r > T.y + T.h && b.y + b.r < H * .92, `${m} ${b.id}`); P.buttons.forEach((c, j) => { if (j > i) assert.ok(Math.hypot(b.x - c.x, b.y - c.y) > b.r + c.r, `${m} ${b.id} ${c.id}`); }); });
   }
+});
+
+test('küçük kasiyer: topla sürümünde iki oyuncağın fiyatı toplanır, iki fiyat da fişte ayrı durur', () => {
+  for (let i = 0; i < 40; i++) { const s = till('topla'), Q = s.g.cashier_; toPlan(s); assert.equal(Q.prices.length, 2); assert.notEqual(Q.goods[0], Q.goods[1]); assert.equal(s.g.cashierNeed(), Q.prices[0] + Q.prices[1]); payWith(s, 10); payWith(s, 10); payWith(s, 10); payWith(s, 'git'); assert.equal(Q.phase, 'bad'); assert.equal(Q.off, 1); }
+});
+
+test('küçük kasiyer: dört paraya kadar tabladaki paralar iridir, ipucu paraları da tablaya sığar', () => {
+  const s = till('zor'), { g } = s; toPlan(s); const Q = g.cashier_; Q.tray = [1, 2, 5, 10]; const big = g.cashierCoin(0).r; Q.tray.push(1); assert.ok(big > g.cashierCoin(0).r * 1.6); const T = g.cashierPlace().tray; for (const n of [4, 8]) { Q.tray = Array(n).fill(1); for (let k = 0; k < n; k++) { const c = g.cashierCoin(k); assert.ok(c.x - c.r > T.x && c.x + c.r < T.x + T.w && c.y - c.r > T.y && c.y + c.r < T.y + T.h, `${n} ${k}`); } }
+  Object.assign(Q, { given: 50, price: 11, tries: 2, tray: [] }); assert.deepEqual(g.cashierRest(), [20, 10, 5, 2, 2]); assert.ok(!g.cashierWide()); Q.tray = [1]; assert.deepEqual(g.cashierRest(), []);
+  Object.assign(Q, { given: 10, price: 4 }); for (const [tray, extra] of [[[5, 1], []], [[5, 1, 2], [2]], [[5, 5, 1], [1]], [[10], [0]], [[2, 1], []]]) { Q.tray = tray; const e = g.cashierExtra(); assert.equal(e.length, extra.length, `${tray}`); if (tray.length !== 3 || tray[1] !== 5) assert.deepEqual(e, extra); }
+});
+
+test('küçük kasiyer: yan tutulan telefonda paralar, tabla ve düğmeler üst düğmelerin ve kayıt düğmesinin altında kalmaz', () => {
+  const old = [globalThis.innerWidth, globalThis.innerHeight]; try { for (const [w, h] of [[667, 375], [568, 320], [844, 390], [932, 430]]) for (const touch of [true, false]) for (const mode in TILLS) {
+    globalThis.innerWidth = w; globalThis.innerHeight = h; const H = 720, W = Math.round(w / h * H), px = W / w, m = `${w}x${h} ${touch} ${mode}`, g = new Game('cashier', W, H, null, { touch, mode }), P = g.cashierPlace(), T = P.tray, clear = (x1, y1, x2, y2) => y1 > 114 * px && y2 < H && (x2 < W - 70 * px || y2 < H - 70 * px);
+    assert.ok(clear(T.x, T.y, T.x + T.w, T.y + T.h) && T.x > P.scene.x + P.scene.w && T.h > 40 * px, `${m} tabla`); P.buttons.forEach((b, i) => { assert.ok(b.r > 20 * px && clear(b.x - b.r, b.y - b.r, b.x + b.r, b.y + b.r), `${m} ${b.id}`); assert.ok(b.y + b.r < T.y || b.y - b.r > T.y + T.h, `${m} ${b.id} tabla`); P.buttons.forEach((c, j) => { if (j > i) assert.ok(Math.hypot(b.x - c.x, b.y - c.y) > b.r + c.r, `${m} ${b.id} ${c.id}`); }); });
+  } } finally { [globalThis.innerWidth, globalThis.innerHeight] = old; }
+});
+
+test('küçük kasiyer: kamerada yakındaki büyük el bütün paralara ve düğmelere yetişir', () => {
+  for (const mode in TILLS) for (const [W, H] of [[1280, 720], [960, 720], [720, 960], [720, 1280]]) { const g = new Game('cashier', W, H, null, { mode }), P = g.cashierPlace(); for (const b of P.buttons) assert.ok(b.y < H - g.U * .24 * 1.35, `${mode} ${W}x${H} ${b.id} ${b.y}`); assert.ok(P.tray.y + P.tray.h < H && P.buttons.every(b => b.y + b.r < P.tray.y || b.y - b.r > P.tray.y + P.tray.h), `${mode} ${W}x${H}`); assert.ok(P.scene.h > g.U * .28); }
 });
 
 // --- Koordinat hazinesi ---

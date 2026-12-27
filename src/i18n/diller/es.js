@@ -221,7 +221,7 @@ export default {
       prism: { kolay: 'Una luz: desde 7 años', zor: 'Luz dividida: desde 10 años', iki: 'Dos luces: juntos' },
       tug: { kolay: 'Tablas fáciles: desde 7 años', zor: 'Tablas difíciles: desde 9 años', iki: 'Dos jugadores' },
       treasure: { kolay: 'Isla de arena: desde 8 años', zor: 'Cuatro cuadrantes: desde 11 años', iki: 'Dos jugadores: tesoro oculto' },
-      cashier: { kolay: 'Dinero justo: desde 6 años', zor: 'Dar el cambio: desde 8 años', iki: 'Dos jugadores' },
+      cashier: { kolay: 'Dinero justo: 6+', topla: 'Sumar precios: 7+', zor: 'El cambio: 8+', iki: 'Dos jugadores' },
       route: { kolay: 'Cuatro direcciones: desde 6 años', zor: 'Giros: desde 8 años', iki: 'Dos jugadores' },
       puppet: { kolay: 'Sombras fáciles: desde 4 años', usta: 'Maestro de sombras: desde 6 años', dizi: 'Serie de sombras: desde 7 años' },
       compass: { kolay: 'En solitario: desde 7 años', robot: 'Carrera contra el robot: desde 9 años', iki: 'Dos jugadores' },
@@ -609,8 +609,8 @@ export default {
     },
     cashier: {
       name: 'El pequeño cajero', how: 'Cuenta las monedas y entrega la cantidad correcta',
-      about: 'Llegan animales a la tienda y tú estás en la caja. Mira el precio en el recibo, pon las monedas en la bandeja y entrégalas con el botón verde. En la versión para mayores, el cliente paga de más y tú calculas el cambio. El dinero del juego no es dinero de verdad, solo muestra números.',
-      steps: ['Elige la versión: dinero justo, dar el cambio o dos jugadores.', 'Mira el recibo. Arriba está el precio del juguete. Si hay que dar el cambio, debajo aparece el dinero que entregó el cliente.', 'Mantén el dedo un momento sobre una moneda y pasará a la bandeja. Sin cámara basta con tocar. Para quitar una moneda, ve a ella en la bandeja.', 'Cuando la cantidad sea correcta, ve al botón verde. El cliente recoge su juguete y se va contento.'],
+      about: 'Llegan animales a la tienda y tú estás en la caja. Mira el precio en el recibo, pon las monedas en la bandeja y entrégalas con el botón verde. En «Sumar precios», el cliente compra dos juguetes a la vez. En la versión para mayores, el cliente paga de más y tú calculas el cambio. El dinero del juego no es dinero de verdad, solo muestra números.',
+      steps: ['Elige la versión: dinero justo, sumar dos precios, dar el cambio o dos jugadores.', 'Mira el recibo. Arriba está el precio del juguete. Si hay que dar el cambio, debajo aparece el dinero que entregó el cliente.', 'Mantén el dedo un momento sobre una moneda y pasará a la bandeja. Sin cámara basta con tocar. Para quitar una moneda, ve a ella en la bandeja.', 'Cuando la cantidad sea correcta, ve al botón verde. El cliente recoge su juguete y se va contento.'],
       tips: ['Si no era correcto, mira la flecha: hacia arriba falta dinero, hacia abajo sobra.', 'Puedes hallar el cambio contando desde el precio: de 7 a 10 van 3.', 'Si usas el menor número de monedas posible, ganas un punto más.', 'Con dos jugadores, uno es el cliente y elige un juguete, y el otro está en la caja. Después cambiáis.'],
     },
     treasure: {

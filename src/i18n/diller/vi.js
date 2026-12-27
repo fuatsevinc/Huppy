@@ -221,7 +221,7 @@ export default {
       prism: { kolay: 'Một luồng sáng: từ 7 tuổi', zor: 'Ánh sáng tách đôi: từ 10 tuổi', iki: 'Hai luồng sáng: cùng chơi' },
       tug: { kolay: 'Bảng nhân dễ: từ 7 tuổi', zor: 'Bảng nhân khó: từ 9 tuổi', iki: 'Hai người' },
       treasure: { kolay: 'Đảo cát: từ 8 tuổi', zor: 'Bốn góc phần tư: từ 11 tuổi', iki: 'Hai người: kho báu ẩn' },
-      cashier: { kolay: 'Đúng số tiền: từ 6 tuổi', zor: 'Trả tiền thừa: từ 8 tuổi', iki: 'Hai người' },
+      cashier: { kolay: 'Đúng tiền: 6+', topla: 'Cộng giá: 7+', zor: 'Tiền thừa: 8+', iki: 'Hai người' },
       route: { kolay: 'Bốn hướng: từ 6 tuổi', zor: 'Rẽ hướng: từ 8 tuổi', iki: 'Hai người' },
       puppet: { kolay: 'Bóng dễ: từ 4 tuổi', usta: 'Bậc thầy bóng tay: từ 6 tuổi', dizi: 'Chuỗi bóng: từ 7 tuổi' },
       compass: { kolay: 'Một mình: từ 7 tuổi', robot: 'Đua với robot: từ 9 tuổi', iki: 'Hai người' },
@@ -609,8 +609,8 @@ export default {
     },
     cashier: {
       name: 'Thu ngân nhí', how: 'Đếm tiền và đưa đúng số tiền cho khách',
-      about: 'Các khách hàng động vật đang đến cửa hàng và bạn đứng ở quầy thu ngân. Hãy xem giá trên hóa đơn, đặt tiền lên khay rồi nhấn nút xanh lá để đưa. Ở kiểu chơi cho bé lớn, khách đưa dư tiền và bạn tính tiền thừa. Tiền trong trò chơi không phải tiền thật, trên đó chỉ có các con số.',
-      steps: ['Chọn kiểu chơi: đúng số tiền, trả tiền thừa hoặc hai người.', 'Xem hóa đơn. Phía trên là giá món đồ chơi. Khi trả tiền thừa, phía dưới là số tiền khách đã đưa.', 'Giữ ngón tay trên đồng tiền một chút, đồng tiền sẽ chuyển sang khay. Khi không dùng camera, chỉ cần chạm. Muốn lấy lại đồng nào, hãy đưa tay đến đồng đó trên khay.', 'Khi đã đủ tiền, đưa tay đến nút xanh lá. Khách nhận đồ chơi và vui vẻ ra về.'],
+      about: 'Các khách hàng động vật đang đến cửa hàng và bạn đứng ở quầy thu ngân. Hãy xem giá trên hóa đơn, đặt tiền lên khay rồi nhấn nút xanh lá để đưa. Ở kiểu “Cộng giá”, khách mua hai món đồ chơi cùng lúc. Ở kiểu chơi cho bé lớn, khách đưa dư tiền và bạn tính tiền thừa. Tiền trong trò chơi không phải tiền thật, trên đó chỉ có các con số.',
+      steps: ['Chọn kiểu chơi: đúng số tiền, cộng hai giá, trả tiền thừa hoặc hai người.', 'Xem hóa đơn. Phía trên là giá món đồ chơi. Khi trả tiền thừa, phía dưới là số tiền khách đã đưa.', 'Giữ ngón tay trên đồng tiền một chút, đồng tiền sẽ chuyển sang khay. Khi không dùng camera, chỉ cần chạm. Muốn lấy lại đồng nào, hãy đưa tay đến đồng đó trên khay.', 'Khi đã đủ tiền, đưa tay đến nút xanh lá. Khách nhận đồ chơi và vui vẻ ra về.'],
       tips: ['Nếu chưa đúng, hãy nhìn mũi tên: mũi tên lên là cần thêm tiền, mũi tên xuống là cần bớt tiền.', 'Bạn có thể tìm tiền thừa bằng cách đếm tiếp từ giá: từ 7 đến 10 là 3.', 'Dùng ít đồng tiền nhất có thể, bạn được thêm một điểm.', 'Khi chơi hai người, một người làm khách chọn đồ chơi, người kia đứng quầy. Sau đó đổi vai.'],
     },
     treasure: {
