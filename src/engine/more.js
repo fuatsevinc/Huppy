@@ -2,7 +2,7 @@
 import { GAMES, Game, SPRITES, sprite, sticker } from './games.js';
 import { Sound } from './strings.js';
 import { T } from '../i18n/oyun.js';
-const TAU = Math.PI * 2, INK = '#1c1430', TIPS = [4, 8, 12, 16, 20], clamp = (v, a, b) => Math.min(b, Math.max(a, v)), rnd = (a, b) => a + Math.random() * (b - a);
+const TAU = Math.PI * 2, INK = '#1c1430', TIPS = [4, 8, 12, 16, 20], DOWN = [8, 12], clamp = (v, a, b) => Math.min(b, Math.max(a, v)), rnd = (a, b) => a + Math.random() * (b - a);
 const seg = (p, a, b) => { const dx = b.x - a.x, dy = b.y - a.y, t = clamp(((p.x - a.x) * dx + (p.y - a.y) * dy) / (dx * dx + dy * dy || 1), 0, 1); return Math.hypot(p.x - a.x - t * dx, p.y - a.y - t * dy); };
 
 GAMES.splice(GAMES.findIndex(g => g.id === 'free') + 1, 0,
@@ -41,10 +41,11 @@ Object.assign(Sound.prototype, {
 // ---- ortak: bir el bir alana girince (ya da içindeyken yeniden inince) vuruş sayılır.
 // down: yalnızca inen ya da yana giden parmak çalar; davuldan kalkan elin üstündeki zile değmesi vuruş değildir.
 Object.assign(Game.prototype, {
+  // down: yalnızca inen el vurur. Yandan geçen el sayılmaz, başparmakla serçe parmak yandaki alana değmesin diye iki parmak ucuna bakılır.
   strikes(hands, areas, dt, inside, down = false) {
     const hits = [], seen = this.inside ||= new Map(); this.vys ||= {};
     for (const h of hands) areas.forEach((a, ai) => {
-      let on = false, cross = false, speed = 0, vy = 0; for (const k of TIPS) { const p = h.p[k], q = h.l[k], up = p.y - q.y; if (inside(a, q, q)) { on = true; vy = Math.max(vy, -up / dt / this.U); } if (inside(a, p, q) && !(down && up > Math.abs(q.x - p.x) * .7)) { cross = true; speed = Math.max(speed, Math.hypot(q.x - p.x, q.y - p.y) / dt / this.U); } }
+      let on = false, cross = false, speed = 0, vy = 0; for (const k of down ? DOWN : TIPS) { const p = h.p[k], q = h.l[k], up = p.y - q.y; if (inside(a, q, q)) { on = true; vy = Math.max(vy, -up / dt / this.U); } if (inside(a, p, q) && !(down && -up < Math.abs(q.x - p.x) * .6)) { cross = true; speed = Math.max(speed, Math.hypot(q.x - p.x, q.y - p.y) / dt / this.U); } }
       // Sınırda titreyen parmak yeniden vurmuş sayılmasın diye alan, el çıktıktan sonra 0,12 saniye daha dolu kalır.
       const key = h.id + '/' + ai, was = this.clock - (seen.get(key) ?? -9) < .12 + dt, again = on && was && vy > .9 && (this.vys[key] || 0) < .1; if (on) seen.set(key, this.clock); this.vys[key] = vy;
       if (!h.fresh && (cross && !was || again) && this.clock > (a.cool || 0)) { a.cool = this.clock + .1; hits.push([a, h.tap ? .7 : clamp(speed / 3, .35, 1), h]); }

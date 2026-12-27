@@ -12,9 +12,10 @@ export const LOOPS = 2, STEP = 60 / 92 / 2;   // bir ritmin tekrar sayısı; gru
 const CHORDS = [[45, 60, 64], [41, 60, 65], [48, 64, 67], [43, 59, 62]], BASS = [0, null, null, 0, 7, null, 0, null];
 
 Object.assign(Game.prototype, {
+  drumsSmall() { return this.W > this.H && this.keeperClear(this.W) > this.U * .2; },
   drumSet() {
-    const { U, W, H } = this, wide = W > H, r = U * (wide ? .125 : .135);
-    return this.set ||= (wide ? [['crash', .2, .27, 1.2], ['ride', .7, .33, 1.2], ['hat', .1, .5, 1], ['tom1', .335, .49, .9], ['tom2', .65, .555, .95], ['snare', .235, .73, 1.05], ['floor', .785, .71, 1.15], ['kick', .5, .74, 1.3]]
+    const { U, W, H } = this, wide = W > H, r = U * (wide ? .125 : .135), ride = this.drumsSmall() ? [.78, .43] : [.7, .33];   // yan telefonda sağdaki zil sürüm adının altında kalmaz
+    return this.set ||= (wide ? [['crash', .2, .27, 1.2], ['ride', ...ride, 1.2], ['hat', .1, .5, 1], ['tom1', .335, .49, .9], ['tom2', .65, .555, .95], ['snare', .235, .73, 1.05], ['floor', .785, .71, 1.15], ['kick', .5, .74, 1.3]]
       : [['crash', .22, .29, 1.1], ['ride', .76, .32, 1.1], ['hat', .15, .43, .95], ['tom1', .35, .54, .95], ['tom2', .67, .54, 1], ['snare', .19, .67, 1.05], ['floor', .81, .68, 1.1], ['kick', .5, .78, 1.2]]).map(([n, x, y, k]) => ({ n, x: x * W, y: y * H, rx: r * k, ry: r * k * (n === 'kick' ? .9 : .5), hit: 0 }));
   },
   // Dokunurken davulun gövdesi de çalar; iki davul üst üste gelirse yakın olan seçilir.
@@ -26,11 +27,17 @@ Object.assign(Game.prototype, {
     if (this.mode?.id === 'grup') this.drumsBand(dt, Q);
     // Elips, dikeyde ölçeklenip daire gibi sınanır.
     const inside = this.touch ? (d, a, b) => this.drumAt(b) === d : (d, a, b) => { const k = d.rx / d.ry, f = p => ({ x: p.x, y: d.y + (p.y - d.y) * k }); return seg(d, f(a), f(b)) < d.rx; };
-    for (const [d, v] of this.strikes(hands, set, dt, inside, true)) {
+    for (const [d, v] of this.drumsOne(this.strikes(hands, set, dt, inside, true), Q)) {
       d.hit = 1; d.v = v; this.burst(d.x, d.y, COLOR[d.n] || '#ffe27a', 8 + 10 * v, .7); try { this.sound?.drum(d.n, .35 + .65 * v, KITS.has(this.mode?.id) ? this.mode.id : 'rock'); } catch (e) { console.warn(e); }
       if (this.mode?.id === 'ogren') this.drumsLearn(d, Q); else if (this.mode?.id === 'grup') this.drumsTime(d, Q);
     }
     for (const d of set) d.hit = Math.max(0, d.hit - dt * 4);
+  },
+  // Bir el bir vuruşta tek davul çalar: açık parmaklar yandaki davula da değerse sıradaki davul, yoksa parmaklara en yakın olan seçilir.
+  drumsOne(hits, Q) {
+    if (this.touch) return hits; const want = this.drumsWant(Q), last = Q.last ||= new Map(), far = ([d, , h]) => Math.min(...[8, 12].map(k => Math.hypot(h.l[k].x - d.x, h.l[k].y - d.y) / d.rx));
+    return hits.filter(a => { const [d, , h] = a, key = want.includes(d.n); if (hits.some(b => b !== a && b[2] === h && (want.includes(b[0].n) - key || far(a) - far(b)) > 0)) return false;
+      if (want.length && !key && this.clock - (last.get(h.id) ?? -9) < .12) return false; last.set(h.id, this.clock); return true; });
   },
   // Sıradaki davullar. Yanlış davul da ses çıkarır ama ritmi ilerletmez ya da bozmaz.
   drumsWant(Q = this.drums_) { return this.mode?.id === 'ogren' && Q ? BEATS[Q.beat][Q.at].filter(n => !Q.got.includes(n)) : []; },
@@ -54,7 +61,7 @@ Object.assign(Game.prototype, {
     const late = this.touch ? .09 : .14, off = Q.clock - Math.round((Q.clock - (this.touch ? 0 : .04)) / STEP) * STEP; if (off < -.08 || off > late) { Q.run = 0; return; }
     Q.good = this.clock; d.good = this.clock; if (++Q.run % 16 === 0) { this.confetti(); this.say('star'); }
   },
-  drumsStrip() { const { U, W, H } = this, wide = W > H, x = U * .045, w = wide ? Math.min(U * .95, W * .61 - x) : U * .61, h = U * (wide ? .1 : .085); return { x, y: U * (wide ? .025 : H > W * 1.6 ? .42 : .175), w, h, cell: w / 8 }; },
+  drumsStrip() { const { U, W, H } = this, wide = W > H, x = U * .045, w = wide ? Math.min(U * .95, this.drumsSmall() ? W * (1 - 300 / (globalThis.innerWidth || W)) - x - U * .04 : W * .61 - x) : U * .61, h = U * (wide ? .1 : .085); return { x, y: U * (wide ? .025 : H > W * 1.6 ? .42 : .175), w, h, cell: w / 8 }; },
   drumsDraw(x) {
     const { U, clock } = this, Q = this.drums_, want = this.drumsWant(); x.lineJoin = x.lineCap = 'round';
     for (const d of this.drumSet()) {

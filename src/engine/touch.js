@@ -118,7 +118,7 @@ export class Touch {
 
   // Poz ver: oyuncu bir kukladır, elleri ve ayakları sürüklenir.
   puppet(g, dt, hipY, S) {
-    const q = this.q ||= { ar: 28, fr: 40, al: 28, fl: 40, tr: 4, sr: 2, tl: 4, sl: 2 }, x = this.x = g.W / 2, now = bodyAt(q, x, hipY, S);
+    const q = this.q ||= { ar: 28, fr: 40, al: 28, fl: 40, tr: 4, sr: 2, tl: 4, sl: 2 }, x = this.x = g.poseX(), now = bodyAt(q, x, hipY, S);
     const nearest = p => JOINTS.map((j, i) => [Math.hypot(now[j.tip].x - p.x, now[j.tip].y - p.y), i]).sort((a, b) => a[0] - b[0])[0], c = this.cur;
     for (const p of this.active(g, dt)) {
       if (p === c) continue; if (p.hit) { const [d, i] = nearest(p); p.limb = d < S * .28 ? i : null; } if (p.limb != null) this.bend(q, JOINTS[p.limb], now, p, S, g.want);

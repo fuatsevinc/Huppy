@@ -9,7 +9,7 @@ const TAU = Math.PI * 2, INK = '#1c1430', FONT = 'Rubik,system-ui,sans-serif', c
 // n: aşamadaki mikrop, lens: merceğin boyu, need: aşama aşama merceğin en az ne kadar yaklaşması gerektiği, walk: gezinme hızı.
 export const RULES = { kolay: { n: 3, lens: .165, need: [0, 1.1, 1.2], walk: 0 }, orta: { n: 4, lens: .15, need: [1.05, 1.25, 1.4], walk: 0 }, zor: { n: 5, lens: .135, need: [1.2, 1.4, 1.6], walk: .25 } };
 export const HOLD = .6, FULL = .95, NEAR = 1.8, FAR = .65;
-const HINT = 9, KINDS = ['#7be04a', '#c06bff', '#ff7a59', '#35c9d6'];
+const HINT = 9, LATE = 5, KINDS = ['#7be04a', '#c06bff', '#ff7a59', '#35c9d6'];
 
 const onMask = (d, x, y) => { const i = Math.floor((x - d.win[0]) / STEP), j = Math.floor((d.win[3] - y) / STEP), n = j * d.w + i; return i >= 0 && j >= 0 && i < d.w && j < d.h && (parseInt(d.mask[n >> 2], 16) >> 3 - n % 4 & 1) === 1; };
 // Aşamalar. span: her ekranda görünen bölüm (x0, x1, alt, üst), zoom: merceğin büyütmesi, gap: köpük noktalarının arası.
@@ -27,10 +27,12 @@ Object.assign(Game.prototype, {
   // Parmaklar her ekranda yukarı bakar, kol alttan girer. Uzun ekranda kart üstte, ötekilerde soldadır.
   germsPlace() {
     const { U, W, H } = this, [x0, x1, y0, y1] = this.germsStage().span, low = EL[this.germsStage().id].win[2] + .02, wide = W >= H, slim = H > W * 1.5, flip = this.germs_?.flip ? -1 : 1;
-    const side = slim ? 0 : W * (wide ? .25 : .23), top = wide ? H * .17 : slim ? U * .83 : U * .52, room = W - side, s = Math.min((H - top) / (y1 - y0), room * .97 / (x1 - x0)), X = side + room / 2 - (x0 + x1) / 2 * s * flip, Y = Math.max(top, H - (y1 - low) * s) + y1 * s;
+    // Yan tutulan telefonda sağ üst köşe düğmelerin ve sürüm adınındır: el sola kayar, yazı düğmelerin solunda iki satır olur.
+    const px = W / (globalThis.innerWidth || W), phone = wide && Math.min(globalThis.innerWidth || 999, globalThis.innerHeight || 999) < 500, off = phone ? 196 * px : 0, edge = W - 200 * px, line = Math.min(W * .7, edge - W * .1);
+    const side = slim ? 0 : W * (wide ? .25 : .23), top = wide ? H * .17 : slim ? U * .83 : U * .52, room = W - side - off, s = Math.min((H - top) / (y1 - y0), room * .97 / (x1 - x0)), X = side + room / 2 - (x0 + x1) / 2 * s * flip, Y = Math.max(top, H - (y1 - low) * s) + y1 * s;
     return { slim, s, flip, X, Y, at: (u, v) => ({ x: X + u * s * flip, y: Y - v * s }), back: (x, y) => [(x - X) / s * flip, (Y - y) / s], mid: { x: side + room / 2, y: (top + H) / 2 },
       card: slim ? { x: W * .04, y: U * .615, w: W * .92, h: U * .185 } : { x: W * .025, y: wide ? H * .3 : top + U * .02, w: side - W * .035, h: wide ? H * .56 : U * .44 },
-      text: { x: side + room / 2, y: wide ? H * .115 : U * (slim ? .56 : .465), z: wide ? H * .05 : U * .047, w: wide ? room * .8 : W * .92 }, dots: { x: side + room / 2, y: wide ? H * .05 : U * (slim ? .46 : .4) } };
+      text: phone ? { x: (76 * px + W - 304 * px) / 2, y: 27 * px, z: 17 * px, w: W - 380 * px, h: 42 * px } : wide ? { x: Math.min(W / 2, edge - line / 2), y: H * .115, z: H * .05, w: line } : { x: W / 2, y: U * (slim ? .56 : .465), z: U * .047, w: W * .92 }, dots: phone ? { x: W - 98 * px, y: 136 * px } : { x: W / 2, y: wide ? H * .05 : U * (slim ? .46 : .4) } };
   },
   germsDeal() {
     const o = this.germs_, r = RULES[this.mode.id], k = (o?.k ?? -1) + 1, S = STAGES[k], kinds = mixed([0, 1, 2, 3]), spots = [];
@@ -40,8 +42,8 @@ Object.assign(Game.prototype, {
       bugs: spots.map(([x, y, z], i) => ({ x, y, x0: x, y0: y, r: z, kind: kinds[i % 4], a: rnd(0, TAU), held: 0, found: false, age: 0 })), foam: S.cells.map(() => 0) };
   },
   germsPart() { const f = this.germs_.foam; return f.filter(v => v >= 1).length / f.length; },
-  // Merceğin bu aşamada en az ne kadar yakın olması gerektiği. İpucu çıkınca her uzaklık yeter, küçük çocuk takılmaz.
-  germsNeed() { return this.germs_.hint ? 0 : RULES[this.mode.id].need[this.germs_.k]; },
+  // Merceğin bu aşamada en az ne kadar yakın olması gerektiği. İpucu çıkınca her uzaklık yeter; mikrobu öyle uzaktan bulan çocuk aşamanın sonuna kadar beklemeden devam eder.
+  germsNeed() { return this.germs_.hint || this.germs_.easy ? 0 : RULES[this.mode.id].need[this.germs_.k]; },
 
   // Elin kameraya uzaklığı: elin görünen boyu, oyuncunun kendi başlangıç boyuna oranlanır. Sınırı aşınca başlangıç da kayar, geri dönüş hemen işler.
   germsNear(h, dt) {
@@ -54,12 +56,15 @@ Object.assign(Game.prototype, {
     const [ax, ay] = u(l[5], l[17]), [bx, by] = u(pinch, l[0]); let dx = ax + bx * .6, dy = ay + by * .6; const n = Math.hypot(dx, dy); if (n < .15) { dx = -.64; dy = -.77; } else { dx /= n; dy /= n; }
     if (dy > .15) { dy = .15; dx = Math.sign(dx || -1) * .99; }   // cam aşağı sarkmaz, yanlış tanınan elde de yerinde kalır
     const edge = dx < 0 ? step(.7, .93, g.x / W) : step(.7, .93, 1 - g.x / W), low = step(.62, .88, g.y / H); dx *= 1 - edge; dy = dy * (1 - low * .85) - edge * .5 * (1 - low); const m = Math.hypot(dx, dy) || 1; dx /= m; dy /= m;
-    const k = this.touch ? Q.wish : this.germsNear(h, dt), L = Q.lens ||= { gx: g.x, gy: g.y, dx, dy, k, vx: 0, vy: 0, turn: 0, tip: 0, show: 0, reach: 1.85 }; if (L.show <= 0) Object.assign(L, { gx: g.x, gy: g.y, dx, dy, k });
+    const k = this.touch ? Q.wish : this.germsNear(h, dt); let reach = 1.85 - 1.15 * edge * low;
+    // Kamerada bilek görüntüden çıkamaz, el alt kenara inemez. El inebileceği yere yaklaştıkça cam yana, sonra aşağı döner; alttaki mikroplara da yetişir.
+    if (!this.touch) { const floor = Math.max(H * .4, H - (Math.max(...l.map(p => p.y)) - g.y)), hang = step(floor - U * .24, floor - U * .03, g.y), R = U * RULES[this.mode.id].lens * (Q.lens?.k || k), side = 1.85 * (1 - edge) * (Math.sign(dx) || -1), x = dx * reach + (side * .8 - dx * reach) * hang, y = dy * reach + (clamp((H * .93 - floor) / R, -.2, 2.2) - dy * reach) * hang, z = Math.hypot(x, y); if (z > .05) { dx = x / z; dy = y / z; } reach = Math.max(.5, z); }
+    const L = Q.lens ||= { gx: g.x, gy: g.y, dx, dy, k, vx: 0, vy: 0, turn: 0, tip: 0, show: 0, reach: 1.85 }; if (L.show <= 0) Object.assign(L, { gx: g.x, gy: g.y, dx, dy, k });
     // Titreme süzülür: yavaşta çok, hızlıda az.
     const far = Math.hypot(g.x - L.gx, g.y - L.gy), f = this.touch ? 1 : 1 - Math.exp(-dt * (9 + far / U * 160)), q = 1 - Math.exp(-dt * 10), ox = L.gx, oy = L.gy; L.gx += (g.x - L.gx) * f; L.gy += (g.y - L.gy) * f; L.dx += (dx - L.dx) * q; L.dy += (dy - L.dy) * q; const z = Math.hypot(L.dx, L.dy) || 1; L.dx /= z; L.dy /= z;
     // Hareketin hızı ve elin dönüşü camı üç boyutta eğer.
     const roll = Math.hypot(l[5].x - l[17].x, l[5].y - l[17].y) > 1 ? clamp(((l[5].z || 0) - (l[17].z || 0)) / Math.hypot(l[5].x - l[17].x, l[5].y - l[17].y), -1, 1) * .35 : 0, e = 1 - Math.exp(-dt * 6); L.turn += (clamp((L.gx - ox) / U / Math.max(dt, .001) * .45, -.55, .55) + roll - L.turn) * e; L.tip += (clamp((L.gy - oy) / U / Math.max(dt, .001) * .45, -.55, .55) - L.tip) * e;
-    L.reach += (1.85 - 1.15 * edge * low - L.reach) * q; this.germsGlass(L, k, dt); L.show = Math.min(1, L.show + dt * 5); return L;
+    L.reach += (reach - L.reach) * q; this.germsGlass(L, k, dt); L.show = Math.min(1, L.show + dt * 5); return L;
   },
   // Camın boyu ve yeri. Kamerasız oyunda parmak kalkınca da işler: + düğmesi masada duran merceği büyütür.
   germsGlass(L, k, dt) { L.k += (k - L.k) * (1 - Math.exp(-dt * 8)); L.R = this.U * RULES[this.mode.id].lens * L.k; L.x = L.gx + L.dx * L.R * L.reach; L.y = L.gy + L.dy * L.R * L.reach; },
@@ -73,22 +78,30 @@ Object.assign(Game.prototype, {
     Q.wish = clamp(Q.wish * Math.exp(go * dt * 1.1 - wheel * .0012), FAR, NEAR); if (go || wheel) Q.lift = false; Q.pad = go; return down.length > 1 ? [down[0]] : rest;
   },
 
+  // Merceği tutan el uzun süre durur, öteki el gezinirse mercek ona geçer: masada duran el oyunu kilitlemez.
+  germsHolder(live, dt) {
+    const Q = this.germs_, L = Q.lens, seen = Q.seen ||= new Map(), at = h => h.l[5]; for (const id of seen.keys()) if (!live.some(h => h.id === id)) seen.delete(id);
+    for (const h of live) { const p = at(h), o = seen.get(h.id); if (!o) seen.set(h.id, { x: p.x, y: p.y, still: 0, go: 0 }); else { const d = Math.hypot(p.x - o.x, p.y - o.y); if (d > this.U * .06) { o.x = p.x; o.y = p.y; o.still = 0; o.go++; } else if ((o.still += dt) > 1.5) o.go = 0; } }
+    if (!L) return [...live].sort((a, b) => at(a).y - at(b).y)[0]; const h = [...live].sort((a, b) => Math.hypot(at(a).x - L.gx, at(a).y - L.gy) - Math.hypot(at(b).x - L.gx, at(b).y - L.gy))[0]; if (this.touch || !h || seen.get(h.id).still < 2) return h;
+    const other = live.find(o => o !== h && seen.get(o.id).go > 3); if (!other) return h; Q.lens = null; Q.base = null; return other;
+  },
   germs(dt, hands) {
     this.stars = this.mode.stars; if (!this.germs_) this.germsDeal(); const Q = this.germs_, P = this.germsPlace(), S = STAGES[Q.k], r = RULES[this.mode.id], live = hands.filter(h => !h.lost); Q.t += dt; Q.idle += dt; Q.close = Math.max(0, Q.close - dt); for (const b of Q.bugs) b.age += dt;
     if (Q.phase === 'find') {
-      // Tek mercek vardır, onu tutan el başka el görününce değişmez.
-      const L0 = Q.lens, h = L0 ? live.toSorted((a, b) => Math.hypot(a.l[5].x - L0.gx, a.l[5].y - L0.gy) - Math.hypot(b.l[5].x - L0.gx, b.l[5].y - L0.gy))[0] : live[0], L = h ? this.germsLens(h, dt) : L0; if (!h && L) { if (this.touch) this.germsGlass(L, Q.wish, dt); else L.show = Math.max(0, L.show - dt * 2.5); }
+      // Tek mercek vardır, onu tutan el başka el görününce değişmez; yalnızca uzun süre durursa öteki ele geçer.
+      const h = this.germsHolder(live, dt), L = h ? this.germsLens(h, dt) : Q.lens; if (!h && L) { if (this.touch) this.germsGlass(L, Q.wish, dt); else L.show = Math.max(0, L.show - dt * 2.5); }
       const need = this.germsNeed();
       for (const b of Q.bugs) {
         if (b.found) continue; if (r.walk) { b.a += rnd(-3, 3) * dt; const x = b.x + Math.cos(b.a) * r.walk * b.r * dt, y = b.y + Math.sin(b.a) * r.walk * b.r * dt; if (Math.hypot(x - b.x0, y - b.y0) < b.r * .6 && S.on(x, y)) { b.x = x; b.y = y; } else b.a += Math.PI * rnd(.6, 1.4); }
         const p = P.at(b.x, b.y), over = !!h && Math.hypot(L.x - p.x, L.y - p.y) < L.R * .55; if (over && L.k < need) Q.close = .5; b.held = over && L.k >= need ? b.held + dt : Math.max(0, b.held - dt * 2);
-        if (b.held >= HOLD) { b.found = true; b.age = 0; this.gain(Q.hint ? 1 : 2, p.x, p.y); this.burst(p.x, p.y, KINDS[b.kind], 10); this.say('pop'); Q.idle = 0; Q.hint = false; }
+        if (b.held >= HOLD) { b.found = true; b.age = 0; if (L.k < r.need[Q.k]) Q.easy = true; this.gain(Q.hint || Q.easy ? 1 : 2, p.x, p.y); this.burst(p.x, p.y, KINDS[b.kind], 10); this.say('pop'); Q.idle = 0; Q.hint = false; }
       }
       if (Q.idle > HINT) Q.hint = true; if (Q.bugs.every(b => b.found)) Object.assign(Q, { phase: 'wash', t: -.5, idle: 0 }); return;
     }
     if (Q.lens) Q.lens.show = Math.max(0, Q.lens.show - dt * 3);
     if (Q.phase === 'wash') {
-      if (Q.t < 0) return; const brush = this.U * .115; Q.tips = live.flatMap(h => [h.l[8], h.l[12], h.c]).filter(Boolean).map(p => ({ x: p.x, y: p.y })); let fresh = 0; S.cells.forEach(([u, v], i) => { if (Q.foam[i] >= 1) return; const p = P.at(u, v); if (Q.tips.some(q => Math.hypot(q.x - p.x, q.y - p.y) < brush)) { Q.foam[i] += dt * 9; if (Q.foam[i] >= 1) fresh++; } }); if (fresh) { Q.idle = 0; Q.suds = (Q.suds || 0) + fresh; if (Q.suds > 9) { Q.suds = 0; this.chime(this.germsPart() * 12 | 0, .35); } }
+      if (Q.t < 0) return; const brush = this.U * .115 * (1 + clamp((Q.idle - LATE) * .2, 0, 1.5));   // uzun süre yeni yer köpüklenmezse fırça büyür, köşede kalan yer oyunu durdurmaz
+      Q.tips = live.flatMap(h => this.touch ? [h.l[8], h.l[12], h.c] : [0, 5, 8, 12, 16, 17, 20].map(i => h.l[i])).filter(Boolean).map(p => ({ x: p.x, y: p.y })); let fresh = 0; S.cells.forEach(([u, v], i) => { if (Q.foam[i] >= 1) return; const p = P.at(u, v); if (Q.tips.some(q => Math.hypot(q.x - p.x, q.y - p.y) < brush)) { Q.foam[i] += dt * 9; if (Q.foam[i] >= 1) fresh++; } }); if (fresh) { Q.idle = 0; Q.suds = (Q.suds || 0) + fresh; if (Q.suds > 9) { Q.suds = 0; this.chime(this.germsPart() * 12 | 0, .35); } }
       if (this.germsPart() >= FULL) { const n = Q.t < 12 ? 3 : Q.t < 25 ? 2 : 1, p = P.mid; Object.assign(Q, { phase: 'rinse', t: 0, n }); Q.done[Q.k] = n; this.say('splash'); if (n === 3) this.bestSeries = Math.max(this.bestSeries, ++this.series); else this.series = 0; this.gain(n, p.x, p.y); } return;
     }
     if (Q.phase === 'rinse' && Q.t > 2) { Object.assign(Q, { phase: 'clean', t: 0 }); this.say('star'); this.confetti(); }
@@ -107,17 +120,18 @@ Object.assign(Game.prototype, {
     // Oyuncunun gerçek eli sapın önündedir, mercek elinde durur. Köpüklerken altı görünsün diye saydamlaşır.
     if (this.handsBehind) { x.globalAlpha = Q.phase === 'find' ? 1 : .55; this.handsBehind(x); x.globalAlpha = 1; }
     if (Q.phase === 'clean') for (let i = 0; i < 7; i++) { const [u, v] = S.spots[(i * 5 + Q.k) % S.spots.length], p = P.at(u, v), z = U * .035 * Math.abs(Math.sin(t * 3 + i)); x.beginPath(); for (let k = 0; k < 8; k++) x.lineTo(p.x + Math.cos(k * TAU / 8) * (k % 2 ? z * .25 : z), p.y + Math.sin(k * TAU / 8) * (k % 2 ? z * .25 : z)); x.closePath(); x.fillStyle = '#fff'; x.fill(); }
-    // Uzun süre bulunamayan yerlerde sarı nokta yanıp söner.
+    // Uzun süre bulunamayan mikropta ve köpüklenmeyen yerde sarı nokta yanıp söner.
     if (Q.phase === 'find' && Q.hint) for (const b of Q.bugs) if (!b.found) { const p = P.at(b.x, b.y); x.beginPath(); x.arc(p.x, p.y, U * .014 * (1 + .35 * Math.sin(t * 7)), 0, TAU); x.fillStyle = '#ffe14d'; x.fill(); x.strokeStyle = INK; x.lineWidth = U * .004; x.stroke(); }
+    if (Q.phase === 'wash' && Q.idle > LATE) S.cells.forEach(([u, v], i) => { if (Q.foam[i] >= 1) return; const p = P.at(u, v); x.beginPath(); x.arc(p.x, p.y, U * .011 * (1 + .35 * Math.sin(t * 7)), 0, TAU); x.fillStyle = '#ffe14d'; x.fill(); x.strokeStyle = INK; x.lineWidth = U * .004; x.stroke(); });
     if (Q.phase === 'find' && L?.show > .5) {
       const h = Math.max(0, ...Q.bugs.filter(b => !b.found).map(b => b.held)) / HOLD; if (h > .05) { x.beginPath(); x.arc(L.x, L.y, L.R * 1.06, -TAU / 4, -TAU / 4 + TAU * clamp(h, 0, 1)); x.strokeStyle = '#3ed35c'; x.lineWidth = L.R * .1; x.stroke(); }
       // Büyütme oranı, birinci aşamadaki ele göre.
-      txt(`×${this.germsPower().toFixed(this.germsPower() < 9.95 ? 1 : 0)}`, L.x, L.y + L.R * .74, U * .036, Q.close > 0 ? '#ffe14d' : '#fff', 0, .24);
+      txt(`×${this.germsPower().toFixed(this.germsPower() < 9.95 ? 1 : 0)}`, L.x, Math.min(L.y + L.R * .74, H - U * .035), U * .036, Q.close > 0 ? '#ffe14d' : '#fff', 0, .24);
       if (this.touch) for (const b of this.germsPads()) { const big = Q.close > 0 && b.s > 0 ? 1 + .1 * Math.sin(t * 8) : 1; x.beginPath(); x.arc(b.x, b.y, b.r * big, 0, TAU); x.fillStyle = Q.pad === b.s ? '#ffcb2e' : '#1c1430d0'; x.fill(); x.strokeStyle = '#ffcb2e'; x.lineWidth = U * .006; x.stroke(); x.strokeStyle = Q.pad === b.s ? INK : '#fff'; x.lineWidth = U * .013; x.beginPath(); x.moveTo(b.x - b.r * .42, b.y); x.lineTo(b.x + b.r * .42, b.y); if (b.s > 0) { x.moveTo(b.x, b.y - b.r * .42); x.lineTo(b.x, b.y + b.r * .42); } x.stroke(); }
     }
     this.germsCard(x, P, t);
     const o = P.dots; for (let i = 0; i < ROUNDS; i++) { const n = Q.done[i]; x.beginPath(); x.arc(o.x + (i - (ROUNDS - 1) / 2) * U * .055, o.y, U * (i === Q.k ? .018 : .015), 0, TAU); x.fillStyle = n === undefined ? i === Q.k ? '#fff' : '#ffffff60' : ['', '#ff9d3d', '#ffcb2e', '#3ed35c'][n]; x.fill(); x.strokeStyle = INK; x.lineWidth = U * .005; x.stroke(); }
-    txt(this.germsWord(), P.text.x, P.text.y, P.text.z, Q.close > 0 && Q.phase === 'find' ? '#ffe14d' : '#fff', P.text.w, .22); x.restore();
+    const word = this.germsWord(), tint = Q.close > 0 && Q.phase === 'find' ? '#ffe14d' : '#fff', m = P.text, f = m.h ? wrapText(x, word, m.w, m.h, m.z) : { z: m.z, lines: [word] }; f.lines.forEach((l, i) => txt(l, m.x, m.y + (i - (f.lines.length - 1) / 2) * f.z * 1.16, f.z, tint, m.w, .22)); x.restore();
   },
   // Aşamanın yakınlığı ile merceğinkinin çarpımı.
   germsPower() { const size = s => 1 / (s.span[3] - s.span[2]), S = this.germsStage(); return size(S) / size(STAGES[0]) * S.zoom * (this.germs_.lens?.k || 1); },

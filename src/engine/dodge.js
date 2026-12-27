@@ -40,13 +40,21 @@ Object.assign(Game.prototype, {
     return w.kind === 'yan' ? side : (!w.pair || side) && L.some(l => this.dodgeDid(w.kind, l, R));
   },
   dodgeDid(kind, l, R) { const { S } = this; return kind === 'alt' ? l.up > S * .055 * R.ease && l.foot > S * .025 * R.ease : l.down > S * .13 * R.ease; },
+  // Oyuncu oynarken kameradan uzaklaşır ya da yaklaşırsa ölçü eskirdi: zıplaması sayılmaz, ayakta duruşu eğilme sanılırdı. Dik ve kıpırdamadan durduğu anlarda ölçü yavaşça tazelenir.
+  dodgeStand(p, Q, dt) {
+    const y = (a, b) => (p[a].y + p[b].y) / 2, foot = Math.max(p[27].y, p[28].y), hip = y(23, 24), shape = (foot - hip) / Math.max(1, hip - y(11, 12)), S = this.S; Q.shape ||= shape;
+    // Çömelince bacak, öne eğilince gövde kısalır; ikisinde de oran bozulur.
+    const L = this.log.filter(l => this.t - l.t < .5), still = this.t > .5 && ['up', 'down', 'foot'].every(k => { const v = L.map(l => l[k]); return Math.max(...v) - Math.min(...v) < S * .03; });
+    if (still && Math.abs(shape / Q.shape - 1) < .1) this.measure(p, Math.min(1, dt * 2.5));
+  },
   dodge(dt) {
     const { base, body: { p } } = this, R = this.dodgeRules(), Q = this.dodge_ ||= this.dodgeStart(), hip = mid(p[23], p[24]); this.stars = this.mode?.stars; this.walls ||= [];
-    this.log = [...(this.log || []).filter(l => this.t - l.t < 1.3), { t: this.t, up: base.hip - hip.y, down: p[0].y - base.nose, foot: base.foot - Math.max(p[27].y, p[28].y) }];
+    this.log = [...(this.log || []).filter(l => this.t - l.t < 1.3), { t: this.t, up: base.hip - hip.y, down: p[0].y - base.nose, foot: base.foot - Math.max(p[27].y, p[28].y) }]; if (!this.touch) this.dodgeStand(p, Q, dt);
     const full = R.count && Q.marks + this.walls.filter(w => !w.done).length >= R.count; if (!full && (this.next -= dt) <= 0) this.next = this.dodgeNew(Q, R, hip) * R.gap;
     for (const w of this.walls) {
       const was = w.t; w.t += dt; if (was < w.T - .4 && w.t >= w.T - .4) this.say('tick');
-      if (w.star && !w.star.got && Math.abs(w.t - w.T) < .25) this.dodgeStar(w.star, p);
+      // Dar ekranda yıldız duranın üstüne düşebilir: hareketi yapmayan alamaz.
+      if (w.star && !w.star.got && Math.abs(w.t - w.T) < .25 && this.dodgePass(w, hip, R)) this.dodgeStar(w.star, p);
       if (w.t >= w.T && !w.done) { if (this.dodgePass(w, hip, R)) this.dodgeClear(w, hip, Q, R); else if (w.t >= w.T + R.late) { this.dodgeHit(w, hip, Q, R); if (this.over) return; } }
       if (w.done && w.t > w.T + .35) w.dead = true;
     }
@@ -133,7 +141,7 @@ Object.assign(Game.prototype, {
   },
   // Parkurda puanın altında kalan yol: robot bayrağa doğru ilerler.
   dodgeFlag(x) {
-    const { U, W, H } = this, n = this.dodge_.marks, w = U * .3, h = U * .026, X = U * .045, Y = U * (H > W ? .245 : .225), z = U * .06, k = Math.min(1, n / COURSE); x.save(); x.fillStyle = '#0d0a16b8'; x.beginPath(); x.roundRect(X, Y, w, h, h / 2); x.fill(); x.fillStyle = '#7dff9b'; x.beginPath(); x.roundRect(X, Y, Math.max(h, w * k), h, h / 2); x.fill();
+    const { U, W, H } = this, n = this.dodge_.marks, w = U * .3, h = U * .026, X = U * .045, Y = U * (H > W ? .34 : .225), z = U * .06, k = Math.min(1, n / COURSE); x.save(); x.fillStyle = '#0d0a16b8'; x.beginPath(); x.roundRect(X, Y, w, h, h / 2); x.fill(); x.fillStyle = '#7dff9b'; x.beginPath(); x.roundRect(X, Y, Math.max(h, w * k), h, h / 2); x.fill();
     x.fillStyle = '#fff'; x.strokeStyle = INK; x.lineWidth = U * .004; x.fillRect(X + w - h * .2, Y - h * 1.5, h * .25, h * 2.5); x.beginPath(); x.moveTo(X + w, Y - h * 1.5); x.lineTo(X + w + h * 1.6, Y - h * .8); x.lineTo(X + w, Y - h * .1); x.closePath(); x.fillStyle = '#ff3d5a'; x.fill(); x.stroke();
     x.drawImage(sprite('robot-sevinc'), X + (w - h) * k + h / 2 - z / 2, Y + h / 2 - z / 2, z, z); x.font = `700 ${U * .034}px Rubik,system-ui,sans-serif`; x.textAlign = 'left'; x.textBaseline = 'middle'; x.fillStyle = '#fff'; x.fillText(`${n}/${COURSE}`, X, Y + h * 2.4); x.restore();
   },
