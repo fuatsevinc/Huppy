@@ -236,7 +236,7 @@ export default {
       float: { kolay: 'Coisas conhecidas: a partir de 4', sasirtan: 'Coisas surpreendentes', uclu: 'Três de uma vez' },
       train: { renk: 'Cores: a partir de 4', sekil: 'Formas', ikisi: 'Cor e forma', sayi: 'Números: a partir de 6' },
       kick: { klasik: 'Clássico: 3 vidas', kolay: 'Fácil: a partir de 4 anos', numara: 'Truques: pé, joelho, cabeça' },
-      keeper: { klasik: 'Clássico: 3 vidas', kolay: 'Fácil: a partir de 4 anos', penalti: 'Pênaltis: 10 chutes' },
+      keeper: { klasik: 'Clássico: 3 vidas', kolay: 'Fácil: 4+', penalti: 'Pênaltis: 10 chutes' },
       dodge: { klasik: 'Clássico: 3 vidas', kolay: 'Fácil: a partir de 4 anos', parkur: 'Percurso: 30 obstáculos' },
       fight: { klasik: 'Clássico: 60 segundos', kolay: 'Fácil: a partir de 4 anos', kombo: 'Combo: na ordem' },
       pose: { klasik: 'Clássico: 3 vidas', kolay: 'Fácil: a partir de 4 anos', dans: 'Dança: lembre a ordem' },
@@ -293,7 +293,7 @@ export default {
       name: 'No gol', how: 'Defenda as bolas com mãos, pés e corpo',
       about: 'Você está no gol e as bolas vêm na sua direção. Leve a mão, o pé ou o corpo até o anel e defenda. Na versão clássica você tem três vidas, e os chutes ficam mais rápidos e com efeito. Na fácil a bola é grande e lenta e você não perde vidas. Nos pênaltis são dez chutes e o anel aparece tarde.',
       steps: ['Fique no meio do gol.', 'Olhe para o anel: ele mostra onde a bola vai chegar.', 'Chegue lá com o braço ou a perna antes de o anel fechar.'],
-      tips: ['Quando o anel fica vermelho, a bola está quase chegando.', 'Volte para o meio depois de cada defesa.', 'Nas bolas baixas, estique o pé em vez de se abaixar.', 'Olhe para o robô que chuta: a bola sai dali.', 'O anel dourado com estrela vale 3 pontos. Nos pênaltis, o último chute é dourado.', 'Com a câmera, pegar a bola com as duas mãos dá 1 ponto a mais.', 'Na versão clássica, a cada vinte defesas você recupera uma vida perdida.'],
+      tips: ['Quando o anel fica vermelho, a bola está quase chegando.', 'Volte para o meio depois de cada defesa.', 'Nas bolas baixas, estique o pé em vez de se abaixar.', 'Olhe para o robô que chuta: a bola sai dali.', 'O anel dourado com estrela vale 3 pontos. Nos pênaltis, o último chute é dourado.', 'Com a câmera, pegar a bola com as duas mãos dá 1 ponto a mais.', 'Na versão clássica, a cada vinte defesas você recupera uma vida perdida.', 'Se você estiver perto de um celular na vertical, só suas mãos e seus pés defendem a bola.'],
     },
     dodge: {
       name: 'Pule e abaixe', how: 'Pule o obstáculo baixo, passe por baixo do alto',

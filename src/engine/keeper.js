@@ -5,6 +5,7 @@ import { BODY_BONES } from './body.js';
 import { T } from '../i18n/oyun.js';
 const TAU = Math.PI * 2, INK = '#1c1430', clamp = (v, a, b) => Math.min(b, Math.max(a, v)), rnd = (a, b) => a + Math.random() * (b - a), mid = (a, b) => ({ x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 });
 const seg = (p, a, b) => { const dx = b.x - a.x, dy = b.y - a.y, t = clamp(((p.x - a.x) * dx + (p.y - a.y) * dy) / (dx * dx + dy * dy || 1), 0, 1); return Math.hypot(p.x - a.x - t * dx, p.y - a.y - t * dy); };
+const TIPS = [19, 20, 31, 32];   // iki el, iki ayak
 export const PENALTIES = 10;
 // T: uçuş süresi (ilk, saniyede kısalma, en kısa), dokun: kamerasız oynarken aynısı. wind: vuruş öncesi bekleme. far: gövdeden uzaklık. ring: halkanın göründüğü an. late: top vardıktan sonra kurtarışın sayıldığı süre (kamera görüntüsü geriden gelir).
 export const RULES = {
@@ -25,8 +26,20 @@ Object.assign(Game.prototype, {
   keeperShooter() { const { S } = this, g = this.goal(), x = this.cx + this.keeper_.side * Math.min(S * .32, (g.r - g.l) * .32); return { x, y: Math.max(g.t + S * .14, this.keeperClear(x) + S * .12), r: S * .11 }; },
   // Puanın, sürenin ve düğmelerin altına şut gelmez. Küçük ekranda düğmeler oyun alanının daha büyük bölümünü kaplar.
   keeperClear(x) { const { U, W } = this, small = Math.min(globalThis.innerWidth || 999, globalThis.innerHeight || 999) < 500; return x < U * .36 ? U * .24 : x > W - U * (small ? .85 : .42) ? U * (small ? .28 : .16) : 0; },
+  // Dik telefonda yakın duran oyuncu kalenin bütün enini doldurur. O zaman yalnızca eller ve ayaklar kurtarır.
+  keeperTight() { const g = this.goal(); return (g.r - g.l) / 2 < this.S * .46; },
+  // Noktanın, kurtarış sayılan en yakın yere uzaklığı.
+  keeperNear(s, p) { const d = i => Math.hypot(s.x - p[i].x, s.y - p[i].y); return this.keeperTight() ? Math.min(...TIPS.map(d)) : Math.min(d(0), ...TIPS.map(d), ...BODY_BONES.map(([a, b]) => seg(s, p[a], p[b]))); },
+  // Oyuncunun o an durduğu yere düşen şut emeksiz kurtarılırdı: birkaç yer denenir, uzak olan seçilir.
   keeperAim(R, hip) {
-    const { S } = this, g = this.goal(), l = g.l + S * .12, r = g.r - S * .12; let side = Math.random() < .5 ? -1 : 1;
+    const p = this.body?.p; let best = null, far = -1;
+    for (let i = 0; i < 24; i++) { const s = this.keeperSpot(R, hip), d = p ? this.keeperNear(s, p) : 9e9; if (d > far) { best = s; far = d; } if (d > this.S * (R.reach + .05)) break; }
+    return best;
+  },
+  keeperSpot(R, hip) {
+    const { S } = this, g = this.goal();
+    if (this.keeperTight()) { const x = rnd(g.l + S * .08, g.r - S * .08); return { x, y: Math.max(rnd(this.base.nose - S * .1, this.base.hip + S * .2), this.keeperClear(x) + S * .08) }; }
+    const l = g.l + S * .12, r = g.r - S * .12; let side = Math.random() < .5 ? -1 : 1;
     // Kenarda duran oyuncunun üstüne düşen top emeksiz kurtarılırdı: yer olmayan yana şut çekilmez.
     if (side < 0 ? hip.x - l < S * R.far[0] : r - hip.x < S * R.far[0]) side = -side;
     const top = R.soft ? this.base.nose - S * .08 : g.t + S * .15, low = R.soft ? this.base.hip + S * .12 : g.b - S * .1;
@@ -50,8 +63,8 @@ Object.assign(Game.prototype, {
   },
   // Hızlı uzanan el iki kare arasında topun üstünden geçerse o da sayılır.
   keeperBlocks(s, p, hip, R) {
-    return BODY_BONES.some(([a, b]) => seg(s, p[a], p[b]) < R) || Math.hypot(s.x - p[0].x, s.y - p[0].y) < R || Math.abs(s.x - hip.x) < this.S * .1 && s.y > p[11].y && s.y < hip.y
-      || [19, 20, 31, 32].some(i => { const j = this.joint(i); return seg(s, { x: j.px, y: j.py }, j) < R; });
+    return this.keeperNear(s, p) < R || !this.keeperTight() && Math.abs(s.x - hip.x) < this.S * .1 && s.y > p[11].y && s.y < hip.y
+      || TIPS.some(i => { const j = this.joint(i); return seg(s, { x: j.px, y: j.py }, j) < R; });
   },
   keeperSave(s, p, hip, Q, R) {
     const { S } = this, both = [19, 20].every(i => Math.hypot(p[i].x - s.x, p[i].y - s.y) < S * (R.reach + .05)); s.dead = true; Q.saves++; Q.run++; Q.marks.push(true); Q.face = 'robot-sevinc'; this.series = Q.run; this.bestSeries = Math.max(this.bestSeries, Q.run);
@@ -72,7 +85,9 @@ Object.assign(Game.prototype, {
     if (!Q || !this.shots) return;   // ekran yeni döndüyse şutlar ilk adımda kurulur
     for (const o of this.nets) { x.globalAlpha = 1 - o.t / .8; drawBall(x, 'yıldıztop', o.x, o.y, o.r, o.a); } x.globalAlpha = 1;
     const wait = this.shots[0]?.t < 0 ? 1 + this.shots[0].t / R.wind : 0, k = this.keeperShooter(), z = k.r * 2.4, bend = wait ? Math.sin(wait * Math.PI) * .25 : 0;
-    x.save(); const head = this.body?.p[0]; if (head && Math.hypot(head.x - k.x, head.y - k.y) < S * .24) x.globalAlpha = .3; x.translate(k.x, k.y + z / 2 + Math.sin(clock * 3) * S * .006); x.scale(1 + bend * .5, 1 - bend); x.drawImage(sprite(Q.face), -z / 2, -z, z, z); x.restore();
+    x.save(); const p = this.body?.p, head = p?.[0]; if (head && Math.hypot(head.x - k.x, head.y - k.y) < S * .24) x.globalAlpha = .3; x.translate(k.x, k.y + z / 2 + Math.sin(clock * 3) * S * .006); x.scale(1 + bend * .5, 1 - bend); x.drawImage(sprite(Q.face), -z / 2, -z, z, z); x.restore();
+    // Kamerada yalnızca eller kurtarırken eldivenler bunu gösterir.
+    if (p && !this.touch && this.keeperTight()) for (const i of [19, 20]) if (p[i].v > .3) { const w = S * .17; x.drawImage(sprite('eldiven'), p[i].x - w / 2, p[i].y - w / 2, w, w); }
     for (const s of this.shots) this.keeperShot(x, s, R);
     if (R.count) this.keeperMarks(x, Q, R);
   },

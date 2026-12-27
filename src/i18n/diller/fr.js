@@ -236,7 +236,7 @@ export default {
       float: { kolay: 'Objets connus : dès 4 ans', sasirtan: 'Objets surprenants', uclu: 'Trois à la fois' },
       train: { renk: 'Couleurs : dès 4 ans', sekil: 'Formes', ikisi: 'Couleur et forme', sayi: 'Nombres : dès 6 ans' },
       kick: { klasik: 'Classique : 3 vies', kolay: 'Facile : dès 4 ans', numara: 'Figures : pied, genou, tête' },
-      keeper: { klasik: 'Classique : 3 vies', kolay: 'Facile : dès 4 ans', penalti: 'Penaltys : 10 tirs' },
+      keeper: { klasik: 'Classique : 3 vies', kolay: 'Facile : 4+', penalti: 'Penaltys : 10 tirs' },
       dodge: { klasik: 'Classique : 3 vies', kolay: 'Facile : dès 4 ans', parkur: 'Parcours : 30 obstacles' },
       fight: { klasik: 'Classique : 60 secondes', kolay: 'Facile : dès 4 ans', kombo: 'Combo : dans l’ordre' },
       pose: { klasik: 'Classique : 3 vies', kolay: 'Facile : dès 4 ans', dans: 'Danse : retiens l’ordre' },
@@ -293,7 +293,7 @@ export default {
       name: 'Gardien de but', how: 'Arrête les ballons avec les mains, les pieds et le corps',
       about: 'Tu es dans le but et les ballons arrivent sur toi. Tends la main, le pied ou le corps vers l’anneau et arrête le tir. En version classique, tu as trois vies, les tirs accélèrent et prennent de l’effet. En version facile, le ballon est gros et lent et tu ne perds pas de vie. Aux penaltys, il y a dix tirs et l’anneau apparaît tard.',
       steps: ['Place-toi au milieu du but.', 'Regarde l’anneau : il montre où le ballon va arriver.', 'Tends le bras ou la jambe avant que l’anneau se referme.'],
-      tips: ['Quand l’anneau devient rouge, le ballon arrive.', 'Reviens au milieu après chaque arrêt.', 'Pour les ballons bas, tends le pied au lieu de te pencher.', 'Regarde le robot qui tire : le ballon part de là.', 'L’anneau doré avec une étoile vaut 3 points. Aux penaltys, le dernier tir est doré.', 'Avec la caméra, attraper le ballon à deux mains donne 1 point de plus.', 'En version classique, un arrêt sur vingt te rend une vie perdue.'],
+      tips: ['Quand l’anneau devient rouge, le ballon arrive.', 'Reviens au milieu après chaque arrêt.', 'Pour les ballons bas, tends le pied au lieu de te pencher.', 'Regarde le robot qui tire : le ballon part de là.', 'L’anneau doré avec une étoile vaut 3 points. Aux penaltys, le dernier tir est doré.', 'Avec la caméra, attraper le ballon à deux mains donne 1 point de plus.', 'En version classique, un arrêt sur vingt te rend une vie perdue.', 'Si tu es près d’un téléphone à la verticale, seuls tes mains et tes pieds arrêtent le ballon.'],
     },
     dodge: {
       name: 'Saute et baisse-toi', how: 'Saute l’obstacle bas, passe sous l’obstacle haut',
