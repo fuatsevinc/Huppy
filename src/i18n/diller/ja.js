@@ -237,7 +237,7 @@ export default {
       train: { renk: 'いろ：4さいから', sekil: 'かたち', ikisi: 'いろとかたち', sayi: '数：6さいから' },
       kick: { klasik: 'ふつう ライフ3', kolay: 'かんたん 4さい〜', numara: 'わざ ライフ3' },
       keeper: { klasik: 'ふつう ライフ3', kolay: 'かんたん 4さい〜', penalti: 'PK：10本' },
-      dodge: { klasik: 'クラシック：ライフ3つ', kolay: 'かんたん：4さいから', parkur: 'コース：しょうがい物30こ' },
+      dodge: { klasik: 'ふつう ライフ3', kolay: 'かんたん 4さい〜', parkur: 'コース：しょうがい物30こ' },
       fight: { klasik: 'クラシック：60秒', kolay: 'かんたん：4さいから', kombo: 'コンボ：じゅんばんに' },
       pose: { klasik: 'クラシック：ライフ3', kolay: 'かんたん：4さいから', dans: 'ダンス：じゅんばんをおぼえよう' },
       catch: { klasik: 'クラシック：60秒', liste: 'くだものリスト：ライフ3つ', sakin: 'ゆっくり：2さいから' },
