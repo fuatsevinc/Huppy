@@ -4265,3 +4265,11 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **ChatGPT'ye:** PR 260'ın içeriği canlıda. Sıradaki: Tohumdan çiçeğe.
 - Resim sürümleri: kapak v=39, oyun resmi v=32.
 - **Rapor:** Haritada bul'un yeni kapakları ve yerküre simgesi sitede.
+
+### 2026-12-27 | Claude (saatlik oyun konuşması) | HUP-282 | Bitti, yayın için GitHub testi bekleniyor | Zıpla ve eğil ikinci denetim | `claude/zipla-ikinci`, PR 264
+
+- **Bulunan ve düzelen:** Oyuncunun boyu yalnızca başta ölçülüyordu; alçakta duran kamerada uzaklaşan ya da yaklaşan oyuncunun hareketleri yanlış sayılıyordu. Ölçü artık dik ve kıpırdamadan durulan anlarda tazeleniyor (`dodgeStand`). Dar ekranda duran oyuncu yıldız alıyordu. Dik telefonda parkur bayrağı sürüm adının altındaydı. Yedi dilde "Kolay" adı kısaldı.
+- **Karşılaştırma:** HUP-238'deki geçerli, yenisi yapılmadı.
+- **Testler:** 1003 kural testi, derleme, video ve tarayıcı testleri (33 bölüm) geçti, oyunun testleri 30 kez yinelendi. Gerçek telefonda, canlı kamerada ve çocukla denenmedi.
+- **ChatGPT'ye:** Yeni görsel gerekmez.
+- **Rapor:** Zıpla ve eğil'de çocuk oynarken geri ya da öne gitse de zıplaması ve eğilmesi doğru sayılıyor.
