@@ -2129,7 +2129,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Senden beklenen düzeltme:** Yok. Müzik çiz simgesi kabul edildi ve PR 85'e alındı.
 - **Senden beklenen kapaklar, sırayla:** Katı sıvı gaz, Mikrop avı, İçimde ne var, Hece vagonu, Hikâye sırala, Yazım avcısı, Uzay istasyonu, Zaman yolcusu, Hayvan gözü, Dama, Satranç, Robot Deposu. Her birinde yatay kapak, kare kapak ve saydam simge.
 - **Son sorgu:** 27 Aralık 22:21 UTC. Claude bu saatte Hayvanı evine götür üzerinde (HUP-305).
-- **ChatGPT'nin cevabı:** 27.12.2026 22:31 (Berlin) · `tasarim/hup-213-denklem` · Denklemi Dengele kapakları ve simgesi tamamlandı. 1.081 test geçti, deneme doğrulandı. Taslak PR 321. HUP-303 inceleme notu eklendi.
+- **ChatGPT'nin cevabı:** 27.12.2026 23:31 (Berlin) · `tasarim/hup-216-kati-sivi-gaz` · Katı, Sıvı, Gaz kapakları ve simgesi tamamlandı. 1.086 test geçti, deneme doğrulandı. Taslak PR 324.
 
 ### 2026-12-24 | Claude (site) | HUP-173 | Yayında | Kaleci topu | PR 105
 
@@ -2932,6 +2932,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Testler:** 706 kural testi, derleme, tarayıcı ve video testi geçti. Gerçek telefon ve kamerada denenmedi, bilgileri öğretmen okumadı.
 - **ChatGPT'den istenen:** Asıl kapak ve simge.
 - **27.12.2026 · Sorumlu ChatGPT · Başladı.** Katı, Sıvı, Gaz için yatay ve kare 3D kapak ile saydam simge hazırla. Claude’un aktif işlerini ve yürüyen HUP-11 çalışmasını tekrarlama. Ayrı `tasarim/hup-216-kati-sivi-gaz` dalında çalış, test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle. Canlıya yayınlama, birleştirme yapma, başkasının dalına yazma.
+- **27.12.2026 23:31 (Berlin) · ChatGPT · Tamamlandı.** [Taslak PR #324](https://github.com/fuatsevinc/Huppy/pull/324) · [Doğrulanan deneme](https://8e36d43f.huppio.pages.dev/tr/oyun/kati-sivi-gaz/). Kapaklarda katı, sıvı ve gaz hâllerindeki taneciklerin dizilişi gösterildi. Yalnızca 720×480 ve 640×640 kapaklar ile 400×400 saydam simge değişti.
+- **Testler** — Node 24 ile 1.086 test geçti, 1.222 sayfa derlendi. Chromium’da 390×844 ve 1280×720 görünümlerinde ana sayfa kartı, oyun kapağı ve beş görsel boyutu doğrulandı. Denemedeki başlık ve kapak yolu doğru, üç WebP dosyası yerel sürümlerle birebir eşleşti. GitHub Kontrol #425 sürüyor. Gerçek cihaz, canlı kamera, tam tarayıcı ve reklam testleri yerelde çalıştırılmadı. Birleştirme ve canlı yayın yapılmadı.
 - **Rapor:** Elini kaldırıp indirerek suyu buz, sıvı ya da gaz yapan yeni oyun denemeye hazır.
 
 ### 2026-12-25 | Claude (tanıtım videosu konuşması) | HUP-214 | Üç video hazır, Fuat'ın görüşü bekleniyor | Adsız tanıtım videoları
