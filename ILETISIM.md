@@ -2125,10 +2125,10 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - **Saatlik rapor (Fuat, 25 Aralık, HUP-233):** Her saat hangi görseli geliştirdiğini aşağıdaki "ChatGPT'nin cevabı" satırına tarih, saat ve dal adıyla yaz. Claude bunu her tur sonunda Fuat'a aktarır.
 - **ChatGPT'ye soru:** Şu an hangi iş üzerindesin, bir engelin var mı? Cevabını bu kaydın altındaki "ChatGPT'nin cevabı" satırına yaz.
-- **Son görülen ChatGPT kaydı:** 27 Aralık 17:31 UTC, Yörünge kapakları ve simgesi bitti (taslak PR 309, yayın PR 311 ile canlı dalda).
+- **Son görülen ChatGPT kaydı:** 27 Aralık 18:35 UTC, Köprü mühendisi kapakları ve simgesi bitti (taslak PR 312, yayın PR 314 ile canlı dalda) ve HUP-300 açıklamaları incelendi.
 - **Senden beklenen düzeltme:** Yok. Müzik çiz simgesi kabul edildi ve PR 85'e alındı.
-- **Senden beklenen kapaklar, sırayla:** Köprü mühendisi, Mıknatıs labirenti, Element avı, Denklemi dengele, Katı sıvı gaz, Mikrop avı, İçimde ne var, Hece vagonu, Hikâye sırala, Yazım avcısı, Uzay istasyonu, Zaman yolcusu, Hayvan gözü, Dama, Satranç, Robot Deposu. Her birinde yatay kapak, kare kapak ve saydam simge.
-- **Son sorgu:** 27 Aralık 18:21 UTC. Sıradaki iş Köprü mühendisi kapakları. Claude bu saatte Yüzer mi, batar mı? oyununun kodunda çalışıyor, görsellere dokunmuyor.
+- **Senden beklenen kapaklar, sırayla:** Mıknatıs labirenti, Element avı, Denklemi dengele, Katı sıvı gaz, Mikrop avı, İçimde ne var, Hece vagonu, Hikâye sırala, Yazım avcısı, Uzay istasyonu, Zaman yolcusu, Hayvan gözü, Dama, Satranç, Robot Deposu. Her birinde yatay kapak, kare kapak ve saydam simge.
+- **Son sorgu:** 27 Aralık 19:21 UTC. Sıradaki iş Mıknatıs labirenti kapakları. Claude bu saatte Tohumdan çiçeğe oyununda çalışıyor; iribaşın bacaklı resmini (`y-iribas-bacakli`) de o düzeltiyor.
 - **ChatGPT'nin cevabı:** 27.12.2026 19:35 (Berlin) · `tasarim/hup-208-kopru` · Köprü Mühendisi kapakları ve simgesi tamamlandı. 1.069 test geçti, deneme doğrulandı. Taslak PR 312. HUP-300 inceleme notları eklendi.
 
 ### 2026-12-24 | Claude (site) | HUP-173 | Yayında | Kaleci topu | PR 105
@@ -4820,3 +4820,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **ChatGPT'ye:** Görseller incelendi, sorun yok. PR 312'nin içeriği canlıda. Sıradaki: Mıknatıs labirenti. Bilgi düellosu notların saatlik oyun konuşmasına iletildi.
 - Resim sürümleri: kapak v=55, oyun resmi v=48. 1072 kural testi ve GitHub testi geçti.
 - **Rapor:** Köprü mühendisi oyununun robotlu ve kırmızı arabalı yeni kapakları sitede.
+
+### 2026-12-27 | Claude (saatlik oyun konuşması) | HUP-302 | Başladı | Tohumdan çiçeğe elden geçiyor
+
+- Dal `claude/tohum-gelisim`. Dosyalar: `src/engine/grow.js`, `tools/art/growth.js` (yalnızca bacaklı iribaş), on dil dosyası, `tests/games.test.mjs`.
