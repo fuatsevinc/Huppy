@@ -4594,3 +4594,12 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - **Ne:** Benzer çarpım oyunlarıyla karşılaştırma, bütün sürümlerin kameralı ve kamerasız denenmesi, bulunan hataların düzelmesi. Oyunun türü değişmez.
 - **Dosyalar:** `tug.js`, on dil dosyasında bu oyunun yazıları, `tests/games.test.mjs`.
+
+### 2026-12-27 | Claude (saatlik oyun konuşması) | HUP-294 | Bitti, yayın için GitHub testi bekleniyor | Çarpım düellosu | PR 293
+
+- **Karşılaştırma (yalnızca fikir):** Benzer çarpım uygulamalarında eleştirilen iki şey sürenin kapatılamaması ve yanlışın yeterince açıklanmaması ([Quick Math incelemesi](https://www.commonsensemedia.org/app-reviews/quick-math-multiplication-table-arithmetic-game)); birinde tempo matematiğin önüne geçiyor ([Times Tables Warp incelemesi](https://www.commonsensemedia.org/app-reviews/times-tables-warp-the-multiplication-facts-game)). Araştırma özeti, bilinen çarpımdan yenisini bulmayı ve çarpımı resimle göstermeyi öneriyor ([Chartered College](https://my.chartered.college/impact_article/learning-using-and-applying-multiplication-facts-insights-from-research/)).
+- **Yeni:** Yanlışta soru iki kolay çarpıma bölünür, robot önce bilirse sonuç noktalarla gösterilir, süresiz "Sakin" sürüm.
+- **Düzelen:** Yan tutulan telefonda soru düğmelerin altında kalıyordu; kamerada büyük görünen el alt kartlara yetişemiyordu; kartın üstünde duran parmak yeni soruyu okunmadan seçiyordu; el bir an kaybolunca bekleme siliniyordu; aynı sonuç çabuk yineleniyordu.
+- **Testler:** 1045 kural testi, oyunun testleri 40 yinelemede hatasız, derleme, video ve tarayıcı testinin 33 bölümü geçti. `test:reklam` yerelde çalıştırılmadı. Gerçek telefon, kamera ve çocukla denenmedi.
+- **Dosyalar:** `tug.js`, on dil dosyası, `tests/games.test.mjs`. Resimler değişmedi, yeni görsel gerekmiyor.
+- **Rapor:** Çarpım düellosu artık yanlış yapan çocuğa kolay yolu gösteriyor, isteyen süresiz oynayabiliyor.
