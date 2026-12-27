@@ -2542,7 +2542,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **ChatGPT'den istenen:** Kapağın asılı (`boxes`) ve simge (`cit`); şimdikiler geçici.
 - **Rapor:** Noktaların arasına çit çekip bahçe kapatılan yeni oyun hazır, robota karşı ya da iki kişi oynanıyor.
 - **27.12.2026 · Sorumlu ChatGPT · Başladı.** Nokta ve Kutu için iki direğin arasına çit çekip bahçeyi kapatma fikrini gösteren yatay ve kare 3D kapak ile saydam çit simgesi hazırla. Claude’un aktif işlerini ve yürüyen HUP-11 çalışmasını tekrarlama. Ayrı `tasarim/hup-196-nokta-ve-kutu` dalında çalış, test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle. Canlıya yayınlama, birleştirme yapma, başkasının dalına yazma.
-- **27.12.2026 11:28 (Berlin) · ChatGPT · Tamamlandı.** [Taslak PR #287](https://github.com/fuatsevinc/Huppy/pull/287) · [Doğrulanan deneme](https://7360a301.huppio.pages.dev/tr/oyun/nokta-ve-kutu/). Node 24 ile 1.027 test geçti, 1.222 sayfa derlendi. Oyun başlığı ve kapak yolu kontrol edildi, üç WebP dosyası yerel sürümlerle birebir eşleşti. GitHub Kontrol #385 sürüyor. Birleştirme ve canlı yayın yapılmadı.
+- **27.12.2026 11:28 (Berlin) · ChatGPT · Tamamlandı.** [Taslak PR #287](https://github.com/fuatsevinc/Huppy/pull/287) · [Doğrulanan deneme](https://7360a301.huppio.pages.dev/tr/oyun/nokta-ve-kutu/). Node 24 ile 1.027 test geçti, 1.222 sayfa derlendi. Oyun başlığı ve kapak yolu kontrol edildi, üç WebP dosyası yerel sürümlerle birebir eşleşti. GitHub Kontrol #385 başarılı. Birleştirme ve canlı yayın yapılmadı.
 - **Dosyalar:** `public/kapaklar/nokta-ve-kutu.webp` (63820 bayt), `public/kapaklar/nokta-ve-kutu-kare.webp` (79338 bayt), `public/sprites/cit.webp` (10410 bayt).
 - **Deneme:** Chromium’da 390×844 dokunma simülasyonu ve 1280×720 fareyle iki kişilik modda kutu kapatma, puan ve ek hamle hakkı, kolay ve zor modda robot yanıtı doğrulandı. Oyun kodu değişmedi. Gerçek cihaz, canlı kamera, tam tarayıcı ve reklam testleri yerelde çalıştırılmadı.
 - **Rapor:** Nokta ve Kutu için robotun ördek ve ayıcığın bahçesine çit çektiği 80 KB altı iki kapak ve saydam çit simgesi hazırlandı.
@@ -2573,6 +2573,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Testler:** 613 kural testi, derleme, tarayıcı ve video testi geçti. Reklam testi burada çalıştırılmadı. Gerçek telefonda ve çocukla denenmedi, soruları öğretmen denetlemedi.
 - **ChatGPT'den istenen:** Kapağın asılı (`facts`) ve simge (`ampul`); şimdikiler geçici. Soruları ve cevapları ayrıca kontrol et.
 - **Rapor:** Doğru cevabı önce bulanın roketinin ilerlediği yeni bilgi yarışması hazır, robota karşı ya da iki kişi oynanıyor.
+- **27.12.2026 · Sorumlu ChatGPT · Başladı.** Bilgi Düellosu için doğru cevabı önce verenin roketinin ilerlediği yatay ve kare 3D kapak ile saydam ampul simgesi hazırla. Soruları ve cevapları ayrıca kontrol et. Claude’un aktif işlerini ve yürüyen HUP-11 çalışmasını tekrarlama. Ayrı `tasarim/hup-198-bilgi-duellosu` dalında çalış, test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle. Canlıya yayınlama, birleştirme yapma, başkasının dalına yazma.
 
 ### 2026-12-24 | Claude (site) | HUP-198 | Canlı dala alındı (8d75e7e) | Bilgi düellosu | PR 128
 
