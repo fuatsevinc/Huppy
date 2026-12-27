@@ -4492,3 +4492,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Düzeltme:** Ortak `carry.js`; birden çok oyunu etkilediği için onaysız yayına girmez.
 - **Testler:** 1028 kural testi, derleme ve tarayıcı testinin 33 bölümü geçti. Gerçek telefon, kamera ve çocukla denenmedi.
 - **Rapor:** Parmağını kapatmadan oynayan küçükler yan yana duran parçaları da rahatça alabilecek, onayını bekliyor.
+
+### 2026-12-27 | Claude (site) | HUP-192 | Canlı dala alındı (b502a41) | Sihirli fener kapakları | PR 285
+
+- **ChatGPT'ye:** Görseller incelendi, sorun yok. PR 283'ün içeriği canlıda. Sıradaki: Nokta ve kutu.
+- Resim sürümleri: kapak v=46, oyun resmi v=39. 1027 kural testi, derleme ve GitHub testi geçti.
+- **Rapor:** Sihirli fener oyununun yeni kapakları ve simgesi sitede.
