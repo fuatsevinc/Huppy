@@ -94,7 +94,7 @@ import { HOOP, RULES as BOUNCE } from '../src/engine/bouncing.js';
 import { GIFTS as PONG_GIFTS, RULES as PONG, WINS as PONG_WINS } from '../src/engine/rally.js';
 import { RULES as JUGGLE } from '../src/engine/juggle.js';
 import { PENALTIES, RULES as KEEPER } from '../src/engine/keeper.js';
-import { COURSE } from '../src/engine/dodge.js';
+import { COURSE, RULES as DODGE } from '../src/engine/dodge.js';
 import { BEATS, LOOPS, STEP as EIGHTH } from '../src/engine/drums.js';
 import { LOOP, MOST, notesAt, pitchAt, STEP, STEPS } from '../src/engine/sketch.js';
 import { digital, newTime, RULES as HOURS } from '../src/engine/hours.js';
@@ -3775,6 +3775,22 @@ const RUN_SIZES = [[1280, 720], [1280, 640], [640, 1280], [960, 1280], [1280, 96
 test('zıpla ve eğil: klasikte üç çarpma bitirir, kolayda can gitmez, parkur otuz engelde biter', () => {
   const idle = mode => { const s = runner(mode); s.g.next = 0; s.step(60 * 90); return s.g; };
   const k = idle('klasik'); assert.ok(k.over && k.dodge_.marks === 3 && k.score === 0); const e = idle('kolay'); assert.ok(e.over && e.dodge_.marks > 12 && e.lives === 0 && e.t > 59); const p = idle('parkur'); assert.ok(p.over); assert.equal(p.dodge_.marks, COURSE);
+});
+test('zıpla ve eğil: oyuncu oyun sırasında geri ya da öne gitse de zıplaması ve eğilmesi sayılır, ayakta duruşu sayılmaz', () => {
+  // Alçakta duran kamera: ayaklar yerinde kalır, boy değişir. low: çömelme, up: zıplama (boyun katı).
+  const W = 1280, H = 720, pose = (k, up = 0, low = 0) => { const s = H * .7 * k; return bodyAt({ ar: 15, fr: 10, al: 15, fl: 10, tr: 4, sr: 2, tl: 4, sl: 2 }, W / 2, H * .94 - s * .55 - up * s, s).map((q, i) => ({ ...q, y: q.y + (i < 25 ? low * s : 0) })); };
+  for (const mode of Object.keys(DODGE)) for (const to of [.78, 1.2]) {
+    const g = new Game('dodge', W, H, null, { mode }), go = p => { g.body = { p, prev: p }; g.update(1 / 30, []); }; while (!g.dodge_) go(pose(1)); g.walls = [];
+    for (let i = 0; i < 180; i++) { g.next = 99; go(pose(1 + (to - 1) * Math.min(1, i / 120))); }
+    const meet = (kind, act) => { if (g.def.lives) g.lives = 3; g.walls = [{ kind, side: 1, t: 0, T: 1 }]; const n = g.dodge_.clean; for (let i = 0; i < 50; i++) { g.next = 99; go(act(i / 30)); } return g.dodge_.clean > n; }, still = () => pose(to);
+    assert.ok(!meet('üst', still), `${mode} ${to} duran eğildi`); assert.ok(!meet('alt', still), `${mode} ${to} duran zıpladı`);
+    assert.ok(meet('alt', t => pose(to, t > .8 && t < 1.2 ? Math.sin((t - .8) / .4 * Math.PI) * .12 : 0)), `${mode} ${to} zıplama`); assert.ok(meet('üst', t => pose(to, 0, t > .8 && t < 1.4 ? .2 : 0)), `${mode} ${to} eğilme`);
+  }
+  // Uzun süre çömelik kalmak ölçüyü bozmaz.
+  const g = new Game('dodge', W, H, null, { mode: 'kolay' }), go = p => { g.next = 99; g.body = { p, prev: p }; g.update(1 / 30, []); }; while (!g.dodge_) go(pose(1)); const nose = g.base.nose; for (let i = 0; i < 150; i++) go(pose(1, 0, .2)); assert.ok(Math.abs(g.base.nose - nose) < g.S * .02);
+});
+test('zıpla ve eğil: kıpırdamadan duran oyuncu dar ekranda da yıldız alamaz', () => {
+  for (const [W, H, tall] of [[390, 844, .75], [1280, 720, .7]]) for (const mode of ['kolay', 'parkur']) { const g = new Game('dodge', W, H, null, { mode }), s = H * tall, p = bodyAt({ ar: 15, fr: 10, al: 15, fl: 10, tr: 4, tl: 4 }, W / 2, H * .94 - s * .55, s); for (let i = 0; i < 30 * 70 && !g.over; i++) { g.body = { p, prev: p }; g.update(1 / 30, []); } assert.ok(g.over); assert.equal(g.score, 0, `${W} ${mode}`); }
 });
 test('zıpla ve eğil: her engel doğru hareketle geçilir, ikili engel iki hareketi birden ister', () => {
   for (const mode of ['klasik', 'kolay', 'parkur']) for (const [W, H] of RUN_SIZES) for (const side of [1, -1]) for (const [kind, pair, acts, ok] of [['alt', 0, [[0, -1]], 1], ['üst', 0, [[0, 1]], 1], ['yan', 0, [[-side, 0]], 1], ['yan', 0, [[side, 0]], 0], ['alt', 0, [[0, 1]], 0], ['üst', 0, [[0, -1]], 0], ['alt', 1, [[0, -1], [-side, 0]], 2], ['üst', 1, [[0, 1], [-side, 0]], 2], ['alt', 1, [[0, -1]], 0], ['üst', 1, [[-side, 0]], 0]]) {

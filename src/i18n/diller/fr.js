@@ -237,7 +237,7 @@ export default {
       train: { renk: 'Couleurs : dès 4 ans', sekil: 'Formes', ikisi: 'Couleur et forme', sayi: 'Nombres : dès 6 ans' },
       kick: { klasik: 'Classique : 3 vies', kolay: 'Facile : 4+', numara: 'Figures : 3 vies' },
       keeper: { klasik: 'Classique : 3 vies', kolay: 'Facile : 4+', penalti: 'Penaltys : 10 tirs' },
-      dodge: { klasik: 'Classique : 3 vies', kolay: 'Facile : dès 4 ans', parkur: 'Parcours : 30 obstacles' },
+      dodge: { klasik: 'Classique : 3 vies', kolay: 'Facile : 4+', parkur: 'Parcours : 30 obstacles' },
       fight: { klasik: 'Classique : 60 secondes', kolay: 'Facile : dès 4 ans', kombo: 'Combo : dans l’ordre' },
       pose: { klasik: 'Classique : 3 vies', kolay: 'Facile : dès 4 ans', dans: 'Danse : retiens l’ordre' },
       catch: { klasik: 'Classique : 60 secondes', liste: 'Liste de fruits : 3 vies', sakin: 'Calme : dès 2 ans' },

@@ -237,7 +237,7 @@ export default {
       train: { renk: 'Kleuren: vanaf 4', sekil: 'Vormen', ikisi: 'Kleur en vorm', sayi: 'Getallen: vanaf 6' },
       kick: { klasik: 'Klassiek: 3 levens', kolay: 'Makkelijk: 4+', numara: 'Trucs: 3 levens' },
       keeper: { klasik: 'Klassiek: 3 levens', kolay: 'Makkelijk: 4+', penalti: 'Penalty’s: 10 ballen' },
-      dodge: { klasik: 'Klassiek: 3 levens', kolay: 'Makkelijk: vanaf 4 jaar', parkur: 'Parcours: 30 obstakels' },
+      dodge: { klasik: 'Klassiek: 3 levens', kolay: 'Makkelijk: 4+', parkur: 'Parcours: 30 obstakels' },
       fight: { klasik: 'Klassiek: 60 seconden', kolay: 'Makkelijk: vanaf 4 jaar', kombo: 'Combo: op volgorde' },
       pose: { klasik: 'Klassiek: 3 levens', kolay: 'Makkelijk: vanaf 4 jaar', dans: 'Dans: onthoud de volgorde' },
       catch: { klasik: 'Klassiek: 60 seconden', liste: 'Fruitlijst: 3 levens', sakin: 'Rustig: vanaf 2 jaar' },
