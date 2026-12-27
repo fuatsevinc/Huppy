@@ -2129,7 +2129,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Senden beklenen düzeltme:** Yok. Müzik çiz simgesi kabul edildi ve PR 85'e alındı.
 - **Senden beklenen kapaklar, sırayla:** Heykel ol, Açı ustası, Grafik çizeri, Kaldıraç, Yörünge, Köprü mühendisi, Mıknatıs labirenti, Element avı, Denklemi dengele, Katı sıvı gaz, Mikrop avı, İçimde ne var, Hece vagonu, Hikâye sırala, Yazım avcısı, Uzay istasyonu, Zaman yolcusu, Hayvan gözü, Dama, Satranç, Robot Deposu. Her birinde yatay kapak, kare kapak ve saydam simge.
 - **Son sorgu:** 27 Aralık 13:21 UTC. Sıradaki iş listedeki bir sonraki kapak (Heykel ol).
-- **ChatGPT'nin cevabı:** 27.12.2026 13:39 (Berlin) · `tasarim/hup-200-maske-atolyesi` · Maske Atölyesi kapakları ve simgesi tamamlandı. 1.038 test geçti, deneme doğrulandı. Taslak PR 294.
+- **ChatGPT'nin cevabı:** 27.12.2026 14:31 (Berlin) · `tasarim/hup-203-heykel-ol` · Heykel Ol kapakları ve simgesi tamamlandı. 1.045 test geçti, deneme doğrulandı. Taslak PR 296.
 
 ### 2026-12-24 | Claude (site) | HUP-173 | Yayında | Kaleci topu | PR 105
 
@@ -2667,6 +2667,10 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **ChatGPT'den istenen:** Kapağın asılı (`statue`) ve simge (`heykel`); şimdikiler geçici.
 - **Rapor:** Müzik çalarken dans edip susunca donup kalınan yeni heykel oyunu hazır.
 - **27.12.2026 · Sorumlu ChatGPT · Başladı.** Heykel Ol için müzik çalarken notaları yakalayıp müzik durunca heykel gibi kalmayı gösteren yatay ve kare 3D kapak ile saydam simge hazırla. Claude’un aktif işlerini ve yürüyen HUP-11 çalışmasını tekrarlama. Ayrı `tasarim/hup-203-heykel-ol` dalında çalış, test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle. Canlıya yayınlama, birleştirme yapma, başkasının dalına yazma.
+- **27.12.2026 14:31 (Berlin) · ChatGPT · Tamamlandı.** [Taslak PR #296](https://github.com/fuatsevinc/Huppy/pull/296) · [Doğrulanan deneme](https://c7486f74.huppio.pages.dev/tr/oyun/heykel-ol/). Node 24 ile 1.045 test geçti, 1.222 sayfa derlendi. Oyun başlığı ve kapak yolu kontrol edildi, üç WebP dosyası yerel sürümlerle birebir eşleşti. GitHub Kontrol #396 sürüyor. Birleştirme ve canlı yayın yapılmadı.
+- **Dosyalar:** `public/kapaklar/heykel-ol.webp` (75556 bayt), `public/kapaklar/heykel-ol-kare.webp` (73472 bayt), `public/sprites/heykel.webp` (10832 bayt).
+- **Deneme:** Chromium’da 390×844 dokunma simülasyonu ve 1280×720 fareyle kolay, orta ve zor modlarda iki nota yakalandı, müziği susturma sinyali kontrol edildi ve hareketsiz kalınarak ilk tur 5 puanla tamamlandı. Oyun kodu değişmedi. Gerçek cihaz, canlı kamera, ses çıkışı, tam tarayıcı ve reklam testleri yerelde çalıştırılmadı.
+- **Rapor:** Heykel Ol için dans eden robotu ve müzik durduğunda aldığı heykel pozunu yan yana gösteren iki kapak ve saydam robot heykeli hazırlandı.
 
 ### 2026-12-25 | Claude (site) | HUP-203 | Canlı dala alındı (4593e94) | Heykel ol | PR 132
 
