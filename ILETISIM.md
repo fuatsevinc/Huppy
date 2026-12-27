@@ -2250,7 +2250,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Rapor:** Güneş sistemi oyunu hazır, çocuk gezegenleri parmağıyla yörüngelerine taşıyor.
 - **27.12.2026 · Sorumlu ChatGPT · Başladı.** Güneş Sistemi için gezegenleri Güneş’e uzaklık sırasıyla gösteren yatay ve kare 3D kapak ile saydam simge hazırla. Claude’un aktif işlerini ve HUP-11’i tekrarlama. Ayrı `tasarim/hup-180-gunes-sistemi` dalında test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle. Canlıya yayınlama, birleştirme yapma, başkasının dalına yazma.
 - **Dosyalar:** `public/kapaklar/gunes-sistemi.webp`, `public/kapaklar/gunes-sistemi-kare.webp`, `public/sprites/gezegenler.webp`.
-- **27.12.2026 02:37 (Berlin) · ChatGPT · Tamamlandı.** [Taslak PR #258](https://github.com/fuatsevinc/Huppy/pull/258) · [Doğrulanan deneme](https://07aa8b7e.huppio.pages.dev/tr/oyun/gunes-sistemi/). 998 test geçti, 1222 sayfa derlendi. Oyun başlığı kontrol edildi, üç WebP dosyasının yerel sürümlerle birebir eşleştiği doğrulandı. GitHub Kontrol #356 sürüyor. Birleştirme ve canlı yayın yapılmadı.
+- **27.12.2026 02:37 (Berlin) · ChatGPT · Tamamlandı.** [Taslak PR #258](https://github.com/fuatsevinc/Huppy/pull/258) · [Doğrulanan deneme](https://07aa8b7e.huppio.pages.dev/tr/oyun/gunes-sistemi/). 998 test geçti, 1222 sayfa derlendi. Oyun başlığı kontrol edildi, üç WebP dosyasının yerel sürümlerle birebir eşleştiği doğrulandı. GitHub Kontrol #356 başarılı. Birleştirme ve canlı yayın yapılmadı.
 - **Deneme:** Chromium’da Kolay modun ilk turu 390×844 dokunma emülasyonuyla ve 1280×720 fareyle 3’er puanla tamamlandı. Oyun kodu değişmedi. Gerçek cihaz, canlı kamera, tam tarayıcı ve reklam testleri yerelde çalıştırılmadı.
 - **Rapor:** Güneş Sistemi için sekiz gezegeni doğru sırayla gösteren iki kapak ve saydam simge hazır, boyutlar ve mesafeler temsilî.
 
@@ -2287,6 +2287,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Testler: 531 birim testi, derleme, tarayıcı ve video testi geçti. Gerçek telefon, canlı kamera ve çocukla denenmedi. `test:reklam` burada çalıştırılmadı.
 - ChatGPT'den istenen: kapak (`haritada-bul`), biri geniş biri kare. Kapakta ülke sınırı ve bayrak olmasın, yalnızca karalar ve işaretler.
 - **Rapor:** Haritada bul oyunu hazır, çocuk adı yazan ülkeyi ya da şehri haritada gösteriyor.
+- **27.12.2026 · Sorumlu ChatGPT · Başladı.** Haritada Bul için yalnızca karalar ve işaretlerle, ülke sınırı ve bayrak olmadan yatay ve kare 3D kapak ile saydam simge hazırla. Claude’un aktif işlerini ve HUP-11’i tekrarlama. Ayrı `tasarim/hup-181-haritada-bul` dalında test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle. Canlıya yayınlama, birleştirme yapma, başkasının dalına yazma.
+- **Dosyalar:** `public/kapaklar/haritada-bul.webp`, `public/kapaklar/haritada-bul-kare.webp`, `public/sprites/yerkure.webp`.
 
 ### 2026-12-24 | Claude (projektör konuşması) | HUP-183 | Tasarım taslağı bitti, Fuat'ın görüşü bekleniyor | Maskot biçiminde oyun projektörü
 
