@@ -50,7 +50,7 @@ import { newMasks, PARTS, RULES as MASK_RULES } from '../src/engine/mask.js';
 import { FACTS as QUESTIONS, RULES as FACT_RULES, wrapText } from '../src/engine/facts.js';
 import { fences, gift, robotFence, RULES as BOX_RULES } from '../src/engine/boxes.js';
 import { SPOTS as LAMP_SPOTS, RULES as LAMP_RULES } from '../src/engine/lamp.js';
-import { newDig, DINOS as FOSSILS, RULES as DIG_RULES } from '../src/engine/dig.js';
+import { newDig, DINOS as FOSSILS, RULES as DIG_RULES, HEADS as DIG_HEADS, SKULLS } from '../src/engine/dig.js';
 import { newCase, RULES as SLEUTH_RULES, solve as solveClue } from '../src/engine/sleuth.js';
 import { LANGS as LINGO_LANGS, pool as lingoPool, romaji, WORDS as LEXICON } from '../src/engine/lingo.js';
 import { alike, NAMES as ONSET, newSounds, PICS as SOUND_PICS, RULES as SOUND_RULES } from '../src/engine/onset.js';
@@ -3091,9 +3091,9 @@ const sweepAll = (s, until) => { const { site: S } = s.g.digPlace(), r = DIG_RUL
 const pickDino = (s, id) => { const b = s.g.digSpots().find(b => b.dino === id); assert.ok(b, id); tap(s, b.x, b.y); s.step(2); };
 
 test('dinozor kazısı: kartlar doğru dinozoru bir kez içerir, resimler ve on dilin adları hazırdır', async () => {
-  for (const mode in DIG_RULES) for (let i = 0; i < 300; i++) { const d = i % FOSSILS.length, c = newDig(mode, d), me = FOSSILS[d]; assert.equal(c.length, DIG_RULES[mode].cards); assert.equal(new Set(c).size, c.length); assert.ok(c.includes(me.id)); const like = c.filter(id => me.like.includes(id)).length; if (mode === 'kolay') assert.equal(like, 0); else assert.ok(like >= 1); }
+  for (const mode in DIG_RULES) for (let i = 0; i < 300; i++) { const d = i % FOSSILS.length, c = newDig(mode, d), me = FOSSILS[d]; assert.equal(c.length, DIG_RULES[mode].cards); assert.equal(new Set(c).size, c.length); assert.ok(c.includes(me.id)); const like = c.filter(id => me.like.includes(id)).length; if (mode === 'bas') assert.ok(SKULLS.every(g => c.filter(id => g.includes(id)).length < 2)); else if (mode === 'kolay') assert.equal(like, 0); else assert.ok(like >= 1); }
   const { existsSync } = await import('node:fs'); for (const k of GAMES.find(g => g.id === 'dig').art) assert.ok(existsSync(new URL(`../public/sprites/${k}.webp`, import.meta.url)), k); for (const f of FOSSILS) for (const l of f.like) assert.ok(FOSSILS.some(o => o.id === l && o !== f));
-  for (const l of ['tr', 'de', 'en', 'fr', 'es', 'it', 'nl', 'pt', 'vi', 'ja']) { const find = o => o?.digWords ? o : o && typeof o === 'object' ? Object.values(o).map(find).find(Boolean) : null, w = find({ ...(await import(`../src/i18n/diller/${l}.js`)) }); assert.equal(w.digWords.length, 4, l); assert.equal(new Set(w.digNames).size, FOSSILS.length, l); }
+  for (const l of ['tr', 'de', 'en', 'fr', 'es', 'it', 'nl', 'pt', 'vi', 'ja']) { const find = o => o?.digWords ? o : o && typeof o === 'object' ? Object.values(o).map(find).find(Boolean) : null, w = find({ ...(await import(`../src/i18n/diller/${l}.js`)) }); assert.equal(w.digWords.length, 5, l); assert.equal(new Set(w.digWhy).size, FOSSILS.length, l); assert.equal(w.digWhy.length, FOSSILS.length, l); assert.equal(new Set(w.digNames).size, FOSSILS.length, l); }
 });
 
 test('dinozor kazısı: toprağı süpürüp doğru bilen her ekranda tam puan alır', () => {
@@ -3113,6 +3113,29 @@ test('dinozor kazısı: duran, kaybolan ve bir anda sıçrayan el toprak kaldır
 
 test('dinozor kazısı: her ekranda kazı alanı ve kartlar ayrı durur', () => {
   for (const mode in DIG_RULES) for (const [W, H] of [[1280, 720], [1280, 640], [1280, 590], [960, 720], [640, 1280], [720, 1280], [640, 960], [720, 960]]) { const g = new Game('dig', W, H, null, { touch: true, mode }); g.digDeal(); for (const ask of [0, 1]) { const P = g.digPlace(ask), n = DIG_RULES[mode].cards, m = `${mode} ${W}x${H} ${ask}`, all = [{ ...P.site, hw: P.site.w / 2, hh: P.site.h / 2 }, ...(ask ? Array.from({ length: n }, (_, i) => ({ ...P.card.at(i), hw: P.card.hw, hh: P.card.hh })) : [])]; all.forEach((a, i) => { assert.ok(a.x - a.hw > 0 && a.x + a.hw < W * .98, `${m} yan ${i}`); assert.ok(a.y - a.hh > P.text.y + P.text.z * .5, `${m} yazı ${i}`); assert.ok(a.y + a.hh < H * .89, `${m} alt ${i}`); if (i) assert.ok(a.hw > g.U * .09 && a.hh > g.U * .09, `${m} küçük ${a.hw} ${a.hh}`); all.slice(i + 1).forEach((b, j) => { assert.ok(Math.abs(a.x - b.x) >= a.hw + b.hw || Math.abs(a.y - b.y) >= a.hh + b.hh, `${m} çakışma ${i} ${j}`); if (W === 1280 && H === 720) assert.ok(Math.hypot(a.x - b.x, a.y - b.y) >= 95); }); }); } }
+});
+
+test('dinozor kazısı: küçük telefonda yazı, kartlar ve düğmeler üst üste binmez', () => {
+  const old = [globalThis.innerWidth, globalThis.innerHeight];
+  try { for (const [w, h] of [[568, 320], [667, 375], [844, 390]]) for (const touch of [true, false]) for (const mode in DIG_RULES) { [globalThis.innerWidth, globalThis.innerHeight] = [w, h]; const k = 720 / h, W = w * k, H = 720, g = new Game('dig', W, H, null, { touch, mode }); g.digDeal(); const P = g.digPlace(1), n = DIG_RULES[mode].cards, m = `${w}x${h} ${mode}`; const label = 116 * k;
+    assert.ok(P.top >= label, `${m} sürüm yazısı`); assert.ok(P.text.x + P.text.w / 2 < W * .47, `${m} yazı ile büyüteç`); assert.ok(P.text.y + P.text.h / 2 < P.site.y - P.site.h / 2, `${m} yazı ile kazı`);
+    for (let i = 0; i < n; i++) { const c = P.card.at(i); assert.ok(c.y - P.card.hh >= label && c.x + P.card.hw < W - 74 * k, `${m} kart ${i}`); assert.ok(c.x - P.card.hw > P.site.x + P.site.w / 2, `${m} kart kazıda`); } } } finally { [globalThis.innerWidth, globalThis.innerHeight] = old; }
+});
+
+test('dinozor kazısı: kamerada ekranın altına inmeden kazı biter, kayıp el halka çizmez', () => {
+  for (const [W, H] of [[1280, 720], [640, 1280], [720, 960]]) for (const mode of ['kolay', 'bas']) { const g = new Game('dig', W, H, null, { mode }), h = { hs: 90, l: [] }, low = H - g.U * .4, pose = (x, y) => { h.l = Array.from({ length: 21 }, (_, i) => ({ x, y: Math.min(low, y) + (i === 0 ? 90 : 0) })); }; g.wait = 0; pose(20, 20); for (let i = 0; i < 40; i++) g.update(1 / 60, [h]); const Q = g.dig_, S = g.digPlace().site;
+    for (let y = S.y - S.h * .45; y < S.y + S.h * .5 && Q.phase === 'kaz'; y += S.h * .1) for (let k = 0; k <= 24; k++) { pose(S.x + S.w * .45 * Math.cos(k / 12 * Math.PI), y); g.update(1 / 60, [h]); }
+    assert.equal(Q.phase, 'sor', `${W}x${H} ${Q.dug}`); for (let i = 0; i < 60; i++) g.update(1 / 60, []); for (const b of g.digSpots()) assert.ok(b.y - b.hh * .6 < low, 'kart erişimi');
+    let arcs = 0; const x = new Proxy({}, { get: (_, k) => k === 'arc' ? () => arcs++ : () => {}, set: () => true }); h.lost = true; g.digFront(x, [h]); assert.equal(arcs, 0); h.lost = false; g.digFront(x, [h]); assert.ok(arcs > 0); }
+});
+
+test('dinozor kazısı: başını bul sürümü her ekranda biter, yanlış baş yıldız düşürür', () => {
+  for (const f of FOSSILS) { const [a, b, r] = DIG_HEADS[f.id]; assert.ok(Math.abs(a) < 80 && Math.abs(b) < 80 && r > 15 && r < 50, f.id); }
+  for (const [W, H] of [[1280, 720], [640, 1280]]) { const s = digging('bas', W, H), { g } = s; let n = 0, wrong = 0; while (!g.over && n++ < 900) { const Q = g.dig_; if (Q.phase === 'kaz' && Q.t > .4 && Q.ask === 0) { sweepAll(s, () => Q.phase !== 'kaz'); assert.equal(Q.phase, 'sor'); assert.equal(g.digWord(), ORGAN_T.digWords[4]); assert.equal(g.digCloseups().length, Q.ask < .9 ? 0 : 3); } else if (Q.phase === 'sor' && Q.t > 1) { if (!wrong++) pickDino(s, Q.cards.find(c => c !== Q.me)); else pickDino(s, Q.me); } else s.step(10); } assert.ok(g.over); assert.equal(g.score, 14); }
+});
+
+test('dinozor kazısı: duran çocuğa kalan toprak gösterilir, bilinince film dokununca geçer', () => {
+  const s = digging('kolay'), { g } = s, Q = g.dig_, S = g.digPlace().site; for (let r = 0; r < 6; r++) { const y = S.y - S.h / 2 + S.h * (r + .5) / 12; g.digSweep({ x: S.x - S.w * .45, y }, { x: S.x + S.w * .45, y: y + 1 }); } assert.ok(Q.dug > .3 && Q.dug < .7); assert.ok(g.digLeft().v > 0); sweepAll(s, () => Q.phase !== 'kaz'); s.step(60); pickDino(s, Q.me); assert.equal(Q.phase, 'won'); s.step(30); assert.equal(g.dig_, Q); s.step(60); tap(s, S.x, S.y); s.step(2); assert.notEqual(g.dig_, Q);
 });
 
 // --- Sihirli fener ---
@@ -3247,7 +3270,7 @@ test('Yakından bak: on oyunun her sürümünde bakılacak nesne vardır, resmi 
   assert.deepEqual(GAMES.filter(g => Game.prototype[g.id + 'Closeups']).map(g => g.id).sort(), [...NEARS].sort()); for (const id of NEARS) assert.equal(Game.prototype[id + 'Closeups'].length, 0, id);
   for (const id of NEARS) for (const m of GAMES.find(g => g.id === id).modes) {
     const g = new Game(id, 720, 1280, null, { touch: true, mode: m.id }); g.wait = 0; let list = []; for (let i = 0; i < 90; i++) { g.update(1 / 30, []); list = g[id + 'Closeups'](); if (list.length) break; }
-    if (id === 'dig' && m.id === 'kolay') { assert.equal(list.length, 0, 'kazı bitmeden dinozorlar gösterilmez'); g.dig_.phase = 'sor'; for (let i = 0; i < 40; i++) g.update(1 / 30, []); list = g.digCloseups(); }
+    if (id === 'dig' && m.id !== 'zor') { assert.equal(list.length, 0, 'kazı bitmeden dinozorlar gösterilmez'); g.dig_.phase = 'sor'; for (let i = 0; i < 40; i++) g.update(1 / 30, []); list = g.digCloseups(); }
     assert.ok(list.length, `${id} ${m.id}`); for (const o of list) { assert.ok(existsSync(new URL('../public/' + spriteFile(o.name), import.meta.url)), o.name); if (['chain', 'dig'].includes(id)) assert.ok(o.label, o.name); }
   }
   for (const k of ['gunes', ...PLANETS]) assert.ok(existsSync(new URL(`../public/${spriteFile('kure-' + k)}`, import.meta.url)), k);
