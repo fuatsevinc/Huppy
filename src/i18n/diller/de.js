@@ -269,7 +269,7 @@ export default {
       guitar: { title: 'Dein Instrument', akustik: 'Akustikgitarre', elektro: 'E-Gitarre', baglama: 'Baglama', ukulele: 'Ukulele', serbest: 'Akkorde spielen', tek: 'Saiten einzeln zupfen', ogren: 'Lied mit Akkorden', yanki: 'Echo', grup: 'Mit der Band' },
       violin: { title: 'Deine Geige', klasik: 'Klassisch', elektro: 'Elektrisch', cocuk: 'Rosa, hoher Klang', neseli: 'Fröhliche Töne', duygulu: 'Gefühlvolle Töne', dogu: 'Orientalische Töne', ogren: 'Melodie lernen', yanki: 'Echo', grup: 'Mit der Band' },
       beat: { title: 'Schwierigkeit', kolay: 'Leicht', orta: 'Mittel', zor: 'Schwer', sakin: 'Ruhig: ab 2 Jahren' },
-      drums: { rock: 'Rock', elektronik: 'Elektronisch', dunya: 'Darbuka und Rahmentrommel', ogren: 'Rhythmus lernen', grup: 'Mit der Band' },
+      drums: { rock: 'Rock', elektronik: 'Elektronisch', dunya: 'Darbuka', ogren: 'Rhythmus lernen', grup: 'Mit der Band' },
       piano: { piyano: 'Klavier', kutu: 'Spieluhr', org: 'Orgel', marimba: 'Marimba', ogren: 'Kleiner Stern lernen' },
       wave: { sihir: 'Zauberhaft', flut: 'Flöte', uzay: 'Weltraum', koro: 'Chor' },
       shapes: { ilk: 'Erste Formen: ab 2 Jahren', boy: 'Nach Größe', karisik: 'Gemischte Formen', resim: 'Bild legen', benzer: 'Zum Verwechseln ähnlich', alan: 'Gleicher Umfang, andere Fläche' },

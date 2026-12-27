@@ -269,7 +269,7 @@ export default {
       guitar: { title: '楽器を選ぼう', akustik: 'アコースティックギター', elektro: 'エレキギター', baglama: 'バーラマ', ukulele: 'ウクレレ', serbest: 'コードをひく', tek: '1本ずつひく', ogren: 'コードで歌', yanki: 'エコー', grup: 'バンドと演奏' },
       violin: { title: 'バイオリンを選ぼう', klasik: 'クラシック', elektro: 'エレキ', cocuk: 'ピンク、高い音', neseli: '楽しい音', duygulu: 'しっとりした音', dogu: '東洋の音', ogren: '曲をおぼえる', yanki: 'エコー', grup: 'バンドと演奏' },
       beat: { title: 'むずかしさ', kolay: 'かんたん', orta: 'ふつう', zor: 'むずかしい', sakin: 'ゆっくり：2さいから' },
-      drums: { rock: 'ロック', elektronik: '電子ドラム', dunya: 'ダルブッカとフレームドラム', ogren: 'リズムを練習', grup: 'バンドと演奏' },
+      drums: { rock: 'ロック', elektronik: '電子ドラム', dunya: 'ダルブッカ', ogren: 'リズムを練習', grup: 'バンドと演奏' },
       piano: { piyano: 'ピアノ', kutu: 'オルゴール', org: 'オルガン', marimba: 'マリンバ', ogren: 'きらきら星を練習' },
       wave: { sihir: 'まほう', flut: 'フルート', uzay: '宇宙', koro: '合唱' },
       shapes: { ilk: 'はじめての形：2さいから', boy: '大きさをくらべる', karisik: 'いろいろな形', resim: '絵をつくろう', benzer: 'にている形', alan: 'まわりは同じ、広さはちがう' },
