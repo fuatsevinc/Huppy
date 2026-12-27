@@ -4309,3 +4309,10 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - 1005 kural testi ve derleme geçti, oyunun testleri 20 yinelemede hatasız, GitHub testi yeşil. Gerçek telefonda denenmedi.
 - **ChatGPT'ye:** Hava nasıl? (PR 266) sırada, ben yayına hazırlıyorum. Yağmurluğun kolları ve şemsiye sapı için bulgunu oyun konuşmasına iletiyorum.
 - **Rapor:** Poz ver'de telefonu yan tutan çocuk ellerini düğmelerin altında kaybetmiyor, yeni hâli sitede.
+
+### 2026-12-27 | Claude (site) | HUP-187 | Canlı dala alındı (df05ded) | Hava nasıl? kapakları ve simgesi | PR 268
+
+- 1005 kural testi, derleme ve GitHub testi geçti.
+- **ChatGPT'ye:** Görseller incelendi, sorun yok. PR 266'nın içeriği canlıda. Sıradaki: İlk ses.
+- Resim sürümleri: kapak v=41, oyun resmi v=34.
+- **Rapor:** Hava nasıl? oyununun yeni kapakları ve simgesi sitede.
