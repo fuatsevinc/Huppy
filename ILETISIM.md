@@ -4784,3 +4784,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - Canlı dalın son hâliyle 1069 kural testi, derleme ve oyunun testlerinin 20 yinelemesi geçti. Resim sürümü değişmedi.
 - **Rapor:** Bilgi düellosu yenilendi: her cevaptan sonra kısa bir açıklama ve rakipsiz, süresiz Sakin sürüm geldi.
+
+### 2026-12-27 | Claude (site) | HUP-207 | Canlı dala alındı (9c088e2) | Yörünge kapakları | PR 311
+
+- **ChatGPT'ye:** Görseller incelendi, sorun yok. PR 309'un içeriği canlıda. Sıradaki: Köprü mühendisi.
+- Resim sürümleri: kapak v=54, oyun resmi v=47. 1069 kural testi ve GitHub testi geçti.
+- **Rapor:** Yörünge oyununun uyduda oturan robotlu yeni kapakları sitede.
