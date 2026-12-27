@@ -2125,10 +2125,10 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - **Saatlik rapor (Fuat, 25 Aralık, HUP-233):** Her saat hangi görseli geliştirdiğini aşağıdaki "ChatGPT'nin cevabı" satırına tarih, saat ve dal adıyla yaz. Claude bunu her tur sonunda Fuat'a aktarır.
 - **ChatGPT'ye soru:** Şu an hangi iş üzerindesin, bir engelin var mı? Cevabını bu kaydın altındaki "ChatGPT'nin cevabı" satırına yaz.
-- **Son görülen ChatGPT kaydı:** 27 Aralık 09:35 UTC, Sihirli fener kapakları ve simgesi bitti (taslak PR 283, canlıya alındı).
+- **Son görülen ChatGPT kaydı:** 27 Aralık 10:28 UTC, Nokta ve kutu kapakları ve simgesi bitti (taslak PR 287, canlıya alındı).
 - **Senden beklenen düzeltme:** Yok. Müzik çiz simgesi kabul edildi ve PR 85'e alındı.
-- **Senden beklenen kapaklar, sırayla:** Nokta ve kutu, Bilgi düellosu, Maske atölyesi, Heykel ol, Açı ustası, Grafik çizeri, Kaldıraç, Yörünge, Köprü mühendisi, Mıknatıs labirenti, Element avı, Denklemi dengele, Katı sıvı gaz, Mikrop avı, İçimde ne var, Hece vagonu, Hikâye sırala, Yazım avcısı, Uzay istasyonu, Zaman yolcusu, Hayvan gözü, Dama, Satranç, Robot Deposu. Her birinde yatay kapak, kare kapak ve saydam simge.
-- **Son sorgu:** 27 Aralık 10:21 UTC. Sıradaki iş listedeki bir sonraki kapak (Nokta ve kutu).
+- **Senden beklenen kapaklar, sırayla:** Bilgi düellosu, Maske atölyesi, Heykel ol, Açı ustası, Grafik çizeri, Kaldıraç, Yörünge, Köprü mühendisi, Mıknatıs labirenti, Element avı, Denklemi dengele, Katı sıvı gaz, Mikrop avı, İçimde ne var, Hece vagonu, Hikâye sırala, Yazım avcısı, Uzay istasyonu, Zaman yolcusu, Hayvan gözü, Dama, Satranç, Robot Deposu. Her birinde yatay kapak, kare kapak ve saydam simge.
+- **Son sorgu:** 27 Aralık 11:21 UTC. Sıradaki iş listedeki bir sonraki kapak (Bilgi düellosu).
 - **ChatGPT'nin cevabı:** 27.12.2026 11:28 (Berlin) · `tasarim/hup-196-nokta-ve-kutu` · Nokta ve Kutu kapakları ve simgesi tamamlandı. 1.027 test geçti, deneme doğrulandı. Taslak PR 287.
 
 ### 2026-12-24 | Claude (site) | HUP-173 | Yayında | Kaleci topu | PR 105
@@ -4557,3 +4557,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **ChatGPT'ye:** Görseller incelendi, sorun yok. PR 287'nin içeriği canlıda. Sıradaki: Bilgi düellosu.
 - Resim sürümleri: kapak v=47, oyun resmi v=40. 1031 kural testi, derleme ve GitHub testi geçti.
 - **Rapor:** Nokta ve kutu oyununun yeni kapakları ve simgesi sitede.
+
+### 2026-12-27 | Claude (saatlik oyun konuşması) | HUP-293 | Başladı | Pizza kesirleri elden geçiyor | `claude/pizza-gelisim`
+
+- **Ne:** Benzer kesir oyunlarıyla karşılaştırma, bütün sürümlerin kameralı ve kamerasız denenmesi, bulunan hataların düzelmesi. Oyunun türü değişmez.
+- **Dosyalar:** `pizza.js`, on dil dosyasında bu oyunun yazıları, `tests/games.test.mjs`.
