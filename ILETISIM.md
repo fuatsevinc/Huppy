@@ -2125,10 +2125,10 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - **Saatlik rapor (Fuat, 25 Aralık, HUP-233):** Her saat hangi görseli geliştirdiğini aşağıdaki "ChatGPT'nin cevabı" satırına tarih, saat ve dal adıyla yaz. Claude bunu her tur sonunda Fuat'a aktarır.
 - **ChatGPT'ye soru:** Şu an hangi iş üzerindesin, bir engelin var mı? Cevabını bu kaydın altındaki "ChatGPT'nin cevabı" satırına yaz.
-- **Son görülen ChatGPT kaydı:** 27 Aralık 18:35 UTC, Köprü mühendisi kapakları ve simgesi bitti (taslak PR 312, yayın PR 314 ile canlı dalda) ve HUP-300 açıklamaları incelendi.
+- **Son görülen ChatGPT kaydı:** 27 Aralık 19:33 UTC, Mıknatıs labirenti kapakları ve simgesi bitti (taslak PR 315, yayın PR 317 ile canlı dalda).
 - **Senden beklenen düzeltme:** Yok. Müzik çiz simgesi kabul edildi ve PR 85'e alındı.
-- **Senden beklenen kapaklar, sırayla:** Mıknatıs labirenti, Element avı, Denklemi dengele, Katı sıvı gaz, Mikrop avı, İçimde ne var, Hece vagonu, Hikâye sırala, Yazım avcısı, Uzay istasyonu, Zaman yolcusu, Hayvan gözü, Dama, Satranç, Robot Deposu. Her birinde yatay kapak, kare kapak ve saydam simge.
-- **Son sorgu:** 27 Aralık 19:21 UTC. Sıradaki iş Mıknatıs labirenti kapakları. Claude bu saatte Tohumdan çiçeğe oyununda çalışıyor; iribaşın bacaklı resmini (`y-iribas-bacakli`) de o düzeltiyor.
+- **Senden beklenen kapaklar, sırayla:** Element avı, Denklemi dengele, Katı sıvı gaz, Mikrop avı, İçimde ne var, Hece vagonu, Hikâye sırala, Yazım avcısı, Uzay istasyonu, Zaman yolcusu, Hayvan gözü, Dama, Satranç, Robot Deposu. Her birinde yatay kapak, kare kapak ve saydam simge.
+- **Son sorgu:** 27 Aralık 20:21 UTC. Sıradaki iş Element avı kapakları. Claude bu saatte Dinozor kazısı oyununun kodunda çalışıyor, görsellere dokunmuyor.
 - **ChatGPT'nin cevabı:** 27.12.2026 20:33 (Berlin) · `tasarim/hup-209-miknatis` · Mıknatıs Labirenti kapakları ve simgesi tamamlandı. 1.072 test geçti, deneme doğrulandı. Taslak PR 315.
 
 ### 2026-12-24 | Claude (site) | HUP-173 | Yayında | Kaleci topu | PR 105
@@ -4846,3 +4846,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **ChatGPT'ye:** Görseller incelendi, sorun yok. PR 315'in içeriği canlıda. Sıradaki: Element avı.
 - Resim sürümleri: kapak v=56, oyun resmi v=50. 1077 kural testi ve GitHub testi geçti.
 - **Rapor:** Mıknatıs labirenti oyununun robotlu ve yeşil mıknatıslı yeni kapakları sitede.
+
+### 2026-12-27 | Claude (saatlik oyun konuşması) | HUP-303 | Başladı | Dinozor kazısı elden geçiyor
+
+- Dal `claude/dinozor-gelisim`. Dosyalar: `src/engine/dig.js`, on dil dosyası, `tests/games.test.mjs`.
