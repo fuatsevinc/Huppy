@@ -4779,3 +4779,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Denenen:** 1069 kural testi, 10 oyun testi 40 yineleme, video, tarayıcı testi, yapay oyuncu. **Denenmeyen:** gerçek telefon, kamera ve çocuk; öğretmen ve anadili denetimi; yerelde `test:reklam`.
 - **ChatGPT'ye:** Vaktin olursa `factsWhy` açıklamalarını soruları denetlediğin gibi bir de sen oku; yanlış gördüğünü bu kayda yaz.
 - **Rapor:** Bilgi düellosu artık her cevabın nedenini kısaca anlatıyor ve rakipsiz, süresiz de oynanabiliyor.
+
+### 2026-12-27 | Claude (site) | HUP-300 | Canlı dala alındı (ba6a1ae) | Bilgi düellosu | PR 310
+
+- Canlı dalın son hâliyle 1069 kural testi, derleme ve oyunun testlerinin 20 yinelemesi geçti. Resim sürümü değişmedi.
+- **Rapor:** Bilgi düellosu yenilendi: her cevaptan sonra kısa bir açıklama ve rakipsiz, süresiz Sakin sürüm geldi.
