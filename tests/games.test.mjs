@@ -356,6 +356,26 @@ test('şekil yerleştir: önce parçaya sonra yuvaya dokunmak ve klavye de olur'
 test('şekil yerleştir: saniyede 5 karede hızlı sürükleme de tutar', () => {
   const s = shapesGame('karisik'), g = s.g, p = g.board.pieces[0], b = slotOf(g, p), slow = () => s.step(1, .05); s.t.press(1, p.x, p.y); s.t.move(1, (p.x + b.x) / 2, (p.y + b.y) / 2); slow(); s.t.move(1, b.x, b.y); slow(); s.t.release(1); slow(); assert.ok(p.fixed);
 });
+// Gerçek el biçimi: açıkken işaret parmağının ucu, kapalıyken iki parmağın arası p'dedir. curled: yalnızca başparmakla işaret parmağı açılır, öbürleri kıvrık kalır.
+const gripHand = (p, shut, curled = false) => { let l = handAt(shut ? 'pinch' : 'open', 0, 0, 170); if (curled) { const f = handAt('point', 0, 0, 170); for (let i = 9; i < 21; i++) l[i] = f[i]; } const o = shut ? { x: (l[4].x + l[8].x) / 2, y: (l[4].y + l[8].y) / 2 } : l[8]; return l.map(q => ({ x: q.x - o.x + p.x, y: q.y - o.y + p.y })); };
+// Ortak tutma kodu: tek parçalı boş bir tahta. ids ile aynı anda birden çok el verilir.
+const holder = magnet => {
+  const g = new Game('pizza', 1280, 720, null, { mode: 'kolay' }), t = { x: 400, y: 400, hx: 400, hy: 400, r: 50 }, u = { x: 900, y: 400, hx: 900, hy: 400, r: 50 }, hand = (id, p, shut, curled) => ({ id, hs: 90, l: gripHand(p, shut, curled) }), out = [];
+  const go = (n, ...hands) => { for (let i = 0; i < n; i++) out.push(...g.carry(1 / 60, hands, [t, u], { magnet })); }, slide = (id, a, b, n = 24) => { for (let i = 1; i <= n; i++) go(1, hand(id, { x: a.x + (b.x - a.x) * i / n, y: a.y + (b.y - a.y) * i / n }, true)); };
+  const take = () => { go(5, hand(1, t, false)); go(4, hand(1, { x: 400, y: 400 }, true)); assert.ok(g.carried(t)); }; return { g, t, u, hand, go, slide, take, out };
+};
+const HOME = { x: 400, y: 400 }, AWAY = { x: 640, y: 250 };
+test('tutma: yalnızca başparmakla işaret parmağı açılınca da parça bırakılır, bırakılan yer kaymaz', () => {
+  for (const magnet of [false, true]) for (const curled of [false, true]) { const { g, t, hand, go, slide, take, out } = holder(magnet); take(); slide(1, HOME, AWAY); go(10, hand(1, AWAY, true)); assert.equal(out.length, 0); go(10, hand(1, AWAY, false, curled)); assert.equal(out.length, 1, `${magnet} ${curled}`); assert.equal(out[0].thing, t); assert.ok(Math.hypot(out[0].x - AWAY.x, out[0].y - AWAY.y) < 5); assert.ok(!g.carried(t)); }
+});
+test('tutma: tek karelik titreme ve kısa kayboluş parçayı düşürmez, başka el devralmaz', () => {
+  const { g, t, hand, go, slide, take, out } = holder(false); take(); slide(1, HOME, AWAY); go(1, hand(1, AWAY, false)); go(5, hand(1, AWAY, true)); go(20); go(3, { ...hand(1, AWAY, true), lost: true }); assert.equal(out.length, 0); go(5, hand(2, AWAY, true)); assert.equal(g.grips.get(t).id, 2);
+  const far = { x: 1000, y: 650 }; go(10, hand(2, AWAY, true), hand(3, far, false)); go(10, hand(3, far, false)); go(10, hand(3, { x: AWAY.x + 60, y: AWAY.y }, false)); assert.equal(g.grips.get(t)?.id, 2); go(45, hand(3, far, false)); assert.equal(out.length, 1); assert.ok(Math.hypot(out[0].x - AWAY.x, out[0].y - AWAY.y) < 5);
+});
+test('tutma: iki kez bulunan aynı el tek parça alır, kapalı gelen el parçanın üstünde durunca alır', () => {
+  const { g, t, u, hand, go, slide } = holder(false); u.x = u.hx = 440; go(5, hand(1, HOME, false), hand(2, { x: 440, y: 400 }, false)); go(20, hand(1, HOME, true), hand(2, { x: 440, y: 400 }, true)); assert.equal(g.grips.size, 1);
+  const s = holder(false); s.go(30, s.hand(1, { x: 100, y: 600 }, true)); s.slide(1, { x: 100, y: 400 }, { x: 900, y: 400 }, 20); assert.equal(s.g.grips.size, 0, 'geçerken aldı'); s.go(20, s.hand(1, { x: 900, y: 400 }, true)); assert.ok(s.g.carried(s.u));
+});
 test('şekil yerleştir: kamerada çimdikle, yumrukla ya da bekleyerek taşınır', () => {
   const size = 260, make = (pose, x, y) => { const l = handAt(pose === 'fist' ? 'point' : pose, 0, 0, size); if (pose === 'fist') l[8] = { ...l[12] }; const o = pose === 'pinch' ? { x: (l[4].x + l[8].x) / 2, y: (l[4].y + l[8].y) / 2 } : pose === 'fist' ? { x: l[9].x * 2 / 3 + l[0].x / 3, y: l[9].y * 2 / 3 + l[0].y / 3 } : l[8]; return l.map(q => ({ x: q.x - o.x + x, y: q.y - o.y + y })); };
   for (const how of ['pinch', 'fist', 'rest']) for (const mode of ['ilk', 'karisik']) {
@@ -1368,7 +1388,7 @@ test('pizza: tabak, pizza, fiş, zil ve düğme birbirine binmez, ekrana sığar
 
 test('pizza: kamerada dilim tutulup tabağa bırakılır, zil üstünde beklemek siparişi verir', () => {
   const g = new Game('pizza', 1280, 720, null, { mode: 'kolay' }), h = { hs: 90, l: [] };
-  const pose = (p, shut) => { h.l = Array.from({ length: 21 }, (_, i) => ({ x: p.x + (shut ? 0 : (i % 4 - 1.5) * 40), y: p.y + (i === 0 ? 100 : shut ? 40 : i >= 8 ? -80 : 0) })); h.l[8] = { x: p.x, y: p.y }; h.l[4] = shut ? { x: p.x, y: p.y } : { x: p.x - 90, y: p.y + 40 }; }, go = n => { for (let i = 0; i < n; i++) g.update(1 / 60, [h]); };
+  const pose = (p, shut) => { h.l = gripHand(p, shut); }, go = n => { for (let i = 0; i < n; i++) g.update(1 / 60, [h]); };
   pose({ x: 60, y: 60 }, false); g.wait = 0; go(90); const S = g.pizza_, P = g.pizzaPlace();
   for (const o of chooseSlices(S)) { pose({ x: 60, y: 60 }, false); go(40); const from = { x: o.x, y: o.y }; pose(from, false); go(3); pose(from, true); go(6); assert.ok(g.carried(o)); for (let i = 1; i <= 20; i++) { pose({ x: from.x + (P.plate.x - from.x) * i / 20, y: from.y + (P.plate.y - from.y) * i / 20 }, true); go(1); } go(8); pose(P.plate, false); go(12); assert.equal(o.on, true); }
   pose(P.bell, false); go(70); assert.ok(S.won); assert.equal(g.score, 3); assert.equal(g.turned(390, 844).pizza_, S);
@@ -1416,7 +1436,7 @@ test('saati kur: saat, kart, robot ve düğme birbirine binmez, ekrana sığar',
 
 test('saati kur: kamerada topuz tutulup çevrilir, el açılınca kol yerine oturur', () => {
   const g = new Game('hours', 1280, 720, null, { mode: 'tam' }), h = { hs: 90, l: [] };
-  const pose = (p, shut) => { h.l = Array.from({ length: 21 }, (_, i) => ({ x: p.x + (shut ? 0 : (i % 4 - 1.5) * 40), y: p.y + (i === 0 ? 100 : shut ? 40 : i >= 8 ? -80 : 0) })); h.l[8] = { x: p.x, y: p.y }; h.l[4] = shut ? { x: p.x, y: p.y } : { x: p.x - 90, y: p.y + 40 }; }, go = n => { for (let i = 0; i < n; i++) g.update(1 / 60, [h]); };
+  const pose = (p, shut) => { h.l = gripHand(p, shut); }, go = n => { for (let i = 0; i < n; i++) g.update(1 / 60, [h]); };
   pose({ x: 60, y: 60 }, false); g.wait = 0; go(80); const S = g.hours_, o = S.things[0], at = v => g.hoursAt(v / 720 * Math.PI * 2, .33); pose({ x: o.x, y: o.y }, false); go(3); pose({ x: o.x, y: o.y }, true); go(6); assert.ok(g.carried(o)); for (let i = 1; i <= 40; i++) { pose(at(S.target * i / 40), true); go(1); } go(8); pose(at(S.target), false); go(12); assert.equal(S.now, S.target); pose({ x: 60, y: 60 }, false); go(60); assert.ok(S.won); assert.equal(g.turned(390, 844).hours_, S);
 });
 test('oyun sayfalarındaki kısa bilgilerde doldurulmamış yer kalmaz', () => { for (const c of Array.isArray(CATALOG) ? [CATALOG] : Object.values(CATALOG)) for (const g of c) { assert.equal(typeof g.goal, 'string', g.id); assert.ok(!/[{}]|undefined/.test(g.goal), `${g.id} ${g.goal}`); } });
@@ -1460,7 +1480,7 @@ test('örüntü treni: tren, tepsi, robot ve düğme ekrana sığar, birbirine b
 });
 
 test('örüntü treni: kamerada parça vagonun üstüne gelince konur, yanlışı bekleyince geri döner; ekran dönünce oyun sürer', () => {
-  const g = new Game('train', 1280, 720, null, { mode: 'renk' }), h = { hs: 90, l: [] }; const pose = (p, shut) => { h.l = Array.from({ length: 21 }, (_, i) => ({ x: p.x + (shut ? 0 : (i % 4 - 1.5) * 40), y: p.y + (i === 0 ? 100 : shut ? 40 : i >= 8 ? -80 : 0) })); h.l[8] = { x: p.x, y: p.y }; h.l[4] = shut ? { x: p.x, y: p.y } : { x: p.x - 90, y: p.y + 40 }; }, go = n => { for (let i = 0; i < n; i++) g.update(1 / 60, [h]); };
+  const g = new Game('train', 1280, 720, null, { mode: 'renk' }), h = { hs: 90, l: [] }; const pose = (p, shut) => { h.l = gripHand(p, shut); }, go = n => { for (let i = 0; i < n; i++) g.update(1 / 60, [h]); };
   pose({ x: 60, y: 60 }, false); g.wait = 0; go(110); const S = g.train_, carryTo = (o, wait) => { const from = { x: o.x, y: o.y }, to = g.trainCell(emptyWagon(S)); pose(from, false); go(20); assert.ok(g.carried(o)); for (let i = 1; i <= 20; i++) { pose({ x: from.x + (to.x - from.x) * i / 20, y: from.y + (to.y - from.y) * i / 20 }, false); go(1); } go(wait); };
   const bad = wrongLoad(S); carryTo(bad, 80); assert.equal(S.wrong, 1); pose({ x: 60, y: 60 }, false); go(60); carryTo(rightLoad(S), 25); assert.ok(S.won); assert.equal(g.score, 2); assert.equal(g.turned(390, 844).train_, S);
 });
@@ -3554,7 +3574,7 @@ test('dama: iki robot oynayınca bütün sürümler biter', () => {
 });
 
 test('dama: kamerada taş çimdikle taşınır, açık el geçerken taş almaz', () => {
-  const g = new Game('checkers', 1280, 720, null, { mode: 'orta' }), h = { id: 1, hs: 90, l: [], c: { x: 0, y: 0 } }, go = (n, p, shut) => { for (let i = 0; i < n; i++) { h.l = Array.from({ length: 21 }, (_, k) => ({ x: p.x + (k === 4 ? shut ? 5 : -70 : k === 0 ? -20 : 0), y: p.y + (k === 0 ? 170 : 0) })); h.c = { x: p.x, y: p.y + 90 }; h.p = h.l; h.pc = h.c; g.update(1 / 60, [h]); } }, off = { x: 1150, y: 300 }; go(1, off); g.wait = 0; go(60, off); const Q = g.checkers_, [m] = g.checkersMoves(), a = g.checkersAt(m.from), b = g.checkersAt(m.to); go(20, a); go(20, off); assert.equal(g.grips.size, 0); go(5, a); go(8, a, true); assert.equal(g.grips.size, 1); go(12, b, true); go(15, b); assert.equal(Q.turn, 1); assert.equal(Q.B[m.to], 1);
+  const g = new Game('checkers', 1280, 720, null, { mode: 'orta' }), h = { id: 1, hs: 90, l: [], c: { x: 0, y: 0 } }, go = (n, p, shut) => { for (let i = 0; i < n; i++) { h.l = gripHand(p, shut); h.c = { x: p.x, y: p.y + 90 }; h.p = h.l; h.pc = h.c; g.update(1 / 60, [h]); } }, off = { x: 1150, y: 300 }; go(1, off); g.wait = 0; go(60, off); const Q = g.checkers_, [m] = g.checkersMoves(), a = g.checkersAt(m.from), b = g.checkersAt(m.to); go(20, a); go(20, off); assert.equal(g.grips.size, 0); go(5, a); go(8, a, true); assert.equal(g.grips.size, 1); go(12, b, true); go(15, b); assert.equal(Q.turn, 1); assert.equal(Q.B[m.to], 1);
 });
 
 test('dama: tahta, taşlar ve yazı her ekrana sığar, on dilin yazıları tamdır', async () => {
@@ -3592,7 +3612,7 @@ test('satranç: şah, mat, rok, geçerken alma ve vezir çıkma oyunda işler', 
 });
 
 test('satranç: kamerada taş çimdikle taşınır, kaybolan el taş almaz', () => {
-  const g = new Game('chess', 1280, 720, null, { mode: 's1' }), h = { id: 1, hs: 90, l: [], c: { x: 0, y: 0 } }, go = (n, p, shut) => { for (let i = 0; i < n; i++) { h.l = Array.from({ length: 21 }, (_, k) => ({ x: p.x + (k === 4 ? shut ? 5 : -70 : k === 0 ? -20 : 0), y: p.y + (k === 0 ? 170 : 0) })); h.c = { x: p.x, y: p.y + 90 }; h.p = h.l; h.pc = h.c; g.update(1 / 60, [h]); } }, off = { x: 1150, y: 300 }, a = () => g.chessAt(52), b = () => g.chessAt(36); go(1, off); g.wait = 0; go(60, off); h.lost = true; go(8, a(), true); assert.equal(g.grips.size, 0); h.lost = false; go(20, off); go(5, a()); go(8, a(), true); assert.equal(g.grips.size, 1); go(12, b(), true); go(15, b()); assert.equal(g.chess_.S.B[36], 1); assert.equal(g.chess_.S.turn, -1);
+  const g = new Game('chess', 1280, 720, null, { mode: 's1' }), h = { id: 1, hs: 90, l: [], c: { x: 0, y: 0 } }, go = (n, p, shut) => { for (let i = 0; i < n; i++) { h.l = gripHand(p, shut); h.c = { x: p.x, y: p.y + 90 }; h.p = h.l; h.pc = h.c; g.update(1 / 60, [h]); } }, off = { x: 1150, y: 300 }, a = () => g.chessAt(52), b = () => g.chessAt(36); go(1, off); g.wait = 0; go(60, off); h.lost = true; go(8, a(), true); assert.equal(g.grips.size, 0); h.lost = false; go(20, off); go(5, a()); go(8, a(), true); assert.equal(g.grips.size, 1); go(12, b(), true); go(15, b()); assert.equal(g.chess_.S.B[36], 1); assert.equal(g.chess_.S.turn, -1);
 });
 
 test('satranç: tahta her ekrana sığar, on dilin yazıları tamdır', async () => {
@@ -3624,7 +3644,7 @@ test('robot deposu: robot yalnızca siparişte olmayan ürünlerin yerini deği�
 });
 
 test('robot deposu: kamerada çimdikle taşınır, doğru kamyonda kendiliğinden yüklenir, kaybolan el almaz', () => {
-  const g = new Game('depot', 1280, 720, null, { mode: 'kolay' }), h = { id: 1, hs: 90, l: [], c: { x: 0, y: 0 } }, go = (n, p, shut) => { for (let i = 0; i < n; i++) { h.l = Array.from({ length: 21 }, (_, k) => ({ x: p.x + (k === 4 ? shut ? 5 : -70 : k === 0 ? -20 : 0), y: p.y + (k === 0 ? 170 : 0) })); h.c = { x: p.x, y: p.y + 90 }; h.p = h.l; h.pc = h.c; g.update(1 / 60, [h]); } }, off = { x: 1200, y: 330 }; go(1, off); g.wait = 0; go(60, off); const l = g.depot_.bays[0].order[0], o = g.depot_.things.find(t => t.kind === l.kind), p = { x: o.x, y: o.y }; h.lost = true; go(8, p, true); assert.equal(g.grips?.size || 0, 0); h.lost = false; go(20, off); go(5, p); go(8, p, true); assert.equal(g.grips.size, 1); go(40, g.depotBay(0), true); assert.equal(l.got, 1); assert.equal(g.grips.size, 0);
+  const g = new Game('depot', 1280, 720, null, { mode: 'kolay' }), h = { id: 1, hs: 90, l: [], c: { x: 0, y: 0 } }, go = (n, p, shut) => { for (let i = 0; i < n; i++) { h.l = gripHand(p, shut); h.c = { x: p.x, y: p.y + 90 }; h.p = h.l; h.pc = h.c; g.update(1 / 60, [h]); } }, off = { x: 1200, y: 330 }; go(1, off); g.wait = 0; go(60, off); const l = g.depot_.bays[0].order[0], o = g.depot_.things.find(t => t.kind === l.kind), p = { x: o.x, y: o.y }; h.lost = true; go(8, p, true); assert.equal(g.grips?.size || 0, 0); h.lost = false; go(20, off); go(5, p); go(8, p, true); assert.equal(g.grips.size, 1); go(40, g.depotBay(0), true); assert.equal(l.got, 1); assert.equal(g.grips.size, 0);
 });
 
 test('robot deposu: raf ve kamyonlar her ekrana sığar, on dilin yazıları tamdır', async () => {
