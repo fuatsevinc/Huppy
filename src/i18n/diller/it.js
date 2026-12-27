@@ -221,7 +221,7 @@ export default {
       prism: { kolay: 'Una luce: da 7 anni', zor: 'Luce divisa: da 10 anni', iki: 'Due luci: insieme' },
       tug: { kolay: 'Tabelline facili: da 7 anni', zor: 'Tabelline difficili: da 9 anni', iki: 'Due giocatori' },
       treasure: { kolay: 'Isola di sabbia: da 8 anni', zor: 'Quattro quadranti: da 11 anni', iki: 'Due giocatori: tesoro nascosto' },
-      cashier: { kolay: 'Soldi giusti: da 6 anni', zor: 'Dare il resto: da 8 anni', iki: 'Due giocatori' },
+      cashier: { kolay: 'Soldi giusti: 6+', topla: 'Somma i prezzi: 7+', zor: 'Il resto: 8+', iki: 'Due giocatori' },
       route: { kolay: 'Quattro direzioni: da 6 anni', zor: 'Svolte: da 8 anni', iki: 'Due giocatori' },
       puppet: { kolay: 'Ombre facili: da 4 anni', usta: 'Maestro delle ombre: da 6 anni', dizi: 'Sequenza di ombre: da 7 anni' },
       compass: { kolay: 'Da solo: da 7 anni', robot: 'Gara contro il robot: da 9 anni', iki: 'Due giocatori' },
@@ -609,8 +609,8 @@ export default {
     },
     cashier: {
       name: 'Il piccolo cassiere', how: 'Conta le monete e consegna la somma giusta',
-      about: 'Nel negozio arrivano clienti animali e alla cassa ci sei tu. Guarda il prezzo sullo scontrino, metti le monete sul vassoio e consegnale con il pulsante verde. Nella versione per i più grandi il cliente paga di più e tu calcoli il resto. I soldi del gioco non sono soldi veri, mostrano solo dei numeri.',
-      steps: ['Scegli la versione: soldi giusti, dare il resto o due giocatori.', 'Guarda lo scontrino. In alto c’è il prezzo del giocattolo. Quando devi dare il resto, sotto trovi i soldi dati dal cliente.', 'Tieni il dito per un momento su una moneta e passa sul vassoio. Senza fotocamera basta toccare. Per riprendere una moneta, vai su di essa nel vassoio.', 'Quando la somma è giusta, vai sul pulsante verde. Il cliente prende il giocattolo e se ne va contento.'],
+      about: 'Nel negozio arrivano clienti animali e alla cassa ci sei tu. Guarda il prezzo sullo scontrino, metti le monete sul vassoio e consegnale con il pulsante verde. In «Somma i prezzi» il cliente compra due giocattoli insieme. Nella versione per i più grandi il cliente paga di più e tu calcoli il resto. I soldi del gioco non sono soldi veri, mostrano solo dei numeri.',
+      steps: ['Scegli la versione: soldi giusti, sommare due prezzi, dare il resto o due giocatori.', 'Guarda lo scontrino. In alto c’è il prezzo del giocattolo. Quando devi dare il resto, sotto trovi i soldi dati dal cliente.', 'Tieni il dito per un momento su una moneta e passa sul vassoio. Senza fotocamera basta toccare. Per riprendere una moneta, vai su di essa nel vassoio.', 'Quando la somma è giusta, vai sul pulsante verde. Il cliente prende il giocattolo e se ne va contento.'],
       tips: ['Se non era giusto, guarda la freccia: verso l’alto servono più soldi, verso il basso meno.', 'Puoi trovare il resto contando a partire dal prezzo: da 7 a 10 fa 3.', 'Se usi il minor numero di monete possibile, guadagni un punto in più.', 'In due, uno fa il cliente e sceglie un giocattolo, l’altro sta alla cassa. Poi vi scambiate.'],
     },
     treasure: {

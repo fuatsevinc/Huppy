@@ -221,7 +221,7 @@ export default {
       prism: { kolay: 'Eén licht: vanaf 7', zor: 'Gesplitst licht: vanaf 10', iki: 'Twee lichten: samen' },
       tug: { kolay: 'Makkelijke tafels: vanaf 7', zor: 'Moeilijke tafels: vanaf 9', iki: 'Met z’n tweeën' },
       treasure: { kolay: 'Zandeiland: vanaf 8', zor: 'Vier kwadranten: vanaf 11', iki: 'Met z’n tweeën: verborgen schat' },
-      cashier: { kolay: 'Gepast betalen: vanaf 6', zor: 'Wisselgeld: vanaf 8', iki: 'Met z’n tweeën' },
+      cashier: { kolay: 'Gepast: 6+', topla: 'Optellen: 7+', zor: 'Wisselgeld: 8+', iki: 'Met z’n tweeën' },
       route: { kolay: 'Vier richtingen: vanaf 6', zor: 'Draaien: vanaf 8', iki: 'Met z’n tweeën' },
       puppet: { kolay: 'Makkelijke schaduwen: vanaf 4', usta: 'Schaduwmeester: vanaf 6', dizi: 'Schaduwreeks: vanaf 7' },
       compass: { kolay: 'Alleen: vanaf 7', robot: 'Race tegen de robot: vanaf 9', iki: 'Met z’n tweeën' },
@@ -609,8 +609,8 @@ export default {
     },
     cashier: {
       name: 'De kleine kassa', how: 'Tel de munten en geef het juiste bedrag',
-      about: 'Er komen dieren in de winkel en jij staat achter de kassa. Kijk naar de prijs op de bon, leg de munten op het bakje en geef ze met de groene knop. In de versie voor grotere kinderen betaalt de klant te veel en reken jij het wisselgeld uit. Het geld in het spel is geen echt geld, er staan alleen getallen op.',
-      steps: ['Kies de versie: gepast betalen, wisselgeld of met z’n tweeën.', 'Kijk naar de bon. Bovenaan staat de prijs van het speelgoed. Bij wisselgeld staat eronder wat de klant heeft gegeven.', 'Houd je vinger even boven een munt, dan gaat hij naar het bakje. Zonder camera is tikken genoeg. Wil je een munt terug, ga er dan op het bakje naartoe.', 'Klopt het bedrag, ga dan naar de groene knop. De klant pakt het speelgoed en gaat blij weg.'],
+      about: 'Er komen dieren in de winkel en jij staat achter de kassa. Kijk naar de prijs op de bon, leg de munten op het bakje en geef ze met de groene knop. Bij Optellen koopt de klant twee stuks speelgoed tegelijk. In de versie voor grotere kinderen betaalt de klant te veel en reken jij het wisselgeld uit. Het geld in het spel is geen echt geld, er staan alleen getallen op.',
+      steps: ['Kies de versie: gepast betalen, twee prijzen optellen, wisselgeld of met z’n tweeën.', 'Kijk naar de bon. Bovenaan staat de prijs van het speelgoed. Bij wisselgeld staat eronder wat de klant heeft gegeven.', 'Houd je vinger even boven een munt, dan gaat hij naar het bakje. Zonder camera is tikken genoeg. Wil je een munt terug, ga er dan op het bakje naartoe.', 'Klopt het bedrag, ga dan naar de groene knop. De klant pakt het speelgoed en gaat blij weg.'],
       tips: ['Klopte het niet, kijk dan naar de pijl: omhoog is meer geld, omlaag is minder.', 'Je vindt het wisselgeld door vanaf de prijs door te tellen: van 7 naar 10 is 3.', 'Met zo min mogelijk munten verdien je een extra punt.', 'Met z’n tweeën is de een klant en kiest speelgoed, de ander staat achter de kassa. Daarna wisselen jullie.'],
     },
     treasure: {

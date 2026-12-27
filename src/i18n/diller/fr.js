@@ -221,7 +221,7 @@ export default {
       prism: { kolay: 'Une lumière : dès 7 ans', zor: 'Lumière partagée : dès 10 ans', iki: 'Deux lumières : ensemble' },
       tug: { kolay: 'Tables faciles : dès 7 ans', zor: 'Tables difficiles : dès 9 ans', iki: 'Deux joueurs' },
       treasure: { kolay: 'Île de sable : dès 8 ans', zor: 'Quatre quadrants : dès 11 ans', iki: 'Deux joueurs : trésor caché' },
-      cashier: { kolay: 'Compte juste : dès 6 ans', zor: 'Rendre la monnaie : dès 8 ans', iki: 'Deux joueurs' },
+      cashier: { kolay: 'Compte juste : 6+', topla: 'Additionne : 7+', zor: 'La monnaie : 8+', iki: 'Deux joueurs' },
       route: { kolay: 'Quatre directions : dès 6 ans', zor: 'Virages : dès 8 ans', iki: 'Deux joueurs' },
       puppet: { kolay: 'Ombres faciles : dès 4 ans', usta: 'Maître des ombres : dès 6 ans', dizi: 'Suite d’ombres : dès 7 ans' },
       compass: { kolay: 'En solo : dès 7 ans', robot: 'Course contre le robot : dès 9 ans', iki: 'Deux joueurs' },
@@ -609,8 +609,8 @@ export default {
     },
     cashier: {
       name: 'Le petit caissier', how: 'Compte les pièces et donne la bonne somme',
-      about: 'Des animaux viennent au magasin et c’est toi qui tiens la caisse. Regarde le prix sur le ticket, mets les pièces sur le plateau et donne-les avec le bouton vert. Dans la version des plus grands, le client donne trop et tu calcules la monnaie à rendre. L’argent du jeu n’est pas de la vraie monnaie, il ne montre que des nombres.',
-      steps: ['Choisis la version : compte juste, rendre la monnaie ou deux joueurs.', 'Regarde le ticket. Le prix du jouet est en haut. Quand il faut rendre la monnaie, l’argent donné par le client est en dessous.', 'Garde le doigt un instant sur une pièce et elle passe sur le plateau. Sans caméra, il suffit de toucher. Pour reprendre une pièce, va dessus sur le plateau.', 'Quand la somme est bonne, va sur le bouton vert. Le client prend son jouet et repart tout content.'],
+      about: 'Des animaux viennent au magasin et c’est toi qui tiens la caisse. Regarde le prix sur le ticket, mets les pièces sur le plateau et donne-les avec le bouton vert. Dans « Additionne », le client achète deux jouets à la fois. Dans la version des plus grands, le client donne trop et tu calcules la monnaie à rendre. L’argent du jeu n’est pas de la vraie monnaie, il ne montre que des nombres.',
+      steps: ['Choisis la version : compte juste, additionner deux prix, rendre la monnaie ou deux joueurs.', 'Regarde le ticket. Le prix du jouet est en haut. Quand il faut rendre la monnaie, l’argent donné par le client est en dessous.', 'Garde le doigt un instant sur une pièce et elle passe sur le plateau. Sans caméra, il suffit de toucher. Pour reprendre une pièce, va dessus sur le plateau.', 'Quand la somme est bonne, va sur le bouton vert. Le client prend son jouet et repart tout content.'],
       tips: ['Si ce n’est pas bon, regarde la flèche : vers le haut, il faut plus d’argent, vers le bas, moins.', 'Pour trouver la monnaie, compte à partir du prix : de 7 à 10, il y a 3.', 'Avec le moins de pièces possible, tu gagnes un point de plus.', 'À deux, l’un est le client et choisit un jouet, l’autre tient la caisse. Puis vous échangez.'],
     },
     treasure: {

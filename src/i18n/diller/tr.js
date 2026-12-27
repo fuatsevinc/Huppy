@@ -223,7 +223,7 @@ export default {
       prism: { kolay: 'Tek ışık: 7 yaş üstü', zor: 'Bölünen ışık: 10 yaş üstü', iki: 'İki ışık: birlikte' },
       tug: { kolay: 'Kolay tablolar: 7 yaş üstü', zor: 'Zor tablolar: 9 yaş üstü', iki: 'İki kişi' },
       treasure: { kolay: 'Kum adası: 8 yaş üstü', zor: 'Dört bölge: 11 yaş üstü', iki: 'İki kişi: gizli hazine' },
-      cashier: { kolay: 'Tam para: 6 yaş üstü', zor: 'Para üstü: 8 yaş üstü', iki: 'İki kişi' },
+      cashier: { kolay: 'Tam para: 6+', topla: 'Fiyatları topla: 7+', zor: 'Para üstü: 8+', iki: 'İki kişi' },
       route: { kolay: 'Dört yön: 6 yaş üstü', zor: 'Dönüşler: 8 yaş üstü', iki: 'İki kişi' },
       puppet: { kolay: 'Kolay gölgeler: 4 yaş üstü', usta: 'Gölge ustası: 6 yaş üstü', dizi: 'Gölge dizisi: 7 yaş üstü' },
       compass: { kolay: 'Tek başına: 7 yaş üstü', robot: 'Robotla yarış: 9 yaş üstü', iki: 'İki kişi' },
@@ -611,8 +611,8 @@ export default {
     },
     cashier: {
       name: 'Küçük kasiyer', how: 'Paraları say, müşteriye doğru tutarı ver',
-      about: 'Dükkâna hayvan müşteriler geliyor ve kasada sen varsın. Fişteki fiyata bak, paraları tablaya koy ve yeşil düğmeyle ver. Büyüklerin sürümünde müşteri fazla para uzatır, sen de para üstünü hesaplarsın. Oyundaki paralar gerçek para değildir, üstlerinde yalnızca sayılar vardır.',
-      steps: ['Sürümü seç: tam para, para üstü ya da iki kişi.', 'Fişe bak. Üstte oyuncağın fiyatı, para üstü sürümünde altta müşterinin verdiği para yazar.', 'Parmağını paranın üstünde kısa süre tut, para tablaya geçer. Kamerasız oynarken dokunman yeter. Fazla koyduğun parayı geri almak için ona git.', 'Tutar tamamsa yeşil düğmeye git. Müşteri oyuncağını alıp sevinçle gider.'],
+      about: 'Dükkâna hayvan müşteriler geliyor ve kasada sen varsın. Fişteki fiyata bak, paraları tablaya koy ve yeşil düğmeyle ver. Fiyatları topla sürümünde müşteri iki oyuncak birden alır. Büyüklerin sürümünde müşteri fazla para uzatır, sen de para üstünü hesaplarsın. Oyundaki paralar gerçek para değildir, üstlerinde yalnızca sayılar vardır.',
+      steps: ['Sürümü seç: tam para, iki fiyatı toplama, para üstü ya da iki kişi.', 'Fişe bak. Üstte oyuncağın fiyatı, para üstü sürümünde altta müşterinin verdiği para yazar.', 'Parmağını paranın üstünde kısa süre tut, para tablaya geçer. Kamerasız oynarken dokunman yeter. Fazla koyduğun parayı geri almak için ona git.', 'Tutar tamamsa yeşil düğmeye git. Müşteri oyuncağını alıp sevinçle gider.'],
       tips: ['Olmadıysa oka bak: yukarı ok daha çok, aşağı ok daha az para demektir.', 'Para üstünü fiyattan başlayıp yukarı sayarak bulabilirsin: 7’den 10’a 3 eder.', 'Tutarı en az sayıda parayla verirsen bir puan fazla alırsın.', 'İki kişi oynarken biri müşteri olup oyuncak seçer, öbürü kasada durur. Sonra yer değiştirirsiniz.'],
     },
     treasure: {

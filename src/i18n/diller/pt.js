@@ -221,7 +221,7 @@ export default {
       prism: { kolay: 'Uma luz: a partir de 7', zor: 'Luz dividida: a partir de 10', iki: 'Duas luzes: juntos' },
       tug: { kolay: 'Tabuadas fáceis: a partir de 7', zor: 'Tabuadas difíceis: a partir de 9', iki: 'Dois jogadores' },
       treasure: { kolay: 'Ilha de areia: a partir de 8', zor: 'Quatro quadrantes: a partir de 11', iki: 'Dois jogadores: tesouro escondido' },
-      cashier: { kolay: 'Valor exato: a partir de 6', zor: 'Dar o troco: a partir de 8', iki: 'Dois jogadores' },
+      cashier: { kolay: 'Valor exato: 6+', topla: 'Some os preços: 7+', zor: 'O troco: 8+', iki: 'Dois jogadores' },
       route: { kolay: 'Quatro direções: a partir de 6', zor: 'Curvas: a partir de 8', iki: 'Dois jogadores' },
       puppet: { kolay: 'Sombras fáceis: a partir de 4', usta: 'Mestre das sombras: a partir de 6', dizi: 'Sequência de sombras: a partir de 7' },
       compass: { kolay: 'Sozinho: a partir de 7', robot: 'Corrida contra o robô: a partir de 9', iki: 'Dois jogadores' },
@@ -609,8 +609,8 @@ export default {
     },
     cashier: {
       name: 'O pequeno caixa', how: 'Conte as moedas e entregue o valor certo',
-      about: 'Clientes animais chegam à loja e quem está no caixa é você. Veja o preço no recibo, coloque as moedas na bandeja e entregue com o botão verde. Na versão para os maiores, o cliente paga a mais e você calcula o troco. O dinheiro do jogo não é dinheiro de verdade, ele só mostra números.',
-      steps: ['Escolha a versão: valor exato, dar o troco ou dois jogadores.', 'Olhe o recibo. Em cima está o preço do brinquedo. Na hora do troco, embaixo aparece o dinheiro que o cliente deu.', 'Segure o dedo um instante sobre uma moeda e ela vai para a bandeja. Sem câmera, basta tocar. Para tirar uma moeda, vá até ela na bandeja.', 'Quando o valor estiver certo, vá até o botão verde. O cliente pega o brinquedo e sai feliz.'],
+      about: 'Clientes animais chegam à loja e quem está no caixa é você. Veja o preço no recibo, coloque as moedas na bandeja e entregue com o botão verde. Em “Some os preços”, o cliente compra dois brinquedos de uma vez. Na versão para os maiores, o cliente paga a mais e você calcula o troco. O dinheiro do jogo não é dinheiro de verdade, ele só mostra números.',
+      steps: ['Escolha a versão: valor exato, somar dois preços, dar o troco ou dois jogadores.', 'Olhe o recibo. Em cima está o preço do brinquedo. Na hora do troco, embaixo aparece o dinheiro que o cliente deu.', 'Segure o dedo um instante sobre uma moeda e ela vai para a bandeja. Sem câmera, basta tocar. Para tirar uma moeda, vá até ela na bandeja.', 'Quando o valor estiver certo, vá até o botão verde. O cliente pega o brinquedo e sai feliz.'],
       tips: ['Se não deu certo, olhe a seta: para cima é mais dinheiro, para baixo é menos.', 'Dá para achar o troco contando a partir do preço: de 7 até 10 são 3.', 'Usando o menor número de moedas possível, você ganha um ponto a mais.', 'Com dois jogadores, um é o cliente e escolhe um brinquedo, o outro fica no caixa. Depois vocês trocam.'],
     },
     treasure: {

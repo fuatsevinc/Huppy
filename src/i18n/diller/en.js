@@ -221,7 +221,7 @@ export default {
       prism: { kolay: 'One light: 7 and up', zor: 'Split light: 10 and up', iki: 'Two lights: together' },
       tug: { kolay: 'Easy tables: 7 and up', zor: 'Hard tables: 9 and up', iki: 'Two players' },
       treasure: { kolay: 'Sand island: 8 and up', zor: 'Four quadrants: 11 and up', iki: 'Two players: hidden treasure' },
-      cashier: { kolay: 'Exact money: 6 and up', zor: 'Giving change: 8 and up', iki: 'Two players' },
+      cashier: { kolay: 'Exact money: 6+', topla: 'Add prices: 7+', zor: 'Give change: 8+', iki: 'Two players' },
       route: { kolay: 'Four directions: 6 and up', zor: 'Turns: 8 and up', iki: 'Two players' },
       puppet: { kolay: 'Easy shadows: 4 and up', usta: 'Shadow master: 6 and up', dizi: 'Shadow sequence: 7 and up' },
       compass: { kolay: 'Solo: 7 and up', robot: 'Race the robot: 9 and up', iki: 'Two players' },
@@ -609,8 +609,8 @@ export default {
     },
     cashier: {
       name: 'Little Cashier', how: 'Count the coins and hand over the right amount',
-      about: 'Animal customers are coming to the shop and you are at the till. Look at the price on the receipt, put the coins on the tray and hand them over with the green button. In the version for older kids the customer pays too much and you work out the change. The money in the game is not real currency, it only shows numbers.',
-      steps: ['Choose a version: exact money, giving change or two players.', 'Look at the receipt. The price of the toy is at the top. When you give change, the money the customer paid is below it.', 'Hold your finger over a coin for a moment and it moves to the tray. Without a camera, just tap. To take a coin back, go to it on the tray.', 'When the amount is right, go to the green button. The customer takes the toy and leaves happily.'],
+      about: 'Animal customers are coming to the shop and you are at the till. Look at the price on the receipt, put the coins on the tray and hand them over with the green button. In “Add prices” the customer buys two toys at once. In the version for older kids the customer pays too much and you work out the change. The money in the game is not real currency, it only shows numbers.',
+      steps: ['Choose a version: exact money, adding two prices, giving change or two players.', 'Look at the receipt. The price of the toy is at the top. When you give change, the money the customer paid is below it.', 'Hold your finger over a coin for a moment and it moves to the tray. Without a camera, just tap. To take a coin back, go to it on the tray.', 'When the amount is right, go to the green button. The customer takes the toy and leaves happily.'],
       tips: ['If it was not right, look at the arrow: up means more money, down means less.', 'You can find the change by counting up from the price: from 7 to 10 is 3.', 'Use the fewest coins possible and you earn an extra point.', 'With two players, one is the customer and picks a toy, the other runs the till. Then you swap.'],
     },
     treasure: {
