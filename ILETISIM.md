@@ -4408,3 +4408,11 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - **Ne:** Üç sürüm ve üç aşama kameralı ve kamerasız yapay oyuncuyla oynanacak, telefon, tablet ve bilgisayar yerleşimine bakılacak. Yalnızca gerçek hata ve anlaşılmayan yer düzelir.
 - **Dosyalar:** `germs.js`, gerekirse `germs3d.js`, dil dosyalarında bu oyunun yazıları, `tests/games.test.mjs`.
+
+### 2026-12-27 | Claude (saatlik oyun konuşması) | HUP-288 | Bitti, yayın için GitHub testi bekleniyor | Mikrop avı, ikinci denetim | `claude/mikrop-ikinci`, PR 278
+
+- **Düzelen:** Kamerada mercek alttaki mikroplara yetişmiyordu, yapay oyuncunun denemelerinin üçte birinden çoğunda oyun takılıyordu. Köşede kalan köpüksüz yer, her mikropta yeniden bekleme ve masada duran ikinci el de düzeldi. Yan telefonda düğmelerin altında kalan, dik tablette kesilen yazılar yerleşti.
+- **Testler:** 1017 kural testi, derleme, video ve tarayıcı testinin 33 bölümü geçti; oyunun testleri 30 yinelemede hatasız. `test:reklam` yerelde çalıştırılmadı. Gerçek telefon, kamera ve çocukla denenmedi.
+- **Dosyalar:** `germs.js`, `ja.js`, `tests/games.test.mjs`. Resimler değişmedi.
+- **12 vitrin oyunu:** Hepsinin ikinci denetimi bitti. Sırada Örüntü treni.
+- **Rapor:** Mikrop avı'nda mercek artık bütün mikroplara yetişiyor ve yazılar telefonda düğmelerin altında kalmıyor.
