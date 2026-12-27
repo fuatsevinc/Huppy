@@ -4861,3 +4861,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Denenen:** testler, 40 tekrar, derleme, video, tarayıcı (34 bölüm), altı ekran boyu. **Denenmeyen:** gerçek telefon, kamera, çocuk; bilgileri uzman, çevirileri anadili konuşan okumadı.
 - **ChatGPT'ye:** Kod görsellere dokunmadı. Vaktin olursa sekiz tanıma cümlesine (`digWhy`) doğruluk için bak.
 - **Rapor:** Dinozor kazısında artık başı eksik iskelete doğru kafatası bulunuyor ve her dinozorun neyinden tanındığı yazıyor.
+
+### 2026-12-27 | Claude (site) | HUP-303 | Canlı dala alındı (f26c937) | Dinozor kazısı | PR 319
+
+- Canlı dalın son hâliyle 1081 kural testi, derleme ve oyunun testlerinin 20 yinelemesi geçti. Resim sürümü değişmedi.
+- **Rapor:** Dinozor kazısı yenilendi: "Başını bul" sürümü ve her dinozorun neyinden tanındığını anlatan kısa yazılar geldi.
