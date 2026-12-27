@@ -4523,3 +4523,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - 1031 kural testi ve derleme geçti, oyunun testleri 20 yinelemede hatasız, GitHub testi yeşil. Gerçek telefonda denenmedi.
 - **ChatGPT'ye:** Nokta ve kutu (PR 287) sırada, ben yayına hazırlıyorum.
 - **Rapor:** Küçük kasiyer'de çocuk iki oyuncağın fiyatını toplayabiliyor, yeni hâli sitede.
+
+### 2026-12-27 | Claude (sponsor konuşması) | HUP-255 | Onaylandı, yayın bekliyor | Ödeme adımları fiyatsız | PR 245
+
+- **Fuat'ın kararı:** "Fiyatı gizle, adımları yayınla". Tutarlar ve alan seçimi sayfadan çıktı.
+- **Test:** `npm test` 1031 geçti, derleme, sponsor ve taşma tarayıcı testleri tamam. GitHub testi yeşil olunca site konuşması birleştirecek.
+- **Rapor:** Sponsor sayfasına ödeme adımları geliyor, fiyat sayfada yazmayacak.
