@@ -269,7 +269,7 @@ export default {
       guitar: { title: 'Jouw instrument', akustik: 'Akoestische gitaar', elektro: 'Elektrische gitaar', baglama: 'Baglama', ukulele: 'Ukelele', serbest: 'Akkoorden spelen', tek: 'Snaar voor snaar', ogren: 'Liedje met akkoorden', yanki: 'Echo', grup: 'Speel met de band' },
       violin: { title: 'Jouw viool', klasik: 'Klassiek', elektro: 'Elektrisch', cocuk: 'Roze, hoge klank', neseli: 'Vrolijke tonen', duygulu: 'Gevoelige tonen', dogu: 'Oosterse tonen', ogren: 'Leer een liedje', yanki: 'Echo', grup: 'Speel met de band' },
       beat: { title: 'Moeilijkheid', kolay: 'Makkelijk', orta: 'Gemiddeld', zor: 'Moeilijk', sakin: 'Rustig: vanaf 2 jaar' },
-      drums: { rock: 'Rock', elektronik: 'Elektronisch', dunya: 'Darboeka en lijsttrommel', ogren: 'Leer een ritme', grup: 'Speel met de band' },
+      drums: { rock: 'Rock', elektronik: 'Elektronisch', dunya: 'Darboeka', ogren: 'Leer een ritme', grup: 'Speel met de band' },
       piano: { piyano: 'Piano', kutu: 'Speeldoos', org: 'Orgel', marimba: 'Marimba', ogren: 'Leer Kortjakje' },
       wave: { sihir: 'Magisch', flut: 'Fluit', uzay: 'Ruimte', koro: 'Koor' },
       shapes: { ilk: 'Eerste vormen: vanaf 2 jaar', boy: 'Op grootte', karisik: 'Gemengde vormen', resim: 'Maak een plaatje', benzer: 'Vormen die op elkaar lijken', alan: 'Zelfde omtrek, andere oppervlakte' },

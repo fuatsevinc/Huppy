@@ -269,7 +269,7 @@ export default {
       guitar: { title: 'Your instrument', akustik: 'Acoustic guitar', elektro: 'Electric guitar', baglama: 'Baglama', ukulele: 'Ukulele', serbest: 'Play chords', tek: 'Pick single strings', ogren: 'Song with chords', yanki: 'Echo', grup: 'Play with the band' },
       violin: { title: 'Your violin', klasik: 'Classic', elektro: 'Electric', cocuk: 'Pink, high sound', neseli: 'Cheerful notes', duygulu: 'Tender notes', dogu: 'Eastern notes', ogren: 'Learn a tune', yanki: 'Echo', grup: 'Play with the band' },
       beat: { title: 'Difficulty', kolay: 'Easy', orta: 'Medium', zor: 'Hard', sakin: 'Calm: 2 and up' },
-      drums: { rock: 'Rock', elektronik: 'Electronic', dunya: 'Darbuka and frame drum', ogren: 'Learn a rhythm', grup: 'Play with the band' },
+      drums: { rock: 'Rock', elektronik: 'Electronic', dunya: 'Darbuka', ogren: 'Learn a rhythm', grup: 'Play with the band' },
       piano: { piyano: 'Piano', kutu: 'Music box', org: 'Organ', marimba: 'Marimba', ogren: 'Learn Little Star' },
       wave: { sihir: 'Magic', flut: 'Flute', uzay: 'Space', koro: 'Choir' },
       shapes: { ilk: 'First shapes: 2 and up', boy: 'By size', karisik: 'Mixed shapes', resim: 'Make a picture', benzer: 'Look-alikes', alan: 'Same perimeter, different area' },

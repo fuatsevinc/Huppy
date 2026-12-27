@@ -3939,4 +3939,20 @@ test('bateri: eşlik kare hızı değişse de vuruşu kaçırmaz, duraklamadan s
 test('bateri: grupla çalarken zamanında vuruş yeşil halka verir, arada kalan vermez', () => {
   const s = batterist('grup'), { g } = s, Q = g.drums_, d = g.drumSet()[0]; Q.clock = EIGHTH * 10 + .03; g.drumsTime(d, Q); assert.equal(Q.run, 1); Q.clock = EIGHTH * 10.5; g.drumsTime(d, Q); assert.equal(Q.run, 0);
 });
+// Kamerada açık el: işaret ve orta parmağın ucu (x, y) noktasında, başparmak ile serçe parmak yanlara açık.
+const openHand = (x, y, hs = 90) => { const t = { hs, l: null }; t.put = (X, Y) => { t.l = Array.from({ length: 21 }, (_, i) => ({ x: X + ({ 4: -.9, 16: .5, 20: .9 }[i] || 0) * hs, y: Y + (i < 4 || i % 4 ? hs * .8 : 0) })); }; t.put(x, y); return t; };
+const camDrums = (mode, W = 1280, H = 720) => { const g = new Game('drums', W, H, null, { mode }), log = []; g.sound = { drum: n => log.push(n), note() {}, fx() {} }; const go = (h, x0, y0, x1, y1, n) => { for (let i = 0; i <= n; i++) { h.put(x0 + (x1 - x0) * i / n, y0 + (y1 - y0) * i / n); g.update(1 / 30, [h]); } }; return { g, log, go, D: n => g.drumSet().find(d => d.n === n) }; };
+test('bateri: davulun önünden yana geçen el çalmaz, yukarıdan inen çalar', () => {
+  for (const n of ['snare', 'tom1', 'floor']) { const s = camDrums('rock'), d = s.D(n), h = openHand(d.x - d.rx * 2, d.y); s.go(h, d.x - d.rx * 2, d.y, d.x - d.rx * 2, d.y, 8); s.log.length = 0; s.go(h, d.x - d.rx * 2, d.y - 4, d.x + d.rx * 1.6, d.y + 4, 8); assert.ok(!s.log.includes(n), `${n} yandan çaldı`);
+    const v = camDrums('rock'), k = openHand(d.x, d.y - 130); v.go(k, d.x, d.y - 130, d.x, d.y - 130, 8); v.log.length = 0; v.go(k, d.x - 25, d.y - 130, d.x, d.y, 4); assert.ok(v.log.includes(n), `${n} inerken çalmadı`); }
+});
+test('bateri: açık elin başparmağı ve serçe parmağı yandaki davulu çalmaz', () => {
+  for (const [W, H] of [[1280, 720], [720, 1280]]) for (const n of ['snare', 'tom1', 'tom2', 'kick', 'floor']) { const s = camDrums('rock', W, H), d = s.D(n), h = openHand(d.x, d.y - d.ry - 20, 160), y = d.y - d.ry - 20; s.go(h, d.x, y, d.x, y, 10); s.log.length = 0; s.go(h, d.x, y, d.x, d.y, 3); s.go(h, d.x, d.y, d.x, d.y, 6); assert.deepEqual(s.log, [n], `${n} ${W}`); }
+});
+test('bateri: yan telefonda zil sürüm adının, ritim şeridi düğmelerin altına girmez', () => {
+  const was = [globalThis.innerWidth, globalThis.innerHeight]; try { for (const [w, h] of [[568, 320], [667, 375], [740, 360], [844, 390], [932, 430]]) { globalThis.innerWidth = w; globalThis.innerHeight = h; const g = new Game('drums', w, h, null, { mode: 'ogren' }), P = g.drumsStrip(), set = g.drumSet(), ride = set.find(d => d.n === 'ride');
+    // Düğmeler on dilde sağdan en çok 297 piksel, sürüm adı üstten 114 piksel yer kaplar.
+    assert.ok(P.x + P.w + g.U * .031 < w - 297, `${w} şerit`); assert.ok(ride.y - ride.rx * .38 > 114, `${w} zil ${ride.y - ride.rx * .38 | 0}`);
+    for (const a of set) for (const b of set) if (a !== b) assert.ok(Math.hypot((a.x - b.x) / (a.rx + b.rx), (a.y - b.y) / (a.ry + b.ry)) > .8, `${w} ${a.n} ${b.n}`); } } finally { [globalThis.innerWidth, globalThis.innerHeight] = was; }
+});
 test('bateri: ekran dönünce öğrenilen ritim yerinde kalır', () => { const s = batterist('ogren'); s.hit('kick'); s.hit('snare'); const g = s.g.turned(720, 1280, {}); assert.equal(g.drums_.at, 4); });

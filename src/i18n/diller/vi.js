@@ -269,7 +269,7 @@ export default {
       guitar: { title: 'Nhạc cụ của bạn', akustik: 'Guitar thùng', elektro: 'Guitar điện', baglama: 'Baglama', ukulele: 'Ukulele', serbest: 'Chơi hợp âm', tek: 'Gảy từng dây', ogren: 'Hợp âm theo bài', yanki: 'Tiếng vọng', grup: 'Chơi cùng ban nhạc' },
       violin: { title: 'Đàn violin của bạn', klasik: 'Cổ điển', elektro: 'Điện', cocuk: 'Hồng, âm cao', neseli: 'Nốt vui tươi', duygulu: 'Nốt sâu lắng', dogu: 'Nốt phương Đông', ogren: 'Học giai điệu', yanki: 'Tiếng vọng', grup: 'Chơi cùng ban nhạc' },
       beat: { title: 'Độ khó', kolay: 'Dễ', orta: 'Vừa', zor: 'Khó', sakin: 'Nhẹ nhàng: từ 2 tuổi' },
-      drums: { rock: 'Rock', elektronik: 'Điện tử', dunya: 'Trống darbuka và trống khung', ogren: 'Học nhịp trống', grup: 'Chơi cùng ban nhạc' },
+      drums: { rock: 'Rock', elektronik: 'Điện tử', dunya: 'Trống darbuka', ogren: 'Học nhịp trống', grup: 'Chơi cùng ban nhạc' },
       piano: { piyano: 'Piano', kutu: 'Hộp nhạc', org: 'Organ', marimba: 'Marimba', ogren: 'Học bài Little Star' },
       wave: { sihir: 'Phép thuật', flut: 'Sáo', uzay: 'Vũ trụ', koro: 'Hợp xướng' },
       shapes: { ilk: 'Hình đầu tiên: từ 2 tuổi', boy: 'Theo kích cỡ', karisik: 'Hình hỗn hợp', resim: 'Ghép tranh', benzer: 'Hình gần giống', alan: 'Cùng chu vi, khác diện tích' },
