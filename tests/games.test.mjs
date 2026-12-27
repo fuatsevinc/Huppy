@@ -3880,6 +3880,16 @@ test('poz ver: kart her ekranda sığar, düğmelerin altına girmez, içindeki 
 test('poz ver: kenarda ya da dar görüntüde duran oyuncudan görüntünün dışına uzanması istenmez, kart öbür yana geçer', () => {
   for (const [o, side] of [[{ x: 940 }, true], [{ x: 330 }, false], [{ x: 640 }, false], [{ x: 320, W: 640, H: 1280, S: 900, y: 640 }, false]]) { const s = poseCam('klasik', () => ({}), 125, o), { g } = s; assert.ok(g.pose_); const hip = { x: o.x, y: g.base.hip }; for (let i = 0; i < 200; i++) { const q = g.posePick(i % 3, hip); assert.ok(bodyAt(q, hip.x, hip.y, g.S).every(p => p.x > -g.S * .02 && p.x < g.W + g.S * .02), `poz ${q.n}`); } assert.equal(g.pose_.left, side); }
 });
+test('poz ver: yatay telefonda kamerasız oyuncunun elleri düğmelerin altına girmez', () => {
+  const was = [globalThis.innerWidth, globalThis.innerHeight]; try { for (const [w, h] of [[568, 320], [667, 375], [740, 360], [844, 390], [932, 430]]) { globalThis.innerWidth = w; globalThis.innerHeight = h; const { g } = poser('klasik', w, h), S = g.poseBox().S, hip = h * .9 - S * .585;
+    // Düğmeler on dilde sağdan en çok 297 piksel yer kaplar ve 60 piksel iner; elin halkası 14 piksel.
+    for (const q of POSES.flatMap(q => [q, flipPose(q)])) for (const i of [19, 20]) { const p = bodyAt({ ...q }, g.poseX(), hip, S)[i]; assert.ok(p.x + 14 < w - 297 || p.y - 14 > 60, `${w} ${p.x | 0} ${p.y | 0}`); assert.ok(p.x > 4 && p.y > 0); } } } finally { [globalThis.innerWidth, globalThis.innerHeight] = was; }
+});
+test('poz ver: oynarken kameraya yaklaşan oyuncudan görüntünün dışına uzanması istenmez, yaklaşma ölçülür', () => {
+  const g = new Game('pose', 390, 844, null, { mode: 'kolay' }), at = s => bodyAt({ ar: 12, fr: 8, al: 12, fl: 8, tr: 4, tl: 4 }, 195, 800 - s * .55, s), go = s => { const p = at(s); g.body = { p, prev: p }; g.update(1 / 30, []); }; g.wait = 0; while (!g.pose_) go(370); const all = new Set(), near = new Set();
+  for (let i = 0; i < 300; i++) all.add(g.posePick(0, { x: 195, y: 600 }).n); assert.ok(all.has(0), 'uzakta kollar yana açılır'); for (let i = 0; i < 90; i++) go(370 + i * 3); for (let i = 0; i < 60; i++) go(640); assert.ok(Math.abs(g.pose_.size - 640 / 370) < .13, String(g.pose_.size));
+  for (let i = 0; i < 300; i++) near.add(g.posePick(0, { x: 195, y: 500 }).n); assert.ok(!near.has(0) && !near.has(1), 'yakında yana açılan kol sorulmaz'); assert.ok(near.size > 2);
+});
 test('poz ver: pozlar kolaydan zora gider, aynı poz hemen geri gelmez, kolayda yalnızca kollar istenir', () => {
   for (let k = 0; k < 10; k++) { const seen = []; poseCam('klasik', g => { if (g.want && seen.at(-1) !== g.want) seen.push(g.want); return g.want || {}; }, 1500); assert.ok(seen.slice(0, 3).every(q => q.level === 0)); assert.ok(seen.length > 14, 'poz ' + seen.length); assert.ok(seen.some(q => q.level === 1) && seen.some(q => q.level === 2)); for (let i = 1; i < seen.length; i++) assert.notEqual(seen[i].n, seen[i - 1].n); }
   const s = poseCam('kolay', g => { if (g.want) assert.equal(g.want.level, 0); return { ...g.want, tr: 25, sr: 25, tl: 25, sl: 25 }; }, 2000); assert.ok(s.g.over); assert.ok(s.g.score > 30, 'bacak duruşu kolayda sayılmamalı ' + s.g.score);
