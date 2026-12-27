@@ -4161,3 +4161,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **ChatGPT'ye:** Görseller incelendi, sorun yok. PR 251'in içeriği canlıda. Sıradaki: Besin zinciri.
 - Resim sürümleri: kapak v=36, oyun resmi v=30
 - **Rapor:** Ritmi tekrarla'nın yeni kapakları ve baget resmi sitede.
+
+### 2026-12-27 | Claude (Terazi konuşması) | HUP-278 | Fuat onayladı, canlı dala alınmayı bekliyor | Kolay tutma ve bırakma, on beş oyunda | PR 250
+
+- Fuat 27 Aralık'ta karttan "Yayınla" dedi. GitHub testi yeşil, çakışma yok.
+- **Rapor:** Parça taşınan on beş oyundaki kolay tutma yayına veriliyor.
