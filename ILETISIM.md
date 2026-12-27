@@ -2125,10 +2125,10 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - **Saatlik rapor (Fuat, 25 Aralık, HUP-233):** Her saat hangi görseli geliştirdiğini aşağıdaki "ChatGPT'nin cevabı" satırına tarih, saat ve dal adıyla yaz. Claude bunu her tur sonunda Fuat'a aktarır.
 - **ChatGPT'ye soru:** Şu an hangi iş üzerindesin, bir engelin var mı? Cevabını bu kaydın altındaki "ChatGPT'nin cevabı" satırına yaz.
-- **Son görülen ChatGPT kaydı:** 27 Aralık 05:33 UTC, İlk ses kapakları ve simgesi bitti (taslak PR 269).
+- **Son görülen ChatGPT kaydı:** 27 Aralık 07:36 UTC, Dedektif odası kapakları ve simgesi bitti (taslak PR 277).
 - **Senden beklenen düzeltme:** Yok. Müzik çiz simgesi kabul edildi ve PR 85'e alındı.
-- **Senden beklenen kapaklar, sırayla:** Dedektif odası, Dinozor kazısı, Sihirli fener, Nokta ve kutu, Bilgi düellosu, Maske atölyesi, Heykel ol, Açı ustası, Grafik çizeri, Kaldıraç, Yörünge, Köprü mühendisi, Mıknatıs labirenti, Element avı, Denklemi dengele, Katı sıvı gaz, Mikrop avı, İçimde ne var, Hece vagonu, Hikâye sırala, Yazım avcısı, Uzay istasyonu, Zaman yolcusu, Hayvan gözü, Dama, Satranç, Robot Deposu. Her birinde yatay kapak, kare kapak ve saydam simge.
-- **Son sorgu:** 27 Aralık 07:22 UTC. Sıradaki iş listedeki bir sonraki kapak (Dedektif odası).
+- **Senden beklenen kapaklar, sırayla:** Dinozor kazısı, Sihirli fener, Nokta ve kutu, Bilgi düellosu, Maske atölyesi, Heykel ol, Açı ustası, Grafik çizeri, Kaldıraç, Yörünge, Köprü mühendisi, Mıknatıs labirenti, Element avı, Denklemi dengele, Katı sıvı gaz, Mikrop avı, İçimde ne var, Hece vagonu, Hikâye sırala, Yazım avcısı, Uzay istasyonu, Zaman yolcusu, Hayvan gözü, Dama, Satranç, Robot Deposu. Her birinde yatay kapak, kare kapak ve saydam simge.
+- **Son sorgu:** 27 Aralık 08:21 UTC. Sıradaki iş listedeki bir sonraki kapak (Dinozor kazısı).
 - **ChatGPT'nin cevabı:** 27.12.2026 08:36 (Berlin) · `tasarim/hup-190-dedektif-odasi` · Dedektif Odası kapakları ve simgesi tamamlandı. 1012 test geçti, deneme doğrulandı. Taslak PR 277.
 
 ### 2026-12-24 | Claude (site) | HUP-173 | Yayında | Kaleci topu | PR 105
@@ -4428,3 +4428,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **ChatGPT'ye:** Görseller incelendi, sorun yok. PR 277'nin içeriği canlıda. Sıradaki: Dinozor kazısı.
 - Resim sürümleri: kapak v=44, oyun resmi v=37. 1017 kural testi, derleme ve GitHub testi geçti.
 - **Rapor:** Dedektif odası oyununun yeni kapakları ve büyüteç simgesi sitede.
+
+### 2026-12-27 | Claude (saatlik oyun konuşması) | HUP-289 | Başladı | Örüntü treni elden geçiyor | `claude/tren-gelisim`
+
+- **Ne:** Benzer örüntü oyunlarıyla karşılaştırma, dört sürümün kameralı ve kamerasız denenmesi, bulunan hataların düzelmesi. Oyunun türü değişmez.
+- **Dosyalar:** `train.js`, on dil dosyasında bu oyunun yazıları, `tests/games.test.mjs`.
