@@ -236,7 +236,7 @@ export default {
       homes: { minik: 'İki ev: 2 yaş üstü', uclu: 'Üç ev: 3 yaş üstü', dortlu: 'Dört ev: 4 yaş üstü' },
       molecule: { resim: 'Resme bak', formul: 'Formülü oku', buyuk: 'Büyük moleküller' },
       float: { kolay: 'Bildik eşyalar: 4 yaş üstü', sasirtan: 'Şaşırtan eşyalar', uclu: 'Üçü birden' },
-      train: { renk: 'Renkler: 4 yaş üstü', sekil: 'Şekiller', ikisi: 'Renk ve şekil', sayi: 'Sayılar: 6 yaş üstü' },
+      train: { renk: 'Renkler: 4+', sekil: 'Şekiller', ikisi: 'Renk ve şekil', sayi: 'Sayılar: 6+', kur: 'Kendi trenini kur' },
       kick: { klasik: 'Klasik: 3 can', kolay: 'Kolay: 4 yaş üstü', numara: 'Numara: 3 can' },
       keeper: { klasik: 'Klasik: 3 can', kolay: 'Kolay: 4 yaş üstü', penalti: 'Penaltı: 10 atış' },
       dodge: { klasik: 'Klasik: 3 can', kolay: 'Kolay: 4 yaş üstü', parkur: 'Parkur: 30 engel' },
@@ -540,8 +540,8 @@ export default {
     train: {
       name: 'Örüntü treni', how: 'Vagonlardaki sırayı bul, eksik parçayı yerine koy',
       about: 'Trenin vagonlarında bir sıra var: kırmızı, sarı, kırmızı, sarı… Bir vagon boş kalmış. Sırayı bul, tepsiden doğru parçayı alıp boş vagona koy. Dizi tamamlanınca vagonlar sırayla zıplar, sıra müzik gibi çalar ve tren yola çıkar.',
-      steps: ['Sana uygun sürümü seç.', 'Parçayı elinle al, boş vagonun üstüne götür. Kamerasız oynarken sürükle ya da parçaya dokun.', 'İki vagon boşsa parçaya, sonra gideceği vagona dokun.', 'Sekiz tren var. Her birini yolcu et.'],
-      tips: ['Sırayı yüksek sesle söyle: kırmızı, sarı, kırmızı… Sıradakini kulağın bulur.', 'Renk ve şekil sürümünde önce rengi, sonra şekli bul.', 'Sayılarda her vagonda ne kadar arttığına ya da azaldığına bak.', 'Takılırsan soru işareti doğru parçayı gösterir, ama puanı azaltır.'],
+      steps: ['Sana uygun sürümü seç.', 'Parçayı elinle al, boş vagonun üstüne götür. Kamerasız oynarken sürükle ya da parçaya dokun.', 'İki vagon boşsa parçaya, sonra gideceği vagona dokun.', 'Sekiz tren var. Her birini yolcu et.', 'Kendi trenini kurarken ilk vagonları dilediğin gibi doldur, sonra aynı sırayı sürdür. Burada dört tren var.'],
+      tips: ['Sırayı yüksek sesle söyle: kırmızı, sarı, kırmızı… Sıradakini kulağın bulur.', 'Renk ve şekil sürümünde önce rengi, sonra şekli bul.', 'Sayılarda her vagonda ne kadar arttığına ya da azaldığına bak.', 'Takılırsan soru işareti doğru parçayı gösterir, ama puanı azaltır.', 'Yanlış koyarsan dizinin eşleri zıplar, sayılarda ise aradaki adım yazar.'],
     },
     float: {
       name: 'Yüzer mi, batar mı?', how: 'Tahmin et, eşyayı suya bırak, ne olduğunu gör',

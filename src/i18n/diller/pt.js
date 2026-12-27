@@ -234,7 +234,7 @@ export default {
       homes: { minik: 'Duas casas: a partir de 2', uclu: 'Três casas: a partir de 3', dortlu: 'Quatro casas: a partir de 4' },
       molecule: { resim: 'Olhe o desenho', formul: 'Leia a fórmula', buyuk: 'Moléculas grandes' },
       float: { kolay: 'Coisas conhecidas: a partir de 4', sasirtan: 'Coisas surpreendentes', uclu: 'Três de uma vez' },
-      train: { renk: 'Cores: a partir de 4', sekil: 'Formas', ikisi: 'Cor e forma', sayi: 'Números: a partir de 6' },
+      train: { renk: 'Cores: 4+', sekil: 'Formas', ikisi: 'Cor e forma', sayi: 'Números: 6+', kur: 'Crie seu trem' },
       kick: { klasik: 'Clássico: 3 vidas', kolay: 'Fácil: 4+', numara: 'Truques: 3 vidas' },
       keeper: { klasik: 'Clássico: 3 vidas', kolay: 'Fácil: 4+', penalti: 'Pênaltis: 10 chutes' },
       dodge: { klasik: 'Clássico: 3 vidas', kolay: 'Fácil: 4+', parkur: 'Percurso: 30 obstáculos' },
@@ -538,8 +538,8 @@ export default {
     train: {
       name: 'Trem das sequências', how: 'Descubra a sequência dos vagões e coloque a peça que falta',
       about: 'Os vagões do trem seguem uma sequência: vermelho, amarelo, vermelho, amarelo… Um vagão está vazio. Descubra a sequência, pegue a peça certa da bandeja e coloque no vagão vazio. Quando a fila fica completa, os vagões pulam um depois do outro, a sequência toca como música e o trem parte.',
-      steps: ['Escolha a versão que combina com você.', 'Pegue uma peça com a mão e leve até o vagão vazio. Sem câmera, arraste ou toque nela.', 'Se houver dois vagões vazios, toque na peça e depois no vagão dela.', 'São oito trens. Faça todos partirem.'],
-      tips: ['Diga a sequência em voz alta: vermelho, amarelo, vermelho… Seu ouvido acha a próxima.', 'Em cor e forma, descubra primeiro a cor e depois a forma.', 'Nos números, veja quanto aumenta ou diminui em cada vagão.', 'Se travar, o ponto de interrogação mostra a peça certa, mas custa pontos.'],
+      steps: ['Escolha a versão que combina com você.', 'Pegue uma peça com a mão e leve até o vagão vazio. Sem câmera, arraste ou toque nela.', 'Se houver dois vagões vazios, toque na peça e depois no vagão dela.', 'São oito trens. Faça todos partirem.', 'Em Crie seu trem, encha os primeiros vagões como quiser e depois continue na mesma ordem. Aqui são quatro trens.'],
+      tips: ['Diga a sequência em voz alta: vermelho, amarelo, vermelho… Seu ouvido acha a próxima.', 'Em cor e forma, descubra primeiro a cor e depois a forma.', 'Nos números, veja quanto aumenta ou diminui em cada vagão.', 'Se travar, o ponto de interrogação mostra a peça certa, mas custa pontos.', 'Se errar, os vagões iguais pulam. Com números, aparece o passo entre um e outro.'],
     },
     float: {
       name: 'Flutua ou afunda?', how: 'Adivinhe, solte o objeto na água e veja o que acontece',

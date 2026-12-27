@@ -234,7 +234,7 @@ export default {
       homes: { minik: 'Deux maisons : dès 2 ans', uclu: 'Trois maisons : dès 3 ans', dortlu: 'Quatre maisons : dès 4 ans' },
       molecule: { resim: 'Regarde l’image', formul: 'Lis la formule', buyuk: 'Grandes molécules' },
       float: { kolay: 'Objets connus : dès 4 ans', sasirtan: 'Objets surprenants', uclu: 'Trois à la fois' },
-      train: { renk: 'Couleurs : dès 4 ans', sekil: 'Formes', ikisi: 'Couleur et forme', sayi: 'Nombres : dès 6 ans' },
+      train: { renk: 'Couleurs : 4+', sekil: 'Formes', ikisi: 'Couleur et forme', sayi: 'Nombres : 6+', kur: 'Ton propre train' },
       kick: { klasik: 'Classique : 3 vies', kolay: 'Facile : 4+', numara: 'Figures : 3 vies' },
       keeper: { klasik: 'Classique : 3 vies', kolay: 'Facile : 4+', penalti: 'Penaltys : 10 tirs' },
       dodge: { klasik: 'Classique : 3 vies', kolay: 'Facile : 4+', parkur: 'Parcours : 30 obstacles' },
@@ -538,8 +538,8 @@ export default {
     train: {
       name: 'Le train des suites', how: 'Trouve la suite des wagons et ajoute la pièce manquante',
       about: 'Les wagons du train suivent une règle : rouge, jaune, rouge, jaune… Un wagon est vide. Trouve la suite, prends la bonne pièce sur le plateau et pose-la dans le wagon vide. Quand la suite est complète, les wagons sautent l’un après l’autre, la suite se joue comme une musique et le train part.',
-      steps: ['Choisis la version qui te convient.', 'Prends une pièce avec la main et amène-la au-dessus du wagon vide. Sans caméra, fais-la glisser ou touche-la.', 'Si deux wagons sont vides, touche la pièce puis son wagon.', 'Il y a huit trains. Fais-les tous partir.'],
-      tips: ['Dis la suite à voix haute : rouge, jaune, rouge… Ton oreille trouvera la prochaine.', 'Avec couleur et forme, cherche d’abord la couleur, puis la forme.', 'Avec les nombres, regarde de combien ça monte ou descend à chaque wagon.', 'Si tu es bloqué, le point d’interrogation montre la bonne pièce, mais il coûte des points.'],
+      steps: ['Choisis la version qui te convient.', 'Prends une pièce avec la main et amène-la au-dessus du wagon vide. Sans caméra, fais-la glisser ou touche-la.', 'Si deux wagons sont vides, touche la pièce puis son wagon.', 'Il y a huit trains. Fais-les tous partir.', 'Pour ton propre train, remplis les premiers wagons comme tu veux, puis continue dans le même ordre. Ici, il y a quatre trains.'],
+      tips: ['Dis la suite à voix haute : rouge, jaune, rouge… Ton oreille trouvera la prochaine.', 'Avec couleur et forme, cherche d’abord la couleur, puis la forme.', 'Avec les nombres, regarde de combien ça monte ou descend à chaque wagon.', 'Si tu es bloqué, le point d’interrogation montre la bonne pièce, mais il coûte des points.', 'Si tu te trompes, les wagons pareils sautent. Avec les nombres, tu vois le pas entre deux wagons.'],
     },
     float: {
       name: 'Flotte ou coule ?', how: 'Devine, lâche l’objet dans l’eau et regarde ce qui se passe',

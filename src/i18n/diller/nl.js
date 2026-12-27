@@ -234,7 +234,7 @@ export default {
       homes: { minik: 'Twee huizen: vanaf 2', uclu: 'Drie huizen: vanaf 3', dortlu: 'Vier huizen: vanaf 4' },
       molecule: { resim: 'Kijk naar het plaatje', formul: 'Lees de formule', buyuk: 'Grote moleculen' },
       float: { kolay: 'Bekende dingen: vanaf 4', sasirtan: 'Verrassende dingen', uclu: 'Drie tegelijk' },
-      train: { renk: 'Kleuren: vanaf 4', sekil: 'Vormen', ikisi: 'Kleur en vorm', sayi: 'Getallen: vanaf 6' },
+      train: { renk: 'Kleuren: 4+', sekil: 'Vormen', ikisi: 'Kleur en vorm', sayi: 'Getallen: 6+', kur: 'Bouw je trein' },
       kick: { klasik: 'Klassiek: 3 levens', kolay: 'Makkelijk: 4+', numara: 'Trucs: 3 levens' },
       keeper: { klasik: 'Klassiek: 3 levens', kolay: 'Makkelijk: 4+', penalti: 'Penalty’s: 10 ballen' },
       dodge: { klasik: 'Klassiek: 3 levens', kolay: 'Makkelijk: 4+', parkur: 'Parcours: 30 obstakels' },
@@ -538,8 +538,8 @@ export default {
     train: {
       name: 'Patronentrein', how: 'Vind het patroon in de wagons en leg het ontbrekende stuk erbij',
       about: 'In de wagons van de trein zit een patroon: rood, geel, rood, geel… Eén wagon is leeg. Vind het patroon, pak het juiste stuk van het blad en leg het in de lege wagon. Is de rij compleet, dan springen de wagons één voor één, klinkt het patroon als muziek en vertrekt de trein.',
-      steps: ['Kies de versie die bij je past.', 'Pak een stuk met je hand en breng het boven de lege wagon. Zonder camera sleep je het of tik je erop.', 'Zijn er twee wagons leeg, tik dan op het stuk en daarna op zijn wagon.', 'Er zijn acht treinen. Laat ze allemaal vertrekken.'],
-      tips: ['Zeg het patroon hardop: rood, geel, rood… Je oor vindt de volgende.', 'Zoek bij kleur en vorm eerst de kleur en dan de vorm.', 'Kijk bij de getallen hoeveel er per wagon bij komt of af gaat.', 'Kom je er niet uit, dan laat het vraagteken het juiste stuk zien, maar dat kost punten.'],
+      steps: ['Kies de versie die bij je past.', 'Pak een stuk met je hand en breng het boven de lege wagon. Zonder camera sleep je het of tik je erop.', 'Zijn er twee wagons leeg, tik dan op het stuk en daarna op zijn wagon.', 'Er zijn acht treinen. Laat ze allemaal vertrekken.', 'Bij Bouw je trein vul je de eerste wagons zoals je wilt. Daarna ga je in dezelfde volgorde verder. Hier zijn er vier treinen.'],
+      tips: ['Zeg het patroon hardop: rood, geel, rood… Je oor vindt de volgende.', 'Zoek bij kleur en vorm eerst de kleur en dan de vorm.', 'Kijk bij de getallen hoeveel er per wagon bij komt of af gaat.', 'Kom je er niet uit, dan laat het vraagteken het juiste stuk zien, maar dat kost punten.', 'Zit een stuk fout, dan springen de wagons die erbij passen. Bij getallen zie je de stap ertussen.'],
     },
     float: {
       name: 'Drijft het of zinkt het?', how: 'Raad, laat het ding in het water vallen en kijk wat er gebeurt',

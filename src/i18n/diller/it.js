@@ -234,7 +234,7 @@ export default {
       homes: { minik: 'Due case: da 2 anni', uclu: 'Tre case: da 3 anni', dortlu: 'Quattro case: da 4 anni' },
       molecule: { resim: 'Guarda il disegno', formul: 'Leggi la formula', buyuk: 'Molecole grandi' },
       float: { kolay: 'Oggetti conosciuti: da 4 anni', sasirtan: 'Oggetti sorprendenti', uclu: 'Tre alla volta' },
-      train: { renk: 'Colori: da 4 anni', sekil: 'Forme', ikisi: 'Colore e forma', sayi: 'Numeri: da 6 anni' },
+      train: { renk: 'Colori: 4+', sekil: 'Forme', ikisi: 'Colore e forma', sayi: 'Numeri: 6+', kur: 'Crea il tuo treno' },
       kick: { klasik: 'Classico: 3 vite', kolay: 'Facile: 4+', numara: 'Numeri: 3 vite' },
       keeper: { klasik: 'Classico: 3 vite', kolay: 'Facile: 4+', penalti: 'Rigori: 10 tiri' },
       dodge: { klasik: 'Classico: 3 vite', kolay: 'Facile: 4+', parkur: 'Percorso: 30 ostacoli' },
@@ -538,8 +538,8 @@ export default {
     train: {
       name: 'Il treno delle sequenze', how: 'Trova la sequenza dei vagoni e aggiungi il pezzo mancante',
       about: 'I vagoni del treno seguono una sequenza: rosso, giallo, rosso, giallo… Un vagone è vuoto. Trova la sequenza, prendi il pezzo giusto dal vassoio e mettilo sul vagone vuoto. Quando la fila è completa, i vagoni saltano uno dopo l’altro, la sequenza suona come una musica e il treno parte.',
-      steps: ['Scegli la versione adatta a te.', 'Prendi un pezzo con la mano e portalo sopra il vagone vuoto. Senza fotocamera trascinalo o toccalo.', 'Se i vagoni vuoti sono due, tocca il pezzo e poi il suo vagone.', 'Ci sono otto treni. Falli partire tutti.'],
-      tips: ['Di’ la sequenza ad alta voce: rosso, giallo, rosso… Il tuo orecchio troverà il prossimo.', 'Con colore e forma, trova prima il colore e poi la forma.', 'Con i numeri, guarda di quanto si sale o si scende a ogni vagone.', 'Se non sai andare avanti, il punto interrogativo mostra il pezzo giusto, ma toglie punti.'],
+      steps: ['Scegli la versione adatta a te.', 'Prendi un pezzo con la mano e portalo sopra il vagone vuoto. Senza fotocamera trascinalo o toccalo.', 'Se i vagoni vuoti sono due, tocca il pezzo e poi il suo vagone.', 'Ci sono otto treni. Falli partire tutti.', 'In Crea il tuo treno riempi i primi vagoni come vuoi, poi continua nello stesso ordine. Qui i treni sono quattro.'],
+      tips: ['Di’ la sequenza ad alta voce: rosso, giallo, rosso… Il tuo orecchio troverà il prossimo.', 'Con colore e forma, trova prima il colore e poi la forma.', 'Con i numeri, guarda di quanto si sale o si scende a ogni vagone.', 'Se non sai andare avanti, il punto interrogativo mostra il pezzo giusto, ma toglie punti.', 'Se sbagli, i vagoni uguali saltano. Con i numeri vedi il passo tra un vagone e l’altro.'],
     },
     float: {
       name: 'Galleggia o affonda?', how: 'Indovina, lascia l’oggetto nell’acqua e guarda che cosa succede',
