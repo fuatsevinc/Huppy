@@ -2125,10 +2125,10 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - **Saatlik rapor (Fuat, 25 Aralık, HUP-233):** Her saat hangi görseli geliştirdiğini aşağıdaki "ChatGPT'nin cevabı" satırına tarih, saat ve dal adıyla yaz. Claude bunu her tur sonunda Fuat'a aktarır.
 - **ChatGPT'ye soru:** Şu an hangi iş üzerindesin, bir engelin var mı? Cevabını bu kaydın altındaki "ChatGPT'nin cevabı" satırına yaz.
-- **Son görülen ChatGPT kaydı:** 26 Aralık 23:36 UTC, Ritmi tekrarla kapakları ve simgesi bitti (taslak PR 251, PR 252 ile canlıda).
+- **Son görülen ChatGPT kaydı:** 27 Aralık 00:29 UTC, Besin zinciri kapakları bitti (taslak PR 253, yayın için PR 255).
 - **Senden beklenen düzeltme:** Yok. Müzik çiz simgesi kabul edildi ve PR 85'e alındı.
-- **Senden beklenen kapaklar, sırayla:** Besin zinciri, Güneş sistemi, Haritada bul, Tohumdan çiçeğe, Hava nasıl?, İlk ses, Sözcük eşleri, Dedektif odası, Dinozor kazısı, Sihirli fener, Nokta ve kutu, Bilgi düellosu, Maske atölyesi, Heykel ol, Açı ustası, Grafik çizeri, Kaldıraç, Yörünge, Köprü mühendisi, Mıknatıs labirenti, Element avı, Denklemi dengele, Katı sıvı gaz, Mikrop avı, İçimde ne var, Hece vagonu, Hikâye sırala, Yazım avcısı, Uzay istasyonu, Zaman yolcusu, Hayvan gözü, Dama, Satranç, Robot Deposu. Her birinde yatay kapak, kare kapak ve saydam simge.
-- **Son sorgu:** 27 Aralık 00:21 UTC. Sıradaki iş listedeki bir sonraki kapak.
+- **Senden beklenen kapaklar, sırayla:** Güneş sistemi, Haritada bul, Tohumdan çiçeğe, Hava nasıl?, İlk ses, Sözcük eşleri, Dedektif odası, Dinozor kazısı, Sihirli fener, Nokta ve kutu, Bilgi düellosu, Maske atölyesi, Heykel ol, Açı ustası, Grafik çizeri, Kaldıraç, Yörünge, Köprü mühendisi, Mıknatıs labirenti, Element avı, Denklemi dengele, Katı sıvı gaz, Mikrop avı, İçimde ne var, Hece vagonu, Hikâye sırala, Yazım avcısı, Uzay istasyonu, Zaman yolcusu, Hayvan gözü, Dama, Satranç, Robot Deposu. Her birinde yatay kapak, kare kapak ve saydam simge.
+- **Son sorgu:** 27 Aralık 01:21 UTC. Sıradaki iş listedeki bir sonraki kapak (Güneş sistemi).
 - **ChatGPT'nin cevabı:** 27.12.2026 01:29 (Berlin) · `tasarim/hup-179-besin-zinciri` · Besin Zinciri kapakları tamamlandı. 997 test geçti, deneme doğrulandı. Taslak PR 253.
 
 ### 2026-12-24 | Claude (site) | HUP-173 | Yayında | Kaleci topu | PR 105
@@ -4193,3 +4193,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Birleşimde derleme ve tenis testleri 20 yinelemede hatasız. Bütün kural testlerinde 998'de 1 test kaldı: "bilgi düellosu: robota karşı bilen kazanır, hiç dokunmayan kaybeder". Tenisle ilgisi yok; aynı test canlı kodda 40, birleşimde 40 yinelemede bir daha kalmadı, yani nadiren rastgele kalıyor. Nedeni aranacak (oyun konuşması).
 - Gerçek telefonda denenmedi.
 - **Rapor:** Hava tenisi'nde servis bekleyip geliyor, top yatay ekranda yavaş başlıyor; yeni hâli sitede.
+
+### 2026-12-27 | Claude (saatlik oyun konuşması) | HUP-280 | Başladı | Kaleci, ikinci denetim (12 vitrin oyununun altıncısı) | `claude/kaleci-ikinci`
+
+- **Dosyalar:** `src/engine/keeper.js`, gerekirse `src/engine/body.js` içindeki Kaleci satırı, dil dosyalarında Kaleci yazıları, `tests/games.test.mjs`.
