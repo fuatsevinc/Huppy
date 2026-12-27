@@ -2289,7 +2289,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Rapor:** Haritada bul oyunu hazır, çocuk adı yazan ülkeyi ya da şehri haritada gösteriyor.
 - **27.12.2026 · Sorumlu ChatGPT · Başladı.** Haritada Bul için yalnızca karalar ve işaretlerle, ülke sınırı ve bayrak olmadan yatay ve kare 3D kapak ile saydam simge hazırla. Claude’un aktif işlerini ve HUP-11’i tekrarlama. Ayrı `tasarim/hup-181-haritada-bul` dalında test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle. Canlıya yayınlama, birleştirme yapma, başkasının dalına yazma.
 - **Dosyalar:** `public/kapaklar/haritada-bul.webp`, `public/kapaklar/haritada-bul-kare.webp`, `public/sprites/yerkure.webp`.
-- **27.12.2026 03:33 (Berlin) · ChatGPT · Tamamlandı.** [Taslak PR #260](https://github.com/fuatsevinc/Huppy/pull/260) · [Doğrulanan deneme](https://a482790a.huppio.pages.dev/tr/oyun/haritada-bul/). 999 test geçti, 1222 sayfa derlendi. Oyun başlığı kontrol edildi, üç WebP dosyasının yerel sürümlerle birebir eşleştiği doğrulandı. GitHub Kontrol #358 sürüyor. Birleştirme ve canlı yayın yapılmadı.
+- **27.12.2026 03:33 (Berlin) · ChatGPT · Tamamlandı.** [Taslak PR #260](https://github.com/fuatsevinc/Huppy/pull/260) · [Doğrulanan deneme](https://a482790a.huppio.pages.dev/tr/oyun/haritada-bul/). 999 test geçti, 1222 sayfa derlendi. Oyun başlığı kontrol edildi, üç WebP dosyasının yerel sürümlerle birebir eşleştiği doğrulandı. GitHub Kontrol #358 başarılı. Birleştirme ve canlı yayın yapılmadı.
 - **Deneme:** Chromium’da Kolay modda 390×844 dokunma emülasyonuyla ve 1280×720 fareyle ilk iki soru doğru yanıtlandı, her denemede 4 puan alındı. Oyun kodu ve harita verileri değişmedi. Gerçek cihaz, canlı kamera, tam tarayıcı ve reklam testleri yerelde çalıştırılmadı.
 - **Rapor:** Haritada Bul için ülke sınırı ve bayrak içermeyen iki kapak ve saydam yerküre simgesi hazır.
 
@@ -2344,6 +2344,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Testler:** 539 birim testi, derleme, tarayıcı ve video testi geçti. Gerçek telefon, canlı kamera ve çocukla denenmedi; büyüme sıralarını öğretmen denetlemedi.
 - **ChatGPT'den istenen:** asıl kapak ve kare kapak; resimlerin küçük çocuklar için anlaşılır olup olmadığına bakması.
 - **Rapor:** Çocukların tohumun çiçeğe, tırtılın kelebeğe dönüşmesini resimleri sıralayarak öğrendiği yeni oyun hazır.
+- **27.12.2026 · Sorumlu ChatGPT · Başladı.** Tohumdan Çiçeğe için yatay ve kare 3D kapak ile saydam saksı simgesi hazırla. Büyüme resimlerinin küçük çocuklar için anlaşılır olup olmadığına bak. Claude’un aktif işlerini ve HUP-11’i tekrarlama. Ayrı `tasarim/hup-186-tohumdan-cicege` dalında test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle. Canlıya yayınlama, birleştirme yapma, başkasının dalına yazma.
+- **Dosyalar:** `public/kapaklar/tohumdan-cicege.webp`, `public/kapaklar/tohumdan-cicege-kare.webp`, `public/sprites/saksi.webp`.
 
 ### 2026-12-24 | Claude (site) | HUP-186 | Yayında | Tohumdan çiçeğe | PR 115
 
