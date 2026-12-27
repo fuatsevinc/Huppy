@@ -219,7 +219,7 @@ export default {
       atom: { kolay: 'Números à vista: a partir de 11', zor: 'Leia o cartão: a partir de 13', iyon: 'Íons: a partir de 14' },
       gears: { kolay: 'Uma roda: a partir de 7', zor: 'Duas rodas: a partir de 10', iki: 'Juntos: 2 jogadores' },
       prism: { kolay: 'Uma luz: a partir de 7', zor: 'Luz dividida: a partir de 10', iki: 'Duas luzes: juntos' },
-      tug: { kolay: 'Tabuadas fáceis: a partir de 7', zor: 'Tabuadas difíceis: a partir de 9', iki: 'Dois jogadores' },
+      tug: { kolay: 'Fácil: a partir de 7', zor: 'Difícil: a partir de 9', sakin: 'Calmo: sem relógio', iki: 'Dois jogadores' },
       treasure: { kolay: 'Ilha de areia: a partir de 8', zor: 'Quatro quadrantes: a partir de 11', iki: 'Dois jogadores: tesouro escondido' },
       cashier: { kolay: 'Valor exato: 6+', topla: 'Some os preços: 7+', zor: 'O troco: 8+', iki: 'Dois jogadores' },
       route: { kolay: 'Quatro direções: a partir de 6', zor: 'Curvas: a partir de 8', iki: 'Dois jogadores' },
@@ -622,8 +622,8 @@ export default {
     tug: {
       name: 'Duelo da tabuada', how: 'Acerte primeiro e puxe a corda para o seu lado',
       about: 'É um cabo de guerra, mas a força está na cabeça. Se você achar o resultado da multiplicação antes do rival, a corda vem para o seu lado. Quem puxar quatro passos ganha a rodada e o outro cai na lama. Jogue contra o robô ou contra um amigo.',
-      steps: ['Escolha a versão: tabuadas fáceis, tabuadas difíceis ou dois jogadores.', 'Olhe a multiplicação em cima e calcule o resultado.', 'Segure o dedo um instante sobre a carta certa. Sem câmera, basta tocar.', 'São três rodadas. Com dois jogadores, as cartas da esquerda são de um e as da direita, do outro.'],
-      tips: ['Uma carta errada faz você esperar um pouco, então não tenha pressa.', 'Uma conta que você não soube volta um pouco depois.', 'O robô também erra às vezes, e aí aparece um ponto de interrogação em cima dele.', 'Dois jogadores também podem usar o teclado: 1, 2, 3 na esquerda e 4, 5, 6 na direita.'],
+      steps: ['Escolha a versão: fácil, difícil, calma ou dois jogadores. Na versão calma não há relógio.', 'Olhe a multiplicação em cima e calcule o resultado.', 'Segure o dedo um instante sobre a carta certa. Sem câmera, basta tocar.', 'São três rodadas. Com dois jogadores, as cartas da esquerda são de um e as da direita, do outro.'],
+      tips: ['Depois de uma carta errada você espera um pouco e a conta se divide em duas mais fáceis. Some as duas.', 'Se o robô acertar antes, ele mostra o resultado com pontinhos: olhe bem.', 'Uma conta que você não soube volta um pouco depois.', 'O robô também erra às vezes, e aí aparece um ponto de interrogação em cima dele.', 'Dois jogadores também podem usar o teclado: 1, 2, 3 na esquerda e 4, 5, 6 na direita.'],
     },
     prism: {
       name: 'Luz e espelhos', how: 'Gire os espelhos e leve a luz até o cristal',

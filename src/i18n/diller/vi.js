@@ -219,7 +219,7 @@ export default {
       atom: { kolay: 'Hiện sẵn số: từ 11 tuổi', zor: 'Đọc thẻ: từ 13 tuổi', iyon: 'Ion: từ 14 tuổi' },
       gears: { kolay: 'Một bánh xe: từ 7 tuổi', zor: 'Hai bánh xe: từ 10 tuổi', iki: 'Cùng chơi: 2 người' },
       prism: { kolay: 'Một luồng sáng: từ 7 tuổi', zor: 'Ánh sáng tách đôi: từ 10 tuổi', iki: 'Hai luồng sáng: cùng chơi' },
-      tug: { kolay: 'Bảng nhân dễ: từ 7 tuổi', zor: 'Bảng nhân khó: từ 9 tuổi', iki: 'Hai người' },
+      tug: { kolay: 'Dễ: từ 7 tuổi', zor: 'Khó: từ 9 tuổi', sakin: 'Thong thả: không giờ', iki: 'Hai người' },
       treasure: { kolay: 'Đảo cát: từ 8 tuổi', zor: 'Bốn góc phần tư: từ 11 tuổi', iki: 'Hai người: kho báu ẩn' },
       cashier: { kolay: 'Đúng tiền: 6+', topla: 'Cộng giá: 7+', zor: 'Tiền thừa: 8+', iki: 'Hai người' },
       route: { kolay: 'Bốn hướng: từ 6 tuổi', zor: 'Rẽ hướng: từ 8 tuổi', iki: 'Hai người' },
@@ -622,8 +622,8 @@ export default {
     tug: {
       name: 'Kéo co bảng nhân', how: 'Trả lời trước để kéo dây về phía mình',
       about: 'Đây là trò kéo co, nhưng sức mạnh nằm ở cái đầu. Tìm ra kết quả phép nhân trước đối thủ thì sợi dây sẽ dịch về phía bạn. Ai kéo được bốn bước sẽ thắng hiệp đó, còn bên kia ngã xuống bùn. Hãy chơi với robot hoặc với một người bạn.',
-      steps: ['Chọn kiểu chơi: bảng nhân dễ, bảng nhân khó hoặc hai người.', 'Nhìn phép nhân ở phía trên và tìm kết quả.', 'Giữ ngón tay trên thẻ đúng một chút. Khi không dùng camera, chỉ cần chạm.', 'Trò chơi có ba hiệp. Khi chơi hai người, các thẻ bên trái là của một người, bên phải là của người kia.'],
-      tips: ['Chạm nhầm thẻ thì bạn phải chờ một chút, vì vậy đừng vội.', 'Phép nhân bạn chưa trả lời được sẽ quay lại sau đó.', 'Robot đôi khi cũng nhầm, lúc đó có dấu hỏi hiện trên đầu nó.', 'Hai người cũng có thể dùng bàn phím: bên trái là 1, 2, 3, bên phải là 4, 5, 6.'],
+      steps: ['Chọn kiểu chơi: dễ, khó, thong thả hoặc hai người. Kiểu thong thả không tính giờ.', 'Nhìn phép nhân ở phía trên và tìm kết quả.', 'Giữ ngón tay trên thẻ đúng một chút. Khi không dùng camera, chỉ cần chạm.', 'Trò chơi có ba hiệp. Khi chơi hai người, các thẻ bên trái là của một người, bên phải là của người kia.'],
+      tips: ['Chạm nhầm thẻ thì bạn chờ một chút và phép nhân được tách thành hai phép dễ hơn. Hãy cộng chúng lại.', 'Nếu robot trả lời trước, nó cho xem kết quả bằng các chấm tròn, hãy nhìn kỹ nhé.', 'Phép nhân bạn chưa trả lời được sẽ quay lại sau đó.', 'Robot đôi khi cũng nhầm, lúc đó có dấu hỏi hiện trên đầu nó.', 'Hai người cũng có thể dùng bàn phím: bên trái là 1, 2, 3, bên phải là 4, 5, 6.'],
     },
     prism: {
       name: 'Ánh sáng và gương', how: 'Xoay gương để ánh sáng đến được viên pha lê',

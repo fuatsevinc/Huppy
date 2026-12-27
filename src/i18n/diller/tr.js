@@ -221,7 +221,7 @@ export default {
       atom: { kolay: 'Sayılar belli: 11 yaş üstü', zor: 'Kartı oku: 13 yaş üstü', iyon: 'İyonlar: 14 yaş üstü' },
       gears: { kolay: 'Tek çark: 7 yaş üstü', zor: 'İki çark: 10 yaş üstü', iki: 'Birlikte: 2 oyuncu' },
       prism: { kolay: 'Tek ışık: 7 yaş üstü', zor: 'Bölünen ışık: 10 yaş üstü', iki: 'İki ışık: birlikte' },
-      tug: { kolay: 'Kolay tablolar: 7 yaş üstü', zor: 'Zor tablolar: 9 yaş üstü', iki: 'İki kişi' },
+      tug: { kolay: 'Kolay: 7 yaş üstü', zor: 'Zor: 9 yaş üstü', sakin: 'Sakin: süre yok', iki: 'İki kişi' },
       treasure: { kolay: 'Kum adası: 8 yaş üstü', zor: 'Dört bölge: 11 yaş üstü', iki: 'İki kişi: gizli hazine' },
       cashier: { kolay: 'Tam para: 6+', topla: 'Fiyatları topla: 7+', zor: 'Para üstü: 8+', iki: 'İki kişi' },
       route: { kolay: 'Dört yön: 6 yaş üstü', zor: 'Dönüşler: 8 yaş üstü', iki: 'İki kişi' },
@@ -624,8 +624,8 @@ export default {
     tug: {
       name: 'Çarpım düellosu', how: 'Çarpımı önce bil, halatı kendine çek',
       about: 'Bu bir halat çekme yarışı, ama gücün kafanda. Çarpma sorusunun cevabını rakibinden önce bulursan halat sana doğru gelir. Dört adım çeken raundu alır, öbürü çamura düşer. Robota karşı ya da bir arkadaşınla yarışabilirsin.',
-      steps: ['Sürümü seç: kolay tablolar, zor tablolar ya da iki kişi.', 'Yukarıdaki çarpma sorusuna bak ve sonucu bul.', 'Parmağını doğru kartın üstünde kısa süre tut. Kamerasız oynarken dokunman yeter.', 'Üç raunt oynanır. İki kişi oynarken soldaki kartlar bir oyuncunun, sağdakiler öbürünündür.'],
-      tips: ['Yanlış karta dokunursan kısa süre beklersin, acele etme.', 'Bilemediğin çarpım biraz sonra yeniden gelir.', 'Robot da bazen yanılır, üstünde soru işareti çıkar.', 'İki kişi klavyeyle de oynar: soldaki oyuncu 1, 2, 3, sağdaki 4, 5, 6 tuşlarını kullanır.'],
+      steps: ['Sürümü seç: kolay, zor, sakin ya da iki kişi. Sakin sürümde süre yoktur.', 'Yukarıdaki çarpma sorusuna bak ve sonucu bul.', 'Parmağını doğru kartın üstünde kısa süre tut. Kamerasız oynarken dokunman yeter.', 'Üç raunt oynanır. İki kişi oynarken soldaki kartlar bir oyuncunun, sağdakiler öbürünündür.'],
+      tips: ['Yanlış karta dokunursan kısa süre beklersin ve soru iki kolay çarpıma bölünür. Onları topla.', 'Robot önce bilirse sonucu noktalarla gösterir, iyi bak.', 'Bilemediğin çarpım biraz sonra yeniden gelir.', 'Robot da bazen yanılır, üstünde soru işareti çıkar.', 'İki kişi klavyeyle de oynar: soldaki oyuncu 1, 2, 3, sağdaki 4, 5, 6 tuşlarını kullanır.'],
     },
     prism: {
       name: 'Işık ve ayna', how: 'Aynaları çevir, ışık kristale ulaşsın',

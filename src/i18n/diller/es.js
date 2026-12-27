@@ -219,7 +219,7 @@ export default {
       atom: { kolay: 'Números a la vista: desde 11', zor: 'Lee la tarjeta: desde 13', iyon: 'Iones: desde 14 años' },
       gears: { kolay: 'Una rueda: desde 7 años', zor: 'Dos ruedas: desde 10 años', iki: 'Juntos: 2 jugadores' },
       prism: { kolay: 'Una luz: desde 7 años', zor: 'Luz dividida: desde 10 años', iki: 'Dos luces: juntos' },
-      tug: { kolay: 'Tablas fáciles: desde 7 años', zor: 'Tablas difíciles: desde 9 años', iki: 'Dos jugadores' },
+      tug: { kolay: 'Fácil: desde 7', zor: 'Difícil: desde 9', sakin: 'Con calma: sin reloj', iki: 'Dos jugadores' },
       treasure: { kolay: 'Isla de arena: desde 8 años', zor: 'Cuatro cuadrantes: desde 11 años', iki: 'Dos jugadores: tesoro oculto' },
       cashier: { kolay: 'Dinero justo: 6+', topla: 'Sumar precios: 7+', zor: 'El cambio: 8+', iki: 'Dos jugadores' },
       route: { kolay: 'Cuatro direcciones: desde 6 años', zor: 'Giros: desde 8 años', iki: 'Dos jugadores' },
@@ -622,8 +622,8 @@ export default {
     tug: {
       name: 'Duelo de multiplicar', how: 'Acierta primero y tira de la cuerda hacia ti',
       about: 'Es el juego de tirar de la cuerda, pero la fuerza está en tu cabeza. Si encuentras el resultado antes que tu rival, la cuerda se mueve hacia ti. Quien la arrastra cuatro pasos gana la ronda y el otro cae al barro. Juega contra el robot o contra un amigo.',
-      steps: ['Elige la versión: tablas fáciles, tablas difíciles o dos jugadores.', 'Mira la multiplicación de arriba y calcula el resultado.', 'Mantén el dedo un momento sobre la carta correcta. Sin cámara basta con tocar.', 'Se juegan tres rondas. Con dos jugadores, las cartas de la izquierda son de uno y las de la derecha del otro.'],
-      tips: ['Si tocas una carta equivocada tienes que esperar un momento, así que no te precipites.', 'Una multiplicación que no supiste vuelve un poco después.', 'El robot también se equivoca a veces y entonces aparece un signo de interrogación sobre él.', 'Dos jugadores también pueden usar el teclado: 1, 2, 3 a la izquierda y 4, 5, 6 a la derecha.'],
+      steps: ['Elige la versión: fácil, difícil, con calma o dos jugadores. En la versión con calma no hay reloj.', 'Mira la multiplicación de arriba y calcula el resultado.', 'Mantén el dedo un momento sobre la carta correcta. Sin cámara basta con tocar.', 'Se juegan tres rondas. Con dos jugadores, las cartas de la izquierda son de uno y las de la derecha del otro.'],
+      tips: ['Tras una carta equivocada esperas un momento y la multiplicación se divide en dos más fáciles. Súmalas.', 'Si el robot acierta antes, muestra el resultado con puntos: fíjate bien.', 'Una multiplicación que no supiste vuelve un poco después.', 'El robot también se equivoca a veces y entonces aparece un signo de interrogación sobre él.', 'Dos jugadores también pueden usar el teclado: 1, 2, 3 a la izquierda y 4, 5, 6 a la derecha.'],
     },
     prism: {
       name: 'Luz y espejos', how: 'Gira los espejos y lleva la luz al cristal',

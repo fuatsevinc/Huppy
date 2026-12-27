@@ -219,7 +219,7 @@ export default {
       atom: { kolay: 'Getallen zichtbaar: vanaf 11', zor: 'Lees de kaart: vanaf 13', iyon: 'Ionen: vanaf 14' },
       gears: { kolay: 'Eén wiel: vanaf 7', zor: 'Twee wielen: vanaf 10', iki: 'Samen: 2 spelers' },
       prism: { kolay: 'Eén licht: vanaf 7', zor: 'Gesplitst licht: vanaf 10', iki: 'Twee lichten: samen' },
-      tug: { kolay: 'Makkelijke tafels: vanaf 7', zor: 'Moeilijke tafels: vanaf 9', iki: 'Met z’n tweeën' },
+      tug: { kolay: 'Makkelijk: vanaf 7', zor: 'Moeilijk: vanaf 9', sakin: 'Rustig: zonder klok', iki: 'Met z’n tweeën' },
       treasure: { kolay: 'Zandeiland: vanaf 8', zor: 'Vier kwadranten: vanaf 11', iki: 'Met z’n tweeën: verborgen schat' },
       cashier: { kolay: 'Gepast: 6+', topla: 'Optellen: 7+', zor: 'Wisselgeld: 8+', iki: 'Met z’n tweeën' },
       route: { kolay: 'Vier richtingen: vanaf 6', zor: 'Draaien: vanaf 8', iki: 'Met z’n tweeën' },
@@ -622,8 +622,8 @@ export default {
     tug: {
       name: 'Tafelduel', how: 'Weet het als eerste en trek het touw naar je toe',
       about: 'Dit is touwtrekken, maar de kracht zit in je hoofd. Vind je het antwoord op de keersom eerder dan je tegenstander, dan komt het touw jouw kant op. Wie het vier stappen trekt, wint de ronde en de ander valt in de modder. Speel tegen de robot of tegen een vriend.',
-      steps: ['Kies de versie: makkelijke tafels, moeilijke tafels of met z’n tweeën.', 'Kijk naar de keersom bovenaan en reken het antwoord uit.', 'Houd je vinger even boven de goede kaart. Zonder camera is tikken genoeg.', 'Er zijn drie rondes. Met z’n tweeën zijn de kaarten links van de een en die rechts van de ander.'],
-      tips: ['Na een verkeerde kaart moet je even wachten, dus haast je niet.', 'Een som die je niet wist, komt iets later terug.', 'De robot vergist zich ook weleens, dan staat er een vraagteken boven hem.', 'Met z’n tweeën kan het ook op het toetsenbord: links 1, 2, 3 en rechts 4, 5, 6.'],
+      steps: ['Kies de versie: makkelijk, moeilijk, rustig of met z’n tweeën. In de rustige versie loopt er geen klok.', 'Kijk naar de keersom bovenaan en reken het antwoord uit.', 'Houd je vinger even boven de goede kaart. Zonder camera is tikken genoeg.', 'Er zijn drie rondes. Met z’n tweeën zijn de kaarten links van de een en die rechts van de ander.'],
+      tips: ['Na een verkeerde kaart wacht je even en wordt de som in twee makkelijkere gesplitst. Tel ze op.', 'Is de robot sneller, dan laat hij het antwoord met stippen zien. Kijk goed.', 'Een som die je niet wist, komt iets later terug.', 'De robot vergist zich ook weleens, dan staat er een vraagteken boven hem.', 'Met z’n tweeën kan het ook op het toetsenbord: links 1, 2, 3 en rechts 4, 5, 6.'],
     },
     prism: {
       name: 'Licht en spiegels', how: 'Draai de spiegels en breng het licht naar het kristal',

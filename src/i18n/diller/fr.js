@@ -219,7 +219,7 @@ export default {
       atom: { kolay: 'Nombres affichés : dès 11 ans', zor: 'Lis la carte : dès 13 ans', iyon: 'Ions : dès 14 ans' },
       gears: { kolay: 'Une roue : dès 7 ans', zor: 'Deux roues : dès 10 ans', iki: 'Ensemble : 2 joueurs' },
       prism: { kolay: 'Une lumière : dès 7 ans', zor: 'Lumière partagée : dès 10 ans', iki: 'Deux lumières : ensemble' },
-      tug: { kolay: 'Tables faciles : dès 7 ans', zor: 'Tables difficiles : dès 9 ans', iki: 'Deux joueurs' },
+      tug: { kolay: 'Facile : dès 7 ans', zor: 'Difficile : dès 9 ans', sakin: 'Calme : sans chrono', iki: 'Deux joueurs' },
       treasure: { kolay: 'Île de sable : dès 8 ans', zor: 'Quatre quadrants : dès 11 ans', iki: 'Deux joueurs : trésor caché' },
       cashier: { kolay: 'Compte juste : 6+', topla: 'Additionne : 7+', zor: 'La monnaie : 8+', iki: 'Deux joueurs' },
       route: { kolay: 'Quatre directions : dès 6 ans', zor: 'Virages : dès 8 ans', iki: 'Deux joueurs' },
@@ -622,8 +622,8 @@ export default {
     tug: {
       name: 'Le duel des tables', how: 'Trouve le résultat en premier et tire la corde vers toi',
       about: 'C’est un tir à la corde, mais la force est dans ta tête. Trouve le résultat de la multiplication avant ton adversaire et la corde vient vers toi. Celui qui la tire de quatre pas gagne la manche et l’autre tombe dans la boue. Joue contre le robot ou contre un ami.',
-      steps: ['Choisis la version : tables faciles, tables difficiles ou deux joueurs.', 'Regarde la multiplication en haut et cherche le résultat.', 'Garde le doigt un instant sur la bonne carte. Sans caméra, il suffit de toucher.', 'Il y a trois manches. À deux, les cartes de gauche sont à l’un et celles de droite à l’autre.'],
-      tips: ['Une mauvaise carte te fait attendre un moment, alors ne te précipite pas.', 'Un calcul que tu n’as pas trouvé revient un peu plus tard.', 'Le robot se trompe aussi parfois : un point d’interrogation apparaît alors au-dessus de lui.', 'À deux, vous pouvez utiliser le clavier : 1, 2, 3 à gauche et 4, 5, 6 à droite.'],
+      steps: ['Choisis la version : facile, difficile, calme ou deux joueurs. Dans la version calme, il n’y a pas de chrono.', 'Regarde la multiplication en haut et cherche le résultat.', 'Garde le doigt un instant sur la bonne carte. Sans caméra, il suffit de toucher.', 'Il y a trois manches. À deux, les cartes de gauche sont à l’un et celles de droite à l’autre.'],
+      tips: ['Après une mauvaise carte, tu attends un instant et le calcul se partage en deux plus faciles. Additionne-les.', 'Si le robot trouve avant toi, il montre le résultat avec des points : regarde bien.', 'Un calcul que tu n’as pas trouvé revient un peu plus tard.', 'Le robot se trompe aussi parfois : un point d’interrogation apparaît alors au-dessus de lui.', 'À deux, vous pouvez utiliser le clavier : 1, 2, 3 à gauche et 4, 5, 6 à droite.'],
     },
     prism: {
       name: 'Lumière et miroirs', how: 'Tourne les miroirs et mène la lumière au cristal',

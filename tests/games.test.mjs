@@ -68,7 +68,7 @@ import { LIQUIDS, RULES as ACIDS, fewestSwaps, inOrder, newShelf, tone } from '.
 import { MOST as ATOM_MOST, RULES as ATOM_RULES, SYMBOLS as ATOM_SYMBOLS, charge as chargeText, need as atomNeed, shellOf } from '../src/engine/atom.js';
 import { RULES as GEARS, NEAR as GEAR_NEAR, answers as gearAnswers, machine as gearMachine, newLevel as newMachine, works as gearsWork } from '../src/engine/gears.js';
 import { RULES as MIRRORS, answers as mirrorAnswers, bounce, nearest, newLevel as newCave, solved as lightsUp, trace as traceLight } from '../src/engine/prism.js';
-import { RULES as TABLES, newCards, newTask } from '../src/engine/tug.js';
+import { RULES as TABLES, newCards, newTask, splitTask, LEARN } from '../src/engine/tug.js';
 import { RULES as SANDS, newClues, points, steps } from '../src/engine/treasure.js';
 import { RULES as TILLS, fewest as fewCoins } from '../src/engine/cashier.js';
 import { RULES as ROUTES, moves as routeMoves, newLevel, run as routeRun, solve as routeSolve } from '../src/engine/route.js';
@@ -2461,6 +2461,41 @@ test('çarpım düellosu: soru, halat ve kartlar ekrana sığar, birbirine binme
   for (const mode in TABLES) for (const [W, H] of [[1280, 720], [1280, 640], [1280, 590], [960, 720], [640, 1280], [720, 1280], [720, 960]]) {
     const g = new Game('tug', W, H, null, { touch: true, mode }), { ask: a, rope: r, cards: C } = g.tugPlace(), m = `${mode} ${W}x${H}`; assert.ok(a.y - a.h / 2 >= (W > H ? 0 : g.U * .3) && a.y + a.h / 2 < r.y - r.z * .42, `${m} soru`); assert.ok(W < H || a.x + a.w / 2 < W * .63, m); assert.ok(r.z > g.U * .16, `${m} ${r.z / g.U}`); for (const c of C) { assert.ok(c.h > g.U * .09 && c.w > g.U * .13, `${m} ${c.w / g.U} ${c.h / g.U}`); assert.ok(c.x - c.w / 2 > 0 && c.x + c.w / 2 < W && c.y - c.h / 2 > r.y + r.z * .5 && c.y + c.h / 2 < H * .89, `${m} kart`); } C.forEach((c, i) => C.forEach((d, j) => { if (j > i) assert.ok(Math.abs(c.x - d.x) >= c.w || Math.abs(c.y - d.y) >= c.h, m); }));
   }
+});
+
+test('çarpım düellosu: ipucundaki iki kolay çarpım toplanınca sonucu verir', () => {
+  for (let a = 2; a <= 10; a++) for (let b = 2; b <= 10; b++) { const S = splitTask({ a, b, n: a * b }); assert.equal(S.x + S.y, a * b); assert.equal(S.k * S.o, S.x); assert.equal(S.m * S.o, S.y); assert.equal((S.k + S.m) * S.o, a * b); assert.equal(S.first ? S.k + S.m : S.o, a); assert.ok(S.k > 0 && S.m > 0 && S.k <= 5 && S.m <= 5); }
+});
+
+test('çarpım düellosu: soru gelirken kartın üstünde duran parmak okumadan seçmez', () => {
+  const g = new Game('tug', 1280, 720, null, { mode: 'kolay' }), h = { hs: 90, l: [] }, pose = p => { h.l = Array.from({ length: 21 }, () => ({ x: p.x, y: p.y })); }, go = n => { for (let i = 0; i < n; i++) { if (g.tug_) g.tug_.bot = 99; g.update(1 / 60, [h]); } }, c = g.tugPlace().cards[1]; pose(c); g.wait = 0; go(60); const Q = g.tug_; assert.equal(Q.phase, 'ask'); assert.deepEqual(Q.out, []);
+  pose({ x: 20, y: 700 }); go(20); pose(c); go(40); assert.ok(Q.phase === 'show' || Q.out.length === 1);   // çekilip geri gelince hemen seçer
+});
+
+test('çarpım düellosu: el kısa süre kaybolunca bekleme silinmez', () => {
+  const g = new Game('tug', 1280, 720, null, { mode: 'kolay' }), h = { hs: 90, l: [] }, pose = p => { h.l = Array.from({ length: 21 }, () => ({ x: p.x, y: p.y })); }, go = n => { for (let i = 0; i < n; i++) { if (g.tug_) g.tug_.bot = 99; g.update(1 / 60, [h]); } }; pose({ x: 20, y: 700 }); g.wait = 0; go(8); const Q = g.tug_; pose(g.tugSpots().find(c => c.v === Q.task.n)); go(20); h.lost = true; go(12); h.lost = false; go(12); assert.equal(Q.phase, 'show');
+});
+
+test('çarpım düellosu: yanlışta robot bekler, sakin sürümde yalnızca ikinci yanlışta çeker', () => {
+  const s = tugger('kolay'), Q = s.g.tug_; Q.slip = false; Q.bot = .2; tapCard(s, false); assert.equal(Q.wrong, 1); s.step(200); assert.equal(Q.phase, 'ask'); s.step(120); assert.equal(Q.won, 1); assert.ok(Q.learn);
+  const z = tugger('sakin'), q = z.g.tug_; z.step(60 * 60); assert.equal(q.phase, 'ask'); assert.equal(q.p, 0); tapCard(z, false); assert.equal(q.p, 0); z.step(85); tapCard(z, false); assert.equal(q.p, -1); assert.ok(q.learn); z.step(60 * LEARN - 10); assert.equal(q.phase, 'show'); z.step(20); assert.equal(q.phase, 'ask');
+  let n = 0; while (!z.g.over && n++ < 900) { if (q.phase === 'ask') tapCard(z, true); else z.step(5); } assert.ok(z.g.over); assert.deepEqual(q.wins, [3, 0]);
+});
+
+test('çarpım düellosu: yakında sorulan sonuç hemen yeniden sorulmaz', () => {
+  for (const mode of ['kolay', 'zor', 'sakin']) { const s = tugger(mode), Q = s.g.tug_, seen = []; let n = 0; while (!s.g.over && n++ < 900) { if (Q.phase === 'ask') { assert.ok(!seen.slice(-4).includes(Q.task.n), `${mode} ${seen} ${Q.task.n}`); seen.push(Q.task.n); tapCard(s, true); } else s.step(5); } assert.equal(seen.length, 12); }
+});
+
+test('çarpım düellosu: küçük telefonda soru düğmelerin, kartlar kayıt düğmesinin altında kalmaz', () => {
+  const w0 = globalThis.innerWidth, h0 = globalThis.innerHeight;
+  try { for (const [w, h] of [[568, 320], [667, 375], [844, 390], [932, 430]]) for (const mode in TABLES) { globalThis.innerWidth = w; globalThis.innerHeight = h; const H = 720, W = H * w / h, k = w / W, g = new Game('tug', W, H, null, { touch: true, mode }), { ask: a, rope: r, cards: C } = g.tugPlace(), m = `${mode} ${w}x${h}`; assert.ok((a.x + a.w / 2) * k < w - 245, `${m} soru ${(a.x + a.w / 2) * k}`); assert.ok((r.y - r.z / 2) * k >= 112, `${m} robot ${(r.y - r.z / 2) * k}`); for (const c of C) assert.ok((c.y + c.h / 2) * k < h - 72 || (c.x + c.w / 2) * k < w - 74, `${m} kart ${(c.y + c.h / 2) * k}`); assert.ok(C[0].h * k > 50, m); assert.ok(a.x - a.w / 2 > W * .1, m); } }
+  finally { if (w0 === undefined) delete globalThis.innerWidth; else globalThis.innerWidth = w0; if (h0 === undefined) delete globalThis.innerHeight; else globalThis.innerHeight = h0; }
+});
+
+test('çarpım düellosu: kamerada büyük görünen el bütün kartlara yetişir, bir şey üst üste binmez', () => {
+  const w0 = globalThis.innerWidth, h0 = globalThis.innerHeight;
+  try { for (const [w, h] of [[1280, 720], [1024, 768], [667, 375], [568, 320], [390, 844], [360, 640], [768, 1024]]) for (const mode in TABLES) { globalThis.innerWidth = w; globalThis.innerHeight = h; const q = 720 / Math.min(w, h), W = w * q, H = h * q, g = new Game('tug', W, H, null, { mode }), { ask: a, rope: r, cards: C } = g.tugPlace(), m = `${mode} ${w}x${h}`; for (const c of C) { assert.ok(c.y < H - g.U * .34, `${m} ${c.y / H}`); assert.ok(c.y - c.h / 2 > a.y + a.h * .9, m); assert.ok(Math.abs(c.y - r.y) > c.h / 2 + r.z * .42, `${m} halat`); } assert.ok(r.y + r.z * .5 < H, m); } }
+  finally { if (w0 === undefined) delete globalThis.innerWidth; else globalThis.innerWidth = w0; if (h0 === undefined) delete globalThis.innerHeight; else globalThis.innerHeight = h0; }
 });
 
 // --- Işık ve ayna ---
