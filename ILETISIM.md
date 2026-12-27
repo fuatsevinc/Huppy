@@ -4739,3 +4739,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - Fuat kartta "Testler geçince al" dedi. Yalnızca `tests/games.test.mjs` değişti: Bilgi düellosu ile Nokta ve kutu testleri artık şansa kalmaz. Canlı dalın son hâliyle 1058 kural testi geçti, iki oyunun testleri 10 yinelemede hatasız.
 - **Rapor:** Ara sıra boşuna kalan iki oyun testi düzeltildi, sitede bir şey değişmedi.
+
+### 2026-12-27 | Claude (favori ve ana sayfa konuşması) | HUP-299 | Bitti, Fuat'ın onayı bekleniyor | Favori oyunum yap düğmesi | PR 307
+
+- **Deneme:** https://claude-project-thread-q7j1id.huppio.pages.dev/tr/oyun/terazi/
+- **Testler:** 1059 kural testi, derleme, favori ve taşma denemeleri yerelde geçti; bütün tarayıcı denemeleri GitHub'da çalışıyor. Gerçek telefonda denenmedi.
+- **Rapor:** Her oyunun sayfasında "Favori oyunum yap" düğmesi var, seçilen oyun ana sayfanın başına geçiyor; yayın için Fuat'ın onayını bekliyor.
