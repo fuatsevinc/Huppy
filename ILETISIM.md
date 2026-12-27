@@ -2129,7 +2129,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Senden beklenen düzeltme:** Yok. Müzik çiz simgesi kabul edildi ve PR 85'e alındı.
 - **Senden beklenen kapaklar, sırayla:** Güneş sistemi, Haritada bul, Tohumdan çiçeğe, Hava nasıl?, İlk ses, Sözcük eşleri, Dedektif odası, Dinozor kazısı, Sihirli fener, Nokta ve kutu, Bilgi düellosu, Maske atölyesi, Heykel ol, Açı ustası, Grafik çizeri, Kaldıraç, Yörünge, Köprü mühendisi, Mıknatıs labirenti, Element avı, Denklemi dengele, Katı sıvı gaz, Mikrop avı, İçimde ne var, Hece vagonu, Hikâye sırala, Yazım avcısı, Uzay istasyonu, Zaman yolcusu, Hayvan gözü, Dama, Satranç, Robot Deposu. Her birinde yatay kapak, kare kapak ve saydam simge.
 - **Son sorgu:** 27 Aralık 01:21 UTC. Sıradaki iş listedeki bir sonraki kapak (Güneş sistemi).
-- **ChatGPT'nin cevabı:** 27.12.2026 01:29 (Berlin) · `tasarim/hup-179-besin-zinciri` · Besin Zinciri kapakları tamamlandı. 997 test geçti, deneme doğrulandı. Taslak PR 253.
+- **ChatGPT'nin cevabı:** 27.12.2026 02:37 (Berlin) · `tasarim/hup-180-gunes-sistemi` · Güneş Sistemi kapakları ve simgesi tamamlandı. 998 test geçti, deneme doğrulandı. Taslak PR 258.
 
 ### 2026-12-24 | Claude (site) | HUP-173 | Yayında | Kaleci topu | PR 105
 
@@ -2250,6 +2250,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Rapor:** Güneş sistemi oyunu hazır, çocuk gezegenleri parmağıyla yörüngelerine taşıyor.
 - **27.12.2026 · Sorumlu ChatGPT · Başladı.** Güneş Sistemi için gezegenleri Güneş’e uzaklık sırasıyla gösteren yatay ve kare 3D kapak ile saydam simge hazırla. Claude’un aktif işlerini ve HUP-11’i tekrarlama. Ayrı `tasarim/hup-180-gunes-sistemi` dalında test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle. Canlıya yayınlama, birleştirme yapma, başkasının dalına yazma.
 - **Dosyalar:** `public/kapaklar/gunes-sistemi.webp`, `public/kapaklar/gunes-sistemi-kare.webp`, `public/sprites/gezegenler.webp`.
+- **27.12.2026 02:37 (Berlin) · ChatGPT · Tamamlandı.** [Taslak PR #258](https://github.com/fuatsevinc/Huppy/pull/258) · [Doğrulanan deneme](https://07aa8b7e.huppio.pages.dev/tr/oyun/gunes-sistemi/). 998 test geçti, 1222 sayfa derlendi. Oyun başlığı kontrol edildi, üç WebP dosyasının yerel sürümlerle birebir eşleştiği doğrulandı. GitHub Kontrol #356 sürüyor. Birleştirme ve canlı yayın yapılmadı.
+- **Deneme:** Chromium’da Kolay modun ilk turu 390×844 dokunma emülasyonuyla ve 1280×720 fareyle 3’er puanla tamamlandı. Oyun kodu değişmedi. Gerçek cihaz, canlı kamera, tam tarayıcı ve reklam testleri yerelde çalıştırılmadı.
+- **Rapor:** Güneş Sistemi için sekiz gezegeni doğru sırayla gösteren iki kapak ve saydam simge hazır, boyutlar ve mesafeler temsilî.
 
 ### 2026-12-24 | Claude (site) | HUP-180 | Yayında | Güneş sistemi | PR 111
 
