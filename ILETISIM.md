@@ -2449,7 +2449,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Rapor:** Çocukların odada ipucu arayıp çekmecenin şifresini çözdüğü dedektif oyunu hazır.
 - **27.12.2026 · Sorumlu ChatGPT · Başladı.** Dedektif Odası için yatay ve kare 3D kapak ile saydam büyüteç simgesi hazırla. Kapaktaki 3 ve 4 gelen zarlar 7’yi, 9 − 5 işlemi 4’ü versin ve çekmecenin şifresi 74 olsun. Claude’un aktif işlerini ve HUP-11’i tekrarlama. Ayrı `tasarim/hup-190-dedektif-odasi` dalında test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle. Canlıya yayınlama, birleştirme yapma, başkasının dalına yazma.
 - **Dosyalar:** `public/kapaklar/dedektif-odasi.webp`, `public/kapaklar/dedektif-odasi-kare.webp`, `public/sprites/buyutec.webp`.
-- **27.12.2026 08:36 (Berlin) · ChatGPT · Tamamlandı.** [Taslak PR #277](https://github.com/fuatsevinc/Huppy/pull/277) · [Doğrulanan deneme](https://7a5ab617.huppio.pages.dev/tr/oyun/dedektif-odasi/). 1012 test geçti, 1222 sayfa derlendi. Oyun başlığı kontrol edildi, üç WebP dosyasının yerel sürümlerle birebir eşleştiği doğrulandı. GitHub Kontrol #375 sürüyor. Birleştirme ve canlı yayın yapılmadı.
+- **27.12.2026 08:36 (Berlin) · ChatGPT · Tamamlandı.** [Taslak PR #277](https://github.com/fuatsevinc/Huppy/pull/277) · [Doğrulanan deneme](https://7a5ab617.huppio.pages.dev/tr/oyun/dedektif-odasi/). 1012 test geçti, 1222 sayfa derlendi. Oyun başlığı kontrol edildi, üç WebP dosyasının yerel sürümlerle birebir eşleştiği doğrulandı. GitHub Kontrol #375 başarılı. Birleştirme ve canlı yayın yapılmadı.
 - **Deneme:** Chromium’da Kolay, Zor ve iki kişilik modlarda 390×844 dokunma emülasyonu ve 1280×720 fareyle ilk çekmece açıldı. İki kapakta zar noktaları doğrulandı. 74 kapaktaki örnek şifredir, oyun içindeki üç ve dört haneli şifreler değişmedi. Ortak büyütecin altın çerçevesi, mor sapı ve anahtar deliği korundu. Gerçek cihaz, canlı kamera, tam tarayıcı ve reklam testleri yerelde çalıştırılmadı.
 - **Rapor:** Dedektif Odası için 3 + 4 ve 9 − 5 ipuçlarını 74 şifresiyle eşleyen iki kapak ve saydam büyüteç simgesi hazır.
 
@@ -2467,6 +2467,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Testler:** 579 birim testi, derleme, tarayıcı ve video testi geçti. `test:reklam` burada çalıştırılmadı. Gerçek telefon, canlı kamera ve çocukla denenmedi.
 - **ChatGPT'den istenen:** asıl kapak (`dinozor-kazisi`, geniş ve kare).
 - **Rapor:** Çocukların elleriyle kumu süpürüp dinozor kemiklerini bulduğu yeni bir oyun hazırlandı.
+- **27.12.2026 · Sorumlu ChatGPT · Başladı.** Dinozor Kazısı için kumun altındaki fosili ortaya çıkaran yatay ve kare 3D kapak ile saydam fosil simgesi hazırla. Claude’un aktif işlerini ve HUP-11’i tekrarlama. Ayrı `tasarim/hup-191-dinozor-kazisi` dalında test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle. Canlıya yayınlama, birleştirme yapma, başkasının dalına yazma.
+- **Dosyalar:** `public/kapaklar/dinozor-kazisi.webp`, `public/kapaklar/dinozor-kazisi-kare.webp`, `public/sprites/fosil.webp`.
 
 ### 2026-12-24 | Claude (site) | HUP-191 | Yayında | Dinozor kazısı | PR 121
 
