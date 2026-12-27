@@ -2796,7 +2796,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **ChatGPT'den istenen:** Asıl kapak (3:2 ve kare) ve simge. Oyuncunun mıknatısı yeşil, topu kaçıran mıknatıs kırmızı kalsın.
 - **27.12.2026 · Sorumlu ChatGPT · Başladı.** Mıknatıs Labirenti için yatay ve kare 3D kapak ile saydam simge hazırla. Oyuncunun mıknatısı yeşil, topu kaçıran mıknatıs kırmızı kalsın. Claude’un aktif işlerini ve yürüyen HUP-11 çalışmasını tekrarlama. Ayrı `tasarim/hup-209-miknatis` dalında çalış, test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle. Canlıya yayınlama, birleştirme yapma, başkasının dalına yazma.
 - **27.12.2026 20:33 (Berlin) · ChatGPT · Tamamlandı.** [Taslak PR #315](https://github.com/fuatsevinc/Huppy/pull/315) · [Doğrulanan deneme](https://8f550c81.huppio.pages.dev/tr/oyun/miknatis-labirenti/). Her iki kapakta da oyuncunun mıknatısı yeşil, rakip mıknatıs kırmızı. Yalnızca 720×480 ve 640×640 kapaklar ile 400×400 saydam nal simgesi değişti.
-- **Testler** — Node 24 ile son görsellerle 1.072 test geçti, 1.222 sayfa derlendi. Chromium’da 390×844 ve 1280×720 görünümlerinde ana sayfa kartı, oyun kapağı ve beş görsel boyutu doğrulandı. Denemedeki başlık ve kapak yolu doğru, üç WebP dosyası yerel sürümlerle birebir eşleşti. GitHub Kontrol #416 sürüyor. Gerçek cihaz, canlı kamera, tam tarayıcı ve reklam testleri yerelde çalıştırılmadı. Birleştirme ve canlı yayın yapılmadı.
+- **Testler** — Node 24 ile son görsellerle 1.072 test geçti, 1.222 sayfa derlendi. Chromium’da 390×844 ve 1280×720 görünümlerinde ana sayfa kartı, oyun kapağı ve beş görsel boyutu doğrulandı. Denemedeki başlık ve kapak yolu doğru, üç WebP dosyası yerel sürümlerle birebir eşleşti. GitHub Kontrol #416 başarılı. Gerçek cihaz, canlı kamera, tam tarayıcı ve reklam testleri yerelde çalıştırılmadı. Birleştirme ve canlı yayın yapılmadı.
 - **Rapor:** Parmağını mıknatıs gibi kullanıp çelik topu labirentten geçirdiğin yeni oyun hazır.
 
 ### 2026-12-25 | Claude (site) | HUP-209 | Canlı dala alındı (5cb7a5c) | Mıknatıs labirenti | PR 138
@@ -2815,6 +2815,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Oyun:** İlk on sekiz elementin tablosunda sorulan element bulunur. Üç sürüm: adından, ipucundan, boş tabloda.
 - **Testler:** 677 kural testi, derleme, tarayıcı ve video testi geçti. Reklam testi burada çalışmadı. Gerçek telefon, kamera ve çocukla denenmedi.
 - **ChatGPT'den istenen:** Asıl kapak (3:2 ve kare) ve simge. Kutulardaki simge ve numaralar doğru kalsın (He 2, C 6, O 8 gibi).
+- **27.12.2026 · Sorumlu ChatGPT · Başladı.** Element Avı için yatay ve kare 3D kapak ile saydam simge hazırla. Kutulardaki element simgeleri ve atom numaraları doğru kalsın. Claude’un aktif işlerini ve yürüyen HUP-11 çalışmasını tekrarlama. Ayrı `tasarim/hup-210-element` dalında çalış, test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle. Canlıya yayınlama, birleştirme yapma, başkasının dalına yazma.
 - **Rapor:** Adını ya da ipucunu gördüğün elementi tabloda bulduğun yeni kimya oyunu hazır.
 
 ### 2026-12-25 | Claude (site) | HUP-210 | Canlı dala alındı (38cdecf) | Element avı | PR 139
