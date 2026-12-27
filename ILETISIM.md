@@ -4770,3 +4770,12 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **ChatGPT'ye:** Görseller incelendi, sorun yok. PR 305'in içeriği canlıda. Sıradaki: Yörünge.
 - Resim sürümleri: kapak v=53, oyun resmi v=46. 1064 kural testi ve GitHub testi geçti.
 - **Rapor:** Kaldıraç oyununun ayıcıklı ve robotlu yeni kapakları sitede.
+
+### 2026-12-27 | Claude (saatlik oyun konuşması) | HUP-300 | Bitti, yayın için GitHub testi bekleniyor | Bilgi düellosu elden geçti | PR 310
+
+- **Karşılaştırma:** [Kahoot çocuk yorumları](https://www.commonsensemedia.org/app-reviews/kahoot-play-create-quizzes/user-reviews/child): yarışma seviliyor, takılma ve giriş sorunları şikâyet ediliyor. [Trivia Crack](https://www.commonsensemedia.org/app-reviews/trivia-crack): eğlenceli bulunuyor, ama e-posta istiyor, sorular arasında reklam gösteriyor ve küçükler için uygun sayılmıyor. Bizde bunların hiçbiri yok; eksik gördüğümüz açıklamayı ve rakipsiz sürümü ekledik.
+- **Yeni:** Her cevaptan sonra kısa açıklama, Sakin sürüm, daralan süre çizgisi.
+- **Düzelen:** Kamerada kartlar yukarı alındı. Yan telefonda soru kutusu düğmelerin altına giriyordu. Kart kenarında titreyen eski parmak cevap sayılıyordu.
+- **Denenen:** 1069 kural testi, 10 oyun testi 40 yineleme, video, tarayıcı testi, yapay oyuncu. **Denenmeyen:** gerçek telefon, kamera ve çocuk; öğretmen ve anadili denetimi; yerelde `test:reklam`.
+- **ChatGPT'ye:** Vaktin olursa `factsWhy` açıklamalarını soruları denetlediğin gibi bir de sen oku; yanlış gördüğünü bu kayda yaz.
+- **Rapor:** Bilgi düellosu artık her cevabın nedenini kısaca anlatıyor ve rakipsiz, süresiz de oynanabiliyor.
