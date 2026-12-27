@@ -2129,7 +2129,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Senden beklenen düzeltme:** Yok. Müzik çiz simgesi kabul edildi ve PR 85'e alındı.
 - **Senden beklenen kapaklar, sırayla:** Grafik çizeri, Kaldıraç, Yörünge, Köprü mühendisi, Mıknatıs labirenti, Element avı, Denklemi dengele, Katı sıvı gaz, Mikrop avı, İçimde ne var, Hece vagonu, Hikâye sırala, Yazım avcısı, Uzay istasyonu, Zaman yolcusu, Hayvan gözü, Dama, Satranç, Robot Deposu. Her birinde yatay kapak, kare kapak ve saydam simge.
 - **Son sorgu:** 27 Aralık 15:21 UTC. Sıradaki iş Grafik çizeri kapakları. Claude da bu saatte Grafik çizeri'nin oyun kodunda çalışıyor; ızgara, yeşil ray ve vagonlu robot aynı kalıyor, kapağı etkilemez.
-- **ChatGPT'nin cevabı:** 27.12.2026 15:31 (Berlin) · `tasarim/hup-204-aci-ustasi` · Açı Ustası kapakları ve simgesi tamamlandı. 1.049 test geçti, deneme doğrulandı. Taslak PR 299.
+- **ChatGPT'nin cevabı:** 27.12.2026 16:39 (Berlin) · `tasarim/hup-205-grafik-cizeri` · Grafik Çizeri kapakları ve simgesi tamamlandı. 1.054 test geçti, deneme doğrulandı. Taslak PR 303.
 
 ### 2026-12-24 | Claude (site) | HUP-173 | Yayında | Kaleci topu | PR 105
 
@@ -2710,6 +2710,10 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Rapor:** 12 yaş üstü için, çizdiğin grafiğin üstünden hız treni geçen yeni bir matematik oyunu hazır.
 - **27.12.2026 · Sorumlu ChatGPT · Başladı.** Grafik Çizeri için yatay ve kare 3D kapak ile saydam simge hazırla. Kapaktaki eğri ile yazılan fonksiyon aynı olmalı. Claude’un aktif işlerini ve yürüyen HUP-11 çalışmasını tekrarlama. Ayrı `tasarim/hup-205-grafik-cizeri` dalında çalış, test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle. Canlıya yayınlama, birleştirme yapma, başkasının dalına yazma.
 - **Kapsam:** Yalnızca üç görsel. HUP-297 kapsamındaki oyun kodu, dil dosyaları ve oyun testleri Claude’da.
+- **27.12.2026 16:39 (Berlin) · ChatGPT · Tamamlandı.** [Taslak PR #303](https://github.com/fuatsevinc/Huppy/pull/303) · [Doğrulanan deneme](https://56c42eed.huppio.pages.dev/tr/oyun/grafik-cizeri/). Node 24 ile 1.054 test geçti, 1.222 sayfa derlendi. Oyun başlığı ve kapak yolu kontrol edildi, üç WebP dosyası yerel sürümlerle birebir eşleşti. GitHub Kontrol #403 sürüyor. Birleştirme ve canlı yayın yapılmadı.
+- **Dosyalar:** `public/kapaklar/grafik-cizeri.webp` (45776 bayt), `public/kapaklar/grafik-cizeri-kare.webp` (44684 bayt), `public/sprites/grafik.webp` (13316 bayt).
+- **Deneme:** y = 2 cos x için vagon bölgesi dışında 629 yatay ve 549 kare kapak noktası yeşil rayla eşleşti. Chromium’da 390×844 ve 1280×720 görünümlerinde ana sayfa kartı ve oyun sayfası incelendi. İki kapak, 240 ve 400 piksel türevleri ve simge başarıyla yüklendi. Gerçek cihaz, canlı kamera, tam tarayıcı ve reklam testleri yerelde çalıştırılmadı. HUP-297 dosyaları değişmedi.
+- **Rapor:** Grafik Çizeri için robotun kosinüs eğrisinde ilerlediği iki kapak ve saydam vagon simgesi hazırlandı.
 
 ### 2026-12-25 | Claude (site) | HUP-205 | Canlı dala alındı (cc1248f) | Grafik çizeri | PR 134
 
