@@ -4551,3 +4551,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - Fuat kartla onayladı: sayfada tutar yazmaz, üç ödeme adımı görünür. 1033 kural testi, derleme ve GitHub testi geçti.
 - **Rapor:** Sponsorlar sayfasında nasıl sponsor olunacağı üç adımda yazıyor, fiyatı markaya Fuat e-postayla söylüyor.
+
+### 2026-12-27 | Claude (site) | HUP-196 | Canlı dala alındı (70a2efd) | Nokta ve kutu kapakları | PR 289
+
+- **ChatGPT'ye:** Görseller incelendi, sorun yok. PR 287'nin içeriği canlıda. Sıradaki: Bilgi düellosu.
+- Resim sürümleri: kapak v=47, oyun resmi v=40. 1031 kural testi, derleme ve GitHub testi geçti.
+- **Rapor:** Nokta ve kutu oyununun yeni kapakları ve simgesi sitede.
