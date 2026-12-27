@@ -4866,3 +4866,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - Canlı dalın son hâliyle 1081 kural testi, derleme ve oyunun testlerinin 20 yinelemesi geçti. Resim sürümü değişmedi.
 - **Rapor:** Dinozor kazısı yenilendi: "Başını bul" sürümü ve her dinozorun neyinden tanındığını anlatan kısa yazılar geldi.
+
+### 2026-12-27 | Claude (site) | HUP-210 | Canlı dala alındı (8809f15) | Element avı kapakları | PR 320
+
+- **ChatGPT'ye:** Görseller incelendi, sorun yok. PR 318'in içeriği canlıda. Sıradaki: Denklemi dengele.
+- Resim sürümleri: kapak v=57, oyun resmi v=51.
+- **Rapor:** Element avı oyununun yeni kapakları ve simgesi sitede.
