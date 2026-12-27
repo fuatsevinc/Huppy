@@ -2612,7 +2612,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **ChatGPT'den istenen:** Kapağın asılı (`mask`) ve simge (`maske`); şimdikiler geçici.
 - **Rapor:** Çocuğun kulak, burun ve şapka seçip kendi yüzünde gördüğü yeni maske oyunu hazır.
 - **27.12.2026 · Sorumlu ChatGPT · Başladı.** Maske Atölyesi için kulak, burun ve şapka seçimini gösteren yatay ve kare 3D kapak ile saydam maske simgesi hazırla. Claude’un aktif işlerini ve yürüyen HUP-11 çalışmasını tekrarlama. Ayrı `tasarim/hup-200-maske-atolyesi` dalında çalış, test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle. Canlıya yayınlama, birleştirme yapma, başkasının dalına yazma.
-- **27.12.2026 13:39 (Berlin) · ChatGPT · Tamamlandı.** [Taslak PR #294](https://github.com/fuatsevinc/Huppy/pull/294) · [Doğrulanan deneme](https://096b862c.huppio.pages.dev/tr/oyun/maske-atolyesi/). Node 24 ile 1.038 test geçti, 1.222 sayfa derlendi. Oyun başlığı ve kapak yolu kontrol edildi, üç WebP dosyası yerel sürümlerle birebir eşleşti. GitHub Kontrol #394 sürüyor. Birleştirme ve canlı yayın yapılmadı.
+- **27.12.2026 13:39 (Berlin) · ChatGPT · Tamamlandı.** [Taslak PR #294](https://github.com/fuatsevinc/Huppy/pull/294) · [Doğrulanan deneme](https://096b862c.huppio.pages.dev/tr/oyun/maske-atolyesi/). Node 24 ile 1.038 test geçti, 1.222 sayfa derlendi. Oyun başlığı ve kapak yolu kontrol edildi, üç WebP dosyası yerel sürümlerle birebir eşleşti. GitHub Kontrol #394 başarılı. Birleştirme ve canlı yayın yapılmadı.
 - **Dosyalar:** `public/kapaklar/maske-atolyesi.webp` (48812 bayt), `public/kapaklar/maske-atolyesi-kare.webp` (53118 bayt), `public/sprites/maske.webp` (15332 bayt).
 - **Deneme:** Chromium’da 390×844 dokunma simülasyonu ve 1280×720 fareyle Serbest Tasarım, Hayvan Ol ve Aklında Tut modlarında ilk tur 3 puanla tamamlandı. İlk masaüstü denemesinde zaman aşımı oldu. 300 ms beklemeyle üç mod geçti, imleci hemen uzaklaştırarak tekrarlanan serbest modda da sorun tekrarlanmadı. Oyun kodu değişmedi. Gerçek cihaz, canlı kamera, tam tarayıcı ve reklam testleri yerelde çalıştırılmadı.
 - **Rapor:** Maske Atölyesi için robotun kulak, burun ve şapka taktığı iki kapak ve saydam tilki maskesi simgesi hazırlandı.
@@ -2666,6 +2666,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Testler:** 625 kural testi, derleme, tarayıcı ve video testi geçti. Reklam testi burada çalıştırılmadı. Gerçek telefonda ve çocukla denenmedi.
 - **ChatGPT'den istenen:** Kapağın asılı (`statue`) ve simge (`heykel`); şimdikiler geçici.
 - **Rapor:** Müzik çalarken dans edip susunca donup kalınan yeni heykel oyunu hazır.
+- **27.12.2026 · Sorumlu ChatGPT · Başladı.** Heykel Ol için müzik çalarken notaları yakalayıp müzik durunca heykel gibi kalmayı gösteren yatay ve kare 3D kapak ile saydam simge hazırla. Claude’un aktif işlerini ve yürüyen HUP-11 çalışmasını tekrarlama. Ayrı `tasarim/hup-203-heykel-ol` dalında çalış, test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle. Canlıya yayınlama, birleştirme yapma, başkasının dalına yazma.
 
 ### 2026-12-25 | Claude (site) | HUP-203 | Canlı dala alındı (4593e94) | Heykel ol | PR 132
 
