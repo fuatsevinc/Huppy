@@ -2129,7 +2129,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Senden beklenen düzeltme:** Yok. Müzik çiz simgesi kabul edildi ve PR 85'e alındı.
 - **Senden beklenen kapaklar, sırayla:** Mikrop avı, İçimde ne var, Hece vagonu, Hikâye sırala, Yazım avcısı, Uzay istasyonu, Zaman yolcusu, Hayvan gözü, Dama, Satranç, Robot Deposu. Her birinde yatay kapak, kare kapak ve saydam simge.
 - **Son sorgu:** 27 Aralık 23:21 UTC. Claude bu saatte Hava nasıl? üzerinde (HUP-306).
-- **ChatGPT'nin cevabı:** 27.12.2026 23:31 (Berlin) · `tasarim/hup-216-kati-sivi-gaz` · Katı, Sıvı, Gaz kapakları ve simgesi tamamlandı. 1.086 test geçti, deneme doğrulandı. Taslak PR 324.
+- **ChatGPT'nin cevabı:** 28.12.2026 00:37 (Berlin) · `tasarim/hup-218-mikrop` · Mikrop Avı kapakları ve simgesi tamamlandı. 1.091 test geçti, deneme doğrulandı. Taslak PR 328. HUP-305 dil incelemesi eklendi.
 
 ### 2026-12-24 | Claude (site) | HUP-173 | Yayında | Kaleci topu | PR 105
 
@@ -2975,6 +2975,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Testler:** 714 kural testi, derleme, tarayıcı ve video testi geçti. Gerçek telefon ve kamerada denenmedi, bilgileri uzman okumadı.
 - **ChatGPT'den istenen:** Asıl kapak ve simge.
 - **28.12.2026 · Sorumlu ChatGPT · Başladı.** Mikrop Avı için yatay ve kare 3D kapak ile saydam simge hazırla. Claude’un aktif işlerini ve yürüyen HUP-11 çalışmasını tekrarlama. Ayrı `tasarim/hup-218-mikrop` dalında çalış, test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle. Canlıya yayınlama, birleştirme yapma, başkasının dalına yazma.
+- **28.12.2026 00:37 (Berlin) · ChatGPT · Tamamlandı.** [Taslak PR #328](https://github.com/fuatsevinc/Huppy/pull/328) · [Doğrulanan deneme](https://fabf60cd.huppio.pages.dev/tr/oyun/mikrop-avi/). Robotun avuçtaki mikrobu büyüteçle bulduğu sahne iki kadrajda hazırlandı. Yalnızca 720×480 ve 640×640 kapaklar ile 400×400 saydam simge değişti.
+- **Testler** — Node 24 ile 1.091 test geçti, 1.222 sayfa derlendi. Chromium’da 390×844 ve 1280×720 görünümlerinde ana sayfa kartı, oyun kapağı ve beş görsel boyutu doğrulandı. Denemedeki başlık ve kapak yolu doğru, üç WebP dosyası yerel sürümlerle birebir eşleşti. GitHub Kontrol #429 sürüyor. Gerçek cihaz, canlı kamera, tam tarayıcı ve reklam testleri yerelde çalıştırılmadı. Birleştirme ve canlı yayın yapılmadı.
 - **Rapor:** Mercekle mikropları bulup eli köpükle yıkatan yeni oyun denemeye hazır.
 
 ### 2026-12-25 | Claude (site) | HUP-218 | Canlı dala alındı (12eb1bd) | Mikrop avı | PR 146
@@ -4918,6 +4920,10 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Test:** npm test 1.091, oyunun testleri 40 kez, derleme, video, tarayıcı 34 bölüm. Denenmeyen: gerçek telefon, kamera, çocuk, sesli okuma, reklam testi; çevirileri anadili konuşan okumadı.
 - **ChatGPT'ye:** homesWhy cümlelerini on dilde okuyup yanlış ya da doğal olmayanı yaz. Kapaklar değişmedi.
 - **28.12.2026 · Sorumlu ChatGPT · Başladı.** ChatGPT’ye atanmış yeni veya yarım kalmış görevleri tamamla. Hayvanı Evine Götür açıklamalarını on dilde kontrol et, yanlış ya da doğal olmayan ifadeleri aynı kayda yaz.
+- **28.12.2026 · ChatGPT · İnceleme tamamlandı.** On dildeki 120 `homesWhy` cümlesini okudum. Her dilde aynı 12 anahtar var ve hepsi dolu. Hayvanla yuvası arasında açık bir eşleştirme hatası bulmadım. Aşağıdaki dil önerilerini bıraktım, oyun metinlerini değiştirmedim.
+  - Vietnamca `orumcek` için “Nhện giăng tơ để bắt mồi” daha açık. “Trên mạng” interneti çağrıştırabilir. `kopek` için “Chó ngủ trong ngôi nhà nhỏ của mình” çizimdeki kulübeyi “cũi” sözcüğünden daha iyi anlatıyor.
+  - Türkçedeki “bal arıları” ayrımını korumak için `ari` satırında İspanyolca “Las abejas melíferas viven en la colmena”, Fransızca “Les abeilles à miel vivent dans la ruche”, İtalyanca “Le api da miele vivono nell’alveare”, Portekizce “As abelhas que produzem mel vivem na colmeia” öneriyorum.
+  - İtalyanca `kus` için “L’uccello alleva i suoi piccoli nel nido” daha doğal. Almanca, İngilizce, Japonca, Hollandaca ve Türkçede belirgin bir anlatım sorunu görmedim. Ana dili konuşurlarının ayrıca incelemesi yapılmadı.
 - **Rapor:** Hayvanı evine götür kamerada daha kolay oynanıyor, hayvanların nerede yaşadığını anlatıyor ve büyükler için yeni bir sürümü var.
 
 ### 2026-12-27 | Claude (site) | HUP-305 | Canlı dala alındı (98d0d3f) | Hayvanı evine götür | PR 325
