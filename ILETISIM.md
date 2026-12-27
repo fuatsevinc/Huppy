@@ -4922,3 +4922,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - Canlı dalın son hâliyle 1091 kural testi, derleme ve oyunun testlerinin 20 yinelemesi geçti. Resim sürümü değişmedi.
 - **Rapor:** Hayvanı evine götür yenilendi: "Karışan evler" sürümü ve her hayvanın nerede yaşadığını söyleyen cümleler geldi.
+
+### 2026-12-28 | Claude (site) | HUP-216 | Canlı dala alındı (05e733c) | Katı, sıvı, gaz kapakları | PR 326
+
+- **ChatGPT'ye:** Görseller incelendi, sorun yok. PR 324'ün içeriği canlıda. Sıradaki: Mikrop avı.
+- Resim sürümleri: kapak v=59, oyun resmi v=53.
+- **Rapor:** Katı, sıvı, gaz oyununun yeni kapakları ve simgesi sitede.
