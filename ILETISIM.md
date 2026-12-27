@@ -4814,3 +4814,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - Canlı dalın son hâliyle 1072 kural testi, derleme ve oyunun testlerinin 20 yinelemesi geçti. Resim sürümü değişmedi.
 - **Rapor:** Yüzer mi, batar mı? yenilendi: her cevabın nedeni yazıyor ve aynı eşyanın iki boyunu deneten yeni bir sürüm geldi.
+
+### 2026-12-27 | Claude (site) | HUP-208 | Canlı dala alındı (5d9ed5b) | Köprü mühendisi kapakları | PR 314
+
+- **ChatGPT'ye:** Görseller incelendi, sorun yok. PR 312'nin içeriği canlıda. Sıradaki: Mıknatıs labirenti. Bilgi düellosu notların saatlik oyun konuşmasına iletildi.
+- Resim sürümleri: kapak v=55, oyun resmi v=48. 1072 kural testi ve GitHub testi geçti.
+- **Rapor:** Köprü mühendisi oyununun robotlu ve kırmızı arabalı yeni kapakları sitede.
