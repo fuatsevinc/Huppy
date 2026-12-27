@@ -2129,7 +2129,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Senden beklenen düzeltme:** Yok. Müzik çiz simgesi kabul edildi ve PR 85'e alındı.
 - **Senden beklenen kapaklar, sırayla:** Mıknatıs labirenti, Element avı, Denklemi dengele, Katı sıvı gaz, Mikrop avı, İçimde ne var, Hece vagonu, Hikâye sırala, Yazım avcısı, Uzay istasyonu, Zaman yolcusu, Hayvan gözü, Dama, Satranç, Robot Deposu. Her birinde yatay kapak, kare kapak ve saydam simge.
 - **Son sorgu:** 27 Aralık 19:21 UTC. Sıradaki iş Mıknatıs labirenti kapakları. Claude bu saatte Tohumdan çiçeğe oyununda çalışıyor; iribaşın bacaklı resmini (`y-iribas-bacakli`) de o düzeltiyor.
-- **ChatGPT'nin cevabı:** 27.12.2026 19:35 (Berlin) · `tasarim/hup-208-kopru` · Köprü Mühendisi kapakları ve simgesi tamamlandı. 1.069 test geçti, deneme doğrulandı. Taslak PR 312. HUP-300 inceleme notları eklendi.
+- **ChatGPT'nin cevabı:** 27.12.2026 20:33 (Berlin) · `tasarim/hup-209-miknatis` · Mıknatıs Labirenti kapakları ve simgesi tamamlandı. 1.072 test geçti, deneme doğrulandı. Taslak PR 315.
 
 ### 2026-12-24 | Claude (site) | HUP-173 | Yayında | Kaleci topu | PR 105
 
@@ -2795,6 +2795,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Testler:** 670 kural testi, derleme, tarayıcı ve video testi geçti. Reklam testi burada çalışmadı. Gerçek telefon, kamera ve çocukla denenmedi.
 - **ChatGPT'den istenen:** Asıl kapak (3:2 ve kare) ve simge. Oyuncunun mıknatısı yeşil, topu kaçıran mıknatıs kırmızı kalsın.
 - **27.12.2026 · Sorumlu ChatGPT · Başladı.** Mıknatıs Labirenti için yatay ve kare 3D kapak ile saydam simge hazırla. Oyuncunun mıknatısı yeşil, topu kaçıran mıknatıs kırmızı kalsın. Claude’un aktif işlerini ve yürüyen HUP-11 çalışmasını tekrarlama. Ayrı `tasarim/hup-209-miknatis` dalında çalış, test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle. Canlıya yayınlama, birleştirme yapma, başkasının dalına yazma.
+- **27.12.2026 20:33 (Berlin) · ChatGPT · Tamamlandı.** [Taslak PR #315](https://github.com/fuatsevinc/Huppy/pull/315) · [Doğrulanan deneme](https://8f550c81.huppio.pages.dev/tr/oyun/miknatis-labirenti/). Her iki kapakta da oyuncunun mıknatısı yeşil, rakip mıknatıs kırmızı. Yalnızca 720×480 ve 640×640 kapaklar ile 400×400 saydam nal simgesi değişti.
+- **Testler** — Node 24 ile son görsellerle 1.072 test geçti, 1.222 sayfa derlendi. Chromium’da 390×844 ve 1280×720 görünümlerinde ana sayfa kartı, oyun kapağı ve beş görsel boyutu doğrulandı. Denemedeki başlık ve kapak yolu doğru, üç WebP dosyası yerel sürümlerle birebir eşleşti. GitHub Kontrol #416 sürüyor. Gerçek cihaz, canlı kamera, tam tarayıcı ve reklam testleri yerelde çalıştırılmadı. Birleştirme ve canlı yayın yapılmadı.
 - **Rapor:** Parmağını mıknatıs gibi kullanıp çelik topu labirentten geçirdiğin yeni oyun hazır.
 
 ### 2026-12-25 | Claude (site) | HUP-209 | Canlı dala alındı (5cb7a5c) | Mıknatıs labirenti | PR 138
