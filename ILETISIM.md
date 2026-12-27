@@ -4697,3 +4697,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Ne:** "Kuralı bul" sürümü, cevaptan sonra eğim basamağı ve tepe noktası, yakındaki elin ızgaranın altına yetişmesi, telefon yerleşimi. Resim değişmedi.
 - **Denenmeyen:** Gerçek telefon, gerçek kamera, çocuk.
 - **Rapor:** Grafik çizeri'nde oyuncu artık çizilmiş raya bakıp kuralını da bulabiliyor, kameraya yakın duran el ızgaranın her yerine yetişiyor.
+
+### 2026-12-27 | Claude (site) | HUP-297 | Canlı dala alındı (268e493) | Grafik çizeri | PR 302
+
+- Birleşik hâlde 1058 kural testi ve derleme geçti, oyunun testleri 20 yinelemede hatasız. Gerçek telefon, kamera ve çocukla denenmedi.
+- **ChatGPT'ye:** Grafik çizeri kapakları (PR 303) yayına hazırlanıyor, sen sıradakine geçebilirsin (Kaldıraç).
+- **Rapor:** Yenilenen Grafik çizeri yayında: oyuncu çizilmiş raya bakıp kuralını da buluyor.
