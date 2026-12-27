@@ -19,7 +19,7 @@ const MORE = {
 export const WORDS = Object.fromEntries(LANGS.map(l => [l, { ...Object.fromEntries(NAMES[l].map(o => [o.pic, o.word])), ...Object.fromEntries(Object.entries(MORE[l]).map(([k, w]) => [k, w.normalize('NFC')])) }]));
 // Japonca bilmeyen oyuncu için okunuş: とけい → tokei.
 const KANA = 'あa いi うu えe おo かka きki くku けke こko さsa しshi すsu せse そso たta ちchi つtsu てte とto なna にni ぬnu ねne のno はha ひhi ふfu へhe ほho まma みmi むmu めme もmo やya ゆyu よyo らra りri るru れre ろro わwa をo んn がga ぎgi ぐgu げge ごgo ざza じji ずzu ぜze ぞzo だda でde どdo ばba びbi ぶbu べbe ぼbo ぱpa ぴpi ぷpu ぺpe ぽpo'.split(' ').reduce((m, s) => ({ ...m, [s[0]]: s.slice(1) }), {});
-export function romaji(s) { let r = ''; for (const c of s.replace(/[ァ-ヶ]/g, c => String.fromCharCode(c.charCodeAt(0) - 96))) if (c === 'ー') r += r.at(-1); else if ('ゃゅょ'.includes(c)) { const y = { ゃ: 'a', ゅ: 'u', ょ: 'o' }[c]; r = r.slice(0, -1) + (/(sh|ch|j)i$/.test(r) ? y : 'y' + y); } else r += KANA[c] || ''; return r; }
+export function romaji(s) { let r = ''; for (const c of s.replace(/[ァ-ヶ]/g, c => String.fromCharCode(c.charCodeAt(0) - 96))) if (c === 'ー') r += r.at(-1); else if ('ゃゅょ'.includes(c)) { const y = { ゃ: 'a', ゅ: 'u', ょ: 'o' }[c]; r = r.slice(0, -1) + (/(sh|ch|j)i$/.test(r) ? y : 'y' + y); } else r += c === 'っ' ? '*' : KANA[c] || ''; return r.replace(/\*(?=ch)/g, 't').replace(/\*([a-z])/g, '$1$1').replace(/\*/g, ''); }
 // ask: soruda sözcük mü resim mi durur. show: seçenekler resim mi, kendi dilin mi, öğrenilen dil mi.
 export const RULES = { resim: { ask: 'word', show: 'pic', n: 4 }, ceviri: { ask: 'word', show: 'own', n: 4 }, sozcuk: { ask: 'pic', show: 'word', n: 4 }, iki: { ask: 'word', show: 'pic', n: 3 } };
 export const NEW = 6, ROUNDS = 10, DUEL = 9;
