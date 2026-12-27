@@ -220,7 +220,7 @@ export default {
       gears: { kolay: 'Một bánh xe: từ 7 tuổi', zor: 'Hai bánh xe: từ 10 tuổi', iki: 'Cùng chơi: 2 người' },
       prism: { kolay: 'Một luồng sáng: từ 7 tuổi', zor: 'Ánh sáng tách đôi: từ 10 tuổi', iki: 'Hai luồng sáng: cùng chơi' },
       tug: { kolay: 'Dễ: từ 7 tuổi', zor: 'Khó: từ 9 tuổi', sakin: 'Thong thả: không giờ', iki: 'Hai người' },
-      treasure: { kolay: 'Đảo cát: từ 8 tuổi', zor: 'Bốn góc phần tư: từ 11 tuổi', iki: 'Hai người: kho báu ẩn' },
+      treasure: { kolay: 'Đảo cát: từ 8 tuổi', zor: 'Bốn góc: từ 11 tuổi', oku: 'Đọc vị trí: từ 8 tuổi', iki: 'Hai người: kho báu ẩn' },
       cashier: { kolay: 'Đúng tiền: 6+', topla: 'Cộng giá: 7+', zor: 'Tiền thừa: 8+', iki: 'Hai người' },
       route: { kolay: 'Bốn hướng: từ 6 tuổi', zor: 'Rẽ hướng: từ 8 tuổi', iki: 'Hai người' },
       puppet: { kolay: 'Bóng dễ: từ 4 tuổi', usta: 'Bậc thầy bóng tay: từ 6 tuổi', dizi: 'Chuỗi bóng: từ 7 tuổi' },
@@ -616,8 +616,8 @@ export default {
     treasure: {
       name: 'Kho báu tọa độ', how: 'Tìm điểm trên lưới và đào kho báu',
       about: 'Dưới lớp cát có kho báu và robot cho bạn biết vị trí bằng hai con số. Số màu đỏ cho biết đi sang trái hay phải bao nhiêu bước, số màu xanh cho biết đi lên hay xuống bao nhiêu bước. Hãy tìm điểm trên lưới và đào. Với những kho báu cuối, bạn còn phải đi theo mũi tên từ điểm đó.',
-      steps: ['Chọn kiểu chơi: đảo cát, bốn góc phần tư có số âm hoặc hai người.', 'Xem gợi ý. Trước tiên đi ngang theo số màu đỏ, sau đó đi lên hoặc xuống theo số màu xanh.', 'Giữ ngón tay trên điểm đó một chút để đào. Khi không dùng camera, chỉ cần chạm.', 'Nếu gợi ý có thêm mũi tên, hãy tìm điểm trước, rồi đi đúng số bước theo mũi tên và đào ở đó.'],
-      tips: ['Nếu đào sai chỗ, bạn sẽ thấy hai con số của chỗ đó. Hãy so sánh với gợi ý.', 'Thứ tự rất quan trọng: (3, 1) và (1, 3) không phải là cùng một chỗ.', 'Khi chơi hai người, kho báu được giấu kín. Con số ở chỗ bạn đào cho biết còn cách kho báu bao nhiêu bước.', 'Kho báu tìm được ngay lần đầu được ba điểm.'],
+      steps: ['Chọn kiểu chơi: đảo cát, bốn góc phần tư có số âm, đọc vị trí hoặc hai người.', 'Xem gợi ý. Trước tiên đi ngang theo số màu đỏ, sau đó đi lên hoặc xuống theo số màu xanh.', 'Giữ ngón tay trên điểm đó một chút để đào. Khi không dùng camera, chỉ cần chạm.', 'Nếu gợi ý có thêm mũi tên, hãy tìm điểm trước, rồi đi đúng số bước theo mũi tên và đào ở đó.'],
+      tips: ['Nếu đào sai chỗ, bạn sẽ thấy hai con số của chỗ đó, và gợi ý có thêm các mũi tên bắt đầu từ số không.', 'Ở kiểu “Đọc vị trí”, bạn nhìn thấy kho báu. Hãy chọn số màu đỏ ở phía dưới, rồi số màu xanh ở bên trái.', 'Thứ tự rất quan trọng: (3, 1) và (1, 3) không phải là cùng một chỗ.', 'Khi chơi hai người, kho báu được giấu kín. Con số ở chỗ bạn đào cho biết còn cách kho báu bao nhiêu bước.', 'Kho báu tìm được ngay lần đầu được ba điểm.'],
     },
     tug: {
       name: 'Kéo co bảng nhân', how: 'Trả lời trước để kéo dây về phía mình',

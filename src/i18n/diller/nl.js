@@ -220,7 +220,7 @@ export default {
       gears: { kolay: 'Eén wiel: vanaf 7', zor: 'Twee wielen: vanaf 10', iki: 'Samen: 2 spelers' },
       prism: { kolay: 'Eén licht: vanaf 7', zor: 'Gesplitst licht: vanaf 10', iki: 'Twee lichten: samen' },
       tug: { kolay: 'Makkelijk: vanaf 7', zor: 'Moeilijk: vanaf 9', sakin: 'Rustig: zonder klok', iki: 'Met z’n tweeën' },
-      treasure: { kolay: 'Zandeiland: vanaf 8', zor: 'Vier kwadranten: vanaf 11', iki: 'Met z’n tweeën: verborgen schat' },
+      treasure: { kolay: 'Zandeiland: vanaf 8', zor: '4 kwadranten: vanaf 11', oku: 'Lees het punt: vanaf 8', iki: 'Samen: verborgen schat' },
       cashier: { kolay: 'Gepast: 6+', topla: 'Optellen: 7+', zor: 'Wisselgeld: 8+', iki: 'Met z’n tweeën' },
       route: { kolay: 'Vier richtingen: vanaf 6', zor: 'Draaien: vanaf 8', iki: 'Met z’n tweeën' },
       puppet: { kolay: 'Makkelijke schaduwen: vanaf 4', usta: 'Schaduwmeester: vanaf 6', dizi: 'Schaduwreeks: vanaf 7' },
@@ -616,8 +616,8 @@ export default {
     treasure: {
       name: 'Coördinatenschat', how: 'Zoek het punt in het rooster en graaf de schat op',
       about: 'Onder het zand liggen schatten en de robot vertelt met twee getallen waar. Het rode getal zegt hoe ver je naar links of rechts gaat, het blauwe hoe ver omhoog of omlaag. Zoek het punt in het rooster en graaf. Bij de laatste schatten volg je vanaf het punt ook nog pijlen.',
-      steps: ['Kies de versie: zandeiland, vier kwadranten met negatieve getallen of met z’n tweeën.', 'Kijk naar de aanwijzing. Ga eerst opzij met het rode getal en dan omhoog of omlaag met het blauwe.', 'Houd je vinger even boven het punt, dan wordt daar gegraven. Zonder camera is tikken genoeg.', 'Staan er ook pijlen bij, zoek dan eerst het punt, zet het aantal stappen en graaf daar.'],
-      tips: ['Graaf je op de verkeerde plek, dan zie je de getallen van die plek. Vergelijk ze met de aanwijzing.', 'De volgorde telt: (3, 1) en (1, 3) zijn niet dezelfde plek.', 'Met z’n tweeën is de schat verborgen. Het getal op de plek waar je groef, zegt hoeveel stappen het nog is.', 'Een schat die je meteen vindt, levert drie punten op.'],
+      steps: ['Kies de versie: zandeiland, vier kwadranten met negatieve getallen, lees het punt of met z’n tweeën.', 'Kijk naar de aanwijzing. Ga eerst opzij met het rode getal en dan omhoog of omlaag met het blauwe.', 'Houd je vinger even boven het punt, dan wordt daar gegraven. Zonder camera is tikken genoeg.', 'Staan er ook pijlen bij, zoek dan eerst het punt, zet het aantal stappen en graaf daar.'],
+      tips: ['Graaf je op de verkeerde plek, dan zie je de getallen van die plek en komen er pijlen vanaf nul bij de aanwijzing.', 'Bij ‘Lees het punt’ zie je de schat. Kies het rode getal eronder en dan het blauwe getal links.', 'De volgorde telt: (3, 1) en (1, 3) zijn niet dezelfde plek.', 'Met z’n tweeën is de schat verborgen. Het getal op de plek waar je groef, zegt hoeveel stappen het nog is.', 'Een schat die je meteen vindt, levert drie punten op.'],
     },
     tug: {
       name: 'Tafelduel', how: 'Weet het als eerste en trek het touw naar je toe',

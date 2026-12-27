@@ -220,7 +220,7 @@ export default {
       gears: { kolay: 'Una rueda: desde 7 años', zor: 'Dos ruedas: desde 10 años', iki: 'Juntos: 2 jugadores' },
       prism: { kolay: 'Una luz: desde 7 años', zor: 'Luz dividida: desde 10 años', iki: 'Dos luces: juntos' },
       tug: { kolay: 'Fácil: desde 7', zor: 'Difícil: desde 9', sakin: 'Con calma: sin reloj', iki: 'Dos jugadores' },
-      treasure: { kolay: 'Isla de arena: desde 8 años', zor: 'Cuatro cuadrantes: desde 11 años', iki: 'Dos jugadores: tesoro oculto' },
+      treasure: { kolay: 'Isla de arena: desde 8', zor: '4 cuadrantes: desde 11', oku: 'Lee el punto: desde 8', iki: 'Dos: tesoro oculto' },
       cashier: { kolay: 'Dinero justo: 6+', topla: 'Sumar precios: 7+', zor: 'El cambio: 8+', iki: 'Dos jugadores' },
       route: { kolay: 'Cuatro direcciones: desde 6 años', zor: 'Giros: desde 8 años', iki: 'Dos jugadores' },
       puppet: { kolay: 'Sombras fáciles: desde 4 años', usta: 'Maestro de sombras: desde 6 años', dizi: 'Serie de sombras: desde 7 años' },
@@ -616,8 +616,8 @@ export default {
     treasure: {
       name: 'El tesoro de las coordenadas', how: 'Encuentra el punto en la cuadrícula y desentierra el tesoro',
       about: 'Hay tesoros bajo la arena y el robot te dice dónde con dos números. El número rojo indica cuánto ir a la izquierda o a la derecha y el azul cuánto subir o bajar. Encuentra el punto en la cuadrícula y cava. En los últimos tesoros también tienes que seguir unas flechas desde el punto.',
-      steps: ['Elige la versión: isla de arena, cuatro cuadrantes con números negativos o dos jugadores.', 'Mira la pista. Primero muévete hacia un lado según el número rojo y luego sube o baja según el azul.', 'Mantén el dedo un momento sobre el punto para cavar allí. Sin cámara basta con tocar.', 'Si la pista también tiene flechas, busca primero el punto, avanza los pasos que indican y cava allí.'],
-      tips: ['Si cavas en el lugar equivocado, verás sus números. Compáralos con la pista.', 'El orden importa: (3, 1) y (1, 3) no son el mismo lugar.', 'Con dos jugadores el tesoro está oculto. El número donde has cavado dice a cuántos pasos está.', 'Un tesoro encontrado a la primera da tres puntos.'],
+      steps: ['Elige la versión: isla de arena, cuatro cuadrantes con números negativos, lee el punto o dos jugadores.', 'Mira la pista. Primero muévete hacia un lado según el número rojo y luego sube o baja según el azul.', 'Mantén el dedo un momento sobre el punto para cavar allí. Sin cámara basta con tocar.', 'Si la pista también tiene flechas, busca primero el punto, avanza los pasos que indican y cava allí.'],
+      tips: ['Si cavas en el lugar equivocado, verás sus números y la pista añade flechas que salen del cero.', 'En «Lee el punto» ves el tesoro. Elige el número rojo de abajo y después el azul de la izquierda.', 'El orden importa: (3, 1) y (1, 3) no son el mismo lugar.', 'Con dos jugadores el tesoro está oculto. El número donde has cavado dice a cuántos pasos está.', 'Un tesoro encontrado a la primera da tres puntos.'],
     },
     tug: {
       name: 'Duelo de multiplicar', how: 'Acierta primero y tira de la cuerda hacia ti',

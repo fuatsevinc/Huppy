@@ -220,7 +220,7 @@ export default {
       gears: { kolay: 'Une roue : dès 7 ans', zor: 'Deux roues : dès 10 ans', iki: 'Ensemble : 2 joueurs' },
       prism: { kolay: 'Une lumière : dès 7 ans', zor: 'Lumière partagée : dès 10 ans', iki: 'Deux lumières : ensemble' },
       tug: { kolay: 'Facile : dès 7 ans', zor: 'Difficile : dès 9 ans', sakin: 'Calme : sans chrono', iki: 'Deux joueurs' },
-      treasure: { kolay: 'Île de sable : dès 8 ans', zor: 'Quatre quadrants : dès 11 ans', iki: 'Deux joueurs : trésor caché' },
+      treasure: { kolay: 'Île de sable : dès 8 ans', zor: '4 quadrants : dès 11 ans', oku: 'Lis le point : dès 8 ans', iki: 'À deux : trésor caché' },
       cashier: { kolay: 'Compte juste : 6+', topla: 'Additionne : 7+', zor: 'La monnaie : 8+', iki: 'Deux joueurs' },
       route: { kolay: 'Quatre directions : dès 6 ans', zor: 'Virages : dès 8 ans', iki: 'Deux joueurs' },
       puppet: { kolay: 'Ombres faciles : dès 4 ans', usta: 'Maître des ombres : dès 6 ans', dizi: 'Suite d’ombres : dès 7 ans' },
@@ -616,8 +616,8 @@ export default {
     treasure: {
       name: 'Le trésor des coordonnées', how: 'Trouve le point sur la grille et déterre le trésor',
       about: 'Des trésors sont cachés sous le sable et le robot t’indique où avec deux nombres. Le nombre rouge dit de combien aller à gauche ou à droite, le bleu de combien monter ou descendre. Trouve le point sur la grille et creuse. Pour les derniers trésors, il faut aussi suivre des flèches à partir du point.',
-      steps: ['Choisis la version : île de sable, quatre quadrants avec des nombres négatifs ou deux joueurs.', 'Regarde l’indice. Va d’abord sur le côté selon le nombre rouge, puis monte ou descends selon le nombre bleu.', 'Garde le doigt un instant sur le point pour y creuser. Sans caméra, il suffit de toucher.', 'Si l’indice contient aussi des flèches, trouve d’abord le point, avance du nombre de pas indiqué, puis creuse.'],
-      tips: ['Si tu creuses au mauvais endroit, ses nombres s’affichent. Compare-les avec l’indice.', 'L’ordre compte : (3, 1) et (1, 3) ne sont pas au même endroit.', 'À deux, le trésor est caché. Le nombre affiché là où tu as creusé dit à combien de pas il se trouve.', 'Un trésor trouvé du premier coup rapporte trois points.'],
+      steps: ['Choisis la version : île de sable, quatre quadrants avec des nombres négatifs, lis le point ou deux joueurs.', 'Regarde l’indice. Va d’abord sur le côté selon le nombre rouge, puis monte ou descends selon le nombre bleu.', 'Garde le doigt un instant sur le point pour y creuser. Sans caméra, il suffit de toucher.', 'Si l’indice contient aussi des flèches, trouve d’abord le point, avance du nombre de pas indiqué, puis creuse.'],
+      tips: ['Si tu creuses au mauvais endroit, ses nombres s’affichent et l’indice montre en plus des flèches qui partent de zéro.', 'Dans « Lis le point », tu vois le trésor. Choisis le nombre rouge en dessous, puis le bleu à gauche.', 'L’ordre compte : (3, 1) et (1, 3) ne sont pas au même endroit.', 'À deux, le trésor est caché. Le nombre affiché là où tu as creusé dit à combien de pas il se trouve.', 'Un trésor trouvé du premier coup rapporte trois points.'],
     },
     tug: {
       name: 'Le duel des tables', how: 'Trouve le résultat en premier et tire la corde vers toi',

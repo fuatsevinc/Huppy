@@ -220,7 +220,7 @@ export default {
       gears: { kolay: 'Ein Rad: ab 7 Jahren', zor: 'Zwei Räder: ab 10 Jahren', iki: 'Gemeinsam: 2 Spieler' },
       prism: { kolay: 'Ein Licht: ab 7 Jahren', zor: 'Geteiltes Licht: ab 10 Jahren', iki: 'Zwei Lichter: gemeinsam' },
       tug: { kolay: 'Leicht: ab 7', zor: 'Schwer: ab 9', sakin: 'Ruhig: ohne Zeit', iki: 'Zu zweit' },
-      treasure: { kolay: 'Sandinsel: ab 8 Jahren', zor: 'Vier Quadranten: ab 11 Jahren', iki: 'Zu zweit: versteckter Schatz' },
+      treasure: { kolay: 'Sandinsel: ab 8', zor: '4 Quadranten: ab 11', oku: 'Punkt ablesen: ab 8', iki: 'Zu zweit: Schatzsuche' },
       cashier: { kolay: 'Passend: ab 6', topla: 'Addieren: ab 7', zor: 'Wechselgeld: ab 8', iki: 'Zu zweit' },
       route: { kolay: 'Vier Richtungen: ab 6 Jahren', zor: 'Drehungen: ab 8 Jahren', iki: 'Zu zweit' },
       puppet: { kolay: 'Leichte Schatten: ab 4 Jahren', usta: 'Schattenmeister: ab 6 Jahren', dizi: 'Schattenfolge: ab 7 Jahren' },
@@ -616,8 +616,8 @@ export default {
     treasure: {
       name: 'Koordinatenschatz', how: 'Finde den Punkt im Gitter und grab den Schatz aus',
       about: 'Unter dem Sand liegen Schätze und der Roboter verrät dir mit zwei Zahlen, wo. Die rote Zahl zeigt, wie weit es nach links oder rechts geht, die blaue, wie weit nach oben oder unten. Such den Punkt im Gitter und grab. Bei den letzten Schätzen gehst du vom Punkt aus noch den Pfeilen nach.',
-      steps: ['Wähle die Variante: Sandinsel, vier Quadranten mit negativen Zahlen oder zu zweit.', 'Schau auf den Hinweis. Geh zuerst um die rote Zahl zur Seite, dann um die blaue nach oben oder unten.', 'Halte den Finger kurz über den Punkt, dann wird dort gegraben. Ohne Kamera genügt ein Tippen.', 'Stehen im Hinweis auch Pfeile, such zuerst den Punkt, geh dann so viele Schritte wie angegeben und grab dort.'],
-      tips: ['Gräbst du an der falschen Stelle, siehst du die Zahlen dieser Stelle. Vergleiche sie mit dem Hinweis.', 'Die Reihenfolge ist wichtig: (3, 1) und (1, 3) sind nicht dieselbe Stelle.', 'Zu zweit ist der Schatz versteckt. Die Zahl an deiner Grabstelle sagt, wie viele Schritte es noch bis dorthin sind.', 'Ein Schatz beim ersten Versuch bringt drei Punkte.'],
+      steps: ['Wähle die Variante: Sandinsel, vier Quadranten mit negativen Zahlen, Punkt ablesen oder zu zweit.', 'Schau auf den Hinweis. Geh zuerst um die rote Zahl zur Seite, dann um die blaue nach oben oder unten.', 'Halte den Finger kurz über den Punkt, dann wird dort gegraben. Ohne Kamera genügt ein Tippen.', 'Stehen im Hinweis auch Pfeile, such zuerst den Punkt, geh dann so viele Schritte wie angegeben und grab dort.'],
+      tips: ['Gräbst du an der falschen Stelle, siehst du ihre Zahlen, und im Hinweis kommen Pfeile dazu, die bei null beginnen.', 'Bei „Punkt ablesen“ siehst du den Schatz. Wähle die rote Zahl darunter und dann die blaue links davon.', 'Die Reihenfolge ist wichtig: (3, 1) und (1, 3) sind nicht dieselbe Stelle.', 'Zu zweit ist der Schatz versteckt. Die Zahl an deiner Grabstelle sagt, wie viele Schritte es noch bis dorthin sind.', 'Ein Schatz beim ersten Versuch bringt drei Punkte.'],
     },
     tug: {
       name: 'Einmaleins-Duell', how: 'Rechne schneller und zieh das Seil zu dir',
