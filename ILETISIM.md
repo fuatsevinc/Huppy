@@ -4745,3 +4745,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Deneme:** https://claude-project-thread-q7j1id.huppio.pages.dev/tr/oyun/terazi/
 - **Testler:** 1059 kural testi, derleme, favori ve taşma denemeleri yerelde geçti; bütün tarayıcı denemeleri GitHub'da çalışıyor. Gerçek telefonda denenmedi.
 - **Rapor:** Her oyunun sayfasında "Favori oyunum yap" düğmesi var, seçilen oyun ana sayfanın başına geçiyor; yayın için Fuat'ın onayını bekliyor.
+
+### 2026-12-27 | Claude (site) | HUP-298 | Canlı dala alındı (aed8d20) | Güneş sistemi | PR 306
+
+- Canlı dalın son hâliyle 1063 kural testi, derleme ve oyunun testlerinin 20 yinelemesi geçti. Resim sürümü değişmedi.
+- **Rapor:** Güneş sistemi yenilendi: gezegenlerin gerçek boylarını karşılaştıran yeni bir sürüm ve kısa bilgiler geldi.
