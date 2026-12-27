@@ -32,12 +32,7 @@ Fuat'ın kararı (26 Aralık 2026): sponsorlar PayPal ile ödesin. Yol: başvuru
 
 ## Fiyat
 
-Claude'un önerisi, Fuat "en ideal nasılsa öyle" dedi (26 Aralık 2026). Tutar `src/config/site.js` `SPONSOR_PRICE` içinde.
-
-- Bir kare yılda 25 €. Küçük 2 × 2: 100 €, orta 4 × 2: 200 €, büyük 6 × 3: 450 €. Süre bir yıl, kendiliğinden uzamaz.
-- Dayanak, yerel spor kulüplerinin sitesinde bir yıllık logo: [200 €](https://www.svgols.at/der-verein/sponsoren/) ile [1.000 €](https://fc-altdorf.de/sponsoring/) arası. Kare satan ilk site 10 × 10 pikseli en az beş yıl için [100 dolara](https://en.wikipedia.org/wiki/The_Million_Dollar_Homepage) verdi. Çok ziyaretli yazılım siteleri [ayda 100 ile 2.000 dolar](https://pixijs.com/sponsor) alıyor. Huppio yeni ve ziyaretçisi az, bu yüzden aralığın altında başlar.
-- Artış önerisi, yeni sponsorlar için: ayda 10.000 sayfa açılışında kare 50 €, 50.000'de 100 €, 200.000'de 200 €. Eski sponsor, yılı bitene kadar kendi fiyatında kalır. Sayı `/istatistik/` sayfasındadır.
-- Öneri: logoyu biz erken kaldırırsak kalan aylar iade edilir. Bu, sponsorla yapılacak yazışmada yazılmalıdır.
+Fuat'ın kararı (27 Aralık 2026): sitede tutar yazmaz, fiyatı her markaya e-postayla kendisi söyler.
 
 ## Kurallar
 

@@ -30,9 +30,6 @@ export const SPONSORS = [
   { name: 'Emir Motors', url: 'https://dijitap.online/v/emir-motors', w: 4, h: 2, logo: '/sponsor-logo/emir-motors.webp', bg: '#10100e' },
 ];
 
-// Sponsor alanının fiyatı: bir karenin bir yılı kaç euro, örnek alanlar [w, h]. year: 0 olursa fiyat bölümü görünmez. Gerekçe: docs/sponsorlar.md
-export const SPONSOR_PRICE = { year: 25, sizes: [[2, 2], [4, 2], [6, 3]] };
-
 // Almanya'da § 5 DDG gereği künye (Impressum) sayfasında herkese açık görünür.
 export const LEGAL = {
   owner: 'Fuat Sevinc',                 // Siteyi işleten kişinin adı soyadı ya da şirketin tam unvanı
