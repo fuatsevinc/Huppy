@@ -97,7 +97,7 @@ import { PENALTIES, RULES as KEEPER } from '../src/engine/keeper.js';
 import { COURSE, RULES as DODGE } from '../src/engine/dodge.js';
 import { BEATS, LOOPS, STEP as EIGHTH } from '../src/engine/drums.js';
 import { LOOP, MOST, notesAt, pitchAt, STEP, STEPS } from '../src/engine/sketch.js';
-import { digital, newTime, RULES as HOURS } from '../src/engine/hours.js';
+import { digital, newTime, readings, RULES as HOURS } from '../src/engine/hours.js';
 import { fewest, newOrder } from '../src/engine/pizza.js';
 import { newLoad, RULES as SCALE, solve as weigh } from '../src/engine/scale.js';
 import { KINDS, light, makeScene, PH, PW, RULES as DIFFER, THEMES } from '../src/engine/differ.js';
@@ -1421,13 +1421,13 @@ const turnHand = (s, id, from, to, d) => { const { g, t, step } = s, full = id =
 const setClock = s => { const { g } = s, S = g.hours_; if (g.mode.id === 'sonra') { turnHand(s, 'minute', S.now, S.now + S.add, .58); return; } const m = S.target % 60; if (S.now % 60 !== m) turnHand(s, 'minute', S.now % 60, m, .58); if (S.now !== S.target) turnHand(s, 'hour', S.now, S.target, .33); };
 
 test('saati kur: sorular sürüme uyar, dijital yazı doğrudur', () => {
-  for (const mode of Object.keys(HOURS)) for (let i = 0; i < 400; i++) { const q = newTime(mode, i % 8); assert.ok(q.target >= 0 && q.target < 720 && q.target !== q.from); assert.equal(q.target % HOURS[mode].step, 0); if (q.add) assert.equal((q.from + q.add + 720) % 720, q.target); if (mode === 'bucuk' && i % 8 < 3) assert.equal(q.target % 60, 30); }
+  for (const mode of Object.keys(HOURS)) for (let i = 0; i < 400; i++) { const q = newTime(mode, i % 8); assert.ok(q.target >= 0 && q.target < 720 && (q.options || q.target !== q.from)); assert.equal(q.target % HOURS[mode].step, 0); if (q.add) assert.equal((q.from + q.add + 720) % 720, q.target); if (mode === 'bucuk' && i % 8 < 3) assert.equal(q.target % 60, 30); }
   assert.deepEqual([0, 5, 60, 185, 719, 720].map(digital), ['12:00', '12:05', '1:00', '3:05', '11:59', '12:00']);
 });
 
 test('saati kur: kolları çevirerek sekiz saat kurulur, tam puan ve üç yıldız', () => {
   for (const mode of Object.keys(HOURS)) for (const [W, H] of [[1280, 720], [640, 1280], [720, 960]]) {
-    const s = watch(mode, W, H), { g, step } = s; for (let k = 0; k < 8; k++) { const S = g.hours_; assert.equal(S.k, k, `${mode} ${W}x${H}`); setClock(s); assert.equal(S.now, S.target, `${mode} ${W}x${H} ${k} ${digital(S.from)} ${S.add} ${digital(S.now)} ${digital(S.target)}`); step(60); assert.ok(S.won); step(60 * 3); }
+    const s = watch(mode, W, H), { g, step } = s; for (let k = 0; k < 8; k++) { const S = g.hours_; assert.equal(S.k, k, `${mode} ${W}x${H}`); if (S.options) { const c = g.hoursPlace().cards[S.options.indexOf(S.target)]; tap(s, c.x, c.y); step(4); } else setClock(s); assert.equal(S.now, S.target, `${mode} ${W}x${H} ${k} ${digital(S.from)} ${S.add} ${digital(S.now)} ${digital(S.target)}`); step(60); assert.ok(S.won); step(60 * 3); }
     assert.ok(g.over); assert.equal(g.score, 24); assert.equal(g.stars.filter(v => g.score >= v).length, 3);
   }
 });
@@ -1459,6 +1459,42 @@ test('saati kur: kamerada topuz tutulup çevrilir, el açılınca kol yerine otu
   const pose = (p, shut) => { h.l = gripHand(p, shut); }, go = n => { for (let i = 0; i < n; i++) g.update(1 / 60, [h]); };
   pose({ x: 60, y: 60 }, false); g.wait = 0; go(80); const S = g.hours_, o = S.things[0], at = v => g.hoursAt(v / 720 * Math.PI * 2, .33); pose({ x: o.x, y: o.y }, false); go(3); pose({ x: o.x, y: o.y }, true); go(6); assert.ok(g.carried(o)); for (let i = 1; i <= 40; i++) { pose(at(S.target * i / 40), true); go(1); } go(8); pose(at(S.target), false); go(12); assert.equal(S.now, S.target); pose({ x: 60, y: 60 }, false); go(60); assert.ok(S.won); assert.equal(g.turned(390, 844).hours_, S);
 });
+
+test('saati kur: saat kaç sürümünde üç kart ayrıdır, yanlış kart kapanır ve saatin nasıl okunduğu görünür', () => {
+  for (let t = 0; t < 720; t += 5) { const o = readings(t); assert.equal(new Set(o).size, 3, `${t}`); assert.ok(o.includes(t) && o.every(v => v >= 0 && v < 720 && v % 5 === 0), `${t}`); }
+  assert.ok(readings(210).includes(375) && readings(210).includes(270));   // 3:30 için 6:15 (kollar karışmış) ve 4:30
+  const s = watch('oku'), { g, step } = s, S = g.hours_, card = i => g.hoursPlace().cards[i], bad = S.options.findIndex(v => v !== S.target), ok = S.options.indexOf(S.target);
+  tap(s, card(bad).x, card(bad).y); step(4); assert.ok(!S.won && S.out.includes(bad) && S.why < 1); tap(s, card(bad).x, card(bad).y); step(4); assert.equal(S.out.length, 1); tap(s, card(ok).x, card(ok).y); step(4); assert.ok(S.won); assert.equal(g.score, 2);
+  const q = watch('oku'), h = q.g.hoursPlace().hint; tap(q, h.x, h.y); q.step(4); const Q = q.g.hours_; assert.ok(Q.out.length === 1 && Q.options[Q.out[0]] !== Q.target);
+});
+
+test('saati kur: kamerada karta bakarak beklenince seçilir, kaybolan el seçmez', () => {
+  for (const lost of [true, false]) { const g = new Game('hours', 1280, 720, null, { mode: 'oku' }), h = { hs: 90, l: [], lost: false }, go = n => { for (let i = 0; i < n; i++) g.update(1 / 60, [h]); }; h.l = gripHand({ x: 640, y: 700 }, false); g.wait = 0; go(80); const S = g.hours_, c = g.hoursPlace().cards[S.options.indexOf(S.target)]; h.l = gripHand(c, false); const d = { x: c.x - h.l[8].x, y: c.y - h.l[8].y }; h.l = h.l.map(p => ({ ...p, x: p.x + d.x, y: p.y + d.y })); h.lost = lost; go(30); assert.ok(!S.won); go(50); assert.equal(!!S.won, !lost); }
+});
+
+test('saati kur: yan tutulan telefonda saat ve kartlar düğmelerin altında kalmaz, birbirine binmez', () => {
+  const old = [globalThis.innerWidth, globalThis.innerHeight]; try { for (const [w, h] of [[667, 375], [568, 320], [844, 390], [932, 430]]) for (const touch of [true, false]) for (const mode of ['tam', 'oku', 'sonra']) {
+    globalThis.innerWidth = w; globalThis.innerHeight = h; const H = 720, W = Math.round(w / h * H), px = W / w, m = `${w}x${h} ${touch} ${mode}`, g = new Game('hours', W, H, null, { touch, mode }), P = g.hoursPlace(), { face: c, R } = P, cards = mode === 'oku' ? P.cards : [P.card];
+    assert.ok(c.x + R * 1.05 < W - 300 * px && c.x - R * 1.05 > 0 && c.y - R * 1.05 > 0 && c.y + R * 1.05 < H, `${m} saat`); for (const q of cards) { assert.ok(q.x - q.w / 2 > c.x + R * 1.05 && q.x + q.w / 2 < W, `${m} kart`); assert.ok(q.y - q.h / 2 > 114 * px, `${m} sürüm adı`); assert.ok(q.w > 70 * px && q.h > 40 * px, `${m} kart boyu`); }
+    if (cards[1]) assert.ok(cards[1].x - cards[0].x > cards[0].w); const low = cards[0].y + cards[0].h / 2; assert.ok(P.hint.y - P.hint.r > low && P.hint.x + P.hint.r < W - 70 * px && P.bot.y - P.bot.s / 2 > low - 1 && P.bot.x + P.bot.s * .35 < P.hint.x - P.hint.r, `${m} ipucu`); assert.ok(P.chips.y - g.U * .014 > 114 * px && P.chips.y + g.U * .014 < cards[0].y - cards[0].h / 2, `${m} noktalar`);
+  } } finally { [globalThis.innerWidth, globalThis.innerHeight] = old; }
+});
+
+test('saati kur: parmağını kapatmayan oyuncu bıraktığı kolun yanındaki öbür kola geçebilir, beklemek kolu oynatmaz', () => {
+  const g = new Game('hours', 1280, 720, null, { mode: 'dakika' }), h = { hs: 90, l: gripHand({ x: 60, y: 60 }, false), lost: false }, go = n => { for (let i = 0; i < n; i++) g.update(1 / 60, [h]); }, point = p => { const l = gripHand(p, false), d = { x: p.x - l[8].x, y: p.y - l[8].y }; h.l = l.map(q => ({ ...q, x: q.x + d.x, y: q.y + d.y })); };
+  g.wait = 0; go(80); const S = g.hours_, [hour, minute] = S.things; Object.assign(S, { now: 30, view: 30, target: 400 }); go(40); point({ x: minute.x + 12, y: minute.y }); go(70); assert.ok(g.carried(minute)); assert.equal(S.now, 30);
+  for (let i = 1; i <= 40; i++) { point(g.hoursAt((30 - 25 * i / 40) / 60 * Math.PI * 2, .58)); go(1); } go(75); assert.ok(!g.carried(minute)); assert.equal(S.now, 5); for (let i = 0; i <= 10; i++) { point({ x: minute.x + (hour.x - minute.x) * i / 10, y: minute.y + (hour.y - minute.y) * i / 10 }); go(1); } go(70); assert.ok(g.carried(hour));
+});
+
+test('saati kur: parmağını kapatmayan oyuncu kolu bir sayı çevirip durunca kol bırakılır, küçük saatte de', () => {
+  const g = new Game('hours', 720, 960, null, { mode: 'tam' }), h = { hs: 90, l: [], lost: false }, go = n => { for (let i = 0; i < n; i++) g.update(1 / 60, [h]); }, point = p => { const l = gripHand(p, false), d = { x: p.x - l[8].x, y: p.y - l[8].y }; h.l = l.map(q => ({ ...q, x: q.x + d.x, y: q.y + d.y })); };
+  point({ x: 60, y: 60 }); g.wait = 0; go(80); const S = g.hours_; S.target = 60; point(S.things[0]); go(70); assert.ok(g.carried(S.things[0])); for (let i = 1; i <= 20; i++) { point(g.hoursAt(i / 20 / 12 * Math.PI * 2, .33)); go(1); } go(120); assert.ok(S.won); assert.equal(g.score, 3);
+});
+
+test('saati kur: kamerada yakındaki büyük el saatin en altındaki topuza yetişir', () => {
+  const g = new Game('hours', 1280, 720, null, { mode: 'dakika' }), low = g.hoursAt(Math.PI, .58), z = 720 * .24; g.wait = 0; assert.ok(low.y < 720 - z * 1.4, `${low.y}`);
+});
+
 test('oyun sayfalarındaki kısa bilgilerde doldurulmamış yer kalmaz', () => { for (const c of Array.isArray(CATALOG) ? [CATALOG] : Object.values(CATALOG)) for (const g of c) { assert.equal(typeof g.goal, 'string', g.id); assert.ok(!/[{}]|undefined/.test(g.goal), `${g.id} ${g.goal}`); } });
 
 // --- Örüntü treni ---

@@ -248,7 +248,7 @@ export default {
       pop: { klasik: 'Classico: 45 s', sakin: 'Tranquillo: 2+', renk: 'Caccia al colore: 3 vite' },
       sling: { kolay: 'Facile: da 5 anni', cam: 'Medio: vetro e molle', usta: 'Esperto: 3 vite' },
       xray: { serbest: 'Libero: per tutta la famiglia', gorev: 'Con missioni: 90 secondi' },
-      hours: { tam: 'Ore intere: da 6 anni', bucuk: 'Mezza e quarti', dakika: 'Cinque minuti', sonra: 'Quanto dopo?' },
+      hours: { tam: 'Ore intere: da 6 anni', oku: 'Che ore sono?', bucuk: 'Mezza e quarti', dakika: 'Cinque minuti', sonra: 'Quanto dopo?' },
       pizza: { kolay: 'Facile: da 7 anni', denk: 'Frazioni uguali', topla: 'Somma', karisik: 'Fette miste' },
       scale: { kolay: 'Facile: da 7 anni', gizli: 'Peso segreto', iki: 'Due piatti', zor: 'Difficile' },
       beam: { minik: 'Piccoli: 4–5 anni', kolay: 'Facile: da 6 anni', zor: 'Difficile', robot: 'Con il robot' },
@@ -531,9 +531,9 @@ export default {
     },
     hours: {
       name: 'Regola l’orologio', how: 'Gira le lancette fino all’ora sulla carta',
-      about: 'Leggi l’ora sulla carta e gira le lancette del grande orologio. La lancetta corta e rossa segna le ore, quella lunga e blu i minuti. Quando gira la lancetta dei minuti, quella delle ore avanza piano, come in un orologio vero. Nella versione più difficile aggiungi o togli minuti.',
+      about: 'Leggi l’ora sulla carta e gira le lancette del grande orologio. La lancetta corta e rossa segna le ore, quella lunga e blu i minuti. Quando gira la lancetta dei minuti, quella delle ore avanza piano, come in un orologio vero. In «Che ore sono?» l’orologio è già pronto e scegli la carta giusta. Nella versione più difficile aggiungi o togli minuti.',
       steps: ['Scegli la versione adatta a te.', 'Afferra il pomello della lancetta con le dita, giralo e apri la mano. Senza fotocamera trascinalo, oppure tocca la lancetta e poi il numero.', 'Quando l’ora è giusta, l’orologio suona e arriva la successiva. Ce ne sono otto.'],
-      tips: ['Metti prima i minuti e poi le ore: con meno mosse prendi più punti.', 'Alla mezza la lancetta delle ore sta proprio tra due numeri.', 'Con la lancetta lunga sul 3 sono passati quindici minuti. Sul 6 sono trenta.', 'Se non sai andare avanti, il punto interrogativo mostra dove vanno le lancette, ma toglie punti.'],
+      tips: ['Metti prima i minuti e poi le ore: con meno mosse prendi più punti.', 'Alla mezza la lancetta delle ore sta proprio tra due numeri.', 'Con la lancetta lunga sul 3 sono passati quindici minuti. Sul 6 sono trenta.', 'Se non sai andare avanti, il punto interrogativo mostra dove vanno le lancette, ma toglie punti.', 'Se la lancetta delle ore è tra due numeri, vale quello già passato: tra il 3 e il 4 sono ancora le tre.'],
     },
     train: {
       name: 'Il treno delle sequenze', how: 'Trova la sequenza dei vagoni e aggiungi il pezzo mancante',

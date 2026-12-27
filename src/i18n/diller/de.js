@@ -248,7 +248,7 @@ export default {
       pop: { klasik: 'Klassisch: 45 s', sakin: 'Ruhig: ab 2', renk: 'Farbenjagd: 3 Leben' },
       sling: { kolay: 'Leicht: ab 5 Jahren', cam: 'Mittel: Glas und Federn', usta: 'Meister: 3 Leben' },
       xray: { serbest: 'Frei: Spaß für alle', gorev: 'Mit Aufgaben: 90 Sekunden' },
-      hours: { tam: 'Volle Stunden: ab 6', bucuk: 'Halb und Viertel', dakika: 'Fünf Minuten', sonra: 'Wie viel später?' },
+      hours: { tam: 'Volle Stunden: ab 6', oku: 'Wie spät ist es?', bucuk: 'Halb und Viertel', dakika: 'Fünf Minuten', sonra: 'Wie viel später?' },
       pizza: { kolay: 'Leicht: ab 7 Jahren', denk: 'Gleiche Brüche', topla: 'Addieren', karisik: 'Gemischte Stücke' },
       scale: { kolay: 'Leicht: ab 7 Jahren', gizli: 'Geheimes Gewicht', iki: 'Beide Schalen', zor: 'Schwer' },
       beam: { minik: 'Für Kleine: 4–5', kolay: 'Leicht: ab 6 Jahren', zor: 'Schwer', robot: 'Mit Roboter' },
@@ -531,9 +531,9 @@ export default {
     },
     hours: {
       name: 'Stell die Uhr', how: 'Drehe die Zeiger auf die Uhrzeit der Karte',
-      about: 'Lies die Uhrzeit auf der Karte und drehe die Zeiger der großen Uhr dorthin. Der kurze rote Zeiger zeigt die Stunden, der lange blaue die Minuten. Dreht sich der Minutenzeiger, wandert der Stundenzeiger langsam mit, wie bei einer echten Uhr. In der schwersten Variante zählst du Minuten dazu oder ziehst sie ab.',
+      about: 'Lies die Uhrzeit auf der Karte und drehe die Zeiger der großen Uhr dorthin. Der kurze rote Zeiger zeigt die Stunden, der lange blaue die Minuten. Dreht sich der Minutenzeiger, wandert der Stundenzeiger langsam mit, wie bei einer echten Uhr. Bei „Wie spät ist es?“ steht die Uhr schon, und du wählst die richtige Karte. In der schwersten Variante zählst du Minuten dazu oder ziehst sie ab.',
       steps: ['Wähle die Variante, die zu dir passt.', 'Greife den Knopf am Zeiger mit den Fingern, drehe ihn und öffne die Hand. Ohne Kamera ziehst du ihn oder tippst erst auf den Zeiger und dann auf die Zahl.', 'Stimmt die Uhrzeit, klingelt der Wecker und die nächste kommt. Es gibt acht.'],
-      tips: ['Stelle zuerst den Minutenzeiger, dann den Stundenzeiger: Wenige Züge geben mehr Punkte.', 'Bei halb steht der Stundenzeiger genau zwischen zwei Zahlen.', 'Steht der Minutenzeiger auf der 3, sind fünfzehn Minuten vorbei, auf der 6 sind es dreißig.', 'Kommst du nicht weiter, zeigt das Fragezeichen den Platz der Zeiger, das kostet aber Punkte.'],
+      tips: ['Stelle zuerst den Minutenzeiger, dann den Stundenzeiger: Wenige Züge geben mehr Punkte.', 'Bei halb steht der Stundenzeiger genau zwischen zwei Zahlen.', 'Steht der Minutenzeiger auf der 3, sind fünfzehn Minuten vorbei, auf der 6 sind es dreißig.', 'Kommst du nicht weiter, zeigt das Fragezeichen den Platz der Zeiger, das kostet aber Punkte.', 'Steht der Stundenzeiger zwischen zwei Zahlen, gilt die Zahl, an der er schon vorbei ist: Zwischen 3 und 4 ist es noch drei.'],
     },
     train: {
       name: 'Musterzug', how: 'Finde das Muster in den Wagen und ergänze das fehlende Teil',

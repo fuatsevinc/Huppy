@@ -248,7 +248,7 @@ export default {
       pop: { klasik: 'Classique : 45 s', sakin: 'Calme : 2 ans +', renk: 'Chasse aux couleurs : 3 vies' },
       sling: { kolay: 'Facile : dès 5 ans', cam: 'Moyen : verre et ressorts', usta: 'Expert : 3 vies' },
       xray: { serbest: 'Libre : pour toute la famille', gorev: 'Missions : 90 secondes' },
-      hours: { tam: 'Heures pile : dès 6 ans', bucuk: 'Demies et quarts', dakika: 'Cinq minutes', sonra: 'Combien plus tard ?' },
+      hours: { tam: 'Heures pile : dès 6 ans', oku: 'Quelle heure est-il ?', bucuk: 'Demies et quarts', dakika: 'Cinq minutes', sonra: 'Combien plus tard ?' },
       pizza: { kolay: 'Facile : dès 7 ans', denk: 'Fractions égales', topla: 'Addition', karisik: 'Parts mélangées' },
       scale: { kolay: 'Facile : dès 7 ans', gizli: 'Poids secret', iki: 'Deux plateaux', zor: 'Difficile' },
       beam: { minik: 'Petits : 4–5 ans', kolay: 'Facile : dès 6 ans', zor: 'Difficile', robot: 'Avec le robot' },
@@ -531,9 +531,9 @@ export default {
     },
     hours: {
       name: 'Règle l’horloge', how: 'Tourne les aiguilles jusqu’à l’heure de la carte',
-      about: 'Lis l’heure sur la carte, puis tourne les aiguilles de la grande horloge. La petite aiguille rouge montre les heures, la grande aiguille bleue les minutes. Quand la grande aiguille tourne, la petite avance doucement, comme sur une vraie horloge. Dans la version la plus difficile, tu ajoutes ou tu enlèves des minutes.',
+      about: 'Lis l’heure sur la carte, puis tourne les aiguilles de la grande horloge. La petite aiguille rouge montre les heures, la grande aiguille bleue les minutes. Quand la grande aiguille tourne, la petite avance doucement, comme sur une vraie horloge. Dans « Quelle heure est-il ? », l’horloge est déjà réglée et tu choisis la bonne carte. Dans la version la plus difficile, tu ajoutes ou tu enlèves des minutes.',
       steps: ['Choisis la version qui te convient.', 'Attrape le bouton de l’aiguille avec les doigts, tourne et ouvre la main. Sans caméra, fais-le glisser, ou touche l’aiguille puis le chiffre.', 'Quand l’heure est bonne, l’horloge sonne et la suivante arrive. Il y en a huit.'],
-      tips: ['Règle d’abord la grande aiguille, puis la petite : moins de coups donnent plus de points.', 'À la demie, la petite aiguille est juste entre deux chiffres.', 'Grande aiguille sur 3 : quinze minutes sont passées. Sur 6, c’est trente.', 'Si tu es bloqué, le point d’interrogation montre la place des aiguilles, mais il coûte des points.'],
+      tips: ['Règle d’abord la grande aiguille, puis la petite : moins de coups donnent plus de points.', 'À la demie, la petite aiguille est juste entre deux chiffres.', 'Grande aiguille sur 3 : quinze minutes sont passées. Sur 6, c’est trente.', 'Si tu es bloqué, le point d’interrogation montre la place des aiguilles, mais il coûte des points.', 'Quand la petite aiguille est entre deux chiffres, l’heure est le chiffre déjà passé : entre 3 et 4, il est encore trois heures.'],
     },
     train: {
       name: 'Le train des suites', how: 'Trouve la suite des wagons et ajoute la pièce manquante',

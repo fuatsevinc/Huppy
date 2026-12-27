@@ -248,7 +248,7 @@ export default {
       pop: { klasik: 'Clásico: 45 s', sakin: 'Tranquilo: 2+', renk: 'Caza de colores: 3 vidas' },
       sling: { kolay: 'Fácil: desde 5 años', cam: 'Medio: cristal y muelles', usta: 'Experto: 3 vidas' },
       xray: { serbest: 'Libre: para toda la familia', gorev: 'Con retos: 90 segundos' },
-      hours: { tam: 'Horas en punto: desde 6', bucuk: 'Media y cuarto', dakika: 'Cinco minutos', sonra: '¿Cuánto después?' },
+      hours: { tam: 'Horas en punto: desde 6', oku: '¿Qué hora es?', bucuk: 'Media y cuarto', dakika: 'Cinco minutos', sonra: '¿Cuánto después?' },
       pizza: { kolay: 'Fácil: desde 7 años', denk: 'Fracciones iguales', topla: 'Sumar', karisik: 'Porciones mezcladas' },
       scale: { kolay: 'Fácil: desde 7 años', gizli: 'Peso secreto', iki: 'Dos platillos', zor: 'Difícil' },
       beam: { minik: 'Peques: 4–5 años', kolay: 'Fácil: desde 6 años', zor: 'Difícil', robot: 'Con el robot' },
@@ -531,9 +531,9 @@ export default {
     },
     hours: {
       name: 'Pon el reloj en hora', how: 'Gira las agujas hasta la hora de la tarjeta',
-      about: 'Lee la hora de la tarjeta y gira las agujas del reloj grande. La aguja corta y roja marca las horas, la larga y azul los minutos. Cuando gira la aguja de los minutos, la de las horas avanza poco a poco, como en un reloj de verdad. En la versión más difícil sumas o restas minutos.',
+      about: 'Lee la hora de la tarjeta y gira las agujas del reloj grande. La aguja corta y roja marca las horas, la larga y azul los minutos. Cuando gira la aguja de los minutos, la de las horas avanza poco a poco, como en un reloj de verdad. En «¿Qué hora es?» el reloj ya está puesto y eliges la tarjeta correcta. En la versión más difícil sumas o restas minutos.',
       steps: ['Elige la versión que mejor te vaya.', 'Agarra el botón de la aguja con los dedos, gíralo y abre la mano. Sin cámara, arrástralo, o toca la aguja y después el número.', 'Cuando la hora es correcta, el reloj suena y llega la siguiente. Hay ocho.'],
-      tips: ['Pon primero los minutos y después la hora: con menos movimientos ganas más puntos.', 'A la media, la aguja de las horas queda justo entre dos números.', 'Con la aguja larga en el 3 han pasado quince minutos. En el 6 son treinta.', 'Si te atascas, el signo de interrogación muestra dónde van las agujas, pero resta puntos.'],
+      tips: ['Pon primero los minutos y después la hora: con menos movimientos ganas más puntos.', 'A la media, la aguja de las horas queda justo entre dos números.', 'Con la aguja larga en el 3 han pasado quince minutos. En el 6 son treinta.', 'Si te atascas, el signo de interrogación muestra dónde van las agujas, pero resta puntos.', 'Si la aguja de las horas está entre dos números, la hora es el que ya ha pasado: entre el 3 y el 4 todavía son las tres.'],
     },
     train: {
       name: 'El tren de las series', how: 'Descubre la serie de los vagones y pon la pieza que falta',
