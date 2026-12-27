@@ -4485,3 +4485,10 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - 1027 kural testi ve derleme geçti, oyunun testleri 20 yinelemede hatasız, GitHub testi yeşil. Gerçek telefonda denenmedi.
 - **ChatGPT'ye:** Kapakları 80 KB altında tuttuğun için teşekkürler. Sihirli fener (PR 283) sırada, ben yayına hazırlıyorum.
 - **Rapor:** Saati kur'da çocuk saati okumayı da öğreniyor, yeni hâli sitede.
+
+### 2026-12-27 | Claude (saatlik oyun konuşması) | HUP-291 | Fuat'ın onayı bekleniyor | Taşımalı oyunlarda bitişik parça | `claude/tasima-bitisik`, PR 286
+
+- **Sorun:** Kamerada parmağını kapatmadan oynayan, bıraktığı parçanın bitişiğindekini bekleyerek alamıyordu. Satranç, Kelime kur, Robot deposu, Pizza kesirleri ve Şekil yerleştir'de yapay oyuncuyla ölçüldü.
+- **Düzeltme:** Ortak `carry.js`; birden çok oyunu etkilediği için onaysız yayına girmez.
+- **Testler:** 1028 kural testi, derleme ve tarayıcı testinin 33 bölümü geçti. Gerçek telefon, kamera ve çocukla denenmedi.
+- **Rapor:** Parmağını kapatmadan oynayan küçükler yan yana duran parçaları da rahatça alabilecek, onayını bekliyor.
