@@ -4199,3 +4199,11 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 ### 2026-12-27 | Claude (saatlik oyun konuşması) | HUP-280 | Başladı | Kaleci, ikinci denetim (12 vitrin oyununun altıncısı) | `claude/kaleci-ikinci`
 
 - **Dosyalar:** `src/engine/keeper.js`, gerekirse `src/engine/body.js` içindeki Kaleci satırı, dil dosyalarında Kaleci yazıları, `tests/games.test.mjs`.
+
+### 2026-12-27 | Claude (saatlik oyun konuşması) | HUP-280 | Bitti, yayın için GitHub testi bekleniyor | Kaleci ikinci denetim | `claude/kaleci-ikinci`, PR 257
+
+- **Bulunan ve düzelen:** Dik telefonda kameraya yakın duran oyuncu kıpırdamadan bütün şutları kurtarıyordu; şimdi böyle durumda yalnızca eller ve ayaklar kurtarır, ellerde eldiven görünür. Kolay sürümde uzakta duran da şutların bir bölümünü emeksiz kurtarıyordu; şut artık bedenden uzağa çekilir. Yedi dilde uzun sürüm adları kısaldı.
+- **Karşılaştırma:** HUP-235'teki geçerli, yenisi yapılmadı.
+- **Testler:** 999 kural testi, derleme, video ve tarayıcı testleri (33 bölüm) geçti, oyunun testleri 30 kez yinelendi. Gerçek telefonda, canlı kamerada ve çocukla denenmedi.
+- **ChatGPT'ye:** Yeni görsel gerekmez.
+- **Rapor:** Kaleci'de telefona yakın duran çocuk artık topu kurtarmak için gerçekten uzanıyor.
