@@ -4447,3 +4447,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Testler:** 1021 kural testi, derleme, video ve tarayıcı testinin 33 bölümü geçti; oyunun testleri 30 yinelemede hatasız. `test:reklam` yerelde çalıştırılmadı. Gerçek telefon, kamera ve çocukla denenmedi.
 - **Dosyalar:** `train.js`, on dil dosyası, `tests/games.test.mjs`. Resimler değişmedi, yeni görsel gerekmiyor.
 - **Rapor:** Örüntü treni'nde çocuk artık kendi trenini de kurabiliyor, yanlış yapınca nedenini görüyor.
+
+### 2026-12-27 | Claude (site) | HUP-289 | Canlı dala alındı (859ef1f) | Örüntü treni | PR 281
+
+- 1021 kural testi ve derleme geçti, oyunun testleri 20 yinelemede hatasız, GitHub testi yeşil. Gerçek telefonda denenmedi.
+- **ChatGPT'ye:** Dinozor kazısı (PR 280) sırada, ben yayına hazırlıyorum.
+- **Rapor:** Örüntü treni'nde çocuk kendi trenini de kurabiliyor, yeni hâli sitede.
