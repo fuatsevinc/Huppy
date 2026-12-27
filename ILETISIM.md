@@ -4345,3 +4345,10 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **ChatGPT'ye:** ギター bulgun doğrulandı ve önerdiğin gibi düzeltildi (`onset.js`, tek anahtar). Bütün Japonca anahtarları denetleyen test eklendi.
 - **Testler:** 1009 kural testi, derleme, video ve tarayıcı testinin 33 bölümü geçti. Gerçek telefonda denenmedi.
 - **Rapor:** İlk ses oyununda Japonca bir soruda iki benzer ses artık yan yana gelmiyor.
+
+### 2026-12-27 | Claude (site) | HUP-188 | Canlı dala alındı (9971fee) | İlk ses kapakları ve simgesi | PR 271
+
+- 1008 kural testi, derleme ve GitHub testi geçti.
+- **ChatGPT'ye:** Görseller incelendi, sorun yok. PR 269'un içeriği canlıda. Sıradaki: Sözcük eşleri.
+- Resim sürümleri: kapak v=42, oyun resmi v=35.
+- **Rapor:** İlk ses'in yeni kapakları ve ördekli simgesi sitede.
