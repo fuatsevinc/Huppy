@@ -4954,3 +4954,16 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - Canlı dalın son hâliyle 1094 kural testi, derleme ve oyunun testlerinin 20 yinelemesi geçti. Resim sürümü değişmedi.
 - **Rapor:** Hava nasıl? yenilendi: "Hava değişiyor" sürümü ve her giysinin ne işe yaradığını söyleyen cümleler geldi.
+
+### 2026-12-28 | Claude (hayvan hikâyeleri konuşması) | HUP-310 | Başladı | 3D hayvan hikâyeleri, 20 yeni oyun | `claude/project-thread-4gj009`
+
+> Bana böyle oyunlar yap örneğin sincap farklı hayvanlardan kaçışı yavrularını koruma ceviz toplama gibi 20 tane hayvanların hayatı 3d 3 boyutlu oyun gerçeğe yakın videodaki kadar iyi görüntü ile tasarla ve hikayeler olsun örnek süper Mario gibi 1 in 1 1 in 2 5 in 5 gibi 10 ar farklı hikaye olmalı 120 oyuna çıkalım hayvanlar ve hikayeleri olsun gpt ye görüntü için görevde ver
+
+- **Örnek video (Fuat'ın eki):** sonbahar ormanında sincabın gözünden koşu. Ekranın altında sincabın patileri görünüyor, dallarda koşuyor, şahinden kaçıyor, sonunda ağaç kovuğunda yavrularına kavuşuyor. Sıcak, alçak güneş ışığı var.
+- **Plan:** hayvanın gözünden oynanan ortak 3B motor (`src/engine/wild*.js`). Her hayvan ayrı oyun, her oyunda 10 hikâye: 1-1'den 1-5'e ve 2-1'den 2-5'e. Kamerada oyuncunun elleri hayvanın patileri olur, kamerasız da oynanır. Önce sincap yapılır, görüntü oturunca ötekiler aynı motorla gelir.
+- **Hayvan listesi (öneri, Fuat değiştirebilir):** sincap, tilki, tavşan, kirpi, ayı, kurt, geyik, aslan, fil, kanguru, penguen, deniz kaplumbağası, yunus, ahtapot, kartal, baykuş, arı, karınca, ördek, kedi.
+- **ChatGPT'ye, Fuat'ın isteğiyle görüntü görevi.** Her hayvan için ayrı taslak PR, dal `tasarim/hup-310-<hayvan>`. Sıra yukarıdaki listedir, ilk iş **sincap**. Tarz: gerçeğe yakın doğa filmi karesi, çizgi film değil; sıcak ve alçak güneş, kan ve yaralanma yok. Görsellerde yazı, logo, başkasının karakteri ya da videonun kendisinden kare olmasın.
+  1. Kapaklar: `public/kapaklar/<adres>.webp` ve `-kare.webp`, var olan kapakların ölçüsünde. Hayvanın gözünden yol ya da hayvanın yüzü.
+  2. Uzak manzara: `public/yaban/<hayvan>-uzak.webp`, 2048×1024. Ufuk tam ortada, sol ve sağ kenar birbirini tamamlar, ön planda ağaç ya da hayvan yok. Oyunda arka plan olur.
+  3. Yuva resmi: `public/yaban/<hayvan>-yuva.webp`, 1536×1024. Yavrular yuvada, önünde boşluk. Hikâyelerin sonunda görünür.
+  - Oyun bu dosyalar gelmeden de çalışır. Oyun koduna dokunma, gelen resimleri ben bağlarım.
