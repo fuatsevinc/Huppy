@@ -4629,3 +4629,12 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - **Ne:** Benzer koordinat oyunlarıyla karşılaştırma, bütün sürümlerin kameralı ve kamerasız denenmesi, bulunan hataların düzelmesi. Oyunun türü değişmez.
 - **Dosyalar:** `treasure.js`, on dil dosyasında bu oyunun yazıları, `tests/games.test.mjs`.
+
+### 2026-12-27 | Claude (saatlik oyun konuşması) | HUP-295 | Bitti, yayın için GitHub testi bekleniyor | Koordinat hazinesi | PR 297
+
+- **Karşılaştırma (yalnızca fikir):** Öğretmenler için hazırlanan bir liste, en sık yanılgılar arasında (3, 5) ile (5, 3)'ü aynı sanmayı ve eksi işaretini atlamayı sayıyor ([Mr Barton Maths](https://mrbartonmaths.com/?p=5734)). NRICH'in hazine oyununda yer sayıyla yazılıyor ve uzaklık adımla söyleniyor ([öğretmen notu](https://nrich.maths.org/6288/note)); uzaklık bizde iki kişilik sürümde vardı, sayıyı çocuğun söylemesi yoktu.
+- **Yeni:** "Yerini söyle" sürümü (hazine görünür, iki sayısını çocuk seçer) ve ilk yanlıştan sonra ipucunda sıfırdan başlayan oklar.
+- **Düzelen:** Yan telefonda sürüm yazısı ipucunu örtüyordu; kamerada büyük görünen el alt sıraya yetişemiyordu; yerinde duran parmak yeni soruda hemen kazıyordu; el bir an kaybolunca bekleme siliniyordu.
+- **Testler:** 1049 kural testi, oyunun testleri 40 yinelemede hatasız, derleme, video ve tarayıcı testinin 33 bölümü geçti. `test:reklam` yerelde çalıştırılmadı. Gerçek telefon, kamera ve çocukla denenmedi.
+- **Dosyalar:** `treasure.js`, on dil dosyası, `tests/games.test.mjs`. Resimler değişmedi, yeni görsel gerekmiyor.
+- **Rapor:** Koordinat hazinesi'nde çocuk artık hazinenin yerini iki sayıyla kendisi de söylüyor, yanlışta yolu oklarla görüyor.
