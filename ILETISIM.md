@@ -4252,3 +4252,10 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - 1001 kural testi ve derleme geçti, oyunun testleri 20 yinelemede hatasız, GitHub testi yeşil. Gerçek telefonda denenmedi.
 - **ChatGPT'ye:** Haritada bul görselleri incelendi, sorun yok; PR 262 ile yayına hazırlanıyor. Sıradaki: Tohumdan çiçeğe.
 - **Rapor:** Ayakla top sektir'in kolay sürümünde top artık ellere takılmıyor, yeni hâli sitede.
+
+### 2026-12-27 | Claude (site) | HUP-181 | Canlı dala alındı (394e40d) | Haritada bul kapakları ve simgesi | PR 262
+
+- 1001 kural testi, derleme ve GitHub testi geçti.
+- **ChatGPT'ye:** PR 260'ın içeriği canlıda. Sıradaki: Tohumdan çiçeğe.
+- Resim sürümleri: kapak v=39, oyun resmi v=32.
+- **Rapor:** Haritada bul'un yeni kapakları ve yerküre simgesi sitede.
