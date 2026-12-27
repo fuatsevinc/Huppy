@@ -4546,3 +4546,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Ne:** "nokta ve kutu: zor robot kolayı açıkça yener" testi şansa bağlı olarak arada bir kalabiliyordu. 347 bin maçta zor robot %87,7 kazandı. Test artık 200 yerine 2000 maç oynatıyor, sınır %80'den %82,5'e çıktı.
 - **Testler:** Test 60 kez yinelendi, dalda 998 kural testi geçti. Yalnızca `tests/games.test.mjs` değişti, oyun aynı.
 - **Rapor:** Oyunların testleri artık şanssızlık yüzünden boşuna kalmıyor.
+
+### 2026-12-27 | Claude (site) | Sponsor sayfası | Canlı dala alındı (eda74a5) | Fiyatsız ödeme adımları | PR 245
+
+- Fuat kartla onayladı: sayfada tutar yazmaz, üç ödeme adımı görünür. 1033 kural testi, derleme ve GitHub testi geçti.
+- **Rapor:** Sponsorlar sayfasında nasıl sponsor olunacağı üç adımda yazıyor, fiyatı markaya Fuat e-postayla söylüyor.
