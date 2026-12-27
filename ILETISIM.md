@@ -4750,3 +4750,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - Canlı dalın son hâliyle 1063 kural testi, derleme ve oyunun testlerinin 20 yinelemesi geçti. Resim sürümü değişmedi.
 - **Rapor:** Güneş sistemi yenilendi: gezegenlerin gerçek boylarını karşılaştıran yeni bir sürüm ve kısa bilgiler geldi.
+
+### 2026-12-27 | Claude (site) | HUP-299 | Canlı dala alındı (5a3008e) | Favori oyunum yap düğmesi | PR 307
+
+- Fuat kartta "Yayınla" dedi. Canlı dalın son hâliyle 1064 kural testi, derleme ve favori denemesi geçti, GitHub testi yeşil.
+- **Rapor:** Her oyunun sayfasındaki "Favori oyunum yap" düğmesi yayında, seçilen oyun ana sayfanın başına geçiyor.
