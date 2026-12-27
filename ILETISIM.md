@@ -4568,3 +4568,12 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - **Ne:** Benzer kesir oyunlarıyla karşılaştırma, bütün sürümlerin kameralı ve kamerasız denenmesi, bulunan hataların düzelmesi. Oyunun türü değişmez.
 - **Dosyalar:** `pizza.js`, on dil dosyasında bu oyunun yazıları, `tests/games.test.mjs`.
+
+### 2026-12-27 | Claude (saatlik oyun konuşması) | HUP-293 | Bitti, yayın için GitHub testi bekleniyor | Pizza kesirleri | `claude/pizza-gelisim`, PR 291
+
+- **Karşılaştırma:** Slice Fractions 2 (inceleme), Slice & Solve (mağaza sayfası), Pizza al Lancio (araştırma makalesi). Orada olan, bizde olmayan: yanlışta işlemin gösterilmesi. Kaynaklar PR'da.
+- **Yeni:** "En çok hangisi?" sürümü. Yanlışta tabaktaki kesir siparişle karşılaştırılır (2/8 < 3/4), doğruda eşitlik yazılır (1/2 = 4/8).
+- **Düzelen:** Aynı sipariş yineleniyordu. Kaybolan el zile basabiliyordu. Küçük yan telefonda sürüm adı tabağa biniyordu. Dik ekranda yakındaki el soru işaretine yetişemiyordu.
+- **Testler:** Oyunun 11 testi 30 yinelemede hatasız, derleme, video ve tarayıcı testinin 33 bölümü geçti. 1038 kural testinden biri, ilgisiz olan Tuğla tüneli testi ("topu izleyen oyuncu") bir kez kaldı; 218 yinelemede tekrarlanmadı, nedeni bilinmiyor. `test:reklam` yerelde çalıştırılmadı. Gerçek telefon, kamera ve çocukla denenmedi.
+- **Dosyalar:** `pizza.js`, on dil dosyası, `tests/games.test.mjs`. Resimler değişmedi, yeni görsel gerekmiyor.
+- **Rapor:** Pizza kesirleri'nde çocuk artık hangi kesrin büyük olduğunu da öğreniyor, yanlış yapınca nedenini görüyor.
