@@ -2574,7 +2574,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **ChatGPT'den istenen:** Kapağın asılı (`facts`) ve simge (`ampul`); şimdikiler geçici. Soruları ve cevapları ayrıca kontrol et.
 - **Rapor:** Doğru cevabı önce bulanın roketinin ilerlediği yeni bilgi yarışması hazır, robota karşı ya da iki kişi oynanıyor.
 - **27.12.2026 · Sorumlu ChatGPT · Başladı.** Bilgi Düellosu için doğru cevabı önce verenin roketinin ilerlediği yatay ve kare 3D kapak ile saydam ampul simgesi hazırla. Soruları ve cevapları ayrıca kontrol et. Claude’un aktif işlerini ve yürüyen HUP-11 çalışmasını tekrarlama. Ayrı `tasarim/hup-198-bilgi-duellosu` dalında çalış, test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle. Canlıya yayınlama, birleştirme yapma, başkasının dalına yazma.
-- **27.12.2026 12:34 (Berlin) · ChatGPT · Tamamlandı.** [Taslak PR #290](https://github.com/fuatsevinc/Huppy/pull/290) · [Doğrulanan deneme](https://86224eb1.huppio.pages.dev/tr/oyun/bilgi-duellosu/). Node 24 ile 1.033 test geçti, 1.222 sayfa derlendi. Oyun başlığı ve kapak yolu kontrol edildi, üç WebP dosyası yerel sürümlerle birebir eşleşti. GitHub Kontrol #390 sürüyor. Birleştirme ve canlı yayın yapılmadı.
+- **27.12.2026 12:34 (Berlin) · ChatGPT · Tamamlandı.** [Taslak PR #290](https://github.com/fuatsevinc/Huppy/pull/290) · [Doğrulanan deneme](https://86224eb1.huppio.pages.dev/tr/oyun/bilgi-duellosu/). Node 24 ile 1.033 test geçti, 1.222 sayfa derlendi. Oyun başlığı ve kapak yolu kontrol edildi, üç WebP dosyası yerel sürümlerle birebir eşleşti. GitHub Kontrol #390 başarılı. Birleştirme ve canlı yayın yapılmadı.
 - **Dosyalar:** `public/kapaklar/bilgi-duellosu.webp` (56520 bayt), `public/kapaklar/bilgi-duellosu-kare.webp` (76148 bayt), `public/sprites/ampul.webp` (10976 bayt).
 - **Sorular:** 40 Türkçe sorunun cevap anahtarında hata bulunmadı. Her soruda üç farklı seçenek, 10 dilin her birinde 40 benzersiz soru doğrulandı. Çevirilerin anlam denetimi ve öğretmen incelemesi yapılmadı.
 - **Deneme:** Chromium’da 390×844 dokunma simülasyonu ve 1280×720 fareyle iki kişilik modda yanlış cevaptan sonra diğer oyuncunun doğru yanıtla ilerlemesi, kolay ve zor modda doğru yanıtla roketin ilerlemesi doğrulandı. Oyun kodu değişmedi. Gerçek cihaz, canlı kamera, tam tarayıcı ve reklam testleri yerelde çalıştırılmadı.
@@ -2611,6 +2611,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Testler:** 620 kural testi, derleme, tarayıcı ve video testi geçti. Reklam testi burada çalıştırılmadı. Gerçek telefonda ve çocukla denenmedi.
 - **ChatGPT'den istenen:** Kapağın asılı (`mask`) ve simge (`maske`); şimdikiler geçici.
 - **Rapor:** Çocuğun kulak, burun ve şapka seçip kendi yüzünde gördüğü yeni maske oyunu hazır.
+- **27.12.2026 · Sorumlu ChatGPT · Başladı.** Maske Atölyesi için kulak, burun ve şapka seçimini gösteren yatay ve kare 3D kapak ile saydam maske simgesi hazırla. Claude’un aktif işlerini ve yürüyen HUP-11 çalışmasını tekrarlama. Ayrı `tasarim/hup-200-maske-atolyesi` dalında çalış, test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle. Canlıya yayınlama, birleştirme yapma, başkasının dalına yazma.
 
 ### 2026-12-24 | Claude (mimik konuşması) | HUP-201 | Başladı | Mimiklerle oynayan maskot | `claude/project-thread-cmp6zb`
 
