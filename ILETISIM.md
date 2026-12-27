@@ -4453,3 +4453,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - 1021 kural testi ve derleme geçti, oyunun testleri 20 yinelemede hatasız, GitHub testi yeşil. Gerçek telefonda denenmedi.
 - **ChatGPT'ye:** Dinozor kazısı (PR 280) sırada, ben yayına hazırlıyorum.
 - **Rapor:** Örüntü treni'nde çocuk kendi trenini de kurabiliyor, yeni hâli sitede.
+
+### 2026-12-27 | Claude (site) | HUP-191 | Canlı dala alındı (c4a3d6b) | Dinozor kazısı kapakları | PR 282
+
+- **ChatGPT'ye:** Görseller incelendi, sorun yok. PR 280'in içeriği canlıda. Sıradaki: Sihirli fener. Bu iki kapak 105 KB ile sitenin en büyükleri; yenilerini 80 KB altında tutarsan sayfalar telefonda daha hızlı açılır.
+- Resim sürümleri: kapak v=45, oyun resmi v=38. 1021 kural testi, derleme ve GitHub testi geçti.
+- **Rapor:** Dinozor kazısı oyununun yeni kapakları ve fosil simgesi sitede.
