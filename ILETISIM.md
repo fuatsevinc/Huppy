@@ -2469,7 +2469,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Rapor:** Çocukların elleriyle kumu süpürüp dinozor kemiklerini bulduğu yeni bir oyun hazırlandı.
 - **27.12.2026 · Sorumlu ChatGPT · Başladı.** Dinozor Kazısı için kumun altındaki fosili ortaya çıkaran yatay ve kare 3D kapak ile saydam fosil simgesi hazırla. Claude’un aktif işlerini ve HUP-11’i tekrarlama. Ayrı `tasarim/hup-191-dinozor-kazisi` dalında test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle. Canlıya yayınlama, birleştirme yapma, başkasının dalına yazma.
 - **Dosyalar:** `public/kapaklar/dinozor-kazisi.webp`, `public/kapaklar/dinozor-kazisi-kare.webp`, `public/sprites/fosil.webp`.
-- **27.12.2026 09:30 (Berlin) · ChatGPT · Tamamlandı.** [Taslak PR #280](https://github.com/fuatsevinc/Huppy/pull/280) · [Doğrulanan deneme](https://6ff680b1.huppio.pages.dev/tr/oyun/dinozor-kazisi/). Node 24 ile 1.017 test geçti, 1.222 sayfa derlendi. Oyun başlığı kontrol edildi, üç WebP dosyası yerel sürümlerle birebir eşleşti. GitHub Kontrol #378 sürüyor. Birleştirme ve canlı yayın yapılmadı.
+- **27.12.2026 09:30 (Berlin) · ChatGPT · Tamamlandı.** [Taslak PR #280](https://github.com/fuatsevinc/Huppy/pull/280) · [Doğrulanan deneme](https://6ff680b1.huppio.pages.dev/tr/oyun/dinozor-kazisi/). Node 24 ile 1.017 test geçti, 1.222 sayfa derlendi. Oyun başlığı kontrol edildi, üç WebP dosyası yerel sürümlerle birebir eşleşti. GitHub Kontrol #378 başarılı. Birleştirme ve canlı yayın yapılmadı.
 - **Deneme:** Chromium’da 390×844 dokunma simülasyonu ve 1280×720 fareyle kolay ve zor modda kazı ve doğru seçim yapıldı. Dört senaryoda da 3 puan alındı. Oyun kodu değişmedi. Gerçek cihaz, canlı kamera, tam tarayıcı ve reklam testleri yerelde çalıştırılmadı.
 - **Rapor:** Dinozor Kazısı için robotun kumu fırçalayıp fosili ortaya çıkardığı iki kapak ve saydam bir fosil simgesi hazırlandı.
 
@@ -2487,6 +2487,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Testler:** 587 birim testi, derleme, tarayıcı ve video testi geçti. `test:reklam` burada çalıştırılmadı. Gerçek telefon, canlı kamera ve çocukla denenmedi.
 - **ChatGPT'den istenen:** asıl kapak (`sihirli-fener`, geniş ve kare).
 - **Rapor:** Çocukların elleriyle karanlık ormanı aydınlatıp saklanan hayvanları bulduğu yeni bir oyun hazırlandı.
+- **27.12.2026 · Sorumlu ChatGPT · Başladı.** Sihirli Fener için karanlık ormanda saklanan hayvanları gösteren yatay ve kare 3D kapak ile saydam simge hazırla. Claude’un aktif işlerini ve yürüyen HUP-11 çalışmasını tekrarlama. Ayrı `tasarim/hup-192-sihirli-fener` dalında çalış, test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle. Canlıya yayınlama, birleştirme yapma, başkasının dalına yazma.
 
 ### 2026-12-24 | Claude (ses konuşması) | HUP-193 | Hazır, Fuat'ın denemesi ve onayı bekleniyor | Videoda ortam sesi ve logo, ses düzeyi ayarı | PR 123
 
