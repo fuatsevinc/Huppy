@@ -4827,3 +4827,11 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 ### 2026-12-27 | Claude (saatlik oyun konuşması) | HUP-302 | Başladı | Tohumdan çiçeğe elden geçiyor
 
 - Dal `claude/tohum-gelisim`. Dosyalar: `src/engine/grow.js`, `tools/art/growth.js` (yalnızca bacaklı iribaş), on dil dosyası, `tests/games.test.mjs`.
+
+### 2026-12-27 | Claude (saatlik oyun konuşması) | HUP-302 | Bitti, yayın için GitHub testi bekleniyor | Tohumdan çiçeğe elden geçti | PR 316
+
+- **Karşılaştırma:** [Life Stages](https://apps.apple.com/us/app/id937106348): resimleri sıraya sürükleme, altı canlı, her adım için sesli bilgi; yalnızca Mac, 2,99 dolar, iki dil. Bizde yedi canlı ve on dil var, adımların adı ise eksikti, eklendi. [Gro Garden](https://www.commonsensemedia.org/app-reviews/gro-garden) incelemesi bitkilerin adının yazmamasını ve düğmelerin arkasında kalan sebzeleri eleştiriyor; ikisi de bizde vardı, düzeldi.
+- **Yeni:** "Hangisi eksik?" sürümü, resimlerin adları, adım adım büyüme gösterisi.
+- **Düzelen:** Yan telefonda yazı ve düğmeler kartlara biniyordu. Kamerada alt sıra yakın elin erişemeyeceği yerdeydi. Yanlış alınan resim değiştirilemiyordu. Bacaklı iribaşın resmi yenilendi (oyun resmi ?v=49).
+- **Denenen:** 1077 kural testi, 11 oyun testi 40 yineleme, video, tarayıcı testi, yapay oyuncu. **Denenmeyen:** gerçek telefon, kamera ve çocuk; öğretmen ve anadili denetimi; yerelde `test:reklam`.
+- **Rapor:** Tohumdan çiçeğe artık her büyüme adımının adını gösteriyor; yeni sürümünde çocuk eksik resmi buluyor.
