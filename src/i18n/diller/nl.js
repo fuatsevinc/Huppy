@@ -239,7 +239,7 @@ export default {
       keeper: { klasik: 'Klassiek: 3 levens', kolay: 'Makkelijk: 4+', penalti: 'Penalty’s: 10 ballen' },
       dodge: { klasik: 'Klassiek: 3 levens', kolay: 'Makkelijk: 4+', parkur: 'Parcours: 30 obstakels' },
       fight: { klasik: 'Klassiek: 60 seconden', kolay: 'Makkelijk: vanaf 4 jaar', kombo: 'Combo: op volgorde' },
-      pose: { klasik: 'Klassiek: 3 levens', kolay: 'Makkelijk: vanaf 4 jaar', dans: 'Dans: onthoud de volgorde' },
+      pose: { klasik: 'Klassiek: 3 levens', kolay: 'Makkelijk: 4+', dans: 'Dans: onthoud de volgorde' },
       catch: { klasik: 'Klassiek: 60 seconden', liste: 'Fruitlijst: 3 levens', sakin: 'Rustig: vanaf 2 jaar' },
       pong: { klasik: 'Klassiek: 3 levens', surpriz: 'Verrassingen', cift: 'Twee spelers', sakin: 'Rustig: langzaam' },
       ball: { klasik: 'Klassiek: 3 levens', pota: 'Basket: gooi raak', cok: 'Drie ballen', sakin: 'Rustig: ballonnen' },

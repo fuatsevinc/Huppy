@@ -38,16 +38,20 @@ Object.assign(Game.prototype, {
   poseStart() {
     // Sürümler gelmeden önceki rekor klasik sürümde kalır.
     if (this.mode?.id === 'klasik') this.best = Math.max(this.best, Game.best(Game.key('pose', null, null, this.touch)));
-    return { run: 0, made: 0, last: [], left: false, phase: 'do', list: [], i: 0, dance: 0, clean: 0, slips: 0, t: 0, hinted: false };
+    return { run: 0, made: 0, last: [], left: false, phase: 'do', list: [], i: 0, dance: 0, clean: 0, slips: 0, t: 0, hinted: false, size: 1 };
   },
   // Pozu gösteren kart ve dokunarak oynarken oyuncunun boyu. Kart puanın ve düğmelerin altında kalır, kollar açılınca oyuncuya değmez.
   poseBox(left = !!this.pose_?.left) {
     const { W, H, U } = this, wide = W >= H, gap = U * .02, top = this.keeperClear(left ? 0 : W) + gap, foot = H - U * (this.keeperClear(W) > U * .2 ? .19 : .13);   // altta kayıt düğmesi durur
     const f = wide ? Math.min(H * .4, W * .22, (foot - top) / 1.62) : H * .2, w = f * 1.14, h = f * 1.62, x = left ? gap : W - w - gap, y = wide ? clamp(H / 2 - h / 2, top, foot - h) : top;
-    return { x, y, w, h, f, S: wide ? Math.min(H * .66, (W / 2 - w - gap * 2) / .55) : H * .33 };
+    return { x, y, w, h, f, S: wide ? Math.min(H * (this.keeperClear(W) > U * .2 ? W < 640 ? .5 : .58 : .66), (W / 2 - w - gap * 2) / .55) : H * .33 };
   },
+  // Kamerasız oyuncunun durduğu yer. Yatay telefonda düğmeler ortaya kadar uzanır; yukarı kalkan el altlarında kalmasın diye oyuncu biraz solda durur, boyu da kısalır.
+  poseX() { const { W, H, U } = this; return W * (W >= H && this.keeperClear(W) > U * .2 ? .4 : .5); },
+  // Oyuncunun şimdiki boyu: oynarken yaklaşır ya da uzaklaşırsa gövdesinin uzunluğundan izlenir.
+  poseSize(c, hip, dt) { const Q = this.pose_, long = Math.hypot(c.x - hip.x, c.y - hip.y) / this.S; Q.torso ||= long; if (Q.torso) Q.size += (clamp(long / Q.torso, .6, 1.6) - Q.size) * Math.min(1, dt * 3); },
   // Kameranın göremediği yere kol uzatılmaz: uçları görüntüden taşan poz seçilmez.
-  poseFits(q, hip) { const { S, W } = this; return bodyAt(q, hip.x, hip.y, S).every(p => p.x > -S * .01 && p.x < W + S * .01); },
+  poseFits(q, hip) { const { W } = this, S = this.S * this.pose_.size; return bodyAt(q, hip.x, hip.y, S).every(p => p.x > -S * .01 && p.x < W + S * .01); },
   posePick(level, hip, only = false) {
     const Q = this.pose_, all = POSES.flatMap((q, n) => { const z = { ...REST, ...q, n }; return [z, flip(z)]; }).filter(z => (only ? z.level === level : z.level <= level) && this.poseFits(z, hip));
     // Son üç poz hemen geri gelmez. Dar yerde seçenek kalmazsa yalnızca bir önceki elenir.
@@ -63,7 +67,7 @@ Object.assign(Game.prototype, {
   // Kart, kenara yakın duran oyuncunun üstüne gelmesin diye öbür yana geçer.
   poseSide(hip) { const Q = this.pose_, { W } = this; if (hip.x > W * (Q.left ? .45 : .58)) Q.left = true; else Q.left = false; },
   pose(dt) {
-    const { S, body: { p } } = this, R = this.poseRules(), Q = this.pose_ ||= this.poseStart(), hip = mid(p[23], p[24]), c = mid(p[11], p[12]); this.stars = this.mode?.stars;
+    const { S, body: { p } } = this, R = this.poseRules(), Q = this.pose_ ||= this.poseStart(), hip = mid(p[23], p[24]), c = mid(p[11], p[12]); this.stars = this.mode?.stars; if (!this.touch) this.poseSize(c, hip, dt);
     if (R.dances) { this.poseDance(dt, R, Q, hip, c); return; }
     this.next -= dt; if (this.next > 0) return;
     if (!this.want) {
@@ -118,7 +122,7 @@ Object.assign(Game.prototype, {
   },
   // Eksik uzvun gitmesi gereken yer oyuncunun kendi üstünde kesik çizgiyle görünür, uçtaki halka hedefi gösterir.
   poseGhost(x, R, Q) {
-    const { S, body } = this, p = body?.p; if (!p || !this.good || Q.t < (R.ghost ?? 0) || this.keep > 0) return; x.save(); x.setLineDash([S * .03, S * .035]);
+    const { body } = this, S = this.S * Q.size, p = body?.p; if (!p || !this.good || Q.t < (R.ghost ?? 0) || this.keep > 0) return; x.save(); x.setLineDash([S * .03, S * .035]);
     for (const [i, j, l1, l2] of CHAINS) {
       if (this.good[i][1] && this.good[j][1]) continue; const [a, , from, , side] = LIMBS[i], b = LIMBS[j][0], at = (o, d, l) => ({ x: o.x + Math.sin(d * Math.PI / 180) * l * S * side, y: o.y + Math.cos(d * Math.PI / 180) * l * S }), o = p[from], m = at(o, this.want[a], l1), e = at(m, this.want[b], l2);
       for (const [c, w] of [[INK, .034], ['#ffcb2e', .02]]) { x.strokeStyle = c; x.lineWidth = S * w; x.beginPath(); x.moveTo(o.x, o.y); x.lineTo(m.x, m.y); x.lineTo(e.x, e.y); x.stroke(); }

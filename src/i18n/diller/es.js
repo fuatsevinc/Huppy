@@ -239,7 +239,7 @@ export default {
       keeper: { klasik: 'Clásico: 3 vidas', kolay: 'Fácil: 4+', penalti: 'Penaltis: 10 tiros' },
       dodge: { klasik: 'Clásico: 3 vidas', kolay: 'Fácil: 4+', parkur: 'Circuito: 30 obstáculos' },
       fight: { klasik: 'Clásico: 60 segundos', kolay: 'Fácil: desde 4 años', kombo: 'Combo: en orden' },
-      pose: { klasik: 'Clásico: 3 vidas', kolay: 'Fácil: desde 4 años', dans: 'Baile: recuerda el orden' },
+      pose: { klasik: 'Clásico: 3 vidas', kolay: 'Fácil: 4+', dans: 'Baile: recuerda el orden' },
       catch: { klasik: 'Clásico: 60 segundos', liste: 'Lista de frutas: 3 vidas', sakin: 'Tranquilo: desde 2 años' },
       pong: { klasik: 'Clásico: 3 vidas', surpriz: 'Sorpresas', cift: 'Dos jugadores', sakin: 'Tranquilo: lento' },
       ball: { klasik: 'Clásico: 3 vidas', pota: 'Canasta: encesta', cok: 'Tres pelotas', sakin: 'Tranquilo: globos' },

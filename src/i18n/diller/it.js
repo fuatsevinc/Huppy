@@ -239,7 +239,7 @@ export default {
       keeper: { klasik: 'Classico: 3 vite', kolay: 'Facile: 4+', penalti: 'Rigori: 10 tiri' },
       dodge: { klasik: 'Classico: 3 vite', kolay: 'Facile: 4+', parkur: 'Percorso: 30 ostacoli' },
       fight: { klasik: 'Classico: 60 secondi', kolay: 'Facile: da 4 anni', kombo: 'Combo: in ordine' },
-      pose: { klasik: 'Classico: 3 vite', kolay: 'Facile: da 4 anni', dans: 'Ballo: ricorda l’ordine' },
+      pose: { klasik: 'Classico: 3 vite', kolay: 'Facile: 4+', dans: 'Ballo: ricorda l’ordine' },
       catch: { klasik: 'Classico: 60 secondi', liste: 'Lista della frutta: 3 vite', sakin: 'Tranquillo: da 2 anni' },
       pong: { klasik: 'Classico: 3 vite', surpriz: 'Sorprese', cift: 'Due giocatori', sakin: 'Palla lenta' },
       ball: { klasik: 'Classico: 3 vite', pota: 'Canestro: fai centro', cok: 'Tre palle', sakin: 'Palloncini lenti' },
