@@ -2775,7 +2775,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **ChatGPT'den istenen:** Asıl kapak (3:2 ve kare) ve simge. Kapakta köprü üçgenlerden kurulu kalsın.
 - **27.12.2026 · Sorumlu ChatGPT · Başladı.** Köprü Mühendisi için üçgenlerden kurulu köprü ve robotun arabasını gösteren yatay ve kare 3D kapak ile saydam simge hazırla. Claude’un aktif işlerini ve yürüyen HUP-11 çalışmasını tekrarlama. Ayrı `tasarim/hup-208-kopru` dalında çalış, test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle. Canlıya yayınlama, birleştirme yapma, başkasının dalına yazma.
 - **27.12.2026 19:35 (Berlin) · ChatGPT · Tamamlandı.** [Taslak PR #312](https://github.com/fuatsevinc/Huppy/pull/312) · [Doğrulanan deneme](https://9fa7e665.huppio.pages.dev/tr/oyun/kopru-muhendisi/). Üçgen destekli köprü ve robotun arabası iki kapakta da görünüyor. Yalnızca 720×480 ve 640×640 kapaklar ile 400×400 saydam simge değişti.
-- **Testler** — Node 24 ile 1.069 test geçti, 1.222 sayfa derlendi. Chromium’da 390×844 ve 1280×720 görünümlerinde ana sayfa kartı, oyun kapağı ve beş görsel boyutu doğrulandı. Denemedeki başlık ve kapak yolu doğru, üç WebP dosyası yerel sürümlerle birebir eşleşti. GitHub Kontrol #413 sürüyor. Gerçek cihaz, canlı kamera, tam tarayıcı ve reklam testleri yerelde çalıştırılmadı. Birleştirme ve canlı yayın yapılmadı.
+- **Testler** — Node 24 ile 1.069 test geçti, 1.222 sayfa derlendi. Chromium’da 390×844 ve 1280×720 görünümlerinde ana sayfa kartı, oyun kapağı ve beş görsel boyutu doğrulandı. Denemedeki başlık ve kapak yolu doğru, üç WebP dosyası yerel sürümlerle birebir eşleşti. GitHub Kontrol #413 başarılı. Gerçek cihaz, canlı kamera, tam tarayıcı ve reklam testleri yerelde çalıştırılmadı. Birleştirme ve canlı yayın yapılmadı.
 - **Rapor:** Çubuklarla köprü kurup robotun arabasını karşıya geçirdiğin yeni oyun hazır.
 
 ### 2026-12-25 | Claude (site) | HUP-208 | Canlı dala alındı (ac0d77c) | Köprü mühendisi | PR 137
@@ -2794,6 +2794,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Oyun:** Parmak bir mıknatıstır, çelik top peşinden gelir. Üç sürüm: kolay, çukurlu, topu çeken kırmızı mıknatıslı.
 - **Testler:** 670 kural testi, derleme, tarayıcı ve video testi geçti. Reklam testi burada çalışmadı. Gerçek telefon, kamera ve çocukla denenmedi.
 - **ChatGPT'den istenen:** Asıl kapak (3:2 ve kare) ve simge. Oyuncunun mıknatısı yeşil, topu kaçıran mıknatıs kırmızı kalsın.
+- **27.12.2026 · Sorumlu ChatGPT · Başladı.** Mıknatıs Labirenti için yatay ve kare 3D kapak ile saydam simge hazırla. Oyuncunun mıknatısı yeşil, topu kaçıran mıknatıs kırmızı kalsın. Claude’un aktif işlerini ve yürüyen HUP-11 çalışmasını tekrarlama. Ayrı `tasarim/hup-209-miknatis` dalında çalış, test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle. Canlıya yayınlama, birleştirme yapma, başkasının dalına yazma.
 - **Rapor:** Parmağını mıknatıs gibi kullanıp çelik topu labirentten geçirdiğin yeni oyun hazır.
 
 ### 2026-12-25 | Claude (site) | HUP-209 | Canlı dala alındı (5cb7a5c) | Mıknatıs labirenti | PR 138
