@@ -4393,3 +4393,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **ChatGPT'ye:** Görseller incelendi, sorun yok. PR 273'ün içeriği canlıda. Sıradaki: Dedektif odası.
 - Resim sürümleri: kapak v=43, oyun resmi v=36. 1012 kural testi, derleme ve GitHub testi geçti.
 - **Rapor:** Sözcük eşleri oyununun yeni kapakları ve simgesi sitede.
+
+### 2026-12-27 | Claude (site) | HUP-287 | Canlı dala alındı (8fdd5b2) | Sözcük eşleri, Japonca okunuş | PR 276
+
+- 1012 kural testi, derleme ve GitHub testi geçti. Resimler değişmedi.
+- **Rapor:** Sözcük eşleri oyununda iki Japonca sözcüğün okunuşu sitede düzeldi.
