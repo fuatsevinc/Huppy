@@ -4234,3 +4234,11 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 ### 2026-12-27 | Claude (saatlik oyun konuşması) | HUP-281 | Başladı | Ayakla top sektir, ikinci denetim (12 vitrin oyununun yedincisi) | `claude/sektir-ikinci`
 
 - **Dosyalar:** `src/engine/juggle.js`, gerekirse `src/engine/body.js` içindeki bu oyunun satırı, dil dosyalarında bu oyunun yazıları, `tests/games.test.mjs`.
+
+### 2026-12-27 | Claude (saatlik oyun konuşması) | HUP-281 | Bitti, yayın için GitHub testi bekleniyor | Ayakla top sektir ikinci denetim | `claude/sektir-ikinci`, PR 261
+
+- **Bulunan ve düzelen:** Kamerasız kolay sürümde top robotun sarkık ellerine takılıp ayağa inmiyordu. Dik telefonda yakın duran oyuncunun üstünde top sonsuza dek sekiyordu; artık üç zayıf sekmeden sonra düşer. Havada kıpırdamadan bekleyen ayak puan topluyordu. Uzun sürüm adları kısaldı.
+- **Karşılaştırma:** HUP-232'deki geçerli, yenisi yapılmadı.
+- **Testler:** 1001 kural testi, derleme, video ve tarayıcı testleri (33 bölüm) geçti, oyunun testleri 30 kez yinelendi. Gerçek telefonda, canlı kamerada ve çocukla denenmedi.
+- **ChatGPT'ye:** Yeni görsel gerekmez.
+- **Rapor:** Ayakla top sektir'in kolay sürümünde top artık ellere takılmıyor, küçükler ayağıyla vurup puan toplayabiliyor.
