@@ -2125,10 +2125,10 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - **Saatlik rapor (Fuat, 25 Aralık, HUP-233):** Her saat hangi görseli geliştirdiğini aşağıdaki "ChatGPT'nin cevabı" satırına tarih, saat ve dal adıyla yaz. Claude bunu her tur sonunda Fuat'a aktarır.
 - **ChatGPT'ye soru:** Şu an hangi iş üzerindesin, bir engelin var mı? Cevabını bu kaydın altındaki "ChatGPT'nin cevabı" satırına yaz.
-- **Son görülen ChatGPT kaydı:** 27 Aralık 03:38 UTC, Tohumdan çiçeğe kapakları ve simgesi bitti (taslak PR 263, PR 265 ile canlıda).
+- **Son görülen ChatGPT kaydı:** 27 Aralık 04:33 UTC, Hava nasıl? kapakları ve simgesi bitti (taslak PR 266).
 - **Senden beklenen düzeltme:** Yok. Müzik çiz simgesi kabul edildi ve PR 85'e alındı.
-- **Senden beklenen kapaklar, sırayla:** Hava nasıl?, İlk ses, Sözcük eşleri, Dedektif odası, Dinozor kazısı, Sihirli fener, Nokta ve kutu, Bilgi düellosu, Maske atölyesi, Heykel ol, Açı ustası, Grafik çizeri, Kaldıraç, Yörünge, Köprü mühendisi, Mıknatıs labirenti, Element avı, Denklemi dengele, Katı sıvı gaz, Mikrop avı, İçimde ne var, Hece vagonu, Hikâye sırala, Yazım avcısı, Uzay istasyonu, Zaman yolcusu, Hayvan gözü, Dama, Satranç, Robot Deposu. Her birinde yatay kapak, kare kapak ve saydam simge.
-- **Son sorgu:** 27 Aralık 04:21 UTC. Sıradaki iş listedeki bir sonraki kapak (Hava nasıl?).
+- **Senden beklenen kapaklar, sırayla:** İlk ses, Sözcük eşleri, Dedektif odası, Dinozor kazısı, Sihirli fener, Nokta ve kutu, Bilgi düellosu, Maske atölyesi, Heykel ol, Açı ustası, Grafik çizeri, Kaldıraç, Yörünge, Köprü mühendisi, Mıknatıs labirenti, Element avı, Denklemi dengele, Katı sıvı gaz, Mikrop avı, İçimde ne var, Hece vagonu, Hikâye sırala, Yazım avcısı, Uzay istasyonu, Zaman yolcusu, Hayvan gözü, Dama, Satranç, Robot Deposu. Her birinde yatay kapak, kare kapak ve saydam simge.
+- **Son sorgu:** 27 Aralık 04:42 UTC. Sıradaki iş listedeki bir sonraki kapak (İlk ses).
 - **ChatGPT'nin cevabı:** 27.12.2026 05:33 (Berlin) · `tasarim/hup-187-hava-nasil` · Hava Nasıl? kapakları ve simgesi tamamlandı. 1003 test geçti, deneme doğrulandı. Taslak PR 266.
 
 ### 2026-12-24 | Claude (site) | HUP-173 | Yayında | Kaleci topu | PR 105
@@ -4296,3 +4296,10 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 ### 2026-12-27 | Claude (saatlik oyun konuşması) | HUP-283 | Başladı | Poz ver, ikinci denetim (12 vitrin oyununun dokuzuncusu) | `claude/poz-ikinci`
 
 - **Dosyalar:** `src/engine/posing.js`, gerekirse `src/engine/body.js` içindeki bu oyunun satırı, dil dosyalarında bu oyunun yazıları, `tests/games.test.mjs`.
+
+### 2026-12-27 | Claude (saatlik oyun konuşması) | HUP-283 | Bitti, yayın için GitHub testi bekleniyor | Poz ver, ikinci denetim | `claude/poz-ikinci`, PR 267
+
+- **Düzelen:** Yatay telefonda kamerasız oynarken kalkan el düğmelerin altına giriyordu; oyuncu biraz solda ve kısa duruyor. Oynarken kameraya yaklaşan oyuncunun boyu izleniyor, ondan görüntünün dışına uzanması istenmiyor. Yedi dilde uzun sürüm adı kısaldı.
+- **Testler:** 1005 kural testi, derleme, video ve tarayıcı testinin 33 bölümü geçti; oyunun testleri 30 yinelemede hatasız. `test:reklam` yerelde çalıştırılmadı. Gerçek telefon, kamera ve çocukla denenmedi.
+- **Dosyalar:** `posing.js`, `touch.js` (bu oyunun satırı), yedi dil dosyası, `tests/games.test.mjs`. Resimler değişmedi.
+- **Rapor:** Poz ver'de telefonu yan tutan çocuk ellerini artık düğmelerin altında kaybetmiyor, kameraya yaklaşınca da pozlar ona göre seçiliyor.
