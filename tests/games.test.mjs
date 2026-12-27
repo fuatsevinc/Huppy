@@ -2711,6 +2711,11 @@ test('hava nasıl: her ekranda seçenekler ayrı durur, yazının altında ve d�
 const listener = (mode, W = 1280, H = 720) => { const g = new Game('onset', W, H, null, { touch: true, mode }), t = new Touch(), step = (n = 1) => { for (let i = 0; i < n && !g.over; i++) g.update(1 / 60, t.hands(g, 1 / 60)); }; g.wait = 0; step(60); return { g, t, step }; };
 const hearPick = (s, ok) => { const b = s.g.onsetSpots().find(b => b.o?.ok === ok); tap(s, b.x, b.y); s.step(2); return b; };
 
+test('ilk ses: Japonca anahtarlar hiragana yazılır, きつね sorusunda ギター çeldirici olmaz', () => {
+  for (const o of ONSET.ja) assert.match(o.key, /^[ぁ-ゖ]$/, `${o.word}: ${o.key}`);
+  assert.ok(alike('き', ONSET.ja.find(o => o.word === 'ギター').key, 'ja')); let seen = 0;
+  for (const m of Object.keys(SOUND_RULES)) for (let i = 0; i < 200; i++) for (const q of newSounds(m, 'ja')) if (q.key === 'き') { seen++; assert.ok(!q.opts.some(o => o.word === 'ギター'), m); } assert.ok(seen > 20);
+});
 test('ilk ses: on dilde kelimeler resimlerle eşleşir ve sorular kurallara uyar', async () => {
   const { existsSync } = await import('node:fs'); for (const k of GAMES.find(g => g.id === 'onset').art) assert.ok(existsSync(new URL(`../public/sprites/${k}.webp`, import.meta.url)), k);
   for (const l of ['tr', 'de', 'en', 'fr', 'es', 'it', 'nl', 'pt', 'vi', 'ja']) {
