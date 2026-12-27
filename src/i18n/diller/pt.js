@@ -220,7 +220,7 @@ export default {
       gears: { kolay: 'Uma roda: a partir de 7', zor: 'Duas rodas: a partir de 10', iki: 'Juntos: 2 jogadores' },
       prism: { kolay: 'Uma luz: a partir de 7', zor: 'Luz dividida: a partir de 10', iki: 'Duas luzes: juntos' },
       tug: { kolay: 'Fácil: a partir de 7', zor: 'Difícil: a partir de 9', sakin: 'Calmo: sem relógio', iki: 'Dois jogadores' },
-      treasure: { kolay: 'Ilha de areia: a partir de 8', zor: 'Quatro quadrantes: a partir de 11', iki: 'Dois jogadores: tesouro escondido' },
+      treasure: { kolay: 'Ilha de areia: 8 anos', zor: '4 quadrantes: 11 anos', oku: 'Leia o ponto: 8 anos', iki: 'Dois: tesouro escondido' },
       cashier: { kolay: 'Valor exato: 6+', topla: 'Some os preços: 7+', zor: 'O troco: 8+', iki: 'Dois jogadores' },
       route: { kolay: 'Quatro direções: a partir de 6', zor: 'Curvas: a partir de 8', iki: 'Dois jogadores' },
       puppet: { kolay: 'Sombras fáceis: a partir de 4', usta: 'Mestre das sombras: a partir de 6', dizi: 'Sequência de sombras: a partir de 7' },
@@ -616,8 +616,8 @@ export default {
     treasure: {
       name: 'O tesouro das coordenadas', how: 'Ache o ponto na grade e desenterre o tesouro',
       about: 'Há tesouros debaixo da areia e o robô diz onde com dois números. O número vermelho mostra quanto ir para a esquerda ou para a direita, e o azul quanto subir ou descer. Ache o ponto na grade e cave. Nos últimos tesouros você também segue setas a partir do ponto.',
-      steps: ['Escolha a versão: ilha de areia, quatro quadrantes com números negativos ou dois jogadores.', 'Olhe a pista. Primeiro ande para o lado conforme o número vermelho, depois suba ou desça conforme o azul.', 'Segure o dedo um instante sobre o ponto para cavar ali. Sem câmera, basta tocar.', 'Se a pista também tiver setas, ache primeiro o ponto, ande os passos indicados e cave ali.'],
-      tips: ['Se você cavar no lugar errado, os números dele aparecem. Compare com a pista.', 'A ordem importa: (3, 1) e (1, 3) não são o mesmo lugar.', 'Com dois jogadores, o tesouro fica escondido. O número onde você cavou diz a quantos passos ele está.', 'Um tesouro achado na primeira tentativa vale três pontos.'],
+      steps: ['Escolha a versão: ilha de areia, quatro quadrantes com números negativos, leia o ponto ou dois jogadores.', 'Olhe a pista. Primeiro ande para o lado conforme o número vermelho, depois suba ou desça conforme o azul.', 'Segure o dedo um instante sobre o ponto para cavar ali. Sem câmera, basta tocar.', 'Se a pista também tiver setas, ache primeiro o ponto, ande os passos indicados e cave ali.'],
+      tips: ['Se você cavar no lugar errado, os números dele aparecem e a pista ganha setas que partem do zero.', 'Em “Leia o ponto” você vê o tesouro. Escolha o número vermelho embaixo e depois o azul à esquerda.', 'A ordem importa: (3, 1) e (1, 3) não são o mesmo lugar.', 'Com dois jogadores, o tesouro fica escondido. O número onde você cavou diz a quantos passos ele está.', 'Um tesouro achado na primeira tentativa vale três pontos.'],
     },
     tug: {
       name: 'Duelo da tabuada', how: 'Acerte primeiro e puxe a corda para o seu lado',

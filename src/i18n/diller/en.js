@@ -220,7 +220,7 @@ export default {
       gears: { kolay: 'One wheel: 7 and up', zor: 'Two wheels: 10 and up', iki: 'Together: 2 players' },
       prism: { kolay: 'One light: 7 and up', zor: 'Split light: 10 and up', iki: 'Two lights: together' },
       tug: { kolay: 'Easy: 7 and up', zor: 'Hard: 9 and up', sakin: 'Calm: no clock', iki: 'Two players' },
-      treasure: { kolay: 'Sand island: 8 and up', zor: 'Four quadrants: 11 and up', iki: 'Two players: hidden treasure' },
+      treasure: { kolay: 'Sand island: 8 and up', zor: '4 quadrants: 11 and up', oku: 'Name the spot: 8 and up', iki: 'Two: hidden treasure' },
       cashier: { kolay: 'Exact money: 6+', topla: 'Add prices: 7+', zor: 'Give change: 8+', iki: 'Two players' },
       route: { kolay: 'Four directions: 6 and up', zor: 'Turns: 8 and up', iki: 'Two players' },
       puppet: { kolay: 'Easy shadows: 4 and up', usta: 'Shadow master: 6 and up', dizi: 'Shadow sequence: 7 and up' },
@@ -616,8 +616,8 @@ export default {
     treasure: {
       name: 'Treasure Coordinates', how: 'Find the point on the grid and dig up the treasure',
       about: 'There is treasure under the sand and the robot tells you where with two numbers. The red number shows how far to go left or right, the blue number how far up or down. Find the point on the grid and dig. For the last treasures you also follow arrows from the point.',
-      steps: ['Choose a version: sand island, four quadrants with negative numbers, or two players.', 'Look at the clue. First go sideways by the red number, then up or down by the blue number.', 'Hold your finger over the point for a moment to dig there. Without a camera, just tap.', 'If the clue has arrows too, find the point first, then move as many steps as the arrows say and dig there.'],
-      tips: ['If you dig in the wrong place, you see the numbers of that place. Compare them with the clue.', 'The order matters: (3, 1) and (1, 3) are not the same place.', 'With two players the treasure is hidden. The number where you dug tells you how many steps away it is.', 'A treasure found on the first try earns three points.'],
+      steps: ['Choose a version: sand island, four quadrants with negative numbers, name the spot, or two players.', 'Look at the clue. First go sideways by the red number, then up or down by the blue number.', 'Hold your finger over the point for a moment to dig there. Without a camera, just tap.', 'If the clue has arrows too, find the point first, then move as many steps as the arrows say and dig there.'],
+      tips: ['If you dig in the wrong place, you see the numbers of that place, and the clue adds arrows that start from zero.', 'In “Name the spot” you can see the treasure. Choose the red number below it, then the blue number to its left.', 'The order matters: (3, 1) and (1, 3) are not the same place.', 'With two players the treasure is hidden. The number where you dug tells you how many steps away it is.', 'A treasure found on the first try earns three points.'],
     },
     tug: {
       name: 'Times Table Tug of War', how: 'Answer first and pull the rope your way',

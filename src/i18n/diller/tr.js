@@ -222,7 +222,7 @@ export default {
       gears: { kolay: 'Tek çark: 7 yaş üstü', zor: 'İki çark: 10 yaş üstü', iki: 'Birlikte: 2 oyuncu' },
       prism: { kolay: 'Tek ışık: 7 yaş üstü', zor: 'Bölünen ışık: 10 yaş üstü', iki: 'İki ışık: birlikte' },
       tug: { kolay: 'Kolay: 7 yaş üstü', zor: 'Zor: 9 yaş üstü', sakin: 'Sakin: süre yok', iki: 'İki kişi' },
-      treasure: { kolay: 'Kum adası: 8 yaş üstü', zor: 'Dört bölge: 11 yaş üstü', iki: 'İki kişi: gizli hazine' },
+      treasure: { kolay: 'Kum adası: 8 yaş üstü', zor: 'Dört bölge: 11 yaş üstü', oku: 'Yerini söyle: 8 yaş üstü', iki: 'İki kişi: gizli hazine' },
       cashier: { kolay: 'Tam para: 6+', topla: 'Fiyatları topla: 7+', zor: 'Para üstü: 8+', iki: 'İki kişi' },
       route: { kolay: 'Dört yön: 6 yaş üstü', zor: 'Dönüşler: 8 yaş üstü', iki: 'İki kişi' },
       puppet: { kolay: 'Kolay gölgeler: 4 yaş üstü', usta: 'Gölge ustası: 6 yaş üstü', dizi: 'Gölge dizisi: 7 yaş üstü' },
@@ -618,8 +618,8 @@ export default {
     treasure: {
       name: 'Koordinat hazinesi', how: 'Noktayı ızgarada bul, hazineyi çıkar',
       about: 'Kumun altında hazineler var ve robot sana yerlerini iki sayıyla söylüyor. Kırmızı sayı sağa sola, mavi sayı yukarı aşağı kaç adım gideceğini gösterir. Noktayı ızgarada bul ve kaz. Son hazinelerde noktadan sonra oklarla da yürümen gerekir.',
-      steps: ['Sürümü seç: kum adası, eksi sayıların da olduğu dört bölge ya da iki kişi.', 'İpucuna bak. Önce kırmızı sayı kadar yana, sonra mavi sayı kadar yukarı ya da aşağı git.', 'Parmağını noktanın üstünde kısa süre tut, orası kazılır. Kamerasız oynarken dokunman yeter.', 'İpucunda oklar da varsa önce noktayı bul, sonra oklar kadar ilerleyip orayı kaz.'],
-      tips: ['Yanlış yeri kazarsan o yerin sayıları görünür. İpucuyla karşılaştır.', 'Sayıların sırası önemlidir: (3, 1) ile (1, 3) aynı yer değildir.', 'İki kişi oynarken hazinenin yeri gizlidir. Kazdığın yerde yazan sayı, hazineye kaç adım kaldığını söyler.', 'İlk denemede bulduğun hazine üç puan getirir.'],
+      steps: ['Sürümü seç: kum adası, eksi sayıların da olduğu dört bölge, yerini söyle ya da iki kişi.', 'İpucuna bak. Önce kırmızı sayı kadar yana, sonra mavi sayı kadar yukarı ya da aşağı git.', 'Parmağını noktanın üstünde kısa süre tut, orası kazılır. Kamerasız oynarken dokunman yeter.', 'İpucunda oklar da varsa önce noktayı bul, sonra oklar kadar ilerleyip orayı kaz.'],
+      tips: ['Yanlış yeri kazarsan o yerin sayıları görünür, ipucuna da sıfırdan başlayan oklar eklenir.', 'Yerini söyle sürümünde hazine görünür. Altındaki kırmızı sayıyı, sonra solundaki mavi sayıyı seç.', 'Sayıların sırası önemlidir: (3, 1) ile (1, 3) aynı yer değildir.', 'İki kişi oynarken hazinenin yeri gizlidir. Kazdığın yerde yazan sayı, hazineye kaç adım kaldığını söyler.', 'İlk denemede bulduğun hazine üç puan getirir.'],
     },
     tug: {
       name: 'Çarpım düellosu', how: 'Çarpımı önce bil, halatı kendine çek',

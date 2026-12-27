@@ -220,7 +220,7 @@ export default {
       gears: { kolay: 'Una ruota: da 7 anni', zor: 'Due ruote: da 10 anni', iki: 'Insieme: 2 giocatori' },
       prism: { kolay: 'Una luce: da 7 anni', zor: 'Luce divisa: da 10 anni', iki: 'Due luci: insieme' },
       tug: { kolay: 'Facile: da 7 anni', zor: 'Difficile: da 9 anni', sakin: 'Calma: senza tempo', iki: 'Due giocatori' },
-      treasure: { kolay: 'Isola di sabbia: da 8 anni', zor: 'Quattro quadranti: da 11 anni', iki: 'Due giocatori: tesoro nascosto' },
+      treasure: { kolay: 'Isola di sabbia: da 8', zor: '4 quadranti: da 11', oku: 'Leggi il punto: da 8', iki: 'In due: tesoro nascosto' },
       cashier: { kolay: 'Soldi giusti: 6+', topla: 'Somma i prezzi: 7+', zor: 'Il resto: 8+', iki: 'Due giocatori' },
       route: { kolay: 'Quattro direzioni: da 6 anni', zor: 'Svolte: da 8 anni', iki: 'Due giocatori' },
       puppet: { kolay: 'Ombre facili: da 4 anni', usta: 'Maestro delle ombre: da 6 anni', dizi: 'Sequenza di ombre: da 7 anni' },
@@ -616,8 +616,8 @@ export default {
     treasure: {
       name: 'Il tesoro delle coordinate', how: 'Trova il punto sulla griglia e dissotterra il tesoro',
       about: 'Sotto la sabbia ci sono dei tesori e il robot ti dice dove con due numeri. Il numero rosso indica di quanto andare a sinistra o a destra, quello blu di quanto salire o scendere. Trova il punto sulla griglia e scava. Per gli ultimi tesori devi anche seguire le frecce a partire dal punto.',
-      steps: ['Scegli la versione: isola di sabbia, quattro quadranti con numeri negativi o due giocatori.', 'Guarda l’indizio. Prima spostati di lato secondo il numero rosso, poi sali o scendi secondo quello blu.', 'Tieni il dito per un momento sul punto e lì si scava. Senza fotocamera basta toccare.', 'Se nell’indizio ci sono anche delle frecce, trova prima il punto, poi avanza dei passi indicati e scava lì.'],
-      tips: ['Se scavi nel posto sbagliato, compaiono i suoi numeri. Confrontali con l’indizio.', 'L’ordine conta: (3, 1) e (1, 3) non sono lo stesso posto.', 'In due il tesoro è nascosto. Il numero dove hai scavato dice a quanti passi si trova.', 'Un tesoro trovato al primo tentativo vale tre punti.'],
+      steps: ['Scegli la versione: isola di sabbia, quattro quadranti con numeri negativi, leggi il punto o due giocatori.', 'Guarda l’indizio. Prima spostati di lato secondo il numero rosso, poi sali o scendi secondo quello blu.', 'Tieni il dito per un momento sul punto e lì si scava. Senza fotocamera basta toccare.', 'Se nell’indizio ci sono anche delle frecce, trova prima il punto, poi avanza dei passi indicati e scava lì.'],
+      tips: ['Se scavi nel posto sbagliato, compaiono i suoi numeri e l’indizio aggiunge delle frecce che partono da zero.', 'In «Leggi il punto» vedi il tesoro. Scegli il numero rosso sotto e poi quello blu a sinistra.', 'L’ordine conta: (3, 1) e (1, 3) non sono lo stesso posto.', 'In due il tesoro è nascosto. Il numero dove hai scavato dice a quanti passi si trova.', 'Un tesoro trovato al primo tentativo vale tre punti.'],
     },
     tug: {
       name: 'Duello di tabelline', how: 'Rispondi per primo e tira la corda verso di te',
