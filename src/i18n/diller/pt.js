@@ -249,7 +249,7 @@ export default {
       sling: { kolay: 'Fácil: a partir de 5', cam: 'Médio: vidro e molas', usta: 'Mestre: 3 vidas' },
       xray: { serbest: 'Livre: diversão para todos', gorev: 'Com missões: 90 segundos' },
       hours: { tam: 'Horas cheias: a partir de 6', oku: 'Que horas são?', bucuk: 'Meia e quartos', dakika: 'Cinco minutos', sonra: 'Quanto depois?' },
-      pizza: { kolay: 'Fácil: a partir de 7', denk: 'Frações iguais', topla: 'Somar', karisik: 'Fatias misturadas' },
+      pizza: { kolay: 'Fácil: 7+', cok: 'Qual é maior?', denk: 'Frações iguais', topla: 'Somar', karisik: 'Fatias misturadas' },
       scale: { kolay: 'Fácil: a partir de 7', gizli: 'Peso secreto', iki: 'Dois pratos', zor: 'Difícil' },
       beam: { minik: 'Pequenos: 4–5 anos', kolay: 'Fácil: a partir de 6', zor: 'Difícil', robot: 'Com o robô' },
       differ: { kolay: 'Fácil: 6–7 anos', orta: 'Médio: a partir de 8', zor: 'Difícil', ayna: 'Espelho' },
@@ -507,9 +507,9 @@ export default {
     },
     pizza: {
       name: 'Frações de pizza', how: 'Coloque no prato a fração do pedido',
-      about: 'O robô pede pizza, mas escreve o pedido com uma fração. Leve essa quantidade para o prato e toque a campainha. A versão fácil também mostra um desenho da fração. Em frações iguais, você faz metade com uma pizza cortada em quatro ou oito. Em somar, você junta duas frações. Em fatias misturadas, há fatias de tamanhos diferentes.',
+      about: 'O robô pede pizza, mas escreve o pedido com uma fração. Leve essa quantidade para o prato e toque a campainha. A versão fácil também mostra um desenho da fração. Em “Qual é maior?”, você escolhe a maior de três frações; se errar, vê as pizzas. Em frações iguais, você faz metade com uma pizza cortada em quatro ou oito. Em somar, você junta duas frações. Em fatias misturadas, há fatias de tamanhos diferentes.',
       steps: ['Escolha a versão que combina com você.', 'Segure uma fatia com os dedos e abra a mão em cima do prato. Sem câmera, arraste ou toque nela uma vez.', 'Quando o prato estiver pronto, toque a campainha. Com a câmera, deixe o dedo um instante sobre ela.', 'Se o pedido estiver certo, vem o próximo. São oito.'],
-      tips: ['O número de baixo diz em quantas partes iguais a pizza foi cortada, e o de cima, quantas são pedidas.', 'Pense primeiro e toque depois: acertar de primeira vale três pontos.', 'Tem demais? Tire uma fatia do prato.', 'Se travar, o ponto de interrogação mostra até onde encher o prato, mas custa pontos.'],
+      tips: ['O número de baixo diz em quantas partes iguais a pizza foi cortada, e o de cima, quantas são pedidas.', 'Pense primeiro e toque depois: acertar de primeira vale três pontos.', 'Tem demais? Tire uma fatia do prato.', 'Se travar, o ponto de interrogação mostra até onde encher o prato, mas custa pontos.', 'Se os números de cima são iguais, quanto maior o de baixo, menor a fatia: 1/8 é menos que 1/3.'],
     },
     brick: {
       name: 'Túnel de tijolos', how: 'Passe a bola pelo túnel e quebre todos os tijolos',

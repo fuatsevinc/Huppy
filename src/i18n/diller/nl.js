@@ -249,7 +249,7 @@ export default {
       sling: { kolay: 'Makkelijk: vanaf 5', cam: 'Gemiddeld: glas en veren', usta: 'Meester: 3 levens' },
       xray: { serbest: 'Vrij: plezier voor iedereen', gorev: 'Met opdrachten: 90 seconden' },
       hours: { tam: 'Hele uren: vanaf 6', oku: 'Hoe laat is het?', bucuk: 'Half en kwart', dakika: 'Vijf minuten', sonra: 'Hoeveel later?' },
-      pizza: { kolay: 'Makkelijk: vanaf 7', denk: 'Gelijke breuken', topla: 'Optellen', karisik: 'Gemengde stukken' },
+      pizza: { kolay: 'Makkelijk: 7+', cok: 'Wat is meer?', denk: 'Gelijke breuken', topla: 'Optellen', karisik: 'Gemengde stukken' },
       scale: { kolay: 'Makkelijk: vanaf 7', gizli: 'Geheim gewicht', iki: 'Beide schalen', zor: 'Moeilijk' },
       beam: { minik: 'Kleintjes: 4–5 jaar', kolay: 'Makkelijk: vanaf 6', zor: 'Moeilijk', robot: 'Met de robot' },
       differ: { kolay: 'Makkelijk: 6–7 jaar', orta: 'Gemiddeld: vanaf 8 jaar', zor: 'Moeilijk', ayna: 'Spiegel' },
@@ -507,9 +507,9 @@ export default {
     },
     pizza: {
       name: 'Pizzabreuken', how: 'Leg zoveel pizza op het bord als de breuk zegt',
-      about: 'De robot bestelt pizza, maar schrijft de bestelling als breuk. Leg zoveel pizza op het bord en luid de bel. In de makkelijke versie zie je ook een plaatje van de breuk. Bij gelijke breuken maak je een helft van een pizza met vier of acht stukken. Bij optellen voeg je twee breuken samen. Bij gemengde stukken zijn de stukken niet even groot.',
+      about: 'De robot bestelt pizza, maar schrijft de bestelling als breuk. Leg zoveel pizza op het bord en luid de bel. In de makkelijke versie zie je ook een plaatje van de breuk. Bij ‘Wat is meer?’ kies je de grootste van drie breuken; heb je het mis, dan zie je de pizza’s. Bij gelijke breuken maak je een helft van een pizza met vier of acht stukken. Bij optellen voeg je twee breuken samen. Bij gemengde stukken zijn de stukken niet even groot.',
       steps: ['Kies de versie die bij je past.', 'Pak een stuk met je vingers en open je hand boven het bord. Zonder camera sleep je het of tik je er één keer op.', 'Is het bord klaar, luid dan de bel. Met de camera houd je je vinger even boven de bel.', 'Klopt de bestelling, dan komt de volgende. Er zijn er acht.'],
-      tips: ['Het onderste getal zegt in hoeveel gelijke delen de pizza is gesneden, het bovenste hoeveel er nodig zijn.', 'Eerst denken, dan bellen: in één keer goed geeft drie punten.', 'Te veel? Haal een stuk van het bord.', 'Kom je er niet uit, dan laat het vraagteken zien hoe vol het bord moet, maar dat kost punten.'],
+      tips: ['Het onderste getal zegt in hoeveel gelijke delen de pizza is gesneden, het bovenste hoeveel er nodig zijn.', 'Eerst denken, dan bellen: in één keer goed geeft drie punten.', 'Te veel? Haal een stuk van het bord.', 'Kom je er niet uit, dan laat het vraagteken zien hoe vol het bord moet, maar dat kost punten.', 'Zijn de bovenste getallen gelijk, dan worden de stukken kleiner als het onderste groter is: 1/8 is minder dan 1/3.'],
     },
     brick: {
       name: 'Stenentunnel', how: 'Stuur de bal door de tunnel en breek alle stenen',

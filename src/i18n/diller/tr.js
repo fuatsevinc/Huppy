@@ -251,7 +251,7 @@ export default {
       sling: { kolay: 'Kolay: 5 yaş üstü', cam: 'Orta: cam ve yay', usta: 'Usta: 3 can' },
       xray: { serbest: 'Serbest: ailece eğlen', gorev: 'Görevli: 90 saniye' },
       hours: { tam: 'Tam saatler: 6 yaş üstü', oku: 'Saat kaç?', bucuk: 'Buçuk ve çeyrek', dakika: 'Beşer dakika', sonra: 'Kaç dakika sonra?' },
-      pizza: { kolay: 'Kolay: 7 yaş üstü', denk: 'Denk kesirler', topla: 'Toplama', karisik: 'Karışık dilimler' },
+      pizza: { kolay: 'Kolay: 7+', cok: 'En çok hangisi?', denk: 'Denk kesirler', topla: 'Toplama', karisik: 'Karışık dilimler' },
       scale: { kolay: 'Kolay: 7 yaş üstü', gizli: 'Gizli ağırlık', iki: 'İki kefe', zor: 'Zor' },
       beam: { minik: 'Minik: 4–5 yaş', kolay: 'Kolay: 6 yaş üstü', zor: 'Zor', robot: 'Robotla' },
       differ: { kolay: 'Kolay: 6–7 yaş', orta: 'Orta: 8 yaş üstü', zor: 'Zor', ayna: 'Ayna' },
@@ -509,9 +509,9 @@ export default {
     },
     pizza: {
       name: 'Pizza kesirleri', how: 'Siparişteki kesir kadar dilimi tabağa koy',
-      about: 'Robot pizza sipariş ediyor, ama siparişi kesirle yazıyor. Pizzadan o kadar dilimi tabağa taşı ve zile bas. Kolay sürümde kesrin resmi de var. Denk kesirlerde yarımı dört ya da sekiz dilimli pizzadan çıkarırsın. Toplamada iki kesri birleştirirsin. Karışık dilimlerde her dilimin boyu başkadır.',
+      about: 'Robot pizza sipariş ediyor, ama siparişi kesirle yazıyor. Pizzadan o kadar dilimi tabağa taşı ve zile bas. Kolay sürümde kesrin resmi de var. En çok hangisi sürümünde üç kesirden en büyüğünü seçersin, yanılırsan pizzaları görürsün. Denk kesirlerde yarımı dört ya da sekiz dilimli pizzadan çıkarırsın. Toplamada iki kesri birleştirirsin. Karışık dilimlerde her dilimin boyu başkadır.',
       steps: ['Sana uygun sürümü seç.', 'Dilimi parmaklarınla tut, tabağın üstünde elini aç. Kamerasız oynarken sürükle ya da dilime bir kez dokun.', 'Tabak tamam olunca zile bas. Kamerada parmağını zilin üstünde biraz tut.', 'Sipariş doğruysa sıradaki gelir. Sekiz sipariş var.'],
-      tips: ['Alttaki sayı pizzanın kaç eş parçaya bölündüğünü, üstteki kaç parça istendiğini söyler.', 'Önce düşün, sonra zile bas: ilk denemede bilmek üç puan verir.', 'Fazla koyduysan dilimi tabaktan geri al.', 'Takılırsan soru işareti tabağın nereye kadar dolacağını gösterir, ama puanı azaltır.'],
+      tips: ['Alttaki sayı pizzanın kaç eş parçaya bölündüğünü, üstteki kaç parça istendiğini söyler.', 'Önce düşün, sonra zile bas: ilk denemede bilmek üç puan verir.', 'Fazla koyduysan dilimi tabaktan geri al.', 'Takılırsan soru işareti tabağın nereye kadar dolacağını gösterir, ama puanı azaltır.', 'Üstteki sayılar aynıysa alttaki büyüdükçe dilim küçülür: 1/8, 1/3’ten azdır.'],
     },
     brick: {
       name: 'Tuğla tüneli', how: 'Topu tünelden geçir, bütün tuğlaları kır',

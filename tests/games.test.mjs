@@ -98,7 +98,7 @@ import { COURSE, RULES as DODGE } from '../src/engine/dodge.js';
 import { BEATS, LOOPS, STEP as EIGHTH } from '../src/engine/drums.js';
 import { LOOP, MOST, notesAt, pitchAt, STEP, STEPS } from '../src/engine/sketch.js';
 import { digital, newTime, readings, RULES as HOURS } from '../src/engine/hours.js';
-import { fewest, newOrder } from '../src/engine/pizza.js';
+import { fewest, newCards as fractionCards, newOrder } from '../src/engine/pizza.js';
 import { newLoad, RULES as SCALE, solve as weigh } from '../src/engine/scale.js';
 import { KINDS, light, makeScene, PH, PW, RULES as DIFFER, THEMES } from '../src/engine/differ.js';
 import { blocked, makeBoard, solve } from '../src/engine/rooms.js';
@@ -1386,6 +1386,40 @@ test('pizza: sürükleyerek sekiz sipariş hazırlanır, tam puan ve üç yıld�
     for (let k = 0; k < 8; k++) { const S = g.pizza_; assert.equal(S.k, k, `${mode} ${W}x${H}`); for (const o of chooseSlices(S)) dragSlice(s, o, g.pizzaPlace().plate); assert.equal(g.pizzaSum(), S.target, `${mode} ${W}x${H} ${k}`); ringBell(s); assert.ok(S.won); step(60 * 4); }
     assert.ok(g.over); assert.equal(g.score, 24); assert.equal(g.stars.filter(v => g.score >= v).length, 3);
   }
+});
+
+test('pizza: en çok hangisi sürümünde tek doğru vardır, ilk turlarda paylar aynıdır, yanlışta pizzalar görünür', () => {
+  for (let i = 0; i < 400; i++) { const c = fractionCards(i % 8); assert.equal(c.length, 3); assert.equal(new Set(c.map(q => q.a / q.b)).size, 3); assert.equal(c.filter(q => q.best).length, 1); assert.ok(c.every(q => q.a < q.b && q.a / q.b <= c.find(o => o.best).a / c.find(o => o.best).b)); if (i % 8 < 3) assert.ok(c.every(q => q.a === 1)); }
+  for (const [W, H] of [[1280, 720], [640, 1280], [720, 960]]) {
+    const s = cook('cok', W, H), { g, step } = s, seen = new Set(); for (let k = 0; k < 8; k++) { const S = g.pizza_; assert.equal(S.k, k); seen.add(S.cards.map(c => c.a + '/' + c.b).sort().join()); const Q = g.pizzaCards(), q = Q.find(q => q.c.best), w = Q.find(q => !q.c.best); if (k === 7) { tap(s, w.x, w.y); step(4); assert.ok(S.pies && w.c.out && !S.won); assert.equal(g.pizzaSpots().length, 2); } tap(s, q.x, q.y); step(2); assert.ok(S.won, `${W}x${H} ${k}`); step(60 * 4); }
+    assert.ok(g.over); assert.equal(g.score, 22); assert.equal(seen.size, 8);
+  }
+  const s = cook('cok'), h = s.g.pizzaAsk(); tap(s, h.x, h.y); s.step(2); assert.ok(s.g.pizza_.pies); const q = s.g.pizzaCards().find(q => q.c.best); tap(s, q.x, q.y); s.step(2); assert.equal(s.g.score, 1);
+});
+
+test('pizza: yanlışta tabaktaki kesir siparişle karşılaştırılır, doğruda iki yazılış eşit çıkar', () => {
+  const value = o => o.reduce((s, p) => p.length > 1 ? s + p[0] / p[1] : s, 0);
+  for (const mode of PIZZA) for (let i = 0; i < 12; i++) {
+    const s = cook(mode), { g, step } = s; g.pizzaDeal(i % 8); step(60); const S = g.pizza_, good = chooseSlices(S), odd = S.things.find(t => t.n !== S.target); const put = odd ? [odd] : S.things, sum = put.reduce((a, t) => a + t.n, 0); for (const t of put) g.pizzaPut(t, true); ringBell(s); assert.ok(S.bad); let L = g.pizzaLine(); assert.equal(L[1], sum < S.target ? '<' : '>'); assert.ok(Math.abs(L[0][0] / L[0][1] - sum / 24) < 1e-9);
+    for (const t of put) g.pizzaPut(t, false); assert.ok(!g.pizzaLine().some(o => o === '<' || o === '>')); step(60); for (const t of good) g.pizzaPut(t, true); ringBell(s); assert.ok(S.won); L = g.pizzaLine(); if (mode === 'kolay') continue; const e = L.indexOf('='); assert.ok(e > 0); assert.ok(Math.abs(value(L.slice(0, e)) - value(L.slice(e))) < 1e-9, JSON.stringify(L));
+  }
+});
+
+test('pizza: bir oyunda aynı sipariş iki kez gelmez, denk kesirlerde az dilimli pizza da çıkar', () => {
+  let back = 0; for (const mode of PIZZA) for (let i = 0; i < 25; i++) { const { g } = cook(mode), seen = new Set(); for (let k = 0; k < 8; k++) { if (k) g.pizzaDeal(k); const S = g.pizza_; seen.add(S.target + ':' + S.cuts.length + ':' + S.parts.join('+')); if (mode === 'denk' && S.cuts.length < S.parts[0][1]) back++; } assert.ok(seen.size > 7, `${mode} ${seen.size}`); } assert.ok(back > 5);
+});
+
+test('pizza: kaybolan el zile basmaz, bir an kaybolan elin beklemesi baştan başlamaz', () => {
+  const g = new Game('pizza', 1280, 720, null, { mode: 'kolay' }), h = { id: 1, hs: 90, l: [] }, go = (n, lost) => { for (let i = 0; i < n; i++) { h.lost = lost; g.update(1 / 60, [h]); } }; h.l = gripHand({ x: 60, y: 60 }, false); g.wait = 0; go(60); const S = g.pizza_, P = g.pizzaPlace(); for (const t of chooseSlices(S)) g.pizzaPut(t, true);
+  h.l = gripHand(P.bell, false); go(120, true); assert.ok(!S.won); go(40); go(3, true); go(26); assert.ok(S.won);
+});
+
+test('pizza: telefonda tabak, kartlar ve soru işareti üst düğmelerin altında kalır, yakındaki büyük el hepsine yetişir', () => {
+  const old = [globalThis.innerWidth, globalThis.innerHeight]; try { for (const [w, h] of [[568, 320], [667, 375], [844, 390], [932, 430], [360, 640], [390, 844], [768, 1024], [1280, 720]]) for (const mode of ['denk', 'cok']) {
+    globalThis.innerWidth = w; globalThis.innerHeight = h; const phone = Math.min(w, h) < 500, wide = w > h, H = wide ? 720 : Math.round(640 * h / w), W = wide ? Math.round(720 * w / h) : 640, px = W / w, g = new Game('pizza', W, H, null, { mode, touch: true }); g.wait = 0; for (let i = 0; i < 60; i++) g.update(1 / 60, []); const P = g.pizzaPlace(), Q = g.pizzaCards(), ask = g.pizzaAsk(), m = `${w}x${h} ${mode}`;
+    if (phone && wide && mode === 'denk') assert.ok(P.plate.y - P.R * 1.13 > 114 * px, `${m} tabak`); assert.ok(ask.r > 20 * px || !phone || wide && ask.r > 17 * px, `${m} soru`); assert.ok(ask.y < H - g.U * .33, `${m} soruya yetişme`);
+    for (const [i, q] of Q.entries()) { assert.ok(q.x - q.w / 2 > 0 && q.x + q.w / 2 < W && q.y + q.h / 2 < H && q.y - q.h / 2 > (phone ? 114 : 60) * px, `${m} kart ${i}`); assert.ok(q.x + q.w / 2 < W - 74 * px || q.y + q.h / 2 < H - 74 * px, `${m} kayıt düğmesi`); assert.ok(q.y < H - g.U * .33, `${m} karta yetişme`); if (i) assert.ok(q.x - Q[i - 1].x > q.w, `${m} kartlar`); assert.ok(Math.abs(ask.x - q.x) > q.w / 2 + ask.r || Math.abs(ask.y - q.y) > q.h / 2 + ask.r, `${m} soru kart`); }
+  } } finally { [globalThis.innerWidth, globalThis.innerHeight] = old; }
 });
 
 test('pizza: dilime dokunmak onu karşıya geçirir, ikinci dokunuş geri alır', () => {
