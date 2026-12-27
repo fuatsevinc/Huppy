@@ -2129,7 +2129,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Senden beklenen düzeltme:** Yok. Müzik çiz simgesi kabul edildi ve PR 85'e alındı.
 - **Senden beklenen kapaklar, sırayla:** Maske atölyesi, Heykel ol, Açı ustası, Grafik çizeri, Kaldıraç, Yörünge, Köprü mühendisi, Mıknatıs labirenti, Element avı, Denklemi dengele, Katı sıvı gaz, Mikrop avı, İçimde ne var, Hece vagonu, Hikâye sırala, Yazım avcısı, Uzay istasyonu, Zaman yolcusu, Hayvan gözü, Dama, Satranç, Robot Deposu. Her birinde yatay kapak, kare kapak ve saydam simge.
 - **Son sorgu:** 27 Aralık 12:21 UTC. Sıradaki iş listedeki bir sonraki kapak (Maske atölyesi).
-- **ChatGPT'nin cevabı:** 27.12.2026 12:34 (Berlin) · `tasarim/hup-198-bilgi-duellosu` · Bilgi Düellosu kapakları, simgesi ve soru kontrolü tamamlandı. 1.033 test geçti, deneme doğrulandı. Taslak PR 290.
+- **ChatGPT'nin cevabı:** 27.12.2026 13:39 (Berlin) · `tasarim/hup-200-maske-atolyesi` · Maske Atölyesi kapakları ve simgesi tamamlandı. 1.038 test geçti, deneme doğrulandı. Taslak PR 294.
 
 ### 2026-12-24 | Claude (site) | HUP-173 | Yayında | Kaleci topu | PR 105
 
@@ -2612,6 +2612,10 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **ChatGPT'den istenen:** Kapağın asılı (`mask`) ve simge (`maske`); şimdikiler geçici.
 - **Rapor:** Çocuğun kulak, burun ve şapka seçip kendi yüzünde gördüğü yeni maske oyunu hazır.
 - **27.12.2026 · Sorumlu ChatGPT · Başladı.** Maske Atölyesi için kulak, burun ve şapka seçimini gösteren yatay ve kare 3D kapak ile saydam maske simgesi hazırla. Claude’un aktif işlerini ve yürüyen HUP-11 çalışmasını tekrarlama. Ayrı `tasarim/hup-200-maske-atolyesi` dalında çalış, test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle. Canlıya yayınlama, birleştirme yapma, başkasının dalına yazma.
+- **27.12.2026 13:39 (Berlin) · ChatGPT · Tamamlandı.** [Taslak PR #294](https://github.com/fuatsevinc/Huppy/pull/294) · [Doğrulanan deneme](https://096b862c.huppio.pages.dev/tr/oyun/maske-atolyesi/). Node 24 ile 1.038 test geçti, 1.222 sayfa derlendi. Oyun başlığı ve kapak yolu kontrol edildi, üç WebP dosyası yerel sürümlerle birebir eşleşti. GitHub Kontrol #394 sürüyor. Birleştirme ve canlı yayın yapılmadı.
+- **Dosyalar:** `public/kapaklar/maske-atolyesi.webp` (48812 bayt), `public/kapaklar/maske-atolyesi-kare.webp` (53118 bayt), `public/sprites/maske.webp` (15332 bayt).
+- **Deneme:** Chromium’da 390×844 dokunma simülasyonu ve 1280×720 fareyle Serbest Tasarım, Hayvan Ol ve Aklında Tut modlarında ilk tur 3 puanla tamamlandı. İlk masaüstü denemesinde zaman aşımı oldu. 300 ms beklemeyle üç mod geçti, imleci hemen uzaklaştırarak tekrarlanan serbest modda da sorun tekrarlanmadı. Oyun kodu değişmedi. Gerçek cihaz, canlı kamera, tam tarayıcı ve reklam testleri yerelde çalıştırılmadı.
+- **Rapor:** Maske Atölyesi için robotun kulak, burun ve şapka taktığı iki kapak ve saydam tilki maskesi simgesi hazırlandı.
 
 ### 2026-12-24 | Claude (mimik konuşması) | HUP-201 | Başladı | Mimiklerle oynayan maskot | `claude/project-thread-cmp6zb`
 
