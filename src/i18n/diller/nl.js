@@ -235,7 +235,7 @@ export default {
       molecule: { resim: 'Kijk naar het plaatje', formul: 'Lees de formule', buyuk: 'Grote moleculen' },
       float: { kolay: 'Bekende dingen: vanaf 4', sasirtan: 'Verrassende dingen', uclu: 'Drie tegelijk' },
       train: { renk: 'Kleuren: vanaf 4', sekil: 'Vormen', ikisi: 'Kleur en vorm', sayi: 'Getallen: vanaf 6' },
-      kick: { klasik: 'Klassiek: 3 levens', kolay: 'Makkelijk: vanaf 4 jaar', numara: 'Trucs: voet, knie, hoofd' },
+      kick: { klasik: 'Klassiek: 3 levens', kolay: 'Makkelijk: 4+', numara: 'Trucs: 3 levens' },
       keeper: { klasik: 'Klassiek: 3 levens', kolay: 'Makkelijk: 4+', penalti: 'Penalty’s: 10 ballen' },
       dodge: { klasik: 'Klassiek: 3 levens', kolay: 'Makkelijk: vanaf 4 jaar', parkur: 'Parcours: 30 obstakels' },
       fight: { klasik: 'Klassiek: 60 seconden', kolay: 'Makkelijk: vanaf 4 jaar', kombo: 'Combo: op volgorde' },

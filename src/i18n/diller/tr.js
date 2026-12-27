@@ -237,7 +237,7 @@ export default {
       molecule: { resim: 'Resme bak', formul: 'Formülü oku', buyuk: 'Büyük moleküller' },
       float: { kolay: 'Bildik eşyalar: 4 yaş üstü', sasirtan: 'Şaşırtan eşyalar', uclu: 'Üçü birden' },
       train: { renk: 'Renkler: 4 yaş üstü', sekil: 'Şekiller', ikisi: 'Renk ve şekil', sayi: 'Sayılar: 6 yaş üstü' },
-      kick: { klasik: 'Klasik: 3 can', kolay: 'Kolay: 4 yaş üstü', numara: 'Numara yap: ayak, diz, kafa' },
+      kick: { klasik: 'Klasik: 3 can', kolay: 'Kolay: 4 yaş üstü', numara: 'Numara: 3 can' },
       keeper: { klasik: 'Klasik: 3 can', kolay: 'Kolay: 4 yaş üstü', penalti: 'Penaltı: 10 atış' },
       dodge: { klasik: 'Klasik: 3 can', kolay: 'Kolay: 4 yaş üstü', parkur: 'Parkur: 30 engel' },
       fight: { klasik: 'Klasik: 60 saniye', kolay: 'Kolay: 4 yaş üstü', kombo: 'Kombo: sırayla vur' },
