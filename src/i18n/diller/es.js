@@ -254,7 +254,7 @@ export default {
       beam: { minik: 'Peques: 4–5 años', kolay: 'Fácil: desde 6 años', zor: 'Difícil', robot: 'Con el robot' },
       differ: { kolay: 'Fácil: 6–7 años', orta: 'Medio: desde 8 años', zor: 'Difícil', ayna: 'Espejo' },
       circuit: { kolay: 'Fácil: 6–8 años', orta: 'Medio: desde 9 años', zor: 'Difícil', usta: 'Experto' },
-      count: { bes: 'Del 1 al 5: 3–4 años', on: 'Del 1 al 10: 5–6 años', topla: 'Sumar', cikar: 'Restar', tamamla: 'Completar', bak: 'Mirar y recordar', sakin: 'Tranquilo: desde 2 años' },
+      count: { bes: '1–5: 3–4 años', on: '1–10: 5–6 años', topla: 'Sumar', cikar: 'Restar', tamamla: 'Completar', bak: 'Mirar y recordar', sakin: 'Tranquilo: 2+' },
       rooms: { minik: 'Fácil: 2–4 años', kolay: 'Fácil: 5–7 años', zor: 'Difícil: más de 7', usta: 'Experto' },
       color: { hayvan: 'Animales', tasit: 'Vehículos', doga: 'Naturaleza', sayi: 'Colorear por números', ornek: 'Copia el modelo', sakin: 'Tranquilo: desde 2 años' },
       hockey: { kolay: 'Robot fácil', zor: 'Robot difícil', cift: 'Dos discos', iki: 'Dos jugadores' },

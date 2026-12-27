@@ -254,7 +254,7 @@ export default {
       beam: { minik: 'Little ones: 4–5', kolay: 'Easy: 6 and up', zor: 'Hard', robot: 'With the robot' },
       differ: { kolay: 'Easy: ages 6–7', orta: 'Medium: 8 and up', zor: 'Hard', ayna: 'Mirror' },
       circuit: { kolay: 'Easy: ages 6–8', orta: 'Medium: 9 and up', zor: 'Hard', usta: 'Expert' },
-      count: { bes: '1 to 5: ages 3–4', on: '1 to 10: ages 5–6', topla: 'Adding', cikar: 'Taking away', tamamla: 'Fill up', bak: 'Look and remember', sakin: 'Calm: 2 and up' },
+      count: { bes: '1–5: ages 3–4', on: '1–10: ages 5–6', topla: 'Adding', cikar: 'Taking away', tamamla: 'Fill up', bak: 'Remember', sakin: 'Calm: 2 and up' },
       rooms: { minik: 'Easy: ages 2–4', kolay: 'Easy: ages 5–7', zor: 'Hard: over 7', usta: 'Expert' },
       color: { hayvan: 'Animals', tasit: 'Vehicles', doga: 'Nature', sayi: 'Color by number', ornek: 'Match the picture', sakin: 'Calm: 2 and up' },
       hockey: { kolay: 'Easy robot', zor: 'Hard robot', cift: 'Two pucks', iki: 'Two players' },
