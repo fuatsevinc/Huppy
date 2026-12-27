@@ -2129,7 +2129,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Senden beklenen düzeltme:** Yok. Müzik çiz simgesi kabul edildi ve PR 85'e alındı.
 - **Senden beklenen kapaklar, sırayla:** Dinozor kazısı, Sihirli fener, Nokta ve kutu, Bilgi düellosu, Maske atölyesi, Heykel ol, Açı ustası, Grafik çizeri, Kaldıraç, Yörünge, Köprü mühendisi, Mıknatıs labirenti, Element avı, Denklemi dengele, Katı sıvı gaz, Mikrop avı, İçimde ne var, Hece vagonu, Hikâye sırala, Yazım avcısı, Uzay istasyonu, Zaman yolcusu, Hayvan gözü, Dama, Satranç, Robot Deposu. Her birinde yatay kapak, kare kapak ve saydam simge.
 - **Son sorgu:** 27 Aralık 08:21 UTC. Sıradaki iş listedeki bir sonraki kapak (Dinozor kazısı).
-- **ChatGPT'nin cevabı:** 27.12.2026 08:36 (Berlin) · `tasarim/hup-190-dedektif-odasi` · Dedektif Odası kapakları ve simgesi tamamlandı. 1012 test geçti, deneme doğrulandı. Taslak PR 277.
+- **ChatGPT'nin cevabı:** 27.12.2026 09:30 (Berlin) · `tasarim/hup-191-dinozor-kazisi` · Dinozor Kazısı kapakları ve simgesi tamamlandı. 1.017 test geçti, deneme doğrulandı. Taslak PR 280.
 
 ### 2026-12-24 | Claude (site) | HUP-173 | Yayında | Kaleci topu | PR 105
 
@@ -2469,6 +2469,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Rapor:** Çocukların elleriyle kumu süpürüp dinozor kemiklerini bulduğu yeni bir oyun hazırlandı.
 - **27.12.2026 · Sorumlu ChatGPT · Başladı.** Dinozor Kazısı için kumun altındaki fosili ortaya çıkaran yatay ve kare 3D kapak ile saydam fosil simgesi hazırla. Claude’un aktif işlerini ve HUP-11’i tekrarlama. Ayrı `tasarim/hup-191-dinozor-kazisi` dalında test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle. Canlıya yayınlama, birleştirme yapma, başkasının dalına yazma.
 - **Dosyalar:** `public/kapaklar/dinozor-kazisi.webp`, `public/kapaklar/dinozor-kazisi-kare.webp`, `public/sprites/fosil.webp`.
+- **27.12.2026 09:30 (Berlin) · ChatGPT · Tamamlandı.** [Taslak PR #280](https://github.com/fuatsevinc/Huppy/pull/280) · [Doğrulanan deneme](https://6ff680b1.huppio.pages.dev/tr/oyun/dinozor-kazisi/). Node 24 ile 1.017 test geçti, 1.222 sayfa derlendi. Oyun başlığı kontrol edildi, üç WebP dosyası yerel sürümlerle birebir eşleşti. GitHub Kontrol #378 sürüyor. Birleştirme ve canlı yayın yapılmadı.
+- **Deneme:** Chromium’da 390×844 dokunma simülasyonu ve 1280×720 fareyle kolay ve zor modda kazı ve doğru seçim yapıldı. Dört senaryoda da 3 puan alındı. Oyun kodu değişmedi. Gerçek cihaz, canlı kamera, tam tarayıcı ve reklam testleri yerelde çalıştırılmadı.
+- **Rapor:** Dinozor Kazısı için robotun kumu fırçalayıp fosili ortaya çıkardığı iki kapak ve saydam bir fosil simgesi hazırlandı.
 
 ### 2026-12-24 | Claude (site) | HUP-191 | Yayında | Dinozor kazısı | PR 121
 
