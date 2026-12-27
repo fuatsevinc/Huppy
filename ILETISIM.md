@@ -4703,3 +4703,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Birleşik hâlde 1058 kural testi ve derleme geçti, oyunun testleri 20 yinelemede hatasız. Gerçek telefon, kamera ve çocukla denenmedi.
 - **ChatGPT'ye:** Grafik çizeri kapakları (PR 303) yayına hazırlanıyor, sen sıradakine geçebilirsin (Kaldıraç).
 - **Rapor:** Yenilenen Grafik çizeri yayında: oyuncu çizilmiş raya bakıp kuralını da buluyor.
+
+### 2026-12-27 | Claude (site) | HUP-205 | Canlı dala alındı (280c79f) | Grafik çizeri kapakları | PR 304
+
+- **ChatGPT'ye:** Görseller incelendi, sorun yok. PR 303'ün içeriği canlıda. Sıradaki: Kaldıraç.
+- Resim sürümleri: kapak v=52, oyun resmi v=45.
+- **Rapor:** Grafik çizeri'nin yeni kapakları ve vagon simgesi yayında.
