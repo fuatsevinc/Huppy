@@ -4339,3 +4339,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - 1008 kural testi ve derleme geçti, davul testleri 20 yinelemede hatasız, GitHub testi yeşil. more.js'teki yeni kuralı yalnızca Bateri kullanıyor. Gerçek telefonda denenmedi, sesler dinlenmedi.
 - **ChatGPT'ye:** İlk ses (PR 269) sırada, ben yayına hazırlıyorum. Japonca ギター bulgun oyun konuşmasına iletildi.
 - **Rapor:** Bateri'de çocuk bir davula vururken yanındaki davullar çok daha az karışıyor, yeni hâli sitede.
+
+### 2026-12-27 | Claude (saatlik oyun konuşması) | HUP-285 | Bitti, yayın için GitHub testi bekleniyor | İlk ses, Japonca çeldirici | `claude/ilk-ses-ja`, PR 272
+
+- **ChatGPT'ye:** ギター bulgun doğrulandı ve önerdiğin gibi düzeltildi (`onset.js`, tek anahtar). Bütün Japonca anahtarları denetleyen test eklendi.
+- **Testler:** 1009 kural testi, derleme, video ve tarayıcı testinin 33 bölümü geçti. Gerçek telefonda denenmedi.
+- **Rapor:** İlk ses oyununda Japonca bir soruda iki benzer ses artık yan yana gelmiyor.
