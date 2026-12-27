@@ -53,20 +53,20 @@ Object.assign(Game.prototype, {
     for (const id of S.keys()) if (!live.some(h => h.id === id)) S.delete(id);
 
     for (const h of live) {
-      const p = pinchOf(h); let s = S.get(h.id); if (!s) S.set(h.id, s = { shut: false, since: 9, high: p.gap, age: 0, on: null, dwell: 0, block: false }); s.age += dt;
+      const p = pinchOf(h); let s = S.get(h.id); if (!s) S.set(h.id, s = { shut: false, since: 9, high: p.gap, age: 0, on: null, left: null, dwell: 0, block: false }); s.age += dt;
       const was = squeeze(s, p, dt); let g = gripOf(h.id);
       // El bir an kaybolup yeni bir el gibi bulununca parça elden düşmez. Baştan beri görünen başka bir el onu devralmaz.
       if (!g) { g = [...G].find(([, q]) => q.lost > 0 && s.age <= q.lost + dt * 1.5 && !live.some(o => o.id === q.id) && D(q, spot(h, p, q.by)) < U * .35); if (g) { g[1].id = h.id; s.block = true; } }
       if (!g) {
         const t = s.shut ? this.carryUnder(things, p, h.hs * .22) : this.carryUnder(things, h.l[8], h.hs * .15);
-        if (!t) { s.block = false; s.on = null; s.dwell = 0; continue; }
+        if (!t) { s.block = false; s.on = s.left = null; s.dwell = 0; continue; }
         if (s.shut !== was) s.dwell = 0; if (s.shut && !was) s.block = false;
-        if (t !== s.on) { s.on = t; s.dwell = 0; } else s.dwell += dt;
-        // Kapanan el hemen alır, kapalı gelen el parçanın üstünde kısa bir an durunca. Bırakılan parça, el üstünden çekilmeden beklemeyle yeniden alınmaz.
+        if (t !== s.on) { s.on = t; s.dwell = 0; s.block = t === s.left; } else s.dwell += dt;
+        // Kapanan el hemen alır, kapalı gelen el parçanın üstünde kısa bir an durunca. Bırakılan parça, el üstünden çekilmeden beklemeyle yeniden alınmaz. Yanındaki başka parça ise alınır.
         if (s.shut && s.since < .3 || !s.block && s.dwell > (s.shut || magnet ? .2 : .8)) { s.dwell = 0; take(t, h, s.shut ? 'shut' : 'rest', p); }
         continue;
       }
-      const [t, q] = g, letGo = () => { s.block = true; s.dwell = 0; s.on = t; G.delete(t); this.idle = 0; out.push({ thing: t, x: q.x, y: q.y }); }; q.lost = 0; this.idle = 0;
+      const [t, q] = g, letGo = () => { s.block = true; s.left = t; s.dwell = 0; s.on = t; G.delete(t); this.idle = 0; out.push({ thing: t, x: q.x, y: q.y }); }; q.lost = 0; this.idle = 0;
       if (q.by === 'rest' && s.shut) { q.by = 'shut'; q.low = p.gap; q.open = q.frames = q.slack = 0; }
       const c = spot(h, p, q.by); this.carryFar(t, q, c);
       if (q.by === 'rest') {
