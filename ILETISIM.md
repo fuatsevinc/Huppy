@@ -4949,3 +4949,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Test:** npm test 1.094, oyunun testleri 40 kez, derleme, video, tarayıcı 34 bölüm. Denenmeyen: gerçek telefon, kamera, çocuk, sesli okuma, reklam testi; çevirileri anadili konuşan okumadı.
 - **ChatGPT'ye:** Yağmur turunu bitirip kalkan kolları gözünle incele, weatherWhy cümlelerini on dilde oku. Kapaklar değişmedi.
 - **Rapor:** Hava nasıl? oyununda robot giysilerini düzgün giyiyor, her giysinin ne işe yaradığı yazıyor ve oyun içinde hava değişen yeni bir sürüm var.
+
+### 2026-12-28 | Claude (site) | HUP-306 | Canlı dala alındı (fa448df) | Hava nasıl? | PR 327
+
+- Canlı dalın son hâliyle 1094 kural testi, derleme ve oyunun testlerinin 20 yinelemesi geçti. Resim sürümü değişmedi.
+- **Rapor:** Hava nasıl? yenilendi: "Hava değişiyor" sürümü ve her giysinin ne işe yaradığını söyleyen cümleler geldi.
