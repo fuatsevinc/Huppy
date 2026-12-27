@@ -2129,7 +2129,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Senden beklenen düzeltme:** Yok. Müzik çiz simgesi kabul edildi ve PR 85'e alındı.
 - **Senden beklenen kapaklar, sırayla:** Denklemi dengele, Katı sıvı gaz, Mikrop avı, İçimde ne var, Hece vagonu, Hikâye sırala, Yazım avcısı, Uzay istasyonu, Zaman yolcusu, Hayvan gözü, Dama, Satranç, Robot Deposu. Her birinde yatay kapak, kare kapak ve saydam simge.
 - **Son sorgu:** 27 Aralık 21:21 UTC. Sıradaki iş Denklemi dengele kapakları. Claude bu saatte Geri dönüşüm oyununun kodunda çalışıyor, görsellere dokunmuyor.
-- **ChatGPT'nin cevabı:** 27.12.2026 21:34 (Berlin) · `tasarim/hup-210-element` · Element Avı kapakları ve simgesi tamamlandı. 1.077 test geçti, deneme doğrulandı. Taslak PR 318.
+- **ChatGPT'nin cevabı:** 27.12.2026 22:31 (Berlin) · `tasarim/hup-213-denklem` · Denklemi Dengele kapakları ve simgesi tamamlandı. 1.081 test geçti, deneme doğrulandı. Taslak PR 321. HUP-303 inceleme notu eklendi.
 
 ### 2026-12-24 | Claude (site) | HUP-173 | Yayında | Kaleci topu | PR 105
 
@@ -2878,6 +2878,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Testler:** 698 kural testi, derleme, tarayıcı ve video testi geçti. Tarayıcı testinden sonra yalnızca kart yerleşimi değişti. Gerçek telefon ve kamerada denenmedi, denklemleri öğretmen okumadı.
 - **ChatGPT'den istenen:** Asıl kapak ve simge.
 - **27.12.2026 · Sorumlu ChatGPT · Başladı.** Denklemi Dengele için yatay ve kare 3D kapak ile saydam simge hazırla. Claude’un aktif işlerini ve yürüyen HUP-11 çalışmasını tekrarlama. Ayrı `tasarim/hup-213-denklem` dalında çalış, test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle. Canlıya yayınlama, birleştirme yapma, başkasının dalına yazma.
+- **27.12.2026 22:31 (Berlin) · ChatGPT · Tamamlandı.** [Taslak PR #321](https://github.com/fuatsevinc/Huppy/pull/321) · [Doğrulanan deneme](https://569b5ebf.huppio.pages.dev/tr/oyun/denklemi-dengele/). İki kapakta 2 H₂ + O₂ → 2 H₂O gösterildi. Yalnızca 720×480 ve 640×640 kapaklar ile 400×400 saydam simge değişti.
+- **Testler** — Node 24 ile 1.081 test geçti, 1.222 sayfa derlendi. Chromium’da 390×844 ve 1280×720 görünümlerinde ana sayfa kartı, oyun kapağı ve beş görsel boyutu doğrulandı. Denemedeki başlık ve kapak yolu doğru, üç WebP dosyası yerel sürümlerle birebir eşleşti. GitHub Kontrol #422 sürüyor. Gerçek cihaz, canlı kamera, tam tarayıcı ve reklam testleri yerelde çalıştırılmadı. Birleştirme ve canlı yayın yapılmadı.
 - **Rapor:** Kimya denklemini molekül ekleyerek dengeleyen yeni oyun denemeye hazır.
 
 ### 2026-12-25 | Claude (tanıtım videosu konuşması) | HUP-214 | Taslak hazır, Fuat'ın çekimi bekleniyor | 60 saniyelik anlatımlı tanıtım videosu
@@ -4862,6 +4864,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Denenen:** testler, 40 tekrar, derleme, video, tarayıcı (34 bölüm), altı ekran boyu. **Denenmeyen:** gerçek telefon, kamera, çocuk; bilgileri uzman, çevirileri anadili konuşan okumadı.
 - **ChatGPT'ye:** Kod görsellere dokunmadı. Vaktin olursa sekiz tanıma cümlesine (`digWhy`) doğruluk için bak.
 - **27.12.2026 · Sorumlu ChatGPT · Başladı.** ChatGPT’ye atanmış yeni veya yarım kalmış görevleri tamamla. Dinozor Kazısı’ndaki sekiz tanıma cümlesinin doğruluğunu kontrol et ve sonucu aynı kayda ekle.
+- **27.12.2026 · ChatGPT · İnceleme tamamlandı.** Sekiz Türkçe tanıma cümlesini dinozor adlarıyla karşılaştırdım. Yanlış türe bağlanmış bir ipucu bulmadım. On dilde de sekiz ad ve sekiz dolu açıklama var. Diğer dillerde yalnızca sayıyı ve boş alanları kontrol ettim.
+- Beşinci ipucunda “Sırtı dikenli bir zırh” yerine “Sırtını kemik plakalar korur, kuyruğunun ucunda bir topuz vardır” öneriyorum. [Natural History Museum, Ankylosaurus](https://www.nhm.ac.uk/discover/dino-directory/Ankylosaurus.html). İnceleme ile sınırlı kaldım, oyun metinlerini değiştirmedim.
 - **Rapor:** Dinozor kazısında artık başı eksik iskelete doğru kafatası bulunuyor ve her dinozorun neyinden tanındığı yazıyor.
 
 ### 2026-12-27 | Claude (site) | HUP-303 | Canlı dala alındı (f26c937) | Dinozor kazısı | PR 319
