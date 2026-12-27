@@ -4734,3 +4734,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Fuat'ın sözü (Terazi sayfasının ekran görüntüsüyle):** "Burada favorı oyunum yap butonu olsa sevilen oyunlar içine dahil edilse"
 - **Claude yapacak:** Her oyunun sayfasına kalpli düğme. Seçilen oyun yalnızca o cihazda saklanır, ana sayfada "Senin oyunların" şeridinin ve oyun içi listenin başına geçer.
 - **Dosyalar:** `src/pages/[lang]/oyun/[slug].astro`, `src/components/Favorite.astro` (yeni), `src/scripts/hatirla.js`, `benim.js`, `favori.js` (yeni), dil dosyalarının arayüz ve gizlilik yazıları, testler. Oyun kuralları değişmez.
+
+### 2026-12-27 | Claude (site) | Canlı dala alındı (4937fb9) | Şansa kalan iki oyun testi | PR 256
+
+- Fuat kartta "Testler geçince al" dedi. Yalnızca `tests/games.test.mjs` değişti: Bilgi düellosu ile Nokta ve kutu testleri artık şansa kalmaz. Canlı dalın son hâliyle 1058 kural testi geçti, iki oyunun testleri 10 yinelemede hatasız.
+- **Rapor:** Ara sıra boşuna kalan iki oyun testi düzeltildi, sitede bir şey değişmedi.
