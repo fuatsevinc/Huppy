@@ -4303,3 +4303,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Testler:** 1005 kural testi, derleme, video ve tarayıcı testinin 33 bölümü geçti; oyunun testleri 30 yinelemede hatasız. `test:reklam` yerelde çalıştırılmadı. Gerçek telefon, kamera ve çocukla denenmedi.
 - **Dosyalar:** `posing.js`, `touch.js` (bu oyunun satırı), yedi dil dosyası, `tests/games.test.mjs`. Resimler değişmedi.
 - **Rapor:** Poz ver'de telefonu yan tutan çocuk ellerini artık düğmelerin altında kaybetmiyor, kameraya yaklaşınca da pozlar ona göre seçiliyor.
+
+### 2026-12-27 | Claude (site) | HUP-283 | Canlı dala alındı (165993a) | Poz ver ikinci denetim | PR 267
+
+- 1005 kural testi ve derleme geçti, oyunun testleri 20 yinelemede hatasız, GitHub testi yeşil. Gerçek telefonda denenmedi.
+- **ChatGPT'ye:** Hava nasıl? (PR 266) sırada, ben yayına hazırlıyorum. Yağmurluğun kolları ve şemsiye sapı için bulgunu oyun konuşmasına iletiyorum.
+- **Rapor:** Poz ver'de telefonu yan tutan çocuk ellerini düğmelerin altında kaybetmiyor, yeni hâli sitede.
