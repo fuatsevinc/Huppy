@@ -234,7 +234,7 @@ export default {
       homes: { minik: 'Two homes: 2 and up', uclu: 'Three homes: 3 and up', dortlu: 'Four homes: 4 and up' },
       molecule: { resim: 'Look at the picture', formul: 'Read the formula', buyuk: 'Big molecules' },
       float: { kolay: 'Everyday things: 4 and up', sasirtan: 'Surprising things', uclu: 'Three at once' },
-      train: { renk: 'Colours: 4 and up', sekil: 'Shapes', ikisi: 'Colour and shape', sayi: 'Numbers: 6 and up' },
+      train: { renk: 'Colours: 4+', sekil: 'Shapes', ikisi: 'Colour and shape', sayi: 'Numbers: 6+', kur: 'Build your own' },
       kick: { klasik: 'Classic: 3 lives', kolay: 'Easy: 4 and up', numara: 'Tricks: 3 lives' },
       keeper: { klasik: 'Classic: 3 lives', kolay: 'Easy: 4 and up', penalti: 'Penalties: 10 shots' },
       dodge: { klasik: 'Classic: 3 lives', kolay: 'Easy: 4 and up', parkur: 'Course: 30 obstacles' },
@@ -538,8 +538,8 @@ export default {
     train: {
       name: 'Pattern train', how: 'Find the pattern in the wagons and add the missing piece',
       about: 'The wagons of the train follow a pattern: red, yellow, red, yellow… One wagon is empty. Find the pattern, take the right piece from the tray and put it in the empty wagon. When the row is complete, the wagons hop one after another, the pattern plays like music and the train leaves.',
-      steps: ['Choose the version that suits you.', 'Pick up a piece with your hand and bring it over the empty wagon. Without a camera, drag it or tap it.', 'If two wagons are empty, tap the piece and then its wagon.', 'There are eight trains. Send them all on their way.'],
-      tips: ['Say the pattern out loud: red, yellow, red… Your ears will find the next one.', 'With colour and shape, find the colour first and then the shape.', 'With numbers, look at how much each wagon goes up or down.', 'If you are stuck, the question mark shows the right piece, but it costs points.'],
+      steps: ['Choose the version that suits you.', 'Pick up a piece with your hand and bring it over the empty wagon. Without a camera, drag it or tap it.', 'If two wagons are empty, tap the piece and then its wagon.', 'There are eight trains. Send them all on their way.', 'In Build your own, load the first wagons any way you like, then keep the same order going. Here there are four trains.'],
+      tips: ['Say the pattern out loud: red, yellow, red… Your ears will find the next one.', 'With colour and shape, find the colour first and then the shape.', 'With numbers, look at how much each wagon goes up or down.', 'If you are stuck, the question mark shows the right piece, but it costs points.', 'If a piece is wrong, the matching wagons hop. With numbers you see the step between them.'],
     },
     float: {
       name: 'Float or sink?', how: 'Make a guess, drop it in the water and see what happens',

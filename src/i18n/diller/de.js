@@ -234,7 +234,7 @@ export default {
       homes: { minik: 'Zwei Häuser: ab 2 Jahren', uclu: 'Drei Häuser: ab 3 Jahren', dortlu: 'Vier Häuser: ab 4 Jahren' },
       molecule: { resim: 'Schau auf das Bild', formul: 'Lies die Formel', buyuk: 'Große Moleküle' },
       float: { kolay: 'Bekannte Dinge: ab 4 Jahren', sasirtan: 'Überraschende Dinge', uclu: 'Drei auf einmal' },
-      train: { renk: 'Farben: ab 4 Jahren', sekil: 'Formen', ikisi: 'Farbe und Form', sayi: 'Zahlen: ab 6 Jahren' },
+      train: { renk: 'Farben: ab 4', sekil: 'Formen', ikisi: 'Farbe und Form', sayi: 'Zahlen: ab 6', kur: 'Eigener Zug' },
       kick: { klasik: 'Klassisch: 3 Leben', kolay: 'Leicht: ab 4', numara: 'Tricks: 3 Leben' },
       keeper: { klasik: 'Klassisch: 3 Leben', kolay: 'Leicht: ab 4', penalti: 'Elfmeter: 10 Schüsse' },
       dodge: { klasik: 'Klassisch: 3 Leben', kolay: 'Leicht: ab 4', parkur: 'Parcours: 30 Hindernisse' },
@@ -538,8 +538,8 @@ export default {
     train: {
       name: 'Musterzug', how: 'Finde das Muster in den Wagen und ergänze das fehlende Teil',
       about: 'In den Wagen steckt ein Muster: rot, gelb, rot, gelb … Ein Wagen ist leer. Finde das Muster, nimm das richtige Teil vom Tablett und lege es in den leeren Wagen. Ist die Reihe fertig, hüpfen die Wagen nacheinander, das Muster klingt wie Musik und der Zug fährt los.',
-      steps: ['Wähle die Variante, die zu dir passt.', 'Nimm ein Teil mit der Hand und halte es über den leeren Wagen. Ohne Kamera ziehst du es oder tippst darauf.', 'Sind zwei Wagen leer, tippe auf das Teil und dann auf seinen Wagen.', 'Es gibt acht Züge. Schick sie alle auf die Reise.'],
-      tips: ['Sprich das Muster laut: rot, gelb, rot … Dein Ohr findet das nächste.', 'Bei Farbe und Form suchst du erst die Farbe, dann die Form.', 'Schau bei den Zahlen, um wie viel es von Wagen zu Wagen mehr oder weniger wird.', 'Kommst du nicht weiter, zeigt das Fragezeichen das richtige Teil, das kostet aber Punkte.'],
+      steps: ['Wähle die Variante, die zu dir passt.', 'Nimm ein Teil mit der Hand und halte es über den leeren Wagen. Ohne Kamera ziehst du es oder tippst darauf.', 'Sind zwei Wagen leer, tippe auf das Teil und dann auf seinen Wagen.', 'Es gibt acht Züge. Schick sie alle auf die Reise.', 'Beim eigenen Zug belädst du die ersten Wagen, wie du magst. Dann machst du in derselben Reihenfolge weiter. Hier sind es vier Züge.'],
+      tips: ['Sprich das Muster laut: rot, gelb, rot … Dein Ohr findet das nächste.', 'Bei Farbe und Form suchst du erst die Farbe, dann die Form.', 'Schau bei den Zahlen, um wie viel es von Wagen zu Wagen mehr oder weniger wird.', 'Kommst du nicht weiter, zeigt das Fragezeichen das richtige Teil, das kostet aber Punkte.', 'Liegt ein Teil falsch, hüpfen die passenden Wagen. Bei den Zahlen siehst du dann den Schritt dazwischen.'],
     },
     float: {
       name: 'Schwimmt oder sinkt?', how: 'Rate, lass das Ding ins Wasser fallen und schau, was passiert',

@@ -234,7 +234,7 @@ export default {
       homes: { minik: 'Dos casas: desde 2 años', uclu: 'Tres casas: desde 3 años', dortlu: 'Cuatro casas: desde 4 años' },
       molecule: { resim: 'Mira el dibujo', formul: 'Lee la fórmula', buyuk: 'Moléculas grandes' },
       float: { kolay: 'Cosas conocidas: desde 4 años', sasirtan: 'Cosas sorprendentes', uclu: 'Tres a la vez' },
-      train: { renk: 'Colores: desde 4 años', sekil: 'Formas', ikisi: 'Color y forma', sayi: 'Números: desde 6 años' },
+      train: { renk: 'Colores: 4+', sekil: 'Formas', ikisi: 'Color y forma', sayi: 'Números: 6+', kur: 'Crea tu tren' },
       kick: { klasik: 'Clásico: 3 vidas', kolay: 'Fácil: 4+', numara: 'Trucos: 3 vidas' },
       keeper: { klasik: 'Clásico: 3 vidas', kolay: 'Fácil: 4+', penalti: 'Penaltis: 10 tiros' },
       dodge: { klasik: 'Clásico: 3 vidas', kolay: 'Fácil: 4+', parkur: 'Circuito: 30 obstáculos' },
@@ -538,8 +538,8 @@ export default {
     train: {
       name: 'El tren de las series', how: 'Descubre la serie de los vagones y pon la pieza que falta',
       about: 'Los vagones del tren siguen una serie: rojo, amarillo, rojo, amarillo… Un vagón está vacío. Descubre la serie, toma la pieza correcta de la bandeja y ponla en el vagón vacío. Cuando la serie está completa, los vagones saltan uno tras otro, la serie suena como música y el tren se va.',
-      steps: ['Elige la versión que mejor te vaya.', 'Toma una pieza con la mano y llévala sobre el vagón vacío. Sin cámara, arrástrala o tócala.', 'Si hay dos vagones vacíos, toca la pieza y después su vagón.', 'Hay ocho trenes. Haz que salgan todos.'],
-      tips: ['Di la serie en voz alta: rojo, amarillo, rojo… Tu oído encontrará la siguiente.', 'En color y forma, busca primero el color y después la forma.', 'En los números, mira cuánto sube o baja en cada vagón.', 'Si te atascas, el signo de interrogación muestra la pieza correcta, pero resta puntos.'],
+      steps: ['Elige la versión que mejor te vaya.', 'Toma una pieza con la mano y llévala sobre el vagón vacío. Sin cámara, arrástrala o tócala.', 'Si hay dos vagones vacíos, toca la pieza y después su vagón.', 'Hay ocho trenes. Haz que salgan todos.', 'En Crea tu tren, llena los primeros vagones como quieras y luego sigue el mismo orden. Aquí hay cuatro trenes.'],
+      tips: ['Di la serie en voz alta: rojo, amarillo, rojo… Tu oído encontrará la siguiente.', 'En color y forma, busca primero el color y después la forma.', 'En los números, mira cuánto sube o baja en cada vagón.', 'Si te atascas, el signo de interrogación muestra la pieza correcta, pero resta puntos.', 'Si te equivocas, saltan los vagones que van igual. Con números ves el paso entre uno y otro.'],
     },
     float: {
       name: '¿Flota o se hunde?', how: 'Adivina, suelta el objeto en el agua y mira qué pasa',

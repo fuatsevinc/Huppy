@@ -234,7 +234,7 @@ export default {
       homes: { minik: 'Hai nhà: từ 2 tuổi', uclu: 'Ba nhà: từ 3 tuổi', dortlu: 'Bốn nhà: từ 4 tuổi' },
       molecule: { resim: 'Nhìn hình', formul: 'Đọc công thức', buyuk: 'Phân tử lớn' },
       float: { kolay: 'Đồ vật quen thuộc: từ 4 tuổi', sasirtan: 'Đồ vật bất ngờ', uclu: 'Ba món cùng lúc' },
-      train: { renk: 'Màu sắc: từ 4 tuổi', sekil: 'Hình dạng', ikisi: 'Màu và hình', sayi: 'Số: từ 6 tuổi' },
+      train: { renk: 'Màu sắc: 4+', sekil: 'Hình dạng', ikisi: 'Màu và hình', sayi: 'Số: 6+', kur: 'Tự xếp tàu' },
       kick: { klasik: 'Cổ điển: 3 mạng', kolay: 'Dễ: từ 4 tuổi', numara: 'Kỹ thuật: 3 mạng' },
       keeper: { klasik: 'Cổ điển: 3 mạng', kolay: 'Dễ: từ 4 tuổi', penalti: 'Phạt đền: 10 cú sút' },
       dodge: { klasik: 'Cổ điển: 3 mạng', kolay: 'Dễ: từ 4 tuổi', parkur: 'Đường chạy: 30 chướng ngại' },
@@ -538,8 +538,8 @@ export default {
     train: {
       name: 'Đoàn tàu quy luật', how: 'Tìm quy luật trên các toa và thêm mảnh còn thiếu',
       about: 'Các toa tàu xếp theo một quy luật: đỏ, vàng, đỏ, vàng… Có một toa còn trống. Hãy tìm quy luật, lấy đúng mảnh trên khay và đặt vào toa trống. Khi dãy đã đủ, các toa lần lượt nhảy lên, quy luật vang lên như bản nhạc và đoàn tàu lăn bánh.',
-      steps: ['Chọn kiểu chơi hợp với bạn.', 'Dùng tay lấy một mảnh và đưa đến phía trên toa trống. Khi không dùng camera, hãy kéo hoặc chạm vào mảnh đó.', 'Nếu có hai toa trống, hãy chạm vào mảnh rồi chạm vào toa của nó.', 'Có tám đoàn tàu. Hãy tiễn tất cả lên đường.'],
-      tips: ['Hãy đọc to quy luật: đỏ, vàng, đỏ… Tai bạn sẽ tìm ra màu tiếp theo.', 'Ở kiểu màu và hình, hãy tìm màu trước rồi đến hình.', 'Với các số, hãy xem mỗi toa tăng hay giảm bao nhiêu.', 'Nếu bí, dấu hỏi sẽ chỉ mảnh đúng, nhưng bạn bị bớt điểm.'],
+      steps: ['Chọn kiểu chơi hợp với bạn.', 'Dùng tay lấy một mảnh và đưa đến phía trên toa trống. Khi không dùng camera, hãy kéo hoặc chạm vào mảnh đó.', 'Nếu có hai toa trống, hãy chạm vào mảnh rồi chạm vào toa của nó.', 'Có tám đoàn tàu. Hãy tiễn tất cả lên đường.', 'Khi tự xếp tàu, hãy đặt các toa đầu theo ý thích, rồi tiếp tục đúng thứ tự đó. Ở đây có bốn đoàn tàu.'],
+      tips: ['Hãy đọc to quy luật: đỏ, vàng, đỏ… Tai bạn sẽ tìm ra màu tiếp theo.', 'Ở kiểu màu và hình, hãy tìm màu trước rồi đến hình.', 'Với các số, hãy xem mỗi toa tăng hay giảm bao nhiêu.', 'Nếu bí, dấu hỏi sẽ chỉ mảnh đúng, nhưng bạn bị bớt điểm.', 'Nếu đặt sai, các toa giống nhau sẽ nhảy lên. Với số, bước nhảy hiện ra giữa hai toa.'],
     },
     float: {
       name: 'Nổi hay chìm?', how: 'Hãy đoán, thả đồ vật xuống nước và xem điều gì xảy ra',

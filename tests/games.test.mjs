@@ -1505,6 +1505,29 @@ test('örüntü treni: kamerada parça vagonun üstüne gelince konur, yanlış�
   const bad = wrongLoad(S); carryTo(bad, 80); assert.equal(S.wrong, 1); pose({ x: 60, y: 60 }, false); go(60); carryTo(rightLoad(S), 25); assert.ok(S.won); assert.equal(g.score, 2); assert.equal(g.turned(390, 844).train_, S);
 });
 
+test('örüntü treni: kendi trenini kuran her sırayı seçebilir, sürdürürken yanlış geri döner, kalanını tren doldurur', () => {
+  const s = station('kur'), { g, step } = s; for (let k = 0; k < 4; k++) { const S = g.train_, n = [2, 2, 3, 3][k]; assert.equal(S.free, n); assert.ok(!g.trainAsk()); const pick = k === 1 ? [0, 0] : [0, 1, 0].slice(0, n);
+    for (let i = 0; i < n * 2; i++) { assert.deepEqual(g.trainOpen(), [i]); if (i === n && k === 2) { const S0 = S.wrong; tap(s, S.things[2].x, S.things[2].y); step(50); assert.equal(S.wrong, S0 + 1); assert.deepEqual(S.why.mates, [0]); } const o = S.things[pick[i % n]]; if (i % 2) loadWagon(s, o, g.trainCell(i)); else { tap(s, o.x, o.y); step(4); } step(45); assert.equal(S.things.length, 4); assert.ok(same(S.cells[i], o)); }
+    assert.ok(S.won, `${k}`); assert.equal(S.full.length, WAGONS); S.cells.forEach((c, i) => assert.ok(same(c, S.cells[i % n]))); step(60 * 4); }
+  assert.ok(g.over); assert.equal(g.score, 11);
+});
+
+test('örüntü treni: yanlışta eş vagonlar ve sayıların adımı görünür, ikinci yanlışta doğru parça parlar', () => {
+  for (const mode of ['renk', 'sayi']) { const s = station(mode), S = s.g.train_; for (let n = 1; n < 3; n++) { loadWagon(s, wrongLoad(S), s.g.trainCell(emptyWagon(S))); assert.equal(S.wrong, n); assert.ok(S.why); assert.equal(S.why.mates.length, mode === 'renk' ? 1 : 0); if (n < 2) assert.equal(S.glow, null); s.step(50); } assert.equal(S.glow.t, rightLoad(S)); s.step(400); assert.equal(S.why, null); loadWagon(s, rightLoad(S), s.g.trainCell(emptyWagon(S))); assert.equal(s.g.score, 1); }
+});
+
+test('örüntü treni: kamerada yakındaki büyük el de tepsiye ve vagona yetişir', () => {
+  for (const mode of [...TRAIN, 'kur']) for (const size of [.12, .24]) for (const [W, H] of [[1280, 720], [1280, 590], [720, 1280], [720, 960]]) {
+    const g = new Game('train', W, H, null, { mode }), z = Math.min(W, H) * size, h = { l: [], hs: z }; let x = W / 2, y = H * .6; const go = to => { if (to && h.l[8]) { x += (to.x - h.l[8].x) * .15; y += (to.y - h.l[8].y) * .15; } y = Math.min(H - z * .9, y); h.l = handUp([1, 1, 0, 0, 0], x, y + z * .9, z * 1.9, true); g.update(1 / 60, [h]); };
+    go(); g.wait = 0; for (let i = 0; i < 80; i++) go(); const S = g.train_; for (let i = 0; i < 1500 && !S.won; i++) { const o = S.things.find(t => g.carried(t)), hole = g.trainOpen()[0]; go(o ? g.trainCell(hole) : S.free && S.full.length < S.free ? S.things[0] : S.things.find(t => same(t, S.cells[hole]))); } assert.ok(S.won, `${mode} ${size} ${W}x${H}`); }
+});
+
+test('örüntü treni: yan tutulan telefonda vagonlar, noktalar ve ipucu düğmelerin altında kalmaz', () => {
+  const old = [globalThis.innerWidth, globalThis.innerHeight]; try { for (const [w, h] of [[667, 375], [568, 320], [844, 390], [932, 430]]) for (const touch of [true, false]) { globalThis.innerWidth = w; globalThis.innerHeight = h; const H = 720, W = Math.round(w / h * H), px = W / w, m = `${w}x${h} ${touch}`, g = new Game('train', W, H, null, { touch, mode: 'ikisi' }); g.trainDeal(6); g.train_.off = 0; g.trainHome(); const P = g.trainPlace(), T = P.tray, half = T.gap * 1.5 + T.r * 1.45, last = g.trainCell(5), top = Math.min(...[0, 5].map(i => g.trainCell(i).y - g.trainCell(i).r));
+    assert.ok(top > 114 * px, `${m} sürüm adı`); assert.ok(P.chips.x + 3.5 * g.U * .045 < W - 300 * px && P.chips.x - 3.5 * g.U * .045 > 70 * px, `${m} noktalar`); assert.ok(P.hint.x + P.hint.r < W - 70 * px || P.hint.y + P.hint.r < H - 70 * px && P.hint.y - P.hint.r > 114 * px, `${m} ipucu`); assert.ok(P.hint.x - P.hint.r > T.x + half, `${m} ipucu tepsi`); assert.ok(T.x - half > 0); assert.ok(last.x + last.r < W - 70 * px || last.rail < H - 70 * px, `${m} kayıt`);
+    if (touch) assert.ok(T.y - T.r * 1.3 > last.rail + P.c * .28 && T.y + T.r * 1.3 < H, `${m} tepsi`); else assert.ok(T.y + T.r * 1.3 < P.rail - P.c * 1.22 && T.x + half < W - 196 * px, `${m} üst tepsi`); } } finally { [globalThis.innerWidth, globalThis.innerHeight] = old; }
+});
+
 // ---- röntgen merceği
 const xrayer = (mode, { W = 1280, H = 720, touch = false } = {}) => { const g = new Game('xray', W, H, null, { touch, mode }), t = new Touch(); g.wait = 0; return { g, t, step: (n = 1, hands) => { for (let i = 0; i < n && !g.over; i++) g.update(1 / 30, hands || (touch ? t.hands(g, 1 / 30) : [])); } }; };
 // Kameradaki el: çimdikleyen parmaklar x, y noktasında.
