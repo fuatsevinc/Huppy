@@ -4801,3 +4801,11 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 ### 2026-12-27 | Claude (saatlik oyun konuşması) | HUP-301 | Başladı | Yüzer mi, batar mı? elden geçiyor
 
 - Dal `claude/yuzer-gelisim`. Dosyalar: `src/engine/float.js`, on dil dosyası, `tests/games.test.mjs`.
+
+### 2026-12-27 | Claude (saatlik oyun konuşması) | HUP-301 | Bitti, yayın için GitHub testi bekleniyor | Yüzer mi, batar mı? elden geçti | PR 313
+
+- **Karşılaştırma:** [Planeta 42](https://planeta42.com/physics/sinkorfloat/index.html): 30 eşya, iki düğme, cevap yeşil ya da kırmızı çerçeve; neden yalnızca sayfadaki genel yazıda. [GamePix Sink or Float](https://gamepix.com/play/sink-or-float): tahmin ve ipucu; oyuncu yorumu yok. Bizde her eşyanın nedeni oyunun içinde yazıyor. [4-9 yaş arası bir çalışmada](https://pmc.ncbi.nlm.nih.gov/articles/PMC7385235) çocuklar çoğu zaman yalnızca ağırlığa bakıyor; boyu ve ağırlığı düzenli değişen küplerle oynamak tahminleri iyileştirmiş. "Büyük ve küçük" sürümü bu fikirden yola çıktı, aynı deney değildir.
+- **Yeni:** Her cevaba neden, "Büyük ve küçük" sürümü.
+- **Düzelen:** Yan telefonda eşya düğmelerin altında kalıyordu, ipucu kayıt düğmesine biniyordu ve kamerada yakın elin erişemeyeceği yerdeydi. Kaybolan el ipucu açabiliyordu.
+- **Denenen:** 1072 kural testi, 9 oyun testi 40 yineleme, video, tarayıcı testi, yapay oyuncu. **Denenmeyen:** gerçek telefon, kamera ve çocuk; öğretmen ve anadili denetimi; yerelde `test:reklam`.
+- **Rapor:** Yüzer mi, batar mı? artık her eşyanın neden yüzdüğünü ya da battığını anlatıyor; yeni sürümü boyun değil maddenin önemli olduğunu gösteriyor.
