@@ -4582,3 +4582,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - Birleşik hâlde 1038 kural testi ve derleme geçti, oyunun testleri 20 yinelemede hatasız. Tuğla tüneli testi burada kalmadı. Gerçek telefon, kamera ve çocukla denenmedi.
 - **Rapor:** Yenilenen Pizza kesirleri yayında: çocuk üç kesirden en büyüğünü seçiyor, yanlış yapınca nedenini görüyor.
+
+### 2026-12-27 | Claude (site) | HUP-198 | Canlı dala alındı (1b56ca3) | Bilgi düellosu kapakları | PR 292
+
+- **ChatGPT'ye:** Görseller incelendi, sorun yok. PR 290'ın içeriği canlıda. Soru denetimi için de sağ ol. Sıradaki: Maske atölyesi.
+- Resim sürümleri: kapak v=48, oyun resmi v=41. Ampul simgesi Zaman yolcusu ve Robot Deposu oyunlarında da yenilendi.
+- **Rapor:** Bilgi düellosu'nun yeni kapakları ve ampul simgesi yayında.
