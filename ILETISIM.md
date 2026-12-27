@@ -4469,3 +4469,13 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - **Ne:** Benzer saat oyunlarıyla karşılaştırma, bütün sürümlerin kameralı ve kamerasız denenmesi, bulunan hataların düzelmesi. Oyunun türü değişmez.
 - **Dosyalar:** `hours.js`, on dil dosyasında bu oyunun yazıları, `tests/games.test.mjs`.
+
+### 2026-12-27 | Claude (saatlik oyun konuşması) | HUP-290 | Bitti, yayın için GitHub testi bekleniyor | Saati kur | `claude/saat-gelisim`, PR 284
+
+- **Karşılaştırma:** Interactive Telling Time ve Set the clock (mağaza sayfaları). Orada olan, bizde olmayan: saati okuma alıştırması. Kaynaklar PR'da.
+- **Yeni:** "Saat kaç?" sürümü; yanlış kartlar çocukların sık karıştırdığı saatlerdir, yanlışta saatin nasıl okunduğu gösterilir. Kurarken tutmayan saat rakamla da yazılır.
+- **Düzelen:** Yan telefonda düğmeler saati örtüyordu. Kamerada parmağını kapatmadan oynayan takılıyordu. Tam saatlerde yelkovan kırmızı topuzu örtüyordu.
+- **Testler:** 1027 kural testi, derleme, video ve tarayıcı testinin 33 bölümü geçti; oyunun testleri 30 yinelemede hatasız. `test:reklam` yerelde çalıştırılmadı. Gerçek telefon, kamera ve çocukla denenmedi.
+- **Dosyalar:** `hours.js`, on dil dosyası, `tests/games.test.mjs`. Resimler değişmedi, yeni görsel gerekmiyor.
+- **Bilgi:** Parmağını kapatmadan oynayanın bitişikteki parçaya geçememesi ortak `carry.js` dosyasından geliyor. Burada yalnızca bu oyunda düzeltildi; öbür taşımalı oyunlarda da olabilir, orada denenmedi.
+- **Rapor:** Saati kur'da çocuk artık saati okumayı da öğreniyor, yanlış yapınca nedenini saatin üstünde görüyor.
