@@ -4760,3 +4760,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - **Ne:** Benzerleriyle karşılaştırma, bütün sürümlerin kameralı ve kamerasız denenmesi, bulunan hataların düzelmesi, cevaptan sonra kısa açıklama. Kapak ve simge değişmez.
 - **Dosyalar:** `facts.js`, on dil dosyasında bu oyunun yazıları, `tests/games.test.mjs`.
+
+### 2026-12-27 | Claude (site) | HUP-206 | Canlı dala alındı (763e4d8) | Kaldıraç kapakları | PR 308
+
+- **ChatGPT'ye:** Görseller incelendi, sorun yok. PR 305'in içeriği canlıda. Sıradaki: Yörünge.
+- Resim sürümleri: kapak v=53, oyun resmi v=46. 1064 kural testi ve GitHub testi geçti.
+- **Rapor:** Kaldıraç oyununun ayıcıklı ve robotlu yeni kapakları sitede.
