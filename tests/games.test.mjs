@@ -3084,7 +3084,8 @@ test('nokta ve kutu: her bahçenin dört çiti vardır, on dilin yazıları haz�
 });
 
 test('nokta ve kutu: zor robot kolayı açıkça yener, hazır bahçeyi almadan geçmez', () => {
-  let won = 0; for (let i = 0; i < 200; i++) { const p = boxMatch('zor', 'kolay', i % 2); if (p[0] > p[1]) won++; } assert.ok(won > 160, String(won));
+  // Zor robot maçların %87,7'sini alır (347 bin maçta ölçüldü). 200 maçta şans payı büyüktü, 2000 maçta %82,5 sınırına şansla inilmez.
+  let won = 0; for (let i = 0; i < 2000; i++) { const p = boxMatch('zor', 'kolay', i % 2); if (p[0] > p[1]) won++; } assert.ok(won > 1650, String(won));
   const F = fences(3, 3), up = F.map(() => 0), four = F.map((f, i) => [f, i]).filter(([f]) => f.boxes.includes(0)).map(([, i]) => i); four.slice(0, 3).forEach(i => { up[i] = 1; }); for (let i = 0; i < 40; i++) assert.equal(robotFence('zor', F, up, 9), four[3]); assert.equal(gift(F, F.map(() => 0), 9, 0), 0); const two = F.map(() => 0); four.slice(0, 2).forEach(i => { two[i] = 1; }); assert.ok(gift(F, two, 9, four[2]) >= 1);
 });
 
@@ -3123,7 +3124,8 @@ test('bilgi düellosu: önce bilenin roketi ilerler, yanlış dokunan o soruda b
 
 test('bilgi düellosu: robota karşı bilen kazanır, hiç dokunmayan kaybeder, sorular yarışta tekrarlanmaz', () => {
   for (const mode of ['kolay', 'zor']) { const s = factor(mode), { g } = s, Q = g.facts_, seen = []; let k = 0; while (!g.over && k++ < 400) { if (Q.phase === 'ask') { seen.push(Q.n); factCard(s, 0, true); } s.step(10); } assert.ok(g.over); assert.equal(g.score, 20); assert.equal(new Set(seen).size, seen.length); assert.ok(seen.every(n => (n < 20) === (mode === 'kolay')));
-    const b = factor(mode); let n = 0; while (!b.g.over && n++ < 60 * 400) b.step(1); assert.ok(b.g.over, mode); assert.equal(b.g.score, 0); assert.deepEqual(b.g.facts_.wins, [0, 2]); }
+    // Robot şanssız gidip art arda yanılırsa yarış 400 saniyeyi geçebilir; takılmayı toplam süre değil her sorunun süresi gösterir.
+    const b = factor(mode), D = b.g.facts_; let n = 0, on = 0, last = D.n, won = D.race; while (!b.g.over && n++ < 60 * 1500) { b.step(1); if (D.n !== last || D.race !== won) { last = D.n; won = D.race; on = 0; } assert.ok(++on < 60 * 22, `${mode}: soru ilerlemiyor`); } assert.ok(b.g.over, mode); assert.equal(b.g.score, 0); assert.deepEqual(b.g.facts_.wins, [0, 2]); }
 });
 
 test('bilgi düellosu: kamerada geçen, kaybolan ve önceden duran parmak cevap vermez, bekleyen verir', () => {
