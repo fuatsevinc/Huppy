@@ -5,7 +5,7 @@ import { DatabaseSync } from 'node:sqlite';
 import { Counter, counts } from '../src/scripts/sayac.js';
 import { parse, Visit } from '../src/scripts/kaynak.js';
 import { day, device, rank, read } from '../src/server/sayac.js';
-import { columns } from '../src/server/istatistik.js';
+import { columns, time } from '../src/server/istatistik.js';
 import { front, order } from '../src/data/populer.js';
 import { CATALOG, FEATURED } from '../src/data/catalog.js';
 import { onRequestPost } from '../functions/api/sayac.js';
@@ -106,4 +106,9 @@ test('herkese açık özet günlük toplamları ve popülerleri verir, başka bi
   const r = await ask(s.env); assert.match(r.headers.get('cache-control'), /max-age=300/); d = await r.json();
   assert.deepEqual(Object.keys(d), ['zaman', 'gunler', 'oyunlar']); assert.deepEqual(d.gunler.at(-1), { gun: day(), sayfa: 1, tur: 4, saniye: 89 }); assert.deepEqual(d.gunler[0], { gun: day(27), sayfa: 0, tur: 0, saniye: 0 });
   assert.deepEqual(d.oyunlar, [{ ad: KNOWN.pop.name, adres: `/tr/oyun/${KNOWN.pop.slug}/`, tur: 3 }, { ad: KNOWN.kick.name, adres: `/tr/oyun/${KNOWN.kick.slug}/`, tur: 1 }]);
+});
+
+test('istatistik: süre saat, dakika ve saniyeye doğru bölünür', () => {
+  assert.equal(time(55), '55 sn'); assert.equal(time(59.6), '1 dk 0 sn'); assert.equal(time(119.7), '2 dk 0 sn');
+  assert.equal(time(3599.6), '1 sa 0 dk'); assert.equal(time(81 * 60), '1 sa 21 dk'); assert.equal(time(115 * 60), '1 sa 55 dk'); assert.equal(time(7199), '1 sa 59 dk');
 });
