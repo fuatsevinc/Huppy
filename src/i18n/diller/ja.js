@@ -189,7 +189,7 @@ export default {
       story: { kolay: 'かんたん：4さい〜', orta: 'ふつう：5さい〜', zor: 'むずかしい：7さい〜' },
       syllables: { kolay: 'かんたん：6さい〜', orta: 'ふつう：7さい〜', zor: 'むずかしい：9さい〜' },
       organs: { kolay: 'かんたん：5さい〜', orta: 'ふつう：7さい〜', zor: 'むずかしい：9さい〜' },
-      germs: { kolay: 'かんたん：4さい〜', orta: 'ふつう：6さい〜', zor: 'むずかしい：8さい〜' },
+      germs: { kolay: 'かんたん 4+', orta: 'ふつう 6+', zor: 'むずかしい 8+' },
       matter: { kolay: '水：8さい〜', orta: 'いろいろ：10さい〜', zor: 'とける・ふっとう：12さい〜' },
       equation: { kolay: 'かんたん：13さい〜', orta: 'ふつう：14さい〜', zor: 'むずかしい：15さい〜' },
       periodic: { ad: '名前で さがす：11さい〜', ipucu: 'ヒントで さがす：11さい〜', yer: '空の 表：13さい〜' },

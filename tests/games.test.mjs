@@ -3394,6 +3394,38 @@ test('mikrop avı: mercek her ekranda ve her sürümde bütün mikroplara yetiş
   // Alt kenara yakın orta yerde cam elin üstünde kalıyor, bileğin ortasındaki mikrop bulunamıyordu.
   for (const mode of Object.keys(GERM_RULES)) for (const [W, H] of GERM_SIZES) { const s = basin(mode, W, H), { g } = s; for (let k = 0; k < GERM_ROUNDS; k++) { if (k) g.germsDeal(); const Q = g.germs_; for (const [x, y] of GERM_STAGES[k].spots) { const b = { x, y, x0: x, y0: y, r: 0, kind: 0, a: 0, held: 0, found: false, age: 0 }; Q.phase = 'find'; Q.bugs = [b]; s.aim(b, 150); assert.ok(b.found, `${mode} ${W}x${H} aşama ${k} ${x} ${y}`); } } }
 });
+// Kameradaki oyuncu: bilek görüntünün altından çıkamaz, el bu yüzden alt kenara inemez.
+const doctor = (mode, W, H, size) => {
+  const g = new Game('germs', W, H, null, { mode }), z = Math.min(W, H) * size, a = { l: [], hs: z }, rest = { l: [], hs: z }, pose = (h, up, x, y) => { h.l = handUp(Array(5).fill(up), x, Math.min(H, y + z * .9), z * 1.9, true); };
+  let x = W * .5, y = H * .6; const go = (n, up, move, other) => { for (let i = 0; i < n && !g.over; i++) { const d = move?.(); if (d === false) return; if (d) { x = Math.min(W, Math.max(0, x + d[0])); y = Math.min(H - z * .9, Math.max(0, y + d[1])); } pose(a, up, x, y); pose(rest, 0, W * .12, H - z * .9); g.update(1 / 60, other ? [rest, a] : [a]); } };
+  const find = (b, n, other) => go(n, 0, () => { if (b.found) return false; const L = g.germs_.lens, p = g.germsPlace().at(b.x, b.y); return L ? [(p.x - L.x) * .1, (p.y - L.y) * .1] : null; }, other);
+  const wash = n => go(n, 1, () => { const Q = g.germs_; if (Q.phase !== 'wash') return false; const { cells } = g.germsStage(), i = Q.foam.findIndex(f => f < 1), p = g.germsPlace().at(...cells[i < 0 ? 0 : i]); return [(p.x - a.l[8].x) * .15, (p.y - a.l[8].y) * .15]; });
+  go(1, 0); g.wait = 0; go(5, 0); return { g, go, find, wash };
+};
+
+test('mikrop avı: kamerada mercek alttaki mikroplara da yetişir, elin bileği görüntüden çıkmadan', () => {
+  for (const size of [.09, .14, .24]) for (const mode of Object.keys(GERM_RULES)) for (const [W, H] of [[1280, 720], [1280, 590], [720, 1280], [960, 720]]) { const { g, find } = doctor(mode, W, H, size); for (let k = 0; k < GERM_ROUNDS; k++) { if (k) g.germsDeal(); const Q = g.germs_; for (const [x, y] of GERM_STAGES[k].spots) { const b = { x, y, x0: x, y0: y, r: 0, kind: 0, a: 0, held: 0, found: false, age: 0 }; Q.phase = 'find'; Q.hint = true; Q.bugs = [b]; find(b, 300); assert.ok(b.found, `${size} ${mode} ${W}x${H} aşama ${k} ${x} ${y}`); } } }
+});
+
+test('mikrop avı: kamerada büyük görünen el de bütün eli köpükler, köşede kalan yer oyunu durdurmaz', () => {
+  for (const size of [.09, .24]) for (const [W, H] of [[1280, 720], [720, 1280]]) { const { g, wash } = doctor('kolay', W, H, size); for (let k = 0; k < GERM_ROUNDS; k++) { if (k) g.germsDeal(); const Q = g.germs_; for (const b of Q.bugs) b.found = true; wash(1); g.update(1 / 60, []); Q.t = 0; Q.phase = 'wash'; wash(2400); assert.equal(Q.phase, 'rinse', `${size} ${W}x${H} aşama ${k} ${g.germsPart()}`); } }
+});
+
+test('mikrop avı: uzaktan bulan çocuk aynı aşamada her mikrop için yeniden beklemez', () => {
+  const { g, find } = doctor('zor', 1280, 720, .14), Q = g.germs_; Q.hint = true; const t = g.t; for (const b of Q.bugs) find(b, 240); assert.ok(Q.bugs.every(b => b.found)); assert.ok(g.t - t < 16, `${g.t - t}`); assert.equal(g.score, Q.bugs.length); g.germsDeal(); assert.ok(g.germsNeed() > 1);
+});
+
+test('mikrop avı: masada duran el merceği tutmaz, gezinen ele geçer', () => {
+  const s = doctor('kolay', 1280, 720, .14), { g } = s, Q = g.germs_; Q.lens = null; s.go(1, 0, null, true); assert.ok(Q.lens.gx > 400, 'yukarıdaki el tutar'); Object.assign(Q.lens, { gx: 1280 * .12, gy: 640 }); s.go(150, 0, null, true); assert.ok(Q.lens.gx < 300); let i = 0; s.go(90, 0, () => [i++ % 30 < 15 ? 14 : -14, 0], true); assert.ok(Q.lens.gx > 400, `${Q.lens.gx}`);
+  // Mercek elindeyken duran çocuğun yanındaki kısa kıpırtı merceği almaz.
+  const b = Q.bugs[0]; s.find(b, 300, true); assert.ok(b.found);
+});
+test('mikrop avı: yan tutulan telefonda yazı, el ve noktalar düğmelerin ve sürüm adının altında kalmaz', () => {
+  const old = [globalThis.innerWidth, globalThis.innerHeight]; try { for (const [w, h] of [[667, 375], [568, 320], [844, 390], [932, 430]]) { globalThis.innerWidth = w; globalThis.innerHeight = h; const H = 720, W = Math.round(w / h * H), px = W / w, m = `${w}x${h}`, { g } = basin('zor', W, H);
+    for (const flip of [false, true]) for (let k = 0; k < GERM_ROUNDS; k++) { if (k) g.germsDeal(); else { g.germs_ = null; g.germsDeal(); } g.germs_.flip = flip; const P = g.germsPlace(), S = g.germsStage(), t = P.text; assert.ok(t.x + t.w / 2 <= W - 300 * px && t.x - t.w / 2 >= 70 * px && t.y + t.h / 2 < 60 * px, `${m} yazı`); assert.ok(P.dots.y - g.U * .02 > 114 * px && P.dots.y < H * .6, `${m} noktalar`);
+      for (const [u, v] of [...S.spots, ...S.cells]) { const p = P.at(u, v); assert.ok(p.x < W - 185 * px || p.y > 120 * px, `${m} ${S.id} sürüm adı`); assert.ok(p.x > P.card.x + P.card.w && p.y > 0, `${m} kart`); } assert.ok(P.s * (S.span[3] - S.span[2]) > g.U * .55, `${m} ${S.id} küçük`); } }
+    globalThis.innerWidth = 768; globalThis.innerHeight = 1024; const t = basin('kolay', 720, 960).g.germsPlace().text; assert.ok(t.x - t.w / 2 >= 0 && t.x + t.w / 2 <= 720, 'tablette yazı kesilmez'); } finally { [globalThis.innerWidth, globalThis.innerHeight] = old; }
+});
 // --- İçimde ne var? ---
 const clinic = (mode, W = 1280, H = 720) => { const g = new Game('organs', W, H, null, { touch: true, mode }), t = new Touch(), step = (n = 1) => { for (let i = 0; i < n && !g.over; i++) g.update(1 / 60, t.hands(g, 1 / 60)); }, look = (i, n = 80, k = 0) => { const p = g.organsAt(ORGANS[i].at[k]); t.press(1, p.x, p.y); step(n); t.release(1); step(2); }; g.wait = 0; step(30); return { g, t, step, look }; };
 
