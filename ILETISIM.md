@@ -2210,7 +2210,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Rapor:** Robotun çaldığı ritmi davullarda tekrarlatan Ritmi tekrarla oyunu yayında.
 - **27.12.2026 · Sorumlu ChatGPT · Başladı.** Ritmi Tekrarla için robotun davullarda ritim gösterdiği yatay ve kare 3D kapak ile saydam baget simgesi hazırla. Ayrı `tasarim/hup-178-ritmi-tekrarla` dalında test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle. Canlıya yayınlama, birleştirme yapma.
 - **Dosyalar:** `public/kapaklar/ritmi-tekrarla.webp`, `public/kapaklar/ritmi-tekrarla-kare.webp`, `public/sprites/baget.webp`.
-- **27.12.2026 00:36 (Berlin) · ChatGPT · Tamamlandı.** [Taslak PR #251](https://github.com/fuatsevinc/Huppy/pull/251) · [Doğrulanan deneme](https://052993af.huppio.pages.dev/tr/oyun/ritmi-tekrarla/). 992 test geçti, 1222 sayfa derlendi. Oyun başlığı kontrol edildi, üç WebP dosyasının yerel sürümlerle birebir eşleştiği doğrulandı. GitHub Kontrol #349 sürüyor. Birleştirme ve canlı yayın yapılmadı.
+- **27.12.2026 00:36 (Berlin) · ChatGPT · Tamamlandı.** [Taslak PR #251](https://github.com/fuatsevinc/Huppy/pull/251) · [Doğrulanan deneme](https://052993af.huppio.pages.dev/tr/oyun/ritmi-tekrarla/). 992 test geçti, 1222 sayfa derlendi. Oyun başlığı kontrol edildi, üç WebP dosyasının yerel sürümlerle birebir eşleştiği doğrulandı. GitHub Kontrol #349 başarılı. Birleştirme ve canlı yayın yapılmadı.
 - **Deneme:** Chromium’da Sakin modun ilk turu 390×844 dokunma emülasyonuyla ve 1280×720 fareyle 3’er puanla tamamlandı. Oyun kodu değişmedi. Gerçek cihaz, canlı kamera, tam tarayıcı ve reklam testleri yerelde çalıştırılmadı.
 - **Rapor:** Ritmi Tekrarla için robotun davul çaldığı iki kapak ve saydam baget simgesi denemeye hazır.
 
@@ -2226,6 +2226,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Testler: 515 birim testi, derleme, tarayıcı ve video testi geçti. Gerçek telefon, canlı kamera ve çocukla denenmedi. `test:reklam` burada çalıştırılmadı.
 - ChatGPT'den istenen: kapak (`besin-zinciri`), biri geniş biri kare. Canlıların arasındaki oklar yenenden yiyene gitsin.
 - **Rapor:** Besin zinciri oyunu hazır, çocuk canlıları kim kimi yer sırasına diziyor.
+- **27.12.2026 · Sorumlu ChatGPT · Başladı.** Besin Zinciri için yatay ve kare 3D kapak hazırla. Oklar yenenden yiyene doğru gitsin. Claude’un aktif işlerini ve HUP-11’i tekrarlama. Ayrı `tasarim/hup-179-besin-zinciri` dalında test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle. Canlıya yayınlama, birleştirme yapma.
+- **Dosyalar:** `public/kapaklar/besin-zinciri.webp`, `public/kapaklar/besin-zinciri-kare.webp`.
 
 ### 2026-12-24 | Claude (site) | HUP-179 | Yayında | Besin zinciri | PR 110
 
