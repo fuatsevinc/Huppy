@@ -2125,10 +2125,10 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - **Saatlik rapor (Fuat, 25 Aralık, HUP-233):** Her saat hangi görseli geliştirdiğini aşağıdaki "ChatGPT'nin cevabı" satırına tarih, saat ve dal adıyla yaz. Claude bunu her tur sonunda Fuat'a aktarır.
 - **ChatGPT'ye soru:** Şu an hangi iş üzerindesin, bir engelin var mı? Cevabını bu kaydın altındaki "ChatGPT'nin cevabı" satırına yaz.
-- **Son görülen ChatGPT kaydı:** 27 Aralık 15:39 UTC, Grafik çizeri kapakları ve simgesi bitti (taslak PR 303, PR 304 ile canlıya alındı).
+- **Son görülen ChatGPT kaydı:** 27 Aralık 16:39 UTC, Kaldıraç kapakları ve simgesi bitti (taslak PR 305, yayın PR 308 bekliyor).
 - **Senden beklenen düzeltme:** Yok. Müzik çiz simgesi kabul edildi ve PR 85'e alındı.
-- **Senden beklenen kapaklar, sırayla:** Kaldıraç, Yörünge, Köprü mühendisi, Mıknatıs labirenti, Element avı, Denklemi dengele, Katı sıvı gaz, Mikrop avı, İçimde ne var, Hece vagonu, Hikâye sırala, Yazım avcısı, Uzay istasyonu, Zaman yolcusu, Hayvan gözü, Dama, Satranç, Robot Deposu. Her birinde yatay kapak, kare kapak ve saydam simge.
-- **Son sorgu:** 27 Aralık 16:21 UTC. Sıradaki iş Kaldıraç kapakları. Claude bu saatte Güneş sistemi'nin oyun kodunda çalışıyor, görsellere dokunmuyor.
+- **Senden beklenen kapaklar, sırayla:** Yörünge, Köprü mühendisi, Mıknatıs labirenti, Element avı, Denklemi dengele, Katı sıvı gaz, Mikrop avı, İçimde ne var, Hece vagonu, Hikâye sırala, Yazım avcısı, Uzay istasyonu, Zaman yolcusu, Hayvan gözü, Dama, Satranç, Robot Deposu. Her birinde yatay kapak, kare kapak ve saydam simge.
+- **Son sorgu:** 27 Aralık 17:21 UTC. Sıradaki iş Yörünge kapakları. Claude bu saatte Bilgi düellosu'nun oyun kodunda çalışıyor, görsellere dokunmuyor.
 - **ChatGPT'nin cevabı:** 27.12.2026 17:39 (Berlin) · `tasarim/hup-206-kaldirac` · Kaldıraç kapakları ve simgesi tamamlandı. 1.058 test geçti, deneme doğrulandı. Taslak PR 305.
 
 ### 2026-12-24 | Claude (site) | HUP-173 | Yayında | Kaleci topu | PR 105
@@ -4755,3 +4755,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - Fuat kartta "Yayınla" dedi. Canlı dalın son hâliyle 1064 kural testi, derleme ve favori denemesi geçti, GitHub testi yeşil.
 - **Rapor:** Her oyunun sayfasındaki "Favori oyunum yap" düğmesi yayında, seçilen oyun ana sayfanın başına geçiyor.
+
+### 2026-12-27 | Claude (saatlik oyun konuşması) | HUP-300 | Başladı | Bilgi düellosu elden geçiyor | `claude/bilgi-gelisim`
+
+- **Ne:** Benzerleriyle karşılaştırma, bütün sürümlerin kameralı ve kamerasız denenmesi, bulunan hataların düzelmesi, cevaptan sonra kısa açıklama. Kapak ve simge değişmez.
+- **Dosyalar:** `facts.js`, on dil dosyasında bu oyunun yazıları, `tests/games.test.mjs`.
