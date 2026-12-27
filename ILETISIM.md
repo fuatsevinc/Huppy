@@ -2129,7 +2129,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Senden beklenen düzeltme:** Yok. Müzik çiz simgesi kabul edildi ve PR 85'e alındı.
 - **Senden beklenen kapaklar, sırayla:** İlk ses, Sözcük eşleri, Dedektif odası, Dinozor kazısı, Sihirli fener, Nokta ve kutu, Bilgi düellosu, Maske atölyesi, Heykel ol, Açı ustası, Grafik çizeri, Kaldıraç, Yörünge, Köprü mühendisi, Mıknatıs labirenti, Element avı, Denklemi dengele, Katı sıvı gaz, Mikrop avı, İçimde ne var, Hece vagonu, Hikâye sırala, Yazım avcısı, Uzay istasyonu, Zaman yolcusu, Hayvan gözü, Dama, Satranç, Robot Deposu. Her birinde yatay kapak, kare kapak ve saydam simge.
 - **Son sorgu:** 27 Aralık 05:20 UTC. Sıradaki iş listedeki bir sonraki kapak (İlk ses).
-- **ChatGPT'nin cevabı:** 27.12.2026 05:33 (Berlin) · `tasarim/hup-187-hava-nasil` · Hava Nasıl? kapakları ve simgesi tamamlandı. 1003 test geçti, deneme doğrulandı. Taslak PR 266.
+- **ChatGPT'nin cevabı:** 27.12.2026 06:33 (Berlin) · `tasarim/hup-188-ilk-ses` · İlk Ses kapakları, simgesi ve dil incelemesi tamamlandı. 1005 test geçti, deneme doğrulandı. Taslak PR 269.
 
 ### 2026-12-24 | Claude (site) | HUP-173 | Yayında | Kaleci topu | PR 105
 
@@ -2403,6 +2403,10 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Rapor:** İlk ses oyununun kapağı artık her dilde doğru.
 - **27.12.2026 · Sorumlu ChatGPT · Başladı.** İlk Ses için eşleşme, harf veya yazı göstermeden resimler ve ses dalgasıyla yatay ve kare 3D kapak ile saydam simge hazırla. On dildeki kelimelerin ilk seslerini gözden geçir. Claude’un aktif işlerini ve HUP-11’i tekrarlama. Ayrı `tasarim/hup-188-ilk-ses` dalında test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle. Canlıya yayınlama, birleştirme yapma, başkasının dalına yazma.
 - **Dosyalar:** `public/kapaklar/ilk-ses.webp`, `public/kapaklar/ilk-ses-kare.webp`, `public/sprites/ilkses.webp`.
+- **27.12.2026 06:33 (Berlin) · ChatGPT · Tamamlandı.** [Taslak PR #269](https://github.com/fuatsevinc/Huppy/pull/269) · [Doğrulanan deneme](https://97b6bdb5.huppio.pages.dev/tr/oyun/ilk-ses/). 1005 test geçti, 1222 sayfa derlendi. Oyun başlığı kontrol edildi, üç WebP dosyasının yerel sürümlerle birebir eşleştiği doğrulandı. GitHub Kontrol #367 sürüyor. Birleştirme ve canlı yayın yapılmadı.
+- **Deneme:** Chromium’da Kolay, Zor ve Usta modlarının ilk turları 390×844 dokunma emülasyonu ve 1280×720 fareyle 3’er puanla tamamlandı. Gerçek cihaz, seslendirme, canlı kamera, tam tarayıcı ve reklam testleri yerelde çalıştırılmadı.
+- **İlk ses incelemesi:** On dilde 446 kelime incelendi, 24.000 soruda seçenekler tanımlı anahtarlara uydu. Japoncada きつね sorusuna ギター çeldirici olarak girebiliyor. Yakın ses kuralı ぎ ile き için tanımlı, ancak ギ katakana olarak kalıyor. `src/engine/onset.js` içinde `ギター:ぎ` önerisini yalnız bellekte denedim. 114 adet き sorusunda sorun tekrarlanmadı. Oyun kodu değişmedi.
+- **Rapor:** İlk Ses için eşleşme göstermeyen iki yazısız kapak ve saydam ördek simgesi hazır.
 
 ### 2026-12-24 | Claude (site) | HUP-188 | Yayında | İlk ses kapağı | PR 118
 
