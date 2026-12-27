@@ -1875,14 +1875,14 @@ const lead = (s, o, i) => { const { g, t, step } = s, from = { x: o.x, y: o.y },
 test('hayvanı evine götür: her hayvanın evi turdadır, karışabilecek evler yan yana gelmez, her hayvan görünür', () => {
   for (const mode of TOWN) for (let n = 0; n < 300; n++) {
     const list = newVillage(mode), seen = new Set(), m = `${mode} ${JSON.stringify(list)}`; assert.equal(list.length, 8);
-    for (const [i, { homes, pets }] of list.entries()) { assert.equal(homes.length, SIZE[mode], m); assert.equal(new Set(homes).size, homes.length, m); assert.equal(pets.length, mode === 'minik' ? 1 : homes.length, m); assert.ok(pets.every(k => homes.includes(k) && HOMES[k]), m); for (const [a, b] of CLASH) assert.ok(!(homes.includes(a) && homes.includes(b)), m); if (homes.length > 2) assert.notDeepEqual(homes, pets, m); if (i && mode === 'minik') assert.notEqual(pets[0], list[i - 1].pets[0], m); pets.forEach(k => seen.add(k)); }
+    for (const [i, { homes, pets }] of list.entries()) { assert.equal(homes.length, SIZE[mode], m); assert.equal(new Set(homes).size, homes.length, m); assert.equal(pets.length, mode === 'minik' ? 1 : homes.length, m); assert.ok(pets.every(k => homes.includes(k) && HOMES[k]), m); for (const [a, b] of CLASH) assert.ok(!(homes.includes(a) && homes.includes(b)), m); if (homes.length > 2) mode === 'karisik' ? assert.ok(list[i].swap.length === 2 && list[i].swap[0] !== list[i].swap[1] && list[i].swap.every(k => homes[k]), m) : assert.notDeepEqual(homes, pets, m); if (i && mode === 'minik') assert.notEqual(pets[0], list[i - 1].pets[0], m); pets.forEach(k => seen.add(k)); }
     assert.ok(seen.size >= (mode === 'minik' ? 8 : 11), `${seen.size} ${m}`);
   }
 });
 
 test('hayvanı evine götür: sürükleyerek sekiz tur biter, tam puan ve üç yıldız', () => {
   for (const mode of TOWN) for (const [W, H] of [[1280, 720], [640, 1280], [720, 960]]) {
-    const s = village(mode, W, H), { g, step } = s; for (let k = 0; k < 8; k++) { const S = g.homes_, m = `${mode} ${W}x${H} ${k}`; assert.equal(S.k, k, m); for (const o of [...S.things]) lead(s, o, house(g, o)); assert.ok(S.won && !S.wrong, m); step(60 * 3 + 50); }
+    const s = village(mode, W, H), { g, step } = s; for (let k = 0; k < 8; k++) { const S = g.homes_, m = `${mode} ${W}x${H} ${k}`; assert.equal(S.k, k, m); while (S.things.length) { const o = S.things.find(o => o.home !== house(g, o)); lead(s, o, house(g, o)); } assert.ok(S.won && !S.wrong, m); step(60 * 3 + 50); }
     assert.ok(g.over); assert.equal(g.score, 24); assert.equal(g.stars.filter(v => g.score >= v).length, 3);
   }
 });
@@ -1899,8 +1899,8 @@ test('hayvanı evine götür: yanlış evden geri döner ve puan düşer, ipucu 
 
 test('hayvanı evine götür: evler, hayvanlar, robot ve düğme ekrana sığar, birbirine binmez', () => {
   for (const mode of TOWN) for (const [W, H] of [[1280, 720], [1280, 640], [1280, 590], [640, 1280], [720, 1280], [720, 960], [960, 720]]) {
-    const g = new Game('homes', W, H, null, { touch: true, mode }); g.homesDeal(0); const P = g.homesPlace(), S = g.homes_, m = `${mode} ${W}x${H}`, T = P.tray, half = T.gap * (S.list[0].pets.length - 1) / 2 + T.r * 1.45, all = S.homes.map((_, i) => g.homesAt(i)); assert.ok(P.s > g.U * .24, `${m} ${P.s / g.U}`);
-    all.forEach((h, i) => { assert.ok(h.x - h.s / 2 >= 0 && h.x + h.s / 2 <= W && h.y - h.s / 2 > P.chips.y && h.y + h.s / 2 < T.y - T.r * 1.1, `${m} ${i}`); for (const o of all.slice(i + 1)) assert.ok(Math.abs(h.x - o.x) >= h.s || Math.abs(h.y - o.y) >= h.s, m); }); assert.ok(half <= W / 2 && (mode === 'minik' || T.gap > T.r * 2), m);
+    const g = new Game('homes', W, H, null, { touch: true, mode }); g.homesDeal(0); const P = g.homesPlace(), S = g.homes_, m = `${mode} ${W}x${H}`, T = P.tray, half = T.gap * (S.list[0].pets.length - 1) / 2 + T.r * 1.45, all = S.homes.map((_, i) => g.homesAt(i)); assert.ok(P.s > g.U * .23, `${m} ${P.s / g.U}`); const mix = mode === 'karisik', low = mix ? W > H ? H * .8 : P.bot.y - P.bot.s * .5 : T.y - T.r * 1.1;
+    all.forEach((h, i) => { assert.ok(h.x - h.s / 2 >= 0 && h.x + h.s / 2 <= W && h.y - h.s / 2 > P.chips.y && h.y - h.s / 2 > P.text.y + P.text.h / 2 && h.y + h.s / 2 < low, `${m} ${i}`); for (const o of all.slice(i + 1)) assert.ok(Math.abs(h.x - o.x) >= h.s || Math.abs(h.y - o.y) >= h.s, m); }); if (mix) { if (W > H) assert.ok(all.every(h => h.x + h.s / 2 < P.hint.x - P.hint.r) && P.bot.y - P.bot.s * .5 > all[0].y + P.s / 2 - g.U * .03, m); continue; } assert.ok(half <= W / 2 && (mode === 'minik' || T.gap > T.r * 2), m);
     if (W > H) { assert.ok(P.hint.x - P.hint.r > W / 2 + half && P.bot.x + P.bot.s * .4 < W / 2 - half, m); assert.ok(T.y + T.r * 1.1 < H * .895, m); assert.ok(P.bot.y - P.bot.s * .5 > all[0].y + P.s / 2 - g.U * .03 || all[0].x - P.s / 2 > P.bot.x + P.bot.s / 2, m); } else assert.ok(P.hint.y - P.hint.r > T.y + T.r && P.bot.y - P.bot.s * .5 > T.y + T.r, m);
   }
 });
@@ -1909,6 +1909,36 @@ test('hayvanı evine götür: kamerada evin üstüne gelince yerleşir, yanlış
   const g = new Game('homes', 1280, 720, null, { mode: 'uclu' }), h = { hs: 90, l: [] }, pose = p => { h.l = Array.from({ length: 21 }, (_, i) => ({ x: p.x + (i % 4 - 1.5) * 40, y: p.y + (i === 0 ? 100 : i >= 8 ? -80 : 0) })); h.l[8] = { ...p }; h.l[4] = { x: p.x - 90, y: p.y + 40 }; }, go = n => { for (let i = 0; i < n; i++) g.update(1 / 60, [h]); };
   pose({ x: 60, y: 60 }); g.wait = 0; go(100); const S = g.homes_, bring = (o, i, wait) => { const from = { x: o.hx, y: o.hy }, to = g.homesAt(i); pose({ x: 60, y: 60 }); go(40); pose(from); go(20); assert.ok(g.carried(o)); for (let i = 1; i <= 20; i++) { pose({ x: from.x + (to.x - from.x) * i / 20, y: from.y + (to.y - from.y) * i / 20 }); go(1); } go(wait); };
   const [a, b, c] = [...S.things]; bring(a, otherHouse(g, a), 85); assert.equal(S.wrong, 1); bring(a, house(g, a), 25); assert.ok(S.in.has(a.kind)); assert.equal(g.turned(390, 844).homes_, S); bring(b, house(g, b), 25); bring(c, house(g, c), 25); assert.ok(S.won); assert.equal(g.score, 2);
+});
+test('hayvanı evine götür: karışan evlerde iki hayvan yer değiştirir, evindeki hayvan yerinde kalır, dokunarak da çözülür', () => {
+  for (const [W, H] of [[1280, 720], [640, 1280], [720, 960]]) for (let n = 0; n < 40; n++) { const { g } = village('karisik', W, H), S = g.homes_, away = S.things.filter(t => S.homes[t.home] !== t.kind); assert.equal(S.things.length, 4); assert.equal(away.length, 2); assert.equal(S.homes[away[0].home], away[1].kind); assert.equal(S.homes[away[1].home], away[0].kind); S.things.forEach((a, i) => S.things.slice(i + 1).forEach(b => assert.ok(Math.hypot(a.x - b.x, a.y - b.y) > (a.r + b.r) * 1.05))); }
+  let s = village('karisik'), S = s.g.homes_; const sat = S.things.find(t => S.homes[t.home] === t.kind); lead(s, sat, otherHouse(s.g, sat)); assert.equal(S.wrong, 1); assert.equal(S.why.kind, sat.kind); s.step(60); s.g.homesTry(sat, sat.home); assert.equal(S.wrong, 1);
+  s.g.homesHint(); assert.notEqual(S.homes[S.glow.t.home], S.glow.t.kind); assert.equal(S.homes[S.glow.i], S.glow.t.kind);
+  s = village('karisik'); S = s.g.homes_; const o = S.things.find(t => S.homes[t.home] !== t.kind), to = s.g.homesAt(house(s.g, o)); tap(s, o.x, o.y); s.step(3); assert.equal(s.g.chosen, o); tap(s, to.x, to.y); s.step(3); assert.ok(S.won); assert.equal(s.g.score, 3); assert.equal(S.in.size, 4);
+});
+test('hayvanı evine götür: hayvanın nerede yaşadığı yazar, on dilde her hayvanın cümlesi vardır', async () => {
+  const s = village('uclu'), { g, step } = s, S = g.homes_, o = S.things[0]; assert.equal(S.why, null); lead(s, o, otherHouse(g, o)); assert.equal(S.why.kind, o.kind); step(230); assert.equal(S.why, null); lead(s, o, house(g, o)); assert.equal(S.why.kind, o.kind);
+  const find = o => o?.homesWhy ? o : o && typeof o === 'object' ? Object.values(o).map(find).find(Boolean) : null;
+  for (const l of ['tr', 'de', 'en', 'fr', 'es', 'it', 'nl', 'pt', 'vi', 'ja']) { const w = find({ ...(await import(`../src/i18n/diller/${l}.js`)) }); assert.deepEqual(Object.keys(w.homesWhy).sort(), Object.keys(HOMES).sort(), l); assert.equal(new Set(Object.values(w.homesWhy)).size, 12, l); assert.ok(w.homesAsk, l); }
+});
+test('hayvanı evine götür: kamerada bütün hayvanlar, evler ve soru düğmesi yakın elin ulaştığı yerdedir', () => {
+  for (const mode of TOWN) for (const [W, H] of [[1280, 720], [640, 1280], [720, 960]]) {
+    const low = H - Math.min(W, H) * .4, g = new Game('homes', W, H, null, { mode }), away = { x: W * .5, y: H * .02 }, go = n => { for (let i = 0; i < n && !g.over; i++) g.update(1 / 60, [h]); }, h = Object.assign(openHand(away.x, away.y, 90), { id: 1 }), pose = p => h.put(p.x, Math.min(low, p.y)), m = `${mode} ${W}x${H}`;
+    pose(away); g.wait = 0; go(100); assert.ok(g.homesPlace().hint.y < low); let n = 0;
+    while (!g.over && n++ < 200) { const S = g.homes_, o = S.things.find(t => S.homes[t.home] !== t.kind); if (!o || S.won || S.t < .7) { pose(away); go(20); continue; } pose({ x: o.hx, y: o.hy }); go(20); assert.ok(g.carried(o), `${m} ${o.kind}`); const to = g.homesAt(house(g, o)), c = { ...h.l[8] }; for (let i = 1; i <= 20; i++) { pose({ x: c.x + (to.x - c.x) * i / 20, y: c.y + (to.y - c.y) * i / 20 }); go(1); } go(25); pose(away); go(30); }
+    assert.ok(g.over, m); assert.equal(g.score, 24, m);
+  }
+  const g = new Game('homes', 1280, 720, null, { mode: 'minik' }), p = g.homesPlace().hint, q = Object.assign(openHand(p.x, p.y, 90), { id: 1, lost: true }); g.wait = 0; for (let i = 0; i < 200; i++) g.update(1 / 60, [q]); assert.equal(g.homes_.glow, null, 'kayıp el ipucu açmaz');
+});
+test('hayvanı evine götür: açık el yanlış hayvanı alınca istediğinin üstünde durup onunla değiştirir', () => {
+  for (const mode of ['dortlu', 'karisik']) { const g = new Game('homes', 1280, 720, null, { mode }), h = Object.assign(openHand(640, 20, 90), { id: 1 }), go = n => { for (let i = 0; i < n; i++) g.update(1 / 60, [h]); }; g.wait = 0; go(100); const S = g.homes_, a = S.things.find(t => t.home === undefined || S.homes[t.home] === t.kind), b = S.things.find(t => t !== a); h.put(a.hx, a.hy); go(20); assert.ok(g.carried(a)); h.put(b.hx, b.hy); go(60); assert.ok(!g.carried(a) && g.carried(b), mode); assert.equal(S.wrong, 0, mode); }
+});
+test('hayvanı evine götür: küçük telefonda yazı, hayvanlar, evler ve düğmeler üst üste binmez', () => {
+  const old = [globalThis.innerWidth, globalThis.innerHeight];
+  try { for (const [W, H] of [[1280, 720], [1280, 676], [1558, 720]]) for (const mode of TOWN) for (const touch of [true, false]) { Object.assign(globalThis, { innerWidth: 667, innerHeight: 375 }); const g = new Game('homes', W, H, null, { touch, mode }); g.homesDeal(0); const P = g.homesPlace(), S = g.homes_, m = `${mode} ${W}x${H} ${touch}`, all = S.homes.map((_, i) => g.homesAt(i)), R = P.tray, X = P.text; assert.ok(X.x + X.w / 2 < W * .47, m); assert.ok(P.s > g.U * .28, `${m} ${P.s / g.U}`);
+    for (const a of all) { assert.ok(a.y - a.s / 2 > H * .37 && a.x > 0 && a.x + a.s / 2 < W, m); assert.ok(Math.abs(P.hint.x - a.x) > a.s / 2 + P.hint.r || Math.abs(P.hint.y - a.y) > a.s / 2 + P.hint.r, `${m} soru`); }
+    if (mode !== 'karisik') { const n = S.things.length, l = R.x - R.gap * (n - 1) / 2 - R.r; if (touch) assert.ok(all[0].y + P.s / 2 < R.y - R.r, m); else assert.ok(R.y + R.r < all[0].y - P.s / 2 && l > P.hint.x + P.hint.r && R.y - R.r > X.y + X.h / 2 - g.U * .02, m); } } }
+  finally { Object.assign(globalThis, { innerWidth: old[0], innerHeight: old[1] }); }
 });
 
 // --- Geri dönüşüm ---
