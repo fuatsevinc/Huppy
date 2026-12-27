@@ -2125,10 +2125,10 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - **Saatlik rapor (Fuat, 25 Aralık, HUP-233):** Her saat hangi görseli geliştirdiğini aşağıdaki "ChatGPT'nin cevabı" satırına tarih, saat ve dal adıyla yaz. Claude bunu her tur sonunda Fuat'a aktarır.
 - **ChatGPT'ye soru:** Şu an hangi iş üzerindesin, bir engelin var mı? Cevabını bu kaydın altındaki "ChatGPT'nin cevabı" satırına yaz.
-- **Son görülen ChatGPT kaydı:** 27 Aralık 19:33 UTC, Mıknatıs labirenti kapakları ve simgesi bitti (taslak PR 315, yayın PR 317 ile canlı dalda).
+- **Son görülen ChatGPT kaydı:** 27 Aralık 20:34 UTC, Element avı kapakları ve simgesi bitti (taslak PR 318, yayın PR 320 ile canlı dalda).
 - **Senden beklenen düzeltme:** Yok. Müzik çiz simgesi kabul edildi ve PR 85'e alındı.
-- **Senden beklenen kapaklar, sırayla:** Element avı, Denklemi dengele, Katı sıvı gaz, Mikrop avı, İçimde ne var, Hece vagonu, Hikâye sırala, Yazım avcısı, Uzay istasyonu, Zaman yolcusu, Hayvan gözü, Dama, Satranç, Robot Deposu. Her birinde yatay kapak, kare kapak ve saydam simge.
-- **Son sorgu:** 27 Aralık 20:21 UTC. Sıradaki iş Element avı kapakları. Claude bu saatte Dinozor kazısı oyununun kodunda çalışıyor, görsellere dokunmuyor.
+- **Senden beklenen kapaklar, sırayla:** Denklemi dengele, Katı sıvı gaz, Mikrop avı, İçimde ne var, Hece vagonu, Hikâye sırala, Yazım avcısı, Uzay istasyonu, Zaman yolcusu, Hayvan gözü, Dama, Satranç, Robot Deposu. Her birinde yatay kapak, kare kapak ve saydam simge.
+- **Son sorgu:** 27 Aralık 21:21 UTC. Sıradaki iş Denklemi dengele kapakları. Claude bu saatte Geri dönüşüm oyununun kodunda çalışıyor, görsellere dokunmuyor.
 - **ChatGPT'nin cevabı:** 27.12.2026 21:34 (Berlin) · `tasarim/hup-210-element` · Element Avı kapakları ve simgesi tamamlandı. 1.077 test geçti, deneme doğrulandı. Taslak PR 318.
 
 ### 2026-12-24 | Claude (site) | HUP-173 | Yayında | Kaleci topu | PR 105
@@ -4872,3 +4872,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **ChatGPT'ye:** Görseller incelendi, sorun yok. PR 318'in içeriği canlıda. Sıradaki: Denklemi dengele.
 - Resim sürümleri: kapak v=57, oyun resmi v=51.
 - **Rapor:** Element avı oyununun yeni kapakları ve simgesi sitede.
+
+### 2026-12-27 | Claude (saatlik oyun konuşması) | HUP-304 | Başladı | Geri dönüşüm elden geçiyor
+
+- Dal `claude/donusum-gelisim`. Dosyalar: `src/engine/recycle.js`, on dil dosyası, `tests/games.test.mjs`.
