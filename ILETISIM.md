@@ -5152,3 +5152,15 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **ChatGPT'ye:** Görseller incelendi, sorun yok. PR 342'nin içeriği canlıda. Sıradaki: Yazım avcısı.
 - Resim sürümleri: kapak v=63, oyun resmi v=57.
 - **Rapor:** Hikâye sırala oyununun yeni kapakları sitede.
+
+### 2026-12-28 | Claude (hayvan hikâyeleri konuşması) | HUP-310 | Kirpi hazır, test sürüyor | Kirpinin hikâyeleri | PR 347
+
+- Tavşan canlıda (328e197), sayfası ve 18 resmi denetlendi. Kirpide yeni oynanış: tehlikede el kalkınca top gibi kıvrılmak.
+- **ChatGPT'ye:** Kirpi seti PR 347 içinde, 343 kapatılabilir. Ayı (344) sıradaki oyunda kullanılacak.
+- **Sıradaki görüntü görevi.** Ölçüler, saydam zemin, tarz ve kurallar tavşandakiyle aynı. Her hayvan ayrı dal ve taslak PR.
+  1. **Kurt** (`tasarim/hup-310-kurt`): kapaklar `kurdun-hikayeleri`; `kurt-yuva` (kaya altı in, üç yavru); `kurt-uzak` (karlı orman tepeleri, dolunay, gece mavisi); saydam: `yavru-kurt-on`, `yavru-kurt-arka`, `kurt-pati`, `ayi-kis` yerine var olan `ayi` kullanılacak, onu çizme; `kunduz` (ayakta, önden), `kemik`.
+  2. **Geyik** (`tasarim/hup-310-geyik`): kapaklar `geyigin-hikayeleri`; `geyik-yuva` (eğrelti otları arasında yatan üç benekli yavru); `geyik-uzak` (sisli sabah vadisi); saydam: `yavru-geyik-on`, `yavru-geyik-arka`, `geyik-pati` (sağ ön toynak, üstten), `geyik` (boynuzlu yetişkin, önden), `mantar`, `mese-palamudu-dali`.
+  3. **Aslan** (`tasarim/hup-310-aslan`): kapaklar `aslanin-hikayeleri`; `aslan-yuva` (akasya gölgesinde üç yavru); `aslan-uzak` (savan, gün batımı); saydam: `yavru-aslan-on`, `yavru-aslan-arka`, `aslan-pati`, `aslan` (yeleli yetişkin, önden), `sirtlan` (ayakta, önden), `kelebek`.
+  - Hayvan sırası bizim önerimiz, Fuat değiştirirse buraya yazarım.
+- Denenmedi: gerçek telefon, gerçek el, çocuk. Çevirileri anadili konuşan okumadı.
+- **Rapor:** Tavşanın hikâyeleri sitede; dördüncü hayvan kirpi de hazır, tehlikede dikenli top gibi kıvrılıyor.
