@@ -61,7 +61,7 @@ import { apart as apartOnMap, CITIES, GAP as MAP_GAP, newAtlas, RULES as ATLAS, 
 import { COUNTRIES } from '../src/engine/atlas-data.js';
 import { Closeup, FARTHEST, NEAREST, TILT } from '../src/engine/closeup.js';
 import { KM, FACTS, newTrip, PLANETS, RULES as TRIPS, SIZES as GLOBES } from '../src/engine/solar.js';
-import { ALSO, BEINGS, EATS, RULES as CHAINS, chains, eats, might, newChain } from '../src/engine/chain.js';
+import { affected, ALSO, BEINGS, EATS, linkText, RULES as CHAINS, chains, eats, might, newChain } from '../src/engine/chain.js';
 import { RULES as ECHOES, deal as echoDeal, drift } from '../src/engine/echo.js';
 import { RULES as SPLITS, STUFF, TOOLS, act as splitAct, helps as splitHelps, steps as splitSteps } from '../src/engine/split.js';
 import { LIQUIDS, RULES as ACIDS, fewestSwaps, inOrder, newShelf, tone } from '../src/engine/acid.js';
@@ -2830,12 +2830,12 @@ test('besin zinciri: her zincirin tek doğru cevabı var, bitkiyle başlar', () 
 });
 
 test('besin zinciri: yanlışsız oynayan tam puan alır', () => {
-  for (const mode in CHAINS) for (const [W, H] of [[1280, 720], [640, 1280], [720, 960]]) { const s = feeder(mode, W, H), { g } = s; let k = 0; while (!g.over && k++ < 900) { const Q = g.chain_; if (Q.phase === 'plan') pickCard(s, Q.line[Q.got.length]); else s.step(8); } assert.ok(g.over, mode); assert.equal(g.score, 24, mode); }
+  for (const mode in CHAINS) for (const [W, H] of [[1280, 720], [640, 1280], [720, 960]]) { const s = feeder(mode, W, H), { g } = s; let k = 0; while (!g.over && k++ < 900) { const Q = g.chain_; if (Q.phase === 'plan') pickCard(s, Q.low ? affected(Q.line, Q.low, Q.ask)[0] : Q.line[Q.got.length]); else s.step(8); } assert.ok(g.over, mode); assert.equal(g.score, 24, mode); }
 });
 
 test('besin zinciri: yanlış kart yerleşmez, nedeni yazar, iki yanlıştan sonra ipucu gelir', () => {
-  const s = feeder('zor'), { g } = s, Q = g.chain_; Object.assign(Q, { line: ['ot', 'cekirge', 'kurbaga', 'yilan', 'kartal'], deck: ['yilan', 'ot', 'kartal', 'tavsan', 'cekirge', 'kurbaga'], got: [] }); pickCard(s, 'yilan'); assert.equal(Q.wrong, 1); assert.equal(Q.why, 0); assert.equal(Q.got.length, 0); assert.equal(g.chainHint(), null); pickCard(s, 'ot'); assert.deepEqual(Q.got, ['ot']); assert.equal(g.chainSpots().some(b => b.id === 'ot'), false);
-  pickCard(s, 'tavsan'); assert.equal(Q.why, 2, 'tavşan ot yer ama zincir yarım kalır'); assert.equal(g.chainHint(), 'cekirge'); assert.equal(g.chainStars(), 1); pickCard(s, 'kartal'); assert.equal(Q.why, 1); assert.equal(g.chainStars(), 1); for (const k of ['cekirge', 'kurbaga', 'yilan', 'kartal']) pickCard(s, k); assert.equal(Q.phase, 'won'); assert.equal(g.score, 1);
+  const s = feeder('zor'), { g } = s, Q = g.chain_; Object.assign(Q, { line: ['ot', 'cekirge', 'kurbaga', 'yilan', 'kartal'], deck: ['yilan', 'ot', 'kartal', 'tavsan', 'cekirge', 'kurbaga'], got: [] }); pickCard(s, 'yilan'); assert.equal(Q.wrong, 1); assert.equal(g.chainWord(), 'Önce bitkiyi bul'); assert.equal(Q.got.length, 0); assert.equal(g.chainHint(), null); pickCard(s, 'ot'); assert.deepEqual(Q.got, ['ot']); assert.equal(g.chainSpots().some(b => b.id === 'ot'), false);
+  pickCard(s, 'tavsan'); assert.equal(g.chainWord(), 'Yer ama zincir yarım kalır', 'tavşan ot yer'); assert.equal(g.chainHint(), null, 'sayaç her halkada baştan başlar'); assert.equal(g.chainStars(), 1); pickCard(s, 'kartal'); assert.equal(g.chainWord(), 'Kartal otu yemez'); assert.equal(g.chainHint(), 'cekirge'); assert.equal(g.chainStars(), 1); for (const k of ['cekirge', 'kurbaga', 'yilan', 'kartal']) pickCard(s, k); assert.equal(Q.phase, 'won'); assert.equal(g.score, 1);
   const e = feeder('kolay').g; assert.equal(e.chain_.got.length, 1); assert.ok(!e.chain_.deck.includes(e.chain_.line[0])); e.chain_.idle = 21; assert.equal(e.chainHint(), e.chain_.line[1]);
 });
 
@@ -2848,6 +2848,29 @@ test('besin zinciri: halkalar, kartlar ve yazı ekrana sığar, birbirine binmez
   for (const mode in CHAINS) for (let k = 0; k < 8; k++) for (const [W, H] of [[1280, 720], [1280, 640], [1280, 590], [960, 720], [640, 1280], [720, 1280], [640, 960], [720, 960]]) { const g = new Game('chain', W, H, null, { touch: true, mode }); g.wait = 0; g.update(1 / 60, []); g.chain_.k = k - 1; g.chainDeal(); const P = g.chainPlace(), Q = g.chain_, A = Q.line.map((_, i) => P.slot(i)), B = Q.deck.map((_, i) => P.card(i)), m = `${mode} ${k} ${W}x${H}`, all = [...A, ...B];
     for (const a of all) { assert.ok(a.x - a.w / 2 >= -1 && a.x + a.w / 2 <= W + 1 && a.y + a.h / 2 < H * .88, m); assert.ok(a.y - a.h / 2 > P.text.y + P.text.z * .5, `${m} yazı`); if (W > H) assert.ok(a.y - a.h / 2 > H * .29, m); for (const b of all) if (a !== b) assert.ok(Math.abs(a.x - b.x) >= (a.w + b.w) / 2 - 1 || Math.abs(a.y - b.y) >= (a.h + b.h) / 2 - 1, m); }
     for (const b of B) assert.ok(Math.min(b.w, b.h) > g.U * .13, `${m} ${b.w / g.U} ${b.h / g.U}`); for (const a of A) assert.ok(Math.min(a.w, a.h) > g.U * .1, `${m} halka ${a.w / g.U} ${a.h / g.U}`); }
+});
+test('besin zinciri: her doğru ve yanlış seçimin nedeni cümleyle yazar, sonra soru geri gelir', () => {
+  const s = feeder('zor'), { g } = s, Q = g.chain_; Object.assign(Q, { line: ['ot', 'cekirge', 'kurbaga', 'yilan', 'kartal'], deck: ['yilan', 'ot', 'kartal', 'yosun', 'cekirge', 'kurbaga'], got: [] });
+  pickCard(s, 'yosun'); assert.equal(g.chainWord(), 'Yosun: başka yerde yaşar', 'yosun da bitkidir, "önce bitkiyi bul" denmez'); pickCard(s, 'ot'); assert.equal(g.chainWord(), 'Bitkiler besinini güneş ışığıyla yapar'); pickCard(s, 'cekirge'); assert.equal(g.chainWord(), 'Çekirge otu yer'); s.step(240); assert.equal(g.chainWord(), 'Çekirge: Bunu kim yer?'); pickCard(s, 'kurbaga'); assert.equal(g.chainWord(), 'Kurbağa çekirgeyi yer');
+  for (const [a, list] of Object.entries(EATS)) for (const b of list) assert.ok(!/undefined|\{|^ /.test(linkText(a, b)), a + b);
+});
+test('besin zinciri: canlı azalınca onu yiyen aç kalır, onun yediği çoğalır', () => {
+  assert.deepEqual(affected(['ot', 'cekirge', 'kurbaga', 'yilan', 'kartal'], 'kurbaga', 0), ['yilan', 'kartal']); assert.deepEqual(affected(['ot', 'cekirge', 'kurbaga', 'yilan', 'kartal'], 'kurbaga', 1), ['cekirge']);
+  const s = feeder('azalan'), { g } = s, Q = g.chain_; assert.equal(Q.deck.length, 0); Object.assign(Q, { line: ['ot', 'cekirge', 'kurbaga', 'yilan'], got: ['ot', 'cekirge', 'kurbaga', 'yilan'], low: 'kurbaga' }); assert.equal(g.chainWord(), 'Kurbağa azaldı. Kim aç kalır?'); assert.ok(!g.chainSpots().some(b => b.id === 'kurbaga'), 'azalan canlının kendisi seçilmez');
+  pickCard(s, 'ot'); assert.equal(g.chainWord(), 'Bitkiler besinini güneş ışığıyla yapar'); pickCard(s, 'cekirge'); assert.equal(g.chainWord(), 'Çekirge kurbağayı yemez'); assert.equal(g.chainHint(), 'yilan'); pickCard(s, 'yilan'); assert.equal(g.chainWord(), 'Yılan kurbağayı yer. Yemeği azaldı, aç kalır.'); assert.equal(Q.fate.yilan, -1); s.step(260);
+  assert.equal(Q.ask, 1); assert.equal(g.chainWord(), 'Kurbağa azaldı. Kim çoğalır?'); assert.equal(g.chainHint(), null); pickCard(s, 'cekirge'); assert.equal(g.chainWord(), 'Kurbağa çekirgeyi yer. Onu yiyen azaldı, çoğalır.'); s.step(260); assert.equal(Q.phase, 'won'); assert.equal(g.score, 1);
+  for (let i = 0; i < 60; i++) for (let k = 0; k < 8; k++) { g.chain_.k = k - 1; g.chainDeal(); const { line, low } = g.chain_, at = line.indexOf(low); assert.ok(at > 0 && at < line.length - 1); for (const q of [0, 1]) { const a = affected(line, low, q); assert.ok(a.includes(line[at + (q ? -1 : 1)])); assert.ok(a.length < line.length - 1, 'en az bir yanlış cevap'); } }
+});
+test('besin zinciri: kamerada seçilecek her şey yakın elin yetiştiği yerde, telefonda düğmelerin dışında', () => {
+  const { innerWidth, innerHeight } = globalThis;
+  try {
+    for (const [w, h, W, H] of [[1280, 720, 1280, 720], [667, 375, 1280, 720], [568, 320, 1278, 720], [844, 390, 1558, 720], [390, 844, 720, 1558], [360, 640, 720, 1280], [768, 1024, 720, 960]]) for (const mode in CHAINS) for (let k = 0; k < 8; k++) for (const touch of [true, false]) {
+      Object.assign(globalThis, { innerWidth: w, innerHeight: h }); const g = new Game('chain', W, H, null, { touch, mode }); g.wait = 0; g.chain_ = null; g.chainDeal(); g.chain_.k = k - 1; g.chainDeal(); const P = g.chainPlace(), Q = g.chain_, m = `${mode} ${k} ${w}x${h} ${touch}`, px = w / W, slots = Q.line.map((_, i) => P.slot(i)), cards = Q.deck.map((_, i) => P.card(i)), all = [...slots, ...cards];
+      if (!touch) for (const b of g.chainSpots()) assert.ok(b.y <= H - g.U * .4 + 1, `${m} ${b.id} ${b.y / H}`);
+      for (const a of all) { assert.ok(a.y - a.h / 2 >= P.text.y + P.text.h / 2 - 1 && a.y + a.h / 2 < H * .89 && a.x - a.w / 2 >= -1 && a.x + a.w / 2 <= W + 1, m); for (const b of all) if (a !== b) assert.ok(Math.abs(a.x - b.x) >= (a.w + b.w) / 2 - 1 || Math.abs(a.y - b.y) >= (a.h + b.h) / 2 - 1, m); }
+      if (W > H && h < 500) { assert.ok((P.text.x + P.text.w / 2) * px < w - 206 + 1 || (P.text.y - P.text.h / 2) * px > 114, m); assert.ok((P.stars.x + P.stars.r * 3.6) * px < w * .47, m); for (const a of all) { assert.ok((a.y - a.h / 2) * px >= 114, m); assert.ok(a.x + a.w / 2 < W * .875 || a.y + a.h / 2 < H * .78, `${m} kayıt düğmesi`); } }
+    }
+  } finally { Object.assign(globalThis, { innerWidth, innerHeight }); }
 });
 
 // --- Güneş sistemi ---
