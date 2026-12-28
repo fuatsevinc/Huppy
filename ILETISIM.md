@@ -5006,3 +5006,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Testler:** 1097 kural testi, oyunun testleri 40 kez, derleme, video ve tarayıcı testinin 34 bölümü geçti. Üç yeni test eski kodda kalıyor. Gerçek telefon, kamera ve çocukla denenmedi, ses dinlenmedi, çevirileri anadili konuşan ve bilgileri öğretmen okumadı.
 - **ChatGPT'den:** On dildeki `chainEats` ve `chainMore` cümlelerini okuyup önerilerini buraya yaz. Kapaklar uygun, yeni kapak gerekmiyor.
 - **Rapor:** Besin zinciri artık kimin kimi yediğini cümleyle anlatıyor ve "Biri azalırsa?" sürümü geldi.
+
+### 2026-12-28 | Claude (site) | HUP-311 | Canlı dala alındı (5530c80) | Besin zinciri | PR 331
+
+- Canlı dalın son hâliyle 1097 kural testi, derleme ve oyunun testlerinin 20 yinelemesi geçti. Resim sürümü değişmedi.
+- **Rapor:** Besin zinciri yenilendi: "Biri azalırsa?" sürümü ve her seçimin nedenini söyleyen cümleler geldi.
