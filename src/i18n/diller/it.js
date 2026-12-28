@@ -139,6 +139,7 @@ export default {
       checkers: 'Trascina una pedina, o toccala e poi tocca una casella',
       chess: 'Trascina un pezzo, o toccalo e poi tocca una casella',
       depot: 'Trascina un prodotto, o toccalo e poi tocca un camion',
+      squirrel: 'Guida con il dito, portalo in alto per saltare',
       simon: 'Tocca i colori nello stesso ordine',
       rps: 'Tocca sasso, carta o forbici',
       beat: 'Tocca l’anello quando arriva la pallina',
@@ -181,7 +182,9 @@ export default {
     songs: { jingle: 'Jingle Bells', nese: 'Inno alla gioia', yildiz: 'Brilla, brilla la stellina', saints: 'When the Saints', elise: 'Per Elisa', turk: 'Marcia turca', cancan: 'Can-can', jacques: 'Fra Martino' },
     compass: ['N', 'E', 'S', 'O'],
     alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
+    wild_topla: 'Guida con la mano e raccogli il cibo', wild_kac: 'Cambia lato quando l’uccello si tuffa', wild_atla: 'Davanti al vuoto alza la mano e salta', wild_bul: 'Segui la strada con le impronte piccole e chiare', wild_koru: 'Tocca gli animali per allontanarli', wild_kur: 'Raccogli il materiale per il nido, evita i rifiuti', wild_firtina: 'Salta i tronchi e schiva i rami', wild_kaz: 'Ricorda da dove sale l’odore e scava', wild_saklan: 'Se un animale guarda, non muoverti', wild_son: 'Salta, schiva, raccogli e torna a casa', wildAgain: 'Riproviamo!', wildStill: 'Non muoverti!', wildSmell: 'Annusa... Dov’è la nocciola?', wildWhere: 'Tocca il punto giusto e scava!', wildJump: 'Salta!', wildTracks: 'Segui le impronte piccole',
     versions: {
+      squirrel: { '1-1': '1-1 Le prime nocciole', '1-2': '1-2 L’ombra della poiana', '1-3': '1-3 Di ramo in ramo', '1-4': '1-4 Il cucciolo perduto', '1-5': '1-5 Proteggi il nido', '2-1': '2-1 Un nido nuovo', '2-2': '2-2 La grande tempesta', '2-3': '2-3 Sotto la neve', '2-4': '2-4 La prima uscita', '2-5': '2-5 La grande fuga' },
       depot: { kolay: 'Facile: 7+', orta: 'Medio: 9+', zor: 'Difficile: 11+', iki: 'Due giocatori' },
       chess: { s1: 'Livello 1: 7+', s2: 'Livello 2', s3: 'Livello 3', s4: 'Livello 4', s5: 'Livello 5', iki: 'Due giocatori' },
       checkers: { kolay: 'Robot facile, tavola piccola: 6+', orta: 'Robot medio: 8+', zor: 'Robot difficile: 10+', iki: 'Due giocatori' },
@@ -867,6 +870,12 @@ export default {
       about: 'Nel magazzino del robot piovono ordini! Sulla porta di ogni camion vedi quali prodotti vuole e quanti. Prendili dallo scaffale e portali al camion giusto. Quando l’ordine è completo il camion parte e ne arriva un altro. Nella versione difficile alcuni prodotti hanno solo l’indirizzo dello scaffale, e ogni tanto il robot ne scambia due.',
       steps: ['Scegli una versione. Guarda gli ordini sulle porte dei camion.', 'Con la fotocamera pizzica un prodotto o tieni la mano sopra, poi portalo al camion. Senza fotocamera trascinalo, o tocca il prodotto e poi il camion.', 'Il numero accanto al segno per dice quanti ne mancano ancora. Il segno verde vuol dire fatto.', 'In due gareggiano i camion rossi e quelli blu: vince chi ne manda via quattro per primo.'],
       tips: ['Prima di prendere un prodotto guarda quale camion lo vuole.', 'Nell’indirizzo la lettera è lo scaffale e il numero è il posto da sinistra.', 'Se vai subito al camion giusto ottieni due punti.', 'Se due camion vogliono la stessa cosa, aiuta prima quello quasi pieno.'],
+    },
+    squirrel: {
+      name: 'Storie dello scoiattolo', how: 'Diventa uno scoiattolo: corri, salta e proteggi i cuccioli',
+      about: 'Vedi il bosco d’autunno con gli occhi di uno scoiattolo. Le zampe sullo schermo seguono le tue mani. Raccogli nocciole, sfuggi alla poiana, salti di ramo in ramo, ritrovi un cucciolo perduto e proteggi il nido. Ci sono due mondi con cinque storie ciascuno, da 1-1 a 2-5.',
+      steps: ['Scegli una storia. Se è la prima volta, comincia da 1-1.', 'Leggi la storia da solo o con un adulto, poi tocca la freccia.', 'Muovi la mano a destra e a sinistra per guidare. Alzala per saltare.', 'Alla fine la storia successiva parte da sola. Se finisci i cuori, ricomincia solo quella storia.'],
+      tips: ['Tieni la mano rilassata al centro, bastano piccoli movimenti.', 'Dopo un salto abbassa la mano, altrimenti il prossimo tarda.', 'Le frecce gialle mostrano dove schivare.', 'Puoi usare entrambe le mani, ogni zampa ne segue una.'],
     },
     simon: {
       name: 'Memoria dei colori', how: 'Ripeti i colori nello stesso ordine',

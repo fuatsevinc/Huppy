@@ -139,6 +139,7 @@ export default {
       checkers: 'Kéo quân, hoặc chạm vào quân rồi chạm vào ô',
       chess: 'Kéo quân, hoặc chạm vào quân rồi chạm vào ô',
       depot: 'Kéo món hàng, hoặc chạm vào nó rồi chạm vào xe',
+      squirrel: 'Dùng ngón tay điều hướng, đưa lên để nhảy',
       simon: 'Chạm vào các màu theo đúng thứ tự',
       rps: 'Chạm vào búa, bao hoặc kéo',
       beat: 'Chạm vào vòng tròn khi bóng rơi tới',
@@ -181,7 +182,9 @@ export default {
     songs: { jingle: 'Jingle Bells', nese: 'Khúc hoan ca', yildiz: 'Twinkle, Twinkle, Little Star', saints: 'When the Saints', elise: 'Für Elise', turk: 'Hành khúc Thổ Nhĩ Kỳ', cancan: 'Can-can', jacques: 'Frère Jacques' },
     compass: ['B', 'Đ', 'N', 'T'],
     alphabet: 'AĂÂBCDĐEÊGHIKLMNOÔƠPQRSTUƯVXY',
+    wild_topla: 'Dùng tay điều hướng và nhặt thức ăn', wild_kac: 'Khi chim lao xuống, hãy né sang bên kia', wild_atla: 'Đến chỗ trống, giơ tay lên để nhảy', wild_bul: 'Đi theo đường có dấu chân nhỏ và sáng', wild_koru: 'Chạm vào con vật để đuổi chúng đi', wild_kur: 'Nhặt đồ làm tổ, tránh chạm vào rác', wild_firtina: 'Nhảy qua khúc gỗ, né cành cây rơi', wild_kaz: 'Nhớ chỗ mùi thơm bay lên rồi đào', wild_saklan: 'Khi con vật nhìn, đừng cử động', wild_son: 'Nhảy, né, nhặt và chạy về nhà', wildAgain: 'Mình thử lại nhé!', wildStill: 'Đừng cử động!', wildSmell: 'Ngửi xem... Hạt dẻ ở đâu?', wildWhere: 'Chạm đúng chỗ và đào!', wildJump: 'Nhảy!', wildTracks: 'Đi theo dấu chân nhỏ',
     versions: {
+      squirrel: { '1-1': '1-1 Hạt dẻ đầu tiên', '1-2': '1-2 Bóng chim ưng', '1-3': '1-3 Chuyền cành', '1-4': '1-4 Sóc con bị lạc', '1-5': '1-5 Bảo vệ tổ', '2-1': '2-1 Chiếc tổ mới', '2-2': '2-2 Cơn bão lớn', '2-3': '2-3 Dưới lớp tuyết', '2-4': '2-4 Chuyến đi đầu tiên', '2-5': '2-5 Cuộc chạy trốn' },
       depot: { kolay: 'Dễ: từ 7 tuổi', orta: 'Vừa: từ 9 tuổi', zor: 'Khó: từ 11 tuổi', iki: 'Hai người chơi' },
       chess: { s1: 'Cấp 1: từ 7 tuổi', s2: 'Cấp 2', s3: 'Cấp 3', s4: 'Cấp 4', s5: 'Cấp 5', iki: 'Hai người chơi' },
       checkers: { kolay: 'Robot dễ, bàn nhỏ: từ 6 tuổi', orta: 'Robot vừa: từ 8 tuổi', zor: 'Robot khó: từ 10 tuổi', iki: 'Hai người chơi' },
@@ -867,6 +870,12 @@ export default {
       about: 'Đơn hàng đổ về kho của robot! Trên cửa mỗi xe tải có ghi món cần lấy và số lượng. Hãy lấy từ kệ và đưa đến đúng xe. Khi đủ đơn, xe lên đường và xe mới đến. Ở bản khó, vài món chỉ ghi địa chỉ trên kệ, và thỉnh thoảng robot đổi chỗ hai món.',
       steps: ['Chọn một bản. Nhìn đơn hàng trên cửa các xe tải.', 'Khi dùng camera, chụm ngón tay vào món hàng hoặc giữ tay trên đó, rồi đưa đến xe. Nếu không dùng camera, kéo món hàng, hoặc chạm vào món rồi chạm vào xe.', 'Con số cạnh dấu nhân cho biết còn thiếu bao nhiêu. Dấu tích xanh nghĩa là đã đủ.', 'Ở bản hai người, xe đỏ và xe xanh thi với nhau: ai gửi đi bốn xe trước sẽ thắng.'],
       tips: ['Trước khi lấy, hãy xem xe nào cần món đó.', 'Trong địa chỉ, chữ cái là kệ, con số là vị trí tính từ bên trái.', 'Đưa đúng xe ngay lần đầu được hai điểm.', 'Nếu hai xe cùng cần một món, hãy giúp xe sắp đầy trước.'],
+    },
+    squirrel: {
+      name: 'Chuyện của sóc', how: 'Hóa thân thành sóc: chạy, nhảy và bảo vệ các con',
+      about: 'Bạn nhìn khu rừng mùa thu bằng đôi mắt của sóc. Đôi chân trên màn hình đi theo tay bạn. Bạn nhặt hạt dẻ, trốn chim ưng, chuyền từ cành này sang cành khác, tìm sóc con bị lạc và bảo vệ tổ. Có hai thế giới, mỗi nơi năm câu chuyện, từ 1-1 đến 2-5.',
+      steps: ['Chọn một câu chuyện. Lần đầu chơi, hãy bắt đầu từ 1-1.', 'Đọc truyện một mình hoặc cùng người lớn, rồi chạm vào mũi tên.', 'Đưa tay sang trái, sang phải để điều hướng. Giơ tay lên để nhảy.', 'Hết truyện, truyện tiếp theo tự bắt đầu. Nếu hết tim, chỉ truyện đó chơi lại.'],
+      tips: ['Để tay thoải mái ở giữa màn hình, chỉ cần cử động nhỏ.', 'Nhảy xong hãy hạ tay xuống, nếu không lần nhảy sau sẽ chậm hơn.', 'Mũi tên vàng chỉ hướng bạn có thể né.', 'Bạn có thể dùng cả hai tay, mỗi chân sóc theo một tay.'],
     },
     simon: {
       name: 'Nhớ màu sắc', how: 'Lặp lại các màu theo đúng thứ tự',
