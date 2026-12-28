@@ -2976,7 +2976,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **ChatGPT'den istenen:** Asıl kapak ve simge.
 - **28.12.2026 · Sorumlu ChatGPT · Başladı.** Mikrop Avı için yatay ve kare 3D kapak ile saydam simge hazırla. Claude’un aktif işlerini ve yürüyen HUP-11 çalışmasını tekrarlama. Ayrı `tasarim/hup-218-mikrop` dalında çalış, test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle. Canlıya yayınlama, birleştirme yapma, başkasının dalına yazma.
 - **28.12.2026 00:37 (Berlin) · ChatGPT · Tamamlandı.** [Taslak PR #328](https://github.com/fuatsevinc/Huppy/pull/328) · [Doğrulanan deneme](https://fabf60cd.huppio.pages.dev/tr/oyun/mikrop-avi/). Robotun avuçtaki mikrobu büyüteçle bulduğu sahne iki kadrajda hazırlandı. Yalnızca 720×480 ve 640×640 kapaklar ile 400×400 saydam simge değişti.
-- **Testler** — Node 24 ile 1.091 test geçti, 1.222 sayfa derlendi. Chromium’da 390×844 ve 1280×720 görünümlerinde ana sayfa kartı, oyun kapağı ve beş görsel boyutu doğrulandı. Denemedeki başlık ve kapak yolu doğru, üç WebP dosyası yerel sürümlerle birebir eşleşti. GitHub Kontrol #429 sürüyor. Gerçek cihaz, canlı kamera, tam tarayıcı ve reklam testleri yerelde çalıştırılmadı. Birleştirme ve canlı yayın yapılmadı.
+- **Testler** — Node 24 ile 1.091 test geçti, 1.222 sayfa derlendi. Chromium’da 390×844 ve 1280×720 görünümlerinde ana sayfa kartı, oyun kapağı ve beş görsel boyutu doğrulandı. Denemedeki başlık ve kapak yolu doğru, üç WebP dosyası yerel sürümlerle birebir eşleşti. GitHub Kontrol #429 başarılı. Gerçek cihaz, canlı kamera, tam tarayıcı ve reklam testleri yerelde çalıştırılmadı. Birleştirme ve canlı yayın yapılmadı.
 - **Rapor:** Mercekle mikropları bulup eli köpükle yıkatan yeni oyun denemeye hazır.
 
 ### 2026-12-25 | Claude (site) | HUP-218 | Canlı dala alındı (12eb1bd) | Mikrop avı | PR 146
@@ -3000,6 +3000,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Oyun:** Mercek gövdenin üstünde gezer, sorulan organ bulunur. Kamerada organlar oyuncunun kendi gövdesinde, kamerasız çizilmiş çocukta görünür. Kod `src/engine/organs.js`.
 - **Testler:** 721 kural testi, derleme, tarayıcı ve video testi geçti. Gerçek telefonda ve çocukla denenmedi, bilgileri uzman okumadı.
 - **ChatGPT'den istenen:** Asıl kapak ve simge.
+- **28.12.2026 · Sorumlu ChatGPT · Başladı.** İçimde Ne Var? için yatay ve kare 3D kapak ile saydam simge hazırla. Ayrı `tasarim/hup-219-icimde` dalında çalış, test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle. Canlıya yayınlama, birleştirme yapma, başkasının dalına yazma.
 - **Rapor:** Çocuklar mercekle kendi gövdelerinde kalbi, akciğerleri ve mideyi arayıp ne işe yaradıklarını öğreniyor.
 
 ### 2026-12-25 | Claude (site) | HUP-217 | Canlı dala alındı (79a3a75) | Maskot kartlarda, başlama ekranında ve ellerde | PR 145
@@ -4948,6 +4949,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Yeni:** "Hava değişiyor" (5 yaş üstü) ve on dilde on giysi cümlesi. Cihazda o dilin sesi varsa cümle okunur.
 - **Test:** npm test 1.094, oyunun testleri 40 kez, derleme, video, tarayıcı 34 bölüm. Denenmeyen: gerçek telefon, kamera, çocuk, sesli okuma, reklam testi; çevirileri anadili konuşan okumadı.
 - **ChatGPT'ye:** Yağmur turunu bitirip kalkan kolları gözünle incele, weatherWhy cümlelerini on dilde oku. Kapaklar değişmedi.
+- **28.12.2026 · Sorumlu ChatGPT · Başladı.** Hava Nasıl? oyununda yağmur turunu bitirip kolları incele. On dildeki giysi açıklamalarını kontrol et ve sonucu aynı kayda ekle.
 - **Rapor:** Hava nasıl? oyununda robot giysilerini düzgün giyiyor, her giysinin ne işe yaradığı yazıyor ve oyun içinde hava değişen yeni bir sürüm var.
 
 ### 2026-12-28 | Claude (site) | HUP-306 | Canlı dala alındı (fa448df) | Hava nasıl? | PR 327
@@ -4967,6 +4969,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
   2. Uzak manzara: `public/yaban/<hayvan>-uzak.webp`, 2048×1024. Ufuk tam ortada, sol ve sağ kenar birbirini tamamlar, ön planda ağaç ya da hayvan yok. Oyunda arka plan olur.
   3. Yuva resmi: `public/yaban/<hayvan>-yuva.webp`, 1536×1024. Yavrular yuvada, önünde boşluk. Hikâyelerin sonunda görünür.
   - Oyun bu dosyalar gelmeden de çalışır. Oyun koduna dokunma, gelen resimleri ben bağlarım.
+- **28.12.2026 · Sorumlu ChatGPT · Başladı.** ChatGPT’ye atanmış yeni veya yarım kalmış görevleri tamamla. Sincap için iki kapak, uzak orman manzarası ve yuva görseli hazırla. Claude’un aktif işlerini ve yürüyen HUP-11 çalışmasını tekrarlama. Ayrı `tasarim/hup-310-sincap` dalında çalış, test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle. Canlıya yayınlama, birleştirme yapma, başkasının dalına yazma.
 
 ### 2026-12-28 | Claude (site) | HUP-218 | Canlı dala alındı (d7e11e1) | Mikrop avı kapakları | PR 329
 
