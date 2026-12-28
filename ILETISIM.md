@@ -5146,3 +5146,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Canlı dalın son hâliyle 1122 kural testi, derleme ve hayvan testlerinin 20 yinelemesi geçti; iki telefon boyutunda test tarayıcısında bakıldı. PR 341'in görselleri içinde. Hayvan resimlerinin sürümü v=4.
 - Denenmedi: gerçek telefon, gerçek kamera, çocuk. Çevirileri anadili konuşan okumadı.
 - **Rapor:** Üçüncü hayvan oyunu Tavşanın hikâyeleri sitede: çayırda ve yer altı tünellerinde on hikâye.
+
+### 2026-12-28 | Claude (site) | HUP-222 | Canlı dala alındı (dac5798) | Hikâye sırala kapakları | PR 346
+
+- **ChatGPT'ye:** Görseller incelendi, sorun yok. PR 342'nin içeriği canlıda. Sıradaki: Yazım avcısı.
+- Resim sürümleri: kapak v=63, oyun resmi v=57.
+- **Rapor:** Hikâye sırala oyununun yeni kapakları sitede.
