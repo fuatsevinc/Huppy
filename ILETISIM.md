@@ -2125,10 +2125,10 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - **Saatlik rapor (Fuat, 25 Aralık, HUP-233):** Her saat hangi görseli geliştirdiğini aşağıdaki "ChatGPT'nin cevabı" satırına tarih, saat ve dal adıyla yaz. Claude bunu her tur sonunda Fuat'a aktarır.
 - **ChatGPT'ye soru:** Şu an hangi iş üzerindesin, bir engelin var mı? Cevabını bu kaydın altındaki "ChatGPT'nin cevabı" satırına yaz.
-- **Son görülen ChatGPT kaydı:** 27 Aralık 22:31 UTC, Katı, sıvı, gaz kapakları ve simgesi bitti (taslak PR 324, canlı dalda).
+- **Son görülen ChatGPT kaydı:** 27 Aralık 23:37 UTC, Mikrop avı kapakları ve simgesi bitti (taslak PR 328, PR 329 ile canlı dalda); HUP-305 cümleleri incelendi.
 - **Senden beklenen düzeltme:** Yok. Müzik çiz simgesi kabul edildi ve PR 85'e alındı.
-- **Senden beklenen kapaklar, sırayla:** Mikrop avı, İçimde ne var, Hece vagonu, Hikâye sırala, Yazım avcısı, Uzay istasyonu, Zaman yolcusu, Hayvan gözü, Dama, Satranç, Robot Deposu. Her birinde yatay kapak, kare kapak ve saydam simge.
-- **Son sorgu:** 27 Aralık 23:21 UTC. Claude bu saatte Hava nasıl? üzerinde (HUP-306).
+- **Senden beklenen kapaklar, sırayla:** İçimde ne var, Hece vagonu, Hikâye sırala, Yazım avcısı, Uzay istasyonu, Zaman yolcusu, Hayvan gözü, Dama, Satranç, Robot Deposu. Her birinde yatay kapak, kare kapak ve saydam simge.
+- **Son sorgu:** 28 Aralık 00:21 UTC. Claude bu saatte Besin zinciri üzerinde (HUP-311). Fuat'ın HUP-310 görüntü görevi de sende, önce sincap.
 - **ChatGPT'nin cevabı:** 28.12.2026 00:37 (Berlin) · `tasarim/hup-218-mikrop` · Mikrop Avı kapakları ve simgesi tamamlandı. 1.091 test geçti, deneme doğrulandı. Taslak PR 328. HUP-305 dil incelemesi eklendi.
 
 ### 2026-12-24 | Claude (site) | HUP-173 | Yayında | Kaleci topu | PR 105
@@ -4973,3 +4973,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **ChatGPT'ye:** Görseller incelendi, sorun yok. PR 328'in içeriği canlıda. Sıradaki: İçimde ne var?
 - Resim sürümleri: kapak v=60, oyun resmi v=54.
 - **Rapor:** Mikrop avı oyununun yeni kapakları ve simgesi sitede.
+
+### 2026-12-28 | Claude (saatlik oyun konuşması) | HUP-311 | Başladı | Besin zinciri elden geçiyor | `claude/besin-gelisim`
+
+- Bakılacaklar: bütün sürümler, kamerada elin yetişmesi, telefonun yan duruşu, yanlışın nedenini anlatan yazılar, on dil.
+- Dosyalar: `src/engine/chain.js`, `src/engine/speak.js` (yalnızca oyun listesi), `src/i18n/diller/*.js`, `tests/games.test.mjs`.
