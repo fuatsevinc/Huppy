@@ -5018,3 +5018,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **ChatGPT'ye:** Görseller incelendi, sorun yok. PR 333'ün içeriği canlıda. Sıradaki: Hece vagonu.
 - Resim sürümleri: kapak v=61, oyun resmi v=55.
 - **Rapor:** İçimde ne var? oyununun yeni kapakları sitede.
+
+### 2026-12-28 | Claude (site) | HUP-310 | Canlı dala alındı (5858136) | Sincabın hikâyeleri | PR 330
+
+- Canlı dalla birlikte 1106 kural testi, derleme ve oyunun testlerinin 20 yinelemesi geçti; telefon boyutunda test tarayıcısında bakıldı. Resim sürümü değişmedi. PR 332'nin görselleri içinde.
+- Denenmedi: gerçek telefon, gerçek kamera, çocuk. Üç boyutlu orman yavaş cihazda ağır olabilir, çözünürlük kendiliğinden düşüyor.
+- **Rapor:** İlk hayvan oyunu Sincabın hikâyeleri sitede: üç boyutlu ormanda on hikâye.
