@@ -4,9 +4,9 @@ import { BufferAttribute, BufferGeometry, CylinderGeometry, DoubleSide, Instance
 import { EYE, view } from './wild.js';
 const TAU = Math.PI * 2, clamp = (v, a, b) => Math.min(b, Math.max(a, v)), hash = n => { const v = Math.sin(n * 127.1 + 11.7) * 43758.5453; return v - Math.floor(v); };
 const LONG = 90, GAPS = 5;
-// Havalar: sis rengi ve uzaklığı, güneşin rengi, yere düşen ışık, yağan şey (0 yaprak, 1 yağmur, 2 kar, 3 çiçek yaprağı).
+// sincap-uzak ChatGPT'nin çizimidir (HUP-310), alt çeyreği kesilmiştir. Havalar: sis rengi ve uzaklığı, güneşin rengi, yere düşen ışık, yağan şey (0 yaprak, 1 yağmur, 2 kar, 3 çiçek yaprağı).
 const AIR = {
-  guz: { far: 'uzak-guz', ground: 'zemin-guz', leaf: 'yaprakli-guz', fog: [.86, .52, .25], sun: [1, .78, .42], len: 44, light: [1.18, 1.0, .82], fall: 0, moss: 1, rays: .8 },
+  guz: { far: 'sincap-uzak', ground: 'zemin-guz', leaf: 'yaprakli-guz', fog: [.86, .52, .25], sun: [1, .78, .42], len: 44, light: [1.18, 1.0, .82], fall: 0, moss: 1, rays: .8 },
   firtina: { far: 'uzak-firtina', ground: 'zemin-guz', leaf: 'yaprakli-guz', fog: [.27, .28, .31], sun: [.42, .44, .5], len: 26, light: [.50, .53, .62], fall: 1, moss: .8, rays: 0 },
   kis: { far: 'uzak-kis', ground: 'zemin-kis', leaf: 'yaprakli-kis', fog: [.80, .84, .92], sun: [1, .9, .78], len: 42, light: [1.26, 1.28, 1.36], fall: 2, moss: 0, rays: .4 },
   bahar: { far: 'uzak-bahar', ground: 'zemin-bahar', leaf: 'yaprakli-bahar', fog: [.70, .80, .66], sun: [1, .95, .72], len: 50, light: [1.16, 1.14, .92], fall: 3, moss: 1, rays: .8 },

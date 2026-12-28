@@ -1,4 +1,5 @@
 # Oyunun bütün resimlerini üretir, public/yaban içine webp olarak yazar. Kullanım: python3 yap.py [ad ...]
+# Sincabın kapakları, yuvası ve sonbahar manzarası ChatGPT'nin çizimidir; bu yüzden kapak, yuva ve uzak-guz yalnızca adı yazılınca üretilir.
 # Gerekenler: pip install bpy scikit-image scipy pillow
 import os, subprocess, sys, tempfile
 from pathlib import Path
@@ -27,7 +28,7 @@ if __name__ == '__main__':
     if len(sys.argv) > 2 and sys.argv[1] == '--ciz': sys.path.insert(0, str(HERE)); draw(sys.argv[2], sys.argv[3]); sys.exit()
     OUT.mkdir(parents=True, exist_ok=True); T = Path(tempfile.gettempdir()) / 'yaban'; T.mkdir(exist_ok=True); run = lambda *a: subprocess.run([sys.executable, *map(str, a)], check=True, stdout=subprocess.DEVNULL)
     tex = {'kabuk': ('kabuk',), **{f'zemin-{k}': ('zemin', k) for k in ('guz', 'kis', 'bahar')}, **{f'yaprakli-{k}': ('dal', k) for k in ('guz', 'kis', 'bahar')}, **{f'uzak-{k}': ('uzak', k) for k in ('guz', 'firtina', 'kis', 'bahar')}}
-    for n in sys.argv[1:] or [*tex, *SPRITES, *SCENES]:
+    for n in sys.argv[1:] or [*(t for t in tex if t != 'uzak-guz'), *SPRITES]:
         p = T / f'{n}.png'
         if n in tex: run(HERE / 'doku.py', *tex[n], p)
         else: run(__file__, '--ciz', n, p)
