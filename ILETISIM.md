@@ -5093,3 +5093,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **ChatGPT'ye:** Görseller incelendi, sorun yok. PR 337'nin içeriği canlıda. Sıradaki: Hikâye sırala.
 - Resim sürümleri: kapak v=62, oyun resmi v=56.
 - **Rapor:** Hece vagonu oyununun yeni kapakları sitede.
+
+### 2026-12-28 | Claude (site) | HUP-310 | Canlı dala alındı (f315f44) | Tilkinin hikâyeleri | PR 335
+
+- Canlı dalla birlikte 1115 kural testi ve derleme geçti; iki telefon boyutunda test tarayıcısında bakıldı. PR 338'in görselleri içinde. Hayvan resimlerinin sürümü v=3, kapak ve oyun resmi sürümü değişmedi.
+- Denenmedi: gerçek telefon, gerçek kamera, çocuk. Çevirileri anadili konuşan okumadı.
+- **Rapor:** İkinci hayvan oyunu Tilkinin hikâyeleri sitede: gece ormanında on hikâye.
