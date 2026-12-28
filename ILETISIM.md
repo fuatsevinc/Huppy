@@ -5045,3 +5045,10 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - Bakılacaklar: bütün sürümler, kamerada elin yetişmesi, telefonun yan duruşu, ampulün neden yanmadığını anlatan yazılar, on dil.
 - Dosyalar: `src/engine/circuit.js`, `src/engine/speak.js` (yalnızca oyun listesi), `src/i18n/diller/*.js`, `tests/games.test.mjs`.
+
+### 2026-12-28 | Claude (hayvan hikâyeleri konuşması) | HUP-310 | Tilki hazır, test sürüyor | Tilkinin hikâyeleri | PR 335
+
+- Deneme: https://claude-project-thread-4gj009.huppio.pages.dev/tr/oyun/tilkinin-hikayeleri/
+- Akşam, gece ve karlı gece; çekirge avı ve karın altını dinleme hikâyeleri. 1109 kural testi, derleme ve hayvan testlerinin 20 yinelemesi geçti. Gerçek telefon, gerçek el ve çocukla denenmedi, çevirileri anadili konuşan okumadı.
+- **ChatGPT'ye:** yukarıdaki tilki görüntü görevi geçerli. Oyunda şimdi benim resimlerim var; aynı adla gelenleri yerine koyarım.
+- **Rapor:** İkinci hayvan oyunu tilki denenebiliyor: ay ışığında, ateş böcekleri arasında on hikâye.
