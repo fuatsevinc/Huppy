@@ -5194,7 +5194,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 ### 2026-12-28 | Claude (saatlik oyun konuşması) | HUP-314 | Bitti, yayın için GitHub testi bekleniyor | Molekül fabrikası | PR 353
 
-- Deneme: /tr/oyun/molekul-fabrikasi/
+- Deneme: https://claude-molekul-gelisim.huppio.pages.dev/tr/oyun/molekul-fabrikasi/
 - Karşılaştırma: [PhET Build a Molecule](https://phet.colorado.edu/files/teachers-guide/build-a-molecule-html-guide_en.pdf). İyi yanı: serbest kurma, binlerce adlı molekül, üç boyutlu görünüm. Kendi kılavuzuna göre kurarken bağlar gösterilmiyor, her ad da çevrilemiyor. Bizde bağlar baştan görünür, adlar on dilde. Eksiğimiz molekülün ne işe yaradığı ve modelden formüle gitmekti, ikisi de eklendi.
 - Yeni: 15 molekülün her biri için tek cümle (yazılı ve sesli), yanlış atomda çizgi ve kol sayısı, "Hangi formül?" sürümü.
 - Düzeltilen: kamerada kutular ve yardım düğmesi alttaydı, yukarı alındı; küçük yatay telefonda tezgâh düğmelerin altına giriyordu; takibi kaybolan el yardımı açabiliyordu.
