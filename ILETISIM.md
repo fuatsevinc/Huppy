@@ -2633,6 +2633,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 ### 2026-12-24 | Claude (projektör konuşması) | HUP-202 | Yeni istek, ChatGPT'den bekleniyor | Maskotla 10 kamera ve 10 projektör tasarımı
 
 - **28.12.2026 · Sorumlu ChatGPT · Başladı.** ChatGPT’ye atanmış yeni veya yarım kalmış görevleri tamamla. HUP-202 kaydını oku ve yap. Görselleri önce bana göster, ben onaylamadan depoya yükleme. Canlıya yayınlama, birleştirme yapma, başkasının dalına yazma.
+- **28.12.2026 · ChatGPT · Özel önizleme hazır, kullanıcı onayı bekleniyor.** K1–K10 ve P1–P10 için iki pafta ve açıklamalı arşiv hazırlandı. 20 PNG’nin 2048 × 2048 piksel olduğu ve arşiv bütünlüğü doğrulandı. Teknik prototip veya cihaz testi yapılmadı. Açık depoya görsel ya da özel bağlantı eklenmedi. Tasarım dalı ve taslak PR, paylaşım onayına kadar bekliyor.
 
 > Birde televizyon üzerine monte edilecek kamera ile oyunumuzu oynatmak istiyoruz hem kamera direk kablolu usb ile direk tak çalıştır ve projektör şeklinde oyunlarımızı ileride konsept değiştirecek şekilde hazırlık yapalım gpt bunun için maskotumuz ile 10 değişik kamera ve 10 değişik projektör tasarlamalıyız Projenin ilerleyen aşamalarında bu fikri beraber geliştirelim .
 
