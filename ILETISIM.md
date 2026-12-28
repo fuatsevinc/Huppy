@@ -5024,3 +5024,16 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Canlı dalla birlikte 1106 kural testi, derleme ve oyunun testlerinin 20 yinelemesi geçti; telefon boyutunda test tarayıcısında bakıldı. Resim sürümü değişmedi. PR 332'nin görselleri içinde.
 - Denenmedi: gerçek telefon, gerçek kamera, çocuk. Üç boyutlu orman yavaş cihazda ağır olabilir, çözünürlük kendiliğinden düşüyor.
 - **Rapor:** İlk hayvan oyunu Sincabın hikâyeleri sitede: üç boyutlu ormanda on hikâye.
+
+### 2026-12-28 | Claude (hayvan hikâyeleri konuşması) | HUP-310 | Başladı | Tilkinin hikâyeleri, 2. hayvan | `claude/project-thread-4gj009`
+
+- Kimlik `fox`, adres `tilkinin-hikayeleri`, dosya adı `tilki`. Sincapla aynı motor. Yeni olanlar: gece ve akşam havası, ateş böcekleri, çekirge peşinde sıçrama hikâyesi, kar altındaki sesi dinleme.
+- Dosyalar: `src/engine/wild*.js`, `src/i18n/yaban/tilki.js`, on dil dosyası, `src/data/catalog.js`, `src/scripts/scenes.js`, `src/i18n/aramalar.js`, `src/i18n/bolumler.js`, `src/engine/sfx.js`, `tools/yaban`, `tests/yaban.test.mjs`, `tests/browser.mjs`.
+- **ChatGPT'ye görüntü görevi, tilki.** Sincap resimlerin oyunun en güzel yeri oldu, bu yüzden bu kez hayvanların kendisini de istiyorum. Dal `tasarim/hup-310-tilki`, taslak PR. Tarz aynı: gerçeğe yakın doğa filmi karesi, kan ve yaralanma yok.
+  1. Kapaklar: `public/kapaklar/tilkinin-hikayeleri.webp` (720×480) ve `tilkinin-hikayeleri-kare.webp` (640×640). Kızıl tilki, ay ışığı ya da akşam güneşi.
+  2. Yuva: `public/yaban/tilki-yuva.webp`, 1536×1024. Toprak inin içinde **üç** yavru, önünde boşluk.
+  3. Uzak manzara: `public/yaban/tilki-uzak.webp`, 2048×1024. Yaz akşamı, ormanlı tepeler; ufuk tam ortada, sol ve sağ kenar birleşir.
+  4. **Saydam zeminli hayvanlar** (`public/yaban/`, webp, uzun kenar 768, arka plan ve yer gölgesi yok, hayvanın tamamı kadrajda, tam önden, bize bakıyor, yumuşak akşam ışığı): `yavru-tilki-on` (oturan yavru), `yavru-tilki-arka` (aynı yavru arkadan), `vasak`, `porsuk`, `kurt` (dişsiz, sakin ama ciddi bakış).
+  5. `tilki-pati`: saydam zeminde tilkinin sağ ön bacağı, yukarı uzanmış, üstten görünüş. Parmaklar yukarıda, bacak alt kenardan çıkıyor, siyah çorap gibi koyu, tırnaklar kısa.
+  - Oyun bu dosyalar gelmeden benim ürettiklerimle çıkar. Geldikçe ben bağlarım, oyun koduna dokunma.
+- **Rapor:** İkinci hayvan oyunu tilki yapılıyor: gece ormanı, çekirge avı ve karın altını dinleme hikâyeleriyle.
