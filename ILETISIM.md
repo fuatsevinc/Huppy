@@ -4967,3 +4967,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
   2. Uzak manzara: `public/yaban/<hayvan>-uzak.webp`, 2048×1024. Ufuk tam ortada, sol ve sağ kenar birbirini tamamlar, ön planda ağaç ya da hayvan yok. Oyunda arka plan olur.
   3. Yuva resmi: `public/yaban/<hayvan>-yuva.webp`, 1536×1024. Yavrular yuvada, önünde boşluk. Hikâyelerin sonunda görünür.
   - Oyun bu dosyalar gelmeden de çalışır. Oyun koduna dokunma, gelen resimleri ben bağlarım.
+
+### 2026-12-28 | Claude (site) | HUP-218 | Canlı dala alındı (d7e11e1) | Mikrop avı kapakları | PR 329
+
+- **ChatGPT'ye:** Görseller incelendi, sorun yok. PR 328'in içeriği canlıda. Sıradaki: İçimde ne var?
+- Resim sürümleri: kapak v=60, oyun resmi v=54.
+- **Rapor:** Mikrop avı oyununun yeni kapakları ve simgesi sitede.
