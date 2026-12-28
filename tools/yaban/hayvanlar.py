@@ -22,9 +22,10 @@ def feather(m, a, d, up, L, w, c1, c2, bands, tipc=None):   # a: kök, d: yön, 
         for j, u in enumerate((-1, -.5, 0, .5, 1)): V.append(a + d * L * x + s * W[i] * u + up * (.10 * L * x * x * -1 + .02 * (1 - u * u) * w * 8)); b = .5 + .5 * math.tanh(5 * math.sin((x + .04 * abs(u)) * bands * 6.283)); k = A(c1) * (1 - b) + A(c2) * b; k = k * (.75 if j == 2 else 1); C.append(k if x < .9 or tipc is None else A(tipc))
     F = [(i * 5 + j, i * 5 + j + 1, i * 5 + j + 6, i * 5 + j + 5) for i in range(n - 1) for j in range(4)]; return mesh('telek', V, F, A(C), m)
 HAWK = dict(back=(.075, .035, .016), band=(.30, .18, .09), chest=(.55, .40, .26), streak=(.12, .05, .02), beak=(.03, .03, .035), cere=(.7, .42, .03), iris=(.62, .30, .02), tail=(.32, .13, .05))
+EAGLE = dict(back=(.040, .021, .012), band=(.13, .075, .035), chest=(.075, .038, .018), streak=(.20, .11, .04), beak=(.03, .03, .035), cere=(.72, .46, .04), iris=(.45, .20, .02), tail=(.42, .36, .28), nape=(.40, .22, .07))
 def bird(o, flap=0, count=50000, seed=4):   # öne, aşağı doğru süzülen yırtıcı kuş
     B, D, H, K = A(o['back']), A(o['band']), A(o['chest']), A(o['streak']); paint = lambda P, c: c + (K - c) * (np.clip(noise(P * [1, 1, .45], 34) * 2.2 - .5, 0, 1) * (P[:, 1] < .1) * (P[:, 2] < 1.18) * .85)[:, None]
-    p = [ball((0, .15, .8), (.21, .5, .2), H, .05, (0, 1, 0)), ball((0, .1, .92), (.2, .45, .16), B, .05, (0, 1, 0), .05), ball((0, -.42, .98), (.135, .16, .135), B * 1.5, .035, (0, 1, 0), .1), ball((0, -.45, .9), (.10, .12, .08), H, .03, (0, 1, 0), .05)]
+    p = [ball((0, .15, .8), (.21, .5, .2), H, .05, (0, 1, 0)), ball((0, .1, .92), (.2, .45, .16), B, .05, (0, 1, 0), .05), ball((0, -.42, .98), (.135, .16, .135), A(o.get('nape', B * 1.5)), .035, (0, 1, 0), .1), ball((0, -.45, .9), (.10, .12, .08), H, .03, (0, 1, 0), .05)]
     p += mirror([bone((.12, 0, .92), (.6, -.12, .95 + flap * .3), .1, .06, B, .05, (0, 1, 0)), bone((.6, -.12, .95 + flap * .3), (1.12, .02, .95 + flap * .75), .06, .025, B, .045, (0, 1, 0)), bone((.08, .1, .68), (.1, -.12, .5), .09, .045, H, .05)])
     a = Animal(p, count, .0045, .02, paint, None, seed); m = painted(.55); up = A([0, 0, 1.])
     for s in (1, -1):

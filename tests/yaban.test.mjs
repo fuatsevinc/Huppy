@@ -16,8 +16,8 @@ function brain(g, me) {
   if (Q.phase !== 'oyna') { const n = g.wildCard().next; return Q.t > .8 ? { x: n.x, y: n.y, tap: true } : { x: W / 2, y: low }; }
   if (STILL.has(S.kind)) { const all = g.wildTargets().sort((a, b) => a.o.z - b.o.z), a = Q.scent ? null : S.kind === 'kaz' ? all.find(t => t.o.good) : all[0]; return a ? { x: a.x, y: a.y, tap: true } : { x: W / 2, y: H * .1 }; }
   if (Q.watch) return me.last || { x: W / 2, y: low };
-  const next = Q.things.filter(o => !o.done && o.at - Q.s > -.2 && o.at - Q.s < 12), bad = next.filter(o => ['block', 'fall', 'hawk', 'trash'].includes(o.k)), fork = next.find(o => o.k === 'fork'), good = next.find(o => o.k === 'food'), jump = next.find(o => ['gap', 'log'].includes(o.k) && o.at - Q.s < 2.4);
-  const free = LANES.filter(x => !bad.some(o => o.at - Q.s < 8 && Math.abs(o.x - x) < 1)), want = fork ? fork.x : good && free.some(x => Math.abs(x - good.x) < .3) ? good.x : free.sort((a, b) => Math.abs(a - Q.px) - Math.abs(b - Q.px))[0] ?? 0;
+  const next = Q.things.filter(o => !o.done && o.at - Q.s > -.2 && o.at - Q.s < 12), bad = next.filter(o => ['block', 'fall', 'hawk', 'trash'].includes(o.k)), fork = next.find(o => o.k === 'fork'), good = next.find(o => o.k === 'food'), hop = next.find(o => o.k === 'hop'), jump = next.find(o => ['gap', 'log'].includes(o.k) && o.at - Q.s < 2.4 || o.k === 'hop' && o.at - Q.s < 2.2 && Math.abs(o.x - Q.px) < .7);
+  const free = LANES.filter(x => !bad.some(o => o.at - Q.s < 8 && Math.abs(o.x - x) < 1)), want = fork ? fork.x : hop && free.some(x => Math.abs(x - LANES[hop.lane]) < .3) ? LANES[hop.lane] : good && free.some(x => Math.abs(x - good.x) < .3) ? good.x : free.sort((a, b) => Math.abs(a - Q.px) - Math.abs(b - Q.px))[0] ?? 0;
   return { x: (want / 1.75 / 2.9 + .5) * W, y: jump ? H * .25 : low };
 }
 function run(id, mode, touch, W, H, think = brain, max = 240) {
@@ -35,7 +35,7 @@ test('her hikâye iki yolla ve iki ekranda bitirilir', () => quiet(() => {
   }
 }));
 test('hiçbir şey yapmayan oyuncu canını yitirir ama yalnızca o hikâye yeniden başlar, ilk hikâyede can gitmez', () => quiet(() => {
-  for (const id of WILD) for (const s of ANIMALS[id].stories) { if (['topla', 'saklan', 'kaz', 'kur'].includes(s.kind)) continue; const g = start(id, s.id, true); let again = false; for (let i = 0; i < 120 * 60 && !again; i++) { g.update(DT, []); again = g.wild_.phase === 'yeniden'; } assert.ok(again, `${id} ${s.id}`); for (let i = 0; i < 180; i++) g.update(DT, []); assert.equal(g.mode.id, s.id); assert.equal(g.wild_.phase, 'oyna'); assert.equal(g.lives, 3); assert.ok(!g.over); }
+  for (const id of WILD) for (const s of ANIMALS[id].stories) { if (['topla', 'saklan', 'kaz', 'kur', 'yakala'].includes(s.kind)) continue; const g = start(id, s.id, true); let again = false; for (let i = 0; i < 120 * 60 && !again; i++) { g.update(DT, []); again = g.wild_.phase === 'yeniden'; } assert.ok(again, `${id} ${s.id}`); for (let i = 0; i < 180; i++) g.update(DT, []); assert.equal(g.mode.id, s.id); assert.equal(g.wild_.phase, 'oyna'); assert.equal(g.lives, 3); assert.ok(!g.over); }
   const g = start(WILD[0], '1-1', true); for (let i = 0; i < 90 * 60 && g.mode.id === '1-1'; i++) { g.update(DT, []); if (g.mode.id === '1-1') assert.equal(g.lives, 3); }
 }));
 test('hikâye bitince sıradaki gelir, sonuncudan sonra oyun biter', () => quiet(() => {
@@ -50,9 +50,13 @@ test('ilk hikâyeler tehlikesiz yolu hep bırakır, yıldızlara ulaşılır', (
 test('on dilde her hikâyenin adı, başlangıcı ve sonu var', async () => {
   for (const id of WILD) {
     const all = (await import(`../src/i18n/yaban/${ANIMALS[id].file}.js`)).default, ids = ANIMALS[id].stories.map(s => s.id); assert.equal(ids.length, 10); assert.deepEqual(GAMES.find(g => g.id === id).modes.map(m => m.id), ids); assert.deepEqual(ids, ['1-1', '1-2', '1-3', '1-4', '1-5', '2-1', '2-2', '2-3', '2-4', '2-5']); assert.deepEqual(Object.keys(all), LANGS);
-    for (const l of LANGS) { const t = (await import(`../src/i18n/diller/${l}.js`)).default; assert.deepEqual(Object.keys(t.play.versions[id]), ids); assert.deepEqual(Object.keys(all[l]), ids); for (const k of ids) { assert.ok(t.play.versions[id][k].startsWith(k + ' ')); assert.equal(all[l][k].length, 2); for (const w of all[l][k]) assert.ok(w.length > 15 && w.length < 190, `${l} ${k}`); } for (const k of ['wildAgain', 'wildStill', 'wildSmell', 'wildWhere', 'wildJump', 'wildTracks', ...KINDS.map(k => 'wild_' + k)]) assert.match(t.play[k], /\S/, l + k); }
+    for (const l of LANGS) { const t = (await import(`../src/i18n/diller/${l}.js`)).default; assert.deepEqual(Object.keys(t.play.versions[id]), ids); assert.deepEqual(Object.keys(all[l]), ids); for (const k of ids) { assert.ok(t.play.versions[id][k].startsWith(k + ' ')); assert.equal(all[l][k].length, 2); for (const w of all[l][k]) assert.ok(w.length > 15 && w.length < 190, `${l} ${k}`); } for (const k of ['wildAgain', 'wildStill', 'wildSmell', 'wildWhere', 'wildJump', 'wildTracks', 'wildHear', 'wildPounce', ...KINDS.map(k => 'wild_' + k), ...ANIMALS[id].stories.map(s => s.how).filter(Boolean)]) assert.match(t.play[k], /\S/, l + k); }
   }
 });
+test('çekirge: zıplamadan yakalanmaz, kaçırınca can gitmez, aynı yolda zıplayınca yakalanır', () => quiet(() => {
+  const g = start('fox', '1-2', false); let jump = false; const step = () => { const Q = g.wild_, o = Q?.things.find(o => o.k === 'hop'); if (Q) Q.things = Q.things.filter(o => o.k !== 'block'); g.update(DT, [hand(g, ((o ? LANES[o.lane] : 0) / 1.75 / 2.9 + .5) * g.W, jump && o && o.at - Q.s < 2.2 ? g.H * .25 : g.H * .7)]); };
+  step(); g.wild_.phase = 'oyna'; for (let i = 0; i < 20 * 60; i++) step(); assert.equal(g.wild_.got, 0); assert.equal(g.lives, 3); jump = true; for (let i = 0; i < 15 * 60; i++) step(); assert.ok(g.wild_.got >= 2, `${g.wild_.got}`);
+}));
 test('yerleşim: ok düğmesi ekranda kalır, dik ekranda sayaç sağdaki düğmeye uzanmaz', () => quiet(() => {
   for (const [W, H] of [[390, 844], [844, 390], [640, 1280], [720, 1280], [720, 960], [1280, 590], [1280, 720]]) {
     const g = start(WILD[0], '1-1', true, W, H); g.update(DT, []); for (const phase of ['anlat', 'bitti']) { g.wild_.phase = phase; const { x, y, r } = g.wildCard().next, R = r * 1.2; assert.ok(x - R > 0 && x + R < W && y - R > 0 && y + R < H, `${W}x${H} ${phase}`); }

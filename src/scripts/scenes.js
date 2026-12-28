@@ -55,6 +55,7 @@ export const scenes = {
   brick:  ['#7a4df0','#1c1046',''],
   sketch: ['#6a2bd0','#180833',''],
   squirrel: ['#e8832c','#5a2408','sincap'],
+  fox: ['#2b3f7a','#0b1230','tilki'],
   depot: ['#3a4a8c','#6d8fd0','ayi roket ordek robot-merhaba'],
   chess: ['#2a3f96','#0f8f98','robot-dusun'],
   checkers: ['#6b46d8','#148a9f','robot-dusun'],
@@ -417,6 +418,12 @@ export function paint(ctx, id, time, target) {
       const g=x.createRadialGradient(50,22,2,50,22,60); g.addColorStop(0,'#fff0b0'); g.addColorStop(.35,'#ffb64a'); g.addColorStop(1,'#c4520f'); x.fillStyle=g; x.fillRect(0,0,100,62); x.fillStyle='#6b2c0b'; x.beginPath(); x.moveTo(0,62); x.lineTo(0,42); x.quadraticCurveTo(50,30,100,42); x.lineTo(100,62); x.fill();
       for(let i=0;i<6;i++) { const u=(time*.22+i/6)%1, s=i%2?1:-1, k=u*u; x.globalAlpha=Math.min(1,u*5); x.fillStyle='#43200c'; x.fillRect(50+s*(6+k*62)-(1+k*7),-4,2+k*14,40+k*24); x.fillStyle='#f0871c'; x.beginPath(); x.arc(50+s*(7+k*66),4+k*4,5+k*16,0,7); x.fill(); } x.globalAlpha=1;
       for(let i=0;i<3;i++) { const u=(time*.4+i/3)%1, k=u*u; x.fillStyle='#8a4410'; x.beginPath(); x.ellipse(50+[-1,0,1][i]*k*26,36+k*18,1+k*4,1.2+k*4.6,.4,0,7); x.fill(); } const hop=Math.abs(Math.sin(time*4)); draw('sincap',50+Math.sin(time*1.3)*12,46-hop*7,32,Math.sin(time*4)*.06); break;
+    }
+    case 'fox': {
+      // Tilki ay ışığında koşar, ağaçlar yanından geçer, ateş böcekleri yanıp söner.
+      const g=x.createLinearGradient(0,0,0,62); g.addColorStop(0,'#0b1434'); g.addColorStop(.7,'#35538f'); g.addColorStop(1,'#5f82b8'); x.fillStyle=g; x.fillRect(0,0,100,62); oval('#dfe9ff30',74,14,13); oval('#f3f6ff',74,14,8); oval('#cfd9ee',71.5,12.5,1.8); oval('#d6dff2',77,17,1.3); x.fillStyle='#14251f'; x.beginPath(); x.moveTo(0,62); x.lineTo(0,42); x.quadraticCurveTo(50,30,100,42); x.lineTo(100,62); x.fill();
+      for(let i=0;i<6;i++) { const u=(time*.22+i/6)%1, s=i%2?1:-1, k=u*u; x.globalAlpha=Math.min(1,u*5); x.fillStyle='#0a1220'; x.fillRect(50+s*(6+k*62)-(1+k*7),-4,2+k*14,40+k*24); x.fillStyle='#16382f'; x.beginPath(); x.arc(50+s*(7+k*66),2+k*4,5+k*16,0,7); x.fill(); } x.globalAlpha=1;
+      const hop=Math.abs(Math.sin(time*4)); draw('tilki',50+Math.sin(time*1.3)*12,45-hop*7,33,Math.sin(time*4)*.06); for(let i=0;i<9;i++) { const b=.5+.5*Math.sin(time*2.4+i*2.1), X=(i*23+time*3)%104-2, Y=22+(i*17)%34+Math.sin(time+i)*2; oval(`rgba(255,236,120,${(b*.3).toFixed(2)})`,X,Y,2.6); oval(`rgba(255,246,170,${b.toFixed(2)})`,X,Y,.8); } break;
     }
     case 'depot': {
       // Raftaki ayı kamyona taşınır, kamyon yola çıkar.

@@ -141,6 +141,7 @@ const CONTENT = {
   hockey: { slug: 'hava-hokeyi', category: 'hizli', color: '#0b5fa5' },
   color: { slug: 'boyama-kitabi', category: 'zihin', color: '#b4236f' },
   squirrel: { slug: 'sincabin-hikayeleri', category: 'zihin', color: '#a34a12' },
+  fox: { slug: 'tilkinin-hikayeleri', category: 'zihin', color: '#2b3f7a' },
   depot: { slug: 'robot-deposu', category: 'zihin', color: '#a5652f' },
   chess: { slug: 'satranc', category: 'zihin', color: '#2d4f86' },
   checkers: { slug: 'dama', category: 'zihin', color: '#a5633a' },

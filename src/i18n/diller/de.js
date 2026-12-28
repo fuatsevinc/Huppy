@@ -140,6 +140,7 @@ export default {
       chess: 'Figur ziehen oder Figur und dann Feld antippen',
       depot: 'Ware ziehen oder Ware und dann Laster antippen',
       squirrel: 'Lenke mit dem Finger, nach oben heißt springen',
+      fox: 'Lenke mit dem Finger, nach oben heißt springen',
       simon: 'Tippe die Farben in derselben Reihenfolge an',
       rps: 'Tippe auf Stein, Papier oder Schere',
       beat: 'Tippe auf den Ring, wenn die Kugel ankommt',
@@ -182,9 +183,10 @@ export default {
     songs: { jingle: 'Jingle Bells', nese: 'Ode an die Freude', yildiz: 'Funkel, funkel, kleiner Stern', saints: 'When the Saints', elise: 'Für Elise', turk: 'Türkischer Marsch', cancan: 'Cancan', jacques: 'Bruder Jakob' },
     compass: ['N', 'O', 'S', 'W'],
     alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZÄÖÜ',
-    wild_topla: 'Lenke mit der Hand und sammle Futter', wild_kac: 'Weiche aus, wenn der Vogel herabstößt', wild_atla: 'Heb an der Lücke die Hand und spring', wild_bul: 'Nimm den Weg mit den kleinen, hellen Spuren', wild_koru: 'Berühre die Tiere, dann laufen sie weg', wild_kur: 'Sammle Material fürs Nest, meide den Müll', wild_firtina: 'Spring über Stämme, weiche Ästen aus', wild_kaz: 'Merk dir, wo der Duft aufsteigt, und grab', wild_saklan: 'Schaut ein Tier, beweg dich nicht', wild_son: 'Spring, weiche aus, sammle und lauf heim', wildAgain: 'Versuchen wir es noch einmal!', wildStill: 'Nicht bewegen!', wildSmell: 'Schnupper ... Wo ist die Nuss?', wildWhere: 'Berühre die richtige Stelle und grab!', wildJump: 'Spring!', wildTracks: 'Folge den kleinen Spuren',
+    wild_topla: 'Lenke mit der Hand und sammle Futter', wild_kac: 'Weiche aus, wenn der Vogel herabstößt', wild_atla: 'Heb an der Lücke die Hand und spring', wild_bul: 'Nimm den Weg mit den kleinen, hellen Spuren', wild_koru: 'Berühre die Tiere, dann laufen sie weg', wild_kur: 'Sammle Material fürs Nest, meide den Müll', wild_firtina: 'Spring über Stämme, weiche Ästen aus', wild_kaz: 'Merk dir, wo der Duft aufsteigt, und grab', wild_saklan: 'Schaut ein Tier, beweg dich nicht', wild_son: 'Spring, weiche aus, sammle und lauf heim', wild_yakala: 'Lauf hinter die Heuschrecke und spring, wenn du nah bist', wild_oyuncak: 'Sammle Spielzeug, meide Flaschen und Dosen', wild_dinle: 'Merk dir, woher das Geräusch kommt, und spring hin', wildHear: 'Horch ... Wo ist die Maus?', wildPounce: 'Spring drauf!', wildAgain: 'Versuchen wir es noch einmal!', wildStill: 'Nicht bewegen!', wildSmell: 'Schnupper ... Wo ist die Nuss?', wildWhere: 'Berühre die richtige Stelle und grab!', wildJump: 'Spring!', wildTracks: 'Folge den kleinen Spuren',
     versions: {
       squirrel: { '1-1': '1-1 Die ersten Nüsse', '1-2': '1-2 Der Bussardschatten', '1-3': '1-3 Von Ast zu Ast', '1-4': '1-4 Das verlorene Junge', '1-5': '1-5 Beschütze das Nest', '2-1': '2-1 Ein neues Nest', '2-2': '2-2 Der große Sturm', '2-3': '2-3 Unter dem Schnee', '2-4': '2-4 Der erste Ausflug', '2-5': '2-5 Die große Flucht' },
+      fox: { '1-1': '1-1 Abendessen', '1-2': '1-2 Heuschreckenjagd', '1-3': '1-3 Der umgestürzte Baum', '1-4': '1-4 Der verlorene Welpe', '1-5': '1-5 Beschütze den Bau', '2-1': '2-1 Spielzeugjagd', '2-2': '2-2 Der Adlerschatten', '2-3': '2-3 Horch unter den Schnee', '2-4': '2-4 Im Wald des Luchses', '2-5': '2-5 Der Wolf kommt' },
       depot: { kolay: 'Leicht: ab 7', orta: 'Mittel: ab 9', zor: 'Schwer: ab 11', iki: 'Zu zweit' },
       chess: { s1: 'Stufe 1: ab 7', s2: 'Stufe 2', s3: 'Stufe 3', s4: 'Stufe 4', s5: 'Stufe 5', iki: 'Zu zweit' },
       checkers: { kolay: 'Leichter Roboter, kleines Brett: ab 6', orta: 'Mittlerer Roboter: ab 8', zor: 'Schwerer Roboter: ab 10', iki: 'Zu zweit' },
@@ -874,6 +876,12 @@ export default {
     squirrel: {
       name: 'Eichhörnchen-Geschichten', how: 'Sei ein Eichhörnchen: lauf, spring und beschütze deine Jungen',
       about: 'Du siehst den Herbstwald mit den Augen eines Eichhörnchens. Die Pfoten auf dem Bildschirm folgen deinen Händen. Du sammelst Nüsse, fliehst vor dem Bussard, springst von Ast zu Ast, findest ein verlorenes Junges und beschützt das Nest. In zwei Welten warten je fünf Geschichten, von 1-1 bis 2-5.',
+      steps: ['Wähle eine Geschichte. Beim ersten Mal beginnst du mit 1-1.', 'Lies die Geschichte, allein oder mit einem Erwachsenen, und tippe auf den Pfeil.', 'Bewege die Hand nach links und rechts, um zu lenken. Zum Springen hebst du sie.', 'Danach kommt die nächste Geschichte von selbst. Sind alle Herzen weg, beginnt nur diese Geschichte neu.'],
+      tips: ['Halte die Hand entspannt in der Bildmitte, kleine Bewegungen genügen.', 'Senke die Hand nach dem Sprung, sonst dauert es bis zum nächsten länger.', 'Gelbe Pfeile zeigen, wohin du ausweichen kannst.', 'Du kannst beide Hände benutzen, jede Pfote folgt einer Hand.'],
+    },
+    fox: {
+      name: 'Fuchs-Geschichten', how: 'Sei ein Fuchs, entdecke die Nacht und beschütze deine Welpen',
+      about: 'Du siehst den Wald mit den Augen eines Fuchses: in der Abendsonne, im Mondlicht und im Schnee. Die Pfoten auf dem Bildschirm folgen deinen Händen. Du sammelst Brombeeren, springst auf Heuschrecken, horchst nach der Maus unter dem Schnee, versteckst dich vor dem Luchs und beschützt den Bau. In zwei Welten warten je fünf Geschichten, von 1-1 bis 2-5.',
       steps: ['Wähle eine Geschichte. Beim ersten Mal beginnst du mit 1-1.', 'Lies die Geschichte, allein oder mit einem Erwachsenen, und tippe auf den Pfeil.', 'Bewege die Hand nach links und rechts, um zu lenken. Zum Springen hebst du sie.', 'Danach kommt die nächste Geschichte von selbst. Sind alle Herzen weg, beginnt nur diese Geschichte neu.'],
       tips: ['Halte die Hand entspannt in der Bildmitte, kleine Bewegungen genügen.', 'Senke die Hand nach dem Sprung, sonst dauert es bis zum nächsten länger.', 'Gelbe Pfeile zeigen, wohin du ausweichen kannst.', 'Du kannst beide Hände benutzen, jede Pfote folgt einer Hand.'],
     },

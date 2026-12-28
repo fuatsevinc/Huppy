@@ -37,7 +37,7 @@ Sincabın hikâyeleri gibi oyunların hepsi aynı motoru kullanır: kurallar `sr
 
 Yeni hayvan için:
 
-1. `wild-animals.js` içindeki `ANIMALS` listesine resimlerini ve on hikâyesini yaz. `kind` oynanıştır (topla, kaç, atla, bul, koru, kur, fırtına, kaz, saklan, son), `air` hava ve mevsimdir.
+1. `wild-animals.js` içindeki `ANIMALS` listesine resimlerini ve on hikâyesini yaz. `kind` oynanıştır (topla, kaç, atla, bul, koru, kur, fırtına, kaz, saklan, son, yakala), `air` hava ve mevsimdir; akşam ve geceler gündüz resimlerini boyar, yeni resim istemez. `how` oynanışın yazısını, `sense: 'ses'` karın altını koklamayı dinlemeye değiştirir.
 2. Hikâyelerin başını ve sonunu on dilde `src/i18n/yaban/<dosya>.js` içine, adlarını `play.versions.<kimlik>` içine ekle. Yazılar yalnızca o oyun açılınca iner.
 3. Sayfa, arama adı, dokunma yazısı, kart ve kapak öbür oyunlardaki gibidir. Dokunma listelerine kendiliğinden girer.
 4. Resimler Blender ile üretilir: `pip install bpy scikit-image scipy pillow`, sonra `python3 tools/yaban/yap.py [ad ...]`. Çıktı `public/yaban` içine gider. Var olan resim değişirse `wild3d.js` içindeki `?v=` sayısını artır.

@@ -13,7 +13,7 @@ const SIDE = 1.75, HOP = 4.7, FALL = 11, PICK = .4;
 export const STILL = new Set(['koru', 'kaz']);
 // Her iş kaç puan: en çok puan, hedef artı kalan canların ikişer puanıdır.
 export const starsOf = s => { const top = s.goal + 6; return [Math.ceil(s.goal * .5), s.goal, top - 1]; };
-for (const id of WILD) GAMES.push({ id, icon: id === 'squirrel' ? 'sincap' : id, lives: 3, plain: true, load: root => import('./wild3d.js').then(m => m.open(root, ANIMALS[id])), modes: ANIMALS[id].stories.map(s => ({ id: s.id, how: 'wild_' + s.kind, stars: starsOf(s) })) });
+for (const id of WILD) GAMES.push({ id, icon: ANIMALS[id].file, lives: 3, plain: true, load: root => import('./wild3d.js').then(m => m.open(root, ANIMALS[id])), modes: ANIMALS[id].stories.map(s => ({ id: s.id, how: s.how || 'wild_' + s.kind, stars: starsOf(s) })) });
 
 const lang = () => (globalThis.document?.documentElement?.lang || 'tr').slice(0, 2), stop = Game.prototype.stop;
 // Bakış: dikey açı ve başın öne eğimi. Ekrandaki yer ile dünyadaki yer arasındaki tek hesap buradadır, sahne de bunu kullanır.
@@ -120,6 +120,14 @@ Object.assign(Game.prototype, {
     if (w.t > .9 && w.t < 3.1) { if (p) { w.pin ||= { x: p.x, y: p.y }; if (D(p, w.pin) > this.U * (this.touch ? .06 : .13)) { this.wildHurt(); w.pin = { x: p.x, y: p.y }; w.moved = true; } } if (this.arrow) { if (!w.moved) this.wildHurt(); w.moved = true; } }
     if (w.t >= 3.1) { Q.watch = null; if (!w.moved) this.wildGood(null, 1, 'star'); }
   },
+  // Avın peşinde: çekirge oyuncunun önünde yoldan yola sıçrar. Aynı yola geçip yaklaşınca zıplayan onu yakalar, kaçıran can yitirmez.
+  wild_yakala(dt) {
+    const Q = this.wild_; this.wildWaves(26, (at, n) => { if (n) this.wildBlock(at, pick(LANES)); }); const on = Q.things.filter(o => o.k === 'hop' && !o.done); if (!on.length && (Q.pause = (Q.pause ?? 0) - dt) <= 0) this.wildPut({ k: 'hop', art: this.wildDef().prey, at: Q.s + 11, lane: 1, x: 0, h: .62, t: 0, turn: .9 });
+    for (const o of on) {
+      const z = o.at - Q.s; o.t += dt; o.at += Q.speed * dt * (z < 3.4 ? .66 : .5); if ((o.turn -= dt) <= 0 && z > 4) { o.turn = 1.1; o.lane = o.lane === 1 ? pick([0, 2]) : 1; } o.x += (LANES[o.lane] - o.x) * (1 - Math.exp(-dt * 5)); o.y = Math.abs(Math.sin(o.t * 4.2)) * .55;
+      if (z < 1.8 && Q.air && Math.abs(o.x - Q.px) < .85) { o.done = 1; o.gone = true; Q.pause = .5; this.wildGood(o, 1, 'star'); } else if (z < .5) { o.done = 1; o.gone = true; Q.pause = .5; this.series = 0; this.say('whoosh', 1.4); }
+    }
+  },
   // 2-5 büyük kaçış: hepsi bir arada
   wild_son() { this.wildWaves(WAVE * 1.1, (at, n) => { const k = n % 4; if (k === 0) this.wildArc(at, this.wildLane(), 2); else if (k === 1) { this.wildPut({ k: 'gap', at, x: 0, len: 2.3, h: .1, goal: true }); } else if (k === 2) { const x = pick(LANES); this.wildPut({ k: 'hawk', art: this.wildDef().hawk, at, x, h: 1.6, y: .5, goal: true }); } else { const x = this.wildLane(); this.wildFood(at, x); this.wildBlock(at, pick(LANES.filter(l => l !== x))); } }); },
 
@@ -135,7 +143,7 @@ Object.assign(Game.prototype, {
         o.done = 1; let hit = false;
         if (o.k === 'block') hit = Math.abs(o.x - Q.px) < .72 && Q.y < .5; if (o.k === 'log') hit = Q.y < .18; if (o.k === 'fall') hit = Math.abs(o.x - Q.px) < .95; if (o.k === 'hawk') hit = Math.abs(o.x - Q.px) < .72;
         if (o.k === 'gap') { hit = !Q.air; if (hit) { Q.air = true; Q.vy = HOP * .8; Q.y = .01; } }   // düşmez, son anda karşıya tutunur
-        if (o.k === 'look') { Q.watch = { t: 0, side: pick([-1, 1]), art: pick(this.wildDef().hunters) }; this.say('tick', .7); continue; } if (o.k === 'print') continue;
+        if (o.k === 'look') { Q.watch = { t: 0, side: pick([-1, 1]), art: pick(S.foe || this.wildDef().hunters) }; this.say('tick', .7); continue; } if (o.k === 'print') continue;
         if (o.k === 'fork') { if (Q.px * o.side > .3) this.wildGood(null, 1, 'star'); else this.wildHurt(); continue; }
         if (hit) this.wildHurt(); else if (o.goal) this.wildGood(null, 1, 'catch');
       } else if (o.k === 'hawk' && !o.cry && z < 13) { o.cry = true; this.say('whistle', .8); }
@@ -154,19 +162,19 @@ Object.assign(Game.prototype, {
   // Sahne açılamazsa: gök, yer ve yuvarlak işaretler. Oyun yine oynanır.
   wildFlat(x, Q) {
     const { W, H } = this, g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#ffc978'); g.addColorStop(.42, '#e8832c'); g.addColorStop(.43, '#7a3a12'); g.addColorStop(1, '#4a200a'); x.fillStyle = g; x.fillRect(0, 0, W, H);
-    for (const o of [...Q.things].sort((a, b) => (b.z ?? b.at) - (a.z ?? a.at))) { const z = o.z ?? o.at - Q.s; if (z < .5 || z > 40 || o.done && !o.open) continue; const p = this.wildAt(o, (o.h || 1) / 2), r = Math.max(2, p.k * (o.h || 1) * .5); x.fillStyle = { food: '#ffd766', trash: '#4fb3ff', block: '#77685c', log: '#3a2012', fall: '#3a2012', hawk: '#2a1a12', foe: '#d8581c', mound: o.good && Q.scent ? '#ffe9a0' : '#fff', print: o.own ? '#ffd766' : '#2a1408' }[o.k] || '#0000'; x.strokeStyle = INK; x.lineWidth = r * .12; x.beginPath(); x.ellipse(p.x, p.y, o.wide ? p.k * o.wide / 2 : r, r, 0, 0, TAU); x.fill(); if (x.fillStyle !== '#000000') x.stroke(); }
+    for (const o of [...Q.things].sort((a, b) => (b.z ?? b.at) - (a.z ?? a.at))) { const z = o.z ?? o.at - Q.s; if (z < .5 || z > 40 || o.done && !o.open) continue; const p = this.wildAt(o, (o.h || 1) / 2), r = Math.max(2, p.k * (o.h || 1) * .5); x.fillStyle = { food: '#ffd766', hop: '#9be04a', trash: '#4fb3ff', block: '#77685c', log: '#3a2012', fall: '#3a2012', hawk: '#2a1a12', foe: '#d8581c', mound: o.good && Q.scent ? '#ffe9a0' : '#fff', print: o.own ? '#ffd766' : '#2a1408' }[o.k] || '#0000'; x.strokeStyle = INK; x.lineWidth = r * .12; x.beginPath(); x.ellipse(p.x, p.y, o.wide ? p.k * o.wide / 2 : r, r, 0, 0, TAU); x.fill(); if (x.fillStyle !== '#000000') x.stroke(); }
   },
   wildSigns(x, Q, S) {
     const { W, H, U } = this, say = (t, c) => this.wildLine(x, t, H * (W > H ? .33 : .25), U * .072, c), next = Q.things.filter(o => !o.done && o.at !== undefined && o.at - Q.s > 0).sort((a, b) => a.at - b.at)[0], z = next ? next.at - Q.s : 99;
-    if (Q.watch) say(T.wildStill, Q.watch.t > .9 && Q.watch.t < 3.1 ? '#ff7a5a' : '#ffd766'); else if (S.kind === 'kaz') say(Q.scent ? T.wildSmell : T.wildWhere, '#fff'); else if (next && ['gap', 'log'].includes(next.k) && z < 7.5 && !Q.air) say(T.wildJump, '#ffd766'); else if (next?.k === 'hawk' && z < 13) { const s = next.x === 0 ? 0 : -Math.sign(next.x); this.wildArrow(x, W / 2, H * .33, s); }
+    if (Q.watch) say(T.wildStill, Q.watch.t > .9 && Q.watch.t < 3.1 ? '#ff7a5a' : '#ffd766'); else if (S.kind === 'kaz') say(Q.scent ? S.sense === 'ses' ? T.wildHear : T.wildSmell : T.wildWhere, '#fff'); else if (Q.things.some(o => o.k === 'hop' && o.at - Q.s < 2.7 && Math.abs(o.x - Q.px) < .85) && !Q.air) say(T.wildPounce, '#ffd766'); else if (next && ['gap', 'log'].includes(next.k) && z < 7.5 && !Q.air) say(T.wildJump, '#ffd766'); else if (next?.k === 'hawk' && z < 13) { const s = next.x === 0 ? 0 : -Math.sign(next.x); this.wildArrow(x, W / 2, H * .33, s); }
     else if (S.kind === 'bul' && Q.wave < 5 && Q.t < 9) say(T.wildTracks, '#fff');
     if (S.kind === 'koru') for (const p of this.wildTargets()) { const hold = Q.held?.key === p.o ? Q.held.t / PICK : 0; x.strokeStyle = '#ffffffb0'; x.lineWidth = U * .006; x.beginPath(); x.arc(p.x, p.y, p.r, 0, TAU); x.stroke(); if (hold) { x.strokeStyle = '#ffd766'; x.lineWidth = U * .014; x.beginPath(); x.arc(p.x, p.y, p.r, -TAU / 4, -TAU / 4 + TAU * hold); x.stroke(); } }
-    if (S.kind === 'kaz') for (const { o, x: X, y: Y, r } of this.wildTargets()) { if (Q.scent && o.good) for (let i = 0; i < 26; i++) { const u = (this.clock * .55 + i / 26) % 1, a = u * 9 + i * .2; x.globalAlpha = Math.sin(u * Math.PI) * .9; x.fillStyle = '#ffdf7a'; x.beginPath(); x.arc(X + Math.sin(a) * r * .35 * (.4 + u), Y - u * r * 2, U * .008, 0, TAU); x.fill(); } x.globalAlpha = 1; if (Q.held?.key === o) { x.strokeStyle = '#ffd766'; x.lineWidth = U * .014; x.beginPath(); x.arc(X, Y, r, -TAU / 4, -TAU / 4 + TAU * Q.held.t / PICK); x.stroke(); } }
+    if (S.kind === 'kaz') for (const { o, x: X, y: Y, r } of this.wildTargets()) { if (Q.scent && o.good && S.sense === 'ses') for (let i = 0; i < 4; i++) { const u = (this.clock * .8 + i / 4) % 1; x.globalAlpha = Math.sin(u * Math.PI) * .9; x.lineCap = 'round'; x.beginPath(); x.arc(X, Y, r * (.35 + u * 1.5), -TAU / 4 - .8, -TAU / 4 + .8); x.strokeStyle = INK; x.lineWidth = U * .022; x.stroke(); x.strokeStyle = '#3fc8ff'; x.lineWidth = U * .012; x.stroke(); } else if (Q.scent && o.good) for (let i = 0; i < 26; i++) { const u = (this.clock * .55 + i / 26) % 1, a = u * 9 + i * .2; x.globalAlpha = Math.sin(u * Math.PI) * .9; x.fillStyle = '#ffdf7a'; x.beginPath(); x.arc(X + Math.sin(a) * r * .35 * (.4 + u), Y - u * r * 2, U * .008, 0, TAU); x.fill(); } x.globalAlpha = 1; if (Q.held?.key === o) { x.strokeStyle = '#ffd766'; x.lineWidth = U * .014; x.beginPath(); x.arc(X, Y, r, -TAU / 4, -TAU / 4 + TAU * Q.held.t / PICK); x.stroke(); } }
   },
   wildArrow(x, X, Y, s) { const { U } = this, r = U * .06, p = 1 + .12 * Math.sin(this.clock * 14); for (const k of s ? [s] : [-1, 1]) { x.save(); x.translate(X + k * U * .13, Y); x.scale(k * p, p); x.fillStyle = '#ffd766'; x.strokeStyle = INK; x.lineWidth = U * .012; x.lineJoin = 'round'; x.beginPath(); x.moveTo(-r, -r * .35); x.lineTo(r * .1, -r * .35); x.lineTo(r * .1, -r); x.lineTo(r * 1.2, 0); x.lineTo(r * .1, r); x.lineTo(r * .1, r * .35); x.lineTo(-r, r * .35); x.closePath(); x.stroke(); x.fill(); x.restore(); } },
   // Patiler: kamerada oyuncunun ellerini izler, koşarken sırayla ileri uzanır, bir şey alınca ona uzanır.
   wildPaws(x, Q, S, scene) {
-    const { W, H, U } = this, art = scene?.pics?.[this.wildDef().paw], still = STILL.has(S.kind), hs = (this.wildHands || []).filter(h => !h.lost), h = U * (W > H ? .78 : .62), run = Q.s * 1.15;
+    const { W, H, U } = this, art = scene?.shaded?.(this.wildDef().paw) || scene?.pics?.[this.wildDef().paw], still = STILL.has(S.kind), hs = (this.wildHands || []).filter(h => !h.lost), h = U * (W > H ? .78 : .62), run = Q.s * 1.15;
     for (const i of [0, 1]) {
       const s = i ? 1 : -1, swing = Q.air ? .9 : Math.sin(run + i * Math.PI), rest = { x: W / 2 + s * Math.min(W * .3, U * .42) - Q.sway * U * .012, y: H * (Q.air ? .74 : .9) - Math.max(0, swing) * U * .13 + (Q.speed < 1 ? U * .06 : 0) }, mine = hs.filter(q => hs.length > 1 ? (q.c.x > hs[1 - hs.indexOf(q)]?.c.x) === !!i : (q.c.x > W / 2) === !!i)[0]; let to = rest;
       if (mine && (!this.touch || still)) to = this.touch ? mine.l[8] : mine.c; if (Q.reach && (Q.reach.x > W / 2) === !!i && !(mine && !this.touch)) { const u = Math.sin(Q.reach.t / .35 * Math.PI); to = { x: to.x + (Q.reach.x - to.x) * u * .8, y: to.y + (Q.reach.y - to.y) * u * .8 }; }
