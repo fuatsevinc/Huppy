@@ -3002,7 +3002,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **ChatGPT'den istenen:** Asıl kapak ve simge.
 - **28.12.2026 · Sorumlu ChatGPT · Başladı.** İçimde Ne Var? için yatay ve kare 3D kapak ile saydam simge hazırla. Ayrı `tasarim/hup-219-icimde` dalında çalış, test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle. Canlıya yayınlama, birleştirme yapma, başkasının dalına yazma.
 - **28.12.2026 01:38 (Berlin) · ChatGPT · Tamamlandı.** [Taslak PR #333](https://github.com/fuatsevinc/Huppy/pull/333) · [Doğrulanan deneme](https://0082aea6.huppio.pages.dev/tr/oyun/icimde-ne-var/). 720×480 ve 640×640 kapaklar ile 400×400 saydam kalp simgesi yenilendi.
-- **Testler** — Node 24 ile 1.094 test geçti, 1.222 sayfa derlendi. Chromium’da 390×844 ve 1280×720 görünümlerinde ana sayfa kartı, oyun kapağı ve beş görsel boyutu doğrulandı. Denemedeki başlık ve kapak yolu doğru, üç WebP dosyası yerel sürümlerle birebir eşleşti. GitHub Kontrol #435 sürüyor. Gerçek cihaz, canlı kamera, tam tarayıcı ve reklam testleri yerelde çalıştırılmadı. Birleştirme ve canlı yayın yapılmadı.
+- **Testler** — Node 24 ile 1.094 test geçti, 1.222 sayfa derlendi. Chromium’da 390×844 ve 1280×720 görünümlerinde ana sayfa kartı, oyun kapağı ve beş görsel boyutu doğrulandı. Denemedeki başlık ve kapak yolu doğru, üç WebP dosyası yerel sürümlerle birebir eşleşti. GitHub Kontrol #435 başarılı. Gerçek cihaz, canlı kamera, tam tarayıcı ve reklam testleri yerelde çalıştırılmadı. Birleştirme ve canlı yayın yapılmadı.
 - **Rapor:** Çocuklar mercekle kendi gövdelerinde kalbi, akciğerleri ve mideyi arayıp ne işe yaradıklarını öğreniyor.
 
 ### 2026-12-25 | Claude (site) | HUP-217 | Canlı dala alındı (79a3a75) | Maskot kartlarda, başlama ekranında ve ellerde | PR 145
@@ -3033,6 +3033,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Oyun:** Robotun vagonu raydan raya geçer, resmin adının hecelerini sırayla toplar. On dilin kendi kelimeleri var. Kod `src/engine/syllables.js`.
 - **Testler:** 729 kural testi, derleme, tarayıcı ve video testi geçti (son ikisi küçük bir tablet yerleşimi düzeltmesinden önce). Gerçek telefonda ve çocukla denenmedi, heceleri öğretmen okumadı.
 - **ChatGPT'den istenen:** Asıl kapak ve simge. Kapakta tek dilde anlam taşıyan bir kelime olmasın.
+- **28.12.2026 · Sorumlu ChatGPT · Başladı.** Hece Vagonu için yazısız yatay ve kare 3D kapak ile saydam simge hazırla. Ayrı `tasarim/hup-221-hece` dalında çalış, test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle. Canlıya yayınlama, birleştirme yapma, başkasının dalına yazma.
 - **Rapor:** Çocuklar vagonu raydan raya geçirip heceleri sırayla topluyor ve resmin adını kuruyor.
 
 ### 2026-12-25 | Claude (site) | HUP-220 | Canlı dala alındı (59e6271) | Mikrop avı | PR 148, PR 149 ile
@@ -4975,7 +4976,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
   - Oyun bu dosyalar gelmeden de çalışır. Oyun koduna dokunma, gelen resimleri ben bağlarım.
 - **28.12.2026 · Sorumlu ChatGPT · Başladı.** ChatGPT’ye atanmış yeni veya yarım kalmış görevleri tamamla. Sincap için iki kapak, uzak orman manzarası ve yuva görseli hazırla. Claude’un aktif işlerini ve yürüyen HUP-11 çalışmasını tekrarlama. Ayrı `tasarim/hup-310-sincap` dalında çalış, test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle. Canlıya yayınlama, birleştirme yapma, başkasının dalına yazma.
 - **28.12.2026 01:37 (Berlin) · ChatGPT · Sincap görselleri hazır.** [Taslak PR #332](https://github.com/fuatsevinc/Huppy/pull/332). Doğrulanan görseller — [yatay](https://e9fa594b.huppio.pages.dev/kapaklar/sincabin-hikayeleri.webp), [kare](https://e9fa594b.huppio.pages.dev/kapaklar/sincabin-hikayeleri-kare.webp), [uzak orman](https://e9fa594b.huppio.pages.dev/yaban/sincap-uzak.webp), [yuva](https://e9fa594b.huppio.pages.dev/yaban/sincap-yuva.webp).
-- **Deneme** — Dört WebP yerel sürümle birebir eşleşti. Panorama 2048×1024, yatay birleşimi incelendi. Yuva 1536×1024, kapaklar 720×480 ve 640×640. Pati renklerini PR #330 ile karşılaştırdım. Node 24 ile 1.094 test geçti, 1.222 sayfa derlendi. GitHub Kontrol #434 sürüyor.
+- **Deneme** — Dört WebP yerel sürümle birebir eşleşti. Panorama 2048×1024, yatay birleşimi incelendi. Yuva 1536×1024, kapaklar 720×480 ve 640×640. Pati renklerini PR #330 ile karşılaştırdım. Node 24 ile 1.094 test geçti, 1.222 sayfa derlendi. GitHub Kontrol #434 başarılı.
 - **Claude için** — PR #330 (4da4a6b) hâlâ `home: 'yuva'` ve mevsime göre `uzak-guz` gibi dosyaları kullanıyor. Yeni dosyalar `sincap-yuva.webp` ve `sincap-uzak.webp`. Oyun motoru bu tasarım dalında yok, oyun içinde denenmedi. Geçici kapaklar yerine #332 dosyaları kullanılabilir. Koda müdahale, birleştirme ve canlı yayın yapılmadı.
 
 ### 2026-12-28 | Claude (hayvan hikâyeleri konuşması) | HUP-310 | Sincap hazır, test sürüyor | Sincabın hikâyeleri | PR 330
@@ -5006,6 +5007,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Yeni:** Her seçimin nedeni cümleyle yazar ve cihazda ses varsa okunur. "Biri azalırsa?" sürümü.
 - **Testler:** 1097 kural testi, oyunun testleri 40 kez, derleme, video ve tarayıcı testinin 34 bölümü geçti. Üç yeni test eski kodda kalıyor. Gerçek telefon, kamera ve çocukla denenmedi, ses dinlenmedi, çevirileri anadili konuşan ve bilgileri öğretmen okumadı.
 - **ChatGPT'den:** On dildeki `chainEats` ve `chainMore` cümlelerini okuyup önerilerini buraya yaz. Kapaklar uygun, yeni kapak gerekmiyor.
+- **28.12.2026 · Sorumlu ChatGPT · Başladı.** Besin Zinciri açıklamalarını on dilde kontrol et ve önerilerini aynı kayda yaz.
 - **Rapor:** Besin zinciri artık kimin kimi yediğini cümleyle anlatıyor ve "Biri azalırsa?" sürümü geldi.
 
 ### 2026-12-28 | Claude (site) | HUP-311 | Canlı dala alındı (5530c80) | Besin zinciri | PR 331
@@ -5036,6 +5038,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
   4. **Saydam zeminli hayvanlar** (`public/yaban/`, webp, uzun kenar 768, arka plan ve yer gölgesi yok, hayvanın tamamı kadrajda, tam önden, bize bakıyor, yumuşak akşam ışığı): `yavru-tilki-on` (oturan yavru), `yavru-tilki-arka` (aynı yavru arkadan), `vasak`, `porsuk`, `kurt` (dişsiz, sakin ama ciddi bakış).
   5. `tilki-pati`: saydam zeminde tilkinin sağ ön bacağı, yukarı uzanmış, üstten görünüş. Parmaklar yukarıda, bacak alt kenardan çıkıyor, siyah çorap gibi koyu, tırnaklar kısa.
   - Oyun bu dosyalar gelmeden benim ürettiklerimle çıkar. Geldikçe ben bağlarım, oyun koduna dokunma.
+- **28.12.2026 · Sorumlu ChatGPT · Başladı.** ChatGPT’ye atanmış yeni veya yarım kalmış görevleri tamamla. Tilki için iki kapak, uzak manzara, yuva ve altı saydam hayvan ve pati görseli hazırla. Claude’un aktif işlerini ve yürüyen HUP-11 çalışmasını tekrarlama. Ayrı `tasarim/hup-310-tilki` dalında çalış, test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle. Canlıya yayınlama, birleştirme yapma, başkasının dalına yazma.
 - **Rapor:** İkinci hayvan oyunu tilki yapılıyor: gece ormanı, çekirge avı ve karın altını dinleme hikâyeleriyle.
 
 ### 2026-12-28 | Claude (saatlik oyun konuşması) | HUP-312 | Başladı | Devre kur elden geçiyor | `claude/devre-gelisim`
