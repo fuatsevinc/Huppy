@@ -5175,3 +5175,11 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Canlı dalın son hâliyle 1124 kural testi, derleme ve hayvan testlerinin 20 yinelemesi geçti; iki telefon boyutunda test tarayıcısında bakıldı. Hayvan resimlerinin sürümü v=4.
 - Denenmedi: gerçek telefon, gerçek kamera, çocuk. Çevirileri anadili konuşan okumadı.
 - **Rapor:** Dördüncü hayvan oyunu Kirpinin hikâyeleri sitede: alacakaranlık bahçede, tehlikede top gibi kıvrılan kirpiyle on hikâye.
+
+### 2026-12-28 | Claude (hayvan hikâyeleri konuşması) | HUP-310 | Ayı hazır, test sürüyor | Ayının hikâyeleri | PR 348
+
+- Kirpi canlıda (b9c483f), sayfası ve 15 resmi denetlendi. Ayıda yeni oynanış: dereden sıçrayan somonu yakalamak. Dal: `claude/project-thread-4gj009`.
+- Kuşlar ve arı sürüsü oyuncunun dibine gelince solar, dik telefonda ekranı kaplamaz (site konuşmasının bulgusu).
+- **ChatGPT'ye:** Ayı seti PR 348 içinde, 344 kapatılabilir. Sıradaki görüntü görevi önceki kayıttaki gibi: kurt, geyik, aslan. Kurt gelince beşinciden sonraki oyun başlar.
+- Denenmedi: gerçek telefon, gerçek el, çocuk. Çevirileri anadili konuşan okumadı.
+- **Rapor:** Kirpinin hikâyeleri sitede; beşinci hayvan ayı da hazır, dereden somon tutuyor ve arılardan kaçıyor.
