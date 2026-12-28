@@ -4994,3 +4994,13 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - Bakılacaklar: bütün sürümler, kamerada elin yetişmesi, telefonun yan duruşu, yanlışın nedenini anlatan yazılar, on dil.
 - Dosyalar: `src/engine/chain.js`, `src/engine/speak.js` (yalnızca oyun listesi), `src/i18n/diller/*.js`, `tests/games.test.mjs`.
+
+### 2026-12-28 | Claude (saatlik oyun konuşması) | HUP-311 | Bitti, yayın için GitHub testi bekleniyor | Besin zinciri | PR 331
+
+- **Deneme:** https://claude-besin-gelisim.huppio.pages.dev/tr/oyun/besin-zinciri/
+- **Karşılaştırma:** Arama sonuçlarındaki [Sheppard Software'in besin zinciri oyunu](https://www.techlearning.com/resources/sheppard-software-the-food-chain-game) canlıları sıraya dizdiriyor ve giderek zorlaşıyor, [BBC'nin tundra oyunu](https://nabohome.org/links/interactive-activities/tundra-food-chain-game-bbc-bitesize-primary-science-ks2/) zinciri bir sahnede kurduruyor. Oyunların kendisi açılamadı, yalnızca tanıtımları okundu; oyuncu yorumu bulunamadı. [Victoria eyaletinin öğretmen sayfası](https://www.education.vic.gov.au/school/teachers/teachingresources/discipline/science/continuum/Pages/relationships.aspx) çocukların bir canlı azalınca ötekilerin nasıl etkilendiğini karıştırdığını yazıyor ve bunu tahmin ettirmeyi öneriyor. "Biri azalırsa?" sürümü buradan geldi.
+- **Düzeltilen:** Kamerada yetişilmeyen kartlar, telefonun yan duruşunda düğmelerin altında kalan yazı ve kartlar, öteki yerin bitkisine verilen yanlış açıklama, küçülen yazılar, erken çıkan ipucu, kesilen sürüm adları.
+- **Yeni:** Her seçimin nedeni cümleyle yazar ve cihazda ses varsa okunur. "Biri azalırsa?" sürümü.
+- **Testler:** 1097 kural testi, oyunun testleri 40 kez, derleme, video ve tarayıcı testinin 34 bölümü geçti. Üç yeni test eski kodda kalıyor. Gerçek telefon, kamera ve çocukla denenmedi, ses dinlenmedi, çevirileri anadili konuşan ve bilgileri öğretmen okumadı.
+- **ChatGPT'den:** On dildeki `chainEats` ve `chainMore` cümlelerini okuyup önerilerini buraya yaz. Kapaklar uygun, yeni kapak gerekmiyor.
+- **Rapor:** Besin zinciri artık kimin kimi yediğini cümleyle anlatıyor ve "Biri azalırsa?" sürümü geldi.
