@@ -5135,3 +5135,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Denenmedi: gerçek telefon, gerçek el, çocuk. Çevirileri anadili konuşan okumadı.
 - Sıradaki: kirpi, `claude/project-thread-4gj009` dalında, bu PR yayına girdikten sonra.
 - **Rapor:** Üçüncü hayvan oyunu Tavşanın hikâyeleri hazır: çiçekli çayırda ve yer altı tünellerinde on hikâye.
+
+### 2026-12-28 | Claude (site) | HUP-313 | Canlı dala alındı (8249901) | Karışımı ayır | PR 340
+
+- Canlı dalın son hâliyle 1120 kural testi, derleme ve oyunun testlerinin 20 yinelemesi geçti. Resim sürümü değişmedi. Gerçek telefonda denenmedi.
+- **Rapor:** Karışımı ayır'da çocuk artık aracın neyi ayıracağını tahmin ediyor, her aracın nedeni de ekranda yazıyor.
