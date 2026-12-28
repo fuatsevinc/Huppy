@@ -54,6 +54,7 @@ export const scenes = {
   sling:  ['#ffa45c','#a8321a','topbot1 yildiz robot-sevinc'],
   brick:  ['#7a4df0','#1c1046',''],
   sketch: ['#6a2bd0','#180833',''],
+  squirrel: ['#e8832c','#5a2408','sincap'],
   depot: ['#3a4a8c','#6d8fd0','ayi roket ordek robot-merhaba'],
   chess: ['#2a3f96','#0f8f98','robot-dusun'],
   checkers: ['#6b46d8','#148a9f','robot-dusun'],
@@ -410,6 +411,12 @@ export function paint(ctx, id, time, target) {
       if(X>0){ run('#ffd9fb',4,max(12,X-11),Math.min(86,X)); line('#ff2fe650',4,X,0,X,100); line('#ff4fe9',1.3,X,0,X,100); if(X>12&&X<86){ oval('#ff18e060',X,at(X),10); oval('#ff18e0',X,at(X),6.5); oval('#fff',X,at(X),2.2); note(X+5,at(X)-13-3*beat,'#ffeb59'); } }
       else { oval('#c8ff3c',end,at(end),3.4); oval('#fff',end,at(end),1.4); }
       break;
+    }
+    case 'squirrel': {
+      // Sincap güneşli ormanda yolda zıplar, fındıklar üstüne gelir.
+      const g=x.createRadialGradient(50,22,2,50,22,60); g.addColorStop(0,'#fff0b0'); g.addColorStop(.35,'#ffb64a'); g.addColorStop(1,'#c4520f'); x.fillStyle=g; x.fillRect(0,0,100,62); x.fillStyle='#6b2c0b'; x.beginPath(); x.moveTo(0,62); x.lineTo(0,42); x.quadraticCurveTo(50,30,100,42); x.lineTo(100,62); x.fill();
+      for(let i=0;i<6;i++) { const u=(time*.22+i/6)%1, s=i%2?1:-1, k=u*u; x.globalAlpha=Math.min(1,u*5); x.fillStyle='#43200c'; x.fillRect(50+s*(6+k*62)-(1+k*7),-4,2+k*14,40+k*24); x.fillStyle='#f0871c'; x.beginPath(); x.arc(50+s*(7+k*66),4+k*4,5+k*16,0,7); x.fill(); } x.globalAlpha=1;
+      for(let i=0;i<3;i++) { const u=(time*.4+i/3)%1, k=u*u; x.fillStyle='#8a4410'; x.beginPath(); x.ellipse(50+[-1,0,1][i]*k*26,36+k*18,1+k*4,1.2+k*4.6,.4,0,7); x.fill(); } const hop=Math.abs(Math.sin(time*4)); draw('sincap',50+Math.sin(time*1.3)*12,46-hop*7,32,Math.sin(time*4)*.06); break;
     }
     case 'depot': {
       // Raftaki ayı kamyona taşınır, kamyon yola çıkar.

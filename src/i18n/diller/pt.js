@@ -139,6 +139,7 @@ export default {
       checkers: 'Arraste uma peça, ou toque nela e depois na casa',
       chess: 'Arraste uma peça, ou toque nela e depois na casa',
       depot: 'Arraste um produto, ou toque nele e depois no caminhão',
+      squirrel: 'Guie com o dedo, leve para cima para pular',
       simon: 'Toque nas cores na mesma ordem',
       rps: 'Toque em pedra, papel ou tesoura',
       beat: 'Toque no anel quando a bola chegar',
@@ -179,7 +180,9 @@ export default {
     songs: { jingle: 'Jingle Bells', nese: 'Ode à Alegria', yildiz: 'Brilha, brilha, estrelinha', saints: 'When the Saints', elise: 'Für Elise', turk: 'Marcha turca', cancan: 'Cancã', jacques: 'Frère Jacques' },
     compass: ['N', 'L', 'S', 'O'],
     alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
+    wild_topla: 'Guie com a mão e junte comida', wild_kac: 'Vá para o outro lado quando a ave mergulhar', wild_atla: 'Levante a mão no vão para pular', wild_bul: 'Siga o caminho das pegadas pequenas e claras', wild_koru: 'Toque nos animais para afastá-los', wild_kur: 'Junte material para o ninho e evite o lixo', wild_firtina: 'Pule os troncos e desvie dos galhos', wild_kaz: 'Lembre de onde sobe o cheiro e cave', wild_saklan: 'Se um animal olhar, não se mexa', wild_son: 'Pule, desvie, junte e chegue em casa', wildAgain: 'Vamos tentar de novo!', wildStill: 'Não se mexa!', wildSmell: 'Cheire... Onde está a avelã?', wildWhere: 'Toque no lugar certo e cave!', wildJump: 'Pule!', wildTracks: 'Siga as pegadas pequenas',
     versions: {
+      squirrel: { '1-1': '1-1 Primeiras avelãs', '1-2': '1-2 A sombra do gavião', '1-3': '1-3 De galho em galho', '1-4': '1-4 O filhote perdido', '1-5': '1-5 Proteja o ninho', '2-1': '2-1 Um ninho novo', '2-2': '2-2 A grande tempestade', '2-3': '2-3 Debaixo da neve', '2-4': '2-4 O primeiro passeio', '2-5': '2-5 A grande fuga' },
       depot: { kolay: 'Fácil: 7+', orta: 'Médio: 9+', zor: 'Difícil: 11+', iki: 'Dois jogadores' },
       chess: { s1: 'Nível 1: 7+', s2: 'Nível 2', s3: 'Nível 3', s4: 'Nível 4', s5: 'Nível 5', iki: 'Dois jogadores' },
       checkers: { kolay: 'Robô fácil, tabuleiro pequeno: 6+', orta: 'Robô médio: 8+', zor: 'Robô difícil: 10+', iki: 'Dois jogadores' },
@@ -865,6 +868,12 @@ export default {
       about: 'Chovem pedidos no armazém do robô! Na porta de cada caminhão você vê quais produtos ele quer e quantos. Pegue na prateleira e leve ao caminhão certo. Quando o pedido fica completo, ele parte e chega outro. Na versão difícil, alguns produtos mostram só o endereço da prateleira, e às vezes o robô troca dois de lugar.',
       steps: ['Escolha uma versão. Olhe os pedidos nas portas dos caminhões.', 'Com a câmera, pegue um produto em pinça ou deixe a mão sobre ele e leve ao caminhão. Sem câmera, arraste, ou toque no produto e depois no caminhão.', 'O número ao lado do sinal de vezes mostra quantos ainda faltam. A marca verde quer dizer pronto.', 'Na versão para dois, caminhões vermelhos e azuis disputam: quem enviar quatro primeiro ganha.'],
       tips: ['Antes de pegar um produto, veja qual caminhão quer.', 'No endereço, a letra é a prateleira e o número é o lugar a partir da esquerda.', 'Se acertar o caminhão de primeira, você ganha dois pontos.', 'Se dois caminhões querem o mesmo, ajude primeiro o que está quase cheio.'],
+    },
+    squirrel: {
+      name: 'Histórias do esquilo', how: 'Seja um esquilo: corra, pule e proteja seus filhotes',
+      about: 'Você vê a floresta de outono pelos olhos de um esquilo. As patas na tela seguem as suas mãos. Você junta avelãs, foge do gavião, pula de galho em galho, encontra um filhote perdido e protege o ninho. São dois mundos com cinco histórias cada, de 1-1 a 2-5.',
+      steps: ['Escolha uma história. Na primeira vez, comece pela 1-1.', 'Leia a história sozinho ou com um adulto e toque na seta.', 'Mova a mão para os lados para guiar. Levante-a para pular.', 'No fim, a próxima história começa sozinha. Se os corações acabarem, só essa história recomeça.'],
+      tips: ['Mantenha a mão relaxada no meio, movimentos pequenos bastam.', 'Abaixe a mão depois de pular, senão o próximo pulo demora.', 'As setas amarelas mostram para onde desviar.', 'Você pode usar as duas mãos, cada pata segue uma.'],
     },
     simon: {
       name: 'Memória das cores', how: 'Repita as cores na mesma ordem',

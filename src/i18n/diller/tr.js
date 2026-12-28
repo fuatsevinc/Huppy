@@ -141,6 +141,7 @@ export default {
       checkers: 'Taşı sürükle ya da taşa, sonra kareye dokun',
       chess: 'Taşı sürükle ya da taşa, sonra kareye dokun',
       depot: 'Ürünü sürükle ya da ürüne, sonra kamyona dokun',
+      squirrel: 'Parmağınla yön ver, yukarı götürünce zıpla',
       simon: 'Yanan renklere aynı sırayla dokun',
       rps: 'Taşa, kağıda ya da makasa dokun',
       beat: 'Top halkaya gelince halkaya dokun',
@@ -181,7 +182,9 @@ export default {
     songs: { jingle: 'Jingle Bells', nese: 'Neşeye övgü', yildiz: 'Küçük yıldız', saints: 'When the Saints', elise: 'Für Elise', turk: 'Türk Marşı', cancan: 'Kankan', jacques: 'Frère Jacques' },
     compass: ['K', 'D', 'G', 'B'],
     alphabet: 'ABCÇDEFGĞHIİJKLMNOÖPRSŞTUÜVYZ',
+    wild_topla: 'Elinle yön ver, yiyecekleri topla', wild_kac: 'Kuş dalınca öbür yana geç', wild_atla: 'Boşluğa gelince elini kaldır ve zıpla', wild_bul: 'Küçük, parlak izlerin olduğu yoldan git', wild_koru: 'Yaklaşan hayvanlara dokun, uzaklaşsınlar', wild_kur: 'Yuva malzemesini topla, çöpe değme', wild_firtina: 'Kütükten atla, düşen daldan kaç', wild_kaz: 'Kokunun çıktığı yeri aklında tut ve kaz', wild_saklan: 'Hayvan bakınca kıpırdama', wild_son: 'Zıpla, kaç, topla ve eve ulaş', wildAgain: 'Bir daha deneyelim!', wildStill: 'Kıpırdama!', wildSmell: 'Kokla... Fındık nerede?', wildWhere: 'Doğru yere dokun ve kaz!', wildJump: 'Zıpla!', wildTracks: 'Küçük izleri takip et',
     versions: {
+      squirrel: { '1-1': '1-1 İlk fındıklar', '1-2': '1-2 Şahinin gölgesi', '1-3': '1-3 Daldan dala', '1-4': '1-4 Kayıp yavru', '1-5': '1-5 Yuvayı koru', '2-1': '2-1 Yeni yuva', '2-2': '2-2 Büyük fırtına', '2-3': '2-3 Karın altında', '2-4': '2-4 İlk gezinti', '2-5': '2-5 Büyük kaçış' },
       depot: { kolay: 'Kolay: 7+', orta: 'Orta: 9+', zor: 'Zor: 11+', iki: 'İki kişi' },
       chess: { s1: 'Seviye 1: 7+', s2: 'Seviye 2', s3: 'Seviye 3', s4: 'Seviye 4', s5: 'Seviye 5', iki: 'İki kişi' },
       checkers: { kolay: 'Kolay robot, küçük tahta: 6+', orta: 'Orta robot: 8+', zor: 'Zor robot: 10+', iki: 'İki kişi' },
@@ -867,6 +870,12 @@ export default {
       about: 'Robotun deposuna siparişler yağıyor! Her kamyonun kapısında istediği ürünler ve kaç tane istediği yazıyor. Ürünü raftan al, doğru kamyona taşı; sipariş tamamlanınca kamyon yola çıkar ve yenisi gelir. Zor sürümde bazı ürünlerin yalnızca raf adresi yazar, robot da arada iki ürünün yerini değiştirir.',
       steps: ['Sürümü seç. Kamyonların kapısındaki siparişlere bak.', 'Kamerada ürünü parmaklarınla çimdikle tut ya da elini üstünde beklet, sonra kamyona götür. Kamerasız oynarken sürükle ya da önce ürüne, sonra kamyona dokun.', 'Çarpı işaretinin yanındaki sayı, o üründen daha kaç tane gerektiğini gösterir. Yeşil tik, tamam demektir.', 'İki kişilik sürümde kırmızı ve mavi kamyonlar yarışır: dört kamyonu ilk gönderen kazanır.'],
       tips: ['Ürünü almadan önce hangi kamyonun istediğine bak.', 'Raf adresinde harf rafı, sayı soldan kaçıncı ürün olduğunu gösterir.', 'İlk seferde doğru kamyona götürürsen iki puan alırsın.', 'İki kamyon aynı ürünü istiyorsa önce tamamlanmaya yakın olana götür.'],
+    },
+    squirrel: {
+      name: 'Sincabın hikâyeleri', how: 'Ormanda sincap ol, koş, zıpla ve yavrularını koru',
+      about: 'Sonbahar ormanına bir sincabın gözünden bakarsın. Ekrandaki patiler ellerini izler. Fındık toplar, şahinden kaçar, daldan dala atlar, kaybolan yavruyu bulur ve yuvanı korursun. İki dünyada beşer hikâye var: 1-1’den 2-5’e.',
+      steps: ['Bir hikâye seç. İlk kez oynuyorsan 1-1’den başla.', 'Hikâyeyi oku ya da bir büyüğünle okuyun, sonra ok düğmesine dokun.', 'Elini sağa sola götürerek yön ver. Zıplamak için elini yukarı kaldır.', 'Hikâye bitince sıradaki kendiliğinden gelir. Canların biterse yalnızca o hikâye yeniden başlar.'],
+      tips: ['Elini ekranın ortasında rahat tut, küçük hareketler yeter.', 'Zıpladıktan sonra elini indir, yoksa yeniden zıplaman gecikir.', 'Sarı oklar kaçabileceğin yönü gösterir.', 'İki elini de kullanabilirsin, her pati bir elini izler.'],
     },
     simon: {
       name: 'Renk hafızası', how: 'Yanan renkleri aynı sırayla tekrarla',

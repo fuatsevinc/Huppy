@@ -139,6 +139,7 @@ export default {
       checkers: 'Glisse un pion, ou touche-le puis touche une case',
       chess: 'Glisse une pièce, ou touche-la puis touche une case',
       depot: 'Glisse un objet, ou touche-le puis touche un camion',
+      squirrel: 'Dirige avec le doigt, monte-le pour sauter',
       simon: 'Touche les couleurs dans le même ordre',
       rps: 'Touche pierre, feuille ou ciseaux',
       beat: 'Touche l’anneau quand la boule arrive',
@@ -179,7 +180,9 @@ export default {
     songs: { jingle: 'Jingle Bells', nese: 'Hymne à la joie', yildiz: 'Ah ! vous dirai-je, maman', saints: 'When the Saints', elise: 'La Lettre à Élise', turk: 'Marche turque', cancan: 'Cancan', jacques: 'Frère Jacques' },
     compass: ['N', 'E', 'S', 'O'],
     alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
+    wild_topla: 'Dirige avec ta main et ramasse la nourriture', wild_kac: 'Change de côté quand l’oiseau plonge', wild_atla: 'Lève la main devant le vide pour sauter', wild_bul: 'Prends le chemin des petites traces claires', wild_koru: 'Touche les animaux pour les éloigner', wild_kur: 'Ramasse de quoi faire le nid, évite les déchets', wild_firtina: 'Saute les troncs, évite les branches', wild_kaz: 'Retiens d’où monte l’odeur, puis creuse', wild_saklan: 'Si un animal regarde, ne bouge plus', wild_son: 'Saute, esquive, ramasse et rentre', wildAgain: 'On réessaie !', wildStill: 'Ne bouge plus !', wildSmell: 'Renifle... Où est la noisette ?', wildWhere: 'Touche le bon endroit et creuse !', wildJump: 'Saute !', wildTracks: 'Suis les petites traces',
     versions: {
+      squirrel: { '1-1': '1-1 Premières noisettes', '1-2': '1-2 L’ombre de la buse', '1-3': '1-3 De branche en branche', '1-4': '1-4 Le petit perdu', '1-5': '1-5 Protège le nid', '2-1': '2-1 Un nouveau nid', '2-2': '2-2 La grande tempête', '2-3': '2-3 Sous la neige', '2-4': '2-4 Première sortie', '2-5': '2-5 La grande fuite' },
       depot: { kolay: 'Facile : dès 7 ans', orta: 'Moyen : dès 9 ans', zor: 'Difficile : dès 11 ans', iki: 'À deux' },
       chess: { s1: 'Niveau 1 : dès 7 ans', s2: 'Niveau 2', s3: 'Niveau 3', s4: 'Niveau 4', s5: 'Niveau 5', iki: 'À deux' },
       checkers: { kolay: 'Robot facile, petit plateau : dès 6 ans', orta: 'Robot moyen : dès 8 ans', zor: 'Robot difficile : dès 10 ans', iki: 'À deux' },
@@ -865,6 +868,12 @@ export default {
       about: 'Les commandes pleuvent dans l’entrepôt du robot ! Sur la porte de chaque camion, tu vois les objets demandés et leur nombre. Prends-les sur l’étagère et porte-les au bon camion. Quand la commande est complète, il part et un autre arrive. En version difficile, certains objets n’ont que leur adresse d’étagère, et le robot échange parfois deux objets.',
       steps: ['Choisis une version. Regarde les commandes sur les portes des camions.', 'Avec la caméra, pince un objet ou garde la main dessus, puis porte-le au camion. Sans caméra, fais-le glisser, ou touche l’objet puis le camion.', 'Le nombre à côté du signe fois montre combien il en manque encore. Une coche verte veut dire que c’est fini.', 'À deux, les camions rouges et bleus font la course : le premier qui en envoie quatre gagne.'],
       tips: ['Avant de prendre un objet, regarde quel camion le demande.', 'Dans l’adresse, la lettre est l’étagère et le chiffre la place en partant de la gauche.', 'Si tu vas tout de suite au bon camion, tu gagnes deux points.', 'Si deux camions veulent le même objet, aide d’abord celui qui est presque plein.'],
+    },
+    squirrel: {
+      name: 'Histoires d’écureuil', how: 'Deviens un écureuil : cours, saute et protège tes petits',
+      about: 'Tu vois la forêt d’automne avec les yeux d’un écureuil. Les pattes à l’écran suivent tes mains. Tu ramasses des noisettes, tu fuis la buse, tu sautes de branche en branche, tu retrouves un petit perdu et tu protèges le nid. Il y a deux mondes de cinq histoires, de 1-1 à 2-5.',
+      steps: ['Choisis une histoire. La première fois, commence par 1-1.', 'Lis l’histoire seul ou avec un adulte, puis touche la flèche.', 'Bouge la main à gauche et à droite pour te diriger. Lève-la pour sauter.', 'À la fin, l’histoire suivante arrive toute seule. Sans cœurs, seule cette histoire recommence.'],
+      tips: ['Garde la main détendue au milieu, de petits gestes suffisent.', 'Baisse la main après un saut, sinon le suivant arrive plus tard.', 'Les flèches jaunes montrent où t’écarter.', 'Tu peux utiliser les deux mains, chaque patte en suit une.'],
     },
     simon: {
       name: 'Mémoire des couleurs', how: 'Répète les couleurs dans le même ordre',

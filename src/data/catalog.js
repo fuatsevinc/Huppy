@@ -77,6 +77,7 @@ import '../engine/eyes.js';
 import '../engine/checkers.js';
 import '../engine/chess.js';
 import '../engine/depot.js';
+import '../engine/wild.js';
 import '../engine/brick.js';
 import '../engine/sling.js';
 import '../engine/balloons.js';
@@ -139,6 +140,7 @@ const CONTENT = {
   row: { slug: 'uclu-sira', category: 'zihin', color: '#c2410c' },
   hockey: { slug: 'hava-hokeyi', category: 'hizli', color: '#0b5fa5' },
   color: { slug: 'boyama-kitabi', category: 'zihin', color: '#b4236f' },
+  squirrel: { slug: 'sincabin-hikayeleri', category: 'zihin', color: '#a34a12' },
   depot: { slug: 'robot-deposu', category: 'zihin', color: '#a5652f' },
   chess: { slug: 'satranc', category: 'zihin', color: '#2d4f86' },
   checkers: { slug: 'dama', category: 'zihin', color: '#a5633a' },

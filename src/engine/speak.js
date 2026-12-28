@@ -1,5 +1,6 @@
 // Kelimeyi cihazın kendi sesiyle okur. Yalnızca cihazda duran sesler kullanılır (localService): bazı tarayıcıların
 // internetten çalışan sesleri kelimeyi dışarı gönderirdi. Uygun ses yoksa sessiz kalır, oyun yazıyla sürer.
+import { WILD } from './wild-animals.js';
 const S = () => globalThis.speechSynthesis, CODE = { pt: 'pt-BR', en: 'en-US', de: 'de-DE' };
 export function voiceFor(lang, voices = S()?.getVoices?.() || []) { const own = voices.filter(v => v.localService === true && v.lang?.toLowerCase().replace('_', '-').split('-')[0] === lang); return own.find(v => v.lang.replace('_', '-') === CODE[lang]) || own[0] || null; }
 const silent = () => { try { return localStorage.getItem('ses') === 'kapali'; } catch { return false; } };
@@ -11,4 +12,4 @@ export function speak(words, lang, on = () => {}) {
 }
 export function hush() { turn++; try { S()?.cancel(); } catch { /* ses yok */ } }
 // iPhone, ilk okumayı ancak bir dokunuşun içinde kabul eder; kelime okuyan oyunlarda ilk dokunuşta sessiz bir okuma yapılır.
-if (S() && ['color', 'count', 'shapes', 'onset', 'syllables', 'lingo', 'periodic', 'eyes', 'homes', 'weather'].includes(globalThis.document?.getElementById('cam')?.dataset.game)) document.addEventListener('click', () => { try { const voice = S().getVoices().find(v => v.localService === true); if (!voice) return; const u = new SpeechSynthesisUtterance(' '); u.voice = voice; u.volume = 0; S().speak(u); } catch { /* ses yok */ } }, { once: true, capture: true });
+if (S() && [...WILD, 'color', 'count', 'shapes', 'onset', 'syllables', 'lingo', 'periodic', 'eyes', 'homes', 'weather'].includes(globalThis.document?.getElementById('cam')?.dataset.game)) document.addEventListener('click', () => { try { const voice = S().getVoices().find(v => v.localService === true); if (!voice) return; const u = new SpeechSynthesisUtterance(' '); u.voice = voice; u.volume = 0; S().speak(u); } catch { /* ses yok */ } }, { once: true, capture: true });

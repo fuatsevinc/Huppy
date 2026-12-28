@@ -139,6 +139,7 @@ export default {
       checkers: 'Drag a piece, or tap it and then a square',
       chess: 'Drag a piece, or tap it and then a square',
       depot: 'Drag an item, or tap it and then a truck',
+      squirrel: 'Steer with your finger, move it up to jump',
       simon: 'Tap the colors in the same order',
       rps: 'Tap rock, paper or scissors',
       beat: 'Tap the ring when the ball reaches it',
@@ -179,7 +180,9 @@ export default {
     songs: { jingle: 'Jingle Bells', nese: 'Ode to Joy', yildiz: 'Twinkle, Twinkle, Little Star', saints: 'When the Saints', elise: 'Für Elise', turk: 'Turkish March', cancan: 'Can-can', jacques: 'Frère Jacques' },
     compass: ['N', 'E', 'S', 'W'],
     alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
+    wild_topla: 'Steer with your hand and gather food', wild_kac: 'Move to the other side when the bird dives', wild_atla: 'Raise your hand at the gap to jump', wild_bul: 'Take the path with the small, bright tracks', wild_koru: 'Touch the animals to send them away', wild_kur: 'Collect nest material and avoid the litter', wild_firtina: 'Jump over logs and dodge falling branches', wild_kaz: 'Remember where the scent rises, then dig', wild_saklan: 'When an animal looks, do not move', wild_son: 'Jump, dodge, gather and get home', wildAgain: 'Let’s try again!', wildStill: 'Don’t move!', wildSmell: 'Sniff... Where is the nut?', wildWhere: 'Touch the right spot and dig!', wildJump: 'Jump!', wildTracks: 'Follow the small tracks',
     versions: {
+      squirrel: { '1-1': '1-1 The first nuts', '1-2': '1-2 The hawk’s shadow', '1-3': '1-3 Branch to branch', '1-4': '1-4 The lost baby', '1-5': '1-5 Guard the nest', '2-1': '2-1 A new nest', '2-2': '2-2 The big storm', '2-3': '2-3 Under the snow', '2-4': '2-4 The first outing', '2-5': '2-5 The great escape' },
       depot: { kolay: 'Easy: 7+', orta: 'Medium: 9+', zor: 'Hard: 11+', iki: 'Two players' },
       chess: { s1: 'Level 1: 7+', s2: 'Level 2', s3: 'Level 3', s4: 'Level 4', s5: 'Level 5', iki: 'Two players' },
       checkers: { kolay: 'Easy robot, small board: 6+', orta: 'Medium robot: 8+', zor: 'Hard robot: 10+', iki: 'Two players' },
@@ -865,6 +868,12 @@ export default {
       about: 'Orders are pouring into the robot’s warehouse! The door of each truck shows which items it wants and how many. Take them from the shelf to the right truck; when the order is complete, the truck drives off and a new one arrives. In the hard version some items are only given as a shelf address, and now and then the robot swaps two items.',
       steps: ['Pick a version. Look at the orders on the truck doors.', 'With the camera, pinch an item or hold your hand over it, then take it to the truck. Without a camera, drag it, or tap the item and then the truck.', 'The number next to the times sign shows how many more of that item are needed. A green tick means done.', 'In the two-player version the red and blue trucks race: the first to send off four wins.'],
       tips: ['Before you take an item, check which truck wants it.', 'In a shelf address the letter is the shelf and the number is the item counted from the left.', 'Reach the right truck first time and you get two points.', 'If two trucks want the same item, help the one that is nearly full first.'],
+    },
+    squirrel: {
+      name: 'Squirrel stories', how: 'Be a squirrel: run, jump and protect your babies',
+      about: 'See the autumn forest through the eyes of a squirrel. The paws on the screen follow your hands. Gather nuts, escape the hawk, leap from branch to branch, find a lost baby and guard the nest. There are two worlds with five stories each, from 1-1 to 2-5.',
+      steps: ['Pick a story. If it is your first time, start with 1-1.', 'Read the story alone or with a grown-up, then touch the arrow.', 'Move your hand left and right to steer. Raise it to jump.', 'When a story ends, the next one begins by itself. If you run out of hearts, only that story starts again.'],
+      tips: ['Keep your hand relaxed near the middle, small moves are enough.', 'Lower your hand after a jump, or the next jump comes later.', 'Yellow arrows show where you can dodge.', 'You can use both hands, each paw follows one of them.'],
     },
     simon: {
       name: 'Colour memory', how: 'Repeat the colours in the same order',

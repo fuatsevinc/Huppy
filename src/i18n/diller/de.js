@@ -139,6 +139,7 @@ export default {
       checkers: 'Stein ziehen oder Stein und dann Feld antippen',
       chess: 'Figur ziehen oder Figur und dann Feld antippen',
       depot: 'Ware ziehen oder Ware und dann Laster antippen',
+      squirrel: 'Lenke mit dem Finger, nach oben heißt springen',
       simon: 'Tippe die Farben in derselben Reihenfolge an',
       rps: 'Tippe auf Stein, Papier oder Schere',
       beat: 'Tippe auf den Ring, wenn die Kugel ankommt',
@@ -179,7 +180,9 @@ export default {
     songs: { jingle: 'Jingle Bells', nese: 'Ode an die Freude', yildiz: 'Funkel, funkel, kleiner Stern', saints: 'When the Saints', elise: 'Für Elise', turk: 'Türkischer Marsch', cancan: 'Cancan', jacques: 'Bruder Jakob' },
     compass: ['N', 'O', 'S', 'W'],
     alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZÄÖÜ',
+    wild_topla: 'Lenke mit der Hand und sammle Futter', wild_kac: 'Weiche aus, wenn der Vogel herabstößt', wild_atla: 'Heb an der Lücke die Hand und spring', wild_bul: 'Nimm den Weg mit den kleinen, hellen Spuren', wild_koru: 'Berühre die Tiere, dann laufen sie weg', wild_kur: 'Sammle Material fürs Nest, meide den Müll', wild_firtina: 'Spring über Stämme, weiche Ästen aus', wild_kaz: 'Merk dir, wo der Duft aufsteigt, und grab', wild_saklan: 'Schaut ein Tier, beweg dich nicht', wild_son: 'Spring, weiche aus, sammle und lauf heim', wildAgain: 'Versuchen wir es noch einmal!', wildStill: 'Nicht bewegen!', wildSmell: 'Schnupper ... Wo ist die Nuss?', wildWhere: 'Berühre die richtige Stelle und grab!', wildJump: 'Spring!', wildTracks: 'Folge den kleinen Spuren',
     versions: {
+      squirrel: { '1-1': '1-1 Die ersten Nüsse', '1-2': '1-2 Der Bussardschatten', '1-3': '1-3 Von Ast zu Ast', '1-4': '1-4 Das verlorene Junge', '1-5': '1-5 Beschütze das Nest', '2-1': '2-1 Ein neues Nest', '2-2': '2-2 Der große Sturm', '2-3': '2-3 Unter dem Schnee', '2-4': '2-4 Der erste Ausflug', '2-5': '2-5 Die große Flucht' },
       depot: { kolay: 'Leicht: ab 7', orta: 'Mittel: ab 9', zor: 'Schwer: ab 11', iki: 'Zu zweit' },
       chess: { s1: 'Stufe 1: ab 7', s2: 'Stufe 2', s3: 'Stufe 3', s4: 'Stufe 4', s5: 'Stufe 5', iki: 'Zu zweit' },
       checkers: { kolay: 'Leichter Roboter, kleines Brett: ab 6', orta: 'Mittlerer Roboter: ab 8', zor: 'Schwerer Roboter: ab 10', iki: 'Zu zweit' },
@@ -865,6 +868,12 @@ export default {
       about: 'Im Lager des Roboters regnet es Bestellungen! An der Tür jedes Lasters steht, welche Waren er braucht und wie viele. Bring sie vom Regal zum richtigen Laster. Ist die Bestellung fertig, fährt er los und ein neuer kommt. In der schweren Version steht bei manchen Waren nur die Regaladresse, und ab und zu vertauscht der Roboter zwei Waren.',
       steps: ['Wähle eine Version. Schau dir die Bestellungen an den Lastertüren an.', 'Mit Kamera greifst du eine Ware mit zwei Fingern oder hältst die Hand darüber und bringst sie zum Laster. Ohne Kamera ziehst du sie oder tippst erst auf die Ware, dann auf den Laster.', 'Die Zahl neben dem Malzeichen zeigt, wie viele davon noch fehlen. Ein grüner Haken heißt fertig.', 'Zu zweit fahren rote und blaue Laster um die Wette: Wer zuerst vier losschickt, gewinnt.'],
       tips: ['Schau vor dem Greifen, welcher Laster die Ware braucht.', 'Bei der Regaladresse nennt der Buchstabe das Regal und die Zahl den Platz von links.', 'Bringst du die Ware gleich zum richtigen Laster, gibt es zwei Punkte.', 'Wollen zwei Laster dasselbe, hilf zuerst dem, der fast voll ist.'],
+    },
+    squirrel: {
+      name: 'Eichhörnchen-Geschichten', how: 'Sei ein Eichhörnchen: lauf, spring und beschütze deine Jungen',
+      about: 'Du siehst den Herbstwald mit den Augen eines Eichhörnchens. Die Pfoten auf dem Bildschirm folgen deinen Händen. Du sammelst Nüsse, fliehst vor dem Bussard, springst von Ast zu Ast, findest ein verlorenes Junges und beschützt das Nest. In zwei Welten warten je fünf Geschichten, von 1-1 bis 2-5.',
+      steps: ['Wähle eine Geschichte. Beim ersten Mal beginnst du mit 1-1.', 'Lies die Geschichte, allein oder mit einem Erwachsenen, und tippe auf den Pfeil.', 'Bewege die Hand nach links und rechts, um zu lenken. Zum Springen hebst du sie.', 'Danach kommt die nächste Geschichte von selbst. Sind alle Herzen weg, beginnt nur diese Geschichte neu.'],
+      tips: ['Halte die Hand entspannt in der Bildmitte, kleine Bewegungen genügen.', 'Senke die Hand nach dem Sprung, sonst dauert es bis zum nächsten länger.', 'Gelbe Pfeile zeigen, wohin du ausweichen kannst.', 'Du kannst beide Hände benutzen, jede Pfote folgt einer Hand.'],
     },
     simon: {
       name: 'Farben merken', how: 'Wiederhol die Farben in der gleichen Reihenfolge',

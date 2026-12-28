@@ -139,6 +139,7 @@ export default {
       checkers: 'Arrastra una ficha, o tócala y toca una casilla',
       chess: 'Arrastra una pieza, o tócala y toca una casilla',
       depot: 'Arrastra un producto, o tócalo y toca un camión',
+      squirrel: 'Guía con el dedo, súbelo para saltar',
       simon: 'Toca los colores en el mismo orden',
       rps: 'Toca piedra, papel o tijera',
       beat: 'Toca el aro cuando llegue la bola',
@@ -179,7 +180,9 @@ export default {
     songs: { jingle: 'Jingle Bells', nese: 'Himno de la alegría', yildiz: 'Estrellita', saints: 'When the Saints', elise: 'Para Elisa', turk: 'Marcha turca', cancan: 'Cancán', jacques: 'Frère Jacques' },
     compass: ['N', 'E', 'S', 'O'],
     alphabet: 'ABCDEFGHIJKLMNÑOPQRSTUVWXYZ',
+    wild_topla: 'Guía con la mano y recoge comida', wild_kac: 'Cambia de lado cuando el ave se lance', wild_atla: 'Levanta la mano en el hueco para saltar', wild_bul: 'Ve por el camino de las huellas pequeñas y claras', wild_koru: 'Toca a los animales para que se alejen', wild_kur: 'Recoge material para el nido y evita la basura', wild_firtina: 'Salta los troncos y esquiva las ramas', wild_kaz: 'Recuerda de dónde sube el olor y cava', wild_saklan: 'Si un animal mira, no te muevas', wild_son: 'Salta, esquiva, recoge y llega a casa', wildAgain: '¡Probemos otra vez!', wildStill: '¡No te muevas!', wildSmell: 'Huele... ¿Dónde está la avellana?', wildWhere: '¡Toca el lugar correcto y cava!', wildJump: '¡Salta!', wildTracks: 'Sigue las huellas pequeñas',
     versions: {
+      squirrel: { '1-1': '1-1 Primeras avellanas', '1-2': '1-2 La sombra del halcón', '1-3': '1-3 De rama en rama', '1-4': '1-4 La cría perdida', '1-5': '1-5 Protege el nido', '2-1': '2-1 Un nido nuevo', '2-2': '2-2 La gran tormenta', '2-3': '2-3 Bajo la nieve', '2-4': '2-4 El primer paseo', '2-5': '2-5 La gran huida' },
       depot: { kolay: 'Fácil: 7+', orta: 'Medio: 9+', zor: 'Difícil: 11+', iki: 'Dos jugadores' },
       chess: { s1: 'Nivel 1: 7+', s2: 'Nivel 2', s3: 'Nivel 3', s4: 'Nivel 4', s5: 'Nivel 5', iki: 'Dos jugadores' },
       checkers: { kolay: 'Robot fácil, tablero pequeño: 6+', orta: 'Robot medio: 8+', zor: 'Robot difícil: 10+', iki: 'Dos jugadores' },
@@ -865,6 +868,12 @@ export default {
       about: '¡Llueven pedidos en el almacén del robot! En la puerta de cada camión ves qué productos quiere y cuántos. Cógelos del estante y llévalos al camión correcto. Cuando el pedido está completo, el camión se va y llega otro. En la versión difícil, algunos productos solo tienen la dirección del estante y el robot a veces cambia dos de sitio.',
       steps: ['Elige una versión. Mira los pedidos en las puertas de los camiones.', 'Con cámara, pellizca un producto o deja la mano encima y llévalo al camión. Sin cámara, arrástralo, o toca el producto y después el camión.', 'El número junto al signo por muestra cuántos faltan todavía. Una marca verde significa que ya está.', 'En la versión para dos compiten los camiones rojos y los azules: gana quien envíe cuatro primero.'],
       tips: ['Antes de coger un producto, mira qué camión lo quiere.', 'En la dirección, la letra es el estante y el número es el puesto desde la izquierda.', 'Si aciertas el camión a la primera, ganas dos puntos.', 'Si dos camiones quieren lo mismo, ayuda primero al que está casi lleno.'],
+    },
+    squirrel: {
+      name: 'Historias de la ardilla', how: 'Sé una ardilla: corre, salta y protege a tus crías',
+      about: 'Ves el bosque de otoño con los ojos de una ardilla. Las patas de la pantalla siguen tus manos. Recoges avellanas, huyes del halcón, saltas de rama en rama, encuentras a una cría perdida y proteges el nido. Hay dos mundos con cinco historias cada uno, de la 1-1 a la 2-5.',
+      steps: ['Elige una historia. Si es tu primera vez, empieza por la 1-1.', 'Lee la historia, a solas o con un adulto, y toca la flecha.', 'Mueve la mano a izquierda y derecha para guiar. Levántala para saltar.', 'Al terminar llega sola la siguiente historia. Si te quedas sin corazones, solo se repite esa historia.'],
+      tips: ['Mantén la mano relajada en el centro, bastan movimientos pequeños.', 'Baja la mano después de saltar o el siguiente salto tardará más.', 'Las flechas amarillas muestran hacia dónde esquivar.', 'Puedes usar las dos manos, cada pata sigue a una.'],
     },
     simon: {
       name: 'Memoria de colores', how: 'Repite los colores en el mismo orden',

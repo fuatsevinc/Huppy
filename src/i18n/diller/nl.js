@@ -139,6 +139,7 @@ export default {
       checkers: 'Sleep een steen, of tik op de steen en dan op een vak',
       chess: 'Sleep een stuk, of tik op het stuk en dan op een vak',
       depot: 'Sleep een product, of tik erop en dan op een vrachtwagen',
+      squirrel: 'Stuur met je vinger, omhoog is springen',
       simon: 'Tik de kleuren in dezelfde volgorde aan',
       rps: 'Tik op steen, papier of schaar',
       beat: 'Tik op de ring als de bal er is',
@@ -179,7 +180,9 @@ export default {
     songs: { jingle: 'Jingle Bells', nese: 'Ode aan de vreugde', yildiz: 'Altijd is Kortjakje ziek', saints: 'When the Saints', elise: 'Für Elise', turk: 'Turkse mars', cancan: 'Cancan', jacques: 'Vader Jacob' },
     compass: ['N', 'O', 'Z', 'W'],
     alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
+    wild_topla: 'Stuur met je hand en verzamel eten', wild_kac: 'Ga naar de andere kant als de vogel duikt', wild_atla: 'Til bij het gat je hand op en spring', wild_bul: 'Neem het pad met de kleine, lichte sporen', wild_koru: 'Raak de dieren aan om ze weg te jagen', wild_kur: 'Verzamel spullen voor het nest, mijd het afval', wild_firtina: 'Spring over stammen, ontwijk de takken', wild_kaz: 'Onthoud waar de geur opstijgt en graaf', wild_saklan: 'Kijkt een dier? Beweeg dan niet', wild_son: 'Spring, ontwijk, verzamel en ga naar huis', wildAgain: 'We proberen het nog eens!', wildStill: 'Niet bewegen!', wildSmell: 'Snuffel... Waar is de noot?', wildWhere: 'Raak de juiste plek aan en graaf!', wildJump: 'Spring!', wildTracks: 'Volg de kleine sporen',
     versions: {
+      squirrel: { '1-1': '1-1 De eerste noten', '1-2': '1-2 De buizerdschaduw', '1-3': '1-3 Van tak naar tak', '1-4': '1-4 Het verdwaalde jong', '1-5': '1-5 Bescherm het nest', '2-1': '2-1 Een nieuw nest', '2-2': '2-2 De grote storm', '2-3': '2-3 Onder de sneeuw', '2-4': '2-4 Het eerste uitstapje', '2-5': '2-5 De grote ontsnapping' },
       depot: { kolay: 'Makkelijk: 7+', orta: 'Gemiddeld: 9+', zor: 'Moeilijk: 11+', iki: 'Twee spelers' },
       chess: { s1: 'Niveau 1: 7+', s2: 'Niveau 2', s3: 'Niveau 3', s4: 'Niveau 4', s5: 'Niveau 5', iki: 'Twee spelers' },
       checkers: { kolay: 'Makkelijke robot, klein bord: 6+', orta: 'Gemiddelde robot: 8+', zor: 'Moeilijke robot: 10+', iki: 'Twee spelers' },
@@ -865,6 +868,12 @@ export default {
       about: 'Het regent bestellingen in het magazijn van de robot! Op de deur van elke vrachtwagen zie je wat hij wil en hoeveel. Breng het van de plank naar de juiste vrachtwagen. Is de bestelling klaar, dan rijdt hij weg en komt er een nieuwe. In de moeilijke versie staat bij sommige producten alleen het plankadres, en soms wisselt de robot twee producten om.',
       steps: ['Kies een versie. Kijk naar de bestellingen op de deuren van de vrachtwagens.', 'Met camera knijp je een product vast of houd je je hand erboven, en breng je het naar de vrachtwagen. Zonder camera sleep je het, of tik je op het product en dan op de vrachtwagen.', 'Het getal naast het keerteken laat zien hoeveel er nog nodig zijn. Een groen vinkje betekent klaar.', 'Met zijn tweeën racen de rode en blauwe vrachtwagens: wie er eerst vier wegstuurt, wint.'],
       tips: ['Kijk eerst welke vrachtwagen het product wil.', 'In een plankadres is de letter de plank en het getal de plek van links.', 'Breng je het meteen naar de juiste vrachtwagen, dan krijg je twee punten.', 'Willen twee vrachtwagens hetzelfde, help dan eerst die bijna vol is.'],
+    },
+    squirrel: {
+      name: 'Eekhoornverhalen', how: 'Wees een eekhoorn: ren, spring en bescherm je jongen',
+      about: 'Je ziet het herfstbos door de ogen van een eekhoorn. De pootjes op het scherm volgen je handen. Je verzamelt noten, ontsnapt aan de buizerd, springt van tak naar tak, vindt een verdwaald jong en beschermt het nest. Er zijn twee werelden met elk vijf verhalen, van 1-1 tot 2-5.',
+      steps: ['Kies een verhaal. Begin de eerste keer met 1-1.', 'Lees het verhaal alleen of met een volwassene en raak de pijl aan.', 'Beweeg je hand naar links en rechts om te sturen. Til hem op om te springen.', 'Daarna begint het volgende verhaal vanzelf. Zijn je hartjes op, dan begint alleen dat verhaal opnieuw.'],
+      tips: ['Houd je hand ontspannen in het midden, kleine bewegingen zijn genoeg.', 'Laat je hand zakken na een sprong, anders duurt de volgende langer.', 'Gele pijlen laten zien waar je heen kunt.', 'Je mag twee handen gebruiken, elk pootje volgt er een.'],
     },
     simon: {
       name: 'Kleuren onthouden', how: 'Herhaal de kleuren in dezelfde volgorde',

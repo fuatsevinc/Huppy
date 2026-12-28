@@ -30,3 +30,16 @@ Oyunun arama kutusuna yazılan adını `src/i18n/aramalar.js` içine bütün dil
 ## Yakından bak
 
 Üç boyutlu resmi olan nesneler büyütülüp elle çevrilebilir (`src/engine/closeup.js`). Oyunda bunu açmak için `<kimlik>Closeups()` yöntemi yeter: o anda bakılabilecek nesnelerin listesini döndürür, `[{ name: 'h-kopek', label: 'Köpek' }]`. `name`, `tools/art/props.js` içindeki resim adıdır; `label` boş kalabilir. Bakmak cevabı ele verecekse boş liste döndür. Liste doluysa büyüteç düğmesi kendiliğinden çıkar, bakarken oyun bekler. Oyun doğrudan bir nesneyi açmak isterse `this.look = 'h-kopek'` yazar.
+
+## Hayvan hikâyeleri
+
+Sincabın hikâyeleri gibi oyunların hepsi aynı motoru kullanır: kurallar `src/engine/wild.js`, üç boyutlu görüntü `src/engine/wild3d.js`, hayvanların listesi `src/engine/wild-animals.js`. Her hayvanda on hikâye vardır, numaraları 1-1'den 2-5'e gider. Hikâye bitince sıradaki kendiliğinden gelir, canlar biterse yalnızca o hikâye baştan başlar.
+
+Yeni hayvan için:
+
+1. `wild-animals.js` içindeki `ANIMALS` listesine resimlerini ve on hikâyesini yaz. `kind` oynanıştır (topla, kaç, atla, bul, koru, kur, fırtına, kaz, saklan, son), `air` hava ve mevsimdir.
+2. Hikâyelerin başını ve sonunu on dilde `src/i18n/yaban/<dosya>.js` içine, adlarını `play.versions.<kimlik>` içine ekle. Yazılar yalnızca o oyun açılınca iner.
+3. Sayfa, arama adı, dokunma yazısı, kart ve kapak öbür oyunlardaki gibidir. Dokunma listelerine kendiliğinden girer.
+4. Resimler Blender ile üretilir: `pip install bpy scikit-image scipy pillow`, sonra `python3 tools/yaban/yap.py [ad ...]`. Çıktı `public/yaban` içine gider. Var olan resim değişirse `wild3d.js` içindeki `?v=` sayısını artır.
+
+`tests/yaban.test.mjs` her hikâyeyi yapay oyuncuyla, kamerayla ve dokunarak, dik ve yatık ekranda bitirir.
