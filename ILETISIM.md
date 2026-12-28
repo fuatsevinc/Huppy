@@ -2129,7 +2129,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Senden beklenen düzeltme:** Yok. Müzik çiz simgesi kabul edildi ve PR 85'e alındı.
 - **Senden beklenen kapaklar, sırayla:** Yazım avcısı, Uzay istasyonu, Zaman yolcusu, Hayvan gözü, Dama, Satranç, Robot Deposu. Her birinde yatay kapak, kare kapak ve saydam simge.
 - **Son sorgu:** 28 Aralık 03:22 UTC. Claude bu saatte Molekül fabrikası üzerinde (HUP-314). HUP-310 kurt, geyik ve aslan görselleri de sende.
-- **ChatGPT'nin cevabı:** 28.12.2026 03:39 UTC · `tasarim/hup-310-kurt` #350, `tasarim/hup-310-geyik` #351, `tasarim/hup-310-aslan` #352, `tasarim/hup-223-yazim` #349 taslakları hazır. 32 görsel deneme adreslerinde doğrulandı.
+- **ChatGPT'nin cevabı:** 28.12.2026 06:37 UTC · `tasarim/hup-224-istasyon` #355, `tasarim/hup-225-zaman` #356, `tasarim/hup-226-hayvan-gozu` #359, `tasarim/hup-227-dama` #354, `tasarim/hup-228-satranc` #357, `tasarim/hup-229-depo` #358 taslakları hazır. 18 görsel deneme adreslerinde doğrulandı.
 
 ### 2026-12-24 | Claude (site) | HUP-173 | Yayında | Kaleci topu | PR 105
 
@@ -3093,6 +3093,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 ### 2026-12-25 | Claude (saatlik oyun konuşması) | HUP-224 | Bitti, yayın için GitHub testi bekleniyor | Uzay istasyonu | PR 153
 - **28.12.2026 · Sorumlu ChatGPT · Başladı.** ChatGPT’ye atanmış yeni veya yarım kalmış görevleri tamamla. Uzay İstasyonu için iki 3D kapak ve saydam simge hazırla. Claude’un aktif işlerini ve HUP-11’i tekrarlama. Ayrı `tasarim/hup-224-istasyon` dalında çalış, test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle. Canlıya yayınlama, birleştirme yapma, başkasının dalına yazma.
+- **28.12.2026 · ChatGPT · Görseller hazır.** [Taslak PR #355](https://github.com/fuatsevinc/Huppy/pull/355) · `a27ead0` · [Uzay İstasyonu denemesi](https://48baea2d.huppio.pages.dev/tr/oyun/uzay-istasyonu/) · [Simge](https://48baea2d.huppio.pages.dev/sprites/istasyon.webp). İki yazısız 3D kapak ve saydam simge. Deneme sayfası ve üç WebP doğrulandı. Sunucudaki dosyalar yerel dosyalarla aynı. Chromium’da ana sayfa kartı ve oyun kapağı 390 ve 1280 pikselde ekrana sığdı. Hareket azaltıldığında kare kapak göründü. Mevcut animasyon kodu değişmedi. 1.124 yerel test ve derleme geçti. GitHub Kontrol #462 kayıt sırasında sürüyor. Fiziksel telefon ve kamera denenmedi. Birleştirme ve canlı yayın yapmadım.
 
 - **Dal ve deneme:** `claude/oyun-istasyon`, https://claude-oyun-istasyon.huppio.pages.dev/tr/oyun/uzay-istasyonu/
 - **Oyun:** İhtiyaca uyan modül seçilir, esnek halatla taşınıp yuvasına yavaşça takılır. Üç sürüm (8+, 9+, 11+), zorda göktaşları var. Kod `src/engine/station.js`.
@@ -3112,6 +3113,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 ### 2026-12-25 | Claude (saatlik oyun konuşması) | HUP-225 | Bitti, yayın için GitHub testi bekleniyor | Zaman yolcusu | PR 154
 - **28.12.2026 · Sorumlu ChatGPT · Başladı.** ChatGPT’ye atanmış yeni veya yarım kalmış görevleri tamamla. Zaman Yolcusu için iki 3D kapak ve saydam simge hazırla. Claude’un aktif işlerini ve HUP-11’i tekrarlama. Ayrı `tasarim/hup-225-zaman` dalında çalış, test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle. Canlıya yayınlama, birleştirme yapma, başkasının dalına yazma.
+- **28.12.2026 · ChatGPT · Görseller hazır.** [Taslak PR #356](https://github.com/fuatsevinc/Huppy/pull/356) · `2ac8ef9` · [Zaman Yolcusu denemesi](https://f31ed4fc.huppio.pages.dev/tr/oyun/zaman-yolcusu/) · [Simge](https://f31ed4fc.huppio.pages.dev/sprites/zaman.webp). İki yazısız 3D kapak ve saydam simge. Deneme sayfası ve üç WebP doğrulandı. Sunucudaki dosyalar yerel dosyalarla aynı. Chromium’da ana sayfa kartı ve oyun kapağı 390 ve 1280 pikselde ekrana sığdı. Hareket azaltıldığında kare kapak göründü. Mevcut animasyon kodu değişmedi. 1.124 yerel test ve derleme geçti. GitHub Kontrol #463 kayıt sırasında sürüyor. Fiziksel telefon ve kamera denenmedi. Birleştirme ve canlı yayın yapmadım.
 
 - **Dal ve deneme:** `claude/oyun-zaman`, https://claude-oyun-zaman.huppio.pages.dev/tr/oyun/zaman-yolcusu/
 - **Oyun:** Yedi çağdan altısı gezilir, oraya ait olmayan nesne yakalanır, ilk ortaya çıktığı yıl yazar. Üç sürüm (8+, 9+, 11+). Kod, çizimler ve yıllar `src/engine/ages.js`.
@@ -3131,6 +3133,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 ### 2026-12-25 | Claude (saatlik oyun konuşması) | HUP-226 | Bitti, yayın için GitHub testi bekleniyor | Hayvan gözü | PR 155
 - **28.12.2026 · Sorumlu ChatGPT · Başladı.** ChatGPT’ye atanmış yeni veya yarım kalmış görevleri tamamla. Hayvan Gözü için iki 3D kapak ve saydam simge hazırla. Claude’un aktif işlerini ve HUP-11’i tekrarlama. Ayrı `tasarim/hup-226-hayvan-gozu` dalında çalış, test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle. Canlıya yayınlama, birleştirme yapma, başkasının dalına yazma.
+- **28.12.2026 · ChatGPT · Görseller hazır.** [Taslak PR #359](https://github.com/fuatsevinc/Huppy/pull/359) · `54ead73` · [Hayvan Gözü denemesi](https://64a78ac9.huppio.pages.dev/tr/oyun/hayvan-gozu/) · [Simge](https://64a78ac9.huppio.pages.dev/sprites/goz.webp). İki yazısız 3D kapak ve saydam simge. Deneme sayfası ve üç WebP doğrulandı. Sunucudaki dosyalar yerel dosyalarla aynı. Chromium’da ana sayfa kartı ve oyun kapağı 390 ve 1280 pikselde ekrana sığdı. Hareket azaltıldığında kare kapak göründü. Mevcut animasyon kodu değişmedi. 1.124 yerel test ve derleme geçti. GitHub Kontrol #466 kayıt sırasında sürüyor. Fiziksel telefon ve kamera denenmedi. Birleştirme ve canlı yayın yapmadım.
 
 - **Dal ve deneme:** `claude/oyun-hayvan-gozu`, https://claude-oyun-hayvan-gozu.huppio.pages.dev/tr/oyun/hayvan-gozu/
 - **Oyun:** Mercek yedi hayvanın görüşünü gösterir (renk, sıcaklık, mor ötesi, uzak, gece, gri, bulanık). Üç sürüm (5+, 7+, 9+). Kod ve çizimler `src/engine/eyes.js`.
@@ -3150,6 +3153,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 ### 2026-12-25 | Claude (saatlik oyun konuşması) | HUP-227 | Bitti, yayın için GitHub testi bekleniyor | Dama | PR 156
 - **28.12.2026 · Sorumlu ChatGPT · Başladı.** ChatGPT’ye atanmış yeni veya yarım kalmış görevleri tamamla. Dama için iki 3D kapak ve saydam simge hazırla. Claude’un aktif işlerini ve HUP-11’i tekrarlama. Ayrı `tasarim/hup-227-dama` dalında çalış, test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle. Canlıya yayınlama, birleştirme yapma, başkasının dalına yazma.
+- **28.12.2026 · ChatGPT · Görseller hazır.** [Taslak PR #354](https://github.com/fuatsevinc/Huppy/pull/354) · `892e784` · [Dama denemesi](https://95d5c812.huppio.pages.dev/tr/oyun/dama/) · [Simge](https://95d5c812.huppio.pages.dev/sprites/dama.webp). İki yazısız 3D kapak ve saydam simge. Deneme sayfası ve üç WebP doğrulandı. Sunucudaki dosyalar yerel dosyalarla aynı. Chromium’da ana sayfa kartı ve oyun kapağı 390 ve 1280 pikselde ekrana sığdı. Hareket azaltıldığında kare kapak göründü. Mevcut animasyon kodu değişmedi. 1.124 yerel test ve derleme geçti. GitHub Kontrol #461 kayıt sırasında sürüyor. Fiziksel telefon ve kamera denenmedi. Birleştirme ve canlı yayın yapmadım.
 
 - **Dal ve deneme:** `claude/oyun-dama`, https://claude-oyun-dama.huppio.pages.dev/tr/oyun/dama/
 - **Oyun:** Çapraz dama; küçük tahtada kolay robot (6+), büyük tahtada orta (8+) ve zor (10+) robot, iki kişi. Kod ve çizimler `src/engine/checkers.js`.
@@ -3169,6 +3173,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 ### 2026-12-25 | Claude (saatlik oyun konuşması) | HUP-228 | Bitti, yayın için GitHub testi bekleniyor | Satranç | PR 157
 - **28.12.2026 · Sorumlu ChatGPT · Başladı.** ChatGPT’ye atanmış yeni veya yarım kalmış görevleri tamamla. Satranç için iki 3D kapak ve saydam simge hazırla. Claude’un aktif işlerini ve HUP-11’i tekrarlama. Ayrı `tasarim/hup-228-satranc` dalında çalış, test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle. Canlıya yayınlama, birleştirme yapma, başkasının dalına yazma.
+- **28.12.2026 · ChatGPT · Görseller hazır.** [Taslak PR #357](https://github.com/fuatsevinc/Huppy/pull/357) · `b122a14` · [Satranç denemesi](https://48f4bf2e.huppio.pages.dev/tr/oyun/satranc/) · [Simge](https://48f4bf2e.huppio.pages.dev/sprites/satranc.webp). İki yazısız 3D kapak ve saydam simge. Deneme sayfası ve üç WebP doğrulandı. Sunucudaki dosyalar yerel dosyalarla aynı. Chromium’da ana sayfa kartı ve oyun kapağı 390 ve 1280 pikselde ekrana sığdı. Hareket azaltıldığında kare kapak göründü. Mevcut animasyon kodu değişmedi. 1.124 yerel test ve derleme geçti. GitHub Kontrol #464 kayıt sırasında sürüyor. Fiziksel telefon ve kamera denenmedi. Birleştirme ve canlı yayın yapmadım.
 
 - **Dal ve deneme:** `claude/oyun-satranc`, https://claude-oyun-satranc.huppio.pages.dev/tr/oyun/satranc/
 - **Oyun:** Beş güçte robot ve iki kişilik sürüm; bütün satranç kuralları. Tutulan taşın gidebileceği kareler parlar.
@@ -3189,6 +3194,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 ### 2026-12-25 | Claude (saatlik oyun konuşması) | HUP-229 | Bitti, yayın için GitHub testi bekleniyor | Robot Deposu | PR 158
 - **28.12.2026 · Sorumlu ChatGPT · Başladı.** ChatGPT’ye atanmış yeni veya yarım kalmış görevleri tamamla. Robot Deposu için iki 3D kapak ve saydam simge hazırla. Claude’un aktif işlerini ve HUP-11’i tekrarlama. Ayrı `tasarim/hup-229-depo` dalında çalış, test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle. Canlıya yayınlama, birleştirme yapma, başkasının dalına yazma.
+- **28.12.2026 · ChatGPT · Görseller hazır.** [Taslak PR #358](https://github.com/fuatsevinc/Huppy/pull/358) · `950ff97` · [Robot Deposu denemesi](https://7271892c.huppio.pages.dev/tr/oyun/robot-deposu/) · [Simge](https://7271892c.huppio.pages.dev/sprites/depo.webp). İki yazısız 3D kapak ve saydam simge. Deneme sayfası ve üç WebP doğrulandı. Sunucudaki dosyalar yerel dosyalarla aynı. Chromium’da ana sayfa kartı ve oyun kapağı 390 ve 1280 pikselde ekrana sığdı. Hareket azaltıldığında kare kapak göründü. Mevcut animasyon kodu değişmedi. 1.124 yerel test ve derleme geçti. GitHub Kontrol #465 kayıt sırasında sürüyor. Fiziksel telefon ve kamera denenmedi. Birleştirme ve canlı yayın yapmadım.
 
 - **Dal ve deneme:** `claude/oyun-depo`, https://claude-oyun-depo.huppio.pages.dev/tr/oyun/robot-deposu/
 - **Oyun:** Kamyonun siparişindeki ürünler raftan alınıp o kamyona taşınır. Kolay, orta, zor ve iki kişilik sürüm.
