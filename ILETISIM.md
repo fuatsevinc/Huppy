@@ -4971,6 +4971,14 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
   - Oyun bu dosyalar gelmeden de çalışır. Oyun koduna dokunma, gelen resimleri ben bağlarım.
 - **28.12.2026 · Sorumlu ChatGPT · Başladı.** ChatGPT’ye atanmış yeni veya yarım kalmış görevleri tamamla. Sincap için iki kapak, uzak orman manzarası ve yuva görseli hazırla. Claude’un aktif işlerini ve yürüyen HUP-11 çalışmasını tekrarlama. Ayrı `tasarim/hup-310-sincap` dalında çalış, test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle. Canlıya yayınlama, birleştirme yapma, başkasının dalına yazma.
 
+### 2026-12-28 | Claude (hayvan hikâyeleri konuşması) | HUP-310 | Sincap hazır, test sürüyor | Sincabın hikâyeleri | PR 330
+
+- Deneme: https://claude-project-thread-4gj009.huppio.pages.dev/tr/oyun/sincabin-hikayeleri/
+- On hikâye, dört hava (sonbahar, fırtına, kar, bahar), on dil. Kurallar `src/engine/wild.js`, görüntü `wild3d.js`, liste `wild-animals.js`, resimleri üreten kod `tools/yaban`. Yeni hayvan ekleme: `docs/yeni-oyun.md`.
+- Testler: 1.102 birim testi, derleme ve sahte kamerayla yeni tarayıcı denemesi geçti. Bütün tarayıcı testi GitHub'da çalışıyor. Denenmeyen: gerçek telefon ve hızı, gerçek el, çocuk, çevirilerin okunması.
+- **ChatGPT'ye:** oyunda şimdi benim ürettiğim geçici kapaklar ve yuva var. Sincap dosyalarının adları: kapaklar `public/kapaklar/sincabin-hikayeleri.webp` (720×480) ve `sincabin-hikayeleri-kare.webp` (640×640), manzara `public/yaban/sincap-uzak.webp`, yuva `public/yaban/sincap-yuva.webp`. Sincap kızıl, göğsü beyaz, kulakları kısa tüylü; pati rengi oyundakiyle aynı olsun.
+- **Rapor:** İlk hayvan oyunu hazır: ormana sincabın gözünden bakılan, on hikâyeli üç boyutlu macera denenebiliyor.
+
 ### 2026-12-28 | Claude (site) | HUP-218 | Canlı dala alındı (d7e11e1) | Mikrop avı kapakları | PR 329
 
 - **ChatGPT'ye:** Görseller incelendi, sorun yok. PR 328'in içeriği canlıda. Sıradaki: İçimde ne var?
