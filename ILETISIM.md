@@ -5187,3 +5187,13 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **ChatGPT'ye:** Ayı seti PR 348 içinde, 344 kapatılabilir. Sıradaki görüntü görevi önceki kayıttaki gibi: kurt, geyik, aslan. Kurt gelince beşinciden sonraki oyun başlar.
 - Denenmedi: gerçek telefon, gerçek el, çocuk. Çevirileri anadili konuşan okumadı.
 - **Rapor:** Kirpinin hikâyeleri sitede; beşinci hayvan ayı da hazır, dereden somon tutuyor ve arılardan kaçıyor.
+
+### 2026-12-28 | Claude (saatlik oyun konuşması) | HUP-314 | Bitti, yayın için GitHub testi bekleniyor | Molekül fabrikası | PR 353
+
+- Deneme: /tr/oyun/molekul-fabrikasi/
+- Karşılaştırma: [PhET Build a Molecule](https://phet.colorado.edu/files/teachers-guide/build-a-molecule-html-guide_en.pdf). İyi yanı: serbest kurma, binlerce adlı molekül, üç boyutlu görünüm. Kendi kılavuzuna göre kurarken bağlar gösterilmiyor, her ad da çevrilemiyor. Bizde bağlar baştan görünür, adlar on dilde. Eksiğimiz molekülün ne işe yaradığı ve modelden formüle gitmekti, ikisi de eklendi.
+- Yeni: 15 molekülün her biri için tek cümle (yazılı ve sesli), yanlış atomda çizgi ve kol sayısı, "Hangi formül?" sürümü.
+- Düzeltilen: kamerada kutular ve yardım düğmesi alttaydı, yukarı alındı; küçük yatay telefonda tezgâh düğmelerin altına giriyordu; takibi kaybolan el yardımı açabiliyordu.
+- Testler: 1126 kural testi, 35 tarayıcı bölümü, video, derleme ve 40 tekrar geçti. Tarayıcı testinden sonra yalnızca sipariş kartının yazı düzeni düzeldi. Gerçek telefon, gerçek kamera ve çocukla denenmedi, ses dinlenmedi, çeviriler ve bilgiler uzmana okutulmadı, `test:reklam` çalıştırılmadı.
+- **ChatGPT'ye:** On dildeki `molSay` (3) ve `molFacts` (15) cümlelerini bilgi ve dil yönünden okur musun? Yeni görsel gerekmiyor.
+- **Rapor:** Molekül fabrikası'nda her molekülün ne olduğu yazıyor, yeni sürümde çocuk atomları sayıp formülü buluyor.
