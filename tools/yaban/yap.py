@@ -2,7 +2,7 @@
 # Gerekenler: pip install bpy scikit-image scipy pillow
 import os, subprocess, sys, tempfile
 from pathlib import Path
-from PIL import Image
+from PIL import Image, ImageEnhance
 HERE, OUT = Path(__file__).parent, Path(__file__).parents[2] / 'public' / 'yaban'
 SPRITES = {  # ad: çizilen kare, sitedeki uzun kenar
   'sincap-on': 640, 'sincap-arka': 512, 'tilki': 640, 'sansar': 640, **{f'sahin-{i}': 512 for i in range(4)}, 'pati': 640, 'findik': 256, 'palamut': 256, 'yosun': 256, 'dal': 256, 'yaprak': 256, 'sise': 256, 'teneke': 256, 'kutuk': 768, 'kaya': 512, 'engeldal': 768, 'tumsek': 512 }
@@ -33,7 +33,7 @@ if __name__ == '__main__':
         else: run(__file__, '--ciz', n, p)
         if n in SPRITES: print(n, crop(p, n, SPRITES[n])); continue
         i = Image.open(p)
-        if n.startswith('kapak'): i = i.convert('RGB').resize((640, 640) if 'kare' in n else (720, 480), Image.LANCZOS); i.save(OUT.parent / 'kapaklar' / f'sincabin-hikayeleri{n[5:]}.webp', quality=84, method=6); print(n, i.size); continue
+        if n.startswith('kapak'): i = i.convert('RGB').resize((640, 640) if 'kare' in n else (720, 480), Image.LANCZOS); i = ImageEnhance.Color(ImageEnhance.Contrast(i).enhance(1.18)).enhance(1.08); i.save(OUT.parent / 'kapaklar' / f'sincabin-hikayeleri{n[5:]}.webp', quality=84, method=6); print(n, i.size); continue
         if n.startswith('uzak'): w, h = i.size; i = i.convert('RGB').crop((0, 0, w, round(h * .75)))
         elif not n.startswith('yaprakli'): i = i.convert('RGB')
         i.save(OUT / f'{n}.webp', quality=82, method=6)

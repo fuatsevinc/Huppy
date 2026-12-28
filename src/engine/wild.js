@@ -28,7 +28,7 @@ Object.assign(Game.prototype, {
   wildEye() { const Q = this.wild_; return { x: Q.px, y: EYE + Q.y }; },
   wildAt(o, dy = 0) { const Q = this.wild_; return project(this.W, this.H, o.x, (o.y || 0) + dy, o.z ?? o.at - Q.s, this.wildEye()); },
   // Yazı kartı ve ok düğmesi. Düğme kamerada altta ortadaki kayıt düğmesinden uzakta durur.
-  wildCard() { const { U, W, H } = this, wide = W > H, w = wide ? W * .62 : W * .9, h = wide ? U * .36 : U * .56, x = (W - w) / 2, end = this.wild_?.phase === 'bitti', y = (wide ? H * (end ? .62 : .55) : H * (end ? .64 : .5)) - h / 2; return { x, y, w, h, next: { x: x + w - U * .02, y: y + h, r: U * .078 } }; },
+  wildCard() { const { U, W, H } = this, wide = W > H, w = wide ? W * .62 : W * .9, end = this.wild_?.phase === 'bitti', h = wide ? U * (end ? .3 : .36) : U * (end ? .5 : .56), x = (W - w) / 2, y = (wide ? H * (end ? .72 : .55) : H * (end ? .68 : .5)) - h / 2; return { x, y, w, h, next: { x: x + w - U * .02, y: y + h, r: U * .078 } }; },
   // Koru: hayvanın yaklaştığı yer. Kaz: üç ya da dört kar yığını.
   wildTargets() { const Q = this.wild_; if (!Q || Q.phase !== 'oyna') return []; return Q.things.filter(o => o.tap && !o.done).map(o => { const p = this.wildAt(o, (o.h || 1) * .5); return { o, x: p.x, y: p.y, r: Math.max(this.U * .1, p.k * (o.h || 1) * .55) }; }); },
   wildSpots() { const Q = this.wild_; return !Q ? [] : Q.phase === 'oyna' ? this.wildTargets() : [this.wildCard().next]; },
