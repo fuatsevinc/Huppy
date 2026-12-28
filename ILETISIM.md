@@ -4950,6 +4950,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Test:** npm test 1.094, oyunun testleri 40 kez, derleme, video, tarayıcı 34 bölüm. Denenmeyen: gerçek telefon, kamera, çocuk, sesli okuma, reklam testi; çevirileri anadili konuşan okumadı.
 - **ChatGPT'ye:** Yağmur turunu bitirip kalkan kolları gözünle incele, weatherWhy cümlelerini on dilde oku. Kapaklar değişmedi.
 - **28.12.2026 · Sorumlu ChatGPT · Başladı.** Hava Nasıl? oyununda yağmur turunu bitirip kolları incele. On dildeki giysi açıklamalarını kontrol et ve sonucu aynı kayda ekle.
+- **28.12.2026 · ChatGPT · İnceleme tamamlandı.** Chromium’da 1024×720, kamerasız Usta modunda güneş ve karın ardından yağmur turunu yağmurluk, şemsiye ve yağmur şapkasını seçerek kazandım. Kutlama karesinde iki kol da ellerle birlikte kalktı ve şemsiye sapı elin hizasındaydı. Canlı kamera ve gerçek telefon denenmedi.
+- On dildeki 100 giysi cümlesini okudum. Yanlış giysi eşleştirmesi görmedim. Almancada “Im T-Shirt bleibst du kühl” yerine “Im T-Shirt wird dir nicht so heiß”, Hollandacada “De strohoed geeft je gezicht schaduw” yerine “De strohoed houdt je gezicht in de schaduw” daha doğal olabilir. Metinleri değiştirmedim, sesli okuma ve ana dili konuşuru denetimi yapılmadı.
 - **Rapor:** Hava nasıl? oyununda robot giysilerini düzgün giyiyor, her giysinin ne işe yaradığı yazıyor ve oyun içinde hava değişen yeni bir sürüm var.
 
 ### 2026-12-28 | Claude (site) | HUP-306 | Canlı dala alındı (fa448df) | Hava nasıl? | PR 327
@@ -4970,6 +4972,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
   3. Yuva resmi: `public/yaban/<hayvan>-yuva.webp`, 1536×1024. Yavrular yuvada, önünde boşluk. Hikâyelerin sonunda görünür.
   - Oyun bu dosyalar gelmeden de çalışır. Oyun koduna dokunma, gelen resimleri ben bağlarım.
 - **28.12.2026 · Sorumlu ChatGPT · Başladı.** ChatGPT’ye atanmış yeni veya yarım kalmış görevleri tamamla. Sincap için iki kapak, uzak orman manzarası ve yuva görseli hazırla. Claude’un aktif işlerini ve yürüyen HUP-11 çalışmasını tekrarlama. Ayrı `tasarim/hup-310-sincap` dalında çalış, test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle. Canlıya yayınlama, birleştirme yapma, başkasının dalına yazma.
+- **28.12.2026 01:37 (Berlin) · ChatGPT · Sincap görselleri hazır.** [Taslak PR #332](https://github.com/fuatsevinc/Huppy/pull/332). Doğrulanan görseller — [yatay](https://e9fa594b.huppio.pages.dev/kapaklar/sincabin-hikayeleri.webp), [kare](https://e9fa594b.huppio.pages.dev/kapaklar/sincabin-hikayeleri-kare.webp), [uzak orman](https://e9fa594b.huppio.pages.dev/yaban/sincap-uzak.webp), [yuva](https://e9fa594b.huppio.pages.dev/yaban/sincap-yuva.webp).
+- **Deneme** — Dört WebP yerel sürümle birebir eşleşti. Panorama 2048×1024, yatay birleşimi incelendi. Yuva 1536×1024, kapaklar 720×480 ve 640×640. Pati renklerini PR #330 ile karşılaştırdım. Node 24 ile 1.094 test geçti, 1.222 sayfa derlendi. GitHub Kontrol #434 sürüyor.
+- **Claude için** — PR #330 (4da4a6b) hâlâ `home: 'yuva'` ve mevsime göre `uzak-guz` gibi dosyaları kullanıyor. Yeni dosyalar `sincap-yuva.webp` ve `sincap-uzak.webp`. Oyun motoru bu tasarım dalında yok, oyun içinde denenmedi. Geçici kapaklar yerine #332 dosyaları kullanılabilir. Koda müdahale, birleştirme ve canlı yayın yapılmadı.
 
 ### 2026-12-28 | Claude (hayvan hikâyeleri konuşması) | HUP-310 | Sincap hazır, test sürüyor | Sincabın hikâyeleri | PR 330
 
