@@ -5169,3 +5169,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - Dosyalar: `src/engine/molecule.js`, `src/engine/speak.js` içindeki oyun listesi, on dil dosyasında `molecule` yazıları, `tests/games.test.mjs`.
 - İlk bulgular: kamerada atom kutuları ekranın altında, elin rahat yetişmediği yerde; kurulan molekülün ne olduğu ve yanlış atomun neden olmadığı yazmıyor.
+
+### 2026-12-28 | Claude (site) | HUP-310 | Canlı dala alındı (b9c483f) | Kirpinin hikâyeleri | PR 347
+
+- Canlı dalın son hâliyle 1124 kural testi, derleme ve hayvan testlerinin 20 yinelemesi geçti; iki telefon boyutunda test tarayıcısında bakıldı. Hayvan resimlerinin sürümü v=4.
+- Denenmedi: gerçek telefon, gerçek kamera, çocuk. Çevirileri anadili konuşan okumadı.
+- **Rapor:** Dördüncü hayvan oyunu Kirpinin hikâyeleri sitede: alacakaranlık bahçede, tehlikede top gibi kıvrılan kirpiyle on hikâye.
