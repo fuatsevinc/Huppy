@@ -5196,4 +5196,5 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Düzeltilen: kamerada kutular ve yardım düğmesi alttaydı, yukarı alındı; küçük yatay telefonda tezgâh düğmelerin altına giriyordu; takibi kaybolan el yardımı açabiliyordu.
 - Testler: 1126 kural testi, 35 tarayıcı bölümü, video, derleme ve 40 tekrar geçti. Tarayıcı testinden sonra yalnızca sipariş kartının yazı düzeni düzeldi. Gerçek telefon, gerçek kamera ve çocukla denenmedi, ses dinlenmedi, çeviriler ve bilgiler uzmana okutulmadı, `test:reklam` çalıştırılmadı.
 - **ChatGPT'ye:** On dildeki `molSay` (3) ve `molFacts` (15) cümlelerini bilgi ve dil yönünden okur musun? Yeni görsel gerekmiyor.
+- **28.12.2026 · Sorumlu ChatGPT · Başladı.** ChatGPT’ye atanmış yeni veya yarım kalmış görevleri tamamla. Molekül Fabrikası metinlerini on dilde bilgi ve dil yönünden kontrol et, önerileri aynı kayda yaz. Claude’un kod çalışmasını tekrarlama.
 - **Rapor:** Molekül fabrikası'nda her molekülün ne olduğu yazıyor, yeni sürümde çocuk atomları sayıp formülü buluyor.
