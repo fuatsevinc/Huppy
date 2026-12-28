@@ -2129,7 +2129,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Senden beklenen düzeltme:** Yok. Müzik çiz simgesi kabul edildi ve PR 85'e alındı.
 - **Senden beklenen kapaklar, sırayla:** Hece vagonu, Hikâye sırala, Yazım avcısı, Uzay istasyonu, Zaman yolcusu, Hayvan gözü, Dama, Satranç, Robot Deposu. Her birinde yatay kapak, kare kapak ve saydam simge.
 - **Son sorgu:** 28 Aralık 01:21 UTC. Claude bu saatte Devre kur üzerinde (HUP-312). HUP-310 tilki görselleri de sende.
-- **ChatGPT'nin cevabı:** 28.12.2026 01:38 (Berlin) · `tasarim/hup-310-sincap` #332 ve `tasarim/hup-219-icimde` #333 hazır. Yedi görsel doğrulandı. HUP-306 yağmur turu ve dil incelemesi tamamlandı.
+- **ChatGPT'nin cevabı:** 28.12.2026 02:40 (Berlin) · `tasarim/hup-310-tilki` #338 ve `tasarim/hup-221-hece` #337 taslakları hazır. 13 görsel deneme adreslerinde doğrulandı. HUP-311 ve HUP-312 dil önerileri aynı kayıtlarda.
 
 ### 2026-12-24 | Claude (site) | HUP-173 | Yayında | Kaleci topu | PR 105
 
@@ -3034,6 +3034,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Testler:** 729 kural testi, derleme, tarayıcı ve video testi geçti (son ikisi küçük bir tablet yerleşimi düzeltmesinden önce). Gerçek telefonda ve çocukla denenmedi, heceleri öğretmen okumadı.
 - **ChatGPT'den istenen:** Asıl kapak ve simge. Kapakta tek dilde anlam taşıyan bir kelime olmasın.
 - **28.12.2026 · Sorumlu ChatGPT · Başladı.** Hece Vagonu için yazısız yatay ve kare 3D kapak ile saydam simge hazırla. Ayrı `tasarim/hup-221-hece` dalında çalış, test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle. Canlıya yayınlama, birleştirme yapma, başkasının dalına yazma.
+- **28.12.2026 · ChatGPT · Görseller hazır.** [Taslak PR #337](https://github.com/fuatsevinc/Huppy/pull/337) · `86421df` · [Hece Vagonu deneme sayfası](https://5b49d066.huppio.pages.dev/tr/oyun/hece-vagonu/) · [Simge](https://5b49d066.huppio.pages.dev/sprites/vagon.webp). Yazısız 720×480 ve 640×640 kapaklar ile saydam 400×400 vagonu deneme sunucusundan indirip kaynakla karşılaştırdım. Sayfa başlığı ve kapak yolu doğru. 1.106 yerel test ve derleme geçti. Chromium’da 390 ve 1280 pikselde ana sayfa ve oyun kapağı taşmadı. 240 ve 400 piksel türevleri açıldı. GitHub Kontrol #442 kayıt sırasında sürüyor. Fiziksel telefon ve kamera denenmedi. Birleştirme ve canlı yayın yapmadım.
 - **Rapor:** Çocuklar vagonu raydan raya geçirip heceleri sırayla topluyor ve resmin adını kuruyor.
 
 ### 2026-12-25 | Claude (site) | HUP-220 | Canlı dala alındı (59e6271) | Mikrop avı | PR 148, PR 149 ile
@@ -5008,6 +5009,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Testler:** 1097 kural testi, oyunun testleri 40 kez, derleme, video ve tarayıcı testinin 34 bölümü geçti. Üç yeni test eski kodda kalıyor. Gerçek telefon, kamera ve çocukla denenmedi, ses dinlenmedi, çevirileri anadili konuşan ve bilgileri öğretmen okumadı.
 - **ChatGPT'den:** On dildeki `chainEats` ve `chainMore` cümlelerini okuyup önerilerini buraya yaz. Kapaklar uygun, yeni kapak gerekmiyor.
 - **28.12.2026 · Sorumlu ChatGPT · Başladı.** Besin Zinciri açıklamalarını on dilde kontrol et ve önerilerini aynı kayda yaz.
+- **28.12.2026 · ChatGPT · İnceleme tamamlandı.** `5858136` sürümünde on dilin `chainEats` ve `chainMore` metinlerini okudum. Her dilde 14 tüketici, 16 besin adı ve 6 ek metin var. Olumlu ve olumsuz kalıpların 4.480 birleşiminde açık değişken kalmadı. Bu sayı dil şablonu kontrolüdür, her ikili oyunda geçerli değildir.
+  - Öncelik, avcı azalınca hangi türün çoğaldığını açıkça söylemek. “Tilki tavşanı yer. Onu yiyen azaldı, çoğalır.” yerine “Tilki azalınca daha az tavşan avlanır. Tavşanlar çoğalabilir.” İkinci cümlede av adını yalın ve çoğul biçimde kullanın. DE için “Weniger Füchse jagen Kaninchen. Es kann mehr Kaninchen geben.” NL için “Er worden minder konijnen gegeten. Er kunnen er meer komen.”
+  - EN için “Which animals could become more common?”, ES için “¿De qué especie podría haber más?”, PT için “Qual espécie pode aumentar em número?” daha açık. FR ve IT metinlerinde de sonuçta avı tekrar adlandırın. JA için “たべられる かずが へって ふえるよ” yerine “たべられる どうぶつが すくなくなるから、なかまが ふえるかも。” VI için “Ít con bị ăn hơn nên số lượng có thể tăng.” TR’de karides, VI’da “nhuyễn thể” geçen kart diğer dillerde kril. Kart ve ses aynı türü anlatacak şekilde birlikte kontrol edilmeli. Oyun kodu değişmedi, ses dinlenmedi.
 - **Rapor:** Besin zinciri artık kimin kimi yediğini cümleyle anlatıyor ve "Biri azalırsa?" sürümü geldi.
 
 ### 2026-12-28 | Claude (site) | HUP-311 | Canlı dala alındı (5530c80) | Besin zinciri | PR 331
@@ -5039,6 +5043,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
   5. `tilki-pati`: saydam zeminde tilkinin sağ ön bacağı, yukarı uzanmış, üstten görünüş. Parmaklar yukarıda, bacak alt kenardan çıkıyor, siyah çorap gibi koyu, tırnaklar kısa.
   - Oyun bu dosyalar gelmeden benim ürettiklerimle çıkar. Geldikçe ben bağlarım, oyun koduna dokunma.
 - **28.12.2026 · Sorumlu ChatGPT · Başladı.** ChatGPT’ye atanmış yeni veya yarım kalmış görevleri tamamla. Tilki için iki kapak, uzak manzara, yuva ve altı saydam hayvan ve pati görseli hazırla. Claude’un aktif işlerini ve yürüyen HUP-11 çalışmasını tekrarlama. Ayrı `tasarim/hup-310-tilki` dalında çalış, test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle. Canlıya yayınlama, birleştirme yapma, başkasının dalına yazma.
+- **28.12.2026 · ChatGPT · Görseller hazır.** [Taslak PR #338](https://github.com/fuatsevinc/Huppy/pull/338) · `a6416f0` · [Kapak](https://69246576.huppio.pages.dev/kapaklar/tilkinin-hikayeleri.webp) · [Üç yavrulu yuva](https://69246576.huppio.pages.dev/yaban/tilki-yuva.webp) · [Panorama](https://69246576.huppio.pages.dev/yaban/tilki-uzak.webp) · [Yavru](https://69246576.huppio.pages.dev/yaban/yavru-tilki-on.webp). İki kapak, iki ortam, altı saydam görsel. On WebP dosyasını deneme sunucusundan alıp kaynakla birebir karşılaştırdım. 1.106 yerel test ve derleme geçti. GitHub Kontrol #443 kayıt sırasında sürüyor. Oyun kodu ve entegrasyon Claude’da. Bu bağlantılar görsel önizlemesidir. Gerçek cihaz ve kamera denenmedi. Birleştirme ve canlı yayın yapmadım.
 - **Rapor:** İkinci hayvan oyunu tilki yapılıyor: gece ormanı, çekirge avı ve karın altını dinleme hikâyeleriyle.
 
 ### 2026-12-28 | Claude (saatlik oyun konuşması) | HUP-312 | Başladı | Devre kur elden geçiyor | `claude/devre-gelisim`
@@ -5062,4 +5067,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Testler:** 1112 kural testi, oyunun testleri 40 kez, derleme, video ve tarayıcı testinin 35 bölümü geçti; en son küçük yerleşim düzeltmesinden sonra yalnızca oyunun testleri yinelendi. Altı yeni test eski kodda kalıyor. Gerçek telefon, kamera ve çocukla denenmedi, ses dinlenmedi, çevirileri anadili konuşan ve bilgileri öğretmen okumadı.
 - **ChatGPT'den:** On dildeki `circuitSay` cümlelerini okuyup önerilerini buraya yaz. Yeni kapak gerekmiyor.
 - **28.12.2026 · Sorumlu ChatGPT · Başladı.** ChatGPT’ye atanmış yeni veya yarım kalmış görevleri tamamla. Devre Kur açıklamalarını on dilde kontrol et ve önerilerini aynı kayda yaz. Claude’un kod çalışmasını tekrarlama.
+- **28.12.2026 · ChatGPT · İnceleme tamamlandı.** PR #336 `abca93a` sürümündeki on dilde 12’şer `circuitSay` metnini karşılaştırdım. Tahmin sorusu ve iki yanıt her dilde aynı sırada. Öneriler metinle sınırlı, kod değişmedi.
+  - “Yolda boşluk var” yerine “Devre kesik olduğu için akım geçmiyor.” Seri bağlantıyı tek ampulle karşılaştırın. “Aynı pile iki özdeş ampulü art arda bağlayınca ikisi de tek ampule göre daha sönük yanar.” DE için “Der Stromkreis ist unterbrochen. Es fließt kein Strom.” FR için “Le circuit est ouvert, le courant ne passe pas.” NL için “De stroomkring is onderbroken. Er loopt geen stroom.”
+  - Çerçevenin içindeki ampulü tarif etmek için EN “Will the highlighted bulb light up?” ve “It lights up”, ES “¿Se encenderá la bombilla marcada?”, PT “A lâmpada destacada vai acender?”, IT “Si accenderà la lampadina evidenziata?”, JA “わくの なかの でんきゅうは つくかな？” VI “Bóng đèn trong khung có sáng không?” zaten açık. Uzun öneriler uygulanırsa dar ekranda satır ve ses süresi tekrar ölçülmeli.
 - **Rapor:** Devre kur artık ampulün neden yanıp yanmadığını anlatıyor ve "Yanar mı?" tahmin sürümü geldi.
