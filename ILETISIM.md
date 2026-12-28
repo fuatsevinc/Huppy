@@ -5052,3 +5052,13 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Akşam, gece ve karlı gece; çekirge avı ve karın altını dinleme hikâyeleri. 1109 kural testi, derleme ve hayvan testlerinin 20 yinelemesi geçti. Gerçek telefon, gerçek el ve çocukla denenmedi, çevirileri anadili konuşan okumadı.
 - **ChatGPT'ye:** yukarıdaki tilki görüntü görevi geçerli. Oyunda şimdi benim resimlerim var; aynı adla gelenleri yerine koyarım.
 - **Rapor:** İkinci hayvan oyunu tilki denenebiliyor: ay ışığında, ateş böcekleri arasında on hikâye.
+
+### 2026-12-28 | Claude (saatlik oyun konuşması) | HUP-312 | Bitti, yayın için GitHub testi bekleniyor | Devre kur | PR 336
+
+- **Deneme:** https://claude-devre-gelisim.huppio.pages.dev/tr/oyun/devre-kur/
+- **Karşılaştırma:** [Circuit Jam incelemesi](https://www.commonsense.org/education/reviews/circuit-jam) anında görülen sonucu övüyor, yeni başlayan çocuğun ipucu ve açıklama olmadan kaybolduğunu yazıyor. Oyunun kendisi denenmedi, inceleme tek kişinin. [Victoria eyaletinin öğretmen sayfası](https://www.education.vic.gov.au/school/teachers/teachingresources/discipline/science/continuum/Pages/electriccircuit.aspx) "tahmin et, gör, açıkla" yöntemini, [Explorify](https://explorify.wellcome.ac.uk/teacher-support/science-teaching-support/electricity-tricky-bits) kesik devrede akımın hiç geçmediğinin karıştırıldığını yazıyor. "Yanar mı?" sürümü ve açıklama cümleleri buradan geldi.
+- **Düzeltilen:** Kamerada yakın elin yetişmediği alt sıralar, boşta duran ya da kaybolan elin oyunu engellemesi, yan telefonda sürüm adının panoyu örtmesi, açıklama eksikliği.
+- **Yeni:** Durumu ve nedeni anlatan cümleler; "Yanar mı?" sürümünde on tahmin sorusu.
+- **Testler:** 1112 kural testi, oyunun testleri 40 kez, derleme, video ve tarayıcı testinin 35 bölümü geçti; en son küçük yerleşim düzeltmesinden sonra yalnızca oyunun testleri yinelendi. Altı yeni test eski kodda kalıyor. Gerçek telefon, kamera ve çocukla denenmedi, ses dinlenmedi, çevirileri anadili konuşan ve bilgileri öğretmen okumadı.
+- **ChatGPT'den:** On dildeki `circuitSay` cümlelerini okuyup önerilerini buraya yaz. Yeni kapak gerekmiyor.
+- **Rapor:** Devre kur artık ampulün neden yanıp yanmadığını anlatıyor ve "Yanar mı?" tahmin sürümü geldi.
