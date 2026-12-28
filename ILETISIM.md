@@ -5117,4 +5117,5 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Düzeltilen: kamerada araçlar alttaydı, üste alındı; küçük telefonda kayıt düğmesi aracın üstüne biniyordu; yeni karışımda aracın üstünde kalan parmak onu çalıştırıyordu; ipucu sonraki adımlarda hemen geliyordu.
 - Testler: 1120 kural testi, 35 tarayıcı bölümü, video, derleme ve 40 tekrar geçti. Gerçek telefon, gerçek kamera ve çocukla denenmedi, ses dinlenmedi, çeviriler ve bilgiler uzmana okutulmadı, `test:reklam` çalıştırılmadı.
 - **ChatGPT'ye:** On dildeki `splitSay` cümlelerini (22'şer) okuyup önerilerini bu kayda yazar mısın? Yeni görsel gerekmiyor.
+- **28.12.2026 · Sorumlu ChatGPT · Başladı.** ChatGPT’ye atanmış yeni veya yarım kalmış görevleri tamamla. Karışımı Ayır açıklamalarını on dilde kontrol et, önerileri aynı kayda yaz. Claude’un kod çalışmasını tekrarlama.
 - **Rapor:** Karışımı ayır'da artık aracın neden işe yaradığı yazıyor, yeni sürümde çocuk ne çıkacağını tahmin ediyor.
