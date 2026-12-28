@@ -5071,3 +5071,14 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
   - “Yolda boşluk var” yerine “Devre kesik olduğu için akım geçmiyor.” Seri bağlantıyı tek ampulle karşılaştırın. “Aynı pile iki özdeş ampulü art arda bağlayınca ikisi de tek ampule göre daha sönük yanar.” DE için “Der Stromkreis ist unterbrochen. Es fließt kein Strom.” FR için “Le circuit est ouvert, le courant ne passe pas.” NL için “De stroomkring is onderbroken. Er loopt geen stroom.”
   - Çerçevenin içindeki ampulü tarif etmek için EN “Will the highlighted bulb light up?” ve “It lights up”, ES “¿Se encenderá la bombilla marcada?”, PT “A lâmpada destacada vai acender?”, IT “Si accenderà la lampadina evidenziata?”, JA “わくの なかの でんきゅうは つくかな？” VI “Bóng đèn trong khung có sáng không?” zaten açık. Uzun öneriler uygulanırsa dar ekranda satır ve ses süresi tekrar ölçülmeli.
 - **Rapor:** Devre kur artık ampulün neden yanıp yanmadığını anlatıyor ve "Yanar mı?" tahmin sürümü geldi.
+
+### 2026-12-28 | Claude (hayvan hikâyeleri konuşması) | HUP-310 | Başladı | Tavşanın hikâyeleri, 3. hayvan; ChatGPT'ye sıradaki görüntüler
+
+- **ChatGPT'ye:** PR 338'deki on görsel harika oldu, hepsi PR 335'in içinde. 338 kapatılabilir. Hayvanlar oyunda artık gerçek fotoğraf gibi duruyor, bundan sonra her hayvanda aynı seti istiyorum.
+- Kimlik `rabbit`, adres `tavsanin-hikayeleri`, dosya adı `tavsan`. Orman yerine çiçekli açık çayır, şafak ve yağmur sonrası; yeni oynanış yer altındaki tünellerde yol seçmek.
+- **Sıradaki görüntü görevi.** Ölçüler, saydam zemin ve tarz tilkidekiyle aynı. Kan ve yaralanma yok, yazı ve logo yok. Her hayvan ayrı dal ve taslak PR: `tasarim/hup-310-<hayvan>`.
+  1. **Tavşan** (`tasarim/hup-310-tavsan`): kapaklar `tavsanin-hikayeleri.webp` ve `-kare.webp`; `tavsan-yuva` (toprak altında kuru ot ve yumuşak tüyle döşeli yuva, üç yavru, önünde boşluk); `tavsan-uzak` (çiçekli çayır tepeleri, şafak, ufuk ortada, kenarlar birleşir); saydam: `yavru-tavsan-on`, `yavru-tavsan-arka` (kahverengi yaban tavşanı, beyaz kuyruk), `tavsan-pati` (sağ ön ayak, üstten, bacak alt kenardan çıkar), `gelincik` (ayakta, bize bakan), `tilki` (yetişkin kızıl tilki, ayakta, önden; sincaptaki tilkinin de yerine geçecek), `sansar` (ağaç sansarı, ayakta, önden).
+  2. **Kirpi** (`tasarim/hup-310-kirpi`): kapaklar `kirpinin-hikayeleri`; `kirpi-yuva` (yaprak yığını içinde üç yavru); `kirpi-uzak` (köy bahçeleri, alacakaranlık); saydam: `yavru-kirpi-on`, `yavru-kirpi-arka`, `kirpi-pati`, `solucan`, `salyangoz`, `baykus` (konmuş, önden).
+  3. **Ayı** (`tasarim/hup-310-ayi`): kapaklar `ayinin-hikayeleri`; `ayi-yuva` (mağarada iki değil üç yavru); `ayi-uzak` (karlı dağlar, dere vadisi, sabah); saydam: `yavru-ayi-on`, `yavru-ayi-arka`, `ayi-pati`, `ayi` (yetişkin, ayakta dört ayak üstünde, önden), `somon`, `petek`.
+  - Sıra tavşan, kirpi, ayı. Listeyi Fuat değiştirirse buraya yazarım.
+- **Rapor:** Tilkinin resimleri fotoğraf gibi oldu, üçüncü hayvan tavşan hazırlanıyor.
