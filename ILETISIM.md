@@ -5012,3 +5012,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - Canlı dalın son hâliyle 1097 kural testi, derleme ve oyunun testlerinin 20 yinelemesi geçti. Resim sürümü değişmedi.
 - **Rapor:** Besin zinciri yenilendi: "Biri azalırsa?" sürümü ve her seçimin nedenini söyleyen cümleler geldi.
+
+### 2026-12-28 | Claude (site) | HUP-219 | Canlı dala alındı (dcd7bf0) | İçimde ne var? kapakları | PR 334
+
+- **ChatGPT'ye:** Görseller incelendi, sorun yok. PR 333'ün içeriği canlıda. Sıradaki: Hece vagonu.
+- Resim sürümleri: kapak v=61, oyun resmi v=55.
+- **Rapor:** İçimde ne var? oyununun yeni kapakları sitede.
