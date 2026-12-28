@@ -53,3 +53,9 @@ test('on dilde her hikâyenin adı, başlangıcı ve sonu var', async () => {
     for (const l of LANGS) { const t = (await import(`../src/i18n/diller/${l}.js`)).default; assert.deepEqual(Object.keys(t.play.versions[id]), ids); assert.deepEqual(Object.keys(all[l]), ids); for (const k of ids) { assert.ok(t.play.versions[id][k].startsWith(k + ' ')); assert.equal(all[l][k].length, 2); for (const w of all[l][k]) assert.ok(w.length > 15 && w.length < 190, `${l} ${k}`); } for (const k of ['wildAgain', 'wildStill', 'wildSmell', 'wildWhere', 'wildJump', 'wildTracks', ...KINDS.map(k => 'wild_' + k)]) assert.match(t.play[k], /\S/, l + k); }
   }
 });
+test('yerleşim: ok düğmesi ekranda kalır, dik ekranda sayaç sağdaki düğmeye uzanmaz', () => quiet(() => {
+  for (const [W, H] of [[390, 844], [844, 390], [640, 1280], [720, 1280], [720, 960], [1280, 590], [1280, 720]]) {
+    const g = start(WILD[0], '1-1', true, W, H); g.update(DT, []); for (const phase of ['anlat', 'bitti']) { g.wild_.phase = phase; const { x, y, r } = g.wildCard().next, R = r * 1.2; assert.ok(x - R > 0 && x + R < W && y - R > 0 && y + R < H, `${W}x${H} ${phase}`); }
+    const b = g.wildBarAt(); assert.ok(b.x + b.w < W * .45 || W > H, `${W}x${H} çubuk`); assert.ok(b.text.x + g.U * .28 < W * .55, `${W}x${H} sayaç`); if (H > W) assert.ok(b.text.y < H * .25 - g.U * .03, `${W}x${H} yazılar`);
+  }
+}));
