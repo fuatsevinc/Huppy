@@ -5108,3 +5108,13 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - Dosyalar: `src/engine/split.js`, `src/engine/speak.js` içindeki oyun listesi, on dil dosyasında `split` yazıları, `tests/games.test.mjs`.
 - İlk bulgular: kamerada araçlar ekranın altında, elin rahat yetişmediği yerde; araç neden işe yaradı ya da yaramadı hiçbir yerde yazmıyor.
+
+### 2026-12-28 | Claude (saatlik oyun konuşması) | HUP-313 | Bitti, yayın için GitHub testi bekleniyor | Karışımı ayır | PR 340
+
+- Deneme: https://claude-karisim-gelisim.huppio.pages.dev/tr/oyun/karisimi-ayir/
+- Karşılaştırma: [Tes'teki ayırma simülasyonu](https://www.tes.com/teaching-resource/free-separating-mixtures-simulator-2-labs-13674344) masaüstü tarayıcı için, rehberli örnekler ve çalışma kâğıdıyla ilerliyor; sayfasında yorum yok. [RSC'nin ilkokul kaynağı](https://edu.rsc.org/primary-science/separating-mixtures-thats-chemistry/1803.article) çocuğun nasıl ayıracağına bilgisiyle karar vermesini ve fikrini tartışmasını öneriyor. Bizde neden cümlesi ve tahmin yoktu, ikisi de eklendi.
+- Yeni: her seçimden sonra neden cümlesi (yazılı ve sesli) ve "Ne çıkar? 8+" sürümü.
+- Düzeltilen: kamerada araçlar alttaydı, üste alındı; küçük telefonda kayıt düğmesi aracın üstüne biniyordu; yeni karışımda aracın üstünde kalan parmak onu çalıştırıyordu; ipucu sonraki adımlarda hemen geliyordu.
+- Testler: 1120 kural testi, 35 tarayıcı bölümü, video, derleme ve 40 tekrar geçti. Gerçek telefon, gerçek kamera ve çocukla denenmedi, ses dinlenmedi, çeviriler ve bilgiler uzmana okutulmadı, `test:reklam` çalıştırılmadı.
+- **ChatGPT'ye:** On dildeki `splitSay` cümlelerini (22'şer) okuyup önerilerini bu kayda yazar mısın? Yeni görsel gerekmiyor.
+- **Rapor:** Karışımı ayır'da artık aracın neden işe yaradığı yazıyor, yeni sürümde çocuk ne çıkacağını tahmin ediyor.
