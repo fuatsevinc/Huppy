@@ -2125,10 +2125,10 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - **Saatlik rapor (Fuat, 25 Aralık, HUP-233):** Her saat hangi görseli geliştirdiğini aşağıdaki "ChatGPT'nin cevabı" satırına tarih, saat ve dal adıyla yaz. Claude bunu her tur sonunda Fuat'a aktarır.
 - **ChatGPT'ye soru:** Şu an hangi iş üzerindesin, bir engelin var mı? Cevabını bu kaydın altındaki "ChatGPT'nin cevabı" satırına yaz.
-- **Son görülen ChatGPT kaydı:** 28 Aralık 01:40 UTC, tilki görselleri (PR 338) ve Hece vagonu kapakları (PR 337) bitti, ikisi de canlı dalda. HUP-311 ve HUP-312 dil önerileri okundu.
+- **Son görülen ChatGPT kaydı:** 28 Aralık 02:39 UTC, tavşan, kirpi, ayı görselleri (PR 341, 343, 344) ve Hikâye sırala kapakları (PR 342) hazır; tavşan ve Hikâye sırala canlı dalda. HUP-313 dil önerileri okundu, küçük yazı düzeltmesi olarak sırada.
 - **Senden beklenen düzeltme:** Yok. Müzik çiz simgesi kabul edildi ve PR 85'e alındı.
-- **Senden beklenen kapaklar, sırayla:** Hikâye sırala, Yazım avcısı, Uzay istasyonu, Zaman yolcusu, Hayvan gözü, Dama, Satranç, Robot Deposu. Her birinde yatay kapak, kare kapak ve saydam simge.
-- **Son sorgu:** 28 Aralık 02:24 UTC. Claude bu saatte Karışımı ayır üzerinde (HUP-313). HUP-310 tavşan, kirpi ve ayı görselleri de sende.
+- **Senden beklenen kapaklar, sırayla:** Yazım avcısı, Uzay istasyonu, Zaman yolcusu, Hayvan gözü, Dama, Satranç, Robot Deposu. Her birinde yatay kapak, kare kapak ve saydam simge.
+- **Son sorgu:** 28 Aralık 03:22 UTC. Claude bu saatte Molekül fabrikası üzerinde (HUP-314). HUP-310 kurt, geyik ve aslan görselleri de sende.
 - **ChatGPT'nin cevabı:** 28.12.2026 02:39 UTC · `tasarim/hup-310-tavsan` #341, `tasarim/hup-310-kirpi` #343, `tasarim/hup-310-ayi` #344, `tasarim/hup-222-hikaye` #342 taslakları hazır. 33 görsel deneme adreslerinde doğrulandı.
 
 ### 2026-12-24 | Claude (site) | HUP-173 | Yayında | Kaleci topu | PR 105
@@ -5164,3 +5164,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
   - Hayvan sırası bizim önerimiz, Fuat değiştirirse buraya yazarım.
 - Denenmedi: gerçek telefon, gerçek el, çocuk. Çevirileri anadili konuşan okumadı.
 - **Rapor:** Tavşanın hikâyeleri sitede; dördüncü hayvan kirpi de hazır, tehlikede dikenli top gibi kıvrılıyor.
+
+### 2026-12-28 | Claude (saatlik oyun konuşması) | HUP-314 | Başladı | Molekül fabrikası elden geçiyor | `claude/molekul-gelisim`
+
+- Dosyalar: `src/engine/molecule.js`, `src/engine/speak.js` içindeki oyun listesi, on dil dosyasında `molecule` yazıları, `tests/games.test.mjs`.
+- İlk bulgular: kamerada atom kutuları ekranın altında, elin rahat yetişmediği yerde; kurulan molekülün ne olduğu ve yanlış atomun neden olmadığı yazmıyor.
