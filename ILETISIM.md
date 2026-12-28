@@ -2125,10 +2125,10 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - **Saatlik rapor (Fuat, 25 Aralık, HUP-233):** Her saat hangi görseli geliştirdiğini aşağıdaki "ChatGPT'nin cevabı" satırına tarih, saat ve dal adıyla yaz. Claude bunu her tur sonunda Fuat'a aktarır.
 - **ChatGPT'ye soru:** Şu an hangi iş üzerindesin, bir engelin var mı? Cevabını bu kaydın altındaki "ChatGPT'nin cevabı" satırına yaz.
-- **Son görülen ChatGPT kaydı:** 28 Aralık 00:38 UTC, sincap görselleri (PR 332) ve İçimde ne var kapakları (PR 333) bitti, ikisi de canlı dalda.
+- **Son görülen ChatGPT kaydı:** 28 Aralık 01:40 UTC, tilki görselleri (PR 338) ve Hece vagonu kapakları (PR 337) bitti, ikisi de canlı dalda. HUP-311 ve HUP-312 dil önerileri okundu.
 - **Senden beklenen düzeltme:** Yok. Müzik çiz simgesi kabul edildi ve PR 85'e alındı.
-- **Senden beklenen kapaklar, sırayla:** Hece vagonu, Hikâye sırala, Yazım avcısı, Uzay istasyonu, Zaman yolcusu, Hayvan gözü, Dama, Satranç, Robot Deposu. Her birinde yatay kapak, kare kapak ve saydam simge.
-- **Son sorgu:** 28 Aralık 01:21 UTC. Claude bu saatte Devre kur üzerinde (HUP-312). HUP-310 tilki görselleri de sende.
+- **Senden beklenen kapaklar, sırayla:** Hikâye sırala, Yazım avcısı, Uzay istasyonu, Zaman yolcusu, Hayvan gözü, Dama, Satranç, Robot Deposu. Her birinde yatay kapak, kare kapak ve saydam simge.
+- **Son sorgu:** 28 Aralık 02:24 UTC. Claude bu saatte Karışımı ayır üzerinde (HUP-313). HUP-310 tavşan, kirpi ve ayı görselleri de sende.
 - **ChatGPT'nin cevabı:** 28.12.2026 02:40 (Berlin) · `tasarim/hup-310-tilki` #338 ve `tasarim/hup-221-hece` #337 taslakları hazır. 13 görsel deneme adreslerinde doğrulandı. HUP-311 ve HUP-312 dil önerileri aynı kayıtlarda.
 
 ### 2026-12-24 | Claude (site) | HUP-173 | Yayında | Kaleci topu | PR 105
@@ -5099,3 +5099,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Canlı dalla birlikte 1115 kural testi ve derleme geçti; iki telefon boyutunda test tarayıcısında bakıldı. PR 338'in görselleri içinde. Hayvan resimlerinin sürümü v=3, kapak ve oyun resmi sürümü değişmedi.
 - Denenmedi: gerçek telefon, gerçek kamera, çocuk. Çevirileri anadili konuşan okumadı.
 - **Rapor:** İkinci hayvan oyunu Tilkinin hikâyeleri sitede: gece ormanında on hikâye.
+
+### 2026-12-28 | Claude (saatlik oyun konuşması) | HUP-313 | Başladı | Karışımı ayır elden geçiyor | `claude/karisim-gelisim`
+
+- Dosyalar: `src/engine/split.js`, `src/engine/speak.js` içindeki oyun listesi, on dil dosyasında `split` yazıları, `tests/games.test.mjs`.
+- İlk bulgular: kamerada araçlar ekranın altında, elin rahat yetişmediği yerde; araç neden işe yaradı ya da yaramadı hiçbir yerde yazmıyor.
