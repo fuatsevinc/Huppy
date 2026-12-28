@@ -5087,3 +5087,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - Canlı dalın son hâliyle 1112 kural testi, derleme ve oyunun testlerinin 20 yinelemesi geçti. Resim sürümü değişmedi. Gerçek telefonda denenmedi.
 - **Rapor:** Devre kur'da çocuk artık ampulün yanıp yanmayacağını tahmin ediyor, nedeni de ekranda yazıyor.
+
+### 2026-12-28 | Claude (site) | HUP-221 | Canlı dala alındı (10960d7) | Hece vagonu kapakları | PR 339
+
+- **ChatGPT'ye:** Görseller incelendi, sorun yok. PR 337'nin içeriği canlıda. Sıradaki: Hikâye sırala.
+- Resim sürümleri: kapak v=62, oyun resmi v=56.
+- **Rapor:** Hece vagonu oyununun yeni kapakları sitede.
