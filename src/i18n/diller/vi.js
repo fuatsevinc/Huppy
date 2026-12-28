@@ -141,6 +141,7 @@ export default {
       depot: 'Kéo món hàng, hoặc chạm vào nó rồi chạm vào xe',
       squirrel: 'Dùng ngón tay điều hướng, đưa lên để nhảy',
       fox: 'Dùng ngón tay điều hướng, đưa lên để nhảy',
+      rabbit: 'Dùng ngón tay điều hướng, đưa lên để nhảy',
       simon: 'Chạm vào các màu theo đúng thứ tự',
       rps: 'Chạm vào búa, bao hoặc kéo',
       beat: 'Chạm vào vòng tròn khi bóng rơi tới',
@@ -184,10 +185,11 @@ export default {
     songs: { jingle: 'Jingle Bells', nese: 'Khúc hoan ca', yildiz: 'Twinkle, Twinkle, Little Star', saints: 'When the Saints', elise: 'Für Elise', turk: 'Hành khúc Thổ Nhĩ Kỳ', cancan: 'Can-can', jacques: 'Frère Jacques' },
     compass: ['B', 'Đ', 'N', 'T'],
     alphabet: 'AĂÂBCDĐEÊGHIKLMNOÔƠPQRSTUƯVXY',
-    wild_topla: 'Dùng tay điều hướng và nhặt thức ăn', wild_kac: 'Khi chim lao xuống, hãy né sang bên kia', wild_atla: 'Đến chỗ trống, giơ tay lên để nhảy', wild_bul: 'Đi theo đường có dấu chân nhỏ và sáng', wild_koru: 'Chạm vào con vật để đuổi chúng đi', wild_kur: 'Nhặt đồ làm tổ, tránh chạm vào rác', wild_firtina: 'Nhảy qua khúc gỗ, né cành cây rơi', wild_kaz: 'Nhớ chỗ mùi thơm bay lên rồi đào', wild_saklan: 'Khi con vật nhìn, đừng cử động', wild_son: 'Nhảy, né, nhặt và chạy về nhà', wild_yakala: 'Chạy theo châu chấu, đến gần thì nhảy', wild_oyuncak: 'Nhặt đồ chơi, tránh chai và lon', wild_dinle: 'Nhớ chỗ phát ra tiếng động rồi vồ vào đó', wildHear: 'Nghe xem... Chuột ở đâu?', wildPounce: 'Vồ lấy!', wildAgain: 'Mình thử lại nhé!', wildStill: 'Đừng cử động!', wildSmell: 'Ngửi xem... Hạt dẻ ở đâu?', wildWhere: 'Chạm đúng chỗ và đào!', wildJump: 'Nhảy!', wildTracks: 'Đi theo dấu chân nhỏ',
+    wild_topla: 'Dùng tay điều hướng và nhặt thức ăn', wild_kac: 'Khi chim lao xuống, hãy né sang bên kia', wild_atla: 'Đến chỗ trống, giơ tay lên để nhảy', wild_bul: 'Đi theo đường có dấu chân nhỏ và sáng', wild_koru: 'Chạm vào con vật để đuổi chúng đi', wild_kur: 'Nhặt đồ làm tổ, tránh chạm vào rác', wild_firtina: 'Nhảy qua khúc gỗ, né cành cây rơi', wild_kaz: 'Nhớ chỗ mùi thơm bay lên rồi đào', wild_saklan: 'Khi con vật nhìn, đừng cử động', wild_son: 'Nhảy, né, nhặt và chạy về nhà', wild_yakala: 'Chạy theo châu chấu, đến gần thì nhảy', wild_oyuncak: 'Nhặt đồ chơi, tránh chai và lon', wild_dinle: 'Nhớ chỗ phát ra tiếng động rồi vồ vào đó', wildHear: 'Nghe xem... Chuột ở đâu?', wildPounce: 'Vồ lấy!', wild_tunel: 'Đến ngã rẽ, vào lỗ có ánh sáng', wild_cit: 'Tìm chỗ trống ở mỗi hàng rồi chạy qua', wild_vur: 'Chạm vào con vật, thỏ sẽ giậm chân', wildLight: 'Chạy về phía ánh sáng!', wildAgain: 'Mình thử lại nhé!', wildStill: 'Đừng cử động!', wildSmell: 'Ngửi xem... Hạt dẻ ở đâu?', wildWhere: 'Chạm đúng chỗ và đào!', wildJump: 'Nhảy!', wildTracks: 'Đi theo dấu chân nhỏ',
     versions: {
       squirrel: { '1-1': '1-1 Hạt dẻ đầu tiên', '1-2': '1-2 Bóng chim ưng', '1-3': '1-3 Chuyền cành', '1-4': '1-4 Sóc con bị lạc', '1-5': '1-5 Bảo vệ tổ', '2-1': '2-1 Chiếc tổ mới', '2-2': '2-2 Cơn bão lớn', '2-3': '2-3 Dưới lớp tuyết', '2-4': '2-4 Chuyến đi đầu tiên', '2-5': '2-5 Cuộc chạy trốn' },
       fox: { '1-1': '1-1 Bữa tối', '1-2': '1-2 Săn châu chấu', '1-3': '1-3 Cây đổ', '1-4': '1-4 Cáo con bị lạc', '1-5': '1-5 Bảo vệ hang', '2-1': '2-1 Đi tìm đồ chơi', '2-2': '2-2 Bóng đại bàng', '2-3': '2-3 Tiếng động dưới tuyết', '2-4': '2-4 Rừng của linh miêu', '2-5': '2-5 Chó sói đến rồi' },
+      rabbit: { '1-1': '1-1 Bữa sáng trên đồng cỏ', '1-2': '1-2 Đường hầm dưới đất', '1-3': '1-3 Chim ưng đến rồi', '1-4': '1-4 Vườn bắp cải', '1-5': '1-5 Bảo vệ hang', '2-1': '2-1 Chiếc giường êm', '2-2': '2-2 Lạc trong đường hầm', '2-3': '2-3 Bão trong rừng', '2-4': '2-4 Dưới ánh trăng', '2-5': '2-5 Chuyến chạy lớn' },
       depot: { kolay: 'Dễ: từ 7 tuổi', orta: 'Vừa: từ 9 tuổi', zor: 'Khó: từ 11 tuổi', iki: 'Hai người chơi' },
       chess: { s1: 'Cấp 1: từ 7 tuổi', s2: 'Cấp 2', s3: 'Cấp 3', s4: 'Cấp 4', s5: 'Cấp 5', iki: 'Hai người chơi' },
       checkers: { kolay: 'Robot dễ, bàn nhỏ: từ 6 tuổi', orta: 'Robot vừa: từ 8 tuổi', zor: 'Robot khó: từ 10 tuổi', iki: 'Hai người chơi' },
@@ -883,6 +885,12 @@ export default {
     fox: {
       name: 'Chuyện của cáo', how: 'Hóa thân thành cáo: khám phá đêm và bảo vệ các con',
       about: 'Bạn nhìn khu rừng bằng đôi mắt của cáo: trong nắng chiều, dưới ánh trăng và giữa tuyết. Đôi chân trên màn hình đi theo tay bạn. Bạn nhặt mâm xôi, vồ châu chấu, lắng nghe chuột dưới tuyết, trốn linh miêu và bảo vệ hang. Có hai thế giới, mỗi nơi năm câu chuyện, từ 1-1 đến 2-5.',
+      steps: ['Chọn một câu chuyện. Lần đầu chơi, hãy bắt đầu từ 1-1.', 'Đọc truyện một mình hoặc cùng người lớn, rồi chạm vào mũi tên.', 'Đưa tay sang trái, sang phải để điều hướng. Giơ tay lên để nhảy.', 'Hết truyện, truyện tiếp theo tự bắt đầu. Nếu hết tim, chỉ truyện đó chơi lại.'],
+      tips: ['Để tay thoải mái ở giữa màn hình, chỉ cần cử động nhỏ.', 'Nhảy xong hãy hạ tay xuống, nếu không lần nhảy sau sẽ chậm hơn.', 'Mũi tên vàng chỉ hướng bạn có thể né.', 'Bạn có thể dùng cả hai tay, mỗi chân sóc theo một tay.'],
+    },
+    rabbit: {
+      name: 'Chuyện của thỏ', how: 'Hóa thân thành thỏ: chạy trong hầm và bảo vệ các con',
+      about: 'Bạn nhìn đồng cỏ đầy hoa và những đường hầm dưới đất bằng đôi mắt của thỏ. Đôi chân trên màn hình đi theo tay bạn. Bạn nhặt cỏ ba lá, tìm ánh sáng trong hầm, chạy giữa các hàng bắp cải, trốn cáo và bảo vệ hang. Có hai thế giới, mỗi nơi năm câu chuyện, từ 1-1 đến 2-5.',
       steps: ['Chọn một câu chuyện. Lần đầu chơi, hãy bắt đầu từ 1-1.', 'Đọc truyện một mình hoặc cùng người lớn, rồi chạm vào mũi tên.', 'Đưa tay sang trái, sang phải để điều hướng. Giơ tay lên để nhảy.', 'Hết truyện, truyện tiếp theo tự bắt đầu. Nếu hết tim, chỉ truyện đó chơi lại.'],
       tips: ['Để tay thoải mái ở giữa màn hình, chỉ cần cử động nhỏ.', 'Nhảy xong hãy hạ tay xuống, nếu không lần nhảy sau sẽ chậm hơn.', 'Mũi tên vàng chỉ hướng bạn có thể né.', 'Bạn có thể dùng cả hai tay, mỗi chân sóc theo một tay.'],
     },

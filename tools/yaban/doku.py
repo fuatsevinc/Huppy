@@ -19,6 +19,34 @@ def ground(k, path):   # döşenebilir: kenardaki yaprak karşı kenarda da çiz
         m = 60000; P = np.c_[R.uniform(0, 6, (m, 2)), np.full(m, .02)]; P = np.concatenate([P + A([dx, dy, 0]) for dx in (-6, 0, 6) for dy in (-6, 0, 6)]); P = P[(P[:, 0] > -.4) & (P[:, 0] < 6.4) & (P[:, 1] > -.4) & (P[:, 1] < 6.4)]; D = np.c_[np.sin(P[:, 0] * 91 + P[:, 1] * 57) * .6, np.cos(P[:, 0] * 73 - P[:, 1] * 87) * .6, np.ones(len(P))]
         t = np.linspace(0, 1, 4)[None, :, None]; hairs(P[:, None] + D[:, None] * t * .3, A([.10, .17, .025]) * (1 + .5 * np.sin(P[:, 0] * 41 + P[:, 1] * 33)[:, None]), np.full(len(P), .007), furmat())
     c = camera((3, 3, 20), (3, 3.0001, 0), 30); c.data.type = 'ORTHO'; c.data.ortho_scale = 6; c.rotation_euler = (0, 0, 0); render(path)
+def flower(p, s, petal, heart, n=9, red=False):   # papatya ya da gelincik çiçeği
+    p = A(p, float); a0 = R.uniform(0, 6.28); L = .055 * s; V, F, C = [], [], []
+    for i in range(n): a = a0 + i / n * 6.283; d = A([math.cos(a), math.sin(a), .25]); q = A([-math.sin(a), math.cos(a), 0]); w = L * (.80 if red else .26); b = len(V); e = 9; V += [p + d * L * (.15 + 1.2 * k / e) + s_ * q * w * math.sin(math.pi * min(1, (k / e) ** .7 * .97 + .02)) + A([0, 0, L * (.35 if red else .1) * (k / e) ** 2]) for k in range(e + 1) for s_ in (-1, 0, 1)]; F += [(b + k * 3 + j, b + k * 3 + j + 1, b + k * 3 + j + 4, b + k * 3 + j + 3) for k in range(e) for j in (0, 1)]; C += [A(petal) * R.uniform(.75, 1.1) * (.8 if j == 1 else 1) for k in range(e + 1) for j in range(3)]
+    mesh('cicek', A(V), F, A(C), PET[0]); sphere(p + A([0, 0, L * .12]), L * .34, PET[1] if red else PET[2], (1, 1, .6))
+PET = [None] * 3
+def petals(): PET[:] = [painted(.6, sss=.2), plain((.02, .015, .012), .7), plain((.75, .42, .02), .7)]
+def blades(P, h, lean, col, w=.007, seed=1):
+    r = np.random.default_rng(seed); n = len(P); D = np.c_[r.normal(0, lean, (n, 2)), np.ones(n)]; L = h * r.uniform(.45, 1.1, n); t = np.linspace(0, 1, 6)[None, :, None]; B = np.c_[D[:, :2] * 1.1, np.full(n, -.22)]; hairs(P[:, None] + (D[:, None] * t + B[:, None] * t * t) * L[:, None, None], A(col)[r.integers(len(col), size=n)] * [.5, .55, .35] * r.uniform(.5, 1.3, (n, 1)), np.full(n, w), furmat(), .12)
+GRASS = [(.10, .22, .025), (.15, .28, .035), (.22, .31, .05), (.07, .16, .02)]
+def lawn(path):   # çayırın zemini: kısa ot ve seyrek çiçek, döşenebilir
+    s = fresh(1024, 1024, 40, False); sky((1, .92, .78), .75); sun((.6, .35, -.7), 4.4, (1, .85, .62), 3); mesh('t', [(-1, -1, 0), (7, -1, 0), (7, 7, 0), (-1, 7, 0)], [(0, 1, 2, 3)], np.tile([.05, .07, .02], (4, 1)), painted(.95)); petals()
+    m = 95000; P = np.c_[R.uniform(0, 6, (m, 2)), np.zeros(m)]; r = np.random.default_rng(5); D = np.c_[r.normal(0, .55, (m, 2)), np.ones(m)]; L = r.uniform(.12, .30, m); c = A(GRASS)[r.integers(4, size=m)] * r.uniform(.6, 1.4, (m, 1)) * (1 + .3 * np.sin(P[:, :1] * 2 * np.pi / 3) * np.sin(P[:, 1:2] * 2 * np.pi / 2)); t = np.linspace(0, 1, 4)[None, :, None]; Q = P[:, None] + D[:, None] * t * L[:, None, None]
+    pts, cs = [], []
+    for dx in (-6, 0, 6):
+        for dy in (-6, 0, 6): k = (P[:, 0] + dx > -.4) & (P[:, 0] + dx < 6.4) & (P[:, 1] + dy > -.4) & (P[:, 1] + dy < 6.4); pts.append(Q[k] + A([dx, dy, 0])); cs.append(c[k])
+    hairs(np.concatenate(pts), np.concatenate(cs), np.full(sum(map(len, pts)), .009), furmat(), .2)
+    for i in range(46): x, y = R.uniform(.2, 5.8, 2); flower((x, y, .28), R.uniform(.9, 1.5), [(.85, .84, .78), (.78, .55, .03), (.50, .30, .70)][i % 3], None, 9 if i % 3 == 0 else 5)
+    c = camera((3, 3, 20), (3, 3.0001, 0), 30); c.data.type = 'ORTHO'; c.data.ortho_scale = 6; c.rotation_euler = (0, 0, 0); render(path)
+def tufts(path):   # yol kenarındaki ot kümeleri, 2×2: ot, papatya, gelincik, uzun ot
+    fresh(1024, 1024, 48); sky((1, .92, .78), .7); sun((.3, -.9, -.6), .9, (1, .84, .6), 4); sun((-.2, .9, -.5), 2.8, (1, .85, .62), 10); petals()
+    for q in range(4):
+        cx, cz = (q % 2) * 4 - 2, (q // 2) * 4 - 2; n = 1500; r = np.random.default_rng(q + 3); P = np.c_[np.clip(r.normal(0, .62, n), -1.5, 1.5) + cx, r.normal(0, .25, n), np.full(n, cz - 1.9)]; blades(P, [2.1, 1.7, 1.8, 3.0][q], .22, GRASS if q != 3 else [(.24, .30, .06), (.38, .34, .12), (.14, .22, .03)], .014, q + 1)
+        for i in range([0, 13, 8, 0][q]):
+            x = cx + R.uniform(-1.3, 1.3); z = cz - 1.9 + R.uniform(1.2, 2.4); y = R.uniform(-.5, -.2); esya.rough_mesh([bone((x * .9 + cx * .1, y, cz - 1.9), (x, y, z), .016, .012, (.12, .22, .04))], .008, painted(.7)); before = set(bpy.data.objects); flower((0, 0, 0), 3.6 if q == 1 else 4.6, (.86, .85, .80) if q == 1 else (.70, .035, .015), None, 12 if q == 1 else 5, q == 2); e = bpy.data.objects.new('c', None); bpy.context.collection.objects.link(e)
+            for o in set(bpy.data.objects) - before: 
+                if o is not e: o.parent = e
+            e.location = (x, y, z); e.rotation_euler = (R.uniform(.7, 1.3), R.uniform(-.4, .4), 0)
+    c = camera((0, -12, 0), (0, 0, 0)); c.data.type = 'ORTHO'; c.data.ortho_scale = 8; render(path)
 def bark(path):
     n = 1024; fx, fy = np.meshgrid(np.fft.fftfreq(n) * n, np.fft.fftfreq(n) * n)
     def noi(sx, sy, p, seed): r = np.random.default_rng(seed); f = np.sqrt((fx / sx) ** 2 + (fy / sy) ** 2); a = np.fft.ifft2(np.fft.fft2(r.normal(size=(n, n))) * (1 / (1 + f ** p))).real; return (a - a.mean()) / a.std()
@@ -85,5 +113,7 @@ if __name__ == '__main__':
     k, *r = sys.argv[1:]
     if k == 'zemin': ground(*r)
     if k == 'kabuk': bark(*r)
+    if k == 'cayir': lawn(*r)
+    if k == 'otlar': tufts(*r)
     if k == 'dal': twigs(*r)
     if k == 'uzak': far(r[0], r[1], int(r[2]) if len(r) > 2 else 2048)

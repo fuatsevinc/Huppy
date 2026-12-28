@@ -97,6 +97,33 @@ def slipper():
     sole = rough_mesh(base, .014, painted(.85), .006, 30); up = rough_mesh(sum(arch, []) + cap, .014, painted(.9), .004, 40, lambda v, n, c: c * (1 + .25 * np.sin(v[:, 1] * 60)[:, None] * np.sin(v[:, 0] * 60)[:, None])); f = Animal(fluff, 16000, .003, .012, None, None, 3, .9); e = bpy.data.objects.new('k', None); bpy.context.collection.objects.link(e)
     for o in [sole, up] + f.objs: o.parent = e
     e.rotation_euler = (.35, 0, 2.5); camera((0, -5, 1.9), (0, 0, .10), 21)
+def clover():   # dört yapraklı yonca
+    V, F, C = [], [], []; n, k = 26, 13
+    for q in range(4):
+        b = len(V); a = q * 1.571 + .785; d, s = A([math.cos(a), math.sin(a)]), A([-math.sin(a), math.cos(a)])
+        for i in range(n):
+            for j in range(k): u = i / (n - 1); v = j / (k - 1) * 2 - 1; w = .47 * math.sin(math.pi * min(1, u * .92 + .04)) ** .75; y = .06 + u * (.86 - .13 * math.exp(-(v / .22) ** 2)); xy = d * y + s * v * w; V.append((xy[0], .10 * math.sin(y * 3) - .16 * abs(v) * w, xy[1])); pale = math.exp(-((u - .55 - .10 * abs(v)) / .055) ** 2); C.append((A([.07, .22, .03]) * (1 + .2 * math.sin(abs(v) * 30 + u * 20)) * (1.3 if j == k // 2 else 1)) * (1 - pale * .55) + A([.42, .55, .28]) * pale * .55)
+        F += [(b + i * k + j, b + i * k + j + 1, b + i * k + k + j + 1, b + i * k + k + j) for i in range(n - 1) for j in range(k - 1)]
+    mesh('yonca', V, F, A(C), painted(.45)); rough_mesh(chain([(0, 0, 0), (.06, .05, -.6), (.22, .05, -1.15)], [.035, .035, .045], (.12, .26, .05)), .01, painted(.5)); camera((0, -5, .5), (.03, 0, -.12), 25)
+def carrot():
+    o = rough_mesh([bone((0, 0, .35), (0, 0, -.55), .30, .15, (.75, .20, .015)), bone((0, 0, -.55), (.03, 0, -1.05), .15, .02, (.75, .20, .015), k=.05), ball((0, 0, .38), (.30, .30, .16), (.66, .20, .02))], .013, painted(.45), .004, 16, lambda v, n, c: c * (1 - .38 * np.clip(np.sin(v[:, 2] * 34 + 2 * np.sin(np.arctan2(v[:, 1], v[:, 0]) * 2)) - .72, 0, 1)[:, None] * 3)); R = np.random.default_rng(3); P = []
+    for i in range(1500): s = R.integers(13); a = s * 2.4; L = .75 + .25 * math.sin(s * 5); t0 = R.uniform(.25, 1); d = A([math.cos(a) * .42, math.sin(a) * .42, 1.]); b = A([0, 0, .48]) + d * L * t0; e = R.normal(0, 1, 3); e /= np.linalg.norm(e); P.append(b + (e * .75 + d * .6) * R.uniform(.05, .17) * np.linspace(0, 1, 4)[:, None])
+    h = [hairs(A(P), A([.09, .24, .03]) * R.uniform(.6, 1.4, (len(P), 1)), np.full(len(P), .012), furmat(), .4), rough_mesh([bone((0, 0, .45), (math.cos(s * 2.4) * .42 * .75, math.sin(s * 2.4) * .42 * .75, .48 + .75), .028, .014, (.14, .30, .05)) for s in range(13)], .012, painted(.5))]; e = bpy.data.objects.new('k', None); bpy.context.collection.objects.link(e)
+    for q in [o] + h: q.parent = e
+    e.rotation_euler = (.15, .55, 0); camera((0, -5, .3), (.08, 0, .12), 31)
+def straw(col=(.42, .29, .11), n=2600, L=(.5, 1.15), w=.012, wild=.35, squash=.34):
+    R = np.random.default_rng(6); a = R.uniform(0, 6.283, n); r = np.sqrt(R.random(n)) * .62; P = np.c_[r * np.cos(a), r * np.sin(a), R.normal(0, squash * .5, n) * (1 - r)]; b = R.uniform(0, 6.283, n); D = np.c_[np.cos(b), np.sin(b), R.normal(0, wild, n)]; t = np.linspace(-.5, .5, 7)[None, :, None]; K = np.c_[-np.sin(b), np.cos(b), np.full(n, -.7)] * R.uniform(-.2, .6, n)[:, None]; hairs(P[:, None] + (D[:, None] * t + K[:, None] * t * t) * R.uniform(*L, n)[:, None, None], A(col) * R.uniform(.45, 1.35, (n, 1)), np.full(n, w), furmat(), .5); camera((0, -5, 1.3), (0, 0, -.02), 27)
+def fluffball(): Animal([ball((0, 0, 0), (.42, .36, .30), (.62, .54, .45), .20, (1, .3, .4)), ball((.26, -.08, .08), (.24, .22, .2), (.50, .41, .32), .18, (.2, -1, .6), .1), ball((-.27, -.05, -.02), (.24, .2, .2), (.72, .66, .58), .18, (-1, .2, .5), .1)], 70000, .0024, .016, None, None, 4, .9); camera((0, -5, .9), (0, 0, .02), 17)
+def cabbage():   # bahçedeki lahana sırası
+    R = np.random.default_rng(9); m = painted(.5, sss=.1)
+    for c in (-.62, .62):
+        s0 = R.uniform(.92, 1.08); rough_mesh([ball((c, 0, .40), (.33 * s0, .33 * s0, .32), (.20, .34, .09))], .012, painted(.45), .004, 14, lambda v, n, c_: c_ * (1 + .30 * np.sin(np.arctan2(v[:, 1], v[:, 0] - c) * 9 + v[:, 2] * 14)[:, None] ** 8))
+        for i in range(26):
+            lay = i / 25; a = i * 2.39996; el = 1.62 - lay * 1.45; Ln = (.62 + lay * .20) * s0; n = 16; k = 15; V, C = [], []
+            for p in range(n):
+                for q in range(k): u = p / (n - 1); v = q / (k - 1) * 2 - 1; w = Ln * .72 * math.sin(math.pi * (.12 + .80 * u)) ** .6; rr = .10 + .34 * math.sin(min(1.57, u * 2.0)) * s0 + lay * .30 * u * u; z = .05 + Ln * (u * math.sin(el) * 1.05) - lay * .10 * u * u; ruf = .035 * math.sin(v * 17 + i) * u ** 2 * (.4 + abs(v)); x0, y0 = rr * math.cos(a), rr * math.sin(a); curl = -.22 * v * v * w; V.append((c + x0 - math.sin(a) * v * w + math.cos(a) * (curl + ruf), y0 + math.cos(a) * v * w + math.sin(a) * (curl + ruf), z + ruf)); vein = math.exp(-(v / .05) ** 2) + .45 * max(0, math.sin(abs(v) * 13 - u * 11)) ** 8; col = A([.13, .27, .07]) * (1 - lay) + A([.055, .17, .065]) * lay; C.append(col * (1 + .15 * R.random()) + A([.22, .28, .14]) * vein * .6)
+            mesh('yaprak', V, [(p * k + q, p * k + q + 1, p * k + k + q + 1, p * k + k + q) for p in range(n - 1) for q in range(k - 1)], A(C), m)
+    rough_mesh([ball((0, 0, -.06), (1.25, .55, .16), (.09, .05, .03))], .03, painted(.95, bump=.8, scale=12), .03, 9); camera((0, -8, 1.7), (0, 0, .36), 20)
 def nest():
     # Kovuktaki yuva: üç yavru, kuru ot ve yandan gelen ışık.
     bpy.context.scene.render.film_transparent = False; [bpy.data.objects.remove(o) for o in list(bpy.data.objects) if o.type == 'LIGHT']; sky((.5, .25, .12), .035); R = np.random.default_rng(8)
@@ -107,4 +134,4 @@ def nest():
     m = 30000; a = R.uniform(0, 6.283, m); r = np.sqrt(R.random(m)) * 1.75; P = np.c_[r * np.cos(a), r * np.sin(a) * .9 + .2, -.16 + .22 * np.clip(r - .9, 0, 1) + R.uniform(-.08, .06, m)]; b = a + 1.57 + R.normal(0, .7, m); D = np.c_[np.cos(b), np.sin(b), R.normal(.12, .3, m)]; t = np.linspace(0, 1, 5)[None, :, None]; hairs(P[:, None] + D[:, None] * t * R.uniform(.12, .42, m)[:, None, None] + A([0, 0, -.12]) * t * t, A([.20, .115, .04]) * R.uniform(.3, 1.4, (m, 1)), np.full(m, .0065), furmat(), .5)
     sq.squirrel(True, 90000, 1).place((0, -.35, -.05), (0, 0, .06), .86); sq.squirrel(True, 70000, 2).place((-.92, .22, -.03), (0, 0, .45), .72); sq.squirrel(True, 70000, 3).place((.9, .25, -.03), (0, 0, -.4), .74)
     l = bpy.data.lights.new('i', 'SPOT'); l.energy = 5200; l.color = (1, .62, .30); l.spot_size = .55; l.shadow_soft_size = .25; o = bpy.data.objects.new('i', l); bpy.context.collection.objects.link(o); o.location = (2.6, -1.2, 5.6); o.rotation_euler = (Vector((0, -.2, .7)) - o.location).to_track_quat('-Z', 'Y').to_euler(); area((-2, -4.5, 2.2), (0, 0, .8), 95, 2, (1, .72, .5)); area((0, 2, 3.2), (0, 0, 1), 25, 1, (1, .55, .28)); camera((0, -6.0, 1.75), (0, 0, .85), 33, (5.4, 1.6))
-THINGS = dict(findik=nut, palamut=acorn, yosun=mossball, dal=twig, yaprak=oak, sise=bottle, teneke=can, kutuk=log, kaya=rock, engeldal=lowbranch, tumsek=mound, yuva=nest, bogurtlen=berry, elma=apple, cekirge=hopper, fare=mouse, tuy=plume, top=toyball, terlik=slipper)
+THINGS = dict(findik=nut, palamut=acorn, yosun=mossball, dal=twig, yaprak=oak, sise=bottle, teneke=can, kutuk=log, kaya=rock, engeldal=lowbranch, tumsek=mound, yuva=nest, bogurtlen=berry, elma=apple, cekirge=hopper, fare=mouse, tuy=plume, top=toyball, terlik=slipper, yonca=clover, havuc=carrot, kuruot=straw, yumak=fluffball, lahana=cabbage)
