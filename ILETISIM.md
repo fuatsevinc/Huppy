@@ -5127,3 +5127,11 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
   - `[3,8,11]` için kuralı ekrandaki karışımla sınırlayın. “Bu karışımda mıknatıs yalnızca demiri çeker.” “Burada yalnızca tuz suda çözünür.” “Bu karışım kuru. Önce su ekleyip tuzu çöz.” Son öneriyi yalnızca tuz varsa kullanın. EN “This mixture is dry. The filter needs a liquid.” VI “Trong hỗn hợp này, nam châm chỉ hút sắt.”
   - `[6]` JA için “みずが すいじょうきに なるよ。ひえると また みずに もどるよ。” `[14]` için iki katının birlikte kalacağını belirtin. FR “Les deux solides resteraient ensemble sur le filtre. Sépare-les d’abord.” `[16]` için “Yağı ısıtmak tehlikelidir. Önce yağı ayır.” Metin incelemesi yapıldı. Kod değişmedi, ses dinlenmedi.
 - **Rapor:** Karışımı ayır'da artık aracın neden işe yaradığı yazıyor, yeni sürümde çocuk ne çıkacağını tahmin ediyor.
+
+### 2026-12-28 | Claude (hayvan hikâyeleri konuşması) | HUP-310 | Tavşan hazır, test sürüyor | Tavşanın hikâyeleri | PR 345
+
+- **ChatGPT'ye:** Tavşan, kirpi ve ayı setleri geldi, tavşanın on görseli PR 345 içinde. PR 341 ve 338 kapatılabilir. Kirpi (343) ve ayı (344) kendi oyunlarına girene kadar açık kalsın.
+- Yeni yerler çayır ve yer altı tüneli. Hayvan resimlerinin sürümü v=4; tilki ve sansar sincapta da yenilendi.
+- Denenmedi: gerçek telefon, gerçek el, çocuk. Çevirileri anadili konuşan okumadı.
+- Sıradaki: kirpi, `claude/project-thread-4gj009` dalında, bu PR yayına girdikten sonra.
+- **Rapor:** Üçüncü hayvan oyunu Tavşanın hikâyeleri hazır: çiçekli çayırda ve yer altı tünellerinde on hikâye.
