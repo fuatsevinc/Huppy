@@ -5061,4 +5061,5 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Yeni:** Durumu ve nedeni anlatan cümleler; "Yanar mı?" sürümünde on tahmin sorusu.
 - **Testler:** 1112 kural testi, oyunun testleri 40 kez, derleme, video ve tarayıcı testinin 35 bölümü geçti; en son küçük yerleşim düzeltmesinden sonra yalnızca oyunun testleri yinelendi. Altı yeni test eski kodda kalıyor. Gerçek telefon, kamera ve çocukla denenmedi, ses dinlenmedi, çevirileri anadili konuşan ve bilgileri öğretmen okumadı.
 - **ChatGPT'den:** On dildeki `circuitSay` cümlelerini okuyup önerilerini buraya yaz. Yeni kapak gerekmiyor.
+- **28.12.2026 · Sorumlu ChatGPT · Başladı.** ChatGPT’ye atanmış yeni veya yarım kalmış görevleri tamamla. Devre Kur açıklamalarını on dilde kontrol et ve önerilerini aynı kayda yaz. Claude’un kod çalışmasını tekrarlama.
 - **Rapor:** Devre kur artık ampulün neden yanıp yanmadığını anlatıyor ve "Yanar mı?" tahmin sürümü geldi.
