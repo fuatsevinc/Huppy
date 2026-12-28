@@ -23,9 +23,11 @@ def feather(m, a, d, up, L, w, c1, c2, bands, tipc=None):   # a: kök, d: yön, 
     F = [(i * 5 + j, i * 5 + j + 1, i * 5 + j + 6, i * 5 + j + 5) for i in range(n - 1) for j in range(4)]; return mesh('telek', V, F, A(C), m)
 HAWK = dict(back=(.075, .035, .016), band=(.30, .18, .09), chest=(.55, .40, .26), streak=(.12, .05, .02), beak=(.03, .03, .035), cere=(.7, .42, .03), iris=(.62, .30, .02), tail=(.32, .13, .05))
 EAGLE = dict(back=(.040, .021, .012), band=(.13, .075, .035), chest=(.075, .038, .018), streak=(.20, .11, .04), beak=(.03, .03, .035), cere=(.72, .46, .04), iris=(.45, .20, .02), tail=(.42, .36, .28), nape=(.40, .22, .07))
+OWL = dict(back=(.17, .085, .035), band=(.42, .27, .13), chest=(.62, .47, .30), streak=(.16, .07, .025), beak=(.55, .47, .22), cere=(.55, .45, .25), iris=(.03, .015, .01), tail=(.36, .20, .09), nape=(.34, .19, .085), disc=(.60, .43, .27))
 def bird(o, flap=0, count=50000, seed=4):   # öne, aşağı doğru süzülen yırtıcı kuş
     B, D, H, K = A(o['back']), A(o['band']), A(o['chest']), A(o['streak']); paint = lambda P, c: c + (K - c) * (np.clip(noise(P * [1, 1, .45], 34) * 2.2 - .5, 0, 1) * (P[:, 1] < .1) * (P[:, 2] < 1.18) * .85)[:, None]
     p = [ball((0, .15, .8), (.21, .5, .2), H, .05, (0, 1, 0)), ball((0, .1, .92), (.2, .45, .16), B, .05, (0, 1, 0), .05), ball((0, -.42, .98), (.135, .16, .135), A(o.get('nape', B * 1.5)), .035, (0, 1, 0), .1), ball((0, -.45, .9), (.10, .12, .08), H, .03, (0, 1, 0), .05)]
+    if 'disc' in o: p[2:] = [ball((0, -.42, .95), (.235, .20, .215), A(o['nape']), .05, (0, 1, 0), .1), ball((0, -.50, .85), (.20, .10, .13), A(o['disc']), .03, (0, .3, 1), .04)]   # baykuş: iri, yuvarlak baş
     p += mirror([bone((.12, 0, .92), (.6, -.12, .95 + flap * .3), .1, .06, B, .05, (0, 1, 0)), bone((.6, -.12, .95 + flap * .3), (1.12, .02, .95 + flap * .75), .06, .025, B, .045, (0, 1, 0)), bone((.08, .1, .68), (.1, -.12, .5), .09, .045, H, .05)])
     a = Animal(p, count, .0045, .02, paint, None, seed); m = painted(.55); up = A([0, 0, 1.])
     for s in (1, -1):
@@ -35,6 +37,11 @@ def bird(o, flap=0, count=50000, seed=4):   # öne, aşağı doğru süzülen y�
         for r, L in ((0, .3), (1, .2)):
             for i in range(20): u = i / 19; q = A([.12 + u * .95, -.02 - math.sin(u * 3.1) * .1 - r * .03, .915 - r * .02 + flap * (.3 * min(1, u * 2) + .45 * max(0, u - .5) * 1.6)]); a.objs.append(feather(m, q * X, A([.12 + u * .5, 1, 0]) * X, up, L, .045, H * .8, K, 1.5))
         for i in range(4): an = -.5 + i * .33; f = A([.1, -.14, .48]); c = [f, f + A([math.sin(an) * .07, -.09, .02]), f + A([math.sin(an) * .12, -.15, -.03])]; a.objs += [Animal(chain([x * X for x in c], [.022, .017, .012], o['cere'], fur=0), 0, step=.008, skin=1).obj, Animal([bone(c[2] * X, (c[2] + A([0, -.045, -.055])) * X, .014, .002, (.01, .01, .01), 0)], 0, step=.006, skin=1).obj]
+        if 'disc' in o:
+            c0 = A([s * .092, -.555, .775]); a.objs += [sphere(tuple(c0), .050, plain(o['iris'], .04, Coat_Weight=1.))]
+            for i in range(26): an = i * .2417; e = A([math.cos(an), 0, 0]) + math.sin(an) * A([0, .78, -.62]); q = c0 + e * .062 + A([0, .012, .012]); a.objs.append(feather(m, q, e + A([0, .10, .12]), A([0, -.62, -.78]), .085, .022, A(o['disc']), D, 2, D))
+            continue
         a.objs += [sphere((s * .088, -.525, 1.015), .032, plain(o['iris'], .05, Coat_Weight=1.)), sphere((s * .1, -.542, 1.016), .019, plain((.003, .003, .003), .05))]; a.objs.append(Animal([bone((s * .05, -.56, 1.055), (s * .125, -.45, 1.05), .017, .02, B, 0)], 0, step=.008, skin=1).obj)
     for i in range(9): an = (i - 4) * .13; a.objs.append(feather(m, (math.sin(an) * .1, .55, .82), (math.sin(an), 1, -.05), up, .6, .07, A(o['tail']), B, 3.5, D))
+    if 'disc' in o: a.objs.append(Animal([bone((0, -.585, .765), (0, -.625, .690), .026, .006, o['beak'], 0)], 0, step=.006, skin=1).obj); return a
     a.objs += [Animal([bone((0, -.54, .975), (0, -.62, .97), .05, .036, o['cere'], 0), bone((0, -.62, .968), (0, -.675, .93), .034, .018, o['beak'], 0), bone((0, -.675, .93), (0, -.672, .885), .016, .003, o['beak'], 0)], 0, step=.007, skin=1).obj]; return a
