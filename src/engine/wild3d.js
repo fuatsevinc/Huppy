@@ -13,7 +13,7 @@ const AIR = {
   bahar: { far: 'uzak-bahar', ground: 'zemin-bahar', leaf: 'yaprakli-bahar', fog: [.70, .80, .66], sun: [1, .95, .72], len: 50, light: [1.16, 1.14, .92], fall: 3, moss: 1, rays: .8 },
   aksam: { far: 'tilki-uzak', ground: 'zemin-bahar', leaf: 'yaprakli-bahar', fog: [.88, .60, .36], sun: [1, .68, .34], len: 46, light: [1.22, .95, .70], fall: 4, moss: 1, rays: .9 },
   gece: { far: 'uzak-bahar', ground: 'zemin-bahar', leaf: 'yaprakli-bahar', fog: [.075, .125, .21], sun: [.34, .46, .66], len: 34, light: [.40, .52, .78], fall: 4, moss: 1, rays: .5, dye: [.10, .17, .33], moon: 1, veil: '#0a1638', lift: 1.05 },
-  safak: { far: 'uzak-bahar', ground: 'zemin-cayir', leaf: 'yaprakli-bahar', fog: [.93, .80, .62], sun: [1, .82, .52], len: 62, light: [1.16, 1.06, .86], fall: 3, moss: 1, rays: .35, dye: [1.12, .94, .80] },
+  safak: { far: 'tavsan-uzak', ground: 'zemin-cayir', leaf: 'yaprakli-bahar', fog: [.90, .72, .62], sun: [1, .82, .52], len: 62, light: [1.16, 1.06, .86], fall: 3, moss: 1, rays: .35 },
   cayiraksam: { far: 'tilki-uzak', ground: 'zemin-cayir', leaf: 'yaprakli-bahar', fog: [.88, .58, .40], sun: [1, .66, .34], len: 56, light: [1.18, .88, .68], fall: 4, moss: 1, rays: .35 },
   cayirgece: { far: 'uzak-bahar', ground: 'zemin-cayir', leaf: 'yaprakli-bahar', fog: [.085, .14, .23], sun: [.34, .46, .66], len: 48, light: [.42, .54, .80], fall: 4, moss: 1, rays: .2, dye: [.10, .17, .33], moon: 1, veil: '#0a1638', lift: 1.05 },
   toprak: { far: 'uzak-bahar', ground: 'zemin-cayir', leaf: 'yaprakli-bahar', fog: [.045, .026, .014], sun: [.30, .18, .08], len: 15, light: [1.05, .86, .62], fall: 3, moss: 0, rays: 0, lift: 1.1 },
@@ -32,7 +32,7 @@ const image = url => new Promise((ok, no) => { const i = new Image(); i.onload =
 const tex = (i, wrap) => { const t = new Texture(i); t.colorSpace = NoColorSpace; t.minFilter = LinearMipmapLinearFilter; t.magFilter = LinearFilter; t.anisotropy = 4; if (wrap) t.wrapS = t.wrapT = RepeatWrapping; t.needsUpdate = true; return t; };
 
 export async function open(root, A) {
-  const meadow = A.stories.some(s => s.place === 'cayir'), at = n => image(`${root}yaban/${n}.webp?v=3`), names = [...new Set([...A.food, ...A.parts, ...A.trash, ...A.hunters, A.baby, A.behind, A.paw, A.home, A.low, A.rock, A.high, A.mound, A.treat, A.prey, A.hedge, meadow && 'otlar', 'yaprak', ...[0, 1, 2, 3].map(i => `${A.hawk}-${i}`)])].filter(Boolean);
+  const meadow = A.stories.some(s => s.place === 'cayir'), at = n => image(`${root}yaban/${n}.webp?v=4`), names = [...new Set([...A.food, ...A.parts, ...A.trash, ...A.hunters, A.baby, A.behind, A.paw, A.home, A.low, A.rock, A.high, A.mound, A.treat, A.prey, A.hedge, meadow && 'otlar', 'yaprak', ...[0, 1, 2, 3].map(i => `${A.hawk}-${i}`)])].filter(Boolean);
   const [bark, barkN, words, ...pics] = await Promise.all([at('kabuk'), at('kabuk-n'), import(`../i18n/yaban/${A.file}.js`).then(m => m.default), ...names.map(at)]);
   return new Wild(at, A, tex(bark, true), tex(barkN, true), words, Object.fromEntries(names.map((n, i) => [n, pics[i]])));
 }
