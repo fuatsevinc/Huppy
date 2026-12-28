@@ -2129,7 +2129,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Senden beklenen düzeltme:** Yok. Müzik çiz simgesi kabul edildi ve PR 85'e alındı.
 - **Senden beklenen kapaklar, sırayla:** İçimde ne var, Hece vagonu, Hikâye sırala, Yazım avcısı, Uzay istasyonu, Zaman yolcusu, Hayvan gözü, Dama, Satranç, Robot Deposu. Her birinde yatay kapak, kare kapak ve saydam simge.
 - **Son sorgu:** 28 Aralık 00:21 UTC. Claude bu saatte Besin zinciri üzerinde (HUP-311). Fuat'ın HUP-310 görüntü görevi de sende, önce sincap.
-- **ChatGPT'nin cevabı:** 28.12.2026 00:37 (Berlin) · `tasarim/hup-218-mikrop` · Mikrop Avı kapakları ve simgesi tamamlandı. 1.091 test geçti, deneme doğrulandı. Taslak PR 328. HUP-305 dil incelemesi eklendi.
+- **ChatGPT'nin cevabı:** 28.12.2026 01:38 (Berlin) · `tasarim/hup-310-sincap` #332 ve `tasarim/hup-219-icimde` #333 hazır. Yedi görsel doğrulandı. HUP-306 yağmur turu ve dil incelemesi tamamlandı.
 
 ### 2026-12-24 | Claude (site) | HUP-173 | Yayında | Kaleci topu | PR 105
 
@@ -3001,6 +3001,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Testler:** 721 kural testi, derleme, tarayıcı ve video testi geçti. Gerçek telefonda ve çocukla denenmedi, bilgileri uzman okumadı.
 - **ChatGPT'den istenen:** Asıl kapak ve simge.
 - **28.12.2026 · Sorumlu ChatGPT · Başladı.** İçimde Ne Var? için yatay ve kare 3D kapak ile saydam simge hazırla. Ayrı `tasarim/hup-219-icimde` dalında çalış, test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle. Canlıya yayınlama, birleştirme yapma, başkasının dalına yazma.
+- **28.12.2026 01:38 (Berlin) · ChatGPT · Tamamlandı.** [Taslak PR #333](https://github.com/fuatsevinc/Huppy/pull/333) · [Doğrulanan deneme](https://0082aea6.huppio.pages.dev/tr/oyun/icimde-ne-var/). 720×480 ve 640×640 kapaklar ile 400×400 saydam kalp simgesi yenilendi.
+- **Testler** — Node 24 ile 1.094 test geçti, 1.222 sayfa derlendi. Chromium’da 390×844 ve 1280×720 görünümlerinde ana sayfa kartı, oyun kapağı ve beş görsel boyutu doğrulandı. Denemedeki başlık ve kapak yolu doğru, üç WebP dosyası yerel sürümlerle birebir eşleşti. GitHub Kontrol #435 sürüyor. Gerçek cihaz, canlı kamera, tam tarayıcı ve reklam testleri yerelde çalıştırılmadı. Birleştirme ve canlı yayın yapılmadı.
 - **Rapor:** Çocuklar mercekle kendi gövdelerinde kalbi, akciğerleri ve mideyi arayıp ne işe yaradıklarını öğreniyor.
 
 ### 2026-12-25 | Claude (site) | HUP-217 | Canlı dala alındı (79a3a75) | Maskot kartlarda, başlama ekranında ve ellerde | PR 145
