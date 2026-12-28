@@ -8,8 +8,9 @@ from PIL import Image, ImageEnhance
 HERE, OUT = Path(__file__).parent, Path(__file__).parents[2] / 'public' / 'yaban'
 SPRITES = {  # ad: çizilen kare, sitedeki uzun kenar
   'sincap-on': 640, 'sincap-arka': 512, 'tilki': 640, 'sansar': 640, **{f'sahin-{i}': 512 for i in range(4)}, 'pati': 640, 'findik': 256, 'palamut': 256, 'yosun': 256, 'dal': 256, 'yaprak': 256, 'sise': 256, 'teneke': 256, 'kutuk': 768, 'kaya': 512, 'engeldal': 768, 'tumsek': 512,
-  'yavru-tilki-on': 640, 'yavru-tilki-arka': 512, 'vasak': 640, 'porsuk': 640, 'kurt': 640, **{f'kartal-{i}': 512 for i in range(4)}, 'tilki-pati': 640, 'bogurtlen': 256, 'elma': 256, 'cekirge': 384, 'fare': 384, 'tuy': 256, 'top': 256, 'terlik': 256 }
-GPT = {'yavru-tilki-on', 'yavru-tilki-arka', 'vasak', 'porsuk', 'kurt', 'tilki-pati'}
+  'yavru-tilki-on': 640, 'yavru-tilki-arka': 512, 'vasak': 640, 'porsuk': 640, 'kurt': 640, **{f'kartal-{i}': 512 for i in range(4)}, 'tilki-pati': 640, 'bogurtlen': 256, 'elma': 256, 'cekirge': 384, 'fare': 384, 'tuy': 256, 'top': 256, 'terlik': 256,
+  'yonca': 256, 'havuc': 256, 'kuruot': 256, 'yumak': 256, 'lahana': 640 }
+GPT = {'yavru-tilki-on', 'yavru-tilki-arka', 'vasak', 'porsuk', 'kurt', 'tilki-pati', 'tilki', 'sansar', 'gelincik', 'tavsan-pati', 'yavru-tavsan-on', 'yavru-tavsan-arka'}
 SCENES = {'yuva': (1280, 960), 'kapak': (1080, 720), 'kapak-kare': (720, 720), 'tilki-yuva': (1280, 854), 'tilki-kapak': (1080, 720), 'tilki-kapak-kare': (720, 720)}   # yalnızca adı yazılınca
 def draw(name, path):
     from kit import fresh, golden, camera, render
@@ -35,7 +36,7 @@ def crop(src, name, side):
 if __name__ == '__main__':
     if len(sys.argv) > 2 and sys.argv[1] == '--ciz': sys.path.insert(0, str(HERE)); draw(sys.argv[2], sys.argv[3]); sys.exit()
     OUT.mkdir(parents=True, exist_ok=True); T = Path(tempfile.gettempdir()) / 'yaban'; T.mkdir(exist_ok=True); run = lambda *a: subprocess.run([sys.executable, *map(str, a)], check=True, stdout=subprocess.DEVNULL)
-    tex = {'kabuk': ('kabuk',), **{f'zemin-{k}': ('zemin', k) for k in ('guz', 'kis', 'bahar')}, **{f'yaprakli-{k}': ('dal', k) for k in ('guz', 'kis', 'bahar')}, **{f'uzak-{k}': ('uzak', k) for k in ('guz', 'firtina', 'kis', 'bahar')}}
+    tex = {'kabuk': ('kabuk',), 'zemin-cayir': ('cayir',), 'otlar': ('otlar',), **{f'zemin-{k}': ('zemin', k) for k in ('guz', 'kis', 'bahar')}, **{f'yaprakli-{k}': ('dal', k) for k in ('guz', 'kis', 'bahar')}, **{f'uzak-{k}': ('uzak', k) for k in ('guz', 'firtina', 'kis', 'bahar')}}
     for n in sys.argv[1:] or [*(t for t in tex if t != 'uzak-guz'), *(s for s in SPRITES if s not in GPT)]:
         p = T / f'{n}.png'
         if n in tex: run(HERE / 'doku.py', *tex[n], p)
@@ -44,7 +45,7 @@ if __name__ == '__main__':
         i = Image.open(p)
         if 'kapak' in n: i = i.convert('RGB').resize((640, 640) if 'kare' in n else (720, 480), Image.LANCZOS); i = ImageEnhance.Color(ImageEnhance.Contrast(i).enhance(1.18)).enhance(1.08); i.save(OUT.parent / 'kapaklar' / f"{'tilkinin' if 'tilki' in n else 'sincabin'}-hikayeleri{'-kare' if 'kare' in n else ''}.webp", quality=84, method=6); print(n, i.size); continue
         if n.startswith('uzak'): w, h = i.size; i = i.convert('RGB').crop((0, 0, w, round(h * .75)))
-        elif not n.startswith('yaprakli'): i = i.convert('RGB')
+        elif not n.startswith(('yaprakli', 'otlar')): i = i.convert('RGB')
         i.save(OUT / f'{n}.webp', quality=82, method=6)
         if n == 'kabuk': Image.open(T / 'kabuk-n.png').save(OUT / 'kabuk-n.webp', quality=80, method=6)
         print(n, i.size)

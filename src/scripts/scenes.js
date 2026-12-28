@@ -56,6 +56,7 @@ export const scenes = {
   sketch: ['#6a2bd0','#180833',''],
   squirrel: ['#e8832c','#5a2408','sincap'],
   fox: ['#2b3f7a','#0b1230','tilki'],
+  rabbit: ['#8fd14a','#2f6b1c','h-tavsan'],
   depot: ['#3a4a8c','#6d8fd0','ayi roket ordek robot-merhaba'],
   chess: ['#2a3f96','#0f8f98','robot-dusun'],
   checkers: ['#6b46d8','#148a9f','robot-dusun'],
@@ -424,6 +425,12 @@ export function paint(ctx, id, time, target) {
       const g=x.createLinearGradient(0,0,0,62); g.addColorStop(0,'#0b1434'); g.addColorStop(.7,'#35538f'); g.addColorStop(1,'#5f82b8'); x.fillStyle=g; x.fillRect(0,0,100,62); oval('#dfe9ff30',74,14,13); oval('#f3f6ff',74,14,8); oval('#cfd9ee',71.5,12.5,1.8); oval('#d6dff2',77,17,1.3); x.fillStyle='#14251f'; x.beginPath(); x.moveTo(0,62); x.lineTo(0,42); x.quadraticCurveTo(50,30,100,42); x.lineTo(100,62); x.fill();
       for(let i=0;i<6;i++) { const u=(time*.22+i/6)%1, s=i%2?1:-1, k=u*u; x.globalAlpha=Math.min(1,u*5); x.fillStyle='#0a1220'; x.fillRect(50+s*(6+k*62)-(1+k*7),-4,2+k*14,40+k*24); x.fillStyle='#16382f'; x.beginPath(); x.arc(50+s*(7+k*66),2+k*4,5+k*16,0,7); x.fill(); } x.globalAlpha=1;
       const hop=Math.abs(Math.sin(time*4)); draw('tilki',50+Math.sin(time*1.3)*12,45-hop*7,33,Math.sin(time*4)*.06); for(let i=0;i<9;i++) { const b=.5+.5*Math.sin(time*2.4+i*2.1), X=(i*23+time*3)%104-2, Y=22+(i*17)%34+Math.sin(time+i)*2; oval(`rgba(255,236,120,${(b*.3).toFixed(2)})`,X,Y,2.6); oval(`rgba(255,246,170,${b.toFixed(2)})`,X,Y,.8); } break;
+    }
+    case 'rabbit': {
+      // Tavşan çiçekli çayırda zıplar, otlar yanından geçer, yoncalar üstüne gelir.
+      const g=x.createLinearGradient(0,0,0,40); g.addColorStop(0,'#7cc7f2'); g.addColorStop(1,'#ffe9b8'); x.fillStyle=g; x.fillRect(0,0,100,62); oval('#fff3b080',76,13,11); oval('#fff6cf',76,13,6); x.fillStyle='#5f9f35'; x.beginPath(); x.moveTo(0,62); x.lineTo(0,34); x.quadraticCurveTo(25,25,52,33); x.quadraticCurveTo(78,26,100,34); x.lineTo(100,62); x.fill(); x.fillStyle='#8a6a3c'; x.beginPath(); x.moveTo(48,33); x.lineTo(52,33); x.lineTo(76,62); x.lineTo(24,62); x.fill();
+      for(let i=0;i<14;i++) { const u=(time*.25+i/14)%1, s=i%2?1:-1, k=u*u, X=50+s*(5+(i%5)*3+k*(48+(i%5)*9)), Y=34+k*26, r=.6+k*4; x.globalAlpha=Math.min(1,u*5); line('#3c7a22',r*.35,X,Y+r*2,X,Y); for(let j=0;j<5;j++) oval(i%3?'#fff':'#f0432e',X+Math.cos(j*1.257)*r*.6,Y+Math.sin(j*1.257)*r*.6,r*.45); oval('#ffc93a',X,Y,r*.4); } x.globalAlpha=1;
+      const hop=Math.abs(Math.sin(time*4)); draw('h-tavsan',50+Math.sin(time*1.3)*12,45-hop*9,32,Math.sin(time*4)*.06); break;
     }
     case 'depot': {
       // Raftaki ayı kamyona taşınır, kamyon yola çıkar.

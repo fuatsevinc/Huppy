@@ -143,6 +143,7 @@ export default {
       depot: 'Ürünü sürükle ya da ürüne, sonra kamyona dokun',
       squirrel: 'Parmağınla yön ver, yukarı götürünce zıpla',
       fox: 'Parmağınla yön ver, yukarı götürünce zıpla',
+      rabbit: 'Parmağınla yön ver, yukarı götürünce zıpla',
       simon: 'Yanan renklere aynı sırayla dokun',
       rps: 'Taşa, kağıda ya da makasa dokun',
       beat: 'Top halkaya gelince halkaya dokun',
@@ -186,10 +187,11 @@ export default {
     songs: { jingle: 'Jingle Bells', nese: 'Neşeye övgü', yildiz: 'Küçük yıldız', saints: 'When the Saints', elise: 'Für Elise', turk: 'Türk Marşı', cancan: 'Kankan', jacques: 'Frère Jacques' },
     compass: ['K', 'D', 'G', 'B'],
     alphabet: 'ABCÇDEFGĞHIİJKLMNOÖPRSŞTUÜVYZ',
-    wild_topla: 'Elinle yön ver, yiyecekleri topla', wild_kac: 'Kuş dalınca öbür yana geç', wild_atla: 'Boşluğa gelince elini kaldır ve zıpla', wild_bul: 'Küçük, parlak izlerin olduğu yoldan git', wild_koru: 'Yaklaşan hayvanlara dokun, uzaklaşsınlar', wild_kur: 'Yuva malzemesini topla, çöpe değme', wild_firtina: 'Kütükten atla, düşen daldan kaç', wild_kaz: 'Kokunun çıktığı yeri aklında tut ve kaz', wild_saklan: 'Hayvan bakınca kıpırdama', wild_son: 'Zıpla, kaç, topla ve eve ulaş', wild_yakala: 'Çekirgenin yoluna geç, yaklaşınca zıpla', wild_oyuncak: 'Yavrulara oyuncak topla, şişe ve tenekeye değme', wild_dinle: 'Sesin geldiği yeri aklında tut ve oraya sıçra', wildHear: 'Dinle... Fare nerede?', wildPounce: 'Üstüne sıçra!', wildAgain: 'Bir daha deneyelim!', wildStill: 'Kıpırdama!', wildSmell: 'Kokla... Fındık nerede?', wildWhere: 'Doğru yere dokun ve kaz!', wildJump: 'Zıpla!', wildTracks: 'Küçük izleri takip et',
+    wild_topla: 'Elinle yön ver, yiyecekleri topla', wild_kac: 'Kuş dalınca öbür yana geç', wild_atla: 'Boşluğa gelince elini kaldır ve zıpla', wild_bul: 'Küçük, parlak izlerin olduğu yoldan git', wild_koru: 'Yaklaşan hayvanlara dokun, uzaklaşsınlar', wild_kur: 'Yuva malzemesini topla, çöpe değme', wild_firtina: 'Kütükten atla, düşen daldan kaç', wild_kaz: 'Kokunun çıktığı yeri aklında tut ve kaz', wild_saklan: 'Hayvan bakınca kıpırdama', wild_son: 'Zıpla, kaç, topla ve eve ulaş', wild_yakala: 'Çekirgenin yoluna geç, yaklaşınca zıpla', wild_oyuncak: 'Yavrulara oyuncak topla, şişe ve tenekeye değme', wild_dinle: 'Sesin geldiği yeri aklında tut ve oraya sıçra', wildHear: 'Dinle... Fare nerede?', wildPounce: 'Üstüne sıçra!', wild_tunel: 'Çatalda gün ışığı gelen deliğe gir', wild_cit: 'Her sırada açık yeri bul ve oradan geç', wild_vur: 'Yaklaşan hayvana dokun, tavşan ayağını yere vursun', wildLight: 'Gün ışığına koş!', wildAgain: 'Bir daha deneyelim!', wildStill: 'Kıpırdama!', wildSmell: 'Kokla... Fındık nerede?', wildWhere: 'Doğru yere dokun ve kaz!', wildJump: 'Zıpla!', wildTracks: 'Küçük izleri takip et',
     versions: {
       squirrel: { '1-1': '1-1 İlk fındıklar', '1-2': '1-2 Şahinin gölgesi', '1-3': '1-3 Daldan dala', '1-4': '1-4 Kayıp yavru', '1-5': '1-5 Yuvayı koru', '2-1': '2-1 Yeni yuva', '2-2': '2-2 Büyük fırtına', '2-3': '2-3 Karın altında', '2-4': '2-4 İlk gezinti', '2-5': '2-5 Büyük kaçış' },
       fox: { '1-1': '1-1 Akşam yemeği', '1-2': '1-2 Çekirge avı', '1-3': '1-3 Devrilen ağaç', '1-4': '1-4 Kayıp yavru', '1-5': '1-5 İni koru', '2-1': '2-1 Oyuncak avı', '2-2': '2-2 Kartalın gölgesi', '2-3': '2-3 Karın altındaki ses', '2-4': '2-4 Vaşağın ormanı', '2-5': '2-5 Kurt geliyor' },
+      rabbit: { '1-1': '1-1 Çayırda kahvaltı', '1-2': '1-2 Yer altı tünelleri', '1-3': '1-3 Şahin geliyor', '1-4': '1-4 Lahana bahçesi', '1-5': '1-5 Yuvayı koru', '2-1': '2-1 Yumuşacık yatak', '2-2': '2-2 Tünelde kayıp yavru', '2-3': '2-3 Fırtınalı orman', '2-4': '2-4 Ay ışığında', '2-5': '2-5 Büyük koşu' },
       depot: { kolay: 'Kolay: 7+', orta: 'Orta: 9+', zor: 'Zor: 11+', iki: 'İki kişi' },
       chess: { s1: 'Seviye 1: 7+', s2: 'Seviye 2', s3: 'Seviye 3', s4: 'Seviye 4', s5: 'Seviye 5', iki: 'İki kişi' },
       checkers: { kolay: 'Kolay robot, küçük tahta: 6+', orta: 'Orta robot: 8+', zor: 'Zor robot: 10+', iki: 'İki kişi' },
@@ -885,6 +887,12 @@ export default {
     fox: {
       name: 'Tilkinin hikâyeleri', how: 'Tilki ol, geceyi keşfet ve yavrularını koru',
       about: 'Akşam güneşinde, ay ışığında ve karda ormana bir tilkinin gözünden bakarsın. Ekrandaki patiler ellerini izler. Böğürtlen toplar, çekirgelerin üstüne sıçrar, karın altındaki fareyi dinler, vaşaktan saklanır ve inini korursun. İki dünyada beşer hikâye var: 1-1’den 2-5’e.',
+      steps: ['Bir hikâye seç. İlk kez oynuyorsan 1-1’den başla.', 'Hikâyeyi oku ya da bir büyüğünle okuyun, sonra ok düğmesine dokun.', 'Elini sağa sola götürerek yön ver. Zıplamak için elini yukarı kaldır.', 'Hikâye bitince sıradaki kendiliğinden gelir. Canların biterse yalnızca o hikâye yeniden başlar.'],
+      tips: ['Elini ekranın ortasında rahat tut, küçük hareketler yeter.', 'Zıpladıktan sonra elini indir, yoksa yeniden zıplaman gecikir.', 'Sarı oklar kaçabileceğin yönü gösterir.', 'İki elini de kullanabilirsin, her pati bir elini izler.'],
+    },
+    rabbit: {
+      name: 'Tavşanın hikâyeleri', how: 'Tavşan ol, tünellerde koş ve yavrularını koru',
+      about: 'Çiçekli çayıra ve yer altı tünellerine bir tavşanın gözünden bakarsın. Ekrandaki patiler ellerini izler. Yonca toplar, tünelde gün ışığını arar, lahana sıralarının arasından geçer, tilkiden saklanır ve yuvanı korursun. İki dünyada beşer hikâye var: 1-1’den 2-5’e.',
       steps: ['Bir hikâye seç. İlk kez oynuyorsan 1-1’den başla.', 'Hikâyeyi oku ya da bir büyüğünle okuyun, sonra ok düğmesine dokun.', 'Elini sağa sola götürerek yön ver. Zıplamak için elini yukarı kaldır.', 'Hikâye bitince sıradaki kendiliğinden gelir. Canların biterse yalnızca o hikâye yeniden başlar.'],
       tips: ['Elini ekranın ortasında rahat tut, küçük hareketler yeter.', 'Zıpladıktan sonra elini indir, yoksa yeniden zıplaman gecikir.', 'Sarı oklar kaçabileceğin yönü gösterir.', 'İki elini de kullanabilirsin, her pati bir elini izler.'],
     },
