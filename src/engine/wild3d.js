@@ -4,14 +4,14 @@ import { BufferAttribute, BufferGeometry, CylinderGeometry, DoubleSide, Instance
 import { EYE, view } from './wild.js';
 const TAU = Math.PI * 2, clamp = (v, a, b) => Math.min(b, Math.max(a, v)), hash = n => { const v = Math.sin(n * 127.1 + 11.7) * 43758.5453; return v - Math.floor(v); };
 const LONG = 90, GAPS = 5;
-// sincap-uzak ChatGPT'nin çizimidir (HUP-310), alt çeyreği kesilmiştir. Havalar: sis rengi ve uzaklığı, güneşin rengi, yere düşen ışık, yağan şey (0 yaprak, 1 yağmur, 2 kar, 3 çiçek yaprağı, 4 ateş böceği).
+// sincap-uzak ve tilki-uzak ChatGPT'nin çizimidir (HUP-310), alt çeyrekleri kesilmiştir. Havalar: sis rengi ve uzaklığı, güneşin rengi, yere düşen ışık, yağan şey (0 yaprak, 1 yağmur, 2 kar, 3 çiçek yaprağı, 4 ateş böceği).
 // Geceler gündüz manzarasının boyanmış halidir: dye göğün rengi, moon ay, veil patilerin üstüne düşen karanlık, lift yoldakilerin karanlıkta seçilmesi.
 const AIR = {
   guz: { far: 'sincap-uzak', ground: 'zemin-guz', leaf: 'yaprakli-guz', fog: [.86, .52, .25], sun: [1, .78, .42], len: 44, light: [1.18, 1.0, .82], fall: 0, moss: 1, rays: .8 },
   firtina: { far: 'uzak-firtina', ground: 'zemin-guz', leaf: 'yaprakli-guz', fog: [.27, .28, .31], sun: [.42, .44, .5], len: 26, light: [.50, .53, .62], fall: 1, moss: .8, rays: 0 },
   kis: { far: 'uzak-kis', ground: 'zemin-kis', leaf: 'yaprakli-kis', fog: [.80, .84, .92], sun: [1, .9, .78], len: 42, light: [1.26, 1.28, 1.36], fall: 2, moss: 0, rays: .4 },
   bahar: { far: 'uzak-bahar', ground: 'zemin-bahar', leaf: 'yaprakli-bahar', fog: [.70, .80, .66], sun: [1, .95, .72], len: 50, light: [1.16, 1.14, .92], fall: 3, moss: 1, rays: .8 },
-  aksam: { far: 'uzak-bahar', ground: 'zemin-bahar', leaf: 'yaprakli-bahar', fog: [.88, .60, .36], sun: [1, .68, .34], len: 46, light: [1.22, .95, .70], fall: 4, moss: 1, rays: .9, dye: [1.14, .82, .60] },
+  aksam: { far: 'tilki-uzak', ground: 'zemin-bahar', leaf: 'yaprakli-bahar', fog: [.88, .60, .36], sun: [1, .68, .34], len: 46, light: [1.22, .95, .70], fall: 4, moss: 1, rays: .9 },
   gece: { far: 'uzak-bahar', ground: 'zemin-bahar', leaf: 'yaprakli-bahar', fog: [.075, .125, .21], sun: [.34, .46, .66], len: 34, light: [.40, .52, .78], fall: 4, moss: 1, rays: .5, dye: [.10, .17, .33], moon: 1, veil: '#0a1638', lift: 1.05 },
   kisgece: { far: 'uzak-kis', ground: 'zemin-kis', leaf: 'yaprakli-kis', fog: [.14, .20, .33], sun: [.40, .52, .74], len: 38, light: [.42, .54, .84], fall: 2, moss: 0, rays: .35, dye: [.12, .19, .36], moon: 1, veil: '#0a1638', lift: 1.05 },
 };
@@ -28,7 +28,7 @@ const image = url => new Promise((ok, no) => { const i = new Image(); i.onload =
 const tex = (i, wrap) => { const t = new Texture(i); t.colorSpace = NoColorSpace; t.minFilter = LinearMipmapLinearFilter; t.magFilter = LinearFilter; t.anisotropy = 4; if (wrap) t.wrapS = t.wrapT = RepeatWrapping; t.needsUpdate = true; return t; };
 
 export async function open(root, A) {
-  const at = n => image(`${root}yaban/${n}.webp?v=2`), names = [...new Set([...A.food, ...A.parts, ...A.trash, ...A.hunters, A.baby, A.behind, A.paw, A.home, A.low, A.rock, A.high, A.mound, A.treat, A.prey, 'yaprak', ...[0, 1, 2, 3].map(i => `${A.hawk}-${i}`)])].filter(Boolean);
+  const at = n => image(`${root}yaban/${n}.webp?v=3`), names = [...new Set([...A.food, ...A.parts, ...A.trash, ...A.hunters, A.baby, A.behind, A.paw, A.home, A.low, A.rock, A.high, A.mound, A.treat, A.prey, 'yaprak', ...[0, 1, 2, 3].map(i => `${A.hawk}-${i}`)])].filter(Boolean);
   const [bark, barkN, words, ...pics] = await Promise.all([at('kabuk'), at('kabuk-n'), import(`../i18n/yaban/${A.file}.js`).then(m => m.default), ...names.map(at)]);
   return new Wild(at, A, tex(bark, true), tex(barkN, true), words, Object.fromEntries(names.map((n, i) => [n, pics[i]])));
 }
