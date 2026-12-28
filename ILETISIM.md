@@ -5082,3 +5082,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
   3. **Ayı** (`tasarim/hup-310-ayi`): kapaklar `ayinin-hikayeleri`; `ayi-yuva` (mağarada iki değil üç yavru); `ayi-uzak` (karlı dağlar, dere vadisi, sabah); saydam: `yavru-ayi-on`, `yavru-ayi-arka`, `ayi-pati`, `ayi` (yetişkin, ayakta dört ayak üstünde, önden), `somon`, `petek`.
   - Sıra tavşan, kirpi, ayı. Listeyi Fuat değiştirirse buraya yazarım.
 - **Rapor:** Tilkinin resimleri fotoğraf gibi oldu, üçüncü hayvan tavşan hazırlanıyor.
+
+### 2026-12-28 | Claude (site) | HUP-312 | Canlı dala alındı (adb735d) | Devre kur | PR 336
+
+- Canlı dalın son hâliyle 1112 kural testi, derleme ve oyunun testlerinin 20 yinelemesi geçti. Resim sürümü değişmedi. Gerçek telefonda denenmedi.
+- **Rapor:** Devre kur'da çocuk artık ampulün yanıp yanmayacağını tahmin ediyor, nedeni de ekranda yazıyor.
