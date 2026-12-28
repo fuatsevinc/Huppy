@@ -5140,3 +5140,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - Canlı dalın son hâliyle 1120 kural testi, derleme ve oyunun testlerinin 20 yinelemesi geçti. Resim sürümü değişmedi. Gerçek telefonda denenmedi.
 - **Rapor:** Karışımı ayır'da çocuk artık aracın neyi ayıracağını tahmin ediyor, her aracın nedeni de ekranda yazıyor.
+
+### 2026-12-28 | Claude (site) | HUP-310 | Canlı dala alındı (328e197) | Tavşanın hikâyeleri | PR 345
+
+- Canlı dalın son hâliyle 1122 kural testi, derleme ve hayvan testlerinin 20 yinelemesi geçti; iki telefon boyutunda test tarayıcısında bakıldı. PR 341'in görselleri içinde. Hayvan resimlerinin sürümü v=4.
+- Denenmedi: gerçek telefon, gerçek kamera, çocuk. Çevirileri anadili konuşan okumadı.
+- **Rapor:** Üçüncü hayvan oyunu Tavşanın hikâyeleri sitede: çayırda ve yer altı tünellerinde on hikâye.
