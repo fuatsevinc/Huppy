@@ -140,6 +140,7 @@ export default {
       chess: 'Arraste uma peça, ou toque nela e depois na casa',
       depot: 'Arraste um produto, ou toque nele e depois no caminhão',
       squirrel: 'Guie com o dedo, leve para cima para pular',
+      fox: 'Guie com o dedo, leve para cima para pular',
       simon: 'Toque nas cores na mesma ordem',
       rps: 'Toque em pedra, papel ou tesoura',
       beat: 'Toque no anel quando a bola chegar',
@@ -183,9 +184,10 @@ export default {
     songs: { jingle: 'Jingle Bells', nese: 'Ode à Alegria', yildiz: 'Brilha, brilha, estrelinha', saints: 'When the Saints', elise: 'Für Elise', turk: 'Marcha turca', cancan: 'Cancã', jacques: 'Frère Jacques' },
     compass: ['N', 'L', 'S', 'O'],
     alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
-    wild_topla: 'Guie com a mão e junte comida', wild_kac: 'Vá para o outro lado quando a ave mergulhar', wild_atla: 'Levante a mão no vão para pular', wild_bul: 'Siga o caminho das pegadas pequenas e claras', wild_koru: 'Toque nos animais para afastá-los', wild_kur: 'Junte material para o ninho e evite o lixo', wild_firtina: 'Pule os troncos e desvie dos galhos', wild_kaz: 'Lembre de onde sobe o cheiro e cave', wild_saklan: 'Se um animal olhar, não se mexa', wild_son: 'Pule, desvie, junte e chegue em casa', wildAgain: 'Vamos tentar de novo!', wildStill: 'Não se mexa!', wildSmell: 'Cheire... Onde está a avelã?', wildWhere: 'Toque no lugar certo e cave!', wildJump: 'Pule!', wildTracks: 'Siga as pegadas pequenas',
+    wild_topla: 'Guie com a mão e junte comida', wild_kac: 'Vá para o outro lado quando a ave mergulhar', wild_atla: 'Levante a mão no vão para pular', wild_bul: 'Siga o caminho das pegadas pequenas e claras', wild_koru: 'Toque nos animais para afastá-los', wild_kur: 'Junte material para o ninho e evite o lixo', wild_firtina: 'Pule os troncos e desvie dos galhos', wild_kaz: 'Lembre de onde sobe o cheiro e cave', wild_saklan: 'Se um animal olhar, não se mexa', wild_son: 'Pule, desvie, junte e chegue em casa', wild_yakala: 'Fique atrás do gafanhoto e pule quando chegar perto', wild_oyuncak: 'Junte brinquedos, evite garrafas e latas', wild_dinle: 'Lembre de onde vem o som e salte ali', wildHear: 'Escute... Onde está o ratinho?', wildPounce: 'Salte em cima!', wildAgain: 'Vamos tentar de novo!', wildStill: 'Não se mexa!', wildSmell: 'Cheire... Onde está a avelã?', wildWhere: 'Toque no lugar certo e cave!', wildJump: 'Pule!', wildTracks: 'Siga as pegadas pequenas',
     versions: {
       squirrel: { '1-1': '1-1 Primeiras avelãs', '1-2': '1-2 A sombra do gavião', '1-3': '1-3 De galho em galho', '1-4': '1-4 O filhote perdido', '1-5': '1-5 Proteja o ninho', '2-1': '2-1 Um ninho novo', '2-2': '2-2 A grande tempestade', '2-3': '2-3 Debaixo da neve', '2-4': '2-4 O primeiro passeio', '2-5': '2-5 A grande fuga' },
+      fox: { '1-1': '1-1 O jantar', '1-2': '1-2 Caça aos gafanhotos', '1-3': '1-3 A árvore caída', '1-4': '1-4 O filhote perdido', '1-5': '1-5 Proteja a toca', '2-1': '2-1 Caça aos brinquedos', '2-2': '2-2 A sombra da águia', '2-3': '2-3 Um som na neve', '2-4': '2-4 A floresta do lince', '2-5': '2-5 O lobo vem aí' },
       depot: { kolay: 'Fácil: 7+', orta: 'Médio: 9+', zor: 'Difícil: 11+', iki: 'Dois jogadores' },
       chess: { s1: 'Nível 1: 7+', s2: 'Nível 2', s3: 'Nível 3', s4: 'Nível 4', s5: 'Nível 5', iki: 'Dois jogadores' },
       checkers: { kolay: 'Robô fácil, tabuleiro pequeno: 6+', orta: 'Robô médio: 8+', zor: 'Robô difícil: 10+', iki: 'Dois jogadores' },
@@ -875,6 +877,12 @@ export default {
     squirrel: {
       name: 'Histórias do esquilo', how: 'Seja um esquilo: corra, pule e proteja seus filhotes',
       about: 'Você vê a floresta de outono pelos olhos de um esquilo. As patas na tela seguem as suas mãos. Você junta avelãs, foge do gavião, pula de galho em galho, encontra um filhote perdido e protege o ninho. São dois mundos com cinco histórias cada, de 1-1 a 2-5.',
+      steps: ['Escolha uma história. Na primeira vez, comece pela 1-1.', 'Leia a história sozinho ou com um adulto e toque na seta.', 'Mova a mão para os lados para guiar. Levante-a para pular.', 'No fim, a próxima história começa sozinha. Se os corações acabarem, só essa história recomeça.'],
+      tips: ['Mantenha a mão relaxada no meio, movimentos pequenos bastam.', 'Abaixe a mão depois de pular, senão o próximo pulo demora.', 'As setas amarelas mostram para onde desviar.', 'Você pode usar as duas mãos, cada pata segue uma.'],
+    },
+    fox: {
+      name: 'Histórias da raposa', how: 'Seja uma raposa: explore a noite e proteja seus filhotes',
+      about: 'Você vê a floresta pelos olhos de uma raposa: no sol da tarde, à luz da lua e na neve. As patas na tela seguem as suas mãos. Você junta amoras, salta sobre os gafanhotos, escuta o ratinho debaixo da neve, se esconde do lince e protege a toca. São dois mundos com cinco histórias cada, de 1-1 a 2-5.',
       steps: ['Escolha uma história. Na primeira vez, comece pela 1-1.', 'Leia a história sozinho ou com um adulto e toque na seta.', 'Mova a mão para os lados para guiar. Levante-a para pular.', 'No fim, a próxima história começa sozinha. Se os corações acabarem, só essa história recomeça.'],
       tips: ['Mantenha a mão relaxada no meio, movimentos pequenos bastam.', 'Abaixe a mão depois de pular, senão o próximo pulo demora.', 'As setas amarelas mostram para onde desviar.', 'Você pode usar as duas mãos, cada pata segue uma.'],
     },

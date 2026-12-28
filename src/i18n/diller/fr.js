@@ -140,6 +140,7 @@ export default {
       chess: 'Glisse une pièce, ou touche-la puis touche une case',
       depot: 'Glisse un objet, ou touche-le puis touche un camion',
       squirrel: 'Dirige avec le doigt, monte-le pour sauter',
+      fox: 'Dirige avec le doigt, monte-le pour sauter',
       simon: 'Touche les couleurs dans le même ordre',
       rps: 'Touche pierre, feuille ou ciseaux',
       beat: 'Touche l’anneau quand la boule arrive',
@@ -183,9 +184,10 @@ export default {
     songs: { jingle: 'Jingle Bells', nese: 'Hymne à la joie', yildiz: 'Ah ! vous dirai-je, maman', saints: 'When the Saints', elise: 'La Lettre à Élise', turk: 'Marche turque', cancan: 'Cancan', jacques: 'Frère Jacques' },
     compass: ['N', 'E', 'S', 'O'],
     alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
-    wild_topla: 'Dirige avec ta main et ramasse la nourriture', wild_kac: 'Change de côté quand l’oiseau plonge', wild_atla: 'Lève la main devant le vide pour sauter', wild_bul: 'Prends le chemin des petites traces claires', wild_koru: 'Touche les animaux pour les éloigner', wild_kur: 'Ramasse de quoi faire le nid, évite les déchets', wild_firtina: 'Saute les troncs, évite les branches', wild_kaz: 'Retiens d’où monte l’odeur, puis creuse', wild_saklan: 'Si un animal regarde, ne bouge plus', wild_son: 'Saute, esquive, ramasse et rentre', wildAgain: 'On réessaie !', wildStill: 'Ne bouge plus !', wildSmell: 'Renifle... Où est la noisette ?', wildWhere: 'Touche le bon endroit et creuse !', wildJump: 'Saute !', wildTracks: 'Suis les petites traces',
+    wild_topla: 'Dirige avec ta main et ramasse la nourriture', wild_kac: 'Change de côté quand l’oiseau plonge', wild_atla: 'Lève la main devant le vide pour sauter', wild_bul: 'Prends le chemin des petites traces claires', wild_koru: 'Touche les animaux pour les éloigner', wild_kur: 'Ramasse de quoi faire le nid, évite les déchets', wild_firtina: 'Saute les troncs, évite les branches', wild_kaz: 'Retiens d’où monte l’odeur, puis creuse', wild_saklan: 'Si un animal regarde, ne bouge plus', wild_son: 'Saute, esquive, ramasse et rentre', wild_yakala: 'Suis la sauterelle et saute quand tu es tout près', wild_oyuncak: 'Ramasse des jouets, évite bouteilles et boîtes', wild_dinle: 'Retiens d’où vient le bruit, puis saute dessus', wildHear: 'Écoute... Où est la souris ?', wildPounce: 'Saute dessus !', wildAgain: 'On réessaie !', wildStill: 'Ne bouge plus !', wildSmell: 'Renifle... Où est la noisette ?', wildWhere: 'Touche le bon endroit et creuse !', wildJump: 'Saute !', wildTracks: 'Suis les petites traces',
     versions: {
       squirrel: { '1-1': '1-1 Premières noisettes', '1-2': '1-2 L’ombre de la buse', '1-3': '1-3 De branche en branche', '1-4': '1-4 Le petit perdu', '1-5': '1-5 Protège le nid', '2-1': '2-1 Un nouveau nid', '2-2': '2-2 La grande tempête', '2-3': '2-3 Sous la neige', '2-4': '2-4 Première sortie', '2-5': '2-5 La grande fuite' },
+      fox: { '1-1': '1-1 Le dîner', '1-2': '1-2 La chasse aux sauterelles', '1-3': '1-3 L’arbre tombé', '1-4': '1-4 Le petit perdu', '1-5': '1-5 Protège le terrier', '2-1': '2-1 La chasse aux jouets', '2-2': '2-2 L’ombre de l’aigle', '2-3': '2-3 Un bruit sous la neige', '2-4': '2-4 La forêt du lynx', '2-5': '2-5 Le loup arrive' },
       depot: { kolay: 'Facile : dès 7 ans', orta: 'Moyen : dès 9 ans', zor: 'Difficile : dès 11 ans', iki: 'À deux' },
       chess: { s1: 'Niveau 1 : dès 7 ans', s2: 'Niveau 2', s3: 'Niveau 3', s4: 'Niveau 4', s5: 'Niveau 5', iki: 'À deux' },
       checkers: { kolay: 'Robot facile, petit plateau : dès 6 ans', orta: 'Robot moyen : dès 8 ans', zor: 'Robot difficile : dès 10 ans', iki: 'À deux' },
@@ -875,6 +877,12 @@ export default {
     squirrel: {
       name: 'Histoires d’écureuil', how: 'Deviens un écureuil : cours, saute et protège tes petits',
       about: 'Tu vois la forêt d’automne avec les yeux d’un écureuil. Les pattes à l’écran suivent tes mains. Tu ramasses des noisettes, tu fuis la buse, tu sautes de branche en branche, tu retrouves un petit perdu et tu protèges le nid. Il y a deux mondes de cinq histoires, de 1-1 à 2-5.',
+      steps: ['Choisis une histoire. La première fois, commence par 1-1.', 'Lis l’histoire seul ou avec un adulte, puis touche la flèche.', 'Bouge la main à gauche et à droite pour te diriger. Lève-la pour sauter.', 'À la fin, l’histoire suivante arrive toute seule. Sans cœurs, seule cette histoire recommence.'],
+      tips: ['Garde la main détendue au milieu, de petits gestes suffisent.', 'Baisse la main après un saut, sinon le suivant arrive plus tard.', 'Les flèches jaunes montrent où t’écarter.', 'Tu peux utiliser les deux mains, chaque patte en suit une.'],
+    },
+    fox: {
+      name: 'Histoires de renard', how: 'Deviens un renard : explore la nuit et protège tes petits',
+      about: 'Tu vois la forêt avec les yeux d’un renard : au soleil du soir, au clair de lune et dans la neige. Les pattes à l’écran suivent tes mains. Tu ramasses des mûres, tu bondis sur les sauterelles, tu écoutes la souris sous la neige, tu te caches du lynx et tu protèges le terrier. Il y a deux mondes de cinq histoires, de 1-1 à 2-5.',
       steps: ['Choisis une histoire. La première fois, commence par 1-1.', 'Lis l’histoire seul ou avec un adulte, puis touche la flèche.', 'Bouge la main à gauche et à droite pour te diriger. Lève-la pour sauter.', 'À la fin, l’histoire suivante arrive toute seule. Sans cœurs, seule cette histoire recommence.'],
       tips: ['Garde la main détendue au milieu, de petits gestes suffisent.', 'Baisse la main après un saut, sinon le suivant arrive plus tard.', 'Les flèches jaunes montrent où t’écarter.', 'Tu peux utiliser les deux mains, chaque patte en suit une.'],
     },

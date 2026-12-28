@@ -140,6 +140,7 @@ export default {
       chess: 'Sleep een stuk, of tik op het stuk en dan op een vak',
       depot: 'Sleep een product, of tik erop en dan op een vrachtwagen',
       squirrel: 'Stuur met je vinger, omhoog is springen',
+      fox: 'Stuur met je vinger, omhoog is springen',
       simon: 'Tik de kleuren in dezelfde volgorde aan',
       rps: 'Tik op steen, papier of schaar',
       beat: 'Tik op de ring als de bal er is',
@@ -183,9 +184,10 @@ export default {
     songs: { jingle: 'Jingle Bells', nese: 'Ode aan de vreugde', yildiz: 'Altijd is Kortjakje ziek', saints: 'When the Saints', elise: 'Für Elise', turk: 'Turkse mars', cancan: 'Cancan', jacques: 'Vader Jacob' },
     compass: ['N', 'O', 'Z', 'W'],
     alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
-    wild_topla: 'Stuur met je hand en verzamel eten', wild_kac: 'Ga naar de andere kant als de vogel duikt', wild_atla: 'Til bij het gat je hand op en spring', wild_bul: 'Neem het pad met de kleine, lichte sporen', wild_koru: 'Raak de dieren aan om ze weg te jagen', wild_kur: 'Verzamel spullen voor het nest, mijd het afval', wild_firtina: 'Spring over stammen, ontwijk de takken', wild_kaz: 'Onthoud waar de geur opstijgt en graaf', wild_saklan: 'Kijkt een dier? Beweeg dan niet', wild_son: 'Spring, ontwijk, verzamel en ga naar huis', wildAgain: 'We proberen het nog eens!', wildStill: 'Niet bewegen!', wildSmell: 'Snuffel... Waar is de noot?', wildWhere: 'Raak de juiste plek aan en graaf!', wildJump: 'Spring!', wildTracks: 'Volg de kleine sporen',
+    wild_topla: 'Stuur met je hand en verzamel eten', wild_kac: 'Ga naar de andere kant als de vogel duikt', wild_atla: 'Til bij het gat je hand op en spring', wild_bul: 'Neem het pad met de kleine, lichte sporen', wild_koru: 'Raak de dieren aan om ze weg te jagen', wild_kur: 'Verzamel spullen voor het nest, mijd het afval', wild_firtina: 'Spring over stammen, ontwijk de takken', wild_kaz: 'Onthoud waar de geur opstijgt en graaf', wild_saklan: 'Kijkt een dier? Beweeg dan niet', wild_son: 'Spring, ontwijk, verzamel en ga naar huis', wild_yakala: 'Ga achter de sprinkhaan aan en spring als je dichtbij bent', wild_oyuncak: 'Verzamel speelgoed, mijd flessen en blikjes', wild_dinle: 'Onthoud waar het geluid vandaan komt en spring', wildHear: 'Luister... Waar is de muis?', wildPounce: 'Spring erop!', wildAgain: 'We proberen het nog eens!', wildStill: 'Niet bewegen!', wildSmell: 'Snuffel... Waar is de noot?', wildWhere: 'Raak de juiste plek aan en graaf!', wildJump: 'Spring!', wildTracks: 'Volg de kleine sporen',
     versions: {
       squirrel: { '1-1': '1-1 De eerste noten', '1-2': '1-2 De buizerdschaduw', '1-3': '1-3 Van tak naar tak', '1-4': '1-4 Het verdwaalde jong', '1-5': '1-5 Bescherm het nest', '2-1': '2-1 Een nieuw nest', '2-2': '2-2 De grote storm', '2-3': '2-3 Onder de sneeuw', '2-4': '2-4 Het eerste uitstapje', '2-5': '2-5 De grote ontsnapping' },
+      fox: { '1-1': '1-1 Avondeten', '1-2': '1-2 Sprinkhanenjacht', '1-3': '1-3 De omgevallen boom', '1-4': '1-4 De verdwaalde welp', '1-5': '1-5 Bescherm het hol', '2-1': '2-1 Op zoek naar speelgoed', '2-2': '2-2 De arendschaduw', '2-3': '2-3 Geluid onder de sneeuw', '2-4': '2-4 Het bos van de lynx', '2-5': '2-5 De wolf komt eraan' },
       depot: { kolay: 'Makkelijk: 7+', orta: 'Gemiddeld: 9+', zor: 'Moeilijk: 11+', iki: 'Twee spelers' },
       chess: { s1: 'Niveau 1: 7+', s2: 'Niveau 2', s3: 'Niveau 3', s4: 'Niveau 4', s5: 'Niveau 5', iki: 'Twee spelers' },
       checkers: { kolay: 'Makkelijke robot, klein bord: 6+', orta: 'Gemiddelde robot: 8+', zor: 'Moeilijke robot: 10+', iki: 'Twee spelers' },
@@ -875,6 +877,12 @@ export default {
     squirrel: {
       name: 'Eekhoornverhalen', how: 'Wees een eekhoorn: ren, spring en bescherm je jongen',
       about: 'Je ziet het herfstbos door de ogen van een eekhoorn. De pootjes op het scherm volgen je handen. Je verzamelt noten, ontsnapt aan de buizerd, springt van tak naar tak, vindt een verdwaald jong en beschermt het nest. Er zijn twee werelden met elk vijf verhalen, van 1-1 tot 2-5.',
+      steps: ['Kies een verhaal. Begin de eerste keer met 1-1.', 'Lees het verhaal alleen of met een volwassene en raak de pijl aan.', 'Beweeg je hand naar links en rechts om te sturen. Til hem op om te springen.', 'Daarna begint het volgende verhaal vanzelf. Zijn je hartjes op, dan begint alleen dat verhaal opnieuw.'],
+      tips: ['Houd je hand ontspannen in het midden, kleine bewegingen zijn genoeg.', 'Laat je hand zakken na een sprong, anders duurt de volgende langer.', 'Gele pijlen laten zien waar je heen kunt.', 'Je mag twee handen gebruiken, elk pootje volgt er een.'],
+    },
+    fox: {
+      name: 'Vossenverhalen', how: 'Wees een vos: ontdek de nacht en bescherm je welpen',
+      about: 'Je ziet het bos door de ogen van een vos: in de avondzon, in het maanlicht en in de sneeuw. De pootjes op het scherm volgen je handen. Je verzamelt bramen, springt op sprinkhanen, luistert naar de muis onder de sneeuw, verstopt je voor de lynx en beschermt het hol. Er zijn twee werelden met elk vijf verhalen, van 1-1 tot 2-5.',
       steps: ['Kies een verhaal. Begin de eerste keer met 1-1.', 'Lees het verhaal alleen of met een volwassene en raak de pijl aan.', 'Beweeg je hand naar links en rechts om te sturen. Til hem op om te springen.', 'Daarna begint het volgende verhaal vanzelf. Zijn je hartjes op, dan begint alleen dat verhaal opnieuw.'],
       tips: ['Houd je hand ontspannen in het midden, kleine bewegingen zijn genoeg.', 'Laat je hand zakken na een sprong, anders duurt de volgende langer.', 'Gele pijlen laten zien waar je heen kunt.', 'Je mag twee handen gebruiken, elk pootje volgt er een.'],
     },

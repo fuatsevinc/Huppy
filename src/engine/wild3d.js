@@ -4,12 +4,16 @@ import { BufferAttribute, BufferGeometry, CylinderGeometry, DoubleSide, Instance
 import { EYE, view } from './wild.js';
 const TAU = Math.PI * 2, clamp = (v, a, b) => Math.min(b, Math.max(a, v)), hash = n => { const v = Math.sin(n * 127.1 + 11.7) * 43758.5453; return v - Math.floor(v); };
 const LONG = 90, GAPS = 5;
-// sincap-uzak ChatGPT'nin çizimidir (HUP-310), alt çeyreği kesilmiştir. Havalar: sis rengi ve uzaklığı, güneşin rengi, yere düşen ışık, yağan şey (0 yaprak, 1 yağmur, 2 kar, 3 çiçek yaprağı).
+// sincap-uzak ve tilki-uzak ChatGPT'nin çizimidir (HUP-310), alt çeyrekleri kesilmiştir. Havalar: sis rengi ve uzaklığı, güneşin rengi, yere düşen ışık, yağan şey (0 yaprak, 1 yağmur, 2 kar, 3 çiçek yaprağı, 4 ateş böceği).
+// Geceler gündüz manzarasının boyanmış halidir: dye göğün rengi, moon ay, veil patilerin üstüne düşen karanlık, lift yoldakilerin karanlıkta seçilmesi.
 const AIR = {
   guz: { far: 'sincap-uzak', ground: 'zemin-guz', leaf: 'yaprakli-guz', fog: [.86, .52, .25], sun: [1, .78, .42], len: 44, light: [1.18, 1.0, .82], fall: 0, moss: 1, rays: .8 },
   firtina: { far: 'uzak-firtina', ground: 'zemin-guz', leaf: 'yaprakli-guz', fog: [.27, .28, .31], sun: [.42, .44, .5], len: 26, light: [.50, .53, .62], fall: 1, moss: .8, rays: 0 },
   kis: { far: 'uzak-kis', ground: 'zemin-kis', leaf: 'yaprakli-kis', fog: [.80, .84, .92], sun: [1, .9, .78], len: 42, light: [1.26, 1.28, 1.36], fall: 2, moss: 0, rays: .4 },
   bahar: { far: 'uzak-bahar', ground: 'zemin-bahar', leaf: 'yaprakli-bahar', fog: [.70, .80, .66], sun: [1, .95, .72], len: 50, light: [1.16, 1.14, .92], fall: 3, moss: 1, rays: .8 },
+  aksam: { far: 'tilki-uzak', ground: 'zemin-bahar', leaf: 'yaprakli-bahar', fog: [.88, .60, .36], sun: [1, .68, .34], len: 46, light: [1.22, .95, .70], fall: 4, moss: 1, rays: .9 },
+  gece: { far: 'uzak-bahar', ground: 'zemin-bahar', leaf: 'yaprakli-bahar', fog: [.075, .125, .21], sun: [.34, .46, .66], len: 34, light: [.40, .52, .78], fall: 4, moss: 1, rays: .5, dye: [.10, .17, .33], moon: 1, veil: '#0a1638', lift: 1.05 },
+  kisgece: { far: 'uzak-kis', ground: 'zemin-kis', leaf: 'yaprakli-kis', fog: [.14, .20, .33], sun: [.40, .52, .74], len: 38, light: [.42, .54, .84], fall: 2, moss: 0, rays: .35, dye: [.12, .19, .36], moon: 1, veil: '#0a1638', lift: 1.05 },
 };
 const NOISE = `float h21(vec2 p){ p=fract(p*vec2(123.34,456.21)); p+=dot(p,p+45.32); return fract(p.x*p.y); }
   float vn(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.-2.*f); return mix(mix(h21(i),h21(i+vec2(1,0)),f.x),mix(h21(i+vec2(0,1)),h21(i+vec2(1,1)),f.x),f.y); }`;
@@ -24,7 +28,7 @@ const image = url => new Promise((ok, no) => { const i = new Image(); i.onload =
 const tex = (i, wrap) => { const t = new Texture(i); t.colorSpace = NoColorSpace; t.minFilter = LinearMipmapLinearFilter; t.magFilter = LinearFilter; t.anisotropy = 4; if (wrap) t.wrapS = t.wrapT = RepeatWrapping; t.needsUpdate = true; return t; };
 
 export async function open(root, A) {
-  const at = n => image(`${root}yaban/${n}.webp?v=1`), names = [...new Set([...A.food, ...A.parts, ...A.trash, ...A.hunters, A.baby, A.behind, A.paw, A.home, A.low, A.rock, A.high, A.mound, ...[0, 1, 2, 3].map(i => `${A.hawk}-${i}`)])];
+  const at = n => image(`${root}yaban/${n}.webp?v=3`), names = [...new Set([...A.food, ...A.parts, ...A.trash, ...A.hunters, A.baby, A.behind, A.paw, A.home, A.low, A.rock, A.high, A.mound, A.treat, A.prey, 'yaprak', ...[0, 1, 2, 3].map(i => `${A.hawk}-${i}`)])].filter(Boolean);
   const [bark, barkN, words, ...pics] = await Promise.all([at('kabuk'), at('kabuk-n'), import(`../i18n/yaban/${A.file}.js`).then(m => m.default), ...names.map(at)]);
   return new Wild(at, A, tex(bark, true), tex(barkN, true), words, Object.fromEntries(names.map((n, i) => [n, pics[i]])));
 }
@@ -32,7 +36,7 @@ export async function open(root, A) {
 class Wild {
   constructor(at, A, bark, barkN, words, pics) {
     Object.assign(this, { at, A, words, pics, airs: {}, tex: {} }); this.r = new WebGLRenderer({ antialias: true, powerPreference: 'high-performance' }); this.r.outputColorSpace = 'srgb-linear'; this.r.setClearColor(0, 1); this.cam = new PerspectiveCamera(60, 1, .08, 400); this.s = new Scene(); this.scale = 1; this.slow = 0;
-    this.u = { bend: { value: new Vector2() }, run: { value: 0 }, time: { value: 0 }, bolt: { value: 0 }, fog: { value: new Vector3() }, sun: { value: new Vector3() }, light: { value: new Vector3(1, 1, 1) }, len: { value: 40 }, ground: { value: null }, leaf: { value: null }, far: { value: null }, moss: { value: 1 }, gaps: { value: Array.from({ length: GAPS }, () => new Vector2(-999, 0)) }, bark: { value: bark }, barkN: { value: barkN } };
+    this.u = { bend: { value: new Vector2() }, run: { value: 0 }, time: { value: 0 }, bolt: { value: 0 }, fog: { value: new Vector3() }, sun: { value: new Vector3() }, light: { value: new Vector3(1, 1, 1) }, len: { value: 40 }, ground: { value: null }, leaf: { value: null }, far: { value: null }, dye: { value: new Vector3(1, 1, 1) }, moon: { value: 0 }, moss: { value: 1 }, gaps: { value: Array.from({ length: GAPS }, () => new Vector2(-999, 0)) }, bark: { value: bark }, barkN: { value: barkN } };
     this.sky(); this.floor(); this.trees(); this.leaves(); this.branch(); this.falling(); this.rays(); this.things = []; this.finish();
   }
   mat(vertex, fragment, extra = {}, o = {}) { return new ShaderMaterial({ uniforms: { ...this.u, ...extra }, vertexShader: VERT + vertex, fragmentShader: FRAG + fragment, ...o }); }
@@ -40,7 +44,7 @@ class Wild {
   sky() {
     // Manzara resmi eş dikdörtgendir; alt çeyreği kesilmiştir. Orta sütunu ileriye, güneşe bakar.
     this.dome = this.add(new SphereGeometry(300, 48, 32), this.mat('varying vec3 vL; void main(){ vL=position; vec4 w=modelMatrix*vec4(position,1.); vW=w.xyz; vD=0.; vN=vec3(0.); vU=uv; gl_Position=projectionMatrix*viewMatrix*w; }',
-      `varying vec3 vL; uniform sampler2D far; void main(){ vec3 d=normalize(vL); float a=atan(d.x,-d.z)/6.28318+.5, e=(asin(clamp(d.y,-1.,1.))/3.14159+.5-.25)/.75; vec3 c=textureGrad(far,vec2(a,e),dFdx(d.xy)*.2,dFdy(d.xy)*.2).rgb; c=mix(c,fog,smoothstep(.02,-.12,d.y)); float s=pow(max(dot(d,normalize(vec3(0.,.25,-1.))),0.),24.); c+=sun*s*.28+bolt*.6; gl_FragColor=vec4(c,1.); }`, {}, { side: DoubleSide, depthWrite: false }), -10);
+      `varying vec3 vL; uniform sampler2D far; uniform vec3 dye; uniform float moon; void main(){ vec3 d=normalize(vL); float a=atan(d.x,-d.z)/6.28318+.5, e=(asin(clamp(d.y,-1.,1.))/3.14159+.5-.25)/.75; vec3 c=textureGrad(far,vec2(a,e),dFdx(d.xy)*.2,dFdy(d.xy)*.2).rgb; c=mix(c,vec3(dot(c,vec3(.3,.5,.2))),moon*.6)*dye; if(moon>0.){ vec3 m=normalize(vec3(-.15,.27,-.95)); float k=distance(d,m), st=h21(floor(vec2(a*420.,e*300.))); c+=vec3(.75,.85,1.)*step(.9965,st)*smoothstep(.1,.35,d.y)*(.4+.6*fract(st*7131.)); float cr=vn((d-m).xy*70.)*.5+vn((d-m).xy*150.)*.3; c+=vec3(.95,.97,1.)*smoothstep(.052,.048,k)*(1.05-cr*.55)+vec3(.30,.42,.66)*(exp(-k*7.)*.55); } vec3 hz=mix(fog,sun*1.15,moon*.65*pow(max(dot(d,normalize(vec3(0.,.25,-1.))),0.),10.)); c=mix(c,hz,smoothstep(.02+moon*.24,-.12+moon*.16,d.y)); float s=pow(max(dot(d,normalize(vec3(0.,.25,-1.))),0.),24.); c+=sun*s*.28+bolt*.6; gl_FragColor=vec4(c,1.); }`, {}, { side: DoubleSide, depthWrite: false }), -10);
   }
   floor() {
     const g = new PlaneGeometry(150, LONG + 30, 60, 60); g.rotateX(-Math.PI / 2); g.translate(0, 0, -LONG / 2 + 10); this.ground = this.add(g, this.mat('void main(){ vec4 w=modelMatrix*vec4(position,1.); float z=w.z-run; w.y+=smoothstep(2.6,9.,abs(w.x))*(.55*sin(z*.21+w.x*.5)+.5*sin(w.x*.33+z*.13)+.55); vU=vec2(w.x,z); vN=vec3(0.,1.,0.); gl_Position=place(w); }',
@@ -70,9 +74,9 @@ class Wild {
   }
   falling() {
     const n = 150, g = new PlaneGeometry(1, 1), d = new Float32Array(n * 4); for (let i = 0; i < n * 4; i++) d[i] = hash(i * 1.37 + 5); g.setAttribute('spot', new InstancedBufferAttribute(d, 4));
-    this.kind = { value: 0 }; this.leafPic = { value: tex(this.pics.yaprak || Object.values(this.pics)[0]) };
-    const m = this.mat(`attribute vec4 spot; uniform float kind; void main(){ float v=kind==1.?13.:kind==2.?1.1:.9; float y=9.*(1.-fract(spot.y+time*v/9.*(0.7+spot.w*.6))); float z=-22.*fract(spot.z-run/22.*0.-time*.01)+0.; z=-mod(spot.z*22.-run,22.)+1.; vec3 c=vec3((spot.x-.5)*15.+(kind==1.?-y*.12:sin(time*.9+spot.w*30.)*.8),y-.6,z); vec3 q=position; if(kind==1.) q*=vec3(.012,.62,1.); else if(kind==2.) q*=.055+.05*spot.w; else { q*=kind==3.?.11:.24+.12*spot.w; float a=time*(1.5+spot.w*3.)+spot.x*40., b=time*2.1+spot.y*50.; q.yz=mat2(cos(b),sin(b),-sin(b),cos(b))*q.yz; q.xy=mat2(cos(a),sin(a),-sin(a),cos(a))*q.xy; } vU=uv; vN=vec3(spot.w,0.,0.); gl_Position=place(vec4(cameraPosition.x*.6+c.x+q.x,c.y+q.y,c.z+q.z,1.)); }`,
-      `uniform float kind; uniform sampler2D pic; void main(){ if(vD<.7) discard; vec4 c; if(kind==1.) c=vec4(.75,.80,.9,.34); else if(kind==2.) c=vec4(1.,1.,1.,smoothstep(.5,.2,distance(vU,vec2(.5)))*.95); else if(kind==3.) c=vec4(1.,.82,.88,smoothstep(.5,.4,length((vU-.5)*vec2(1.,1.7)))); else { c=texture2D(pic,vU); c.rgb*=light*(.55+.45*vN.x+.35*sunny()); } if(c.a<.05) discard; gl_FragColor=vec4(kind==1.?c.rgb:misty(c.rgb),c.a); }`, { kind: this.kind, pic: this.leafPic }, { transparent: true, depthWrite: false, side: DoubleSide });
+    this.kind = { value: 0 }; this.leafPic = { value: tex(this.pics.yaprak) };
+    const m = this.mat(`attribute vec4 spot; uniform float kind; void main(){ float v=kind==1.?13.:kind==2.?1.1:.9; if(kind==4.){ float Z=-mod(spot.z*22.-run,22.)+1.; vU=uv; vN=vec3(.5+.5*sin(time*(1.3+spot.w*2.)+spot.x*60.),0.,0.); vec3 o=vec3((spot.x-.5)*13.+sin(time*.5+spot.w*40.)*.9,.25+spot.y*2.7+sin(time*.8+spot.x*30.)*.35,Z); gl_Position=place(vec4(cameraPosition.x*.6+o.x+position.x*.17,o.y+position.y*.17,o.z,1.)); return; } float y=9.*(1.-fract(spot.y+time*v/9.*(0.7+spot.w*.6))); float z=-22.*fract(spot.z-run/22.*0.-time*.01)+0.; z=-mod(spot.z*22.-run,22.)+1.; vec3 c=vec3((spot.x-.5)*15.+(kind==1.?-y*.12:sin(time*.9+spot.w*30.)*.8),y-.6,z); vec3 q=position; if(kind==1.) q*=vec3(.012,.62,1.); else if(kind==2.) q*=.055+.05*spot.w; else { q*=kind==3.?.11:.24+.12*spot.w; float a=time*(1.5+spot.w*3.)+spot.x*40., b=time*2.1+spot.y*50.; q.yz=mat2(cos(b),sin(b),-sin(b),cos(b))*q.yz; q.xy=mat2(cos(a),sin(a),-sin(a),cos(a))*q.xy; } vU=uv; vN=vec3(spot.w,0.,0.); gl_Position=place(vec4(cameraPosition.x*.6+c.x+q.x,c.y+q.y,c.z+q.z,1.)); }`,
+      `uniform float kind; uniform sampler2D pic; void main(){ if(vD<.7) discard; vec4 c; if(kind==1.) c=vec4(.75,.80,.9,.34); else if(kind==2.) c=vec4(1.,1.,1.,smoothstep(.5,.2,distance(vU,vec2(.5)))*.95); else if(kind==4.){ float r=distance(vU,vec2(.5)); gl_FragColor=vec4(1.,.93,.42,(smoothstep(.14,.03,r)+.34*smoothstep(.5,.0,r))*vN.x*vN.x); return; } else if(kind==3.) c=vec4(1.,.82,.88,smoothstep(.5,.4,length((vU-.5)*vec2(1.,1.7)))); else { c=texture2D(pic,vU); c.rgb*=light*(.55+.45*vN.x+.35*sunny()); } if(c.a<.05) discard; gl_FragColor=vec4(kind==1.?c.rgb:misty(c.rgb),c.a); }`, { kind: this.kind, pic: this.leafPic }, { transparent: true, depthWrite: false, side: DoubleSide });
     const o = new InstancedMesh(g, m, n); o.frustumCulled = false; o.renderOrder = 6; this.s.add(o);
   }
   // Ağaçların arasından süzülen ışık huzmeleri.
@@ -90,7 +94,7 @@ class Wild {
   }
   texOf(n) { const p = this.pics[n]; return p && (this.tex[n] ||= tex(p)); }
   put(i, o, x, y, z, h, { spin = 0, alpha = 1, shade = .5, flip = 1, wide = 0, tint = 1, floor = 0 } = {}) {
-    const k = this.card(i), t = this.texOf(o); k.d.visible = shade > 0; k.c.visible = !!t; if (t) { const r = t.image.width / t.image.height, w = wide || h * r; k.pic.value = t; k.c.position.set(x, y, -z); k.c.scale.set(w * flip, h, 1); if (flip < 0) k.c.scale.x = w; k.c.rotation.y = 0; k.spin.value = spin; k.tint.value.set(tint, tint, tint, alpha); k.d.position.set(x, floor + .03, -z); k.d.scale.set(w * .95, 1, Math.max(.4, w * .32)); } k.mark.value = 0; k.dark.value = shade * alpha; return k;
+    const k = this.card(i), t = this.texOf(o); k.d.visible = shade > 0; k.c.visible = !!t; if (t) { const r = t.image.width / t.image.height, w = wide || h * r; k.pic.value = t; k.c.position.set(x, y, -z); k.c.scale.set(w * flip, h, 1); if (flip < 0) k.c.scale.x = w; k.c.rotation.y = 0; k.spin.value = spin; tint *= this.lift; k.tint.value.set(tint, tint, tint, alpha); k.d.position.set(x, floor + .03, -z); k.d.scale.set(w * .95, 1, Math.max(.4, w * .32)); } k.mark.value = 0; k.dark.value = shade * alpha; return k;
   }
   // Son geçiş: hızda kenarlar akar, köşeler kararır, renkler ısınır.
   finish() {
@@ -102,7 +106,9 @@ class Wild {
   size(W, H) { const w = Math.round(W * this.scale), h = Math.round(H * this.scale); if (this.w === w && this.h === h) return; this.w = w; this.h = h; this.r.setSize(w, h, false); this.rt.setSize(w, h); const v = view(W, H); this.cam.fov = v.fov; this.cam.aspect = W / H; this.cam.updateProjectionMatrix(); }
   // Hikâyenin havası ilk gerektiğinde iner; o ana kadar oyun düz çizimle sürer.
   need(name) { const a = AIR[name]; this.airs[name] ??= Promise.all([a.far, a.ground, a.leaf].map(this.at)).then(([f, g, l]) => { this.airs[name] = { ...a, name, far: tex(f), ground: tex(g, true), leaf: tex(l) }; this.airs[name].far.generateMipmaps = false; this.airs[name].far.minFilter = LinearFilter; }).catch(e => { console.error(e); delete this.airs[name]; }); const r = this.airs[name]; return r.name ? r : null; }
-  use(a) { if (this.now === a) return; if (this.now) for (const t of [this.now.far, this.now.ground, this.now.leaf]) t.dispose(); this.now = a; const u = this.u; u.far.value = a.far; u.ground.value = a.ground; u.leaf.value = a.leaf; u.fog.value.fromArray(a.fog); u.sun.value.fromArray(a.sun); u.light.value.fromArray(a.light); u.len.value = a.len; u.moss.value = a.moss; this.kind.value = a.fall; this.ray.value = a.rays; this.hot.value = a.fall === 1 ? .2 : 1; }
+  use(a) { if (this.now === a) return; if (this.now) for (const t of [this.now.far, this.now.ground, this.now.leaf]) t.dispose(); this.now = a; const u = this.u; u.far.value = a.far; u.ground.value = a.ground; u.leaf.value = a.leaf; u.fog.value.fromArray(a.fog); u.sun.value.fromArray(a.sun); u.light.value.fromArray(a.light); u.len.value = a.len; u.moss.value = a.moss; u.dye.value.fromArray(a.dye || [1, 1, 1]); u.moon.value = a.moon || 0; this.lift = a.lift || 1; this.kind.value = a.fall; this.ray.value = a.rays; this.hot.value = a.fall === 1 ? .2 : 1; }
+  // Gece patiler de karanlıkta kalır: resim bir kez boyanır, sonra saklanır.
+  shaded(n) { const v = this.now?.veil, p = this.pics[n]; if (!v || !p) return p; if (this.dark_?.n !== n + v) { const c = document.createElement('canvas'); c.width = p.width; c.height = p.height; const x = c.getContext('2d'); x.drawImage(p, 0, 0); x.globalCompositeOperation = 'source-atop'; x.globalAlpha = .5; x.fillStyle = v; x.fillRect(0, 0, c.width, c.height); this.dark_ = { n: n + v, c }; } return this.dark_.c; }
   sleep() { if (this.now) for (const t of [this.now.far, this.now.ground, this.now.leaf]) t.dispose(); for (const t of Object.values(this.tex)) t.dispose(); this.rt.dispose(); this.now = null; }
 
   render({ g, Q, S, W, H, t, dt }) {
@@ -120,6 +126,7 @@ class Wild {
     for (const { o, z } of list) {
       const al = far(z), hover = Math.sin(t * 2.6 + (o.at || 0)) * .05;
       if (o.k === 'food') this.put(n++, o.art, o.x, o.y + hover, z, o.h, { spin: Math.sin(t * 2 + o.at) * .25, alpha: al, tint: 1.12, shade: S.place === 'dal' && o.y > .8 ? 0 : .5 });
+      else if (o.k === 'hop') this.put(n++, o.art, o.x, o.y + .3, z, o.h, { spin: Math.cos(t * 8.4) * .12, alpha: al, tint: 1.1, shade: .6 - o.y * .5 });
       else if (o.k === 'trash') this.put(n++, o.art, o.x, .34, z, o.h, { alpha: al });
       else if (o.k === 'block') this.put(n++, o.art, o.x, .34, z, 1, { alpha: al, shade: .7 });
       else if (o.k === 'log') this.put(n++, o.art, 0, .3, z, .8, { wide: 5.6, alpha: al, shade: .7 });
@@ -127,11 +134,11 @@ class Wild {
       else if (o.k === 'hawk') { const u = clamp((z - 1) / 13, 0, 1), f = Math.floor(t * 9) % 4; this.put(n++, `${A.hawk}-${u > .45 ? f : 1}`, o.x * (1 - u * .6) + Math.sin(u * 5) * u * 1.4, 1.05 + u * u * 6.5, z, 1.5, { spin: Math.sin(u * 6) * .25, alpha: far(z + 14), shade: .2 + .5 * (1 - u), wide: 3, tint: .72 }); }
       else if (o.k === 'print') { const k = this.card(n++); k.c.visible = false; k.d.visible = true; k.d.position.set(o.x, .05, -z); k.d.scale.set(o.own ? .42 : .7, 1, o.own ? .55 : .9); k.mark.value = o.own ? 1 : 2; k.dark.value = al * (o.own ? .95 : .85); }
       else if (o.k === 'foe') { const bird = o.y0 > 0, run = Math.abs(Math.sin(t * 7 + o.x0)) * .08; this.put(n++, bird ? `${A.hawk}-${Math.floor(t * 8) % 4}` : o.art, o.x, o.y + o.h / 2 + (o.fled ? 0 : run), z, o.h, { spin: bird ? .1 * Math.sin(t * 3) : Math.sin(t * 7 + o.x0) * .035, alpha: al * (1 - clamp((o.out || 0) / .9, 0, 1)), shade: bird ? .3 : .6 }); }
-      else if (o.k === 'mound') { this.put(n++, A.mound, o.x, .36, z, .78, { alpha: o.empty ? .5 : 1, shade: .35 }); if (o.open) this.put(n++, A.food[0], o.x, .7 + .5 * Math.min(1, 1 - Q.pause), z - .1, .55, { shade: 0, tint: 1.15 }); }
+      else if (o.k === 'mound') { this.put(n++, A.mound, o.x, .36, z, .78, { alpha: o.empty ? .5 : 1, shade: .35 }); if (o.open) this.put(n++, A.treat || A.food[0], o.x, .7 + .5 * Math.min(1, 1 - Q.pause), z - .1, A.treat ? .8 : .55, { shade: 0, tint: 1.15 }); }
     }
     // Yavrular: 2-4'te önden koşar, 1-4'ün ve 2-5'in sonunda bekler. Bakan tilki yolun yanından çıkar.
     if (S.kind === 'saklan') for (let i = 0; i < 3; i++) { const hop = Q.speed > 1 ? Math.abs(Math.sin(t * 8 + i * 1.3)) * .22 : 0; this.put(n++, A.behind, (i - 1) * .85 + Math.sin(t + i) * .1, .42 + hop, 6.4 + (i % 2) * 1.1, .85, { spin: Math.sin(t * 8 + i) * .06 * (Q.speed > 1), shade: .55 }); }
-    if (Q.watch) { const w = Q.watch, k = clamp(Math.min(w.t / .5, (3.4 - w.t) / .4), 0, 1); this.put(n++, w.art, w.side * (4.2 - k * 1.7), .95, 7.2, 1.9, { alpha: k, shade: .6, spin: Math.sin(t * 1.5) * .02 }); }
+    if (Q.watch) { const w = Q.watch, k = clamp(Math.min(w.t / .5, (3.4 - w.t) / .4), 0, 1); this.put(n++, w.art, w.side * (W > H ? 4.2 - k * 1.7 : 3.1 - k * 1.5), .95, 7.2, 1.9, { alpha: k, shade: .6, spin: Math.sin(t * 1.5) * .02 }); }
     if ((S.kind === 'bul' || S.kind === 'son') && Q.finish) this.put(n++, A.baby, 0, .62, 3.2, 1.25, { alpha: clamp((Q.finish - g.clock) < .6 ? 1 : 0, 0, 1), shade: .6 });
     if (S.kind === 'koru') for (const i of [-1, 1]) this.put(n++, A.behind, i * (W > H ? 1.5 : .85), .36, 3.3, .72, { shade: .5, spin: Math.sin(t * 3 + i) * .03 });
     for (; n < this.things.length; n++) this.things[n].c.visible = this.things[n].d.visible = false;
