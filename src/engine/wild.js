@@ -88,11 +88,11 @@ Object.assign(Game.prototype, {
 
   // 1-1 yiyecek topla
   wild_topla() { this.wildWaves(WAVE, (at, n) => { const x = this.wildLane(); this.wildArc(at, x); if (n > 1) this.wildBlock(at + 1.5, pick(LANES.filter(l => l !== x))); }); },
-  // 1-2 yırtıcı kuştan kaç: önce gölgesi düşer, sonra o yola dalar
-  wild_kac() { this.wildWaves(WAVE * 1.25, (at, n) => { const x = LANES[n ? pick([0, 1, 2]) : 1]; this.wildPut({ k: 'hawk', art: this.wildDef().hawk, at, x, h: 1.6, y: .5, goal: true }); const y = pick(LANES.filter(l => l !== x)); if (n) this.wildFood(at, y); }); },
+  // 1-2 yırtıcı kuştan kaç: önce gölgesi düşer, sonra o yola dalar. İki dalıştan biri oyuncunun o anki yolunadır, duran kurtulamaz.
+  wild_kac() { this.wildWaves(WAVE * 1.25, (at, n) => { const x = n % 2 ? pick(LANES) : LANES.reduce((a, b) => Math.abs(b - this.wild_.px) < Math.abs(a - this.wild_.px) ? b : a); this.wildPut({ k: 'hawk', art: this.wildDef().hawk, at, x, h: 1.6, y: .5, goal: true }); const y = pick(LANES.filter(l => l !== x)); if (n) this.wildFood(at, y); }); },
   // 1-3 daldan dala atla
   wild_atla() { this.wildWaves(WAVE * 1.15, at => { this.wildPut({ k: 'gap', at, x: 0, len: 2.3, h: .1, goal: true }); if (Math.random() < .6) this.wildFood(at + 1.1, 0, 1.25); }); },
-  // 1-4 izleri takip et: iki yolda iki ayrı iz vardır, yavrunun küçük izi doğru yoldur
+  // 1-4 izleri takip et: iki yolda iki ayrı iz vardır, yavrunun küçük izi doğru yoldur. Ortada kalmak seçim sayılmaz.
   wild_bul() { this.wildWaves(WAVE * 1.9, at => { const side = pick([-1, 1]); this.wildPut({ k: 'fork', at, x: side * 1.25, side, h: .1 }); for (let i = 0; i < 6; i++) for (const s of [side, -side]) this.wildPut({ k: 'print', own: s === side, at: at - 9 + i * 1.6, x: s * 1.25 + (i % 2 ? .16 : -.16), h: .5, flip: i % 2 }); }); },
   // 1-5 yuvayı koru: yaklaşanı eliyle kovar
   wild_koru(dt, hands, S) {
@@ -136,7 +136,7 @@ Object.assign(Game.prototype, {
         if (o.k === 'block') hit = Math.abs(o.x - Q.px) < .72 && Q.y < .5; if (o.k === 'log') hit = Q.y < .18; if (o.k === 'fall') hit = Math.abs(o.x - Q.px) < .95; if (o.k === 'hawk') hit = Math.abs(o.x - Q.px) < .72;
         if (o.k === 'gap') { hit = !Q.air; if (hit) { Q.air = true; Q.vy = HOP * .8; Q.y = .01; } }   // düşmez, son anda karşıya tutunur
         if (o.k === 'look') { Q.watch = { t: 0, side: pick([-1, 1]), art: pick(this.wildDef().hunters) }; this.say('tick', .7); continue; } if (o.k === 'print') continue;
-        if (o.k === 'fork') { if (Math.sign(Q.px || 1) === o.side) this.wildGood(null, 1, 'star'); else this.wildHurt(); continue; }
+        if (o.k === 'fork') { if (Q.px * o.side > .3) this.wildGood(null, 1, 'star'); else this.wildHurt(); continue; }
         if (hit) this.wildHurt(); else if (o.goal) this.wildGood(null, 1, 'catch');
       } else if (o.k === 'hawk' && !o.cry && z < 13) { o.cry = true; this.say('whistle', .8); }
     }
