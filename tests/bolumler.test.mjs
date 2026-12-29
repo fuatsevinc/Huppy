@@ -21,7 +21,7 @@ for (const l of LANGS) test(`${l} soru cevap sayfası eksiksiz`, () => {
   assert.ok(all.includes(texts(l).ui.startTouch), 'cevaptaki düğme adı oyundakiyle aynı olmalı');
 });
 for (const l of LANGS) test(`${l} aile sayfası ve aranan adlar eksiksiz`, () => {
-  const f = FAMILIES[l], all = JSON.stringify([f, SEARCH[l], FREE[l]]); assert.deepEqual(shape(f), shape(FAMILIES.tr)); assert.deepEqual(Object.keys(SEARCH[l]), Object.keys(SEARCH.tr)); assert.ok(Object.values(SEARCH[l]).every(Boolean));
+  const f = FAMILIES[l], all = JSON.stringify([f, SEARCH[l], FREE[l]]); assert.deepEqual(shape(f), shape(FAMILIES.tr)); assert.deepEqual(Object.keys(SEARCH[l]), Object.keys(SEARCH.tr)); assert.ok(!('undefined' in SEARCH[l]), 'ORDER içinde eksik oyun var, adlar kaymış'); assert.ok(Object.values(SEARCH[l]).every(Boolean));
   assert.doesNotMatch(all, /—/); if (l !== 'tr') assert.doesNotMatch(all, /[ğışİŞĞ]/, 'Türkçe yazı kalmış'); assert.equal(all.split('{ads}').length, 2);
   assert.ok(f.title.length <= 52, f.title); assert.ok(f.description.length <= 160, `${f.description.length}: ${f.description}`);
   assert.ok(all.includes(texts(l).ui.startTouch)); assert.ok(f.qa.at(-1)[1].includes(texts(l).games.foam.name), 'önerilen oyunun adı değişmiş');
