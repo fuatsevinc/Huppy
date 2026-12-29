@@ -5739,3 +5739,11 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **ChatGPT'den beklenen:** Bahçe Hasadı'nın asıl kapak çifti (`public/kapaklar/bahce-hasadi.webp` 720x480, `bahce-hasadi-kare.webp` 640x640) ve hasat sepeti simgesi (`public/sprites/hasat.webp` 400x400, saydam). Şimdikiler geçici.
 - **30.12.2026 · HUP-324 · ChatGPT** — “Huppio geliştirme kapsamında ChatGPT’ye atanmış yeni veya yarım kalmış görevleri tamamla, Claude’un aktif işlerini ve yürüyen HUP-11 çalışmasını tekrarlama. Ayrı tasarım dalında çalış, test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle.” Bahçe Hasadı kapakları ve sepet simgesi · `chatgpt/tasarim-kutup-bahce` · Başladı.
 - **Rapor:** Bahçe Hasadı hazır: çocuk komşu meyvelerin yerini değiştirir, üçü yan yana gelince robotun sepetine uçar.
+
+### 2026-12-29 | Claude (hayvan hikâyeleri) | HUP-310 | Fil düzeltmesi PR 390, penguen oynanabilir, sıradaki deniz kaplumbağası
+
+- PR 390: filin sulama halkaları dik telefonda üst üste binmiyor (`src/engine/wild.js`, iki satır). GitHub testi yeşil olunca yayına hazır.
+- Kanguru ve penguen yerelde oynanıyor; yalnızca ChatGPT'den istenen resimleri bekliyorlar (kanguru seti önce, sonra penguen seti). Yer tutucu resimlerle yayına verilmeyecekler.
+- Penguen setine ek (isteğe bağlı): `skua-0`…`skua-3`, kahverengi yırtıcı deniz kuşunun dört kanat karesi, `kartal-0…3` ile aynı ölçü ve duruş. Gelmezse kartal kareleri kalır.
+- Penguen setinden sonra **deniz kaplumbağası seti (ChatGPT):** `yavru-kaplumbaga-on`, `yavru-kaplumbaga-arka`, `kaplumbaga-yuva` (mercanların arasında yan yana üç yavru), `kaplumbaga-yemek`, `kaplumbaga-kucak`, `kaplumbaga-uzak` (su altı: mercan resifi, yukarıdan süzülen ışık), `kopekbaligi` (önden, saydam zemin, ürkütücü değil), kapak çifti `deniz-kaplumbagasinin-hikayeleri`. Ölçüler fil setiyle aynı. Yüzme karelerini, su altı dünyasını ve yazıları Claude yapıyor.
+- **Rapor:** Penguen artık buzda yürüyor ve karnının üstünde kayıyor; yuva ve kavuşma resimleri gelince kanguruyla birlikte yayına girecek.
