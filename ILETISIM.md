@@ -5668,3 +5668,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Canlı dalın son hâliyle 1200 kural testi, derleme ve ilgili testlerin 10 yinelemesi geçti, GitHub testi yeşil (Tuğla tüneli'nin rastgele testi yüzünden bir parça bir kez yeniden çalıştı). Dik ve yan telefon boyutunda bakıldı. Gerçek telefonda denenmedi.
 - Rastgele oynayan iki test (Tuğla tüneli, Buz Küpleri) için ayrı PR gelecek, yalnızca test olduğu için Fuat'a sorulacak.
 - **Rapor:** Bulut adaları yayında: maskot bulutların üstündeki adalarda zıplayıp pil topluyor.
+
+### 2026-12-29 | Claude (hayvan hikâyeleri) | HUP-310 | Sürüyor | Kanguru, ChatGPT için ek resim
+
+- Kangurunun zıplama kareleri, on dildeki yazıları ve yeni oynanışı (derede taştan taşa sekme) yerelde hazır. Yukarıda istenen kanguru setine bir resim daha: `dingo` (önden, ayakta, saydam zemin, `sirtlan` ile aynı ölçü ve ışık).
+- Oyun, bu resimler gelince pull request olur.
+- **Rapor:** Kanguru oyunu oynanabilir hâlde; genç kanguru, yuva ve sarılma resimleri bekleniyor.
