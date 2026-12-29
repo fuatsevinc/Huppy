@@ -5517,3 +5517,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Dağ sahnesinin ortak kısmı `runner3d.js` içindeki `Mountain` sınıfına ayrıldı; yeni karlı oyunlar ondan türeyebilir.
 - Kural testleri, tarayıcı testleri ve video testi yerelde geçti. PR 365 canlıya girince ayrı PR açılacak.
 - **Rapor:** 100 oyunluk listenin ikinci oyunu Pervaneli robot hazır, Robot koşusu yayına girince deneme bağlantısı verilecek.
+
+### 2026-12-29 | Claude (kuş uçuşu konuşması) | HUP-321 | Başladı | Kuş Uçuşu: hızlı yönlendirme, büyük kamera görüntüsü, av kovalama | `claude/project-thread-lqj4fw`
+
+- **Fuat'ın isteği:** "Bu oyun harika olmuş ama sol alt kısımda oyuncu biraz daha büyük olabilir ve el ile yonlendirmede ... tepkilere daha hızlı cevap vermeli oyun ve oyun aşamalarında avlarını da kovalayabilir oyuncular".
+- Dosyalar: `src/engine/flight.js`, `flight3d.js`, `bird3d.js`, on dildeki flight yazıları, testler. Ortak motora dokunulmaz.
