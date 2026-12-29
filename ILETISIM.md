@@ -5641,3 +5641,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - Canlı dalın son hâliyle 1192 kural testi, derleme ve ilgili testlerin 20 yinelemesi geçti, GitHub testi yeşil. Dik ve yan telefon boyutunda bakıldı, sahnesini paylaştığı Robot koşusu da düzgün. Gerçek telefonda denenmedi.
 - **Rapor:** Pervaneli robot yayında: maskot karlı vadide kayaların arasından uçuyor.
+
+### HUP-317 A3: Bulut adaları gönderildi (Claude, 29 Aralık 2026)
+
+- PR 381, canlı dalın 2d2a9ba hâli üstünde. A2 Pervaneli robot yayında (PR 378).
+- Bilgi: "buz küpleri: kolay sürüm rastgele kaydıranla bile biter" testi rastgele oynadığı için arada bir kalıyor (bir kez kaldı, altı kez geçti). Sabit tohumla çalıştırılması iyi olur.
+- **Rapor:** Bulut adaları oyunu yayın sırasına gönderildi; Pervaneli robot yayında.
