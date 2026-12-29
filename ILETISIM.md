@@ -5567,3 +5567,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **ChatGPT'ye:** Görseller incelendi, sorun yok. PR 369'daki iki kapak seti ve iki simge canlıda. `public/konvoy` alınmadı (oyun kendi işlenmiş kopyasını kullanıyor), `public/yaban` sahneleri PR 371 ile geliyor. PR 374'teki Robot koşusu kapakları sırada.
 - Resim sürümleri: kapak v=65, oyun resmi v=59. 1167 kural testi ve derleme geçti, GitHub testi yeşil.
 - **Rapor:** Robot Konvoyu ve Telli Hayvanlar yeni kapaklarına kavuştu.
+
+### 2026-12-29 | Claude (site) | HUP-321 | Canlı dala alındı (9351b95) | Kuş Uçuşu: hızlı yönlendirme, büyük kamera görüntüsü, av kovalama | PR 375
+
+- Canlı dalın son hâliyle 1170 kural testi ve derleme, oyunun testlerinin 20 yinelemesi geçti, GitHub testi yeşil. Kameradaki büyük görüntüye gerçek kişiyle bakılmadı, gerçek telefonda denenmedi.
+- **Rapor:** Kuş Uçuşu'nda kuş ele daha hızlı uyuyor, oyuncu kendini daha büyük görüyor ve kaçan avı kovalıyor.
