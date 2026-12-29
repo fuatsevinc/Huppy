@@ -62,6 +62,7 @@ export const scenes = {
   rabbit: ['#8fd14a','#2f6b1c','h-tavsan'],
   hedgehog: ['#7a55b0','#2c1c4e','yaban-kirpi'],
   bear: ['#6fb7e8','#2c5f86','yaban-ayi'],
+  flight: ['#8a7ea0','#8a6a26','kus-vadi kanat-duz kanat-ust kanat-alt'],
   wolf: ['#2f4c86','#0c1736','yaban-kurt'],
   deer: ['#f0b070','#7a4a24','yaban-geyik'],
   snake: ['#2fa58c','#17456f','robot-tamam robot-sevinc'],
@@ -471,6 +472,12 @@ export function paint(ctx, id, time, target) {
       for(let i=0;i<14;i++) { const X=((i*9-time*9)%126+126)%126-13; x.fillStyle=i%2?'#c79a6a':'#b98a5c'; x.beginPath(); x.moveTo(X,42); x.lineTo(X,29); x.lineTo(X+3,26); x.lineTo(X+6,29); x.lineTo(X+6,42); x.fill(); } x.fillStyle='#96693f'; x.fillRect(0,32,100,1.8); x.fillRect(0,38,100,1.8);
       const c=time%4.4, X=50+Math.sin(time*1.1)*10; if(c<2.7) draw('yaban-kirpi',X,46-Math.abs(Math.sin(time*7))*2.5,30,Math.sin(time*7)*.05); else { const r=11, a=(c-2.7)*7; for(let i=0;i<46;i++) { const u=a+i*.1366*1.0, l=r+(i%3)*1.4; line(i%2?'#e8d0a0':'#5a3820',1.5,X+Math.cos(u)*r*.5,48+Math.sin(u)*r*.5,X+Math.cos(u)*l,48+Math.sin(u)*l); } oval('#7a5230',X,48,r*.72); for(let i=0;i<20;i++) line(i%2?'#e8d0a0':'#4a2c16',1.2,X+Math.cos(a+i*2.4)*i*.22,48+Math.sin(a+i*2.4)*i*.22,X+Math.cos(a+i*2.4)*(i*.22+3.6),48+Math.sin(a+i*2.4)*(i*.22+3.6)); }
       for(let i=0;i<7;i++) { const b=.5+.5*Math.sin(time*2.4+i*2.1); oval(`rgba(255,240,140,${b.toFixed(2)})`,(i*17+time*3)%104-2,24+(i*13)%26,.8); } break;
+    }
+    case 'flight': {
+      // Kartal vadinin üstünde: önce kanat çırpar, sonra yana yatarak süzülür. Resimler oyunun kendi sahnesinden.
+      const c=time%6, turn=Math.sin(time*1.05), glide=c>2.2, w=Math.sin(time*8), key=glide?'kanat-duz':w>.45?'kanat-ust':w<-.45?'kanat-alt':'kanat-duz', fall=glide?Math.sin((c-2.2)/3.8*Math.PI):0;
+      x.save(); x.translate(50-turn*7,30-fall*5); x.rotate(-turn*.12); const s=132+fall*16; x.drawImage(sprite('kus-vadi'),-s/2,-s*.42,s,s); x.restore();
+      draw(key,50+turn*13,38+fall*4-(glide?0:w*2),64+fall*6,turn*.34); break;
     }
     case 'snake': {
       // Konvoy kıvrılarak gider, yoldaki küçük robotu alınca kuyruğa bir robot daha takılır.

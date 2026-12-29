@@ -51,6 +51,12 @@ const FX = {
   puck({ tone, air }) { tone(1500, 1150, 0, .07, .42, 'triangle'); tone(640, 480, 0, .09, .34); air('highpass', 3000, 3000, .7, 0, .02, .4); },
   launch({ tone, air }) { tone(260, 980, 0, .22, .42, 'triangle'); for (let i = 0; i < 4; i++) tone(520 - i * 60, 430 - i * 60, .05 + i * .05, .06, .2, 'triangle'); air('bandpass', 700, 3000, 1.3, .02, .35, .4, .1); },
   splash({ tone, air }) { air('bandpass', 2700, 900, .7, 0, .42, .55, .015); for (let i = 0; i < 5; i++) { const f = rnd(500, 1100); tone(f, f * 1.8, .08 + i * .06, .07, .16); } },
+  // Kuş uçuşu: kanat sesi, yırtıcının inen çığlığı, martı, baykuş ve leyleğin gaga takırtısı.
+  flap({ air }) { air('bandpass', 420, 900, .8, 0, .16, .42, .07); air('bandpass', 1500, 800, 1.1, .03, .13, .14, .05); },
+  screech({ tone, air }) { for (const d of [0, .03]) tone(2500 + d * 900, 1500 + d * 500, d, .62, .13, 'triangle', .05); air('bandpass', 3000, 1800, 5, 0, .6, .24, .06); },
+  gull({ tone, air }) { [[0, .24], [.28, .16], [.47, .15], [.65, .22]].forEach(([t, d]) => { tone(1050, 1500, t, d * .45, .13, 'triangle', .02); tone(1500, 950, t + d * .4, d * .6, .13, 'triangle', .02); air('bandpass', 2300, 1700, 4, t, d, .16, .03); }); },
+  hoot({ tone, air }) { [[0, .2], [.34, .13], [.52, .42]].forEach(([t, d]) => { tone(470, 430, t, d, .34, 'sine', .05); tone(940, 860, t, d, .12, 'sine', .05); air('bandpass', 900, 800, 3, t, d, .06, .05); }); },
+  clatter({ tone, air }) { for (let i = 0; i < 13; i++) { const t = i * .055 + i * i * .0012; air('bandpass', 1500 + (i % 3) * 180, 1300, 4, t, .03, .42 * (1 - i / 17), .003); tone(1250, 900, t, .025, .16 * (1 - i / 17), 'triangle', .003); } },
 };
 export const EFFECTS = Object.keys(FX);
 
@@ -84,7 +90,7 @@ export const TUNES = {
 };
 // Çocuğun dinlemesi ya da ritim tutması gereken oyunlarda müzik olmaz: çalgılar, renk hafızası, tel ve boya.
 const QUIET = new Set(['simon', 'free']), MOOD = {};
-for (const [t, ids] of Object.entries({ spor: 'kick keeper dodge fight hockey pong ball brick tug', neseli: 'depot snake timetrip syllables germs bridge lever statue weather catch pop slice mole aim rps row recycle', macera: 'squirrel fox rabbit hedgehog bear wolf deer magnet graph sling rooms seek beam maze sea treasure compass route prism dig', sakin: 'chess checkers eyes station typo story organs matter equation periodic orbit color foam slime trace shapes xray lamp' })) for (const id of ids.split(' ')) MOOD[id] = t;
+for (const [t, ids] of Object.entries({ spor: 'kick keeper dodge fight hockey pong ball brick tug', neseli: 'depot snake timetrip syllables germs bridge lever statue weather catch pop slice mole aim rps row recycle', macera: 'flight squirrel fox rabbit hedgehog bear wolf deer magnet graph sling rooms seek beam maze sea treasure compass route prism dig', sakin: 'chess checkers eyes station typo story organs matter equation periodic orbit color foam slime trace shapes xray lamp' })) for (const id of ids.split(' ')) MOOD[id] = t;
 export const tuneOf = def => def.music || QUIET.has(def.id) ? null : MOOD[def.id] || 'merak';
 // Seviye arttıkça müzik biraz hızlanır, süreli oyunun son on saniyesinde koşturur.
 export const paceOf = g => 1 + .025 * ((g.level || 1) - 1) + (g.def.time && g.left > 0 && g.left <= 10 ? .12 : 0);

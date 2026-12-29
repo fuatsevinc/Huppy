@@ -50,9 +50,10 @@ Object.assign(Game.prototype, {
   },
   crawlMake(i, m, o) { return { B: i % BEASTS.length, m, amp: 0, at: .5, t0: -9, cool: 0, born: this.clock, inside: new Set(), ...o }; },
   // Uçların ekrandaki yeri. Sıralı sürümde yatay ekranda hayvanlar arp telleri gibi dik, dik ekranda üst üste yatay durur.
+  // Sağ alt köşe boş kalır: küçük yatay telefonda Temizle ve kayıt düğmeleri oradadır.
   crawlEnds(s) {
     const { W, H } = this; if (s.row == null) return [{ x: s.p.x * W, y: s.p.y * H }, { x: s.q.x * W, y: s.q.y * H }];
-    if (W > H) { const X = W * (.11 + .78 * s.row / (ROW.length - 1)); return [{ x: X, y: H * .95 }, { x: X, y: H * .27 }]; }
+    if (W > H) { const X = W * (.07 + .7 * s.row / (ROW.length - 1)); return [{ x: X, y: H * .95 }, { x: X, y: H * .27 }]; }
     const Y = H * (.83 - .57 * s.row / (ROW.length - 1)); return [{ x: W * .06, y: Y }, { x: W * .9, y: Y }];
   },
   crawlFit(q) { return { x: clamp(q.x / this.W, 0, 1), y: clamp(q.y / this.H, 0, 1) }; },
