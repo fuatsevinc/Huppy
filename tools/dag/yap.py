@@ -6,7 +6,8 @@ import numpy as np
 from PIL import Image
 HERE, OUT = Path(__file__).parent, Path(__file__).parents[2] / 'public' / 'dag'
 SUN = (.62, -.70, -.36)
-CARDS = {'cam-0': (640, 1152, 1024), 'cam-1': (640, 1152, 1024), 'cam-2': (640, 1152, 900), 'kaya-0': (900, 800, 640), 'kaya-1': (900, 800, 640), 'kutuk': (1000, 560, 768), 'kemer': (1000, 900, 768), 'bank-0': (900, 500, 512), 'bank-1': (900, 500, 512)}
+CARDS = {'cam-0': (640, 1152, 1024), 'cam-1': (640, 1152, 1024), 'cam-2': (640, 1152, 900), 'kaya-0': (900, 800, 640), 'kaya-1': (900, 800, 640), 'kutuk': (1000, 560, 768), 'kemer': (1000, 900, 768), 'bank-0': (900, 500, 512), 'bank-1': (900, 500, 512),
+         'direk-0': (520, 2200, 1500), 'direk-1': (520, 2200, 1500), 'sarkit-0': (520, 2200, 1500), 'sarkit-1': (520, 2200, 1500)}
 
 def fractal(P, f=1., oct=6, seed=0, gain=.5, ridge=False):
     from mathutils import noise as N, Vector
@@ -80,6 +81,23 @@ def trunk(a, b, ra, rb, seed, snow=True):
     # Kesik uçlar: halkalı açık odun.
     for e, rad, side in ((a, ra, -1), (b, rb, 1)):
         k, g = 60, 26; th = np.tile(np.linspace(0, 6.283, k, endpoint=False), g); rr = np.repeat(np.linspace(0, 1, g), k); P = e + ax * side * .012 + up * (np.cos(th) * rr * rad * 1.02)[:, None] + sd * (np.sin(th) * rr * rad * 1.02)[:, None]; I = np.arange((g - 1) * k); J = (I // k) * k + (I + 1) % k; mesh('uc', P, np.c_[I, J, J + k, I + k], np.array([.50, .33, .18]) * (.72 + .28 * np.sin(rr * 46 + .6 * np.sin(th * 3)))[:, None], M)
+def pillar(r, z0, z1, seed):
+    """Uçurum gibi katmanlı kaya sütunu. Boş ucu z1'dedir (z1 küçükse aşağı bakar), öbür ucu açıktır."""
+    from kit import mesh, mat
+    R = np.random.default_rng(seed); n, m = 1100, 300; t = np.repeat(np.linspace(0, 1, n), m); u = np.tile(np.linspace(0, 2 * np.pi, m, endpoint=False), n); z = z0 + (z1 - z0) * t; d = np.c_[np.cos(u), np.sin(u), z * 0]
+    # Köşeli kesit: her katman kendi yüzleriyle kesilir, katman araları raf gibi girinti çıkıntı yapar.
+    H = np.sort(R.uniform(min(z0, z1), max(z0, z1), 21)); wob = z + .10 * np.sin(u * 2 + seed) + .05 * np.sin(u * 5); k = np.searchsorted(H, wob); q = np.full(len(u), 9.)
+    for j in range(len(H) + 1):
+        w = k == j; a = np.sort(R.uniform(0, 6.283, 7)) + R.uniform(0, 1); h = R.uniform(.80, 1.08, 7) * R.uniform(.88, 1.12)
+        for A, B in zip(a, h): c = np.cos(u[w] - A); q[w] = np.minimum(q[w], np.where(c > .25, B / np.maximum(c, .25), 9))
+    q = np.minimum(q, 1.32); near = np.min(np.abs(wob[:, None] - H[None]), 1); P = np.c_[d[:, 0] * 2, d[:, 1] * 2, z * 1.6]; cr = fractal(P, 1.2, 6, seed + 1, ridge=True); g = fractal(P, 1.5, 7, seed + 2); q = q * (1 + .11 * g - .05 * np.clip(cr - 1.1, 0, 1.2) - .09 * np.exp(-(near / .035) ** 2))
+    e = np.clip((t - .95) / .05, 0, 1); q = q * np.sqrt(np.clip(1 - e ** 3, 0, 1)) * (1 + .16 * np.exp(-((t - .93) / .05) ** 2)); p = np.c_[d[:, 0] * q * r, d[:, 1] * q * r, z + .10 * g * (e > 0) * e]
+    i = np.arange((n - 1) * m); j = (i // m) * m + (i + 1) % m; F = np.c_[i, j, j + m, i + m] if z1 > z0 else np.c_[i, i + m, j + m, j]; G = p.reshape(n, m, 3); a, b = np.roll(G, -1, 1) - np.roll(G, 1, 1), np.gradient(G, axis=0); N = np.cross(a, b) * (1 if z1 > z0 else -1); N /= np.linalg.norm(N, axis=2)[..., None] + 1e-9; N = N.reshape(-1, 3)
+    s = np.clip((N[:, 2] + .22 * fractal(p, 2.6, 4, seed + 5) - .42) * 4.5, 0, 1); s = s * s * (3 - 2 * s); p = p + np.c_[N[:, 0] * .05, N[:, 1] * .05, np.full(len(s), .065)] * s[:, None]
+    a = fractal(p * [1, 1, .55], 4, 6, seed + 6); bands = np.sin(wob * 9 + 2 * g); c = np.array([.20, .185, .175]) * (1 + .55 * a + .14 * bands)[:, None] * np.where(cr > 1.7, .55, 1)[:, None]; ice = np.clip((fractal(p * [2.4, 2.4, .35], 1.6, 4, seed + 7) - .30) * 4, 0, 1)[:, None]; c = c * (1 - .55 * ice) + np.array([.62, .72, .84]) * .55 * ice; c = np.clip(c, .015, .8) * (1 - s[:, None]) + np.array([.88, .92, .97]) * s[:, None]
+    def M(N_, L):
+        x = N_.new('ShaderNodeBsdfPrincipled'); at = N_.new('ShaderNodeAttribute'); at.attribute_name = 'renk'; L.new(at.outputs['Color'], x.inputs['Base Color']); x.inputs['Roughness'].default_value = .72; o = N_.new('ShaderNodeTexNoise'); o.inputs['Scale'].default_value = 13; o.inputs['Detail'].default_value = 10; o.inputs['Roughness'].default_value = .7; w = N_.new('ShaderNodeBump'); w.inputs['Strength'].default_value = .7; w.inputs['Distance'].default_value = .05; L.new(o.outputs[0], w.inputs['Height']); L.new(w.outputs[0], x.inputs['Normal']); return x.outputs[0]
+    return mesh('sutun', p, F, c, mat('sutun', M))
 def drift(c, r, seed):
     import bpy
     from kit import mesh
@@ -101,6 +119,15 @@ def draw(name, path):
         for x in np.linspace(-.78, .78, 17): l = R.uniform(.08, .30); bpy.ops.mesh.primitive_cone_add(vertices=12, radius1=.022, radius2=.002, depth=l, location=(x + R.normal(0, .02), -.06, 1.25 - l / 2 + .02), rotation=(math.pi, 0, 0)); bpy.context.object.data.materials.append(ice)
         camera((0, -11, 2.5), (0, 0, .84), 14.6)
     elif name[:4] == 'bank': i = int(name[-1]); boulder((.35 - .8 * i, -.35, .30), (.42, .34, .34), 51 + i, snow=.55, sub=6); boulder((-.55 + .9 * i, -.42, .12), (.26, .22, .24), 61 + i, snow=.6, sub=6); boulder((.95 - 1.7 * i, -.2, .08), (.20, .18, .17), 65 + i, snow=.6, sub=6); camera((0, -11, 2.5), (0, 0, .22), 17)
+    elif name[:5] == 'direk':
+        # Karlı kaya sütunu: tepesi düz ve karlı, tabanı resmin altından taşar.
+        i = int(name[-1]); pillar(.50, -6.2, 2.35, 91 + i * 4); camera((0, -40, .2), (0, 0, -1.35), 2 * math.degrees(math.atan(3.95 / 40)))
+    elif name[:6] == 'sarkit':
+        # Yukarıdan sarkan kaya: ucunda buz sarkıtları, üstü resmin dışında kalır.
+        from kit import plain
+        i = int(name[-1]); pillar(.50, 6.2, -1.85, 131 + i * 4); R = np.random.default_rng(8 + i); ice = plain((.75, .88, 1), .05, Transmission_Weight=.75, IOR=1.31)
+        for _ in range(34): a, q = R.uniform(0, 6.283), R.uniform(0, .44); l = R.uniform(.14, .50) * (1.15 - q); bpy.ops.mesh.primitive_cone_add(vertices=14, radius1=R.uniform(.03, .055), radius2=.003, depth=l, location=(math.cos(a) * q, math.sin(a) * q - .05, -1.72 + q * .25 - l / 2), rotation=(math.pi, 0, 0)); bpy.context.object.data.materials.append(ice)
+        camera((0, -40, 1.4), (0, 0, 1.55), 2 * math.degrees(math.atan(3.95 / 40)))
     render(path)
 
 def horizon(path):
