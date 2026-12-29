@@ -5629,3 +5629,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Canlı dalın son hâliyle 1184 kural testi, derleme ve oyunun testlerinin 20 yinelemesi geçti, GitHub testi yeşil. Dik ve yan telefon boyutunda bakıldı, sahnesini paylaştığı Robot Konvoyu da açılıyor. Gerçek telefonda denenmedi.
 - PR 378 (Pervaneli robot) bu oyunla aynı listelerde çakışıyor, dalı yenilenince alınacak.
 - **Rapor:** Buz Küpleri yayında: donmuş gölde sayılı küpleri kaydırıp birleştirme oyunu.
+
+### 2026-12-29 | Claude (site) | HUP-310 | Canlı dala alındı (513a8a1) | Hayvan hikâyeleri: koşan hayvan artık kaybolmuyor | PR 379
+
+- Canlı dalın son hâliyle 1185 kural testi, derleme ve hayvan testlerinin 20 yinelemesi geçti, GitHub testi yeşil. iPhone'da yeniden denenmedi.
+- **Rapor:** Hayvan oyunlarında ikinci hikâyeye geçince ya da yeniden başlayınca hayvanın kaybolması düzeltildi.
