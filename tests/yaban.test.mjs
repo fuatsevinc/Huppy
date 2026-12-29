@@ -35,7 +35,7 @@ test('her hikâye iki yolla ve iki ekranda bitirilir', () => quiet(() => {
   }
 }));
 test('hiçbir şey yapmayan oyuncu canını yitirir ama yalnızca o hikâye yeniden başlar, ilk hikâyede can gitmez', () => quiet(() => {
-  for (const id of WILD) for (const s of ANIMALS[id].stories) { if (['topla', 'saklan', 'kaz', 'kur', 'yakala'].includes(s.kind)) continue; const g = start(id, s.id, true); let again = false; for (let i = 0; i < 120 * 60 && !again; i++) { g.update(DT, []); again = g.wild_.phase === 'yeniden'; } assert.ok(again, `${id} ${s.id}`); for (let i = 0; i < 180; i++) g.update(DT, []); assert.equal(g.mode.id, s.id); assert.equal(g.wild_.phase, 'oyna'); assert.equal(g.lives, 3); assert.ok(!g.over); }
+  for (const id of WILD) for (const s of ANIMALS[id].stories) { if (['topla', 'saklan', 'kaz', 'kur', 'yakala', 'balik'].includes(s.kind)) continue; const g = start(id, s.id, true); let again = false; for (let i = 0; i < 120 * 60 && !again; i++) { g.update(DT, []); again = g.wild_.phase === 'yeniden'; } assert.ok(again, `${id} ${s.id}`); for (let i = 0; i < 180; i++) g.update(DT, []); assert.equal(g.mode.id, s.id); assert.equal(g.wild_.phase, 'oyna'); assert.equal(g.lives, 3); assert.ok(!g.over); }
   const g = start(WILD[0], '1-1', true); for (let i = 0; i < 90 * 60 && g.mode.id === '1-1'; i++) { g.update(DT, []); if (g.mode.id === '1-1') assert.equal(g.lives, 3); }
 }));
 test('hikâye bitince sıradaki gelir, sonuncudan sonra oyun biter', () => quiet(() => {

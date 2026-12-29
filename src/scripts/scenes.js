@@ -58,6 +58,7 @@ export const scenes = {
   fox: ['#2b3f7a','#0b1230','tilki'],
   rabbit: ['#8fd14a','#2f6b1c','h-tavsan'],
   hedgehog: ['#7a55b0','#2c1c4e','yaban-kirpi'],
+  bear: ['#6fb7e8','#2c5f86','yaban-ayi'],
   depot: ['#3a4a8c','#6d8fd0','ayi roket ordek robot-merhaba'],
   chess: ['#2a3f96','#0f8f98','robot-dusun'],
   checkers: ['#6b46d8','#148a9f','robot-dusun'],
@@ -432,6 +433,12 @@ export function paint(ctx, id, time, target) {
       const g=x.createLinearGradient(0,0,0,40); g.addColorStop(0,'#7cc7f2'); g.addColorStop(1,'#ffe9b8'); x.fillStyle=g; x.fillRect(0,0,100,62); oval('#fff3b080',76,13,11); oval('#fff6cf',76,13,6); x.fillStyle='#5f9f35'; x.beginPath(); x.moveTo(0,62); x.lineTo(0,34); x.quadraticCurveTo(25,25,52,33); x.quadraticCurveTo(78,26,100,34); x.lineTo(100,62); x.fill(); x.fillStyle='#8a6a3c'; x.beginPath(); x.moveTo(48,33); x.lineTo(52,33); x.lineTo(76,62); x.lineTo(24,62); x.fill();
       for(let i=0;i<14;i++) { const u=(time*.25+i/14)%1, s=i%2?1:-1, k=u*u, X=50+s*(5+(i%5)*3+k*(48+(i%5)*9)), Y=34+k*26, r=.6+k*4; x.globalAlpha=Math.min(1,u*5); line('#3c7a22',r*.35,X,Y+r*2,X,Y); for(let j=0;j<5;j++) oval(i%3?'#fff':'#f0432e',X+Math.cos(j*1.257)*r*.6,Y+Math.sin(j*1.257)*r*.6,r*.45); oval('#ffc93a',X,Y,r*.4); } x.globalAlpha=1;
       const hop=Math.abs(Math.sin(time*4)); draw('h-tavsan',50+Math.sin(time*1.3)*12,45-hop*9,32,Math.sin(time*4)*.06); break;
+    }
+    case 'bear': {
+      // Ayı derenin kıyısında durur, somonlar akıntıya karşı sıçrar.
+      const g=x.createLinearGradient(0,0,0,40); g.addColorStop(0,'#6fb7e8'); g.addColorStop(1,'#ffd9a8'); x.fillStyle=g; x.fillRect(0,0,100,62); for(const [a,b,h] of [[-5,40,13],[22,74,7],[60,108,12]]) { const m=(a+b)/2; x.fillStyle='#7d8fae'; x.beginPath(); x.moveTo(a,34); x.lineTo(m,h); x.lineTo(b,34); x.fill(); x.fillStyle='#fff'; x.beginPath(); x.moveTo(m-7,h+8); x.lineTo(m,h); x.lineTo(m+7,h+8); x.lineTo(m+3,h+6); x.lineTo(m,h+10); x.lineTo(m-3,h+6); x.fill(); }
+      x.fillStyle='#4d8a3c'; x.fillRect(0,32,100,30); x.fillStyle='#2f86b8'; x.beginPath(); x.moveTo(0,40); x.quadraticCurveTo(50,35,100,40); x.lineTo(100,62); x.lineTo(0,62); x.fill(); for(let i=0;i<9;i++) line('#ffffff88',.7,(i*23+time*16)%112-8,43+(i*7)%17,(i*23+time*16)%112-2,43+(i*7)%17); draw('yaban-ayi',27,37+Math.sin(time*2)*.6,38);
+      for(let i=0;i<2;i++) { const u=(time*.45+i*.5)%1, X=96-u*48, Y=54-4*u*(1-u)*30, a=Math.atan2(-(1-2*u)*30,-13); x.save(); x.translate(X,Y); x.rotate(a); x.fillStyle='#8fa6b8'; x.beginPath(); x.ellipse(0,0,7,2.6,0,0,7); x.moveTo(-6,0); x.lineTo(-10,-3); x.lineTo(-10,3); x.fill(); x.fillStyle='#f08a8a'; x.beginPath(); x.ellipse(0,0,6,1,0,0,7); x.fill(); oval('#1c1430',4.6,-.7,.6); x.restore(); if(u<.12||u>.88) for(let k=0;k<4;k++) oval('#ffffffcc',X-4+k*3,54-Math.sin(k*1.3+1)*3,1); } break;
     }
     case 'hedgehog': {
       // Kirpi alacakaranlık bahçede yürür, sonra dikenli bir top gibi kıvrılıp yuvarlanır.
