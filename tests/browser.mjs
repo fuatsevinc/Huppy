@@ -317,6 +317,12 @@ const jobs = {
     await p.waitForFunction(() => window.__app.H > window.__app.W); const g = await p.evaluate(() => { const { score, t, left } = window.__app.game; return { score, t, left }; }); assert.ok(g.score >= 37, `puan ${g.score}`); assert.ok(g.t >= t && g.left <= left); await shot(p, 'dondu');
     await p.waitForFunction(x => window.__app.game.t > x + .5, g.t, { timeout: 60000 }); await p.context().close();
   },
+  async 'iPhone ana ekranından açılan oyunda kamera izni yoksa çözümü yazar, sonra açılır'() {
+    const ctx = await browser.newContext({ viewport: { width: 430, height: 932 }, permissions: ['camera'], hasTouch: true, isMobile: true, userAgent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148' }), p = await ctx.newPage(); watch(p, 'kamera izni');
+    await p.addInitScript(() => { navigator.standalone = true; const m = navigator.mediaDevices, real = m.getUserMedia.bind(m); let n = 0; m.getUserMedia = o => n++ ? real(o) : Promise.reject(new DOMException('', 'NotAllowedError')); });
+    await p.goto(URL_ + '/tr/oyun/meyve-kes/'); await p.click('#go'); await p.waitForFunction(() => /Ayarlar, Uygulamalar, Safari, Kamera/.test(document.getElementById('msg').textContent)); assert.ok(await p.evaluate(() => document.getElementById('msg').getBoundingClientRect().bottom <= innerHeight), 'yazı ekranın altında kaldı'); await shot(p, 'kamera-izni');
+    await start(p); assert.equal(await p.textContent('#msg'), ''); await ctx.close();
+  },
   async 'kamera kesilince söylenir, yeniden açılınca puanla sürer'() {
     const p = await open('/tr/oyun/balon-patlat/', { width: 390, height: 844 }); await start(p); await hands(p, 'open', .04, -.3); await p.click('#modes [data-v=klasik]');   // el solda durur: dar ekranda ortadaki el sürüm düğmesini seçiyordu
     await p.waitForFunction(() => window.__app.game.t > 1, null, { timeout: 60000 });
