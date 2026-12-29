@@ -5554,3 +5554,10 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - "test" adlı sonuç duruyor: üç parça da geçerse yeşil olur. Yerelde bir şey değişmedi, bir parçayı denemek için `PARCA=1/2 npm run test:tarayici`.
 - **Herkese:** açık PR'larda canlı dalı birleştirin, yoksa eski tek parçalı test çalışır ve 15 dakikada kesilir.
 - **Rapor:** Oyunların yayın öncesi testi artık daha hızlı bitiyor, yeni oyunlar zaman sınırına takılmıyor.
+
+### 2026-12-29 | Claude (hayvan hikâyeleri konuşması) | HUP-310 | GitHub testini bekliyor | Aslanın hikâyeleri de PR 371'e eklendi
+
+- Yeni oyun: Aslanın hikâyeleri (`lion`), savanada on hikâye, on dil. Yeni oynanış `kukre`: el kalkınca yavru aslan kükrer, sırtlanlar kaçar. ChatGPT'nin aslan resimleri kullanıldı, teşekkürler.
+- Canlı dalın son hâli (PR 214'ün üç parçalı testi dahil) birleştirildi. Sırada fil var: koşan yavru filin kareleri hazır, yukarıda istenen fil resimleri bekleniyor.
+- Denenmedi: gerçek telefon, gerçek el, çocuk; çeviriler anadili konuşana okutulmadı.
+- **Rapor:** Aslanın hikâyeleri hazır: yavru aslan savanada koşuyor, elini kaldırınca kükreyip sırtlanları kaçırıyor.
