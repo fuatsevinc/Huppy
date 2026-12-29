@@ -1,5 +1,6 @@
 // Oyun kapakları. Alan 1200 x 800; kare kapakta SQUARE listesindeki bölüm kullanılır, sol alt köşe oyunun adına ayrılır.
 import { drawTruck } from '../../src/engine/depot.js';
+import { MINIS, drawMini } from '../../src/engine/snake.js';
 import { drawMan } from '../../src/engine/chess.js';
 import { drawBoard, drawPiece } from '../../src/engine/checkers.js';
 import { drawEye, drawWorld } from '../../src/engine/eyes.js';
@@ -101,6 +102,10 @@ export const ART = {
       g: G(tube(path, 27, lime), at(ball(27, lime), 150, 500), at(ball(27, lime), 800, 350), hand('pinch', 985, 625, 440, -.02, true, { sleeve: '#ffcb2e', z: 60 })),
       fg(x) { soft(x, X, Y, 150, '#ff18e0'); soft(x, X, Y, 90, '#ff18e0'); x.fillStyle = '#fff'; x.beginPath(); x.arc(X, Y, 25, 0, 7); x.fill(); for (const [u, v, r] of [[470, 440, 22], [380, 600, 16], [470, 650, 24], [520, 380, 13]]) { x.beginPath(); for (let i = 0; i < 8; i++) { const q = i % 2 ? r * .25 : r, a = i / 8 * 6.283; x.lineTo(u + Math.cos(a) * q, v + Math.sin(a) * q); } x.fill(); } x.drawImage(bots.merhaba, 40, 550, 230, 230); } }; },
   // Robot Deposu: raf, sipariş yazan kamyon ve ürün taşıyan robot. Kapıdaki ürünler raftakilerle aynıdır.
+  snake: () => ({ wall: null, bg(x) {
+    const g = x.createLinearGradient(0, 0, 0, 800); g.addColorStop(0, '#2fc49a'); g.addColorStop(1, '#17606f'); x.fillStyle = g; x.fillRect(0, 0, 1200, 800); x.fillStyle = '#ffffff16'; for (let j = 0; j < 8; j++) for (let i = j % 2; i < 12; i += 2) x.fillRect(i * 100, j * 100, 100, 100);
+    const P = [[760, 330], [905, 455], [835, 610], [665, 665], [490, 640], [345, 545], [270, 390], [330, 235], [470, 130]]; x.lineCap = x.lineJoin = 'round'; x.beginPath(); P.forEach(([a, b], i) => i ? x.lineTo(a, b) : x.moveTo(a, b)); x.strokeStyle = '#1c1430'; x.lineWidth = 40; x.stroke(); x.strokeStyle = '#5ff4ff'; x.lineWidth = 18; x.stroke();
+    for (let i = P.length; --i > 0;) drawMini(x, ...P[i], 78, MINIS[i - 1], { t: 1 }); x.drawImage(bots.sevinc, 560, 60, 400, 400); }, g: G() }),
   depot: () => ({ wall: null, bg(x) {
     const g = x.createLinearGradient(0, 0, 0, 800); g.addColorStop(0, '#3a4a8c'); g.addColorStop(.7, '#6d8fd0'); g.addColorStop(.71, '#6d7288'); g.addColorStop(1, '#4c5066'); x.fillStyle = g; x.fillRect(0, 0, 1200, 800);
     x.lineWidth = 10; x.strokeStyle = '#1c1430'; x.fillStyle = '#e9d2a8'; x.beginPath(); x.roundRect(120, 50, 960, 330, 20); x.fill(); x.stroke(); for (const y of [195, 362]) { x.fillStyle = '#b5733c'; x.beginPath(); x.roundRect(100, y, 1000, 26, 8); x.fill(); x.stroke(); }
