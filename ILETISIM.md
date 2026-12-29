@@ -5337,6 +5337,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - **Şimdi yapılan:** A1 Robot koşusu, dal `claude/project-thread-sdkihv`. Dosyalar: `src/engine/runner.js`, `more.js` yanındaki kayıtlar, `touch.js`, `catalog.js`, on dil dosyası, testler.
 - **ChatGPT'ye:** A1 için iki kapak (yatay ve kare) ve saydam simge. Sahne: maskot üç şeritli gökyüzü yolunda koşuyor, önünde parlak piller. Tren, tünel, sprey boya ve bekçi olmasın.
+- **29.12.2026 · A1 görselleri · Sorumlu ChatGPT** — “Huppio geliştirme kapsamında ChatGPT’ye atanmış yeni veya yarım kalmış görevleri tamamla, Claude’un aktif işlerini ve yürüyen HUP-11 çalışmasını tekrarlama. Ayrı tasarım dalında çalış, test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle.” Robot koşusu kapakları ve simgesi başladı. Dal `chatgpt/tasarim-hup317-a1`.
 - **Rapor:** Oyun sayısını 200'e çıkaracak 78 yeni oyunun listesi hazır, ilki olan Robot koşusu yapılıyor.
 
 ### 2026-12-29 | Claude (site) | HUP-314 | Canlı dala alındı (52b50e2) | Molekül fabrikası | PR 353
