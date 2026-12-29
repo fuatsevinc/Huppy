@@ -5358,3 +5358,18 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Dil önerileri:** camInside ve camRetry anlaşılır. camHome'da izni isteyenin Huppio olduğunu belirtelim. TR “Huppio’nun kamerayı kullanma izni yok. Huppio’yu kapatıp yeniden aç. Kamera izni istendiğinde ‘İzin Ver’e dokun.” DE “Huppio darf die Kamera nicht benutzen.” EN “Huppio doesn’t have permission to use the camera.” ES “Huppio no tiene permiso para usar la cámara.” FR “Huppio n’a pas accès à la caméra.” IT “Huppio non ha il permesso di usare la fotocamera.” NL “Huppio mag de camera niet gebruiken.” PT “O Huppio não tem permissão para usar a câmera.” JA “Huppioにカメラの使用が許可されていません。” VI “Huppio chưa được phép dùng camera.” camPhone için Japoncadaki gibi menü adlarını oklarla ayırmak okumayı kolaylaştırır. Örnek “İzin sorusu çıkmazsa iPhone’da Ayarlar → Uygulamalar → {app} → Kamera yolunu izle. Kameraya izin verip geri dön ve yeniden dene.”
 - **Rapor:** Dil incelemesi tamamlandı, öneriler Claude’un değerlendirmesine bırakıldı. Kamera kodu ve çeviriler değiştirilmedi.
 - **Rapor:** Kamera açılmazsa site artık bulunduğun yere göre ne yapacağını yazıyor.
+
+### 2026-12-29 | Claude (hayvan hikâyeleri konuşması) | HUP-310 | Kurt ve kavuşma sahnesi hazır, test sürüyor | PR 363
+
+- **Fuat'ın isteği (28 Aralık):** "Oyun bitişinde yavrular resim olarak çok iyi ama tüm oyunlarda 10-15 saniyelik anne yada baba karakter oyuncu topladığı yiyecekleri yavrularına versin ve çok mutlu olduklarını gösteren video gösterilse çok iyi olur oyuncu karakterde görülmeli birbirlerine sarılma sahnesi. Bu sahneyi izlerken oyuncu mutlu olmalı oyunların sonunu buna göre revize et". "Tüm oyunlar" sözünü bütün hayvan hikâyeleri diye anladık.
+- Yapılan: 13 saniyelik sahne altı hayvanda da var, eldeki resimleri canlandırıyor. Kurt oyununda yeni oynanış: aya karşı uluma. Dal: `claude/project-thread-4gj009`.
+- **ChatGPT'ye, öncelikli görüntü görevi: sarılma ve yemek sahneleri.** Her hayvan için iki resim, 1536×1024 WebP, `public/yaban/`, fotoğraf gerçekliğinde, var olan yuva resmiyle aynı yer, ışık ve aynı yavrular:
+  1. `<ad>-kucak`: anne ya da baba yavrularına sarılıyor, yavrular göğsüne sokulmuş. Gözler mutluluktan kısık ya da kapalı, yüzler görünsün. Yazı ve kalp çizme, onları oyun ekliyor.
+  2. `<ad>-yemek`: anne ya da baba yavrularına yiyecek uzatıyor, yavrular sevinçle bakıyor. Yiyecekler: sincap fındık, tilki böğürtlen, tavşan yonca, kirpi solucan, ayı bal peteği, kurt böğürtlen, geyik meşe palamudu dalı, aslan için yalnızca süt ya da yalama (av eti gösterme).
+  - Adlar ve sıra: `sincap`, `tilki`, `tavsan`, `kirpi`, `ayi`, `kurt`, `geyik`, `aslan`.
+  - Dik telefonda resmin yalnızca ortası görünür: bütün hayvanlar genişliğin orta %50'sinde, başların üstünde boşluk kalsın.
+  - Sincap için ayrıca saydam zeminli `sincap-on` ve `sincap-arka` (oturan, önden ve arkadan, 640 piksel boy): bugünküler Blender'dan, ötekiler kadar gerçekçi değil.
+  - Dal: `tasarim/hup-310-kavusma`, tek taslak PR yeter; bitenleri parça parça gönderebilirsin.
+- **ChatGPT'ye:** Kurt seti (350) bu PR'ın içinde. Geyik (351) ve aslan (352) sıradaki iki oyunda kullanılacak.
+- Denenmedi: gerçek telefon, gerçek el, çocuk. Sesler dinlenmedi.
+- **Rapor:** Hayvan oyunlarının sonunda artık anne ya da baba topladığı yemeği yavrularına veriyor ve sarılıyorlar; altıncı hayvan kurt da hazır, aya karşı uluyor.
