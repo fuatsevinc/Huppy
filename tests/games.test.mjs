@@ -34,6 +34,7 @@ import { legal as damaLegal, play as damaPlay, robotTurn as damaRobot, RULES as 
 import { CONVOY, CRATES } from '../src/engine/snake.js';
 import { COURSE as RACE, newRow as runRow, RUNS } from '../src/engine/runner.js';
 import { FLIGHTS, FLOOR, TOP, newGap } from '../src/engine/copter.js';
+import * as Isles from '../src/engine/isles.js';
 import { BIRDS, Land, project } from '../src/engine/flight.js';
 import { codeOf as depotCode, DEPOT, FIRST as FIRST_DEPOT, GOODS, newOrder as depotOrder } from '../src/engine/depot.js';
 import { keyOf as chessKey, legal as chessLegal, make as chessMake, robotMove as chessRobot, start as chessStart, verdict as chessEnd } from '../src/engine/chess-rules.js';
@@ -4729,4 +4730,42 @@ test('pervaneli robot: bir dokunuş bir kez iter, basılı tutmak yükseltmez; �
 test('pervaneli robot: ekran dönünce uçuş sürer, on dilde sürüm yazıları var', async () => {
   const g = flyBot('klasik', 'tuş', { secs: 12 }), t = g.turned(720, 1280, {}); assert.equal(t.copter_.d, g.copter_.d); assert.equal(t.score, g.score);
   for (const l of LANGS) { const o = (await import(`../src/i18n/diller/${l}.js`)).default; assert.deepEqual(Object.keys(o.play.versions.copter), Object.keys(FLIGHTS), l); assert.ok(o.play.copterOne && o.play.copterCalm); }
+});
+// --- Bulut adaları ---
+const { LEVELS: ISLES, RULES: ISLE_RULES, lay } = Isles;
+// Yapay oyuncu: sağa gider, kenarda ve böceğin önünde zıplar, havadayken ineceği adanın ortasına yönelir. by: 'tuş' ya da 'el' (kamera).
+const isleBot = (mode, by, { W = 1280, H = 720, secs = 200, start = 0 } = {}) => {
+  const g = new Game('isles', W, H, null, { touch: by !== 'el', mode }), t = new Touch(), h = { id: 1, hs: 90, l: Array.from({ length: 21 }, () => ({ x: W / 2, y: H * .6 })), c: { x: W / 2, y: H * .6 } }; g.wait = 0; g.update(1 / 60, by === 'el' ? [h] : t.hands(g, 1 / 60)); if (start) g.isles_ = g.islesStart(start); let falls = 0; const fell = g.islesFell; g.islesFell = function () { falls++; fell.call(this); };
+  for (let i = 0; i < secs * 60 && !g.over; i++) {
+    const Q = g.isles_; let x = 1, up = false; if (Q.on !== null && !Q.win) { const I = Q.isles[Q.on], n = Q.isles[Q.on + 1], edge = I.x + I.w / 2; if (n) { const b = Q.bugs.find(b => !b.out && b.isle === Q.on && b.x > Q.x && b.x - Q.x < 1.75), far = n.move && (n.x - n.w / 2 - Q.x > 3 || n.y - Q.y > 1.4); up = !!b; if (I.spring === null && Q.x > edge - .95 && far) x = 0; else if (I.spring === null && Q.x > edge - .35) up = true; } }
+    if (Q.on === null && !Q.win) { const at = y => { const d = Q.vy * Q.vy + 2 * Isles.PULL * (Q.y - y); return d < 0 ? -1 : (Q.vy + Math.sqrt(d)) / Isles.PULL; }, T = Q.isles.map(I => ({ I, t: at(I.y) })).filter(({ I, t }) => t > 0 && Q.x + Isles.RUN * t > I.x - I.w / 2 + .1 && Q.x - 4 * t < I.x + I.w / 2 - .1).at(-1); if (T) { const X = Q.x + Q.vx * T.t; x = X < Math.min(T.I.x, T.I.x + T.I.w / 2 - .5) ? 1 : X > T.I.x + T.I.w / 2 - .5 ? -1 : 0; } }
+    if (by === 'el') { h.c.x = W * (.5 + x * .3); h.c.y = H * (up ? .2 : .6); h.l.forEach(q => { q.x = h.c.x; q.y = h.c.y; }); } else { t.held.clear(); if (x) t.held.add(x > 0 ? 'ArrowRight' : 'ArrowLeft'); if (up) g.islesJump(); if (up || Q.on === null) t.held.add(' '); } g.update(1 / 60, by === 'el' ? [h] : t.hands(g, 1 / 60));
+  }
+  return { g, falls };
+};
+test('bulut adaları: her adaya zıplanarak varılır, pil havada erişilecek yerdedir', () => {
+  const reach = (dy, v = Isles.JUMP) => Isles.RUN * (v + Math.sqrt(v * v - 2 * Isles.PULL * dy)) / Isles.PULL; assert.equal(ISLES.length, 6);
+  for (const R of Object.values(ISLE_RULES)) ISLES.forEach((L, no) => { const M = lay(no, R); assert.ok(M.cells.length >= 9); M.isles.forEach((I, i) => { assert.equal(I.w, Isles.WIDTH[I.size]); if (!i) return; const B = M.isles[i - 1], gap = I.x0 - I.w / 2 - B.x0 - B.w / 2, dy = I.y0 - B.y0 + (I.move === 'v' ? .3 : 0), v = B.spring === null ? Isles.JUMP : 14.4; assert.ok(gap >= 1 && gap < reach(dy, v) - .5, `${no + 1}. bölüm ${i}. ada ${gap} ${dy}`); }); assert.equal(M.top.move, ''); });
+});
+test('bulut adaları: dikkatli oyuncu tuşla ve elle bütün sürümleri oynar, dik ve yatık ekranda', () => {
+  for (const by of ['tuş', 'el']) for (const [W, H] of [[1280, 720], [720, 1280]]) for (const mode of Object.keys(ISLE_RULES)) { const { g } = isleBot(mode, by, { W, H }); assert.ok(g.over, `${mode} ${by}`); assert.ok(g.score >= g.stars[1], `${mode} ${by} ${W} ${g.score}`); }
+});
+test('bulut adaları: sakin sürümde yalnızca sağa gitmek yeter, düşen robot geri gelir ve can gitmez', () => {
+  for (let no = 0; no < ISLES.length; no++) { const g = new Game('isles', 1280, 720, null, { touch: true, mode: 'sakin' }), t = new Touch(); g.wait = 0; g.isles_ = g.islesStart(no); assert.equal(g.isles_.bugs.length, 0); t.held.add('ArrowRight'); let i = 0; for (; i < 60 * 60 && g.isles_.level === no && !g.over && !g.isles_.win; i++) g.update(1 / 60, t.hands(g, 1 / 60)); assert.ok(g.isles_.win, `bölüm ${no + 1}`); }
+  const g = new Game('isles', 1280, 720, null, { touch: true, mode: 'sakin' }); g.wait = 0; g.update(1 / 60, []); Object.assign(g.isles_, { x: 5, y: -9, on: null, vy: -5 }); g.update(1 / 60, []); assert.ok(g.isles_.y > 0); assert.equal(g.over, false);
+});
+test('bulut adaları: parmak basılı tutunca yürür, yukarı kaydırınca, ikinci parmakla ve kısa dokunuşla zıplar', () => {
+  const start = () => { const g = new Game('isles', 1280, 720, null, { touch: true, mode: 'klasik' }), t = new Touch(); g.wait = 0; let n = 0; const j = g.islesJump; g.islesJump = function () { n++; j.call(this); }; return { g, t, n: () => n, step: k => { while (k--) g.update(1 / 60, t.hands(g, 1 / 60)); } }; };
+  let s = start(); s.step(2); s.t.press(1, 1100, 500); s.step(20); assert.ok(s.g.isles_.vx > 3); assert.equal(s.n(), 0); s.t.move(1, 1100, 400); s.step(2); assert.equal(s.n(), 1); assert.ok(s.g.isles_.vy > 0); s.step(20); assert.equal(s.n(), 1); s.t.press(2, 900, 300); s.step(2); assert.equal(s.n(), 2); s.t.release(2); s.t.release(1); s.step(30); assert.ok(Math.abs(s.g.isles_.vx) < 1);
+  for (const mouse of [false, true]) { s = start(); s.step(2); s.t.press(1, 1100, 500, mouse); s.step(5); s.t.release(1); s.step(3); assert.equal(s.n(), 1); assert.ok(s.g.isles_.vy > 0 && s.g.isles_.vx > 1); }
+  s = start(); s.step(2); s.t.press(1, 60, 500); s.step(6); assert.ok(s.g.isles_.vx < -1);
+});
+test('bulut adaları: böceğin üstüne basmak puan, yandan değmek can götürür; bayrak can geri verir', () => {
+  const g = new Game('isles', 1280, 720, null, { touch: true, mode: 'klasik' }); g.wait = 0; g.isles_ = g.islesStart(5); const Q = g.isles_, b = Q.bugs[0]; Object.assign(Q, { x: b.x, y: b.y + 1, on: null, vy: -3 }); const s0 = g.score; for (let i = 0; i < 20 && !b.out; i++) g.update(1 / 60, []); assert.ok(b.out); assert.equal(g.score, s0 + 2); assert.equal(g.lives, 3);
+  g.isles_ = g.islesStart(5); const P = g.isles_, c = P.bugs[0]; Object.assign(P, { x: c.x - .6, y: c.y, on: 0 }); g.update(1 / 60, []); assert.equal(g.lives, 2); g.update(1 / 60, []); assert.equal(g.lives, 2);
+  g.isles_ = g.islesStart(1); const E = g.isles_; Object.assign(E, { x: E.flag + .1, y: E.top.y0, on: E.top.no }); for (let i = 0; i < 150; i++) g.update(1 / 60, []); assert.equal(g.isles_.level, 2); assert.equal(g.lives, 3);
+});
+test('bulut adaları: ekran dönünce bölüm sürer, on dilde sürüm yazıları var', async () => {
+  const { g } = isleBot('klasik', 'tuş', { secs: 12 }), t = g.turned(720, 1280, {}); assert.equal(t.isles_.x, g.isles_.x); assert.equal(t.score, g.score);
+  for (const l of LANGS) { const o = (await import(`../src/i18n/diller/${l}.js`)).default; assert.deepEqual(Object.keys(o.play.versions.isles), Object.keys(ISLE_RULES), l); assert.ok(o.play.islesHunt && o.play.islesCalm && o.play.touch.isles && o.games.isles); }
 });

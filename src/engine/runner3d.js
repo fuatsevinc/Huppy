@@ -18,14 +18,14 @@ const HOURS = [
 const image = url => new Promise((ok, no) => { const i = new Image(); i.onload = () => (i.decode ? i.decode().catch(() => {}) : Promise.resolve()).then(() => ok(i)); i.onerror = () => no(new Error('resim inmedi: ' + url)); i.src = url; });
 const tex = (i, srgb = true) => { const t = new Texture(i); if (srgb) t.colorSpace = SRGBColorSpace; t.minFilter = LinearMipmapLinearFilter; t.magFilter = LinearFilter; t.anisotropy = 4; t.needsUpdate = true; return t; };
 const NAMES = ['ufuk', 'kar', 'cam-0', 'cam-1', 'cam-2', 'kaya-0', 'kaya-1', 'kutuk', 'kemer', 'bank-0', 'bank-1'];
-// Dağ sahnesini kullanan oyunlar bununla açılır: K sahnenin sınıfı, names public/dag içindeki resimler.
-export async function raise(root, K, names) { const pics = await Promise.all(names.map(n => image(`${root}dag/${n}.webp?v=1`))); return new K(Object.fromEntries(names.map((n, i) => [n, pics[i]]))); }
+// Bu sahneyi kullanan oyunlar bununla açılır: K sahnenin sınıfı, names public/<dir> içindeki resimler, 'ufuk' gökyüzüdür.
+export async function raise(root, K, names, dir = 'dag') { const pics = await Promise.all(names.map(n => image(`${root}${dir}/${n}.webp?v=1`))); return new K(Object.fromEntries(names.map((n, i) => [n, pics[i]]))); }
 export const open = root => raise(root, Trail, NAMES);
 
 // Işık, gökyüzü, maskot, kar tozu ve son renk işi ortaktır; yol ve engeller her oyunun kendi build yöntemindedir.
 export class Mountain {
   constructor(pics) {
-    const r = this.r = new WebGLRenderer({ antialias: false, powerPreference: 'high-performance' }); r.shadowMap.enabled = true; r.shadowMap.type = PCFShadowMap; this.scale = 1; this.slow = 0; this.t = 0; this.s = new Scene(); this.cam = new PerspectiveCamera(58, 1, .1, 700); this.pics = pics; this.tex = Object.fromEntries(Object.keys(pics).map(n => [n, tex(pics[n], n !== 'kar')])); this.tex.kar.wrapS = this.tex.kar.wrapT = RepeatWrapping;
+    const r = this.r = new WebGLRenderer({ antialias: false, powerPreference: 'high-performance' }); r.shadowMap.enabled = true; r.shadowMap.type = PCFShadowMap; this.scale = 1; this.slow = 0; this.t = 0; this.s = new Scene(); this.cam = new PerspectiveCamera(58, 1, .1, 700); this.pics = pics; this.tex = Object.fromEntries(Object.keys(pics).map(n => [n, tex(pics[n], n !== 'kar')])); if (this.tex.kar) this.tex.kar.wrapS = this.tex.kar.wrapT = RepeatWrapping;
     this.bend = { value: new Vector2(0, .0016) }; this.run = { value: 0 }; this.groundLane = { value: 0 }; this.mats = []; this.s.fog = new Fog('#a9c4ea', 26, FARTHEST); this.tint = new Color(); this.skyTint = new Color();
     this.lights(); this.sky(); this.charge(); this.snow(); this.man = new Maskot(); this.man.root.scale.setScalar(MAN / TALL); this.man.root.rotation.y = Math.PI; this.lean = new Group(); this.lean.add(this.man.root); this.s.add(this.lean); this.finish(); this.look = {}; this.build();
   }

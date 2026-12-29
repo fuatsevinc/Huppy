@@ -65,6 +65,7 @@ export const scenes = {
   flight: ['#8a7ea0','#8a6a26','kus-vadi kanat-duz kanat-ust kanat-alt'],
   wolf: ['#2f4c86','#0c1736','yaban-kurt'],
   snake: ['#2fa58c','#17456f','robot-tamam robot-sevinc'],
+  isles: ['#4c93d9','#f6e3d2','ada robot-merhaba robot-sevinc pil'],
   copter: ['#3f86d6','#dcebfb','pervaneli pil dag-cam'],
   runner: ['#4f93e0','#cfe4fb','kosu-arka pil dag-kutuk dag-cam'],
   depot: ['#3a4a8c','#6d8fd0','ayi roket ordek robot-merhaba'],
@@ -480,6 +481,12 @@ export function paint(ctx, id, time, target) {
       if(t<meet){ const [a,b]=p(k); drawMini(x,a,b-Math.abs(Math.sin(time*4))*2,5.4,MINIS[7],{t:time,wave:true}); }
       x.beginPath(); for(let i=0;i<=n*4;i++){ const [a,b]=p(u0-i*.075); i?x.lineTo(a,b):x.moveTo(a,b); } x.lineJoin='round'; x.strokeStyle='#1c1430'; x.lineWidth=3.4; x.stroke(); x.strokeStyle='#5ff4ff'; x.lineWidth=1.5; x.stroke();
       for(let i=n;i>0;i--){ const [a,b]=p(u0-i*.3); drawMini(x,a,b,4.8,MINIS[i===5?7:i-1],{t:time+i}); } { const [a,b]=p(u0); draw(t>meet&&t<meet+1?'robot-sevinc':'robot-tamam',a,b-3,23); } break;
+    }
+    case 'isles': {
+      // Robot adadan adaya zıplar, aradaki pili alır; adalar altından kayar.
+      const t=time%1.6/1.6, n=Math.floor(time/1.6), hop=t<.62?sin(t/.62*tau/2):0, slide=t<.62?t/.62:1; for(const [u,y,w] of [[20,58,34],[66,64,44],[104,56,30]]) { const X=((u-time*3)%130+130)%130-15; x.fillStyle='#ffffffd0'; x.beginPath(); x.ellipse(X,y,w*.5,6,0,0,tau); x.ellipse(X-w*.16,y-4,w*.2,6,0,0,tau); x.ellipse(X+w*.12,y-5,w*.24,7,0,0,tau); x.fill(); }
+      for(let i=-1;i<3;i++) { const X=30+(i+1-slide)*44-0, y=46+((n+i)%2?3:0); draw('ada',X,y+5,40); if(i>=0) { const k=X-22, hit=i===0&&t>.3; if(!hit) draw('pil',k,18+2*sin(time*4+i),9); } }
+      draw(hop?'robot-sevinc':'robot-merhaba',30,34-hop*15+(1-slide)*0,23,hop?.12:0); break;
     }
     case 'copter': {
       // Pervaneli robot yükselip alçalarak iki kaya sütununun arasından geçer.
