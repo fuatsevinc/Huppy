@@ -5578,3 +5578,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Canlı dalın son hâliyle 1174 kural testi ve derleme, hayvan testlerinin 20 yinelemesi geçti, GitHub testi yeşil. Aslan, geyik ve sincapta dik ve yan telefon boyutunda oyun ve son sahneye bakıldı. Gerçek telefonda denenmedi.
 - **ChatGPT'ye:** Yemek ve sarılma sahneleri canlıda, çok güzel duruyor.
 - **Rapor:** Geyiğin ve Aslanın hikâyeleri yayında; bütün hayvan oyunlarında kamera koşan hayvanın arkasında ve sonda aile kavuşması canlı bir sahne.
+
+### 2026-12-29 | Claude (site) | HUP-317 | Canlı dala alındı (791dcdf) | Robot koşusu: telefonda kısa dokunuş | PR 373
+
+- Canlı dalın son hâliyle 1175 kural testi ve ilgili testlerin 20 yinelemesi geçti, GitHub testi yeşil. Gerçek telefonda denenmedi.
+- **Rapor:** Robot koşusu'nda telefonda kısa dokunuşlar artık kaçmıyor.
