@@ -69,6 +69,7 @@ export const scenes = {
   deer: ['#f0b070','#7a4a24','yaban-geyik'],
   lion: ['#ffcf6b','#b06f1c','yaban-aslan'],
   elephant: ['#bfe3f2','#6f7f8c','yaban-fil'],
+  kangaroo: ['#f6cf9a','#a8502a','yaban-kanguru'],
   snake: ['#2fa58c','#17456f','robot-tamam robot-sevinc'],
   isles: ['#4c93d9','#f6e3d2','ada robot-merhaba robot-sevinc pil'],
   copter: ['#3f86d6','#dcebfb','pervaneli pil dag-cam'],
@@ -454,6 +455,12 @@ export function paint(ctx, id, time, target) {
       const g=x.createLinearGradient(0,0,0,40); g.addColorStop(0,'#7cc7f2'); g.addColorStop(1,'#ffe9b8'); x.fillStyle=g; x.fillRect(0,0,100,62); oval('#fff3b080',76,13,11); oval('#fff6cf',76,13,6); x.fillStyle='#5f9f35'; x.beginPath(); x.moveTo(0,62); x.lineTo(0,34); x.quadraticCurveTo(25,25,52,33); x.quadraticCurveTo(78,26,100,34); x.lineTo(100,62); x.fill(); x.fillStyle='#8a6a3c'; x.beginPath(); x.moveTo(48,33); x.lineTo(52,33); x.lineTo(76,62); x.lineTo(24,62); x.fill();
       for(let i=0;i<14;i++) { const u=(time*.25+i/14)%1, s=i%2?1:-1, k=u*u, X=50+s*(5+(i%5)*3+k*(48+(i%5)*9)), Y=34+k*26, r=.6+k*4; x.globalAlpha=Math.min(1,u*5); line('#3c7a22',r*.35,X,Y+r*2,X,Y); for(let j=0;j<5;j++) oval(i%3?'#fff':'#f0432e',X+Math.cos(j*1.257)*r*.6,Y+Math.sin(j*1.257)*r*.6,r*.45); oval('#ffc93a',X,Y,r*.4); } x.globalAlpha=1;
       const hop=Math.abs(Math.sin(time*4)); draw('h-tavsan',50+Math.sin(time*1.3)*12,45-hop*9,32,Math.sin(time*4)*.06); break;
+    }
+    case 'kangaroo': {
+      // Genç kanguru derede taştan taşa sıçrar, her konuşta su halkalanır.
+      const g=x.createLinearGradient(0,0,0,40); g.addColorStop(0,'#f7a65a'); g.addColorStop(1,'#fde3b4'); x.fillStyle=g; x.fillRect(0,0,100,62); oval('#fff2c8',20,13,7); x.fillStyle='#b4552c'; x.beginPath(); x.moveTo(0,40); x.lineTo(22,30); x.lineTo(48,30); x.lineTo(60,39); x.lineTo(100,34); x.lineTo(100,62); x.lineTo(0,62); x.fill();
+      x.fillStyle='#4f9fc4'; x.fillRect(0,46,100,16); const u=(time*.9)%1, go=((time*.9|0)+u)*34; for(let i=-1;i<4;i++) { const px=50+i*34-u*34+17; oval('#3f86aa',px,55.5,12,3); oval('#8d6a55',px,54,9,3.2); oval('#a98571',px,53,7.5,2); }
+      const h=Math.sin(((u+.5)%1)*Math.PI), k=(u+.5)%1; if(k<.3) { x.globalAlpha=1-k/.3; x.strokeStyle='#dff4ff'; x.lineWidth=1; x.beginPath(); x.ellipse(50,56,9+k*30,2.5+k*8,0,0,6.283); x.stroke(); x.globalAlpha=1; } draw('yaban-kanguru',50,34-h*13,38,(h-.5)*.12); break;
     }
     case 'elephant': {
       // Yavru fil suyu kavisle ayçiçeğine sıkar, çiçek uzayıp açar.

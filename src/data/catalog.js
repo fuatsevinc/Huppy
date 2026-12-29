@@ -161,6 +161,7 @@ const CONTENT = {
   deer: { slug: 'geyigin-hikayeleri', category: 'zihin', color: '#9a5b2a' },
   lion: { slug: 'aslanin-hikayeleri', category: 'zihin', color: '#b06f1c' },
   elephant: { slug: 'filin-hikayeleri', category: 'zihin', color: '#6f7f8c' },
+  kangaroo: { slug: 'kangurunun-hikayeleri', category: 'zihin', color: '#a8502a' },
   snake: { slug: 'robot-konvoyu', category: 'zihin', color: '#16806f' },
   cubes: { slug: 'buz-kupleri', category: 'zihin', color: '#1f6db0' },
   depot: { slug: 'robot-deposu', category: 'zihin', color: '#a5652f' },

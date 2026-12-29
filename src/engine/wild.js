@@ -9,7 +9,7 @@ import { T, versionName } from '../i18n/oyun.js';
 const TAU = Math.PI * 2, INK = '#1c1430', FONT = 'Rubik,system-ui,sans-serif', clamp = (v, a, b) => Math.min(b, Math.max(a, v)), rnd = (a, b) => a + Math.random() * (b - a), pick = a => a[Math.random() * a.length | 0], D = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
 const mix = a => { const b = [...a]; for (let i = b.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [b[i], b[j]] = [b[j], b[i]]; } return b; };
 export const EYE = .95, LANES = [-1.25, 0, 1.25], SPEED = 5.4, WAVE = 11, AHEAD = 62;
-const SIDE = 1.75, HOP = 4.7, FALL = 11, PICK = .4, CURL = 1.5;
+const SIDE = 1.75, HOP = 4.7, FALL = 11, PICK = .4, CURL = 1.5, LEAP = 3.6;   // LEAP: deredeki taşların arası
 // Yerinde durulan hikâyelerde oyuncu koşmaz, eliyle işaret eder.
 export const RIVER = [3.9, 9], STILL = new Set(['koru', 'kaz', 'balik', 'ulu', 'kukre', 'sula']);
 // Uluma: sesin yükselip alçalması (0 alçak, 1 yüksek). Her satır sürünün bir seslenişidir.
@@ -72,7 +72,7 @@ Object.assign(Game.prototype, {
     }
     if (Q.finish) { Q.speed = (Q.speed || 0) * (1 - dt * 2); Q.s += Q.speed * dt; if (this.clock > Q.finish) { this.wildWin(); Q.finish = 0; } return; }
     if (STILL.has(S.kind)) Q.speed = 0; else this.wildRun(dt, hands, S);
-    this['wild_' + S.kind](dt, hands, S); this.wildMeet(dt, hands, S); Q.things = Q.things.filter(o => !o.gone && (o.at === undefined || o.at - Q.s > -3));
+    this['wild_' + S.kind](dt, hands, S); this.wildMeet(dt, hands, S); Q.things = Q.things.filter(o => !o.gone && (o.at === undefined || o.at + (o.len || 0) - Q.s > -3));
   },
   // Seçim: dokunuş hemen, kamerada el yerin üstünde kısa süre bekleyince sayılır. Aynı yer el çekilmeden ikinci kez seçilmez.
   wildPick(hands, areas, dt) {
@@ -205,6 +205,11 @@ Object.assign(Game.prototype, {
     this.wildWaves(WAVE, (at, n) => { const open = this.wildLane(); for (const x of LANES) if (x !== open) this.wildBlock(at, x); this.wildPut({ k: 'gate', at, x: open, h: .5, goal: true }); if (n % 3 === 2) this.wildFood(at + 4, open); });
     const Q = this.wild_, next = Q.things.find(o => o.k === 'gate' && o.at - Q.s > 5.2); Q.guide = (Q.guide ?? 0) + ((next ? next.x : 0) - (Q.guide ?? 0)) * (1 - Math.exp(-dt * 4));
   },
+  // Sek: derede hayvan kendiliğinden taştan taşa sıçrar, oyuncu taşın olduğu yolu seçer. Taşlar hep yandaki ya da aynı yoldadır.
+  wild_sek() {
+    const Q = this.wild_, n = 4; this.wildWaves(LEAP * (n + 1) + 9, at => { let l = 1; this.wildPut({ k: 'pool', at, x: 0, len: LEAP * (n + 1) - .6, h: .1 }); for (let i = 1; i <= n; i++) { l = l === 1 ? pick([0, 2, i > 1 ? 1 : 0]) : pick([l, 1, 1]); this.wildPut({ k: 'step', art: 'tas', at: at - .3 + LEAP * i, x: LANES[l], h: .5, goal: true }); } });
+    const p = Q.things.find(o => o.k === 'pool' && Q.s > o.at - .3 && Q.s < o.at + o.len + .3); if (p) { const u = (Q.s - p.at + .3) / LEAP % 1; Q.air = false; Q.vy = 0; Q.hopAt = this.clock; Q.y = .06 + 2.6 * u * (1 - u); Q.skip = true; } else if (Q.skip) { Q.skip = false; Q.y = 0; Q.land = .2; this.say('bounce', .6); }
+  },
   // Kıvrıl: yırtıcı yoldan üstüne gelir, dikenli topu görünce kaçar.
   wild_kivril(dt) { this.wildWaves(WAVE * 1.7, (at, n) => { this.wildSnap(at); if (n) this.wildArc(at - 12, this.wildLane(), 2); }); this.wildSnaps(dt); },
   wildSnap(at) { this.wildPut({ k: 'snap', art: pick(this.wildDef().hunters), at, x: 0, h: 1.6 }); },
@@ -223,11 +228,11 @@ Object.assign(Game.prototype, {
         if (o.k === 'trash') this.wildHurt(); else if (['topla', 'kur', 'son'].includes(tally)) this.wildGood(o); else { const q = this.wildAt(o); this.burst(clamp(q.x, 0, this.W), clamp(q.y, 0, this.H), '#ffd766', 8, .5); this.say('catch', 1.1); }
       } else if (z < .45) {
         o.done = 1; let hit = false;
-        if (o.k === 'block') hit = Math.abs(o.x - Q.px) < (o.row ? .6 : .72) && (o.row || Q.y < .5); if (o.k === 'gate' && Math.abs(o.x - Q.px) >= .65) continue; if (o.k === 'log') hit = Q.y < .18; if (o.k === 'fall') hit = Math.abs(o.x - Q.px) < .95; if (o.k === 'hawk') hit = Math.abs(o.x - Q.px) < .72;
+        if (o.k === 'block') hit = Math.abs(o.x - Q.px) < (o.row ? .6 : .72) && (o.row || Q.y < .5); if (o.k === 'gate' && Math.abs(o.x - Q.px) >= .65) continue; if (o.k === 'step') hit = Math.abs(o.x - Q.px) >= .85; if (o.k === 'log') hit = Q.y < .18; if (o.k === 'fall') hit = Math.abs(o.x - Q.px) < .95; if (o.k === 'hawk') hit = Math.abs(o.x - Q.px) < .72;
         if (o.k === 'gap') { hit = !Q.air; if (hit) { Q.air = true; Q.vy = HOP * .8; Q.y = .01; } }   // düşmez, son anda karşıya tutunur
         if (o.k === 'look') { Q.watch = { t: 0, side: pick([-1, 1]), art: pick(S.foe || this.wildDef().hunters) }; this.say('tick', .7); continue; } if (o.k === 'print') continue;
         if (o.k === 'fork') { if (Q.px * o.side > .3) this.wildGood(null, 1, 'star'); else this.wildHurt(); continue; }
-        if (hit) this.wildHurt(); else if (o.goal) this.wildGood(null, 1, 'catch');
+        if (hit && o.k === 'step') { this.burst(this.W / 2 + Q.px * 60, this.H * .74, '#dff4ff', 18, .8); this.say('pop', .5); } if (hit) this.wildHurt(); else if (o.goal) this.wildGood(null, 1, 'catch');
       } else if (o.k === 'hawk' && !o.cry && z < 13) { o.cry = true; this.say(this.wildDef().cry || 'whistle', .8); }
     }
   },
