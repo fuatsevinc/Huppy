@@ -12,6 +12,8 @@ export const LOOKS = {
   baykus: { arm: .28, fore: .32, hand: .18, prim: .56, sec: .43, fan: [80, 14], slot: .25, tail: [.32, 22, -.02], body: 1.1, neck: 0, legs: 0, band: 2, big: 1.35, back: '#c79a5c', cov: '#cfa468', sec_: '#d8b27c', prim_: '#c99e64', tip: '#8a6a48', tail_: '#d9b67e', tailTip: '#b99260', head: '#d9b27a', nape: '#cfa66c', beak: '#e9d8bc', edge: '#f2dfbd' },
   papagan: { arm: .27, fore: .30, hand: .17, prim: .52, sec: .43, fan: [78, 18], slot: .35, tail: [.98, 7, .42], body: .95, neck: 0, legs: 0, band: 0, back: '#d3202a', cov: '#e02a2c', mid: '#f7c21e', sec_: '#1c62cf', prim_: '#1746a8', tip: '#0f2c74', tail_: '#cf1f2c', tailTip: '#2a63d4', head: '#e2262c', nape: '#d8232b', beak: '#f3e6cf', edge: '#ff6a50' },
   leylek: { arm: .33, fore: .36, hand: .18, prim: .60, sec: .36, fan: [82, 6], slot: 1, tail: [.28, 24, 0], body: 1, neck: .42, legs: .62, band: 0, back: '#f7f5ef', cov: '#fbfaf5', sec_: '#23222a', prim_: '#17161c', tip: '#0d0c11', tail_: '#fbfaf6', tailTip: '#ffffff', head: '#ffffff', nape: '#f9f8f3', beak: '#e23c1e', edge: '#ffffff' },
+  // Şahinin kovaladığı güvercin.
+  guvercin: { arm: .24, fore: .27, hand: .15, prim: .46, sec: .30, fan: [74, 22], slot: 0, tail: [.36, 15, 0], body: 1.05, neck: 0, legs: 0, band: 0, back: '#8d97a6', cov: '#a3adbb', sec_: '#97a1b0', prim_: '#5c6472', tip: '#3a404b', tail_: '#7f8a9a', tailTip: '#343a45', head: '#5d6a80', nape: '#4f7f78', beak: '#5a5358', edge: '#c3cbd6' },
 };
 
 const VERT = `attribute vec3 iRoot, iDir, iNor, iSize, iCol, iTip; attribute vec4 iLook; varying vec2 vU; varying vec3 vN, vW, vC, vT; varying vec4 vL;
