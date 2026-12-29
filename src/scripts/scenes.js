@@ -25,6 +25,7 @@ import { drawEye, drawWorld, sceneFor } from '../engine/eyes.js';
 import { drawBoard, drawPiece } from '../engine/checkers.js';
 import { drawMan } from '../engine/chess.js';
 import { drawTruck } from '../engine/depot.js';
+import { MINIS, drawMini } from '../engine/snake.js';
 const eyeScenes = {};
 
 export const scenes = {
@@ -59,6 +60,7 @@ export const scenes = {
   rabbit: ['#8fd14a','#2f6b1c','h-tavsan'],
   hedgehog: ['#7a55b0','#2c1c4e','yaban-kirpi'],
   bear: ['#6fb7e8','#2c5f86','yaban-ayi'],
+  snake: ['#2fa58c','#17456f','robot-tamam robot-sevinc'],
   depot: ['#3a4a8c','#6d8fd0','ayi roket ordek robot-merhaba'],
   chess: ['#2a3f96','#0f8f98','robot-dusun'],
   checkers: ['#6b46d8','#148a9f','robot-dusun'],
@@ -446,6 +448,13 @@ export function paint(ctx, id, time, target) {
       for(let i=0;i<14;i++) { const X=((i*9-time*9)%126+126)%126-13; x.fillStyle=i%2?'#c79a6a':'#b98a5c'; x.beginPath(); x.moveTo(X,42); x.lineTo(X,29); x.lineTo(X+3,26); x.lineTo(X+6,29); x.lineTo(X+6,42); x.fill(); } x.fillStyle='#96693f'; x.fillRect(0,32,100,1.8); x.fillRect(0,38,100,1.8);
       const c=time%4.4, X=50+Math.sin(time*1.1)*10; if(c<2.7) draw('yaban-kirpi',X,46-Math.abs(Math.sin(time*7))*2.5,30,Math.sin(time*7)*.05); else { const r=11, a=(c-2.7)*7; for(let i=0;i<46;i++) { const u=a+i*.1366*1.0, l=r+(i%3)*1.4; line(i%2?'#e8d0a0':'#5a3820',1.5,X+Math.cos(u)*r*.5,48+Math.sin(u)*r*.5,X+Math.cos(u)*l,48+Math.sin(u)*l); } oval('#7a5230',X,48,r*.72); for(let i=0;i<20;i++) line(i%2?'#e8d0a0':'#4a2c16',1.2,X+Math.cos(a+i*2.4)*i*.22,48+Math.sin(a+i*2.4)*i*.22,X+Math.cos(a+i*2.4)*(i*.22+3.6),48+Math.sin(a+i*2.4)*(i*.22+3.6)); }
       for(let i=0;i<7;i++) { const b=.5+.5*Math.sin(time*2.4+i*2.1); oval(`rgba(255,240,140,${b.toFixed(2)})`,(i*17+time*3)%104-2,24+(i*13)%26,.8); } break;
+    }
+    case 'snake': {
+      // Konvoy kıvrılarak gider, yoldaki küçük robotu alınca kuyruğa bir robot daha takılır.
+      const t=time%6, p=u=>[50+34*Math.sin(u),37+17*Math.sin(u*2)], u0=t/6*Math.PI*2, meet=2.2, k=meet/6*Math.PI*2, n=t>meet?5:4;
+      if(t<meet){ const [a,b]=p(k); drawMini(x,a,b-Math.abs(Math.sin(time*4))*2,5.4,MINIS[7],{t:time,wave:true}); }
+      x.beginPath(); for(let i=0;i<=n*4;i++){ const [a,b]=p(u0-i*.075); i?x.lineTo(a,b):x.moveTo(a,b); } x.lineJoin='round'; x.strokeStyle='#1c1430'; x.lineWidth=3.4; x.stroke(); x.strokeStyle='#5ff4ff'; x.lineWidth=1.5; x.stroke();
+      for(let i=n;i>0;i--){ const [a,b]=p(u0-i*.3); drawMini(x,a,b,4.8,MINIS[i===5?7:i-1],{t:time+i}); } { const [a,b]=p(u0); draw(t>meet&&t<meet+1?'robot-sevinc':'robot-tamam',a,b-3,23); } break;
     }
     case 'depot': {
       // Raftaki ayı kamyona taşınır, kamyon yola çıkar.
