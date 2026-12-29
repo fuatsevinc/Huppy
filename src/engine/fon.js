@@ -1,0 +1,19 @@
+// Kamerasız oyunda oyunun arkasındaki gerçekçi manzara (public/fon). Kamerayla oynarken inmez ve çizilmez.
+// at: manzaranın ufku ekranın neresine gelsin (yükseklik oranı); yer çizgisi olan oyunda manzara ona oturur.
+export const FON = {
+  keeper: { pic: 'kaleci' }, drums: { pic: 'bateri' }, pop: { pic: 'balon-patlat' }, slice: { pic: 'meyve-kes' },
+  sling: { pic: 'robot-sapani', far: { yatay: .57, dikey: .40 }, at: { yatay: .80, dikey: .66 } },
+};
+const V = 1, wayOf = (W, H) => W > H ? 'yatay' : 'dikey';
+export const fonUrl = (id, W, H) => FON[id] ? `fon/${FON[id].pic}-${wayOf(W, H)}.webp?v=${V}` : '';
+// Manzara ekranı boşluk bırakmadan kaplar; ufku istenen yere gelsin diye gerekirse büyür.
+export function fonBox(id, w, h, W, H) {
+  const way = wayOf(W, H), f = FON[id], a = f.far?.[way], b = f.at?.[way]; let k = Math.max(W / w, H / h); if (!a) return { x: (W - w * k) / 2, y: (H - h * k) / 2, w: w * k, h: h * k };
+  k = Math.max(k, b * H / (a * h), (1 - b) * H / ((1 - a) * h)); return { x: (W - w * k) / 2, y: b * H - a * h * k, w: w * k, h: h * k };
+}
+const cache = {};
+export function fonImage(root, id, W, H) {
+  const url = fonUrl(id, W, H); if (!url) return Promise.resolve(null);
+  return cache[url] ??= (async () => { const i = new Image(); i.src = root + url; try { await i.decode(); return i; } catch { delete cache[url]; return null; } })();
+}
+export function paintFon(x, id, i, W, H) { const b = fonBox(id, i.width, i.height, W, H); x.setTransform(1, 0, 0, 1, 0, 0); x.imageSmoothingQuality = 'high'; x.drawImage(i, b.x, b.y, b.w, b.h); }

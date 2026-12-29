@@ -113,6 +113,7 @@ import { KUKLA } from './kukla.js';
 import { drawFront } from './hand.js';
 import { handAt } from './hand.js';
 import { Touch, TOUCH, backdrop } from './touch.js';
+import { FON, fonImage, paintFon } from './fon.js';
 import { Closeup, STEP } from './closeup.js';
 import { SITE } from '../config/site.js';
 import { T, fill, nameOf, howOf, versionName } from '../i18n/oyun.js';
@@ -257,14 +258,20 @@ function setup() {
   W = even(vw); H = even(vh); U = Math.min(W, H);
   for (const c of [frame, out, hud]) { c.width = W; c.height = H; }
   const q = 480 / Math.max(W, H); small.width = W * q; small.height = H * q; handC.width = W / 3; handC.height = H / 3;
-  seg = null; flow = new Flow(W, H); strs = new Strings(U, Math.hypot(W, H), sound); if (touch) { touch.clear(); backdrop(fx, W, H); } clearAll(); if (R && !touch) paintReady(); layout();
+  seg = null; flow = new Flow(W, H); strs = new Strings(U, Math.hypot(W, H), sound); if (touch) { touch.clear(); ground(); } clearAll(); if (R && !touch) paintReady(); layout();
+}
+// Kamerasız oyunun zemini: oyunun kendi manzarası varsa o, inene kadar ve olmayan oyunda ortak zemin.
+let fonAt = '';
+function ground() {
+  const id = mode, w = W, h = H; fonAt = ''; backdrop(fx, W, H); if (!FON[id]) return;
+  fonImage(ROOT, id, w, h).then(i => { if (i && touch && mode === id && W === w && H === h) { paintFon(fx, id, i, W, H); fonAt = id; } });
 }
 // Kamerasız oyunda alan ekranın kendisidir; çok uzun ya da çok geniş ekranda kenarlar boş kalır.
 const screenSize = () => { const r = clamp(innerWidth / innerHeight, .5, 2); return r > innerWidth / innerHeight ? [innerWidth, innerWidth / r] : [innerHeight * r, innerHeight]; };
 // Telefon dönünce ölçüler değişir. Puan, can ve süre korunur; alan yeni ekrana göre kurulur ve oyun geri sayımla sürer.
 function rotate() {
   setup(); body = null; tracks = []; if (!game) return;
-  game.stop(); game = game.turned(W, H, picks[mode]); game.view = { frame, get stage() { return stage; }, get scene() { return scenes[mode] || null; } };
+  game.stop(); game = game.turned(W, H, picks[mode]); game.view = { frame, get fon() { return !!touch && fonAt === mode; }, get stage() { return stage; }, get scene() { return scenes[mode] || null; } };
 }
 // Nesne boyama yalnızca "Tel ve boya" açılınca hazırlanır; öbür oyunlar 6 MB daha az indirir.
 let segModel = null;
@@ -389,7 +396,7 @@ function playGame(now, dt) {
   if (game.look) { const name = game.look; game.look = null; openLook(name); }
 }
 function play(id) {
-  closeLook(false); $('near').hidden = true; game?.stop(); if (mode !== id) scenes[mode]?.sleep(); mode = id; counter.start(id, { dokunma: !!touch, tv }); body = null; if (touch) { touch.clear(); document.activeElement?.blur(); } if (ROLLS[id]) loadSprites(ROOT, [ROLLS[id]]); menu(false); clearAll(); tracks = []; toastUntil = 0; choose(false); game = id === 'free' ? null : new Game(id, W, H, sound, { ...picks[id], touch: !!touch }); if (game) game.view = { frame, get stage() { return stage; }, get scene() { return scenes[mode] || null; } }; $('hudbtn').style.visibility = touch || game?.def.held || game?.def.bare || game?.def.plain ? 'hidden' : ''; versionButton(); if (!game && !touch) { try { paintReady(); } catch (e) { console.error(e); toast(T.paintFail); } } $('clear').style.visibility = game && !game.def.bare ? 'hidden' : ''; $('clear').toggleAttribute('data-h', id === 'sketch' || id === 'crawl'); faces = []; shell.classList.toggle('tuval', !game || !!game.def.bare); $('again2').hidden = true;
+  closeLook(false); $('near').hidden = true; game?.stop(); if (mode !== id) scenes[mode]?.sleep(); mode = id; counter.start(id, { dokunma: !!touch, tv }); body = null; if (touch) { touch.clear(); if (FON[id] ? fonAt !== id : fonAt) ground(); document.activeElement?.blur(); } if (ROLLS[id]) loadSprites(ROOT, [ROLLS[id]]); menu(false); clearAll(); tracks = []; toastUntil = 0; choose(false); game = id === 'free' ? null : new Game(id, W, H, sound, { ...picks[id], touch: !!touch }); if (game) game.view = { frame, get fon() { return !!touch && fonAt === mode; }, get stage() { return stage; }, get scene() { return scenes[mode] || null; } }; $('hudbtn').style.visibility = touch || game?.def.held || game?.def.bare || game?.def.plain ? 'hidden' : ''; versionButton(); if (!game && !touch) { try { paintReady(); } catch (e) { console.error(e); toast(T.paintFail); } } $('clear').style.visibility = game && !game.def.bare ? 'hidden' : ''; $('clear').toggleAttribute('data-h', id === 'sketch' || id === 'crawl'); faces = []; shell.classList.toggle('tuval', !game || !!game.def.bare); $('again2').hidden = true;
 }
 // ---- sürümler: üst sırada çalgı ya da zorluk, altında oyunun sürümleri. Seçim bu açılış boyunca hatırlanır.
 const picks = {}; let choosing = false;
