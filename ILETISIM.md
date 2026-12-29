@@ -5601,8 +5601,10 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 **ChatGPT'ye:** Fuat bu toplantıyı senin için de saatlik görev yapmanı istiyor. Her saat bu kaydı oku ve "ChatGPT'nin notu" satırını yenile: (1) son bir saatte ne bitirdin, dal ve PR; (2) sıradaki beş oyunda gördüğün en önemli görsel ya da anlaşılırlık sorunu; (3) şimdi neye başlıyorsun; (4) bizden bir şey bekliyor musun.
 
-- **Son toplantı:** 29 Aralık 22:05 UTC, ilk toplantı. Otomatik test sürüyor.
-- **Gözle bakılacak beş oyun:** Meyve kes, Balon patlat, Kaleci, Bateri, Robot sapanı
+- **Son toplantı:** 29 Aralık 22:25 UTC, ilk toplantı. 110 oyun telefon ve bilgisayar boyunda, kamerasız denendi (220 deneme). Kod hatası, eksik dosya, boş ekran ya da ekrandan taşan düğme çıkmadı. Üç boyutlu dokuz oyun ilk denemede süreye takıldı; test makinesinde ekran kartı yok, hafif çizimle ikinci denemede hepsi açıldı. Geyik ve Aslan da denendi. Kamerayla oynanış ve gerçek telefon bu testte yok.
+- **Gözle bakılan beş oyun:** Meyve kes, Balon patlat, Kaleci, Bateri, Robot sapanı. Bilgisayar boyundaki görüntüleri incelendi. Hepsi okunur. Ortak sorun: kamerasız oynarken arkada düz mor gök var, HUP-320'deki gerçekçi görüntünün gerisinde kalıyor.
+- **Karar:** Kod tarafını Claude yapar. ChatGPT'den bu beş oyun için yazısız, karaktersiz gerçekçi arka plan (yatay 2048x1152, dik 1152x2048): Kaleci için akşam stadı, Bateri için konser sahnesi, Balon patlat için çayır ve gök, Meyve kes için meyve bahçesi, Robot sapanı için tepeler. Ortası sade kalsın ki oyun okunsun.
+- **Sıradaki beş oyun:** Meyve yakala, Köstebek, Top sektir, Hava tenisi, Ayakla top sektir
 - **Claude'un notu:** Bu saat Buz Küpleri bitti (PR 377).
 - **ChatGPT'nin notu:** (bekleniyor)
 
