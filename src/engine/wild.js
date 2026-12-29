@@ -4,7 +4,7 @@ import { Game, GAMES } from './games.js';
 import './more.js';   // stop() orada tanımlı, burada genişletilir
 import { hush, speak } from './speak.js';
 import { ANIMALS, WILD } from './wild-animals.js';
-import { FILM, GIVE, HUG, filmFrame, giftsOf } from './wild-end.js';
+import { FILM, GIVE, HUG, filmFrame } from './wild-end.js';
 import { T, versionName } from '../i18n/oyun.js';
 const TAU = Math.PI * 2, INK = '#1c1430', FONT = 'Rubik,system-ui,sans-serif', clamp = (v, a, b) => Math.min(b, Math.max(a, v)), rnd = (a, b) => a + Math.random() * (b - a), pick = a => a[Math.random() * a.length | 0], D = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
 const mix = a => { const b = [...a]; for (let i = b.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [b[i], b[j]] = [b[j], b[i]]; } return b; };
@@ -202,7 +202,7 @@ Object.assign(Game.prototype, {
   // ---- çizim
   wildDraw(x, dt) {
     const { W, H, U } = this, Q = this.wild_, scene = this.view?.scene; if (!Q) { x.fillStyle = '#5a2c10'; x.fillRect(0, 0, W, H); return; } const S = this.wildStory(), done = Q.phase === 'bitti' || this.over, end = done || Q.phase === 'film';
-    const last = end && scene?.pics?.[this.wildDef().home], art = !last && scene?.render?.({ g: this, Q, S, W, H, t: this.clock, dt }); if (art) x.drawImage(art, 0, 0, W, H); else if (last) filmFrame(x, Object.assign(Q.reel ||= {}, { t: Q.phase === 'film' ? Q.t : (Q.film ?? HUG + 2) + Q.t, pics: scene.pics, A: this.wildDef(), gifts: giftsOf(this.wildDef(), S), card: Q.phase === 'film' ? 0 : clamp(Q.t * 1.5, 0, 1), W, H, U })); else this.wildFlat(x, Q);
+    const last = end && scene?.pics?.[this.wildDef().home], art = !last && scene?.render?.({ g: this, Q, S, W, H, t: this.clock, dt }); if (art) x.drawImage(art, 0, 0, W, H); else if (last) filmFrame(x, Object.assign(Q.reel ||= {}, { t: Q.phase === 'film' ? Q.t : (Q.film ?? HUG + 2) + Q.t, pics: scene.pics, A: this.wildDef(), card: Q.phase === 'film' ? 0 : clamp(Q.t * 1.5, 0, 1), W, H, U })); else this.wildFlat(x, Q);
     if (Q.phase === 'oyna') { this.wildSigns(x, Q, S); this.wildPaws(x, Q, S, scene); }
     if (this.view?.frame && !this.touch && !this.over) this.wildMirror(x);
     if (this.over || this.wait > 0 || this.ask) return; if (Q.phase === 'yeniden') this.wildLine(x, T.wildAgain, H * .45, U * .085, '#ffd766'); else if (Q.phase === 'film') { if (Q.t > 1.2) this.wildGo(x, Q); } else if (Q.phase !== 'oyna') this.wildBook(x, Q, done); else this.wildBar(x, Q, S);

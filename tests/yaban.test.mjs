@@ -1,12 +1,13 @@
 // Hayvan hikâyeleri: her hikâye kamerayla ve dokunarak bitirilebiliyor mu, kurallar ve on dilin yazıları tamam mı.
 import assert from 'node:assert/strict';
+import { existsSync } from 'node:fs';
 import test from 'node:test';
 import { Game, GAMES } from '../src/engine/games.js';
 import '../src/data/catalog.js';
 import { Touch } from '../src/engine/touch.js';
 import { ANIMALS, KINDS, WILD } from '../src/engine/wild-animals.js';
 import { LANES, STILL, starsOf } from '../src/engine/wild.js';
-import { FILM, giftsOf } from '../src/engine/wild-end.js';
+import { FILM } from '../src/engine/wild-end.js';
 const LANGS = ['tr', 'de', 'en', 'fr', 'es', 'it', 'nl', 'pt', 'vi', 'ja'], DT = 1 / 60;
 const quiet = f => { const w = console.warn; console.warn = () => {}; try { return f(); } finally { console.warn = w; } };
 const start = (id, mode, touch, W = 1280, H = 720) => { const g = new Game(id, W, H, null, { touch, mode }); g.wait = 0; return g; };
@@ -65,7 +66,7 @@ test('yerleşim: ok düğmesi ekranda kalır, dik ekranda sayaç sağdaki düğm
     const b = g.wildBarAt(); assert.ok(b.x + b.w < W * .45 || W > H, `${W}x${H} çubuk`); assert.ok(b.text.x + g.U * .28 < W * .55, `${W}x${H} sayaç`); if (H > W) assert.ok(b.text.y < H * .25 - g.U * .03, `${W}x${H} yazılar`);
   }
 }));
-test('son sahne: 10-15 saniye sürer, düğmeyle geçilir, her hikâyede verilecek bir şey ve yuvada yavrular var', () => quiet(() => {
-  assert.ok(FILM >= 10 && FILM <= 15); for (const id of WILD) { const A = ANIMALS[id]; assert.ok(A.cubs.length >= 2 && A.cubs.every(([x, y]) => x > .2 && x < .8 && y > .1 && y < .5), id); for (const s of A.stories) assert.ok(giftsOf(A, s).length && giftsOf(A, s).every(Boolean), id + s.id); }
+test('son sahne: 10-15 saniye sürer, düğmeyle geçilir, yuva, yedirme ve sarılma resimleri tamdır', () => quiet(() => {
+  assert.ok(FILM >= 10 && FILM <= 15); for (const id of WILD) { const A = ANIMALS[id]; assert.ok(A.cubs.length >= 2 && A.cubs.every(([x, y]) => x > .2 && x < .8 && y > .1 && y < .5), id); const has = n => existsSync(new URL(`../public/yaban/${n}.webp`, import.meta.url)); for (const [n, F] of [['yemek', A.feed], ['kucak', A.hug]]) { assert.ok(has(`${A.file}-${n}`), `${id} ${n}`); assert.ok(F.length === A.cubs.length + 1 && F.every(([u, v, r]) => u - r > 0 && u + r < 1 && v > .1 && v < .75), `${id} ${n}`); } if (A.run) for (const n of ['kos', 'son']) assert.ok(has(`${n}-${A.file}`), `${id} ${n}`); }
   for (const skip of [false, true]) { const g = start('fox', '1-1', true); g.update(DT, []); g.wild_.phase = 'oyna'; g.wildWin(); let n = 0; while (g.wild_.phase === 'film' && n++ < 1000) { const p = g.wildCard().next, h = hand(g, p.x, p.y); h.tap = skip; g.update(DT, skip ? [h] : []); } assert.equal(g.wild_.phase, 'bitti'); assert.ok(skip ? n < 90 : Math.abs(n / 60 - FILM) < .1, `${n}`); }
 }));

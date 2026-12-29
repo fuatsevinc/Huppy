@@ -45,3 +45,5 @@ Yeni hayvan için:
 Her hikâyenin sonunda `src/engine/wild-end.js` on üç saniyelik bir sahne oynatır: anne ya da baba yuvaya döner, topladığını yavrularına verir, sonra sarılırlar. Hayvanda `cubs` (yuva resmindeki yavru yüzlerinin yeri) şarttır; `grown` önden büyük hayvan, `hug` varsa tek parça sarılma resmidir.
 
 `tests/yaban.test.mjs` her hikâyeyi yapay oyuncuyla, kamerayla ve dokunarak, dik ve yatık ekranda bitirir.
+
+Telli Hayvanlar oyununun uzun hayvanları da Blender ile üretilir: `python3 tools/yaban/telli.py [ad ...]`. Çıktı `public/sprites/uzun-<ad>.webp` olur. Hayvan düz ve yandan çizilir, üst sıralar yürüyüş adımları, alt sıralar aynı adımların ağzı açık hâlidir. Oyun (`src/engine/crawl.js`) resmi dilimleyip gövdeyi hareket ettirir; kuyruk, orta ve baş genişlikleri `BEASTS` listesiyle aynı olmalıdır.

@@ -77,6 +77,8 @@ import '../engine/eyes.js';
 import '../engine/checkers.js';
 import '../engine/chess.js';
 import '../engine/depot.js';
+import '../engine/snake.js';
+import '../engine/crawl.js';
 import '../engine/wild.js';
 import '../engine/brick.js';
 import '../engine/sling.js';
@@ -121,6 +123,7 @@ const CONTENT = {
   mole: { slug: 'kostebek', category: 'hizli', color: '#ff8a14' },
   ball: { slug: 'top-sektir', category: 'hizli', color: '#00a6c8' },
   pong: { slug: 'hava-tenisi', category: 'hizli', color: '#12632b' },
+  crawl: { slug: 'telli-hayvanlar', category: 'muzik', color: '#3f6b1f' },
   sketch: { slug: 'muzik-ciz', category: 'muzik', color: '#8a0f7a' },
   sax: { slug: 'saksafon', category: 'muzik', color: '#b3541e' },
   trumpet: { slug: 'trompet', category: 'muzik', color: '#1a5fc0' },
@@ -147,6 +150,7 @@ const CONTENT = {
   bear: { slug: 'ayinin-hikayeleri', category: 'zihin', color: '#7a4a26' },
   wolf: { slug: 'kurdun-hikayeleri', category: 'zihin', color: '#2f4c86' },
   deer: { slug: 'geyigin-hikayeleri', category: 'zihin', color: '#9a5b2a' },
+  snake: { slug: 'robot-konvoyu', category: 'zihin', color: '#16806f' },
   depot: { slug: 'robot-deposu', category: 'zihin', color: '#a5652f' },
   chess: { slug: 'satranc', category: 'zihin', color: '#2d4f86' },
   checkers: { slug: 'dama', category: 'zihin', color: '#a5633a' },
