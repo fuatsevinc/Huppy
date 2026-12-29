@@ -72,6 +72,7 @@ export const scenes = {
   kangaroo: ['#f6cf9a','#a8502a','yaban-kanguru'],
   penguin: ['#dff1fb','#2a6f9e','yaban-penguen'],
   snake: ['#2fa58c','#17456f','robot-tamam robot-sevinc'],
+  hedge: ['#7fae55','#d9c59c','simsir robot-merhaba robot-sevinc pil'],
   isles: ['#4c93d9','#f6e3d2','ada robot-merhaba robot-sevinc pil'],
   copter: ['#3f86d6','#dcebfb','pervaneli pil dag-cam'],
   runner: ['#4f93e0','#cfe4fb','kosu-arka pil dag-kutuk dag-cam'],
@@ -525,6 +526,13 @@ export function paint(ctx, id, time, target) {
       if(t<meet){ const [a,b]=p(k); drawMini(x,a,b-Math.abs(Math.sin(time*4))*2,5.4,MINIS[7],{t:time,wave:true}); }
       x.beginPath(); for(let i=0;i<=n*4;i++){ const [a,b]=p(u0-i*.075); i?x.lineTo(a,b):x.moveTo(a,b); } x.lineJoin='round'; x.strokeStyle='#1c1430'; x.lineWidth=3.4; x.stroke(); x.strokeStyle='#5ff4ff'; x.lineWidth=1.5; x.stroke();
       for(let i=n;i>0;i--){ const [a,b]=p(u0-i*.3); drawMini(x,a,b,4.8,MINIS[i===5?7:i-1],{t:time+i}); } { const [a,b]=p(u0); draw(t>meet&&t<meet+1?'robot-sevinc':'robot-tamam',a,b-3,23); } break;
+    }
+    case 'hedge': {
+      // Robot çitlerin arasındaki yolda pilleri toplar, bulut arkasından gelir; yol altından kayar.
+      const t=time%1.2/1.2, n=Math.floor(time/1.2), k=time%4.8/4.8; x.fillStyle='#e2cfa8'; x.fillRect(-20,36,160,26);
+      for(let i=-1;i<4;i++) { const X=i*40-t*40+14; draw('simsir',X,26,34); draw('simsir',X+20,72,38); } for(let i=0;i<4;i++) { const X=52+(i-t)*24; if(X>44) draw('pil',X,49+sin(time*4+i+n),9); }
+      const bx=2+10*sin(k*tau), by=43+2*sin(time*3); x.fillStyle='#ffd9e2'; for(const [a,b,r] of [[-6,3,5],[6,3,5],[0,0,8]]) { x.beginPath(); x.arc(bx+a,by+b,r,0,tau); x.fill(); } x.fillStyle='#1c1430'; for(const e of [-2.6,2.6]) { x.beginPath(); x.ellipse(bx+e+1,by,1.1,1.7,0,0,tau); x.fill(); }
+      draw(sin(k*tau)>.5?'robot-sevinc':'robot-merhaba',40,44-Math.abs(sin(time*9))*1.5,25,sin(time*9)*.05); break;
     }
     case 'isles': {
       // Robot adadan adaya zıplar, aradaki pili alır; adalar altından kayar.

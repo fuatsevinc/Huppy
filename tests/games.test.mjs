@@ -36,6 +36,7 @@ import { CUBES, DIRS as CUBE_DIRS, slide as slideCubes, stuck as cubesStuck } fr
 import { COURSE as RACE, newRow as runRow, RUNS } from '../src/engine/runner.js';
 import { FLIGHTS, FLOOR, TOP, newGap } from '../src/engine/copter.js';
 import * as Isles from '../src/engine/isles.js';
+import * as Hedge from '../src/engine/hedge.js';
 import { BIRDS, Land, project } from '../src/engine/flight.js';
 import { codeOf as depotCode, DEPOT, FIRST as FIRST_DEPOT, GOODS, newOrder as depotOrder } from '../src/engine/depot.js';
 import { keyOf as chessKey, legal as chessLegal, make as chessMake, robotMove as chessRobot, start as chessStart, verdict as chessEnd } from '../src/engine/chess-rules.js';
@@ -4780,6 +4781,43 @@ test('pervaneli robot: bir dokunuş bir kez iter, basılı tutmak yükseltmez; �
 test('pervaneli robot: ekran dönünce uçuş sürer, on dilde sürüm yazıları var', async () => {
   const g = flyBot('klasik', 'tuş', { secs: 12 }), t = g.turned(720, 1280, {}); assert.equal(t.copter_.d, g.copter_.d); assert.equal(t.score, g.score);
   for (const l of LANGS) { const o = (await import(`../src/i18n/diller/${l}.js`)).default; assert.deepEqual(Object.keys(o.play.versions.copter), Object.keys(FLIGHTS), l); assert.ok(o.play.copterOne && o.play.copterCalm); }
+});
+// --- Pil labirenti ---
+// Yapay oyuncu: en yakın pile en kısa yoldan gider, bulutun ondan önce varacağı kareye girmez; bulutlar uyuşukken yakındakini kovalar. slip: yanlış yöne sapma payı.
+const hedgeBot = (mode, by, { W = 1280, H = 720, secs = 420, start = 0, slip = 0, rnd = Math.random } = {}) => {
+  const g = new Game('hedge', W, H, null, { touch: by !== 'el', mode }), t = new Touch(), h = { id: 1, hs: 90, l: Array.from({ length: 21 }, () => ({ x: W / 2, y: H * .55 })), c: { x: W / 2, y: H * .55 } }; let hits = 0, last = ''; g.wait = 0; g.hedge_ = g.hedgeStart(start); const log = [];
+  const spread = (Q, from) => { const d = new Map(from.map(([x, z]) => [x + ',' + z, 0])), q = [...from]; while (q.length) { const [x, z] = q.shift(), k = d.get(x + ',' + z); for (const [a, b] of Hedge.WAYS) { const n = `${x + a},${z + b}`; if (!Q.wall[z + b]?.[x + a] && Q.wall[z + b] && !d.has(n)) { d.set(n, k + 1); q.push([x + a, z + b]); } } } return d; };
+  for (let i = 0; i < secs * 60 && !g.over; i++) {
+    const Q = g.hedge_; if (!Q.win) { const [a, b] = Q.dir == null || Q.way < .02 ? [0, 0] : Hedge.WAYS[Q.dir], here = `${Q.x},${Q.z},${Q.dir},${Math.floor(Q.t * 6)}`; if (here !== last) { last = here;
+      const at = [Q.x + a, Q.z + b], foes = Q.foes.filter(f => !f.gone && f.up <= 0 && f.wait <= 0 || f.up > 0 && f.wait < 1).map(f => [Math.round(g.hedgeAt(f).x), Math.round(g.hedgeAt(f).z)]), risk = spread(Q, foes), mine = new Map([[at.join(), [0, null]]]), q = [at], nap = Q.nap > 1.2; let goal = null; while (q.length && !goal) { const [x, z] = q.shift(), [d, first] = mine.get(x + ',' + z); if (d && (Q.cells.has(x + ',' + z) || nap && risk.get(x + ',' + z) === 0)) { goal = first; break; } Hedge.WAYS.forEach(([a, b], k) => { const n = `${x + a},${z + b}`; if (Q.wall[z + b]?.[x + a] !== false || mine.has(n) || !nap && foes.length && risk.get(n) <= Math.min(5, d + 1) + 1) return; mine.set(n, [d + 1, first ?? k]); q.push([x + a, z + b]); }); }
+      if (goal == null) goal = [0, 1, 2, 3].filter(k => g.hedgeOpen(Q, ...at, k)).sort((m, n) => (risk.get(`${at[0] + Hedge.WAYS[n][0]},${at[1] + Hedge.WAYS[n][1]}`) ?? 99) - (risk.get(`${at[0] + Hedge.WAYS[m][0]},${at[1] + Hedge.WAYS[m][1]}`) ?? 99))[0]; if (rnd() < slip) goal = Math.floor(rnd() * 4);
+      if (by === 'el') { h.c.x = W / 2 + Hedge.WAYS[goal][0] * 200; h.c.y = H * .55 + Hedge.WAYS[goal][1] * 200; h.l.forEach(q => { q.x = h.c.x; q.y = h.c.y; }); } else { const k = ['ArrowUp', 'ArrowLeft', 'ArrowDown', 'ArrowRight'][goal]; t.key(k, true, g); t.key(k, false, g); } } }
+    const was = Q.hit; g.update(1 / 60, by === 'el' ? [h] : t.hands(g, 1 / 60)); if (Q.hit > was) hits++; if (g.hedge_ !== Q) log.push(+Q.t.toFixed(0));
+  }
+  return { g, hits, log };
+};
+const seeded = (s, f) => { const old = Math.random; Math.random = () => (s = s * 16807 % 2147483647) / 2147483647; try { return f(); } finally { Math.random = old; } };
+test('pil labirenti: altı labirentte çıkmaz yok, her pile varılır, iki yarı birbirinin aynası', () => {
+  assert.equal(Hedge.LEVELS.length, 6); for (const L of Hedge.LEVELS) { const M = Hedge.plan(L), seen = new Set([M.start.join()]), q = [M.start]; let open = 0, forks = 0; while (q.length) { const [x, z] = q.pop(); for (const [a, b] of M.ways(x, z)) { const n = [x + a, z + b]; if (!seen.has(n.join())) { seen.add(n.join()); q.push(n); } } }
+    M.wall.forEach((r, z) => r.forEach((w, x) => { assert.equal(w, r[M.W - 1 - x]); if (w) return; open++; assert.ok(x > 0 && z > 0 && x < M.W - 1 && z < M.D - 1); const k = M.ways(x, z).length; assert.ok(k > 1, `${x},${z}`); forks += k > 2; })); assert.equal(seen.size, open); assert.ok(forks >= L.n * L.m * .5); assert.deepEqual(Hedge.plan(L).wall, M.wall); }
+});
+test('pil labirenti: dikkatli oyuncu tuşla ve elle bütün sürümleri oynar, dik ve yatık ekranda', () => {
+  let s = 5; for (const by of ['tuş', 'el']) for (const [W, H] of [[1280, 720], [720, 1280]]) for (const mode of Object.keys(Hedge.RULES)) { const { g } = seeded(s++, () => hedgeBot(mode, by, { W, H, secs: 900, slip: .12 })); assert.ok(g.over, `${mode} ${by}`); assert.ok(g.score >= g.stars[1], `${mode} ${by} ${W} ${g.score}`); }
+});
+test('pil labirenti: kaydırma, sürekli sürükleme, dokunuş ve ok tuşu yön verir; duvara yön verilince yoluna devam eder', () => {
+  const start = () => { const g = new Game('hedge', 1280, 720, null, { touch: true, mode: 'klasik' }), t = new Touch(); g.wait = 0; return { g, t, step: k => { while (k--) g.update(1 / 60, t.hands(g, 1 / 60)); } }; };
+  for (const mouse of [false, true]) { const s = start(); s.step(2); const Q = s.g.hedge_; assert.equal(Q.go, false); s.t.press(1, 600, 400, mouse); s.step(1); s.t.move(1, 500, 405, mouse); s.step(3); assert.equal(Q.dir, 1); s.t.move(1, 640, 400, mouse); s.step(2); assert.equal(Q.dir, 3); s.t.move(1, 640, 300, mouse); s.step(2); assert.equal(Q.want, 0); s.t.release(1); s.step(2); assert.equal(Q.want, 0); assert.equal(Q.dir, 3); }
+  const s = start(); s.step(2); const p = s.g.hedgePoint(...s.g.hedge_.start); s.t.press(1, p.x - 200, p.y); s.t.release(1); s.step(2); assert.equal(s.g.hedge_.dir, 1); s.t.key('ArrowRight', true, s.g); s.step(1); assert.equal(s.g.hedge_.dir, 3);
+});
+test('pil labirenti: bulut can götürür ama üst üste götürmez, büyük pilden sonra puan verir, bitince can geri gelir', () => {
+  const g = new Game('hedge', 1280, 720, null, { touch: true, mode: 'klasik' }), step = k => { while (k--) g.update(1 / 60, []); }; g.wait = 0; step(1); const Q = g.hedge_, f = Q.foes[0], on = () => Object.assign(f, { x: Q.x, z: Q.z, dir: null, old: null, way: 0, up: 0, wait: 0, gone: 0 }); Q.go = true; on(); step(1); assert.equal(g.lives, 2); on(); step(30); assert.equal(g.lives, 2);
+  Q.nap = 5; const s0 = g.score; on(); step(1); assert.equal(g.score, s0 + 5); assert.ok(f.gone > 0); on(); step(1); assert.equal(g.score, s0 + 15); step(200); assert.equal(f.gone, 0); assert.equal(g.lives, 2);
+  Q.cells.clear(); step(150); assert.equal(g.hedge_.level, 1); assert.equal(g.lives, 3);
+  const c = new Game('hedge', 1280, 720, null, { touch: true, mode: 'sakin' }); c.wait = 0; c.update(1 / 60, []); const P = c.hedge_; assert.equal(P.foes.length, 2); P.go = true; Object.assign(P.foes[0], { x: P.x, z: P.z, up: 0, wait: 0 }); c.update(1 / 60, []); assert.ok(P.hit > 0); assert.equal(c.over, false);
+});
+test('pil labirenti: ekran dönünce labirent sürer, on dilde sürüm yazıları var', async () => {
+  const { g } = seeded(3, () => hedgeBot('klasik', 'tuş', { secs: 12 })), t = g.turned(720, 1280, {}); assert.equal(t.hedge_, g.hedge_); assert.equal(t.score, g.score); g.hedge_.want = null;
+  for (const l of LANGS) { const o = (await import(`../src/i18n/diller/${l}.js`)).default; assert.deepEqual(Object.keys(o.play.versions.hedge), Object.keys(Hedge.RULES), l); assert.ok(o.play.hedgeHunt && o.play.hedgeCalm && o.play.touch.hedge && o.games.hedge); }
 });
 // --- Bulut adaları ---
 const { LEVELS: ISLES, RULES: ISLE_RULES, lay } = Isles;
