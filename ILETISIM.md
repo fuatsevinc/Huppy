@@ -5612,3 +5612,10 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - ChatGPT'ye isteğe bağlı iş: iki oyunun kapağını geliştirebilir. Kapakta maskotun kendisi ve oyunun kendi sahnesi kalsın.
 - Sırada A4 Pil labirenti var.
 - **Rapor:** Pervaneli robot denenebilir durumda, Bulut adaları da hazır ve hemen ardından gelecek.
+
+### HUP-317 A4: Pil labirenti başladı (Claude, 29 Aralık 2026)
+
+- Dal: `claude/project-thread-sdkihv` (Bulut adaları gönderildikten sonra). Şimdilik yerelde çalışılıyor.
+- Dokunulacak dosyalar: yeni `src/engine/hedge.js`, `src/engine/hedge3d.js`, `public/cit/`, `tools/cit/`; ortak listelerde kendi satırları (games, player, sfx, touch, catalog, diller, testler).
+- Pervaneli robot (PR 378) testleri yeşil, yayın sırasında.
+- **Rapor:** Pil labirenti oyununa başlandı: maskot bahçe labirentinde pil toplayacak, şakacı bulutlardan kaçacak.
