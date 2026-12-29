@@ -18,6 +18,7 @@ const AIR = {
   vadi: { far: 'geyik-uzak', ground: 'zemin-cayir', leaf: 'yaprakli-bahar', fog: [.90, .74, .58], sun: [1, .80, .46], len: 54, light: [1.16, 1.04, .84], fall: 3, moss: 1, rays: .4 },
   sis: { far: 'geyik-uzak', ground: 'zemin-bahar', leaf: 'yaprakli-bahar', fog: [.80, .82, .80], sun: [1, .93, .78], len: 13, light: [.98, 1.0, .96], fall: 3, moss: 1, rays: .15, haze: .85 },
   savan: { far: 'aslan-uzak', ground: 'zemin-savan', leaf: 'yaprakli-savan', fog: [.93, .76, .50], sun: [1, .80, .44], len: 66, light: [1.16, 1.02, .80], fall: 4, moss: 0, rays: .3 },
+  bozkir: { far: 'fil-uzak', ground: 'zemin-savan', leaf: 'yaprakli-savan', fog: [.88, .74, .54], sun: [1, .84, .52], len: 70, light: [1.12, 1.02, .86], fall: 4, moss: 0, rays: .3 },
   savantoz: { far: 'aslan-uzak', ground: 'zemin-savan', leaf: 'yaprakli-savan', fog: [.80, .60, .36], sun: [1, .82, .52], len: 11, light: [1.06, .92, .72], fall: 4, moss: 0, rays: .35 },
   savangece: { far: 'aslan-uzak', ground: 'zemin-savan', leaf: 'yaprakli-savan', fog: [.10, .15, .25], sun: [.36, .47, .66], len: 48, light: [.46, .56, .80], fall: 4, moss: 0, rays: .2, dye: [.12, .19, .35], moon: 1, veil: '#0a1638', lift: 1.08 },
   savanyagmur: { far: 'uzak-firtina', ground: 'zemin-savan', leaf: 'yaprakli-savan', fog: [.36, .36, .37], sun: [.46, .46, .5], len: 34, light: [.60, .60, .64], fall: 1, moss: 0, rays: 0 },

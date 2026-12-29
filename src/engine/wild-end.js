@@ -42,7 +42,7 @@ function parent(x, pics, A, step, X, Y, h) {
 const wink = (t, i) => { const b = (t + i * 1.37) % (2.6 + i * .7); return b < .24 ? Math.sin(b / .24 * Math.PI) : 0; };
 // Dönüş: yavrular yolu gözler, büyük hayvan aşağıdan gelir, uzaklaştıkça küçülür.
 function homing(x, { t, pics, A, W, H }) {
-  const den = pics[A.home], tall = H > W, cubs = A.cubs, n = cubs.length, hs = den.height / den.width, near = A.close || 1, my = cubs.reduce((s, c) => s + c[1] / n, 0), foot = my + .24 / near, home = cubs[0][0] - (A.beside || .115) / near, left = home - .10 / near, right = cubs[n - 1][0] + .10 / near;
+  const den = pics[A.home], tall = H > W, cubs = A.cubs, n = cubs.length, hs = den.height / den.width, near = A.close || 1, my = cubs.reduce((s, c) => s + c[1] / n, 0), foot = A.foot || my + .24 / near, home = cubs[0][0] - (A.beside || .115) / near, left = home - .10 / near, right = cubs[n - 1][0] + .10 / near;
   const w = Math.max(tall ? 0 : W * 1.01, W * (tall ? .97 : .66) / (right - left) * (.88 + .10 * ease(t / 4))), h = w * hs, X = clamp(W / 2 - (left + right) / 2 * w, W - w, 0), Y = H * (tall ? .41 : .37) - my * h, r = FACE / near;
   const heads = cubs.map(([u, v], i) => { const glad = ease((t - .5 - i * .2) / .6); return { u, v, r, x: Math.sin(t * .9 + i * 2.1) * .05 - .10 * glad, y: Math.sin(t * 1.9 + i * 1.7) * .018 - .11 * glad * Math.abs(Math.sin(t * 3.1 + i * .9)), turn: Math.sin(t * 1.15 + i * 2.6) * .035 + Math.sin(t * 2.6 + i) * .06 * glad, grow: .012 * Math.sin(t * 2.1 + i) }; });
   warp(x, den, { X, Y, w, W, H, sky: A.sky, heads, eyes: A.eyes.flatMap((e, i) => e.map(([u, v]) => ({ u, v, r: r * .125, shut: wink(t, i) }))) });
