@@ -66,6 +66,7 @@ export const scenes = {
   flight: ['#8a7ea0','#8a6a26','kus-vadi kanat-duz kanat-ust kanat-alt'],
   wolf: ['#2f4c86','#0c1736','yaban-kurt'],
   cubes: ['#4f9fdc','#173a78','robot-tamam robot-sevinc'],
+  harvest: ['#f0a63c','#7c3a1a','elma limon üzüm karpuz hasat robot-sevinc robot-merhaba'],
   deer: ['#f0b070','#7a4a24','yaban-geyik'],
   lion: ['#ffcf6b','#b06f1c','yaban-aslan'],
   elephant: ['#bfe3f2','#6f7f8c','yaban-fil'],
@@ -498,6 +499,13 @@ export function paint(ctx, id, time, target) {
       const c=time%6, turn=Math.sin(time*1.05), glide=c>2.2, w=Math.sin(time*8), key=glide?'kanat-duz':w>.45?'kanat-ust':w<-.45?'kanat-alt':'kanat-duz', fall=glide?Math.sin((c-2.2)/3.8*Math.PI):0;
       x.save(); x.translate(50-turn*7,30-fall*5); x.rotate(-turn*.12); const s=132+fall*16; x.drawImage(sprite('kus-vadi'),-s/2,-s*.42,s,s); x.restore();
       draw(key,50+turn*13,38+fall*4-(glide?0:w*2),64+fall*6,turn*.34); break;
+    }
+    case 'harvest': {
+      // Elma ile limon yer değiştirir, üç elma yan yana gelip sepete uçar.
+      const t=time%4, k=Math.min(1,Math.max(0,(t-.9)/.3)), go=Math.min(1,Math.max(0,(t-1.5)/.6)), u=go*go*(3-2*go), X=i=>38+i*15, Y=j=>12+j*15, F=['limon','üzüm','elma','karpuz'], N=[[3,1,0,1],[0,3,2,0],[2,2,0,3],[1,0,3,1]];
+      x.beginPath(); x.roundRect(28.5,2.5,64,64,5); x.fillStyle='#8f5c30'; x.fill(); x.strokeStyle='#e0ad72'; x.lineWidth=2; x.stroke(); for(let j=0;j<4;j++) for(let i=0;i<4;i++){ x.beginPath(); x.roundRect(X(i)-6.7,Y(j)-6.7,13.4,13.4,3); x.fillStyle='#2a120650'; x.fill(); }
+      for(let j=0;j<4;j++) for(let i=0;i<4;i++){ const f=N[j][i], win=j===2&&i<2||j===1&&i===2; let px=X(i), py=Y(j), s=13; if(j===1&&i===2) py=Y(1+k); if(j===2&&i===2) py=Y(2-k); if(win&&go){ px+=(20-px)*u; py+=(58-py)*u-Math.sin(u*Math.PI)*10; s*=1-.5*u; if(go===1) continue; } draw(F[f],px,py,s); }
+      const glad=t>1.8&&t<3.4; draw(glad?'robot-sevinc':'robot-merhaba',14,38-(glad?Math.abs(Math.sin(t*7))*4:0),26); draw('hasat',20,61,20); break;
     }
     case 'cubes': {
       // Küpler sağa kayar, iki sekiz çarpışıp on altı olur, robot sevinir.
