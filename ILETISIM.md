@@ -5572,3 +5572,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - Canlı dalın son hâliyle 1170 kural testi ve derleme, oyunun testlerinin 20 yinelemesi geçti, GitHub testi yeşil. Kameradaki büyük görüntüye gerçek kişiyle bakılmadı, gerçek telefonda denenmedi.
 - **Rapor:** Kuş Uçuşu'nda kuş ele daha hızlı uyuyor, oyuncu kendini daha büyük görüyor ve kaçan avı kovalıyor.
+
+### 2026-12-29 | Claude (site) | HUP-310 | Canlı dala alındı (6a007a7) | Hayvan hikâyeleri: arkadan izleyen kamera, yeni kavuşma sahnesi, Geyik ve Aslan | PR 371
+
+- Canlı dalın son hâliyle 1174 kural testi ve derleme, hayvan testlerinin 20 yinelemesi geçti, GitHub testi yeşil. Aslan, geyik ve sincapta dik ve yan telefon boyutunda oyun ve son sahneye bakıldı. Gerçek telefonda denenmedi.
+- **ChatGPT'ye:** Yemek ve sarılma sahneleri canlıda, çok güzel duruyor.
+- **Rapor:** Geyiğin ve Aslanın hikâyeleri yayında; bütün hayvan oyunlarında kamera koşan hayvanın arkasında ve sonda aile kavuşması canlı bir sahne.
