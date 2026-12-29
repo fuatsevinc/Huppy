@@ -4,15 +4,15 @@ Fuat'ın kararı (26 Aralık 2026): üst menüden gidilen, yalnızca logolardan 
 
 ## Nasıl çalışır
 
-- Sayfa `/sponsorlar/`. Bilgisayarda bir satır 12 kare, tablette 8, telefonda 4. Sayfa doldukça aşağı uzar.
+- Sayfa `/sponsorlar/`. Bilgisayarda bir satır 20 kare, tablette 12, telefonda 8. Sayfa doldukça aşağı uzar.
 - Bir sponsor `w` × `h` kare kaplar. Sıra, `src/config/site.js` içindeki `SPONSORS` listesinin sırasıdır, boşluklar küçük olanlarla doldurulur.
-- Alan `w` satırdan genişse tablette ve telefonda satır genişliğine iner.
+- Alan `w` satırdan genişse telefonda satır genişliğine iner.
 
 ## Sponsor eklemek
 
 1. Markayı [yayın ilkeleri](../README.md#yayın-ilkelerimiz) ile karşılaştır: çocuklara uygun mu? Son karar Fuat'ındır.
 2. Logoyu kullanma iznini yazılı al. Logoyu `public/sponsor-logo/` içine koy (svg, webp ya da png). Sponsorun sunucusundan çağırma: ziyaretçinin bilgisi ona gider. `public/sponsorlar/` olmaz: o adresler dil yönlendirmesine girer ve resim açılmaz.
-3. `SPONSORS` listesine ekle: `{ name, url, w, h, logo: '/sponsor-logo/ad.svg' }`. Logo yoksa ad düz yazıyla görünür.
+3. `SPONSORS` listesine ekle: `{ name, url, w, h, logo: '/sponsor-logo/ad.svg' }`. Logo yoksa ad düz yazıyla görünür. Logonun zemini beyaz değilse kutuya aynı rengi ver: `bg: '#10100e'`.
 
 ## Başvuru formu
 
@@ -20,6 +20,19 @@ Fuat'ın kararı (26 Aralık 2026): üst menüden gidilen, yalnızca logolardan 
 - Başvurular `/istatistik/sponsorlar` sayfasında, istatistikle aynı parolayla okunur ve silinir. E-posta bildirimi yoktur; istatistik sayfasının başında kaç başvuru olduğu yazar.
 - Marka, site, ad, e-posta, mesaj, dil ve gün saklanır. 180 gün sonra kendiliğinden silinir (günün ilk sayfa açılışında da çalışır), en çok 100 başvuru durur. Süre değişirse gizlilik metni `KEEP` değerinden kendiliğinden yenilenir.
 - Deneme adreslerinde veritabanı bağlı olmadığı için hiçbir şey kaydedilmez.
+
+## Ödeme
+
+Fuat'ın kararı (26 Aralık 2026): sponsorlar PayPal ile ödesin. Yol: başvuru, ilkelere uygunluk, anlaşma, PayPal faturası, ödeme, yayın.
+
+- Ödeme başvuru anında alınmaz: kabul edilmeyen markaya iade gerekmesin. İadede PayPal alıcıya tutarın tamamını döndürür, işlemin sabit ücretini satıcıdan keser ([ücretler](https://www.paypalobjects.com/marketing/ua/pdf/DE/de/de-de-merchant-fees-04-Nov-2026.pdf)).
+- Fatura PayPal'dan başvurandaki e-postaya gönderilir; ödeyenin PayPal hesabı olması gerekmez ([PayPal](https://www.paypal.com/de/business/accept-payments/invoice)). Siteye PayPal kodu, hesap adresi ve ödeme düğmesi konmaz.
+- Hesabı ağırlıkla satış için kullanan, işletme hesabı (Geschäftskonto) açmak zorundadır ([kullanım koşulları](https://www.paypal.com/de/legalhub/paypal/useragreement-full)).
+- Açık soru: faturadaki KDV ve zorunlu bilgiler vergi danışmanına sorulacak ([gonullu-odeme.md](gonullu-odeme.md)).
+
+## Fiyat
+
+Fuat'ın kararı (27 Aralık 2026): sitede tutar yazmaz, fiyatı her markaya e-postayla kendisi söyler.
 
 ## Kurallar
 

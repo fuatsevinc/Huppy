@@ -37,3 +37,11 @@ Bunlar yapılana kadar sayaç sessizce boş geçer, site aynı çalışır.
 ## Hukuki not
 
 Sayaç cihazda bir şey saklamaz ve cihaz özelliği okumaz; cihaz türü, tarayıcının her istekte gönderdiği başlıktan sunucuda bulunur. Alman veri koruma kurumlarının kılavuzu basit ziyaretçi sayımının bile kendiliğinden izinsiz sayılmadığını, kuruluma göre değerlendirildiğini yazıyor ([kılavuz](https://datenschutzkonferenz-online.de/media/oh/OH_Digitale_Dienste.pdf), Rz. 87-90). Gizlilik metinleri avukata okutulurken bu bölüm de sorulmalı.
+
+## Cloudflare Web Analytics
+
+Cloudflare bu ölçümü siteye kendisi ekler (`static.cloudflareinsights.com`), kodu depoda yoktur ve oyun sayacından ayrıdır. Fuat 26 Aralık 2026'da açık kalmasına karar verdi. Yukarıdaki "dış ölçüm hizmeti eklenmeyecek" kuralının tek istisnası budur; oyunlara ait bilgi ona gönderilmez.
+
+- Gizlilik metnindeki bölüm `src/i18n/olcum.js` içindedir, Cloudflare'in [açıklamasına](https://developers.cloudflare.com/speed/observatory/rum-beacon/) dayanır. Ölçüm panelden kapatılırsa bölüm de kaldırılır.
+- Ücretsiz planda ölçüm kendiliğinden açılır ve Avrupa'dan gelenleri dışarıda bırakır. Bizdeki ayara panelde bakılmadı: **Web Analytics > Manage Site** ([ayar](https://developers.cloudflare.com/changelog/post/2025-02-25-rum-exclude-eu/)).
+- Program tarayıcıdan yükleme sürelerini ve bellek kullanımını okur. Bunun Almanya'da izin isteyip istemediği (§ 25 TDDDG) avukata sorulmalı. Avrupa dışarıda bırakılırsa bu soru büyük ölçüde kalkar.

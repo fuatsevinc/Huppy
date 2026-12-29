@@ -28,23 +28,34 @@ export const FRUIT = {
 // Resimler public/sprites içindedir, tools/art ile üretilir: 200 birimlik kare, orta 100,100, yarıçap 80.
 export const spriteFile = name => 'sprites/' + name.toLocaleLowerCase('tr').replace(/[çğıöşü]/g, c => 'cgiosu'['çğıöşü'.indexOf(c)]) + '.webp';
 // Resimler değişince artırılır; yoksa tarayıcılar önbellekteki eskisini gösterir. Kapak adreslerindeki ?v de aynı iş içindir.
-export const spriteUrl = name => spriteFile(name) + '?v=23';
+export const spriteUrl = name => spriteFile(name) + '?v=58';
 const cache = {};
 export const SPRITES = ['bomba', 'yıldız', 'top', 'el', ...Object.keys(FRUIT).flatMap(f => [f, 'iç-' + f]), ...[0, 1, 2, 3, 4, 9].map(k => 'balon' + k), 'tel'];
 // İnmeyen resim oyunu durdurmaz; yerine renkli bir daire çizilir.
 // Yuvarlanan topların 24 karesi; yalnızca o oyun açılınca iner.
 export const ROLLS = { ball: 'top-tur', kick: 'futbol-tur', keeper: 'yıldıztop-tur', pong: 'tenis-tur' };
-export async function loadSprites(root, names = SPRITES) {
-  await Promise.all(names.filter(n => !cache[n]).map(async n => { const i = new Image(); i.src = root + spriteUrl(n); try { await i.decode(); cache[n] = i; } catch { console.warn('resim inmedi: ' + n); } }));
-}
+let home = null; const coming = {}, tried = new Set();
+const fetchSprite = n => coming[n] ??= (async () => { tried.add(n); const i = new Image(); i.src = home + spriteUrl(n); try { await i.decode(); cache[n] = i; } catch { console.warn('resim inmedi: ' + n); } finally { delete coming[n]; } })();
+export async function loadSprites(root, names) { home = root; await Promise.all(names.filter(n => !cache[n]).map(fetchSprite)); }
+// Oyunun açılmadan beklediği resimler: simgesi, kaydındaki art ve buradaki ortak resimler. Bütün oyunların resimleri beklenseydi her oyun 1,9 MB geç açılırdı.
+// Listede unutulan resim oyunda ilk istendiğinde iner; o ana kadar yerinde renkli daire görünür.
+const FRUITS = Object.keys(FRUIT), PIECES = FRUITS.map(f => 'iç-' + f), TOYS = ['ördek', 'ayı', 'araba', 'roket', 'gemi', 'top', 'davul', 'elma'];
+const DRUMS = ['crash', 'ride', 'hat', 'snare', 'tom1', 'tom2', 'floor', 'kick'].map(d => 'd-' + d), BALLOONS = [0, 1, 2, 3, 4, 9].map(k => 'balon' + k);
+const SHARED = {
+  free: ['elma', 'balon1', 'gitar', 'top'], catch: [...FRUITS, 'bomba'], pop: [...BALLOONS, ...FRUITS], slice: [...FRUITS, ...PIECES, 'bomba'], ball: BALLOONS, kick: ['top', 'futbol'], keeper: ['yıldıztop'], fight: ['hedef0', 'hedef1'],
+  mole: ['çukur', 'kirpi', 'altınköstebek'], pong: ['tenis'], simon: ['renk0', 'renk1', 'renk2', 'renk3'], rps: ['taş', 'kağıt', 'makas'], drums: DRUMS, echo: DRUMS, quiz: [...BALLOONS, ...FRUITS], foam: [...FRUITS, 'top', 'futbol'],
+  seek: [...TOYS, 'küp', 'trompet', 'gitar', 'piyano'], pairs: TOYS, row: ['ördek', 'ayı'], differ: TOYS, count: [...FRUITS, ...TOYS], scale: TOYS, lever: TOYS,
+};
+export const artOf = id => { const g = GAMES.find(g => g.id === id); return [...new Set(['yıldız', 'el', g.icon, ...g.art || [], ...SHARED[id] || []])]; };
 let blank; const none = () => { if (!blank) { blank = document.createElement('canvas'); blank.width = blank.height = 200; const x = blank.getContext('2d'); x.fillStyle = '#ffcb2e'; x.beginPath(); x.arc(100, 100, 80, 0, TAU); x.fill(); } return blank; };
-export const sprite = name => cache[name] || none(), hasSprite = name => !!cache[name];
+const late = name => { if (home !== null && !tried.has(name)) fetchSprite(name); return none(); };
+export const sprite = name => cache[name] || late(name), hasSprite = name => !!cache[name];
 
 // Oyun içindeki resimler beyaz kenarlı ve gölgelidir; karışık kamera görüntüsünün önünde seçilsinler diye.
 const stickers = {};
 export function sticker(name) {
   if (stickers[name]) return stickers[name];
-  if (!cache[name]) return none();
+  if (!cache[name]) return late(name);
   const N = 384, s = cache[name], c = document.createElement('canvas'), white = document.createElement('canvas'); c.width = c.height = white.width = white.height = N; const x = c.getContext('2d'), w = white.getContext('2d'), m = N / 12, d = N - m * 2;
   // Balonlar gerçekçi görünsün diye yalnızca gölgelidir.
   if (!name.startsWith('balon')) for (let i = 0; i < 24; i++) w.drawImage(s, m + Math.cos(i / 24 * TAU) * 8, m + Math.sin(i / 24 * TAU) * 8, d, d); w.globalCompositeOperation = 'source-in'; w.fillStyle = '#fff'; w.fillRect(0, 0, N, N);
@@ -87,10 +98,10 @@ export class Game {
   // Ekran dönünce aynı oyunun yeni ölçülerdeki hâli. Konumlar yeniden kurulur, ilerleme taşınır.
   turned(W, H, pick) {
     const g = new Game(this.id, W, H, this.sound, { ...pick, kind: this.kind?.id, mode: this.mode?.id, touch: this.touch });
-    for (const k of ['score', 'lives', 'left', 't', 'clock', 'level', 'series', 'bestSeries', 'lastGood', 'met', 'over', 'endAt', 'record', 'best', 'party', 'ending', 'seq', 'chart', 'stars', 'tune', 'lesson', 'board', 'round', 'wonAt', 'idle', 'quiz_', 'right_', 'trace_', 'seek_', 'pairs_', 'row_', 'hockey_', 'color_', 'rooms_', 'count_', 'up_', 'circuit_', 'differ_', 'beam_', 'scale_', 'pizza_', 'hours_', 'train_', 'float_', 'molecule_', 'homes_', 'recycle_', 'words_', 'sea_', 'shade_', 'maze_', 'compass_', 'puppet_', 'route_', 'cashier_', 'treasure_', 'tug_', 'prism_', 'gears_', 'atom_', 'acid_', 'split_', 'echo_', 'chain_', 'solar_', 'atlas_', 'grow_', 'weather_', 'onset_', 'lingo_', 'sleuth_', 'dig_', 'lamp_', 'boxes_', 'facts_', 'mask_', 'statue_', 'angle_', 'graph_', 'lever_', 'orbit_', 'bridge_', 'magnet_', 'periodic_', 'equation_', 'matter_', 'germs_', 'organs_', 'syllables_', 'story_', 'typo_', 'station_', 'timetrip_', 'eyes_', 'checkers_', 'chess_', 'depot_', 'pop_', 'catch_', 'slice_', 'mole_', 'ball_', 'pong_', 'kick_', 'keeper_', 'dodge_', 'fight_', 'pose_', 'drums_', 'wind_', 'sling_', 'brick_', 'found_', 'last_', 'sketch_']) if (this[k] !== undefined) g[k] = this[k];
+    for (const k of ['score', 'lives', 'left', 't', 'clock', 'level', 'series', 'bestSeries', 'lastGood', 'met', 'over', 'endAt', 'record', 'best', 'party', 'ending', 'seq', 'chart', 'stars', 'rain_', 'tune', 'lesson', 'board', 'round', 'wonAt', 'idle', 'quiz_', 'right_', 'trace_', 'seek_', 'pairs_', 'row_', 'hockey_', 'color_', 'rooms_', 'count_', 'up_', 'circuit_', 'differ_', 'beam_', 'scale_', 'pizza_', 'hours_', 'train_', 'float_', 'molecule_', 'homes_', 'recycle_', 'words_', 'sea_', 'shade_', 'maze_', 'compass_', 'puppet_', 'route_', 'cashier_', 'treasure_', 'tug_', 'prism_', 'gears_', 'atom_', 'acid_', 'split_', 'echo_', 'chain_', 'solar_', 'atlas_', 'grow_', 'weather_', 'onset_', 'lingo_', 'sleuth_', 'dig_', 'lamp_', 'boxes_', 'facts_', 'mask_', 'statue_', 'angle_', 'graph_', 'lever_', 'orbit_', 'bridge_', 'magnet_', 'periodic_', 'equation_', 'matter_', 'germs_', 'organs_', 'syllables_', 'story_', 'typo_', 'station_', 'timetrip_', 'eyes_', 'checkers_', 'chess_', 'depot_', 'runner_', 'snake_', 'flight_', 'crawl_', 'pop_', 'catch_', 'slice_', 'mole_', 'ball_', 'pong_', 'kick_', 'keeper_', 'dodge_', 'fight_', 'pose_', 'drums_', 'wind_', 'sling_', 'brick_', 'found_', 'last_', 'sketch_', 'wild_']) if (this[k] !== undefined) g[k] = this[k];
     if (g.seq) { g.show = 0; g.at = 0; g.next = .6; } g.demo = this.demo; if (g.t) { g.wait = 0; g.hold(); } return g;
   }
-  how() { return this.mode?.how ? T[this.mode.how] : this.touch && T.touch[this.id] || howOf(this.id); }
+  how() { return this.kind?.how ? T[this.kind.how] : this.mode?.how ? T[this.mode.how] : this.touch && T.touch[this.id] || howOf(this.id); }
   // Sürümlü oyunlarda her sürümün rekoru ayrıdır; dokunarak oynamanın rekoru da kameralınınkine karışmaz.
   static choose(list, id) { return list ? list.find(v => v.id === id) || list[0] : null; }
   static key(id, kind, mode, touch) { return ['rekor', id, kind?.id, mode?.id, touch && 'dokun'].filter(Boolean).join('-'); }

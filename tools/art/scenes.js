@@ -1,5 +1,10 @@
 // Oyun kapakları. Alan 1200 x 800; kare kapakta SQUARE listesindeki bölüm kullanılır, sol alt köşe oyunun adına ayrılır.
+import '../../src/engine/runner.js';
+import { drawKukla } from '../../src/engine/kukla.js';
+import { bodyAt } from '../../src/engine/body.js';
 import { drawTruck } from '../../src/engine/depot.js';
+import { MINIS, drawMini } from '../../src/engine/snake.js';
+import { BEASTS, drawBeast } from '../../src/engine/crawl.js';
 import { drawMan } from '../../src/engine/chess.js';
 import { drawBoard, drawPiece } from '../../src/engine/checkers.js';
 import { drawEye, drawWorld } from '../../src/engine/eyes.js';
@@ -26,7 +31,7 @@ import { PICTURES, paintPicture } from '../../src/engine/color.js';
 import { backdrop, drawItem } from '../../src/engine/differ.js';
 import { beast } from '../../src/engine/puppet.js';
 import { film } from '../../src/engine/foam.js';
-import { Game } from '../../src/engine/games.js';
+import { Game, artOf, loadSprites } from '../../src/engine/games.js';
 import '../../src/engine/slime.js';
 import { paintSlime } from '../../src/engine/slime-gl.js';
 import { THREE, V, G, at, render, cv, tube, bar, slab, box, ball, mat, blob, egg, TAU, rand, reseed, lerp, STUDIO } from './kit.js';
@@ -38,10 +43,15 @@ const fishPic = new Image(); fishPic.src = '/public/sprites/h-balik.webp'; await
 const notePic = new Image(); notePic.src = '/public/sprites/nota.webp'; await notePic.decode();
 const lab = await openHand('/public/', STAGES.slice(0, 1));
 const goods = Object.fromEntries(await Promise.all(['roket', 'ayi', 'araba', 'davul', 'saat', 'ordek', 'karpuz', 'futbol'].map(async n => { const i = new Image(); i.src = '/public/sprites/' + n + '.webp'; await i.decode(); return [n, i]; })));
+// Telli Hayvanlar: hayvanlar tools/yaban/telli.py ile üretilmiş olmalı.
+const load = async p => { const i = new Image(); i.src = '/public/' + p; await i.decode(); return i; }, crawlers = Object.fromEntries(await Promise.all(['yilan', 'tirtil', 'kertenkele', 'bukalemun'].map(async n => [n, await load(`sprites/uzun-${n}.webp`)]))), meadow = await load('yaban/uzak-bahar.webp');
+const crawler = (x, n, a, b, R, o) => { x.save(); x.shadowColor = '#04140cb0'; x.shadowBlur = R * .5; x.shadowOffsetY = R * .3; const c = cv(x.canvas.width, x.canvas.height); drawBeast(c[1], crawlers[n], BEASTS.find(b => b.id === n), { x: a[0], y: a[1] }, { x: b[0], y: b[1] }, R, o); x.drawImage(c[0], 0, 0); x.restore(); };
+export function icon() { const [c, x] = cv(400, 400); crawler(x, 'yilan', [16, 135], [384, 85], 42, { clock: 1 }); crawler(x, 'tirtil', [16, 315], [384, 265], 42, { clock: 2 }); return c; }
 const bots = Object.fromEntries(await Promise.all(['sevinc', 'merhaba', 'tamam', 'dusun'].map(async n => { const i = new Image(); i.src = '/public/sprites/robot-' + n + '.webp'; await i.decode(); return [n, i]; })));
+await loadSprites('/public/', [...artOf('runner'), 'maskot-cocuk']);
 const disc = (r, h, m) => new THREE.Mesh(new THREE.CylinderGeometry(r, r, h, 96), m);
 export const W = 1200, H = 800;
-export const SQUARE = { treasure: [550, 800], brick: [650, 800], sling: [640, 800], sketch: [735, 800], kick: [650, 800], keeper: [660, 800], fight: [640, 800], ball: [610, 800], slice: [610, 800], pop: [640, 800], pong: [640, 800], wave: [600, 800], mole: [600, 800], catch: [600, 800] };
+export const SQUARE = { crawl: [640, 800], treasure: [550, 800], brick: [650, 800], sling: [640, 800], sketch: [735, 800], kick: [650, 800], keeper: [660, 800], fight: [640, 800], ball: [610, 800], slice: [610, 800], pop: [640, 800], pong: [640, 800], wave: [600, 800], mole: [600, 800], catch: [600, 800] };
 const lines = c => mat(c, { metalness: .85, roughness: .1, clearcoat: 1, clearcoatRoughness: .04, emissive: c, emissiveIntensity: .3, envMap: STUDIO, envMapIntensity: .9 });
 const glow = c => new THREE.MeshBasicMaterial({ color: c, toneMapped: false });
 
@@ -101,6 +111,19 @@ export const ART = {
       g: G(tube(path, 27, lime), at(ball(27, lime), 150, 500), at(ball(27, lime), 800, 350), hand('pinch', 985, 625, 440, -.02, true, { sleeve: '#ffcb2e', z: 60 })),
       fg(x) { soft(x, X, Y, 150, '#ff18e0'); soft(x, X, Y, 90, '#ff18e0'); x.fillStyle = '#fff'; x.beginPath(); x.arc(X, Y, 25, 0, 7); x.fill(); for (const [u, v, r] of [[470, 440, 22], [380, 600, 16], [470, 650, 24], [520, 380, 13]]) { x.beginPath(); for (let i = 0; i < 8; i++) { const q = i % 2 ? r * .25 : r, a = i / 8 * 6.283; x.lineTo(u + Math.cos(a) * q, v + Math.sin(a) * q); } x.fill(); } x.drawImage(bots.merhaba, 40, 550, 230, 230); } }; },
   // Robot Deposu: raf, sipariş yazan kamyon ve ürün taşıyan robot. Kapıdaki ürünler raftakilerle aynıdır.
+  crawl: () => ({ wall: null, bg(x) {
+    x.filter = 'blur(9px)'; x.drawImage(meadow, 200, 0, meadow.height * 1.5, meadow.height, -30, -30, 1260, 860); x.filter = 'none'; const g = x.createLinearGradient(0, 0, 0, 800); g.addColorStop(0, '#06281c66'); g.addColorStop(1, '#06281cd0'); x.fillStyle = g; x.fillRect(0, 0, 1200, 800); reseed(5); for (let i = 0; i < 22; i++) soft(x, rand(40, 1160), rand(30, 770), rand(5, 26), '#fff6b070');
+    for (const [n, a, b, c] of [['bukalemun', [275, 160], [985, 112], '#2fd8c8'], ['yilan', [268, 350], [1008, 305], '#ff9a4d'], ['kertenkele', [275, 535], [1005, 480], '#8ff04a'], ['tirtil', [340, 720], [1000, 664], '#d8ff5a']]) { x.save(); x.filter = 'blur(14px)'; x.strokeStyle = c + '66'; x.lineWidth = 110; x.lineCap = 'round'; x.beginPath(); x.moveTo(...a); x.lineTo(...b); x.stroke(); x.restore(); crawler(x, n, a, b, 58, { clock: a[1] / 90, sing: n === 'yilan' || n === 'kertenkele', amp: n === 'yilan' ? 14 : 0, age: .02 }); }
+    for (const [X, Y, s, c] of [[330, 260, 1.2, '#ffd21f'], [850, 215, 1, '#fff'], [1080, 410, 1.15, '#7dff9b'], [150, 455, .9, '#ff8fd0'], [600, 420, .9, '#5ff4ff']]) { x.save(); x.translate(X, Y); x.scale(s, s); x.rotate(-.1); for (const [k, w] of [['#0c2018', 15], [c, 7]]) { x.strokeStyle = x.fillStyle = k; x.lineWidth = w; x.lineCap = 'round'; x.beginPath(); x.moveTo(15, 0); x.lineTo(15, -58); x.quadraticCurveTo(38, -48, 36, -24); x.stroke(); x.beginPath(); x.ellipse(0, 0, 18, 13, -.35, 0, 7); x.stroke(); x.fill(); } x.restore(); } }, g: G() }),
+  snake: () => ({ wall: null, bg(x) {
+    const g = x.createLinearGradient(0, 0, 0, 800); g.addColorStop(0, '#2fc49a'); g.addColorStop(1, '#17606f'); x.fillStyle = g; x.fillRect(0, 0, 1200, 800); x.fillStyle = '#ffffff16'; for (let j = 0; j < 8; j++) for (let i = j % 2; i < 12; i += 2) x.fillRect(i * 100, j * 100, 100, 100);
+    const P = [[760, 330], [905, 455], [835, 610], [665, 665], [490, 640], [345, 545], [270, 390], [330, 235], [470, 130]]; x.lineCap = x.lineJoin = 'round'; x.beginPath(); P.forEach(([a, b], i) => i ? x.lineTo(a, b) : x.moveTo(a, b)); x.strokeStyle = '#1c1430'; x.lineWidth = 40; x.stroke(); x.strokeStyle = '#5ff4ff'; x.lineWidth = 18; x.stroke();
+    for (let i = P.length; --i > 0;) drawMini(x, ...P[i], 78, MINIS[i - 1], { t: 1 }); x.drawImage(bots.sevinc, 560, 60, 400, 400); }, g: G() }),
+  // Robot koşusu: oyunun kendi yolu, önde zıplayan maskot.
+  runner: () => ({ wall: null, bg(x) {
+    const g = new Game('runner', 1200, 800, null, { touch: true, mode: 'klasik' }), Q = g.runner_ = g.runnerStart(); g.wait = 1; g.over = true; Q.d = 62; Q.lane = 9; g.runnerMan = () => {}; Q.rows = [{ at: 65.5, no: 9, what: ['r-kule', '', ''] }, { at: 71, no: 9, what: ['', '', 'r-kemer'] }, { at: 79, no: 9, what: ['r-kule', 'r-çit', ''] }];
+    Q.things = [[1, 64], [1, 65.6], [1, 67.2], [-1, 69], [-1, 71], [0, 74]].map(([lane, at]) => ({ kind: 'pil', lane, at, x: lane, y: .1 })); g.runnerDraw(x);
+    x.fillStyle = '#1c143066'; x.beginPath(); x.ellipse(600, 742, 150, 26, 0, 0, 7); x.fill(); drawKukla(x, bodyAt({ ar: 120, fr: 150, al: 60, fl: 105, tr: 62, sr: -38, tl: 24, sl: -30 }, 600, 470, 560), 560, { face: 'sevinc', tilt: .1 }); }, g: G() }),
   depot: () => ({ wall: null, bg(x) {
     const g = x.createLinearGradient(0, 0, 0, 800); g.addColorStop(0, '#3a4a8c'); g.addColorStop(.7, '#6d8fd0'); g.addColorStop(.71, '#6d7288'); g.addColorStop(1, '#4c5066'); x.fillStyle = g; x.fillRect(0, 0, 1200, 800);
     x.lineWidth = 10; x.strokeStyle = '#1c1430'; x.fillStyle = '#e9d2a8'; x.beginPath(); x.roundRect(120, 50, 960, 330, 20); x.fill(); x.stroke(); for (const y of [195, 362]) { x.fillStyle = '#b5733c'; x.beginPath(); x.roundRect(100, y, 1000, 26, 8); x.fill(); x.stroke(); }

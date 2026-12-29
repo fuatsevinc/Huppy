@@ -1,6 +1,6 @@
-// Oyuncunun en çok oynadığı oyunlar. Yalnızca bu cihazın yerel deposunda durur, hiçbir yere gönderilmez.
-// Oyuncu "Evet, hatırla" demeden cihaza hiçbir şey yazılmaz (§ 25 TDDDG: ek işlev ancak istenince saklanabilir). Gerekçe: docs/yayin-ve-reklam.md
-export const KEY = 'oyunlarim';
+// Oyuncunun favori yaptığı ve en çok oynadığı oyunlar. Yalnızca bu cihazın yerel deposunda durur, hiçbir yere gönderilmez.
+// Favori ancak düğmesine basınca, oynama süresi ancak "Evet, hatırla" deyince yazılır; öncesinde cihaza hiçbir şey yazılmaz (§ 25 TDDDG: ek işlev ancak istenince saklanabilir). Gerekçe: docs/yayin-ve-reklam.md
+export const KEY = 'oyunlarim', PINS = 'favorilerim';
 const HALF = 30, DAY = 864e5;   // Eski oyunun payı 30 günde yarıya iner: favori, bugün sevilen oyundur
 
 export class Memory {
@@ -21,9 +21,15 @@ export class Memory {
     all[id] = [Math.round((Object.hasOwn(all, id) ? this.weight(all[id]) : 0) + seconds), this.day()]; this.write(all); return false;
   }
   start() { if (!this.on && !this.write({})) return false; for (const p of this.pending.splice(0)) this.add(...p); return true; }
-  forget() { this.pending = []; try { this.store().removeItem(KEY); } catch { /* depo kapalı, zaten bir şey yok */ } }
-  // En çok oynananlar, en sevilenden başlayarak.
-  top(n = Infinity) { const all = this.read() || {}; return Object.keys(all).sort((a, b) => this.weight(all[b]) - this.weight(all[a])).slice(0, n); }
+  // "Favori oyunum yap" ile seçilenler, en son seçilen başta. Seçmek oynama süresini hatırlatmaya başlatmaz.
+  pins() { try { const list = JSON.parse(this.store().getItem(PINS)); return Array.isArray(list) ? list.filter(id => typeof id === 'string') : []; } catch { return []; } }
+  pin(id, on) {
+    const list = this.pins().filter(x => x !== id); if (on) list.unshift(id);
+    try { if (list.length) this.store().setItem(PINS, JSON.stringify(list)); else this.store().removeItem(PINS); return true; } catch { return false; }
+  }
+  forget() { this.pending = []; try { this.store().removeItem(KEY); this.store().removeItem(PINS); } catch { /* depo kapalı, zaten bir şey yok */ } }
+  // Önce seçilen favoriler, sonra en çok oynananlar.
+  top(n = Infinity) { const all = this.read() || {}; const most = Object.keys(all).sort((a, b) => this.weight(all[b]) - this.weight(all[a])); return [...new Set([...this.pins(), ...most])].slice(0, n); }
 }
 export const memory = new Memory();
 export const played = ({ oyun, saniye }) => { if (memory.add(oyun, saniye)) dispatchEvent(new Event('huppio-oynandi')); };

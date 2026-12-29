@@ -77,6 +77,11 @@ import '../engine/eyes.js';
 import '../engine/checkers.js';
 import '../engine/chess.js';
 import '../engine/depot.js';
+import '../engine/snake.js';
+import '../engine/flight.js';
+import '../engine/crawl.js';
+import '../engine/wild.js';
+import '../engine/runner.js';
 import '../engine/brick.js';
 import '../engine/sling.js';
 import '../engine/balloons.js';
@@ -111,6 +116,7 @@ const CONTENT = {
   dodge: { slug: 'zipla-ve-egil', category: 'beden', color: '#0c94a6' },
   fight: { slug: 'yumruk-ve-tekme', category: 'beden', color: '#2a1f4a' },
   pose: { slug: 'poz-ver', category: 'beden', color: '#b14bff' },
+  runner: { slug: 'robot-kosusu', category: 'hizli', color: '#5a43c8' },
   sling: { slug: 'robot-sapani', category: 'hizli', color: '#e0561b' },
   brick: { slug: 'tugla-tuneli', category: 'hizli', color: '#c22a45' },
   pop: { slug: 'balon-patlat', category: 'hizli', color: '#1e7bff' },
@@ -120,6 +126,7 @@ const CONTENT = {
   mole: { slug: 'kostebek', category: 'hizli', color: '#ff8a14' },
   ball: { slug: 'top-sektir', category: 'hizli', color: '#00a6c8' },
   pong: { slug: 'hava-tenisi', category: 'hizli', color: '#12632b' },
+  crawl: { slug: 'telli-hayvanlar', category: 'muzik', color: '#3f6b1f' },
   sketch: { slug: 'muzik-ciz', category: 'muzik', color: '#8a0f7a' },
   sax: { slug: 'saksafon', category: 'muzik', color: '#b3541e' },
   trumpet: { slug: 'trompet', category: 'muzik', color: '#1a5fc0' },
@@ -139,6 +146,14 @@ const CONTENT = {
   row: { slug: 'uclu-sira', category: 'zihin', color: '#c2410c' },
   hockey: { slug: 'hava-hokeyi', category: 'hizli', color: '#0b5fa5' },
   color: { slug: 'boyama-kitabi', category: 'zihin', color: '#b4236f' },
+  squirrel: { slug: 'sincabin-hikayeleri', category: 'zihin', color: '#a34a12' },
+  fox: { slug: 'tilkinin-hikayeleri', category: 'zihin', color: '#2b3f7a' },
+  rabbit: { slug: 'tavsanin-hikayeleri', category: 'zihin', color: '#4f8f2f' },
+  hedgehog: { slug: 'kirpinin-hikayeleri', category: 'zihin', color: '#5b3f86' },
+  bear: { slug: 'ayinin-hikayeleri', category: 'zihin', color: '#7a4a26' },
+  flight: { slug: 'kus-ucusu', category: 'hizli', color: '#a85a1e' },
+  wolf: { slug: 'kurdun-hikayeleri', category: 'zihin', color: '#2f4c86' },
+  snake: { slug: 'robot-konvoyu', category: 'zihin', color: '#16806f' },
   depot: { slug: 'robot-deposu', category: 'zihin', color: '#a5652f' },
   chess: { slug: 'satranc', category: 'zihin', color: '#2d4f86' },
   checkers: { slug: 'dama', category: 'zihin', color: '#a5633a' },

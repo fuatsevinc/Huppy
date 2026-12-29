@@ -17,7 +17,7 @@ Object.assign(Game.prototype, {
   // p raketin gittiği yöndür, q topun iki raket arasındaki yeridir. İki kişilik yatay ekranda raketler solda ve sağda, öbürlerinde altta ve üsttedir.
   pongPlace() {
     const { U, W, H } = this, duo = this.pongRules().duo, side = duo && W > H;
-    const q = side ? [W * .08, W * .9] : [H * (W > H ? .85 : .82), Math.max(H * .2, U * (W > H ? .3 : .52))];
+    const q = side ? [W * .08, W * .9] : [H * (W > H ? .87 : .82), Math.max(H * .2, U * (W > H ? .345 : .52))];
     return { side, q, lo: side ? U * .27 : 0, hi: side ? H * .97 : W, half: U * this.pongRules().half, at: (p, q) => side ? { x: q, y: p } : { x: p, y: q }, from: (x, y) => side ? { p: y, q: x } : { p: x, q: y } };
   },
   pongStart(P) {
@@ -25,9 +25,12 @@ Object.assign(Game.prototype, {
     if (this.mode?.id === 'klasik') this.best = Math.max(this.best, Game.best(Game.key('pong', null, null, this.touch)));
     const mid = (P.lo + P.hi) / 2; return { W: this.W, H: this.H, at: [mid, mid], mv: [0, 0], keys: [null, null], balls: [], wait: 0, to: 0, wins: [0, 0], glow: [0, 0], hidden: new Set(), gift: null, next: 6, big: 0, ice: 0, turn: Math.random() * 3 | 0, face: '', till: 0, aim: 0, end: 0 };
   },
+  // Kısa sahada top yavaş başlar, uzun sahada sakin top biraz hızlanır: karşılamaya her ekranda yetecek süre kalsın.
+  pongPace(P) { const d = Math.abs(P.q[0] - P.q[1]) / this.U; return this.pongRules().calm ? clamp(d / .9, 1, 1.4) : clamp(d / .85, .65, 1); },
+  // Servis karşı raketin önünde kısa süre bekler, oyuncu topu görüp elini hazırlar.
   pongServe(to, extra) {
-    const Q = this.pong_, P = this.pongPlace(), { U } = this, C = this.pongRules(), dir = Math.sign(P.q[to] - P.q[1 - to]);
-    Q.balls.push({ p: extra?.p ?? (P.lo + P.hi) / 2, q: extra?.q ?? P.q[1 - to] + (P.q[to] - P.q[1 - to]) * .42, vp: rnd(.12, .35) * U * (Math.random() < .5 ? -1 : 1), vq: dir * U * C.v, s: U * C.v, a: 0, by: to ? 0 : 1 });
+    const Q = this.pong_, P = this.pongPlace(), { U } = this, C = this.pongRules(), dir = Math.sign(P.q[to] - P.q[1 - to]), v = U * C.v * (extra ? 1 : this.pongPace(P));
+    Q.balls.push({ p: extra?.p ?? (P.lo + P.hi) / 2, q: extra?.q ?? P.q[1 - to] + (P.q[to] - P.q[1 - to]) * .16, hold: extra ? 0 : .7, vp: rnd(.12, .35) * v / C.v * (Math.random() < .5 ? -1 : 1), vq: dir * v, s: v, a: 0, by: to ? 0 : 1 });
   },
   // Rakete gelen elin yeri. Kaybolan el raketi oynatmaz; tuşla oynarken duran fare raketi geri çekmez.
   pongHands(hands, P) {
@@ -53,6 +56,7 @@ Object.assign(Game.prototype, {
     if (C.gifts) { if (!Q.gift && (Q.next -= dt) <= 0) Q.gift = { k: GIFTS[Q.turn++ % 3], p: rnd(P.lo + U * .15, P.hi - U * .15), q: (P.q[0] + P.q[1]) / 2, r: U * .075, born: clock }; }
     const slow = this.t < Q.ice ? .55 : 1, r = U * R;
     for (const b of Q.balls) {
+      if (b.hold > 0) { b.hold -= dt; continue; }
       const n = Math.ceil(dt * b.s / (r * .7)) || 1, d = dt * slow / n; b.a += b.vp / r * dt * .4;
       for (let k = 0; k < n && !b.dead; k++) {
         const q0 = b.q; b.p += b.vp * d; b.q += b.vq * d;
@@ -60,7 +64,7 @@ Object.assign(Game.prototype, {
         const G = Q.gift; if (G && Math.hypot(b.p - G.p, b.q - G.q) < G.r + r) this.pongGift(G, P);
         for (const i of [0, 1]) {
           const dir = Math.sign(P.q[i] - P.q[1 - i]), face = P.q[i] - dir * (r + U * .015); if (b.vq * dir <= 0 || (b.q - face) * dir < 0 || (q0 - face) * dir > r || Math.abs(b.p - Q.at[i]) > half[i] + r * .8) continue;
-          b.s = Math.min(U * C.most, b.s * C.up); const me = C.duo || !i; b.q = face;
+          b.s = Math.min(U * C.most * (C.calm ? this.pongPace(P) : 1), b.s * C.up); const me = C.duo || !i; b.q = face;
           // Robot köşeye nişan alır; sakin sürümde top oyuncunun yakınına döner.
           if (me) b.vp = clamp((b.p - Q.at[i]) / half[i] * U * .6 + Q.mv[i] * .12, -U * .9, U * .9); else if (C.calm) { const T = Math.abs(P.q[0] - P.q[1]) / b.s; b.vp = clamp((clamp(Q.at[0] + rnd(-.45, .45) * U, P.lo + r, P.hi - r) - b.p) / T, -U * .4, U * .4); } else b.vp = clamp((b.p - Q.at[1]) / half[1] * U * .45 + rnd(-.38, .38) * U, -U * .8, U * .8);
           b.vq = -dir * b.s; b.hitAt = clock; b.hitN = P.side ? 0 : Math.PI / 2; b.by = i; this.say('puck'); const at = P.at(b.p, P.q[i]); this.burst(at.x, at.y, C.duo ? TEAM[i] : i ? '#ff5a6e' : '#ffcb2e', 8, .5);
@@ -95,9 +99,9 @@ Object.assign(Game.prototype, {
       const h = P.half * (!i && Q && this.t < Q.big ? 1.6 : 1), c = C.duo ? TEAM[i] : i ? '#ff3d5a' : '#ffcb2e', at = P.at(Q ? Q.at[i] : (P.lo + P.hi) / 2, P.q[i]); x.save(); x.translate(at.x, at.y); if (P.side) x.rotate(Math.PI / 2);
       const g = x.createLinearGradient(0, -U * .02, 0, U * .02); g.addColorStop(0, '#fff'); g.addColorStop(.35, c); g.addColorStop(1, c); for (const [f, e, o] of [['#0d0a1670', .006, .012], ['#fff', .006, 0], [g, 0, 0]]) { x.fillStyle = f; x.beginPath(); x.roundRect(-h - U * e, -U * (.018 + e - o), h * 2 + U * e * 2, U * (.036 + e * 2), U * .024); x.fill(); } x.restore();
     }
-    for (const b of Q?.balls || []) { const at = P.at(b.p, b.q); drawBall(x, 'tenis', at.x, at.y, U * (R + .002), b.a, b, clock); }
+    for (const b of Q?.balls || []) { const at = P.at(b.p, b.q); if (b.hold > 0) { x.strokeStyle = '#fff'; x.lineWidth = U * .008; x.beginPath(); x.arc(at.x, at.y, U * (R + .012 + b.hold * .09), 0, TAU); x.stroke(); } drawBall(x, 'tenis', at.x, at.y, U * (R + .002), b.a, b, clock); }
     if (!Q || this.demo) return;
-    if (C.duo) for (const i of [0, 1]) { const at = P.side ? { x: W / 2 + (i ? 1 : -1) * U * .1, y: U * .14 } : { x: W - U * .1, y: mid + (i ? -1 : 1) * U * .1 }, z = 1 + Q.glow[i] * .25; x.save(); x.translate(at.x, at.y); x.scale(z, z); x.fillStyle = TEAM[i]; x.strokeStyle = Q.glow[i] ? '#fff' : INK; x.lineWidth = U * .008; x.beginPath(); x.roundRect(-U * .07, -U * .055, U * .14, U * .11, U * .04); x.fill(); x.stroke(); x.font = `800 ${U * .085}px Rubik,system-ui,sans-serif`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillStyle = '#fff'; x.fillText(Q.wins[i], 0, U * .006); x.restore(); }
+    if (C.duo) for (const i of [0, 1]) { const at = P.side ? { x: Math.min(W / 2, W - U * .98) + (i ? 1 : -1) * U * .1, y: U * .14 } : { x: W - U * .1, y: mid + (i ? -1 : 1) * U * .1 }, z = 1 + Q.glow[i] * .25; x.save(); x.translate(at.x, at.y); x.scale(z, z); x.fillStyle = TEAM[i]; x.strokeStyle = Q.glow[i] ? '#fff' : INK; x.lineWidth = U * .008; x.beginPath(); x.roundRect(-U * .07, -U * .055, U * .14, U * .11, U * .04); x.fill(); x.stroke(); x.font = `800 ${U * .085}px Rubik,system-ui,sans-serif`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillStyle = '#fff'; x.fillText(Q.wins[i], 0, U * .006); x.restore(); }
     [['big', '#ffcb2e'], ['ice', '#7dffea']].filter(([k]) => this.t < Q[k]).forEach(([k, c], n) => { const y = U * (H > W ? .235 : .2) + n * U * .032; x.fillStyle = INK; x.beginPath(); x.roundRect(U * .045, y, U * .3, U * .022, U * .011); x.fill(); x.fillStyle = c; x.beginPath(); x.roundRect(U * .049, y + U * .004, Math.max(U * .014, U * .292 * (Q[k] - this.t) / LAST), U * .014, U * .007); x.fill(); });
   },
 });

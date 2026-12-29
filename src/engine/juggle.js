@@ -19,7 +19,7 @@ Object.assign(Game.prototype, {
   kickStart() {
     // Sürümler gelmeden önceki rekor klasik sürümde kalır.
     if (this.mode?.id === 'klasik') this.best = Math.max(this.best, Game.best(Game.key('kick', null, null, this.touch)));
-    return { still: null, moved: 0, run: 0, want: 'ayak', wantAt: 0, star: null, starIn: 5, gone: [] };
+    return { still: null, moved: 0, weak: 0, run: 0, want: 'ayak', wantAt: 0, star: null, starIn: 5, gone: [] };
   },
   // Topa değen yer. lift: ayaktaki duruşa göre ne kadar kalktığı.
   kickTouch(b, f, dt, R) {
@@ -28,7 +28,8 @@ Object.assign(Game.prototype, {
     // Düz duran bacağın dizi topu durdurmaz, top önünden geçip ayağa iner; yalnızca kalkan diz vurur.
     for (const i of [25, 26]) { const lift = base.hip + S * .27 - at(i).y; if (lift > S * .05 && Math.hypot(b.x - at(i).x, b.y - at(i).y) < near + S * .02) return { part: 'diz', x: at(i).x, up: up(i), lift }; }
     if (Math.hypot(b.x - at(0).x, b.y - at(0).y) < b.r + S * .085) return { part: 'kafa', x: at(0).x, up: 0, lift: this.clock - this.kick_.moved < 1.5 ? S : 0 };
-    if (R.hands) for (const i of [19, 20]) if (Math.hypot(b.x - at(i).x, b.y - at(i).y) < near + S * .03) return { part: 'el', x: at(i).x, up: up(i), lift: 0 };
+    // Yanda sarkan el sayılmaz, yoksa top hiç ayağa inmez. Kamerasız oyuncunun elleri hep sarkıktır.
+    if (R.hands && !this.touch) for (const i of [19, 20]) if ((at(i).y < base.hip - S * .06 || up(i) > S * R.up) && Math.hypot(b.x - at(i).x, b.y - at(i).y) < near + S * .03) return { part: 'el', x: at(i).x, up: up(i), lift: 0 };
     return null;
   },
   // Kımıldamadan duranın kafasına düşen top puan vermez: el, ayak, diz ya da baş yakında yer değiştirmiş olmalı.
@@ -46,13 +47,14 @@ Object.assign(Game.prototype, {
       b.vy += G * d; b.x += b.vx * d; b.y += b.vy * d; b.a += b.vx / b.r * d * .6; if (b.x < b.r && b.vx < 0 || b.x > W - b.r && b.vx > 0) b.vx *= -.8;
       if (b.cool > 0 || b.vy < -S * .1) continue; const hit = this.kickTouch(b, (k + 1) / n, dt, R); if (!hit) continue;
       // Kaldırılan ayak ve diz topu baş hizasına yollar; duran ayak ancak zayıf sektirir ve puan vermez.
-      const real = hit.up > S * R.up || hit.lift > S * R.lift; if (real) this.kickScore(hit.part, b, Q, R);
+      // Havada kıpırdamadan bekleyen ayak da vurmuş sayılmaz. Üst üste üç zayıf sekmeden sonra top yere iner; dar ekranda duranın üstünde sonsuza dek sekiyordu.
+      const real = hit.up > S * R.up || hit.lift > S * R.lift && this.clock - Q.moved < 1.5; if (!real && Q.weak >= 3) continue; Q.weak = real ? 0 : Q.weak + 1; if (real) this.kickScore(hit.part, b, Q, R);
       const high = R.ask && Q.want === 'kafa', peak = high ? this.base.nose - S * .3 : R.soft ? this.base.nose + S * .06 : this.base.nose - S * rnd(-.12, .1), rise = Math.max(S * .2, b.y - (real || R.soft ? peak : b.y - S * .28));
       b.vy = -Math.sqrt(2 * G * rise); b.vx = high ? (hip.x - b.x) / (-b.vy / G * 1.6) : clamp((b.x - hit.x) * 1.6 + (hip.x - b.x) * .35 + rnd(-.1, .1) * S, -S * .45, S * .45); if (R.soft) b.vx *= .6;
       b.cool = .25; b.hitAt = this.clock; b.hitN = Math.PI / 2; this.burst(b.x, b.y + b.r, '#ffcb2e', real ? 12 : 4, .6); this.say('kick', 1 + Math.min(10, Q.run) * .03);
     }
     if (b.y > this.floor + b.r) {
-      b.dead = true; Q.run = 0; Q.gone.push({ kind: b.kind, r: b.r, x: b.x, y: this.floor - b.r, vx: b.vx, vy: -S * .5, a: b.a, t: 0 });
+      b.dead = true; Q.run = Q.weak = 0; Q.gone.push({ kind: b.kind, r: b.r, x: b.x, y: this.floor - b.r, vx: b.vx, vy: -S * .5, a: b.a, t: 0 });
       if (R.soft) { this.next = .7; this.say('bounce'); } else { this.next = 1.1; this.lose(); }
     }
   },

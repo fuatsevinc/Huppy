@@ -19,6 +19,8 @@ Bir oyun dört parçadan oluşur. Örnek: `kaleci`.
 
 **Kendi üç boyutlu sahnesi olan oyun** için tanıma `load: kök => import('./sahne.js').then(m => m.open(kök))` yaz. Sahne oyun ilk açılırken iner, çizimde `this.view.scene` ile kullanılır, açılamazsa boştur ve oyun düz çizimle sürmelidir. Başka oyuna geçilince `sleep()` çağrılır, büyük resimleri orada bırak. Örnek: `src/engine/germs3d.js`; elin resimleri `tools/el/` ile üretilir.
 
+**Hızlı açılış.** Oyun ekranı yalnızca o oyunun resimlerini bekler, takip dosyaları arkada iner. Oyunda kullandığın her resmi tanımdaki `art` listesine yaz; simge, `yıldız` ve `el` kendiliğinden gelir. Listede olmayan resim ilk kullanıldığında iner, o ana kadar yerinde renkli daire görünür.
+
 Öne çıkan altı oyun `src/data/catalog.js` içindeki `FEATURED` listesinden gelir; yeterince oynanma sayılınca yerlerini en çok oynananlar alır ([istatistik.md](istatistik.md)).
 
 Sayfa, menü, site haritası ve kural testi kendiliğinden oluşur. Eksik içerik `npm test` ve `npm run build` sırasında hata verir.
@@ -28,3 +30,33 @@ Oyunun arama kutusuna yazılan adını `src/i18n/aramalar.js` içine bütün dil
 ## Yakından bak
 
 Üç boyutlu resmi olan nesneler büyütülüp elle çevrilebilir (`src/engine/closeup.js`). Oyunda bunu açmak için `<kimlik>Closeups()` yöntemi yeter: o anda bakılabilecek nesnelerin listesini döndürür, `[{ name: 'h-kopek', label: 'Köpek' }]`. `name`, `tools/art/props.js` içindeki resim adıdır; `label` boş kalabilir. Bakmak cevabı ele verecekse boş liste döndür. Liste doluysa büyüteç düğmesi kendiliğinden çıkar, bakarken oyun bekler. Oyun doğrudan bir nesneyi açmak isterse `this.look = 'h-kopek'` yazar.
+
+## Hayvan hikâyeleri
+
+Sincabın hikâyeleri gibi oyunların hepsi aynı motoru kullanır: kurallar `src/engine/wild.js`, üç boyutlu görüntü `src/engine/wild3d.js`, hayvanların listesi `src/engine/wild-animals.js`. Her hayvanda on hikâye vardır, numaraları 1-1'den 2-5'e gider. Hikâye bitince sıradaki kendiliğinden gelir, canlar biterse yalnızca o hikâye baştan başlar.
+
+Yeni hayvan için:
+
+1. `wild-animals.js` içindeki `ANIMALS` listesine resimlerini ve on hikâyesini yaz. `kind` oynanıştır (topla, kaç, atla, bul, koru, kur, fırtına, kaz, saklan, son, yakala, tünel, çit, kıvrıl, balık, ulu), `air` hava ve mevsimdir; akşam ve geceler gündüz resimlerini boyar, yeni resim istemez. `place` yerdir: `yer` (orman), `dal`, `cayir` (açık, çiçekli) ya da `tunel` (yer altı). `how` oynanışın yazısını, `sense: 'ses'` karın altını koklamayı dinlemeye değiştirir.
+2. Hikâyelerin başını ve sonunu on dilde `src/i18n/yaban/<dosya>.js` içine, adlarını `play.versions.<kimlik>` içine ekle. Yazılar yalnızca o oyun açılınca iner.
+3. Sayfa, arama adı, dokunma yazısı, kart ve kapak öbür oyunlardaki gibidir. Dokunma listelerine kendiliğinden girer.
+4. Resimler Blender ile üretilir: `pip install bpy scikit-image scipy pillow`, sonra `python3 tools/yaban/yap.py [ad ...]`. Çıktı `public/yaban` içine gider. Var olan resim değişirse `wild3d.js` içindeki `?v=` sayısını artır.
+
+Her hikâyenin sonunda `src/engine/wild-end.js` on üç saniyelik bir sahne oynatır: anne ya da baba yuvaya döner, topladığını yavrularına verir, sonra sarılırlar. Hayvanda `cubs` (yuva resmindeki yavru yüzlerinin yeri) şarttır; `grown` önden büyük hayvan, `hug` varsa tek parça sarılma resmidir.
+
+`tests/yaban.test.mjs` her hikâyeyi yapay oyuncuyla, kamerayla ve dokunarak, dik ve yatık ekranda bitirir.
+
+## Gerçekçi doğa görüntüsü
+
+Örnek oyun Robot Konvoyu'dur (`src/engine/snake3d.js`): oyunun kuralları düz alanda kalır, sahne yerleri `see` (alandan ekrana) ve `aim` (parmaktan alana) ile çevirir. Çam, kaya ve dağ resimleri Blender ile üretilir: `pip install bpy numpy scipy pillow`, sonra `python3 tools/doga/kis.py <klasör>` ve `python3 tools/doga/paket.py <klasör>`. Çıktı `public/doga` içine gider. Resim değişirse `snake3d.js` içindeki `?v=` sayısını artır, `paket.py`'nin yazdığı yerleri `TREES` ve `ROCKS` satırlarına geçir.
+
+Telli Hayvanlar oyununun uzun hayvanları da Blender ile üretilir: `python3 tools/yaban/telli.py [ad ...]`. Çıktı `public/sprites/uzun-<ad>.webp` olur. Hayvan düz ve yandan çizilir, üst sıralar yürüyüş adımları, alt sıralar aynı adımların ağzı açık hâlidir. Oyun (`src/engine/crawl.js`) resmi dilimleyip gövdeyi hareket ettirir; kuyruk, orta ve baş genişlikleri `BEASTS` listesiyle aynı olmalıdır.
+
+## Maskotlu üç boyutlu oyun
+
+İlk örnek Robot koşusudur. Kurallar `src/engine/runner.js` içindedir ve görüntüyü bilmez; sahne `src/engine/runner3d.js` içindedir ve yalnızca bu oyun açılınca iner. Sahne açılamazsa oyun düz çizimle sürer.
+
+- Maskot: `src/engine/maskot3d.js`. `move(duruş, k)` gövdeyi yumuşakça o duruşa götürür, `stride(u, big)` koşu adımıdır, `face(ad)` yüzüdür. Yeni duruş `POSES` listesine yazılır.
+- Karlı dağ resimleri: `python3 tools/dag/yap.py [ad ...]`, çıktı `public/dag`. Çam, kaya, kütük ve kemer başka oyunda da kullanılabilir. Var olan resim değişirse `runner3d.js` içindeki `?v=` sayısını artır.
+- Resimlerdeki güneş soldan ve ileriden gelir (`SUN`). Sahnenin ışığı ve gölgeleri aynı yöne bakmalıdır.
+- Sahne ağır cihazda çözünürlüğünü ve gölgesini kendiliğinden düşürür.
