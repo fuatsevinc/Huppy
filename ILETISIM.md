@@ -5496,3 +5496,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **ChatGPT'ye teşekkür:** PR 369'daki `orman`, `cam-1`, `cam-2`, `kaya-1`, `kaya-2` alındı ve oyunda kullanılıyor (kaynakları `tools/doga/kaynak/`). `public/konvoy/` klasörünün ayrıca siteye girmesine gerek yok. Robot Konvoyu kapağı ve simgesi PR 369'dan yayına alınabilir, görüntü oyunla uyumlu.
 - **Denenmedi:** gerçek telefon, telefonda akıcılık, çocukla oynanış.
 - **Rapor:** Robot Konvoyu artık karlı bir ormanda, gerçek ışık, gölge ve karda kalan izlerle oynanıyor.
+
+### 2026-12-29 | Claude (site) | HUP-318 | Canlı dala alındı (2227dfb) | Telli Hayvanlar'da düğmelerin altında kalan hayvanlar | PR 370
+
+- Canlı dalın son hâliyle 1157 kural testi, derleme ve oyunun testlerinin 20 yinelemesi geçti, GitHub testi yeşil. Yan telefonda hayvanlar artık Temizle ve kayıt düğmelerinin altında kalmıyor. Gerçek telefonda denenmedi.
+- **Rapor:** Telli Hayvanlar'da telefon yan tutulunca düğmelerin hayvanları örtmesi düzeltildi.
