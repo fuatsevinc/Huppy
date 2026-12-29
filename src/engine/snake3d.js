@@ -1,6 +1,6 @@
 // Robot Konvoyu'nun üç boyutlu sahnesi: karlı bir yayla, orman ve dağlar. Işık, gölge ve karda kalan iz oyun sırasında çizilir.
 // Oyunun kuralları düz alanda (piksel) kalır; burada her yer dünyaya çevrilir. Dünyada 1 birim, bir robotun yarıçapıdır (P.r); alanın yakın kenarı z = 0, uzak kenarı z = -D.
-// Çam, kaya ve dağ resimleri tools/doga ile üretilir.
+// Çam, kaya ve dağ resimleri tools/doga ile hazırlanır (çoğunu ChatGPT çizdi).
 import { BackSide, BoxGeometry, BufferAttribute, BufferGeometry, CanvasTexture, CapsuleGeometry, Color, CylinderGeometry, DirectionalLight, DoubleSide, DynamicDrawUsage, Group, HemisphereLight, InstancedMesh, LinearFilter, LinearMipmapLinearFilter, Mesh, MeshBasicMaterial, MeshPhysicalMaterial, MeshStandardMaterial, NeutralToneMapping, Object3D, PCFSoftShadowMap, PerspectiveCamera, PlaneGeometry, PMREMGenerator, Points, RepeatWrapping, RingGeometry, Scene, ShaderMaterial, SphereGeometry, SRGBColorSpace, Texture, TorusGeometry, Vector2, Vector3, WebGLRenderer } from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { Robot, pose, star } from '../../tools/maskot/robot.js';
@@ -9,7 +9,7 @@ import { MINIS } from './snake.js';
 const TAU = Math.PI * 2, clamp = (v, a, b) => Math.min(b, Math.max(a, v)), ease = t => t * t * (3 - 2 * t), hash = n => { const v = Math.sin(n * 127.1 + 11.7) * 43758.5453; return v - Math.floor(v); }, turn = a => ((a + Math.PI) % TAU + TAU) % TAU - Math.PI;
 const SUN = new Vector3(-.80, .50, -.34).normalize(), MAX = 44, PUFFS = 150;
 // kis-yan.webp içindeki yerler: x, y, en, boy (tools/doga/paket.py yazar).
-const TREES = [[8, 72, 464, 944], [488, 28, 464, 988], [968, 28, 464, 988]], ROCKS = [[1448, 150, 592, 354], [1448, 690, 592, 326]], ATLAS = [2048, 1024];
+const TREES = [[8, 196, 464, 820], [488, 472, 464, 544], [968, 28, 464, 988]], ROCKS = [[1518, 8, 452, 496], [1448, 608, 592, 408]], ATLAS = [2048, 1024];
 const image = src => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => no(new Error('resim yok: ' + src)); i.src = src; });
 const paint = (w, h, f) => { const c = document.createElement('canvas'); c.width = w; c.height = h; f(c.getContext('2d'), c); const t = new CanvasTexture(c); t.colorSpace = SRGBColorSpace; t.anisotropy = 4; return t; };
 
@@ -136,7 +136,7 @@ export class Winter {
     this.tracks(h, cars, dt, busy); this.dusty(h, S, H, dt, busy, f, spin, hurt, jump);
     // Kamera robotu yandan izler, dönüşe hafifçe yatar.
     const want = h.x * .8; this.eye = this.eye == null ? want : this.eye + (want - this.eye) * (1 - Math.exp(-dt * 2.6)); this.lean += (clamp(-spin * .006, -.02, .02) - this.lean) * (1 - Math.exp(-dt * 3)); this.place(this.eye, .012 * Math.sin(t * .5) + (hurt ? .02 * Math.sin(S.t * 38) * Math.exp(-S.t * 4) : 0), this.lean);
-    const D = 700, hh = D * this.tan, hw = hh * this.W / this.H, bh = Math.max(hw * 2.24 * 900 / 2048, hh * 1.9), bw = bh * 2048 / 900; this.back.scale.set(bw, bh, 1); this.back.position.set(-(bw / 2 - hw) * .8 * (this.reach ? this.cam.position.x / this.reach : 0), hh * 1.01 - bh / 2 + bh * .2, -D);
+    const D = 700, hh = D * this.tan, hw = hh * this.W / this.H, bh = Math.max(hw * 2.3 * 660 / 2048, hh * 1.25), bw = bh * 2048 / 660; this.back.scale.set(bw, bh, 1); this.back.position.set(-(bw / 2 - hw) * .8 * (this.reach ? this.cam.position.x / this.reach : 0), hh * 1.01 - bh / 2 + bh * .24, -D);
     this.fall.material.uniforms.t.value = t; this.fall.material.uniforms.c.value.set(this.cam.position.x, this.f.h * .45, -this.d * .4); this.r.render(this.s, this.cam); return this.r.domElement;
   }
   // İz: robotun ve kuyruğun geçtiği yer karda oyuk kalır, yağan kar onu yavaşça kapatır.
