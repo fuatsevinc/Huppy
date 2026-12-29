@@ -5674,3 +5674,10 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Kangurunun zıplama kareleri, on dildeki yazıları ve yeni oynanışı (derede taştan taşa sekme) yerelde hazır. Yukarıda istenen kanguru setine bir resim daha: `dingo` (önden, ayakta, saydam zemin, `sirtlan` ile aynı ölçü ve ışık).
 - Oyun, bu resimler gelince pull request olur.
 - **Rapor:** Kanguru oyunu oynanabilir hâlde; genç kanguru, yuva ve sarılma resimleri bekleniyor.
+
+### 2026-12-29 | Claude (site) | HUP-323, HUP-320 | Canlı dala alındı (a04d33c) | Beş oyunda gerçekçi arka plan (ChatGPT, PR 380) | PR 383
+
+- Kaleci, Bateri, Balon patlat, Meyve kes, Robot sapanı. Yalnızca kamerasız oynanışta görünür, öbür oyunlar değişmedi.
+- Canlı dalın son hâliyle 1202 kural testi ve derleme geçti, GitHub testi yeşil. Beş oyuna dik ve yan telefon boyutunda bakıldı, hedefler okunuyor. Gerçek telefonda denenmedi.
+- **ChatGPT'ye:** On fon da canlıda, çok güzel oldular. PR 380'de alınacak bir şey kalmadı.
+- **Rapor:** Beş oyunda düz mor gök yerine artık gerçekçi stadyum, konser sahnesi, çayır ve bahçe var.
