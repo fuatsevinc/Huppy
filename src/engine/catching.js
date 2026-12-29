@@ -36,9 +36,11 @@ Object.assign(Game.prototype, {
       const q = Math.random(), bombs = this.t > (R.calm ?? 0) || this.demo;
       if (!this.demo && R.first && this.t > Q.gift && this.left > 7) { kind = GIFTS[Q.turn++ % 2]; Q.gift = this.t + rnd(...R.every); } else if (bombs && q < R.bomb) kind = 'bomba'; else if (q < R.bomb + R.star && q >= R.bomb) kind = 'yıldız';
     }
+    // Dik ekranda parça süre çubuğunun ve düğmelerin arkasından geçmez: altlarında büyüyerek belirir, oradan düşer.
+    const low = H > W * 1.3 && !this.demo, top = low ? U * .37 + r : -r;
     // Geniş ekranda sepetin üstüne parça düşmez. Dört yerden, yukarıdaki parçalara en uzak olanı seçilir: bomba meyvenin üstüne binmesin.
-    const edge = r * 1.4, from = W > H && !this.demo ? U * .43 + r : edge, high = this.items.filter(i => i.y < U * .5), free = X => Math.min(9 * W, ...high.map(i => Math.hypot(i.x - X, (i.y + r) * .7))), x = Array.from({ length: 4 }, () => rnd(from, W - edge)).sort((a, b) => free(b) - free(a))[0];
-    this.items.push({ own: true, kind, r, x, y: -r, vy: U * rnd(...R.v) * hard, a: rnd(-.5, .5), spin: rnd(-2, 2) });
+    const edge = r * 1.4, from = W > H && !this.demo ? U * .43 + r : edge, high = this.items.filter(i => i.y < top + U * .55), free = X => Math.min(9 * W, ...high.map(i => Math.hypot(i.x - X, (i.y - top) * .7))), x = Array.from({ length: 4 }, () => rnd(from, W - edge)).sort((a, b) => free(b) - free(a))[0];
+    this.items.push({ own: true, kind, r, x, y: top, ...low && { born: this.clock }, vy: U * rnd(...R.v) * hard, a: rnd(-.5, .5), spin: rnd(-2, 2) });
   },
   catch(dt, hands) {
     const { U, W, H } = this, R = this.catchRules(), Q = this.catch_ ||= this.catchStart(), hard = Math.min(2.4, 1 + this.t / R.hard); this.stars = this.mode?.stars; this.next -= dt; Q.safe -= dt;
@@ -47,10 +49,10 @@ Object.assign(Game.prototype, {
     for (const f of Q.fly) f.t += dt * 2.2; for (const f of Q.fly) if (f.t >= 1) { Q.pile.push({ kind: f.kind, x: rnd(-.32, .32), a: rnd(-.6, .6) }); if (Q.pile.length > 10) Q.pile.shift(); } Q.fly = Q.fly.filter(f => f.t < 1);
     const wanted = i => Q.list?.some(l => l.kind === i.kind && l.got < l.need);
     for (const i of this.items) {
-      if (i.dead) continue; i.y += i.vy * dt * slow; i.a += i.spin * dt * slow; if (i.y > H + i.r) { i.dead = true; continue; }
+      if (i.dead) continue; i.y += i.vy * dt * slow * this.catchGrow(i); i.a += i.spin * dt * slow; if (i.y > H + i.r) { i.dead = true; continue; }
       // Mıknatıs yakındaki meyveleri ele çeker, bombayı çekmez.
       if (on === 'mıknatıs' && i.kind !== 'bomba') { const h = real.map(h => [Math.hypot(h.c.x - i.x, h.c.y - i.y), h]).sort((a, b) => a[0] - b[0])[0]; if (h && h[0] < U * .5 && h[0] > 1) { const v = Math.min(h[0], U * 1.5 * dt); i.x += (h[1].c.x - i.x) / h[0] * v; i.y += (h[1].c.y - i.y) / h[0] * v; } }
-      if (this.popFade(i) < .4) continue; const h = real.find(h => this.touches(h, i)); if (!h) continue;
+      if (this.popFade(i) < .4 || this.catchGrow(i) < .5) continue; const h = real.find(h => this.touches(h, i)); if (!h) continue;
       if (R.list) {
         // Dokunarak oynarken yalnızca basmak sayılır. Kamerada duran ele kendiliğinden düşen yanlış meyve sayılmaz; aynı el istenen meyveye de değiyorsa o geçerlidir.
         if (this.touch && !h.tap) continue;
@@ -67,14 +69,15 @@ Object.assign(Game.prototype, {
       if (R.list && Q.list.every(l => l.got >= l.need)) { this.gain(5, W / 2, H * .4); this.confetti(); this.say('level'); this.catchFace('robot-sevinc', 2); Q.list = newList(++Q.round, Q.list.map(l => l.kind).sort().join()); Q.safe = 1.6; Q.at = this.clock; }
     }
   },
+  catchGrow(i) { return i.born === undefined ? 1 : clamp((this.clock - i.born) / .3, 0, 1); },
   catchDraw(x) {
     const { U, W, clock } = this, Q = this.catch_, put = (name, X, Y, r, a = 0) => { const s = r * 3; x.save(); x.translate(X, Y); x.rotate(a); x.drawImage(sticker(name), -s / 2, -s / 2, s, s); x.restore(); };
     if (this.over && !this.demo) return; const on = Q && clock < Q.until ? Q.power : null;
     for (const i of this.items) {
-      if (!i.own) continue; x.globalAlpha = this.demo ? 1 : this.popFade(i);
-      if (i.kind === 'bomba') { x.fillStyle = '#ff2a3c'; const a = x.globalAlpha; x.globalAlpha = a * (.28 + .14 * Math.sin(clock * 9)); x.beginPath(); x.arc(i.x, i.y, i.r * (1.42 + .1 * Math.sin(clock * 9)), 0, TAU); x.fill(); x.globalAlpha = a; }
-      else if (GIFTS.includes(i.kind)) { x.fillStyle = '#0b3a5ce0'; x.strokeStyle = '#7dffea'; x.lineWidth = i.r * .12; x.beginPath(); x.arc(i.x, i.y, i.r * 1.2, 0, TAU); x.fill(); x.stroke(); put(i.kind, i.x, i.y, i.r * .82, Math.sin(clock * 5) * .2); continue; }
-      put(i.kind, i.x, i.y, i.r, i.a);
+      if (!i.own) continue; x.globalAlpha = this.demo ? 1 : this.popFade(i); const r = i.r * this.catchGrow(i); if (r <= 0) continue;
+      if (i.kind === 'bomba') { x.fillStyle = '#ff2a3c'; const a = x.globalAlpha; x.globalAlpha = a * (.28 + .14 * Math.sin(clock * 9)); x.beginPath(); x.arc(i.x, i.y, r * (1.42 + .1 * Math.sin(clock * 9)), 0, TAU); x.fill(); x.globalAlpha = a; }
+      else if (GIFTS.includes(i.kind)) { x.fillStyle = '#0b3a5ce0'; x.strokeStyle = '#7dffea'; x.lineWidth = r * .12; x.beginPath(); x.arc(i.x, i.y, r * 1.2, 0, TAU); x.fill(); x.stroke(); put(i.kind, i.x, i.y, r * .82, Math.sin(clock * 5) * .2); continue; }
+      put(i.kind, i.x, i.y, r, i.a);
     }
     x.globalAlpha = 1; if (!Q || this.demo) return;
     if (on === 'buz') { x.fillStyle = '#9fe8ff1c'; x.fillRect(-U * .1, -U * .1, W + U * .2, this.H + U * .2); }

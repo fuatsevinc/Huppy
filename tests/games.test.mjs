@@ -464,6 +464,12 @@ test('kamerasız: poz verde elleri ve ayakları sürükleyen puan alır, dokunma
 
 // ---- yakala
 const catcher = (mode, W = 1280, H = 720, touch = false) => { const g = new Game('catch', W, H, null, { mode, touch }); g.wait = 0; g.met = true; g.next = 99; return g; };
+test('meyve yakala: dik ekranda parça göstergelerin altında belirir, geniş ekranda yukarıdan düşer', () => {
+  for (const [W, H, dik] of [[592, 1280, true], [720, 1280, true], [1280, 720, false], [960, 1280, true]]) for (const touch of [true, false]) {
+    const g = catcher('klasik', W, H, touch); for (let k = 0; k < 40; k++) { g.items = []; g.catch_ ||= g.catchStart(); g.catchSpawn(g.catchRules(), 1); const i = g.items[0]; if (dik) assert.ok(i.y - i.r >= g.U * .369, `${W}x${H}`); else assert.ok(i.y < 0); }
+    if (dik) { const i = g.items[0], y = i.y; g.clock = i.born; assert.equal(g.catchGrow(i), 0); g.clock += .4; assert.equal(g.catchGrow(i), 1); g.next = 99; g.catch(1 / 30, []); assert.ok(i.y > y); }
+  }
+});
 const palm = (x, y, more) => ({ hs: 90, l: Array.from({ length: 21 }, () => ({ x, y })), ...more });
 const dropFruit = (g, kind, x, y = 400) => { const i = { own: true, kind, r: 50, x, y, vy: 0, a: 0, spin: 0 }; g.items.push(i); return i; };
 test('yakala: meyve, yıldız ve bomba; kaybolan el ve düğmelerin altı sayılmaz', () => {
