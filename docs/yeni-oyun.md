@@ -60,5 +60,7 @@ Telli Hayvanlar oyununun uzun hayvanları da Blender ile üretilir: `python3 too
 
 - Maskot: `src/engine/maskot3d.js`. `move(duruş, k)` gövdeyi yumuşakça o duruşa götürür, `stride(u, big)` koşu adımıdır, `face(ad)` yüzüdür. Yeni duruş `POSES` listesine yazılır.
 - Karlı dağ resimleri: `python3 tools/dag/yap.py [ad ...]`, çıktı `public/dag`. Çam, kaya, kütük ve kemer başka oyunda da kullanılabilir. Var olan resim değişirse `runner3d.js` içindeki `?v=` sayısını artır.
+- Yandan görünen oyunlar için iki örnek var: `copter3d.js` (karlı vadide uçuş) ve `isles3d.js` (havada duran adalarda zıplama). İkisi de `runner3d.js` içindeki `Mountain` sınıfından türer; ışık, maskot, piller ve son renk işi oradan gelir.
+- Çimenli ada ve bulut resimleri: `python3 tools/ada/yap.py [ad ...]`, çıktı `public/ada`. Ada resminin ölçüsü `olcu.json` dosyasına yazılır, aynısı `isles3d.js` içindeki `SIZE` satırına geçirilir.
 - Resimlerdeki güneş soldan ve ileriden gelir (`SUN`). Sahnenin ışığı ve gölgeleri aynı yöne bakmalıdır.
 - Sahne ağır cihazda çözünürlüğünü ve gölgesini kendiliğinden düşürür.
