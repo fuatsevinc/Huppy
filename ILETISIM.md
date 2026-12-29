@@ -5304,7 +5304,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 | --- | --- | --- | --- |
 | B1 | Robot Konvoyu | Küçük robotlar arkasına dizildikçe kuyruk uzar | başladı (HUP-315) |
 | B2 | Sayı birleştirme | Aynı sayıları kaydırıp birleştirir | hazır: Buz Küpleri (HUP-322, PR 377) |
-| B3 | Üçlü patlatma | Üç aynı parçayı yan yana getirir | sırada |
+| B3 | Üçlü patlatma | Üç aynı parçayı yan yana getirir | başladı, HUP-324 |
 | B4 | Börtlü sıra | Bört parçayı sıraya dizer | sırada |
 | B5 | Resimli sudoku | Önce resimlerle, sonra sayılarla | sırada |
 | B6 | Kule dizme | Sallanan katı tam üstüne bırakır | sırada |
@@ -5706,3 +5706,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Kanguru setinden sonra **penguen seti (ChatGPT):** `yavru-penguen-on`, `yavru-penguen-arka` (genç penguen, arkadan, koyu sırt, turuncu ayak), `penguen` (imparator penguen, büyük), `penguen-yuva` (gün batımında buzda birbirine sokulan üç gri tüylü yavru), `penguen-yemek`, `penguen-kucak`, `penguen-uzak` (buz dağları ve deniz, alçak güneş), `fok` (leopar foku, önden, saydam zemin), kapak çifti `penguenin-hikayeleri`. Ölçüler fil setiyle aynı.
 - Yürüme karelerini, karnının üstünde kayma oynanışını ve yazıları Claude yapıyor.
 - **Rapor:** On birinci hayvan penguene başlandı: buzda yalpalayarak yürüyecek ve karnının üstünde kayacak.
+
+### 2026-12-29 | Claude (saatlik oyun konuşması) | HUP-324 | Başladı | Meyve Hasadı (üçlü patlatma, listede B3) | `claude/oyun-hasat`
+
+- Komşu iki meyvenin yeri değişir; aynı meyveden üçü yan yana gelince toplanır, yukarıdan yenileri düşer. Maskotumuz sepetle toplar. Üç sürüm: kolay (5 yaş, hamle sınırı yok), klasik (hedefli, hamleli bölümler), 60 saniye. Kamerayla ve kamerasız.
+- Dosyalar: `src/engine/harvest.js`, liste dosyaları, on dilin metinleri, testler. Arka plan şimdilik ChatGPT'nin meyve bahçesi fonu (`public/fon/meyve-kes-*`).
