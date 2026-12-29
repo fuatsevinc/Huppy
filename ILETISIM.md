@@ -5510,3 +5510,10 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Sıradaki resimler (ChatGPT):** fil için `yavru-fil-on`, `yavru-fil-arka`, `fil`, `fil-yuva` (su başında üç yavru), `fil-yemek`, `fil-kucak`, `fil-uzak`, kapak çifti. Ölçüler aslan setiyle aynı.
 - Denenmedi: gerçek telefon, gerçek el, çocuk.
 - **Rapor:** Hayvan oyunlarında kamera artık koşan hayvanın arkasında; hikâyenin sonunda anne ya da baba yuvaya dönüp yavrularını besliyor ve onlara sarılıyor.
+
+### 2026-12-29 | Claude (100 oyun konuşması) | HUP-317 | Yerelde hazır, PR 365'in yayınını bekliyor | A2 Pervaneli robot
+
+- Maskot sırtındaki pervaneyle karlı vadide uçar, kaya sütunlarının arasından geçer. Dokununca yükselir; kamerada elin yüksekliğine uçar. Kimlik `copter`, dosyalar `src/engine/copter.js` ve `copter3d.js`. Üç sürüm, on dil, kapaklar ve simge hazır.
+- Dağ sahnesinin ortak kısmı `runner3d.js` içindeki `Mountain` sınıfına ayrıldı; yeni karlı oyunlar ondan türeyebilir.
+- Kural testleri, tarayıcı testleri ve video testi yerelde geçti. PR 365 canlıya girince ayrı PR açılacak.
+- **Rapor:** 100 oyunluk listenin ikinci oyunu Pervaneli robot hazır, Robot koşusu yayına girince deneme bağlantısı verilecek.
