@@ -108,7 +108,7 @@ import { drawFront } from './hand.js';
 import { handAt } from './hand.js';
 import { Touch, TOUCH, backdrop } from './touch.js';
 import { Closeup, STEP } from './closeup.js';
-import { SITE } from '../config/site.js';
+import { SITE } from '../config/site.js'; import { openCamera, whyClosed, camNote } from './kamera.js';
 import { T, fill, nameOf, howOf, versionName } from '../i18n/oyun.js';
 import { ROOT, pageUrl } from '../scripts/root.js';
 import { adBetweenGames } from '../scripts/ads.js';
@@ -148,7 +148,7 @@ $('go').onclick = async () => {
   // İzin sorusu ekrandayken dosyalar inmeye başlar. Takip hazır olmadan oyun ekranı açılır; oyuncu sürümünü seçerken gerisi iner.
   const id = pick || 'pop', job = need(id), art = dress(id); job.catch(() => {});
   try { stream = await openCamera(); }
-  catch (e) { closeSound(); go.disabled = false; msg.textContent = camError(e); return; }
+  catch (e) { closeSound(); go.disabled = false; msg.textContent = camError(e); msg.scrollIntoView({ block: 'nearest' }); return; }
   video.srcObject = stream; await video.play().catch(() => {});
   msg.textContent = T.preparing; await art;
   shell.hidden = false; document.body.classList.add('oyunda'); msg.textContent = ''; go.disabled = false;
@@ -213,11 +213,7 @@ async function follow(id) {
   const fam = family(id); await Promise.all([once('el', () => loadHands(share)).then(h => { hands = h; }), fam && once('yüz', () => loadFaces()).then(f => { facer = f; })]);
   const n = fam ? 4 : 2; if (crowd !== n) { await hands.setOptions({ numHands: n }); crowd = n; }
 }
-function openCamera() {
-  const md = navigator.mediaDevices; if (!md) throw new Error('kamera yok');
-  return md.getUserMedia({ video: { facingMode: 'user', width: { ideal: 1280 }, height: { ideal: 720 }, frameRate: { ideal: 30 } } });
-}
-const camError = e => e.name === 'NotFoundError' ? T.camNone : e.name === 'NotReadableError' ? T.camBusy : T.camFail;
+const camError = e => { console.warn('kamera', e?.name, e?.message); return camNote(whyClosed(e), T, SITE.url ? new URL(SITE.url).host : location.host); };
 // ---- aksilik ekranı: kamera kesilince ya da oyunun dosyası inmeyince oyun durur, oyuncu nedenini ve ne yapacağını görür.
 let trouble = null, lastFrame = 0, lastTick = 0;
 function fault(title, note, label, action, other) {

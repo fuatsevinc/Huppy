@@ -1,7 +1,7 @@
 ---
 // Oyun motorunun yazıları, sayfanın dilinde. Okuyan: src/i18n/oyun.js
 import { playTexts } from '../i18n/index.js'; import { APP, APP_TEXTS } from '../i18n/uygulama.js';
-const { lang } = Astro.params, { camFail, saveFail } = APP_TEXTS[lang], text = { ...playTexts(lang), ...(APP && { camFail, saveFail }) };
+const { lang } = Astro.params, { camFail, saveFail } = APP_TEXTS[lang], text = { ...playTexts(lang), ...(APP && { camFail, saveFail, camInside: camFail, camHome: camFail, camPhone: '' }) };
 const json = JSON.stringify(text).replace(/</g, '\\u003c');
 ---
 <script is:inline type="application/json" id="metinler" set:html={json} />
