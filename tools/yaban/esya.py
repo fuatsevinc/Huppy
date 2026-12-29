@@ -124,6 +124,19 @@ def cabbage():   # bahçedeki lahana sırası
                 for q in range(k): u = p / (n - 1); v = q / (k - 1) * 2 - 1; w = Ln * .72 * math.sin(math.pi * (.12 + .80 * u)) ** .6; rr = .10 + .34 * math.sin(min(1.57, u * 2.0)) * s0 + lay * .30 * u * u; z = .05 + Ln * (u * math.sin(el) * 1.05) - lay * .10 * u * u; ruf = .035 * math.sin(v * 17 + i) * u ** 2 * (.4 + abs(v)); x0, y0 = rr * math.cos(a), rr * math.sin(a); curl = -.22 * v * v * w; V.append((c + x0 - math.sin(a) * v * w + math.cos(a) * (curl + ruf), y0 + math.cos(a) * v * w + math.sin(a) * (curl + ruf), z + ruf)); vein = math.exp(-(v / .05) ** 2) + .45 * max(0, math.sin(abs(v) * 13 - u * 11)) ** 8; col = A([.13, .27, .07]) * (1 - lay) + A([.055, .17, .065]) * lay; C.append(col * (1 + .15 * R.random()) + A([.22, .28, .14]) * vein * .6)
             mesh('yaprak', V, [(p * k + q, p * k + q + 1, p * k + k + q + 1, p * k + k + q) for p in range(n - 1) for q in range(k - 1)], A(C), m)
     rough_mesh([ball((0, 0, -.06), (1.25, .55, .16), (.09, .05, .03))], .03, painted(.95, bump=.8, scale=12), .03, 9); camera((0, -8, 1.7), (0, 0, .36), 20)
+def bee(up=.5):   # bal arısı, uçarken yandan; sürü yap.py içinde bundan dizilir
+    Y, K = (.62, .33, .05), (.035, .022, .014); Animal([ball((0, 0, .05), (.24, .23, .23), (.46, .28, .09), .07, (1, .2, .5)), ball((-.33, 0, -.02), (.145, .16, .17), (.10, .07, .045), .03, (-1, 0, .4), .02)], 24000, .006, .016, None, None, 4, .9)
+    band = lambda v, n, c: np.where((np.sin((v[:, 0] - .1) * 27) > .1)[:, None], A(Y), A(K)); rough_mesh([bone((.18, 0, .02), (.78, 0, -.20), .22, .07, Y, 0)], .010, painted(.35), 0, 9, band)
+    for s in (1, -1): sphere((-.42, s * .115, .01), .075, plain((.012, .008, .006), .08, Coat_Weight=1.), (.8, .6, 1.2))
+    rough_mesh([q for s in (1, -1) for q in (bone((-.42, s * .05, .10), (-.62, s * .10, .20), .013, .010, K, 0), bone((-.05, s * .12, -.14), (-.10, s * .20, -.36), .022, .014, K, 0), bone((.08, s * .12, -.15), (.14, s * .20, -.40), .026, .016, K, 0))], .008, painted(.4))
+    for s in (1, -1):
+        for L, w, a in ((.95, .20, .35), (.62, .15, .75)):
+            n = 14; V = []; d = A([math.sin(a), s * .55, up]); d /= np.linalg.norm(d); e = np.cross(d, [0, s, .3]); e /= np.linalg.norm(e)
+            for i in range(n):
+                for j in range(5): u = i / (n - 1); V.append(A([0, s * .1, .22]) + d * u * L + e * (j / 4 - .5) * 2 * w * math.sin(math.pi * min(1, u * .9 + .08)) ** .7)
+            mesh('kanat', V, [(i * 5 + j, i * 5 + j + 1, i * 5 + j + 6, i * 5 + j + 5) for i in range(n - 1) for j in range(4)], None, plain((.80, .74, .60), .2, Alpha=.55))
+    camera((0, -5, .5), (.05, 0, .12), 24)
+def beedown(): bee(-.35)
 def fence():   # bahçe çitinden bir parça: yıpranmış tahtalar, dibinde ot
     R = np.random.default_rng(4); parts = []
     for i in range(7):
@@ -146,4 +159,4 @@ def nest():
     m = 30000; a = R.uniform(0, 6.283, m); r = np.sqrt(R.random(m)) * 1.75; P = np.c_[r * np.cos(a), r * np.sin(a) * .9 + .2, -.16 + .22 * np.clip(r - .9, 0, 1) + R.uniform(-.08, .06, m)]; b = a + 1.57 + R.normal(0, .7, m); D = np.c_[np.cos(b), np.sin(b), R.normal(.12, .3, m)]; t = np.linspace(0, 1, 5)[None, :, None]; hairs(P[:, None] + D[:, None] * t * R.uniform(.12, .42, m)[:, None, None] + A([0, 0, -.12]) * t * t, A([.20, .115, .04]) * R.uniform(.3, 1.4, (m, 1)), np.full(m, .0065), furmat(), .5)
     sq.squirrel(True, 90000, 1).place((0, -.35, -.05), (0, 0, .06), .86); sq.squirrel(True, 70000, 2).place((-.92, .22, -.03), (0, 0, .45), .72); sq.squirrel(True, 70000, 3).place((.9, .25, -.03), (0, 0, -.4), .74)
     l = bpy.data.lights.new('i', 'SPOT'); l.energy = 5200; l.color = (1, .62, .30); l.spot_size = .55; l.shadow_soft_size = .25; o = bpy.data.objects.new('i', l); bpy.context.collection.objects.link(o); o.location = (2.6, -1.2, 5.6); o.rotation_euler = (Vector((0, -.2, .7)) - o.location).to_track_quat('-Z', 'Y').to_euler(); area((-2, -4.5, 2.2), (0, 0, .8), 95, 2, (1, .72, .5)); area((0, 2, 3.2), (0, 0, 1), 25, 1, (1, .55, .28)); camera((0, -6.0, 1.75), (0, 0, .85), 33, (5.4, 1.6))
-THINGS = dict(findik=nut, palamut=acorn, yosun=mossball, dal=twig, yaprak=oak, sise=bottle, teneke=can, kutuk=log, kaya=rock, engeldal=lowbranch, tumsek=mound, yuva=nest, bogurtlen=berry, elma=apple, cekirge=hopper, fare=mouse, tuy=plume, top=toyball, terlik=slipper, yonca=clover, havuc=carrot, kuruot=straw, yumak=fluffball, lahana=cabbage, tahta=fence)
+THINGS = dict(findik=nut, palamut=acorn, yosun=mossball, dal=twig, yaprak=oak, sise=bottle, teneke=can, kutuk=log, kaya=rock, engeldal=lowbranch, tumsek=mound, yuva=nest, bogurtlen=berry, elma=apple, cekirge=hopper, fare=mouse, tuy=plume, top=toyball, terlik=slipper, yonca=clover, havuc=carrot, kuruot=straw, yumak=fluffball, lahana=cabbage, tahta=fence, ari=bee, ari2=beedown)

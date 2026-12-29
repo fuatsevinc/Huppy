@@ -1,8 +1,8 @@
 // Hayvan hikâyelerinin listesi: her hayvanda iki dünya, her dünyada beş hikâye (1-1'den 2-5'e). Hikâyelerin yazıları src/i18n/yaban/ içindedir.
 // kind: hikâyenin oynanışı (kuralları wild.js içinde). air: hava ve mevsim. place: yer (orman), dal, cayir ya da tunel. goal: kaç iş yapınca biter.
 // how: oynanışın kendi açıklaması yerine geçen yazı, sense: karın altındakini kokusuyla mı sesiyle mi bulur (kaz), foe: bu hikâyede bakan ya da gelen hayvanlar.
-// Hayvanda treat: karın altından çıkan, prey: peşinden sıçranan, hedge: bahçede yolu kapatan sıra (hedgeH boyu), ball: tehlikede zıplamaz, top gibi kıvrılır.
-export const KINDS = ['topla', 'kac', 'atla', 'bul', 'koru', 'kur', 'firtina', 'kaz', 'saklan', 'son', 'yakala', 'tunel', 'cit', 'kivril'];
+// Hayvanda treat: karın altından çıkan, prey: peşinden sıçranan, hedge: bahçede yolu kapatan sıra (hedgeH boyu), ball: tehlikede zıplamaz, top gibi kıvrılır, fish: dereden sıçrayan.
+export const KINDS = ['topla', 'kac', 'atla', 'bul', 'koru', 'kur', 'firtina', 'kaz', 'saklan', 'son', 'yakala', 'tunel', 'cit', 'kivril', 'balik'];
 export const ANIMALS = {
   squirrel: {
     file: 'sincap', food: ['findik', 'palamut'], parts: ['yosun', 'dal', 'yaprak'], trash: ['sise', 'teneke'], hunters: ['tilki', 'sansar'], hawk: 'sahin', baby: 'sincap-on', behind: 'sincap-arka', paw: 'pati', home: 'sincap-yuva', low: 'kutuk', rock: 'kaya', high: 'engeldal', mound: 'tumsek',
@@ -30,6 +30,13 @@ export const ANIMALS = {
     stories: [
       { id: '1-1', kind: 'topla', air: 'alaca', place: 'cayir', goal: 30 }, { id: '1-2', kind: 'kivril', air: 'alaca', place: 'cayir', goal: 8 }, { id: '1-3', kind: 'cit', how: 'wild_tahta', air: 'cayirgece', place: 'cayir', goal: 14 }, { id: '1-4', kind: 'bul', air: 'cayirgece', place: 'cayir', goal: 8 }, { id: '1-5', kind: 'kac', air: 'alaca', place: 'cayir', goal: 12 },
       { id: '2-1', kind: 'kur', air: 'guz', place: 'yer', goal: 16 }, { id: '2-2', kind: 'firtina', air: 'firtina', place: 'yer', goal: 14 }, { id: '2-3', kind: 'koru', air: 'aksam', place: 'yer', goal: 14 }, { id: '2-4', kind: 'saklan', foe: ['baykus'], air: 'cayirgece', place: 'cayir', goal: 5 }, { id: '2-5', kind: 'son', air: 'alaca', place: 'cayir', goal: 24 },
+    ],
+  },
+  bear: {
+    file: 'ayi', icon: 'yaban-ayi', food: ['bogurtlen', 'petek'], parts: ['yaprak', 'kuruot', 'yosun'], trash: ['sise', 'teneke'], hunters: ['kurt', 'ayi'], hawk: 'arilar', cry: 'buzz', baby: 'yavru-ayi-on', behind: 'yavru-ayi-arka', paw: 'ayi-pati', home: 'ayi-yuva', low: 'kutuk', rock: 'kaya', high: 'engeldal', mound: 'tumsek', treat: 'palamut', fish: 'somon',
+    stories: [
+      { id: '1-1', kind: 'topla', air: 'dag', place: 'cayir', goal: 30 }, { id: '1-2', kind: 'balik', air: 'dag', place: 'cayir', goal: 12 }, { id: '1-3', kind: 'kac', how: 'wild_ari', air: 'bahar', place: 'yer', goal: 12 }, { id: '1-4', kind: 'atla', how: 'wild_dere', air: 'dag', place: 'cayir', goal: 14 }, { id: '1-5', kind: 'koru', air: 'aksam', place: 'yer', goal: 14 },
+      { id: '2-1', kind: 'kur', air: 'guz', place: 'yer', goal: 16 }, { id: '2-2', kind: 'firtina', air: 'firtina', place: 'yer', goal: 14 }, { id: '2-3', kind: 'kaz', air: 'kis', place: 'yer', goal: 7 }, { id: '2-4', kind: 'saklan', foe: ['ayi'], air: 'gece', place: 'yer', goal: 5 }, { id: '2-5', kind: 'son', air: 'dag', place: 'cayir', goal: 24 },
     ],
   },
 };
