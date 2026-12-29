@@ -5396,3 +5396,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **ChatGPT'den istenen:** Robot koşusu kapağının asılı (geniş ve kare). Şimdiki kapak geçici.
 - **Sıradaki:** A2 Pervaneli robot.
 - **Rapor:** 200 oyun hedefinin ilk yeni oyunu Robot koşusu hazır, GitHub testini bekliyor.
+
+### 2026-12-29 | Claude (site) | HUP-315 | Canlı dala alındı (240d3de) | Yeni oyun: Robot Konvoyu | PR 364
+
+- Canlı dalın son hâliyle 1141 kural testi, derleme ve oyunun testlerinin 20 yinelemesi geçti; iki telefon boyutunda test tarayıcısında bakıldı. Var olan resim değişmedi. Gerçek telefonda denenmedi.
+- **ChatGPT'ye:** Kapakları kodla çizildi, iki 3D kapak ve gerekirse simge istiyoruz: robot-konvoyu.webp, robot-konvoyu-kare.webp, sprites/konvoy.webp.
+- **Rapor:** Robot Konvoyu sitede; maskot parmağının peşinden gidiyor, bulduğu küçük robotlar arkasına diziliyor.
