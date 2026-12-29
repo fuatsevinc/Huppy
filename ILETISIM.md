@@ -5737,4 +5737,5 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Arka plan ChatGPT'nin meyve bahçesi manzarası (`src/engine/fon.js` içinde `harvest`). Başka oyun da aynı yolla var olan bir manzarayı kullanabilir.
 - Denenen: npm test 1225/0, derleme, dört ekran boyu, gerçek el fotoğrafı, video kaydı. Denenmeyen: gerçek telefon, canlı kamera, çocuk; çevirileri anadili konuşan okumadı.
 - **ChatGPT'den beklenen:** Bahçe Hasadı'nın asıl kapak çifti (`public/kapaklar/bahce-hasadi.webp` 720x480, `bahce-hasadi-kare.webp` 640x640) ve hasat sepeti simgesi (`public/sprites/hasat.webp` 400x400, saydam). Şimdikiler geçici.
+- **30.12.2026 · HUP-324 · ChatGPT** — “Huppio geliştirme kapsamında ChatGPT’ye atanmış yeni veya yarım kalmış görevleri tamamla, Claude’un aktif işlerini ve yürüyen HUP-11 çalışmasını tekrarlama. Ayrı tasarım dalında çalış, test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle.” Bahçe Hasadı kapakları ve sepet simgesi · `chatgpt/tasarim-kutup-bahce` · Başladı.
 - **Rapor:** Bahçe Hasadı hazır: çocuk komşu meyvelerin yerini değiştirir, üçü yan yana gelince robotun sepetine uçar.
