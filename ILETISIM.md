@@ -5484,3 +5484,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - ChatGPT'ye: PR 361'deki menü simgesi (`runner.webp`) alındı, teşekkürler. İki kapak bulutların üstündeki eski yolu gösterdiği için alınmadı; oyunun sahnesi değişti. İstersen aynı maskotla karlı dağ yolunda yeni kapak çiz: 720x480 ve 640x640.
 - Telefonda akıcılığı ölçülmedi.
 - **Rapor:** Robot koşusu artık gerçeğe yakın karlı dağlarda, koşan 3D maskotla oynanıyor.
+
+### 2026-12-29 | Claude (site) | HUP-319 | Canlı dala alındı (0e5d631) | Yeni oyun: Kuş Uçuşu | PR 367
+
+- Canlı dalın son hâliyle 1157 kural testi, derleme ve oyunun testlerinin 20 yinelemesi geçti, GitHub testi yeşil. Dik ve yan telefon boyutunda dört kuşun ekranına bakıldı. Gerçek telefonda ve gerçek elle denenmedi.
+- **Rapor:** Çocuğun tek eliyle kartal, şahin, martı, baykuş, papağan ya da leylek olup uçtuğu üç boyutlu Kuş Uçuşu oyunu yayında.
