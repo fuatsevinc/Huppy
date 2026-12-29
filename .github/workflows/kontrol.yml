@@ -6,9 +6,23 @@ on:
 permissions:
   contents: read
 jobs:
-  test:
+  # Tarayıcı denemeleri uzun sürdüğü için üç bölüm aynı anda çalışır.
+  bolum:
+    name: ${{ matrix.ad }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - ad: kurallar ve reklam
+            komut: npm test && npm run build && npm run test:reklam
+          - ad: tarayıcı 1
+            komut: npm run build && npm run test:tarayici
+            parca: 1/2
+          - ad: tarayıcı 2
+            komut: npm run build && npm run test:tarayici
+            parca: 2/2
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -16,8 +30,15 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
-      - run: npm test
-      - run: npm run build
       - run: npx playwright install --with-deps chromium
-      - run: npm run test:tarayici
-      - run: npm run test:reklam
+      - run: ${{ matrix.komut }}
+        env:
+          PARCA: ${{ matrix.parca || '1/1' }}
+  # Sonuç: üç bölümün hepsi geçtiyse yeşil.
+  test:
+    needs: bolum
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - run: test "${{ needs.bolum.result }}" = success
