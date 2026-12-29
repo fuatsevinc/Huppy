@@ -136,10 +136,14 @@ Object.assign(Game.prototype, {
     const S = this.sling_; if (!S || this.over) return; const V = this.slingView(), { W, H } = this, t = this.clock, fin = (f, w = .05, c = INK) => { x.fillStyle = f; x.fill(); if (w) { x.strokeStyle = c; x.lineWidth = w; x.stroke(); } };
     x.save(); x.translate(V.x, V.y); x.scale(V.s, V.s); x.lineCap = x.lineJoin = 'round'; const L = -V.x / V.s - 1, Wd = W / V.s + 2, deep = (H - V.y) / V.s + 1;
     // Yer: kamerada yarı saydam bir şerit, kamerasız oyunda tepeli bir çayır.
-    if (this.touch) { for (const [c, h, q, f] of [['#3f3aa8', 2.6, .55, 1], ['#2f7fb8', 1.5, .8, 3]]) { x.fillStyle = c; x.beginPath(); x.moveTo(L, 1); for (let u = L; u < L + Wd + .4; u += .4) x.lineTo(u, -h * (.62 + .38 * Math.sin(u * q + f))); x.lineTo(L + Wd, 1); x.fill(); } }
-    x.globalAlpha = this.touch ? 1 : .45; x.fillStyle = '#2f9e58'; x.fillRect(L, 0, Wd, deep);
-    if (this.touch) for (const [c, y, f] of [['#278a4c', .9, 0], ['#1f7541', 2, 2], ['#186236', 3.3, 4]]) { x.fillStyle = c; x.beginPath(); x.moveTo(L, deep); for (let u = L; u < L + Wd + .4; u += .4) x.lineTo(u, y + .22 * Math.sin(u * .9 + f)); x.lineTo(L + Wd, deep); x.fill(); }
-    x.globalAlpha = this.touch ? 1 : .8; x.fillStyle = '#56d07c'; x.fillRect(L, 0, Wd, .16); x.globalAlpha = 1; x.strokeStyle = INK; x.lineWidth = .05; x.beginPath(); x.moveTo(L, 0); x.lineTo(L + Wd, 0); x.stroke();
+    // Manzara inmişse çayır ondadır; yalnızca kulelerin bastığı yer belli edilir.
+    if (this.view?.fon) { const g = x.createLinearGradient(0, 0, 0, .9); g.addColorStop(0, '#12381a99'); g.addColorStop(1, '#12381a00'); x.fillStyle = g; x.fillRect(L, 0, Wd, .9); x.fillStyle = '#a5dd6c'; x.fillRect(L, -.03, Wd, .07); }
+    else {
+      if (this.touch) { for (const [c, h, q, f] of [['#3f3aa8', 2.6, .55, 1], ['#2f7fb8', 1.5, .8, 3]]) { x.fillStyle = c; x.beginPath(); x.moveTo(L, 1); for (let u = L; u < L + Wd + .4; u += .4) x.lineTo(u, -h * (.62 + .38 * Math.sin(u * q + f))); x.lineTo(L + Wd, 1); x.fill(); } }
+      x.globalAlpha = this.touch ? 1 : .45; x.fillStyle = '#2f9e58'; x.fillRect(L, 0, Wd, deep);
+      if (this.touch) for (const [c, y, f] of [['#278a4c', .9, 0], ['#1f7541', 2, 2], ['#186236', 3.3, 4]]) { x.fillStyle = c; x.beginPath(); x.moveTo(L, deep); for (let u = L; u < L + Wd + .4; u += .4) x.lineTo(u, y + .22 * Math.sin(u * .9 + f)); x.lineTo(L + Wd, deep); x.fill(); }
+      x.globalAlpha = this.touch ? 1 : .8; x.fillStyle = '#56d07c'; x.fillRect(L, 0, Wd, .16); x.globalAlpha = 1; x.strokeStyle = INK; x.lineWidth = .05; x.beginPath(); x.moveTo(L, 0); x.lineTo(L + Wd, 0); x.stroke();
+    }
     // Bekleyen robotlar sapanın arkasında sıraya girer.
     const wait = S.phase === 'nişan' ? S.queue.slice(1) : S.queue; wait.forEach((k, i) => this.slingBot(x, k, REST.x - .95 - i * .62, -.29 - Math.abs(Math.sin(t * 2.4 + i * 1.3)) * .07, .28));
     for (const b of S.w.bodies) if (b.type === 'yay') this.slingSpring(x, b); else if (b.cam) this.slingGlass(x, b); else if (b.type === 'kutu') {
