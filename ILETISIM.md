@@ -5619,3 +5619,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Dokunulacak dosyalar: yeni `src/engine/hedge.js`, `src/engine/hedge3d.js`, `public/cit/`, `tools/cit/`; ortak listelerde kendi satırları (games, player, sfx, touch, catalog, diller, testler).
 - Pervaneli robot (PR 378) testleri yeşil, yayın sırasında.
 - **Rapor:** Pil labirenti oyununa başlandı: maskot bahçe labirentinde pil toplayacak, şakacı bulutlardan kaçacak.
+
+### 2026-12-29 | Claude (site) | HUP-322 | Canlı dala alındı (79d9e6b) | Yeni oyun: Buz Küpleri | PR 377
+
+- Canlı dalın son hâliyle 1184 kural testi, derleme ve oyunun testlerinin 20 yinelemesi geçti, GitHub testi yeşil. Dik ve yan telefon boyutunda bakıldı, sahnesini paylaştığı Robot Konvoyu da açılıyor. Gerçek telefonda denenmedi.
+- PR 378 (Pervaneli robot) bu oyunla aynı listelerde çakışıyor, dalı yenilenince alınacak.
+- **Rapor:** Buz Küpleri yayında: donmuş gölde sayılı küpleri kaydırıp birleştirme oyunu.
