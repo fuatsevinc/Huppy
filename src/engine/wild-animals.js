@@ -6,49 +6,49 @@
 export const KINDS = ['topla', 'kac', 'atla', 'bul', 'koru', 'kur', 'firtina', 'kaz', 'saklan', 'son', 'yakala', 'tunel', 'cit', 'kivril', 'balik', 'ulu', 'kuyruk'];
 export const ANIMALS = {
   squirrel: {
-    file: 'sincap', food: ['findik', 'palamut'], parts: ['yosun', 'dal', 'yaprak'], trash: ['sise', 'teneke'], hunters: ['tilki', 'sansar'], hawk: 'sahin', baby: 'sincap-on', behind: 'sincap-arka', paw: 'pati', home: 'sincap-yuva', cubs: [[.47, .36], [.585, .28]], low: 'kutuk', rock: 'kaya', high: 'engeldal', mound: 'tumsek',
+    file: 'sincap', run: true, food: ['findik', 'palamut'], parts: ['yosun', 'dal', 'yaprak'], trash: ['sise', 'teneke'], hunters: ['tilki', 'sansar'], hawk: 'sahin', baby: 'sincap-on', behind: 'sincap-arka', paw: 'pati', home: 'sincap-yuva', cubs: [[.47, .36], [.585, .28]], low: 'kutuk', rock: 'kaya', high: 'engeldal', mound: 'tumsek',
     stories: [
       { id: '1-1', kind: 'topla', air: 'guz', place: 'yer', goal: 30 }, { id: '1-2', kind: 'kac', air: 'guz', place: 'yer', goal: 12 }, { id: '1-3', kind: 'atla', air: 'guz', place: 'dal', goal: 14 }, { id: '1-4', kind: 'bul', air: 'guz', place: 'yer', goal: 8 }, { id: '1-5', kind: 'koru', air: 'guz', place: 'yer', goal: 14 },
       { id: '2-1', kind: 'kur', air: 'guz', place: 'yer', goal: 16 }, { id: '2-2', kind: 'firtina', air: 'firtina', place: 'yer', goal: 14 }, { id: '2-3', kind: 'kaz', air: 'kis', place: 'yer', goal: 7 }, { id: '2-4', kind: 'saklan', air: 'bahar', place: 'yer', goal: 5 }, { id: '2-5', kind: 'son', air: 'bahar', place: 'dal', goal: 24 },
     ],
   },
   fox: {
-    file: 'tilki', food: ['bogurtlen', 'elma'], parts: ['tuy', 'top', 'terlik'], trash: ['sise', 'teneke'], hunters: ['porsuk', 'vasak', 'kurt'], hawk: 'kartal', baby: 'yavru-tilki-on', behind: 'yavru-tilki-arka', paw: 'tilki-pati', home: 'tilki-yuva', grown: 'tilki', cubs: [[.38, .30], [.53, .22], [.68, .32]], low: 'kutuk', rock: 'kaya', high: 'engeldal', mound: 'tumsek', treat: 'fare', prey: 'cekirge',
+    file: 'tilki', run: true, food: ['bogurtlen', 'elma'], parts: ['tuy', 'top', 'terlik'], trash: ['sise', 'teneke'], hunters: ['porsuk', 'vasak', 'kurt'], hawk: 'kartal', baby: 'yavru-tilki-on', behind: 'yavru-tilki-arka', paw: 'tilki-pati', home: 'tilki-yuva', grown: 'tilki', cubs: [[.38, .30], [.53, .22], [.68, .32]], low: 'kutuk', rock: 'kaya', high: 'engeldal', mound: 'tumsek', treat: 'fare', prey: 'cekirge',
     stories: [
       { id: '1-1', kind: 'topla', air: 'aksam', place: 'yer', goal: 30 }, { id: '1-2', kind: 'yakala', air: 'bahar', place: 'yer', goal: 8 }, { id: '1-3', kind: 'atla', air: 'aksam', place: 'dal', goal: 14 }, { id: '1-4', kind: 'bul', air: 'gece', place: 'yer', goal: 8 }, { id: '1-5', kind: 'koru', air: 'gece', place: 'yer', goal: 14 },
       { id: '2-1', kind: 'kur', how: 'wild_oyuncak', air: 'guz', place: 'yer', goal: 16 }, { id: '2-2', kind: 'kac', air: 'guz', place: 'yer', goal: 12 }, { id: '2-3', kind: 'kaz', how: 'wild_dinle', sense: 'ses', air: 'kis', place: 'yer', goal: 7 }, { id: '2-4', kind: 'saklan', foe: ['vasak'], air: 'kisgece', place: 'yer', goal: 5 }, { id: '2-5', kind: 'son', air: 'gece', place: 'dal', goal: 24 },
     ],
   },
   rabbit: {
-    file: 'tavsan', food: ['yonca', 'havuc'], parts: ['kuruot', 'yumak'], trash: ['sise', 'teneke'], hunters: ['gelincik', 'tilki', 'sansar'], hawk: 'sahin', baby: 'yavru-tavsan-on', behind: 'yavru-tavsan-arka', paw: 'tavsan-pati', home: 'tavsan-yuva', cubs: [[.33, .29], [.47, .235], [.645, .28]], low: 'kutuk', rock: 'kaya', high: 'engeldal', mound: 'tumsek', hedge: 'lahana',
+    file: 'tavsan', run: true, food: ['yonca', 'havuc'], parts: ['kuruot', 'yumak'], trash: ['sise', 'teneke'], hunters: ['gelincik', 'tilki', 'sansar'], hawk: 'sahin', baby: 'yavru-tavsan-on', behind: 'yavru-tavsan-arka', paw: 'tavsan-pati', home: 'tavsan-yuva', cubs: [[.33, .29], [.47, .235], [.645, .28]], low: 'kutuk', rock: 'kaya', high: 'engeldal', mound: 'tumsek', hedge: 'lahana',
     stories: [
       { id: '1-1', kind: 'topla', air: 'safak', place: 'cayir', goal: 30 }, { id: '1-2', kind: 'tunel', air: 'toprak', place: 'tunel', goal: 9 }, { id: '1-3', kind: 'kac', air: 'safak', place: 'cayir', goal: 12 }, { id: '1-4', kind: 'cit', air: 'cayiraksam', place: 'cayir', goal: 14 }, { id: '1-5', kind: 'koru', how: 'wild_vur', air: 'cayiraksam', place: 'cayir', goal: 14 },
       { id: '2-1', kind: 'kur', air: 'safak', place: 'cayir', goal: 16 }, { id: '2-2', kind: 'bul', air: 'toprak', place: 'tunel', goal: 8 }, { id: '2-3', kind: 'firtina', air: 'firtina', place: 'yer', goal: 14 }, { id: '2-4', kind: 'saklan', foe: ['tilki'], air: 'cayirgece', place: 'cayir', goal: 5 }, { id: '2-5', kind: 'son', air: 'safak', place: 'cayir', goal: 24 },
     ],
   },
   hedgehog: {
-    file: 'kirpi', icon: 'yaban-kirpi', food: ['solucan', 'salyangoz'], parts: ['yaprak', 'kuruot', 'yosun'], trash: ['sise', 'teneke'], hunters: ['porsuk', 'tilki'], hawk: 'baykus', baby: 'yavru-kirpi-on', behind: 'yavru-kirpi-arka', paw: 'kirpi-pati', home: 'kirpi-yuva', cubs: [[.33, .35], [.525, .27], [.69, .35]], low: 'kutuk', rock: 'kaya', high: 'engeldal', mound: 'tumsek', hedge: 'tahta', hedgeH: 1.25, ball: true,
+    file: 'kirpi', run: true, curl: 'kirpi-top', runH: 1, icon: 'yaban-kirpi', food: ['solucan', 'salyangoz'], parts: ['yaprak', 'kuruot', 'yosun'], trash: ['sise', 'teneke'], hunters: ['porsuk', 'tilki'], hawk: 'baykus', baby: 'yavru-kirpi-on', behind: 'yavru-kirpi-arka', paw: 'kirpi-pati', home: 'kirpi-yuva', cubs: [[.33, .35], [.525, .27], [.69, .35]], low: 'kutuk', rock: 'kaya', high: 'engeldal', mound: 'tumsek', hedge: 'tahta', hedgeH: 1.25, ball: true,
     stories: [
       { id: '1-1', kind: 'topla', air: 'alaca', place: 'cayir', goal: 30 }, { id: '1-2', kind: 'kivril', air: 'alaca', place: 'cayir', goal: 8 }, { id: '1-3', kind: 'cit', how: 'wild_tahta', air: 'cayirgece', place: 'cayir', goal: 14 }, { id: '1-4', kind: 'bul', air: 'cayirgece', place: 'cayir', goal: 8 }, { id: '1-5', kind: 'kac', air: 'alaca', place: 'cayir', goal: 12 },
       { id: '2-1', kind: 'kur', air: 'guz', place: 'yer', goal: 16 }, { id: '2-2', kind: 'firtina', air: 'firtina', place: 'yer', goal: 14 }, { id: '2-3', kind: 'koru', air: 'aksam', place: 'yer', goal: 14 }, { id: '2-4', kind: 'saklan', foe: ['baykus'], air: 'cayirgece', place: 'cayir', goal: 5 }, { id: '2-5', kind: 'son', air: 'alaca', place: 'cayir', goal: 24 },
     ],
   },
   bear: {
-    file: 'ayi', icon: 'yaban-ayi', food: ['bogurtlen', 'petek'], parts: ['yaprak', 'kuruot', 'yosun'], trash: ['sise', 'teneke'], hunters: ['kurt', 'ayi'], hawk: 'arilar', cry: 'buzz', baby: 'yavru-ayi-on', behind: 'yavru-ayi-arka', paw: 'ayi-pati', home: 'ayi-yuva', grown: 'ayi', cubs: [[.32, .32], [.52, .27], [.67, .35]], low: 'kutuk', rock: 'kaya', high: 'engeldal', mound: 'tumsek', treat: 'palamut', fish: 'somon',
+    file: 'ayi', run: true, icon: 'yaban-ayi', food: ['bogurtlen', 'petek'], parts: ['yaprak', 'kuruot', 'yosun'], trash: ['sise', 'teneke'], hunters: ['kurt', 'ayi'], hawk: 'arilar', cry: 'buzz', baby: 'yavru-ayi-on', behind: 'yavru-ayi-arka', paw: 'ayi-pati', home: 'ayi-yuva', grown: 'ayi', cubs: [[.32, .32], [.52, .27], [.67, .35]], low: 'kutuk', rock: 'kaya', high: 'engeldal', mound: 'tumsek', treat: 'palamut', fish: 'somon',
     stories: [
       { id: '1-1', kind: 'topla', air: 'dag', place: 'cayir', goal: 30 }, { id: '1-2', kind: 'balik', air: 'dag', place: 'cayir', goal: 12 }, { id: '1-3', kind: 'kac', how: 'wild_ari', air: 'bahar', place: 'yer', goal: 12 }, { id: '1-4', kind: 'atla', how: 'wild_dere', air: 'dag', place: 'cayir', goal: 14 }, { id: '1-5', kind: 'koru', air: 'aksam', place: 'yer', goal: 14 },
       { id: '2-1', kind: 'kur', air: 'guz', place: 'yer', goal: 16 }, { id: '2-2', kind: 'firtina', air: 'firtina', place: 'yer', goal: 14 }, { id: '2-3', kind: 'kaz', air: 'kis', place: 'yer', goal: 7 }, { id: '2-4', kind: 'saklan', foe: ['ayi'], air: 'gece', place: 'yer', goal: 5 }, { id: '2-5', kind: 'son', air: 'dag', place: 'cayir', goal: 24 },
     ],
   },
   wolf: {
-    file: 'kurt', icon: 'yaban-kurt', food: ['kemik', 'bogurtlen'], parts: ['kemik', 'tuy', 'dal'], trash: ['sise', 'teneke'], hunters: ['ayi', 'vasak'], hawk: 'kartal', baby: 'yavru-kurt-on', behind: 'yavru-kurt-arka', paw: 'kurt-pati', home: 'kurt-yuva', grown: 'kurt', cubs: [[.39, .21], [.53, .225], [.66, .27]], low: 'kutuk', rock: 'kaya', high: 'engeldal', mound: 'tumsek', treat: 'kemik',
+    file: 'kurt', run: true, icon: 'yaban-kurt', food: ['kemik', 'bogurtlen'], parts: ['kemik', 'tuy', 'dal'], trash: ['sise', 'teneke'], hunters: ['ayi', 'vasak'], hawk: 'kartal', baby: 'yavru-kurt-on', behind: 'yavru-kurt-arka', paw: 'kurt-pati', home: 'kurt-yuva', grown: 'kurt', cubs: [[.39, .21], [.53, .225], [.66, .27]], low: 'kutuk', rock: 'kaya', high: 'engeldal', mound: 'tumsek', treat: 'kemik',
     stories: [
       { id: '1-1', kind: 'topla', air: 'kurtgece', place: 'cayir', goal: 30 }, { id: '1-2', kind: 'ulu', air: 'kurtgece', place: 'cayir', goal: 24 }, { id: '1-3', kind: 'atla', how: 'wild_dere', air: 'kis', place: 'yer', goal: 14 }, { id: '1-4', kind: 'bul', air: 'kisgece', place: 'yer', goal: 8 }, { id: '1-5', kind: 'koru', air: 'aksam', place: 'yer', goal: 14 },
       { id: '2-1', kind: 'kur', how: 'wild_oyuncak', air: 'bahar', place: 'yer', goal: 16 }, { id: '2-2', kind: 'saklan', foe: ['kunduz'], foeH: 1.15, air: 'safak', place: 'yer', goal: 5 }, { id: '2-3', kind: 'firtina', air: 'firtina', place: 'yer', goal: 14 }, { id: '2-4', kind: 'kaz', air: 'kis', place: 'yer', goal: 7 }, { id: '2-5', kind: 'son', air: 'kurtgece', place: 'cayir', goal: 24 },
     ],
   },
   deer: {
-    file: 'geyik', icon: 'yaban-geyik', food: ['mantar', 'palamut-dali'], parts: ['yaprak', 'kuruot', 'yosun'], trash: ['sise', 'teneke'], hunters: ['kurt', 'vasak'], hawk: 'kartal', baby: 'yavru-geyik-on', behind: 'yavru-geyik-arka', paw: 'geyik-pati', home: 'geyik-yuva', grown: 'geyik', cubs: [[.43, .22], [.52, .13], [.63, .22]], close: 1.55, cubH: .42, low: 'kutuk', rock: 'kaya', high: 'engeldal', mound: 'tumsek', treat: 'palamut',
+    file: 'geyik', run: true, icon: 'yaban-geyik', food: ['mantar', 'palamut-dali'], parts: ['yaprak', 'kuruot', 'yosun'], trash: ['sise', 'teneke'], hunters: ['kurt', 'vasak'], hawk: 'kartal', baby: 'yavru-geyik-on', behind: 'yavru-geyik-arka', paw: 'geyik-pati', home: 'geyik-yuva', grown: 'geyik', cubs: [[.43, .22], [.52, .13], [.63, .22]], close: 1.55, cubH: .42, low: 'kutuk', rock: 'kaya', high: 'engeldal', mound: 'tumsek', treat: 'palamut',
     stories: [
       { id: '1-1', kind: 'topla', air: 'vadi', place: 'cayir', goal: 30 }, { id: '1-2', kind: 'kuyruk', air: 'sis', place: 'yer', goal: 14 }, { id: '1-3', kind: 'atla', how: 'wild_dere', air: 'vadi', place: 'cayir', goal: 14 }, { id: '1-4', kind: 'saklan', foe: ['kurt'], air: 'bahar', place: 'yer', goal: 5 }, { id: '1-5', kind: 'koru', air: 'aksam', place: 'yer', goal: 14 },
       { id: '2-1', kind: 'kur', air: 'guz', place: 'yer', goal: 16 }, { id: '2-2', kind: 'firtina', air: 'firtina', place: 'yer', goal: 14 }, { id: '2-3', kind: 'kac', air: 'vadi', place: 'cayir', goal: 12 }, { id: '2-4', kind: 'kaz', air: 'kis', place: 'yer', goal: 7 }, { id: '2-5', kind: 'son', air: 'vadi', place: 'cayir', goal: 24 },

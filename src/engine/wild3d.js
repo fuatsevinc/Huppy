@@ -24,6 +24,7 @@ const AIR = {
   toprak: { far: 'uzak-bahar', ground: 'zemin-cayir', leaf: 'yaprakli-bahar', fog: [.045, .026, .014], sun: [.30, .18, .08], len: 15, light: [1.05, .86, .62], fall: 3, moss: 0, rays: 0, lift: 1.1 },
   kisgece: { far: 'uzak-kis', ground: 'zemin-kis', leaf: 'yaprakli-kis', fog: [.14, .20, .33], sun: [.40, .52, .74], len: 38, light: [.42, .54, .84], fall: 2, moss: 0, rays: .35, dye: [.12, .19, .36], moon: 1, veil: '#0a1638', lift: 1.05 },
 };
+const RUN = 12;
 const NOISE = `float h21(vec2 p){ p=fract(p*vec2(123.34,456.21)); p+=dot(p,p+45.32); return fract(p.x*p.y); }
   float vn(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.-2.*f); return mix(mix(h21(i),h21(i+vec2(1,0)),f.x),mix(h21(i+vec2(0,1)),h21(i+vec2(1,1)),f.x),f.y); }`;
 // Bütün yüzeyler aynı kıvrımı, sisi ve güneşi paylaşır. bend: yolun uzakta kıvrılması. shore: balık tutulan derenin iki kıyısı, z yerin düzlüğü.
@@ -37,14 +38,21 @@ const image = url => new Promise((ok, no) => { const i = new Image(); i.onload =
 const tex = (i, wrap) => { const t = new Texture(i); t.colorSpace = NoColorSpace; t.minFilter = LinearMipmapLinearFilter; t.magFilter = LinearFilter; t.anisotropy = 4; if (wrap) t.wrapS = t.wrapT = RepeatWrapping; t.needsUpdate = true; return t; };
 
 export async function open(root, A) {
-  const meadow = A.stories.some(s => s.place === 'cayir'), at = n => image(`${root}yaban/${n}.webp?v=4`), names = [...new Set([...A.food, ...A.parts, ...A.trash, ...A.hunters, A.baby, A.behind, A.paw, A.home, A.low, A.rock, A.high, A.mound, A.treat, A.prey, A.hedge, A.fish, A.grown, A.hug, ...A.stories.flatMap(s => s.foe || []), meadow && 'otlar', 'yaprak', ...[0, 1, 2, 3].map(i => `${A.hawk}-${i}`)])].filter(Boolean);
-  const [bark, barkN, words, ...pics] = await Promise.all([at('kabuk'), at('kabuk-n'), import(`../i18n/yaban/${A.file}.js`).then(m => m.default), ...names.map(at)]);
-  return new Wild(at, A, tex(bark, true), tex(barkN, true), words, Object.fromEntries(names.map((n, i) => [n, pics[i]])));
+  const meadow = A.stories.some(s => s.place === 'cayir'), at = n => image(`${root}yaban/${n}.webp?v=4`), names = [...new Set([...A.food, ...A.parts, ...A.trash, ...A.hunters, A.baby, A.behind, A.paw, A.home, A.low, A.rock, A.high, A.mound, A.treat, A.prey, A.hedge, A.fish, A.grown, A.hug, A.curl, ...A.stories.flatMap(s => s.foe || []), meadow && 'otlar', 'yaprak', ...[0, 1, 2, 3].map(i => `${A.hawk}-${i}`)])].filter(Boolean);
+  const sheet = {}, [bark, barkN, words, ...pics] = await Promise.all([at('kabuk'), at('kabuk-n'), import(`../i18n/yaban/${A.file}.js`).then(m => m.default), ...names.map(at)]);
+  if (A.run) try { runs(pics_ => Object.assign(sheet, pics_), await at(`kos-${A.file}`)); } catch (e) { console.warn(e); }
+  return new Wild(at, A, tex(bark, true), tex(barkN, true), words, { ...Object.fromEntries(names.map((n, i) => [n, pics[i]])), ...sheet });
+}
+// Koşu kareleri tek dosyada 4 × 3 durur; ayrı resimlere bölünür. Toz bulutları burada çizilir.
+function runs(put, img) {
+  const out = {}, w = img.width / 4, h = img.height / 3; for (let i = 0; i < RUN; i++) { const c = document.createElement('canvas'); c.width = w; c.height = h; c.getContext('2d').drawImage(img, i % 4 * w, (i / 4 | 0) * h, w, h, 0, 0, w, h); out['kos-' + i] = c; }
+  for (const [n, rgb] of [['toz', '176,148,108'], ['tozkar', '240,246,255']]) { const c = document.createElement('canvas'), x = c.getContext('2d'); c.width = c.height = 128; for (let i = 0; i < 26; i++) { const a = hash(i + 900) * TAU, d = hash(i + 930) * 34, X = 64 + Math.cos(a) * d, Y = 64 + Math.sin(a) * d * .8, r = 12 + hash(i + 960) * 16, g = x.createRadialGradient(X, Y, 0, X, Y, r); g.addColorStop(0, `rgba(${rgb},.34)`); g.addColorStop(1, `rgba(${rgb},0)`); x.fillStyle = g; x.fillRect(0, 0, 128, 128); } out[n] = c; }
+  put(out);
 }
 
 class Wild {
   constructor(at, A, bark, barkN, words, pics) {
-    Object.assign(this, { at, A, words, pics, airs: {}, tex: {} }); this.r = new WebGLRenderer({ antialias: true, powerPreference: 'high-performance' }); this.r.outputColorSpace = 'srgb-linear'; this.r.setClearColor(0, 1); this.cam = new PerspectiveCamera(60, 1, .08, 400); this.s = new Scene(); this.scale = 1; this.slow = 0;
+    Object.assign(this, { at, A, words, pics, airs: {}, tex: {}, runs: !!pics['kos-0'], step: 0, puffs: [] }); this.r = new WebGLRenderer({ antialias: true, powerPreference: 'high-performance' }); this.r.outputColorSpace = 'srgb-linear'; this.r.setClearColor(0, 1); this.cam = new PerspectiveCamera(60, 1, .08, 400); this.s = new Scene(); this.scale = 1; this.slow = 0;
     this.u = { bend: { value: new Vector2() }, shore: { value: new Vector3() }, run: { value: 0 }, time: { value: 0 }, bolt: { value: 0 }, fog: { value: new Vector3() }, sun: { value: new Vector3() }, light: { value: new Vector3(1, 1, 1) }, len: { value: 40 }, ground: { value: null }, leaf: { value: null }, far: { value: null }, dye: { value: new Vector3(1, 1, 1) }, moon: { value: 0 }, haze: { value: 0 }, moss: { value: 1 }, open: { value: 0 }, gaps: { value: Array.from({ length: GAPS }, () => new Vector2(-999, 0)) }, bark: { value: bark }, barkN: { value: barkN } };
     this.sky(); this.floor(); this.trees(); this.leaves(); this.branch(); this.falling(); this.rays(); if (pics.otlar) this.grass(); this.streams(); if (A.stories.some(s => s.place === 'tunel')) this.burrow(); this.things = []; this.finish();
   }
@@ -123,6 +131,16 @@ class Wild {
   put(i, o, x, y, z, h, { spin = 0, alpha = 1, shade = .5, flip = 1, wide = 0, tint = 1, floor = 0 } = {}) {
     const k = this.card(i), t = this.texOf(o); k.d.visible = shade > 0; k.c.visible = !!t; if (t) { const r = t.image.width / t.image.height, w = wide || h * r; k.pic.value = t; k.c.position.set(x, y, -z); k.c.scale.set(w * flip, h, 1); if (flip < 0) k.c.scale.x = w; k.c.rotation.y = 0; k.spin.value = spin; tint *= this.lift; k.tint.value.set(tint, tint, tint, alpha); k.d.position.set(x, floor + .03, -z); k.d.scale.set(w * .95, 1, Math.max(.4, w * .32)); } k.mark.value = 0; k.dark.value = shade * alpha; return k;
   }
+  // Oyuncunun hayvanı: koşarken on iki kareli dörtnal, dururken oturan hali. Havada ayaklar yavaşlar, yere basınca toz kalkar.
+  hero(n, g, Q, S, t) {
+    const A = this.A, dt = Math.min(.1, Math.max(0, t - (this.was ?? t))), h = A.runH || 1.32, going = Q.speed > .8, was = this.step; this.was = t; this.step += dt * Q.speed * (Q.air ? .16 : .40) * (A.pace || 1);
+    const snow = /kis|kurtgece/.test(S.air), puff = (x, y, s) => this.puffs.push({ x: x + (Math.random() - .5) * .3, y, s, t: 0, at: Q.s }); if (going && !Q.air && !Q.ball && Math.floor(this.step * 2) > Math.floor(was * 2)) puff(Q.px, Q.y + .12, .34); if (Q.land > .24) for (let i = 0; i < 4; i++) puff(Q.px + (i - 1.5) * .22, .14, .5);
+    this.puffs = this.puffs.filter(p => (p.t += dt) < .6); for (const p of this.puffs) { const u = p.t / .6; this.put(n++, snow ? 'tozkar' : 'toz', p.x, p.y + u * .22, p.at - Q.s + .05, p.s * (1 + u * 1.6), { alpha: (1 - u) * (snow ? .8 : .5), shade: 0 }); }
+    const blink = Q.safe > 0 && Math.sin(t * 26) > .3 ? .45 : 1, lean = clamp(-Q.sway * .045, -.16, .16), o = { alpha: blink, floor: 0, shade: .8 / (1 + Q.y * 1.4), tint: .92 };
+    if (Q.ball && this.pics[A.curl]) this.put(n++, A.curl, Q.px, .42 + Math.abs(Math.sin(t * 9)) * .05, 0, .86, { ...o, spin: -t * 7 }); else if (going || Q.air) this.put(n++, 'kos-' + Math.floor((this.step % 1) * RUN), Q.px, Q.y + h / 2 - .02, 0, h, { ...o, spin: lean + (Q.air ? clamp(Q.vy * -.01, -.05, .05) : 0) }); else this.put(n++, A.behind, Q.px, h * .43, 0, h * .86, { ...o, spin: Math.sin(t * 1.7) * .012 });
+    return n;
+  }
+  gallop(k) { return this.runs ? 'kos-' + Math.floor(((this.step + k) % 1) * RUN) : this.A.behind; }
   // Son geçiş: hızda kenarlar akar, köşeler kararır, renkler ısınır.
   finish() {
     this.rt = new WebGLRenderTarget(2, 2, { samples: 4 }); this.rt.texture.colorSpace = NoColorSpace; this.fast = { value: 0 }; this.hot = { value: 1 }; const q = new BufferGeometry(); q.setAttribute('position', new BufferAttribute(new Float32Array([-1, -1, 0, 3, -1, 0, -1, 3, 0]), 3));
@@ -142,9 +160,9 @@ class Wild {
     const a = this.need(S.air) || this.now; if (!a) return null; this.use(a);
     // Telefon yetişemiyorsa çözünürlük küçülür.
     if (dt > .036 && dt < .2) this.slow++; else this.slow = Math.max(0, this.slow - 2); if (this.slow > 45 && this.scale > .55) { this.scale = Math.max(.55, this.scale - .15); this.slow = 0; }
-    this.size(W, H); const u = this.u, high = S.place === 'dal', { tilt } = view(W, H), run = Q.s, e = g.wildEye(), still = Q.speed < .5; u.run.value = run; u.time.value = t; u.bolt.value = Q.bolt * (Math.sin(t * 60) > -.3 ? 1 : .3); const curve = STILL.has(S.kind) ? 0 : 1; u.bend.value.set(curve * .0034 * Math.sin(run * .021 + Q.seed) + curve * .0014 * Math.sin(run * .05), curve * (.0009 * Math.sin(run * .033 + 2) - (high ? .0006 : .0003)));
+    this.size(W, H); const u = this.u, high = S.place === 'dal', e = g.wildEye(), { tilt = view(W, H).tilt } = e, run = Q.s, still = Q.speed < .5; u.run.value = run; u.time.value = t; u.bolt.value = Q.bolt * (Math.sin(t * 60) > -.3 ? 1 : .3); const curve = STILL.has(S.kind) ? 0 : 1; u.bend.value.set(curve * .0034 * Math.sin(run * .021 + Q.seed) + curve * .0014 * Math.sin(run * .05), curve * (.0009 * Math.sin(run * .033 + 2) - (high ? .0006 : .0003)));
     const under = S.place === 'tunel' && !!this.tube, field = S.place === 'cayir'; u.open.value = field ? 1 : 0; for (const o of [this.dome, this.ground, this.trunks, this.crown, this.flakes, this.beams]) o.visible = !under; if (this.tuft) this.tuft.visible = field && AIR[S.air].ground === 'zemin-cayir'; if (this.tube) { const f = under && Q.things.filter(o => o.door && !o.done && o.at - run > .1).sort((p, q) => p.at - q.at)[0]; this.tube.visible = under; this.wall.visible = !!f; if (f) { this.wall.position.set(0, 1.4, run - f.at); this.side.value = f.side; } }
-    this.drop.value = high ? 8 : 0; this.ground.position.y = high ? -8 : 0; this.log.visible = high; const bob = still ? Math.sin(t * 1.6) * .012 : Q.air ? 0 : Math.abs(Math.sin(run * 1.15)) * .07; this.cam.position.set(e.x, e.y * (1 - .4 * clamp((Q.ball || 0) * 4, 0, 1)) + bob - (Q.land || 0) * .5, 0); this.cam.rotation.set(-tilt + (Q.jolt || 0) * .06 * Math.sin(t * 40), 0, clamp(-Q.sway * .022, -.1, .1), 'YXZ'); this.dome.position.copy(this.cam.position); this.dome.rotation.y = u.bend.value.x * 40;
+    this.drop.value = high ? 8 : 0; this.ground.position.y = high ? -8 : 0; this.log.visible = high; const bob = still ? Math.sin(t * 1.6) * .012 : Q.air ? 0 : Math.abs(Math.sin(run * 1.15)) * .07; this.cam.position.set(e.x, e.y * (1 - .4 * clamp((Q.ball || 0) * 4, 0, 1)) + bob - (Q.land || 0) * (e.z ? .15 : .5), -(e.z || 0)); this.cam.rotation.set(-tilt + (Q.jolt || 0) * .06 * Math.sin(t * 40), 0, clamp(-Q.sway * .022, -.1, .1), 'YXZ'); this.dome.position.copy(this.cam.position); this.dome.rotation.y = u.bend.value.x * 40;
     const river = S.kind === 'balik'; u.shore.value.set(-RIVER[0], -RIVER[0] - RIVER[1], river ? 1 : 0); const gaps = river ? [{ at: run + RIVER[0], len: RIVER[1] }] : Q.things.filter(o => o.k === 'gap').slice(0, GAPS); u.gaps.value.forEach((v, i) => gaps[i] ? v.set(gaps[i].at, gaps[i].len) : v.set(-999, 0)); this.water.forEach((m, i) => { const o = !high && !under && gaps[i]; m.visible = !!o; if (o) { m.position.set(0, .05, run - o.at - o.len / 2); m.scale.z = o.len; } }); this.draw(g, Q, S, t, W, H);
     this.fast.value += ((Q.phase === 'oyna' && !still ? 1 : 0) - this.fast.value) * .06; this.mid.value.set(.5 + clamp(u.bend.value.x * 30, -.15, .15), .5 + Math.tan(tilt) / Math.tan(view(W, H).fov * Math.PI / 360) / 2);
     this.r.setRenderTarget(this.rt); this.r.render(this.s, this.cam); this.r.setRenderTarget(null); this.r.render(this.post, this.flat); return this.r.domElement;
@@ -166,12 +184,13 @@ class Wild {
       else if (o.k === 'fish') { const v = o.vy / 3.4; this.put(n++, o.art, o.x, o.y + .45, z, .56, { spin: -Math.atan(v) * .8 + Math.sin(t * 17) * .10, alpha: o.out ? 1 - o.out / .5 : 1, tint: 1.1, shade: .35 }); }
       else if (o.k === 'mound') { this.put(n++, A.mound, o.x, .36, z, .78, { alpha: o.empty ? .5 : 1, shade: .35 }); if (o.open) this.put(n++, A.treat || A.food[0], o.x, .7 + .5 * Math.min(1, 1 - Q.pause), z - .1, A.treat ? .8 : .55, { shade: 0, tint: 1.15 }); }
     }
+    if (this.runs && g.wildChase()) n = this.hero(n, g, Q, S, t);
     // Yavrular: 2-4'te önden koşar, 1-4'ün ve 2-5'in sonunda bekler. Bakan tilki yolun yanından çıkar.
-    if (S.kind === 'saklan') for (let i = 0; i < 3; i++) { const hop = Q.speed > 1 ? Math.abs(Math.sin(t * 8 + i * 1.3)) * .22 : 0; this.put(n++, A.behind, (i - 1) * .85 + Math.sin(t + i) * .1, .42 + hop, 6.4 + (i % 2) * 1.1, .85, { spin: Math.sin(t * 8 + i) * .06 * (Q.speed > 1), shade: .55 }); }
+    if (S.kind === 'saklan') for (let i = 0; i < 3; i++) { const hop = Q.speed > 1 ? Math.abs(Math.sin(t * 8 + i * 1.3)) * .22 : 0; this.put(n++, Q.speed > 1 ? this.gallop(i * .31) : A.behind, (i - 1) * .85 + Math.sin(t + i) * .1, .42 + (this.runs ? 0 : hop), 6.4 + (i % 2) * 1.1, .85, { spin: Math.sin(t * 8 + i) * .06 * (Q.speed > 1), shade: .55 }); }
     if (Q.watch) { const w = Q.watch, k = clamp(Math.min(w.t / .5, (3.4 - w.t) / .4), 0, 1); this.put(n++, w.art, w.side * (W > H ? 4.2 - k * 1.7 : 3.1 - k * 1.5), .5 * (S.foeH || 1.9), 7.2, S.foeH || 1.9, { alpha: k, shade: .6, spin: Math.sin(t * 1.5) * .02 }); }
     if ((S.kind === 'bul' || S.kind === 'son') && Q.finish) this.put(n++, A.baby, 0, .62, 3.2, 1.25, { alpha: clamp((Q.finish - g.clock) < .6 ? 1 : 0, 0, 1), shade: .6 });
     if (S.kind === 'balik') { ROCKS.forEach(([x, z, h, f]) => this.put(n++, A.rock, x, h * .32, z, h, { shade: .8, tint: f })); for (const i of [-1, 1]) this.put(n++, A.behind, i * (W > H ? 1.75 : .95), .42, 3.05, .84, { shade: .5, spin: Math.sin(t * 3 + i) * .03 }); }
-    if (S.kind === 'kuyruk') { const hop = Math.abs(Math.sin(t * 5.2)); this.put(n++, A.behind, Q.guide || 0, .78 + hop * .38, 5.2, 1.5, { shade: .6 - hop * .25, spin: Math.sin(t * 5.2) * .03, tint: 1.08 }); }
+    if (S.kind === 'kuyruk') { const hop = this.runs ? 0 : Math.abs(Math.sin(t * 5.2)); this.put(n++, this.gallop(.4), Q.guide || 0, .78 + hop * .38, 5.2, 1.5, { shade: .6 - hop * .25, spin: Math.sin(t * 5.2) * .03, tint: 1.08 }); }
     if (S.kind === 'ulu') for (const i of [-1, 0, 1]) { const up = (Q.answer ? .5 + .5 * Math.sin(t * 5 + i) : (Q.howl || 0)) * .07; this.put(n++, A.behind, i * (W > H ? 1.25 : .72), .46 + up / 2 + Math.abs(i) * .02, 3.5 - Math.abs(i) * .3, .92 + up, { shade: .55, spin: Math.sin(t * 1.4 + i * 2) * .025 }); }
     if (S.kind === 'koru') for (const i of [-1, 1]) this.put(n++, A.behind, i * (W > H ? 1.5 : .85), .36, 3.3, .72, { shade: .5, spin: Math.sin(t * 3 + i) * .03 });
     for (; n < this.things.length; n++) this.things[n].c.visible = this.things[n].d.visible = false;

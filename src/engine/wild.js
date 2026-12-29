@@ -21,14 +21,16 @@ for (const id of WILD) GAMES.push({ id, icon: ANIMALS[id].icon || ANIMALS[id].fi
 const lang = () => (globalThis.document?.documentElement?.lang || 'tr').slice(0, 2), stop = Game.prototype.stop;
 // Bakış: dikey açı ve başın öne eğimi. Ekrandaki yer ile dünyadaki yer arasındaki tek hesap buradadır, sahne de bunu kullanır.
 export const view = (W, H) => ({ fov: W > H ? 60 : 74, tilt: W > H ? .1 : .13 });
-export function project(W, H, x, y, z, eye = { x: 0, y: EYE }) { const { fov, tilt } = view(W, H), f = H / 2 / Math.tan(fov * Math.PI / 360), Y = y - eye.y, c = Math.cos(tilt), n = Math.sin(tilt), d = z * c - Y * n, u = Y * c + z * n; return { x: W / 2 + (x - eye.x) * f / Math.max(.05, d), y: H / 2 - u * f / Math.max(.05, d), k: f / Math.max(.05, d), d }; }
+export function project(W, H, x, y, z, eye = { x: 0, y: EYE }) { const { fov, tilt: lean } = view(W, H), tilt = eye.tilt ?? lean, f = H / 2 / Math.tan(fov * Math.PI / 360), Y = y - eye.y; z -= eye.z || 0; const c = Math.cos(tilt), n = Math.sin(tilt), d = z * c - Y * n, u = Y * c + z * n; return { x: W / 2 + (x - eye.x) * f / Math.max(.05, d), y: H / 2 - u * f / Math.max(.05, d), k: f / Math.max(.05, d), d }; }
 
 Object.assign(Game.prototype, {
   stop() { stop.call(this); if (this.wild_) { hush(); this.wild_.talk = false; } },
   wildDef() { return ANIMALS[this.id]; },
   wildStory() { return this.wildDef().stories.find(s => s.id === this.mode.id); },
   wildText() { return this.view?.scene?.words?.[lang()]?.[this.mode.id] || ['', '']; },
-  wildEye() { const Q = this.wild_; return { x: Q.px, y: EYE + Q.y }; },
+  // Koşulan hikâyelerde kamera hayvanı arkadan izler, hayvan bütün bedeniyle görünür. Yerinde durulan hikâyelerde hayvanın gözünden bakılır.
+  wildChase() { return !!this.wildDef().run && !STILL.has(this.wildStory().kind); },
+  wildEye() { const Q = this.wild_, wide = this.W > this.H, low = this.wildStory().place === 'tunel'; return this.wildChase() ? { x: Q.px * .8, y: (low ? 1.3 : wide ? 1.55 : 1.75) + Q.y * .4, z: wide ? -2.7 : -3.3, tilt: low ? .10 : wide ? .17 : .20 } : { x: Q.px, y: EYE + Q.y }; },
   wildAt(o, dy = 0) { const Q = this.wild_; return project(this.W, this.H, o.x, (o.y || 0) + dy, o.z ?? o.at - Q.s, this.wildEye()); },
   // Yazı kartı ve ok düğmesi. Düğme kamerada altta ortadaki kayıt düğmesinden uzakta durur.
   wildCard() { if (this.wild_?.phase === 'film') { const { U, W, H } = this; return { next: { x: W - U * .11, y: H * (W > H ? .6 : .72), r: U * .065 } }; } const { U, W, H } = this, wide = W > H, w = wide ? W * .62 : W * .9, end = this.wild_?.phase === 'bitti', h = wide ? U * (end ? .3 : .36) : U * (end ? .5 : .56), x = (W - w) / 2, y = (wide ? H * (end ? .72 : .55) : H * (end ? .68 : .5)) - h / 2; return { x, y, w, h, next: { x: Math.min(x + w - U * .02, W - U * .1), y: y + h, r: U * .078 } }; },
@@ -56,13 +58,13 @@ Object.assign(Game.prototype, {
     const Q = this.wild_; if (Q.safe > 0 || Q.phase !== 'oyna') return; Q.safe = 1.8; Q.jolt = 1; this.series = 0; this.shake = .35; if (this.wildStory().id === '1-1') { this.say('bonk'); return; }   // ilk hikâyede can gitmez
     this.flash = .7; this.say('miss'); if (--this.lives <= 0) { Q.phase = 'yeniden'; Q.t = 0; }
   },
-  wildGood(o, n = 1, sound = 'catch', pitch = 0) { const Q = this.wild_, p = o ? this.wildAt(o, (o.h || .5) * .5) : { x: this.W / 2, y: this.H * .45 }, x = clamp(p.x, this.U * .12, this.W - this.U * .12), y = clamp(p.y, this.H * .28, this.H * .8); Q.got += n; this.gain(n, x, y); this.burst(x, y, '#ffd766', 12, .7); Q.combo = this.clock - (Q.goodAt ?? -9) < 2.5 ? (Q.combo || 0) + 1 : 0; Q.goodAt = this.clock; this.say(sound, pitch || 1 + Math.min(8, Q.combo) * .06); Q.reach = { x, y, t: 0 }; if (Q.got >= this.wildStory().goal) Q.finish = this.clock + .7; },
+  wildGood(o, n = 1, sound = 'catch', pitch = 0) { const Q = this.wild_, p = o ? this.wildAt(o, (o.h || .5) * .5) : { x: this.W / 2, y: this.H * .45 }, x = clamp(p.x, this.U * .12, this.W - this.U * .12), y = clamp(p.y, this.H * .28, this.H * .8); Q.got += n; this.gain(n, x, this.wildChase() ? Math.min(y, this.H * .44) : y); this.burst(x, y, '#ffd766', 12, .7); Q.combo = this.clock - (Q.goodAt ?? -9) < 2.5 ? (Q.combo || 0) + 1 : 0; Q.goodAt = this.clock; this.say(sound, pitch || 1 + Math.min(8, Q.combo) * .06); Q.reach = { x, y, t: 0 }; if (Q.got >= this.wildStory().goal) Q.finish = this.clock + .7; },
 
   wild(dt, all) {
     if (!this.wild_ || this.wild_.id !== this.mode.id) { this.wildEnter(); this.wild_.id = this.mode.id; } const Q = this.wild_, S = this.wildStory(), hands = all.filter(h => !h.lost); Q.t += dt; Q.safe = Math.max(0, Q.safe - dt); Q.jolt = Math.max(0, (Q.jolt || 0) - dt * 3); Q.bolt = Math.max(0, Q.bolt - dt * 2.4); if (Q.reach && (Q.reach.t += dt) > .35) Q.reach = null;
     if (Q.phase !== 'oyna') {
       if (Q.phase === 'film') { this.away = 0; Q.speed = 0; Q.filmT = Q.t; this.wildFilm(dt, hands); return; }
-      this.away = 0; Q.speed = Q.phase === 'anlat' && !STILL.has(S.kind) ? 1.2 : 0; Q.s += Q.speed * dt; Q.y = 0;
+      this.away = 0; Q.speed = Q.phase === 'anlat' && !STILL.has(S.kind) && !this.wildChase() ? 1.2 : 0; Q.s += Q.speed * dt; Q.y = 0;
       if (Q.phase === 'yeniden') { if (Q.t > 2.3) { this.wildEnter(); this.wild_.id = this.mode.id; this.wild_.phase = 'oyna'; hush(); } return; }
       const [a, b] = this.wildText(), long = 3.5 + (Q.phase === 'anlat' ? a : b).length * (lang() === 'ja' ? .16 : .07), hit = this.wildPick(hands, [this.wildCard().next], dt) === 0 && Q.t > .5; if (!hit && !(Q.t > long && !Q.talk) && Q.t < long * 3) return;
       if (hit) this.say('pop', .8); if (Q.phase === 'anlat') { hush(); Q.talk = false; Q.phase = 'oyna'; Q.t = 0; Q.px = 0; Q.next = Q.s + 20; Q.things = []; } else this.wildNext(); return;
@@ -222,7 +224,7 @@ Object.assign(Game.prototype, {
   wildArrow(x, X, Y, s) { const { U } = this, r = U * .06, p = 1 + .12 * Math.sin(this.clock * 14); for (const k of s ? [s] : [-1, 1]) { x.save(); x.translate(X + k * U * .13, Y); x.scale(k * p, p); x.fillStyle = '#ffd766'; x.strokeStyle = INK; x.lineWidth = U * .012; x.lineJoin = 'round'; x.beginPath(); x.moveTo(-r, -r * .35); x.lineTo(r * .1, -r * .35); x.lineTo(r * .1, -r); x.lineTo(r * 1.2, 0); x.lineTo(r * .1, r); x.lineTo(r * .1, r * .35); x.lineTo(-r, r * .35); x.closePath(); x.stroke(); x.fill(); x.restore(); } },
   // Patiler: kamerada oyuncunun ellerini izler, koşarken sırayla ileri uzanır, bir şey alınca ona uzanır.
   wildPaws(x, Q, S, scene) {
-    const curl = clamp(Math.min((CURL - (Q.ball || 0)) / .18, (Q.ball || 0) / .22), 0, 1); if (Q.ball) { this.wildQuills(x, curl); if (curl > .5) return; }
+    if (this.wildChase() && scene?.runs) return; const curl = clamp(Math.min((CURL - (Q.ball || 0)) / .18, (Q.ball || 0) / .22), 0, 1); if (Q.ball) { this.wildQuills(x, curl); if (curl > .5) return; }
     const { W, H, U } = this, art = scene?.shaded?.(this.wildDef().paw) || scene?.pics?.[this.wildDef().paw], still = STILL.has(S.kind), hs = (this.wildHands || []).filter(h => !h.lost), h = U * (W > H ? .78 : .62), run = Q.s * 1.15;
     for (const i of [0, 1]) {
       const s = i ? 1 : -1, swing = Q.air ? .9 : Math.sin(run + i * Math.PI), rest = { x: W / 2 + s * Math.min(W * .3, U * .42) - Q.sway * U * .012, y: H * (Q.air ? .74 : .9) - Math.max(0, swing) * U * .13 + (Q.speed < 1 ? U * .06 : 0) }, mine = hs.filter(q => hs.length > 1 ? (q.c.x > hs[1 - hs.indexOf(q)]?.c.x) === !!i : (q.c.x > W / 2) === !!i)[0]; let to = rest;
