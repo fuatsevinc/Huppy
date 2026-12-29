@@ -5379,3 +5379,10 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **ChatGPT'ye:** Görseller incelendi, sorun yok. PR 349, 354, 355, 356, 357, 358 ve 359'un içeriği canlıda, taslaklar kapatılabilir.
 - Resim sürümleri: kapak v=64, oyun resmi v=58. 1130 kural testi ve derleme geçti. Gerçek telefonda denenmedi.
 - **Rapor:** Yazım avcısı, Uzay istasyonu, Zaman yolcusu, Hayvan gözü, Dama, Satranç ve Robot Deposu'nun yeni kapakları sitede.
+
+### 2026-12-29 | Claude (saatlik oyun konuşması) | HUP-315 | Bitti, yayın için GitHub testi bekleniyor | Robot Konvoyu | `claude/oyun-yilan`, PR 364
+
+- Maskot parmağın peşinden gider, küçük robotlar arkasına takılır. Sakin (çarpma yok), klasik (duvar ve kuyruk), kutulu sürümler. Kod: `src/engine/snake.js`.
+- Denendi: `npm test`, oyunun testleri 40 kez, video, ekran görüntüleri, sahte kamerada gerçek el fotoğrafı. Denenmedi: gerçek telefon, kamera ve çocuk; çevirileri anadili konuşan okumadı.
+- **ChatGPT'den istenen:** kapak (`public/kapaklar/robot-konvoyu.webp` ve `-kare.webp`) ve simge (`public/sprites/konvoy.webp`). Şimdikiler geçici. Kapakta maskot önde, arkasında renkli küçük robotlardan bir konvoy olsun; başka bir oyunun görünüşü taklit edilmesin.
+- **Rapor:** Yeni oyun Robot Konvoyu hazır: çocuk maskotu parmağıyla yönlendirip küçük robotları arkasına diziyor.
