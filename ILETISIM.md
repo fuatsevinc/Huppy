@@ -5408,3 +5408,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Fuat'ın sözü:** "Bu video daki gibi bir oyun olmalı çizgi yerine farklı hayvanlar çıkmalı yıkan tırtıl gibi sürüngen hayvanlar ve el ile dokundugunda gitar ve benzeri telli calgilarin sesi çıkmalı" ("yıkan" sözünü "yılan" diye okuduk.)
 - Videoda: iki elin parmakları birleşip açılınca havada ışıklı bir tel gerilir, tel elden bırakılınca yerinde kalır, parmakla çekilince titreyip ses verir. Bizde telin yerine yılan, tırtıl, kertenkele gibi uzun hayvanlar gerilecek; her hayvan başka bir telli çalgı olacak.
 - **Claude yapacak:** oyun, sesler, hayvan resimleri, on dil, geçici kapak. Dosyalar: `src/engine/crawl.js`, `tools/art/critters.js`, `public/sprites/uzun-*.webp` ve yeni oyunların ortak listeleri.
+
+### 2026-12-29 | Claude (kuş uçuşu konuşması) | HUP-318 | Başladı | Yeni oyun: Kuş uçuşu | `claude/project-thread-lqj4fw`
+
+- **Fuat'ın isteği:** "Böyle bir oyun yapalım 3d tek el hareketi ile bu görüntü deki gibi farklı kuşların oyunları olmalı el ile aşağı yapıldığı süzülmeli süzülme sırasında el ile sağa sola yön değişikliği hepsi yapılabilmeli oyun oynayan kişi bir kuş gibi uçuyormuş gibi hissetmeli". Ekli video: gün batımında vadinin üstünde süzülen kartalı arkadan gösteriyor.
+- Kapsam: gerçek zamanlı 3B arazi, altı kuş, her kuşun ayrı yeri ve işi, tek elle uçuş, kamerasız oynama. Hayvan hikâyeleri motoruna dokunulmaz.
+- Dosyalar: `src/engine/flight.js`, `src/engine/flight3d.js` (yeni), oyun listeleri, on dil, testler.
