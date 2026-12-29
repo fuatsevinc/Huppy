@@ -3,8 +3,8 @@
 // how: oynanışın kendi açıklaması yerine geçen yazı, sense: karın altındakini kokusuyla mı sesiyle mi bulur (kaz), foe: bu hikâyede bakan ya da gelen hayvanlar, foeH: bakanın boyu.
 // Son sahne (wild-end.js): cubs yuva resmindeki yavru yüzleri, eyes gözleri, beside büyüğün yavrulara uzaklığı, big boyu, close: yüzler resimde küçükse yaklaşma, sky: yuva açıktaysa üstünün rengi.
 // feed ve hug: <ad>-yemek ve <ad>-kucak resimlerindeki başlar [soldan, üstten, yarıçap], yavrular önce, büyük en sonda; feedEyes büyüğün gözleri.
-// Hayvanda treat: karın altından çıkan, prey: peşinden sıçranan, hedge: bahçede yolu kapatan sıra (hedgeH boyu), ball: tehlikede zıplamaz, top gibi kıvrılır, fish: dereden sıçrayan.
-export const KINDS = ['topla', 'kac', 'atla', 'bul', 'koru', 'kur', 'firtina', 'kaz', 'saklan', 'son', 'yakala', 'tunel', 'cit', 'kivril', 'balik', 'ulu', 'kuyruk'];
+// Hayvanda treat: karın altından çıkan, prey: peşinden sıçranan, hedge: bahçede yolu kapatan sıra (hedgeH boyu), ball: tehlikede zıplamaz, top gibi kıvrılır, fish: dereden sıçrayan, flat: ağaçların tepesi savanadaki gibi yassı, tufts: çayırdaki otların resmi.
+export const KINDS = ['topla', 'kac', 'atla', 'bul', 'koru', 'kur', 'firtina', 'kaz', 'saklan', 'son', 'yakala', 'tunel', 'cit', 'kivril', 'balik', 'ulu', 'kuyruk', 'kukre'];
 export const ANIMALS = {
   squirrel: {
     file: 'sincap', run: true, food: ['findik', 'palamut'], parts: ['yosun', 'dal', 'yaprak'], trash: ['sise', 'teneke'], hunters: ['tilki', 'sansar'], hawk: 'sahin', baby: 'sincap-on', behind: 'sincap-arka', paw: 'pati', home: 'sincap-yuva', big: .31, beside: .14, cubs: [[.47, .36], [.585, .28]], eyes: [[[.447, .336]], [[.533, .244], [.613, .265]]], feed: [[.366, .516, .055], [.47, .429, .055], [.6, .279, .095]], hug: [[.456, .456, .06], [.57, .42, .06], [.52, .255, .115]], feedEyes: [[.591, .3135, .01]], low: 'kutuk', rock: 'kaya', high: 'engeldal', mound: 'tumsek',
@@ -53,6 +53,13 @@ export const ANIMALS = {
     stories: [
       { id: '1-1', kind: 'topla', air: 'vadi', place: 'cayir', goal: 30 }, { id: '1-2', kind: 'kuyruk', air: 'sis', place: 'yer', goal: 14 }, { id: '1-3', kind: 'atla', how: 'wild_dere', air: 'vadi', place: 'cayir', goal: 14 }, { id: '1-4', kind: 'saklan', foe: ['kurt'], air: 'bahar', place: 'yer', goal: 5 }, { id: '1-5', kind: 'koru', air: 'aksam', place: 'yer', goal: 14 },
       { id: '2-1', kind: 'kur', air: 'guz', place: 'yer', goal: 16 }, { id: '2-2', kind: 'firtina', air: 'firtina', place: 'yer', goal: 14 }, { id: '2-3', kind: 'kac', air: 'vadi', place: 'cayir', goal: 12 }, { id: '2-4', kind: 'kaz', air: 'kis', place: 'yer', goal: 7 }, { id: '2-5', kind: 'son', air: 'vadi', place: 'cayir', goal: 24 },
+    ],
+  },
+  lion: {
+    file: 'aslan', run: true, icon: 'yaban-aslan', flat: true, tufts: 'otlar-savan', food: ['et', 'yumurta'], parts: ['kuruot', 'dal', 'tuy'], trash: ['sise', 'teneke'], hunters: ['sirtlan'], hawk: 'kartal', baby: 'yavru-aslan-on', behind: 'yavru-aslan-arka', paw: 'aslan-pati', home: 'aslan-yuva', cubs: [[.395, .265], [.507, .19], [.635, .275]], eyes: [[[.3752, .2739], [.426, .2462]], [[.4786, .2138], [.5334, .2019]], [[.606, .3037], [.6568, .274]]], sky: [.80, .74, .50], close: 1.35, feed: [[.37, .57, .062], [.5, .525, .062], [.63, .585, .062], [.544, .315, .1]], hug: [[.38, .555, .05], [.5, .555, .05], [.576, .525, .05], [.464, .345, .11]], low: 'kutuk', rock: 'kaya-savan', high: 'engeldal', mound: 'tumsek', prey: 'kelebek',
+    stories: [
+      { id: '1-1', kind: 'topla', air: 'savan', place: 'cayir', goal: 30 }, { id: '1-2', kind: 'kukre', air: 'savan', place: 'cayir', goal: 14 }, { id: '1-3', kind: 'yakala', how: 'wild_kelebek', air: 'savan', place: 'cayir', goal: 8 }, { id: '1-4', kind: 'saklan', foe: ['sirtlan'], air: 'savan', place: 'cayir', goal: 5 }, { id: '1-5', kind: 'koru', air: 'savangece', place: 'cayir', goal: 14 },
+      { id: '2-1', kind: 'kur', air: 'savan', place: 'cayir', goal: 16 }, { id: '2-2', kind: 'atla', how: 'wild_dere', air: 'savan', place: 'cayir', goal: 14 }, { id: '2-3', kind: 'firtina', air: 'savanyagmur', place: 'cayir', goal: 14 }, { id: '2-4', kind: 'bul', air: 'savangece', place: 'cayir', goal: 8 }, { id: '2-5', kind: 'son', air: 'savan', place: 'cayir', goal: 24 },
     ],
   },
 };

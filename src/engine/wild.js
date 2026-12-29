@@ -11,9 +11,10 @@ const mix = a => { const b = [...a]; for (let i = b.length - 1; i > 0; i--) { co
 export const EYE = .95, LANES = [-1.25, 0, 1.25], SPEED = 5.4, WAVE = 11, AHEAD = 62;
 const SIDE = 1.75, HOP = 4.7, FALL = 11, PICK = .4, CURL = 1.5;
 // Yerinde durulan hikâyelerde oyuncu koşmaz, eliyle işaret eder.
-export const RIVER = [3.9, 9], STILL = new Set(['koru', 'kaz', 'balik', 'ulu']);
+export const RIVER = [3.9, 9], STILL = new Set(['koru', 'kaz', 'balik', 'ulu', 'kukre']);
 // Uluma: sesin yükselip alçalması (0 alçak, 1 yüksek). Her satır sürünün bir seslenişidir.
 const HOWLS = [[.2, .5, .8, .85, .6, .3], [.3, .6, .9, .7, .7, .4], [.85, .8, .6, .5, .3, .15], [.5, .85, .5, .85, .6, .3], [.15, .3, .5, .7, .85, .9]], BEAT = .55, REST = 1.7, RUNUP = 2.7;
+export const ROAR = 9.5;   // kükremenin yettiği uzaklık
 // Her iş kaç puan: en çok puan, hedef artı kalan canların ikişer puanıdır.
 export const starsOf = s => { const top = s.goal + 6; return [Math.ceil(s.goal * .5), s.goal, top - 1]; };
 for (const id of WILD) GAMES.push({ id, icon: ANIMALS[id].icon || ANIMALS[id].file, lives: 3, plain: true, load: root => import('./wild3d.js').then(m => m.open(root, ANIMALS[id])), modes: ANIMALS[id].stories.map(s => ({ id: s.id, how: s.how || 'wild_' + s.kind, stars: starsOf(s) })) });
@@ -37,7 +38,7 @@ Object.assign(Game.prototype, {
   // Koru: hayvanın yaklaştığı yer. Kaz: üç ya da dört kar yığını.
   wildTargets() { const Q = this.wild_; if (!Q || Q.phase !== 'oyna') return []; return Q.things.filter(o => o.tap && !o.done).map(o => { const p = this.wildAt(o, (o.h || 1) * .5); return { o, x: p.x, y: p.y, r: Math.max(this.U * .1, p.k * (o.h || 1) * .55) }; }); },
   wildSpots() { const Q = this.wild_; return !Q ? [] : Q.phase === 'oyna' ? this.wildTargets() : [this.wildCard().next]; },
-  wildSteers() { const Q = this.wild_, k = this.wildStory().kind; return !!Q && Q.phase === 'oyna' && (!STILL.has(k) || k === 'ulu'); },
+  wildSteers() { const Q = this.wild_, k = this.wildStory().kind; return !!Q && Q.phase === 'oyna' && (!STILL.has(k) || k === 'ulu' || k === 'kukre'); },
 
   wildEnter() {
     const S = this.wildStory(); this.wild_ = { phase: 'anlat', t: 0, s: 0, px: 0, y: 0, vy: 0, air: false, hopAt: -9, armed: true, things: [], next: 20, wave: 0, got: 0, safe: 0, pawAt: [null, null], reach: null, held: null, lock: null, talk: false, sway: 0, still: 0, watch: null, bolt: 0, seed: Math.random() * 100, lane: 1 };
@@ -130,6 +131,20 @@ Object.assign(Game.prototype, {
     for (const n of Q.notes) { if ((n.t -= dt) > 0) continue; n.done = true; const at = this.wildNote(n); if (Math.abs(n.v - Q.howl) < (this.touch ? .17 : .22)) { this.wildGood(null, 1, 'howl', .8 + n.v * .6); Q.reach = null; this.burst(at.x, at.y, '#cfe6ff', 12, .6); Q.sung = (Q.sung || 0) + 1; } if (n.last) { if (Q.sung > 2) { this.say('pack', .9); Q.answer = 1.6; } Q.sung = 0; } }
     Q.answer = Math.max(0, (Q.answer || 0) - dt); Q.notes = Q.notes.filter(n => !n.done);
   },
+  // Kükreme: sırtlanlar birlikte yaklaşır. El kalkınca aslan kükrer, yakındakilerin hepsi kaçar. Soluk iki kükreme arasında dolar.
+  wild_kukre(dt, hands, S) {
+    const Q = this.wild_, { H } = this, on = Q.things.filter(o => o.k === 'foe' && !o.done), left = S.goal - Q.got; Q.breath = Math.min(1, (Q.breath ?? 1) + dt / 1.1); Q.roar = Math.max(0, (Q.roar || 0) - dt); Q.spawn = (Q.spawn ?? .8) - dt;
+    if (!on.length && Q.spawn <= 0) { const n = Math.min(3, left, 1 + Q.wave / 2 | 0), at = mix([-1, 0, 1]).slice(0, Math.max(1, n)); Q.wave++; for (const l of at) this.wildPut({ k: 'foe', art: pick(this.wildDef().hunters), lane: l, x: l * 2.4, x0: l * 2.4, z: 17, y: 0, y0: 0, h: 1.6, t: -Math.random() * .5 }); }
+    for (const o of on) { o.t += dt; const u = clamp(o.t / Math.max(3.6, 5.6 - Q.wave * .16), 0, 1); o.z = 17 - u * 14; o.x = o.x0 * (1 - u * .55); if (u >= 1) { o.done = o.t; o.fled = true; this.wildHurt(); Q.spawn = 1; } }
+    const up = hands.some(h => (this.touch ? h.l[8].y : h.c.y) < H * .36) || this.arrow?.y < 0; if (!up) Q.armed = true;
+    if (up && Q.armed && Q.breath >= 1) { Q.armed = false; Q.breath = 0; Q.roar = 1; this.shake = .3; this.say('roar'); for (const o of on) if (o.z < ROAR) { o.done = 1; o.fled = true; this.wildGood(o, 1, 'catch'); Q.reach = null; Q.spawn = .9; } }
+    for (const o of Q.things) if (o.fled) { o.out = (o.out || 0) + dt; o.z += dt * 10; o.x += Math.sign(o.x || 1) * dt * 6; if (o.out > .9) o.gone = true; }
+  },
+  // Kükremenin halkaları ve soluk göstergesi.
+  wildRoarSigns(x, Q) {
+    const { W, H, U } = this, X = W / 2, Y = H * .8; x.save(); x.lineCap = 'round'; if (Q.roar) for (let i = 0; i < 4; i++) { const u = clamp((1 - Q.roar) * 1.5 - i * .14, 0, 1); if (!u || u >= 1) continue; x.globalAlpha = (1 - u) * .85; x.strokeStyle = '#ffe3a0'; x.lineWidth = U * .03 * (1 - u) + 1; x.beginPath(); x.ellipse(X, Y - u * H * .28, U * (.12 + u * .8), U * (.05 + u * .30), 0, Math.PI * 1.04, Math.PI * 1.96); x.stroke(); }
+    x.globalAlpha = 1; const full = (Q.breath ?? 1) >= 1, r = U * .055 * (full ? 1 + .06 * Math.sin(this.clock * 7) : 1), Y2 = H - U * .16; x.lineWidth = U * .02; x.strokeStyle = '#1c1430a0'; x.beginPath(); x.arc(X, Y2, r, 0, TAU); x.stroke(); x.strokeStyle = full ? '#ffd766' : '#ffffffd0'; x.lineWidth = U * .012; x.beginPath(); x.arc(X, Y2, r, -TAU / 4, -TAU / 4 + TAU * (Q.breath ?? 1)); x.stroke(); x.restore();
+  },
   wildNote({ v, t }) { const { W, H } = this, x0 = W * .27; return { x: x0 + (W * 1.04 - x0) * Math.max(0, t) / RUNUP, y: H * (.72 - .42 * v) }; },
   wildHowl(x, Q) {
     const { U } = this, N = (Q.notes || []).map(n => ({ ...this.wildNote(n), n })), me = this.wildNote({ v: Q.howl ?? .5, t: 0 }); x.save(); x.lineCap = x.lineJoin = 'round';
@@ -218,6 +233,7 @@ Object.assign(Game.prototype, {
     else if (S.kind === 'tunel' && Q.wave < 6 && Q.t < 9) say(T.wildLight, '#fff'); else if (S.kind === 'bul' && Q.wave < 5 && Q.t < 9) say(T.wildTracks, '#fff');
     if (S.kind === 'kuyruk' && Q.t < 7) say(T.wildTail, '#fff');
     if (S.kind === 'ulu') { this.wildHowl(x, Q); if (Q.answer) say(T.wildPack, '#cfe6ff'); }
+    if (S.kind === 'kukre') { this.wildRoarSigns(x, Q); if (Q.breath >= 1 && Q.things.some(o => o.k === 'foe' && !o.done && o.z < ROAR)) say(T.wildRoar, '#ffd766'); }
     if (S.kind === 'koru' || S.kind === 'balik') for (const p of this.wildTargets()) { const hold = Q.held?.key === p.o ? Q.held.t / PICK : 0; x.strokeStyle = '#ffffffb0'; x.lineWidth = U * .006; x.beginPath(); x.arc(p.x, p.y, p.r, 0, TAU); x.stroke(); if (hold) { x.strokeStyle = '#ffd766'; x.lineWidth = U * .014; x.beginPath(); x.arc(p.x, p.y, p.r, -TAU / 4, -TAU / 4 + TAU * hold); x.stroke(); } }
     if (S.kind === 'kaz') for (const { o, x: X, y: Y, r } of this.wildTargets()) { if (Q.scent && o.good && S.sense === 'ses') for (let i = 0; i < 4; i++) { const u = (this.clock * .8 + i / 4) % 1; x.globalAlpha = Math.sin(u * Math.PI) * .9; x.lineCap = 'round'; x.beginPath(); x.arc(X, Y, r * (.35 + u * 1.5), -TAU / 4 - .8, -TAU / 4 + .8); x.strokeStyle = INK; x.lineWidth = U * .022; x.stroke(); x.strokeStyle = '#3fc8ff'; x.lineWidth = U * .012; x.stroke(); } else if (Q.scent && o.good) for (let i = 0; i < 26; i++) { const u = (this.clock * .55 + i / 26) % 1, a = u * 9 + i * .2; x.globalAlpha = Math.sin(u * Math.PI) * .9; x.fillStyle = '#ffdf7a'; x.beginPath(); x.arc(X + Math.sin(a) * r * .35 * (.4 + u), Y - u * r * 2, U * .008, 0, TAU); x.fill(); } x.globalAlpha = 1; if (Q.held?.key === o) { x.strokeStyle = '#ffd766'; x.lineWidth = U * .014; x.beginPath(); x.arc(X, Y, r, -TAU / 4, -TAU / 4 + TAU * Q.held.t / PICK); x.stroke(); } }
   },
@@ -228,7 +244,7 @@ Object.assign(Game.prototype, {
     const { W, H, U } = this, art = scene?.shaded?.(this.wildDef().paw) || scene?.pics?.[this.wildDef().paw], still = STILL.has(S.kind), hs = (this.wildHands || []).filter(h => !h.lost), h = U * (W > H ? .78 : .62), run = Q.s * 1.15;
     for (const i of [0, 1]) {
       const s = i ? 1 : -1, swing = Q.air ? .9 : Math.sin(run + i * Math.PI), rest = { x: W / 2 + s * Math.min(W * .3, U * .42) - Q.sway * U * .012, y: H * (Q.air ? .74 : .9) - Math.max(0, swing) * U * .13 + (Q.speed < 1 ? U * .06 : 0) }, mine = hs.filter(q => hs.length > 1 ? (q.c.x > hs[1 - hs.indexOf(q)]?.c.x) === !!i : (q.c.x > W / 2) === !!i)[0]; let to = rest;
-      if (mine && (!this.touch || still) && S.kind !== 'ulu') to = this.touch ? mine.l[8] : mine.c; if (Q.reach && (Q.reach.x > W / 2) === !!i && !(mine && !this.touch)) { const u = Math.sin(Q.reach.t / .35 * Math.PI); to = { x: to.x + (Q.reach.x - to.x) * u * .8, y: to.y + (Q.reach.y - to.y) * u * .8 }; }
+      if (mine && (!this.touch || still) && S.kind !== 'ulu' && S.kind !== 'kukre') to = this.touch ? mine.l[8] : mine.c; if (Q.reach && (Q.reach.x > W / 2) === !!i && !(mine && !this.touch)) { const u = Math.sin(Q.reach.t / .35 * Math.PI); to = { x: to.x + (Q.reach.x - to.x) * u * .8, y: to.y + (Q.reach.y - to.y) * u * .8 }; }
       const p = Q.pawAt[i] ||= { ...rest }; p.x += (to.x - p.x) * .45; p.y += (to.y - p.y) * .45; if (!art) { x.fillStyle = '#b5581c'; x.beginPath(); x.ellipse(p.x, p.y + U * .1, U * .07, U * .16, 0, 0, TAU); x.fill(); continue; }
       const w = h * art.width / art.height, a = clamp((p.x - (W / 2 + s * W * .3)) / W, -.4, .4) * 1.1 + s * -.10, l = Math.max(h, (H - p.y + U * .22) / .97); x.save(); x.translate(p.x, p.y); x.rotate(a); x.scale(-s, 1); const cut = .45; x.drawImage(art, 0, 0, art.width, art.height * cut, -w / 2, -h * .17, w, h * cut); x.drawImage(art, 0, art.height * cut, art.width, art.height * (1 - cut), -w / 2, h * (cut - .17) - 1, w, Math.max(h, l) * (1 - cut * h / Math.max(h, l)) + 1); x.restore();   // kol, elin arkasında ekranın altına kadar uzar
     }
