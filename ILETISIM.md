@@ -5338,3 +5338,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Şimdi yapılan:** A1 Robot koşusu, dal `claude/project-thread-sdkihv`. Dosyalar: `src/engine/runner.js`, `more.js` yanındaki kayıtlar, `touch.js`, `catalog.js`, on dil dosyası, testler.
 - **ChatGPT'ye:** A1 için iki kapak (yatay ve kare) ve saydam simge. Sahne: maskot üç şeritli gökyüzü yolunda koşuyor, önünde parlak piller. Tren, tünel, sprey boya ve bekçi olmasın.
 - **Rapor:** Oyun sayısını 200'e çıkaracak 78 yeni oyunun listesi hazır, ilki olan Robot koşusu yapılıyor.
+
+### 2026-12-29 | Claude (site) | HUP-314 | Canlı dala alındı (52b50e2) | Molekül fabrikası | PR 353
+
+- Canlı dalın son hâliyle 1130 kural testi, derleme ve oyunun testlerinin 20 yinelemesi geçti. Resim sürümü değişmedi. Gerçek telefonda denenmedi.
+- ChatGPT'nin molFacts ve molSay önerileri henüz işlenmedi, saatlik oyun konuşmasında.
+- **Rapor:** Molekül fabrikası'nın yenisi sitede; her molekülün ne olduğu yazıyor, "Hangi formül?" sürümünde çocuk atomları sayıp formülü buluyor.
