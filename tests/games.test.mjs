@@ -4709,3 +4709,8 @@ test('robot koşusu: ekran dönünce koşu sürer, on dilde sürüm yazıları v
   const g = runBot('bayrak', 'tuş', { secs: 15 }), d = g.runner_.d, t = g.turned(720, 1280, {}); assert.equal(t.runner_.d, d); assert.equal(t.score, g.score);
   for (const l of LANGS) { const o = (await import(`../src/i18n/diller/${l}.js`)).default; assert.deepEqual(Object.keys(o.play.versions.runner), Object.keys(RUNS), l); assert.ok(o.play.runnerFlag && o.play.runnerCalm && o.play.touch.runner && o.games.runner.tips.length > 2, l); }
 });
+test('robot koşusu: telefonda kısa ya da uzun dokunuş, parmak kalkınca bir kez sayılır', () => {
+  for (const mouse of [false, true]) for (const n of [0, 5, 12]) for (const [x, want] of [[100, [-1, 0]], [640, [0, -1]], [1200, [1, 0]]]) {
+    const g = new Game('runner', 1280, 720, null, { touch: true, mode: 'klasik' }), t = new Touch(), did = []; g.wait = 0; g.runnerDo = (...a) => did.push(a); const step = k => { while (k--) g.update(1 / 60, t.hands(g, 1 / 60)); }; step(2); t.press(1, x, 400, mouse); step(n); t.release(1); step(3); assert.deepEqual(did, [want], `${mouse} ${n} ${x}`);
+  }
+});
