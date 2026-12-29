@@ -70,6 +70,7 @@ export const scenes = {
   lion: ['#ffcf6b','#b06f1c','yaban-aslan'],
   elephant: ['#bfe3f2','#6f7f8c','yaban-fil'],
   snake: ['#2fa58c','#17456f','robot-tamam robot-sevinc'],
+  copter: ['#3f86d6','#dcebfb','pervaneli pil dag-cam'],
   runner: ['#4f93e0','#cfe4fb','kosu-arka pil dag-kutuk dag-cam'],
   depot: ['#3a4a8c','#6d8fd0','ayi roket ordek robot-merhaba'],
   chess: ['#2a3f96','#0f8f98','robot-dusun'],
@@ -510,6 +511,13 @@ export function paint(ctx, id, time, target) {
       if(t<meet){ const [a,b]=p(k); drawMini(x,a,b-Math.abs(Math.sin(time*4))*2,5.4,MINIS[7],{t:time,wave:true}); }
       x.beginPath(); for(let i=0;i<=n*4;i++){ const [a,b]=p(u0-i*.075); i?x.lineTo(a,b):x.moveTo(a,b); } x.lineJoin='round'; x.strokeStyle='#1c1430'; x.lineWidth=3.4; x.stroke(); x.strokeStyle='#5ff4ff'; x.lineWidth=1.5; x.stroke();
       for(let i=n;i>0;i--){ const [a,b]=p(u0-i*.3); drawMini(x,a,b,4.8,MINIS[i===5?7:i-1],{t:time+i}); } { const [a,b]=p(u0); draw(t>meet&&t<meet+1?'robot-sevinc':'robot-tamam',a,b-3,23); } break;
+    }
+    case 'copter': {
+      // Pervaneli robot yükselip alçalarak iki kaya sütununun arasından geçer.
+      const t=time%4, y=u=>32+9*sin(u*tau/2); for(const [u,h,w] of [[14,20,24],[48,14,20],[84,22,28]]) { x.fillStyle='#8fb0dc'; x.beginPath(); x.moveTo(u-w,56); x.lineTo(u,56-h); x.lineTo(u+w,56); x.fill(); x.fillStyle='#f4f8ff'; x.beginPath(); x.moveTo(u-w*.45,56-h*.55); x.lineTo(u,56-h); x.lineTo(u+w*.45,56-h*.55); x.lineTo(u+w*.1,56-h*.45); x.lineTo(u-w*.15,56-h*.6); x.fill(); }
+      x.fillStyle='#eaf2ff'; x.fillRect(0,56,100,30); for(let i=0;i<4;i++) draw('dag-cam',((i*32-time*14)%128+128)%128-14,50,17);
+      for(let i=0;i<2;i++) { const X=((i*64-time*25)%128+128)%128-14, g=y((X-34)/25+t); for(const [a,b] of [[-8,g-13],[g+13,70]]) { box('#7b8696',X-6,a,12,b-a,3); box('#96a1b0',X-6,a,4,b-a,3); } box('#ffffff',X-7,g+12,14,4,2); if(X>36) draw('pil',X,g,9); }
+      const p=y(t), k=cos(time*30)*9; draw('pervaneli',34,p,24,sin(t*tau/2+1)*.12); break;
     }
     case 'runner': {
       // Robot arkadan görünür: şerit değiştirip pil toplar, sonra çitin üstünden zıplar.
