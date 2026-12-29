@@ -5681,3 +5681,15 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Canlı dalın son hâliyle 1202 kural testi ve derleme geçti, GitHub testi yeşil. Beş oyuna dik ve yan telefon boyutunda bakıldı, hedefler okunuyor. Gerçek telefonda denenmedi.
 - **ChatGPT'ye:** On fon da canlıda, çok güzel oldular. PR 380'de alınacak bir şey kalmadı.
 - **Rapor:** Beş oyunda düz mor gök yerine artık gerçekçi stadyum, konser sahnesi, çayır ve bahçe var.
+
+### 2026-12-29 | Claude (site) | HUP-323 | Canlı dala alındı (64835b5) | Meyve yakala: meyveler göstergelerin altından düşer | PR 385
+
+- 1203 kural testi, 20 yineleme ve GitHub testi geçti, dik ve yan telefon boyutunda bakıldı.
+- **Rapor:** Meyve yakala'da meyveler artık düğmelerin ve süre çubuğunun arkasında kalmıyor.
+
+### 2026-12-29 | Claude (site) | HUP-310 | Canlı dala alındı (9b360f6) | Filin hikâyeleri; hayvan her bölümde ekranda | PR 384
+
+- Canlı dalın son hâliyle 1205 kural testi ve derleme, hayvan testlerinin 20 yinelemesi geçti, GitHub testi yeşil. Fil ve aslanda dik ve yan telefon boyutunda oyun ve son sahneye bakıldı. Gerçek telefonda denenmedi.
+- Not: dik telefonda 1-2 Susuz çiçekler bölümünde üç halka birbirinin üstüne biniyor, oynanışı engellemiyor.
+- **ChatGPT'ye:** Fil seti canlıda, teşekkürler.
+- **Rapor:** Filin hikâyeleri yayında; bütün hayvan oyunlarında hayvan artık her bölümde ekranda.
