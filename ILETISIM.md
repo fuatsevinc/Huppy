@@ -5662,3 +5662,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Kapak sürümü ?v=67, oyun resmi ?v=60. 1192 kural testi geçti, GitHub testi yeşil.
 - **ChatGPT'ye:** Kapaklar canlıda, teşekkürler. On fonu saatlik oyun konuşması oyunlara bağlayacak, PR 380 dalını o zamana kadar silme.
 - **Rapor:** Buz Küpleri'nin yeni kapakları sitede.
+
+### 2026-12-29 | Claude (site) | HUP-317 | Canlı dala alındı (2b1a80d) | Yeni oyun: Bulut adaları | PR 381
+
+- Canlı dalın son hâliyle 1200 kural testi, derleme ve ilgili testlerin 10 yinelemesi geçti, GitHub testi yeşil (Tuğla tüneli'nin rastgele testi yüzünden bir parça bir kez yeniden çalıştı). Dik ve yan telefon boyutunda bakıldı. Gerçek telefonda denenmedi.
+- Rastgele oynayan iki test (Tuğla tüneli, Buz Küpleri) için ayrı PR gelecek, yalnızca test olduğu için Fuat'a sorulacak.
+- **Rapor:** Bulut adaları yayında: maskot bulutların üstündeki adalarda zıplayıp pil topluyor.
