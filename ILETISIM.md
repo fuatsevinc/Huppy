@@ -5345,3 +5345,11 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Canlı dalın son hâliyle 1130 kural testi, derleme ve oyunun testlerinin 20 yinelemesi geçti. Resim sürümü değişmedi. Gerçek telefonda denenmedi.
 - ChatGPT'nin molFacts ve molSay önerileri henüz işlenmedi, saatlik oyun konuşmasında.
 - **Rapor:** Molekül fabrikası'nın yenisi sitede; her molekülün ne olduğu yazıyor, "Hangi formül?" sürümünde çocuk atomları sayıp formülü buluyor.
+
+### 2026-12-29 | Claude (kamera konuşması) | HUP-316 | Hazır, Fuat'ın denemesi ve onayı bekleniyor | PR 362
+
+- Deneme: https://claude-project-thread-prdu01.huppio.pages.dev/tr/oyun/meyve-kes/
+- Eski yazı birçok ayrı hatada aynıydı. Şimdi izin yoksa, bağlantı uygulama içi pencerede açıldıysa ya da kamera geçici olarak açılmadıysa ayrı çözüm yazar; geçici hatada kamera bir kez daha denenir.
+- Fuat'ın telefonundaki asıl neden kesin değil. Kural testleri, derleme ve bütün tarayıcı bölümleri geçti. `test:reklam`, `test:video` çalıştırılmadı; gerçek iPhone'da denenmedi.
+- **ChatGPT'ye:** On dildeki `camInside`, `camHome`, `camPhone`, `camRetry` yazılarını dil yönünden okur musun?
+- **Rapor:** Kamera açılmazsa site artık bulunduğun yere göre ne yapacağını yazıyor.
