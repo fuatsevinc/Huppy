@@ -41,11 +41,13 @@ export async function open(root, A) {
   const meadow = A.stories.some(s => s.place === 'cayir'), at = n => image(`${root}yaban/${n}.webp?v=4`), names = [...new Set([...A.food, ...A.parts, ...A.trash, ...A.hunters, A.baby, A.behind, A.paw, A.home, A.low, A.rock, A.high, A.mound, A.treat, A.prey, A.hedge, A.fish, A.grown, A.hug, A.curl, ...A.stories.flatMap(s => s.foe || []), meadow && 'otlar', 'yaprak', ...[0, 1, 2, 3].map(i => `${A.hawk}-${i}`)])].filter(Boolean);
   const sheet = {}, [bark, barkN, words, ...pics] = await Promise.all([at('kabuk'), at('kabuk-n'), import(`../i18n/yaban/${A.file}.js`).then(m => m.default), ...names.map(at)]);
   if (A.run) try { runs(pics_ => Object.assign(sheet, pics_), await at(`kos-${A.file}`)); } catch (e) { console.warn(e); }
-  return new Wild(at, A, tex(bark, true), tex(barkN, true), words, { ...Object.fromEntries(names.map((n, i) => [n, pics[i]])), ...sheet });
+  const all = { ...Object.fromEntries(names.map((n, i) => [n, pics[i]])), ...sheet }; if (A.run) at(`son-${A.file}`).then(i => slice(all, 'son-', i, 6, 4)).catch(e => console.warn(e));   // kavuşma sahnesinin kareleri oyunu bekletmez, arkadan gelir
+  return new Wild(at, A, tex(bark, true), tex(barkN, true), words, all);
 }
+function slice(out, name, img, cols, rows) { const w = img.width / cols, h = img.height / rows; for (let i = 0; i < cols * rows; i++) { const c = document.createElement('canvas'); c.width = w; c.height = h; c.getContext('2d').drawImage(img, i % cols * w, (i / cols | 0) * h, w, h, 0, 0, w, h); out[name + i] = c; } }
 // Koşu kareleri tek dosyada 4 × 3 durur; ayrı resimlere bölünür. Toz bulutları burada çizilir.
 function runs(put, img) {
-  const out = {}, w = img.width / 4, h = img.height / 3; for (let i = 0; i < RUN; i++) { const c = document.createElement('canvas'); c.width = w; c.height = h; c.getContext('2d').drawImage(img, i % 4 * w, (i / 4 | 0) * h, w, h, 0, 0, w, h); out['kos-' + i] = c; }
+  const out = {}; slice(out, 'kos-', img, 4, 3);
   for (const [n, rgb] of [['toz', '176,148,108'], ['tozkar', '240,246,255']]) { const c = document.createElement('canvas'), x = c.getContext('2d'); c.width = c.height = 128; for (let i = 0; i < 26; i++) { const a = hash(i + 900) * TAU, d = hash(i + 930) * 34, X = 64 + Math.cos(a) * d, Y = 64 + Math.sin(a) * d * .8, r = 12 + hash(i + 960) * 16, g = x.createRadialGradient(X, Y, 0, X, Y, r); g.addColorStop(0, `rgba(${rgb},.34)`); g.addColorStop(1, `rgba(${rgb},0)`); x.fillStyle = g; x.fillRect(0, 0, 128, 128); } out[n] = c; }
   put(out);
 }

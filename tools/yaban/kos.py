@@ -4,37 +4,38 @@ import sys
 from kit import *
 TAU = 6.28318
 def smooth(u): return u * u * (3 - 2 * u)
-def foot(ph, reach, lift):   # dönen: ayağın y'si (- öne), z'si ve bileğin arkaya katlanması
+def foot(ph, reach, lift, duty=.32):   # dönen: ayağın y'si (- öne), z'si ve bileğin arkaya katlanması
     ph %= 1
-    if ph < .32: u = ph / .32; return -reach + 2 * reach * u, 0., -.25 + 1.0 * u
-    u = (ph - .32) / .68; return reach * math.cos(math.pi * smooth(u)), lift * math.sin(math.pi * min(1, u * 1.08)) ** .8 if u < .92 else 0., .75 + .85 * math.sin(math.pi * min(1, u * 1.5)) - 1.0 * smooth(u)
+    if ph < duty: u = ph / duty; return -reach + 2 * reach * u, 0., -.25 + 1.0 * u
+    u = (ph - duty) / (1 - duty); return reach * math.cos(math.pi * smooth(u)), lift * math.sin(math.pi * min(1, u * 1.08)) ** .8 if u < .92 else 0., .75 + .85 * math.sin(math.pi * min(1, u * 1.5)) - 1.0 * smooth(u)
 def ik(a, c, l1, l2, way):   # a ile c arasındaki eklem, y-z düzleminde way yönüne bükülür
     a, c = A(a, float), A(c, float); d = c - a; L = np.linalg.norm(d); L_ = min(L, (l1 + l2) * .995); x = (l1 * l1 - l2 * l2 + L_ * L_) / (2 * L_); h = math.sqrt(max(0, l1 * l1 - x * x)); u = d / L; n = A([0, u[2], -u[1]]); n = n * way / (np.linalg.norm(n) + 1e-9); return a + u * x + n * h
 def body(o, ph=None):
     """ph: 0 ile 1 arası koşu anı, None: dinlenme duruşu. Her duruşta aynı parçalar aynı sırayla gelir."""
-    g = lambda k, d=None: o.get(k, d); C, B, K = A(g('coat')), A(g('belly', (.70, .62, .52))), A(g('legs', g('coat'))); w, F, leg, lw = g('wide', 1), g('fur', .07), g('leg', .62), g('legw', 1); run = ph is not None; q = ph or 0; T = q * TAU; G = g('gait', 1)
+    g = lambda k, d=None: o.get(k, d); C, B, K = A(g('coat')), A(g('belly', (.70, .62, .52))), A(g('legs', g('coat'))); w, F, leg, lw = g('wide', 1), g('fur', .07), g('leg', .62), g('legw', 1); run = ph is not None; snug = g('snug', 0); duty = g('duty', .32); q = ph or 0; T = q * TAU; G = g('gait', 1)
     up = (.075 * math.sin(T - 1.1) + .045) * G if run else 0; rock = .10 * math.sin(T + .7) * G if run else 0; arch = .09 * math.sin(T - 1.4) * G if run else 0; long = g('long', 1)
     hip = lambda s: A([.135 * w * s, .66 * long, leg + .20 + up + rock]); sho = lambda s: A([.125 * w * s, -.12 * long, leg + .16 + up - rock]); H0, S0 = (hip(1) + hip(-1)) / 2, (sho(1) + sho(-1)) / 2; mid = (H0 + S0) / 2 + A([0, 0, .06 + arch]); f = g('fat', 1)
     p = [ball(H0 + A([0, .06, .06]), A([.255 * w, .30, .27 * f]), C, F * 1.1, (0, 1, -.35), .14), ball(mid + A([0, .02, -.02]), A([.235 * w * g('waist', 1), .42 * long, .235 * f]), C, F * 1.1, (0, 1, -.15), .15), ball(S0 + A([0, -.02, .08]), A([.24 * w, .30, .29 * f]), C, F * 1.15, (0, 1, -.2), .15), ball(mid + A([0, -.05, -.15 * f]), A([.17 * w, .42 * long, .13 * f]), B, F * 1.1, (0, 1, -.3), .08)]
-    nod = -.05 * math.sin(T + .4) * G if run else 0; ny, nz = g('head', (-.62, .36)); hd = S0 + A([0, ny * long, nz + nod]); r = g('skull', .19); nk = g('neck', .155)
+    nod = -.05 * math.sin(T + .4) * G if run else 0; ny, nz = g('head', (-.62, .36)); hd = S0 + A([.17 * math.sin(T) * snug, ny * long + .05 * math.cos(2 * T) * snug, nz + nod - (.10 + .05 * math.cos(2 * T)) * snug]); r = g('skull', .19); nk = g('neck', .155)
     p += [bone(S0 + A([0, -.12, .12]), hd + A([0, .08, -.03]), .20 * w, nk, C, F * 1.2, (0, 1, -.1), .14), ball(hd, A([r * g('headw', 1.0), r * 1.1, r * .92]), g('headcol', C), F * .6, (0, 1, .2), .08), bone(hd + A([0, -r * .6, -.05]), hd + A([0, -r * .9 - g('snout', .22), -.09]), r * .5, r * .28, C, F * .3, (0, 1, .1), .06)]
     ew, eh, ex, tl, back = g('ear', (.075, .15, .115, .35, 0)); pin = back + (.15 + .12 * math.sin(T + 1) if run else 0)
     for s in (1, -1): d = A([math.sin(tl) * s, math.sin(pin), math.cos(tl)]); d /= np.linalg.norm(d); e = hd + A([ex * s, .02, r * .62]); p.append(dict(ball(e + d * eh * .5, A([ew, .032, eh * .62]), g('earback', C), F * .4, d, .03), rot=(-math.asin(d[1]), tl * s, 0)))
     off = g('off', (0, .10, .50, .62)); reach = g('reach', .40); lift = g('lift', .30)
+    step = lambda o_, k, m: foot(q + o_, reach * k, lift * m, duty) if run and not snug else (.06, 0., .05)   # sokulurken ayaklar yerde durur
     for s, o_ in ((1, off[0]), (-1, off[1])):   # arka bacak: kalça, diz, topuk, pati
-        h = hip(s); y, z, a = foot(q + o_, reach, lift) if run else (.10, 0, .0); m = .30 * leg / .62; x = (.15 * w + (.03 if z > .1 else 0)) * s; paw = A([x, h[1] + y + .02, .05 + z]); hock = paw + m * A([0, -math.sin(a) + .28, math.cos(a)]); far = hock - h; L = np.linalg.norm(far); mx = leg * 1.22
+        h = hip(s); y, z, a = step(o_, 1, 1); m = .30 * leg / .62; x = (.15 * w + (.03 if z > .1 else 0)) * s; paw = A([x, h[1] + y + .02, .05 + z]); hock = paw + m * A([0, -math.sin(a) + .28, math.cos(a)]); far = hock - h; L = np.linalg.norm(far); mx = leg * 1.22
         if L > mx: k = far * (1 - mx / L); hock = hock - k; paw = paw - k
         kn = ik(h, hock, leg * .62, leg * .62, 1 if True else -1)
         if kn[1] > (h[1] + hock[1]) / 2: kn[1] = h[1] + hock[1] - kn[1]
         td = A([0, -math.cos(a * 1.1), -math.sin(max(0, a) * 1.1)]); p += [bone(h + A([0, .02, -.02]), kn, .165 * lw * g('thigh', 1), .092 * lw, C, F * .8, k=.10), bone(kn, hock, .088 * lw, .050 * lw, C, F * .5, k=.05), bone(hock, paw, .048 * lw, .042 * lw, K, F * .35, k=.03), bone(paw, paw + td * .085, .050 * lw * g('paw', 1), .044 * lw * g('paw', 1), g('sole', K), F * .22, k=.03)]
     for s, o_ in ((1, off[2]), (-1, off[3])):   # ön bacak: omuz, dirsek, bilek, pati
-        h = sho(s); y, z, a = foot(q + o_, reach * .95, lift * .85) if run else (-.02, 0, 0.); x = .125 * w * s; paw = A([x, h[1] + y - .04, .05 + z]); wr = paw + .17 * leg / .62 * A([0, -math.sin(a) + .05, math.cos(a)]); far = wr - h; L = np.linalg.norm(far); mx = leg * 1.02
+        h = sho(s); y, z, a = step(o_, .95, .85); x = .125 * w * s; paw = A([x, h[1] + y - .04, .05 + z]); wr = paw + .17 * leg / .62 * A([0, -math.sin(a) + .05, math.cos(a)]); far = wr - h; L = np.linalg.norm(far); mx = leg * 1.02
         if L > mx: k = far * (1 - mx / L); wr = wr - k; paw = paw - k
         el = ik(h, wr, leg * .52, leg * .52, -1)
         if el[1] < (h[1] + wr[1]) / 2: el[1] = h[1] + wr[1] - el[1]
         td = A([0, -math.cos(a), -math.sin(max(0, a))]); p += [bone(h, el, .125 * lw, .075 * lw, C, F * .7, k=.09), bone(el, wr, .070 * lw, .048 * lw, C, F * .45, k=.04), bone(wr, paw, .045 * lw, .042 * lw, K, F * .3, k=.03), bone(paw, paw + td * .08, .050 * lw * g('paw', 1), .044 * lw * g('paw', 1), K, F * .22, k=.03)]
     t = g('tail'); n = len(t['r']); P0 = H0 + A([0, .30, .14]); pts = [P0]; ang = t.get('up', .1)   # kuyruk dalgası uca doğru gecikir
-    for i in range(n - 1): a = ang + t.get('curl', 0) * i + (.32 * math.sin(T - i * .7 - .6) * t.get('wag', 1) if run else 0); sw = .22 * math.sin(T - i * .8) * t.get('wag', 1) if run else 0; pts.append(pts[-1] + t['seg'] * A([math.sin(sw), math.cos(a) * math.cos(sw), math.sin(a)]))
+    for i in range(n - 1): a = ang + t.get('curl', 0) * i + (.32 * math.sin(T - i * .7 - .6) * t.get('wag', 1) if run else 0); sw = (.34 * math.sin(2 * T - i * .7) if snug else .22 * math.sin(T - i * .8)) * t.get('wag', 1) if run else 0; pts.append(pts[-1] + t['seg'] * A([math.sin(sw), math.cos(a) * math.cos(sw), math.sin(a)]))
     for i in range(n - 1): d = pts[i + 1] - pts[i]; p.append(bone(pts[i], pts[i + 1], t['r'][i], t['r'][i + 1], t['col'][min(i, len(t['col']) - 1)], t['fur'][min(i, len(t['fur']) - 1)], d / np.linalg.norm(d) + A([0, .1, -.15]), .05))
     if g('mane'): M = g('mane'); p += [ball(S0 + A([0, ny * long * .45, nz * .55 + nod * .5]), A([.27, .27, .30]) * M[1], M[0], M[2], (0, 1, .1), .10), ball(hd + A([0, .07, .0]), A([.235, .16, .24]) * M[1], M[3], M[2] * .8, (0, .8, .4), .08)]
     return p
@@ -97,6 +98,9 @@ if __name__ == '__main__':
     out = Path(sys.argv[4]); out.mkdir(parents=True, exist_ok=True)
     if name == 'top':   # kıvrılmış kirpi
         o = KINDS['kirpi']; fresh(size, size, 48); light(); p = [ball((0, 0, .5), (.42, .42, .42), o['coat'], .03)]; v, f, nn = surface(p); mesh('t', v, f, np.tile(A(o['coat']) * .5, (len(v), 1)), painted(.7)); g = np.random.default_rng(5); d = g.normal(0, 1, (9000, 3)); d /= np.linalg.norm(d, axis=1)[:, None]; P = A([0, 0, .5]) + d * .41; d = d + g.normal(0, .28, d.shape); needles(P, d, g); camera((0, 5.2, 1.6), (0, 0, .5), 13); render(str(out / 'top.png')); sys.exit()
-    R = Runner(KINDS[name])
-    for i in [int(x) for x in sys.argv[5].split(',')] if len(sys.argv) > 5 else range(n):
-        fresh(size, size, 40); light(); R.frame(i / n); z = R.o.get('zoom', 1); camera((0, 5.2, 2.05), (0, .2, .70 * z), 20 * z); render(str(out / f'{name}-{i:02d}.png'))
+    mode = sys.argv[6] if len(sys.argv) > 6 else 'kos'; spec = dict(KINDS[name])
+    if mode == 'yuru': spec.update(off=(0, .5, .25, .75), reach=spec.get('reach', .4) * .55, lift=spec.get('lift', .3) * .45, gait=.22, duty=.60)
+    if mode == 'sokul': spec.update(snug=1, gait=.12)
+    R = Runner(spec)
+    for i in [int(x) for x in sys.argv[5].split(',')] if len(sys.argv) > 5 and sys.argv[5] else range(n):
+        fresh(size, size, 40); light(); R.frame(i / n); z = R.o.get('zoom', 1) * (1 if mode == 'kos' else 1.14); camera((0, 5.2, 2.05), (0, .2, .70 * z), 20 * z); render(str(out / f'{name}-{mode}-{i:02d}.png' if mode != 'kos' else f'{name}-{i:02d}.png'))
