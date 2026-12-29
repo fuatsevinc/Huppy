@@ -4,6 +4,7 @@ import { drawKukla } from '../../src/engine/kukla.js';
 import { bodyAt } from '../../src/engine/body.js';
 import { drawTruck } from '../../src/engine/depot.js';
 import { MINIS, drawMini } from '../../src/engine/snake.js';
+import { drawCube } from '../../src/engine/cubes.js';
 import { BEASTS, drawBeast } from '../../src/engine/crawl.js';
 import { drawMan } from '../../src/engine/chess.js';
 import { drawBoard, drawPiece } from '../../src/engine/checkers.js';
@@ -115,6 +116,9 @@ export const ART = {
     x.filter = 'blur(9px)'; x.drawImage(meadow, 200, 0, meadow.height * 1.5, meadow.height, -30, -30, 1260, 860); x.filter = 'none'; const g = x.createLinearGradient(0, 0, 0, 800); g.addColorStop(0, '#06281c66'); g.addColorStop(1, '#06281cd0'); x.fillStyle = g; x.fillRect(0, 0, 1200, 800); reseed(5); for (let i = 0; i < 22; i++) soft(x, rand(40, 1160), rand(30, 770), rand(5, 26), '#fff6b070');
     for (const [n, a, b, c] of [['bukalemun', [275, 160], [985, 112], '#2fd8c8'], ['yilan', [268, 350], [1008, 305], '#ff9a4d'], ['kertenkele', [275, 535], [1005, 480], '#8ff04a'], ['tirtil', [340, 720], [1000, 664], '#d8ff5a']]) { x.save(); x.filter = 'blur(14px)'; x.strokeStyle = c + '66'; x.lineWidth = 110; x.lineCap = 'round'; x.beginPath(); x.moveTo(...a); x.lineTo(...b); x.stroke(); x.restore(); crawler(x, n, a, b, 58, { clock: a[1] / 90, sing: n === 'yilan' || n === 'kertenkele', amp: n === 'yilan' ? 14 : 0, age: .02 }); }
     for (const [X, Y, s, c] of [[330, 260, 1.2, '#ffd21f'], [850, 215, 1, '#fff'], [1080, 410, 1.15, '#7dff9b'], [150, 455, .9, '#ff8fd0'], [600, 420, .9, '#5ff4ff']]) { x.save(); x.translate(X, Y); x.scale(s, s); x.rotate(-.1); for (const [k, w] of [['#0c2018', 15], [c, 7]]) { x.strokeStyle = x.fillStyle = k; x.lineWidth = w; x.lineCap = 'round'; x.beginPath(); x.moveTo(15, 0); x.lineTo(15, -58); x.quadraticCurveTo(38, -48, 36, -24); x.stroke(); x.beginPath(); x.ellipse(0, 0, 18, 13, -.35, 0, 7); x.stroke(); x.fill(); } x.restore(); } }, g: G() }),
+  cubes: () => ({ wall: null, bg(x) {
+    const g = x.createLinearGradient(0, 0, 0, 800); g.addColorStop(0, '#5fb2ea'); g.addColorStop(1, '#173a78'); x.fillStyle = g; x.fillRect(0, 0, 1200, 800); x.save(); x.translate(735, 400); x.rotate(-.07); x.beginPath(); x.roundRect(-335, -335, 670, 670, 46); x.fillStyle = '#12407c'; x.fill(); x.strokeStyle = '#eaf7ff'; x.lineWidth = 16; x.stroke();
+    [[0, 2, 0, 4], [2, 8, 8, 0], [4, 16, 32, 64], [0, 128, 256, 512]].forEach((r, j) => r.forEach((v, i) => { const X = -240 + i * 160, Y = -240 + j * 160; x.beginPath(); x.roundRect(X - 72, Y - 72, 144, 144, 26); x.fillStyle = '#ffffff1e'; x.fill(); if (v) drawCube(x, X, Y, 144, v); })); x.restore(); x.drawImage(bots.sevinc, 40, 270, 430, 430); }, g: G() }),
   snake: () => ({ wall: null, bg(x) {
     const g = x.createLinearGradient(0, 0, 0, 800); g.addColorStop(0, '#2fc49a'); g.addColorStop(1, '#17606f'); x.fillStyle = g; x.fillRect(0, 0, 1200, 800); x.fillStyle = '#ffffff16'; for (let j = 0; j < 8; j++) for (let i = j % 2; i < 12; i += 2) x.fillRect(i * 100, j * 100, 100, 100);
     const P = [[760, 330], [905, 455], [835, 610], [665, 665], [490, 640], [345, 545], [270, 390], [330, 235], [470, 130]]; x.lineCap = x.lineJoin = 'round'; x.beginPath(); P.forEach(([a, b], i) => i ? x.lineTo(a, b) : x.moveTo(a, b)); x.strokeStyle = '#1c1430'; x.lineWidth = 40; x.stroke(); x.strokeStyle = '#5ff4ff'; x.lineWidth = 18; x.stroke();
