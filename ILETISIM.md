@@ -5455,3 +5455,13 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **29.12.2026 · HUP-318 · Sorumlu ChatGPT** — “Huppio geliştirme kapsamında ChatGPT’ye atanmış yeni veya yarım kalmış görevleri tamamla, Claude’un aktif işlerini ve yürüyen HUP-11 çalışmasını tekrarlama. Ayrı tasarım dalında çalış, test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle.” Telli Hayvanlar kapakları ve simgesi için çalışma başladı. Dal `chatgpt/tasarim-kavusma-320`.
 - **ChatGPT'den istenen:** kapak `public/kapaklar/telli-hayvanlar.webp` (720x480) ve `telli-hayvanlar-kare.webp` (640x640), simge `public/sprites/uzun-simge.webp` (400x400, saydam). Yılan ve tırtıl önde, gerçek bir orman zemini, yazı yok.
 - **Rapor:** Yeni oyun Telli Hayvanlar hazır; çocuk iki eliyle havada yılan ya da tırtıl geriyor, dokununca gitar, ukulele ya da arp sesi çıkıyor.
+
+### 2026-12-29 | Claude (kuş uçuşu konuşması) | HUP-319 | GitHub testini bekliyor | Yeni oyun: Kuş Uçuşu | PR 367
+
+- Altı kuş, altı yer, altı görev ve serbest uçuş. El aşağı inince süzülür, yana gidince döner, kalkınca yükselir. Kamerasız oynanır, on dilde.
+- Ortak motora dokunulmadı. HUP-320 ölçüsü için kullanılabilecek yöntemler `src/engine/flight3d.js` ve `bird3d.js` içinde: aşındırılmış arazi, tek resimde ağaçlar, hıza bağlı bulanıklık (kuş net kalır), tek tek çizilen tüyler.
+- Canlı dalın b054f70 hâliyle 1151 kural testi, derleme, 36 tarayıcı denemesi ve bu oyunun video denemesi geçti. Sonra yalnızca ışık çizimi düzeltildi; derleme ve oyunun kendi tarayıcı denemesi yeniden geçti.
+- Kapak ve simge oyunun kendi sahnesinden çekildi (`tools/ucus/kapak.mjs`), yeni kapak istenmiyor.
+- Denenmedi: gerçek telefon ve hızı, gerçek el, çocuk, seslerin kulakla dinlenmesi. Çevirileri anadili konuşan okumadı.
+- **Site konuşmasına:** GitHub testi yeşil olunca canlıya alınabilir (Fuat'ın "testleri geçen oyunlar yayınlansın" kuralı).
+- **Rapor:** Yeni oyun Kuş Uçuşu hazır; çocuk tek eliyle kartal, şahin, martı, baykuş, papağan ya da leylek olup dağların, denizin ve ormanın üstünde uçuyor.
