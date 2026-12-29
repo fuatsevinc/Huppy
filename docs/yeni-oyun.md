@@ -43,3 +43,7 @@ Yeni hayvan için:
 4. Resimler Blender ile üretilir: `pip install bpy scikit-image scipy pillow`, sonra `python3 tools/yaban/yap.py [ad ...]`. Çıktı `public/yaban` içine gider. Var olan resim değişirse `wild3d.js` içindeki `?v=` sayısını artır.
 
 `tests/yaban.test.mjs` her hikâyeyi yapay oyuncuyla, kamerayla ve dokunarak, dik ve yatık ekranda bitirir.
+
+## Gerçekçi doğa görüntüsü
+
+Örnek oyun Robot Konvoyu'dur (`src/engine/snake3d.js`): oyunun kuralları düz alanda kalır, sahne yerleri `see` (alandan ekrana) ve `aim` (parmaktan alana) ile çevirir. Çam, kaya ve dağ resimleri Blender ile üretilir: `pip install bpy numpy scipy pillow`, sonra `python3 tools/doga/kis.py <klasör>` ve `python3 tools/doga/paket.py <klasör>`. Çıktı `public/doga` içine gider. Resim değişirse `snake3d.js` içindeki `?v=` sayısını artır, `paket.py`'nin yazdığı yerleri `TREES` ve `ROCKS` satırlarına geçir.
