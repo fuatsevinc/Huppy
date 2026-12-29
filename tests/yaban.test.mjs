@@ -6,6 +6,7 @@ import '../src/data/catalog.js';
 import { Touch } from '../src/engine/touch.js';
 import { ANIMALS, KINDS, WILD } from '../src/engine/wild-animals.js';
 import { LANES, STILL, starsOf } from '../src/engine/wild.js';
+import { FILM, giftsOf } from '../src/engine/wild-end.js';
 const LANGS = ['tr', 'de', 'en', 'fr', 'es', 'it', 'nl', 'pt', 'vi', 'ja'], DT = 1 / 60;
 const quiet = f => { const w = console.warn; console.warn = () => {}; try { return f(); } finally { console.warn = w; } };
 const start = (id, mode, touch, W = 1280, H = 720) => { const g = new Game(id, W, H, null, { touch, mode }); g.wait = 0; return g; };
@@ -14,6 +15,7 @@ const hand = (g, x, y) => { const h = { id: 1, hs: g.U * .13, lost: false, tap: 
 function brain(g, me) {
   const Q = g.wild_, { W, H } = g, S = g.wildStory(), low = H * .7; if (Q.phase === 'yeniden') return { x: W / 2, y: low };
   if (Q.phase !== 'oyna') { const n = g.wildCard().next; return Q.t > .8 ? { x: n.x, y: n.y, tap: true } : { x: W / 2, y: low }; }
+  if (S.kind === 'ulu') return { x: W * .8, y: H * (.72 - .42 * (Q.notes?.[0]?.v ?? .5)) };
   if (STILL.has(S.kind)) { const all = g.wildTargets().sort((a, b) => a.o.z - b.o.z), a = Q.scent ? null : S.kind === 'kaz' ? all.find(t => t.o.good) : all[0]; return a ? { x: a.x, y: a.y, tap: true } : { x: W / 2, y: H * .1 }; }
   if (Q.watch) return me.last || { x: W / 2, y: low };
   const next = Q.things.filter(o => !o.done && o.at - Q.s > -.2 && o.at - Q.s < 12), bad = next.filter(o => ['block', 'fall', 'hawk', 'trash'].includes(o.k)), fork = next.find(o => o.k === 'fork'), good = next.find(o => o.k === 'food'), hop = next.find(o => o.k === 'hop'), jump = next.find(o => ['gap', 'log'].includes(o.k) && o.at - Q.s < 2.4 || o.k === 'snap' && o.at - Q.s < 5 || o.k === 'hop' && o.at - Q.s < 2.2 && Math.abs(o.x - Q.px) < .7);
@@ -35,12 +37,12 @@ test('her hikâye iki yolla ve iki ekranda bitirilir', () => quiet(() => {
   }
 }));
 test('hiçbir şey yapmayan oyuncu canını yitirir ama yalnızca o hikâye yeniden başlar, ilk hikâyede can gitmez', () => quiet(() => {
-  for (const id of WILD) for (const s of ANIMALS[id].stories) { if (['topla', 'saklan', 'kaz', 'kur', 'yakala', 'balik'].includes(s.kind)) continue; const g = start(id, s.id, true); let again = false; for (let i = 0; i < 120 * 60 && !again; i++) { g.update(DT, []); again = g.wild_.phase === 'yeniden'; } assert.ok(again, `${id} ${s.id}`); for (let i = 0; i < 180; i++) g.update(DT, []); assert.equal(g.mode.id, s.id); assert.equal(g.wild_.phase, 'oyna'); assert.equal(g.lives, 3); assert.ok(!g.over); }
+  for (const id of WILD) for (const s of ANIMALS[id].stories) { if (['topla', 'saklan', 'kaz', 'kur', 'yakala', 'balik', 'ulu'].includes(s.kind)) continue; const g = start(id, s.id, true); let again = false; for (let i = 0; i < 120 * 60 && !again; i++) { g.update(DT, []); again = g.wild_.phase === 'yeniden'; } assert.ok(again, `${id} ${s.id}`); for (let i = 0; i < 180; i++) g.update(DT, []); assert.equal(g.mode.id, s.id); assert.equal(g.wild_.phase, 'oyna'); assert.equal(g.lives, 3); assert.ok(!g.over); }
   const g = start(WILD[0], '1-1', true); for (let i = 0; i < 90 * 60 && g.mode.id === '1-1'; i++) { g.update(DT, []); if (g.mode.id === '1-1') assert.equal(g.lives, 3); }
 }));
 test('hikâye bitince sıradaki gelir, sonuncudan sonra oyun biter', () => quiet(() => {
   const id = WILD[0], g = start(id, '1-1', false), step = p => g.update(DT, [hand(g, p.x, p.y)]), store = {}; globalThis.localStorage = { getItem: k => store[k] ?? null, setItem: (k, v) => { store[k] = String(v); } }; try {
-    ANIMALS[id].stories.forEach((s, i) => { step({ x: 0, y: 700 }); assert.equal(g.mode.id, s.id); g.wild_.phase = 'oyna'; g.score = s.goal; g.wildWin(); assert.equal(g.score, s.goal + 6); assert.equal(g.wild_.stars, 3); for (let k = 0; k < 40; k++) step({ x: 0, y: 700 }); const n = g.wildCard().next; for (let k = 0; k < 40 && g.mode.id === s.id && !g.over; k++) step(n); assert.equal(g.over, i === 9); });
+    ANIMALS[id].stories.forEach((s, i) => { step({ x: 0, y: 700 }); assert.equal(g.mode.id, s.id); g.wild_.phase = 'oyna'; g.score = s.goal; g.wildWin(); assert.equal(g.wild_.phase, 'film'); for (let k = 0; k < 14 * 60 && g.wild_.phase === 'film'; k++) step({ x: 0, y: 700 }); assert.equal(g.wild_.phase, 'bitti'); assert.equal(g.score, s.goal + 6); assert.equal(g.wild_.stars, 3); for (let k = 0; k < 40; k++) step({ x: 0, y: 700 }); const n = g.wildCard().next; for (let k = 0; k < 40 && g.mode.id === s.id && !g.over; k++) step(n); assert.equal(g.over, i === 9); });
     assert.deepEqual(Object.keys(store).filter(k => k.startsWith('rekor')).sort(), ANIMALS[id].stories.map(s => Game.key(id, null, { id: s.id }, false)).sort()); } finally { delete globalThis.localStorage; }
 }));
 test('klavye: oklar yürütür, yukarı ve boşluk zıplatır; yerinde durulan hikâyede imleç gezer', () => quiet(() => {
@@ -50,7 +52,7 @@ test('ilk hikâyeler tehlikesiz yolu hep bırakır, yıldızlara ulaşılır', (
 test('on dilde her hikâyenin adı, başlangıcı ve sonu var', async () => {
   for (const id of WILD) {
     const all = (await import(`../src/i18n/yaban/${ANIMALS[id].file}.js`)).default, ids = ANIMALS[id].stories.map(s => s.id); assert.equal(ids.length, 10); assert.deepEqual(GAMES.find(g => g.id === id).modes.map(m => m.id), ids); assert.deepEqual(ids, ['1-1', '1-2', '1-3', '1-4', '1-5', '2-1', '2-2', '2-3', '2-4', '2-5']); assert.deepEqual(Object.keys(all), LANGS);
-    for (const l of LANGS) { const t = (await import(`../src/i18n/diller/${l}.js`)).default; assert.deepEqual(Object.keys(t.play.versions[id]), ids); assert.deepEqual(Object.keys(all[l]), ids); for (const k of ids) { assert.ok(t.play.versions[id][k].startsWith(k + ' ')); assert.equal(all[l][k].length, 2); for (const w of all[l][k]) assert.ok(w.length > 15 && w.length < 190, `${l} ${k}`); } for (const k of ['wildAgain', 'wildStill', 'wildSmell', 'wildWhere', 'wildJump', 'wildTracks', 'wildHear', 'wildPounce', 'wildLight', 'wildCurl', ...KINDS.map(k => 'wild_' + k), ...ANIMALS[id].stories.map(s => s.how).filter(Boolean)]) assert.match(t.play[k], /\S/, l + k); }
+    for (const l of LANGS) { const t = (await import(`../src/i18n/diller/${l}.js`)).default; assert.deepEqual(Object.keys(t.play.versions[id]), ids); assert.deepEqual(Object.keys(all[l]), ids); for (const k of ids) { assert.ok(t.play.versions[id][k].startsWith(k + ' ')); assert.equal(all[l][k].length, 2); for (const w of all[l][k]) assert.ok(w.length > 15 && w.length < 190, `${l} ${k}`); } for (const k of ['wildAgain', 'wildStill', 'wildSmell', 'wildWhere', 'wildJump', 'wildTracks', 'wildHear', 'wildPounce', 'wildLight', 'wildCurl', 'wildPack', ...KINDS.map(k => 'wild_' + k), ...ANIMALS[id].stories.map(s => s.how).filter(Boolean)]) assert.match(t.play[k], /\S/, l + k); }
   }
 });
 test('çekirge: zıplamadan yakalanmaz, kaçırınca can gitmez, aynı yolda zıplayınca yakalanır', () => quiet(() => {
@@ -62,4 +64,8 @@ test('yerleşim: ok düğmesi ekranda kalır, dik ekranda sayaç sağdaki düğm
     const g = start(WILD[0], '1-1', true, W, H); g.update(DT, []); for (const phase of ['anlat', 'bitti']) { g.wild_.phase = phase; const { x, y, r } = g.wildCard().next, R = r * 1.2; assert.ok(x - R > 0 && x + R < W && y - R > 0 && y + R < H, `${W}x${H} ${phase}`); }
     const b = g.wildBarAt(); assert.ok(b.x + b.w < W * .45 || W > H, `${W}x${H} çubuk`); assert.ok(b.text.x + g.U * .28 < W * .55, `${W}x${H} sayaç`); if (H > W) assert.ok(b.text.y < H * .25 - g.U * .03, `${W}x${H} yazılar`);
   }
+}));
+test('son sahne: 10-15 saniye sürer, düğmeyle geçilir, her hikâyede verilecek bir şey ve yuvada yavrular var', () => quiet(() => {
+  assert.ok(FILM >= 10 && FILM <= 15); for (const id of WILD) { const A = ANIMALS[id]; assert.ok(A.cubs.length >= 2 && A.cubs.every(([x, y]) => x > .2 && x < .8 && y > .1 && y < .5), id); for (const s of A.stories) assert.ok(giftsOf(A, s).length && giftsOf(A, s).every(Boolean), id + s.id); }
+  for (const skip of [false, true]) { const g = start('fox', '1-1', true); g.update(DT, []); g.wild_.phase = 'oyna'; g.wildWin(); let n = 0; while (g.wild_.phase === 'film' && n++ < 1000) { const p = g.wildCard().next, h = hand(g, p.x, p.y); h.tap = skip; g.update(DT, skip ? [h] : []); } assert.equal(g.wild_.phase, 'bitti'); assert.ok(skip ? n < 90 : Math.abs(n / 60 - FILM) < .1, `${n}`); }
 }));

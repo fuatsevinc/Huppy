@@ -37,10 +37,12 @@ Sincabın hikâyeleri gibi oyunların hepsi aynı motoru kullanır: kurallar `sr
 
 Yeni hayvan için:
 
-1. `wild-animals.js` içindeki `ANIMALS` listesine resimlerini ve on hikâyesini yaz. `kind` oynanıştır (topla, kaç, atla, bul, koru, kur, fırtına, kaz, saklan, son, yakala, tünel, çit, kıvrıl, balık), `air` hava ve mevsimdir; akşam ve geceler gündüz resimlerini boyar, yeni resim istemez. `place` yerdir: `yer` (orman), `dal`, `cayir` (açık, çiçekli) ya da `tunel` (yer altı). `how` oynanışın yazısını, `sense: 'ses'` karın altını koklamayı dinlemeye değiştirir.
+1. `wild-animals.js` içindeki `ANIMALS` listesine resimlerini ve on hikâyesini yaz. `kind` oynanıştır (topla, kaç, atla, bul, koru, kur, fırtına, kaz, saklan, son, yakala, tünel, çit, kıvrıl, balık, ulu), `air` hava ve mevsimdir; akşam ve geceler gündüz resimlerini boyar, yeni resim istemez. `place` yerdir: `yer` (orman), `dal`, `cayir` (açık, çiçekli) ya da `tunel` (yer altı). `how` oynanışın yazısını, `sense: 'ses'` karın altını koklamayı dinlemeye değiştirir.
 2. Hikâyelerin başını ve sonunu on dilde `src/i18n/yaban/<dosya>.js` içine, adlarını `play.versions.<kimlik>` içine ekle. Yazılar yalnızca o oyun açılınca iner.
 3. Sayfa, arama adı, dokunma yazısı, kart ve kapak öbür oyunlardaki gibidir. Dokunma listelerine kendiliğinden girer.
 4. Resimler Blender ile üretilir: `pip install bpy scikit-image scipy pillow`, sonra `python3 tools/yaban/yap.py [ad ...]`. Çıktı `public/yaban` içine gider. Var olan resim değişirse `wild3d.js` içindeki `?v=` sayısını artır.
+
+Her hikâyenin sonunda `src/engine/wild-end.js` on üç saniyelik bir sahne oynatır: anne ya da baba yuvaya döner, topladığını yavrularına verir, sonra sarılırlar. Hayvanda `cubs` (yuva resmindeki yavru yüzlerinin yeri) şarttır; `grown` önden büyük hayvan, `hug` varsa tek parça sarılma resmidir.
 
 `tests/yaban.test.mjs` her hikâyeyi yapay oyuncuyla, kamerayla ve dokunarak, dik ve yatık ekranda bitirir.
 
