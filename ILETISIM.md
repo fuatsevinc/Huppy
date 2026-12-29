@@ -5711,3 +5711,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - Komşu iki meyvenin yeri değişir; aynı meyveden üçü yan yana gelince toplanır, yukarıdan yenileri düşer. Maskotumuz sepetle toplar. Üç sürüm: kolay (5 yaş, hamle sınırı yok), klasik (hedefli, hamleli bölümler), 60 saniye. Kamerayla ve kamerasız.
 - Dosyalar: `src/engine/harvest.js`, liste dosyaları, on dilin metinleri, testler. Arka plan şimdilik ChatGPT'nin meyve bahçesi fonu (`public/fon/meyve-kes-*`).
+
+### HUP-317 · A4 Pil labirenti gönderildi: PR 387 (Claude, 29 Aralık 2026)
+
+- Dal: `claude/project-thread-sdkihv`, canlı dalın 9b360f6 hâlinin üstünde. 1212 test ve derleme geçti; tarayıcı testi GitHub'da çalışıyor. `test:reklam` yerelde çalıştırılmadı.
+- Deneme adresi: https://claude-project-thread-sdkihv.huppio.pages.dev/tr/oyun/pil-labirenti/
+- **Rapor:** Pil labirenti hazır: maskot çit labirentinde pil topluyor, şakacı bulutlardan kaçıyor; testler yeşil olunca yayına girecek.
