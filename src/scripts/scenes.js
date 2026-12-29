@@ -71,6 +71,7 @@ export const scenes = {
   elephant: ['#bfe3f2','#6f7f8c','yaban-fil'],
   kangaroo: ['#f6cf9a','#a8502a','yaban-kanguru'],
   penguin: ['#dff1fb','#2a6f9e','yaban-penguen'],
+  turtle: ['#8fe0e6','#0f7f8f','yaban-kaplumbaga'],
   snake: ['#2fa58c','#17456f','robot-tamam robot-sevinc'],
   hedge: ['#7fae55','#d9c59c','simsir robot-merhaba robot-sevinc pil'],
   isles: ['#4c93d9','#f6e3d2','ada robot-merhaba robot-sevinc pil'],
@@ -463,6 +464,11 @@ export function paint(ctx, id, time, target) {
       const g=x.createLinearGradient(0,0,0,40); g.addColorStop(0,'#f7a65a'); g.addColorStop(1,'#fde3b4'); x.fillStyle=g; x.fillRect(0,0,100,62); oval('#fff2c8',20,13,7); x.fillStyle='#b4552c'; x.beginPath(); x.moveTo(0,40); x.lineTo(22,30); x.lineTo(48,30); x.lineTo(60,39); x.lineTo(100,34); x.lineTo(100,62); x.lineTo(0,62); x.fill();
       x.fillStyle='#4f9fc4'; x.fillRect(0,46,100,16); const u=(time*.9)%1, go=((time*.9|0)+u)*34; for(let i=-1;i<4;i++) { const px=50+i*34-u*34+17; oval('#3f86aa',px,55.5,12,3); oval('#8d6a55',px,54,9,3.2); oval('#a98571',px,53,7.5,2); }
       const h=Math.sin(((u+.5)%1)*Math.PI), k=(u+.5)%1; if(k<.3) { x.globalAlpha=1-k/.3; x.strokeStyle='#dff4ff'; x.lineWidth=1; x.beginPath(); x.ellipse(50,56,9+k*30,2.5+k*8,0,0,6.283); x.stroke(); x.globalAlpha=1; } draw('yaban-kanguru',50,34-h*13,38,(h-.5)*.12); break;
+    }
+    case 'turtle': {
+      // Deniz kaplumbağası mercanların üstünde yüzer, hava kabarcıkları yükselir.
+      const g=x.createLinearGradient(0,0,0,62); g.addColorStop(0,'#5fd8df'); g.addColorStop(.6,'#12839b'); g.addColorStop(1,'#0a5570'); x.fillStyle=g; x.fillRect(0,0,100,62); oval('#ffffff55',50,0,26,10); oval('#d9c39a',50,66,70,13); for(const [X,c,h] of [[10,'#ef5a3c',13],[22,'#b04bb0',9],[80,'#f2a52e',11],[92,'#ef5a3c',15]]) for(let i=-2;i<3;i++) line(c,2.2,X,57,X+i*2.6,57-h+Math.abs(i)*1.6+Math.sin(time*2+i+X)*.6);
+      for(let i=0;i<9;i++) { const v=(time*.22+i/9)%1; x.globalAlpha=.7*(1-v); oval('#e6fcff',12+i*9.5+Math.sin(time*2+i)*2,58-v*56,1+i%3*.6,1+i%3*.6); } x.globalAlpha=1; draw('yaban-kaplumbaga',50+Math.sin(time*.9)*9,30+Math.sin(time*1.7)*5,27,Math.cos(time*.9)*.14); break;
     }
     case 'penguin': {
       // Genç penguen karların üstünde yalpalar, arkasından kar savrulur.

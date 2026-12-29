@@ -21,9 +21,9 @@ function brain(g, me) {
   if (S.kind === 'kukre') return { x: W / 2, y: Q.breath >= 1 && Q.things.some(o => o.k === 'foe' && !o.done) && Q.things.every(o => o.done || o.z < ROAR - 1) ? H * .2 : low };
   if (STILL.has(S.kind)) { const all = g.wildTargets().sort((a, b) => a.o.z - b.o.z), a = Q.scent ? null : S.kind === 'kaz' ? all.find(t => t.o.good) : all[0]; return a ? { x: a.x, y: a.y, tap: true } : { x: W / 2, y: H * .1 }; }
   if (Q.watch) return me.last || { x: W / 2, y: low };
-  const next = Q.things.filter(o => !o.done && o.at - Q.s > -.2 && o.at - Q.s < 12), bad = next.filter(o => ['block', 'fall', 'hawk', 'trash'].includes(o.k)), fork = next.find(o => o.k === 'fork'), good = next.find(o => o.k === 'food'), hop = next.find(o => o.k === 'hop'), step = next.find(o => o.k === 'step'), jump = next.find(o => ['gap', 'log'].includes(o.k) && o.at - Q.s < 2.4 || o.k === 'snap' && o.at - Q.s < 5 || o.k === 'hop' && o.at - Q.s < 2.2 && Math.abs(o.x - Q.px) < .7);
-  const free = LANES.filter(x => !bad.some(o => o.at - Q.s < 8 && Math.abs(o.x - x) < 1)), want = step ? step.x : fork ? fork.x : hop && free.some(x => Math.abs(x - LANES[hop.lane]) < .3) ? LANES[hop.lane] : good && free.some(x => Math.abs(x - good.x) < .3) ? good.x : free.sort((a, b) => Math.abs(a - Q.px) - Math.abs(b - Q.px))[0] ?? 0;
-  return { x: (want / 1.75 / 2.9 + .5) * W, y: jump ? H * .25 : low };
+  const next = Q.things.filter(o => !o.done && o.at - Q.s > -.2 && o.at - Q.s < 12), bad = next.filter(o => ['block', 'fall', 'hawk', 'trash'].includes(o.k)), fork = next.find(o => o.k === 'fork'), good = next.find(o => o.k === 'food'), hop = next.find(o => o.k === 'hop'), step = next.find(o => o.k === 'step'), ring = next.find(o => o.k === 'ring'), deep = ANIMALS[g.id].swim && ((next.find(o => o.k === 'log') ? 1.7 : (ring || next.find(o => o.k === 'food'))?.y - .45) || .8), jump = next.find(o => ['gap', 'log'].includes(o.k) && o.at - Q.s < 2.4 || o.k === 'snap' && o.at - Q.s < 5 || o.k === 'hop' && o.at - Q.s < 2.2 && Math.abs(o.x - Q.px) < .7);
+  const free = LANES.filter(x => !bad.some(o => o.at - Q.s < 8 && Math.abs(o.x - x) < 1)), want = step ? step.x : ring ? ring.x : fork ? fork.x : hop && free.some(x => Math.abs(x - LANES[hop.lane]) < .3) ? LANES[hop.lane] : good && free.some(x => Math.abs(x - good.x) < .3) ? good.x : free.sort((a, b) => Math.abs(a - Q.px) - Math.abs(b - Q.px))[0] ?? 0;
+  return { x: (want / 1.75 / 2.9 + .5) * W, y: deep ? H * (.80 - Math.max(.05, deep) / 1.9 * .5) : jump ? H * .25 : low };
 }
 function run(id, mode, touch, W, H, think = brain, max = 240) {
   const g = start(id, mode, touch, W, H), me = {}, t = new Touch(); let n = 0, was = null;
@@ -40,7 +40,7 @@ test('her hikâye iki yolla ve iki ekranda bitirilir', () => quiet(() => {
   }
 }));
 test('hiçbir şey yapmayan oyuncu canını yitirir ama yalnızca o hikâye yeniden başlar, ilk hikâyede can gitmez', () => quiet(() => {
-  for (const id of WILD) for (const s of ANIMALS[id].stories) { if (['topla', 'saklan', 'kaz', 'kur', 'yakala', 'balik', 'ulu', 'sula'].includes(s.kind)) continue; const g = start(id, s.id, true); let again = false; for (let i = 0; i < 120 * 60 && !again; i++) { g.update(DT, []); again = g.wild_.phase === 'yeniden'; } assert.ok(again, `${id} ${s.id}`); for (let i = 0; i < 180; i++) g.update(DT, []); assert.equal(g.mode.id, s.id); assert.equal(g.wild_.phase, 'oyna'); assert.equal(g.lives, 3); assert.ok(!g.over); }
+  for (const id of WILD) for (const s of ANIMALS[id].stories) { if (['topla', 'saklan', 'kaz', 'kur', 'yakala', 'balik', 'ulu', 'sula', 'halka'].includes(s.kind)) continue; const g = start(id, s.id, true); let again = false; for (let i = 0; i < 120 * 60 && !again; i++) { g.update(DT, []); again = g.wild_.phase === 'yeniden'; } assert.ok(again, `${id} ${s.id}`); for (let i = 0; i < 180; i++) g.update(DT, []); assert.equal(g.mode.id, s.id); assert.equal(g.wild_.phase, 'oyna'); assert.equal(g.lives, 3); assert.ok(!g.over); }
   const g = start(WILD[0], '1-1', true); for (let i = 0; i < 90 * 60 && g.mode.id === '1-1'; i++) { g.update(DT, []); if (g.mode.id === '1-1') assert.equal(g.lives, 3); }
 }));
 test('yeni hikâyenin ve yeniden başlamanın ilk anında hız bir sayıdır, yoksa koşan hayvan ekrandan silinir', () => quiet(() => {
