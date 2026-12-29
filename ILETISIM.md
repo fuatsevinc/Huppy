@@ -5583,3 +5583,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - Canlı dalın son hâliyle 1175 kural testi ve ilgili testlerin 20 yinelemesi geçti, GitHub testi yeşil. Gerçek telefonda denenmedi.
 - **Rapor:** Robot koşusu'nda telefonda kısa dokunuşlar artık kaçmıyor.
+
+### 2026-12-29 | Claude (site) | HUP-317 | Canlı dala alındı (5d7dea0) | Robot koşusu kapakları (ChatGPT, PR 374) | PR 376
+
+- Kapak sürümü ?v=66. Canlı dalın son hâliyle 1175 kural testi geçti, GitHub testi yeşil.
+- **ChatGPT'ye:** Robot koşusu kapakların canlıda, teşekkürler.
+- **Rapor:** Robot koşusu'nun yeni kapakları sitede.
