@@ -4581,7 +4581,21 @@ test('robot konvoyu: her sürümde her ekranda çizilir, dokuz söz on dilde ayr
   const find = o => o?.snakeWords ? o : o && typeof o === 'object' ? Object.values(o).map(find).find(Boolean) : null; for (const l of ['tr', 'de', 'en', 'fr', 'es', 'it', 'nl', 'pt', 'vi', 'ja']) assert.equal(new Set(find({ ...(await import(`../src/i18n/diller/${l}.js`)) }).snakeWords).size, 9, l);
   for (const mode of Object.keys(CONVOY)) for (const [W, H] of [[1280, 720], [1280, 590], [640, 1280], [720, 960]]) for (const touch of [true, false]) { const g = new Game('snake', W, H, null, { touch, mode }), P = g.snakePlace(); g.wait = 0; g.met = true; g.update(1 / 60, []); assert.ok(g.snake_); g.snakeWord(); assert.ok(P.y + P.h <= H && P.h > g.U * .5); assert.ok(P.text.y + P.text.z * 1.3 < P.y, `${W}x${H}`); }
 });
+test('robot konvoyu: üç boyutlu sahnede parmağın yeri, alandaki aynı yere düşer', async () => {
+  const { Winter } = await import('../src/engine/snake3d.js'), { PerspectiveCamera } = await import('three');
+  for (const [W, H] of [[1280, 720], [667, 375], [568, 320], [390, 844], [360, 640], [768, 1024]]) for (const touch of [{}, null]) {
+    const g = new Game('snake', W, H, null, { mode: 'klasik' }), at = `${W}x${H} ${touch ? 'dokunma' : 'kamera'}`; g.touch = touch; const P = g.snakePlace(), s = Object.assign(Object.create(Winter.prototype), { P, W, H, w: P.w / P.r, d: P.h / P.r, cam: new PerspectiveCamera() }); s.frame(W, H, touch);
+    for (const x of [-99, 0, 99]) { s.place(x); for (const u of [.1, .5, .9]) for (const v of [.05, .5, .95]) { const o = { x: P.x + u * P.w, y: P.y + v * P.h }, b = s.aim(s.see(o, 0)); assert.ok(Math.hypot(b.x - o.x, b.y - o.y) < 1, `${at} ${JSON.stringify([o, b])}`); } }
+    // Kamera robotu izleyince alanın her yeri ekranda kalır, uzak kenar yazının altındadır.
+    for (const u of [.04, .5, .96]) for (const v of [.02, .5, .98]) { const q = s.seeFrom({ x: P.x + u * P.w, y: P.y + v * P.h }); assert.ok(q.x > 0 && q.x < W && q.y > P.text.y && q.y < H, `${at} ${u} ${v} ${JSON.stringify(q)}`); }
+  }
+});
+test('robot konvoyu: sahne açıkken robot parmağın gösterdiği yere gider', () => {
+  const g = new Game('snake', 1280, 720, null, { mode: 'sakin' }), k = .5; g.touch = {}; g.view = { scene: { near: 1, build() {}, see: o => ({ x: o.x * k, y: o.y * k }), seeFrom: o => ({ x: o.x * k + 200, y: o.y * k + 100 }), aim: o => ({ x: o.x / k, y: o.y / k }) } };
+  const p = { x: 500 * k, y: 400 * k, z: 0 }, h = { id: 1, hs: 90, l: Array(21).fill(p), p: Array(21).fill(p), c: p, pc: p }; for (let i = 0; i < 400 && !g.snake_; i++) g.update(1 / 60, [h]); const S = g.snake_; S.food.forEach(f => { f.u = .95; f.v = .9; }); for (let i = 0; i < 300; i++) g.update(1 / 60, [h]); assert.ok(Math.hypot(S.head.x - 500, S.head.y - 400) < g.snakePlace().r * 2, JSON.stringify(S.head));
+  const f = g.snakeAt(S.food[0]), q = g.snakeSpots()[0]; assert.ok(Math.abs(q.x - f.x * k) < .01 && Math.abs(q.y - f.y * k) < .01);
 
+});
 // ---- Kuş uçuşu
 const skyRaw = (() => { const b = readFileSync(new URL('../public/ucus/arazi.bin', import.meta.url)); return new Uint16Array(b.buffer.slice(b.byteOffset, b.byteOffset + b.length)); })();
 const fly = (kind, W = 1280, H = 720, touch = true, mode = 'gorev') => { const g = new Game('flight', W, H, null, { touch, kind, mode }), t = new Touch(), land = new Land(skyRaw, BIRDS[kind].amp, BIRDS[kind].sea); g.view = { scene: { world: () => land } }; g.wait = 0; g.flightEnter(); const Q = g.flight_, hand = (x, y) => { const p = { x: W * (.5 + x * (H > W ? .36 : .27)), y: H * (.52 + y * .28) }; return { l: Array.from({ length: 21 }, () => ({ ...p })), c: p, hs: 90 }; }; return { g, t, Q, land, hand, step: (n, h) => { for (let i = 0; i < n && !g.over; i++) g.update(1 / 60, h ? [h] : touch ? t.hands(g, 1 / 60) : []); } }; };
