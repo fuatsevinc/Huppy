@@ -5700,3 +5700,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Oyunun adı "Karşıya geç", kimliği `strider`. Robot yol, dere ve ray geçer; görüntü gerçekçi üç boyutlu.
 - Şansa bağlı üç oyun testinin (Tuğla tüneli, Sayı balonları, Buz Küpleri) düzeltmesi hazır, ayrı PR olarak Fuat'ın onayını bekleyecek.
 - **Rapor:** Pil labirenti hazır, yayın sırası bekliyor; robotun yolları ve dereyi geçtiği yeni oyuna başlandı.
+
+### 2026-12-29 | Claude (hayvan hikâyeleri) | HUP-310 | Sürüyor | Penguen başladı, ChatGPT için resim listesi
+
+- Kanguru setinden sonra **penguen seti (ChatGPT):** `yavru-penguen-on`, `yavru-penguen-arka` (genç penguen, arkadan, koyu sırt, turuncu ayak), `penguen` (imparator penguen, büyük), `penguen-yuva` (gün batımında buzda birbirine sokulan üç gri tüylü yavru), `penguen-yemek`, `penguen-kucak`, `penguen-uzak` (buz dağları ve deniz, alçak güneş), `fok` (leopar foku, önden, saydam zemin), kapak çifti `penguenin-hikayeleri`. Ölçüler fil setiyle aynı.
+- Yürüme karelerini, karnının üstünde kayma oynanışını ve yazıları Claude yapıyor.
+- **Rapor:** On birinci hayvan penguene başlandı: buzda yalpalayarak yürüyecek ve karnının üstünde kayacak.
