@@ -83,7 +83,7 @@ import { DIVE, LOOT, newDives } from '../src/engine/sea.js';
 import { EXTRA, LONGEST, newWords, pool, WORDS } from '../src/engine/words.js';
 import { BINS, newShift, takes, WASTE, SIZE as BINSIZE } from '../src/engine/recycle.js';
 import { CLASH, HOMES, newVillage, SIZE } from '../src/engine/homes.js';
-import { ATOMS, MOLECULES, newOrders } from '../src/engine/molecule.js';
+import { ATOMS, GUESSES as MOLGUESSES, MOLECULES, counts as molCounts, guessList, lines as molLines, newOrders } from '../src/engine/molecule.js';
 import { kindOf, newPool, THINGS } from '../src/engine/float.js';
 import { newTrain, same, WAGONS } from '../src/engine/train.js';
 import { LEVELS, PULL, REST, SEEN, advance, build, power, shoot as launch } from '../src/engine/sling.js';
@@ -1869,7 +1869,7 @@ test('molekül fabrikası: molekül adları on dilde eksiksizdir', async () => {
 
 test('molekül fabrikası: sürükleyerek sekiz sipariş kurulur, tam puan ve üç yıldız', () => {
   for (const mode of LAB) for (const [W, H] of [[1280, 720], [640, 1280], [720, 960]]) {
-    const s = bench(mode, W, H), { g, step } = s; for (let k = 0; k < 8; k++) { const S = g.molecule_, m = `${mode} ${W}x${H} ${k}`; assert.equal(S.k, k, m); while (!S.won) { const i = g.moleculeOpen()[0]; plug(s, bin(g, need(g)), g.moleculeAt(i)); assert.ok(S.full.has(i), m); } step(60 * 3 + 130); }
+    const s = bench(mode, W, H), { g, step } = s; for (let k = 0; k < 8; k++) { const S = g.molecule_, m = `${mode} ${W}x${H} ${k}`; assert.equal(S.k, k, m); while (!S.won) { const i = g.moleculeOpen()[0]; plug(s, bin(g, need(g)), g.moleculeAt(i)); assert.ok(S.full.has(i), m); } step(60 * 5 + 130); }
     assert.ok(g.over); assert.equal(g.score, 24); assert.equal(g.stars.filter(v => g.score >= v).length, 3);
   }
 });
@@ -1888,7 +1888,7 @@ test('molekül fabrikası: bütün moleküller, kart, kutular, robot ve düğme 
   for (const [W, H] of [[1280, 720], [1280, 640], [1280, 590], [640, 1280], [720, 1280], [720, 960], [960, 720]]) for (let k = 0; k < MOLECULES.length; k++) {
     const g = new Game('molecule', W, H, null, { touch: true, mode: 'buyuk' }); g.moleculeDeal(0); g.molecule_.m = k; g.moleculeHome(); const P = g.moleculePlace(), { plate: B, card: C, tray: R } = P, m = `${W}x${H} ${MOLECULES[k].f}`, half = R.gap * 1.5 + R.r * 1.55; assert.ok(B.u > g.U * .09, `${m} ${B.u / g.U}`);
     MOLECULES[k].atoms.forEach(([e], i) => { const p = g.moleculeAt(i), r = ATOMS[e].r * B.u; assert.ok(Math.abs(p.x - B.cx) + r < B.w / 2 && Math.abs(p.y - B.cy) + r < B.h / 2, m); }); assert.ok(B.cy + B.h / 2 < R.y - R.r * 1.4, m); assert.ok(B.cy - B.h / 2 > P.chips.y, m); assert.ok(R.gap > R.r * 2.1 && W / 2 - half > 0, m);
-    if (W > H) { assert.ok(C.x - C.w / 2 > B.cx + B.w / 2 && C.x + C.w / 2 < W && C.y - C.h / 2 > H * .29 && C.y + C.h / 2 < P.hint.y - P.hint.r && B.cx - B.w / 2 > W * .1, m); assert.ok(P.hint.x - P.hint.r > W / 2 + half && P.bot.x + P.bot.s * .4 < W / 2 - half, m); assert.ok(R.y + R.r * 1.4 < H * .895, m); } else { assert.ok(C.y - C.h / 2 > P.chips.y && C.y + C.h / 2 < B.cy - B.h / 2, m); assert.ok(P.hint.y - P.hint.r > R.y + R.r * 1.4 && P.bot.y - P.bot.s * .5 > R.y + R.r * 1.3, m); }
+    if (W > H) { assert.ok(C.x - C.w / 2 > B.cx + B.w / 2 && C.x + C.w / 2 < W && C.y - C.h / 2 > H * .29 && (C.y + C.h / 2 < R.y - R.r * 1.4) && C.y + C.h / 2 < P.hint.y - P.hint.r && B.cx - B.w / 2 > W * .1, m); assert.ok(P.hint.x - P.hint.r > W / 2 + half && P.bot.x + P.bot.s * .4 < W / 2 - half, m); assert.ok(R.y + R.r * 1.4 < H * .895, m); } else { assert.ok(C.y - C.h / 2 > P.chips.y && C.y + C.h / 2 < B.cy - B.h / 2, m); assert.ok(P.hint.y - P.hint.r > R.y + R.r * 1.4 && P.bot.y - P.bot.s * .5 > R.y + R.r * 1.3, m); }
   }
 });
 
@@ -1896,6 +1896,31 @@ test('molekül fabrikası: kamerada atom yerinin üstüne gelince takılır, yan
   const g = new Game('molecule', 1280, 720, null, { mode: 'resim' }), h = { hs: 90, l: [] }, pose = p => { h.l = Array.from({ length: 21 }, (_, i) => ({ x: p.x + (i % 4 - 1.5) * 40, y: p.y + (i === 0 ? 100 : i >= 8 ? -80 : 0) })); h.l[8] = { ...p }; h.l[4] = { x: p.x - 90, y: p.y + 40 }; }, go = n => { for (let i = 0; i < n; i++) g.update(1 / 60, [h]); };
   pose({ x: 60, y: 60 }); g.wait = 0; go(100); const S = g.molecule_, bring = (o, wait) => { const from = { x: o.hx, y: o.hy }, to = g.moleculeAt(g.moleculeOpen()[0]); pose({ x: 60, y: 60 }); go(40); pose(from); go(20); assert.ok(g.carried(o)); for (let i = 1; i <= 20; i++) { pose({ x: from.x + (to.x - from.x) * i / 20, y: from.y + (to.y - from.y) * i / 20 }); go(1); } go(wait); };
   bring(notNeed(g), 85); assert.equal(S.wrong, 1); bring(bin(g, need(g)), 25); assert.equal(S.full.size, 1); assert.equal(g.turned(390, 844).molecule_, S); bring(bin(g, need(g)), 25); assert.ok(S.won); assert.equal(g.score, 2);
+});
+
+test('molekül fabrikası: kamerada kutular, yerler ve kartlar elin yetiştiği yerde, hiçbir şey binmez', () => {
+  for (const [W, H] of [[1280, 720], [1280, 640], [640, 1280], [720, 1280], [720, 960], [960, 720]]) for (const small of [0, 1]) for (const touch of [true, false]) for (const mode of ['buyuk', 'tahmin']) for (let k = 0; k < MOLECULES.length; k++) {
+    globalThis.innerWidth = small ? W / 2 : W; globalThis.innerHeight = small ? H / 2 : H; try {
+      const g = new Game('molecule', W, H, null, { touch, mode }); g.moleculeDeal(0); const S = g.molecule_; S.m = k; if (S.things.length) g.moleculeHome(); const P = g.moleculePlace(), { plate: B, card: C, text: E, tray: R } = P, m = `${mode} ${W}x${H} ${small} ${touch} ${MOLECULES[k].f}`, box = b => [b.x - b.w / 2, b.y - b.h / 2, b.x + b.w / 2, b.y + b.h / 2], L = [box({ ...B, x: B.cx, y: B.cy }), box(C), box(E)];
+      if (S.ask) L.push(...P.cards.map(box)); else { const xs = S.things.map(t => t.hx), ys = S.things.map(t => t.hy); L.push([Math.min(...xs) - R.r * 1.3, Math.min(...ys) - R.r * 1.4, Math.max(...xs) + R.r * 1.3, Math.max(...ys) + R.r * 1.4], [P.hint.x - P.hint.r, P.hint.y - P.hint.r, P.hint.x + P.hint.r, P.hint.y + P.hint.r]); }
+      L.forEach((a, i) => { assert.ok(a[0] >= 0 && a[1] >= 0 && a[2] <= W && a[3] <= H, `${m} ${i} ${a.map(Math.round)}`); L.slice(i + 1).forEach((b, j) => assert.ok(a[2] <= b[0] + 1 || b[2] <= a[0] + 1 || a[3] <= b[1] + 1 || b[3] <= a[1] + 1, `${m} ${i} ${i + j + 1} ${a.map(Math.round)} / ${b.map(Math.round)}`)); });
+      if (!touch) for (const y of [...MOLECULES[k].atoms.map((_, i) => g.moleculeAt(i).y), ...S.things.map(t => t.hy), ...(S.ask ? P.cards.map(c => c.y) : [P.hint.y])]) assert.ok(y <= H - g.U * .39, `${m} ${y}`);
+      MOLECULES[k].atoms.forEach(([e], i) => { const p = g.moleculeAt(i), r = ATOMS[e].r * B.u; assert.ok(Math.abs(p.x - B.cx) + r < B.w / 2 && Math.abs(p.y - B.cy) + r < B.h / 2, m); });
+    } finally { delete globalThis.innerWidth; delete globalThis.innerHeight; } }
+});
+test('molekül fabrikası: yanlış atomun nedeni ve biten molekülün ne olduğu yazar', () => {
+  for (const M of MOLECULES) M.atoms.forEach(([e], i) => assert.equal(molLines(M, i), ATOMS[e].arms, M.f));
+  const s = bench('formul'), { g } = s; g.molecule_.list[3] = 3; g.moleculeDeal(3); s.step(100); const S = g.molecule_; assert.match(g.moleculeWord(), /çizgileri say/); plug(s, bin(g, 'N'), g.moleculeAt(0)); assert.match(g.moleculeWord(), /Buraya 2 çizgi geliyor.*sayısı 3/); s.step(480); assert.match(g.moleculeWord(), /çizgileri say/); while (!S.won) plug(s, bin(g, need(g)), g.moleculeAt(g.moleculeOpen()[0])); assert.match(g.moleculeWord(), /^Buz, su/);
+});
+test('molekül fabrikası: "Hangi formül?" on soru, tek doğru kart, benzer yanlışlar', () => {
+  for (let i = 0; i < 40; i++) { const l = guessList(); assert.equal(l.length, MOLGUESSES); assert.equal(new Set(l.map(a => a.m)).size, 10); assert.ok(l.slice(0, 5).every(a => a.m < 8) && l.slice(5).every(a => a.m > 7)); for (const a of l) { assert.equal(new Set(a.cards).size, 3); assert.equal(a.cards.filter(c => c === a.m).length, 1); } }
+  assert.deepEqual(molCounts(MOLECULES[11]), { C: 1, H: 4, N: 2, O: 1 });
+  for (const [W, H] of [[1280, 720], [640, 1280], [720, 960]]) { const s = bench('tahmin', W, H), { g } = s; for (let k = 0; k < 10; k++) { const S = g.molecule_, c = g.moleculePlace().cards[S.ask.indexOf(S.m)]; assert.equal(S.k, k); assert.match(g.moleculeWord(), /formülü hangisi/); tap(s, c.x, c.y); assert.equal(g.score, k * 2 + 2); s.step(290); } assert.ok(g.over); assert.equal(g.score, 20); }
+  const s = bench('tahmin'), { g } = s, S = g.molecule_; S.m = 4; S.ask = [3, 4, 12]; const c = g.moleculePlace().cards[0]; tap(s, c.x, c.y); assert.equal(g.score, 0); assert.equal(g.moleculeSpots().length, 0); assert.match(g.moleculeWord(), /C: 1, +O: 2 += +CO₂/);
+});
+test('molekül fabrikası: "Hangi formül?" kamerada durunca seçer; kaybolan ve önceden duran el sayılmaz', () => {
+  const g = new Game('molecule', 1280, 720, null, { mode: 'tahmin' }), h = { hs: 90, l: [] }, pose = p => { h.l = Array.from({ length: 21 }, () => ({ x: p.x, y: p.y })); }, go = n => { for (let i = 0; i < n; i++) g.update(1 / 60, [h]); }, away = { x: 640, y: 600 }, c = g.moleculePlace().cards; pose(c[0]); g.wait = 0; go(120); const S = g.molecule_; assert.equal(S.said, null); pose(away); go(3); for (const b of c) { pose(b); go(8); } assert.equal(S.said, null); pose(away); go(60); h.lost = true; pose(c[1]); go(90); assert.equal(S.said, null); h.lost = false; go(50); assert.equal(S.said, 1);
+  go(300); const N = g.molecule_; assert.notEqual(N, S); go(120); assert.equal(N.said, null);
 });
 
 // --- Hayvanı evine götür ---
