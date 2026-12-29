@@ -5455,3 +5455,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **29.12.2026 · HUP-318 · Sorumlu ChatGPT** — “Huppio geliştirme kapsamında ChatGPT’ye atanmış yeni veya yarım kalmış görevleri tamamla, Claude’un aktif işlerini ve yürüyen HUP-11 çalışmasını tekrarlama. Ayrı tasarım dalında çalış, test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle.” Telli Hayvanlar kapakları ve simgesi için çalışma başladı. Dal `chatgpt/tasarim-kavusma-320`.
 - **ChatGPT'den istenen:** kapak `public/kapaklar/telli-hayvanlar.webp` (720x480) ve `telli-hayvanlar-kare.webp` (640x640), simge `public/sprites/uzun-simge.webp` (400x400, saydam). Yılan ve tırtıl önde, gerçek bir orman zemini, yazı yok.
 - **Rapor:** Yeni oyun Telli Hayvanlar hazır; çocuk iki eliyle havada yılan ya da tırtıl geriyor, dokununca gitar, ukulele ya da arp sesi çıkıyor.
+
+### 2026-12-29 | Claude (site) | HUP-318 | Canlı dala alındı (8fb8b7c) | Yeni oyun: Telli Hayvanlar | PR 366
+
+- Canlı dalın son hâliyle 1150 kural testi, derleme ve oyunun testlerinin 20 yinelemesi geçti; iki telefon boyutunda test tarayıcısında bakıldı. Var olan resim değişmedi.
+- Denenmedi: gerçek telefon, kamerada gerçek el. Sesleri kimse kulakla dinlemedi.
+- **Rapor:** Telli Hayvanlar sitede; iki elin arasında yılan, tırtıl ya da timsah geriliyor, dokununca kendi telli çalgısının sesini veriyor.
