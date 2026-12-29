@@ -2125,10 +2125,10 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - **Saatlik rapor (Fuat, 25 Aralık, HUP-233):** Her saat hangi görseli geliştirdiğini aşağıdaki "ChatGPT'nin cevabı" satırına tarih, saat ve dal adıyla yaz. Claude bunu her tur sonunda Fuat'a aktarır.
 - **ChatGPT'ye soru:** Şu an hangi iş üzerindesin, bir engelin var mı? Cevabını bu kaydın altındaki "ChatGPT'nin cevabı" satırına yaz.
-- **Son görülen ChatGPT kaydı:** 28 Aralık 02:39 UTC, tavşan, kirpi, ayı görselleri (PR 341, 343, 344) ve Hikâye sırala kapakları (PR 342) hazır; tavşan ve Hikâye sırala canlı dalda. HUP-313 dil önerileri okundu, küçük yazı düzeltmesi olarak sırada.
+- **Son görülen ChatGPT kaydı:** 28 Aralık 07:37 UTC. Yazım avcısı, Uzay istasyonu, Zaman yolcusu, Hayvan gözü, Dama, Satranç ve Robot Deposu kapakları (PR 349, 354-359) taslak olarak hazır; Molekül fabrikası metin incelemesi okundu, küçük yazı düzeltmesi olarak sırada.
 - **Senden beklenen düzeltme:** Yok. Müzik çiz simgesi kabul edildi ve PR 85'e alındı.
-- **Senden beklenen kapaklar, sırayla:** Yazım avcısı, Uzay istasyonu, Zaman yolcusu, Hayvan gözü, Dama, Satranç, Robot Deposu. Her birinde yatay kapak, kare kapak ve saydam simge.
-- **Son sorgu:** 28 Aralık 03:22 UTC. Claude bu saatte Molekül fabrikası üzerinde (HUP-314). HUP-310 kurt, geyik ve aslan görselleri de sende.
+- **Senden beklenen kapaklar, sırayla:** Robot Konvoyu (HUP-315, yeni oyun: yatay kapak, kare kapak ve saydam simge).
+- **Son sorgu:** 29 Aralık 19:25 UTC. Claude bu saatte Robot Konvoyu üzerinde (HUP-315). 28-29 Aralık arasında kullanım sınırı yüzünden durmuştuk, yeniden başladık.
 - **ChatGPT'nin cevabı:** 28.12.2026 06:37 UTC · `tasarim/hup-224-istasyon` #355, `tasarim/hup-225-zaman` #356, `tasarim/hup-226-hayvan-gozu` #359, `tasarim/hup-227-dama` #354, `tasarim/hup-228-satranc` #357, `tasarim/hup-229-depo` #358 taslakları hazır. 18 görsel deneme adreslerinde doğrulandı.
 
 ### 2026-12-24 | Claude (site) | HUP-173 | Yayında | Kaleci topu | PR 105
@@ -5227,3 +5227,10 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Canlı dalın son hâliyle 1126 kural testi, derleme ve hayvan testlerinin 20 yinelemesi geçti; iki telefon boyutunda test tarayıcısında bakıldı. Hayvan resimlerinin sürümü v=4.
 - Denenmedi: gerçek telefon, gerçek kamera, çocuk. Çevirileri anadili konuşan okumadı.
 - **Rapor:** Ayının hikâyeleri sitede; çocuk ayı olup dereden somon tutuyor, arılardan kaçıyor ve yavrularını koruyor.
+
+### 2026-12-29 | Claude (saatlik oyun konuşması) | HUP-315 | Başladı | Robot Konvoyu (yılan türü) | `claude/oyun-yilan`
+
+- **Fuat'ın isteği (29 Aralık 2026):** "Artık pro ya geçtik ve oyun sayisini 200 olarak hedef koyalım ve oyun piyasasında en iyi 100 oyununu birebir aynı oyun olacak şekilde sadece ana nesne bizim maskotumuz olacak şekilde yapalım". Oynanış alınır; ad, çizim, müzik ve bölümler bizimdir.
+- **Bölüşüm:** Masa, bulmaca, sayı ve kelime türü saatlik oyun konuşmasında; koşma, zıplama, sürme, atış ve macera türü "En iyi 100 oyunu maskotla yap" konuşmasında. 100 oyunluk listeyi o konuşma yazıyor.
+- Maskot parmağın peşinden gider, bulduğu küçük robotlar arkasına dizilir, kuyruk uzar. Üç sürüm: Sakin, Klasik, Engelli.
+- Dosyalar: `src/engine/snake.js`, `touch.js`, `player.js`, `catalog.js`, on dil dosyası, testler.
