@@ -32,6 +32,7 @@ import { ERAS, FIRST as AGE_FIRST, ROUNDS as AGE_ROUNDS, RULES as AGE_RULES, str
 import { BEASTS, planFor as eyePlan, ROUNDS as EYE_ROUNDS, sceneFor as eyeScene, SEE } from '../src/engine/eyes.js';
 import { legal as damaLegal, play as damaPlay, robotTurn as damaRobot, RULES as DAMA_RULES, setup as damaSetup, turns as damaTurns } from '../src/engine/checkers.js';
 import { CONVOY, CRATES } from '../src/engine/snake.js';
+import { BIRDS, Land, project } from '../src/engine/flight.js';
 import { codeOf as depotCode, DEPOT, FIRST as FIRST_DEPOT, GOODS, newOrder as depotOrder } from '../src/engine/depot.js';
 import { keyOf as chessKey, legal as chessLegal, make as chessMake, robotMove as chessRobot, start as chessStart, verdict as chessEnd } from '../src/engine/chess-rules.js';
 import { newRow, pool as ridePool, ROUNDS as RIDE_ROUNDS, RULES as RIDE_RULES, WORDS as RIDE_WORDS } from '../src/engine/syllables.js';
@@ -4593,6 +4594,35 @@ test('robot konvoyu: sahne açıkken robot parmağın gösterdiği yere gider', 
   const p = { x: 500 * k, y: 400 * k, z: 0 }, h = { id: 1, hs: 90, l: Array(21).fill(p), p: Array(21).fill(p), c: p, pc: p }; for (let i = 0; i < 400 && !g.snake_; i++) g.update(1 / 60, [h]); const S = g.snake_; S.food.forEach(f => { f.u = .95; f.v = .9; }); for (let i = 0; i < 300; i++) g.update(1 / 60, [h]); assert.ok(Math.hypot(S.head.x - 500, S.head.y - 400) < g.snakePlace().r * 2, JSON.stringify(S.head));
   const f = g.snakeAt(S.food[0]), q = g.snakeSpots()[0]; assert.ok(Math.abs(q.x - f.x * k) < .01 && Math.abs(q.y - f.y * k) < .01);
 
+});
+// ---- Kuş uçuşu
+const skyRaw = (() => { const b = readFileSync(new URL('../public/ucus/arazi.bin', import.meta.url)); return new Uint16Array(b.buffer.slice(b.byteOffset, b.byteOffset + b.length)); })();
+const fly = (kind, W = 1280, H = 720, touch = true, mode = 'gorev') => { const g = new Game('flight', W, H, null, { touch, kind, mode }), t = new Touch(), land = new Land(skyRaw, BIRDS[kind].amp, BIRDS[kind].sea); g.view = { scene: { world: () => land } }; g.wait = 0; g.flightEnter(); const Q = g.flight_, hand = (x, y) => { const p = { x: W * (.5 + x * (H > W ? .36 : .27)), y: H * (.52 + y * .28) }; return { l: Array.from({ length: 21 }, () => ({ ...p })), c: p, hs: 90 }; }; return { g, t, Q, land, hand, step: (n, h) => { for (let i = 0; i < n && !g.over; i++) g.update(1 / 60, h ? [h] : touch ? t.hands(g, 1 / 60) : []); } }; };
+test('kuş uçuşu: el aşağı inince süzülüp hızlanır, yana gidince döner, kalkınca yükselir', () => {
+  for (const kind of Object.keys(BIRDS)) for (const [W, H] of [[1280, 720], [640, 1280]]) for (const touch of [true, false]) {
+    const sky = (x, y, n = 50) => { const f = fly(kind, W, H, touch, 'serbest'); f.Q.y += 120; const a = f.Q.a, y0 = f.Q.y, v = f.Q.v; f.step(n, f.hand(x, y)); return { turn: f.Q.a - a, up: f.Q.y - y0, v: f.Q.v - v, fold: f.Q.fold, bank: f.Q.bank }; };
+    const flat = sky(0, 0), dive = sky(0, 1), right = sky(1, .5), left = sky(-1, .5), up = fly(kind, W, H, touch, 'serbest'); assert.ok(Math.abs(flat.turn) < .01 && Math.abs(flat.up) < 8, kind);
+    assert.ok(dive.up < -7 && dive.v > 3 && dive.fold > .4, `${kind} dalış ${JSON.stringify(dive)}`); assert.ok(right.turn > .25 && right.bank > .5 && right.up < -3 && left.turn < -.25 && left.up < -3, kind + ' süzülürken dönüş');
+    const y = up.Q.y; up.step(60, up.hand(0, -1)); assert.ok(up.Q.y > y + 5 && up.Q.flap > .5, kind + ' yükselme');
+  }
+});
+test('kuş uçuşu: yere, suya ve dağa girmez; el yokken düz uçar', () => {
+  for (const kind of Object.keys(BIRDS)) for (let k = 0; k < 4; k++) { const f = fly(kind, 1280, 720, true, 'serbest'); for (let s = 0; s < 60; s++) { f.step(60, f.hand(Math.random() * 2 - 1, s % 4 ? 1 : Math.random() * 2 - 1)); assert.ok(f.Q.y >= f.land.top(f.Q.x, f.Q.z) + 1.4 && Number.isFinite(f.Q.x + f.Q.z + f.Q.v), kind); assert.ok(f.Q.cam.y > f.land.top(f.Q.cam.x, f.Q.cam.z) + .5, kind + ' kamera yerin altında'); } }
+  const f = fly('kartal', 1280, 720, true, 'serbest'); f.step(60, f.hand(1, 1)); f.g.wait = 0; for (let i = 0; i < 200; i++) f.g.update(1 / 60, []); const a = f.Q.a; for (let i = 0; i < 60; i++) f.g.update(1 / 60, []); assert.ok(Math.abs(f.Q.a - a) < .02);
+});
+test('kuş uçuşu: ok tuşları ve tutulan parmak uçurur, parmak kalkınca kuş düzelir', () => {
+  const f = fly('kartal', 1280, 720, true, 'serbest'); f.t.key('ArrowRight', true, f.g); f.step(60); assert.ok(f.Q.bank > .5); f.t.key('ArrowRight', false, f.g); f.step(120); assert.ok(Math.abs(f.Q.bank) < .05); f.t.key('ArrowDown', true, f.g); const y = f.Q.y; f.step(60); assert.ok(f.Q.y < y - 8);
+  const q = fly('marti', 390, 844, true, 'serbest'); q.t.press(1, 60, 440); q.step(60); assert.ok(q.Q.bank < -.5); q.t.release(1); q.step(150); assert.ok(Math.abs(q.Q.bank) < .05, 'parmak kalkınca');
+});
+test('kuş uçuşu: her kuşun işaretleri uçarak alınır, yıldızlara yetişilir', () => {
+  const clamp = v => Math.min(1, Math.max(-1, v)), push = v => Math.sign(v) * (Math.abs(v) * .88 + .12);
+  for (const kind of Object.keys(BIRDS)) for (const [W, H] of [[1280, 720], [640, 1280]]) { const scores = []; for (let k = 0; k < 7; k++) { const f = fly(kind, W, H, false); let h = null; for (let i = 0; i < 95 * 60 && !f.g.over; i++) { if (i % 6 === 0) { const Q = f.Q, o = Q.targets[0], dx = o.x - Q.x, dz = o.z - Q.z, a = Math.atan2(dx, -dz) - Q.a, e = Math.atan2(Math.sin(a), Math.cos(a)), y = BIRDS[kind].job === 'hava' ? o.ground + 60 : o.y; h = f.hand(push(clamp(e * 1.6)), push(clamp(-Math.atan2(y - Q.y, Math.max(5, Math.hypot(dx, dz))) * 1.6))); } f.step(1, h); assert.ok(f.Q.targets.length >= 2); if (BIRDS[kind].job === 'balik') for (const o of f.Q.targets) assert.ok(Number.isFinite(o.y)); } assert.ok(f.g.over); scores.push(f.g.score); }
+    scores.sort((a, b) => a - b); assert.ok(scores[3] >= 8 && scores[6] <= 40, `${kind} ${W}x${H}: ${scores}`); }
+});
+test('kuş uçuşu: işaretin yeri ekranda doğru yerdedir, sürü en çok sekiz leylektir, ekran dönünce sürer', () => {
+  const c = { x: 0, y: 0, z: 0, a: 0, p: 0, r: 0, fov: 60 }, m = project(800, 600, c, 0, 0, -10); assert.ok(Math.abs(m.x - 400) < .01 && Math.abs(m.y - 300) < .01 && Math.abs(m.d - 10) < .01); assert.ok(project(800, 600, c, 2, 1, -10).x > 400 && project(800, 600, c, 2, 1, -10).y < 300 && project(800, 600, c, 0, 0, 10).d < 0);
+  const f = fly('leylek'); for (let i = 0; i < 12; i++) { const o = f.Q.targets[0]; f.g.flightGot(o); } assert.equal(f.Q.flock.length, 8); f.step(200); for (const b of f.Q.flock) assert.ok(Math.hypot(b.x - f.Q.x, b.z - f.Q.z) < 40);
+  const g = f.g.turned(640, 1280, {}); assert.equal(g.flight_, f.Q); assert.equal(g.kind.id, 'leylek');
 });
 // ---- Telli Hayvanlar
 const zoo = (mode, o = {}) => {
