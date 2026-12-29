@@ -202,8 +202,13 @@ class Wild {
     if ((S.kind === 'bul' || S.kind === 'son') && Q.finish) this.put(n++, A.baby, 0, .62, 3.2, 1.25, { alpha: clamp((Q.finish - g.clock) < .6 ? 1 : 0, 0, 1), shade: .6 });
     if (S.kind === 'balik') { ROCKS.forEach(([x, z, h, f]) => this.put(n++, A.rock, x, h * .32, z, h, { shade: .8, tint: f })); for (const i of [-1, 1]) this.put(n++, A.behind, i * (W > H ? 1.75 : .95), .42, 3.05, .84, { shade: .5, spin: Math.sin(t * 3 + i) * .03 }); }
     if (S.kind === 'kuyruk') { const hop = this.runs ? 0 : Math.abs(Math.sin(t * 5.2)); this.put(n++, this.gallop(.4), Q.guide || 0, (A.mumH || 1.5) * .52 + hop * .38, A.mumH ? 6.4 : 5.2, A.mumH || 1.5, { shade: .6 - hop * .25, spin: Math.sin(t * 5.2) * .03, tint: 1.08 }); }
-    if (S.kind === 'ulu') for (const i of [-1, 0, 1]) { const up = (Q.answer ? .5 + .5 * Math.sin(t * 5 + i) : (Q.howl || 0)) * .07; this.put(n++, A.behind, i * (W > H ? 1.25 : .72), .46 + up / 2 + Math.abs(i) * .02, 3.5 - Math.abs(i) * .3, .92 + up, { shade: .55, spin: Math.sin(t * 1.4 + i * 2) * .025 }); }
+    if (S.kind === 'ulu') for (const i of this.runs ? [-1, 1] : [-1, 0, 1]) { const up = (Q.answer ? .5 + .5 * Math.sin(t * 5 + i) : (Q.howl || 0)) * .07; this.put(n++, A.behind, i * (W > H ? 1.25 : .72), .46 + up / 2 + Math.abs(i) * .02, 3.5 - Math.abs(i) * .3, .92 + up, { shade: .55, spin: Math.sin(t * 1.4 + i * 2) * .025 }); }
     if (A.spray && !g.wildChase()) { const [, y, z] = g.wildTrunk(), h = y - .02; this.put(n++, A.spray, 0, y - h / 2, z, h, { shade: .7, spin: clamp(((Q.aim?.x ?? W / 2) / W - .5) * .09, -.05, .05), tint: 1.05 }); }
+    // Yerinde durulan hikâyelerde hayvanın kendisi önde oturur: ele doğru döner, uzanınca sıçrar, kükreyince öne atılır.
+    if (this.runs && !A.spray && !g.wildChase() && Q.phase === 'oyna') {
+      const hand = (g.wildHands || []).find(q => !q.lost), to = Q.reach ? Q.reach.x : hand && !/ulu|kukre/.test(S.kind) ? (g.touch ? hand.l[8] : hand.c).x : W / 2, up = Q.reach ? Math.sin(Q.reach.t / .35 * Math.PI) : 0, call = S.kind === 'ulu' ? (Q.howl || 0) * .06 : 0, h = (W > H ? .74 : .7) + call;
+      this.me = (this.me || 0) + (clamp(to / W * 2 - 1, -1, 1) - (this.me || 0)) * .14; this.put(n++, A.behind, this.me * (W > H ? .5 : .2), h / 2 - .02 + up * .2, (S.kind === 'kaz' ? 1.95 : 2.2) + (Q.roar || 0) * .35, h, { shade: .7, spin: -this.me * .1 + Math.sin(t * 1.7) * .012, tint: 1.05 });
+    }
     if (S.kind === 'koru') for (const i of [-1, 1]) this.put(n++, A.behind, i * (W > H ? 1.5 : .85), .36, 3.3, .72, { shade: .5, spin: Math.sin(t * 3 + i) * .03 });
     for (; n < this.things.length; n++) this.things[n].c.visible = this.things[n].d.visible = false;
   }

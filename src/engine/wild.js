@@ -259,7 +259,11 @@ Object.assign(Game.prototype, {
   wildArrow(x, X, Y, s) { const { U } = this, r = U * .06, p = 1 + .12 * Math.sin(this.clock * 14); for (const k of s ? [s] : [-1, 1]) { x.save(); x.translate(X + k * U * .13, Y); x.scale(k * p, p); x.fillStyle = '#ffd766'; x.strokeStyle = INK; x.lineWidth = U * .012; x.lineJoin = 'round'; x.beginPath(); x.moveTo(-r, -r * .35); x.lineTo(r * .1, -r * .35); x.lineTo(r * .1, -r); x.lineTo(r * 1.2, 0); x.lineTo(r * .1, r); x.lineTo(r * .1, r * .35); x.lineTo(-r, r * .35); x.closePath(); x.stroke(); x.fill(); x.restore(); } },
   // Patiler: kamerada oyuncunun ellerini izler, koşarken sırayla ileri uzanır, bir şey alınca ona uzanır.
   wildPaws(x, Q, S, scene) {
-    if (this.wildDef().spray && STILL.has(S.kind) || this.wildChase() && scene?.runs) return; const curl = clamp(Math.min((CURL - (Q.ball || 0)) / .18, (Q.ball || 0) / .22), 0, 1); if (Q.ball) { this.wildQuills(x, curl); if (curl > .5) return; }
+    if (scene?.runs) {   // hayvan zaten ekranda; kamerada elin yeri küçük bir ışıkla görünür
+      if (!this.wildChase() && !this.touch && !/ulu|kukre|sula/.test(S.kind)) for (const q of this.wildHands || []) { if (q.lost) continue; x.save(); x.lineWidth = this.U * .008; x.strokeStyle = '#ffe9a8'; x.fillStyle = '#ffffff50'; x.beginPath(); x.arc(q.c.x, q.c.y, this.U * .045, 0, TAU); x.fill(); x.stroke(); x.restore(); }
+      return;
+    }
+    if (this.wildDef().spray && STILL.has(S.kind)) return; const curl = clamp(Math.min((CURL - (Q.ball || 0)) / .18, (Q.ball || 0) / .22), 0, 1); if (Q.ball) { this.wildQuills(x, curl); if (curl > .5) return; }
     const { W, H, U } = this, art = scene?.shaded?.(this.wildDef().paw) || scene?.pics?.[this.wildDef().paw], still = STILL.has(S.kind), hs = (this.wildHands || []).filter(h => !h.lost), h = U * (W > H ? .78 : .62), run = Q.s * 1.15;
     for (const i of [0, 1]) {
       const s = i ? 1 : -1, swing = Q.air ? .9 : Math.sin(run + i * Math.PI), rest = { x: W / 2 + s * Math.min(W * .3, U * .42) - Q.sway * U * .012, y: H * (Q.air ? .74 : .9) - Math.max(0, swing) * U * .13 + (Q.speed < 1 ? U * .06 : 0) }, mine = hs.filter(q => hs.length > 1 ? (q.c.x > hs[1 - hs.indexOf(q)]?.c.x) === !!i : (q.c.x > W / 2) === !!i)[0]; let to = rest;
