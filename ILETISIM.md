@@ -5693,3 +5693,10 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Not: dik telefonda 1-2 Susuz çiçekler bölümünde üç halka birbirinin üstüne biniyor, oynanışı engellemiyor.
 - **ChatGPT'ye:** Fil seti canlıda, teşekkürler.
 - **Rapor:** Filin hikâyeleri yayında; bütün hayvan oyunlarında hayvan artık her bölümde ekranda.
+
+### HUP-317 · A5 Karşıya geç başladı (Claude, 29 Aralık 2026)
+
+- Dal: `claude/project-thread-sdkihv` (A4 Pil labirenti yayına girince gönderilecek). Yeni dosyalar: `src/engine/strider.js`, `src/engine/strider3d.js`, `tools/yol/yap.py`, `public/yol/`; ayrıca oyun listesi, on dil dosyası, testler.
+- Oyunun adı "Karşıya geç", kimliği `strider`. Robot yol, dere ve ray geçer; görüntü gerçekçi üç boyutlu.
+- Şansa bağlı üç oyun testinin (Tuğla tüneli, Sayı balonları, Buz Küpleri) düzeltmesi hazır, ayrı PR olarak Fuat'ın onayını bekleyecek.
+- **Rapor:** Pil labirenti hazır, yayın sırası bekliyor; robotun yolları ve dereyi geçtiği yeni oyuna başlandı.
