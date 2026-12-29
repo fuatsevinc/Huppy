@@ -32,6 +32,7 @@ import { ERAS, FIRST as AGE_FIRST, ROUNDS as AGE_ROUNDS, RULES as AGE_RULES, str
 import { BEASTS, planFor as eyePlan, ROUNDS as EYE_ROUNDS, sceneFor as eyeScene, SEE } from '../src/engine/eyes.js';
 import { legal as damaLegal, play as damaPlay, robotTurn as damaRobot, RULES as DAMA_RULES, setup as damaSetup, turns as damaTurns } from '../src/engine/checkers.js';
 import { CONVOY, CRATES } from '../src/engine/snake.js';
+import { HARVEST, STAR as HARVEST_STAR, deal as dealCrop, groups as cropGroups, moves as cropMoves, works as cropWorks } from '../src/engine/harvest.js';
 import { CUBES, DIRS as CUBE_DIRS, slide as slideCubes, stuck as cubesStuck } from '../src/engine/cubes.js';
 import { COURSE as RACE, newRow as runRow, RUNS } from '../src/engine/runner.js';
 import { FLIGHTS, FLOOR, TOP, newGap } from '../src/engine/copter.js';
@@ -2454,7 +2455,7 @@ test('robotun yolu: hatasız oyun tam puan alır, yıldız değişince bir kutu 
 test('robotun yolu: yanlış yolda robot başa döner, puan azalır, ipucu açılır; silme çalışır', () => {
   const s = coder('kolay'), { g } = s, Q = g.route_, L = Q.level; Q.level = { start: { i: 0, d: 1 }, star: 7, rocks: [5] }; Q.answer = [1, 1, 2]; pressOn(s, 2); pressOn(s, 'git'); s.step(60); assert.equal(Q.phase, 'back'); s.step(90); assert.equal(Q.phase, 'plan'); assert.equal(Q.bad, 0); assert.equal(Q.at, 0); assert.equal(Q.hint, null);
   pressOn(s, 1); assert.equal(Q.prog[0], 1); pressOn(s, 'git'); s.step(150); assert.equal(Q.tries, 2); assert.deepEqual(Q.hint, [1, 1, 2]); pressOn(s, 3); assert.equal(Q.prog[1], 3); pressOn(s, 'kutu0'); pressOn(s, 'sil'); assert.deepEqual(Q.prog, [3, null, null]); pressOn(s, 'sil'); assert.deepEqual(Q.prog, [null, null, null]); assert.ok(!g.routeSpots().some(b => b.id === 'git'));
-  for (const c of [1, 1, 2]) pressOn(s, c); pressOn(s, 'git'); s.step(100); assert.equal(g.score, 1); assert.ok(L);
+  for (const c of [1, 1, 2]) pressOn(s, c); pressOn(s, 'git'); s.step(100); assert.equal(g.score, 1);
 });
 
 test('robotun yolu: iki kişide yıldızın yerini öbür oyuncu seçer, roller değişir', () => {
@@ -4554,6 +4555,53 @@ test('bateri: yan telefonda zil sürüm adının, ritim şeridi düğmelerin alt
     for (const a of set) for (const b of set) if (a !== b) assert.ok(Math.hypot((a.x - b.x) / (a.rx + b.rx), (a.y - b.y) / (a.ry + b.ry)) > .8, `${w} ${a.n} ${b.n}`); } } finally { [globalThis.innerWidth, globalThis.innerHeight] = was; }
 });
 test('bateri: ekran dönünce öğrenilen ritim yerinde kalır', () => { const s = batterist('ogren'); s.hit('kick'); s.hit('snare'); const g = s.g.turned(720, 1280, {}); assert.equal(g.drums_.at, 4); });
+
+const farmer = (mode, W = 1280, H = 720, touch = true) => {
+  const g = new Game('harvest', W, H, null, { touch, mode }), t = new Touch(), step = (n = 1, hs) => { for (let i = 0; i < n && !g.over; i++) g.update(1 / 60, touch ? t.hands(g, 1 / 60) : hs || []); }; g.wait = 0; g.met = true; step(1); const Q = g.harvest_, n = HARVEST[mode].n;
+  const rest = () => { let k = 0; while (Q.phase !== 'oyna' && !g.over && k++ < 1500) step(); }, put = rows => { rest(); Q.cells = rows.flatMap((r, y) => r.map((k, x) => ({ id: 1000 + y * n + x, k, x, y, X: x, Y: y, v: 0, land: 9, wet: false }))); Q.want = null; Q.pick = -1; };
+  return { g, t, Q, n, step, rest, put };
+};
+// Üçlüsü olmayan zemin: her kare 0, 1, 2, 3 sırasıyla kayar.
+const field = n => Array.from({ length: n }, (_, y) => Array.from({ length: n }, (_, x) => (x + y * 2) % 4));
+test('bahçe hasadı: üçlüler, dörtlüler ve kesişen beşliler bulunur, yıldız sayılmaz', () => {
+  const g = [0, 0, 0, 1, 1, 2, 0, 3, 1, 1, 3, 0, 2, 1, 1, 2, 3, 3, 1, 1, 9, 9, 9, 0, 0]; const s = cropGroups(g, 5).map(a => a.sort((p, q) => p - q)); assert.equal(s.length, 3); assert.deepEqual(s.find(a => a[0] === 0), [0, 1, 2, 6, 11]);
+  assert.deepEqual(s.find(a => a[0] === 3), [3, 8, 13, 18]); assert.deepEqual(s.find(a => a[0] === 4), [4, 9, 14, 19]); const grid = Array(16).fill(0).map((_, i) => [0, 0, 0, 1, 0, 1, 2, 3, 0, 2, 1, 3, 1, 3, 2, 2][i]); assert.deepEqual(cropGroups(grid, 4).map(a => a.sort((p, q) => p - q)), [[0, 1, 2, 4, 8]]);
+});
+test('bahçe hasadı: dağıtılan tahtada hazır üçlü yok, en az iki hamle var', () => { for (const { n, kinds } of Object.values(HARVEST)) for (let i = 0; i < 60; i++) { const g = dealCrop(n, kinds); assert.equal(cropGroups(g, n).length, 0); assert.ok(cropMoves(g, n).length > 1); assert.ok(g.every(k => k >= 0 && k < kinds)); for (const [a, b] of cropMoves(g, n)) assert.ok(cropWorks(g, a, b, n)); } });
+test('bahçe hasadı: kaydırınca üçlü toplanır, boşa hamlede ürünler geri döner', () => {
+  for (const [W, H] of [[1280, 720], [768, 1024], [390, 844]]) {
+    const { g, t, Q, n, step, rest, put } = farmer('klasik', W, H), F = field(n); F[2][0] = F[2][1] = 4; F[1][2] = 4; put(F); assert.equal(cropGroups(g.harvestGrid(), n).length, 0); const was = Q.left, a = g.harvestAt(n + 2), c = g.harvestPlace().c;
+    t.press(1, a.x, a.y); step(2); t.move(1, a.x + 3, a.y + c * .7); step(1); assert.equal(Q.phase, 'değiş'); assert.equal(Q.left, was - 1); t.release(1); step(16); assert.ok(Q.got >= 3, `${W} toplandı`); rest(); assert.equal(Q.cells.length, n * n); assert.equal(new Set(Q.cells.map(q => q.y * n + q.x)).size, n * n); assert.equal(cropGroups(g.harvestGrid(), n).length, 0);
+    put(field(n)); const G = g.harvestGrid(), bad = [...Array(n * n - 1).keys()].find(i => i % n < n - 1 && !cropWorks(G, i, i + 1, n)), left = Q.left, p = g.harvestAt(bad); t.press(2, p.x, p.y); step(1); t.move(2, p.x + c * .8, p.y); step(1); t.release(2); assert.equal(Q.phase, 'geri'); rest(); assert.deepEqual(g.harvestGrid(), G); assert.equal(Q.left, left, 'boşa hamle sayılmaz');
+  }
+});
+test('bahçe hasadı: iki ürüne sırayla dokununca ve klavyeyle de değişir', () => {
+  const { g, t, Q, n, step, rest, put } = farmer('sure'), F = field(n); F[2][0] = F[2][1] = 4; F[1][2] = 4; put(F); const tap = i => { const p = g.harvestAt(i); t.press(1, p.x, p.y); step(2); t.release(1); step(2); }; tap(n + 2); assert.equal(Q.pick, n + 2); tap(2 * n + 2); assert.equal(Q.pick, -1); step(16); assert.ok(Q.got >= 3); rest();
+  const m = cropMoves(g.harvestGrid(), n)[0], was = Q.moves, go = i => { t.key('ArrowLeft', true, g); step(1); t.key('ArrowLeft', false, g); Object.assign(t.cur, g.harvestAt(i)); step(1); t.key(' ', true, g); step(2); t.key(' ', false, g); step(2); }; go(m[0]); assert.equal(Q.pick, m[0]); go(m[1]); assert.equal(Q.moves, was + 1);
+});
+test('bahçe hasadı: dörtlü sulu ürün yapar, sulu ürün satırı ve sütunu toplar; beşli yıldız yapar, yıldız bir türün hepsini toplar', () => {
+  { const { g, Q, n, step, put } = farmer('sure'), F = field(n); F[2][0] = F[2][1] = F[2][3] = 4; F[1][2] = 4; put(F); g.harvestSwap(n + 2, 2 * n + 2); step(12); assert.equal(Q.cells.filter(c => c.wet).length, 1); assert.deepEqual([Q.cells.find(c => c.wet).x, Q.cells.find(c => c.wet).y], [2, 2]); }
+  { const { g, Q, n, step, put } = farmer('sure'), F = field(n); F[2][0] = F[2][1] = 4; F[1][2] = 4; put(F); Q.cells.find(c => c.x === 0 && c.y === 2).wet = true; g.harvestSwap(n + 2, 2 * n + 2); step(12); assert.ok(Q.got >= 2 * n - 1, `${Q.got}`); assert.ok(!Q.cells.some(c => c.y === 2 || c.x === 0)); }
+  { const { g, Q, n, step, put } = farmer('sure'), F = field(n); F[2][0] = F[2][1] = F[2][3] = F[2][4] = 4; F[1][2] = 4; put(F); g.harvestSwap(n + 2, 2 * n + 2); step(12); assert.equal(Q.cells.filter(c => c.k === HARVEST_STAR).length, 1); }
+  { const { g, Q, n, step, put } = farmer('sure'), F = field(n), many = F.flat().filter(k => k === 1).length; assert.equal(F[0][1], 1); F[0][0] = HARVEST_STAR; put(F); g.harvestSwap(0, 1); step(12); assert.ok(Q.got >= many + 1); assert.ok(!Q.cells.some(c => c.k === 1 || c.k === HARVEST_STAR)); }
+});
+test('bahçe hasadı: hamle kalmayınca robot kasayı sallar, yeni tahta gelir', () => {
+  const { g, Q, n, step, rest } = farmer('kolay'); rest(); const dead = Array.from({ length: n * n }, (_, i) => 10 + i); Q.cells.forEach(c => { c.k = dead[c.y * n + c.x]; }); assert.equal(cropMoves(g.harvestGrid(), n).length, 0); Q.phase = 'düş'; step(2); assert.equal(Q.phase, 'karış'); step(80); rest(); assert.ok(cropMoves(g.harvestGrid(), n).length > 0); assert.equal(g.lives, g.def.lives ?? g.lives);
+});
+test('bahçe hasadı: sipariş tamamlanınca yenisi gelir; hamle bitince can gider ve aynı sipariş baştan başlar', () => {
+  const { g, Q, n, step, rest, put } = farmer('klasik'); rest(); const first = Q.need.map(q => q.k); Q.need.forEach(q => { q.left = 0; }); Q.phase = 'düş'; step(2); assert.equal(Q.stage, 1); assert.equal(Q.left, HARVEST.klasik.levels[1][1]); assert.ok(first.length); assert.equal(g.lives, 3);
+  const same = Q.need.map(q => q.k); Q.need[0].left = 1; Q.left = 0; Q.phase = 'düş'; step(2); assert.equal(Q.phase, 'bitti'); assert.equal(g.lives, 2); step(120); rest(); assert.deepEqual(Q.need.map(q => q.k), same); assert.ok(Q.need.every(q => q.left === q.all)); assert.equal(Q.left, HARVEST.klasik.levels[1][1]); put(field(n));
+  Q.stage = HARVEST.klasik.levels.length - 1; Q.need.forEach(q => { q.left = 0; }); Q.phase = 'düş'; step(2); assert.ok(Q.end); step(300); assert.ok(g.over); assert.equal(g.lives, 2);
+});
+test('bahçe hasadı: canlar bitince oyun biter, kolayda yüz ürünle tamam olur', () => { { const { g, Q, step, rest } = farmer('klasik'); rest(); g.lives = 1; Q.left = 0; Q.phase = 'düş'; step(200); assert.ok(g.over); } { const { g, Q, step, rest } = farmer('kolay'); rest(); Q.got = 100; Q.phase = 'düş'; step(300); assert.ok(g.over); } });
+test('bahçe hasadı: kamerada parmak bekleyince tutar, komşuya geçince değiştirir; kaybolan el sayılmaz', () => {
+  for (const [W, H] of [[1280, 720], [390, 844]]) for (const row of [0, 4]) {
+    const { g, Q, n, step, rest, put } = farmer('klasik', W, H, false), arm = Math.min(W, H) * .4, hand = (X, Y, lost) => ({ id: 1, lost, hs: 90, l: Array.from({ length: 21 }, (_, i) => ({ x: X, y: i === 8 ? Y : Y + arm, z: 0 })) }), pen = p => { let best = null; for (let y = 0; y < H - arm + 1; y += 2) { const q = g.harvestPen(hand(p.x, y), g.harvestPlace()); if (!best || Math.abs(q.y - p.y) < best.d) best = { d: Math.abs(q.y - p.y), y }; } return best; };
+    step(1, [hand(5, 5)]); let k = 0; while (Q.phase !== 'oyna' && k++ < 900) step(1, [hand(5, 5)]); const F = field(n); put(F); Q.arm = arm; const a = row * n + 2, b = a + 1, A = pen(g.harvestAt(a)), B = pen(g.harvestAt(b)); assert.ok(A.d < 4, `${W} ${row} erişim ${A.d}`);
+    step(40, [hand(g.harvestAt(a).x, A.y, true)]); assert.equal(Q.pick, -1, 'kayıp el'); step(12, [hand(g.harvestAt(a).x, A.y)]); assert.equal(Q.pick, -1, 'erken'); step(16, [hand(g.harvestAt(a).x, A.y)]); assert.equal(Q.pick, a, `${W} ${row}`); step(1, [hand(g.harvestAt(b).x, B.y)]); assert.equal(Q.pick, -1); assert.ok(['değiş', 'geri'].includes(Q.phase)); rest;
+  }
+});
+test('bahçe hasadı: her ekranda kasa, robot ve yazı sığar', () => { const was = [globalThis.innerWidth, globalThis.innerHeight]; try { for (const [W, H] of [[1280, 720], [1920, 1080], [768, 1024], [1024, 768], [390, 844], [360, 640], [640, 960], [720, 1280], [667, 375], [844, 390]]) { globalThis.innerWidth = W; globalThis.innerHeight = H; for (const mode of Object.keys(HARVEST)) for (const touch of [true, false]) { const P = farmer(mode, W, H, touch).g.harvestPlace(), U = Math.min(W, H); assert.ok(P.x >= 0 && P.y >= 0 && P.x + P.s <= W && P.y + P.s <= H, `${W}x${H} kasa`); if (P.tall) assert.ok(P.y + P.s < H - U * .15, 'kayıt düğmesi'); else { assert.ok(P.x + P.s < W * .83); if (!touch) assert.ok(P.y + P.s < H * .87, 'kamerada kayıt düğmesi'); } assert.ok(P.c >= Math.min(44, U * .11), `${W}x${H} kare ${P.c | 0}`); assert.ok(P.bot.y - P.bot.z / 2 > U * .09 && P.bot.x - P.bot.z / 2 > -U * .02, `${W}x${H} robot`); } } } finally { [globalThis.innerWidth, globalThis.innerHeight] = was; } });
 
 const cubist = (mode, W = 1280, H = 720, touch = true) => { const g = new Game('cubes', W, H, null, { touch, mode }), t = new Touch(), step = (n = 1, hs) => { for (let i = 0; i < n && !g.over; i++) g.update(1 / 60, touch ? t.hands(g, 1 / 60) : hs || []); }; g.wait = 0; g.met = true; step(2); const put = rows => { g.cubes_.cells = rows.flatMap((r, y) => r.map((v, x) => ({ id: 100 + y * 4 + x, v, x, y, fx: x, fy: y, m: 1, age: 1, pop: 1 }))).filter(c => c.v); }; return { g, t, Q: g.cubes_, step, put, key: k => { t.key(k, true, g); step(2); t.key(k, false, g); step(14); } }; };
 const iced = (rows, dir, ten) => { const r = slideCubes(rows.flatMap((q, y) => q.map((v, x) => ({ v, x, y }))).filter(c => c.v), CUBE_DIRS[dir], ten), out = Array.from({ length: 4 }, () => [0, 0, 0, 0]); for (const { c, x, y } of r.keep) out[y][x] = r.made.find(m => m.c === c)?.v || c.v; return { out, ...r }; };
