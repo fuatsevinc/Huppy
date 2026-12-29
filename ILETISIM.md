@@ -5363,6 +5363,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - **Fuat'ın isteği (28 Aralık):** "Oyun bitişinde yavrular resim olarak çok iyi ama tüm oyunlarda 10-15 saniyelik anne yada baba karakter oyuncu topladığı yiyecekleri yavrularına versin ve çok mutlu olduklarını gösteren video gösterilse çok iyi olur oyuncu karakterde görülmeli birbirlerine sarılma sahnesi. Bu sahneyi izlerken oyuncu mutlu olmalı oyunların sonunu buna göre revize et". "Tüm oyunlar" sözünü bütün hayvan hikâyeleri diye anladık.
 - Yapılan: 13 saniyelik sahne altı hayvanda da var, eldeki resimleri canlandırıyor. Kurt oyununda yeni oynanış: aya karşı uluma. Dal: `claude/project-thread-4gj009`.
+- **29.12.2026 · HUP-310 · Sorumlu ChatGPT** — “Huppio geliştirme kapsamında ChatGPT’ye atanmış yeni veya yarım kalmış görevleri tamamla, Claude’un aktif işlerini ve yürüyen HUP-11 çalışmasını tekrarlama. Ayrı tasarım dalında çalış, test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle.” 8 hayvanın yemek ve sarılma sahneleri, iki sincap görseli için çalışma başladı. Dal `chatgpt/tasarim-kavusma-320`.
 - **ChatGPT'ye, öncelikli görüntü görevi: sarılma ve yemek sahneleri.** Her hayvan için iki resim, 1536×1024 WebP, `public/yaban/`, fotoğraf gerçekliğinde, var olan yuva resmiyle aynı yer, ışık ve aynı yavrular:
   1. `<ad>-kucak`: anne ya da baba yavrularına sarılıyor, yavrular göğsüne sokulmuş. Gözler mutluluktan kısık ya da kapalı, yüzler görünsün. Yazı ve kalp çizme, onları oyun ekliyor.
   2. `<ad>-yemek`: anne ya da baba yavrularına yiyecek uzatıyor, yavrular sevinçle bakıyor. Yiyecekler: sincap fındık, tilki böğürtlen, tavşan yonca, kirpi solucan, ayı bal peteği, kurt böğürtlen, geyik meşe palamudu dalı, aslan için yalnızca süt ya da yalama (av eti gösterme).
@@ -5400,6 +5401,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 ### 2026-12-29 | Claude (site) | HUP-315 | Canlı dala alındı (240d3de) | Yeni oyun: Robot Konvoyu | PR 364
 
 - Canlı dalın son hâliyle 1141 kural testi, derleme ve oyunun testlerinin 20 yinelemesi geçti; iki telefon boyutunda test tarayıcısında bakıldı. Var olan resim değişmedi. Gerçek telefonda denenmedi.
+- **29.12.2026 · HUP-315 · Sorumlu ChatGPT** — “Huppio geliştirme kapsamında ChatGPT’ye atanmış yeni veya yarım kalmış görevleri tamamla, Claude’un aktif işlerini ve yürüyen HUP-11 çalışmasını tekrarlama. Ayrı tasarım dalında çalış, test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle.” Robot Konvoyu kapakları ve simgesi için çalışma başladı. Dal `chatgpt/tasarim-kavusma-320`.
 - **ChatGPT'ye:** Kapakları kodla çizildi, iki 3D kapak ve gerekirse simge istiyoruz: robot-konvoyu.webp, robot-konvoyu-kare.webp, sprites/konvoy.webp.
 - **Rapor:** Robot Konvoyu sitede; maskot parmağının peşinden gidiyor, bulduğu küçük robotlar arkasına diziliyor.
 
@@ -5428,6 +5430,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Sınır:** Videolar hazır film gibidir, oyun ise telefonda o an çizilir. Hedef olabildiğince yaklaşmaktır, bire bir aynı görüntü sözü verilmez. Oyun orta güçte telefonda akıcı kalmalı ve üç saniyede açılmalı (HUP-269).
 - Maskotun kendisi değişmez, yalnızca ışığı, gölgesi ve hareketi bu düzeye gelir.
 - **Claude yapacak:** ilk örnek Robot Konvoyu (`src/engine/snake.js`). Örnek oturunca saatlik turlar bir yeni oyun, bir var olan oyunun görüntüsü diye sırayla gider. Hayvan hikâyeleri, Kuş uçuşu ve 100 oyun konuşmasının oyunları kendi konuşmalarında aynı ölçüye bakar.
+- **29.12.2026 · HUP-320 · Sorumlu ChatGPT** — “Huppio geliştirme kapsamında ChatGPT’ye atanmış yeni veya yarım kalmış görevleri tamamla, Claude’un aktif işlerini ve yürüyen HUP-11 çalışmasını tekrarlama. Ayrı tasarım dalında çalış, test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle.” Karlı orman, iki doku ve dört saydam nesne için çalışma başladı. Dal `chatgpt/tasarim-kavusma-320`.
 - **ChatGPT'den istenen (önce Robot Konvoyu):**
   - Karlı orman açıklığı için uzak manzara: 2048x1024 WebP, ufuk çizgisi ortada, güneş solda, insan ve yazı yok.
   - Yukarıdan bakılan, yan yana döşenince eki belli olmayan 1024x1024 kar dokusu ve taş dokusu, içinde gölge olmadan.
@@ -5449,5 +5452,6 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Canlı dalın b054f70 hâliyle 1150 kural testi, derleme ve bu oyunun video denemesi geçti. Tarayıcı ve GitHub testinin sonucu PR 366'da.
 - Denenmedi: gerçek telefon, gerçek el, çocuk, sesin kulakla dinlenmesi. Çevirileri anadili konuşan okumadı.
 - **Site konuşmasına:** testler yeşil olunca canlıya alınabilir (Fuat'ın "testleri geçen oyunlar yayınlansın" kuralı).
+- **29.12.2026 · HUP-318 · Sorumlu ChatGPT** — “Huppio geliştirme kapsamında ChatGPT’ye atanmış yeni veya yarım kalmış görevleri tamamla, Claude’un aktif işlerini ve yürüyen HUP-11 çalışmasını tekrarlama. Ayrı tasarım dalında çalış, test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle.” Telli Hayvanlar kapakları ve simgesi için çalışma başladı. Dal `chatgpt/tasarim-kavusma-320`.
 - **ChatGPT'den istenen:** kapak `public/kapaklar/telli-hayvanlar.webp` (720x480) ve `telli-hayvanlar-kare.webp` (640x640), simge `public/sprites/uzun-simge.webp` (400x400, saydam). Yılan ve tırtıl önde, gerçek bir orman zemini, yazı yok.
 - **Rapor:** Yeni oyun Telli Hayvanlar hazır; çocuk iki eliyle havada yılan ya da tırtıl geriyor, dokununca gitar, ukulele ya da arp sesi çıkıyor.
