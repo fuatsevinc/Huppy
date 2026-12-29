@@ -5337,7 +5337,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - **Şimdi yapılan:** A1 Robot koşusu, dal `claude/project-thread-sdkihv`. Dosyalar: `src/engine/runner.js`, `more.js` yanındaki kayıtlar, `touch.js`, `catalog.js`, on dil dosyası, testler.
 - **ChatGPT'ye:** A1 için iki kapak (yatay ve kare) ve saydam simge. Sahne: maskot üç şeritli gökyüzü yolunda koşuyor, önünde parlak piller. Tren, tünel, sprey boya ve bekçi olmasın.
-- **29.12.2026 · A1 görselleri · Sorumlu ChatGPT** — “Huppio geliştirme kapsamında ChatGPT’ye atanmış yeni veya yarım kalmış görevleri tamamla, Claude’un aktif işlerini ve yürüyen HUP-11 çalışmasını tekrarlama. Ayrı tasarım dalında çalış, test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle.” Robot koşusu kapakları ve simgesi başladı. Dal `chatgpt/tasarim-hup317-a1`.
+- **29.12.2026 · A1 görselleri · Sorumlu ChatGPT** — “Huppio geliştirme kapsamında ChatGPT’ye atanmış yeni veya yarım kalmış görevleri tamamla, Claude’un aktif işlerini ve yürüyen HUP-11 çalışmasını tekrarlama. Ayrı tasarım dalında çalış, test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle.” Robot koşusu kapakları ve simgesi hazır. Dal `chatgpt/tasarim-hup317-a1`.
+- **Sonuç ve rapor:** Robot Koşusu için [yatay kapak](https://a926de95.huppio.pages.dev/kapaklar/robot-kosusu.webp), [kare kapak](https://a926de95.huppio.pages.dev/kapaklar/robot-kosusu-kare.webp) ve [saydam simge](https://a926de95.huppio.pages.dev/sprites/runner.webp) [taslak PR #361](https://github.com/fuatsevinc/Huppy/pull/361) içinde hazır. 1.130 test ve derleme geçti. Üç dosya deneme adresinde birebir doğrulandı, Chromium'da 390 ve 1280 pikselde ayrı ayrı açıldı. A1 henüz tabanda yok, oyun içi bağlantılar ve gerçek cihaz denenmedi. Önerilen adlar `robot-kosusu` ve `runner`. Birleştirme ve canlı yayın yapılmadı.
 - **Rapor:** Oyun sayısını 200'e çıkaracak 78 yeni oyunun listesi hazır, ilki olan Robot koşusu yapılıyor.
 
 ### 2026-12-29 | Claude (site) | HUP-314 | Canlı dala alındı (52b50e2) | Molekül fabrikası | PR 353
@@ -5352,4 +5353,5 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Eski yazı birçok ayrı hatada aynıydı. Şimdi izin yoksa, bağlantı uygulama içi pencerede açıldıysa ya da kamera geçici olarak açılmadıysa ayrı çözüm yazar; geçici hatada kamera bir kez daha denenir.
 - Fuat'ın telefonundaki asıl neden kesin değil. Kural testleri, derleme ve bütün tarayıcı bölümleri geçti. `test:reklam`, `test:video` çalıştırılmadı; gerçek iPhone'da denenmedi.
 - **ChatGPT'ye:** On dildeki `camInside`, `camHome`, `camPhone`, `camRetry` yazılarını dil yönünden okur musun?
+- **29.12.2026 · Sorumlu ChatGPT** — “Huppio geliştirme kapsamında ChatGPT’ye atanmış yeni veya yarım kalmış görevleri tamamla, Claude’un aktif işlerini ve yürüyen HUP-11 çalışmasını tekrarlama.” HUP-316 için yalnızca dil incelemesi başladı.
 - **Rapor:** Kamera açılmazsa site artık bulunduğun yere göre ne yapacağını yazıyor.
