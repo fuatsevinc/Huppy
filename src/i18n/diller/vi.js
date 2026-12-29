@@ -534,9 +534,9 @@ export default {
       tips: ['Số ở dưới cho biết bánh được chia thành mấy phần bằng nhau, số ở trên cho biết cần mấy phần.', 'Hãy nghĩ trước rồi mới bấm: đúng ngay lần đầu được ba điểm.', 'Nhiều quá? Lấy bớt một miếng khỏi đĩa.', 'Nếu bí, dấu hỏi sẽ chỉ đĩa cần đầy đến đâu, nhưng bạn bị bớt điểm.', 'Khi số ở trên giống nhau, số ở dưới càng lớn thì miếng càng nhỏ: 1/8 ít hơn 1/3.'],
     },
     runner: {
-      name: 'Robot chạy', how: 'Dùng tay điều khiển, nhảy qua rào, trượt dưới cổng',
-      about: 'Huppio chạy trên con đường phía trên những đám mây. Đưa tay sang bên để đổi làn, giơ lên để nhảy, hạ xuống để trượt. Con đường bắt đầu từ buổi sáng, qua hoàng hôn rồi tới đêm đầy sao.',
-      steps: ['Chọn một phiên bản. Bé nhỏ nên bắt đầu với bản Nhẹ nhàng: mũi tên chỉ từng động tác và không mất mạng.', 'Để tay bên trái, ở giữa hoặc bên phải, robot sẽ sang làn đó.', 'Gặp rào màu cam thì giơ tay lên, gặp cổng màu tím thì hạ tay xuống. Hãy tránh các thùng.', 'Không dùng camera thì vuốt ngón tay hoặc bấm phím mũi tên.'],
+      name: 'Robot chạy', how: 'Dùng tay điều khiển, nhảy qua khúc gỗ, trượt dưới cổng',
+      about: 'Huppio chạy trên con đường giữa những ngọn núi phủ tuyết. Đưa tay sang bên để đổi làn, giơ lên để nhảy, hạ xuống để trượt. Con đường bắt đầu từ buổi sáng, qua hoàng hôn rồi tới đêm xanh.',
+      steps: ['Chọn một phiên bản. Bé nhỏ nên bắt đầu với bản Nhẹ nhàng: mũi tên chỉ từng động tác và không mất mạng.', 'Để tay bên trái, ở giữa hoặc bên phải, robot sẽ sang làn đó.', 'Gặp khúc gỗ trên mặt đất thì giơ tay lên, gặp cổng gỗ thì hạ tay xuống. Hãy tránh các tảng đá.', 'Không dùng camera thì vuốt ngón tay hoặc bấm phím mũi tên.'],
       tips: ['Sau mỗi động tác, đưa tay về chỗ thoải mái.', 'Pin dẫn bạn tới làn an toàn.', 'Nam châm hút pin ở gần, bong bóng có ngôi sao che cho bạn một lần va chạm.', 'Nhìn ra xa để thấy sớm vật cản tiếp theo.'],
     },
     brick: {

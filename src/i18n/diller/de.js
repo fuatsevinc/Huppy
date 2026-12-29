@@ -534,9 +534,9 @@ export default {
       tips: ['Die untere Zahl sagt, in wie viele gleiche Teile die Pizza geteilt ist, die obere, wie viele gewünscht sind.', 'Erst überlegen, dann läuten: Beim ersten Versuch gibt es drei Punkte.', 'Zu viel? Nimm ein Stück wieder vom Teller.', 'Kommst du nicht weiter, zeigt das Fragezeichen, wie voll der Teller wird, das kostet aber Punkte.', 'Sind die oberen Zahlen gleich, werden die Stücke kleiner, je größer die untere ist: 1/8 ist weniger als 1/3.'],
     },
     runner: {
-      name: 'Roboterlauf', how: 'Lenke mit der Hand, spring über Zäune, rutsch unter Bögen durch',
-      about: 'Huppio läuft auf einer Straße über den Wolken. Bewegst du die Hand zur Seite, wechselt er die Spur. Hand hoch: Er springt. Hand runter: Er rutscht. Die Strecke beginnt am Morgen und führt durch den Sonnenuntergang in die Sternennacht.',
-      steps: ['Wähle eine Version. Kleine Kinder beginnen am besten mit „Ruhig“: Pfeile zeigen jede Bewegung und es gehen keine Leben verloren.', 'Halte die Hand links, in der Mitte oder rechts. Der Roboter wechselt auf diese Spur.', 'Beim orangen Zaun die Hand heben, beim lila Bogen senken. An den Kisten läufst du vorbei.', 'Ohne Kamera wischst du mit dem Finger oder nimmst die Pfeiltasten.'],
+      name: 'Roboterlauf', how: 'Lenke mit der Hand, spring über Baumstämme, rutsch unter Bögen durch',
+      about: 'Huppio läuft auf einem Weg durch verschneite Berge. Bewegst du die Hand zur Seite, wechselt er die Spur. Hand hoch: Er springt. Hand runter: Er rutscht. Die Strecke beginnt am Morgen und führt durch den Sonnenuntergang in die blaue Nacht.',
+      steps: ['Wähle eine Version. Kleine Kinder beginnen am besten mit „Ruhig“: Pfeile zeigen jede Bewegung und es gehen keine Leben verloren.', 'Halte die Hand links, in der Mitte oder rechts. Der Roboter wechselt auf diese Spur.', 'Bei einem Baumstamm am Boden die Hand heben, beim Holzbogen senken. An den Felsen läufst du vorbei.', 'Ohne Kamera wischst du mit dem Finger oder nimmst die Pfeiltasten.'],
       tips: ['Bring die Hand nach jeder Bewegung wieder in eine bequeme Lage.', 'Die Batterien führen dich auf die sichere Spur.', 'Der Magnet zieht Batterien an, die Blase mit dem Stern schützt dich vor einem Zusammenstoß.', 'Schau weit nach vorn, dann siehst du das nächste Hindernis früher.'],
     },
     brick: {

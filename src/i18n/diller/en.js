@@ -534,9 +534,9 @@ export default {
       tips: ['The bottom number says how many equal parts the pizza has, the top number says how many are wanted.', 'Think first, then ring: getting it right the first time gives three points.', 'Too much? Take a slice back off the plate.', 'If you are stuck, the question mark shows how far the plate should be filled, but it costs points.', 'When the top numbers are the same, a bigger bottom number means smaller slices: 1/8 is less than 1/3.'],
     },
     runner: {
-      name: 'Robot run', how: 'Steer with your hand, jump the fences, slide under the arches',
-      about: 'Huppio is running along a road above the clouds. Move your hand sideways to change lanes, raise it to jump and lower it to slide. The road starts in the morning, passes through a sunset and leads into a starry night.',
-      steps: ['Choose a version. Little ones should start with Calm: arrows show every move and you can’t lose a life.', 'Hold your hand on the left, in the middle or on the right, and the robot moves to that lane.', 'Raise your hand at the orange fence and lower it at the purple arch. Run around the crates.', 'Without a camera, swipe with your finger or use the arrow keys.'],
+      name: 'Robot run', how: 'Steer with your hand, jump the logs, slide under the arches',
+      about: 'Huppio is running along a trail through snowy mountains. Move your hand sideways to change lanes, raise it to jump and lower it to slide. The trail starts in the morning, passes through a sunset and leads into a blue night.',
+      steps: ['Choose a version. Little ones should start with Calm: arrows show every move and you can’t lose a life.', 'Hold your hand on the left, in the middle or on the right, and the robot moves to that lane.', 'Raise your hand at a log on the ground and lower it at the wooden arch. Run around the rocks.', 'Without a camera, swipe with your finger or use the arrow keys.'],
       tips: ['After each move, bring your hand back to a comfortable spot.', 'The batteries lead you to the safe lane.', 'The magnet pulls in nearby batteries, and the star bubble protects you from one bump.', 'Look far ahead to spot the next obstacle early.'],
     },
     brick: {

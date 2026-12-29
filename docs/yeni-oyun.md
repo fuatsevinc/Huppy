@@ -45,3 +45,12 @@ Yeni hayvan için:
 Her hikâyenin sonunda `src/engine/wild-end.js` on üç saniyelik bir sahne oynatır: anne ya da baba yuvaya döner, topladığını yavrularına verir, sonra sarılırlar. Hayvanda `cubs` (yuva resmindeki yavru yüzlerinin yeri) şarttır; `grown` önden büyük hayvan, `hug` varsa tek parça sarılma resmidir.
 
 `tests/yaban.test.mjs` her hikâyeyi yapay oyuncuyla, kamerayla ve dokunarak, dik ve yatık ekranda bitirir.
+
+## Maskotlu üç boyutlu oyun
+
+İlk örnek Robot koşusudur. Kurallar `src/engine/runner.js` içindedir ve görüntüyü bilmez; sahne `src/engine/runner3d.js` içindedir ve yalnızca bu oyun açılınca iner. Sahne açılamazsa oyun düz çizimle sürer.
+
+- Maskot: `src/engine/maskot3d.js`. `move(duruş, k)` gövdeyi yumuşakça o duruşa götürür, `stride(u, big)` koşu adımıdır, `face(ad)` yüzüdür. Yeni duruş `POSES` listesine yazılır.
+- Karlı dağ resimleri: `python3 tools/dag/yap.py [ad ...]`, çıktı `public/dag`. Çam, kaya, kütük ve kemer başka oyunda da kullanılabilir. Var olan resim değişirse `runner3d.js` içindeki `?v=` sayısını artır.
+- Resimlerdeki güneş soldan ve ileriden gelir (`SUN`). Sahnenin ışığı ve gölgeleri aynı yöne bakmalıdır.
+- Sahne ağır cihazda çözünürlüğünü ve gölgesini kendiliğinden düşürür.

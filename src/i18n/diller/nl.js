@@ -534,9 +534,9 @@ export default {
       tips: ['Het onderste getal zegt in hoeveel gelijke delen de pizza is gesneden, het bovenste hoeveel er nodig zijn.', 'Eerst denken, dan bellen: in één keer goed geeft drie punten.', 'Te veel? Haal een stuk van het bord.', 'Kom je er niet uit, dan laat het vraagteken zien hoe vol het bord moet, maar dat kost punten.', 'Zijn de bovenste getallen gelijk, dan worden de stukken kleiner als het onderste groter is: 1/8 is minder dan 1/3.'],
     },
     runner: {
-      name: 'Robotren', how: 'Stuur met je hand, spring over hekjes en glijd onder bogen door',
-      about: 'Huppio rent over een weg boven de wolken. Beweeg je hand opzij om van baan te wisselen, omhoog om te springen en omlaag om te glijden. De weg begint in de ochtend, gaat door een zonsondergang en eindigt in een sterrennacht.',
-      steps: ['Kies een versie. Kleintjes beginnen met Rustig: pijlen laten elke beweging zien en je verliest geen levens.', 'Houd je hand links, in het midden of rechts en de robot gaat naar die baan.', 'Hand omhoog bij het oranje hekje, omlaag bij de paarse boog. Ren om de kisten heen.', 'Zonder camera veeg je met je vinger of gebruik je de pijltjestoetsen.'],
+      name: 'Robotren', how: 'Stuur met je hand, spring over boomstammen en glijd onder bogen door',
+      about: 'Huppio rent over een pad tussen besneeuwde bergen. Beweeg je hand opzij om van baan te wisselen, omhoog om te springen en omlaag om te glijden. Het pad begint in de ochtend, gaat door een zonsondergang en eindigt in een blauwe nacht.',
+      steps: ['Kies een versie. Kleintjes beginnen met Rustig: pijlen laten elke beweging zien en je verliest geen levens.', 'Houd je hand links, in het midden of rechts en de robot gaat naar die baan.', 'Hand omhoog bij een boomstam op de grond, omlaag bij de houten boog. Ren om de rotsen heen.', 'Zonder camera veeg je met je vinger of gebruik je de pijltjestoetsen.'],
       tips: ['Breng je hand na elke beweging terug naar een prettige plek.', 'De batterijen leiden je naar de veilige baan.', 'De magneet trekt batterijen aan, de sterrenbel beschermt je tegen één botsing.', 'Kijk ver vooruit, dan zie je het volgende obstakel eerder.'],
     },
     brick: {

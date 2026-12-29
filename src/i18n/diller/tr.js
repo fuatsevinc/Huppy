@@ -536,9 +536,9 @@ export default {
       tips: ['Alttaki sayı pizzanın kaç eş parçaya bölündüğünü, üstteki kaç parça istendiğini söyler.', 'Önce düşün, sonra zile bas: ilk denemede bilmek üç puan verir.', 'Fazla koyduysan dilimi tabaktan geri al.', 'Takılırsan soru işareti tabağın nereye kadar dolacağını gösterir, ama puanı azaltır.', 'Üstteki sayılar aynıysa alttaki büyüdükçe dilim küçülür: 1/8, 1/3’ten azdır.'],
     },
     runner: {
-      name: 'Robot koşusu', how: 'Elinle yön ver, çitten atla, kemerin altından kay, pilleri topla',
-      about: 'Huppio bulutların üstündeki yolda koşuyor. Elini sağa sola götürünce şerit değiştirir, yukarı kaldırınca zıplar, aşağı indirince kayar. Yol sabah başlar, gün batımından geçip yıldızlı geceye uzanır.',
-      steps: ['Bir sürüm seç. Küçükler Sakin sürümle başlasın: oklar her hareketi gösterir ve can gitmez.', 'Elini ekranın solunda, ortasında ya da sağında tut, robot o şeride geçer.', 'Turuncu çitte elini yukarı kaldır, mor kemerde aşağı indir. Kutuların yanından geç.', 'Kamerasız oynarken parmağını kaydır ya da ok tuşlarını kullan.'],
+      name: 'Robot koşusu', how: 'Elinle yön ver, kütükten atla, kemerin altından kay, pilleri topla',
+      about: 'Huppio karlı dağların arasındaki yolda koşuyor. Elini sağa sola götürünce şerit değiştirir, yukarı kaldırınca zıplar, aşağı indirince kayar. Yol sabah başlar, gün batımından geçip mavi geceye uzanır.',
+      steps: ['Bir sürüm seç. Küçükler Sakin sürümle başlasın: oklar her hareketi gösterir ve can gitmez.', 'Elini ekranın solunda, ortasında ya da sağında tut, robot o şeride geçer.', 'Yerdeki kütükte elini yukarı kaldır, ağaç kemerde aşağı indir. Kayaların yanından geç.', 'Kamerasız oynarken parmağını kaydır ya da ok tuşlarını kullan.'],
       tips: ['Hareketten sonra elini rahat olduğun yere geri getir.', 'Piller seni güvenli şeride götürür.', 'Mıknatıs yakındaki pilleri çeker, yıldızlı balon seni bir çarpmadan korur.', 'Uzağa bak, sıradaki engeli erken görürsün.'],
     },
     brick: {

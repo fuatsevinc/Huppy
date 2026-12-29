@@ -534,9 +534,9 @@ export default {
       tips: ['Le nombre du bas dit en combien de parts égales la pizza est coupée, celui du haut combien il en faut.', 'Réfléchis d’abord, sonne ensuite : juste du premier coup, tu gagnes trois points.', 'Il y en a trop ? Reprends une part.', 'Si tu es bloqué, le point d’interrogation montre jusqu’où remplir l’assiette, mais il coûte des points.', 'Quand les nombres du haut sont les mêmes, plus celui du bas est grand, plus la part est petite : 1/8, c’est moins que 1/3.'],
     },
     runner: {
-      name: 'La course du robot', how: 'Dirige avec ta main, saute les barrières, glisse sous les arches',
-      about: 'Huppio court sur une route au-dessus des nuages. Bouge la main sur le côté pour changer de voie, lève-la pour sauter, baisse-la pour glisser. La route commence le matin, traverse un coucher de soleil et mène à une nuit étoilée.',
-      steps: ['Choisis une version. Les petits commencent par Calme : des flèches montrent chaque geste et on ne perd pas de vie.', 'Tiens ta main à gauche, au milieu ou à droite, le robot passe sur cette voie.', 'Lève la main devant la barrière orange, baisse-la devant l’arche violette. Contourne les caisses.', 'Sans caméra, fais glisser ton doigt ou utilise les flèches du clavier.'],
+      name: 'La course du robot', how: 'Dirige avec ta main, saute les troncs, glisse sous les arches',
+      about: 'Huppio court sur un chemin entre des montagnes enneigées. Bouge la main sur le côté pour changer de voie, lève-la pour sauter, baisse-la pour glisser. Le chemin commence le matin, traverse un coucher de soleil et mène à une nuit bleue.',
+      steps: ['Choisis une version. Les petits commencent par Calme : des flèches montrent chaque geste et on ne perd pas de vie.', 'Tiens ta main à gauche, au milieu ou à droite, le robot passe sur cette voie.', 'Lève la main devant un tronc au sol, baisse-la devant l’arche en bois. Contourne les rochers.', 'Sans caméra, fais glisser ton doigt ou utilise les flèches du clavier.'],
       tips: ['Après chaque geste, ramène ta main à une position confortable.', 'Les piles te guident vers la voie sûre.', 'L’aimant attire les piles proches, la bulle à étoile te protège d’un choc.', 'Regarde loin devant pour voir l’obstacle suivant plus tôt.'],
     },
     brick: {

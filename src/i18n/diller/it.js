@@ -534,9 +534,9 @@ export default {
       tips: ['Il numero in basso dice in quante parti uguali è divisa la pizza, quello in alto quante ne servono.', 'Prima pensa, poi suona: al primo tentativo prendi tre punti.', 'Troppa pizza? Togli una fetta dal piatto.', 'Se non sai andare avanti, il punto interrogativo mostra fin dove riempire il piatto, ma toglie punti.', 'Se i numeri in alto sono uguali, più grande è quello in basso, più piccola è la fetta: 1/8 è meno di 1/3.'],
     },
     runner: {
-      name: 'La corsa del robot', how: 'Guida con la mano, salta gli steccati, scivola sotto gli archi',
-      about: 'Huppio corre su una strada sopra le nuvole. Sposta la mano di lato per cambiare corsia, alzala per saltare, abbassala per scivolare. La strada parte al mattino, attraversa un tramonto e arriva in una notte stellata.',
-      steps: ['Scegli una versione. I più piccoli iniziano da Calmo: le frecce mostrano ogni mossa e non si perdono vite.', 'Tieni la mano a sinistra, al centro o a destra e il robot passa in quella corsia.', 'Alza la mano davanti allo steccato arancione, abbassala davanti all’arco viola. Aggira le casse.', 'Senza fotocamera, scorri con il dito o usa le frecce della tastiera.'],
+      name: 'La corsa del robot', how: 'Guida con la mano, salta i tronchi, scivola sotto gli archi',
+      about: 'Huppio corre su un sentiero tra montagne innevate. Sposta la mano di lato per cambiare corsia, alzala per saltare, abbassala per scivolare. Il sentiero parte al mattino, attraversa un tramonto e arriva in una notte blu.',
+      steps: ['Scegli una versione. I più piccoli iniziano da Calmo: le frecce mostrano ogni mossa e non si perdono vite.', 'Tieni la mano a sinistra, al centro o a destra e il robot passa in quella corsia.', 'Alza la mano davanti a un tronco a terra, abbassala davanti all’arco di legno. Aggira le rocce.', 'Senza fotocamera, scorri con il dito o usa le frecce della tastiera.'],
       tips: ['Dopo ogni mossa riporta la mano in una posizione comoda.', 'Le pile ti guidano nella corsia sicura.', 'La calamita attira le pile vicine, la bolla con la stella ti protegge da un urto.', 'Guarda lontano per vedere prima il prossimo ostacolo.'],
     },
     brick: {

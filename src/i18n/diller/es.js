@@ -534,9 +534,9 @@ export default {
       tips: ['El número de abajo dice en cuántas partes iguales está cortada la pizza y el de arriba cuántas quieren.', 'Piensa primero y toca después: acertar a la primera da tres puntos.', '¿Hay demasiado? Quita una porción del plato.', 'Si te atascas, el signo de interrogación muestra hasta dónde llenar el plato, pero resta puntos.', 'Si los números de arriba son iguales, cuanto mayor es el de abajo, más pequeña es la porción: 1/8 es menos que 1/3.'],
     },
     runner: {
-      name: 'La carrera del robot', how: 'Guía con la mano, salta las vallas y deslízate bajo los arcos',
-      about: 'Huppio corre por un camino sobre las nubes. Mueve la mano a los lados para cambiar de carril, levántala para saltar y bájala para deslizarte. El camino empieza por la mañana, cruza una puesta de sol y llega a una noche estrellada.',
-      steps: ['Elige una versión. Los pequeños pueden empezar con Tranquilo: las flechas muestran cada movimiento y no se pierden vidas.', 'Pon la mano a la izquierda, en el centro o a la derecha y el robot pasa a ese carril.', 'Levanta la mano ante la valla naranja y bájala ante el arco morado. Rodea las cajas.', 'Sin cámara, desliza el dedo o usa las flechas del teclado.'],
+      name: 'La carrera del robot', how: 'Guía con la mano, salta los troncos y deslízate bajo los arcos',
+      about: 'Huppio corre por un camino entre montañas nevadas. Mueve la mano a los lados para cambiar de carril, levántala para saltar y bájala para deslizarte. El camino empieza por la mañana, cruza una puesta de sol y llega a una noche azul.',
+      steps: ['Elige una versión. Los pequeños pueden empezar con Tranquilo: las flechas muestran cada movimiento y no se pierden vidas.', 'Pon la mano a la izquierda, en el centro o a la derecha y el robot pasa a ese carril.', 'Levanta la mano ante un tronco en el suelo y bájala ante el arco de madera. Rodea las rocas.', 'Sin cámara, desliza el dedo o usa las flechas del teclado.'],
       tips: ['Después de cada movimiento, vuelve a poner la mano en una posición cómoda.', 'Las pilas te llevan al carril seguro.', 'El imán atrae las pilas cercanas y la burbuja con estrella te protege de un choque.', 'Mira a lo lejos para ver antes el siguiente obstáculo.'],
     },
     brick: {

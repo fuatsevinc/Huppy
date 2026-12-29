@@ -534,9 +534,9 @@ export default {
       tips: ['O número de baixo diz em quantas partes iguais a pizza foi cortada, e o de cima, quantas são pedidas.', 'Pense primeiro e toque depois: acertar de primeira vale três pontos.', 'Tem demais? Tire uma fatia do prato.', 'Se travar, o ponto de interrogação mostra até onde encher o prato, mas custa pontos.', 'Se os números de cima são iguais, quanto maior o de baixo, menor a fatia: 1/8 é menos que 1/3.'],
     },
     runner: {
-      name: 'Corrida do robô', how: 'Guie com a mão, pule as cercas e escorregue sob os arcos',
-      about: 'Huppio corre por uma estrada acima das nuvens. Mova a mão para os lados para trocar de faixa, levante para pular e abaixe para escorregar. A estrada começa de manhã, passa pelo pôr do sol e chega a uma noite estrelada.',
-      steps: ['Escolha uma versão. Os pequenos podem começar no Calmo: as setas mostram cada movimento e ninguém perde vidas.', 'Deixe a mão à esquerda, no meio ou à direita e o robô vai para essa faixa.', 'Levante a mão na cerca laranja e abaixe no arco roxo. Desvie das caixas.', 'Sem câmera, deslize o dedo ou use as setas do teclado.'],
+      name: 'Corrida do robô', how: 'Guie com a mão, pule os troncos e escorregue sob os arcos',
+      about: 'Huppio corre por uma trilha entre montanhas nevadas. Mova a mão para os lados para trocar de faixa, levante para pular e abaixe para escorregar. A trilha começa de manhã, passa pelo pôr do sol e chega a uma noite azul.',
+      steps: ['Escolha uma versão. Os pequenos podem começar no Calmo: as setas mostram cada movimento e ninguém perde vidas.', 'Deixe a mão à esquerda, no meio ou à direita e o robô vai para essa faixa.', 'Levante a mão no tronco caído e abaixe no arco de madeira. Desvie das pedras.', 'Sem câmera, deslize o dedo ou use as setas do teclado.'],
       tips: ['Depois de cada movimento, volte a mão para uma posição confortável.', 'As pilhas levam você à faixa segura.', 'O ímã puxa as pilhas próximas e a bolha com estrela protege de uma batida.', 'Olhe para longe e veja o próximo obstáculo mais cedo.'],
     },
     brick: {
