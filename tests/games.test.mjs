@@ -37,6 +37,7 @@ import { COURSE as RACE, newRow as runRow, RUNS } from '../src/engine/runner.js'
 import { FLIGHTS, FLOOR, TOP, newGap } from '../src/engine/copter.js';
 import * as Isles from '../src/engine/isles.js';
 import * as Hedge from '../src/engine/hedge.js';
+import * as Strider from '../src/engine/strider.js';
 import { BIRDS, Land, project } from '../src/engine/flight.js';
 import { codeOf as depotCode, DEPOT, FIRST as FIRST_DEPOT, GOODS, newOrder as depotOrder } from '../src/engine/depot.js';
 import { keyOf as chessKey, legal as chessLegal, make as chessMake, robotMove as chessRobot, start as chessStart, verdict as chessEnd } from '../src/engine/chess-rules.js';
@@ -4818,6 +4819,49 @@ test('pil labirenti: bulut can götürür ama üst üste götürmez, büyük pil
 test('pil labirenti: ekran dönünce labirent sürer, on dilde sürüm yazıları var', async () => {
   const { g } = seeded(3, () => hedgeBot('klasik', 'tuş', { secs: 12 })), t = g.turned(720, 1280, {}); assert.equal(t.hedge_, g.hedge_); assert.equal(t.score, g.score); g.hedge_.want = null;
   for (const l of LANGS) { const o = (await import(`../src/i18n/diller/${l}.js`)).default; assert.deepEqual(Object.keys(o.play.versions.hedge), Object.keys(Hedge.RULES), l); assert.ok(o.play.hedgeHunt && o.play.hedgeCalm && o.play.touch.hedge && o.games.hedge); }
+});
+// --- Karşıya geç ---
+// Yapay oyuncu: birkaç adım sonrasını dener, güvenli yoldan ilerler. slip: ara sıra bakmadan atlar. by: 'tuş' ya da 'el' (kamera).
+const striderSafe = (r, x, t) => { if (r.kind === 'yol') return !r.list.some(o => Math.abs(Strider.place(r, o, t) - x) < o.len / 2 + .32); if (r.kind === 'ray') { const T = Strider.train(r, t); return !(T && T.x != null && Math.abs(T.x - x) < Strider.TRAIN.len / 2 + .4); } return true; };
+const striderPlan = (Q, D = Strider.HOP + 1 / 30, want = 3) => {
+  let q = [{ x: Q.x, n: Q.n, a: null }]; const seen = new Set();
+  for (let i = 0; i < 34 && q.length; i++) { const next = []; for (const s of q) for (const d of [0, -1, 1, 3, 2]) {
+    const t = Q.t + i * D, old = Q.path.at(s.n); let { x, n } = s; if (d < 0) { if (old.kind === 'dere' && !old.still) x += old.v * D; } else { n += [1, 0, -1, 0][d]; x += [0, -1, 0, 1][d]; if (n < 0) continue; }
+    const r = Q.path.at(n); if (d >= 0 && (r.kind !== 'dere' || r.still)) x = Math.round(x); if (Math.abs(x) > Strider.EDGE + (r.kind === 'dere' && !r.still ? .5 : 0) || r.kind === 'cim' && r.what.has(x)) continue; if (r.kind === 'dere' && !(r.still ? r.what.has(x) : r.list.some(o => Math.abs(Strider.place(r, o, t + D) - x) < o.len / 2 - .05))) continue;
+    if (![0, .25, .5, .75, 1].every(u => striderSafe(u < .5 ? old : r, x, t + u * D) && (u !== .5 || striderSafe(old, s.x, t + u * D) && striderSafe(r, x, t + u * D)))) continue; const k = `${n},${Math.round(x * 3)}`; if (seen.has(k + ',' + i)) continue; seen.add(k + ',' + i); const a = s.a ?? d; if (n >= Q.n + want) return a; next.push({ x, n, a }); } q = next; }
+  return q[0]?.a ?? null;
+};
+const striderBot = (mode, by, { W = 1280, H = 720, slip = .04, rest = .2, secs = 400, rows = 1e9 } = {}) => {
+  const g = new Game('strider', W, H, null, { touch: by !== 'el', mode }), t = new Touch(), h = { id: 1, hs: 90, l: Array.from({ length: 21 }, () => ({ x: W / 2, y: H * .55 })), c: { x: W / 2, y: H * .55 } }, U = Math.min(W, H); g.wait = 0; let wait = 0, on = 0; const step = () => g.update(1 / 60, by === 'el' ? [h] : t.hands(g, 1 / 60)); step();
+  for (let i = 0; i < secs * 60 && !g.over && g.strider_.best < rows; i++) {
+    const Q = g.strider_; wait -= 1 / 60; let d = null; if (Q.k >= 1 && !Q.hit && wait <= 0) { d = Math.random() < slip ? 0 : striderPlan(Q); if (d != null && d >= 0) wait = Strider.HOP + .03 + rest * Math.random(); }
+    if (by === 'el') { if (d != null && d >= 0) on = 6; else if (--on <= 0) d = -1; if (d != null) { h.c.x = W / 2 + (d === 1 ? -1 : d === 3 ? 1 : 0) * U * .2; h.c.y = H * .55 + (d === 0 ? -1 : d === 2 ? 1 : 0) * U * .2; h.l.forEach(q => { q.x = h.c.x; q.y = h.c.y; }); } } else if (d != null && d >= 0) { const k = ['ArrowUp', 'ArrowLeft', 'ArrowDown', 'ArrowRight'][d]; t.key(k, true, g); t.key(k, false, g); } step();
+  }
+  return g;
+};
+test('karşıya geç: yol her zaman geçilir; bakarak giden oyuncu üç canla 150 sırayı aşar', () => {
+  for (const s of [1, 2, 3, 4, 5, 6]) for (const mode of ['klasik', 'sakin']) { const g = seeded(s * 977, () => striderBot(mode, 'tuş', { slip: 0, rest: 0, rows: 150, secs: 900 })); if (mode === 'klasik') assert.ok(g.strider_.best >= 150, `${mode} ${s}: ${g.strider_.best}`); else assert.ok(g.strider_.best > 80, `${mode} ${s}: ${g.strider_.best}`); }
+  for (const s of [1, 2, 3]) seeded(s * 31, () => { for (const soft of [false, true]) { const P = new Strider.Path(soft); P.at(400); for (const r of P.rows) { if (r.kind === 'cim') assert.ok(r.what.size < 9); if (r.still) assert.ok(r.what.size >= 1); if (r.list) { assert.ok(r.list.length >= 2 && Math.abs(r.v) > .3, `${r.n}`); const l = r.list.map(o => [o.x - o.len / 2, o.x + o.len / 2]).sort((a, b) => a[0] - b[0]); l.forEach((o, i) => { const gap = (l[i + 1]?.[0] ?? l[0][0] + Strider.RING) - o[1]; assert.ok(gap > (r.kind === 'yol' ? 2.4 : .9), `${r.kind} ${gap}`); }); } if (soft) assert.notEqual(r.kind, 'ray'); } } });
+});
+test('karşıya geç: ara sıra şaşıran oyuncu tuşla ve elle bütün sürümleri oynar, dik ve yatık ekranda', () => {
+  let s = 11; for (const by of ['tuş', 'el']) for (const [W, H] of [[1280, 720], [720, 1280]]) for (const mode of Object.keys(Strider.RULES)) { const g = seeded(s++, () => striderBot(mode, by, { W, H, slip: .03, rest: .25 })); assert.ok(g.over, `${mode} ${by}`); assert.ok(g.score >= g.stars[0], `${mode} ${by} ${W} ${g.score}`); }
+});
+test('karşıya geç: dokunuş ileri, kaydırma yana ve geri götürür; bir kaydırma bir adımdır', () => {
+  for (const mouse of [false, true]) { const g = new Game('strider', 1280, 720, null, { touch: true, mode: 'klasik' }), t = new Touch(), step = n => { while (n--) g.update(1 / 60, t.hands(g, 1 / 60)); }; g.wait = 0; step(2); const Q = g.strider_; for (let i = 0; i < 9; i++) Q.path.rows[i] = { n: i, kind: 'cim', what: new Map(), seed: 1 };
+    t.press(1, 600, 400, mouse); step(2); t.release(1); step(14); assert.equal(Q.n, 1); assert.equal(g.score, 1); t.press(2, 600, 400, mouse); step(1); t.move(2, 700, 410); step(3); t.move(2, 900, 420); step(20); assert.deepEqual([Q.x, Q.n], [1, 1]); t.release(2); step(5); assert.deepEqual([Q.x, Q.n], [1, 1]);
+    t.press(3, 600, 400, mouse); step(1); t.move(3, 500, 400); t.release(3); step(14); assert.deepEqual([Q.x, Q.n], [0, 1]); t.press(4, 600, 300, mouse); step(1); t.move(4, 600, 420); step(14); t.release(4); step(2); assert.deepEqual([Q.x, Q.n], [0, 0]); assert.equal(g.score, 1);
+    for (const [k, x, n] of [['ArrowUp', 0, 1], ['ArrowRight', 1, 1], [' ', 1, 2], ['ArrowLeft', 0, 2], ['ArrowDown', 0, 1]]) { t.key(k, true, g); step(30); t.key(k, false, g); step(2); assert.deepEqual([Q.x, Q.n], [x, n], k); } }
+});
+test('karşıya geç: araba ve su can götürür, robot son güvenli yere döner; kütük robotu taşır, ağaç yolu keser', () => {
+  const make = (mode = 'klasik') => { const g = new Game('strider', 1280, 720, null, { touch: true, mode }); g.wait = 0; g.update(1 / 60, []); const Q = g.strider_; for (let i = 0; i < 40; i++) Q.path.rows[i] = { n: i, kind: 'cim', what: new Map(), seed: 1 }; return { g, Q, step: n => { while (n--) g.update(1 / 60, []); } }; };
+  for (const mode of ['klasik', 'sakin']) { const { g, Q, step } = make(mode); Q.path.rows[1] = { n: 1, kind: 'yol', v: 1, from: 0, list: [{ kind: 'araba', len: 1.75, x: 13, tone: 0 }] }; g.striderGo(0); step(14); assert.equal(Q.how, 'araba'); assert.equal(g.lives, mode === 'klasik' ? 2 : 0); step(80); assert.deepEqual([Q.x, Q.n, Q.hit], [0, 0, 0]); assert.equal(g.over, false); }
+  let { g, Q, step } = make(); Q.path.rows[1] = { n: 1, kind: 'dere', v: 1, from: 0, seed: 1, list: [{ kind: 'tomruk', len: 3, x: 13 - Q.t }] }; g.striderGo(0); step(60); assert.equal(Q.n, 1); assert.ok(Q.x > .7 && Q.x < 1.1, Q.x); assert.equal(g.lives, 3); g.striderGo(0); step(14); assert.equal(Q.n, 2); assert.equal(Q.x, 1); assert.deepEqual(Q.safe, { x: 1, n: 2 });
+  Q.path.rows[3] = { n: 3, kind: 'dere', still: true, seed: 1, what: new Map([[0, 'yaprak']]) }; g.striderGo(0); step(14); assert.equal(Q.how, 'su'); assert.equal(g.lives, 2); step(80); assert.deepEqual([Q.x, Q.n], [1, 2]); Q.path.rows[2].what.set(0, 'cam'); g.striderGo(1); step(14); assert.deepEqual([Q.x, Q.n], [1, 2]);
+  ({ g, Q, step } = make()); const r = Q.path.rows[1] = { n: 1, kind: 'ray', dir: 1, every: 8, from: 0 }; let warned = 0; for (let t = 0; t < 8; t += .05) { const T = Strider.train(r, t); if (T && T.x == null) warned += .05; if (T?.x != null) assert.ok(warned > 1.3); } g.striderGo(0); step(60 * 9); assert.equal(g.lives, 2);
+});
+test('karşıya geç: ekran dönünce oyun sürer, düz çizim çalışır, on dilde yazılar var', async () => {
+  const g = seeded(3, () => striderBot('klasik', 'tuş', { slip: 0, rest: .1, rows: 30 })), t = g.turned(720, 1280, {}); assert.equal(t.strider_.best, g.strider_.best); assert.equal(t.score, g.score);
+  for (const l of LANGS) { const o = (await import(`../src/i18n/diller/${l}.js`)).default; assert.deepEqual(Object.keys(o.play.versions.strider), Object.keys(Strider.RULES), l); assert.ok(o.play.striderRush && o.play.striderCalm && o.play.touch.strider && o.games.strider); }
 });
 // --- Bulut adaları ---
 const { LEVELS: ISLES, RULES: ISLE_RULES, lay } = Isles;
