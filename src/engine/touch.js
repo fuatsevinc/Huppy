@@ -6,7 +6,7 @@ import { Mood, drawKukla, drawLines } from './kukla.js';
 const TAU = Math.PI * 2, clamp = (v, a, b) => Math.min(b, Math.max(a, v)), RPS = { taş: 'point', kağıt: 'open', makas: 'scissors' };
 
 // Kamerasız oynanan oyunlar. Fuat'ın kararı: her oyun kamerasız da oynanır, yeni oyun bu listeye de eklenir (testi var).
-export const TOUCH = new Set([...WILD, 'sketch', 'crawl', 'catch', 'pop', 'quiz', 'trace', 'seek', 'pairs', 'row', 'hockey', 'color', 'rooms', 'count', 'circuit', 'differ', 'beam', 'scale', 'pizza', 'hours', 'train', 'float', 'molecule', 'homes', 'recycle', 'words', 'sea', 'shade', 'maze', 'brick', 'compass', 'puppet', 'route', 'cashier', 'treasure', 'tug', 'prism', 'gears', 'atom', 'acid', 'split', 'echo', 'chain', 'solar', 'atlas', 'grow', 'weather', 'onset', 'lingo', 'sleuth', 'dig', 'lamp', 'boxes', 'facts', 'mask', 'statue', 'angles', 'graph', 'lever', 'orbit', 'bridge', 'magnet', 'periodic', 'equation', 'matter', 'germs', 'organs', 'syllables', 'story', 'typo', 'station', 'timetrip', 'eyes', 'checkers', 'chess', 'depot', 'snake', 'flight', 'sling', 'xray', 'slice', 'ball', 'mole', 'pong', 'simon', 'rps', 'beat', 'drums', 'piano', 'wave', 'kick', 'keeper', 'dodge', 'fight', 'foam', 'sax', 'trumpet', 'guitar', 'violin', 'pose', 'free', 'shapes', 'slime', 'aim']);
+export const TOUCH = new Set([...WILD, 'sketch', 'crawl', 'catch', 'pop', 'quiz', 'trace', 'seek', 'pairs', 'row', 'hockey', 'color', 'rooms', 'count', 'circuit', 'differ', 'beam', 'scale', 'pizza', 'hours', 'train', 'float', 'molecule', 'homes', 'recycle', 'words', 'sea', 'shade', 'maze', 'brick', 'runner', 'compass', 'puppet', 'route', 'cashier', 'treasure', 'tug', 'prism', 'gears', 'atom', 'acid', 'split', 'echo', 'chain', 'solar', 'atlas', 'grow', 'weather', 'onset', 'lingo', 'sleuth', 'dig', 'lamp', 'boxes', 'facts', 'mask', 'statue', 'angles', 'graph', 'lever', 'orbit', 'bridge', 'magnet', 'periodic', 'equation', 'matter', 'germs', 'organs', 'syllables', 'story', 'typo', 'station', 'timetrip', 'eyes', 'checkers', 'chess', 'depot', 'snake', 'flight', 'sling', 'xray', 'slice', 'ball', 'mole', 'pong', 'simon', 'rps', 'beat', 'drums', 'piano', 'wave', 'kick', 'keeper', 'dodge', 'fight', 'foam', 'sax', 'trumpet', 'guitar', 'violin', 'pose', 'free', 'shapes', 'slime', 'aim']);
 // Farenin basmadan da el sayıldığı oyunlar. Ötekilerde tıklamak gerekir, yoksa üstünden geçmek vuruş olurdu.
 const HOVER = new Set([...WILD, 'snake', 'flight', 'catch', 'eyes', 'station', 'syllables', 'organs', 'germs', 'matter', 'magnet', 'aim', 'seek', 'slice', 'ball', 'pong', 'kick', 'keeper', 'foam', 'hockey', 'beam', 'brick', 'dig', 'lamp', 'statue']);
 const DUO = new Set(['hockey', 'beam', 'brick', 'pong']);
@@ -36,6 +36,8 @@ export class Touch {
     if (!down) { this.held.delete(k); if (hit && this.cur) { this.cur.tapped = this.cur.on; this.cur.on = false; } return !!arrow || hit; }
     // Hokeyde, Işık Pası'nda, Tuğla tüneli'nde ve Hava tenisi'nde tuşlar imleci değil, doğrudan tokmağı ya da denizaltıyı götürür: W A S D soldaki, oklar sağdaki oyuncunun.
     if (DUO.has(g.id) && (arrow || hit)) { this.held.add(k); return true; }
+    // Robot koşusunda oklar doğrudan robotu oynatır; boşluk ve Enter zıplatır.
+    if (g.id === 'runner' && (arrow || hit)) { if (!this.held.has(k)) g.runnerDo(...(arrow || [0, -1])); this.held.add(k); return true; }
     // Pusula Kaptanı'nda boşluk ve Enter doğrudan dümene basar.
     if (hit && g.id === 'compass') { if (!this.held.has(k)) this.taps.push(...spots(g)); this.held.add(k); return true; }
     // Robotun yolunda oklar komut dizer, boşluk ve Enter robotu çalıştırır.
@@ -64,6 +66,8 @@ export class Touch {
     // Balon atışı bırakınca olur: kalkan parmağın yeri oyuna ayrıca verilir.
     if (g.id === 'aim') { const up = [...this.points.values(), this.cur].find(p => p?.tapped); g.shot = up ? { x: up.x, y: up.y } : null; if (up) up.tapped = false; }
     const pts = this.active(g, dt), taps = this.taps.map(p => ({ ...p, hit: true })); this.taps = [];
+    // Robot koşusunda kaydırmak hareketi yapar; kenara dokunmak o yana geçirir, ortaya dokunmak zıplatır.
+    if (g.id === 'runner') { for (const p of [...pts, ...this.points.values()]) { const dx = p.x - p.x0, dy = p.y - p.y0; if (p.on && !p.swiped && Math.hypot(dx, dy) > U * .05) { p.swiped = true; Math.abs(dx) > Math.abs(dy) ? g.runnerDo(dx, 0) : g.runnerDo(0, dy); } else if (p.tapped) { const k = p.x / g.W; g.runnerDo(...k < .34 ? [-1, 0] : k > .66 ? [1, 0] : [0, -1]); } p.tapped = false; } return []; }
     // Elde tutulan çalgı el değil, basılı noktaları ister. Sayı tuşu basılı kaldıkça ses sürer.
     if (g.def.held) { const s = spots(g); g.pts = [...pts, ...taps, ...[...this.held].flatMap(k => s['1234567890'.indexOf(k)] || [])]; return []; }
     // Ritim yağmurunda uzun topu sayı tuşunu basılı tutmak da tutar.

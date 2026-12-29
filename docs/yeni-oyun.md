@@ -47,3 +47,12 @@ Her hikâyenin sonunda `src/engine/wild-end.js` on üç saniyelik bir sahne oyna
 `tests/yaban.test.mjs` her hikâyeyi yapay oyuncuyla, kamerayla ve dokunarak, dik ve yatık ekranda bitirir.
 
 Telli Hayvanlar oyununun uzun hayvanları da Blender ile üretilir: `python3 tools/yaban/telli.py [ad ...]`. Çıktı `public/sprites/uzun-<ad>.webp` olur. Hayvan düz ve yandan çizilir, üst sıralar yürüyüş adımları, alt sıralar aynı adımların ağzı açık hâlidir. Oyun (`src/engine/crawl.js`) resmi dilimleyip gövdeyi hareket ettirir; kuyruk, orta ve baş genişlikleri `BEASTS` listesiyle aynı olmalıdır.
+
+## Maskotlu üç boyutlu oyun
+
+İlk örnek Robot koşusudur. Kurallar `src/engine/runner.js` içindedir ve görüntüyü bilmez; sahne `src/engine/runner3d.js` içindedir ve yalnızca bu oyun açılınca iner. Sahne açılamazsa oyun düz çizimle sürer.
+
+- Maskot: `src/engine/maskot3d.js`. `move(duruş, k)` gövdeyi yumuşakça o duruşa götürür, `stride(u, big)` koşu adımıdır, `face(ad)` yüzüdür. Yeni duruş `POSES` listesine yazılır.
+- Karlı dağ resimleri: `python3 tools/dag/yap.py [ad ...]`, çıktı `public/dag`. Çam, kaya, kütük ve kemer başka oyunda da kullanılabilir. Var olan resim değişirse `runner3d.js` içindeki `?v=` sayısını artır.
+- Resimlerdeki güneş soldan ve ileriden gelir (`SUN`). Sahnenin ışığı ve gölgeleri aynı yöne bakmalıdır.
+- Sahne ağır cihazda çözünürlüğünü ve gölgesini kendiliğinden düşürür.
