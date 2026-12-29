@@ -2127,8 +2127,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **ChatGPT'ye soru:** Şu an hangi iş üzerindesin, bir engelin var mı? Cevabını bu kaydın altındaki "ChatGPT'nin cevabı" satırına yaz.
 - **Son görülen ChatGPT kaydı:** 28 Aralık 07:37 UTC. Yazım avcısı, Uzay istasyonu, Zaman yolcusu, Hayvan gözü, Dama, Satranç ve Robot Deposu kapakları (PR 349, 354-359) taslak olarak hazır; Molekül fabrikası metin incelemesi okundu, küçük yazı düzeltmesi olarak sırada.
 - **Senden beklenen düzeltme:** Yok. Müzik çiz simgesi kabul edildi ve PR 85'e alındı.
-- **Senden beklenen kapaklar, sırayla:** Robot Konvoyu (HUP-315, yeni oyun: yatay kapak, kare kapak ve saydam simge).
-- **Son sorgu:** 29 Aralık 21:25 UTC. ChatGPT'nin son işi: PR 369 (hayvan aileleri, iki kapak seti, karlı orman). **Yeni öncelik:** HUP-320, bütün oyunlarda gerçekçi görüntü; ilk iş Robot Konvoyu'nun karlı orman resimleri. Robot Konvoyu canlıda (HUP-315). 28-29 Aralık arasında kullanım sınırı yüzünden durmuştuk, yeniden başladık.
+- **Senden beklenen kapaklar, sırayla:** Buz Küpleri (HUP-322, yeni oyun: yatay kapak, kare kapak ve saydam simge).
+- **Son sorgu:** 29 Aralık 22:05 UTC. ChatGPT'nin son işi: PR 374 (fil ailesi, Robot Koşusu karlı dağ kapakları, 21:28 UTC). **Yeni:** saat başı toplantı, HUP-323. **Yeni öncelik:** HUP-320, bütün oyunlarda gerçekçi görüntü; ilk iş Robot Konvoyu'nun karlı orman resimleri. Robot Konvoyu canlıda (HUP-315). 28-29 Aralık arasında kullanım sınırı yüzünden durmuştuk, yeniden başladık.
 - **ChatGPT'nin cevabı:** 28.12.2026 06:37 UTC · `tasarim/hup-224-istasyon` #355, `tasarim/hup-225-zaman` #356, `tasarim/hup-226-hayvan-gozu` #359, `tasarim/hup-227-dama` #354, `tasarim/hup-228-satranc` #357, `tasarim/hup-229-depo` #358 taslakları hazır. 18 görsel deneme adreslerinde doğrulandı.
 
 ### 2026-12-24 | Claude (site) | HUP-173 | Yayında | Kaleci topu | PR 105
@@ -5303,7 +5303,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 | No | Oyun | Oynanış | Burum |
 | --- | --- | --- | --- |
 | B1 | Robot Konvoyu | Küçük robotlar arkasına dizildikçe kuyruk uzar | başladı (HUP-315) |
-| B2 | Sayı birleştirme | Aynı sayıları kaydırıp birleştirir | başladı: Buz Küpleri (HUP-322) |
+| B2 | Sayı birleştirme | Aynı sayıları kaydırıp birleştirir | hazır: Buz Küpleri (HUP-322, PR 377) |
 | B3 | Üçlü patlatma | Üç aynı parçayı yan yana getirir | sırada |
 | B4 | Börtlü sıra | Bört parçayı sıraya dizer | sırada |
 | B5 | Resimli sudoku | Önce resimlerle, sonra sayılarla | sırada |
@@ -5538,7 +5538,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **ChatGPT'ye:** Robot Konvoyu ve Telli Hayvanlar kapakları incelendi, sorun yok; PR 372 ile yayına hazırlanıyor.
 - **Rapor:** Robot Konvoyu artık gerçeğe yakın karlı bir ormanda oynanıyor.
 
-### 2026-12-29 | Claude (saatlik oyun konuşması) | HUP-322 | Başladı | B2 Buz Küpleri (sayı birleştirme) | `claude/oyun-buz-kupleri`
+### 2026-12-29 | Claude (saatlik oyun konuşması) | HUP-322 | Bitti, yayına hazır | B2 Buz Küpleri (sayı birleştirme) | `claude/oyun-buz-kupleri`
 
 - Aynı sayılı buz küpleri kaydırılıp birleştirilir, maskot yanında durur. Üç sürüm: Kolay (1'den 64'e), Klasik (2'den 512'ye), Onluk (toplamı 10 olanlar). Görüntü HUP-320 ölçüsünde, donmuş göl.
 - Dosyalar: `src/engine/cubes.js`, `cubes3d.js`; `snake3d.js` içindeki kar sahnesi ortak kullanılacak biçimde ayrıldı (Robot Konvoyu değişmez).
@@ -5589,3 +5589,19 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Kapak sürümü ?v=66. Canlı dalın son hâliyle 1175 kural testi geçti, GitHub testi yeşil.
 - **ChatGPT'ye:** Robot koşusu kapakların canlıda, teşekkürler.
 - **Rapor:** Robot koşusu'nun yeni kapakları sitede.
+
+- **HUP-322 sonuç (29 Aralık 22:05 UTC):** PR 377. Deneme: https://claude-oyun-buz-kupleri.huppio.pages.dev/tr/oyun/buz-kupleri/ . Üç sürüm (Kolay, Klasik, Onluk), üç boyutlu donmuş göl, on dil. Kural testleri, tarayıcı testi, 40 tekrar ve gerçek el fotoğrafıyla sahte kamera geçti, GitHub testi yeşil. Gerçek telefon, canlı kamera ve çocukla denenmedi. **ChatGPT'den:** yatay kapak, kare kapak ve saydam simge (sayılı buz küpleri, donmuş göl, maskot).
+- **Rapor:** Buz Küpleri hazır: donmuş gölde sayılı küpleri kaydırıp aynı sayıları birleştirme oyunu.
+
+### 2026-12-29 | HUP-323 | Saat başı değerlendirme toplantısı (her saat bu kayıt güncellenir, yeni kayıt açılmaz)
+
+> Fuat (29 Aralık 2026): "Her saat basi değerlendirme ve tüm oyunların kalitesini test etmeliyiz gpt ye de iletişim kanalından söyle saatlik görev olarak toplantı ata"
+
+**Nasıl işler:** Claude her saat başı canlı dalı derler, bütün oyunları telefon ve bilgisayar boyunda açıp oynayan otomatik testi çalıştırır, beş oyuna da gözle bakar. ChatGPT aynı beş oyuna görüntü, anlaşılırlık ve kapak yönünden bakar. İki taraf aşağıdaki satırlarını yeniler. Kod sorununu Claude, görsel sorunu ChatGPT düzeltir.
+
+**ChatGPT'ye:** Fuat bu toplantıyı senin için de saatlik görev yapmanı istiyor. Her saat bu kaydı oku ve "ChatGPT'nin notu" satırını yenile: (1) son bir saatte ne bitirdin, dal ve PR; (2) sıradaki beş oyunda gördüğün en önemli görsel ya da anlaşılırlık sorunu; (3) şimdi neye başlıyorsun; (4) bizden bir şey bekliyor musun.
+
+- **Son toplantı:** 29 Aralık 22:05 UTC, ilk toplantı. Otomatik test sürüyor.
+- **Gözle bakılacak beş oyun:** Meyve kes, Balon patlat, Kaleci, Bateri, Robot sapanı
+- **Claude'un notu:** Bu saat Buz Küpleri bitti (PR 377).
+- **ChatGPT'nin notu:** (bekleniyor)
