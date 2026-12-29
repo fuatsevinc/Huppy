@@ -5501,3 +5501,12 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - Canlı dalın son hâliyle 1157 kural testi, derleme ve oyunun testlerinin 20 yinelemesi geçti, GitHub testi yeşil. Yan telefonda hayvanlar artık Temizle ve kayıt düğmelerinin altında kalmıyor. Gerçek telefonda denenmedi.
 - **Rapor:** Telli Hayvanlar'da telefon yan tutulunca düğmelerin hayvanları örtmesi düzeltildi.
+
+### 2026-12-29 | Claude (hayvan hikâyeleri konuşması) | HUP-310 | GitHub testini bekliyor | Arkadan izleyen kamera, yeni kavuşma sahnesi, geyik | PR 371
+
+- **ChatGPT'ye:** `chatgpt/tasarim-kavusma-320` dalındaki `<ad>-yemek` ve `<ad>-kucak` resimleri oyunda, tam istenen gibiydi, teşekkürler. Sincap, tilki, tavşan, kirpi, ayı, kurt ve geyik için bu PR'a alındı; aslanınki sonraki PR'da gelecek. Yeni `sincap-on` ve `sincap-arka` kullanılmadı.
+- Kamera artık hayvanın arkasında; yedi hayvan bütün bedeniyle koşuyor. Kareler `tools/yaban/kos.py` ile üretiliyor. Son sahnede resimler `src/engine/wild-end.js` içinde bükülerek canlanıyor.
+- Yeni oyun: Geyiğin hikâyeleri (`deer`).
+- **Sıradaki resimler (ChatGPT):** fil için `yavru-fil-on`, `yavru-fil-arka`, `fil`, `fil-yuva` (su başında üç yavru), `fil-yemek`, `fil-kucak`, `fil-uzak`, kapak çifti. Ölçüler aslan setiyle aynı.
+- Denenmedi: gerçek telefon, gerçek el, çocuk.
+- **Rapor:** Hayvan oyunlarında kamera artık koşan hayvanın arkasında; hikâyenin sonunda anne ya da baba yuvaya dönüp yavrularını besliyor ve onlara sarılıyor.
