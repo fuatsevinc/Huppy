@@ -42,7 +42,9 @@ Yeni hayvan için:
 3. Sayfa, arama adı, dokunma yazısı, kart ve kapak öbür oyunlardaki gibidir. Dokunma listelerine kendiliğinden girer.
 4. Resimler Blender ile üretilir: `pip install bpy scikit-image scipy pillow`, sonra `python3 tools/yaban/yap.py [ad ...]`. Çıktı `public/yaban` içine gider. Var olan resim değişirse `wild3d.js` içindeki `?v=` sayısını artır.
 
-Her hikâyenin sonunda `src/engine/wild-end.js` on üç saniyelik bir sahne oynatır: anne ya da baba yuvaya döner, topladığını yavrularına verir, sonra sarılırlar. Hayvanda `cubs` (yuva resmindeki yavru yüzlerinin yeri) şarttır; `grown` önden büyük hayvan, `hug` varsa tek parça sarılma resmidir.
+Kamera hayvanın arkasındadır (`run: true`): hayvan bütün bedeniyle koşar, zıplar. On iki koşu karesini `python3 tools/yaban/kos.py <ad> 12 400 <klasör>` çizer, `python3 tools/yaban/kos_paketle.py <klasör> <ad>` tek dosyaya dizer (`kos-<ad>.webp`). Yeni hayvanın ölçüleri `kos.py` içindeki `KINDS` listesine yazılır.
+
+Her hikâyenin sonunda `src/engine/wild-end.js` on üç saniyelik bir sahne oynatır: anne ya da baba yuvaya yürür, topladığını yavrularına verir, sonra sarılırlar. Gerekenler: `<ad>-yuva`, `<ad>-yemek` ve `<ad>-kucak` resimleri (1536×1024), bunlardaki yüzlerin yeri (`cubs`, `eyes`, `feed`, `hug`, `feedEyes`) ve yürüme kareleri (`kos.py <ad> 8 380 <klasör> "" yuru`, sonra `kos_paketle.py --son <klasör> <ad>`). Resimler kesilmez, bükülerek canlanır.
 
 `tests/yaban.test.mjs` her hikâyeyi yapay oyuncuyla, kamerayla ve dokunarak, dik ve yatık ekranda bitirir.
 
