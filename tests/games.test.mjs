@@ -31,6 +31,7 @@ import { ROUNDS as CREW_ROUNDS, RULES as CREW_RULES } from '../src/engine/statio
 import { ERAS, FIRST as AGE_FIRST, ROUNDS as AGE_ROUNDS, RULES as AGE_RULES, strangers } from '../src/engine/ages.js';
 import { BEASTS, planFor as eyePlan, ROUNDS as EYE_ROUNDS, sceneFor as eyeScene, SEE } from '../src/engine/eyes.js';
 import { legal as damaLegal, play as damaPlay, robotTurn as damaRobot, RULES as DAMA_RULES, setup as damaSetup, turns as damaTurns } from '../src/engine/checkers.js';
+import { CONVOY, CRATES } from '../src/engine/snake.js';
 import { COURSE as RACE, newRow as runRow, RUNS } from '../src/engine/runner.js';
 import { codeOf as depotCode, DEPOT, FIRST as FIRST_DEPOT, GOODS, newOrder as depotOrder } from '../src/engine/depot.js';
 import { keyOf as chessKey, legal as chessLegal, make as chessMake, robotMove as chessRobot, start as chessStart, verdict as chessEnd } from '../src/engine/chess-rules.js';
@@ -4541,6 +4542,43 @@ test('bateri: yan telefonda zil sürüm adının, ritim şeridi düğmelerin alt
     for (const a of set) for (const b of set) if (a !== b) assert.ok(Math.hypot((a.x - b.x) / (a.rx + b.rx), (a.y - b.y) / (a.ry + b.ry)) > .8, `${w} ${a.n} ${b.n}`); } } finally { [globalThis.innerWidth, globalThis.innerHeight] = was; }
 });
 test('bateri: ekran dönünce öğrenilen ritim yerinde kalır', () => { const s = batterist('ogren'); s.hit('kick'); s.hit('snare'); const g = s.g.turned(720, 1280, {}); assert.equal(g.drums_.at, 4); });
+
+const convoy = (mode, W = 1280, H = 720, touch = true) => { const g = new Game('snake', W, H, null, { touch, mode }), t = new Touch(), step = (n = 1) => { for (let i = 0; i < n && !g.over; i++) g.update(1 / 60, touch ? t.hands(g, 1 / 60) : []); }, near = () => { const S = g.snake_; return g.snakeSpots().sort((a, b) => Math.hypot(a.x - S.head.x, a.y - S.head.y) - Math.hypot(b.x - S.head.x, b.y - S.head.y))[0]; }; g.wait = 0; g.met = true; step(3); return { g, t, S: g.snake_, step, near }; };
+test('robot konvoyu: sakin sürüm her ekranda sonuna kadar oynanır, can gitmez', () => {
+  for (const [W, H] of [[1280, 720], [640, 1280], [720, 960]]) { const { g, t, S, step, near } = convoy('sakin', W, H); for (let i = 0; i < 9000 && !S.end; i++) { const p = near(); t.move(9, p.x, p.y, true); step(); } assert.ok(S.end, `${W}x${H} ${S.got}`); assert.equal(S.cars.length, CONVOY.sakin.goal); step(200); assert.ok(g.over); assert.ok(g.score >= g.stars[2]); }
+});
+test('robot konvoyu: konvoy başın izinden aralıklı gider', () => {
+  const { g, t, S, step } = convoy('sakin'); S.food = []; S.cars = [0, 1, 2, 3, 4, 5]; for (let i = 0; i < 500; i++) { t.move(9, 640 + Math.cos(i / 60) * 330, 440 + Math.sin(i / 30) * 120, true); step(); }
+  const c = [S.head, ...g.snakeCars()], r = g.snakePlace().r; assert.equal(c.length, 7); for (let i = 1; i < 7; i++) { const d = Math.hypot(c[i].x - c[i - 1].x, c[i].y - c[i - 1].y); assert.ok(d > r * 1.3 && d < r * 2.8, `${i} ${d / r}`); }
+});
+test('robot konvoyu: duvara çarpınca can gider, konvoyun yarısı kalır, robot ortadan yeniden başlar', () => {
+  const { g, S, t, step } = convoy('klasik'); S.food = []; S.cars = [0, 1, 2, 3, 4, 5, 6]; t.key('ArrowRight', true, g); step(400); t.key('ArrowRight', false, g); assert.equal(g.lives, 2); assert.equal(S.why, 3); assert.equal(S.cars.length, 4); const h = g.snakeAt({ u: .5, v: .5 }); 
+  const o = convoy('klasik'); o.S.food = []; o.t.key('ArrowLeft', true, o.g); o.step(5); o.t.key('ArrowLeft', false, o.g); while (o.g.lives === 3) o.step(); o.step(80); assert.equal(o.S.go, false); assert.ok(Math.hypot(o.S.head.x - h.x, o.S.head.y - h.y) < 2); o.step(200); assert.equal(o.g.lives, 2);
+  const q = convoy('sakin'); q.S.food = []; q.t.key('ArrowRight', true, q.g); q.step(600); assert.ok(!q.g.over && q.S.phase === 'yuru'); const P = q.g.snakePlace(); assert.ok(q.S.head.x <= P.x + P.w);
+});
+test('robot konvoyu: kendi kuyruğuna çarpmak klasikte can götürür, sakinde götürmez', () => {
+  for (const mode of ['klasik', 'sakin']) { const { g, t, S, step } = convoy(mode); S.food = []; S.cars = Array.from({ length: 16 }, (_, i) => i % 8); t.press(1, S.head.x + 300, S.head.y); step(260 / (mode === 'klasik' ? 2 : 1)); for (let i = 0; i < 200 && S.phase === 'yuru'; i++) { t.move(1, S.head.x + Math.cos(S.ang + 1.4) * 200, S.head.y + Math.sin(S.ang + 1.4) * 200); step(); } if (mode === 'klasik') { assert.equal(S.why, 4); assert.equal(g.lives, 2); } else assert.equal(S.phase, 'yuru'); }
+});
+test('robot konvoyu: kamerada el kaybolunca robot durur, duvara gitmez; el dönünce yürür', () => {
+  const { g, S } = convoy('klasik', 1280, 720, false), h = { id: 1, hs: 90, l: Array.from({ length: 21 }, () => ({ x: 0, y: 0, z: 0 })), c: { x: 0, y: 0 } }, go = (n, on, lost) => { for (let i = 0; i < n; i++) { h.l.forEach(p => { p.x = 1200; p.y = 300; }); h.p = h.l; h.pc = h.c; h.lost = lost; g.update(1 / 60, on ? [h] : []); } }; S.food = [];
+  go(60, true); const x = S.head.x; assert.ok(x > 700); go(60, false); const stop = S.head.x; go(300, false); assert.ok(Math.abs(S.head.x - stop) < 2); assert.equal(g.lives, 3); go(300, true, true); assert.ok(Math.abs(S.head.x - stop) < 3); go(60, true); assert.ok(S.head.x > stop + 60);
+});
+test('robot konvoyu: parmak alanın dışında kalsa da robot duvara sürülmez', () => {
+  for (const [W, H] of [[1280, 720], [640, 1280]]) for (const [u, v] of [[.5, 0], [0, .5], [1, .5], [.99, .01]]) { const { g, t, S, step } = convoy('klasik', W, H); S.food = []; t.press(1, W * u, H * v); step(1200); assert.equal(g.lives, 3, `${W} ${u} ${v}`); }
+});
+test('robot konvoyu: kutular robotların üstüne gelmez, önce yumuşaktır, sonra can götürür', () => {
+  for (let k = 0; k < 12; k++) { const { g, S } = convoy('engelli', ...[[1280, 720], [640, 1280]][k % 2]); for (let i = 0; i < 7; i++) { g.snakeCrates(); const P = g.snakePlace(); assert.equal(S.crates.length, CRATES[S.map].length); for (const c of S.crates) { const q = g.snakeAt(c, P); assert.ok(q.x - P.box > P.x && q.y - P.box / 2 > P.y && q.y + P.box / 2 < P.y + P.h); for (const f of g.snakeSpots()) assert.ok(Math.hypot(f.x - q.x, f.y - q.y) > P.box, 'robot kutuda'); } } }
+  const { g, S, t, step } = convoy('engelli'); g.snakeCrates(); S.food = []; const q = g.snakeAt(S.crates[0]); S.head = { x: q.x + 90, y: q.y }; S.trail = [{ ...S.head }]; t.key('ArrowLeft', true, g); step(30); assert.equal(g.lives, 3); assert.equal(S.phase, 'yuru');
+  t.key('ArrowLeft', false, g); S.head = { x: q.x + 200, y: q.y }; S.trail = [{ ...S.head }]; S.crates[0].age = 3; S.ang = Math.PI; t.key('ArrowLeft', true, g); step(80); assert.equal(S.why, 5); assert.equal(g.lives, 2);
+});
+test('robot konvoyu: kamerada toplanacaklar parmağın eriştiği yerdedir, yıldız üç puan verir', () => {
+  for (const [W, H] of [[1280, 720], [1280, 590], [640, 1280], [720, 960]]) for (let k = 0; k < 30; k++) { const { g } = convoy('klasik', W, H, false), P = g.snakePlace(); assert.equal(g.snakeSpots().length, 2); for (const p of g.snakeSpots()) assert.ok(p.y < H - g.U * .42 && p.y > P.y && p.x > P.x && p.x < P.x + P.w, `${W}x${H}`); }
+  const { g, S, t, step } = convoy('klasik'); S.food = []; const p = { x: S.head.x + 120, y: S.head.y }, P = g.snakePlace(); S.star = { u: (p.x - P.x) / P.w, v: (p.y - P.y) / P.h, left: 9 }; t.key('ArrowRight', true, g); step(60); assert.equal(S.star, null); assert.equal(g.score, 3);
+});
+test('robot konvoyu: her sürümde her ekranda çizilir, dokuz söz on dilde ayrıdır', async () => {
+  const find = o => o?.snakeWords ? o : o && typeof o === 'object' ? Object.values(o).map(find).find(Boolean) : null; for (const l of ['tr', 'de', 'en', 'fr', 'es', 'it', 'nl', 'pt', 'vi', 'ja']) assert.equal(new Set(find({ ...(await import(`../src/i18n/diller/${l}.js`)) }).snakeWords).size, 9, l);
+  for (const mode of Object.keys(CONVOY)) for (const [W, H] of [[1280, 720], [1280, 590], [640, 1280], [720, 960]]) for (const touch of [true, false]) { const g = new Game('snake', W, H, null, { touch, mode }), P = g.snakePlace(); g.wait = 0; g.met = true; g.update(1 / 60, []); assert.ok(g.snake_); g.snakeWord(); assert.ok(P.y + P.h <= H && P.h > g.U * .5); assert.ok(P.text.y + P.text.z * 1.3 < P.y, `${W}x${H}`); }
+});
 
 // --- Robot koşusu ---
 // Yapay oyuncu: güvenli şeride geçer, çitten zıplar, kemerde kayar. by: 'dokun' (kaydırma), 'tuş' ya da 'el' (kamera).
