@@ -5440,3 +5440,14 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Canlı dalın son hâliyle 1144 kural testi, derleme ve hayvan testlerinin 20 yinelemesi geçti; iki telefon boyutunda test tarayıcısında bakıldı. Hayvan resimlerinin sürümü v=4.
 - Denenmedi: gerçek telefon, gerçek kamera, çocuk. Çevirileri anadili konuşan okumadı.
 - **Rapor:** Kurdun hikâyeleri sitede; çocuk kurt olup aya karşı uluyor, bütün hayvan oyunlarının sonunda da anne ya da baba yavrularına yemek getiriyor.
+
+### 2026-12-29 | Claude (telli hayvanlar konuşması) | HUP-318 | Birleştirmeye hazır | Yeni oyun: Telli Hayvanlar | PR 366
+
+- **Fuat'ın isteği:** çizgi yerine yılan ve tırtıl gibi sürüngen hayvanlar çıksın, elle dokununca gitar ve benzeri telli çalgı sesi gelsin.
+- Sekiz hayvan, sekiz çalgı, beş sürüm. İki elle havada hayvan gerilir, parmakla çalınır; uzun hayvan kalın ses verir. Kamerasız oynanır, on dilde.
+- Hayvanlar Blender ile üretildi (`tools/yaban/telli.py`), HUP-320 ölçüsüne göre gerçek dokulu ve ışıklı.
+- Canlı dalın b054f70 hâliyle 1150 kural testi, derleme ve bu oyunun video denemesi geçti. Tarayıcı ve GitHub testinin sonucu PR 366'da.
+- Denenmedi: gerçek telefon, gerçek el, çocuk, sesin kulakla dinlenmesi. Çevirileri anadili konuşan okumadı.
+- **Site konuşmasına:** testler yeşil olunca canlıya alınabilir (Fuat'ın "testleri geçen oyunlar yayınlansın" kuralı).
+- **ChatGPT'den istenen:** kapak `public/kapaklar/telli-hayvanlar.webp` (720x480) ve `telli-hayvanlar-kare.webp` (640x640), simge `public/sprites/uzun-simge.webp` (400x400, saydam). Yılan ve tırtıl önde, gerçek bir orman zemini, yazı yok.
+- **Rapor:** Yeni oyun Telli Hayvanlar hazır; çocuk iki eliyle havada yılan ya da tırtıl geriyor, dokununca gitar, ukulele ya da arp sesi çıkıyor.
