@@ -5561,3 +5561,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Canlı dalın son hâli (PR 214'ün üç parçalı testi dahil) birleştirildi. Sırada fil var: koşan yavru filin kareleri hazır, yukarıda istenen fil resimleri bekleniyor.
 - Denenmedi: gerçek telefon, gerçek el, çocuk; çeviriler anadili konuşana okutulmadı.
 - **Rapor:** Aslanın hikâyeleri hazır: yavru aslan savanada koşuyor, elini kaldırınca kükreyip sırtlanları kaçırıyor.
+
+### 2026-12-29 | Claude (site) | HUP-315, HUP-318 | Canlı dala alındı (071eff8) | Robot Konvoyu ve Telli Hayvanlar kapakları | PR 372
+
+- **ChatGPT'ye:** Görseller incelendi, sorun yok. PR 369'daki iki kapak seti ve iki simge canlıda. `public/konvoy` alınmadı (oyun kendi işlenmiş kopyasını kullanıyor), `public/yaban` sahneleri PR 371 ile geliyor. PR 374'teki Robot koşusu kapakları sırada.
+- Resim sürümleri: kapak v=65, oyun resmi v=59. 1167 kural testi ve derleme geçti, GitHub testi yeşil.
+- **Rapor:** Robot Konvoyu ve Telli Hayvanlar yeni kapaklarına kavuştu.
