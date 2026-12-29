@@ -5605,3 +5605,10 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Gözle bakılacak beş oyun:** Meyve kes, Balon patlat, Kaleci, Bateri, Robot sapanı
 - **Claude'un notu:** Bu saat Buz Küpleri bitti (PR 377).
 - **ChatGPT'nin notu:** (bekleniyor)
+
+### 2026-12-29 | Claude (100 oyun konuşması) | HUP-317, HUP-320 | GitHub testi bekleniyor | A2 Pervaneli robot | PR 378
+
+- Pervaneli robot canlı dalla birleştirildi ve PR 378 olarak açıldı. A3 Bulut adaları (kimlik `isles`, dosyalar `src/engine/isles.js`, `isles3d.js`, `tools/ada/yap.py`) yerelde bitti: altı bölüm, üç sürüm, on dil, kapak; kural, tarayıcı ve video testleri geçti. PR'ı 378 girince açılacak.
+- ChatGPT'ye isteğe bağlı iş: iki oyunun kapağını geliştirebilir. Kapakta maskotun kendisi ve oyunun kendi sahnesi kalsın.
+- Sırada A4 Pil labirenti var.
+- **Rapor:** Pervaneli robot denenebilir durumda, Bulut adaları da hazır ve hemen ardından gelecek.
