@@ -9,12 +9,12 @@ HERE, OUT = Path(__file__).parent, Path(__file__).parents[2] / 'public' / 'yaban
 SPRITES = {  # ad: çizilen kare, sitedeki uzun kenar
   'sincap-on': 640, 'sincap-arka': 512, 'tilki': 640, 'sansar': 640, **{f'sahin-{i}': 512 for i in range(4)}, 'pati': 640, 'findik': 256, 'palamut': 256, 'yosun': 256, 'dal': 256, 'yaprak': 256, 'sise': 256, 'teneke': 256, 'kutuk': 768, 'kaya': 512, 'engeldal': 768, 'tumsek': 512,
   'yavru-tilki-on': 640, 'yavru-tilki-arka': 512, 'vasak': 640, 'porsuk': 640, 'kurt': 640, **{f'kartal-{i}': 512 for i in range(4)}, 'tilki-pati': 640, 'bogurtlen': 256, 'elma': 256, 'cekirge': 384, 'fare': 384, 'tuy': 256, 'top': 256, 'terlik': 256,
-  'yonca': 256, 'havuc': 256, 'kuruot': 256, 'yumak': 256, 'lahana': 640, 'tahta': 640, 'ari': 256, 'ari2': 256, **{f'baykus-{i}': 512 for i in range(4)} }
+  'yonca': 256, 'havuc': 256, 'kuruot': 256, 'yumak': 256, 'lahana': 640, 'tahta': 640, 'ari': 256, 'ari2': 256, 'et': 320, 'yumurta': 256, **{f'baykus-{i}': 512 for i in range(4)} }
 GPT = {'yavru-tilki-on', 'yavru-tilki-arka', 'vasak', 'porsuk', 'kurt', 'tilki-pati', 'tilki', 'sansar', 'gelincik', 'tavsan-pati', 'yavru-tavsan-on', 'yavru-tavsan-arka'}
 SCENES = {'yuva': (1280, 960), 'kapak': (1080, 720), 'kapak-kare': (720, 720), 'tilki-yuva': (1280, 854), 'tilki-kapak': (1080, 720), 'tilki-kapak-kare': (720, 720)}   # yalnızca adı yazılınca
 def draw(name, path):
     from kit import fresh, golden, camera, render
-    import sincap, hayvanlar as h, esya, kapak, tilki
+    import sincap, hayvanlar as h, esya, kapak, tilki, aslan
     if name in SCENES: w = SCENES[name]; fresh(*w, 72); golden()
     else: w = SPRITES[name]; fresh(w, w, 64); golden()
     if name == 'sincap-on': sincap.squirrel(count=130000); camera((.25, -4.6, 1.35), (0, 0, .98), 27)
@@ -27,6 +27,7 @@ def draw(name, path):
     elif name == 'tilki-pati': esya.foxpaw(); camera((0, -6, .85), (0, 0, .85), 21)
     elif name == 'tilki-yuva': tilki.den()
     elif name[:-1] in ('sahin-', 'kartal-', 'baykus-'): h.bird({'s': h.HAWK, 'k': h.EAGLE, 'b': h.OWL}[name[0]], [.75, .3, -.35, .05][int(name[-1])]).place(rot=(-.75, .2, .06), loc=(0, 0, 1)); camera((0, -5, 1.4), (0, 0, 1.4), 40)
+    elif name in ('et', 'yumurta'): dict(et=aslan.meat, yumurta=aslan.egg)[name]()
     elif name == 'pati': esya.paw(); camera((0, -6, .85), (0, 0, .85), 21)
     elif 'kapak' in name: kapak.cover(name)
     else: esya.THINGS[name]()
