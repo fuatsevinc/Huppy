@@ -32,6 +32,7 @@ import { ERAS, FIRST as AGE_FIRST, ROUNDS as AGE_ROUNDS, RULES as AGE_RULES, str
 import { BEASTS, planFor as eyePlan, ROUNDS as EYE_ROUNDS, sceneFor as eyeScene, SEE } from '../src/engine/eyes.js';
 import { legal as damaLegal, play as damaPlay, robotTurn as damaRobot, RULES as DAMA_RULES, setup as damaSetup, turns as damaTurns } from '../src/engine/checkers.js';
 import { CONVOY, CRATES } from '../src/engine/snake.js';
+import { COURSE as RACE, newRow as runRow, RUNS } from '../src/engine/runner.js';
 import { BIRDS, Land, project } from '../src/engine/flight.js';
 import { codeOf as depotCode, DEPOT, FIRST as FIRST_DEPOT, GOODS, newOrder as depotOrder } from '../src/engine/depot.js';
 import { keyOf as chessKey, legal as chessLegal, make as chessMake, robotMove as chessRobot, start as chessStart, verdict as chessEnd } from '../src/engine/chess-rules.js';
@@ -4580,7 +4581,21 @@ test('robot konvoyu: her sürümde her ekranda çizilir, dokuz söz on dilde ayr
   const find = o => o?.snakeWords ? o : o && typeof o === 'object' ? Object.values(o).map(find).find(Boolean) : null; for (const l of ['tr', 'de', 'en', 'fr', 'es', 'it', 'nl', 'pt', 'vi', 'ja']) assert.equal(new Set(find({ ...(await import(`../src/i18n/diller/${l}.js`)) }).snakeWords).size, 9, l);
   for (const mode of Object.keys(CONVOY)) for (const [W, H] of [[1280, 720], [1280, 590], [640, 1280], [720, 960]]) for (const touch of [true, false]) { const g = new Game('snake', W, H, null, { touch, mode }), P = g.snakePlace(); g.wait = 0; g.met = true; g.update(1 / 60, []); assert.ok(g.snake_); g.snakeWord(); assert.ok(P.y + P.h <= H && P.h > g.U * .5); assert.ok(P.text.y + P.text.z * 1.3 < P.y, `${W}x${H}`); }
 });
+test('robot konvoyu: üç boyutlu sahnede parmağın yeri, alandaki aynı yere düşer', async () => {
+  const { Winter } = await import('../src/engine/snake3d.js'), { PerspectiveCamera } = await import('three');
+  for (const [W, H] of [[1280, 720], [667, 375], [568, 320], [390, 844], [360, 640], [768, 1024]]) for (const touch of [{}, null]) {
+    const g = new Game('snake', W, H, null, { mode: 'klasik' }), at = `${W}x${H} ${touch ? 'dokunma' : 'kamera'}`; g.touch = touch; const P = g.snakePlace(), s = Object.assign(Object.create(Winter.prototype), { P, W, H, w: P.w / P.r, d: P.h / P.r, cam: new PerspectiveCamera() }); s.frame(W, H, touch);
+    for (const x of [-99, 0, 99]) { s.place(x); for (const u of [.1, .5, .9]) for (const v of [.05, .5, .95]) { const o = { x: P.x + u * P.w, y: P.y + v * P.h }, b = s.aim(s.see(o, 0)); assert.ok(Math.hypot(b.x - o.x, b.y - o.y) < 1, `${at} ${JSON.stringify([o, b])}`); } }
+    // Kamera robotu izleyince alanın her yeri ekranda kalır, uzak kenar yazının altındadır.
+    for (const u of [.04, .5, .96]) for (const v of [.02, .5, .98]) { const q = s.seeFrom({ x: P.x + u * P.w, y: P.y + v * P.h }); assert.ok(q.x > 0 && q.x < W && q.y > P.text.y && q.y < H, `${at} ${u} ${v} ${JSON.stringify(q)}`); }
+  }
+});
+test('robot konvoyu: sahne açıkken robot parmağın gösterdiği yere gider', () => {
+  const g = new Game('snake', 1280, 720, null, { mode: 'sakin' }), k = .5; g.touch = {}; g.view = { scene: { near: 1, build() {}, see: o => ({ x: o.x * k, y: o.y * k }), seeFrom: o => ({ x: o.x * k + 200, y: o.y * k + 100 }), aim: o => ({ x: o.x / k, y: o.y / k }) } };
+  const p = { x: 500 * k, y: 400 * k, z: 0 }, h = { id: 1, hs: 90, l: Array(21).fill(p), p: Array(21).fill(p), c: p, pc: p }; for (let i = 0; i < 400 && !g.snake_; i++) g.update(1 / 60, [h]); const S = g.snake_; S.food.forEach(f => { f.u = .95; f.v = .9; }); for (let i = 0; i < 300; i++) g.update(1 / 60, [h]); assert.ok(Math.hypot(S.head.x - 500, S.head.y - 400) < g.snakePlace().r * 2, JSON.stringify(S.head));
+  const f = g.snakeAt(S.food[0]), q = g.snakeSpots()[0]; assert.ok(Math.abs(q.x - f.x * k) < .01 && Math.abs(q.y - f.y * k) < .01);
 
+});
 // ---- Kuş uçuşu
 const skyRaw = (() => { const b = readFileSync(new URL('../public/ucus/arazi.bin', import.meta.url)); return new Uint16Array(b.buffer.slice(b.byteOffset, b.byteOffset + b.length)); })();
 const fly = (kind, W = 1280, H = 720, touch = true, mode = 'gorev') => { const g = new Game('flight', W, H, null, { touch, kind, mode }), t = new Touch(), land = new Land(skyRaw, BIRDS[kind].amp, BIRDS[kind].sea); g.view = { scene: { world: () => land } }; g.wait = 0; g.flightEnter(); const Q = g.flight_, hand = (x, y) => { const p = { x: W * (.5 + x * (H > W ? .3 : .22)), y: H * (.52 + y * .23) }; return { l: Array.from({ length: 21 }, () => ({ ...p })), c: p, hs: 90 }; }; return { g, t, Q, land, hand, step: (n, h) => { for (let i = 0; i < n && !g.over; i++) g.update(1 / 60, h ? [h] : touch ? t.hands(g, 1 / 60) : []); } }; };
@@ -4657,4 +4672,40 @@ test('telli hayvanlar: arpta tek süpürüş sekiz sesi sırayla verir, ezgi par
     const z = zoo('yildiz', { touch: true, W, H }); z.step(); const list = z.g.crawlSong(); z.t.press(1, z.g.crawlSpots()[7].x, z.g.crawlSpots()[7].y); z.step(); z.t.release(1); z.step(8); assert.equal(z.g.crawl_.i, 0, 'yanlış hayvan ilerletmez');
     for (const n of list) { const p = z.g.crawlSpots()[z.g.crawlWant()]; z.t.press(1, p.x, p.y); z.step(); z.t.release(1); z.step(8); assert.equal(z.heard.at(-1)[1], n.m); assert.equal(z.heard.at(-1)[0], 'akustik'); } assert.ok(z.g.crawl_.won); z.step(330); assert.equal(z.g.crawl_.i, 0); assert.ok(!z.g.crawl_.won);
   }
+});
+// --- Robot koşusu ---
+// Yapay oyuncu: güvenli şeride geçer, çitten zıplar, kemerde kayar. by: 'dokun' (kaydırma), 'tuş' ya da 'el' (kamera).
+const runBot = (mode, by, { W = 1280, H = 720, secs = 200, idle = false } = {}) => {
+  const g = new Game('runner', W, H, null, { touch: by !== 'el', mode }), t = new Touch(), done = new Set(), h = { id: 1, hs: 90, l: Array.from({ length: 21 }, () => ({ x: W / 2, y: H / 2 })), c: { x: W / 2, y: H / 2 } }; g.wait = 0; let side = 0, lift = 0, hold = 0;
+  const move = (dx, dy) => { if (by === 'tuş') g.runnerDo(dx, dy); else { t.press(1, W / 2, H / 2); t.move(1, W / 2 + dx * W * .2, H / 2 + dy * H * .2); g.update(1 / 600, t.hands(g, 1 / 600)); t.release(1); t.hands(g, 1 / 600); } };
+  for (let i = 0; i < secs * 60 && !g.over; i++) {
+    const Q = g.runner_, o = !idle && Q?.rows.find(o => !o.done && o.at > Q.d), left = o && (o.at - Q.d) / Q.v;
+    if (o && by !== 'el') { if (left < .9 && Q.lane !== o.safe) move(o.safe - Q.lane, 0); if (left < .32 && !done.has(o)) { done.add(o); const w = o.what[Q.lane + 1]; if (w) move(0, w === 'r-çit' ? -1 : 1); } }
+    if (o && by === 'el') { if (left < 1.1) side = o.safe; if (left < .42 && !done.has(o)) { done.add(o); const w = o.what[o.safe + 1]; lift = w === 'r-çit' ? -1 : w ? 1 : 0; hold = .4; } }
+    if ((hold -= 1 / 60) < 0) lift = 0; h.c.x += (W * (.5 + side * .25) - h.c.x) * .22; h.c.y += (H * (.5 + lift * .21) - h.c.y) * .22; h.l.forEach(q => { q.x = h.c.x; q.y = h.c.y; });
+    g.update(1 / 60, by === 'el' ? [h] : t.hands(g, 1 / 60));
+  }
+  return g;
+};
+test('robot koşusu: her engel sırası tek hareketle geçilir, ilk üç sıra hareketleri öğretir', () => {
+  for (let k = 0; k < 400; k++) { let from = 0; for (let no = 0; no < 12; no++) { const r = runRow(no, from, .75); assert.ok(Math.abs(r.safe - from) <= 1); assert.notEqual(r.what[r.safe + 1], 'r-kule'); assert.equal(r.what.length, 3); if (!no) assert.notEqual(r.safe, from); if (no === 1) assert.ok(r.what.every(w => w === 'r-çit')); if (no === 2) assert.ok(r.what.every(w => w === 'r-kemer')); from = r.safe; } }
+});
+test('robot koşusu: dikkatli oyuncu dokunarak, tuşla ve elle her sürümü can kaybetmeden bitirir, üç yıldız alır', () => {
+  for (const by of ['dokun', 'tuş', 'el']) for (const mode of Object.keys(RUNS)) for (const [W, H] of [[1280, 720], [720, 1280]]) { const g = runBot(mode, by, { W, H, secs: 110 }); assert.ok(g.score >= g.stars[2], `${mode} ${by} ${W} ${g.score}`); if (mode !== 'sakin') assert.equal(g.lives, 3, `${mode} ${by} ${W}`); if (mode === 'klasik') assert.ok(!g.over); else assert.ok(g.over); if (mode === 'bayrak') assert.ok(g.runner_.end && g.runner_.d >= RACE); }
+});
+test('robot koşusu: hiçbir şey yapmayan oyuncu klasikte üç can kaybeder, sakin sürüm süresi dolana kadar sürer', () => {
+  const g = runBot('klasik', 'dokun', { idle: true }); assert.ok(g.over); assert.ok(g.t < 40); assert.ok(g.lives <= 0); const s = runBot('sakin', 'dokun', { idle: true, secs: 59 }); assert.ok(!s.over); assert.ok(runBot('sakin', 'dokun', { idle: true, secs: 70 }).over);
+});
+test('robot koşusu: kalkan bir çarpmayı karşılar, mıknatıs yandaki pili çeker', () => {
+  const at = () => { const g = new Game('runner', 1280, 720, null, { touch: true, mode: 'klasik' }), step = n => { for (let i = 0; i < n; i++) g.update(1 / 60, []); }; g.wait = 0; step(2); g.runner_.rows = []; g.runner_.things = []; g.runner_.made = 1e6; return { g, Q: g.runner_, step }; }, wall = Q => Q.rows.push({ safe: 0, what: ['r-kule', 'r-kule', 'r-kule'], at: Q.d + 2, no: 9, due: 0, done: false });
+  { const { g, Q, step } = at(); Q.shield = true; wall(Q); step(60); assert.equal(g.lives, 3); assert.equal(Q.shield, false); step(90); wall(Q); step(60); assert.equal(g.lives, 2); }
+  for (const pull of [0, 8]) { const { g, Q, step } = at(); Q.magnet = pull; Q.things.push({ kind: 'pil', lane: 1, x: 1, y: 0, at: Q.d + 5 }); step(90); assert.equal(g.score, pull ? 1 : 0); }
+});
+test('robot koşusu: kaybolan el şerit değiştirmez, titreyen el zıplatmaz', () => {
+  const g = new Game('runner', 1280, 720, null, { mode: 'sakin' }), h = { id: 1, hs: 90, l: Array.from({ length: 21 }, () => ({ x: 640, y: 360 })), c: { x: 640, y: 360 } }, go = (n, x, y) => { for (let i = 0; i < n; i++) { h.l = h.l.map(() => ({ x: x + (i % 2 ? 12 : -12), y: y + (i % 3 - 1) * 14 })); h.c = { ...h.l[0] }; g.update(1 / 60, [h]); } }; g.wait = 0;
+  go(60, 640, 360); assert.equal(g.runner_.lane, 0); assert.equal(g.runner_.leap, -1); assert.equal(g.runner_.duck, 0); h.lost = true; go(20, 1100, 360); assert.equal(g.runner_.lane, 0); h.lost = false; go(5, 1100, 360); assert.equal(g.runner_.lane, 1); go(20, 200, 360); assert.equal(g.runner_.lane, -1); go(6, 200, 150); assert.ok(g.runner_.leap >= 0);
+});
+test('robot koşusu: ekran dönünce koşu sürer, on dilde sürüm yazıları var', async () => {
+  const g = runBot('bayrak', 'tuş', { secs: 15 }), d = g.runner_.d, t = g.turned(720, 1280, {}); assert.equal(t.runner_.d, d); assert.equal(t.score, g.score);
+  for (const l of LANGS) { const o = (await import(`../src/i18n/diller/${l}.js`)).default; assert.deepEqual(Object.keys(o.play.versions.runner), Object.keys(RUNS), l); assert.ok(o.play.runnerFlag && o.play.runnerCalm && o.play.touch.runner && o.games.runner.tips.length > 2, l); }
 });
