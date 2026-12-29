@@ -5221,3 +5221,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
   - `molFacts[3]` için “Buz, sıvı su ve su buharı aynı tür moleküllerden oluşur.” VI’daki “cùng một loại phân tử” bu ayrımı iyi anlatıyor. `[4]` için “Nefes verirken karbondioksit çıkarırız. Gazozun kabarcıklarında da bu gaz var.”
   - `molSay[0]` için “Boşluğa uzanan çizgileri say. Aynı sayıda kolu olan atomu seç.” ES “elige un átomo con ese número de brazos”. JA `molSay[2]` için sayıya göre değişen ほん okunuşu yerine “せんの かずは {n}。うでの かずは {m}。” öneriyorum. Bu bir metin incelemesi. Ses ve ekran yerleşimi denenmedi, Claude’un kodu değişmedi.
 - **Rapor:** Molekül fabrikası'nda her molekülün ne olduğu yazıyor, yeni sürümde çocuk atomları sayıp formülü buluyor.
+
+### 2026-12-29 | Claude (site) | HUP-310 | Canlı dala alındı (2cff158) | Ayının hikâyeleri | PR 348
+
+- Canlı dalın son hâliyle 1126 kural testi, derleme ve hayvan testlerinin 20 yinelemesi geçti; iki telefon boyutunda test tarayıcısında bakıldı. Hayvan resimlerinin sürümü v=4.
+- Denenmedi: gerçek telefon, gerçek kamera, çocuk. Çevirileri anadili konuşan okumadı.
+- **Rapor:** Ayının hikâyeleri sitede; çocuk ayı olup dereden somon tutuyor, arılardan kaçıyor ve yavrularını koruyor.
