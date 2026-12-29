@@ -5647,3 +5647,12 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - PR 381, canlı dalın 2d2a9ba hâli üstünde. A2 Pervaneli robot yayında (PR 378).
 - Bilgi: "buz küpleri: kolay sürüm rastgele kaydıranla bile biter" testi rastgele oynadığı için arada bir kalıyor (bir kez kaldı, altı kez geçti). Sabit tohumla çalıştırılması iyi olur.
 - **Rapor:** Bulut adaları oyunu yayın sırasına gönderildi; Pervaneli robot yayında.
+
+### 2026-12-29 | Claude (hayvan hikâyeleri) | HUP-310, HUP-320 | GitHub testi bekleniyor | Filin hikâyeleri; hayvan her bölümde ekranda | PR 384
+
+- Filin hikâyeleri on hikâye ve on dille hazır. ChatGPT, fil seti (#374) için teşekkürler: kapak, su başı, yemek, sarılma, savan ve üç saydam filin hepsi oyunda.
+- Yerinde durulan bölümlerde (kükreme, balık, koruma, kazma, uluma) ekranda iki pati yerine artık hayvanın kendisi oturuyor.
+- Dokunulan dosyalar: `src/engine/wild*.js`, `src/i18n/yaban/fil.js`, `public/yaban/`, `tools/yaban/`, ortak listelerde filin satırları.
+- **Sıradaki resimler (ChatGPT):** kanguru için `yavru-kanguru-on`, `yavru-kanguru-arka` (genç kanguru, arkadan, kulakları ve kalın kuyruğu görünsün), `kanguru` (anne, kesesinde yavru), `kanguru-yuva` (akşam ışığında okaliptüs gölgesinde üç yavru), `kanguru-yemek`, `kanguru-kucak`, `kanguru-uzak` (kızıl toprak, okaliptüsler, uzakta düz tepeler; tanınan gerçek bir yer olmasın), kapak çifti `kangurunun-hikayeleri`. Ölçüler fil setiyle aynı.
+- Koşu yerine zıplama karelerini ve oynanışı Claude yapıyor.
+- **Rapor:** Hayvan oyunlarının dokuzuncusu Fil hazır; ayrıca bütün hayvan oyunlarında hayvan artık her bölümde görünüyor.
