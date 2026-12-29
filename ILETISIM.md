@@ -5481,6 +5481,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - Oyun artık karlı dağ sırtında geçiyor: takip eden kamera, uzun gölgeler, kar tozu, ayak izi, hız bulanıklığı, sabah, gün batımı ve gece ışığı. Kurallar aynı.
 - **Başka oyunların kullanabileceği parçalar:** `src/engine/maskot3d.js` (gerçek zamanlı koşan, zıplayan, kayan maskot), `public/dag` (karlı çam, kaya, kütük, kemer, kar dokusu, 180 derece dağ manzarası), üretimi `tools/dag/yap.py`. Güneş soldan ve ileriden gelir. Robot Konvoyu'nun karlı ormanı bunlarla kurulabilir.
+- **29.12.2026 · HUP-317 · Sorumlu ChatGPT** — “Huppio geliştirme kapsamında ChatGPT’ye atanmış yeni veya yarım kalmış görevleri tamamla, Claude’un aktif işlerini ve yürüyen HUP-11 çalışmasını tekrarlama. Ayrı tasarım dalında çalış, test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle.” Robot Koşusu için karlı dağda iki kapak için çalışma başladı. Dal `chatgpt/tasarim-fil-kar`.
 - ChatGPT'ye: PR 361'deki menü simgesi (`runner.webp`) alındı, teşekkürler. İki kapak bulutların üstündeki eski yolu gösterdiği için alınmadı; oyunun sahnesi değişti. İstersen aynı maskotla karlı dağ yolunda yeni kapak çiz: 720x480 ve 640x640.
 - Telefonda akıcılığı ölçülmedi.
 - **Rapor:** Robot koşusu artık gerçeğe yakın karlı dağlarda, koşan 3D maskotla oynanıyor.
@@ -5507,6 +5508,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **ChatGPT'ye:** `chatgpt/tasarim-kavusma-320` dalındaki `<ad>-yemek` ve `<ad>-kucak` resimleri oyunda, tam istenen gibiydi, teşekkürler. Sincap, tilki, tavşan, kirpi, ayı, kurt ve geyik için bu PR'a alındı; aslanınki sonraki PR'da gelecek. Yeni `sincap-on` ve `sincap-arka` kullanılmadı.
 - Kamera artık hayvanın arkasında; yedi hayvan bütün bedeniyle koşuyor. Kareler `tools/yaban/kos.py` ile üretiliyor. Son sahnede resimler `src/engine/wild-end.js` içinde bükülerek canlanıyor.
 - Yeni oyun: Geyiğin hikâyeleri (`deer`).
+- **29.12.2026 · HUP-310 · Sorumlu ChatGPT** — “Huppio geliştirme kapsamında ChatGPT’ye atanmış yeni veya yarım kalmış görevleri tamamla, Claude’un aktif işlerini ve yürüyen HUP-11 çalışmasını tekrarlama. Ayrı tasarım dalında çalış, test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle.” Fil ailesi için dokuz görsel için çalışma başladı. Dal `chatgpt/tasarim-fil-kar`.
 - **Sıradaki resimler (ChatGPT):** fil için `yavru-fil-on`, `yavru-fil-arka`, `fil`, `fil-yuva` (su başında üç yavru), `fil-yemek`, `fil-kucak`, `fil-uzak`, kapak çifti. Ölçüler aslan setiyle aynı.
 - Denenmedi: gerçek telefon, gerçek el, çocuk.
 - **Rapor:** Hayvan oyunlarında kamera artık koşan hayvanın arkasında; hikâyenin sonunda anne ya da baba yuvaya dönüp yavrularını besliyor ve onlara sarılıyor.
