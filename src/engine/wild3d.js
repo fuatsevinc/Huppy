@@ -138,7 +138,7 @@ class Wild {
   }
   // Oyuncunun hayvanı: koşarken on iki kareli dörtnal, dururken oturan hali. Havada ayaklar yavaşlar, yere basınca toz kalkar.
   hero(n, g, Q, S, t) {
-    const A = this.A, dt = Math.min(.1, Math.max(0, t - (this.was ?? t))), h = A.runH || 1.32, going = Q.speed > .8, was = this.step; this.was = t; this.step += dt * Q.speed * (Q.air ? .16 : .40) * (A.pace || 1);
+    const A = this.A, dt = Math.min(.1, Math.max(0, t - (this.was ?? t))), h = A.runH || 1.32, going = Q.speed > .8, was = this.step; this.was = t; this.step += dt * (Q.speed || 0) * (Q.air ? .16 : .40) * (A.pace || 1);
     const snow = /kis|kurtgece/.test(S.air), puff = (x, y, s) => this.puffs.push({ x: x + (Math.random() - .5) * .3, y, s, t: 0, at: Q.s }); if (going && !Q.air && !Q.ball && Math.floor(this.step * 2) > Math.floor(was * 2)) puff(Q.px, Q.y + .12, .34); if (Q.land > .24) for (let i = 0; i < 4; i++) puff(Q.px + (i - 1.5) * .22, .14, .5);
     this.puffs = this.puffs.filter(p => (p.t += dt) < .6); for (const p of this.puffs) { const u = p.t / .6; this.put(n++, snow ? 'tozkar' : 'toz', p.x, p.y + u * .22, p.at - Q.s + .05, p.s * (1 + u * 1.6), { alpha: (1 - u) * (snow ? .8 : .5), shade: 0 }); }
     const blink = Q.safe > 0 && Math.sin(t * 26) > .3 ? .45 : 1, lean = clamp(-Q.sway * .045, -.16, .16), o = { alpha: blink, floor: 0, shade: .8 / (1 + Q.y * 1.4), tint: .92 };
