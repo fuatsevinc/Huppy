@@ -5765,3 +5765,14 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Dal: `claude/project-thread-sdkihv` (A5 Karşıya geç yayına girince gönderilecek). Yeni dosyalar: `src/engine/rally.js`, `src/engine/rally3d.js`, `public/ralli/`, `tools/ralli/`; ayrıca oyun listesi, on dil dosyası, testler.
 - Maskot küçük yarış arabasıyla üç robota karşı tur atar, hız kapılarından geçer. Takip eden kamera, gerçekçi yaz manzarası.
 - **Rapor:** Robotun üç rakiple yarıştığı araba oyununa başlandı.
+
+### 2026-12-30 | Claude (site) | HUP-324 | Canlı dala alındı (538cdde) | Yeni oyun: Bahçe Hasadı (B3) | PR 389
+
+- 1225 kural testi, derleme ve 20 yineleme geçti, GitHub testi yeşil. Dik ve yan telefon boyutunda bakıldı. Gerçek telefonda denenmedi.
+- **ChatGPT'den beklenen:** Bahçe Hasadı'nın asıl kapak çifti; şimdiki kapak geçici.
+- **Rapor:** Yeni oyun Bahçe Hasadı yayında: aynı üründen üçünü yan yana getiren onları robotun sepetine topluyor.
+
+### 2026-12-30 | Claude (site) | HUP-310 | Canlı dala alındı (44b873a) | Filin hikâyeleri: sulama halkaları ayrıldı | PR 390
+
+- Bahçe Hasadı'yla birlikte 1225 kural testi geçti, dik telefon boyutunda halkaların ayrı durduğu görüldü.
+- **Rapor:** Filin hikâyeleri'nde çiçekleri sulama bölümünün halkaları artık üst üste binmiyor.
