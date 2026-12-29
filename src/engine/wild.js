@@ -41,7 +41,7 @@ Object.assign(Game.prototype, {
   wildSteers() { const Q = this.wild_, k = this.wildStory().kind; return !!Q && Q.phase === 'oyna' && (!STILL.has(k) || k === 'ulu' || k === 'kukre' || k === 'sula'); },
 
   wildEnter() {
-    const S = this.wildStory(); this.wild_ = { phase: 'anlat', t: 0, s: 0, px: 0, y: 0, vy: 0, air: false, hopAt: -9, armed: true, things: [], next: 20, wave: 0, got: 0, safe: 0, pawAt: [null, null], reach: null, held: null, lock: null, talk: false, sway: 0, still: 0, watch: null, bolt: 0, seed: Math.random() * 100, lane: 1 };
+    const S = this.wildStory(); this.wild_ = { phase: 'anlat', t: 0, s: 0, speed: 0, px: 0, y: 0, vy: 0, air: false, hopAt: -9, armed: true, things: [], next: 20, wave: 0, got: 0, safe: 0, pawAt: [null, null], reach: null, held: null, lock: null, talk: false, sway: 0, still: 0, watch: null, bolt: 0, seed: Math.random() * 100, lane: 1 };
     this.lives = this.def.lives; this.score = 0; this.series = 0; this.stars = starsOf(S); this.best = Game.best(this.key); this.wildSay(1);
   },
   wildSay(i) { const Q = this.wild_, t = this.wildText()[i - 1]; hush(); Q.talk = false; if (t) try { Q.talk = speak([t], lang(), k => { if (k < 0 && this.wild_ === Q) Q.talk = false; }); } catch (e) { console.warn(e); } },
