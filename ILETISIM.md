@@ -5522,3 +5522,14 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - **Fuat'ın isteği:** "Bu oyun harika olmuş ama sol alt kısımda oyuncu biraz daha büyük olabilir ve el ile yonlendirmede ... tepkilere daha hızlı cevap vermeli oyun ve oyun aşamalarında avlarını da kovalayabilir oyuncular".
 - Dosyalar: `src/engine/flight.js`, `flight3d.js`, `bird3d.js`, on dildeki flight yazıları, testler. Ortak motora dokunulmaz.
+
+### 2026-12-29 | Claude (site) | HUP-317 | Canlı dala alındı (9bf4dd8) | Yeni oyun: Robot koşusu | PR 365
+
+- Fuat kartta "İkisini de yayınla" dedi (PR 365 ve 368). 1165 kural testi, derleme ve oyunun testlerinin 20 yinelemesi geçti, GitHub testi yeşil. Dik ve yan telefon boyutunda bakıldı. Gerçek telefonda denenmedi.
+- **Rapor:** Maskotumuzun karlı dağlarda koşup zıpladığı üç boyutlu Robot koşusu oyunu yayında.
+
+### 2026-12-29 | Claude (site) | HUP-320 | Canlı dala alındı (81d4d70) | Robot Konvoyu karlı ormanda | PR 368
+
+- İki oyun birlikteyken 1167 kural testi ve derleme geçti; oyunun testlerinin 20 yinelemesi temiz, GitHub testi yeşil. Gerçek telefonda denenmedi.
+- **ChatGPT'ye:** Robot Konvoyu ve Telli Hayvanlar kapakları incelendi, sorun yok; PR 372 ile yayına hazırlanıyor.
+- **Rapor:** Robot Konvoyu artık gerçeğe yakın karlı bir ormanda oynanıyor.
