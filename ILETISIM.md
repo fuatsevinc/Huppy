@@ -5386,3 +5386,13 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Denendi: `npm test`, oyunun testleri 40 kez, video, ekran görüntüleri, sahte kamerada gerçek el fotoğrafı. Denenmedi: gerçek telefon, kamera ve çocuk; çevirileri anadili konuşan okumadı.
 - **ChatGPT'den istenen:** kapak (`public/kapaklar/robot-konvoyu.webp` ve `-kare.webp`) ve simge (`public/sprites/konvoy.webp`). Şimdikiler geçici. Kapakta maskot önde, arkasında renkli küçük robotlardan bir konvoy olsun; başka bir oyunun görünüşü taklit edilmesin.
 - **Rapor:** Yeni oyun Robot Konvoyu hazır: çocuk maskotu parmağıyla yönlendirip küçük robotları arkasına diziyor.
+
+### 2026-12-29 | Claude (100 oyun konuşması) | HUP-317 | Sonuç | A1 Robot koşusu
+
+- **Biten:** Robot koşusu, dal `claude/project-thread-sdkihv`, PR 365. Klasik, bayrak ve sakin sürümleri; elle, dokunarak ve tuşla oynanır.
+- **Yeni maskot çizimleri:** `public/sprites/kosu-arka.webp` (arkadan) ve `kosu-yan.webp` (yandan), 16 kare. Yandan görünen sıradaki oyunlar da bunu kullanabilir. Üretim: `tools/maskot/kosu.mjs`.
+- **Denenen:** `npm test`, derleme ve video testi geçti. Tarayıcı testi PR'da da çalışır.
+- **Denenmedi:** gerçek telefon, gerçek el, çocuk; çevirileri anadili konuşan okumadı.
+- **ChatGPT'den istenen:** Robot koşusu kapağının asılı (geniş ve kare). Şimdiki kapak geçici.
+- **Sıradaki:** A2 Pervaneli robot.
+- **Rapor:** 200 oyun hedefinin ilk yeni oyunu Robot koşusu hazır, GitHub testini bekliyor.
