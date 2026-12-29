@@ -26,6 +26,7 @@ import { drawBoard, drawPiece } from '../engine/checkers.js';
 import { drawMan } from '../engine/chess.js';
 import { drawTruck } from '../engine/depot.js';
 import { MINIS, drawMini } from '../engine/snake.js';
+import { BEASTS, drawBeast } from '../engine/crawl.js';
 const eyeScenes = {};
 
 export const scenes = {
@@ -54,6 +55,7 @@ export const scenes = {
   slime:  ['#8a5cff','#2f1470',''],
   sling:  ['#ffa45c','#a8321a','topbot1 yildiz robot-sevinc'],
   brick:  ['#7a4df0','#1c1046',''],
+  crawl: ['#2f7d5b','#14343a','uzun-yilan uzun-kertenkele'],
   sketch: ['#6a2bd0','#180833',''],
   squirrel: ['#e8832c','#5a2408','sincap'],
   fox: ['#2b3f7a','#0b1230','tilki'],
@@ -410,6 +412,13 @@ export function paint(ctx, id, time, target) {
       const hold=t<.3; line('#c41f3c',2,X+7,33,hold?bx:X,hold?by:Y); if(hold||f<1) draw('topbot1',bx,by,15,f*2); else if(t<.62) draw('topbot1',bx+(t-.5)*60,by+(gy-7-by)*Math.min(1,(t-.5)*9),15,2+(t-.5)*20); line('#ff3d5a',2,X-7,33,hold?bx:X,hold?by:Y); line('#1c1430',5,X,47,X-7,32); line('#ffb52e',3,X,47,X-7,32);
       if(t>.7){ const k=Math.min(1,(t-.7)*7); draw('robot-sevinc',50,30-Math.abs(sin(t*40))*2,34*k); }
       break;
+    }
+    case 'crawl': {
+      // Yılan gerilir, üstünden geçen parmakla titrer; altındaki kertenkele sırasını bekler.
+      const t=time%4, wide=Math.min(1,t/.8), hit=t<1.4?9:t-1.4, hit2=t<2.5?9:t-2.5, B=id=>BEASTS.find(b=>b.id===id), img=n=>sprite('uzun-'+n), amp=h=>h>1.4?0:3*Math.exp(-h*3);
+      drawBeast(x,img('kertenkele'),B('kertenkele'),{x:8,y:66},{x:92,y:58},6.4,{clock:time,amp:amp(hit2),age:hit2,sing:hit2<.6,step:time*4});
+      drawBeast(x,img('yilan'),B('yilan'),{x:50-42*wide,y:34},{x:50+42*wide,y:24},6.4,{clock:time,amp:amp(hit),age:hit,sing:hit<.6});
+      if(hit<1.2) note(52+hit*8,16-hit*12,'#ffeb59'); if(hit2<1.2) note(48-hit2*8,48-hit2*14,'#7dff9b'); break;
     }
     case 'sketch': {
       // Yeşil çizgi çizilir, pembe ışık üstünden geçer; değdiği yer parlar.
