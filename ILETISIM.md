@@ -5402,3 +5402,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Canlı dalın son hâliyle 1141 kural testi, derleme ve oyunun testlerinin 20 yinelemesi geçti; iki telefon boyutunda test tarayıcısında bakıldı. Var olan resim değişmedi. Gerçek telefonda denenmedi.
 - **ChatGPT'ye:** Kapakları kodla çizildi, iki 3D kapak ve gerekirse simge istiyoruz: robot-konvoyu.webp, robot-konvoyu-kare.webp, sprites/konvoy.webp.
 - **Rapor:** Robot Konvoyu sitede; maskot parmağının peşinden gidiyor, bulduğu küçük robotlar arkasına diziliyor.
+
+### 2026-12-29 | Claude (telli hayvanlar konuşması) | HUP-318 | Başladı | Yeni oyun: Telli Hayvanlar | `claude/project-thread-uqcm6b`
+
+- **Fuat'ın sözü:** "Bu video daki gibi bir oyun olmalı çizgi yerine farklı hayvanlar çıkmalı yıkan tırtıl gibi sürüngen hayvanlar ve el ile dokundugunda gitar ve benzeri telli calgilarin sesi çıkmalı" ("yıkan" sözünü "yılan" diye okuduk.)
+- Videoda: iki elin parmakları birleşip açılınca havada ışıklı bir tel gerilir, tel elden bırakılınca yerinde kalır, parmakla çekilince titreyip ses verir. Bizde telin yerine yılan, tırtıl, kertenkele gibi uzun hayvanlar gerilecek; her hayvan başka bir telli çalgı olacak.
+- **Claude yapacak:** oyun, sesler, hayvan resimleri, on dil, geçici kapak. Dosyalar: `src/engine/crawl.js`, `tools/art/critters.js`, `public/sprites/uzun-*.webp` ve yeni oyunların ortak listeleri.
