@@ -99,6 +99,7 @@ import { PENALTIES, RULES as KEEPER } from '../src/engine/keeper.js';
 import { COURSE, RULES as DODGE } from '../src/engine/dodge.js';
 import { BEATS, LOOPS, STEP as EIGHTH } from '../src/engine/drums.js';
 import { LOOP, MOST, notesAt, pitchAt, STEP, STEPS } from '../src/engine/sketch.js';
+import { BEASTS as LONG_ONES, MOST as HERD, NOTES as CRAWL_NOTES, ROW, pitchOf } from '../src/engine/crawl.js';
 import { digital, newTime, readings, RULES as HOURS } from '../src/engine/hours.js';
 import { fewest, newCards as fractionCards, newOrder } from '../src/engine/pizza.js';
 import { newLoad, RULES as SCALE, solve as weigh } from '../src/engine/scale.js';
@@ -4608,4 +4609,38 @@ test('kuş uçuşu: işaretin yeri ekranda doğru yerdedir, sürü en çok sekiz
   const c = { x: 0, y: 0, z: 0, a: 0, p: 0, r: 0, fov: 60 }, m = project(800, 600, c, 0, 0, -10); assert.ok(Math.abs(m.x - 400) < .01 && Math.abs(m.y - 300) < .01 && Math.abs(m.d - 10) < .01); assert.ok(project(800, 600, c, 2, 1, -10).x > 400 && project(800, 600, c, 2, 1, -10).y < 300 && project(800, 600, c, 0, 0, 10).d < 0);
   const f = fly('leylek'); for (let i = 0; i < 12; i++) { const o = f.Q.targets[0]; f.g.flightGot(o); } assert.equal(f.Q.flock.length, 8); f.step(200); for (const b of f.Q.flock) assert.ok(Math.hypot(b.x - f.Q.x, b.z - f.Q.z) < 40);
   const g = f.g.turned(640, 1280, {}); assert.equal(g.flight_, f.Q); assert.equal(g.kind.id, 'leylek');
+});
+// ---- Telli Hayvanlar
+const zoo = (mode, o = {}) => {
+  const heard = [], sound = { wire: (k, m, v) => heard.push([k, m, v]), fx() {} }, g = new Game('crawl', o.W || 1280, o.H || 720, sound, { mode, touch: o.touch }), t = new Touch(), step = (n = 1) => { for (let i = 0; i < n; i++) g.update(1 / 60, t.hands(g, 1 / 60)); };
+  const drag = (a, b, n = 12) => { t.press(1, ...a); step(); for (let i = 1; i <= n; i++) { t.move(1, a[0] + (b[0] - a[0]) * i / n, a[1] + (b[1] - a[1]) * i / n); step(); } t.release(1); step(2); }; return { g, t, step, drag, heard };
+};
+const handIn = (pose, x, y, s = 200) => { const l = handAt(pose, x, y, s); return { l, hs: Math.hypot(l[0].x - l[9].x, l[0].y - l[9].y) }; };
+const awake = s => s.g.crawl_.list.filter(a => !a.gone);
+test('telli hayvanlar: uzun hayvan kalın, kısa hayvan ince ses verir; ezgilerin bütün notaları sırada var', () => {
+  assert.equal(pitchOf(0), CRAWL_NOTES.at(-1)); assert.equal(pitchOf(9), CRAWL_NOTES[0]); for (let r = .2; r < 1.2; r += .05) assert.ok(pitchOf(r) >= pitchOf(r + .05)); assert.equal(LONG_ONES.length, ROW.length); assert.equal(new Set(LONG_ONES.map(b => b.wire)).size, 8);
+  for (const m of GAMES.find(g => g.id === 'crawl').modes) if (m.song) for (const n of SONGS[m.song].notes) assert.ok(n.m == null || ROW.includes(n.m), m.id);
+  for (const l of LANGS) { const [a, b] = texts(l).play.crawlNames; assert.equal(a.length, 8, l); assert.equal(b.length, 8, l); }
+});
+test('telli hayvanlar: iki el çimdikleyip açılınca hayvan gerilir, bırakınca kalır, parmakla çalınır', () => {
+  const s = zoo('serbest'), { g, heard } = s, A = { l: [], hs: 0 }, B = { l: [], hs: 0 }, go = (pa, xa, pb, xb, y = 620) => { Object.assign(A, handIn(pa, xa, y)); Object.assign(B, handIn(pb, xb, y)); g.update(1 / 30, [A, B]); };
+  for (let i = 0; i < 5; i++) go('open', 560, 'open', 800); assert.equal(awake(s).length, 1); for (let i = 0; i < 8; i++) go('pinch', 560, 'pinch', 800); assert.equal(awake(s).length, 2); for (let i = 0; i < 20; i++) go('pinch', 560 - i * 12, 'pinch', 800 + i * 12);
+  const a = g.crawl_.list[1]; assert.ok(a.heldp && a.heldq); assert.ok(heard.length > 2, 'gerilirken duyulmalı'); for (let i = 0; i < 4; i++) go('open', 320, 'open', 1040); assert.ok(!a.heldp && !a.heldq && !a.gone); const long = a.m, [p, q] = g.crawlEnds(a); assert.ok(q.x - p.x > 500);
+  // El kalkar, sonra bir parmak gövdenin üstünden geçer.
+  for (let i = 0; i < 40; i++) g.update(1 / 30, []); const n = heard.length, C = handIn('point', 640, 900), dy = (p.y + q.y) / 2 - C.l[8].y; const at = y => { Object.assign(C, handIn('point', 640, 900 + dy + y)); g.update(1 / 30, [C]); }; for (let i = 0; i < 9; i++) at(-120 + i); const m = heard.length; at(110); assert.ok(heard.length > m); assert.ok(heard.slice(n).some(h => h[1] === long && h[0] === LONG_ONES[1].wire)); assert.ok(Number.isFinite(a.amp) && a.amp > 0);
+});
+test('telli hayvanlar: kamerasız sürükleyince hayvan gerilir, dokununca çalar, ucundan çekilince nota değişir', () => {
+  for (const [W, H] of [[1280, 720], [720, 1280]]) {
+    const s = zoo('serbest', { touch: true, W, H }), { g, drag, heard } = s; s.step(); g.wipe(); s.step(150); assert.equal(g.crawl_.list.length, 0); drag([W * .2, H * .6], [W * .8, H * .6]); assert.equal(awake(s).length, 1); const a = awake(s)[0]; assert.equal(a.m, pitchOf(W * .6 / 720) + (LONG_ONES[a.B].shift || 0));
+    s.step(8); let n = heard.length; s.t.press(1, W / 2, H * .6); s.step(); s.t.release(1); s.step(8); assert.equal(heard.length, n + 1); assert.equal(awake(s).length, 1, 'dokunuş yeni hayvan açmaz'); n = heard.length; drag([W / 2, H * .5], [W / 2, H * .7], 3); assert.equal(awake(s).length, 1); assert.equal(heard.length, n + 1, 'bir geçiş bir ses');
+    const was = a.m; drag([W * .8, H * .6], [W * .45, H * .6]); assert.ok(a.m > was); drag([W * .45, H * .6], [W * .22, H * .6]); assert.ok(a.gone, 'kısalan gider');
+    for (let i = 0; i < 12; i++) drag([W * .1, H * (.2 + i * .05)], [W * .6, H * (.2 + i * .05)], 6); assert.ok(awake(s).length <= HERD); const t = g.turned(H, W); assert.equal(t.crawl_, g.crawl_); t.update(1 / 60, []);
+  }
+});
+test('telli hayvanlar: arpta tek süpürüş sekiz sesi sırayla verir, ezgi parlayan hayvanla baştan sona çalınır', () => {
+  for (const [W, H] of [[1280, 720], [720, 1280]]) {
+    const s = zoo('arp', { touch: true, W, H }); s.step(); const P = s.g.crawlSpots(); assert.equal(P.length, 8); for (const p of P) assert.ok(p.x > 60 && p.x < W - 60 && p.y > 0 && p.y < H); const e = [P[0], P[7]], d = W > H ? [40, 0] : [0, -40]; s.drag([e[0].x - d[0], e[0].y - d[1]], [e[1].x + d[0], e[1].y + d[1]], 40); assert.deepEqual(s.heard.map(h => h[1]), ROW.map((m, i) => m)); assert.equal(s.g.crawl_.list.length, 8);
+    const z = zoo('yildiz', { touch: true, W, H }); z.step(); const list = z.g.crawlSong(); z.t.press(1, z.g.crawlSpots()[7].x, z.g.crawlSpots()[7].y); z.step(); z.t.release(1); z.step(8); assert.equal(z.g.crawl_.i, 0, 'yanlış hayvan ilerletmez');
+    for (const n of list) { const p = z.g.crawlSpots()[z.g.crawlWant()]; z.t.press(1, p.x, p.y); z.step(); z.t.release(1); z.step(8); assert.equal(z.heard.at(-1)[1], n.m); assert.equal(z.heard.at(-1)[0], 'akustik'); } assert.ok(z.g.crawl_.won); z.step(330); assert.equal(z.g.crawl_.i, 0); assert.ok(!z.g.crawl_.won);
+  }
 });

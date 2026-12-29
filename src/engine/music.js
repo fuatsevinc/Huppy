@@ -59,11 +59,11 @@ Object.assign(Sound.prototype, {
   // Gerilmiş tel (Karplus-Strong). Örnekler bir kez hesaplanır, sonra hızı değiştirilerek çalınır.
   // string: aynı tele yeniden vurulunca eski ses susar; verilmezse sesler üst üste biner.
   wire(kind, m, vol, wait = 0, string = null) {
-    const c = this.ctx, sr = c.sampleRate, near = Math.round(m / 3) * 3, id = kind + near, K = { akustik: [.4985, .45, 2.6], elektro: [.4996, .3, 3.2], baglama: [.4982, .1, 1.7], ukulele: [.4968, .55, 1.3] }[kind]; this.wires ||= {};
+    const c = this.ctx, sr = c.sampleRate, near = Math.round(m / 3) * 3, id = kind + near, K = { akustik: [.4985, .45, 2.6], elektro: [.4996, .3, 3.2], baglama: [.4982, .1, 1.7], ukulele: [.4968, .55, 1.3], bas: [.4994, .8, 3], banjo: [.4955, .05, 1.1], arp: [.4992, .7, 3], kanun: [.4988, .15, 2.2] }[kind]; this.wires ||= {};
     if (!this.wires[id]) { const p = Math.round(sr / hz(near)), n = sr * K[2] | 0, b = c.createBuffer(1, n, sr), d = b.getChannelData(0); let q = 0; for (let i = 0; i < p; i++) { q = q * K[1] + (Math.random() * 2 - 1) * (1 - K[1]); d[i] = q * (i < p * .12 ? 1.3 : 1); } for (let i = p; i < n; i++) d[i] = (d[i - p] + d[i - p + (i > p ? -1 : 0)]) * K[0]; let top = 0; for (const v of d) top = Math.max(top, Math.abs(v)); for (let i = 0; i < n; i++) d[i] = d[i] / top * Math.min(1, (n - i) / 3000); this.wires[id] = { b, f: sr / (p + .5) }; }
     const w = this.wires[id], g = c.createGain(), t = c.currentTime + wait, mute = c.createGain(); g.gain.value = vol; g.connect(mute).connect(kind === 'elektro' ? this.amp() : this.bus);
     if (string != null) { const old = (this.plucked ||= {})[string]; if (old) old.gain.setTargetAtTime(0, t, .012); this.plucked[string] = mute; }
-    for (const cents of kind === 'baglama' ? [0, 7] : [0]) { const s = c.createBufferSource(); s.buffer = w.b; s.playbackRate.value = hz(m) / w.f * 2 ** (cents / 1200); s.connect(g); s.start(t); }
+    for (const cents of kind === 'baglama' ? [0, 7] : kind === 'kanun' ? [-5, 6] : [0]) { const s = c.createBufferSource(); s.buffer = w.b; s.playbackRate.value = hz(m) / w.f * 2 ** (cents / 1200); s.connect(g); s.start(t); }
     if (kind === 'elektro') { g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.001, t + 3); }
   },
   amp() { if (this.dist) return this.dist; const c = this.ctx, g = c.createGain(), s = c.createWaveShaper(), l = c.createBiquadFilter(), o = c.createGain(), k = new Float32Array(1024); for (let i = 0; i < 1024; i++) k[i] = Math.tanh((i / 512 - 1) * 9); s.curve = k; s.oversample = '2x'; g.gain.value = 1.6; l.type = 'lowpass'; l.frequency.value = 3600; o.gain.value = .3; g.connect(s).connect(l).connect(o).connect(this.bus); return this.dist = g; },

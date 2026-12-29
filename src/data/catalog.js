@@ -79,6 +79,7 @@ import '../engine/chess.js';
 import '../engine/depot.js';
 import '../engine/snake.js';
 import '../engine/flight.js';
+import '../engine/crawl.js';
 import '../engine/wild.js';
 import '../engine/brick.js';
 import '../engine/sling.js';
@@ -123,6 +124,7 @@ const CONTENT = {
   mole: { slug: 'kostebek', category: 'hizli', color: '#ff8a14' },
   ball: { slug: 'top-sektir', category: 'hizli', color: '#00a6c8' },
   pong: { slug: 'hava-tenisi', category: 'hizli', color: '#12632b' },
+  crawl: { slug: 'telli-hayvanlar', category: 'muzik', color: '#3f6b1f' },
   sketch: { slug: 'muzik-ciz', category: 'muzik', color: '#8a0f7a' },
   sax: { slug: 'saksafon', category: 'muzik', color: '#b3541e' },
   trumpet: { slug: 'trompet', category: 'muzik', color: '#1a5fc0' },
