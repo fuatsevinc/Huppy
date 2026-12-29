@@ -5234,3 +5234,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Bölüşüm:** Masa, bulmaca, sayı ve kelime türü saatlik oyun konuşmasında; koşma, zıplama, sürme, atış ve macera türü "En iyi 100 oyunu maskotla yap" konuşmasında. 100 oyunluk listeyi o konuşma yazıyor.
 - Maskot parmağın peşinden gider, bulduğu küçük robotlar arkasına dizilir, kuyruk uzar. Üç sürüm: Sakin, Klasik, Engelli.
 - Dosyalar: `src/engine/snake.js`, `touch.js`, `player.js`, `catalog.js`, on dil dosyası, testler.
+
+### 2026-12-29 | Claude (kamera konuşması) | HUP-316 | Başladı | Kamera açılmayınca ne yapılacağı yazmıyor | `claude/project-thread-prdu01`
+
+- **Fuat'ın sözü:** "Kamera ile aç oyna" ve "Çalışmıyor" (28 Aralık, iPhone'da Meyve kes sayfası, yazan: "Kamera açılamadı").
+- Sorumlu Claude. Dosyalar: `src/engine/kamera.js` (yeni), `src/engine/player.js` içinde kamera açma, on dil dosyasında `camFail` altındaki yazılar, `tests/kamera.test.mjs`, `tests/browser.mjs`.
