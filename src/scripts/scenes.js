@@ -70,6 +70,7 @@ export const scenes = {
   lion: ['#ffcf6b','#b06f1c','yaban-aslan'],
   elephant: ['#bfe3f2','#6f7f8c','yaban-fil'],
   kangaroo: ['#f6cf9a','#a8502a','yaban-kanguru'],
+  penguin: ['#dff1fb','#2a6f9e','yaban-penguen'],
   snake: ['#2fa58c','#17456f','robot-tamam robot-sevinc'],
   isles: ['#4c93d9','#f6e3d2','ada robot-merhaba robot-sevinc pil'],
   copter: ['#3f86d6','#dcebfb','pervaneli pil dag-cam'],
@@ -461,6 +462,11 @@ export function paint(ctx, id, time, target) {
       const g=x.createLinearGradient(0,0,0,40); g.addColorStop(0,'#f7a65a'); g.addColorStop(1,'#fde3b4'); x.fillStyle=g; x.fillRect(0,0,100,62); oval('#fff2c8',20,13,7); x.fillStyle='#b4552c'; x.beginPath(); x.moveTo(0,40); x.lineTo(22,30); x.lineTo(48,30); x.lineTo(60,39); x.lineTo(100,34); x.lineTo(100,62); x.lineTo(0,62); x.fill();
       x.fillStyle='#4f9fc4'; x.fillRect(0,46,100,16); const u=(time*.9)%1, go=((time*.9|0)+u)*34; for(let i=-1;i<4;i++) { const px=50+i*34-u*34+17; oval('#3f86aa',px,55.5,12,3); oval('#8d6a55',px,54,9,3.2); oval('#a98571',px,53,7.5,2); }
       const h=Math.sin(((u+.5)%1)*Math.PI), k=(u+.5)%1; if(k<.3) { x.globalAlpha=1-k/.3; x.strokeStyle='#dff4ff'; x.lineWidth=1; x.beginPath(); x.ellipse(50,56,9+k*30,2.5+k*8,0,0,6.283); x.stroke(); x.globalAlpha=1; } draw('yaban-kanguru',50,34-h*13,38,(h-.5)*.12); break;
+    }
+    case 'penguin': {
+      // Genç penguen karların üstünde yalpalar, arkasından kar savrulur.
+      const g=x.createLinearGradient(0,0,0,40); g.addColorStop(0,'#6fb4e6'); g.addColorStop(1,'#ffe3d2'); x.fillStyle=g; x.fillRect(0,0,100,62); x.fillStyle='#a9d3ea'; x.beginPath(); x.moveTo(0,40); x.lineTo(8,24); x.lineTo(22,21); x.lineTo(34,40); x.moveTo(64,40); x.lineTo(72,18); x.lineTo(84,22); x.lineTo(100,38); x.fill(); x.fillStyle='#f2f9fd'; x.fillRect(0,38,100,24); const u=(time*.5)%1;
+      for(let i=0;i<7;i++) { const v=(u*2+i/7)%1; x.globalAlpha=(1-v)*.8; x.fillStyle='#fff'; x.beginPath(); x.arc(50+(i%2?1:-1)*(8+v*34),56-Math.sin(v*3.14)*9,1.2+v*1.6,0,6.283); x.fill(); } x.globalAlpha=1; draw('yaban-penguen',50+Math.sin(u*12.566)*3,31,40,Math.sin(u*12.566)*.14); break;
     }
     case 'elephant': {
       // Yavru fil suyu kavisle ayçiçeğine sıkar, çiçek uzayıp açar.

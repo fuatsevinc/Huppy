@@ -81,10 +81,10 @@ Object.assign(Game.prototype, {
   },
   // Koşu: elin yatay yeri yolu, yukarı kalkması zıplamayı verir. Klavyede oklar aynı işi görür (touch.js, g.arrow).
   wildRun(dt, hands, S) {
-    const Q = this.wild_, { W, H } = this, calm = Q.watch ? 0 : 1; Q.speed = (Q.speed || 0) + ((SPEED + Math.min(1.8, Q.wave * .09)) * calm * (Q.ball ? .4 : 1) - (Q.speed || 0)) * (1 - Math.exp(-dt * (calm ? 2 : 6))); Q.s += Q.speed * dt;
+    const Q = this.wild_, { W, H } = this, calm = Q.watch ? 0 : 1, slip = S.kind === 'kay'; Q.speed = (Q.speed || 0) + ((SPEED * (slip ? 1.35 : 1) + Math.min(1.8, Q.wave * .09)) * calm * (Q.ball ? .4 : 1) - (Q.speed || 0)) * (1 - Math.exp(-dt * (calm ? 2 : 6))); Q.s += Q.speed * dt;
     let to = null, up = false; if (hands.length) { const x = hands.reduce((s, h) => s + (this.touch ? h.l[8].x : h.c.x), 0) / hands.length, y = Math.min(...hands.map(h => this.touch ? h.l[8].y : h.c.y)); to = clamp((x / W - .5) * 2.9, -1, 1) * SIDE; up = y < H * .36; if (y > H * .42) Q.armed = true; }
     if (this.arrow) { to = clamp(Q.px + this.arrow.x * 1.2, -SIDE, SIDE); if (this.arrow.y < 0) up = true; } if (!up) Q.armed = true;
-    const was = Q.px; if (to !== null && calm) Q.px += (to - Q.px) * (1 - Math.exp(-dt * 8)); Q.sway += ((Q.px - was) / Math.max(dt, .001) - Q.sway) * .15;
+    const was = Q.px; if (slip) { up = false; Q.vx = (Q.vx || 0) + ((to === null ? 0 : (to - Q.px) * 26) - (Q.vx || 0) * 7) * dt; Q.px = clamp(Q.px + Q.vx * dt, -SIDE, SIDE); if (Math.abs(Q.px) === SIDE) Q.vx = 0; } else if (to !== null && calm) Q.px += (to - Q.px) * (1 - Math.exp(-dt * 8)); Q.sway += ((Q.px - was) / Math.max(dt, .001) - Q.sway) * .15;
     Q.ball = Math.max(0, (Q.ball || 0) - dt); if (this.wildRolls(S)) { if (up && calm && !Q.ball && (Q.armed || this.clock - Q.hopAt > 3.2)) { Q.ball = CURL; Q.armed = false; Q.hopAt = this.clock; this.say('whoosh', .7); } up = false; }
     if (up && calm && !Q.air && (Q.armed || this.clock - Q.hopAt > 1.25)) { Q.air = true; Q.vy = HOP; Q.armed = false; Q.hopAt = this.clock; this.say('whoosh'); }
     if (Q.air) { Q.y += Q.vy * dt; Q.vy -= FALL * dt; if (Q.y <= 0) { Q.y = 0; Q.vy = 0; Q.air = false; Q.land = .25; this.say('bounce', .6); } } Q.land = Math.max(0, (Q.land || 0) - dt);
@@ -210,6 +210,8 @@ Object.assign(Game.prototype, {
     const Q = this.wild_, n = 4; this.wildWaves(LEAP * (n + 1) + 9, at => { let l = 1; this.wildPut({ k: 'pool', at, x: 0, len: LEAP * (n + 1) - .6, h: .1 }); for (let i = 1; i <= n; i++) { l = l === 1 ? pick([0, 2, i > 1 ? 1 : 0]) : pick([l, 1, 1]); this.wildPut({ k: 'step', art: 'tas', at: at - .3 + LEAP * i, x: LANES[l], h: .5, goal: true }); } });
     const p = Q.things.find(o => o.k === 'pool' && Q.s > o.at - .3 && Q.s < o.at + o.len + .3); if (p) { const u = (Q.s - p.at + .3) / LEAP % 1; Q.air = false; Q.vy = 0; Q.hopAt = this.clock; Q.y = .06 + 2.6 * u * (1 - u); Q.skip = true; } else if (Q.skip) { Q.skip = false; Q.y = 0; Q.land = .2; this.say('bounce', .6); }
   },
+  // Kay: penguen karnının üstünde hızla kayar, yön değiştirince biraz savrulur (wildRun). Buz kütlelerinin arasında bir yol açıktır.
+  wild_kay() { this.wildWaves(WAVE * 1.35, (at, n) => { const open = this.wildLane(); for (const x of LANES) if (x !== open) this.wildBlock(at, x); this.wildPut({ k: 'gate', at, x: open, h: .5, goal: true }); if (n % 2) this.wildFood(at + 5, open); }); },
   // Kıvrıl: yırtıcı yoldan üstüne gelir, dikenli topu görünce kaçar.
   wild_kivril(dt) { this.wildWaves(WAVE * 1.7, (at, n) => { this.wildSnap(at); if (n) this.wildArc(at - 12, this.wildLane(), 2); }); this.wildSnaps(dt); },
   wildSnap(at) { this.wildPut({ k: 'snap', art: pick(this.wildDef().hunters), at, x: 0, h: 1.6 }); },
