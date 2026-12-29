@@ -65,9 +65,9 @@ export class Touch {
     const U = Math.min(g.W, g.H), hs = U * .13, at = (t, x, y) => { t.l = Array.from({ length: 21 }, () => ({ x, y, z: 0 })); if (g.id === 'wave') t.l[4].x += hs; t.hs = hs; return t; };
     // Balon atışı bırakınca olur: kalkan parmağın yeri oyuna ayrıca verilir.
     if (g.id === 'aim') { const up = [...this.points.values(), this.cur].find(p => p?.tapped); g.shot = up ? { x: up.x, y: up.y } : null; if (up) up.tapped = false; }
+    // Robot koşusunda kaydırmak hareketi yapar; kenara dokunmak o yana geçirir, ortaya dokunmak zıplatır. Kalkan parmak active içinde silinir, bu yüzden dokunuşa ondan önce bakılır.
+    if (g.id === 'runner') { for (const p of this.points.values()) { const dx = p.x - p.x0, dy = p.y - p.y0; if (p.on && !p.swiped && Math.hypot(dx, dy) > U * .05) { p.swiped = true; Math.abs(dx) > Math.abs(dy) ? g.runnerDo(dx, 0) : g.runnerDo(0, dy); } else if (p.tapped) { const k = p.x / g.W; g.runnerDo(...k < .34 ? [-1, 0] : k > .66 ? [1, 0] : [0, -1]); } p.tapped = false; } this.active(g, dt); return []; }
     const pts = this.active(g, dt), taps = this.taps.map(p => ({ ...p, hit: true })); this.taps = [];
-    // Robot koşusunda kaydırmak hareketi yapar; kenara dokunmak o yana geçirir, ortaya dokunmak zıplatır.
-    if (g.id === 'runner') { for (const p of [...pts, ...this.points.values()]) { const dx = p.x - p.x0, dy = p.y - p.y0; if (p.on && !p.swiped && Math.hypot(dx, dy) > U * .05) { p.swiped = true; Math.abs(dx) > Math.abs(dy) ? g.runnerDo(dx, 0) : g.runnerDo(0, dy); } else if (p.tapped) { const k = p.x / g.W; g.runnerDo(...k < .34 ? [-1, 0] : k > .66 ? [1, 0] : [0, -1]); } p.tapped = false; } return []; }
     // Elde tutulan çalgı el değil, basılı noktaları ister. Sayı tuşu basılı kaldıkça ses sürer.
     if (g.def.held) { const s = spots(g); g.pts = [...pts, ...taps, ...[...this.held].flatMap(k => s['1234567890'.indexOf(k)] || [])]; return []; }
     // Ritim yağmurunda uzun topu sayı tuşunu basılı tutmak da tutar.
