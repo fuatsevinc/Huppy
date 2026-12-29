@@ -44,7 +44,7 @@ export class Pond extends Winter {
     // Tahtanın ekrandaki eni P.s olacak uzaklık, ortası P.bx, P.by olacak kayma.
     c.fov = FOV; c.aspect = W / H; c.clearViewOffset(); let lo = 5, hi = 200; const o = new Vector3(0, .4, -B / 2), aim = D => { c.position.set(0, o.y + Math.sin(p) * D, o.z + Math.cos(p) * D); c.rotation.set(-p, 0, 0); c.updateProjectionMatrix(); c.updateMatrixWorld(); }; for (let i = 0; i < 40; i++) { const D = (lo + hi) / 2; aim(D); const X = q => (new Vector3(q * B / 2, .1, 0).project(c).x * .5 + .5) * W; if (X(1) - X(-1) > P.s * 1.1) lo = D; else hi = D; }
     c.setViewOffset(W, H, W / 2 - P.bx, H / 2 - P.by, W, H); c.updateMatrixWorld(); this.lake.position.z = -B / 2; for (const m of this.rim) m.position.z = -B / 2; this.u.size.value.set(1, 1); this.soil(); this.sun.shadow.normalBias = .03; this.forest();
-    this.at = P.tall ? { x: -2.3, z: -B - 2.5, s: 1.25 } : { x: -(B / 2 + (P.tiny ? 2.5 : 3.1)), z: -B * .42, s: P.tiny ? 1.2 : 1.45 };
+    this.at = P.tall ? { x: -2.3, z: -B - 1.9, s: P.tiny ? 1.05 : 1.2 } : { x: -(B / 2 + (P.tiny ? 2.5 : 3.1)), z: -B * .42, s: P.tiny ? 1.2 : 1.45 };
     // Manzara: ekranın üst kenarına oturur.
     const far = 600, corner = (X, Y) => new Vector3(X, Y, .5).applyMatrix4(c.projectionMatrixInverse).setLength(1), q = (X, Y) => { const v = corner(X, Y); return v.multiplyScalar(-far / v.z); }, a = q(-1, 1), b = q(1, -1), hw = (b.x - a.x) / 2, hh = (a.y - b.y) / 2, bh = Math.max(hw * 2.05 * 660 / 2048, hh * .8), bw = bh * 2048 / 660; this.back.scale.set(bw, bh, 1); this.back.position.set((a.x + b.x) / 2, a.y - bh / 2 + bh * .3, -far);
   }

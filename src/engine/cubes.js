@@ -34,7 +34,7 @@ Object.assign(Game.prototype, {
   // bx, by: tahtanın ortası, s: kenarı (ekranda). pad: kamerada parmağın çıkacağı halka; el yakınken de yetişilen yerde durur.
   cubesPlace() {
     const { U, W, H } = this, tall = H > W, slim = H > W * 1.5, tiny = Math.min(globalThis.innerWidth || 999, globalThis.innerHeight || 999) < 500, s = tall ? U * (slim ? .85 : .74) : H * .72, bx = tall ? W / 2 : W * (tiny ? .47 : .54), by = tall ? H - U * (slim ? .34 : .16) - s * .46 : H * .56, R = U * .15;
-    const P = { bx, by, s, tall, slim, tiny, pad: { x: bx, y: Math.min(by, H - U * .42 - R), r: R }, text: tall ? slim ? { x: W / 2, y: U * .5, z: U * .05, w: W * .92, lines: 1 } : { x: W * .4, y: U * .07, z: U * .04, w: W * .46, lines: 2 } : { x: W * (tiny ? .35 : .4), y: H * .1, z: H * .055, w: W * (tiny ? .43 : .5), lines: 1 } };
+    const P = { bx, by, s, tall, slim, tiny, pad: { x: bx, y: Math.min(by, H - U * .42 - R), r: R }, text: tall ? slim || tiny ? { x: W / 2, y: U * (H > W * 1.9 ? .5 : .35), z: U * .048, w: W * .92, lines: 1 } : { x: W * .4, y: U * .07, z: U * .04, w: W * .46, lines: 2 } : { x: W * (tiny ? .35 : .4), y: H * .1, z: H * .055, w: W * (tiny ? .43 : .5), lines: 1 } };
     this.view?.scene?.build(P, W, H, this.mode.id); return P;
   },
   cubesAt(x, y, P) { const q = this.view?.scene; if (q) return q.see(x, y); const c = P.s / N; return { x: P.bx - P.s / 2 + (x + .5) * c, y: P.by - P.s / 2 + (y + .5) * c }; },
@@ -89,7 +89,7 @@ Object.assign(Game.prototype, {
     if (cam && !Q.end && !hurt) {
       const { x: X, y: Y, r } = P.pad, on = Q.armed; x.globalAlpha = Q.tip ? 1 : .6; x.beginPath(); x.arc(X, Y, r, 0, TAU); x.strokeStyle = '#1c143070'; x.lineWidth = r * .1; x.stroke(); x.strokeStyle = on ? '#ffd766' : '#ffffffb0'; x.lineWidth = r * .055; x.stroke(); if (!on && Q.tip) { x.beginPath(); x.arc(X, Y, r * .5 * (1 + .06 * Math.sin(t * 6)), 0, TAU); x.fillStyle = '#ffd76650'; x.fill(); }
       for (const d of Object.values(DIRS)) { const hot = Q.dir === d && Q.dirAt < .4, k = r * (1.22 + (on ? .06 * Math.sin(t * 6) : 0)), z = r * (hot ? .26 : .17); x.save(); x.translate(X + d[0] * k, Y + d[1] * k); x.rotate(Math.atan2(d[1], d[0])); x.beginPath(); x.moveTo(z, 0); x.lineTo(-z * .5, -z); x.lineTo(-z * .5, z); x.closePath(); x.strokeStyle = '#1c143090'; x.lineWidth = z * .35; x.stroke(); x.fillStyle = hot ? '#ffd766' : '#fff'; x.fill(); x.restore(); }
-      if (Q.tip) { x.beginPath(); x.arc(Q.tip.x, Q.tip.y, r * .14, 0, TAU); x.fillStyle = on ? '#ffcb2e' : '#fff'; x.fill(); x.strokeStyle = INK; x.lineWidth = r * .04; x.stroke(); } if (scene) { x.save(); if (P.tall) x.translate(W - U * .33, P.by - P.s * .36 - U * .19 - (H - U * .36)); this.wildMirror?.(x); x.restore(); }
+      if (Q.tip) { x.beginPath(); x.arc(Q.tip.x, Q.tip.y, r * .14, 0, TAU); x.fillStyle = on ? '#ffcb2e' : '#fff'; x.fill(); x.strokeStyle = INK; x.lineWidth = r * .04; x.stroke(); } x.globalAlpha = 1; if (scene) { x.save(); if (P.tall) x.translate(W - U * .33, P.by - P.s * .36 - U * .19 - (H - U * .36)); this.wildMirror?.(x); x.restore(); }
       x.globalAlpha = 1;
     }
     boardText(x, this.cubesWord(), P.text, hurt ? '#ffd0d6' : '#fff'); x.restore();
