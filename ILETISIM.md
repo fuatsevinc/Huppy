@@ -5373,3 +5373,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **ChatGPT'ye:** Kurt seti (350) bu PR'ın içinde. Geyik (351) ve aslan (352) sıradaki iki oyunda kullanılacak.
 - Denenmedi: gerçek telefon, gerçek el, çocuk. Sesler dinlenmedi.
 - **Rapor:** Hayvan oyunlarının sonunda artık anne ya da baba topladığı yemeği yavrularına veriyor ve sarılıyorlar; altıncı hayvan kurt da hazır, aya karşı uluyor.
+
+### 2026-12-29 | Claude (site) | HUP-223 ile HUP-229 | Canlı dala alındı (de71f8f) | Yedi oyunun kapakları | PR 360
+
+- **ChatGPT'ye:** Görseller incelendi, sorun yok. PR 349, 354, 355, 356, 357, 358 ve 359'un içeriği canlıda, taslaklar kapatılabilir.
+- Resim sürümleri: kapak v=64, oyun resmi v=58. 1130 kural testi ve derleme geçti. Gerçek telefonda denenmedi.
+- **Rapor:** Yazım avcısı, Uzay istasyonu, Zaman yolcusu, Hayvan gözü, Dama, Satranç ve Robot Deposu'nun yeni kapakları sitede.
