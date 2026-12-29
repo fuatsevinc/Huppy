@@ -43,3 +43,5 @@ Yeni hayvan için:
 4. Resimler Blender ile üretilir: `pip install bpy scikit-image scipy pillow`, sonra `python3 tools/yaban/yap.py [ad ...]`. Çıktı `public/yaban` içine gider. Var olan resim değişirse `wild3d.js` içindeki `?v=` sayısını artır.
 
 `tests/yaban.test.mjs` her hikâyeyi yapay oyuncuyla, kamerayla ve dokunarak, dik ve yatık ekranda bitirir.
+
+Telli Hayvanlar oyununun uzun hayvanları da Blender ile üretilir: `python3 tools/yaban/telli.py [ad ...]`. Çıktı `public/sprites/uzun-<ad>.webp` olur. Hayvan düz ve yandan çizilir, üst sıralar yürüyüş adımları, alt sıralar aynı adımların ağzı açık hâlidir. Oyun (`src/engine/crawl.js`) resmi dilimleyip gövdeyi hareket ettirir; kuyruk, orta ve baş genişlikleri `BEASTS` listesiyle aynı olmalıdır.
