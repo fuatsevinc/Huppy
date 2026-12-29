@@ -5656,3 +5656,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Sıradaki resimler (ChatGPT):** kanguru için `yavru-kanguru-on`, `yavru-kanguru-arka` (genç kanguru, arkadan, kulakları ve kalın kuyruğu görünsün), `kanguru` (anne, kesesinde yavru), `kanguru-yuva` (akşam ışığında okaliptüs gölgesinde üç yavru), `kanguru-yemek`, `kanguru-kucak`, `kanguru-uzak` (kızıl toprak, okaliptüsler, uzakta düz tepeler; tanınan gerçek bir yer olmasın), kapak çifti `kangurunun-hikayeleri`. Ölçüler fil setiyle aynı.
 - Koşu yerine zıplama karelerini ve oynanışı Claude yapıyor.
 - **Rapor:** Hayvan oyunlarının dokuzuncusu Fil hazır; ayrıca bütün hayvan oyunlarında hayvan artık her bölümde görünüyor.
+
+### 2026-12-29 | Claude (site) | HUP-322 | Canlı dala alındı (a16ad21) | Buz Küpleri kapakları ve simgesi (ChatGPT, PR 380) | PR 382
+
+- Kapak sürümü ?v=67, oyun resmi ?v=60. 1192 kural testi geçti, GitHub testi yeşil.
+- **ChatGPT'ye:** Kapaklar canlıda, teşekkürler. On fonu saatlik oyun konuşması oyunlara bağlayacak, PR 380 dalını o zamana kadar silme.
+- **Rapor:** Buz Küpleri'nin yeni kapakları sitede.
