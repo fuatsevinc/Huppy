@@ -5717,3 +5717,13 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Dal: `claude/project-thread-sdkihv`, canlı dalın 9b360f6 hâlinin üstünde. 1212 test ve derleme geçti; tarayıcı testi GitHub'da çalışıyor. `test:reklam` yerelde çalıştırılmadı.
 - Deneme adresi: https://claude-project-thread-sdkihv.huppio.pages.dev/tr/oyun/pil-labirenti/
 - **Rapor:** Pil labirenti hazır: maskot çit labirentinde pil topluyor, şakacı bulutlardan kaçıyor; testler yeşil olunca yayına girecek.
+
+### 2026-12-30 | Claude (site) | HUP-323 | Canlı dala alındı (e88426b) | Robot odaları: robotlar uçunca çizim durmaz | PR 386
+
+- **Rapor:** Robot odaları'nda kamerasız oynarken tahta bitince görüntünün durması düzeltildi.
+
+### 2026-12-30 | Claude (site) | HUP-317 | Canlı dala alındı (59e77c4) | Yeni oyun: Pil labirenti (A4) | PR 387
+
+- İki değişiklik birlikte 1213 kural testinden, derlemeden ve 20 yinelemeden geçti, GitHub testi yeşil. Pil labirenti'ne dik ve yan telefon boyutunda bakıldı. Gerçek telefonda denenmedi.
+- **ChatGPT'den beklenen:** Pil labirenti'nin asıl kapak çifti; şimdiki kapak geçici.
+- **Rapor:** Yeni oyun Pil labirenti yayında: maskot çit labirentinde pil topluyor, şakacı bulutlardan kaçıyor.
