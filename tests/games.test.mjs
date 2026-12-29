@@ -4598,7 +4598,7 @@ test('robot konvoyu: sahne açıkken robot parmağın gösterdiği yere gider', 
 });
 // ---- Kuş uçuşu
 const skyRaw = (() => { const b = readFileSync(new URL('../public/ucus/arazi.bin', import.meta.url)); return new Uint16Array(b.buffer.slice(b.byteOffset, b.byteOffset + b.length)); })();
-const fly = (kind, W = 1280, H = 720, touch = true, mode = 'gorev') => { const g = new Game('flight', W, H, null, { touch, kind, mode }), t = new Touch(), land = new Land(skyRaw, BIRDS[kind].amp, BIRDS[kind].sea); g.view = { scene: { world: () => land } }; g.wait = 0; g.flightEnter(); const Q = g.flight_, hand = (x, y) => { const p = { x: W * (.5 + x * (H > W ? .36 : .27)), y: H * (.52 + y * .28) }; return { l: Array.from({ length: 21 }, () => ({ ...p })), c: p, hs: 90 }; }; return { g, t, Q, land, hand, step: (n, h) => { for (let i = 0; i < n && !g.over; i++) g.update(1 / 60, h ? [h] : touch ? t.hands(g, 1 / 60) : []); } }; };
+const fly = (kind, W = 1280, H = 720, touch = true, mode = 'gorev') => { const g = new Game('flight', W, H, null, { touch, kind, mode }), t = new Touch(), land = new Land(skyRaw, BIRDS[kind].amp, BIRDS[kind].sea); g.view = { scene: { world: () => land } }; g.wait = 0; g.flightEnter(); const Q = g.flight_, hand = (x, y) => { const p = { x: W * (.5 + x * (H > W ? .3 : .22)), y: H * (.52 + y * .23) }; return { l: Array.from({ length: 21 }, () => ({ ...p })), c: p, hs: 90 }; }; return { g, t, Q, land, hand, step: (n, h) => { for (let i = 0; i < n && !g.over; i++) g.update(1 / 60, h ? [h] : touch ? t.hands(g, 1 / 60) : []); } }; };
 test('kuş uçuşu: el aşağı inince süzülüp hızlanır, yana gidince döner, kalkınca yükselir', () => {
   for (const kind of Object.keys(BIRDS)) for (const [W, H] of [[1280, 720], [640, 1280]]) for (const touch of [true, false]) {
     const sky = (x, y, n = 50) => { const f = fly(kind, W, H, touch, 'serbest'); f.Q.y += 120; const a = f.Q.a, y0 = f.Q.y, v = f.Q.v; f.step(n, f.hand(x, y)); return { turn: f.Q.a - a, up: f.Q.y - y0, v: f.Q.v - v, fold: f.Q.fold, bank: f.Q.bank }; };
@@ -4616,9 +4616,23 @@ test('kuş uçuşu: ok tuşları ve tutulan parmak uçurur, parmak kalkınca ku�
   const q = fly('marti', 390, 844, true, 'serbest'); q.t.press(1, 60, 440); q.step(60); assert.ok(q.Q.bank < -.5); q.t.release(1); q.step(150); assert.ok(Math.abs(q.Q.bank) < .05, 'parmak kalkınca');
 });
 test('kuş uçuşu: her kuşun işaretleri uçarak alınır, yıldızlara yetişilir', () => {
-  const clamp = v => Math.min(1, Math.max(-1, v)), push = v => Math.sign(v) * (Math.abs(v) * .88 + .12);
-  for (const kind of Object.keys(BIRDS)) for (const [W, H] of [[1280, 720], [640, 1280]]) { const scores = []; for (let k = 0; k < 7; k++) { const f = fly(kind, W, H, false); let h = null; for (let i = 0; i < 95 * 60 && !f.g.over; i++) { if (i % 6 === 0) { const Q = f.Q, o = Q.targets[0], dx = o.x - Q.x, dz = o.z - Q.z, a = Math.atan2(dx, -dz) - Q.a, e = Math.atan2(Math.sin(a), Math.cos(a)), y = BIRDS[kind].job === 'hava' ? o.ground + 60 : o.y; h = f.hand(push(clamp(e * 1.6)), push(clamp(-Math.atan2(y - Q.y, Math.max(5, Math.hypot(dx, dz))) * 1.6))); } f.step(1, h); assert.ok(f.Q.targets.length >= 2); if (BIRDS[kind].job === 'balik') for (const o of f.Q.targets) assert.ok(Number.isFinite(o.y)); } assert.ok(f.g.over); scores.push(f.g.score); }
+  const clamp = v => Math.min(1, Math.max(-1, v)), push = v => Math.sign(v) * (Math.abs(v) * .9 + .1);
+  for (const kind of Object.keys(BIRDS)) for (const [W, H] of [[1280, 720], [640, 1280]]) { const scores = []; for (let k = 0; k < 7; k++) { const f = fly(kind, W, H, false); let h = null; for (let i = 0; i < 95 * 60 && !f.g.over; i++) { if (i % 6 === 0) { const Q = f.Q, o = Q.targets[0], dx = o.x - Q.x, dz = o.z - Q.z, a = Math.atan2(dx, -dz) - Q.a, e = Math.atan2(Math.sin(a), Math.cos(a)), y = BIRDS[kind].job === 'hava' && !o.prey ? o.ground + 60 : o.y; h = f.hand(push(clamp(e * 1.6)), push(clamp(-Math.atan2(y - Q.y, Math.max(5, Math.hypot(dx, dz))) * 1.6))); } f.step(1, h); assert.ok(f.Q.targets.length >= 2); if (BIRDS[kind].job === 'balik') for (const o of f.Q.targets) assert.ok(Number.isFinite(o.y)); } assert.ok(f.g.over); scores.push(f.g.score); }
     scores.sort((a, b) => a - b); assert.ok(scores[3] >= 8 && scores[6] <= 40, `${kind} ${W}x${H}: ${scores}`); }
+});
+test('kuş uçuşu: el yerinde kalıp yana yatınca da döner, cevap yarım saniyeden kısadır', () => {
+  const lean = (f, deg, x = 0) => { const h = f.hand(x, 0), a = deg * Math.PI / 180, l = h.l.map(p => ({ ...p })); l[0] = { x: h.c.x - Math.sin(a) * 60, y: h.c.y + Math.cos(a) * 60 }; l[9] = { x: h.c.x + Math.sin(a) * 60, y: h.c.y - Math.cos(a) * 60 }; return { ...h, l }; };
+  for (const [W, H] of [[1280, 720], [640, 1280]]) for (const s of [1, -1]) { const f = fly('kartal', W, H, false, 'serbest'), a = f.Q.a; f.step(24, lean(f, 40 * s)); assert.ok(f.Q.bank * s > .6, 'yatış ' + f.Q.bank); f.step(36, lean(f, 40 * s)); assert.ok((f.Q.a - a) * s > .6, 'dönüş'); }
+  const g = fly('kartal', 1280, 720, false, 'serbest'), b = g.Q.a; g.step(60, lean(g, 8)); assert.ok(Math.abs(g.Q.a - b) < .01, 'azıcık eğik el düz uçar'); const q = fly('marti', 1280, 720, false, 'serbest'), w = q.g.flightWish([lean(q, 180)]); assert.ok(w.y > .7, 'parmaklar yere bakınca dalar');
+  // El kameradan çıkınca dönüş bir anda kesilmez, ama sürüp de gitmez.
+  const c = fly('kartal', 1280, 720, false, 'serbest'); c.step(30, c.hand(1, 0)); const e = c.Q.a; c.g.wait = 0; for (let i = 0; i < 20; i++) c.g.update(1 / 60, []); assert.ok(c.Q.a > e + .3); for (let i = 0; i < 120; i++) c.g.update(1 / 60, []); assert.ok(Math.abs(c.Q.bank) < .05);
+});
+test('kuş uçuşu: av kaçar, yerinden çıkmaz, kovalayan yakalar, bırakan bir şey yitirmez', () => {
+  for (const kind of Object.keys(BIRDS)) { let got = 0, all = 0; for (let k = 0; k < 6; k++) { const f = fly(kind, 1280, 720, false), clamp = v => Math.min(1, Math.max(-1, v)), push = v => Math.sign(v) * (Math.abs(v) * .9 + .1); let h = null; for (let i = 0; i < 80 * 60 && !f.g.over; i++) { const Q = f.Q, o = Q.targets[0]; if (i % 6 === 0) { const dx = o.x - Q.x, dz = o.z - Q.z, a = Math.atan2(dx, -dz) - Q.a, y = BIRDS[kind].job === 'hava' && !o.prey ? o.ground + 60 : o.y; h = f.hand(push(clamp(Math.atan2(Math.sin(a), Math.cos(a)) * 1.6)), push(clamp(-Math.atan2(y - Q.y, Math.max(5, Math.hypot(dx, dz))) * 1.6))); } const was = f.g.score; f.step(1, h);
+    if (o.prey && o.run) { const g = f.land.at(o.x, o.z); if (o.prey.on === 'yer') assert.ok(g > -1.5, kind + ' av suda ' + g); if (o.prey.on === 'su') assert.ok(g < 1, kind + ' av karada ' + g); assert.ok(o.run < 16.5 && Number.isFinite(o.x + o.y + o.z)); } if (o.prey && o.done) { all++; if (o.caught) { got++; assert.equal(f.g.score, was + 3); } else assert.equal(f.g.score, was); } } } assert.ok(got >= 4 && got >= all * .6, `${kind}: ${got}/${all}`); }
+});
+test('kuş uçuşu: kamera görüntüsü sol altta, ekranın içinde ve kamerayla aynı orandadır', () => {
+  for (const [W, H] of [[390, 844], [844, 390], [768, 1024], [1920, 1080]]) { const M = fly('kartal', W, H, false).g.flightMirrorAt(), U = Math.min(W, H); assert.ok(M.x > 0 && M.y > H * .3 && M.x + M.w < W * .42 && M.y + M.h < H, `${W}x${H}`); assert.ok(Math.abs(M.w / M.h - W / H) < .01 && M.w * M.h > Math.PI * (U * .115) ** 2 * 1.8); }
 });
 test('kuş uçuşu: işaretin yeri ekranda doğru yerdedir, sürü en çok sekiz leylektir, ekran dönünce sürer', () => {
   const c = { x: 0, y: 0, z: 0, a: 0, p: 0, r: 0, fov: 60 }, m = project(800, 600, c, 0, 0, -10); assert.ok(Math.abs(m.x - 400) < .01 && Math.abs(m.y - 300) < .01 && Math.abs(m.d - 10) < .01); assert.ok(project(800, 600, c, 2, 1, -10).x > 400 && project(800, 600, c, 2, 1, -10).y < 300 && project(800, 600, c, 0, 0, 10).d < 0);
@@ -4694,4 +4708,9 @@ test('robot koşusu: kaybolan el şerit değiştirmez, titreyen el zıplatmaz', 
 test('robot koşusu: ekran dönünce koşu sürer, on dilde sürüm yazıları var', async () => {
   const g = runBot('bayrak', 'tuş', { secs: 15 }), d = g.runner_.d, t = g.turned(720, 1280, {}); assert.equal(t.runner_.d, d); assert.equal(t.score, g.score);
   for (const l of LANGS) { const o = (await import(`../src/i18n/diller/${l}.js`)).default; assert.deepEqual(Object.keys(o.play.versions.runner), Object.keys(RUNS), l); assert.ok(o.play.runnerFlag && o.play.runnerCalm && o.play.touch.runner && o.games.runner.tips.length > 2, l); }
+});
+test('robot koşusu: telefonda kısa ya da uzun dokunuş, parmak kalkınca bir kez sayılır', () => {
+  for (const mouse of [false, true]) for (const n of [0, 5, 12]) for (const [x, want] of [[100, [-1, 0]], [640, [0, -1]], [1200, [1, 0]]]) {
+    const g = new Game('runner', 1280, 720, null, { touch: true, mode: 'klasik' }), t = new Touch(), did = []; g.wait = 0; g.runnerDo = (...a) => did.push(a); const step = k => { while (k--) g.update(1 / 60, t.hands(g, 1 / 60)); }; step(2); t.press(1, x, 400, mouse); step(n); t.release(1); step(3); assert.deepEqual(did, [want], `${mouse} ${n} ${x}`);
+  }
 });
