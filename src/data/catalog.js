@@ -84,6 +84,7 @@ import '../engine/crawl.js';
 import '../engine/wild.js';
 import '../engine/runner.js';
 import '../engine/copter.js';
+import '../engine/isles.js';
 import '../engine/brick.js';
 import '../engine/sling.js';
 import '../engine/balloons.js';
@@ -118,6 +119,7 @@ const CONTENT = {
   dodge: { slug: 'zipla-ve-egil', category: 'beden', color: '#0c94a6' },
   fight: { slug: 'yumruk-ve-tekme', category: 'beden', color: '#2a1f4a' },
   pose: { slug: 'poz-ver', category: 'beden', color: '#b14bff' },
+  isles: { slug: 'bulut-adalari', category: 'hizli', color: '#4c9a2e' },
   copter: { slug: 'pervaneli-robot', category: 'hizli', color: '#2f78c4' },
   runner: { slug: 'robot-kosusu', category: 'hizli', color: '#5a43c8' },
   sling: { slug: 'robot-sapani', category: 'hizli', color: '#e0561b' },
