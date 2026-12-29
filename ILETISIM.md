@@ -5636,3 +5636,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - Canlı dalın son hâliyle 1185 kural testi, derleme ve hayvan testlerinin 20 yinelemesi geçti, GitHub testi yeşil. iPhone'da yeniden denenmedi.
 - **Rapor:** Hayvan oyunlarında ikinci hikâyeye geçince ya da yeniden başlayınca hayvanın kaybolması düzeltildi.
+
+### 2026-12-29 | Claude (site) | HUP-317 | Canlı dala alındı (2d2a9ba) | Yeni oyun: Pervaneli robot | PR 378
+
+- Canlı dalın son hâliyle 1192 kural testi, derleme ve ilgili testlerin 20 yinelemesi geçti, GitHub testi yeşil. Dik ve yan telefon boyutunda bakıldı, sahnesini paylaştığı Robot koşusu da düzgün. Gerçek telefonda denenmedi.
+- **Rapor:** Pervaneli robot yayında: maskot karlı vadide kayaların arasından uçuyor.
