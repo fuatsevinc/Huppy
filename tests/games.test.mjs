@@ -32,6 +32,7 @@ import { ERAS, FIRST as AGE_FIRST, ROUNDS as AGE_ROUNDS, RULES as AGE_RULES, str
 import { BEASTS, planFor as eyePlan, ROUNDS as EYE_ROUNDS, sceneFor as eyeScene, SEE } from '../src/engine/eyes.js';
 import { legal as damaLegal, play as damaPlay, robotTurn as damaRobot, RULES as DAMA_RULES, setup as damaSetup, turns as damaTurns } from '../src/engine/checkers.js';
 import { CONVOY, CRATES } from '../src/engine/snake.js';
+import { CUBES, DIRS as CUBE_DIRS, slide as slideCubes, stuck as cubesStuck } from '../src/engine/cubes.js';
 import { COURSE as RACE, newRow as runRow, RUNS } from '../src/engine/runner.js';
 import { BIRDS, Land, project } from '../src/engine/flight.js';
 import { codeOf as depotCode, DEPOT, FIRST as FIRST_DEPOT, GOODS, newOrder as depotOrder } from '../src/engine/depot.js';
@@ -4544,6 +4545,35 @@ test('bateri: yan telefonda zil sürüm adının, ritim şeridi düğmelerin alt
     for (const a of set) for (const b of set) if (a !== b) assert.ok(Math.hypot((a.x - b.x) / (a.rx + b.rx), (a.y - b.y) / (a.ry + b.ry)) > .8, `${w} ${a.n} ${b.n}`); } } finally { [globalThis.innerWidth, globalThis.innerHeight] = was; }
 });
 test('bateri: ekran dönünce öğrenilen ritim yerinde kalır', () => { const s = batterist('ogren'); s.hit('kick'); s.hit('snare'); const g = s.g.turned(720, 1280, {}); assert.equal(g.drums_.at, 4); });
+
+const cubist = (mode, W = 1280, H = 720, touch = true) => { const g = new Game('cubes', W, H, null, { touch, mode }), t = new Touch(), step = (n = 1, hs) => { for (let i = 0; i < n && !g.over; i++) g.update(1 / 60, touch ? t.hands(g, 1 / 60) : hs || []); }; g.wait = 0; g.met = true; step(2); const put = rows => { g.cubes_.cells = rows.flatMap((r, y) => r.map((v, x) => ({ id: 100 + y * 4 + x, v, x, y, fx: x, fy: y, m: 1, age: 1, pop: 1 }))).filter(c => c.v); }; return { g, t, Q: g.cubes_, step, put, key: k => { t.key(k, true, g); step(2); t.key(k, false, g); step(14); } }; };
+const iced = (rows, dir, ten) => { const r = slideCubes(rows.flatMap((q, y) => q.map((v, x) => ({ v, x, y }))).filter(c => c.v), CUBE_DIRS[dir], ten), out = Array.from({ length: 4 }, () => [0, 0, 0, 0]); for (const { c, x, y } of r.keep) out[y][x] = r.made.find(m => m.c === c)?.v || c.v; return { out, ...r }; };
+test('buz küpleri: aynı sayılar birleşir, bir küp bir kaydırmada bir kez birleşir, kayılan yöndeki çift önce birleşir', () => {
+  const Z = [0, 0, 0, 0]; assert.deepEqual(iced([[2, 2, 2, 2], Z, Z, Z], 'sağ').out[0], [0, 0, 4, 4]); assert.deepEqual(iced([[2, 2, 2, 0], Z, Z, Z], 'sağ').out[0], [0, 0, 2, 4]); assert.deepEqual(iced([[2, 2, 4, 0], Z, Z, Z], 'sol').out[0], [4, 4, 0, 0]); assert.deepEqual(iced([[4, 0, 0, 0], [0, 0, 0, 0], [4, 0, 0, 0], [8, 0, 0, 0]], 'aşağı').out.map(r => r[0]), [0, 0, 8, 8]); assert.equal(iced([[2, 4, 8, 16], Z, Z, Z], 'yukarı').moved, false);
+});
+test('buz küpleri: onlukta toplamı on olan iki küp eriyip gider, yerleri boşalır', () => {
+  const Z = [0, 0, 0, 0], a = iced([[7, 3, 5, 5], Z, Z, Z], 'sol', true); assert.deepEqual(a.out[0], [0, 0, 0, 0]); assert.equal(a.made.length, 2); assert.equal(a.gone.length, 4); const b = iced([[1, 7, 3, 2], Z, Z, Z], 'sol', true); assert.deepEqual(b.out[0], [1, 2, 0, 0]); assert.deepEqual(iced([[4, 4, 0, 6], Z, Z, Z], 'sağ', true).out[0], [0, 0, 0, 4]);
+});
+test('buz küpleri: parmak kaydırınca ve oka basınca küpler gider, basılı parmak ikinci kez kaydırmaz', () => {
+  for (const [W, H] of [[1280, 720], [390, 844]]) { const { g, t, Q, step, put, key } = cubist('klasik', W, H); put([[2, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0]]); t.press(1, W / 2, H / 2); t.move(1, W / 2 + 90, H / 2 + 12); step(14); assert.equal(Q.moves, 1); assert.ok(Q.cells.some(c => c.id === 100 && c.x === 3)); t.move(1, W / 2 + 200, H / 2 + 20); step(14); assert.equal(Q.moves, 1); t.release(1); step(3); t.press(2, W / 2, H / 2); t.move(2, W / 2, H / 2 + 90); t.release(2); step(14); assert.equal(Q.moves, 2, 'bir kareden kısa kaydırma'); put([[0, 0, 0, 2], [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0]]); key('ArrowLeft'); assert.equal(Q.moves, 3); t.press(3, 100, 300); step(2); t.release(3); step(5); assert.equal(Q.moves, 3, 'dokunuş kaydırmaz'); assert.equal(g.cubes_, Q); }
+});
+test('buz küpleri: kamerada parmak halkadan çıkınca bir kez kayar, ortaya dönünce yeniden; kaybolan el sayılmaz', () => {
+  const { g, Q, step, put } = cubist('klasik', 1280, 720, false), P = g.cubesPlace().pad, h = { l: Array.from({ length: 21 }, () => ({ x: 0, y: 0, z: 0 })), hs: 90 }, at = (x, y, n = 12) => { h.l = h.l.map(() => ({ x: P.x + x * P.r, y: P.y + y * P.r, z: 0 })); step(n, [h]); }, one = () => put([[0, 0, 0, 0], [0, 2, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0]]);
+  one(); at(2, 0); assert.equal(Q.moves, 0, 'ortaya uğramadan kaymaz'); at(0, 0); at(1.4, .2); assert.equal(Q.moves, 1); at(1.8, 0); at(.8, 0); at(-.3, 1.5, 1); assert.equal(Q.moves, 1); at(.1, 0); one(); at(0, -1.4); assert.equal(Q.moves, 2); assert.deepEqual(Q.dir, [0, -1]); at(0, 0); one(); h.lost = true; at(1.6, 0); assert.equal(Q.moves, 2); assert.ok(P.y + P.r <= 720 - 720 * .4);
+});
+test('buz küpleri: yer kalmayınca robot küçük küpleri kırar; kolayda can gitmez, klasikte gider ve üçüncüde oyun biter', () => {
+  const dead = [[2, 4, 2, 4], [4, 2, 4, 2], [2, 4, 2, 4], [4, 2, 4, 64]], full = [[0, 2, 4, 8], [4, 2, 4, 2], [2, 4, 2, 4], [4, 2, 4, 64]];
+  for (const mode of ['kolay', 'klasik']) { const { g, Q, step, put, key } = cubist(mode); let guard = 0; while (Q.phase !== 'kir' && guard++ < 60) { put(mode === 'kolay' ? full.map(r => r.map(v => v * 4)) : full.map(r => r.map(v => v * 8))); key('ArrowLeft'); } assert.equal(Q.phase, 'kir'); assert.equal(Q.cells.length, 16); step(60); assert.equal(Q.cells.length, 13); step(60); assert.equal(Q.phase, 'oyna'); if (mode === 'klasik') { assert.equal(g.lives, 2); for (let i = 0; i < 400 && !g.over; i++) { if (Q.phase === 'oyna') put(full.map(r => r.map(v => v * 8))); key('ArrowLeft'); } assert.ok(g.over); assert.equal(g.lives, 0); } } assert.ok(cubesStuck(dead.flatMap((r, y) => r.map((v, x) => ({ v, x, y }))))); assert.ok(!cubesStuck(dead.flatMap((r, y) => r.map((v, x) => ({ v: 5, x, y }))), true));
+});
+// Yapay oyuncu: önce aşağı ve sağa, birleşme çoksa ona kaydırır.
+const slides = (mode, luck = 0) => { const { g, Q, step } = cubist(mode); let n = 0; while (!g.over && n++ < 6000) { if (Q.phase === 'oyna' && !Q.end) { const ten = CUBES[mode].ten, o = Object.keys(CUBE_DIRS).map(d => { const r = slideCubes(Q.cells, CUBE_DIRS[d], ten); return { d, s: r.moved ? r.made.length * 3 + (16 - r.keep.length) + { aşağı: 1.6, sağ: 1.2, sol: .4, yukarı: -3 }[d] : -99 }; }).filter(c => c.s > -99).sort((a, b) => b.s - a.s); g.cubesGo(Math.random() < luck ? o[Math.floor(Math.random() * o.length)].d : o[0].d); } step(10); } return { score: g.score, end: !!Q.end, over: g.over, top: Q.top, moves: Q.moves, stars: g.stars }; };
+test('buz küpleri: kolay sürüm rastgele kaydıranla bile biter, onluk dikkatli oyuncuyla biter', () => {
+  const a = slides('kolay', 1); assert.ok(a.end && a.over, JSON.stringify(a)); assert.ok(a.score >= a.stars[2]); assert.ok(Array.from({ length: 30 }).some(() => slides('onluk', .3).end)); const c = slides('klasik'); assert.ok(c.over);
+});
+test('buz küpleri: her sürümde her ekranda çizilir, on söz on dilde ayrıdır', async () => {
+  for (const [W, H] of [[1280, 720], [667, 375], [390, 844], [768, 1024]]) for (const mode of Object.keys(CUBES)) for (const touch of [true, false]) { const { g, Q, step } = cubist(mode, W, H, touch); const P = g.cubesPlace(); assert.ok(g.cubesWord()); Q.phase = 'kir'; assert.ok(g.cubesWord()); assert.ok(P.by + P.s / 2 < H && P.pad.y - P.pad.r > P.text.y, `${W}x${H}`); assert.equal(g.turned(H, W, { touch, mode }).cubes_, Q); step(3); }
+  for (const l of ['tr', 'de', 'en', 'fr', 'es', 'it', 'nl', 'pt', 'vi', 'ja']) { const m = await import(`../src/i18n/diller/${l}.js`), w = Object.values(m).flatMap(v => [v, ...Object.values(v || {})]).find(v => v?.cubesWords)?.cubesWords; assert.equal(new Set(w).size, 10, l); for (const i of [8, 9]) assert.ok(w[i].includes('{a}') && w[i].includes('{b}'), l); }
+});
 
 const convoy = (mode, W = 1280, H = 720, touch = true) => { const g = new Game('snake', W, H, null, { touch, mode }), t = new Touch(), step = (n = 1) => { for (let i = 0; i < n && !g.over; i++) g.update(1 / 60, touch ? t.hands(g, 1 / 60) : []); }, near = () => { const S = g.snake_; return g.snakeSpots().sort((a, b) => Math.hypot(a.x - S.head.x, a.y - S.head.y) - Math.hypot(b.x - S.head.x, b.y - S.head.y))[0]; }; g.wait = 0; g.met = true; step(3); return { g, t, S: g.snake_, step, near }; };
 test('robot konvoyu: sakin sürüm her ekranda sonuna kadar oynanır, can gitmez', () => {

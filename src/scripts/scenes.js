@@ -26,6 +26,7 @@ import { drawBoard, drawPiece } from '../engine/checkers.js';
 import { drawMan } from '../engine/chess.js';
 import { drawTruck } from '../engine/depot.js';
 import { MINIS, drawMini } from '../engine/snake.js';
+import { drawCube } from '../engine/cubes.js';
 import { BEASTS, drawBeast } from '../engine/crawl.js';
 const eyeScenes = {};
 
@@ -64,6 +65,7 @@ export const scenes = {
   bear: ['#6fb7e8','#2c5f86','yaban-ayi'],
   flight: ['#8a7ea0','#8a6a26','kus-vadi kanat-duz kanat-ust kanat-alt'],
   wolf: ['#2f4c86','#0c1736','yaban-kurt'],
+  cubes: ['#4f9fdc','#173a78','robot-tamam robot-sevinc'],
   snake: ['#2fa58c','#17456f','robot-tamam robot-sevinc'],
   runner: ['#4f93e0','#cfe4fb','kosu-arka pil dag-kutuk dag-cam'],
   depot: ['#3a4a8c','#6d8fd0','ayi roket ordek robot-merhaba'],
@@ -472,6 +474,13 @@ export function paint(ctx, id, time, target) {
       const c=time%6, turn=Math.sin(time*1.05), glide=c>2.2, w=Math.sin(time*8), key=glide?'kanat-duz':w>.45?'kanat-ust':w<-.45?'kanat-alt':'kanat-duz', fall=glide?Math.sin((c-2.2)/3.8*Math.PI):0;
       x.save(); x.translate(50-turn*7,30-fall*5); x.rotate(-turn*.12); const s=132+fall*16; x.drawImage(sprite('kus-vadi'),-s/2,-s*.42,s,s); x.restore();
       draw(key,50+turn*13,38+fall*4-(glide?0:w*2),64+fall*6,turn*.34); break;
+    }
+    case 'cubes': {
+      // Küpler sağa kayar, iki sekiz çarpışıp on altı olur, robot sevinir.
+      const t=time%4, go=Math.min(1,Math.max(0,(t-1)/.35)), k=1-(1-go)**3, hit=t>1.35, pop=hit&&t<1.7?Math.sin((t-1.35)/.35*Math.PI):0, X=i=>36+i*15.5, Y=j=>13.5+j*15.5;
+      x.beginPath(); x.roundRect(27,4.5,64.5,64.5,5); x.fillStyle='#12407c'; x.fill(); x.strokeStyle='#e8f6ff'; x.lineWidth=1.4; x.stroke(); for(let j=0;j<4;j++) for(let i=0;i<4;i++){ x.beginPath(); x.roundRect(X(i)-6.9,Y(j)-6.9,13.8,13.8,2.4); x.fillStyle='#ffffff1e'; x.fill(); }
+      for(const [a,b,j,v] of [[0,3,0,32],[1,2,2,4],[2,3,2,2],[0,3,3,64]]) drawCube(x,X(a+(b-a)*k),Y(j),13.8,v);
+      if(!hit) drawCube(x,X(0+2*k),Y(1),13.8,8); drawCube(x,X(1+2*k),Y(1),13.8*(1+pop*.25),hit?16:8); draw(hit&&t<3?'robot-sevinc':'robot-tamam',13,46-(hit&&t<3?Math.abs(Math.sin(t*7))*5:0),27); break;
     }
     case 'snake': {
       // Konvoy kıvrılarak gider, yoldaki küçük robotu alınca kuyruğa bir robot daha takılır.
