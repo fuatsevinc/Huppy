@@ -5251,20 +5251,20 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 | No | Oyun | Oynanış | Durum |
 | --- | --- | --- | --- |
-| A1 | Robot koşusu | Üç şeritli yolda koşar, zıplar, kayar, pil toplar | başladı |
-| A2 | Pervaneli robot | Dokundukça yükselir, direklerin arasından geçer | sırada |
-| A3 | Aulut adaları | Yandan görünen bölümlerde zıplayarak bayrağa gider | sırada |
-| A4 | Pil labirenti | Labirentteki pilleri toplar, şakacı bulutlardan kaçar | sırada |
-| A5 | Karşıya geç | Yolları ve dereyi adım adım geçer | sırada |
+| A1 | Robot koşusu | Üç şeritli yolda koşar, zıplar, kayar, pil toplar | yayında |
+| A2 | Pervaneli robot | Dokundukça yükselir, direklerin arasından geçer | yayında |
+| A3 | Bulut adaları | Yandan görünen bölümlerde zıplayarak bayrağa gider | yayında |
+| A4 | Pil labirenti | Labirentteki pilleri toplar, şakacı bulutlardan kaçar | yayında |
+| A5 | Karşıya geç | Yolları ve dereyi adım adım geçer | gönderildi, PR 393 |
 | A6 | Robot rallisi | Üç rakiple tur atar, hız kapılarından geçer | sırada |
-| A7 | Yaylı robot | Aulutlara basarak yukarı çıkar | sırada |
+| A7 | Yaylı robot | Bulutlara basarak yukarı çıkar | sırada |
 | A8 | Sarmal kule | Kuleyi döndürür, robot boşluklardan aşağı iner | sırada |
 | A9 | Tepe arabası | Gaz ve frenle engebeli yolda dengede kalır | sırada |
 | A10 | Uzay kalkanı | Yaklaşan göktaşı sıralarını ışıkla dağıtır | sırada |
 | A11 | Kancalı robot | İple sallanıp halkadan halkaya uçar | sırada |
-| A12 | Roket çantası | Aasınca yükselir, pil toplar, engelden kaçar | sırada |
+| A12 | Roket çantası | Basınca yükselir, pil toplar, engelden kaçar | sırada |
 | A13 | Ritim zıplayışı | Müziğin vuruşunda engellerin üstünden atlar | sırada |
-| A14 | Kutudan kutuya | Aasılı tuttuğu kadar uzağa atlar | sırada |
+| A14 | Kutudan kutuya | Basılı tuttuğu kadar uzağa atlar | sırada |
 | A15 | Robot bovling | Topu eliyle yuvarlar, labutları devirir | sırada |
 | A16 | Potaya at | Topu fırlatır, hareketli potaya basket atar | sırada |
 | A17 | Mini golf | Çeker, bırakır, topu en az vuruşta deliğe sokar | sırada |
@@ -5275,22 +5275,22 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 | A22 | Varil kulesi | Merdivenlerden çıkar, yuvarlanan varillerden atlar | sırada |
 | A23 | Zorlu parkur | Arabayı devirmeden kısa parkurları bitirir | sırada |
 | A24 | Engelli park | Kalabalık robot yarışında dönen engelleri geçer | sırada |
-| A25 | Aalonu koru | Yükselen balonun önünü eliyle açar | sırada |
+| A25 | Balonu koru | Yükselen balonun önünü eliyle açar | sırada |
 | A26 | Aç delik | Deliği gezdirir, küçükten büyüğe her şeyi yutar | sırada |
-| A27 | Aüyüyen damla | Küçükleri toplar, büyüklerden kaçar | sırada |
-| A28 | Aoya bölgesi | Çizgi çekip alanını büyütür | sırada |
+| A27 | Büyüyen damla | Küçükleri toplar, büyüklerden kaçar | sırada |
+| A28 | Boya bölgesi | Çizgi çekip alanını büyütür | sırada |
 | A29 | Göktaşı devriyesi | Uzay gemisini döndürür, taşları parçalar | sırada |
 | A30 | Aya iniş | Yakıtı idareli kullanıp yumuşak iner | sırada |
-| A31 | Aalık tut | Oltayı indirir, doğru balıkları yakalar | sırada |
+| A31 | Balık tut | Oltayı indirir, doğru balıkları yakalar | sırada |
 | A32 | Hedef okçusu | Yayı gerer, vantuzlu oku hedefe yapıştırır | sırada |
 | A33 | Robot bilardosu | Açıyı ve gücü seçip topları deliğe sokar | sırada |
 | A34 | Robot tilti | Kollarla bilyeyi oyunda tutar | sırada |
 | A35 | Yapışkan top | Topu yuvarlar, eşyalar yapıştıkça büyür | sırada |
-| A36 | Ailye yolu | Yolu eğip bilyeyi düşürmeden götürür | sırada |
-| A37 | Aahçe kalkanı | Çiçekleri dizip bahçeyi meraklı bulutlardan korur | sırada |
+| A36 | Bilye yolu | Yolu eğip bilyeyi düşürmeden götürür | sırada |
+| A37 | Bahçe kalkanı | Çiçekleri dizip bahçeyi meraklı bulutlardan korur | sırada |
 | A38 | Kule bekçisi | Yol kenarına fıskiye koyup balonları patlatır | sırada |
 | A39 | Işık çemberi | Robot yürür, ışığı kendiliğinden çevreyi temizler | sırada |
-| A40 | Alok dünyası | Küplerle serbestçe ev ve dünya kurar | sırada |
+| A40 | Blok dünyası | Küplerle serbestçe ev ve dünya kurar | sırada |
 | A41 | Fener adası | Adayı gezer, anahtar bulur, kapı açar | sırada |
 | A42 | Işık dostları | Çalılardaki sevimli yaratıklarla arkadaş olur, albüm doldurur | sırada |
 | A43 | Robotun bahçesi | Eker, sular, toplar, satar | sırada |
