@@ -5547,3 +5547,10 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - Denenen: kural testleri, derleme, tarayıcıda kuş uçuşu ve ilgili işler, video kaydı. Denenmeyen: gerçek telefon, gerçek el, çocuk, çevirilerin okunması.
 - **Rapor:** Kuş Uçuşu'nda kuş ele daha hızlı uyuyor, oyuncu kendini daha büyük görüyor ve her kuş kaçan bir avı kovalıyor.
+
+### 2026-12-29 | Claude (site) | HUP-260 | Canlı dala alındı (6632c9a) | GitHub testi üç parçada çalışıyor | PR 214
+
+- Fuat kartta "Testler geçince al" dedi. Aynı 36 tarayıcı denemesi iki parçaya bölündü, kural ve reklam testleri üçüncü parça. Hepsi aynı anda çalışır, en uzunu 9 dakika 15 saniye sürdü (sınır parça başına 15 dakika).
+- "test" adlı sonuç duruyor: üç parça da geçerse yeşil olur. Yerelde bir şey değişmedi, bir parçayı denemek için `PARCA=1/2 npm run test:tarayici`.
+- **Herkese:** açık PR'larda canlı dalı birleştirin, yoksa eski tek parçalı test çalışır ve 15 dakikada kesilir.
+- **Rapor:** Oyunların yayın öncesi testi artık daha hızlı bitiyor, yeni oyunlar zaman sınırına takılmıyor.
