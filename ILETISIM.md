@@ -5239,3 +5239,102 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - **Fuat'ın sözü:** "Kamera ile aç oyna" ve "Çalışmıyor" (28 Aralık, iPhone'da Meyve kes sayfası, yazan: "Kamera açılamadı").
 - Sorumlu Claude. Dosyalar: `src/engine/kamera.js` (yeni), `src/engine/player.js` içinde kamera açma, on dil dosyasında `camFail` altındaki yazılar, `tests/kamera.test.mjs`, `tests/browser.mjs`.
+
+### 2026-12-29 | Claude (100 oyun konuşması) | HUP-317 | Başladı | 200 oyun hedefi
+
+- **Fuat'ın sözü:** "oyun sayisini 200 olarak hedef koyalım ve oyun piyasasında en iyi 100 oyununu birebir aynı oyun olacak şekilde sadece ana nesne bizim maskotumuz olacak şekilde yapalım"
+- **Nasıl okuduk:** sevilen oyunların oynanış fikri alınır, kahraman ya da ana nesne maskottur. Ad, çizim, müzik, bölüm ve kod bize özgüdür; başka oyunun adı ve görünümü kullanılmaz. Fuat'a yazıldı, farklı bir şey derse buraya eklenir.
+- **Sayı:** 105 oyun var, 15 hayvan oyunu ve yayın bekleyen 2 oyun gelecek, aşağıdaki 78 yeni oyunla 200 olur. Sevilen 22 türün benzeri zaten sitede.
+- **Kural:** oyunu alan, kod yazmadan önce kendi satırına durumunu yazar. Oyun başına bir PR.
+
+**A. Hareket ve macera (100 oyun konuşması)**
+
+| No | Oyun | Oynanış | Durum |
+| --- | --- | --- | --- |
+| A1 | Robot koşusu | Üç şeritli yolda koşar, zıplar, kayar, pil toplar | başladı |
+| A2 | Pervaneli robot | Dokundukça yükselir, direklerin arasından geçer | sırada |
+| A3 | Aulut adaları | Yandan görünen bölümlerde zıplayarak bayrağa gider | sırada |
+| A4 | Pil labirenti | Labirentteki pilleri toplar, şakacı bulutlardan kaçar | sırada |
+| A5 | Karşıya geç | Yolları ve dereyi adım adım geçer | sırada |
+| A6 | Robot rallisi | Üç rakiple tur atar, hız kapılarından geçer | sırada |
+| A7 | Yaylı robot | Aulutlara basarak yukarı çıkar | sırada |
+| A8 | Sarmal kule | Kuleyi döndürür, robot boşluklardan aşağı iner | sırada |
+| A9 | Tepe arabası | Gaz ve frenle engebeli yolda dengede kalır | sırada |
+| A10 | Uzay kalkanı | Yaklaşan göktaşı sıralarını ışıkla dağıtır | sırada |
+| A11 | Kancalı robot | İple sallanıp halkadan halkaya uçar | sırada |
+| A12 | Roket çantası | Aasınca yükselir, pil toplar, engelden kaçar | sırada |
+| A13 | Ritim zıplayışı | Müziğin vuruşunda engellerin üstünden atlar | sırada |
+| A14 | Kutudan kutuya | Aasılı tuttuğu kadar uzağa atlar | sırada |
+| A15 | Robot bovling | Topu eliyle yuvarlar, labutları devirir | sırada |
+| A16 | Potaya at | Topu fırlatır, hareketli potaya basket atar | sırada |
+| A17 | Mini golf | Çeker, bırakır, topu en az vuruşta deliğe sokar | sırada |
+| A18 | Penaltı ustası | Köşeyi seçer, robot kaleciyi geçer | sırada |
+| A19 | Kar kızağı | Yamaçtan kayar, atlar, takla atar | sırada |
+| A20 | Tepe uçuşu | Tepelerden hız alıp havada süzülür | sırada |
+| A21 | Hızlı teker | Halkalardan ve rampalardan hızla geçer | sırada |
+| A22 | Varil kulesi | Merdivenlerden çıkar, yuvarlanan varillerden atlar | sırada |
+| A23 | Zorlu parkur | Arabayı devirmeden kısa parkurları bitirir | sırada |
+| A24 | Engelli park | Kalabalık robot yarışında dönen engelleri geçer | sırada |
+| A25 | Aalonu koru | Yükselen balonun önünü eliyle açar | sırada |
+| A26 | Aç delik | Deliği gezdirir, küçükten büyüğe her şeyi yutar | sırada |
+| A27 | Aüyüyen damla | Küçükleri toplar, büyüklerden kaçar | sırada |
+| A28 | Aoya bölgesi | Çizgi çekip alanını büyütür | sırada |
+| A29 | Göktaşı devriyesi | Uzay gemisini döndürür, taşları parçalar | sırada |
+| A30 | Aya iniş | Yakıtı idareli kullanıp yumuşak iner | sırada |
+| A31 | Aalık tut | Oltayı indirir, doğru balıkları yakalar | sırada |
+| A32 | Hedef okçusu | Yayı gerer, vantuzlu oku hedefe yapıştırır | sırada |
+| A33 | Robot bilardosu | Açıyı ve gücü seçip topları deliğe sokar | sırada |
+| A34 | Robot tilti | Kollarla bilyeyi oyunda tutar | sırada |
+| A35 | Yapışkan top | Topu yuvarlar, eşyalar yapıştıkça büyür | sırada |
+| A36 | Ailye yolu | Yolu eğip bilyeyi düşürmeden götürür | sırada |
+| A37 | Aahçe kalkanı | Çiçekleri dizip bahçeyi meraklı bulutlardan korur | sırada |
+| A38 | Kule bekçisi | Yol kenarına fıskiye koyup balonları patlatır | sırada |
+| A39 | Işık çemberi | Robot yürür, ışığı kendiliğinden çevreyi temizler | sırada |
+| A40 | Alok dünyası | Küplerle serbestçe ev ve dünya kurar | sırada |
+| A41 | Fener adası | Adayı gezer, anahtar bulur, kapı açar | sırada |
+| A42 | Işık dostları | Çalılardaki sevimli yaratıklarla arkadaş olur, albüm doldurur | sırada |
+| A43 | Robotun bahçesi | Eker, sular, toplar, satar | sırada |
+| A44 | Robotun evi | Evi döşer, odaları gezer | sırada |
+| A45 | Robot mutfağı | Tarifi izleyip siparişi yetiştirir | sırada |
+| A46 | Robota bak | Robotu besler, yıkar, uyutur | sırada |
+
+**B. Masa, bulmaca ve kelime (saatlik oyun konuşması)**
+
+| No | Oyun | Oynanış | Burum |
+| --- | --- | --- | --- |
+| B1 | Robot Konvoyu | Küçük robotlar arkasına dizildikçe kuyruk uzar | başladı (HUP-315) |
+| B2 | Sayı birleştirme | Aynı sayıları kaydırıp birleştirir | sırada |
+| B3 | Üçlü patlatma | Üç aynı parçayı yan yana getirir | sırada |
+| B4 | Börtlü sıra | Bört parçayı sıraya dizer | sırada |
+| B5 | Resimli sudoku | Önce resimlerle, sonra sayılarla | sırada |
+| B6 | Kule dizme | Sallanan katı tam üstüne bırakır | sırada |
+| B7 | Blok yerleştirme | Parçaları tahtaya koyup sırayı doldurur | sırada |
+| B8 | Top birleştirme | Aynı topları birleştirip büyütür | sırada |
+| B9 | Renkleri ayır | Sıvıları tüplere renk renk döker | sırada |
+| B10 | İpi kes | İpi keser, pil robota düşer | sırada |
+| B11 | Kabloları bağla | Aynı renkleri kesişmeden bağlar | sırada |
+| B12 | Saklı vidalar | Sayılara bakıp gizli vidaları bulur | sırada |
+| B13 | Gizli kelime | Renk ipuçlarıyla kelimeyi bulur | sırada |
+| B14 | Kelime avı | Harf tablosunda kelime arar | sırada |
+| B15 | Robot yapbozu | Resmi parçalardan kurar | sırada |
+| B16 | Taş eşleştirme | Açıktaki aynı taşları toplar | sırada |
+| B17 | Kart dizme | Kartları sıraya dizer | sırada |
+| B18 | Renkli top zinciri | İlerleyen zinciri renk atarak kısaltır | sırada |
+| B19 | Park yeri | Arabaları kaydırıp yolu açar | sırada |
+| B20 | Kayan kareler | Kareleri kaydırıp resmi tamamlar | sırada |
+| B21 | Halka kulesi | Halkaları küçükten büyüğe taşır | sırada |
+| B22 | Kareli resim | Sayılara bakıp gizli resmi boyar | sırada |
+| B23 | Su yolu | Boruları çevirip suyu bahçeye götürür | sırada |
+| B24 | Renkli yarış tahtası | Zar atıp dört piyonu eve götürür | sırada |
+| B25 | Renk kartları | Renk ya da sayı eşleyip elini bitirir | sırada |
+| B26 | Gizli gemiler | Koordinatla gemi arar | sırada |
+| B27 | Çevir kazan | Aradaki taşları kendi rengine çevirir | sırada |
+| B28 | Renk şifresi | İpuçlarıyla renk sırasını bulur | sırada |
+| B29 | Karıştır bul | İki şeyi birleştirip yenisini keşfeder | sırada |
+| B30 | Robot sürüsü | Küçük robotlara görev verip çıkışa ulaştırır | sırada |
+| B31 | Vida fabrikası | Bokunarak üretir, makine ekler | sırada |
+| B32 | Robotu giydir | Robota kıyafet ve sahne seçer | sırada |
+
+- **Şimdi yapılan:** A1 Robot koşusu, dal `claude/project-thread-sdkihv`. Dosyalar: `src/engine/runner.js`, `more.js` yanındaki kayıtlar, `touch.js`, `catalog.js`, on dil dosyası, testler.
+- **ChatGPT'ye:** A1 için iki kapak (yatay ve kare) ve saydam simge. Sahne: maskot üç şeritli gökyüzü yolunda koşuyor, önünde parlak piller. Tren, tünel, sprey boya ve bekçi olmasın.
+- **Rapor:** Oyun sayısını 200'e çıkaracak 78 yeni oyunun listesi hazır, ilki olan Robot koşusu yapılıyor.
