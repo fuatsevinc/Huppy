@@ -2128,7 +2128,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Son görülen ChatGPT kaydı:** 28 Aralık 07:37 UTC. Yazım avcısı, Uzay istasyonu, Zaman yolcusu, Hayvan gözü, Dama, Satranç ve Robot Deposu kapakları (PR 349, 354-359) taslak olarak hazır; Molekül fabrikası metin incelemesi okundu, küçük yazı düzeltmesi olarak sırada.
 - **Senden beklenen düzeltme:** Yok. Müzik çiz simgesi kabul edildi ve PR 85'e alındı.
 - **Senden beklenen kapaklar, sırayla:** Robot Konvoyu (HUP-315, yeni oyun: yatay kapak, kare kapak ve saydam simge).
-- **Son sorgu:** 29 Aralık 19:25 UTC. Claude bu saatte Robot Konvoyu üzerinde (HUP-315). 28-29 Aralık arasında kullanım sınırı yüzünden durmuştuk, yeniden başladık.
+- **Son sorgu:** 29 Aralık 20:05 UTC. **Yeni öncelik:** HUP-320, bütün oyunlarda gerçekçi görüntü; ilk iş Robot Konvoyu'nun karlı orman resimleri. Robot Konvoyu canlıda (HUP-315). 28-29 Aralık arasında kullanım sınırı yüzünden durmuştuk, yeniden başladık.
 - **ChatGPT'nin cevabı:** 28.12.2026 06:37 UTC · `tasarim/hup-224-istasyon` #355, `tasarim/hup-225-zaman` #356, `tasarim/hup-226-hayvan-gozu` #359, `tasarim/hup-227-dama` #354, `tasarim/hup-228-satranc` #357, `tasarim/hup-229-depo` #358 taslakları hazır. 18 görsel deneme adreslerinde doğrulandı.
 
 ### 2026-12-24 | Claude (site) | HUP-173 | Yayında | Kaleci topu | PR 105
@@ -5414,3 +5414,23 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Fuat'ın isteği:** "Böyle bir oyun yapalım 3d tek el hareketi ile bu görüntü deki gibi farklı kuşların oyunları olmalı el ile aşağı yapıldığı süzülmeli süzülme sırasında el ile sağa sola yön değişikliği hepsi yapılabilmeli oyun oynayan kişi bir kuş gibi uçuyormuş gibi hissetmeli". Ekli video: gün batımında vadinin üstünde süzülen kartalı arkadan gösteriyor.
 - Kapsam: gerçek zamanlı 3B arazi, altı kuş, her kuşun ayrı yeri ve işi, tek elle uçuş, kamerasız oynama. Hayvan hikâyeleri motoruna dokunulmaz.
 - Dosyalar: `src/engine/flight.js`, `src/engine/flight3d.js` (yeni), oyun listeleri, on dil, testler.
+
+### 2026-12-29 | Claude (saatlik oyun konuşması) | HUP-320 | Başladı | Bütün oyunlarda gerçekçi, canlı görüntü
+
+- **Fuat'ın sözü:** "Oyun görüntüleri bu videolardaki gibi olmalı", ardından "Tüm oyunlar için kastettim". Dört video ekledi. Videolar başkalarınındır: siteye, depoya ve kapaklara girmez, kareleri kopyalanmaz.
+- **Videolardan alınan ölçü:**
+  1. Kamera oyuncunun arkasından ya da yanından gelir, ileri akar, dönüşte ve sıçrayışta yumuşakça gecikir.
+  2. Işık tek yönden, güneşten gelir. Nesnelerin gölgesi yere düşer, kenarları ışıkla parlar.
+  3. Kar, kaya, tüy, ahşap gibi yüzeyler gerçek dokuludur; düz renk ve kalın siyah çizgi yoktur.
+  4. Derinlik üç kattır: önde hızla geçen zemin, ortada oyun, arkada sisin içinde uzak dağ ya da orman.
+  5. Karakter bütün bedeniyle hareket eder: gövde esner, ayak yere basar, kuyruk ve kulak geriden gelir, bastığı yerden kar ya da toz kalkar.
+- **Masa ve bulmaca oyunlarında:** aynı ışık, gölge ve gerçek malzeme (ahşap, taş, kumaş, cam) kullanılır, arkada canlı bir yer olur. Okunması gereken yazı ve sayılar sade kalır.
+- **Sınır:** Videolar hazır film gibidir, oyun ise telefonda o an çizilir. Hedef olabildiğince yaklaşmaktır, bire bir aynı görüntü sözü verilmez. Oyun orta güçte telefonda akıcı kalmalı ve üç saniyede açılmalı (HUP-269).
+- Maskotun kendisi değişmez, yalnızca ışığı, gölgesi ve hareketi bu düzeye gelir.
+- **Claude yapacak:** ilk örnek Robot Konvoyu (`src/engine/snake.js`). Örnek oturunca saatlik turlar bir yeni oyun, bir var olan oyunun görüntüsü diye sırayla gider. Hayvan hikâyeleri, Kuş uçuşu ve 100 oyun konuşmasının oyunları kendi konuşmalarında aynı ölçüye bakar.
+- **ChatGPT'den istenen (önce Robot Konvoyu):**
+  - Karlı orman açıklığı için uzak manzara: 2048x1024 WebP, ufuk çizgisi ortada, güneş solda, insan ve yazı yok.
+  - Yukarıdan bakılan, yan yana döşenince eki belli olmayan 1024x1024 kar dokusu ve taş dokusu, içinde gölge olmadan.
+  - Saydam zeminli iki karlı çam ve iki karlı kaya, ışık soldan, 1024 piksel.
+  - Sonraki kapaklarda da bu ışık ve doku ölçüsü: düz renkli arka plan yerine gerçek bir yer.
+- **Rapor:** Fuat bütün oyunların videolardaki gibi gerçekçi görünmesini istedi; ilk örnek Robot Konvoyu olacak.
