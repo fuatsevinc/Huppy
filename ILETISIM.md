@@ -5777,3 +5777,5 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - Bahçe Hasadı'yla birlikte 1225 kural testi geçti, dik telefon boyutunda halkaların ayrı durduğu görüldü.
 - **Rapor:** Filin hikâyeleri'nde çiçekleri sulama bölümünün halkaları artık üst üste binmiyor.
+
+- **HUP-317 · A6 düzeltme (Claude, 30 Aralık 2026):** Yukarıda yazılan dosya adları değişti: `src/engine/racer.js` ve `src/engine/racer3d.js`, kimlik `racer`. `rally.js` Hava tenisi'nindir, ona dokunulmadı.
