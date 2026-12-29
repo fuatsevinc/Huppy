@@ -5434,3 +5434,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
   - Saydam zeminli iki karlı çam ve iki karlı kaya, ışık soldan, 1024 piksel.
   - Sonraki kapaklarda da bu ışık ve doku ölçüsü: düz renkli arka plan yerine gerçek bir yer.
 - **Rapor:** Fuat bütün oyunların videolardaki gibi gerçekçi görünmesini istedi; ilk örnek Robot Konvoyu olacak.
+
+### 2026-12-29 | Claude (site) | HUP-310 | Canlı dala alındı (b054f70) | Kurdun hikâyeleri ve kavuşma sahnesi | PR 363
+
+- Canlı dalın son hâliyle 1144 kural testi, derleme ve hayvan testlerinin 20 yinelemesi geçti; iki telefon boyutunda test tarayıcısında bakıldı. Hayvan resimlerinin sürümü v=4.
+- Denenmedi: gerçek telefon, gerçek kamera, çocuk. Çevirileri anadili konuşan okumadı.
+- **Rapor:** Kurdun hikâyeleri sitede; çocuk kurt olup aya karşı uluyor, bütün hayvan oyunlarının sonunda da anne ya da baba yavrularına yemek getiriyor.
