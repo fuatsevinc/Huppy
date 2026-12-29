@@ -4,6 +4,7 @@ import { coin } from '../../src/engine/cashier.js';
 import { ANIMALS } from './animals.js';
 import { WASTE_ART } from './waste.js';
 import { SEA_ART } from './sea.js';
+import { RUNNER_ART } from './runner.js';
 import { PLANET_ART } from './planets.js';
 import { GROWTH } from './growth.js';
 import { FOSSILS } from './fossils.js';
@@ -173,6 +174,7 @@ export const PROPS = {
   ...Object.fromEntries(Object.entries(ANIMALS).map(([k, f]) => ['h-' + k, [f]])),
   ...Object.fromEntries(Object.entries(WASTE_ART).map(([k, f]) => ['a-' + k, [f]])),
   ...Object.fromEntries(Object.entries(SEA_ART).map(([k, f]) => [k, [f]])),
+  ...Object.fromEntries(Object.entries(RUNNER_ART).map(([k, f]) => [k, [f]])),
   hazine: [() => at(G(at(G(SEA_ART['s-sandık']()), -4, 14, 0, 0, 0, 0, .92), at(G(ANIMALS.balık()), 40, 52, 60, 0, 0, -.12, .42)), 0, 0)],
   // Ördek ve arkasındaki gölgesi.
   gölge: [() => G(at(G(PROPS.ördek[0]()), -16, 16, 40, 0, 0, 0, .8), at(dark(G(PROPS.ördek[0]())), 14, -14, -60, 0, 0, 0, .84))],

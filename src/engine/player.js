@@ -82,6 +82,7 @@ import './depot.js';
 import { WILD } from './wild-animals.js';
 import './wild.js';
 import './brick.js';
+import './runner.js';
 import './sling.js';
 import './balloons.js';
 import './rain.js';

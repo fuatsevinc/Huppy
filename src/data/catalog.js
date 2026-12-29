@@ -78,6 +78,7 @@ import '../engine/checkers.js';
 import '../engine/chess.js';
 import '../engine/depot.js';
 import '../engine/wild.js';
+import '../engine/runner.js';
 import '../engine/brick.js';
 import '../engine/sling.js';
 import '../engine/balloons.js';
@@ -112,6 +113,7 @@ const CONTENT = {
   dodge: { slug: 'zipla-ve-egil', category: 'beden', color: '#0c94a6' },
   fight: { slug: 'yumruk-ve-tekme', category: 'beden', color: '#2a1f4a' },
   pose: { slug: 'poz-ver', category: 'beden', color: '#b14bff' },
+  runner: { slug: 'robot-kosusu', category: 'hizli', color: '#5a43c8' },
   sling: { slug: 'robot-sapani', category: 'hizli', color: '#e0561b' },
   brick: { slug: 'tugla-tuneli', category: 'hizli', color: '#c22a45' },
   pop: { slug: 'balon-patlat', category: 'hizli', color: '#1e7bff' },

@@ -1,5 +1,8 @@
 // Oyun kapakları. Alan 1200 x 800; kare kapakta SQUARE listesindeki bölüm kullanılır, sol alt köşe oyunun adına ayrılır.
 import { drawTruck } from '../../src/engine/depot.js';
+import '../../src/engine/runner.js';
+import { drawKukla } from '../../src/engine/kukla.js';
+import { bodyAt } from '../../src/engine/body.js';
 import { drawMan } from '../../src/engine/chess.js';
 import { drawBoard, drawPiece } from '../../src/engine/checkers.js';
 import { drawEye, drawWorld } from '../../src/engine/eyes.js';
@@ -26,7 +29,7 @@ import { PICTURES, paintPicture } from '../../src/engine/color.js';
 import { backdrop, drawItem } from '../../src/engine/differ.js';
 import { beast } from '../../src/engine/puppet.js';
 import { film } from '../../src/engine/foam.js';
-import { Game } from '../../src/engine/games.js';
+import { Game, artOf, loadSprites } from '../../src/engine/games.js';
 import '../../src/engine/slime.js';
 import { paintSlime } from '../../src/engine/slime-gl.js';
 import { THREE, V, G, at, render, cv, tube, bar, slab, box, ball, mat, blob, egg, TAU, rand, reseed, lerp, STUDIO } from './kit.js';
@@ -39,6 +42,7 @@ const notePic = new Image(); notePic.src = '/public/sprites/nota.webp'; await no
 const lab = await openHand('/public/', STAGES.slice(0, 1));
 const goods = Object.fromEntries(await Promise.all(['roket', 'ayi', 'araba', 'davul', 'saat', 'ordek', 'karpuz', 'futbol'].map(async n => { const i = new Image(); i.src = '/public/sprites/' + n + '.webp'; await i.decode(); return [n, i]; })));
 const bots = Object.fromEntries(await Promise.all(['sevinc', 'merhaba', 'tamam', 'dusun'].map(async n => { const i = new Image(); i.src = '/public/sprites/robot-' + n + '.webp'; await i.decode(); return [n, i]; })));
+await loadSprites('/public/', [...artOf('runner'), 'maskot-cocuk']);
 const disc = (r, h, m) => new THREE.Mesh(new THREE.CylinderGeometry(r, r, h, 96), m);
 export const W = 1200, H = 800;
 export const SQUARE = { treasure: [550, 800], brick: [650, 800], sling: [640, 800], sketch: [735, 800], kick: [650, 800], keeper: [660, 800], fight: [640, 800], ball: [610, 800], slice: [610, 800], pop: [640, 800], pong: [640, 800], wave: [600, 800], mole: [600, 800], catch: [600, 800] };
@@ -101,6 +105,11 @@ export const ART = {
       g: G(tube(path, 27, lime), at(ball(27, lime), 150, 500), at(ball(27, lime), 800, 350), hand('pinch', 985, 625, 440, -.02, true, { sleeve: '#ffcb2e', z: 60 })),
       fg(x) { soft(x, X, Y, 150, '#ff18e0'); soft(x, X, Y, 90, '#ff18e0'); x.fillStyle = '#fff'; x.beginPath(); x.arc(X, Y, 25, 0, 7); x.fill(); for (const [u, v, r] of [[470, 440, 22], [380, 600, 16], [470, 650, 24], [520, 380, 13]]) { x.beginPath(); for (let i = 0; i < 8; i++) { const q = i % 2 ? r * .25 : r, a = i / 8 * 6.283; x.lineTo(u + Math.cos(a) * q, v + Math.sin(a) * q); } x.fill(); } x.drawImage(bots.merhaba, 40, 550, 230, 230); } }; },
   // Robot Deposu: raf, sipariş yazan kamyon ve ürün taşıyan robot. Kapıdaki ürünler raftakilerle aynıdır.
+  // Robot koşusu: oyunun kendi yolu, önde zıplayan maskot.
+  runner: () => ({ wall: null, bg(x) {
+    const g = new Game('runner', 1200, 800, null, { touch: true, mode: 'klasik' }), Q = g.runner_ = g.runnerStart(); g.wait = 1; g.over = true; Q.d = 62; Q.lane = 9; g.runnerMan = () => {}; Q.rows = [{ at: 65.5, no: 9, what: ['r-kule', '', ''] }, { at: 71, no: 9, what: ['', '', 'r-kemer'] }, { at: 79, no: 9, what: ['r-kule', 'r-çit', ''] }];
+    Q.things = [[1, 64], [1, 65.6], [1, 67.2], [-1, 69], [-1, 71], [0, 74]].map(([lane, at]) => ({ kind: 'pil', lane, at, x: lane, y: .1 })); g.runnerDraw(x);
+    x.fillStyle = '#1c143066'; x.beginPath(); x.ellipse(600, 742, 150, 26, 0, 0, 7); x.fill(); drawKukla(x, bodyAt({ ar: 120, fr: 150, al: 60, fl: 105, tr: 62, sr: -38, tl: 24, sl: -30 }, 600, 470, 560), 560, { face: 'sevinc', tilt: .1 }); }, g: G() }),
   depot: () => ({ wall: null, bg(x) {
     const g = x.createLinearGradient(0, 0, 0, 800); g.addColorStop(0, '#3a4a8c'); g.addColorStop(.7, '#6d8fd0'); g.addColorStop(.71, '#6d7288'); g.addColorStop(1, '#4c5066'); x.fillStyle = g; x.fillRect(0, 0, 1200, 800);
     x.lineWidth = 10; x.strokeStyle = '#1c1430'; x.fillStyle = '#e9d2a8'; x.beginPath(); x.roundRect(120, 50, 960, 330, 20); x.fill(); x.stroke(); for (const y of [195, 362]) { x.fillStyle = '#b5733c'; x.beginPath(); x.roundRect(100, y, 1000, 26, 8); x.fill(); x.stroke(); }
