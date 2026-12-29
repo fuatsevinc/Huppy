@@ -87,6 +87,7 @@ import './brick.js';
 import './runner.js';
 import './copter.js';
 import './isles.js';
+import './hedge.js';
 import './sling.js';
 import './balloons.js';
 import './rain.js';
