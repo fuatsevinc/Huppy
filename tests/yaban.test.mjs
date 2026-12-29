@@ -17,6 +17,7 @@ function brain(g, me) {
   const Q = g.wild_, { W, H } = g, S = g.wildStory(), low = H * .7; if (Q.phase === 'yeniden') return { x: W / 2, y: low };
   if (Q.phase !== 'oyna') { const n = g.wildCard().next; return Q.t > .8 ? { x: n.x, y: n.y, tap: true } : { x: W / 2, y: low }; }
   if (S.kind === 'ulu') return { x: W * .8, y: H * (.72 - .42 * (Q.notes?.[0]?.v ?? .5)) };
+  if (S.kind === 'sula') return g.wildTargets().sort((a, b) => b.o.wet - a.o.wet)[0] || { x: W / 2, y: low };
   if (S.kind === 'kukre') return { x: W / 2, y: Q.breath >= 1 && Q.things.some(o => o.k === 'foe' && !o.done) && Q.things.every(o => o.done || o.z < ROAR - 1) ? H * .2 : low };
   if (STILL.has(S.kind)) { const all = g.wildTargets().sort((a, b) => a.o.z - b.o.z), a = Q.scent ? null : S.kind === 'kaz' ? all.find(t => t.o.good) : all[0]; return a ? { x: a.x, y: a.y, tap: true } : { x: W / 2, y: H * .1 }; }
   if (Q.watch) return me.last || { x: W / 2, y: low };
@@ -39,7 +40,7 @@ test('her hikâye iki yolla ve iki ekranda bitirilir', () => quiet(() => {
   }
 }));
 test('hiçbir şey yapmayan oyuncu canını yitirir ama yalnızca o hikâye yeniden başlar, ilk hikâyede can gitmez', () => quiet(() => {
-  for (const id of WILD) for (const s of ANIMALS[id].stories) { if (['topla', 'saklan', 'kaz', 'kur', 'yakala', 'balik', 'ulu'].includes(s.kind)) continue; const g = start(id, s.id, true); let again = false; for (let i = 0; i < 120 * 60 && !again; i++) { g.update(DT, []); again = g.wild_.phase === 'yeniden'; } assert.ok(again, `${id} ${s.id}`); for (let i = 0; i < 180; i++) g.update(DT, []); assert.equal(g.mode.id, s.id); assert.equal(g.wild_.phase, 'oyna'); assert.equal(g.lives, 3); assert.ok(!g.over); }
+  for (const id of WILD) for (const s of ANIMALS[id].stories) { if (['topla', 'saklan', 'kaz', 'kur', 'yakala', 'balik', 'ulu', 'sula'].includes(s.kind)) continue; const g = start(id, s.id, true); let again = false; for (let i = 0; i < 120 * 60 && !again; i++) { g.update(DT, []); again = g.wild_.phase === 'yeniden'; } assert.ok(again, `${id} ${s.id}`); for (let i = 0; i < 180; i++) g.update(DT, []); assert.equal(g.mode.id, s.id); assert.equal(g.wild_.phase, 'oyna'); assert.equal(g.lives, 3); assert.ok(!g.over); }
   const g = start(WILD[0], '1-1', true); for (let i = 0; i < 90 * 60 && g.mode.id === '1-1'; i++) { g.update(DT, []); if (g.mode.id === '1-1') assert.equal(g.lives, 3); }
 }));
 test('yeni hikâyenin ve yeniden başlamanın ilk anında hız bir sayıdır, yoksa koşan hayvan ekrandan silinir', () => quiet(() => {
@@ -57,7 +58,7 @@ test('ilk hikâyeler tehlikesiz yolu hep bırakır, yıldızlara ulaşılır', (
 test('on dilde her hikâyenin adı, başlangıcı ve sonu var', async () => {
   for (const id of WILD) {
     const all = (await import(`../src/i18n/yaban/${ANIMALS[id].file}.js`)).default, ids = ANIMALS[id].stories.map(s => s.id); assert.equal(ids.length, 10); assert.deepEqual(GAMES.find(g => g.id === id).modes.map(m => m.id), ids); assert.deepEqual(ids, ['1-1', '1-2', '1-3', '1-4', '1-5', '2-1', '2-2', '2-3', '2-4', '2-5']); assert.deepEqual(Object.keys(all), LANGS);
-    for (const l of LANGS) { const t = (await import(`../src/i18n/diller/${l}.js`)).default; assert.deepEqual(Object.keys(t.play.versions[id]), ids); assert.deepEqual(Object.keys(all[l]), ids); for (const k of ids) { assert.ok(t.play.versions[id][k].startsWith(k + ' ')); assert.equal(all[l][k].length, 2); for (const w of all[l][k]) assert.ok(w.length > 15 && w.length < 190, `${l} ${k}`); } for (const k of ['wildAgain', 'wildStill', 'wildSmell', 'wildWhere', 'wildJump', 'wildTracks', 'wildHear', 'wildPounce', 'wildLight', 'wildCurl', 'wildPack', 'wildTail', 'wildRoar', ...KINDS.map(k => 'wild_' + k), ...ANIMALS[id].stories.map(s => s.how).filter(Boolean)]) assert.match(t.play[k], /\S/, l + k); }
+    for (const l of LANGS) { const t = (await import(`../src/i18n/diller/${l}.js`)).default; assert.deepEqual(Object.keys(t.play.versions[id]), ids); assert.deepEqual(Object.keys(all[l]), ids); for (const k of ids) { assert.ok(t.play.versions[id][k].startsWith(k + ' ')); assert.equal(all[l][k].length, 2); for (const w of all[l][k]) assert.ok(w.length > 15 && w.length < 190, `${l} ${k}`); } for (const k of ['wildAgain', 'wildStill', 'wildSmell', 'wildWhere', 'wildJump', 'wildTracks', 'wildHear', 'wildPounce', 'wildLight', 'wildCurl', 'wildPack', 'wildTail', 'wildRoar', 'wildSpray', 'wildMum', ...KINDS.map(k => 'wild_' + k), ...ANIMALS[id].stories.map(s => s.how).filter(Boolean)]) assert.match(t.play[k], /\S/, l + k); }
   }
 });
 test('çekirge: zıplamadan yakalanmaz, kaçırınca can gitmez, aynı yolda zıplayınca yakalanır', () => quiet(() => {
