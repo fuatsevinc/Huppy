@@ -121,7 +121,8 @@ Object.assign(Game.prototype, {
     x.save(); x.lineCap = x.lineJoin = 'round'; const m = S * .022, home = new Map(Q.bots.map(b => [Q.grid[b.i], b]));
     // Kamerada tahta yarı saydamdır, oyuncu arkada kendini görür. Üst üste binen parçalar ayrı ayrı saydamlaşmasın diye tahta önce ayrı tuvale çizilir.
     // O tuval yalnızca tahta değişince yeniden çizilir; telefonda el takibine daha çok süre kalır.
-    const see = flying ? .35 : this.touch ? 1 : .6, main = x, key = Q.phase === 'open' ? '' : [Q.round, Q.bots.length, W, H].join(), kept = see < 1 && key && this.sheetKey === key; this.sheetKey = key; if (see < 1 && !kept) { const c = this.sheet ||= document.createElement('canvas'); if (c.width !== W || c.height !== H) { c.width = W; c.height = H; } x = c.getContext('2d'); x.clearRect(0, 0, W, H); }
+    // Kamerasız oyunda tahta doğrudan çizilir; anahtar yalnızca o tuval çizilince yazılır, yoksa robotlar uçarken olmayan tuval aranır.
+    const see = flying ? .35 : this.touch ? 1 : .6, main = x, key = Q.phase === 'open' ? '' : [Q.round, Q.bots.length, W, H].join(), kept = see < 1 && key && this.sheetKey === key; if (see < 1) this.sheetKey = key; if (see < 1 && !kept) { const c = this.sheet ||= document.createElement('canvas'); if (c.width !== W || c.height !== H) { c.width = W; c.height = H; } x = c.getContext('2d'); x.clearRect(0, 0, W, H); }
     if (!kept) { x.fillStyle = '#0005'; x.beginPath(); x.roundRect(P.x - m, P.y - m + S * .02, S + m * 2, S + m * 2, S * .05); x.fill(); x.fillStyle = INK; x.beginPath(); x.roundRect(P.x - m, P.y - m, S + m * 2, S + m * 2, S * .05); x.fill(); }
     if (!kept) for (let i = 0; i < n * n; i++) {
       const c = i % n, r = i / n | 0, X = P.x + c * s, Y = P.y + r * s, open = Q.phase === 'open' ? clamp(Q.t * 4 - (c + r) / n, 0, 1) : 1, g = s * .035; if (!open) continue; const lit = home.get(Q.grid[i]), k = s * open, o = (s - k) / 2;
