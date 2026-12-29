@@ -10,10 +10,11 @@ const TAU = Math.PI * 2, clamp = (v, a, b) => Math.min(b, Math.max(a, v)), ease 
 const SUN = new Vector3(-.80, .50, -.34).normalize(), MAX = 44, PUFFS = 150;
 // kis-yan.webp içindeki yerler: x, y, en, boy (tools/doga/paket.py yazar).
 const TREES = [[8, 196, 464, 820], [488, 472, 464, 544], [968, 28, 464, 988]], ROCKS = [[1518, 8, 452, 496], [1448, 608, 592, 408]], ATLAS = [2048, 1024];
-const image = src => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => no(new Error('resim yok: ' + src)); i.src = src; });
-const paint = (w, h, f) => { const c = document.createElement('canvas'); c.width = w; c.height = h; f(c.getContext('2d'), c); const t = new CanvasTexture(c); t.colorSpace = SRGBColorSpace; t.anisotropy = 4; return t; };
+export const image = src => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => no(new Error('resim yok: ' + src)); i.src = src; });
+export const paint = (w, h, f) => { const c = document.createElement('canvas'); c.width = w; c.height = h; f(c.getContext('2d'), c); const t = new CanvasTexture(c); t.colorSpace = SRGBColorSpace; t.anisotropy = 4; return t; };
 
-export async function open(root) { const [side, far] = await Promise.all(['kis-yan', 'kis-dag'].map(n => image(`${root}doga/${n}.webp?v=1`))); return new Winter(side, far); }
+export const winterArt = root => Promise.all(['kis-yan', 'kis-dag'].map(n => image(`${root}doga/${n}.webp?v=1`)));
+export async function open(root) { return new Winter(...await winterArt(root)); }
 
 // Kar dokusu: r, g eğim, b pul pul parıltı. Kenarları birbirini tutar.
 function snowTex() {
@@ -26,12 +27,13 @@ const tint = (g, c) => { c = new Color(c); const n = g.attributes.position.count
 const at = (g, x, y, z) => g.translate(x, y, z);
 
 export class Winter {
-  constructor(side, far) {
+  // all: false ise yalnızca ışık, kar, gökyüzü, savrulan ve yağan kar kurulur (başka karlı oyunlar buradan türer).
+  constructor(side, far, all = true) {
     const r = this.r = new WebGLRenderer({ antialias: true, powerPreference: 'high-performance' }); r.shadowMap.enabled = true; r.shadowMap.type = PCFSoftShadowMap; r.toneMapping = NeutralToneMapping; r.toneMappingExposure = .78;
     this.s = new Scene(); this.cam = new PerspectiveCamera(46, 1, 1, 900); this.scale = 1; this.slow = 0; this.o = new Object3D(); this.head = { x: 0, z: 0, yaw: 0, roll: 0, v: 0 }; this.lean = 0; this.eye = null; this.puffs = Array.from({ length: PUFFS }, () => ({ age: 9, life: 1 })); this.puff = 0;
     const wrap = (img, srgb = true) => { const t = new Texture(img); if (srgb) t.colorSpace = SRGBColorSpace; t.anisotropy = 8; t.minFilter = LinearMipmapLinearFilter; t.needsUpdate = true; return t; }; this.side = wrap(side); this.far = wrap(far);
-    this.light(); this.snow(); this.backdrop(); this.minis(); this.crates(); this.rings(); this.dust(); this.flakes();
-    this.bot = new Robot(); this.s.add(this.bot.root); this.star = new Mesh(star(1.5, .55), new MeshPhysicalMaterial({ color: '#ffb914', metalness: .25, roughness: .22, clearcoat: 1, emissive: '#ff9a00', emissiveIntensity: .55 })); this.star.castShadow = true; this.s.add(this.star);
+    this.light(); this.snow(); this.backdrop(); this.dust(); this.flakes(); this.bot = new Robot(); this.s.add(this.bot.root); if (!all) return;
+    this.minis(); this.crates(); this.rings(); this.star = new Mesh(star(1.5, .55), new MeshPhysicalMaterial({ color: '#ffb914', metalness: .25, roughness: .22, clearcoat: 1, emissive: '#ff9a00', emissiveIntensity: .55 })); this.star.castShadow = true; this.s.add(this.star);
   }
   light() {
     // Parlak nesnelerde görünen çevre: mavi gök, beyaz kar, solda güneş.
@@ -57,10 +59,14 @@ export class Winter {
   // Alanın biçimine göre kurulanlar: yer, çit, ağaçlar, kayalar, gölge alanı, kamera açısı.
   build(P, W, H, touch, mode) {
     const key = [W, H, P.w | 0, P.h | 0, touch, mode].join(); if (key === this.key) return; this.key = key; this.P = P; const w = this.w = P.w / P.r, d = this.d = P.h / P.r; this.calm = mode === 'sakin'; this.W = W; this.H = H; this.u.size.value.set(w, d); this.eye = null;
-    const GX = 150, GZ = 110, g = new PlaneGeometry(w + 110, d + 74, GX, GZ).rotateX(-Math.PI / 2).translate(0, 0, -d / 2 - 12), p = g.attributes.position; for (let i = 0; i < p.count; i++) p.setY(i, this.land(p.getX(i), p.getZ(i))); g.computeVertexNormals(); this.ground.geometry.dispose(); this.ground.geometry = g;
+    this.soil();
     this.tx.globalCompositeOperation = 'source-over'; this.tx.fillStyle = '#000'; this.tx.fillRect(0, 0, 512, 512); this.last = null; this.mark.needsUpdate = true;
-    const S = this.sun, R = Math.hypot(w, d) / 2 + 5; S.target.position.set(0, 0, -d / 2); S.position.copy(S.target.position).addScaledVector(SUN, 80); Object.assign(S.shadow.camera, { left: -R, right: R, top: R * .72, bottom: -R * .72, near: 10, far: 170 }); S.shadow.camera.updateProjectionMatrix();
     this.frame(W, H, touch); this.place(0); this.near = touch ? 1 : clamp(1 + this.ground_(W / 2, H - Math.min(W, H) * .45).z / d, .3, 1); this.forest(); this.fence();
+  }
+  soil() {
+    const { w, d } = this;
+    const GX = 150, GZ = 110, g = new PlaneGeometry(w + 110, d + 74, GX, GZ).rotateX(-Math.PI / 2).translate(0, 0, -d / 2 - 12), p = g.attributes.position; for (let i = 0; i < p.count; i++) p.setY(i, this.land(p.getX(i), p.getZ(i))); g.computeVertexNormals(); this.ground.geometry.dispose(); this.ground.geometry = g;
+    const S = this.sun, R = Math.hypot(w, d) / 2 + 5; S.target.position.set(0, 0, -d / 2); S.position.copy(S.target.position).addScaledVector(SUN, 80); Object.assign(S.shadow.camera, { left: -R, right: R, top: R * .72, bottom: -R * .72, near: 10, far: 170 }); S.shadow.camera.updateProjectionMatrix();
   }
   // Kamera: alanın yakın kenarı ekranın altına, uzak kenarı yazıların altına gelir. Yakın kenardan ne kadarının göründüğü eğimi belirler.
   frame(W, H, touch) {
