@@ -1,5 +1,6 @@
-// Robot koşusu: maskot bulutların üstündeki üç şeritli yolda koşar. El sağa sola gidince şerit değişir, yukarı kalkınca zıplar, aşağı inince kayar.
+// Robot koşusu: maskot karlı dağ sırtındaki üç şeritli yolda koşar. El sağa sola gidince şerit değişir, yukarı kalkınca zıplar, aşağı inince kayar.
 // Klasik: üç can, gittikçe hızlanır. Bayrak: 400 metre sonunda bayrak. Sakin: yavaş, 60 saniye, can gitmez.
+// Görüntü üç boyutludur (runner3d.js). Cihaz onu açamazsa aşağıdaki düz çizim, bulutların üstündeki yol olarak sürer.
 // Dünya ölçüsü bir şeridin enidir ve bir metre sayılır. Şeritler -1, 0, 1. d: koşulan yol; yoldaki her şeyin yeri at, oyuncuya uzaklığı at - d'dir.
 import { GAMES, Game, SPRITES, sprite, hasSprite } from './games.js';
 import { T } from '../i18n/oyun.js';
@@ -11,7 +12,7 @@ export const RUNS = {
   bayrak: { v: [6.6, .11, 11], gap: [1.95, .013, 1.25], late: .12, busy: .65 },
   sakin: { v: [5.2, 0, 5.2], gap: [2.5, 0, 2.5], late: .22, busy: .35, soft: true },
 };
-GAMES.push({ id: 'runner', icon: 'pil', lives: 3, behind: true, art: ['kosu-arka', 'r-çit', 'r-kemer', 'r-kule', 'r-ada', 'mıknatıs'], modes: [{ id: 'klasik', stars: [60, 150, 300] }, { id: 'bayrak', how: 'runnerFlag', stars: [60, 100, 140] }, { id: 'sakin', how: 'runnerCalm', def: { lives: 0, time: 60, calm: true }, stars: [25, 50, 80] }] });
+GAMES.push({ id: 'runner', icon: 'pil', lives: 3, plain: true, load: root => import('./runner3d.js').then(m => m.open(root)), art: ['kosu-arka', 'r-çit', 'r-kemer', 'r-kule', 'r-ada', 'mıknatıs'], modes: [{ id: 'klasik', stars: [60, 150, 300] }, { id: 'bayrak', how: 'runnerFlag', stars: [60, 100, 140] }, { id: 'sakin', how: 'runnerCalm', def: { lives: 0, time: 60, calm: true }, stars: [25, 50, 80] }] });
 SPRITES.push('pil', 'r-çit', 'r-kemer', 'r-kule', 'r-ada', 'kosu-arka');
 
 // Bir engel sırası. from: önceki sıranın güvenli şeridi. safe şeridi her zaman tek hareketle geçilir ve en çok bir şerit uzaktadır.
@@ -88,9 +89,11 @@ Object.assign(Game.prototype, {
   // L: oyuncunun yanında bir şeridin eni. ground: ayağının bastığı yer, sky: ufuk.
   runnerPlace() { const { W, H } = this, tall = H > W, L = Math.min(W * .28, H * (tall ? .2 : .27)); return { L, ground: H * (tall ? .8 : .86), sky: H * (tall ? .36 : .33) }; },
   // Dünyadaki yer: x şerit, y yükseklik, z oyuncuya uzaklık. Yol uzakta hafifçe kıvrılır.
-  runnerPoint(x, y, z, P = this.runnerPlace()) { const s = 4.4 / (4.4 + Math.max(z, -3)), far = 1 - s, turn = this.runner_ ? Math.sin(this.runner_.d / 47) * 1.5 : 0; return { x: this.W / 2 + (x * s + turn * far * far) * P.L, y: P.sky + (P.ground - P.sky) * s - y * s * P.L, s }; },
-  runnerDraw(x) {
-    const Q = this.runner_ ||= this.runnerStart(), P = this.runnerPlace(), { L } = P; x.save(); this.runnerSky(x, Q, P); this.runnerRoad(x, Q, P); this.handsBehind?.(x);   // el yolun üstünde, robotun ve engellerin arkasında
+  runnerPoint(x, y, z, P) { if (!P && this.deep_) return this.view.scene.point(x, y, z, this.W, this.H); P ||= this.runnerPlace(); const s = 4.4 / (4.4 + Math.max(z, -3)), far = 1 - s, turn = this.runner_ ? Math.sin(this.runner_.d / 47) * 1.5 : 0; return { x: this.W / 2 + (x * s + turn * far * far) * P.L, y: P.sky + (P.ground - P.sky) * s - y * s * P.L, s }; },
+  runnerDraw(x, dt = .016) {
+    const Q = this.runner_ ||= this.runnerStart(), P = this.runnerPlace(), { L } = P, { W, H } = this, stand = !this.t || Q.v < .8, art = this.view?.scene?.render?.({ Q, W, H, t: this.clock, dt, high: Q.leap >= 0 ? leapAt(Q.leap) : 0, playing: !!this.t && !this.over && Q.v > 1, begun: !!this.t, stand, flag: this.mode?.id === 'bayrak' ? COURSE : 0, cheer: Q.end }); this.deep_ = !!art;
+    if (art) { x.save(); x.drawImage(art, 0, 0, W, H); if (!this.touch && this.view.frame) this.wildMirror(x); if (this.wait <= 0 && !this.over && !Q.end) this.runnerHint(x, Q, P); if (!this.over) this.runnerInfo(x, Q); x.restore(); return; }
+    x.save(); this.runnerSky(x, Q, P); this.runnerRoad(x, Q, P); this.handsBehind?.(x);   // el yolun üstünde, robotun ve engellerin arkasında
     const things = [], FAR = 32, add = (z, f) => { if (z < FAR && z > -2.6) things.push([z, f]); };
     for (const o of Q.rows) add(o.at - Q.d, z => o.what.forEach((w, i) => { if (w) this.runnerPut(x, w, i - 1, 0, z, w === 'r-kule' ? 1.18 : 1.12, P); }));
     for (const p of Q.things) add(p.at - Q.d, z => { const q = this.runnerPoint(p.x, 0, z, P); x.fillStyle = '#1c143040'; x.beginPath(); x.ellipse(q.x, q.y, L * .2 * q.s, L * .06 * q.s, 0, 0, TAU); x.fill(); const bob = .06 * Math.sin(this.clock * 5 + p.at); if (p.kind === 'kalkan') this.runnerBubble(x, this.runnerPoint(p.x, p.y + .5 + bob, z, P), L * .3 * q.s, true); else this.runnerPut(x, p.kind, p.x, p.y + .16 + bob, z, p.kind === 'pil' ? .52 : .7, P, p.kind === 'pil' ? Math.sin(this.clock * 3 + p.at) * .12 : 0); });
