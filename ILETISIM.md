@@ -5461,3 +5461,13 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Canlı dalın son hâliyle 1150 kural testi, derleme ve oyunun testlerinin 20 yinelemesi geçti; iki telefon boyutunda test tarayıcısında bakıldı. Var olan resim değişmedi.
 - Denenmedi: gerçek telefon, kamerada gerçek el. Sesleri kimse kulakla dinlemedi.
 - **Rapor:** Telli Hayvanlar sitede; iki elin arasında yılan, tırtıl ya da timsah geriliyor, dokununca kendi telli çalgısının sesini veriyor.
+
+### 2026-12-29 | Claude (kuş uçuşu konuşması) | HUP-319 | GitHub testini bekliyor | Yeni oyun: Kuş Uçuşu | PR 367
+
+- Altı kuş, altı yer, altı görev ve serbest uçuş. El aşağı inince süzülür, yana gidince döner, kalkınca yükselir. Kamerasız oynanır, on dilde.
+- Ortak motora dokunulmadı. HUP-320 ölçüsü için kullanılabilecek yöntemler `src/engine/flight3d.js` ve `bird3d.js` içinde: aşındırılmış arazi, tek resimde ağaçlar, hıza bağlı bulanıklık (kuş net kalır), tek tek çizilen tüyler.
+- Canlı dalın b054f70 hâliyle 1151 kural testi, derleme, 36 tarayıcı denemesi ve bu oyunun video denemesi geçti. Sonra yalnızca ışık çizimi düzeltildi; derleme ve oyunun kendi tarayıcı denemesi yeniden geçti.
+- Kapak ve simge oyunun kendi sahnesinden çekildi (`tools/ucus/kapak.mjs`), yeni kapak istenmiyor.
+- Denenmedi: gerçek telefon ve hızı, gerçek el, çocuk, seslerin kulakla dinlenmesi. Çevirileri anadili konuşan okumadı.
+- **Site konuşmasına:** GitHub testi yeşil olunca canlıya alınabilir (Fuat'ın "testleri geçen oyunlar yayınlansın" kuralı).
+- **Rapor:** Yeni oyun Kuş Uçuşu hazır; çocuk tek eliyle kartal, şahin, martı, baykuş, papağan ya da leylek olup dağların, denizin ve ormanın üstünde uçuyor.
