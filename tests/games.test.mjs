@@ -33,6 +33,7 @@ import { BEASTS, planFor as eyePlan, ROUNDS as EYE_ROUNDS, sceneFor as eyeScene,
 import { legal as damaLegal, play as damaPlay, robotTurn as damaRobot, RULES as DAMA_RULES, setup as damaSetup, turns as damaTurns } from '../src/engine/checkers.js';
 import { CONVOY, CRATES } from '../src/engine/snake.js';
 import { COURSE as RACE, newRow as runRow, RUNS } from '../src/engine/runner.js';
+import { FLIGHTS, FLOOR, TOP, newGap } from '../src/engine/copter.js';
 import { BIRDS, Land, project } from '../src/engine/flight.js';
 import { codeOf as depotCode, DEPOT, FIRST as FIRST_DEPOT, GOODS, newOrder as depotOrder } from '../src/engine/depot.js';
 import { keyOf as chessKey, legal as chessLegal, make as chessMake, robotMove as chessRobot, start as chessStart, verdict as chessEnd } from '../src/engine/chess-rules.js';
@@ -4713,4 +4714,33 @@ test('robot koşusu: telefonda kısa ya da uzun dokunuş, parmak kalkınca bir k
   for (const mouse of [false, true]) for (const n of [0, 5, 12]) for (const [x, want] of [[100, [-1, 0]], [640, [0, -1]], [1200, [1, 0]]]) {
     const g = new Game('runner', 1280, 720, null, { touch: true, mode: 'klasik' }), t = new Touch(), did = []; g.wait = 0; g.runnerDo = (...a) => did.push(a); const step = k => { while (k--) g.update(1 / 60, t.hands(g, 1 / 60)); }; step(2); t.press(1, x, 400, mouse); step(n); t.release(1); step(3); assert.deepEqual(did, [want], `${mouse} ${n} ${x}`);
   }
+});
+// --- Pervaneli robot ---
+// Yapay oyuncu: sıradaki aralığın ortasının biraz altına inince iter. by: 'dokun', 'tuş' ya da 'el' (kamera).
+const flyBot = (mode, by, { W = 1280, H = 720, secs = 60, idle = false } = {}) => {
+  const g = new Game('copter', W, H, null, { touch: by !== 'el', mode }), t = new Touch(), h = { id: 1, hs: 90, l: Array.from({ length: 21 }, () => ({ x: W / 2, y: H / 2 })), c: { x: W / 2, y: H / 2 } }; g.wait = 0; let cool = 0;
+  for (let i = 0; i < secs * 60 && !g.over; i++) {
+    const Q = g.copter_, o = Q?.gates.find(o => o.at > Q.d - 1), y = o && o.at - Q.d < 5 ? o.y : Math.min(6, Math.max(4, o?.y ?? 5)); cool -= 1 / 60;
+    if (Q && !idle && by !== 'el' && cool <= 0 && (!Q.go || Q.y < y - .35 && Q.vy < 1)) { cool = .12; if (by === 'tuş') { t.key(' ', true, g); t.key(' ', false, g); } else t.press(1, W / 2, H / 2); }
+    if (by === 'el') { h.c.y += ((.5 - (y - 5) / 15) * H - h.c.y) * .15; h.l.forEach(q => { q.y = h.c.y; }); } g.update(1 / 60, by === 'el' ? [h] : t.hands(g, 1 / 60)); t.release(1);
+  }
+  return g;
+};
+test('pervaneli robot: her aralık ekranın içinde kalır, daralır ama robotun sığacağından az olmaz', () => {
+  for (const R of Object.values(FLIGHTS)) for (let k = 0; k < 200; k++) { let from = 5; for (let no = 0; no < 60; no++) { const g = newGap(no, from, R); assert.ok(g.gap >= 3); assert.ok(g.y - g.gap / 2 > FLOOR && g.y + g.gap / 2 < TOP); assert.ok(Math.abs(g.y - from) <= R.step + 1e-9); from = g.y; } }
+});
+test('pervaneli robot: dikkatli oyuncu dokunarak, tuşla ve elle uçar, dik ve yatık ekranda', () => {
+  for (const by of ['dokun', 'tuş', 'el']) for (const mode of Object.keys(FLIGHTS)) for (const [W, H] of [[1280, 720], [720, 1280]]) { const g = flyBot(mode, by, { W, H, secs: 62 }); assert.ok(g.score >= g.stars[1], `${mode} ${by} ${W} ${g.score}`); }
+});
+test('pervaneli robot: hiç dokunulmazsa klasikte canlar biter, sakin sürüm süresi dolana kadar sürer', () => {
+  const g = flyBot('klasik', 'dokun', { idle: true }); assert.ok(g.over); assert.ok(g.lives <= 0); const one = flyBot('tek', 'dokun', { idle: true }); assert.ok(one.over && one.t < 12); const s = flyBot('sakin', 'dokun', { idle: true, secs: 70 }); assert.ok(s.over && s.t >= 59.9);
+});
+test('pervaneli robot: bir dokunuş bir kez iter, basılı tutmak yükseltmez; çarpınca kısa süre korunur', () => {
+  const g = new Game('copter', 1280, 720, null, { touch: true, mode: 'klasik' }), t = new Touch(); g.wait = 0; const step = n => { for (let i = 0; i < n; i++) g.update(1 / 60, t.hands(g, 1 / 60)); }; let n = 0; const push = g.copterPush; g.copterPush = function () { n++; push.call(this); };
+  step(5); assert.equal(g.copter_.go, false); t.press(1, 300, 300); step(30); assert.equal(n, 1); t.release(1); step(2); assert.equal(n, 1); t.key('ArrowUp', true, g); t.key('ArrowUp', true, g); assert.equal(n, 2); t.key('ArrowUp', false, g); t.key('ArrowLeft', true, g); assert.equal(n, 2);
+  g.copterHit(); assert.equal(g.lives, 2); g.copter_.y = FLOOR; step(2); assert.equal(g.lives, 2);
+});
+test('pervaneli robot: ekran dönünce uçuş sürer, on dilde sürüm yazıları var', async () => {
+  const g = flyBot('klasik', 'tuş', { secs: 12 }), t = g.turned(720, 1280, {}); assert.equal(t.copter_.d, g.copter_.d); assert.equal(t.score, g.score);
+  for (const l of LANGS) { const o = (await import(`../src/i18n/diller/${l}.js`)).default; assert.deepEqual(Object.keys(o.play.versions.copter), Object.keys(FLIGHTS), l); assert.ok(o.play.copterOne && o.play.copterCalm); }
 });
