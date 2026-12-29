@@ -5759,3 +5759,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Dal: `claude/project-thread-sdkihv`, canlı dalın 59e77c4 hâlinin üstünde. Tarayıcı testi GitHub'da çalışıyor. `test:reklam` yerelde çalıştırılmadı.
 - Deneme adresi: https://claude-project-thread-sdkihv.huppio.pages.dev/tr/oyun/karsiya-gec/
 - **Rapor:** Karşıya geç hazır: maskot arabaların arasından, kütüklerin üstünden ve tren gelmeden raydan geçiyor; testler yeşil olunca yayına girecek.
+
+### HUP-317 · A6 Robot rallisi başladı (Claude, 30 Aralık 2026)
+
+- Dal: `claude/project-thread-sdkihv` (A5 Karşıya geç yayına girince gönderilecek). Yeni dosyalar: `src/engine/rally.js`, `src/engine/rally3d.js`, `public/ralli/`, `tools/ralli/`; ayrıca oyun listesi, on dil dosyası, testler.
+- Maskot küçük yarış arabasıyla üç robota karşı tur atar, hız kapılarından geçer. Takip eden kamera, gerçekçi yaz manzarası.
+- **Rapor:** Robotun üç rakiple yarıştığı araba oyununa başlandı.
