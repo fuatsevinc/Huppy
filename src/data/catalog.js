@@ -77,6 +77,7 @@ import '../engine/eyes.js';
 import '../engine/checkers.js';
 import '../engine/chess.js';
 import '../engine/depot.js';
+import '../engine/snake.js';
 import '../engine/wild.js';
 import '../engine/brick.js';
 import '../engine/sling.js';
@@ -145,6 +146,7 @@ const CONTENT = {
   rabbit: { slug: 'tavsanin-hikayeleri', category: 'zihin', color: '#4f8f2f' },
   hedgehog: { slug: 'kirpinin-hikayeleri', category: 'zihin', color: '#5b3f86' },
   bear: { slug: 'ayinin-hikayeleri', category: 'zihin', color: '#7a4a26' },
+  snake: { slug: 'robot-konvoyu', category: 'zihin', color: '#16806f' },
   depot: { slug: 'robot-deposu', category: 'zihin', color: '#a5652f' },
   chess: { slug: 'satranc', category: 'zihin', color: '#2d4f86' },
   checkers: { slug: 'dama', category: 'zihin', color: '#a5633a' },
