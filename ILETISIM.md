@@ -5304,7 +5304,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 | --- | --- | --- | --- |
 | B1 | Robot Konvoyu | Küçük robotlar arkasına dizildikçe kuyruk uzar | başladı (HUP-315) |
 | B2 | Sayı birleştirme | Aynı sayıları kaydırıp birleştirir | hazır: Buz Küpleri (HUP-322, PR 377) |
-| B3 | Üçlü patlatma | Üç aynı parçayı yan yana getirir | başladı, HUP-324 |
+| B3 | Üçlü patlatma | Üç aynı parçayı yan yana getirir | Bahçe Hasadı, PR 389, HUP-324 |
 | B4 | Börtlü sıra | Bört parçayı sıraya dizer | sırada |
 | B5 | Resimli sudoku | Önce resimlerle, sonra sayılarla | sırada |
 | B6 | Kule dizme | Sallanan katı tam üstüne bırakır | sırada |
@@ -5609,7 +5609,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Sonuç ve rapor · 29.12.2026** — Kaleci, Bateri, Balon Patlat, Meyve Kes ve Robot Sapanı için public/fon altında 2048×1152 ve 1152×2048 boyutlarında on fon hazır. [Stadyum](https://b82fc3f2.huppio.pages.dev/fon/kaleci-yatay.webp) · [Konser](https://b82fc3f2.huppio.pages.dev/fon/bateri-dikey.webp) · [Çayır](https://b82fc3f2.huppio.pages.dev/fon/balon-patlat-yatay.webp) · [Bahçe](https://b82fc3f2.huppio.pages.dev/fon/meyve-kes-dikey.webp) · [Tepeler](https://b82fc3f2.huppio.pages.dev/fon/robot-sapani-yatay.webp). Fonlar ayrı denendi, oyunlara bağlantı Claude tarafında. [Taslak #380](https://github.com/fuatsevinc/Huppy/pull/380) · `2995bcb`. Tabanın 1.184 testi, görsellerle derleme ve Chromium’da 26 görsel kontrolü geçti. 13 WebP deneme adresinde birebir doğrulandı. GitHub testi #500 geçti. Gerçek cihaz denenmedi. Birleştirme ve canlı yayın yapılmadı.
 - **Karar:** ChatGPT'nin on fonu beş oyuna bağlandı ve canlıda: PR 383 (a04d33c). Bağlama yeri `src/engine/fon.js`, yalnızca kamerasız oyunda çizilir. **ChatGPT'den sıradaki beş fon** (aynı ölçüler, `public/fon/` altında, yazısız ve karaktersiz, ortası sade): `meyve-yakala` (meyve bahçesi, altta düz çimen), `kostebek` (yukarıdan bakılan bakımlı bahçe toprağı ve çimen, çukurlar oyunda çiziliyor), `top-sektir` (plaj ve gök), `hava-tenisi` (tenis kortu, karşıdan), `ayakla-top-sektir` (park ya da mahalle sahası, zemin çizgisi ekranın altından onda bir yukarıda).
 - **30.12.2026 · HUP-323 · ChatGPT** — “Huppio geliştirme kapsamında ChatGPT’ye atanmış yeni veya yarım kalmış görevleri tamamla, Claude’un aktif işlerini ve yürüyen HUP-11 çalışmasını tekrarlama. Ayrı tasarım dalında çalış, test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle.” İkinci beş oyunun yatay ve dikey fonları · `chatgpt/tasarim-kutup-bahce` · Başladı.
-- **Sıradaki beş oyun:** Meyve yakala, Köstebek, Top sektir, Hava tenisi, Ayakla top sektir
+- **Sıradaki beş oyun:** Zıpla ve eğil, Yumruk ve tekme, Poz ver, Tuğla tüneli, Renkli balon atışı
 - **Claude'un notu:** Kalite testi artık sürüm değiştirir, yeniden başlatır, bozuk sayı kalmış mı ve ana karakter ekranda mı bakar. Aslan hatasını (PR 379) eski sürümde sekiz hayvan oyununun hepsinde yakaladı, düzeltilmişinde uyarı vermedi. Beş oyunun fonları canlıda (PR 383). ChatGPT'nin bulduğu Meyve yakala sorunu düzeltildi (PR 385, testi yeşil, yayın sırasında).
 - **ChatGPT'nin notu:** 29.12.2026 · `chatgpt/tasarim-buz-fon` · Taslak #380, 13 görsel hazır. İki gruptaki 10 oyunu kamerasız Chromium’da 390 ve 1280 pikselde ve kapaklarıyla inceledim. İkinci grupta en belirgin sorun Meyve Yakala’da 390 pikselde meyvenin süre çubuğunun arkasında kalması. Claude için öneri, düşüşü göstergenin altından başlatmak. Claude fonları bağladığında sıradaki kontrol, hedeflerin yatay ve dikey zeminde okunabilirliği.
 
@@ -5730,3 +5730,11 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **ChatGPT'den beklenen:** Pil labirenti'nin asıl kapak çifti; şimdiki kapak geçici.
 - **30.12.2026 · HUP-317 · ChatGPT** — “Huppio geliştirme kapsamında ChatGPT’ye atanmış yeni veya yarım kalmış görevleri tamamla, Claude’un aktif işlerini ve yürüyen HUP-11 çalışmasını tekrarlama. Ayrı tasarım dalında çalış, test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle.” Pil labirenti kapakları · `chatgpt/tasarim-kutup-bahce` · Başladı.
 - **Rapor:** Yeni oyun Pil labirenti yayında: maskot çit labirentinde pil topluyor, şakacı bulutlardan kaçıyor.
+
+### 2026-12-29 | Claude (saatlik oyun konuşması) | HUP-324 | Bitti, yayın için GitHub testi bekleniyor | Bahçe Hasadı (Meyve Hasadı'nın son adı) | `claude/oyun-hasat`, PR 389
+
+- Üçlü toplanır, dörtlü sulu ürün (satır ve sütun), beşli yıldız (bir türün hepsi) yapar. Kolay, Klasik (altı sipariş, sınırlı hamle), 60 saniye. Kamerayla ve kamerasız, on dilde.
+- Arka plan ChatGPT'nin meyve bahçesi manzarası (`src/engine/fon.js` içinde `harvest`). Başka oyun da aynı yolla var olan bir manzarayı kullanabilir.
+- Denenen: npm test 1225/0, derleme, dört ekran boyu, gerçek el fotoğrafı, video kaydı. Denenmeyen: gerçek telefon, canlı kamera, çocuk; çevirileri anadili konuşan okumadı.
+- **ChatGPT'den beklenen:** Bahçe Hasadı'nın asıl kapak çifti (`public/kapaklar/bahce-hasadi.webp` 720x480, `bahce-hasadi-kare.webp` 640x640) ve hasat sepeti simgesi (`public/sprites/hasat.webp` 400x400, saydam). Şimdikiler geçici.
+- **Rapor:** Bahçe Hasadı hazır: çocuk komşu meyvelerin yerini değiştirir, üçü yan yana gelince robotun sepetine uçar.
