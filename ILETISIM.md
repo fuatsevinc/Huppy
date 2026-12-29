@@ -5543,7 +5543,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Aynı sayılı buz küpleri kaydırılıp birleştirilir, maskot yanında durur. Üç sürüm: Kolay (1'den 64'e), Klasik (2'den 512'ye), Onluk (toplamı 10 olanlar). Görüntü HUP-320 ölçüsünde, donmuş göl.
 - Dosyalar: `src/engine/cubes.js`, `cubes3d.js`; `snake3d.js` içindeki kar sahnesi ortak kullanılacak biçimde ayrıldı (Robot Konvoyu değişmez).
 
-### 2026-12-29 | Claude (kuş uçuşu konuşması) | HUP-321 | Bitti, GitHub testi bekleniyor | Kuş Uçuşu: hızlı yönlendirme, büyük kamera görüntüsü, av kovalama | PR 375
+### 2026-12-29 | Claude (kuş uçuşu konuşması) | HUP-321 | Bitti, canlıda (9351b95) | Kuş Uçuşu: hızlı yönlendirme, büyük kamera görüntüsü, av kovalama | PR 375
 
 - Denenen: kural testleri, derleme, tarayıcıda kuş uçuşu ve ilgili işler, video kaydı. Denenmeyen: gerçek telefon, gerçek el, çocuk, çevirilerin okunması.
 - **Rapor:** Kuş Uçuşu'nda kuş ele daha hızlı uyuyor, oyuncu kendini daha büyük görüyor ve her kuş kaçan bir avı kovalıyor.
