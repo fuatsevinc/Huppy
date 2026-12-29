@@ -18,6 +18,8 @@ const AIR = {
   vadi: { far: 'geyik-uzak', ground: 'zemin-cayir', leaf: 'yaprakli-bahar', fog: [.90, .74, .58], sun: [1, .80, .46], len: 54, light: [1.16, 1.04, .84], fall: 3, moss: 1, rays: .4 },
   sis: { far: 'geyik-uzak', ground: 'zemin-bahar', leaf: 'yaprakli-bahar', fog: [.80, .82, .80], sun: [1, .93, .78], len: 13, light: [.98, 1.0, .96], fall: 3, moss: 1, rays: .15, haze: .85 },
   savan: { far: 'aslan-uzak', ground: 'zemin-savan', leaf: 'yaprakli-savan', fog: [.93, .76, .50], sun: [1, .80, .44], len: 66, light: [1.16, 1.02, .80], fall: 4, moss: 0, rays: .3 },
+  bozkir: { far: 'fil-uzak', ground: 'zemin-savan', leaf: 'yaprakli-savan', fog: [.88, .74, .54], sun: [1, .84, .52], len: 70, light: [1.12, 1.02, .86], fall: 4, moss: 0, rays: .3 },
+  savantoz: { far: 'aslan-uzak', ground: 'zemin-savan', leaf: 'yaprakli-savan', fog: [.80, .60, .36], sun: [1, .82, .52], len: 11, light: [1.06, .92, .72], fall: 4, moss: 0, rays: .35 },
   savangece: { far: 'aslan-uzak', ground: 'zemin-savan', leaf: 'yaprakli-savan', fog: [.10, .15, .25], sun: [.36, .47, .66], len: 48, light: [.46, .56, .80], fall: 4, moss: 0, rays: .2, dye: [.12, .19, .35], moon: 1, veil: '#0a1638', lift: 1.08 },
   savanyagmur: { far: 'uzak-firtina', ground: 'zemin-savan', leaf: 'yaprakli-savan', fog: [.36, .36, .37], sun: [.46, .46, .5], len: 34, light: [.60, .60, .64], fall: 1, moss: 0, rays: 0 },
   safak: { far: 'tavsan-uzak', ground: 'zemin-cayir', leaf: 'yaprakli-bahar', fog: [.90, .72, .62], sun: [1, .82, .52], len: 62, light: [1.16, 1.06, .86], fall: 3, moss: 1, rays: .35 },
@@ -41,7 +43,7 @@ const image = url => new Promise((ok, no) => { const i = new Image(); i.onload =
 const tex = (i, wrap) => { const t = new Texture(i); t.colorSpace = NoColorSpace; t.minFilter = LinearMipmapLinearFilter; t.magFilter = LinearFilter; t.anisotropy = 4; if (wrap) t.wrapS = t.wrapT = RepeatWrapping; t.needsUpdate = true; return t; };
 
 export async function open(root, A) {
-  const meadow = A.stories.some(s => s.place === 'cayir'), at = n => image(`${root}yaban/${n}.webp?v=4`), names = [...new Set([...A.food, ...A.parts, ...A.trash, ...A.hunters, A.baby, A.behind, A.paw, A.home, A.low, A.rock, A.high, A.mound, A.treat, A.prey, A.hedge, A.fish, A.curl, ...A.stories.flatMap(s => s.foe || []), meadow && (A.tufts || 'otlar'), 'yaprak', ...[0, 1, 2, 3].map(i => `${A.hawk}-${i}`)])].filter(Boolean);
+  const meadow = A.stories.some(s => s.place === 'cayir'), at = n => image(`${root}yaban/${n}.webp?v=4`), names = [...new Set([...A.food, ...A.parts, ...A.trash, ...A.hunters, A.baby, A.behind, A.paw, A.home, A.low, A.rock, A.high, A.mound, A.treat, A.prey, A.hedge, A.fish, A.curl, A.spray, ...(A.thirsty || []), ...A.stories.flatMap(s => s.foe || []), meadow && (A.tufts || 'otlar'), 'yaprak', ...[0, 1, 2, 3].map(i => `${A.hawk}-${i}`)])].filter(Boolean);
   const sheet = {}, [bark, barkN, words, ...pics] = await Promise.all([at('kabuk'), at('kabuk-n'), import(`../i18n/yaban/${A.file}.js`).then(m => m.default), ...names.map(at)]);
   if (A.run) try { runs(pics_ => Object.assign(sheet, pics_), await at(`kos-${A.file}`)); } catch (e) { console.warn(e); }
   const all = { ...Object.fromEntries(names.map((n, i) => [n, pics[i]])), ...sheet }; const later = (n, put) => at(n).then(put).catch(e => console.warn(e)); if (A.run) later(`son-${A.file}`, i => slice(all, 'son-', i, 4, 2)); for (const n of [`${A.file}-yemek`, `${A.file}-kucak`]) later(n, i => { all[n] = i; });   // kavuşma sahnesinin resimleri oyunu bekletmez, arkadan gelir
@@ -187,6 +189,10 @@ class Wild {
       else if (o.k === 'foe') { const bird = o.y0 > 0, run = Math.abs(Math.sin(t * 7 + o.x0)) * .08; this.put(n++, bird ? `${A.hawk}-${Math.floor(t * 8) % 4}` : o.art, o.x, o.y + o.h / 2 + (o.fled ? 0 : run), z, o.h, { spin: bird ? .1 * Math.sin(t * 3) : Math.sin(t * 7 + o.x0) * .035, alpha: al * (1 - clamp((o.out || 0) / .9, 0, 1)), shade: bird ? .3 : .6 }); }
       else if (o.k === 'snap') { const run = Math.abs(Math.sin(t * 9 + o.x)) * .10; this.put(n++, o.art, o.x, o.h / 2 + run, z, o.h, { spin: Math.sin(t * 9) * .04, alpha: al * (1 - clamp((o.out || 0) / .9, 0, 1)), shade: .6 }); }
       else if (o.k === 'fish') { const v = o.vy / 3.4; this.put(n++, o.art, o.x, o.y + .45, z, .56, { spin: -Math.atan(v) * .8 + Math.sin(t * 17) * .10, alpha: o.out ? 1 - o.out / .5 : 1, tint: 1.1, shade: .35 }); }
+      else if (o.k === 'thirst') {   // susuz çiçek boynunu büker, sulanınca açar; çamurlu yavru yıkanınca parlar
+        const [dry, fresh] = A.thirsty, bath = S.who === 'yavru', grow = clamp((o.out || 0) / .45, 0, 1), pop = grow ? 1 + .22 * Math.sin(grow * Math.PI) : clamp(o.t * 3 + 1, 0, 1), end = 1 - clamp(((o.out || 0) - 1.5) / .5, 0, 1), sway = Math.sin(t * 1.7 + o.x) * .03 + (o.hit ? Math.sin(t * 30) * .02 : 0), hh = (bath ? 1.2 : o.done ? 2.0 : 1.5) * pop;
+        this.put(n++, bath ? A.baby : o.done ? fresh : dry, o.x, hh / 2, z, hh, { spin: sway, alpha: end * al, shade: .55, tint: bath ? .5 + .6 * (o.done ? 1 : o.wet) : o.done ? 1.15 : .84 });
+      }
       else if (o.k === 'mound') { this.put(n++, A.mound, o.x, .36, z, .78, { alpha: o.empty ? .5 : 1, shade: .35 }); if (o.open) this.put(n++, A.treat || A.food[0], o.x, .7 + .5 * Math.min(1, 1 - Q.pause), z - .1, A.treat ? .8 : .55, { shade: 0, tint: 1.15 }); }
     }
     if (this.runs && g.wildChase()) n = this.hero(n, g, Q, S, t);
@@ -195,8 +201,14 @@ class Wild {
     if (Q.watch) { const w = Q.watch, k = clamp(Math.min(w.t / .5, (3.4 - w.t) / .4), 0, 1); this.put(n++, w.art, w.side * (W > H ? 4.2 - k * 1.7 : 3.1 - k * 1.5), .5 * (S.foeH || 1.9), 7.2, S.foeH || 1.9, { alpha: k, shade: .6, spin: Math.sin(t * 1.5) * .02 }); }
     if ((S.kind === 'bul' || S.kind === 'son') && Q.finish) this.put(n++, A.baby, 0, .62, 3.2, 1.25, { alpha: clamp((Q.finish - g.clock) < .6 ? 1 : 0, 0, 1), shade: .6 });
     if (S.kind === 'balik') { ROCKS.forEach(([x, z, h, f]) => this.put(n++, A.rock, x, h * .32, z, h, { shade: .8, tint: f })); for (const i of [-1, 1]) this.put(n++, A.behind, i * (W > H ? 1.75 : .95), .42, 3.05, .84, { shade: .5, spin: Math.sin(t * 3 + i) * .03 }); }
-    if (S.kind === 'kuyruk') { const hop = this.runs ? 0 : Math.abs(Math.sin(t * 5.2)); this.put(n++, this.gallop(.4), Q.guide || 0, .78 + hop * .38, 5.2, 1.5, { shade: .6 - hop * .25, spin: Math.sin(t * 5.2) * .03, tint: 1.08 }); }
-    if (S.kind === 'ulu') for (const i of [-1, 0, 1]) { const up = (Q.answer ? .5 + .5 * Math.sin(t * 5 + i) : (Q.howl || 0)) * .07; this.put(n++, A.behind, i * (W > H ? 1.25 : .72), .46 + up / 2 + Math.abs(i) * .02, 3.5 - Math.abs(i) * .3, .92 + up, { shade: .55, spin: Math.sin(t * 1.4 + i * 2) * .025 }); }
+    if (S.kind === 'kuyruk') { const hop = this.runs ? 0 : Math.abs(Math.sin(t * 5.2)); this.put(n++, this.gallop(.4), Q.guide || 0, (A.mumH || 1.5) * .52 + hop * .38, A.mumH ? 6.4 : 5.2, A.mumH || 1.5, { shade: .6 - hop * .25, spin: Math.sin(t * 5.2) * .03, tint: 1.08 }); }
+    if (S.kind === 'ulu') for (const i of this.runs ? [-1, 1] : [-1, 0, 1]) { const up = (Q.answer ? .5 + .5 * Math.sin(t * 5 + i) : (Q.howl || 0)) * .07; this.put(n++, A.behind, i * (W > H ? 1.25 : .72), .46 + up / 2 + Math.abs(i) * .02, 3.5 - Math.abs(i) * .3, .92 + up, { shade: .55, spin: Math.sin(t * 1.4 + i * 2) * .025 }); }
+    if (A.spray && !g.wildChase()) { const [, y, z] = g.wildTrunk(), h = y - .02; this.put(n++, A.spray, 0, y - h / 2, z, h, { shade: .7, spin: clamp(((Q.aim?.x ?? W / 2) / W - .5) * .09, -.05, .05), tint: 1.05 }); }
+    // Yerinde durulan hikâyelerde hayvanın kendisi önde oturur: ele doğru döner, uzanınca sıçrar, kükreyince öne atılır.
+    if (this.runs && !A.spray && !g.wildChase() && Q.phase === 'oyna') {
+      const hand = (g.wildHands || []).find(q => !q.lost), to = Q.reach ? Q.reach.x : hand && !/ulu|kukre/.test(S.kind) ? (g.touch ? hand.l[8] : hand.c).x : W / 2, up = Q.reach ? Math.sin(Q.reach.t / .35 * Math.PI) : 0, call = S.kind === 'ulu' ? (Q.howl || 0) * .06 : 0, h = (W > H ? .74 : .7) + call;
+      this.me = (this.me || 0) + (clamp(to / W * 2 - 1, -1, 1) - (this.me || 0)) * .14; this.put(n++, A.behind, this.me * (W > H ? .5 : .2), h / 2 - .02 + up * .2, (S.kind === 'kaz' ? 1.95 : 2.2) + (Q.roar || 0) * .35, h, { shade: .7, spin: -this.me * .1 + Math.sin(t * 1.7) * .012, tint: 1.05 });
+    }
     if (S.kind === 'koru') for (const i of [-1, 1]) this.put(n++, A.behind, i * (W > H ? 1.5 : .85), .36, 3.3, .72, { shade: .5, spin: Math.sin(t * 3 + i) * .03 });
     for (; n < this.things.length; n++) this.things[n].c.visible = this.things[n].d.visible = false;
   }

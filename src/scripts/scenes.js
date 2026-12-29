@@ -68,6 +68,7 @@ export const scenes = {
   cubes: ['#4f9fdc','#173a78','robot-tamam robot-sevinc'],
   deer: ['#f0b070','#7a4a24','yaban-geyik'],
   lion: ['#ffcf6b','#b06f1c','yaban-aslan'],
+  elephant: ['#bfe3f2','#6f7f8c','yaban-fil'],
   snake: ['#2fa58c','#17456f','robot-tamam robot-sevinc'],
   isles: ['#4c93d9','#f6e3d2','ada robot-merhaba robot-sevinc pil'],
   copter: ['#3f86d6','#dcebfb','pervaneli pil dag-cam'],
@@ -453,6 +454,12 @@ export function paint(ctx, id, time, target) {
       const g=x.createLinearGradient(0,0,0,40); g.addColorStop(0,'#7cc7f2'); g.addColorStop(1,'#ffe9b8'); x.fillStyle=g; x.fillRect(0,0,100,62); oval('#fff3b080',76,13,11); oval('#fff6cf',76,13,6); x.fillStyle='#5f9f35'; x.beginPath(); x.moveTo(0,62); x.lineTo(0,34); x.quadraticCurveTo(25,25,52,33); x.quadraticCurveTo(78,26,100,34); x.lineTo(100,62); x.fill(); x.fillStyle='#8a6a3c'; x.beginPath(); x.moveTo(48,33); x.lineTo(52,33); x.lineTo(76,62); x.lineTo(24,62); x.fill();
       for(let i=0;i<14;i++) { const u=(time*.25+i/14)%1, s=i%2?1:-1, k=u*u, X=50+s*(5+(i%5)*3+k*(48+(i%5)*9)), Y=34+k*26, r=.6+k*4; x.globalAlpha=Math.min(1,u*5); line('#3c7a22',r*.35,X,Y+r*2,X,Y); for(let j=0;j<5;j++) oval(i%3?'#fff':'#f0432e',X+Math.cos(j*1.257)*r*.6,Y+Math.sin(j*1.257)*r*.6,r*.45); oval('#ffc93a',X,Y,r*.4); } x.globalAlpha=1;
       const hop=Math.abs(Math.sin(time*4)); draw('h-tavsan',50+Math.sin(time*1.3)*12,45-hop*9,32,Math.sin(time*4)*.06); break;
+    }
+    case 'elephant': {
+      // Yavru fil suyu kavisle ayçiçeğine sıkar, çiçek uzayıp açar.
+      const g=x.createLinearGradient(0,0,0,46); g.addColorStop(0,'#8fd0ee'); g.addColorStop(1,'#fdeec2'); x.fillStyle=g; x.fillRect(0,0,100,62); oval('#fff6d0',82,12,7); x.fillStyle='#d9b45a'; x.beginPath(); x.moveTo(0,48); x.quadraticCurveTo(50,43,100,49); x.lineTo(100,62); x.lineTo(0,62); x.fill();
+      const u=(time*.3)%1, k=Math.min(1,u*1.7), s=.55+.45*k, X=78, Y=53-24*s; line('#4c8a35',2.4,X,54,X,Y); line('#5a9c3f',3,X,50,X-7,46); line('#5a9c3f',3,X,46,X+7,42); for(let i=0;i<12;i++) { const a=i/12*6.283+time*.2; oval(k>.6?'#ffc420':'#c99a3a',X+Math.cos(a)*6*s,Y+Math.sin(a)*6*s,3*s,3*s); } oval('#5a3414',X,Y,4*s,4*s);
+      draw('yaban-fil',26,38+Math.sin(time*3)*.5,36); if(u<.75) for(let i=0;i<26;i++) { const v=(time*1.1+i/26)%1, px=38+v*38, py=26-Math.sin(v*Math.PI)*16+v*8; x.globalAlpha=.85; oval(i%3?'#e6f7ff':'#7cc9ee',px,py+Math.sin(i*5)*1.2,1.3,1.6); } x.globalAlpha=1; break;
     }
     case 'lion': {
       // Gün batımında kükreyen yavru aslan: ses halka halka yayılır, otlar sallanır.
