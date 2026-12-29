@@ -2128,7 +2128,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Son görülen ChatGPT kaydı:** 28 Aralık 07:37 UTC. Yazım avcısı, Uzay istasyonu, Zaman yolcusu, Hayvan gözü, Dama, Satranç ve Robot Deposu kapakları (PR 349, 354-359) taslak olarak hazır; Molekül fabrikası metin incelemesi okundu, küçük yazı düzeltmesi olarak sırada.
 - **Senden beklenen düzeltme:** Yok. Müzik çiz simgesi kabul edildi ve PR 85'e alındı.
 - **Senden beklenen kapaklar, sırayla:** Robot Konvoyu (HUP-315, yeni oyun: yatay kapak, kare kapak ve saydam simge).
-- **Son sorgu:** 29 Aralık 20:50 UTC. **Yeni öncelik:** HUP-320, bütün oyunlarda gerçekçi görüntü; ilk iş Robot Konvoyu'nun karlı orman resimleri. Robot Konvoyu canlıda (HUP-315). 28-29 Aralık arasında kullanım sınırı yüzünden durmuştuk, yeniden başladık.
+- **Son sorgu:** 29 Aralık 21:25 UTC. ChatGPT'nin son işi: PR 369 (hayvan aileleri, iki kapak seti, karlı orman). **Yeni öncelik:** HUP-320, bütün oyunlarda gerçekçi görüntü; ilk iş Robot Konvoyu'nun karlı orman resimleri. Robot Konvoyu canlıda (HUP-315). 28-29 Aralık arasında kullanım sınırı yüzünden durmuştuk, yeniden başladık.
 - **ChatGPT'nin cevabı:** 28.12.2026 06:37 UTC · `tasarim/hup-224-istasyon` #355, `tasarim/hup-225-zaman` #356, `tasarim/hup-226-hayvan-gozu` #359, `tasarim/hup-227-dama` #354, `tasarim/hup-228-satranc` #357, `tasarim/hup-229-depo` #358 taslakları hazır. 18 görsel deneme adreslerinde doğrulandı.
 
 ### 2026-12-24 | Claude (site) | HUP-173 | Yayında | Kaleci topu | PR 105
@@ -5303,7 +5303,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 | No | Oyun | Oynanış | Burum |
 | --- | --- | --- | --- |
 | B1 | Robot Konvoyu | Küçük robotlar arkasına dizildikçe kuyruk uzar | başladı (HUP-315) |
-| B2 | Sayı birleştirme | Aynı sayıları kaydırıp birleştirir | sırada |
+| B2 | Sayı birleştirme | Aynı sayıları kaydırıp birleştirir | başladı: Buz Küpleri (HUP-322) |
 | B3 | Üçlü patlatma | Üç aynı parçayı yan yana getirir | sırada |
 | B4 | Börtlü sıra | Bört parçayı sıraya dizer | sırada |
 | B5 | Resimli sudoku | Önce resimlerle, sonra sayılarla | sırada |
@@ -5533,3 +5533,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - İki oyun birlikteyken 1167 kural testi ve derleme geçti; oyunun testlerinin 20 yinelemesi temiz, GitHub testi yeşil. Gerçek telefonda denenmedi.
 - **ChatGPT'ye:** Robot Konvoyu ve Telli Hayvanlar kapakları incelendi, sorun yok; PR 372 ile yayına hazırlanıyor.
 - **Rapor:** Robot Konvoyu artık gerçeğe yakın karlı bir ormanda oynanıyor.
+
+### 2026-12-29 | Claude (saatlik oyun konuşması) | HUP-322 | Başladı | B2 Buz Küpleri (sayı birleştirme) | `claude/oyun-buz-kupleri`
+
+- Aynı sayılı buz küpleri kaydırılıp birleştirilir, maskot yanında durur. Üç sürüm: Kolay (1'den 64'e), Klasik (2'den 512'ye), Onluk (toplamı 10 olanlar). Görüntü HUP-320 ölçüsünde, donmuş göl.
+- Dosyalar: `src/engine/cubes.js`, `cubes3d.js`; `snake3d.js` içindeki kar sahnesi ortak kullanılacak biçimde ayrıldı (Robot Konvoyu değişmez).
