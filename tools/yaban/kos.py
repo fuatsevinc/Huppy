@@ -45,6 +45,29 @@ def body(o, ph=None):
     for i in range(n - 1): d = pts[i + 1] - pts[i]; p.append(bone(pts[i], pts[i + 1], t['r'][i], t['r'][i + 1], t['col'][min(i, len(t['col']) - 1)], t['fur'][min(i, len(t['fur']) - 1)], d / np.linalg.norm(d) + A([0, .1, -.15]), .05))
     if g('mane'): M = g('mane'); p += [ball(S0 + A([0, ny * long * .45, nz * .55 + nod * .5]), A([.27, .27, .30]) * M[1], M[0], M[2], (0, 1, .1), .10), ball(hd + A([0, .07, .0]), A([.235, .16, .24]) * M[1], M[3], M[2] * .8, (0, .8, .4), .08)]
     return p
+def hop(o, ph=None):
+    """Kanguru: iki ayağıyla birlikte zıplar, kalın kuyruğu gövdeyi dengeler. ph ilk üçte birinde yerdedir."""
+    g = lambda k, d=None: o.get(k, d); C, B, K, F = A(g('coat')), A(g('belly')), A(g('legs')), g('fur', .04); run = ph is not None; q = (ph or 0) % 1; D_ = .34; tall = .34 * (1 if g('gait', 1) > .5 else .32); far = 1 if g('gait', 1) > .5 else .5; air = q >= D_ if run else False; v = (q - D_) / (1 - D_) if air else 0; u = q / D_ if run and not air else 0; H_ = tall * 4 * v * (1 - v); dip = .11 * math.sin(math.pi * u); wave = math.sin(q * TAU - 1.2) if run else 0
+    P0 = A([0, .14, .66 + H_ - dip]); lean = .92 + (-.16 * math.sin(math.pi * v) + .10 * math.sin(math.pi * u) if run else 0); ax = A([0, -math.cos(lean), math.sin(lean)]); ch = P0 + ax * .52; hd = ch + A([0, -.20, .33 + .02 * wave])
+    p = [ball(P0 + A([0, .03, 0]), A([.255, .27, .27]), C, F, (0, .7, -.7), .14), bone(P0 + ax * .06, ch, .235, .165, C, F, (0, .7, -.7), .14), ball(P0 + ax * .22 + A([0, -.13, -.07]), A([.17, .16, .22]), B, F, (0, 0, -1), .08), ball(ch, A([.185, .17, .17]), C, F, (0, .7, -.7), .12), bone(ch + A([0, -.04, .06]), hd + A([0, .05, -.05]), .12, .088, C, F, (0, .3, -1), .10), ball(hd, A([.128, .155, .122]), C, F * .8, (0, 1, .1), .06), bone(hd + A([0, -.08, -.03]), hd + A([0, -.26, -.09]), .082, .050, C, F * .5, (0, 1, .1), .05)]
+    for s in (1, -1):   # uzun kulaklar, koşarken geriye yatar
+        tl, bk = .30, .10 + (.20 + .14 * wave if run else 0); d = A([math.sin(tl) * s, math.sin(bk), math.cos(tl)]); d /= np.linalg.norm(d); p.append(dict(ball(hd + A([.066 * s, .03, .07]) + d * .16, A([.062, .030, .185]), g('earback', C), F * .5, d, .03), rot=(-math.asin(d[1]), tl * s, 0)))
+    for s in (1, -1):   # kısa ön kollar göğse toplanır
+        a = ch + A([.155 * s, -.03, -.02]); e = a + A([.05 * s, .02 + .05 * (wave if run else 0), -.19]); w = e + A([-.03 * s, -.18, .03 + .04 * (wave if run else 0)]); p += [bone(a, e, .062, .045, C, F * .8, k=.05), bone(e, w, .042, .032, K, F * .5, k=.03), ball(w + A([0, -.03, -.01]), A([.036, .055, .034]), K, F * .3, k=.02)]
+    for s in (1, -1):   # arka bacak: kalça, diz, topuk, uzun ayak
+        lag = .02 * s if run else 0
+        if not run: ty, tz, a = -.20, .05, .25
+        elif air: k = smooth(min(1, max(0, v + lag))); ty, tz, a = -.32 * far + .66 * far * (1 - k) + .16 * math.sin(math.pi * v), .05 + H_ * .95 + .13 * math.sin(math.pi * v) * far, 1.25 * (1 - k) * far + .55 * math.sin(math.pi * v) + .08
+        else: ty, tz, a = (-.32 + .66 * u) * far, .05, .08 + 1.17 * far * u ** 1.6
+        h = P0 + A([.165 * s, -.02, -.02]); toe = A([.185 * s, .14 + ty, tz]); hock = toe + .36 * A([0, math.cos(a), math.sin(a)]); d = hock - h; L = np.linalg.norm(d)
+        if L > .78: m_ = d * (1 - .78 / L); hock = hock - m_; toe = toe - m_
+        kn = ik(h, hock, .38, .42, 1); mid = (h[1] + hock[1]) / 2
+        if kn[1] > mid: kn[1] = 2 * mid - kn[1]
+        kn[0] = .215 * s; p += [bone(h, kn, .185, .100, C, F * .9, k=.10), bone(kn, hock, .092, .050, C, F * .6, k=.05), bone(hock, toe, .050, .046, K, F * .4, k=.03), bone(toe, toe + A([0, -.13 * math.cos(a * .6), -.10 * max(0, math.sin(a * .6))]), .046, .028, K * .5, F * .2, k=.02)]
+    pts = [P0 + A([0, .16, .0])]; r = [.150, .125, .105, .085, .066, .045]; base = -.24 + (.26 * math.sin(q * TAU - 2.4) if run else 0)   # kuyruk: yere inerken kalkar, havada iner
+    for i in range(5): e = base + i * (.13 + (.07 * math.sin(q * TAU - 3.2 - i * .4) if run else 0)); pts.append(pts[-1] + .185 * A([.02 * (wave if run else 0), math.cos(e), math.sin(e)])); pts[-1][2] = max(pts[-1][2], .12)
+    for i in range(5): d = pts[i + 1] - pts[i]; p.append(bone(pts[i], pts[i + 1], r[i], r[i + 1], C if i < 4 else A(g('tip', C)), F, d / np.linalg.norm(d), .12))
+    return p
 def turn(a, b):   # a yönünü b yönüne çeviren dönme
     a, b = a / (np.linalg.norm(a) + 1e-9), b / (np.linalg.norm(b) + 1e-9); v = np.cross(a, b); c = a @ b; K_ = A([[0, -v[2], v[1]], [v[2], 0, -v[0]], [-v[1], v[0], 0]]); return np.eye(3) + K_ + K_ @ K_ / (1 + c + 1e-6)
 def moves(rest, pose):
@@ -84,11 +107,11 @@ def spin(M, W, V): out = sum(w[:, None] * (V @ m[0].T) for m, w in zip(M, W)); r
 def normal(parts, P, e=.01): N = np.stack([field(parts, P + d * e) - field(parts, P - d * e) for d in np.eye(3)], -1); return N / (np.linalg.norm(N, axis=1)[:, None] + 1e-9)
 class Runner:
     def __init__(s, o, count=70000, seed=3):
-        R = np.random.default_rng(seed); s.o = o; s.rest = body(o); v, f, n = surface(s.rest, .02); T = v[f]; ar = np.linalg.norm(np.cross(T[:, 1] - T[:, 0], T[:, 2] - T[:, 0]), axis=1); i = R.choice(len(f), count, p=ar / ar.sum()); a, b = R.random((2, count)); q = a + b > 1; a[q], b[q] = 1 - a[q], 1 - b[q]; t = T[i]; P = t[:, 0] + (t[:, 1] - t[:, 0]) * a[:, None] + (t[:, 2] - t[:, 0]) * b[:, None]
+        R = np.random.default_rng(seed); s.o = o; s.form = hop if o.get('hop') else body; s.rest = s.form(o); v, f, n = surface(s.rest, .02); T = v[f]; ar = np.linalg.norm(np.cross(T[:, 1] - T[:, 0], T[:, 2] - T[:, 0]), axis=1); i = R.choice(len(f), count, p=ar / ar.sum()); a, b = R.random((2, count)); q = a + b > 1; a[q], b[q] = 1 - a[q], 1 - b[q]; t = T[i]; P = t[:, 0] + (t[:, 1] - t[:, 0]) * a[:, None] + (t[:, 2] - t[:, 0]) * b[:, None]
         c, L, C = blend(s.rest, P); c = o['paint'](P, c, s.rest) if o.get('paint') else c; s.P, s.L = P, L * R.uniform(.75, 1.25, count); s.C = C / (np.linalg.norm(C, axis=1)[:, None] + 1e-6); s.W = weights(s.rest, P); s.J = R.normal(0, .13, (count, 3)) + np.stack([noise(P + k * 3.1, 23) for k in range(3)], -1) * .22
         s.col = np.clip(c * (1 + .24 * noise(P, 9)[:, None]) * R.uniform(.74, 1.24, (count, 1)), .004, .95); s.r = np.full(count, o.get('thick', .0032)) * R.uniform(.7, 1.2, count)
     def frame(s, ph):
-        pose = body(s.o, ph); M = moves(s.rest, pose); v, f, n = surface(pose, .02); col, _, _ = blend(pose, v); o = mesh('govde', v, f, np.clip(col * s.o.get('skin', .55), 0, 1), skin() if s.o.get('skin') else painted(.7))
+        pose = s.form(s.o, ph); M = moves(s.rest, pose); v, f, n = surface(pose, .02); col, _, _ = blend(pose, v); o = mesh('govde', v, f, np.clip(col * s.o.get('skin', .55), 0, 1), skin() if s.o.get('skin') else painted(.7))
         if s.o.get('skin'): (o or bpy.data.objects['govde']).data.attributes.new('yer', 'FLOAT_VECTOR', 'POINT').data.foreach_set('vector', uncarry(M, weights(pose, v), v).astype('f4').ravel())
         P = carry(M, s.W, s.P)
         for _ in range(3): N = normal(pose, P); P = P - N * field(pose, P)[:, None]
@@ -117,6 +140,7 @@ KINDS = {
   'tavsan': dict(coat=(.30, .205, .125), belly=(.74, .68, .60), legs=(.36, .26, .17), wide=.86, waist=.98, fat=1.08, long=.72, leg=.42, legw=1.0, skull=.165, ear=(.055, .36, .075, .16, .25), earback=(.24, .16, .10), snout=.11, fur=.07, head=(-.62, .24), off=(0, .02, .46, .54), reach=.42, lift=.30, gait=1.5, thigh=1.2, paw=1.15, sole=(.50, .42, .33), tail=dict(seg=.06, r=[.05, .07, .05], col=[WHITE], fur=[.07, .08], up=.8, wag=.4), paint=lambda P, c, R: c * (1 - .45 * fleck(P, 30, .0, 1.5))[:, None]),
   'sincap': dict(coat=(.36, .105, .022), belly=(.74, .66, .56), legs=(.30, .085, .02), wide=.74, waist=.84, long=.80, leg=.40, legw=.80, skull=.15, ear=(.045, .10, .085, .22, 0), snout=.12, fur=.055, head=(-.58, .22), off=(0, .04, .48, .56), reach=.40, lift=.28, gait=1.35, thigh=1.15, tail=dict(seg=.18, r=[.05, .10, .135, .145, .13, .07], col=[(.34, .09, .018)] * 5, fur=[.14, .19, .20, .20, .16], up=.35, curl=.18, wag=.7), paint=lambda P, c, R: back(P, c, .25)),
   'fil': dict(look=.62, coat=(.150, .135, .128), belly=(.175, .155, .145), legs=(.135, .121, .114), skin=1.0, wide=1.16, waist=1.10, fat=1.14, leg=.72, legw=1.9, thigh=1.1, skull=.25, headw=1.0, neck=.20, ear=(.27, .56, .17, 1.72, .42), earback=(.135, .120, .113), snout=.05, fur=.020, thick=.0010, trunk=1, head=(-.58, .34), paw=1.15, sole=(.20, .165, .145), off=(0, .5, .62, .12), reach=.27, lift=.20, gait=.55, zoom=1.30, lobe=1, tail=dict(seg=.13, r=[.040, .030, .024, .020, .026, .010], col=[(.14, .125, .118)] * 4 + [(.03, .025, .02)], fur=[.012, .012, .012, .02, .10], up=-1.15, curl=.02, wag=.9), paint=lambda P, c, R: c * (1 + .35 * noise(P, 5))[:, None]),
+  'kanguru': dict(hop=1, look=.68, zoom=1.36, coat=(.36, .165, .075), belly=(.62, .50, .38), legs=(.20, .10, .055), earback=(.27, .125, .06), tip=(.16, .075, .035), fur=.040, paint=lambda P, c, R: back(P, c * (1 - .25 * fleck(P, 26, .2, 2))[:, None], .22, 1.0)),
   'kirpi': dict(coat=(.30, .20, .12), belly=(.40, .29, .19), legs=(.12, .075, .05), wide=1.12, waist=1.16, fat=1.12, long=.66, leg=.26, legw=.72, skull=.15, ear=(.05, .055, .115, .6, 0), snout=.2, fur=.045, head=(-.62, .02), reach=.20, lift=.14, gait=.45, off=(0, .5, .5, 0), tail=dict(seg=.03, r=[.03, .02], col=[(.2, .13, .08)], fur=[.02], up=-.3), quill=1),
 }
 if __name__ == '__main__':
