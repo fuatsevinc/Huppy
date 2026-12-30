@@ -104,6 +104,7 @@ export const scenes = {
   bee: ['#ffe89a','#c98a08','yaban-ari'],
   octopus: ['#f2a58c','#7a2a3a','yaban-ahtapot'],
   snake: ['#2fa58c','#17456f','robot-tamam robot-sevinc'],
+  sprinkler: ['#35b8d8','#e6c07c','kule-bekcisi robot-merhaba pil'],
   shield: ['#6cc4f0','#5aa84a','bahce-kalkani robot-merhaba pil'],
   marble: ['#3a2f8f','#16808f','bilye-yolu robot-merhaba yildiz'],
   clump: ['#8fd36a','#2f9d6b','yapiskan-top robot-merhaba elma karpuz'],
@@ -706,6 +707,12 @@ export function paint(ctx, id, time, target) {
       if(t<meet){ const [a,b]=p(k); drawMini(x,a,b-Math.abs(Math.sin(time*4))*2,5.4,MINIS[7],{t:time,wave:true}); }
       x.beginPath(); for(let i=0;i<=n*4;i++){ const [a,b]=p(u0-i*.075); i?x.lineTo(a,b):x.moveTo(a,b); } x.lineJoin='round'; x.strokeStyle='#1c1430'; x.lineWidth=3.4; x.stroke(); x.strokeStyle='#5ff4ff'; x.lineWidth=1.5; x.stroke();
       for(let i=n;i>0;i--){ const [a,b]=p(u0-i*.3); drawMini(x,a,b,4.8,MINIS[i===5?7:i-1],{t:time+i}); } { const [a,b]=p(u0); draw(t>meet&&t<meet+1?'robot-sevinc':'robot-tamam',a,b-3,23); } break;
+    }
+    case 'sprinkler': {
+      // Balon yoldan gelir, fıskiyenin suyu her değdiğinde rengi değişir.
+      const u=(time*.30)%1, ball=(a,b,r,c)=>{ x.fillStyle=c; x.beginPath(); x.arc(a,b,r,0,7); x.fill(); }; x.fillStyle='#2bb3d6'; x.fillRect(0,0,100,34); x.strokeStyle='rgba(255,255,255,.85)'; x.lineWidth=2; for(let i=0;i<2;i++){ x.beginPath(); for(let q=0;q<=100;q+=5) x.lineTo(q,26+i*6+Math.sin(q*.13+time*1.5+i*2)*1.6); x.stroke(); } x.fillStyle='#ecc988'; x.fillRect(0,34,100,66); x.strokeStyle='#b98a55'; x.lineWidth=15; x.lineCap='round'; x.beginPath(); x.moveTo(-6,72); x.bezierCurveTo(28,52,40,96,106,76); x.stroke();
+      const bx=108-u*88, by=66+Math.sin(time*4)*1.5, n=u<.34?0:u<.52?1:u<.70?2:3, c=['#ffc21f','#35c65a','#2f8dff'][n]; if(n<3){ x.strokeStyle='#fff'; x.lineWidth=1; x.beginPath(); x.moveTo(bx,by); x.lineTo(bx+2,by+17); x.stroke(); x.fillStyle=c; x.beginPath(); x.ellipse(bx,by-6,9,10.5,0,0,7); x.fill(); x.fillStyle='rgba(255,255,255,.65)'; x.beginPath(); x.ellipse(bx-3,by-10,2,3.2,.5,0,7); x.fill(); } else if(u<.82) for(let i=0;i<7;i++) ball(108-.70*88+Math.cos(i*.9)*(u-.70)*150,60+Math.sin(i*.9)*(u-.70)*150,2,'#2f8dff');
+      if(u>.22&&u<.72) for(let i=0;i<5;i++){ const k=(time*2.2+i/5)%1; ball(53+(bx-53)*k,42+(by-8-42)*k-Math.sin(k*3.1)*5,2.1,'#d8f6ff'); } x.fillStyle='#e9e2d2'; x.beginPath(); x.ellipse(50,57,11,4.5,0,0,7); x.fill(); x.fillStyle='#2f6df0'; x.fillRect(47,42,6,14); ball(50,41,5,'#ffc21f'); draw('robot-merhaba',17,64,40,Math.sin(time*2)*.04); break;
     }
     case 'shield': {
       // Çiçek köpük üfler, gri bulut gülüp beyazlar ve yükselir.

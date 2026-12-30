@@ -131,6 +131,7 @@ import '../engine/pinball.js';
 import '../engine/clump.js';
 import '../engine/marble.js';
 import '../engine/shield.js';
+import '../engine/sprinkler.js';
 import '../engine/brick.js';
 import '../engine/sling.js';
 import '../engine/balloons.js';
@@ -165,6 +166,7 @@ const CONTENT = {
   dodge: { slug: 'zipla-ve-egil', category: 'beden', color: '#0c94a6' },
   fight: { slug: 'yumruk-ve-tekme', category: 'beden', color: '#2a1f4a' },
   pose: { slug: 'poz-ver', category: 'beden', color: '#b14bff' },
+  sprinkler: { slug: 'kule-bekcisi', category: 'zihin', color: '#1f8fc4' },
   shield: { slug: 'bahce-kalkani', category: 'zihin', color: '#2f8f3f' },
   marble: { slug: 'bilye-yolu', category: 'hizli', color: '#5a4fc4' },
   clump: { slug: 'yapiskan-top', category: 'hizli', color: '#1f9d6b' },
