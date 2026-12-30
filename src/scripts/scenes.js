@@ -104,6 +104,7 @@ export const scenes = {
   bee: ['#ffe89a','#c98a08','yaban-ari'],
   octopus: ['#f2a58c','#7a2a3a','yaban-ahtapot'],
   snake: ['#2fa58c','#17456f','robot-tamam robot-sevinc'],
+  shield: ['#6cc4f0','#5aa84a','bahce-kalkani robot-merhaba pil'],
   marble: ['#3a2f8f','#16808f','bilye-yolu robot-merhaba yildiz'],
   clump: ['#8fd36a','#2f9d6b','yapiskan-top robot-merhaba elma karpuz'],
   pinball: ['#5a2fc8','#1f4fb4','tilt-top robot-merhaba'],
@@ -705,6 +706,12 @@ export function paint(ctx, id, time, target) {
       if(t<meet){ const [a,b]=p(k); drawMini(x,a,b-Math.abs(Math.sin(time*4))*2,5.4,MINIS[7],{t:time,wave:true}); }
       x.beginPath(); for(let i=0;i<=n*4;i++){ const [a,b]=p(u0-i*.075); i?x.lineTo(a,b):x.moveTo(a,b); } x.lineJoin='round'; x.strokeStyle='#1c1430'; x.lineWidth=3.4; x.stroke(); x.strokeStyle='#5ff4ff'; x.lineWidth=1.5; x.stroke();
       for(let i=n;i>0;i--){ const [a,b]=p(u0-i*.3); drawMini(x,a,b,4.8,MINIS[i===5?7:i-1],{t:time+i}); } { const [a,b]=p(u0); draw(t>meet&&t<meet+1?'robot-sevinc':'robot-tamam',a,b-3,23); } break;
+    }
+    case 'shield': {
+      // Çiçek köpük üfler, gri bulut gülüp beyazlar ve yükselir.
+      const u=(time*.36)%1, glad=u>.62, up=glad?(u-.62)/.38:0, ball=(a,b,r,c)=>{ x.fillStyle=c; x.beginPath(); x.arc(a,b,r,0,7); x.fill(); }, puff=(a,b,s,c)=>{ for(const [p,q,r] of [[-8,2,6],[0,-2,9],[8,2,6.5],[-3,4,6],[4,4,6]]) ball(a+p*s,b+q*s,r*s,c); }; x.fillStyle='#4c9a3e'; x.fillRect(0,78,100,22); for(let i=0;i<5;i++){ x.fillStyle=i%2?'#5fb04c':'#78c25e'; x.fillRect(i*20,80,20,20); }
+      const cx=84-Math.min(u,.62)*26, cy=42-up*46; puff(cx,cy,1.25,glad?'#ffffff':'#a9bcd9'); x.fillStyle='#1c2450'; for(const s of [-1,1]) if(glad){ x.lineWidth=1.3; x.strokeStyle='#1c2450'; x.beginPath(); x.arc(cx+s*4,cy+1,2,Math.PI,0); x.stroke(); } else ball(cx+s*4,cy,1.5,'#1c2450'); x.strokeStyle='#1c2450'; x.lineWidth=1.2; x.beginPath(); if(glad) x.arc(cx,cy+3,2.4,.1,3.04); else x.arc(cx,cy+5,1,0,7); x.stroke();
+      if(!glad) for(let i=0;i<3;i++){ const k=(time*1.1+i/3)%1; x.globalAlpha=.85; ball(46+k*(cx-54),60-k*14+Math.sin(k*9+i)*1.5,2+i*.5,'#e6fbff'); x.globalAlpha=1; } x.strokeStyle='#2f7d2c'; x.lineWidth=2.6; x.beginPath(); x.moveTo(40,86); x.lineTo(40,68); x.stroke(); x.save(); x.translate(40,65); x.rotate(.9+Math.sin(time*6)*.05); x.fillStyle='#2f8df0'; x.beginPath(); x.moveTo(-3,4); x.quadraticCurveTo(-3,-4,-9,-10); x.lineTo(9,-10); x.quadraticCurveTo(3,-4,3,4); x.fill(); x.fillStyle='#8fd4ff'; x.beginPath(); x.ellipse(0,-10,9.5,3,0,0,7); x.fill(); x.restore(); draw('robot-merhaba',17,70,38,Math.sin(time*2)*.04); break;
     }
     case 'marble': {
       // Yol sağa sola eğilir, robot bilyenin üstünde dengede kalır.

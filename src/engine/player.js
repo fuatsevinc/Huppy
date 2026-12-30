@@ -133,6 +133,7 @@ import './billiard.js';
 import './pinball.js';
 import './clump.js';
 import './marble.js';
+import './shield.js';
 import './sling.js';
 import './balloons.js';
 import './rain.js';
