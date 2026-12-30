@@ -11,7 +11,7 @@ const clamp = (v, a, b) => Math.min(b, Math.max(a, v)), mix = (a, b, t) => a + (
 const MAN = 1.75, CARDS = { 'agac-0': 6.4, 'agac-1': 7.4, 'cam-0': 8.6, cali: 1.3 }, HUB = 1.12, TURN = { '^': 0, '>': 1, v: 2, '<': 3 }, OUT = { 1: [-1, 1], 2: [1, 1], 3: [1, -1], 4: [-1, -1] };
 export const open = root => raise(root, Links, ['ufuk', ...Object.keys(CARDS)], 'ralli');
 
-class Links extends Court {
+export class Links extends Court {
   build() {
     this.bend.value.set(0, 0); this.dummy = new Object3D(); this.v1 = new Vector3(); this.cam.far = 420; this.s.fog.color.set('#cfe0d8'); this.s.fog.near = 34; this.s.fog.far = 150; this.r.shadowMap.enabled = true; Object.assign(this.sun.shadow, { bias: -.0006, normalBias: .03, radius: 3 }); Object.assign(this.sun.shadow.camera, { left: -8, right: 8, top: 8, bottom: -8, near: 1, far: 50 }); this.sun.shadow.camera.updateProjectionMatrix(); this.man.root.scale.setScalar(MAN / HIGH);
     this.sun.color.set('#ffe6bd'); this.sun.intensity = 3.4; this.sun.castShadow = true; this.fill.color.set('#d4e8ff'); this.fill.groundColor.set('#7fae5a'); this.fill.intensity = 1.05; this.back.intensity = .5; this.back.color.set('#fff0d8'); this.s.environmentIntensity = .5; this.dotTint.value.set('#fff0c8');
