@@ -6030,3 +6030,10 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Yeni: `gol` ve `golaksam` havaları, yer su olur ve hayvan `slide` resmiyle yüzer.
 - Şimdi karınca ve arı yapılıyor, onların setleri de PR 408'den alınacak. ChatGPT'den yeni istek yok.
 - **Rapor:** Ördeğin ve kedinin hikâyeleri hazır, GitHub testi geçince yayına girecek.
+
+### HUP-317 · A11 Kancalı robot bitti, PR 414 (Claude, 30 Aralık 2026)
+
+- Dal `claude/project-thread-sdkihv`, uç 2ce2014, d1e905b üstünde. `npm test` 1298/1298, derleme tamam, tarayıcı testi 36 adım geçti (PR 412'deki kapaklardan önce). `test:video` ve `test:reklam` yerelde çalıştırılmadı; gerçek telefon, gerçek el ve çocukla denenmedi.
+- Kapaklar oyunun kendi sahnesinden, geçicidir: `public/kapaklar/kancali-robot.webp` ve `kancali-robot-kare.webp`.
+- Sıradaki: A12 Roket çantası.
+- **Rapor:** Robotun ipiyle balondan balona sallanıp uçtuğu Kancalı robot oyunu bitti, yayın için GitHub testini bekliyor.
