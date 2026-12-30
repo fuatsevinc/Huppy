@@ -12,6 +12,7 @@ export const FON = {
   syllables: { pic: 'hece-vagonu' }, story: { pic: 'hikaye-sirala' }, typo: { pic: 'yazim-avcisi' }, station: { pic: 'uzay-istasyonu' }, timetrip: { pic: 'zaman-yolcusu' },
   shade: { pic: 'golgenin-esi' }, words: { pic: 'kelime-kur' }, recycle: { pic: 'geri-donusum' }, homes: { pic: 'hayvani-evine-gotur' }, cashier: { pic: 'kucuk-kasiyer' },
   treasure: { pic: 'koordinat-hazinesi' }, tug: { pic: 'carpim-duellosu' }, prism: { pic: 'isik-ve-ayna' }, echo: { pic: 'ritmi-tekrarla' }, circuit: { pic: 'devre-kur' },
+  sleuth: { pic: 'dedektif-odasi' }, dig: { pic: 'dinozor-kazisi' }, gears: { pic: 'disli-carklar' }, atom: { pic: 'atom-kur' }, acid: { pic: 'ph-renkleri' },
   sling: { pic: 'robot-sapani', far: { yatay: .57, dikey: .40 }, at: { yatay: .80, dikey: .66 } },
 };
 const V = 1, wayOf = (W, H) => W > H ? 'yatay' : 'dikey';

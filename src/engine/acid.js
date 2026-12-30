@@ -59,7 +59,7 @@ Object.assign(Game.prototype, {
   // ---- çizim
   acidDraw(x) {
     const Q = this.acid_; if (!Q || this.over) return; const { U, W, H } = this, P = this.acidPlace(), t = this.clock, cam = !this.touch, won = Q.phase === 'won', R = RULES[this.mode.id], txt = (s, X, Y, z, c, w = 0, line = '') => { x.font = `800 ${z}px ${FONT}`; if (w) { const m = x.measureText(s).width || 1; if (m > w) x.font = `800 ${z * w / m}px ${FONT}`; } x.textAlign = 'center'; x.textBaseline = 'middle'; if (line) { x.strokeStyle = line; x.lineWidth = z * .22; x.strokeText(s, X, Y); } x.fillStyle = c; x.fillText(s, X, Y); };
-    x.save(); x.lineCap = x.lineJoin = 'round'; x.globalAlpha = cam ? .45 : 1; const g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#e9f3ff'); g.addColorStop(1, '#a9c6ee'); x.fillStyle = cam ? '#17305c' : g; x.fillRect(0, 0, W, H); x.globalAlpha = 1;
+    x.save(); x.lineCap = x.lineJoin = 'round'; x.globalAlpha = cam ? .45 : 1; if (!this.view?.fon) { const g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#e9f3ff'); g.addColorStop(1, '#a9c6ee'); x.fillStyle = cam ? '#17305c' : g; x.fillRect(0, 0, W, H); } x.globalAlpha = 1;
     this.handsBehind?.(x);   // kamerada gerçek el, tüplerin arkasında
     // Raf ve renk cetveli.
     if (P.tall) { const a = P.at(0), y = a.y + a.h * .5; x.beginPath(); x.roundRect(W * .02, y - H * .012, W * .96, H * .03, H * .012); x.fillStyle = '#8a5a34'; x.fill(); x.strokeStyle = INK; x.lineWidth = U * .004; x.stroke(); }

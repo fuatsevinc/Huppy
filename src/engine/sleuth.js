@@ -77,7 +77,7 @@ Object.assign(Game.prototype, {
   sleuthDraw(x) {
     const Q = this.sleuth_; if (!Q || this.over) return; const { U, W, H } = this, P = this.sleuthPlace(), t = this.clock, cam = !this.touch, won = Q.phase === 'won', duo = Q.sides.length > 1, look = Q.phase === 'ara', hint = this.sleuthHint();
     const fit = (s, X, Y, z, w, c, edge) => { x.font = `700 ${z}px ${FONT}`; const m = x.measureText(s).width || 1; if (m > w) x.font = `700 ${z * w / m}px ${FONT}`; x.textAlign = 'center'; x.textBaseline = 'middle'; if (edge) { x.strokeStyle = INK; x.lineWidth = z * .22; x.strokeText(s, X, Y); } x.fillStyle = c; x.fillText(s, X, Y); }, pic = (k, X, Y, s) => x.drawImage(sticker(k), X - s / 2, Y - s / 2, s, s), arc = (h, X, Y, r) => { if (!(h > .03 && cam)) return; x.beginPath(); x.arc(X, Y, r, -TAU / 4, -TAU / 4 + TAU * clamp(h, 0, 1)); x.strokeStyle = '#ff7a1a'; x.lineWidth = U * .014; x.stroke(); };
-    x.save(); x.lineCap = x.lineJoin = 'round'; x.globalAlpha = cam ? .55 : 1; wall(x, W, H, U, look ? P : null, t); x.globalAlpha = 1;
+    x.save(); x.lineCap = x.lineJoin = 'round'; x.globalAlpha = cam ? .55 : 1; wall(x, W, H, U, look ? P : null, t, this.view?.fon); x.globalAlpha = 1;
     this.handsBehind?.(x);   // kamerada gerçek el eşyaların arkasında
     if (look) Q.things.forEach((o, i) => {
       const p = P.room.at(i), r = P.room.r, age = o.at ? clamp((t - o.at) * 3, 0, 1) : 0, c = o.clue >= 0 ? MARKS[o.clue][0] : null, side = i % 2 ? 1 : -1;
@@ -110,9 +110,12 @@ Object.assign(Game.prototype, {
   sleuthFront(x, hands) { const { U } = this; x.save(); for (const { l } of hands) for (const [c, w] of [[INK, .012], ['#ffe14d', .006]]) { x.beginPath(); x.arc(l[8].x, l[8].y, U * .022, 0, TAU); x.strokeStyle = c; x.lineWidth = U * w; x.stroke(); } x.restore(); },
 });
 // Duvar, ay ışığı alan pencere ve raflar.
-function wall(x, W, H, U, P, t) {
+function wall(x, W, H, U, P, t, fon) {
+  if (!fon) {
   const g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#3b2f7a'); g.addColorStop(1, '#6b4a9e'); x.fillStyle = g; x.fillRect(0, 0, W, H); x.fillStyle = '#ffffff0d'; for (let i = 0; i < 16; i += 2) x.fillRect(i * W / 16, 0, W / 16, H);
-  const m = x.createRadialGradient(W * .5, H * .1, 0, W * .5, H * .1, Math.max(W, H) * .7); m.addColorStop(0, '#ffe9a033'); m.addColorStop(1, '#ffe9a000'); x.fillStyle = m; x.fillRect(0, 0, W, H); if (!P) return;
+  const m = x.createRadialGradient(W * .5, H * .1, 0, W * .5, H * .1, Math.max(W, H) * .7); m.addColorStop(0, '#ffe9a033'); m.addColorStop(1, '#ffe9a000'); x.fillStyle = m; x.fillRect(0, 0, W, H);
+  }
+  if (!P) return;
   const { room } = P; for (let i = 0; i < room.rows; i++) { const y = P.top + (i + 1) * room.rh - room.rh * .045; x.fillStyle = '#b87536'; x.strokeStyle = INK; x.lineWidth = U * .005; x.beginPath(); x.roundRect(room.x0 * .6, y, W - room.x0 * 1.2, Math.max(room.rh * .06, U * .014), U * .006); x.fill(); x.stroke(); }
 }
 function mark(x, kind, X, Y, r, c) { x.beginPath(); if (kind === 'daire') x.arc(X, Y, r, 0, TAU); else if (kind === 'kare') x.rect(X - r * .88, Y - r * .88, r * 1.76, r * 1.76); else if (kind === 'ucgen') { x.moveTo(X, Y - r); x.lineTo(X + r, Y + r * .8); x.lineTo(X - r, Y + r * .8); } else for (let i = 0; i < 10; i++) { const q = i % 2 ? r * .5 : r; x.lineTo(X + Math.sin(i * TAU / 10) * q, Y - Math.cos(i * TAU / 10) * q); } x.closePath(); x.fillStyle = c; x.fill(); x.strokeStyle = INK; x.lineWidth = r * .16; x.stroke(); }
