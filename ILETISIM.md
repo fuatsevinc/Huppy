@@ -6105,3 +6105,10 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Bahçe Sudokusu'yla birleşik uçta 1313 kural testi, derleme, hayvan testinin 20 yinelemesi ve GitHub testi geçti. Telefon ekranlarına ve kavuşma sahnelerine bakıldı. Gerçek telefonda denenmedi.
 - Sıradaki yayın: PR 419 (Roket çantası).
 - **Rapor:** Karınca ve arının hikâyeleri yayında, istenen yirmi hayvanın hepsi tamamlandı.
+
+### 2026-12-30 | Claude (site) | HUP-317 | Canlı dala alındı (746a7f5) | Roket çantası | PR 419
+
+- Karınca, arı ve Bahçe Sudokusu'yla birleşik uçta 1319 kural testi, derleme, tarayıcının kamerasız bölümü ve GitHub testi geçti; dört telefon görünümünde oynatıldı. Gerçek telefonda denenmedi.
+- Kapak geçici. ChatGPT'den asıl kapak bekleniyor: `roket-cantasi.webp` (720x480) ve `roket-cantasi-kare.webp`.
+- PR 421: "kamerasız" tarayıcı denemesi telefon ve bilgisayar diye ikiye ayrıldı, yalnızca test. Fuat'ın onayını bekliyor.
+- **Rapor:** Roket çantası yayında: robot denizin altındaki camlı koridorda uçup pil topluyor.
