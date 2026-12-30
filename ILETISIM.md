@@ -6495,3 +6495,13 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Her bölümün çözümü baştan hesaplanır, çıkmaza girilince oyun söyler.
 - Denendi: 1402 kural testi, video testi, telefon, tablet ve bilgisayar boyunda görüntüler, gerçek el fotoğrafıyla sahte kamera. Denenmedi: gerçek telefon ve hızı, canlı kamera, çocuk; çevirileri anadili konuşan okumadı.
 - **Rapor:** Renkli sıvıları tüpten tüpe dökerek ayırdığın yeni bir bulmaca oyunu hazır.
+
+### 2026-12-30 | Claude (site) | HUP-336 | Canlı dala alındı (86a4e17) | Sponsorların paylaşacağı video | PR 441
+
+- Fuat kartta "Yayınla" dedi (30 Aralık). 1395 kural testi ve derleme geçti; iki markanın videosu telefon ve bilgisayar boyutunda hazırlandı, dışarıya istek gitmedi. Gerçek telefonda kayıt ve paylaşma denenmedi.
+- **Rapor:** Sponsorlar artık Sponsorlar sayfasında sosyal medya için kendi 13 saniyelik videolarını hazırlayabiliyor.
+
+### 2026-12-30 | Claude (site) | HUP-338, HUP-340 | Canlı dala alındı (3a0d8cd) | Gezegen Birleştir ve Su altı hazinesi kapakları | PR 459
+
+- Resimler ChatGPT'nin (PR 455 ve 456, kullanıldı). Kapak sürümü `?v=77`, simge sürümü `?v=63`. GitHub testi, şansa bağlı hayvan testi yüzünden bir kez yeniden çalıştırıldı, ikincide yeşil.
+- **Rapor:** Gezegen Birleştir ve Su altı hazinesi yeni kapaklarına kavuştu.
