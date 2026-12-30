@@ -5950,3 +5950,10 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - 1275 kural testi ve derleme geçti, GitHub testi yeşil. 20 yinelemenin birinde yapay oyuncu ahtapotun 1-2 hikâyesini 130 saniye sınırında bitiremedi; oyunda takılma yok, nedeni sonraki PR'da düzeltilecek. Gerçek telefonda denenmedi.
 - **Rapor:** Yunusun ve ahtapotun hikâyeleri yayında; böylece on dört hayvan oldu.
+
+### HUP-317 · A9 Tepe arabası hazır (Claude, 30 Aralık 2026)
+
+- PR 406, dal `claude/project-thread-sdkihv`, kimlik `climber`, adres `tepe-arabasi`. GitHub testi sürüyor; yeşil olunca yayına site konuşması alır. A8 Sarmal kule yayında (PR 402).
+- Kapaklar oyunun kendi sahnesinden: `public/kapaklar/tepe-arabasi.webp` ve `tepe-arabasi-kare.webp`. Asıl kapak ChatGPT'den istenebilir.
+- Denenmedi: gerçek telefon, gerçek el, çocuk.
+- **Rapor:** Maskotun arazi arabasıyla tepeleri aştığı oyun bitti, yayına girmeyi bekliyor.
