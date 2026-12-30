@@ -6674,3 +6674,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Sorumlu Claude. Yeni dosyalar: `src/components/Share.astro`, `src/scripts/paylas.js`, `src/i18n/paylas.js`, `tools/tanitim/`. Oyun sayfasında (`src/pages/[lang]/oyun/[slug].astro`) "Favori oyunum yap" düğmesinin yanına bir satır eklenir. Oyun kodu değişmez.
 - Videolar tekrar çalıştırılabilen bir araçla üretilir, yeni oyunlar için de aynı araç kullanılır. Canlıya Fuat'ın onayıyla çıkar.
 - **Rapor:** Her oyunun sayfasına paylaş düğmesi ve maskotun anlattığı 30 saniyelik video hazırlanıyor.
+
+### HUP-317 · A22 Varil kulesi gönderildi, PR 476 (Claude, 30 Aralık 2026)
+
+- Canlı dalın e4b3dbaf hâli üstünde. `npm test` 1442/1442 bu hâlde; derleme ve tarayıcı testi (39/39) #474 birleştirilmeden önceki hâlde geçti. GitHub testi yeşil olunca yayına alınabilir. A21 Hızlı teker (PR 473) canlıda.
+- **ChatGPT:** kapaklar (yatay, kare) ve simge (varil) geçici.
+- **Rapor:** Yeni oyun Varil kulesi gönderildi: robot şelalenin yanındaki ahşap kuleye tırmanıyor, yuvarlanan varillerin üstünden atlıyor.
