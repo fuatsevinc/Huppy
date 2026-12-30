@@ -94,6 +94,7 @@ export const scenes = {
   bee: ['#ffe89a','#c98a08','yaban-ari'],
   octopus: ['#f2a58c','#7a2a3a','yaban-ahtapot'],
   snake: ['#2fa58c','#17456f','robot-tamam robot-sevinc'],
+  dash: ['#7fd0f2','#17a5b8','hizli-teker'],
   soar: ['#8fd0f5','#69ad38','suzulen'],
   sled: ['#8fc0f0','#eef5ff','kizakci'],
   penalty: ['#8ccbe8','#42943a','penaltici robot-sevinc'],
@@ -656,6 +657,13 @@ export function paint(ctx, id, time, target) {
       if(t<meet){ const [a,b]=p(k); drawMini(x,a,b-Math.abs(Math.sin(time*4))*2,5.4,MINIS[7],{t:time,wave:true}); }
       x.beginPath(); for(let i=0;i<=n*4;i++){ const [a,b]=p(u0-i*.075); i?x.lineTo(a,b):x.moveTo(a,b); } x.lineJoin='round'; x.strokeStyle='#1c1430'; x.lineWidth=3.4; x.stroke(); x.strokeStyle='#5ff4ff'; x.lineWidth=1.5; x.stroke();
       for(let i=n;i>0;i--){ const [a,b]=p(u0-i*.3); drawMini(x,a,b,4.8,MINIS[i===5?7:i-1],{t:time+i}); } { const [a,b]=p(u0); draw(t>meet&&t<meet+1?'robot-sevinc':'robot-tamam',a,b-3,23); } break;
+    }
+    case 'dash': {
+      // Teker yolda yuvarlanır, halkada tam tur atar; deniz ve ada arkada kayar.
+      const T=3.2, u=time/T%1, go=time*46%200, r=17, loop=u>.35&&u<.75, a=loop?(u-.35)/.4*Math.PI*2:0, lx=62, X=u<.35?-14+u/.35*(lx+14):loop?lx+Math.sin(a)*(r-9):lx+(u-.75)/.25*62, y=78-(loop?(1-Math.cos(a))*(r-9)+9:9);
+      x.fillStyle='#fff'; for(const [b,c,q] of [[14,18,6],[22,14,8],[31,18,6]]) { x.beginPath(); x.arc(b+60-(time*2)%130,c,q,0,7); x.fill(); } x.fillStyle='#1593ad'; x.fillRect(0,46,100,54); x.fillStyle='#e9d3a0'; x.beginPath(); x.ellipse(24,48,22,3.5,0,0,7); x.fill(); x.fillStyle='#3f9a35'; x.beginPath(); x.ellipse(24,46,15,8,0,Math.PI,0); x.fill();
+      x.strokeStyle='#f4f6f7'; x.lineWidth=2; for(let i=0;i<4;i++) { x.beginPath(); x.moveTo(12+i*26,80); x.lineTo(10+i*26,101); x.stroke(); } x.lineWidth=5; x.strokeStyle='#ef7a1f'; x.beginPath(); x.arc(lx,78-r+2,r,0,7); x.stroke(); x.fillStyle='#c79a63'; x.fillRect(0,78,100,4); for(let i=0;i<10;i++) { x.fillStyle=i%2?'#ef7a1f':'#fff6e4'; x.fillRect(i*10,82,10,4); }
+      draw('hizli-teker',X,y,22,(X+a*20)/9); break;
     }
     case 'soar': {
       // Robot vadiye dalar, tepeden havalanıp süzülür; tepeler altından akar.
