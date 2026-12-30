@@ -279,7 +279,7 @@ export default {
       cubes: { kolay: 'Makkelijk: 5+', klasik: 'Klassiek: 8+', onluk: 'Samen 10: 7+' },
       depot: { kolay: 'Makkelijk: 7+', orta: 'Gemiddeld: 9+', zor: 'Moeilijk: 11+', iki: 'Twee spelers' },
       chess: { s1: 'Niveau 1: 7+', s2: 'Niveau 2', s3: 'Niveau 3', s4: 'Niveau 4', s5: 'Niveau 5', iki: 'Twee spelers' },
-      checkers: { kolay: 'Makkelijke robot, klein bord: 6+', orta: 'Gemiddelde robot: 8+', zor: 'Moeilijke robot: 10+', iki: 'Twee spelers' },
+      checkers: { kolay: 'Makkelijke robot: 6+', orta: 'Gemiddelde robot: 8+', zor: 'Moeilijke robot: 10+', iki: 'Twee spelers' },
       eyes: { kolay: 'Makkelijk: 5+', orta: 'Gemiddeld: 7+', zor: 'Moeilijk: 9+' },
       timetrip: { kolay: 'Makkelijk: 8+', orta: 'Gemiddeld: 9+', zor: 'Moeilijk: 11+' },
       station: { kolay: 'Makkelijk: 8+', orta: 'Gemiddeld: 9+', zor: 'Moeilijk: 11+' },

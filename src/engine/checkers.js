@@ -6,7 +6,7 @@ const TAU = Math.PI * 2, INK = '#1c1430', FONT = 'Rubik,system-ui,sans-serif', T
 export const WIN = 5, TIE = 2, QUIET = 40;
 // n: tahtanın kenarı, rows: her tarafın taş sırası, deep: robotun kaç hamle ileriye baktığı, slip: rastgele oynama payı.
 export const RULES = { kolay: { n: 6, rows: 2, deep: 1, slip: .35 }, orta: { n: 8, rows: 3, deep: 3, slip: .1 }, zor: { n: 8, rows: 3, deep: 7, slip: 0 }, iki: { n: 8, rows: 3 } };
-GAMES.push({ id: 'checkers', icon: 'dama', art: ['s-tac', 'robot-dusun', 'robot-sevinc', 'robot-uzgun'], front: true, modes: [{ id: 'kolay', stars: [4, 8, 11] }, { id: 'orta', stars: [6, 12, 17] }, { id: 'zor', stars: [6, 12, 17] }, { id: 'iki', stars: [5, 9, 12] }] });
+GAMES.push({ id: 'checkers', icon: 'dama', art: ['s-tac', 'robot-dusun', 'robot-sevinc', 'robot-uzgun'], front: true, load: root => import('./checkers3d.js').then(m => m.open(root)), modes: [{ id: 'kolay', stars: [4, 8, 11] }, { id: 'orta', stars: [6, 12, 17] }, { id: 'zor', stars: [6, 12, 17] }, { id: 'iki', stars: [5, 9, 12] }] });
 SPRITES.push('dama');
 
 // ---- kurallar. Tahta n x n sayıdır: 0 boş, 1 ve 2 aşağıdaki oyuncunun taşı ile daması, -1 ve -2 yukarıdakinin.
@@ -66,7 +66,8 @@ export function boardText(x, str, L, color = '#fff') {
 
 Object.assign(Game.prototype, {
   checkersPlace() { return boardPlace(this, RULES[this.mode.id].n); },
-  checkersAt(i, P = this.checkersPlace()) { return { x: P.x + (i % P.n + .5) * P.s, y: P.y + ((i / P.n | 0) + .5) * P.s }; },
+  // Üç boyutlu sahne varsa kare onun ekrandaki yeridir; man: taşın gövdesi, tutulacak yer.
+  checkersAt(i, P = this.checkersPlace(), man = false) { const S = this.view?.scene; if (S?.seat) { S.seat(P, this.W, this.H, !this.touch); return S.see(i, man); } return { x: P.x + (i % P.n + .5) * P.s, y: P.y + ((i / P.n | 0) + .5) * P.s }; },
   checkersMine() { const Q = this.checkers_; return Q.phase === 'oyun' && Q.t > .4 && Q.busy <= 0 && (this.mode.id === 'iki' || Q.turn === 0); },
   checkersMoves() { const Q = this.checkers_; return Q.moves ||= legal(Q.B, Q.n, Q.turn, Q.chain); },
   // Sayı tuşları: önce oynayabilen taşlar, taş seçilince gidebileceği kareler.
@@ -74,12 +75,12 @@ Object.assign(Game.prototype, {
   checkersDeal() { const R = RULES[this.mode.id], B = setup(R.n, R.rows); this.checkers_ = { n: R.n, B, men: B.flatMap((v, at) => v ? [{ at, v, fixed: true }] : []), turn: 0, chain: -1, moves: null, got: [0, 0], quiet: 0, plan: null, think: 0, busy: 0, idle: 0, again: 9, crown: 9, no: 9, gone: [], phase: 'oyun', t: 0, over: false }; },
   checkers(dt, hands) {
     this.stars = this.mode.stars; if (!this.checkers_) this.checkersDeal(); const Q = this.checkers_, P = this.checkersPlace(), duo = this.mode.id === 'iki'; Q.t += dt; Q.again += dt; Q.crown += dt; Q.no += dt; Q.busy -= dt; Q.gone = Q.gone.filter(g => (g.t += dt) < .5);
-    for (const m of Q.men) { const a = this.checkersAt(m.at, P); m.hx = a.x; m.hy = a.y; m.r = P.s * .5; m.x ??= a.x; m.y ??= a.y; }
+    for (const m of Q.men) { const a = this.checkersAt(m.at, P, true); m.hx = a.x; m.hy = a.y; m.r = P.s * .5; m.x ??= a.x; m.y ??= a.y; }
     const mine = this.checkersMine(), M = mine ? this.checkersMoves() : []; for (const m of Q.men) m.fixed = !M.some(v => v.from === m.at);
     // Taşlar kendi yerlerine süzülür; bırakılan taş en yakın uygun kareye oturur.
     for (const d of this.carry(dt, mine ? hands.filter(h => !h.lost) : [], Q.men)) {
       const to = M.filter(m => m.from === d.thing.at).map(m => [Math.hypot(this.checkersAt(m.to, P).x - d.x, this.checkersAt(m.to, P).y - d.y), m]).sort((a, b) => a[0] - b[0])[0]; if (to && to[0] < P.s * .75) { this.checkersStep(to[1]); return; }
-      const back = this.checkersAt(d.thing.at, P); if (Math.hypot(back.x - d.x, back.y - d.y) > P.s * .75) { Q.no = 0; this.say('miss', .4); }
+      const back = this.checkersAt(d.thing.at, P, true); if (Math.hypot(back.x - d.x, back.y - d.y) > P.s * .75) { Q.no = 0; this.say('miss', .4); }
     }
     if (Q.phase === 'bitti') { if (Q.t > 3.2 && !Q.over) { Q.over = true; this.finish(); } return; }
     if (duo || Q.turn === 0) { Q.idle = this.grips?.size ? 0 : Q.idle + dt; return; }
@@ -87,7 +88,7 @@ Object.assign(Game.prototype, {
   },
   checkersStep(m) {
     const Q = this.checkers_, who = Q.turn, duo = this.mode.id === 'iki', R = play(Q.B, Q.n, m), man = Q.men.find(v => v.at === m.from), p = this.checkersAt(m.to); Q.B = R.B; man.at = m.to; man.v = R.B[m.to]; Q.moves = null; Q.idle = 0; Q.think = 0; Q.busy = who && !duo ? .5 : .25; Q.last = m; this.chosen = null; Q.quiet++; this.say('tick', .9);
-    if (m.eat >= 0) { const e = Q.men.find(v => v.at === m.eat), a = this.checkersAt(m.eat); Q.men.splice(Q.men.indexOf(e), 1); Q.gone.push({ x: a.x, y: a.y, v: e.v, t: 0 }); Q.got[who]++; Q.quiet = 0; this.burst(a.x, a.y, TEAM[1 - who][0], 14, .8); this.say('pop'); if (duo) this.score = Math.max(...Q.got); else if (!who) this.gain(1, a.x, a.y); }
+    if (m.eat >= 0) { const e = Q.men.find(v => v.at === m.eat), a = this.checkersAt(m.eat, undefined, true); Q.men.splice(Q.men.indexOf(e), 1); Q.gone.push({ x: a.x, y: a.y, v: e.v, t: 0 }); Q.got[who]++; Q.quiet = 0; this.burst(a.x, a.y, TEAM[1 - who][0], 14, .8); this.say('pop'); if (duo) this.score = Math.max(...Q.got); else if (!who) this.gain(1, a.x, a.y); }
     if (R.crown) { Q.crown = 0; Q.quiet = 0; this.burst(p.x, p.y, '#ffcb2e', 18, .9); this.chime(9, .5); }
     if (R.on) { Q.chain = m.to; Q.again = 0; return; } Q.chain = -1; Q.plan = null; Q.turn = 1 - who;
     const stuck = !this.checkersMoves().length; if (!stuck && Q.quiet < QUIET) return;
@@ -102,15 +103,23 @@ Object.assign(Game.prototype, {
   // ---- çizim
   checkersDraw(x) {
     const Q = this.checkers_; if (!Q || this.over) return; const { U, W, H } = this, P = this.checkersPlace(), { s } = P, t = this.clock, cam = !this.touch, duo = this.mode.id === 'iki', mine = this.checkersMine(), M = mine ? this.checkersMoves() : [], must = this.checkersMust(), hint = this.checkersHint(), held = Q.men.find(m => this.carried(m)) || this.chosen;
+    const scene = this.view?.scene; x.save(); x.lineCap = x.lineJoin = 'round';
+    if (scene?.seat) {
+      this.checkersAt(0, P); const now = performance.now(), art = scene.render({ Q, held, mine, moves: M, must, hint, duo, t, dt: Math.min(.1, (now - (this.checkersLast || now)) / 1000) }); this.checkersLast = now; if (cam) { x.fillStyle = '#1b2a2e60'; x.fillRect(0, 0, W, H); } x.globalAlpha = cam ? .82 : 1; x.drawImage(art, 0, 0, W, H); x.globalAlpha = 1;
+    } else this.checkersFlat(x, { Q, P, s, t, cam, mine, held, hint, must, M });
+    // Oyuncular ve aldıkları taş sayısı; sırası gelen büyür.
+    const C = P.chips; for (const w of [0, 1]) { const on = Q.phase === 'bitti' ? Q.won === w : Q.turn === w, h = C.h * (on ? 1.08 + .03 * Math.sin(t * 6) : .86), bw = h * 2, X = C.x + (w ? 1 : -1) * C.h * 1.16; x.save(); x.globalAlpha *= on ? 1 : .7; x.beginPath(); x.roundRect(X - bw / 2, C.y - h / 2, bw, h, h / 2); x.fillStyle = TEAM[w][1]; x.fill(); x.strokeStyle = on ? '#fff' : INK; x.lineWidth = U * .006; x.stroke(); if (w && !duo) { const im = Q.phase === 'bitti' ? Q.won === 1 ? 'robot-sevinc' : 'robot-uzgun' : 'robot-dusun'; x.drawImage(sticker(im), X - bw * .5, C.y - h * .62, h * 1.15, h * 1.15); } else drawPiece(x, w, false, X - bw * .24, C.y, h * .84); x.font = `800 ${h * .66}px ${FONT}`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillStyle = '#fff'; x.fillText(String(Q.got[w]), X + bw * .24, C.y + h * .04); x.restore(); }
+    boardText(x, this.checkersWord(), P.text, Q.no < 1 ? '#ffd0d6' : '#fff'); x.restore();
+  },
+  // Sahne açılamazsa düz çizim.
+  checkersFlat(x, { Q, P, s, t, cam, mine, held, hint, must, M }) {
+    const { W, H } = this;
     const ring = (X, Y, r, c, w, a = 1) => { x.save(); x.globalAlpha *= a; x.beginPath(); x.arc(X, Y, r, 0, TAU); x.strokeStyle = c; x.lineWidth = w; x.stroke(); x.restore(); };
-    x.save(); x.lineCap = x.lineJoin = 'round'; x.save(); x.globalAlpha *= cam ? .38 : 1; const g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#5b3bb8'); g.addColorStop(1, '#1d7a8c'); x.fillStyle = g; x.fillRect(0, 0, W, H); x.restore(); drawBoard(x, P.x, P.y, s, P.n, cam ? .62 : 1);
+    x.save(); x.globalAlpha *= cam ? .38 : 1; const g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#5b3bb8'); g.addColorStop(1, '#1d7a8c'); x.fillStyle = g; x.fillRect(0, 0, W, H); x.restore(); drawBoard(x, P.x, P.y, s, P.n, cam ? .62 : 1);
     if (Q.last) for (const i of [Q.last.from, Q.last.to]) { const p = this.checkersAt(i, P); x.fillStyle = '#ffe14d38'; x.fillRect(p.x - s / 2, p.y - s / 2, s, s); }
     const aims = held ? M.filter(m => m.from === held.at) : []; for (const m of aims) { const p = this.checkersAt(m.to, P); x.beginPath(); x.arc(p.x, p.y, s * (.2 + .03 * Math.sin(t * 6)), 0, TAU); x.fillStyle = '#ffe14d'; x.fill(); x.strokeStyle = INK; x.lineWidth = s * .05; x.stroke(); }
     // Oynayabilen taşların çevresi parlar; almak zorunluysa halka sarıdır.
     const list = [...Q.men].sort((a, b) => (a === held) - (b === held) || (a.at === Q.last?.to) - (b.at === Q.last?.to)); for (const m of list) { const up = m === held, can = mine && !m.fixed, z = s * .84 * (up ? 1.14 : 1), won = Q.phase === 'bitti' && Q.won === (m.v > 0 ? 0 : 1), Y = m.y - (won ? Math.abs(Math.sin(t * 5 + m.at)) * s * .1 : 0); drawPiece(x, m.v > 0 ? 0 : 1, Math.abs(m.v) === 2, m.x, Y, z, up ? 1 : 0); if (can && !up) ring(m.x, Y - z * .02, z * .47, hint === m.at || must ? '#ffe14d' : '#ffffff', s * (hint === m.at ? .1 : .06), hint === m.at ? .6 + .4 * Math.sin(t * 8) : must ? .95 : .7); }
     for (const e of Q.gone) { const k = e.t / .5; x.save(); x.globalAlpha *= 1 - k; drawPiece(x, e.v > 0 ? 0 : 1, Math.abs(e.v) === 2, e.x, e.y - k * s * .5, s * .84 * (1 + k * .4)); x.restore(); }
-    // Oyuncular ve aldıkları taş sayısı; sırası gelen büyür.
-    const C = P.chips; for (const w of [0, 1]) { const on = Q.phase === 'bitti' ? Q.won === w : Q.turn === w, h = C.h * (on ? 1.08 + .03 * Math.sin(t * 6) : .86), bw = h * 2, X = C.x + (w ? 1 : -1) * C.h * 1.16; x.save(); x.globalAlpha *= on ? 1 : .7; x.beginPath(); x.roundRect(X - bw / 2, C.y - h / 2, bw, h, h / 2); x.fillStyle = TEAM[w][1]; x.fill(); x.strokeStyle = on ? '#fff' : INK; x.lineWidth = U * .006; x.stroke(); if (w && !duo) { const im = Q.phase === 'bitti' ? Q.won === 1 ? 'robot-sevinc' : 'robot-uzgun' : 'robot-dusun'; x.drawImage(sticker(im), X - bw * .5, C.y - h * .62, h * 1.15, h * 1.15); } else drawPiece(x, w, false, X - bw * .24, C.y, h * .84); x.font = `800 ${h * .66}px ${FONT}`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillStyle = '#fff'; x.fillText(String(Q.got[w]), X + bw * .24, C.y + h * .04); x.restore(); }
-    boardText(x, this.checkersWord(), P.text, Q.no < 1 ? '#ffd0d6' : '#fff'); x.restore();
   },
 });
