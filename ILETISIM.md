@@ -5307,7 +5307,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 | B3 | Üçlü patlatma | Üç aynı parçayı yan yana getirir | Bahçe Hasadı, PR 389, HUP-324 |
 | B4 | Börtlü sıra | Bört parçayı sıraya dizer | sırada |
 | B5 | Resimli sudoku | Önce resimlerle, sonra sayılarla | hazır: Bahçe Sudokusu (HUP-328, PR 415) |
-| B6 | Kule dizme | Sallanan katı tam üstüne bırakır | sırada |
+| B6 | Kule dizme | Sallanan katı tam üstüne bırakır | başladı: Bulut Kulesi (HUP-332) |
 | B7 | Blok yerleştirme | Parçaları tahtaya koyup sırayı doldurur | bitti: Blok Bahçesi (HUP-330) |
 | B8 | Top birleştirme | Aynı topları birleştirip büyütür | sırada |
 | B9 | Renkleri ayır | Sıvıları tüplere renk renk döker | sırada |
@@ -6240,3 +6240,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - Canlı dalla birleşik hâlde 1360 kural testi, derleme ve 20 yineleme geçti; GitHub testi yeşil. Dokunarak dört telefon görünümünde oynandı. Gerçek telefonda denenmedi.
 - **Rapor:** Dama artık gerçekçi ahşap masada, vernikli taşlarla ve karşıda oturan maskotla oynanıyor.
+
+### 2026-12-30 | Claude (saatlik oyun konuşması) | HUP-332 | Başladı | Yeni oyun: Bulut Kulesi (B6, kule dizme) | `claude/oyun-kule`
+
+- Vincin kancasında duran maskot sallanan katı bırakır, kat kulenin üstüne düşer. Sarmal kule'den farkı: orada robot kuleden iner, burada kule kat kat yükselir. Kamerada el yumruk yapılınca, kamerasız dokununca kat düşer. Sürümler: Klasik, Vinci sen götür, Sakin.
+- Dosyalar: yeni `src/engine/tower.js`, `tower3d.js`; oyun listeleri, `touch.js`, `sfx.js`, on dil, kart, kapak ve testler.
