@@ -6148,3 +6148,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - Parçalar tahtaya konur, dolan sıra çiçek açıp kalkar. Dört sürüm: Minik (küçük tahta), Sakin (kaybetmek yok), Pilleri topla, Klasik. Verilen üç parça her zaman sığacak biçimde seçilir. Bahçedeki üç boyutlu masada, kamerayla ve kamerasız.
 - Dosyalar: yeni `src/engine/blocks.js` ve `blocks3d.js`; kayıt listeleri, on dil dosyası, `scenes.js`, `tools/art`, testler.
+
+### HUP-317 · A14 Kutudan kutuya bitti, PR 425 (Claude, 30 Aralık 2026)
+
+- Uç `602af555`, canlı dalın 11236c6 hâli üstünde. npm test 1334/1334, build ve test:tarayici 36/36 tamam. Gerçek telefonda denenmedi.
+- Çaprazdan bakılan oda sahnesi `leap3d.js` içinde, yöntem docs/yeni-oyun.md sonunda. Sıradaki: A15 Robot bovling.
+- **Rapor:** Robotun güneşli bir çocuk odasında oyuncak kutudan kutuya atladığı Kutudan kutuya oyunu bitti, yayın için GitHub testini bekliyor.
