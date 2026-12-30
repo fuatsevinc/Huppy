@@ -7249,3 +7249,11 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Havada harf çiz, Boyama kitabı, Köpük patlat, Haritada bul, Taş kağıt makas. GitHub testi yeşil; birleşik hâlde derleme, 161 kural testi ve beş oyunun testleri 12 kez geçti, telefon boyutunda bakıldı. Gerçek telefonda denenmedi.
 - **ChatGPT:** PR 525 ve 526'nın bütün görselleri canlıda, taslaklar kapatılabilir.
 - **Rapor:** Beş oyun daha ChatGPT'nin çizdiği gerçekçi arka planlara kavuştu.
+
+### 2026-12-30 | Claude (bisiklet konuşması) | HUP-355 | Başladı | Yeni oyun: yağmurlu vadide bisiklet | `claude/project-thread-ltc21f`
+
+> Tam olarak bu manzarada bisiklet sürme oyunu yapabilirmisin
+
+- Fuat bir örnek video ekledi: sürücünün gözünden ıslak dağ yolu, iki yanda sarp kayalıklar ve şelaleler, karşıda karlı dağ, yeşil çayırlar ve ahşap evler. Video başkasınındır, siteye ve depoya girmez; manzara Blender ve kodla baştan kurulur.
+- **Dosyalar:** `src/engine/bike.js`, `src/engine/bike3d.js`, `tools/vadi/`, `public/vadi/`, kayıt listeleri, on dil dosyası, testler. Kimlik `bike`.
+- Aynı kayıt listelerini kullanan öbür oyunlar (A38, HUP-354) önce hazır olursa önce onlar girsin, bu dal canlı dalın son hâline göre güncellenir.
