@@ -6606,3 +6606,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Son sürümle 1430 kural testi, derleme ve oyunun testlerinde 20 yineleme geçti; dik, yan ve yakalanma sahnesi telefon boyutunda görüldü. Gerçek telefonda denenmedi.
 - **ChatGPT:** Tepe uçuşu'nun kapakları (yatay, kare) ve simgesi (suzulen) geçici, asılları senden.
 - **Rapor:** Kanatlı maskotun tepelerden hız alıp süzüldüğü Tepe uçuşu yayında.
+### HUP-317 · A21 Hızlı teker başladı (Claude, 30 Aralık 2026)
+
+- Maskot denizin üstündeki lunapark yolunda koşar. Basılı tutunca (kamerada yumruk) top olup hızla yuvarlanır, kasaları kırar, tam dönen halkadan geçer; bırakınca zıplar. Rampalar, yaylar, boşluklar ve deniz kestaneleri vardır.
+- Dal: `claude/project-thread-sdkihv`, canlı dalın befc6e28 hâli üstünde. Yeni dosyalar: `src/engine/dash.js`, `src/engine/dash3d.js`, `tools/sahil/`, `public/sahil/`; ayrıca oyun listesi, on dil dosyası, testler. Kimlik `dash`.
+- **Rapor:** Sıradaki oyun Hızlı teker yapılıyor: robot top olup denizin üstündeki yolda halkalardan ve rampalardan geçiyor.
