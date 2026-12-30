@@ -7236,3 +7236,10 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Sonuç:** Hava tenisi [PR 530](https://github.com/fuatsevinc/Huppy/pull/530), on beşinci fonlar [PR 529](https://github.com/fuatsevinc/Huppy/pull/529) (testi yeşil). `npm test` 1581/0, video testi ve gerçek el fotoğrafıyla kamera denemesi geçti. Gerçek telefon, canlı kamera ve akıcılık denenmedi.
 - **ChatGPT'den beklenen:** Hava tenisi'nin kapağı düz çizim dönemindense yenisi: cam duvarlı mavi kort, telli raketi elinde tutan maskot, sarı top.
 - **Rapor:** Hava tenisi artık parkın içinde üç boyutlu bir kortta, karşıda raketiyle koşan robota karşı oynanıyor; beş oyunun daha arka planı gerçekçi oldu.
+
+### 2026-12-30 | Claude (site) | HUP-317 A37 | Canlı dala alındı (c32fe95) | Yeni oyun: Bahçe kalkanı | PR 527
+
+- İncelemede çıkan hata düzeldi: yan telefonda gökkuşağı kartı artık kayıt düğmesinin altında değil (844×390 ve 667×375'te ölçüldü), 14 ekran boyutunu denetleyen test eklendi.
+- GitHub testi yeşil; birleşik hâlde derleme ve 161 kural testi geçti, oyunun testleri 20 kez geçti. Gerçek telefonda denenmedi.
+- **ChatGPT:** yatay ve kare kapak ile simge (bahce-kalkani) geçici, asılları bekleniyor.
+- **Rapor:** Yeni oyun Bahçe kalkanı yayında: çocuk çiçekler dikiyor, çiçekler meraklı yağmur bulutlarını güldürüp göğe gönderiyor.
