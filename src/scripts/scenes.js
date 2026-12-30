@@ -104,6 +104,7 @@ export const scenes = {
   bee: ['#ffe89a','#c98a08','yaban-ari'],
   octopus: ['#f2a58c','#7a2a3a','yaban-ahtapot'],
   snake: ['#2fa58c','#17456f','robot-tamam robot-sevinc'],
+  marble: ['#3a2f8f','#16808f','bilye-yolu robot-merhaba yildiz'],
   clump: ['#8fd36a','#2f9d6b','yapiskan-top robot-merhaba elma karpuz'],
   pinball: ['#5a2fc8','#1f4fb4','tilt-top robot-merhaba'],
   billiard: ['#6b3a28','#3a1d18','bilardo-top robot-merhaba'],
@@ -704,6 +705,10 @@ export function paint(ctx, id, time, target) {
       if(t<meet){ const [a,b]=p(k); drawMini(x,a,b-Math.abs(Math.sin(time*4))*2,5.4,MINIS[7],{t:time,wave:true}); }
       x.beginPath(); for(let i=0;i<=n*4;i++){ const [a,b]=p(u0-i*.075); i?x.lineTo(a,b):x.moveTo(a,b); } x.lineJoin='round'; x.strokeStyle='#1c1430'; x.lineWidth=3.4; x.stroke(); x.strokeStyle='#5ff4ff'; x.lineWidth=1.5; x.stroke();
       for(let i=n;i>0;i--){ const [a,b]=p(u0-i*.3); drawMini(x,a,b,4.8,MINIS[i===5?7:i-1],{t:time+i}); } { const [a,b]=p(u0); draw(t>meet&&t<meet+1?'robot-sevinc':'robot-tamam',a,b-3,23); } break;
+    }
+    case 'marble': {
+      // Yol sağa sola eğilir, robot bilyenin üstünde dengede kalır.
+      const q=Math.sin(time*1.5), X=50+q*20, gem=(a,b,h,c)=>{ x.fillStyle=c; x.beginPath(); x.moveTo(a-5,b); x.lineTo(a-4,b-h*.7); x.lineTo(a,b-h); x.lineTo(a+4,b-h*.7); x.lineTo(a+5,b); x.fill(); }; gem(12,100,34,'#59ffc8'); gem(21,100,22,'#38e8ff'); gem(86,100,38,'#b07bff'); gem(77,100,20,'#ff6fd0'); x.save(); x.translate(50,78); x.rotate(q*.16); x.fillStyle='#8f88bb'; x.beginPath(); x.roundRect(-40,0,80,11,4); x.fill(); x.fillStyle='#d6d0f2'; x.beginPath(); x.roundRect(-40,-1,80,6,3); x.fill(); x.fillStyle='#3fffe0'; x.fillRect(-40,-1,5,6); x.fillRect(35,-1,5,6); const u=X-50; x.save(); x.translate(u,-15); x.rotate(u*.07); x.fillStyle='#bff4ffaa'; x.beginPath(); x.arc(0,0,14,0,7); x.fill(); for(const [c,a] of [['#ff5a4a',0],['#ffd23a',2.1],['#19c9d6',4.2]]){ x.fillStyle=c; x.beginPath(); x.ellipse(Math.cos(a)*5,Math.sin(a)*5,7,3,a+.8,0,7); x.fill(); } x.strokeStyle='#ffffffd0'; x.lineWidth=1.6; x.beginPath(); x.arc(0,0,14,0,7); x.stroke(); x.restore(); draw('robot-merhaba',u,-42,30,-q*.12); x.restore(); break;
     }
     case 'clump': {
       // Robot topu iter; top büyüdükçe önüne çıkanları toplar.
