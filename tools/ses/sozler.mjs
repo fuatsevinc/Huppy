@@ -19,7 +19,7 @@ export function phrases(lang) {
   for (let n = 1; n <= 20; n++) add(String(n));
   add(T.eyesWords.at(-1)); T.eyesNames.forEach((n, i) => { if (i < 5) add(T.eyesWords[i]); add(`${n}: ${T.eyesFacts[i]}`); add(T.eyesWords.at(-2).replace('{a}', n)); }); add(T.eyesWords.at(-3));
   const M = T.chainMore, w = T.chainWords, E = T.chainEats; for (const s of [w[0], w[2], w[4], w[5], M[5]]) add(up(s));
-  BEINGS.forEach((k, i) => { add(up(M[4].replace('{x}', T.beings[i]))); if (E.who[i]) for (const q of [0, 1]) add(up(M[q].replace('{a}', E.who[i]))); });
+  BEINGS.forEach((k, i) => { { const t = up(M[4].replace('{x}', T.beings[i])); add(t, t.replace(/\s?[:：]\s?/, lang === 'ja' ? '。' : '... ')); } if (E.who[i]) for (const q of [0, 1]) add(up(M[q].replace('{a}', E.who[i]))); });
   // İki canlının aynı yerde yaşadığı bağlar; "yemez" cümleleri yalnızca bitki olmayan için kurulur.
   for (const a of BEINGS) if (!plant(a)) for (const b of BEINGS) if (a !== b && BEINGS.indexOf(a) < 10 === BEINGS.indexOf(b) < 10) { if (might(a, b)) { add(up(linkText(a, b))); for (const q of [2, 3]) add(up(linkText(a, b) + M[q])); } else add(up(linkText(a, b, false))); }
   for (const s of [...T.molFacts, T.molSay[0], T.molSay[1]]) add(s);

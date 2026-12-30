@@ -32,7 +32,10 @@ def flat(s, lang):
 def words(n, lang):
     if lang == 'vi': d = 'không một hai ba bốn năm sáu bảy tám chín mười'.split(); return d[n] if n < 11 else 'mười ' + {5: 'lăm'}.get(n - 10, d[n - 10]) if n < 20 else 'hai mươi'
     from num2words import num2words; return num2words(n, lang={'pt': 'pt_BR'}.get(lang, lang))
-def match(text, heard, lang): return difflib.SequenceMatcher(None, flat(text, lang), flat(heard, lang), autojunk=False).ratio()
+def match(text, heard, lang):
+    a, b = flat(text, lang), flat(heard, lang); half = len(b) // 2
+    if len(b) > 1.6 * len(a) and difflib.SequenceMatcher(None, b[:half], b[half:], autojunk=False).ratio() > .9: b = b[:half]   # dinleyici bazen aynı cümleyi iki kez yazar; fazla uzun kaydı score() ayrıca eler
+    return difflib.SequenceMatcher(None, a, b, autojunk=False).ratio()
 def raw(text, lang, seed, pace=1):
     body = dict(text=text, language=CODE.get(lang, lang), stream=False, format='wav', seed=seed, speaker_embedding_base64=VOICE, speaker_mode='embedding', controls=LIVELY, condition_values={'speaking_rate': PACE[lang] * pace, 'loudness': -19}, silence_prefill_frames=0 if seed % 3 == 0 else 3, max_tokens=60 + len(text) * (4 if lang == 'ja' else 2))
     for k in range(3):
@@ -45,7 +48,7 @@ def tidy(x, sr, longest=.42):
     """Baştaki ve sondaki sessizliği atar, içerideki uzun duraklamaları kısaltır."""
     on = loud(x, sr); i = np.flatnonzero(on); n = sr // 100
     if len(i) < 12: return None
-    x = x[max(0, i[0] - 3) * n:(i[-1] + 13) * n]; on = loud(x, sr); keep = np.ones(len(x), bool); c = 0
+    x = x[max(0, i[0] - 8) * n:(i[-1] + 13) * n]; on = loud(x, sr); keep = np.ones(len(x), bool); c = 0
     for k, v in enumerate(list(on) + [True]):
         if not v: c += 1; continue
         if c / 100 > longest and k > c: extra = c - int(longest * 100); mid = k - c // 2; a = (mid - extra // 2) * n; keep[a:a + extra * n] = False
@@ -61,14 +64,15 @@ def tails(x, sr):
             if c >= 7 and k - i[0] > 45 and i[-1] - k > 14: gaps.append((c, k))
             c = 0
         else: c += 1
-    return [x[(k - 4) * (sr // 100):] for _, k in sorted(gaps, reverse=True)[:2]]
+    return [x[(k - min(c - 2, 12)) * (sr // 100):] for c, k in sorted(gaps, reverse=True)[:2]]
 def is_word(t, lang): return not re.search(r'[.!?。！？,:]', t) and len(t.split()) < 4 and len(t) < (8 if lang == 'ja' else 24)
 def takes(text, lang, seed, say=None):
     """Bir deneme: dinlenecek kesitler. Her dördüncü denemede kelime girişsiz söylenir."""
     word = is_word(text, lang) and not say; t = say or (words(int(text), lang) if text.isdigit() else text); t = re.sub(r'Huppio', {'tr': 'Huppiyo', 'ja': 'ハッピオ'}.get(lang, 'Huppio'), t); lead = word and seed % 4
     if word: t = t[0].upper() + t[1:] if lang != 'tr' or t[0] != 'i' else 'İ' + t[1:]
     end = '。' if lang == 'ja' else '.'; full = f'{LEAD[lang]} {t}{end}' if lead else t if re.search(r'[.!?。！？…]$', t) else t + end
-    x, sr = raw(full, lang, seed, .85 if word else (1, .88, .78)[(seed - 1) % 3])   # tutmayan cümle biraz yavaşlatılır; cuts = [tidy(c, sr) for c in (tails(x, sr) if lead else [x])]
+    x, sr = raw(full, lang, seed, .85 if word else (1, .88, .78)[(seed - 1) % 3])   # tutmayan cümle biraz yavaşlatılır
+    cuts = [tidy(c, sr) for c in (tails(x, sr) if lead else [x])]
     return [c for c in cuts if c is not None and len(c) > .2 * sr], sr, t
 def score(x, sr, t, lang, word):
     if x is None: return 0, ''
@@ -78,7 +82,8 @@ def score(x, sr, t, lang, word):
 def best(text, lang, say=None, tries=6, start=1):
     top = (-1, None, 0, ''); word = is_word(text, lang) and not say; good = .99 if word else .965
     for s in range(start, start + tries * (2 if word else 1)):
-        cuts, sr, t = takes(text, lang, s, say)
+        try: cuts, sr, t = takes(text, lang, s, say)
+        except RuntimeError as e: print(lang, text[:40], e, flush=True); continue   # tek cümle bütün işi durdurmasın
         for x in cuts:
             p, h = score(x, sr, t, lang, word)
             if p > top[0]: top = (p, x, sr, h)
@@ -92,7 +97,7 @@ def main():
         os.makedirs(f'{out}/{lang}', exist_ok=True); todo = [q for i, q in enumerate(data[lang]) if i % of == part and not os.path.exists(f'{out}/{lang}/{q["name"]}.mp3')]; note = open(f'{out}/{lang}-{part}.jsonl', 'a'); t0 = time.time()
         # Üretim ve dinleme birlikte sürer: üretilenler sırayla dinlenir, geçmeyen yeniden söyletilir.
         with ThreadPoolExecutor(int(os.environ.get('SES_IS', 3))) as pool:
-            for k, (q, (p, x, sr, h)) in enumerate(zip(todo, pool.map(lambda q: best(q['text'], lang, q.get('say')), todo))):
+            for k, (q, (p, x, sr, h)) in enumerate(zip(todo, pool.map(lambda q: best(q['text'], lang, q.get('say'), int(os.environ.get('SES_TUR', 6)), int(os.environ.get('SES_ILK', 1))), todo))):
                 if x is not None: mp3(x, sr, f'{out}/{lang}/{q["name"]}.mp3'); sf.write(f'{out}/{lang}/{q["name"]}.wav', x, sr) if os.environ.get('SES_WAV') else None
                 note.write(json.dumps(dict(name=q['name'], text=q['text'], p=round(p, 3), heard=h, dur=round(len(x) / sr, 2) if x is not None else 0), ensure_ascii=False) + '\n'); note.flush()
                 if k % 20 == 19: print(lang, k + 1, '/', len(todo), round(time.time() - t0), 'sn', flush=True)
