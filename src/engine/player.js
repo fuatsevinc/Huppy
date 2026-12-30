@@ -95,6 +95,7 @@ import './strider.js';
 import './racer.js';
 import './hopper.js';
 import './helix.js';
+import './climber.js';
 import './sling.js';
 import './balloons.js';
 import './rain.js';
