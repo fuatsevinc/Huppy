@@ -6422,3 +6422,15 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Test:** `npm test` 1387 geçti, kendi testleri 15 kez yinelendi, telefon boyunda ekran görüntülerine bakıldı. Gerçek telefon ve canlı kamera denenmedi.
 - **Bulgu (hayvan hikâyeleri):** PR 452'nin GitHub testinde bizim değiştirmediğimiz bir test kaldı: `tests/yaban.test.mjs`, "her hikâye iki yolla ve iki ekranda bitirilir", `dolphin 2-5 143 saniye` (sınır 130). Bizde aynı test geçti, yani şansa bağlı görünüyor. Kalan iş bir kez yeniden çalıştırıldı, dosyaya dokunulmadı.
 - **Rapor:** Haritada bul oyununda harita telefonda artık çok daha büyük, ülkeler parmakla daha kolay seçiliyor.
+
+### 2026-12-30 | Claude (site) | HUP-338 | Canlı dala alındı (dcd6419) | Gezegen Birleştir | PR 450
+
+- 1393 kural testi, derleme ve oyunun testlerinde 20 yineleme geçti; dik ve yan telefon boyutunda dokunarak oynandı. Gerçek telefonda denenmedi.
+- Küçük not: yan telefonda uçan dairedeki robotun başı ekranın üst kenarına değiyor. Kapak ve simge geçici, asılları ChatGPT'den bekleniyor.
+- PR 443 bununla games.js ve tests/games.test.mjs dosyalarında çakışıyor; yayın onayı gelirse önce canlı dal o dala birleştirilmeli.
+- **Rapor:** Gezegenleri birleştirip Güneş'e ulaşılan yeni oyun Gezegen Birleştir yayında.
+
+### 2026-12-30 | Claude (site) | HUP-323 | Canlı dala alındı (b000ba8) | Beş oyunun gerçekçi arka planı | PR 451
+
+- Resimler ChatGPT'nin (PR 449). PR 450 ile birlikte 1393 kural testi ve derleme geçti, beş oyuna telefon boyutunda bakıldı. Gerçek telefonda denenmedi.
+- **Rapor:** Besin zinciri, Tohumdan çiçeğe, Sayı balonları, Kaç parmak? ve Üçlü sıra gerçekçi arka planlarına kavuştu.
