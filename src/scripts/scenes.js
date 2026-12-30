@@ -74,6 +74,7 @@ export const scenes = {
   penguin: ['#dff1fb','#2a6f9e','yaban-penguen'],
   turtle: ['#8fe0e6','#0f7f8f','yaban-kaplumbaga'],
   snake: ['#2fa58c','#17456f','robot-tamam robot-sevinc'],
+  strider: ['#6f9a4c','#4d5058','tabela yol-minibus yol-kamyonet robot-merhaba robot-sevinc pil'],
   hedge: ['#7fae55','#d9c59c','simsir robot-merhaba robot-sevinc pil'],
   isles: ['#4c93d9','#f6e3d2','ada robot-merhaba robot-sevinc pil'],
   copter: ['#3f86d6','#dcebfb','pervaneli pil dag-cam'],
@@ -540,6 +541,11 @@ export function paint(ctx, id, time, target) {
       if(t<meet){ const [a,b]=p(k); drawMini(x,a,b-Math.abs(Math.sin(time*4))*2,5.4,MINIS[7],{t:time,wave:true}); }
       x.beginPath(); for(let i=0;i<=n*4;i++){ const [a,b]=p(u0-i*.075); i?x.lineTo(a,b):x.moveTo(a,b); } x.lineJoin='round'; x.strokeStyle='#1c1430'; x.lineWidth=3.4; x.stroke(); x.strokeStyle='#5ff4ff'; x.lineWidth=1.5; x.stroke();
       for(let i=n;i>0;i--){ const [a,b]=p(u0-i*.3); drawMini(x,a,b,4.8,MINIS[i===5?7:i-1],{t:time+i}); } { const [a,b]=p(u0); draw(t>meet&&t<meet+1?'robot-sevinc':'robot-tamam',a,b-3,23); } break;
+    }
+    case 'strider': {
+      // İki şeritli yolda araçlar karşılıklı geçer, robot aradan zıplayıp öbür kaldırıma varır.
+      const k=time%3/3, up=k<.5?Math.max(0,sin(k*4*tau)):0, n=Math.min(2,Math.floor(k*4)+(k<.5?smooth(k*4%1):0)); x.fillStyle='#7fae55'; x.fillRect(-20,20,160,70); x.fillStyle='#4d5058'; x.fillRect(-20,33,160,34); x.fillStyle='#e8e8e2'; for(let i=-1;i<6;i++) x.fillRect(i*22+4,49.3,11,1.4);
+      const far=((time*38)%150)-25, near=125-((time*46+40)%150); draw('yol-minibus',far,40,30); const rob=()=>draw(k>.55?'robot-sevinc':'robot-merhaba',50,74-n*22-up*7,24,sin(time*5)*.04); if(n>1) { rob(); } x.save(); x.translate(near,56); x.scale(-1,1); draw('yol-kamyonet',0,0,29); x.restore(); if(n<=1) rob(); draw('pil',78,26+sin(time*4),9); break;
     }
     case 'hedge': {
       // Robot çitlerin arasındaki yolda pilleri toplar, bulut arkasından gelir; yol altından kayar.

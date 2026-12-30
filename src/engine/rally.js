@@ -91,7 +91,8 @@ Object.assign(Game.prototype, {
   },
   pongDraw(x) {
     if (this.over && !this.demo) return; const { U, W, H, clock } = this, P = this.pongPlace(), Q = this.pong_, C = this.pongRules(), mid = (P.q[0] + P.q[1]) / 2, line = (p, q, a, b) => { const s = P.at(p, q), e = P.at(a, b); x.beginPath(); x.moveTo(s.x, s.y); x.lineTo(e.x, e.y); x.stroke(); };
-    x.strokeStyle = '#ffffff70'; x.lineWidth = U * .006; x.setLineDash([U * .03, U * .03]); line(P.lo, mid, P.hi, mid); x.setLineDash([]); if (P.side) { x.strokeStyle = '#ffffff40'; line(P.lo, P.q[0], P.lo, P.q[1]); }
+    // Gerçekçi kortun çizgileri resmin içindedir; iki kişide alanları yine orta çizgi ayırır.
+    x.strokeStyle = '#ffffff70'; x.lineWidth = U * .006; if (C.duo || !this.view?.fon) { x.setLineDash([U * .03, U * .03]); line(P.lo, mid, P.hi, mid); x.setLineDash([]); } if (P.side) { x.strokeStyle = '#ffffff40'; line(P.lo, P.q[0], P.lo, P.q[1]); }
     if (Q && this.t < Q.ice) { x.fillStyle = '#9fe8ff1c'; x.fillRect(-U * .1, -U * .1, W + U * .2, H + U * .2); }
     const G = Q?.gift; if (G) { const at = P.at(G.p, G.q), k = Math.min(1, (clock - G.born) * 4), s = G.r * k * (1 + .05 * Math.sin(clock * 5)); x.fillStyle = '#0b3a5ce0'; x.strokeStyle = '#7dffea'; x.lineWidth = U * .008; x.beginPath(); x.arc(at.x, at.y, s, 0, TAU); x.fill(); x.stroke(); x.drawImage(sprite(G.k), at.x - s * .75, at.y - s * .75, s * 1.5, s * 1.5); }
     if (!C.duo && !this.demo) { const s = U * .15, f = Q && clock < Q.till ? Q.face : 'robot-merhaba'; x.drawImage(sprite(f), (Q ? Q.at[1] : W / 2) - s / 2, P.q[1] - s * 1.02 - Math.abs(Math.sin(clock * (f === 'robot-sevinc' ? 9 : 2))) * U * .01, s, s); }
