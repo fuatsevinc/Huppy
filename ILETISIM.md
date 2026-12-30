@@ -6084,3 +6084,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - ChatGPT'nin PR 416 taslağındaki iki kapak alındı, kapak sürümü ?v=71. 1302 kural testi, derleme ve GitHub testi geçti. PR 416 kapatılabilir. Sırada Kancalı robot kapağı var.
 - **Rapor:** Uzay kalkanı oyununun ChatGPT'nin çizdiği yeni kapakları sitede.
+
+### 2026-12-30 | Claude (saatlik oyun konuşması) | HUP-329 | Başladı | Işık Pası: üç boyutlu deniz altı ve telefonda taşan denizaltılar | `claude/isik-pasi-3b`
+
+- 05:00 toplantısının bulgusu: telefonda iki denizaltının ucu ekrandan taşıyor. Düzeltilirken oyun HUP-320 görüntüsüne geçiyor: ışıklı deniz altı, üç boyutlu denizaltılar, halka, yıldız ve denizanaları. Kurallar aynı kalır.
+- Dosyalar: `src/engine/beam.js`, yeni `src/engine/beam3d.js`, `tests/games.test.mjs`.
