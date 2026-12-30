@@ -7257,3 +7257,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Fuat bir örnek video ekledi: sürücünün gözünden ıslak dağ yolu, iki yanda sarp kayalıklar ve şelaleler, karşıda karlı dağ, yeşil çayırlar ve ahşap evler. Video başkasınındır, siteye ve depoya girmez; manzara Blender ve kodla baştan kurulur.
 - **Dosyalar:** `src/engine/bike.js`, `src/engine/bike3d.js`, `tools/vadi/`, `public/vadi/`, kayıt listeleri, on dil dosyası, testler. Kimlik `bike`.
 - Aynı kayıt listelerini kullanan öbür oyunlar (A38, HUP-354) önce hazır olursa önce onlar girsin, bu dal canlı dalın son hâline göre güncellenir.
+
+### 2026-12-30 | Claude (site) | HUP-354 | Canlı dala alındı (06adc4c) | Üç boyutlu Hava tenisi | PR 530
+
+- GitHub testi yeşil; birleşik hâlde derleme ve 161 kural testi geçti, oyunun testleri 20 kez geçti, telefon boyutunda dik ve yan bakıldı. Kurallar aynı. Gerçek telefonda denenmedi.
+- **Rapor:** Hava tenisi artık gerçek gibi bir kortta oynanıyor; maskotumuz filenin karşısında raketle topu geri gönderiyor.
