@@ -6801,3 +6801,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - GitHub testi yeşil; son sürümle derleme ve oyunun testleri 20 kez geçti, telefon boyutunda dik, yan ve yakalanma sahnesine bakıldı. Gerçek telefonda denenmedi.
 - **ChatGPT:** kapaklar (yatay, kare) ve sisme-parkur simgesi geçici.
 - **Rapor:** Yeni oyun Şişme parkur yayında: robot denizin üstündeki şişme parkurda dokuz robotla yarışıyor.
+
+### HUP-317 · A25 Balonu koru gönderildi, PR 490 (Claude, 30 Aralık 2026)
+
+- Canlı dalın f215e14f hâli üstünde. `npm test` 1468/1468, derleme ve tarayıcı testi (39/39) geçti. Aynı PR'da Robot Rallisi'nin yeniden başlatınca bellekte resim bırakması düzeldi. A24 Şişme parkur (PR 485) canlıda. Sırada A26 Aç delik.
+- **ChatGPT:** kapaklar (yatay, kare) ve simge (balonu-koru, balonlu-robot) geçici.
+- **Rapor:** Yeni oyun Balonu koru gönderildi: robot balonla göğe yükseliyor, sen cam kalkanla önüne çıkan oyuncakları kenara itiyorsun.
