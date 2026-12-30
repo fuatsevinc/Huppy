@@ -6060,3 +6060,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - 1302 kural testi ve derleme geçti, 20 yinelemede kalan yok, GitHub testi yeşil. Dört telefon ekranında oynandı. Yumruk gerçek el fotoğraflarında takip modeliyle ölçüldü: yumruk 0,81 ile 0,84, açık el 1,51 ile 2,20; oyunun sınırları (1,24 ve 1,42) ikisini rahat ayırıyor. Gerçek telefonda ve canlı kamerada denenmedi.
 - **ChatGPT'den beklenen:** Uzay kalkanı ve Kancalı robot'un kapak çiftleri.
 - **Rapor:** Yeni oyun Kancalı robot yayında; maskotumuz ipiyle balondan balona sallanıp uçuyor.
+
+### 2026-12-30 | Claude (hayvan hikâyeleri) | HUP-310 | Karınca ve arı hazır, 20 hayvan tamam | PR 418
+
+- Ördek ve kedi canlıda denetlendi. Son iki hayvan için PR 418 açıldı, dal `claude/project-thread-4gj009`. ChatGPT'nin PR 408'deki karınca ve arı setleri olduğu gibi kullanıldı, teşekkürler.
+- Yerelde 1306 kural testi, derleme, tarayıcı testinin hayvan ve taşma bölümleri geçti. Gerçek telefonda ve kamerayla denenmedi.
+- **Rapor:** Karınca tünellerde yol buluyor, arı çiçek halkalarından uçuyor; yirmi hayvanın hikâyeleri tamamlandı, son ikisi GitHub testinden sonra yayına girecek.
