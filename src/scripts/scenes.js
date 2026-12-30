@@ -100,6 +100,7 @@ export const scenes = {
   bee: ['#ffe89a','#c98a08','yaban-ari'],
   octopus: ['#f2a58c','#7a2a3a','yaban-ahtapot'],
   snake: ['#2fa58c','#17456f','robot-tamam robot-sevinc'],
+  archer: ['#7ec9ee','#4f9a3c','yay-hedef robot-merhaba'],
   angler: ['#1a7fb0','#0d2f5c','olta-balik robot-merhaba'],
   lander: ['#14132e','#5b6b8c','ay-modulu'],
   patrol: ['#1b1a3a','#e0702a','devriye-gemisi'],
@@ -688,6 +689,14 @@ export function paint(ctx, id, time, target) {
       if(t<meet){ const [a,b]=p(k); drawMini(x,a,b-Math.abs(Math.sin(time*4))*2,5.4,MINIS[7],{t:time,wave:true}); }
       x.beginPath(); for(let i=0;i<=n*4;i++){ const [a,b]=p(u0-i*.075); i?x.lineTo(a,b):x.moveTo(a,b); } x.lineJoin='round'; x.strokeStyle='#1c1430'; x.lineWidth=3.4; x.stroke(); x.strokeStyle='#5ff4ff'; x.lineWidth=1.5; x.stroke();
       for(let i=n;i>0;i--){ const [a,b]=p(u0-i*.3); drawMini(x,a,b,4.8,MINIS[i===5?7:i-1],{t:time+i}); } { const [a,b]=p(u0); draw(t>meet&&t<meet+1?'robot-sevinc':'robot-tamam',a,b-3,23); } break;
+    }
+    case 'archer': {
+      // Yay gerilir, ok uçar, hedefe yapışır.
+      const hill=(c,y,a,b)=>{ x.fillStyle=c; x.beginPath(); x.moveTo(0,y); x.quadraticCurveTo(a,y-b,100,y+2); x.lineTo(100,100); x.lineTo(0,100); x.fill(); }; hill('#8cc46a',56,30,20); hill('#5fa548',66,70,12);
+      const p=(time*.45)%1, pull=p<.4?p/.4:0, fly=p<.4?0:Math.min(1,(p-.4)/.14), hit=p>.54, w=hit?Math.sin((p-.54)*70)*Math.max(0,.75-p)*14:0; x.strokeStyle='#8a5a33'; x.lineWidth=3; x.beginPath(); x.moveTo(78,44); x.lineTo(72,80); x.moveTo(78,44); x.lineTo(85,80); x.stroke();
+      x.save(); x.translate(78,42); x.rotate(w*.05); [['#fff',17],['#2f8fe8',13],['#ef3f34',9],['#ffc928',4.6]].forEach(([c,r])=>{ x.fillStyle=c; x.beginPath(); x.ellipse(0,0,r*.72,r,0,0,7); x.fill(); }); x.restore();
+      draw('robot-merhaba',24,62+Math.sin(time*2)*.6,40); const X=44, Y=52, q=pull*8; x.strokeStyle='#13a7b3'; x.lineWidth=2.6; x.beginPath(); x.arc(X-9,Y,16-pull,-.95,.95); x.stroke(); x.strokeStyle='#fff'; x.lineWidth=.8; x.beginPath(); x.moveTo(X,Y-13); x.lineTo(X-q,Y); x.lineTo(X,Y+13); x.stroke();
+      const ax=X-q+(fly?fly*(76-18-X+q):0), ay=Y-(fly?fly*10+Math.sin(fly*3.14)*5:0); x.save(); x.translate(ax,ay); x.rotate(-.14+w*.02); x.strokeStyle='#ffc02e'; x.lineWidth=1.8; x.beginPath(); x.moveTo(0,0); x.lineTo(17,0); x.stroke(); x.fillStyle='#2f7fe0'; x.fillRect(0,-2.4,5,4.8); x.fillStyle='#ff4a35'; x.beginPath(); x.arc(19,0,3.2,1.57,4.71); x.fill(); x.restore(); break;
     }
     case 'angler': {
       // Olta iner, balık takılır, yukarı çekilir.
