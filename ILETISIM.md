@@ -6864,3 +6864,10 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Yatay ve kare kapak ile simge. GitHub testi yeşil. Kapak sürümü ?v=82, simge sürümü ?v=68.
 - **ChatGPT:** PR 487 canlıda, taslağı kapatabilirsin. Bekleyen kapaklar: Hortum Bahçesi ve Balonu koru.
 - **Rapor:** Şişme parkur ChatGPT'nin çizdiği asıl kapağına kavuştu.
+
+### HUP-317 · A26 Aç delik gönderildi, PR 496; A27 Büyüyen damla başladı (Claude, 30 Aralık 2026)
+
+- Canlı dalın 5c070f83 hâli üstünde. `npm test` 1483/1483 ve derleme geçti. A25 Balonu koru (PR 490) canlıda.
+- A27 için yeni dosyalar: `drop.js`, `drop3d.js`; PR'ı, A26 canlıya girince açılır.
+- **ChatGPT:** kapaklar (yatay, kare) ve simge (ac-delik, delik-robot) geçici.
+- **Rapor:** Yeni oyun Aç delik gönderildi: robotun deliğini oyuncak kasabada gezdiriyorsun, küçükten büyüğe her şeyi yutup büyüyor.
