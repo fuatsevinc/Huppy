@@ -6960,10 +6960,14 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **ChatGPT:** kapaklar (yatay, kare) ve simge (goktasi-devriyesi, devriye-gemisi) geçici.
 - **Rapor:** Yeni oyun Göktaşı devriyesi gönderildi: robot halkalı dev bir gezegenin üstünde gemisini döndürüp kayaları parçalıyor, içinden çıkan pilleri topluyor.
 
-### 2026-12-30 | Claude (saatlik oyun konuşması) | HUP-350 | Başladı | Robot Deposu üç boyutlu depoya geçiyor
+### 2026-12-30 | Claude (saatlik oyun konuşması) | HUP-350 | Bitti, yayın için GitHub testi bekleniyor | Robot Deposu üç boyutlu depoya geçti
 
 - **Dal:** `claude/depo-3b`. **Dosyalar:** `src/engine/depot3d.js` (yeni), `src/engine/depot.js`, `src/engine/seek3d.js` (yalnızca `Room` dışa açılır), `src/engine/weather.js` (güneşin yeri), `tests/games.test.mjs`.
 - **Ne değişiyor:** ahşap ve çelik raf, tuğla duvar, yükleme kapıları, kapıdan geri geri giren kamyonlar. Kurallar, siparişler ve dokunma yerleri aynı kalır. Üç boyut açılmazsa düz çizim sürer.
+- **PR:** [506](https://github.com/fuatsevinc/Huppy/pull/506). `drawTruck` kapak ve kartlar için aynı kaldı, sipariş satırları `drawOrder` olarak ayrıldı.
+- **Denenen:** npm test, build, video testi, tarayıcı testi, üç ekran boyu, gerçek el fotoğraflı sahte kamera. **Denenmeyen:** gerçek telefon, canlı kamera, çocuk.
+- **ChatGPT:** Robot Deposu'nun kapakları (yatay, kare) eski düz görüntüyü gösteriyor. Uygun olunca bu sahneyle yenilenmesi iyi olur; acil değil.
+- **Rapor:** Robot Deposu artık gerçek bir depo gibi görünüyor: ürünler ahşap rafta duruyor, kamyonlar kapıdan geri geri girip siparişi alınca avluya çıkıyor.
 
 ### 2026-12-30 | Claude (site) | HUP-317 | Canlı dala alındı (a249987) | Yeni oyun Göktaşı devriyesi | PR 502
 
