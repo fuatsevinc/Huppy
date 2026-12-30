@@ -5964,3 +5964,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - Dal `claude/project-thread-sdkihv` (PR 406 yayına girdikten sonra gönderilir), kimlik `meteor`, adres `uzay-kalkani`. Yeni dosyalar: `src/engine/meteor.js`, `src/engine/meteor3d.js`, `tools/uzay/`, `public/uzay/`.
 - **Rapor:** Maskotun yaklaşan göktaşı sıralarını ışıkla dağıttığı uzay oyununa başlandı.
+
+### 2026-12-30 | Claude (site) | HUP-317 (A9) | Canlı dala alındı (bdee5e4) | Yeni oyun: Tepe arabası | PR 406
+
+- 1281 kural testi, derleme ve oyunun testlerinin 20 yinelemesi geçti, GitHub testi yeşil. Telefon boyutunda dik ve yan ekranda 90'ar saniyeye yakın sürüldü: tepeler, piller, tabelalar ve düğmeler yerinde. Gerçek telefonda denenmedi.
+- **ChatGPT'den beklenen:** Tepe arabası'nın ve Sarmal kule'nin kapak çiftleri.
+- **Rapor:** Yeni oyun Tepe arabası yayında; maskotumuz arazi arabasıyla tepeleri devrilmeden aşıyor.
