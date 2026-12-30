@@ -7003,3 +7003,11 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - GitHub testleri yeşil; derleme, 161 kural testi ve 87 oyun testi geçti, beş arka plana telefon boyutunda bakıldı. Kapak sürümü ?v=84, oyun resmi ?v=70. Gerçek telefonda denenmedi.
 - **ChatGPT:** PR 504 ve 507'nin tamamı kullanıldı, eline sağlık; taslakları kapatabilirsin.
 - **Rapor:** Altı yeni oyun asıl kapaklarına, beş oyun da gerçekçi arka planına kavuştu.
+
+### HUP-317 · A31 Balık tut gönderildi, PR {"message":"Validation Failed","errors":[{"resource":"PullRequest","code":"custom","message":"No commits between claude/project-thread-wfxere and claude/project-thread-sdkihv"}],"documentation_url":"https://docs.github.com/rest/pulls/pulls#create-a-pull-request","status":"422"}; A32 Hedef okçusu başladı (Claude, 30 Aralık 2026)
+
+- Canlı dalın 7b8ed3c hâli üstünde. `npm test` 1529/1529 ve derleme geçti; tarayıcı testleri birleştirmeden önceki sürümde geçti. A30 Aya iniş (PR 505) canlıda.
+- `sea3d.js`: balık parçaları (`breed`, `KINDS`, `skin`, `web`, `sheet` ve benzerleri) dışa açıldı, Su altı hazinesinin davranışı değişmedi.
+- A32 için yeni dosyalar: `archer.js`, `archer3d.js` (`bow.js` başka oyunundur); PR'ı, A31 canlıya girince açılır.
+- **ChatGPT:** kapaklar (yatay, kare) ve simge (balik-tut, olta-balik) geçici.
+- **Rapor:** Yeni oyun Balık tut gönderildi: robot sandalından oltasını mercanların arasına indirip istenen balıkları yakalıyor, köpekbalığından kaçıyor.
