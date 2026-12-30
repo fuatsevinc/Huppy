@@ -81,6 +81,7 @@ import * as Clump from '../src/engine/clump.js';
 import * as Marble from '../src/engine/marble.js';
 import * as Bike from '../src/engine/bike.js';
 import * as Shield from '../src/engine/shield.js';
+import * as Sprinkler from '../src/engine/sprinkler.js';
 import * as Hoop from '../src/engine/hoops.js';
 import * as Golf from '../src/engine/golf.js';
 import { BIRDS, Land, project } from '../src/engine/flight.js';
@@ -6378,6 +6379,47 @@ test('bahçe kalkanı: pili yetmeyen dikemez, biten dalga puan verir, kartlar ka
   for (let no = 0; no < 12; no++) { const L = Shield.wave(no, Shield.RULES.klasik, Math.random); assert.equal(L.some(q => q[1] === 'mor'), no % 3 === 2); for (const [t, k, c] of L) { assert.ok(t >= 0 && Shield.CLOUDS[k] && c >= 0 && c < Shield.COLS); } } assert.ok(!Shield.wave(2, Shield.RULES.sakin).some(q => q[1] === 'mor'));
   for (const [W, H] of [[1280, 720], [720, 1280], [360, 740], [844, 390]]) { const g = new Game('shield', W, H, null, { touch: true, mode: 'klasik' }); g.wait = 0; g.update(1 / 60, []); for (const q of g.shieldSpots()) { assert.ok(q.x > 0 && q.x < W && q.y > 0 && q.y < H, `${W} ${q.k || q.i}`); assert.equal(g.shieldAt(q), q.k ? 'k' + q.k : q.i, `${W}x${H} ${q.k || q.i}`); } }
 });
+// ---- Kule bekçisi
+// Yapay oyuncu: advise() neyi hangi taşa kuracağını söyler; önce kartı, sonra taşı gerçek bir oyuncu gibi gösterir. think iki kuruş arasındaki süre.
+const sprinklerBot = (mode, by, { W = 1280, H = 720, secs = 200, think = 1.5, stop } = {}) => {
+  const g = new Game('sprinkler', W, H, null, { touch: by !== 'el', mode }), t = new Touch(); let wait = 2, plan = [], hold = 0, at = { x: W / 2, y: H * .02 }, walk = 0; g.wait = 0;
+  const tap = k => { t.key(k, true, g); g.update(1 / 60, t.hands(g, 1 / 60)); t.key(k, false, g); };
+  for (let i = 0; i < 60 * secs && !g.over && !stop?.(g); i++) {
+    const Q = g.sprinkler_; if (Q && (wait -= 1 / 60) <= 0 && !plan.length) { wait = think * (.7 + Math.random() * .6); const a = Sprinkler.advise(Q, g.sprinklerCards()), L = g.sprinklerSpots(); if (a) { plan = [L.find(q => q.i === a.i)]; if (a.k && Q.pick !== a.k) plan.unshift(L.find(q => q.k === a.k)); hold = walk = 0; } }
+    if (by === 'el') { if (plan.length) { at = plan[0]; if ((hold += 1 / 60) > 1.1) { plan.shift(); hold = 0; } } else at = { x: W * .5, y: H * .02 }; const l = handUp([0, 1, 0, 0, 0], W / 2, H / 2, 90), dx = at.x - l[8].x, dy = at.y - l[8].y; g.update(1 / 60, [{ id: 1, c: { x: at.x, y: at.y }, l: l.map(p => ({ ...p, x: p.x + dx, y: p.y + dy })) }]); continue; }
+    if (plan.length && by === 'dokun') { const q = plan.shift(); t.press(1, q.x, q.y); for (let j = 0; j < 4; j++) g.update(1 / 60, t.hands(g, 1 / 60)); t.release(1); for (let j = 0; j < 4; j++) g.update(1 / 60, t.hands(g, 1 / 60)); continue; }
+    if (plan.length) { const q = plan[0]; if (q.k) { tap(String(g.sprinklerCards().indexOf(q.k) + 1)); plan.shift(); } else if (Q.pad === q.i) { tap(' '); plan.shift(); } else if (walk++ > 14) plan.shift(); else { const c = g.sprinklerSpots().find(o => o.i === (Q.pad ?? 5)), dx = q.x - c.x, dy = q.y - c.y; tap(walk % 3 && Math.abs(dx) > Math.abs(dy) || Math.abs(dy) < 4 ? dx > 0 ? 'ArrowRight' : 'ArrowLeft' : dy > 0 ? 'ArrowDown' : 'ArrowUp'); } continue; }
+    g.update(1 / 60, t.hands(g, 1 / 60));
+  } return g;
+};
+test('kule bekçisi: dikkatli oyuncu yıldız alır, hiç oynamayan puan almaz', () => {
+  for (const mode of Object.keys(Sprinkler.RULES)) { let one = 0, two = 0; for (const s of [2, 5, 8, 11]) { const g = seeded(s * 7919, () => sprinklerBot(mode, 'dokun', { secs: 700 })); assert.ok(g.over, `${mode} biter`); if (g.score >= g.stars[0]) one++; if (g.score >= g.stars[1]) two++; } assert.equal(one, 4, `${mode} bir yıldız`); assert.ok(two >= 3, `${mode} iki yıldız: ${two}`); }
+  for (const mode of Object.keys(Sprinkler.RULES)) seeded(7919 * 3, () => { const g = new Game('sprinkler', 1280, 720, null, { touch: true, mode }), t = new Touch(); g.wait = 0; for (let i = 0; i < 60 * 160 && !g.over; i++) g.update(1 / 60, t.hands(g, 1 / 60)); assert.equal(g.score, mode === 'klasik' ? 0 : g.score); assert.ok(g.score < g.stars[0], `${mode} ${g.score}`); if (mode === 'klasik') assert.equal(g.lives, 0); });
+});
+test('kule bekçisi: el, dokunma ve tuşla her ekranda kurulur', () => {
+  let s = 5021; for (const by of ['el', 'dokun', 'tuş']) for (const [W, H] of [[1280, 720], [720, 1280], [360, 740]]) for (const mode of Object.keys(Sprinkler.RULES)) {
+    const g = seeded(s++ * 7919, () => sprinklerBot(mode, by, { W, H, secs: 45, stop: g => { for (const o of g.sprinkler_?.balls || []) assert.ok(Number.isFinite(o.s) && Number.isFinite(o.hp)); } })), n = g.sprinkler_.jets.filter(Boolean).length; assert.ok(n >= 2, `${mode} ${by} ${W}: ${n} fıskiye`); assert.ok(g.score > 0, `${mode} ${by} ${W}: ${g.score}`);
+  }
+});
+test('kule bekçisi: haritalarda yol kalenin kapısında biter, taşlar yola ve birbirine değmez', () => {
+  for (const M of Sprinkler.MAPS) { assert.ok(M.spots.length >= 9); assert.ok(M.L > 24 && M.L < 34); assert.ok(Math.hypot(M.path.at(-1)[0] - M.home[0], M.path.at(-1)[1] - M.home[1]) < .15); for (const [i, s] of M.spots.entries()) { assert.ok(Math.min(...M.path.map(p => Math.hypot(p[0] - s.u, p[1] - s.v))) > .9); for (const q of M.spots.slice(i + 1)) assert.ok(Math.hypot(q.u - s.u, q.v - s.v) > 1.6); } for (let i = 1; i < M.path.length; i++) assert.ok(Math.hypot(M.path[i][0] - M.path[i - 1][0], M.path[i][1] - M.path[i - 1][1]) < .13); }
+});
+// Kurulu kumsal: birinci haritada, yolun en çoğunu gören taşta tek fıskiye ve verilen balonlar vardır.
+const sprinklerAt = (mode, k, lv, balls, secs, set = () => {}) => seeded(9 * 7919, () => { const g = new Game('sprinkler', 1280, 720, null, { touch: true, mode }); g.wait = 0; g.update(1 / 60, []); const Q = g.sprinkler_, M = Sprinkler.MAPS[Q.map = 0], best = M.spots.reduce((a, s, i) => s.n > M.spots[a].n ? i : a, 0), S = M.spots[best], near = M.path.reduce((a, p, i) => Math.hypot(p[0] - S.u, p[1] - S.v) < Math.hypot(M.path[a][0] - S.u, M.path[a][1] - S.v) ? i : a, 0) * .1; Q.jets = M.spots.map(() => null); Q.list = [[999, 1]]; Q.save = 0; if (k) Q.jets[best] = { k, lv, t: Q.t - 2, up: Q.t - 2, wait: 0, hit: -9, a: 0 }; Q.balls = balls.map(([d, hp], id) => ({ id: id + 500, s: (d === 'son' ? M.L - .1 : near + d), hp, all: hp, big: false, off: 0, t: Q.t, slow: 0, hit: -9 })); set(Q, g, best); const from = Q.balls.map(b => b.s); for (let i = 0; i < secs * 60; i++) g.update(1 / 60, []); return { g, Q, best, went: Q.balls.map(b => b.s - from[b.id - 500]) }; });
+test('kule bekçisi: her fıskiye kendi işini yapar', () => {
+  const a = sprinklerAt('klasik', 'fiskiye', 0, [[0, 3], [-.6, 3]], .4); assert.deepEqual(a.Q.balls.map(b => b.hp), [2, 3], 'öndekini vurur'); assert.equal(a.g.score, 1); const r = sprinklerAt('klasik', 'halka', 0, [[.3, 3], [0, 3], [-.3, 3], [-.5, 3]], .1); assert.deepEqual(r.Q.balls.map(b => b.hp).sort(), [2, 2, 2, 3], 'çevresindeki üç balon');
+  const k = sprinklerAt('klasik', 'kar', 0, [[0, 3]], .8), n = sprinklerAt('klasik', null, 0, [[0, 3]], .8); assert.ok(k.went[0] < n.went[0] * .6, 'yavaşlatır'); assert.equal(k.Q.balls[0].hp, 3); const t = sprinklerAt('klasik', 'top', 0, [[0, 5], [-.4, 5], [-3, 5]], .7); assert.deepEqual(t.Q.balls.map(b => b.hp), [2, 2, 5], 'yakındakiler ıslanır');
+});
+test('kule bekçisi: yeniden dokununca güçlenir, pili yetmeyen kuramaz, pil bitince yavaşça dolar', () => {
+  const u = sprinklerAt('klasik', 'fiskiye', 0, [], .1, (Q, g, i) => { Q.cash = 20; g.sprinklerAct(Q, i); g.sprinklerAct(Q, i); g.sprinklerAct(Q, i); }); assert.equal(u.Q.jets[u.best].lv, 2); assert.equal(u.Q.cash, 4); const n = sprinklerAt('klasik', null, 0, [], .1, (Q, g, i) => { Q.cash = 3; Q.pick = 'top'; g.sprinklerAct(Q, i); }); assert.equal(n.Q.jets[n.best], null); assert.equal(n.Q.cash, 3); const d = sprinklerAt('klasik', null, 0, [], 6, Q => { Q.cash = 0; }); assert.equal(d.Q.cash, 2);
+});
+test('kule bekçisi: robot dalgada bir balonu geri üfler, sonraki can götürür; süreli ve sakin sürümde can yoktur', () => {
+  const s = sprinklerAt('klasik', null, 0, [['son', 1]], .5, Q => { Q.save = 1; }); assert.equal(s.g.lives, 3); assert.equal(s.Q.save, 0); assert.ok(s.went[0] < -1); const l = sprinklerAt('klasik', null, 0, [['son', 1]], .5); assert.equal(l.g.lives, 2); assert.equal(l.Q.balls.length, 0); const c = sprinklerAt('sakin', null, 0, [['son', 1]], 1); assert.ok(!c.g.over); assert.ok(c.went[0] < -3); const u = sprinklerAt('sure', null, 0, [['son', 1]], .5); assert.equal(u.Q.balls.length, 0); assert.ok(!(u.g.ending > 0));
+});
+test('kule bekçisi: biten dalga puan verir, her dördüncü dalgada zeplin gelir, kartlar taşların üstüne binmez', () => {
+  const w = sprinklerAt('klasik', 'fiskiye', 2, [[-.5, 2]], 4, Q => { Q.list = []; }); assert.ok(w.Q.no >= 1); assert.equal(w.g.score, 7); for (let no = 0; no < 12; no++) { const L = Sprinkler.parade(no, Sprinkler.RULES.klasik); assert.equal(L.some(q => !q[1]), no % 4 === 3); for (const [t, n] of L) assert.ok(t >= 0 && n >= 0); } assert.ok(!Sprinkler.parade(3, Sprinkler.RULES.sakin).some(q => !q[1]));
+  for (let map = 0; map < Sprinkler.MAPS.length; map++) for (const [W, H] of [[1280, 720], [720, 1280], [360, 740], [844, 390]]) { const g = new Game('sprinkler', W, H, null, { touch: true, mode: 'klasik' }); g.wait = 0; g.update(1 / 60, []); g.sprinkler_.map = map; for (const q of g.sprinklerSpots()) { assert.ok(q.x > 0 && q.x < W && q.y > 0 && q.y < H, `${W} ${q.k || q.i}`); assert.equal(g.sprinklerAt(q), q.k ? 'k' + q.k : q.i, `${map} ${W}x${H} ${q.k || q.i}`); } }
+});
 test('kart yerleri: kartlar ve pil sayacı sayfanın sürüm ve kayıt düğmelerine değmez, birbirine binmez', () => {
   // Kamerasız oyunda sayfanın düğmeleri (Player.astro): üst sıra ve sürüm yazısı, sağ altta 52 piksellik kayıt düğmesi.
   for (const [w, h] of [[568, 320], [640, 360], [667, 375], [740, 360], [844, 390], [932, 430], [1024, 600], [1024, 768], [1280, 720], [1366, 768], [1920, 1080], [360, 740], [390, 844], [768, 1024]]) for (let n = 3; n <= 5; n++) {
@@ -6391,7 +6433,7 @@ test('hedef: puanın yanında sıradaki yıldız durur, bölümün hedefi varsa 
   for (const d of GAMES) { if (d.free || d.held || d.bare || d.goal === false || !d.modes?.[0]?.stars) continue; const a = new Game(d.id, 390, 844, null, { touch: true }).aimStar(); assert.ok(a?.need > 0, d.id); }
 });
 test('yakalanma sahnesi: can bitince oynar ve sonra oyun biter; üç boyut yoksa ya da can varsa oynamaz', () => {
-  const own = GAMES.filter(d => d.ownEnd && !d.wild).map(d => d.id); for (const id of ['runner', 'copter', 'isles', 'hedge', 'strider', 'hopper', 'helix', 'climber', 'meteor', 'swing', 'jetpack', 'rhythm', 'leap', 'hoops', 'penalty', 'sled', 'soar', 'dash', 'barrel', 'trial', 'park', 'escort', 'hole', 'dew', 'area', 'patrol', 'lander', 'angler', 'archer', 'billiard', 'pinball', 'clump', 'marble', 'shield', 'bike']) {
+  const own = GAMES.filter(d => d.ownEnd && !d.wild).map(d => d.id); for (const id of ['runner', 'copter', 'isles', 'hedge', 'strider', 'hopper', 'helix', 'climber', 'meteor', 'swing', 'jetpack', 'rhythm', 'leap', 'hoops', 'penalty', 'sled', 'soar', 'dash', 'barrel', 'trial', 'park', 'escort', 'hole', 'dew', 'area', 'patrol', 'lander', 'angler', 'archer', 'billiard', 'pinball', 'clump', 'marble', 'shield', 'bike', 'sprinkler']) {
     assert.ok(own.includes(id), id); const run = scene => { const g = new Game(id, 1280, 720, null, { touch: true }); g.wait = 0; if (scene) g.view = { scene: { shoot() {}, point: () => ({ x: 0, y: 0, s: 1 }) } }; g.lives = 1; g.lose(.9); let n = 0; while (!g.over && n < 900) { g.update(1 / 60, []); n++; } return [g, n / 60]; };
     const [a, long] = run(true), [b, short] = run(false); assert.ok(a.over && a.caught_ > 4, id); assert.ok(long > 5 && long < 5.4, `${id} ${long}`); assert.ok(b.over && !b.caught_ && short < 1.1, `${id} ${short}`);
     const t = a.turned(720, 1280, {}); assert.equal(t.caught_, a.caught_); } const c = new Game('hoops', 1280, 720, null, { touch: true, mode: 'sure' }); assert.equal(c.canCatch(), false);
