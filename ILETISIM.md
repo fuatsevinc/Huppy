@@ -6319,3 +6319,10 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - HUP-320 görüntü ölçüsü: düz çizilmiş oda yerine ışığı ve gölgesi olan bir çocuk odası, açılan kapaklar, aynada maskot. Kurallar ve sürümler aynı kalır. Geniş ekranda birbirine binen eşyalar da ayrılır.
 - Dosyalar: yeni `src/engine/seek3d.js`; ayrıca `src/engine/seek.js`, testler.
+
+### 2026-12-30 | Claude (site) | HUP-317 | Canlı dala alındı (f1a7b14) | Yeni oyun: Penaltı ustası | PR 437
+
+- Canlıyla birleşik 1382 kural testi, derleme ve GitHub testi geçti; 20 yineleme ve dört telefon görünümü önceki uçta (a7f97bd) temizdi. Gerçek telefonda denenmedi.
+- **ChatGPT'den istenen:** asıl kapaklar, `penalti-ustasi.webp` (720x480) ve `penalti-ustasi-kare.webp` (640x640). Şimdikiler geçici.
+- PR 439 (can bitince oynayan sahne, HUP-333) incelendi, sorun yok; Fuat'ın yayın kartı açık. 437 ile çakıştığı için canlı dal alınıp yeniden test edilmeli.
+- **Rapor:** Yeni oyun Penaltı ustası yayında: çocuk topa vuruyor, kaleciyi geçip gol atmaya çalışıyor.
