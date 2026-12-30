@@ -25,11 +25,16 @@ function brain(g, me) {
   const free = LANES.filter(x => !bad.some(o => o.at - Q.s < 8 && Math.abs(o.x - x) < 1)), want = fork ? fork.x : hop && free.some(x => Math.abs(x - LANES[hop.lane]) < .3) ? LANES[hop.lane] : good && free.some(x => Math.abs(x - good.x) < .3) ? good.x : free.sort((a, b) => Math.abs(a - Q.px) - Math.abs(b - Q.px))[0] ?? 0;
   return { x: (want / 1.75 / 2.9 + .5) * W, y: jump ? H * .25 : low };
 }
+// Yapay oyuncunun parmağı: istediği yola gitmek ya da zıplamak için alttaki boşlukta çizgi çizer. Gerçek parmak gibi çizgi beş kare sürer.
+function draw(g, t, p, me) {
+  const Q = g.wild_, { W, H, U } = g; if (me.stroke) { const s = me.stroke; s.n++; t.move(1, W / 2 + s.dx * U * s.n / 5, H * .85 + s.dy * U * s.n / 5); if (s.n === 5) { t.release(1); me.stroke = null; me.rest = 3; } return; } if (me.rest-- > 0) return;
+  const near = x => [0, 1, 2].reduce((a, b) => Math.abs(LANES[b] - x) < Math.abs(LANES[a] - x) ? b : a), gap = near((p.x / W - .5) * 2.9 * 1.75) - near(Q.to ?? Q.px), up = p.y < H * .36; if (Q.watch || up && Q.air || !up && !gap) return; me.stroke = { n: 0, dx: up ? 0 : gap * .21, dy: up ? -.14 : 0 }; t.press(1, W / 2, H * .85);
+}
 function run(id, mode, touch, W, H, think = brain, max = 240) {
   const g = start(id, mode, touch, W, H), me = {}, t = new Touch(); let n = 0, was = null;
   while (n++ < max * 60 && !g.over && g.mode.id === mode && g.wild_?.phase !== 'bitti') {
     const p = g.wild_ ? think(g, me) : { x: W / 2, y: H * .7 }; me.last = p; let hs;
-    if (touch) { if (p.tap && n % 12 === 0) { t.press(1, p.x, p.y); was = true; } else if (was && p.tap) { t.release(1); was = false; } else if (!p.tap) { if (!was) { t.press(1, p.x, p.y); was = true; } else t.move(1, p.x, p.y); } hs = t.hands(g, DT); } else hs = [hand(g, p.x, p.y)];
+    if (touch && g.wild_ && g.wildLines()) { if (was) { t.release(1); was = false; } else draw(g, t, p, me); hs = t.hands(g, DT); } else if (touch) { if (p.tap && n % 12 === 0) { t.press(1, p.x, p.y); was = true; } else if (was && p.tap) { t.release(1); was = false; } else if (!p.tap) { if (!was) { t.press(1, p.x, p.y); was = true; } else t.move(1, p.x, p.y); } hs = t.hands(g, DT); } else hs = [hand(g, p.x, p.y)];
     g.update(DT, hs);
   }
   return { g, time: n / 60 };
@@ -61,6 +66,16 @@ test('on dilde her hikâyenin adı, başlangıcı ve sonu var', async () => {
     for (const l of LANGS) { const t = (await import(`../src/i18n/diller/${l}.js`)).default; assert.deepEqual(Object.keys(t.play.versions[id]), ids); assert.deepEqual(Object.keys(all[l]), ids); for (const k of ids) { assert.ok(t.play.versions[id][k].startsWith(k + ' ')); assert.equal(all[l][k].length, 2); for (const w of all[l][k]) assert.ok(w.length > 15 && w.length < 190, `${l} ${k}`); } for (const k of ['wildAgain', 'wildStill', 'wildSmell', 'wildWhere', 'wildJump', 'wildTracks', 'wildHear', 'wildPounce', 'wildLight', 'wildCurl', 'wildPack', 'wildTail', 'wildRoar', 'wildSpray', 'wildMum', ...KINDS.map(k => 'wild_' + k), ...ANIMALS[id].stories.map(s => s.how).filter(Boolean)]) assert.match(t.play[k], /\S/, l + k); }
   }
 });
+test('çizgi: yana çizgi yol değiştirir, uzunu iki yol götürür, yukarı zıplatır, aşağı yavaşlatır, kısa dokunuş da işler', () => quiet(() => {
+  for (const [W, H] of [[390, 844], [1280, 720]]) {
+    const go = (points, wait = 40, from) => { const g = start('fox', '1-1', true, W, H), t = new Touch(), U = Math.min(W, H); g.update(DT, []); const Q = g.wild_; Object.assign(Q, { phase: 'oyna', next: 1e9, things: [] }); for (let i = 0; i < 30; i++) g.update(DT, t.hands(g, DT)); if (from) Q.px = Q.to = from; let high = 0, slow = 9; const step = () => { g.update(DT, t.hands(g, DT)); high = Math.max(high, Q.y); slow = Math.min(slow, Q.speed); }, [a, ...rest] = points; slow = 9;
+      t.press(1, W * a[0], H * a[1]); let last = { x: W * a[0], y: H * a[1] }; for (const [dx, dy] of rest) { const o = last; for (let i = 1; i <= 6; i++) { last = { x: o.x + dx * U * i / 6, y: o.y + dy * U * i / 6 }; t.move(1, last.x, last.y); step(); } } if (rest.length === 0) step(); t.release(1); for (let i = 0; i < wait; i++) step(); return { px: Q.px, high, slow, lives: g.lives }; }, near = (a, b, m) => assert.ok(Math.abs(a - b) < .06, `${m} ${W}: ${a}`);
+    for (const x of [.3, .5, .8]) { near(go([[x, .85], [.1, 0]]).px, LANES[2], 'sağ'); near(go([[x, .85], [-.1, 0]]).px, LANES[0], 'sol'); const up = go([[x, .85], [0, -.15]]); assert.ok(up.high > .8, `zıpla ${up.high}`); near(up.px, 0, 'zıplarken yol'); }
+    near(go([[.5, .85], [.42, 0]], 60, LANES[0]).px, LANES[2], 'uzun çizgi'); near(go([[.5, .85], [.12, 0]], 60, LANES[0]).px, 0, 'kısa çizgi'); const both = go([[.5, .85], [.2, 0], [0, -.15]]); near(both.px, LANES[2], 'dönen çizgi'); assert.ok(both.high > .8);
+    const slow = start('fox', '1-1', true, W, H), T = new Touch(); slow.update(DT, []); Object.assign(slow.wild_, { phase: 'oyna', next: 1e9, things: [] }); T.press(1, W / 2, H * .85); for (let i = 1; i <= 90; i++) { if (i % 15 === 0) T.move(1, W / 2 + Math.min(W, H) * .2 * i / 90, H * .85); slow.update(DT, T.hands(slow, DT)); } T.release(1); for (let i = 0; i < 40; i++) slow.update(DT, T.hands(slow, DT)); near(slow.wild_.px, LANES[2], 'yavaş çizgi');
+    const down = go([[.5, .75], [0, .2]]); assert.equal(down.high, 0); assert.ok(down.slow < 4, `yavaş ${down.slow}`); near(go([[.1, .8]]).px, LANES[0], 'sola dokunuş'); near(go([[.9, .8]]).px, LANES[2], 'sağa dokunuş'); assert.ok(go([[.5, .8]]).high > .8);
+  }
+}));
 test('çekirge: zıplamadan yakalanmaz, kaçırınca can gitmez, aynı yolda zıplayınca yakalanır', () => quiet(() => {
   const g = start('fox', '1-2', false); let jump = false; const step = () => { const Q = g.wild_, o = Q?.things.find(o => o.k === 'hop'); if (Q) Q.things = Q.things.filter(o => o.k !== 'block'); g.update(DT, [hand(g, ((o ? LANES[o.lane] : 0) / 1.75 / 2.9 + .5) * g.W, jump && o && o.at - Q.s < 2.2 ? g.H * .25 : g.H * .7)]); };
   step(); g.wild_.phase = 'oyna'; for (let i = 0; i < 20 * 60; i++) step(); assert.equal(g.wild_.got, 0); assert.equal(g.lives, 3); jump = true; for (let i = 0; i < 15 * 60; i++) step(); assert.ok(g.wild_.got >= 2, `${g.wild_.got}`);
