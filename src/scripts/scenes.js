@@ -78,6 +78,8 @@ export const scenes = {
   dolphin: ['#7fd3ee','#1f6fa3','yaban-yunus'],
   eagle: ['#ffd9a0','#7a4a1e','yaban-kartal'],
   owl: ['#8f93d8','#2c2f63','yaban-baykus'],
+  duck: ['#9adfe0','#1f7a86','yaban-ordek'],
+  cat: ['#ffd2a0','#b85a1c','yaban-kedi'],
   octopus: ['#f2a58c','#7a2a3a','yaban-ahtapot'],
   snake: ['#2fa58c','#17456f','robot-tamam robot-sevinc'],
   meteor: ['#141238','#3a2f7a','uzay-gemisi'],
@@ -487,6 +489,17 @@ export function paint(ctx, id, time, target) {
       // Kartal karlı dağların önünde süzülür, bir bulut halkası ona doğru büyür.
       const g=x.createLinearGradient(0,0,0,62); g.addColorStop(0,'#6fb2e8'); g.addColorStop(.7,'#ffe0b8'); g.addColorStop(1,'#ffd09a'); x.fillStyle=g; x.fillRect(0,0,100,62); for(const [X,h,w,c] of [[20,34,30,'#8aa0c4'],[74,38,34,'#7c93ba'],[48,25,30,'#94a9ca']]) { x.fillStyle=c; x.beginPath(); x.moveTo(X-w,62); x.lineTo(X,62-h); x.lineTo(X+w,62); x.fill(); x.fillStyle='#fff'; x.beginPath(); x.moveTo(X-w*.26,62-h*.74); x.lineTo(X,62-h); x.lineTo(X+w*.26,62-h*.74); x.lineTo(X+w*.08,62-h*.8); x.lineTo(X-w*.06,62-h*.7); x.fill(); } oval('#4f7d4a',50,68,74,13);
       const v=(time*.3)%1, r=4+v*22; x.globalAlpha=Math.sin(v*3.14)*.85; for(let i=0;i<14;i++) { const a=i/14*6.283; oval('#ffffff',50+Math.cos(a)*r,27+Math.sin(a)*r*.9,1.5+v*2.4,1.4+v*2.2); } x.globalAlpha=1; draw('yaban-kartal',50+Math.sin(time*.8)*6,31+Math.sin(time*1.6)*3,27,Math.sin(time*.8)*.14); break;
+    }
+    case 'duck': {
+      // Ördek yavrusu gölde sallanarak yüzer, arkasında halkalar açılır, sazlar eğilir.
+      const g=x.createLinearGradient(0,0,0,62); g.addColorStop(0,'#ffd6a8'); g.addColorStop(.42,'#ffeccc'); g.addColorStop(.43,'#58b7c4'); g.addColorStop(1,'#12677a'); x.fillStyle=g; x.fillRect(0,0,100,62); oval('#fff4cf',76,17,7,7); for(let i=0;i<9;i++) { x.globalAlpha=.35; oval('#ffffff',(i*23+time*5)%112-6,31+i*3.4,5+i%3*2,.5); } x.globalAlpha=1;
+      const X=50+Math.sin(time*.8)*12, Y=33+Math.sin(time*2.4)*1.2; for(let i=0;i<3;i++) { const v=(time*.5+i/3)%1; x.globalAlpha=(1-v)*.6; x.strokeStyle='#e8fbff'; x.lineWidth=.8; x.beginPath(); x.ellipse(X,50,12+v*20,2.4+v*4,0,0,7); x.stroke(); } x.globalAlpha=1; draw('yaban-ordek',X,Y,36,Math.sin(time*2.4)*.07);
+      x.fillStyle='#2b93a4'; x.beginPath(); x.ellipse(X,53.5,15,3.6,0,0,7); x.fill(); for(const [B,h] of [[5,30],[11,22],[89,24],[95,33]]) { const s=Math.sin(time*1.4+B)*1.6; line('#4d7d2c',1.7,B,62,B+s,62-h); oval('#7a4a22',B+s,62-h,1.6,4.4); } break;
+    }
+    case 'cat': {
+      // Yavru kedi sallanır, yumak önünden yuvarlanıp geçer.
+      const g=x.createLinearGradient(0,0,0,62); g.addColorStop(0,'#ffc58a'); g.addColorStop(.6,'#ffe6bd'); g.addColorStop(1,'#a9cf6a'); x.fillStyle=g; x.fillRect(0,0,100,62); oval('#8dbb52',50,66,74,16); for(const [X,Y,c] of [[8,50,'#f07fb0'],[17,55,'#fff'],[84,54,'#f07fb0'],[93,49,'#b98cf0']]) { line('#5d8f34',1.2,X,Y,X,Y+8); for(let i=0;i<5;i++) oval(c,X+Math.cos(i*1.257+time*.4)*2,Y+Math.sin(i*1.257+time*.4)*2,1.5,1.5); oval('#ffd84a',X,Y,1.1,1.1); }
+      const v=(time*.28)%1, X=-10+v*120, hop=Math.abs(Math.sin(time*3))*2; draw('yaban-kedi',50+Math.sin(v*6.283)*3,34-hop,42,(v-.5)*.24); line('#168f8a',1,X-26,58,X,56); oval('#1fb0a8',X,53,5.4,5.4); x.strokeStyle='#0f7d78'; x.lineWidth=.8; for(let i=0;i<3;i++) { x.beginPath(); x.ellipse(X,53,5,1.9,v*18+i*1.05,0,7); x.stroke(); } break;
     }
     case 'owl': {
       // Baykuş dolunayın önünde sessizce süzülür, yıldızlar göz kırpar.

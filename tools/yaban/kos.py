@@ -21,6 +21,7 @@ def body(o, ph=None):
     ew, eh, ex, tl, back = g('ear', (.075, .15, .115, .35, 0)); pin = back + (.15 + .12 * math.sin(T + 1) if run else 0)
     for s in (1, -1):
         d = A([math.sin(tl) * s, math.sin(pin), math.cos(tl)]); d /= np.linalg.norm(d); e = hd + A([ex * s, .02, r * .62]); p.append(dict(ball(e + d * eh * .5, A([ew, .032, eh * .62]), g('earback', C), F * .4, d, .03), rot=(-math.asin(d[1]), tl * s, 0)))
+        if g('sharp'): p.append(bone(e + d * eh * .30, e + d * eh * 1.12, ew * .62, .010, g('earback', C), F * .3, d, .05))   # sivri kulak
         if g('lobe'): p.append(dict(ball(e + d * eh * .42 + A([0, .05, -ew * .62]), A([ew * .62, .03, eh * .40]), g('earback', C), F * .4, d, .08), rot=(-math.asin(d[1]) - .15, tl * s + .5 * s, 0)))
     if g('trunk'):   # fil: kalkık hortum, ucu geriye kıvrılır, koşarken sallanır
         a = [hd + A([.02, -r * .9, -.02])]; s_ = .10 * math.sin(T - .5) if run else 0
@@ -80,6 +81,25 @@ def waddle(o, ph=None):
     for s in (1, -1):   # ayaklar sırayla kalkar
         lift = max(0, math.sin(T) * s) * G if run else 0; y = -.16 * math.cos(T) * s * G; f = A([.135 * s, .0 + y, .045 + .15 * lift]); h = at(.13 * s, .02, .12); p += [bone(h, f + A([0, .06, .02]), .075, .045, K if g('bare', 1) else C, F * .3, k=.05)] + [bone(f + A([0, .07, 0]), f + A([.055 * j, -.13, -.015 + .10 * lift]), .036, .026, K, .004, k=.03) for j in (-1, 0, 1)]
     p.append(bone(at(0, .22, .14), at(0, .36, -.02), .085, .03, C, F, (0, .6, -1), .06)); return p
+def paddle(o, ph=None):
+    """Ördek: yatık gövde, dik boyun, iki yana sallanan yürüyüş."""
+    g = lambda k, d=None: o.get(k, d); C, B, K, F = A(g('coat')), A(g('belly')), A(g('legs')), g('fur', .03); run = ph is not None; T = (ph or 0) * TAU; G = g('gait', 1) if run else 0; roll = .15 * math.sin(T) * G; yaw = .10 * math.cos(T) * G; up = .045 * abs(math.cos(T)) * G; base = A([.05 * math.sin(T) * G, 0, .16 + up]); R = rotm((0, roll, yaw))
+    at = lambda x, y, z: base + R @ A([x, y, z], float); rot = (0, roll, yaw); P = lambda c, r, col, f, d, k: dict(ball(c, A(r), col, f, d, k), rot=rot); back = (0, 1, -.25)
+    p = [P(at(0, .06, .36), [.295, .43, .265], C, F, back, .14), P(at(0, -.22, .40), [.25, .26, .25], C, F, back, .14), P(at(0, -.02, .22), [.22, .38, .16], B, F, back, .08), bone(at(0, .40, .40), at(0, .66, .52), .155, .045, C, F * 1.3, (0, 1, .1), .10)]
+    nod = .05 * math.sin(2 * T + .5) * G; hd = at(0, -.40 - nod, .93); p += [bone(at(0, -.30, .50), at(0, -.36 - nod * .5, .74), .150, .095, C, F, (0, .4, -1), .12), bone(at(0, -.36 - nod * .5, .74), hd, .092, .090, C, F * .8, (0, .4, -1), .06), ball(hd + A([0, -.01, .03]), A([.122, .150, .118]), C, F * .7, (0, 1, 0), .06), bone(hd + A([0, -.12, 0]), hd + A([0, -.31, -.045]), .052, .046, g('beak'), .004, (0, -1, 0), .03)]
+    for s in (1, -1):   # kapalı kanat, yürürken hafifçe açılır
+        fl = (.03 + .035 * math.sin(T * 2 + (s > 0))) * G; p += [bone(at((.200 + fl) * s, -.20, .46), at((.200 + fl) * s, .16, .44), .125, .135, C, F, back, .07), bone(at((.200 + fl) * s, .16, .44), at((.075 + fl) * s, .56, .51), .132, .028, C, F * 1.2, back, .05)]
+    for s in (1, -1):
+        c = math.cos(T) * s; lift = max(0, math.sin(T) * s) * G; y = .16 * -c * G; h = at(.13 * s, .06, .16); f = A([.145 * s, .06 + y, .04 + .13 * lift]); p.append(bone(h, f + A([0, .05, .02]), .050, .030, K, .004, k=.05)); p += [bone(f + A([0, .06, 0]), f + A([.070 * j, -.13, -.012 - .05 * lift]), .032, .024, K, .004, k=.05) for j in (-1, 0, 1)]
+    return p
+def hen(P, c, R):   # dişi yaban ördeği: koyu benekler, kanatta mavi ayna, koyu tepe ve göz çizgisi
+    body_ = np.maximum(np.clip((.72 - P[:, 2]) * 6, 0, 1), np.clip((P[:, 1] + .22) * 8, 0, 1)); u = np.arctan2(P[:, 0], P[:, 2] - .30) * 4.6; v = (P[:, 1] * .9 - P[:, 2] * .75) * 11; row = np.floor(v); x = (u + .5 * (row % 2)) % 1 - .5; y = v % 1; e = y - (1 - 3.2 * x * x) * .92   # tüyler kiremit gibi dizilir: içi koyu, kenarı açık
+    ink = np.clip(-e * 5 - .2, 0, 1) * np.clip(1.15 - y * .55, 0, 1); c = c * (1 + (.55 - 1.25 * ink) * body_)[:, None]
+    side = np.abs(P[:, 0]) > .20; y = P[:, 1]; z = P[:, 2] - .60; band = lambda a, b: np.clip((y - a) * 40, 0, 1) * np.clip((b - y) * 40, 0, 1) * side * np.clip(1.4 - np.abs(z) * 11, 0, 1)
+    c = fade(c, (.82, .80, .76), band(.10, .31)); c = fade(c, (.020, .060, .36), band(.135, .275)); top = np.clip((P[:, 2] - 1.12) * 22, 0, 1) * (P[:, 1] < -.2); return fade(c, (.075, .045, .025), top * .85)
+def tabby(P, c, R):   # tekir: sırttan yanlara inen koyu çizgiler, alında çizgiler
+    up_ = np.clip((P[:, 2] - .50) * 5, 0, 1); w = noise(P, 5) * .5; rump = np.clip((P[:, 1] - .62) * 6, 0, 1); s = np.sin(P[:, 1] * 30 + w) * (1 - rump) + np.sin((P[:, 2] + .35 * np.abs(P[:, 0])) * 36 + w) * rump; k = np.clip(s * 2.6 - .5, 0, 1) * up_ * (P[:, 1] > -.52); dark = (.20, .048, .006); c = fade(c, dark, k * .85)
+    spine = np.clip((.05 - np.abs(P[:, 0])) * 40, 0, 1) * (P[:, 2] > .88) * (P[:, 1] > -.5) * (P[:, 1] < .8); c = fade(c, dark, spine * .8); h = (P[:, 1] < -.52) & (P[:, 2] > .98); return fade(c, dark, h * np.clip(np.sin(np.abs(P[:, 0]) * 70 + 1.2) * 2.4 - .8, 0, 1) * .8)
 def turn(a, b):   # a yönünü b yönüne çeviren dönme
     a, b = a / (np.linalg.norm(a) + 1e-9), b / (np.linalg.norm(b) + 1e-9); v = np.cross(a, b); c = a @ b; K_ = A([[0, -v[2], v[1]], [v[2], 0, -v[0]], [-v[1], v[0], 0]]); return np.eye(3) + K_ + K_ @ K_ / (1 + c + 1e-6)
 def moves(rest, pose):
@@ -119,7 +139,7 @@ def spin(M, W, V): out = sum(w[:, None] * (V @ m[0].T) for m, w in zip(M, W)); r
 def normal(parts, P, e=.01): N = np.stack([field(parts, P + d * e) - field(parts, P - d * e) for d in np.eye(3)], -1); return N / (np.linalg.norm(N, axis=1)[:, None] + 1e-9)
 class Runner:
     def __init__(s, o, count=70000, seed=3):
-        R = np.random.default_rng(seed); s.o = o; s.form = hop if o.get('hop') else waddle if o.get('waddle') else body; s.rest = s.form(o); v, f, n = surface(s.rest, .02); T = v[f]; ar = np.linalg.norm(np.cross(T[:, 1] - T[:, 0], T[:, 2] - T[:, 0]), axis=1); i = R.choice(len(f), count, p=ar / ar.sum()); a, b = R.random((2, count)); q = a + b > 1; a[q], b[q] = 1 - a[q], 1 - b[q]; t = T[i]; P = t[:, 0] + (t[:, 1] - t[:, 0]) * a[:, None] + (t[:, 2] - t[:, 0]) * b[:, None]
+        R = np.random.default_rng(seed); s.o = o; s.form = hop if o.get('hop') else waddle if o.get('waddle') else paddle if o.get('duck') else body; s.rest = s.form(o); v, f, n = surface(s.rest, .02); T = v[f]; ar = np.linalg.norm(np.cross(T[:, 1] - T[:, 0], T[:, 2] - T[:, 0]), axis=1); i = R.choice(len(f), count, p=ar / ar.sum()); a, b = R.random((2, count)); q = a + b > 1; a[q], b[q] = 1 - a[q], 1 - b[q]; t = T[i]; P = t[:, 0] + (t[:, 1] - t[:, 0]) * a[:, None] + (t[:, 2] - t[:, 0]) * b[:, None]
         c, L, C = blend(s.rest, P); c = o['paint'](P, c, s.rest) if o.get('paint') else c; s.P, s.L = P, L * R.uniform(.75, 1.25, count); s.C = C / (np.linalg.norm(C, axis=1)[:, None] + 1e-6); s.W = weights(s.rest, P); s.J = R.normal(0, .13, (count, 3)) + np.stack([noise(P + k * 3.1, 23) for k in range(3)], -1) * .22
         s.col = np.clip(c * (1 + .24 * noise(P, 9)[:, None]) * R.uniform(.74, 1.24, (count, 1)), .004, .95); s.r = np.full(count, o.get('thick', .0032)) * R.uniform(.7, 1.2, count)
     def frame(s, ph):
@@ -155,6 +175,8 @@ KINDS = {
   'kanguru': dict(hop=1, look=.68, zoom=1.36, coat=(.36, .165, .075), belly=(.62, .50, .38), legs=(.20, .10, .055), earback=(.27, .125, .06), tip=(.16, .075, .035), fur=.040, paint=lambda P, c, R: back(P, c * (1 - .25 * fleck(P, 26, .2, 2))[:, None], .22, 1.0)),
   'yavru-penguen': dict(waddle=1, chick=1, look=.70, zoom=1.12, coat=(.165, .162, .170), belly=(.20, .198, .205), headcol=(.022, .022, .026), legs=(.34, .15, .06), beak=(.10, .07, .06), fur=.052, thick=.0040, paint=lambda P, c, R: fade(c * (1 + .25 * noise(P, 6))[:, None], (.022, .022, .026), np.clip((P[:, 2] - 1.00) * 14, 0, 1))),
   'penguen': dict(waddle=1, look=.72, zoom=1.12, coat=(.030, .036, .050), belly=(.80, .78, .72), legs=(.26, .115, .035), beak=(.10, .07, .06), fur=.022, thick=.0036, paint=lambda P, c, R: fade(c * (1 + .5 * fleck(P, 30, .0, 2))[:, None], (.80, .42, .05), np.clip(1 - np.abs(P[:, 2] - 1.26) / .07, 0, 1) * np.clip((np.abs(P[:, 0]) - .085) * 25, 0, 1) * (P[:, 1] < .03))),
+  'kedi': dict(coat=(.50, .200, .050), belly=(.80, .74, .66), legs=(.80, .74, .66), wide=.80, waist=.86, leg=.54, legw=.86, skull=.185, headw=1.08, ear=(.082, .13, .120, .34, .1), sharp=1, zoom=1.22, look=.665, earback=(.44, .165, .040), snout=.10, fur=.048, head=(-.56, .30), paw=1.10, sole=(.62, .28, .22), tail=dict(seg=.135, r=[.050, .050, .048, .046, .042, .024], col=[(.50, .20, .05), (.20, .048, .006)] * 2 + [(.80, .74, .66)], fur=[.05, .055, .055, .055, .05], up=.95, curl=.10, wag=.7), paint=tabby),
+  'ordek': dict(duck=1, look=.56, zoom=1.0, coat=(.21, .125, .060), belly=(.40, .28, .165), legs=(.72, .27, .035), beak=(.70, .34, .06), fur=.030, thick=.0036, paint=hen),
   'kirpi': dict(coat=(.30, .20, .12), belly=(.40, .29, .19), legs=(.12, .075, .05), wide=1.12, waist=1.16, fat=1.12, long=.66, leg=.26, legw=.72, skull=.15, ear=(.05, .055, .115, .6, 0), snout=.2, fur=.045, head=(-.62, .02), reach=.20, lift=.14, gait=.45, off=(0, .5, .5, 0), tail=dict(seg=.03, r=[.03, .02], col=[(.2, .13, .08)], fur=[.02], up=-.3), quill=1),
 }
 if __name__ == '__main__':
