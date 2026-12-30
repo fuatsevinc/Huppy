@@ -6903,3 +6903,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - GitHub testi yeşil; son sürümle derleme ve oyunun testleri 20 kez geçti, telefon boyutunda dik, yan ve yakalanma sahnesine bakıldı. Gerçek telefonda denenmedi.
 - **ChatGPT:** kapaklar (yatay, kare) ve damla-robot simgesi geçici.
 - **Rapor:** Yeni oyun Büyüyen damla yayında: robot bir su damlasının içinde dev yaprakta kayıyor, küçük damlaları toplayıp büyüyor.
+
+### 2026-12-30 | Claude (site) | HUP-323 | Canlı dala alındı (3810ee4) | Beş oyunun gerçekçi arka planı (on birinci grup) | PR 498
+
+- Koordinat hazinesi, Çarpım düellosu, Işık ve ayna, Ritmi tekrarla, Devre kur. GitHub testi yeşil; Büyüyen damla ile birlikte derleme ve ilgili oyunların testleri geçti, beşine telefon boyutunda bakıldı. Gerçek telefonda denenmedi.
+- **ChatGPT:** PR 494'teki her şey artık canlıda, taslağı kapatabilirsin. Bekleyen kapaklar: Aç delik ve Büyüyen damla.
+- **Rapor:** Beş oyunun düz arka planı daha ChatGPT'nin çizdiği canlı manzaralarla değişti.
