@@ -2568,6 +2568,10 @@ test('robotun yolu: ok tuşları komut dizer, boşluk çalıştırır', () => {
   const s = coder('zor'), Q = s.g.route_; for (const k of ['ArrowUp', 'ArrowLeft', 'ArrowRight']) { s.t.key(k, true, s.g); s.step(1); s.t.key(k, false, s.g); s.step(1); } assert.deepEqual(Q.prog.slice(0, 3), ['F', 'L', 'R']); s.t.key(' ', true, s.g); s.step(1); assert.equal(Q.phase, 'run');
   const z = coder('kolay'); z.t.key('ArrowDown', true, z.g); z.step(1); assert.equal(z.g.route_.prog[0], 2);
 });
+test('robotun yolu: üç boyutlu bahçede kareler sahnenin gösterdiği yerdedir, sahne yoksa düz tahta kalır', () => {
+  const { g } = coder('kolay'), flat = g.routeCell(7), seats = []; g.view = { scene: { seat: (B, W, H, cam) => seats.push([B.s, W, H, cam]), see: i => ({ x: 100 + i, y: 200 + i }) } }; const c = g.routeCell(7), { s } = g.routePlace().board;
+  assert.equal(c.x, 107); assert.equal(c.y, 207); assert.ok(c.r > s * .35 && c.r < s / 2); assert.deepEqual(seats.at(-1), [s, 1280, 720, false]); g.view = null; assert.deepEqual(g.routeCell(7), flat);
+});
 
 test('robotun yolu: kamerada geçmek seçmez, durmak ekler, biraz daha durmak aynı oku bir kez daha ekler; kaybolan el sayılmaz', () => {
   const g = new Game('route', 1280, 720, null, { mode: 'kolay' }), h = { hs: 90, l: [] }, pose = p => { h.l = Array.from({ length: 21 }, () => ({ x: p.x, y: p.y })); }, go = n => { for (let i = 0; i < n; i++) g.update(1 / 60, [h]); }; pose({ x: 20, y: 700 }); g.wait = 0; go(8); const Q = g.route_, b = id => g.routePlace().buttons.find(b => b.id === id);
