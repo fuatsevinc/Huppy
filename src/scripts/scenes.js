@@ -104,6 +104,7 @@ export const scenes = {
   bee: ['#ffe89a','#c98a08','yaban-ari'],
   octopus: ['#f2a58c','#7a2a3a','yaban-ahtapot'],
   snake: ['#2fa58c','#17456f','robot-tamam robot-sevinc'],
+  clump: ['#8fd36a','#2f9d6b','yapiskan-top robot-merhaba elma karpuz'],
   pinball: ['#5a2fc8','#1f4fb4','tilt-top robot-merhaba'],
   billiard: ['#6b3a28','#3a1d18','bilardo-top robot-merhaba'],
   archer: ['#7ec9ee','#4f9a3c','yay-hedef robot-merhaba'],
@@ -703,6 +704,12 @@ export function paint(ctx, id, time, target) {
       if(t<meet){ const [a,b]=p(k); drawMini(x,a,b-Math.abs(Math.sin(time*4))*2,5.4,MINIS[7],{t:time,wave:true}); }
       x.beginPath(); for(let i=0;i<=n*4;i++){ const [a,b]=p(u0-i*.075); i?x.lineTo(a,b):x.moveTo(a,b); } x.lineJoin='round'; x.strokeStyle='#1c1430'; x.lineWidth=3.4; x.stroke(); x.strokeStyle='#5ff4ff'; x.lineWidth=1.5; x.stroke();
       for(let i=n;i>0;i--){ const [a,b]=p(u0-i*.3); drawMini(x,a,b,4.8,MINIS[i===5?7:i-1],{t:time+i}); } { const [a,b]=p(u0); draw(t>meet&&t<meet+1?'robot-sevinc':'robot-tamam',a,b-3,23); } break;
+    }
+    case 'clump': {
+      // Robot topu iter; top büyüdükçe önüne çıkanları toplar.
+      const p=(time*.16)%1, R=11+15*p, X=52, Y=84-R, a=time*2.4; x.fillStyle='#5fae4a'; x.fillRect(0,82,100,18); x.fillStyle='#c99a66'; x.fillRect(0,84,100,7); x.strokeStyle='#fffc'; x.lineWidth=2; const o=(time*14)%16; for(let i=-1;i<8;i++){ x.beginPath(); x.moveTo(i*16-o,62); x.lineTo(i*16-o,82); x.stroke(); } for(const y of [67,74]){ x.beginPath(); x.moveTo(0,y); x.lineTo(100,y); x.stroke(); }
+      const stuck=[['elma',0],['karpuz',1.2],['elma',2.3],['karpuz',3.5],['elma',4.4],['karpuz',5.4]]; x.fillStyle='#14b9c8'; x.beginPath(); x.arc(X,Y,R,0,7); x.fill(); x.save(); x.beginPath(); x.arc(X,Y,R,0,7); x.clip(); x.lineWidth=R*.26; for(const [c,q] of [['#e9ffff',0],['#ffd23a',2.1],['#ff7a5a',4.2]]){ x.strokeStyle=c; x.beginPath(); x.arc(X+Math.cos(a+q)*R*.9,Y+Math.sin(a+q)*R*.9,R*.62,0,7); x.stroke(); } x.restore(); for(const [n,q] of stuck.slice(0,1+Math.floor(p*6))) draw(n,X+Math.cos(a+q)*R*.96,Y+Math.sin(a+q)*R*.96,n==='karpuz'?13:10,a+q);
+      const next=100-((time*.6)%1)*(48-R*.8); draw(time*.6%2<1?'elma':'karpuz',next,79,12); draw('robot-merhaba',X-R-7,70+Math.sin(time*9),27); break;
     }
     case 'pinball': {
       // Cam top kubbelerden seker, aşağı inince kol onu yukarı fırlatır.
