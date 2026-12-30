@@ -1,6 +1,7 @@
 // Oyun nesneleri. Her resim 200 birimlik karede, ortası (0, 0) ve yarıçapı 80 olacak biçimde kurulur.
 import { THREE, V, G, at, ball, lathe, tube, bar, slab, box, blob, cap, egg, mat, texture, globe, render, cv, STUDIO, TAU, rand, reseed, lerp } from './kit.js';
 import { coin } from '../../src/engine/cashier.js';
+import { cut, outline } from '../../src/engine/jigsaw.js';
 import { ANIMALS } from './animals.js';
 import { WASTE_ART } from './waste.js';
 import { SEA_ART } from './sea.js';
@@ -292,6 +293,12 @@ export const PROPS = {
   'gezegen-kap': [() => {
     const cam = mat('#cfeaff', { transparent: true, opacity: .26, roughness: .05, clearcoat: 1, side: THREE.DoubleSide, depthWrite: false }), rim = mat('#58efff', { roughness: .2, clearcoat: 1 }), hoop = (y, r, w) => { const o = new THREE.Mesh(new THREE.TorusGeometry(r, w, 16, 90), rim); return at(o, 0, y, 0, Math.PI / 2 - .25); }, wall = at(new THREE.Mesh(new THREE.CylinderGeometry(70, 70, 132, 64, 1, true), cam), 0, 10, 0, .25);
     return G(at(G(PLANET_ART.jupiter()), -20, 36, 0, 0, 0, 0, .52), at(G(PLANET_ART.dunya()), 38, 48, 10, 0, 0, 0, .33), at(G(PLANET_ART.mars()), 30, 4, 10, 0, 0, 0, .25), at(G(PLANET_ART.gunes()), -4, -66, 0, 0, 0, 0, .3), wall, hoop(-54, 70, 5), at(disc(73, 14, mat('#e6ecf6', { roughness: .25, clearcoat: 1 })), 0, 82, 0, .25));
+  }],
+  // Dört renkli yapboz parçası, biri yerine oturmak üzere havada.
+  yapboz: [() => {
+    const g = G(), ends = [.2, .8, .7, .3], K = cut(2, 2, () => ends[0] = 1 - ends[0]), C = 66, tint = ['#ff4d6d', '#ffc21a', '#2f9bff', '#2fc46a'];
+    for (let i = 0; i < 4; i++) { const s = new THREE.Shape(outline(K, 2, i).map(([u, v]) => new THREE.Vector2(u * C, -v * C))), m = new THREE.Mesh(new THREE.ExtrudeGeometry(s, { depth: 13, bevelEnabled: true, bevelThickness: 3, bevelSize: 3, bevelOffset: -3.6, bevelSegments: 5 }), mat(tint[i], { roughness: .3, clearcoat: .8 })), up = i === 1; g.add(at(m, (i % 2 - .5) * C + (up ? 15 : -4), (.5 - (i >> 1)) * C + (up ? 13 : -4), up ? 26 : 0, 0, 0, up ? -.22 : 0)); }
+    g.rotation.set(-.28, .22, .05); return g;
   }],
   // Üstünde A harfi olan ahşap düğmeye dolanmış yün yumağı.
   yumak: [() => {

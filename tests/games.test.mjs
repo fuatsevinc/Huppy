@@ -43,6 +43,7 @@ import * as Hose from '../src/engine/hoses.js';
 import * as Hogs from '../src/engine/hogs.js';
 import * as Lantern from '../src/engine/lantern.js';
 import * as Yarn from '../src/engine/yarn.js';
+import * as Jigsaw from '../src/engine/jigsaw.js';
 import { HARVEST, STAR as HARVEST_STAR, deal as dealCrop, groups as cropGroups, moves as cropMoves, works as cropWorks } from '../src/engine/harvest.js';
 import { CUBES, DIRS as CUBE_DIRS, slide as slideCubes, stuck as cubesStuck } from '../src/engine/cubes.js';
 import { COURSE as RACE, newRow as runRow, RUNS } from '../src/engine/runner.js';
@@ -6608,6 +6609,48 @@ test('kelime yumağı: tahta, kartlar ve ampul her ekranda sığar, düğmeler p
 test('hava tenisi: üç boyutlu kortta top fileyi aşar, bir kez seker, rakete vuruş boyunda gelir; el yakın raketi izler', async () => {
   const { flight } = await import('../src/engine/tennis3d.js'), ys = Array.from({ length: 101 }, (_, i) => flight(i / 100)); assert.ok(ys[50] > .62 + .15); assert.ok(Math.abs(ys[0] - ys[100]) < .1); assert.ok(ys.every(y => y > .05)); assert.equal(ys.filter((y, i) => i && i < 100 && y < ys[i - 1] && y <= ys[i + 1]).length, 1);
   const { g, go } = court('klasik'), seen = []; g.view = { scene: { aimAt(P) { this.P = P; }, see: (p, q) => ({ x: p, y: q }), from: (x, y) => { seen.push(x); return { p: x, q: y }; } } }; for (let n = 0; n < 40; n++) go({ x: 400, y: 100 }); assert.ok(seen.length && Math.abs(g.pong_.at[0] - 400) < 3);
+});
+
+// ---- Robot yapbozu
+const jigSet = (mode = 'klasik', touch = true, W = 1280, H = 720, seed = 5) => { const g = new Game('jigsaw', W, H, null, { touch, mode }); g.wait = 0; g.met = true; g.jigsawStart(hogSeed(seed * 7919)); const Q = g.jigsaw_; for (let i = 0; i < 400 && Q.phase === 'bak'; i++) g.update(1 / 60, touch ? [] : jigHand({ x: W - 3, y: 3 }, false)); return g; };
+const jigHand = (p, shut, hs = 90) => { const l = Array.from({ length: 21 }, () => ({ x: p.x, y: p.y + hs, z: 0 })); l[8] = { x: p.x, y: p.y, z: 0 }; l[0] = { x: p.x, y: p.y + hs * 1.7, z: 0 }; l[9] = { x: p.x, y: p.y + hs * .7, z: 0 }; l[4] = { x: p.x + (shut ? 4 : hs * .9), y: p.y, z: 0 }; return [{ id: 1, lost: false, hs, l, c: { x: p.x, y: p.y + hs * .6 }, pc: { x: p.x, y: p.y + hs * .6 } }]; };
+test('robot yapbozu: komşu parçalar aynı eğriyi paylaşır, kenarlar düzdür', () => {
+  for (const { a, b } of Object.values(Jigsaw.CUTS)) for (let k = 1; k < 9; k++) {
+    const G = Jigsaw.cut(a, b, hogSeed(k * 7919)), P = Array.from({ length: a * b }, (_, i) => Jigsaw.outline(G, a, i).map(([x, y]) => [x + i % a, y + (i / a | 0)])), key = p => p.map(v => v.toFixed(6).replace('-0.000000', '0.000000')).join();
+    const area = P.reduce((s, p) => s + Math.abs(p.reduce((n, [x, y], i) => { const [u, v] = p[(i + 1) % p.length]; return n + x * v - u * y; }, 0) / 2), 0); assert.ok(Math.abs(area - a * b) < 1e-6, 'parçalar resmi boşluksuz doldurur');
+    P.forEach((p, i) => { if (i % a < a - 1) { const q = new Set(P[i + 1].map(key)); assert.equal(p.filter(v => q.has(key(v))).length, 33, 'ortak kenar'); } if (i < a) assert.ok(Math.min(...p.map(v => v[1])) > -.5 - 1e-9); if (i % a === 0) assert.ok(Math.min(...p.map(v => v[0])) > -.5 - 1e-9); const w = Math.max(...p.map(v => v[0])) - Math.min(...p.map(v => v[0])); assert.ok(w <= 1.62 && w >= .85, String(w)); });
+  }
+});
+test('robot yapbozu: tepside her zaman yeri bulunabilen bir parça vardır, resimler tekrar etmez', () => {
+  for (const mode of Object.keys(Jigsaw.CUTS)) for (let k = 1; k < 13; k++) { const g = jigSet(mode, true, 1280, 720, k), Q = g.jigsaw_, rnd = hogSeed(k * 31), { a, b, slots } = Q.L; while (Q.phase === 'oyna') { const h = g.jigsawHand(), left = Q.all.filter(m => !m.done).length, done = new Set(Q.all.filter(m => m.done).map(m => m.i)); assert.equal(h.length, Math.min(slots, left)); assert.equal(new Set(h.map(m => m.slot)).size, h.length); assert.ok(h.some(m => Jigsaw.easy(done, a, b, m.i))); g.jigsawPut(h[rnd() * h.length | 0]); } assert.equal(Q.phase, 'son'); }
+  const g = jigSet(), seen = new Set(); for (let i = 0; i < Jigsaw.PICS.length; i++) { assert.ok(!seen.has(g.jigsaw_.pic), g.jigsaw_.pic); seen.add(g.jigsaw_.pic); g.jigsawStart(); } g.jigsawStart(); assert.ok(g.jigsaw_.pic);
+});
+test('robot yapbozu: resimler depoda vardır', async () => { const { existsSync } = await import('node:fs'); for (const p of Jigsaw.PICS) assert.ok(existsSync(new URL(`../public/kapaklar/${p}.webp`, import.meta.url)), p); });
+test('robot yapbozu: yanlış yer puan götürmez, ampul yarım puan verir, göz bedavadır', () => {
+  const g = jigSet(), Q = g.jigsaw_, P = g.jigsawPlace(), m = g.jigsawHand()[0], bad = Q.all.find(q => q.i !== m.i && Math.abs(q.i % 4 - m.i % 4) > 1); g.jigsawDrop(m, g.jigsawCell(bad.i), P, null, false); assert.equal(m.done, false); assert.equal(g.score, 0); assert.equal(g.jigsawWord(), ORGAN_T.jigsawWords[4]); g.jigsawDrop(m, { x: 4, y: 4 }, P, null, false); assert.equal(m.done, false);
+  g.jigsawPress('bak'); assert.ok(Q.peek > 3); g.jigsawDrop(m, g.jigsawCell(m.i), P, null, false); assert.equal(m.done, true); assert.equal(g.score, 10); g.jigsawPress('ipucu'); const h = Q.tip.m; assert.equal(g.jigsawWord(), ORGAN_T.jigsawWords[5]); g.jigsawPut(h); assert.equal(g.score, 15); assert.equal(Q.tip, null);
+  const e = jigSet('kolay'); for (let i = 0; i < 60 * 13; i++) e.update(1 / 60, []); assert.ok(e.jigsaw_.tip, 'küçüklere ipucu kendiliğinden gelir'); e.jigsawPut(e.jigsaw_.tip.m); assert.equal(e.score, 10, 'kendiliğinden gelen ipucu puan götürmez');
+});
+for (const mode of Object.keys(Jigsaw.CUTS)) for (const by of ['sürükle', 'dokun', 'el', 'tuş']) test(`robot yapbozu: ${mode} ${by} ile biter`, () => {
+  const tall = by !== 'tuş', g = jigSet(mode, by !== 'el', tall ? 390 : 1280, tall ? 844 : 720, mode.length + by.length), t = new Touch(), hs = g.U * .12; let hand = []; const run = (n = 1) => { for (let i = 0; i < n; i++) g.update(1 / 60, by === 'el' ? hand : t.hands(g, 1 / 60)); }, tap = k => { t.key(k, true, g); run(); t.key(k, false, g); run(); };
+  for (let k = 0; k < 9000 && !g.over; k++) {
+    const Q = g.jigsaw_; if (Q.phase !== 'oyna') { hand = jigHand({ x: g.W - 3, y: 3 }, false, hs); run(); continue; } run(30); const P = g.jigsawPlace(), m = g.jigsawHand()[0], A = P.slot(m.slot), c = g.jigsawCell(m.i), Z = { x: c.x, y: c.y + g.jigsawLift(P) };
+    if (by === 'sürükle') { t.press(1, A.x, A.y); run(3); t.move(1, (A.x + Z.x) / 2, (A.y + Z.y) / 2); run(3); t.move(1, Z.x, Z.y); run(12); t.release(1); run(3); } else if (by === 'dokun') { for (const p of [A, c]) { t.press(1, p.x, p.y); run(3); t.release(1); run(3); } }
+    else if (by === 'el') { hand = jigHand(A, false, hs); run(12); hand = jigHand(A, true, hs); run(12); for (let i = 1; i <= 20; i++) { hand = jigHand({ x: A.x + (Z.x - A.x) * i / 20, y: A.y + (Z.y - A.y) * i / 20 }, true, hs); run(2); } run(8); hand = jigHand(Z, false, hs); run(14); }
+    else { tap('ArrowLeft'); for (let i = 0; i < 6; i++) tap('ArrowLeft'); tap(' '); assert.equal(g.chosen, m); const { a } = Q.L; for (let i = 0; i < m.i % a; i++) tap('ArrowRight'); for (let i = 0; i < (m.i / a | 0); i++) tap('ArrowDown'); tap(' '); }
+    assert.ok(m.done, `${mode} ${by} ${m.i}`);
+  }
+  assert.ok(g.over); const L = Jigsaw.CUTS[mode]; assert.equal(g.score, L.rounds * (L.a * L.b * 10 + 20)); assert.ok(g.score >= L.stars[2]);
+});
+test('robot yapbozu: kamerada düğmede beklemek basar, elde parça varken basmaz', () => {
+  const g = jigSet('klasik', false), P = g.jigsawPlace(), k = P.keys[1]; for (let i = 0; i < 80; i++) g.update(1 / 60, jigHand(k, false)); assert.ok(g.jigsaw_.tip); const g2 = jigSet('klasik', false), m = g2.jigsawHand()[0], A = P.slot(m.slot); const go = (p, s, n) => { for (let i = 0; i < n; i++) g2.update(1 / 60, jigHand(p, s)); }; go(A, false, 12); go(A, true, 12); assert.ok(g2.carried(m)); for (let i = 1; i <= 20; i++) go({ x: A.x + (k.x - A.x) * i / 20, y: A.y + (k.y - A.y) * i / 20 }, true, 2); go(k, true, 80); assert.equal(g2.jigsaw_.tip, null);
+});
+test('robot yapbozu: her ekranda tahta, tepsi ve düğmeler sığar, yazılar on dilde', async () => {
+  for (const touch of [true, false]) for (const mode of Object.keys(Jigsaw.CUTS)) for (const [W, H] of [[1280, 720], [1280, 590], [960, 720], [640, 1280], [720, 1280], [640, 960], [768, 1024], [390, 844]]) {
+    const g = jigSet(mode, touch, W, H), P = g.jigsawPlace(), B = P.board, T = P.tray, at = [W, H, touch, mode].join(); assert.ok(B.x >= 0 && B.y > 0 && B.x + B.w <= W && B.y + B.h <= H * .95, at); assert.ok(P.C > g.U * .09, at + ' parça ' + P.C / g.U); assert.ok(g.jigsawSmall(P) > g.U * .085, at + ' tepsi ' + g.jigsawSmall(P) / g.U); const low = T.y + T.h / 2; assert.ok(T.x - T.w / 2 >= 0 && T.x + T.w / 2 <= W && low <= (touch ? H : W > H ? H * .9 : H - g.U * .29), at + ' tepsi altı'); if (W > H) assert.ok(T.x - T.w / 2 > B.x + B.w, at); else assert.ok(T.y - T.h / 2 > B.y + B.h, at);
+    for (const k of P.keys) { assert.ok(k.x - k.r >= 0 && k.x + k.r <= W && k.y + k.r <= H, at); assert.ok(W > H ? k.y - k.r > low && k.x - k.r > B.x + B.w : k.y + k.r < B.y, at + ' düğme'); assert.ok(Math.abs(k.y - P.text.y) > k.r + P.text.z * .5, at + ' yazı'); }
+  }
+  for (const l of LANGS) { const o = (await import(`../src/i18n/diller/${l}.js`)).default; assert.equal(new Set(o.play.jigsawWords).size, 10, l); assert.deepEqual(Object.keys(o.play.versions.jigsaw), Object.keys(Jigsaw.CUTS), l); }
 });
 
 // ---- Vadide bisiklet
