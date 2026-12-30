@@ -90,6 +90,7 @@ export const scenes = {
   bee: ['#ffe89a','#c98a08','yaban-ari'],
   octopus: ['#f2a58c','#7a2a3a','yaban-ahtapot'],
   snake: ['#2fa58c','#17456f','robot-tamam robot-sevinc'],
+  golf: ['#5fb04a','#3fae58','golfcu robot-sevinc'],
   hoops: ['#8ccbe8','#e07a3c','basketci robot-sevinc'],
   bowling: ['#3a2478','#1b1140','bovlingci'],
   leap: ['#e7a565','#b86f36','kutucu robot-sevinc'],
@@ -636,6 +637,16 @@ export function paint(ctx, id, time, target) {
       if(t<meet){ const [a,b]=p(k); drawMini(x,a,b-Math.abs(Math.sin(time*4))*2,5.4,MINIS[7],{t:time,wave:true}); }
       x.beginPath(); for(let i=0;i<=n*4;i++){ const [a,b]=p(u0-i*.075); i?x.lineTo(a,b):x.moveTo(a,b); } x.lineJoin='round'; x.strokeStyle='#1c1430'; x.lineWidth=3.4; x.stroke(); x.strokeStyle='#5ff4ff'; x.lineWidth=1.5; x.stroke();
       for(let i=n;i>0;i--){ const [a,b]=p(u0-i*.3); drawMini(x,a,b,4.8,MINIS[i===5?7:i-1],{t:time+i}); } { const [a,b]=p(u0); draw(t>meet&&t<meet+1?'robot-sevinc':'robot-tamam',a,b-3,23); } break;
+    }
+    case 'golf': {
+      // Robot vurur, top yel değirmeninin altından geçip deliğe girer.
+      const T=3, u=time/T%1, a=time*1.4, f=Math.min(1,Math.max(0,(u-.2)/.45)), g=1-(1-f)*(1-f), bx=36+(78-36)*g, by=84-(84-30)*g, w=u<.14?-u/.14*1.0:u<.2?-1+(u-.14)/.06*1.5:Math.max(0,.5-(u-.2)*3);
+      x.fillStyle='#4a9a3c'; x.fillRect(0,0,100,100); for(let i=0;i<14;i++) { x.fillStyle=['#fff','#ff8fb4','#ffd84a'][i%3]; x.beginPath(); x.arc((i*37)%100,(i*53)%100,1.3,0,7); x.fill(); }
+      x.fillStyle='#4aba62'; x.strokeStyle='#b06f3c'; x.lineWidth=4; x.lineJoin='round'; x.beginPath(); x.moveTo(16,94); x.lineTo(60,94); x.lineTo(92,20); x.lineTo(62,20); x.closePath(); x.fill(); x.stroke();
+      x.fillStyle='#17351f'; x.beginPath(); x.ellipse(78,29,5,2.4,0,0,7); x.fill(); x.strokeStyle='#fff'; x.lineWidth=1.1; x.beginPath(); x.moveTo(78,29); x.lineTo(78,7); x.stroke(); x.fillStyle='#ff4a2e'; x.beginPath(); x.moveTo(78,7); x.lineTo(90,11+Math.sin(time*5)); x.lineTo(78,15); x.fill();
+      if(u<.72) { x.fillStyle='#fff'; x.beginPath(); x.arc(bx,by-1,3.2-g*.9,0,7); x.fill(); }
+      x.fillStyle='#f3e6cc'; x.beginPath(); x.moveTo(52,58); x.lineTo(56,38); x.lineTo(68,38); x.lineTo(72,58); x.fill(); x.fillStyle='#ef4a34'; x.beginPath(); x.moveTo(53,39); x.lineTo(62,27); x.lineTo(71,39); x.fill(); x.fillStyle='#2a3a30'; x.beginPath(); x.arc(62,58,4.6,Math.PI,0); x.fill(); x.strokeStyle='#8a5a34'; x.lineWidth=2.4; for(let i=0;i<4;i++) { const q=a+i*Math.PI/2; x.beginPath(); x.moveTo(62,43); x.lineTo(62+Math.cos(q)*15,43+Math.sin(q)*15); x.stroke(); }
+      x.save(); x.translate(27,66); x.rotate(-w*.9); x.strokeStyle='#dfe6ee'; x.lineWidth=1.6; x.beginPath(); x.moveTo(0,0); x.lineTo(5,19); x.stroke(); x.fillStyle='#ef4a34'; x.fillRect(3,18,6,3); x.restore(); draw(u>.66?'robot-sevinc':'robot-merhaba',18,64-(u>.66?Math.abs(Math.sin(time*7))*4:0),36,0); break;
     }
     case 'hoops': {
       // Robot topu atar, top çemberden geçer, file savrulur; pota her turda biraz yer değiştirir.

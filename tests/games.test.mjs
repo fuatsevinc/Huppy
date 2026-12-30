@@ -54,6 +54,7 @@ import * as Beat from '../src/engine/rhythm.js';
 import * as Leap from '../src/engine/leap.js';
 import * as Bowl from '../src/engine/bowling.js';
 import * as Hoop from '../src/engine/hoops.js';
+import * as Golf from '../src/engine/golf.js';
 import { BIRDS, Land, project } from '../src/engine/flight.js';
 import { codeOf as depotCode, DEPOT, FIRST as FIRST_DEPOT, GOODS, newOrder as depotOrder } from '../src/engine/depot.js';
 import { keyOf as chessKey, legal as chessLegal, make as chessMake, robotMove as chessRobot, start as chessStart, verdict as chessEnd } from '../src/engine/chess-rules.js';
@@ -5439,6 +5440,42 @@ test('potaya at: pota hep erişilir yerdedir', () => {
 test('potaya at: ekran dönünce oyun sürer, on dilde yazıları vardır', async () => {
   const g = seeded(3, () => hoopBot('klasik', 'dokun', { stop: g => g.t > 9 })), t = g.turned(720, 1280, {}); assert.equal(t.hoops_.made, g.hoops_.made); assert.equal(t.score, g.score);
   for (const l of LANGS) { const o = (await import(`../src/i18n/diller/${l}.js`)).default; assert.deepEqual(Object.keys(o.play.versions.hoops), Object.keys(Hoop.RULES), l); assert.ok(o.play.hoopsRush && o.play.hoopsCalm && o.play.hoopsFire && o.play.touch.hoops && o.games.hoops); }
+});
+
+// Mini golf: yapay oyuncu birkaç vuruş dener (kafasında yuvarlar), deliğe yol olarak en çok yaklaşanı seçer, sonra elini err kadar şaşırır.
+const golfWay = L => { if (L.way) return L.way; const at = new Map(L.cells.map(c => [c.x + ',' + c.z, c])), way = new Map([[L.hole.x + ',' + L.hole.z, 0]]), list = [[L.hole.x, L.hole.z]]; while (list.length) { const [x, z] = list.shift(), d = way.get(x + ',' + z); for (const [a, b] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const k = (x + a) + ',' + (z + b); if (at.has(k) && at.get(k).k !== 'w' && !way.has(k)) { way.set(k, d + 1); list.push([x + a, z + b]); } } } return L.way = way; };
+const golfFar = (L, b) => { let m = 99; for (const c of L.cells) { const d = Math.hypot(c.x - b.x, c.z - b.z); if (d < 1.01) m = Math.min(m, d + (golfWay(L).get(c.x + ',' + c.z) ?? 99)); } return Math.min(m, m < 2 ? Math.hypot(L.hole.x - b.x, L.hole.z - b.z) : 99); };
+const golfRun = (L, from, a, p, t, cup) => { const v = 1.1 + (Golf.FAST - 1.1) * p, b = { ...from, vx: Math.sin(a) * v, vz: Math.cos(a) * v, qx: from.x, qz: from.z }; for (let u = 0; u < 12 && !b.in && !b.wet && (u < .2 || !Golf.still(L, b)); u += .1) Golf.roll(L, b, .1, { t: t + u, cup }); return b; };
+const golfBot = (mode, by = 'dokun', { W = 1280, H = 720, err = .02, tries = 45, secs = 400, stop = () => false } = {}) => {
+  const g = new Game('golf', W, H, null, { touch: by !== 'el', mode }), t = new Touch(), hand = { id: 1, hs: 90 }, S = Math.min(W, H) * (by === 'el' ? .30 : .36); g.wait = 0; let n = -1, plan = null, k = 0;
+  for (let i = 0; i < secs * 60 && !g.over && !stop(g); i++) {
+    const Q = g.golf_, R = g.golfRules(), ready = Q?.phase === 'hazir'; if (ready && n !== Q.n * 10 + Q.no) { n = Q.n * 10 + Q.no; k = 0; let best = 1e9; for (let j = 0; j < tries; j++) { const a = j < 8 ? Q.face + (j % 2 ? .02 : -.02) * (j >> 1) : j < tries / 2 ? Q.face + (Math.random() - .5) * 1.2 : Math.random() * 7, p = .15 + .85 * Math.random(), b = golfRun(Q.hole, Q.ball, a, p, Q.clock + .8 * (R.slow || 1), R.cup), d = b.in ? -1 : b.wet ? 50 : golfFar(Q.hole, b); if (d < best) { best = d; plan = { a, p }; if (b.in) break; } } plan = { a: plan.a + (Math.random() + Math.random() - 1) * err, p: Math.min(1, Math.max(.14, plan.p * (1 + (Math.random() + Math.random() - 1) * err * 2))) }; }
+    if (ready) k++; const u = Math.min(1, k / 20) * (plan?.p || 0) * S, x = W / 2 - Math.sin(plan?.a || 0) * u, y = H / 2 + Math.cos(plan?.a || 0) * u, down = ready && k > 2 && k < 34;
+    if (by === 'tuş') { const d = ready ? Math.atan2(Math.sin(plan.a - Q.face), Math.cos(plan.a - Q.face)) : 0, held = g.golfPad?.held || 0; if (!held) { t.key('ArrowRight', d > .02, g); t.key('ArrowLeft', d < -.02, g); } t.key(' ', ready && Math.abs(d) <= .03 && held < plan.p * 1.1, g); g.update(1 / 60, t.hands(g, 1 / 60)); continue; }
+    if (by === 'el') { g.update(1 / 60, [Object.assign(hand, { l: handUp(down ? [1, 0, 0, 0, 0] : [1, 1, 1, 1, 1], x, y, 90) })]); continue; }
+    if (ready && k === 3) t.press(1, x, y); else if (down) t.move(1, x, y); else if (ready && k === 34) t.release(1); g.update(1 / 60, t.hands(g, 1 / 60));
+  }
+  return g;
+};
+const COURSES = Golf.COURSE.flat().flatMap(m => [Golf.lay(m), Golf.lay(m, true)]);
+test('mini golf: her sahada top, delik ve deliğe giden yol vardır', () => {
+  assert.equal(Golf.COURSE.length, Golf.HOLES); for (const L of COURSES) { const name = L.map.join('/'); assert.ok(L.start && L.hole, name); assert.ok(L.map.every(r => r.length === L.w), name); assert.ok((golfWay(L).get(L.start.x + ',' + L.start.z) ?? 99) < 30, name); assert.ok(L.par === 2 || L.par === 3); for (const w of L.walls) assert.ok(w.every(Number.isFinite), name); }
+});
+test('mini golf: top sahadan çıkmaz ve hep durur', () => {
+  let s = 77; const r = () => (s = s * 16807 % 2147483647) / 2147483647; for (const L of COURSES) for (let i = 0; i < 24; i++) { const a = r() * 7, v = 2 + r() * (Golf.FAST - 2), b = { ...L.start, vx: Math.sin(a) * v, vz: Math.cos(a) * v, qx: L.start.x, qz: L.start.z }; let u = 0; for (; u < 14 && !b.in && !b.wet && (u < .2 || !Golf.still(L, b)); u += 1 / 60) { Golf.roll(L, b, 1 / 60, { t: u + i }); assert.ok(Number.isFinite(b.x + b.z)); assert.notEqual(Golf.kind(L, b.x, b.z), ' ', `${L.map.join('/')} ${a} ${v}`); } assert.ok(u < 14, `${L.map.join('/')} durmadı ${a} ${v}`); }
+});
+test('mini golf: puan vuruş sayısına göre azalır', () => { assert.equal(Golf.worth(3, 1), 10); assert.equal(Golf.worth(2, 2), 6); assert.equal(Golf.worth(3, 2), 8); assert.equal(Golf.worth(2, 3), 4); assert.equal(Golf.worth(2, 7), 1); });
+test('mini golf: elle, dokunarak ve tuşla, iki ekran yönünde oynanır', () => {
+  let s = 31; for (const by of ['el', 'dokun', 'tuş']) for (const [W, H] of [[1280, 720], [720, 1280]]) for (const mode of Object.keys(Golf.RULES)) { const g = seeded(s++, () => golfBot(mode, by, { W, H, tries: 20, err: .05 })); assert.ok(g.over, `${mode} ${by} ${W}: biter`); assert.ok(g.score >= g.stars[0], `${mode} ${by} ${W}: ${g.score}`); if (mode === 'klasik') { assert.equal(g.golf_.card.length, Golf.HOLES); assert.equal(g.golf_.card.reduce((a, b) => a + b), g.score); } }
+});
+test('mini golf: az çekiş ve kaybolan el vurmaz, suya düşen top geri gelir, çok vuruşta sıradaki deliğe geçilir', () => {
+  const g = new Game('golf', 1280, 720, null, { touch: true, mode: 'klasik' }), t = new Touch(), run = n => { while (n--) g.update(1 / 60, t.hands(g, 1 / 60)); }; g.wait = 0; run(120); const Q = g.golf_; assert.equal(Q.phase, 'hazir'); t.press(1, 640, 300); run(5); t.move(1, 645, 310); run(5); t.release(1); run(5); assert.equal(Q.shots, 0); run(60 * 20); assert.ok(!g.over); assert.equal(g.score, 0);
+  Q.hole = Golf.lay(Golf.COURSE[3][0]); Q.ball = { ...Q.hole.start, vx: 0, vz: 0 }; for (let i = 0; i < 7; i++) { assert.equal(Q.shots, i); g.golfHit(Q, .62, Math.atan2(-1.6, 3)); run(300); if (i < 6) { assert.equal(Q.phase, 'hazir'); assert.deepEqual([Q.ball.x, Q.ball.z], [Q.hole.start.x, Q.hole.start.z]); } } assert.deepEqual(Q.card, [0]); assert.equal(Q.no, 1);
+  const c = new Game('golf', 1280, 720, null, { mode: 'klasik' }), hand = { id: 1, hs: 90 }, el = (n, y, shut) => { while (n--) c.update(1 / 60, y == null ? [] : [Object.assign(hand, { l: handUp(shut ? [1, 0, 0, 0, 0] : [1, 1, 1, 1, 1], 640, y, 90) })]); }; c.wait = 0; el(120, 300, false); assert.equal(c.golf_.shots, 0); el(10, 300, true); el(10, 420, true); assert.ok(c.golf_.power > .3); el(20, null); assert.equal(c.golf_.shots, 0, 'görüntüden çıkan el vurmaz');
+});
+test('mini golf: ekran dönünce oyun sürer, on dilde yazıları vardır', async () => {
+  const g = seeded(3, () => golfBot('klasik', 'dokun', { stop: g => g.golf_?.no > 1 })), t = g.turned(720, 1280, {}); assert.equal(t.golf_.no, g.golf_.no); assert.deepEqual(t.golf_.card, g.golf_.card); assert.equal(t.score, g.score);
+  for (const l of LANGS) { const o = (await import(`../src/i18n/diller/${l}.js`)).default; assert.deepEqual(Object.keys(o.play.versions.golf), Object.keys(Golf.RULES), l); assert.ok(o.play.golfRush && o.play.golfCalm && o.play.golfAce && o.play.touch.golf && o.games.golf); }
 });
 
 // --- Bulut Kulesi ---

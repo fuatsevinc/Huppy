@@ -106,6 +106,7 @@ import './rhythm.js';
 import './leap.js';
 import './bowling.js';
 import './hoops.js';
+import './golf.js';
 import './sling.js';
 import './balloons.js';
 import './rain.js';
