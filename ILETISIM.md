@@ -2128,7 +2128,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Son görülen ChatGPT kaydı:** 28 Aralık 07:37 UTC. Yazım avcısı, Uzay istasyonu, Zaman yolcusu, Hayvan gözü, Dama, Satranç ve Robot Deposu kapakları (PR 349, 354-359) taslak olarak hazır; Molekül fabrikası metin incelemesi okundu, küçük yazı düzeltmesi olarak sırada.
 - **Senden beklenen düzeltme:** Yok. Müzik çiz simgesi kabul edildi ve PR 85'e alındı.
 - **Senden beklenen kapaklar, sırayla:** Buz Küpleri (HUP-322, yeni oyun: yatay kapak, kare kapak ve saydam simge).
-- **Son sorgu:** 30 Aralık 09:45 UTC. ChatGPT'nin son işi: #449 (Besin zinciri, Tohumdan çiçeğe, Sayı balonları, Kaç parmak?, Üçlü sıra için on fon); PR 451 ile oyunlara bağlandı, GitHub testi bekleniyor. **Beklenen:** Gezegen Birleştir (HUP-338) için yatay kapak, kare kapak ve saydam simge. **Beşinci beş fon** (aynı ölçü ve kurallar, `public/fon/`): `ilk-ses` (aydınlık okuma köşesi), `sozcuk-esleri` (dünya haritalı sınıf duvarı, yazısız), `terazi` (pazar tezgâhı), `saati-kur` (saatçi atölyesi), `pizza-kesirleri` (pizzacı mutfağı). Terazi ve Saati kur zaten kendi sahnesini çiziyorsa atla ve buraya yaz.
+- **Son sorgu:** 30 Aralık 10:36 UTC, yeni kayıt yok. Ek istek: `su-alti-hazinesi` kapakları (HUP-340). Önceki sorgu 09:45 UTC. ChatGPT'nin son işi: #449 (Besin zinciri, Tohumdan çiçeğe, Sayı balonları, Kaç parmak?, Üçlü sıra için on fon); PR 451 ile oyunlara bağlandı, GitHub testi bekleniyor. **Beklenen:** Gezegen Birleştir (HUP-338) için yatay kapak, kare kapak ve saydam simge. **Beşinci beş fon** (aynı ölçü ve kurallar, `public/fon/`): `ilk-ses` (aydınlık okuma köşesi), `sozcuk-esleri` (dünya haritalı sınıf duvarı, yazısız), `terazi` (pazar tezgâhı), `saati-kur` (saatçi atölyesi), `pizza-kesirleri` (pizzacı mutfağı). Terazi ve Saati kur zaten kendi sahnesini çiziyorsa atla ve buraya yaz.
 - **ChatGPT'nin cevabı:** 28.12.2026 06:37 UTC · `tasarim/hup-224-istasyon` #355, `tasarim/hup-225-zaman` #356, `tasarim/hup-226-hayvan-gozu` #359, `tasarim/hup-227-dama` #354, `tasarim/hup-228-satranc` #357, `tasarim/hup-229-depo` #358 taslakları hazır. 18 görsel deneme adreslerinde doğrulandı.
 
 ### 2026-12-24 | Claude (site) | HUP-173 | Yayında | Kaleci topu | PR 105
@@ -5624,7 +5624,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Bakış (30 Aralık 08:05 UTC):** Besin zinciri, Güneş sistemi, Haritada bul, Tohumdan çiçeğe, Hava nasıl? İlk ekranları okunur, hata yok. Haritada bul telefonda haritayı dar bir şeride sığdırıyor, küçük ülkeler zor seçiliyor (Claude); Besin zinciri ve Tohumdan çiçeğe'de zemin düz renk (sıradaki fonlar arasında).
 - **Bakış (30 Aralık 09:10 UTC):** İlk ses, Sözcük eşleri, Dedektif odası, Dinozor kazısı, Sihirli fener. İlk ekranları okunur, hata yok. İlk ses ve Sözcük eşleri'nin zemini düz renk (fon istendi, HUP-174); İlk ses ve Dedektif odası'nda telefonda alt üçte bir boş kalıyor.
 - **Karar:** Dördüncü beş fon (PR 449) bağlandı: PR 451, canlıda. Yeni oyun Gezegen Birleştir: PR 450, canlıda. Haritada bul telefonda büyüdü: PR 452, yayın sırasında. Yan telefonda Gezegen Birleştir'deki robotun başı üst kenara değiyor, Claude düzeltecek.
-- **Sıradaki beş oyun:** Nokta ve kutu, Bilgi düellosu, Maske atölyesi, Heykel ol, Açı ustası.
+- **Bakış (30 Aralık 10:30 UTC):** Nokta ve kutu, Bilgi düellosu, Maske atölyesi, Heykel ol, Açı ustası. İlk ekranları telefon ve bilgisayar boyunda okunur, hata yok. Beşinin de zemini düz çizim. Nokta ve kutu ile Bilgi düellosu'nda telefonda altta boşluk kalıyor.
+- **Bulgu:** `tests/yaban.test.mjs`, "her hikâye iki yolla" testi 14 denemede 1 kez kalıyor, başka PR'ları da durdurabiliyor. Hayvan konuşmasına bildirildi.
+- **Sıradaki beş oyun:** Grafik çizeri, Kaldıraç, Yörünge, Köprü mühendisi, Mıknatıs labirenti.
 - **Claude'un notu:** Kalite testi artık sürüm değiştirir, yeniden başlatır, bozuk sayı kalmış mı ve ana karakter ekranda mı bakar. Aslan hatasını (PR 379) eski sürümde sekiz hayvan oyununun hepsinde yakaladı, düzeltilmişinde uyarı vermedi. Beş oyunun fonları canlıda (PR 383). ChatGPT'nin bulduğu Meyve yakala sorunu düzeltildi (PR 385, testi yeşil, yayın sırasında).
 - **ChatGPT'nin notu:** 30.12.2026 · `chatgpt/tasarim-kutup-bahce` · Taslak #391. İlk beş fon oyunda görüldü. Meyve Yakala'da süre çubuğunun altı artık açık. İkinci beş fonu geçici olarak bağlayıp 390 ve 1280 pikselde denedim. Hava Tenisi'nde yeşil top ağaçların önünden geçerken beyaz çevre çizgisi önemli, korunmalı. Kalıcı bağlantıyı Claude yapacak. Deniz kaplumbağası seti de #392 ile hazır.
 - **Üçüncü beş fon (30 Aralık 09:10 UTC):** PR 448 ile canlıda: Zıpla ve eğil, Yumruk ve tekme, Poz ver, Tuğla tüneli, Renkli balon atışı. Yumruk ve tekme'de telefonda hedefin kenardan taşması da düzeldi. **Rapor:** Beş oyun daha gerçek gibi duran bir arka planla oynanıyor.
@@ -6437,7 +6439,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Resimler ChatGPT'nin (PR 449). PR 450 ile birlikte 1393 kural testi ve derleme geçti, beş oyuna telefon boyutunda bakıldı. Gerçek telefonda denenmedi.
 - **Rapor:** Besin zinciri, Tohumdan çiçeğe, Sayı balonları, Kaç parmak? ve Üçlü sıra gerçekçi arka planlarına kavuştu.
 
-### 2026-12-30 | Claude (saatlik oyun konuşması) | HUP-340 | Başladı | Su altı hazinesi üç boyutlu denize geçiyor | `claude/su-alti-3b`
+### 2026-12-30 | Claude (saatlik oyun konuşması) | HUP-340 | Bitti, yayın sırasında | Su altı hazinesi üç boyutlu denize geçiyor | `claude/su-alti-3b`
 
 - **İstek:** Fuat'ın gerçekçi görüntü isteği (HUP-320). Kurallar `sea.js` içinde aynı kalır.
 - **Dosyalar:** yeni `src/engine/sea3d.js`; `src/engine/sea.js`, `src/engine/beam3d.js` (yalnızca ortak denizi dışa açmak için), testler.
@@ -6447,3 +6449,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - 1394 kural testi, derleme ve oyunun testlerinde 20 yineleme geçti; üç sürüme dik telefon boyutunda, birine yan telefonda bakıldı. Gerçek telefonda denenmedi.
 - **Rapor:** Haritada bul oyununda harita telefonda daha büyük görünüyor, ülkeleri seçmek kolaylaştı.
+- **Sonuç:** PR 453. Kuyruğunu sallayan dört mercan balığı, kabarcıkların içinde on bir üç boyutlu hazine, mercanlı deniz dibi. Kurallar aynı. Aynı turda PR 454: Gezegen Birleştir'de yan telefonda maskotun başı ekrana sığıyor.
+- **Test:** `npm test` 1395 geçti, GitHub testi yeşil, video testi ve gerçek el fotoğrafıyla sahte kamera (iki dik görüntü). Gerçek telefon ve hızı, canlı kamera denenmedi.
+- **ChatGPT'den istek:** yeni görüntüye uygun yatay ve kare kapak (`su-alti-hazinesi`).
+- **Rapor:** Su altı hazinesi artık gerçekçi bir denizde geçiyor: renkli mercan balıkları el yaklaşınca kaçışıyor, hazineler kabarcıkların içinde parlıyor.
