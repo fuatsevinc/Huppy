@@ -27,6 +27,7 @@ import { drawMan } from '../engine/chess.js';
 import { drawMarble } from '../engine/four.js';
 import { drawTile } from '../engine/sudoku.js';
 import { drawBlock } from '../engine/blocks.js';
+import { drawFloor } from '../engine/tower.js';
 import { drawTruck } from '../engine/depot.js';
 import { MINIS, drawMini } from '../engine/snake.js';
 import { drawCube } from '../engine/cubes.js';
@@ -73,6 +74,7 @@ export const scenes = {
   four: ['#6fb6e8','#2f7a45','robot-sevinc robot-merhaba'],
   sudoku: ['#7cc3d8','#2f7a45','elma limon uzum karpuz robot-sevinc robot-merhaba'],
   blocks: ['#8fd0f7','#5f9a4a','robot-sevinc robot-merhaba'],
+  tower: ['#4f9fe6','#d5f0ff','robot-sevinc robot-merhaba'],
   deer: ['#f0b070','#7a4a24','yaban-geyik'],
   lion: ['#ffcf6b','#b06f1c','yaban-aslan'],
   elephant: ['#bfe3f2','#6f7f8c','yaban-fil'],
@@ -588,6 +590,12 @@ export function paint(ctx, id, time, target) {
       const c=time%6, turn=Math.sin(time*1.05), glide=c>2.2, w=Math.sin(time*8), key=glide?'kanat-duz':w>.45?'kanat-ust':w<-.45?'kanat-alt':'kanat-duz', fall=glide?Math.sin((c-2.2)/3.8*Math.PI):0;
       x.save(); x.translate(50-turn*7,30-fall*5); x.rotate(-turn*.12); const s=132+fall*16; x.drawImage(sprite('kus-vadi'),-s/2,-s*.42,s,s); x.restore();
       draw(key,50+turn*13,38+fall*4-(glide?0:w*2),64+fall*6,turn*.34); break;
+    }
+    case 'tower': {
+      // Kat kancadan düşer, kulenin üstüne oturur; robot kancada sevinir.
+      const t=time%3.4, s=10.6, go=Math.min(1,Math.max(0,(t-1.1)/.4)), on=go>=1, sw=Math.sin(Math.min(t,1.1)/1.1*4.71+1.57)*18, X=50+(t<1.1?sw:0), hit=on?Math.max(0,1-(t-1.5)*4)*2:0;
+      [[1,67],[0,52],[4,37]].forEach(([k,y])=>drawFloor(x,k,50,y+hit+8,s)); const y=t<1.1?14.6+8:14.6+(22+8-22.6)*go*go+8; const hy=22.6-15.2-7, up=on?Math.min(14,(t-1.5)*9):0;
+      drawFloor(x,2,X,y+hit*.6,s,t<1.1?-sw*.004:0); x.strokeStyle='#1c1430'; x.lineWidth=.9; x.beginPath(); x.moveTo(X,-4); x.lineTo(X,3-up); if(t<1.1){ x.lineTo(X-10,8); x.moveTo(X,3); x.lineTo(X+10,8); } x.stroke(); draw(on?'robot-sevinc':'robot-merhaba',on?20:18,44-(on?Math.abs(Math.sin(t*7))*4:0),26); break;
     }
     case 'blocks': {
       // Uzun blok boşluğa oturur, sıra çiçek açıp kalkar.

@@ -1,0 +1,79 @@
+// Bulut Kulesi'nin üç boyutlu dünyası: gökteki çimenli adada yükselen renkli evler kulesi, çelik kanca ve kancanın üstünde duran maskot. Kule yükseldikçe gün batar, yıldızlar çıkar, pencereler yanar.
+// Işık, gökyüzü, maskot, toz ve son renk runner3d.js içindeki ortak sahneden gelir. Taş ve tuğla dokuları public/sarmal, çimen public/cit içindedir; duvar renkleri tower.js LOOKS ile aynıdır.
+import { BoxGeometry, CapsuleGeometry, CatmullRomCurve3, Color, ConeGeometry, CylinderGeometry, ExtrudeGeometry, Group, Mesh, MeshBasicMaterial, MeshPhysicalMaterial, MeshStandardMaterial, PlaneGeometry, RepeatWrapping, Shape, SphereGeometry, TorusGeometry, TubeGeometry, Vector3, DoubleSide } from 'three';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { image } from './runner3d.js';
+import { Isles } from './isles3d.js';
+import { POSES, TALL as HIGH } from './maskot3d.js';
+import { HANG, LOOKS, ROOF, TALL, WIDE } from './tower.js';
+const TAU = Math.PI * 2, clamp = (v, a, b) => Math.min(b, Math.max(a, v)), hash = n => { const v = Math.sin(n * 127.1 + 11.7) * 43758.5453; return v - Math.floor(v); }, FOV = 30, YAW = .30, TILT = .13, DEEP = 2.2, MAN = 1.55, HOOK = .95;   // YAW, TILT: kameranın yandan ve yukarıdan bakışı. HOOK: kancanın kat tavanından yüksekliği
+const LIST = [['ufuk', 'ada/ufuk'], ...[0, 1, 2].map(i => ['uzak-' + i, 'ada/bulut-' + i]), ['cimen', 'cit/cimen'], ...['duvar', 'duvar-n', 'tas', 'tas-n'].map(n => [n, 'sarmal/' + n])];
+export async function open(root) { const pics = await Promise.all(LIST.map(([, f]) => image(`${root}${f}.webp?v=1`))); return new Tower(Object.fromEntries(LIST.map(([n], i) => [n, pics[i]]))); }
+const plain = g => { g = g.index ? g.toNonIndexed() : g; for (const k of Object.keys(g.attributes)) if (!['position', 'normal', 'uv'].includes(k)) g.deleteAttribute(k); return g; }, weld = l => mergeGeometries(l.map(plain));
+const box = (w, h, d, x = 0, y = 0, z = 0, r = .03) => new RoundedBoxGeometry(w, h, d, 2, Math.min(r, w / 2.1, h / 2.1, d / 2.1)).translate(x, y, z), ball = (r, x, y, z, s = 1) => new SphereGeometry(r, 14, 10).scale(1, s, 1).translate(x, y, z);
+
+// Bir katın parçaları: duvar, pervaz ve silmeler, cam, yeşillik, çiçek. Ön ve sağ yüzünde pencere vardır, kamera ikisini de görür.
+function parts(kind) {
+  const w = WIDE - .14, d = DEEP - .14, wall = [], trim = [], glass = [], green = [], bloom = [], top = TALL;
+  if (kind === ROOF) {
+    // Çatı: dört yana eğimli, basamaklı kiremit; tepede bayrak.
+    for (let i = 0; i < 5; i++) { const k = 1 - i * .16; wall.push(box((WIDE + .3) * k, .24, (DEEP + .3) * k, 0, .26 + i * .20, 0, .06)); } trim.push(box(WIDE + .1, .16, DEEP + .1, 0, .08, 0, .05), new CylinderGeometry(.045, .055, 1.5, 14).translate(0, 1.85, 0), ball(.09, 0, 2.62, 0)); const s = new Shape(); s.moveTo(0, 0); s.lineTo(.9, -.28); s.lineTo(0, -.56); bloom.push(new ExtrudeGeometry(s, { depth: .03, bevelEnabled: false }).translate(.05, 2.5, 0)); glass.push(new SphereGeometry(.26, 20, 14).scale(1, 1, .5).translate(0, .62, DEEP * .5 - .06)); return { wall, trim, glass, green, bloom };
+  }
+  wall.push(box(w, top - .2, d, 0, top / 2, 0, .05)); trim.push(box(WIDE, .13, DEEP, 0, .065, 0, .03), box(WIDE + .03, .13, DEEP + .03, 0, top - .065, 0, .04)); for (const x of [-1, 1]) trim.push(box(.15, top - .24, .15, x * (w / 2 - .04), top / 2, d / 2 - .04, .03)); trim.push(box(.15, top - .24, .15, w / 2 - .04, top / 2, -d / 2 + .04, .03));
+  const face = (u, side, f) => { const out = []; f(out); for (const [l, g] of out) { if (side) g.rotateY(Math.PI / 2).translate(w / 2, 0, -u); else g.translate(u, 0, d / 2); l.push(g); } };
+  const pane = (u, side, q = .30, h = .62, y = .74) => face(u, side, o => { o.push([trim, box(q * 2 + .14, h + .14, .10, 0, y, .02)], [glass, box(q * 2, h, .10, 0, y, .05, .01)], [trim, box(.04, h, .12, 0, y, .05, .01)], [trim, box(q * 2, .04, .12, 0, y + h * .1, .05, .01)], [trim, box(q * 2 + .26, .07, .2, 0, y - h / 2 - .08, .08)]); });
+  const pots = (u, side, q = .32) => face(u, side, o => { o.push([wall, box(q * 2 + .1, .15, .18, 0, .34, .17, .04)]); for (let i = 0; i < 7; i++) { const x = (i / 6 - .5) * q * 2, z = .17 + (hash(i + u * 7) - .5) * .1; o.push([green, ball(.085, x, .44 + hash(i + 3) * .03, z, .8)]); if (i % 2) o.push([bloom, ball(.052, x + .02, .53, z + .04)]); } });
+  const port = (u, side) => face(u, side, o => { o.push([trim, new TorusGeometry(.27, .06, 12, 32).translate(0, .72, .04)], [glass, new SphereGeometry(.26, 24, 14).scale(1, 1, .28).translate(0, .72, .02)]); });
+  if (kind % 3 === 2) { for (const u of [-.68, 0, .68]) port(u); for (const u of [-.48, .42]) port(u, true); if (kind === 5) for (const u of [-.68, 0, .68]) face(u, false, o => o.push([bloom, box(.62, .05, .3, 0, 1.12, .14)])); }
+  else if (kind % 3 === 1) {
+    // Balkonlu kat.
+    pane(0, false, .52, .78, .66); trim.push(box(1.5, .08, .46, 0, .17, d / 2 + .2)); for (let i = 0; i < 9; i++) trim.push(new CylinderGeometry(.018, .018, .34, 8).translate(-.7 + i * .175, .37, d / 2 + .40)); trim.push(box(1.48, .05, .06, 0, .55, d / 2 + .40)); pots(.0, true, .5); pane(0, true, .42, .56, .82); for (const x of [-.86, .86]) green.push(ball(.13, x, .36, d / 2 + .08, 1.5), ball(.10, x, .56, d / 2 + .08, 1.3));
+  } else { for (const u of [-.52, .52]) { pane(u); pots(u); } pane(0, true, .34); pots(0, true, .36); }
+  return { wall, trim, glass, green, bloom };
+}
+
+export class Tower extends Isles {
+  build() {
+    for (const n in this.tex) if (!/ufuk|uzak/.test(n)) { const t = this.tex[n]; t.wrapS = t.wrapT = RepeatWrapping; t.anisotropy = 8; if (/-n$/.test(n)) t.colorSpace = ''; } this.bend.value.set(0, 0); this.s.fog.near = 60; this.s.fog.far = 420; this.s.background = this.s.fog.color; this.r.shadowMap.enabled = true; Object.assign(this.sun.shadow.camera, { left: -7, right: 7, top: 10, bottom: -9, near: 1, far: 60 }); this.sun.shadow.camera.updateProjectionMatrix(); this.sun.shadow.radius = 3; this.man.root.scale.setScalar(MAN / HIGH);
+    // Duvar kabartması kutunun kendi yüzüne oturur; renk kattan gelir.
+    const T = this.tex, wall = c => { const m = new MeshStandardMaterial({ color: c, roughness: .82, normalMap: T['duvar-n'] }); m.normalScale.set(.7, .7); return m; }; T['duvar-n'].repeat.set(1, .62); this.glass = new MeshPhysicalMaterial({ color: '#2f6f9e', roughness: .06, metalness: .35, clearcoat: 1, envMapIntensity: 2.2, emissive: '#ffb547', emissiveIntensity: 0 }); const leaf = new MeshStandardMaterial({ color: '#3f8f35', roughness: .9 });
+    this.kinds = LOOKS.map(([a, , c], k) => { const P = parts(k), petals = ['#ff5f7a', '#ffffff', '#ffd23a', '#ff8fc0', '#ffe27a', '#ffffff', '#ffd23a'][k]; return [[P.wall, wall(new Color(a))], [P.trim, new MeshStandardMaterial({ color: k === ROOF ? '#f4ead2' : c, roughness: .55 })], [P.glass, this.glass], [P.green, leaf], [P.bloom, new MeshStandardMaterial({ color: petals, roughness: .6, side: DoubleSide })]].filter(([l]) => l.length).map(([l, m]) => [weld(l), m]); });
+    this.pool = this.kinds.map(() => []); this.used = this.kinds.map(() => 0); const put = (p, g, m, x = 0, y = 0, z = 0) => { const o = new Mesh(g, m); o.position.set(x, y, z); o.castShadow = o.receiveShadow = true; p.add(o); return o; };
+    // Ada: çimenli tepe, altı kaya. Kulenin çevresinde taş yol ve çalılar.
+    const I = this.isle = new Group(); this.s.add(I); T.cimen.repeat.set(3, 3); T.tas.repeat.set(4, 1); T['tas-n'].repeat.set(4, 1); const grass = new MeshStandardMaterial({ map: T.cimen, roughness: .95 }), rock = new MeshStandardMaterial({ map: T.tas, normalMap: T['tas-n'], roughness: .95 }); put(I, new CylinderGeometry(5.2, 5.3, .5, 72), grass, 0, -.25, 0); put(I, new CylinderGeometry(5.2, 3.4, 2.2, 60, 6), rock, 0, -1.58, 0); put(I, new ConeGeometry(3.4, 3.4, 48, 6), rock, 0, -4.38, 0).rotation.x = Math.PI;
+    put(I, box(WIDE + .7, .14, DEEP + .7, 0, .0, 0, .05), new MeshStandardMaterial({ color: '#d9cbb0', roughness: .85 })); const bush = []; for (let i = 0; i < 13; i++) { const a = i / 13 * TAU + .3, r = 3.5 + hash(i) * .9, k = .28 + hash(i + 5) * .34; for (let j = 0; j < 4; j++) bush.push(ball(k * (.7 + hash(i * 4 + j) * .4), Math.sin(a) * r + (hash(j + i) - .5) * k, k * .5 + hash(i + j * 3) * k * .5, Math.cos(a) * r + (hash(j * 7 + i) - .5) * k, .9)); } put(I, weld(bush), new MeshStandardMaterial({ map: T.cimen, color: '#c4e6a0', roughness: 1 }));
+    // Kanca: sarı çelik makara, kırmızı şeritli blok, halat ve katı tutan iki askı.
+    const steel = new MeshPhysicalMaterial({ color: '#ffb91f', metalness: .35, roughness: .3, clearcoat: .8 }), dark = new MeshStandardMaterial({ color: '#3a4152', metalness: .8, roughness: .35 }), H = this.hook = new Group(); this.s.add(H); put(H, box(1.3, .20, .62, 0, 0, 0, .08), steel); put(H, box(.34, .22, .64, 0, 0, 0, .06), new MeshPhysicalMaterial({ color: '#e0303f', roughness: .3, clearcoat: .8 })); for (const x of [-.55, .55]) put(H, new TorusGeometry(.09, .032, 10, 20), dark, x, -.17, 0); this.rope = put(H, new CylinderGeometry(.045, .045, 16, 12).translate(0, 8, 0), dark, .34, .1, 0); put(H, ball(.10, .34, .14, 0), steel);
+    this.slings = put(H, weld([-1, 1].flatMap(s => [-1, 1].map(z => new TubeGeometry(new CatmullRomCurve3([new Vector3(s * .55, -.2, 0), new Vector3(s * .82, -.52, z * .42), new Vector3(s * 1.05, -HOOK + .02, z * .85)]), 12, .026, 8)))), dark);
+    for (const c of this.cells) c.visible = false;
+    this.glow = new Mesh(new PlaneGeometry(WIDE, DEEP).rotateX(-Math.PI / 2), new MeshBasicMaterial({ color: '#5dff8a', transparent: true, opacity: .4, depthWrite: false, toneMapped: false })); this.s.add(this.glow);
+    this.fluff = Array.from({ length: 30 }, (_, i) => { const near = i > 25, n = 'uzak-' + i % 3, p = this.pics[n], z = near ? 4.5 : -26 - hash(i + 1) * 80, k = near ? 5 : 9 + hash(i + 9) * 12 - z * .09, o = new Mesh(new PlaneGeometry(k, k * p.height / p.width), this.soft(n, { opacity: near ? .55 : .92 })); o.renderOrder = near ? 20 : -40 + z / 4; o.frustumCulled = false; this.s.add(o); return { o, z, near, x: hash(i + 30) * 190, y: hash(i + 50) * 120, v: .2 + hash(i + 70) * .5 }; });
+    // Yıldızlar gece kısmında belirir.
+    this.stars = new Group(); this.s.add(this.stars); this.starLook = new MeshBasicMaterial({ color: '#fff6d8', transparent: true, opacity: 0, fog: false, depthWrite: false }); const g = weld(Array.from({ length: 90 }, (_, i) => new PlaneGeometry(1, 1).rotateZ(Math.PI / 4).scale(.35 + hash(i) * .5, .35 + hash(i) * .5, 1).translate((hash(i + 9) - .5) * 260, (hash(i + 40) - .3) * 170, -190))), o = new Mesh(g, this.starLook); o.frustumCulled = false; o.renderOrder = -4; this.stars.add(o);
+  }
+  floor(kind, x, y, turn = 0, flat = 1, twist = 0) { const i = this.used[kind]++, g = this.pool[kind][i] ||= (() => { const g = new Group(); for (const [q, m] of this.kinds[kind]) { const o = new Mesh(q, m); o.castShadow = o.receiveShadow = true; g.add(o); } this.s.add(g); return g; })(); g.visible = true; g.position.set(x, y, 0); g.rotation.set(twist, 0, turn); g.scale.set(1 + (1 - flat) * .5, flat, 1 + (1 - flat) * .5); return g; }
+  point(x, y, W, H) { const v = (this.v5 ||= new Vector3()).set(x, y, DEEP / 2).project(this.cam); return { x: (v.x * .5 + .5) * W, y: (.5 - v.y * .5) * H }; }
+  render({ Q, V, W, H, t, dt, lift, top, bend, guide }) {
+    this.pace(dt); this.size(W, H); const h = Math.min(dt, .1), e = k => 1 - Math.exp(-h * k), cam = this.cam, view = H / V.s, n = Q.floors.length;
+    // Gün, kule yükseldikçe ilerler: on katta bir öğle, akşam, gece.
+    const day = this.day = (this.day ?? Q.cam / TALL) + (Q.cam / TALL - (this.day ?? 0)) * e(1), H3 = day / 10 % 3; this.hour(day * 15); const night = clamp(Math.min((H3 - 1.72) * 3.6, (2.98 - H3) * 5), 0, 1); this.glass.emissiveIntensity = night * 1.1 + clamp((H3 - .8) * 2, 0, .35) * (H3 < 2.7 ? 1 : 0); this.starLook.opacity = night;
+    const F = this.far.color, eve = clamp((F.r - .9) / .32, 0, 1); F.setRGB(F.r - .08 * eve, F.g - .10 * eve, F.b + .42 * eve);
+    // Kamera hafif yandan ve yukarıdan bakar; kulenin tepesi ekranda hep aynı yerdedir.
+    const d = view / 2 / Math.tan(FOV * Math.PI / 360), low = (H / 2 - V.base) / V.s, cx = Q.cx, cy = Q.cam - low; cam.fov = FOV; cam.updateProjectionMatrix(); cam.position.set(cx + Math.sin(YAW) * d, cy + Math.sin(TILT) * d, Math.cos(YAW) * d); cam.lookAt(cx, cy, 0); cam.updateMatrixWorld(); const c = cam.position;
+    this.sun.position.set(cx - 9, cy + 17, 15); this.sun.target.position.set(cx, cy, 0); this.sun.target.updateMatrixWorld(); this.sun.castShadow = true; this.fast.value = 0; this.mid.value.set(.5, .5); this.isle.visible = Q.cam < view + 4;
+    this.used.fill(0); for (let i = Math.max(0, n - 13); i < n; i++) { const f = Q.floors[i]; if ((i + 1) * TALL < cy - view * .62) continue; const s = i > n - 4 ? 1 - .10 * Math.sin(Q.squash * Math.PI) * Q.squash * (1 - (n - 1 - i) * .3) : 1; this.floor(f.kind, f.x + bend(i), i * TALL, -bend(i) * .05, s); }
+    for (const j of Q.junk) this.floor(j.kind, j.x, j.y, j.turn, 1, j.turn * .3); if (Q.fall) this.floor(Q.fall.kind, Q.fall.x, Q.fall.y, Q.fall.turn);
+    const base = Q.cam + HANG + lift.up * 7.5, tilt = Q.a * .35, H_ = this.hook, dx = Math.sin(-tilt) * (TALL + HOOK); if (!lift.empty) this.floor(Q.kind, Q.x, base, tilt); H_.position.set(Q.x + dx, base + (TALL + HOOK) * Math.cos(tilt), 0); H_.rotation.z = tilt; this.slings.visible = !lift.empty; this.rope.rotation.z = -tilt + clamp((Q.x - Q.cx) * .05, -.2, .2);
+    for (let k = 0; k < this.pool.length; k++) for (let i = this.used[k]; i < this.pool[k].length; i++) this.pool[k][i].visible = false;
+    this.glow.visible = guide; if (guide) { const near = clamp(1 - Math.abs(Q.x - top) / 1.1, 0, 1); this.glow.position.set(top, n * TALL + .02, 0); this.glow.material.opacity = .18 + .5 * near; this.glow.material.color.set(near > .72 ? '#5dff8a' : '#fff2a0'); }
+    this.robot(Q, h, t, e); if (Q.squash > .9 && !this.hit) for (let i = 0; i < 7; i++) this.puff(top + (i / 6 - .5) * WIDE, (n - 1) * TALL + .05, DEEP / 2 + .1, 2, .8, .16); this.hit = Q.squash > .9;
+    const wrap = (v, w) => ((v % w) + w) % w - w / 2; for (const f of this.fluff) { const q = f.near ? 60 : 190; f.o.position.set(cx + Math.sin(YAW) * (f.near ? 3 : -f.z * -.3) + wrap(f.x + t * f.v, q), c.y - (f.near ? view * .42 : 12) + (f.near ? Math.min(0, -4 + Q.cam * .4) - 2 : wrap(f.y - Q.cam * .8, 120)), f.z); f.o.quaternion.copy(cam.quaternion); }
+    this.stars.position.set(c.x, cy, 0); this.stars.quaternion.copy(cam.quaternion); this.air(h, t, (this.v6 ||= new Vector3()).set(cx, cy, 1), W / V.s, view); this.dome.position.copy(c); this.dome.position.y += clamp(-10 - Q.cam * .5, -80, 0); this.dome.rotation.y = Math.PI - YAW + t * .002; return this.shoot();
+  }
+  // Maskot kancanın üstünde durur, bir eliyle halatı tutar; kat tam oturunca zıplar.
+  robot(Q, h, t, e) {
+    const M = this.man, L = this.lean, H = this.hook, q = structuredClone(POSES.dur), happy = Q.joy > 0 || Q.phase === 'son', oops = Q.no < 1.2 && Q.word === 6; if (happy) { q.w = [150, 60]; q.a = [0, 20]; q.e = [14, 20]; q.y += .3 * Math.abs(Math.sin(t * 9)); } else if (oops) { q.w = [120, 70]; q.a = [70, 60]; q.e = [70, 30]; } else { q.w = [26 + 5 * Math.sin(t * 2), 78]; q.a = [12, 34]; q.e = [28, 34]; q.lean = 7; if (Q.phase === 'dus') { q.t = [26, 26]; q.k = [48, 48]; q.y -= .35; q.lean = 20; } } M.move(q, e(12));
+    L.position.set(H.position.x - .14 * Math.cos(H.rotation.z), H.position.y + .10, .06); L.rotation.z = H.rotation.z + clamp(-Q.a * .3, -.15, .15); M.root.rotation.y = YAW * .6 + clamp((Q.cx - Q.x) * .12, -.4, .4); L.visible = true; const f = happy ? 'sevinc' : oops ? 'saskin' : 'bak'; if (f !== this.mood) { this.mood = f; M.face(f); }
+  }
+}

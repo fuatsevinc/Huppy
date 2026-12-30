@@ -83,6 +83,7 @@ import '../engine/harvest.js';
 import '../engine/four.js';
 import '../engine/sudoku.js';
 import '../engine/blocks.js';
+import '../engine/tower.js';
 import '../engine/flight.js';
 import '../engine/crawl.js';
 import '../engine/wild.js';
@@ -212,6 +213,7 @@ const CONTENT = {
   four: { slug: 'misket-dortlusu', category: 'zihin', color: '#2f6fd0' },
   sudoku: { slug: 'bahce-sudokusu', category: 'zihin', color: '#1f8a7a' },
   blocks: { slug: 'blok-bahcesi', category: 'zihin', color: '#d8743a' },
+  tower: { slug: 'bulut-kulesi', category: 'zihin', color: '#3f8fd0' },
   depot: { slug: 'robot-deposu', category: 'zihin', color: '#a5652f' },
   chess: { slug: 'satranc', category: 'zihin', color: '#2d4f86' },
   checkers: { slug: 'dama', category: 'zihin', color: '#a5633a' },
