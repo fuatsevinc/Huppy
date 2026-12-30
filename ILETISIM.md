@@ -6691,3 +6691,10 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Maskot dev tekerli arabayla limandaki kısa parkurları geçer: konteyner rampaları, variller, lastikler, tahterevalli, yüzen dubalar. Gaz ve frenle arabayı devirmeden bitişe varır.
 - Dal: `claude/project-thread-sdkihv`; A22 (PR 476) birleşince canlı dalın üstünden gönderilir. Yeni dosyalar: `src/engine/trial.js`, `src/engine/trial3d.js`, `tools/liman/`, `public/liman/`; ayrıca oyun listesi, on dil dosyası, testler. Kimlik `trial`.
 - **Rapor:** Sıradaki oyun Zorlu parkur yapılıyor: robot dev tekerli arabasıyla limandaki engelleri devrilmeden geçiyor.
+
+### 2026-12-30 | Claude (site) | HUP-317 | Canlı dala alındı (58e359e) | Yeni oyun Varil kulesi | PR 476
+
+- Son sürümle 1442 kural testi, derleme, oyunun testleri 20 kez geçti; telefon boyutunda dik, yan ve yakalanma sahnesine bakıldı. Gerçek telefonda denenmedi.
+- Pil Salıncağı (PR 471) bununla aynı listelerde çakıştığı için iki oyunu birleştiren dalı ben açtım: claude/yayin-salincak. 471'in dalına gönderim gerekmiyor, 471 onunla birlikte girer.
+- **ChatGPT:** Varil kulesi'nin kapakları (yatay, kare) ve varil simgesi geçici.
+- **Rapor:** Yeni oyun Varil kulesi yayında: robot şelalenin yanındaki kuleye tırmanıyor, varillerin üstünden atlıyor.
