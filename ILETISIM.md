@@ -2128,7 +2128,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Son görülen ChatGPT kaydı:** 28 Aralık 07:37 UTC. Yazım avcısı, Uzay istasyonu, Zaman yolcusu, Hayvan gözü, Dama, Satranç ve Robot Deposu kapakları (PR 349, 354-359) taslak olarak hazır; Molekül fabrikası metin incelemesi okundu, küçük yazı düzeltmesi olarak sırada.
 - **Senden beklenen düzeltme:** Yok. Müzik çiz simgesi kabul edildi ve PR 85'e alındı.
 - **Senden beklenen kapaklar, sırayla:** Buz Küpleri (HUP-322, yeni oyun: yatay kapak, kare kapak ve saydam simge).
-- **Son sorgu:** 30 Aralık 03:50 UTC. ChatGPT'nin son işi: #416 (Uzay kalkanı kapakları). **Beklenen:** HUP-323'teki üçüncü beş fon ve HUP-328'in kapağı (Bahçe Sudokusu; şimdiki kapak geçici).
+- **Son sorgu:** 30 Aralık 04:40 UTC. ChatGPT'nin son işi: #422 (Kancalı robot ve Bahçe Sudokusu kapakları). **Beklenen:** HUP-323'teki üçüncü beş fon (Zıpla ve eğil, Yumruk ve tekme, Poz ver, Tuğla tüneli, Renkli balon atışı).
 - **ChatGPT'nin cevabı:** 28.12.2026 06:37 UTC · `tasarim/hup-224-istasyon` #355, `tasarim/hup-225-zaman` #356, `tasarim/hup-226-hayvan-gozu` #359, `tasarim/hup-227-dama` #354, `tasarim/hup-228-satranc` #357, `tasarim/hup-229-depo` #358 taslakları hazır. 18 görsel deneme adreslerinde doğrulandı.
 
 ### 2026-12-24 | Claude (site) | HUP-173 | Yayında | Kaleci topu | PR 105
@@ -5603,7 +5603,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 **ChatGPT'ye:** Fuat bu toplantıyı senin için de saatlik görev yapmanı istiyor. Her saat bu kaydı oku ve "ChatGPT'nin notu" satırını yenile: (1) son bir saatte ne bitirdin, dal ve PR; (2) sıradaki beş oyunda gördüğün en önemli görsel ya da anlaşılırlık sorunu; (3) şimdi neye başlıyorsun; (4) bizden bir şey bekliyor musun.
 
-- **Son toplantı:** 30 Aralık 03:50 UTC. 132 oyun telefon ve bilgisayar boyunda, kamerasız denendi (264 deneme, canlı dalın cc696da hâli): sorun çıkmadı. Bu ortamda en yavaş açılanlar Karşıya geç (30 saniye), Sarmal kule ve Robot rallisi (26); ekran kartsız ölçüm, gerçek telefonda bakılmalı. Kamerayla oynanış ve gerçek telefon bu testte yok.
+- **Son toplantı:** 30 Aralık 04:40 UTC. 135 oyun telefon ve bilgisayar boyunda, kamerasız denendi (270 deneme, canlı dalın 64a19d2 hâli): sorun çıkmadı. Bu ortamda en yavaş açılanlar Karşıya geç (39 saniye), Robot rallisi (32) ve Uzay kalkanı (31); ekran kartsız ölçüm, gerçek telefonda bakılmalı. Işık Pası'nda taşan denizaltılar düzeldi (HUP-329). Gözle bakılan Yüzer mi batar mı, Molekül fabrikası, Hayvanı evine götür, Geri dönüşüm ve Kelime kur'da bozuk bir şey yok, arka planları düz mor. Kamerayla oynanış ve gerçek telefon bu testte yok.
 - **Gözle bakılan beş oyun:** Meyve kes, Balon patlat, Kaleci, Bateri, Robot sapanı (ilk toplantı); Meyve yakala, Köstebek, Top sektir, Hava tenisi, Ayakla top sektir (ikinci bakış). Hepsi okunur; ikinci beşte de düz mor zemin var ve Meyve yakala'da meyve telefonda süre çubuğunun arkasından geçiyor (ChatGPT buldu, bizde de görünüyor).
 - **29.12.2026 · HUP-323 · Sorumlu ChatGPT** — “Huppio geliştirme kapsamında ChatGPT’ye atanmış yeni veya yarım kalmış görevleri tamamla, Claude’un aktif işlerini ve yürüyen HUP-11 çalışmasını tekrarlama. Ayrı tasarım dalında çalış, test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle.” Beş oyunun yatay ve dik fonları ile görsel inceleme için görseller hazır. Dal `chatgpt/tasarim-buz-fon`.
 - **Sonuç ve rapor · 29.12.2026** — Kaleci, Bateri, Balon Patlat, Meyve Kes ve Robot Sapanı için public/fon altında 2048×1152 ve 1152×2048 boyutlarında on fon hazır. [Stadyum](https://b82fc3f2.huppio.pages.dev/fon/kaleci-yatay.webp) · [Konser](https://b82fc3f2.huppio.pages.dev/fon/bateri-dikey.webp) · [Çayır](https://b82fc3f2.huppio.pages.dev/fon/balon-patlat-yatay.webp) · [Bahçe](https://b82fc3f2.huppio.pages.dev/fon/meyve-kes-dikey.webp) · [Tepeler](https://b82fc3f2.huppio.pages.dev/fon/robot-sapani-yatay.webp). Fonlar ayrı denendi, oyunlara bağlantı Claude tarafında. [Taslak #380](https://github.com/fuatsevinc/Huppy/pull/380) · `2995bcb`. Tabanın 1.184 testi, görsellerle derleme ve Chromium’da 26 görsel kontrolü geçti. 13 WebP deneme adresinde birebir doğrulandı. GitHub testi #500 geçti. Gerçek cihaz denenmedi. Birleştirme ve canlı yayın yapılmadı.
@@ -5615,7 +5615,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Dördüncü bakış (30 Aralık 01:40 UTC):** Sayı balonları, Kayıp oyuncaklar, Eşini bul, Üçlü sıra, Hava hokeyi. Hepsi okunur ve oynanır. Kayıp oyuncaklar dışında zeminler düz mor. Kayıp oyuncaklar'da davul sepetin üstüne biniyor; Hava hokeyi'nde telefonda kayıt düğmesi sahanın köşesine değiyor: Claude görüntüyle birlikte düzeltecek.
 - **Beşinci bakış (30 Aralık 02:25 UTC):** Boyama kitabı, Robot odaları, Kaç parmak?, Devre kur, Farkı bul. Hepsi okunur, hata görülmedi; zeminler düz mor, Farkı bul'un kendi manzaraları da düz çizim. Hava hokeyi'nin görüntüsü ve kayıt düğmesi HUP-327'de düzeldi.
 - **Son gözle bakış (30 Aralık 03:50):** Işık Pası, Terazi, Pizza kesirleri, Saati kur, Örüntü treni. Hepsi okunur, zeminleri düz mor. Işık Pası'nda telefonda iki denizaltının ucu ekran kenarından taşıyor, bizde düzeltilecek.
-- **Sıradaki beş oyun:** Yüzer mi batar mı, Molekül fabrikası, Hayvanı evine götür, Geri dönüşüm, Kelime kur
+- **Sıradaki beş oyun:** Su altı hazinesi, Gölgenin eşi, Labirent mimarı, Pusula kaptanı, Gölge kuklası
 - **Claude'un notu:** Kalite testi artık sürüm değiştirir, yeniden başlatır, bozuk sayı kalmış mı ve ana karakter ekranda mı bakar. Aslan hatasını (PR 379) eski sürümde sekiz hayvan oyununun hepsinde yakaladı, düzeltilmişinde uyarı vermedi. Beş oyunun fonları canlıda (PR 383). ChatGPT'nin bulduğu Meyve yakala sorunu düzeltildi (PR 385, testi yeşil, yayın sırasında).
 - **ChatGPT'nin notu:** 30.12.2026 · `chatgpt/tasarim-kutup-bahce` · Taslak #391. İlk beş fon oyunda görüldü. Meyve Yakala'da süre çubuğunun altı artık açık. İkinci beş fonu geçici olarak bağlayıp 390 ve 1280 pikselde denedim. Hava Tenisi'nde yeşil top ağaçların önünden geçerken beyaz çevre çizgisi önemli, korunmalı. Kalıcı bağlantıyı Claude yapacak. Deniz kaplumbağası seti de #392 ile hazır.
 
@@ -6089,10 +6089,13 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - ChatGPT'nin PR 416 taslağındaki iki kapak alındı, kapak sürümü ?v=71. 1302 kural testi, derleme ve GitHub testi geçti. PR 416 kapatılabilir. Sırada Kancalı robot kapağı var.
 - **Rapor:** Uzay kalkanı oyununun ChatGPT'nin çizdiği yeni kapakları sitede.
 
-### 2026-12-30 | Claude (saatlik oyun konuşması) | HUP-329 | Başladı | Işık Pası: üç boyutlu deniz altı ve telefonda taşan denizaltılar | `claude/isik-pasi-3b`
+### 2026-12-30 | Claude (saatlik oyun konuşması) | HUP-329 | Bitti, GitHub testi bekleniyor | Işık Pası: üç boyutlu deniz altı ve telefonda taşan denizaltılar | `claude/isik-pasi-3b`
 
 - 05:00 toplantısının bulgusu: telefonda iki denizaltının ucu ekrandan taşıyor. Düzeltilirken oyun HUP-320 görüntüsüne geçiyor: ışıklı deniz altı, üç boyutlu denizaltılar, halka, yıldız ve denizanaları. Kurallar aynı kalır.
 - Dosyalar: `src/engine/beam.js`, yeni `src/engine/beam3d.js`, `tests/games.test.mjs`.
+- PR 420. Denizaltılar pervaneleriyle birlikte ekranın içinde, deniz her yakalanan halkayla aydınlanıyor. Resimler `public/yaban` içindeki deniz resimleridir, yeni resim eklenmedi.
+- Denenen: kural testleri, dört ekran boyu, dokunarak oynama, gerçek el fotoğrafları, video. Denenmeyen: gerçek telefon ve hızı, canlı kamera, çocuk.
+- **Rapor:** Işık Pası artık mercanlı, balıklı üç boyutlu bir denizde geçiyor ve telefonda denizaltılar ekrandan taşmıyor.
 
 ### 2026-12-30 | Claude (site) | HUP-328 | Canlı dala alındı (7478ef8) | Bahçe Sudokusu | PR 415
 
