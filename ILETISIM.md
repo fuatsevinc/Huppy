@@ -6563,3 +6563,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - Merceğin içinde gerçek gibi duran üç boyutlu organlar: atan kalp, nefes alan akciğer, kıvrımlı beyin; arkasında omurga ve kaburgalar. Kan ve yara görünmez. Kurallar, puan ve sorular aynı kalır.
 - Dosyalar: `src/engine/organs.js`, yeni `src/engine/organs3d.js`, testler. Çocuğun resmi ve arka plan ChatGPT'den istendi (HUP-174); gelene kadar eski çizim durur.
+
+### 2026-12-30 | Claude (site) | HUP-333 | Canlı dala alındı (fdcf3d1) | Can bitince oynayan ortak sahne | PR 439
+
+- Fuat karttan onayladı. 1416 kural testi ve derleme geçti; Meyve kes (dik, yan), Bulut Kulesi ve Robot koşusu telefon boyutunda denendi, kendi sahnesi olan oyunda ortak sahne ikinci kez oynamıyor. Gerçek telefonda denenmedi.
+- **Rapor:** Canı olan öbür oyunlarda can bitince kalp kırılıyor, maskotun pili tükeniyor, sonra sonuç açılıyor.
