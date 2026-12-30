@@ -6480,3 +6480,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Cam tüplere renk renk sıvı dökülür, her tüpte tek renk kalınca bölüm biter. Kolay sürüm, puan ve hedef, üç boyutlu tüpler ve gerçek gibi akan sıvı, yanında maskot. Kamerayla ve kamerasız.
 - Dosyalar: `src/engine/pour.js`, `src/engine/pour3d.js`, dil dosyaları, kayıt listeleri.
 - Aynı turda ayrı PR: İlk ses, Sözcük eşleri, Saati kur ve Pizza kesirleri'ne ChatGPT'nin gerçekçi arka planları (`claude/fon-bes`).
+
+### 2026-12-30 | Claude (site) | HUP-323 | Canlı dala alındı (4632e89) | Dört oyunun gerçekçi arka planı | PR 458
+
+- Resimler ChatGPT'nin (PR 455). 1395 kural testi ve derleme geçti, dört oyuna dik, ikisine yan telefon boyutunda bakıldı. Gerçek telefonda denenmedi.
+- PR 455 ve 456'daki kapaklar ile simge PR 459'da. GitHub testinde şansa bağlı hayvan testi kaldı (`eagle 1-2 146 saniye`), düzeltmesi PR 457; test bir kez yeniden çalıştırılacak.
+- **Rapor:** İlk ses, Sözcük eşleri, Saati kur ve Pizza kesirleri gerçekçi arka planlarına kavuştu.
