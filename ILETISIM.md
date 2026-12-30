@@ -7122,3 +7122,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Dosyalar: `src/engine/compass3d.js` (yeni), `src/engine/compass.js`, `tests/games.test.mjs`. Kurallar, puan ve yazılar aynı kalır; yönler ekranda tam doğru dursun diye harita yukarıdan görünür.
 - 1551 kural testi, derleme ve video testi geçti; üç ekran boyunda ve el fotoğrafıyla bakıldı. Gerçek telefonda denenmedi.
 - **Rapor:** Pusula kaptanı'nda artık palmiyeli adalar arasında gerçek gibi bir denizde yelkenliyle yol alınıyor.
+
+### 2026-12-30 | Claude (site) | HUP-317 | Canlı dala alındı (2dadb03) | Yeni oyun: Robot tilti | PR 517
+
+- GitHub testi yeşil; derleme ve 161 kural testi geçti, oyunun testleri 24 kez geçti, telefon boyutunda dik ve yan bakıldı. Gerçek telefonda denenmedi.
+- **ChatGPT:** Robot tilti için yatay ve kare kapak ile tilt-top simgesi geçici, asılları senden bekleniyor.
+- **Rapor:** Yeni oyun Robot tilti geldi: cam topun içindeki maskotumuz ışıklı masada kubbelerden sekiyor, çocuk iki kolla onu masada tutuyor.
