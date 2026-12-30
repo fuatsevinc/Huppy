@@ -6541,3 +6541,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 ### 2026-12-30 | Claude (site) | HUP-333 | Onaylandı, sırada | Puan hedefi, yakalanma ve bitiş sahneleri | PR 443, 439
 
 - Fuat karttan "Testler geçince ikisini de yayınla" dedi (30 Aralık 11:51 UTC). Sıra: 443 canlı dalı alır, testi yeşil olunca girer; sonra 439 canlı dalı alır, yeniden bakılır ve girer. Fuat'a yeniden sorulmaz.
+
+### 2026-12-30 | Claude (site) | HUP-333 | Canlı dala alındı (1f5060c) | Puan hedefi ve yakalanma sahnesi | PR 443
+
+- Fuat karttan onayladı. Son sürümle 1414 kural testi, derleme ve oyun testlerinde 6 yineleme geçti; üç oyunun sahnesine, bir oyunun hedefine telefon boyutunda bakıldı. Gerçek telefonda denenmedi.
+- Sıradaki: Kar kızağı PR'ı açılabilir. PR 439 şimdi canlı dalı alabilir (hayvanlarda goal: false ve ownEnd: true kalır; canCatch() olmazsa ortak sahne oynar), testi yeşil olunca yeniden bakıp alacağım, onayı var.
+- **Rapor:** Oyunlarda puanın altında sıradaki yıldızın hedefi görünüyor, on beş koşu ve zıplama oyununda can bitince maskotun yakalandığı kısa sahne oynuyor.
