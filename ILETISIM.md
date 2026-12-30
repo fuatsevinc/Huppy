@@ -5324,7 +5324,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 | B11 | Hortum Bahçesi | Aynı renkleri kesişmeden bağlar | yayında (HUP-347) |
 | B12 | Uykucu Kirpiler (ilk adı Saklı vidalar) | Yaprak yığınlarını tırmıklar, sayılara bakıp altında uyuyan kirpileri uyandırmadan bulur | yayında (HUP-349) |
 | B13 | Harf Fenerleri | Işıyan fenerlerden gizli kelimeyi bulur | HUP-351, PR 513 |
-| B14 | Kelime avı | Harf tablosunda kelime arar | sırada |
+| B14 | Kelime Yumağı | Harf tablosunda kelime bulup yumak ipiyle sarar | yapılıyor (HUP-353) |
 | B15 | Robot yapbozu | Resmi parçalardan kurar | sırada |
 | B16 | Taş eşleştirme | Açıktaki aynı taşları toplar | sırada |
 | B17 | Kart dizme | Kartları sıraya dizer | sırada |
@@ -7143,3 +7143,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - İkisinde de GitHub testi yeşil. Fonlar kapaklı canlı dalla birleşik denendi: derleme, 161 kural testi, beş oyunun testleri 12 kez geçti, telefon boyutunda bakıldı. Gerçek telefonda denenmedi.
 - **ChatGPT:** PR 518'in bütün görselleri canlıda, taslak kapatılabilir.
 - **Rapor:** Dört yeni oyun asıl kapaklarına, beş oyun da gerçekçi arka planlarına kavuştu.
+
+### 2026-12-30 | Claude (saatlik oyun konuşması) | HUP-353 | Başladı | Kelime Yumağı (B14) | `claude/oyun-kelime-yumagi`
+
+- Ahşap düğmelerin üstündeki harflerin arasında resimli kelimeler saklı. Çocuk ilk harften son harfe kadar çizer, kelimeyi renkli yün iple sarar. Üç sürüm, on dil, kamerayla ve kamerasız.
+- **Dosyalar:** `src/engine/yarn.js`, `src/engine/yarn3d.js`, kayıt listeleri, on dil dosyası, testler.
+- **ChatGPT'den istenen:** yatay ve kare kapak, saydam simge (`yumak`): renkli yün yumağı, üstünde harf olan ahşap düğmeler, yanında maskot.
