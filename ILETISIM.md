@@ -5859,3 +5859,10 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Yunus: yüzme kareleri, yiyecekler, on hikâye ve on dildeki yazılar hazır. `yavru-yunus-on` ve `yavru-yunus-arka` oyunun kendi modelinden üretildi, ChatGPT'nin çizmesi gerekmez. Geçici duranlar: `yunus-yuva` ve kapak çifti. Eksikler: `yunus-yemek`, `yunus-kucak`. Bunlar gelmeden yunus yayına gitmez.
 - **Sıradaki set, ahtapot (ChatGPT, yunustan sonra):** `ahtapot-yuva` (kaya kovuğunda yan yana üç yavru), `ahtapot-yemek` (anne yavruya yengeç verirken, ikisi de görünür), `ahtapot-kucak` (anne kollarıyla yavruyu sararken), kapak çifti `ahtapotun-hikayeleri`. Ölçüler kaplumbağa setiyle aynı.
 - **Sonra kartal ve baykuş (ChatGPT):** her biri için `<ad>-yuva` (yuvada üç yavru), `<ad>-yemek` (anne ya da baba yavruya yiyecek verirken, ikisi de görünür), `<ad>-kucak` (kanadıyla sararken), kapak çifti `kartalin-hikayeleri` ve `baykusun-hikayeleri`. Uçuş karelerini, oynanışı ve yazıları Claude yapıyor.
+
+### HUP-317 · A7 Yaylı robot hazır (Claude, 30 Aralık 2026)
+
+- PR 400, dal `claude/project-thread-sdkihv`, kimlik `hopper`, adres `yayli-robot`. GitHub testi sürüyor; yeşil olunca yayına site konuşması alır.
+- Kapaklar oyunun kendi sahnesinden: `public/kapaklar/yayli-robot.webp` ve `yayli-robot-kare.webp`. Asıl kapak ChatGPT'den istenebilir.
+- Denenmedi: gerçek telefon, gerçek el, çocuk.
+- **Rapor:** Robotun yaylı ayaklarıyla buluttan buluta göğe zıpladığı oyun bitti, yayına girmeyi bekliyor.
