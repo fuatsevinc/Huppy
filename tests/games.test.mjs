@@ -37,6 +37,7 @@ import { FULL as SUDOKU_FULL, SUDOKU, FIRST as SUDOKU_FIRST, AGAIN as SUDOKU_AGA
 import { BLOCKS, PIECES, allFit, best as bestBlock, deal as dealBlocks, fullLines, garden as blockGarden, linesOf, places as blockPlaces, reward as blockReward, worth as blockWorth } from '../src/engine/blocks.js';
 import * as Kule from '../src/engine/tower.js';
 import * as Kap from '../src/engine/merge.js';
+import * as Tup from '../src/engine/pour.js';
 import { HARVEST, STAR as HARVEST_STAR, deal as dealCrop, groups as cropGroups, moves as cropMoves, works as cropWorks } from '../src/engine/harvest.js';
 import { CUBES, DIRS as CUBE_DIRS, slide as slideCubes, stuck as cubesStuck } from '../src/engine/cubes.js';
 import { COURSE as RACE, newRow as runRow, RUNS } from '../src/engine/runner.js';
@@ -5624,4 +5625,40 @@ test('gezegen birleştir: kapalı kalan yumruk ikinci gezegeni bırakmaz, ekran 
   const h = new Game('merge', 1280, 720, null, { mode: 'sakin' }), hand = { id: 1, hs: 90, c: { x: 640, y: 400 } }, see = (f, n) => { while (n--) h.update(1 / 60, [Object.assign(hand, { l: handUp([f, f, f, f, f], 640, 400, 90) })]); }; h.wait = 0; h.met = true; see(0, 200); assert.equal(h.merge_.drops, 0, 'baştan kapalı el saymaz'); see(1, 20); see(0, 300); assert.equal(h.merge_.drops, 1); see(1, 20); see(0, 5); assert.equal(h.merge_.drops, 2);
   const g = seeded(3, () => mergeBot('klasik', 'dokun', { stop: g => g.merge_?.drops >= 12 })), n = g.merge_.balls.length, t = g.turned(720, 1280, {}); assert.equal(t.merge_.balls.length, n); assert.equal(t.score, g.score);
   for (const l of LANGS) { const o = (await import(`../src/i18n/diller/${l}.js`)).default; assert.deepEqual(Object.keys(o.play.versions.merge), Object.keys(Kap.RULES), l); assert.equal(o.play.mergeWords.length, 10, l); for (const i of [3, 6, 7]) assert.ok(o.play.mergeWords[i].includes('{x}'), l); assert.ok(o.play.mergeCalm && o.play.mergeRush && o.play.touch.merge && o.games.merge); }
+});
+// Renkleri ayır: çözümün gösterdiği iki tüpü sırayla seçen yapay oyuncu.
+const pourBot = (mode, by = 'dokun', { W = 1280, H = 720, secs = 900, stop = () => false } = {}) => {
+  const g = new Game('pour', W, H, null, { touch: by !== 'el', mode }), t = new Touch(), hand = { id: 1, hs: 90 }; g.wait = 0; g.met = true; let wait = 0;
+  for (let i = 0; i < secs * 60 && !g.over && !stop(g); i++) {
+    const Q = g.pour_, free = Q && Q.phase === 'oyna' && !Q.runs.length && wait-- <= 0, m = free && g.pourPlan()?.[0], at = m ? Q.pick === m[0] ? m[1] : m[0] : -1, P = Q && g.pourPlace(), p = at >= 0 ? { x: P.at[at].x, y: P.at[at].y - P.h * P.s * .5 } : null;
+    if (by === 'el') { if (at >= 0) wait = 0; const o = p || { x: W * .5, y: H * .99 }, l = handUp([1, 1, 1, 1, 1], o.x, o.y, 90), dx = o.x - l[8].x, dy = o.y - l[8].y; g.update(1 / 60, [Object.assign(hand, { l: l.map(q => ({ ...q, x: q.x + dx, y: q.y + dy })), c: o })]); continue; }
+    if (p) { wait = 6; if (by === 'sürükle' && Q.pick < 0) { const a = P.at[m[0]], b = P.at[m[1]], y = -P.h * P.s * .5; t.press(1, a.x, a.y + y); g.update(1 / 60, t.hands(g, 1 / 60)); t.move(1, b.x, b.y + y); g.update(1 / 60, t.hands(g, 1 / 60)); t.release(1); } else if (by === 'tuş') { t.key(String(at + 1), true, g); g.update(1 / 60, t.hands(g, 1 / 60)); t.key(String(at + 1), false, g); } else { t.press(1, p.x, p.y); g.update(1 / 60, t.hands(g, 1 / 60)); t.release(1); } }
+    g.update(1 / 60, t.hands(g, 1 / 60));
+  }
+  return g;
+};
+const pourSet = (tubes, mode = 'klasik') => { const g = new Game('pour', 1280, 720, null, { touch: true, mode }); g.wait = 0; g.met = true; g.pourDeal(); g.pour_.tubes = tubes.map((c, i) => g.pourTube(c, false, i)); g.update(1 / 60, []); return g; }, pourWait = (g, n = 150) => { while (n--) g.update(1 / 60, []); };
+test('renkleri ayır: yalnızca aynı renge ya da boş tüpe dökülür, sığan kadar akar, dolu tek renkli tüp kapanır', () => {
+  const l = [[0, 1, 1], [1, 1, 1], [], [2, 2, 2, 2], [0, 0]]; assert.equal(Tup.flow(l, 0, 1, 4), 1); assert.equal(Tup.flow(l, 0, 2, 4), 2); assert.equal(Tup.flow(l, 0, 4, 4), 0); assert.equal(Tup.flow(l, 3, 2, 4), 0); assert.equal(Tup.flow(l, 2, 0, 4), 0); assert.equal(Tup.flow(l, 0, 0, 4), 0); assert.deepEqual(Tup.pourInto(l, 0, 1, 4).slice(0, 2), [[0, 1], [1, 1, 1, 1]]);
+  assert.equal(Tup.solve([[0, 1], [1, 0]], 2), null); assert.ok(Tup.solve([[0, 1], [1, 0], []], 2).length >= 3); assert.equal(Tup.solve([[0, 0], [1, 1], []], 2).length, 0);
+  for (let s = 1; s <= 25; s++) seeded(s * 77, () => { for (const V of Object.values(Tup.VATS)) for (const n of V.sets) { let l = Tup.mix(n, V.cap, V.free); assert.equal(l.length, n + V.free); for (let c = 0; c < n; c++) assert.equal(l.flat().filter(v => v === c).length, V.cap); assert.ok(!l.some(t => Tup.done(t, V.cap))); for (const [a, b] of Tup.solve(l, V.cap)) { assert.ok(Tup.flow(l, a, b, V.cap) > 0); l = Tup.pourInto(l, a, b, V.cap); } assert.ok(Tup.sorted(l, V.cap)); } });
+});
+test('renkleri ayır: üç sürüm de elle, dokunarak, sürükleyerek ve tuşla biter, yardımsız oyun tam puan alır', () => {
+  let s = 11; for (const mode of Object.keys(Tup.VATS)) for (const by of ['dokun', 'el', 'sürükle', 'tuş']) { const tall = s % 2, g = seeded(s++, () => pourBot(mode, by, tall ? { W: 720, H: 1280 } : {})); if (by === 'tuş' && !g.over) { assert.fail(`${mode} tuş: ${g.pour_.stage}`); } assert.ok(g.over, `${mode} ${by}: biter (${g.pour_.stage})`); assert.equal(g.score, Tup.most(mode), `${mode} ${by}`); assert.ok(g.score >= g.stars[2]); }
+  const g = new Game('pour', 720, 1280, null, { mode: 'klasik' }); g.wait = 0; g.met = true; for (let i = 0; i < 1200; i++) g.update(1 / 60, []); assert.equal(g.score, 0); assert.ok(!g.over && g.pour_.moves === 0);
+});
+test('renkleri ayır: geri alma puanı ve sıvıyı eski hâline getirir, boş tüp bir kez gelir, ipucu bölüm puanını düşürür', () => {
+  const g = pourSet([[0, 1, 1, 1], [1, 0, 0, 0], []]), Q = g.pour_; g.pourTap(0); g.pourTap(2); pourWait(g); assert.deepEqual(Q.tubes.map(t => t.c), [[0], [1, 0, 0, 0], [1, 1, 1]]); g.pourTap(1); g.pourTap(0); pourWait(g); assert.equal(g.score, 10); assert.ok(Q.tubes[0].cork > .9);
+  g.pourTap('kgeri'); assert.equal(g.score, 0); assert.deepEqual(Q.tubes.map(t => t.c), [[0], [1, 0, 0, 0], [1, 1, 1]]); assert.deepEqual(Q.tubes[1].L, [{ c: 1, v: 1 }, { c: 0, v: 3 }]); g.pourTap('kgeri'); g.pourTap('kgeri'); assert.deepEqual(Q.tubes.map(t => t.c), [[0, 1, 1, 1], [1, 0, 0, 0], []]);
+  g.pourTap('ktup'); g.pourTap('ktup'); assert.equal(Q.tubes.length, 4); g.pourTap('kipucu'); assert.ok(Q.hint && Tup.flow(Q.tubes.map(t => t.c), ...Q.hint, 4) > 0); assert.equal(Q.helps, 2); for (let i = 0; i < 40 && Q.phase === 'oyna'; i++) { const [a, b] = g.pourPlan()[0]; g.pourTap(a); g.pourTap(b); pourWait(g); } assert.equal(g.score, 20 + 10);
+});
+test('renkleri ayır: çıkmaz söylenir, boş tüp onu açar, art arda dokunuş sırada bekler, sıvı azalıp çoğalırken toplam aynı kalır', () => {
+  const g = pourSet([[0, 1, 0, 1], [1, 0, 1, 0], [0, 0, 1], [1]]), Q = g.pour_; g.pourTap(2); g.pourTap(3); const sum = () => Q.tubes.reduce((n, t) => n + t.L.reduce((m, l) => m + l.v, 0), 0); let lean = 0; for (let i = 0; i < 120; i++) { g.update(1 / 60, []); lean = Math.max(lean, Math.abs(Q.tubes[2].tilt)); assert.ok(Math.abs(sum() - 12) < 1e-6); } assert.ok(lean > .7 && lean < 1.5, `${lean}`); assert.ok(!Q.tubes[2].tilt);
+  const d = pourSet([[0, 1, 0, 1], [1, 0, 1, 0], [2, 3, 2, 3], [3, 2, 3], [2, 3]]); d.pourTap(4); d.pourTap(3); pourWait(d); assert.equal(d.pour_.stuck, Tup.solve(d.pour_.tubes.map(t => t.c), 4) === null); assert.ok(d.pour_.stuck); d.pourTap('ktup'); assert.ok(!d.pour_.stuck);
+  const q = pourSet([[0, 1], [1, 0], [], []]); for (const i of [0, 2, 0, 1, 2]) q.pourTap(i); pourWait(q, 300); assert.ok(q.pour_.moves >= 1 && q.pour_.moves <= 2); assert.equal(q.pour_.tubes.flatMap(t => t.c).length, 4);
+});
+test('renkleri ayır: gizli renk üstü açılınca görünür, ekran dönünce tüpler sığar, on dilde yazıları vardır', async () => {
+  const g = seeded(5, () => pourBot('gizli', 'dokun', { stop: g => g.pour_?.moves >= 5 && !g.pour_.runs.length })), Q = g.pour_; for (const t of Q.tubes) if (t.c.length) assert.ok(!t.dark[t.c.length - 1]); assert.ok(Q.tubes.some(t => t.dark.some(Boolean))); const t = g.turned(720, 1280, {}); assert.deepEqual(t.pour_.tubes.map(t => t.c), Q.tubes.map(t => t.c));
+  for (const [W, H] of [[1280, 720], [720, 1280], [844, 390], [390, 844], [768, 1024]]) for (const touch of [true, false]) { const g = new Game('pour', W, H, null, { touch, mode: 'gizli' }); g.wait = 0; g.pour_ = { stage: 2 }; g.pourDeal(); g.pourKey('tup'); const P = g.pourPlace(); assert.equal(P.at.length, 10); for (const [i, a] of P.at.entries()) { assert.ok(a.x - Tup.R * P.s > 0 && a.x + Tup.R * P.s < W && a.y < H && a.y - (P.h + .3) * P.s > 0, `${W}x${H} ${i}`); assert.equal(g.pourAt({ x: a.x, y: a.y - P.s }, P), i); } for (const k of P.keys) { assert.equal(g.pourAt(k, P), 'k' + k.k); assert.ok(k.x + k.r < W); } assert.ok(P.s > (Math.min(W, H) < 500 ? 34 : 60), `${W}x${H}: ${P.s}`); }
+  for (const l of LANGS) { const o = (await import(`../src/i18n/diller/${l}.js`)).default; assert.deepEqual(Object.keys(o.play.versions.pour), Object.keys(Tup.VATS), l); assert.equal(o.play.pourWords.length, 12, l); assert.ok(o.play.pourVeil && o.play.touch.pour && o.games.pour); }
 });

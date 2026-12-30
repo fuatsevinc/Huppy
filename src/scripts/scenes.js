@@ -25,6 +25,7 @@ import { drawEye, drawWorld, sceneFor } from '../engine/eyes.js';
 import { drawBoard, drawPiece } from '../engine/checkers.js';
 import { drawMan } from '../engine/chess.js';
 import { drawMarble } from '../engine/four.js';
+import { drawVial } from '../engine/pour.js';
 import { drawTile } from '../engine/sudoku.js';
 import { drawBlock } from '../engine/blocks.js';
 import { drawFloor } from '../engine/tower.js';
@@ -73,6 +74,7 @@ export const scenes = {
   cubes: ['#4f9fdc','#173a78','robot-tamam robot-sevinc'],
   harvest: ['#f0a63c','#7c3a1a','elma limon üzüm karpuz hasat robot-sevinc robot-merhaba'],
   four: ['#6fb6e8','#2f7a45','robot-sevinc robot-merhaba'],
+  pour: ['#58b4f2','#f3b6dc','robot-sevinc robot-merhaba'],
   sudoku: ['#7cc3d8','#2f7a45','elma limon uzum karpuz robot-sevinc robot-merhaba'],
   blocks: ['#8fd0f7','#5f9a4a','robot-sevinc robot-merhaba'],
   tower: ['#4f9fe6','#d5f0ff','robot-sevinc robot-merhaba'],
@@ -592,6 +594,12 @@ export function paint(ctx, id, time, target) {
       const c=time%6, turn=Math.sin(time*1.05), glide=c>2.2, w=Math.sin(time*8), key=glide?'kanat-duz':w>.45?'kanat-ust':w<-.45?'kanat-alt':'kanat-duz', fall=glide?Math.sin((c-2.2)/3.8*Math.PI):0;
       x.save(); x.translate(50-turn*7,30-fall*5); x.rotate(-turn*.12); const s=132+fall*16; x.drawImage(sprite('kus-vadi'),-s/2,-s*.42,s,s); x.restore();
       draw(key,50+turn*13,38+fall*4-(glide?0:w*2),64+fall*6,turn*.34); break;
+    }
+    case 'pour': {
+      // Kırmızı sıvı eğilen tüpten akar, öbür tüp dolunca mantarı kapanır.
+      const t=time%4, E=v=>{ v=Math.min(1,Math.max(0,v)); return v*v*(3-2*v); }, go=E((t-.6)/.45), back=E((t-2)/.45), k=go*(1-back), u=Math.min(1,Math.max(0,(t-1.05)/.95)), s=17, by=72, done=t>2.05; x.beginPath(); x.roundRect(31,by,68,4.5,1.5); x.fillStyle='#9a5f30'; x.fill();
+      drawVial(x,[[3,1],[1,2],[2,1]],89,by,s); if(u>0&&u<1){ x.fillStyle='#f4304c'; x.fillRect(64.2,18,1.8,by-22-u*10); } drawVial(x,[[0,3+u]],65,by,s,4,{cork:done}); const a=1.18*k, h=50, X=41+(65-41-Math.cos(a)*6.3-Math.sin(a)*h)*k, Y=by+(20-by+Math.cos(a)*h-Math.sin(a)*6.3)*k; drawVial(x,[[2,1],[1,1],[0,1-u]].filter(q=>q[1]>.02),X,Y,s,4,{tilt:a});
+      draw(done?'robot-sevinc':'robot-merhaba',15,60-(done?Math.abs(Math.sin(t*7))*4:0),27); break;
     }
     case 'merge': {
       // İki Dünya değer, Neptün olur; robot yukarıda sevinir.
