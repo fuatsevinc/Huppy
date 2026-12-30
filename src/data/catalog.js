@@ -112,6 +112,7 @@ import '../engine/sled.js';
 import '../engine/soar.js';
 import '../engine/dash.js';
 import '../engine/barrel.js';
+import '../engine/trial.js';
 import '../engine/brick.js';
 import '../engine/sling.js';
 import '../engine/balloons.js';
@@ -146,6 +147,7 @@ const CONTENT = {
   dodge: { slug: 'zipla-ve-egil', category: 'beden', color: '#0c94a6' },
   fight: { slug: 'yumruk-ve-tekme', category: 'beden', color: '#2a1f4a' },
   pose: { slug: 'poz-ver', category: 'beden', color: '#b14bff' },
+  trial: { slug: 'zorlu-parkur', category: 'hizli', color: '#c2452b' },
   barrel: { slug: 'varil-kulesi', category: 'hizli', color: '#a8652a' },
   dash: { slug: 'hizli-teker', category: 'hizli', color: '#0f9fb5' },
   soar: { slug: 'tepe-ucusu', category: 'hizli', color: '#4f9a2c' },

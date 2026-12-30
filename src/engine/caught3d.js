@@ -1,5 +1,5 @@
 // Can bitince oynayan kısa yakalanma sahnesi: mor robot pervanesiyle gelir, ağını maskotun üstüne indirir ve onu alıp gider. Kansız ve şakacıdır.
-// Mountain sınıfından türeyen her sahnede oyunun kendi dünyasında oynar; oyun yalnızca GAMES kaydına ownEnd: true yazar. Önünde bulut, araba gibi bir şey kalıyorsa sahnenin sınıfına catchNear (maskot boyu kadar yaklaşma) konur. Süreyi games.js sayar.
+// Mountain sınıfından türeyen her sahnede oyunun kendi dünyasında oynar; oyun yalnızca GAMES kaydına ownEnd: true yazar. Önünde bulut, araba gibi bir şey kalıyorsa sahnenin sınıfına catchNear (maskot boyu kadar yaklaşma), maskot bir araçta oturuyorsa catchFloor (yerin yüksekliği) konur. Süreyi games.js sayar.
 import { CylinderGeometry, DoubleSide, Group, Mesh, MeshBasicMaterial, MeshLambertMaterial, Quaternion, SphereGeometry, SRGBColorSpace, CanvasTexture, RepeatWrapping, TorusGeometry, Vector3 } from 'three';
 import { Maskot } from './maskot3d.js';
 export const CLIP = 4.2;
@@ -19,7 +19,7 @@ export class Catcher {
     B.visible = false; scene.s.add(B); this.p = new Vector3(); this.q = new Quaternion(); this.v = new Vector3(); this.d = new Vector3(); this.look = new Vector3(); this.on = false;
   }
   start() {
-    const S = this.scene, r = S.man.root, B = this.box; this.on = true; r.updateWorldMatrix(true, false); r.getWorldPosition(this.p); const k = this.k = r.getWorldScale(this.v).x; this.was = { up: r.parent, p: r.position.clone(), q: r.quaternion.clone(), s: r.scale.clone(), lean: S.lean.visible, seen: r.visible, legs: S.man.legs.map(l => l.hip.visible) };
+    const S = this.scene, r = S.man.root, B = this.box; this.on = true; r.updateWorldMatrix(true, false); r.getWorldPosition(this.p); if (S.catchFloor !== undefined) this.p.y = S.catchFloor; const k = this.k = r.getWorldScale(this.v).x; this.was = { up: r.parent, p: r.position.clone(), q: r.quaternion.clone(), s: r.scale.clone(), lean: S.lean.visible, seen: r.visible, legs: S.man.legs.map(l => l.hip.visible) };
     const high = 10.6 * k; this.d.copy(S.cam.position).sub(this.p); this.d.y -= high * .5; const flat = Math.hypot(this.d.x, this.d.z), up = Math.atan2(this.d.y, flat); this.yaw = Math.atan2(this.d.x, this.d.z); this.tip = clamp(up, 0, 1.4) * .62; this.d.normalize();
     B.position.copy(this.p); B.scale.setScalar(k); B.rotation.set(-this.tip, this.yaw, 0, 'YXZ'); B.visible = true; this.near = (S.catchNear || 0) * high; B.add(r); r.position.set(0, 0, 0); r.scale.setScalar(1); r.rotation.set(0, 0, 0); r.visible = true; for (const l of S.man.legs) l.hip.visible = true; this.mood = '';
   }

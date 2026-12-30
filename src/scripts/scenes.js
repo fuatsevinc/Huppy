@@ -96,6 +96,7 @@ export const scenes = {
   bee: ['#ffe89a','#c98a08','yaban-ari'],
   octopus: ['#f2a58c','#7a2a3a','yaban-ahtapot'],
   snake: ['#2fa58c','#17456f','robot-tamam robot-sevinc'],
+  trial: ['#ffd9a0','#2a8f9c','dev-araba'],
   barrel: ['#7fc4a8','#2f6f4c','robot-sevinc'],
   dash: ['#7fd0f2','#17a5b8','hizli-teker'],
   soar: ['#8fd0f5','#69ad38','suzulen'],
@@ -665,6 +666,13 @@ export function paint(ctx, id, time, target) {
       if(t<meet){ const [a,b]=p(k); drawMini(x,a,b-Math.abs(Math.sin(time*4))*2,5.4,MINIS[7],{t:time,wave:true}); }
       x.beginPath(); for(let i=0;i<=n*4;i++){ const [a,b]=p(u0-i*.075); i?x.lineTo(a,b):x.moveTo(a,b); } x.lineJoin='round'; x.strokeStyle='#1c1430'; x.lineWidth=3.4; x.stroke(); x.strokeStyle='#5ff4ff'; x.lineWidth=1.5; x.stroke();
       for(let i=n;i>0;i--){ const [a,b]=p(u0-i*.3); drawMini(x,a,b,4.8,MINIS[i===5?7:i-1],{t:time+i}); } { const [a,b]=p(u0); draw(t>meet&&t<meet+1?'robot-sevinc':'robot-tamam',a,b-3,23); } break;
+    }
+    case 'trial': {
+      // Araba rampadan uçar, suyun üstünden öbür rıhtıma iner; arkada konteynerler.
+      const T=2.6, u=time/T%1, X=-18+u*136, y0=v=>v<20?74:v<40?74-(v-20)*.7:v<62?60:v<82?64+(v-62)*.5:74, fly=X>38&&X<66?Math.sin((X-38)/28*Math.PI)*15:0;
+      x.fillStyle='#ffe3b5'; x.fillRect(0,0,100,52); x.fillStyle='#2a8f9c'; x.fillRect(0,50,100,50); for(let i=0;i<9;i++) for(let j=0;j<2+i%2;j++) { x.fillStyle=['#a8402c','#2b648f','#c08a2a','#3a7a58','#8b8f92'][(i*3+j*2)%5]; x.fillRect(i*13-6,42-j*9,12,8); } x.fillStyle='#8f8a80'; x.fillRect(-2,50,104,4);
+      const land=(L,c)=>{ x.fillStyle=c; x.beginPath(); L.forEach(([a,b])=>x.lineTo(a,b)); x.fill(); }; land([[-2,78],[40,78],[40,101],[-2,101]],'#8f8a80'); land([[62,78],[102,78],[102,101],[62,101]],'#8f8a80'); land([[20,78],[40,64],[40,78]],'#f0b01c'); land([[62,68],[66,68],[82,78],[62,78]],'#f0b01c'); x.fillStyle='#1b1a1c'; for(const a of [-2,62]) for(let i=0;i<7;i++) x.fillRect(a+i*6,78,3,2.4);
+      draw('dev-araba',X,y0(X)-8-fly,30,X>38&&X<66?(52-X)/-40:X>20&&X<=38?-.35:0); break;
     }
     case 'barrel': {
       // Robot zıplar, varil altından yuvarlanıp geçer; arkada şelale akar.
