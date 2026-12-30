@@ -1,0 +1,51 @@
+name: Maskotun sesi
+# Oyunların okuduğu cümlelerden kaydı olmayanları on dilde üretir, dinleyip denetler ve paket olarak bırakır (depoya kendisi yazmaz).
+# Çalıştırmak için bir çalışma dalında tools/ses/istek.txt değiştirilir. Ayrıntı: tools/ses/README.md
+on:
+  push:
+    branches-ignore: [claude/project-thread-wfxere]
+    paths: ['tools/ses/istek.txt']
+permissions:
+  contents: read
+concurrency:
+  group: ses-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  hazirlik:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: npm }
+      - run: npm ci && node tools/ses/sozler.mjs --eksik > sozler.json && ls -la sozler.json
+      - id: ses
+        uses: actions/cache@v4
+        with: { path: ~/ses/zonos3-server, key: "ses-sunucu-${{ hashFiles('tools/ses/kur.sh') }}" }
+      - if: steps.ses.outputs.cache-hit != 'true'
+        run: bash tools/ses/kur.sh ~/ses
+      - run: mkdir paket && cp sozler.json ~/ses/zonos3-server paket/
+      - uses: actions/upload-artifact@v4
+        with: { name: hazirlik, path: paket, retention-days: 3 }
+  uret:
+    needs: hazirlik
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      # Öbür dalların denemelerine yer kalsın.
+      max-parallel: 14
+      matrix:
+        dil: [tr, de, en, fr, es, it, nl, pt, vi, ja]
+        pay: [0/3, 1/3, 2/3]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: hazirlik, path: paket }
+      - run: mkdir -p ~/ses && cp paket/zonos3-server ~/ses/ && chmod +x ~/ses/zonos3-server && sudo apt-get install -qq -y ffmpeg >/dev/null && bash tools/ses/kur.sh ~/ses
+      - run: bash tools/ses/soyle.sh ~/ses paket/sozler.json cikti ${{ matrix.dil }} ${{ matrix.pay }}
+      - if: always()
+        run: echo "AD=ses-${{ matrix.dil }}-$(echo ${{ matrix.pay }} | cut -c1)" >> "$GITHUB_ENV"
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: "${{ env.AD }}", path: cikti, retention-days: 7 }

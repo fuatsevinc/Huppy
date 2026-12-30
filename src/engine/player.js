@@ -1,6 +1,7 @@
 import { Renderer } from './render.js';
 import { loadHands, loadBody, loadFaces, loadObjects, Segmenter, Flow } from './vision.js';
 import { Strings, Sound, lineDist } from './strings.js';
+import { giveVoice } from './speak.js';
 import { GAMES, Game, artOf, loadSprites, spriteUrl, ROLLS } from './games.js';
 import './more.js';
 import './music.js';
@@ -198,7 +199,7 @@ if ($('go2')) $('go2').onclick = async () => {
 const live = () => !!(stream || touch);
 // Ses ancak dokunuşla açılabilir, bu yüzden başlatma düğmesinde hazırlanır.
 function openSound() {
-  try { if (!sound) { sound = new Sound(); sound.ctx.onstatechange = wakeSound; } sound.mute(muted); sound.level(volume); routeSound(); sound.ctx.resume().catch(() => {}); } catch (e) { console.warn(e); }
+  try { if (!sound) { sound = new Sound(); giveVoice(sound, ROOT); sound.ctx.onstatechange = wakeSound; } sound.mute(muted); sound.level(volume); routeSound(); sound.ctx.resume().catch(() => {}); } catch (e) { console.warn(e); }
 }
 // iPhone, sessizdeyken oyun sesini de kısar. Ses türü "playback" olunca video gibi çalar. Mikrofon açıkken bu tür kaydı keseceği için "play-and-record" gerekir.
 // Ses düğmesi kapalıyken "ambient": başka uygulamada çalan müzik kesilmez. Yalnızca Safari'de vardır.

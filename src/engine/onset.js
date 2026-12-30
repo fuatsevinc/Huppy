@@ -2,7 +2,7 @@
 import { GAMES, Game, SPRITES, sticker } from './games.js';
 import './more.js';   // stop() orada tanımlı, burada genişletilir
 import { T } from '../i18n/oyun.js';
-import { hush, speak, voiceFor } from './speak.js';
+import { canSpeak, hush, speak } from './speak.js';
 const TAU = Math.PI * 2, INK = '#1c1430', FONT = 'Rubik,system-ui,sans-serif', clamp = (v, a, b) => Math.min(b, Math.max(a, v)), mixed = a => { const b = [...a]; for (let i = b.length; --i > 0;) { const j = Math.random() * (i + 1) | 0; [b[i], b[j]] = [b[j], b[i]]; } return b; };
 export const HOLD = .6;
 export const PICS = 'araba gemi saat kilit anahtar davul gitar tren roket yildiz top balon0 kasik havuc uzum limon portakal karpuz elma yumurta ordek kirpi h-balik h-ari h-kus h-inek h-kopek h-ayi h-penguen h-tavsan h-kurbaga h-orumcek h-karinca h-tavuk h-tilki h-fare h-yilan h-fok y-kelebek y-domates y-kabak c-semsiye c-eldiven c-gunes-gozlugu piyano trompet c-bere miknatis s-tac'.split(' ');
@@ -47,7 +47,7 @@ Object.assign(Game.prototype, {
   onsetSpots() { const Q = this.onset_; if (Q?.phase !== 'plan') return []; const P = this.onsetPlace(); return [...Q.opts.map((o, i) => ({ id: i, o, r: P.r, ...P.at(i) })).filter(b => !b.o.at), ...(Q.voice ? [{ id: 'kart', ...P.card }] : [])]; },
   onsetDeal() {
     const o = this.onset_, k = (o?.k ?? -1) + 1, lang = o?.lang || (globalThis.document?.documentElement?.lang || 'tr').slice(0, 2), list = o?.list || newSounds(this.mode.id, lang), q = list[k];
-    this.onset_ = { k, list, lang, card: q.card, opts: q.opts.map(o => ({ ...o, at: 0 })), wrong: 0, no: 9, bad: -1, talk: null, voice: !!voiceFor(lang), phase: 'plan', t: 0, idle: 0, hold: {}, lock: null, over: false }; this.onsetSay();
+    this.onset_ = { k, list, lang, card: q.card, opts: q.opts.map(o => ({ ...o, at: 0 })), wrong: 0, no: 9, bad: -1, talk: null, voice: canSpeak(lang), phase: 'plan', t: 0, idle: 0, hold: {}, lock: null, over: false }; this.onsetSay();
   },
   // Kart okunur; en küçüklerin sürümünde seçenekler de sırayla okunur ve okunan resim zıplar.
   onsetSay() { const Q = this.onset_, all = RULES[this.mode.id].names, ids = ['kart', ...(all ? Q.opts.map((_, i) => i) : [])]; speak([Q.card.word, ...(all ? Q.opts.map(o => o.word) : [])], Q.lang, i => { Q.talk = i < 0 ? null : ids[i]; }); },
