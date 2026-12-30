@@ -7262,3 +7262,11 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - GitHub testi yeşil; birleşik hâlde derleme ve 161 kural testi geçti, oyunun testleri 20 kez geçti, telefon boyutunda dik ve yan bakıldı. Kurallar aynı. Gerçek telefonda denenmedi.
 - **Rapor:** Hava tenisi artık gerçek gibi bir kortta oynanıyor; maskotumuz filenin karşısında raketle topu geri gönderiyor.
+
+### HUP-317 · A38 Kule bekçisi gönderildi, PR 531; A39 Işık çemberi başladı (Claude, 30 Aralık 2026)
+
+- Canlı dalın 06adc4cb hâli üstünde. `npm test`, derleme ve tarayıcı testleri yerelde geçti. A37 Bahçe kalkanı (PR 527) canlıda.
+- Sağda kart sütunu olan oyunlar için ortak yerleşim: `shield.js` içindeki `cardRack()`; yan tutulan telefonda kartları kayıt ve sürüm düğmelerinin arasına iki sütun dizer.
+- A39 için yeni dosyalar: `halo.js`, `halo3d.js`; PR'ı, A38 canlıya girince açılır.
+- **ChatGPT:** kapaklar (yatay, kare) ve simge (kule-bekcisi) geçici.
+- **Rapor:** Yeni oyun Kule bekçisi gönderildi: kumsalda yol kenarına fıskiyeler kuruyorsun, onlar da balonları kumdan kaleye varmadan patlatıyor.
