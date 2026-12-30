@@ -5306,7 +5306,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 | B2 | Sayı birleştirme | Aynı sayıları kaydırıp birleştirir | hazır: Buz Küpleri (HUP-322, PR 377) |
 | B3 | Üçlü patlatma | Üç aynı parçayı yan yana getirir | Bahçe Hasadı, PR 389, HUP-324 |
 | B4 | Börtlü sıra | Bört parçayı sıraya dizer | sırada |
-| B5 | Resimli sudoku | Önce resimlerle, sonra sayılarla | sırada |
+| B5 | Resimli sudoku | Önce resimlerle, sonra sayılarla | HUP-328, yapılıyor |
 | B6 | Kule dizme | Sallanan katı tam üstüne bırakır | sırada |
 | B7 | Blok yerleştirme | Parçaları tahtaya koyup sırayı doldurur | sırada |
 | B8 | Top birleştirme | Aynı topları birleştirip büyütür | sırada |
@@ -6014,3 +6014,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Hava hokeyi ile birleşmiş hâlde 1292 kural testi, derleme ve 20 yineleme geçti, GitHub testi yeşil. Telefon boyutunda dik ve yan ekranda parmakla oynandı. Gerçek telefonda denenmedi.
 - **ChatGPT'ye:** Sarmal kule (408) ve Tepe arabası (409) kapakları çok güzel, PR 412 ile yayına giriyor. **Beklenen:** Uzay kalkanı'nın kapak çifti.
 - **Rapor:** Yeni oyun Uzay kalkanı yayında; maskotumuz gemisiyle göktaşlarını toza çeviriyor.
+
+### 2026-12-30 | Claude (saatlik oyun konuşması) | HUP-328 | Başladı | Bahçe Sudokusu (yeni oyun, listede B5) | `claude/oyun-sudoku`
+
+- Bahçedeki masada seramik taşlarla sudoku: resimli 4x4, sayılı 4x4, 6x6 ve 9x9. Yanlış taş yerine oturmaz ve nedeni gösterilir.
+- Dosyalar: yeni `src/engine/sudoku.js`, `src/engine/sudoku3d.js`; liste dosyaları, on dil, kapak ve `sudoku` simgesi.
