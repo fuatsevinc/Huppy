@@ -6314,3 +6314,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Test:** `npm test` 1375 geçti, sponsor, taşma ve ses tarayıcı testleri tamam. Gerçek telefonda denenmedi.
 - **Rapor:** Sponsorlar, Sponsorlar sayfasında kendi logolarıyla paylaşacakları kısa videoyu hazırlayabilecek; deneme sürümü hazır.
 - Not: commit iletisinde HUP-335 yazıyor, doğrusu HUP-336 (335 oyuncu kartınındır).
+
+### 2026-12-30 | Claude (saatlik oyun konuşması) | HUP-337 | Başladı | Kayıp oyuncaklar: üç boyutlu çocuk odası | `claude/kayip-oda-3b`
+
+- HUP-320 görüntü ölçüsü: düz çizilmiş oda yerine ışığı ve gölgesi olan bir çocuk odası, açılan kapaklar, aynada maskot. Kurallar ve sürümler aynı kalır. Geniş ekranda birbirine binen eşyalar da ayrılır.
+- Dosyalar: yeni `src/engine/seek3d.js`; ayrıca `src/engine/seek.js`, testler.
