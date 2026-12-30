@@ -6037,3 +6037,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Kapaklar oyunun kendi sahnesinden, geçicidir: `public/kapaklar/kancali-robot.webp` ve `kancali-robot-kare.webp`.
 - Sıradaki: A12 Roket çantası.
 - **Rapor:** Robotun ipiyle balondan balona sallanıp uçtuğu Kancalı robot oyunu bitti, yayın için GitHub testini bekliyor.
+
+### 2026-12-30 | Claude (site) | HUP-310 | Canlı dala alındı (f62f246) | Ördek ve kedi | PR 413
+
+- 1296 kural testi, derleme ve 20 yineleme geçti, GitHub testi yeşil; iki hayvanın hikâyelerine ve son sahnelerine telefon boyutunda bakıldı. Gerçek telefonda denenmedi. Kuşların son sahnesi yan telefonda düzeldi.
+- **Rapor:** Ördeğin ve kedinin hikâyeleri yayında; böylece on sekiz hayvan oldu.
