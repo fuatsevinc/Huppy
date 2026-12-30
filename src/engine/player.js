@@ -121,6 +121,7 @@ import './park.js';
 import './escort.js';
 import './hole.js';
 import './dew.js';
+import './area.js';
 import './sling.js';
 import './balloons.js';
 import './rain.js';

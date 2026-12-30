@@ -118,6 +118,7 @@ import '../engine/park.js';
 import '../engine/escort.js';
 import '../engine/hole.js';
 import '../engine/dew.js';
+import '../engine/area.js';
 import '../engine/brick.js';
 import '../engine/sling.js';
 import '../engine/balloons.js';
@@ -152,6 +153,7 @@ const CONTENT = {
   dodge: { slug: 'zipla-ve-egil', category: 'beden', color: '#0c94a6' },
   fight: { slug: 'yumruk-ve-tekme', category: 'beden', color: '#2a1f4a' },
   pose: { slug: 'poz-ver', category: 'beden', color: '#b14bff' },
+  area: { slug: 'boya-bolgesi', category: 'hizli', color: '#12a7b8' },
   dew: { slug: 'buyuyen-damla', category: 'hizli', color: '#2fae4a' },
   hole: { slug: 'ac-delik', category: 'hizli', color: '#6a3fd0' },
   escort: { slug: 'balonu-koru', category: 'hizli', color: '#e8324a' },
