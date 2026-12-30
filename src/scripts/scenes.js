@@ -587,8 +587,8 @@ export function paint(ctx, id, time, target) {
     }
     case 'blocks': {
       // Uzun blok boşluğa oturur, sıra çiçek açıp kalkar.
-      const t=time%4.6, s=8.1, X=c=>41+c*s, Y=r=>9+r*s, k=Math.min(1,Math.max(0,(t-.6)/.9)), e=k*k*(3-2*k), gone=Math.min(1,Math.max(0,(t-2)/.7));
-      x.beginPath(); x.roundRect(34.5,2.5,68,68,4); x.fillStyle='#54301a'; x.fill(); for(let i=0;i<64;i++){ x.fillStyle='#c99a5e'; x.fillRect(X(i%8)-3.7,Y(i>>3)-3.7,7.4,7.4); }
+      const t=time%4.6, s=7.4, X=c=>39+c*s, Y=r=>9+r*s, k=Math.min(1,Math.max(0,(t-.6)/.9)), e=k*k*(3-2*k), gone=Math.min(1,Math.max(0,(t-2)/.7));
+      x.beginPath(); x.roundRect(32.7,2.7,64.4,64.4,4); x.fillStyle='#54301a'; x.fill(); for(let i=0;i<64;i++){ x.fillStyle='#c99a5e'; x.fillRect(X(i%8)-3.4,Y(i>>3)-3.4,6.8,6.8); }
       [[7,0,4],[7,1,4],[6,0,4],[7,5,1],[7,6,1],[7,7,1],[6,7,1],[2,0,2],[2,1,2],[3,1,2],[0,6,6],[0,7,6],[1,6,6],[1,7,6]].forEach(([r,c,k])=>drawBlock(x,X(c),Y(r),s,k)); [[5,0,0],[5,1,0],[5,2,3],[5,6,5],[5,7,5]].forEach(([r,c,k])=>{ if(gone<1) drawBlock(x,X(c),Y(r)-gone*9,s*(1-gone),k); });
       if(gone<1) for(let c=0;c<3;c++) drawBlock(x,(10+c*s)+(X(3+c)-10-c*s)*e,(62)+(Y(5)-62)*e-Math.sin(e*3.14)*9-gone*9,s*(1-gone),6); draw(t>2?'robot-sevinc':'robot-merhaba',17,30-(t>2?Math.abs(Math.sin(t*7))*4:0),28); break;
     }
