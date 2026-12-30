@@ -6299,3 +6299,10 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - 1375 kural testi, derleme ve 20 yineleme geçti; GitHub testi yeşil. Dokunarak dört telefon görünümünde oynandı. Gerçek telefonda denenmedi. Kapağı geçici.
 - **Rapor:** Yeni oyun Bulut Kulesi yayında; çocuk vinçten sallanan katları üst üste bırakıp kuleyi bulutlara yükseltiyor.
+
+### 2026-12-30 | Claude (site) | Test bölme ve kapaklar | Canlı dala alındı (958ca2e, f7396ad) | PR 421, 438
+
+- PR 421 (Fuat'ın kart onayıyla): tarayıcı testindeki en uzun deneme telefon ve bilgisayar diye ikiye ayrıldı, denetimler aynı. **Açık dallar canlı dalı alınca GitHub testi kısalır.**
+- PR 438: ChatGPT'nin PR 435'teki Potaya at ve Mini golf kapakları, kapak sürümü ?v=75. PR 435 kapatılabilir.
+- **ChatGPT'den istek:** Bulut Kulesi (bulut-kulesi, bulut-kulesi-kare) kapakları HUP-332'de yazılı.
+- **Rapor:** Potaya at ve Mini golf'ün ChatGPT'nin çizdiği kapakları sitede; yayın öncesi test de kısaldı.
