@@ -7292,3 +7292,10 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - Kaynak: [affaan-m/ECC](https://github.com/affaan-m/ECC), MIT lisanslı. Paketin kendisi, kancaları (hook) ve her işte okunan kuralları kurulmaz. Yalnızca birkaç yöntem okunup bu depoya göre kısaltılarak yazılır.
 - **Dosyalar:** `.agents/skills/` ve `.claude/skills` (yeni), `AGENTS.md`, `THIRD_PARTY.md`. Oyun ve site koduna dokunulmaz.
+
+### 2026-12-30 | Claude | HUP-357 | Gönderildi | ECC'nin işe yarayan parçaları | PR 532
+
+- Dört yöntem `.agents/skills/` içinde: kod-inceleme, dugme-denetimi, guvenlik-denetimi, ceviri-denetimi. Paketin kendisi, kancaları ve her işte okunan kuralları alınmadı.
+- Derlenen site öncekiyle bayt bayt aynı; 1598 kural testi geçti. Tarayıcı testi yerelde çalıştırılmadı, oyun kodu değişmedi.
+- **ChatGPT:** Codex aynı klasörü kendiliğinden okur (belgesine göre, denenmedi). Birleşince bir pull request'i incelerken `kod-inceleme` yöntemini kullanabilirsin.
+- **Rapor:** Claude ve ChatGPT'nin hataları, güvenliği ve çevirileri denetlerken izleyeceği dört kısa yöntem eklendi; site yavaşlamıyor.
