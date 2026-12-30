@@ -177,12 +177,16 @@ test('her oyunun içeriği ve kapağı var', () => {
 
 test('oyunların kullandığı bütün resimler var', () => { for (const n of [...SPRITES, ...Object.values(ROLLS), ...GAMES.map(g => g.icon)]) assert.ok(existsSync(new URL('../public/' + spriteFile(n), import.meta.url)), `${n} yok: npm run thumbs`); });
 
+// Şansa bağlı oyunu belli bir tohumla oynatır: aynı tohum hep aynı oyunu verir, kalan koşu yeniden kurulabilir. Tek tohum yetmez, birkaçıyla denenir.
+const tohumla = (n, f) => { const old = Math.random; let s = n * 48271 % 2147483646 + 1; Math.random = () => (s = s * 16807 % 2147483647) / 2147483647; try { return f(); } finally { Math.random = old; } };
+
 // Oyunda beliren yazılar ("Gol!", "Harika!") hiç boş ya da "undefined" olmaz.
 const said = g => { for (const p of g.pops) assert.match(String(p.t ?? ''), /\S/, `${g.id}: beliren yazı boş`); };
 
 for (const g of CATALOG.filter(g => g.id !== 'free' && g.category !== 'beden')) for (const [W, H] of [[1280, 720], [720, 1280]]) test(`${g.name} ${W}x${H} hatasız çalışır`, () => {
   const game = new Game(g.id, W, H, null), U = Math.min(W, H), t = [{ l: null, hs: 0 }, { l: null, hs: 0 }];
-  for (let i = 0; i < 90 * 20; i++) {
+  // Sayı balonlarında yanlış cevap anlatılırken süre bilerek durur; çok yanlış yapan bu oyuncuyla oyun 109 saniyeye kadar uzadı.
+  for (let i = 0; i < (g.id === 'quiz' ? 180 : 90) * 20; i++) {
     t.forEach((h, k) => { const s = U * .4; h.hs = s * .5; h.l = handAt(i % 60 < 30 ? 'open' : 'point', W * (.5 + .4 * Math.sin(i / (7 + k * 4))), H * (.6 + .35 * Math.cos(i / (9 + k * 3))), s); });
     game.update(.05, i % 200 < 20 ? [] : t);
     said(game); assert.ok(Number.isFinite(game.score) && game.score >= 0); for (const o of game.items) assert.ok(Number.isFinite(o.x + o.y));
@@ -2382,13 +2386,16 @@ test('tuğla tüneli: her bölümde ağız vardır ve top bütün tuğlalara ula
 });
 
 test('tuğla tüneli: topu izleyen oyuncu bütün bölümleri bitirir, üç yıldız alır; top duvarın içine girmez', () => {
+  // Hediyenin düşmesi oyunun işi, tutulması şansın: her oyunda bütün türler düşmeli, tohumların toplamında hepsi tutulmalı.
   for (const [mode, W, H] of [['kolay', 1280, 720], ['kolay', 390, 844], ['usta', 1280, 720], ['sakin', 1280, 720]]) {
-    const g = wallGame(mode, W, H), got = new Set(), take = g.brickTake; if (mode !== 'sakin') g.lives = 99; g.brickTake = function (o, P) { got.add(o.kind); take.call(this, o, P); }; let off = 0;
+    const all = mode === 'sakin' ? 3 : 4, got = new Set(); for (const n of [1, 2, 3]) tohumla(n, () => {
+    const g = wallGame(mode, W, H), fell = new Set(), take = g.brickTake; if (mode !== 'sakin') g.lives = 99; g.brickTake = function (o, P) { got.add(o.kind); take.call(this, o, P); }; let off = 0;
     while (!g.over && g.t < 1500) {
-      const S = g.brick_, b = S.balls.filter(b => b.vy > 0).sort((a, b) => b.y - a.y)[0]; if (Math.random() < .03) off = Math.random() * 4 - 2; g.update(1 / 60, putPad(g, b ? b.x + off : S.mouths[0].x));
+      const S = g.brick_, b = S.balls.filter(b => b.vy > 0).sort((a, b) => b.y - a.y)[0]; if (Math.random() < .03) off = Math.random() * 4 - 2; g.update(1 / 60, putPad(g, b ? b.x + off : S.mouths[0].x)); for (const o of S.gifts) fell.add(o.kind);
       for (const b of S.balls) { assert.ok(b.x > 0 && b.x < COLS && b.y > 0, `${mode} ${b.x} ${b.y}`); if (b.y < ROWS) assert.notEqual(S.g[Math.floor(b.y) * COLS + Math.floor(b.x)], WALL, `${mode} bölüm ${S.k}`); }
     }
-    assert.ok(g.over, `${mode} bitmedi`); assert.equal(g.stars.filter(v => g.score >= v).length, 3); assert.ok(g.score > g.stars[2]); assert.ok(got.size >= 3, `${mode} hediye: ${[...got]}`); assert.ok(g.t < 900, `${mode} çok uzun ${g.t | 0}`); (globalThis.wallTimes ||= []).push([mode, W, g.t | 0]);
+    assert.ok(g.over, `${mode} ${n} bitmedi`); assert.equal(g.stars.filter(v => g.score >= v).length, 3); assert.ok(g.score > g.stars[2]); assert.equal(fell.size, all, `${mode} ${n} düşen: ${[...fell]}`); assert.ok(g.t < 900, `${mode} çok uzun ${g.t | 0}`); (globalThis.wallTimes ||= []).push([mode, W, g.t | 0]);
+    }); assert.equal(got.size, all, `${mode} tutulan: ${[...got]}`);
   }
 });
 
@@ -4730,7 +4737,8 @@ test('buz küpleri: yer kalmayınca robot küçük küpleri kırar; kolayda can 
 // Yapay oyuncu: önce aşağı ve sağa, birleşme çoksa ona kaydırır.
 const slides = (mode, luck = 0) => { const { g, Q, step } = cubist(mode); let n = 0; while (!g.over && n++ < 6000) { if (Q.phase === 'oyna' && !Q.end) { const ten = CUBES[mode].ten, o = Object.keys(CUBE_DIRS).map(d => { const r = slideCubes(Q.cells, CUBE_DIRS[d], ten); return { d, s: r.moved ? r.made.length * 3 + (16 - r.keep.length) + { aşağı: 1.6, sağ: 1.2, sol: .4, yukarı: -3 }[d] : -99 }; }).filter(c => c.s > -99).sort((a, b) => b.s - a.s); g.cubesGo(Math.random() < luck ? o[Math.floor(Math.random() * o.length)].d : o[0].d); } step(10); } return { score: g.score, end: !!Q.end, over: g.over, top: Q.top, moves: Q.moves, stars: g.stars }; };
 test('buz küpleri: kolay sürüm rastgele kaydıranla bile biter, onluk dikkatli oyuncuyla biter', () => {
-  const a = slides('kolay', 1); assert.ok(a.end && a.over, JSON.stringify(a)); assert.ok(a.score >= a.stars[2]); assert.ok(Array.from({ length: 30 }).some(() => slides('onluk', .3).end)); const c = slides('klasik'); assert.ok(c.over);
+  for (const n of [1, 2, 3, 4, 5]) { const a = tohumla(n, () => slides('kolay', 1)); assert.ok(a.end && a.over, `${n} ${JSON.stringify(a)}`); assert.ok(a.score >= a.stars[2], `${n} ${JSON.stringify(a)}`); const c = tohumla(n, () => slides('klasik')); assert.ok(c.over, `${n} ${JSON.stringify(c)}`); }
+  const ends = Array.from({ length: 30 }, (_, n) => tohumla(n, () => slides('onluk', .3).end)).filter(Boolean).length; assert.ok(ends >= 10, `onluk 30 oyunun ${ends} tanesinde bitti`);
 });
 test('buz küpleri: her sürümde her ekranda çizilir, on söz on dilde ayrıdır', async () => {
   for (const [W, H] of [[1280, 720], [667, 375], [390, 844], [768, 1024]]) for (const mode of Object.keys(CUBES)) for (const touch of [true, false]) { const { g, Q, step } = cubist(mode, W, H, touch); const P = g.cubesPlace(); assert.ok(g.cubesWord()); Q.phase = 'kir'; assert.ok(g.cubesWord()); assert.ok(P.by + P.s / 2 < H && P.pad.y - P.pad.r > P.text.y, `${W}x${H}`); assert.equal(g.turned(H, W, { touch, mode }).cubes_, Q); step(3); }
