@@ -130,6 +130,7 @@ import './angler.js';
 import './archer.js';
 import './billiard.js';
 import './pinball.js';
+import './clump.js';
 import './sling.js';
 import './balloons.js';
 import './rain.js';
