@@ -64,7 +64,7 @@ export class Bar extends Garden {
   }
   // Maskot akan sıvıya bakar, tüp dolunca sevinir, çıkmaza girince düşünür.
   mascot(Q, t) {
-    const { x, y, s } = this.home, joy = Q.joy > 0, think = Q.stuck, m = Q.runs[0], jump = joy ? Math.abs(Math.sin(t * 5)) * .5 * s : 0, side = m ? clamp((m.lip.x - this.P.x) / this.P.s - x, -6, 6) * .07 : 0, wide = this.P.wide;
+    const { x, y, s } = this.home, joy = Q.joy > 0, think = Q.stuck, m = Q.runs[0], jump = joy ? Math.abs(Math.sin(t * 5)) * .5 * s : 0, side = m?.lip ? clamp((m.lip.x - this.P.x) / this.P.s - x, -6, 6) * .07 : 0, wide = this.P.wide;
     this.bot.set(pose({ x, y: y + 1.42 * s + Math.sin(t * 2.2) * .05 + jump, z: .4, s, yaw: wide ? .35 : .22, pitch: .02, hy: .15 + side + Math.sin(t * .7) * .08, hp: think ? .10 : m ? -.16 : 0, hr: think ? .14 : 0, face: joy ? 'sevinc' : think ? 'dusun' : 'mutlu', look: [.5, m ? .5 : .15], R: joy ? [-.75, .55, .3] : [-.80, -.5, .3], L: joy ? [.75, .55, .3] : think ? [.42, .05, .55] : [.80, -.45 + .06 * Math.sin(t * 2), .3] }), t, { blink: t % 4.1 < .13 ? 1 : 0 });
   }
   sleep() { this.key = null; }
