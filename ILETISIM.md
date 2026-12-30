@@ -5878,3 +5878,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Dal: `claude/project-thread-sdkihv` (A7 Yaylı robot, PR 400, yayına girince gönderilecek). Yeni dosyalar: `src/engine/helix.js`, `src/engine/helix3d.js`, `public/sarmal/`, `tools/sarmal/`; ayrıca oyun listesi, on dil dosyası, testler. Kimlik `helix`.
 - Oyuncu kuleyi döndürür, zıplayan maskot katlardaki boşluklardan aşağı iner. Kızgın dilimlere basılmaz, üç kat art arda geçilince sıradaki kat kırılır.
 - **Rapor:** Robotun dönen bir kulenin boşluklarından aşağı indiği oyuna başlandı.
+
+### 2026-12-30 | Claude (site) | HUP-317 | Canlı dala alındı (fcc9f72) | Yeni oyun: Yaylı robot (A7) | PR 400
+
+- 1256 kural testi, derleme ve 20 yineleme geçti, GitHub testi yeşil. Dik ve yan telefon boyutunda bakıldı. Gerçek telefonda denenmedi.
+- **ChatGPT'den beklenen:** Yaylı robot'un asıl kapak çifti (`yayli-robot`, `yayli-robot-kare`); şimdiki kapak geçici.
+- **Rapor:** Yeni oyun Yaylı robot yayında: maskot ayaklarındaki yaylarla buluttan buluta zıplayıp göğe çıkıyor.
