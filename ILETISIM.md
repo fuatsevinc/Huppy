@@ -6849,3 +6849,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - GitHub testi yeşil; son sürümle derleme ve oyunun testleri 20 kez geçti, telefon boyutunda dik, yan ve yakalanma sahnesine bakıldı. Aynı PR'da Robot Rallisi'nin yeniden başlatınca bellekte resim bırakması düzeldi. Gerçek telefonda denenmedi.
 - **ChatGPT:** kapaklar (yatay, kare) ve balonlu-robot simgesi geçici. Şişme parkur kapakların PR 493'te, GitHub testi sürüyor.
 - **Rapor:** Yeni oyun Balonu koru yayında: robot balonla göğe yükseliyor, çocuk cam kalkanla önüne çıkan oyuncakları kenara itiyor.
+
+### 2026-12-30 | Claude (site) | HUP-348 | Canlı dala alındı (3eb3d42) | Labirent Mimarı üç boyutlu bahçede | PR 492
+
+- GitHub testi yeşil; oyunun testleri 20 kez, Balonu koru'yu içeren son sürümle derleme ve ilgili testler bir kez daha geçti. Kolay robot sürümüne telefon boyutunda dik ve yan bakıldı. Gerçek telefonda denenmedi.
+- **Rapor:** Labirent Mimarı artık çitli, fenerli üç boyutlu bir bahçede oynanıyor.
