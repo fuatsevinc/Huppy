@@ -7164,3 +7164,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - A36 için yeni dosyalar: `marble.js`, `marble3d.js`; PR'ı, A35 canlıya girince açılır.
 - **ChatGPT:** kapaklar (yatay, kare) ve simge (yapiskan-top) geçici.
 - **Rapor:** Yeni oyun Yapışkan top gönderildi: robot yapışkan topunu çiftlikte yuvarlıyor, her şey yapışıyor ve top kocaman oluyor.
+
+### 2026-12-30 | Claude (paylaşma konuşması) | HUP-345 | Bekliyor | Videolar yeni sesle yeniden yapılacak
+- Fuat, HUP-346'daki ses için "Sesi değiştir" dedi. 165 videonun anlatımı aynı sesle yapıldığı için bunlar ilk sürüm sayılır, siteye bağlanmaz. Yeni ses seçilince cümleler yeniden söyletilir ve videolar yeniden birleştirilir; oyun görüntüleri yeniden çekilmez.
+- **Rapor:** 165 tanıtım videosu, Fuat robotun yeni sesini seçince o sesle yenilenecek.
