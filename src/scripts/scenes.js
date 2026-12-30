@@ -98,6 +98,7 @@ export const scenes = {
   bee: ['#ffe89a','#c98a08','yaban-ari'],
   octopus: ['#f2a58c','#7a2a3a','yaban-ahtapot'],
   snake: ['#2fa58c','#17456f','robot-tamam robot-sevinc'],
+  hole: ['#7cc65c','#6a3fd0','delik-robot'],
   escort: ['#8fd6ff','#e8324a','balonlu-robot'],
   park: ['#bfeaf7','#1b9fc0','sisme-parkur','robot-sevinc'],
   trial: ['#ffd9a0','#2a8f9c','dev-araba'],
@@ -675,6 +676,11 @@ export function paint(ctx, id, time, target) {
       if(t<meet){ const [a,b]=p(k); drawMini(x,a,b-Math.abs(Math.sin(time*4))*2,5.4,MINIS[7],{t:time,wave:true}); }
       x.beginPath(); for(let i=0;i<=n*4;i++){ const [a,b]=p(u0-i*.075); i?x.lineTo(a,b):x.moveTo(a,b); } x.lineJoin='round'; x.strokeStyle='#1c1430'; x.lineWidth=3.4; x.stroke(); x.strokeStyle='#5ff4ff'; x.lineWidth=1.5; x.stroke();
       for(let i=n;i>0;i--){ const [a,b]=p(u0-i*.3); drawMini(x,a,b,4.8,MINIS[i===5?7:i-1],{t:time+i}); } { const [a,b]=p(u0); draw(t>meet&&t<meet+1?'robot-sevinc':'robot-tamam',a,b-3,23); } break;
+    }
+    case 'hole': {
+      // Yolların arasında duran delik ve içine düşen küpler.
+      x.fillStyle='#7cc65c'; x.fillRect(0,0,100,100); x.fillStyle='#5b6274'; x.fillRect(0,14,100,15); x.fillRect(80,0,14,100); x.fillStyle='#fff4d8'; for(let i=0;i<6;i++){ x.fillRect(i*16,20.8,8,1.6); x.fillRect(86.2,i*18,1.6,9); }
+      draw('delik-robot',46,60,72); [['#ff5a5f',0],['#ffb52e',.33],['#4a8dff',.66]].forEach(([c,o],i)=>{ const p=(time*.5+o)%1, s=9*(p>.72?Math.max(0,1-(p-.72)*3.6):1), u=46+(i-1)*(26-20*p), v=30+p*52; x.save(); x.translate(u,v); x.rotate(p*5+i); x.fillStyle=c; x.beginPath(); x.roundRect(-s/2,-s/2,s,s,s*.2); x.fill(); x.fillStyle='rgba(255,255,255,.8)'; x.beginPath(); x.arc(0,0,s*.24,0,7); x.fill(); x.restore(); }); break;
     }
     case 'escort': {
       // Yükselen balon, önünü açan kalkan ve yana savrulan toplar.
