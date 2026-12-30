@@ -74,6 +74,7 @@ import * as Patrol from '../src/engine/patrol.js';
 import * as Lander from '../src/engine/lander.js';
 import * as Angler from '../src/engine/angler.js';
 import * as Archer from '../src/engine/archer.js';
+import * as Billiard from '../src/engine/billiard.js';
 import * as Hoop from '../src/engine/hoops.js';
 import * as Golf from '../src/engine/golf.js';
 import { BIRDS, Land, project } from '../src/engine/flight.js';
@@ -6189,12 +6190,47 @@ test('hedef okçusu: rüzgâr oku iter, yapay nişan bunu karşılar, çitin ard
 test('hedef okçusu: yarım gerilen yay ok atmaz, süresi dolan hedef can götürür, oyun biter', () => {
   seeded(3 * 7919, () => { const g = new Game('archer', 1280, 720, null, { touch: true, mode: 'klasik' }), t = new Touch(); g.wait = 0; const go = n => { for (let i = 0; i < n; i++) g.update(1 / 60, t.hands(g, 1 / 60)); }; go(5); t.key(' ', true, g); go(8); t.key(' ', false, g); go(30); assert.equal(g.archer_.shots, 0); assert.equal(g.lives, 3); t.key(' ', true, g); go(40); assert.equal(g.archer_.draw, 1); t.key(' ', false, g); go(2); assert.equal(g.archer_.shots, 1); go(60 * 17); assert.ok(g.lives < 3); go(60 * 70); assert.ok(g.over); });
 });
+// ---- Robot bilardosu
+// Yapay oyuncu choose ile vuruşu seçer, elini err kadar şaşırır; çekişi elle, parmakla ya da tuşla yapar.
+const billiardBot = (mode, by, { W = 1280, H = 720, secs = 200, err = .012, wait = 50, stop } = {}) => {
+  const g = new Game('billiard', W, H, null, { touch: by !== 'el', mode }), t = new Touch(), hand = { id: 1 }, S = Math.min(W, H) * (by === 'el' ? .30 : .36); g.wait = 0; let n = -1, k = 0, plan = null;
+  for (let i = 0; i < 60 * secs && !g.over && !stop?.(g); i++) {
+    const Q = g.billiard_, ready = Q?.phase === 'hazir'; if (ready && n !== Q.n) { n = Q.n; k = 0; const w = Billiard.choose(Q); plan = { a: w.a + (Math.random() + Math.random() - 1) * err, p: Math.max(.15, w.p) }; } if (ready) k++;
+    const u = Math.min(1, k / 20) * (plan?.p || 0) * S, a = plan?.a || 0, tall = g.billiardTurn(), x = W / 2 - (tall ? Math.sin(a) : Math.cos(a)) * u, y = H / 2 - (tall ? -Math.cos(a) : Math.sin(a)) * u, down = ready && k > 2 && k < wait - 10;
+    if (by === 'el') { const l = handUp(down ? [0, 0, 0, 0, 0] : [1, 1, 1, 1, 1], 0, 0, 90), cx = (l[0].x + l[9].x * 2) / 3, cy = (l[0].y + l[9].y * 2) / 3; Object.assign(hand, { c: { x, y }, l: l.map(q => ({ ...q, x: q.x - cx + x, y: q.y - cy + y })) }); g.update(1 / 60, [hand]); continue; }
+    if (by === 'tuş') { const d = ready ? Math.atan2(Math.sin(a - Q.face), Math.cos(a - Q.face)) : 0, held = g.billiardPad?.held || 0; if (!held) { t.key('ArrowRight', d > .012, g); t.key('ArrowLeft', d < -.012, g); } t.key(' ', ready && Math.abs(d) <= .02 && held < plan.p * 1.1, g); }
+    else if (ready && k === 3) t.press(1, W / 2, H / 2); else if (down) t.move(1, x, y); else if (t.points.size) t.release(1, g); g.update(1 / 60, t.hands(g, 1 / 60));
+  } return g;
+};
+test('robot bilardosu: dikkatli oyuncu yıldız alır, çoğu iki yıldızı geçer, hiç oynamayan puan almaz', () => {
+  for (const mode of Object.keys(Billiard.RULES)) { let one = 0, two = 0; for (const s of [2, 5, 8, 11, 14, 17]) { const g = seeded(s * 7919, () => billiardBot(mode, 'dokun', { secs: 900 })); if (g.score >= g.stars[0]) one++; if (g.score >= g.stars[1]) two++; assert.ok(g.over, mode); if (mode !== 'klasik') assert.ok(g.t > 85); } assert.ok(one >= 5, `${mode} bir yıldız: ${one}`); assert.ok(two >= 3, `${mode} iki yıldız: ${two}`); }
+  for (const mode of Object.keys(Billiard.RULES)) { const n = seeded(2 * 7919, () => { const n = new Game('billiard', 1280, 720, null, { touch: true, mode }), t = new Touch(); n.wait = 0; for (let i = 0; i < 60 * 125 && !n.over; i++) n.update(1 / 60, t.hands(n, 1 / 60)); return n; }); assert.equal(n.score, 0, mode); assert.equal(n.billiard_.shots, 0, mode); }
+});
+test('robot bilardosu: yumruk, dokunma ve tuşla her ekranda oynanır, toplar masada kalır ve iç içe girmez', () => {
+  let s = 1011; for (const by of ['el', 'dokun', 'tuş']) for (const [W, H] of [[1280, 720], [720, 1280], [360, 740]]) for (const mode of Object.keys(Billiard.RULES)) {
+    const g = seeded(s++ * 7919, () => billiardBot(mode, by, { W, H, secs: 70, stop: g => { const Q = g.billiard_; if (!Q) return; for (const b of Q.balls) { assert.ok([b.u, b.v, b.x, b.y].every(Number.isFinite)); if (!b.in) { assert.ok(Math.abs(b.u) <= Billiard.LONG + .13 && Math.abs(b.v) <= Billiard.WIDE + .13); const p = g.billiardPoint(b.u, b.v); assert.ok(p.x > 0 && p.x < W && p.y > H * .15 && p.y < H); } } if (Q.phase === 'hazir') for (const [i, a] of Q.balls.entries()) for (const b of Q.balls.slice(i + 1)) if (!a.in && !b.in) assert.ok(Math.hypot(a.u - b.u, a.v - b.v) > Billiard.BALL * 1.9, 'iç içe'); } })); assert.ok(g.billiard_.shots >= 4, `${mode} ${by} ${W}: ${g.billiard_.shots}`); assert.ok(g.billiard_.total >= 1, `${mode} ${by} ${W} top`); }
+});
+// Kurulu masa: verilen toplarla tek vuruş yapar, toplar durana kadar oynatır.
+const billiardShot = (mode, balls, p, a, set = () => {}) => seeded(5 * 7919, () => { const g = new Game('billiard', 1280, 720, null, { touch: true, mode }); g.wait = 0; for (let i = 0; i < 90; i++) g.update(1 / 60, []); const Q = g.billiard_; Q.balls = balls.map(([u, v, k, gold], i) => ({ u, v, x: 0, y: 0, k: i ? k ?? 0 : -1, gold })); Q.posts = []; set(Q, g); g.billiardHit(Q, p, a); for (let i = 0; i < 1200 && (i < 20 || Q.phase === 'yol'); i++) g.update(1 / 60, []); return { g, Q }; });
+test('robot bilardosu: çarpışma, puan, altın top, biten masa, düşen beyaz top ve boş vuruş', () => {
+  const T = { balls: [{ u: -.5, v: 0, x: 2, y: 0, k: -1 }, { u: 0, v: 0, x: 0, y: 0, k: 0 }], posts: [] }; Billiard.roll(T, .4, .2); assert.ok(T.balls[1].x > 1 && Math.abs(T.balls[0].x) < .2, 'düz vuruşta hız öbür topa geçer');
+  const row = [[1.2, .35], [1.8, .8], [-1.5, .6]], far = Math.atan2(.45, .6), one = billiardShot('klasik', row, .45, far); assert.equal(one.g.score, 3); assert.equal(one.Q.total, 1); assert.equal(one.g.lives, 3); assert.equal(billiardShot('klasik', [row[0], [1.8, .8, 0, true], row[2]], .45, far).g.score, 6);
+  const clear = billiardShot('klasik', row.slice(0, 2), .45, far); assert.equal(clear.g.score, 13); assert.equal(clear.Q.no, 1); assert.equal(clear.Q.phase, 'diz'); assert.equal(clear.Q.balls.length, 6);
+  const cue = billiardShot('klasik', [[1.6, .5], [-1, 0]], .4, Math.atan2(.63, .63)); assert.equal(cue.g.lives, 2); assert.ok(!cue.Q.balls[0].in, 'beyaz top masaya döner'); assert.equal(billiardShot('sure', [[1.6, .5], [-1, 0]], .4, Math.atan2(.63, .63)).g.score, 0);
+  const empty = billiardShot('klasik', [[0, 0], [1.5, .8]], .15, Math.PI, Q => { Q.empty = 2; }); assert.equal(empty.g.lives, 2, 'üçüncü boş vuruş can götürür'); assert.equal(empty.Q.empty, 0); assert.equal(billiardShot('klasik', [[0, 0], [1.5, .8]], .15, Math.PI).g.lives, 3);
+});
+test('robot bilardosu: nişan çizgisi ilk topu ve yönünü bulur, az çekiş ve kaybolan el vurmaz, her masa oynanır', () => {
+  const w = Billiard.trace({ balls: [{ u: -1, v: 0 }, { u: 0, v: 0 }, { u: 1, v: 0 }], posts: [] }, 0); assert.ok(Math.abs(w.u + Billiard.BALL * 2) < 1e-6 && w.ball.u === 0 && Math.abs(w.a) < 1e-6); const p = Billiard.trace({ balls: [{ u: -1, v: 0 }, { u: 1, v: 0 }], posts: [{ u: 0, v: 0 }] }, 0); assert.ok(!p.ball && p.u < 0);
+  const g = new Game('billiard', 1280, 720, null, { touch: true, mode: 'klasik' }), t = new Touch(), run = n => { while (n--) g.update(1 / 60, t.hands(g, 1 / 60)); }; g.wait = 0; run(80); t.press(1, 640, 300); run(4); t.move(1, 648, 304); run(4); t.release(1, g); run(4); assert.equal(g.billiard_.shots, 0);
+  const c = new Game('billiard', 1280, 720, null, { mode: 'klasik' }), hand = { id: 1, hs: 90 }, el = (n, y, shut) => { while (n--) c.update(1 / 60, y == null ? [] : [Object.assign(hand, { l: handUp(shut ? [1, 0, 0, 0, 0] : [1, 1, 1, 1, 1], 640, y, 90) })]); }; c.wait = 0; el(80, 300, false); el(10, 300, true); el(10, 420, true); assert.ok(c.billiard_.power > .3); el(20, null); assert.equal(c.billiard_.shots, 0, 'görüntüden çıkan el vurmaz');
+  for (const mode of Object.keys(Billiard.RULES)) for (let no = 0; no < 12; no++) seeded((no + 3) * 7919, () => { const q = new Game('billiard', 1280, 720, null, { mode }), Q = q.billiardStart(); Q.no = no; q.billiardRack(Q); assert.equal(Q.balls.length, Math.min(9, 4 + no) + 1); for (const b of Q.balls) { assert.ok(Math.abs(b.u) < Billiard.LONG - Billiard.BALL && Math.abs(b.v) < Billiard.WIDE - Billiard.BALL); for (const o of Q.posts) assert.ok(Math.hypot(b.u - o.u, b.v - o.v) > Billiard.BALL + Billiard.POST); } assert.ok(Number.isFinite(Billiard.choose(Q).a)); });
+});
 test('hedef: puanın yanında sıradaki yıldız durur, bölümün hedefi varsa o yazar', () => {
   const g = new Game('penalty', 1280, 720, null, { touch: true }), S = g.mode.stars; assert.equal(g.aimStar().need, S[0]); g.score = S[0]; assert.equal(g.aimStar().need, S[1]); g.score = S[2]; assert.equal(g.aimStar().need, null); g.score = 3; g.target = 12; assert.equal(g.aimStar().need, 12); g.score = 12; assert.equal(g.aimStar().need, null);
   for (const d of GAMES) { if (d.free || d.held || d.bare || d.goal === false || !d.modes?.[0]?.stars) continue; const a = new Game(d.id, 390, 844, null, { touch: true }).aimStar(); assert.ok(a?.need > 0, d.id); }
 });
 test('yakalanma sahnesi: can bitince oynar ve sonra oyun biter; üç boyut yoksa ya da can varsa oynamaz', () => {
-  const own = GAMES.filter(d => d.ownEnd && !d.wild).map(d => d.id); for (const id of ['runner', 'copter', 'isles', 'hedge', 'strider', 'hopper', 'helix', 'climber', 'meteor', 'swing', 'jetpack', 'rhythm', 'leap', 'hoops', 'penalty', 'sled', 'soar', 'dash', 'barrel', 'trial', 'park', 'escort', 'hole', 'dew', 'area', 'patrol', 'lander', 'angler', 'archer']) {
+  const own = GAMES.filter(d => d.ownEnd && !d.wild).map(d => d.id); for (const id of ['runner', 'copter', 'isles', 'hedge', 'strider', 'hopper', 'helix', 'climber', 'meteor', 'swing', 'jetpack', 'rhythm', 'leap', 'hoops', 'penalty', 'sled', 'soar', 'dash', 'barrel', 'trial', 'park', 'escort', 'hole', 'dew', 'area', 'patrol', 'lander', 'angler', 'archer', 'billiard']) {
     assert.ok(own.includes(id), id); const run = scene => { const g = new Game(id, 1280, 720, null, { touch: true }); g.wait = 0; if (scene) g.view = { scene: { shoot() {}, point: () => ({ x: 0, y: 0, s: 1 }) } }; g.lives = 1; g.lose(.9); let n = 0; while (!g.over && n < 900) { g.update(1 / 60, []); n++; } return [g, n / 60]; };
     const [a, long] = run(true), [b, short] = run(false); assert.ok(a.over && a.caught_ > 4, id); assert.ok(long > 5 && long < 5.4, `${id} ${long}`); assert.ok(b.over && !b.caught_ && short < 1.1, `${id} ${short}`);
     const t = a.turned(720, 1280, {}); assert.equal(t.caught_, a.caught_); } const c = new Game('hoops', 1280, 720, null, { touch: true, mode: 'sure' }); assert.equal(c.canCatch(), false);

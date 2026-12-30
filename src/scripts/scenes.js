@@ -102,6 +102,7 @@ export const scenes = {
   bee: ['#ffe89a','#c98a08','yaban-ari'],
   octopus: ['#f2a58c','#7a2a3a','yaban-ahtapot'],
   snake: ['#2fa58c','#17456f','robot-tamam robot-sevinc'],
+  billiard: ['#6b3a28','#3a1d18','bilardo-top robot-merhaba'],
   archer: ['#7ec9ee','#4f9a3c','yay-hedef robot-merhaba'],
   angler: ['#1a7fb0','#0d2f5c','olta-balik robot-merhaba'],
   lander: ['#14132e','#5b6b8c','ay-modulu'],
@@ -695,6 +696,13 @@ export function paint(ctx, id, time, target) {
       if(t<meet){ const [a,b]=p(k); drawMini(x,a,b-Math.abs(Math.sin(time*4))*2,5.4,MINIS[7],{t:time,wave:true}); }
       x.beginPath(); for(let i=0;i<=n*4;i++){ const [a,b]=p(u0-i*.075); i?x.lineTo(a,b):x.moveTo(a,b); } x.lineJoin='round'; x.strokeStyle='#1c1430'; x.lineWidth=3.4; x.stroke(); x.strokeStyle='#5ff4ff'; x.lineWidth=1.5; x.stroke();
       for(let i=n;i>0;i--){ const [a,b]=p(u0-i*.3); drawMini(x,a,b,4.8,MINIS[i===5?7:i-1],{t:time+i}); } { const [a,b]=p(u0); draw(t>meet&&t<meet+1?'robot-sevinc':'robot-tamam',a,b-3,23); } break;
+    }
+    case 'billiard': {
+      // Istaka vurur, beyaz top renkli topu deliğe gönderir.
+      const p=(time*.36)%1, ball=(X,Y,c,r=5)=>{ x.fillStyle='#0004'; x.beginPath(); x.ellipse(X+1,Y+2.5,r,r*.7,0,0,7); x.fill(); x.fillStyle=c; x.beginPath(); x.arc(X,Y,r,0,7); x.fill(); x.fillStyle='#fffc'; x.beginPath(); x.arc(X-r*.32,Y-r*.36,r*.24,0,7); x.fill(); };
+      x.fillStyle='#8a4f2a'; x.beginPath(); x.roundRect(4,30,92,62,8); x.fill(); x.fillStyle='#12805c'; x.beginPath(); x.roundRect(11,37,78,48,3); x.fill(); x.fillStyle='#0b0a0d'; for(const X of [12,50,88]) for(const Y of [37,85]){ x.beginPath(); x.arc(X,Y,5.4,0,7); x.fill(); }
+      const pull=p<.3?p/.3:p<.34?1-(p-.3)/.04:0, a=p<.34?0:Math.min(1,(p-.34)/.14), b=p<.48?0:Math.min(1,(p-.48)/.22), e=b*(2-b); ball(70,74,'#2f7fe8'); ball(34,48,'#ffc928'); if(b<1) ball(60+27*e,54-16*e,'#ee3f34'); ball(28+24*a+3*e,66-8*a,'#ffffff');
+      if(p<.5){ x.strokeStyle='#edc98c'; x.lineWidth=2; x.beginPath(); x.moveTo(21-pull*9,68.4+pull*3); x.lineTo(-8-pull*9,78+pull*3); x.stroke(); } draw(b>=1?'robot-sevinc':'robot-merhaba',24,20+Math.sin(time*2)*.6,28); break;
     }
     case 'archer': {
       // Yay gerilir, ok uçar, hedefe yapışır.

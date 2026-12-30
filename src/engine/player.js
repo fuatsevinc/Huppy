@@ -128,6 +128,7 @@ import './patrol.js';
 import './lander.js';
 import './angler.js';
 import './archer.js';
+import './billiard.js';
 import './sling.js';
 import './balloons.js';
 import './rain.js';
