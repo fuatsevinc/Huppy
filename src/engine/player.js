@@ -134,6 +134,7 @@ import './pinball.js';
 import './clump.js';
 import './marble.js';
 import './shield.js';
+import './bike.js';
 import './sling.js';
 import './balloons.js';
 import './rain.js';

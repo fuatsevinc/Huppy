@@ -79,6 +79,7 @@ import * as Billiard from '../src/engine/billiard.js';
 import * as Pinball from '../src/engine/pinball.js';
 import * as Clump from '../src/engine/clump.js';
 import * as Marble from '../src/engine/marble.js';
+import * as Bike from '../src/engine/bike.js';
 import * as Shield from '../src/engine/shield.js';
 import * as Hoop from '../src/engine/hoops.js';
 import * as Golf from '../src/engine/golf.js';
@@ -6390,7 +6391,7 @@ test('hedef: puanın yanında sıradaki yıldız durur, bölümün hedefi varsa 
   for (const d of GAMES) { if (d.free || d.held || d.bare || d.goal === false || !d.modes?.[0]?.stars) continue; const a = new Game(d.id, 390, 844, null, { touch: true }).aimStar(); assert.ok(a?.need > 0, d.id); }
 });
 test('yakalanma sahnesi: can bitince oynar ve sonra oyun biter; üç boyut yoksa ya da can varsa oynamaz', () => {
-  const own = GAMES.filter(d => d.ownEnd && !d.wild).map(d => d.id); for (const id of ['runner', 'copter', 'isles', 'hedge', 'strider', 'hopper', 'helix', 'climber', 'meteor', 'swing', 'jetpack', 'rhythm', 'leap', 'hoops', 'penalty', 'sled', 'soar', 'dash', 'barrel', 'trial', 'park', 'escort', 'hole', 'dew', 'area', 'patrol', 'lander', 'angler', 'archer', 'billiard', 'pinball', 'clump', 'marble', 'shield']) {
+  const own = GAMES.filter(d => d.ownEnd && !d.wild).map(d => d.id); for (const id of ['runner', 'copter', 'isles', 'hedge', 'strider', 'hopper', 'helix', 'climber', 'meteor', 'swing', 'jetpack', 'rhythm', 'leap', 'hoops', 'penalty', 'sled', 'soar', 'dash', 'barrel', 'trial', 'park', 'escort', 'hole', 'dew', 'area', 'patrol', 'lander', 'angler', 'archer', 'billiard', 'pinball', 'clump', 'marble', 'shield', 'bike']) {
     assert.ok(own.includes(id), id); const run = scene => { const g = new Game(id, 1280, 720, null, { touch: true }); g.wait = 0; if (scene) g.view = { scene: { shoot() {}, point: () => ({ x: 0, y: 0, s: 1 }) } }; g.lives = 1; g.lose(.9); let n = 0; while (!g.over && n < 900) { g.update(1 / 60, []); n++; } return [g, n / 60]; };
     const [a, long] = run(true), [b, short] = run(false); assert.ok(a.over && a.caught_ > 4, id); assert.ok(long > 5 && long < 5.4, `${id} ${long}`); assert.ok(b.over && !b.caught_ && short < 1.1, `${id} ${short}`);
     const t = a.turned(720, 1280, {}); assert.equal(t.caught_, a.caught_); } const c = new Game('hoops', 1280, 720, null, { touch: true, mode: 'sure' }); assert.equal(c.canCatch(), false);
@@ -6565,4 +6566,32 @@ test('kelime yumağı: tahta, kartlar ve ampul her ekranda sığar, düğmeler p
 test('hava tenisi: üç boyutlu kortta top fileyi aşar, bir kez seker, rakete vuruş boyunda gelir; el yakın raketi izler', async () => {
   const { flight } = await import('../src/engine/tennis3d.js'), ys = Array.from({ length: 101 }, (_, i) => flight(i / 100)); assert.ok(ys[50] > .62 + .15); assert.ok(Math.abs(ys[0] - ys[100]) < .1); assert.ok(ys.every(y => y > .05)); assert.equal(ys.filter((y, i) => i && i < 100 && y < ys[i - 1] && y <= ys[i + 1]).length, 1);
   const { g, go } = court('klasik'), seen = []; g.view = { scene: { aimAt(P) { this.P = P; }, see: (p, q) => ({ x: p, y: q }), from: (x, y) => { seen.push(x); return { p: x, q: y }; } } }; for (let n = 0; n < 40; n++) go({ x: 400, y: 100 }); assert.ok(seen.length && Math.abs(g.pong_.at[0] - 400) < 3);
+});
+
+// ---- Vadide bisiklet
+// Yapay oyuncu: ilerideki pillerin gösterdiği şeride gider; think: karar aralığı, err: el titremesi.
+const bikeBot = (mode, by, { W = 1280, H = 720, secs = 200, think = .12, err = .18, stop } = {}) => {
+  const g = new Game('bike', W, H, null, { touch: by[0] !== 'e', mode }), t = new Touch(), U = Math.min(W, H); let wait = 0, a = 0, to = 0; g.wait = 0; if (by === 'dokun') t.press(1, W / 2, H * .7);
+  for (let i = 0; i < 60 * secs && !g.over && !stop?.(g); i++) {
+    const Q = g.bike_; if (Q && (wait -= 1 / 60) <= 0) { wait = think; const near = Q.things.filter(o => !o.hit && o.s > Q.s - 1).sort((p, q) => p.s - q.s)[0], see = near && near.s - Q.s < 34, c = see && Q.cells.find(c => Math.abs(c.s - near.s) < 7), o = c || [...Q.stars, ...Q.pools].filter(o => !o.got && o.s > Q.s && o.s - Q.s < 30 && !(near && near.s < o.s + 9 && Math.abs(near.x - o.x) < 1.6))[0]; if (o) to = o.x; else if (!see) to *= .9; a = Math.max(-1, Math.min(1, (to - Q.x) * .75 - Q.vx * .16 + Bike.bend(Q.s + 3) * Q.v * Q.v * .55 / (3.2 + Q.v * .24) + (Math.random() + Math.random() - 1) * err)); }
+    if (by === 'el') { const x = W / 2 + (a ? Math.sign(a) * (.07 + .93 * Math.abs(a)) : 0) * Math.min(W, H * 1.2) * .27; g.update(1 / 60, [{ id: 1, c: { x, y: H * .6 }, l: handUp([0, 0, 0, 0, 0], x, H * .6, 90) }]); }
+    else if (by === 'eller') { const r = (a ? Math.sign(a) * (.07 + .93 * Math.abs(a)) : 0) * .55, d = U * .3; g.update(1 / 60, [-1, 1].map((k, id) => { const x = W / 2 + k * d * Math.cos(r), y = H * .6 + k * d * Math.sin(r); return { id, c: { x, y }, l: handUp([0, 0, 0, 0, 0], x, y, 90) }; })); }
+    else { if (by === 'tuş') { const f = i % 6 / 6; t.key('ArrowLeft', a < -.06 - f * .8, g); t.key('ArrowRight', a > .06 + f * .8, g); } else t.move(1, W / 2 + a * Math.min(W, U * 1.6) * .34, H * .7); g.update(1 / 60, t.hands(g, 1 / 60)); }
+  } return g;
+};
+test('vadide bisiklet: dikkatli oyuncu yıldız alır, hiç oynamayan üç canlı yolda yanar', () => {
+  for (const mode of Object.keys(Bike.RULES)) { let one = 0, two = 0; for (const s of [2, 5, 8, 11]) { const g = seeded(s * 7919, () => bikeBot(mode, 'dokun', { secs: 420 })); if (g.score >= g.stars[0]) one++; if (g.score >= g.stars[1]) two++; } assert.equal(one, 4, `${mode} bir yıldız`); assert.ok(two >= 3, `${mode} iki yıldız: ${two}`); }
+  for (const mode of Object.keys(Bike.RULES)) for (const s of [1, 2, 3]) seeded(7919 * s, () => { const g = new Game('bike', 1280, 720, null, { touch: true, mode }), t = new Touch(); g.wait = 0; for (let i = 0; i < 60 * 240 && !g.over; i++) g.update(1 / 60, t.hands(g, 1 / 60)); assert.ok(g.over, mode); if (Bike.PLACES.includes(mode)) assert.equal(g.lives, 0); assert.ok(g.score < g.stars[1], `${mode} oynamadan ${g.score}`); });
+});
+test('vadide bisiklet: tek el, iki el, parmak ve tuşlarla her boyda oynanır', () => {
+  let s = 5021; for (const by of ['el', 'eller', 'dokun', 'tuş']) for (const [W, H] of [[1280, 720], [720, 1280], [360, 740]]) for (const mode of ['vadi', 'sakin']) { const g = seeded(s++ * 7919, () => bikeBot(mode, by, { W, H, secs: 26, stop: g => { const Q = g.bike_; if (Q) { assert.ok([Q.s, Q.x, Q.v, Q.vx].every(Number.isFinite)); assert.ok(Math.abs(Q.x) <= Bike.EDGE); } return false; } })); assert.ok(g.score >= (mode === 'vadi' ? 14 : 9), `${by} ${W}x${H} ${mode}: ${g.score}`); if (mode === 'vadi') assert.ok(g.lives >= 2, `${by} ${W}x${H}: ${g.lives} can`); }
+});
+const bikeAt = (mode, set, secs = 1) => seeded(7 * 7919, () => { const g = new Game('bike', 1280, 720, null, { touch: true, mode }); g.wait = 0; g.update(1 / 60, []); const Q = g.bike_; Object.assign(Q, { things: [], cells: [], stars: [], pools: [], till: 9999, x: 0, vx: 0 }); set(Q, g); for (let i = 0; i < secs * 60; i++) g.update(1 / 60, []); return { g, Q }; });
+test('vadide bisiklet: engel can götürür, sakin yolda yalnızca yavaşlatır; pil 1, su 2, yıldız 5, kapı 10 puan', () => {
+  const rock = Q => Q.things.push({ kind: 'kaya', s: Q.s + 3, x: 0, no: 1, a: 0, hit: 0 }); const a = bikeAt('vadi', rock); assert.equal(a.g.lives, 2); assert.ok(a.Q.things[0].hit > 0); const b = bikeAt('sakin', rock); assert.ok(!b.g.over); assert.ok(b.Q.v < 7); const c = bikeAt('koy', (Q, g) => { g.lives = 1; rock(Q); }, 6); assert.equal(c.g.lives, 0); assert.ok(c.g.over);
+  for (const [k, n] of [['cells', 1], ['pools', 2], ['stars', 5]]) assert.equal(bikeAt('vadi', Q => Q[k].push({ s: Q.s + 3, x: 0, w: 1, a: 0 })).g.score, n, k); const d = bikeAt('yayla', (Q, g) => { Q.s = 598; Q.gate = 2; g.lives = 2; }); assert.equal(d.g.score, 10); assert.equal(d.g.lives, 3); assert.equal(d.Q.gate, 3);
+});
+test('vadide bisiklet: her sırada geçilecek boş bir şerit vardır, yollar sırayla değişir', () => {
+  for (let s = 1; s < 40; s++) seeded(s * 7919, () => { const g = new Game('bike', 1280, 720, null, { touch: true, mode: 'vadi' }), Q = g.bikeStart(); for (let k = 0; k < 40; k++) { Q.s = k * 100; g.bikeGrow(Q, Bike.RULES.vadi); const rows = new Map(); for (const o of Q.things) if (o.no >= 0) rows.set(o.no, [...rows.get(o.no) || [], o]); for (const r of rows.values()) { assert.ok(r.length < 3); const open = Bike.LANES.filter(x => r.every(o => Math.abs(o.x - x) > 1.6)); assert.ok(open.length); assert.ok(Q.cells.some(c => Math.abs(c.s - r[0].s) < 9 && open.includes(c.x)) || r[0].s < Q.s + 3); } } });
+  const seen = new Set(); for (let i = 0; i < 3; i++) seen.add(new Game('bike', 1280, 720, null, { touch: true, mode: 'sure' }).bikeStart().place); assert.equal(seen.size, 3); assert.equal(new Game('bike', 1280, 720, null, { touch: true, mode: 'koy' }).bikeStart().place, 'koy');
 });
