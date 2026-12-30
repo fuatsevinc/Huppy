@@ -56,6 +56,7 @@ import * as Beat from '../src/engine/rhythm.js';
 import * as Leap from '../src/engine/leap.js';
 import * as Bowl from '../src/engine/bowling.js';
 import * as Pen from '../src/engine/penalty.js';
+import * as Sled from '../src/engine/sled.js';
 import * as Hoop from '../src/engine/hoops.js';
 import * as Golf from '../src/engine/golf.js';
 import { BIRDS, Land, project } from '../src/engine/flight.js';
@@ -5617,6 +5618,39 @@ test('penaltı ustası: ekran dönünce oyun sürer, on dilde yazıları vardır
   const g = seeded(3, () => penBot('klasik', 'dokun', { stop: g => g.t > 9 })), t = g.turned(720, 1280, {}); assert.equal(t.penalty_.made, g.penalty_.made); assert.equal(t.score, g.score);
   for (const l of LANGS) { const o = (await import(`../src/i18n/diller/${l}.js`)).default; assert.deepEqual(Object.keys(o.play.versions.penalty), Object.keys(Pen.RULES), l); assert.ok(o.play.penaltyRush && o.play.penaltyCalm && o.play.penaltyFive && o.play.touch.penalty && o.games.penalty); }
 });
+// Kar kızağı: yapay oyuncu engele yaklaşınca zıplar, uçuşu yeterse takla atar; late metre olarak en çok zamanlama hatası.
+const sledBot = (mode, by = 'dokun', { W = 1280, H = 720, late = .5, flip = true, secs = 600, stop = () => false } = {}) => {
+  const g = new Game('sled', W, H, null, { touch: by !== 'el', mode }), t = new Touch(), hand = { id: 1, hs: 90 }; g.wait = 0; let n = -1, off = 0, was = false;
+  for (let i = 0; i < secs * 60 && !g.over && !stop(g); i++) {
+    const Q = g.sled_; let on = false; if (Q) {
+      const o = Q.things.find(o => o.x + o.w > Q.x - .2); if (o && o.no !== n) { n = o.no; off = (Math.random() * 2 - 1) * late; }
+      if (Q.on) { const d = o ? o.x - Q.x : 99; on = !!o && d > -.5 && d < { kaya: 4.6 + off, ucurum: 1.8 + off, rampa: -9 }[o.kind]; }
+      else if (flip) { let y = Q.y, vy = Q.vy, x = Q.x, s = 0; while (s < 3 && y > Sled.ground(Q, x)) { vy -= Sled.PULL * .02; y += vy * .02; x += Q.vx * .02; s += .02; } on = Q.flip > .4 ? Q.flip < Math.PI * 2 - .9 : s > 1; }
+    }
+    if (by === 'el') { g.update(1 / 60, [Object.assign(hand, { l: handUp(on ? [1, 0, 0, 0, 0] : [1, 1, 1, 1, 1], W * .7, H * .5, 90) })]); continue; }
+    if (by === 'tuş') t.key(' ', on, g); else if (on && !was) t.press(1, W * .7, H * .6); else if (!on && was) t.release(1); was = on; g.update(1 / 60, t.hands(g, 1 / 60));
+  }
+  return g;
+};
+test('kar kızağı: yol her zaman geçilebilir, ilk engel rampadır, sakin sürümde yarık yoktur', () => {
+  for (const mode of Object.keys(Sled.RULES)) for (const s of [1, 2, 3]) seeded(s, () => { const g = new Game('sled', 1280, 720, null, { touch: true, mode }), Q = g.sledStart(), all = new Map(); for (let x = 0; x < 2500; x += 60) { Q.x = x; g.sledGrow(Q, Sled.RULES[mode]); for (const o of Q.things) all.set(o.no, o); } const L = [...all.values()]; assert.equal(L[0].kind, 'rampa'); assert.ok(L.length > 50); for (let i = 1; i < L.length; i++) { const a = L[i - 1], b = L[i]; assert.ok(b.x - a.x - a.w > 18, `${mode} ${a.kind} ${b.kind}`); if (b.kind === 'ucurum') { assert.notEqual(mode, 'sakin'); assert.ok(b.w < 9 && a.kind !== 'ucurum'); } } });
+});
+test('kar kızağı: iyi oynayan yıldız alır, takla puan getirir, dokunmayan çok ilerleyemez', () => {
+  for (const s of [2, 5, 8]) { const g = seeded(s, () => sledBot('klasik', 'dokun', { late: 1 })); assert.ok(g.score >= g.stars[1], `${s}: ${g.score}`); assert.ok(g.bestSeries > 0); const bad = seeded(s, () => sledBot('klasik', 'dokun', { stop: g => { g.sledHold = false; return false; }, late: 0, flip: false, secs: 1 })); while (!bad.over && bad.t < 300) { bad.sledHold = false; bad.update(1 / 60, []); } assert.ok(bad.over && bad.score < bad.mode.stars[0], `${s}: ${bad.score}`); }
+  for (const mode of ['sure', 'sakin']) { const g = seeded(4, () => sledBot(mode)); assert.ok(g.over && g.score >= g.stars[0], `${mode}: ${g.score}`); assert.ok(g.t > 85, 'yalnızca süre bitince biter'); }
+});
+test('kar kızağı: elle, dokunarak ve tuşla, iki ekran yönünde oynanır', () => {
+  let s = 191; for (const by of ['el', 'dokun', 'tuş']) for (const [W, H] of [[1280, 720], [720, 1280]]) for (const mode of Object.keys(Sled.RULES)) { const g = seeded(s++, () => sledBot(mode, by, { W, H, secs: 40 })), Q = g.sled_; assert.ok(g.score >= 25, `${mode} ${by} ${W}: ${g.score}`); for (const k of ['x', 'y', 'vx', 'vy', 'a', 'flip']) assert.ok(Number.isFinite(Q[k]), k); }
+});
+test('kar kızağı: çok kısa dokunuş da zıplatır, yerdeyken basılı tutmak bir kez zıplatır, ters düşen devrilir', () => {
+  const make = () => { const g = new Game('sled', 1280, 720, null, { touch: true }), t = new Touch(); g.wait = 0; const run = n => { while (n--) g.update(1 / 60, t.hands(g, 1 / 60)); }; run(20); g.sled_.things = []; g.sled_.cells = []; g.sled_.till = 1e9; return [g, t, run]; };
+  let [g, t, run] = make(); assert.ok(g.sled_.on); t.press(1, 600, 400); t.release(1); run(3); assert.ok(!g.sled_.on, 'zıpladı'); run(90); assert.ok(g.sled_.on); assert.equal(g.lives, 3);
+  [g, t, run] = make(); t.press(1, 600, 400); run(50); assert.ok(g.sled_.flip > 2, 'basılı tutunca döner'); run(200); assert.equal(g.lives, 2, 'dönmeyi bırakmayan devrilir'); run(200); assert.equal(g.lives, 2, 'basılı kalan parmak yeniden zıplatmaz');
+});
+test('kar kızağı: ekran dönünce oyun sürer, on dilde yazıları vardır', async () => {
+  const g = seeded(3, () => sledBot('klasik', 'dokun', { stop: g => g.t > 9 })), t = g.turned(720, 1280, {}); assert.equal(t.sled_.x, g.sled_.x); assert.equal(t.score, g.score);
+  for (const l of LANGS) { const o = (await import(`../src/i18n/diller/${l}.js`)).default; assert.deepEqual(Object.keys(o.play.versions.sled), Object.keys(Sled.RULES), l); assert.ok(o.play.sledRush && o.play.sledCalm && o.play.touch.sled && o.games.sled); }
+});
 
 // --- Gezegen Birleştir ---
 // Yapay oyuncu: gezegeni ilk değeceği şey aynısıysa oraya, yoksa en alçak yere bırakır.
@@ -5698,7 +5732,7 @@ test('hedef: puanın yanında sıradaki yıldız durur, bölümün hedefi varsa 
   for (const d of GAMES) { if (d.free || d.held || d.bare || d.goal === false || !d.modes?.[0]?.stars) continue; const a = new Game(d.id, 390, 844, null, { touch: true }).aimStar(); assert.ok(a?.need > 0, d.id); }
 });
 test('yakalanma sahnesi: can bitince oynar ve sonra oyun biter; üç boyut yoksa ya da can varsa oynamaz', () => {
-  const own = GAMES.filter(d => d.ownEnd && !d.wild).map(d => d.id); for (const id of ['runner', 'copter', 'isles', 'hedge', 'strider', 'hopper', 'helix', 'climber', 'meteor', 'swing', 'jetpack', 'rhythm', 'leap', 'hoops', 'penalty']) {
+  const own = GAMES.filter(d => d.ownEnd && !d.wild).map(d => d.id); for (const id of ['runner', 'copter', 'isles', 'hedge', 'strider', 'hopper', 'helix', 'climber', 'meteor', 'swing', 'jetpack', 'rhythm', 'leap', 'hoops', 'penalty', 'sled']) {
     assert.ok(own.includes(id), id); const run = scene => { const g = new Game(id, 1280, 720, null, { touch: true }); g.wait = 0; if (scene) g.view = { scene: { shoot() {}, point: () => ({ x: 0, y: 0, s: 1 }) } }; g.lives = 1; g.lose(.9); let n = 0; while (!g.over && n < 900) { g.update(1 / 60, []); n++; } return [g, n / 60]; };
     const [a, long] = run(true), [b, short] = run(false); assert.ok(a.over && a.caught_ > 4, id); assert.ok(long > 5 && long < 5.4, `${id} ${long}`); assert.ok(b.over && !b.caught_ && short < 1.1, `${id} ${short}`);
     const t = a.turned(720, 1280, {}); assert.equal(t.caught_, a.caught_); } const c = new Game('hoops', 1280, 720, null, { touch: true, mode: 'sure' }); assert.equal(c.canCatch(), false);
