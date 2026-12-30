@@ -4,10 +4,11 @@ import { AdditiveBlending, BackSide, CanvasTexture, CapsuleGeometry, CircleGeome
 import { Robot, pose } from '../../tools/maskot/robot.js';
 const TAU = Math.PI * 2, clamp = (v, a, b) => Math.min(b, Math.max(a, v)), hash = n => { const v = Math.sin(n * 127.1 + 11.7) * 43758.5453; return v - Math.floor(v); };
 const PICS = ['uzak-derin', 'zemin-kum', 'mercanlar', 'mercan', 'sunger', 'kaya', 'denizotu', 'denizanasi', 'sardalya', 'gumusbalik'];
-export async function open(root) {
+export const seaPics = async root => {
   const pics = await Promise.all(PICS.map(async n => { const i = new Image(); i.src = `${root}yaban/${n}.webp?v=8`; await i.decode(); const t = new Texture(i); t.colorSpace = SRGBColorSpace; t.anisotropy = 4; t.needsUpdate = true; return [n, t]; }));
-  return new Reef(Object.fromEntries(pics));
-}
+  return Object.fromEntries(pics);
+};
+export const open = async root => new Reef(await seaPics(root));
 
 const WATER = `uniform float t, lit; const vec3 DEEP=vec3(.012,.085,.20), CLEAR=vec3(.035,.36,.52);
 vec3 water(){ return mix(DEEP,CLEAR,lit); }
@@ -23,7 +24,7 @@ const PIC_F = WATER + `uniform sampler2D map; uniform float far, alpha, glow, un
 const star = r => { const s = new Shape(); for (let i = 0; i < 10; i++) { const a = Math.PI / 2 + i * Math.PI / 5, q = i % 2 ? r * .52 : r; s[i ? 'lineTo' : 'moveTo'](Math.cos(a) * q, Math.sin(a) * q); } s.closePath(); return new ExtrudeGeometry(s, { depth: r * .22, bevelEnabled: true, bevelSize: r * .13, bevelThickness: r * .16, bevelSegments: 6 }).center(); };
 const halo = () => { const c = document.createElement('canvas'); c.width = c.height = 128; const x = c.getContext('2d'), g = x.createRadialGradient(64, 64, 2, 64, 64, 64); g.addColorStop(0, '#ffffff'); g.addColorStop(.25, '#ffffff90'); g.addColorStop(.55, '#ffffff28'); g.addColorStop(1, '#ffffff00'); x.fillStyle = g; x.fillRect(0, 0, 128, 128); const t = new CanvasTexture(c); t.colorSpace = SRGBColorSpace; return t; };
 
-class Reef {
+export class Reef {
   constructor(pics) {
     const r = this.r = new WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' }); r.toneMapping = NeutralToneMapping; r.toneMappingExposure = 1; r.setClearColor(0, 0); this.pics = pics; this.scale = 1; this.slow = 0;
     const s = this.s = new Scene(); this.cam = new PerspectiveCamera(20, 1, 1, 100); this.u = { t: { value: 0 }, lit: { value: 0 }, unit: { value: 1 } }; this.dot = halo();
@@ -97,17 +98,21 @@ class Reef {
     this.hoop.visible = !!ring && ring.a > .02; if (ring) { this.hoop.position.set(ring.x, -ring.y, 0); this.hoop.scale.setScalar(ring.r * Math.max(.05, ring.a)); this.spin.rotation.set(Math.sin(t * 2.3) * .28, Math.sin(t * 1.9) * .55, t * .8); this.hoopGlow.material.opacity = (.62 + .14 * Math.sin(t * 5)) * ring.a; }
     this.star.visible = !!star; if (star) { this.star.position.set(star.x, -star.y, 0); this.star.scale.setScalar(star.r * (1 + star.k * .8)); this.starBody.rotation.set(0, Math.sin(t * 1.7) * .6 + star.k * 6, Math.sin(t * 2) * .13); this.starBody.scale.setScalar(Math.max(.01, 1 - star.k)); this.starGlow.material.opacity = .55 * (1 - star.k); }
     this.jelly.forEach((o, i) => { const j = jelly[i]; o.visible = !!j; if (j) { o.position.set(j.x, -j.y - j.r * .55, 1); o.scale.set(j.r * 3.1 * o.ratio, j.r * 3.1, 1); } });
-    // Balıklar ışık çoğaldıkça gelir: önce tek tek, sonra sürü halinde.
-    this.fish.forEach((o, i) => {
-      const f = clamp(shine * 13 - i * .42 - .3, 0, 1), herd = i % 13 < 8, dir = i < 13 ? 1 : -1, z = -(herd ? .35 + hash(i + 3) * .3 : .5 + hash(i + 3) * .8) - (i > 12 ? .35 : 0), q = 1 - z * H / D, base = herd ? (i > 12 ? .55 : .1) + (i % 13 % 4) * .055 + hash(i) * .03 : hash(i + 9), v = .021 + (herd ? 0 : hash(i) * .012) + (i > 12 ? .006 : 0), X = ((base + t * v) % 1.3 + 1.3) % 1.3 - .15, Y = herd ? (i > 12 ? .30 : .56) + ((i % 13) >> 2) * .055 + hash(i + 5) * .04 + Math.sin(t * .5 + (i > 12 ? 2 : 0)) * .03 : .16 + hash(i + 21) * .6, w = H * (herd ? .10 : .14) * (.85 + hash(i + 7) * .3) * clamp(W / H, .7, 1);
-      o.visible = f > 0; if (!f) return; o.position.set(W / 2 + ((dir > 0 ? X : 1 - X) - .5) * W * q, -(H / 2 + (Y - .5) * H * q) + Math.sin(t * 1.3 + i) * H * .006, z * H); o.scale.set(w * -dir, w / o.ratio, 1); const m = o.material.uniforms; m.alpha.value = f; m.far.value = clamp(-z * .42, .1, .6); o.renderOrder = -3 + z;
-    });
+    this.shoal(W, H, t, shine);
     // Kabarcıklar: yarısı denizin dibinden, yarısı pervanelerden yükselir.
     const a = this.air.geometry.attributes, half = this.N * .5; for (let i = 0; i < this.N; i++) {
       if (i < half) { const u = (t * (.045 + hash(i) * .05) + hash(i + 50)) % 1, z = -hash(i + 9) * H; a.position.setXYZ(i, W / 2 + (hash(i % 9 + 70) - .5 + (hash(i) - .5) * .05) * W * 1.2 + Math.sin(t * 2 + i) * H * .006, this.floor + u * H * 1.05, z); a.size.array[i] = H * (.006 + hash(i + 31) * .013) * Math.min(1, (1 - u) * 6, u * 9); continue; }
       const k = i % 2, o = subs[k], u = (t * (.55 + hash(i) * .3) + hash(i + 50)) % 1, back = k ? 1 : -1; a.position.setXYZ(i, o.x + back * s * (.95 + u * .3) + Math.sin(i + t * 5) * s * .05, -o.y - s * .22 + u * u * s * 1.7 + (hash(i + 4) - .5) * s * .3, 2); a.size.array[i] = s * (.05 + hash(i + 31) * .12) * Math.min(1, (1 - u) * 3, u * 8);
     } a.position.needsUpdate = a.size.needsUpdate = true;
     this.r.render(this.s, this.cam); return this.r.domElement;
+  }
+  shoal(W, H, t, shine) {
+    const D = this.D;
+    // Balıklar ışık çoğaldıkça gelir: önce tek tek, sonra sürü halinde.
+    this.fish.forEach((o, i) => {
+      const f = clamp(shine * 13 - i * .42 - .3, 0, 1), herd = i % 13 < 8, dir = i < 13 ? 1 : -1, z = -(herd ? .35 + hash(i + 3) * .3 : .5 + hash(i + 3) * .8) - (i > 12 ? .35 : 0), q = 1 - z * H / D, base = herd ? (i > 12 ? .55 : .1) + (i % 13 % 4) * .055 + hash(i) * .03 : hash(i + 9), v = .021 + (herd ? 0 : hash(i) * .012) + (i > 12 ? .006 : 0), X = ((base + t * v) % 1.3 + 1.3) % 1.3 - .15, Y = herd ? (i > 12 ? .30 : .56) + ((i % 13) >> 2) * .055 + hash(i + 5) * .04 + Math.sin(t * .5 + (i > 12 ? 2 : 0)) * .03 : .16 + hash(i + 21) * .6, w = H * (herd ? .10 : .14) * (.85 + hash(i + 7) * .3) * clamp(W / H, .7, 1);
+      o.visible = f > 0; if (!f) return; o.position.set(W / 2 + ((dir > 0 ? X : 1 - X) - .5) * W * q, -(H / 2 + (Y - .5) * H * q) + Math.sin(t * 1.3 + i) * H * .006, z * H); o.scale.set(w * -dir, w / o.ratio, 1); const m = o.material.uniforms; m.alpha.value = f; m.far.value = clamp(-z * .42, .1, .6); o.renderOrder = -3 + z;
+    });
   }
   sleep() { this.id = null; }
 }

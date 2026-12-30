@@ -13,6 +13,7 @@ export async function open(root) { const list = [['ufuk', 'ada/ufuk'], ...[0, 1,
 class Coil extends Curve { constructor(n, r) { super(); this.n = n; this.r = r; } getPoint(t, o = new Vector3()) { const a = t * TAU * this.n; return o.set(Math.cos(a) * this.r, -t, Math.sin(a) * this.r); } }
 
 export class Hopper extends Isles {
+  catchNear = 1.6;
   build() {
     this.bend.value.set(0, 0); this.dummy = new Object3D(); this.s.fog.near = 30; this.s.fog.far = 330; this.sun.position.set(-20, 27, 26); this.sun.target.position.set(0, 0, 0); this.sun.castShadow = false; this.r.shadowMap.enabled = false; this.man.root.scale.setScalar(MAN / TALL); this.pool = {}; this.kind = new Map();
     this.fluff = Array.from({ length: 30 }, (_, i) => { const n = 'uzak-' + i % 3, p = this.pics[n], z = -26 - hash(i + 1) * 62, k = 6 + hash(i + 9) * 9 - z * .06, o = new Mesh(new PlaneGeometry(k, k * p.height / p.width), this.soft(n, { opacity: .72 })); o.renderOrder = -40 + z / 4; o.frustumCulled = false; this.s.add(o); return { o, z, x: hash(i + 30) * FARX, y: hash(i + 50) * FARY, v: .2 + hash(i + 70) * .4 }; });

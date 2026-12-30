@@ -6,6 +6,9 @@ import { MINIS, drawMini } from '../../src/engine/snake.js';
 import { drawCube } from '../../src/engine/cubes.js';
 import { drawBlock } from '../../src/engine/blocks.js';
 import { drawFloor } from '../../src/engine/tower.js';
+import { KINDS, SIZE } from '../../src/engine/merge.js';
+import { drawVial } from '../../src/engine/pour.js';
+import { World, box as slabOf, disc as roundel } from '../../src/engine/physics.js';
 import { BEASTS, drawBeast } from '../../src/engine/crawl.js';
 import { drawMan } from '../../src/engine/chess.js';
 import { drawBoard, drawPiece } from '../../src/engine/checkers.js';
@@ -50,11 +53,12 @@ const load = async p => { const i = new Image(); i.src = '/public/' + p; await i
 const crawler = (x, n, a, b, R, o) => { x.save(); x.shadowColor = '#04140cb0'; x.shadowBlur = R * .5; x.shadowOffsetY = R * .3; const c = cv(x.canvas.width, x.canvas.height); drawBeast(c[1], crawlers[n], BEASTS.find(b => b.id === n), { x: a[0], y: a[1] }, { x: b[0], y: b[1] }, R, o); x.drawImage(c[0], 0, 0); x.restore(); };
 export function icon() { const [c, x] = cv(400, 400); crawler(x, 'yilan', [16, 135], [384, 85], 42, { clock: 1 }); crawler(x, 'tirtil', [16, 315], [384, 265], 42, { clock: 2 }); return c; }
 const crops = await Promise.all(['limon', 'uzum', 'elma', 'karpuz', 'havuc', 'hasat'].map(async n => { const i = new Image(); i.src = '/public/sprites/' + n + '.webp'; await i.decode(); return i; }));
+const worlds = await Promise.all(KINDS.map(async k => { const i = new Image(); i.src = `/public/sprites/g-${k}.webp`; await i.decode(); return i; }));
 const bots = Object.fromEntries(await Promise.all(['sevinc', 'merhaba', 'tamam', 'dusun'].map(async n => { const i = new Image(); i.src = '/public/sprites/robot-' + n + '.webp'; await i.decode(); return [n, i]; })));
 await loadSprites('/public/', ['maskot-cocuk']);
 const disc = (r, h, m) => new THREE.Mesh(new THREE.CylinderGeometry(r, r, h, 96), m);
 export const W = 1200, H = 800;
-export const SQUARE = { crawl: [640, 800], treasure: [550, 800], brick: [650, 800], sling: [640, 800], sketch: [735, 800], kick: [650, 800], keeper: [660, 800], fight: [640, 800], ball: [610, 800], slice: [610, 800], pop: [640, 800], pong: [640, 800], wave: [600, 800], mole: [600, 800], catch: [600, 800] };
+export const SQUARE = { pour: [745, 800], crawl: [640, 800], treasure: [550, 800], brick: [650, 800], sling: [640, 800], sketch: [735, 800], kick: [650, 800], keeper: [660, 800], fight: [640, 800], ball: [610, 800], slice: [610, 800], pop: [640, 800], pong: [640, 800], wave: [600, 800], mole: [600, 800], catch: [600, 800] };
 const lines = c => mat(c, { metalness: .85, roughness: .1, clearcoat: 1, clearcoatRoughness: .04, emissive: c, emissiveIntensity: .3, envMap: STUDIO, envMapIntensity: .9 });
 const glow = c => new THREE.MeshBasicMaterial({ color: c, toneMapped: false });
 
@@ -118,6 +122,17 @@ export const ART = {
     x.filter = 'blur(9px)'; x.drawImage(meadow, 200, 0, meadow.height * 1.5, meadow.height, -30, -30, 1260, 860); x.filter = 'none'; const g = x.createLinearGradient(0, 0, 0, 800); g.addColorStop(0, '#06281c66'); g.addColorStop(1, '#06281cd0'); x.fillStyle = g; x.fillRect(0, 0, 1200, 800); reseed(5); for (let i = 0; i < 22; i++) soft(x, rand(40, 1160), rand(30, 770), rand(5, 26), '#fff6b070');
     for (const [n, a, b, c] of [['bukalemun', [275, 160], [985, 112], '#2fd8c8'], ['yilan', [268, 350], [1008, 305], '#ff9a4d'], ['kertenkele', [275, 535], [1005, 480], '#8ff04a'], ['tirtil', [340, 720], [1000, 664], '#d8ff5a']]) { x.save(); x.filter = 'blur(14px)'; x.strokeStyle = c + '66'; x.lineWidth = 110; x.lineCap = 'round'; x.beginPath(); x.moveTo(...a); x.lineTo(...b); x.stroke(); x.restore(); crawler(x, n, a, b, 58, { clock: a[1] / 90, sing: n === 'yilan' || n === 'kertenkele', amp: n === 'yilan' ? 14 : 0, age: .02 }); }
     for (const [X, Y, s, c] of [[330, 260, 1.2, '#ffd21f'], [850, 215, 1, '#fff'], [1080, 410, 1.15, '#7dff9b'], [150, 455, .9, '#ff8fd0'], [600, 420, .9, '#5ff4ff']]) { x.save(); x.translate(X, Y); x.scale(s, s); x.rotate(-.1); for (const [k, w] of [['#0c2018', 15], [c, 7]]) { x.strokeStyle = x.fillStyle = k; x.lineWidth = w; x.lineCap = 'round'; x.beginPath(); x.moveTo(15, 0); x.lineTo(15, -58); x.quadraticCurveTo(38, -48, 36, -24); x.stroke(); x.beginPath(); x.ellipse(0, 0, 18, 13, -.35, 0, 7); x.stroke(); x.fill(); } x.restore(); } }, g: G() }),
+  pour: () => ({ wall: null, bg(x) {
+    const g = x.createLinearGradient(0, 0, 0, 800); g.addColorStop(0, '#3d9cf0'); g.addColorStop(.7, '#bfe3ff'); g.addColorStop(1, '#ffc9e4'); x.fillStyle = g; x.fillRect(0, 0, 1200, 800); x.fillStyle = '#9a5f30'; x.strokeStyle = '#1c1430'; x.lineWidth = 6; x.beginPath(); x.roundRect(250, 726, 930, 46, 14); x.fill(); x.stroke();
+    // Ortadaki tüpe kırmızı akar.
+    x.fillStyle = '#f4304c'; x.fillRect(727, 235, 26, 300); drawVial(x, [[3, 1], [1, 1], [4, 1], [2, 1]], 420, 726, 170); drawVial(x, [[0, 2.4]], 740, 726, 170); drawVial(x, [[1, 4]], 1060, 726, 170, 4, { cork: true }); drawVial(x, [[2, 1], [4, 1], [0, .55]], 330, 372, 140, 4, { tilt: 1.19 }); x.drawImage(bots.sevinc, 890, 6, 214, 214); }, g: G() }),
+  merge: () => ({ wall: null, bg(x) {
+    const g = x.createLinearGradient(0, 0, 0, 800); g.addColorStop(0, '#0d1147'); g.addColorStop(.6, '#33237e'); g.addColorStop(1, '#7a3f9e'); x.fillStyle = g; x.fillRect(0, 0, 1200, 800); for (let i = 0; i < 140; i++) { x.globalAlpha = .3 + (i * 37 % 60) / 100; x.fillStyle = i % 5 ? '#fff' : '#ffe6a8'; x.beginPath(); x.arc(Math.abs(Math.sin(i * 12.9) * 43758) % 1200, Math.abs(Math.sin(i * 78.2) * 23421) % 800, 1 + i % 4 * .8, 0, 7); x.fill(); } x.globalAlpha = 1;
+    // Gezegenler oyunun kendi fiziğiyle yerleşir.
+    const L = 330, R = 930, B = 770, T = 250, u = (R - L) / 10; x.fillStyle = '#bfe3ff22'; x.fillRect(L, T, R - L, B - T); const p = (k, X, Y, r) => { const q = r * (k === 6 ? 2.5 : 2.12); x.drawImage(worlds[k], X - q / 2, Y - q / 2, q, q); }, w = new World(30), still = { im: 0, ii: 0 }, all = []; w.add(slabOf(0, 5, 40, 10, still)); for (const s of [-1, 1]) w.add(slabOf(s * 10, -10, 10, 60, still));
+    for (const [k, X] of [[7, -2.6], [6, 2.6], [3, 0], [5, .4], [1, 4.4], [2, -4], [4, 3.4], [0, -1.6], [1, -3], [2, 2]]) { all.push(w.add(roundel(X, -11, SIZE[k], { kind: k }))); w.asleep = false; w.quiet = 0; for (let i = 0; i < 260; i++) w.step(1 / 120); } for (const b of all) p(b.kind, 630 + b.x * u, B + b.y * u, b.r * u);
+    x.strokeStyle = '#d6f4ff'; x.lineWidth = 14; x.lineJoin = 'round'; x.beginPath(); x.moveTo(L, T); x.lineTo(L, B); x.lineTo(R, B); x.lineTo(R, T); x.stroke(); x.fillStyle = '#58efff'; for (const X of [L, R]) { x.beginPath(); x.arc(X, T, 13, 0, 7); x.fill(); }
+    p(3, 660, 330, 42); x.fillStyle = '#eef3fb'; x.strokeStyle = '#1c1430'; x.lineWidth = 6; x.beginPath(); x.ellipse(660, 258, 130, 26, 0, 0, 7); x.fill(); x.stroke(); x.drawImage(bots.sevinc, 540, 8, 240, 240); }, g: G() }),
   tower: () => ({ wall: null, bg(x) {
     const g = x.createLinearGradient(0, 0, 0, 800); g.addColorStop(0, '#2f7fd6'); g.addColorStop(.6, '#9fd6f7'); g.addColorStop(1, '#ffe3c2'); x.fillStyle = g; x.fillRect(0, 0, 1200, 800); x.fillStyle = '#ffffffc0'; for (const [a, b, k] of [[130, 640, 1.3], [1050, 560, 1.4], [930, 180, .8], [240, 200, .8], [600, 790, 2.2]]) { x.beginPath(); for (const [p, q, u, v] of [[0, 0, 130, 42], [50, -30, 70, 50], [-45, -20, 60, 40]]) { x.moveTo(a + (p + u) * k, b + q * k); x.ellipse(a + p * k, b + q * k, u * k, v * k, 0, 0, Math.PI * 2); } x.fill(); }
     const s = 118; [[4, 830], [1, 830 - 166], [0, 830 - 332]].forEach(([k, y], i) => drawFloor(x, k, 650 + [0, 8, -4][i], y, s)); x.strokeStyle = '#1c1430'; x.lineWidth = 9; x.beginPath(); x.moveTo(700, -10); x.lineTo(700, 34); x.lineTo(590, 92); x.moveTo(700, 34); x.lineTo(810, 92); x.stroke(); drawFloor(x, 2, 700, 262, s, .05); x.drawImage(bots.sevinc, 215, 300, 350, 350); }, g: G() }),
