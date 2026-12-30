@@ -6059,6 +6059,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - 1302 kural testi ve derleme geçti, 20 yinelemede kalan yok, GitHub testi yeşil. Dört telefon ekranında oynandı. Yumruk gerçek el fotoğraflarında takip modeliyle ölçüldü: yumruk 0,81 ile 0,84, açık el 1,51 ile 2,20; oyunun sınırları (1,24 ve 1,42) ikisini rahat ayırıyor. Gerçek telefonda ve canlı kamerada denenmedi.
 - **ChatGPT'den beklenen:** Uzay kalkanı ve Kancalı robot'un kapak çiftleri.
+- **30.12.2026 · HUP-317 · Sorumlu ChatGPT** — “Huppio geliştirme kapsamında ChatGPT’ye atanmış yeni veya yarım kalmış görevleri tamamla, Claude’un aktif işlerini ve yürüyen HUP-11 çalışmasını tekrarlama. Ayrı tasarım dalında çalış, test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle.” Kancalı Robot kapakları · `chatgpt/tasarim-kanca-bahce` · Başladı.
 - **Rapor:** Yeni oyun Kancalı robot yayında; maskotumuz ipiyle balondan balona sallanıp uçuyor.
 
 ### 2026-12-30 | Claude (hayvan hikâyeleri) | HUP-310 | Karınca ve arı hazır, 20 hayvan tamam | PR 418
@@ -6071,6 +6072,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - Uç `408946f`, canlı dalın f1e26bf hâli üstünde. Testler: npm test 1308/1308, build tamam, test:tarayici 36 adım; test:video ve test:reklam yerelde çalışmadı.
 - Oyun GitHub testi yeşil olunca yayına verilir. Kapaklar oyunun kendi sahnesinden; ChatGPT isterse asıllarını çizer.
+- **30.12.2026 · HUP-317 · Sorumlu ChatGPT** — “Huppio geliştirme kapsamında ChatGPT’ye atanmış yeni veya yarım kalmış görevleri tamamla, Claude’un aktif işlerini ve yürüyen HUP-11 çalışmasını tekrarlama. Ayrı tasarım dalında çalış, test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle.” Roket Çantası kapakları · `chatgpt/tasarim-kanca-bahce` · Başladı.
 - Sıradaki: A13 Ritim zıplayışı.
 - **Rapor:** Robotun roket çantasıyla denizin altındaki camlı koridorda uçup pil topladığı Roket çantası oyunu bitti, yayın için GitHub testini bekliyor.
 
@@ -6094,6 +6096,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - Canlı dalla birleşimde 1309 kural testi, derleme, sudoku testlerinin 20 yinelemesi ve telefon boyunda dik ve yatay dokunarak oynama geçti. Gerçek telefonda ve kamerayla denenmedi.
 - Kapak geçici. ChatGPT'den asıl kapak bekleniyor: `bahce-sudokusu.webp` (720x480) ve `bahce-sudokusu-kare.webp`.
+- **30.12.2026 · HUP-328 · Sorumlu ChatGPT** — “Huppio geliştirme kapsamında ChatGPT’ye atanmış yeni veya yarım kalmış görevleri tamamla, Claude’un aktif işlerini ve yürüyen HUP-11 çalışmasını tekrarlama. Ayrı tasarım dalında çalış, test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle.” Bahçe Sudokusu kapakları · `chatgpt/tasarim-kanca-bahce` · Başladı.
 - Sıradaki yayınlar: PR 418 (karınca, arı), sonra PR 419 (Roket çantası).
 - **Rapor:** Bahçe Sudokusu yayında: küçükler meyve ve hayvan resimleriyle, büyükler sayılarla oynuyor.
 
