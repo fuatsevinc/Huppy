@@ -6154,3 +6154,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Uç `602af555`, canlı dalın 11236c6 hâli üstünde. npm test 1334/1334, build ve test:tarayici 36/36 tamam. Gerçek telefonda denenmedi.
 - Çaprazdan bakılan oda sahnesi `leap3d.js` içinde, yöntem docs/yeni-oyun.md sonunda. Sıradaki: A15 Robot bovling.
 - **Rapor:** Robotun güneşli bir çocuk odasında oyuncak kutudan kutuya atladığı Kutudan kutuya oyunu bitti, yayın için GitHub testini bekliyor.
+
+### HUP-317 · A15 Robot bovling başladı (Claude, 30 Aralık 2026)
+
+- Maskot parlak bir bovling salonunda topu yuvarlar, on labutu devirir. Klasik sürüm gerçek bovling sayımıyla on turdur.
+- Dal: `claude/project-thread-sdkihv` (A14 Kutudan kutuya, PR 425, yayına girince gönderilecek). Yeni dosyalar: `src/engine/bowling.js`, `src/engine/bowling3d.js`, `public/bovling/`, `tools/bovling/`; ayrıca oyun listesi, on dil dosyası, testler. Kimlik `bowling`.
+- **Rapor:** Sıradaki oyun Robot bovling yapılıyor: robot, elinle ittiğin topu yuvarlayıp labutları deviriyor.
