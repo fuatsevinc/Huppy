@@ -9,7 +9,7 @@ const film = !APP && FILMS[lang]?.includes(game.id) ? `/tanitim/${lang}/${game.i
 <dialog id="paylas-pencere" aria-labelledby="paylas-baslik" class:list={{ filmli: film }} data-film={film} data-ad={`huppio-${game.slug}.mp4`} data-url={`${SITE.url || ''}/${lang}/oyun/${game.slug}/`} data-baslik={game.name} data-metin={put(T.text)} data-yazi={JSON.stringify({ wait: T.wait, fail: T.fail, linkDone: T.linkDone, linkFail: T.linkFail, saved: T.saved })}>
   <div class="ic">
     <h2 id="paylas-baslik">{put(T.head)}</h2>
-    {film && <video id="paylas-film" width="720" height="1280" poster={`/kapaklar/${game.slug}.webp?v=79`} controls playsinline preload="none"></video>}
+    {film && <video id="paylas-film" width="720" height="1280" poster={`/kapaklar/${game.slug}.webp?v=84`} controls playsinline preload="none"></video>}
     <div class="dugmeler">
       {film && <button id="paylas-gonder" type="button" class="ana" hidden>{T.send}</button>}
       <button id="paylas-adres" type="button" class:list={{ ana: !film }} hidden>{T.sendLink}</button>

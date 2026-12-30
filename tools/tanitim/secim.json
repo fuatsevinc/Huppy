@@ -160,4 +160,5 @@
 "dew":{"file":"games.test.mjs","name":"büyüyen damla: el, dokunma ve tuşla her ekranda oynanır, damla yaprakta ve ekranda kalır","pace":0,"seed":3,"n":9,"mode":"klasik"},
 "hogs":{"file":"games.test.mjs","name":"tanıtım: hogs","pace":0,"seed":3,"n":0,"mode":"klasik"},
 "lander":{"file":"games.test.mjs","name":"aya iniş: el, dokunma ve tuşla her ekranda inilir, modül ekranda ve sınırlar içinde kalır","pace":0,"seed":3,"n":9,"mode":"klasik"},
-"patrol":{"file":"games.test.mjs","name":"göktaşı devriyesi: dikkatli oyuncu yıldız alır, çoğu iki yıldızı geçer, hiç oynamayan puan almaz","pace":0,"seed":3,"n":0,"mode":"klasik"}}
+"patrol":{"file":"games.test.mjs","name":"göktaşı devriyesi: dikkatli oyuncu yıldız alır, çoğu iki yıldızı geçer, hiç oynamayan puan almaz","pace":0,"seed":3,"n":0,"mode":"klasik"},
+"angler":{"file":"games.test.mjs","name":"balık tut: el, dokunma ve tuşla her ekranda oynanır, kanca ekranda ve denizin içinde kalır","pace":1,"seed":3,"n":9,"mode":"klasik"}}

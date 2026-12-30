@@ -10,3 +10,7 @@ Yeni oyun ekleyince, `npm run build` sonrasında:
 4. `node tools/tanitim/soz.mjs tr <söz.json>` sözleri sitedeki yazılardan kurar. Sesleri `bash tools/ses/soyle.sh <ses kurulumu> <söz.json> <ses>/ tr` üretir (maskotun sesi, `tools/ses`).
 5. `node tools/tanitim/kurgu.mjs tr <ham> <ses> <maskot> <çıktı> <oyun>` videoyu birleştirir. `KARE=30,300` ile yalnızca o kareler yazılır, denetlemesi kolaydır.
 6. Videolar depoya konmaz. Yayındaki videolar `src/data/tanitim.js` içinde yazar; listede olmayan oyunda düğme yalnızca bağlantıyı paylaşır.
+
+Ses denetimi: üretilen her cümle geri dinlenir, sonuç `<ses>/tr-0.jsonl` içindedir. 0,93'ün altında kalan cümleyi yeniden söylet; aynı cümlenin iki kez duyulması ses kısaysa dinleyen programın hatasıdır. "Bir hikâye seç." anlaşılmıyor, "Bir hikaye seç!" diye söyletilir.
+
+Kapağı ya da görünümü değişen oyunun videosu eskir: çekimini ve videosunu silip 2. adımdan yeniden başla (yalnızca kapak değiştiyse 5. adım yeter).
