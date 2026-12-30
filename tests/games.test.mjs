@@ -73,6 +73,7 @@ import * as Area from '../src/engine/area.js';
 import * as Patrol from '../src/engine/patrol.js';
 import * as Lander from '../src/engine/lander.js';
 import * as Angler from '../src/engine/angler.js';
+import * as Archer from '../src/engine/archer.js';
 import * as Hoop from '../src/engine/hoops.js';
 import * as Golf from '../src/engine/golf.js';
 import { BIRDS, Land, project } from '../src/engine/flight.js';
@@ -6148,12 +6149,52 @@ test('balık tut: dönünce kaldığı yerden sürer, yazıları on dilde var', 
   const g = seeded(3 * 7919, () => anglerBot('klasik', 'dokun', { stop: g => g.t > 9 })), t = g.turned(720, 1280, {}); assert.equal(t.angler_.x, g.angler_.x); assert.equal(t.score, g.score);
   for (const l of LANGS) { const o = (await import(`../src/i18n/diller/${l}.js`)).default; assert.deepEqual(Object.keys(o.play.versions.angler), Object.keys(Angler.RULES), l); assert.ok(o.play.anglerRush && o.play.anglerCalm && o.play.touch.angler && o.games.angler); }
 });
+// ---- Hedef okçusu
+// Yapay oyuncu aimAt ile nişan alır: basar, nişanı hedefe götürür, bırakır. off: nişanın şaştığı pay, gap: iki atış arası bekleme (kare).
+const archerBot = (mode, by, { W = 1280, H = 720, secs = 120, off = .006, gap = 25, stop } = {}) => {
+  const g = new Game('archer', W, H, null, { touch: by !== 'el', mode }), t = new Touch(), hand = { id: 1 }; g.wait = 0; let hold = 0, rest = 10, n = 0, at = { x: W / 2, y: H / 2 };
+  for (let i = 0; i < 60 * secs && !g.over && !stop?.(g); i++) {
+    const Q = g.archer_, w = Q && Archer.aimAt(Q, .1); if (w) { const p = g.archerSight(w.a + off * Math.cos(n * 2.4), w.b + off * Math.sin(n * 2.4)); at = p; }
+    const press = Q && (hold > 0 || (rest-- <= 0 && Q.phase === 'bos' && w)); if (press && ++hold > 45 && w) { hold = 0; rest = gap; n++; } const on = hold > 0;
+    if (by === 'el') { const l = handUp(on ? [0, 0, 0, 0, 0] : [1, 1, 1, 1, 1], 0, 0, 90), cx = (l[0].x + l[9].x * 2) / 3, cy = (l[0].y + l[9].y * 2) / 3, x = W / 2 + (at.x - W / 2) / 1.25, y = H * .55 + (at.y - H / 2) / 1.35; Object.assign(hand, { c: { x, y }, l: l.map(k => ({ ...k, x: k.x - cx + x, y: k.y - cy + y })) }); g.update(1 / 60, [hand]); continue; }
+    if (by === 'tuş') { t.key(' ', on, g); const d = w ? { a: w.a - Q.a, b: w.b - Q.b } : { a: 0, b: 0 }; t.key('ArrowRight', d.a > .005, g); t.key('ArrowLeft', d.a < -.005, g); t.key('ArrowUp', d.b > .005, g); t.key('ArrowDown', d.b < -.005, g); }
+    else if (by === 'vur') { if (on && hold === 1 && Q.phase === 'bos') { const p = g.archerPoint(...['x', 'y', 'z'].map(k => Archer.spot(Q.targets.find(o => !o.hit && !o.out) || Q.targets[0], Q.t + .5)[k])); t.press(1, p.x, p.y); } if (hold === 6 && t.points.size) t.release(1, g); }
+    else if (on) { const y = at.y + Math.min(W, H) * .11 * Math.min(1, Math.max(0, hold / 60 - .16) * 5); if (t.points.size) t.move(1, at.x, y); else t.press(1, at.x, y); } else if (t.points.size) t.release(1, g);
+    g.update(1 / 60, t.hands(g, 1 / 60));
+  } return g;
+};
+test('hedef okçusu: dikkatli oyuncu yıldız alır, çoğu iki yıldızı geçer, hiç oynamayan puan almaz', () => {
+  for (const mode of Object.keys(Archer.RULES)) { let two = 0; for (const s of [2, 5, 8, 11]) { const g = seeded(s * 7919, () => archerBot(mode, 'dokun', { secs: 400 })); assert.ok(g.score >= g.stars[0], `${mode} ${s}: ${g.score}`); if (g.score >= g.stars[1]) two++; if (mode !== 'klasik') assert.ok(g.over && g.t > 85); } assert.ok(two >= 2, `${mode} iki yıldız: ${two}`); }
+  for (const mode of Object.keys(Archer.RULES)) { const n = seeded(2 * 7919, () => { const n = new Game('archer', 1280, 720, null, { touch: true, mode }), t = new Touch(); n.wait = 0; for (let i = 0; i < 60 * 95 && !n.over; i++) n.update(1 / 60, t.hands(n, 1 / 60)); return n; }); assert.equal(n.score, 0, mode); assert.ok(n.over, mode); assert.equal(n.archer_.shots, 0, mode); }
+});
+test('hedef okçusu: yumruk, dokunma, kısa dokunuş ve tuşla her ekranda oynanır, hedefler görünür yerde durur', () => {
+  let s = 1011; for (const by of ['el', 'dokun', 'vur', 'tuş']) for (const [W, H] of [[1280, 720], [720, 1280], [360, 740]]) for (const mode of Object.keys(Archer.RULES)) {
+    const g = seeded(s++ * 7919, () => archerBot(mode, by, { W, H, secs: 40, stop: g => { const Q = g.archer_; if (!Q) return; for (const k of ['a', 'b', 'draw']) assert.ok(Number.isFinite(Q[k]), k); assert.ok(Math.abs(Q.a) <= Archer.SIDE && Q.b >= Archer.LOW && Q.b <= Archer.HIGH); assert.ok(Q.targets.length <= 5); assert.equal(new Set(Q.targets.map(o => o.lane)).size, Q.targets.length); for (const o of Q.targets) { const p = Archer.spot(o, Q.t), c = g.archerPoint(p.x, p.y, p.z); assert.ok(c.x > 0 && c.x < W && c.y > H * .1 && c.y < H * .75, `${mode} ${W} ${o.k}: ${c.x},${c.y}`); } } })); assert.ok(g.archer_.hits >= 2, `${mode} ${by} ${W}: ${g.archer_.hits}/${g.archer_.shots}`); }
+});
+// Tek hedefli boş çayır: t anında yayı bırakır, ok bitene kadar oynatır.
+const archerShot = (mode, o, aim, set = () => {}) => seeded(5 * 7919, () => {
+  const g = new Game('archer', 1280, 720, null, { touch: true, mode }); g.wait = 0; g.update(1 / 60, []); const Q = g.archer_; g.score = 0; Q.next = 1e9; Q.targets = [{ id: 1, k: 'dur', lane: 0, z: 14, r: 1, x0: 0, y0: 2.2, w: 1, s: 0, go: 1, t: Q.t - 1, stay: 1e9, hit: null, out: 0, ...o }]; g.archerFill = () => {}; set(Q); const T = Q.targets[0]; Object.assign(Q, aim(Q, T)); g.archerLoose(Q, g.archerRules(), Q); for (let i = 0; i < 90 && Q.arrow; i++) g.update(1 / 60, []); return { g, Q, T };
+});
+const archerAt = (o, x = 0, y = 0) => ({ a: (o.x0 + x - Archer.EYE.x) / (o.z - Archer.EYE.z), b: (o.y0 + y - Archer.EYE.y) / (o.z - Archer.EYE.z) });
+test('hedef okçusu: halkaların puanı, uzak hedef, boşa giden ok ve can', () => {
+  for (const [d, v] of [[0, 5], [.4, 3], [.65, 2], [.95, 1]]) { const { g, T } = archerShot('klasik', {}, (Q, o) => archerAt(o, d)); assert.equal(g.score, v, `halka ${d}`); assert.ok(T.hit && Math.abs(T.hit.x - d) < 1e-6); assert.equal(g.lives, 3); }
+  assert.equal(archerShot('klasik', { z: 20 }, (Q, o) => archerAt(o)).g.score, 6); const miss = archerShot('klasik', {}, (Q, o) => archerAt(o, 2)); assert.equal(miss.g.score, 0); assert.equal(miss.g.lives, 2); assert.equal(archerShot('sure', {}, (Q, o) => archerAt(o, 2)).g.score, 0);
+  const calm = archerShot('sakin', {}, (Q, o) => archerAt(o, 1.6)); assert.ok(calm.T.hit && calm.g.score > 0, 'sakin sürüm oku çeker');
+  const pop = archerShot('klasik', { x0: 5 }, Q => ({ a: 0, b: (4 - Archer.EYE.y) / (15 - Archer.EYE.z) }), Q => { Q.air = { dir: 1, z: 15, x: 0, y: 4, v: 0, t: 0, s: 0 }; }); assert.equal(pop.g.score, 5); assert.equal(pop.g.lives, 3, 'balonu vuran ok boşa gitmiş sayılmaz');
+});
+test('hedef okçusu: rüzgâr oku iter, yapay nişan bunu karşılar, çitin ardındaki hedef vurulmaz', () => {
+  const wind = Q => { Q.wind = .9; }, plain = archerShot('klasik', {}, (Q, o) => archerAt(o), wind); assert.ok(plain.T.hit.x > .3, 'rüzgâr iter'); const fix = archerShot('klasik', {}, Q => Archer.aimAt(Q, 0), wind); assert.ok(Math.abs(fix.T.hit.x) < .1);
+  const o = { k: 'cik', s: .85, go: 1e-6 }; assert.ok(Archer.spot({ ...o, x0: 0, y0: 2, z: 14, r: 1 }, 1).up < .01); assert.equal(archerShot('klasik', o, (Q, o) => archerAt(o)).T.hit, null);
+});
+test('hedef okçusu: yarım gerilen yay ok atmaz, süresi dolan hedef can götürür, oyun biter', () => {
+  seeded(3 * 7919, () => { const g = new Game('archer', 1280, 720, null, { touch: true, mode: 'klasik' }), t = new Touch(); g.wait = 0; const go = n => { for (let i = 0; i < n; i++) g.update(1 / 60, t.hands(g, 1 / 60)); }; go(5); t.key(' ', true, g); go(8); t.key(' ', false, g); go(30); assert.equal(g.archer_.shots, 0); assert.equal(g.lives, 3); t.key(' ', true, g); go(40); assert.equal(g.archer_.draw, 1); t.key(' ', false, g); go(2); assert.equal(g.archer_.shots, 1); go(60 * 17); assert.ok(g.lives < 3); go(60 * 70); assert.ok(g.over); });
+});
 test('hedef: puanın yanında sıradaki yıldız durur, bölümün hedefi varsa o yazar', () => {
   const g = new Game('penalty', 1280, 720, null, { touch: true }), S = g.mode.stars; assert.equal(g.aimStar().need, S[0]); g.score = S[0]; assert.equal(g.aimStar().need, S[1]); g.score = S[2]; assert.equal(g.aimStar().need, null); g.score = 3; g.target = 12; assert.equal(g.aimStar().need, 12); g.score = 12; assert.equal(g.aimStar().need, null);
   for (const d of GAMES) { if (d.free || d.held || d.bare || d.goal === false || !d.modes?.[0]?.stars) continue; const a = new Game(d.id, 390, 844, null, { touch: true }).aimStar(); assert.ok(a?.need > 0, d.id); }
 });
 test('yakalanma sahnesi: can bitince oynar ve sonra oyun biter; üç boyut yoksa ya da can varsa oynamaz', () => {
-  const own = GAMES.filter(d => d.ownEnd && !d.wild).map(d => d.id); for (const id of ['runner', 'copter', 'isles', 'hedge', 'strider', 'hopper', 'helix', 'climber', 'meteor', 'swing', 'jetpack', 'rhythm', 'leap', 'hoops', 'penalty', 'sled', 'soar', 'dash', 'barrel', 'trial', 'park', 'escort', 'hole', 'dew', 'area', 'patrol', 'lander', 'angler']) {
+  const own = GAMES.filter(d => d.ownEnd && !d.wild).map(d => d.id); for (const id of ['runner', 'copter', 'isles', 'hedge', 'strider', 'hopper', 'helix', 'climber', 'meteor', 'swing', 'jetpack', 'rhythm', 'leap', 'hoops', 'penalty', 'sled', 'soar', 'dash', 'barrel', 'trial', 'park', 'escort', 'hole', 'dew', 'area', 'patrol', 'lander', 'angler', 'archer']) {
     assert.ok(own.includes(id), id); const run = scene => { const g = new Game(id, 1280, 720, null, { touch: true }); g.wait = 0; if (scene) g.view = { scene: { shoot() {}, point: () => ({ x: 0, y: 0, s: 1 }) } }; g.lives = 1; g.lose(.9); let n = 0; while (!g.over && n < 900) { g.update(1 / 60, []); n++; } return [g, n / 60]; };
     const [a, long] = run(true), [b, short] = run(false); assert.ok(a.over && a.caught_ > 4, id); assert.ok(long > 5 && long < 5.4, `${id} ${long}`); assert.ok(b.over && !b.caught_ && short < 1.1, `${id} ${short}`);
     const t = a.turned(720, 1280, {}); assert.equal(t.caught_, a.caught_); } const c = new Game('hoops', 1280, 720, null, { touch: true, mode: 'sure' }); assert.equal(c.canCatch(), false);
