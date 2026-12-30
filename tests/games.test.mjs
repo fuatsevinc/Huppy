@@ -75,6 +75,7 @@ import * as Lander from '../src/engine/lander.js';
 import * as Angler from '../src/engine/angler.js';
 import * as Archer from '../src/engine/archer.js';
 import * as Billiard from '../src/engine/billiard.js';
+import * as Pinball from '../src/engine/pinball.js';
 import * as Hoop from '../src/engine/hoops.js';
 import * as Golf from '../src/engine/golf.js';
 import { BIRDS, Land, project } from '../src/engine/flight.js';
@@ -6225,12 +6226,45 @@ test('robot bilardosu: nişan çizgisi ilk topu ve yönünü bulur, az çekiş v
   const c = new Game('billiard', 1280, 720, null, { mode: 'klasik' }), hand = { id: 1, hs: 90 }, el = (n, y, shut) => { while (n--) c.update(1 / 60, y == null ? [] : [Object.assign(hand, { l: handUp(shut ? [1, 0, 0, 0, 0] : [1, 1, 1, 1, 1], 640, y, 90) })]); }; c.wait = 0; el(80, 300, false); el(10, 300, true); el(10, 420, true); assert.ok(c.billiard_.power > .3); el(20, null); assert.equal(c.billiard_.shots, 0, 'görüntüden çıkan el vurmaz');
   for (const mode of Object.keys(Billiard.RULES)) for (let no = 0; no < 12; no++) seeded((no + 3) * 7919, () => { const q = new Game('billiard', 1280, 720, null, { mode }), Q = q.billiardStart(); Q.no = no; q.billiardRack(Q); assert.equal(Q.balls.length, Math.min(9, 4 + no) + 1); for (const b of Q.balls) { assert.ok(Math.abs(b.u) < Billiard.LONG - Billiard.BALL && Math.abs(b.v) < Billiard.WIDE - Billiard.BALL); for (const o of Q.posts) assert.ok(Math.hypot(b.u - o.u, b.v - o.v) > Billiard.BALL + Billiard.POST); } assert.ok(Number.isFinite(Billiard.choose(Q).a)); });
 });
+// ---- Robot tilti
+// Yapay oyuncu: top kolun üstüne inerken o kolu kaldırır. lag kaç kare geciktiğini, miss kaçta birini kaçırdığını söyler.
+const pinballBot = (mode, by, { W = 1280, H = 720, secs = 200, lag = 6, miss = .16, stop } = {}) => {
+  const g = new Game('pinball', W, H, null, { touch: by !== 'el', mode }), t = new Touch(), wait = [-1, -1], up = [0, 0], skip = [0, 0]; g.wait = 0;
+  for (let i = 0; i < 60 * secs && !g.over && !stop?.(g); i++) {
+    const Q = g.pinball_, on = [0, 0]; if (Q?.phase === 'bekle') { if (Q.at > 1 && Q.at % 1 < .2) on[0] = 1; } else if (Q) for (const j of [0, 1]) { const b = Q.ball, d = (b.u - Pinball.MID) * (j ? 1 : -1); skip[j] -= 1 / 60; if (up[j] > 0) up[j]--; else if (wait[j] >= 0) { if (wait[j]-- === 0) up[j] = 10; } else if (skip[j] <= 0 && d > -.02 && d < .36 && b.y < .4 && b.v > .2 && b.v - .42 < .24 + lag / 60 * Math.max(0, -b.y)) { if (Math.random() < miss) skip[j] = .5; else wait[j] = Math.max(0, Math.round(lag + (Math.random() - .5) * 8)); } if (up[j]) on[j] = 1; }
+    if (by === 'el') { g.update(1 / 60, [0, 1].map(j => { const x = W * (j ? .72 : .28), y = H * .5; return { id: j + 1, c: { x, y }, l: handUp(on[j] ? [0, 0, 0, 0, 0] : [1, 1, 1, 1, 1], x, y, 90) }; })); continue; }
+    if (by === 'tuş') { t.key('ArrowLeft', !!on[0], g); t.key('ArrowRight', !!on[1], g); } else for (const j of [0, 1]) { if (on[j] && !t.points.has(j + 1)) t.press(j + 1, W * (j ? .8 : .2), H * .6); if (!on[j] && t.points.has(j + 1)) t.release(j + 1, g); } g.update(1 / 60, t.hands(g, 1 / 60));
+  } return g;
+};
+test('robot tilti: dikkatli oyuncu yıldız alır, hiç oynamayan puan almaz ve can kaybetmez', () => {
+  for (const mode of Object.keys(Pinball.RULES)) { let one = 0, two = 0; for (const s of [2, 5, 8, 11, 14, 17]) { const g = seeded(s * 7919, () => pinballBot(mode, 'dokun', { secs: 900, lag: 3, miss: .06 })); assert.ok(g.over, mode); if (g.score >= g.stars[0]) one++; if (g.score >= g.stars[1]) two++; } assert.ok(one >= 5, `${mode} bir yıldız: ${one}`); assert.ok(two >= 3, `${mode} iki yıldız: ${two}`); }
+  for (const mode of Object.keys(Pinball.RULES)) { const n = new Game('pinball', 1280, 720, null, { touch: true, mode }), t = new Touch(); n.wait = 0; for (let i = 0; i < 60 * 125 && !n.over; i++) n.update(1 / 60, t.hands(n, 1 / 60)); assert.equal(n.score, 0, mode); assert.equal(n.pinball_.shots, 0, mode); if (mode === 'klasik') assert.equal(n.lives, 3); }
+});
+test('robot tilti: yumruk, dokunma ve tuşla her ekranda oynanır, top masadan çıkmaz', () => {
+  let s = 2011; for (const by of ['el', 'dokun', 'tuş']) for (const [W, H] of [[1280, 720], [720, 1280], [360, 740]]) for (const mode of Object.keys(Pinball.RULES)) {
+    const g = seeded(s++ * 7919, () => pinballBot(mode, by, { W, H, secs: 45, stop: g => { const b = g.pinball_?.ball; if (!b) return; assert.ok([b.u, b.v, b.x, b.y].every(Number.isFinite)); assert.ok(Math.abs(b.u) < Pinball.SIDE && b.v < Pinball.TOP && b.v > -.4, `${b.u} ${b.v}`); } })); assert.ok(g.pinball_.shots >= 1, `${mode} ${by} ${W}`); assert.ok(g.score > 0, `${mode} ${by} ${W} puan`);
+  }
+});
+// Kurulu masa: topu verilen yere, verilen hızla koyar ve oynatır.
+const pinballAt = (mode, ball, secs = 1, set = () => {}, pad = { l: 0, r: 0 }) => seeded(9 * 7919, () => { const g = new Game('pinball', 1280, 720, null, { touch: true, mode }); g.wait = 0; g.update(1 / 60, []); const Q = g.pinball_; Q.phase = 'oyun'; Q.at = 60; Q.fresh = false; Q.starIn = 99; Object.assign(Q.ball, { x: 0, y: 0 }, ball); set(Q, g); g.pinballPad = pad; for (let i = 0; i < secs * 60; i++) g.update(1 / 60, []); return { g, Q }; });
+test('robot tilti: kubbe, pil, lamba, yıldız, girdap ve biten bölüm puan verir', () => {
+  const D = Pinball.DOMES[0], dome = pinballAt('sure', { u: D.u, v: D.v - .30, y: 1.5 }, .15); assert.equal(dome.g.score, 1); assert.ok(dome.Q.ball.y < 0, 'kubbeden seker');
+  const C = Pinball.CELLS[0], cell = { u: C.u + .25, v: C.v + .02, x: -2 }; assert.equal(pinballAt('sure', cell, .2).g.score, 2); assert.equal(pinballAt('sure', cell, .2, Q => { Q.cells[0] = 1; }).g.score, 0, 'yanan pil yeniden puan vermez');
+  const L = Pinball.LAMPS[0]; assert.equal(pinballAt('sure', { u: L.u, v: L.v }, .05).g.score, 2); assert.equal(pinballAt('sure', { u: 0, v: 1.4 }, .05, Q => { Q.star = { t: 0, c: 0, d: 1.4, u: 0, v: 1.4 }; }).g.score, 4);
+  const P = Pinball.PORT, port = pinballAt('sure', { u: P.u, v: P.v }, .5); assert.equal(port.g.score, 3); assert.equal(port.Q.phase, 'delik'); const back = pinballAt('sure', { u: P.u, v: P.v }, 1.0); assert.equal(back.Q.phase, 'oyun'); assert.equal(back.g.score, 3, 'fırlatılan top hemen geri düşmez');
+  const full = pinballAt('klasik', { u: L.u, v: L.v }, .05, (Q, g) => { Q.no = 1; g.lives = 2; Q.cells.fill(1); Q.lamps = [0, 1, 1]; }); assert.equal(full.g.score, 14); assert.equal(full.Q.no, 2); assert.equal(full.g.lives, 3); assert.ok([...full.Q.cells, ...full.Q.lamps].every(v => !v));
+});
+test('robot tilti: düşen top can götürür, erken düşen bir kez geri gelir, kol topu yukarı atar', () => {
+  const drop = { u: Pinball.MID, v: .3 }; assert.equal(pinballAt('klasik', drop).g.lives, 2); assert.equal(pinballAt('klasik', drop, 1, Q => { Q.at = 1; }).g.lives, 3, 'erken düşen geri gelir'); assert.equal(pinballAt('klasik', drop, 1, Q => { Q.at = 1; Q.saved = true; }).g.lives, 2, 'ikinci kez gelmez'); const free = pinballAt('sakin', drop); assert.equal(free.g.score, 0); assert.equal(free.Q.phase, 'bekle');
+  for (const mode of Object.keys(Pinball.RULES)) for (const s of [-1, 1]) { const pad = { l: 0, r: 0 }, { Q, g } = pinballAt(mode, { u: Pinball.MID + s * .28, v: .62 }, .25, () => {}, pad); pad[s < 0 ? 'l' : 'r'] = 1; let top = 0; for (let i = 0; i < 50; i++) { g.update(1 / 60, []); top = Math.max(top, Q.ball.v); } assert.ok(top > 1, `${mode} ${s}: ${top}`); if (mode === 'sakin') assert.ok(Q.hold[0] && Q.hold[1], 'sakin sürümde iki kol birlikte kalkar'); }
+  const k = new Game('pinball', 1280, 720, null, { mode: 'klasik' }), el = (x, shut, id) => ({ id, c: { x, y: 360 }, l: handUp(shut ? [0, 0, 0, 0, 0] : [1, 1, 1, 1, 1], x, 360, 90) }); k.wait = 0; k.update(1 / 60, [el(300, true, 1), el(900, false, 2)]); assert.deepEqual(k.pinball_.hold, [true, false]); k.update(1 / 60, [el(300, false, 1), el(900, true, 2)]); assert.deepEqual(k.pinball_.hold, [false, true]); k.update(1 / 60, []); assert.deepEqual(k.pinball_.hold, [false, false]);
+});
 test('hedef: puanın yanında sıradaki yıldız durur, bölümün hedefi varsa o yazar', () => {
   const g = new Game('penalty', 1280, 720, null, { touch: true }), S = g.mode.stars; assert.equal(g.aimStar().need, S[0]); g.score = S[0]; assert.equal(g.aimStar().need, S[1]); g.score = S[2]; assert.equal(g.aimStar().need, null); g.score = 3; g.target = 12; assert.equal(g.aimStar().need, 12); g.score = 12; assert.equal(g.aimStar().need, null);
   for (const d of GAMES) { if (d.free || d.held || d.bare || d.goal === false || !d.modes?.[0]?.stars) continue; const a = new Game(d.id, 390, 844, null, { touch: true }).aimStar(); assert.ok(a?.need > 0, d.id); }
 });
 test('yakalanma sahnesi: can bitince oynar ve sonra oyun biter; üç boyut yoksa ya da can varsa oynamaz', () => {
-  const own = GAMES.filter(d => d.ownEnd && !d.wild).map(d => d.id); for (const id of ['runner', 'copter', 'isles', 'hedge', 'strider', 'hopper', 'helix', 'climber', 'meteor', 'swing', 'jetpack', 'rhythm', 'leap', 'hoops', 'penalty', 'sled', 'soar', 'dash', 'barrel', 'trial', 'park', 'escort', 'hole', 'dew', 'area', 'patrol', 'lander', 'angler', 'archer', 'billiard']) {
+  const own = GAMES.filter(d => d.ownEnd && !d.wild).map(d => d.id); for (const id of ['runner', 'copter', 'isles', 'hedge', 'strider', 'hopper', 'helix', 'climber', 'meteor', 'swing', 'jetpack', 'rhythm', 'leap', 'hoops', 'penalty', 'sled', 'soar', 'dash', 'barrel', 'trial', 'park', 'escort', 'hole', 'dew', 'area', 'patrol', 'lander', 'angler', 'archer', 'billiard', 'pinball']) {
     assert.ok(own.includes(id), id); const run = scene => { const g = new Game(id, 1280, 720, null, { touch: true }); g.wait = 0; if (scene) g.view = { scene: { shoot() {}, point: () => ({ x: 0, y: 0, s: 1 }) } }; g.lives = 1; g.lose(.9); let n = 0; while (!g.over && n < 900) { g.update(1 / 60, []); n++; } return [g, n / 60]; };
     const [a, long] = run(true), [b, short] = run(false); assert.ok(a.over && a.caught_ > 4, id); assert.ok(long > 5 && long < 5.4, `${id} ${long}`); assert.ok(b.over && !b.caught_ && short < 1.1, `${id} ${short}`);
     const t = a.turned(720, 1280, {}); assert.equal(t.caught_, a.caught_); } const c = new Game('hoops', 1280, 720, null, { touch: true, mode: 'sure' }); assert.equal(c.canCatch(), false);
