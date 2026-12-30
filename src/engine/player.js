@@ -97,6 +97,7 @@ import './hopper.js';
 import './helix.js';
 import './climber.js';
 import './meteor.js';
+import './swing.js';
 import './sling.js';
 import './balloons.js';
 import './rain.js';

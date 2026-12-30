@@ -82,6 +82,7 @@ export const scenes = {
   cat: ['#ffd2a0','#b85a1c','yaban-kedi'],
   octopus: ['#f2a58c','#7a2a3a','yaban-ahtapot'],
   snake: ['#2fa58c','#17456f','robot-tamam robot-sevinc'],
+  swing: ['#6fb4ee','#f0b27c','kanca'],
   meteor: ['#141238','#3a2f7a','uzay-gemisi'],
   climber: ['#8cc2ec','#d9ecfb','arazi-arabasi pil'],
   helix: ['#8cc2ec','#d9ecfb','sarmal robot-sevinc'],
@@ -593,6 +594,12 @@ export function paint(ctx, id, time, target) {
       if(t<meet){ const [a,b]=p(k); drawMini(x,a,b-Math.abs(Math.sin(time*4))*2,5.4,MINIS[7],{t:time,wave:true}); }
       x.beginPath(); for(let i=0;i<=n*4;i++){ const [a,b]=p(u0-i*.075); i?x.lineTo(a,b):x.moveTo(a,b); } x.lineJoin='round'; x.strokeStyle='#1c1430'; x.lineWidth=3.4; x.stroke(); x.strokeStyle='#5ff4ff'; x.lineWidth=1.5; x.stroke();
       for(let i=n;i>0;i--){ const [a,b]=p(u0-i*.3); drawMini(x,a,b,4.8,MINIS[i===5?7:i-1],{t:time+i}); } { const [a,b]=p(u0); draw(t>meet&&t<meet+1?'robot-sevinc':'robot-tamam',a,b-3,23); } break;
+    }
+    case 'swing': {
+      // Robot balonun halkasında sallanır, bırakır ve sıradaki balona uçar.
+      const T=2.6, n=Math.floor(time/T), u=time/T-n, gap=52, cam=(n+(u<.6?0:(u-.6)/.4)**1)*gap, X=i=>30+i*gap-cam; x.fillStyle='#d99a6c'; for(let i=0;i<6;i++) { const p=((i*31-cam*.35)%186+186)%186-30, h=26+i*7%19; x.beginPath(); x.moveTo(p-12,92); x.quadraticCurveTo(p-4,92-h*.5,p,92-h); x.quadraticCurveTo(p+4,92-h*.5,p+12,92); x.fill(); } x.fillStyle='#6fae4a'; x.fillRect(0,86,100,6); x.fillStyle='#2fa7b0'; x.fillRect(0,92,100,8);
+      const C=['#f0384a','#ff9d1f','#1fa8e0','#8f4fd6']; for(let i=n-1;i<n+3;i++) { const p=X(i), c=C[((i%4)+4)%4]; for(let k=0;k<5;k++) { x.fillStyle=k%2?'#fff4e0':c; x.beginPath(); x.ellipse(p,14,12*(1-k*.21),13,0,0,7); x.fill(); } x.strokeStyle='#7a4c26'; x.lineWidth=.8; x.beginPath(); x.moveTo(p-4,26); x.lineTo(p,34); x.lineTo(p+4,26); x.stroke(); x.strokeStyle='#19d3c5'; x.lineWidth=2; x.beginPath(); x.arc(p,37,3.4,0,7); x.stroke(); }
+      const a=u<.6?-.9*Math.cos(u/.6*Math.PI):0; let px,py,r=0; if(u<.6) { px=X(n)+sin(a)*30; py=38+Math.cos(a)*30; r=-a*.7; x.strokeStyle='#8a5f34'; x.lineWidth=1.6; x.beginPath(); x.moveTo(X(n),39); x.lineTo(px,py-7); x.stroke(); } else { const k=(u-.6)/.4, s0=X(n)+sin(.9)*30, s1=X(n+1)-sin(.9)*30; px=s0+(s1-s0)*k; py=38+Math.cos(.9)*30-22*Math.sin(k*Math.PI); r=k*6.283-.63*(1-k)+.63*k; } draw('robot-sevinc',px,py,27,r); break;
     }
     case 'meteor': {
       // Göktaşları sıra sıra iner, geminin ışığı değen toza dönüşür.
