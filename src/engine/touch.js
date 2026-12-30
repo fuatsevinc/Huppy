@@ -164,7 +164,7 @@ export class Touch {
       const L = p.line = p.line && !p.fresh ? p.line : { x: p.x0 ?? p.x, y: p.y0 ?? p.y, dir: '', run: 0, sum: 0, rest: 0, age: 0, path: [{ x: p.x0 ?? p.x, y: p.y0 ?? p.y }] }; L.age += dt; const dx = p.x - L.x, dy = p.y - L.y, d = Math.hypot(dx, dy);
       if (d > step) {
         const dir = Math.abs(dx) > Math.abs(dy) ? dx > 0 ? 'sağ' : 'sol' : dy > 0 ? 'alt' : 'üst', before = L.dir === dir ? L.run : 0; L.run = before + d; L.dir = dir; L.rest = 0; L.led = true; L.x = p.x; L.y = p.y; L.path.push({ x: p.x, y: p.y }); if (L.path.length > 24) L.path.shift();
-        if (g.wildDef().swim && (dir === 'üst' || dir === 'alt')) { if (!p.mouse) g.wildSwipe('dik', dy / U); } else if (dir === 'üst' && !before) g.wildSwipe('zıpla'); else if (dir === 'alt' && L.run > U * .09 && before <= U * .09) g.wildSwipe('yavaş'); else if (dx && (dir === 'sağ' || dir === 'sol') && !p.mouse) { if (!L.sum) g.wildSwipe('tut'); L.sum += dx; g.wildSwipe('yan', L.sum / U); }
+        if (g.wildDef().swim && g.wildStory().kind !== 'kukre' && (dir === 'üst' || dir === 'alt')) { if (!p.mouse) g.wildSwipe('dik', dy / U); } else if (dir === 'üst' && !before) g.wildSwipe('zıpla'); else if (dir === 'alt' && L.run > U * .09 && before <= U * .09) g.wildSwipe('yavaş'); else if (dx && (dir === 'sağ' || dir === 'sol') && !p.mouse) { if (!L.sum) g.wildSwipe('tut'); L.sum += dx; g.wildSwipe('yan', L.sum / U); }
       } else if (Math.hypot(p.x - L.px, p.y - L.py) > 1) L.rest = 0; else if ((L.rest += dt) > .4) { L.dir = ''; L.run = 0; }   // duran parmak aynı yöne yeniden çizebilir
       L.px = p.x; L.py = p.y;
       if (p.on) { g.trail.push([...L.path, { x: p.x, y: p.y }]); continue; }

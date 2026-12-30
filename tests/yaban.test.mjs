@@ -28,7 +28,7 @@ function brain(g, me) {
 // Yapay oyuncunun parmağı: istediği yola gitmek ya da zıplamak için alttaki boşlukta çizgi çizer. Gerçek parmak gibi çizgi beş kare sürer.
 function draw(g, t, p, me) {
   const Q = g.wild_, { W, H, U } = g; if (me.stroke) { const s = me.stroke; s.n++; t.move(1, W / 2 + s.dx * U * s.n / 5, H * (ANIMALS[g.id].swim ? .6 : .85) + s.dy * U * s.n / 5); if (s.n === 5) { t.release(1); me.stroke = null; me.rest = 3; } return; } if (me.rest-- > 0) return;
-  const near = x => [0, 1, 2].reduce((a, b) => Math.abs(LANES[b] - x) < Math.abs(LANES[a] - x) ? b : a), gap = near((p.x / W - .5) * 2.9 * 1.75) - near(Q.to ?? Q.px), up = p.y < H * .36; if (ANIMALS[g.id].swim && !Q.watch) { const lift = Math.min(1.9, Math.max(0, (.80 - p.y / H) / .5 * 1.9)) - (Q.deep ?? .8); if (!gap && Math.abs(lift) < .3) return; const dy = gap ? 0 : -lift / 6; me.stroke = { n: 0, dx: gap * .21, dy: dy && Math.sign(dy) * Math.max(.06, Math.abs(dy)) }; t.press(1, W / 2, H * .6); return; }
+  const near = x => [0, 1, 2].reduce((a, b) => Math.abs(LANES[b] - x) < Math.abs(LANES[a] - x) ? b : a), gap = near((p.x / W - .5) * 2.9 * 1.75) - near(Q.to ?? Q.px), up = p.y < H * .36; if (ANIMALS[g.id].swim && !Q.watch && g.wildStory().kind !== 'kukre') { const lift = Math.min(1.9, Math.max(0, (.80 - p.y / H) / .5 * 1.9)) - (Q.deep ?? .8); if (!gap && Math.abs(lift) < .3) return; const dy = gap ? 0 : -lift / 6; me.stroke = { n: 0, dx: gap * .21, dy: dy && Math.sign(dy) * Math.max(.06, Math.abs(dy)) }; t.press(1, W / 2, H * .6); return; }
   if (Q.watch || up && Q.air || !up && !gap) return; me.stroke = { n: 0, dx: up ? 0 : gap * .21, dy: up ? -.14 : 0 }; t.press(1, W / 2, H * .85);
 }
 function run(id, mode, touch, W, H, think = brain, max = 240) {
