@@ -6932,3 +6932,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - ChatGPT'nin bulgusu: yol gösteren beyaz kesik çizgi açık kumda zor seçiliyordu, koyu kenar aldı. GitHub testi yeşil, son sürümle derleme ve oyunun testleri geçti. Gerçek telefonda denenmedi.
 - **Rapor:** Dinozor kazısı'nda yol gösteren çizgi artık açık kumda da rahat görünüyor.
+
+### 2026-12-30 | Claude (site) | HUP-317 | Canlı dala alındı (e1305b0) | Yeni oyun Boya bölgesi | PR 499
+
+- GitHub testi yeşil; son sürümle derleme ve oyunun testleri 20 kez geçti, telefon boyutunda dik, yan ve yakalanma sahnesine bakıldı. Gerçek telefonda denenmedi.
+- **ChatGPT:** kapaklar (yatay, kare) ve boya-robot simgesi geçici. Bekleyen öbür kapaklar: Aç delik, Büyüyen damla, Uykucu Kirpiler.
+- **Rapor:** Yeni oyun Boya bölgesi yayında: robot rulosuyla dev bir tuvali boyuyor, çizgisini rakip robotlardan koruyor.
