@@ -42,10 +42,10 @@ export function drawSign(x, mark, X, Y, r) {
 
 Object.assign(Game.prototype, {
   lanternNight() { return NIGHTS[this.mode?.id] || NIGHTS.klasik; },
-  lanternDeal(rnd = Math.random) {
+  lanternDeal(rnd = this.lantern_?.rnd || Math.random) {
     const old = this.lantern_, lang = page(), id = this.mode?.id in NIGHTS ? this.mode.id : 'klasik', bag = old?.bag || pool(lang, id); if (!old) for (let i = bag.length - 1; i > 0; i--) { const j = rnd() * (i + 1) | 0; [bag[i], bag[j]] = [bag[j], bag[i]]; }
     const { pic, l } = bag.pop(), bank = Object.values(WORDS[lang]).flatMap(w => letters(w, lang)).filter(c => /\p{L}|ー/u.test(c));
-    this.lantern_ = { bag, stage: (old?.stage ?? -1) + 1, word: l, pic, rows: [], cur: l.map(() => null), lock: new Set(), tray: tray(l, bank, this.lanternNight().tray, rnd), phase: 'oyna', t: 0, note: 0, no: 9, joy: 0, sad: 0, idle: 0, helps: 0, over: null, dwell: 0, just: null, press: null, pad: null, put: [] };
+    this.lantern_ = { bag, rnd, stage: (old?.stage ?? -1) + 1, word: l, pic, rows: [], cur: l.map(() => null), lock: new Set(), tray: tray(l, bank, this.lanternNight().tray, rnd), phase: 'oyna', t: 0, note: 0, no: 9, joy: 0, sad: 0, idle: 0, helps: 0, over: null, dwell: 0, just: null, press: null, pad: null, put: [] };
   },
   lanternPlace() {
     const { U, W, H } = this, Q = this.lantern_, cam = !this.touch, wide = W > H, n = Q?.word.length || 4, N = Q?.tray.length || 9, squat = !wide && (cam || H < W * 1.75), R = squat ? 3 : TRIES - 1; let o;
