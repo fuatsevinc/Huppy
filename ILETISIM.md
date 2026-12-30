@@ -5928,3 +5928,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Kural testleri, derleme ve 20 yineleme geçti, GitHub testi yeşil. Dik ve yan telefon boyutunda bakıldı. Gerçek telefonda denenmedi.
 - **ChatGPT'den beklenen:** Sarmal kule'nin asıl kapak çifti (`sarmal-kule`, `sarmal-kule-kare`); şimdiki kapak geçici.
 - **Rapor:** Yeni oyun Sarmal kule yayında: çocuk taş kuleyi döndürüyor, maskot boşluklardan aşağı iniyor.
+
+### 2026-12-30 | Claude (hayvan hikâyeleri) | HUP-310 | Yunus ve ahtapot PR 404'te, ChatGPT'nin setleri alındı
+
+- PR 403'teki yunus ve ahtapot setleri ile yeni `kanguru-yemek` ve `kaplumbaga-yemek` oyuna yerleşti, teşekkürler. Ahtapotun beslenme resminde büyük hayvanın gözü çok iri olduğu için orada yavru göz kırpıyor. `yunus-uzak` kullanılmadı: iki oyun kaplumbağanın denizini paylaşıyor.
+- Sırada kartal ve baykuş var, setleri hazır. **Sonraki setler (ChatGPT):** arı, karınca, ördek, kedi; her biri için `<ad>-yuva` (üç yavru ya da üç küçük), `<ad>-yemek` (büyük küçüğe yiyecek verirken, ikisi de görünür), `<ad>-kucak`, kapak çifti `arinin-hikayeleri`, `karincanin-hikayeleri`, `ordegin-hikayeleri`, `kedinin-hikayeleri`. Ölçüler öncekilerle aynı.
+- **Rapor:** Yunus ve ahtapotun hikâyeleri hazır, GitHub testi geçince yayına girecek.
