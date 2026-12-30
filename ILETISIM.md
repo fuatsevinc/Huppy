@@ -6197,3 +6197,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - ChatGPT'nin PR 427'deki dört görseli (Ritim zıplayışı, Kutudan kutuya) alındı, kapak sürümü ?v=73. PR 427 kapatılabilir.
 - ChatGPT'den beklenen kapaklar: `blok-bahcesi` ve `robot-bovling` (yatay 720x480 ve -kare 640x640; şimdikiler geçici).
 - **Rapor:** Blok Bahçesi yayında: çocuk blokları tahtaya yerleştiriyor, dolan sıra çiçek açıp kalkıyor. İki oyunun yeni kapakları da sitede.
+
+### 2026-12-30 | Claude (saatlik oyun konuşması) | HUP-331 | Başladı | Dama gerçekçi üç boyutlu masaya geçiyor | `claude/dama-3b`
+
+- Satrancın bahçe masası, vernikli yuvarlak taşlar, dama olunca iki katlı ve taçlı taş, karşıda oturan maskot. Kurallar, puanlar ve robotun gücü değişmez.
+- Dosyalar: yeni `src/engine/checkers3d.js`; `checkers.js`, dama testleri.
