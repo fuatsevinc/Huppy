@@ -8,7 +8,7 @@ export const EDGE = 4, HOP = .17, RING = 26, TRAIN = { len: 17, v: 27, warn: 1.5
 export const CARS = { araba: 1.75, kamyonet: 2.0, minibus: 2.1, kamyon: 3.0, otobus: 3.7 };
 export const RULES = { klasik: {}, sure: { free: true }, sakin: { free: true, soft: true } };
 const FLAT = ['robot-merhaba', 'robot-sevinc'];
-GAMES.push({ id: 'strider', icon: 'tabela', lives: 3, plain: true, load: root => import('./strider3d.js').then(m => m.open(root)).catch(async e => { await loadSprites(root, FLAT); throw e; }), art: ['pil'], modes: [{ id: 'klasik', stars: [25, 60, 120] }, { id: 'sure', how: 'striderRush', def: { lives: 0, time: 75 }, stars: [25, 55, 90] }, { id: 'sakin', how: 'striderCalm', def: { lives: 0, time: 120, calm: true }, stars: [20, 45, 80] }] });
+GAMES.push({ id: 'strider', icon: 'tabela', lives: 3, plain: true, ownEnd: true, load: root => import('./strider3d.js').then(m => m.open(root)).catch(async e => { await loadSprites(root, FLAT); throw e; }), art: ['pil'], modes: [{ id: 'klasik', stars: [25, 60, 120] }, { id: 'sure', how: 'striderRush', def: { lives: 0, time: 75 }, stars: [25, 55, 90] }, { id: 'sakin', how: 'striderCalm', def: { lives: 0, time: 120, calm: true }, stars: [20, 45, 80] }] });
 SPRITES.push('tabela', 'pil', 'yol-minibus', 'yol-kamyonet');
 
 // Yolun sıraları. way: her sırada açık kalması kesin olan sütun; ağaçlar ve yapraklar onu hiç kapatmaz, bu yüzden yol hep geçilir.

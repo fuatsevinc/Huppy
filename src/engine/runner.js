@@ -14,7 +14,7 @@ export const RUNS = {
 };
 // Düz çizimin resimleri yalnızca üç boyutlu sahne açılamazsa iner.
 const FLAT = ['kosu-arka', 'r-çit', 'r-kemer', 'r-kule', 'r-ada'];
-GAMES.push({ id: 'runner', icon: 'runner', lives: 3, plain: true, load: root => import('./runner3d.js').then(m => m.open(root)).catch(async e => { await loadSprites(root, FLAT); throw e; }), art: ['pil', 'mıknatıs'], modes: [{ id: 'klasik', stars: [60, 150, 300] }, { id: 'bayrak', how: 'runnerFlag', stars: [60, 100, 140] }, { id: 'sakin', how: 'runnerCalm', def: { lives: 0, time: 60, calm: true }, stars: [25, 50, 80] }] });
+GAMES.push({ id: 'runner', icon: 'runner', lives: 3, plain: true, ownEnd: true, load: root => import('./runner3d.js').then(m => m.open(root)).catch(async e => { await loadSprites(root, FLAT); throw e; }), art: ['pil', 'mıknatıs'], modes: [{ id: 'klasik', stars: [60, 150, 300] }, { id: 'bayrak', how: 'runnerFlag', stars: [60, 100, 140] }, { id: 'sakin', how: 'runnerCalm', def: { lives: 0, time: 60, calm: true }, stars: [25, 50, 80] }] });
 SPRITES.push('runner', 'pil', 'r-çit', 'r-kemer', 'r-kule', 'r-ada', 'kosu-arka', 'dag-cam', 'dag-kutuk');
 
 // Bir engel sırası. from: önceki sıranın güvenli şeridi. safe şeridi her zaman tek hareketle geçilir ve en çok bir şerit uzaktadır.
@@ -151,7 +151,7 @@ Object.assign(Game.prototype, {
   },
   // Puanın altında koşulan yol; bayrakta kalan yolun çubuğu.
   runnerInfo(x, Q) {
-    const { U, W, H } = this, X = U * .05, Y = U * (H > W ? .25 : .225), text = (t, a, b) => { x.font = `700 ${U * .042}px ${FONT}`; x.textAlign = 'left'; x.textBaseline = 'middle'; x.lineJoin = 'round'; x.lineWidth = U * .009; x.strokeStyle = INK; x.strokeText(t, a, b); x.fillStyle = '#fff'; x.fillText(t, a, b); };
+    const { U, W, H } = this, X = U * .05, Y = U * (H > W ? .31 : .285), text = (t, a, b) => { x.font = `700 ${U * .042}px ${FONT}`; x.textAlign = 'left'; x.textBaseline = 'middle'; x.lineJoin = 'round'; x.lineWidth = U * .009; x.strokeStyle = INK; x.strokeText(t, a, b); x.fillStyle = '#fff'; x.fillText(t, a, b); };
     if (this.mode?.id !== 'bayrak') { text(`${Q.d | 0} m`, X, Y); return; }
     const w = U * .3, h = U * .026, k = clamp(Q.d / COURSE, 0, 1); x.fillStyle = INK; x.beginPath(); x.roundRect(X, Y - h / 2, w, h, h / 2); x.fill(); x.fillStyle = '#7dff9b'; x.beginPath(); x.roundRect(X, Y - h / 2, Math.max(h, w * k), h, h / 2); x.fill(); text(`${Q.d | 0}/${COURSE} m`, X, Y + U * .045);
   },

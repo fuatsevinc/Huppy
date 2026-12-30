@@ -8,7 +8,7 @@ const clamp = (v, a, b) => Math.min(b, Math.max(a, v)), TAU = Math.PI * 2, STEP 
 export const BALL = .24, TOP = 3.05, WIDE = 2.3, FROM = { x: 0, y: 2.15, z: .45 }, FLY = 1.15, TUBE = .03, BOARD = { w: 1.8, y0: -.12, y1: 1.05, back: .16 };   // TOP: çemberin yüksekliği, WIDE: nişanın gidebildiği en uzak yan, FLY: havada kalma süresi, BOARD: çembere göre panya
 export const RULES = { klasik: { rim: .52, move: true, lives: true }, sure: { rim: .54, move: true }, sakin: { rim: .64, calm: true } };
 const FLAT = ['robot-merhaba', 'robot-sevinc'];
-GAMES.push({ id: 'hoops', icon: 'basketci', lives: 3, plain: true, load: root => import('./hoops3d.js').then(m => m.open(root)).catch(async e => { await loadSprites(root, FLAT); throw e; }), modes: [{ id: 'klasik', stars: [15, 50, 110] }, { id: 'sure', how: 'hoopsRush', def: { lives: 0, time: 90 }, stars: [30, 70, 120] }, { id: 'sakin', how: 'hoopsCalm', def: { lives: 0, time: 90, calm: true }, stars: [40, 80, 130] }] });
+GAMES.push({ id: 'hoops', icon: 'basketci', lives: 3, plain: true, ownEnd: true, load: root => import('./hoops3d.js').then(m => m.open(root)).catch(async e => { await loadSprites(root, FLAT); throw e; }), modes: [{ id: 'klasik', stars: [15, 50, 110] }, { id: 'sure', how: 'hoopsRush', def: { lives: 0, time: 90 }, stars: [30, 70, 120] }, { id: 'sakin', how: 'hoopsCalm', def: { lives: 0, time: 90, calm: true }, stars: [40, 80, 130] }] });
 SPRITES.push('basketci');
 
 // Çemberin t anındaki ortası. amp yana, lift yukarı aşağı kayma payıdır.

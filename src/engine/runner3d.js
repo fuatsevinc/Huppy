@@ -2,6 +2,7 @@
 // Çam, kaya, kütük ve dağ manzarası tools/dag/yap.py ile üretilir ve ışığı içlerinde taşır; gölgeler, kar, maskot ve piller gerçek zamanlıdır. Bir şerit 1,15 birimdir, ileri -z yönüdür.
 import { BackSide, BufferAttribute, BufferGeometry, CylinderGeometry, DirectionalLight, DoubleSide, Fog, Group, HalfFloatType, HemisphereLight, InstancedMesh, LatheGeometry, LinearFilter, LinearMipmapLinearFilter, Mesh, MeshBasicMaterial, MeshPhysicalMaterial, MeshStandardMaterial, Object3D, OrthographicCamera, PCFShadowMap, PerspectiveCamera, PlaneGeometry, PMREMGenerator, Points, RepeatWrapping, Scene, ShaderMaterial, SphereGeometry, SRGBColorSpace, Color, Texture, Vector2, Vector3, WebGLRenderer, WebGLRenderTarget } from 'three';
 import { hasSprite, sprite } from './games.js';
+import { Catcher } from './caught3d.js';
 import { Maskot, POSES, TALL, stride } from './maskot3d.js';
 const TAU = Math.PI * 2, clamp = (v, a, b) => Math.min(b, Math.max(a, v)), mix = (a, b, t) => a + (b - a) * t, hash = n => { const v = Math.sin(n * 127.1 + 11.7) * 43758.5453; return v - Math.floor(v); };
 export const LANE = 1.15, HIGH3 = 1.05;   // HIGH3: oyundaki bir birim yüksekliğin buradaki karşılığı
@@ -81,7 +82,8 @@ export class Mountain {
   hour(d) { const k = d / 150, i = Math.floor(k) % 3, a = HOURS[i], b = HOURS[(i + 1) % 3], t = clamp((k % 1 - .72) / .28, 0, 1), m = n => a[n].map((v, j) => mix(v, b[n][j], t)), c = (o, n) => o.setRGB(...m(n)); c(this.far.color, 'sky'); c(this.s.fog.color, 'fog'); c(this.sun.color, 'sun'); this.sun.intensity = mix(a.power, b.power, t); c(this.fill.color, 'air'); this.fill.groundColor.copy(this.fill.color); this.fill.intensity = mix(a.fill, b.fill, t); this.back.intensity = .42 * mix(a.fill, b.fill, t); c(this.tint, 'card'); for (const x of this.mats) x.color.copy(this.tint); this.dotTint.value.copy(this.tint); this.s.environmentIntensity = .5 * mix(a.fill, b.fill, t); }
   // Kare yavaş çizilirse çözünürlük, sonra gölge düşer.
   pace(dt) { if (dt > .036 && dt < .2) this.slow++; else this.slow = Math.max(0, this.slow - 2); if (this.slow > 45 && this.scale > .5) { this.scale = Math.max(.5, this.scale - .16); this.slow = 0; if (this.scale < .75 && this.sun.shadow.mapSize.x > 1024) { this.sun.shadow.mapSize.set(1024, 1024); this.sun.shadow.map?.dispose(); this.sun.shadow.map = null; } } }
-  shoot() { this.r.setRenderTarget(this.rt); this.r.render(this.s, this.cam); this.r.setRenderTarget(null); this.r.render(this.post, this.flat); return this.r.domElement; }
+  // catch3: yakalanma sahnesinin saniyesi, games.js yazar. Sıfırsa oyun olduğu gibi çizilir.
+  shoot() { const on = this.catch3 > 0; if (on) (this.catcher ||= new Catcher(this)).pose(this.catch3); else this.catcher?.stop(); this.r.setRenderTarget(this.rt); this.r.render(this.s, this.cam); this.r.setRenderTarget(null); this.r.render(this.post, this.flat); if (on) this.catcher.done(); return this.r.domElement; }
 }
 
 class Trail extends Mountain {

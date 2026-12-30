@@ -12,7 +12,7 @@ export const RULES = {
   sakin: { floors: [14, 2], gap: [1.75, .03, 1.5], hot: [0, 0, 0], turn: 0, free: true },
 };
 const FLAT = ['robot-merhaba', 'robot-sevinc'];
-GAMES.push({ id: 'helix', icon: 'sarmal', lives: 3, plain: true, load: root => import('./helix3d.js').then(m => m.open(root)).catch(async e => { await loadSprites(root, FLAT); throw e; }), modes: [{ id: 'klasik', stars: [30, 80, 150] }, { id: 'sure', how: 'helixRush', def: { lives: 0, time: 90 }, stars: [30, 90, 160] }, { id: 'sakin', how: 'helixCalm', def: { lives: 0, time: 90, calm: true }, stars: [40, 100, 190] }] });
+GAMES.push({ id: 'helix', icon: 'sarmal', lives: 3, plain: true, ownEnd: true, load: root => import('./helix3d.js').then(m => m.open(root)).catch(async e => { await loadSprites(root, FLAT); throw e; }), modes: [{ id: 'klasik', stars: [30, 80, 150] }, { id: 'sure', how: 'helixRush', def: { lives: 0, time: 90 }, stars: [30, 90, 160] }, { id: 'sakin', how: 'helixCalm', def: { lives: 0, time: 90, calm: true }, stars: [40, 100, 190] }] });
 SPRITES.push('sarmal');
 
 // Kulenin katları: her katta en az bir boşluk, kızgın dilimler boşluğun yanında ya da karşısında durur. İlk katta robotun altı hep doludur.

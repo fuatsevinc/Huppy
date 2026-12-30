@@ -13,6 +13,7 @@ const LIE = 'float lie(vec2 p){ float b=max(0.,-p.y-9.); return .22*sin(p.x*.31+
 const GLIDE = { t: [-14, 10], k: [38, 26], a: [58, 44], w: [26, 26], e: [22, 26], lean: 20, y: 4.02, sway: 0 }, CLIMB = { t: [6, -6], k: [14, 20], a: [120, 104], w: [18, 18], e: [10, 12], lean: 6, y: 4.02, sway: 0 };
 
 class Flight extends Mountain {
+  catchNear = 1.2;
   build() {
     this.bend.value.set(0, 0); Object.assign(this.sun.shadow.camera, { left: -26, right: 26, top: 22, bottom: -16, far: 110 }); this.sun.shadow.camera.updateProjectionMatrix(); this.dummy = new Object3D(); this.s.fog.near = 30; this.s.fog.far = 95;
     const g = new BufferGeometry(), pos = [], idx = [], X = 90, Z = 60; for (let j = 0; j <= Z; j++) for (let i = 0; i <= X; i++) pos.push((i / X - .5) * 110 + 8, 0, 9 - 52 * (j / Z) ** 1.4); for (let j = 0; j < Z; j++) for (let i = 0; i < X; i++) { const a = j * (X + 1) + i; idx.push(a, a + 1, a + X + 1, a + 1, a + X + 2, a + X + 1); } g.setAttribute('position', new BufferAttribute(new Float32Array(pos), 3)); g.setAttribute('normal', new BufferAttribute(new Float32Array(pos.map((_, i) => i % 3 === 1 ? 1 : 0)), 3)); g.setIndex(idx); const o = new Mesh(g, this.field(LIE, true)); o.receiveShadow = true; o.frustumCulled = false; this.s.add(o);

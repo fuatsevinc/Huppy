@@ -8,7 +8,7 @@ const WIDE = 1.22, BEST = 2 * PULL * ROPE[1] * (1 - Math.cos(WIDE));   // salın
 // gap: halkalar arası (ilk, artış, en çok). move, weak: kayan ve çatlak halkanın en çok payı. bloom: altta çiçek olma payı (ilk, en az).
 export const RULES = { klasik: { gap: [5.4, .055, 10.2], move: .35, weak: .3, bloom: [.6, .06] }, sure: { gap: [5.6, .03, 7.8], move: .2, weak: 0, bloom: [.6, .3], free: true }, sakin: { gap: [5.0, .006, 5.6], move: 0, weak: 0, bloom: [1, 1], free: true, calm: true } };
 const FLAT = ['robot-merhaba', 'robot-sevinc'];
-GAMES.push({ id: 'swing', icon: 'kanca', lives: 3, plain: true, load: root => import('./swing3d.js').then(m => m.open(root)).catch(async e => { await loadSprites(root, FLAT); throw e; }), art: ['pil'], modes: [{ id: 'klasik', stars: [40, 110, 220] }, { id: 'sure', how: 'swingRush', def: { lives: 0, time: 90 }, stars: [60, 120, 170] }, { id: 'sakin', how: 'swingCalm', def: { lives: 0, time: 90, calm: true }, stars: [60, 130, 200] }] });
+GAMES.push({ id: 'swing', icon: 'kanca', lives: 3, plain: true, ownEnd: true, load: root => import('./swing3d.js').then(m => m.open(root)).catch(async e => { await loadSprites(root, FLAT); throw e; }), art: ['pil'], modes: [{ id: 'klasik', stars: [40, 110, 220] }, { id: 'sure', how: 'swingRush', def: { lives: 0, time: 90 }, stars: [60, 120, 170] }, { id: 'sakin', how: 'swingCalm', def: { lives: 0, time: 90, calm: true }, stars: [60, 130, 200] }] });
 SPRITES.push('kanca', 'pil');
 // Halkanın o andaki yeri: kayanlar ray üstünde ileri geri gider.
 export const ringX = (q, t) => q.amp ? q.x + Math.sin(t * q.v + q.at) * q.amp : q.x;

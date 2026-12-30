@@ -11,7 +11,7 @@ export const FLIGHTS = {
   sakin: { v: [3.2, 0, 3.2], pull: 14, push: 5.8, gap: [5.2, 0, 5.2], space: 7.4, step: 2, soft: true },
 };
 const FLAT = ['robot-merhaba', 'robot-sevinc'];
-GAMES.push({ id: 'copter', icon: 'pervaneli', lives: 3, plain: true, load: root => import('./copter3d.js').then(m => m.open(root)).catch(async e => { await loadSprites(root, FLAT); throw e; }), art: ['pil'], modes: [{ id: 'klasik', stars: [10, 25, 50] }, { id: 'tek', how: 'copterOne', def: { lives: 1 }, stars: [5, 15, 35] }, { id: 'sakin', how: 'copterCalm', def: { lives: 0, time: 60, calm: true }, stars: [8, 16, 24] }] });
+GAMES.push({ id: 'copter', icon: 'pervaneli', lives: 3, plain: true, ownEnd: true, load: root => import('./copter3d.js').then(m => m.open(root)).catch(async e => { await loadSprites(root, FLAT); throw e; }), art: ['pil'], modes: [{ id: 'klasik', stars: [10, 25, 50] }, { id: 'tek', how: 'copterOne', def: { lives: 1 }, stars: [5, 15, 35] }, { id: 'sakin', how: 'copterCalm', def: { lives: 0, time: 60, calm: true }, stars: [8, 16, 24] }] });
 SPRITES.push('pervaneli', 'pil');
 
 // Sıradaki aralığın ortası: önceki aralıktan en çok step uzakta, yere ve tepeye yapışmaz.

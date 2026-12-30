@@ -19,6 +19,7 @@ function boulder(seed, detail) {
 }
 
 class Space extends Isles {
+  catchNear = 1;
   sky() { this.far = new MeshBasicMaterial({ map: this.tex.gok, side: BackSide, fog: false, depthWrite: false }); const o = this.dome = new Mesh(new SphereGeometry(600, 64, 40), this.far); o.renderOrder = -90; o.frustumCulled = false; o.rotation.set(.5, 2.2, .3); this.s.add(o); }
   charge() { this.cells = []; }
   build() {

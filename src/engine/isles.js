@@ -18,7 +18,7 @@ export const LEVELS = [
 ].map(L);
 export const RULES = { klasik: {}, pil: { free: true, loop: true }, sakin: { free: true, soft: true } };
 const FLAT = ['robot-merhaba', 'robot-sevinc'];
-GAMES.push({ id: 'isles', icon: 'ada', lives: 3, plain: true, load: root => import('./isles3d.js').then(m => m.open(root)).catch(async e => { await loadSprites(root, FLAT); throw e; }), art: ['pil'], modes: [{ id: 'klasik', stars: [25, 70, 130] }, { id: 'pil', how: 'islesHunt', def: { lives: 0, time: 90 }, stars: [20, 50, 100] }, { id: 'sakin', how: 'islesCalm', def: { lives: 0, calm: true }, stars: [40, 90, 150] }] });
+GAMES.push({ id: 'isles', icon: 'ada', lives: 3, plain: true, ownEnd: true, load: root => import('./isles3d.js').then(m => m.open(root)).catch(async e => { await loadSprites(root, FLAT); throw e; }), art: ['pil'], modes: [{ id: 'klasik', stars: [25, 70, 130] }, { id: 'pil', how: 'islesHunt', def: { lives: 0, time: 90 }, stars: [20, 50, 100] }, { id: 'sakin', how: 'islesCalm', def: { lives: 0, calm: true }, stars: [40, 90, 150] }] });
 SPRITES.push('ada', 'pil');
 
 // Bölümün yerleri. Sakin sürümde aralıklar daha dar, böcek ve hareketli ada yoktur.
