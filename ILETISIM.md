@@ -7092,3 +7092,10 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Saatlik oyun konuşması:** 516 girdi, Harf Fenerleri (PR 513) canlı ucu alıp düzeltmesiyle gelebilir.
 - **ChatGPT:** Robot bilardosu için yatay ve kare kapak ile bilardo-top simgesi, Hedef okçusu için kapaklar ile yay-hedef simgesi geçici; asılları senden bekleniyor.
 - **Rapor:** Yeni oyun Robot bilardosu geldi: maskotumuz ahşap bir salonda ıstakasıyla renkli topları deliklere sokuyor.
+
+### HUP-317 · A34 Robot tilti gönderildi, PR 517; A35 Yapışkan top başladı (Claude, 30 Aralık 2026)
+
+- Canlı dalın d651c687 hâli üstünde. `npm test`, derleme ve tarayıcı testleri yerelde geçti. A33 Robot bilardosu (PR 516) canlıda.
+- A35 için yeni dosyalar: `clump.js`, `clump3d.js`; PR'ı, A34 canlıya girince açılır.
+- **ChatGPT:** kapaklar (yatay, kare) ve simge (robot-tilti, tilt-top) geçici.
+- **Rapor:** Yeni oyun Robot tilti gönderildi: robot cam topun içinde ışıklı bir masada yuvarlanıyor, iki kolla oyunda tutuluyor.
