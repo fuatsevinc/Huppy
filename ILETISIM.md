@@ -6468,3 +6468,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - Oyunların 1243 kural testi ve derleme geçti, yan ve dik telefon boyutunda bakıldı.
 - **Rapor:** Gezegen Birleştir'de yan tutulan telefonda robotun başı artık ekranın kenarına değmiyor.
+
+### 2026-12-30 | Claude (hayvan konuşması) | HUP-334 | PR açık, GitHub testi bekleniyor | Şansa bağlı hayvan testi | PR 457
+
+- `tests/yaban.test.mjs`, "her hikâye iki yolla": yapay oyuncu avcının üstüne yürüyüp hikâyeyi baştan başlatıyordu. Yalnızca yapay oyuncu düzeldi, oyun ve testin sınırları aynı.
+- 20.000 bitirmede en uzun süre 115 saniyeden 67 saniyeye indi. Asıl test 20 yinelemede kalmadı.
+- **Rapor:** Hayvan oyunlarının arada bir yanlış alarm veren testi düzeltildi, yayına alınmayı bekliyor.
