@@ -6,7 +6,7 @@ export const FON = {
   dodge: { pic: 'zipla-ve-egil' }, fight: { pic: 'yumruk-ve-tekme' }, pose: { pic: 'poz-ver' }, brick: { pic: 'tugla-tuneli' }, aim: { pic: 'renkli-balon-atisi' }, pour: { pic: 'renkli-balon-atisi' },
   chain: { pic: 'besin-zinciri' }, grow: { pic: 'tohumdan-cicege' }, quiz: { pic: 'sayi-balonlari' }, count: { pic: 'kac-parmak' }, row: { pic: 'uclu-sira' },
   onset: { pic: 'ilk-ses' }, lingo: { pic: 'sozcuk-esleri' }, hours: { pic: 'saati-kur' }, pizza: { pic: 'pizza-kesirleri' },
-  graph: { pic: 'grafik-cizeri' }, orbit: { pic: 'yorunge' }, magnet: { pic: 'miknatis-labirenti' },
+  graph: { pic: 'grafik-cizeri' }, orbit: { pic: 'yorunge' }, magnet: { pic: 'miknatis-labirenti' }, organs: { pic: 'kac-parmak' },
   sling: { pic: 'robot-sapani', far: { yatay: .57, dikey: .40 }, at: { yatay: .80, dikey: .66 } },
 };
 const V = 1, wayOf = (W, H) => W > H ? 'yatay' : 'dikey';
