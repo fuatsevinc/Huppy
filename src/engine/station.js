@@ -73,7 +73,7 @@ Object.assign(Game.prototype, {
   stationDraw(x) {
     const Q = this.station_; if (!Q || this.over) return; const { U, W, H } = this, P = this.stationPlace(), s = P.s, t = this.clock, cam = !this.touch, hint = this.stationHint(), R = RULES[this.mode.id], port = P.ports[Q.port];
     const txt = (v, X, Y, z, c, max, line = .22) => { x.font = `800 ${z}px ${FONT}`; const m = x.measureText(v).width || 1; if (m > max) x.font = `800 ${z * max / m}px ${FONT}`; x.textAlign = 'center'; x.textBaseline = 'middle'; if (line) { x.strokeStyle = INK; x.lineWidth = z * line; x.strokeText(v, X, Y); } x.fillStyle = c; x.fillText(v, X, Y); };
-    x.save(); x.lineCap = x.lineJoin = 'round'; if (cam) { x.fillStyle = '#120c3c66'; x.fillRect(0, 0, W, H); } else space(x, W, H, t); this.handsBehind?.(x);
+    x.save(); x.lineCap = x.lineJoin = 'round'; if (cam) { x.fillStyle = '#120c3c66'; x.fillRect(0, 0, W, H); } else if (!this.view?.fon) space(x, W, H, t); this.handsBehind?.(x);
     // İstasyon, takılan modüller ve boş yuva.
     for (const b of Q.built) { const p = P.ports[b.port], last = Q.phase === 'won' && b === Q.built.at(-1), k = last ? clamp(Q.t / .3, 0, 1) : 1; if (last && Q.t < 1) { x.beginPath(); x.arc(p.x, p.y, s * (.5 + Q.t * .5), 0, TAU); x.strokeStyle = `rgba(62,211,92,${1 - Q.t})`; x.lineWidth = s * .06; x.stroke(); } drawModule(x, b.id, last ? mix(Q.from.x, p.x, k) : p.x, last ? mix(Q.from.y, p.y, k) : p.y, s, { up: p.up, t }); }
     drawHub(x, P.hub.x, P.hub.y, s, { t, lit: Q.built.length, face: sticker(Q.phase === 'won' ? 'robot-sevinc' : 'robot-merhaba') });

@@ -98,6 +98,7 @@ export const scenes = {
   bee: ['#ffe89a','#c98a08','yaban-ari'],
   octopus: ['#f2a58c','#7a2a3a','yaban-ahtapot'],
   snake: ['#2fa58c','#17456f','robot-tamam robot-sevinc'],
+  park: ['#bfeaf7','#1b9fc0','sisme-parkur','robot-sevinc'],
   trial: ['#ffd9a0','#2a8f9c','dev-araba'],
   barrel: ['#7fc4a8','#2f6f4c','robot-sevinc'],
   dash: ['#7fd0f2','#17a5b8','hizli-teker'],
@@ -673,6 +674,12 @@ export function paint(ctx, id, time, target) {
       if(t<meet){ const [a,b]=p(k); drawMini(x,a,b-Math.abs(Math.sin(time*4))*2,5.4,MINIS[7],{t:time,wave:true}); }
       x.beginPath(); for(let i=0;i<=n*4;i++){ const [a,b]=p(u0-i*.075); i?x.lineTo(a,b):x.moveTo(a,b); } x.lineJoin='round'; x.strokeStyle='#1c1430'; x.lineWidth=3.4; x.stroke(); x.strokeStyle='#5ff4ff'; x.lineWidth=1.5; x.stroke();
       for(let i=n;i>0;i--){ const [a,b]=p(u0-i*.3); drawMini(x,a,b,4.8,MINIS[i===5?7:i-1],{t:time+i}); } { const [a,b]=p(u0); draw(t>meet&&t<meet+1?'robot-sevinc':'robot-tamam',a,b-3,23); } break;
+    }
+    case 'park': {
+      // Dönen kol, önünden kaçan robot ve deniz.
+      x.fillStyle='#d8f3fb'; x.fillRect(0,0,100,34); x.fillStyle='#1b9fc0'; x.fillRect(0,32,100,70); x.fillStyle='#ff9cc4'; x.beginPath(); x.moveTo(36,34); x.lineTo(64,34); x.lineTo(96,101); x.lineTo(4,101); x.fill(); x.fillStyle='#c3a6ff'; x.beginPath(); x.moveTo(27,52); x.lineTo(73,52); x.lineTo(87,82); x.lineTo(13,82); x.fill();
+      const a=time*1.6, ex=Math.cos(a)*30, ey=Math.sin(a)*13, back=Math.sin(a)<0; const bar=()=>{ x.lineCap='round'; x.strokeStyle='#fff'; x.lineWidth=6; x.beginPath(); x.moveTo(50-ex,63-ey); x.lineTo(50+ex,63+ey); x.stroke(); x.strokeStyle='#ff3d4a'; x.lineWidth=6; x.lineCap='butt'; x.setLineDash([7,7]); x.beginPath(); x.moveTo(50-ex,63-ey); x.lineTo(50+ex,63+ey); x.stroke(); x.setLineDash([]); };
+      if(back) bar(); x.fillStyle='#7a4be0'; x.beginPath(); x.ellipse(50,64,6,8,0,0,7); x.fill(); if(!back) bar(); draw('robot-sevinc',50+34*Math.cos(a-1.1),60+14*Math.sin(a-1.1)-Math.abs(Math.sin(time*8))*4,26,0); break;
     }
     case 'trial': {
       // Araba rampadan uçar, suyun üstünden öbür rıhtıma iner; arkada konteynerler.

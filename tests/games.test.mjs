@@ -63,6 +63,7 @@ import * as Soar from '../src/engine/soar.js';
 import * as Dash from '../src/engine/dash.js';
 import * as Barrel from '../src/engine/barrel.js';
 import * as Trial from '../src/engine/trial.js';
+import * as Park from '../src/engine/park.js';
 import * as Hoop from '../src/engine/hoops.js';
 import * as Golf from '../src/engine/golf.js';
 import { BIRDS, Land, project } from '../src/engine/flight.js';
@@ -5847,12 +5848,42 @@ test('zorlu parkur: suya düşen can kaybeder ve son geçtiği engelden sürer; 
   const g = seeded(3, () => trialBot('klasik', 'dokun', { stop: g => g.t > 9 })), t = g.turned(720, 1280, {}); assert.equal(t.trial_.x, g.trial_.x); assert.equal(t.score, g.score);
   for (const l of LANGS) { const o = (await import(`../src/i18n/diller/${l}.js`)).default; assert.deepEqual(Object.keys(o.play.versions.trial), Object.keys(Trial.RULES), l); assert.ok(o.play.trialRush && o.play.trialCalm && o.play.touch.trial && o.games.trial); }
 });
+// Şişme parkur: yapay oyuncu saniyede birkaç kez en güvenli yolu seçer.
+const parkBot = (mode, by = 'dokun', { W = 1280, H = 720, secs = 600, full = false, stop = () => false } = {}) => {
+  const g = new Game('park', W, H, null, { touch: by !== 'el', mode }), t = new Touch(), hand = { id: 1, hs: 90 }, fist = on => handUp(on ? [1, 0, 0, 0, 0] : [1, 1, 1, 1, 1], 0, 0, 90); g.wait = 0; let p = { want: 0, go: true }; const R = Park.RULES[mode];
+  for (let i = 0; i < secs * 60 && !g.over && !stop(g); i++) {
+    const Q = g.park_; if (Q && !full && i % 8 === 0) p = Park.plan(Q, R, Q.me, Q.t); const k = p.want / (Park.HALF - .5);
+    if (by === 'el') { const X = W * (.5 + k * .30), h = fist(!p.go); Object.assign(hand, { c: { x: X, y: H * .5 }, l: h.map(q => ({ ...q, x: q.x + X, y: q.y + H * .5 })) }); g.update(1 / 60, [hand]); }
+    else { if (by === 'tuş') { const d = k - (g.parkPad?.x || 0); t.key('ArrowRight', p.go && d > .05, g); t.key('ArrowLeft', p.go && d < -.05, g); t.key('ArrowUp', p.go, g); } else { const x = W / 2 + k * Math.min(W, Math.min(W, H) * 1.6) * .36; t.release(1); if (p.go) t.press(1, x, H * .7); } g.update(1 / 60, t.hands(g, 1 / 60)); }
+  } return g;
+};
+test('şişme parkur: dikkatli oyuncu en az iki yıldız alır, durmadan koşan denize düşer, hiç oynamayan yarış kapanınca yanar', () => {
+  for (const s of [2, 5, 8]) { const g = seeded(s, () => parkBot('klasik', 'dokun', { secs: 150 })); assert.ok(g.score >= g.stars[1], `${s}: ${g.score}`); } let far = 0; for (const s of [2, 5, 8]) { const f = seeded(s, () => parkBot('klasik', 'dokun', { full: true, secs: 400 })); assert.ok(f.over, `${s} koş`); far += f.score; } assert.ok(far / 3 < 200, `koş: ${far / 3}`);
+  const n = new Game('park', 1280, 720, null, { touch: true }), t = new Touch(); n.wait = 0; seeded(4, () => { for (let i = 0; i < 60 * 400 && !n.over; i++) n.update(1 / 60, t.hands(n, 1 / 60)); }); assert.ok(n.over && n.score === 0); for (const mode of ['sure', 'sakin']) { const g = seeded(4, () => parkBot(mode)); assert.ok(g.over && g.t > 85 && g.score >= g.stars[1], `${mode}: ${g.score}`); }
+});
+test('şişme parkur: el, dokunma ve tuşla her ekranda oynanır, robot görünür yerde kalır', () => {
+  let s = 611; for (const by of ['el', 'dokun', 'tuş']) for (const [W, H] of [[1280, 720], [720, 1280], [360, 740]]) for (const mode of Object.keys(Park.RULES)) { const g = seeded(s++, () => parkBot(mode, by, { W, H, secs: 30 })), Q = g.park_; assert.ok(g.score >= 12, `${mode} ${by} ${W}: ${g.score}`); for (const b of [Q.me, ...Q.foes]) for (const k of ['x', 'y', 'n', 'vx', 'vy', 'vn']) assert.ok(Number.isFinite(b[k]), k); if (Q.me.wet) continue; Q.look = { x: Q.me.x * .6, n: Q.me.n }; const p = g.parkPoint(Q.me.x, Q.me.n, 1); assert.ok(p.x > 0 && p.x < W && p.y > 0 && p.y < H, `${mode} ${by} ${W}`); }
+});
+test('şişme parkur: her parkur kurallı kurulur, her engel geçilebilir, Sakin sürümde denize düşülmez', () => {
+  const seen = new Set(); for (const mode of Object.keys(Park.RULES)) { const R = Park.RULES[mode]; for (let s = 0; s < 40; s++) for (const level of [0, 2, 6, 12]) { const { course, end } = Park.lay(s * 7, level, R); course.forEach((o, i) => { seen.add(o.kind); if (i) { assert.ok(o.n >= course[i - 1].n + course[i - 1].L + Park.REST - 1e-9); assert.notEqual(o.kind, course[i - 1].kind); } if (mode === 'sakin') assert.ok(!Park.KINDS[o.kind].sea); }); assert.ok(end > course.at(-1).n + course.at(-1).L); } } assert.deepEqual([...seen].sort(), Object.keys(Park.KINDS).sort());
+  // En hızlı parkurda bile yapay oyuncu her engeli geçer.
+  const R = Park.RULES.klasik, pass = {}; for (const s of [3, 21, 47, 80, 112]) { const g = seeded(s, () => { const g = new Game('park', 1280, 720, null, { touch: true }); g.wait = 0; g.update(1 / 60, []); g.park_.seed = s; g.park_.level = 9; g.parkRace(g.park_); g.park_.foes.length = 0; return g; }), Q = g.park_; g.lives = 99; for (const o of Q.course) { const b = Q.me; Object.assign(b, { x: 0, n: o.n - 2, y: 0, vx: 0, vn: 0, vy: 0, inv: 0, down: 0, fell: false }); let ok = false; for (let i = 0, p; i < 60 * 25 && !b.fell; i++) { if (i % 8 === 0) p = Park.plan(Q, R, b, Q.t); Park.stride(Q, R, b, Q.t += 1 / 60, 1 / 60, p.want, p.go); if (b.n > o.n + o.L) { ok = true; break; } } (pass[o.kind] ||= []).push(ok); } }
+  for (const k in pass) assert.ok(pass[k].filter(Boolean).length >= pass[k].length * .6, `${k}: ${pass[k]}`);
+  for (const s of [1, 2, 3]) assert.equal(seeded(s, () => parkBot('sakin', 'dokun', { full: true })).park_.fell, 0);
+});
+test('şişme parkur: düşen bir can verir ve engelin önünden sürer, bitişte sıraya göre puan gelir, dönünce kaldığı yerden sürer, yazıları on dilde var', async () => {
+  const make = mode => seeded(6, () => { const g = new Game('park', 1280, 720, null, { touch: true, mode }); g.wait = 0; g.update(1 / 60, []); return g; }), go = (g, n) => seeded(6, () => { for (let i = 0; i < n; i++) g.update(1 / 60, []); });
+  { const g = make('klasik'), Q = g.park_, o = Q.course[2]; Object.assign(Q.me, { x: Park.HALF + 1.2, n: o.n - 2, y: 0 }); go(g, 40); assert.equal(g.lives, 2); assert.ok(Q.me.wet > 0); go(g, 90); assert.ok(Q.me.y === 0 && Q.me.n < o.n && Q.me.n > o.n - 4 && Math.abs(Q.me.x) < Park.HALF); }
+  { const g = make('klasik'), Q = g.park_; Object.assign(Q.me, { x: 0, n: Q.end - .5 }); g.parkPad = { x: 0, go: true }; const was = g.score; go(g, 30); assert.ok(Q.win > 0 && Q.place === 1 && g.score >= was + Park.PRIZE[0]); go(g, 200); assert.equal(Q.level, 1); assert.ok(Q.me.n < 10); }
+  const g = seeded(3, () => parkBot('klasik', 'dokun', { stop: g => g.t > 9 })), t = g.turned(720, 1280, {}); assert.equal(t.park_.me.n, g.park_.me.n); assert.equal(t.score, g.score);
+  for (const l of LANGS) { const o = (await import(`../src/i18n/diller/${l}.js`)).default; assert.deepEqual(Object.keys(o.play.versions.park), Object.keys(Park.RULES), l); assert.ok(o.play.parkRush && o.play.parkCalm && o.play.touch.park && o.games.park); }
+});
 test('hedef: puanın yanında sıradaki yıldız durur, bölümün hedefi varsa o yazar', () => {
   const g = new Game('penalty', 1280, 720, null, { touch: true }), S = g.mode.stars; assert.equal(g.aimStar().need, S[0]); g.score = S[0]; assert.equal(g.aimStar().need, S[1]); g.score = S[2]; assert.equal(g.aimStar().need, null); g.score = 3; g.target = 12; assert.equal(g.aimStar().need, 12); g.score = 12; assert.equal(g.aimStar().need, null);
   for (const d of GAMES) { if (d.free || d.held || d.bare || d.goal === false || !d.modes?.[0]?.stars) continue; const a = new Game(d.id, 390, 844, null, { touch: true }).aimStar(); assert.ok(a?.need > 0, d.id); }
 });
 test('yakalanma sahnesi: can bitince oynar ve sonra oyun biter; üç boyut yoksa ya da can varsa oynamaz', () => {
-  const own = GAMES.filter(d => d.ownEnd && !d.wild).map(d => d.id); for (const id of ['runner', 'copter', 'isles', 'hedge', 'strider', 'hopper', 'helix', 'climber', 'meteor', 'swing', 'jetpack', 'rhythm', 'leap', 'hoops', 'penalty', 'sled', 'soar', 'dash', 'barrel', 'trial']) {
+  const own = GAMES.filter(d => d.ownEnd && !d.wild).map(d => d.id); for (const id of ['runner', 'copter', 'isles', 'hedge', 'strider', 'hopper', 'helix', 'climber', 'meteor', 'swing', 'jetpack', 'rhythm', 'leap', 'hoops', 'penalty', 'sled', 'soar', 'dash', 'barrel', 'trial', 'park']) {
     assert.ok(own.includes(id), id); const run = scene => { const g = new Game(id, 1280, 720, null, { touch: true }); g.wait = 0; if (scene) g.view = { scene: { shoot() {}, point: () => ({ x: 0, y: 0, s: 1 }) } }; g.lives = 1; g.lose(.9); let n = 0; while (!g.over && n < 900) { g.update(1 / 60, []); n++; } return [g, n / 60]; };
     const [a, long] = run(true), [b, short] = run(false); assert.ok(a.over && a.caught_ > 4, id); assert.ok(long > 5 && long < 5.4, `${id} ${long}`); assert.ok(b.over && !b.caught_ && short < 1.1, `${id} ${short}`);
     const t = a.turned(720, 1280, {}); assert.equal(t.caught_, a.caught_); } const c = new Game('hoops', 1280, 720, null, { touch: true, mode: 'sure' }); assert.equal(c.canCatch(), false);
