@@ -33,6 +33,7 @@ import { drawPlanet } from '../engine/merge.js';
 import { drawCell, drawVine } from '../engine/vines.js';
 import { drawBloom, drawHose, drawTap } from '../engine/hoses.js';
 import { drawHog, drawNum, drawPile } from '../engine/hogs.js';
+import { drawLantern } from '../engine/lantern.js';
 import { drawTruck } from '../engine/depot.js';
 import { MINIS, drawMini } from '../engine/snake.js';
 import { drawCube } from '../engine/cubes.js';
@@ -77,6 +78,7 @@ export const scenes = {
   cubes: ['#4f9fdc','#173a78','robot-tamam robot-sevinc'],
   harvest: ['#f0a63c','#7c3a1a','elma limon üzüm karpuz hasat robot-sevinc robot-merhaba'],
   four: ['#6fb6e8','#2f7a45','robot-sevinc robot-merhaba'],
+  lantern: ['#5a6fd0','#141a52','robot-sevinc robot-merhaba'],
   hogs: ['#ffc27a','#b4602a','robot-sevinc robot-merhaba'],
   hoses: ['#8fd46a','#4f9f4a','robot-sevinc robot-merhaba'],
   vines: ['#6cc0f0','#8fd46a','robot-sevinc robot-merhaba'],
@@ -616,6 +618,10 @@ export function paint(ctx, id, time, target) {
       const c=time%6, turn=Math.sin(time*1.05), glide=c>2.2, w=Math.sin(time*8), key=glide?'kanat-duz':w>.45?'kanat-ust':w<-.45?'kanat-alt':'kanat-duz', fall=glide?Math.sin((c-2.2)/3.8*Math.PI):0;
       x.save(); x.translate(50-turn*7,30-fall*5); x.rotate(-turn*.12); const s=132+fall*16; x.drawImage(sprite('kus-vadi'),-s/2,-s*.42,s,s); x.restore();
       draw(key,50+turn*13,38+fall*4-(glide?0:w*2),64+fall*6,turn*.34); break;
+    }
+    case 'lantern': {
+      // Fenerler sırayla yanar, sonunda hepsi altın olur.
+      const t=time%4.2, A=[1,0,2]; [0,1,2].forEach(i=>{ const X=20+i*30, a=Math.min(1,Math.max(0,(t-.5-i*.3)*4)), b=Math.min(1,Math.max(0,(t-2.2-i*.25)*4)); drawLantern(x,X,30-(b>=1?Math.abs(Math.sin((t-i*.25)*5))*3:0),28,b>0?2:a>0?A[i]:null,b>0?'ABC'[i]:'BKC'[i],b>0?b:a); }); draw(t>3?'robot-sevinc':'robot-merhaba',50,79,34); break;
     }
     case 'hogs': {
       // Yapraklar dağılır, altından sayı ve uyuyan kirpi çıkar.
