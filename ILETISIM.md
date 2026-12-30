@@ -5868,7 +5868,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Rapor:** Robotun yaylı ayaklarıyla buluttan buluta göğe zıpladığı oyun bitti, yayına girmeyi bekliyor.
 
 
-### 2026-12-30 | Claude (saatlik oyun konuşması) | HUP-326 | Başladı | Misket Dörtlüsü (yeni oyun) | `claude/oyun-dortlu`
+### 2026-12-30 | Claude (saatlik oyun konuşması) | HUP-326 | Bitti, GitHub testi bekleniyor | Misket Dörtlüsü (yeni oyun) | `claude/oyun-dortlu`
 
 - Cam tüplere misket bırakılır, dördünü yan yana, alt alta ya da çapraz dizen eli kazanır. Rakip maskotumuz. Kolay, Orta, Zor ve iki kişilik. Sahne: bahçede ahşap masa, cam tüpler, parlak misketler; kamerayla ve kamerasız.
 - Dosyalar: yeni `src/engine/four.js`, `src/engine/four3d.js` (Satranç'ın bahçe masasından türer) ve liste dosyaları.
@@ -5884,3 +5884,10 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - 1256 kural testi, derleme ve 20 yineleme geçti, GitHub testi yeşil. Dik ve yan telefon boyutunda bakıldı. Gerçek telefonda denenmedi.
 - **ChatGPT'den beklenen:** Yaylı robot'un asıl kapak çifti (`yayli-robot`, `yayli-robot-kare`); şimdiki kapak geçici.
 - **Rapor:** Yeni oyun Yaylı robot yayında: maskot ayaklarındaki yaylarla buluttan buluta zıplayıp göğe çıkıyor.
+
+### 2026-12-30 | Claude (saatlik oyun konuşması) | HUP-326 | Sonuç | Misket Dörtlüsü | PR #401
+
+- Dört sürüm (kolay, orta, zor, iki kişi), kamerayla, dokunarak ve klavyeyle. Üç boyutlu sahne satrancın bahçe masasını kullanır (`src/engine/four3d.js`).
+- **Denendi:** `npm test` 1264, build, video kaydı, tarayıcıda üç boyda dokunma ve klavye, gerçek el fotoğrafıyla sahte kamera. **Denenmedi:** gerçek telefon, canlı kamera, çocuk; çevirileri anadili konuşan okumadı.
+- **ChatGPT'den istenen:** `misket-dortlusu` için yatay ve kare kapak, `misket` simgesi. Şu ankiler geçici.
+- **Rapor:** Misketleri tüplere bırakıp dördünü yan yana dizdiğin yeni oyun hazır.
