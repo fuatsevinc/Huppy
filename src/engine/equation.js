@@ -55,7 +55,7 @@ Object.assign(Game.prototype, {
   equationDraw(x) {
     const Q = this.equation_; if (!Q || this.over) return; const { U, W, H } = this, P = this.equationPlace(), t = this.clock, cam = !this.touch, won = Q.phase === 'won';
     const txt = (s, X, Y, z, c, max = 0, line = 0, align = 'center') => { x.font = `800 ${z}px ${FONT}`; if (max) { const m = x.measureText(s).width || 1; if (m > max) x.font = `800 ${z * max / m}px ${FONT}`; } x.textAlign = align; x.textBaseline = 'middle'; if (line) { x.strokeStyle = INK; x.lineWidth = z * line; x.strokeText(s, X, Y); } x.fillStyle = c; x.fillText(s, X, Y); };
-    x.save(); x.lineCap = x.lineJoin = 'round'; if (!cam) { const g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#e8604c'); g.addColorStop(1, '#6a1f5e'); x.fillStyle = g; x.fillRect(0, 0, W, H); }
+    x.save(); x.lineCap = x.lineJoin = 'round'; if (!cam && !this.view?.fon) { const g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#e8604c'); g.addColorStop(1, '#6a1f5e'); x.fillStyle = g; x.fillRect(0, 0, W, H); }
     this.handsBehind?.(x);   // gerçek el kartların arkasında kalır
     const hint = this.equationHint(); Q.terms.forEach((m, i) => {
       const c = P.terms[i], pop = Q.pops[i] < .25 ? 1 + .06 * Math.sin(Q.pops[i] / .25 * Math.PI) : 1; x.save(); x.translate(c.x, c.y); x.scale(pop, pop); x.beginPath(); x.roundRect(-c.w / 2, -c.h / 2, c.w, c.h, Math.min(c.w, c.h) * .12); x.fillStyle = won ? cam ? '#d8ffe0e0' : '#d8ffe0' : cam ? '#fff6e6d0' : '#fff6e6'; x.fill(); x.strokeStyle = won ? '#2fbf5b' : INK; x.lineWidth = U * .008; x.stroke();

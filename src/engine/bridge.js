@@ -70,7 +70,7 @@ Object.assign(Game.prototype, {
   bridgeDraw(x) {
     const Q = this.bridge_; if (!Q || this.over) return; const { U, W, H } = this, P = this.bridgePlace(), { u } = P, t = this.clock, cam = !this.touch, plan_ = Q.phase === 'plan', { n, nodes } = Q.p, sea = P.y + (this.bridgeSea() + .12) * u, left = Q.L.most - Q.on.length;
     const label = (s, X, Y, z, w, c = '#fff') => { x.font = `700 ${z}px ${FONT}`; const m = x.measureText(s).width || 1; if (m > w) x.font = `700 ${z * w / m}px ${FONT}`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.strokeStyle = INK; x.lineWidth = z * .22; x.strokeText(s, X, Y); x.fillStyle = c; x.fillText(s, X, Y); };
-    x.save(); x.lineCap = x.lineJoin = 'round'; if (!cam) { const g = x.createLinearGradient(0, 0, 0, sea); g.addColorStop(0, '#49aef0'); g.addColorStop(1, '#ffe9c4'); x.fillStyle = g; x.fillRect(0, 0, W, H); }
+    x.save(); x.lineCap = x.lineJoin = 'round'; if (!cam && !this.view?.fon) { const g = x.createLinearGradient(0, 0, 0, sea); g.addColorStop(0, '#49aef0'); g.addColorStop(1, '#ffe9c4'); x.fillStyle = g; x.fillRect(0, 0, W, H); }
     this.handsBehind?.(x);   // gerçek el köprünün arkasında kalır
     river(x, { l: P.x, r: P.x + n * u, y: P.y, sea, W, H, U, t, cam }); for (const p of nodes) if (p.pier) { const a = this.bridgeAt(p, P); x.beginPath(); x.roundRect(a.x - u * .14, a.y, u * .28, H - a.y, u * .05); x.fillStyle = '#9a8fb0'; x.fill(); x.strokeStyle = INK; x.lineWidth = U * .006; x.stroke(); }
     const where = Q.fall ? Q.fall.pts : nodes.map((p, i) => ({ x: p.x + Q.bend[i].x, y: p.y + Q.bend[i].y })), at = where.map(p => this.bridgeAt(p, P)), ride = Q.phase === 'ride' || Q.phase === 'won';
