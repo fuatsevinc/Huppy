@@ -8,7 +8,7 @@ export const LOOT = ['s-kabuk', 's-istiridye', 's-yildiz', 's-sandik', 's-tac', 
 // n: hazine, want: karttaki, fish: hazine başına balık, hide: kart kaç saniye sonra kapanır
 export const ROUNDS = 8, DIVE = { koy: { n: 6, want: 2, fish: .6 }, suru: { n: 8, want: 3, fish: 1.6 }, liste: { n: 10, want: 3, fish: 1, hide: 4 } };
 const STARS = [10, 17, 22], HOLD = .5, FLEE = 2.6;
-GAMES.push({ id: 'sea', icon: 'hazine', art: [...LOOT, ...FISH, 'robot-merhaba', 'robot-sevinc', 'robot-dusun', 'robot-uyku', 'robot-tamam'], behind: true, modes: Object.keys(DIVE).map(id => ({ id, stars: STARS })) });
+GAMES.push({ id: 'sea', icon: 'hazine', art: [...LOOT, ...FISH, 'robot-merhaba', 'robot-sevinc', 'robot-dusun', 'robot-uyku', 'robot-tamam'], behind: true, load: root => import('./sea3d.js').then(m => m.open(root)), modes: Object.keys(DIVE).map(id => ({ id, stars: STARS })) });
 SPRITES.push('hazine');
 
 // Sekiz dalış: { loot: yerlerdeki hazineler, want: aranan hazineler }. Aynı hazine art arda iki dalışta aranmaz, hepsi sırayla aranır.
@@ -74,9 +74,21 @@ Object.assign(Game.prototype, {
   },
 
   // ---- çizim
+  // Üç boyutlu deniz (sea3d.js): yerler ve kurallar aynıdır, yalnızca çizim değişir. Karta aynı hazinelerin resmi konur.
+  seaDeep(x, scene, P) {
+    const S = this.sea_, { U, W, H } = this, t = this.clock, now = performance.now(), dt = Math.min(.1, (now - (this.seaLast || now)) / 1000), cam = !this.touch, ok = !!S.won; this.seaLast = now;
+    if (cam) { x.globalAlpha = .4; const g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#1fa6d6'); g.addColorStop(1, '#06305f'); x.fillStyle = g; x.fillRect(0, 0, W, H); x.globalAlpha = 1; }
+    const loot = S.loot.flatMap((name, i) => {
+      const a = this.seaAt(i), at = S.got.get(i), pop = clamp((S.t - i * .05) / .3, 0, 1), wag = S.nope[i] < .5 ? Math.sin(S.nope[i] * 38) * (1 - S.nope[i] * 2) * a.r * .16 : 0;
+      if (at !== undefined) { const q = clamp((S.t - at) / .6, 0, 1), slot = this.seaSlot(S.want.indexOf(name)); return q < 1 ? [{ name, x: a.x + (slot.x - a.x) * q, y: a.y + (slot.y - a.y) * q - Math.sin(q * Math.PI) * U * .08, r: a.r * (1 - q) + slot.s * .5 * q, turn: q * TAU, glow: 0, a: 1, free: true }] : []; }
+      return [{ name, x: a.x + wag, y: a.y + Math.sin(t * 1.4 + i * 1.9) * a.r * .05, r: a.r, glow: S.glow?.i === i ? 1 : 0, a: pop }];
+    });
+    const b = P.bot; scene.draw(x, { W, H, U, cam, t, dt, loot, fish: S.fish.map(f => ({ kind: f.kind, x: f.x, y: f.y, s: P.r * 2.5, dir: f.dir, fast: f.scared > 0, seed: f.seed })), bot: { x: b.x, y: b.y, s: b.s, mood: ok ? 'sevinc' : S.no < 1.2 ? 'dusun' : S.idle > 25 ? 'uyku' : 'mutlu', jump: ok ? Math.abs(Math.sin(t * 8)) * .1 : 0 }, between: () => this.handsBehind?.(x) });
+    S.loot.forEach((_, i) => { if (S.hold[i] <= .03) return; const a = this.seaAt(i); x.beginPath(); x.arc(a.x, a.y, a.r * 1.08, -TAU / 4, -TAU / 4 + TAU * clamp(S.hold[i] / HOLD, 0, 1)); x.strokeStyle = '#ffcb2e'; x.lineWidth = U * .014; x.stroke(); });
+  },
   seaDraw(x) {
     const S = this.sea_; if (!S || this.over) return; const { U, W, H } = this, P = this.seaPlace(), t = this.clock, cam = !this.touch, ok = !!S.won, fin = (f, w = U * .008) => { x.fillStyle = f; x.fill(); x.strokeStyle = INK; x.lineWidth = w; x.stroke(); }, pic = (k, X, Y, s, a = 0) => { x.save(); x.translate(X, Y); x.rotate(a); x.drawImage(sticker(k), -s / 2, -s / 2, s, s); x.restore(); };
-    x.save(); x.lineCap = x.lineJoin = 'round';
+    x.save(); x.lineCap = x.lineJoin = 'round'; const scene = this.view?.scene; if (scene) this.seaDeep(x, scene, P); else {
     // Deniz: kamerada görüntünün üstünde mavi bir örtü, kamerasızda tam deniz.
     x.globalAlpha = cam ? .42 : 1; const g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#2fc3f0'); g.addColorStop(.6, '#1277d6'); g.addColorStop(1, '#0b3f9c'); x.fillStyle = g; x.fillRect(0, 0, W, H); x.globalAlpha = 1;
     x.fillStyle = '#ffffff14'; for (let i = 0; i < 5; i++) { const u = W * (.1 + i * .2) + Math.sin(t * .3 + i) * U * .06; x.beginPath(); x.moveTo(u, 0); x.lineTo(u + U * .1, 0); x.lineTo(u - U * .1, H); x.lineTo(u - U * .34, H); x.fill(); }
@@ -92,12 +104,13 @@ Object.assign(Game.prototype, {
       if (S.hold[i] > .03) { x.beginPath(); x.arc(a.x, a.y + bob, a.r * 1.08, -TAU / 4, -TAU / 4 + TAU * clamp(S.hold[i] / HOLD, 0, 1)); x.strokeStyle = '#ffcb2e'; x.lineWidth = U * .014; x.stroke(); }
     });
     for (const f of S.fish) { const s = P.r * 3, beat = f.scared > 0 ? 22 : 6; x.save(); x.translate(f.x, f.y); x.scale(-f.dir, 1); x.rotate(Math.sin(t * beat + f.seed) * .07); x.scale(1 + Math.sin(t * beat + f.seed) * .04, 1); x.drawImage(sticker(f.kind), -s / 2, -s / 2, s, s); x.restore(); }
+    }
     // Kart: aranan hazineler. "liste" sürümünde bir süre sonra kapanır.
     const C = P.card, n = S.want.length, shut = S.peek <= 0 && !ok, cw = C.s * (n * 1.12 + .3); x.globalAlpha = cam ? .9 : 1; x.beginPath(); x.roundRect(C.x - cw / 2, C.y - C.s * .62, cw, C.s * 1.24, C.s * .24); fin(ok ? '#d9ffd0' : '#fff4d6', U * .009); x.globalAlpha = 1;
-    S.want.forEach((k, j) => { const q = this.seaSlot(j), i = S.loot.indexOf(k), at = S.got.get(i), got = at !== undefined && S.t - at > .55; if (shut && !got) { x.beginPath(); x.arc(q.x, q.y, C.s * .4, 0, TAU); x.fillStyle = '#e7d3a1'; x.fill(); mark(x, '?', q.x, q.y, C.s * .6, '#a5823a'); return; } if (!got && at === undefined || got) pic(k, q.x, q.y, q.s); if (got) { const u = q.x + C.s * .34, v = q.y + C.s * .3, r = C.s * .19; x.beginPath(); x.arc(u, v, r, 0, TAU); fin('#3ed35c', U * .005); x.beginPath(); x.moveTo(u - r * .45, v); x.lineTo(u - r * .1, v + r * .38); x.lineTo(u + r * .5, v - r * .38); x.strokeStyle = '#fff'; x.lineWidth = r * .32; x.stroke(); } });
+    S.want.forEach((k, j) => { const q = this.seaSlot(j), i = S.loot.indexOf(k), at = S.got.get(i), got = at !== undefined && S.t - at > .55; if (shut && !got) { x.beginPath(); x.arc(q.x, q.y, C.s * .4, 0, TAU); x.fillStyle = '#e7d3a1'; x.fill(); mark(x, '?', q.x, q.y, C.s * .6, '#a5823a'); return; } if (at === undefined || got) { if (scene) x.drawImage(scene.icon(k), q.x - q.s * .5, q.y - q.s * .5, q.s, q.s); else pic(k, q.x, q.y, q.s); } if (got) { const u = q.x + C.s * .34, v = q.y + C.s * .3, r = C.s * .19; x.beginPath(); x.arc(u, v, r, 0, TAU); fin('#3ed35c', U * .005); x.beginPath(); x.moveTo(u - r * .45, v); x.lineTo(u - r * .1, v + r * .38); x.lineTo(u + r * .5, v - r * .38); x.strokeStyle = '#fff'; x.lineWidth = r * .32; x.stroke(); } });
     if (S.peek > 0 && S.peek < 99 && !ok && S.got.size < n) { x.fillStyle = '#ffb31a'; x.beginPath(); x.roundRect(C.x - cw * .42, C.y + C.s * .5, cw * .84 * clamp(S.peek / DIVE.liste.hide, 0, 1), C.s * .06, C.s * .03); x.fill(); }
     for (let i = 0; i < ROUNDS; i++) { x.beginPath(); x.arc(P.chips.x + (i - (ROUNDS - 1) / 2) * U * .045, P.chips.y, U * .014, 0, TAU); fin(i < S.k || i === S.k && ok ? '#3ed35c' : i === S.k ? '#ffcb2e' : '#ffffff70', U * .005); }
-    const b = P.bot, mood = ok ? 'robot-sevinc' : S.no < 1.2 ? 'robot-dusun' : S.idle > 25 ? 'robot-uyku' : S.k === 0 && S.t < 2 ? 'robot-merhaba' : 'robot-tamam'; this.roomsBot(x, mood, b.x, b.y, b.s, { t, seed: 1, jump: ok ? Math.abs(Math.sin(t * 8)) * .1 : 0 });
+    const b = P.bot; if (!scene) { const mood = ok ? 'robot-sevinc' : S.no < 1.2 ? 'robot-dusun' : S.idle > 25 ? 'robot-uyku' : S.k === 0 && S.t < 2 ? 'robot-merhaba' : 'robot-tamam'; this.roomsBot(x, mood, b.x, b.y, b.s, { t, seed: 1, jump: ok ? Math.abs(Math.sin(t * 8)) * .1 : 0 }); }
     if (!ok) { const h = P.hint, r = h.r * (S.idle > 14 ? 1 + .08 * Math.sin(t * 6) : 1); x.beginPath(); x.arc(h.x, h.y, r, 0, TAU); fin('#fff'); mark(x, '?', h.x, h.y, r * 1.25, '#4b2fb8'); if (S.over > .05) { x.strokeStyle = '#ffcb2e'; x.lineWidth = U * .012; x.beginPath(); x.arc(h.x, h.y, r * 1.15, -TAU / 4, -TAU / 4 + TAU * clamp(S.over, 0, 1)); x.stroke(); } }
     x.restore();
   },
