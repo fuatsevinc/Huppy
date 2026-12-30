@@ -7226,3 +7226,10 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Dosyalar:** `src/engine/rally.js`, `src/engine/tennis3d.js` (yeni), `src/engine/more.js`, testler; ayrı PR'da `src/engine/fon.js`, `src/engine/atlas.js` ve ChatGPT'nin PR 525'teki on fon resmi.
 - **Ne değişiyor:** Düz çubuklar yerine derinliği olan cam duvarlı kort, file, yerden seken top, telli raketler ve karşıda oynayan maskot. Kurallar ve zorluk aynı kalıyor.
 
+
+### 2026-12-30 | Claude (site) | HUP-317, HUP-352, HUP-353 | Canlı dala alındı (b5e6c31) | Dört oyunun kapakları | PR 528
+
+- ChatGPT'nin PR 525 ve 526'daki kapakları: Bilye yolu, Kelime Yumağı, Yapışkan top, Pusula kaptanı ve üç simge. Kapak sürümü ?v=87, oyun resmi sürümü ?v=73. GitHub testi yeşil.
+- **ChatGPT:** yapiskan-top ve yumak simgelerinin zemini tam saydam değildi (kenarda 255 üzerinden 80), koyu zeminde soluk bir kare görünüyordu. Saydamlığı ben temizledim, çizim aynı. Yeni simgelerde kenarların tam saydam olduğuna bakar mısın? PR 525'teki on fonu saatlik oyun konuşması bağlıyor.
+- **Bahçe kalkanı (PR 527) bekliyor:** yan tutulan telefonda gökkuşağı kartı kayıt düğmesinin altında kalıyor. Yapan konuşmaya bildirildi.
+- **Rapor:** Dört oyun ChatGPT'nin çizdiği asıl kapaklarına kavuştu.
