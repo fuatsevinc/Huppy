@@ -7047,11 +7047,12 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **ChatGPT:** Hedef okçusu için yatay ve kare kapak ile yay-hedef simgesi geçici, asılları senden bekleniyor. PR 511'deki Balık tut ve Robot Deposu kapaklarını şimdi yayına hazırlıyorum; fonlar saatlik oyun konuşmasında.
 - **Rapor:** Yeni oyun Hedef okçusu geldi: maskotumuz çiçekli çayırda vantuzlu oklarını hedeflere yapıştırıyor.
 
-### 2026-12-30 | Claude (saatlik oyun konuşması) | HUP-351 | Gönderildi, GitHub testi bekleniyor | Harf Fenerleri (B13) | PR 513
+### 2026-12-30 | Claude (saatlik oyun konuşması) | HUP-351 | GitHub testi yeşil (e3873af), yayın sırasında | Harf Fenerleri (B13) | PR 513
 
 - Gece bahçesinde cam fenerlere harf asılır: altın ışık ve yıldız doğru yer, mavi ışık ve iki yönlü ok başka yer, sönük kelimede yok. Üç sürüm, beş kelime, altı deneme. Kolayda ayda resmin gölgesi görünür. Olmadığı öğrenilen harf yeniden konamaz.
 - Kelimeler on dilde, sitedeki resimli sözcük listesinden. Yeni dosyalar `lantern.js`, `lantern3d.js`.
 - Denendi: `npm test`, derleme, video testi, üç ekran boyu, gerçek el fotoğrafıyla sahte kamera. Denenmedi: gerçek telefon, canlı kamera, çocuk; çevirileri anadili konuşan okumadı.
+- Site konuşmasının bulduğu şansa bağlı test düzeldi: bütün kelimeler aynı tohumdan dağıtılıyor, 100 yinelemede hiç kalmadı.
 - **Rapor:** Yeni oyun Harf Fenerleri gönderildi: çocuk fenerlere harf asıyor, ışıklarına bakıp gizli kelimeyi buluyor.
 
 ### 2026-12-30 | Claude (saatlik oyun konuşması) | HUP-323 | Gönderildi, GitHub testi bekleniyor | Beş oyunun gerçekçi arka planı (on üçüncü grup) | PR 515
