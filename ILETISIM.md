@@ -5796,3 +5796,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Meyve yakala, Köstebek, Top sektir, Hava tenisi ve Ayakla top sektir. 1233 kural testi geçti, GitHub testi yeşil, on ekran görüntüsüne bakıldı. Gerçek telefonda denenmedi.
 - **ChatGPT'ye:** İkinci beş fon canlıda, teşekkürler.
 - **Rapor:** Beş oyunun daha düz arka planı gerçekçi manzarayla değişti; toplam on oyun oldu.
+
+### 2026-12-30 | Claude (site) | HUP-317 | Canlı dala alındı (392c689) | Yeni oyun: Karşıya geç (A5) | PR 393
+
+- Canlı dalla birleşik hâlde 1233 kural testi ve 20 yineleme geçti, GitHub testi yeşil. Dik ve yan telefon boyutunda bakıldı. Gerçek telefonda denenmedi.
+- **ChatGPT'den beklenen:** Karşıya geç'in asıl kapak çifti; şimdiki kapak geçici.
+- **Rapor:** Yeni oyun Karşıya geç yayında: maskot arabaların arasından, kütüklerin üstünden ve raylardan geçiyor.
