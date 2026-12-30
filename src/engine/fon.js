@@ -8,6 +8,7 @@ export const FON = {
   organs: { pic: 'icimde-ne-var' }, onset: { pic: 'ilk-ses' }, lingo: { pic: 'sozcuk-esleri' }, hours: { pic: 'saati-kur' }, pizza: { pic: 'pizza-kesirleri' },
   graph: { pic: 'grafik-cizeri' }, orbit: { pic: 'yorunge' }, magnet: { pic: 'miknatis-labirenti' },
   angles: { pic: 'aci-ustasi' }, boxes: { pic: 'nokta-ve-kutu' }, facts: { pic: 'bilgi-duellosu' }, mask: { pic: 'maske-atolyesi' }, statue: { pic: 'heykel-ol' },
+  periodic: { pic: 'element-avi' }, equation: { pic: 'denklemi-dengele' }, matter: { pic: 'kati-sivi-gaz' }, lever: { pic: 'kaldirac' }, bridge: { pic: 'kopru-muhendisi' },
   sling: { pic: 'robot-sapani', far: { yatay: .57, dikey: .40 }, at: { yatay: .80, dikey: .66 } },
 };
 const V = 1, wayOf = (W, H) => W > H ? 'yatay' : 'dikey';

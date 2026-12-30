@@ -72,9 +72,9 @@ Object.assign(Game.prototype, {
     const Q = this.lever_; if (!Q || this.over) return; const { U, W, H } = this, P = this.leverPlace(), t = this.clock, cam = !this.touch, { q } = Q, plan = Q.phase === 'plan', base = P.y + P.drop, fix = q.m ? 0 : Q.view, [l, r] = sides(q, Q.at), ok = !plan && !Q.way;
     const label = (s, X, Y, z, w, c = '#fff') => { x.font = `700 ${z}px ${FONT}`; const m = x.measureText(s).width || 1; if (m > w) x.font = `700 ${z * w / m}px ${FONT}`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.strokeStyle = INK; x.lineWidth = z * .22; x.lineJoin = 'round'; x.strokeText(s, X, Y); x.fillStyle = c; x.fillText(s, X, Y); };
     x.save(); x.lineCap = x.lineJoin = 'round';
-    if (!cam) { const g = x.createLinearGradient(0, 0, 0, base); g.addColorStop(0, '#57b9f0'); g.addColorStop(1, '#fff1cf'); x.fillStyle = g; x.fillRect(0, 0, W, H); x.fillStyle = '#9ad97a'; for (let i = 0; i < 6; i++) { x.beginPath(); x.arc(W * i / 5, base + U * .03, W * .13, 0, TAU); x.fill(); } }
+    if (!cam && !this.view?.fon) { const g = x.createLinearGradient(0, 0, 0, base); g.addColorStop(0, '#57b9f0'); g.addColorStop(1, '#fff1cf'); x.fillStyle = g; x.fillRect(0, 0, W, H); x.fillStyle = '#9ad97a'; for (let i = 0; i < 6; i++) { x.beginPath(); x.arc(W * i / 5, base + U * .03, W * .13, 0, TAU); x.fill(); } }
     this.handsBehind?.(x);   // gerçek el tahtanın ve yüklerin arkasında kalır
-    x.fillStyle = cam ? '#58b04ab0' : '#58b04a'; x.fillRect(0, base, W, H - base); x.strokeStyle = '#2f7d31'; x.lineWidth = U * .008; x.beginPath(); x.moveTo(0, base); x.lineTo(W, base); x.stroke();
+    if (this.view?.fon) { x.fillStyle = '#1d4a1a50'; x.beginPath(); x.ellipse(W / 2, base, W * .48, U * .03, 0, 0, TAU); x.fill(); } else { x.fillStyle = cam ? '#58b04ab0' : '#58b04a'; x.fillRect(0, base, W, H - base); x.strokeStyle = '#2f7d31'; x.lineWidth = U * .008; x.beginPath(); x.moveTo(0, base); x.lineTo(W, base); x.stroke(); }
     const top = P.y + P.thick, fx = P.x + fix * P.u, glow = plan && !q.m;
     // Takozlar yalnızca düşünürken durur.
     if (plan) for (const d of [-1, 1]) { const X = P.x + d * ARM * P.u; x.beginPath(); x.roundRect(X - P.u * .16, top, P.u * .32, base - top, P.u * .06); x.fillStyle = '#c9b7ff'; x.fill(); x.strokeStyle = INK; x.lineWidth = U * .006; x.stroke(); }

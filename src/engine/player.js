@@ -113,6 +113,7 @@ import './golf.js';
 import './penalty.js';
 import './sled.js';
 import './soar.js';
+import './dash.js';
 import './sling.js';
 import './balloons.js';
 import './rain.js';
