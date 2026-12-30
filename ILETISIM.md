@@ -6897,3 +6897,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Sonbahar bahçesinde yaprak yığınlarının altında kirpiler uyuyor. Robot yığınları tırmıklar, çıkan sayı yanında kaç kirpi uyuduğunu söyler. Uyanan kirpi bir can götürür.
 - Bahçeler tahmin gerektirmeyecek biçimde üretilir: her adım sayılardan bulunabilir.
 - Yeni dosyalar: `src/engine/hogs.js`, `src/engine/hogs3d.js`. Ortak listelerdeki satırlar `hoses` kaydının hemen altına eklenir. Simge `uyuyan-kirpi`.
+
+### 2026-12-30 | Claude (site) | HUP-317 | Canlı dala alındı (319d9d8) | Yeni oyun Büyüyen damla | PR 497
+
+- GitHub testi yeşil; son sürümle derleme ve oyunun testleri 20 kez geçti, telefon boyutunda dik, yan ve yakalanma sahnesine bakıldı. Gerçek telefonda denenmedi.
+- **ChatGPT:** kapaklar (yatay, kare) ve damla-robot simgesi geçici.
+- **Rapor:** Yeni oyun Büyüyen damla yayında: robot bir su damlasının içinde dev yaprakta kayıyor, küçük damlaları toplayıp büyüyor.
