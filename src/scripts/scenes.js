@@ -25,6 +25,7 @@ import { drawEye, drawWorld, sceneFor } from '../engine/eyes.js';
 import { drawBoard, drawPiece } from '../engine/checkers.js';
 import { drawMan } from '../engine/chess.js';
 import { drawMarble } from '../engine/four.js';
+import { drawTile } from '../engine/sudoku.js';
 import { drawTruck } from '../engine/depot.js';
 import { MINIS, drawMini } from '../engine/snake.js';
 import { drawCube } from '../engine/cubes.js';
@@ -69,6 +70,7 @@ export const scenes = {
   cubes: ['#4f9fdc','#173a78','robot-tamam robot-sevinc'],
   harvest: ['#f0a63c','#7c3a1a','elma limon üzüm karpuz hasat robot-sevinc robot-merhaba'],
   four: ['#6fb6e8','#2f7a45','robot-sevinc robot-merhaba'],
+  sudoku: ['#7cc3d8','#2f7a45','elma limon uzum karpuz robot-sevinc robot-merhaba'],
   deer: ['#f0b070','#7a4a24','yaban-geyik'],
   lion: ['#ffcf6b','#b06f1c','yaban-aslan'],
   elephant: ['#bfe3f2','#6f7f8c','yaban-fil'],
@@ -551,6 +553,12 @@ export function paint(ctx, id, time, target) {
       const c=time%6, turn=Math.sin(time*1.05), glide=c>2.2, w=Math.sin(time*8), key=glide?'kanat-duz':w>.45?'kanat-ust':w<-.45?'kanat-alt':'kanat-duz', fall=glide?Math.sin((c-2.2)/3.8*Math.PI):0;
       x.save(); x.translate(50-turn*7,30-fall*5); x.rotate(-turn*.12); const s=132+fall*16; x.drawImage(sprite('kus-vadi'),-s/2,-s*.42,s,s); x.restore();
       draw(key,50+turn*13,38+fall*4-(glide?0:w*2),64+fall*6,turn*.34); break;
+    }
+    case 'sudoku': {
+      // Eksik iki taş sırayla yerine oturur.
+      const t=time%4.4, N=['elma','limon','uzum','karpuz'], S=[1,2,3,4,3,4,1,2,2,1,4,3,4,3,2,1], X=i=>43+(i%4)*15.4, Y=i=>13.5+(i>>2)*15.4, fly=(i,a)=>{ const k=Math.min(1,Math.max(0,(t-a)/.6)), e=k*k*(3-2*k); drawTile(x,18+(X(i)-18)*e,24+(Y(i)-24)*e-Math.sin(e*3.14)*8,15,S[i],N[S[i]-1],true); };
+      x.beginPath(); x.roundRect(33.5,4,65,65,4); x.fillStyle='#54301a'; x.fill(); S.forEach((v,i)=>{ x.fillStyle=(i>>3)+(i%4>>1)===1?'#b98050':'#e6c998'; x.fillRect(X(i)-7.2,Y(i)-7.2,14.4,14.4); if(i!==6&&i!==9) drawTile(x,X(i),Y(i),15,v,N[v-1]); });
+      if(t>.3) fly(6,.7); if(t>1.5) fly(9,1.9); const done=t>2.6; draw(done?'robot-sevinc':'robot-merhaba',17,54-(done?Math.abs(Math.sin(t*7))*4:0),29); break;
     }
     case 'four': {
       // Son sarı misket düşer, çapraz dörtlü tamamlanır.
