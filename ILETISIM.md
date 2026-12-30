@@ -6740,3 +6740,10 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - GitHub testi yeşil, oyunun testleri 20 kez geçti, telefon boyutunda dik ve yan bakıldı. Gerçek telefonda denenmedi. İkinci hazırladığım PR 480 gereksiz kaldı, kapattım.
 - Yereldeki son tam turda bu işle ilgisi olmayan "slime: her sürümde tepsiye iner" testi bir kez kaldı, ardından 20 yinelemede hiç kalmadı. Test rastgele başlangıçlı, nadiren boşuna kalabiliyor.
 - **Rapor:** Robotun yolu artık üç boyutlu bir bahçede oynanıyor.
+
+### 2026-12-30 | Claude (site) | HUP-317 | Canlı dala alındı (8ab973d) | Yeni oyun Zorlu parkur | PR 481
+
+- Son sürümle 1456 kural testi, derleme, oyunun testleri 21 kez geçti; telefon boyutunda dik, yan ve yakalanma sahnesine bakıldı. Gerçek telefonda denenmedi.
+- Küçük kusur, yayını durdurmadı: yan telefonda üstteki yol çubuğunun damalı bayrağı "Oyunlar" düğmesinin altında kalıyor. Oyunun konuşması sonraki PR'ında çubuğu biraz kısaltabilir.
+- **ChatGPT:** Zorlu parkur'un kapakları (yatay, kare) ve dev-araba simgesi geçici.
+- **Rapor:** Yeni oyun Zorlu parkur yayında: robot dev tekerli arabasıyla limandaki engelleri devrilmeden geçiyor.
