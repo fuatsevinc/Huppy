@@ -8,7 +8,7 @@ const clamp = (v, a, b) => Math.min(b, Math.max(a, v)), TAU = Math.PI * 2, STEP 
 export const BALL = .24, TOP = 3.05, WIDE = 2.3, FROM = { x: 0, y: 2.15, z: .45 }, FLY = 1.15, TUBE = .03, BOARD = { w: 1.8, y0: -.12, y1: 1.05, back: .16 };   // TOP: çemberin yüksekliği, WIDE: nişanın gidebildiği en uzak yan, FLY: havada kalma süresi, BOARD: çembere göre panya
 export const RULES = { klasik: { rim: .52, move: true, lives: true }, sure: { rim: .54, move: true }, sakin: { rim: .64, calm: true } };
 const FLAT = ['robot-merhaba', 'robot-sevinc'];
-GAMES.push({ id: 'hoops', icon: 'basketci', lives: 3, plain: true, load: root => import('./hoops3d.js').then(m => m.open(root)).catch(async e => { await loadSprites(root, FLAT); throw e; }), modes: [{ id: 'klasik', stars: [20, 60, 120] }, { id: 'sure', how: 'hoopsRush', def: { lives: 0, time: 90 }, stars: [30, 70, 120] }, { id: 'sakin', how: 'hoopsCalm', def: { lives: 0, time: 90, calm: true }, stars: [40, 80, 130] }] });
+GAMES.push({ id: 'hoops', icon: 'basketci', lives: 3, plain: true, load: root => import('./hoops3d.js').then(m => m.open(root)).catch(async e => { await loadSprites(root, FLAT); throw e; }), modes: [{ id: 'klasik', stars: [15, 50, 110] }, { id: 'sure', how: 'hoopsRush', def: { lives: 0, time: 90 }, stars: [30, 70, 120] }, { id: 'sakin', how: 'hoopsCalm', def: { lives: 0, time: 90, calm: true }, stars: [40, 80, 130] }] });
 SPRITES.push('basketci');
 
 // Çemberin t anındaki ortası. amp yana, lift yukarı aşağı kayma payıdır.
@@ -46,8 +46,8 @@ Object.assign(Game.prototype, {
     const span = this.hoopsSpan ? this.hoopsSpan(now) : this.touch ? .62 : .7, to = v => clamp((v - .5) / (span / 2) * WIDE, -WIDE, WIDE), key = pad?.dir || 0;
     if (Q.phase === 'hazir') {
       if (h) Q.x += (to(h.x) - Q.x) * (1 - Math.exp(-dt * 16)); Q.x = clamp(Q.x + key * dt * 2.2, -WIDE, WIDE); Q.power = pad?.held ? Math.min(1, pad.held / .5) : 0;
-      const a = Q.path[0], up = a ? a.y - h.y : 0, T_ = a ? Math.max(.04, Q.t - a.t) : 1;
-      if (Q.at > .2 && up > .14 && Q.path.length > 2) { Q.x = to(a.x * .6 + h.x * .4); this.hoopsThrow(Q, R, up / T_); } else if (pad?.go) { if (h || pad.tapX != null) Q.x = to(pad.tapX ?? h.x); this.hoopsThrow(Q, R, 0); }
+      const a = Q.path[0], up = a ? a.y - h.y : 0, m = [...Q.path].reverse().find(p => p.t <= Q.t - .05) || a;   // hız, itişten önceki duruş sayılmasın diye son 0,05 saniyeden ölçülür
+      if (Q.at > .2 && up > .14 && Q.path.length > 2) { Q.x = to(a.x * .6 + h.x * .4); this.hoopsThrow(Q, R, Math.max(.01, (m.y - h.y) / Math.max(.03, Q.t - m.t))); } else if (pad?.go) { if (h || pad.tapX != null) Q.x = to(pad.tapX ?? h.x); this.hoopsThrow(Q, R, 0); }
     }
     if (pad) { pad.go = 0; pad.tapX = null; }
     if (Q.phase === 'atis' && Q.at > .16) { Q.phase = 'hava'; Q.at = 0; this.say('whoosh', .9); }
