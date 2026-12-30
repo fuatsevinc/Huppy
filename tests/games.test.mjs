@@ -52,6 +52,7 @@ import * as Jet from '../src/engine/jetpack.js';
 import * as Beat from '../src/engine/rhythm.js';
 import * as Leap from '../src/engine/leap.js';
 import * as Bowl from '../src/engine/bowling.js';
+import * as Hoop from '../src/engine/hoops.js';
 import { BIRDS, Land, project } from '../src/engine/flight.js';
 import { codeOf as depotCode, DEPOT, FIRST as FIRST_DEPOT, GOODS, newOrder as depotOrder } from '../src/engine/depot.js';
 import { keyOf as chessKey, legal as chessLegal, make as chessMake, robotMove as chessRobot, start as chessStart, verdict as chessEnd } from '../src/engine/chess-rules.js';
@@ -5402,4 +5403,39 @@ test('blok bahçesi: kamerada çimdikle taşınır, kaybolan el parça almaz', (
 test('blok bahçesi: her ekrana sığar, on dilin yazıları tamdır', async () => {
   for (const touch of [true, false]) for (const mode of Object.keys(BLOCKS)) for (const [W, H] of [[1280, 720], [1280, 590], [960, 720], [640, 1280], [720, 1280], [640, 960], [768, 1024]]) { const { g } = blocksGame(mode, W, H, touch), P = g.blocksPlace(), T = P.tray, low = T.y + T.g / 2, name = `${mode} ${W}x${H} ${touch}`; assert.ok(P.x > 0 && P.x + P.w < W && T.x - 1.5 * T.g > 0 && T.x + 1.5 * T.g < W, name); assert.ok(low < (touch ? H : W > H ? H * .9 : H - g.U * .2), name + low); if (W > H) assert.ok(T.x - 1.5 * T.g > P.x + P.w, name); else assert.ok(T.y - T.g / 2 > P.y + P.w, name); assert.ok(P.w > g.U * .44, name); }
   for (const l of LANGS) { const o = (await import(`../src/i18n/diller/${l}.js`)).default; assert.equal(new Set(o.play.blocksWords).size, 13, l); assert.ok(o.play.blocksWords[3].includes('{n}'), l); assert.deepEqual(Object.keys(o.play.versions.blocks), Object.keys(BLOCKS), l); }
+});
+
+// Potaya at: yapay oyuncu potanın top varınca duracağı yere nişan alır, sonra eli yukarı iter; err birim olarak en çok sapması, by oynama biçimi.
+const hoopBot = (mode, by = 'dokun', { W = 1280, H = 720, err = .4, secs = 600, stop = () => false } = {}) => {
+  const g = new Game('hoops', W, H, null, { touch: by !== 'el', mode }), t = new Touch(), hand = { id: 1, hs: 90 }; g.wait = 0; let off = 0, y = .8, n = -1, down = false, x = .5;
+  for (let i = 0; i < secs * 60 && !g.over && !stop(g); i++) {
+    const Q = g.hoops_, ready = Q?.phase === 'hazir'; if (ready && n !== Q.n) { n = Q.n; off = (Math.random() + Math.random() - 1) * err; y = .8; } const goal = Q ? g.hoopsRing(Q, Q.t + Hoop.FLY + .2).x + off : 0, go = ready && Q.at > .6 && Q.slide >= 1;
+    if (by === 'tuş') { const d = ready ? goal - Q.x : 0; t.key('ArrowRight', d > .04, g); t.key('ArrowLeft', d < -.04, g); t.key(' ', go && Math.abs(d) <= .06 && !Q.power, g); g.update(1 / 60, t.hands(g, 1 / 60)); continue; }
+    if (y > .79) x = .5 + goal / Hoop.WIDE * (by === 'el' ? .7 : .62) / 2; y = go ? Math.max(.3, y - .035) : ready ? .8 : y; if (by === 'el') { g.update(1 / 60, [Object.assign(hand, { l: handUp([1, 1, 1, 1, 1], x * W, y * H, 90) })]); continue; }
+    if (ready && !down) { t.press(1, x * W, y * H); down = true; } else if (ready) t.move(1, x * W, y * H); else if (down) { t.release(1); down = false; } g.update(1 / 60, t.hands(g, 1 / 60));
+  }
+  return g;
+};
+test('potaya at: tam nişan girer, yandan geçen girmez, panyadan seken girebilir', () => {
+  const shot = (dx, off = 0, rim = .52, h = { x: .4, y: Hoop.TOP, z: 5 }) => { const b = Hoop.aim({ ...h, x: h.x + dx }, off), hits = []; for (let i = 0; i < 200; i++) { Hoop.fly(b, h, rim, 1 / 60, who => hits.push(who)); for (const k of ['x', 'y', 'z', 'vx', 'vy', 'vz']) assert.ok(Number.isFinite(b[k])); assert.ok(b.y >= Hoop.BALL - 1e-6); } return [!!b.in, !!b.rim, hits]; };
+  assert.deepEqual(shot(0).slice(0, 2), [true, false], 'tam nişan çembere değmeden girer'); assert.ok(shot(0)[2].includes('file')); for (const d of [-1, 1]) assert.equal(shot(d)[0], false); assert.ok([.02, .04, .06, .08, .10].some(o => { const r = shot(0, o); return r[0] && r[2].includes('panya'); }), 'panyadan giren atış var'); assert.equal(shot(.5)[0], false); assert.equal(shot(.3, 0, .64)[0], true, 'geniş çember affeder');
+});
+test('potaya at: iyi oynayan yıldız alır, kötü oynayanın oyunu biter, atmayan puan almaz', () => {
+  for (const s of [2, 5, 8]) { const g = seeded(s, () => hoopBot('klasik', 'dokun', { err: .55, secs: 1500 })); assert.ok(g.over, `${s}: kaçan toplar oyunu bitirir`); assert.ok(g.score >= g.stars[0], `${s}: ${g.score}`); const bad = seeded(s, () => hoopBot('klasik', 'dokun', { err: 3 })); assert.ok(bad.over && bad.score < bad.stars[1], bad.score); }
+  for (const mode of ['sure', 'sakin']) { const g = seeded(4, () => hoopBot(mode)); assert.ok(g.over && g.score >= g.stars[0], `${mode}: ${g.score}`); const none = new Game('hoops', 1280, 720, null, { touch: true, mode }), t = new Touch(); none.wait = 0; for (let i = 0; i < 60 * 95; i++) none.update(1 / 60, t.hands(none, 1 / 60)); assert.ok(none.over); assert.equal(none.score, 0); }
+});
+test('potaya at: elle, dokunarak ve tuşla, iki ekran yönünde oynanır', () => {
+  let s = 151; for (const by of ['el', 'dokun', 'tuş']) for (const [W, H] of [[1280, 720], [720, 1280]]) for (const mode of Object.keys(Hoop.RULES)) { const g = seeded(s++, () => hoopBot(mode, by, { W, H, secs: 40, err: .3 })); assert.ok(g.score >= 15, `${mode} ${by} ${W}: ${g.score}`); assert.ok(Math.abs(g.hoops_.x) <= Hoop.WIDE); }
+});
+test('potaya at: kısa dokunuş bir top atar, basılı kalan parmak yeniden atmaz, sakin duran el atmaz, sakin sürüm bitmez', () => {
+  const g = new Game('hoops', 1280, 720, null, { touch: true, mode: 'sure' }), t = new Touch(), run = n => { while (n--) g.update(1 / 60, t.hands(g, 1 / 60)); }; g.wait = 0; run(30); t.press(1, 640, 300); run(4); assert.equal(g.hoops_.phase, 'hazir'); t.release(1); run(2); assert.equal(g.hoops_.phase, 'atis'); run(20); t.press(2, 640, 300); run(200); assert.equal(g.score, 3, 'ortaya dokunuş tam girer'); assert.equal(g.hoops_.phase, 'hazir'); const n = g.hoops_.n; t.release(2); run(40); assert.equal(g.hoops_.n, n); assert.equal(g.hoops_.phase, 'hazir');
+  const h = new Game('hoops', 1280, 720, null, { mode: 'sure' }), hand = { id: 1, hs: 90 }; h.wait = 0; for (let i = 0; i < 600; i++) { const x = 640 + 200 * Math.sin(i / 30), y = 400 + 30 * Math.sin(i / 20); h.update(1 / 60, [Object.assign(hand, { l: handUp([1, 1, 1, 1, 1], x, y, 90) })]); } assert.equal(h.hoops_.n, 0); assert.equal(h.hoops_.phase, 'hazir');
+  const c = seeded(6, () => hoopBot('sakin', 'dokun', { err: 5, secs: 60 })); assert.ok(!c.over, 'sakin sürüm kaçırınca bitmez');
+});
+test('potaya at: pota hep erişilir yerdedir', () => {
+  for (const mode of Object.keys(Hoop.RULES)) seeded(9, () => { let h = null; for (let n = 0; n < 300; n++) { h = Hoop.place(n, Hoop.RULES[mode], h); for (let t = 0; t < 12; t += .5) { const r = Hoop.ring(h, t); assert.ok(Math.abs(r.x) <= Hoop.WIDE - .1, `${mode} ${n}: ${r.x}`); assert.ok(r.z >= 4.4 && r.z <= 6.1 && Math.abs(r.y - Hoop.TOP) < .3); } if (mode === 'sakin') assert.equal(h.amp, 0); } });
+});
+test('potaya at: ekran dönünce oyun sürer, on dilde yazıları vardır', async () => {
+  const g = seeded(3, () => hoopBot('klasik', 'dokun', { stop: g => g.t > 9 })), t = g.turned(720, 1280, {}); assert.equal(t.hoops_.made, g.hoops_.made); assert.equal(t.score, g.score);
+  for (const l of LANGS) { const o = (await import(`../src/i18n/diller/${l}.js`)).default; assert.deepEqual(Object.keys(o.play.versions.hoops), Object.keys(Hoop.RULES), l); assert.ok(o.play.hoopsRush && o.play.hoopsCalm && o.play.hoopsFire && o.play.touch.hoops && o.games.hoops); }
 });
