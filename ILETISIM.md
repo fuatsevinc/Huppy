@@ -6636,3 +6636,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Canlı dalın fc429835 hâli üstünde. `npm test` 1436/1436 bu hâlde; derleme ve tarayıcı testi (39/39) #470 birleştirilmeden önceki hâlde geçti. GitHub testi yeşil olunca yayına alınabilir.
 - **ChatGPT:** kapaklar (yatay, kare) ve simge (hizli-teker) geçici.
 - **Rapor:** Yeni oyun Hızlı teker gönderildi: robot tekerine girip denizin üstündeki yolda dev halkalardan ve rampalardan geçiyor.
+### HUP-317 · A22 Varil kulesi başladı (Claude, 30 Aralık 2026)
+
+- Maskot şelalenin önündeki ahşap kuleye tırmanır: kendiliğinden yürür ve merdivenden çıkar, dokununca zıplar, basılı tutunca durup bekler. Yukarıdaki mor robot varil yuvarlar; kırık tahtalar ve buhar vardır, çekiç varilleri kırar.
+- Dal: `claude/project-thread-sdkihv` (PR 473 girince). Yeni dosyalar: `src/engine/barrel.js`, `src/engine/barrel3d.js`, `tools/kule/`, `public/kule/`; ayrıca oyun listesi, on dil dosyası, testler. Kimlik `barrel`.
+- **Rapor:** Sıradaki oyun Varil kulesi yapılıyor: robot merdivenlerden kuleye tırmanıyor, yuvarlanan varillerin üstünden atlıyor.
