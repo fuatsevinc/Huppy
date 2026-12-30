@@ -6591,3 +6591,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - 1424 kural testi, derleme ve video testi geçti. Tarayıcı testi çocuk resmi eklenmeden önceki hâlde geçti. Sahte kamerada gerçek yüz fotoğrafıyla denendi. Gerçek telefon, telefonda hız ve çocuk denenmedi; organların biçimi sadedir, uzman bakmadı.
 - Ayrı PR'lar: 467 (Katı sıvı gaz'ın yazısı), 468 (Açı ustası, Nokta ve kutu, Bilgi düellosu, Maske atölyesi, Heykel ol arka planları).
 - **Rapor:** İçimde ne var? oyununda büyüteçle artık gerçek gibi duran üç boyutlu organlar görünüyor.
+### HUP-317 · A20 Tepe uçuşu gönderildi, PR 469 (Claude, 30 Aralık 2026)
+
+- Canlı dalın 6023e8ec hâli üstünde. `npm test` 1429/1429, derleme ve tarayıcı testi tamam; GitHub testi yeşil olunca yayına alınabilir.
+- **Rapor:** Yeni oyun Tepe uçuşu gönderildi: kanatlı robot tepelerden hız alıp süzülüyor, arkasından fırtına bulutu geliyor.
