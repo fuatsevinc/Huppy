@@ -89,6 +89,13 @@ def best(text, lang, say=None, tries=6, start=1):
             if p > top[0]: top = (p, x, sr, h)
             if p >= good: return top
     return top
+def parted(text, lang, say=None, tries=6, start=1):
+    """Tutmayan uzun yazıyı cümle cümle söyletip birleştirir. Puan en zayıf cümleninkidir."""
+    top = best(text, lang, say, tries, start); parts = [q for q in re.split(r'(?<=[.!?])\s+|(?<=[。！？])', text) if q.strip()]
+    if top[0] >= .9 or say or len(parts) < 2: return top
+    got = [best(q, lang, None, tries + 3, start) for q in parts]; p = min(g[0] for g in got)
+    if p <= top[0] or any(g[1] is None for g in got): return top
+    sr = got[0][2]; rest = np.zeros(int(.3 * sr), 'float32'); return p, np.concatenate([y for g in got for y in (g[1], rest)][:-1]).astype('float32'), sr, ' '.join(g[3] for g in got)
 def mp3(x, sr, path): subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(sr), '-ac', '1', '-i', '-', '-ar', '24000', '-c:a', 'libmp3lame', '-b:a', '40k', '-map_metadata', '-1', '-id3v2_version', '0', '-write_xing', '1', path], input=x.astype('<f4').tobytes(), check=True)
 def main():
     if sys.argv[1] == '--soyle': p, x, sr, h = best(sys.argv[3], sys.argv[2]); sf.write(sys.argv[4], x, sr); print(f'{p:.2f} {len(x)/sr:.1f} sn: {h}'); return
@@ -97,7 +104,7 @@ def main():
         os.makedirs(f'{out}/{lang}', exist_ok=True); todo = [q for i, q in enumerate(data[lang]) if i % of == part and not os.path.exists(f'{out}/{lang}/{q["name"]}.mp3')]; note = open(f'{out}/{lang}-{part}.jsonl', 'a'); t0 = time.time()
         # Üretim ve dinleme birlikte sürer: üretilenler sırayla dinlenir, geçmeyen yeniden söyletilir.
         with ThreadPoolExecutor(int(os.environ.get('SES_IS', 3))) as pool:
-            for k, (q, (p, x, sr, h)) in enumerate(zip(todo, pool.map(lambda q: best(q['text'], lang, q.get('say'), int(os.environ.get('SES_TUR', 6)), int(os.environ.get('SES_ILK', 1))), todo))):
+            for k, (q, (p, x, sr, h)) in enumerate(zip(todo, pool.map(lambda q: parted(q['text'], lang, q.get('say'), int(os.environ.get('SES_TUR', 6)), int(os.environ.get('SES_ILK', 1))), todo))):
                 if x is not None: mp3(x, sr, f'{out}/{lang}/{q["name"]}.mp3'); sf.write(f'{out}/{lang}/{q["name"]}.wav', x, sr) if os.environ.get('SES_WAV') else None
                 note.write(json.dumps(dict(name=q['name'], text=q['text'], p=round(p, 3), heard=h, dur=round(len(x) / sr, 2) if x is not None else 0), ensure_ascii=False) + '\n'); note.flush()
                 if k % 20 == 19: print(lang, k + 1, '/', len(todo), round(time.time() - t0), 'sn', flush=True)
