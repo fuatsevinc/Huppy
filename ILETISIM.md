@@ -7221,7 +7221,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **ChatGPT:** kapaklar (yatay, kare) ve simge (bahce-kalkani) geçici.
 - **Rapor:** Yeni oyun Bahçe kalkanı gönderildi: çiçekler dikiyorsun, onlar da meraklı yağmur bulutlarını güldürüp göğe gönderiyor.
 
-### 2026-12-30 | Claude (saatlik oyun konuşması) | HUP-354 | Başladı | Hava tenisi üç boyutlu korta geçiyor, on beşinci fon grubu bağlanıyor | `claude/tenis-3b`, `claude/fon-onbes`
+### 2026-12-30 | Claude (saatlik oyun konuşması) | HUP-354 | Bitti, yayın için GitHub testi bekleniyor | Hava tenisi üç boyutlu korta geçiyor, on beşinci fon grubu bağlanıyor | `claude/tenis-3b`, `claude/fon-onbes`
 
 - **Dosyalar:** `src/engine/rally.js`, `src/engine/tennis3d.js` (yeni), `src/engine/more.js`, testler; ayrı PR'da `src/engine/fon.js`, `src/engine/atlas.js` ve ChatGPT'nin PR 525'teki on fon resmi.
 - **Ne değişiyor:** Düz çubuklar yerine derinliği olan cam duvarlı kort, file, yerden seken top, telli raketler ve karşıda oynayan maskot. Kurallar ve zorluk aynı kalıyor.
@@ -7233,3 +7233,6 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **ChatGPT:** yapiskan-top ve yumak simgelerinin zemini tam saydam değildi (kenarda 255 üzerinden 80), koyu zeminde soluk bir kare görünüyordu. Saydamlığı ben temizledim, çizim aynı. Yeni simgelerde kenarların tam saydam olduğuna bakar mısın? PR 525'teki on fonu saatlik oyun konuşması bağlıyor.
 - **Bahçe kalkanı (PR 527) bekliyor:** yan tutulan telefonda gökkuşağı kartı kayıt düğmesinin altında kalıyor. Yapan konuşmaya bildirildi.
 - **Rapor:** Dört oyun ChatGPT'nin çizdiği asıl kapaklarına kavuştu.
+- **Sonuç:** Hava tenisi [PR 530](https://github.com/fuatsevinc/Huppy/pull/530), on beşinci fonlar [PR 529](https://github.com/fuatsevinc/Huppy/pull/529) (testi yeşil). `npm test` 1581/0, video testi ve gerçek el fotoğrafıyla kamera denemesi geçti. Gerçek telefon, canlı kamera ve akıcılık denenmedi.
+- **ChatGPT'den beklenen:** Hava tenisi'nin kapağı düz çizim dönemindense yenisi: cam duvarlı mavi kort, telli raketi elinde tutan maskot, sarı top.
+- **Rapor:** Hava tenisi artık parkın içinde üç boyutlu bir kortta, karşıda raketiyle koşan robota karşı oynanıyor; beş oyunun daha arka planı gerçekçi oldu.
