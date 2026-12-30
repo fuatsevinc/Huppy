@@ -46,6 +46,7 @@ import * as Hopper from '../src/engine/hopper.js';
 import * as Helix from '../src/engine/helix.js';
 import * as Climber from '../src/engine/climber.js';
 import * as Meteor from '../src/engine/meteor.js';
+import * as Swing from '../src/engine/swing.js';
 import { BIRDS, Land, project } from '../src/engine/flight.js';
 import { codeOf as depotCode, DEPOT, FIRST as FIRST_DEPOT, GOODS, newOrder as depotOrder } from '../src/engine/depot.js';
 import { keyOf as chessKey, legal as chessLegal, make as chessMake, robotMove as chessRobot, start as chessStart, verdict as chessEnd } from '../src/engine/chess-rules.js';
@@ -5145,6 +5146,36 @@ test('uzay kalkanı: ışık taşı dağıtır, demirli taş iki vuruş ister, k
 test('uzay kalkanı: ekran dönünce oyun sürer, on dilde yazıları vardır', async () => {
   const g = seeded(3, () => meteorBot('klasik', 'sürükle', { stop: g => g.t > 9 })), t = g.turned(720, 1280, {}); assert.equal(t.meteor_.x, g.meteor_.x); assert.equal(t.score, g.score);
   for (const l of LANGS) { const o = (await import(`../src/i18n/diller/${l}.js`)).default; assert.deepEqual(Object.keys(o.play.versions.meteor), Object.keys(Meteor.RULES), l); assert.ok(o.play.meteorRush && o.play.meteorCalm && o.play.touch.meteor && o.games.meteor); }
+});
+
+// Kancalı robot: rel ipin bırakıldığı açı, off sapması, by oynama biçimi. Yapay oyuncu robot ileri yükselirken bırakır, biraz sonra yeniden tutar.
+const fistHand = (shut, W, H) => ({ id: 1, hs: 90, c: { x: W / 2, y: H / 2 }, l: handUp(shut ? [1, 0, 0, 0, 0] : [1, 1, 1, 1, 1], W / 2, H * .6, 90) });
+const swingBot = (mode, by = 'dokun', { W = 1280, H = 720, off = .25, idle = false, secs = 600, stop = () => false } = {}) => {
+  const g = new Game('swing', W, H, null, { touch: by !== 'el', mode }), t = new Touch(); g.wait = 0; let hold = false, was = false, rel = .72, wait = 0;
+  for (let i = 0; i < secs * 60 && !g.over && !stop(g); i++) {
+    const Q = g.swing_; if (Q && !idle) { if (Q.auto && !hold) hold = Q.t > .3; else if (hold && Q.on && Q.a > rel && Q.w > 0) { hold = false; wait = .2 + Math.random() * off * .5; rel = .72 + (Math.random() - .5) * off; } else if (!hold && !Q.on && (wait -= 1 / 60) <= 0 && !Q.lift) hold = true; }
+    if (by === 'el') { g.update(1 / 60, [fistHand(hold, W, H)]); continue; } if (hold !== was) { if (by === 'tuş') t.key(' ', hold, g); else if (hold) t.press(1, W / 2, H / 2); else t.release(1); was = hold; } g.update(1 / 60, t.hands(g, 1 / 60));
+  }
+  return g;
+};
+test('kancalı robot: iyi oynayan yıldız alır, duran da biter', () => {
+  for (const s of [2, 5, 8]) { const g = seeded(s, () => swingBot('klasik', 'dokun', { off: .5 })); assert.ok(g.score >= g.stars[0], `${s}: ${g.score}`); const none = seeded(s, () => swingBot('klasik', 'dokun', { idle: true })); assert.ok(none.over, 'duranın da oyunu biter'); assert.ok(none.score < none.stars[0], none.score); }
+  const late = seeded(4, () => swingBot('klasik', 'dokun', { off: .9 })); assert.ok(late.over, 'halkalar seyrekleşir, oyun biter');
+});
+test('kancalı robot: yumrukla, dokunarak ve tuşla her sürüm oynanır', () => {
+  let s = 51; for (const by of ['el', 'dokun', 'tuş']) for (const [W, H] of [[1280, 720], [720, 1280]]) for (const mode of Object.keys(Swing.RULES)) { const g = seeded(s++, () => swingBot(mode, by, { W, H, secs: 40 })); assert.ok(g.swing_.best >= 12, `${mode} ${by} ${W}: ${g.swing_.best}`); for (const k of ['x', 'y', 'vx', 'vy', 'a', 'w', 'len']) assert.ok(Number.isFinite(g.swing_[k]), k); }
+  assert.ok(Swing.curled(fistHand(true, 800, 600).l) < 1.2); assert.ok(Swing.curled(fistHand(false, 800, 600).l) > 1.5); assert.ok(Swing.curled(Array.from({ length: 21 }, () => ({ x: 5, y: 5 }))) > 1.5, 'bozuk el yumruk sayılmaz');
+});
+test('kancalı robot: bırakınca ileri uçar, çatlak halkada ip kopar, çiçek zıplatır, suya düşmek can götürür', () => {
+  const make = (mode = 'klasik') => { const g = new Game('swing', 1280, 720, null, { touch: true, mode }); g.wait = 0; g.update(1 / 60, []); return g; }, run = (g, n, h) => { while (n--) { g.swingHold = h; g.update(1 / 60, []); } };
+  const a = seeded(1, () => { const g = make(); run(g, 1, true); while (g.swing_.a < .7) run(g, 1, true); run(g, 1, false); return g; }); assert.equal(a.swing_.on, null); assert.ok(a.swing_.vx > 3 && a.swing_.vy > 1); run(a, 12, false); run(a, 30, true); assert.ok(a.swing_.best >= 1); assert.ok(a.score >= 1);
+  const b = seeded(2, () => { const g = make(); g.swing_.on.kind = 'catlak'; run(g, Math.ceil(Swing.WEAK * 60) + 2, true); return g; }); assert.ok(b.swing_.rings[0].gone > 0, 'ip kopar'); const c = seeded(2, () => { const g = make('sakin'); run(g, 600, true); return g; }); assert.ok(c.swing_.on, 'sakin sürümde ip kopmaz');
+  const d = seeded(3, () => { const g = make(), Q = g.swing_; Object.assign(Q, { on: null, auto: false, x: 3, y: 4, vx: 0, vy: 0, blooms: [{ x: 3, y: .95, w: 1.5, push: 0, at: 0 }], cells: [], hoops: [] }); run(g, 50, false); return g; }); assert.ok(d.swing_.vy > 0); assert.equal(d.lives, 3);
+  const e = seeded(3, () => { const g = make(), Q = g.swing_; Object.assign(Q, { on: null, auto: false, x: 3, y: 4, vx: 0, vy: 0, blooms: [], cells: [], hoops: [] }); run(g, 50, false); return g; }); assert.equal(e.lives, 2); run(e, 90, false); assert.ok(e.swing_.on && e.swing_.auto, 'ip geri çeker'); const f = seeded(3, () => { const g = make(), Q = g.swing_; Object.assign(Q, { on: null, auto: false, x: 3, y: 5, vx: 6, vy: 2, hoops: [{ x: 4, y: 5.2, done: false }], cells: [] }); run(g, 20, false); return g; }); assert.equal(f.score, 5);
+});
+test('kancalı robot: ekran dönünce oyun sürer, on dilde yazıları vardır', async () => {
+  const g = seeded(3, () => swingBot('klasik', 'dokun', { stop: g => g.t > 9 })), t = g.turned(720, 1280, {}); assert.equal(t.swing_.x, g.swing_.x); assert.equal(t.score, g.score);
+  for (const l of LANGS) { const o = (await import(`../src/i18n/diller/${l}.js`)).default; assert.deepEqual(Object.keys(o.play.versions.swing), Object.keys(Swing.RULES), l); assert.ok(o.play.swingRush && o.play.swingCalm && o.play.touch.swing && o.games.swing); }
 });
 
 // --- Bahçe Sudokusu ---

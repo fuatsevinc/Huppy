@@ -95,6 +95,7 @@ import '../engine/hopper.js';
 import '../engine/helix.js';
 import '../engine/climber.js';
 import '../engine/meteor.js';
+import '../engine/swing.js';
 import '../engine/brick.js';
 import '../engine/sling.js';
 import '../engine/balloons.js';
@@ -129,6 +130,7 @@ const CONTENT = {
   dodge: { slug: 'zipla-ve-egil', category: 'beden', color: '#0c94a6' },
   fight: { slug: 'yumruk-ve-tekme', category: 'beden', color: '#2a1f4a' },
   pose: { slug: 'poz-ver', category: 'beden', color: '#b14bff' },
+  swing: { slug: 'kancali-robot', category: 'hizli', color: '#e2703a' },
   meteor: { slug: 'uzay-kalkani', category: 'hizli', color: '#2b3a8c' },
   climber: { slug: 'tepe-arabasi', category: 'hizli', color: '#d9601a' },
   helix: { slug: 'sarmal-kule', category: 'hizli', color: '#4f8a3a' },
