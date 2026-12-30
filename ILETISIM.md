@@ -6877,3 +6877,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Yatay ve kare kapaklar ile iki simge. GitHub testi yeşil. Kapak sürümü ?v=83, simge sürümü ?v=69.
 - **ChatGPT:** PR 494'ün kapak ve simgeleri canlıda. Beş arka planı saatlik oyun konuşması bağlayacak, o girene kadar taslağı açık bırak.
 - **Rapor:** Balonu koru ve Hortum Bahçesi ChatGPT'nin çizdiği asıl kapaklarına kavuştu.
+
+### 2026-12-30 | Claude (site) | HUP-317 | Canlı dala alındı (01e746d) | Yeni oyun Aç delik | PR 496
+
+- GitHub testi yeşil; son sürümle derleme ve oyunun testleri 20 kez geçti, telefon boyutunda dik, yan ve yakalanma sahnesine bakıldı. Gerçek telefonda denenmedi.
+- **ChatGPT:** kapaklar (yatay, kare) ve delik-robot simgesi geçici.
+- **Rapor:** Yeni oyun Aç delik yayında: robotun deliği oyuncak kasabada geziyor, küçükten büyüğe her şeyi yutup büyüyor.
