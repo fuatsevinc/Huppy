@@ -98,6 +98,7 @@ export const scenes = {
   bee: ['#ffe89a','#c98a08','yaban-ari'],
   octopus: ['#f2a58c','#7a2a3a','yaban-ahtapot'],
   snake: ['#2fa58c','#17456f','robot-tamam robot-sevinc'],
+  dew: ['#3f9c2c','#2fae4a','damla-robot'],
   hole: ['#7cc65c','#6a3fd0','delik-robot'],
   escort: ['#8fd6ff','#e8324a','balonlu-robot'],
   park: ['#bfeaf7','#1b9fc0','sisme-parkur','robot-sevinc'],
@@ -676,6 +677,12 @@ export function paint(ctx, id, time, target) {
       if(t<meet){ const [a,b]=p(k); drawMini(x,a,b-Math.abs(Math.sin(time*4))*2,5.4,MINIS[7],{t:time,wave:true}); }
       x.beginPath(); for(let i=0;i<=n*4;i++){ const [a,b]=p(u0-i*.075); i?x.lineTo(a,b):x.moveTo(a,b); } x.lineJoin='round'; x.strokeStyle='#1c1430'; x.lineWidth=3.4; x.stroke(); x.strokeStyle='#5ff4ff'; x.lineWidth=1.5; x.stroke();
       for(let i=n;i>0;i--){ const [a,b]=p(u0-i*.3); drawMini(x,a,b,4.8,MINIS[i===5?7:i-1],{t:time+i}); } { const [a,b]=p(u0); draw(t>meet&&t<meet+1?'robot-sevinc':'robot-tamam',a,b-3,23); } break;
+    }
+    case 'dew': {
+      // Yaprağın üstünde kayan damla ve ona doğru toplanan çiyler.
+      x.fillStyle='#4fae2f'; x.fillRect(0,0,100,100); x.strokeStyle='#c9ec8e'; x.lineCap='round'; x.lineWidth=2.4; x.beginPath(); x.moveTo(-4,64); x.quadraticCurveTo(50,56,104,60); x.stroke(); x.lineWidth=1; for(let i=0;i<5;i++){ const u=i*24-6; x.beginPath(); x.moveTo(u,62); x.quadraticCurveTo(u+8,34,u+30,8); x.moveTo(u+4,61); x.quadraticCurveTo(u+14,82,u+34,104); x.stroke(); }
+      const bead=(u,v,r,c)=>{ x.fillStyle='rgba(20,60,10,.35)'; x.beginPath(); x.ellipse(u+r*.35,v+r*.4,r,r*.9,0,0,7); x.fill(); x.fillStyle=c; x.beginPath(); x.arc(u,v,r,0,7); x.fill(); x.fillStyle='rgba(255,255,255,.9)'; x.beginPath(); x.arc(u-r*.35,v-r*.4,r*.24,0,7); x.fill(); };
+      const w=Math.sin(time*1.3)*5; for(let i=0;i<6;i++){ const p=(time*.35+i/6)%1, a=i*2.4, d=52*(1-p)+8; bead(50+w+Math.cos(a)*d,56+Math.sin(a)*d*.8,3.2*Math.min(1,p*5),['#bfeaff','#bfeaff','#ff6f9a','#bfeaff','#ffb13a','#bfeaff'][i]); } draw('damla-robot',50+w,52,64); break;
     }
     case 'hole': {
       // Yolların arasında duran delik ve içine düşen küpler.

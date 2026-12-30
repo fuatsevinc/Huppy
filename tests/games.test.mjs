@@ -66,6 +66,7 @@ import * as Trial from '../src/engine/trial.js';
 import * as Park from '../src/engine/park.js';
 import * as Escort from '../src/engine/escort.js';
 import * as Hole from '../src/engine/hole.js';
+import * as Dew from '../src/engine/dew.js';
 import * as Hoop from '../src/engine/hoops.js';
 import * as Golf from '../src/engine/golf.js';
 import { BIRDS, Land, project } from '../src/engine/flight.js';
@@ -5948,12 +5949,50 @@ test('aç delik: dönünce kaldığı yerden sürer, yazıları on dilde var', a
   const g = seeded(3, () => holeBot('klasik', 'dokun', { stop: g => g.t > 9 })), t = g.turned(720, 1280, {}); assert.equal(t.hole_.me.x, g.hole_.me.x); assert.equal(t.score, g.score);
   for (const l of LANGS) { const o = (await import(`../src/i18n/diller/${l}.js`)).default; assert.deepEqual(Object.keys(o.play.versions.hole), Object.keys(Hole.RULES), l); assert.ok(o.play.holeRush && o.play.holeCalm && o.play.touch.hole && o.games.hole); }
 });
+// ---- Büyüyen damla
+// Yapay oyuncu, renkli damlaların izlediği yolu seçen işlevle (seek) oynar; every karede bir karar verir.
+const dewBot = (mode, by, { W = 1280, H = 720, secs = 200, every = 8, stop } = {}) => {
+  const g = new Game('dew', W, H, null, { touch: by !== 'el', mode }), t = new Touch(), hand = { id: 1 }; g.wait = 0; let w;
+  for (let i = 0; i < 60 * secs && !g.over && !stop?.(g); i++) {
+    const Q = g.dew_; if (Q && i % every === 0) w = Dew.seek(Q, Q.me); let x = W / 2, y = H / 2, dx = 0, dz = 0; if (Q && w) { dx = w.x - Q.me.x; dz = w.z - Q.me.z; const d = Math.hypot(dx, dz) || 1, p = g.dewPoint(Q.me.x, Q.me.z), f = .2 * Math.min(W, H); x = p.x + dx / d * f; y = p.y + dz / d * f * .87; }
+    if (by === 'el') { Object.assign(hand, { c: { x, y }, l: handUp([1, 1, 1, 1, 1], 0, 0, 90).map(k => ({ ...k, x: k.x + x, y: k.y + y })) }); g.update(1 / 60, [hand]); }
+    else { if (by === 'tuş') { t.key('ArrowRight', dx > .12, g); t.key('ArrowLeft', dx < -.12, g); t.key('ArrowDown', dz > .12, g); t.key('ArrowUp', dz < -.12, g); } else t.points.size ? t.move(1, x, y) : t.press(1, x, y); g.update(1 / 60, t.hands(g, 1 / 60)); }
+  } return g;
+};
+test('büyüyen damla: dikkatli oyuncu bir yıldızı geçer, çoğu iki yıldız alır, hiç oynamayan yıldız almaz', () => {
+  for (const mode of Object.keys(Dew.RULES)) { let two = 0; for (const s of [2, 5, 8, 11]) { const g = seeded(s, () => dewBot(mode, 'dokun')); assert.ok(g.score >= g.stars[0], `${mode} ${s}: ${g.score}`); if (g.score >= g.stars[1]) two++; if (mode !== 'klasik') assert.ok(g.over && g.t > 85); if (mode === 'sakin') assert.equal(g.dew_.lost, 0); } assert.ok(two >= 2, `${mode} iki yıldız: ${two}`); }
+  for (const s of [2, 5, 8]) { const n = seeded(s, () => { const n = new Game('dew', 1280, 720, null, { touch: true }), t = new Touch(); n.wait = 0; for (let i = 0; i < 60 * 500 && !n.over; i++) n.update(1 / 60, t.hands(n, 1 / 60)); return n; }); assert.ok(n.over && n.score < n.stars[0], `${s} dur: ${n.score}`); }
+});
+test('büyüyen damla: el, dokunma ve tuşla her ekranda oynanır, damla yaprakta ve ekranda kalır', () => {
+  let s = 711; for (const by of ['el', 'dokun', 'tuş']) for (const [W, H] of [[1280, 720], [720, 1280], [360, 740]]) for (const mode of Object.keys(Dew.RULES)) { const g = seeded(s++, () => dewBot(mode, by, { W, H, secs: 30 })), Q = g.dew_; assert.ok(g.score >= 12, `${mode} ${by} ${W}: ${g.score}`); for (const o of Q.drops) { for (const k of ['x', 'z', 'vx', 'vz', 'm', 'look']) assert.ok(Number.isFinite(o[k]), k); assert.ok(o.m > 0 && Math.abs(o.x) <= Dew.LX + 1 && Math.abs(o.z) <= Dew.LZ + 1); } for (const f of Q.food) assert.ok(Number.isFinite(f.x + f.z + f.m)); const p = g.dewPoint(Q.me.x, Q.me.z); assert.ok(p.x > 0 && p.x < W && p.y > 0 && p.y < H, `${mode} ${by} ${W}`); }
+});
+const dewSet = (mode = 'klasik', m = 4) => seeded(6, () => { const g = new Game('dew', 1280, 720, null, { touch: true, mode }); g.wait = 0; g.update(1 / 60, []); const Q = g.dew_; Object.assign(Q.me, { x: 0, z: 0, vx: 0, vz: 0, m, look: Dew.size(m), inv: 0 }); Q.food = []; Q.burrs = []; Q.drops.forEach(o => { if (o.foe) o.gone = 99; }); g.score = 0; return g; }), dewGo = (g, n) => seeded(6, () => { for (let i = 0; i < n; i++) g.update(1 / 60, []); });
+test('büyüyen damla: küçüğü yutar, büyük damla bir can alır, yaprağın en büyüğü olunca yeni yaprak gelir', () => {
+  const near = (g, m) => { const o = g.dew_.drops.find(o => o.foe); Object.assign(o, { x: .1, z: 0, vx: 0, vz: 0, m, look: Dew.size(m), gone: 0, inv: 0 }); return o; };
+  { const g = dewSet('klasik', 9), o = near(g, 4); dewGo(g, 2); assert.ok(o.gone > 0 && o.by === g.dew_.me); assert.ok(g.score >= 5 && g.score <= 15); assert.equal(g.lives, 3); assert.ok(g.dew_.me.m > 9); }
+  { const g = dewSet('klasik', 9), o = near(g, 9.5); dewGo(g, 2); assert.equal(o.gone, 0, 'yakın boydakiler birbirini yutmaz'); assert.equal(g.lives, 3); }
+  { const g = dewSet('klasik', 6), o = near(g, 16); dewGo(g, 2); assert.equal(g.lives, 2); assert.ok(g.dew_.me.gone > 0 && o.m > 16); dewGo(g, 110); const me = g.dew_.me; assert.ok(me.gone <= 0 && me.inv > 0 && me.m >= 3); }
+  { const g = dewSet('sure', 6); near(g, 16); dewGo(g, 2); assert.ok(g.dew_.me.gone > 0 && !g.over); }
+  { const g = dewSet('klasik', Dew.GOAL + 1); dewGo(g, 2); assert.equal(g.score, 20); assert.ok(g.dew_.win > 0); dewGo(g, 150); assert.equal(g.dew_.level, 1); assert.ok(g.dew_.me.m < 10); }
+});
+test('büyüyen damla: ikinci parmak, boşluk ve yumruk fırlatır; kestane yalnızca büyük damlayı dağıtır', () => {
+  const far = (g, f) => { const Q = g.dew_, x = Q.me.x; for (let i = 0; i < 20; i++) f(i); return Q.me.x - x; }, P = g => g.dewPoint(0, 0);
+  const slow = (() => { const g = dewSet(), t = new Touch(), p = P(g); t.press(1, p.x + 140, p.y); return far(g, () => g.update(1 / 60, t.hands(g, 1 / 60))); })();
+  { const g = dewSet(), t = new Touch(), p = P(g); t.press(1, p.x + 140, p.y); const d = far(g, i => { if (i === 2) t.press(2, p.x, p.y + 200); g.update(1 / 60, t.hands(g, 1 / 60)); }); assert.ok(d > slow * 1.3, `${d} ${slow}`); }
+  { const g = dewSet(), t = new Touch(), d = far(g, i => { t.key('ArrowRight', true, g); if (i === 2) t.key(' ', true, g); g.update(1 / 60, t.hands(g, 1 / 60)); }); assert.ok(d > slow * 1.3, `${d} ${slow}`); }
+  { const g = seeded(6, () => { const g = new Game('dew', 1280, 720, null, { mode: 'klasik' }); g.wait = 0; return g; }), H = f => { const c = g.dew_ ? g.dewPoint(g.dew_.me.x, g.dew_.me.z) : { x: 640, y: 360 }; return [{ id: 1, c: { x: c.x + 140, y: c.y }, l: handUp(f, 0, 0, 90).map(k => ({ ...k, x: k.x + c.x + 140, y: k.y + c.y })) }]; }; let most = 0; for (let i = 0; i < 40; i++) { g.update(1 / 60, H(i > 20 ? [1, 0, 0, 0, 0] : [1, 1, 1, 1, 1])); if (g.dew_) most = Math.max(most, g.dew_.me.dash || 0); if (i === 20) assert.equal(most, 0); } assert.ok(most > .2); }
+  for (const [m, hit] of [[30, true], [4, false]]) { const g = dewSet('klasik', m); g.dew_.burrs = [{ x: .4, z: 0, a: 0, hit: 0 }]; dewGo(g, 2); assert.equal(g.dew_.me.m < m * .8, hit); assert.equal(g.dew_.food.length > 0, hit); assert.equal(g.lives, 3); }
+});
+test('büyüyen damla: dönünce kaldığı yerden sürer, yazıları on dilde var', async () => {
+  const g = seeded(3, () => dewBot('klasik', 'dokun', { stop: g => g.t > 9 })), t = g.turned(720, 1280, {}); assert.equal(t.dew_.me.x, g.dew_.me.x); assert.equal(t.score, g.score);
+  for (const l of LANGS) { const o = (await import(`../src/i18n/diller/${l}.js`)).default; assert.deepEqual(Object.keys(o.play.versions.dew), Object.keys(Dew.RULES), l); assert.ok(o.play.dewRush && o.play.dewCalm && o.play.touch.dew && o.games.dew); }
+});
 test('hedef: puanın yanında sıradaki yıldız durur, bölümün hedefi varsa o yazar', () => {
   const g = new Game('penalty', 1280, 720, null, { touch: true }), S = g.mode.stars; assert.equal(g.aimStar().need, S[0]); g.score = S[0]; assert.equal(g.aimStar().need, S[1]); g.score = S[2]; assert.equal(g.aimStar().need, null); g.score = 3; g.target = 12; assert.equal(g.aimStar().need, 12); g.score = 12; assert.equal(g.aimStar().need, null);
   for (const d of GAMES) { if (d.free || d.held || d.bare || d.goal === false || !d.modes?.[0]?.stars) continue; const a = new Game(d.id, 390, 844, null, { touch: true }).aimStar(); assert.ok(a?.need > 0, d.id); }
 });
 test('yakalanma sahnesi: can bitince oynar ve sonra oyun biter; üç boyut yoksa ya da can varsa oynamaz', () => {
-  const own = GAMES.filter(d => d.ownEnd && !d.wild).map(d => d.id); for (const id of ['runner', 'copter', 'isles', 'hedge', 'strider', 'hopper', 'helix', 'climber', 'meteor', 'swing', 'jetpack', 'rhythm', 'leap', 'hoops', 'penalty', 'sled', 'soar', 'dash', 'barrel', 'trial', 'park', 'escort', 'hole']) {
+  const own = GAMES.filter(d => d.ownEnd && !d.wild).map(d => d.id); for (const id of ['runner', 'copter', 'isles', 'hedge', 'strider', 'hopper', 'helix', 'climber', 'meteor', 'swing', 'jetpack', 'rhythm', 'leap', 'hoops', 'penalty', 'sled', 'soar', 'dash', 'barrel', 'trial', 'park', 'escort', 'hole', 'dew']) {
     assert.ok(own.includes(id), id); const run = scene => { const g = new Game(id, 1280, 720, null, { touch: true }); g.wait = 0; if (scene) g.view = { scene: { shoot() {}, point: () => ({ x: 0, y: 0, s: 1 }) } }; g.lives = 1; g.lose(.9); let n = 0; while (!g.over && n < 900) { g.update(1 / 60, []); n++; } return [g, n / 60]; };
     const [a, long] = run(true), [b, short] = run(false); assert.ok(a.over && a.caught_ > 4, id); assert.ok(long > 5 && long < 5.4, `${id} ${long}`); assert.ok(b.over && !b.caught_ && short < 1.1, `${id} ${short}`);
     const t = a.turned(720, 1280, {}); assert.equal(t.caught_, a.caught_); } const c = new Game('hoops', 1280, 720, null, { touch: true, mode: 'sure' }); assert.equal(c.canCatch(), false);
