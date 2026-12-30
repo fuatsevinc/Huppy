@@ -33,7 +33,7 @@ Oyunun arama kutusuna yazılan adını `src/i18n/aramalar.js` içine bütün dil
 
 ## Hayvan hikâyeleri
 
-Sincabın hikâyeleri gibi oyunların hepsi aynı motoru kullanır: kurallar `src/engine/wild.js`, üç boyutlu görüntü `src/engine/wild3d.js`, hayvanların listesi `src/engine/wild-animals.js`. Her hayvanda on hikâye vardır, numaraları 1-1'den 2-5'e gider. Hikâye bitince sıradaki kendiliğinden gelir, canlar biterse yalnızca o hikâye baştan başlar.
+Sincabın hikâyeleri gibi oyunların hepsi aynı motoru kullanır: kurallar `src/engine/wild.js`, üç boyutlu görüntü `src/engine/wild3d.js`, hayvanların listesi `src/engine/wild-animals.js`. Her hayvanda on hikâye vardır, numaraları 1-1'den 2-5'e gider. Hikâye bitince sıradaki kendiliğinden gelir, canlar biterse avcı yakalar ve yalnızca o hikâye baştan başlar.
 
 Yeni hayvan için:
 
@@ -43,6 +43,8 @@ Yeni hayvan için:
 4. Resimler Blender ile üretilir: `pip install bpy scikit-image scipy pillow`, sonra `python3 tools/yaban/yap.py [ad ...]`. Çıktı `public/yaban` içine gider. Var olan resim değişirse `wild3d.js` içindeki `?v=` sayısını artır.
 
 Kamera hayvanın arkasındadır (`run: true`): hayvan bütün bedeniyle koşar, zıplar. On iki koşu karesini `python3 tools/yaban/kos.py <ad> 12 400 <klasör>` çizer, `python3 tools/yaban/kos_paketle.py <klasör> <ad>` tek dosyaya dizer (`kos-<ad>.webp`). Yeni hayvanın ölçüleri `kos.py` içindeki `KINDS` listesine yazılır.
+
+Üstteki sayaç toplanan şeyin resmini ve hedefini gösterir (`wildIcon`, `goal`). Yiyecek toplanan hikâyeler `wild.js` içindeki `FEAST` listesindedir; orada yalnızca yiyecek sayılır. Yola `wildHunter` avcı koyar: `hunters` listesinden biri, gökte ve denizde `hawk` ya da `flier`. Avcıya çarpan can yitirir, 1-1'de de. Can bitince beş saniyelik, kansız yakalanma sahnesi oynar (`wild.js` `wildCaught`, `wild3d.js` `caught`), sonra hikâye baştan başlar. Kuşun kapamayacağı kadar ağır hayvana `heavy: true` yaz.
 
 Her hikâyenin sonunda `src/engine/wild-end.js` on üç saniyelik bir sahne oynatır: anne ya da baba yuvaya yürür, topladığını yavrularına verir, sonra sarılırlar. Gerekenler: `<ad>-yuva`, `<ad>-yemek` ve `<ad>-kucak` resimleri (1536×1024), bunlardaki yüzlerin yeri (`cubs`, `eyes`, `feed`, `hug`, `feedEyes`) ve yürüme kareleri (`kos.py <ad> 8 380 <klasör> "" yuru`, sonra `kos_paketle.py --son <klasör> <ad>`). Resimler kesilmez, bükülerek canlanır.
 
@@ -74,6 +76,8 @@ Telli Hayvanlar oyununun uzun hayvanları da Blender ile üretilir: `python3 too
 - Parlak zemin için örnek `bowling3d.js`: yansıma, nesnelerin yolun altına çizilen ters eşidir (`pins2`, `under`), yol yarı saydamdır; perdenin ve lambaların yansıması küçük bir gölgelendiricidir. Labutların çarpışması `bowling.js` içindeki `roll` işlevidir. Yol dokusu `tools/bovling/yap.py` ile üretilir (`public/bovling`).
 - Açık hava sahası için örnek `hoops3d.js`: boyalı asfalt ve çimen tuvalde üretilir, ağaçlar ve gökyüzü `public/ralli` resimleridir, file (`net`) her karede hesaplanan iplerden oluşur. Elin yukarı itişini sezen kod `hoops.js` içindedir (`Q.path`).
 - Haritadan kurulan saha için örnek `golf.js` ve `golf3d.js`: bölümler harflerle yazılır (`COURSE`), `lay` bunları duvar ve engele çevirir, `whole` bütün sahayı görecek kamera uzaklığını bulur. Yeni saha eklemek için listeye bir harita yazmak yeter; testler yolunun açık olduğunu ve topun hep durduğunu denetler.
+- Stadyum ve ikinci maskot için örnek `penalty3d.js`: seyirciler iki `InstancedMesh` ile çizilir, rakip `new Maskot()` ile kurulup `bot.M.teal` rengiyle ayrılır; gölge çizimi pahalı olduğu için ikinci maskotun gölgesi tek bir lekedir (`shade3`).
+- Yeni motor dosyası hem `src/data/catalog.js` hem `src/engine/player.js` içine eklenir; ikincisi unutulursa testler geçer ama oyun sayfada açılmaz.
 - Pistte dönülen, arkadan izlenen oyunlar için örnek `racer3d.js`: pist birkaç noktadan geçen kapalı bir eğridir (`racer.js`, `measure` ve `where`), arazi, yol şeridi, ağaçlar ve gölgeleri pist değişince bir kez kurulur. Araba kodla yontulmuş gerçek bir üç boyutlu gövdedir. Üretimi: `python3 tools/ralli/yap.py [ad ...]`, çıktı `public/ralli`.
 - Sıra sıra ilerleyen, çok araçlı oyunlar için örnek `strider3d.js` (yol, dere, ray): zemin tek yüzeydir ve sıraların türünü küçük bir dokudan okur; araçlar, tren ve ağaçlar kameranın eğiminden çizilmiş resimlerdir. Resimler: `python3 tools/yol/yap.py [ad ...]`, çıktı `public/yol`; ölçüleri `olcu.json` dosyasından `strider3d.js` içindeki `SIZE` satırına geçirilir. Araçların boyası kırmızı çizilir, oyun istediği renge çevirir.
 - Resimlerdeki güneş soldan ve ileriden gelir (`SUN`). Sahnenin ışığı ve gölgeleri aynı yöne bakmalıdır.
