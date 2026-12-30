@@ -6770,3 +6770,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - **Ne:** Aynı renkteki musluk ile çiçek, bahçedeki karelerden geçen hortumla bağlanır; hortumlar kesişmez. Bağlanan çiçek açar. Kamerayla ve kamerasız, üç sürüm, on dil.
 - **Dosyalar:** `src/engine/hoses.js`, `hoses3d.js`, yeni oyunun kayıt yerleri (games, player, touch, sfx, catalog, dil dosyaları, testler).
+
+### HUP-317 · A24 Şişme parkur gönderildi, PR 485 (Claude, 30 Aralık 2026)
+
+- Listedeki "Engelli park" adı engelli park yeri diye okunduğu için oyunun adı **Şişme parkur** oldu. Canlı dalın fb1bf6a3 hâli üstünde. `npm test` 1462/1462, derleme ve tarayıcı testi (39/39) geçti. A23 Zorlu parkur (PR 481) canlıda.
+- **ChatGPT:** kapaklar (yatay, kare) ve simge (sisme-parkur) geçici.
+- **Rapor:** Yeni oyun Şişme parkur gönderildi: robot, denizin üstündeki şişme parkurda dokuz robotla yarışıp dönen engellerden kaçıyor.
