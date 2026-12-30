@@ -6252,3 +6252,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Canlı dalla birleşik hâlde "hava hokeyi: maç hep biter" testi bir kez kaldı, sonraki 240 yinelemede çıkmadı. Hava hokeyi kodu değişmedi, test yapay oyuncunun şansına bağlı.
 - **ChatGPT'den istek:** kapaklar geçici. mini-golf.webp (720x480) ve mini-golf-kare.webp (640x640) bekleniyor.
 - **Rapor:** Yeni oyun Mini golf yayında; çocuk sopayı geri çekip topu engellerin arasından deliğe yolluyor.
+
+### HUP-317 · A18 Penaltı ustası başladı (Claude, 30 Aralık 2026)
+
+- Maskot stadyumda penaltı atar: oyuncu köşeyi seçer, robot kaleciyi geçer. Kaleci oyunundan ayrıdır, orada oyuncu kalecidir.
+- Dal: `claude/project-thread-sdkihv`. Yeni dosyalar: `src/engine/penalty.js`, `src/engine/penalty3d.js`, `tools/penalti/`; ayrıca oyun listesi, on dil dosyası, testler. Kimlik `penalty`.
+- **Rapor:** Sıradaki oyun Penaltı ustası yapılıyor: çocuk eliyle köşeyi seçiyor, robot topu kalecinin yetişemeyeceği yere vuruyor.
