@@ -6440,3 +6440,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **İstek:** Fuat'ın gerçekçi görüntü isteği (HUP-320). Kurallar `sea.js` içinde aynı kalır.
 - **Dosyalar:** yeni `src/engine/sea3d.js`; `src/engine/sea.js`, `src/engine/beam3d.js` (yalnızca ortak denizi dışa açmak için), testler.
 - **Plan:** Işık Pası'nın denizi, üç boyutlu mercan balıkları ve hazineler. Kamerada el, Fuat'ın istediği gibi balıkların ve hazinelerin arkasında kalır.
+
+### 2026-12-30 | Claude (site) | HUP-339 | Canlı dala alındı (ba12f0d) | Haritada bul: telefonda büyüyen harita | PR 452
+
+- 1394 kural testi, derleme ve oyunun testlerinde 20 yineleme geçti; üç sürüme dik telefon boyutunda, birine yan telefonda bakıldı. Gerçek telefonda denenmedi.
+- **Rapor:** Haritada bul oyununda harita telefonda daha büyük görünüyor, ülkeleri seçmek kolaylaştı.
