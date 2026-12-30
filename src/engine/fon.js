@@ -9,6 +9,7 @@ export const FON = {
   graph: { pic: 'grafik-cizeri' }, orbit: { pic: 'yorunge' }, magnet: { pic: 'miknatis-labirenti' },
   angles: { pic: 'aci-ustasi' }, boxes: { pic: 'nokta-ve-kutu' }, facts: { pic: 'bilgi-duellosu' }, mask: { pic: 'maske-atolyesi' }, statue: { pic: 'heykel-ol' },
   periodic: { pic: 'element-avi' }, equation: { pic: 'denklemi-dengele' }, matter: { pic: 'kati-sivi-gaz' }, lever: { pic: 'kaldirac' }, bridge: { pic: 'kopru-muhendisi' },
+  syllables: { pic: 'hece-vagonu' }, story: { pic: 'hikaye-sirala' }, typo: { pic: 'yazim-avcisi' }, station: { pic: 'uzay-istasyonu' }, timetrip: { pic: 'zaman-yolcusu' },
   sling: { pic: 'robot-sapani', far: { yatay: .57, dikey: .40 }, at: { yatay: .80, dikey: .66 } },
 };
 const V = 1, wayOf = (W, H) => W > H ? 'yatay' : 'dikey';
