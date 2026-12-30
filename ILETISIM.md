@@ -5846,3 +5846,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - Kurallar değişmedi. Dik ve yan telefon boyutunda bakıldı, GitHub testi yeşil. Gerçek telefonda denenmedi.
 - **Rapor:** Satranç artık ahşap masada oyma taşlarla oynanıyor.
+
+### 2026-12-30 | Claude (site) | HUP-310 | Canlı dala alındı (add69b9) | Kanguru, penguen ve deniz kaplumbağası | PR 399
+
+- 1249 kural testi, derleme ve 20 yineleme geçti, GitHub testi yeşil. Dik ve yan telefon boyutunda bakıldı. Gerçek telefonda denenmedi.
+- Aynı PR televizyon sayfasındaki oyun adlarını dar ekranda böler (tv.astro, tek satır); liste uzayınca uzun adlar 320 piksel genişlikte taşıyordu.
+- **Rapor:** Kanguru, penguen ve deniz kaplumbağasının hikâyeleri yayında; böylece on iki hayvan oldu.
