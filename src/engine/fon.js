@@ -2,7 +2,7 @@
 // at: manzaranın ufku ekranın neresine gelsin (yükseklik oranı); yer çizgisi olan oyunda manzara ona oturur.
 export const FON = {
   keeper: { pic: 'kaleci' }, drums: { pic: 'bateri' }, pop: { pic: 'balon-patlat' }, slice: { pic: 'meyve-kes' }, harvest: { pic: 'meyve-kes' }, four: { pic: 'meyve-kes' }, vines: { pic: 'robot-sapani' }, hoses: { pic: 'meyve-kes' }, hogs: { pic: 'meyve-kes' }, lantern: { pic: 'yorunge' }, yarn: { pic: 'meyve-kes' },
-  catch: { pic: 'meyve-yakala' }, mole: { pic: 'kostebek' }, ball: { pic: 'top-sektir' }, pong: { pic: 'hava-tenisi' }, kick: { pic: 'ayakla-top-sektir' },
+  catch: { pic: 'meyve-yakala' }, mole: { pic: 'kostebek' }, ball: { pic: 'top-sektir' }, kick: { pic: 'ayakla-top-sektir' },
   dodge: { pic: 'zipla-ve-egil' }, fight: { pic: 'yumruk-ve-tekme' }, pose: { pic: 'poz-ver' }, brick: { pic: 'tugla-tuneli' }, aim: { pic: 'renkli-balon-atisi' }, pour: { pic: 'renkli-balon-atisi' },
   chain: { pic: 'besin-zinciri' }, grow: { pic: 'tohumdan-cicege' }, quiz: { pic: 'sayi-balonlari' }, count: { pic: 'kac-parmak' }, row: { pic: 'uclu-sira' },
   organs: { pic: 'icimde-ne-var' }, onset: { pic: 'ilk-ses' }, lingo: { pic: 'sozcuk-esleri' }, hours: { pic: 'saati-kur' }, pizza: { pic: 'pizza-kesirleri' },
