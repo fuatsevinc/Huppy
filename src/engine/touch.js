@@ -6,7 +6,7 @@ import { Mood, drawKukla, drawLines } from './kukla.js';
 const TAU = Math.PI * 2, clamp = (v, a, b) => Math.min(b, Math.max(a, v)), RPS = { taş: 'point', kağıt: 'open', makas: 'scissors' };
 
 // Kamerasız oynanan oyunlar. Fuat'ın kararı: her oyun kamerasız da oynanır, yeni oyun bu listeye de eklenir (testi var).
-export const TOUCH = new Set([...WILD, 'sketch', 'crawl', 'catch', 'pop', 'quiz', 'trace', 'seek', 'pairs', 'row', 'hockey', 'color', 'rooms', 'count', 'circuit', 'differ', 'beam', 'scale', 'pizza', 'hours', 'train', 'float', 'molecule', 'homes', 'recycle', 'words', 'sea', 'shade', 'maze', 'brick', 'runner', 'copter', 'isles', 'hedge', 'strider', 'racer', 'hopper', 'helix', 'climber', 'meteor', 'swing', 'jetpack', 'rhythm', 'merge', 'leap', 'bowling', 'hoops', 'golf', 'penalty', 'sled', 'soar', 'dash', 'compass', 'puppet', 'route', 'cashier', 'treasure', 'tug', 'prism', 'gears', 'atom', 'acid', 'split', 'echo', 'chain', 'solar', 'atlas', 'grow', 'weather', 'onset', 'lingo', 'sleuth', 'dig', 'lamp', 'boxes', 'facts', 'mask', 'statue', 'angles', 'graph', 'lever', 'orbit', 'bridge', 'magnet', 'periodic', 'equation', 'matter', 'germs', 'organs', 'syllables', 'story', 'typo', 'station', 'timetrip', 'eyes', 'checkers', 'chess', 'depot', 'snake', 'cubes', 'harvest', 'four', 'pour', 'vines', 'sudoku', 'blocks', 'tower', 'flight', 'sling', 'xray', 'slice', 'ball', 'mole', 'pong', 'simon', 'rps', 'beat', 'drums', 'piano', 'wave', 'kick', 'keeper', 'dodge', 'fight', 'foam', 'sax', 'trumpet', 'guitar', 'violin', 'pose', 'free', 'shapes', 'slime', 'aim']);
+export const TOUCH = new Set([...WILD, 'sketch', 'crawl', 'catch', 'pop', 'quiz', 'trace', 'seek', 'pairs', 'row', 'hockey', 'color', 'rooms', 'count', 'circuit', 'differ', 'beam', 'scale', 'pizza', 'hours', 'train', 'float', 'molecule', 'homes', 'recycle', 'words', 'sea', 'shade', 'maze', 'brick', 'runner', 'copter', 'isles', 'hedge', 'strider', 'racer', 'hopper', 'helix', 'climber', 'meteor', 'swing', 'jetpack', 'rhythm', 'merge', 'leap', 'bowling', 'hoops', 'golf', 'penalty', 'sled', 'soar', 'dash', 'barrel', 'compass', 'puppet', 'route', 'cashier', 'treasure', 'tug', 'prism', 'gears', 'atom', 'acid', 'split', 'echo', 'chain', 'solar', 'atlas', 'grow', 'weather', 'onset', 'lingo', 'sleuth', 'dig', 'lamp', 'boxes', 'facts', 'mask', 'statue', 'angles', 'graph', 'lever', 'orbit', 'bridge', 'magnet', 'periodic', 'equation', 'matter', 'germs', 'organs', 'syllables', 'story', 'typo', 'station', 'timetrip', 'eyes', 'checkers', 'chess', 'depot', 'snake', 'cubes', 'harvest', 'four', 'pour', 'vines', 'sudoku', 'blocks', 'tower', 'flight', 'sling', 'xray', 'slice', 'ball', 'mole', 'pong', 'simon', 'rps', 'beat', 'drums', 'piano', 'wave', 'kick', 'keeper', 'dodge', 'fight', 'foam', 'sax', 'trumpet', 'guitar', 'violin', 'pose', 'free', 'shapes', 'slime', 'aim']);
 // Farenin basmadan da el sayıldığı oyunlar. Ötekilerde tıklamak gerekir, yoksa üstünden geçmek vuruş olurdu.
 const HOVER = new Set([...WILD, 'snake', 'flight', 'catch', 'eyes', 'station', 'syllables', 'organs', 'germs', 'matter', 'magnet', 'aim', 'seek', 'slice', 'ball', 'pong', 'kick', 'keeper', 'foam', 'hockey', 'beam', 'brick', 'dig', 'lamp', 'statue']);
 const DUO = new Set(['hockey', 'beam', 'brick', 'pong']);
@@ -62,6 +62,8 @@ export class Touch {
     if (g.id === 'vines' && (arrow || hit)) { if (!this.held.has(k)) { const P = g.vinesPad ||= { swipes: [], taps: [] }; if (hit) P.go = true; else P.move = arrow[0] || arrow[1]; } this.held.add(k); return true; }
     // Kancalı robotta boşluk, Enter ve oklar basılı kaldıkça ip tutulur.
     if (g.id === 'swing' && (arrow || hit)) { this.held.add(k); return true; }
+    // Varil kulesinde her tuş zıplatır, basılı kaldıkça robot bekler.
+    if (g.id === 'barrel' && (arrow || hit)) { this.held.add(k); return true; }
     // Hızlı tekerde her tuş basılı kaldıkça robot yuvarlanır, bırakınca zıplar.
     if (g.id === 'dash' && (arrow || hit)) { this.held.add(k); return true; }
     // Tepe uçuşunda her tuş basılı kaldıkça robot dalar.
@@ -156,6 +158,8 @@ export class Touch {
       const P = g.vinesPad ||= { swipes: [], taps: [] }; P.taps.push(...this.taps); this.taps = []; for (const p of this.points.values()) { const q = p.last || { x: p.x0, y: p.y0 }; if (p.on || p.tapped) { if (Math.hypot(p.x - q.x, p.y - q.y) > U * .012) { P.swipes.push([q, { x: p.x, y: p.y }]); p.last = { x: p.x, y: p.y }; p.drag ||= Math.hypot(p.x - p.x0, p.y - p.y0) > U * .04; } } if (p.on || p.tapped) P.key = false; if (p.tapped) { if (!p.drag) P.taps.push({ x: p.x, y: p.y }); p.tapped = p.drag = false; p.last = null; } }
       this.active(g, dt); return [];
     }
+    // Varil kulesinde ekrana dokunmak zıplatır, basılı tutmak bekletir.
+    if (g.id === 'barrel') { let on = this.held.size > 0; for (const p of this.points.values()) { if (p.on || p.tapped) on = true; p.tapped = false; } g.barrelHold = on; this.active(g, dt); return []; }
     // Hızlı tekerde ekrana basılı tutmak yuvarlar, kaldırmak zıplatır.
     if (g.id === 'dash') { let on = this.held.size > 0; for (const p of this.points.values()) { if (p.on) on = true; else p.tapped = false; } g.dashHold = on; this.active(g, dt); return []; }
     // Tepe uçuşunda ekrana basılı tutmak daldırır, kaldırmak süzdürür.

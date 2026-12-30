@@ -60,6 +60,7 @@ import * as Pen from '../src/engine/penalty.js';
 import * as Sled from '../src/engine/sled.js';
 import * as Soar from '../src/engine/soar.js';
 import * as Dash from '../src/engine/dash.js';
+import * as Barrel from '../src/engine/barrel.js';
 import * as Hoop from '../src/engine/hoops.js';
 import * as Golf from '../src/engine/golf.js';
 import { BIRDS, Land, project } from '../src/engine/flight.js';
@@ -5786,12 +5787,41 @@ test('hızlı teker: teker kasayı kırar, koşan çarpar; kestane tekere de bat
   for (const l of LANGS) { const o = (await import(`../src/i18n/diller/${l}.js`)).default; assert.deepEqual(Object.keys(o.play.versions.dash), Object.keys(Dash.RULES), l); assert.ok(o.play.dashRush && o.play.dashCalm && o.play.touch.dash && o.games.dash); }
 });
 
+// Varil kulesi: yapay oyuncu yaklaşan varilin üstünden atlar, buharı ve merdivene gelen varili bekler.
+const barrelBot = (mode, by = 'dokun', { W = 1280, H = 720, secs = 600, stop = () => false } = {}) => {
+  const g = new Game('barrel', W, H, null, { touch: by !== 'el', mode }), t = new Touch(), hand = { id: 1, hs: 90 }; g.wait = 0; let was = false, tap = 0, cool = 0;
+  for (let i = 0; i < secs * 60 && !g.over && !stop(g); i++) {
+    const Q = g.barrel_; let on = false; if (Q) {
+      const R = g.barrelRules(), d = Barrel.side(Q.n), F = Q.floors[Q.n], fast = Math.min(R.roll[2], R.roll[0] + R.roll[1] * Q.level), near = Math.min(...Q.casks.filter(c => !c.gone && c.n === Q.n && !c.fly && !c.down && (c.x - Q.x) * d > 0).map(c => (c.x - Q.x) * d)), gap = F.hole ? (F.hole.x - Q.x) * d : -1, hot = F.steam ? (F.steam.x - Q.x) * d : -1;
+      if (tap > 0) { tap--; on = true; } else if (cool > 0) cool--; else if (Q.up !== null) { const top = Barrel.rungs(Q.n)[1], e = Barrel.side(Q.n + 1), L = d * Barrel.RUNG; on = top - Q.y < 1.45 && top - Q.y > 1.2 && Q.casks.some(c => !c.gone && c.n === Q.n + 1 && (c.x - L) * e > -1 && (c.x - L) * e < fast * 1.1 + .6); } else if (Q.on) { if (near < (fast + R.walk) * .36 || gap > 0 && gap < .62 + R.walk * .08) { tap = 3; cool = 8; on = true; } else if (hot > 0 && hot < 1.25) { const u = (Q.t + F.steam.at) % 3.4; on = !(u > 1.4 && u < 2.2); } }
+    }
+    if (by === 'el') { Object.assign(hand, { l: handUp(on ? [1, 0, 0, 0, 0] : [1, 1, 1, 1, 1], W * .7, H * .5, 90) }); g.update(1 / 60, [hand]); } else { if (on !== was) { if (by === 'tuş') t.key(' ', on, g); else on ? t.press(1, W * .5, H * .6) : t.release(1); was = on; } g.update(1 / 60, t.hands(g, 1 / 60)); }
+  } return g;
+};
+test('varil kulesi: dikkatli oyuncu en az iki yıldız alır, hiçbir şey yapmayan bir yıldıza varmadan yanar; süreli sürümler süreyle biter', () => {
+  for (const s of [2, 5, 8]) { const g = seeded(s, () => barrelBot('klasik', 'dokun', { secs: 200 })); assert.ok(g.score >= g.stars[0], `${s}: ${g.score}`); const n = seeded(s, () => { const g = new Game('barrel', 1280, 720, null, { touch: true }), t = new Touch(); g.wait = 0; for (let i = 0; i < 60 * 300 && !g.over; i++) g.update(1 / 60, t.hands(g, 1 / 60)); return g; }); assert.ok(n.over && n.score < n.stars[0], `${s} boş: ${n.score}`); }
+  assert.ok([2, 5, 8].some(s => { const g = seeded(s, () => barrelBot('klasik')); return g.score >= g.stars[1]; })); for (const mode of ['sure', 'sakin']) { const g = seeded(4, () => barrelBot(mode)); assert.ok(g.over && g.t > 85 && g.score >= g.stars[1], `${mode}: ${g.score}`); }
+});
+test('varil kulesi: el, dokunuş ve tuşla, yatay ve dik ekranda oynanır; sayılar bozulmaz, listeler büyümez', () => {
+  let s = 411; for (const by of ['el', 'dokun', 'tuş']) for (const [W, H] of [[1280, 720], [720, 1280], [360, 740]]) for (const mode of Object.keys(Barrel.RULES)) { const g = seeded(s++, () => barrelBot(mode, by, { W, H, secs: 40 })), Q = g.barrel_; assert.ok(g.score >= 15, `${mode} ${by} ${W}: ${g.score}`); for (const k of ['x', 'y', 'vy', 'step']) assert.ok(Number.isFinite(Q[k]), k); Q.look = Q.y; Q.pan = Q.x; const P = g.barrelPlace(); assert.ok(Object.values(P).every(Number.isFinite)); assert.ok(Q.casks.length < 40); const p = g.barrelPoint(Q.x, Q.y + .8); assert.ok(p.x > 0 && p.x < W && p.y > 0 && p.y < H, `${W}: ${p.x} ${p.y}`); }
+});
+test('varil kulesi: varile çarpan can kaybeder, çekiçle kırar, delikten bir kat düşer; sakinde tuzak yoktur', () => {
+  const at = (n, F, set = {}, mode = 'klasik') => { const g = new Game('barrel', 1280, 720, null, { touch: true, mode }), t = new Touch(); g.wait = 0; g.update(1 / 60, []); const Q = g.barrel_, d = Barrel.side(n); for (const f of Q.floors) Object.assign(f, { cells: [], hole: null, steam: null, hammer: null }); Object.assign(Q.floors[n], F); Object.assign(Q, { n, x: -d * 3, y: Barrel.ground(n, -d * 3), casks: [], next: 99, best: n, inv: 0 }, set); return { g, t, Q, d, go: k => { for (let i = 0; i < k; i++) { Q.next = 99; g.update(1 / 60, t.hands(g, 1 / 60)); } } }; };
+  const cask = (n, x) => ({ n, x, y: Barrel.ground(n, x), a: 0, fly: false, down: false, gone: 0, vy: 0, no: 1 });
+  { const o = at(2, {}); o.Q.casks.push(cask(2, 0)); o.go(90); assert.equal(o.g.lives, 2); } { const o = at(2, {}, { hammer: 5 }); o.Q.casks.push(cask(2, 0)); o.go(90); assert.equal(o.g.lives, 3); assert.equal(o.g.score, 3); }
+  { const o = at(3, { hole: { x: 1.5, w: 1.15 } }); o.go(110); assert.equal(o.Q.n, 2); assert.equal(o.Q.fell, 1); } { const o = at(2, {}); o.t.press(1, 600, 400); o.go(60); const x = o.Q.x; o.go(60); assert.equal(o.Q.x, x); o.t.release(1); o.go(60); assert.ok(o.Q.x > x); }
+  for (let s = 1; s < 5; s++) { const g = seeded(s, () => barrelBot('sakin')); assert.ok(g.over && !g.barrel_.floors.some(f => f?.hole || f?.steam)); }
+});
+test('varil kulesi: ekran dönünce oyun sürer, yazılar on dilde vardır', async () => {
+  const g = seeded(3, () => barrelBot('klasik', 'dokun', { stop: g => g.t > 9 })), t = g.turned(720, 1280, {}); assert.equal(t.barrel_.x, g.barrel_.x); assert.equal(t.score, g.score);
+  for (const l of LANGS) { const o = (await import(`../src/i18n/diller/${l}.js`)).default; assert.deepEqual(Object.keys(o.play.versions.barrel), Object.keys(Barrel.RULES), l); assert.ok(o.play.barrelRush && o.play.barrelCalm && o.play.touch.barrel && o.games.barrel); }
+});
 test('hedef: puanın yanında sıradaki yıldız durur, bölümün hedefi varsa o yazar', () => {
   const g = new Game('penalty', 1280, 720, null, { touch: true }), S = g.mode.stars; assert.equal(g.aimStar().need, S[0]); g.score = S[0]; assert.equal(g.aimStar().need, S[1]); g.score = S[2]; assert.equal(g.aimStar().need, null); g.score = 3; g.target = 12; assert.equal(g.aimStar().need, 12); g.score = 12; assert.equal(g.aimStar().need, null);
   for (const d of GAMES) { if (d.free || d.held || d.bare || d.goal === false || !d.modes?.[0]?.stars) continue; const a = new Game(d.id, 390, 844, null, { touch: true }).aimStar(); assert.ok(a?.need > 0, d.id); }
 });
 test('yakalanma sahnesi: can bitince oynar ve sonra oyun biter; üç boyut yoksa ya da can varsa oynamaz', () => {
-  const own = GAMES.filter(d => d.ownEnd && !d.wild).map(d => d.id); for (const id of ['runner', 'copter', 'isles', 'hedge', 'strider', 'hopper', 'helix', 'climber', 'meteor', 'swing', 'jetpack', 'rhythm', 'leap', 'hoops', 'penalty', 'sled', 'soar', 'dash']) {
+  const own = GAMES.filter(d => d.ownEnd && !d.wild).map(d => d.id); for (const id of ['runner', 'copter', 'isles', 'hedge', 'strider', 'hopper', 'helix', 'climber', 'meteor', 'swing', 'jetpack', 'rhythm', 'leap', 'hoops', 'penalty', 'sled', 'soar', 'dash', 'barrel']) {
     assert.ok(own.includes(id), id); const run = scene => { const g = new Game(id, 1280, 720, null, { touch: true }); g.wait = 0; if (scene) g.view = { scene: { shoot() {}, point: () => ({ x: 0, y: 0, s: 1 }) } }; g.lives = 1; g.lose(.9); let n = 0; while (!g.over && n < 900) { g.update(1 / 60, []); n++; } return [g, n / 60]; };
     const [a, long] = run(true), [b, short] = run(false); assert.ok(a.over && a.caught_ > 4, id); assert.ok(long > 5 && long < 5.4, `${id} ${long}`); assert.ok(b.over && !b.caught_ && short < 1.1, `${id} ${short}`);
     const t = a.turned(720, 1280, {}); assert.equal(t.caught_, a.caught_); } const c = new Game('hoops', 1280, 720, null, { touch: true, mode: 'sure' }); assert.equal(c.canCatch(), false);
