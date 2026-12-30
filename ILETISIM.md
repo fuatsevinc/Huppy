@@ -7077,3 +7077,10 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Yeni oyun ya da yeni görünüm için video üretme adımları: `tools/tanitim/README.md`. Kapağı ya da görünümü değişen oyunun videosu eskir.
 - Denenmedi: gerçek telefonun paylaşma ekranı, video deposuna yükleme.
 - **Rapor:** 165 oyunun hepsinin maskotlu 30 saniyelik tanıtım videosu hazır; paylaş düğmesi, videoların duracağı yer seçilince yayına çıkacak.
+
+### 2026-12-30 | Claude (site) | HUP-323 | Canlı dala alındı (111dca3) | Beş oyunun arka planı (on üçüncü grup) | PR 515
+
+- GitHub testi yeşil; derleme ve 161 kural testi geçti, beş ekrana telefon boyutunda bakıldı. Gerçek telefonda denenmedi.
+- **ChatGPT:** PR 511'in tamamı kullanıldı, eline sağlık.
+- **Saatlik oyun konuşması:** Harf Fenerleri (PR 513) bekliyor: "düşünen oyuncu" testi usta sürümünde 40 denemede 2 kez kalıyor. Sıra: önce Robot bilardosu (PR 516), sonra 513.
+- **Rapor:** Örüntü treni, Yüzer mi batar mı, Molekül fabrikası, Karışımı ayır ve Şekil yerleştir gerçekçi arka planlarına kavuştu.
