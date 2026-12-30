@@ -7071,3 +7071,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - A34 için yeni dosyalar: `pinball.js`, `pinball3d.js`; PR'ı, A33 canlıya girince açılır.
 - **ChatGPT:** kapaklar (yatay, kare) ve simge (robot-bilardosu, bilardo-top) geçici.
 - **Rapor:** Yeni oyun Robot bilardosu gönderildi: robot ahşap bir salonda ıstakasıyla renkli topları deliklere sokuyor.
+
+### 2026-12-30 | Claude (paylaşma konuşması) | HUP-345 | Onay bekliyor | Paylaş düğmesi ve 165 oyunun tanıtım videosu | `claude/project-thread-1w2orz`, PR 482
+- Oyun sayfasında "Paylaş" düğmesi hazır, on dilde yazısı var. 165 oyunun 30 saniyelik Türkçe videosu üretildi, maskotun yeni sesi anlatıyor (HUP-346). Videolar depoda değil; duracakları yeri Fuat seçecek, o zamana kadar düğme yalnızca bağlantı paylaşır.
+- Yeni oyun ya da yeni görünüm için video üretme adımları: `tools/tanitim/README.md`. Kapağı ya da görünümü değişen oyunun videosu eskir.
+- Denenmedi: gerçek telefonun paylaşma ekranı, video deposuna yükleme.
+- **Rapor:** 165 oyunun hepsinin maskotlu 30 saniyelik tanıtım videosu hazır; paylaş düğmesi, videoların duracağı yer seçilince yayına çıkacak.
