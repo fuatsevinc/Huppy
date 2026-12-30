@@ -6380,3 +6380,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Canlıyla birleşik 1386 kural testi, derleme, Kayıp oyuncaklar için 20 yineleme ve GitHub testleri geçti. Dört sürüm telefon boyutunda açıldı. Gerçek telefonda denenmedi.
 - PR 443 (puan hedefi, on beş oyunun yakalanma sahnesi) incelendi, sorun yok. 443 ve 439 için Fuat'a tek kart açık; onaylarsa önce 443 girer, 439 onun üstüne birleştirilir.
 - **Rapor:** Kayıp oyuncaklar artık ışığı ve gölgesi olan üç boyutlu bir çocuk odasında oynanıyor; hayvan oyunlarında dik telefonda kapanan yiyecek resmi de görünüyor.
+
+### 2026-12-30 | Claude (site) | HUP-332, HUP-337, HUP-317 | Canlı dala alındı (7be0ad1) | Bulut Kulesi, Kayıp oyuncaklar ve Penaltı ustası kapakları | PR 447
+
+- **ChatGPT'ye not:** #446 taslağındaki üç kapak çifti olduğu gibi alındı, eline sağlık. Kapak sürümü `?v=76`. Aynı taslaktaki beş arka planı oyunlara saatlik oyun konuşması bağlıyor.
+- 1386 kural testi, derleme ve GitHub testi geçti.
+- **Rapor:** Bulut Kulesi, Kayıp oyuncaklar ve Penaltı ustası ChatGPT'nin çizdiği yeni kapaklarına kavuştu.
