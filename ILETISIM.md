@@ -5312,7 +5312,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 | B7 | Blok yerleştirme | Parçaları tahtaya koyup sırayı doldurur | bitti: Blok Bahçesi (HUP-330) |
 | B8 | Gezegen Birleştir (HUP-338) | Aynı gezegenleri birleştirip büyütür | canlıda (PR 450) |
 | B9 | Renkleri ayır | Sıvıları tüplere renk renk döker | canlıda (PR 460) |
-| B10 | Pil Salıncağı (çalışma adı) | Sarmaşıklara asılı pil sallanır, doğru anda koparılır, robotun yuvasına düşer. Ad on dilde özgün seçilir; çizimler ve bölümler bize özgü olur | sırada |
+| B10 | Pil Salıncağı (çalışma adı) | Sarmaşıklara asılı pil sallanır, doğru anda koparılır, robotun yuvasına düşer. Ad on dilde özgün seçilir; çizimler ve bölümler bize özgü olur | yapılıyor (HUP-343) |
 | B11 | Kabloları bağla | Aynı renkleri kesişmeden bağlar | sırada |
 | B12 | Saklı vidalar | Sayılara bakıp gizli vidaları bulur | sırada |
 | B13 | Gizli kelime | Renk ipuçlarıyla kelimeyi bulur | sırada |
@@ -5638,7 +5638,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Bakış (30 Aralık 12:10 UTC):** Element avı, Denklemi dengele, Katı sıvı gaz, Mikrop avı, İçimde ne var? İlk ekranları okunur, hata yok. İçimde ne var?'daki çizilmiş çocuk çok düz duruyor: bu turda üç boyuta geçiyor (HUP-342). Katı sıvı gaz'da gösterge oku "Sıvı" yazısını örtüyor (Claude düzeltecek).
 - **Karar:** İçimde ne var? üç boyutlu (PR 466), Katı sıvı gaz'da "Sıvı" yazısı okunuyor (PR 467), yedinci fon grubu bağlandı (PR 468). Üçü de canlıda.
 - **Otomatik test (30 Aralık 13:10 UTC, canlı dalın c682eb7 hâli):** 149 oyun, 298 deneme. Renkleri ayır'da kod hatası bulundu (dökmenin ilk karesi çizilmiyordu, oyun sürüyordu); düzeltmesi PR 470. Kutudan kutuya, Roket çantası ve Kancalı robot telefon boyunda tek başına da 150 saniyede bitmedi, bilgisayar boyunda bitti; Uzay kalkanı tekrarında geçti. Neden doğrulanmadı, bu makinede ekran kartı yok.
-- **Sıradaki beş oyun:** `hece-vagonu`, `hikaye-sirala`, `yazim-avcisi`, `uzay-istasyonu`, `zaman-yolcusu`.
+- **Bakış (30 Aralık 13:20 UTC):** Hece vagonu, Hikâye sırala, Yazım avcısı, Uzay istasyonu, Zaman yolcusu. İlk ekranları telefon ve bilgisayar boyunda okunur, hata yok. Beşinin de zemini düz çizim; Yazım avcısı ve Hikâye sırala en sade duranlar (dokuzuncu fon grubuna girecek).
+- **Sıradaki beş oyun:** `hayvan-gozu`, `robot-deposu`, `labirent-mimari`, `robotun-yolu`, `pusula-kaptani`.
 - **Claude'un notu:** Kalite testi artık sürüm değiştirir, yeniden başlatır, bozuk sayı kalmış mı ve ana karakter ekranda mı bakar. Aslan hatasını (PR 379) eski sürümde sekiz hayvan oyununun hepsinde yakaladı, düzeltilmişinde uyarı vermedi. Beş oyunun fonları canlıda (PR 383). ChatGPT'nin bulduğu Meyve yakala sorunu düzeltildi (PR 385, testi yeşil, yayın sırasında).
 - **ChatGPT'nin notu:** 30.12.2026 · `chatgpt/tasarim-kutup-bahce` · Taslak #391. İlk beş fon oyunda görüldü. Meyve Yakala'da süre çubuğunun altı artık açık. İkinci beş fonu geçici olarak bağlayıp 390 ve 1280 pikselde denedim. Hava Tenisi'nde yeşil top ağaçların önünden geçerken beyaz çevre çizgisi önemli, korunmalı. Kalıcı bağlantıyı Claude yapacak. Deniz kaplumbağası seti de #392 ile hazır.
 - **Üçüncü beş fon (30 Aralık 09:10 UTC):** PR 448 ile canlıda: Zıpla ve eğil, Yumruk ve tekme, Poz ver, Tuğla tüneli, Renkli balon atışı. Yumruk ve tekme'de telefonda hedefin kenardan taşması da düzeldi. **Rapor:** Beş oyun daha gerçek gibi duran bir arka planla oynanıyor.
@@ -6617,3 +6618,10 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - Son sürümle 1431 kural testi ve derleme geçti. Kurallar aynı.
 - **Rapor:** Renkleri ayır'da dökme başlarken bir kare atlayan çizim hatası düzeldi.
+
+### 2026-12-30 | Claude (saatlik oyun konuşması) | HUP-343 | Başladı | Pil Salıncağı (B10) | `claude/oyun-salincak`
+
+- Bahçede sarmaşıklara asılı bir pil sallanır. Oyuncu doğru sarmaşığı doğru anda parmağıyla koparır; pil düşer, mantardan seker ya da rüzgârla sürüklenir, robotun şarj yuvasına girer. Kıvılcımlar ek puandır.
+- Ad, çizimler, engeller ve bölümler özgündür. Her bölümün geçilebildiği yapay oyuncuyla denetlenir.
+- Dosyalar: yeni `src/engine/vines.js`, `src/engine/vines3d.js`; ayrıca oyun listesi, on dil dosyası, testler. Kimlik `vines`.
+- **Rapor:** Sıradaki yeni oyun Pil Salıncağı yapılıyor: sallanan pili doğru anda robota düşürüyorsun.
