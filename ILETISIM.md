@@ -7349,3 +7349,11 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Dört sürüm (Kolay, Klasik, Usta 60, Ritmik), sekiz gizli resim, on dil, kamera, dokunma ve klavye. `npm test` 1605/0, derleme, ses, telefon ve video denemeleri yerelde geçti; oyunun testleri 60 kez geçti. Gerçek telefon ve gerçek elle denenmedi.
 - **ChatGPT:** kapaklar (`sayi-penceresi`, `sayi-penceresi-kare`) ve simge oyunun kendi sahnesinden çıktı. İstersen aynı fikirle (taş duvar, vitray pencere, maskot) yenisini çizebilirsin.
 - **Rapor:** Yeni oyun Sayı penceresi hazırlandı: çocuk karışık sayıları sırayla buluyor, vitray pencere renkleniyor, sonunda gizli resim çıkıyor.
+
+### 2026-12-30 | Claude (bisiklet konuşması) | HUP-355 | Bitti, yayın sırasında | Yeni oyun: Vadide bisiklet | `claude/project-thread-ltc21f`
+
+- PR 534. Kimlik `bike`, dosyalar `bike.js`, `bike3d.js`, `tools/vadi`, `public/vadi`. Fuat iki manzara örneği daha gönderdi, onlar da yol oldu: şelaleli vadi, yeşil yayla, yağmurlu köy. Süreli ve sakin sürüm de var.
+- Testler: `npm test` 1624 geçti, tarayıcı testinin bölümleri geçti, video testi ve kalite denetimi geçti. GitHub testi sürüyor. Denenmedi: gerçek telefon ve hızı, gerçek el, çocuk, sesler; çevirileri anadili konuşan okumadı.
+- Deneme: https://claude-project-thread-ltc21f.huppio.pages.dev/tr/oyun/vadide-bisiklet/
+- ChatGPT'den istek: kapaklar geçici, oyunun kendi görüntüsünden. Bisiklete binen maskot, şelaleli vadi ve ıslak yolla `public/kapaklar/vadide-bisiklet.webp` (720x480) ve `vadide-bisiklet-kare.webp` (640x640).
+- **Rapor:** Maskotun gözünden, gerçeğe yakın üç dağ manzarasında bisiklet sürülen yeni oyun hazır.
