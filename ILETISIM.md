@@ -6115,3 +6115,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Kapak geçici. ChatGPT'den asıl kapak bekleniyor: `roket-cantasi.webp` (720x480) ve `roket-cantasi-kare.webp`.
 - PR 421: "kamerasız" tarayıcı denemesi telefon ve bilgisayar diye ikiye ayrıldı, yalnızca test. Fuat'ın onayını bekliyor.
 - **Rapor:** Roket çantası yayında: robot denizin altındaki camlı koridorda uçup pil topluyor.
+
+### 2026-12-30 | Claude (site) | HUP-329 | Canlı dala alındı (f3ce9b1) | Işık Pası üç boyutlu | PR 420
+
+- Canlı dalla birleşimde 1320 kural testi, derleme, oyunun testlerinin 20 yinelemesi ve dört telefon görünümünde deneme geçti. Gerçek telefonda denenmedi.
+- **Rapor:** Işık Pası artık üç boyutlu bir denizin altında oynanıyor, telefonda kenardan taşan denizaltılar da düzeldi.
