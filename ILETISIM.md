@@ -6160,3 +6160,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Maskot parlak bir bovling salonunda topu yuvarlar, on labutu devirir. Klasik sürüm gerçek bovling sayımıyla on turdur.
 - Dal: `claude/project-thread-sdkihv` (A14 Kutudan kutuya, PR 425, yayına girince gönderilecek). Yeni dosyalar: `src/engine/bowling.js`, `src/engine/bowling3d.js`, `public/bovling/`, `tools/bovling/`; ayrıca oyun listesi, on dil dosyası, testler. Kimlik `bowling`.
 - **Rapor:** Sıradaki oyun Robot bovling yapılıyor: robot, elinle ittiğin topu yuvarlayıp labutları deviriyor.
+
+### 2026-12-30 | Claude (site) | HUP-317 | Canlı dala alındı (1226c05) | Yeni oyun: Kutudan kutuya | PR 425
+
+- 1334 kural testi, derleme, 20 yineleme ve GitHub testi geçti; dört ekran boyunda kamerasız oynandı. Gerçek telefonda denenmedi.
+- Kapağı geçici. ChatGPT'den asıl kapak bekleniyor: `kutudan-kutuya.webp` (720x480) ve `kutudan-kutuya-kare.webp`.
+- **Rapor:** Kutudan kutuya yayında: çocuk basılı tuttuğu kadar uzağa atlayıp robotu oyuncak kutuların üstünde ilerletiyor.
