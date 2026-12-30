@@ -53,6 +53,7 @@ import * as Jet from '../src/engine/jetpack.js';
 import * as Beat from '../src/engine/rhythm.js';
 import * as Leap from '../src/engine/leap.js';
 import * as Bowl from '../src/engine/bowling.js';
+import * as Pen from '../src/engine/penalty.js';
 import * as Hoop from '../src/engine/hoops.js';
 import * as Golf from '../src/engine/golf.js';
 import { BIRDS, Land, project } from '../src/engine/flight.js';
@@ -5517,4 +5518,37 @@ test('bulut kulesi: basılı kalan parmak ve kapalı kalan yumruk yeni kat bıra
 test('bulut kulesi: ekran dönünce kule durur, düz çizim hatasızdır, on dilde yazıları vardır', async () => {
   const g = seeded(3, () => towerBot('klasik', 'dokun', { stop: g => g.tower_?.floors.length >= 9 })), t = g.turned(720, 1280, {}); assert.equal(t.tower_.floors.length, 9); assert.equal(t.score, g.score); assert.ok(t.towerPlace().s > 0);
   for (const l of LANGS) { const o = (await import(`../src/i18n/diller/${l}.js`)).default; assert.deepEqual(Object.keys(o.play.versions.tower), Object.keys(Kule.RULES), l); assert.equal(o.play.towerWords.length, 10, l); assert.ok(o.play.towerDrive && o.play.touch.tower && o.games.tower); }
+});
+
+// Penaltı ustası: yapay oyuncu kalecinin vuruş anında duracağı yeri bekler, boş köşeye vurur; err metre olarak en çok sapması.
+const penBot = (mode, by = 'dokun', { W = 1280, H = 720, err = .3, secs = 600, stop = () => false } = {}) => {
+  const g = new Game('penalty', W, H, null, { touch: by !== 'el', mode }), t = new Touch(), hand = { id: 1, hs: 90 }; g.wait = 0; let n = -1, off = [0, 0, 1], down = false, shut = 0;
+  for (let i = 0; i < secs * 60 && !g.over && !stop(g); i++) {
+    const Q = g.penalty_, ready = Q?.phase === 'hazir', M = Q && Pen.keeper(Q.made, g.penaltyRules()), at = Q ? Math.sin(Q.sway + M.w * Pen.RUN) * M.amp : 0; if (ready && n !== Q.n) { n = Q.n; const r = () => Math.random() + Math.random() - 1; off = [r() * err, r() * err * .5, .5 + Math.random() * .9]; }
+    const to = { x: (at > 0 ? -2 : 2) + off[0], y: Math.min(Pen.HIGH, Math.max(Pen.LOW, off[2] + off[1])) }, wall = Q && g.penaltyWall(Q, g.penaltyRules(), Q.t + Pen.RUN + .33), free = !wall || Math.abs(wall.x - to.x / 2) > .55, go = ready && (Q.at > .7 && Math.abs(at) > M.amp * .6 && free && Math.abs(Q.aim.x - to.x) < .15 || Q.at > 6);
+    if (by === 'tuş') { const dx = ready ? to.x - Q.aim.x : 0, dy = ready ? to.y - Q.aim.y : 0; t.key('ArrowRight', dx > .06, g); t.key('ArrowLeft', dx < -.06, g); t.key('ArrowUp', dy > .06, g); t.key('ArrowDown', dy < -.06, g); t.key(' ', go, g); g.update(1 / 60, t.hands(g, 1 / 60)); continue; }
+    if (by === 'el') { if (go) shut = 14; const x = W * (.5 + to.x / Pen.FAR * .30), y = H * (.66 - (to.y - Pen.LOW) / (Pen.HIGH - Pen.LOW) * .36); g.update(1 / 60, [Object.assign(hand, { l: handUp(shut-- > 0 ? [1, 0, 0, 0, 0] : [1, 1, 1, 1, 1], x, y, 90) })]); continue; }
+    const p = g.penaltyPoint(to.x, to.y, Pen.GOAL.z); if (ready && !down && Q.at > .1 && Q.n >= shut) { t.press(1, p.x, p.y); down = true; } else if (down && go) { t.release(1); down = false; shut = Q.n + 1; } else if (down) t.move(1, p.x, p.y); g.update(1 / 60, t.hands(g, 1 / 60));
+  }
+  return g;
+};
+test('penaltı ustası: boş köşe goldür, kaleciye giden tutulur, direğe değen döner, falso topu kıvırır', () => {
+  const shot = (to, K, curve = 0, wall = null) => { const b = Pen.kick(to), hits = []; for (let i = 0; i < 100; i++) { Pen.fly(b, 1 / 60, { K, wall, curve, hit: who => hits.push(who) }); for (const k of ['x', 'y', 'z']) assert.ok(Number.isFinite(b[k])); assert.ok(b.y >= Pen.BALL - 1e-6); if (b.done === 'gol') assert.ok(b.z <= Pen.GOAL.z + Pen.GOAL.deep + 1e-6); } return [b.done, hits, b]; }, K = { x: 0, hx: 0, hy: 1 };
+  for (const x of [-2.1, 2.1]) for (const y of [.4, 1, 1.6]) assert.equal(shot({ x, y }, K)[0], 'gol', `${x} ${y}`); assert.ok(shot({ x: 2, y: 1 }, K)[1].includes('file')); assert.equal(shot({ x: .1, y: 1 }, K)[0], 'kaleci'); const post = shot({ x: 2.6, y: 1 }, K); assert.ok(post[1].includes('direk')); assert.notEqual(post[0], 'gol'); assert.equal(shot({ x: 3.2, y: 1 }, K)[0], 'aut'); assert.equal(shot({ x: .4, y: .5 }, null, 0, { x: .2 })[0], 'engel'); assert.equal(shot({ x: 0, y: 1 }, { x: 1.5, hx: 1.5, hy: 1 }, -1)[0], 'gol'); const a = Pen.kick({ x: 0, y: 1 }); for (let i = 0; i < 36; i++) Pen.fly(a, 1 / 60, { curve: 1 }); assert.ok(a.x > .5);
+});
+test('penaltı ustası: iyi oynayan yıldız alır, rastgele vuran çok ilerleyemez, vurmayan puan almaz', () => {
+  for (const s of [2, 5, 8]) { const g = seeded(s, () => penBot('klasik', 'dokun', { err: .3, secs: 1500 })); assert.ok(g.score >= g.stars[1], `${s}: ${g.score}`); const bad = seeded(s, () => penBot('klasik', 'dokun', { err: 5, secs: 1500 })); assert.ok(bad.over && bad.score < g.stars[2], `${s}: ${bad.score}`); }
+  for (const mode of ['sure', 'sakin']) { const g = seeded(4, () => penBot(mode)); assert.ok(g.over && g.score >= g.stars[0], `${mode}: ${g.score}`); const none = new Game('penalty', 1280, 720, null, { touch: true, mode }), t = new Touch(); none.wait = 0; for (let i = 0; i < 60 * 95; i++) none.update(1 / 60, t.hands(none, 1 / 60)); assert.ok(none.over); assert.equal(none.score, 0); }
+});
+test('penaltı ustası: elle, dokunarak ve tuşla, iki ekran yönünde oynanır', () => {
+  let s = 171; for (const by of ['el', 'dokun', 'tuş']) for (const [W, H] of [[1280, 720], [720, 1280]]) for (const mode of Object.keys(Pen.RULES)) { const g = seeded(s++, () => penBot(mode, by, { W, H, secs: 50 })); assert.ok(g.score >= 15, `${mode} ${by} ${W}: ${g.score}`); }
+});
+test('penaltı ustası: kısa dokunuş bir kez vurur, basılı parmak ve açık el vurmaz, sakin sürüm bitmez', () => {
+  const g = new Game('penalty', 1280, 720, null, { touch: true, mode: 'sure' }), t = new Touch(), run = n => { while (n--) g.update(1 / 60, t.hands(g, 1 / 60)); }; g.wait = 0; run(30); const p = g.penaltyPoint(2, 1, Pen.GOAL.z); t.press(1, p.x, p.y); run(120); assert.equal(g.penalty_.phase, 'hazir'); t.release(1); run(4); assert.equal(g.penalty_.phase, 'kosu'); assert.ok(Math.abs(g.penalty_.to.x - 2) < .1 && Math.abs(g.penalty_.to.y - 1) < .1); run(300); assert.equal(g.penalty_.n, 1); assert.equal(g.score > 0, true); t.press(2, p.x, p.y); t.release(2); run(200); assert.equal(g.penalty_.n, 2, 'çok kısa dokunuş da vurur');
+  const h = new Game('penalty', 1280, 720, null, { mode: 'sure' }), hand = { id: 1, hs: 90 }; h.wait = 0; for (let i = 0; i < 400; i++) h.update(1 / 60, [Object.assign(hand, { l: handUp([1, 1, 1, 1, 1], 640 + 250 * Math.sin(i / 30), 340, 90) })]); assert.equal(h.penalty_.n, 0); assert.equal(h.penalty_.phase, 'hazir');
+  const c = seeded(6, () => penBot('sakin', 'dokun', { err: 9, secs: 60 })); assert.ok(!c.over, 'sakin sürüm kaçırınca bitmez');
+});
+test('penaltı ustası: ekran dönünce oyun sürer, on dilde yazıları vardır', async () => {
+  const g = seeded(3, () => penBot('klasik', 'dokun', { stop: g => g.t > 9 })), t = g.turned(720, 1280, {}); assert.equal(t.penalty_.made, g.penalty_.made); assert.equal(t.score, g.score);
+  for (const l of LANGS) { const o = (await import(`../src/i18n/diller/${l}.js`)).default; assert.deepEqual(Object.keys(o.play.versions.penalty), Object.keys(Pen.RULES), l); assert.ok(o.play.penaltyRush && o.play.penaltyCalm && o.play.penaltyFive && o.play.touch.penalty && o.games.penalty); }
 });
