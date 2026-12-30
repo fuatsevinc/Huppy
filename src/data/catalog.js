@@ -89,6 +89,7 @@ import '../engine/pour.js';
 import '../engine/vines.js';
 import '../engine/hoses.js';
 import '../engine/hogs.js';
+import '../engine/lantern.js';
 import '../engine/flight.js';
 import '../engine/crawl.js';
 import '../engine/wild.js';
@@ -124,6 +125,8 @@ import '../engine/patrol.js';
 import '../engine/lander.js';
 import '../engine/angler.js';
 import '../engine/archer.js';
+import '../engine/billiard.js';
+import '../engine/pinball.js';
 import '../engine/brick.js';
 import '../engine/sling.js';
 import '../engine/balloons.js';
@@ -158,6 +161,8 @@ const CONTENT = {
   dodge: { slug: 'zipla-ve-egil', category: 'beden', color: '#0c94a6' },
   fight: { slug: 'yumruk-ve-tekme', category: 'beden', color: '#2a1f4a' },
   pose: { slug: 'poz-ver', category: 'beden', color: '#b14bff' },
+  pinball: { slug: 'robot-tilti', category: 'hizli', color: '#6a2fd0' },
+  billiard: { slug: 'robot-bilardosu', category: 'hizli', color: '#0f7a58' },
   archer: { slug: 'hedef-okcusu', category: 'hizli', color: '#3f9a4c' },
   angler: { slug: 'balik-tut', category: 'hizli', color: '#1f8fb5' },
   lander: { slug: 'aya-inis', category: 'hizli', color: '#5b6b8c' },
@@ -252,6 +257,7 @@ const CONTENT = {
   vines: { slug: 'pil-salincagi', category: 'zihin', color: '#3f9a3a' },
   hoses: { slug: 'hortum-bahcesi', category: 'zihin', color: '#2f9e6a' },
   hogs: { slug: 'uykucu-kirpiler', category: 'zihin', color: '#c96a2b' },
+  lantern: { slug: 'harf-fenerleri', category: 'zihin', color: '#2f45a8' },
   depot: { slug: 'robot-deposu', category: 'zihin', color: '#a5652f' },
   chess: { slug: 'satranc', category: 'zihin', color: '#2d4f86' },
   checkers: { slug: 'dama', category: 'zihin', color: '#a5633a' },

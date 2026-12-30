@@ -293,6 +293,12 @@ export const PROPS = {
     const cam = mat('#cfeaff', { transparent: true, opacity: .26, roughness: .05, clearcoat: 1, side: THREE.DoubleSide, depthWrite: false }), rim = mat('#58efff', { roughness: .2, clearcoat: 1 }), hoop = (y, r, w) => { const o = new THREE.Mesh(new THREE.TorusGeometry(r, w, 16, 90), rim); return at(o, 0, y, 0, Math.PI / 2 - .25); }, wall = at(new THREE.Mesh(new THREE.CylinderGeometry(70, 70, 132, 64, 1, true), cam), 0, 10, 0, .25);
     return G(at(G(PLANET_ART.jupiter()), -20, 36, 0, 0, 0, 0, .52), at(G(PLANET_ART.dunya()), 38, 48, 10, 0, 0, 0, .33), at(G(PLANET_ART.mars()), 30, 4, 10, 0, 0, 0, .25), at(G(PLANET_ART.gunes()), -4, -66, 0, 0, 0, 0, .3), wall, hoop(-54, 70, 5), at(disc(73, 14, mat('#e6ecf6', { roughness: .25, clearcoat: 1 })), 0, 82, 0, .25));
   }],
+  // Üstünde A harfi yanan cam fener.
+  'harf-feneri': [() => {
+    const brass = mat('#e0a040', { metalness: .6, roughness: .3, clearcoat: .8 }), glow = mat('#ffc42e', { roughness: .25, clearcoat: 1, emissive: '#ff9a00', emissiveIntensity: .55 }), white = mat('#fff', { roughness: .4 }), dark = mat('#3a2a10', { roughness: .5 }), g = G(at(ball(1, glow), 0, 4, 0, 0, 0, 0, [54, 56, 50]));
+    for (const [y, r, h] of [[-54, 40, 13], [-65, 28, 11], [58, 40, 13], [69, 26, 11]]) { const c = new THREE.Mesh(new THREE.CylinderGeometry(r, r, h, 40), brass); g.add(at(c, 0, y, 0)); } g.add(at(new THREE.Mesh(new THREE.TorusGeometry(14, 4, 14, 36), brass), 0, -84, 0)); for (const s of [-1, 1]) g.add(tube([V(s * 32, -52, 20), V(s * 52, 2, 22), V(s * 32, 56, 20)], 3, brass));
+    for (const [m, w, z] of [[dark, 11, 50], [white, 6.5, 55]]) g.add(tube([V(-21, 30, z), V(0, -27, z), V(0, -27, z)], w, m), tube([V(21, 30, z), V(0, -27, z), V(0, -27, z)], w, m), tube([V(-12, 11, z), V(0, 11, z), V(12, 11, z)], w, m)); return g;
+  }],
   // Kuru yaprakların üstünde uyuyan kirpi.
   'uyuyan-kirpi': [() => {
     const back = mat('#6a4128', { roughness: .6 }), tip = mat('#e0bb86', { roughness: .5 }), face = mat('#f6d8ac', { roughness: .4, clearcoat: .6 }), dark = mat('#241524', { roughness: .3, clearcoat: 1 }), pink = mat('#ff9a88', { roughness: .5 }), g = G(at(ball(1, back), 14, -8, 0, 0, 0, 0, [64, 54, 46]));

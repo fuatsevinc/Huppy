@@ -33,6 +33,7 @@ import { drawPlanet } from '../engine/merge.js';
 import { drawCell, drawVine } from '../engine/vines.js';
 import { drawBloom, drawHose, drawTap } from '../engine/hoses.js';
 import { drawHog, drawNum, drawPile } from '../engine/hogs.js';
+import { drawLantern } from '../engine/lantern.js';
 import { drawTruck } from '../engine/depot.js';
 import { MINIS, drawMini } from '../engine/snake.js';
 import { drawCube } from '../engine/cubes.js';
@@ -77,6 +78,7 @@ export const scenes = {
   cubes: ['#4f9fdc','#173a78','robot-tamam robot-sevinc'],
   harvest: ['#f0a63c','#7c3a1a','elma limon üzüm karpuz hasat robot-sevinc robot-merhaba'],
   four: ['#6fb6e8','#2f7a45','robot-sevinc robot-merhaba'],
+  lantern: ['#5a6fd0','#141a52','robot-sevinc robot-merhaba'],
   hogs: ['#ffc27a','#b4602a','robot-sevinc robot-merhaba'],
   hoses: ['#8fd46a','#4f9f4a','robot-sevinc robot-merhaba'],
   vines: ['#6cc0f0','#8fd46a','robot-sevinc robot-merhaba'],
@@ -100,6 +102,8 @@ export const scenes = {
   bee: ['#ffe89a','#c98a08','yaban-ari'],
   octopus: ['#f2a58c','#7a2a3a','yaban-ahtapot'],
   snake: ['#2fa58c','#17456f','robot-tamam robot-sevinc'],
+  pinball: ['#5a2fc8','#1f4fb4','tilt-top robot-merhaba'],
+  billiard: ['#6b3a28','#3a1d18','bilardo-top robot-merhaba'],
   archer: ['#7ec9ee','#4f9a3c','yay-hedef robot-merhaba'],
   angler: ['#1a7fb0','#0d2f5c','olta-balik robot-merhaba'],
   lander: ['#14132e','#5b6b8c','ay-modulu'],
@@ -615,6 +619,10 @@ export function paint(ctx, id, time, target) {
       x.save(); x.translate(50-turn*7,30-fall*5); x.rotate(-turn*.12); const s=132+fall*16; x.drawImage(sprite('kus-vadi'),-s/2,-s*.42,s,s); x.restore();
       draw(key,50+turn*13,38+fall*4-(glide?0:w*2),64+fall*6,turn*.34); break;
     }
+    case 'lantern': {
+      // Fenerler sırayla yanar, sonunda hepsi altın olur.
+      const t=time%4.2, A=[1,0,2]; [0,1,2].forEach(i=>{ const X=20+i*30, a=Math.min(1,Math.max(0,(t-.5-i*.3)*4)), b=Math.min(1,Math.max(0,(t-2.2-i*.25)*4)); drawLantern(x,X,30-(b>=1?Math.abs(Math.sin((t-i*.25)*5))*3:0),28,b>0?2:a>0?A[i]:null,b>0?'ABC'[i]:'BKC'[i],b>0?b:a); }); draw(t>3?'robot-sevinc':'robot-merhaba',50,79,34); break;
+    }
     case 'hogs': {
       // Yapraklar dağılır, altından sayı ve uyuyan kirpi çıkar.
       const t=time%4, a=Math.min(1,Math.max(0,(t-.6)*2.4)), b=Math.min(1,Math.max(0,(t-1.8)*2)); if(a>.3) drawNum(x,1,22,26,22*Math.min(1,(a-.3)*2)); drawPile(x,22,26,30,1-a);
@@ -689,6 +697,20 @@ export function paint(ctx, id, time, target) {
       if(t<meet){ const [a,b]=p(k); drawMini(x,a,b-Math.abs(Math.sin(time*4))*2,5.4,MINIS[7],{t:time,wave:true}); }
       x.beginPath(); for(let i=0;i<=n*4;i++){ const [a,b]=p(u0-i*.075); i?x.lineTo(a,b):x.moveTo(a,b); } x.lineJoin='round'; x.strokeStyle='#1c1430'; x.lineWidth=3.4; x.stroke(); x.strokeStyle='#5ff4ff'; x.lineWidth=1.5; x.stroke();
       for(let i=n;i>0;i--){ const [a,b]=p(u0-i*.3); drawMini(x,a,b,4.8,MINIS[i===5?7:i-1],{t:time+i}); } { const [a,b]=p(u0); draw(t>meet&&t<meet+1?'robot-sevinc':'robot-tamam',a,b-3,23); } break;
+    }
+    case 'pinball': {
+      // Cam top kubbelerden seker, aşağı inince kol onu yukarı fırlatır.
+      const p=(time*.5)%1, P=[[62,80],[30,40],[52,24],[72,44],[38,66],[62,80]], k=p*5, i=Math.min(4,Math.floor(k)), f=k-i, X=P[i][0]+(P[i+1][0]-P[i][0])*f, Y=P[i][1]+(P[i+1][1]-P[i][1])*f, dome=(a,b,c,j)=>{ const h=i+1===j&&f>.85||i===j&&f<.15; x.fillStyle='#fff'; x.beginPath(); x.arc(a,b,h?11:9.5,0,7); x.fill(); x.fillStyle=c; x.beginPath(); x.arc(a,b,h?9:7.5,0,7); x.fill(); x.fillStyle='#fffb'; x.beginPath(); x.arc(a-2.4,b-2.8,1.8,0,7); x.fill(); };
+      x.fillStyle='#ffd23a'; for(const [a,b] of [[14,18],[88,30],[84,66],[12,60]]){ x.beginPath(); x.arc(a,b,1.6+Math.sin(time*4+a)*.6,0,7); x.fill(); } dome(20,36,'#ff8a2a',1); dome(54,12,'#ff5fa8',2); dome(82,46,'#19c2cf',3);
+      const arm=(a,s,u)=>{ x.strokeStyle='#ff4f9a'; x.lineCap='round'; x.lineWidth=8; const q=u?-.45:.4; x.beginPath(); x.moveTo(a,84); x.lineTo(a+s*24*Math.cos(q),84+24*Math.sin(q)); x.stroke(); x.strokeStyle='#ffd02e'; x.lineWidth=5; x.stroke(); }; arm(18,1,i===4&&f<.12); arm(82,-1,p>.97||p<.07);
+      x.fillStyle='#bff4ff66'; x.strokeStyle='#e9fdff'; x.lineWidth=1.6; x.beginPath(); x.arc(X,Y,12,0,7); x.fill(); x.stroke(); draw('robot-merhaba',X,Y,19); x.fillStyle='#fffc'; x.beginPath(); x.ellipse(X-5,Y-6.5,3,1.8,-.7,0,7); x.fill(); break;
+    }
+    case 'billiard': {
+      // Istaka vurur, beyaz top renkli topu deliğe gönderir.
+      const p=(time*.36)%1, ball=(X,Y,c,r=5)=>{ x.fillStyle='#0004'; x.beginPath(); x.ellipse(X+1,Y+2.5,r,r*.7,0,0,7); x.fill(); x.fillStyle=c; x.beginPath(); x.arc(X,Y,r,0,7); x.fill(); x.fillStyle='#fffc'; x.beginPath(); x.arc(X-r*.32,Y-r*.36,r*.24,0,7); x.fill(); };
+      x.fillStyle='#8a4f2a'; x.beginPath(); x.roundRect(4,30,92,62,8); x.fill(); x.fillStyle='#12805c'; x.beginPath(); x.roundRect(11,37,78,48,3); x.fill(); x.fillStyle='#0b0a0d'; for(const X of [12,50,88]) for(const Y of [37,85]){ x.beginPath(); x.arc(X,Y,5.4,0,7); x.fill(); }
+      const pull=p<.3?p/.3:p<.34?1-(p-.3)/.04:0, a=p<.34?0:Math.min(1,(p-.34)/.14), b=p<.48?0:Math.min(1,(p-.48)/.22), e=b*(2-b); ball(70,74,'#2f7fe8'); ball(34,48,'#ffc928'); if(b<1) ball(60+27*e,54-16*e,'#ee3f34'); ball(28+24*a+3*e,66-8*a,'#ffffff');
+      if(p<.5){ x.strokeStyle='#edc98c'; x.lineWidth=2; x.beginPath(); x.moveTo(21-pull*9,68.4+pull*3); x.lineTo(-8-pull*9,78+pull*3); x.stroke(); } draw(b>=1?'robot-sevinc':'robot-merhaba',24,20+Math.sin(time*2)*.6,28); break;
     }
     case 'archer': {
       // Yay gerilir, ok uçar, hedefe yapışır.

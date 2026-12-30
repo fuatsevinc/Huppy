@@ -34,7 +34,7 @@ Object.assign(Game.prototype, {
   atomSpots() {
     if (this.atom_?.phase !== 'plan') return []; return this.atomPlace().rows.flatMap(b => { const { add, less } = this.atomKeys(b); return [{ id: b.k + '+', k: b.k, by: 1, ...add }, { id: b.k + '-', k: b.k, by: -1, ...less }]; });
   },
-  atomKeys(b) { return b.tall ? { add: { x: b.x, y: b.y - b.h * .17, r: Math.min(b.w * .36, b.h * .3) }, less: { x: b.x + b.w * .26, y: b.y + b.h * .32, r: b.h * .15 }, num: { x: b.x - b.w * .16, y: b.y + b.h * .32 } } : { add: { x: b.x + b.w * .32, y: b.y, r: Math.min(b.w * .17, b.h * .44) }, less: { x: b.x - b.w * .36, y: b.y, r: Math.min(b.w * .12, b.h * .3) }, num: { x: b.x - b.w * .04, y: b.y } }; },
+  atomKeys(b) { return b.tall ? { add: { x: b.x, y: b.y - b.h * .17, r: Math.min(b.w * .36, b.h * .3) }, less: { x: b.x + b.w * .30, y: b.y + b.h * .32, r: b.h * .15 }, num: { x: b.x - b.w * .20, y: b.y + b.h * .32 } } : { add: { x: b.x + b.w * .32, y: b.y, r: Math.min(b.w * .17, b.h * .44) }, less: { x: b.x - b.w * .36, y: b.y, r: Math.min(b.w * .12, b.h * .3) }, num: { x: b.x - b.w * .04, y: b.y } }; },
   atomDeal() { const o = this.atom_, k = (o?.k ?? -1) + 1, list = RULES[this.mode.id][k], pick = list[Math.random() * list.length | 0]; this.atom_ = { k, pick, want: need(pick), have: { p: 0, n: 0, e: 0 }, fly: [], back: 0, phase: 'plan', t: 0, idle: 0, on: null, held: 0, first: true, over: false }; },
   atomStars() { const { back } = this.atom_; return back ? back > 2 ? 1 : 2 : 3; },
   atom(dt, hands) {
@@ -78,7 +78,7 @@ Object.assign(Game.prototype, {
       const { add, less, num } = this.atomKeys(b), L = LOOK[b.k], done = easy && h[b.k] === Q.want[b.k]; x.beginPath(); x.roundRect(b.x - b.w / 2, b.y - b.h / 2, b.w, b.h, Math.min(b.w, b.h) * .22); x.fillStyle = done ? '#1f8a4ac8' : cam ? '#1c1430a0' : '#ffffff1c'; x.fill(); x.strokeStyle = L.c + (done ? 'ff' : '90'); x.lineWidth = U * .005; x.stroke();
       ball(x, add.x, add.y, add.r * (1 + (Q.on === b.k + '+' ? .05 : 0)), b.k, 0); txt(L.sign, add.x, add.y - add.r * .12, add.r * .72, '#fff'); txt(T.particles[i], add.x, add.y + add.r * .5, add.r * .34, '#fff', add.r * 1.6);
       x.beginPath(); x.arc(less.x, less.y, less.r, 0, TAU); x.fillStyle = h[b.k] ? '#fff' : '#ffffff50'; x.fill(); x.strokeStyle = INK; x.lineWidth = less.r * .12; x.stroke(); x.beginPath(); x.moveTo(less.x - less.r * .45, less.y); x.lineTo(less.x + less.r * .45, less.y); x.lineWidth = less.r * .28; x.stroke();
-      const size = b.tall ? b.h * .25 : b.h * .42; txt(easy ? `${h[b.k]}/${Q.want[b.k]}` : String(h[b.k]), num.x, num.y, size, '#fff', b.tall ? b.w * .5 : b.w * .3);
+      const size = b.tall ? b.h * .25 : b.h * .42; txt(easy ? `${h[b.k]}/${Q.want[b.k]}` : String(h[b.k]), num.x, num.y, size, '#fff', b.tall ? b.w * .42 : b.w * .3);
       for (const [o, id] of [[add, b.k + '+'], [less, b.k + '-']]) { if (hint === id) { x.beginPath(); x.arc(o.x, o.y, o.r * 1.12, 0, TAU); x.strokeStyle = `rgba(255,225,77,${.65 + .35 * Math.sin(t * 6)})`; x.lineWidth = o.r * .16; x.stroke(); } const v = cam && Q.on === id ? Q.held / (Q.first ? HOLD : NEXT) : 0; if (v > .03) for (const [c, w] of [[INK, .24], ['#ffcb2e', .14]]) { x.beginPath(); x.arc(o.x, o.y, o.r * 1.05, -TAU / 4, -TAU / 4 + TAU * clamp(v, 0, 1)); x.strokeStyle = c; x.lineWidth = o.r * w; x.stroke(); } }
     });
     if (won && W > H) { const z = Math.min(R * .75, W * .16); x.drawImage(sticker('robot-sevinc'), W * .1 - z / 2, H * .86 - z / 2 + Math.sin(t * 6) * z * .03, z, z); }
