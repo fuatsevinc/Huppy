@@ -4230,6 +4230,12 @@ test('dama: art arda alma, kazanma ve puan; hamlesiz kalan kaybeder; uzun süre 
   s = draughts('iki'); s.put({ 44: 1, 35: -1, 1: -1 }); s.drag(44, 26); assert.equal(s.g.checkers_.turn, 1); s.step(30); assert.equal(s.g.checkersWord(), ORGAN_T.checkersWords[8]); assert.ok(s.g.checkersSpots().length); s.drag(1, 10); assert.equal(s.g.checkers_.turn, 0);
 });
 
+test('dama: üç boyutlu sahnede taş ve kare ekrandaki yerinden tutulur, sahne iki tahta boyunda da çalışır', () => {
+  for (const mode of ['kolay', 'orta']) { const { g, step, tap, drag } = draughts(mode), Q = g.checkers_, P = g.checkersPlace(), { n } = Q; let built = 0; g.view = { scene: { seat() { built++; }, see: (i, man) => ({ x: P.x + (i % n + .5) * P.s, y: P.y + ((i / n | 0) * .84 + 1.2 - (man ? .2 : 0)) * P.s }) } }; step(60); assert.ok(built);
+    const back = () => { for (let i = 0; i < 600 && !g.checkersMine(); i++) step(); step(60); }; let [m] = g.checkersMoves(); const o = Q.men.find(q => q.at === m.from), a = g.checkersAt(m.from, P, true); assert.ok(Math.abs(o.hy - a.y) < 1e-6 && a.y < g.checkersAt(m.from).y); tap(m.from); assert.equal(g.chosen?.at, m.from); tap(m.to); assert.equal(Q.last.from, m.from); assert.ok(Q.B[m.to] > 0);
+    back(); [m] = g.checkersMoves(); drag(m.from, m.to); assert.equal(Q.B[m.from], 0, mode); assert.equal(Q.last.from, m.from); }
+});
+
 test('dama: iki robot oynayınca bütün sürümler biter', () => {
   for (const mode of ['kolay', 'orta', 'iki']) { const { g, step, drag } = draughts(mode), Q = g.checkers_; for (let i = 0; i < 3000 && Q.phase === 'oyun'; i++) { if (g.checkersMine()) { const m = damaRobot('orta', Q.B, Q.n, Q.turn, 20).path[0], ok = g.checkersMoves().find(v => v.from === m.from) || g.checkersMoves()[0]; drag(ok.from, ok.to); } step(20); } assert.equal(Q.phase, 'bitti', mode); assert.ok(!/undefined/.test(g.checkersWord())); step(300); assert.ok(g.over); }
 });

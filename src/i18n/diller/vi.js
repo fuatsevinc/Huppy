@@ -281,7 +281,7 @@ export default {
       cubes: { kolay: 'Dễ: 5+', klasik: 'Cổ điển: 8+', onluk: 'Tròn 10: 7+' },
       depot: { kolay: 'Dễ: từ 7 tuổi', orta: 'Vừa: từ 9 tuổi', zor: 'Khó: từ 11 tuổi', iki: 'Hai người chơi' },
       chess: { s1: 'Cấp 1: từ 7 tuổi', s2: 'Cấp 2', s3: 'Cấp 3', s4: 'Cấp 4', s5: 'Cấp 5', iki: 'Hai người chơi' },
-      checkers: { kolay: 'Robot dễ, bàn nhỏ: từ 6 tuổi', orta: 'Robot vừa: từ 8 tuổi', zor: 'Robot khó: từ 10 tuổi', iki: 'Hai người chơi' },
+      checkers: { kolay: 'Robot dễ: từ 6 tuổi', orta: 'Robot vừa: từ 8 tuổi', zor: 'Robot khó: từ 10 tuổi', iki: 'Hai người chơi' },
       eyes: { kolay: 'Dễ: 5+', orta: 'Vừa: 7+', zor: 'Khó: 9+' },
       timetrip: { kolay: 'Dễ: 8+', orta: 'Vừa: 9+', zor: 'Khó: 11+' },
       station: { kolay: 'Dễ: 8+', orta: 'Vừa: 9+', zor: 'Khó: 11+' },

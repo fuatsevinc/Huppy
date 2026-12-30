@@ -281,7 +281,7 @@ export default {
       cubes: { kolay: 'Facile: 5+', klasik: 'Classico: 8+', onluk: 'Decine: 7+' },
       depot: { kolay: 'Facile: 7+', orta: 'Medio: 9+', zor: 'Difficile: 11+', iki: 'Due giocatori' },
       chess: { s1: 'Livello 1: 7+', s2: 'Livello 2', s3: 'Livello 3', s4: 'Livello 4', s5: 'Livello 5', iki: 'Due giocatori' },
-      checkers: { kolay: 'Robot facile, tavola piccola: 6+', orta: 'Robot medio: 8+', zor: 'Robot difficile: 10+', iki: 'Due giocatori' },
+      checkers: { kolay: 'Robot facile: 6+', orta: 'Robot medio: 8+', zor: 'Robot difficile: 10+', iki: 'Due giocatori' },
       eyes: { kolay: 'Facile: 5+', orta: 'Medio: 7+', zor: 'Difficile: 9+' },
       timetrip: { kolay: 'Facile: 8+', orta: 'Medio: 9+', zor: 'Difficile: 11+' },
       station: { kolay: 'Facile: 8+', orta: 'Medio: 9+', zor: 'Difficile: 11+' },

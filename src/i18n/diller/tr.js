@@ -283,7 +283,7 @@ export default {
       cubes: { kolay: 'Kolay: 5+', klasik: 'Klasik: 8+', onluk: 'Onluk: 7+' },
       depot: { kolay: 'Kolay: 7+', orta: 'Orta: 9+', zor: 'Zor: 11+', iki: 'İki kişi' },
       chess: { s1: 'Seviye 1: 7+', s2: 'Seviye 2', s3: 'Seviye 3', s4: 'Seviye 4', s5: 'Seviye 5', iki: 'İki kişi' },
-      checkers: { kolay: 'Kolay robot, küçük tahta: 6+', orta: 'Orta robot: 8+', zor: 'Zor robot: 10+', iki: 'İki kişi' },
+      checkers: { kolay: 'Kolay robot: 6+', orta: 'Orta robot: 8+', zor: 'Zor robot: 10+', iki: 'İki kişi' },
       eyes: { kolay: 'Kolay: 5+', orta: 'Orta: 7+', zor: 'Zor: 9+' },
       timetrip: { kolay: 'Kolay: 8+', orta: 'Orta: 9+', zor: 'Zor: 11+' },
       station: { kolay: 'Kolay: 8+', orta: 'Orta: 9+', zor: 'Zor: 11+' },

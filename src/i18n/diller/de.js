@@ -281,7 +281,7 @@ export default {
       cubes: { kolay: 'Leicht: ab 5', klasik: 'Klassisch: ab 8', onluk: 'Zehner: ab 7' },
       depot: { kolay: 'Leicht: ab 7', orta: 'Mittel: ab 9', zor: 'Schwer: ab 11', iki: 'Zu zweit' },
       chess: { s1: 'Stufe 1: ab 7', s2: 'Stufe 2', s3: 'Stufe 3', s4: 'Stufe 4', s5: 'Stufe 5', iki: 'Zu zweit' },
-      checkers: { kolay: 'Leichter Roboter, kleines Brett: ab 6', orta: 'Mittlerer Roboter: ab 8', zor: 'Schwerer Roboter: ab 10', iki: 'Zu zweit' },
+      checkers: { kolay: 'Leichter Roboter: ab 6', orta: 'Mittlerer Roboter: ab 8', zor: 'Schwerer Roboter: ab 10', iki: 'Zu zweit' },
       eyes: { kolay: 'Leicht: ab 5', orta: 'Mittel: ab 7', zor: 'Schwer: ab 9' },
       timetrip: { kolay: 'Leicht: ab 8', orta: 'Mittel: ab 9', zor: 'Schwer: ab 11' },
       station: { kolay: 'Leicht: ab 8', orta: 'Mittel: ab 9', zor: 'Schwer: ab 11' },
