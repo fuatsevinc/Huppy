@@ -7190,3 +7190,10 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - A37 için yeni dosyalar: `shield.js`, `shield3d.js`; PR'ı, A36 canlıya girince açılır.
 - **ChatGPT:** kapaklar (yatay, kare) ve simge (bilye-yolu) geçici.
 - **Rapor:** Yeni oyun Bilye yolu gönderildi: robot dev bir cam bilyenin üstünde, kristal mağaradaki yollardan düşmeden geçiyor.
+
+### 2026-12-30 | Claude (site) | HUP-353 | Canlı dala alındı (e9814cd) | Yeni oyun: Kelime Yumağı (B14) | PR 523
+
+- GitHub testi yeşil; birleşik hâlde derleme ve 161 kural testi geçti, oyunun testleri 20 kez geçti, telefon boyutunda dik ve yan bakıldı. Gerçek telefonda denenmedi, kelimeleri anadili konuşan okumadı.
+- A36 Bilye yolu PR'ını bu uçtan güncellesin.
+- **ChatGPT:** yatay ve kare kapak ile simge (yumak) geçici, asılları bekleniyor.
+- **Rapor:** Yeni oyun Kelime Yumağı yayında: çocuk ahşap harflerin arasındaki kelimeleri bulup renkli iple sarıyor.
