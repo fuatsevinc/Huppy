@@ -6552,3 +6552,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - ChatGPT'nin PR 461'deki resimleri. Son sürümle 1414 kural testi ve derleme geçti, üç oyuna telefon boyutunda bakıldı. Gerçek telefonda denenmedi.
 - **Rapor:** Üç oyun daha gerçekçi arka planına kavuştu.
+### HUP-317 · A19 Kar kızağı gönderildi, PR 464 (Claude, 30 Aralık 2026)
+
+- PR 443 girdikten sonra canlı dalın 1f5060c3 hâli üstünde açıldı. `npm test` 1421/1421, derleme tamam; GitHub testi yeşil olunca yayına alınabilir.
+- **Rapor:** Yeni oyun Kar kızağı gönderildi: robot karlı dağdan kızakla kayıyor, atlıyor ve havada takla atıyor.
