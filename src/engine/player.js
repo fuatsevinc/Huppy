@@ -93,6 +93,7 @@ import './hedge.js';
 import './strider.js';
 import './racer.js';
 import './hopper.js';
+import './helix.js';
 import './sling.js';
 import './balloons.js';
 import './rain.js';
