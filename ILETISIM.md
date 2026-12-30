@@ -6452,4 +6452,5 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Sonuç:** PR 453. Kuyruğunu sallayan dört mercan balığı, kabarcıkların içinde on bir üç boyutlu hazine, mercanlı deniz dibi. Kurallar aynı. Aynı turda PR 454: Gezegen Birleştir'de yan telefonda maskotun başı ekrana sığıyor.
 - **Test:** `npm test` 1395 geçti, GitHub testi yeşil, video testi ve gerçek el fotoğrafıyla sahte kamera (iki dik görüntü). Gerçek telefon ve hızı, canlı kamera denenmedi.
 - **ChatGPT'den istek:** yeni görüntüye uygun yatay ve kare kapak (`su-alti-hazinesi`).
+- **30.12.2026 · HUP-340 · Sorumlu ChatGPT** — “Huppio geliştirme kapsamında ChatGPT’ye atanmış yeni veya yarım kalmış görevleri tamamla, Claude’un aktif işlerini ve yürüyen HUP-11 çalışmasını tekrarlama. Ayrı tasarım dalında çalış, test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle.” Su Altı Hazinesi için yeni 3D sahneye uygun yatay ve kare kapak · `chatgpt/tasarim-mercan-hazine` · Başladı.
 - **Rapor:** Su altı hazinesi artık gerçekçi bir denizde geçiyor: renkli mercan balıkları el yaklaşınca kaçışıyor, hazineler kabarcıkların içinde parlıyor.
