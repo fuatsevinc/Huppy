@@ -12,7 +12,7 @@ GAMES.splice(GAMES.findIndex(g => g.id === 'free') + 1, 0,
 GAMES.push(
   { id: 'simon', icon: 'renkler', lives: 3, tips: true },
   { id: 'mole', icon: 'köstebek', time: 45, tips: true, art: ['saat', 'yıldız'], modes: [{ id: 'klasik', stars: [8, 20, 35] }, { id: 'usta', how: 'moleMaster', stars: [20, 45, 75] }, { id: 'sayi', how: 'moleNumbers', def: { time: 60, calm: true }, stars: [15, 35, 60] }, { id: 'sakin', how: 'moleCalm', def: { time: 60, calm: true }, stars: [10, 25, 40] }] },   // kuralları moles.js içinde
-  { id: 'pong', icon: 'raket', lives: 3, art: ['robot-merhaba', 'robot-sevinc', 'robot-uzgun', 'buz'], modes: [{ id: 'klasik', stars: [10, 25, 50] }, { id: 'surpriz', how: 'pongSurprise', stars: [15, 35, 70] }, { id: 'cift', how: 'pongDuo', def: { lives: 0 }, stars: [10, 25, 50] }, { id: 'sakin', how: 'pongCalm', def: { lives: 0, time: 60, calm: true }, stars: [5, 12, 20] }] },   // kuralları rally.js içinde
+  { id: 'pong', icon: 'raket', lives: 3, plain: true, load: root => import('./tennis3d.js').then(m => m.open(root)), art: ['robot-merhaba', 'robot-sevinc', 'robot-uzgun', 'buz'], modes: [{ id: 'klasik', stars: [10, 25, 50] }, { id: 'surpriz', how: 'pongSurprise', stars: [15, 35, 70] }, { id: 'cift', how: 'pongDuo', def: { lives: 0 }, stars: [10, 25, 50] }, { id: 'sakin', how: 'pongCalm', def: { lives: 0, time: 60, calm: true }, stars: [5, 12, 20] }] },   // kuralları rally.js içinde
   { id: 'rps', icon: 'makas', lives: 3, fingers: true });
 
 // ---- sesler
