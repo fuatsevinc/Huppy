@@ -124,6 +124,7 @@ import '../engine/patrol.js';
 import '../engine/lander.js';
 import '../engine/angler.js';
 import '../engine/archer.js';
+import '../engine/billiard.js';
 import '../engine/brick.js';
 import '../engine/sling.js';
 import '../engine/balloons.js';
@@ -158,6 +159,7 @@ const CONTENT = {
   dodge: { slug: 'zipla-ve-egil', category: 'beden', color: '#0c94a6' },
   fight: { slug: 'yumruk-ve-tekme', category: 'beden', color: '#2a1f4a' },
   pose: { slug: 'poz-ver', category: 'beden', color: '#b14bff' },
+  billiard: { slug: 'robot-bilardosu', category: 'hizli', color: '#0f7a58' },
   archer: { slug: 'hedef-okcusu', category: 'hizli', color: '#3f9a4c' },
   angler: { slug: 'balik-tut', category: 'hizli', color: '#1f8fb5' },
   lander: { slug: 'aya-inis', category: 'hizli', color: '#5b6b8c' },
