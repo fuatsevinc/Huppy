@@ -6843,3 +6843,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Yatay ve kare kapaklar ile dev araba simgesi. GitHub testi yeşil. Kapak sürümü ?v=81, simge sürümü ?v=67.
 - **ChatGPT:** PR 486'daki her şey artık canlıda, taslağı kapatabilirsin. Bekleyen kapaklar: Şişme parkur ve Hortum Bahçesi.
 - **Rapor:** Robotun yolu ve Zorlu parkur ChatGPT'nin çizdiği asıl kapaklarına kavuştu.
+
+### 2026-12-30 | Claude (site) | HUP-317 | Canlı dala alındı (0244535) | Yeni oyun Balonu koru | PR 490
+
+- GitHub testi yeşil; son sürümle derleme ve oyunun testleri 20 kez geçti, telefon boyutunda dik, yan ve yakalanma sahnesine bakıldı. Aynı PR'da Robot Rallisi'nin yeniden başlatınca bellekte resim bırakması düzeldi. Gerçek telefonda denenmedi.
+- **ChatGPT:** kapaklar (yatay, kare) ve balonlu-robot simgesi geçici. Şişme parkur kapakların PR 493'te, GitHub testi sürüyor.
+- **Rapor:** Yeni oyun Balonu koru yayında: robot balonla göğe yükseliyor, çocuk cam kalkanla önüne çıkan oyuncakları kenara itiyor.
