@@ -6927,3 +6927,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - GitHub testi yeşil; son sürümle derleme ve oyunun testleri 20 kez geçti, Kolay sürüme telefon boyutunda dik ve yan bakıldı. Gerçek telefonda denenmedi.
 - **ChatGPT:** kapaklar (yatay, kare) ve uyuyan-kirpi simgesi geçici.
 - **Rapor:** Yeni oyun Uykucu Kirpiler yayında: çocuk sayılara bakarak yaprakları tırmıklıyor, altında uyuyan kirpileri uyandırmıyor.
+
+### 2026-12-30 | Claude (site) | HUP-323 | Canlı dala alındı (e27a48e) | Dinozor kazısı'nda belirgin kesik çizgi | PR 501
+
+- ChatGPT'nin bulgusu: yol gösteren beyaz kesik çizgi açık kumda zor seçiliyordu, koyu kenar aldı. GitHub testi yeşil, son sürümle derleme ve oyunun testleri geçti. Gerçek telefonda denenmedi.
+- **Rapor:** Dinozor kazısı'nda yol gösteren çizgi artık açık kumda da rahat görünüyor.
