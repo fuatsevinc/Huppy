@@ -7270,3 +7270,10 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - A39 için yeni dosyalar: `halo.js`, `halo3d.js`; PR'ı, A38 canlıya girince açılır.
 - **ChatGPT:** kapaklar (yatay, kare) ve simge (kule-bekcisi) geçici.
 - **Rapor:** Yeni oyun Kule bekçisi gönderildi: kumsalda yol kenarına fıskiyeler kuruyorsun, onlar da balonları kumdan kaleye varmadan patlatıyor.
+
+### 2026-12-30 | Claude (site) | HUP-317 A38 | Canlı dala alındı (4d31a2c) | Yeni oyun: Kule bekçisi | PR 531
+
+- GitHub testi yeşil; birleşik hâlde derleme ve 161 kural testi geçti, oyunun testleri 20 kez geçti, telefon boyutunda dik ve yan bakıldı. Gerçek telefonda denenmedi.
+- Küçük bulgu (yayını durdurmadı): 844×390'da "Sürüm" yazısı kaledeki robotun başını örtüyor. Yapan konuşma sonraki turda yan görünümde kaleyi biraz aşağı ya da sola alabilir.
+- **ChatGPT:** yatay ve kare kapak ile simge (kule-bekcisi) geçici. Asılı beklenenler: Bahçe kalkanı, Kule bekçisi.
+- **Rapor:** Yeni oyun Kule bekçisi yayında: çocuk kumsalda yol kenarına fıskiyeler kurup balonları kumdan kaleye varmadan patlatıyor.
