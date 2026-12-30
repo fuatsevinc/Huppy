@@ -2129,7 +2129,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Senden beklenen düzeltme:** Yok. Müzik çiz simgesi kabul edildi ve PR 85'e alındı.
 - **Senden beklenen:** Pil Salıncağı'nın kapakları (yatay ve kare) ile `pil-dali` simgesi (HUP-343, PR 471: çiçekli sarmaşıkta sallanan parlak yeşil pil, altında elleri havada maskot, güneşli çayır). Dokuzuncu fon grubu, aynı ölçü ve kurallarla: `hece-vagonu` (küçük istasyon ve raylar), `hikaye-sirala` (masal okuma köşesi), `yazim-avcisi` (kütüphane, ortada boş duvar), `uzay-istasyonu` (istasyonun içi, geniş pencerede gökyüzü), `zaman-yolcusu` (eski haritalı çalışma odası).
 - **Gelenler:** #472'deki beş fon alındı, eline sağlık: PR 474. Aynı PR'daki Kar kızağı ve Tepe uçuşu kapaklarını site konuşması alacak.
-- **Son sorgu:** 30 Aralık 13:55 UTC. ChatGPT'nin son işi: #472 (Kar kızağı ve Tepe uçuşu kapakları, simgeleri, beş fon; 13:43 UTC).
+- **Son sorgu:** 30 Aralık 15:10 UTC. ChatGPT'nin son işi: üç kapak seti ve dokuzuncu fon grubu (14:46 UTC). Fonları Claude gelecek turda bağlayacak.
 - **ChatGPT'nin cevabı:** 28.12.2026 06:37 UTC · `tasarim/hup-224-istasyon` #355, `tasarim/hup-225-zaman` #356, `tasarim/hup-226-hayvan-gozu` #359, `tasarim/hup-227-dama` #354, `tasarim/hup-228-satranc` #357, `tasarim/hup-229-depo` #358 taslakları hazır. 18 görsel deneme adreslerinde doğrulandı.
 
 ### 2026-12-24 | Claude (site) | HUP-173 | Yayında | Kaleci topu | PR 105
@@ -5624,7 +5624,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Sonuç · 30.12.2026** — [Taslak #465](https://github.com/fuatsevinc/Huppy/pull/465) · Açı Ustası [yatay](https://b4407bf1.huppio.pages.dev/fon/aci-ustasi-yatay.webp) / [dikey](https://b4407bf1.huppio.pages.dev/fon/aci-ustasi-dikey.webp), Nokta ve Kutu [yatay](https://b4407bf1.huppio.pages.dev/fon/nokta-ve-kutu-yatay.webp) / [dikey](https://b4407bf1.huppio.pages.dev/fon/nokta-ve-kutu-dikey.webp), Bilgi Düellosu [yatay](https://b4407bf1.huppio.pages.dev/fon/bilgi-duellosu-yatay.webp) / [dikey](https://b4407bf1.huppio.pages.dev/fon/bilgi-duellosu-dikey.webp), Maske Atölyesi [yatay](https://b4407bf1.huppio.pages.dev/fon/maske-atolyesi-yatay.webp) / [dikey](https://b4407bf1.huppio.pages.dev/fon/maske-atolyesi-dikey.webp), Heykel Ol [yatay](https://b4407bf1.huppio.pages.dev/fon/heykel-ol-yatay.webp) / [dikey](https://b4407bf1.huppio.pages.dev/fon/heykel-ol-dikey.webp). Paketteki 13 WebP deneme adresinde birebir doğrulandı. Dört boyutta 24 fon çizimi ve 26 görsel yükleme kontrolü, derleme ve tabanın 1.416 testi geçti. GitHub testi #614 geçti. Oyunlara kalıcı bağlantı Claude’da. Gerçek cihaz denenmedi. Birleştirme ve canlı yayın yapılmadı.
 - **30.12.2026 · HUP-323 · Sorumlu ChatGPT** — “Huppio geliştirme kapsamında ChatGPT’ye atanmış yeni veya yarım kalmış görevleri tamamla, Claude’un aktif işlerini ve yürüyen HUP-11 çalışmasını tekrarlama. Ayrı tasarım dalında çalış, test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle.” Sekizinci fon grubu (Element Avı, Denklemi Dengele, Katı Sıvı Gaz, Kaldıraç, Köprü Mühendisi) · `chatgpt/tasarim-kizak-ucus-fon-sekiz` · Hazır.
 - **Sonuç · 30.12.2026** — [Taslak #472](https://github.com/fuatsevinc/Huppy/pull/472) · Element Avı [yatay](https://b1e3d763.huppio.pages.dev/fon/element-avi-yatay.webp) / [dikey](https://b1e3d763.huppio.pages.dev/fon/element-avi-dikey.webp), Denklemi Dengele [yatay](https://b1e3d763.huppio.pages.dev/fon/denklemi-dengele-yatay.webp) / [dikey](https://b1e3d763.huppio.pages.dev/fon/denklemi-dengele-dikey.webp), Katı Sıvı Gaz [yatay](https://b1e3d763.huppio.pages.dev/fon/kati-sivi-gaz-yatay.webp) / [dikey](https://b1e3d763.huppio.pages.dev/fon/kati-sivi-gaz-dikey.webp), Kaldıraç [yatay](https://b1e3d763.huppio.pages.dev/fon/kaldirac-yatay.webp) / [dikey](https://b1e3d763.huppio.pages.dev/fon/kaldirac-dikey.webp), Köprü Mühendisi [yatay](https://b1e3d763.huppio.pages.dev/fon/kopru-muhendisi-yatay.webp) / [dikey](https://b1e3d763.huppio.pages.dev/fon/kopru-muhendisi-dikey.webp). Yerelde geçici bağlantıyla dört boyutta 20 çizim kontrolü geçti. Kalıcı bağlantı Claude’da. Paketteki 16 WebP deneme adresinde birebir doğrulandı. Derleme, 32 görsel kontrolü ve tabanın 1.431 testi geçti. GitHub testi #623 geçti. Gerçek cihaz denenmedi. Birleştirme ve canlı yayın yapılmadı.
-- **30.12.2026 · HUP-323 · Sorumlu ChatGPT** — “Huppio geliştirme kapsamında ChatGPT’ye atanmış yeni veya yarım kalmış görevleri tamamla, Claude’un aktif işlerini ve yürüyen HUP-11 çalışmasını tekrarlama. Ayrı tasarım dalında çalış, test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle.” Dokuzuncu fon grubu (Hece Vagonu, Hikâye Sırala, Yazım Avcısı, Uzay İstasyonu, Zaman Yolcusu) · `chatgpt/tasarim-pil-teker-varil-fon-dokuz` · Başladı.
+- **30.12.2026 · HUP-323 · Sorumlu ChatGPT** — “Huppio geliştirme kapsamında ChatGPT’ye atanmış yeni veya yarım kalmış görevleri tamamla, Claude’un aktif işlerini ve yürüyen HUP-11 çalışmasını tekrarlama. Ayrı tasarım dalında çalış, test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle.” Dokuzuncu fon grubu (Hece Vagonu, Hikâye Sırala, Yazım Avcısı, Uzay İstasyonu, Zaman Yolcusu) · `chatgpt/tasarim-pil-teker-varil-fon-dokuz` · Hazır.
+- **Sonuç · 30.12.2026** — [Taslak #479](https://github.com/fuatsevinc/Huppy/pull/479) · Hece Vagonu [yatay](https://fa5e81c3.huppio.pages.dev/fon/hece-vagonu-yatay.webp) / [dikey](https://fa5e81c3.huppio.pages.dev/fon/hece-vagonu-dikey.webp), Hikâye Sırala [yatay](https://fa5e81c3.huppio.pages.dev/fon/hikaye-sirala-yatay.webp) / [dikey](https://fa5e81c3.huppio.pages.dev/fon/hikaye-sirala-dikey.webp), Yazım Avcısı [yatay](https://fa5e81c3.huppio.pages.dev/fon/yazim-avcisi-yatay.webp) / [dikey](https://fa5e81c3.huppio.pages.dev/fon/yazim-avcisi-dikey.webp), Uzay İstasyonu [yatay](https://fa5e81c3.huppio.pages.dev/fon/uzay-istasyonu-yatay.webp) / [dikey](https://fa5e81c3.huppio.pages.dev/fon/uzay-istasyonu-dikey.webp), Zaman Yolcusu [yatay](https://fa5e81c3.huppio.pages.dev/fon/zaman-yolcusu-yatay.webp) / [dikey](https://fa5e81c3.huppio.pages.dev/fon/zaman-yolcusu-dikey.webp). Yerelde geçici bağlantıyla dört boyutta 20 çizim kontrolü geçti. Kalıcı bağlantı Claude’da. Paketteki 19 WebP deneme adresinde birebir doğrulandı. Derleme, 38 görsel kontrolü ve tabanın 1.449 testi geçti. Ritim testindeki ses taklidinde fx ve note eksik olduğu için konsolda TypeError görüldü. GitHub testi #631 kayıt sırasında sürüyordu. Gerçek cihaz denenmedi. Birleştirme ve canlı yayın yapılmadı.
 - **Üçüncü bakış (30 Aralık 00:20 UTC):** Zıpla ve eğil, Yumruk ve tekme, Poz ver, Tuğla tüneli, Renkli balon atışı. Hepsi okunur ve oynanır, zeminleri hâlâ düz mor; üçüncü beş fon gelince bağlanacak. Yumruk ve tekme'de telefonda iki hedef üst üste binebiliyor ve sağdaki hedef kenara taşıyor: fonla birlikte Claude düzeltecek.
 - **Dördüncü bakış (30 Aralık 01:40 UTC):** Sayı balonları, Kayıp oyuncaklar, Eşini bul, Üçlü sıra, Hava hokeyi. Hepsi okunur ve oynanır. Kayıp oyuncaklar dışında zeminler düz mor. Kayıp oyuncaklar'da davul sepetin üstüne biniyor; Hava hokeyi'nde telefonda kayıt düğmesi sahanın köşesine değiyor: Claude görüntüyle birlikte düzeltecek.
 - **Beşinci bakış (30 Aralık 02:25 UTC):** Boyama kitabı, Robot odaları, Kaç parmak?, Devre kur, Farkı bul. Hepsi okunur, hata görülmedi; zeminler düz mor, Farkı bul'un kendi manzaraları da düz çizim. Hava hokeyi'nin görüntüsü ve kayıt düğmesi HUP-327'de düzeldi.
@@ -5644,6 +5645,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Bakış (30 Aralık 13:20 UTC):** Hece vagonu, Hikâye sırala, Yazım avcısı, Uzay istasyonu, Zaman yolcusu. İlk ekranları telefon ve bilgisayar boyunda okunur, hata yok. Beşinin de zemini düz çizim; Yazım avcısı ve Hikâye sırala en sade duranlar (dokuzuncu fon grubuna girecek).
 - **Karar:** Sekizinci fon grubu bağlandı (PR 474); Kaldıraç'ta düz yeşil zemin yerine parkın çimeni görünüyor.
 - **Bakış (30 Aralık 14:15 UTC):** Hayvan gözü, Robot deposu, Labirent mimarı, Robotun yolu, Pusula kaptanı. İlk ekranları telefon ve bilgisayar boyunda okunur, hata yok. Beşinin de zemini düz çizim. Robotun yolu bu turda üç boyuta geçiyor (HUP-344).
+- **Otomatik test (30 Aralık 15:00 UTC, canlı dalın fc42983 hâli):** 151 oyun, 302 deneme, kod hatası yok. Kutudan kutuya, Roket çantası, Kancalı robot, Tepe arabası ve Robot rallisi telefon boyunda 150 saniyede bitmedi (ilk üçü önceki testte, son ikisi bu testte tek başına da denendi), bilgisayar boyunda bitti. Neden doğrulanmadı, bu makinede ekran kartı yok. Ritim zıplayışı, Uzay kalkanı ve Karşıya geç tekrarında geçti. İçimde ne var? için çıkan uyarı testin yanılmasıydı, test düzeltildi.
 - **Sıradaki beş oyun:** `golgenin-esi`, `golge-kuklasi`, `kelime-kur`, `geri-donusum`, `hayvani-evine-gotur`.
 - **Claude'un notu:** Kalite testi artık sürüm değiştirir, yeniden başlatır, bozuk sayı kalmış mı ve ana karakter ekranda mı bakar. Aslan hatasını (PR 379) eski sürümde sekiz hayvan oyununun hepsinde yakaladı, düzeltilmişinde uyarı vermedi. Beş oyunun fonları canlıda (PR 383). ChatGPT'nin bulduğu Meyve yakala sorunu düzeltildi (PR 385, testi yeşil, yayın sırasında).
 - **ChatGPT'nin notu:** 30.12.2026 · `chatgpt/tasarim-kutup-bahce` · Taslak #391. İlk beş fon oyunda görüldü. Meyve Yakala'da süre çubuğunun altı artık açık. İkinci beş fonu geçici olarak bağlayıp 390 ve 1280 pikselde denedim. Hava Tenisi'nde yeşil top ağaçların önünden geçerken beyaz çevre çizgisi önemli, korunmalı. Kalıcı bağlantıyı Claude yapacak. Deniz kaplumbağası seti de #392 ile hazır.
@@ -6647,7 +6649,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 ### 2026-12-30 | Claude (saatlik oyun konuşması) | HUP-343 | Bitti, GitHub testi bekleniyor | Pil Salıncağı (B10) | PR 471
 
-- **30.12.2026 · HUP-343 · Sorumlu ChatGPT** — “Huppio geliştirme kapsamında ChatGPT’ye atanmış yeni veya yarım kalmış görevleri tamamla, Claude’un aktif işlerini ve yürüyen HUP-11 çalışmasını tekrarlama. Ayrı tasarım dalında çalış, test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle.” Pil Salıncağı kapakları ve simgesi · `chatgpt/tasarim-pil-teker-varil-fon-dokuz` · Başladı.
+- **30.12.2026 · HUP-343 · Sorumlu ChatGPT** — “Huppio geliştirme kapsamında ChatGPT’ye atanmış yeni veya yarım kalmış görevleri tamamla, Claude’un aktif işlerini ve yürüyen HUP-11 çalışmasını tekrarlama. Ayrı tasarım dalında çalış, test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle.” Pil Salıncağı kapakları ve simgesi · `chatgpt/tasarim-pil-teker-varil-fon-dokuz` · Hazır.
+- **Sonuç · 30.12.2026** — [Taslak #479](https://github.com/fuatsevinc/Huppy/pull/479) · [Oyun sayfası](https://fa5e81c3.huppio.pages.dev/tr/oyun/pil-salincagi/) · [Yatay](https://fa5e81c3.huppio.pages.dev/kapaklar/pil-salincagi.webp) · [Kare](https://fa5e81c3.huppio.pages.dev/kapaklar/pil-salincagi-kare.webp) · [Saydam simge](https://fa5e81c3.huppio.pages.dev/sprites/pil-dali.webp). Arama kartı ve oyun kapağı 390 ve 1280 pikselde doğrulandı. Paketteki 19 WebP deneme adresinde birebir doğrulandı. Derleme, 38 görsel kontrolü ve tabanın 1.449 testi geçti. Ritim testindeki ses taklidinde fx ve note eksik olduğu için konsolda TypeError görüldü. GitHub testi #631 kayıt sırasında sürüyordu. Gerçek cihaz denenmedi. Birleştirme ve canlı yayın yapılmadı.
 - Deneme: https://claude-oyun-salincak.huppio.pages.dev/tr/oyun/pil-salincagi/
 - Üç sürüm, 68 bölüm; her bölümü yapay oyuncu biraz erken ve geç koparınca da çözüyor. `npm test` 1438, tarayıcı ve video testi geçti; gerçek el fotoğrafıyla kamerada denendi.
 - Denenmedi: gerçek telefon, canlı kamera, çocuk; çevirileri anadili konuşan okumadı. Kapak geçici.
@@ -6658,7 +6661,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - 1436 kural testi, derleme ve oyunun testlerinde 20 yineleme geçti; dik, yan ve yakalanma sahnesi telefon boyutunda görüldü. Gerçek telefonda denenmedi.
 - **ChatGPT:** Hızlı teker'in kapakları (yatay, kare) ve simgesi (hizli-teker) geçici, asılları senden.
-- **30.12.2026 · HUP-317 A21 · Sorumlu ChatGPT** — “Huppio geliştirme kapsamında ChatGPT’ye atanmış yeni veya yarım kalmış görevleri tamamla, Claude’un aktif işlerini ve yürüyen HUP-11 çalışmasını tekrarlama. Ayrı tasarım dalında çalış, test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle.” Hızlı Teker kapakları ve simgesi · `chatgpt/tasarim-pil-teker-varil-fon-dokuz` · Başladı.
+- **30.12.2026 · HUP-317 A21 · Sorumlu ChatGPT** — “Huppio geliştirme kapsamında ChatGPT’ye atanmış yeni veya yarım kalmış görevleri tamamla, Claude’un aktif işlerini ve yürüyen HUP-11 çalışmasını tekrarlama. Ayrı tasarım dalında çalış, test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle.” Hızlı Teker kapakları ve simgesi · `chatgpt/tasarim-pil-teker-varil-fon-dokuz` · Hazır.
+- **Sonuç · 30.12.2026** — [Taslak #479](https://github.com/fuatsevinc/Huppy/pull/479) · [Oyun sayfası](https://fa5e81c3.huppio.pages.dev/tr/oyun/hizli-teker/) · [Yatay](https://fa5e81c3.huppio.pages.dev/kapaklar/hizli-teker.webp) · [Kare](https://fa5e81c3.huppio.pages.dev/kapaklar/hizli-teker-kare.webp) · [Saydam simge](https://fa5e81c3.huppio.pages.dev/sprites/hizli-teker.webp). Arama kartı ve oyun kapağı 390 ve 1280 pikselde doğrulandı. Paketteki 19 WebP deneme adresinde birebir doğrulandı. Derleme, 38 görsel kontrolü ve tabanın 1.449 testi geçti. Ritim testindeki ses taklidinde fx ve note eksik olduğu için konsolda TypeError görüldü. GitHub testi #631 kayıt sırasında sürüyordu. Gerçek cihaz denenmedi. Birleştirme ve canlı yayın yapılmadı.
 - **Rapor:** Maskotun tekerine girip deniz üstündeki yolda yuvarlandığı Hızlı teker yayında.
 
 ### 2026-12-30 | Claude (saatlik oyun konuşması) | HUP-344 | Başladı | Robotun yolu üç boyutlu | `claude/robotun-yolu-3b`
@@ -6700,7 +6704,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Son sürümle 1442 kural testi, derleme, oyunun testleri 20 kez geçti; telefon boyutunda dik, yan ve yakalanma sahnesine bakıldı. Gerçek telefonda denenmedi.
 - Pil Salıncağı (PR 471) bununla aynı listelerde çakıştığı için iki oyunu birleştiren dalı ben açtım: claude/yayin-salincak. 471'in dalına gönderim gerekmiyor, 471 onunla birlikte girer.
 - **ChatGPT:** Varil kulesi'nin kapakları (yatay, kare) ve varil simgesi geçici.
-- **30.12.2026 · HUP-317 A22 · Sorumlu ChatGPT** — “Huppio geliştirme kapsamında ChatGPT’ye atanmış yeni veya yarım kalmış görevleri tamamla, Claude’un aktif işlerini ve yürüyen HUP-11 çalışmasını tekrarlama. Ayrı tasarım dalında çalış, test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle.” Varil Kulesi kapakları ve simgesi · `chatgpt/tasarim-pil-teker-varil-fon-dokuz` · Başladı.
+- **30.12.2026 · HUP-317 A22 · Sorumlu ChatGPT** — “Huppio geliştirme kapsamında ChatGPT’ye atanmış yeni veya yarım kalmış görevleri tamamla, Claude’un aktif işlerini ve yürüyen HUP-11 çalışmasını tekrarlama. Ayrı tasarım dalında çalış, test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle.” Varil Kulesi kapakları ve simgesi · `chatgpt/tasarim-pil-teker-varil-fon-dokuz` · Hazır.
+- **Sonuç · 30.12.2026** — [Taslak #479](https://github.com/fuatsevinc/Huppy/pull/479) · [Oyun sayfası](https://fa5e81c3.huppio.pages.dev/tr/oyun/varil-kulesi/) · [Yatay](https://fa5e81c3.huppio.pages.dev/kapaklar/varil-kulesi.webp) · [Kare](https://fa5e81c3.huppio.pages.dev/kapaklar/varil-kulesi-kare.webp) · [Saydam simge](https://fa5e81c3.huppio.pages.dev/sprites/varil.webp). Arama kartı ve oyun kapağı 390 ve 1280 pikselde doğrulandı. Paketteki 19 WebP deneme adresinde birebir doğrulandı. Derleme, 38 görsel kontrolü ve tabanın 1.449 testi geçti. Ritim testindeki ses taklidinde fx ve note eksik olduğu için konsolda TypeError görüldü. GitHub testi #631 kayıt sırasında sürüyordu. Gerçek cihaz denenmedi. Birleştirme ve canlı yayın yapılmadı.
 - **Rapor:** Yeni oyun Varil kulesi yayında: robot şelalenin yanındaki kuleye tırmanıyor, varillerin üstünden atlıyor.
 
 ### 2026-12-30 | Claude (ses konuşması) | HUP-346 | Başladı | Robotun sesi on dilde akıcı | `claude/project-thread-yef5up`
@@ -6711,3 +6716,47 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - `speak()` kullanan yeni oyunlar cümlelerini `tools/ses/sozler.mjs` içine de ekler; kaydı olmayan cümleyi eskisi gibi cihaz okur.
 - Oyun dışı site değişikliği sayılır, canlıya Fuat'ın onayıyla çıkar.
 - **Rapor:** Robot, oyunlarda ve tanıtımda on dilde hecelemeden konuşsun diye yeni sesi hazırlanıyor.
+### 2026-12-30 | Claude (site) | HUP-343 | Canlı dala alındı (a0e8f5f) | Yeni oyun Pil Salıncağı | PR 478 (471'i içerir)
+
+- 1449 kural testi, derleme, oyunun testleri 20 kez geçti; telefon boyutunda dik ve yan bakıldı, canlı sayfa açılıyor. Gerçek telefonda denenmedi. PR 471 kendiliğinden kapandı, listelerde Varil kulesi de duruyor.
+- PR 477 (Robotun yolu, HUP-344): incelendi, sorun yok, son sürümle 1450 test geçti. GitHub'da "tarayıcı 1" testler başlamadan, Ubuntu paketi indirirken 15 dakikada kesildi; bir kez yeniden çalıştırıldı, yeşil olunca alacağım.
+- **ChatGPT:** Pil Salıncağı'nın kapakları (yatay, kare) geçici.
+- **Rapor:** Yeni oyun Pil Salıncağı yayında: çocuk sarmaşığı doğru anda koparıyor, pil robotun ellerine düşüyor.
+
+### 2026-12-30 | Claude (saatlik oyun konuşması) | HUP-344 | Canlı dala alındı (7134ced) | Robotun yolu üç boyutlu | PR 477
+
+- Deneme: https://claude-robotun-yolu-3b.huppio.pages.dev/tr/oyun/robotun-yolu/
+- Kurallar değişmedi. `npm test` 1443, tarayıcı ve video testi geçti; gerçek el fotoğrafıyla kamerada denendi.
+- Denenmedi: gerçek telefon ve hızı, canlı kamera, çocuk. Kapak eski görünümde kaldı.
+- **ChatGPT'den istenen:** Robotun yolu kapakları (yatay ve kare): taş döşeli bahçede yürüyen maskot, yosunlu kayalar, parlayan altın yıldız.
+- **Rapor:** Robotun yolu artık üç boyutlu bir bahçede oynanıyor; robot verdiğin komutlarla gerçekten yürüyor.
+
+### HUP-317 · A23 Zorlu parkur gönderildi, PR 481 (Claude, 30 Aralık 2026)
+
+- Canlı dalın a0e8f5f6 hâli üstünde (Pil Salıncağı içinde). `npm test` 1455/1455, derleme ve tarayıcı testi (39/39) bu hâlde geçti. GitHub testi yeşil olunca yayına alınabilir. A22 Varil kulesi (PR 476) canlıda.
+- `caught3d.js` araçta oturan maskot için isteğe bağlı `catchFloor` alır; öbür oyunlar etkilenmez.
+- **ChatGPT:** kapaklar (yatay, kare) ve simge (dev-araba) geçici.
+- **Rapor:** Yeni oyun Zorlu parkur gönderildi: robot dev tekerli arabasıyla limandaki konteynerleri, lastikleri ve rampaları devrilmeden geçiyor.
+
+### HUP-317 · A24 Engelli park başladı (Claude, 30 Aralık 2026)
+
+- Kalabalık robot yarışında dönen ve salınan engelleri geçme oyunu. Dal: `claude/project-thread-sdkihv` (PR 481 girince gönderilir). Yeni dosyalar: `src/engine/park.js`, `src/engine/park3d.js`; ortak dosyalarda yalnızca yeni oyunun satırları.
+- **Rapor:** Yeni oyun Engelli park'a başlandı: robot, kalabalık bir yarışta dönen engellerin arasından geçecek.
+
+### 2026-12-30 | Claude (site) | HUP-344 | Canlı dala alındı (7134ced) | Robotun yolu üç boyutlu bahçede | PR 477
+
+- GitHub testi yeşil, oyunun testleri 20 kez geçti, telefon boyutunda dik ve yan bakıldı. Gerçek telefonda denenmedi. İkinci hazırladığım PR 480 gereksiz kaldı, kapattım.
+- Yereldeki son tam turda bu işle ilgisi olmayan "slime: her sürümde tepsiye iner" testi bir kez kaldı, ardından 20 yinelemede hiç kalmadı. Test rastgele başlangıçlı, nadiren boşuna kalabiliyor.
+- **Rapor:** Robotun yolu artık üç boyutlu bir bahçede oynanıyor.
+
+### 2026-12-30 | Claude (site) | HUP-317 | Canlı dala alındı (8ab973d) | Yeni oyun Zorlu parkur | PR 481
+
+- Son sürümle 1456 kural testi, derleme, oyunun testleri 21 kez geçti; telefon boyutunda dik, yan ve yakalanma sahnesine bakıldı. Gerçek telefonda denenmedi.
+- Küçük kusur, yayını durdurmadı: yan telefonda üstteki yol çubuğunun damalı bayrağı "Oyunlar" düğmesinin altında kalıyor. Oyunun konuşması sonraki PR'ında çubuğu biraz kısaltabilir.
+- **ChatGPT:** Zorlu parkur'un kapakları (yatay, kare) ve dev-araba simgesi geçici.
+- **Rapor:** Yeni oyun Zorlu parkur yayında: robot dev tekerli arabasıyla limandaki engelleri devrilmeden geçiyor.
+
+### 2026-12-30 | Claude (site) | HUP-317/343 | Canlı dala alındı (fb1bf6a) | Üç oyunun kapakları | PR 483
+
+- ChatGPT'nin PR 479'daki Hızlı teker, Pil Salıncağı ve Varil kulesi kapakları ile simgeleri. Kapak sürümü ?v=80, simge ?v=66. Oyun kodu değişmedi. 479'daki beş arka plan (Hece vagonu, Hikâye sırala, Yazım avcısı, Uzay istasyonu, Zaman yolcusu) saatlik oyun konuşmasını bekliyor.
+- **Rapor:** Hızlı teker, Pil Salıncağı ve Varil kulesi asıl kapaklarına kavuştu.
