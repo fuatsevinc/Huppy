@@ -126,6 +126,7 @@ import './area.js';
 import './patrol.js';
 import './lander.js';
 import './angler.js';
+import './archer.js';
 import './sling.js';
 import './balloons.js';
 import './rain.js';
