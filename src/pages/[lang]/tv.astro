@@ -35,7 +35,7 @@ details{margin-top:4vh;font-size:clamp(17px,1.3vw,26px)}summary{cursor:pointer;f
 .wall{padding:4vh 4vw 4vh 0}.wall h2{font-size:clamp(18px,1.5vw,30px);margin:0 0 1vh}.wall ul+h2{margin-top:2.4vh}
 .wall ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1.4vh 1vw}
 .wall button,.wall a{display:block;width:100%;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;text-decoration:none;cursor:pointer;border-radius:.9vw;transition:transform .18s}.wall button:hover,.wall a:hover,.wall button:focus-visible,.wall a:focus-visible{transform:scale(1.05)}
-.wall img{width:100%;height:auto;border-radius:.9vw}.wall b{display:block;font-size:clamp(14px,1.15vw,24px);line-height:1.2;margin-top:.5vh}
+.wall img{width:100%;height:auto;border-radius:.9vw}.wall b{display:block;font-size:clamp(14px,1.15vw,24px);line-height:1.2;margin-top:.5vh;overflow-wrap:break-word;hyphens:auto}
 @media(max-width:820px){main{grid-template-columns:minmax(0,1fr);align-content:start}.left{padding:24px 20px 0}.wall{padding:8px 20px 32px}.wall ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px}.wall button,.wall a,.wall img{border-radius:14px}.wall b{font-size:16px;margin-top:6px}}
 :global(body:has(.wall) #menu h2){font-size:clamp(26px,3.4vw,60px)}:global(body:has(.wall) #menu p){font-size:clamp(15px,1.5vw,28px)}
 @media(min-width:1000px){:global(body:has(.wall) #list){grid-template-columns:repeat(5,1fr);max-width:92%}:global(body:has(.wall) #list b){font-size:clamp(17px,1.7vw,32px)}:global(body:has(.wall) #list span){display:none}:global(body:has(.wall) #list img){width:9vh;height:9vh}}
