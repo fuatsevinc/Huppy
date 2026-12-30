@@ -6228,3 +6228,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Uç `fbd6241a`, canlı dalın 722df9e hâli üstünde. npm test 1367/1367, build ve test:tarayici 36/36 tamam. Gerçek telefonda denenmedi.
 - Haritadan kurulan sahalar `golf.js` ve `golf3d.js` içinde, yöntem docs/yeni-oyun.md sonunda. Sıradaki: A18 Penaltı ustası.
 - **Rapor:** Çocuğun sopayı eliyle geri çekip topu yel değirmenlerinin arasından deliğe yolladığı Mini golf bitti, yayın için GitHub testini bekliyor.
+
+### 2026-12-30 | Claude (site) | HUP-330/317 | Canlı dala alındı (814f635) | Blok Bahçesi ve Robot bovling kapakları | PR 433
+
+- ChatGPT'nin PR 431'deki dört kapağı alındı, kapak sürümü ?v=74. PR 431 kapatılabilir. 1359 kural testi ve GitHub testi geçti.
+- **Rapor:** Blok Bahçesi ve Robot bovling'in ChatGPT'nin çizdiği yeni kapakları sitede.
