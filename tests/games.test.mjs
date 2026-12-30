@@ -35,6 +35,7 @@ import { CONVOY, CRATES } from '../src/engine/snake.js';
 import { FOUR, lines as fourLines, open as fourOpen, robotDrop, rowOf as fourRow, winner as fourWinner, wins as fourWins } from '../src/engine/four.js';
 import { FULL as SUDOKU_FULL, SUDOKU, FIRST as SUDOKU_FIRST, AGAIN as SUDOKU_AGAIN, clash as sudokuClash, fits as sudokuFits, groups as sudokuGroups, next as sudokuNext, puzzle as sudokuPuzzle, solve as sudokuSolve } from '../src/engine/sudoku.js';
 import { BLOCKS, PIECES, allFit, best as bestBlock, deal as dealBlocks, fullLines, garden as blockGarden, linesOf, places as blockPlaces, reward as blockReward, worth as blockWorth } from '../src/engine/blocks.js';
+import * as Kule from '../src/engine/tower.js';
 import { HARVEST, STAR as HARVEST_STAR, deal as dealCrop, groups as cropGroups, moves as cropMoves, works as cropWorks } from '../src/engine/harvest.js';
 import { CUBES, DIRS as CUBE_DIRS, slide as slideCubes, stuck as cubesStuck } from '../src/engine/cubes.js';
 import { COURSE as RACE, newRow as runRow, RUNS } from '../src/engine/runner.js';
@@ -5475,6 +5476,47 @@ test('mini golf: az çekiş ve kaybolan el vurmaz, suya düşen top geri gelir, 
 test('mini golf: ekran dönünce oyun sürer, on dilde yazıları vardır', async () => {
   const g = seeded(3, () => golfBot('klasik', 'dokun', { stop: g => g.golf_?.no > 1 })), t = g.turned(720, 1280, {}); assert.equal(t.golf_.no, g.golf_.no); assert.deepEqual(t.golf_.card, g.golf_.card); assert.equal(t.score, g.score);
   for (const l of LANGS) { const o = (await import(`../src/i18n/diller/${l}.js`)).default; assert.deepEqual(Object.keys(o.play.versions.golf), Object.keys(Golf.RULES), l); assert.ok(o.play.golfRush && o.play.golfCalm && o.play.golfAce && o.play.touch.golf && o.games.golf); }
+});
+
+// --- Bulut Kulesi ---
+// Yapay oyuncu: katın kulenin üstüne geleceği anı err saniye (vinçte birim) yanılarak yakalar.
+const towerBot = (mode, by = 'dokun', { W = 1280, H = 720, err = .08, secs = 500, stop = () => false } = {}) => {
+  const g = new Game('tower', W, H, null, { touch: by !== 'el', mode }), t = new Touch(), hand = { id: 1, hs: 90 }, R = Kule.RULES[mode]; g.wait = 0; g.met = true; let turn = '', off = 0, old = 0, down = false, x = W / 2, fist = 0;
+  for (let i = 0; i < secs * 60 && !g.over && !stop(g); i++) {
+    const Q = g.tower_, P = g.towerPlace(); let go = false;
+    if (Q) {
+      const id = `${Q.floors.length}.${g.lives}`; if (id !== turn) { turn = id; off = (Math.random() + Math.random() - 1) * err; } const top = g.towerTop(Q), v = (Q.x - old) * 60; old = Q.x;
+      if (R.drive) { x = P.x + (top - Q.cx) * P.s; go = Q.phase === 'sal' && (Q.at > .5 && Math.abs(Q.x - top) < .12 + Math.abs(off) && Math.abs(v) < .8 || Q.at > 5); }
+      else { const b = Math.min(R.beat[2], R.beat[0] + R.beat[1] * Q.floors.length), at = s => Q.cx + Math.sin(Q.p + b * s) * Kule.SWING; go = Q.phase === 'sal' && Q.at > .3 && (at(off) - top) * (at(off + 1 / 60) - top) <= 0; }
+    }
+    if (by === 'el') { if (go) fist = 12; const f = fist-- > 0 ? 0 : 1, hx = W / 2 + (x - W / 2) / P.s / 2.6 * Math.min(W, H * 1.2) * .3; const l = handUp([f, f, f, f, f], hx, H * .6, 90); g.update(1 / 60, [Object.assign(hand, { l, c: { x: hx, y: H * .6 } })]); continue; }
+    if (by === 'tuş') { if (R.drive && Q) { const d = (x - P.x) / P.s - Q.want; t.key('ArrowRight', d > .06, g); t.key('ArrowLeft', d < -.06, g); } t.key(' ', go, g); }
+    else if (R.drive) { if (go && down) { t.release(1); down = false; } else if (!down && Q?.phase === 'sal') { t.press(1, x, H / 2); down = true; } else if (down) t.move(1, x, H / 2); }
+    else { if (down) { t.release(1); down = false; } if (go) { t.press(1, W / 2, H / 2); down = true; } }
+    g.update(1 / 60, t.hands(g, 1 / 60));
+  }
+  return g;
+};
+test('bulut kulesi: iyi oynayan yıldız alır, kötü oynayanın oyunu biter, hiç dokunmayan puan almaz', () => {
+  for (const s of [3, 7, 11]) { const g = seeded(s, () => towerBot('klasik', 'dokun', { err: .3 })); assert.ok(g.over, `${s}: oyun biter`); assert.ok(g.score >= g.stars[0], `${s}: ${g.score}`); const bad = seeded(s, () => towerBot('klasik', 'dokun', { err: 1.5 })); assert.ok(bad.over && bad.score < g.score, `${s}: ${bad.score} ${g.score}`); }
+  for (const mode of ['vinc', 'sakin']) { const g = seeded(5, () => towerBot(mode)); assert.ok(g.over && g.score >= g.stars[0], `${mode}: ${g.score}`); assert.equal(g.tower_.floors.length, Kule.RULES[mode].goal); assert.equal(g.tower_.floors.at(-1).kind, Kule.ROOF, 'son parça çatıdır'); }
+  for (const mode of Object.keys(Kule.RULES)) { const g = seeded(2, () => towerBot(mode, 'dokun', { secs: 0 })), t = new Touch(); for (let i = 0; i < 3600; i++) g.update(1 / 60, t.hands(g, 1 / 60)); assert.equal(g.score, 0); assert.equal(g.tower_.floors.length, 0); assert.ok(!g.over); }
+});
+test('bulut kulesi: elle, dokunarak ve tuşla, iki ekran yönünde oynanır', () => {
+  let s = 61; for (const by of ['el', 'dokun', 'tuş']) for (const [W, H] of [[1280, 720], [720, 1280]]) for (const mode of Object.keys(Kule.RULES)) { const g = seeded(s++, () => towerBot(mode, by, { W, H, secs: 60 })); assert.ok(g.tower_.floors.length >= 10, `${mode} ${by} ${W}: ${g.tower_.floors.length} kat`); }
+});
+test('bulut kulesi: tam üstüne konan kat hizalanır, kenara konan kayık kalır, boşa düşen can götürür', () => {
+  const land = (mode, d) => { const g = new Game('tower', 1280, 720, null, { touch: true, mode }), R = Kule.RULES[mode]; g.wait = 0; g.update(1 / 60, []); const Q = g.tower_; g.towerLand(Q, R, { kind: 0, x: 0, vy: -9 }, 0); g.towerLand(Q, R, { kind: 1, x: d, vy: -9 }, 1); return [Q.floors.length, Q.floors.at(-1).x, g.lives, Q.junk.length, g.score]; };
+  assert.deepEqual(land('klasik', .15), [2, 0, 3, 0, 3]); assert.deepEqual(land('klasik', .8), [2, .8, 3, 0, 2]); assert.deepEqual(land('klasik', 1.3), [1, 0, 2, 1, 1]); assert.deepEqual(land('sakin', .8), [2, .4, 0, 0, 2]); assert.deepEqual(land('sakin', 1.5).slice(2, 4), [0, 1], 'sakin sürüm can almaz');
+});
+test('bulut kulesi: basılı kalan parmak ve kapalı kalan yumruk yeni kat bırakmaz, kısa dokunuş vinci yalnızca çağırır', () => {
+  const g = new Game('tower', 1280, 720, null, { touch: true, mode: 'sakin' }), t = new Touch(), run = (g, n) => { while (n--) g.update(1 / 60, t.hands(g, 1 / 60)); }; g.wait = 0; run(g, 60); t.press(1, 640, 300); run(g, 400); assert.equal(g.tower_.floors.length, 1); t.release(1); run(g, 60); assert.equal(g.tower_.floors.length, 1);
+  const v = new Game('tower', 1280, 720, null, { touch: true, mode: 'vinc' }); v.wait = 0; run(v, 60); t.press(2, 900, 300); run(v, 4); t.release(2); run(v, 90); assert.equal(v.tower_.floors.length, 0); assert.ok(v.tower_.x > 1, 'vinç parmağın yerine gider');
+  const h = new Game('tower', 1280, 720, null, { mode: 'sakin' }), hand = { id: 1, hs: 90, c: { x: 640, y: 400 } }, see = (f, n) => { while (n--) h.update(1 / 60, [Object.assign(hand, { l: handUp([f, f, f, f, f], 640, 400, 90) })]); }; h.wait = 0; h.met = true; see(0, 200); assert.equal(h.tower_.floors.length, 0, 'baştan kapalı el saymaz'); see(1, 20); see(0, 400); assert.equal(h.tower_.floors.length, 1); see(1, 20); see(0, 5); assert.equal(h.tower_.phase, 'dus', 'el açılıp kapanınca yenisi düşer');
+});
+test('bulut kulesi: ekran dönünce kule durur, düz çizim hatasızdır, on dilde yazıları vardır', async () => {
+  const g = seeded(3, () => towerBot('klasik', 'dokun', { stop: g => g.tower_?.floors.length >= 9 })), t = g.turned(720, 1280, {}); assert.equal(t.tower_.floors.length, 9); assert.equal(t.score, g.score); assert.ok(t.towerPlace().s > 0);
+  for (const l of LANGS) { const o = (await import(`../src/i18n/diller/${l}.js`)).default; assert.deepEqual(Object.keys(o.play.versions.tower), Object.keys(Kule.RULES), l); assert.equal(o.play.towerWords.length, 10, l); assert.ok(o.play.towerDrive && o.play.touch.tower && o.games.tower); }
 });
 
 // --- Can bitince oynayan sahne ---
