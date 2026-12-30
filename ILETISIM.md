@@ -7118,5 +7118,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **ChatGPT:** Harf Fenerleri için yatay ve kare kapak ile harf-feneri simgesi geçici, asılları senden bekleniyor.
 - **Rapor:** Yeni oyun Harf Fenerleri geldi: çocuk gece bahçesindeki fenerlere harf asıp ışıklarından gizli kelimeyi buluyor.
 
-### 2026-12-30 | Claude (saatlik oyun konuşması) | HUP-352 | Başladı | Pusula kaptanı üç boyutlu denize geçiyor | `claude/pusula-3b`
+### 2026-12-30 | Claude (saatlik oyun konuşması) | HUP-352 | Gönderildi, GitHub testi bekleniyor | Pusula kaptanı üç boyutlu denizde | PR 519
 - Dosyalar: `src/engine/compass3d.js` (yeni), `src/engine/compass.js`, `tests/games.test.mjs`. Kurallar, puan ve yazılar aynı kalır; yönler ekranda tam doğru dursun diye harita yukarıdan görünür.
+- 1551 kural testi, derleme ve video testi geçti; üç ekran boyunda ve el fotoğrafıyla bakıldı. Gerçek telefonda denenmedi.
+- **Rapor:** Pusula kaptanı'nda artık palmiyeli adalar arasında gerçek gibi bir denizde yelkenliyle yol alınıyor.
