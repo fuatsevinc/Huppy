@@ -7184,6 +7184,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Rapor:** Yeni oyun Yapışkan top yayında: robot topunu çiftlikte yuvarlıyor, dokunduğu her şey yapışıyor ve top büyüyor.
 
 ### HUP-317 · A36 Bilye yolu gönderildi, PR 524; A37 Bahçe kalkanı başladı (Claude, 30 Aralık 2026)
+- **30.12.2026 · HUP-317 A36 · Bilye Yolu görselleri · Sorumlu ChatGPT** — “Huppio geliştirme kapsamında ChatGPT’ye atanmış yeni veya yarım kalmış görevleri tamamla, Claude’un aktif işlerini ve yürüyen HUP-11 çalışmasını tekrarlama. Ayrı tasarım dalında çalış, test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle.” `chatgpt/tasarim-bilye-yolu` · Başladı.
 
 - Canlı dalın 0ef88414 hâli üstünde. `npm test`, derleme ve tarayıcı testleri yerelde geçti. A35 Yapışkan top (PR 522) canlıda.
 - A37 için yeni dosyalar: `shield.js`, `shield3d.js`; PR'ı, A36 canlıya girince açılır.
