@@ -76,6 +76,7 @@ export const scenes = {
   penguin: ['#dff1fb','#2a6f9e','yaban-penguen'],
   turtle: ['#8fe0e6','#0f7f8f','yaban-kaplumbaga'],
   snake: ['#2fa58c','#17456f','robot-tamam robot-sevinc'],
+  helix: ['#8cc2ec','#d9ecfb','sarmal robot-sevinc'],
   hopper: ['#4f8fe0','#bfe0fb','yayli robot-sevinc pil'],
   racer: ['#6fa24c','#50535c','yaris-arabasi robot-sevinc pil'],
   strider: ['#6f9a4c','#4d5058','tabela yol-minibus yol-kamyonet robot-merhaba robot-sevinc pil'],
@@ -553,6 +554,12 @@ export function paint(ctx, id, time, target) {
       if(t<meet){ const [a,b]=p(k); drawMini(x,a,b-Math.abs(Math.sin(time*4))*2,5.4,MINIS[7],{t:time,wave:true}); }
       x.beginPath(); for(let i=0;i<=n*4;i++){ const [a,b]=p(u0-i*.075); i?x.lineTo(a,b):x.moveTo(a,b); } x.lineJoin='round'; x.strokeStyle='#1c1430'; x.lineWidth=3.4; x.stroke(); x.strokeStyle='#5ff4ff'; x.lineWidth=1.5; x.stroke();
       for(let i=n;i>0;i--){ const [a,b]=p(u0-i*.3); drawMini(x,a,b,4.8,MINIS[i===5?7:i-1],{t:time+i}); } { const [a,b]=p(u0); draw(t>meet&&t<meet+1?'robot-sevinc':'robot-tamam',a,b-3,23); } break;
+    }
+    case 'helix': {
+      // Kule döner, robot boşluk gelince bir alt kata iner; geçilen kat yukarıda kaybolur.
+      const T=1.7, n=Math.floor(time/T), u=time/T-n, go=Math.max(0,(u-.62)/.38), cam=(n+go*go)*30, hop=u<.62?Math.abs(sin(u/.31*Math.PI))*9:0, gap=i=>((i*2.3)%6.28); x.fillStyle='#b9a07a'; x.fillRect(41,-20,18,150); x.fillStyle='rgba(60,40,20,.25)'; for(let i=-1;i<9;i++) { const y=((i*14-cam)%126+126)%126-14; x.fillRect(41,y,18,1.4); x.fillRect(i%2?47:53,y,1.2,14); }
+      for(let i=n+4;i>=n-1;i--) { const y=66+(i-n)*30-(cam-n*30), turn=gap(i)-(i===n?(1-Math.min(1,u/.6))*2.2:i>n?2.2:0); if(i<n) x.globalAlpha=Math.max(0,1-go*2-.4); for(const [d,c,h] of [[5,'#7b6446','#b8341c'],[0,'#57a03a','#ff5a24']]) for(let k=0;k<40;k++) { const a=k/40*6.283, q=((a-turn+Math.PI)%6.283+6.283)%6.283-Math.PI; if(Math.abs(q)<.5) continue; x.fillStyle=q>.5&&q<1.1&&i%2?h:c; x.beginPath(); x.moveTo(50,y+d-8); x.lineTo(50+sin(a)*34,y+d-8+Math.cos(a)*10); x.lineTo(50+sin(a+.17)*34,y+d-8+Math.cos(a+.17)*10); x.fill(); } x.globalAlpha=1; }
+      draw('robot-sevinc',50,51-hop,25,0); break;
     }
     case 'hopper': {
       // Yaylı robot sırayla üst buluta zıplar, bulutlar aşağı akar, basılan bulut çöker.
