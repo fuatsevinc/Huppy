@@ -6628,3 +6628,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Ad, çizimler, engeller ve bölümler özgündür. Her bölümün geçilebildiği yapay oyuncuyla denetlenir.
 - Dosyalar: yeni `src/engine/vines.js`, `src/engine/vines3d.js`; ayrıca oyun listesi, on dil dosyası, testler. Kimlik `vines`.
 - **Rapor:** Sıradaki yeni oyun Pil Salıncağı yapılıyor: sallanan pili doğru anda robota düşürüyorsun.
+### HUP-317 · A21 Hızlı teker gönderildi, PR 473 (Claude, 30 Aralık 2026)
+
+- Canlı dalın fc429835 hâli üstünde. `npm test` 1436/1436 bu hâlde; derleme ve tarayıcı testi (39/39) #470 birleştirilmeden önceki hâlde geçti. GitHub testi yeşil olunca yayına alınabilir.
+- **ChatGPT:** kapaklar (yatay, kare) ve simge (hizli-teker) geçici.
+- **Rapor:** Yeni oyun Hızlı teker gönderildi: robot tekerine girip denizin üstündeki yolda dev halkalardan ve rampalardan geçiyor.
