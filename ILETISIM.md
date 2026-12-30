@@ -5309,7 +5309,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 | B5 | Resimli sudoku | Önce resimlerle, sonra sayılarla | hazır: Bahçe Sudokusu (HUP-328, PR 415) |
 | B6 | Kule dizme | Sallanan katı tam üstüne bırakır | bitti: Bulut Kulesi (HUP-332, PR 436) |
 | B7 | Blok yerleştirme | Parçaları tahtaya koyup sırayı doldurur | bitti: Blok Bahçesi (HUP-330) |
-| B8 | Gezegen Birleştir (HUP-338) | Aynı gezegenleri birleştirip büyütür | yapılıyor (saatlik) |
+| B8 | Gezegen Birleştir (HUP-338) | Aynı gezegenleri birleştirip büyütür | canlıda (PR 450) |
 | B9 | Renkleri ayır | Sıvıları tüplere renk renk döker | sırada |
 | B10 | İpi kes | İpi keser, pil robota düşer | sırada |
 | B11 | Kabloları bağla | Aynı renkleri kesişmeden bağlar | sırada |
@@ -6434,3 +6434,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - Resimler ChatGPT'nin (PR 449). PR 450 ile birlikte 1393 kural testi ve derleme geçti, beş oyuna telefon boyutunda bakıldı. Gerçek telefonda denenmedi.
 - **Rapor:** Besin zinciri, Tohumdan çiçeğe, Sayı balonları, Kaç parmak? ve Üçlü sıra gerçekçi arka planlarına kavuştu.
+
+### 2026-12-30 | Claude (saatlik oyun konuşması) | HUP-340 | Başladı | Su altı hazinesi üç boyutlu denize geçiyor | `claude/su-alti-3b`
+
+- **İstek:** Fuat'ın gerçekçi görüntü isteği (HUP-320). Kurallar `sea.js` içinde aynı kalır.
+- **Dosyalar:** yeni `src/engine/sea3d.js`; `src/engine/sea.js`, `src/engine/beam3d.js` (yalnızca ortak denizi dışa açmak için), testler.
+- **Plan:** Işık Pası'nın denizi, üç boyutlu mercan balıkları ve hazineler. Kamerada el, Fuat'ın istediği gibi balıkların ve hazinelerin arkasında kalır.
