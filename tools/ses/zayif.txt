@@ -243,8 +243,14 @@ it 0.571 C: 1,  O: 2  =  CO₂ -> Si uno o
 it 0.8 Volpe: vive altrove -> Voltevi le altro.
 it 0.4 H: 2,  O: 2  =  H₂O₂ -> Hey dear
 it 0.625 C: 2,  H: 6  =  C₂H₆ -> Sì, due sti.
+ja 0.833 ばったは へったよ。 おなかが すくのは だれ？ -> バッタは減ったよ。お腹が空くのは誰?
+ja 0.4 だえん -> ダイ
+ja 0.833 カタツムリ：どの レンズかな？ -> 片つむりどのレンズかな?
+ja 0.774 おひさまが あつい！なにを きよう？ -> お日様が暑い何を着よう
 ja 0.333 フッ素 -> ふそ
 ja 0.8 ゆきだ！なにを きよう？ -> 雪だ何を着よう
+ja 0.4 硫黄 -> リオ
+ja 0.5 ぶどう -> ぶどう?ぶどう?ぶどう?
 nl 0.25 5 -> Nice.
 nl 0.571 auto -> OUT
 nl 0.81 De sprinkhaan eet het gras -> De spring kan etet graag.
@@ -278,12 +284,19 @@ nl 0.816 De pinguïn eet de zeehond niet -> De tingueen et de zehont niet.
 nl 0.769 De sjaal houdt je nek warm -> Deze al houten ek waar.
 nl 0.788 Daarmee word je nat! -> Daarmee wordt in het.
 pt 0.805 O riacho secou, mas há água embaixo da areia. Cheire e cave! -> Oria-jo sediu, mas a água embaixo da areia, xericava.
+pt 0.8 Coelho: vive em outro lugar -> Querijo, vive em outro lugar.
+pt 0.444 N: 2  =  N₂ -> Nami!
 pt 0.8 Pinguim: vive em outro lugar -> Tenguem, videm outro lugar.
 pt 0.7 O krill não come pinguins -> O Cri não tchume pingue.
+pt 0.667 C: 2,  H: 2  =  C₂H₂ -> C. Dois.
 pt 0.632 C: 1,  H: 2,  O: 3  =  H₂CO₃ -> CH2
 pt 0.333 C: 1,  H: 4  =  CH₄ -> CH
+pt 0.833 Cachorro: qual é a lente certa? -> Já chorou, qual é a lença certa?
+pt 0.375 H: 3,  N: 1  =  NH₃ -> Let's use N.
 pt 0.476 C: 2,  H: 4  =  C₂H₄ -> Dê das quad.
+pt 0.848 C: 1,  H: 4,  N: 2,  O: 1  =  CH₄N₂O -> T1H4N2
 pt 0.806 Curto-circuito: a corrente desvia da lâmpada -> Puto jircuchita a correntes veda lâmpada.
+pt 0.667 C: 3,  H: 8  =  C₃H₈ -> 3T
 pt 0.4 O: 2  =  O₂ -> Adoro!
 pt 0.769 H: 2,  O: 1  =  H₂O -> H2
 pt 0.25 H: 2  =  H₂ -> E aí
@@ -311,4 +324,68 @@ tr 0.833 C: 2,  H: 4,  O: 2  =  C₂H₄O₂ -> C2H4OY
 tr 0.769 C: 1,  O: 2  =  CO₂ -> C1O
 tr 0.8 H: 2,  O: 2  =  H₂O₂ -> İki o izi.
 tr 0.714 C: 2,  H: 6  =  C₂H₆ -> İki ha.
-alındı 5936 zayıf 313
+vi 0.554 Cáo ăn sâu bướm. Loài bị ăn nay sẽ nhiều lên. -> Chào anh sâu bưu, lài biên nai sê nyi linh.
+vi 0.571 rắn -> Rang
+vi 0.833 Ốc sên: kính nào là đúng? -> Mà sen, kính nào là đúng?
+vi 0.754 Vui quá! Mèo lắc mông ngay trước khi vồ. -> Vui quả, nếu lắc mong ngày trước khi vội.
+vi 0.596 Cáo ăn rắn. Loài bị ăn nay sẽ nhiều lên. -> Tha on răng, loài biển này sê nhớ lên.
+vi 0.594 Cáo ăn chim nhỏ. Loài bị ăn nay sẽ nhiều lên. -> Cào anh chị Miu, lài bì anh nai sê nêu lên
+vi 0.65 Chim cánh cụt không ăn tảo -> Chị mẹ ngút không ấn tạo.
+vi 0.459 Cáo ăn chuột. Loài bị ăn nay sẽ nhiều lên. -> Chào anh chút, lại biến này xin yêu lên.
+vi 0.583 Chim nhỏ ăn cỏ -> Chính nha ăn cơm
+vi 0.846 Gom giỏi lắm. Cú lợn săn mồi ban đêm và ngủ ban ngày. -> Còn giỏi lắm, cô lân săn môi ban đêm và ngủ ban ngày.
+vi 0.756 Cá voi sát thủ ăn chim cánh cụt. Loài bị ăn nay sẽ nhiều lên. -> Các bôi sát tuan chim căng cút, loài đi ăn này sẽ nhiều lên.
+vi 0.375 C: 1,  H: 2,  O: 3  =  H₂CO₃ -> C8H
+vi 0.789 Bạn đã no. Ban đêm nhím ăn bọ, giun và ốc sên. Uống sữa sẽ làm nhím đa -> Bạn đã nợ. Bạn đem nhìn ăn bó, dùn và ốc xên. Uống sữa sẽ làm nhìn đau
+vi 0.588 Cá voi sát thủ không ăn nhuyễn thể -> Chà bôi xa tu không ăn nhìn thề.
+vi 0.5 C: 1,  H: 4  =  CH₄ -> C-MOT
+vi 0.786 Thời tiết đổi rồi! -> Thời tích đổi rồi.
+vi 0.795 Hải cẩu ăn nhuyễn thể. Loài bị ăn nay sẽ nhiều lên. -> Hai câu ăn nhỉn thề, lại bị ăn này sẽ nhiều lên.
+vi 0.732 Nhuyễn thể: sống ở nơi khác -> Nhưng thế xong ở nơi khác.
+vi 0.25 cái ô -> Chào
+vi 0.4 Nâu -> No
+vi 0.5 C: 2,  H: 4  =  C₂H₄ -> Hihi!
+vi 0.824 Cáo ăn châu chấu. Loài bị ăn nay sẽ nhiều lên. -> Cho ăn châu châu, loại đi ăn này sẽ nhiều lên.
+vi 0.807 Khí trong bình dùng cho bếp cắm trại. -> Khi trong bên dùng cho bếp cắm chạy.
+vi 0.571 Chuột không ăn thỏ -> Chốt hôm nay thở
+vi 0.833 Ếch ít đi. Con nào sẽ đói? -> Cách x đi, con nào sẽ đói?
+vi 0.571 Neon -> Nào
+vi 0.526 Cáo ăn ếch. Loài bị ăn nay sẽ nhiều lên. -> Chào anh H, loài bián nai sê nyu linh.
+vi 0.25 H: 2,  O: 1  =  H₂O -> Fight, hey!
+vi 0.667 H: 2  =  H₂ -> Ai
+vi 0.811 Rắn ít đi. Con nào sẽ đói? -> Anh hít đi, con nào sẽ đôi?
+vi 0.571 cam -> Chạm
+vi 0.4 cá -> Chà
+vi 0.699 Chim cánh cụt ăn nhuyễn thể. Loài bị ăn nay sẽ nhiều lên. -> Chính mẹ của ta nhìn thấy lại bị ăn này sẽ nhiều lên.
+vi 0.827 Bão tan rồi. Nhím trông nhỏ bé nhưng leo trèo giỏi và còn biết bơi. -> Băng thẳng rồi! Nhím trông nhỏ bé, nhưng léo treo dõi và còn biết bơi.
+vi 0.333 10 -> MÊ
+vi 0.519 Ếch không ăn rắn -> Đi không ngân dân.
+vi 0.831 Rắn ăn chim nhỏ. Loài bị ăn nay sẽ nhiều lên. -> Lan ăn chìm nhỏ, lại bị ăn này sẽ nhiều lên.
+vi 0.618 Cáo ăn thỏ. Loài bị ăn nay sẽ nhiều lên. -> Chàng thơ, lại biến náy sê nhu lên.
+vi 0.747 Có con chim đang tìm ong! Khi nó lao xuống, hãy sang phía bên kia. -> Tôi chọn chim đăng kým ông, khi nó lau sông hài sang phía bên kia.
+vi 0.842 Sấm vang, cành cây rơi! Nhảy qua khúc gỗ và né những cành rơi. -> Xâm vắng cành cây đầy rời, nhảy qua khúc gỗ và nê những cành rời
+vi 0.5 Mặc vậy sẽ bị nóng! -> Mạc vai sẻ bình an.
+vi 0.842 Ong mật sống trong tổ ong -> Ấn mất sống trong tổng.
+vi 0.58 Cá voi sát thủ ăn cá. Loài bị ăn nay sẽ nhiều lên. -> Chà voi sát tu an cha, lại đi anay sen yulin.
+vi 0.333 ô tô -> Họt
+vi 0.8 Thoát rồi! Sóc chạy ngoằn ngoèo nên rất khó bị bắt. -> Tôi hát rồi, sốt chay ngoan ngoài u nên rất khó bị bắt.
+vi 0.656 Rắn ăn sâu bướm. Loài bị ăn nay sẽ nhiều lên. -> Rang tán sâu bơm lại bị án nay xé như lên.
+vi 0.667 Rắn ăn chuột. Loài bị ăn nay sẽ nhiều lên. -> Cảm ơn chút, vài biến này sẽ nhiều lên.
+vi 0.702 Kính của ong: tìm bông hoa có tâm sẫm! -> Kinh quốc ổng, tìm bông hỏi có tâm xâm
+vi 0.686 Cáo ít đi. Con nào sẽ đói? -> Kha x đi, con nào sẽ đối?
+vi 0.783 Ếch ăn sâu bướm. Loài bị ăn nay sẽ nhiều lên. -> Cách chân sâu bương, lại bị ăn nay sẽ nhiều lên.
+vi 0.701 Chim cánh cụt ăn cá. Loài bị ăn nay sẽ nhiều lên. -> Chúng khan khu tăng chá, loài bì ăn này sẽ nhiều linh.
+vi 0.818 Chim nhỏ ít đi. Con nào sẽ đói? -> Chim nhớ ít tí, con nào sẽ đòi.
+vi 0.4 thỏ -> Ta
+vi 0.111 bò -> Ba Ba Ba Ba Ba Ba Ba Ba
+vi 0.792 Cá voi sát thủ: sống ở nơi khác -> Chào vài sát thu, song ở nơi khác.
+vi 0.556 Rắn ăn ếch. Loài bị ăn nay sẽ nhiều lên. -> Làm ảnh ạ, là bián nai sengiulên.
+vi 0.842 Rắn ăn thỏ. Loài bị ăn nay sẽ nhiều lên. -> Lán ăn thỏ, lại bị ăn này sẽ nhiều lên.
+vi 0.794 Hải cẩu ăn cá. Loài bị ăn nay sẽ nhiều lên. -> Hai câu ăn chá, loài bi ăn nai xe nhiều lên.
+vi 0.706 Mũ đi mưa giữ cho tóc khô -> Mù đi mưa cho tốc hồ.
+vi 0.714 Thỏ ăn cỏ. Loài bị ăn nay sẽ nhiều lên. -> Tho anh có, lại đi ăn này sẽ nhiều lên.
+vi 0.815 Cá voi sát thủ ăn hải cẩu. Loài bị ăn nay sẽ nhiều lên. -> Chà vội sát thu ăn hai cầu, loại bị ăn này sẽ nhiều lên.
+vi 0.48 Mũ len giữ ấm tai -> Mù lên cơ âm tay.
+vi 0.5 Nhôm -> Nhạc
+vi 0.818 Hạt rắn làm tắc phễu, hãy tách chúng trước. -> Hát rãn làm tắc phiểu hay tắc chúng trước.
+alındı 6587 zayıf 390
