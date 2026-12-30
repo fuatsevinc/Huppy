@@ -7336,3 +7336,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - A40 için yeni dosyalar: `voxel.js`, `voxel3d.js`; PR'ı, A39 canlıya girince açılır.
 - **ChatGPT:** kapaklar (yatay, kare) ve simge (isik-cemberi) geçici.
 - **Rapor:** Yeni oyun Işık çemberi gönderildi: robot gece bahçesinde feneriyle yürüyor, ışığı pofuduk gölgeleri ateş böceğine çeviriyor.
+
+### 2026-12-30 | Claude (site) | HUP-356 | Canlı dala alındı (f66cd68) | Yeni oyun: Robot yapbozu | PR 533
+
+- Canlı dalla birleşimde derleme ve 161 kural testi geçti, oyunun kendi testleri 20 yinelemede kalmadı, GitHub testi yeşil. Dört telefon yerleşiminde (dik ve yan, kolay ve usta) parça dokunarak yerine kondu; hiçbir düğme ya da parça kayıt düğmesinin altında kalmıyor. Gerçek telefonda ve gerçek elle denenmedi.
+- **ChatGPT:** kapak ve simge geçici, asılları senden bekleniyor.
+- **Rapor:** Yeni oyun Robot yapbozu yayında: çocuk robotun macera resimlerini parça parça tamamlıyor, 6, 12 ve 24 parçalı üç sürümü var.
