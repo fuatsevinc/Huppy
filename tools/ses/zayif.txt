@@ -1,6 +1,220 @@
+de 0.5 Oval -> A vai.
+de 0.812 Fisch: lebt woanders -> Tisch, let wandern.
+de 0.571 Auto -> Out.
+de 0.741 Orca: lebt woanders -> Orja, Letwand.
+de 0.571 Gelb -> Get
+de 0.833 N: 2  =  N₂ -> Ein, zwei.
+de 0.788 Fuchs: lebt woanders -> Futsch, Lebewander.
+de 0.37 C: 2,  H: 2  =  C₂H₂ -> Sie sind weiter hier.
+de 0.848 C: 1,  H: 2,  O: 3  =  H₂CO₃ -> 1. Herst 2. O3.
+de 0.526 C: 1,  H: 4  =  CH₄ -> Hasta hier.
+de 0.333 Bor -> Bye.
+de 0.733 Krill: lebt woanders -> Krih leptwande.
+de 0.706 Katze: Sieht auch bei sehr wenig Licht. -> Katze, sie ist auch bei sehr wenig Licht. Katze, sie ist auch bei sehr
+de 0.571 H: 3,  N: 1  =  NH₃ -> Eizü tren ein.
+de 0.5 6 -> Sex
+de 0.812 Robbe: lebt woanders -> Robbellefwander
+de 0.286 12 -> ZE
+de 0.667 C: 2,  H: 4  =  C₂H₄ -> Bis weiter H 4.
+de 0.708 C: 1,  H: 4,  N: 2,  O: 1  =  CH₄N₂O -> Erste Hey, vierte End, zweite O1.
+de 0.286 Kuh -> 9
+de 0.545 C: 3,  H: 8  =  C₃H₈ -> Seid rittahat.
+de 0.4 O: 2  =  O₂ -> Es sei.
+de 0.769 H: 2,  O: 1  =  H₂O -> Ich zweite Ohr 1.
+de 0.286 Ball -> Bye.
+de 0.4 H: 2  =  H₂ -> Eizle
+de 0.5 11 -> L
+de 0.5 Herz -> Head
+de 0.667 Wasserstoff ist das leichteste Gas, das wir kennen. -> Wasserstoff ist das leichteste Gas, das wir kennen. Wasserstoff ist da
+de 0.732 Heuschrecke: lebt woanders -> Hei Schreke, Liedwand.
+de 0.824 Die Maus frisst die Raupe -> Die Maus frisst die Raupe. Die Maus fr
+de 0.812 Raupe: lebt woanders -> Raute, Let's Wander.
+de 0.842 Biene: Welche Linse passt? -> Bien, Bechelin sepas.
+de 0.571 Chlor -> Hö
+de 0.809 Pilze versperren den Weg. Finde in jeder Reihe die Lücke! -> Diese Wasparan den Weg finden jede Reiche die Lücke.
+de 0.4 C: 1,  O: 2  =  CO₂ -> Sie ist der O.
+de 0.636 H: 2,  O: 2  =  H₂O₂ -> Die zweite Oze.
+de 0.71 Maus: lebt woanders -> Mouse, Lip Wonders.
+de 0.621 C: 2,  H: 6  =  C₂H₆ -> Sie ist weiter H6.
+de 0.788 Adler: lebt woanders -> Adler, Lipptwander.
+de 0.812 Gras: lebt woanders -> Ja, sleept woanders.
+en 0.571 bird -> Bed.
+en 0.662 The cubs’ first big journey! Gather food, jump over streams, dodge the -> Back up's first big journey. Gather food, jump horse teams. Do it a bi
+en 0.71 The cubs are safe. A fox den has several exits, so there is always a w -> The Cubs are safe. A fox then has several exits. So then is enchained 
+en 0.656 A bear and a lynx have come near the den! Touch them and the pack send -> Abia and the links have come needed then. Touch them in the Patreon Sa
+en 0.783 You are out of the garden! A fleeing rabbit keeps changing direction. -> A fleeing rabbit keeps changing direction.
+en 0.278 You are full. Rabbits mostly eat grass and clover, and carrots are jus -> Ragekin, to change the country, and to be seen in the J-Sinki.
+en 0.811 You are through. Bees see purple and blue very well, but they cannot s -> You are true. BC Papa and Blue very well, but it she cannot see Red.
+en 0.165 There are long tunnels under the ground. At a fork, take the hole with -> The fact is that we are not going to be able to do this.
+en 0.815 You are through. An ant finds its way by smelling with its antennae. -> You are a shooter. An ant finds this way's mailing with its antennae.
+en 0.714 C: 1,  H: 4  =  CH₄ -> C1H
+en 0.727 Seal: lives somewhere else -> See you in a somewhere else.
+en 0.427 The herd is waiting! Gather food, cross the streams, dodge the eagle a -> This is a "Fention Chatting" - not yet the same thing that you can use
+en 0.842 Grasshoppers don’t eat rabbits -> Grasshopper's tonnest eight rabbits.
+en 0.321 You are back with the herd! When elephants meet, they wrap their trunk -> YouTube's the GANETSANKIE INSITY IS A CHENCHIN GIGANITEST I TOO TINCAN
+en 0.284 You are back with your pod! A newborn swims close to its mum and is ca -> Use an 18k, use jm, say, etm, stank and kings, a pleasing kill and die
+en 0.333 The pups are happy. By playing, they learn to run and to work together -> This is the best way to make the best.
+en 0.455 C: 2,  H: 4  =  C₂H₄ -> And you cash for?
+en 0.564 Krill: lives somewhere else -> Kuri, like some it is.
+en 0.242 You are through. Corals are not plants, they are tiny animals living t -> Kitsan ketengen, yin sin sakensin.
+en 0.166 There are rings of cloud above the mountain! Move your hand up and dow -> Right? Is the meaning?
+en 0.678 A badger and a fox are coming! When they get close, raise your hand an -> A budger and a fox are coming. When you get your chin, Shin.
+en 0.118 The wolf is chasing you! Jump, dodge, gather food and reach the den in -> This is the engine. This is the engine engine engine engine engine eng
+en 0.792 The flowers are thirsty! Hold your hand over them and spray water. -> With a set station, hold your hand over them and spray water.
+en 0.286 O: 2  =  O₂ -> Let
+en 0.667 H: 2,  O: 1  =  H₂O -> Hey to all of one.
+en 0.286 You did it! The family is together again. Now the babies are ready for -> Taping it is using a jingyensi and to the end here and to chom the kin
+en 0.8 H: 2  =  H₂ -> Hey two
+en 0.414 You are back with the mob! In the midday heat, kangaroos rest together -> King Jiu-Cang, GZT, it's kangaroo's rich catars in the shed.
+en 0.735 You got away! Duck eyes are on the sides of the head, so they see near -> Because why? The guys are on the sides of the head, so they see nearly
+en 0.343 There are mice under the grass! Remember where the sound came from, th -> We need to know that we are going to be able to do it.
+en 0.31 You are crossing mountain streams with your cubs. Raise your hand at t -> The Utenis takes six and I take into the lead with the same studies ta
+en 0.259 You are back with the herd! Deer travel together, and if one sees dang -> The next step is to get the information on the internet.
+en 0.33 There are flower rings in the air. Raise and lower your hand to fly th -> What is here? By just like a, what are the days of the day?
+en 0.844 Grass: lives somewhere else -> Guess life somewhere else.
+en 0.844 The pups are safe. A wolf pack is a family, and everyone helps care fo -> Damochi is a senseing, a wolf pack is a family and everyone helps care
+en 0.364 You went through them all! Dolphins really do blow air rings and play  -> Your friend teaches in Chiata. I'm not in gay.
+en 0.818 It is night and the most curious cub is missing! Follow the small, bri -> It is Ned and the most curious cub is missing. Follow the small, be it
+en 0.262 The colony is waiting! Gather food, jump the cracks, dodge the bird an -> Thank you, Kikaze. Can't you need a damn stings, doesn't he?
+en 0.261 The salt is not gone, it is dissolved. It runs through the paper with  -> It's a 19T and Jash 1, 18 Compton, Chinese engines, car chants, and si
+en 0.818 Caterpillars don’t eat snakes -> Katerpilas donetsnak.
+en 0.571 Fish don’t eat seals -> Fist on it's yet
+en 0.509 You are through. A cat uses its whiskers to feel if a gap is too narro -> This is a tea. I catch this withcus that feel it forget to narrow.
+en 0.672 A wolf and a lynx are getting close to the fawns! Touch them to send t -> Avoid stanneling so I get the clothes to the phones. Touch them to sen
+en 0.667 C: 1,  O: 2  =  CO₂ -> C1
+en 0.437 You are walking through the forest at night with your cubs. If the big -> You got a walking key, it's awesome to see you. So it's done G.
+en 0.837 Fog has filled the valley! Follow your mother’s white tail and take th -> Focus, Phil de Valet. Follow your mother's white tail and takes the pa
+en 0.667 H: 2,  O: 2  =  H₂O₂ -> H2
+en 0.333 C: 2,  H: 6  =  C₂H₆ -> City
+en 0.308 There are no pebbles here, the grains fall through the sieve. -> Guess I'm Timmy Tee's against these and kids play the tsum darismity.
+en 0.333 You are out in the moonlit meadow with your babies. If the fox looks a -> The next one is the next one.
+es 0.571 N: 2  =  N₂ -> Not
+es 0.381 C: 2,  H: 2  =  C₂H₂ -> Chantes y modos.
+es 0.533 C: 1,  H: 2,  O: 3  =  H₂CO₃ -> 101, J2, 8.
+es 0.4 Nada -> Nada. Nada. Nada. Nada.
+es 0.8 Ya hay agua. -> Ya haya
+es 0.56 C: 1,  H: 4  =  CH₄ -> 1001, hey chaco
+es 0.762 H: 3,  N: 1  =  NH₃ -> 3. Norte 1.
+es 0.833 Perro: ¿qué lupa es la suya? -> Pero, que lupa es la C.
+es 0.483 C: 2,  H: 4  =  C₂H₄ -> Centésimo dos, hachco.
+es 0.667 C: 1,  H: 4,  N: 2,  O: 1  =  CH₄N₂O -> Centesimo uno, H4, note dos.
+es 0.842 Kril: vive en otro lugar -> 3, vive en otro lugar.
+es 0.519 C: 3,  H: 8  =  C₃H₈ -> centésimo tres, hack
+es 0.8 El conejo no come zorros -> E con ello no tomes orros.
+es 0.714 H: 2,  O: 1  =  H₂O -> H. Dios O.
+es 0.4 H: 2  =  H₂ -> H
+es 0.5 foca -> Faja
+es 0.667 C: 2,  H: 4,  O: 2  =  C₂H₄O₂ -> Santo 2 H4
+es 0.5 C: 1,  O: 2  =  CO₂ -> Quintésimo, uno, odo.
+es 0.795 Cortocircuito: la corriente rodea la bombilla -> Corta el jujuto, la choniente rodea la bombilla.
+es 0.706 H: 2,  O: 2  =  H₂O₂ -> Hay dos oda.
+es 0.56 C: 2,  H: 6  =  C₂H₆ -> Centísimo dos, hais.
+fr 0.69 Manchot : vit ailleurs -> Ma shot vitai.
+fr 0.75 Le phoque mange le manchot -> Les faques mangue les manchocs.
+fr 0.815 Il neige ! Que met-on ? -> Il neige, c'emet.
+fr 0.826 L’orque ne mange pas le krill -> L'art que ne mange pas l'écryl.
+fr 0.815 L’oiseau ne mange pas le lapin -> Les eaux ne manguent pas les lapiens ?
+fr 0.791 L’aigle mange la grenouille -> L'aïque mangi la gré noïe.
+fr 0.444 N: 2  =  N₂ -> Ente
+fr 0.759 Le phoque devient rare. Qui aura faim ? -> Mais ça devient rare, qui aura faim.
+fr 0.809 Le lapin ne mange pas l’oiseau -> Le lapine ne mange pas sur ce.
+fr 0.533 C: 2,  H: 2  =  C₂H₂ -> T2
+fr 0.741 Souris : vit ailleurs -> Suris Vitae
+fr 0.5 C: 1,  H: 2,  O: 3  =  H₂CO₃ -> C'est un hété.
+fr 0.6 Phoque : vit ailleurs -> Focke mi taille.
+fr 0.844 Le krill ne mange pas l’orque -> L'écrit ne mange pas l'orgue.
+fr 0.816 L’oiseau ne mange pas l’aigle -> Les eaux ne mangent pas l'aigues.
+fr 0.3 C: 1,  H: 4  =  CH₄ -> Est-ce que vous êtes en train de faire ?
+fr 0.793 Les gants gardent tes mains au chaud -> Lesz ganz gardent tes main au show.
+fr 0.267 H: 3,  N: 1  =  NH₃ -> Et là, il.
+fr 0.84 Le manchot mange le poisson -> Les mankotemang et les poissons.
+fr 0.545 C: 2,  H: 4  =  C₂H₄ -> C'est du Hatt.
+fr 0.514 C: 1,  H: 4,  N: 2,  O: 1  =  CH₄N₂O -> Vengh, tâche en deux o.
+fr 0.795 Court-circuit : le courant contourne l’ampoule -> Côte GK8. Le courant contente l'ampoule.
+fr 0.83 Quel outil sépare ce mélange ? -> Qu'en outil s'est pas de chez mélange.
+fr 0.643 Algues : vit ailleurs -> I guess, vitai.
+fr 0.84 L’oiseau ne mange pas le renard -> La zone ne mangue pas le renard.
+fr 0.5 Vert -> Père !
+fr 0.444 Croix -> Quoi ?
+fr 0.759 Krill : vit ailleurs -> Kripp Vitaille
+fr 0.824 Chenille : vit ailleurs -> Chénine Vitaille
+fr 0.6 Orque : vit ailleurs -> Parc'en, Mitaille.
+fr 0.381 C: 3,  H: 8  =  C₃H₈ -> 7, 3, 4, 5, 6, 7, 3,
+fr 0.667 O: 2  =  O₂ -> Oh, de.
+fr 0.545 H: 2,  O: 1  =  H₂O -> Deu ?
+fr 0.444 H: 2  =  H₂ -> 8
+fr 0.692 Rien ici ne se dissout dans l’eau. -> L'énergie n'est-ce de soudan l'eau.
+fr 0.814 L’oiseau devient rare. Qui aura faim ? -> La saut devient un rail, qui aura faim.
+fr 0.739 Le renard mange la chenille -> L'aira de manger la chenille.
+fr 0.643 Que retire cet outil ? -> Kire tirecet.
+fr 0.846 L’oiseau mange l’herbe. On en mange moins maintenant : il y en aura pl -> La zo mange le herbe, on en mange moins mentne, il y en aura plus.
+fr 0.826 Le serpent mange le lapin -> Les saite en t'emmangele la pin.
+fr 0.842 Sauterelle : vit ailleurs -> Sauterelle, vitelle.
+fr 0.286 Cœur -> Ch'a.
+fr 0.829 Le renard mange le lapin -> Lérona Mangele et Lapine.
+fr 0.821 Grenouille : vit ailleurs -> Genouille, vittayers !
+fr 0.826 Le renard mange la sauterelle -> L'enal mangé la soterelle.
+fr 0.841 Quel saut ! Sa queue touffue aide l’écureuil à garder l’équilibre. -> Quels sont? S'accueillent ou fait de l'écureuil à garder l'équilibre.
+fr 0.757 Le krill mange les algues -> L'écrimangile salg.
+fr 0.809 Ce manchot vit sur la glace -> Je mange cote vide sur la glace.
+fr 0.839 Poisson : vit ailleurs -> Poisson vitail.
+fr 0.723 En tee-shirt, tu restes au frais -> En T-shirt, touristes offre.
+fr 0.836 Tes canetons ont faim ! Nage sur le lac et ramasse trèfles et escargot -> Qu'est-ce que j'ai né tance ont faim? Nagez sur le lac et ramassez tré
+fr 0.56 Aigle : vit ailleurs -> Aïe de Vita.
+fr 0.489 Le phoque mange le krill -> Laissez-moi commander l'écrit.
+fr 0.8 Renard : vit ailleurs -> Renat Vitaille
+fr 0.462 phoque -> 4K
+fr 0.37 C: 2,  H: 4,  O: 2  =  C₂H₄O₂ -> C. Le Hackett.
+fr 0.4 C: 1,  O: 2  =  CO₂ -> Science
+fr 0.844 Le renard mange le serpent -> L'airena manguer le serpent.
+fr 0.733 Herbe : vit ailleurs -> Arbeur, Vitaille.
+fr 0.81 Le renard mange l’oiseau -> L'éternal mangue il oiseau.
+fr 0.783 Le krill ne mange pas le phoque -> L'écril ne mange pas le foc.
+fr 0.793 L’oiseau ne mange pas le serpent -> Laissez-nous ne manquer pas le serpent.
+fr 0.828 Lapin : vit ailleurs -> La pin vit à yers.
+fr 0.483 Oiseau : vit ailleurs -> L'issue, détail.
+fr 0.455 H: 2,  O: 2  =  H₂O₂ -> 1 2 4
+fr 0.824 Le lapin ne mange pas la chenille -> Le l'akin ne mange pas sa chini.
+fr 0.826 Le phoque mange le poisson -> Le faut que mangez le poisson.
+fr 0.444 C: 2,  H: 6  =  C₂H₆ -> C'est parti.
+fr 0.771 Ta meute t’a entendu ! Les loups hurlent pour se parler de très loin. -> Ta mète et ta intendo. Laisse le foule lent pour se parler de très loi
+fr 0.844 Le serpent devient rare. Qui aura faim ? -> Le certain deviens truare, qui aura faim ?
+it 0.846 Il krill scarseggia. Chi avrà fame? -> Il cresca se già, chi avrà fame?
+it 0.64 Erba: vive altrove -> Erba di Veld.
+it 0.815 L’orca scarseggia. Chi avrà fame? -> L'orgia scarseggia, che avrà fanno.
+it 0.333 O: 2  =  O₂ -> Oh?
+it 0.828 C: 2,  H: 4,  O: 2  =  C₂H₄O₂ -> C2 e H4
+it 0.571 C: 1,  O: 2  =  CO₂ -> Si uno o
+it 0.4 H: 2,  O: 2  =  H₂O₂ -> Hey dear
+it 0.625 C: 2,  H: 6  =  C₂H₆ -> Sì, due sti.
+nl 0.81 De sprinkhaan eet het gras -> De spring kan etet graag.
+nl 0.807 Honingbijen leven in een bijenkorf -> On in bijzijn leven in een bankor.
+nl 0.789 De rups eet de arend niet -> De roeps e-tarent niet.
+nl 0.78 De muis eet de sprinkhaan -> De muis et is spring hand.
+nl 0.789 De orka eet de krill niet -> De ork heeft de klinet.
+nl 0.842 De zangvogel eet het gras -> Zangogel et het kras.
+nl 0.833 De rups eet de zangvogel niet -> De rup zette zang voorgeniet.
+nl 0.831 Planten maken hun voedsel met zonlicht -> Planten maken hun wuizen met zo'n licht.
+nl 0.818 De arend eet de vos. Er is minder eten: honger! -> Dea rente ette was, eis minder ten, hong.
+nl 0.844 Krill: leeft ergens anders -> Kree, leef het ergens anders.
+nl 0.8 De paraplu beschermt je tegen de regen -> De paraplu besen, citeginde regen.
+nl 0.5 ei -> Ey!
+nl 0.792 Hondenlens: zoek de blauwe bal! -> Ondaan lens zoek de blau bij.
+nl 0.807 De vos eet de sprinkhaan. Daarvan wordt nu minder gegeten: er komt mee -> Het was het de springk aan. Daar waren wort nu minder gegeten. Ik kom 
+nl 0.769 De sjaal houdt je nek warm -> Deze al houten ek waar.
+nl 0.788 Daarmee word je nat! -> Daarmee wordt in het.
+tr 0.759 Bununla üşürsün! -> Bununla yaşarsın.
+tr 0.667 C: 2,  H: 2  =  C₂H₂ -> C 2
 tr 0.783 C: 1,  H: 2,  O: 3  =  H₂CO₃ -> Sibir E2 O3
 tr 0.5 C: 1,  H: 4  =  CH₄ -> Siyatış, dört.
 tr 0.75 C: 2,  H: 4  =  C₂H₄ -> C. İki. Hat.
+tr 0.615 C: 3,  H: 8  =  C₃H₈ -> C3S
+tr 0.25 taç -> Touch.
+tr 0.75 O: 2  =  O₂ -> O ipi.
 tr 0.545 H: 2,  O: 1  =  H₂O -> 2
 tr 0.5 H: 2  =  H₂ -> Eiti.
-alındı 285 zayıf 5
+tr 0.833 C: 2,  H: 4,  O: 2  =  C₂H₄O₂ -> C2H4OY
+tr 0.769 C: 1,  O: 2  =  CO₂ -> C1O
+tr 0.8 H: 2,  O: 2  =  H₂O₂ -> İki o izi.
+tr 0.714 C: 2,  H: 6  =  C₂H₆ -> İki ha.
+alındı 4279 zayıf 219
