@@ -69,6 +69,7 @@ import * as Escort from '../src/engine/escort.js';
 import * as Hole from '../src/engine/hole.js';
 import * as Dew from '../src/engine/dew.js';
 import * as Area from '../src/engine/area.js';
+import * as Patrol from '../src/engine/patrol.js';
 import * as Hoop from '../src/engine/hoops.js';
 import * as Golf from '../src/engine/golf.js';
 import { BIRDS, Land, project } from '../src/engine/flight.js';
@@ -6032,12 +6033,53 @@ test('boya bölgesi: dönünce kaldığı yerden sürer, yazıları on dilde var
   const g = seeded(3, () => areaBot('klasik', 'dokun', { stop: g => g.t > 9 })), t = g.turned(720, 1280, {}); assert.equal(t.area_.me.x, g.area_.me.x); assert.equal(t.score, g.score);
   for (const l of LANGS) { const o = (await import(`../src/i18n/diller/${l}.js`)).default; assert.deepEqual(Object.keys(o.play.versions.area), Object.keys(Area.RULES), l); assert.ok(o.play.areaRush && o.play.areaCalm && o.play.touch.area && o.games.area); }
 });
+// ---- Göktaşı devriyesi
+// Yapay oyuncu: yaklaşan şeyden kaçar, değilse en yakın kayaya döner. Nişanı küçük bir payla şaşar.
+const patrolPilot = (Q, n) => {
+  const O = [...Q.rocks.map(r => ({ ...r, r: Patrol.BIG[r.size] })), ...(Q.foe ? [{ ...Q.foe, r: 1 }] : []), ...Q.orbs.map(o => ({ ...o, r: .3, orb: true }))], far = o => Math.hypot(o.x - Q.x, o.z - Q.z); let bx = 0, bz = 0, bad = 0;
+  for (const o of O) { const dx = Q.x - o.x - (o.vx - Q.vx) * .4, dz = Q.z - o.z - (o.vz - Q.vz) * .4, d = Math.hypot(dx, dz), w = (2.2 - d + o.r) / 2.2; if (w > 0) { bx += dx / d * w; bz += dz / d * w; bad = Math.max(bad, w); } } if (bad > .35) return { a: Math.atan2(bz, bx), k: 1 };
+  const T = O.filter(o => !o.orb).sort((a, b) => far(a) - far(b))[0]; if (!T) return null; const t = far(T) / Patrol.LIGHT; return { a: Math.atan2(T.z + (T.vz - Q.vz) * t - Q.z, T.x + (T.vx - Q.vx) * t - Q.x) + Math.sin(n * 2.4) * .2, k: far(T) > 9 ? .7 : 0 };
+};
+const patrolBot = (mode, by, { W = 1280, H = 720, secs = 120, stop } = {}) => {
+  const g = new Game('patrol', W, H, null, { touch: by !== 'el', mode }), t = new Touch(), hand = { id: 1 }; g.wait = 0; let w;
+  for (let i = 0; i < 60 * secs && !g.over && !stop?.(g); i++) {
+    const Q = g.patrol_; if (Q && i % 12 === 0) w = patrolPilot(Q, i / 12); const p = Q && w ? g.patrolPoint(Q.x, Q.z) : { x: W / 2, y: H / 2 }, f = (w ? .10 + .22 * w.k : 0) * Math.min(W, H), dx = w ? Math.cos(w.a) : 0, dz = w ? Math.sin(w.a) : 0, x = p.x + dx * f, y = p.y + dz * f / 1.12;
+    if (by === 'el') { const l = handUp([1, 1, 1, 1, 1], 0, 0, 90), cx = (l[0].x + l[9].x * 2) / 3, cy = (l[0].y + l[9].y * 2) / 3; Object.assign(hand, { c: { x, y }, l: l.map(k => ({ ...k, x: k.x - cx + x, y: k.y - cy + y })) }); g.update(1 / 60, [hand]); }
+    else { if (by === 'tuş') { t.key('ArrowRight', dx > .38, g); t.key('ArrowLeft', dx < -.38, g); t.key('ArrowDown', dz > .38, g); t.key('ArrowUp', dz < -.38, g); } else t.points.size ? t.move(1, x, y) : t.press(1, x, y); g.update(1 / 60, t.hands(g, 1 / 60)); }
+  } return g;
+};
+test('göktaşı devriyesi: dikkatli oyuncu yıldız alır, çoğu iki yıldızı geçer, hiç oynamayan puan almaz', () => {
+  for (const mode of Object.keys(Patrol.RULES)) { let two = 0; for (const s of [2, 5, 8, 11]) { const g = seeded(s, () => patrolBot(mode, 'dokun', { secs: 300 })); assert.ok(g.score >= g.stars[0], `${mode} ${s}: ${g.score}`); if (g.score >= g.stars[1]) two++; if (mode !== 'klasik') assert.ok(g.over && g.t > 85); if (mode === 'sakin') { assert.equal(g.patrol_.lost, 0); assert.equal(g.patrol_.foe, null); } } assert.ok(two >= 2, `${mode} iki yıldız: ${two}`); }
+  for (const mode of Object.keys(Patrol.RULES)) for (const s of [2, 5]) { const n = seeded(s, () => { const n = new Game('patrol', 1280, 720, null, { touch: true, mode }), t = new Touch(); n.wait = 0; for (let i = 0; i < 60 * 95 && !n.over; i++) n.update(1 / 60, t.hands(n, 1 / 60)); return n; }); assert.equal(n.score, 0, `${mode} ${s}`); }
+});
+test('göktaşı devriyesi: el, dokunma ve tuşla her ekranda oynanır, gemi ekranda, kayalar yakında kalır', () => {
+  let s = 911; for (const by of ['el', 'dokun', 'tuş']) for (const [W, H] of [[1280, 720], [720, 1280], [360, 740]]) for (const mode of Object.keys(Patrol.RULES)) { const g = seeded(s++, () => patrolBot(mode, by, { W, H, secs: 45 })), Q = g.patrol_; assert.ok(g.score >= 15, `${mode} ${by} ${W}: ${g.score}`); for (const k of ['x', 'z', 'vx', 'vz', 'a', 'bank', 'push']) assert.ok(Number.isFinite(Q[k]), k); for (const r of Q.rocks) assert.ok(Math.abs(r.x - Q.x) <= Patrol.SPAN / 2 + .5 && Math.abs(r.z - Q.z) <= Patrol.SPAN / 2 + .5); assert.ok(Q.rocks.length < 60); const p = g.patrolPoint(Q.x, Q.z); assert.ok(p.x > 0 && p.x < W && p.y > 0 && p.y < H, `${mode} ${by} ${W}`); }
+});
+const patrolSet = (mode = 'klasik') => seeded(6, () => { const g = new Game('patrol', 1280, 720, null, { touch: true, mode }); g.wait = 0; g.update(1 / 60, []); Object.assign(g.patrol_, { rocks: [], inv: 0, wait: 99, a: 0, vx: 0, vz: 0 }); g.score = 0; return g; }), patrolGo = (g, n) => seeded(6, () => { for (let i = 0; i < n; i++) g.update(1 / 60, []); });
+const patrolStone = (g, size, x, z, o) => Object.assign(g.patrolRock(g.patrol_, size, g.patrol_.x + x, g.patrol_.z + z, 0, false), { vx: 0, vz: 0, ...o });
+test('göktaşı devriyesi: yakını göstermek döndürür, uzağı göstermek uçurur, bırakınca ışık atılmaz', () => {
+  for (const [far, moves] of [[70, false], [300, true]]) { const g = patrolSet(), Q = g.patrol_; patrolStone(g, 3, 20, 20); for (let i = 0; i < 40; i++) { const p = g.patrolPoint(Q.x, Q.z); g.patrolPad = { x: p.x, y: p.y + far }; patrolGo(g, 1); } assert.ok(Math.abs(Q.a - Math.PI / 2) < .1, `${far}: ${Q.a}`); assert.equal(Math.hypot(Q.vx, Q.vz) > 2, moves, `${far}`); assert.ok(Q.shots.length > 0); g.patrolPad = null; patrolGo(g, 60); assert.equal(Q.shots.length, 0); }
+});
+test('göktaşı devriyesi: kaya ikiye, sonra ikiye ayrılır; yeşil damarlıdan pil çıkar, dalga bitince yenisi gelir', () => {
+  const g = patrolSet(), Q = g.patrol_, shoot = () => { const r = Q.rocks[0]; g.patrolBreak(Q, r, { vx: 1, vz: 0 }); }; patrolStone(g, 3, 9, 0, { ore: true }); shoot(); assert.deepEqual(Q.rocks.map(r => r.size), [2, 2]); assert.equal(g.score, 1); assert.equal(Q.cells.length, 1); while (Q.rocks.length) shoot(); assert.equal(g.score, 1 + 2 * 2 + 4 * 3);
+  Object.assign(Q.cells[0], { x: Q.x, z: Q.z }); patrolGo(g, 1); assert.ok(Q.power > 7); assert.equal(g.score, 17 + 5 + 10); patrolGo(g, 125); assert.equal(Q.level, 1); assert.equal(Q.rocks.length, 4); g.patrolPad = { dir: [1, 0], k: 0 }; patrolGo(g, 30); assert.ok(Q.shots.some(s => Q.shots.filter(o => o.t === s.t).length === 3));
+  const e = patrolSet(), P = e.patrol_; patrolStone(e, 2, 6, .4); e.patrolPad = { dir: [1, 0], k: 0 }; for (let i = 0; i < 60 && P.rocks.length === 1; i++) patrolGo(e, 1); assert.equal(e.score, 2);
+});
+test('göktaşı devriyesi: çarpınca can gider ve gemi korunur, sakinde kaya seker, mor gemi iki vuruşta gider', () => {
+  for (const [mode, lives, lost] of [['klasik', 2, 1], ['sure', 0, 1], ['sakin', 0, 0]]) { const g = patrolSet(mode), Q = g.patrol_, r = patrolStone(g, 2, 1, 0, { vx: -2 }); patrolGo(g, 1); assert.equal(g.lives, lives, mode); assert.equal(Q.lost, lost, mode); assert.ok(Q.inv > 0 && r.vx > 0); patrolGo(g, 20); assert.equal(Q.lost, lost, mode); }
+  { const g = patrolSet(), Q = g.patrol_; patrolStone(g, 3, 20, 20); Q.orbs.push({ x: Q.x, z: Q.z, vx: 0, vz: 0, t: 0 }); patrolGo(g, 2); assert.equal(g.lives, 2); assert.equal(Q.orbs.length, 0); }
+  { const g = patrolSet(), Q = g.patrol_; patrolStone(g, 3, -20, 20); Q.foe = { x: Q.x + 6, z: Q.z, vx: 0, vz: 0, hp: 2, fire: 99, hit: 0, t: 0 }; g.patrolPad = { dir: [1, 0], k: 0 }; for (let i = 0; i < 180 && Q.foe; i++) patrolGo(g, 1); assert.equal(Q.foe, null); assert.equal(g.score, 15); }
+});
+test('göktaşı devriyesi: dönünce kaldığı yerden sürer, yazıları on dilde var', async () => {
+  const g = seeded(3, () => patrolBot('klasik', 'dokun', { stop: g => g.t > 9 })), t = g.turned(720, 1280, {}); assert.equal(t.patrol_.x, g.patrol_.x); assert.equal(t.score, g.score);
+  for (const l of LANGS) { const o = (await import(`../src/i18n/diller/${l}.js`)).default; assert.deepEqual(Object.keys(o.play.versions.patrol), Object.keys(Patrol.RULES), l); assert.ok(o.play.patrolRush && o.play.patrolCalm && o.play.touch.patrol && o.games.patrol); }
+});
 test('hedef: puanın yanında sıradaki yıldız durur, bölümün hedefi varsa o yazar', () => {
   const g = new Game('penalty', 1280, 720, null, { touch: true }), S = g.mode.stars; assert.equal(g.aimStar().need, S[0]); g.score = S[0]; assert.equal(g.aimStar().need, S[1]); g.score = S[2]; assert.equal(g.aimStar().need, null); g.score = 3; g.target = 12; assert.equal(g.aimStar().need, 12); g.score = 12; assert.equal(g.aimStar().need, null);
   for (const d of GAMES) { if (d.free || d.held || d.bare || d.goal === false || !d.modes?.[0]?.stars) continue; const a = new Game(d.id, 390, 844, null, { touch: true }).aimStar(); assert.ok(a?.need > 0, d.id); }
 });
 test('yakalanma sahnesi: can bitince oynar ve sonra oyun biter; üç boyut yoksa ya da can varsa oynamaz', () => {
-  const own = GAMES.filter(d => d.ownEnd && !d.wild).map(d => d.id); for (const id of ['runner', 'copter', 'isles', 'hedge', 'strider', 'hopper', 'helix', 'climber', 'meteor', 'swing', 'jetpack', 'rhythm', 'leap', 'hoops', 'penalty', 'sled', 'soar', 'dash', 'barrel', 'trial', 'park', 'escort', 'hole', 'dew', 'area']) {
+  const own = GAMES.filter(d => d.ownEnd && !d.wild).map(d => d.id); for (const id of ['runner', 'copter', 'isles', 'hedge', 'strider', 'hopper', 'helix', 'climber', 'meteor', 'swing', 'jetpack', 'rhythm', 'leap', 'hoops', 'penalty', 'sled', 'soar', 'dash', 'barrel', 'trial', 'park', 'escort', 'hole', 'dew', 'area', 'patrol']) {
     assert.ok(own.includes(id), id); const run = scene => { const g = new Game(id, 1280, 720, null, { touch: true }); g.wait = 0; if (scene) g.view = { scene: { shoot() {}, point: () => ({ x: 0, y: 0, s: 1 }) } }; g.lives = 1; g.lose(.9); let n = 0; while (!g.over && n < 900) { g.update(1 / 60, []); n++; } return [g, n / 60]; };
     const [a, long] = run(true), [b, short] = run(false); assert.ok(a.over && a.caught_ > 4, id); assert.ok(long > 5 && long < 5.4, `${id} ${long}`); assert.ok(b.over && !b.caught_ && short < 1.1, `${id} ${short}`);
     const t = a.turned(720, 1280, {}); assert.equal(t.caught_, a.caught_); } const c = new Game('hoops', 1280, 720, null, { touch: true, mode: 'sure' }); assert.equal(c.canCatch(), false);
