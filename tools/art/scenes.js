@@ -13,6 +13,7 @@ import { drawBloom, drawHose, drawTap } from '../../src/engine/hoses.js';
 import { drawHog, drawMoon, drawNum, drawPile } from '../../src/engine/hogs.js';
 import { drawLantern, drawLetter, drawSign } from '../../src/engine/lantern.js';
 import { drawPeg, drawYarn } from '../../src/engine/yarn.js';
+import { cut as cutPuzzle, drawJig, scene as painting } from '../../src/engine/jigsaw.js';
 import { World, box as slabOf, disc as roundel } from '../../src/engine/physics.js';
 import { BEASTS, drawBeast } from '../../src/engine/crawl.js';
 import { drawMan } from '../../src/engine/chess.js';
@@ -64,7 +65,7 @@ const bots = Object.fromEntries(await Promise.all(['sevinc', 'merhaba', 'tamam',
 await loadSprites('/public/', ['maskot-cocuk']);
 const disc = (r, h, m) => new THREE.Mesh(new THREE.CylinderGeometry(r, r, h, 96), m);
 export const W = 1200, H = 800;
-export const SQUARE = { yarn: [600, 800], lantern: [600, 800], hogs: [640, 800], hoses: [640, 800], vines: [640, 800], pour: [745, 800], crawl: [640, 800], treasure: [550, 800], brick: [650, 800], sling: [640, 800], sketch: [735, 800], kick: [650, 800], keeper: [660, 800], fight: [640, 800], ball: [610, 800], slice: [610, 800], pop: [640, 800], pong: [640, 800], wave: [600, 800], mole: [600, 800], catch: [600, 800] };
+export const SQUARE = { jigsaw: [600, 800], yarn: [600, 800], lantern: [600, 800], hogs: [640, 800], hoses: [640, 800], vines: [640, 800], pour: [745, 800], crawl: [640, 800], treasure: [550, 800], brick: [650, 800], sling: [640, 800], sketch: [735, 800], kick: [650, 800], keeper: [660, 800], fight: [640, 800], ball: [610, 800], slice: [610, 800], pop: [640, 800], pong: [640, 800], wave: [600, 800], mole: [600, 800], catch: [600, 800] };
 const lines = c => mat(c, { metalness: .85, roughness: .1, clearcoat: 1, clearcoatRoughness: .04, emissive: c, emissiveIntensity: .3, envMap: STUDIO, envMapIntensity: .9 });
 const glow = c => new THREE.MeshBasicMaterial({ color: c, toneMapped: false });
 
@@ -128,6 +129,9 @@ export const ART = {
     x.filter = 'blur(9px)'; x.drawImage(meadow, 200, 0, meadow.height * 1.5, meadow.height, -30, -30, 1260, 860); x.filter = 'none'; const g = x.createLinearGradient(0, 0, 0, 800); g.addColorStop(0, '#06281c66'); g.addColorStop(1, '#06281cd0'); x.fillStyle = g; x.fillRect(0, 0, 1200, 800); reseed(5); for (let i = 0; i < 22; i++) soft(x, rand(40, 1160), rand(30, 770), rand(5, 26), '#fff6b070');
     for (const [n, a, b, c] of [['bukalemun', [275, 160], [985, 112], '#2fd8c8'], ['yilan', [268, 350], [1008, 305], '#ff9a4d'], ['kertenkele', [275, 535], [1005, 480], '#8ff04a'], ['tirtil', [340, 720], [1000, 664], '#d8ff5a']]) { x.save(); x.filter = 'blur(14px)'; x.strokeStyle = c + '66'; x.lineWidth = 110; x.lineCap = 'round'; x.beginPath(); x.moveTo(...a); x.lineTo(...b); x.stroke(); x.restore(); crawler(x, n, a, b, 58, { clock: a[1] / 90, sing: n === 'yilan' || n === 'kertenkele', amp: n === 'yilan' ? 14 : 0, age: .02 }); }
     for (const [X, Y, s, c] of [[330, 260, 1.2, '#ffd21f'], [850, 215, 1, '#fff'], [1080, 410, 1.15, '#7dff9b'], [150, 455, .9, '#ff8fd0'], [600, 420, .9, '#5ff4ff']]) { x.save(); x.translate(X, Y); x.scale(s, s); x.rotate(-.1); for (const [k, w] of [['#0c2018', 15], [c, 7]]) { x.strokeStyle = x.fillStyle = k; x.lineWidth = w; x.lineCap = 'round'; x.beginPath(); x.moveTo(15, 0); x.lineTo(15, -58); x.quadraticCurveTo(38, -48, 36, -24); x.stroke(); x.beginPath(); x.ellipse(0, 0, 18, 13, -.35, 0, 7); x.stroke(); x.fill(); } x.restore(); } }, g: G() }),
+  jigsaw: () => ({ wall: null, bg(x) {
+    const g = x.createLinearGradient(0, 0, 0, 800); g.addColorStop(0, '#a8743f'); g.addColorStop(1, '#6d4325'); x.fillStyle = g; x.fillRect(0, 0, 1200, 800); const c = document.createElement('canvas'); c.width = 900; c.height = 600; const q = c.getContext('2d'); painting(q, 900, 600); q.drawImage(bots.merhaba, 230, 70, 470, 470); let n = 0; const K = cutPuzzle(3, 2, () => (n = (n * 37 + 11) % 97) / 97), s = 290;
+    x.fillStyle = '#efe1c4'; x.fillRect(165, 90, 870, 580); for (const i of [0, 1, 3, 4, 5]) drawJig(x, c, K, 3, 2, i, 165 + (i % 3 + .5) * s, 90 + ((i / 3 | 0) + .5) * s, s); x.save(); x.translate(960, 250); x.rotate(.16); drawJig(x, c, K, 3, 2, 2, 0, 0, s, '#ffe14d'); x.restore(); }, g: G() }),
   yarn: () => ({ wall: null, bg(x) {
     const g = x.createLinearGradient(0, 0, 0, 800); g.addColorStop(0, '#7a4a26'); g.addColorStop(1, '#4a2812'); x.fillStyle = g; x.fillRect(0, 0, 1200, 800); const s = 172, G = ['RLKBANO', 'ESUNEDV', 'MCATIPG', 'BOHKLRU', 'ANTYOSE'], p = (r, c) => ({ x: 84 + c * s, y: 62 + r * s }), on = { '1,1': '#ffb020', '1,2': '#ffb020', '1,3': '#ffb020', '2,1': '#ff4d6d', '2,2': '#ff4d6d', '2,3': '#ff4d6d' };
     G.forEach((w, r) => [...w].forEach((c, i) => { const q = p(r, i), k = on[[r, i]]; drawPeg(x, q.x, q.y, 70, k); drawLetter(x, c, q.x, q.y, 88); })); drawYarn(x, p(1, 1), p(1, 3), 77, 20, '#ffb020'); drawYarn(x, p(2, 1), p(2, 3), 77, 20, '#ff4d6d'); x.drawImage(bots.sevinc, 700, 420, 330, 330); }, g: G() }),

@@ -36,6 +36,8 @@ import { drawHog, drawNum, drawPile } from '../engine/hogs.js';
 import { drawLantern, drawLetter } from '../engine/lantern.js';
 import { drawPeg, drawYarn } from '../engine/yarn.js';
 import { drawPanes, split } from '../engine/panes.js';
+import { cut as cutPuzzle, drawJig, scene as meadow } from '../engine/jigsaw.js';
+let puzzle3 = null;
 import { drawTruck } from '../engine/depot.js';
 import { MINIS, drawMini } from '../engine/snake.js';
 import { drawCube } from '../engine/cubes.js';
@@ -81,6 +83,7 @@ export const scenes = {
   harvest: ['#f0a63c','#7c3a1a','elma limon üzüm karpuz hasat robot-sevinc robot-merhaba'],
   four: ['#6fb6e8','#2f7a45','robot-sevinc robot-merhaba'],
   panes: ['#8fd3ff','#2f5fae','robot-sevinc robot-merhaba'],
+  jigsaw: ['#8fe0e6','#1f7f8e','robot-sevinc robot-merhaba'],
   yarn: ['#ffb7cf','#a03468','robot-sevinc robot-merhaba'],
   lantern: ['#5a6fd0','#141a52','robot-sevinc robot-merhaba'],
   hogs: ['#ffc27a','#b4602a','robot-sevinc robot-merhaba'],
@@ -631,6 +634,11 @@ export function paint(ctx, id, time, target) {
     case 'panes': {
       // Sayılar sırayla bulunur, camlar renklenir, sonunda balık görünür.
       if(!paneCard){ let k=5; paneCard=split(9,()=>(k=(k*16807)%2147483647)/2147483647); paneCard.forEach((c,i)=>{ c.k=(i*4+2)%9; }); } const t=time%5.4, n=t*2.4-.8, lit=i=>Math.min(1,Math.max(0,(n-paneCard[i].k)*2.2)), bob=Math.sin(time*2)*1.2; drawPanes(x,paneCard,'balik',58,44,37,lit,i=>lit(i)<.5?paneCard[i].k+1:''); draw(n>9?'robot-sevinc':'robot-merhaba',21,78+bob,38); break;
+    }
+    case 'jigsaw': {
+      // Parçalar sırayla yerine oturur, resim tamamlanınca robot sevinir.
+      if(!puzzle3){ const c=document.createElement('canvas'); c.width=360; c.height=240; meadow(c.getContext('2d'),360,240); let n=0; puzzle3={c,K:cutPuzzle(3,2,()=>(n=(n*37+11)%97)/97)}; }
+      const t=time%4.4, s=25; x.fillStyle='#6d4325'; x.fillRect(10,4,80,55); x.fillStyle='#efe1c4'; x.fillRect(12.5,6.5,75,50); [0,4,2,3,1,5].forEach((i,k)=>{ const u=Math.min(1,Math.max(0,(t-.2-k*.42)/.4)), e=u*u*(3-2*u), X=12.5+(i%3+.5)*s, Y=6.5+((i/3|0)+.5)*s; if(u>0) drawJig(x,puzzle3.c,puzzle3.K,3,2,i,X+(1-e)*(k%2?30:-30),Y+(1-e)*50-(t>3?Math.abs(Math.sin((t-i*.08)*6))*1.5:0),s); }); draw(t>2.9?'robot-sevinc':'robot-merhaba',50,81,32); break;
     }
     case 'yarn': {
       // İp ilk harften son harfe uzanır, kelime sarılınca robot sevinir.
