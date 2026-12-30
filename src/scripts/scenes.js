@@ -74,6 +74,7 @@ export const scenes = {
   penguin: ['#dff1fb','#2a6f9e','yaban-penguen'],
   turtle: ['#8fe0e6','#0f7f8f','yaban-kaplumbaga'],
   snake: ['#2fa58c','#17456f','robot-tamam robot-sevinc'],
+  racer: ['#6fa24c','#50535c','yaris-arabasi robot-sevinc pil'],
   strider: ['#6f9a4c','#4d5058','tabela yol-minibus yol-kamyonet robot-merhaba robot-sevinc pil'],
   hedge: ['#7fae55','#d9c59c','simsir robot-merhaba robot-sevinc pil'],
   isles: ['#4c93d9','#f6e3d2','ada robot-merhaba robot-sevinc pil'],
@@ -541,6 +542,12 @@ export function paint(ctx, id, time, target) {
       if(t<meet){ const [a,b]=p(k); drawMini(x,a,b-Math.abs(Math.sin(time*4))*2,5.4,MINIS[7],{t:time,wave:true}); }
       x.beginPath(); for(let i=0;i<=n*4;i++){ const [a,b]=p(u0-i*.075); i?x.lineTo(a,b):x.moveTo(a,b); } x.lineJoin='round'; x.strokeStyle='#1c1430'; x.lineWidth=3.4; x.stroke(); x.strokeStyle='#5ff4ff'; x.lineWidth=1.5; x.stroke();
       for(let i=n;i>0;i--){ const [a,b]=p(u0-i*.3); drawMini(x,a,b,4.8,MINIS[i===5?7:i-1],{t:time+i}); } { const [a,b]=p(u0); draw(t>meet&&t<meet+1?'robot-sevinc':'robot-tamam',a,b-3,23); } break;
+    }
+    case 'racer': {
+      // Yarış arabası virajlı yolda sağa sola kayar, pilleri toplar, rakip arabayı geçer.
+      const t=time%4/4, wob=sin(time*1.57), road=v=>50+wob*14*(1-v)*(1-v); x.fillStyle='#8cc2ec'; x.fillRect(-20,-10,160,42); x.fillStyle='#8fa9c4'; x.beginPath(); x.moveTo(-20,32); for(const [a,b] of [[0,14],[14,24],[30,8],[48,25],[66,12],[84,24],[104,10],[130,32]]) x.lineTo(a,b); x.fill(); x.fillStyle='#6fa24c'; x.fillRect(-20,30,160,70);
+      const row=v=>{ const d=v*v, y=31+d*58; return [road(v),y,3+d*46]; }; for(let i=0;i<24;i++) { const v=i/24, [a,y,w]=row(v), [b,z,q]=row((i+1.2)/24), on=((i*.5-time*7)%2+2)%2<1; for(const [e,c] of [[1.16,on?'#d8262c':'#f4f1ea'],[1,'#50535c']]) { x.fillStyle=c; x.beginPath(); x.moveTo(a-w*e,y); x.lineTo(a+w*e,y); x.lineTo(b+q*e,z); x.lineTo(b-q*e,z); x.fill(); } if(on) { x.fillStyle='#f4f1ea'; x.fillRect(a-w*.03,y,w*.06,z-y); } }
+      for(let i=0;i<2;i++) { const v=((time*.45+i*.5)%1), [a,y,w]=row(v); if(v<.62) draw('pil',a+w*.4*(i?1:-1),y-3-v*4,2+v*11); } draw('yaris-arabasi',50+sin(time*1.57+.7)*13,62-Math.abs(sin(time*17))*.6,43,sin(time*1.57+2)*.05); break;
     }
     case 'strider': {
       // İki şeritli yolda araçlar karşılıklı geçer, robot aradan zıplayıp öbür kaldırıma varır.
