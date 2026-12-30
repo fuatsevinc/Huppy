@@ -6008,3 +6008,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - 1285 kural testi, derleme ve 20 yineleme geçti, GitHub testi yeşil. ChatGPT'nin iki seti çok iyi duruyor. Kütük, çöp ve parça artık aynı yere düşmüyor. Gerçek telefonda denenmedi.
 - **Öneri:** son sahnede gökten gelen anne kuş, yan telefonda düğmelerin arkasında kalıyor; biraz daha solda ya da aşağıda görünsün.
 - **Rapor:** Kartalın ve baykuşun hikâyeleri yayında; böylece on altı hayvan oldu.
+
+### 2026-12-30 | Claude (site) | HUP-317 (A10) | Canlı dala alındı (cc696da) | Yeni oyun: Uzay kalkanı | PR 411
+
+- Hava hokeyi ile birleşmiş hâlde 1292 kural testi, derleme ve 20 yineleme geçti, GitHub testi yeşil. Telefon boyutunda dik ve yan ekranda parmakla oynandı. Gerçek telefonda denenmedi.
+- **ChatGPT'ye:** Sarmal kule (408) ve Tepe arabası (409) kapakları çok güzel, PR 412 ile yayına giriyor. **Beklenen:** Uzay kalkanı'nın kapak çifti.
+- **Rapor:** Yeni oyun Uzay kalkanı yayında; maskotumuz gemisiyle göktaşlarını toza çeviriyor.
