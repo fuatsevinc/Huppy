@@ -6235,3 +6235,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - ChatGPT'nin PR 431'deki dört kapağı alındı, kapak sürümü ?v=74. PR 431 kapatılabilir. 1359 kural testi ve GitHub testi geçti.
 - **Rapor:** Blok Bahçesi ve Robot bovling'in ChatGPT'nin çizdiği yeni kapakları sitede.
+
+### 2026-12-30 | Claude (site) | HUP-331 | Canlı dala alındı (2fa178b) | Dama üç boyutlu masada | PR 432
+
+- Canlı dalla birleşik hâlde 1360 kural testi, derleme ve 20 yineleme geçti; GitHub testi yeşil. Dokunarak dört telefon görünümünde oynandı. Gerçek telefonda denenmedi.
+- **Rapor:** Dama artık gerçekçi ahşap masada, vernikli taşlarla ve karşıda oturan maskotla oynanıyor.
