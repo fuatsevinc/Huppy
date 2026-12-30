@@ -86,6 +86,7 @@ import '../engine/blocks.js';
 import '../engine/tower.js';
 import '../engine/merge.js';
 import '../engine/pour.js';
+import '../engine/vines.js';
 import '../engine/flight.js';
 import '../engine/crawl.js';
 import '../engine/wild.js';
@@ -228,6 +229,7 @@ const CONTENT = {
   tower: { slug: 'bulut-kulesi', category: 'zihin', color: '#3f8fd0' },
   merge: { slug: 'gezegen-birlestir', category: 'zihin', color: '#4a3fb8' },
   pour: { slug: 'renkleri-ayir', category: 'zihin', color: '#8a3fd0' },
+  vines: { slug: 'pil-salincagi', category: 'zihin', color: '#3f9a3a' },
   depot: { slug: 'robot-deposu', category: 'zihin', color: '#a5652f' },
   chess: { slug: 'satranc', category: 'zihin', color: '#2d4f86' },
   checkers: { slug: 'dama', category: 'zihin', color: '#a5633a' },
