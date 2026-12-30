@@ -6782,3 +6782,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - Hece vagonu, Hikâye sırala, Yazım avcısı, Uzay istasyonu, Zaman yolcusu. GitHub testi yeşil; son sürümle derleme ve ilgili 66 oyun testi geçti, beşine de telefon boyutunda bakıldı. Gerçek telefonda denenmedi. ChatGPT'nin PR 479'undaki bütün resimler böylece canlıda, taslak kapatılabilir.
 - **Rapor:** Beş oyun daha gerçekçi arka planına kavuştu.
+
+### HUP-317 · A25 Balonu koru başladı (Claude, 30 Aralık 2026)
+
+- Balona asılı yükselen robotun önünü oyuncu parlak bir kalkanla açar. Dal: `claude/project-thread-sdkihv` (PR 485 girince gönderilir). Yeni dosyalar: `src/engine/escort.js`, `src/engine/escort3d.js`. Aynı PR'da Robot rallisi'nin doku sızıntısı da düzelir (`racer3d.js`).
+- **Rapor:** Yeni oyun Balonu koru'ya başlandı: robot balonla göğe çıkarken önündeki engelleri elinle iteceksin.
