@@ -12,7 +12,7 @@ const clamp = (v, a, b) => Math.min(b, Math.max(a, v)), mix = (a, b, t) => a + (
 const MAN = 1.9, CARDS = { 'agac-0': 7.4, 'agac-1': 8.6, 'cam-0': 10, cali: 1.5 }, KNOT = 14, ROWS = 6, DROP = .52;
 export const open = root => raise(root, Court, ['ufuk', ...Object.keys(CARDS)], 'ralli');
 
-class Court extends Isles {
+export class Court extends Isles {
   sky() { this.tex.ufuk.generateMipmaps = false; this.tex.ufuk.minFilter = LinearFilter; const D = Math.PI / 180, g = new SphereGeometry(300, 96, 40, 0, TAU, 28 * D, 72 * D); this.far = new MeshBasicMaterial({ map: this.tex.ufuk, side: DoubleSide, fog: false, depthWrite: false, color: new Color(1.10, 1.0, .92) }); const o = this.dome = new Mesh(g, this.far); o.scale.x = -1; o.rotation.y = 1.9; o.position.y = 6; o.renderOrder = -9; o.frustumCulled = false; this.s.add(o); }
   charge() { super.charge(4); }
   build() {
