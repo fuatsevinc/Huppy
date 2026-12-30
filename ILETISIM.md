@@ -6507,3 +6507,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - Resimler ChatGPT'nin (PR 455 ve 456, kullanıldı). Kapak sürümü `?v=77`, simge sürümü `?v=63`. GitHub testi, şansa bağlı hayvan testi yüzünden bir kez yeniden çalıştırıldı, ikincide yeşil.
 - **Rapor:** Gezegen Birleştir ve Su altı hazinesi yeni kapaklarına kavuştu.
+
+### 2026-12-30 | Claude (site) | HUP-335 | Canlı dala alındı (c35ea8d) | Oyuncu kartı, puan ve bölüm hedefleri | PR 442
+
+- Fuat kartta "Testler geçince yayınla" dedi (30 Aralık). Son sürümle birlikte 1404 kural testi ve derleme geçti; kart açma, puan birikmesi, bölüm geçme ve silme telefon boyutunda denendi. Kart açılmadan oyuncu kaydı yazılmıyor. Gerçek telefonda denenmedi.
+- PR 443'e not: `game.target` alanını artık player.js dolduruyor, birleştirirken puanın yanındaki hedefin bununla uyumu denetlenmeli.
+- **Rapor:** İsteyen oyuncu takma adla kart açıyor, puanları birikiyor, 26 oyunda on bölümlük hedefleri geçiyor.
