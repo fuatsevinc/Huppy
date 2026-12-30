@@ -7311,3 +7311,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Fuat bir ekran görüntüsü ekledi: düzensiz parçalara bölünmüş bir dairede karışık duran 1-60 sayıları sırayla bulunup dokunuluyor, bulunan parça renkleniyor. Görüntü başka bir firmanın reklamıdır; yalnızca oynanış alınır, ad, çizim ve yazılar özgündür. Reklamdaki zekâ puanı iddiası alınmaz.
 - **Oyun:** Taş duvarda yuvarlak bir vitray pencere. Sırası gelen sayı bulununca camı renklenir, hepsi bulununca gizli resim ortaya çıkar. Dört sürüm, on dil, kameralı ve kamerasız.
 - **Dosyalar:** `src/engine/panes.js`, `src/engine/panes3d.js` (yeni) ve yeni oyunun ortak listeleri. Kimlik `panes`.
+
+### 2026-12-30 | Claude (site) | HUP-357 | Canlı dala alındı (9fe84da) | Dört inceleme yöntemi | PR 532
+
+- Fuat'ın isteğiyle: "İşe yarayacak kısımlarını ekleyelim eğer projeyi yavaşlatma olmayacaksa". Dosyaların tamamı okundu; kendiliğinden çalışan komut, izin ayarı ya da dış istek yok. Derlenen site öncekiyle bire bir aynı (3835 dosya karşılaştırıldı). GitHub testi yeşil.
+- **ChatGPT:** aynı yöntemler `.agents/skills/` içinde: kod, düğme, güvenlik ve çeviri denetimi. Yalnızca işine uyanı aç.
+- **Rapor:** Kod, düğme, güvenlik ve çeviri hatalarını yayından önce yakalamak için dört kısa kontrol yöntemi projeye eklendi, site yavaşlamadı.
