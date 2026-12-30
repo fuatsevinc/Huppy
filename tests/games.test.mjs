@@ -3136,7 +3136,11 @@ test('haritada bul: ülkenin içi de sayılır; kamerada geçmek seçmez, kaybol
 });
 
 test('haritada bul: her ekranda işaretler görünür yerde ve parmakla ayrılır', () => {
-  for (const mode in ATLAS) for (const v in ATLAS[mode].pools) for (const [W, H] of [[1280, 720], [1280, 640], [1280, 590], [960, 720], [640, 1280], [720, 1280], [640, 960], [720, 960]]) { const g = new Game('atlas', W, H, null, { touch: true, mode }), P = g.atlasPlace(); g.atlasDeal(); g.atlas_.view = g.atlas_.list[0].view = v; const m = `${mode} ${v} ${W}x${H}`; for (const k of ATLAS[mode].pools[v]) { const p = g.atlasXY(spotOf(k)); assert.ok(p.x > 8 && p.x < W - 8, `${m} ${k}`); assert.ok(p.y > P.text.y + P.text.z * .6 && p.y < H * .885, `${m} ${k} ${p.y / H}`); } }
+  for (const mode in ATLAS) for (const v in ATLAS[mode].pools) for (const [W, H] of [[1280, 720], [1280, 640], [1280, 590], [960, 720], [640, 1280], [720, 1280], [640, 960], [720, 960]]) { const g = new Game('atlas', W, H, null, { touch: true, mode }), P = g.atlasPlace(); g.atlasDeal(); g.atlas_.view = g.atlas_.list[0].view = v; g.atlas_.list[0].cards = ATLAS[mode].pools[v]; const m = `${mode} ${v} ${W}x${H}`; for (const k of ATLAS[mode].pools[v]) { const p = g.atlasXY(spotOf(k)); assert.ok(p.x > 8 && p.x < W - 8, `${m} ${k}`); assert.ok(p.y > P.text.y + P.text.z * .6 && p.y < H * .885, `${m} ${k} ${p.y / H}`); } }
+});
+
+test('haritada bul: dik ekranda harita seçeneklere yaklaşır, hepsi görünür kalır', () => {
+  for (const mode in ATLAS) for (let i = 0; i < 25; i++) { const g = new Game('atlas', 640, 1280, null, { touch: true, mode }); g.wait = 0; g.atlasDeal(); const Q = g.atlas_; for (Q.k = 0; Q.k < 12; Q.k++) { const q = Q.list[Q.k], wide = new Game('atlas', 640, 1280, null, { touch: true, mode }).atlasView({ view: q.view, cards: ATLAS[mode].pools[q.view] }), C = g.atlasView(q); assert.ok(C.s * C.k >= wide.s * wide.k * .93, `${q.view} ${q.cards}`); if (q.view === 'dunya') assert.ok(C.s > wide.s * 1.3, `${q.cards}`); Q.t = 9; for (const k of q.cards) { const p = g.atlasXY(spotOf(k)); assert.ok(p.x > 8 && p.x < 632 && p.y > g.atlasPlace().text.y && p.y < 1280 * .885, `${q.view} ${k}`); } } }
 });
 
 // --- Tohumdan çiçeğe ---

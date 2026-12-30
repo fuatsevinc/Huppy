@@ -25,14 +25,18 @@ GAMES.push({ id: 'atlas', icon: 'yerkure', art: ['robot-dusun', 'robot-sevinc'],
 SPRITES.push('yerkure');
 export const spotOf = k => CITIES[k] || COUNTRIES[k].at.slice(0, 2).map(v => v / 10);
 // Bölgenin ekrana sığan ölçüsü: enlemin ortasında boylam daralır.
-export const frame = v => { const [a, b, c, d] = VIEWS[v], k = Math.cos((b + d) / 2 * Math.PI / 180); return { lon: (a + c) / 2, lat: (b + d) / 2, k, w: (c - a) * k, h: d - b }; };
+export const frame = (v, box = VIEWS[v]) => { const [a, b, c, d] = box, k = Math.cos((b + d) / 2 * Math.PI / 180); return { lon: (a + c) / 2, lat: (b + d) / 2, k, w: (c - a) * k, h: d - b }; };
+// Dik ekranda harita seçeneklerin durduğu yere yaklaşır: kenarda ülkelerin sığacağı kadar pay kalır.
+export const close = (v, cards) => { const [a, b, c, d] = VIEWS[v], S = cards.map(spotOf), X = S.map(p => p[0]), Y = S.map(p => p[1]), n = v === 'dunya' ? 13 : 8, u = (c - a) / n, w = (d - b) / n; return [Math.max(a, Math.min(...X) - u), Math.max(b, Math.min(...Y) - w), Math.min(c, Math.max(...X) + u), Math.min(d, Math.max(...Y) + w)]; };
+// Dünya sorusunda seçenekler bir yarıdadır: batı (Amerika ve Afrika) ya da doğu (Afrika, Asya, Avustralya). Dar ekranda harita böylece büyür.
+export const HALVES = [[-165, 62], [-22, 178]];
 // Seçeneklerin birbirine en az uzaklığı: dar telefonda da parmakla ayrılsın.
 export const apart = (v, a, b) => { const F = frame(v), s = Math.min(590 / F.w, 650 / F.h), [x, y] = spotOf(a), [u, w] = spotOf(b); return Math.hypot((x - u) * F.k, y - w) * s / 640; };
 export const GAP = .115;
 // On iki soru: { view, target, cards }. Bir oyunda aynı yer iki kez sorulmaz.
 export function newAtlas(mode) {
   const R = RULES[mode], used = new Set(); return R.ask.map(view => {
-    for (let tries = 0; ; tries++) { const pool = mixed(R.pools[view]), target = pool.find(k => !used.has(k)), cards = [target]; for (const k of pool) if (cards.length < R.n && cards.every(c => c !== k && apart(view, c, k) >= GAP)) cards.push(k); if (cards.length < R.n && tries < 300) continue; used.add(target); return { view, target, cards: mixed(cards) }; }
+    for (let tries = 0; ; tries++) { const half = HALVES[Math.random() * 2 | 0], pool = mixed(R.pools[view]).filter(k => view !== 'dunya' || spotOf(k)[0] > half[0] && spotOf(k)[0] < half[1]), target = pool.find(k => !used.has(k)), cards = [target]; for (const k of pool) if (cards.length < R.n && cards.every(c => c !== k && apart(view, c, k) >= GAP)) cards.push(k); if (cards.length < R.n && tries < 300) continue; used.add(target); return { view, target, cards: mixed(cards) }; }
   });
 }
 const within = (R, x, y) => { let c = false; for (const r of R) for (let i = 0, j = r.length - 1; i < r.length; j = i++) if (r[i][1] > y !== r[j][1] > y && x < (r[j][0] - r[i][0]) * (y - r[i][1]) / (r[j][1] - r[i][1]) + r[i][0]) c = !c; return c; };
@@ -43,9 +47,9 @@ Object.assign(Game.prototype, {
     const { U, W, H } = this, wide = W > H, slim = H > W * 1.5;
     return wide ? { map: { x: W * .5, y: H * .57, w: W * .92, h: H * .61 }, text: { x: W * .4, y: H * .19, z: H * .068, w: W * .46 }, dots: { x: W * .4, y: H * .085, r: Math.min(H * .013, W * .008) }, robot: { x: W * .06, y: H * .9, z: H * .15 }, r: U * .05 } : { map: { x: W / 2, y: (U * (slim ? .66 : .53) + H - U * (slim ? .32 : .25)) / 2, w: W * .92, h: H - U * (slim ? .98 : .78) }, text: { x: W / 2, y: U * (slim ? .55 : .455), z: U * .068, w: W * .9 }, dots: { x: W / 2, y: U * (slim ? .45 : .385), r: U * .012 }, robot: null, r: U * .05 };
   },
-  atlasView(v) { const F = frame(v), { map } = this.atlasPlace(); return { ...F, s: Math.min(map.w / F.w, map.h / F.h) }; },
+  atlasView(q) { const F = this.H > this.W ? frame(q.view, close(q.view, q.cards)) : frame(q.view), { map } = this.atlasPlace(); return { ...F, s: Math.min(map.w / F.w, map.h / F.h) }; },
   // Şimdiki bakış: soru değişince harita yeni bölgeye kayar.
-  atlasCam() { const Q = this.atlas_, b = this.atlasView(Q.list[Q.k].view), e = clamp(Q.t / .9, 0, 1); if (!Q.k || e >= 1) return { ...b, still: true }; const a = this.atlasView(Q.list[Q.k - 1].view), m = e * e * (3 - 2 * e), mid = k => a[k] + (b[k] - a[k]) * m; return { lon: mid('lon'), lat: mid('lat'), k: mid('k'), s: a.s * (b.s / a.s) ** m, still: a.lon === b.lon }; },
+  atlasCam() { const Q = this.atlas_, b = this.atlasView(Q.list[Q.k]), e = clamp(Q.t / .9, 0, 1); if (!Q.k || e >= 1) return { ...b, still: true }; const a = this.atlasView(Q.list[Q.k - 1]), m = e * e * (3 - 2 * e), mid = k => a[k] + (b[k] - a[k]) * m; return { lon: mid('lon'), lat: mid('lat'), k: mid('k'), s: a.s * (b.s / a.s) ** m, still: a.lon === b.lon }; },
   atlasXY([lon, lat], C = this.atlasCam()) { const { map } = this.atlasPlace(); return { x: map.x + (lon - C.lon) * C.k * C.s, y: map.y - (lat - C.lat) * C.s }; },
   atlasSpots() { const Q = this.atlas_; if (Q?.phase !== 'plan') return []; const C = this.atlasCam(), r = this.atlasPlace().r; return Q.cards.filter(k => !Q.wrong.includes(k)).map(k => ({ id: k, r, ...this.atlasXY(spotOf(k), C) })); },
   // Parmağın altındaki seçenek: ülkenin içi ya da işaretinin yakını.
@@ -81,7 +85,7 @@ Object.assign(Game.prototype, {
     x.save(); x.lineCap = x.lineJoin = 'round'; x.globalAlpha = cam ? .5 : 1; const g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#5cc3f5'); g.addColorStop(1, '#2a86d8'); x.fillStyle = g; x.fillRect(0, 0, W, H); x.globalAlpha = 1;
     this.handsBehind?.(x);   // kamerada gerçek el haritanın arkasında
     // Kıyılar binlerce noktadır: harita dururken bir kez çizilip saklanır.
-    if (C.still) { const key = [Q.view, W, H, cam].join(); if (this.atlasKey !== key) { const c = this.atlasBase ||= document.createElement('canvas'); c.width = W; c.height = H; this.atlasLand(c.getContext('2d'), C, cam); this.atlasKey = key; } x.drawImage(this.atlasBase, 0, 0); } else this.atlasLand(x, C, cam);
+    if (C.still) { const key = [Q.view, C.lon, C.lat, C.s, W, H, cam].join(); if (this.atlasKey !== key) { const c = this.atlasBase ||= document.createElement('canvas'); c.width = W; c.height = H; this.atlasLand(c.getContext('2d'), C, cam); this.atlasKey = key; } x.drawImage(this.atlasBase, 0, 0); } else this.atlasLand(x, C, cam);
     const show = C.still ? 1 : 0; x.globalAlpha = show;
     if (show) Q.cards.forEach((k, i) => {
       const p = this.atlasXY(spotOf(k), C), wrong = Q.wrong.includes(k), right = won && k === Q.target, lit = k === hint, h = Q.hold[k] || 0, dx = Q.bad === k && Q.no < .6 ? Math.sin(Q.no * 45) * U * .008 * (1 - Q.no / .6) : 0, beat = .5 + .5 * Math.sin(t * 7); x.save(); x.translate(dx, 0);
