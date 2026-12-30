@@ -1,6 +1,6 @@
 // Hayvan hikâyelerinin listesi: her hayvanda iki dünya, her dünyada beş hikâye (1-1'den 2-5'e). Hikâyelerin yazıları src/i18n/yaban/ içindedir.
 // kind: hikâyenin oynanışı (kuralları wild.js içinde). air: hava ve mevsim. place: yer (orman), dal, cayir ya da tunel. goal: kaç iş yapınca biter.
-// how: oynanışın kendi açıklaması yerine geçen yazı, sense: karın altındakini kokusuyla mı sesiyle mi bulur (kaz), hear: o sırada çıkan yazı, foe: bu hikâyede bakan ya da gelen hayvanlar, foeH: bakanın boyu.
+// how: oynanışın kendi açıklaması yerine geçen yazı, sense: karın altındakini kokusuyla mı sesiyle mi bulur (kaz), hear: o sırada çıkan yazı, ink: kükreme yerine mürekkep püskürtür, foe: bu hikâyede bakan ya da gelen hayvanlar, foeH: bakanın boyu.
 // Son sahne (wild-end.js): cubs yuva resmindeki yavru yüzleri, eyes gözleri, beside büyüğün yavrulara uzaklığı, big boyu, close: yüzler resimde küçükse yaklaşma, sky: yuva açıktaysa üstünün rengi, foot: yavrular ayaktaysa ayaklarının yeri.
 // feed ve hug: <ad>-yemek ve <ad>-kucak resimlerindeki başlar [soldan, üstten, yarıçap], yavrular önce, büyük en sonda; feedEyes büyüğün gözleri.
 // Hayvanda treat: karın altından çıkan, prey: peşinden sıçranan, hedge: bahçede yolu kapatan sıra (hedgeH boyu), ball: tehlikede zıplamaz, top gibi kıvrılır, fish: dereden sıçrayan, flat: ağaçların tepesi savanadaki gibi yassı, tufts: çayırdaki otların resmi, spray: hortumundan su sıkan arkadan görünüş, thirsty: susuz ve açmış çiçek, bare: ağaçsız dünya, slide: karnının üstünde kayan hali, swim: denizde yüzer, el yükseldikçe yükselir.
@@ -95,6 +95,13 @@ export const ANIMALS = {
     stories: [
       { id: '1-1', kind: 'topla', air: 'deniz', place: 'cayir', goal: 30 }, { id: '1-2', kind: 'halka', air: 'deniz', place: 'cayir', goal: 16 }, { id: '1-3', kind: 'kac', air: 'denizaksam', place: 'cayir', goal: 12 }, { id: '1-4', kind: 'kuyruk', how: 'wild_izle', sign: 'wildMum', air: 'denizbulanik', place: 'cayir', goal: 14 }, { id: '1-5', kind: 'kaz', how: 'wild_yanki', sense: 'ses', hear: 'wildEcho', air: 'deniz', place: 'cayir', goal: 7 },
       { id: '2-1', kind: 'kur', how: 'wild_sunger', air: 'deniz', place: 'cayir', goal: 16 }, { id: '2-2', kind: 'firtina', how: 'wild_akinti', air: 'denizfirtina', place: 'cayir', goal: 14 }, { id: '2-3', kind: 'koru', air: 'denizaksam', place: 'cayir', goal: 14 }, { id: '2-4', kind: 'cit', how: 'wild_mercan', air: 'denizgece', place: 'cayir', goal: 14 }, { id: '2-5', kind: 'son', air: 'deniz', place: 'cayir', goal: 24 },
+    ],
+  },
+  octopus: {
+    file: 'ahtapot', run: true, runH: 1.12, mumH: 1.95, pace: .36, icon: 'yaban-ahtapot', flat: true, bare: true, swim: true, cry: 'tick', tufts: 'mercanlar', food: ['yengec', 'midye'], parts: ['midye', 'cakil'], trash: ['poset', 'sise'], hunters: ['kopekbaligi-0'], hawk: 'kopekbaligi', baby: 'yavru-ahtapot-on', behind: 'yavru-ahtapot-arka', paw: 'yavru-ahtapot-arka', home: 'ahtapot-yuva', cubs: [[.29, .385], [.51, .29], [.72, .43]], close: .62, floor: ['#1c4a55', '#06202c'], beside: .06, big: .27, foot: 1.14, eye: .40, sky: [.05, .32, .45], low: 'resif', rock: 'mercan', high: 'engeldal', hedge: 'mercan', hedgeH: 1.5, mound: 'kumtepe', treat: 'yengec',
+    stories: [
+      { id: '1-1', kind: 'topla', air: 'deniz', place: 'cayir', goal: 30 }, { id: '1-2', kind: 'kur', how: 'wild_kovuk', air: 'deniz', place: 'cayir', goal: 16 }, { id: '1-3', kind: 'saklan', foe: ['kopekbaligi-1'], air: 'denizaksam', place: 'cayir', goal: 5 }, { id: '1-4', kind: 'cit', how: 'wild_mercan', air: 'denizgece', place: 'cayir', goal: 14 }, { id: '1-5', kind: 'kukre', how: 'wild_murekkep', ink: true, foe: ['kopekbaligi-0'], air: 'deniz', place: 'cayir', goal: 12 },
+      { id: '2-1', kind: 'kaz', how: 'wild_tat', hear: 'wildTaste', air: 'denizaksam', place: 'cayir', goal: 7 }, { id: '2-2', kind: 'firtina', how: 'wild_akinti', air: 'denizfirtina', place: 'cayir', goal: 14 }, { id: '2-3', kind: 'kac', air: 'denizbulanik', place: 'cayir', goal: 12 }, { id: '2-4', kind: 'halka', air: 'denizgece', place: 'cayir', goal: 16 }, { id: '2-5', kind: 'son', air: 'deniz', place: 'cayir', goal: 24 },
     ],
   },
 };
