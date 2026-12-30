@@ -39,6 +39,7 @@ import * as Kule from '../src/engine/tower.js';
 import * as Kap from '../src/engine/merge.js';
 import * as Tup from '../src/engine/pour.js';
 import * as Vine from '../src/engine/vines.js';
+import * as Hose from '../src/engine/hoses.js';
 import { HARVEST, STAR as HARVEST_STAR, deal as dealCrop, groups as cropGroups, moves as cropMoves, works as cropWorks } from '../src/engine/harvest.js';
 import { CUBES, DIRS as CUBE_DIRS, slide as slideCubes, stuck as cubesStuck } from '../src/engine/cubes.js';
 import { COURSE as RACE, newRow as runRow, RUNS } from '../src/engine/runner.js';
@@ -5921,4 +5922,36 @@ test('pil salıncağı: kamerada yavaş geçen el koparmaz, bekleyen parmak kopa
 test('pil salıncağı: bahçe her ekrana sığar, yazıları on dilde tamdır', async () => {
   for (const [W, H] of [[1280, 720], [720, 1280], [844, 390], [390, 844], [768, 1024]]) for (const by of ['el', 'dokun']) { const g = vineSet(null, 'usta', by, W, H), P = g.vinesPlace(), a = g.vinesAt(-4.5, 12), b = g.vinesAt(4.5, 0); assert.ok(a.x >= 0 && b.x <= W && a.y >= 0 && b.y <= H, `${W}x${H}`); assert.ok(P.s * .62 > 14); const q = g.vinesTo(...Object.values(g.vinesAt(1.5, 7))); assert.ok(Math.abs(q.x - 1.5) + Math.abs(q.y - 7) < 1e-9); }
   for (const l of LANGS) { const o = (await import(`../src/i18n/diller/${l}.js`)).default; assert.deepEqual(Object.keys(o.play.versions.vines), Object.keys(Vine.LEVELS), l); assert.equal(o.play.vinesWords.length, 11, l); }
+});
+
+// ---- Hortum Bahçesi
+const hoseSet = (mode = 'klasik', touch = true, W = 1280, H = 720) => { const g = new Game('hoses', W, H, null, { touch, mode }); g.wait = 0; g.met = true; g.hosesDeal(); return g; };
+test('hortum bahçesi: bahçeler çözülebilir, çözüm her kareyi kaplar', () => {
+  for (const id in Hose.BEDS) for (const [n, k] of Hose.BEDS[id].sets) for (let i = 0; i < 20; i++) { const s = Hose.plant(n, k); assert.equal(s.length, k); assert.equal(s.flat().length, n * n); assert.equal(Hose.covered(s), n * n); for (const p of s) { assert.ok(p.length > 2); p.forEach((q, j) => assert.ok(!j || Hose.beside(n, q).includes(p[j - 1]))); } }
+});
+test('hortum bahçesi: hortum uzar, geri sarılır, başka hortumu keser, başka renge giremez', () => {
+  const ends = [[0, 2], [6, 8], [3, 5]], P = [[0], [], []]; assert.equal(Hose.extend(3, ends, P, 0, 1), -1); assert.equal(Hose.extend(3, ends, P, 0, 7), null); assert.equal(Hose.extend(3, ends, P, 0, 4), -1); assert.deepEqual(P[0], [0, 1, 4]); assert.equal(Hose.extend(3, ends, P, 0, 7), -1); assert.equal(Hose.extend(3, ends, P, 0, 8), null, 'başka rengin ucu'); assert.equal(Hose.extend(3, ends, P, 0, 1), -1); assert.deepEqual(P[0], [0, 1]);
+  P[2] = [3, 4]; assert.equal(Hose.extend(3, ends, P, 0, 4), 2); assert.deepEqual(P[2], []); Hose.extend(3, ends, P, 0, 1); assert.equal(Hose.extend(3, ends, P, 0, 2), -1); assert.ok(Hose.linked(P[0], ends[0])); assert.equal(Hose.extend(3, ends, P, 0, 5), null, 'bağlanan hortum uzamaz');
+});
+test('hortum bahçesi: parmakla, klavyeyle ve kamerada bütün bahçeler biter', () => {
+  for (const mode of Object.keys(Hose.BEDS)) for (const by of ['parmak', 'tuş', 'el']) {
+    const g = hoseSet(mode, by !== 'el', by === 'tuş' ? 390 : 1280, by === 'tuş' ? 844 : 720), t = new Touch(), run = (n = 1) => { for (let i = 0; i < n; i++) g.update(1 / 60, by === 'el' ? hand : t.hands(g, 1 / 60)); }; let hand = [], stage = -1; const away = () => { hand = [{ id: 1, hs: 90, l: Array.from({ length: 21 }, () => ({ x: g.W * .99, y: g.H * .98, z: 0 })) }]; }, put = i => { const p = g.hosesCell(i); hand = [{ id: 1, hs: 90, l: Array.from({ length: 21 }, () => ({ ...p, z: 0 })) }]; }, tap = k => { t.key(k, true, g); run(); t.key(k, false, g); run(); };
+    for (let guard = 0; guard < 9000 && !g.over; guard++) {
+      const Q = g.hoses_; if (Q.phase !== 'oyna' || Q.stage === stage) { away(); run(); continue; } stage = Q.stage;
+      for (let c = 0; c < Q.sol.length; c++) { const S = Q.sol[c];
+        if (by === 'parmak') { S.forEach((i, j) => { const p = g.hosesCell(i); j ? t.move(1, p.x, p.y) : t.press(1, p.x, p.y); run(); }); t.release(1); run(2); }
+        else if (by === 'tuş') { for (let a = 0; Q.pad !== S[0] && a < 40; a++) { const d = S[0] % Q.n - (Q.pad ?? Q.ends[0][0]) % Q.n, r = (S[0] / Q.n | 0) - ((Q.pad ?? Q.ends[0][0]) / Q.n | 0); if (!d && !r) break; tap(d > 0 ? 'ArrowRight' : d < 0 ? 'ArrowLeft' : r > 0 ? 'ArrowDown' : 'ArrowUp'); } tap(' '); for (let j = 1; j < S.length; j++) { const d = S[j] - S[j - 1]; tap(d === 1 ? 'ArrowRight' : d === -1 ? 'ArrowLeft' : d > 0 ? 'ArrowDown' : 'ArrowUp'); } }
+        else { put(S[0]); run(90); for (const i of S) { put(i); run(3); } away(); run(3); }
+        assert.ok(Hose.linked(Q.paths[c], Q.ends[c]), `${mode} ${by} ${stage}/${c}`); }
+      assert.equal(Q.phase, 'son');
+    }
+    assert.ok(g.over, `${mode} ${by}`); assert.equal(g.score, Hose.most(mode)); assert.ok(g.score >= g.stars[2]);
+  }
+});
+test('hortum bahçesi: usta sürümde boş kare kalırsa bahçe bitmez', () => {
+  const sol = [[0, 5, 6, 1], [2, 3, 4, 9, 8, 7, 12, 11, 10], [15, 20, 21, 16], [13, 14, 19, 24, 23, 18, 17, 22]]; for (const mode of ['klasik', 'usta']) { const g = new Game('hoses', 1280, 720, null, { touch: true, mode }); g.wait = 0; g.met = true; g.hosesDeal(sol); const Q = g.hoses_; Q.paths = [[0, 1], ...sol.slice(1).map(p => [...p])]; g.hosesDone(0); assert.equal(Q.phase, mode === 'usta' ? 'oyna' : 'son'); if (mode === 'usta') { g.hosesKey('ipucu'); assert.equal(Q.phase, 'son'); assert.equal(g.score, 30, 'aynı çiçek bir kez puan verir, ipucu 10 düşürür'); } }
+});
+test('hortum bahçesi: ipuçları her zaman bitirir, silme boşaltır, bahçe ekrana sığar', () => {
+  const g = hoseSet('usta'), Q = g.hoses_; g.hosesKey('ipucu'); assert.ok(Q.paths.some(p => p.length)); g.hosesKey('sil'); assert.ok(Q.paths.every(p => !p.length)); for (let i = 0; i < Q.sol.length; i++) g.hosesKey('ipucu'); assert.equal(Q.phase, 'son');
+  for (const [W, H] of [[1280, 720], [720, 1280], [844, 390], [390, 844], [768, 1024]]) for (const touch of [true, false]) { const g = hoseSet('usta', touch, W, H), P = g.hosesPlace(), B = P.board; assert.ok(B.x >= 0 && B.y >= 0 && B.x + B.w <= W && B.y + B.h <= H, `${W}x${H}`); assert.ok(B.w / 8 > 32, 'kare parmakla seçilir'); if (!touch && H > W) assert.ok(B.y + B.h < H - W * .29, 'kayıt düğmesi bahçeyi örtmez'); for (const k of P.keys) assert.ok(k.x + k.r <= W && k.x - k.r >= 0 && (k.y + k.r < B.y || k.x - k.r > B.x + B.w)); for (let i = 0; i < 25; i++) assert.equal(g.hosesAt(g.hosesCell(i)), i); }
 });

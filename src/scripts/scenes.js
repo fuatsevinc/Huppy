@@ -31,6 +31,7 @@ import { drawBlock } from '../engine/blocks.js';
 import { drawFloor } from '../engine/tower.js';
 import { drawPlanet } from '../engine/merge.js';
 import { drawCell, drawVine } from '../engine/vines.js';
+import { drawBloom, drawHose, drawTap } from '../engine/hoses.js';
 import { drawTruck } from '../engine/depot.js';
 import { MINIS, drawMini } from '../engine/snake.js';
 import { drawCube } from '../engine/cubes.js';
@@ -75,6 +76,7 @@ export const scenes = {
   cubes: ['#4f9fdc','#173a78','robot-tamam robot-sevinc'],
   harvest: ['#f0a63c','#7c3a1a','elma limon üzüm karpuz hasat robot-sevinc robot-merhaba'],
   four: ['#6fb6e8','#2f7a45','robot-sevinc robot-merhaba'],
+  hoses: ['#8fd46a','#4f9f4a','robot-sevinc robot-merhaba'],
   vines: ['#6cc0f0','#8fd46a','robot-sevinc robot-merhaba'],
   pour: ['#58b4f2','#f3b6dc','robot-sevinc robot-merhaba'],
   sudoku: ['#7cc3d8','#2f7a45','elma limon uzum karpuz robot-sevinc robot-merhaba'],
@@ -602,6 +604,11 @@ export function paint(ctx, id, time, target) {
       const c=time%6, turn=Math.sin(time*1.05), glide=c>2.2, w=Math.sin(time*8), key=glide?'kanat-duz':w>.45?'kanat-ust':w<-.45?'kanat-alt':'kanat-duz', fall=glide?Math.sin((c-2.2)/3.8*Math.PI):0;
       x.save(); x.translate(50-turn*7,30-fall*5); x.rotate(-turn*.12); const s=132+fall*16; x.drawImage(sprite('kus-vadi'),-s/2,-s*.42,s,s); x.restore();
       draw(key,50+turn*13,38+fall*4-(glide?0:w*2),64+fall*6,turn*.34); break;
+    }
+    case 'hoses': {
+      // Hortum musluktan çiçeğe uzanır, su gelince çiçek açar.
+      const t=time%3.6, u=Math.min(1,Math.max(0,(t-.4)/1.5)), open=Math.min(1,Math.max(0,(t-1.95)*2.2)), P=[[20,22],[20,46],[44,46],[44,22],[80,22],[80,46]], L=[24,24,24,36,24], out=[{x:20,y:22}]; let left=u*132; for(let i=0;i<5&&left>0;i++){ const k=Math.min(1,left/L[i]); out.push({x:P[i][0]+(P[i+1][0]-P[i][0])*k,y:P[i][1]+(P[i+1][1]-P[i][1])*k}); left-=L[i]; }
+      drawHose(x,out,22,'#f4304c'); drawTap(x,20,20,26,'#f4304c'); drawBloom(x,80,48,22+10*open,'#f4304c',open); const on=open>0; draw(on?'robot-sevinc':'robot-merhaba',38,76-(on?Math.abs(Math.sin(t*7))*4:0),36); break;
     }
     case 'vines': {
       // Pil sallanır, sarmaşık kopar, pil robotun ellerine düşer.
