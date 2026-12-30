@@ -10,7 +10,7 @@ def body(T, G):
     return y, wave, [(0, t, wave(t)) for t in y], r
 def dolphin(ph, G=1.):
     T = ph * 6.28318; y, wave, P, r = body(T, G); skin = painted(.34, sss=.02, bump=.03, scale=30)
-    back, side, low = (A([.028, .075, .125]), A([.11, .20, .28]), A([.72, .76, .78])) if YOUNG else (A([.012, .030, .055]), A([.055, .10, .15]), A([.58, .62, .65]))
+    back, side, low = (A([.050, .068, .088]), A([.15, .19, .225]), A([.72, .76, .78])) if YOUNG else (A([.022, .030, .042]), A([.080, .104, .130]), A([.58, .62, .65]))
     def tint(v):   # sırt koyu, yan orta, karın açık: yükseklik o yerdeki kalınlığa oranlanır
         yy = np.clip(v[:, 1], -1.15, 1.45); R = np.interp(yy, y, r); q = (v[:, 2] - np.array([wave(t) for t in yy])) / R + .10 * noise(v, 3); a = np.clip((q - .05) / .45, 0, 1)[:, None]; b = np.clip((q + .62) / .28, 0, 1)[:, None]; return np.clip(low * (1 - b) + (side * (1 - a) + back * a) * b, 0, 1)
     beak = .20 if YOUNG else .34; parts = chain(P, r, (1, 1, 1), k=.07) + [bone((0, -1.10, wave(-1.1) - .06), (0, -1.28 - beak, wave(-1.2) - .10), .11, .055, (1, 1, 1), k=.07)]
@@ -18,7 +18,7 @@ def dolphin(ph, G=1.):
     def fin(p, q, s, th, sweep=0):   # kökü p-s, ucu q olan ince yüzgeç, arkaya doğru kıvrılır
         p, q, s = A(p, float), A(q, float), A(s, float); L = []
         for k in np.linspace(0, .97, 24): bend = A([0, sweep * k * k, 0]); L.append(bone(p + (q - p) * k + bend, s + (q - s) * k + bend, th * (1 - k * .8) + .010, th * (1 - k * .85) + .006, (1, 1, 1), k=.03))
-        v, f, n = surface(L, .014); mesh('yuzgec', v, f, np.tile(back * 1.05, (len(v), 1)), skin)
+        v, f, n = surface(L, .014); mesh('yuzgec', v, f, np.tile(back * 1.05, (len(v), 1)), painted(.55, sss=.02, bump=.03, scale=30))
     z = wave(.1); fin((0, -.12, z + .33), (0, .42, z + .74), (0, .34, z + .29), .045, .12)
     for d in (-1, 1): h = .12 * math.sin(T + 1) * G; fin((d * .30, -.55, wave(-.5) - .14), (d * .92, .06, wave(-.5) - .34 + h), (d * .30, -.24, wave(-.3) - .16), .045, .10)
     e = wave(1.45); tip = e + (wave(1.75) - e) * 1.1 - .16 * math.cos(T - 2.4) * G
