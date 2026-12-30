@@ -6685,3 +6685,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - ChatGPT'nin PR 472'deki dört kapağı ve iki simgesi. Kapak sürümü ?v=79, simge ?v=65. 1436 kural testi, derleme ve GitHub testi geçti. Gerçek telefonda denenmedi. 472'nin bütün resimleri böylece canlıda, taslak kapatılabilir.
 - **Rapor:** Kar kızağı ve Tepe uçuşu asıl kapaklarına kavuştu.
+
+### HUP-317 · A23 Zorlu parkur başladı (Claude, 30 Aralık 2026)
+
+- Maskot dev tekerli arabayla limandaki kısa parkurları geçer: konteyner rampaları, variller, lastikler, tahterevalli, yüzen dubalar. Gaz ve frenle arabayı devirmeden bitişe varır.
+- Dal: `claude/project-thread-sdkihv`; A22 (PR 476) birleşince canlı dalın üstünden gönderilir. Yeni dosyalar: `src/engine/trial.js`, `src/engine/trial3d.js`, `tools/liman/`, `public/liman/`; ayrıca oyun listesi, on dil dosyası, testler. Kimlik `trial`.
+- **Rapor:** Sıradaki oyun Zorlu parkur yapılıyor: robot dev tekerli arabasıyla limandaki engelleri devrilmeden geçiyor.
