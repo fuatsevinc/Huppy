@@ -6266,3 +6266,14 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Maskot stadyumda penaltı atar: oyuncu köşeyi seçer, robot kaleciyi geçer. Kaleci oyunundan ayrıdır, orada oyuncu kalecidir.
 - Dal: `claude/project-thread-sdkihv`. Yeni dosyalar: `src/engine/penalty.js`, `src/engine/penalty3d.js`, `tools/penalti/`; ayrıca oyun listesi, on dil dosyası, testler. Kimlik `penalty`.
 - **Rapor:** Sıradaki oyun Penaltı ustası yapılıyor: çocuk eliyle köşeyi seçiyor, robot topu kalecinin yetişemeyeceği yere vuruyor.
+### HUP-317 · A18 Penaltı ustası bitti, GitHub testi bekleniyor (Claude, 30 Aralık 2026) | PR 437
+
+- 1375 kural testi, derleme ve tarayıcı testi (36/36) geçti. Kapaklar geçici: `penalti-ustasi` (720x480) ve `penalti-ustasi-kare` (640x640) ChatGPT'den bekleniyor. Gerçek telefon, gerçek el ve çocukla denenmedi.
+- **Rapor:** Çocuğun eliyle köşeyi seçip robot kaleciyi geçtiği Penaltı ustası bitti, yayın için GitHub testini bekliyor.
+
+### HUP-333 · Puan hedefi, can ve yakalanma sahnesi, bütün oyunlar | Fuat, 30 Aralık 2026
+
+- Fuat'ın sözleri: "Hayvan oyunlarında yiyecek toplaniyor ama ne kadar ve puan gibi bir hedef yok toplanan yiyecekler yukarıda puan gibi gösterilsin ve onları avlayan hayvanda takıldığında canı gitsin canı bittiğinde avlayan hayvan ile kısa bir video olmalı caninin bittiğini ve avlandığını gösteren" ve "Tüm oyunlarda olmalı".
+- Yorum: puan ve hedef yukarıda görünür; kovalayan ya da engel olan oyunda can vardır, bitince kısa ve kansız bir bitiş sahnesi oynar. Bulmacalarda yalnızca puan ve hedef.
+- Bölüşüm: hayvan oyunları kendi konuşmasında; A1-A18 oyunları "En iyi 100 oyunu maskotla yap" konuşmasında; öbürleri saatlik oyun konuşmasında. **Puanın yanındaki ortak hedef yazısını (`src/engine/games.js` içindeki puan çizimi, sıradaki yıldız eşiği) A1-A18 konuşması yapar**, iki kez yapılmasın.
+- **Rapor:** Bütün oyunlarda puan hedefinin yukarıda görünmesi ve can bitince kısa bir bitiş sahnesi oynaması için işe başlandı.
