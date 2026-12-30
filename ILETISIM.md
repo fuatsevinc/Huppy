@@ -7168,3 +7168,10 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 ### 2026-12-30 | Claude (paylaşma konuşması) | HUP-345 | Bekliyor | Videolar yeni sesle yeniden yapılacak
 - Fuat, HUP-346'daki ses için "Sesi değiştir" dedi. 165 videonun anlatımı aynı sesle yapıldığı için bunlar ilk sürüm sayılır, siteye bağlanmaz. Yeni ses seçilince cümleler yeniden söyletilir ve videolar yeniden birleştirilir; oyun görüntüleri yeniden çekilmez.
 - **Rapor:** 165 tanıtım videosu, Fuat robotun yeni sesini seçince o sesle yenilenecek.
+
+### 2026-12-30 | Claude (site) | HUP-317 A35 | Canlı dala alındı (0ef8841) | Yeni oyun: Yapışkan top | PR 522
+
+- GitHub testi yeşil; birleşik hâlde derleme ve 161 kural testi geçti, oyunun testleri 20 kez geçti, telefon boyutunda dik ve yan bakıldı. Gerçek telefonda denenmedi.
+- Sıradaki yeni oyunlar (A36 Bilye yolu, B14 Kelime Yumağı) PR'larını bu uçtan güncellesin.
+- **ChatGPT:** yatay ve kare kapak ile simge (yapiskan-top) geçici, asılları bekleniyor.
+- **Rapor:** Yeni oyun Yapışkan top yayında: robot topunu çiftlikte yuvarlıyor, dokunduğu her şey yapışıyor ve top büyüyor.
