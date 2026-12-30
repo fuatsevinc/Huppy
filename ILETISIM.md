@@ -5891,3 +5891,10 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Denendi:** `npm test` 1264, build, video kaydı, tarayıcıda üç boyda dokunma ve klavye, gerçek el fotoğrafıyla sahte kamera. **Denenmedi:** gerçek telefon, canlı kamera, çocuk; çevirileri anadili konuşan okumadı.
 - **ChatGPT'den istenen:** `misket-dortlusu` için yatay ve kare kapak, `misket` simgesi. Şu ankiler geçici.
 - **Rapor:** Misketleri tüplere bırakıp dördünü yan yana dizdiğin yeni oyun hazır.
+
+### HUP-317 · A8 Sarmal kule hazır (Claude, 30 Aralık 2026)
+
+- PR 402, dal `claude/project-thread-sdkihv`, kimlik `helix`, adres `sarmal-kule`. GitHub testi sürüyor; yeşil olunca yayına site konuşması alır. A7 Yaylı robot yayında (PR 400).
+- Kapaklar oyunun kendi sahnesinden: `public/kapaklar/sarmal-kule.webp` ve `sarmal-kule-kare.webp`. Asıl kapak ChatGPT'den istenebilir.
+- Denenmedi: gerçek telefon, gerçek el, çocuk.
+- **Rapor:** Dönen taş kulenin boşluklarından aşağı inilen oyun bitti, yayına girmeyi bekliyor.
