@@ -6,7 +6,7 @@ import { Mood, drawKukla, drawLines } from './kukla.js';
 const TAU = Math.PI * 2, clamp = (v, a, b) => Math.min(b, Math.max(a, v)), RPS = { taş: 'point', kağıt: 'open', makas: 'scissors' };
 
 // Kamerasız oynanan oyunlar. Fuat'ın kararı: her oyun kamerasız da oynanır, yeni oyun bu listeye de eklenir (testi var).
-export const TOUCH = new Set([...WILD, 'sketch', 'crawl', 'catch', 'pop', 'quiz', 'trace', 'seek', 'pairs', 'row', 'hockey', 'color', 'rooms', 'count', 'circuit', 'differ', 'beam', 'scale', 'pizza', 'hours', 'train', 'float', 'molecule', 'homes', 'recycle', 'words', 'sea', 'shade', 'maze', 'brick', 'runner', 'copter', 'isles', 'hedge', 'strider', 'racer', 'hopper', 'helix', 'climber', 'meteor', 'swing', 'jetpack', 'rhythm', 'leap', 'compass', 'puppet', 'route', 'cashier', 'treasure', 'tug', 'prism', 'gears', 'atom', 'acid', 'split', 'echo', 'chain', 'solar', 'atlas', 'grow', 'weather', 'onset', 'lingo', 'sleuth', 'dig', 'lamp', 'boxes', 'facts', 'mask', 'statue', 'angles', 'graph', 'lever', 'orbit', 'bridge', 'magnet', 'periodic', 'equation', 'matter', 'germs', 'organs', 'syllables', 'story', 'typo', 'station', 'timetrip', 'eyes', 'checkers', 'chess', 'depot', 'snake', 'cubes', 'harvest', 'four', 'sudoku', 'blocks', 'flight', 'sling', 'xray', 'slice', 'ball', 'mole', 'pong', 'simon', 'rps', 'beat', 'drums', 'piano', 'wave', 'kick', 'keeper', 'dodge', 'fight', 'foam', 'sax', 'trumpet', 'guitar', 'violin', 'pose', 'free', 'shapes', 'slime', 'aim']);
+export const TOUCH = new Set([...WILD, 'sketch', 'crawl', 'catch', 'pop', 'quiz', 'trace', 'seek', 'pairs', 'row', 'hockey', 'color', 'rooms', 'count', 'circuit', 'differ', 'beam', 'scale', 'pizza', 'hours', 'train', 'float', 'molecule', 'homes', 'recycle', 'words', 'sea', 'shade', 'maze', 'brick', 'runner', 'copter', 'isles', 'hedge', 'strider', 'racer', 'hopper', 'helix', 'climber', 'meteor', 'swing', 'jetpack', 'rhythm', 'leap', 'bowling', 'compass', 'puppet', 'route', 'cashier', 'treasure', 'tug', 'prism', 'gears', 'atom', 'acid', 'split', 'echo', 'chain', 'solar', 'atlas', 'grow', 'weather', 'onset', 'lingo', 'sleuth', 'dig', 'lamp', 'boxes', 'facts', 'mask', 'statue', 'angles', 'graph', 'lever', 'orbit', 'bridge', 'magnet', 'periodic', 'equation', 'matter', 'germs', 'organs', 'syllables', 'story', 'typo', 'station', 'timetrip', 'eyes', 'checkers', 'chess', 'depot', 'snake', 'cubes', 'harvest', 'four', 'sudoku', 'blocks', 'flight', 'sling', 'xray', 'slice', 'ball', 'mole', 'pong', 'simon', 'rps', 'beat', 'drums', 'piano', 'wave', 'kick', 'keeper', 'dodge', 'fight', 'foam', 'sax', 'trumpet', 'guitar', 'violin', 'pose', 'free', 'shapes', 'slime', 'aim']);
 // Farenin basmadan da el sayıldığı oyunlar. Ötekilerde tıklamak gerekir, yoksa üstünden geçmek vuruş olurdu.
 const HOVER = new Set([...WILD, 'snake', 'flight', 'catch', 'eyes', 'station', 'syllables', 'organs', 'germs', 'matter', 'magnet', 'aim', 'seek', 'slice', 'ball', 'pong', 'kick', 'keeper', 'foam', 'hockey', 'beam', 'brick', 'dig', 'lamp', 'statue']);
 const DUO = new Set(['hockey', 'beam', 'brick', 'pong']);
@@ -40,6 +40,8 @@ export class Touch {
     if (g.id === 'runner' && (arrow || hit)) { if (!this.held.has(k)) g.runnerDo(...(arrow || [0, -1])); this.held.add(k); return true; }
     // Bulut adalarında sağ ve sol ok basılı tutulur; yukarı ok, boşluk ve Enter zıplatır.
     if (g.id === 'isles' && (arrow || hit)) { if (!this.held.has(k) && (hit || arrow[1] < 0)) g.islesJump(); this.held.add(k); return true; }
+    // Robot bovlingde sağ ve sol ok robotu götürür, top yoldayken kıvırır; boşluk ve Enter basılı tutulup bırakılınca atar.
+    if (g.id === 'bowling' && (arrow || hit)) { this.held.add(k); return true; }
     // Kutudan kutuya'da boşluk, Enter ve oklar basılı kaldıkça robot yaylanır.
     if (g.id === 'leap' && (arrow || hit)) { this.held.add(k); return true; }
     // Ritim zıplayışında her yeni basış bir zıplayıştır; basılı tutmak yeniden zıplatmaz.
@@ -95,6 +97,12 @@ export class Touch {
     if (g.id === 'aim') { const up = [...this.points.values(), this.cur].find(p => p?.tapped); g.shot = up ? { x: up.x, y: up.y } : null; if (up) up.tapped = false; }
     // Robot koşusunda kaydırmak hareketi yapar; kenara dokunmak o yana geçirir, ortaya dokunmak zıplatır. Kalkan parmak active içinde silinir, bu yüzden dokunuşa ondan önce bakılır.
     if (g.id === 'runner') { for (const p of this.points.values()) { const dx = p.x - p.x0, dy = p.y - p.y0; if (p.on && !p.swiped && Math.hypot(dx, dy) > U * .05) { p.swiped = true; Math.abs(dx) > Math.abs(dy) ? g.runnerDo(dx, 0) : g.runnerDo(0, dy); } else if (p.tapped) { const k = p.x / g.W; g.runnerDo(...k < .34 ? [-1, 0] : k > .66 ? [1, 0] : [0, -1]); } p.tapped = false; } this.active(g, dt); return []; }
+    // Robot bovlingde parmağın yeri oyuna verilir, itişi oyun kendisi sezer. Kısa dokunuş ve bırakılan boşluk tuşu da atar; atıştan önce başlayıp süren dokunuş yeniden atmaz.
+    if (g.id === 'bowling') {
+      const P = g.bowlingPad ||= { held: 0, go: 0 }, ready = g.bowling_?.phase === 'hazir', hold = this.held.has(' ') || this.held.has('Enter'), n = [...this.points].filter(([, p]) => p.on).at(-1); P.on = !!n; if (n) Object.assign(P, { x: n[1].x, y: n[1].y, id: n[0] + ':' + n[1].x0 + ':' + n[1].y0 }); P.dir = [...this.held].reduce((s, k) => s + (ARROWS[k]?.[0] || 0), 0);
+      for (const p of this.points.values()) { if (p.on && !ready) p.late = true; if (p.on && p.fresh && ready) p.late = false; if (p.tapped) { const up = (p.y0 - p.y) / g.H; if (!p.late && up > -.05) P.go = .4 + Math.min(.3, Math.max(0, up)); p.tapped = false; } }
+      if (hold && ready) P.held += dt; else { if (P.held > 0 && ready) P.go = Math.min(1, Math.max(.2, P.held / .9)); P.held = 0; } this.active(g, dt); return [];
+    }
     // Kutudan kutuya'da ekranın neresine olursa olsun basılı tutmak yayı gerer, kaldırmak atlatır.
     if (g.id === 'leap') { let on = this.held.size > 0; for (const p of this.points.values()) { if (p.on) on = true; else p.tapped = false; } g.leapHold = on; this.active(g, dt); return []; }
     // Roket çantasında ekranın neresine olursa olsun basılı tutmak yükseltir, kaldırmak alçaltır.

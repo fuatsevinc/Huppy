@@ -88,6 +88,7 @@ export const scenes = {
   bee: ['#ffe89a','#c98a08','yaban-ari'],
   octopus: ['#f2a58c','#7a2a3a','yaban-ahtapot'],
   snake: ['#2fa58c','#17456f','robot-tamam robot-sevinc'],
+  bowling: ['#3a2478','#1b1140','bovlingci'],
   leap: ['#e7a565','#b86f36','kutucu robot-sevinc'],
   rhythm: ['#5a2fb8','#1a1250','ritimci pil'],
   jetpack: ['#1f8fc4','#0b3d6b','roketli'],
@@ -626,6 +627,13 @@ export function paint(ctx, id, time, target) {
       if(t<meet){ const [a,b]=p(k); drawMini(x,a,b-Math.abs(Math.sin(time*4))*2,5.4,MINIS[7],{t:time,wave:true}); }
       x.beginPath(); for(let i=0;i<=n*4;i++){ const [a,b]=p(u0-i*.075); i?x.lineTo(a,b):x.moveTo(a,b); } x.lineJoin='round'; x.strokeStyle='#1c1430'; x.lineWidth=3.4; x.stroke(); x.strokeStyle='#5ff4ff'; x.lineWidth=1.5; x.stroke();
       for(let i=n;i>0;i--){ const [a,b]=p(u0-i*.3); drawMini(x,a,b,4.8,MINIS[i===5?7:i-1],{t:time+i}); } { const [a,b]=p(u0); draw(t>meet&&t<meet+1?'robot-sevinc':'robot-tamam',a,b-3,23); } break;
+    }
+    case 'bowling': {
+      // Top yolda uzaklaşır, labutları savurur; sonra labutlar yukarıdan yeniden iner.
+      const T=2.6, u=time%T/T, P=(a,z,y=0)=>{ const k=1/(1+z*3.2); return [50+a*46*k, 26+66*k-y*46*k, k]; }, quad=(l,c)=>{ x.fillStyle=c; x.beginPath(); l.forEach((q,i)=>i?x.lineTo(q[0],q[1]):x.moveTo(q[0],q[1])); x.fill(); };
+      quad([P(-2.6,-.1),P(2.6,-.1),P(2.6,1),P(-2.6,1)],'#2a1a5e'); quad([P(-1.25,-.1),P(1.25,-.1),P(1.25,1),P(-1.25,1)],'#14102a'); quad([P(-1,-.1),P(1,-.1),P(1,1),P(-1,1)],'#e9ac68'); for(const [s,c] of [[-1,'#ff3d8b'],[1,'#26d9ff']]) quad([P(s*1.32,-.1),P(s*1.4,-.1),P(s*1.4,1),P(s*1.32,1)],c);
+      const hit=Math.max(0,u-.46)/.3, back=u>.84?1-(u-.84)/.16:0; for(let r=3;r>=0;r--) for(let i=0;i<=r;i++) { const a=(i-r/2)*.5, f=u>.84?0:Math.min(1,hit*(1.3-r*.08)), q=P(a*(1+f*1.2),.78+r*.06,back*1.6+Math.sin(f*Math.PI)*.8), s=q[2]*50; if(u>.8&&u<=.84) continue; x.save(); x.translate(q[0],q[1]); x.rotate(f*1.5*(a>=0?1:-1)); x.fillStyle='#fff'; x.beginPath(); x.ellipse(0,-s*.26,s*.15,s*.27,0,0,7); x.ellipse(0,-s*.64,s*.09,s*.12,0,0,7); x.fill(); x.fillStyle='#e3123f'; x.fillRect(-s*.08,-s*.55,s*.16,s*.05); x.restore(); }
+      if(u<.62) { const z=Math.min(1,u/.5)*.84, q=P(.12*Math.sin(z*3),z), r=q[2]*21; x.save(); x.translate(q[0],q[1]-r); x.fillStyle='#e3123f'; x.beginPath(); x.arc(0,0,r,0,7); x.fill(); x.rotate(-time*9); x.strokeStyle='#ff8fa6'; x.lineWidth=r*.22; x.beginPath(); x.arc(r*.1,0,r*.55,0,2.2); x.stroke(); x.restore(); } break;
     }
     case 'leap': {
       // Robot kutunun üstünde yaylanır, sonra sağ üstteki kutuya atlar; kutular her turda sola aşağı kayar.
