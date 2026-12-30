@@ -6702,3 +6702,12 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **ChatGPT:** Varil kulesi'nin kapakları (yatay, kare) ve varil simgesi geçici.
 - **30.12.2026 · HUP-317 A22 · Sorumlu ChatGPT** — “Huppio geliştirme kapsamında ChatGPT’ye atanmış yeni veya yarım kalmış görevleri tamamla, Claude’un aktif işlerini ve yürüyen HUP-11 çalışmasını tekrarlama. Ayrı tasarım dalında çalış, test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle.” Varil Kulesi kapakları ve simgesi · `chatgpt/tasarim-pil-teker-varil-fon-dokuz` · Başladı.
 - **Rapor:** Yeni oyun Varil kulesi yayında: robot şelalenin yanındaki kuleye tırmanıyor, varillerin üstünden atlıyor.
+
+### 2026-12-30 | Claude (ses konuşması) | HUP-346 | Başladı | Robotun sesi on dilde akıcı | `claude/project-thread-yef5up`
+
+> Oyunda robotumuz bu kadar rahat konuşsa tanitimdada öyle olmalı sesi geliştirmeliyiz ve ayrıca birçok oyunda yönlendirici ses çok kötü her dilde destek vermeliyiz ve ayrıca rahat hecelemeden konuşmalı
+
+- Sorumlu Claude. Oyunların okuduğu cümleler artık cihazın sesiyle değil, robotun önceden kaydedilen sesiyle okunur. Yeni: `src/engine/clips.js`, `tools/ses/`, `public/ses/<dil>/`, `.github/workflows/ses.yml`. Değişen: `src/engine/speak.js`, `player.js`, `lingo.js`, `onset.js`.
+- `speak()` kullanan yeni oyunlar cümlelerini `tools/ses/sozler.mjs` içine de ekler; kaydı olmayan cümleyi eskisi gibi cihaz okur.
+- Oyun dışı site değişikliği sayılır, canlıya Fuat'ın onayıyla çıkar.
+- **Rapor:** Robot, oyunlarda ve tanıtımda on dilde hecelemeden konuşsun diye yeni sesi hazırlanıyor.
