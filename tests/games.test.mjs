@@ -4210,6 +4210,12 @@ test('satranç: sürükleyerek ve dokunarak oynanır, olmayan hamle geri döner,
   tap('g1'); assert.equal(g.chosen?.at, 62); assert.equal(g.chessWord(), ORGAN_T.chessHow[1]); const to = g.chessSpots().map(p => p.i); assert.ok(to.length >= 2); tap(to[0]); assert.equal(g.chess_.S.B[to[0]], 2); for (const m of g.chess_.men) assert.equal(g.chess_.S.B[m.at], m.v); assert.equal(g.chess_.men.length, g.chess_.S.B.filter(Boolean).length);
 });
 
+test('satranç: üç boyutlu sahnede kare ve taş ekrandaki yerinden tutulur, seçili taşın hedefi öndeki taştan önce gelir', () => {
+  const { g, step, tap, drag } = chessGame('s2'), P = g.chessPlace(); let built = 0; g.view = { scene: { build() { built++; }, see: (i, y) => ({ x: P.x + (i % 8 + .5) * P.s, y: P.y + ((i >> 3) * .84 + 1.3 - y * .27) * P.s }) } }; step(60); assert.ok(built);
+  const m = g.chess_.men.find(m => m.at === 62), a = g.chessAt(62, P, true); assert.ok(Math.abs(m.hy - a.y) < 1e-6 && a.y < g.chessAt(62).y); tap('g1'); assert.equal(g.chosen?.at, 62); tap('f3'); assert.equal(g.chess_.S.B[45], 2); assert.equal(g.chess_.S.B[53], 1);
+  for (let i = 0; i < 400 && g.chess_.S.turn < 0; i++) step(); step(60); drag('e2', 'e4'); assert.equal(g.chess_.S.B[36], 1);
+});
+
 test('satranç: şah, mat, rok, geçerken alma ve vezir çıkma oyunda işler', () => {
   let s = chessGame('s5', 1280, 720, '6k1/5ppp/8/8/8/8/5PPP/3R2K1 w - -'); s.drag('d1', 'd8'); assert.equal(s.g.chess_.end, 'mat'); assert.equal(s.g.chessWord(), ORGAN_T.chessWords[3]); assert.equal(s.g.score, 10); s.step(300); assert.ok(s.g.over);
   s = chessGame('iki', 1280, 720, '4k3/3p4/8/4P3/8/8/8/R3K2R w KQ -'); s.drag('e1', 'g1'); assert.equal(s.g.chess_.S.B[61], 4); assert.ok(s.g.chess_.men.some(m => m.at === 61 && m.v === 4)); s.step(30); s.drag('d7', 'd5'); s.step(30); s.drag('e5', 'd6'); assert.equal(s.g.chess_.S.B[27], 0); assert.equal(s.g.chess_.got[0], 1); assert.ok(!s.g.chess_.men.some(m => m.at === 27));
