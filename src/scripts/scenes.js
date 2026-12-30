@@ -32,6 +32,7 @@ import { drawFloor } from '../engine/tower.js';
 import { drawPlanet } from '../engine/merge.js';
 import { drawCell, drawVine } from '../engine/vines.js';
 import { drawBloom, drawHose, drawTap } from '../engine/hoses.js';
+import { drawHog, drawNum, drawPile } from '../engine/hogs.js';
 import { drawTruck } from '../engine/depot.js';
 import { MINIS, drawMini } from '../engine/snake.js';
 import { drawCube } from '../engine/cubes.js';
@@ -76,6 +77,7 @@ export const scenes = {
   cubes: ['#4f9fdc','#173a78','robot-tamam robot-sevinc'],
   harvest: ['#f0a63c','#7c3a1a','elma limon üzüm karpuz hasat robot-sevinc robot-merhaba'],
   four: ['#6fb6e8','#2f7a45','robot-sevinc robot-merhaba'],
+  hogs: ['#ffc27a','#b4602a','robot-sevinc robot-merhaba'],
   hoses: ['#8fd46a','#4f9f4a','robot-sevinc robot-merhaba'],
   vines: ['#6cc0f0','#8fd46a','robot-sevinc robot-merhaba'],
   pour: ['#58b4f2','#f3b6dc','robot-sevinc robot-merhaba'],
@@ -607,6 +609,11 @@ export function paint(ctx, id, time, target) {
       const c=time%6, turn=Math.sin(time*1.05), glide=c>2.2, w=Math.sin(time*8), key=glide?'kanat-duz':w>.45?'kanat-ust':w<-.45?'kanat-alt':'kanat-duz', fall=glide?Math.sin((c-2.2)/3.8*Math.PI):0;
       x.save(); x.translate(50-turn*7,30-fall*5); x.rotate(-turn*.12); const s=132+fall*16; x.drawImage(sprite('kus-vadi'),-s/2,-s*.42,s,s); x.restore();
       draw(key,50+turn*13,38+fall*4-(glide?0:w*2),64+fall*6,turn*.34); break;
+    }
+    case 'hogs': {
+      // Yapraklar dağılır, altından sayı ve uyuyan kirpi çıkar.
+      const t=time%4, a=Math.min(1,Math.max(0,(t-.6)*2.4)), b=Math.min(1,Math.max(0,(t-1.8)*2)); if(a>.3) drawNum(x,1,22,26,22*Math.min(1,(a-.3)*2)); drawPile(x,22,26,30,1-a);
+      if(b>.1) drawHog(x,72,34,40*(.6+.4*b)); drawPile(x,72,34,44,1-b); if(b>=1){ const u=(t*.8)%1; x.globalAlpha=Math.sin(Math.PI*u); x.font='900 '+(7+5*u)+'px system-ui'; x.fillStyle='#fff'; x.strokeStyle='#1c1430'; x.lineWidth=2; x.strokeText('z',84+4*u,18-10*u); x.fillText('z',84+4*u,18-10*u); x.globalAlpha=1; } draw(b>=1?'robot-sevinc':'robot-merhaba',30,78,34); break;
     }
     case 'hoses': {
       // Hortum musluktan çiçeğe uzanır, su gelince çiçek açar.
