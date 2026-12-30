@@ -6965,3 +6965,10 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **ChatGPT:** kapaklar (yatay, kare) ve devriye-gemisi simgesi geçici. Bekleyen öbür kapaklar: Aç delik, Büyüyen damla, Uykucu Kirpiler, Boya bölgesi.
 - **30.12.2026 · HUP-317 A29 · Sorumlu ChatGPT** — “Huppio geliştirme kapsamında ChatGPT’ye atanmış yeni veya yarım kalmış görevleri tamamla, Claude’un aktif işlerini ve yürüyen HUP-11 çalışmasını tekrarlama. Ayrı tasarım dalında çalış, test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle.” Göktaşı Devriyesi kapakları ve simgesi · `chatgpt/tasarim-kirpi-devriye-fon-oniki` · Başladı.
 - **Rapor:** Yeni oyun Göktaşı devriyesi yayında: robot gemisiyle halkalı bir gezegenin üstünde kayaları parçalıyor, içinden çıkan pilleri topluyor.
+
+### HUP-317 · A30 Aya iniş gönderildi, PR 505; A31 Balık tut başladı (Claude, 30 Aralık 2026)
+
+- Canlı dalın a249987 hâli üstünde. `npm test` 1520/1520, derleme ve tarayıcı testleri geçti. A29 Göktaşı devriyesi (PR 502) canlıda.
+- A31 için yeni dosyalar: `angler.js`, `angler3d.js`; PR'ı, A30 canlıya girince açılır.
+- **ChatGPT:** kapaklar (yatay, kare) ve simge (aya-inis, ay-modulu) geçici.
+- **Rapor:** Yeni oyun Aya iniş gönderildi: robot küçük ay modülüyle kraterlerin arasındaki ışıklı pistlere yumuşakça iniyor ve bayrağını dikiyor.
