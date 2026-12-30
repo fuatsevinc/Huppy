@@ -18,6 +18,9 @@ def row(pics, W, H, stem=None):
 m = Image.open(Y / 'mantar.webp').convert('RGBA'); r = m.width / m.height; H = 300; P = []
 for x, h in ((0, 235), (130, 296), (290, 215), (410, 280), (545, 230)): P.append((m, x, H - h, round(h * r), h, 0))
 save(row(P, max(p[1] + p[3] for p in P), H), 'mantarlar', 640)
-f = load('mor.png'); P = [(f, x, y, z, z, dx) for x, y, z, dx in ((30, 60, 150, 8), (150, 0, 170, -6), (300, 50, 160, 5), (430, 6, 165, -4), (560, 66, 145, 6))]; s = row(P, 735, 330, (64, 112, 38, 255)); o = Image.open(Y / 'otlar.webp').convert('RGBA').crop((40, 780, 480, 1010)); g = s.copy()   # dipteki ot, çayırdaki otlardan
-for x, w, h in ((-60, 330, 150), (130, 340, 165), (330, 330, 150), (480, 330, 160)): q = Image.new('RGBA', s.size); q.paste(o.resize((w, h), Image.LANCZOS), (x, 330 - h)); g.alpha_composite(q)
+f = load('mor.png'); P = [(f, x, y, z, z, dx) for x, y, z, dx in ((30, 60, 150, 8), (150, 0, 170, -6), (300, 50, 160, 5), (430, 6, 165, -4), (560, 66, 145, 6))]; s = row(P, 735, 330, (64, 112, 38, 255)); o = Image.open(Y / 'otlar.webp').convert('RGBA').crop((40, 780, 480, 1010)); w0, h0 = o.size; al = o.getchannel('A'); px = al.load(); g = s.copy()   # dipteki ot, çayırdaki otlardan
+for j in range(h0):
+    for i in range(w0): k = max(0, 1 - ((i / w0 - .5) / .5) ** 2) * min(1, (h0 - j) / (h0 * (.10 + .16 * abs(i / w0 - .5) + .05 * ((i * 7) % 5) / 5))); v = px[i, j]; px[i, j] = round(max(0, v - 60) / 195 * 255 * min(1, k * 1.3))   # kenarları ve dibi yumuşar
+o = ImageEnhance.Brightness(o.convert('RGB')).enhance(.72); o.putalpha(al)
+for x, w, h in ((-70, 330, 150), (60, 300, 140), (170, 340, 165), (320, 330, 150), (480, 330, 160)): q = Image.new('RGBA', s.size); q.paste(o.resize((w, h), Image.LANCZOS), (x, 330 - h)); g.alpha_composite(q)
 save(g, 'mor-sira', 640)
