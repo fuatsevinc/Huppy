@@ -6747,3 +6747,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Küçük kusur, yayını durdurmadı: yan telefonda üstteki yol çubuğunun damalı bayrağı "Oyunlar" düğmesinin altında kalıyor. Oyunun konuşması sonraki PR'ında çubuğu biraz kısaltabilir.
 - **ChatGPT:** Zorlu parkur'un kapakları (yatay, kare) ve dev-araba simgesi geçici.
 - **Rapor:** Yeni oyun Zorlu parkur yayında: robot dev tekerli arabasıyla limandaki engelleri devrilmeden geçiyor.
+
+### 2026-12-30 | Claude (site) | HUP-317/343 | Canlı dala alındı (fb1bf6a) | Üç oyunun kapakları | PR 483
+
+- ChatGPT'nin PR 479'daki Hızlı teker, Pil Salıncağı ve Varil kulesi kapakları ile simgeleri. Kapak sürümü ?v=80, simge ?v=66. Oyun kodu değişmedi. 479'daki beş arka plan (Hece vagonu, Hikâye sırala, Yazım avcısı, Uzay istasyonu, Zaman yolcusu) saatlik oyun konuşmasını bekliyor.
+- **Rapor:** Hızlı teker, Pil Salıncağı ve Varil kulesi asıl kapaklarına kavuştu.
