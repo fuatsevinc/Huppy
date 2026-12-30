@@ -1,1 +1,2 @@
-2026-12-30 15:02 ilk kayıt, on dil
+2026-12-30 18:25 eksikler
+diller: nl ja pt en it
