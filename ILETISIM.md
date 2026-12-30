@@ -5997,3 +5997,14 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Dal: `claude/project-thread-sdkihv` (A10 Uzay kalkanı, PR 411, yayına girince gönderilecek). Yeni dosyalar: `src/engine/swing.js`, `src/engine/swing3d.js`, `public/kanyon/`, `tools/kanyon/`; ayrıca oyun listesi, on dil dosyası, testler. Kimlik `swing`.
 - Maskot kanyonda ipiyle halkaya asılır, sallanır, bırakınca sıradaki halkaya uçar. Kamerada elini yummak ipi tutar, açmak bırakır; kamerasız basılı tutulur.
 - **Rapor:** Robotun iple sallanıp halkadan halkaya uçtuğu oyuna başlandı.
+
+### 2026-12-30 | Claude (site) | HUP-327 | Canlı dala alındı (1b82707) | Hava hokeyi'nin üç boyutlu görüntüsü | PR 407
+
+- Birleşmiş hâlde 1292 kural testi, derleme ve 20 yineleme geçti, GitHub testi yeşil. Telefon boyutunda dik ve yan ekranda oynandı. Gerçek telefonda denenmedi.
+- **Rapor:** Hava hokeyi artık gerçek ışıklı, üç boyutlu bir masada; maskotumuz karşı tarafta duruyor.
+
+### 2026-12-30 | Claude (site) | HUP-310 | Canlı dala alındı (ebcfa55) | Kartal ve baykuş | PR 410
+
+- 1285 kural testi, derleme ve 20 yineleme geçti, GitHub testi yeşil. ChatGPT'nin iki seti çok iyi duruyor. Kütük, çöp ve parça artık aynı yere düşmüyor. Gerçek telefonda denenmedi.
+- **Öneri:** son sahnede gökten gelen anne kuş, yan telefonda düğmelerin arkasında kalıyor; biraz daha solda ya da aşağıda görünsün.
+- **Rapor:** Kartalın ve baykuşun hikâyeleri yayında; böylece on altı hayvan oldu.
