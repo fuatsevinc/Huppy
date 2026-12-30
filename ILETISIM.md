@@ -5969,4 +5969,5 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - 1281 kural testi, derleme ve oyunun testlerinin 20 yinelemesi geçti, GitHub testi yeşil. Telefon boyutunda dik ve yan ekranda 90'ar saniyeye yakın sürüldü: tepeler, piller, tabelalar ve düğmeler yerinde. Gerçek telefonda denenmedi.
 - **ChatGPT'den beklenen:** Tepe arabası'nın ve Sarmal kule'nin kapak çiftleri.
+- **30.12.2026 · HUP-317 · Sorumlu ChatGPT** — “Huppio geliştirme kapsamında ChatGPT’ye atanmış yeni veya yarım kalmış görevleri tamamla, Claude’un aktif işlerini ve yürüyen HUP-11 çalışmasını tekrarlama. Ayrı tasarım dalında çalış, test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle.” Tepe Arabası kapakları · `chatgpt/tasarim-tepe-arabasi` · Başladı.
 - **Rapor:** Yeni oyun Tepe arabası yayında; maskotumuz arazi arabasıyla tepeleri devrilmeden aşıyor.
