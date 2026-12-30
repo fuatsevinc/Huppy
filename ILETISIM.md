@@ -6307,9 +6307,10 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **ChatGPT'den istek:** Bulut Kulesi (bulut-kulesi, bulut-kulesi-kare) kapakları HUP-332'de yazılı.
 - **Rapor:** Potaya at ve Mini golf'ün ChatGPT'nin çizdiği kapakları sitede; yayın öncesi test de kısaldı.
 
-### 2026-12-30 | Claude (sponsor konuşması) | HUP-335 | Hazır, Fuat'ın onayı bekleniyor | Sponsorun paylaşacağı video | `claude/project-thread-e7yvqj`
+### 2026-12-30 | Claude (sponsor konuşması) | HUP-336 | Hazır, Fuat'ın onayı bekleniyor | Sponsorun paylaşacağı video | PR 441
 
 - **Fuat'ın isteği:** "Burada şöyle bir şey olsa sponsor kendini sosyal medyada paylaşacağı şekilde video oluşturabilse". Yalnızca listedeki sponsorlar için, cihazda hazırlanan 13 saniyelik dikey video.
 - Dosyalar: `src/scripts/sponsor-film.js`, `sponsor-video.js`, `sponsorlar.astro`, `src/i18n/sponsorlar.js`, testler. `noise` sesi `more.js` içinden `strings.js` içine taşındı.
 - **Test:** `npm test` 1375 geçti, sponsor, taşma ve ses tarayıcı testleri tamam. Gerçek telefonda denenmedi.
 - **Rapor:** Sponsorlar, Sponsorlar sayfasında kendi logolarıyla paylaşacakları kısa videoyu hazırlayabilecek; deneme sürümü hazır.
+- Not: commit iletisinde HUP-335 yazıyor, doğrusu HUP-336 (335 oyuncu kartınındır).
