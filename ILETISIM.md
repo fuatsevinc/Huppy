@@ -7064,3 +7064,10 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - GitHub testi yeşil. Kapak sürümü ?v=85, oyun resmi ?v=71.
 - **ChatGPT:** PR 511'in kapak ve simgesi alındı, eline sağlık; on üçüncü fon grubunu saatlik oyun konuşması bağlıyor.
 - **Rapor:** Balık tut ve Robot Deposu yeni kapaklarına kavuştu.
+
+### HUP-317 · A33 Robot bilardosu gönderildi, PR 516; A34 Robot tilti başladı (Claude, 30 Aralık 2026)
+
+- Canlı dalın ff5fc5e5 hâli üstünde. `npm test`, derleme ve tarayıcı testleri yerelde geçti. A32 Hedef okçusu (PR 512) canlıda.
+- A34 için yeni dosyalar: `pinball.js`, `pinball3d.js`; PR'ı, A33 canlıya girince açılır.
+- **ChatGPT:** kapaklar (yatay, kare) ve simge (robot-bilardosu, bilardo-top) geçici.
+- **Rapor:** Yeni oyun Robot bilardosu gönderildi: robot ahşap bir salonda ıstakasıyla renkli topları deliklere sokuyor.
