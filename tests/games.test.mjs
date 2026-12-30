@@ -2265,6 +2265,18 @@ test('su altı hazinesi: kamerada el suyun önünde, hazinelerin arkasında çiz
   const el = log.indexOf('el'); assert.ok(el > log.lastIndexOf('deniz') && log.includes('deniz')); assert.ok(log.indexOf('resim') > el);
 });
 
+test('su altı hazinesi: üç boyutlu deniz aynı kurallardan beslenir, kamerada el arkada kalır', () => {
+  assert.ok(GAMES.find(g => g.id === 'sea').load); const old = globalThis.document, ctx = log => new Proxy({}, { get: (o, k) => k in o ? o[k] : k === 'drawImage' ? () => log.push('resim') : () => ({ addColorStop() {}, width: 10 }), set: (o, k, v) => (o[k] = v, true) }); globalThis.document = { createElement: () => ({ getContext: () => ctx([]) }) };
+  try {
+    for (const mode of Object.keys(DIVE)) for (const touch of [true, false]) {
+      const g = new Game('sea', touch ? 1280 : 640, touch ? 720 : 1280, null, { mode, touch }), log = [], calls = [], icons = []; g.seaDeal(0); const S = g.sea_; S.t = 3; g.handsBehind = touch ? null : () => log.push('el'); g.view = { scene: { icon: k => (icons.push(k), {}), draw: (x, o) => { calls.push(o); if (o.cam) o.between(); log.push('sahne'); } } };
+      g.seaDraw(ctx(log)); let o = calls.pop(); assert.equal(o.cam, !touch); assert.equal(o.fish.length, S.fish.length); assert.deepEqual(o.loot.map(q => q.name), S.loot); assert.deepEqual(icons, S.want); for (const [i, q] of o.loot.entries()) { const a = g.seaAt(i); assert.ok(Math.hypot(q.x - a.x, q.y - a.y) < a.r * .1); } if (!touch) assert.ok(log.indexOf('el') < log.indexOf('sahne') && log.includes('el'));
+      // Alınan hazine karta uçar, sonra denizde görünmez.
+      const i = S.loot.indexOf(S.want[0]); S.got.set(i, S.t); S.t += .3; g.seaDraw(ctx(log)); o = calls.pop(); assert.ok(o.loot.find(q => q.name === S.want[0]).free); S.t += 1; g.seaDraw(ctx(log)); assert.equal(calls.pop().loot.length, S.loot.length - 1);
+    }
+  } finally { globalThis.document = old; }
+});
+
 // --- Gölgenin eşi ---
 const LAMPS = Object.keys(SHADES), lamp = (mode, W = 1280, H = 720) => { const g = new Game('shade', W, H, null, { touch: true, mode }), t = new Touch(), step = (n = 1) => { for (let i = 0; i < n && !g.over; i++) g.update(1 / 60, t.hands(g, 1 / 60)); }; g.wait = 0; step(140); return { g, t, step }; };
 const ownShade = (g, o) => g.shade_.walls.findIndex(w => w.kind === o.kind), otherShade = (g, o) => g.shade_.walls.findIndex(w => w.kind !== o.kind && !g.shade_.in.has(w.kind));
