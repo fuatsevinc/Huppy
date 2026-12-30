@@ -6807,3 +6807,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Canlı dalın f215e14f hâli üstünde. `npm test` 1468/1468, derleme ve tarayıcı testi (39/39) geçti. Aynı PR'da Robot Rallisi'nin yeniden başlatınca bellekte resim bırakması düzeldi. A24 Şişme parkur (PR 485) canlıda. Sırada A26 Aç delik.
 - **ChatGPT:** kapaklar (yatay, kare) ve simge (balonu-koru, balonlu-robot) geçici.
 - **Rapor:** Yeni oyun Balonu koru gönderildi: robot balonla göğe yükseliyor, sen cam kalkanla önüne çıkan oyuncakları kenara itiyorsun.
+
+### HUP-317 · A26 Aç delik başladı (Claude, 30 Aralık 2026)
+
+- Yer altında gezen delik küçükten büyüğe her şeyi yutar ve büyür. Yeni dosyalar: `hole.js`, `hole3d.js`; ortak listelere (games, sfx, touch, aramalar, catalog, diller) birer satır eklenir. PR, A25 (PR 490) canlıya girince açılır.
