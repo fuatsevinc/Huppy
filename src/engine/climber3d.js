@@ -21,7 +21,7 @@ export async function open(root) { const [bin, ...pics] = await Promise.all([fet
 // Arazi: yolun iki yanında yol yüksekliğinde bir şerit, arkada yumuşak tepeler, önde kameraya doğru inen yamaç.
 export const land = (Q, x, z) => { const g = ground(Q, x), d = Math.abs(z) - 2.3; if (d <= 0) return g; if (z > 0) return g - .16 * d - .035 * d * d + .10 * Math.sin(x * .8 + z) * smooth(d / 2); const k = smooth(d / 34); return g * (1 - .72 * k) + k * (3.2 * Math.sin(x * .037 + 1.3) * Math.cos(z * .05) + 2.2 * Math.sin(x * .071 - z * .06)) + .035 * d + .22 * Math.sin(x * .41 + z * .6) * smooth(d / 4); };
 
-class Hills extends Isles {
+export class Hills extends Isles {
   catchNear = 1;
   // Bu dar bakışta dağlar yakın durmasın diye manzara iki kez küçültülmüş dolanır.
   sky() { this.tex.ufuk.generateMipmaps = false; this.tex.ufuk.minFilter = LinearFilter; const D = Math.PI / 180, g = new SphereGeometry(600, 96, 40, 0, TAU, 58 * D, 37 * D), uv = g.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setX(i, uv.getX(i) * 2); this.tex.ufuk.wrapS = RepeatWrapping; this.far = new MeshBasicMaterial({ map: this.tex.ufuk, side: DoubleSide, fog: false, depthWrite: false }); const o = this.dome = new Mesh(g, this.far); o.scale.x = -1; o.renderOrder = -90; o.frustumCulled = false; this.s.add(o); }

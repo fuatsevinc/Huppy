@@ -57,6 +57,7 @@ import * as Leap from '../src/engine/leap.js';
 import * as Bowl from '../src/engine/bowling.js';
 import * as Pen from '../src/engine/penalty.js';
 import * as Sled from '../src/engine/sled.js';
+import * as Soar from '../src/engine/soar.js';
 import * as Hoop from '../src/engine/hoops.js';
 import * as Golf from '../src/engine/golf.js';
 import { BIRDS, Land, project } from '../src/engine/flight.js';
@@ -5720,13 +5721,38 @@ test('renkleri ayır: gizli renk üstü açılınca görünür, ekran dönünce 
   const g = seeded(5, () => pourBot('gizli', 'dokun', { stop: g => g.pour_?.moves >= 5 && !g.pour_.runs.length })), Q = g.pour_; for (const t of Q.tubes) if (t.c.length) assert.ok(!t.dark[t.c.length - 1]); assert.ok(Q.tubes.some(t => t.dark.some(Boolean))); const t = g.turned(720, 1280, {}); assert.deepEqual(t.pour_.tubes.map(t => t.c), Q.tubes.map(t => t.c));
   for (const [W, H] of [[1280, 720], [720, 1280], [844, 390], [390, 844], [768, 1024]]) for (const touch of [true, false]) { const g = new Game('pour', W, H, null, { touch, mode: 'gizli' }); g.wait = 0; g.pour_ = { stage: 2 }; g.pourDeal(); g.pourKey('tup'); const P = g.pourPlace(); assert.equal(P.at.length, 10); for (const [i, a] of P.at.entries()) { assert.ok(a.x - Tup.R * P.s > 0 && a.x + Tup.R * P.s < W && a.y < H && a.y - (P.h + .3) * P.s > 0, `${W}x${H} ${i}`); assert.equal(g.pourAt({ x: a.x, y: a.y - P.s }, P), i); } for (const k of P.keys) { assert.equal(g.pourAt(k, P), 'k' + k.k); assert.ok(k.x + k.r < W); } assert.ok(P.s > (Math.min(W, H) < 500 ? 34 : 60), `${W}x${H}: ${P.s}`); }
   for (const l of LANGS) { const o = (await import(`../src/i18n/diller/${l}.js`)).default; assert.deepEqual(Object.keys(o.play.versions.pour), Object.keys(Tup.VATS), l); assert.equal(o.play.pourWords.length, 12, l); assert.ok(o.play.pourVeil && o.play.touch.pour && o.games.pour); }
+});// Tepe uçuşu: yapay oyuncu yokuş aşağı dalar, yokuş yukarı bırakır; late saniye olarak gecikmesi.
+const soarBot = (mode, by = 'dokun', { W = 1280, H = 720, late = .1, secs = 600, stop = () => false } = {}) => {
+  const g = new Game('soar', W, H, null, { touch: by !== 'el', mode }), t = new Touch(), hand = { id: 1, hs: 90 }, wait = []; g.wait = 0; let was = false;
+  for (let i = 0; i < secs * 60 && !g.over && !stop(g); i++) {
+    const Q = g.soar_; let on = false; if (Q?.on) on = Soar.slope(Q, Q.x + Q.vx * .05) < -.03; else if (Q) { let y = Q.y, vy = Q.vy, x = Q.x, s = 0; while (s < 4 && y > Soar.ground(Q, x)) { vy -= Soar.HEAVY * .03; y += vy * .03; x += Q.vx * .03; s += .03; } on = Soar.slope(Q, x) < -.15; } wait.push(on); on = wait.length > late * 60 ? wait.shift() : false;
+    if (by === 'el') { g.update(1 / 60, [Object.assign(hand, { l: handUp(on ? [1, 0, 0, 0, 0] : [1, 1, 1, 1, 1], W * .7, H * .5, 90) })]); continue; }
+    if (by === 'tuş') t.key(' ', on, g); else if (on && !was) t.press(1, W * .7, H * .6); else if (!on && was) t.release(1); was = on; g.update(1 / 60, t.hands(g, 1 / 60));
+  }
+  return g;
+};
+test('tepe uçuşu: tepeler ve vadiler sırayla gelir, yer kesintisizdir', () => {
+  for (const at of [3, 200, 777]) { const Q = { at, knots: [{ x: 0, y: 5 }], hint: 1 }; for (let i = 1; i < 200; i++) { const a = Soar.knot(Q, i - 1), b = Soar.knot(Q, i); assert.ok(b.x - a.x >= 14 && b.x - a.x < 27); assert.ok(i % 2 ? b.y < a.y - 5 : b.y > a.y + 5); } let y = Soar.ground(Q, 1); for (let x = 1; x < 900; x += .1) { const n = Soar.ground(Q, x); assert.ok(Math.abs(n - y) < .2, `${x}`); y = n; } assert.equal(Soar.ground(Q, 50), Soar.ground({ at, knots: [{ x: 0, y: 5 }], hint: 1 }, 50)); }
 });
+test('tepe uçuşu: iyi oynayan yıldız alır, dokunmayanı fırtına yakalar, süreli ve sakin sürüm süreyle biter', () => {
+  for (const s of [2, 5, 8]) { const g = seeded(s, () => soarBot('klasik')), idle = seeded(s, () => { const g = new Game('soar', 1280, 720, null, { touch: true }), t = new Touch(); g.wait = 0; for (let i = 0; i < 60 * 300 && !g.over; i++) g.update(1 / 60, t.hands(g, 1 / 60)); return g; }); assert.ok(g.over && g.score >= g.stars[1], `${s}: ${g.score}`); assert.ok(idle.over && idle.score < idle.stars[0], `${s}: ${idle.score}`); }
+  for (const mode of ['sure', 'sakin']) { const g = seeded(4, () => soarBot(mode)); assert.ok(g.over && g.t > 85 && g.score >= g.stars[1], `${mode}: ${g.score}`); }
+});
+test('tepe uçuşu: elle, dokunarak ve tuşla, iki ekran yönünde oynanır', () => {
+  let s = 211; for (const by of ['el', 'dokun', 'tuş']) for (const [W, H] of [[1280, 720], [720, 1280]]) for (const mode of Object.keys(Soar.RULES)) { const g = seeded(s++, () => soarBot(mode, by, { W, H, secs: 40 })), Q = g.soar_; assert.ok(g.score >= 60, `${mode} ${by} ${W}: ${g.score}`); for (const k of ['x', 'y', 'vx', 'vy', 'a']) assert.ok(Number.isFinite(Q[k]), k); assert.ok(Q.y >= Soar.ground(Q, Q.x) - .01); }
+});
+test('tepe uçuşu: basılı tutmak havada daha çabuk indirir, ekran dönünce oyun sürer, on dilde yazıları vardır', async () => {
+  const fall = hold => { const g = new Game('soar', 1280, 720, null, { touch: true }), t = new Touch(); g.wait = 0; g.update(1 / 60, []); const Q = g.soar_; Object.assign(Q, { on: false, y: 25, vx: 12, vy: 0 }); if (hold) t.press(1, 600, 400); let n = 0; while (!Q.on && n < 900) { g.update(1 / 60, t.hands(g, 1 / 60)); n++; } return n; }; assert.ok(fall(true) < fall(false) * .7);
+  const g = seeded(3, () => soarBot('klasik', 'dokun', { stop: g => g.t > 9 })), t = g.turned(720, 1280, {}); assert.equal(t.soar_.x, g.soar_.x); assert.equal(t.score, g.score);
+  for (const l of LANGS) { const o = (await import(`../src/i18n/diller/${l}.js`)).default; assert.deepEqual(Object.keys(o.play.versions.soar), Object.keys(Soar.RULES), l); assert.ok(o.play.soarRush && o.play.soarCalm && o.play.touch.soar && o.games.soar); }
+});
+
 test('hedef: puanın yanında sıradaki yıldız durur, bölümün hedefi varsa o yazar', () => {
   const g = new Game('penalty', 1280, 720, null, { touch: true }), S = g.mode.stars; assert.equal(g.aimStar().need, S[0]); g.score = S[0]; assert.equal(g.aimStar().need, S[1]); g.score = S[2]; assert.equal(g.aimStar().need, null); g.score = 3; g.target = 12; assert.equal(g.aimStar().need, 12); g.score = 12; assert.equal(g.aimStar().need, null);
   for (const d of GAMES) { if (d.free || d.held || d.bare || d.goal === false || !d.modes?.[0]?.stars) continue; const a = new Game(d.id, 390, 844, null, { touch: true }).aimStar(); assert.ok(a?.need > 0, d.id); }
 });
 test('yakalanma sahnesi: can bitince oynar ve sonra oyun biter; üç boyut yoksa ya da can varsa oynamaz', () => {
-  const own = GAMES.filter(d => d.ownEnd && !d.wild).map(d => d.id); for (const id of ['runner', 'copter', 'isles', 'hedge', 'strider', 'hopper', 'helix', 'climber', 'meteor', 'swing', 'jetpack', 'rhythm', 'leap', 'hoops', 'penalty', 'sled']) {
+  const own = GAMES.filter(d => d.ownEnd && !d.wild).map(d => d.id); for (const id of ['runner', 'copter', 'isles', 'hedge', 'strider', 'hopper', 'helix', 'climber', 'meteor', 'swing', 'jetpack', 'rhythm', 'leap', 'hoops', 'penalty', 'sled', 'soar']) {
     assert.ok(own.includes(id), id); const run = scene => { const g = new Game(id, 1280, 720, null, { touch: true }); g.wait = 0; if (scene) g.view = { scene: { shoot() {}, point: () => ({ x: 0, y: 0, s: 1 }) } }; g.lives = 1; g.lose(.9); let n = 0; while (!g.over && n < 900) { g.update(1 / 60, []); n++; } return [g, n / 60]; };
     const [a, long] = run(true), [b, short] = run(false); assert.ok(a.over && a.caught_ > 4, id); assert.ok(long > 5 && long < 5.4, `${id} ${long}`); assert.ok(b.over && !b.caught_ && short < 1.1, `${id} ${short}`);
     const t = a.turned(720, 1280, {}); assert.equal(t.caught_, a.caught_); } const c = new Game('hoops', 1280, 720, null, { touch: true, mode: 'sure' }); assert.equal(c.canCatch(), false);
