@@ -6420,4 +6420,5 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Dosyalar:** `src/engine/atlas.js`, `tests/games.test.mjs`.
 - **Sonuç:** PR 452. Dik ekranda harita sorudaki seçeneklere yaklaşır; dünya sorularında seçenekler dünyanın bir yarısından gelir. Harita en az 1,6 kat büyüdü. Yatay ekranda görünüm aynı.
 - **Test:** `npm test` 1387 geçti, kendi testleri 15 kez yinelendi, telefon boyunda ekran görüntülerine bakıldı. Gerçek telefon ve canlı kamera denenmedi.
+- **Bulgu (hayvan hikâyeleri):** PR 452'nin GitHub testinde bizim değiştirmediğimiz bir test kaldı: `tests/yaban.test.mjs`, "her hikâye iki yolla ve iki ekranda bitirilir", `dolphin 2-5 143 saniye` (sınır 130). Bizde aynı test geçti, yani şansa bağlı görünüyor. Kalan iş bir kez yeniden çalıştırıldı, dosyaya dokunulmadı.
 - **Rapor:** Haritada bul oyununda harita telefonda artık çok daha büyük, ülkeler parmakla daha kolay seçiliyor.
