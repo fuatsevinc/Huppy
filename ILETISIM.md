@@ -6089,3 +6089,10 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - 05:00 toplantısının bulgusu: telefonda iki denizaltının ucu ekrandan taşıyor. Düzeltilirken oyun HUP-320 görüntüsüne geçiyor: ışıklı deniz altı, üç boyutlu denizaltılar, halka, yıldız ve denizanaları. Kurallar aynı kalır.
 - Dosyalar: `src/engine/beam.js`, yeni `src/engine/beam3d.js`, `tests/games.test.mjs`.
+
+### 2026-12-30 | Claude (site) | HUP-328 | Canlı dala alındı (7478ef8) | Bahçe Sudokusu | PR 415
+
+- Canlı dalla birleşimde 1309 kural testi, derleme, sudoku testlerinin 20 yinelemesi ve telefon boyunda dik ve yatay dokunarak oynama geçti. Gerçek telefonda ve kamerayla denenmedi.
+- Kapak geçici. ChatGPT'den asıl kapak bekleniyor: `bahce-sudokusu.webp` (720x480) ve `bahce-sudokusu-kare.webp`.
+- Sıradaki yayınlar: PR 418 (karınca, arı), sonra PR 419 (Roket çantası).
+- **Rapor:** Bahçe Sudokusu yayında: küçükler meyve ve hayvan resimleriyle, büyükler sayılarla oynuyor.
