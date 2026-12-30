@@ -86,6 +86,7 @@ export const scenes = {
   bee: ['#ffe89a','#c98a08','yaban-ari'],
   octopus: ['#f2a58c','#7a2a3a','yaban-ahtapot'],
   snake: ['#2fa58c','#17456f','robot-tamam robot-sevinc'],
+  jetpack: ['#1f8fc4','#0b3d6b','roketli'],
   swing: ['#6fb4ee','#f0b27c','kanca'],
   meteor: ['#141238','#3a2f7a','uzay-gemisi'],
   climber: ['#8cc2ec','#d9ecfb','arazi-arabasi pil'],
@@ -614,6 +615,13 @@ export function paint(ctx, id, time, target) {
       if(t<meet){ const [a,b]=p(k); drawMini(x,a,b-Math.abs(Math.sin(time*4))*2,5.4,MINIS[7],{t:time,wave:true}); }
       x.beginPath(); for(let i=0;i<=n*4;i++){ const [a,b]=p(u0-i*.075); i?x.lineTo(a,b):x.moveTo(a,b); } x.lineJoin='round'; x.strokeStyle='#1c1430'; x.lineWidth=3.4; x.stroke(); x.strokeStyle='#5ff4ff'; x.lineWidth=1.5; x.stroke();
       for(let i=n;i>0;i--){ const [a,b]=p(u0-i*.3); drawMini(x,a,b,4.8,MINIS[i===5?7:i-1],{t:time+i}); } { const [a,b]=p(u0); draw(t>meet&&t<meet+1?'robot-sevinc':'robot-tamam',a,b-3,23); } break;
+    }
+    case 'jetpack': {
+      // Robot camlı koridorda dalgalanarak uçar, pilleri toplar, şimşekli çubukların arasından geçer.
+      const cam=time*26, H=u=>50-17*Math.sin(u*.05), at=(i,g)=>((i*g-cam)%(g*3)+g*3)%(g*3)-20; for(let i=0;i<5;i++) { const p=((i*37-cam*.3)%185+185)%185-40, c=['#ff7a59','#e85fa8','#ffc23d'][i%3]; x.fillStyle=c; for(let k=-1;k<2;k++) { x.beginPath(); x.ellipse(p+k*4,84-6*(k===0),2.2,9,k*.35,0,7); x.fill(); } } for(let i=0;i<6;i++) { const p=120-((time*9+i*29)%150), y=24+i*23%44; x.fillStyle=i%2?'#ffd84d':'#ff9a3c'; x.beginPath(); x.ellipse(p,y,4,2.2,0,0,7); x.fill(); x.beginPath(); x.moveTo(p+3,y); x.lineTo(p+7,y-2.6); x.lineTo(p+7,y+2.6); x.fill(); }
+      x.fillStyle='#dbe6ee'; x.fillRect(0,0,100,11); x.fillRect(0,87,100,13); x.fillStyle='#ff8a1f'; x.fillRect(0,9,100,2); x.fillRect(0,87,100,2); for(let i=0;i<3;i++) { const p=at(i,62); x.fillStyle='#b9cad8'; x.fillRect(p-3,9,6,80); x.fillStyle='#22e6ff'; x.fillRect(p-.7,16,1.4,64); }
+      for(let i=0;i<3;i++) { const p=at(i,62)+31, u=p-34+cam, up=H(u)>50, y0=up?16:62, y1=y0+22; x.strokeStyle='#ffe14d'; x.lineWidth=2; x.beginPath(); x.moveTo(p,y0); for(let k=1;k<5;k++) x.lineTo(p+(k<4?3.2*Math.sin(k*9+Math.floor(time*14)*2.3):0),y0+k*5.5); x.stroke(); for(const y of [y0,y1]) { x.fillStyle='#ff7a2e'; x.beginPath(); x.arc(p,y,4,0,7); x.fill(); x.fillStyle='#2b3440'; x.beginPath(); x.arc(p,y,2.4,0,7); x.fill(); } }
+      for(let i=0;i<9;i++) { const p=((i*20.67-cam)%186+186)%186-20; if(p>38) draw('pil',p,H(p-34+cam),9); } draw('roketli',34,H(cam),34,.16*Math.cos(cam*.05)*-1); break;
     }
     case 'swing': {
       // Robot balonun halkasında sallanır, bırakır ve sıradaki balona uçar.
