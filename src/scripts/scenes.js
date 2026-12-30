@@ -76,6 +76,7 @@ export const scenes = {
   penguin: ['#dff1fb','#2a6f9e','yaban-penguen'],
   turtle: ['#8fe0e6','#0f7f8f','yaban-kaplumbaga'],
   snake: ['#2fa58c','#17456f','robot-tamam robot-sevinc'],
+  hopper: ['#4f8fe0','#bfe0fb','yayli robot-sevinc pil'],
   racer: ['#6fa24c','#50535c','yaris-arabasi robot-sevinc pil'],
   strider: ['#6f9a4c','#4d5058','tabela yol-minibus yol-kamyonet robot-merhaba robot-sevinc pil'],
   hedge: ['#7fae55','#d9c59c','simsir robot-merhaba robot-sevinc pil'],
@@ -552,6 +553,12 @@ export function paint(ctx, id, time, target) {
       if(t<meet){ const [a,b]=p(k); drawMini(x,a,b-Math.abs(Math.sin(time*4))*2,5.4,MINIS[7],{t:time,wave:true}); }
       x.beginPath(); for(let i=0;i<=n*4;i++){ const [a,b]=p(u0-i*.075); i?x.lineTo(a,b):x.moveTo(a,b); } x.lineJoin='round'; x.strokeStyle='#1c1430'; x.lineWidth=3.4; x.stroke(); x.strokeStyle='#5ff4ff'; x.lineWidth=1.5; x.stroke();
       for(let i=n;i>0;i--){ const [a,b]=p(u0-i*.3); drawMini(x,a,b,4.8,MINIS[i===5?7:i-1],{t:time+i}); } { const [a,b]=p(u0); draw(t>meet&&t<meet+1?'robot-sevinc':'robot-tamam',a,b-3,23); } break;
+    }
+    case 'hopper': {
+      // Yaylı robot sırayla üst buluta zıplar, bulutlar aşağı akar, basılan bulut çöker.
+      const n=Math.floor(time*1.1), u=time*1.1-n, rise=(n+u*u*(3-2*u))*24, X=i=>50+[-20,15,-6,22,-16,8][((i%6)+6)%6], puff=(a,b,k)=>{ x.fillStyle='#fff'; x.beginPath(); for(const [e,f,r] of [[-10,1,5],[0,0,7],[10,1,5],[-5,3,5],[5,3,5]]) { x.moveTo(a+e*k+r*k,b+f*k); x.arc(a+e*k,b+f*k,r*k,0,7); } x.fill(); };
+      x.globalAlpha=.4; for(let i=0;i<4;i++) puff(8+i*29,((i*37+rise*.35)%130)-14,.7); x.globalAlpha=1; for(let i=n-2;i<n+5;i++) { const y=80-(i*24-rise), on=i===n?Math.max(0,1-u*4):0; puff(X(i),y+on*4,1); if(i%3===1&&i>n) draw('pil',X(i),y-13,12); }
+      const a=X(n)+(X(n+1)-X(n))*u, y=80-(n*24+u*24-rise)-Math.sin(u*Math.PI)*20; draw('yayli',a,y-22,34,(X(n+1)-X(n))*.004*sin(u*3.14)); break;
     }
     case 'racer': {
       // Yarış arabası virajlı yolda sağa sola kayar, pilleri toplar, rakip arabayı geçer.

@@ -41,6 +41,7 @@ import * as Isles from '../src/engine/isles.js';
 import * as Hedge from '../src/engine/hedge.js';
 import * as Strider from '../src/engine/strider.js';
 import * as Racer from '../src/engine/racer.js';
+import * as Hopper from '../src/engine/hopper.js';
 import { BIRDS, Land, project } from '../src/engine/flight.js';
 import { codeOf as depotCode, DEPOT, FIRST as FIRST_DEPOT, GOODS, newOrder as depotOrder } from '../src/engine/depot.js';
 import { keyOf as chessKey, legal as chessLegal, make as chessMake, robotMove as chessRobot, start as chessStart, verdict as chessEnd } from '../src/engine/chess-rules.js';
@@ -4987,6 +4988,35 @@ test('robot rallisi: hız kapısı hızlandırır, çimen yavaşlatır, pil say�
 test('robot rallisi: ekran dönünce yarış sürer, on dilde yazıları vardır', async () => {
   const g = seeded(3, () => racerBot('klasik', 'tekerlek', { stop: g => g.t > 20 })), t = g.turned(720, 1280, {}); assert.equal(t.racer_.cars[0].s, g.racer_.cars[0].s); assert.equal(t.score, g.score);
   for (const l of LANGS) { const o = (await import(`../src/i18n/diller/${l}.js`)).default; assert.deepEqual(Object.keys(o.play.versions.racer), Object.keys(Racer.RULES), l); assert.ok(o.play.racerRush && o.play.racerCalm && o.play.touch.racer && o.games.racer); }
+});
+
+// Yaylı robot: err oyuncunun nişan hatası, by oynama biçimi. Yapay oyuncu varabileceği en yüksek bulutu seçer.
+const hopperBot = (mode, by = 'yer', { W = 1280, H = 720, err = .5, idle = false, secs = 200, stop = () => false } = {}) => {
+  const g = new Game('hopper', W, H, null, { touch: by !== 'el', mode }), t = new Touch(), h = { id: 1, hs: 90, l: Array.from({ length: 21 }, () => ({ x: W / 2, y: H * .55 })), c: { x: W / 2, y: H * .55 } }; g.wait = 0; let e = 0, aim = null; g.falls = 0;
+  for (let i = 0; i < secs * 60 && !g.over && !stop(g); i++) {
+    const Q = g.hopper_; let x = null; if (Q && !idle) { const top = Q.vy > 0 ? Q.y + Q.vy * Q.vy / 2 / Hopper.PULL : Q.y, c = Q.clouds.filter(c => !c.gone && c.y > Q.cam - 3 && c.y < top - .1).sort((a, b) => b.y - a.y)[0]; if (c !== aim) { aim = c; e = (Math.random() - .5) * err; } if (c) x = Hopper.spot(c, Q.t + .15) + e; if (Q.lift > 0 && !g.was) g.falls++; g.was = Q.lift > 0; }
+    if (by === 'yer') { g.hopperGo = x === null ? null : { x }; g.update(1 / 60, []); } else if (by === 'el') { h.c.x = W / 2 + (x ?? 0) / Hopper.HALF * Math.min(W, H * 1.1) * .32; for (const p of h.l) p.x = h.c.x; g.update(1 / 60, [h]); } else { const d = x === null ? 0 : x - Q.x; t.key('ArrowLeft', d < -.2, g); t.key('ArrowRight', d > .2, g); g.update(1 / 60, t.hands(g, 1 / 60)); }
+  }
+  return g;
+};
+test('yaylı robot: her bulut bir öncekinden sıçrayıp varılacak yerdedir', () => {
+  for (const s of [1, 2, 3]) for (const [mode, R] of Object.entries(Hopper.RULES)) seeded(s, () => { const g = new Game('hopper', 1280, 720, null, { touch: true, mode }), Q = g.hopperStart(), all = [...Q.clouds]; for (let i = 0; i < 60; i++) { g.hopperGrow(Q, R); Q.cam += 8; all.push(...Q.clouds); } const list = [...new Set(all)].sort((a, b) => a.no - b.no); assert.ok(list.length > 180); list.forEach((c, i) => { if (!i) return; const b = list[i - 1]; assert.ok(c.y - b.y < Hopper.REACH - .25, `${mode} ${c.no}: ${c.y - b.y}`); assert.ok(Math.abs(c.x) + (c.amp || 0) <= Hopper.HALF + .01, `${mode} ${c.no}`); assert.ok(!(c.kind === 'ince' && b.kind === 'ince')); if (mode === 'sakin') assert.notEqual(c.kind, 'ince'); }); });
+});
+test('yaylı robot: iyi oynayan yükselir, duran klasikte biter, sakin sürümde can gitmez', () => {
+  for (const s of [3, 14, 25]) { const g = seeded(s, () => hopperBot('klasik', 'yer', { err: .3 })); assert.ok(g.score >= g.stars[1], `${s}: ${g.score}`); } const none = seeded(9, () => hopperBot('klasik', 'yer', { idle: true, secs: 400 })); assert.ok(none.over, 'yükselmeyenin de oyunu biter'); assert.ok(none.score < none.stars[0], none.score);
+  const calm = seeded(4, () => hopperBot('sakin', 'yer', { err: 5 })); assert.ok(calm.over); assert.ok(Math.abs(calm.t - 75) < 3 || calm.score > 0);
+});
+test('yaylı robot: elle ve ok tuşlarıyla her sürüm oynanır, sayılar bozulmaz', () => {
+  let s = 21; for (const by of ['el', 'tuş']) for (const [W, H] of [[1280, 720], [720, 1280]]) for (const mode of Object.keys(Hopper.RULES)) { const g = seeded(s++, () => hopperBot(mode, by, { W, H, secs: 90 })); assert.ok(mode === 'klasik' || g.over, `${mode} ${by}`); assert.ok(g.score >= g.stars[0], `${mode} ${by} ${W}: ${g.score}`); for (const k of ['x', 'y', 'vx', 'vy', 'cam']) assert.ok(Number.isFinite(g.hopper_[k]), k); }
+  const g = new Game('hopper', 800, 600, null, { touch: true, mode: 'klasik' }), t = new Touch(); g.wait = 0; g.update(1 / 60, []); t.press(1, 560, 300); t.hands(g, 1 / 60); assert.ok(g.hopperGo.x > 1); t.move(1, 240, 300); t.hands(g, 1 / 60); assert.ok(g.hopperGo.x < -1); t.release(1); t.hands(g, 1 / 60); t.hands(g, 1 / 60); assert.equal(g.hopperGo, null);
+});
+test('yaylı robot: ince bulut bir kez taşır, yaylı bulut yükseğe atar, şimşek can götürür', () => {
+  const make = kind => { const g = new Game('hopper', 1280, 720, null, { touch: true, mode: 'klasik' }); g.wait = 0; g.update(1 / 60, []); const Q = g.hopper_; Q.clouds.push({ no: 1, x: 0, y: 1.5, w: 1.2, kind, at: 0, push: 0, gone: 0 }); Q.clouds = Q.clouds.filter(c => c.no < 1 || c.kind === kind && c.y === 1.5); Q.from = { x: 0, y: 99 }; Q.cells = []; Object.assign(Q, { y: 2, vy: -1 }); return { g, Q, c: Q.clouds[1] }; }, run = (g, n) => { while (n--) g.update(1 / 60, []); };
+  const a = make('ince'); run(a.g, 20); assert.ok(a.c.gone > 0); assert.equal(a.g.score, 1); assert.equal(a.Q.last.no, 0); const b = make('yay'); run(b.g, 14); assert.ok(b.Q.vy > Hopper.JUMP); const c = make('bulut'); c.Q.storms.push({ x: 0, y: 3, amp: 0, v: 1, at: 0 }); run(c.g, 5); assert.equal(c.g.lives, 2); assert.ok(c.Q.lift > 0); run(c.g, 90); assert.equal(c.g.lives, 2, 'dönüşte kısa süre korunur');
+});
+test('yaylı robot: ekran dönünce oyun sürer, on dilde yazıları vardır', async () => {
+  const g = seeded(3, () => hopperBot('klasik', 'yer', { stop: g => g.t > 12 })), t = g.turned(720, 1280, {}); assert.equal(t.hopper_.y, g.hopper_.y); assert.equal(t.score, g.score);
+  for (const l of LANGS) { const o = (await import(`../src/i18n/diller/${l}.js`)).default; assert.deepEqual(Object.keys(o.play.versions.hopper), Object.keys(Hopper.RULES), l); assert.ok(o.play.hopperRush && o.play.hopperCalm && o.play.touch.hopper && o.games.hopper); }
 });
 
 // --- Misket Dörtlüsü ---
