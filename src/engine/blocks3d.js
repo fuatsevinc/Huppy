@@ -16,7 +16,7 @@ class Blocks extends Tiles {
     if (this.n === n) return; super.dress({ n, a: n, b: n }); const C = this.C; this.s.remove(this.kit); this.kit.geometry.dispose(); this.kit.dispose(); this.high = C * .52;
     const m = this.kit = new InstancedMesh(new RoundedBoxGeometry(C * .93, this.high, C * .93, 4, C * .09), this.coat, MAX); m.castShadow = m.receiveShadow = true; m.frustumCulled = false; m.instanceMatrix.setUsage(DynamicDrawUsage); this.s.add(m);
     // Parçanın konacağı yerler ve dolacak sıranın ışığı
-    this.ghost?.removeFromParent(); this.ghost = new InstancedMesh(new PlaneGeometry(C * .9, C * .9).rotateX(FLAT), new MeshBasicMaterial({ transparent: true, depthWrite: false, toneMapped: false }), 12); this.ghost.frustumCulled = false; this.ghost.renderOrder = 1; this.s.add(this.ghost);
+    this.ghost?.removeFromParent(); this.ghost = new InstancedMesh(new PlaneGeometry(C * .9, C * .9).rotateX(FLAT), new MeshBasicMaterial({ transparent: true, depthWrite: false, toneMapped: false }), 64); this.ghost.frustumCulled = false; this.ghost.renderOrder = 1; this.s.add(this.ghost);
     this.masks();
   }
   // Blokların üstündeki işaretler; sonuncusu pildir.
@@ -37,11 +37,11 @@ class Blocks extends Tiles {
     for (const f of Q.fly) { const p = this.cell(f.i), u = clamp(f.t / .8, 0, 1), e = u * u; if (f.t < 0) { put(f.c, f.pil, p.x, -.05, p.z, 1, .5); continue; } const b = this.home, go = f.pil && this.bot.root.visible; put(f.c, f.pil, go ? p.x + (b.x - p.x) * e : p.x, Math.sin(u * Math.PI * (go ? 1 : .62)) * (go ? 4 : 2.6), go ? p.z + (b.z - p.z) * e : p.z, go ? 1 - e * .6 : 1 - u ** 3, .45 * (1 - u), go ? 0 : u * 3, u * 2.4); }
     // Parçalar: tepside küçük durur, tutulunca büyür ve havaya kalkar.
     for (const m of Q.hand) {
-      if (m.gone) { this.size3.delete(m); continue; } const on = m === held && up, h = this.tray3(m.slot), small = Math.min(this.gap * .92 / Math.max(3, m.w, m.h) / C, .8), s = this.size3.get(m) || { k: .01, y: 0 }, f = 1 - Math.exp(-dt * 15), tip = Q.tip?.m === m; s.k += ((on ? 1 : m === held ? small * 1.1 : small) - s.k) * f; s.y += ((on ? high * 1.5 : m === held ? .7 : 0) - s.y) * f; this.size3.set(m, s);
-      const far = Math.hypot(m.x - m.hx, m.y - m.hy) > 2, p = far ? this.aim(m.x, m.y - (on ? lift : 0), high * .5 + s.y) : h, y = (far ? 0 : -.18) + s.y; for (const [r, c] of m.cells) put(m.c, false, p.x + (c - (m.w - 1) / 2) * C * s.k, y, p.z + (r - (m.h - 1) / 2) * C * s.k, s.k, tip ? .4 * beat : 0);
+      if (m.gone) { this.size3.delete(m); continue; } const on = m === held && up, h = this.tray3(m.slot), small = Math.min(this.gap * .92 / Math.max(3, m.w, m.h) / C, .8), s = this.size3.get(m) || { k: .01, y: 0 }, f = 1 - Math.exp(-dt * 15), tip = Q.tip?.m === m; s.k += ((on ? 1 : m === held ? small * 1.18 : small) - s.k) * f; s.y += ((on ? high * 1.5 : m === held ? 1 : 0) - s.y) * f; this.size3.set(m, s);
+      const far = Math.hypot(m.x - m.hx, m.y - m.hy) > 2, p = far ? this.aim(m.x, m.y - (on ? lift : 0), high * .5 + s.y) : h, y = (far ? 0 : -.18) + s.y; for (const [r, c] of m.cells) put(m.c, false, p.x + (c - (m.w - 1) / 2) * C * s.k, y, p.z + (r - (m.h - 1) / 2) * C * s.k, s.k, tip ? .4 * beat : m === held && !on ? .12 + .3 * beat : 0);
     } for (const m of this.size3.keys()) if (!Q.hand.includes(m)) this.size3.delete(m);
     kit.count = all; kit.instanceMatrix.needsUpdate = true; if (kit.instanceColor) kit.instanceColor.needsUpdate = true; this.faces.forEach((f, i) => { f.count = count[i]; f.instanceMatrix.needsUpdate = true; });
-    const G = this.ghost, at = !done && (Q.over_?.at || Q.tip?.at) || []; G.count = at.length; G.material.color.set(Q.over_ ? '#4dff7c' : '#ffe200'); G.material.opacity = Q.over_ ? .85 : .5 + .4 * beat; at.forEach((i, k) => { const p = this.cell(i); o.position.set(p.x, .01, p.z); o.rotation.set(0, 0, 0); o.scale.setScalar(1); o.updateMatrix(); G.setMatrixAt(k, o.matrix); }); G.instanceMatrix.needsUpdate = true;
+    const G = this.ghost, at = !done && (Q.over_?.at || Q.tip?.at || Q.fits) || [], soft = !Q.over_ && !Q.tip; G.count = at.length; G.material.color.set(Q.tip && !Q.over_ ? '#ffe200' : '#4dff7c'); G.material.opacity = Q.over_ ? .85 : soft ? .28 + .22 * beat : .5 + .4 * beat; at.forEach((i, k) => { const p = this.cell(i); o.position.set(p.x, .01, p.z); o.rotation.set(0, 0, 0); o.scale.setScalar(1); o.updateMatrix(); G.setMatrixAt(k, o.matrix); }); G.instanceMatrix.needsUpdate = true;
     this.spots.forEach(m => { m.visible = false; }); this.bob(Q, held, t, done); this.sway(t); this.r.render(this.s, this.cam); return this.r.domElement;
   }
   // Maskot parçaya bakar, sıra dolunca sevinir, yer açarken kollarını uzatır.

@@ -115,12 +115,14 @@ Object.assign(Game.prototype, {
       if (q) { this.blocksPut(m, q); if (Q.phase !== 'oyna') return; } else if (this.blocksOver(at, P)) { Q.no = 0; this.say('miss', .4); if (tap) this.chosen = m; }
     }
     const m = this.blocksHeld(), up = m && this.grips.has(m); Q.over_ = up ? this.blocksNear(m, { x: m.x, y: m.y - this.blocksLift(m, P) }, P) : null; Q.will = Q.over_ ? (() => { const B = [...Q.B]; for (const i of Q.over_.at) B[i] = 9; return new Set(fullLines(B, Q.L.n).flat()); })() : null;
+    // Dokunarak seçilen parçanın sığdığı bütün kareler yanar.
+    Q.fits = m && !up ? [...new Set(places(Q.B, Q.L.n, m).flatMap(q => q.at))] : null;
     Q.idle = this.grips.size ? 0 : Q.idle + dt; if (Q.idle > Q.L.hint && !Q.tip) { const b = best(Q.B, Q.L.n, this.blocksHand()); Q.tip = b && { m: b.p, at: b.at }; }
   },
   blocksHeld() { const h = this.blocksHand(); return h.find(m => this.carried(m)) || (h.includes(this.chosen) ? this.chosen : null); },
   blocksWord() {
     const Q = this.blocks_, w = T.blocksWords; if (Q.phase === 'son') return w[6]; if (Q.phase === 'yer' || Q.helped < 1.6) return w[5]; if (Q.phase === 'bitti') return w[Q.L.pils && Q.round < Q.L.pils.length - 1 ? 7 : 8];
-    if (Q.no < 1.8) return w[4]; if (Q.won < 1.8) return Q.many > 1 ? w[3].replace('{n}', Q.many) : w[2]; if (Q.tip) return w[10]; if (this.blocksHeld()) return w[9]; return Q.L.pils && !Q.lines && Q.t > 5 ? w[11] : w[this.touch ? 1 : 0];
+    if (Q.no < 1.8) return w[4]; if (Q.won < 1.8) return Q.many > 1 ? w[3].replace('{n}', Q.many) : w[2]; if (Q.tip) return w[10]; const m = this.blocksHeld(); if (m) return w[this.grips?.has(m) ? 9 : 12]; return Q.L.pils && !Q.lines && Q.t > 5 ? w[11] : w[this.touch ? 1 : 0];
   },
   blocksCount() { const Q = this.blocks_; return Q.goal ? `${Math.min(Q.count, Q.goal)}/${Q.goal}` : ''; },
 
@@ -134,8 +136,8 @@ Object.assign(Game.prototype, {
   // Sahne açılamazsa düz çizim.
   blocksFlat(x, Q, P, t, cam, held) {
     const { W, H } = this, { n, s } = P; x.save(); x.globalAlpha *= cam ? .35 : 1; const g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#2f6f8a'); g.addColorStop(1, '#2f7a45'); x.fillStyle = g; x.fillRect(0, 0, W, H); x.restore();
-    x.save(); x.globalAlpha *= cam ? .8 : 1; x.beginPath(); x.roundRect(P.x - s * .15, P.y - s * .15, P.w + s * .3, P.w + s * .3, s * .2); x.fillStyle = '#54301a'; x.fill(); const ghost = Q.over_?.at || Q.tip?.at || [];
-    Q.B.forEach((v, i) => { const X = P.x + (i % n + .5) * s, Y = P.y + ((i / n | 0) + .5) * s; x.fillStyle = ghost.includes(i) ? Q.over_ ? '#4dff7c' : '#ffe14d' : '#c99a5e'; x.fillRect(X - s * .47, Y - s * .47, s * .94, s * .94); if (v) drawBlock(x, X, Y, s, v - 1, Q.pil.has(i)); if (v && Q.will?.has(i)) { x.fillStyle = '#ffffff70'; x.fillRect(X - s * .47, Y - s * .47, s * .94, s * .94); } });
+    x.save(); x.globalAlpha *= cam ? .8 : 1; x.beginPath(); x.roundRect(P.x - s * .15, P.y - s * .15, P.w + s * .3, P.w + s * .3, s * .2); x.fillStyle = '#54301a'; x.fill(); const ghost = Q.over_?.at || Q.tip?.at || [], fits = ghost.length ? [] : Q.fits || [];
+    Q.B.forEach((v, i) => { const X = P.x + (i % n + .5) * s, Y = P.y + ((i / n | 0) + .5) * s; x.fillStyle = ghost.includes(i) ? Q.over_ ? '#4dff7c' : '#ffe14d' : fits.includes(i) ? '#8fd07c' : '#c99a5e'; x.fillRect(X - s * .47, Y - s * .47, s * .94, s * .94); if (v) drawBlock(x, X, Y, s, v - 1, Q.pil.has(i)); if (v && Q.will?.has(i)) { x.fillStyle = '#ffffff70'; x.fillRect(X - s * .47, Y - s * .47, s * .94, s * .94); } });
     for (const f of Q.fly) { const p = this.blocksAt(f.i, P), k = 1 - Math.max(0, f.t) / .9; drawBlock(x, p.x, p.y - (1 - k) * s, s * k, f.c, f.pil); }
     for (const m of this.blocksHand()) { const on = this.grips?.has(m), q = on ? s : Math.min(P.tray.g * .92 / Math.max(3, m.w, m.h), s * .8) * (m === held ? 1.12 : 1), Y = m.y - (on ? this.blocksLift(m, P) : 0); for (const [r, c] of m.cells) drawBlock(x, m.x + (c - (m.w - 1) / 2) * q, Y + (r - (m.h - 1) / 2) * q, q, m.c); } x.restore();
   },
