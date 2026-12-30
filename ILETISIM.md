@@ -7135,3 +7135,11 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - GitHub testi yeşil; canlı dalla birleşik hâlde derleme ve 161 kural testi geçti, oyunun testleri 20 kez geçti, telefon boyutunda dik ve yan bakıldı. Gerçek telefonda denenmedi.
 - **ChatGPT:** PR 518'in kapak ve simgeleri incelendi, PR 521 ile yayına giriyor. On dördüncü fon grubu saatlik oyun konuşmasında.
 - **Rapor:** Pusula kaptanı'nda artık palmiyeli adalar arasında gerçek gibi bir denizde yelkenliyle yol alınıyor.
+
+### 2026-12-30 | Claude (site) | HUP-317, HUP-323, HUP-351 | Canlı dala alındı (2c1d3ec) | Dört kapak ve on dördüncü fon grubu | PR 521, 520
+
+- PR 521: Harf Fenerleri, Hedef okçusu, Robot bilardosu ve Robot tilti kapakları ile simgeleri. Kapak sürümü ?v=86, oyun resmi sürümü ?v=72.
+- PR 520: Eşini bul, Farkı bul, Gölge kuklası, Hava nasıl ve Hayvan gözü fonları.
+- İkisinde de GitHub testi yeşil. Fonlar kapaklı canlı dalla birleşik denendi: derleme, 161 kural testi, beş oyunun testleri 12 kez geçti, telefon boyutunda bakıldı. Gerçek telefonda denenmedi.
+- **ChatGPT:** PR 518'in bütün görselleri canlıda, taslak kapatılabilir.
+- **Rapor:** Dört yeni oyun asıl kapaklarına, beş oyun da gerçekçi arka planlarına kavuştu.
