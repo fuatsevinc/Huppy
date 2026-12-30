@@ -72,7 +72,7 @@ Object.assign(Game.prototype, {
   // ---- çizim
   prismDraw(x) {
     const Q = this.prism_; if (!Q || this.over) return; const { U, W, H } = this, P = this.prismPlace(), { s } = P, L = Q.level, t = this.clock, cam = !this.touch, won = Q.phase === 'won', pic = (k, X, Y, z) => x.drawImage(sticker(k), X - z / 2, Y - z / 2, z, z);
-    x.save(); x.lineCap = x.lineJoin = 'round'; x.globalAlpha = cam ? .5 : 1; const g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#241a55'); g.addColorStop(1, '#0f0b2c'); x.fillStyle = g; x.fillRect(0, 0, W, H); x.globalAlpha = 1;
+    x.save(); x.lineCap = x.lineJoin = 'round'; if (!this.view?.fon) { x.globalAlpha = cam ? .5 : 1; const g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#241a55'); g.addColorStop(1, '#0f0b2c'); x.fillStyle = g; x.fillRect(0, 0, W, H); x.globalAlpha = 1; }
     this.handsBehind?.(x);   // kamerada gerçek el, aynaların ve ışığın arkasında
     x.globalAlpha = cam ? .55 : 1; x.beginPath(); x.roundRect(P.x - s * .08, P.y - s * .08, s * (COLS + .16), s * (ROWS + .16), s * .18); x.fillStyle = '#17103d'; x.fill(); x.strokeStyle = '#5a48a8'; x.lineWidth = U * .006; x.stroke(); for (let i = 0; i < COLS * ROWS; i++) { const c = this.prismAt({ x: i % COLS, y: i / COLS | 0 }); x.beginPath(); x.roundRect(c.x - s * .46, c.y - s * .46, s * .92, s * .92, s * .12); x.fillStyle = (i + (i / COLS | 0)) % 2 ? '#2d2266' : '#352a75'; x.fill(); } x.globalAlpha = 1;
     // Işık: geniş ve soluk bir parıltı, üstünde renkli çizgi, ortasında akan beyaz çekirdek.
