@@ -1,4 +1,4 @@
-# Deniz kaplumbağasının su altı dünyası: denizanası, deniz otu, naylon poşet, mercan kayası, alçak resif, mercan kümeleri, köpekbalığı, su halkası; yunusunkiler: kalamar, deniz süngeri, kum tepesi, sardalya. Kullanım: python3 deniz.py ad çıktı.png [kare]
+# Deniz kaplumbağasının su altı dünyası: denizanası, deniz otu, naylon poşet, mercan kayası, alçak resif, mercan kümeleri, köpekbalığı, su halkası; yunusunkiler: kalamar, deniz süngeri, kum tepesi, sardalya; ahtapotunkiler: yengeç, midye. Kullanım: python3 deniz.py ad çıktı.png [kare]
 import sys
 from kit import *
 import kaplumbaga
@@ -90,5 +90,21 @@ def sardine():   # gümüş sardalya, yandan
     def fin(a, e, z, m): v, f, n = surface([bone(A(a) + (A(e) - A(a)) * k, A(a) + (A(z) - A(a)) * k, .012, .007, (1, 1, 1), k=.012) for k in np.linspace(.05, 1, 16)], .009); v[:, 1] *= .5; k = (.75 + .25 * np.sin(np.arctan2(v[:, 2] - a[2], v[:, 0] - a[0]) * 46))[:, None]; mesh('yuz', v, f, A([.30, .36, .38]) * k * m, s)
     fin((.78, 0, .02), (1.16, 0, .30), (.98, 0, .04), 1); fin((.78, 0, .02), (1.16, 0, -.26), (.98, 0, .0), 1); fin((-.12, 0, .20), (.06, 0, .40), (.20, 0, .20), 1); fin((.34, 0, -.13), (.46, 0, -.25), (.60, 0, -.09), 1.2); fin((-.56, -.09, -.08), (-.32, -.14, -.22), (-.34, -.12, -.10), 1.2)
     sphere((-.83, -.058, .035), .046, plain((.80, .78, .62), .1), (1, .5, 1)); sphere((-.835, -.078, .035), .027, plain((.004, .004, .006), .04), (1, .5, 1)); camera((-.7, -6, .5), (.06, 0, .03), 22)
-ALL = {'denizanasi': jelly, 'denizotu': grass, 'poset': bag, 'mercan': boulder, 'resif': reef, 'mercanlar': clumps, 'kopekbaligi': shark, 'halka': ring, 'kalamar': squid, 'sunger': sponge, 'kumtepe': dune, 'sardalya': sardine}
+def crab():   # turuncu kırmızı yengeç, önden
+    lit(560, 420); s = painted(.36, sss=.06, bump=.18, scale=40); hi, lo, pale = A([.62, .13, .045]), A([.26, .030, .018]), A([.80, .52, .34])
+    def tint(v, k=0): n = np.clip(.5 + .5 * noise(v, 13), 0, 1)[:, None]; return np.clip((hi * n + lo * (1 - n)) * (1 - k) + pale * k, 0, 1)
+    v, f, n = surface([ball((0, 0, .12), (.56, .40, .20), (1, 1, 1), k=.1), ball((0, .06, .20), (.42, .30, .18), (1, 1, 1), k=.1)] + [ball((d * (.20 + .11 * i), -.33 + .05 * i * i, .17), .045, (1, 1, 1), k=.03) for d in (-1, 1) for i in range(4)], .018); mesh('kabuk', v, f, tint(v, np.clip(.02 - v[:, 2:], 0, .1) * 6), s)
+    for d in (-1, 1):
+        sphere((d * .13, -.40, .36), .058, plain((.006, .006, .008), .04)); v, f, n = surface([bone((d * .12, -.34, .20), (d * .13, -.39, .33), .030, .036, (1, 1, 1))], .010); mesh('sap', v, f, tint(v), s)
+        for i in range(4): a = -.35 + i * .42; k = A([d * (.52 + .20), .02 + .30 * a, .34 - .03 * i]); e = A([d * (.98 - .05 * i), .02 + .62 * a, -.16]); v, f, n = surface([bone((d * .44, .18 * a, .10), k, .060, .050, (1, 1, 1), k=.03), bone(k, (k + e) / 2 + A([d * .06, 0, .04]), .048, .036, (1, 1, 1), k=.03), bone((k + e) / 2 + A([d * .06, 0, .04]), e, .034, .008, (1, 1, 1), k=.02)], .012); mesh('bacak', v, f, tint(v), s)
+        w = A([d * .74, -.44, .26]); v, f, n = surface([bone((d * .42, -.22, .12), (d * .66, -.34, .10), .075, .070, (1, 1, 1), k=.04), bone((d * .66, -.34, .10), w, .070, .080, (1, 1, 1), k=.04), ball(w + A([d * -.02, -.05, .12]), (.125, .10, .15), (1, 1, 1), k=.06), bone(w + A([d * .05, -.06, .20]), w + A([d * -.05, -.10, .44]), .070, .016, (1, 1, 1), k=.03), bone(w + A([d * -.09, -.06, .20]), w + A([d * -.13, -.10, .39]), .045, .014, (1, 1, 1), k=.02)], .013); mesh('kiskac', v, f, tint(v, np.clip((v[:, 2:] - .52) * 5, 0, 1)), s)
+    camera((0, -5.6, 1.9), (0, 0, .16), 22)
+def mussel():   # aralık duran midye, içi sedefli
+    lit(460, 380)
+    def half(top, seed):
+        u = np.linspace(0, 1, 46); a = np.linspace(-1.38, 1.38, 90); U, T = np.meshgrid(u, a, indexing='ij'); R = U * (1 + .025 * np.cos(T * 26) * U); X = np.sin(T) * R * .80; Y = -np.cos(T) * R * .92 + .42; H = .30 * np.sqrt(np.clip(1 - (U * 2 - 1) ** 2, 0, 1)) * (1 - .15 * U) + .010 * np.cos(T * 26) * U; g = np.random.default_rng(seed); ring = .5 + .5 * np.sin(U * 34 + .6 * np.sin(T * 5)); ray = .5 + .5 * np.cos(T * 26); c = A([.44, .27, .17])[None] * (.55 + .5 * ring.ravel()[:, None]) + A([.34, .26, .20])[None] * (.35 * ray.ravel()[:, None]); inn = np.tile([.80, .70, .74], (U.size, 1)) * (1 - .18 * U.ravel()[:, None]); n = len(a); f = [(i * n + j, (i + 1) * n + j, (i + 1) * n + j + 1, i * n + j + 1) for i in range(len(u) - 1) for j in range(n - 1)]; q = math.radians(36 if top else -4); out = []
+        for z, col, rough in ((H, c, .5), (H - .035, inn, .16)):
+            Z = z if top else -z; v = np.stack([X, .42 + (Y - .42) * math.cos(q) + Z * math.sin(q) * (1 if top else 1), -(Y - .42) * math.sin(q) + Z * math.cos(q)], -1).reshape(-1, 3); mesh('yari', v, f, np.clip(col, 0, 1), painted(rough, bump=.15 if rough > .3 else 0, scale=30))
+    half(True, 1); half(False, 2); v, f, n = surface([ball((0, .02, .04), (.46, .34, .10), (1, 1, 1), k=.08), ball((.10, -.12, .09), (.26, .18, .09), (1, 1, 1), k=.08)], .016); mesh('ic', v, f, np.tile([.86, .50, .28], (len(v), 1)) * (.85 + .15 * noise(v, 14)[:, None]), painted(.2, sss=.3)); camera((1.2, -5.2, 1.5), (0, 0, .14), 21)
+ALL = {'denizanasi': jelly, 'denizotu': grass, 'poset': bag, 'mercan': boulder, 'resif': reef, 'mercanlar': clumps, 'kopekbaligi': shark, 'halka': ring, 'kalamar': squid, 'sunger': sponge, 'kumtepe': dune, 'sardalya': sardine, 'yengec': crab, 'midye': mussel}
 if __name__ == '__main__': ALL[sys.argv[1]](); render(sys.argv[2])
