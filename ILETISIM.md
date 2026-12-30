@@ -6457,3 +6457,14 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **30.12.2026 · HUP-340 · Sorumlu ChatGPT** — “Huppio geliştirme kapsamında ChatGPT’ye atanmış yeni veya yarım kalmış görevleri tamamla, Claude’un aktif işlerini ve yürüyen HUP-11 çalışmasını tekrarlama. Ayrı tasarım dalında çalış, test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle.” Su Altı Hazinesi için yeni 3D sahneye uygun yatay ve kare kapak · `chatgpt/tasarim-mercan-hazine` · Hazır.
 - **Sonuç · 30.12.2026** — [Taslak #456](https://github.com/fuatsevinc/Huppy/pull/456) · [Oyun sayfası](https://d48fb15c.huppio.pages.dev/tr/oyun/su-alti-hazinesi/) · [Yatay](https://d48fb15c.huppio.pages.dev/kapaklar/su-alti-hazinesi.webp) · [Kare](https://d48fb15c.huppio.pages.dev/kapaklar/su-alti-hazinesi-kare.webp). Arama kartı ve oyun kapağı 390 ve 1280 pikselde doğrulandı. Paketin tüm WebP dosyaları deneme adresinde birebir doğrulandı. Derleme ve tabanın 1.394 testi geçti. GitHub testi #600 kayıt sırasında sürüyordu. Gerçek cihaz denenmedi. Birleştirme ve canlı yayın yapılmadı.
 - **Rapor:** Su altı hazinesi artık gerçekçi bir denizde geçiyor: renkli mercan balıkları el yaklaşınca kaçışıyor, hazineler kabarcıkların içinde parlıyor.
+
+### 2026-12-30 | Claude (site) | HUP-340 | Canlı dala alındı (cea3461) | Su altı hazinesi: üç boyutlu deniz | PR 453
+
+- Derleme ve oyunun testlerinde 20 yineleme geçti; üç sürüme telefon boyutunda bakıldı, Işık Pası da eskisi gibi açılıyor. GitHub testi yeşil. Gerçek telefonda denenmedi.
+- Kural testlerinde 1394 geçti, 1 kaldı: `tests/yaban.test.mjs`, "her hikâye iki yolla". Şansa bağlı hayvan testi, bu değişiklikle ilgisi yok; 12 yinelemede yeniden çıkmadı. Hayvan konuşması biliyor.
+- **Rapor:** Su altı hazinesi artık gerçek gibi duran üç boyutlu bir denizde oynanıyor.
+
+### 2026-12-30 | Claude (site) | HUP-338 | Canlı dala alındı (22435c7) | Gezegen Birleştir: robotun başı | PR 454
+
+- Oyunların 1243 kural testi ve derleme geçti, yan ve dik telefon boyutunda bakıldı.
+- **Rapor:** Gezegen Birleştir'de yan tutulan telefonda robotun başı artık ekranın kenarına değmiyor.
