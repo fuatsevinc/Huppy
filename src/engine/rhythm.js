@@ -40,7 +40,7 @@ Object.assign(Game.prototype, {
     // Kamerada el yumulunca zıplar.
     if (!this.touch) { const l = hands.filter(h => !h.lost), h = l.find(h => h.id === Q.hand) || l[0]; Q.hand = h?.id ?? null; const k = h ? curled(h.l) : 9; Q.fist = Q.fist ? k < 1.42 : k < 1.24; if (Q.fist && !Q.was) this.rhythmTap(); Q.was = Q.fist; }
     // Oyunun vuruşu duyulan müziğe uyar: başta hemen, sonra gözle görülmeyecek kadar yavaş.
-    let step = dt * BPM * this.pace / 60; const ear = this.sound?.heard?.('ritim', this.pace); if (ear != null && Number.isFinite(ear)) { let e = ((ear / 2 - Q.b) % 4 + 6) % 4 - 2; if (!Q.sync) { Q.sync = true; if (Q.b < 1) { Q.b += e; Q.q = Q.b / Q.span; e = 0; } } step += clamp(e * 2.5, -.35, .35) * dt; } step = Math.max(0, step);
+    let step = dt * BPM * this.pace / 60; const ear = this.sound?.heard?.('ritim', this.pace); if (ear != null && Number.isFinite(ear)) { let e = ((ear / 2 - Q.b) % 4 + 6) % 4 - 2; if (!Q.sync) { Q.sync = true; if (Q.b < 1) { Q.b += e; Q.q = Q.b / Q.span; e = step = 0; } } step += clamp(e * 2.5, -.35, .35) * dt; } step = Math.max(0, step);
     if (dead) step *= clamp((this.ending - .6) / .8, 0, 1); const beat = Math.floor(Q.b); Q.b += step; if (Math.floor(Q.b) !== beat) Q.glow = 1; const all = step / Q.span; Q.inv = Math.max(0, Q.inv - all); this.rhythmGrow(Q, R);
     for (let left = all; left > 1e-9; left -= .02) this.rhythmStep(Q, R, Math.min(.02, left), dead); if (!Q.up) Q.run += all * Q.wide;
   },

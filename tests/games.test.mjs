@@ -47,6 +47,7 @@ import * as Climber from '../src/engine/climber.js';
 import * as Meteor from '../src/engine/meteor.js';
 import * as Swing from '../src/engine/swing.js';
 import * as Jet from '../src/engine/jetpack.js';
+import * as Beat from '../src/engine/rhythm.js';
 import { BIRDS, Land, project } from '../src/engine/flight.js';
 import { codeOf as depotCode, DEPOT, FIRST as FIRST_DEPOT, GOODS, newOrder as depotOrder } from '../src/engine/depot.js';
 import { keyOf as chessKey, legal as chessLegal, make as chessMake, robotMove as chessRobot, start as chessStart, verdict as chessEnd } from '../src/engine/chess-rules.js';
@@ -5203,4 +5204,35 @@ test('roket çantası: çarpan can kaybeder, kalkan korur, sakin sürüm bitmez,
 test('roket çantası: ekran dönünce oyun sürer, on dilde yazıları vardır', async () => {
   const g = seeded(3, () => jetBot('klasik', 'dokun', { stop: g => g.t > 9 })), t = g.turned(720, 1280, {}); assert.equal(t.jetpack_.d, g.jetpack_.d); assert.equal(t.score, g.score);
   for (const l of LANGS) { const o = (await import(`../src/i18n/diller/${l}.js`)).default; assert.deepEqual(Object.keys(o.play.versions.jetpack), Object.keys(Jet.RULES), l); assert.ok(o.play.jetpackRush && o.play.jetpackCalm && o.play.touch.jetpack && o.games.jetpack); }
+});
+
+// Ritim zıplayışı: yapay oyuncu engelin adımında dokunur; err saniye olarak en çok sapması, by oynama biçimi.
+const beatBot = (mode, by = 'dokun', { W = 1280, H = 720, err = .05, idle = false, secs = 600, sound = null, stop = () => false } = {}) => {
+  const g = new Game('rhythm', W, H, sound, { touch: by !== 'el', mode }), t = new Touch(); g.wait = 0; let last = -9, aim = null, shut = 0;
+  for (let i = 0; i < secs * 60 && !g.over && !stop(g); i++) {
+    const Q = g.rhythm_; let hit = false; if (Q && !idle) for (const k of [Math.floor(Q.q + .5), Math.floor(Q.q + .5) + 1]) { if (k <= last || !Q.items.some(o => o.n === k && o.kind !== 'davul') || Q.items.some(o => o.n === k && o.kind === 'davul')) continue; aim ??= k + (Math.random() + Math.random() - 1) * err / (60 / Beat.BPM * Q.span / (g.pace || 1)); if (Q.q >= aim) { hit = true; last = k; aim = null; } break; }
+    if (by === 'el') { if (hit) shut = 14; g.update(1 / 60, [fistHand(shut-- > 0, W, H)]); continue; } if (hit) { if (by === 'tuş') t.key(' ', true, g); else t.press(1, W / 2, H / 2); } g.update(1 / 60, t.hands(g, 1 / 60)); if (hit) { if (by === 'tuş') t.key(' ', false, g); else t.release(1); }
+  }
+  return g;
+};
+test('ritim zıplayışı: vuruşta zıplayan hiçbir engele çarpmaz, her bölüm geçilir', () => {
+  for (const s of [3, 6]) { const g = seeded(s, () => beatBot('klasik', 'dokun', { err: 0, secs: 180 })); assert.ok(!g.over && g.lives === 3, `${s}: ${g.lives}`); assert.ok(g.rhythm_.q > 280); }
+  for (const p of Beat.PARTS.flat()) { assert.equal(p.length, 8, p); assert.match(p, /[.=]$|k\.$|kk$/); const l = Beat.lay(p, 8); assert.ok(l.every(o => o.q >= 8 && (o.to ?? o.q) <= 16), p); for (const b of l.filter(o => o.kind === 'kutu')) assert.ok(b.to > b.q + .5, p); }
+});
+test('ritim zıplayışı: iyi oynayan yıldız alır, duranın oyunu biter', () => {
+  for (const s of [2, 5, 8]) { const g = seeded(s, () => beatBot('klasik', 'dokun', { err: .14 })); assert.ok(g.over, 'müzik hızlanır, oyun biter'); assert.ok(g.score >= g.stars[0], `${s}: ${g.score}`); const none = seeded(s, () => beatBot('klasik', 'dokun', { idle: true })); assert.ok(none.over); assert.ok(none.score < none.stars[0], none.score); }
+  for (const by of ['dokun', 'el']) for (const mode of ['sure', 'sakin']) { const none = seeded(4, () => beatBot(mode, by, { idle: true })), g = seeded(4, () => beatBot(mode, by)); assert.ok(none.over && none.score < none.stars[0], `${mode} ${by}: ${none.score}`); assert.ok(g.score >= g.stars[0], `${mode} ${by}: ${g.score}`); }
+});
+test('ritim zıplayışı: elle, dokunarak ve tuşla, iki ekran yönünde oynanır', () => {
+  let s = 91; for (const by of ['el', 'dokun', 'tuş']) for (const [W, H] of [[1280, 720], [720, 1280]]) for (const mode of Object.keys(Beat.RULES)) { const g = seeded(s++, () => beatBot(mode, by, { W, H, secs: 40, err: .04 })); assert.ok(g.score >= 12, `${mode} ${by} ${W}: ${g.score}`); assert.ok(g.lives >= 3 || g.def.lives === 0, `${mode} ${by}`); for (const k of ['q', 'b', 'y', 'vy']) assert.ok(Number.isFinite(g.rhythm_[k]), k); }
+});
+test('ritim zıplayışı: oyun duyulan müziğe uyar, müzik yoksa kendi vuruşuyla yürür', () => {
+  // Müzik oyundan 1,3 vuruş ileride başlar ve her karede kendi saatiyle ilerler.
+  let at = 1.3 * 2; const g = new Game('rhythm', 1280, 720, null, { touch: true, mode: 'sakin' }); g.wait = 0; g.sound = { heard: (name, pace) => { assert.equal(name, 'ritim'); return at += Beat.BPM * pace / 60 / 60 * 2 * 1.004; } }; const off = () => { const e = ((at / 2 - g.rhythm_.b) % 1 + 1) % 1; return Math.min(e, 1 - e); };
+  g.update(1 / 60, []); assert.ok(off() < .03, off()); for (let i = 0; i < 1800; i++) g.update(1 / 60, []); assert.ok(off() < .05, off()); at += .8; for (let i = 0; i < 300; i++) g.update(1 / 60, []); assert.ok(off() < .05, 'kayan vuruş yeniden tutar');
+  const h = new Game('rhythm', 1280, 720, null, { touch: true, mode: 'sakin' }); h.wait = 0; for (let i = 0; i < 600; i++) h.update(1 / 60, []); assert.ok(Math.abs(h.rhythm_.b - 10 * Beat.BPM / 60) < .1);
+});
+test('ritim zıplayışı: ekran dönünce oyun sürer, on dilde yazıları vardır', async () => {
+  const g = seeded(3, () => beatBot('klasik', 'dokun', { stop: g => g.t > 9 })), t = g.turned(720, 1280, {}); assert.equal(t.rhythm_.q, g.rhythm_.q); assert.equal(t.score, g.score);
+  for (const l of LANGS) { const o = (await import(`../src/i18n/diller/${l}.js`)).default; assert.deepEqual(Object.keys(o.play.versions.rhythm), Object.keys(Beat.RULES), l); assert.ok(o.play.rhythmRush && o.play.rhythmCalm && o.play.touch.rhythm && o.games.rhythm); }
 });
