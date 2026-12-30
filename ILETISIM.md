@@ -5318,7 +5318,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 | B9 | Renkleri ayır | Sıvıları tüplere renk renk döker | canlıda (PR 460) |
 | B10 | Pil Salıncağı (çalışma adı) | Sarmaşıklara asılı pil sallanır, doğru anda koparılır, robotun yuvasına düşer. Ad on dilde özgün seçilir; çizimler ve bölümler bize özgü olur | yayında (HUP-343) |
 | B11 | Hortum Bahçesi | Aynı renkleri kesişmeden bağlar | yayında (HUP-347) |
-| B12 | Uykucu Kirpiler (ilk adı Saklı vidalar) | Yaprak yığınlarını tırmıklar, sayılara bakıp altında uyuyan kirpileri uyandırmadan bulur | yapılıyor (HUP-349) |
+| B12 | Uykucu Kirpiler (ilk adı Saklı vidalar) | Yaprak yığınlarını tırmıklar, sayılara bakıp altında uyuyan kirpileri uyandırmadan bulur | yayında (HUP-349) |
 | B13 | Gizli kelime | Renk ipuçlarıyla kelimeyi bulur | sırada |
 | B14 | Kelime avı | Harf tablosunda kelime arar | sırada |
 | B15 | Robot yapbozu | Resmi parçalardan kurar | sırada |
@@ -6898,9 +6898,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Sonbahar bahçesinde yaprak yığınlarının altında kirpiler uyuyor. Robot yığınları tırmıklar, çıkan sayı yanında kaç kirpi uyuduğunu söyler. Uyanan kirpi bir can götürür.
 - Bahçeler tahmin gerektirmeyecek biçimde üretilir: her adım sayılardan bulunabilir.
 - Yeni dosyalar: `src/engine/hogs.js`, `src/engine/hogs3d.js`. Ortak listelerdeki satırlar `hoses` kaydının hemen altına eklenir. Simge `uyuyan-kirpi`.
-- **Durum (30 Aralık 17:40 UTC):** Gönderildi, PR 500. `npm test` 1497/1497, derleme ve video testi geçti; üç ekran boyunda ve gerçek el fotoğrafıyla bakıldı. GitHub testi bekleniyor. Gerçek telefonda denenmedi.
+- **Durum (30 Aralık 17:40 UTC):** Gönderildi, PR 500. `npm test` 1497/1497, derleme ve video testi geçti; üç ekran boyunda ve gerçek el fotoğrafıyla bakıldı. GitHub testi yeşil, 30 Aralık 17:50 UTC'de canlıda, huppio.com'da açıldığına bakıldı. Gerçek telefonda denenmedi.
 - **ChatGPT'den beklenen:** Uykucu Kirpiler için yatay ve kare kapak ile saydam `uyuyan-kirpi` simgesi. Şimdikiler geçici.
-- **Rapor:** Yeni oyun Uykucu Kirpiler hazır: çocuk sayılara bakıp yaprakların altında uyuyan kirpileri uyandırmadan bahçeyi temizliyor.
+- **Rapor:** Yeni oyun Uykucu Kirpiler yayında: çocuk sayılara bakıp yaprakların altında uyuyan kirpileri uyandırmadan bahçeyi temizliyor.
 
 ### 2026-12-30 | Claude (site) | HUP-317 | Canlı dala alındı (319d9d8) | Yeni oyun Büyüyen damla | PR 497
 
