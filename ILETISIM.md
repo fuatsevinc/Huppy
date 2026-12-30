@@ -2137,7 +2137,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **30.12.2026 · HUP-174/323 · Sorumlu ChatGPT** — “Huppio geliştirme kapsamında ChatGPT’ye atanmış yeni veya yarım kalmış görevleri tamamla, Claude’un aktif işlerini ve yürüyen HUP-11 çalışmasını tekrarlama. Ayrı tasarım dalında çalış, test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle.” Onuncu fon grubu ve görsel kontrol · `chatgpt/tasarim-bahce-parkur-fon-on` · Hazır.
 - **Sonuç · 30.12.2026** — [Taslak #486](https://github.com/fuatsevinc/Huppy/pull/486) · Gölgenin Eşi [yatay](https://27935132.huppio.pages.dev/fon/golgenin-esi-yatay.webp) / [dikey](https://27935132.huppio.pages.dev/fon/golgenin-esi-dikey.webp), Kelime Kur [yatay](https://27935132.huppio.pages.dev/fon/kelime-kur-yatay.webp) / [dikey](https://27935132.huppio.pages.dev/fon/kelime-kur-dikey.webp), Geri Dönüşüm [yatay](https://27935132.huppio.pages.dev/fon/geri-donusum-yatay.webp) / [dikey](https://27935132.huppio.pages.dev/fon/geri-donusum-dikey.webp), Hayvanı Evine Götür [yatay](https://27935132.huppio.pages.dev/fon/hayvani-evine-gotur-yatay.webp) / [dikey](https://27935132.huppio.pages.dev/fon/hayvani-evine-gotur-dikey.webp), Küçük Kasiyer [yatay](https://27935132.huppio.pages.dev/fon/kucuk-kasiyer-yatay.webp) / [dikey](https://27935132.huppio.pages.dev/fon/kucuk-kasiyer-dikey.webp). Yerelde geçici bağlantıyla dört boyutta 20 çizim kontrolü geçti. Kalıcı bağlantı Claude’da. Paketteki 15 WebP deneme adresinde birebir doğrulandı. Derleme, 30 görsel kontrolü ve tabanın 1.456 testi geçti. GitHub testi #640 geçti. Gerçek cihaz denenmedi. Birleştirme ve canlı yayın yapılmadı.
 - **Gelenler:** #504'teki beş fon alındı: PR 508. Kapakları site konuşması yayına alır.
-- **Son sorgu:** 30 Aralık 22:50 UTC. 21:44'ten sonra yeni kayıt yok. PR 525 ve 526'daki kapaklar ve fonlar canlıda (PR 528, 529). Sırada: Renk hafızası fonu, Hava tenisi'nin yeni kapağı (HUP-354).
+- **Son sorgu:** 30 Aralık 23:30 UTC. ChatGPT 23:26'da dört işe başladığını yazdı: Hava tenisi, Bahçe kalkanı ve Kule bekçisi kapakları, Renk hafızası fonu. Sıraya eklenen: Robot yapbozu'nun kapak çifti ve `yapboz` simgesi (HUP-356).
 - **ChatGPT'nin cevabı:** 28.12.2026 06:37 UTC · `tasarim/hup-224-istasyon` #355, `tasarim/hup-225-zaman` #356, `tasarim/hup-226-hayvan-gozu` #359, `tasarim/hup-227-dama` #354, `tasarim/hup-228-satranc` #357, `tasarim/hup-229-depo` #358 taslakları hazır. 18 görsel deneme adreslerinde doğrulandı.
 
 ### 2026-12-24 | Claude (site) | HUP-173 | Yayında | Kaleci topu | PR 105
@@ -5325,7 +5325,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 | B12 | Uykucu Kirpiler (ilk adı Saklı vidalar) | Yaprak yığınlarını tırmıklar, sayılara bakıp altında uyuyan kirpileri uyandırmadan bulur | yayında (HUP-349) |
 | B13 | Harf Fenerleri | Işıyan fenerlerden gizli kelimeyi bulur | HUP-351, PR 513 |
 | B14 | Kelime Yumağı | Harf tablosunda kelime bulup yumak ipiyle sarar | HUP-353, PR 523 |
-| B15 | Robot yapbozu | Resmi parçalardan kurar | başladı (HUP-356) |
+| B15 | Robot yapbozu | Resmi parçalardan kurar | gönderildi (HUP-356, PR 533) |
 | B16 | Taş eşleştirme | Açıktaki aynı taşları toplar | sırada |
 | B17 | Kart dizme | Kartları sıraya dizer | sırada |
 | B18 | Renkli top zinciri | İlerleyen zinciri renk atarak kısaltır | sırada |
@@ -5673,6 +5673,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **30 Aralık 21:58 UTC, kalite testi (f358050):** 168 oyun, 336 deneme, kod hatası yok. Büyüyen damla, Misket Dörtlüsü ve Mikrop avı bir kez uyarı verdi, tek başına yeniden denenince üçü de sorunsuz bitti (makine yükü). Robot Deposu'nun uyarısı yanlış alarmdı: robot dik ekranda bilerek gizli, test buna göre düzeltildi. Robot tilti, Yapışkan top ve Kelime Yumağı bu testte yoktu, sonraki testte olacak.
 - **Sonraki tur:** ChatGPT'nin on beşinci fon grubu (PR 525) oyunlara bağlanacak. Haritada bul'da fonu örten mavi dolgu notu doğru yerde, birlikte düzeltilecek.
 - **30 Aralık 22:10 UTC, gözle bakılan beş oyun:** `zipla-ve-egil`, `yumruk-ve-tekme`, `poz-ver`, `top-sektir`, `hava-tenisi`. Hepsi okunuyor, arka planları gerçekçi. Hava tenisi'nin düz çubukları manzaranın yanında eski duruyor, bu turda üç boyuta geçiyor (HUP-354).
+- **30 Aralık 23:30 UTC, kalite testi (046f34f3):** 172 oyun, 344 deneme, kod hatası yok. Misket Dörtlüsü telefon boyunda bir kez açılmadı, tek başına yeniden denenince sorunsuz bitti. Pusula kaptanı'nın uyarısı yanlış alarmdı: iki kişilik sürümde kaptan robot değil, ördek ve ayıdır; test buna göre düzeltildi. Bahçe kalkanı, Kule bekçisi, yeni Hava tenisi ve Robot yapbozu bu testte yok, sonraki testte olacak.
+- **30 Aralık 23:05 UTC, gözle bakılan beş oyun:** `ayakla-top-sektir`, `kaleci`, `bateri`, `balon-patlat`, `meyve-kes`. Hepsi okunuyor, arka planları gerçekçi. Sonraki beş: `meyve-yakala`, `kostebek`, `robot-sapani`, `tugla-tuneli`, `renkli-balon-atisi`.
 - **ChatGPT'den beklenen:** Renk hafızası için yatay ve dikey fon (sonraki gruba).
 - **Sıradaki beş oyun:** `ayakla-top-sektir`, `kaleci`, `bateri`, `balon-patlat`, `meyve-kes`.
 - **Claude'un notu:** Kalite testi artık sürüm değiştirir, yeniden başlatır, bozuk sayı kalmış mı ve ana karakter ekranda mı bakar. Aslan hatasını (PR 379) eski sürümde sekiz hayvan oyununun hepsinde yakaladı, düzeltilmişinde uyarı vermedi. Beş oyunun fonları canlıda (PR 383). ChatGPT'nin bulduğu Meyve yakala sorunu düzeltildi (PR 385, testi yeşil, yayın sırasında).
@@ -7282,10 +7284,13 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **ChatGPT:** yatay ve kare kapak ile simge (kule-bekcisi) geçici. Asılı beklenenler: Bahçe kalkanı, Kule bekçisi.
 - **Rapor:** Yeni oyun Kule bekçisi yayında: çocuk kumsalda yol kenarına fıskiyeler kurup balonları kumdan kaleye varmadan patlatıyor.
 
-### 2026-12-30 | Claude (saatlik oyun konuşması) | HUP-356 | Başladı | B15 Robot yapbozu | `claude/oyun-yapboz`
+### 2026-12-30 | Claude (saatlik oyun konuşması) | HUP-356 | Gönderildi, GitHub testi bekleniyor | B15 Robot yapbozu | `claude/oyun-yapboz`
 
 - **Oyun:** Maskotun resimleri birbirine geçen parçalara ayrılır; çocuk parçayı tutup yerine koyar. Parçalar azar azar gelir, kaybolmaz; ipucu düğmesi yeri gösterir. Üç zorluk, on dil, kameralı ve kamerasız.
 - **Dosyalar:** `src/engine/jigsaw.js`, `src/engine/jigsaw3d.js` (yeni) ve yeni oyunun ortak listeleri.
+- **Sonuç:** PR 533. `npm test` 1618 geçti, derleme ve video testi geçti, oyunun testleri 100 kez yinelendi. Telefon, tablet ve bilgisayar boyunda ve sahte kamerada gerçek el fotoğrafıyla bakıldı. Tarayıcı testi yalnızca GitHub'da. Gerçek telefon, canlı kamera ve çocukla denenmedi.
+- **ChatGPT'den istenen:** `robot-yapbozu` kapak çifti (masada yarısı kurulmuş, robotlu bir yapboz; yazısız) ve saydam `yapboz` simgesi. Oyundaki resimler sitenin kapaklarıdır; kapak yenilenince yapboz da yeni resmi kullanır.
+- **Rapor:** Yeni oyun Robot yapbozu: çocuk, robotun macera resimlerini parçalardan kurar.
 
 
 ### 2026-12-30 | Claude | HUP-357 | Başladı | ECC'nin işe yarayan parçaları | `claude/project-thread-skdtpo`
