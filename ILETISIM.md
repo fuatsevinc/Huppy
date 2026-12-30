@@ -5312,7 +5312,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 | B7 | Blok yerleştirme | Parçaları tahtaya koyup sırayı doldurur | bitti: Blok Bahçesi (HUP-330) |
 | B8 | Gezegen Birleştir (HUP-338) | Aynı gezegenleri birleştirip büyütür | canlıda (PR 450) |
 | B9 | Renkleri ayır | Sıvıları tüplere renk renk döker | canlıda (PR 460) |
-| B10 | İpi kes | İpi keser, pil robota düşer | sırada |
+| B10 | Pil Salıncağı (çalışma adı) | Sarmaşıklara asılı pil sallanır, doğru anda koparılır, robotun yuvasına düşer. Ad on dilde özgün seçilir; çizimler ve bölümler bize özgü olur | sırada |
 | B11 | Kabloları bağla | Aynı renkleri kesişmeden bağlar | sırada |
 | B12 | Saklı vidalar | Sayılara bakıp gizli vidaları bulur | sırada |
 | B13 | Gizli kelime | Renk ipuçlarıyla kelimeyi bulur | sırada |
