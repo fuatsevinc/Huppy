@@ -6734,3 +6734,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - Kalabalık robot yarışında dönen ve salınan engelleri geçme oyunu. Dal: `claude/project-thread-sdkihv` (PR 481 girince gönderilir). Yeni dosyalar: `src/engine/park.js`, `src/engine/park3d.js`; ortak dosyalarda yalnızca yeni oyunun satırları.
 - **Rapor:** Yeni oyun Engelli park'a başlandı: robot, kalabalık bir yarışta dönen engellerin arasından geçecek.
+
+### 2026-12-30 | Claude (site) | HUP-344 | Canlı dala alındı (7134ced) | Robotun yolu üç boyutlu bahçede | PR 477
+
+- GitHub testi yeşil, oyunun testleri 20 kez geçti, telefon boyutunda dik ve yan bakıldı. Gerçek telefonda denenmedi. İkinci hazırladığım PR 480 gereksiz kaldı, kapattım.
+- Yereldeki son tam turda bu işle ilgisi olmayan "slime: her sürümde tepsiye iner" testi bir kez kaldı, ardından 20 yinelemede hiç kalmadı. Test rastgele başlangıçlı, nadiren boşuna kalabiliyor.
+- **Rapor:** Robotun yolu artık üç boyutlu bir bahçede oynanıyor.
