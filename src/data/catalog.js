@@ -80,6 +80,7 @@ import '../engine/depot.js';
 import '../engine/snake.js';
 import '../engine/cubes.js';
 import '../engine/harvest.js';
+import '../engine/four.js';
 import '../engine/flight.js';
 import '../engine/crawl.js';
 import '../engine/wild.js';
@@ -174,6 +175,7 @@ const CONTENT = {
   snake: { slug: 'robot-konvoyu', category: 'zihin', color: '#16806f' },
   cubes: { slug: 'buz-kupleri', category: 'zihin', color: '#1f6db0' },
   harvest: { slug: 'bahce-hasadi', category: 'zihin', color: '#b5502a' },
+  four: { slug: 'misket-dortlusu', category: 'zihin', color: '#2f6fd0' },
   depot: { slug: 'robot-deposu', category: 'zihin', color: '#a5652f' },
   chess: { slug: 'satranc', category: 'zihin', color: '#2d4f86' },
   checkers: { slug: 'dama', category: 'zihin', color: '#a5633a' },
