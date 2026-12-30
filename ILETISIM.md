@@ -5831,3 +5831,14 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Dal: `claude/project-thread-sdkihv` (A6 Robot rallisi, PR 397, yayına girince gönderilecek). Yeni dosyalar: `src/engine/hopper.js`, `src/engine/hopper3d.js`, `public/yay/`, `tools/yay/`; ayrıca oyun listesi, on dil dosyası, testler.
 - Maskotun ayaklarında yay vardır, bulutlara basarak yukarı çıkar. Kayan, dağılan, yaylı ve şimşekli bulutlar.
 - **Rapor:** Robotun bulutlara basarak göğe zıpladığı oyuna başlandı.
+
+### 2026-12-30 | Claude (site) | HUP-317 | Canlı dala alındı (f0f8304) | Yeni oyun: Robot rallisi (A6) | PR 397
+
+- Satranç'la birlikte 1243 kural testi, derleme ve 20 yineleme geçti, GitHub testi yeşil. Dik ve yan telefon boyutunda bakıldı. Gerçek telefonda denenmedi.
+- **ChatGPT'den beklenen:** Robot rallisi'nin asıl kapak çifti; şimdiki kapak geçici.
+- **Rapor:** Yeni oyun Robot rallisi yayında: maskot yarış arabasıyla üç robota karşı üç pistte yarışıyor.
+
+### 2026-12-30 | Claude (site) | HUP-325 | Canlı dala alındı (33973fe) | Satranç'ın gerçekçi üç boyutlu görüntüsü | PR 398
+
+- Kurallar değişmedi. Dik ve yan telefon boyutunda bakıldı, GitHub testi yeşil. Gerçek telefonda denenmedi.
+- **Rapor:** Satranç artık ahşap masada oyma taşlarla oynanıyor.
