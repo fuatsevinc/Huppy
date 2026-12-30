@@ -38,6 +38,7 @@ import { BLOCKS, PIECES, allFit, best as bestBlock, deal as dealBlocks, fullLine
 import * as Kule from '../src/engine/tower.js';
 import * as Kap from '../src/engine/merge.js';
 import * as Tup from '../src/engine/pour.js';
+import * as Vine from '../src/engine/vines.js';
 import { HARVEST, STAR as HARVEST_STAR, deal as dealCrop, groups as cropGroups, moves as cropMoves, works as cropWorks } from '../src/engine/harvest.js';
 import { CUBES, DIRS as CUBE_DIRS, slide as slideCubes, stuck as cubesStuck } from '../src/engine/cubes.js';
 import { COURSE as RACE, newRow as runRow, RUNS } from '../src/engine/runner.js';
@@ -5826,3 +5827,37 @@ test('yakalanma sahnesi: can bitince oynar ve sonra oyun biter; üç boyut yoksa
     const t = a.turned(720, 1280, {}); assert.equal(t.caught_, a.caught_); } const c = new Game('hoops', 1280, 720, null, { touch: true, mode: 'sure' }); assert.equal(c.canCatch(), false);
 });
 test('yakalanma sahnesi: yazısı on dilde vardır', async () => { for (const l of LANGS) assert.ok((await import(`../src/i18n/diller/${l}.js`)).default.play.caught, l); });
+
+// ---- Pil Salıncağı
+const vineSet = (L, mode = 'klasik', by = 'dokun', W = 1280, H = 720) => { const g = new Game('vines', W, H, null, { touch: by !== 'el', mode }); g.wait = 0; g.met = true; const Q = g.vines_ = g.vinesStart(); if (L) { Q.maps = [L]; Q.n = 0; g.vinesDeal(Q); } return g; };
+// Yapay oyuncu: her bölümde kayıtlı sırayı kayıtlı anlarda koparır.
+const vineBot = (mode, by, W, H) => {
+  const g = vineSet(null, mode, by, W, H), t = new Touch(); let f = 0, go = 0, wipe = 0, hand, still;
+  for (; f < 60 * 400 && !g.over; f++) {
+    const Q = g.vines_, L = Q.L, k = Q.cuts, i = L.o[k], ready = Q.phase === 'oyna' && k < L.o.length && Q.S.t >= L.t[k] - 1 / 60 && f > go; let tracks = [];
+    if (by === 'el') { const rest = { id: 1, hs: 90, l: Array.from({ length: 21 }, () => ({ x: g.W * .98, y: g.H * .98, z: 0 })) }; tracks = [still ||= rest]; if (ready && !wipe) { const p = Q.ropes[i].p, a = g.vinesAt(p[6].x, p[6].y), b = g.vinesAt(p[8].x, p[8].y), l = Math.hypot(b.x - a.x, b.y - a.y), m = g.vinesSpots().find(q => q.i === i); hand = { hs: 90, m, dx: -(b.y - a.y) / l * g.U * .03, dy: (b.x - a.x) / l * g.U * .03 }; wipe = 2; } if (wipe) { const k = wipe === 2 ? -1 : 1; hand.l = Array.from({ length: 21 }, () => ({ x: hand.m.x + hand.dx * k, y: hand.m.y + hand.dy * k, z: 0 })); tracks.push(hand); if (!--wipe) go = f + 5; } }
+    else { if (ready) { const s = g.vinesSpots(), n = s.findIndex(q => q.i === i), q = s[n]; if (by === 'dokun') { t.press(1, q.x, q.y); t.release(1); } else if (by === 'tuş') t.key(String(n + 1), true, g); else { const p = Q.ropes[i].p, a = g.vinesAt(p[6].x, p[6].y), b = g.vinesAt(p[8].x, p[8].y), l = Math.hypot(b.x - a.x, b.y - a.y), dx = -(b.y - a.y) / l * g.U * .03, dy = (b.x - a.x) / l * g.U * .03; t.press(1, q.x - dx, q.y - dy); t.hands(g, 1 / 60); t.move(1, q.x + dx, q.y + dy); t.hands(g, 1 / 60); t.release(1); } go = f + 2; } else if (by === 'tuş') for (const n of '1234') t.key(n, false, g); tracks = t.hands(g, 1 / 60); }
+    g.update(1 / 60, tracks); assert.ok(Number.isFinite(Q.S.x + Q.S.y + g.score));
+  } return g;
+};
+test('pil salıncağı: her bölüm çözülür, biraz erken ya da geç koparan da pili ulaştırır', () => {
+  for (const [mode, slip] of [['kolay', .13], ['klasik', .09], ['usta', .06]]) for (const pair of Vine.LEVELS[mode]) { assert.equal(pair.length, 2); for (const L of pair) for (const d of [0, slip, -slip]) { const S = Vine.run(L, L.o, L.t.map(v => v + d)); assert.equal(S.out, 'home', mode + JSON.stringify(L)); if (!d) assert.ok(S.got.every(Boolean), 'kıvılcımlar yolda'); if (L.m) assert.ok(S.hop); if (L.l) assert.ok(S.slide); } }
+});
+test('pil salıncağı: dört yolla da baştan sona oynanır, en yüksek puan alınır', () => {
+  let s = 31; for (const mode of Object.keys(Vine.LEVELS)) for (const by of ['dokun', 'kaydır', 'tuş', 'el']) { const tall = s % 2, g = seeded(s++, () => vineBot(mode, by, tall ? 720 : 1280, tall ? 1280 : 720)), n = Vine.LEVELS[mode].length; assert.ok(g.over, mode + by); assert.equal(g.lives, g.def.lives, mode + by); assert.ok(g.score >= n * 20 + g.def.lives * 10, `${mode} ${by} ${g.score}`); assert.ok(g.score >= g.mode.stars[2]); }
+});
+test('pil salıncağı: kaçan pil can götürür, kolayda götürmez; canlar bitince oyun biter', () => {
+  const off = { v: [[0, 10, 3]], b: [0, 7], d: [3, 2, 0, 0], s: [[0, 5], [0, 4], [0, 3]], o: [0], t: [1] };
+  for (const mode of ['kolay', 'klasik']) { const g = vineSet(off, mode); let n = 0; for (let i = 0; i < 60 * 40 && !g.over && n < 4; i++) { const Q = g.vines_; if (Q.phase === 'oyna' && Q.S.on[0]) { g.vinesCut(Q, 0); n++; } g.update(1 / 60, []); } for (let i = 0; i < 200; i++) g.update(1 / 60, []); assert.equal(g.score, 0, 'kaçan pilin kıvılcımı puan vermez'); assert.equal(g.over, mode === 'klasik'); if (mode === 'klasik') assert.ok(g.fell != null); }
+  const idle = vineSet(null, 'klasik'); for (let i = 0; i < 60 * 60; i++) idle.update(1 / 60, []); assert.equal(idle.lives, 3); assert.equal(idle.score, 0); assert.ok(!idle.over);
+});
+test('pil salıncağı: kamerada yavaş geçen el koparmaz, bekleyen parmak koparır; kolayda sarmaşık doğru anda yanar', () => {
+  const L = Vine.LEVELS.kolay[0][0], g = vineSet(L, 'kolay', 'el'), Q = g.vines_, hand = { id: 1, hs: 90 }, put = (x, y) => { hand.l = Array.from({ length: 21 }, () => ({ x, y, z: 0 })); g.update(1 / 60, [hand]); }, m = g.vinesSpots()[0];
+  for (let i = -60; i <= 60; i++) put(m.x + i * 4, m.y); assert.ok(Q.S.on[0]); assert.ok(g.vinesHelp(Q).now); for (let i = 0; i < 50; i++) put(m.x, m.y); assert.ok(!Q.S.on[0]);
+  const f = vineSet(Vine.LEVELS.kolay[1][0], 'kolay'), F = f.vines_; let seen = 0, dark = 0; for (let i = 0; i < 600; i++) { f.update(1 / 60, []); f.vinesHelp(F).now ? seen++ : dark++; } assert.ok(seen > 20 && dark > 20); while (!f.vinesHelp(F).now) f.update(1 / 60, []); f.vinesCut(F, 0); for (let i = 0; i < 400 && F.phase === 'oyna'; i++) f.update(1 / 60, []); assert.equal(F.S.out, 'home');
+  const k = vineSet(Vine.LEVELS.klasik[1][0]), K = k.vines_, t = new Touch(); assert.equal(k.vinesHelp(K), null); t.key('ArrowRight', true, k); t.hands(k, .016); k.update(1 / 60, []); const w = K.pick; t.key(' ', true, k); t.hands(k, .016); k.update(1 / 60, []); assert.ok(!K.S.on[w]); assert.equal(K.cuts, 1);
+});
+test('pil salıncağı: bahçe her ekrana sığar, yazıları on dilde tamdır', async () => {
+  for (const [W, H] of [[1280, 720], [720, 1280], [844, 390], [390, 844], [768, 1024]]) for (const by of ['el', 'dokun']) { const g = vineSet(null, 'usta', by, W, H), P = g.vinesPlace(), a = g.vinesAt(-4.5, 12), b = g.vinesAt(4.5, 0); assert.ok(a.x >= 0 && b.x <= W && a.y >= 0 && b.y <= H, `${W}x${H}`); assert.ok(P.s * .62 > 14); const q = g.vinesTo(...Object.values(g.vinesAt(1.5, 7))); assert.ok(Math.abs(q.x - 1.5) + Math.abs(q.y - 7) < 1e-9); }
+  for (const l of LANGS) { const o = (await import(`../src/i18n/diller/${l}.js`)).default; assert.deepEqual(Object.keys(o.play.versions.vines), Object.keys(Vine.LEVELS), l); assert.equal(o.play.vinesWords.length, 11, l); }
+});
