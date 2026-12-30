@@ -5318,7 +5318,7 @@ test('kutudan kutuya: ekran dönünce oyun sürer, on dilde yazıları vardır',
 
 // Robot bovling: yapay oyuncu ayakta kalan ön labutun biraz yanına geçer, sonra eli yukarı iter; err birim olarak en çok sapması, by oynama biçimi.
 const bowlBot = (mode, by = 'dokun', { W = 1280, H = 720, err = .3, secs = 400, stop = () => false } = {}) => {
-  const g = new Game('bowling', W, H, null, { touch: by !== 'el', mode }), t = new Touch(), X = Bowl.LANE - Bowl.BALL * .6; hand = { id: 1, hs: 90 }; g.wait = 0; let goal = null, y = .8, n = -1, down = false;
+  const g = new Game('bowling', W, H, null, { touch: by !== 'el', mode }), t = new Touch(), X = Bowl.LANE - Bowl.BALL * .6, hand = { id: 1, hs: 90 }; g.wait = 0; let goal = null, y = .8, n = -1, down = false;
   for (let i = 0; i < secs * 60 && !g.over && !stop(g); i++) {
     const Q = g.bowling_, ready = Q?.phase === 'hazir'; if (ready && n !== Q.n) { n = Q.n; const up = Q.pins.filter(p => !p.down), z = Math.min(...up.map(p => p.z)), f = up.filter(p => p.z < z + .1); goal = Math.max(-X, Math.min(X, f.reduce((a, p) => a + p.x, 0) / f.length + (up.length === 10 ? .2 : 0) + (Math.random() * 2 - 1) * err)); y = .8; }
     const go = ready && Q.at > .7; if (by === 'tuş') { const d = ready ? goal - Q.x : 0; t.key('ArrowRight', d > .04, g); t.key('ArrowLeft', d < -.04, g); t.key(' ', go && Math.abs(d) <= .04 && !Q.power || Q?.power > 0 && Q.power < .5, g); g.update(1 / 60, t.hands(g, 1 / 60)); continue; }
