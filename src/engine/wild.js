@@ -83,8 +83,8 @@ Object.assign(Game.prototype, {
   wildLines() { const k = this.wild_ && this.wildStory().kind; return !!this.touch && this.wildSteers() && k !== 'ulu' && k !== 'sula'; },
   wildSwipe(act, v, y) {
     const Q = this.wild_, near = x => LANES.reduce((a, b) => Math.abs(b - x) < Math.abs(a - x) ? b : a), side = s => { const at = LANES.indexOf(near(Q.to ?? Q.px)); Q.to = LANES[clamp(at + s, 0, 2)]; }; if (act !== 'fare') Q.drawn = true;
-    // Denizde yukarı ve aşağı çizgi derinliği değiştirir.
-    if (this.wildDef().swim && (act === 'zıpla' || act === 'dik' || act === 'fare')) { Q.deep = act === 'fare' ? clamp((.80 - y) / .5, 0, 1) * DEEP : clamp((Q.deep ?? .8) + (act === 'dik' ? -v * 6 : .9), 0, DEEP); if (act !== 'fare') return; }
+    // Denizde yukarı ve aşağı çizgi derinliği değiştirir; mürekkepli hikâyede (kukre) yukarı çizgi püskürtür.
+    if (this.wildDef().swim && this.wildStory().kind !== 'kukre' && (act === 'zıpla' || act === 'dik' || act === 'fare')) { Q.deep = act === 'fare' ? clamp((.80 - y) / .5, 0, 1) * DEEP : clamp((Q.deep ?? .8) + (act === 'dik' ? -v * 6 : .9), 0, DEEP); if (act !== 'fare') return; }
     if (act === 'zıpla') { Q.hopIn = .3; Q.armed = true; } else if (act === 'yavaş') { if (Q.air) Q.vy = Math.min(Q.vy, -HOP * 1.3); else Q.slow = .8; } else if (act === 'sol' || act === 'sağ') side(act === 'sol' ? -1 : 1);
     else if (act === 'tut') Q.from = near(Q.to ?? Q.px); else if (act === 'yan') Q.to = clamp(Q.from + v * PULL, LANES[0], LANES[2]); else if (act === 'fare') { Q.to = clamp((v - .5) * 2.9, -1, 1) * SIDE; const up = y < .36; if (up && !Q.high) { Q.hopIn = .3; Q.armed = true; } Q.high = up; }
     // Parmak kalkınca hayvan bir yolun ortasına oturur; kısa çizgi de en az bir yol götürür.
