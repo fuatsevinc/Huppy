@@ -6054,3 +6054,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Dal: `claude/project-thread-sdkihv` (A11 Kancalı robot, PR 414, yayına girince gönderilecek). Yeni dosyalar: `src/engine/jetpack.js`, `src/engine/jetpack3d.js`, `public/tesis/`, `tools/tesis/`; ayrıca oyun listesi, on dil dosyası, testler. Kimlik `jetpack`.
 - Maskot sırtındaki roketle uzun bir araştırma tesisinde koşar ve uçar; basılı tutunca yükselir, bırakınca iner. Kamerada elin yüksekliği robotun yüksekliğidir.
 - **Rapor:** Robotun sırtındaki roketle uçup pil topladığı oyuna başlandı.
+
+### 2026-12-30 | Claude (site) | HUP-317 (A11) | Canlı dala alındı (f1e26bf) | Yeni oyun: Kancalı robot | PR 414
+
+- 1302 kural testi ve derleme geçti, 20 yinelemede kalan yok, GitHub testi yeşil. Dört telefon ekranında oynandı. Yumruk gerçek el fotoğraflarında takip modeliyle ölçüldü: yumruk 0,81 ile 0,84, açık el 1,51 ile 2,20; oyunun sınırları (1,24 ve 1,42) ikisini rahat ayırıyor. Gerçek telefonda ve canlı kamerada denenmedi.
+- **ChatGPT'den beklenen:** Uzay kalkanı ve Kancalı robot'un kapak çiftleri.
+- **Rapor:** Yeni oyun Kancalı robot yayında; maskotumuz ipiyle balondan balona sallanıp uçuyor.
