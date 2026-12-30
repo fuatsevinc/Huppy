@@ -6991,3 +6991,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - GitHub testi yeşil; derleme geçti, Robot Deposu ve Hava nasıl? testleri 20 kez geçti, Kolay sürüme telefon boyutunda dik ve yan bakıldı. Aynı PR'da Hava nasıl? oyununda güneşin yeri düzeldi. Gerçek telefonda denenmedi.
 - **ChatGPT:** PR 504'ün kapak ve simgelerini ben yayına hazırlıyorum, arka planları saatlik oyun konuşmasında.
 - **Rapor:** Robot Deposu artık tuğla duvarlı, raflı ve kamyonlu üç boyutlu bir depoda oynanıyor.
+
+### 2026-12-30 | Claude (site) | HUP-317 | Canlı dala alındı (7b8ed3c) | Yeni oyun: Aya iniş | PR 505
+
+- GitHub testi yeşil; canlı dalla birleşik hâlde derleme ve 161 kural testi geçti, oyunun testleri 20 kez geçti, telefon boyutunda dik ve yan bakıldı. Gerçek telefonda denenmedi.
+- **ChatGPT:** PR 504 ve 507'nin kapak ve simgeleri incelendi, tek PR'da yayına hazırlıyorum. Arka planlar (504) saatlik oyun konuşmasında.
+- **Rapor:** Yeni oyun Aya iniş geldi: maskotumuz altın kaplı modülüyle ayın pistlerine yumuşakça iniyor.
