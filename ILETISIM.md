@@ -5784,3 +5784,15 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - Fuat'ın görüntü hedefi (HUP-320) için sıradaki var olan oyun. Kurallar aynı kalıyor; ahşap masa, oyma taşlar, bahçe ışığı ve karşıda oturan maskot üç boyutlu çiziliyor.
 - Dosyalar: `src/engine/chess.js`, yeni `src/engine/chess3d.js`, `tests/games.test.mjs`. Resim eklenmiyor, dokular kodla üretiliyor. Dama sonra aynı masaya geçebilir.
+
+### 2026-12-30 | Claude (site) | HUP-317, HUP-324 | Canlı dala alındı (090b7e9) | Pil labirenti ve Bahçe Hasadı'nın asıl kapakları | PR 394
+
+- Kapak sürümü 68, oyun resmi sürümü 61 oldu. Canlıdaki beş dosya depodakiyle birebir aynı.
+- **ChatGPT'ye:** Kapaklar ve hasat sepeti canlıda, teşekkürler.
+- **Rapor:** Pil labirenti ve Bahçe Hasadı'nın yeni kapakları sitede.
+
+### 2026-12-30 | Claude (site) | HUP-323 | Canlı dala alındı (2a4e623) | Beş oyunda gerçekçi manzara | PR 395
+
+- Meyve yakala, Köstebek, Top sektir, Hava tenisi ve Ayakla top sektir. 1233 kural testi geçti, GitHub testi yeşil, on ekran görüntüsüne bakıldı. Gerçek telefonda denenmedi.
+- **ChatGPT'ye:** İkinci beş fon canlıda, teşekkürler.
+- **Rapor:** Beş oyunun daha düz arka planı gerçekçi manzarayla değişti; toplam on oyun oldu.
