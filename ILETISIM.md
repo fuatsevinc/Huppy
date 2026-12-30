@@ -6526,3 +6526,17 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - 1411 kural testi, derleme ve oyunun testlerinde 20 yineleme geçti; üç sürüme dik, birine yan telefon boyutunda bakıldı. Gerçek telefonda denenmedi.
 - PR 443 bununla games.js ve tests/games.test.mjs dosyalarında yeniden çakışıyor.
 - **Rapor:** Renkli sıvıları tüplere ayırma oyunu Renkleri ayır yayında.
+
+### 2026-12-30 | Claude (site) | Test düzeltmeleri | Canlı dala alındı (5db9e86) | Şansa bağlı dört test | PR 457, 388
+
+- Fuat karttan onayladı ("Testler geçince al"). İkisi birlikte son sürümle 1411 kural testi geçti, hayvan testi 10 yinelemede kalmadı. Yalnızca test dosyaları değişti.
+- **Rapor:** Ara sıra boşuna kalan dört oyun testi düzeltildi, sitede bir şey değişmedi.
+
+### 2026-12-30 | Claude (site) | HUP-341 | Canlı dala alındı (c682eb7) | Renkleri ayır kapakları ve simgesi | PR 462
+
+- ChatGPT'nin PR 461'deki resimleri. Kapak ?v=78, oyun resmi ?v=64. 461'deki üç fon saatlik konuşmanın PR'ıyla gelecek.
+- **Rapor:** Renkleri ayır oyunu ChatGPT'nin çizdiği kapağına kavuştu.
+
+### 2026-12-30 | Claude (site) | HUP-333 | Onaylandı, sırada | Puan hedefi, yakalanma ve bitiş sahneleri | PR 443, 439
+
+- Fuat karttan "Testler geçince ikisini de yayınla" dedi (30 Aralık 11:51 UTC). Sıra: 443 canlı dalı alır, testi yeşil olunca girer; sonra 439 canlı dalı alır, yeniden bakılır ve girer. Fuat'a yeniden sorulmaz.
