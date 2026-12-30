@@ -153,4 +153,6 @@
 "vines":{"file":"games.test.mjs","name":"pil salıncağı: dört yolla da baştan sona oynanır, en yüksek puan alınır","pace":0,"seed":3,"n":0,"mode":"kolay"},
 "hoses":{"file":"games.test.mjs","name":"tanıtım: hoses","pace":0,"seed":3,"n":0,"mode":"klasik"},
 "park":{"file":"games.test.mjs","name":"şişme parkur: el, dokunma ve tuşla her ekranda oynanır, robot görünür yerde kalır","pace":0,"seed":3,"n":18,"mode":"klasik"},
-"trial":{"file":"games.test.mjs","name":"zorlu parkur: dikkatli oyuncu en az iki yıldız alır, hep gaza basan devrilir, hiç oynamayan süreyle yanar","pace":0,"seed":3,"n":0,"mode":"klasik"}}
+"trial":{"file":"games.test.mjs","name":"zorlu parkur: dikkatli oyuncu en az iki yıldız alır, hep gaza basan devrilir, hiç oynamayan süreyle yanar","pace":0,"seed":3,"n":0,"mode":"klasik"},
+"escort":{"file":"games.test.mjs","name":"balonu koru: dikkatli oyuncu üç yıldız alır, hiç oynamayan en çok bir yıldız alır, Sakin sürümde balon patlamaz","pace":0,"seed":3,"n":0,"mode":"klasik"},
+"hole":{"file":"games.test.mjs","name":"aç delik: dikkatli oyuncu iki yıldızı geçer, yavaş oyuncu en az bir yıldız alır, hiç oynamayan Klasikte yutulur","pace":0,"seed":3,"n":0,"mode":"klasik"}}
