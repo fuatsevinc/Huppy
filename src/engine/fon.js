@@ -14,6 +14,7 @@ export const FON = {
   treasure: { pic: 'koordinat-hazinesi' }, tug: { pic: 'carpim-duellosu' }, prism: { pic: 'isik-ve-ayna' }, echo: { pic: 'ritmi-tekrarla' }, circuit: { pic: 'devre-kur' },
   sleuth: { pic: 'dedektif-odasi' }, dig: { pic: 'dinozor-kazisi' }, gears: { pic: 'disli-carklar' }, atom: { pic: 'atom-kur' }, acid: { pic: 'ph-renkleri' },
   train: { pic: 'oruntu-treni' }, float: { pic: 'yuzer-mi-batar-mi' }, molecule: { pic: 'molekul-fabrikasi' }, split: { pic: 'karisimi-ayir' }, shapes: { pic: 'sekil-yerlestir' },
+  pairs: { pic: 'esini-bul' }, differ: { pic: 'farki-bul' }, puppet: { pic: 'golge-kuklasi' }, weather: { pic: 'hava-nasil' }, eyes: { pic: 'hayvan-gozu' },
   sling: { pic: 'robot-sapani', far: { yatay: .57, dikey: .40 }, at: { yatay: .80, dikey: .66 } },
 };
 const V = 1, wayOf = (W, H) => W > H ? 'yatay' : 'dikey';
