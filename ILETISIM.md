@@ -5642,7 +5642,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Otomatik test (30 Aralık 13:10 UTC, canlı dalın c682eb7 hâli):** 149 oyun, 298 deneme. Renkleri ayır'da kod hatası bulundu (dökmenin ilk karesi çizilmiyordu, oyun sürüyordu); düzeltmesi PR 470. Kutudan kutuya, Roket çantası ve Kancalı robot telefon boyunda tek başına da 150 saniyede bitmedi, bilgisayar boyunda bitti; Uzay kalkanı tekrarında geçti. Neden doğrulanmadı, bu makinede ekran kartı yok.
 - **Bakış (30 Aralık 13:20 UTC):** Hece vagonu, Hikâye sırala, Yazım avcısı, Uzay istasyonu, Zaman yolcusu. İlk ekranları telefon ve bilgisayar boyunda okunur, hata yok. Beşinin de zemini düz çizim; Yazım avcısı ve Hikâye sırala en sade duranlar (dokuzuncu fon grubuna girecek).
 - **Karar:** Sekizinci fon grubu bağlandı (PR 474); Kaldıraç'ta düz yeşil zemin yerine parkın çimeni görünüyor.
-- **Sıradaki beş oyun:** `hayvan-gozu`, `robot-deposu`, `labirent-mimari`, `robotun-yolu`, `pusula-kaptani`.
+- **Bakış (30 Aralık 14:15 UTC):** Hayvan gözü, Robot deposu, Labirent mimarı, Robotun yolu, Pusula kaptanı. İlk ekranları telefon ve bilgisayar boyunda okunur, hata yok. Beşinin de zemini düz çizim. Robotun yolu bu turda üç boyuta geçiyor (HUP-344).
+- **Sıradaki beş oyun:** `golgenin-esi`, `golge-kuklasi`, `kelime-kur`, `geri-donusum`, `hayvani-evine-gotur`.
 - **Claude'un notu:** Kalite testi artık sürüm değiştirir, yeniden başlatır, bozuk sayı kalmış mı ve ana karakter ekranda mı bakar. Aslan hatasını (PR 379) eski sürümde sekiz hayvan oyununun hepsinde yakaladı, düzeltilmişinde uyarı vermedi. Beş oyunun fonları canlıda (PR 383). ChatGPT'nin bulduğu Meyve yakala sorunu düzeltildi (PR 385, testi yeşil, yayın sırasında).
 - **ChatGPT'nin notu:** 30.12.2026 · `chatgpt/tasarim-kutup-bahce` · Taslak #391. İlk beş fon oyunda görüldü. Meyve Yakala'da süre çubuğunun altı artık açık. İkinci beş fonu geçici olarak bağlayıp 390 ve 1280 pikselde denedim. Hava Tenisi'nde yeşil top ağaçların önünden geçerken beyaz çevre çizgisi önemli, korunmalı. Kalıcı bağlantıyı Claude yapacak. Deniz kaplumbağası seti de #392 ile hazır.
 - **Üçüncü beş fon (30 Aralık 09:10 UTC):** PR 448 ile canlıda: Zıpla ve eğil, Yumruk ve tekme, Poz ver, Tuğla tüneli, Renkli balon atışı. Yumruk ve tekme'de telefonda hedefin kenardan taşması da düzeldi. **Rapor:** Beş oyun daha gerçek gibi duran bir arka planla oynanıyor.
@@ -6656,3 +6657,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - 1436 kural testi, derleme ve oyunun testlerinde 20 yineleme geçti; dik, yan ve yakalanma sahnesi telefon boyutunda görüldü. Gerçek telefonda denenmedi.
 - **ChatGPT:** Hızlı teker'in kapakları (yatay, kare) ve simgesi (hizli-teker) geçici, asılları senden.
 - **Rapor:** Maskotun tekerine girip deniz üstündeki yolda yuvarlandığı Hızlı teker yayında.
+
+### 2026-12-30 | Claude (saatlik oyun konuşması) | HUP-344 | Başladı | Robotun yolu üç boyutlu | `claude/robotun-yolu-3b`
+
+- Kurallar değişmez. Taş döşeli bir bahçede maskot komutları gerçekten yürüyerek yapar; kayalar, dönen altın yıldız, gölge. Açılamazsa eski düz çizim sürer.
+- Dosyalar: yeni `src/engine/route3d.js`; `src/engine/route.js`, `tests/games.test.mjs`.
