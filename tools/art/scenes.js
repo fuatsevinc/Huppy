@@ -7,6 +7,7 @@ import { drawCube } from '../../src/engine/cubes.js';
 import { drawBlock } from '../../src/engine/blocks.js';
 import { drawFloor } from '../../src/engine/tower.js';
 import { KINDS, SIZE } from '../../src/engine/merge.js';
+import { drawVial } from '../../src/engine/pour.js';
 import { World, box as slabOf, disc as roundel } from '../../src/engine/physics.js';
 import { BEASTS, drawBeast } from '../../src/engine/crawl.js';
 import { drawMan } from '../../src/engine/chess.js';
@@ -57,7 +58,7 @@ const bots = Object.fromEntries(await Promise.all(['sevinc', 'merhaba', 'tamam',
 await loadSprites('/public/', ['maskot-cocuk']);
 const disc = (r, h, m) => new THREE.Mesh(new THREE.CylinderGeometry(r, r, h, 96), m);
 export const W = 1200, H = 800;
-export const SQUARE = { crawl: [640, 800], treasure: [550, 800], brick: [650, 800], sling: [640, 800], sketch: [735, 800], kick: [650, 800], keeper: [660, 800], fight: [640, 800], ball: [610, 800], slice: [610, 800], pop: [640, 800], pong: [640, 800], wave: [600, 800], mole: [600, 800], catch: [600, 800] };
+export const SQUARE = { pour: [745, 800], crawl: [640, 800], treasure: [550, 800], brick: [650, 800], sling: [640, 800], sketch: [735, 800], kick: [650, 800], keeper: [660, 800], fight: [640, 800], ball: [610, 800], slice: [610, 800], pop: [640, 800], pong: [640, 800], wave: [600, 800], mole: [600, 800], catch: [600, 800] };
 const lines = c => mat(c, { metalness: .85, roughness: .1, clearcoat: 1, clearcoatRoughness: .04, emissive: c, emissiveIntensity: .3, envMap: STUDIO, envMapIntensity: .9 });
 const glow = c => new THREE.MeshBasicMaterial({ color: c, toneMapped: false });
 
@@ -121,6 +122,10 @@ export const ART = {
     x.filter = 'blur(9px)'; x.drawImage(meadow, 200, 0, meadow.height * 1.5, meadow.height, -30, -30, 1260, 860); x.filter = 'none'; const g = x.createLinearGradient(0, 0, 0, 800); g.addColorStop(0, '#06281c66'); g.addColorStop(1, '#06281cd0'); x.fillStyle = g; x.fillRect(0, 0, 1200, 800); reseed(5); for (let i = 0; i < 22; i++) soft(x, rand(40, 1160), rand(30, 770), rand(5, 26), '#fff6b070');
     for (const [n, a, b, c] of [['bukalemun', [275, 160], [985, 112], '#2fd8c8'], ['yilan', [268, 350], [1008, 305], '#ff9a4d'], ['kertenkele', [275, 535], [1005, 480], '#8ff04a'], ['tirtil', [340, 720], [1000, 664], '#d8ff5a']]) { x.save(); x.filter = 'blur(14px)'; x.strokeStyle = c + '66'; x.lineWidth = 110; x.lineCap = 'round'; x.beginPath(); x.moveTo(...a); x.lineTo(...b); x.stroke(); x.restore(); crawler(x, n, a, b, 58, { clock: a[1] / 90, sing: n === 'yilan' || n === 'kertenkele', amp: n === 'yilan' ? 14 : 0, age: .02 }); }
     for (const [X, Y, s, c] of [[330, 260, 1.2, '#ffd21f'], [850, 215, 1, '#fff'], [1080, 410, 1.15, '#7dff9b'], [150, 455, .9, '#ff8fd0'], [600, 420, .9, '#5ff4ff']]) { x.save(); x.translate(X, Y); x.scale(s, s); x.rotate(-.1); for (const [k, w] of [['#0c2018', 15], [c, 7]]) { x.strokeStyle = x.fillStyle = k; x.lineWidth = w; x.lineCap = 'round'; x.beginPath(); x.moveTo(15, 0); x.lineTo(15, -58); x.quadraticCurveTo(38, -48, 36, -24); x.stroke(); x.beginPath(); x.ellipse(0, 0, 18, 13, -.35, 0, 7); x.stroke(); x.fill(); } x.restore(); } }, g: G() }),
+  pour: () => ({ wall: null, bg(x) {
+    const g = x.createLinearGradient(0, 0, 0, 800); g.addColorStop(0, '#3d9cf0'); g.addColorStop(.7, '#bfe3ff'); g.addColorStop(1, '#ffc9e4'); x.fillStyle = g; x.fillRect(0, 0, 1200, 800); x.fillStyle = '#9a5f30'; x.strokeStyle = '#1c1430'; x.lineWidth = 6; x.beginPath(); x.roundRect(250, 726, 930, 46, 14); x.fill(); x.stroke();
+    // Ortadaki tüpe kırmızı akar.
+    x.fillStyle = '#f4304c'; x.fillRect(727, 235, 26, 300); drawVial(x, [[3, 1], [1, 1], [4, 1], [2, 1]], 420, 726, 170); drawVial(x, [[0, 2.4]], 740, 726, 170); drawVial(x, [[1, 4]], 1060, 726, 170, 4, { cork: true }); drawVial(x, [[2, 1], [4, 1], [0, .55]], 330, 372, 140, 4, { tilt: 1.19 }); x.drawImage(bots.sevinc, 890, 6, 214, 214); }, g: G() }),
   merge: () => ({ wall: null, bg(x) {
     const g = x.createLinearGradient(0, 0, 0, 800); g.addColorStop(0, '#0d1147'); g.addColorStop(.6, '#33237e'); g.addColorStop(1, '#7a3f9e'); x.fillStyle = g; x.fillRect(0, 0, 1200, 800); for (let i = 0; i < 140; i++) { x.globalAlpha = .3 + (i * 37 % 60) / 100; x.fillStyle = i % 5 ? '#fff' : '#ffe6a8'; x.beginPath(); x.arc(Math.abs(Math.sin(i * 12.9) * 43758) % 1200, Math.abs(Math.sin(i * 78.2) * 23421) % 800, 1 + i % 4 * .8, 0, 7); x.fill(); } x.globalAlpha = 1;
     // Gezegenler oyunun kendi fiziğiyle yerleşir.
