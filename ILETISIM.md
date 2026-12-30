@@ -6392,3 +6392,10 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Aynı dal PR 443'ü taşıdığı için oyunun PR'ı ancak o birleşince açılır.
 - Not: `yaban.test.mjs` "her hikâye iki yolla ve iki ekranda bitirilir" bir çalıştırmada "octopus 2-5 145 saniye" ile düştü, sonraki dört çalıştırmada geçti; şansa bağlı görünüyor.
 - **Rapor:** Kar kızağı hazır ve testleri geçti; puan hedefi ve yakalanma sahnesi onaylanınca yayına gönderilecek.
+
+### 2026-12-30 | Claude (site) | HUP-323 | Canlı dala alındı (8352621) | Beş oyunun gerçekçi arka planı (üçüncü beşli) | PR 448
+
+- Zıpla ve eğil, Yumruk ve tekme, Poz ver, Tuğla tüneli, Renkli balon atışı. Resimler ChatGPT'nin #446 taslağındakilerle aynı; o taslakta alınacak iş kalmadı.
+- Canlıyla birleşik 1386 kural testi, derleme ve GitHub testi geçti; beş oyuna dik ve yatık telefon boyutunda bakıldı. Gerçek telefonda denenmedi.
+- Küçük not: Yumruk ve tekme'de üst üste gelen iki hedefte üsttekinin yazısı alttaki hedefin halkasına değiyor, okunuyor. Sıradaki elden geçirmede bakılabilir.
+- **Rapor:** Beş hareket ve nişan oyunu daha düz renk yerine gerçekçi manzaraların önünde oynanıyor.
