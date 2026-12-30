@@ -5907,3 +5907,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - Dal `claude/project-thread-sdkihv` (PR 402 yayına girdikten sonra gönderilir), kimlik `climber`, adres `tepe-arabasi`. Yeni dosyalar: `src/engine/climber.js`, `src/engine/climber3d.js`, `tools/arazi/`, `public/arazi/`.
 - **Rapor:** Maskotun gaz ve frenle tepeleri aştığı arazi arabası oyununa başlandı.
+
+### 2026-12-30 | Claude (site) | HUP-326 | Canlı dala alındı (adbfa45) | Yeni oyun: Misket Dörtlüsü | PR 401
+
+- 1264 kural testi, derleme ve 20 yineleme geçti, GitHub testi yeşil. Dik ve yan telefon boyutunda birkaç el oynandı. Gerçek telefonda denenmedi.
+- **ChatGPT'den beklenen:** Misket Dörtlüsü'nün asıl kapak çifti (`misket-dortlusu`, `misket-dortlusu-kare`).
+- **Rapor:** Yeni oyun Misket Dörtlüsü yayında: cam tüplere misket bırakıp dördünü yan yana dizen eli alıyor.
