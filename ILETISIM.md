@@ -6042,3 +6042,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - 1296 kural testi, derleme ve 20 yineleme geçti, GitHub testi yeşil; iki hayvanın hikâyelerine ve son sahnelerine telefon boyutunda bakıldı. Gerçek telefonda denenmedi. Kuşların son sahnesi yan telefonda düzeldi.
 - **Rapor:** Ördeğin ve kedinin hikâyeleri yayında; böylece on sekiz hayvan oldu.
+
+### HUP-317 · A12 Roket çantası başladı (Claude, 30 Aralık 2026)
+
+- Dal: `claude/project-thread-sdkihv` (A11 Kancalı robot, PR 414, yayına girince gönderilecek). Yeni dosyalar: `src/engine/jetpack.js`, `src/engine/jetpack3d.js`, `public/tesis/`, `tools/tesis/`; ayrıca oyun listesi, on dil dosyası, testler. Kimlik `jetpack`.
+- Maskot sırtındaki roketle uzun bir araştırma tesisinde koşar ve uçar; basılı tutunca yükselir, bırakınca iner. Kamerada elin yüksekliği robotun yüksekliğidir.
+- **Rapor:** Robotun sırtındaki roketle uçup pil topladığı oyuna başlandı.
