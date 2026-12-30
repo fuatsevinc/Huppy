@@ -24,9 +24,9 @@ Object.assign(Game.prototype, {
     const { S, W, H, base } = this, r = S * R.r, room = s => s < 0 ? hip.x - r : W - r - hip.x, near = S * (foot ? .3 : .28) + (R.r > .11 ? S * .03 : 0);
     for (let i = 0; i < 40; i++) {
       let s = side || (Math.random() < .5 ? -1 : 1); if (room(s) < near && room(-s) > room(s)) { if (side) return null; s = -s; }
-      const x = clamp(hip.x + s * rnd(near, Math.max(near, Math.min(S * (foot ? .42 : .44), room(s)))), r, W - r), top = this.keeperClear(x) + r * 1.1;
+      const x = clamp(hip.x + s * rnd(near, Math.max(near, Math.min(S * (foot ? .42 : .44), room(s)))), r * 1.25, W - r * 1.25), top = this.keeperClear(x) + r * 1.1;
       const y = clamp(foot ? base.foot - S * rnd(.14, .32) : base.nose + S * rnd(-.12, R.combo ? .4 : .28), Math.max(r, top), H - r);
-      if (!this.pads_.some(o => Math.hypot(o.x - x, o.y - y) < (r + o.r) * (R.combo ? 1.1 : 1.2))) return { foot, r, x, y, side: s, age: 0 };
+      if (!this.pads_.some(o => Math.hypot(o.x - x, o.y - y) < (r + o.r) * (R.combo ? 1.1 : 1.4))) return { foot, r, x, y, side: s, age: 0 };
     }
     return null;
   },
@@ -91,7 +91,7 @@ Object.assign(Game.prototype, {
       if (t.lit != null) { x.fillStyle = '#7dff9b90'; x.beginPath(); x.arc(0, 0, r, 0, TAU); x.fill(); }
       if (!off) { x.strokeStyle = left < .3 ? '#ff5a6e' : '#ffcb2e'; x.lineWidth = S * .018; x.beginPath(); x.arc(0, 0, r * 1.2, -Math.PI / 2, -Math.PI / 2 + TAU * left); x.stroke(); }
       if (t.n) { x.fillStyle = off ? '#fff' : '#ffcb2e'; x.strokeStyle = INK; x.lineWidth = r * .08; x.beginPath(); x.arc(0, 0, r * .48, 0, TAU); x.fill(); x.stroke(); x.fillStyle = INK; x.font = `700 ${r * .72}px Rubik,system-ui,sans-serif`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(t.n, 0, r * .04); }
-      x.restore(); if (!off) this.label(x, t.foot ? T.kick : T.punch, t.x, Math.min(this.H - S * .03, t.y + r * 1.65), S * .05);
+      x.restore(); const say = t.foot ? T.kick : T.punch, half = Math.min(this.W / 2, say.length * S * .017 + S * .01); if (!off) this.label(x, say, clamp(t.x, half, this.W - half), Math.min(this.H - S * .03, t.y + r * 1.65), S * .05);
     }
     x.restore();
   },

@@ -163,7 +163,7 @@ Object.assign(Game.prototype, {
   // ---- çizim
   brickDraw(x) {
     const S = this.brick_; if (!S || this.over) return; const { U, W, H } = this, P = this.brickPlace(), M = RULES[this.mode.id], { s } = P, X = u => P.x + u * s, Y = v => P.y + v * s, low = Y(P.pad + 1.4), t = this.clock;
-    x.save(); if (this.touch) { const g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#2a1a63'); g.addColorStop(1, '#120a30'); x.fillStyle = g; x.fillRect(0, 0, W, H); }
+    x.save(); if (this.touch && !this.view?.fon) { const g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#2a1a63'); g.addColorStop(1, '#120a30'); x.fillStyle = g; x.fillRect(0, 0, W, H); }
     x.globalAlpha = this.touch ? .55 : .62; x.fillStyle = '#0d0826'; x.fillRect(P.x, P.y, P.w, low - P.y); x.globalAlpha = 1;
     this.handsBehind?.(x);   // kamerada gerçek el: tahtanın önünde, tuğlaların, topun ve çubuğun arkasında
     // El biraz karartılır; beyaz top ve çubuk önünde kolay seçilir.
