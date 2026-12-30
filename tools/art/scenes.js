@@ -9,6 +9,8 @@ import { drawFloor } from '../../src/engine/tower.js';
 import { KINDS, SIZE } from '../../src/engine/merge.js';
 import { drawVial } from '../../src/engine/pour.js';
 import { drawCell, drawVine } from '../../src/engine/vines.js';
+import { drawBloom, drawHose, drawTap } from '../../src/engine/hoses.js';
+import { drawHog, drawMoon, drawNum, drawPile } from '../../src/engine/hogs.js';
 import { World, box as slabOf, disc as roundel } from '../../src/engine/physics.js';
 import { BEASTS, drawBeast } from '../../src/engine/crawl.js';
 import { drawMan } from '../../src/engine/chess.js';
@@ -60,7 +62,7 @@ const bots = Object.fromEntries(await Promise.all(['sevinc', 'merhaba', 'tamam',
 await loadSprites('/public/', ['maskot-cocuk']);
 const disc = (r, h, m) => new THREE.Mesh(new THREE.CylinderGeometry(r, r, h, 96), m);
 export const W = 1200, H = 800;
-export const SQUARE = { vines: [640, 800], pour: [745, 800], crawl: [640, 800], treasure: [550, 800], brick: [650, 800], sling: [640, 800], sketch: [735, 800], kick: [650, 800], keeper: [660, 800], fight: [640, 800], ball: [610, 800], slice: [610, 800], pop: [640, 800], pong: [640, 800], wave: [600, 800], mole: [600, 800], catch: [600, 800] };
+export const SQUARE = { hogs: [640, 800], hoses: [640, 800], vines: [640, 800], pour: [745, 800], crawl: [640, 800], treasure: [550, 800], brick: [650, 800], sling: [640, 800], sketch: [735, 800], kick: [650, 800], keeper: [660, 800], fight: [640, 800], ball: [610, 800], slice: [610, 800], pop: [640, 800], pong: [640, 800], wave: [600, 800], mole: [600, 800], catch: [600, 800] };
 const lines = c => mat(c, { metalness: .85, roughness: .1, clearcoat: 1, clearcoatRoughness: .04, emissive: c, emissiveIntensity: .3, envMap: STUDIO, envMapIntensity: .9 });
 const glow = c => new THREE.MeshBasicMaterial({ color: c, toneMapped: false });
 
@@ -124,6 +126,12 @@ export const ART = {
     x.filter = 'blur(9px)'; x.drawImage(meadow, 200, 0, meadow.height * 1.5, meadow.height, -30, -30, 1260, 860); x.filter = 'none'; const g = x.createLinearGradient(0, 0, 0, 800); g.addColorStop(0, '#06281c66'); g.addColorStop(1, '#06281cd0'); x.fillStyle = g; x.fillRect(0, 0, 1200, 800); reseed(5); for (let i = 0; i < 22; i++) soft(x, rand(40, 1160), rand(30, 770), rand(5, 26), '#fff6b070');
     for (const [n, a, b, c] of [['bukalemun', [275, 160], [985, 112], '#2fd8c8'], ['yilan', [268, 350], [1008, 305], '#ff9a4d'], ['kertenkele', [275, 535], [1005, 480], '#8ff04a'], ['tirtil', [340, 720], [1000, 664], '#d8ff5a']]) { x.save(); x.filter = 'blur(14px)'; x.strokeStyle = c + '66'; x.lineWidth = 110; x.lineCap = 'round'; x.beginPath(); x.moveTo(...a); x.lineTo(...b); x.stroke(); x.restore(); crawler(x, n, a, b, 58, { clock: a[1] / 90, sing: n === 'yilan' || n === 'kertenkele', amp: n === 'yilan' ? 14 : 0, age: .02 }); }
     for (const [X, Y, s, c] of [[330, 260, 1.2, '#ffd21f'], [850, 215, 1, '#fff'], [1080, 410, 1.15, '#7dff9b'], [150, 455, .9, '#ff8fd0'], [600, 420, .9, '#5ff4ff']]) { x.save(); x.translate(X, Y); x.scale(s, s); x.rotate(-.1); for (const [k, w] of [['#0c2018', 15], [c, 7]]) { x.strokeStyle = x.fillStyle = k; x.lineWidth = w; x.lineCap = 'round'; x.beginPath(); x.moveTo(15, 0); x.lineTo(15, -58); x.quadraticCurveTo(38, -48, 36, -24); x.stroke(); x.beginPath(); x.ellipse(0, 0, 18, 13, -.35, 0, 7); x.stroke(); x.fill(); } x.restore(); } }, g: G() }),
+  hogs: () => ({ wall: null, bg(x) {
+    const g = x.createLinearGradient(0, 0, 0, 800); g.addColorStop(0, '#ffc27a'); g.addColorStop(1, '#a8501f'); x.fillStyle = g; x.fillRect(0, 0, 1200, 800); const n = 4, s = 184, X = 262, Y = 34, p = i => [X + (i % 4 + .5) * s, Y + ((i / 4 | 0) + .5) * s]; x.fillStyle = '#5a3218'; x.strokeStyle = '#1c1430'; x.lineWidth = 7; x.beginPath(); x.roundRect(X - 22, Y - 22, n * s + 44, n * s + 44, 26); x.fill(); x.stroke();
+    for (let i = 0; i < 16; i++) { x.fillStyle = (i % 4 + (i / 4 | 0)) % 2 ? '#8fbd55' : '#7aa944'; x.fillRect(X + i % 4 * s, Y + (i / 4 | 0) * s, s, s); } const M = ['p', 1, 1, 'p', 1, 2, 'h', 1, 1, 'h', 2, 1, 'p', 'm', 'p', 'p']; M.forEach((m, i) => { const [a, b] = p(i); if (m === 'h') drawHog(x, a, b, s * .98); else if (m === 'p' || m === 'm') { drawPile(x, a, b, s); if (m === 'm') drawMoon(x, a, b - 10, s * .25); } else drawNum(x, m, a, b, s * .6); }); x.drawImage(bots.merhaba, 40, 440, 350, 350); }, g: G() }),
+  hoses: () => ({ wall: null, bg(x) {
+    x.filter = 'blur(6px)'; x.drawImage(meadow, 0, 0, meadow.width, meadow.height, -20, -20, 1240, 850); x.filter = 'none'; const n = 5, s = 148, X = 270, Y = 36, p = (c, r) => ({ x: X + (c + .5) * s, y: Y + (r + .5) * s }); x.fillStyle = '#7a4a26'; x.strokeStyle = '#1c1430'; x.lineWidth = 7; x.beginPath(); x.roundRect(X - 22, Y - 22, n * s + 44, n * s + 44, 26); x.fill(); x.stroke(); for (let i = 0; i < 25; i++) { x.fillStyle = (i % 5 + (i / 5 | 0)) % 2 ? '#9adb62' : '#7fc44c'; x.fillRect(X + i % 5 * s, Y + (i / 5 | 0) * s, s, s); }
+    const H = [['#f4304c', [[0, 0], [0, 1], [0, 2], [1, 2], [2, 2], [2, 1]]], ['#2468ff', [[1, 0], [2, 0], [3, 0], [4, 0], [4, 1], [4, 2]]], ['#ffd11a', [[0, 4], [1, 4], [2, 4], [2, 3], [3, 3], [4, 3], [4, 4]]]]; for (const [c, l] of H) drawHose(x, l.map(q => p(...q)), s, c); for (const [c, l] of H) { const a = p(...l[0]), b = p(...l.at(-1)); drawTap(x, a.x, a.y, s * 1.1, c); drawBloom(x, b.x, b.y, s * 1.5, c); } x.drawImage(bots.sevinc, 60, 430, 350, 350); }, g: G() }),
   vines: () => ({ wall: null, bg(x) {
     x.filter = 'blur(3px)'; x.drawImage(valley, 160, 0, 1728, 1152, -10, -10, 1220, 820); x.filter = 'none'; const rope = (a, b, sag, k) => drawVine(x, Array.from({ length: 13 }, (_, i) => { const u = i / 12; return { x: a[0] + (b[0] - a[0]) * u, y: a[1] + (b[1] - a[1]) * u + Math.sin(u * Math.PI) * sag }; }), 105, k);
     soft(x, 640, 350, 190, '#5dffa0'); rope([330, -20], [600, 300], 26, 0); rope([1000, -20], [860, 230], -10, 2); drawCell(x, 650, 372, 200, -.5);
