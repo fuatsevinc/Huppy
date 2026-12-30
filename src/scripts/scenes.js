@@ -35,6 +35,7 @@ import { drawBloom, drawHose, drawTap } from '../engine/hoses.js';
 import { drawHog, drawNum, drawPile } from '../engine/hogs.js';
 import { drawLantern, drawLetter } from '../engine/lantern.js';
 import { drawPeg, drawYarn } from '../engine/yarn.js';
+import { drawPanes, split } from '../engine/panes.js';
 import { drawTruck } from '../engine/depot.js';
 import { MINIS, drawMini } from '../engine/snake.js';
 import { drawCube } from '../engine/cubes.js';
@@ -79,6 +80,7 @@ export const scenes = {
   cubes: ['#4f9fdc','#173a78','robot-tamam robot-sevinc'],
   harvest: ['#f0a63c','#7c3a1a','elma limon üzüm karpuz hasat robot-sevinc robot-merhaba'],
   four: ['#6fb6e8','#2f7a45','robot-sevinc robot-merhaba'],
+  panes: ['#8fd3ff','#2f5fae','robot-sevinc robot-merhaba'],
   yarn: ['#ffb7cf','#a03468','robot-sevinc robot-merhaba'],
   lantern: ['#5a6fd0','#141a52','robot-sevinc robot-merhaba'],
   hogs: ['#ffc27a','#b4602a','robot-sevinc robot-merhaba'],
@@ -221,6 +223,7 @@ const tau = Math.PI * 2;
 const {sin, cos, max, min, abs} = Math;
 const jump = t => 4*t*(1-t);
 
+let paneCard;
 export function paint(ctx, id, time, target) {
   const phase = time / 1.65, t = phase % 1, a = tau*t;
   const beat = cos(a), swing = sin(a), lift = jump(t);
@@ -624,6 +627,10 @@ export function paint(ctx, id, time, target) {
       const c=time%6, turn=Math.sin(time*1.05), glide=c>2.2, w=Math.sin(time*8), key=glide?'kanat-duz':w>.45?'kanat-ust':w<-.45?'kanat-alt':'kanat-duz', fall=glide?Math.sin((c-2.2)/3.8*Math.PI):0;
       x.save(); x.translate(50-turn*7,30-fall*5); x.rotate(-turn*.12); const s=132+fall*16; x.drawImage(sprite('kus-vadi'),-s/2,-s*.42,s,s); x.restore();
       draw(key,50+turn*13,38+fall*4-(glide?0:w*2),64+fall*6,turn*.34); break;
+    }
+    case 'panes': {
+      // Sayılar sırayla bulunur, camlar renklenir, sonunda balık görünür.
+      if(!paneCard){ let k=5; paneCard=split(9,()=>(k=(k*16807)%2147483647)/2147483647); paneCard.forEach((c,i)=>{ c.k=(i*4+2)%9; }); } const t=time%5.4, n=t*2.4-.8, lit=i=>Math.min(1,Math.max(0,(n-paneCard[i].k)*2.2)), bob=Math.sin(time*2)*1.2; drawPanes(x,paneCard,'balik',58,44,37,lit,i=>lit(i)<.5?paneCard[i].k+1:''); draw(n>9?'robot-sevinc':'robot-merhaba',21,78+bob,38); break;
     }
     case 'yarn': {
       // İp ilk harften son harfe uzanır, kelime sarılınca robot sevinir.
