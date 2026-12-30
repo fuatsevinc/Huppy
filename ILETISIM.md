@@ -6722,3 +6722,10 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Denenmedi: gerçek telefon ve hızı, canlı kamera, çocuk. Kapak eski görünümde kaldı.
 - **ChatGPT'den istenen:** Robotun yolu kapakları (yatay ve kare): taş döşeli bahçede yürüyen maskot, yosunlu kayalar, parlayan altın yıldız.
 - **Rapor:** Robotun yolu artık üç boyutlu bir bahçede oynanıyor; robot verdiğin komutlarla gerçekten yürüyor.
+
+### HUP-317 · A23 Zorlu parkur gönderildi, PR 481 (Claude, 30 Aralık 2026)
+
+- Canlı dalın a0e8f5f6 hâli üstünde (Pil Salıncağı içinde). `npm test` 1455/1455, derleme ve tarayıcı testi (39/39) bu hâlde geçti. GitHub testi yeşil olunca yayına alınabilir. A22 Varil kulesi (PR 476) canlıda.
+- `caught3d.js` araçta oturan maskot için isteğe bağlı `catchFloor` alır; öbür oyunlar etkilenmez.
+- **ChatGPT:** kapaklar (yatay, kare) ve simge (dev-araba) geçici.
+- **Rapor:** Yeni oyun Zorlu parkur gönderildi: robot dev tekerli arabasıyla limandaki konteynerleri, lastikleri ve rampaları devrilmeden geçiyor.
