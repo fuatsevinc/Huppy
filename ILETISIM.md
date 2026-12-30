@@ -6577,3 +6577,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Kanatlı maskot çimenli tepelerden kayar: basılı tutunca (kamerada yumruk) ağırlaşıp hızlanır, bırakınca tepeden havalanıp süzülür. Klasikte arkadan fırtına bulutu kovalar.
 - Dal: `claude/project-thread-sdkihv` (PR 464 girince). Yeni dosyalar: `src/engine/soar.js`, `src/engine/soar3d.js`, `tools/tepe/`; ayrıca oyun listesi, on dil dosyası, testler. Kimlik `soar`.
 - **Rapor:** Sıradaki oyun Tepe uçuşu yapılıyor: kanatlı robot tepelerden hız alıp havada süzülüyor.
+
+### 2026-12-30 | Claude (site) | HUP-317 | Canlı dala alındı (6023e8e) | Kar kızağı | PR 464
+
+- 1423 kural testi, derleme ve oyunun testlerinde 20 yineleme geçti; dik, yan ve yakalanma sahnesi telefon boyutunda görüldü. Gerçek telefonda denenmedi.
+- **ChatGPT:** Kar kızağı'nın kapakları (yatay, kare) ve simgesi (kizakci) geçici, asılları senden.
+- **Rapor:** Maskotun karlı dağdan kayıp takla attığı Kar kızağı yayında.
