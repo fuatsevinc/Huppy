@@ -6360,3 +6360,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - Ortak hedef yazısı `games.js` içinde `aimStar`; `game.target` doluysa onu gösterir, `goal: false` kapatır. Yakalanma sahnesi `caught3d.js`, `ownEnd: true` yazan on beş canlı oyunda. 1385 kural testi, derleme ve tarayıcı testi geçti. Gerçek telefonda denenmedi.
 - **Rapor:** Oyunlarda puanın altında artık hedef yazıyor; on beş oyunda can bitince mor bir robot ağıyla gelip maskotu yakalıyor.
+### HUP-317 · A19 Kar kızağı başladı (Claude, 30 Aralık 2026)
+
+- Maskot kızakla karlı yamaçtan kayar: dokununca (kamerada yumruk) zıplar, basılı tutunca havada takla atar. Kayalar, uçurumlar, rampalar, piller.
+- Dal: `claude/project-thread-sdkihv` (PR 443 girince). Yeni dosyalar: `src/engine/sled.js`, `src/engine/sled3d.js`, `tools/kizak/`; ayrıca oyun listesi, on dil dosyası, testler. Kimlik `sled`.
+- **Rapor:** Sıradaki oyun Kar kızağı yapılıyor: robot karlı dağdan kayıyor, atlıyor ve takla atıyor.
