@@ -7329,6 +7329,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Rapor:** Kod, düğme, güvenlik ve çeviri hatalarını yayından önce yakalamak için dört kısa kontrol yöntemi projeye eklendi, site yavaşlamadı.
 
 ### HUP-317 · A39 Işık çemberi gönderildi, PR 536; A40 Blok dünyası başladı (Claude, 30 Aralık 2026)
+- **31.12.2026 · HUP-317 A39 · Işık Çemberi görselleri · Sorumlu ChatGPT** — “Huppio geliştirme kapsamında ChatGPT’ye atanmış yeni veya yarım kalmış görevleri tamamla, Claude’un aktif işlerini ve yürüyen HUP-11 çalışmasını tekrarlama. Ayrı tasarım dalında çalış, test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle.” `chatgpt/tasarim-isik-cemberi` · Başladı.
 
 - Canlı dalın 9fe84daa hâli üstünde. `npm test`, derleme ve tarayıcı testleri yerelde geçti. A38 Kule bekçisi (PR 531) canlıda.
 - Sonu olmayan bahçe ve tüylü yaratık başka oyunlarda da kullanılabilir: `halo3d.js` içindeki `loop()`, `fur()`, `shine()`.
