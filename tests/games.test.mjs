@@ -79,6 +79,7 @@ import * as Billiard from '../src/engine/billiard.js';
 import * as Pinball from '../src/engine/pinball.js';
 import * as Clump from '../src/engine/clump.js';
 import * as Marble from '../src/engine/marble.js';
+import * as Shield from '../src/engine/shield.js';
 import * as Hoop from '../src/engine/hoops.js';
 import * as Golf from '../src/engine/golf.js';
 import { BIRDS, Land, project } from '../src/engine/flight.js';
@@ -6336,12 +6337,52 @@ test('bilye yolu: son kapıda puan gelir, iki bölümde bir can döner, yeni yol
 test('bilye yolu: her yol kesintisizdir, piller ve yıldızlar yolun üstündedir', () => {
   for (let s = 0; s < 60; s++) for (const no of [0, 1, 2, 3, 8]) for (const R of Object.values(Marble.RULES)) { const T = Marble.route(s * 13 + 5, no, R); for (let i = 1; i < T.S.length; i++) { assert.equal(T.S[i].a, T.S[i - 1].b); assert.ok(Math.abs(T.S[i].y0 - T.S[i - 1].y1) < 1e-9); } assert.ok(T.S.at(-1).end); for (const c of [...T.cells, ...T.stars]) { const n = Marble.part(T, c.s); assert.ok(Math.abs(c.u) < n.w, `${s} ${no} ${n.k}`); assert.ok(!n.gap || c.s < n.a + n.gap[0] || c.s > n.a + n.gap[1], `${s} ${no} boşlukta`); } }
 });
+// ---- Bahçe kalkanı
+// Yapay oyuncu: advise() neyi nereye dikeceğini söyler; önce kartı, sonra kareyi gerçek bir oyuncu gibi gösterir. think iki dikiş arasındaki süre.
+const shieldBot = (mode, by, { W = 1280, H = 720, secs = 200, think = 1.5, stop } = {}) => {
+  const g = new Game('shield', W, H, null, { touch: by !== 'el', mode }), t = new Touch(); let wait = 2, plan = [], hold = 0, at = { x: W / 2, y: H * .02 }; g.wait = 0;
+  const tap = k => { t.key(k, true, g); g.update(1 / 60, t.hands(g, 1 / 60)); t.key(k, false, g); };
+  for (let i = 0; i < 60 * secs && !g.over && !stop?.(g); i++) {
+    const Q = g.shield_; if (Q && (wait -= 1 / 60) <= 0 && !plan.length) { wait = think * (.7 + Math.random() * .6); const a = Shield.advise(Q, g.shieldCards()), L = g.shieldSpots(); if (a) { plan = [L.find(q => q.k === a.k), L.find(q => q.i === a.i)]; if (Q.pick === a.k) plan.shift(); hold = 0; } }
+    if (by === 'el') { if (plan.length) { at = plan[0]; if ((hold += 1 / 60) > .7) { plan.shift(); hold = 0; } } else at = { x: W * .5, y: H * .02 }; const l = handUp([0, 1, 0, 0, 0], W / 2, H / 2, 90), dx = at.x - l[8].x, dy = at.y - l[8].y; g.update(1 / 60, [{ id: 1, c: { x: at.x, y: at.y }, l: l.map(p => ({ ...p, x: p.x + dx, y: p.y + dy })) }]); continue; }
+    if (plan.length && by === 'dokun') { const q = plan.shift(); t.press(1, q.x, q.y); for (let j = 0; j < 4; j++) g.update(1 / 60, t.hands(g, 1 / 60)); t.release(1); for (let j = 0; j < 4; j++) g.update(1 / 60, t.hands(g, 1 / 60)); continue; }
+    if (plan.length) { const q = plan.shift(); if (q.k) tap(String(g.shieldCards().indexOf(q.k) + 1)); else { for (let j = 0; j < 12 && (Q.pad ?? 7) !== q.i; j++) { const p = Q.pad ?? 7, dc = q.i % Shield.COLS - p % Shield.COLS, dr = (q.i / Shield.COLS | 0) - (p / Shield.COLS | 0); tap(dc > 0 ? 'ArrowRight' : dc < 0 ? 'ArrowLeft' : dr > 0 ? 'ArrowUp' : 'ArrowDown'); } tap(' '); } continue; }
+    g.update(1 / 60, t.hands(g, 1 / 60));
+  } return g;
+};
+test('bahçe kalkanı: dikkatli oyuncu yıldız alır, hiç oynamayan puan almaz', () => {
+  for (const mode of Object.keys(Shield.RULES)) { let one = 0, two = 0; for (const s of [2, 5, 8, 11]) { const g = seeded(s * 7919, () => shieldBot(mode, 'dokun', { secs: 700 })); if (g.score >= g.stars[0]) one++; if (g.score >= g.stars[1]) two++; } assert.equal(one, 4, `${mode} bir yıldız`); assert.ok(two >= 2, `${mode} iki yıldız: ${two}`); }
+  for (const mode of Object.keys(Shield.RULES)) seeded(7919 * 3, () => { const g = new Game('shield', 1280, 720, null, { touch: true, mode }), t = new Touch(); g.wait = 0; for (let i = 0; i < 60 * 160 && !g.over; i++) g.update(1 / 60, t.hands(g, 1 / 60)); assert.ok(g.score < g.stars[0], `${mode} ${g.score}`); if (mode === 'klasik') assert.equal(g.lives, 0); });
+});
+test('bahçe kalkanı: el, dokunma ve tuşla her ekranda dikilir', () => {
+  let s = 5011; for (const by of ['el', 'dokun', 'tuş']) for (const [W, H] of [[1280, 720], [720, 1280], [360, 740]]) for (const mode of Object.keys(Shield.RULES)) {
+    const g = seeded(s++ * 7919, () => shieldBot(mode, by, { W, H, secs: 45, stop: g => { for (const o of g.shield_?.clouds || []) assert.ok(Number.isFinite(o.d) && Number.isFinite(o.hp)); } })), n = g.shield_.beds.filter(Boolean).length; assert.ok(n >= 3, `${mode} ${by} ${W}: ${n} çiçek`); assert.ok(g.score > 0, `${mode} ${by} ${W}: ${g.score}`);
+  }
+});
+// Kurulu bahçe: yalnızca verilen çiçekler ve bulutlar vardır, pil düşmez.
+const shieldAt = (mode, beds, clouds, secs, set = () => {}) => seeded(9 * 7919, () => { const g = new Game('shield', 1280, 720, null, { touch: true, mode }); g.wait = 0; g.update(1 / 60, []); const Q = g.shield_; Q.list = [[999, 'minik', 0]]; Q.drip = 999; Q.save = 0; for (const [k, i] of beds) Q.beds[i] = { k, hp: Shield.PLANTS[k].hp, t: Q.t - 2, wait: 0, wet: 0, hit: -9 }; Q.clouds = clouds.map(([k, c, d], id) => ({ id: id + 50, k, c, d, hp: Shield.CLOUDS[k].hp, all: Shield.CLOUDS[k].hp, t: Q.t, hit: -9, back: 0, joy: 0, rain: 0 })); set(Q, g); for (let i = 0; i < secs * 60; i++) g.update(1 / 60, []); return { g, Q }; });
+test('bahçe kalkanı: her çiçek kendi işini yapar', () => {
+  const a = shieldAt('klasik', [['ufle', 7]], [['minik', 2, 5], ['minik', 3, 5]], 6.5); assert.equal(a.g.score, 2); assert.equal(a.Q.clouds.find(o => o.c === 3).hp, 4, 'yandaki sıraya üflemez');
+  const r = shieldAt('klasik', [['ruzgar', 7]], [['minik', 1, 5], ['minik', 2, 5], ['minik', 3, 5], ['minik', 4, 5]], 5); for (const c of [1, 2, 3]) assert.ok(r.Q.clouds.find(o => o.c === c).hp < 4, `${c}`); assert.equal(r.Q.clouds.find(o => o.c === 4).hp, 4); assert.ok(r.Q.clouds.find(o => o.c === 2).d > r.Q.clouds.find(o => o.c === 4).d, 'geri iter');
+  const m = shieldAt('klasik', [['mantar', 12]], [['minik', 2, 3]], 12); assert.ok(m.Q.clouds[0].d > 2.5, 'mantarın önünde bekler'); assert.ok(m.Q.beds[12].hp < Shield.PLANTS.mantar.hp);
+  const k = shieldAt('klasik', [['kusak', 12]], [['minik', 1, 3], ['kocaman', 2, 3], ['minik', 4, 3]], .3); assert.equal(k.Q.beds[12], null); assert.ok(k.Q.clouds.find(o => o.k === 'kocaman').hp < 2); assert.equal(k.g.score, 2); assert.equal(k.Q.clouds.find(o => o.c === 4).hp, 4);
+  const p = shieldAt('klasik', [['pil', 2]], [], 4, Q => { Q.cash = 0; }); assert.equal(p.Q.cash, 1);
+});
+test('bahçe kalkanı: robot dalgada bir bulutu geri üfler, sonraki can götürür; süreli ve sakin sürümde can yoktur', () => {
+  const s = shieldAt('klasik', [], [['minik', 2, -.9]], .5, Q => { Q.save = 1; }); assert.equal(s.g.lives, 3); assert.equal(s.Q.save, 0); assert.ok(s.Q.clouds[0].d > -.9); const l = shieldAt('klasik', [], [['minik', 2, -.9]], .5); assert.equal(l.g.lives, 2); assert.equal(l.Q.clouds.length, 0);
+  const c = shieldAt('sakin', [], [['minik', 2, -.9]], 4); assert.equal(c.g.lives, 0); assert.ok(!c.g.over); assert.ok(c.Q.clouds[0].d > 2); const u = shieldAt('sure', [], [['minik', 2, -.9]], .5); assert.equal(u.Q.clouds.length, 0); assert.ok(!(u.g.ending > 0));
+});
+test('bahçe kalkanı: pili yetmeyen dikemez, biten dalga puan verir, kartlar karelerin üstüne binmez', () => {
+  const n = shieldAt('klasik', [], [], .1, (Q, g) => { Q.cash = 2; Q.pick = 'ufle'; g.shieldAct(Q, 7); }); assert.equal(n.Q.beds[7], null); assert.equal(n.Q.cash, 2); const w = shieldAt('klasik', [['ufle', 7]], [['minik', 2, 2.5]], 9, Q => { Q.list = []; }); assert.ok(w.Q.no >= 1); assert.ok(w.g.score >= 7);
+  for (let no = 0; no < 12; no++) { const L = Shield.wave(no, Shield.RULES.klasik, Math.random); assert.equal(L.some(q => q[1] === 'mor'), no % 3 === 2); for (const [t, k, c] of L) { assert.ok(t >= 0 && Shield.CLOUDS[k] && c >= 0 && c < Shield.COLS); } } assert.ok(!Shield.wave(2, Shield.RULES.sakin).some(q => q[1] === 'mor'));
+  for (const [W, H] of [[1280, 720], [720, 1280], [360, 740], [844, 390]]) { const g = new Game('shield', W, H, null, { touch: true, mode: 'klasik' }); g.wait = 0; g.update(1 / 60, []); for (const q of g.shieldSpots()) { assert.ok(q.x > 0 && q.x < W && q.y > 0 && q.y < H, `${W} ${q.k || q.i}`); assert.equal(g.shieldAt(q), q.k ? 'k' + q.k : q.i, `${W}x${H} ${q.k || q.i}`); } }
+});
 test('hedef: puanın yanında sıradaki yıldız durur, bölümün hedefi varsa o yazar', () => {
   const g = new Game('penalty', 1280, 720, null, { touch: true }), S = g.mode.stars; assert.equal(g.aimStar().need, S[0]); g.score = S[0]; assert.equal(g.aimStar().need, S[1]); g.score = S[2]; assert.equal(g.aimStar().need, null); g.score = 3; g.target = 12; assert.equal(g.aimStar().need, 12); g.score = 12; assert.equal(g.aimStar().need, null);
   for (const d of GAMES) { if (d.free || d.held || d.bare || d.goal === false || !d.modes?.[0]?.stars) continue; const a = new Game(d.id, 390, 844, null, { touch: true }).aimStar(); assert.ok(a?.need > 0, d.id); }
 });
 test('yakalanma sahnesi: can bitince oynar ve sonra oyun biter; üç boyut yoksa ya da can varsa oynamaz', () => {
-  const own = GAMES.filter(d => d.ownEnd && !d.wild).map(d => d.id); for (const id of ['runner', 'copter', 'isles', 'hedge', 'strider', 'hopper', 'helix', 'climber', 'meteor', 'swing', 'jetpack', 'rhythm', 'leap', 'hoops', 'penalty', 'sled', 'soar', 'dash', 'barrel', 'trial', 'park', 'escort', 'hole', 'dew', 'area', 'patrol', 'lander', 'angler', 'archer', 'billiard', 'pinball', 'clump', 'marble']) {
+  const own = GAMES.filter(d => d.ownEnd && !d.wild).map(d => d.id); for (const id of ['runner', 'copter', 'isles', 'hedge', 'strider', 'hopper', 'helix', 'climber', 'meteor', 'swing', 'jetpack', 'rhythm', 'leap', 'hoops', 'penalty', 'sled', 'soar', 'dash', 'barrel', 'trial', 'park', 'escort', 'hole', 'dew', 'area', 'patrol', 'lander', 'angler', 'archer', 'billiard', 'pinball', 'clump', 'marble', 'shield']) {
     assert.ok(own.includes(id), id); const run = scene => { const g = new Game(id, 1280, 720, null, { touch: true }); g.wait = 0; if (scene) g.view = { scene: { shoot() {}, point: () => ({ x: 0, y: 0, s: 1 }) } }; g.lives = 1; g.lose(.9); let n = 0; while (!g.over && n < 900) { g.update(1 / 60, []); n++; } return [g, n / 60]; };
     const [a, long] = run(true), [b, short] = run(false); assert.ok(a.over && a.caught_ > 4, id); assert.ok(long > 5 && long < 5.4, `${id} ${long}`); assert.ok(b.over && !b.caught_ && short < 1.1, `${id} ${short}`);
     const t = a.turned(720, 1280, {}); assert.equal(t.caught_, a.caught_); } const c = new Game('hoops', 1280, 720, null, { touch: true, mode: 'sure' }); assert.equal(c.canCatch(), false);
