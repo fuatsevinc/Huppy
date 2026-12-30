@@ -6294,3 +6294,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Dosyalar: yeni `src/scripts/oyuncu.js`, `src/data/hedefler.js`, `src/i18n/oyuncu.js`, `src/pages/[lang]/oyuncu.astro`; ayrıca `src/engine/player.js`, `Player.astro`, `Base.astro`, oyun sayfası, çerez ve aile metinleri, testler. `games.js` değişmez.
 - **HUP-333 ile bağlantı:** bölümü olan oyunda `player.js` her turun başında `game.target` alanına o bölümün puan hedefini yazar. Puanın yanındaki ortak hedef yazısı `this.target` doluysa onu, boşsa sıradaki yıldız eşiğini göstersin.
 - **Rapor:** İsteyen oyuncunun puanlarını biriktirdiği oyuncu kartı ve geçilecek bölümler yapılıyor.
+
+### 2026-12-30 | Claude (site) | HUP-332 | Canlı dala alındı (6fb1d16) | Yeni oyun: Bulut Kulesi | PR 436
+
+- 1375 kural testi, derleme ve 20 yineleme geçti; GitHub testi yeşil. Dokunarak dört telefon görünümünde oynandı. Gerçek telefonda denenmedi. Kapağı geçici.
+- **Rapor:** Yeni oyun Bulut Kulesi yayında; çocuk vinçten sallanan katları üst üste bırakıp kuleyi bulutlara yükseltiyor.
