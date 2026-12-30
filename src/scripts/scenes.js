@@ -30,6 +30,7 @@ import { drawTile } from '../engine/sudoku.js';
 import { drawBlock } from '../engine/blocks.js';
 import { drawFloor } from '../engine/tower.js';
 import { drawPlanet } from '../engine/merge.js';
+import { drawCell, drawVine } from '../engine/vines.js';
 import { drawTruck } from '../engine/depot.js';
 import { MINIS, drawMini } from '../engine/snake.js';
 import { drawCube } from '../engine/cubes.js';
@@ -74,6 +75,7 @@ export const scenes = {
   cubes: ['#4f9fdc','#173a78','robot-tamam robot-sevinc'],
   harvest: ['#f0a63c','#7c3a1a','elma limon üzüm karpuz hasat robot-sevinc robot-merhaba'],
   four: ['#6fb6e8','#2f7a45','robot-sevinc robot-merhaba'],
+  vines: ['#6cc0f0','#8fd46a','robot-sevinc robot-merhaba'],
   pour: ['#58b4f2','#f3b6dc','robot-sevinc robot-merhaba'],
   sudoku: ['#7cc3d8','#2f7a45','elma limon uzum karpuz robot-sevinc robot-merhaba'],
   blocks: ['#8fd0f7','#5f9a4a','robot-sevinc robot-merhaba'],
@@ -94,6 +96,8 @@ export const scenes = {
   bee: ['#ffe89a','#c98a08','yaban-ari'],
   octopus: ['#f2a58c','#7a2a3a','yaban-ahtapot'],
   snake: ['#2fa58c','#17456f','robot-tamam robot-sevinc'],
+  park: ['#bfeaf7','#1b9fc0','sisme-parkur','robot-sevinc'],
+  trial: ['#ffd9a0','#2a8f9c','dev-araba'],
   barrel: ['#7fc4a8','#2f6f4c','robot-sevinc'],
   dash: ['#7fd0f2','#17a5b8','hizli-teker'],
   soar: ['#8fd0f5','#69ad38','suzulen'],
@@ -599,6 +603,11 @@ export function paint(ctx, id, time, target) {
       x.save(); x.translate(50-turn*7,30-fall*5); x.rotate(-turn*.12); const s=132+fall*16; x.drawImage(sprite('kus-vadi'),-s/2,-s*.42,s,s); x.restore();
       draw(key,50+turn*13,38+fall*4-(glide?0:w*2),64+fall*6,turn*.34); break;
     }
+    case 'vines': {
+      // Pil sallanır, sarmaşık kopar, pil robotun ellerine düşer.
+      const t=time%3.6, cut=1.9, on=t<cut, a=.75*Math.cos(Math.min(t,cut)*3.31), u=Math.max(0,t-cut), L=36, bx=36+Math.sin(a)*L, by=4+Math.cos(a)*L, X=on?bx:bx+Math.min(u,.42)*22, Y=on?by:by+Math.min(u,.42)**2*190, done=u>.42;
+      drawVine(x,Array.from({length:9},(_,i)=>({x:36+(on?bx-36:-2)*i/8,y:4+(on?by-4:18)*i/8})),13,0); if(!done) drawCell(x,X,Y,19,on?-a:-a+u*2); draw(done?'robot-sevinc':'robot-merhaba',68,76-(done?Math.abs(Math.sin(t*7))*4:0),38); break;
+    }
     case 'pour': {
       // Kırmızı sıvı eğilen tüpten akar, öbür tüp dolunca mantarı kapanır.
       const t=time%4, E=v=>{ v=Math.min(1,Math.max(0,v)); return v*v*(3-2*v); }, go=E((t-.6)/.45), back=E((t-2)/.45), k=go*(1-back), u=Math.min(1,Math.max(0,(t-1.05)/.95)), s=17, by=72, done=t>2.05; x.beginPath(); x.roundRect(31,by,68,4.5,1.5); x.fillStyle='#9a5f30'; x.fill();
@@ -658,6 +667,19 @@ export function paint(ctx, id, time, target) {
       if(t<meet){ const [a,b]=p(k); drawMini(x,a,b-Math.abs(Math.sin(time*4))*2,5.4,MINIS[7],{t:time,wave:true}); }
       x.beginPath(); for(let i=0;i<=n*4;i++){ const [a,b]=p(u0-i*.075); i?x.lineTo(a,b):x.moveTo(a,b); } x.lineJoin='round'; x.strokeStyle='#1c1430'; x.lineWidth=3.4; x.stroke(); x.strokeStyle='#5ff4ff'; x.lineWidth=1.5; x.stroke();
       for(let i=n;i>0;i--){ const [a,b]=p(u0-i*.3); drawMini(x,a,b,4.8,MINIS[i===5?7:i-1],{t:time+i}); } { const [a,b]=p(u0); draw(t>meet&&t<meet+1?'robot-sevinc':'robot-tamam',a,b-3,23); } break;
+    }
+    case 'park': {
+      // Dönen kol, önünden kaçan robot ve deniz.
+      x.fillStyle='#d8f3fb'; x.fillRect(0,0,100,34); x.fillStyle='#1b9fc0'; x.fillRect(0,32,100,70); x.fillStyle='#ff9cc4'; x.beginPath(); x.moveTo(36,34); x.lineTo(64,34); x.lineTo(96,101); x.lineTo(4,101); x.fill(); x.fillStyle='#c3a6ff'; x.beginPath(); x.moveTo(27,52); x.lineTo(73,52); x.lineTo(87,82); x.lineTo(13,82); x.fill();
+      const a=time*1.6, ex=Math.cos(a)*30, ey=Math.sin(a)*13, back=Math.sin(a)<0; const bar=()=>{ x.lineCap='round'; x.strokeStyle='#fff'; x.lineWidth=6; x.beginPath(); x.moveTo(50-ex,63-ey); x.lineTo(50+ex,63+ey); x.stroke(); x.strokeStyle='#ff3d4a'; x.lineWidth=6; x.lineCap='butt'; x.setLineDash([7,7]); x.beginPath(); x.moveTo(50-ex,63-ey); x.lineTo(50+ex,63+ey); x.stroke(); x.setLineDash([]); };
+      if(back) bar(); x.fillStyle='#7a4be0'; x.beginPath(); x.ellipse(50,64,6,8,0,0,7); x.fill(); if(!back) bar(); draw('robot-sevinc',50+34*Math.cos(a-1.1),60+14*Math.sin(a-1.1)-Math.abs(Math.sin(time*8))*4,26,0); break;
+    }
+    case 'trial': {
+      // Araba rampadan uçar, suyun üstünden öbür rıhtıma iner; arkada konteynerler.
+      const T=2.6, u=time/T%1, X=-18+u*136, y0=v=>v<20?74:v<40?74-(v-20)*.7:v<62?60:v<82?64+(v-62)*.5:74, fly=X>38&&X<66?Math.sin((X-38)/28*Math.PI)*15:0;
+      x.fillStyle='#ffe3b5'; x.fillRect(0,0,100,52); x.fillStyle='#2a8f9c'; x.fillRect(0,50,100,50); for(let i=0;i<9;i++) for(let j=0;j<2+i%2;j++) { x.fillStyle=['#a8402c','#2b648f','#c08a2a','#3a7a58','#8b8f92'][(i*3+j*2)%5]; x.fillRect(i*13-6,42-j*9,12,8); } x.fillStyle='#8f8a80'; x.fillRect(-2,50,104,4);
+      const land=(L,c)=>{ x.fillStyle=c; x.beginPath(); L.forEach(([a,b])=>x.lineTo(a,b)); x.fill(); }; land([[-2,78],[40,78],[40,101],[-2,101]],'#8f8a80'); land([[62,78],[102,78],[102,101],[62,101]],'#8f8a80'); land([[20,78],[40,64],[40,78]],'#f0b01c'); land([[62,68],[66,68],[82,78],[62,78]],'#f0b01c'); x.fillStyle='#1b1a1c'; for(const a of [-2,62]) for(let i=0;i<7;i++) x.fillRect(a+i*6,78,3,2.4);
+      draw('dev-araba',X,y0(X)-8-fly,30,X>38&&X<66?(52-X)/-40:X>20&&X<=38?-.35:0); break;
     }
     case 'barrel': {
       // Robot zıplar, varil altından yuvarlanıp geçer; arkada şelale akar.

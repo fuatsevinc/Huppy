@@ -17,7 +17,7 @@ const HOURS = [
 ];
 export async function open(root) { const pics = await Promise.all(LIST.map(([, f]) => image(`${root}${f}.webp?v=1`))); return new Coast(Object.fromEntries(LIST.map(([n], i) => [n, pics[i]]))); }
 
-class Coast extends Isles {
+export class Coast extends Isles {
   charge() { super.charge(); }
   sky() {
     const U = this.air3 = { zen: { value: new Color() }, hor: { value: new Color() }, glow: { value: new Color() } }; const o = this.dome = new Mesh(new SphereGeometry(900, 48, 32), new ShaderMaterial({ side: DoubleSide, depthWrite: false, uniforms: U, vertexShader: 'varying vec3 p; void main(){ p=normalize(position); gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }', fragmentShader: 'varying vec3 p; uniform vec3 zen,hor,glow; void main(){ float h=max(0.,normalize(p).y); vec3 c=mix(hor,zen,1.-exp(-h*4.2)); float s=max(0.,dot(normalize(p),normalize(vec3(.75,.16,-.8)))); c+=glow*(.30*pow(s,8.)+.22*pow(s,60.)); gl_FragColor=vec4(c,1.); }' })); o.renderOrder = -100; o.frustumCulled = false; this.s.add(o); this.far = { color: new Color() };
