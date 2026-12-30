@@ -5836,7 +5836,7 @@ test('zorlu parkur: her parkurun yolu soldan sağa kesintisizdir, her engel vard
 });
 test('zorlu parkur: suya düşen can kaybeder ve son geçtiği engelden sürer; bitiş puan verir ve yeni parkur gelir', async () => {
   const make = mode => { const g = new Game('trial', 1280, 720, null, { touch: true, mode }); g.wait = 0; g.update(1 / 60, []); return g; }, go = (g, n) => { for (let i = 0; i < n; i++) g.update(1 / 60, []); };
-  { const g = make('klasik'), Q = g.trial_, o = Q.things.find(o => o.kind === 'atla'); Q.at = 5; Object.assign(Q, { x: o.x + o.a + o.w / 2, y: 0, vx: 0, vy: 0 }); go(g, 60); assert.equal(g.lives, 2); assert.ok(Q.wet); go(g, 90); assert.ok(Math.abs(Q.x - Q.at) < 1 && Q.x < o.x); }
+  for (let s = 0; s < 900; s += 45) { const g = make('klasik'), Q = g.trial_; Q.seed = s; Q.level = 3; g.trialCourse(Q); const o = Q.things.find(o => o.kind === 'atla'); if (!o) continue; Q.at = 5; Object.assign(Q, { x: o.x + o.a + o.w / 2, y: 0, vx: 0, vy: 0 }); go(g, 75); assert.equal(g.lives, 2); assert.ok(Q.wet); go(g, 90); assert.ok(Math.abs(Q.x - Q.at) < 1 && Q.x < o.x); }
   { const g = make('klasik'), Q = g.trial_; g.trialPlace3(Q, Q.goal - 1); Q.vx = 6; go(g, 60); assert.ok(g.score >= 10 && Q.win > 0); go(g, 150); assert.equal(Q.level, 1); assert.ok(Q.x < 5); }
   const g = seeded(3, () => trialBot('klasik', 'dokun', { stop: g => g.t > 9 })), t = g.turned(720, 1280, {}); assert.equal(t.trial_.x, g.trial_.x); assert.equal(t.score, g.score);
   for (const l of LANGS) { const o = (await import(`../src/i18n/diller/${l}.js`)).default; assert.deepEqual(Object.keys(o.play.versions.trial), Object.keys(Trial.RULES), l); assert.ok(o.play.trialRush && o.play.trialCalm && o.play.touch.trial && o.games.trial); }
