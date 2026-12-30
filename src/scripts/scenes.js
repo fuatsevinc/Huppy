@@ -100,6 +100,7 @@ export const scenes = {
   bee: ['#ffe89a','#c98a08','yaban-ari'],
   octopus: ['#f2a58c','#7a2a3a','yaban-ahtapot'],
   snake: ['#2fa58c','#17456f','robot-tamam robot-sevinc'],
+  area: ['#f3ead6','#12a7b8','boya-robot'],
   dew: ['#3f9c2c','#2fae4a','damla-robot'],
   hole: ['#7cc65c','#6a3fd0','delik-robot'],
   escort: ['#8fd6ff','#e8324a','balonlu-robot'],
@@ -684,6 +685,12 @@ export function paint(ctx, id, time, target) {
       if(t<meet){ const [a,b]=p(k); drawMini(x,a,b-Math.abs(Math.sin(time*4))*2,5.4,MINIS[7],{t:time,wave:true}); }
       x.beginPath(); for(let i=0;i<=n*4;i++){ const [a,b]=p(u0-i*.075); i?x.lineTo(a,b):x.moveTo(a,b); } x.lineJoin='round'; x.strokeStyle='#1c1430'; x.lineWidth=3.4; x.stroke(); x.strokeStyle='#5ff4ff'; x.lineWidth=1.5; x.stroke();
       for(let i=n;i>0;i--){ const [a,b]=p(u0-i*.3); drawMini(x,a,b,4.8,MINIS[i===5?7:i-1],{t:time+i}); } { const [a,b]=p(u0); draw(t>meet&&t<meet+1?'robot-sevinc':'robot-tamam',a,b-3,23); } break;
+    }
+    case 'area': {
+      // Rulonun çizdiği halka kapanınca içi boyanır.
+      x.fillStyle='#f3ead6'; x.fillRect(0,0,100,100); x.fillStyle='#ff4d5e'; x.beginPath(); x.ellipse(96,8,26,20,.3,0,7); x.fill(); x.fillStyle='#ffb31a'; x.beginPath(); x.ellipse(4,98,24,18,-.2,0,7); x.fill();
+      const p=(time*.22)%1, a=Math.min(1,p/.7)*Math.PI*2, on=Math.max(0,Math.min(1,(p-.7)/.1)), R=30; x.lineCap='round'; x.lineJoin='round'; x.strokeStyle='#0d93a3'; x.lineWidth=13; x.beginPath(); x.arc(50,54,R,-Math.PI/2,-Math.PI/2+a); x.stroke(); if(on){ x.globalAlpha=on; x.fillStyle='#12b9c9'; x.beginPath(); x.arc(50,54,R+6.5,0,7); x.fill(); x.fillStyle='rgba(255,255,255,.35)'; x.beginPath(); x.ellipse(36,38,10,5,-.7,0,7); x.fill(); x.globalAlpha=1; }
+      const b=-Math.PI/2+(p<.7?a:0); draw('boya-robot',on?50:50+Math.cos(b)*R,(on?52:46+Math.sin(b)*R),on?62:44); break;
     }
     case 'dew': {
       // Yaprağın üstünde kayan damla ve ona doğru toplanan çiyler.
