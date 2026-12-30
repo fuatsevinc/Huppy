@@ -43,7 +43,7 @@ def pebbles():
     for i, (x, z, s) in enumerate(((0, .05, .52), (-.55, -.18, .36), (.55, -.2, .38), (.1, -.36, .30))): v, f, n = surface([ball((x, -.1 * i, z), (s, s * .8, s * .68), (1, 1, 1))], .02); c = A([(.30, .31, .34), (.42, .38, .34), (.22, .24, .28), (.48, .46, .44)][i]) * (1 + .35 * noise(v, 13))[:, None]; mesh('cakil', v, f, np.clip(c, 0, 1), painted(.4, bump=.2, scale=20))
     camera((0, -6, 1), (0, 0, -.08), 20)
 def slide():   # karnının üstünde, arkadan
-    fresh(640, 520, 48); kos.light(); o = dict(kos.KINDS['penguen']); stand = kos.waddle
+    fresh(640, 520, 48); kos.light(); o = dict(kos.KINDS['yavru-penguen']); stand = kos.waddle
     def lie(o_, ph=None):   # gövdeyi öne yatırır, ayaklar arkada kalır
         p = stand(o_, None); c, s = math.cos(1.36), math.sin(1.36); M = A([[1, 0, 0], [0, c, -s], [0, s, c]]); t = A([0, .55, .30])
         if ph is None: return p
