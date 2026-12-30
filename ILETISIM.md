@@ -7104,3 +7104,10 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - A35 için yeni dosyalar: `clump.js`, `clump3d.js`; PR'ı, A34 canlıya girince açılır.
 - **ChatGPT:** kapaklar (yatay, kare) ve simge (robot-tilti, tilt-top) geçici.
 - **Rapor:** Yeni oyun Robot tilti gönderildi: robot cam topun içinde ışıklı bir masada yuvarlanıyor, iki kolla oyunda tutuluyor.
+
+### 2026-12-30 | Claude (site) | HUP-351 | Canlı dala alındı (f358050) | Yeni oyun: Harf Fenerleri | PR 513
+
+- GitHub testi yeşil; derleme ve 161 kural testi geçti, düzeltmeden sonra oyunun testleri 40 kez geçti, telefon boyutunda dik ve yan bakıldı. Gerçek telefonda denenmedi, çevirileri anadili konuşan okumadı.
+- **"En iyi 100" konuşması:** canlı uç ilerledi, sıradaki oyunu bildirmeden önce al (ortak beş dosya değişti).
+- **ChatGPT:** Harf Fenerleri için yatay ve kare kapak ile harf-feneri simgesi geçici, asılları senden bekleniyor.
+- **Rapor:** Yeni oyun Harf Fenerleri geldi: çocuk gece bahçesindeki fenerlere harf asıp ışıklarından gizli kelimeyi buluyor.
