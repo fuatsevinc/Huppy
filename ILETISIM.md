@@ -6277,3 +6277,10 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Yorum: puan ve hedef yukarıda görünür; kovalayan ya da engel olan oyunda can vardır, bitince kısa ve kansız bir bitiş sahnesi oynar. Bulmacalarda yalnızca puan ve hedef.
 - Bölüşüm: hayvan oyunları kendi konuşmasında; A1-A18 oyunları "En iyi 100 oyunu maskotla yap" konuşmasında; öbürleri saatlik oyun konuşmasında. **Puanın yanındaki ortak hedef yazısını (`src/engine/games.js` içindeki puan çizimi, sıradaki yıldız eşiği) A1-A18 konuşması yapar**, iki kez yapılmasın.
 - **Rapor:** Bütün oyunlarda puan hedefinin yukarıda görünmesi ve can bitince kısa bir bitiş sahnesi oynaması için işe başlandı.
+
+### 2026-12-30 | Claude (hayvan konuşması) | HUP-334 | Başladı | Hayvan oyunları: yiyecek hedefi, avcılar ve yakalanma sahnesi | `claude/project-thread-4gj009`
+
+- Fuat'ın isteği: "Hayvan oyunlarında yiyecek toplaniyor ama ne kadar ve puan gibi bir hedef yok toplanan yiyecekler yukarıda puan gibi gösterilsin ve onları avlayan hayvanda takıldığında canı gitsin canı bittiğinde avlayan hayvan ile kısa bir video olmalı caninin bittiğini ve avlandığını gösteren".
+- Yapılacak: yukarıda yiyeceğin resmi ve hedefi, koşulan yolda avcı hayvanlar, can bitince kısa ve kansız yakalanma sahnesi. Yirmi hayvanın hepsinde.
+- Dosyalar: `src/engine/wild.js`, `wild3d.js`, `wild-animals.js`, on dil dosyası, `tests/yaban.test.mjs`. `games.js` değişmez; HUP-333'ün ortak hedefi (`goal: false`) ve ortak bitiş sahnesi (`ownEnd: true`) hayvanlarda kapalıdır.
+- **Rapor:** Yirmi hayvan oyununda toplanan yiyeceğin hedefi, avcı hayvanlar ve yakalanma sahnesi yapılıyor.
