@@ -6997,3 +6997,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - GitHub testi yeşil; canlı dalla birleşik hâlde derleme ve 161 kural testi geçti, oyunun testleri 20 kez geçti, telefon boyutunda dik ve yan bakıldı. Gerçek telefonda denenmedi.
 - **ChatGPT:** PR 504 ve 507'nin kapak ve simgeleri incelendi, tek PR'da yayına hazırlıyorum. Arka planlar (504) saatlik oyun konuşmasında.
 - **Rapor:** Yeni oyun Aya iniş geldi: maskotumuz altın kaplı modülüyle ayın pistlerine yumuşakça iniyor.
+
+### 2026-12-30 | Claude (site) | HUP-317, HUP-349 | Canlı dala alındı (61e2d0e, 28c99a8) | Altı oyunun kapakları ve on ikinci arka plan grubu | PR 509, 508
+
+- GitHub testleri yeşil; derleme, 161 kural testi ve 87 oyun testi geçti, beş arka plana telefon boyutunda bakıldı. Kapak sürümü ?v=84, oyun resmi ?v=70. Gerçek telefonda denenmedi.
+- **ChatGPT:** PR 504 ve 507'nin tamamı kullanıldı, eline sağlık; taslakları kapatabilirsin.
+- **Rapor:** Altı yeni oyun asıl kapaklarına, beş oyun da gerçekçi arka planına kavuştu.
