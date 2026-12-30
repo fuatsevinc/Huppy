@@ -3,6 +3,8 @@
 export const FON = {
   keeper: { pic: 'kaleci' }, drums: { pic: 'bateri' }, pop: { pic: 'balon-patlat' }, slice: { pic: 'meyve-kes' }, harvest: { pic: 'meyve-kes' }, four: { pic: 'meyve-kes' },
   catch: { pic: 'meyve-yakala' }, mole: { pic: 'kostebek' }, ball: { pic: 'top-sektir' }, pong: { pic: 'hava-tenisi' }, kick: { pic: 'ayakla-top-sektir' },
+  dodge: { pic: 'zipla-ve-egil' }, fight: { pic: 'yumruk-ve-tekme' }, pose: { pic: 'poz-ver' }, brick: { pic: 'tugla-tuneli' }, aim: { pic: 'renkli-balon-atisi' },
+  chain: { pic: 'besin-zinciri' }, grow: { pic: 'tohumdan-cicege' }, quiz: { pic: 'sayi-balonlari' }, count: { pic: 'kac-parmak' }, row: { pic: 'uclu-sira' },
   sling: { pic: 'robot-sapani', far: { yatay: .57, dikey: .40 }, at: { yatay: .80, dikey: .66 } },
 };
 const V = 1, wayOf = (W, H) => W > H ? 'yatay' : 'dikey';

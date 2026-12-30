@@ -36,6 +36,7 @@ import { FOUR, lines as fourLines, open as fourOpen, robotDrop, rowOf as fourRow
 import { FULL as SUDOKU_FULL, SUDOKU, FIRST as SUDOKU_FIRST, AGAIN as SUDOKU_AGAIN, clash as sudokuClash, fits as sudokuFits, groups as sudokuGroups, next as sudokuNext, puzzle as sudokuPuzzle, solve as sudokuSolve } from '../src/engine/sudoku.js';
 import { BLOCKS, PIECES, allFit, best as bestBlock, deal as dealBlocks, fullLines, garden as blockGarden, linesOf, places as blockPlaces, reward as blockReward, worth as blockWorth } from '../src/engine/blocks.js';
 import * as Kule from '../src/engine/tower.js';
+import * as Kap from '../src/engine/merge.js';
 import { HARVEST, STAR as HARVEST_STAR, deal as dealCrop, groups as cropGroups, moves as cropMoves, works as cropWorks } from '../src/engine/harvest.js';
 import { CUBES, DIRS as CUBE_DIRS, slide as slideCubes, stuck as cubesStuck } from '../src/engine/cubes.js';
 import { COURSE as RACE, newRow as runRow, RUNS } from '../src/engine/runner.js';
@@ -999,6 +1000,22 @@ test('kayıp oyuncaklar: doğru dokunuş puan verir, yanlış puanı düşürmez
 
 test('kayıp oyuncaklar: dolap açılıp kapanır, içindeki bulununca sayılır', () => {
   const s = seeker('dolap'), { g, step } = s; let q = wanted(g, false); tap(s, q.x, q.y); step(20); assert.ok(q.t.open > .9); assert.equal(g.score, 0); step(120); assert.equal(q.t.open, 0); q = wanted(g); tap(s, q.x, q.y); assert.equal(g.score, 1); step(60); assert.ok(q.t.gone && q.t.open > .9);
+});
+
+test('kayıp oyuncaklar: üç boyutlu oda aynı oyunu çizer, kapalı dolaptaki oyuncağı göstermez, eşyalar çakışmaz', () => {
+  const x = new Proxy({}, { get: (_, k) => k === 'createRadialGradient' ? () => ({ addColorStop() {} }) : () => {}, set: () => true });
+  const old = globalThis.document; globalThis.document = { createElement: () => ({ getContext: () => x }) }; try {
+  for (const [W, H] of [[1280, 720], [390, 844], [844, 390], [1024, 768]]) for (const mode of ['bul', 'golge', 'dolap', 'fener']) {
+    const s = seeker(mode, W, H), { g, step } = s, calls = []; g.shadowOf = () => ({}); g.view = { scene: { render: o => { calls.push(o); return {}; } } }; g.seekDraw(x); let o = calls.pop(); assert.equal(o.doors.length, 8); assert.equal(o.cam, false);
+    if (mode === 'dolap') { assert.ok(o.doors.every(v => v === 0)); assert.equal(o.toys.length, 0); const q = wanted(g, false); tap(s, q.x, q.y); step(20); g.seekDraw(x); o = calls.pop(); assert.ok(o.doors[q.t.at] > .9); assert.deepEqual(o.toys.map(t => t.kind), [q.t.kind]); }
+    else { assert.ok(o.doors.every(v => v === 1)); assert.equal(o.toys.length, g.seek_.toys.length); const q = wanted(g), n = o.toys.length; if (mode !== 'fener') { tap(s, q.x, q.y); g.seekDraw(x); o = calls.pop(); assert.equal(o.toys.length, n - 1); assert.equal(o.mood, 'sevinc'); } }
+    // Yerdeki oyuncaklar komşu eşyanın üstüne binmez.
+    const P = g.seekPlace(); if (!P.tall) for (const i of [8, 9]) for (let j = 0; j < 8; j++) if (P.at[j].y > P.floor) assert.ok(Math.abs(P.at[i].x - P.at[j].x) > P.cw / 2 + P.r, `${W}x${H} ${i}-${j}`);
+  } } finally { globalThis.document = old; }
+});
+
+test('kayıp oyuncaklar: kamerada düğmelerin altında kalan çadıra oyuncak konmaz, tur yine tamamlanır', () => {
+  for (const mode of ['bul', 'golge', 'dolap', 'fener']) for (const L of [1, 5]) for (let k = 0; k < 20; k++) { const { g } = seeker(mode, 720, 960, false); g.level = L; g.seekRoom(); const S = g.seek_; assert.ok(S.toys.every(t => t.at !== 7)); assert.ok(S.goal < S.toys.length); assert.ok(S.toys.some(t => t.kind === S.target)); }
 });
 
 test('kayıp oyuncaklar: kamerada ve fenerde üstünden geçmek seçmez, durmak seçer', () => {
@@ -5553,6 +5570,45 @@ test('penaltı ustası: ekran dönünce oyun sürer, on dilde yazıları vardır
   for (const l of LANGS) { const o = (await import(`../src/i18n/diller/${l}.js`)).default; assert.deepEqual(Object.keys(o.play.versions.penalty), Object.keys(Pen.RULES), l); assert.ok(o.play.penaltyRush && o.play.penaltyCalm && o.play.penaltyFive && o.play.touch.penalty && o.games.penalty); }
 });
 
+// --- Gezegen Birleştir ---
+// Yapay oyuncu: gezegeni ilk değeceği şey aynısıysa oraya, yoksa en alçak yere bırakır.
+const mergeSpot = (Q, kind) => {
+  const r = Kap.SIZE[kind], m = Kap.WIDE / 2 - r; let best = -1e9, at = 0; for (let x = -m; x <= m; x += .25) { let y = -r, hit = null; for (const b of Q.balls) { const d = Math.abs(b.x - x), R = r + b.r; if (d < R && b.y - Math.sqrt(R * R - d * d) < y) { y = b.y - Math.sqrt(R * R - d * d); hit = b; } } const v = y + (hit?.kind === kind ? 14 : 0) + Math.random(); if (v > best) { best = v; at = x; } } return at;
+};
+const mergeBot = (mode, by = 'dokun', { W = 1280, H = 720, secs = 400, gap = 1, stop = () => false } = {}) => {
+  const g = new Game('merge', W, H, null, { touch: by !== 'el', mode }), t = new Touch(), hand = { id: 1, hs: 90 }; g.wait = 0; g.met = true; let n = -1, at = 0, x = W / 2, since = 0, fist = 0;
+  for (let i = 0; i < secs * 60 && !g.over && !stop(g); i++) {
+    const Q = g.merge_, P = g.mergePlace(); let go = false; since += 1 / 60; if (Q && Q.drops !== n && Q.rest <= 0) { n = Q.drops; at = mergeSpot(Q, Q.kind); since = 0; } if (Q && Q.phase === 'oyna' && Q.drops === n) { x = P.x + at * P.s; go = since > gap - .5 && (by === 'dokun' || Math.abs(Q.x - at) < .12); }
+    if (by === 'el') { if (go && fist < -8) fist = 10; const f = fist-- > 0 ? 0 : 1, hx = W / 2 + (x - P.x) / P.s / (Kap.WIDE / 2) * Math.min(W, H * 1.2) * .3; g.update(1 / 60, [Object.assign(hand, { l: handUp([f, f, f, f, f], hx, H * .6, 90), c: { x: hx, y: H * .6 } })]); continue; }
+    if (by === 'tuş') { const d = Q ? at - Q.want : 0; t.key('ArrowRight', d > .08, g); t.key('ArrowLeft', d < -.08, g); t.key(' ', go && i % 2 === 0, g); }
+    else if (go) { t.press(1, x, H / 2); t.release(1); }
+    g.update(1 / 60, t.hands(g, 1 / 60));
+  }
+  return g;
+};
+test('gezegen birleştir: sakin oyun Jüpiter ile biter, klasik ve süreli oyun bitip yıldız verir, dokunmayan puan almaz', () => {
+  for (const s of [3, 8]) { const g = seeded(s, () => mergeBot('sakin')); assert.ok(g.over, `${s}: biter`); assert.equal(g.merge_.top, 7); assert.ok(g.score >= g.stars[0], `${s}: ${g.score}`); }
+  let sun = 0; for (let s = 1; s <= 12; s++) { const g = seeded(s, () => mergeBot('klasik')); assert.ok(g.over && g.score >= g.stars[0], `${s}: ${g.score}`); if (g.merge_.top === Kap.SUN) { sun++; assert.ok(g.score >= g.stars[1]); } else assert.equal(g.lives, 0); } assert.ok(sun > 0, 'Güneş yapılabilir');
+  const r = seeded(4, () => mergeBot('sure')); assert.ok(r.over && r.score >= r.stars[0], `${r.score}`); const g = seeded(2, () => mergeBot('klasik', 'dokun', { secs: 0 })), t = new Touch(); for (let i = 0; i < 1800; i++) g.update(1 / 60, t.hands(g, 1 / 60)); assert.equal(g.score, 0); assert.equal(g.merge_.balls.length, 0); assert.ok(!g.over);
+});
+test('gezegen birleştir: elle, dokunarak ve tuşla, iki ekran yönünde oynanır', () => {
+  let s = 31; for (const by of ['el', 'dokun', 'tuş']) for (const [W, H] of [[1280, 720], [720, 1280]]) { const g = seeded(s++, () => mergeBot('klasik', by, { W, H, secs: 60 })); assert.ok(g.merge_.drops >= 15 && g.merge_.top >= 3, `${by} ${W}: ${g.merge_.drops} gezegen, ${g.merge_.top}`); for (const b of g.merge_.balls) assert.ok(Math.abs(b.x) + b.r < Kap.WIDE / 2 + .25 && b.y + b.r < .25, `${by}: kabın içinde`); }
+});
+test('gezegen birleştir: aynı iki gezegen bir büyüğü olur, sıra gerçek boy sırasıdır, iki Güneş kaybolur', () => {
+  const set = (mode, k) => { const g = new Game('merge', 1280, 720, null, { touch: true, mode }); g.wait = 0; g.update(1 / 60, []); const Q = g.merge_, r = Kap.SIZE[k]; g.mergeAdd(Q, k, -Math.min(r, 5 - r), -r); g.mergeAdd(Q, k, Math.min(r, 5 - r), -r); for (let i = 0; i < 90; i++) g.update(1 / 60, []); return g; };
+  for (let k = 0; k < 7; k++) { const g = set('klasik', k); assert.deepEqual(g.merge_.balls.map(b => b.kind), [k + 1]); assert.equal(g.score, Kap.worth(k + 1)); }
+  const s = set('klasik', 7); assert.equal(s.merge_.phase, 'son'); assert.equal(s.score, Kap.worth(8) + 500); assert.equal(set('sure', 8).merge_.balls.length, 0); assert.ok(Kap.SIZE.every((r, i) => !i || r > Kap.SIZE[i - 1]));
+  // NASA'nın yarıçapları (km) ile aynı sıra.
+  const km = { merkur: 2440, mars: 3390, venus: 6052, dunya: 6371, neptun: 24622, uranus: 25362, saturn: 58232, jupiter: 69911, gunes: 695700 }; assert.deepEqual(Kap.KINDS, Object.keys(km).sort((a, b) => km[a] - km[b]));
+});
+test('gezegen birleştir: taşan kap klasikte can götürür, sakinde götürmez, küçükler toplanır', () => {
+  for (const [mode, left] of [['klasik', 2], ['sakin', 0]]) { const g = new Game('merge', 1280, 720, null, { touch: true, mode }); g.wait = 0; g.update(1 / 60, []); const Q = g.merge_, big = g.mergeAdd(Q, 6, 0, -9); big.im = big.ii = 0; g.mergeAdd(Q, 0, -3, -1); g.mergeAdd(Q, 2, 3, -1); g.mergeAdd(Q, 4, 0, -2); for (let i = 0; i < 400 && Q.word !== 5; i++) g.update(1 / 60, []); assert.equal(Q.word, 5, `${mode}: taşar`); assert.equal(g.lives, left); assert.ok(!g.over); assert.deepEqual(Q.balls.map(b => b.kind), [4]); }
+});
+test('gezegen birleştir: kapalı kalan yumruk ikinci gezegeni bırakmaz, ekran dönünce kap durur, on dilde yazıları vardır', async () => {
+  const h = new Game('merge', 1280, 720, null, { mode: 'sakin' }), hand = { id: 1, hs: 90, c: { x: 640, y: 400 } }, see = (f, n) => { while (n--) h.update(1 / 60, [Object.assign(hand, { l: handUp([f, f, f, f, f], 640, 400, 90) })]); }; h.wait = 0; h.met = true; see(0, 200); assert.equal(h.merge_.drops, 0, 'baştan kapalı el saymaz'); see(1, 20); see(0, 300); assert.equal(h.merge_.drops, 1); see(1, 20); see(0, 5); assert.equal(h.merge_.drops, 2);
+  const g = seeded(3, () => mergeBot('klasik', 'dokun', { stop: g => g.merge_?.drops >= 12 })), n = g.merge_.balls.length, t = g.turned(720, 1280, {}); assert.equal(t.merge_.balls.length, n); assert.equal(t.score, g.score);
+  for (const l of LANGS) { const o = (await import(`../src/i18n/diller/${l}.js`)).default; assert.deepEqual(Object.keys(o.play.versions.merge), Object.keys(Kap.RULES), l); assert.equal(o.play.mergeWords.length, 10, l); for (const i of [3, 6, 7]) assert.ok(o.play.mergeWords[i].includes('{x}'), l); assert.ok(o.play.mergeCalm && o.play.mergeRush && o.play.touch.merge && o.games.merge); }
+});
 test('hedef: puanın yanında sıradaki yıldız durur, bölümün hedefi varsa o yazar', () => {
   const g = new Game('penalty', 1280, 720, null, { touch: true }), S = g.mode.stars; assert.equal(g.aimStar().need, S[0]); g.score = S[0]; assert.equal(g.aimStar().need, S[1]); g.score = S[2]; assert.equal(g.aimStar().need, null); g.score = 3; g.target = 12; assert.equal(g.aimStar().need, 12); g.score = 12; assert.equal(g.aimStar().need, null);
   for (const d of GAMES) { if (d.free || d.held || d.bare || d.goal === false || !d.modes?.[0]?.stars) continue; const a = new Game(d.id, 390, 844, null, { touch: true }).aimStar(); assert.ok(a?.need > 0, d.id); }
