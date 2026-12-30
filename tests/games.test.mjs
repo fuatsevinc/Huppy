@@ -42,6 +42,7 @@ import * as Vine from '../src/engine/vines.js';
 import * as Hose from '../src/engine/hoses.js';
 import * as Hogs from '../src/engine/hogs.js';
 import * as Lantern from '../src/engine/lantern.js';
+import * as Yarn from '../src/engine/yarn.js';
 import { HARVEST, STAR as HARVEST_STAR, deal as dealCrop, groups as cropGroups, moves as cropMoves, works as cropWorks } from '../src/engine/harvest.js';
 import { CUBES, DIRS as CUBE_DIRS, slide as slideCubes, stuck as cubesStuck } from '../src/engine/cubes.js';
 import { COURSE as RACE, newRow as runRow, RUNS } from '../src/engine/runner.js';
@@ -6405,5 +6406,34 @@ test('pusula kaptanı: üç boyutlu sahneye giden gemi, şamandıra ve yol kural
     const goal = g.compassGoal(); g.compassGo(goal); Q.sail.t = Q.sail.dur * .5; g.compassScene(ctx, g.view.scene, P, .016); const a = got.ships[0]; assert.equal(a.turn, goal); assert.ok(!got.mine); assert.ok(Math.abs(got.path[0].b.x - a.x) < 1e-6);
     Q.sail.t = Q.sail.dur; g.compassLand(); assert.equal(Q.legs[0], 1); g.compassScene(ctx, g.view.scene, P, .016); assert.ok(got.buoys[0].u > .9, 'gelinen şamandıra kenara çekilir'); assert.ok(got.buoys[0].s < P.s);
     Q.turn = 0; g.compassGo(g.compassGoal() + 90); g.compassScene(ctx, g.view.scene, P, .016); assert.ok(off(got.hint, g.compassGoal()) < .01); assert.equal(got.ships[0].mood, 'saskin');
+  }
+});
+
+// ---- Kelime Yumağı
+const yarnSet = (mode = 'klasik', touch = true, W = 1280, H = 720, seed = 77) => { const g = new Game('yarn', W, H, null, { touch, mode }); g.wait = 0; g.met = true; g.yarnDeal(hogSeed(seed)); return g; }, yarnHand = p => [{ id: 1, l: Array.from({ length: 21 }, () => ({ x: p.x, y: p.y })) }];
+test('kelime yumağı: on dilde her bölüm kurulur, her kelime tek yerde ve sürümün yönlerinde durur', () => {
+  const { BOARDS, DIRS, clash, line, places, pool, weave } = Yarn; assert.deepEqual(line(5, 0, 24), [0, 6, 12, 18, 24]); assert.deepEqual(line(5, 0, 3), [0, 1, 2, 3]); assert.deepEqual(line(5, 0, 8), [0, 1, 2, 3], 'hafif eğri çizgi düzelir'); assert.deepEqual(line(5, 24, 4), [24, 19, 14, 9, 4]); assert.equal(places([...'KEKABCDEF'], 3, [...'KEK']), 1, 'ters okunuş ayrı yer sayılmaz');
+  for (const l of ['tr', 'en', 'de', 'fr', 'es', 'it', 'nl', 'pt', 'vi', 'ja']) for (const id of Object.keys(BOARDS)) for (const n of [BOARDS[id].n, BOARDS[id].cam]) {
+    const B = BOARDS[id], r = hogSeed(n * 7919 + l.charCodeAt(0)), all = pool(l, Math.min(B.len, n)), pick = []; for (const o of all.sort(() => r() - .5)) if (pick.length < B.k && pick.every(p => !clash(p.l, o.l))) pick.push(o); assert.equal(pick.length, B.k, l + id); const o = weave(pick, n, B.dirs, all.flatMap(w => w.l), r); assert.ok(o, `${l} ${id} ${n}`); assert.ok(o.G.every(Boolean) && o.G.length === n * n);
+    for (const w of o.words) { assert.equal(places(o.G, n, w.l), 1, l + w.l.join('')); assert.equal(w.cells.map(c => o.G[c]).join(''), w.l.join('')); const d = w.cells[1] - w.cells[0]; assert.ok(DIRS.slice(0, B.dirs).some(([x, y]) => y * n + x === d)); assert.deepEqual(line(n, w.cells[0], w.cells.at(-1)), w.cells); }
+  }
+});
+test('kelime yumağı: doğru çizgi kelimeyi sarar, ters de olur, yanlış çizgi puan götürmez, ipucu yarım puan verir', () => {
+  const g = yarnSet(), Q = g.yarn_, go = (a, b) => { g.yarnFrom(a); g.yarnTo(b); g.yarnEnd(); }, [p, q, r] = Q.words; go(p.cells[0], p.cells.at(-1)); assert.equal(p.at, 0); assert.equal(g.score, 20); go(p.cells[0], p.cells.at(-1)); assert.equal(g.score, 20, 'aynı kelime iki kez sayılmaz'); go(q.cells.at(-1), q.cells[0]); assert.equal(g.score, 40); go(r.cells[0], r.cells.at(-2)); assert.equal(r.at, null); assert.ok(Q.bad); assert.equal(g.score, 40); assert.equal(g.lives, g.lives); g.yarnPress('ipucu'); assert.equal(Q.tip.w, r); g.yarnPress('ipucu'); assert.equal(r.help, 2); go(r.cells[0], r.cells.at(-1)); assert.equal(g.score, 50);
+});
+test('kelime yumağı: parmakla, iki dokunuşla, klavyeyle ve kamerada oyun biter, üç yıldız gelir', () => {
+  for (const mode of Object.keys(Yarn.BOARDS)) for (const by of ['sürükle', 'dokun', 'tuş', 'el']) {
+    const tall = by !== 'tuş', g = yarnSet(mode, by !== 'el', tall ? 390 : 1280, tall ? 844 : 720, mode.length * 7919 + by.length), t = new Touch(); let hand = []; const run = (n = 1) => { for (let i = 0; i < n; i++) g.update(1 / 60, by === 'el' ? hand : t.hands(g, 1 / 60)); }, tap = k => { t.key(k, true, g); run(); t.key(k, false, g); run(); }, walk = to => { const Q = g.yarn_; if (Q.pad === null) tap('ArrowUp'); for (let i = 0; Q.pad !== to && i < 40; i++) { const x = to % Q.n - Q.pad % Q.n, y = (to / Q.n | 0) - (Q.pad / Q.n | 0); tap(x > 0 ? 'ArrowRight' : x < 0 ? 'ArrowLeft' : y > 0 ? 'ArrowDown' : 'ArrowUp'); } };
+    for (let guard = 0; guard < 2000 && !g.over; guard++) {
+      const Q = g.yarn_; if (Q.phase !== 'oyna') { run(); continue; } const w = Q.words.find(w => w.at === null), a = w.cells[0], b = w.cells.at(-1), A = g.yarnCell(a), Z = g.yarnCell(b);
+      if (by === 'sürükle') { t.press(1, A.x, A.y); run(3); t.move(1, (A.x + Z.x) / 2, (A.y + Z.y) / 2); run(2); t.move(1, Z.x, Z.y); run(2); t.release(1); run(2); } else if (by === 'dokun') { for (const p of [A, Z]) { t.press(1, p.x, p.y); run(3); t.release(1); run(2); } } else if (by === 'el') { hand = yarnHand(A); run(45); hand = yarnHand(Z); run(45); hand = yarnHand({ x: 2, y: g.H - 2 }); run(2); } else { walk(a); tap(' '); walk(b); tap(' '); }
+      assert.ok(w.at !== null, `${mode} ${by} ${Q.stage} ${w.l.join('')}`);
+    }
+    assert.ok(g.over, `${mode} ${by}`); assert.equal(g.score, Yarn.ROUND * Yarn.BOARDS[mode].k * 20); assert.ok(g.score >= g.stars[2]);
+  }
+});
+test('kelime yumağı: tahta, kartlar ve ampul her ekranda sığar, düğmeler parmakla seçilir', () => {
+  for (const [W, H] of [[1280, 720], [720, 1280], [844, 390], [390, 844], [768, 1024], [1920, 1080], [360, 640], [390, 585], [576, 1024]]) for (const touch of [true, false]) for (const mode of Object.keys(Yarn.BOARDS)) {
+    const g = yarnSet(mode, touch, W, H), P = g.yarnPlace(), B = P.board, at = [W, H, touch, mode].join(); assert.ok(B.x >= 0 && B.y > 0 && B.x + B.w <= W && B.y + B.h <= H, at); assert.ok(P.C > (W > H ? 26 : 30), at + ' ' + P.C); if (!touch) { assert.ok(P.C > g.U * .075, at + ' kamera ' + P.C / g.U); if (H > W) assert.ok(B.y + B.h <= H - g.U * .29, 'kayıt düğmesi'); } for (const c of P.cards) { assert.ok(c.x - c.w / 2 >= 0 && c.x + c.w / 2 <= W && c.y + c.h / 2 <= H, at); assert.ok(c.x - c.w / 2 > B.x + B.w || c.x + c.w / 2 < B.x || c.y + c.h / 2 <= B.y + 1, at + ' kart tahtaya değmez'); for (const d of P.cards) if (d.i > c.i) assert.ok(Math.abs(d.x - c.x) >= c.w * .98 || Math.abs(d.y - c.y) >= c.h * .98, at); } const k = P.key; assert.ok(k.x + k.r <= W && k.y + k.r <= H && k.y - k.r >= 0, at); for (const c of P.cards) assert.ok(Math.abs(c.x - k.x) > c.w / 2 + k.r * .9 || Math.abs(c.y - k.y) > c.h / 2 + k.r * .9, at + ' ampul karta değmez'); for (const i of g.yarn_.G.keys()) assert.equal(g.yarnAt(g.yarnCell(i)), i);
   }
 });

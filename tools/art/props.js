@@ -293,6 +293,12 @@ export const PROPS = {
     const cam = mat('#cfeaff', { transparent: true, opacity: .26, roughness: .05, clearcoat: 1, side: THREE.DoubleSide, depthWrite: false }), rim = mat('#58efff', { roughness: .2, clearcoat: 1 }), hoop = (y, r, w) => { const o = new THREE.Mesh(new THREE.TorusGeometry(r, w, 16, 90), rim); return at(o, 0, y, 0, Math.PI / 2 - .25); }, wall = at(new THREE.Mesh(new THREE.CylinderGeometry(70, 70, 132, 64, 1, true), cam), 0, 10, 0, .25);
     return G(at(G(PLANET_ART.jupiter()), -20, 36, 0, 0, 0, 0, .52), at(G(PLANET_ART.dunya()), 38, 48, 10, 0, 0, 0, .33), at(G(PLANET_ART.mars()), 30, 4, 10, 0, 0, 0, .25), at(G(PLANET_ART.gunes()), -4, -66, 0, 0, 0, 0, .3), wall, hoop(-54, 70, 5), at(disc(73, 14, mat('#e6ecf6', { roughness: .25, clearcoat: 1 })), 0, 82, 0, .25));
   }],
+  // Üstünde A harfi olan ahşap düğmeye dolanmış yün yumağı.
+  yumak: [() => {
+    const g = G(), pink = mat('#ff4d7a', { roughness: .8 }), deep = mat('#c92558', { roughness: .85 }), wood = mat('#f0cf96', { roughness: .4, clearcoat: .7 }), dark = mat('#4a2410', { roughness: .5 }), h = n => { const v = Math.sin(n * 127.1 + 3) * 43758.5; return v - Math.floor(v); }; g.add(at(ball(48, deep), -20, -14, 0));
+    for (let i = 0; i < 22; i++) g.add(at(new THREE.Mesh(new THREE.TorusGeometry(48, 5, 10, 56), i % 3 ? pink : deep), -20, -14, 0, h(i) * 6.3, h(i + 20) * 6.3, h(i + 40) * 6.3));
+    g.add(tube([V(-50, 28, 26), V(-10, 58, 40), V(40, 60, 44), V(78, 40, 40)], 5, pink)); const b = G(at(new THREE.Mesh(new THREE.CylinderGeometry(35, 35, 15, 56), wood), 0, 0, 0, Math.PI / 2), at(new THREE.Mesh(new THREE.TorusGeometry(35, 5, 14, 60), pink), 0, 0, 4)); for (const p of [[V(-15, 19, 11), V(0, -19, 11)], [V(15, 19, 11), V(0, -19, 11)], [V(-8, 6, 11), V(8, 6, 11)]]) b.add(tube([p[0], p[0].clone().lerp(p[1], .5), p[1]], 4.6, dark)); g.add(at(b, 42, 26, 46, -.1, -.15, .06)); return g;
+  }],
   // Üstünde A harfi yanan cam fener.
   'harf-feneri': [() => {
     const brass = mat('#e0a040', { metalness: .6, roughness: .3, clearcoat: .8 }), glow = mat('#ffc42e', { roughness: .25, clearcoat: 1, emissive: '#ff9a00', emissiveIntensity: .55 }), white = mat('#fff', { roughness: .4 }), dark = mat('#3a2a10', { roughness: .5 }), g = G(at(ball(1, glow), 0, 4, 0, 0, 0, 0, [54, 56, 50]));
