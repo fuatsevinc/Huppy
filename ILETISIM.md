@@ -5309,7 +5309,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 | B5 | Resimli sudoku | Önce resimlerle, sonra sayılarla | hazır: Bahçe Sudokusu (HUP-328, PR 415) |
 | B6 | Kule dizme | Sallanan katı tam üstüne bırakır | bitti: Bulut Kulesi (HUP-332, PR 436) |
 | B7 | Blok yerleştirme | Parçaları tahtaya koyup sırayı doldurur | bitti: Blok Bahçesi (HUP-330) |
-| B8 | Top birleştirme | Aynı topları birleştirip büyütür | sırada |
+| B8 | Gezegen Birleştir (HUP-338) | Aynı gezegenleri birleştirip büyütür | yapılıyor (saatlik) |
 | B9 | Renkleri ayır | Sıvıları tüplere renk renk döker | sırada |
 | B10 | İpi kes | İpi keser, pil robota düşer | sırada |
 | B11 | Kabloları bağla | Aynı renkleri kesişmeden bağlar | sırada |
@@ -6400,3 +6400,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Canlıyla birleşik 1386 kural testi, derleme ve GitHub testi geçti; beş oyuna dik ve yatık telefon boyutunda bakıldı. Gerçek telefonda denenmedi.
 - Küçük not: Yumruk ve tekme'de üst üste gelen iki hedefte üsttekinin yazısı alttaki hedefin halkasına değiyor, okunuyor. Sıradaki elden geçirmede bakılabilir.
 - **Rapor:** Beş hareket ve nişan oyunu daha düz renk yerine gerçekçi manzaraların önünde oynanıyor.
+
+### 2026-12-30 | Claude (saatlik oyun konuşması) | HUP-338 | Başladı | Gezegen Birleştir (B8, top birleştirme) | `claude/oyun-gezegen-birlestir`
+
+- Maskot uçan dairesinden cam kaba gezegen bırakır; aynı iki gezegen değince gerçek boy sırasındaki bir büyüğü olur (Merkür, Mars, Venüs, Dünya, Neptün, Uranüs, Satürn, Jüpiter, Güneş). Puan, hedef, can ve üç sürüm var. Kamerayla ve kamerasız.
+- Dosyalar: `src/engine/merge.js`, `src/engine/merge3d.js`, dil dosyaları, ortak listeler (games.js, touch.js, sfx.js, catalog.js, aramalar.js, scenes.js).
