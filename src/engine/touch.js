@@ -6,7 +6,7 @@ import { Mood, drawKukla, drawLines } from './kukla.js';
 const TAU = Math.PI * 2, clamp = (v, a, b) => Math.min(b, Math.max(a, v)), RPS = { taş: 'point', kağıt: 'open', makas: 'scissors' };
 
 // Kamerasız oynanan oyunlar. Fuat'ın kararı: her oyun kamerasız da oynanır, yeni oyun bu listeye de eklenir (testi var).
-export const TOUCH = new Set([...WILD, 'sketch', 'crawl', 'catch', 'pop', 'quiz', 'trace', 'seek', 'pairs', 'row', 'hockey', 'color', 'rooms', 'count', 'circuit', 'differ', 'beam', 'scale', 'pizza', 'hours', 'train', 'float', 'molecule', 'homes', 'recycle', 'words', 'sea', 'shade', 'maze', 'brick', 'runner', 'copter', 'isles', 'hedge', 'compass', 'puppet', 'route', 'cashier', 'treasure', 'tug', 'prism', 'gears', 'atom', 'acid', 'split', 'echo', 'chain', 'solar', 'atlas', 'grow', 'weather', 'onset', 'lingo', 'sleuth', 'dig', 'lamp', 'boxes', 'facts', 'mask', 'statue', 'angles', 'graph', 'lever', 'orbit', 'bridge', 'magnet', 'periodic', 'equation', 'matter', 'germs', 'organs', 'syllables', 'story', 'typo', 'station', 'timetrip', 'eyes', 'checkers', 'chess', 'depot', 'snake', 'cubes', 'flight', 'sling', 'xray', 'slice', 'ball', 'mole', 'pong', 'simon', 'rps', 'beat', 'drums', 'piano', 'wave', 'kick', 'keeper', 'dodge', 'fight', 'foam', 'sax', 'trumpet', 'guitar', 'violin', 'pose', 'free', 'shapes', 'slime', 'aim']);
+export const TOUCH = new Set([...WILD, 'sketch', 'crawl', 'catch', 'pop', 'quiz', 'trace', 'seek', 'pairs', 'row', 'hockey', 'color', 'rooms', 'count', 'circuit', 'differ', 'beam', 'scale', 'pizza', 'hours', 'train', 'float', 'molecule', 'homes', 'recycle', 'words', 'sea', 'shade', 'maze', 'brick', 'runner', 'copter', 'isles', 'hedge', 'compass', 'puppet', 'route', 'cashier', 'treasure', 'tug', 'prism', 'gears', 'atom', 'acid', 'split', 'echo', 'chain', 'solar', 'atlas', 'grow', 'weather', 'onset', 'lingo', 'sleuth', 'dig', 'lamp', 'boxes', 'facts', 'mask', 'statue', 'angles', 'graph', 'lever', 'orbit', 'bridge', 'magnet', 'periodic', 'equation', 'matter', 'germs', 'organs', 'syllables', 'story', 'typo', 'station', 'timetrip', 'eyes', 'checkers', 'chess', 'depot', 'snake', 'cubes', 'harvest', 'flight', 'sling', 'xray', 'slice', 'ball', 'mole', 'pong', 'simon', 'rps', 'beat', 'drums', 'piano', 'wave', 'kick', 'keeper', 'dodge', 'fight', 'foam', 'sax', 'trumpet', 'guitar', 'violin', 'pose', 'free', 'shapes', 'slime', 'aim']);
 // Farenin basmadan da el sayıldığı oyunlar. Ötekilerde tıklamak gerekir, yoksa üstünden geçmek vuruş olurdu.
 const HOVER = new Set([...WILD, 'snake', 'flight', 'catch', 'eyes', 'station', 'syllables', 'organs', 'germs', 'matter', 'magnet', 'aim', 'seek', 'slice', 'ball', 'pong', 'kick', 'keeper', 'foam', 'hockey', 'beam', 'brick', 'dig', 'lamp', 'statue']);
 const DUO = new Set(['hockey', 'beam', 'brick', 'pong']);
@@ -69,6 +69,8 @@ export class Touch {
   }
   hands(g, dt) {
     const U = Math.min(g.W, g.H), hs = U * .13, at = (t, x, y) => { t.l = Array.from({ length: 21 }, () => ({ x, y, z: 0 })); if (g.id === 'wave') t.l[4].x += hs; t.hs = hs; return t; };
+    // Bahçe Hasadı: ürün komşusuna doğru kaydırılır (flick) ya da iki ürüne sırayla dokunulur (poke). Klavyede imleç gezer.
+    if (g.id === 'harvest') { g.flick = g.poke = null; g.focus = this.cur; for (const p of [...this.points.values(), ...(this.cur ? [this.cur] : [])]) { const dx = p.x - p.x0, dy = p.y - p.y0, key = p === this.cur; if (!key && (p.on || p.tapped) && !p.swiped && Math.hypot(dx, dy) > U * .05) { p.swiped = true; g.flick = { x0: p.x0, y0: p.y0, x: dx, y: dy }; } else if (p.tapped && !p.swiped) g.poke = { x: p.x, y: p.y }; p.tapped = false; } }
     // Balon atışı bırakınca olur: kalkan parmağın yeri oyuna ayrıca verilir.
     if (g.id === 'aim') { const up = [...this.points.values(), this.cur].find(p => p?.tapped); g.shot = up ? { x: up.x, y: up.y } : null; if (up) up.tapped = false; }
     // Robot koşusunda kaydırmak hareketi yapar; kenara dokunmak o yana geçirir, ortaya dokunmak zıplatır. Kalkan parmak active içinde silinir, bu yüzden dokunuşa ondan önce bakılır.
@@ -78,6 +80,7 @@ export class Touch {
       for (const p of this.points.values()) { if (p.on && p.fresh) { p.ax = p.x0; p.ay = p.y0; p.led = false; } const way = (dx, dy) => g.hedgeTurn(Math.abs(dx) > Math.abs(dy) ? dx > 0 ? 3 : 1 : dy > 0 ? 2 : 0); if (p.ax != null && (p.on || p.tapped) && Math.hypot(p.x - p.ax, p.y - p.ay) > U * .045) { way(p.x - p.ax, p.y - p.ay); p.ax = p.x; p.ay = p.y; p.led = true; } else if (p.tapped && !p.led && g.hedge_) { const o = g.hedgeAt(g.hedge_), c = g.hedgePoint(o.x, o.z); way(p.x - c.x, p.y - c.y); } if (!p.on) p.tapped = false; }
       this.active(g, dt); return [];
     }
+    if (g.wild_) this.line(g, dt);
     if (g.id === 'isles') { g.push_ = this.walk(g, dt); this.active(g, dt); return []; }
     const pts = this.active(g, dt), taps = this.taps.map(p => ({ ...p, hit: true })); this.taps = [];
     // Pervaneli robotta her basış, parmağın yerine bakmadan robotu iter.
@@ -97,6 +100,7 @@ export class Touch {
     if (g.id === 'angles' && !g.angle_?.cards || g.id === 'lever' || g.id === 'orbit' || g.id === 'cubes' || g.id === 'snake' || g.id === 'flight') { const a = [...this.held].map(k => ARROWS[k]).filter(Boolean), c = this.cur; g.arrow = a.length ? { x: a.reduce((s, v) => s + v[0], 0), y: a.reduce((s, v) => s + v[1], 0) } : null; g.fire_ = !!c?.hit; if (c) { c.hit = false; pts.splice(0, pts.length, ...pts.filter(p => p !== c)); } }
     // Buz Küpleri'nde parmak basılan yerden bir yöne kayınca küpler o yana gider; her basış bir kez kaydırır.
     if (g.id === 'cubes') { g.flick = null; for (const p of new Set([...pts, ...this.points.values()])) { const dx = p.x - p.x0, dy = p.y - p.y0; if ((p.on || p.tapped) && !p.swiped && Math.hypot(dx, dy) > U * .05) { p.swiped = true; g.flick = { x: dx, y: dy }; } p.tapped = false; } return []; }
+    if (g.id === 'harvest') return [];
     // Hayvan hikâyelerinde koşarken oklar hayvanı yürütür ve zıplatır, boşluk ve Enter zıplatır. Durulan yerde oklar imleci götürür.
     if (g.wild_) { const run = g.wildSteers(), a = run ? [...this.held].map(k => k === ' ' || k === 'Enter' ? [0, -1] : ARROWS[k]).filter(Boolean) : []; g.arrow = a.length ? { x: a.reduce((s, v) => s + v[0], 0), y: a.reduce((s, v) => s + v[1], 0) } : null; if (run && this.cur) pts.splice(0, pts.length, ...pts.filter(p => p !== this.cur)); }
     // Mikrop avında mercek ekrana dokunarak da yaklaşır; düğmeye basan parmak merceği oynatmaz.
@@ -114,6 +118,25 @@ export class Touch {
       }
       return at(t, x, y);
     });
+  }
+
+  // Hayvan hikâyeleri: parmağın çizdiği çizgi komuttur, ekranın neresinden başladığı önemli değildir. Yana çizgi o kadar yana götürür (en az bir yol), yukarı çizgi zıplatır, aşağı çizgi yavaşlatır.
+  // Parmak kalkmadan yeni yöne dönülebilir. Kısa dokunuş, ekranın sol ve sağ yanında bir yol götürür, ortasında zıplatır. Basmadan gezen fare eskisi gibi yeriyle yön verir.
+  line(g, dt) {
+    const U = Math.min(g.W, g.H), run = g.wildLines(), step = U * .045, points = [...this.points.values()]; g.swipe = null; g.trail = [];
+    for (const p of points) {
+      if (!run) { p.line = null; p.tapped = false; continue; } if (!p.on && !p.tapped) { p.line = null; continue; }
+      const L = p.line = p.line && !p.fresh ? p.line : { x: p.x0 ?? p.x, y: p.y0 ?? p.y, dir: '', run: 0, sum: 0, rest: 0, age: 0, path: [{ x: p.x0 ?? p.x, y: p.y0 ?? p.y }] }; L.age += dt; const dx = p.x - L.x, dy = p.y - L.y, d = Math.hypot(dx, dy);
+      if (d > step) {
+        const dir = Math.abs(dx) > Math.abs(dy) ? dx > 0 ? 'sağ' : 'sol' : dy > 0 ? 'alt' : 'üst', before = L.dir === dir ? L.run : 0; L.run = before + d; L.dir = dir; L.rest = 0; L.led = true; L.x = p.x; L.y = p.y; L.path.push({ x: p.x, y: p.y }); if (L.path.length > 24) L.path.shift();
+        if (g.wildDef().swim && (dir === 'üst' || dir === 'alt')) { if (!p.mouse) g.wildSwipe('dik', dy / U); } else if (dir === 'üst' && !before) g.wildSwipe('zıpla'); else if (dir === 'alt' && L.run > U * .09 && before <= U * .09) g.wildSwipe('yavaş'); else if (dx && (dir === 'sağ' || dir === 'sol') && !p.mouse) { if (!L.sum) g.wildSwipe('tut'); L.sum += dx; g.wildSwipe('yan', L.sum / U); }
+      } else if (Math.hypot(p.x - L.px, p.y - L.py) > 1) L.rest = 0; else if ((L.rest += dt) > .4) { L.dir = ''; L.run = 0; }   // duran parmak aynı yöne yeniden çizebilir
+      L.px = p.x; L.py = p.y;
+      if (p.on) { g.trail.push([...L.path, { x: p.x, y: p.y }]); continue; }
+      if (L.sum) g.wildSwipe('bırak', L.sum / U); else if (!L.led && L.age < .4 && !p.mouse) { const k = p.x / g.W; g.wildSwipe(k < .34 ? 'sol' : k > .66 ? 'sağ' : 'zıpla'); } else if (!L.led && L.age < .4) g.wildSwipe('zıpla'); p.tapped = false; p.line = null;
+    }
+    // Basmadan gezen fare: yatay yeri yolu verir.
+    const m = run && points.find(p => p.mouse && !p.gone && (p.on || p.x !== p.wasX || p.y !== p.wasY)); for (const p of points) { p.wasX = p.x; p.wasY = p.y; } if (m) g.wildSwipe('fare', m.x / g.W, m.y / g.H);
   }
 
   // Bulut adaları: basılı parmak robotu kendine çağırır, yukarı kaydırmak ya da ikinci parmak zıplatır. Kısa dokunuş o yana zıplatır.
