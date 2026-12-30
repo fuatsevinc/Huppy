@@ -92,7 +92,7 @@ test('çekirge: zıplamadan yakalanmaz, kaçırınca can gitmez, aynı yolda zı
 test('yerleşim: ok düğmesi ekranda kalır, dik ekranda sayaç sağdaki düğmeye uzanmaz', () => quiet(() => {
   for (const [W, H] of [[390, 844], [844, 390], [640, 1280], [720, 1280], [720, 960], [1280, 590], [1280, 720]]) {
     const g = start(WILD[0], '1-1', true, W, H); g.update(DT, []); for (const phase of ['anlat', 'bitti']) { g.wild_.phase = phase; const { x, y, r } = g.wildCard().next, R = r * 1.2; assert.ok(x - R > 0 && x + R < W && y - R > 0 && y + R < H, `${W}x${H} ${phase}`); }
-    const b = g.wildBarAt(); assert.ok(b.x + b.w < W * .45 || W > H, `${W}x${H} çubuk`); assert.ok(b.text.x + g.U * .28 < W * .55, `${W}x${H} sayaç`); if (H > W) assert.ok(b.text.y < H * .25 - g.U * .03, `${W}x${H} yazılar`);
+    const b = g.wildBarAt(); assert.ok(b.x + b.w < W * .45 || W > H, `${W}x${H} çubuk`); assert.ok(b.text.x + g.U * .28 < W * .55, `${W}x${H} sayaç`); if (H > W) assert.ok(b.text.y < g.U * .33 && g.wildSignY() - g.U * .036 > g.U * .44, `${W}x${H} yazılar`);
   }
 }));
 test('son sahne: 10-15 saniye sürer, düğmeyle geçilir, yuva, yedirme ve sarılma resimleri tamdır', () => quiet(() => {
