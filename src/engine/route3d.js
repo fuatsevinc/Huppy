@@ -47,7 +47,7 @@ export class Yard extends Garden {
     const mark = (g, color, y, opacity = 1) => { const o = new Mesh(g, new MeshBasicMaterial({ color, transparent: true, opacity, depthWrite: false, toneMapped: false })); o.position.y = y; s.add(o); return o; }, flat = g => g.rotateX(FLAT);
     this.home = mark(flat(new RingGeometry(.70, .82, 56)), '#ffffff', .072, .95); this.steps = Array.from({ length: 26 }, () => mark(flat(new CircleGeometry(.13, 24)), '#ffffff', .075, .95)); this.choice = Array.from({ length: 4 }, () => ({ pad: mark(flat(new PlaneGeometry(1.8, 1.8)), '#ff3d5a', .09, .55), star: mesh(this.star.geometry, gold) }));
     this.way = mark(new ConeGeometry(.40, .60, 3).rotateX(Math.PI / 2).scale(1, .25, 1), '#ff2f4f', .14);
-    this.man = new Maskot(); this.lean = new Group(); this.lean.add(this.man.root); this.man.root.scale.setScalar(SIZE); s.add(this.lean); this.man.move(POSES.dur); this.at = null;
+    this.bot = this.man = new Maskot(); this.lean = new Group(); this.lean.add(this.man.root); this.man.root.scale.setScalar(SIZE); s.add(this.lean); this.man.move(POSES.dur); this.at = null;
   }
   cell(i) { return { x: (i % COLS - (COLS - 1) / 2) * C, z: ((i / COLS | 0) - (ROWS - 1) / 2) * C }; }
   // Kamera: alanın ön kenarı düz çizimdeki tahtanın alt kenarına oturur.
