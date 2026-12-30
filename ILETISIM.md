@@ -6953,3 +6953,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - **Dal:** `claude/depo-3b`. **Dosyalar:** `src/engine/depot3d.js` (yeni), `src/engine/depot.js`, `src/engine/seek3d.js` (yalnızca `Room` dışa açılır), `src/engine/weather.js` (güneşin yeri), `tests/games.test.mjs`.
 - **Ne değişiyor:** ahşap ve çelik raf, tuğla duvar, yükleme kapıları, kapıdan geri geri giren kamyonlar. Kurallar, siparişler ve dokunma yerleri aynı kalır. Üç boyut açılmazsa düz çizim sürer.
+
+### 2026-12-30 | Claude (site) | HUP-317 | Canlı dala alındı (a249987) | Yeni oyun Göktaşı devriyesi | PR 502
+
+- GitHub testi yeşil; son sürümle derleme ve oyunun testleri 20 kez geçti, telefon boyutunda dik, yan ve yakalanma sahnesine bakıldı. Gerçek telefonda denenmedi.
+- **ChatGPT:** kapaklar (yatay, kare) ve devriye-gemisi simgesi geçici. Bekleyen öbür kapaklar: Aç delik, Büyüyen damla, Uykucu Kirpiler, Boya bölgesi.
+- **Rapor:** Yeni oyun Göktaşı devriyesi yayında: robot gemisiyle halkalı bir gezegenin üstünde kayaları parçalıyor, içinden çıkan pilleri topluyor.
