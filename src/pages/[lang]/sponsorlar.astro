@@ -1,11 +1,15 @@
 ---
 // Sponsor duvarı: kare kare satılan tam sayfa alan. Her sponsor w × h kare kaplar, sırası listedeki sıradır (docs/sponsorlar.md).
 // Uygulamada bu sayfa yoktur: mağaza bildirimi "reklam yok" der ve uygulamadan dışarı bağlantı çıkmaz.
-import Base from '../../layouts/Base.astro'; import { SITE, SPONSORS, LEGAL } from '../../config/site.js'; import { SPONSOR_TEXTS } from '../../i18n/sponsorlar.js'; import { MAX } from '../../data/sponsor.js'; import { KEEP } from '../../server/sponsor.js'; import { langPaths, fill } from '../../i18n/index.js';
+import Base from '../../layouts/Base.astro'; import { SITE, SPONSORS, LEGAL } from '../../config/site.js'; import { SPONSOR_TEXTS } from '../../i18n/sponsorlar.js'; import { MAX } from '../../data/sponsor.js'; import { KEEP } from '../../server/sponsor.js'; import { square } from '../../data/resimler.js'; import { langPaths, fill, texts } from '../../i18n/index.js';
 export const getStaticPaths = langPaths;
 const { lang } = Astro.params, t = SPONSOR_TEXTS[lang], cut = s => s.split(/[[\]]/), rule = cut(t.rule), join = cut(t.join), f = t.form, note = cut(fill(f.note, { n: KEEP }));
 const FIELDS = { marka: { autocomplete: 'organization' }, site: { inputmode: 'url', autocomplete: 'url', autocapitalize: 'none', placeholder: 'www.' }, ad: { autocomplete: 'name' }, eposta: { type: 'email', autocomplete: 'email' } };
 const host = url => new URL(url).hostname.replace(/^www\./, '');
+// Videoyu yalnızca listedeki sponsorlar için hazırlarız: onaylanmamış bir marka kendini sponsor gibi gösteremez.
+const v = t.video, { share, save, noRec, webm, shareFail, saved, savedIos, photosHint } = texts(lang).play;
+const film = { ...v, noRec, webm, shareFail, saved, savedIos, photosHint, site: new URL(SITE.url).host, logo: '/huppio/logo.webp', happy: '/sprites/robot-sevinc.webp', wave: '/sprites/robot-merhaba.webp',
+  games: ['robot-rallisi', 'meyve-kes', 'piyano', 'kaleci'].map(s => square(s).src), sponsors: SPONSORS.map(s => ({ name: s.name, logo: s.logo, bg: s.bg, host: new URL(s.url).pathname === '/' ? host(s.url) : '' })) };
 ---
 <Base title={t.title} description={t.description}>
 <main id="icerik">
@@ -13,6 +17,13 @@ const host = url => new URL(url).hostname.replace(/^www\./, '');
     <p>{rule[0]}<a href={`/${lang}/ilkeler/`}>{rule[1]}</a>{rule[2]} {join[0]}<a href="#basvuru">{join[1]}</a>{join[2]}</p></div>
   <div class="board"><ul>{SPONSORS.map(s => <li style={`--w:${s.w};--h:${s.h};--w8:${Math.min(s.w, 8)};--len:${s.name.length}${s.bg ? `;--bg:${s.bg}` : ''}`}>
     <a href={s.url} target="_blank" rel="sponsored noopener noreferrer">{s.logo ? <img src={s.logo} alt={s.name} loading="lazy" /> : <><b translate="no">{s.name}</b><small translate="no">{host(s.url)}</small></>}</a></li>)}</ul></div>
+  {SPONSORS.length > 0 && <section class="wrap film" id="video" data-yazi={JSON.stringify(film)}>
+    <div><h2>{v.head}</h2><p>{v.intro}</p>
+      <fieldset><legend>{v.pick}</legend>{SPONSORS.map((s, i) => <label translate="no"><input type="radio" name="marka-sec" value={i} checked={i === 0} />{s.name}</label>)}</fieldset>
+      <div class="acts"><button class="btn" id="film-yap" type="button">{v.make}</button><button class="btn" id="film-paylas" type="button">{share}</button><button class="btn" id="film-indir" type="button">{save}</button></div>
+      <progress id="film-sure" max="1" value="0" aria-label={v.busy}></progress><p class="state" id="film-durum" role="status"></p></div>
+    <div class="screen"><canvas id="film" aria-hidden="true"></canvas><video id="film-video" controls playsinline aria-label={v.head}></video></div>
+  </section>}
   <section class="wrap apply" id="basvuru">
     <div><h2>{f.head}</h2><p>{f.intro}</p>
       <ol>{f.steps.map(s => <li>{s}</li>)}</ol>
@@ -26,7 +37,8 @@ const host = url => new URL(url).hostname.replace(/^www\./, '');
   </section>
 </main>
 </Base>
-<script>import '../../scripts/sponsor.js';</script>
+<script>import '../../scripts/sponsor.js';
+if (document.getElementById('video')) import('../../scripts/sponsor-video.js');</script>
 <style>
 .head{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding-block:clamp(20px,3vw,34px)}
 .ad{padding:3px 12px;border:2px solid var(--ink);border-radius:8px;font-weight:600;font-size:15px}
@@ -41,11 +53,17 @@ li a:hover{box-shadow:0 0 0 4px var(--sun)}li a:focus-visible{outline-color:var(
 li img{width:100%;height:100%;object-fit:contain;padding:3% 8%}
 li b{font-size:min(40cqh,calc(140cqw / var(--len)));line-height:1.1;font-weight:800;letter-spacing:-.02em;white-space:nowrap}
 li small{font-size:clamp(12px,11cqh,20px);line-height:1.5;color:var(--mute)}
+/* Paylaşılacak video: önce tek kare, çekerken canlı çizim, bitince video görünür. */
+.film{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px 60px;align-items:center;padding-top:clamp(36px,5vw,64px)}.film h2+p{margin-top:12px;max-width:60ch}
+.screen{width:min(270px,70vw);aspect-ratio:9/16;border-radius:24px;overflow:hidden;background:#25134e}.screen>*{display:block;width:100%;height:100%}.screen video,.hazir .screen canvas{display:none}.hazir .screen video{display:block}
+fieldset{border:0;margin:22px 0;padding:0;display:flex;flex-wrap:wrap;gap:10px}legend{padding:0;margin-bottom:8px;font-weight:600}fieldset label{display:flex;align-items:center;gap:10px;min-height:48px;padding:0 18px;border:2px solid var(--mute);border-radius:16px;cursor:pointer}fieldset label:has(:checked){border-color:var(--ink);background:var(--sun)}fieldset input{width:20px;height:20px;margin:0;accent-color:var(--ink)}
+.acts{display:flex;flex-wrap:wrap;gap:12px}#film-paylas,#film-indir{display:none}.hazir #film-paylas:not([hidden]),.hazir #film-indir:not([hidden]){display:inline-flex}.hazir #film-yap{order:3;background:#fff;color:var(--ink);box-shadow:inset 0 0 0 2px var(--mute)}.film .btn:disabled{opacity:.5}
+progress{display:none;width:min(100%,420px);height:10px;margin-top:18px;accent-color:var(--ink)}.cekim progress{display:block}.film .state{margin-top:14px;max-width:60ch}
 .apply{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:32px 60px;padding-block:clamp(36px,5vw,64px) 0}.apply h2+p{margin-top:12px}.apply h3{margin:26px 0 8px}.apply ol{margin:16px 0 0;padding-left:1.4em}.apply ol li{display:list-item;padding:0 0 8px 4px}.apply ol li::marker{font-weight:700}address{font-style:normal;overflow-wrap:anywhere}
 form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-content:start}label{display:grid;gap:6px;font-weight:600;align-content:end}.long{grid-column:1/-1}
-input,textarea{width:100%;padding:12px 14px;border:2px solid var(--mute);border-radius:16px;background:#fff;color:var(--ink);font:17px/1.45 Rubik,system-ui,sans-serif}textarea{resize:vertical}
+form input,textarea{width:100%;padding:12px 14px;border:2px solid var(--mute);border-radius:16px;background:#fff;color:var(--ink);font:17px/1.45 Rubik,system-ui,sans-serif}textarea{resize:vertical}
 .small{font-size:15px;line-height:1.45;color:var(--mute)}form .btn{justify-self:start}.state{font-weight:600}.state:empty{display:none}.state.hata{color:#b3261e}
-@media(max-width:820px){.apply{grid-template-columns:minmax(0,1fr)}}@media(max-width:520px){form{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:820px){.apply,.film{grid-template-columns:minmax(0,1fr)}.screen{margin-inline:auto}}@media(max-width:520px){form{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:1000px){.board ul{--n:12}}
 @media(max-width:600px){.board ul{--n:8}.board li{grid-column:span var(--w8)}}
 </style>

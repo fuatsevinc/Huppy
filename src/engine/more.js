@@ -17,7 +17,6 @@ GAMES.push(
 
 // ---- sesler
 Object.assign(Sound.prototype, {
-  noise() { if (!this.hiss) { this.hiss = this.ctx.createBuffer(1, this.ctx.sampleRate, this.ctx.sampleRate); const q = this.hiss.getChannelData(0); for (let i = 0; i < q.length; i++) q[i] = Math.random() * 2 - 1; } const s = this.ctx.createBufferSource(); s.buffer = this.hiss; s.loop = true; return s; },
   env(v, d, wait = 0) { const c = this.ctx, g = c.createGain(), t = c.currentTime + wait; g.gain.setValueAtTime(Math.max(.002, v), t); g.gain.exponentialRampToValueAtTime(.001, t + d); g.connect(this.bus); return g; },
   // kit: bateri sürümü. wait: kaç saniye sonra çalacağı.
   drum(name, vol, kit = 'rock', wait = 0) {
