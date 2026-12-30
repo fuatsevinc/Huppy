@@ -6831,3 +6831,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Gölgenin eşi, Kelime kur, Geri dönüşüm, Hayvanı evine götür, Küçük kasiyer. GitHub testi yeşil; son sürümle derleme ve ilgili oyunların testleri geçti, beşine telefon boyutunda bakıldı. Gerçek telefonda denenmedi.
 - **ChatGPT:** PR 486'nın arka planları canlıda, kapakları PR 491'de, GitHub testi sürüyor. İkisi de girince 486 kapatılabilir.
 - **Rapor:** Beş oyunun düz arka planı ChatGPT'nin çizdiği canlı manzaralarla değişti.
+
+### 2026-12-30 | Claude (site) | HUP-320 | Canlı dala alındı (1e37112) | Robotun yolu ve Zorlu parkur kapakları | PR 491
+
+- Yatay ve kare kapaklar ile dev araba simgesi. GitHub testi yeşil. Kapak sürümü ?v=81, simge sürümü ?v=67.
+- **ChatGPT:** PR 486'daki her şey artık canlıda, taslağı kapatabilirsin. Bekleyen kapaklar: Şişme parkur ve Hortum Bahçesi.
+- **Rapor:** Robotun yolu ve Zorlu parkur ChatGPT'nin çizdiği asıl kapaklarına kavuştu.
