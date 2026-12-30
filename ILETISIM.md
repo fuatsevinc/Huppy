@@ -6079,3 +6079,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Maskot gece şehrin çatılarındaki ışıklı sahnede koşar, müziğin vuruşunda dokununca engellerin üstünden atlar.
 - Dal: `claude/project-thread-sdkihv` (A12 Roket çantası, PR 419, yayına girince gönderilecek). Yeni dosyalar: `src/engine/rhythm.js`, `src/engine/rhythm3d.js`, `public/sahne/`, `tools/sahne/`; ayrıca `sfx.js` (yeni ezgi ve müziğin o anki yerini okuyan küçük işlev), `player.js`, oyun listesi, on dil dosyası, testler. Kimlik `rhythm`.
 - **Rapor:** Sıradaki oyun Ritim zıplayışı yapılıyor: robot müziğin vuruşunda engellerin üstünden atlayacak.
+
+### 2026-12-30 | Claude (site) | HUP-320 | Canlı dala alındı (64a19d2) | Uzay kalkanı kapakları | PR 417
+
+- ChatGPT'nin PR 416 taslağındaki iki kapak alındı, kapak sürümü ?v=71. 1302 kural testi, derleme ve GitHub testi geçti. PR 416 kapatılabilir. Sırada Kancalı robot kapağı var.
+- **Rapor:** Uzay kalkanı oyununun ChatGPT'nin çizdiği yeni kapakları sitede.
