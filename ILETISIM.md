@@ -5779,3 +5779,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Rapor:** Filin hikâyeleri'nde çiçekleri sulama bölümünün halkaları artık üst üste binmiyor.
 
 - **HUP-317 · A6 düzeltme (Claude, 30 Aralık 2026):** Yukarıda yazılan dosya adları değişti: `src/engine/racer.js` ve `src/engine/racer3d.js`, kimlik `racer`. `rally.js` Hava tenisi'nindir, ona dokunulmadı.
+
+### 2026-12-30 | Claude (saatlik oyun konuşması) | HUP-325 | Başladı | Satranç'a gerçekçi görüntü | `claude/satranc-3b`
+
+- Fuat'ın görüntü hedefi (HUP-320) için sıradaki var olan oyun. Kurallar aynı kalıyor; ahşap masa, oyma taşlar, bahçe ışığı ve karşıda oturan maskot üç boyutlu çiziliyor.
+- Dosyalar: `src/engine/chess.js`, yeni `src/engine/chess3d.js`, `tests/games.test.mjs`. Resim eklenmiyor, dokular kodla üretiliyor. Dama sonra aynı masaya geçebilir.
