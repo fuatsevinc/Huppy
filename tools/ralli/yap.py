@@ -30,12 +30,12 @@ def trim(P):
     d = np.minimum(d, rod(Q, (.34, .78, 1.12), (.36, 1.16, 1.28), .022)); d = np.minimum(d, box(Q, (0, .33, 1.44), (.46, .07, .06), .03)); d = np.minimum(d, np.maximum(rod(Q, (.22, .47, 1.20), (.22, .49, 1.56), .068), -rod(Q, (.22, .49, 1.45), (.22, .49, 1.7), .048)))
     for z, r, w in AXLE: d = np.minimum(d, rod(Q, (0, r, z), (.72, r, z), .045))
     return np.minimum(d, np.maximum(ell(P, (0, .90, .10), (.445, .47, .605)), -ell(P, (0, .95, .10), (.42, .47, .585))) + np.maximum(0, P[..., 1] - .74) * 4)
-def car():
+def car(lo=(-1.08, .12, -1.75), hi=(1.08, 1.48, 1.72)):
     import bpy
     from skimage.measure import marching_cubes
     whole = lambda P: np.minimum(body(P), trim(P)); parts = []
     for f, step, ratio in ((body, .020, .13), (trim, .018, .11)):
-        lo, hi = np.array([-1.08, .12, -1.75]), np.array([1.08, 1.48, 1.72]); ax = [np.arange(a, b, step, dtype=np.float32) for a, b in zip(lo, hi)]; D = np.stack([f(np.stack(np.meshgrid([x], ax[1], ax[2], indexing='ij'), -1))[0] for x in ax[0]]); v, F, _, _ = marching_cubes(D, 0, spacing=(step,) * 3); v = v + lo
+        lo, hi = np.array(lo, float), np.array(hi, float); ax = [np.arange(a, b, step, dtype=np.float32) for a, b in zip(lo, hi)]; D = np.stack([f(np.stack(np.meshgrid([x], ax[1], ax[2], indexing='ij'), -1))[0] for x in ax[0]]); v, F, _, _ = marching_cubes(D, 0, spacing=(step,) * 3); v = v + lo
         bpy.ops.wm.read_factory_settings(use_empty=True); me = bpy.data.meshes.new('a'); me.from_pydata(v.tolist(), [], F.tolist()); o = bpy.data.objects.new('a', me); bpy.context.collection.objects.link(o); m = o.modifiers.new('d', 'DECIMATE'); m.ratio = ratio; e = o.evaluated_get(bpy.context.evaluated_depsgraph_get()).to_mesh(); e.calc_loop_triangles(); v = np.array([q.co[:] for q in e.vertices]); F = np.array([t.vertices[:] for t in e.loop_triangles])
         g = np.stack([f(v + d) - f(v - d) for d in np.eye(3) * .004], -1); g /= np.linalg.norm(g, axis=1)[:, None] + 1e-9; T = v[F]; fn = np.cross(T[:, 1] - T[:, 0], T[:, 2] - T[:, 0]); wrong = (fn * g[F].mean(1)).sum(1) < 0; F[wrong] = F[wrong][:, ::-1]
         # Köşe karanlığı: yüzeyden dışarı çıkıldıkça boşluğun ne kadar az açıldığı. Yer de sayılır.

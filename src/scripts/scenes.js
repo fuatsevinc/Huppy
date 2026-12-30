@@ -78,6 +78,7 @@ export const scenes = {
   dolphin: ['#7fd3ee','#1f6fa3','yaban-yunus'],
   octopus: ['#f2a58c','#7a2a3a','yaban-ahtapot'],
   snake: ['#2fa58c','#17456f','robot-tamam robot-sevinc'],
+  climber: ['#8cc2ec','#d9ecfb','arazi-arabasi pil'],
   helix: ['#8cc2ec','#d9ecfb','sarmal robot-sevinc'],
   hopper: ['#4f8fe0','#bfe0fb','yayli robot-sevinc pil'],
   racer: ['#6fa24c','#50535c','yaris-arabasi robot-sevinc pil'],
@@ -566,6 +567,12 @@ export function paint(ctx, id, time, target) {
       if(t<meet){ const [a,b]=p(k); drawMini(x,a,b-Math.abs(Math.sin(time*4))*2,5.4,MINIS[7],{t:time,wave:true}); }
       x.beginPath(); for(let i=0;i<=n*4;i++){ const [a,b]=p(u0-i*.075); i?x.lineTo(a,b):x.moveTo(a,b); } x.lineJoin='round'; x.strokeStyle='#1c1430'; x.lineWidth=3.4; x.stroke(); x.strokeStyle='#5ff4ff'; x.lineWidth=1.5; x.stroke();
       for(let i=n;i>0;i--){ const [a,b]=p(u0-i*.3); drawMini(x,a,b,4.8,MINIS[i===5?7:i-1],{t:time+i}); } { const [a,b]=p(u0); draw(t>meet&&t<meet+1?'robot-sevinc':'robot-tamam',a,b-3,23); } break;
+    }
+    case 'climber': {
+      // Araba tepeleri aşar, yol sola akar, pil toplanır.
+      const at=time*34, hill=q=>66+sin(q*.045)*9+sin(q*.021+1)*6, land=(d,c,up)=>{ x.fillStyle=c; x.beginPath(); x.moveTo(-10,110); for(let i=-10;i<=110;i+=3) x.lineTo(i,up+(d<1?sin((i+at*d)*.05+d*9)*7:hill(i+at)-up)); x.lineTo(110,110); x.fill(); };
+      land(.25,'#a9c7dc',44); land(.55,'#7fb35c',54); land(1,'#5b9a35',0); x.lineWidth=4; x.strokeStyle='#8a6038'; x.beginPath(); for(let i=-10;i<=110;i+=3) x.lineTo(i,hill(i+at)+1); x.stroke();
+      const X=40, y=hill(X+at), tilt=Math.atan2(hill(X+at+12)-hill(X+at-12),24), px=120-(at%120); if(px>X+10) draw('pil',px,hill(px+at)-9,12,.15); x.save(); x.translate(X,y-13+sin(time*21)*.5); x.rotate(tilt); x.scale(-1,1); draw('arazi-arabasi',0,0,38,0); x.restore(); break;
     }
     case 'helix': {
       // Kule döner, robot boşluk gelince bir alt kata iner; geçilen kat yukarıda kaybolur.
