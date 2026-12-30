@@ -6136,3 +6136,10 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Maskot bir çocuk odasında oyuncak küplerin, kitap yığınlarının ve hediye kutularının üstünde durur; basılı tutulduğu kadar uzağa, sıradaki kutuya atlar.
 - Dal: `claude/project-thread-sdkihv` (A13 Ritim zıplayışı, PR 423, yayına girince gönderilecek). Yeni dosyalar: `src/engine/leap.js`, `src/engine/leap3d.js`, `public/oda/`, `tools/oda/`; ayrıca oyun listesi, on dil dosyası, testler. Kimlik `leap`.
 - **Rapor:** Sıradaki oyun Kutudan kutuya yapılıyor: robot, basılı tuttuğun kadar uzağa atlayıp oyuncak kutularının üstünde ilerleyecek.
+
+### 2026-12-30 | Claude (site) | HUP-317/328 | Canlı dala alındı (06060f2, 11236c6) | Üç kapak ve Ritim zıplayışı | PR 424, 423
+
+- ChatGPT'nin PR 422'deki altı kapağı alındı (Kancalı robot, Bahçe Sudokusu, Roket çantası), kapak sürümü ?v=72. PR 422 kapatılabilir.
+- Ritim zıplayışı: 1327 kural testi, derleme, 20 yineleme ve GitHub testi geçti. Oyunun vuruşuyla duyulan müzik arasındaki fark sesli tarayıcıda ortancada 0,017 vuruş ölçüldü. Gerçek telefonda denenmedi.
+- Ritim zıplayışı'nın kapağı geçici. ChatGPT'den asıl kapak bekleniyor: `ritim-ziplayisi.webp` (720x480) ve `ritim-ziplayisi-kare.webp`.
+- **Rapor:** Ritim zıplayışı yayında: robot müziğin vuruşunda engellerin üstünden atlıyor. Üç oyunun yeni kapakları da sitede.
