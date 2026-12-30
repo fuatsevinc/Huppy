@@ -50,6 +50,7 @@ import * as Swing from '../src/engine/swing.js';
 import * as Jet from '../src/engine/jetpack.js';
 import * as Beat from '../src/engine/rhythm.js';
 import * as Leap from '../src/engine/leap.js';
+import * as Bowl from '../src/engine/bowling.js';
 import { BIRDS, Land, project } from '../src/engine/flight.js';
 import { codeOf as depotCode, DEPOT, FIRST as FIRST_DEPOT, GOODS, newOrder as depotOrder } from '../src/engine/depot.js';
 import { keyOf as chessKey, legal as chessLegal, make as chessMake, robotMove as chessRobot, start as chessStart, verdict as chessEnd } from '../src/engine/chess-rules.js';
@@ -5313,4 +5314,40 @@ test('kutudan kutuya: orta daha çok puan verir, hediye açılır, bekleyen dü�
 test('kutudan kutuya: ekran dönünce oyun sürer, on dilde yazıları vardır', async () => {
   const g = seeded(3, () => leapBot('klasik', 'dokun', { stop: g => g.t > 9 })), t = g.turned(720, 1280, {}); assert.equal(t.leap_.at, g.leap_.at); assert.equal(t.score, g.score);
   for (const l of LANGS) { const o = (await import(`../src/i18n/diller/${l}.js`)).default; assert.deepEqual(Object.keys(o.play.versions.leap), Object.keys(Leap.RULES), l); assert.ok(o.play.leapRush && o.play.leapCalm && o.play.touch.leap && o.games.leap); }
+});
+
+// Robot bovling: yapay oyuncu ayakta kalan ön labutun biraz yanına geçer, sonra eli yukarı iter; err birim olarak en çok sapması, by oynama biçimi.
+const bowlBot = (mode, by = 'dokun', { W = 1280, H = 720, err = .3, secs = 400, stop = () => false } = {}) => {
+  const g = new Game('bowling', W, H, null, { touch: by !== 'el', mode }), t = new Touch(), X = Bowl.LANE - Bowl.BALL * .6, hand = { id: 1, hs: 90 }; g.wait = 0; let goal = null, y = .8, n = -1, down = false;
+  for (let i = 0; i < secs * 60 && !g.over && !stop(g); i++) {
+    const Q = g.bowling_, ready = Q?.phase === 'hazir'; if (ready && n !== Q.n) { n = Q.n; const up = Q.pins.filter(p => !p.down), z = Math.min(...up.map(p => p.z)), f = up.filter(p => p.z < z + .1); goal = Math.max(-X, Math.min(X, f.reduce((a, p) => a + p.x, 0) / f.length + (up.length === 10 ? .2 : 0) + (Math.random() * 2 - 1) * err)); y = .8; }
+    const go = ready && Q.at > .7; if (by === 'tuş') { const d = ready ? goal - Q.x : 0; t.key('ArrowRight', d > .04, g); t.key('ArrowLeft', d < -.04, g); t.key(' ', go && Math.abs(d) <= .04 && !Q.power || Q?.power > 0 && Q.power < .5, g); g.update(1 / 60, t.hands(g, 1 / 60)); continue; }
+    const wide = by === 'el' ? .62 : .5, x = goal === null ? .5 : .5 + goal / X * wide / 2; y = go ? Math.max(.3, y - .035) : ready ? .8 : y; if (by === 'el') { g.update(1 / 60, [Object.assign(hand, { l: handUp([1, 1, 1, 1, 1], x * W, y * H, 90) })]); continue; }
+    if (ready && !down) { t.press(1, x * W, y * H); down = true; } else if (ready) t.move(1, x * W, y * H); else if (down) { t.release(1); down = false; } g.update(1 / 60, t.hands(g, 1 / 60));
+  }
+  return g;
+};
+test('robot bovling: puan gerçek bovling gibi sayılır', () => {
+  const sum = r => Bowl.frames(r).at(-1).sum; assert.equal(sum(Array(12).fill(10)), 300); assert.equal(sum(Array(21).fill(5)), 150); assert.equal(sum(Array(20).fill(4)), 80); assert.equal(sum([10, 7, 3, 9, 0, 10, 0, 8, 8, 2, 0, 6, 10, 10, 10, 8, 1]), 167);
+  for (const r of [Array(12).fill(10), Array(21).fill(5), Array(20).fill(4)]) { assert.equal(Bowl.next(r), null); assert.ok(Bowl.next(r.slice(0, -1))); } assert.deepEqual(Bowl.next([]), { frame: 0, fresh: true }); assert.deepEqual(Bowl.next([3]), { frame: 0, fresh: false }); assert.deepEqual(Bowl.next([3, 7]), { frame: 1, fresh: true }); assert.deepEqual(Bowl.next([...Array(9).fill(10), 10, 4]), { frame: 9, fresh: false }); assert.deepEqual(Bowl.next([...Array(9).fill(10), 4, 6]), { frame: 9, fresh: true });
+});
+test('robot bovling: labutlar topla ve birbirine çarparak devrilir, dokunulmayan durur', () => {
+  const shot = (x, v = 11, o) => { const b = { x, z: .7, vx: 0, vz: v }, p = Bowl.rack(); for (let i = 0; i < 300; i++) Bowl.roll(b, p, 1 / 60, o); for (const q of p) for (const k of ['x', 'z', 'vx', 'vz', 'tilt']) assert.ok(Number.isFinite(q[k])); return [p.filter(q => q.down).length, b]; };
+  assert.ok(shot(.2)[0] >= 8); assert.ok(shot(.2)[0] > shot(1.1)[0]); assert.equal(shot(1.7)[0], 0, 'oluktaki top devirmez'); assert.ok(shot(1.7)[1].gutter); assert.ok(!shot(1.7, 11, { rail: true })[1].gutter, 'tampon oluğu kapatır'); assert.ok(shot(1.4, 9, { rail: true })[0] > 0); const idle = Bowl.rack(); for (let i = 0; i < 300; i++) Bowl.roll(null, idle, 1 / 60); assert.deepEqual(idle, Bowl.rack());
+  const bend = s => { const b = { x: 0, z: .7, vx: 0, vz: 11 }; for (let i = 0; i < 80; i++) Bowl.roll(b, [], 1 / 60, { steer: s }); return b.x; }; assert.ok(bend(1) > .3 && bend(-1) < -.3, 'top elin gittiği yana kıvrılır');
+});
+test('robot bovling: iyi oynayan yıldız alır, on tur biter, atmayan puan almaz', () => {
+  for (const s of [2, 5, 8]) { const g = seeded(s, () => bowlBot('klasik')); assert.ok(g.over, 'on tur biter'); assert.equal(Bowl.next(g.bowling_.rolls), null); assert.equal(g.score, Bowl.frames(g.bowling_.rolls).at(-1).sum, 'puan tabloyla aynı'); assert.ok(g.score >= g.stars[0], `${s}: ${g.score}`); }
+  for (const mode of ['sure', 'sakin']) { const g = seeded(4, () => bowlBot(mode)); assert.ok(g.over && g.score >= g.stars[0], `${mode}: ${g.score}`); const none = new Game('bowling', 1280, 720, null, { touch: true, mode }), t = new Touch(); none.wait = 0; for (let i = 0; i < 60 * 95; i++) none.update(1 / 60, t.hands(none, 1 / 60)); assert.ok(none.over); assert.equal(none.score, 0); }
+});
+test('robot bovling: elle, dokunarak ve tuşla, iki ekran yönünde oynanır', () => {
+  let s = 131; for (const by of ['el', 'dokun', 'tuş']) for (const [W, H] of [[1280, 720], [720, 1280]]) for (const mode of Object.keys(Bowl.RULES)) { const g = seeded(s++, () => bowlBot(mode, by, { W, H, secs: 40 })); assert.ok(g.score >= 15, `${mode} ${by} ${W}: ${g.score}`); assert.ok(Math.abs(g.bowling_.x) <= Bowl.LANE); }
+});
+test('robot bovling: kısa dokunuş bir top atar, basılı kalan parmak yeniden atmaz, sakin duran el atmaz', () => {
+  const g = new Game('bowling', 1280, 720, null, { touch: true, mode: 'sure' }), t = new Touch(), run = n => { while (n--) g.update(1 / 60, t.hands(g, 1 / 60)); }; g.wait = 0; run(30); t.press(1, 640, 500); run(4); assert.equal(g.bowling_.phase, 'hazir'); t.release(1); run(2); assert.equal(g.bowling_.phase, 'atis'); run(30); t.press(2, 640, 500); run(400); assert.equal(g.bowling_.phase, 'hazir'); const n = g.bowling_.n; t.release(2); run(60); assert.equal(g.bowling_.n, n); assert.equal(g.bowling_.phase, 'hazir', 'top yoldayken başlayan dokunuş atmaz');
+  const h = new Game('bowling', 1280, 720, null, { mode: 'sure' }); const hand = { id: 1, hs: 90 }; h.wait = 0; for (let i = 0; i < 600; i++) { const x = 640 + 200 * Math.sin(i / 30), y = 400 + 30 * Math.sin(i / 20); h.update(1 / 60, [Object.assign(hand, { l: handUp([1, 1, 1, 1, 1], x, y, 90) })]); } assert.equal(h.bowling_.phase, 'hazir'); assert.equal(h.bowling_.n, 0);
+});
+test('robot bovling: ekran dönünce oyun sürer, on dilde yazıları vardır', async () => {
+  const g = seeded(3, () => bowlBot('klasik', 'dokun', { stop: g => g.t > 9 })), t = g.turned(720, 1280, {}); assert.deepEqual(t.bowling_.rolls, g.bowling_.rolls); assert.equal(t.score, g.score);
+  for (const l of LANGS) { const o = (await import(`../src/i18n/diller/${l}.js`)).default; assert.deepEqual(Object.keys(o.play.versions.bowling), Object.keys(Bowl.RULES), l); assert.ok(o.play.bowlingRush && o.play.bowlingCalm && o.play.bowlingStrike && o.play.bowlingSpare && o.play.touch.bowling && o.games.bowling); }
 });
