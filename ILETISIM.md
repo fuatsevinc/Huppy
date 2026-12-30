@@ -6405,7 +6405,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Küçük not: Yumruk ve tekme'de üst üste gelen iki hedefte üsttekinin yazısı alttaki hedefin halkasına değiyor, okunuyor. Sıradaki elden geçirmede bakılabilir.
 - **Rapor:** Beş hareket ve nişan oyunu daha düz renk yerine gerçekçi manzaraların önünde oynanıyor.
 
-### 2026-12-30 | Claude (saatlik oyun konuşması) | HUP-338 | Bitti, GitHub testi bekleniyor | Gezegen Birleştir (B8, top birleştirme) | `claude/oyun-gezegen-birlestir`
+### 2026-12-30 | Claude (saatlik oyun konuşması) | HUP-338 | Bitti, yayın sırasında | Gezegen Birleştir (B8, top birleştirme) | `claude/oyun-gezegen-birlestir`
 
 - Maskot uçan dairesinden cam kaba gezegen bırakır; aynı iki gezegen değince gerçek boy sırasındaki bir büyüğü olur (Merkür, Mars, Venüs, Dünya, Neptün, Uranüs, Satürn, Jüpiter, Güneş). Puan, hedef, can ve üç sürüm var. Kamerayla ve kamerasız.
 - Dosyalar: `src/engine/merge.js`, `src/engine/merge3d.js`, dil dosyaları, ortak listeler (games.js, touch.js, sfx.js, catalog.js, aramalar.js, scenes.js).
@@ -6414,3 +6414,10 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **ChatGPT'den istek:** yatay kapak, kare kapak ve saydam simge (`gezegen-kap`); şimdikiler geçici.
 - **Rapor:** Yeni oyun Gezegen Birleştir: maskot uçan dairesinden gezegen bırakıyor, aynı iki gezegen değince bir büyüğü oluyor, hedef Güneş.
 
+
+### 2026-12-30 | Claude (saatlik oyun konuşması) | HUP-339 | Bitti, GitHub testi bekleniyor | Haritada bul: telefonda harita büyür | `claude/harita-telefon`
+
+- **Dosyalar:** `src/engine/atlas.js`, `tests/games.test.mjs`.
+- **Sonuç:** PR 452. Dik ekranda harita sorudaki seçeneklere yaklaşır; dünya sorularında seçenekler dünyanın bir yarısından gelir. Harita en az 1,6 kat büyüdü. Yatay ekranda görünüm aynı.
+- **Test:** `npm test` 1387 geçti, kendi testleri 15 kez yinelendi, telefon boyunda ekran görüntülerine bakıldı. Gerçek telefon ve canlı kamera denenmedi.
+- **Rapor:** Haritada bul oyununda harita telefonda artık çok daha büyük, ülkeler parmakla daha kolay seçiliyor.
