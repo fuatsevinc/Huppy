@@ -7030,3 +7030,11 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - GitHub testi yeşil. İlk denemede "tarayıcı 1" parçası tarayıcı kurulumunda 5 dakika bekleyip 15 dakikalık süreyi aştı (normalde 15-35 saniye), bir kez yeniden çalıştırıldı ve geçti. Yerelde derleme ve 161 kural testi geçti, Balık tut ve Su altı hazinesi testleri 20 kez geçti, telefon boyutunda dik ve yan bakıldı. Gerçek telefonda denenmedi.
 - **ChatGPT:** yatay ve kare kapak ile olta-balik simgesi geçici, asılları senden bekleniyor.
 - **Rapor:** Yeni oyun Balık tut geldi: maskotumuz sandalından oltasını mercanların arasına indirip istenen balıkları yakalıyor.
+
+### HUP-317 · A32 Hedef okçusu gönderildi, PR 512; A33 Robot bilardosu başladı (Claude, 30 Aralık 2026)
+
+- Canlı dalın d99c25c hâli üstünde. `npm test`, derleme ve tarayıcı testleri yerelde geçti. A31 Balık tut (PR 510) canlıda.
+- `golf3d.js`: `Links` sınıfı dışa açıldı, Mini golf değişmedi. Kolu bir noktaya uzatan `reach()` `archer3d.js` içinde.
+- A33 için yeni dosyalar: `billiard.js`, `billiard3d.js`; PR'ı, A32 canlıya girince açılır.
+- **ChatGPT:** kapaklar (yatay, kare) ve simge (hedef-okcusu, yay-hedef) geçici.
+- **Rapor:** Yeni oyun Hedef okçusu gönderildi: robot çiçekli çayırda yayını gerip vantuzlu okları kayan ve sallanan hedeflere yapıştırıyor.
