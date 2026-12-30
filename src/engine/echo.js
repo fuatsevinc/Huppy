@@ -81,7 +81,7 @@ Object.assign(Game.prototype, {
   // ---- çizim
   echoDraw(x) {
     const Q = this.echo_; if (!Q || this.over) return; const { U, W, H } = this, P = this.echoPlace(), R = RULES[this.mode.id], t = this.clock, cam = !this.touch, won = Q.phase === 'won', show = Q.phase === 'show', len = this.echoLen(), N = Q.notes;
-    x.save(); x.lineCap = x.lineJoin = 'round'; x.globalAlpha = cam ? .45 : 1; const g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, cam ? '#3a1246' : '#ffe3f1'); g.addColorStop(1, cam ? '#1a0c33' : '#c9a5f2'); x.fillStyle = g; x.fillRect(0, 0, W, H); x.globalAlpha = 1;
+    x.save(); x.lineCap = x.lineJoin = 'round'; if (!this.view?.fon) { x.globalAlpha = cam ? .45 : 1; const g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, cam ? '#3a1246' : '#ffe3f1'); g.addColorStop(1, cam ? '#1a0c33' : '#c9a5f2'); x.fillStyle = g; x.fillRect(0, 0, W, H); x.globalAlpha = 1; }
     this.handsBehind?.(x);   // kamerada gerçek el davulların arkasında
     // Nota şeridi: soldan sağa zaman, satırlar davul. Notaların arası, vuruşların arası kadardır.
     const L = P.lane, last = N.at(-1)?.at || 0, step = (L.w - L.h) / Math.max(last, 6), X = a => L.x + L.h * .5 + (Math.max(last, 6) - last) * step / 2 + a * step, n = R.pads.length, Y = d => L.y + L.h * (n === 1 ? .5 : .2 + .6 * (n - 1 - d) / (n - 1)), r = Math.min(L.h * .17, step * .46);
