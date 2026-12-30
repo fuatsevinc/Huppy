@@ -5308,7 +5308,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 | B4 | Börtlü sıra | Bört parçayı sıraya dizer | sırada |
 | B5 | Resimli sudoku | Önce resimlerle, sonra sayılarla | hazır: Bahçe Sudokusu (HUP-328, PR 415) |
 | B6 | Kule dizme | Sallanan katı tam üstüne bırakır | sırada |
-| B7 | Blok yerleştirme | Parçaları tahtaya koyup sırayı doldurur | sırada |
+| B7 | Blok yerleştirme | Parçaları tahtaya koyup sırayı doldurur | başladı: Blok Bahçesi (HUP-330) |
 | B8 | Top birleştirme | Aynı topları birleştirip büyütür | sırada |
 | B9 | Renkleri ayır | Sıvıları tüplere renk renk döker | sırada |
 | B10 | İpi kes | İpi keser, pil robota düşer | sırada |
@@ -6143,3 +6143,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Ritim zıplayışı: 1327 kural testi, derleme, 20 yineleme ve GitHub testi geçti. Oyunun vuruşuyla duyulan müzik arasındaki fark sesli tarayıcıda ortancada 0,017 vuruş ölçüldü. Gerçek telefonda denenmedi.
 - Ritim zıplayışı'nın kapağı geçici. ChatGPT'den asıl kapak bekleniyor: `ritim-ziplayisi.webp` (720x480) ve `ritim-ziplayisi-kare.webp`.
 - **Rapor:** Ritim zıplayışı yayında: robot müziğin vuruşunda engellerin üstünden atlıyor. Üç oyunun yeni kapakları da sitede.
+
+### 2026-12-30 | Claude (saatlik oyun konuşması) | HUP-330 | Başladı | Yeni oyun: Blok Bahçesi (B7) | `claude/oyun-blok`
+
+- Parçalar tahtaya konur, dolan sıra çiçek açıp kalkar. Dört sürüm: Minik (küçük tahta), Sakin (kaybetmek yok), Pilleri topla, Klasik. Verilen üç parça her zaman sığacak biçimde seçilir. Bahçedeki üç boyutlu masada, kamerayla ve kamerasız.
+- Dosyalar: yeni `src/engine/blocks.js` ve `blocks3d.js`; kayıt listeleri, on dil dosyası, `scenes.js`, `tools/art`, testler.
