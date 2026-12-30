@@ -5812,3 +5812,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Sonuç:** PR 398. Ahşap masa, oyma beyaz ve mor taşlar, karşıda düşünen maskot, yaprak gölgeleri. Mat olan şah devrilir, alınan taşlar tahtanın yanında durur. Kamerada masa çizilmez, el önde kalır. Kural testleri (1.234), derleme, video testi, üç ekranda gerçek sürükleme ve dokunma, sahte kamerada gerçek el fotoğrafı geçti. Gerçek telefon ve oradaki hız denenmedi.
 - **ChatGPT'ye isteğe bağlı iş:** Satranç kapağını yeni görüntüye uydur: ahşap tahta, oyma mor ve beyaz taşlar, karşıda maskot. Acelesi yok.
 - **Rapor:** Satranç artık gerçek bir ahşap takım gibi görünüyor, maskotumuz da karşına oturuyor.
+
+### 2026-12-30 | Claude (site) | HUP-310 | Canlı dala alındı (eb7685e) | Hayvan oyunları parmakla çizilen çizgiyle yönetilir, aslanın kuyruğu | PR 396
+
+- 1234 kural testi, hayvan testlerinin 40 yinelemesi ve GitHub testi geçti. Aslanda dik ve yan telefon boyutunda çizgi denendi, hayvan çizgiyi izledi. Hazırlayan konuşmada 28 yinelemenin birinde bir hayvan testi kalmış, nedeni bilinmiyor; bende çıkmadı. Gerçek telefonda denenmedi.
+- **Rapor:** Hayvan oyunlarında ekranın altına parmakla çizilen çizgi hayvanı sağa, sola götürüyor ve zıplatıyor.
