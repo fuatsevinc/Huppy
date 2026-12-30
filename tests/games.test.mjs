@@ -42,6 +42,7 @@ import * as Hedge from '../src/engine/hedge.js';
 import * as Strider from '../src/engine/strider.js';
 import * as Racer from '../src/engine/racer.js';
 import * as Hopper from '../src/engine/hopper.js';
+import * as Helix from '../src/engine/helix.js';
 import { BIRDS, Land, project } from '../src/engine/flight.js';
 import { codeOf as depotCode, DEPOT, FIRST as FIRST_DEPOT, GOODS, newOrder as depotOrder } from '../src/engine/depot.js';
 import { keyOf as chessKey, legal as chessLegal, make as chessMake, robotMove as chessRobot, start as chessStart, verdict as chessEnd } from '../src/engine/chess-rules.js';
@@ -121,6 +122,34 @@ import { TASKS } from '../src/engine/lens.js';
 import { SONGS, Fingers, bend, fingering } from '../src/engine/music.js';
 import { chart } from '../src/engine/rain.js';
 import '../src/engine/piano.js';
+
+// Sarmal kule: sp en çok dönüş hızı, err nişan hatası, by oynama biçimi. Yapay oyuncu en yakın boşluğu altına getirir, kızgın dilime inecekse bekler.
+const helixBot = (mode, by = 'dön', { W = 1280, H = 720, err = .2, sp = 3, idle = false, secs = 300, stop = () => false } = {}) => {
+  const g = new Game('helix', W, H, null, { touch: by !== 'el', mode }), t = new Touch(), h = { id: 1, hs: 90, l: Array.from({ length: 21 }, () => ({ x: W / 2, y: H * .55 })), c: { x: W / 2, y: H * .55 } }; g.wait = 0; let last = null, e = 0;
+  for (let i = 0; i < secs * 60 && !g.over && !stop(g); i++) {
+    const Q = g.helix_, f = Q?.floors[Q.next]; let v = 0; if (f && !Q.won && !idle) { if (f !== last) { last = f; e = (Math.random() - .5) * 2 * err; } let b = null; for (const [a] of f.gaps) { const d = Helix.ways(a + f.at + Q.want + e); if (b === null || Math.abs(d) < Math.abs(b)) b = d; } v = -Math.sign(b) * Math.min(Math.abs(b), sp / 60); if (Q.vy < 0 && Q.y + Q.next * Helix.GAP < .7 && Helix.under(f, -(Q.want + v)) === 'kizgin') v = 0; }
+    if (by === 'dön') { g.helixBy = v; g.update(1 / 60, []); } else if (by === 'el') { h.c.x += v / Math.PI / 1.15 * Math.min(W, H * 1.2) * .30; for (const p of h.l) p.x = h.c.x; g.update(1 / 60, [h]); } else { t.key('ArrowLeft', v < -.02, g); t.key('ArrowRight', v > .02, g); g.update(1 / 60, t.hands(g, 1 / 60)); }
+  }
+  return g;
+};
+test('sarmal kule: her katta geçilecek boşluk vardır, kızgın dilim boşluğu kapatmaz', () => {
+  for (const s of [1, 2, 3]) for (const [mode, R] of Object.entries(Helix.RULES)) seeded(s, () => { for (const no of [0, 2, 6]) { const list = Helix.tower(no, R); assert.equal(list.length, R.floors[0] + no * R.floors[1]); assert.equal(Helix.under(list[0], 0), 'dolu', 'ilk katta altı dolu'); for (const f of list) { for (const [a, w] of f.gaps) { assert.ok(w > Helix.FEET * 2, `${mode} ${no}: ${w}`); assert.equal(Helix.under(f, a), 'bos'); } for (const [a] of f.hot) assert.equal(Helix.under(f, a), 'kizgin'); if (mode === 'sakin') assert.equal(f.hot.length, 0); let full = 0; for (let i = 0; i < 100; i++) if (Helix.under(f, i / 100 * Math.PI * 2) === 'dolu') full++; assert.ok(full > 25, 'basılacak yer kalmadı'); } } });
+});
+test('sarmal kule: iyi oynayan ilk kuleyi bitirir, duran da biter, sakin sürümde can gitmez', () => {
+  let down = 0; for (const s of [2, 5, 8, 11]) { const g = seeded(s, () => helixBot('klasik')); assert.ok(g.score >= g.stars[0], `${s}: ${g.score}`); if (g.helix_.no) down++; } assert.ok(down >= 3, down); const none = seeded(9, () => helixBot('klasik', 'dön', { idle: true, secs: 900 })); assert.ok(none.over, 'dönmeyenin de oyunu biter'); assert.ok(none.score < none.stars[1], none.score); const calm = seeded(4, () => helixBot('sakin', 'dön', { sp: 2, err: .6 })); assert.ok(calm.over && calm.score >= calm.stars[0], calm.score);
+});
+test('sarmal kule: elle ve ok tuşlarıyla her sürüm oynanır, sayılar bozulmaz', () => {
+  let s = 31; for (const by of ['el', 'tuş']) for (const [W, H] of [[1280, 720], [720, 1280]]) for (const mode of Object.keys(Helix.RULES)) { const g = seeded(s++, () => helixBot(mode, by, { W, H, secs: 100 })); assert.ok(g.score >= g.stars[0] * .6, `${mode} ${by} ${W}: ${g.score}`); for (const k of ['y', 'vy', 'rot', 'want', 'cam']) assert.ok(Number.isFinite(g.helix_[k]), k); }
+  const g = new Game('helix', 800, 600, null, { touch: true, mode: 'klasik' }), t = new Touch(), go = () => g.update(1 / 60, t.hands(g, 1 / 60)); g.wait = 0; go(); t.press(1, 300, 300); go(); assert.equal(g.helix_.want, 0); t.move(1, 420, 300); go(); assert.ok(g.helix_.want > .8, g.helix_.want); const w = g.helix_.want; t.release(1); go(); t.press(2, 100, 300); go(); assert.ok(Math.abs(g.helix_.want - w) < .01, 'yeni basış kuleyi sıçratmaz');
+});
+test('sarmal kule: kızgın dilim can götürür, üç kat art arda geçilince sıradaki kat kırılır', () => {
+  const make = floors => { const g = new Game('helix', 1280, 720, null, { touch: true, mode: 'klasik' }); g.wait = 0; g.update(1 / 60, []); g.helix_.floors = floors.map((f, no) => ({ no, gaps: [[3, .4]], hot: [], spin: 0, at: 0, gone: 0, stay: 0, push: 0, ...f })); return g; }, run = (g, n) => { while (n--) g.update(1 / 60, []); }, open = { gaps: [[0, .6]] };
+  const a = make([{ hot: [[0, .5]] }, {}, {}]); run(a, 40); assert.equal(a.lives, 2); assert.equal(a.helix_.next, 0); const b = make([open, open, open, { hot: [[0, .5]] }, {}, {}]); run(b, 75); assert.equal(b.lives, 3); assert.ok(b.helix_.floors[3].broke); assert.equal(b.helix_.next, 4); assert.ok(b.score >= 8, b.score); const c = make([open]); run(c, 60); assert.ok(c.helix_.won > 0); assert.equal(c.score, 11); run(c, 130); assert.equal(c.helix_.no, 1);
+});
+test('sarmal kule: ekran dönünce oyun sürer, on dilde yazıları vardır', async () => {
+  const g = seeded(3, () => helixBot('klasik', 'dön', { stop: g => g.t > 9 })), t = g.turned(720, 1280, {}); assert.equal(t.helix_.y, g.helix_.y); assert.equal(t.score, g.score);
+  for (const l of LANGS) { const o = (await import(`../src/i18n/diller/${l}.js`)).default; assert.deepEqual(Object.keys(o.play.versions.helix), Object.keys(Helix.RULES), l); assert.ok(o.play.helixRush && o.play.helixCalm && o.play.touch.helix && o.games.helix); }
+});
 
 test('her oyunun içeriği ve kapağı var', () => {
   assert.equal(new Set(CATALOG.map(g => g.slug)).size, CATALOG.length);
