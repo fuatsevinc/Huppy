@@ -6130,3 +6130,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Ortak dosya: `sfx.js` (yeni ezgi `ritim`, `heard()`, `g.pace`, `firm`). Ayrıntı docs/yeni-oyun.md sonunda.
 - Sıradaki: A14 Kutudan kutuya.
 - **Rapor:** Robotun gece konserinde müziğin vuruşuna göre zıpladığı Ritim zıplayışı oyunu bitti, yayın için GitHub testini bekliyor.
+
+### HUP-317 · A14 Kutudan kutuya başladı (Claude, 30 Aralık 2026)
+
+- Maskot bir çocuk odasında oyuncak küplerin, kitap yığınlarının ve hediye kutularının üstünde durur; basılı tutulduğu kadar uzağa, sıradaki kutuya atlar.
+- Dal: `claude/project-thread-sdkihv` (A13 Ritim zıplayışı, PR 423, yayına girince gönderilecek). Yeni dosyalar: `src/engine/leap.js`, `src/engine/leap3d.js`, `public/oda/`, `tools/oda/`; ayrıca oyun listesi, on dil dosyası, testler. Kimlik `leap`.
+- **Rapor:** Sıradaki oyun Kutudan kutuya yapılıyor: robot, basılı tuttuğun kadar uzağa atlayıp oyuncak kutularının üstünde ilerleyecek.
