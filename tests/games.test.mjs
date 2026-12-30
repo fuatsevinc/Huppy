@@ -40,6 +40,7 @@ import * as Kap from '../src/engine/merge.js';
 import * as Tup from '../src/engine/pour.js';
 import * as Vine from '../src/engine/vines.js';
 import * as Hose from '../src/engine/hoses.js';
+import * as Hogs from '../src/engine/hogs.js';
 import { HARVEST, STAR as HARVEST_STAR, deal as dealCrop, groups as cropGroups, moves as cropMoves, works as cropWorks } from '../src/engine/harvest.js';
 import { CUBES, DIRS as CUBE_DIRS, slide as slideCubes, stuck as cubesStuck } from '../src/engine/cubes.js';
 import { COURSE as RACE, newRow as runRow, RUNS } from '../src/engine/runner.js';
@@ -6098,4 +6099,37 @@ test('hortum bahçesi: usta sürümde boş kare kalırsa bahçe bitmez', () => {
 test('hortum bahçesi: ipuçları her zaman bitirir, silme boşaltır, bahçe ekrana sığar', () => {
   const g = hoseSet('usta'), Q = g.hoses_; g.hosesKey('ipucu'); assert.ok(Q.paths.some(p => p.length)); g.hosesKey('sil'); assert.ok(Q.paths.every(p => !p.length)); for (let i = 0; i < Q.sol.length; i++) g.hosesKey('ipucu'); assert.equal(Q.phase, 'son');
   for (const [W, H] of [[1280, 720], [720, 1280], [844, 390], [390, 844], [768, 1024]]) for (const touch of [true, false]) { const g = hoseSet('usta', touch, W, H), P = g.hosesPlace(), B = P.board; assert.ok(B.x >= 0 && B.y >= 0 && B.x + B.w <= W && B.y + B.h <= H, `${W}x${H}`); assert.ok(B.w / 8 > 32, 'kare parmakla seçilir'); if (!touch && H > W) assert.ok(B.y + B.h < H - W * .29, 'kayıt düğmesi bahçeyi örtmez'); for (const k of P.keys) assert.ok(k.x + k.r <= W && k.x - k.r >= 0 && (k.y + k.r < B.y || k.x - k.r > B.x + B.w)); for (let i = 0; i < 25; i++) assert.equal(g.hosesAt(g.hosesCell(i)), i); }
+});
+
+// ---- Uykucu Kirpiler
+const hogSeed = s => () => { s = s * 16807 % 2147483647; return s / 2147483647; };
+const hogSet = (mode = 'klasik', touch = true, W = 1280, H = 720) => { const g = new Game('hogs', W, H, null, { touch, mode }); g.wait = 0; g.met = true; g.hogsDeal(); return g; };
+test('uykucu kirpiler: her bahçe tahminsiz biter, ilk yığının çevresi boştur', () => {
+  for (const id in Hogs.YARDS) for (const [n, k] of Hogs.YARDS[id].sets) for (let s = 1; s < 9; s++) for (const first of [0, (n >> 1) * n + (n >> 1)]) { const deep = Hogs.YARDS[id].deep, h = Hogs.hide(n, k, first, deep, hogSeed(s * 97)); assert.equal(h.size, k); assert.ok(!h.has(first) && Hogs.around(n, first).every(i => !h.has(i))); assert.ok(Hogs.fair(n, k, h, first, deep), `${id} ${n}`); }
+});
+test('uykucu kirpiler: çıkarım hiç yanılmaz, iki sayıyı birlikte okur', () => {
+  // 1 2 1 dizisi: iki uçtaki yığında kirpi vardır, ortadaki boştur.
+  const n = 5, hogs = new Set([1, 3]), num = Hogs.counts(n, hogs), open = new Set(Array.from({ length: 20 }, (_, i) => i + 5)), D = Hogs.deduce(n, 2, open, num, new Set(), true); assert.deepEqual(num.slice(5, 10), [1, 1, 2, 1, 1]); assert.ok([...D.safe.keys()].every(i => !hogs.has(i))); assert.ok([...D.hogs.keys()].every(i => hogs.has(i))); assert.ok(D.safe.has(2));
+  for (let s = 1; s < 40; s++) { const r = hogSeed(s * 31), H = Hogs.hide(7, 10, 24, true, r), N = Hogs.counts(7, H), o = new Set(); for (const c of Hogs.spread(7, N, o, 24)) o.add(c.i); const d = Hogs.deduce(7, 10, o, N, new Set(), true); for (const i of d.safe.keys()) assert.ok(!H.has(i)); for (const i of d.hogs.keys()) assert.ok(H.has(i)); }
+});
+test('uykucu kirpiler: parmakla, klavyeyle ve kamerada bütün bahçeler biter', () => {
+  for (const mode of Object.keys(Hogs.YARDS)) for (const by of ['parmak', 'tuş', 'el']) {
+    const g = hogSet(mode, by !== 'el', by === 'tuş' ? 390 : 1280, by === 'tuş' ? 844 : 720), t = new Touch(); let hand = []; const run = (n = 1) => { for (let i = 0; i < n; i++) g.update(1 / 60, by === 'el' ? hand : t.hands(g, 1 / 60)); }, far = () => { hand = [{ id: 1, hs: 90, l: Array.from({ length: 21 }, () => ({ x: g.W * .99, y: g.H * .98, z: 0 })) }]; }, tap = k => { t.key(k, true, g); run(); t.key(k, false, g); run(); };
+    for (let guard = 0; guard < 6000 && !g.over; guard++) {
+      const Q = g.hogs_; if (Q.phase !== 'oyna') { far(); run(); continue; } const i = Q.hogs ? Array.from({ length: Q.n ** 2 }, (_, i) => i).find(i => g.hogsShut(i) && !Q.hogs.has(i)) : 0, had = Q.open.size, p = g.hogsCell(i);
+      if (by === 'parmak') { t.press(1, p.x, p.y); run(3); t.release(1); run(2); } else if (by === 'el') { hand = [{ id: 1, hs: 90, l: Array.from({ length: 21 }, () => ({ ...p, z: 0 })) }]; run(60); far(); run(2); }
+      else { if (Q.pad === null) { tap('ArrowUp'); } for (let a = 0; Q.pad !== i && a < 30; a++) { const d = i % Q.n - Q.pad % Q.n, r = (i / Q.n | 0) - (Q.pad / Q.n | 0); tap(d > 0 ? 'ArrowRight' : d < 0 ? 'ArrowLeft' : r > 0 ? 'ArrowDown' : 'ArrowUp'); } tap(' '); }
+      assert.ok(Q.open.size > had, `${mode} ${by} ${Q.stage}/${i}`);
+    }
+    assert.ok(g.over, `${mode} ${by}`); assert.equal(g.score, Hogs.most(mode)); assert.ok(g.score >= g.stars[2]); assert.equal(g.lives, mode === 'kolay' ? 5 : 3);
+  }
+});
+test('uykucu kirpiler: uyanan kirpi can götürür, canlar bitince oyun biter, işaretli yığın tırmıklanmaz', () => {
+  const g = hogSet('usta'), t = new Touch(), run = (n = 1) => { for (let i = 0; i < n; i++) g.update(1 / 60, t.hands(g, 1 / 60)); }; g.hogsTap(14); const Q = g.hogs_, H = [...Q.hogs], p = g.hogsCell(H[0]);
+  t.press(1, p.x, p.y); run(40); assert.ok(Q.signs.has(H[0]), 'basılı tutunca işaret'); t.release(1); run(2); assert.ok(Q.signs.has(H[0]), 'bırakınca işaret kalır'); g.hogsTap(H[0]); assert.equal(g.lives, 3); t.key('m', true, g); t.key('m', false, g); run(2); assert.ok(Q.signs.size, 'M tuşu');
+  g.hogsKey('isaret'); g.hogsTap(H[0]); assert.ok(!Q.signs.has(H[0])); g.hogsKey('isaret'); for (const i of H.slice(0, 3)) { Q.signs.delete(i); g.hogsTap(i); } assert.equal(g.lives, 0); run(240); assert.ok(g.over);
+});
+test('uykucu kirpiler: ipuçları her zaman bitirir ve yanıltmaz, bahçe ekrana sığar', () => {
+  for (const mode of Object.keys(Hogs.YARDS)) { const g = hogSet(mode), Q = g.hogs_; for (let a = 0; a < 400 && Q.phase === 'oyna'; a++) { g.hogsKey('ipucu'); if (Q.hint) g.hogsTap(Q.hint.i); } assert.equal(Q.phase, 'son'); assert.equal(Q.awake.size, 0); for (const i of Q.signs) assert.ok(Q.hogs.has(i)); }
+  for (const [W, H] of [[1280, 720], [720, 1280], [844, 390], [390, 844], [768, 1024]]) for (const touch of [true, false]) { const g = hogSet('usta', touch, W, H), P = g.hogsPlace(), B = P.board; assert.ok(B.x >= 0 && B.y >= 0 && B.x + B.w <= W && B.y + B.h <= H, `${W}x${H}`); assert.ok(B.w / 8 > 32, 'kare parmakla seçilir'); if (!touch && H > W) assert.ok(B.y + B.h < H - W * .29, 'kayıt düğmesi bahçeyi örtmez'); for (const k of P.keys) assert.ok(k.x + k.r <= W && k.x - k.r >= 0 && (k.y + k.r < B.y || k.x - k.r > B.x + B.w)); for (let i = 0; i < 36; i++) assert.equal(g.hogsAt(g.hogsCell(i)), i); }
 });
