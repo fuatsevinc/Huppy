@@ -1,0 +1,17 @@
+---
+// Üst menüdeki oyuncu kartı düğmesi. Kart varsa resmi ve adı görünür. Kayıt: src/scripts/oyuncu.js
+import { PLAYER_TEXTS } from '../i18n/oyuncu.js'; import { faceUrls } from '../data/yuzler.js';
+const { lang } = Astro.params, t = PLAYER_TEXTS[lang];
+---
+<a id="kartim" href={`/${lang}/oyuncu/`} data-ad={t.menu} data-yuz={JSON.stringify(faceUrls)} aria-label={t.menu}><img src={faceUrls['robot-merhaba']} width="36" height="36" alt=""><span>{t.menu}</span></a>
+<script>
+import { players } from '../scripts/oyuncu.js';
+const a = document.getElementById('kartim'), faces = JSON.parse(a.dataset.yuz);
+function show() { const c = players.mine; a.querySelector('span').textContent = c ? c.ad : a.dataset.ad; a.setAttribute('aria-label', c ? `${a.dataset.ad}: ${c.ad}` : a.dataset.ad); a.querySelector('img').src = faces[c?.yuz || 'robot-merhaba']; }
+show(); addEventListener('huppio-kart', show); addEventListener('pageshow', show);
+</script>
+<style>
+a{display:flex;align-items:center;gap:7px;min-height:44px;padding:2px 14px 2px 5px;border-radius:24px;background:#fff;color:var(--ink);font-weight:600;font-size:15px;line-height:1.2;text-decoration:none}a:hover{background:var(--ink);color:#fff}
+img{flex:none;border-radius:50%;background:#d9f7f3}span{max-width:9em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(max-width:1000px){a{padding:4px}span{display:none}}
+</style>

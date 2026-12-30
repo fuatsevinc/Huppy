@@ -1,0 +1,21 @@
+---
+// Oyun sayfasındaki on bölüm. Geçilenler karttan işaretlenir. Hedefler: src/data/hedefler.js
+import { GAMES } from '../engine/games.js'; import { STAGED, MODE, targets } from '../data/hedefler.js'; import { PLAYER_TEXTS } from '../i18n/oyuncu.js'; import { fill } from '../i18n/index.js';
+const { game } = Astro.props, { lang } = Astro.params, t = PLAYER_TEXTS[lang], list = STAGED.includes(game) ? targets(GAMES.find(g => g.id === game).modes.find(m => m.id === MODE).stars) : [];
+---
+{list.length > 0 && <section class="wrap" id="bolumler" data-oyun={`${game}-${MODE}`} aria-labelledby="bolumbas">
+  <div><h2 id="bolumbas">{t.stageHead}</h2><p>{t.stageNote}</p><a href={`/${lang}/oyuncu/`}>{t.title}</a></div>
+  <ol>{list.map((p, i) => <li aria-label={fill(t.stage, { n: i + 1, p })}><b>{i + 1}</b><span>{fill(t.goal, { p })}</span></li>)}</ol>
+</section>}
+<script>
+import { players } from '../scripts/oyuncu.js';
+const box = document.getElementById('bolumler');
+if (box) { const show = () => { const n = players.card.bolum[box.dataset.oyun!] || 0; box.querySelectorAll('li').forEach((li, i) => { li.className = i < n ? 'gecti' : i === n ? 'sira' : ''; if (i === n) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current'); }); }; show(); for (const e of ['huppio-kart', 'huppio-oynandi', 'pageshow']) addEventListener(e, show); }
+</script>
+<style>
+section{margin-top:28px}div{display:flex;flex-wrap:wrap;align-items:center;gap:2px 16px}h2{font-size:24px}p{color:var(--mute)}a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;margin-left:auto}
+ol{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:10px}
+li{display:grid;justify-items:center;align-content:start;gap:3px;padding:10px 2px;border-radius:18px;background:#f4f0fb;text-align:center;line-height:1.2}b{font-size:22px}span{font-size:13px;color:var(--mute);overflow-wrap:anywhere}
+.gecti{background:#c9f5e4}.gecti b::after{content:" ✓"}.sira{background:var(--sun)}.sira span{color:var(--ink)}
+@media(max-width:820px){ol{grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}}
+</style>
