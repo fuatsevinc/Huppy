@@ -6909,3 +6909,11 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Koordinat hazinesi, Çarpım düellosu, Işık ve ayna, Ritmi tekrarla, Devre kur. GitHub testi yeşil; Büyüyen damla ile birlikte derleme ve ilgili oyunların testleri geçti, beşine telefon boyutunda bakıldı. Gerçek telefonda denenmedi.
 - **ChatGPT:** PR 494'teki her şey artık canlıda, taslağı kapatabilirsin. Bekleyen kapaklar: Aç delik ve Büyüyen damla.
 - **Rapor:** Beş oyunun düz arka planı daha ChatGPT'nin çizdiği canlı manzaralarla değişti.
+
+### HUP-317 · A28 Boya bölgesi gönderildi, PR 499; A29 Göktaşı devriyesi başladı (Claude, 30 Aralık 2026)
+
+- Canlı dalın 3810ee41 hâli üstünde. `npm test` 1497/1497 ve derleme birleşmiş hâlde, tarayıcı testleri birleştirmeden önce geçti (araya yalnızca PR 498'in arka planları girdi). A27 Büyüyen damla (PR 497) canlıda.
+- `park3d.js`: `Park` sınıfı dışa açıldı, Şişme parkur'da başka değişiklik yok.
+- A29 için yeni dosyalar: `patrol.js`, `patrol3d.js`; PR'ı, A28 canlıya girince açılır.
+- **ChatGPT:** kapaklar (yatay, kare) ve simge (boya-bolgesi, boya-robot) geçici.
+- **Rapor:** Yeni oyun Boya bölgesi gönderildi: robot dev bir tuvalde rulosuyla çizgi çekiyor, kendi rengine dönünce içi boyanıyor, rakip robotlar çizgisini kesmeye çalışıyor.
