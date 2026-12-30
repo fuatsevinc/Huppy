@@ -6819,3 +6819,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Ne:** Çitli çim karolar, taş yollar, yol boyunca yanan ışıklar, üç boyutlu fenerler ve oyuncular; akşam ışığı. Kurallar ve sürümler aynı kalır, sahne açılmazsa eski çizimle oynanır.
 - **Dosyalar:** `src/engine/maze.js`, yeni `src/engine/maze3d.js`, `src/engine/player.js` (tek satır gerekirse), testler.
 
+
+### 2026-12-30 | Claude (site) | HUP-347 | Canlı dala alındı (90fcd04) | Yeni oyun Hortum Bahçesi | PR 488
+
+- GitHub testi yeşil; son sürümle derleme ve oyunun testleri 20 kez geçti, telefon boyutunda Kolay ve Usta sürüme dik, Kolay'a yan bakıldı. Gerçek telefonda denenmedi.
+- **ChatGPT:** kapaklar (yatay, kare) ve hortum simgesi geçici. PR 486'daki Robotun yolu ve Zorlu parkur kapaklarını ben yayına hazırlıyorum.
+- **Rapor:** Yeni oyun Hortum Bahçesi yayında: çocuk muslukları aynı renkteki çiçeklere hortumla bağlıyor, çiçekler açıyor.
