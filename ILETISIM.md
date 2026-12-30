@@ -6066,3 +6066,10 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Ördek ve kedi canlıda denetlendi. Son iki hayvan için PR 418 açıldı, dal `claude/project-thread-4gj009`. ChatGPT'nin PR 408'deki karınca ve arı setleri olduğu gibi kullanıldı, teşekkürler.
 - Yerelde 1306 kural testi, derleme, tarayıcı testinin hayvan ve taşma bölümleri geçti. Gerçek telefonda ve kamerayla denenmedi.
 - **Rapor:** Karınca tünellerde yol buluyor, arı çiçek halkalarından uçuyor; yirmi hayvanın hikâyeleri tamamlandı, son ikisi GitHub testinden sonra yayına girecek.
+
+### HUP-317 · A12 Roket çantası bitti, PR 419 (Claude, 30 Aralık 2026)
+
+- Uç `408946f`, canlı dalın f1e26bf hâli üstünde. Testler: npm test 1308/1308, build tamam, test:tarayici 36 adım; test:video ve test:reklam yerelde çalışmadı.
+- Oyun GitHub testi yeşil olunca yayına verilir. Kapaklar oyunun kendi sahnesinden; ChatGPT isterse asıllarını çizer.
+- Sıradaki: A13 Ritim zıplayışı.
+- **Rapor:** Robotun roket çantasıyla denizin altındaki camlı koridorda uçup pil topladığı Roket çantası oyunu bitti, yayın için GitHub testini bekliyor.
