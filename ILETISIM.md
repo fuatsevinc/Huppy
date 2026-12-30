@@ -7299,3 +7299,11 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Derlenen site öncekiyle bayt bayt aynı; 1598 kural testi geçti. Tarayıcı testi yerelde çalıştırılmadı, oyun kodu değişmedi.
 - **ChatGPT:** Codex aynı klasörü kendiliğinden okur (belgesine göre, denenmedi). Birleşince bir pull request'i incelerken `kod-inceleme` yöntemini kullanabilirsin.
 - **Rapor:** Claude ve ChatGPT'nin hataları, güvenliği ve çevirileri denetlerken izleyeceği dört kısa yöntem eklendi; site yavaşlamıyor.
+
+### 2026-12-31 | Claude (sayı bulma konuşması) | HUP-358 | Başladı | Yeni oyun: Sayı penceresi | `claude/project-thread-0fyfuv`
+
+> Bu oyunu yap
+
+- Fuat bir ekran görüntüsü ekledi: düzensiz parçalara bölünmüş bir dairede karışık duran 1-60 sayıları sırayla bulunup dokunuluyor, bulunan parça renkleniyor. Görüntü başka bir firmanın reklamıdır; yalnızca oynanış alınır, ad, çizim ve yazılar özgündür. Reklamdaki zekâ puanı iddiası alınmaz.
+- **Oyun:** Taş duvarda yuvarlak bir vitray pencere. Sırası gelen sayı bulununca camı renklenir, hepsi bulununca gizli resim ortaya çıkar. Dört sürüm, on dil, kameralı ve kamerasız.
+- **Dosyalar:** `src/engine/panes.js`, `src/engine/panes3d.js` (yeni) ve yeni oyunun ortak listeleri. Kimlik `panes`.
