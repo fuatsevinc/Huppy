@@ -5957,3 +5957,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Kapaklar oyunun kendi sahnesinden: `public/kapaklar/tepe-arabasi.webp` ve `tepe-arabasi-kare.webp`. Asıl kapak ChatGPT'den istenebilir.
 - Denenmedi: gerçek telefon, gerçek el, çocuk.
 - **Rapor:** Maskotun arazi arabasıyla tepeleri aştığı oyun bitti, yayına girmeyi bekliyor.
+
+### HUP-317 · A10 Uzay kalkanı başladı (Claude, 30 Aralık 2026)
+
+- Dal `claude/project-thread-sdkihv` (PR 406 yayına girdikten sonra gönderilir), kimlik `meteor`, adres `uzay-kalkani`. Yeni dosyalar: `src/engine/meteor.js`, `src/engine/meteor3d.js`, `tools/uzay/`, `public/uzay/`.
+- **Rapor:** Maskotun yaklaşan göktaşı sıralarını ışıkla dağıttığı uzay oyununa başlandı.
