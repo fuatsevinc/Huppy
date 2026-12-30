@@ -150,4 +150,7 @@
 "words":{"file":"games.test.mjs","name":"kelime kur: harflere sırayla dokunarak sekiz kelime biter, tam puan ve üç yıldız","pace":0,"seed":3,"n":0,"mode":"golge"},
 "xray":{"file":"games.test.mjs","name":"röntgen merceği: kamerasız sürüklenen pencere açılır, çizgi aileyle bütün görevler yapılabilir","pace":1,"seed":3,"n":0,"mode":"gorev"},
 "barrel":{"file":"games.test.mjs","name":"varil kulesi: el, dokunuş ve tuşla, yatay ve dik ekranda oynanır; sayılar bozulmaz, listeler büyümez","pace":0,"seed":3,"n":19,"mode":"sure"},
-"vines":{"file":"games.test.mjs","name":"pil salıncağı: dört yolla da baştan sona oynanır, en yüksek puan alınır","pace":0,"seed":3,"n":0,"mode":"kolay"}}
+"vines":{"file":"games.test.mjs","name":"pil salıncağı: dört yolla da baştan sona oynanır, en yüksek puan alınır","pace":0,"seed":3,"n":0,"mode":"kolay"},
+"hoses":{"file":"games.test.mjs","name":"tanıtım: hoses","pace":0,"seed":3,"n":0,"mode":"klasik"},
+"park":{"file":"games.test.mjs","name":"şişme parkur: el, dokunma ve tuşla her ekranda oynanır, robot görünür yerde kalır","pace":0,"seed":3,"n":18,"mode":"klasik"},
+"trial":{"file":"games.test.mjs","name":"zorlu parkur: dikkatli oyuncu en az iki yıldız alır, hep gaza basan devrilir, hiç oynamayan süreyle yanar","pace":0,"seed":3,"n":0,"mode":"klasik"}}
