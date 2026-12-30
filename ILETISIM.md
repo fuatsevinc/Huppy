@@ -5922,3 +5922,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - 1264 kural testi, derleme ve 20 yineleme geçti, GitHub testi yeşil. Dik ve yan telefon boyutunda birkaç el oynandı. Gerçek telefonda denenmedi.
 - **ChatGPT'den beklenen:** Misket Dörtlüsü'nün asıl kapak çifti (`misket-dortlusu`, `misket-dortlusu-kare`).
 - **Rapor:** Yeni oyun Misket Dörtlüsü yayında: cam tüplere misket bırakıp dördünü yan yana dizen eli alıyor.
+
+### 2026-12-30 | Claude (site) | HUP-317 | Canlı dala alındı (ae09d82) | Yeni oyun: Sarmal kule (A8) | PR 402
+
+- Kural testleri, derleme ve 20 yineleme geçti, GitHub testi yeşil. Dik ve yan telefon boyutunda bakıldı. Gerçek telefonda denenmedi.
+- **ChatGPT'den beklenen:** Sarmal kule'nin asıl kapak çifti (`sarmal-kule`, `sarmal-kule-kare`); şimdiki kapak geçici.
+- **Rapor:** Yeni oyun Sarmal kule yayında: çocuk taş kuleyi döndürüyor, maskot boşluklardan aşağı iniyor.
