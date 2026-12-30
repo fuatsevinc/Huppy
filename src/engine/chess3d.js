@@ -111,9 +111,11 @@ export class Garden {
     });
     // Alınan taşlar geniş ekranda tahtanın yanında, masanın üstünde durur.
     const left = this.wide ? this.lost(Q) : []; this.fallen.forEach((o, i) => { const q = left[i]; o.visible = !!q; if (!q) return; o.geometry = this.kinds[q.kind]; o.material = this.coats[q.w]; o.position.set(-10 - (q.n % 2) * 1.25, -.88, (q.w ? 7.4 - (q.n >> 1) * 1.3 : -7.4 + (q.n >> 1) * 1.3)); o.scale.setScalar(.72); o.rotation.set(0, q.n * 1.7, 0); });
-    this.robot(Q, duo, t, over); const o = this.o; this.twigs.forEach((q, i) => { o.position.set(q.x + SUN.x / SUN.y * q.y + Math.sin(t * .7 + q.r) * .22, q.y, q.z + SUN.z / SUN.y * q.y + Math.sin(t * .9 + q.r * 2) * .16); o.rotation.set(-Math.PI / 2 + Math.sin(t + q.r) * .25, 0, q.r + Math.sin(t * .8 + q.r) * .12); o.scale.setScalar(q.s); o.updateMatrix(); this.leaves.setMatrixAt(i, o.matrix); }); this.leaves.instanceMatrix.needsUpdate = true;
+    this.robot(Q, duo, t, over); this.sway(t);
     this.r.render(this.s, this.cam); return this.r.domElement;
   }
+  // Yaprak gölgeleri rüzgârda oynar.
+  sway(t) { const o = this.o; this.twigs.forEach((q, i) => { o.position.set(q.x + SUN.x / SUN.y * q.y + Math.sin(t * .7 + q.r) * .22, q.y, q.z + SUN.z / SUN.y * q.y + Math.sin(t * .9 + q.r * 2) * .16); o.rotation.set(-Math.PI / 2 + Math.sin(t + q.r) * .25, 0, q.r + Math.sin(t * .8 + q.r) * .12); o.scale.setScalar(q.s); o.updateMatrix(); this.leaves.setMatrixAt(i, o.matrix); }); this.leaves.instanceMatrix.needsUpdate = true; }
   // Başlangıçta olup tahtada bulunmayan taşlar; vezir olan piyon eksik sayılmaz.
   lost(Q) { const had = { 1: 8, 2: 2, 3: 2, 4: 2, 5: 1 }, out = []; for (const w of [0, 1]) { const now = k => Q.men.filter(m => m.v === (w ? -k : k)).length, more = [2, 3, 4, 5].reduce((n, k) => n + Math.max(0, now(k) - had[k]), 0); let n = 0; for (const k of [5, 4, 3, 2, 1]) for (let i = now(k) + (k === 1 ? more : 0); i < had[k]; i++) out.push({ w, kind: k, n: n++ }); } return out.filter(q => q.n < 15).slice(0, 30); }
   // Maskot tahtaya bakar: düşünürken eğilir, hamlesinde uzanır, sonuca göre sevinir ya da üzülür.

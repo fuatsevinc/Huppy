@@ -33,6 +33,7 @@ import { BEASTS, planFor as eyePlan, ROUNDS as EYE_ROUNDS, sceneFor as eyeScene,
 import { legal as damaLegal, play as damaPlay, robotTurn as damaRobot, RULES as DAMA_RULES, setup as damaSetup, turns as damaTurns } from '../src/engine/checkers.js';
 import { CONVOY, CRATES } from '../src/engine/snake.js';
 import { FOUR, lines as fourLines, open as fourOpen, robotDrop, rowOf as fourRow, winner as fourWinner, wins as fourWins } from '../src/engine/four.js';
+import { FULL as SUDOKU_FULL, SUDOKU, FIRST as SUDOKU_FIRST, AGAIN as SUDOKU_AGAIN, clash as sudokuClash, fits as sudokuFits, groups as sudokuGroups, next as sudokuNext, puzzle as sudokuPuzzle, solve as sudokuSolve } from '../src/engine/sudoku.js';
 import { HARVEST, STAR as HARVEST_STAR, deal as dealCrop, groups as cropGroups, moves as cropMoves, works as cropWorks } from '../src/engine/harvest.js';
 import { CUBES, DIRS as CUBE_DIRS, slide as slideCubes, stuck as cubesStuck } from '../src/engine/cubes.js';
 import { COURSE as RACE, newRow as runRow, RUNS } from '../src/engine/runner.js';
@@ -5175,4 +5176,42 @@ test('kancalı robot: bırakınca ileri uçar, çatlak halkada ip kopar, çiçek
 test('kancalı robot: ekran dönünce oyun sürer, on dilde yazıları vardır', async () => {
   const g = seeded(3, () => swingBot('klasik', 'dokun', { stop: g => g.t > 9 })), t = g.turned(720, 1280, {}); assert.equal(t.swing_.x, g.swing_.x); assert.equal(t.score, g.score);
   for (const l of LANGS) { const o = (await import(`../src/i18n/diller/${l}.js`)).default; assert.deepEqual(Object.keys(o.play.versions.swing), Object.keys(Swing.RULES), l); assert.ok(o.play.swingRush && o.play.swingCalm && o.play.touch.swing && o.games.swing); }
+});
+
+// --- Bahçe Sudokusu ---
+const sudokuGame = (mode, W = 1280, H = 720, touch = true) => { const g = new Game('sudoku', W, H, null, { touch, mode }), t = new Touch(), step = (n = 1, hands) => { while (n--) g.update(1 / 60, hands || (touch ? t.hands(g, 1 / 60) : [])); }, tap = p => { t.press(9, p.x, p.y); step(2); t.release(9); step(3); }; g.wait = 0; g.met = true; step(2); const Q = () => g.sudoku_, home = v => g.sudokuHome(v - 1), gaps = () => Q().B.flatMap((v, i) => v ? [] : [i]), done = () => { for (let i; Q().phase === 'oyna' && (i = gaps()[0]) !== undefined;) { tap(home(Q().S[i])); tap(g.sudokuAt(i)); if (g.chosen) tap({ x: 3, y: 3 }); } }; return { g, t, Q, step, tap, home, gaps, done }; };
+
+test('bahçe sudokusu: her tahta kurala uyar, boşu tam sayıdadır ve tahminsiz çözülür', () => {
+  for (const [mode, L] of Object.entries(SUDOKU)) for (let s = 0; s < 12; s++) L.gaps.forEach((n, r) => seeded(s * 7 + r + 1, () => {
+    const { B, S } = sudokuPuzzle(mode, r); assert.equal(B.filter(v => !v).length, n, mode); for (const set of sudokuGroups(L)) for (const q of set) assert.equal(new Set(q.map(i => S[i])).size, L.n, mode); assert.ok(S.every(v => v >= 1 && v <= L.n)); assert.deepEqual(sudokuSolve(B, L, L.n > 4), S, mode); assert.ok(B.every((v, i) => !v || v === S[i]));
+  }));
+  // Çözüm tektir: bütün olasılıkları deneyen ayrı bir sayaçla.
+  const count = (B, L) => { const i = B.indexOf(0); if (i < 0) return 1; let n = 0; for (const v of sudokuFits(B, L, i)) { B[i] = v; n += count(B, L); B[i] = 0; if (n > 1) break; } return n; }; for (const mode of ['resim', 'dort', 'alti']) for (let s = 1; s < 9; s++) seeded(s, () => { const { B } = sudokuPuzzle(mode, 1); assert.equal(count([...B], SUDOKU[mode]), 1, mode); });
+  const L = SUDOKU.dort, B = [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]; assert.deepEqual([3, 12, 5, 10].map(i => sudokuClash(B, L, i, 1)?.kind), [0, 1, 2, undefined]); assert.equal(sudokuNext(B, L), null);
+});
+
+test('bahçe sudokusu: önce taşa ya da önce yere dokunarak ve sürükleyerek konur, yanlış taş oturmaz', () => {
+  for (const [W, H] of [[1280, 720], [768, 1024], [640, 1280]]) for (const mode of ['resim', 'alti', 'dokuz']) {
+    const { g, t, Q, step, tap, home, gaps } = sudokuGame(mode, W, H), [a, b, c] = gaps(), S = Q().S; tap(home(S[a])); assert.equal(g.chosen?.v, S[a]); tap(g.sudokuAt(a)); assert.equal(Q().B[a], S[a], `${mode} ${W}`); assert.equal(g.score, SUDOKU_FIRST); if (g.chosen) tap({ x: 3, y: 3 }); assert.equal(g.chosen, null);
+    tap(g.sudokuAt(b)); assert.equal(Q().pick, b); const wrong = Q().things.find(k => k.v !== S[b] && g.sudokuLeft(k.v))?.v; if (wrong) tap(home(wrong)); else g.sudokuPut(b, S[b] % Q().L.n + 1); assert.equal(Q().B[b], 0); assert.equal(g.score, SUDOKU_FIRST); assert.ok(Q().no < 1); assert.ok(ORGAN_T.sudokuWords.slice(2, 6).includes(g.sudokuWord()));
+    const h = home(S[b]), p = g.sudokuAt(b); step(40); t.press(3, h.x, h.y); step(3); t.move(3, (h.x + p.x) / 2, (h.y + p.y) / 2); step(3); t.move(3, p.x, p.y); step(20); assert.equal(Q().over_, b); t.release(3); step(2); assert.equal(Q().B[b], S[b]); assert.equal(g.score, SUDOKU_FIRST + SUDOKU_AGAIN);
+    if (c !== undefined) { tap(g.sudokuAt(c)); tap(home(S[c])); assert.equal(Q().B[c], S[c]); assert.equal(g.chosen, null, 'yere önce dokunana taş yapışmaz'); }
+  }
+});
+
+test('bahçe sudokusu: bütün tahtalar bitince oyun biter, hatasız oynayan üç yıldız alır, takılana yer parlar', () => {
+  for (const mode of Object.keys(SUDOKU)) { const { g, Q, step, done } = sudokuGame(mode), L = SUDOKU[mode], sum = L.gaps.reduce((a, b) => a + b, 0); L.gaps.forEach((_, r) => { assert.equal(Q().round, r); done(); assert.equal(Q().phase, 'bitti'); assert.equal(g.sudokuWord(), ORGAN_T.sudokuWords[r < L.gaps.length - 1 ? 6 : 7]); step(230); }); assert.ok(g.over, mode); assert.equal(g.score, sum * SUDOKU_FIRST + L.gaps.length * SUDOKU_FULL); assert.ok(g.score >= g.stars[2]); assert.ok(sum * SUDOKU_AGAIN + L.gaps.length * SUDOKU_FULL >= g.stars[0] && sum * SUDOKU_AGAIN + L.gaps.length * SUDOKU_FULL < g.stars[1], mode); }
+  const { g, Q, step } = sudokuGame('resim'); step(60 * 10); const { at, v } = Q().tip; assert.equal(Q().S[at], v); assert.equal(Q().B[at], 0); assert.equal(g.sudokuWord(), ORGAN_T.sudokuWords[10]); g.sudokuPut(at, v); assert.equal(Q().tip, null);
+});
+
+test('bahçe sudokusu: kamerada çimdikle taşınır, kaybolan el taş koymaz, sayı tuşları taşı seçer', () => {
+  for (const [W, H] of [[1280, 720], [640, 1280]]) { const { g, Q, step, gaps, home } = sudokuGame('resim', W, H, false), hs = 90, hand = (p, shut, lost = false) => { const l = Array.from({ length: 21 }, () => ({ x: p.x, y: p.y + hs, z: 0 })); l[8] = { x: p.x, y: p.y, z: 0 }; l[0] = { x: p.x, y: p.y + hs * 1.7, z: 0 }; l[9] = { x: p.x, y: p.y + hs * .7, z: 0 }; l[4] = { x: p.x + (shut ? 4 : hs * .9), y: p.y, z: 0 }; return [{ id: 1, lost, hs, l, c: { x: p.x, y: p.y + hs * .6 }, pc: { x: p.x, y: p.y + hs * .6 } }]; }, i = gaps()[0], v = Q().S[i], a = home(v), b = g.sudokuAt(i);
+    step(60, hand(a, false, true)); assert.equal(g.grips.size, 0); step(8, hand(a, false)); step(12, hand(a, true)); assert.equal(g.grips.size, 1); for (let k = 1; k <= 20; k++) step(1, hand({ x: a.x + (b.x - a.x) * k / 20, y: a.y + (b.y - a.y) * k / 20 }, true)); step(20, hand(b, true)); assert.equal(Q().over_, i); step(30, hand(b, false)); assert.equal(Q().B[i], v, `${W}`); }
+  const { g, t, Q, step, tap, gaps } = sudokuGame('dokuz'), i = gaps()[0], v = Q().S[i]; t.key(String(v), true, g); step(2); t.key(String(v), false, g); step(2); assert.equal(g.chosen?.v, v); tap(g.sudokuAt(i)); assert.equal(Q().B[i], v);
+});
+
+test('bahçe sudokusu: her ekrana sığar, biten taş alınmaz, ekran dönünce sürer, on dilin yazıları tamdır', async () => {
+  for (const touch of [true, false]) for (const mode of Object.keys(SUDOKU)) for (const [W, H] of [[1280, 720], [1280, 590], [960, 720], [640, 1280], [720, 1280], [640, 960], [768, 1024]]) { const { g } = sudokuGame(mode, W, H, touch), P = g.sudokuPlace(), T = P.tray, low = T.y + T.rows * T.g / 2, name = `${mode} ${W}x${H} ${touch}`; assert.ok(P.x > 0 && P.x + P.w < W && T.x - T.cols * T.g / 2 > 0 && T.x + T.cols * T.g / 2 < W, name); assert.ok(low < (touch ? H : W > H ? H * .9 : H - g.U * .2), name + low); if (W > H) assert.ok(T.x - T.cols * T.g / 2 > P.x + P.w + g.U * .03, name); else assert.ok(T.y - T.rows * T.g / 2 > P.y + P.w + g.U * .04, name); assert.ok(P.w > g.U * .44 && P.s > g.U * .057, name + P.w / g.U); assert.equal(g.turned(H, W).sudoku_, g.sudoku_); }
+  const { g, Q, step, tap, home } = sudokuGame('dort'); const v = 1; Q().S.forEach((k, i) => { if (k === v) Q().B[i] = v; }); step(2); tap(home(v)); assert.equal(g.chosen, null);
+  for (const l of LANGS) { const o = (await import(`../src/i18n/diller/${l}.js`)).default; assert.equal(new Set(o.play.sudokuWords).size, 11, l); assert.deepEqual(Object.keys(o.play.versions.sudoku), Object.keys(SUDOKU), l); }
 });
