@@ -80,6 +80,7 @@ import '../engine/depot.js';
 import '../engine/snake.js';
 import '../engine/cubes.js';
 import '../engine/harvest.js';
+import '../engine/four.js';
 import '../engine/flight.js';
 import '../engine/crawl.js';
 import '../engine/wild.js';
@@ -89,6 +90,7 @@ import '../engine/isles.js';
 import '../engine/hedge.js';
 import '../engine/strider.js';
 import '../engine/racer.js';
+import '../engine/hopper.js';
 import '../engine/brick.js';
 import '../engine/sling.js';
 import '../engine/balloons.js';
@@ -123,6 +125,7 @@ const CONTENT = {
   dodge: { slug: 'zipla-ve-egil', category: 'beden', color: '#0c94a6' },
   fight: { slug: 'yumruk-ve-tekme', category: 'beden', color: '#2a1f4a' },
   pose: { slug: 'poz-ver', category: 'beden', color: '#b14bff' },
+  hopper: { slug: 'yayli-robot', category: 'hizli', color: '#5a8fe0' },
   racer: { slug: 'robot-rallisi', category: 'hizli', color: '#12a0b4' },
   strider: { slug: 'karsiya-gec', category: 'hizli', color: '#2f6fb5' },
   hedge: { slug: 'pil-labirenti', category: 'hizli', color: '#3b7d33' },
@@ -176,6 +179,7 @@ const CONTENT = {
   snake: { slug: 'robot-konvoyu', category: 'zihin', color: '#16806f' },
   cubes: { slug: 'buz-kupleri', category: 'zihin', color: '#1f6db0' },
   harvest: { slug: 'bahce-hasadi', category: 'zihin', color: '#b5502a' },
+  four: { slug: 'misket-dortlusu', category: 'zihin', color: '#2f6fd0' },
   depot: { slug: 'robot-deposu', category: 'zihin', color: '#a5652f' },
   chess: { slug: 'satranc', category: 'zihin', color: '#2d4f86' },
   checkers: { slug: 'dama', category: 'zihin', color: '#a5633a' },

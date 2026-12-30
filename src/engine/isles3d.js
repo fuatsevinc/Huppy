@@ -10,7 +10,7 @@ const LOOK = { s: ['ada-2'], m: ['ada-4', 'ada-5'], l: ['ada-7'] }, MAN = 1.62, 
 export const open = root => raise(root, Isles, ['ufuk', ...Object.keys(SIZE), 'bulut-0', 'bulut-1', 'bulut-2'], 'ada');
 const AIR = { t: [52, 6], k: [70, 30], a: [128, 30], w: [30, 40], e: [22, 40], lean: 6, y: 4.02, sway: 0 }, DROP = { t: [30, 12], k: [42, 26], a: [96, 84], w: [78, 82], e: [16, 20], lean: 2, y: 4.02, sway: 0 };
 
-class Isles extends Mountain {
+export class Isles extends Mountain {
   build() {
     this.bend.value.set(0, 0); this.dummy = new Object3D(); this.s.fog.near = 34; this.s.fog.far = 150; this.sun.position.set(-26, 25, 30); this.sun.target.position.set(0, 0, 0); this.sun.castShadow = false; this.r.shadowMap.enabled = false; this.fast.value = 0; this.man.root.scale.setScalar(MAN / TALL);
     this.lands = {}; this.clouds(); this.props();

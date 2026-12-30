@@ -32,6 +32,7 @@ import { ERAS, FIRST as AGE_FIRST, ROUNDS as AGE_ROUNDS, RULES as AGE_RULES, str
 import { BEASTS, planFor as eyePlan, ROUNDS as EYE_ROUNDS, sceneFor as eyeScene, SEE } from '../src/engine/eyes.js';
 import { legal as damaLegal, play as damaPlay, robotTurn as damaRobot, RULES as DAMA_RULES, setup as damaSetup, turns as damaTurns } from '../src/engine/checkers.js';
 import { CONVOY, CRATES } from '../src/engine/snake.js';
+import { FOUR, lines as fourLines, open as fourOpen, robotDrop, rowOf as fourRow, winner as fourWinner, wins as fourWins } from '../src/engine/four.js';
 import { HARVEST, STAR as HARVEST_STAR, deal as dealCrop, groups as cropGroups, moves as cropMoves, works as cropWorks } from '../src/engine/harvest.js';
 import { CUBES, DIRS as CUBE_DIRS, slide as slideCubes, stuck as cubesStuck } from '../src/engine/cubes.js';
 import { COURSE as RACE, newRow as runRow, RUNS } from '../src/engine/runner.js';
@@ -40,6 +41,7 @@ import * as Isles from '../src/engine/isles.js';
 import * as Hedge from '../src/engine/hedge.js';
 import * as Strider from '../src/engine/strider.js';
 import * as Racer from '../src/engine/racer.js';
+import * as Hopper from '../src/engine/hopper.js';
 import { BIRDS, Land, project } from '../src/engine/flight.js';
 import { codeOf as depotCode, DEPOT, FIRST as FIRST_DEPOT, GOODS, newOrder as depotOrder } from '../src/engine/depot.js';
 import { keyOf as chessKey, legal as chessLegal, make as chessMake, robotMove as chessRobot, start as chessStart, verdict as chessEnd } from '../src/engine/chess-rules.js';
@@ -4986,4 +4988,70 @@ test('robot rallisi: hız kapısı hızlandırır, çimen yavaşlatır, pil say�
 test('robot rallisi: ekran dönünce yarış sürer, on dilde yazıları vardır', async () => {
   const g = seeded(3, () => racerBot('klasik', 'tekerlek', { stop: g => g.t > 20 })), t = g.turned(720, 1280, {}); assert.equal(t.racer_.cars[0].s, g.racer_.cars[0].s); assert.equal(t.score, g.score);
   for (const l of LANGS) { const o = (await import(`../src/i18n/diller/${l}.js`)).default; assert.deepEqual(Object.keys(o.play.versions.racer), Object.keys(Racer.RULES), l); assert.ok(o.play.racerRush && o.play.racerCalm && o.play.touch.racer && o.games.racer); }
+});
+
+// Yaylı robot: err oyuncunun nişan hatası, by oynama biçimi. Yapay oyuncu varabileceği en yüksek bulutu seçer.
+const hopperBot = (mode, by = 'yer', { W = 1280, H = 720, err = .5, idle = false, secs = 200, stop = () => false } = {}) => {
+  const g = new Game('hopper', W, H, null, { touch: by !== 'el', mode }), t = new Touch(), h = { id: 1, hs: 90, l: Array.from({ length: 21 }, () => ({ x: W / 2, y: H * .55 })), c: { x: W / 2, y: H * .55 } }; g.wait = 0; let e = 0, aim = null; g.falls = 0;
+  for (let i = 0; i < secs * 60 && !g.over && !stop(g); i++) {
+    const Q = g.hopper_; let x = null; if (Q && !idle) { const top = Q.vy > 0 ? Q.y + Q.vy * Q.vy / 2 / Hopper.PULL : Q.y, c = Q.clouds.filter(c => !c.gone && c.y > Q.cam - 3 && c.y < top - .1).sort((a, b) => b.y - a.y)[0]; if (c !== aim) { aim = c; e = (Math.random() - .5) * err; } if (c) x = Hopper.spot(c, Q.t + .15) + e; if (Q.lift > 0 && !g.was) g.falls++; g.was = Q.lift > 0; }
+    if (by === 'yer') { g.hopperGo = x === null ? null : { x }; g.update(1 / 60, []); } else if (by === 'el') { h.c.x = W / 2 + (x ?? 0) / Hopper.HALF * Math.min(W, H * 1.1) * .32; for (const p of h.l) p.x = h.c.x; g.update(1 / 60, [h]); } else { const d = x === null ? 0 : x - Q.x; t.key('ArrowLeft', d < -.2, g); t.key('ArrowRight', d > .2, g); g.update(1 / 60, t.hands(g, 1 / 60)); }
+  }
+  return g;
+};
+test('yaylı robot: her bulut bir öncekinden sıçrayıp varılacak yerdedir', () => {
+  for (const s of [1, 2, 3]) for (const [mode, R] of Object.entries(Hopper.RULES)) seeded(s, () => { const g = new Game('hopper', 1280, 720, null, { touch: true, mode }), Q = g.hopperStart(), all = [...Q.clouds]; for (let i = 0; i < 60; i++) { g.hopperGrow(Q, R); Q.cam += 8; all.push(...Q.clouds); } const list = [...new Set(all)].sort((a, b) => a.no - b.no); assert.ok(list.length > 180); list.forEach((c, i) => { if (!i) return; const b = list[i - 1]; assert.ok(c.y - b.y < Hopper.REACH - .25, `${mode} ${c.no}: ${c.y - b.y}`); assert.ok(Math.abs(c.x) + (c.amp || 0) <= Hopper.HALF + .01, `${mode} ${c.no}`); assert.ok(!(c.kind === 'ince' && b.kind === 'ince')); if (mode === 'sakin') assert.notEqual(c.kind, 'ince'); }); });
+});
+test('yaylı robot: iyi oynayan yükselir, duran klasikte biter, sakin sürümde can gitmez', () => {
+  for (const s of [3, 14, 25]) { const g = seeded(s, () => hopperBot('klasik', 'yer', { err: .3 })); assert.ok(g.score >= g.stars[1], `${s}: ${g.score}`); } const none = seeded(9, () => hopperBot('klasik', 'yer', { idle: true, secs: 400 })); assert.ok(none.over, 'yükselmeyenin de oyunu biter'); assert.ok(none.score < none.stars[0], none.score);
+  const calm = seeded(4, () => hopperBot('sakin', 'yer', { err: 5 })); assert.ok(calm.over); assert.ok(Math.abs(calm.t - 75) < 3 || calm.score > 0);
+});
+test('yaylı robot: elle ve ok tuşlarıyla her sürüm oynanır, sayılar bozulmaz', () => {
+  let s = 21; for (const by of ['el', 'tuş']) for (const [W, H] of [[1280, 720], [720, 1280]]) for (const mode of Object.keys(Hopper.RULES)) { const g = seeded(s++, () => hopperBot(mode, by, { W, H, secs: 90 })); assert.ok(mode === 'klasik' || g.over, `${mode} ${by}`); assert.ok(g.score >= g.stars[0], `${mode} ${by} ${W}: ${g.score}`); for (const k of ['x', 'y', 'vx', 'vy', 'cam']) assert.ok(Number.isFinite(g.hopper_[k]), k); }
+  const g = new Game('hopper', 800, 600, null, { touch: true, mode: 'klasik' }), t = new Touch(); g.wait = 0; g.update(1 / 60, []); t.press(1, 560, 300); t.hands(g, 1 / 60); assert.ok(g.hopperGo.x > 1); t.move(1, 240, 300); t.hands(g, 1 / 60); assert.ok(g.hopperGo.x < -1); t.release(1); t.hands(g, 1 / 60); t.hands(g, 1 / 60); assert.equal(g.hopperGo, null);
+});
+test('yaylı robot: ince bulut bir kez taşır, yaylı bulut yükseğe atar, şimşek can götürür', () => {
+  const make = kind => { const g = new Game('hopper', 1280, 720, null, { touch: true, mode: 'klasik' }); g.wait = 0; g.update(1 / 60, []); const Q = g.hopper_; Q.clouds.push({ no: 1, x: 0, y: 1.5, w: 1.2, kind, at: 0, push: 0, gone: 0 }); Q.clouds = Q.clouds.filter(c => c.no < 1 || c.kind === kind && c.y === 1.5); Q.from = { x: 0, y: 99 }; Q.cells = []; Object.assign(Q, { y: 2, vy: -1 }); return { g, Q, c: Q.clouds[1] }; }, run = (g, n) => { while (n--) g.update(1 / 60, []); };
+  const a = make('ince'); run(a.g, 20); assert.ok(a.c.gone > 0); assert.equal(a.g.score, 1); assert.equal(a.Q.last.no, 0); const b = make('yay'); run(b.g, 14); assert.ok(b.Q.vy > Hopper.JUMP); const c = make('bulut'); c.Q.storms.push({ x: 0, y: 3, amp: 0, v: 1, at: 0 }); run(c.g, 5); assert.equal(c.g.lives, 2); assert.ok(c.Q.lift > 0); run(c.g, 90); assert.equal(c.g.lives, 2, 'dönüşte kısa süre korunur');
+});
+test('yaylı robot: ekran dönünce oyun sürer, on dilde yazıları vardır', async () => {
+  const g = seeded(3, () => hopperBot('klasik', 'yer', { stop: g => g.t > 12 })), t = g.turned(720, 1280, {}); assert.equal(t.hopper_.y, g.hopper_.y); assert.equal(t.score, g.score);
+  for (const l of LANGS) { const o = (await import(`../src/i18n/diller/${l}.js`)).default; assert.deepEqual(Object.keys(o.play.versions.hopper), Object.keys(Hopper.RULES), l); assert.ok(o.play.hopperRush && o.play.hopperCalm && o.play.touch.hopper && o.games.hopper); }
+});
+
+// --- Misket Dörtlüsü ---
+const fourGame = (mode, W = 1280, H = 720, touch = true) => { const g = new Game('four', W, H, null, { touch, mode }), t = new Touch(), step = (n = 1, hs) => { for (let i = 0; i < n && !g.over; i++) g.update(1 / 60, touch ? t.hands(g, 1 / 60) : hs || []); }, tap = c => { const p = g.fourAt(c, 1); t.press(1, p.x, p.y); step(2); t.release(1); step(2); }; g.wait = 0; g.met = true; step(40); return { g, t, Q: () => g.four_, step, tap }; };
+const fourBoard = (n, m, cols, who = 1) => { const B = Array(n * m).fill(0); for (const c of cols) { B[c + fourRow(B, n, m, c) * n] = who; who = -who; } return B; };
+
+test('misket dörtlüsü: dörtlü dört yönde de tanınır, üçlü yetmez', () => {
+  assert.equal(fourLines(7, 6).length, 69); assert.equal(fourWinner(fourBoard(7, 6, [0, 0, 1, 1, 2, 2]), 7, 6), null); assert.deepEqual(fourWins(fourBoard(7, 6, [0, 0, 1, 1, 2, 2]), 7, 6, 1), [3]);
+  assert.ok(fourWinner(fourBoard(7, 6, [0, 0, 1, 1, 2, 2, 3]), 7, 6)); assert.ok(fourWinner(fourBoard(7, 6, [0, 1, 0, 1, 0, 1, 0]), 7, 6)); assert.ok(fourWinner(fourBoard(7, 6, [0, 1, 1, 2, 2, 3, 2, 3, 3, 5, 3]), 7, 6)); assert.ok(fourWinner(fourBoard(7, 6, [6, 5, 5, 4, 4, 3, 4, 3, 3, 1, 3]), 7, 6));
+  const full = fourBoard(7, 6, [2, 2, 2, 2, 2, 2]); assert.equal(fourRow(full, 7, 6, 2), -1); assert.ok(!fourOpen(full, 7, 6).includes(2));
+});
+
+test('misket dörtlüsü: robot dolu tüpe oynamaz, zor robot dördü kaçırmaz ve önünü keser', () => {
+  for (const mode of ['kolay', 'orta', 'zor']) { const { n, m } = FOUR[mode], B = Array(n * m).fill(0); let who = 1; while (fourOpen(B, n, m).length) { const c = robotDrop(mode, B, who, 5), r = fourRow(B, n, m, c); assert.ok(r >= 0, mode); B[c + r * n] = who; who = -who; } }
+  const was = Math.random; Math.random = () => .5; try { assert.equal(robotDrop('zor', fourBoard(7, 6, [0, 6, 0, 6, 0]), -1), 0); assert.equal(robotDrop('zor', fourBoard(7, 6, [6, 0, 6, 0, 5, 0, 5]), -1), 0); } finally { Math.random = was; }
+});
+
+test('misket dörtlüsü: dokunarak misket düşer, parmak kaydırılınca başka tüp seçilir, robot cevap verir', () => {
+  for (const [W, H] of [[1280, 720], [768, 1024], [640, 1280]]) { const { g, t, Q, step, tap } = fourGame('kolay', W, H); tap(2); assert.equal(Q().B[2], 1); assert.equal(Q().turn, -1); tap(4); assert.equal(Q().balls.filter(b => b.who > 0).length, 1, 'sıra robottayken'); step(150); assert.equal(Q().turn, 1); assert.equal(Q().balls.length, 2);
+    const a = g.fourAt(0, 2), b = g.fourAt(5, 2); t.press(3, a.x, a.y); step(3); assert.equal(Q().col, 0); t.move(3, b.x, b.y); step(2); t.release(3); step(3); assert.equal(Q().balls.at(-1).c, 5); assert.equal(Q().balls.at(-1).who, 1); step(60); assert.equal(Q().balls.at(-1).y, Q().balls.at(-1).r); }
+});
+
+test('misket dörtlüsü: iki el alan maçı alır, dolu tüp misket kabul etmez, berabere de biter', () => {
+  const { g, Q, step, tap } = fourGame('iki'); const play = cs => { for (const c of cs) { tap(c); step(40); } }; play([0, 1, 0, 1, 0, 1, 0]); assert.deepEqual(Q().wins, [1, 0]); assert.equal(g.fourWord(), ORGAN_T.fourWords[9]); step(200); assert.equal(Q().round, 1); assert.equal(Q().turn, -1); play([6, 0, 0, 0, 0, 0, 0]); assert.equal(Q().balls.length, 7); play([0]); assert.equal(Q().balls.length, 7); assert.ok(Q().no < 1);
+  play([1, 2, 1, 2, 1, 2, 1, 2].slice(Q().turn > 0 ? 1 : 0)); assert.equal(Q().phase, 'son'); step(260); if (Math.max(...g.four_.wins) >= 2) assert.ok(g.over); else assert.equal(g.four_.round, 2); assert.ok(g.score >= 5);
+  { const { g, Q, step } = fourGame('kolay'); const q = Q(); q.B = [1, -1, 1, -1, 1, 1, -1, 1, 1, -1, -1, -1, 1, -1, -1, 1, -1, 1, -1, -1, -1, 1, 1, 1, 0, -1, 1, 1, -1, -1]; g.fourDrop(0); assert.equal(q.phase, 'son'); assert.equal(g.score, 2); assert.equal(g.fourWord(), ORGAN_T.fourWords[6]); step(300); assert.equal(g.four_.round, 1); }
+});
+
+test('misket dörtlüsü: kamerada parmak tüpün önünde durunca düşer, kaybolan el ve geçen el düşürmez', () => {
+  for (const [W, H] of [[1280, 720], [640, 1280]]) { const { g, Q, step } = fourGame('iki', W, H, false), hand = (c, lost) => { const p = g.fourAt(c, 3); return [{ id: 1, lost, hs: 90, l: Array.from({ length: 21 }, () => ({ x: p.x, y: p.y, z: 0 })) }]; };
+    step(80, hand(3, true)); assert.equal(Q().balls.length, 0); for (const c of [0, 1, 2, 3, 4, 5]) step(12, hand(c)); assert.equal(Q().balls.length, 0); step(46, hand(5)); assert.equal(Q().balls.length, 1); assert.equal(Q().balls[0].c, 5); step(34 + 60, hand(5)); assert.equal(Q().balls.length, 1, 'aynı tüpte hemen ikinci düşmez'); step(60, hand(5)); assert.equal(Q().balls.length, 2); }
+});
+
+test('misket dörtlüsü: her ekrana sığar, uyarı üçlüyü gösterir, on dilin yazıları tamdır', async () => {
+  for (const touch of [true, false]) for (const mode of ['kolay', 'orta']) for (const [W, H] of [[1280, 720], [1280, 590], [960, 720], [640, 1280], [720, 1280], [640, 960], [768, 1024]]) { const { g } = fourGame(mode, W, H, touch), P = g.fourPlace(), low = P.y + P.h + P.s * .95; assert.ok(P.x - P.s * .3 > 0 && P.x + P.w + P.s * .3 < W && P.y - P.s * .6 > 0 && low < (touch ? H : W > H ? H * .88 : H - g.U * .2), `${W}x${H} ${touch} ${low}`); assert.ok(P.s > g.U * .075); assert.equal(g.turned(H, W).four_, g.four_); }
+  const { g, Q } = fourGame('kolay'); Q().B = fourBoard(6, 5, [0, 1, 0, 1, 5, 1]); Q().balls.length = 6; assert.deepEqual(g.fourAlarm().stop, [1]); assert.equal(g.fourWord(), ORGAN_T.fourWords[3]);
+  const find = o => o?.fourWords ? o : o && typeof o === 'object' ? Object.values(o).map(find).find(Boolean) : null; for (const l of ['tr', 'de', 'en', 'fr', 'es', 'it', 'nl', 'pt', 'vi', 'ja']) { const t = find({ ...(await import(`../src/i18n/diller/${l}.js`)) }); assert.equal(new Set(t.fourWords).size, 12, l); }
 });
