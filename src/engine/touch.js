@@ -87,6 +87,7 @@ export class Touch {
       for (const p of this.points.values()) { if (p.on && p.fresh) { p.ax = p.x0; p.ay = p.y0; p.led = false; } const way = (dx, dy) => g.hedgeTurn(Math.abs(dx) > Math.abs(dy) ? dx > 0 ? 3 : 1 : dy > 0 ? 2 : 0); if (p.ax != null && (p.on || p.tapped) && Math.hypot(p.x - p.ax, p.y - p.ay) > U * .045) { way(p.x - p.ax, p.y - p.ay); p.ax = p.x; p.ay = p.y; p.led = true; } else if (p.tapped && !p.led && g.hedge_) { const o = g.hedgeAt(g.hedge_), c = g.hedgePoint(o.x, o.z); way(p.x - c.x, p.y - c.y); } if (!p.on) p.tapped = false; }
       this.active(g, dt); return [];
     }
+    if (g.wild_) this.line(g, dt);
     if (g.id === 'isles') { g.push_ = this.walk(g, dt); this.active(g, dt); return []; }
     const pts = this.active(g, dt), taps = this.taps.map(p => ({ ...p, hit: true })); this.taps = [];
     // Pervaneli robotta her basış, parmağın yerine bakmadan robotu iter.
@@ -124,6 +125,25 @@ export class Touch {
       }
       return at(t, x, y);
     });
+  }
+
+  // Hayvan hikâyeleri: parmağın çizdiği çizgi komuttur, ekranın neresinden başladığı önemli değildir. Yana çizgi o kadar yana götürür (en az bir yol), yukarı çizgi zıplatır, aşağı çizgi yavaşlatır.
+  // Parmak kalkmadan yeni yöne dönülebilir. Kısa dokunuş, ekranın sol ve sağ yanında bir yol götürür, ortasında zıplatır. Basmadan gezen fare eskisi gibi yeriyle yön verir.
+  line(g, dt) {
+    const U = Math.min(g.W, g.H), run = g.wildLines(), step = U * .045, points = [...this.points.values()]; g.swipe = null; g.trail = [];
+    for (const p of points) {
+      if (!run) { p.line = null; p.tapped = false; continue; } if (!p.on && !p.tapped) { p.line = null; continue; }
+      const L = p.line = p.line && !p.fresh ? p.line : { x: p.x0 ?? p.x, y: p.y0 ?? p.y, dir: '', run: 0, sum: 0, rest: 0, age: 0, path: [{ x: p.x0 ?? p.x, y: p.y0 ?? p.y }] }; L.age += dt; const dx = p.x - L.x, dy = p.y - L.y, d = Math.hypot(dx, dy);
+      if (d > step) {
+        const dir = Math.abs(dx) > Math.abs(dy) ? dx > 0 ? 'sağ' : 'sol' : dy > 0 ? 'alt' : 'üst', before = L.dir === dir ? L.run : 0; L.run = before + d; L.dir = dir; L.rest = 0; L.led = true; L.x = p.x; L.y = p.y; L.path.push({ x: p.x, y: p.y }); if (L.path.length > 24) L.path.shift();
+        if (dir === 'üst' && !before) g.wildSwipe('zıpla'); else if (dir === 'alt' && L.run > U * .09 && before <= U * .09) g.wildSwipe('yavaş'); else if (dx && (dir === 'sağ' || dir === 'sol') && !p.mouse) { if (!L.sum) g.wildSwipe('tut'); L.sum += dx; g.wildSwipe('yan', L.sum / U); }
+      } else if (Math.hypot(p.x - L.px, p.y - L.py) > 1) L.rest = 0; else if ((L.rest += dt) > .4) { L.dir = ''; L.run = 0; }   // duran parmak aynı yöne yeniden çizebilir
+      L.px = p.x; L.py = p.y;
+      if (p.on) { g.trail.push([...L.path, { x: p.x, y: p.y }]); continue; }
+      if (L.sum) g.wildSwipe('bırak', L.sum / U); else if (!L.led && L.age < .4 && !p.mouse) { const k = p.x / g.W; g.wildSwipe(k < .34 ? 'sol' : k > .66 ? 'sağ' : 'zıpla'); } else if (!L.led && L.age < .4) g.wildSwipe('zıpla'); p.tapped = false; p.line = null;
+    }
+    // Basmadan gezen fare: yatay yeri yolu verir.
+    const m = run && points.find(p => p.mouse && !p.gone && (p.on || p.x !== p.wasX || p.y !== p.wasY)); for (const p of points) { p.wasX = p.x; p.wasY = p.y; } if (m) g.wildSwipe('fare', m.x / g.W, m.y / g.H);
   }
 
   // Bulut adaları: basılı parmak robotu kendine çağırır, yukarı kaydırmak ya da ikinci parmak zıplatır. Kısa dokunuş o yana zıplatır.
