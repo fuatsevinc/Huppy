@@ -99,6 +99,7 @@ import '../engine/swing.js';
 import '../engine/jetpack.js';
 import '../engine/rhythm.js';
 import '../engine/leap.js';
+import '../engine/bowling.js';
 import '../engine/brick.js';
 import '../engine/sling.js';
 import '../engine/balloons.js';
@@ -133,6 +134,7 @@ const CONTENT = {
   dodge: { slug: 'zipla-ve-egil', category: 'beden', color: '#0c94a6' },
   fight: { slug: 'yumruk-ve-tekme', category: 'beden', color: '#2a1f4a' },
   pose: { slug: 'poz-ver', category: 'beden', color: '#b14bff' },
+  bowling: { slug: 'robot-bovling', category: 'hizli', color: '#6a3fd0' },
   leap: { slug: 'kutudan-kutuya', category: 'hizli', color: '#e08a3c' },
   rhythm: { slug: 'ritim-ziplayisi', category: 'hizli', color: '#8a3fd0' },
   jetpack: { slug: 'roket-cantasi', category: 'hizli', color: '#1b7fb8' },
