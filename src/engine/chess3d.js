@@ -10,14 +10,14 @@ const SUN = new Vector3(-.62, .78, -.30).normalize();
 export async function open() { await document.fonts.load('800 40px Rubik').catch(() => {}); return new Garden(); }
 
 // Ahşap: uzun damarlar, aralarında koyu yıllık halkalar. seed her tahtayı başka yapar.
-function wood(x, X, Y, w, h, [base, dark, light], seed, across = false) {
+export function wood(x, X, Y, w, h, [base, dark, light], seed, across = false) {
   x.save(); x.beginPath(); x.rect(X, Y, w, h); x.clip(); x.translate(X, Y); if (across) { x.translate(w, 0); x.rotate(Math.PI / 2); [w, h] = [h, w]; }
   x.fillStyle = base; x.fillRect(0, 0, w, h); const g = x.createLinearGradient(0, 0, 0, h); for (let i = 0; i <= 5; i++) { x.globalAlpha = 1; g.addColorStop(i / 5, (hash(seed + i) > .5 ? light : dark) + '38'); } x.fillStyle = g; x.fillRect(0, 0, w, h);
   const n = Math.max(10, h / 5 | 0), bow = (hash(seed + 3) - .5) * h * .5, at = hash(seed + 4) * w; for (let i = 0; i < n; i++) { const y0 = (i + hash(seed + i * 3.7)) / n * h, a = hash(seed + i * 1.3); x.beginPath(); for (let k = 0; k <= 14; k++) { const u = k / 14 * w, d = (u - at) / w; x.lineTo(u, y0 + bow * Math.exp(-d * d * 7) * (.4 + y0 / h) + Math.sin(u * .013 + seed + i * .4) * 1.6); } x.strokeStyle = a > .62 ? light : dark; x.globalAlpha = .10 + a * .26; x.lineWidth = .6 + hash(seed + i * 5.1) * 2.6; x.stroke(); }
   x.globalAlpha = .28; x.strokeStyle = dark; for (let i = 0; i < w * h / 520; i++) { const u = hash(seed + i * 2.1) * w, v = hash(seed + i * 3.3) * h, l = 4 + hash(i) * 16; x.lineWidth = .7; x.beginPath(); x.moveTo(u, v); x.lineTo(u + l, v); x.stroke(); }
   x.restore();
 }
-const OAK = ['#a8743f', '#5b3413', '#dba765'], MAPLE = ['#e6c998', '#b98d55', '#fbe9c6'], WALNUT = ['#6d4325', '#2c1609', '#99683c'], RIM = ['#54301a', '#200f05', '#83522c'];
+export const OAK = ['#a8743f', '#5b3413', '#dba765'], MAPLE = ['#e6c998', '#b98d55', '#fbe9c6'], WALNUT = ['#6d4325', '#2c1609', '#99683c'], RIM = ['#54301a', '#200f05', '#83522c'];
 
 // Taşların yandan kesiti: [yarıçap, yükseklik]. Hepsi aynı tabana oturur.
 const FOOT = [[.001, 0], [.70, 0], [.74, .05], [.74, .16], [.66, .22], [.68, .29], [.60, .36]];

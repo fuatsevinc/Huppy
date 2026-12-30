@@ -32,6 +32,7 @@ import { ERAS, FIRST as AGE_FIRST, ROUNDS as AGE_ROUNDS, RULES as AGE_RULES, str
 import { BEASTS, planFor as eyePlan, ROUNDS as EYE_ROUNDS, sceneFor as eyeScene, SEE } from '../src/engine/eyes.js';
 import { legal as damaLegal, play as damaPlay, robotTurn as damaRobot, RULES as DAMA_RULES, setup as damaSetup, turns as damaTurns } from '../src/engine/checkers.js';
 import { CONVOY, CRATES } from '../src/engine/snake.js';
+import { FOUR, lines as fourLines, open as fourOpen, robotDrop, rowOf as fourRow, winner as fourWinner, wins as fourWins } from '../src/engine/four.js';
 import { HARVEST, STAR as HARVEST_STAR, deal as dealCrop, groups as cropGroups, moves as cropMoves, works as cropWorks } from '../src/engine/harvest.js';
 import { CUBES, DIRS as CUBE_DIRS, slide as slideCubes, stuck as cubesStuck } from '../src/engine/cubes.js';
 import { COURSE as RACE, newRow as runRow, RUNS } from '../src/engine/runner.js';
@@ -5016,4 +5017,41 @@ test('yaylı robot: ince bulut bir kez taşır, yaylı bulut yükseğe atar, şi
 test('yaylı robot: ekran dönünce oyun sürer, on dilde yazıları vardır', async () => {
   const g = seeded(3, () => hopperBot('klasik', 'yer', { stop: g => g.t > 12 })), t = g.turned(720, 1280, {}); assert.equal(t.hopper_.y, g.hopper_.y); assert.equal(t.score, g.score);
   for (const l of LANGS) { const o = (await import(`../src/i18n/diller/${l}.js`)).default; assert.deepEqual(Object.keys(o.play.versions.hopper), Object.keys(Hopper.RULES), l); assert.ok(o.play.hopperRush && o.play.hopperCalm && o.play.touch.hopper && o.games.hopper); }
+});
+
+// --- Misket Dörtlüsü ---
+const fourGame = (mode, W = 1280, H = 720, touch = true) => { const g = new Game('four', W, H, null, { touch, mode }), t = new Touch(), step = (n = 1, hs) => { for (let i = 0; i < n && !g.over; i++) g.update(1 / 60, touch ? t.hands(g, 1 / 60) : hs || []); }, tap = c => { const p = g.fourAt(c, 1); t.press(1, p.x, p.y); step(2); t.release(1); step(2); }; g.wait = 0; g.met = true; step(40); return { g, t, Q: () => g.four_, step, tap }; };
+const fourBoard = (n, m, cols, who = 1) => { const B = Array(n * m).fill(0); for (const c of cols) { B[c + fourRow(B, n, m, c) * n] = who; who = -who; } return B; };
+
+test('misket dörtlüsü: dörtlü dört yönde de tanınır, üçlü yetmez', () => {
+  assert.equal(fourLines(7, 6).length, 69); assert.equal(fourWinner(fourBoard(7, 6, [0, 0, 1, 1, 2, 2]), 7, 6), null); assert.deepEqual(fourWins(fourBoard(7, 6, [0, 0, 1, 1, 2, 2]), 7, 6, 1), [3]);
+  assert.ok(fourWinner(fourBoard(7, 6, [0, 0, 1, 1, 2, 2, 3]), 7, 6)); assert.ok(fourWinner(fourBoard(7, 6, [0, 1, 0, 1, 0, 1, 0]), 7, 6)); assert.ok(fourWinner(fourBoard(7, 6, [0, 1, 1, 2, 2, 3, 2, 3, 3, 5, 3]), 7, 6)); assert.ok(fourWinner(fourBoard(7, 6, [6, 5, 5, 4, 4, 3, 4, 3, 3, 1, 3]), 7, 6));
+  const full = fourBoard(7, 6, [2, 2, 2, 2, 2, 2]); assert.equal(fourRow(full, 7, 6, 2), -1); assert.ok(!fourOpen(full, 7, 6).includes(2));
+});
+
+test('misket dörtlüsü: robot dolu tüpe oynamaz, zor robot dördü kaçırmaz ve önünü keser', () => {
+  for (const mode of ['kolay', 'orta', 'zor']) { const { n, m } = FOUR[mode], B = Array(n * m).fill(0); let who = 1; while (fourOpen(B, n, m).length) { const c = robotDrop(mode, B, who, 5), r = fourRow(B, n, m, c); assert.ok(r >= 0, mode); B[c + r * n] = who; who = -who; } }
+  const was = Math.random; Math.random = () => .5; try { assert.equal(robotDrop('zor', fourBoard(7, 6, [0, 6, 0, 6, 0]), -1), 0); assert.equal(robotDrop('zor', fourBoard(7, 6, [6, 0, 6, 0, 5, 0, 5]), -1), 0); } finally { Math.random = was; }
+});
+
+test('misket dörtlüsü: dokunarak misket düşer, parmak kaydırılınca başka tüp seçilir, robot cevap verir', () => {
+  for (const [W, H] of [[1280, 720], [768, 1024], [640, 1280]]) { const { g, t, Q, step, tap } = fourGame('kolay', W, H); tap(2); assert.equal(Q().B[2], 1); assert.equal(Q().turn, -1); tap(4); assert.equal(Q().balls.filter(b => b.who > 0).length, 1, 'sıra robottayken'); step(150); assert.equal(Q().turn, 1); assert.equal(Q().balls.length, 2);
+    const a = g.fourAt(0, 2), b = g.fourAt(5, 2); t.press(3, a.x, a.y); step(3); assert.equal(Q().col, 0); t.move(3, b.x, b.y); step(2); t.release(3); step(3); assert.equal(Q().balls.at(-1).c, 5); assert.equal(Q().balls.at(-1).who, 1); step(60); assert.equal(Q().balls.at(-1).y, Q().balls.at(-1).r); }
+});
+
+test('misket dörtlüsü: iki el alan maçı alır, dolu tüp misket kabul etmez, berabere de biter', () => {
+  const { g, Q, step, tap } = fourGame('iki'); const play = cs => { for (const c of cs) { tap(c); step(40); } }; play([0, 1, 0, 1, 0, 1, 0]); assert.deepEqual(Q().wins, [1, 0]); assert.equal(g.fourWord(), ORGAN_T.fourWords[9]); step(200); assert.equal(Q().round, 1); assert.equal(Q().turn, -1); play([6, 0, 0, 0, 0, 0, 0]); assert.equal(Q().balls.length, 7); play([0]); assert.equal(Q().balls.length, 7); assert.ok(Q().no < 1);
+  play([1, 2, 1, 2, 1, 2, 1, 2].slice(Q().turn > 0 ? 1 : 0)); assert.equal(Q().phase, 'son'); step(260); if (Math.max(...g.four_.wins) >= 2) assert.ok(g.over); else assert.equal(g.four_.round, 2); assert.ok(g.score >= 5);
+  { const { g, Q, step } = fourGame('kolay'); const q = Q(); q.B = [1, -1, 1, -1, 1, 1, -1, 1, 1, -1, -1, -1, 1, -1, -1, 1, -1, 1, -1, -1, -1, 1, 1, 1, 0, -1, 1, 1, -1, -1]; g.fourDrop(0); assert.equal(q.phase, 'son'); assert.equal(g.score, 2); assert.equal(g.fourWord(), ORGAN_T.fourWords[6]); step(300); assert.equal(g.four_.round, 1); }
+});
+
+test('misket dörtlüsü: kamerada parmak tüpün önünde durunca düşer, kaybolan el ve geçen el düşürmez', () => {
+  for (const [W, H] of [[1280, 720], [640, 1280]]) { const { g, Q, step } = fourGame('iki', W, H, false), hand = (c, lost) => { const p = g.fourAt(c, 3); return [{ id: 1, lost, hs: 90, l: Array.from({ length: 21 }, () => ({ x: p.x, y: p.y, z: 0 })) }]; };
+    step(80, hand(3, true)); assert.equal(Q().balls.length, 0); for (const c of [0, 1, 2, 3, 4, 5]) step(12, hand(c)); assert.equal(Q().balls.length, 0); step(46, hand(5)); assert.equal(Q().balls.length, 1); assert.equal(Q().balls[0].c, 5); step(34 + 60, hand(5)); assert.equal(Q().balls.length, 1, 'aynı tüpte hemen ikinci düşmez'); step(60, hand(5)); assert.equal(Q().balls.length, 2); }
+});
+
+test('misket dörtlüsü: her ekrana sığar, uyarı üçlüyü gösterir, on dilin yazıları tamdır', async () => {
+  for (const touch of [true, false]) for (const mode of ['kolay', 'orta']) for (const [W, H] of [[1280, 720], [1280, 590], [960, 720], [640, 1280], [720, 1280], [640, 960], [768, 1024]]) { const { g } = fourGame(mode, W, H, touch), P = g.fourPlace(), low = P.y + P.h + P.s * .95; assert.ok(P.x - P.s * .3 > 0 && P.x + P.w + P.s * .3 < W && P.y - P.s * .6 > 0 && low < (touch ? H : W > H ? H * .88 : H - g.U * .2), `${W}x${H} ${touch} ${low}`); assert.ok(P.s > g.U * .075); assert.equal(g.turned(H, W).four_, g.four_); }
+  const { g, Q } = fourGame('kolay'); Q().B = fourBoard(6, 5, [0, 1, 0, 1, 5, 1]); Q().balls.length = 6; assert.deepEqual(g.fourAlarm().stop, [1]); assert.equal(g.fourWord(), ORGAN_T.fourWords[3]);
+  const find = o => o?.fourWords ? o : o && typeof o === 'object' ? Object.values(o).map(find).find(Boolean) : null; for (const l of ['tr', 'de', 'en', 'fr', 'es', 'it', 'nl', 'pt', 'vi', 'ja']) { const t = find({ ...(await import(`../src/i18n/diller/${l}.js`)) }); assert.equal(new Set(t.fourWords).size, 12, l); }
 });
