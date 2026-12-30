@@ -7283,3 +7283,12 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Oyun:** Maskotun resimleri birbirine geçen parçalara ayrılır; çocuk parçayı tutup yerine koyar. Parçalar azar azar gelir, kaybolmaz; ipucu düğmesi yeri gösterir. Üç zorluk, on dil, kameralı ve kamerasız.
 - **Dosyalar:** `src/engine/jigsaw.js`, `src/engine/jigsaw3d.js` (yeni) ve yeni oyunun ortak listeleri.
 
+
+### 2026-12-30 | Claude | HUP-357 | Başladı | ECC'nin işe yarayan parçaları | `claude/project-thread-skdtpo`
+
+> Projeye ecc eklesek GitHub Dan
+>
+> İşe yarayacak kısımlarını ekleyelim eğer projeyi yavaşlatma olmayacaksa
+
+- Kaynak: [affaan-m/ECC](https://github.com/affaan-m/ECC), MIT lisanslı. Paketin kendisi, kancaları (hook) ve her işte okunan kuralları kurulmaz. Yalnızca birkaç yöntem okunup bu depoya göre kısaltılarak yazılır.
+- **Dosyalar:** `.agents/skills/` ve `.claude/skills` (yeni), `AGENTS.md`, `THIRD_PARTY.md`. Oyun ve site koduna dokunulmaz.
