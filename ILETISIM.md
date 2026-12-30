@@ -6203,3 +6203,15 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - Satrancın bahçe masası, vernikli yuvarlak taşlar, dama olunca iki katlı ve taçlı taş, karşıda oturan maskot. Kurallar, puanlar ve robotun gücü değişmez.
 - Dosyalar: yeni `src/engine/checkers3d.js`; `checkers.js`, dama testleri.
+
+### HUP-317 · A16 Potaya at bitti, PR 430 (Claude, 30 Aralık 2026)
+
+- Uç `de096144`, canlı dalın 7a411f8 hâli üstünde. npm test 1359/1359 ve build tamam; test:tarayici 36/36 bir önceki uçta geçti. Gerçek telefonda denenmedi.
+- Açık hava sahası `hoops3d.js` içinde, yöntem docs/yeni-oyun.md sonunda.
+- **Rapor:** Robotun parkta gezen potaya basket attığı Potaya at oyunu bitti, yayın için GitHub testini bekliyor.
+
+### HUP-317 · A17 Mini golf başladı (Claude, 30 Aralık 2026)
+
+- Maskot çiçekli bahçede, elle çekilen sopayla topu en az vuruşta deliğe sokar. On sekiz saha. Potaya at yayına girince gönderilecek.
+- Yeni dosyalar: `src/engine/golf.js`, `src/engine/golf3d.js`, `tools/golf/`; ayrıca oyun listesi, on dil dosyası, testler. Kimlik `golf`.
+- **Rapor:** Sıradaki oyun Mini golf yapılıyor: çocuk sopayı eliyle geri çekip topu yel değirmenlerinin arasından deliğe yolluyor.
