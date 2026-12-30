@@ -4,13 +4,13 @@ import { fill, T } from '../i18n/oyun.js';
 import { GAMES, Game, SPRITES, sprite, sticker } from './games.js';
 import './more.js';
 const TAU = Math.PI * 2, clamp = (v, a, b) => Math.min(b, Math.max(a, v)), INK = '#1c1430', mixed = a => a.map(v => [Math.random(), v]).sort((p, q) => p[0] - q[0]).map(p => p[1]);
-GAMES.push({ id: 'seek', icon: 'ayı', time: 60, modes: [{ id: 'bul', stars: [6, 14, 22] }, { id: 'golge', stars: [5, 12, 20] }, { id: 'dolap', stars: [3, 7, 12] }, { id: 'fener', stars: [4, 9, 15] }] });
+GAMES.push({ id: 'seek', icon: 'ayı', art: ['yıldız'], time: 60, load: root => import('./seek3d.js').then(m => m.open(root)), modes: [{ id: 'bul', stars: [6, 14, 22] }, { id: 'golge', stars: [5, 12, 20] }, { id: 'dolap', stars: [3, 7, 12] }, { id: 'fener', stars: [4, 9, 15] }] });
 const NEW = ['ördek', 'ayı', 'araba', 'roket', 'küp', 'gemi']; SPRITES.push(...NEW);
 export const TOYS = [...NEW, 'top', 'davul', 'trompet', 'gitar', 'yıldız', 'piyano'];
 const LIFT = { 4: .17, 5: .13, 6: .17, 7: -.2 }, SMALL = { 5: .9, 7: .68 }, HOLD = .45, SHOW = 1.4, COUNT = [5, 6, 8, 10, 10];
 // On yer: ilk sekizi kapaklı eşya (dolap sürümünde oyuncaklar bunların içinde), son ikisi yerdeki halı ya da raf.
 // Yatayda duvar sırası ve yer sırası, dikeyde üç sütun dört sıra. [x, y] odanın içindeki paydır.
-const WIDE = [[.1, .2], [.3, .2], [.7, .2], [.9, .2], [.12, .76], [.36, .76], [.62, .76], [.86, .76], [.24, .7], [.74, .7]], TALL = [[.17, .12], [.83, .12], [.17, .38], [.83, .38], [.17, .63], [.83, .63], [.17, .88], [.7, .88], [.5, .38], [.5, .63]];
+const WIDE = [[.1, .2], [.3, .2], [.7, .2], [.9, .2], [.095, .76], [.4, .76], [.565, .76], [.865, .76], [.25, .8], [.715, .8]], TALL = [[.17, .12], [.83, .12], [.17, .38], [.83, .38], [.17, .63], [.83, .63], [.17, .88], [.7, .88], [.5, .38], [.5, .63]];
 
 Object.assign(Game.prototype, {
   seekPlace() {
@@ -22,12 +22,13 @@ Object.assign(Game.prototype, {
   // Yakından bakılabilecekler (closeup.js). Aranan oyuncak belli olmasın diye odadaki bütün oyuncaklar gösterilir.
   seekCloseups() { return (this.seek_?.toys || []).map(t => ({ name: t.kind })); },
   seekRoom() {
-    const hide = this.mode.id === 'dolap', n = hide ? 8 : COUNT[Math.min(4, this.level - 1)], kinds = mixed(TOYS).slice(0, n), last = this.seek_?.target;
-    this.seek_ = { toys: mixed([...Array(hide ? 8 : 10).keys()]).slice(0, n).map((at, i) => ({ at, kind: kinds[i], hold: 0, open: 0, show: 0, no: 0 })), target: kinds.find(k => k !== last), found: 0, goal: hide ? 4 : Math.max(3, n - 2), fly: null, age: 0 };
+    // Kamerada çadırın önünde ekran düğmeleri durur, bu yüzden orada oyuncak olmaz.
+    const hide = this.mode.id === 'dolap', free = [...Array(hide ? 8 : 10).keys()].filter(i => this.touch || i !== 7), n = Math.min(free.length, hide ? 8 : COUNT[Math.min(4, this.level - 1)]), kinds = mixed(TOYS).slice(0, n), last = this.seek_?.target;
+    this.seek_ = { toys: mixed(free).slice(0, n).map((at, i) => ({ at, kind: kinds[i], hold: 0, open: 0, show: 0, no: 0 })), target: kinds.find(k => k !== last), found: 0, goal: hide ? 4 : Math.max(3, n - 2), fly: null, age: 0 };
   },
   seek(dt, hands) {
     this.stars = this.mode.stars; if (!this.seek_) this.seekRoom(); const S = this.seek_, hide = this.mode.id === 'dolap', slow = this.mode.id === 'fener'; S.age += dt;
-    const tip = hands[0]?.l[8]; if (tip) this.light = { x: tip.x / this.W, y: tip.y / this.H };
+    this.tips = this.touch ? [] : hands.map(h => h.l[8]); const tip = hands[0]?.l[8]; if (tip) this.light = { x: tip.x / this.W, y: tip.y / this.H };
     for (const t of S.toys) { t.no = Math.max(0, t.no - dt); if (hide) { t.show = Math.max(0, t.show - dt); t.open = clamp(t.open + (t.show > 0 || t.gone ? dt * 5 : -dt * 4), 0, 1); } }
     if (S.fly) { S.fly.t += dt; if (S.fly.t < .8) return; S.fly = null; if (S.found >= S.goal) { if (this.level < 5) { this.level++; this.banner = { t: fill(T.level, { n: this.level }), at: this.clock }; } this.say('level'); this.seekRoom(); } else S.target = mixed(S.toys.filter(t => !t.gone))[0].kind; return; }
     if (S.age < .5) return;
@@ -43,11 +44,19 @@ Object.assign(Game.prototype, {
     t.gone = true; S.found++; S.fly = { kind: t.kind, at: t.at, t: 0 }; this.gain(1, x, y); this.burst(x, y, '#ffcb2e', 22); this.bestSeries = Math.max(this.bestSeries, ++this.series); this.say('catch', 1 + Math.min(10, this.series) * .04);
     if (this.series % 5 === 0) { this.score += 2; this.pops.push({ t: fill(T.series, { n: this.series }) + ' +2', x: this.W / 2, y: this.H * .5, age: 0, c: '#7dff9b' }); this.confetti(); this.say('star'); }
   },
+  // Üç boyutlu oda (seek3d.js): kapaklar ve oyuncaklar aynı kurallardan beslenir, yalnızca çizim değişir.
+  seekDeep(x, scene, P, spots) {
+    const { U, W, H } = this, S = this.seek_, hide = this.mode.id === 'dolap', t = this.clock, dt = clamp(t - (this.seekT ?? t), 0, .2), p = this.light || { x: .5, y: .5 }, sad = spots.some(s => s.t.no > 0); this.seekT = t;
+    const doors = Array.from({ length: 8 }, (_, i) => { const s = spots.find(s => s.t.at === i); return !hide ? 1 : s ? s.t.open * s.t.open * (3 - 2 * s.t.open) : 0; });
+    const toys = spots.filter(s => !s.t.gone && !(hide && s.t.open < .1)).map(s => ({ kind: s.t.kind, img: sprite(s.t.kind), at: s.t.at, r: s.r, x: s.x, y: s.y + (hide && (s.t.at === 4 || s.t.at === 6) ? (1 - s.t.open) * s.r * .7 : 0), a: s.t.no > 0 && !hide ? Math.sin(s.t.no * 40) * .16 : 0 }));
+    x.drawImage(scene.render({ P, W, H, U, cam: !this.touch, toys, doors, mood: S?.fly ? 'sevinc' : sad ? 'saskin' : 'bak', look: [clamp((p.x - .5) * 1.6, -.8, .8), clamp((.4 - p.y) * 1.4, -.8, .8)], t, dt }), 0, 0, W, H);
+  },
   seekDraw(x) {
     const { U, W, H } = this, S = this.seek_, P = this.seekPlace(), { cw, ch, r, mirror: M, card } = P, mode = this.mode.id, hide = mode === 'dolap', t0 = this.clock;
     const rect = (X, Y, w, h, q, c, line = true) => { x.beginPath(); x.roundRect(X, Y, Math.max(0, w), Math.max(0, h), Math.min(q, w / 2, h / 2)); x.fillStyle = c; x.fill(); if (line) x.stroke(); }, path = (c, ...p) => { x.beginPath(); p.forEach(([a, b], i) => i ? x.lineTo(a, b) : x.moveTo(a, b)); x.closePath(); x.fillStyle = c; x.fill(); x.stroke(); };
     const toy = (kind, X, Y, R, a = 0) => { const s = R / 80 * 240; x.save(); x.translate(X, Y); x.rotate(a); x.drawImage(sticker(kind), -s / 2, -s / 2, s, s); x.restore(); };
     x.save(); x.lineJoin = x.lineCap = 'round'; x.strokeStyle = INK; x.lineWidth = U * .006;
+    const scene = this.view?.scene, spots = this.seekSpots(), here = i => spots.find(s => s.t.at === i); if (scene) this.seekDeep(x, scene, P, spots); else {
     // Duvar ve yer; kamerada aynanın içi boş bırakılır, arkadaki görüntü oradan görünür.
     const hole = () => { x.beginPath(); x.rect(0, 0, W, H); if (!this.touch) x.ellipse(M.x, M.y, M.rx, M.ry, 0, 0, TAU); }; hole();
     // Aynanın içini boş bırak. Işık ve ahşap çizgileri yalnızca odada kalır.
@@ -69,7 +78,7 @@ Object.assign(Game.prototype, {
     if (this.touch) { const g = x.createLinearGradient(M.x - M.rx, M.y - M.ry, M.x + M.rx, M.y + M.ry); g.addColorStop(0, '#e8fbff'); g.addColorStop(.5, '#a9dff0'); g.addColorStop(1, '#d8f5ff'); x.fillStyle = g; x.beginPath(); x.ellipse(M.x, M.y, M.rx, M.ry, 0, 0, TAU); x.fill(); }
     for (const [c, w] of [[INK, .034], ['#ffcb2e', .022]]) { x.strokeStyle = c; x.lineWidth = U * w; x.beginPath(); x.ellipse(M.x, M.y, M.rx, M.ry, 0, 0, TAU); x.stroke(); } x.strokeStyle = INK; x.lineWidth = U * .006;
 
-    const spots = this.seekSpots(), here = i => spots.find(s => s.t.at === i), w = cw, h = ch, L = i => P.at[i].x - w / 2, Y = i => P.at[i].y - h / 2;
+    const w = cw, h = ch, L = i => P.at[i].x - w / 2, Y = i => P.at[i].y - h / 2;
     // Eşyanın arkası, içindeki oyuncak, sonra kapağı. o: ne kadar açık (0 kapalı).
     const back = [
       (X, y) => { rect(X, y, w, h, 8, '#fff'); rect(X + w * .06, y + h * .06, w * .88, h * .88, 4, '#7fd4ff'); x.fillStyle = '#8fdc6a'; x.fillRect(X + w * .07, y + h * .7, w * .86, h * .23); },
@@ -89,9 +98,11 @@ Object.assign(Game.prototype, {
     const put = s => { if (!s || s.t.gone || hide && s.t.open < .1) return; const wob = s.t.no > 0 && !hide ? Math.sin(s.t.no * 40) * .18 : Math.sin(t0 * 1.6 + s.t.at) * .04; toy(s.t.kind, s.x, s.y + (hide && (s.t.at === 4 || s.t.at === 6) ? (1 - s.t.open) * r * .7 : 0), s.r, wob); };
     // Bulunan oyuncağın yeri boş kalır, kapağı açık durur.
     for (let i = 0; i < 8; i++) { const s = here(i), o = !hide ? 1 : s ? s.t.open : 0; back[i](L(i), Y(i)); put(s); front[i](L(i), Y(i), o); }
-    put(here(8)); put(here(9));
+    put(here(8)); put(here(9)); }
     if (mode === 'fener' && S && !this.over) { const p = this.light || { x: .5, y: .6 }, X = p.x * W, y = p.y * H, R = U * (P.tall ? .24 : .21), g = x.createRadialGradient(X, y, R * .55, X, y, R); g.addColorStop(0, '#0a071c00'); g.addColorStop(1, '#0a071cf4'); x.fillStyle = g; x.fillRect(0, 0, W, H); }
     for (const s of spots) if (s.t.hold > .04 && !s.t.gone) { for (const [c, k] of [[INK, .024], ['#ffcb2e', .014]]) { x.strokeStyle = c; x.lineWidth = U * k; x.beginPath(); x.arc(s.x, s.y, r * 1.2, -TAU / 4, -TAU / 4 + TAU * clamp(s.t.hold / HOLD, 0, 1)); x.stroke(); } }
+    // Kamerada parmak ucunun yeri: eliyle nereyi gösterdiğini oyuncu odanın içinde de görür.
+    if (!this.over) for (const p of this.tips || []) for (const [c, q] of [[INK, .030], ['#fff', .025], ['#ffcb2e', .015]]) { x.fillStyle = c; x.beginPath(); x.arc(p.x, p.y, U * q, 0, TAU); x.fill(); }
     if (S && !this.over) {
       const s = card.s, ok = !!S.fly; x.strokeStyle = ok ? '#1fc24a' : INK; x.lineWidth = U * .011; rect(card.x - s / 2, card.y - s / 2, s, s, U * .035, '#fff');
       if (!ok) { const q = s * .4 / 80 * 200; x.drawImage(mode === 'golge' ? this.shadowOf(S.target) : sprite(S.target), card.x - q / 2, card.y - q / 2, q, q); }

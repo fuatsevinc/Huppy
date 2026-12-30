@@ -1001,6 +1001,22 @@ test('kayıp oyuncaklar: dolap açılıp kapanır, içindeki bulununca sayılır
   const s = seeker('dolap'), { g, step } = s; let q = wanted(g, false); tap(s, q.x, q.y); step(20); assert.ok(q.t.open > .9); assert.equal(g.score, 0); step(120); assert.equal(q.t.open, 0); q = wanted(g); tap(s, q.x, q.y); assert.equal(g.score, 1); step(60); assert.ok(q.t.gone && q.t.open > .9);
 });
 
+test('kayıp oyuncaklar: üç boyutlu oda aynı oyunu çizer, kapalı dolaptaki oyuncağı göstermez, eşyalar çakışmaz', () => {
+  const x = new Proxy({}, { get: (_, k) => k === 'createRadialGradient' ? () => ({ addColorStop() {} }) : () => {}, set: () => true });
+  const old = globalThis.document; globalThis.document = { createElement: () => ({ getContext: () => x }) }; try {
+  for (const [W, H] of [[1280, 720], [390, 844], [844, 390], [1024, 768]]) for (const mode of ['bul', 'golge', 'dolap', 'fener']) {
+    const s = seeker(mode, W, H), { g, step } = s, calls = []; g.shadowOf = () => ({}); g.view = { scene: { render: o => { calls.push(o); return {}; } } }; g.seekDraw(x); let o = calls.pop(); assert.equal(o.doors.length, 8); assert.equal(o.cam, false);
+    if (mode === 'dolap') { assert.ok(o.doors.every(v => v === 0)); assert.equal(o.toys.length, 0); const q = wanted(g, false); tap(s, q.x, q.y); step(20); g.seekDraw(x); o = calls.pop(); assert.ok(o.doors[q.t.at] > .9); assert.deepEqual(o.toys.map(t => t.kind), [q.t.kind]); }
+    else { assert.ok(o.doors.every(v => v === 1)); assert.equal(o.toys.length, g.seek_.toys.length); const q = wanted(g), n = o.toys.length; if (mode !== 'fener') { tap(s, q.x, q.y); g.seekDraw(x); o = calls.pop(); assert.equal(o.toys.length, n - 1); assert.equal(o.mood, 'sevinc'); } }
+    // Yerdeki oyuncaklar komşu eşyanın üstüne binmez.
+    const P = g.seekPlace(); if (!P.tall) for (const i of [8, 9]) for (let j = 0; j < 8; j++) if (P.at[j].y > P.floor) assert.ok(Math.abs(P.at[i].x - P.at[j].x) > P.cw / 2 + P.r, `${W}x${H} ${i}-${j}`);
+  } } finally { globalThis.document = old; }
+});
+
+test('kayıp oyuncaklar: kamerada düğmelerin altında kalan çadıra oyuncak konmaz, tur yine tamamlanır', () => {
+  for (const mode of ['bul', 'golge', 'dolap', 'fener']) for (const L of [1, 5]) for (let k = 0; k < 20; k++) { const { g } = seeker(mode, 720, 960, false); g.level = L; g.seekRoom(); const S = g.seek_; assert.ok(S.toys.every(t => t.at !== 7)); assert.ok(S.goal < S.toys.length); assert.ok(S.toys.some(t => t.kind === S.target)); }
+});
+
 test('kayıp oyuncaklar: kamerada ve fenerde üstünden geçmek seçmez, durmak seçer', () => {
   for (const mode of ['bul', 'dolap', 'fener']) { const g = new Game('seek', 1280, 720, null, { mode }), h = { hs: 90, l: Array.from({ length: 21 }, () => ({ x: 640, y: 20 })) }; g.wait = 0; for (let i = 0; i < 40; i++) g.update(1 / 60, [h]); const q = wanted(g);
     for (let i = -20; i < 20; i++) { h.l[8] = { x: q.x + i * 22, y: q.y }; g.update(1 / 60, [h]); } assert.equal(g.score, 0, mode); h.l[8] = { x: q.x + 5, y: q.y }; for (let i = 0; i < 40; i++) g.update(1 / 60, [h]); assert.equal(g.score, 1, mode); }
