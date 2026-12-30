@@ -46,6 +46,7 @@ import * as Helix from '../src/engine/helix.js';
 import * as Climber from '../src/engine/climber.js';
 import * as Meteor from '../src/engine/meteor.js';
 import * as Swing from '../src/engine/swing.js';
+import * as Jet from '../src/engine/jetpack.js';
 import { BIRDS, Land, project } from '../src/engine/flight.js';
 import { codeOf as depotCode, DEPOT, FIRST as FIRST_DEPOT, GOODS, newOrder as depotOrder } from '../src/engine/depot.js';
 import { keyOf as chessKey, legal as chessLegal, make as chessMake, robotMove as chessRobot, start as chessStart, verdict as chessEnd } from '../src/engine/chess-rules.js';
@@ -5175,4 +5176,31 @@ test('kancalı robot: bırakınca ileri uçar, çatlak halkada ip kopar, çiçek
 test('kancalı robot: ekran dönünce oyun sürer, on dilde yazıları vardır', async () => {
   const g = seeded(3, () => swingBot('klasik', 'dokun', { stop: g => g.t > 9 })), t = g.turned(720, 1280, {}); assert.equal(t.swing_.x, g.swing_.x); assert.equal(t.score, g.score);
   for (const l of LANGS) { const o = (await import(`../src/i18n/diller/${l}.js`)).default; assert.deepEqual(Object.keys(o.play.versions.swing), Object.keys(Swing.RULES), l); assert.ok(o.play.swingRush && o.play.swingCalm && o.play.touch.swing && o.games.swing); }
+});
+
+// Roket çantası: yapay oyuncu önündeki engelin geniş tarafına, engel yoksa sıradaki pile yönelir. by oynama biçimi, err elinin sapması, every kaç karede bir karar verdiği.
+const jetWant = Q => { const x = Q.d, o = Q.bars.filter(b => !b.off && b.x > x - 1.5 && b.x < x + 7).sort((a, b) => a.x - b.x)[0], n = Q.drones.find(d => d.warn <= 0 && d.x > x - .5 && d.x < x + 7.7); let y; if (n) y = n.y > 4.3 ? n.y - 2.6 : n.y + 2.2; else if (o) { const h = o.w ? o.l / 2 : Math.abs(Math.sin(o.a)) * o.l / 2, up = Jet.HIGH - o.y - h, down = o.y - h; y = up > down ? (Jet.HIGH + o.y + h) / 2 : down / 2; } else { const c = Q.cells.filter(c => c.x > x + .6 && !c.got).sort((a, b) => a.x - b.x)[0]; y = c ? c.y : 3; } return Math.max(0, Math.min(Jet.TOP, y - Jet.MID)); };
+const jetBot = (mode, by = 'dokun', { W = 1280, H = 720, err = .3, every = 6, idle = false, secs = 900, stop = () => false } = {}) => {
+  const g = new Game('jetpack', W, H, null, { touch: by !== 'el', mode }), t = new Touch(); g.wait = 0; let want = 2, on = false, was = false;
+  for (let i = 0; i < secs * 60 && !g.over && !stop(g); i++) {
+    const Q = g.jetpack_; if (Q && !idle) { if (i % every === 0) want = jetWant(Q) + (Math.random() - .5) * 2 * err; on = Q.y + Q.vy * .22 < want; }
+    if (by === 'el') { const y = H * (.80 - .58 * want / Jet.TOP); g.update(1 / 60, idle ? [] : [{ id: 1, hs: 90, c: { x: W / 2, y }, l: handUp([1, 1, 1, 1, 1], W / 2, y, 90) }]); continue; }
+    if (on !== was) { if (by === 'tuş') t.key(' ', on, g); else if (on) t.press(1, W / 2, H / 2); else t.release(1); was = on; } g.update(1 / 60, t.hands(g, 1 / 60));
+  }
+  return g;
+};
+test('roket çantası: iyi oynayan yıldız alır, duranın oyunu biter', () => {
+  for (const s of [2, 5, 8]) { const g = seeded(s, () => jetBot('klasik')); assert.ok(g.over, 'hız artar, oyun biter'); assert.ok(g.score >= g.stars[0], `${s}: ${g.score}`); const none = seeded(s, () => jetBot('klasik', 'dokun', { idle: true })); assert.ok(none.over, 'duranın da oyunu biter'); assert.ok(none.score < none.stars[0], none.score); }
+});
+test('roket çantası: elle, dokunarak ve tuşla, iki ekran yönünde oynanır', () => {
+  let s = 71; for (const by of ['el', 'dokun', 'tuş']) for (const [W, H] of [[1280, 720], [720, 1280]]) for (const mode of Object.keys(Jet.RULES)) { const g = seeded(s++, () => jetBot(mode, by, { W, H, secs: 40 })); assert.ok(g.score >= 25, `${mode} ${by} ${W}: ${g.score}`); for (const k of ['d', 'v', 'y', 'vy', 'fire']) assert.ok(Number.isFinite(g.jetpack_[k]), k); assert.ok(g.jetpack_.y >= 0 && g.jetpack_.y <= Jet.TOP); }
+});
+test('roket çantası: çarpan can kaybeder, kalkan korur, sakin sürüm bitmez, mıknatıs çeker', () => {
+  const make = (mode = 'klasik') => { const g = new Game('jetpack', 1280, 720, null, { touch: true, mode }); g.wait = 0; g.update(1 / 60, []); Object.assign(g.jetpack_, { made: 1e6, bars: [], cells: [], drones: [], gifts: [] }); return g; }, run = (g, n, on = false) => { while (n--) { g.jetpackFire = on; g.update(1 / 60, []); } }, drone = g => g.jetpack_.drones.push({ x: g.jetpack_.d + 2, y: Jet.MID, v: 4, warn: 0, at: 0 });
+  const a = make(); drone(a); run(a, 60); assert.equal(a.lives, 2); assert.ok(a.jetpack_.inv > 0, 'kısa süre dokunulmaz'); const b = make(); b.jetpack_.shield = true; drone(b); run(b, 60); assert.equal(b.lives, 3); assert.equal(b.jetpack_.shield, false); const c = make('sakin'); for (let i = 0; i < 6; i++) { drone(c); run(c, 150); } assert.ok(!c.over, 'sakin sürüm çarpınca bitmez');
+  const far = m => { const g = make(); g.jetpack_.magnet = m; g.jetpack_.cells.push({ x: g.jetpack_.d + 3, y: 4.2 }); run(g, 70); return g.score; }; assert.equal(far(0), 0); assert.equal(far(5), 1); const d = make(); run(d, 40, true); assert.ok(d.jetpack_.y > 1); run(d, 200, true); assert.equal(d.jetpack_.y, Jet.TOP); run(d, 120); assert.equal(d.jetpack_.y, 0);
+});
+test('roket çantası: ekran dönünce oyun sürer, on dilde yazıları vardır', async () => {
+  const g = seeded(3, () => jetBot('klasik', 'dokun', { stop: g => g.t > 9 })), t = g.turned(720, 1280, {}); assert.equal(t.jetpack_.d, g.jetpack_.d); assert.equal(t.score, g.score);
+  for (const l of LANGS) { const o = (await import(`../src/i18n/diller/${l}.js`)).default; assert.deepEqual(Object.keys(o.play.versions.jetpack), Object.keys(Jet.RULES), l); assert.ok(o.play.jetpackRush && o.play.jetpackCalm && o.play.touch.jetpack && o.games.jetpack); }
 });
