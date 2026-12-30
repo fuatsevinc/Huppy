@@ -1087,6 +1087,11 @@ test('hava hokeyi: maç hep biter, robotlar yenilebilir, zor robot daha iyidir; 
 
 test('hava hokeyi: ekran dönünce maç sürer', () => { const { g, Q } = icer('kolay'); Q.wins = [2, 1]; const d = g.turned(390, 844); d.wait = 0; d.update(1 / 60, []); assert.deepEqual(d.hockey_.wins, [2, 1]); const L = d.hockeyPlace().L; for (const o of [...d.hockey_.pucks, ...d.hockey_.mallets]) assert.ok(o.u > 0 && o.u < L); });
 
+test('hava hokeyi: üç boyutlu sahne varken parmak masaya kameranın gördüğü yerden iner', () => {
+  const { g, Q } = icer('iki'); let built = 0; g.view = { scene: { build: () => { built++; }, see: (u, v) => ({ x: 100 + u * 300 + v * 40, y: 200 + v * 250 }), from: (x, y) => { const v = (y - 200) / 250; return { u: (x - 100 - v * 40) / 300, v }; } } };
+  const P = g.hockeyPlace(), at = P.at(.6, .7), h = { hs: 90, l: Array.from({ length: 21 }, () => ({ ...at })) }; assert.ok(built > 0); Object.assign(Q.pucks[0], { u: 1.6, v: .2, wait: 9 }); for (let i = 0; i < 60; i++) g.update(1 / 60, [h]); assert.ok(Math.abs(Q.mallets[0].u - .6) < .01 && Math.abs(Q.mallets[0].v - .7) < .01, JSON.stringify(Q.mallets[0]));
+});
+
 // --- Boyama kitabı ---
 const painter = (mode, W = 1280, H = 720) => { const g = new Game('color', W, H, null, { touch: true, mode }), t = new Touch(), step = (n = 1) => { for (let i = 0; i < n; i++) g.update(1 / 60, t.hands(g, 1 / 60)); }; step(2); const place = i => { const l = labels(g.color_.id)[i], P = g.colorPlace(); return { x: P.x + l.x * P.S, y: P.y + l.y * P.S }; }; return { g, t, step, place }; };
 

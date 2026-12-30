@@ -1,18 +1,22 @@
 // Hava hokeyi: masada kayan diski tokmağınla karşı kaleye at. Robota karşı, iki diskle ya da iki kişi aynı ekranda. Beş gol maçı bitirir.
 import { T } from '../i18n/oyun.js';
-import { GAMES, Game, SPRITES } from './games.js';
-const TAU = Math.PI * 2, clamp = (v, a, b) => Math.min(b, Math.max(a, v)), INK = '#1c1430', TEAM = ['#1e7bff', '#ff3d5a'], LIGHT = ['#8cc4ff', '#ff9aaa'];
-GAMES.push({ id: 'hockey', icon: 'hokey', modes: [{ id: 'kolay', stars: [2, 4, 5] }, { id: 'zor', stars: [1, 3, 5] }, { id: 'cift', stars: [2, 4, 5] }, { id: 'iki', stars: [1, 3, 5] }] });
+import { GAMES, Game, SPRITES, sticker } from './games.js';
+const TAU = Math.PI * 2, clamp = (v, a, b) => Math.min(b, Math.max(a, v)), INK = '#1c1430', LIGHT = ['#8cc4ff', '#ff9aaa'];
+export const TEAM = ['#1e7bff', '#ff3d5a'];
+GAMES.push({ id: 'hockey', icon: 'hokey', art: ['robot-merhaba', 'robot-sevinc', 'robot-uzgun'], load: () => import('./hockey3d.js').then(m => m.open()), modes: [{ id: 'kolay', stars: [2, 4, 5] }, { id: 'zor', stars: [1, 3, 5] }, { id: 'cift', stars: [2, 4, 5] }, { id: 'iki', stars: [1, 3, 5] }] });
 SPRITES.push('hokey');
 // Uzunluk birimi masanın enidir: u kendi kalemizden karşı kaleye, v bir kenardan ötekine 0–1.
 // speed diskin en yüksek hızı; bot robotun beklerken, hit vururken hızı, aim nişandaki yanılması, late diski kaç saniyede bir gördüğü, bank kenardan sektirme payı, both iki diskli oyun.
-const WINS = 5, PUCK = .062, MALLET = .092, MOUTH = .27, STEPS = 4;
+export const PUCK = .062, MALLET = .092, MOUTH = .27;
+const WINS = 5, STEPS = 4;
 const RULES = { kolay: { speed: 1.6, bot: .3, hit: .95, aim: .2, late: .4, bank: .15 }, zor: { speed: 2.5, bot: .5, hit: 1.6, aim: .16, late: .24, bank: .45 }, cift: { speed: 1.4, bot: .4, hit: .9, aim: .17, late: .35, bank: .3, both: true }, iki: { speed: 1.9 } };
 
 Object.assign(Game.prototype, {
   hockeyPlace() {
-    const { U, W, H } = this, tall = H > W, x0 = W * .05, y0 = tall ? U * .56 : H * .235, w = W * .9, h = (tall ? H * .9 : H * .865) - y0, S = tall ? Math.min(w, h / 1.25) : h, L = Math.min((tall ? h : w) / S, 1.95), X = tall ? W / 2 - S / 2 : W / 2 - S * L / 2, Y = tall ? y0 + (h - S * L) / 2 : y0;
-    return { S, L, tall, x: X, y: Y, w: tall ? S : S * L, h: tall ? S * L : S, at: (u, v) => tall ? { x: X + v * S, y: Y + (L - u) * S } : { x: X + u * S, y: Y + v * S }, from: (x, y) => tall ? { u: L - (y - Y) / S, v: (x - X) / S } : { u: (x - X) / S, v: (y - Y) / S }, chips: tall ? { x: W / 2, y: U * .44 } : { x: W * .44, y: H * .115 } };
+    const { U, W, H } = this, tall = H > W, slim = H > W * 1.45, y0 = tall ? U * (slim ? .56 : .48) : H * .235, w = W * (tall ? .85 : .78), h = H * (tall ? this.touch ? .855 : .80 : this.touch ? .865 : .80) - y0, S = tall ? Math.min(w, h / 1.25) : h, L = Math.min((tall ? h : w) / S, 1.95), X = tall ? W / 2 - S / 2 : W * .46 - S * L / 2, Y = tall ? y0 + (h - S * L) / 2 : y0;
+    const P = { S, L, tall, x: X, y: Y, w: tall ? S : S * L, h: tall ? S * L : S, at: (u, v) => tall ? { x: X + v * S, y: Y + (L - u) * S } : { x: X + u * S, y: Y + v * S }, from: (x, y) => tall ? { u: L - (y - Y) / S, v: (x - X) / S } : { u: (x - X) / S, v: (y - Y) / S }, chips: tall ? { x: W / 2, y: U * (slim ? .44 : .36), h: U * .07 } : { x: W * .44, y: H * .115 } }, scene = this.view?.scene;
+    // Üç boyutlu sahnede masanın noktaları kameranın gördüğü yerdedir.
+    if (scene?.see) { scene.build(P, W, H, !this.touch); P.at = (u, v) => scene.see(u, v); P.from = (X, Y) => scene.from(X, Y); } return P;
   },
   // Disk, golü yiyenin önüne konur.
   hockeyServe(p, side) { const { L } = this.hockeyPlace(); Object.assign(p, { u: L / 2 + (side ? .3 : -.3), v: .5, vu: 0, vv: 0, wait: .9, slow: 0, stay: 0, trail: [] }); },
@@ -81,9 +85,24 @@ Object.assign(Game.prototype, {
     return { u: L - .24, v: .5 + (p.v - .5) * .6 + B.off, cap: R.bot };
   },
   hockeyDraw(x) {
-    const Q = this.hockey_; if (!Q || this.over) return; const { U } = this, P = this.hockeyPlace(), { S, L, at } = P, lw = S * .012;
+    const Q = this.hockey_; if (!Q || this.over) return; const { U } = this, P = this.hockeyPlace(), { S, L, at } = P, lw = S * .012, scene = this.view?.scene, cam = !this.touch, now = performance.now(), dt = Math.min(.1, (now - (this.hockeyLast || now)) / 1000); this.hockeyLast = now;
     const line = (a, b) => { x.beginPath(); x.moveTo(a.x, a.y); x.lineTo(b.x, b.y); x.stroke(); }, dot = (p, r, c, s, w = lw) => { x.beginPath(); x.arc(p.x, p.y, r, 0, TAU); if (c) { x.fillStyle = c; x.fill(); } if (s) { x.strokeStyle = s; x.lineWidth = w; x.stroke(); } };
-    x.save(); x.lineCap = x.lineJoin = 'round'; const m = S * .035;
+    x.save(); x.lineCap = x.lineJoin = 'round';
+    if (scene) { const art = scene.render({ P, Q, W: this.W, H: this.H, cam, duo: this.mode.id === 'iki', t: this.clock, dt }); x.globalAlpha = cam ? .8 : 1; x.drawImage(art, 0, 0, this.W, this.H); x.globalAlpha = 1; } else this.hockeyFlat(x, { Q, P, line, dot, lw });
+    // Golü atılan taraf parlarken yazı çıkar; üstte iki tarafın gol sayısı durur.
+    for (const i of [0, 1]) {
+      const on = Q.glow[1 - i] > 0, w = U * .2, h = U * .115 * (on ? 1.12 : 1), cx = P.chips.x + (i ? 1 : -1) * U * .115, Y = P.chips.y, bot = i && this.mode.id !== 'iki', f = cx + (i ? 1 : -1) * w * .24; x.beginPath(); x.roundRect(cx - w / 2, Y - h / 2, w, h, h / 2); x.fillStyle = TEAM[i]; x.fill(); x.strokeStyle = on ? '#fff' : INK; x.lineWidth = U * .008; x.stroke();
+      const art = bot && sticker(Q.glow[0] > 0 ? 'robot-sevinc' : Q.glow[1] > 0 ? 'robot-uzgun' : 'robot-merhaba'); if (art) x.drawImage(art, f - h * .62, Y - h * .66, h * 1.24, h * 1.24); else if (bot) { x.strokeStyle = INK; x.lineWidth = U * .006; line({ x: f, y: Y - h * .3 }, { x: f, y: Y - h * .62 }); dot({ x: f, y: Y - h * .66 }, h * .09, '#ffcb2e', INK, U * .005); x.beginPath(); x.roundRect(f - h * .3, Y - h * .28, h * .6, h * .56, h * .12); x.fillStyle = '#fff'; x.fill(); x.stroke(); } else dot({ x: f, y: Y }, h * .32, '#ffe0b8', INK, U * .006);
+      if (!art) { for (const s of [-1, 1]) dot({ x: f + s * h * .12, y: Y - h * .05 }, h * .05, INK); x.strokeStyle = INK; x.lineWidth = U * .005; x.beginPath(); x.arc(f, Y + h * .04, h * .13, .3, Math.PI - .3); x.stroke(); }
+      x.font = `800 ${h * .8}px Rubik,system-ui,sans-serif`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillStyle = '#fff'; x.fillText(Q.wins[i], cx - (i ? 1 : -1) * w * .2, Y + h * .05);
+    }
+    const g = Math.max(...Q.glow); if (g > 0) { const c = at(L / 2, .5), t = T.goal; x.font = `800 ${Math.min(S * .24, P.w * .22)}px Rubik,system-ui,sans-serif`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.globalAlpha = Math.min(1, g * 3); x.strokeStyle = INK; x.lineWidth = S * .04; x.strokeText(t, c.x, c.y); x.fillStyle = '#ffcb2e'; x.fillText(t, c.x, c.y); }
+    x.restore();
+  },
+  // Sahne açılamazsa düz çizim.
+  hockeyFlat(x, { Q, P, line, dot, lw }) {
+    const { S, L, at } = P;
+    const m = S * .035;
     x.fillStyle = '#0005'; x.beginPath(); x.roundRect(P.x - m, P.y - m + S * .03, P.w + m * 2, P.h + m * 2, S * .09); x.fill();
     // Kamerada masa biraz saydamdır, oyuncu elini görür.
     x.globalAlpha = this.touch ? 1 : .8; x.fillStyle = '#f1f8ff'; x.beginPath(); x.roundRect(P.x, P.y, P.w, P.h, S * .06); x.fill(); x.globalAlpha = 1;
@@ -100,14 +119,5 @@ Object.assign(Game.prototype, {
       const a = at(p.u + p.vu, p.v + p.vv), l = Math.hypot(a.x - o.x, a.y - o.y) || 1, q = Math.min(1, l / S * 3) * r * .12; for (const s of [-1, 1]) { dot({ x: o.x + s * r * .27, y: o.y - r * .08 }, r * .23, '#fff'); dot({ x: o.x + s * r * .27 + (a.x - o.x) / l * q, y: o.y - r * .08 + (a.y - o.y) / l * q }, r * .12, INK); }
     }
     Q.mallets.forEach((o, i) => { const c = at(o.u, o.v), r = S * MALLET * (1 + .08 * o.hit); dot({ x: c.x, y: c.y + r * .16 }, r, '#0004'); dot(c, r * .95, TEAM[i], INK, r * .09); dot(c, r * .7, LIGHT[i] + '70'); dot({ x: c.x, y: c.y - r * .06 }, r * .46, TEAM[i], INK, r * .08); dot({ x: c.x - r * .14, y: c.y - r * .22 }, r * .13, '#ffffffc0'); });
-    // Golü atılan taraf parlarken yazı çıkar; üstte iki tarafın gol sayısı durur.
-    for (const i of [0, 1]) {
-      const on = Q.glow[1 - i] > 0, w = U * .2, h = U * .115 * (on ? 1.12 : 1), cx = P.chips.x + (i ? 1 : -1) * U * .115, Y = P.chips.y, bot = i && this.mode.id !== 'iki', f = cx + (i ? 1 : -1) * w * .24; x.beginPath(); x.roundRect(cx - w / 2, Y - h / 2, w, h, h / 2); x.fillStyle = TEAM[i]; x.fill(); x.strokeStyle = on ? '#fff' : INK; x.lineWidth = U * .008; x.stroke();
-      if (bot) { x.strokeStyle = INK; x.lineWidth = U * .006; line({ x: f, y: Y - h * .3 }, { x: f, y: Y - h * .62 }); dot({ x: f, y: Y - h * .66 }, h * .09, '#ffcb2e', INK, U * .005); x.beginPath(); x.roundRect(f - h * .3, Y - h * .28, h * .6, h * .56, h * .12); x.fillStyle = '#fff'; x.fill(); x.stroke(); } else dot({ x: f, y: Y }, h * .32, '#ffe0b8', INK, U * .006);
-      for (const s of [-1, 1]) dot({ x: f + s * h * .12, y: Y - h * .05 }, h * .05, INK); x.strokeStyle = INK; x.lineWidth = U * .005; x.beginPath(); x.arc(f, Y + h * .04, h * .13, .3, Math.PI - .3); x.stroke();
-      x.font = `800 ${h * .8}px Rubik,system-ui,sans-serif`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillStyle = '#fff'; x.fillText(Q.wins[i], cx - (i ? 1 : -1) * w * .2, Y + h * .05);
-    }
-    const g = Math.max(...Q.glow); if (g > 0) { const c = at(L / 2, .5), t = T.goal; x.font = `800 ${Math.min(S * .24, P.w * .22)}px Rubik,system-ui,sans-serif`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.globalAlpha = Math.min(1, g * 3); x.strokeStyle = INK; x.lineWidth = S * .04; x.strokeText(t, c.x, c.y); x.fillStyle = '#ffcb2e'; x.fillText(t, c.x, c.y); }
-    x.restore();
   },
 });
