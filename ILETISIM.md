@@ -6662,3 +6662,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - Kurallar değişmez. Taş döşeli bir bahçede maskot komutları gerçekten yürüyerek yapar; kayalar, dönen altın yıldız, gölge. Açılamazsa eski düz çizim sürer.
 - Dosyalar: yeni `src/engine/route3d.js`; `src/engine/route.js`, `tests/games.test.mjs`.
+
+### 2026-12-30 | Claude (site) | HUP-323 | Canlı dala alındı (e4b3dba) | Beş oyunun arka planı | PR 474
+
+- Element avı, Denklemi dengele, Katı sıvı gaz, Kaldıraç, Köprü mühendisi. Son sürümle 1436 kural testi ve derleme geçti, beşine de telefon boyutunda bakıldı. Gerçek telefonda denenmedi.
+- **Rapor:** Beş oyun daha gerçekçi arka planına kavuştu.
