@@ -57,7 +57,7 @@ export default {
     shareFail: 'Paylaşma ekranı açılamadı, video indirildi. Uygulamadan videoyu seçerek paylaşabilirsin.', saved: 'Video indirildi. İndirilenler klasöründe bulabilirsin.', savedIos: 'Tarayıcı sorarsa indirmeyi onayla. Video, Dosyalar uygulamasında İndirilenler klasörüne gider.', savePhotos: 'Fotoğraflar’a kaydet', photosHint: 'Açılan ekranda “Videoyu Kaydet”i seç, video Fotoğraflar’a gider.', savedApp: 'Video galeriye kaydedildi.', shareHint: 'Paylaş düğmesine bas. Açılan ekranda WhatsApp, Instagram ve telefonundaki diğer uygulamalar çıkar.', savedOpen: 'Video indirildi. {name} yeni sekmede açıldı, oradan İndirilenler klasöründeki videoyu seç.',
     adBreak: 'Örnek: oyunlar arasındaki tam ekran reklam burada görünecek', adGo: 'Devam et',
     handShow: 'Elini kameraya göster', handWait: 'Elini göster, oyun seni bekliyor', level: 'Seviye {n}', missed: 'Kaçtı', series: '{n} seri!',
-    record: 'Yeni rekor!', over: 'Oyun bitti', toStar: '{p} puan daha: {n} yıldız', allStars: 'Üç yıldızın üçü de senin', longest: 'En uzun seri {n}',
+    record: 'Yeni rekor!', over: 'Oyun bitti', noLives: 'Canın bitti!', toStar: '{p} puan daha: {n} yıldız', allStars: 'Üç yıldızın üçü de senin', longest: 'En uzun seri {n}',
     notes: ['Do', 'Re', 'Mi', 'Fa', 'Sol', 'La', 'Si'],
     // Kamerasız oynarken gösterilen kısa anlatım
     touch: {

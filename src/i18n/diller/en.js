@@ -55,7 +55,7 @@ export default {
     shareFail: 'The share screen could not be opened, so the video was downloaded. You can pick it from inside the app to share it.', saved: 'Video downloaded. You’ll find it in your Downloads folder.', savedIos: 'If the browser asks, allow the download. The video goes to the Downloads folder in the Files app.', savePhotos: 'Save to Photos', photosHint: 'Choose “Save Video” on the next screen and the video goes to Photos.', savedApp: 'Video saved to your gallery.', shareHint: 'Tap Share. WhatsApp, Instagram and the other apps on your phone appear on the next screen.', savedOpen: 'Video downloaded. {name} opened in a new tab. Choose the video from your Downloads folder there.',
     adBreak: 'Sample: the full-screen ad between games will appear here', adGo: 'Continue',
     handShow: 'Show your hand to the camera', handWait: 'Show your hand, the game is waiting', level: 'Level {n}', missed: 'Missed', series: '{n} in a row!',
-    record: 'New record!', over: 'Game over', toStar: '{p} more for star {n}', allStars: 'All three stars are yours', longest: 'Longest streak: {n}',
+    record: 'New record!', over: 'Game over', noLives: 'Out of lives!', toStar: '{p} more for star {n}', allStars: 'All three stars are yours', longest: 'Longest streak: {n}',
     notes: ['C', 'D', 'E', 'F', 'G', 'A', 'B'],
     // Kamerasız oynarken gösterilen kısa anlatım
     touch: {

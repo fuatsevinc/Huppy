@@ -5476,3 +5476,19 @@ test('mini golf: ekran dönünce oyun sürer, on dilde yazıları vardır', asyn
   const g = seeded(3, () => golfBot('klasik', 'dokun', { stop: g => g.golf_?.no > 1 })), t = g.turned(720, 1280, {}); assert.equal(t.golf_.no, g.golf_.no); assert.deepEqual(t.golf_.card, g.golf_.card); assert.equal(t.score, g.score);
   for (const l of LANGS) { const o = (await import(`../src/i18n/diller/${l}.js`)).default; assert.deepEqual(Object.keys(o.play.versions.golf), Object.keys(Golf.RULES), l); assert.ok(o.play.golfRush && o.play.golfCalm && o.play.golfAce && o.play.touch.golf && o.games.golf); }
 });
+
+// --- Can bitince oynayan sahne ---
+test('can bitince sonuçtan önce kısa sahne oynar, süre bitince ve kendi sahnesi olan oyunda oynamaz', async () => {
+  const end = (id, mode, lost) => { const g = new Game(id, 1280, 720, null, { touch: true, mode }); g.wait = 0; if (lost) { g.lives = 1; g.lose(); } else g.finish(); return g; };
+  for (const [id, mode] of [['slice', 'klasik'], ['aim', 'kolay'], ['ball', 'klasik'], ['simon']]) {
+    const g = end(id, mode, true); assert.ok(g.over, id); assert.ok(g.endAt > g.clock + 2, `${id}: sonuç sahneden sonra gelir`); const seen = []; g.fallen = () => seen.push('sahne'); g.result = () => seen.push('sonuç');
+    const x = new Proxy({}, { get: (_, k) => k === 'measureText' ? () => ({ width: 9 }) : /Gradient/.test(String(k)) ? () => ({ addColorStop() {} }) : () => {}, set: () => true }); g[id + 'Draw'] = null; g.items = []; g.draw(x, 1 / 60); for (let i = 0; i < 200; i++) g.update(1 / 60, []); g.draw(x, 1 / 60); assert.deepEqual(seen, ['sahne', 'sonuç'], id);
+    const t = end(id, mode, true).turned(720, 1280, {}); assert.ok(t.fell != null && t.endAt > t.clock, `${id}: ekran dönünce sahne sürer`);
+  }
+  assert.equal(end('pop', 'klasik', false).fell, null, 'süre bitince can sahnesi yok'); for (const g of GAMES.filter(g => g.ownEnd)) assert.equal(end(g.id, g.modes[0].id, true).fell, null, g.id); assert.ok(GAMES.some(g => g.ownEnd));
+  for (const l of LANGS) assert.ok((await import(`../src/i18n/diller/${l}.js`)).default.play.noLives, l);
+});
+test('can sahnesi hatasız çizilir ve resmi önceden yüklenir', () => {
+  const g = new Game('slice', 720, 1280, null, { touch: true, mode: 'klasik' }), calls = [], x = new Proxy({ globalAlpha: 1 }, { get: (o, k) => k in o ? o[k] : /Gradient/.test(String(k)) ? () => ({ addColorStop() {} }) : (...a) => { for (const v of a) if (typeof v === 'number') assert.ok(Number.isFinite(v), String(k)); calls.push(k); }, set: (o, k, v) => { o[k] = v; if (k === 'globalAlpha') assert.ok(v >= 0 && v <= 1.0001, `saydamlık ${v}`); return true; } }); g.wait = 0; g.lives = 1; g.lose();
+  for (let i = 0; i < 170; i++) { g.clock = g.fell + i / 60; g.fallen(x, () => calls.push('yazı')); } assert.ok(calls.includes('yazı')); assert.ok(artOf('slice').includes('robot-uzgun') && artOf('aim').includes('robot-uzgun')); assert.ok(!artOf('gears').includes('robot-uzgun'));
+});

@@ -55,7 +55,7 @@ export default {
     shareFail: 'Non è stato possibile aprire la condivisione, il video è stato scaricato. Puoi sceglierlo dall’app per condividerlo.', saved: 'Video scaricato. Lo trovi nella cartella Download.', savedIos: 'Se il browser lo chiede, consenti il download. Il video va nella cartella Download dell’app File.', savePhotos: 'Salva in Foto', photosHint: 'Scegli “Salva video” nella schermata successiva e il video va in Foto.', savedApp: 'Video salvato nella galleria.', shareHint: 'Tocca Condividi. Nella schermata successiva trovi WhatsApp, Instagram e le altre app del telefono.', savedOpen: 'Video scaricato. {name} si è aperto in una nuova scheda. Scegli lì il video dalla cartella Download.',
     adBreak: 'Esempio: qui apparirà l’annuncio a schermo intero tra un gioco e l’altro', adGo: 'Continua',
     handShow: 'Mostra la mano alla fotocamera', handWait: 'Mostra la mano, il gioco ti aspetta', level: 'Livello {n}', missed: 'Mancato', series: '{n} di fila!',
-    record: 'Nuovo record!', over: 'Partita finita', toStar: 'Ancora {p} per la stella {n}', allStars: 'Tutte e tre le stelle sono tue', longest: 'Serie più lunga: {n}',
+    record: 'Nuovo record!', over: 'Partita finita', noLives: 'Vite finite!', toStar: 'Ancora {p} per la stella {n}', allStars: 'Tutte e tre le stelle sono tue', longest: 'Serie più lunga: {n}',
     notes: ['Do', 'Re', 'Mi', 'Fa', 'Sol', 'La', 'Si'],
     // Kamerasız oynarken gösterilen kısa anlatım
     touch: {
