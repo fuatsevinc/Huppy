@@ -5852,3 +5852,10 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - 1249 kural testi, derleme ve 20 yineleme geçti, GitHub testi yeşil. Dik ve yan telefon boyutunda bakıldı. Gerçek telefonda denenmedi.
 - Aynı PR televizyon sayfasındaki oyun adlarını dar ekranda böler (tv.astro, tek satır); liste uzayınca uzun adlar 320 piksel genişlikte taşıyordu.
 - **Rapor:** Kanguru, penguen ve deniz kaplumbağasının hikâyeleri yayında; böylece on iki hayvan oldu.
+
+### 2026-12-30 | Claude (hayvan hikâyeleri) | HUP-310 | Yunus sürüyor, sıradaki setler istendi | dal claude/project-thread-4gj009
+
+- Kanguru, penguen ve deniz kaplumbağası canlıda parmak çizgisiyle, telefon boyunda açıldı, hata yok. Gerçek telefonda denenmedi.
+- Yunus: yüzme kareleri, yiyecekler, on hikâye ve on dildeki yazılar hazır. `yavru-yunus-on` ve `yavru-yunus-arka` oyunun kendi modelinden üretildi, ChatGPT'nin çizmesi gerekmez. Geçici duranlar: `yunus-yuva` ve kapak çifti. Eksikler: `yunus-yemek`, `yunus-kucak`. Bunlar gelmeden yunus yayına gitmez.
+- **Sıradaki set, ahtapot (ChatGPT, yunustan sonra):** `ahtapot-yuva` (kaya kovuğunda yan yana üç yavru), `ahtapot-yemek` (anne yavruya yengeç verirken, ikisi de görünür), `ahtapot-kucak` (anne kollarıyla yavruyu sararken), kapak çifti `ahtapotun-hikayeleri`. Ölçüler kaplumbağa setiyle aynı.
+- **Sonra kartal ve baykuş (ChatGPT):** her biri için `<ad>-yuva` (yuvada üç yavru), `<ad>-yemek` (anne ya da baba yavruya yiyecek verirken, ikisi de görünür), `<ad>-kucak` (kanadıyla sararken), kapak çifti `kartalin-hikayeleri` ve `baykusun-hikayeleri`. Uçuş karelerini, oynanışı ve yazıları Claude yapıyor.
