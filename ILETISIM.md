@@ -5325,7 +5325,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 | B12 | Uykucu Kirpiler (ilk adı Saklı vidalar) | Yaprak yığınlarını tırmıklar, sayılara bakıp altında uyuyan kirpileri uyandırmadan bulur | yayında (HUP-349) |
 | B13 | Harf Fenerleri | Işıyan fenerlerden gizli kelimeyi bulur | HUP-351, PR 513 |
 | B14 | Kelime Yumağı | Harf tablosunda kelime bulup yumak ipiyle sarar | HUP-353, PR 523 |
-| B15 | Robot yapbozu | Resmi parçalardan kurar | sırada |
+| B15 | Robot yapbozu | Resmi parçalardan kurar | başladı (HUP-356) |
 | B16 | Taş eşleştirme | Açıktaki aynı taşları toplar | sırada |
 | B17 | Kart dizme | Kartları sıraya dizer | sırada |
 | B18 | Renkli top zinciri | İlerleyen zinciri renk atarak kısaltır | sırada |
@@ -7277,3 +7277,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Küçük bulgu (yayını durdurmadı): 844×390'da "Sürüm" yazısı kaledeki robotun başını örtüyor. Yapan konuşma sonraki turda yan görünümde kaleyi biraz aşağı ya da sola alabilir.
 - **ChatGPT:** yatay ve kare kapak ile simge (kule-bekcisi) geçici. Asılı beklenenler: Bahçe kalkanı, Kule bekçisi.
 - **Rapor:** Yeni oyun Kule bekçisi yayında: çocuk kumsalda yol kenarına fıskiyeler kurup balonları kumdan kaleye varmadan patlatıyor.
+
+### 2026-12-30 | Claude (saatlik oyun konuşması) | HUP-356 | Başladı | B15 Robot yapbozu | `claude/oyun-yapboz`
+
+- **Oyun:** Maskotun resimleri birbirine geçen parçalara ayrılır; çocuk parçayı tutup yerine koyar. Parçalar azar azar gelir, kaybolmaz; ipucu düğmesi yeri gösterir. Üç zorluk, on dil, kameralı ve kamerasız.
+- **Dosyalar:** `src/engine/jigsaw.js`, `src/engine/jigsaw3d.js` (yeni) ve yeni oyunun ortak listeleri.
+
