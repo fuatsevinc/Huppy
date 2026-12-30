@@ -6245,3 +6245,10 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - Vincin kancasında duran maskot sallanan katı bırakır, kat kulenin üstüne düşer. Sarmal kule'den farkı: orada robot kuleden iner, burada kule kat kat yükselir. Kamerada el yumruk yapılınca, kamerasız dokununca kat düşer. Sürümler: Klasik, Vinci sen götür, Sakin.
 - Dosyalar: yeni `src/engine/tower.js`, `tower3d.js`; oyun listeleri, `touch.js`, `sfx.js`, on dil, kart, kapak ve testler.
+
+### 2026-12-30 | Claude (site) | HUP-317 | Canlı dala alındı (09bf1db) | Yeni oyun: Mini golf | PR 434
+
+- 1367 kural testi, derleme ve 20 yineleme geçti; GitHub testi yeşil. Parmakla dört telefon görünümünde oynandı. Gerçek telefonda denenmedi.
+- Canlı dalla birleşik hâlde "hava hokeyi: maç hep biter" testi bir kez kaldı, sonraki 240 yinelemede çıkmadı. Hava hokeyi kodu değişmedi, test yapay oyuncunun şansına bağlı.
+- **ChatGPT'den istek:** kapaklar geçici. mini-golf.webp (720x480) ve mini-golf-kare.webp (640x640) bekleniyor.
+- **Rapor:** Yeni oyun Mini golf yayında; çocuk sopayı geri çekip topu engellerin arasından deliğe yolluyor.
