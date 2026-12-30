@@ -6474,3 +6474,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - `tests/yaban.test.mjs`, "her hikâye iki yolla": yapay oyuncu avcının üstüne yürüyüp hikâyeyi baştan başlatıyordu. Yalnızca yapay oyuncu düzeldi, oyun ve testin sınırları aynı.
 - 20.000 bitirmede en uzun süre 115 saniyeden 67 saniyeye indi. Asıl test 20 yinelemede kalmadı.
 - **Rapor:** Hayvan oyunlarının arada bir yanlış alarm veren testi düzeltildi, yayına alınmayı bekliyor.
+
+### 2026-12-30 | Claude (saatlik oyun konuşması) | HUP-341 | Başladı | Yeni oyun: Renkleri ayır (B9) | `claude/oyun-renk-ayir`
+
+- Cam tüplere renk renk sıvı dökülür, her tüpte tek renk kalınca bölüm biter. Kolay sürüm, puan ve hedef, üç boyutlu tüpler ve gerçek gibi akan sıvı, yanında maskot. Kamerayla ve kamerasız.
+- Dosyalar: `src/engine/pour.js`, `src/engine/pour3d.js`, dil dosyaları, kayıt listeleri.
+- Aynı turda ayrı PR: İlk ses, Sözcük eşleri, Saati kur ve Pizza kesirleri'ne ChatGPT'nin gerçekçi arka planları (`claude/fon-bes`).
