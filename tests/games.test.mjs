@@ -39,6 +39,7 @@ import { FLIGHTS, FLOOR, TOP, newGap } from '../src/engine/copter.js';
 import * as Isles from '../src/engine/isles.js';
 import * as Hedge from '../src/engine/hedge.js';
 import * as Strider from '../src/engine/strider.js';
+import * as Racer from '../src/engine/racer.js';
 import { BIRDS, Land, project } from '../src/engine/flight.js';
 import { codeOf as depotCode, DEPOT, FIRST as FIRST_DEPOT, GOODS, newOrder as depotOrder } from '../src/engine/depot.js';
 import { keyOf as chessKey, legal as chessLegal, make as chessMake, robotMove as chessRobot, start as chessStart, verdict as chessEnd } from '../src/engine/chess-rules.js';
@@ -4948,4 +4949,35 @@ test('bulut adaları: böceğin üstüne basmak puan, yandan değmek can götür
 test('bulut adaları: ekran dönünce bölüm sürer, on dilde sürüm yazıları var', async () => {
   const { g } = isleBot('klasik', 'tuş', { secs: 12 }), t = g.turned(720, 1280, {}); assert.equal(t.isles_.x, g.isles_.x); assert.equal(t.score, g.score);
   for (const l of LANGS) { const o = (await import(`../src/i18n/diller/${l}.js`)).default; assert.deepEqual(Object.keys(o.play.versions.isles), Object.keys(ISLE_RULES), l); assert.ok(o.play.islesHunt && o.play.islesCalm && o.play.touch.isles && o.games.isles); }
+});
+
+// Robot rallisi: err oyuncunun direksiyon hatası, by oynama biçimi. Yapay oyuncu virajı görür, orta çizgide kalmaya çalışır.
+const racerBot = (mode, by = 'tekerlek', { W = 1280, H = 720, err = .8, idle = false, secs = 700, stop = () => false } = {}) => {
+  const g = new Game('racer', W, H, null, { touch: by !== 'el', mode }), t = new Touch(), h = { id: 1, hs: 90, l: Array.from({ length: 21 }, () => ({ x: W / 2, y: H * .55 })), c: { x: W / 2, y: H * .55 } }; g.wait = 0; let e = 0, wide = 0; const key = (k, on) => t.key(k, on, g); g.places = [];
+  for (let i = 0; i < secs * 60 && !g.over && !stop(g); i++) {
+    const Q = g.racer_; let w = 0; if (Q && !idle) { const me = Q.cars[0], k = Racer.where(Q.M, me.s + 4.5).k; if (Math.random() < .03) e = (Math.random() - .5) * err; w = Math.max(-1, Math.min(1, -me.x * .25 - k * me.v * me.v * .2 / 10.5 + e)); if (Math.abs(me.x) > Racer.HALF) wide++; if (Q.end && Q !== g.seen) { g.seen = Q; g.places.push(Q.place); } }
+    if (by === 'tekerlek') { g.racerWheel = w; g.update(1 / 60, []); } else if (by === 'el') { h.c.x = W / 2 + w * Math.min(W, H * 1.2) * .26; for (const p of h.l) p.x = h.c.x; g.update(1 / 60, [h]); } else { key('ArrowLeft', w < -.35); key('ArrowRight', w > .35); g.update(1 / 60, t.hands(g, 1 / 60)); }
+  }
+  g.wide = wide / 60; return g;
+};
+test('robot rallisi: üç pist kapanır, kendine yaklaşmaz, virajlar dönülebilir', () => {
+  for (const T of Racer.TRACKS) { const M = Racer.measure(T.points); assert.ok(M.len > 400 && M.len < 900, M.len); assert.ok(Math.max(...M.pts.map(p => Math.abs(p.k))) < 1 / 9, 'çok keskin viraj'); for (let i = 0; i < M.N; i += 3) for (let j = i + 40; j < M.N - Math.max(0, 40 - i); j += 3) assert.ok(Math.hypot(M.pts[i].x - M.pts[j].x, M.pts[i].z - M.pts[j].z) > Racer.WALL * 2 + 6); const a = Racer.where(M, 0, 1), b = Racer.where(M, M.len, 1); assert.ok(Math.hypot(a.x - b.x, a.z - b.z) < .01); for (const [u, x] of [...T.gates, ...T.pils]) assert.ok(u >= 0 && u < 1 && Math.abs(x) < Racer.HALF - 1); }
+});
+test('robot rallisi: iyi süren çoğunlukla kazanır, kötü süren de bitirir, hiç dönmeyen sonuncu olur', () => {
+  let won = 0; for (const s of [3, 14, 25]) { const g = seeded(s, () => racerBot('klasik', 'tekerlek', { err: .4 })); assert.ok(g.over); assert.equal(g.places.length, 3); won += g.places.filter(p => p === 1).length; assert.ok(g.score >= g.stars[1], `${s}: ${g.score}`); assert.ok(g.t < 260, g.t); } assert.ok(won >= 5, `${won} / 9`);
+  const weak = seeded(8, () => racerBot('klasik', 'tekerlek', { err: 3 })); assert.ok(weak.over && weak.score >= weak.stars[0], weak.score); const none = seeded(9, () => racerBot('klasik', 'tekerlek', { idle: true })); assert.ok(none.over, 'dönmeyenin de yarışı biter'); assert.deepEqual(none.racer_.place, 4); assert.ok(none.t < 330, none.t); assert.ok(none.score < none.stars[1]);
+});
+test('robot rallisi: elle, dokunuşla ve ok tuşlarıyla her sürüm biter, sayılar bozulmaz', () => {
+  let s = 21; for (const by of ['el', 'tuş']) for (const [W, H] of [[1280, 720], [720, 1280]]) for (const mode of Object.keys(Racer.RULES)) { const g = seeded(s++, () => racerBot(mode, by, { W, H, err: .5 })); assert.ok(g.over, `${mode} ${by}`); assert.ok(g.score >= g.stars[0], `${mode} ${by} ${W}: ${g.score}`); for (const c of g.racer_.cars) for (const k of ['s', 'x', 'v', 'vx', 'yaw']) assert.ok(Number.isFinite(c[k]), k); assert.ok(g.wide < g.t * .3, `${mode} ${by}: ${g.wide} sn yol dışında`); }
+  const g = new Game('racer', 800, 600, null, { touch: true, mode: 'klasik' }), t = new Touch(); g.wait = 0; g.update(1 / 60, []); t.press(1, 760, 300); t.hands(g, 1 / 60); assert.equal(g.racerWheel, 1); t.move(1, 40, 300); t.hands(g, 1 / 60); assert.equal(g.racerWheel, -1); t.release(1); t.hands(g, 1 / 60); t.hands(g, 1 / 60); assert.equal(g.racerWheel, 0);
+});
+test('robot rallisi: sakin sürümde hiç dönmeyen de yolda kalır', () => { const g = seeded(5, () => racerBot('sakin', 'tekerlek', { idle: true })); assert.ok(g.over); assert.ok(g.wide < 2, g.wide); assert.ok(g.score >= g.stars[1]); });
+test('robot rallisi: hız kapısı hızlandırır, çimen yavaşlatır, pil sayılır', () => {
+  const make = x => { const g = new Game('racer', 1280, 720, null, { touch: true, mode: 'klasik' }); g.wait = 0; g.update(1 / 60, []); const Q = g.racer_; Q.cars.slice(1).forEach((c, i) => { c.s = 200 + i * 9; }); Object.assign(Q.cars[0], { s: Q.gates[0].s - 4, x, v: 26 }); return { g, Q, me: Q.cars[0] }; }, run = (o, n) => { while (n--) { o.me.x = o.x0; o.me.vx = 0; o.g.update(1 / 60, []); } };
+  const a = make(0); a.x0 = a.Q.gates[0].x; run(a, 40); assert.ok(a.me.boost > 0 && a.me.v > 29, a.me.v); assert.equal(a.g.score, 1); const b = make(0); b.x0 = Racer.HALF + 1.2; run(b, 90); assert.ok(b.me.v < 17 && b.me.off, b.me.v); assert.equal(b.g.score, 0);
+  const c = make(0); c.Q.gates = []; const p = c.Q.pils[0]; c.me.s = p.s - 3; c.x0 = p.x; run(c, 50); assert.equal(c.Q.got, 4); assert.equal(c.g.score, 1);
+});
+test('robot rallisi: ekran dönünce yarış sürer, on dilde yazıları vardır', async () => {
+  const g = seeded(3, () => racerBot('klasik', 'tekerlek', { stop: g => g.t > 20 })), t = g.turned(720, 1280, {}); assert.equal(t.racer_.cars[0].s, g.racer_.cars[0].s); assert.equal(t.score, g.score);
+  for (const l of LANGS) { const o = (await import(`../src/i18n/diller/${l}.js`)).default; assert.deepEqual(Object.keys(o.play.versions.racer), Object.keys(Racer.RULES), l); assert.ok(o.play.racerRush && o.play.racerCalm && o.play.touch.racer && o.games.racer); }
 });
