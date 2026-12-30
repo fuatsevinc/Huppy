@@ -34,6 +34,7 @@ import { legal as damaLegal, play as damaPlay, robotTurn as damaRobot, RULES as 
 import { CONVOY, CRATES } from '../src/engine/snake.js';
 import { FOUR, lines as fourLines, open as fourOpen, robotDrop, rowOf as fourRow, winner as fourWinner, wins as fourWins } from '../src/engine/four.js';
 import { FULL as SUDOKU_FULL, SUDOKU, FIRST as SUDOKU_FIRST, AGAIN as SUDOKU_AGAIN, clash as sudokuClash, fits as sudokuFits, groups as sudokuGroups, next as sudokuNext, puzzle as sudokuPuzzle, solve as sudokuSolve } from '../src/engine/sudoku.js';
+import { BLOCKS, PIECES, allFit, best as bestBlock, deal as dealBlocks, fullLines, garden as blockGarden, linesOf, places as blockPlaces, reward as blockReward, worth as blockWorth } from '../src/engine/blocks.js';
 import { HARVEST, STAR as HARVEST_STAR, deal as dealCrop, groups as cropGroups, moves as cropMoves, works as cropWorks } from '../src/engine/harvest.js';
 import { CUBES, DIRS as CUBE_DIRS, slide as slideCubes, stuck as cubesStuck } from '../src/engine/cubes.js';
 import { COURSE as RACE, newRow as runRow, RUNS } from '../src/engine/runner.js';
@@ -5350,4 +5351,49 @@ test('robot bovling: kısa dokunuş bir top atar, basılı kalan parmak yeniden 
 test('robot bovling: ekran dönünce oyun sürer, on dilde yazıları vardır', async () => {
   const g = seeded(3, () => bowlBot('klasik', 'dokun', { stop: g => g.t > 9 })), t = g.turned(720, 1280, {}); assert.deepEqual(t.bowling_.rolls, g.bowling_.rolls); assert.equal(t.score, g.score);
   for (const l of LANGS) { const o = (await import(`../src/i18n/diller/${l}.js`)).default; assert.deepEqual(Object.keys(o.play.versions.bowling), Object.keys(Bowl.RULES), l); assert.ok(o.play.bowlingRush && o.play.bowlingCalm && o.play.bowlingStrike && o.play.bowlingSpare && o.play.touch.bowling && o.games.bowling); }
+});
+
+// --- Blok Bahçesi ---
+const blocksGame = (mode, W = 1280, H = 720, touch = true) => { const g = new Game('blocks', W, H, null, { touch, mode }), t = new Touch(), step = (n = 1, hands) => { while (n--) g.update(1 / 60, hands || (touch ? t.hands(g, 1 / 60) : [])); }, tap = p => { t.press(9, p.x, p.y); step(2); t.release(9); step(3); }; g.wait = 0; g.met = true; step(2); return { g, t, Q: () => g.blocks_, step, tap }; };
+const blockDrop = (g, m, q) => { const { n } = g.blocks_.L, a = g.blocksAt(q.r * n + q.c), b = g.blocksAt((q.r + m.h - 1) * n + q.c + m.w - 1); return { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 + g.blocksLift(m, g.blocksPlace()) }; };
+
+test('blok bahçesi: biçimler tekrarsızdır, verilen üç parça her zaman bir sırayla sığar', () => {
+  assert.equal(new Set(PIECES.flat().map(p => p.cells.join('|'))).size, PIECES.flat().length); for (const p of PIECES.flat()) assert.ok(p.cells.every(([y, x]) => y < p.h && x < p.w)); assert.deepEqual([1, 2, 3].map(blockWorth), [4, 12, 24]); assert.deepEqual([0, 2, 9].map(blockReward), [30, 20, 10]); assert.equal(linesOf(8).length, 16);
+  for (const [mode, L] of Object.entries(BLOCKS)) for (let s = 1; s < 25; s++) seeded(s, () => { const B = Array.from({ length: L.n * L.n }, () => Math.random() < .4 ? 1 : 0); for (const l of fullLines(B, L.n)) B[l[0]] = 0; const three = dealBlocks(B, mode); assert.equal(three.length, 3); assert.ok(allFit(B, L.n, three, { v: 1e5 }), `${mode} ${s}`); });
+  for (let s = 1; s < 25; s++) seeded(s, () => { for (const k of BLOCKS.pil.pils) { const { B, pil } = blockGarden(8, k); assert.equal(pil.size, k); assert.ok([...pil].every(i => B[i])); assert.equal(fullLines(B, 8).length, 0); } });
+});
+
+test('blok bahçesi: dokunarak, sürükleyerek ve klavyeyle konur, dolu yere oturmaz, tutulan parçanın yeri yanar', () => {
+  for (const [W, H] of [[1280, 720], [768, 1024], [640, 1280]]) for (const mode of Object.keys(BLOCKS)) seeded(W + mode.length, () => {
+    const { g, t, Q, step, tap } = blocksGame(mode, W, H), n = Q().L.n, name = `${mode} ${W}`; Q().B.fill(0); Q().pil.clear(); let m = Q().hand[0], q = blockPlaces(Q().B, n, m).at(-1); tap(g.blocksHome(0)); assert.equal(g.chosen, m, name); assert.equal(g.blocksWord(), ORGAN_T.blocksWords[12]); assert.deepEqual([...Q().fits].sort((a, b) => a - b), [...Q().B.keys()].filter(i => blockPlaces(Q().B, n, m).some(p => p.at.includes(i)))); tap(g.blocksAt(q.at[0])); assert.equal(Q().B[q.at[0]], m.c + 1, name); assert.equal(Q().B.filter(v => v).length, m.cells.length, name); assert.equal(g.chosen, null);
+    Q().B.fill(0); m = Q().hand[1]; q = blockPlaces(Q().B, n, m)[0]; const h = g.blocksHome(1), p = blockDrop(g, m, q); step(40); t.press(3, h.x, h.y); step(3); t.move(3, (h.x + p.x) / 2, (h.y + p.y) / 2); step(3); t.move(3, p.x, p.y); step(20); assert.deepEqual(Q().over_?.at, q.at, name); t.release(3); step(2); assert.ok(q.at.every(i => Q().B[i] === m.c + 1), name);
+    Q().B.fill(0); Q().B[n + 1] = 1; m = Q().hand[2]; t.key('3', true, g); step(2); t.key('3', false, g); step(2); assert.equal(g.chosen, m, name); tap(g.blocksAt(n + 1)); assert.equal(m.gone, undefined); assert.equal(g.chosen, m); assert.equal(g.blocksWord(), ORGAN_T.blocksWords[4]); q = blockPlaces(Q().B, n, m).at(-1); tap(g.blocksAt(q.at[0])); assert.equal(m.gone, true, name); assert.equal(Q().hand.filter(k => !k.gone).length, 3, 'üçü bitince yenileri gelir');
+  });
+});
+
+test('blok bahçesi: dolan sıralar kalkar, birlikte dolanlar daha çok kazandırır, piller toplanır', () => {
+  const { g, Q } = blocksGame('sakin'), one = { ...PIECES[0][0], slot: 0, c: 0 }; Q().B.fill(0); for (let i = 1; i < 8; i++) Q().B[i] = Q().B[i * 8] = 2; Q().B[63] = 3; g.blocksPut(one, blockPlaces(Q().B, 8, one).find(q => q.at[0] === 0)); assert.equal(g.score, 12); assert.equal(Q().count, 2); assert.deepEqual(Q().B.flatMap((v, i) => v ? [i] : []), [63]); assert.equal(g.blocksWord(), ORGAN_T.blocksWords[3].replace('{n}', 2));
+  const p = blocksGame('pil'), P = p.Q(); P.B.fill(0); P.pil = new Set([2, 60]); P.B[60] = 1; for (let i = 1; i < 8; i++) P.B[i] = 2; p.g.blocksPut(one, blockPlaces(P.B, 8, one).find(q => q.at[0] === 0)); assert.equal(P.count, 1); assert.equal(p.g.score, 6); assert.deepEqual([...P.pil], [60]);
+});
+
+test('blok bahçesi: yer kalmazsa robot açar ve piller kalır, yalnızca klasikte oyun biter', () => {
+  const full = (Q, n) => { Q.B = Array.from({ length: n * n }, (_, i) => (i % n + (i / n | 0)) % n ? 1 : 0); Q.hand = Q.hand.map(m => ({ ...m, ...PIECES[4][0] })); };
+  for (const mode of ['minik', 'sakin', 'pil']) { const { g, Q, step } = blocksGame(mode), n = Q().L.n; full(Q(), n); if (mode === 'pil') { Q().pil = new Set([1, 9]); } const pil = [...Q().pil], score = g.score; g.blocksCheck(); assert.equal(Q().phase, 'yer'); assert.equal(g.blocksWord(), ORGAN_T.blocksWords[5]); for (let i = 0; i < 1200 && (Q().phase !== 'oyna'); i++) step(); assert.equal(Q().phase, 'oyna', mode); assert.ok(Q().helps > 0); assert.ok(g.blocksHand().some(m => blockPlaces(Q().B, n, m).length)); assert.ok(pil.every(i => Q().B[i] && Q().pil.has(i))); assert.equal(g.score, score); assert.equal(g.over, false); }
+  const { g, Q, step } = blocksGame('klasik'); full(Q(), 8); g.blocksCheck(); assert.equal(Q().phase, 'son'); assert.equal(g.blocksWord(), ORGAN_T.blocksWords[6]); step(160); assert.ok(g.over);
+});
+
+test('blok bahçesi: hedef dolunca oyun biter, dikkatli oynayan rasgele koyandan çok yıldız alır, bekleyene yer parlar', () => {
+  const play = (mode, good) => { const { g, Q, step } = blocksGame(mode); for (let k = 0; k < 3000 && !g.over; k++) { if (Q().phase !== 'oyna') { step(10); continue; } const hand = g.blocksHand(), all = good ? null : hand.flatMap(p => blockPlaces(Q().B, Q().L.n, p).map(q => ({ p, ...q }))), b = good ? bestBlock(Q().B, Q().L.n, hand) : all[Math.random() * all.length | 0]; g.blocksPut(b.p, b); step(2); } return g; };
+  const mid = a => a.sort((x, y) => x - y)[a.length >> 1]; for (const mode of Object.keys(BLOCKS)) { const run = good => mid(Array.from({ length: 9 }, (_, s) => seeded(s + 1, () => { const g = play(mode, good); assert.ok(g.over, mode); assert.ok(good || mode === 'klasik' || g.score >= g.stars[0], `${mode} ${g.score}`); return g.score; }))), a = run(true), b = run(false), { stars } = blocksGame(mode).g; assert.ok(a >= stars[1], `${mode} ${a}`); assert.ok(b < stars[2] + 12 && (mode === 'minik' || a > b), `${mode} ${a} ${b}`); }
+  const { g, Q, step } = blocksGame('minik'); step(60 * 9); const { m, at } = Q().tip; assert.ok(at.every(i => !Q().B[i]) && Q().hand.includes(m)); assert.equal(g.blocksWord(), ORGAN_T.blocksWords[10]); g.blocksPut(m, { at }); assert.equal(Q().tip, null);
+});
+
+test('blok bahçesi: kamerada çimdikle taşınır, kaybolan el parça almaz', () => {
+  for (const [W, H] of [[1280, 720], [640, 1280]]) seeded(4, () => { const { g, Q, step } = blocksGame('minik', W, H, false), hs = 90, hand = (p, shut, lost = false) => { const l = Array.from({ length: 21 }, () => ({ x: p.x, y: p.y + hs, z: 0 })); l[8] = { x: p.x, y: p.y, z: 0 }; l[0] = { x: p.x, y: p.y + hs * 1.7, z: 0 }; l[9] = { x: p.x, y: p.y + hs * .7, z: 0 }; l[4] = { x: p.x + (shut ? 4 : hs * .9), y: p.y, z: 0 }; return [{ id: 1, lost, hs, l, c: { x: p.x, y: p.y + hs * .6 }, pc: { x: p.x, y: p.y + hs * .6 } }]; }, m = Q().hand[0], q = blockPlaces(Q().B, 5, m)[0], a = g.blocksHome(0), b = blockDrop(g, m, q);
+    step(60, hand(a, false, true)); assert.equal(g.grips.size, 0); step(8, hand(a, false)); step(12, hand(a, true)); assert.equal(g.grips.size, 1); for (let k = 1; k <= 20; k++) step(1, hand({ x: a.x + (b.x - a.x) * k / 20, y: a.y + (b.y - a.y) * k / 20 }, true)); step(20, hand(b, true)); assert.deepEqual(Q().over_?.at, q.at); step(30, hand(b, false)); assert.equal(m.gone, true, `${W}`); assert.ok(q.at.every(i => Q().B[i])); });
+});
+
+test('blok bahçesi: her ekrana sığar, on dilin yazıları tamdır', async () => {
+  for (const touch of [true, false]) for (const mode of Object.keys(BLOCKS)) for (const [W, H] of [[1280, 720], [1280, 590], [960, 720], [640, 1280], [720, 1280], [640, 960], [768, 1024]]) { const { g } = blocksGame(mode, W, H, touch), P = g.blocksPlace(), T = P.tray, low = T.y + T.g / 2, name = `${mode} ${W}x${H} ${touch}`; assert.ok(P.x > 0 && P.x + P.w < W && T.x - 1.5 * T.g > 0 && T.x + 1.5 * T.g < W, name); assert.ok(low < (touch ? H : W > H ? H * .9 : H - g.U * .2), name + low); if (W > H) assert.ok(T.x - 1.5 * T.g > P.x + P.w, name); else assert.ok(T.y - T.g / 2 > P.y + P.w, name); assert.ok(P.w > g.U * .44, name); }
+  for (const l of LANGS) { const o = (await import(`../src/i18n/diller/${l}.js`)).default; assert.equal(new Set(o.play.blocksWords).size, 13, l); assert.ok(o.play.blocksWords[3].includes('{n}'), l); assert.deepEqual(Object.keys(o.play.versions.blocks), Object.keys(BLOCKS), l); }
 });
