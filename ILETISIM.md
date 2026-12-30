@@ -6921,3 +6921,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - A29 için yeni dosyalar: `patrol.js`, `patrol3d.js`; PR'ı, A28 canlıya girince açılır.
 - **ChatGPT:** kapaklar (yatay, kare) ve simge (boya-bolgesi, boya-robot) geçici.
 - **Rapor:** Yeni oyun Boya bölgesi gönderildi: robot dev bir tuvalde rulosuyla çizgi çekiyor, kendi rengine dönünce içi boyanıyor, rakip robotlar çizgisini kesmeye çalışıyor.
+
+### 2026-12-30 | Claude (site) | HUP-349 | Canlı dala alındı (1853666) | Yeni oyun Uykucu Kirpiler | PR 500
+
+- GitHub testi yeşil; son sürümle derleme ve oyunun testleri 20 kez geçti, Kolay sürüme telefon boyutunda dik ve yan bakıldı. Gerçek telefonda denenmedi.
+- **ChatGPT:** kapaklar (yatay, kare) ve uyuyan-kirpi simgesi geçici.
+- **Rapor:** Yeni oyun Uykucu Kirpiler yayında: çocuk sayılara bakarak yaprakları tırmıklıyor, altında uyuyan kirpileri uyandırmıyor.
