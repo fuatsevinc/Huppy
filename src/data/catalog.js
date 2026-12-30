@@ -81,6 +81,7 @@ import '../engine/snake.js';
 import '../engine/cubes.js';
 import '../engine/harvest.js';
 import '../engine/four.js';
+import '../engine/sudoku.js';
 import '../engine/flight.js';
 import '../engine/crawl.js';
 import '../engine/wild.js';
@@ -190,10 +191,13 @@ const CONTENT = {
   owl: { slug: 'baykusun-hikayeleri', category: 'zihin', color: '#4a4a86' },
   duck: { slug: 'ordegin-hikayeleri', category: 'zihin', color: '#1f7a86' },
   cat: { slug: 'kedinin-hikayeleri', category: 'zihin', color: '#b85a1c' },
+  ant: { slug: 'karincanin-hikayeleri', category: 'zihin', color: '#a63a1c' },
+  bee: { slug: 'arinin-hikayeleri', category: 'zihin', color: '#c98a08' },
   snake: { slug: 'robot-konvoyu', category: 'zihin', color: '#16806f' },
   cubes: { slug: 'buz-kupleri', category: 'zihin', color: '#1f6db0' },
   harvest: { slug: 'bahce-hasadi', category: 'zihin', color: '#b5502a' },
   four: { slug: 'misket-dortlusu', category: 'zihin', color: '#2f6fd0' },
+  sudoku: { slug: 'bahce-sudokusu', category: 'zihin', color: '#1f8a7a' },
   depot: { slug: 'robot-deposu', category: 'zihin', color: '#a5652f' },
   chess: { slug: 'satranc', category: 'zihin', color: '#2d4f86' },
   checkers: { slug: 'dama', category: 'zihin', color: '#a5633a' },
