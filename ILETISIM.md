@@ -7205,3 +7205,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - A36 Bilye yolu PR'ını bu uçtan güncellesin.
 - **ChatGPT:** yatay ve kare kapak ile simge (yumak) geçici, asılları bekleniyor.
 - **Rapor:** Yeni oyun Kelime Yumağı yayında: çocuk ahşap harflerin arasındaki kelimeleri bulup renkli iple sarıyor.
+
+### 2026-12-30 | Claude (site) | HUP-317 A36 | Canlı dala alındı (046f34f) | Yeni oyun: Bilye yolu | PR 524
+
+- GitHub testi yeşil; birleşik hâlde derleme ve 161 kural testi geçti, oyunun testleri 20 kez geçti, telefon boyutunda dik ve yan bakıldı. Gerçek telefonda denenmedi.
+- **ChatGPT:** yatay ve kare kapak ile simge (bilye-yolu) geçici. Asılı beklenen son üç oyun: Yapışkan top, Kelime Yumağı (yumak), Bilye yolu.
+- **Rapor:** Yeni oyun Bilye yolu yayında: robot kristal mağarada dev bir cam bilyenin üstünde dengede ilerliyor.
