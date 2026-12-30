@@ -94,6 +94,7 @@ export const scenes = {
   bee: ['#ffe89a','#c98a08','yaban-ari'],
   octopus: ['#f2a58c','#7a2a3a','yaban-ahtapot'],
   snake: ['#2fa58c','#17456f','robot-tamam robot-sevinc'],
+  barrel: ['#7fc4a8','#2f6f4c','robot-sevinc'],
   dash: ['#7fd0f2','#17a5b8','hizli-teker'],
   soar: ['#8fd0f5','#69ad38','suzulen'],
   sled: ['#8fc0f0','#eef5ff','kizakci'],
@@ -657,6 +658,13 @@ export function paint(ctx, id, time, target) {
       if(t<meet){ const [a,b]=p(k); drawMini(x,a,b-Math.abs(Math.sin(time*4))*2,5.4,MINIS[7],{t:time,wave:true}); }
       x.beginPath(); for(let i=0;i<=n*4;i++){ const [a,b]=p(u0-i*.075); i?x.lineTo(a,b):x.moveTo(a,b); } x.lineJoin='round'; x.strokeStyle='#1c1430'; x.lineWidth=3.4; x.stroke(); x.strokeStyle='#5ff4ff'; x.lineWidth=1.5; x.stroke();
       for(let i=n;i>0;i--){ const [a,b]=p(u0-i*.3); drawMini(x,a,b,4.8,MINIS[i===5?7:i-1],{t:time+i}); } { const [a,b]=p(u0); draw(t>meet&&t<meet+1?'robot-sevinc':'robot-tamam',a,b-3,23); } break;
+    }
+    case 'barrel': {
+      // Robot zıplar, varil altından yuvarlanıp geçer; arkada şelale akar.
+      const T=2.4, u=time/T%1, X=112-u*124, slope=v=>78-v*.10, j=Math.max(0,1-((X-46)/24)**2)*24;
+      x.fillStyle='#5d7a4a'; x.fillRect(0,0,100,100); x.fillStyle='#466238'; for(const [a,b,r] of [[8,20,16],[92,34,18],[14,60,14],[88,82,16]]) { x.beginPath(); x.arc(a,b,r,0,7); x.fill(); } x.fillStyle='#bfe6f2'; x.fillRect(54,0,26,100); x.strokeStyle='#fff'; x.lineWidth=2; for(let i=0;i<7;i++) { const y=(time*60+i*31)%130-20; x.beginPath(); x.moveTo(57+i*3.4,y); x.lineTo(57+i*3.4,y+16); x.stroke(); }
+      const beam=(y,s)=>{ x.strokeStyle='#8a5128'; x.lineWidth=7; x.beginPath(); x.moveTo(-4,y); x.lineTo(104,y-s*10); x.stroke(); x.strokeStyle='#c98a4b'; x.lineWidth=3; x.beginPath(); x.moveTo(-4,y-2); x.lineTo(104,y-s*10-2); x.stroke(); }; x.strokeStyle='#e0a458'; x.lineWidth=2.4; for(const a of [78,90]) { x.beginPath(); x.moveTo(a,20); x.lineTo(a,72); x.stroke(); } for(let y=26;y<72;y+=8) { x.beginPath(); x.moveTo(78,y); x.lineTo(90,y); x.stroke(); } beam(24,-1); beam(82,1);
+      x.save(); x.translate(X,slope(X)-7); x.rotate(-u*12); x.fillStyle='#b3702f'; x.beginPath(); x.arc(0,0,9,0,7); x.fill(); x.strokeStyle='#4d555f'; x.lineWidth=2; x.stroke(); x.strokeStyle='#6d3f18'; x.lineWidth=1.2; for(const q of [-4,0,4]) { x.beginPath(); x.moveTo(-8,q); x.lineTo(8,q); x.stroke(); } x.restore(); draw('robot-sevinc',46,slope(46)-13-j,28); break;
     }
     case 'dash': {
       // Teker yolda yuvarlanır, halkada tam tur atar; deniz ve ada arkada kayar.
