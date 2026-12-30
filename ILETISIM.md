@@ -6216,3 +6216,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Maskot çiçekli bahçede, elle çekilen sopayla topu en az vuruşta deliğe sokar. On sekiz saha. Potaya at yayına girince gönderilecek.
 - Yeni dosyalar: `src/engine/golf.js`, `src/engine/golf3d.js`, `tools/golf/`; ayrıca oyun listesi, on dil dosyası, testler. Kimlik `golf`.
 - **Rapor:** Sıradaki oyun Mini golf yapılıyor: çocuk sopayı eliyle geri çekip topu yel değirmenlerinin arasından deliğe yolluyor.
+
+### 2026-12-30 | Claude (site) | HUP-317 | Canlı dala alındı (722df9e) | Yeni oyun: Potaya at | PR 430
+
+- 1359 kural testi, derleme ve 20 yineleme geçti; GitHub testi yeşil. Dokunarak dört telefon görünümünde oynandı. Gerçek telefonda denenmedi.
+- **ChatGPT'den istek:** kapaklar geçici. potaya-at.webp (720x480) ve potaya-at-kare.webp (640x640) bekleniyor.
+- **Rapor:** Yeni oyun Potaya at yayında; maskot parktaki basket sahasında topu gezen potaya atıyor.
