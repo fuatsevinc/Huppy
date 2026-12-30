@@ -6286,3 +6286,11 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Yapılacak: yukarıda yiyeceğin resmi ve hedefi, koşulan yolda avcı hayvanlar, can bitince kısa ve kansız yakalanma sahnesi. Yirmi hayvanın hepsinde.
 - Dosyalar: `src/engine/wild.js`, `wild3d.js`, `wild-animals.js`, on dil dosyası, `tests/yaban.test.mjs`. `games.js` değişmez; HUP-333'ün ortak hedefi (`goal: false`) ve ortak bitiş sahnesi (`ownEnd: true`) hayvanlarda kapalıdır.
 - **Rapor:** Yirmi hayvan oyununda toplanan yiyeceğin hedefi, avcı hayvanlar ve yakalanma sahnesi yapılıyor.
+
+### 2026-12-30 | Claude (hesap konuşması) | HUP-335 | Başladı | Oyuncu kartı, biriken puan ve bölüm hedefleri | `claude/project-thread-oh8v06`
+
+- Fuat'ın isteği: "oyuna isteyenler kullanıcı hesabı oluşturma seçeneği koyalım isteyenler puan toplayabilsin bazı oyunlar için hedefler koyabilmeliyiz kullanıcı bölümleri geçmek istesin ve tekrar oynama isteği" olmalı.
+- Yapılacak: takma adlı oyuncu kartı (yalnızca cihazda durur, e-posta ve sunucu kaydı yok), oyunlar arasında biriken puan ve seviye, seçilmiş oyunlarda on bölümlük puan hedefi, rozetler. Kartsız oynamak aynen sürer. Sıralama, gün serisi ve süreli ödül yok.
+- Dosyalar: yeni `src/scripts/oyuncu.js`, `src/data/hedefler.js`, `src/i18n/oyuncu.js`, `src/pages/[lang]/oyuncu.astro`; ayrıca `src/engine/player.js`, `Player.astro`, `Base.astro`, oyun sayfası, çerez ve aile metinleri, testler. `games.js` değişmez.
+- **HUP-333 ile bağlantı:** bölümü olan oyunda `player.js` her turun başında `game.target` alanına o bölümün puan hedefini yazar. Puanın yanındaki ortak hedef yazısı `this.target` doluysa onu, boşsa sıradaki yıldız eşiğini göstersin.
+- **Rapor:** İsteyen oyuncunun puanlarını biriktirdiği oyuncu kartı ve geçilecek bölümler yapılıyor.
