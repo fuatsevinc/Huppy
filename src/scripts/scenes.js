@@ -100,6 +100,7 @@ export const scenes = {
   bee: ['#ffe89a','#c98a08','yaban-ari'],
   octopus: ['#f2a58c','#7a2a3a','yaban-ahtapot'],
   snake: ['#2fa58c','#17456f','robot-tamam robot-sevinc'],
+  lander: ['#14132e','#5b6b8c','ay-modulu'],
   patrol: ['#1b1a3a','#e0702a','devriye-gemisi'],
   area: ['#f3ead6','#12a7b8','boya-robot'],
   dew: ['#3f9c2c','#2fae4a','damla-robot'],
@@ -686,6 +687,14 @@ export function paint(ctx, id, time, target) {
       if(t<meet){ const [a,b]=p(k); drawMini(x,a,b-Math.abs(Math.sin(time*4))*2,5.4,MINIS[7],{t:time,wave:true}); }
       x.beginPath(); for(let i=0;i<=n*4;i++){ const [a,b]=p(u0-i*.075); i?x.lineTo(a,b):x.moveTo(a,b); } x.lineJoin='round'; x.strokeStyle='#1c1430'; x.lineWidth=3.4; x.stroke(); x.strokeStyle='#5ff4ff'; x.lineWidth=1.5; x.stroke();
       for(let i=n;i>0;i--){ const [a,b]=p(u0-i*.3); drawMini(x,a,b,4.8,MINIS[i===5?7:i-1],{t:time+i}); } { const [a,b]=p(u0); draw(t>meet&&t<meet+1?'robot-sevinc':'robot-tamam',a,b-3,23); } break;
+    }
+    case 'lander': {
+      // Modül motorunu kısa kısa yakarak ışıklı piste iner.
+      x.fillStyle='#14132e'; x.fillRect(0,0,100,100); x.fillStyle='#fff'; for(let i=0;i<20;i++) x.fillRect((i*37.7)%100,(i*61.3)%64,1.2,1.2);
+      x.fillStyle='#3a86d8'; x.beginPath(); x.arc(80,18,11,0,7); x.fill(); x.fillStyle='#5cb85c'; x.beginPath(); x.ellipse(77,16,5,4,.5,0,7); x.fill(); x.beginPath(); x.ellipse(85,23,3,2.5,0,0,7); x.fill();
+      x.fillStyle='#8f8d98'; x.beginPath(); x.moveTo(0,74); x.quadraticCurveTo(14,62,26,80); x.lineTo(76,80); x.quadraticCurveTo(88,60,100,70); x.lineTo(100,100); x.lineTo(0,100); x.fill(); x.fillStyle='#77757f'; for(const [a,b,r] of [[16,88,6],[52,93,5],[86,86,7]]){ x.beginPath(); x.ellipse(a,b,r,r*.4,0,0,7); x.fill(); } x.fillStyle='#8ff6ff'; x.fillRect(28,78.5,46,3);
+      const p=(time*.22)%1, k=Math.min(1,p/.72), y=18+36*(1-(1-k)*(1-k)), on=k<1&&Math.sin(time*9)>-.3; if(on){ x.fillStyle='#ff9a3a'; x.beginPath(); x.moveTo(46,y+17); x.lineTo(51,y+31+Math.sin(time*40)*2); x.lineTo(56,y+17); x.fill(); x.fillStyle='#ffe9b0'; x.beginPath(); x.moveTo(48.5,y+17); x.lineTo(51,y+25); x.lineTo(53.5,y+17); x.fill(); }
+      draw('ay-modulu',51,y,50); break;
     }
     case 'patrol': {
       // Halkalı gezegenin üstünde gemi, vurulup ikiye ayrılan kaya.

@@ -124,6 +124,7 @@ import './hole.js';
 import './dew.js';
 import './area.js';
 import './patrol.js';
+import './lander.js';
 import './sling.js';
 import './balloons.js';
 import './rain.js';

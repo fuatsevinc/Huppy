@@ -70,6 +70,7 @@ import * as Hole from '../src/engine/hole.js';
 import * as Dew from '../src/engine/dew.js';
 import * as Area from '../src/engine/area.js';
 import * as Patrol from '../src/engine/patrol.js';
+import * as Lander from '../src/engine/lander.js';
 import * as Hoop from '../src/engine/hoops.js';
 import * as Golf from '../src/engine/golf.js';
 import { BIRDS, Land, project } from '../src/engine/flight.js';
@@ -6065,12 +6066,50 @@ test('göktaşı devriyesi: dönünce kaldığı yerden sürer, yazıları on di
   const g = seeded(3, () => patrolBot('klasik', 'dokun', { stop: g => g.t > 9 })), t = g.turned(720, 1280, {}); assert.equal(t.patrol_.x, g.patrol_.x); assert.equal(t.score, g.score);
   for (const l of LANGS) { const o = (await import(`../src/i18n/diller/${l}.js`)).default; assert.deepEqual(Object.keys(o.play.versions.patrol), Object.keys(Patrol.RULES), l); assert.ok(o.play.patrolRush && o.play.patrolCalm && o.play.touch.patrol && o.games.patrol); }
 });
+// ---- Aya iniş
+// Tohum 7919 ile çarpılır: küçük tohumda ilk rastgele sayı hep sıfıra yakındır, her deneme aynı aya düşerdi.
+// Yapay oyuncu steer ile sürer; kararı parmağın, elin ya da okların yerine çevrilir ve küçük bir payla şaşar.
+const landerBot = (mode, by, { W = 1280, H = 720, secs = 200, stop } = {}) => {
+  const g = new Game('lander', W, H, null, { touch: by !== 'el', mode }), t = new Touch(), hand = { id: 1 }; g.wait = 0; let w, no = 0, pad, n = 0;
+  for (let i = 0; i < 60 * secs && !g.over && !stop?.(g); i++) {
+    const Q = g.lander_; if (Q && Q.no !== no) { no = Q.no; pad = Q.pads.reduce((a, b) => Math.abs(b.x - Q.x) - b.w * 3 < Math.abs(a.x - Q.x) - a.w * 3 ? b : a); } if (Q && i % 8 === 0) { w = Lander.steer(Q, pad); w.turn += Math.sin(++n * 2.4) * .15; } const M = Math.min(W, H), p = Q ? g.landerPoint(Q.x, Q.y + Lander.HIGH * .5) : { x: W / 2, y: H / 2 }, u = w ? Math.sign(w.turn) * (.03 + .24 * Math.min(1, Math.abs(w.turn))) : 0, v = w ? w.lift > .05 ? .04 + .22 * w.lift : -.16 : 0, x = p.x + u * M, y = p.y - v * M;
+    if (by === 'el') { const l = handUp([1, 1, 1, 1, 1], 0, 0, 90), cx = (l[0].x + l[9].x * 2) / 3, cy = (l[0].y + l[9].y * 2) / 3; Object.assign(hand, { c: { x, y }, l: l.map(k => ({ ...k, x: k.x - cx + x, y: k.y - cy + y })) }); g.update(1 / 60, [hand]); }
+    else { if (by === 'tuş') { const on = w && (i % 8) / 8 < w.lift; t.key('ArrowUp', !!on, g); t.key('ArrowRight', !!w && w.turn > .3, g); t.key('ArrowLeft', !!w && w.turn < -.3, g); } else t.points.size ? t.move(1, x, y) : t.press(1, x, y); g.update(1 / 60, t.hands(g, 1 / 60)); }
+  } return g;
+};
+test('aya iniş: her yerde üç düz pist var, ay yüzeyi pürüzsüz ve sınırları kapalı', () => {
+  for (let seed = 0; seed < 60; seed++) for (const level of [0, 4, 12]) { const Q = Lander.moon(seed * 13, level); assert.deepEqual(Q.pads.map(p => p.m).sort(), [1, 2, 3]); for (const p of Q.pads) { assert.ok(Math.abs(p.x) + p.w / 2 < Lander.EDGE - 4); for (let x = p.x - p.w / 2; x <= p.x + p.w / 2; x += .2) assert.ok(Math.abs(Lander.lie(Q, x) - p.y) < .02, `${seed} ${level} ${p.m}`); } for (let i = 1; i < Lander.N; i++) { assert.ok(Number.isFinite(Q.land[i]) && Q.land[i] >= .2 && Q.land[i] < 16); assert.ok(Math.abs(Q.land[i] - Q.land[i - 1]) < 2.6, `${seed} ${i}`); } }
+});
+test('aya iniş: dikkatli oyuncu yıldız alır, çoğu iki yıldızı geçer, hiç oynamayan yıldız almaz', () => {
+  for (const mode of Object.keys(Lander.RULES)) { let two = 0; for (const s of [2, 5, 8, 11]) { const g = seeded(s * 7919, () => landerBot(mode, 'dokun', { secs: 400 })); assert.ok(g.score >= g.stars[0], `${mode} ${s}: ${g.score}`); if (g.score >= g.stars[1]) two++; if (mode !== 'klasik') assert.ok(g.over && g.t > 85); if (mode === 'sakin') { assert.equal(g.lander_.lost, 0); assert.equal(g.lander_.fuel, 1); } } assert.ok(two >= 2, `${mode} iki yıldız: ${two}`); }
+  for (const mode of Object.keys(Lander.RULES)) for (const s of [2, 5]) { const n = seeded(s * 7919, () => { const n = new Game('lander', 1280, 720, null, { touch: true, mode }), t = new Touch(); n.wait = 0; for (let i = 0; i < 60 * 95 && !n.over; i++) n.update(1 / 60, t.hands(n, 1 / 60)); return n; }); assert.ok(n.score < n.stars[0], `${mode} ${s}: ${n.score}`); }
+});
+test('aya iniş: el, dokunma ve tuşla her ekranda inilir, modül ekranda ve sınırlar içinde kalır', () => {
+  let s = 1011; for (const by of ['el', 'dokun', 'tuş']) for (const [W, H] of [[1280, 720], [720, 1280], [360, 740]]) for (const mode of Object.keys(Lander.RULES)) { const g = seeded(s++ * 7919, () => landerBot(mode, by, { W, H, secs: 60 })), Q = g.lander_; assert.ok(Q.safe >= 1, `${mode} ${by} ${W}: ${Q.safe}`); for (const k of ['x', 'y', 'vx', 'vy', 'a', 'va', 'lift', 'fuel']) assert.ok(Number.isFinite(Q[k]), k); assert.ok(Math.abs(Q.x) <= Lander.EDGE && Q.y <= 21); const p = g.landerPoint(Q.x, Q.y + 1); assert.ok(p.x > 0 && p.x < W && p.y > 0 && p.y < H, `${mode} ${by} ${W}`); }
+});
+const landerSet = (mode = 'klasik', o) => seeded(6, () => { const g = new Game('lander', 1280, 720, null, { touch: true, mode }); g.wait = 0; g.update(1 / 60, []); Object.assign(g.lander_, { cells: [], junk: [], inv: 0, vx: 0, vy: 0, a: 0, va: 0, ...o?.(g.lander_) }); g.score = 0; return g; }), landerGo = (g, n) => seeded(6, () => { for (let i = 0; i < n; i++) g.update(1 / 60, []); });
+test('aya iniş: yumuşak iniş pistin puanını verir ve yeni yere geçilir, sert iniş can götürür', () => {
+  for (const m of [1, 2, 3]) for (const [vy, more] of [[-.9, 5], [-2, 0]]) { const g = landerSet('klasik', Q => { const p = Q.pads.find(p => p.m === m); return { x: p.x, y: p.y + .02, vy }; }), Q = g.lander_; landerGo(g, 2); assert.ok(Q.down > 0); assert.equal(g.score, m * 10 + more, `${m} ${vy}`); assert.equal(g.lives, 3); landerGo(g, 230); assert.equal(Q.level, 1); assert.equal(Q.down, 0); assert.ok(Q.y > 12); }
+  for (const [mode, lives, lost] of [['klasik', 2, 1], ['sure', 0, 1], ['sakin', 0, 0]]) { const g = landerSet(mode, Q => ({ x: Q.pads[1].x, y: Q.pads[1].y + .05, vy: -5 })), Q = g.lander_; landerGo(g, 3); assert.equal(g.lives, lives, mode); assert.equal(Q.lost, lost, mode); assert.equal(g.score, 0); if (lost) { landerGo(g, 110); assert.ok(Q.crash <= 0 && Q.y > 12); } else assert.ok(Q.vy > 0); }
+  { const g = landerSet('klasik', Q => ({ x: Q.pads[1].x, y: Q.pads[1].y + .02, vy: -.8, a: .6 })), Q = g.lander_; landerGo(g, 2); assert.equal(Q.lost + Number(Q.vy > 0) > 0, true); assert.equal(Q.down, 0); }
+});
+test('aya iniş: motor yukarı iter ve yakıt yakar, yakıt bitince söner, pil doldurur, kayaya çarpan can kaybeder', () => {
+  { const g = landerSet(), Q = g.lander_; g.landerPad = { dir: [0, -1] }; landerGo(g, 60); assert.ok(Q.vy > .5 && Q.fuel < .95); Q.fuel = 0; landerGo(g, 60); assert.equal(Q.lift, 0); assert.ok(Q.vy < 2); }
+  { const g = landerSet('sakin'), Q = g.lander_; g.landerPad = { dir: [0, -1] }; landerGo(g, 120); assert.equal(Q.fuel, 1); }
+  { const g = landerSet(), Q = g.lander_, p = g.landerPoint(Q.x, Q.y + Lander.HIGH * .5); g.landerPad = { x: p.x + 220, y: p.y }; landerGo(g, 30); assert.ok(Q.a > .2 && Q.vx > .2 && Q.lift > 0); g.landerPad = null; landerGo(g, 40); assert.equal(Q.lift, 0); }
+  { const g = landerSet(), Q = g.lander_; Q.fuel = .4; Q.cells = [{ x: Q.x, y: Q.y + 1 }]; landerGo(g, 1); assert.equal(g.score, 3); assert.ok(Q.fuel > .69); assert.equal(Q.cells.length, 0); }
+  { const g = landerSet(), Q = g.lander_; Q.junk = [{ x: Q.x + .4, y: Q.y + 1, v: 0, s: .5, r: .7 }]; landerGo(g, 1); assert.equal(g.lives, 2); assert.ok(Q.crash > 0); }
+});
+test('aya iniş: dönünce kaldığı yerden sürer, yazıları on dilde var', async () => {
+  const g = seeded(3, () => landerBot('klasik', 'dokun', { stop: g => g.t > 9 })), t = g.turned(720, 1280, {}); assert.equal(t.lander_.x, g.lander_.x); assert.equal(t.score, g.score);
+  for (const l of LANGS) { const o = (await import(`../src/i18n/diller/${l}.js`)).default; assert.deepEqual(Object.keys(o.play.versions.lander), Object.keys(Lander.RULES), l); assert.ok(o.play.landerRush && o.play.landerCalm && o.play.touch.lander && o.games.lander); }
+});
 test('hedef: puanın yanında sıradaki yıldız durur, bölümün hedefi varsa o yazar', () => {
   const g = new Game('penalty', 1280, 720, null, { touch: true }), S = g.mode.stars; assert.equal(g.aimStar().need, S[0]); g.score = S[0]; assert.equal(g.aimStar().need, S[1]); g.score = S[2]; assert.equal(g.aimStar().need, null); g.score = 3; g.target = 12; assert.equal(g.aimStar().need, 12); g.score = 12; assert.equal(g.aimStar().need, null);
   for (const d of GAMES) { if (d.free || d.held || d.bare || d.goal === false || !d.modes?.[0]?.stars) continue; const a = new Game(d.id, 390, 844, null, { touch: true }).aimStar(); assert.ok(a?.need > 0, d.id); }
 });
 test('yakalanma sahnesi: can bitince oynar ve sonra oyun biter; üç boyut yoksa ya da can varsa oynamaz', () => {
-  const own = GAMES.filter(d => d.ownEnd && !d.wild).map(d => d.id); for (const id of ['runner', 'copter', 'isles', 'hedge', 'strider', 'hopper', 'helix', 'climber', 'meteor', 'swing', 'jetpack', 'rhythm', 'leap', 'hoops', 'penalty', 'sled', 'soar', 'dash', 'barrel', 'trial', 'park', 'escort', 'hole', 'dew', 'area', 'patrol']) {
+  const own = GAMES.filter(d => d.ownEnd && !d.wild).map(d => d.id); for (const id of ['runner', 'copter', 'isles', 'hedge', 'strider', 'hopper', 'helix', 'climber', 'meteor', 'swing', 'jetpack', 'rhythm', 'leap', 'hoops', 'penalty', 'sled', 'soar', 'dash', 'barrel', 'trial', 'park', 'escort', 'hole', 'dew', 'area', 'patrol', 'lander']) {
     assert.ok(own.includes(id), id); const run = scene => { const g = new Game(id, 1280, 720, null, { touch: true }); g.wait = 0; if (scene) g.view = { scene: { shoot() {}, point: () => ({ x: 0, y: 0, s: 1 }) } }; g.lives = 1; g.lose(.9); let n = 0; while (!g.over && n < 900) { g.update(1 / 60, []); n++; } return [g, n / 60]; };
     const [a, long] = run(true), [b, short] = run(false); assert.ok(a.over && a.caught_ > 4, id); assert.ok(long > 5 && long < 5.4, `${id} ${long}`); assert.ok(b.over && !b.caught_ && short < 1.1, `${id} ${short}`);
     const t = a.turned(720, 1280, {}); assert.equal(t.caught_, a.caught_); } const c = new Game('hoops', 1280, 720, null, { touch: true, mode: 'sure' }); assert.equal(c.canCatch(), false);
