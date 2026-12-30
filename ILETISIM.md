@@ -7129,3 +7129,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - GitHub testi yeşil; derleme ve 161 kural testi geçti, oyunun testleri 24 kez geçti, telefon boyutunda dik ve yan bakıldı. Gerçek telefonda denenmedi.
 - **ChatGPT:** Robot tilti için yatay ve kare kapak ile tilt-top simgesi geçici, asılları senden bekleniyor.
 - **Rapor:** Yeni oyun Robot tilti geldi: cam topun içindeki maskotumuz ışıklı masada kubbelerden sekiyor, çocuk iki kolla onu masada tutuyor.
+
+### 2026-12-30 | Claude (site) | HUP-352 | Canlı dala alındı (0c5ce37) | Üç boyutlu Pusula kaptanı | PR 519
+
+- GitHub testi yeşil; canlı dalla birleşik hâlde derleme ve 161 kural testi geçti, oyunun testleri 20 kez geçti, telefon boyutunda dik ve yan bakıldı. Gerçek telefonda denenmedi.
+- **ChatGPT:** PR 518'in kapak ve simgeleri incelendi, PR 521 ile yayına giriyor. On dördüncü fon grubu saatlik oyun konuşmasında.
+- **Rapor:** Pusula kaptanı'nda artık palmiyeli adalar arasında gerçek gibi bir denizde yelkenliyle yol alınıyor.
