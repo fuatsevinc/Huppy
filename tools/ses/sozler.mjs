@@ -23,7 +23,7 @@ export function phrases(lang) {
   // İki canlının aynı yerde yaşadığı bağlar; "yemez" cümleleri yalnızca bitki olmayan için kurulur.
   for (const a of BEINGS) if (!plant(a)) for (const b of BEINGS) if (a !== b && BEINGS.indexOf(a) < 10 === BEINGS.indexOf(b) < 10) { if (might(a, b)) { add(up(linkText(a, b))); for (const q of [2, 3]) add(up(linkText(a, b) + M[q])); } else add(up(linkText(a, b, false))); }
   for (const s of [...T.molFacts, T.molSay[0], T.molSay[1]]) add(s);
-  MOLECULES.forEach(m => add(`${Object.entries(counts(m)).map(([e, n]) => `${e}: ${n}`).join(',  ')}  =  ${m.f.replace(/\d/g, d => '₀₁₂₃₄₅₆₇₈₉'[d])}`, `${Object.entries(counts(m)).map(([e, n]) => `${e}, ${n}`).join('. ')}.`));
+  MOLECULES.forEach(m => add(`${Object.entries(counts(m)).map(([e, n]) => `${e}: ${n}`).join(',  ')}  =  ${m.f.replace(/\d/g, d => '₀₁₂₃₄₅₆₇₈₉'[d])}`, `${Object.entries(counts(m)).map(([e, n]) => `${T.elements[{ H: 1, C: 6, N: 7, O: 8 }[e] - 1]}, ${n}`).join('. ')}.`));
   const need = new Set(MOLECULES.flatMap(m => m.atoms.map((_, i) => lines(m, i)))); for (const n of need) for (const a of Object.values(ATOMS)) if (a.arms !== n) add(T.molSay[2].replace('{n}', n).replace('{m}', a.arms));
   for (const f in wild) for (const story of Object.values(wild[f][lang])) story.forEach(s => add(s));
   return [...out.values()];
