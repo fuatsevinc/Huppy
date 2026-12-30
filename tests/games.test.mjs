@@ -43,6 +43,7 @@ import * as Strider from '../src/engine/strider.js';
 import * as Racer from '../src/engine/racer.js';
 import * as Hopper from '../src/engine/hopper.js';
 import * as Helix from '../src/engine/helix.js';
+import * as Climber from '../src/engine/climber.js';
 import { BIRDS, Land, project } from '../src/engine/flight.js';
 import { codeOf as depotCode, DEPOT, FIRST as FIRST_DEPOT, GOODS, newOrder as depotOrder } from '../src/engine/depot.js';
 import { keyOf as chessKey, legal as chessLegal, make as chessMake, robotMove as chessRobot, start as chessStart, verdict as chessEnd } from '../src/engine/chess-rules.js';
@@ -5083,4 +5084,30 @@ test('misket dörtlüsü: her ekrana sığar, uyarı üçlüyü gösterir, on di
   for (const touch of [true, false]) for (const mode of ['kolay', 'orta']) for (const [W, H] of [[1280, 720], [1280, 590], [960, 720], [640, 1280], [720, 1280], [640, 960], [768, 1024]]) { const { g } = fourGame(mode, W, H, touch), P = g.fourPlace(), low = P.y + P.h + P.s * .95; assert.ok(P.x - P.s * .3 > 0 && P.x + P.w + P.s * .3 < W && P.y - P.s * .6 > 0 && low < (touch ? H : W > H ? H * .88 : H - g.U * .2), `${W}x${H} ${touch} ${low}`); assert.ok(P.s > g.U * .075); assert.equal(g.turned(H, W).four_, g.four_); }
   const { g, Q } = fourGame('kolay'); Q().B = fourBoard(6, 5, [0, 1, 0, 1, 5, 1]); Q().balls.length = 6; assert.deepEqual(g.fourAlarm().stop, [1]); assert.equal(g.fourWord(), ORGAN_T.fourWords[3]);
   const find = o => o?.fourWords ? o : o && typeof o === 'object' ? Object.values(o).map(find).find(Boolean) : null; for (const l of ['tr', 'de', 'en', 'fr', 'es', 'it', 'nl', 'pt', 'vi', 'ja']) { const t = find({ ...(await import(`../src/i18n/diller/${l}.js`)) }); assert.equal(new Set(t.fourWords).size, 12, l); }
+});
+
+// Tepe arabası: late yapay oyuncunun gecikmesi (kare), by oynama biçimi. Havada burnu yola çevirir, yerde gaz verir.
+const climberBot = (mode, by = 'gaz', { W = 1280, H = 720, late = 8, full = false, idle = false, secs = 400, stop = () => false } = {}) => {
+  const g = new Game('climber', W, H, null, { touch: by !== 'el', mode }), t = new Touch(), h = { id: 1, hs: 90, l: Array.from({ length: 21 }, () => ({ x: W / 2, y: H * .55 })), c: { x: W / 2, y: H * .55 } }, past = []; g.wait = 0;
+  for (let i = 0; i < secs * 60 && !g.over && !stop(g); i++) {
+    const Q = g.climber_; let v = 0; if (Q && !idle) { const air = Q.wheels.every(w => !w.on), e = Math.atan(Climber.slope(Q, Q.x + Q.vx * .5)) - Q.a; v = air && !full ? Math.max(-1, Math.min(1, e * 3 - Q.w * 1.2)) : 1; } past.push(v); v = past[Math.max(0, past.length - 1 - late)];
+    if (by === 'gaz') { g.climberGas = v; g.update(1 / 60, []); } else if (by === 'el') { h.c.x = W / 2 + v * Math.min(W, H * 1.2) * .22; for (const p of h.l) p.x = h.c.x; g.update(1 / 60, [h]); } else { t.key('ArrowLeft', v < -.3, g); t.key('ArrowRight', v > .3, g); g.update(1 / 60, t.hands(g, 1 / 60)); }
+  }
+  return g;
+};
+test('tepe arabası: iyi oynayan yol alır, hep gaza basan devrilip biter, duran da biter', () => {
+  for (const s of [2, 5, 8]) { const g = seeded(s, () => climberBot('klasik')); assert.ok(g.score >= g.stars[1], `${s}: ${g.score}`); assert.ok(g.over, 'yol zorlaşır, oyun biter'); const f = seeded(s, () => climberBot('klasik', 'gaz', { full: true })); assert.ok(f.over); }
+  const none = seeded(9, () => climberBot('klasik', 'gaz', { idle: true, secs: 900 })); assert.ok(none.over, 'gaz vermeyenin de oyunu biter'); assert.equal(none.score, 0); const calm = seeded(4, () => climberBot('sakin', 'gaz', { full: true })); assert.ok(calm.over && calm.score >= calm.stars[2], calm.score); assert.ok(Math.abs(calm.climber_.a) < 1.2, 'sakin sürümde araba devrilmez');
+});
+test('tepe arabası: elle ve ok tuşlarıyla her sürüm oynanır, sayılar bozulmaz', () => {
+  let s = 31; for (const by of ['el', 'tuş']) for (const [W, H] of [[1280, 720], [720, 1280]]) for (const mode of Object.keys(Climber.RULES)) { const g = seeded(s++, () => climberBot(mode, by, { W, H, late: 4, secs: 60 })); assert.ok(g.score >= g.stars[0], `${mode} ${by} ${W}: ${g.score}`); for (const k of ['x', 'y', 'a', 'vx', 'vy', 'w']) assert.ok(Number.isFinite(g.climber_[k]), k); }
+  const g = new Game('climber', 800, 600, null, { touch: true, mode: 'klasik' }), t = new Touch(), go = (n = 1) => { while (n--) g.update(1 / 60, t.hands(g, 1 / 60)); }; g.wait = 0; go(40); t.press(1, 700, 400); go(60); assert.equal(g.climberGas, 1); assert.ok(g.climber_.vx > 2, g.climber_.vx); t.press(2, 100, 400); go(); assert.equal(g.climberGas, -1, 'son basan parmak geçerli'); t.release(2); t.release(1); go(2); assert.equal(g.climberGas, 0);
+});
+test('tepe arabası: araba yere gömülmez, ters kalınca can gider ve doğrulur, pil yakıtı doldurur', () => {
+  for (const s of [1, 2, 3]) seeded(s, () => climberBot('klasik', 'gaz', { secs: 90, stop: g => { const Q = g.climber_; if (Q) for (const o of [-1, 1]) { const x = Q.x + Math.cos(Q.a) * o * Climber.AXLE, y = Q.y + Math.sin(Q.a) * o * Climber.AXLE; assert.ok(y > Climber.ground(Q, x) - .15, `${s}: ${x.toFixed(1)} m`); } return false; } }));
+  const g = seeded(6, () => climberBot('klasik', 'gaz', { secs: 1 })), Q = g.climber_; Q.a = Math.PI; Q.inv = 0; for (let i = 0; i < 6; i++) g.update(1 / 60, []); assert.equal(g.lives, 2); for (let i = 0; i < 150; i++) g.update(1 / 60, []); assert.equal(g.lives, 2); assert.ok(Math.abs(Q.a) < .6, Q.a); Q.fuel = .3; Q.cells = [{ x: Q.x, y: Q.y + .2 }]; const p = g.score; g.update(1 / 60, []); assert.equal(Q.fuel, 1); assert.ok(g.score >= p + 2);
+});
+test('tepe arabası: ekran dönünce oyun sürer, on dilde yazıları vardır', async () => {
+  const g = seeded(3, () => climberBot('klasik', 'gaz', { stop: g => g.t > 9 })), t = g.turned(720, 1280, {}); assert.equal(t.climber_.x, g.climber_.x); assert.equal(t.score, g.score);
+  for (const l of LANGS) { const o = (await import(`../src/i18n/diller/${l}.js`)).default; assert.deepEqual(Object.keys(o.play.versions.climber), Object.keys(Climber.RULES), l); assert.ok(o.play.climberRush && o.play.climberCalm && o.play.touch.climber && o.games.climber); }
 });
