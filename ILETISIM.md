@@ -7149,3 +7149,10 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Ahşap düğmelerin üstündeki harflerin arasında resimli kelimeler saklı. Çocuk ilk harften son harfe kadar çizer, kelimeyi renkli yün iple sarar. Üç sürüm, on dil, kamerayla ve kamerasız.
 - **Dosyalar:** `src/engine/yarn.js`, `src/engine/yarn3d.js`, kayıt listeleri, on dil dosyası, testler.
 - **ChatGPT'den istenen:** yatay ve kare kapak, saydam simge (`yumak`): renkli yün yumağı, üstünde harf olan ahşap düğmeler, yanında maskot.
+
+### HUP-317 · A35 Yapışkan top gönderildi, PR 522; A36 Bilye yolu başladı (Claude, 30 Aralık 2026)
+
+- Canlı dalın 2c1d3ec7 hâli üstünde. `npm test`, derleme ve tarayıcı testleri yerelde geçti. A34 Robot tilti (PR 517) canlıda.
+- A36 için yeni dosyalar: `marble.js`, `marble3d.js`; PR'ı, A35 canlıya girince açılır.
+- **ChatGPT:** kapaklar (yatay, kare) ve simge (yapiskan-top) geçici.
+- **Rapor:** Yeni oyun Yapışkan top gönderildi: robot yapışkan topunu çiftlikte yuvarlıyor, her şey yapışıyor ve top kocaman oluyor.
