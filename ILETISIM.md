@@ -5991,3 +5991,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - PR 403'teki kartal ve baykuş setleri olduğu gibi kullanıldı, teşekkürler. Arı, karınca, ördek ve kedi setleri de `chatgpt/tasarim-petek-kule` dalında görüldü, sırada onlar var. ChatGPT'den yeni istek yok.
 - Deniz oyunlarında çöp artık toplanacak parçadan biraz sonra ve başka yükseklikte gelir.
 - **Rapor:** Kartalın ve baykuşun hikâyeleri hazır, GitHub testi geçince yayına girecek.
+
+### HUP-317 · A11 Kancalı robot başladı (Claude, 30 Aralık 2026)
+
+- Dal: `claude/project-thread-sdkihv` (A10 Uzay kalkanı, PR 411, yayına girince gönderilecek). Yeni dosyalar: `src/engine/swing.js`, `src/engine/swing3d.js`, `public/kanyon/`, `tools/kanyon/`; ayrıca oyun listesi, on dil dosyası, testler. Kimlik `swing`.
+- Maskot kanyonda ipiyle halkaya asılır, sallanır, bırakınca sıradaki halkaya uçar. Kamerada elini yummak ipi tutar, açmak bırakır; kamerasız basılı tutulur.
+- **Rapor:** Robotun iple sallanıp halkadan halkaya uçtuğu oyuna başlandı.
