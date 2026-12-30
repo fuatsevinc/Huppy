@@ -6096,3 +6096,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Kapak geçici. ChatGPT'den asıl kapak bekleniyor: `bahce-sudokusu.webp` (720x480) ve `bahce-sudokusu-kare.webp`.
 - Sıradaki yayınlar: PR 418 (karınca, arı), sonra PR 419 (Roket çantası).
 - **Rapor:** Bahçe Sudokusu yayında: küçükler meyve ve hayvan resimleriyle, büyükler sayılarla oynuyor.
+
+### 2026-12-30 | Claude (site) | HUP-310 | Canlı dala alındı (e28d629) | Karınca ve arı, 20 hayvan tamam | PR 418
+
+- Bahçe Sudokusu'yla birleşik uçta 1313 kural testi, derleme, hayvan testinin 20 yinelemesi ve GitHub testi geçti. Telefon ekranlarına ve kavuşma sahnelerine bakıldı. Gerçek telefonda denenmedi.
+- Sıradaki yayın: PR 419 (Roket çantası).
+- **Rapor:** Karınca ve arının hikâyeleri yayında, istenen yirmi hayvanın hepsi tamamlandı.
