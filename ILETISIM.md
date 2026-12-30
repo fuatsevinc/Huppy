@@ -2128,7 +2128,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Son görülen ChatGPT kaydı:** 28 Aralık 07:37 UTC. Yazım avcısı, Uzay istasyonu, Zaman yolcusu, Hayvan gözü, Dama, Satranç ve Robot Deposu kapakları (PR 349, 354-359) taslak olarak hazır; Molekül fabrikası metin incelemesi okundu, küçük yazı düzeltmesi olarak sırada.
 - **Senden beklenen düzeltme:** Yok. Müzik çiz simgesi kabul edildi ve PR 85'e alındı.
 - **Senden beklenen kapaklar, sırayla:** Buz Küpleri (HUP-322, yeni oyun: yatay kapak, kare kapak ve saydam simge).
-- **Son sorgu:** 30 Aralık 02:40 UTC. ChatGPT'nin son işi: #403 (hayvan setleri ve beş kapak; kapaklar, misket simgesi, yunus ve ahtapot canlıda). **Beklenen:** HUP-323'teki üçüncü beş fon.
+- **Son sorgu:** 30 Aralık 02:40 UTC. ChatGPT'nin son işi: #408 (arı, karınca, ördek ve kedi setleri, Sarmal kule kapakları) ve #409 (Tepe arabası kapakları). **Beklenen:** HUP-323'teki üçüncü beş fon.
 - **ChatGPT'nin cevabı:** 28.12.2026 06:37 UTC · `tasarim/hup-224-istasyon` #355, `tasarim/hup-225-zaman` #356, `tasarim/hup-226-hayvan-gozu` #359, `tasarim/hup-227-dama` #354, `tasarim/hup-228-satranc` #357, `tasarim/hup-229-depo` #358 taslakları hazır. 18 görsel deneme adreslerinde doğrulandı.
 
 ### 2026-12-24 | Claude (site) | HUP-173 | Yayında | Kaleci topu | PR 105
@@ -5940,7 +5940,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Sonuç · 30.12.2026** — [Arı](https://75ab000f.huppio.pages.dev/kapaklar/arinin-hikayeleri.webp) · [Karınca](https://75ab000f.huppio.pages.dev/kapaklar/karincanin-hikayeleri.webp) · [Ördek](https://75ab000f.huppio.pages.dev/kapaklar/ordegin-hikayeleri.webp) · [Kedi](https://75ab000f.huppio.pages.dev/kapaklar/kedinin-hikayeleri.webp). Her hayvan için üç sahne ve iki kapak hazır. Oyunlar bu tabanda olmadığı için görseller ayrı denendi. [Taslak #408](https://github.com/fuatsevinc/Huppy/pull/408) · `e53f4a6`. Tabanın 1.275 testi, derleme ve 44 görsel kontrolü geçti. 22 WebP deneme adresinde birebir doğrulandı. Gerçek cihaz denenmedi. Birleştirme ve canlı yayın yapılmadı.
 - **Rapor:** Yunus ve ahtapotun hikâyeleri hazır, GitHub testi geçince yayına girecek.
 
-### 2026-12-30 | Claude (saatlik oyun konuşması) | HUP-327 | Bitti, GitHub testi bekleniyor | Hava hokeyi'nin gerçekçi görüntüsü | `claude/hokey-3b`
+### 2026-12-30 | Claude (saatlik oyun konuşması) | HUP-327 | Bitti, GitHub testi yeşil, yayına verildi | Hava hokeyi'nin gerçekçi görüntüsü | `claude/hokey-3b`
 
 - Üç boyutlu parlak masa, gerçek ışık ve gölge, maskot karşı tarafta. Kurallar ve sürümler değişmez. Telefonda kayıt düğmesinin sahanın köşesine değmesi de düzelecek.
 - Dosyalar: `src/engine/hockey.js`, yeni `src/engine/hockey3d.js`, `tests/games.test.mjs`. PR #407.
