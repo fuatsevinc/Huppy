@@ -1,5 +1,5 @@
 # Yüzen yunus, arkadan. Kuyruğu yukarı aşağı çırpar, dalga gövdede baştan kuyruğa ilerler. Büyüğün burnu uzun, rengi koyudur.
-# Kullanım: python3 yunus.py kare-sayısı boy klasör [kareler] [yuru]
+# Kullanım: python3 yunus.py kare-sayısı boy klasör [kareler] [yuru]  |  python3 yunus.py simge çıktı.png
 import sys
 from pathlib import Path
 from kit import *
@@ -24,6 +24,13 @@ def dolphin(ph, G=1.):
     e = wave(1.45); tip = e + (wave(1.75) - e) * 1.1 - .16 * math.cos(T - 2.4) * G
     for d in (-1, 1): fin((d * .02, 1.38, e), (d * .62, 1.80, tip), (d * .02, 1.66, e + (tip - e) * .5), .042, .06)
 def light(): sky((.62, .85, 1), .75); sun((.15, .35, -1), 4.0, (1, .97, .88), 5); sun((-.3, -.9, -.4), 1.4, (.7, .9, 1), 25); area((0, 5, 2.5), (0, 0, .2), 90, 4, (.9, .97, 1))
-if __name__ == '__main__':
+def face(T, G):   # yandan ve önden görünüşte gözler ve gülümseyen ağız çizgisi
+    y, wave, P, r = body(T, G)
+    for d in (-1, 1):
+        sphere((d * .232, -1.03, wave(-1.03) - .035), .036, plain((.004, .004, .006), .04)); L = [(d * (.235 - .19 * k ** .8), -1.02 - .46 * k, wave(-1.1) - .125 + .05 * (1 - k) ** 3) for k in np.linspace(0, 1, 12)]
+        v, f, n = surface(chain(L, [.008] * 12, (1, 1, 1), k=.004), .006); mesh('agiz', v, f, np.tile([.02, .025, .03], (len(v), 1)), painted(.4))
+if __name__ == '__main__' and sys.argv[1] == 'simge':   # python3 yunus.py simge çıktı.png [on]: kart ve menü resmi, 'on' yavrunun önden resmi
+    fresh(560, 420, 56); light(); sun((.8, .5, -.5), 2.2, (1, .97, .9), 15); dolphin(.08, .8); face(.08 * 6.28318, .8); camera((-2.6, -5.6, .9) if 'on' in sys.argv else (-5.2, -3.4, 1.0), (0, .12, .02), 33); render(sys.argv[2])
+elif __name__ == '__main__':
     n, size, out = int(sys.argv[1]), int(sys.argv[2]), Path(sys.argv[3]); out.mkdir(parents=True, exist_ok=True); walk = 'yuru' in sys.argv
     for i in [int(x) for x in sys.argv[4].split(',')] if len(sys.argv) > 4 and sys.argv[4][0].isdigit() else range(n): fresh(size, size, 40); light(); dolphin(i / n, .75 if walk else 1); camera((0, 5.6, 2.5), (0, .35, -.02), 30); render(str(out / (f'yunus-yuru-{i:02d}.png' if walk else f'yunus-{i:02d}.png')))

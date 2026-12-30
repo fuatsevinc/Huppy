@@ -73,6 +73,7 @@ export const scenes = {
   kangaroo: ['#f6cf9a','#a8502a','yaban-kanguru'],
   penguin: ['#dff1fb','#2a6f9e','yaban-penguen'],
   turtle: ['#8fe0e6','#0f7f8f','yaban-kaplumbaga'],
+  dolphin: ['#7fd3ee','#1f6fa3','yaban-yunus'],
   snake: ['#2fa58c','#17456f','robot-tamam robot-sevinc'],
   racer: ['#6fa24c','#50535c','yaris-arabasi robot-sevinc pil'],
   strider: ['#6f9a4c','#4d5058','tabela yol-minibus yol-kamyonet robot-merhaba robot-sevinc pil'],
@@ -472,6 +473,11 @@ export function paint(ctx, id, time, target) {
       // Deniz kaplumbağası mercanların üstünde yüzer, hava kabarcıkları yükselir.
       const g=x.createLinearGradient(0,0,0,62); g.addColorStop(0,'#5fd8df'); g.addColorStop(.6,'#12839b'); g.addColorStop(1,'#0a5570'); x.fillStyle=g; x.fillRect(0,0,100,62); oval('#ffffff55',50,0,26,10); oval('#d9c39a',50,66,70,13); for(const [X,c,h] of [[10,'#ef5a3c',13],[22,'#b04bb0',9],[80,'#f2a52e',11],[92,'#ef5a3c',15]]) for(let i=-2;i<3;i++) line(c,2.2,X,57,X+i*2.6,57-h+Math.abs(i)*1.6+Math.sin(time*2+i+X)*.6);
       for(let i=0;i<9;i++) { const v=(time*.22+i/9)%1; x.globalAlpha=.7*(1-v); oval('#e6fcff',12+i*9.5+Math.sin(time*2+i)*2,58-v*56,1+i%3*.6,1+i%3*.6); } x.globalAlpha=1; draw('yaban-kaplumbaga',50+Math.sin(time*.9)*9,30+Math.sin(time*1.7)*5,27,Math.cos(time*.9)*.14); break;
+    }
+    case 'dolphin': {
+      // Yunus dalgalanarak yüzer, önünden bir hava halkası geçer, yukarıdan ışık iner.
+      const g=x.createLinearGradient(0,0,0,62); g.addColorStop(0,'#7fe0f2'); g.addColorStop(.55,'#1f86b4'); g.addColorStop(1,'#0b3f6b'); x.fillStyle=g; x.fillRect(0,0,100,62); x.fillStyle='#ffffff22'; for(let i=0;i<4;i++) { const X=12+i*24+Math.sin(time*.6+i)*4; x.beginPath(); x.moveTo(X,0); x.lineTo(X+9,0); x.lineTo(X-6,62); x.lineTo(X-22,62); x.fill(); } oval('#d9c39a',50,68,72,12);
+      const v=(time*.35)%1; x.globalAlpha=Math.sin(v*3.14)*.9; x.strokeStyle='#e6fcff'; x.lineWidth=1.8; x.beginPath(); x.ellipse(88-v*76,28,4+v*3,9+v*4,0,0,6.283); x.stroke(); x.globalAlpha=1; draw('yaban-yunus',50+Math.sin(time*.8)*7,31+Math.sin(time*2.2)*6,32,Math.cos(time*2.2)*.16); break;
     }
     case 'penguin': {
       // Genç penguen karların üstünde yalpalar, arkasından kar savrulur.
