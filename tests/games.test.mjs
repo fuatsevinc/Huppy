@@ -6361,3 +6361,15 @@ test('harf fenerleri: kamerada parmak bekleyince harf asılır, dokunma ve klavy
 test('harf fenerleri: tepsi, fenerler ve düğmeler her ekranda sığar ve üst üste gelmez', () => {
   for (const [W, H] of [[1280, 720], [720, 1280], [844, 390], [390, 844], [768, 1024], [1920, 1080]]) for (const touch of [true, false]) for (const n of [3, 5, 8]) { const g = lampSet('usta', touch, W, H), Q = g.lantern_; Q.word = Array(n).fill('A'); Q.cur = Q.word.map(() => null); Q.tray = [...'ABCDEFGHIJKL']; const P = g.lanternPlace(), all = [...P.tiles, ...P.keys, ...Q.word.map((_, i) => P.slot(i))]; for (const p of all) assert.ok(p.x - p.r >= 0 && p.x + p.r <= W && p.y + p.r <= H - (touch || W > H ? 0 : g.U * .29) && p.y - p.r > 0, [W, H, touch, n, p.x | 0, p.y | 0, p.r | 0].join()); all.forEach((a, i) => all.slice(i + 1).forEach(b => assert.ok(Math.max(Math.abs(a.x - b.x), Math.abs(a.y - b.y)) > (a.r + b.r) * .97, [W, H, n].join()))); assert.ok(W > H || P.past(P.R - 1) - P.q / 2 > P.moon.y + P.moon.r - 2 || P.old(0, 0).x - P.q * .5 > P.moon.x + P.moon.r - 2, 'ay ile eski sıralar ' + [W, H, touch]); if (!touch) assert.ok(P.tiles[0].r > g.U * .045, 'kamerada harf yeterince büyük ' + [W, H, P.tiles[0].r / g.U]); assert.ok(P.past(0) + P.q * .5 < P.big - P.s * .5); }
 });
+
+test('pusula kaptanı: üç boyutlu sahneye giden gemi, şamandıra ve yol kurallarla aynı yerdedir', () => {
+  const ctx = new Proxy({}, { get: (o, k) => k in o ? o[k] : () => new Proxy({}, { get: () => () => {} }), set: (o, k, v) => { o[k] = v; return true; } });
+  for (const [mode, W, H] of [['kolay', 390, 844], ['iki', 1280, 720], ['robot', 844, 390]]) {
+    const s = captain(mode, W, H), { g } = s; let got; g.view = { scene: { isles: [], render: a => { got = a; return {}; } } }; const P = g.compassPlace(), Q = g.compass_, solo = mode === 'kolay'; g.compassScene(ctx, g.view.scene, P, .016);
+    assert.equal(got.ships.length, solo ? 1 : 2); assert.equal(got.buoys.length, 3); assert.ok(got.mine); assert.equal(got.hint, null); assert.equal(got.ships[0].who, solo ? 'robot' : 'ordek'); assert.deepEqual(got.next, { x: P.x + Q.P[1].x * P.s, y: P.y + Q.P[1].y * P.s });
+    if (solo) assert.ok(Math.abs(got.ships[0].x - P.x - Q.P[0].x * P.s) < 1e-6); else assert.ok(got.ships[1].x > got.ships[0].x);
+    const goal = g.compassGoal(); g.compassGo(goal); Q.sail.t = Q.sail.dur * .5; g.compassScene(ctx, g.view.scene, P, .016); const a = got.ships[0]; assert.equal(a.turn, goal); assert.ok(!got.mine); assert.ok(Math.abs(got.path[0].b.x - a.x) < 1e-6);
+    Q.sail.t = Q.sail.dur; g.compassLand(); assert.equal(Q.legs[0], 1); g.compassScene(ctx, g.view.scene, P, .016); assert.ok(got.buoys[0].u > .9, 'gelinen şamandıra kenara çekilir'); assert.ok(got.buoys[0].s < P.s);
+    Q.turn = 0; g.compassGo(g.compassGoal() + 90); g.compassScene(ctx, g.view.scene, P, .016); assert.ok(off(got.hint, g.compassGoal()) < .01); assert.equal(got.ships[0].mood, 'saskin');
+  }
+});

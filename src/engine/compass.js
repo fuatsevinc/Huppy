@@ -7,7 +7,7 @@ import './rooms.js';
 const TAU = Math.PI * 2, RAD = Math.PI / 180, INK = '#1c1430', FONT = 'Rubik,system-ui,sans-serif', TEAM = ['#1e7bff', '#ff3d5a'], BUOY = ['#ffcb2e', '#ff8a14', '#e13cff'], clamp = (v, a, b) => Math.min(b, Math.max(a, v)), rnd = (a, b) => a + Math.random() * (b - a);
 export const COLS = 7, ROWS = 5, CHARTS = 3, WINS = 2, TURNS = 8, NEAR = [6, 11, 17];
 const DWELL = .85, SPIN = [55, 66, 77], LAG = .1, GRACE = .18;   // LAG ve GRACE: kameranın eli geç görmesinin payı
-GAMES.push({ id: 'compass', icon: 'pusula', art: ['tekne', 'robot-merhaba', 'robot-sevinc', 'robot-uzgun', 'ordek', 'ayi'], behind: true, modes: [{ id: 'kolay', stars: [12, 18, 24] }, { id: 'robot', stars: [5, 9, 13] }, { id: 'iki', stars: [1, 3, 6] }] });
+GAMES.push({ id: 'compass', icon: 'pusula', art: ['tekne', 'robot-merhaba', 'robot-sevinc', 'robot-uzgun', 'ordek', 'ayi'], behind: true, load: root => import('./compass3d.js').then(m => m.open(root)), modes: [{ id: 'kolay', stars: [12, 18, 24] }, { id: 'robot', stars: [5, 9, 13] }, { id: 'iki', stars: [1, 3, 6] }] });
 SPRITES.push('pusula');
 
 export const bearing = (a, b) => (Math.atan2(b.x - a.x, a.y - b.y) / RAD + 360) % 360;
@@ -79,11 +79,12 @@ Object.assign(Game.prototype, {
   },
 
   // ---- çizim
-  compassDraw(x) {
-    const Q = this.compass_; if (!Q || this.over) return; const { U, W, H } = this, P = this.compassPlace(), { s } = P, t = this.clock, cam = !this.touch, bot = this.mode.id === 'robot', TOY = ['ordek', bot ? 'robot-merhaba' : 'ayi'], at = p => ({ x: P.x + p.x * s, y: P.y + p.y * s }), pic = (k, X, Y, z, a = 0) => { x.save(); x.translate(X, Y); x.rotate(a); x.drawImage(sticker(k), -z / 2, -z / 2, z, z); x.restore(); };
+  compassDraw(x, dt = .016) {
+    const Q = this.compass_; if (!Q || this.over) return; const { U, W, H } = this, P = this.compassPlace(), { s } = P, t = this.clock, cam = !this.touch, bot = this.mode.id === 'robot', S = this.view?.scene?.isles ? this.view.scene : null, TOY = [Q.solo ? 'robot-merhaba' : 'ordek', bot ? 'robot-merhaba' : 'ayi'], at = p => ({ x: P.x + p.x * s, y: P.y + p.y * s }), pic = (k, X, Y, z, a = 0) => { x.save(); x.translate(X, Y); x.rotate(a); x.drawImage(sticker(k), -z / 2, -z / 2, z, z); x.restore(); };
     const box = (X, Y, w, h, q, c, line = INK, lw = U * .006) => { x.beginPath(); x.roundRect(X, Y, w, h, q); x.fillStyle = c; x.fill(); if (line) { x.strokeStyle = line; x.lineWidth = lw; x.stroke(); } }, word = (k, X, Y, z, c) => { x.font = `800 ${z}px ${FONT}`; x.fillStyle = c; x.fillText(k, X, Y + z * .06); };
-    x.save(); x.lineCap = x.lineJoin = 'round'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.globalAlpha = cam ? .35 : 1; const g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#0d3b66'); g.addColorStop(1, '#0f6f8f'); x.fillStyle = g; x.fillRect(0, 0, W, H); x.globalAlpha = 1;
+    x.save(); x.lineCap = x.lineJoin = 'round'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.globalAlpha = cam ? .35 : 1; if (!S || cam) { const g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#0d3b66'); g.addColorStop(1, '#0f6f8f'); x.fillStyle = g; x.fillRect(0, 0, W, H); } x.globalAlpha = 1;
     this.handsBehind?.(x);   // kamerada gerçek el, haritanın ve pusulanın arkasında
+    if (S) this.compassScene(x, S, P, dt); else {
     // Deniz haritası. Kenarlarındaki harfler pusuladakilerle aynıdır.
     const m = s * .3; x.globalAlpha = cam ? .7 : 1; box(P.x - m, P.y - m, P.w + m * 2, P.h + m * 2, s * .22, '#f3dca6', INK, U * .007); box(P.x, P.y, P.w, P.h, s * .12, '#3fb6e8', '#a9793b', U * .004); x.globalAlpha = 1;
     x.strokeStyle = '#ffffff55'; x.lineWidth = s * .035; for (let j = 0; j < 14; j++) { const X = P.x + s * (.5 + j * 2.63 % (COLS - 1)), Y = P.y + s * (.35 + j * 1.71 % (ROWS - .7)) + Math.sin(t * 1.4 + j) * s * .05; x.beginPath(); x.arc(X - s * .1, Y, s * .1, Math.PI, TAU); x.arc(X + s * .1, Y, s * .1, Math.PI, TAU); x.stroke(); }
@@ -102,11 +103,23 @@ Object.assign(Game.prototype, {
     x.save(); x.translate(D.x, D.y); x.rotate(Q.ang * RAD); for (const [k, c] of [[1, '#e5203a'], [-1, '#b9c0d4']]) { x.beginPath(); x.moveTo(-R * .1, 0); x.lineTo(0, -R * (k > 0 ? .8 : .42) * k); x.lineTo(R * .1, 0); x.closePath(); x.fillStyle = c; x.fill(); x.strokeStyle = INK; x.lineWidth = R * .03; x.stroke(); } x.beginPath(); x.arc(0, 0, R * .09, 0, TAU); x.fillStyle = '#ffcb2e'; x.fill(); x.stroke(); x.restore();
     // Dümen. Sıra robottayken soluktur.
     const V = P.wheel, mine = !Q.end && !Q.sail && Q.aim === null; x.globalAlpha = mine ? 1 : .55; helm(x, V.x, V.y, V.r * (1 - Q.press * .08 + (mine ? .025 * Math.sin(t * 5) : 0)), Q.press * .7, TEAM[Q.turn]); x.globalAlpha = 1;
-    if (Q.solo) { const w = U * .3, h = U * .085, { x: X, y: Y } = P.chips; box(X - w / 2, Y - h / 2, w, h, h / 2, TEAM[0], INK); pic('ordek', X - w * .32, Y, h * 1.3); for (let k = 0; k < CHARTS; k++) { x.beginPath(); x.arc(X + w * (-.02 + k * .17), Y, h * .22, 0, TAU); x.fillStyle = k < Q.round || Q.end ? '#ffcb2e' : k === Q.round ? '#fff' : '#0005'; if (k > Q.round) x.fillStyle = '#0005'; x.fill(); } }
+    }
+    if (Q.solo) { const w = U * .3, h = U * .085, { x: X, y: Y } = P.chips; box(X - w / 2, Y - h / 2, w, h, h / 2, TEAM[0], INK); pic(TOY[0], X - w * .32, Y, h * 1.3); for (let k = 0; k < CHARTS; k++) { x.beginPath(); x.arc(X + w * (-.02 + k * .17), Y, h * .22, 0, TAU); x.fillStyle = k < Q.round || Q.end ? '#ffcb2e' : k === Q.round ? '#fff' : '#0005'; if (k > Q.round) x.fillStyle = '#0005'; x.fill(); } }
     else for (const i of [0, 1]) { const on = Q.end ? Q.win === i : Q.turn === i, w = U * .24, h = U * .1 * (on ? 1.1 + .03 * Math.sin(t * 6) : .9), cx = P.chips.x + (i ? 1 : -1) * U * .135, Y = P.chips.y; x.globalAlpha = on ? 1 : .6; box(cx - w / 2, Y - h / 2, w, h, h / 2, TEAM[i], on ? '#fff' : INK, U * .008); pic(TOY[i], cx - w * .28, Y, h * 1.25); for (let k = 0; k < WINS; k++) { x.beginPath(); x.arc(cx + w * (.08 + k * .2), Y, h * .17, 0, TAU); x.fillStyle = k < Q.wins[i] ? '#ffcb2e' : '#0005'; x.fill(); } x.globalAlpha = 1; }
     // Yön tutunca kazanılan yıldızlar.
-    if (Q.sail?.stars && Q.sail.t < 1.3) { const n = Q.sail.stars, z = R * .3, u = Math.min(1, Q.sail.t * 5); for (let k = 0; k < n; k++) star(x, D.x + (k - (n - 1) / 2) * z * 1.15, D.y - R * .02, z * .55 * u); }
+    if (Q.sail?.stars && Q.sail.t < 1.3) { const n = Q.sail.stars, z = P.dial.r * .3, u = Math.min(1, Q.sail.t * 5); for (let k = 0; k < n; k++) star(x, P.dial.x + (k - (n - 1) / 2) * z * 1.15, P.dial.y - z * .07, z * .55 * u); }
     x.restore();
+  },
+  // Üç boyutlu deniz (compass3d.js). Yazılar okunur kalsın diye sahnenin üstüne burada yazılır.
+  compassScene(x, S, P, dt) {
+    const Q = this.compass_, { W, H, U } = this, { s } = P, t = this.clock, cam = !this.touch, bot = this.mode.id === 'robot', at = p => ({ x: P.x + p.x * s, y: P.y + p.y * s }), both = Q.solo ? [0] : [0, 1], G = Q.sail;
+    const ships = both.map(w => { const p = this.compassShip(w), i = Q.legs[w], sad = !!G && !G.stars && w === Q.turn, going = G && w === Q.turn, goal = i < 3 ? bearing(Q.P[i], Q.P[i + 1]) : bearing(Q.P[2], Q.P[3]), last = i ? bearing(Q.P[i - 1], Q.P[i]) : goal, near = !Q.solo && gap(this.compassShip(0), this.compassShip(1)) < .7; return { ...at(p), p, x: at(p).x + (near ? (w * 2 - 1) * s * .30 : 0), w, s: s * (Q.solo ? 1.25 : w === Q.turn || Q.end ? 1.12 : .95), turn: going ? G.a : i ? last : Q.solo ? 90 : 90 - w * 180, tilt: sad ? Math.sin(t * 24) * .14 : 0, hop: Q.end && Q.win === w ? Math.abs(Math.sin(t * 6)) * s * .16 : 0, who: Q.solo || bot && w ? 'robot' : w ? 'ayi' : 'ordek', mood: sad ? 'saskin' : Q.end && Q.win === w || going && G.stars ? 'sevinc' : 'gulumse' }; });
+    // Yanına gemi gelen şamandıra küçülüp yukarı kayar, gemiyi örtmez.
+    const buoys = Q.P.slice(1).map((p, i) => { const a = at(p), u = clamp(1.6 - Math.min(...ships.map(q => gap(q.p, p))) * 2, 0, 1); return { x: a.x + s * .34 * u, y: a.y - s * .34 * u, s: s * (1 - .3 * u), u, n: i + 1 }; });
+    const path = both.flatMap(w => Q.P.slice(0, Q.legs[w]).map((p, i) => { const k = Q.solo ? 0 : (w * 2 - 1) * s * .06, a = at(p), b = at(Q.P[i + 1]); return { a: { x: a.x + k, y: a.y }, b: { x: b.x + k, y: b.y }, w }; })); if (G?.stars) { const a = at(G.from), q = ships.find(o => o.w === Q.turn); path.push({ a, b: { x: q.x, y: q.y }, w: Q.turn }); } if (Q.solo && !Q.end && (Q.round < CHARTS - 1 || Q.tries > 1)) path.push({ a: at(this.compassShip(0)), b: at(Q.P[Q.legs[0] + 1]), w: null });
+    const next = Q.end ? null : at(Q.P[Q.legs[Q.turn] + 1]), art = S.render({ P, W, H, U, cam, isles: Q.isles.map(o => ({ ...at(o), k: o.k })), ships, buoys, next, path, marks: T.compass, ang: Q.ang, hint: Q.end ? null : Q.hint, wide: Q.solo ? 20 : NEAR[2], press: Q.press, mine: !Q.end && !G && Q.aim === null, turn: Q.turn, t, dt }); x.globalAlpha = cam ? .92 : 1; x.drawImage(art, 0, 0, W, H); x.globalAlpha = 1;
+    const word = (k, X, Y, z, c, edge) => { x.font = `800 ${z}px ${FONT}`; if (edge) { x.lineWidth = z * .22; x.strokeStyle = edge; x.strokeText(k, X, Y + z * .06); } x.fillStyle = c; x.fillText(k, X, Y + z * .06); }, m = s * .3; [[P.x + P.w / 2, P.y - m / 2], [P.x + P.w + m / 2, P.y + P.h / 2], [P.x + P.w / 2, P.y + P.h + m / 2], [P.x - m / 2, P.y + P.h / 2]].forEach(([X, Y], i) => word(T.compass[i], X, Y, s * .30, i ? INK : '#c00d28', '#fff3d6'));
+    for (const b of buoys) if (b.u < .4) word(b.n, b.x, b.y - b.s * .20, b.s * .40, INK, '#fff');
   },
   // El arkada kaldığı için parmağın ucu küçük bir halkayla önde gösterilir.
   compassFront(x, hands) { const { U } = this; x.save(); for (const { l } of hands) for (const [c, w] of [[INK, .012], ['#ffe14d', .006]]) { x.beginPath(); x.arc(l[8].x, l[8].y, U * .022, 0, TAU); x.strokeStyle = c; x.lineWidth = U * w; x.stroke(); } x.restore(); },
