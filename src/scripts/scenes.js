@@ -100,6 +100,7 @@ export const scenes = {
   bee: ['#ffe89a','#c98a08','yaban-ari'],
   octopus: ['#f2a58c','#7a2a3a','yaban-ahtapot'],
   snake: ['#2fa58c','#17456f','robot-tamam robot-sevinc'],
+  patrol: ['#1b1a3a','#e0702a','devriye-gemisi'],
   area: ['#f3ead6','#12a7b8','boya-robot'],
   dew: ['#3f9c2c','#2fae4a','damla-robot'],
   hole: ['#7cc65c','#6a3fd0','delik-robot'],
@@ -685,6 +686,14 @@ export function paint(ctx, id, time, target) {
       if(t<meet){ const [a,b]=p(k); drawMini(x,a,b-Math.abs(Math.sin(time*4))*2,5.4,MINIS[7],{t:time,wave:true}); }
       x.beginPath(); for(let i=0;i<=n*4;i++){ const [a,b]=p(u0-i*.075); i?x.lineTo(a,b):x.moveTo(a,b); } x.lineJoin='round'; x.strokeStyle='#1c1430'; x.lineWidth=3.4; x.stroke(); x.strokeStyle='#5ff4ff'; x.lineWidth=1.5; x.stroke();
       for(let i=n;i>0;i--){ const [a,b]=p(u0-i*.3); drawMini(x,a,b,4.8,MINIS[i===5?7:i-1],{t:time+i}); } { const [a,b]=p(u0); draw(t>meet&&t<meet+1?'robot-sevinc':'robot-tamam',a,b-3,23); } break;
+    }
+    case 'patrol': {
+      // Halkalı gezegenin üstünde gemi, vurulup ikiye ayrılan kaya.
+      x.fillStyle='#17163a'; x.fillRect(0,0,100,100); x.fillStyle='#fff'; for(let i=0;i<22;i++) x.fillRect((i*37.7)%100,(i*61.3)%100,1.2,1.2);
+      x.strokeStyle='#8f9fc4'; x.lineWidth=7; x.beginPath(); x.arc(92,10,52,1.2,3.5); x.stroke(); x.strokeStyle='#8a6440'; x.lineWidth=5; x.beginPath(); x.arc(92,10,44,1.2,3.5); x.stroke(); x.fillStyle='#e0a052'; x.beginPath(); x.arc(92,10,33,0,7); x.fill(); x.strokeStyle='#b8622c'; x.lineWidth=4; x.beginPath(); x.arc(92,4,30,.5,2.6); x.stroke();
+      const p=(time*.4)%1, u=Math.max(0,(p-.45)/.55), rock=(a,b,r)=>{ x.fillStyle='#7d6c64'; x.beginPath(); for(let i=0;i<9;i++){ const w=i/9*6.283, q=r*(.86+.2*((i*7)%3)/2); x.lineTo(a+Math.cos(w)*q,b+Math.sin(w)*q); } x.fill(); x.fillStyle='rgba(0,0,0,.25)'; x.beginPath(); x.arc(a-r*.25,b-r*.1,r*.26,0,7); x.fill(); };
+      if(p<.45){ rock(24,24,15); x.strokeStyle='#8ff6ff'; x.lineWidth=3; x.lineCap='round'; const k=p/.45, a=48-20*k, b=54-26*k; x.beginPath(); x.moveTo(a,b); x.lineTo(a-4,b-5); x.stroke(); } else { x.globalAlpha=1-u*u; rock(24-u*16,24+u*12,10); rock(24+u*14,24-u*16,10); x.globalAlpha=1; }
+      draw('devriye-gemisi',56,66+Math.sin(time*2)*2,64); break;
     }
     case 'area': {
       // Rulonun çizdiği halka kapanınca içi boyanır.

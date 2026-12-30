@@ -123,6 +123,7 @@ import './escort.js';
 import './hole.js';
 import './dew.js';
 import './area.js';
+import './patrol.js';
 import './sling.js';
 import './balloons.js';
 import './rain.js';
