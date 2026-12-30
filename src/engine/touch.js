@@ -6,7 +6,7 @@ import { Mood, drawKukla, drawLines } from './kukla.js';
 const TAU = Math.PI * 2, clamp = (v, a, b) => Math.min(b, Math.max(a, v)), RPS = { taş: 'point', kağıt: 'open', makas: 'scissors' };
 
 // Kamerasız oynanan oyunlar. Fuat'ın kararı: her oyun kamerasız da oynanır, yeni oyun bu listeye de eklenir (testi var).
-export const TOUCH = new Set([...WILD, 'sketch', 'crawl', 'catch', 'pop', 'quiz', 'trace', 'seek', 'pairs', 'row', 'hockey', 'color', 'rooms', 'count', 'circuit', 'differ', 'beam', 'scale', 'pizza', 'hours', 'train', 'float', 'molecule', 'homes', 'recycle', 'words', 'sea', 'shade', 'maze', 'brick', 'runner', 'copter', 'isles', 'hedge', 'strider', 'racer', 'hopper', 'helix', 'climber', 'meteor', 'swing', 'jetpack', 'rhythm', 'leap', 'bowling', 'hoops', 'golf', 'compass', 'puppet', 'route', 'cashier', 'treasure', 'tug', 'prism', 'gears', 'atom', 'acid', 'split', 'echo', 'chain', 'solar', 'atlas', 'grow', 'weather', 'onset', 'lingo', 'sleuth', 'dig', 'lamp', 'boxes', 'facts', 'mask', 'statue', 'angles', 'graph', 'lever', 'orbit', 'bridge', 'magnet', 'periodic', 'equation', 'matter', 'germs', 'organs', 'syllables', 'story', 'typo', 'station', 'timetrip', 'eyes', 'checkers', 'chess', 'depot', 'snake', 'cubes', 'harvest', 'four', 'sudoku', 'blocks', 'flight', 'sling', 'xray', 'slice', 'ball', 'mole', 'pong', 'simon', 'rps', 'beat', 'drums', 'piano', 'wave', 'kick', 'keeper', 'dodge', 'fight', 'foam', 'sax', 'trumpet', 'guitar', 'violin', 'pose', 'free', 'shapes', 'slime', 'aim']);
+export const TOUCH = new Set([...WILD, 'sketch', 'crawl', 'catch', 'pop', 'quiz', 'trace', 'seek', 'pairs', 'row', 'hockey', 'color', 'rooms', 'count', 'circuit', 'differ', 'beam', 'scale', 'pizza', 'hours', 'train', 'float', 'molecule', 'homes', 'recycle', 'words', 'sea', 'shade', 'maze', 'brick', 'runner', 'copter', 'isles', 'hedge', 'strider', 'racer', 'hopper', 'helix', 'climber', 'meteor', 'swing', 'jetpack', 'rhythm', 'leap', 'bowling', 'hoops', 'golf', 'compass', 'puppet', 'route', 'cashier', 'treasure', 'tug', 'prism', 'gears', 'atom', 'acid', 'split', 'echo', 'chain', 'solar', 'atlas', 'grow', 'weather', 'onset', 'lingo', 'sleuth', 'dig', 'lamp', 'boxes', 'facts', 'mask', 'statue', 'angles', 'graph', 'lever', 'orbit', 'bridge', 'magnet', 'periodic', 'equation', 'matter', 'germs', 'organs', 'syllables', 'story', 'typo', 'station', 'timetrip', 'eyes', 'checkers', 'chess', 'depot', 'snake', 'cubes', 'harvest', 'four', 'sudoku', 'blocks', 'tower', 'flight', 'sling', 'xray', 'slice', 'ball', 'mole', 'pong', 'simon', 'rps', 'beat', 'drums', 'piano', 'wave', 'kick', 'keeper', 'dodge', 'fight', 'foam', 'sax', 'trumpet', 'guitar', 'violin', 'pose', 'free', 'shapes', 'slime', 'aim']);
 // Farenin basmadan da el sayıldığı oyunlar. Ötekilerde tıklamak gerekir, yoksa üstünden geçmek vuruş olurdu.
 const HOVER = new Set([...WILD, 'snake', 'flight', 'catch', 'eyes', 'station', 'syllables', 'organs', 'germs', 'matter', 'magnet', 'aim', 'seek', 'slice', 'ball', 'pong', 'kick', 'keeper', 'foam', 'hockey', 'beam', 'brick', 'dig', 'lamp', 'statue']);
 const DUO = new Set(['hockey', 'beam', 'brick', 'pong']);
@@ -52,6 +52,8 @@ export class Touch {
     if (g.id === 'rhythm' && (arrow || hit)) { if (!this.held.has(k)) g.rhythmTap(); this.held.add(k); return true; }
     // Roket çantasında boşluk, Enter ve yukarı ok basılı kaldıkça robot yükselir.
     if (g.id === 'jetpack' && (arrow || hit)) { if (k !== 'ArrowDown') this.held.add(k); return true; }
+    // Bulut Kulesi'nde boşluk ve Enter katı bırakır, sağ ve sol ok vinci götürür.
+    if (g.id === 'tower' && (arrow || hit)) { if (hit && !this.held.has(k)) (g.towerPad ||= {}).go = true; this.held.add(k); return true; }
     // Kancalı robotta boşluk, Enter ve oklar basılı kaldıkça ip tutulur.
     if (g.id === 'swing' && (arrow || hit)) { this.held.add(k); return true; }
     // Uzay kalkanında sağ ve sol ok basılı kaldıkça gemi o yana gider.
@@ -122,6 +124,12 @@ export class Touch {
     if (g.id === 'leap') { let on = this.held.size > 0; for (const p of this.points.values()) { if (p.on) on = true; else p.tapped = false; } g.leapHold = on; this.active(g, dt); return []; }
     // Roket çantasında ekranın neresine olursa olsun basılı tutmak yükseltir, kaldırmak alçaltır.
     if (g.id === 'jetpack') { let on = this.held.size > 0; for (const p of this.points.values()) { if (p.on) on = true; else p.tapped = false; } g.jetpackFire = on; this.active(g, dt); return []; }
+    // Bulut Kulesi'nde her yeni dokunuş katı bırakır. Vinci götürme sürümünde vinç parmağın altına gider, parmak kalkınca kat düşer; çok kısa dokunuş vinci yalnızca çağırır.
+    if (g.id === 'tower') {
+      const P = g.towerPad ||= {}, drive = g.towerRules().drive; P.dir = [...this.held].reduce((s, k) => s + (ARROWS[k]?.[0] || 0), 0); P.x = P.dir ? null : P.x ?? null; for (const p of this.points.values()) {
+        if (p.on && p.fresh) { p.long = 0; p.done = !drive; if (!drive) P.go = true; } if (p.on) { p.long = (p.long || 0) + dt; if (drive) P.x = p.x; } else if (p.tapped) { if (!p.done && (!drive || p.long > .2)) P.go = true; p.tapped = p.done = false; } }
+      this.active(g, dt); return [];
+    }
     // Kancalı robotta ekranın neresine olursa olsun basılı tutmak ipi tutar, kaldırmak bırakır.
     if (g.id === 'swing') { let on = this.held.size > 0; for (const p of this.points.values()) { if (p.on) on = true; else p.tapped = false; } g.swingHold = on; this.active(g, dt); return []; }
     // Uzay kalkanında gemi parmakla sürüklendiği kadar gider, basınca sıçramaz.
