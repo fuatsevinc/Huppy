@@ -55,7 +55,7 @@ export default {
     shareFail: 'Não foi possível abrir a tela de compartilhar e o vídeo foi baixado. Você pode escolhê-lo no aplicativo para compartilhar.', saved: 'Vídeo baixado. Ele está na pasta Downloads.', savedIos: 'Se o navegador perguntar, permita o download. O vídeo vai para a pasta Downloads do app Arquivos.', savePhotos: 'Salvar em Fotos', photosHint: 'Escolha “Salvar Vídeo” na tela seguinte e o vídeo vai para Fotos.', savedApp: 'Vídeo salvo na galeria.', shareHint: 'Toque em Compartilhar. Na tela seguinte aparecem WhatsApp, Instagram e os outros aplicativos do celular.', savedOpen: 'Vídeo baixado. {name} abriu em uma nova aba. Escolha lá o vídeo da pasta Downloads.',
     adBreak: 'Exemplo: o anúncio em tela cheia entre os jogos vai aparecer aqui', adGo: 'Continuar',
     handShow: 'Mostre a mão para a câmera', handWait: 'Mostre a mão, o jogo está esperando', level: 'Nível {n}', missed: 'Escapou', series: '{n} seguidos!',
-    record: 'Novo recorde!', caught: 'Apanhado!', over: 'Fim de jogo', toStar: 'Mais {p} para a estrela {n}', allStars: 'As três estrelas são suas', longest: 'Maior sequência: {n}',
+    record: 'Novo recorde!', caught: 'Apanhado!', noLives: 'Sem vidas!', over: 'Fim de jogo', toStar: 'Mais {p} para a estrela {n}', allStars: 'As três estrelas são suas', longest: 'Maior sequência: {n}',
     notes: ['Dó', 'Ré', 'Mi', 'Fá', 'Sol', 'Lá', 'Si'],
     // Kamerasız oynarken gösterilen kısa anlatım
     touch: {
