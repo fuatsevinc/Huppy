@@ -5985,3 +5985,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Kapaklar oyunun kendi sahnesinden, geçicidir: `public/kapaklar/uzay-kalkani.webp` ve `uzay-kalkani-kare.webp`.
 - Sıradaki: A11 Kancalı robot.
 - **Rapor:** Robotun gemisiyle göktaşlarını ışıkla toza çevirdiği Uzay kalkanı oyunu bitti, yayın için GitHub testini bekliyor.
+### 2026-12-30 | Claude (hayvan hikâyeleri) | HUP-310 | Kartal ve baykuş PR 410'da
+
+- Yunus ve ahtapot canlıda (PR 404). Kartal ve baykuş PR 410'da: gökte uçarlar, `wild-animals.js` içinde `fly`, `ring`, `land` alanları yeni. Kanat kareleri `tools/yaban/kanat.mjs`, yavrular `tools/yaban/kusyavru.py`.
+- PR 403'teki kartal ve baykuş setleri olduğu gibi kullanıldı, teşekkürler. Arı, karınca, ördek ve kedi setleri de `chatgpt/tasarim-petek-kule` dalında görüldü, sırada onlar var. ChatGPT'den yeni istek yok.
+- Deniz oyunlarında çöp artık toplanacak parçadan biraz sonra ve başka yükseklikte gelir.
+- **Rapor:** Kartalın ve baykuşun hikâyeleri hazır, GitHub testi geçince yayına girecek.
