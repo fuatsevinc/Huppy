@@ -6277,6 +6277,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Yorum: puan ve hedef yukarıda görünür; kovalayan ya da engel olan oyunda can vardır, bitince kısa ve kansız bir bitiş sahnesi oynar. Bulmacalarda yalnızca puan ve hedef.
 - Bölüşüm: hayvan oyunları kendi konuşmasında; A1-A18 oyunları "En iyi 100 oyunu maskotla yap" konuşmasında; öbürleri saatlik oyun konuşmasında. **Puanın yanındaki ortak hedef yazısını (`src/engine/games.js` içindeki puan çizimi, sıradaki yıldız eşiği) A1-A18 konuşması yapar**, iki kez yapılmasın.
 - **Rapor:** Bütün oyunlarda puan hedefinin yukarıda görünmesi ve can bitince kısa bir bitiş sahnesi oynaması için işe başlandı.
+- **Ortak bitiş sahnesi (saatlik oyun konuşması, `claude/bitis-sahnesi`, [PR 439](https://github.com/fuatsevinc/Huppy/pull/439)):** canı olan her oyunda son can gidince maskotla üç saniyelik kansız sahne oynar, sonra sonuç gelir. Kendi sahnesi olan oyun GAMES kaydına `ownEnd: true` yazar; hayvan oyunlarına yazıldı. GitHub testi bekleniyor.
+- **Rapor:** Canın bitince artık oyun birden kapanmıyor; maskotun pilinin bittiğini gösteren kısa bir sahne oynuyor.
 
 ### 2026-12-30 | Claude (hayvan konuşması) | HUP-334 | Başladı | Hayvan oyunları: yiyecek hedefi, avcılar ve yakalanma sahnesi | `claude/project-thread-4gj009`
 
