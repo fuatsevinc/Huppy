@@ -55,7 +55,7 @@ export default {
     shareFail: 'L’écran de partage ne s’est pas ouvert, la vidéo a été téléchargée. Tu peux la choisir depuis l’application pour la partager.', saved: 'Vidéo téléchargée. Elle est dans le dossier Téléchargements.', savedIos: 'Si le navigateur le demande, accepte le téléchargement. La vidéo va dans le dossier Téléchargements de l’app Fichiers.', savePhotos: 'Enregistrer dans Photos', photosHint: 'Choisis « Enregistrer la vidéo » sur l’écran suivant et la vidéo ira dans Photos.', savedApp: 'Vidéo enregistrée dans la galerie.', shareHint: 'Appuie sur Partager. WhatsApp, Instagram et les autres applications de ton téléphone s’affichent ensuite.', savedOpen: 'Vidéo téléchargée. {name} s’est ouvert dans un nouvel onglet. Choisis-y la vidéo du dossier Téléchargements.',
     adBreak: 'Exemple : la publicité plein écran entre deux jeux s’affichera ici', adGo: 'Continuer',
     handShow: 'Montre ta main à la caméra', handWait: 'Montre ta main, le jeu t’attend', level: 'Niveau {n}', missed: 'Raté', series: '{n} d’affilée !',
-    record: 'Nouveau record !', caught: 'Attrapé !', over: 'Partie terminée', toStar: 'Encore {p} pour l’étoile {n}', allStars: 'Les trois étoiles sont à toi', longest: 'Meilleure série : {n}',
+    record: 'Nouveau record !', caught: 'Attrapé !', noLives: 'Plus de vies !', over: 'Partie terminée', toStar: 'Encore {p} pour l’étoile {n}', allStars: 'Les trois étoiles sont à toi', longest: 'Meilleure série : {n}',
     notes: ['Do', 'Ré', 'Mi', 'Fa', 'Sol', 'La', 'Si'],
     // Kamerasız oynarken gösterilen kısa anlatım
     touch: {

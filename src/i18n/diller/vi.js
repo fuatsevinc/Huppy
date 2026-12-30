@@ -55,7 +55,7 @@ export default {
     shareFail: 'Không mở được màn hình chia sẻ nên video đã được tải xuống. Bạn có thể chọn video ngay trong ứng dụng để chia sẻ.', saved: 'Đã tải video xuống. Video nằm trong thư mục Tải xuống.', savedIos: 'Nếu trình duyệt hỏi, hãy cho phép tải xuống. Video nằm trong thư mục tải về của ứng dụng Tệp.', savePhotos: 'Lưu vào Ảnh', photosHint: 'Chọn “Lưu video” ở màn hình tiếp theo, video sẽ vào ứng dụng Ảnh.', savedApp: 'Đã lưu video vào thư viện.', shareHint: 'Chạm vào Chia sẻ. WhatsApp, Instagram và các ứng dụng khác trên điện thoại sẽ hiện ra.', savedOpen: 'Đã tải video xuống. {name} đã mở trong thẻ mới. Hãy chọn video từ thư mục Tải xuống ở đó.',
     adBreak: 'Mẫu: quảng cáo toàn màn hình giữa các trò chơi sẽ hiện ở đây', adGo: 'Tiếp tục',
     handShow: 'Đưa tay ra trước camera', handWait: 'Đưa tay ra, trò chơi đang chờ', level: 'Cấp {n}', missed: 'Trượt rồi', series: '{n} lần liên tiếp!',
-    record: 'Kỷ lục mới!', caught: 'Bị bắt rồi!', over: 'Hết lượt', toStar: 'Thêm {p} điểm để được sao thứ {n}', allStars: 'Bạn đã có đủ ba sao', longest: 'Chuỗi dài nhất: {n}',
+    record: 'Kỷ lục mới!', caught: 'Bị bắt rồi!', noLives: 'Hết mạng rồi!', over: 'Hết lượt', toStar: 'Thêm {p} điểm để được sao thứ {n}', allStars: 'Bạn đã có đủ ba sao', longest: 'Chuỗi dài nhất: {n}',
     notes: ['Đồ', 'Rê', 'Mi', 'Fa', 'Sol', 'La', 'Si'],
     // Kamerasız oynarken gösterilen kısa anlatım
     touch: {
