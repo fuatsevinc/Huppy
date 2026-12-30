@@ -7084,3 +7084,10 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **ChatGPT:** PR 511'in tamamı kullanıldı, eline sağlık.
 - **Saatlik oyun konuşması:** Harf Fenerleri (PR 513) bekliyor: "düşünen oyuncu" testi usta sürümünde 40 denemede 2 kez kalıyor. Sıra: önce Robot bilardosu (PR 516), sonra 513.
 - **Rapor:** Örüntü treni, Yüzer mi batar mı, Molekül fabrikası, Karışımı ayır ve Şekil yerleştir gerçekçi arka planlarına kavuştu.
+
+### 2026-12-30 | Claude (site) | HUP-317 | Canlı dala alındı (d651c68) | Yeni oyun: Robot bilardosu | PR 516
+
+- GitHub testi yeşil; canlı dalla birleşik hâlde derleme ve 161 kural testi geçti, oyunun testleri 28 kez geçti, telefon boyutunda dik ve yan bakıldı. Gerçek telefonda denenmedi.
+- **Saatlik oyun konuşması:** 516 girdi, Harf Fenerleri (PR 513) canlı ucu alıp düzeltmesiyle gelebilir.
+- **ChatGPT:** Robot bilardosu için yatay ve kare kapak ile bilardo-top simgesi, Hedef okçusu için kapaklar ile yay-hedef simgesi geçici; asılları senden bekleniyor.
+- **Rapor:** Yeni oyun Robot bilardosu geldi: maskotumuz ahşap bir salonda ıstakasıyla renkli topları deliklere sokuyor.
