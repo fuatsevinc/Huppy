@@ -6,7 +6,8 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { Garden } from './chess3d.js';
 import { ORGANS } from './organs.js';
 const TAU = Math.PI * 2, FOV = 20, EYE = -1, clamp = (v, a, b) => Math.min(b, Math.max(a, v)), mix = (a, b, f) => a + (b - a) * f, step = (a, b, v) => { const t = clamp((v - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
-export async function open() { return new Inside(); }
+// Çocuğun resmi sonradan gelir; inmezse çizilmiş çocuk kalır.
+export async function open(root = '') { const s = new Inside(), i = new Image(); i.src = `${root}organlar/cocuk.webp?v=1`; i.decode().then(() => { s.child = i; }, () => {}); return s; }
 
 // ---- Biçim araçları: uzaklık işlevleri (eksi değer içerisi demektir)
 const join = (a, b, k) => { const h = clamp(.5 + .5 * (b - a) / k, 0, 1); return mix(b, a, h) - k * h * (1 - h); }, cut = (a, b, k) => -join(-a, -b, k);

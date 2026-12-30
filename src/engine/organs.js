@@ -14,7 +14,7 @@ export const ORGANS = [
 // tag: mercekteki organın adı hemen yazılır mı. clue: ad yerine görevi sorulur.
 export const RULES = { kolay: { tag: true, clue: false }, orta: { tag: false, clue: false }, zor: { tag: false, clue: true } };
 export const ROUNDS = ORGANS.length, HOLD = 1.1, ZOOM = 1.25;   // ZOOM: üç boyutlu mercek ortasına göre büyütür, ortadaki organ yerinde kalır
-const ORDER = ['akciger', 'karaciger', 'bagirsak', 'mide', 'kalp', 'beyin'], TOP = 1.3, LOW = 2.9, LOOK = { skin: '#e9b083', hair: '#4a2a1a', shirt: '#2f9be0' };
+const ORDER = ['akciger', 'karaciger', 'bagirsak', 'mide', 'kalp', 'beyin'], TOP = 1.5, LOW = 2.9, LOOK = { skin: '#e9b083', hair: '#4a2a1a', shirt: '#2f9be0' };
 GAMES.push({ id: 'organs', icon: 'organ', load: root => import('./organs3d.js').then(m => m.open(root)), art: ['robot-dusun', 'robot-sevinc'], family: true, behind: true, modes: Object.keys(RULES).map(id => ({ id, stars: [8, 12, 16] })) });
 SPRITES.push('organ');
 
@@ -56,7 +56,7 @@ Object.assign(Game.prototype, {
     const txt = (str, X, Y, z, c, max = 0, line = 0) => { x.font = `800 ${z}px ${FONT}`; if (max) { const m = x.measureText(str).width || 1; if (m > max) x.font = `800 ${z * max / m}px ${FONT}`; } x.textAlign = 'center'; x.textBaseline = 'middle'; if (line) { x.strokeStyle = INK; x.lineWidth = z * line; x.strokeText(str, X, Y); } x.fillStyle = c; x.fillText(str, X, Y); };
     x.save(); x.lineCap = x.lineJoin = 'round'; if (!cam && !this.view?.fon) { const g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#8e6bff'); g.addColorStop(1, '#3a2391'); x.fillStyle = g; x.fillRect(0, 0, W, H); }
     this.handsBehind?.(x);   // gerçek el merceğin arkasında kalır
-    if (!B.own) drawChild(x, B, readFace(faceAt(B.x, B.y - B.h * .5, B.h, { open: won ? .12 : 0, shut: t % 4 > 3.85 })), H);
+    if (!B.own && S?.child?.naturalWidth) photoChild(x, S.child, B, H, t); else if (!B.own) drawChild(x, B, readFace(faceAt(B.x, B.y - B.h * .5, B.h, { open: won ? .12 : 0, shut: t % 4 > 3.85 })), H);
     const one = (i, big = 1) => { const o = ORGANS[i], p = this.organsAt(o.c || o.at[0]); drawOrgan(x, o.id, p.x, p.y, o.s * B.h * big, t, B.side); };
     // Bulunan organ gövdenin önünde büyüyüp durur. İpucu: yeri sarı yanıp söner.
     if (won && S) { const p = spot(Q.goal), z = B.h * .95, g = x.createRadialGradient(p.x, p.y, 0, p.x, p.y, z); g.addColorStop(0, '#fff6d8e8'); g.addColorStop(.45, '#ffe9a890'); g.addColorStop(1, '#ffe9a800'); x.fillStyle = g; x.fillRect(p.x - z, p.y - z, z * 2, z * 2); x.drawImage(deep({ only: Q.goal }), 0, 0, W, H); } else if (won) one(Q.goal, 1.5 + .07 * Math.sin(t * 5)); else if (this.organsHint()) for (const a of ORGANS[Q.goal].at) { const p = this.organsAt(a); x.beginPath(); x.arc(p.x, p.y, B.h * (.2 + .04 * Math.sin(t * 7)), 0, TAU); x.strokeStyle = INK; x.lineWidth = U * .014; x.stroke(); x.strokeStyle = '#ffe14d'; x.lineWidth = U * .008; x.stroke(); }
@@ -89,6 +89,12 @@ function frame(x, l, R) {
 function drawChild(x, B, f, H) {
   const { h, x: X, y: Y } = B, L = h * .025; for (const s of [-1, 1]) { const arm = () => { x.beginPath(); x.moveTo(X + s * h * .56, Y + h * .36); x.quadraticCurveTo(X + s * h * .92, Y + h * .9, X + s * h * .9, Y + h * 1.95); }; for (const [c, w] of [[INK, .27], [LOOK.skin, .22]]) { arm(); x.strokeStyle = c; x.lineWidth = h * w; x.stroke(); } x.save(); x.beginPath(); x.rect(X - h * 2, Y, h * 4, h * 1.05); x.clip(); for (const [c, w] of [[INK, .36], [LOOK.shirt, .31]]) { arm(); x.strokeStyle = c; x.lineWidth = h * w; x.stroke(); } x.restore(); x.beginPath(); x.arc(X + s * h * .9, Y + h * 2.05, h * .15, 0, TAU); x.fillStyle = LOOK.skin; x.fill(); x.strokeStyle = INK; x.lineWidth = L; x.stroke(); }
   drawPerson(x, f, [], LOOK, H); x.beginPath(); x.rect(X - h * .62, Y + h * 2.95, h * 1.24, H); x.fillStyle = '#2b3c8f'; x.fill(); x.strokeStyle = INK; x.lineWidth = L; x.stroke();
+}
+// Resimdeki çocuk (public/organlar/cocuk.webp): çenesi ve boyu organların yerine oturur. Dik ve kısa ekranda bacaklar alt kenara kadar uzar.
+const PHOTO = { x: 500, chin: 406, unit: 264, hem: 1122 };
+function photoChild(x, img, B, H, t) {
+  const s = B.h / PHOTO.unit, w = img.naturalWidth, h = img.naturalHeight, X = B.x - PHOTO.x * s, cut = B.y + (PHOTO.hem - PHOTO.chin) * s, b = 1 + .006 * Math.sin(t * 1.6);
+  x.save(); x.translate(B.x, 0); x.scale(b, 1); x.translate(-B.x, 0); x.drawImage(img, 0, PHOTO.hem, w, h - PHOTO.hem, X, cut - 1, w * s, Math.max((h - PHOTO.hem) * s, H - cut) + 2); x.drawImage(img, 0, 0, w, PHOTO.hem, X, B.y - PHOTO.chin * s, w * s, PHOTO.hem * s); x.restore();
 }
 // Merceğin içindeki gövde: pembe zemin, omurga ve kaburgalar.
 function inside(x, B) {
