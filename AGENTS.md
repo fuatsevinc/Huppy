@@ -28,3 +28,4 @@ Ortak dosya: [`ILETISIM.md`, `koordinasyon` dalında](https://github.com/fuatsev
 - Site adı, adresi, reklam ve işletme bilgileri yalnızca `src/config/site.js` içindedir. Buradaki kişisel bilgileri başka yere kopyalama, tahminle doldurma.
 - Kapaklar ve oyun resimleri `tools/thumbs.html` ve `tools/art/` ile üretilir. `npm run thumbs` elle konan kapakların üstüne yazar.
 - Diğer kurallar: [CONTRIBUTING.md](CONTRIBUTING.md), yeni oyun: [docs/yeni-oyun.md](docs/yeni-oyun.md), reklam ve gizlilik: [docs/yayin-ve-reklam.md](docs/yayin-ve-reklam.md).
+- İnceleme yöntemleri `.agents/skills/` içindedir (Claude aynı dosyaları `.claude/skills/` üzerinden okur): kod inceleme, düğme, güvenlik ve çeviri denetimi. Yalnızca işine uyanı aç, her işte hepsini okuma.
