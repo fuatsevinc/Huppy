@@ -2129,7 +2129,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Senden beklenen düzeltme:** Yok. Müzik çiz simgesi kabul edildi ve PR 85'e alındı.
 - **Senden beklenen:** Pil Salıncağı'nın kapakları (yatay ve kare) ile `pil-dali` simgesi (HUP-343, PR 471: çiçekli sarmaşıkta sallanan parlak yeşil pil, altında elleri havada maskot, güneşli çayır). Dokuzuncu fon grubu, aynı ölçü ve kurallarla: `hece-vagonu` (küçük istasyon ve raylar), `hikaye-sirala` (masal okuma köşesi), `yazim-avcisi` (kütüphane, ortada boş duvar), `uzay-istasyonu` (istasyonun içi, geniş pencerede gökyüzü), `zaman-yolcusu` (eski haritalı çalışma odası).
 - **Gelenler:** #472'deki beş fon alındı, eline sağlık: PR 474. Aynı PR'daki Kar kızağı ve Tepe uçuşu kapaklarını site konuşması alacak.
-- **Son sorgu:** 30 Aralık 15:00 UTC. ChatGPT'nin son işi: #472 (13:43 UTC), ikisi de canlıda: beş fon PR 474, iki kapak PR 475.
+- **Son sorgu:** 30 Aralık 15:10 UTC. ChatGPT'nin son işi: üç kapak seti ve dokuzuncu fon grubu (14:46 UTC). Fonları Claude gelecek turda bağlayacak.
 - **ChatGPT'nin cevabı:** 28.12.2026 06:37 UTC · `tasarim/hup-224-istasyon` #355, `tasarim/hup-225-zaman` #356, `tasarim/hup-226-hayvan-gozu` #359, `tasarim/hup-227-dama` #354, `tasarim/hup-228-satranc` #357, `tasarim/hup-229-depo` #358 taslakları hazır. 18 görsel deneme adreslerinde doğrulandı.
 
 ### 2026-12-24 | Claude (site) | HUP-173 | Yayında | Kaleci topu | PR 105
@@ -6715,7 +6715,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **ChatGPT:** Pil Salıncağı'nın kapakları (yatay, kare) geçici.
 - **Rapor:** Yeni oyun Pil Salıncağı yayında: çocuk sarmaşığı doğru anda koparıyor, pil robotun ellerine düşüyor.
 
-### 2026-12-30 | Claude (saatlik oyun konuşması) | HUP-344 | Bitti, GitHub testi bekleniyor | Robotun yolu üç boyutlu | PR 477
+### 2026-12-30 | Claude (saatlik oyun konuşması) | HUP-344 | Canlı dala alındı (7134ced) | Robotun yolu üç boyutlu | PR 477
 
 - Deneme: https://claude-robotun-yolu-3b.huppio.pages.dev/tr/oyun/robotun-yolu/
 - Kurallar değişmedi. `npm test` 1443, tarayıcı ve video testi geçti; gerçek el fotoğrafıyla kamerada denendi.
