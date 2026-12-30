@@ -17,6 +17,7 @@ const root = new URL('../', import.meta.url), read = p => readFileSync(new URL(p
 
 for (const l of LANGS) test(`${l} sponsor yazıları eksiksiz`, () => {
   const t = SPONSOR_TEXTS[l]; assert.deepEqual(Object.keys(t), Object.keys(SPONSOR_TEXTS.tr)); assert.ok(Object.values(t).every(Boolean)); assert.deepEqual(Object.keys(t.form), Object.keys(SPONSOR_TEXTS.tr.form)); assert.deepEqual(Object.keys(t.form.fields), Object.keys(MAX)); assert.ok(Object.values({ ...t.form, ...t.form.fields }).every(Boolean));
+  assert.deepEqual(Object.keys(t.video), Object.keys(SPONSOR_TEXTS.tr.video)); assert.deepEqual(Object.keys(t.video.film), Object.keys(SPONSOR_TEXTS.tr.video.film)); assert.ok(Object.values({ ...t.video, ...t.video.film }).every(Boolean) && t.video.intro.includes('13') && t.video.film.claim.includes('Huppio'));
   assert.equal(t.form.steps.length, 3); assert.ok(t.form.steps[2].includes('PayPal') && t.privacy.includes('PayPal'));
   assert.ok(t.form.note.includes('{n}') && t.privacy.includes('{n}') && t.privacy.includes('30'));
   assert.ok(t.title.length <= 52 && t.description.length <= 160, `${t.description.length}`); for (const s of [t.rule, t.join, t.form.note]) assert.match(s, /^[^[\]]*\[[^[\]]+\][^[\]]*$/);

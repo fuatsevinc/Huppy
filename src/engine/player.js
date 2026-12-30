@@ -143,7 +143,7 @@ import { T, fill, nameOf, howOf, versionName } from '../i18n/oyun.js';
 import { ROOT, pageUrl } from '../scripts/root.js';
 import { adBetweenGames } from '../scripts/ads.js';
 import { moveFocus } from '../scripts/spatial.js';
-import { counter } from '../scripts/sayac.js'; import { memory } from '../scripts/hatirla.js'; import { carry } from '../scripts/kaynak.js';
+import { counter } from '../scripts/sayac.js'; import { memory } from '../scripts/hatirla.js'; import { players } from '../scripts/oyuncu.js'; import { STARS } from '../data/hedefler.js'; import { carry } from '../scripts/kaynak.js';
 
 const $ = id => document.getElementById(id), clamp = (v, a, b) => Math.min(b, Math.max(a, v)), dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
 const video = $('src'), out = $('out'), hud = $('hud'), ox = out.getContext('2d', { alpha: false }), hx = hud.getContext('2d');
@@ -294,7 +294,7 @@ const screenSize = () => { const r = clamp(innerWidth / innerHeight, .5, 2); ret
 // Telefon dönünce ölçüler değişir. Puan, can ve süre korunur; alan yeni ekrana göre kurulur ve oyun geri sayımla sürer.
 function rotate() {
   setup(); body = null; tracks = []; if (!game) return;
-  game.stop(); game = game.turned(W, H, picks[mode]); game.view = { frame, get fon() { return !!touch && fonAt === mode; }, get stage() { return stage; }, get scene() { return scenes[mode] || null; } };
+  const was = game; game.stop(); game = game.turned(W, H, picks[mode]); if (settled === was) settled = game; aimStage(); game.view = { frame, get fon() { return !!touch && fonAt === mode; }, get stage() { return stage; }, get scene() { return scenes[mode] || null; } };
 }
 // Nesne boyama yalnızca "Tel ve boya" açılınca hazırlanır; öbür oyunlar 6 MB daha az indirir.
 let segModel = null;
@@ -396,6 +396,26 @@ function playLook(now, dt) {
   ox.drawImage(frame, 0, 0); look.draw(ox, W, H, art, touch ? 1 : .6); if (!touch) { drawHud(now, dt); ox.globalAlpha = .55; drawFront(ox, frame, seenHands(), W, H); ox.globalAlpha = 1; if (hudInVideo) ox.drawImage(hud, 0, 0); } if (now > toastUntil) hint(''); look.words(ox, W, H, touch ? T.nearTouch : T.nearHand); finishFrame(now);
 }
 
+// ---- oyuncu kartı: biten turun puanı ve sıradaki bölüm. Kayıt: scripts/oyuncu.js, bölümler: data/hedefler.js
+let settled = null, reached = false; const WIN = JSON.parse($('kazanc').dataset.yazi);
+const starsOf = g => g.stars || g.mode?.stars || STARS[g.id];
+// Sıradaki bölümün puanı game.target alanına yazılır; oyunun içinde puanın yanında görünen hedef de odur.
+function aimStage() { const n = game && players.next(game.id, game.mode?.id, starsOf(game)); if (!game) return; game.target = n?.goal || 0; game.stage = n?.no || 0; }
+// Hayvan hikâyelerinde her bölüm ayrı bir turdur ve oyun kapanmadan biter.
+function settle() {
+  const Q = game.wild_, done = Q ? Q.phase === 'film' || Q.phase === 'bitti' : game.over, turn = Q || game;
+  if (game.target && !reached && !done && game.score >= game.target) { reached = true; toast(fill(WIN.stagePassed, { n: game.stage })); sound?.fx('level'); }
+  if (!done) { if (settled === turn) settled = null; if (Q) $('kazanc').hidden = true; return; }
+  if (settled !== turn) { settled = turn; $('kartac').hidden = true; $('kazanc').firstElementChild.textContent = ''; const r = players.finish(game.id, game.mode?.id, game.score, starsOf(game)); if (r) { showWin(r); if (r.saved) dispatchEvent(new Event('huppio-kart')); } }
+  $('kazanc').hidden = !$('kazanc').firstElementChild.textContent || (Q && !game.over ? Q.phase !== 'bitti' : game.clock - game.endAt < 1.3);
+}
+function showWin(r) {
+  const [head, line, small] = $('kazanc').children, has = !!players.mine; head.textContent = fill(WIN.won, { n: r.points }) + (r.level ? ' · ' + fill(WIN.levelUp, { n: r.level }) : '');
+  line.textContent = [r.passed && (r.next ? fill(WIN.stagePassed, { n: r.passed }) : WIN.lastStage), r.next && fill(WIN.nextGoal, { n: r.next.no, p: r.next.goal })].filter(Boolean).join(' ');
+  small.textContent = has ? r.saved ? WIN.saved : WIN.fail : WIN.ask; $('kartac').hidden = has;
+}
+$('kartac').onclick = () => { const c = players.create(fill(WIN.auto, { n: 1 }), 'robot-merhaba'); $('kazanc').children[2].textContent = c ? WIN.saved : WIN.fail; $('kartac').hidden = true; if (c) dispatchEvent(new Event('huppio-kart')); };
+
 // ---- oyunlar
 function playGame(now, dt) {
   if (look) { playLook(now, dt); return; }
@@ -413,13 +433,13 @@ function playGame(now, dt) {
   game.handsBehind = behind ? x => { drawFront(x, frame, seenHands(), W, H); if (hudInVideo) x.drawImage(hud, 0, 0); } : null;
   if (touch) { if (now > toastUntil) hint(''); } else if (game.def.held || game.def.bare) { hx.clearRect(0, 0, W, H); if (now > toastUntil) hint(''); } else { drawHud(now, dt); if (hudInVideo && !front && !behind) ox.drawImage(hud, 0, 0); } if (!choosing) game.draw(ox, dt); if (front) { drawFront(ox, frame, seenHands(), W, H); if (hudInVideo) ox.drawImage(hud, 0, 0); } if (glass) { ox.globalAlpha = .5; drawFront(ox, frame, seenHands(), W, H); ox.globalAlpha = 1; } if (front || behind || glass) game[mode + 'Front']?.(ox, tracks); if (touch && (!game.def.body || mode === 'pose') && game.id !== 'rps' && game.id !== 'sling' && game.id !== 'angles' && game.id !== 'sketch' && game.id !== 'organs' && game.id !== 'syllables' && game.id !== 'story' && game.id !== 'typo' && game.id !== 'station' && game.id !== 'timetrip' && game.id !== 'eyes' && game.id !== 'checkers' && game.id !== 'chess' && game.id !== 'depot' && game.id !== 'snake' && game.id !== 'cubes' && game.id !== 'harvest' && game.id !== 'four' && game.id !== 'pour' && game.id !== 'sudoku' && game.id !== 'blocks' && game.id !== 'tower' && game.id !== 'merge' && game.id !== 'flight' && game.id !== 'crawl' && !WILD.includes(game.id)) touch.drawPoints(ox, tracks, U);
   // Oyun biterken havada olan el düğmeye yanlışlıkla basmasın diye düğmeler biraz sonra çıkar.
-  $('film').textContent = rec ? T.filmEnd : T.film; $('again2').hidden = !game.over || menuOpen || choosing || game.clock - game.endAt < 1.3; $('near').hidden = !nearList().length; finishFrame(now);
+  $('film').textContent = rec ? T.filmEnd : T.film; $('again2').hidden = !game.over || menuOpen || choosing || game.clock - game.endAt < 1.3; settle(); $('near').hidden = !nearList().length; finishFrame(now);
   // Hayvan hikâyelerinde sıradaki bölüm kendiliğinden gelir; düğme ve yeniden oynama onu izler.
   if (game.wild_ && picks[mode]?.mode !== game.mode.id) { (picks[mode] ||= {}).mode = game.mode.id; versionButton(); }
   if (game.look) { const name = game.look; game.look = null; openLook(name); }
 }
 function play(id) {
-  closeLook(false); $('near').hidden = true; game?.stop(); if (mode !== id) scenes[mode]?.sleep(); mode = id; counter.start(id, { dokunma: !!touch, tv }); body = null; if (touch) { touch.clear(); if (FON[id] ? fonAt !== id : fonAt) ground(); document.activeElement?.blur(); } if (ROLLS[id]) loadSprites(ROOT, [ROLLS[id]]); menu(false); clearAll(); tracks = []; toastUntil = 0; choose(false); game = id === 'free' ? null : new Game(id, W, H, sound, { ...picks[id], touch: !!touch }); if (game) game.view = { frame, get fon() { return !!touch && fonAt === mode; }, get stage() { return stage; }, get scene() { return scenes[mode] || null; } }; $('hudbtn').style.visibility = touch || game?.def.held || game?.def.bare || game?.def.plain ? 'hidden' : ''; versionButton(); if (!game && !touch) { try { paintReady(); } catch (e) { console.error(e); toast(T.paintFail); } } $('clear').style.visibility = game && !game.def.bare ? 'hidden' : ''; $('clear').toggleAttribute('data-h', id === 'sketch' || id === 'crawl'); faces = []; shell.classList.toggle('tuval', !game || !!game.def.bare); $('again2').hidden = true;
+  closeLook(false); $('near').hidden = true; game?.stop(); if (mode !== id) scenes[mode]?.sleep(); mode = id; counter.start(id, { dokunma: !!touch, tv }); body = null; if (touch) { touch.clear(); if (FON[id] ? fonAt !== id : fonAt) ground(); document.activeElement?.blur(); } if (ROLLS[id]) loadSprites(ROOT, [ROLLS[id]]); menu(false); clearAll(); tracks = []; toastUntil = 0; choose(false); game = id === 'free' ? null : new Game(id, W, H, sound, { ...picks[id], touch: !!touch }); if (game) game.view = { frame, get fon() { return !!touch && fonAt === mode; }, get stage() { return stage; }, get scene() { return scenes[mode] || null; } }; $('hudbtn').style.visibility = touch || game?.def.held || game?.def.bare || game?.def.plain ? 'hidden' : ''; settled = null; reached = false; $('kazanc').hidden = true; aimStage(); if (game?.target) toast(fill(WIN.start, { n: game.stage, p: game.target })); versionButton(); if (!game && !touch) { try { paintReady(); } catch (e) { console.error(e); toast(T.paintFail); } } $('clear').style.visibility = game && !game.def.bare ? 'hidden' : ''; $('clear').toggleAttribute('data-h', id === 'sketch' || id === 'crawl'); faces = []; shell.classList.toggle('tuval', !game || !!game.def.bare); $('again2').hidden = true;
 }
 // ---- sürümler: üst sırada çalgı ya da zorluk, altında oyunun sürümleri. Seçim bu açılış boyunca hatırlanır.
 const picks = {}; let choosing = false;
