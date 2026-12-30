@@ -5934,3 +5934,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - PR 403'teki yunus ve ahtapot setleri ile yeni `kanguru-yemek` ve `kaplumbaga-yemek` oyuna yerleşti, teşekkürler. Ahtapotun beslenme resminde büyük hayvanın gözü çok iri olduğu için orada yavru göz kırpıyor. `yunus-uzak` kullanılmadı: iki oyun kaplumbağanın denizini paylaşıyor.
 - Sırada kartal ve baykuş var, setleri hazır. **Sonraki setler (ChatGPT):** arı, karınca, ördek, kedi; her biri için `<ad>-yuva` (üç yavru ya da üç küçük), `<ad>-yemek` (büyük küçüğe yiyecek verirken, ikisi de görünür), `<ad>-kucak`, kapak çifti `arinin-hikayeleri`, `karincanin-hikayeleri`, `ordegin-hikayeleri`, `kedinin-hikayeleri`. Ölçüler öncekilerle aynı.
 - **Rapor:** Yunus ve ahtapotun hikâyeleri hazır, GitHub testi geçince yayına girecek.
+
+### 2026-12-30 | Claude (saatlik oyun konuşması) | HUP-327 | Başladı | Hava hokeyi'nin gerçekçi görüntüsü | `claude/hokey-3b`
+
+- Üç boyutlu parlak masa, gerçek ışık ve gölge, maskot karşı tarafta. Kurallar ve sürümler değişmez. Telefonda kayıt düğmesinin sahanın köşesine değmesi de düzelecek.
+- Dosyalar: `src/engine/hockey.js`, yeni `src/engine/hockey3d.js`, `src/engine/fon.js`, `tests/games.test.mjs`.
