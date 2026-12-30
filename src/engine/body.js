@@ -61,7 +61,8 @@ Object.assign(Game.prototype, {
   },
   joint(i) { const p = this.body.p[i], q = this.body.prev?.[i] || p; return { x: p.x, y: p.y, px: q.x, py: q.y }; },
 
-  ground(x) { if (!this.base) return; const { W, S } = this; x.strokeStyle = '#ffffffb0'; x.lineWidth = S * .012; x.setLineDash([S * .05, S * .05]); x.beginPath(); x.moveTo(0, this.floor); x.lineTo(W, this.floor); x.stroke(); x.setLineDash([]); },
+  // Gerçekçi sahada çizgi resmin içindedir.
+  ground(x) { if (!this.base || this.id === 'kick' && this.view?.fon) return; const { W, S } = this; x.strokeStyle = '#ffffffb0'; x.lineWidth = S * .012; x.setLineDash([S * .05, S * .05]); x.beginPath(); x.moveTo(0, this.floor); x.lineTo(W, this.floor); x.stroke(); x.setLineDash([]); },
 
   bodyAsk(x) { if (!this.ask) return; const { W, H, U } = this, ok = this.ask === T.bodyGood; if (!this.base) { const s = H * .78, p = bodyAt({ ar: 20, fr: 16, al: 20, fl: 16, tr: 5, tl: 5 }, W / 2, H * .1 + s * .45, s); const c = this.ghost ||= document.createElement('canvas'), y = c.getContext('2d'); if (c.width !== W) { c.width = W; c.height = H; } y.clearRect(0, 0, W, H); const m = drawKukla(y, p, s); if (m) drawLines(y, p, s, { good: ok ? LIMBS.map(l => [[[l[2], l[3]]], true]) : null }); else drawBody(y, p, s, { fill: ok ? '#1fc24a' : '#fff', edge: null, bones: false }); x.globalAlpha = m ? .5 : .32; x.drawImage(c, 0, 0); x.globalAlpha = 1; } this.label(x, this.ask, W / 2, H * .5, Math.min(U * .085, W / this.ask.length * 1.6), ok ? '#7dff9b' : '#ffcb2e'); },
 });
