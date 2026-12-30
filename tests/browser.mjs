@@ -231,8 +231,8 @@ const jobs = {
     }
     assert.deepEqual(bad, []); await p.context().close();
   },
-  async 'kamerasız: izin istenmez, model inmez, dokunarak, fareyle ve klavyeyle oynanır'() {
-    for (const [name, opt] of [['telefon', { viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true }], ['bilgisayar', { viewport: { width: 1280, height: 720 } }]]) {
+  // Bütün oyunları açtığı için en uzun denemedir; telefon ve bilgisayar ayrı bölümlerde aynı anda çalışsın diye ikiye ayrılır.
+  ...Object.fromEntries([['telefon', { viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true }], ['bilgisayar', { viewport: { width: 1280, height: 720 } }]].map(([name, opt]) => [`kamerasız ${name}: izin istenmez, model inmez, dokunarak, fareyle ve klavyeyle oynanır`, async () => {
       const ctx = await browser.newContext(opt), p = await ctx.newPage(), got = []; watch(p, 'kamerasız'); p.on('request', r => got.push(r.url()));
       await p.addInitScript(() => { window.asked = 0; navigator.mediaDevices.getUserMedia = () => { window.asked++; return Promise.reject(new DOMException('', 'NotAllowedError')); }; });
       await p.goto(URL_ + '/tr/oyun/tel-ve-boya/'); assert.equal(await p.locator('#go2').count(), 1, 'her oyunda düğme olur');
@@ -254,8 +254,7 @@ const jobs = {
       await p.evaluate(() => window.__app.play('pose')); if (await p.isVisible('#pick')) await p.click('#modes button >> nth=0'); await p.keyboard.press('Escape'); await p.waitForURL('**/oyun/poz-ver/');
       await p.click('#go2'); await p.click('#games'); await shot(p, `dokun-menu-${name}`); assert.equal(await p.locator('#list button').count(), TOUCH.size);
       assert.equal(await p.evaluate(() => window.asked), 0, 'kamera istendi'); assert.deepEqual(got.filter(u => /\.task|vision_|wasm/.test(u) || /^http/.test(u) && !u.startsWith(URL_)), []); await ctx.close();
-    }
-  },
+  }])),
   // Kural testleri sahte ses kullanır ve oyun ses hatasını yutar; bu yüzden sesler burada gerçek motorla çalınıp ölçülür.
   async 'sesler: her çalgı gerçek ses motorunda hatasız çalar ve duyulur'() {
     const ctx = await browser.newContext({ viewport: { width: 1280, height: 720 } }), p = await ctx.newPage(); watch(p, 'sesler'); await p.goto(URL_ + '/tr/oyun/hava-gitari/'); await p.click('#go2'); await p.waitForSelector('#modes button'); await p.click('#modes [data-v=serbest]'); await p.waitForFunction(() => window.__app.game.sound?.ctx.state === 'running');
