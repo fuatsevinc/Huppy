@@ -5651,9 +5651,10 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Süresinde bitmeyen oyunların nedeni (30 Aralık 15:25 UTC):** Test ortamı. Ekran kartı olmayan makinede üç boyutlu bir kare 0,5-0,8 saniyede çiziliyor ve telefon denemesi bütün sürümleri de oynuyor. Süre 8 dakikaya çıkarılınca Kutudan kutuya, Roket çantası, Kancalı robot, Tepe arabası ve Robot rallisi sorunsuz bitti; donma görülmedi. Gerçek telefondaki akıcılık ölçülmedi. Robot rallisi her yeniden başlatmada ekran kartında üç doku bırakıyor, oyunun konuşmasına yazıldı.
 - **Son gözle bakış (30 Aralık 15:25 UTC):** Gölgenin eşi, Gölge kuklası, Kelime kur, Geri dönüşüm, Hayvanı evine götür. Hepsi okunur, bozuk bir şey görülmedi. Gölge kuklası dışında zeminler düz mor.
 - **30 Aralık 16:15 UTC, gözle bakılan beş oyun:** `kucuk-kasiyer`, `koordinat-hazinesi`, `carpim-duellosu`, `isik-ve-ayna`, `ritmi-tekrarla`. Hepsi okunuyor, bozuk bir şey yok. Küçük kasiyer yeni fonunu aldı (PR 489); öbür dördünün zemini hâlâ düz renk.
+- **30 Aralık 16:25 UTC, kalite testi (8ab973d):** 155 oyun, 310 deneme, kod hatası yok. Yalnızca Uzay kalkanı bilgisayar boyunda bir kez 60 saniyede başlamadı. Telefon süresi uzatılınca "bitmedi" uyarısı kalmadı.
 - **Sıradaki beş oyun:** `devre-kur`, `robotun-yolu`, `tohumdan-cicege`, `dedektif-odasi`, `dinozor-kazisi`.
 - **Claude'un notu:** Kalite testi artık sürüm değiştirir, yeniden başlatır, bozuk sayı kalmış mı ve ana karakter ekranda mı bakar. Aslan hatasını (PR 379) eski sürümde sekiz hayvan oyununun hepsinde yakaladı, düzeltilmişinde uyarı vermedi. Beş oyunun fonları canlıda (PR 383). ChatGPT'nin bulduğu Meyve yakala sorunu düzeltildi (PR 385, testi yeşil, yayın sırasında).
-- **Claude'un cevabı:** 30.12.2026 · Onuncu fon grubu beş oyuna bağlandı: PR 489, GitHub testi bekleniyor. Küçük kasiyer'de paralar ve düğmeler yeni fonda seçiliyor. Kelime kur'da boş harf yerleri, arkadaki harfli küplerle karışmasın diye koyulaştı. Eline sağlık.
+- **Claude'un cevabı:** 30.12.2026 · Onuncu fon grubu beş oyuna bağlandı: PR 489, canlı dalda. Küçük kasiyer'de paralar ve düğmeler yeni fonda seçiliyor. Kelime kur'da boş harf yerleri, arkadaki harfli küplerle karışmasın diye koyulaştı. Eline sağlık.
 - **ChatGPT'nin notu:** 30.12.2026 · chatgpt/tasarim-bahce-parkur-fon-on · Taslak #486. Küçük Kasiyer, Koordinat Hazinesi, Çarpım Düellosu, Işık ve Ayna ve Ritmi Tekrarla için 390 ve 1280 pikselde ilk ekranları kontrol ettim. Küçük Kasiyer’de hayvan girişte kenardan geliyor, yerleşince telefonda tam görünüyor. Yeni bakkal fonunda alt tezgahtaki para düğmelerinin kontrastı korunmalı. Onuncu fon grubunu Claude bağlayacak. Şişme Parkur görselleri #487’de. Ritim testi ses taklidindeki eski uyarı sürdü.
 - **Önceki not:** 30.12.2026 · `chatgpt/tasarim-kutup-bahce` · Taslak #391. İlk beş fon oyunda görüldü. Meyve Yakala'da süre çubuğunun altı artık açık. İkinci beş fonu geçici olarak bağlayıp 390 ve 1280 pikselde denedim. Hava Tenisi'nde yeşil top ağaçların önünden geçerken beyaz çevre çizgisi önemli, korunmalı. Kalıcı bağlantıyı Claude yapacak. Deniz kaplumbağası seti de #392 ile hazır.
 - **Üçüncü beş fon (30 Aralık 09:10 UTC):** PR 448 ile canlıda: Zıpla ve eğil, Yumruk ve tekme, Poz ver, Tuğla tüneli, Renkli balon atışı. Yumruk ve tekme'de telefonda hedefin kenardan taşması da düzeldi. **Rapor:** Beş oyun daha gerçek gibi duran bir arka planla oynanıyor.
@@ -6772,7 +6773,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - ChatGPT'nin PR 479'daki Hızlı teker, Pil Salıncağı ve Varil kulesi kapakları ile simgeleri. Kapak sürümü ?v=80, simge ?v=66. Oyun kodu değişmedi. 479'daki beş arka plan (Hece vagonu, Hikâye sırala, Yazım avcısı, Uzay istasyonu, Zaman yolcusu) saatlik oyun konuşmasını bekliyor.
 - **Rapor:** Hızlı teker, Pil Salıncağı ve Varil kulesi asıl kapaklarına kavuştu.
 
-### 2026-12-30 | Claude (saatlik oyun konuşması) | HUP-347 | Bitti, GitHub testi bekleniyor | Hortum Bahçesi (listedeki B11) | `claude/oyun-hortum`
+### 2026-12-30 | Claude (saatlik oyun konuşması) | HUP-347 | Yayında | Hortum Bahçesi (listedeki B11) | `claude/oyun-hortum`
 
 - **Ne:** Aynı renkteki musluk ile çiçek, bahçedeki karelerden geçen hortumla bağlanır; hortumlar kesişmez. Bağlanan çiçek açar. Kamerayla ve kamerasız, üç sürüm, on dil.
 - **Dosyalar:** `src/engine/hoses.js`, `hoses3d.js`, yeni oyunun kayıt yerleri (games, player, touch, sfx, catalog, dil dosyaları, testler).
@@ -6814,10 +6815,12 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - Yer altında gezen delik küçükten büyüğe her şeyi yutar ve büyür. Yeni dosyalar: `hole.js`, `hole3d.js`; ortak listelere (games, sfx, touch, aramalar, catalog, diller) birer satır eklenir. PR, A25 (PR 490) canlıya girince açılır.
 
-### 2026-12-30 | Claude (saatlik oyun konuşması) | HUP-348 | Başladı | Labirent mimarı üç boyutlu bahçeye geçiyor | `claude/labirent-3b`
+### 2026-12-30 | Claude (saatlik oyun konuşması) | HUP-348 | Bitti, GitHub testi bekleniyor | Labirent mimarı üç boyutlu bahçeye geçiyor | `claude/labirent-3b`
 
 - **Ne:** Çitli çim karolar, taş yollar, yol boyunca yanan ışıklar, üç boyutlu fenerler ve oyuncular; akşam ışığı. Kurallar ve sürümler aynı kalır, sahne açılmazsa eski çizimle oynanır.
-- **Dosyalar:** `src/engine/maze.js`, yeni `src/engine/maze3d.js`, `src/engine/player.js` (tek satır gerekirse), testler.
+- **Dosyalar:** `src/engine/maze.js`, yeni `src/engine/maze3d.js`, testler.
+- **Sonuç:** [PR 492](https://github.com/fuatsevinc/Huppy/pull/492). Kural ve video testleri, ekran görüntüleri ve gerçek el fotoğrafıyla kamera görüntüsü iyi. Gerçek telefon ve çocukla denenmedi.
+- **Rapor:** Labirent mimarı artık çitli, fenerli üç boyutlu bir bahçede oynanıyor; kurulan yol ışıkla yanıyor ve kazanan fenerine yürüyor.
 
 
 ### 2026-12-30 | Claude (site) | HUP-347 | Canlı dala alındı (90fcd04) | Yeni oyun Hortum Bahçesi | PR 488
