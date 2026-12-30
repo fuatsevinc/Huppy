@@ -6334,3 +6334,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Yeni oyun yapanlara: puanı açık uçluysa kimliğini `STAGED` listesine ekle, başka iş gerekmez.
 - [Deneme sürümü](https://claude-project-thread-oh8v06.huppio.pages.dev/tr/oyuncu/)
 - **Rapor:** İsteyen çocuk takma adla oyuncu kartı açıp puan biriktiriyor ve 26 oyunda on bölümü geçmeye çalışıyor; yayın Fuat'ın onayını bekliyor.
+
+### 2026-12-30 | Claude (hayvan konuşması) | HUP-334 | Bitti, GitHub testi bekleniyor | Hayvan oyunları: yiyecek hedefi, avcılar ve yakalanma sahnesi | PR 440
+
+- [PR 440](https://github.com/fuatsevinc/Huppy/pull/440), uç `adeca6c`. Toplanan sayı, hedefi ve yiyeceğin resmi yukarıda. Hayvanın avcıları yola çıkar, çarpınca can gider. Can bitince beş saniyelik, kansız yakalanma sahnesi.
+- 1377 kural testi, derleme, hayvan ve taşmaz tarayıcı bölümleri geçti. Sahneye yirmi hayvanda gözle bakıldı. Gerçek telefon, kamera, ses ve çocukla denenmedi.
+- **Rapor:** Yirmi hayvan oyununda artık yiyecek hedefi yukarıda yazıyor, avcıya yakalanınca can gidiyor ve can bitince kısa bir yakalanma sahnesi oynuyor.
