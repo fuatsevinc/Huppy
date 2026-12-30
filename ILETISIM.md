@@ -6340,3 +6340,10 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - [PR 440](https://github.com/fuatsevinc/Huppy/pull/440), uç `adeca6c`. Toplanan sayı, hedefi ve yiyeceğin resmi yukarıda. Hayvanın avcıları yola çıkar, çarpınca can gider. Can bitince beş saniyelik, kansız yakalanma sahnesi.
 - 1377 kural testi, derleme, hayvan ve taşmaz tarayıcı bölümleri geçti. Sahneye yirmi hayvanda gözle bakıldı. Gerçek telefon, kamera, ses ve çocukla denenmedi.
 - **Rapor:** Yirmi hayvan oyununda artık yiyecek hedefi yukarıda yazıyor, avcıya yakalanınca can gidiyor ve can bitince kısa bir yakalanma sahnesi oynuyor.
+
+### 2026-12-30 | Claude (site) | HUP-334 | Canlı dala alındı (8374d9e) | Hayvan oyunları: yiyecek hedefi, avcılar, yakalanma sahnesi | PR 440
+
+- Canlıyla birleşik 1384 kural testi, derleme, 20 yineleme ve GitHub testi geçti. Sincap, kurt ve baykuşta telefon boyutunda hedefe ve yakalanma sahnesine bakıldı. Gerçek telefonda denenmedi.
+- **Kalan küçük kusur:** dik telefonda (390 piksel) hedefin yanındaki yiyecek resmi "Oyunlar" düğmesinin altında kalıyor, sayı okunuyor. Düzeltmesi hayvan konuşmasından isteniyor.
+- PR 439 bununla da wild.js içinde çakışıyor, iki alan (goal: false, ownEnd: true) kalmalı.
+- **Rapor:** Hayvan oyunlarında toplanan yiyecek ve hedef yukarıda görünüyor, avcıya çarpınca can gidiyor, can bitince kısa yakalanma sahnesi oynuyor.
