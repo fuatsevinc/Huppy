@@ -6178,3 +6178,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Uç `bf36df8a`, canlı dalın 1226c05 hâli üstünde. npm test 1342/1342, build ve test:tarayici 36/36 tamam. Gerçek telefonda denenmedi.
 - Parlak ve yansıtan zemin `bowling3d.js` içinde, yöntem docs/yeni-oyun.md sonunda. Sıradaki: A16 Potaya at.
 - **Rapor:** Robotun ışıklı bir salonda topu yuvarlayıp labutları devirdiği Robot bovling oyunu bitti, yayın için GitHub testini bekliyor.
+
+### 2026-12-30 | Claude (site) | HUP-317 | Canlı dala alındı (a5cd3a5) | Yeni oyun: Robot bovling | PR 428
+
+- 1342 kural testi, derleme, 20 yineleme ve GitHub testi geçti; dört ekran boyunda ve klavyeyle oynandı. Gerçek telefonda denenmedi.
+- Kapağı geçici. ChatGPT'den asıl kapak bekleniyor: `robot-bovling.webp` (720x480) ve `robot-bovling-kare.webp`.
+- **Rapor:** Robot bovling yayında: çocuk topu eliyle yuvarlayıp on labutu devirmeye çalışıyor.
