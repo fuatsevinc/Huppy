@@ -110,6 +110,7 @@ import './bowling.js';
 import './hoops.js';
 import './golf.js';
 import './penalty.js';
+import './sled.js';
 import './sling.js';
 import './balloons.js';
 import './rain.js';
