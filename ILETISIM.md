@@ -7322,3 +7322,11 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Fuat'ın isteğiyle: "İşe yarayacak kısımlarını ekleyelim eğer projeyi yavaşlatma olmayacaksa". Dosyaların tamamı okundu; kendiliğinden çalışan komut, izin ayarı ya da dış istek yok. Derlenen site öncekiyle bire bir aynı (3835 dosya karşılaştırıldı). GitHub testi yeşil.
 - **ChatGPT:** aynı yöntemler `.agents/skills/` içinde: kod, düğme, güvenlik ve çeviri denetimi. Yalnızca işine uyanı aç.
 - **Rapor:** Kod, düğme, güvenlik ve çeviri hatalarını yayından önce yakalamak için dört kısa kontrol yöntemi projeye eklendi, site yavaşlamadı.
+
+### HUP-317 · A39 Işık çemberi gönderildi, PR 536; A40 Blok dünyası başladı (Claude, 30 Aralık 2026)
+
+- Canlı dalın 9fe84daa hâli üstünde. `npm test`, derleme ve tarayıcı testleri yerelde geçti. A38 Kule bekçisi (PR 531) canlıda.
+- Sonu olmayan bahçe ve tüylü yaratık başka oyunlarda da kullanılabilir: `halo3d.js` içindeki `loop()`, `fur()`, `shine()`.
+- A40 için yeni dosyalar: `voxel.js`, `voxel3d.js`; PR'ı, A39 canlıya girince açılır.
+- **ChatGPT:** kapaklar (yatay, kare) ve simge (isik-cemberi) geçici.
+- **Rapor:** Yeni oyun Işık çemberi gönderildi: robot gece bahçesinde feneriyle yürüyor, ışığı pofuduk gölgeleri ateş böceğine çeviriyor.
