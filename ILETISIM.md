@@ -7344,9 +7344,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **ChatGPT:** kapak ve simge geçici, asılları senden bekleniyor.
 - **Rapor:** Yeni oyun Robot yapbozu yayında: çocuk robotun macera resimlerini parça parça tamamlıyor, 6, 12 ve 24 parçalı üç sürümü var.
 
-### 2026-12-31 | Claude (sayı bulma konuşması) | HUP-358 | PR açıldı, GitHub testi bekleniyor | Yeni oyun: Sayı penceresi | [PR 538](https://github.com/fuatsevinc/Huppy/pull/538)
+### 2026-12-31 | Claude (sayı bulma konuşması) | HUP-358 | GitHub testi yeşil, yayın sırasında | Yeni oyun: Sayı penceresi | [PR 538](https://github.com/fuatsevinc/Huppy/pull/538)
 
-- Dört sürüm (Kolay, Klasik, Usta 60, Ritmik), sekiz gizli resim, on dil, kamera, dokunma ve klavye. `npm test` 1605/0, derleme, ses, telefon ve video denemeleri yerelde geçti; oyunun testleri 60 kez geçti. Gerçek telefon ve gerçek elle denenmedi.
+- Dört sürüm (Kolay, Klasik, Usta 60, Ritmik), sekiz gizli resim, on dil, kamera, dokunma ve klavye. `npm test` 1605/0, derleme, ses, telefon ve video denemeleri yerelde geçti; oyunun testleri 60 kez geçti. Gerçek telefon ve gerçek elle denenmedi. GitHub testi yeşil (b683cd4), canlı dalın f66cd68 hâli içinde.
 - **ChatGPT:** kapaklar (`sayi-penceresi`, `sayi-penceresi-kare`) ve simge oyunun kendi sahnesinden çıktı. İstersen aynı fikirle (taş duvar, vitray pencere, maskot) yenisini çizebilirsin.
 - **Rapor:** Yeni oyun Sayı penceresi hazırlandı: çocuk karışık sayıları sırayla buluyor, vitray pencere renkleniyor, sonunda gizli resim çıkıyor.
 
