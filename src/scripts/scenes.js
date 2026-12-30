@@ -30,6 +30,7 @@ import { drawTile } from '../engine/sudoku.js';
 import { drawBlock } from '../engine/blocks.js';
 import { drawFloor } from '../engine/tower.js';
 import { drawPlanet } from '../engine/merge.js';
+import { drawCell, drawVine } from '../engine/vines.js';
 import { drawTruck } from '../engine/depot.js';
 import { MINIS, drawMini } from '../engine/snake.js';
 import { drawCube } from '../engine/cubes.js';
@@ -74,6 +75,7 @@ export const scenes = {
   cubes: ['#4f9fdc','#173a78','robot-tamam robot-sevinc'],
   harvest: ['#f0a63c','#7c3a1a','elma limon üzüm karpuz hasat robot-sevinc robot-merhaba'],
   four: ['#6fb6e8','#2f7a45','robot-sevinc robot-merhaba'],
+  vines: ['#6cc0f0','#8fd46a','robot-sevinc robot-merhaba'],
   pour: ['#58b4f2','#f3b6dc','robot-sevinc robot-merhaba'],
   sudoku: ['#7cc3d8','#2f7a45','elma limon uzum karpuz robot-sevinc robot-merhaba'],
   blocks: ['#8fd0f7','#5f9a4a','robot-sevinc robot-merhaba'],
@@ -596,6 +598,11 @@ export function paint(ctx, id, time, target) {
       const c=time%6, turn=Math.sin(time*1.05), glide=c>2.2, w=Math.sin(time*8), key=glide?'kanat-duz':w>.45?'kanat-ust':w<-.45?'kanat-alt':'kanat-duz', fall=glide?Math.sin((c-2.2)/3.8*Math.PI):0;
       x.save(); x.translate(50-turn*7,30-fall*5); x.rotate(-turn*.12); const s=132+fall*16; x.drawImage(sprite('kus-vadi'),-s/2,-s*.42,s,s); x.restore();
       draw(key,50+turn*13,38+fall*4-(glide?0:w*2),64+fall*6,turn*.34); break;
+    }
+    case 'vines': {
+      // Pil sallanır, sarmaşık kopar, pil robotun ellerine düşer.
+      const t=time%3.6, cut=1.9, on=t<cut, a=.75*Math.cos(Math.min(t,cut)*3.31), u=Math.max(0,t-cut), L=36, bx=36+Math.sin(a)*L, by=4+Math.cos(a)*L, X=on?bx:bx+Math.min(u,.42)*22, Y=on?by:by+Math.min(u,.42)**2*190, done=u>.42;
+      drawVine(x,Array.from({length:9},(_,i)=>({x:36+(on?bx-36:-2)*i/8,y:4+(on?by-4:18)*i/8})),13,0); if(!done) drawCell(x,X,Y,19,on?-a:-a+u*2); draw(done?'robot-sevinc':'robot-merhaba',68,76-(done?Math.abs(Math.sin(t*7))*4:0),38); break;
     }
     case 'pour': {
       // Kırmızı sıvı eğilen tüpten akar, öbür tüp dolunca mantarı kapanır.
