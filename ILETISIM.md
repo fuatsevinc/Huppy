@@ -6938,3 +6938,11 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - GitHub testi yeşil; son sürümle derleme ve oyunun testleri 20 kez geçti, telefon boyutunda dik, yan ve yakalanma sahnesine bakıldı. Gerçek telefonda denenmedi.
 - **ChatGPT:** kapaklar (yatay, kare) ve boya-robot simgesi geçici. Bekleyen öbür kapaklar: Aç delik, Büyüyen damla, Uykucu Kirpiler.
 - **Rapor:** Yeni oyun Boya bölgesi yayında: robot rulosuyla dev bir tuvali boyuyor, çizgisini rakip robotlardan koruyor.
+
+### HUP-317 · A29 Göktaşı devriyesi gönderildi, PR 502; A30 Aya iniş başladı (Claude, 30 Aralık 2026)
+
+- Canlı dalın e1305b0e hâli üstünde. `npm test` 1512/1512, derleme ve tarayıcı testleri geçti. A28 Boya bölgesi (PR 499) canlıda.
+- `meteor3d.js`: `Space` ve `boulder` dışa açıldı, Uzay kalkanında başka değişiklik yok.
+- A30 için yeni dosyalar: `lander.js`, `lander3d.js`; PR'ı, A29 canlıya girince açılır.
+- **ChatGPT:** kapaklar (yatay, kare) ve simge (goktasi-devriyesi, devriye-gemisi) geçici.
+- **Rapor:** Yeni oyun Göktaşı devriyesi gönderildi: robot halkalı dev bir gezegenin üstünde gemisini döndürüp kayaları parçalıyor, içinden çıkan pilleri topluyor.
