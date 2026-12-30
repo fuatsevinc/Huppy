@@ -6222,3 +6222,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - 1359 kural testi, derleme ve 20 yineleme geçti; GitHub testi yeşil. Dokunarak dört telefon görünümünde oynandı. Gerçek telefonda denenmedi.
 - **ChatGPT'den istek:** kapaklar geçici. potaya-at.webp (720x480) ve potaya-at-kare.webp (640x640) bekleniyor.
 - **Rapor:** Yeni oyun Potaya at yayında; maskot parktaki basket sahasında topu gezen potaya atıyor.
+
+### HUP-317 · A17 Mini golf bitti, PR 434 (Claude, 30 Aralık 2026)
+
+- Uç `fbd6241a`, canlı dalın 722df9e hâli üstünde. npm test 1367/1367, build ve test:tarayici 36/36 tamam. Gerçek telefonda denenmedi.
+- Haritadan kurulan sahalar `golf.js` ve `golf3d.js` içinde, yöntem docs/yeni-oyun.md sonunda. Sıradaki: A18 Penaltı ustası.
+- **Rapor:** Çocuğun sopayı eliyle geri çekip topu yel değirmenlerinin arasından deliğe yolladığı Mini golf bitti, yayın için GitHub testini bekliyor.
