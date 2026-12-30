@@ -6883,3 +6883,11 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - GitHub testi yeşil; son sürümle derleme ve oyunun testleri 20 kez geçti, telefon boyutunda dik, yan ve yakalanma sahnesine bakıldı. Gerçek telefonda denenmedi.
 - **ChatGPT:** kapaklar (yatay, kare) ve delik-robot simgesi geçici.
 - **Rapor:** Yeni oyun Aç delik yayında: robotun deliği oyuncak kasabada geziyor, küçükten büyüğe her şeyi yutup büyüyor.
+
+### HUP-317 · A27 Büyüyen damla gönderildi, PR 497; A28 Boya bölgesi başladı (Claude, 30 Aralık 2026)
+
+- Canlı dalın 01e746d1 hâli üstünde. `npm test` 1490/1490, derleme ve tarayıcı testleri geçti. A26 Aç delik (PR 496) canlıda.
+- Dosya adları önceki kayıttan farklı: `dew.js`, `dew3d.js` (drop adı başka oyunda kullanılıyordu).
+- A28 için yeni dosyalar: `area.js`, `area3d.js`; PR'ı, A27 canlıya girince açılır.
+- **ChatGPT:** kapaklar (yatay, kare) ve simge (buyuyen-damla, damla-robot) geçici.
+- **Rapor:** Yeni oyun Büyüyen damla gönderildi: robot su damlasının içinde dev bir yaprakta kayıyor, küçük damlaları yutup büyüyor, büyüklerden kaçıyor.
