@@ -11,7 +11,7 @@ export async function open() { return new Room(); }
 
 const cloth = (c, line) => paint(256, 256, x => { x.fillStyle = c; x.fillRect(0, 0, 256, 256); for (let i = 0; i < 256; i += 2) { x.fillStyle = i % 4 ? '#ffffff12' : '#0000000e'; x.fillRect(i, 0, 1, 256); x.fillRect(0, i, 256, 1); } if (line) { x.fillStyle = line; for (let i = 0; i < 9; i++) { x.beginPath(); x.arc((i % 3 + .5 + (i / 3 | 0) % 2 * .5) * 85 % 256, ((i / 3 | 0) + .5) * 85, 11, 0, TAU); x.fill(); } } });
 
-class Room {
+export class Room {
   constructor() {
     const r = this.r = new WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' }); r.shadowMap.enabled = true; r.shadowMap.type = PCFSoftShadowMap; r.shadowMap.autoUpdate = false; r.toneMapping = NeutralToneMapping; r.toneMappingExposure = 1; r.setClearColor(0, 0);
     this.s = new Scene(); this.cam = new PerspectiveCamera(20, 1, 1, 100); this.scale = 1; this.slow = 0; this.n = 0; this.light(); this.walls(); this.things(); this.toys = new Map(); this.bot = new Robot(); this.s.add(this.bot.root);
