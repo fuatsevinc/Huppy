@@ -10,10 +10,10 @@ import { TALL } from './maskot3d.js';
 import { FAR, FLY, KINDS, spot } from './leap.js';
 const TAU = Math.PI * 2, clamp = (v, a, b) => Math.min(b, Math.max(a, v)), hash = n => { const v = Math.sin(n * 127.1 + 11.7) * 43758.5453; return v - Math.floor(v); }, cell = (x, z, k) => hash(x * 17.31 + z * 91.7 + k * 7.77);
 const FOV = 24, MAN = 1.75, TALLBOX = 2.2, LOOK = new Vector3(-.60, .66, .74).normalize(), SUN = new Vector3(.52, .80, .42).normalize(), TONE = ['#f2574a', '#ffab22', '#35b877', '#2f93e6', '#9a62e0', '#ff6fa8'];
-const LIST = [['parke', 'oda/parke'], ['parke-n', 'oda/parke-n'], ['ahsap', 'oda/ahsap'], ['hali', 'oda/hali'], ['hali-n', 'oda/hali-n']];
+export const LIST = [['parke', 'oda/parke'], ['parke-n', 'oda/parke-n'], ['ahsap', 'oda/ahsap'], ['hali', 'oda/hali'], ['hali-n', 'oda/hali-n']];
 export async function open(root) { const pics = await Promise.all(LIST.map(([, f]) => image(`${root}${f}.webp?v=1`))); return new Room(Object.fromEntries(LIST.map(([n], i) => [n, pics[i]]))); }
 
-class Room extends Isles {
+export class Room extends Isles {
   sky() { this.dome = new Mesh(new PlaneGeometry(1, 1), new ShaderMaterial({ depthWrite: false, vertexShader: 'void main(){ gl_Position=vec4(position.xy*2.,.999,1.); }', fragmentShader: 'void main(){ gl_FragColor=vec4(.80,.62,.44,1.); }' })); this.dome.frustumCulled = false; this.dome.renderOrder = -90; this.s.add(this.dome); this.far = { color: new Color() }; }
   charge() { super.charge(4); }
   build() {
