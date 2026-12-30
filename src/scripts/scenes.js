@@ -94,6 +94,7 @@ export const scenes = {
   bee: ['#ffe89a','#c98a08','yaban-ari'],
   octopus: ['#f2a58c','#7a2a3a','yaban-ahtapot'],
   snake: ['#2fa58c','#17456f','robot-tamam robot-sevinc'],
+  soar: ['#8fd0f5','#69ad38','suzulen'],
   sled: ['#8fc0f0','#eef5ff','kizakci'],
   penalty: ['#8ccbe8','#42943a','penaltici robot-sevinc'],
   golf: ['#5fb04a','#3fae58','golfcu robot-sevinc'],
@@ -655,6 +656,14 @@ export function paint(ctx, id, time, target) {
       if(t<meet){ const [a,b]=p(k); drawMini(x,a,b-Math.abs(Math.sin(time*4))*2,5.4,MINIS[7],{t:time,wave:true}); }
       x.beginPath(); for(let i=0;i<=n*4;i++){ const [a,b]=p(u0-i*.075); i?x.lineTo(a,b):x.moveTo(a,b); } x.lineJoin='round'; x.strokeStyle='#1c1430'; x.lineWidth=3.4; x.stroke(); x.strokeStyle='#5ff4ff'; x.lineWidth=1.5; x.stroke();
       for(let i=n;i>0;i--){ const [a,b]=p(u0-i*.3); drawMini(x,a,b,4.8,MINIS[i===5?7:i-1],{t:time+i}); } { const [a,b]=p(u0); draw(t>meet&&t<meet+1?'robot-sevinc':'robot-tamam',a,b-3,23); } break;
+    }
+    case 'soar': {
+      // Robot vadiye dalar, tepeden havalanıp süzülür; tepeler altından akar.
+      const T=2.8, u=time/T%1, go=time/T*70, hill=q=>74+Math.sin((q+go)/70*Math.PI*2)*11, y=u<.5?hill(36)-9:Math.min(hill(36)-9,hill(36)-9-Math.sin((u-.5)*Math.PI*2)*26);
+      x.fillStyle='#b5cfe4'; x.beginPath(); x.moveTo(0,64); for(let i=0;i<=6;i++) { const a=i*20-(time*2)%20; x.lineTo(a,48); x.lineTo(a+10,30+(i%2)*8); } x.lineTo(140,70); x.lineTo(0,70); x.fill();
+      x.fillStyle='#fff'; for(let i=0;i<2;i++) { const a=((i*70-go*.5)%140+140)%140-20; for(const [b,c,r] of [[-7,0,5],[0,-3,7],[8,0,5]]) { x.beginPath(); x.arc(a+b,16+i*8+c,r,0,7); x.fill(); } }
+      for(const [h,c] of [[-7,'#8cc95a'],[0,'#5fa231']]) { x.fillStyle=c; x.beginPath(); x.moveTo(0,100); for(let a=0;a<=100;a+=3) x.lineTo(a,h?hill(a*.8+30)+h:hill(a)); x.lineTo(100,100); x.fill(); } x.fillStyle='#fff'; for(let i=0;i<9;i++) { const a=((i*17-go*1)%110+110)%110-5; x.beginPath(); x.arc(a,hill(a)+7+(i*5)%14,1.1,0,7); x.fill(); }
+      const k=Math.cos((36+go)/70*Math.PI*2); draw('suzulen',36,y,40,u<.5?k*.5:.35*k); break;
     }
     case 'sled': {
       // Robot yamaçtan kayar, kayanın üstünden atlar ve havada takla atar.

@@ -108,6 +108,7 @@ import '../engine/hoops.js';
 import '../engine/golf.js';
 import '../engine/penalty.js';
 import '../engine/sled.js';
+import '../engine/soar.js';
 import '../engine/brick.js';
 import '../engine/sling.js';
 import '../engine/balloons.js';
@@ -142,6 +143,7 @@ const CONTENT = {
   dodge: { slug: 'zipla-ve-egil', category: 'beden', color: '#0c94a6' },
   fight: { slug: 'yumruk-ve-tekme', category: 'beden', color: '#2a1f4a' },
   pose: { slug: 'poz-ver', category: 'beden', color: '#b14bff' },
+  soar: { slug: 'tepe-ucusu', category: 'hizli', color: '#4f9a2c' },
   sled: { slug: 'kar-kizagi', category: 'hizli', color: '#4f8fd8' },
   penalty: { slug: 'penalti-ustasi', category: 'hizli', color: '#2f63c4' },
   golf: { slug: 'mini-golf', category: 'hizli', color: '#2f9a52' },
