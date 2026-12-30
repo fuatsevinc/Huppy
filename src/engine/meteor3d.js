@@ -11,14 +11,14 @@ const TAU = Math.PI * 2, clamp = (v, a, b) => Math.min(b, Math.max(a, v)), hash 
 const LIST = [['gok', 'uzay/gok'], ['gezegen', 'uzay/gezegen'], ['tas', 'sarmal/tas'], ['tas-n', 'sarmal/tas-n']];
 export async function open(root) { const [bin, ...pics] = await Promise.all([fetch(`${root}uzay/gemi.bin?v=1`).then(r => { if (!r.ok) throw new Error('gemi inmedi'); return r.arrayBuffer(); }), ...LIST.map(([, f]) => image(`${root}${f}.webp?v=1`))]); Space.prototype.raw = bin; return new Space(Object.fromEntries(LIST.map(([n], i) => [n, pics[i]]))); }
 // Yumuşak gürültü ve kraterlerle oyulmuş kaya. color: çukurun karanlığı.
-function boulder(seed, detail) {
+export function boulder(seed, detail) {
   const n3 = (x, y, z) => { const i = Math.floor(x), j = Math.floor(y), k = Math.floor(z), f = v => v * v * (3 - 2 * v), u = f(x - i), v = f(y - j), w = f(z - k), h = (a, b, c) => hash(i + a + (j + b) * 57.3 + (k + c) * 113.7 + seed), m = (a, b, t) => a + (b - a) * t; return m(m(m(h(0, 0, 0), h(1, 0, 0), u), m(h(0, 1, 0), h(1, 1, 0), u), v), m(m(h(0, 0, 1), h(1, 0, 1), u), m(h(0, 1, 1), h(1, 1, 1), u), v), w); };
   const holes = Array.from({ length: 11 }, (_, i) => { const a = hash(seed + i * 3) * TAU, z = hash(seed + i * 5 + 1) * 2 - 1, r = Math.sqrt(1 - z * z); return { d: new Vector3(Math.cos(a) * r, z, Math.sin(a) * r), r: .20 + hash(seed + i * 7) * .34 }; }), src = new IcosahedronGeometry(1, detail); src.deleteAttribute('uv'); src.deleteAttribute('normal'); const g = mergeVertices(src, 1e-4), p = g.attributes.position, C = new Float32Array(p.count * 3), v = new Vector3();
   for (let i = 0; i < p.count; i++) { v.fromBufferAttribute(p, i).normalize(); let h = .80 + .42 * n3(v.x * 1.3 + 9, v.y * 1.3 + 9, v.z * 1.3 + 9) + .14 * n3(v.x * 3.4 + 9, v.y * 3.4 + 9, v.z * 3.4 + 9) + .05 * n3(v.x * 8 + 9, v.y * 8 + 9, v.z * 8 + 9), dark = 1; for (const o of holes) { const q = v.distanceTo(o.d) / o.r; if (q < 1.25) { const bowl = q < 1 ? (q * q - 1) * .30 : 0, lip = Math.exp(-(((q - 1) / .16) ** 2)) * .07; h += (bowl + lip) * o.r * 1.5; if (q < 1) dark *= .55 + .45 * q * q; } } C[i * 3] = C[i * 3 + 1] = C[i * 3 + 2] = dark * (.8 + .3 * n3(v.x * 5, v.y * 5, v.z * 5)); p.setXYZ(i, v.x * h * (1 + .12 * hash(seed)), v.y * h * .92, v.z * h); }
   g.setAttribute('color', new BufferAttribute(C, 3)); g.computeVertexNormals(); return g;
 }
 
-class Space extends Isles {
+export class Space extends Isles {
   catchNear = 1;
   sky() { this.far = new MeshBasicMaterial({ map: this.tex.gok, side: BackSide, fog: false, depthWrite: false }); const o = this.dome = new Mesh(new SphereGeometry(600, 64, 40), this.far); o.renderOrder = -90; o.frustumCulled = false; o.rotation.set(.5, 2.2, .3); this.s.add(o); }
   charge() { this.cells = []; }

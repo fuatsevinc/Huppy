@@ -21,7 +21,7 @@ function thin(g, cell) {
   const o = new BufferGeometry(); o.setAttribute('position', new BufferAttribute(new Float32Array(p), 3)); o.setAttribute('normal', new BufferAttribute(new Float32Array(n), 3)); o.setAttribute('color', new BufferAttribute(new Float32Array(c), 3)); o.setIndex(I); return o;
 }
 
-class Park extends Coast {
+export class Park extends Coast {
   build() {
     super.build(); Object.assign(this.sun.shadow.camera, { left: -15, right: 15, top: 20, bottom: -14, near: 1, far: 100 }); this.sun.shadow.camera.updateProjectionMatrix(); this.man.root.scale.setScalar(MAN / TALL); this.wheel3.visible = this.trailMesh.visible = false; for (const o of [...this.crabs, ...this.pads3, ...this.flags, this.crates, this.chips, ...this.spiky]) o.removeFromParent();
     this.vinyl(); this.shapes(); this.rivals();
