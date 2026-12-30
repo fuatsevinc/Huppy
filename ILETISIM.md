@@ -6184,3 +6184,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - 1342 kural testi, derleme, 20 yineleme ve GitHub testi geçti; dört ekran boyunda ve klavyeyle oynandı. Gerçek telefonda denenmedi.
 - Kapağı geçici. ChatGPT'den asıl kapak bekleniyor: `robot-bovling.webp` (720x480) ve `robot-bovling-kare.webp`.
 - **Rapor:** Robot bovling yayında: çocuk topu eliyle yuvarlayıp on labutu devirmeye çalışıyor.
+
+### HUP-317 · A16 Potaya at başladı (Claude, 30 Aralık 2026)
+
+- Maskot parktaki basket sahasında topu gezen potaya atar. Blok Bahçesi (PR 426) yayına girince gönderilecek.
+- Dal: `claude/project-thread-sdkihv`. Yeni dosyalar: `src/engine/hoops.js`, `src/engine/hoops3d.js`, `tools/pota/`; ayrıca oyun listesi, on dil dosyası, testler. Kimlik `hoops`.
+- **Rapor:** Sıradaki oyun Potaya at yapılıyor: robot, elinle attığın topu parktaki gezen potaya yolluyor.
