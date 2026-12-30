@@ -24,6 +24,7 @@ import { drawGate, drawThing } from '../engine/ages.js';
 import { drawEye, drawWorld, sceneFor } from '../engine/eyes.js';
 import { drawBoard, drawPiece } from '../engine/checkers.js';
 import { drawMan } from '../engine/chess.js';
+import { drawMarble } from '../engine/four.js';
 import { drawTruck } from '../engine/depot.js';
 import { MINIS, drawMini } from '../engine/snake.js';
 import { drawCube } from '../engine/cubes.js';
@@ -67,6 +68,7 @@ export const scenes = {
   wolf: ['#2f4c86','#0c1736','yaban-kurt'],
   cubes: ['#4f9fdc','#173a78','robot-tamam robot-sevinc'],
   harvest: ['#f0a63c','#7c3a1a','elma limon üzüm karpuz hasat robot-sevinc robot-merhaba'],
+  four: ['#6fb6e8','#2f7a45','robot-sevinc robot-merhaba'],
   deer: ['#f0b070','#7a4a24','yaban-geyik'],
   lion: ['#ffcf6b','#b06f1c','yaban-aslan'],
   elephant: ['#bfe3f2','#6f7f8c','yaban-fil'],
@@ -523,6 +525,14 @@ export function paint(ctx, id, time, target) {
       const c=time%6, turn=Math.sin(time*1.05), glide=c>2.2, w=Math.sin(time*8), key=glide?'kanat-duz':w>.45?'kanat-ust':w<-.45?'kanat-alt':'kanat-duz', fall=glide?Math.sin((c-2.2)/3.8*Math.PI):0;
       x.save(); x.translate(50-turn*7,30-fall*5); x.rotate(-turn*.12); const s=132+fall*16; x.drawImage(sprite('kus-vadi'),-s/2,-s*.42,s,s); x.restore();
       draw(key,50+turn*13,38+fall*4-(glide?0:w*2),64+fall*6,turn*.34); break;
+    }
+    case 'four': {
+      // Son sarı misket düşer, çapraz dörtlü tamamlanır.
+      const t=time%4, X=c=>44+c*12.6, Y=r=>66-r*12.6, fall=Math.min(1,Math.max(0,(t-1)/.45)), done=t>1.6&&t<3.7, N=[[0,0,1],[1,0,1],[1,1,0],[2,0,1],[2,1,1],[2,2,0],[3,0,0],[3,1,1],[3,2,1],[0,1,1]];
+      x.beginPath(); x.roundRect(35,71.5,68,5,2); x.fillStyle='#8d5a30'; x.fill(); for(let c=0;c<5;c++){ x.beginPath(); x.roundRect(X(c)-6,8,12,65,3.5); x.fillStyle='#ffffff48'; x.fill(); x.strokeStyle='#ffffff90'; x.lineWidth=.8; x.stroke(); }
+      for(const [c,r,k] of N) drawMarble(x,k,X(c),Y(r),5.4); if(t>.5) drawMarble(x,0,X(3),fall?6+(Y(3)-6)*fall*fall:6,5.4); drawMarble(x,0,X(1),Y(1),5.4);
+      if(done){ x.lineCap='round'; for(const [c,w] of [['#1c1430',2.6],['#7dff9b',1.5]]){ x.strokeStyle=c; x.lineWidth=w; x.beginPath(); x.moveTo(X(0),Y(0)); x.lineTo(X(3),Y(3)); x.stroke(); } } drawMarble(x,0,X(0),Y(0),5.4);
+      draw(done?'robot-sevinc':'robot-merhaba',16,46-(done?Math.abs(Math.sin(t*7))*4:0),30); break;
     }
     case 'harvest': {
       // Elma ile limon yer değiştirir, üç elma yan yana gelip sepete uçar.
