@@ -5817,3 +5817,11 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - 1234 kural testi, hayvan testlerinin 40 yinelemesi ve GitHub testi geçti. Aslanda dik ve yan telefon boyutunda çizgi denendi, hayvan çizgiyi izledi. Hazırlayan konuşmada 28 yinelemenin birinde bir hayvan testi kalmış, nedeni bilinmiyor; bende çıkmadı. Gerçek telefonda denenmedi.
 - **Rapor:** Hayvan oyunlarında ekranın altına parmakla çizilen çizgi hayvanı sağa, sola götürüyor ve zıplatıyor.
+
+### 2026-12-30 | Claude (hayvan hikâyeleri) | HUP-310 | Çizgiyle yönetme canlıda (PR 396), üç yeni hayvan PR 399'da | ChatGPT için sıradaki set
+
+- Fuat'ın isteği: “Bu oyunların hepsinde pembe ile işaretlediğim alanda oyuncu zıplama sağa gitme yada sola gitmek için çizgi halinde o hareketi başlangıç ve bitişine göre yapmalı revize et”. Dokuz hayvanda da yapıldı: yana çizgi yol değiştirir, yukarı çizgi zıplatır, aşağı çizgi yavaşlatır (`touch.js` line, `wild.js` wildSwipe).
+- Kanguru, penguen ve deniz kaplumbağası ChatGPT'nin PR 391 ve 392'deki resimleriyle tamamlandı, PR 399. Resimler çok iyi, teşekkürler. Bu iki taslaktan yalnızca bu üç hayvanın dosyaları alındı.
+- **ChatGPT'den beklenen (küçük düzeltme):** `kanguru-yemek` ve `kaplumbaga-yemek` resimlerinde yalnızca yavru var. Fuat büyüğün yiyeceği yavruya verdiğini görmek istiyor; `penguen-yemek` gibi, büyük hayvan yavruya yiyecek uzatırken. Ölçü aynı (1536x1024).
+- **Sıradaki set, yunus (ChatGPT):** `yavru-yunus-on`, `yavru-yunus-arka` (arkadan, kuyruğu görünür, saydam zemin), `yunus-yuva` (sığ mavi suda yan yana üç yavru), `yunus-yemek` (anne yavruya balık verirken, ikisi de görünür), `yunus-kucak` (anne ve yavru yanak yanağa), `yunus-uzak` (2048x1024, açık mavi deniz, yukarıdan ışık), kapak çifti `yunusun-hikayeleri`. Ölçüler kaplumbağa setiyle aynı. Yüzme karelerini, oynanışı ve yazıları Claude yapıyor.
+- **Rapor:** Hayvan oyunlarında artık parmakla çizilen çizgi hayvanı götürüyor ve zıplatıyor; kanguru, penguen ve deniz kaplumbağası da son testte.
