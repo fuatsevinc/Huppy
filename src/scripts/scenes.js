@@ -86,6 +86,7 @@ export const scenes = {
   bee: ['#ffe89a','#c98a08','yaban-ari'],
   octopus: ['#f2a58c','#7a2a3a','yaban-ahtapot'],
   snake: ['#2fa58c','#17456f','robot-tamam robot-sevinc'],
+  leap: ['#e7a565','#b86f36','kutucu robot-sevinc'],
   rhythm: ['#5a2fb8','#1a1250','ritimci pil'],
   jetpack: ['#1f8fc4','#0b3d6b','roketli'],
   swing: ['#6fb4ee','#f0b27c','kanca'],
@@ -616,6 +617,13 @@ export function paint(ctx, id, time, target) {
       if(t<meet){ const [a,b]=p(k); drawMini(x,a,b-Math.abs(Math.sin(time*4))*2,5.4,MINIS[7],{t:time,wave:true}); }
       x.beginPath(); for(let i=0;i<=n*4;i++){ const [a,b]=p(u0-i*.075); i?x.lineTo(a,b):x.moveTo(a,b); } x.lineJoin='round'; x.strokeStyle='#1c1430'; x.lineWidth=3.4; x.stroke(); x.strokeStyle='#5ff4ff'; x.lineWidth=1.5; x.stroke();
       for(let i=n;i>0;i--){ const [a,b]=p(u0-i*.3); drawMini(x,a,b,4.8,MINIS[i===5?7:i-1],{t:time+i}); } { const [a,b]=p(u0); draw(t>meet&&t<meet+1?'robot-sevinc':'robot-tamam',a,b-3,23); } break;
+    }
+    case 'leap': {
+      // Robot kutunun üstünde yaylanır, sonra sağ üstteki kutuya atlar; kutular her turda sola aşağı kayar.
+      const T=1.65, n=Math.floor(time/T), u=time/T-n, hold=u<.45?u/.45:0, f=u<.45?0:Math.min(1,(u-.45)/.4), C=['#f2574a','#2f93e6','#35b877','#9a62e0','#ffab22'], S=q=>q*q*(3-2*q), sh=S(f), X=i=>32+(i-sh)*40, Y=i=>66-(i-sh)*20, sq=1-hold*.25;
+      x.strokeStyle='#a5602c'; x.lineWidth=.8; for(let i=-6;i<8;i++) { const p=((i*18-(n+sh)*20)%126+126)%126-12; x.beginPath(); x.moveTo(-5,p+4); x.lineTo(105,p-51); x.stroke(); } x.fillStyle='#ffe2ad55'; x.beginPath(); x.moveTo(8,0); x.lineTo(46,0); x.lineTo(76,100); x.lineTo(30,100); x.fill();
+      for(let i=2;i>-2;i--) { const p=X(i), h=26, k=i===0&&f===0?sq:1, y=Y(i)+h*(1-k), c=C[(((n+i)%5)+5)%5], w=15; x.fillStyle='#0002'; x.beginPath(); x.ellipse(p+5,Y(i)+h+7,18,7,0,0,7); x.fill(); x.fillStyle=c; x.beginPath(); x.moveTo(p-w,y); x.lineTo(p,y+7.5); x.lineTo(p,y+7.5+h*k); x.lineTo(p-w,y+h*k); x.fill(); x.beginPath(); x.moveTo(p+w,y); x.lineTo(p,y+7.5); x.lineTo(p,y+7.5+h*k); x.lineTo(p+w,y+h*k); x.fill(); x.fillStyle='#0003'; x.beginPath(); x.moveTo(p+w,y); x.lineTo(p,y+7.5); x.lineTo(p,y+7.5+h*k); x.lineTo(p+w,y+h*k); x.fill(); x.fillStyle='#ffe3b5'; x.beginPath(); x.moveTo(p-w,y); x.lineTo(p,y-7.5); x.lineTo(p+w,y); x.lineTo(p,y+7.5); x.fill(); x.strokeStyle=c; x.lineWidth=1.6; x.stroke(); }
+      const px=32+(sh<1?f*40-sh*40:0), py=66-(f-sh)*20-26*4*f*(1-f)+26*(1-(f===0?sq:1)); x.save(); x.translate(px,py); x.scale(1+hold*.14,1-hold*.22); draw('robot-sevinc',0,-12,28,f>0&&f<1?f*6.283:0); x.restore(); break;
     }
     case 'rhythm': {
       // Robot her vuruşta bir koninin üstünden takla atarak geçer, arkada ekolayzır çubukları oynar.
