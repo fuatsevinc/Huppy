@@ -84,7 +84,7 @@ Object.assign(Game.prototype, {
   magnetDraw(x) {
     const Q = this.magnet_; if (!Q || this.over) return; const { U, W, H } = this, P = this.magnetPlace(), { u } = P, { M, ball } = Q, t = this.clock, cam = !this.touch, at = i => this.magnetAt(cellAt(M.a, i), P);
     const label = (s, X, Y, z, w, c = '#fff') => { x.font = `700 ${z}px ${FONT}`; const m = x.measureText(s).width || 1; if (m > w) x.font = `700 ${z * w / m}px ${FONT}`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.strokeStyle = INK; x.lineWidth = z * .22; x.strokeText(s, X, Y); x.fillStyle = c; x.fillText(s, X, Y); };
-    x.save(); x.lineCap = x.lineJoin = 'round'; if (!cam) { const g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#5b3fc4'); g.addColorStop(1, '#2a1f78'); x.fillStyle = g; x.fillRect(0, 0, W, H); }
+    x.save(); x.lineCap = x.lineJoin = 'round'; if (!cam && !this.view?.fon) { const g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#5b3fc4'); g.addColorStop(1, '#2a1f78'); x.fillStyle = g; x.fillRect(0, 0, W, H); }
     this.handsBehind?.(x);   // gerçek el labirentin arkasında kalır
     const w = P.flip ? M.b * u : M.a * u, h = P.flip ? M.a * u : M.b * u; x.beginPath(); x.roundRect(P.x - u * .12, P.y - u * .12, w + u * .24, h + u * .24, u * .16); x.fillStyle = cam ? '#fff3d680' : '#fff3d6'; x.fill();
     x.fillStyle = cam ? '#ffd98a50' : '#ffe3a8'; for (let i = 0; i < M.a * M.b; i++) if ((i % M.a + (i / M.a | 0)) % 2) { const p = at(i); x.fillRect(p.x - u / 2, p.y - u / 2, u, u); }
