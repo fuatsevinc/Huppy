@@ -86,6 +86,7 @@ export const scenes = {
   bee: ['#ffe89a','#c98a08','yaban-ari'],
   octopus: ['#f2a58c','#7a2a3a','yaban-ahtapot'],
   snake: ['#2fa58c','#17456f','robot-tamam robot-sevinc'],
+  rhythm: ['#5a2fb8','#1a1250','ritimci pil'],
   jetpack: ['#1f8fc4','#0b3d6b','roketli'],
   swing: ['#6fb4ee','#f0b27c','kanca'],
   meteor: ['#141238','#3a2f7a','uzay-gemisi'],
@@ -615,6 +616,13 @@ export function paint(ctx, id, time, target) {
       if(t<meet){ const [a,b]=p(k); drawMini(x,a,b-Math.abs(Math.sin(time*4))*2,5.4,MINIS[7],{t:time,wave:true}); }
       x.beginPath(); for(let i=0;i<=n*4;i++){ const [a,b]=p(u0-i*.075); i?x.lineTo(a,b):x.moveTo(a,b); } x.lineJoin='round'; x.strokeStyle='#1c1430'; x.lineWidth=3.4; x.stroke(); x.strokeStyle='#5ff4ff'; x.lineWidth=1.5; x.stroke();
       for(let i=n;i>0;i--){ const [a,b]=p(u0-i*.3); drawMini(x,a,b,4.8,MINIS[i===5?7:i-1],{t:time+i}); } { const [a,b]=p(u0); draw(t>meet&&t<meet+1?'robot-sevinc':'robot-tamam',a,b-3,23); } break;
+    }
+    case 'rhythm': {
+      // Robot her vuruşta bir koninin üstünden takla atarak geçer, arkada ekolayzır çubukları oynar.
+      const B=time*1.7, f=B-Math.floor(B), k=Math.exp(-f*3), gap=46, X=i=>30+(i+.5-B)*gap, H=['#ff4fa8','#22d8ff','#ffc83a','#8a5cff','#3dffa8']; x.fillStyle='#120b38'; x.fillRect(4,8,92,50); for(let i=0;i<12;i++) { const h=2+Math.floor((.35+.65*k)*(3+2.6*Math.sin(i*2.1+Math.floor(B*2)*1.7))); for(let j=0;j<h;j++) { x.fillStyle=H[(j+Math.floor(B/4))%5]; x.fillRect(6.5+i*7.4,53-j*5.4,6,4.2); } }
+      for(let i=0;i<9;i++) { const p=6+i*11.5, y=72-3*Math.abs(Math.sin((B+i*.07)*3.1416)); x.fillStyle='#3a2f78'; x.beginPath(); x.arc(p,y,4.4,0,7); x.fill(); x.strokeStyle=H[i%5]; x.lineWidth=1.5; x.beginPath(); x.moveTo(p+4,y); x.lineTo(p+5.5+2*Math.sin(B*3.1416),y-9); x.stroke(); }
+      x.fillStyle='#2a1c66'; x.fillRect(0,78,100,22); for(let i=-1;i<9;i++) { const p=((i*gap/4-B*gap)%(gap*2.25)+gap*2.25)%(gap*2.25)-12; x.fillStyle=H[((i%5)+5)%5]; x.globalAlpha=.35+.5*k; x.fillRect(p,79,gap/4-1.4,5); } x.globalAlpha=1; x.fillStyle='#ff4fa8'; x.fillRect(0,85,100,1.6);
+      for(let i=Math.floor(B)-1;i<B+2;i++) { const p=X(i); x.fillStyle='#ff6a10'; x.beginPath(); x.moveTo(p-6,79); x.lineTo(p,62); x.lineTo(p+6,79); x.fill(); x.fillStyle='#fff'; x.fillRect(p-3,70,6,3); draw('pil',p,30,9); } draw('ritimci',30,64-34*4*f*(1-f)*.8,32,f*6.283); break;
     }
     case 'jetpack': {
       // Robot camlı koridorda dalgalanarak uçar, pilleri toplar, şimşekli çubukların arasından geçer.
