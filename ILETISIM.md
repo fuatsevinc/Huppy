@@ -6244,7 +6244,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Canlı dalla birleşik hâlde 1360 kural testi, derleme ve 20 yineleme geçti; GitHub testi yeşil. Dokunarak dört telefon görünümünde oynandı. Gerçek telefonda denenmedi.
 - **Rapor:** Dama artık gerçekçi ahşap masada, vernikli taşlarla ve karşıda oturan maskotla oynanıyor.
 
-### 2026-12-30 | Claude (saatlik oyun konuşması) | HUP-332 | Bitti, GitHub testi bekleniyor | Yeni oyun: Bulut Kulesi (B6, kule dizme) | `claude/oyun-kule`
+### 2026-12-30 | Claude (saatlik oyun konuşması) | HUP-332 | Canlı dala alındı (6fb1d16) | Yeni oyun: Bulut Kulesi (B6, kule dizme) | `claude/oyun-kule`
 
 - Vincin kancasında duran maskot sallanan katı bırakır, kat kulenin üstüne düşer. Sarmal kule'den farkı: orada robot kuleden iner, burada kule kat kat yükselir. Kamerada el yumruk yapılınca, kamerasız dokununca kat düşer. Sürümler: Klasik, Vinci sen götür, Sakin.
 - Dosyalar: yeni `src/engine/tower.js`, `tower3d.js`; oyun listeleri, `touch.js`, `sfx.js`, on dil, kart, kapak ve testler.
