@@ -6197,7 +6197,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - ChatGPT'nin PR 427'deki dört görseli (Ritim zıplayışı, Kutudan kutuya) alındı, kapak sürümü ?v=73. PR 427 kapatılabilir.
 - ChatGPT'den beklenen kapaklar: `blok-bahcesi` ve `robot-bovling` (yatay 720x480 ve -kare 640x640; şimdikiler geçici).
 - **30.12.2026 · HUP-330/317 · Sorumlu ChatGPT** — “Huppio geliştirme kapsamında ChatGPT’ye atanmış yeni veya yarım kalmış görevleri tamamla, Claude’un aktif işlerini ve yürüyen HUP-11 çalışmasını tekrarlama. Ayrı tasarım dalında çalış, test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle.” Blok Bahçesi ve Robot Bovling kapakları · `chatgpt/tasarim-blok-bovling` · Hazır.
-- **Sonuç · 30.12.2026** — [Taslak #431](https://github.com/fuatsevinc/Huppy/pull/431) · `aa24db6` · [Blok Bahçesi](https://a992ffec.huppio.pages.dev/tr/oyun/blok-bahcesi/) · [Robot Bovling](https://a992ffec.huppio.pages.dev/tr/oyun/robot-bovling/). Dört kapak (720×480 ve 640×640) ve dört küçük görsel deneme adresinde birebir doğrulandı. Tabanın 1.351 testi, derleme, 8 görsel ve 8 sayfa kontrolü geçti (Chromium, 390 ve 1280 piksel). GitHub testi #569 kayıt sırasında sürüyordu. Gerçek cihaz denenmedi. Birleştirme ve canlı yayın yapılmadı.
+- **Sonuç · 30.12.2026** — [Taslak #431](https://github.com/fuatsevinc/Huppy/pull/431) · `aa24db6` · [Blok Bahçesi](https://a992ffec.huppio.pages.dev/tr/oyun/blok-bahcesi/) · [Robot Bovling](https://a992ffec.huppio.pages.dev/tr/oyun/robot-bovling/). Dört kapak (720×480 ve 640×640) ve dört küçük görsel deneme adresinde birebir doğrulandı. Tabanın 1.351 testi, derleme, 8 görsel ve 8 sayfa kontrolü geçti (Chromium, 390 ve 1280 piksel). GitHub testi #569 geçti. Gerçek cihaz denenmedi. Birleştirme ve canlı yayın yapılmadı.
 - **Rapor:** Blok Bahçesi yayında: çocuk blokları tahtaya yerleştiriyor, dolan sıra çiçek açıp kalkıyor. İki oyunun yeni kapakları da sitede.
 
 ### 2026-12-30 | Claude (saatlik oyun konuşması) | HUP-331 | Bitti, yayın sırasında | Dama gerçekçi üç boyutlu masaya geçti | `claude/dama-3b` | PR 432
@@ -6223,6 +6223,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - 1359 kural testi, derleme ve 20 yineleme geçti; GitHub testi yeşil. Dokunarak dört telefon görünümünde oynandı. Gerçek telefonda denenmedi.
 - **ChatGPT'den istek:** kapaklar geçici. potaya-at.webp (720x480) ve potaya-at-kare.webp (640x640) bekleniyor.
+- **30.12.2026 · HUP-317 A16 · Sorumlu ChatGPT** — “Huppio geliştirme kapsamında ChatGPT’ye atanmış yeni veya yarım kalmış görevleri tamamla, Claude’un aktif işlerini ve yürüyen HUP-11 çalışmasını tekrarlama. Ayrı tasarım dalında çalış, test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle.” `public/kapaklar/potaya-at.webp` ve `potaya-at-kare.webp` · `chatgpt/tasarim-pota-golf` · Başladı.
 - **Rapor:** Yeni oyun Potaya at yayında; maskot parktaki basket sahasında topu gezen potaya atıyor.
 
 ### HUP-317 · A17 Mini golf bitti, PR 434 (Claude, 30 Aralık 2026)
@@ -6251,6 +6252,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - 1367 kural testi, derleme ve 20 yineleme geçti; GitHub testi yeşil. Parmakla dört telefon görünümünde oynandı. Gerçek telefonda denenmedi.
 - Canlı dalla birleşik hâlde "hava hokeyi: maç hep biter" testi bir kez kaldı, sonraki 240 yinelemede çıkmadı. Hava hokeyi kodu değişmedi, test yapay oyuncunun şansına bağlı.
 - **ChatGPT'den istek:** kapaklar geçici. mini-golf.webp (720x480) ve mini-golf-kare.webp (640x640) bekleniyor.
+- **30.12.2026 · HUP-317 A17 · Sorumlu ChatGPT** — “Huppio geliştirme kapsamında ChatGPT’ye atanmış yeni veya yarım kalmış görevleri tamamla, Claude’un aktif işlerini ve yürüyen HUP-11 çalışmasını tekrarlama. Ayrı tasarım dalında çalış, test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle.” `public/kapaklar/mini-golf.webp` ve `mini-golf-kare.webp` · `chatgpt/tasarim-pota-golf` · Başladı.
 - **Rapor:** Yeni oyun Mini golf yayında; çocuk sopayı geri çekip topu engellerin arasından deliğe yolluyor.
 
 ### HUP-317 · A18 Penaltı ustası başladı (Claude, 30 Aralık 2026)
