@@ -46,7 +46,9 @@ Object.assign(Game.prototype, {
   },
   hosesPlace() {
     const { U, W, H } = this, cam = !this.touch, wide = W > H, slim = H > W * 1.4, n = this.hoses_?.n || 5;
-    const w = wide ? Math.min(W * .52, H * (cam ? .80 : .84) / RATIO) : Math.min(W * .90, (H - U * (slim ? .95 : .62)) / RATIO), h = w * RATIO, x = wide ? W * .43 - w / 2 : W / 2 - w / 2, top = U * (slim ? .80 : .46), end = H - U * (slim ? .30 : .16), y = wide ? H * (cam ? .10 : .115) : top + Math.max(0, end - top - h) * .45;
+    // Kamerada alt ortadaki kayıt düğmesi bahçenin altında kalır.
+    const top = U * (slim ? cam ? .70 : .80 : .46), end = H - U * (cam ? .31 : .15);
+    const w = wide ? Math.min(W * .52, H * (cam ? .80 : .84) / RATIO) : Math.min(W * .90, (end - top) / RATIO), h = w * RATIO, x = wide ? W * .43 - w / 2 : W / 2 - w / 2, y = wide ? H * (cam ? .10 : .115) : top + Math.max(0, end - top - h) * (slim && !cam ? .25 : .45);
     const bx = wide ? W * .86 : W / 2, by = wide ? H * .50 : U * (slim ? .50 : .275), br = wide ? Math.min(H * .068, W * .038) : U * .066, gap = br * 2.8, keys = ['sil', 'ipucu'].map((k, j) => ({ k, x: bx + (j - .5) * gap, y: by, r: br }));
     return { board: { x, y, w, h, n }, s: w / n, keys, wide, slim, steps: { x: bx, y: wide ? H * .375 : by - br * 1.75, r: wide ? H * .013 : U * .013 }, text: wide ? { x: bx, y: H * .70, z: H * .046, w: W * .25, lines: 4 } : { x: W / 2, y: by + br * 1.75, z: U * .047, w: W * .94, lines: 1 } };
   },

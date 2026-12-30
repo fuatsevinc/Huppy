@@ -57,7 +57,7 @@ export class Beds extends Garden {
     const aim = D => { c.position.set(0, Math.sin(p) * D, Math.cos(p) * D); c.rotation.set(-p, 0, 0); c.updateProjectionMatrix(); c.updateMatrixWorld(); }, X = x => (new Vector3(x, 0, z).project(c).x * .5 + .5) * W; for (let i = 0; i < 40; i++) { const D = (lo + hi) / 2; aim(D); if (X(half) - X(-half) > P.w) lo = D; else hi = D; }
     const y = (.5 - new Vector3(0, 0, z).project(c).y * .5) * H; c.near = Math.max(1, lo - 34); c.far = lo + 90; c.setViewOffset(W, H, W / 2 - (P.x + P.w / 2), y - (P.y + P.h), W, H); c.updateMatrixWorld(); this.top.visible = !cam;
     // Maskot geniş ekranda tahtanın solunda, dik ekranda arkasında durur.
-    this.home = wide ? { x: -B / 2 - 2.3, z: 1.6, k: 1.15, yaw: .55 } : { x: -3.2, z: -B / 2 - 1.5, k: .9, yaw: .15 }; this.lean.visible = !(wide && Math.min(W, H) < 330);
+    this.home = wide ? { x: -B / 2 - 2.3, z: 1.6, k: 1.15, yaw: .55 } : { x: -3.2, z: -B / 2 - 1.5, k: .9, yaw: .15 }; this.lean.visible = !(wide && Math.min(W, H) < 330) && (wide || !cam);
   }
   see(i, n, y = 0) { const p = this.spot(i, n), v = new Vector3(p.x, y, p.z).project(this.cam); return { x: (v.x * .5 + .5) * this.W, y: (.5 - v.y * .5) * this.H }; }
   aim(p) { const c = this.cam, v = new Vector3(p.x / this.W * 2 - 1, 1 - p.y / this.H * 2, .5).unproject(c).sub(c.position), k = -c.position.y / v.y; return { u: (c.position.x + v.x * k) / B + .5, v: (c.position.z + v.z * k) / B + .5 }; }
