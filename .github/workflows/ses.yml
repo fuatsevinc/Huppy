@@ -8,17 +8,20 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: ses-${{ github.ref }}
-  cancel-in-progress: true
+  group: ses-${{ github.sha }}
 jobs:
   hazirlik:
     runs-on: ubuntu-latest
     timeout-minutes: 25
+    outputs: { diller: "${{ steps.dil.outputs.diller }}" }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 24, cache: npm }
       - run: npm ci && node tools/ses/sozler.mjs --eksik > sozler.json && ls -la sozler.json
+      # istek.txt içindeki "diller:" satırı hangi dillerin üretileceğini söyler.
+      - id: dil
+        run: node -e "const w=require('fs').readFileSync('tools/ses/istek.txt','utf8').match(/^diller:(.*)$/m)?.[1].match(/\b[a-z]{2}\b/g), d=JSON.parse(require('fs').readFileSync('sozler.json')); console.log('diller='+JSON.stringify(Object.keys(d).filter(l=>d[l].length&&(!w||w.includes(l)))))" >> "$GITHUB_OUTPUT"
       - id: ses
         uses: actions/cache@v4
         with: { path: ~/ses/zonos3-server, key: "ses-sunucu-${{ hashFiles('tools/ses/kur.sh') }}" }
@@ -36,8 +39,8 @@ jobs:
       # Öbür dalların denemelerine yer kalsın.
       max-parallel: 14
       matrix:
-        dil: [tr, de, en, fr, es, it, nl, pt, vi, ja]
-        pay: [0/3, 1/3, 2/3]
+        dil: ${{ fromJSON(needs.hazirlik.outputs.diller) }}
+        pay: [0/4, 1/4, 2/4, 3/4]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
