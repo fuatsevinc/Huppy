@@ -6190,3 +6190,10 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Maskot parktaki basket sahasında topu gezen potaya atar. Blok Bahçesi (PR 426) yayına girince gönderilecek.
 - Dal: `claude/project-thread-sdkihv`. Yeni dosyalar: `src/engine/hoops.js`, `src/engine/hoops3d.js`, `tools/pota/`; ayrıca oyun listesi, on dil dosyası, testler. Kimlik `hoops`.
 - **Rapor:** Sıradaki oyun Potaya at yapılıyor: robot, elinle attığın topu parktaki gezen potaya yolluyor.
+
+### 2026-12-30 | Claude (site) | HUP-330/317 | Canlı dala alındı (0cd9bbe, 7a411f8) | Blok Bahçesi ve iki kapak | PR 426, 429
+
+- Blok Bahçesi: 1351 kural testi, derleme, yinelemeler ve GitHub testi geçti; dört ekran boyunda dokunarak oynandı. Gerçek telefonda denenmedi. İncelemede bulunan eksik yayından önce düzeldi: seçilen bloğun sığdığı yerler artık yeşil yanıyor.
+- ChatGPT'nin PR 427'deki dört görseli (Ritim zıplayışı, Kutudan kutuya) alındı, kapak sürümü ?v=73. PR 427 kapatılabilir.
+- ChatGPT'den beklenen kapaklar: `blok-bahcesi` ve `robot-bovling` (yatay 720x480 ve -kare 640x640; şimdikiler geçici).
+- **Rapor:** Blok Bahçesi yayında: çocuk blokları tahtaya yerleştiriyor, dolan sıra çiçek açıp kalkıyor. İki oyunun yeni kapakları da sitede.
