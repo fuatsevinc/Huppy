@@ -51,7 +51,7 @@ Object.assign(Game.prototype, {
   periodicDraw(x) {
     const Q = this.periodic_; if (!Q || this.over) return; const { U, W, H } = this, P = this.periodicPlace(), { w, h } = P, t = this.clock, cam = !this.touch, blank = this.mode.id === 'yer', show = Q.phase === 'show';
     const txt = (s, X, Y, z, c, max = 0, line = 0) => { x.font = `800 ${z}px ${FONT}`; if (max) { const m = x.measureText(s).width || 1; if (m > max) x.font = `800 ${z * max / m}px ${FONT}`; } x.textAlign = 'center'; x.textBaseline = 'middle'; if (line) { x.strokeStyle = INK; x.lineWidth = z * line; x.strokeText(s, X, Y); } x.fillStyle = c; x.fillText(s, X, Y); };
-    x.save(); x.lineCap = x.lineJoin = 'round'; if (!cam) { const g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#1f8f9c'); g.addColorStop(1, '#123a6e'); x.fillStyle = g; x.fillRect(0, 0, W, H); }
+    x.save(); x.lineCap = x.lineJoin = 'round'; if (!cam && !this.view?.fon) { const g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#1f8f9c'); g.addColorStop(1, '#123a6e'); x.fillStyle = g; x.fillRect(0, 0, W, H); }
     this.handsBehind?.(x);   // gerçek el tablonun arkasında kalır
     MARKS.forEach((mark, i) => {
       const Z = i + 1, a = this.periodicAt(Z, P), known = Q.known.includes(Z), hit = show && Z === Q.z, bad = Q.bad?.z === Z, open = !blank || known || bad || Q.wrong.includes(Z), e = w * .035, s = Math.min(w, h * .8), sx = bad && Q.bad.t < .4 ? Math.sin(Q.bad.t * 50) * w * .04 : 0; x.save(); x.translate(a.x + sx, a.y); if (hit) { const k = 1.08 + .05 * Math.sin(t * 8); x.scale(k, k); }
