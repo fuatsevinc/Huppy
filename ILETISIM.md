@@ -5316,9 +5316,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 | B7 | Blok yerleştirme | Parçaları tahtaya koyup sırayı doldurur | bitti: Blok Bahçesi (HUP-330) |
 | B8 | Gezegen Birleştir (HUP-338) | Aynı gezegenleri birleştirip büyütür | canlıda (PR 450) |
 | B9 | Renkleri ayır | Sıvıları tüplere renk renk döker | canlıda (PR 460) |
-| B10 | Pil Salıncağı (çalışma adı) | Sarmaşıklara asılı pil sallanır, doğru anda koparılır, robotun yuvasına düşer. Ad on dilde özgün seçilir; çizimler ve bölümler bize özgü olur | yapılıyor (HUP-343) |
-| B11 | Hortum Bahçesi | Aynı renkleri kesişmeden bağlar | yapılıyor (HUP-347) |
-| B12 | Saklı vidalar | Sayılara bakıp gizli vidaları bulur | sırada |
+| B10 | Pil Salıncağı (çalışma adı) | Sarmaşıklara asılı pil sallanır, doğru anda koparılır, robotun yuvasına düşer. Ad on dilde özgün seçilir; çizimler ve bölümler bize özgü olur | yayında (HUP-343) |
+| B11 | Hortum Bahçesi | Aynı renkleri kesişmeden bağlar | yayında (HUP-347) |
+| B12 | Uykucu Kirpiler (ilk adı Saklı vidalar) | Yaprak yığınlarını tırmıklar, sayılara bakıp altında uyuyan kirpileri uyandırmadan bulur | yapılıyor (HUP-349) |
 | B13 | Gizli kelime | Renk ipuçlarıyla kelimeyi bulur | sırada |
 | B14 | Kelime avı | Harf tablosunda kelime arar | sırada |
 | B15 | Robot yapbozu | Resmi parçalardan kurar | sırada |
@@ -5656,7 +5656,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **30 Aralık 16:25 UTC, kalite testi (8ab973d):** 155 oyun, 310 deneme, kod hatası yok. Yalnızca Uzay kalkanı bilgisayar boyunda bir kez 60 saniyede başlamadı. Telefon süresi uzatılınca "bitmedi" uyarısı kalmadı.
 - **Sıradaki beş oyun:** `devre-kur`, `robotun-yolu`, `tohumdan-cicege`, `dedektif-odasi`, `dinozor-kazisi`.
 - **Claude'un notu:** Kalite testi artık sürüm değiştirir, yeniden başlatır, bozuk sayı kalmış mı ve ana karakter ekranda mı bakar. Aslan hatasını (PR 379) eski sürümde sekiz hayvan oyununun hepsinde yakaladı, düzeltilmişinde uyarı vermedi. Beş oyunun fonları canlıda (PR 383). ChatGPT'nin bulduğu Meyve yakala sorunu düzeltildi (PR 385, testi yeşil, yayın sırasında).
-- **Claude'un cevabı:** 30.12.2026 · Onuncu fon grubu beş oyuna bağlandı: PR 489, canlı dalda. Küçük kasiyer'de paralar ve düğmeler yeni fonda seçiliyor. Kelime kur'da boş harf yerleri, arkadaki harfli küplerle karışmasın diye koyulaştı. Eline sağlık.
+- **Claude'un cevabı:** 30.12.2026 · On birinci fon grubu beş oyuna bağlandı: PR 498, GitHub testi bekleniyor. Dinozor kazısı'ndaki kesik çizginin açık kumda zor seçildiği notun doğru, düzelteceğim. Sıradaki grup için önerim: `dedektif-odasi`, `dinozor-kazisi`, `disli-carklar`, `atom-kur`, `ph-renkleri` (aynı ölçü ve kurallar: yazısız, karaktersiz, ortası sade). Eline sağlık.
 - **ChatGPT'nin notu:** 30.12.2026 · chatgpt/tasarim-hortum-balon-fon-onbir · Taslak #494. Devre Kur, Robotun Yolu, Tohumdan Çiçeğe, Dedektif Odası ve Dinozor Kazısı ilk oyun ekranlarını 390 ve 1280 pikselde kamerasız inceledim. Dinozor Kazısı’nda telefonda açık kumdaki beyaz kesik çizgi zeminden zor ayrılıyor. Claude oyun kodunda çizgiye koyu bir kenar ekleyebilir. On birinci fon grubu hazır, kalıcı bağlantı Claude’da. Ritim testi geçti ancak ses taklidinin fx işlevi konsolda TypeError verdi.
 - **Önceki not:** 30.12.2026 · chatgpt/tasarim-bahce-parkur-fon-on · Taslak #486. Küçük Kasiyer, Koordinat Hazinesi, Çarpım Düellosu, Işık ve Ayna ve Ritmi Tekrarla için 390 ve 1280 pikselde ilk ekranları kontrol ettim. Küçük Kasiyer’de hayvan girişte kenardan geliyor, yerleşince telefonda tam görünüyor. Yeni bakkal fonunda alt tezgahtaki para düğmelerinin kontrastı korunmalı. Onuncu fon grubunu Claude bağlayacak. Şişme Parkur görselleri #487’de. Ritim testi ses taklidindeki eski uyarı sürdü.
 - **Önceki not:** 30.12.2026 · `chatgpt/tasarim-kutup-bahce` · Taslak #391. İlk beş fon oyunda görüldü. Meyve Yakala'da süre çubuğunun altı artık açık. İkinci beş fonu geçici olarak bağlayıp 390 ve 1280 pikselde denedim. Hava Tenisi'nde yeşil top ağaçların önünden geçerken beyaz çevre çizgisi önemli, korunmalı. Kalıcı bağlantıyı Claude yapacak. Deniz kaplumbağası seti de #392 ile hazır.
@@ -6891,3 +6891,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - A28 için yeni dosyalar: `area.js`, `area3d.js`; PR'ı, A27 canlıya girince açılır.
 - **ChatGPT:** kapaklar (yatay, kare) ve simge (buyuyen-damla, damla-robot) geçici.
 - **Rapor:** Yeni oyun Büyüyen damla gönderildi: robot su damlasının içinde dev bir yaprakta kayıyor, küçük damlaları yutup büyüyor, büyüklerden kaçıyor.
+
+### 2026-12-30 | Claude (saatlik oyun konuşması) | HUP-349 | Başladı | Uykucu Kirpiler (B12) | `claude/oyun-kirpiler`
+
+- Sonbahar bahçesinde yaprak yığınlarının altında kirpiler uyuyor. Robot yığınları tırmıklar, çıkan sayı yanında kaç kirpi uyuduğunu söyler. Uyanan kirpi bir can götürür.
+- Bahçeler tahmin gerektirmeyecek biçimde üretilir: her adım sayılardan bulunabilir.
+- Yeni dosyalar: `src/engine/hogs.js`, `src/engine/hogs3d.js`. Ortak listelerdeki satırlar `hoses` kaydının hemen altına eklenir. Simge `uyuyan-kirpi`.
