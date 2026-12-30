@@ -10,6 +10,7 @@ export const FON = {
   angles: { pic: 'aci-ustasi' }, boxes: { pic: 'nokta-ve-kutu' }, facts: { pic: 'bilgi-duellosu' }, mask: { pic: 'maske-atolyesi' }, statue: { pic: 'heykel-ol' },
   periodic: { pic: 'element-avi' }, equation: { pic: 'denklemi-dengele' }, matter: { pic: 'kati-sivi-gaz' }, lever: { pic: 'kaldirac' }, bridge: { pic: 'kopru-muhendisi' },
   syllables: { pic: 'hece-vagonu' }, story: { pic: 'hikaye-sirala' }, typo: { pic: 'yazim-avcisi' }, station: { pic: 'uzay-istasyonu' }, timetrip: { pic: 'zaman-yolcusu' },
+  shade: { pic: 'golgenin-esi' }, words: { pic: 'kelime-kur' }, recycle: { pic: 'geri-donusum' }, homes: { pic: 'hayvani-evine-gotur' }, cashier: { pic: 'kucuk-kasiyer' },
   sling: { pic: 'robot-sapani', far: { yatay: .57, dikey: .40 }, at: { yatay: .80, dikey: .66 } },
 };
 const V = 1, wayOf = (W, H) => W > H ? 'yatay' : 'dikey';
