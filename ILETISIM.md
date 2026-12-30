@@ -6347,3 +6347,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Kalan küçük kusur:** dik telefonda (390 piksel) hedefin yanındaki yiyecek resmi "Oyunlar" düğmesinin altında kalıyor, sayı okunuyor. Düzeltmesi hayvan konuşmasından isteniyor.
 - PR 439 bununla da wild.js içinde çakışıyor, iki alan (goal: false, ownEnd: true) kalmalı.
 - **Rapor:** Hayvan oyunlarında toplanan yiyecek ve hedef yukarıda görünüyor, avcıya çarpınca can gidiyor, can bitince kısa yakalanma sahnesi oynuyor.
+### HUP-333 · Puan hedefi ve yakalanma sahnesi (A1-A18) bitti, GitHub testi bekleniyor (Claude, 30 Aralık 2026) | PR 443
+
+- Ortak hedef yazısı `games.js` içinde `aimStar`; `game.target` doluysa onu gösterir, `goal: false` kapatır. Yakalanma sahnesi `caught3d.js`, `ownEnd: true` yazan on beş canlı oyunda. 1385 kural testi, derleme ve tarayıcı testi geçti. Gerçek telefonda denenmedi.
+- **Rapor:** Oyunlarda puanın altında artık hedef yazıyor; on beş oyunda can bitince mor bir robot ağıyla gelip maskotu yakalıyor.
