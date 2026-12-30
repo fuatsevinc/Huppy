@@ -72,6 +72,7 @@ import * as Dew from '../src/engine/dew.js';
 import * as Area from '../src/engine/area.js';
 import * as Patrol from '../src/engine/patrol.js';
 import * as Lander from '../src/engine/lander.js';
+import * as Angler from '../src/engine/angler.js';
 import * as Hoop from '../src/engine/hoops.js';
 import * as Golf from '../src/engine/golf.js';
 import { BIRDS, Land, project } from '../src/engine/flight.js';
@@ -6114,12 +6115,45 @@ test('aya iniş: dönünce kaldığı yerden sürer, yazıları on dilde var', a
   const g = seeded(3, () => landerBot('klasik', 'dokun', { stop: g => g.t > 9 })), t = g.turned(720, 1280, {}); assert.equal(t.lander_.x, g.lander_.x); assert.equal(t.score, g.score);
   for (const l of LANGS) { const o = (await import(`../src/i18n/diller/${l}.js`)).default; assert.deepEqual(Object.keys(o.play.versions.lander), Object.keys(Lander.RULES), l); assert.ok(o.play.landerRush && o.play.landerCalm && o.play.touch.lander && o.games.lander); }
 });
+// ---- Balık tut
+// Yapay oyuncu steer ile yüzer; yönü elin, parmağın ya da okların yerine çevrilir, küçük bir payla şaşar.
+const anglerBot = (mode, by, { W = 1280, H = 720, secs = 120, most = 3, stop } = {}) => {
+  const g = new Game('angler', W, H, null, { touch: by !== 'el', mode }), t = new Touch(), hand = { id: 1 }; g.wait = 0; let w = { x: 0, y: 0 }, n = 0;
+  for (let i = 0; i < 60 * secs && !g.over && !stop?.(g); i++) {
+    const Q = g.angler_; if (Q && i % 8 === 0) { w = Angler.steer(Q, most); w.x += Math.sin(++n * 2.4) * .12; } const M = Math.min(W, H), p = Q ? g.anglerPoint(Q.x, Q.y) : { x: W / 2, y: H / 2 }, l = Math.hypot(w.x, w.y), k = l > .05 ? (.02 + .18 * Math.min(1, l)) * M / l : 0, x = p.x + w.x * k, y = p.y - w.y * k;
+    if (by === 'el') { const l = handUp([1, 1, 1, 1, 1], 0, 0, 90), cx = (l[0].x + l[9].x * 2) / 3, cy = (l[0].y + l[9].y * 2) / 3; Object.assign(hand, { c: { x, y }, l: l.map(k => ({ ...k, x: k.x - cx + x, y: k.y - cy + y })) }); g.update(1 / 60, [hand]); }
+    else { if (by === 'tuş') { t.key('ArrowUp', w.y > .35, g); t.key('ArrowDown', w.y < -.35, g); t.key('ArrowRight', w.x > .35, g); t.key('ArrowLeft', w.x < -.35, g); } else t.points.size ? t.move(1, x, y) : t.press(1, x, y); g.update(1 / 60, t.hands(g, 1 / 60)); }
+  } return g;
+};
+test('balık tut: dikkatli oyuncu yıldız alır, çoğu iki yıldızı geçer, hiç oynamayan puan almaz', () => {
+  for (const mode of Object.keys(Angler.RULES)) { let two = 0; for (const s of [2, 5, 8, 11]) { const g = seeded(s * 7919, () => anglerBot(mode, 'dokun', { secs: 300 })); assert.ok(g.score >= g.stars[0], `${mode} ${s}: ${g.score}`); if (g.score >= g.stars[1]) two++; if (mode !== 'klasik') assert.ok(g.over && g.t > 85); if (mode === 'sakin') assert.equal(g.angler_.lost, 0); } assert.ok(two >= 2, `${mode} iki yıldız: ${two}`); }
+  for (const mode of Object.keys(Angler.RULES)) { const n = seeded(2 * 7919, () => { const n = new Game('angler', 1280, 720, null, { touch: true, mode }), t = new Touch(); n.wait = 0; for (let i = 0; i < 60 * 95 && !n.over; i++) n.update(1 / 60, t.hands(n, 1 / 60)); return n; }); assert.equal(n.score, 0, mode); assert.equal(n.angler_.lost, 0, mode); }
+});
+test('balık tut: el, dokunma ve tuşla her ekranda oynanır, kanca ekranda ve denizin içinde kalır', () => {
+  let s = 1011; for (const by of ['el', 'dokun', 'tuş']) for (const [W, H] of [[1280, 720], [720, 1280], [360, 740]]) for (const mode of Object.keys(Angler.RULES)) { const g = seeded(s++ * 7919, () => anglerBot(mode, by, { W, H, secs: 60, stop: g => { const Q = g.angler_; if (!Q) return; for (const k of ['x', 'y', 'vx', 'vy', 'boat']) assert.ok(Number.isFinite(Q[k]), k); assert.ok(Math.abs(Q.x) <= Angler.EDGE && Q.y <= -.7 && Q.y > -Angler.DEEP); assert.ok(Q.line.length <= Angler.MOST && Q.fish.length <= 26); if (Q.t > 2 && !Q.cut) { const p = g.anglerPoint(Q.x, Q.y); if (Q.inv < .5) assert.ok(p.x > 0 && p.x < W && p.y > 0 && p.y < H, `${mode} ${by} ${W} ${p.x},${p.y}`); } } })); assert.ok(g.angler_.home >= 1, `${mode} ${by} ${W}: ${g.angler_.home}`); }
+});
+test('balık tut: her siparişte istenen balık denizde vardır, yeni türler sırayla katılır', () => {
+  for (const mode of Object.keys(Angler.RULES)) for (let s = 1; s < 30; s++) seeded(s * 7919, () => { const g = new Game('angler', 1280, 720, null, { touch: true, mode }); g.wait = 0; g.update(1 / 60, []); const Q = g.angler_; for (let L = 0; L < 12; L++) { Q.level = L; g.anglerOrder(Q); assert.equal(Q.order.length, L ? 2 : 1); assert.equal(new Set(Q.order.map(o => o.k)).size, Q.order.length); for (const o of Q.order) { assert.ok(o.need > 0 && o.need <= Angler.MOST && Q.fish.some(f => f.k === o.k)); assert.ok(o.k <= L); } if (L < Angler.FISH.length) assert.ok(Q.order.some(o => o.k === L)); } if (mode === 'sakin') assert.equal(Q.jelly.length + Q.sharks.length, 0); else assert.ok(Q.jelly.length <= 8 && Q.sharks.length <= 3); });
+});
+const anglerSet = (mode = 'klasik', o = {}) => seeded(6, () => { const g = new Game('angler', 1280, 720, null, { touch: true, mode }); g.wait = 0; g.update(1 / 60, []); Object.assign(g.angler_, { cells: [], jelly: [], sharks: [], fish: [], inv: 0, x: 0, y: -8, ...o }); g.score = 0; return g; }), anglerGo = (g, n = 1) => seeded(6, () => { for (let i = 0; i < n; i++) g.update(1 / 60, []); }), anglerFish = (k, x = 0, y = -8) => ({ k, x, y, y0: y, dir: 1, v: 0, s: 1.4, r: 0, shy: 0, on: 0 });
+test('balık tut: istenen balık takılır ve sandalda sayılır, yanlış balık bir balık kaçırır', () => {
+  { const g = anglerSet(), Q = g.angler_; for (let i = 1; i <= 3; i++) { Q.fish = [anglerFish(0)]; anglerGo(g); assert.equal(Q.line.length, i); Q.x = 0; Q.y = -8; } assert.equal(Angler.wants(Q, 0), 0); Q.fish = [anglerFish(0)]; anglerGo(g); assert.equal(Q.line.length, 3); assert.equal(g.score, 0); Q.fish = []; Q.y = -1; anglerGo(g); assert.equal(g.score, 3 * 2 + 3 * 2 + 10); assert.equal(Q.home, 3); assert.equal(Q.line.length, 0); assert.equal(Q.level, 1); }
+  { const g = anglerSet(), Q = g.angler_; Q.line = [anglerFish(0), anglerFish(0)]; Q.fish = [anglerFish(3)]; anglerGo(g); assert.equal(Q.line.length, 1); assert.ok(Q.stun > 0); assert.equal(g.lives, 3); anglerGo(g, 30); assert.equal(Q.line.length, 1); }
+  { const g = anglerSet('klasik', { cells: [{ x: 0, y: -8, s: 0 }] }); anglerGo(g); assert.equal(g.score, 3); assert.equal(g.angler_.cells.length, 1); }
+});
+test('balık tut: denizanası ve köpekbalığı oltayı koparır, kanca sandala geri döner ve oyun sürer', () => {
+  for (const [mode, lives] of [['klasik', 2], ['sure', 0]]) for (const o of [{ jelly: [{ x0: 0, x: 0, y0: -8, y: -8, r: .8, s: 0 }] }, { sharks: [{ dir: 1, x: -.5, y: -8, v: 0, s: 0, bite: 0 }] }]) { const g = anglerSet(mode, { ...o, line: [anglerFish(0)] }), Q = g.angler_; anglerGo(g); assert.equal(Q.lost, 1, mode); assert.equal(g.lives, lives, mode); assert.equal(Q.line.length, 0); assert.ok(Q.cut > 0); assert.equal(Q.fish.filter(f => f.k === 0).length, 1); Object.assign(Q, { jelly: [], sharks: [], fish: [] }); anglerGo(g, 90); assert.equal(Q.cut, 0); assert.ok(Q.y > -2); Q.fish = [anglerFish(0, Q.x, -5)]; Q.y = -5; anglerGo(g); assert.equal(Q.line.length, 1); }
+});
+test('balık tut: dönünce kaldığı yerden sürer, yazıları on dilde var', async () => {
+  const g = seeded(3 * 7919, () => anglerBot('klasik', 'dokun', { stop: g => g.t > 9 })), t = g.turned(720, 1280, {}); assert.equal(t.angler_.x, g.angler_.x); assert.equal(t.score, g.score);
+  for (const l of LANGS) { const o = (await import(`../src/i18n/diller/${l}.js`)).default; assert.deepEqual(Object.keys(o.play.versions.angler), Object.keys(Angler.RULES), l); assert.ok(o.play.anglerRush && o.play.anglerCalm && o.play.touch.angler && o.games.angler); }
+});
 test('hedef: puanın yanında sıradaki yıldız durur, bölümün hedefi varsa o yazar', () => {
   const g = new Game('penalty', 1280, 720, null, { touch: true }), S = g.mode.stars; assert.equal(g.aimStar().need, S[0]); g.score = S[0]; assert.equal(g.aimStar().need, S[1]); g.score = S[2]; assert.equal(g.aimStar().need, null); g.score = 3; g.target = 12; assert.equal(g.aimStar().need, 12); g.score = 12; assert.equal(g.aimStar().need, null);
   for (const d of GAMES) { if (d.free || d.held || d.bare || d.goal === false || !d.modes?.[0]?.stars) continue; const a = new Game(d.id, 390, 844, null, { touch: true }).aimStar(); assert.ok(a?.need > 0, d.id); }
 });
 test('yakalanma sahnesi: can bitince oynar ve sonra oyun biter; üç boyut yoksa ya da can varsa oynamaz', () => {
-  const own = GAMES.filter(d => d.ownEnd && !d.wild).map(d => d.id); for (const id of ['runner', 'copter', 'isles', 'hedge', 'strider', 'hopper', 'helix', 'climber', 'meteor', 'swing', 'jetpack', 'rhythm', 'leap', 'hoops', 'penalty', 'sled', 'soar', 'dash', 'barrel', 'trial', 'park', 'escort', 'hole', 'dew', 'area', 'patrol', 'lander']) {
+  const own = GAMES.filter(d => d.ownEnd && !d.wild).map(d => d.id); for (const id of ['runner', 'copter', 'isles', 'hedge', 'strider', 'hopper', 'helix', 'climber', 'meteor', 'swing', 'jetpack', 'rhythm', 'leap', 'hoops', 'penalty', 'sled', 'soar', 'dash', 'barrel', 'trial', 'park', 'escort', 'hole', 'dew', 'area', 'patrol', 'lander', 'angler']) {
     assert.ok(own.includes(id), id); const run = scene => { const g = new Game(id, 1280, 720, null, { touch: true }); g.wait = 0; if (scene) g.view = { scene: { shoot() {}, point: () => ({ x: 0, y: 0, s: 1 }) } }; g.lives = 1; g.lose(.9); let n = 0; while (!g.over && n < 900) { g.update(1 / 60, []); n++; } return [g, n / 60]; };
     const [a, long] = run(true), [b, short] = run(false); assert.ok(a.over && a.caught_ > 4, id); assert.ok(long > 5 && long < 5.4, `${id} ${long}`); assert.ok(b.over && !b.caught_ && short < 1.1, `${id} ${short}`);
     const t = a.turned(720, 1280, {}); assert.equal(t.caught_, a.caught_); } const c = new Game('hoops', 1280, 720, null, { touch: true, mode: 'sure' }); assert.equal(c.canCatch(), false);

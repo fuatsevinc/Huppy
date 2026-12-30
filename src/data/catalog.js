@@ -123,6 +123,7 @@ import '../engine/dew.js';
 import '../engine/area.js';
 import '../engine/patrol.js';
 import '../engine/lander.js';
+import '../engine/angler.js';
 import '../engine/brick.js';
 import '../engine/sling.js';
 import '../engine/balloons.js';
@@ -157,6 +158,7 @@ const CONTENT = {
   dodge: { slug: 'zipla-ve-egil', category: 'beden', color: '#0c94a6' },
   fight: { slug: 'yumruk-ve-tekme', category: 'beden', color: '#2a1f4a' },
   pose: { slug: 'poz-ver', category: 'beden', color: '#b14bff' },
+  angler: { slug: 'balik-tut', category: 'hizli', color: '#1f8fb5' },
   lander: { slug: 'aya-inis', category: 'hizli', color: '#5b6b8c' },
   patrol: { slug: 'goktasi-devriyesi', category: 'hizli', color: '#e0702a' },
   area: { slug: 'boya-bolgesi', category: 'hizli', color: '#12a7b8' },
