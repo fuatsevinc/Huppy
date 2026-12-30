@@ -71,7 +71,7 @@ Object.assign(Game.prototype, {
   digDraw(x) {
     const Q = this.dig_; if (!Q || this.over) return; const { U, W, H } = this, P = this.digPlace(), S = P.site, t = this.clock, cam = !this.touch, won = Q.phase === 'won', L = S.x - S.w / 2, Y0 = S.y - S.h / 2, c = S.h / ROWS;
     const fit = (s, X, Y, z, w, col, edge) => { x.font = `700 ${z}px ${FONT}`; const m = x.measureText(s).width || 1; if (m > w) x.font = `700 ${z * w / m}px ${FONT}`; x.textAlign = 'center'; x.textBaseline = 'middle'; if (edge) { x.strokeStyle = INK; x.lineWidth = z * .22; x.strokeText(s, X, Y); } x.fillStyle = col; x.fillText(s, X, Y); };
-    x.save(); x.lineCap = x.lineJoin = 'round'; x.globalAlpha = cam ? .5 : 1; desert(x, W, H, t);
+    x.save(); x.lineCap = x.lineJoin = 'round'; x.globalAlpha = cam ? .5 : 1; if (!this.view?.fon) desert(x, W, H, t);
     x.globalAlpha = cam ? .72 : 1; x.beginPath(); x.roundRect(L, Y0, S.w, S.h, U * .03); x.fillStyle = '#7a4a28'; x.fill(); x.save(); x.clip(); pebbles(x, L, Y0, S, Q.k); x.restore(); x.globalAlpha = 1;
     this.handsBehind?.(x);   // kamerada gerçek el kemiklerin ve kalan toprağın arkasında
     x.save(); x.beginPath(); x.roundRect(L, Y0, S.w, S.h, U * .03); x.clip();

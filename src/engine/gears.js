@@ -69,7 +69,7 @@ Object.assign(Game.prototype, {
   // ---- çizim
   gearsDraw(x) {
     const Q = this.gears_; if (!Q || this.over) return; const { U, W, H } = this, P = this.gearsPlace(), { s } = P, L = Q.level, t = this.clock, cam = !this.touch, won = Q.phase === 'won', M = machine(L, Q.placed);
-    x.save(); x.lineCap = x.lineJoin = 'round'; x.globalAlpha = cam ? .5 : 1; const g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#0f6b66'); g.addColorStop(1, '#0a3340'); x.fillStyle = g; x.fillRect(0, 0, W, H); x.globalAlpha = 1;
+    x.save(); x.lineCap = x.lineJoin = 'round'; x.globalAlpha = cam ? .5 : 1; if (!this.view?.fon) { const g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#0f6b66'); g.addColorStop(1, '#0a3340'); x.fillStyle = g; x.fillRect(0, 0, W, H); } x.globalAlpha = 1;
     this.handsBehind?.(x);   // kamerada gerçek el, dişlilerin arkasında
     x.globalAlpha = cam ? .55 : 1; x.beginPath(); x.roundRect(P.x, P.y, P.w, P.h, s * .3); x.fillStyle = '#0d4a50'; x.fill(); x.strokeStyle = '#3fb8a8'; x.lineWidth = U * .007; x.stroke(); x.globalAlpha = 1;
     const hint = this.gearsHint(); for (const c of L.pegs) { const p = this.gearsAt(c), hot = c === hint; if (hot) { x.beginPath(); x.arc(p.x, p.y, s * .46, 0, TAU); x.fillStyle = `rgba(255,225,77,${.35 + .2 * Math.sin(t * 6)})`; x.fill(); } x.beginPath(); x.arc(p.x, p.y, s * .17, 0, TAU); x.fillStyle = '#072a33'; x.fill(); x.strokeStyle = hot ? '#ffe14d' : '#7fe0d0'; x.lineWidth = s * .045; x.stroke(); }
