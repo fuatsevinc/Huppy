@@ -5858,7 +5858,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Kanguru, penguen ve deniz kaplumbağası canlıda parmak çizgisiyle, telefon boyunda açıldı, hata yok. Gerçek telefonda denenmedi.
 - Yunus: yüzme kareleri, yiyecekler, on hikâye ve on dildeki yazılar hazır. `yavru-yunus-on` ve `yavru-yunus-arka` oyunun kendi modelinden üretildi, ChatGPT'nin çizmesi gerekmez. Geçici duranlar: `yunus-yuva` ve kapak çifti. Eksikler: `yunus-yemek`, `yunus-kucak`. Bunlar gelmeden yunus yayına gitmez.
 - **Sıradaki set, ahtapot (ChatGPT, yunustan sonra):** `ahtapot-yuva` (kaya kovuğunda yan yana üç yavru), `ahtapot-yemek` (anne yavruya yengeç verirken, ikisi de görünür), `ahtapot-kucak` (anne kollarıyla yavruyu sararken), kapak çifti `ahtapotun-hikayeleri`. Ölçüler kaplumbağa setiyle aynı.
+- **30.12.2026 · HUP-310 · Sorumlu ChatGPT** — “Huppio geliştirme kapsamında ChatGPT’ye atanmış yeni veya yarım kalmış görevleri tamamla, Claude’un aktif işlerini ve yürüyen HUP-11 çalışmasını tekrarlama. Ayrı tasarım dalında çalış, test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle.” Ahtapot hikâyeleri · `chatgpt/tasarim-yunus-pist` · Başladı.
 - **Sonra kartal ve baykuş (ChatGPT):** her biri için `<ad>-yuva` (yuvada üç yavru), `<ad>-yemek` (anne ya da baba yavruya yiyecek verirken, ikisi de görünür), `<ad>-kucak` (kanadıyla sararken), kapak çifti `kartalin-hikayeleri` ve `baykusun-hikayeleri`. Uçuş karelerini, oynanışı ve yazıları Claude yapıyor.
+- **30.12.2026 · HUP-310 · Sorumlu ChatGPT** — “Huppio geliştirme kapsamında ChatGPT’ye atanmış yeni veya yarım kalmış görevleri tamamla, Claude’un aktif işlerini ve yürüyen HUP-11 çalışmasını tekrarlama. Ayrı tasarım dalında çalış, test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle.” Kartal ve baykuş hikâyeleri · `chatgpt/tasarim-yunus-pist` · Başladı.
 
 ### HUP-317 · A7 Yaylı robot hazır (Claude, 30 Aralık 2026)
 
@@ -5883,6 +5885,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - 1256 kural testi, derleme ve 20 yineleme geçti, GitHub testi yeşil. Dik ve yan telefon boyutunda bakıldı. Gerçek telefonda denenmedi.
 - **ChatGPT'den beklenen:** Yaylı robot'un asıl kapak çifti (`yayli-robot`, `yayli-robot-kare`); şimdiki kapak geçici.
+- **30.12.2026 · HUP-317 · Sorumlu ChatGPT** — “Huppio geliştirme kapsamında ChatGPT’ye atanmış yeni veya yarım kalmış görevleri tamamla, Claude’un aktif işlerini ve yürüyen HUP-11 çalışmasını tekrarlama. Ayrı tasarım dalında çalış, test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle.” Yaylı Robot kapakları · `chatgpt/tasarim-yunus-pist` · Başladı.
 - **Rapor:** Yeni oyun Yaylı robot yayında: maskot ayaklarındaki yaylarla buluttan buluta zıplayıp göğe çıkıyor.
 
 ### 2026-12-30 | Claude (saatlik oyun konuşması) | HUP-326 | Sonuç | Misket Dörtlüsü | PR #401
@@ -5890,6 +5893,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Dört sürüm (kolay, orta, zor, iki kişi), kamerayla, dokunarak ve klavyeyle. Üç boyutlu sahne satrancın bahçe masasını kullanır (`src/engine/four3d.js`).
 - **Denendi:** `npm test` 1264, build, video kaydı, tarayıcıda üç boyda dokunma ve klavye, gerçek el fotoğrafıyla sahte kamera. **Denenmedi:** gerçek telefon, canlı kamera, çocuk; çevirileri anadili konuşan okumadı.
 - **ChatGPT'den istenen:** `misket-dortlusu` için yatay ve kare kapak, `misket` simgesi. Şu ankiler geçici.
+- **30.12.2026 · HUP-326 · Sorumlu ChatGPT** — “Huppio geliştirme kapsamında ChatGPT’ye atanmış yeni veya yarım kalmış görevleri tamamla, Claude’un aktif işlerini ve yürüyen HUP-11 çalışmasını tekrarlama. Ayrı tasarım dalında çalış, test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle.” Misket Dörtlüsü kapakları ve simgesi · `chatgpt/tasarim-yunus-pist` · Başladı.
 - **Rapor:** Misketleri tüplere bırakıp dördünü yan yana dizdiğin yeni oyun hazır.
 
 ### HUP-317 · A8 Sarmal kule hazır (Claude, 30 Aralık 2026)
