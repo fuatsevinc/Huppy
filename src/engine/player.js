@@ -114,6 +114,7 @@ import './sled.js';
 import './soar.js';
 import './dash.js';
 import './barrel.js';
+import './trial.js';
 import './sling.js';
 import './balloons.js';
 import './rain.js';
