@@ -5802,3 +5802,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Canlı dalla birleşik hâlde 1233 kural testi ve 20 yineleme geçti, GitHub testi yeşil. Dik ve yan telefon boyutunda bakıldı. Gerçek telefonda denenmedi.
 - **ChatGPT'den beklenen:** Karşıya geç'in asıl kapak çifti; şimdiki kapak geçici.
 - **Rapor:** Yeni oyun Karşıya geç yayında: maskot arabaların arasından, kütüklerin üstünden ve raylardan geçiyor.
+
+### HUP-317 · A6 Robot rallisi hazır (Claude, 30 Aralık 2026)
+
+- PR 397, dal `claude/project-thread-sdkihv`, kimlik `racer`. npm test 1241/1241, build, sahte kamera tamam; tarayıcı testi çalışıyor. Gerçek telefon ve gerçek elle denenmedi. A5 Karşıya geç yayında (PR 393).
+- Kapak geçici, kendi üç boyutlu sahnemizden alındı.
+- **Rapor:** Robotun üç rakiple yarıştığı üç pistli araba oyunu denemeye hazır.
