@@ -1365,6 +1365,14 @@ test('ışık pası: denizanasına çarpan halka söner, sıra yine karşıya ge
 
 test('ışık pası: kamerada iki el iki denizaltıyı götürür, ekran dönünce oyun sürer', () => { const { g } = passer('kolay', { touch: false }), P = g.beamPlace(), at = (x, y) => ({ hs: 90, l: Array.from({ length: 21 }, () => ({ x, y })) }), a = at(300, P.y), b = at(900, P.y + P.h); for (let i = 0; i < 90; i++) g.update(1 / 60, [a, b]); const L = g.beam_; assert.ok(L.sub[0].y < .05 && L.sub[1].y > .95); assert.equal(g.turned(390, 844).beam_, L); });
 
+test('ışık pası: denizaltılar pervanesiyle birlikte ekranın içinde kalır, sahneye giden sayılar bozuk değildir', () => {
+  for (const [W, H] of [[1280, 720], [1280, 640], [640, 1280], [720, 960]]) for (const mode of ['minik', 'kolay', 'zor', 'robot']) {
+    const { g, step } = passer(mode, { W, H }), P = g.beamPlace(), calls = [], x = new Proxy({}, { get: (_, k) => k === 'createLinearGradient' ? () => ({ addColorStop() {} }) : () => {}, set: () => true }); assert.ok(P.sub[0] - P.s * 1.25 >= 0 && P.sub[1] + P.s * 1.25 <= W, `${W}x${H}`); assert.ok(P.ring[0] < W / 2 - P.s && P.ring[1] > W / 2 + P.s);
+    g.view = { scene: { render: o => { calls.push(o); return {}; } } }; for (let i = 0; i < 60 * 14 && !g.over; i++) { step(); if (i % 7 === 0) g.beamDraw(x); }
+    assert.ok(calls.length > 50); for (const o of calls) { for (const v of [o.shine, o.s, o.dt, ...o.subs.flatMap(q => [q.x, q.y, q.tilt, q.glow]), ...(o.ring ? Object.values(o.ring) : []), ...(o.star ? Object.values(o.star) : []), ...o.jelly.flatMap(j => Object.values(j))]) assert.ok(Number.isFinite(v)); assert.equal(o.subs.filter(q => q.robot).length, 1); }
+  }
+});
+
 test('ışık pası: robot, yolunda denizanası varken halkayı yollamaz', () => { let thrown = 0; for (const [W, H] of [[1280, 720], [640, 1280]]) for (let i = 0; i < 20; i++) { const { g, step } = passer('robot', { W, H }), L = g.beam_; let n = 0, was = 'hold'; while (!g.over && n++ < 60 * 300) { step(); if (L.from && L.phase === 'fly' && was === 'hold') thrown++; if (L.from && L.phase === 'lost') assert.ok(!L.hit, `${W} ${i}`); was = L.phase; } assert.ok(g.over); } assert.equal(thrown, 40 * THROWS / 2); });
 
 // --- Terazi ---
