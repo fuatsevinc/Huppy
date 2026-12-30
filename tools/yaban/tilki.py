@@ -31,8 +31,8 @@ def face(h, s, o):
         a.objs += [iris(e + A([0, .008 * s, 0]), er * s, g('iris', (.40, .15, .015)), (.10 * k, -1, .02), g('pupil', .42), g('slit', .62)) for e, k in zip(eyes, (1, -1))]
         for k in (1, -1):   # göz kapakları gözü badem gibi kapatır
             c = eyes[0 if k > 0 else 1]; R = er * s; q = lambda x, z: c + A([x * k * R, -math.sqrt(max(.05, 1.12 - x * x * .8 - z * z)) * R, z * R])
-            O = g('open', .66); up = [q(-1.0, -.32), q(-.55, O * .62), q(.1, O), q(.7, O * .84), q(1.05, .22)]; lo = [q(-1.0, -.32), q(-.4, -.70), q(.35, -.68), q(1.05, .22)]; a.objs.append(Animal(chain(up, [R * .10, R * .15, R * .17, R * .14, R * .08], INK_, fur=0, k=.01) + chain(lo, [R * .10, R * .11, R * .11, R * .08], INK_, fur=0, k=.01), 0, step=max(.005, .006 * s), skin=1).obj)
-        n = g('nose', .042) * s; a.objs.append(Animal([ball(nose, A([1.12, .75, .82]) * n, INK_, k=n * .5), *mirror([ball(nose + A([.55, .1, -.05]) * n, n * .6, INK_, k=n * .5)])], 0, step=.007 * s, skin=1).obj); a.objs[-1].data.materials[0].node_tree.nodes['Principled BSDF'].inputs['Roughness'].default_value = .32
+            O = g('open', .66); up = [q(-1.0, -.32), q(-.55, O * .62), q(.1, O), q(.7, O * .84), q(1.05, .22)]; lo = [q(-1.0, -.32), q(-.4, -.70), q(.35, -.68), q(1.05, .22)]; a.objs.append(Animal(chain(up, A([R * .10, R * .15, R * .17, R * .14, R * .08]) * g('lid', 1), INK_, fur=0, k=.01) + chain(lo, A([R * .10, R * .11, R * .11, R * .08]) * g('lid', 1), INK_, fur=0, k=.01), 0, step=max(.005, .006 * s), skin=1).obj)
+        n = g('nose', .042) * s; a.objs.append(Animal([ball(nose, A([1.12, .75, .82]) * n, g('nosecol', INK_), k=n * .5), *mirror([ball(nose + A([.55, .1, -.05]) * n, n * .6, g('nosecol', INK_), k=n * .5)])], 0, step=.007 * s, skin=1).obj); a.objs[-1].data.materials[0].node_tree.nodes['Principled BSDF'].inputs['Roughness'].default_value = .32
         a.whiskers((H[0] + .05 * s, nose[1] + .09 * s, nose[2] - .035 * s), 8, .30 * s, r=.0016 * s); return a
     return p, paint, bald, finish
 FOX_ = dict()
@@ -42,7 +42,7 @@ def cub(count=120000, seed=3):   # oturan yavru
     C, W, K = A(CUB['coat']), (.70, .62, .52), (.035, .02, .014); hp, pt, bd, fin = face((0, -.12, 1.14), 1.12, CUB)
     p = [ball((0, .14, .42), (.29, .33, .38), C, .09, (0, .4, -1)), bone((0, .06, .6), (0, -.02, .95), .23, .19, C, .09, (0, .3, -1), .12), ball((0, -.12, .70), (.145, .13, .24), W, .10, (0, -.2, -1), .08)]
     p += mirror([ball((.21, .14, .24), (.15, .27, .22), C, .075, (.3, .5, -1), .08), bone((.21, -.1, .06), (.22, -.27, .05), .062, .055, C * .5, .03), bone((.115, -.13, .62), (.11, -.24, .3), .085, .062, C, .05, k=.08), bone((.11, -.24, .32), (.11, -.26, .07), .060, .052, K, .035, k=.03), ball((.112, -.31, .05), (.062, .085, .046), K, .025, (0, -1, 0), .03)])
-    p += chain([(.1, .42, .16), (.34, .5, .11), (.52, .3, .1), (.56, .08, .1)], [.09, .13, .13, .06], C, fur=.13, k=.1)
+    p += chain([(.1, .42, .16), (.34, .5, .11), (.52, .3, .1), (.56, .08, .1)], A([.09, .13, .13, .06]) * CUB.get('tail', 1), C, fur=.13 * CUB.get('tail', 1), k=.1)
     def paint(P, c): c = pt(P, c); t = np.clip((np.linalg.norm(P - A([.57, .05, .1]), axis=1) - .10) / .06, 0, 1)[:, None]; return c * t + A(W) * (1 - t)
     return dress(p + hp, paint, bd, fin, count, seed)
 def stand(o, count=130000, seed=2, h=(0, -.66, 1.20), s=1.12):   # ayakta duran yetişkin, bize bakar
