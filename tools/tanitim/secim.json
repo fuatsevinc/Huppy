@@ -155,4 +155,9 @@
 "park":{"file":"games.test.mjs","name":"şişme parkur: el, dokunma ve tuşla her ekranda oynanır, robot görünür yerde kalır","pace":0,"seed":3,"n":18,"mode":"klasik"},
 "trial":{"file":"games.test.mjs","name":"zorlu parkur: dikkatli oyuncu en az iki yıldız alır, hep gaza basan devrilir, hiç oynamayan süreyle yanar","pace":0,"seed":3,"n":0,"mode":"klasik"},
 "escort":{"file":"games.test.mjs","name":"balonu koru: dikkatli oyuncu üç yıldız alır, hiç oynamayan en çok bir yıldız alır, Sakin sürümde balon patlamaz","pace":0,"seed":3,"n":0,"mode":"klasik"},
-"hole":{"file":"games.test.mjs","name":"aç delik: dikkatli oyuncu iki yıldızı geçer, yavaş oyuncu en az bir yıldız alır, hiç oynamayan Klasikte yutulur","pace":0,"seed":3,"n":0,"mode":"klasik"}}
+"hole":{"file":"games.test.mjs","name":"aç delik: dikkatli oyuncu iki yıldızı geçer, yavaş oyuncu en az bir yıldız alır, hiç oynamayan Klasikte yutulur","pace":0,"seed":3,"n":0,"mode":"klasik"},
+"area":{"file":"games.test.mjs","name":"boya bölgesi: dikkatli oyuncu yıldız alır, çoğu iki yıldızı geçer, hiç oynamayan yıldız almaz","pace":0,"seed":3,"n":0,"mode":"klasik"},
+"dew":{"file":"games.test.mjs","name":"büyüyen damla: el, dokunma ve tuşla her ekranda oynanır, damla yaprakta ve ekranda kalır","pace":0,"seed":3,"n":9,"mode":"klasik"},
+"hogs":{"file":"games.test.mjs","name":"tanıtım: hogs","pace":0,"seed":3,"n":0,"mode":"klasik"},
+"lander":{"file":"games.test.mjs","name":"aya iniş: el, dokunma ve tuşla her ekranda inilir, modül ekranda ve sınırlar içinde kalır","pace":0,"seed":3,"n":9,"mode":"klasik"},
+"patrol":{"file":"games.test.mjs","name":"göktaşı devriyesi: dikkatli oyuncu yıldız alır, çoğu iki yıldızı geçer, hiç oynamayan puan almaz","pace":0,"seed":3,"n":0,"mode":"klasik"}}
