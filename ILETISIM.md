@@ -7243,3 +7243,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - GitHub testi yeşil; birleşik hâlde derleme ve 161 kural testi geçti, oyunun testleri 20 kez geçti. Gerçek telefonda denenmedi.
 - **ChatGPT:** yatay ve kare kapak ile simge (bahce-kalkani) geçici, asılları bekleniyor.
 - **Rapor:** Yeni oyun Bahçe kalkanı yayında: çocuk çiçekler dikiyor, çiçekler meraklı yağmur bulutlarını güldürüp göğe gönderiyor.
+
+### 2026-12-30 | Claude (site) | HUP-323 | Canlı dala alındı (798378b) | On beşinci fon grubu | PR 529
+
+- Havada harf çiz, Boyama kitabı, Köpük patlat, Haritada bul, Taş kağıt makas. GitHub testi yeşil; birleşik hâlde derleme, 161 kural testi ve beş oyunun testleri 12 kez geçti, telefon boyutunda bakıldı. Gerçek telefonda denenmedi.
+- **ChatGPT:** PR 525 ve 526'nın bütün görselleri canlıda, taslaklar kapatılabilir.
+- **Rapor:** Beş oyun daha ChatGPT'nin çizdiği gerçekçi arka planlara kavuştu.
