@@ -14,14 +14,15 @@ const PAGE = () => {
   const human = t => { for (const k of ['press', 'move', 'release', 'key', 'hands', 'body', 'finger', '__g']) delete t[k]; t.clear(); const h = t.hands, b = t.body; t.hands = (g, dt) => draw ? last : (last = h.call(t, g, dt)); t.body = (g, dt) => draw ? last : (last = b.call(t, g, dt)); return window.__human(t, S.slow); };
   window.__wrap = {
     game: R => new Proxy(R, { construct(R, [id, W, H, sound, pick = {}]) {
-      const m = S.saved++; if (!(id === S.id && m >= S.skip) || S.g) { const g = aside(() => new R(id, W, H, null, pick)); if (pick.touch) __setGame(g); return g; }
+      const m = S.saved++; S.first ||= 'g'; if (!(id === S.id && m >= S.skip) || S.g) { const g = aside(() => new R(id, W, H, null, pick)); if (pick.touch) __setGame(g); return g; }
       aside(() => { const app = window.__app, $ = i => document.getElementById(i); app.play(id); if (pick.mode || pick.kind) { if ($('pick').hidden) $('ver').click(); if (pick.kind) document.querySelector(`#kinds [data-v="${pick.kind}"]`)?.click(); const b = document.querySelector(`#modes [data-v="${pick.mode || app.game.mode?.id}"]`); b?.click(); } if (!$('pick').hidden) $('ver').click(); });
+      if (S.first === 'g') S.t = null;   // önceki oyunun parmağı, bu oyunun parmağı sayılmaz
       const g = S.g = window.__app.game; let acc = 0; const up = g.update; S.mode = g.mode?.id; __setGame(g);
       g.update = function (dt, h) { if (draw) return; up.call(g, dt, h); __setGame(g); acc += dt; while (acc >= 1 / 30 - 1e-6) { acc -= 1 / 30; tick(g); } }; return g; } }),
-    touch: R => new Proxy(R, { construct(R, a) { if (S.g && S.t) return window.__human(new R(...a), 0); S.t = 1; return human(window.__app.touch); } }),
+    touch: R => new Proxy(R, { construct(R, a) { S.first ||= 't'; if (S.g && S.t) return window.__human(new R(...a), 0); S.t = 1; return human(window.__app.touch); } }),
   };
   window.__run = async (P, N, every, lead) => {
-    Object.assign(S, { frames: [], fingers: [], n: 0, saved: 0, g: null, t: null, id: P.id, skip: P.at, slow: P.pace, N: N + lead, every, lead, keep: P.keep }); alt = 77; let q = P.seed * 7919, err = ''; const old = Math.random; Math.random = () => (q = q * 48271 % 2147483647) / 2147483647;
+    Object.assign(S, { frames: [], fingers: [], n: 0, saved: 0, g: null, t: null, first: '', id: P.id, skip: P.at, slow: P.pace, N: N + lead, every, lead, keep: P.keep }); alt = 77; let q = P.seed * 7919, err = ''; const old = Math.random; Math.random = () => (q = q * 48271 % 2147483647) / 2147483647;
     if (P.id === 'free') { try { window.__free(shot); } catch (e) { err = String(e.stack || e); } }
     else { const f = window.__LIST.find(l => l[0] === P.name)?.[1]; if (!f) err = 'test yok'; else try { await f(); } catch (e) { if (e !== window.__STOP) err = String(e.stack || e).slice(0, 400); }
       const g = S.g, t = window.__app.touch; if (g && S.n < S.N) { try { t.release(1); t.release(2); while (S.n < S.N) g.update(1 / 60, g.def.body ? [] : t.hands(g, 1 / 60)); } catch (e) { if (e !== window.__STOP) err ||= String(e.stack || e).slice(0, 400); } } }
