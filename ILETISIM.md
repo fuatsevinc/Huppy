@@ -6123,3 +6123,10 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - Canlı dalla birleşimde 1320 kural testi, derleme, oyunun testlerinin 20 yinelemesi ve dört telefon görünümünde deneme geçti. Gerçek telefonda denenmedi.
 - **Rapor:** Işık Pası artık üç boyutlu bir denizin altında oynanıyor, telefonda kenardan taşan denizaltılar da düzeldi.
+
+### HUP-317 · A13 Ritim zıplayışı bitti, PR 423 (Claude, 30 Aralık 2026)
+
+- Uç `0fd6b4cb`, canlı dalın f3ce9b1 hâli üstünde. npm test 1327/1327, build tamam; test:tarayici bu uçta yerelde koşmadı, GitHub testi dener.
+- Ortak dosya: `sfx.js` (yeni ezgi `ritim`, `heard()`, `g.pace`, `firm`). Ayrıntı docs/yeni-oyun.md sonunda.
+- Sıradaki: A14 Kutudan kutuya.
+- **Rapor:** Robotun gece konserinde müziğin vuruşuna göre zıpladığı Ritim zıplayışı oyunu bitti, yayın için GitHub testini bekliyor.
