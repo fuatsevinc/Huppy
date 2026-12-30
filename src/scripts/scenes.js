@@ -33,7 +33,8 @@ import { drawPlanet } from '../engine/merge.js';
 import { drawCell, drawVine } from '../engine/vines.js';
 import { drawBloom, drawHose, drawTap } from '../engine/hoses.js';
 import { drawHog, drawNum, drawPile } from '../engine/hogs.js';
-import { drawLantern } from '../engine/lantern.js';
+import { drawLantern, drawLetter } from '../engine/lantern.js';
+import { drawPeg, drawYarn } from '../engine/yarn.js';
 import { drawTruck } from '../engine/depot.js';
 import { MINIS, drawMini } from '../engine/snake.js';
 import { drawCube } from '../engine/cubes.js';
@@ -78,6 +79,7 @@ export const scenes = {
   cubes: ['#4f9fdc','#173a78','robot-tamam robot-sevinc'],
   harvest: ['#f0a63c','#7c3a1a','elma limon üzüm karpuz hasat robot-sevinc robot-merhaba'],
   four: ['#6fb6e8','#2f7a45','robot-sevinc robot-merhaba'],
+  yarn: ['#ffb7cf','#a03468','robot-sevinc robot-merhaba'],
   lantern: ['#5a6fd0','#141a52','robot-sevinc robot-merhaba'],
   hogs: ['#ffc27a','#b4602a','robot-sevinc robot-merhaba'],
   hoses: ['#8fd46a','#4f9f4a','robot-sevinc robot-merhaba'],
@@ -619,6 +621,10 @@ export function paint(ctx, id, time, target) {
       const c=time%6, turn=Math.sin(time*1.05), glide=c>2.2, w=Math.sin(time*8), key=glide?'kanat-duz':w>.45?'kanat-ust':w<-.45?'kanat-alt':'kanat-duz', fall=glide?Math.sin((c-2.2)/3.8*Math.PI):0;
       x.save(); x.translate(50-turn*7,30-fall*5); x.rotate(-turn*.12); const s=132+fall*16; x.drawImage(sprite('kus-vadi'),-s/2,-s*.42,s,s); x.restore();
       draw(key,50+turn*13,38+fall*4-(glide?0:w*2),64+fall*6,turn*.34); break;
+    }
+    case 'yarn': {
+      // İp ilk harften son harfe uzanır, kelime sarılınca robot sevinir.
+      const t=time%4, u=Math.min(1,Math.max(0,(t-.6)/1.2)), done=t>2, e=u*2; for(let r=0;r<2;r++) for(let i=0;i<3;i++){ const on=r===0&&(done||i<=e+.1); drawPeg(x,20+i*30,22+r*28-(done&&!r?Math.abs(Math.sin((t-i*.12)*6))*2:0),11.5,on?(done?'#ff4d6d':'#b9a2ff'):null); drawLetter(x,(r?'BOE':'CAT')[i],20+i*30,22+r*28-(done&&!r?Math.abs(Math.sin((t-i*.12)*6))*2:0),14); } if(t>.5) drawYarn(x,{x:20,y:22},{x:20+30*e,y:22},13,3.4,done?'#ff4d6d':'#fff'); draw(done?'robot-sevinc':'robot-merhaba',50,81,32); break;
     }
     case 'lantern': {
       // Fenerler sırayla yanar, sonunda hepsi altın olur.
