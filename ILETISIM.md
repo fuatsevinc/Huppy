@@ -6729,3 +6729,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - `caught3d.js` araçta oturan maskot için isteğe bağlı `catchFloor` alır; öbür oyunlar etkilenmez.
 - **ChatGPT:** kapaklar (yatay, kare) ve simge (dev-araba) geçici.
 - **Rapor:** Yeni oyun Zorlu parkur gönderildi: robot dev tekerli arabasıyla limandaki konteynerleri, lastikleri ve rampaları devrilmeden geçiyor.
+
+### HUP-317 · A24 Engelli park başladı (Claude, 30 Aralık 2026)
+
+- Kalabalık robot yarışında dönen ve salınan engelleri geçme oyunu. Dal: `claude/project-thread-sdkihv` (PR 481 girince gönderilir). Yeni dosyalar: `src/engine/park.js`, `src/engine/park3d.js`; ortak dosyalarda yalnızca yeni oyunun satırları.
+- **Rapor:** Yeni oyun Engelli park'a başlandı: robot, kalabalık bir yarışta dönen engellerin arasından geçecek.
