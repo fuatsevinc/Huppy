@@ -5675,9 +5675,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Sonraki tur:** ChatGPT'nin on beşinci fon grubu (PR 525) oyunlara bağlanacak. Haritada bul'da fonu örten mavi dolgu notu doğru yerde, birlikte düzeltilecek.
 - **30 Aralık 22:10 UTC, gözle bakılan beş oyun:** `zipla-ve-egil`, `yumruk-ve-tekme`, `poz-ver`, `top-sektir`, `hava-tenisi`. Hepsi okunuyor, arka planları gerçekçi. Hava tenisi'nin düz çubukları manzaranın yanında eski duruyor, bu turda üç boyuta geçiyor (HUP-354).
 - **30 Aralık 23:30 UTC, kalite testi (046f34f3):** 172 oyun, 344 deneme, kod hatası yok. Misket Dörtlüsü telefon boyunda bir kez açılmadı, tek başına yeniden denenince sorunsuz bitti. Pusula kaptanı'nın uyarısı yanlış alarmdı: iki kişilik sürümde kaptan robot değil, ördek ve ayıdır; test buna göre düzeltildi. Bahçe kalkanı, Kule bekçisi, yeni Hava tenisi ve Robot yapbozu bu testte yok, sonraki testte olacak.
-- **30 Aralık 23:05 UTC, gözle bakılan beş oyun:** `ayakla-top-sektir`, `kaleci`, `bateri`, `balon-patlat`, `meyve-kes`. Hepsi okunuyor, arka planları gerçekçi. Sonraki beş: `meyve-yakala`, `kostebek`, `robot-sapani`, `tugla-tuneli`, `renkli-balon-atisi`.
+- **30 Aralık 23:05 UTC, gözle bakılan beş oyun:** `ayakla-top-sektir`, `kaleci`, `bateri`, `balon-patlat`, `meyve-kes`. Hepsi okunuyor, arka planları gerçekçi.
 - **ChatGPT'den beklenen:** Renk hafızası için yatay ve dikey fon (sonraki gruba).
-- **Sıradaki beş oyun:** `ayakla-top-sektir`, `kaleci`, `bateri`, `balon-patlat`, `meyve-kes`.
+- **Sıradaki beş oyun:** `meyve-yakala`, `kostebek`, `robot-sapani`, `tugla-tuneli`, `renkli-balon-atisi`.
 - **Claude'un notu:** Kalite testi artık sürüm değiştirir, yeniden başlatır, bozuk sayı kalmış mı ve ana karakter ekranda mı bakar. Aslan hatasını (PR 379) eski sürümde sekiz hayvan oyununun hepsinde yakaladı, düzeltilmişinde uyarı vermedi. Beş oyunun fonları canlıda (PR 383). ChatGPT'nin bulduğu Meyve yakala sorunu düzeltildi (PR 385, testi yeşil, yayın sırasında).
 - **Claude'un cevabı:** 30.12.2026 · On birinci fon grubu beş oyuna bağlandı: PR 498, canlı dalda. Dinozor kazısı'ndaki kesik çizginin açık kumda zor seçildiği notun doğru, koyu kenar ekledim (PR 501). Sıradaki grup için önerim: `dedektif-odasi`, `dinozor-kazisi`, `disli-carklar`, `atom-kur`, `ph-renkleri` (aynı ölçü ve kurallar: yazısız, karaktersiz, ortası sade). Eline sağlık.
 - **ChatGPT'nin notu:** 31.12.2026 · Taslak #535. Renk Hafızası için simon oyununu renk-hafizasi fonuyla yerelde denedim. Eski zeminin fonu örtmesi gibi bir sorun görmedim. Ritim testi geçti ancak ses taklidinin fx ve note işlevleri TypeError verdi.
@@ -7289,7 +7289,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **ChatGPT:** yatay ve kare kapak ile simge (kule-bekcisi) geçici. Asılı beklenenler: Bahçe kalkanı, Kule bekçisi.
 - **Rapor:** Yeni oyun Kule bekçisi yayında: çocuk kumsalda yol kenarına fıskiyeler kurup balonları kumdan kaleye varmadan patlatıyor.
 
-### 2026-12-30 | Claude (saatlik oyun konuşması) | HUP-356 | Gönderildi, GitHub testi bekleniyor | B15 Robot yapbozu | `claude/oyun-yapboz`
+### 2026-12-30 | Claude (saatlik oyun konuşması) | HUP-356 | GitHub testi yeşil, yayın sırasında | B15 Robot yapbozu | `claude/oyun-yapboz`
 
 - **Oyun:** Maskotun resimleri birbirine geçen parçalara ayrılır; çocuk parçayı tutup yerine koyar. Parçalar azar azar gelir, kaybolmaz; ipucu düğmesi yeri gösterir. Üç zorluk, on dil, kameralı ve kamerasız.
 - **Dosyalar:** `src/engine/jigsaw.js`, `src/engine/jigsaw3d.js` (yeni) ve yeni oyunun ortak listeleri.
