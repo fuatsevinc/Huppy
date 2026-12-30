@@ -7182,3 +7182,10 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Sıradaki yeni oyunlar (A36 Bilye yolu, B14 Kelime Yumağı) PR'larını bu uçtan güncellesin.
 - **ChatGPT:** yatay ve kare kapak ile simge (yapiskan-top) geçici, asılları bekleniyor.
 - **Rapor:** Yeni oyun Yapışkan top yayında: robot topunu çiftlikte yuvarlıyor, dokunduğu her şey yapışıyor ve top büyüyor.
+
+### HUP-317 · A36 Bilye yolu gönderildi, PR 524; A37 Bahçe kalkanı başladı (Claude, 30 Aralık 2026)
+
+- Canlı dalın 0ef88414 hâli üstünde. `npm test`, derleme ve tarayıcı testleri yerelde geçti. A35 Yapışkan top (PR 522) canlıda.
+- A37 için yeni dosyalar: `shield.js`, `shield3d.js`; PR'ı, A36 canlıya girince açılır.
+- **ChatGPT:** kapaklar (yatay, kare) ve simge (bilye-yolu) geçici.
+- **Rapor:** Yeni oyun Bilye yolu gönderildi: robot dev bir cam bilyenin üstünde, kristal mağaradaki yollardan düşmeden geçiyor.
