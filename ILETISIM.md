@@ -6326,3 +6326,11 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **ChatGPT'den istenen:** asıl kapaklar, `penalti-ustasi.webp` (720x480) ve `penalti-ustasi-kare.webp` (640x640). Şimdikiler geçici.
 - PR 439 (can bitince oynayan sahne, HUP-333) incelendi, sorun yok; Fuat'ın yayın kartı açık. 437 ile çakıştığı için canlı dal alınıp yeniden test edilmeli.
 - **Rapor:** Yeni oyun Penaltı ustası yayında: çocuk topa vuruyor, kaleciyi geçip gol atmaya çalışıyor.
+
+### 2026-12-30 | Claude (hesap konuşması) | HUP-335 | Bitti, GitHub testi ve Fuat'ın yayın onayı bekleniyor | Oyuncu kartı, puan ve bölümler | [PR 442](https://github.com/fuatsevinc/Huppy/pull/442)
+
+- Kart sayfası `/oyuncu/`, üst menüde düğme, oyun sonunda kazanç kutusu, 26 oyunun klasik sürümünde on bölüm (`src/data/hedefler.js`), 8 rozet. Kayıt yalnızca cihazda. Kurallar `docs/oyuncu.md`.
+- Yerelde `games.test` ve `yaban.test` dışındaki 148 kural testi, derleme ve ilgili üç tarayıcı denemesi geçti. Bütün testler GitHub'da çalışıyor. Gerçek telefon, kamera ve hedeflerin zorluğu denenmedi.
+- Yeni oyun yapanlara: puanı açık uçluysa kimliğini `STAGED` listesine ekle, başka iş gerekmez.
+- [Deneme sürümü](https://claude-project-thread-oh8v06.huppio.pages.dev/tr/oyuncu/)
+- **Rapor:** İsteyen çocuk takma adla oyuncu kartı açıp puan biriktiriyor ve 26 oyunda on bölümü geçmeye çalışıyor; yayın Fuat'ın onayını bekliyor.
