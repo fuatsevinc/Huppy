@@ -28,6 +28,7 @@ export class Sound {
     for (let i = 1; i < n; i++) d[i] = d[i - 1] * .35 + d[i] * .65 * Math.min(1, (n - i) / 4000);
     return this.cache[k] = b;
   }
+  noise() { if (!this.hiss) { this.hiss = this.ctx.createBuffer(1, this.ctx.sampleRate, this.ctx.sampleRate); const q = this.hiss.getChannelData(0); for (let i = 0; i < q.length; i++) q[i] = Math.random() * 2 - 1; } const s = this.ctx.createBufferSource(); s.buffer = this.hiss; s.loop = true; return s; }
   pluck(rel, vol) { const k = Math.round((1 - Math.min(1, rel)) * (NOTES.length - 1)), s = this.ctx.createBufferSource(), g = this.ctx.createGain(); s.buffer = this.buffer(k); g.gain.value = vol; s.connect(g).connect(this.bus); s.start(); }
 }
 

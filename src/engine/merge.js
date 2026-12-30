@@ -73,7 +73,7 @@ Object.assign(Game.prototype, {
   // Kabın ekrandaki yeri. x: kabın ortası, base: tabanı, s: bir birimin pikseli. Kamerada kayıt düğmesinin üstünde biter.
   mergePlace() {
     const { W, H, U } = this, cam = !this.touch;
-    if (W > H) { const s = Math.min(H * (cam ? .86 : .94) / (HIGH + .9), W * .40 / WIDE); return { s, x: W * .47, base: H * (cam ? .875 : .955) - s * .7, wide: true, strip: { x: W * .845, y: H * (H < 500 ? .67 : .56), w: W * .25, rows: [5, 4], h: Math.min(H * .1, W * .046) }, next: { x: W * .845, y: H * (H < 500 ? .50 : .41), r: Math.min(H * .055, W * .026) }, text: { x: W * .845, y: H * (H < 500 ? .83 : .78), z: H * .046, w: W * .27, lines: 3 } }; }
+    if (W > H) { const s = Math.min(H * (cam ? .86 : .94) / (HIGH + 1.4), W * .40 / WIDE); return { s, x: W * .47, base: H * (cam ? .875 : .955) - s * .7, wide: true, strip: { x: W * .845, y: H * (H < 500 ? .67 : .56), w: W * .25, rows: [5, 4], h: Math.min(H * .1, W * .046) }, next: { x: W * .845, y: H * (H < 500 ? .50 : .41), r: Math.min(H * .055, W * .026) }, text: { x: W * .845, y: H * (H < 500 ? .83 : .78), z: H * .046, w: W * .27, lines: 3 } }; }
     const slim = H > W * 1.4, top = U * (slim ? .58 : .395), end = H - U * (slim ? cam ? .31 : .16 : cam ? .27 : .06), s = Math.min((end - top) / (HIGH + .8), W * .92 / (WIDE + .7)); return { s, x: W / 2, base: top + HIGH * s + (end - top - (HIGH + .8) * s) * .4, wide: false, strip: { x: W * .42, y: U * (slim ? .40 : .27), w: W * .74, rows: [9], h: W * .078 }, next: { x: W * .905, y: U * (slim ? .40 : .27), r: W * .047 }, text: { x: W / 2, y: U * (slim ? .51 : .355), z: U * .046, w: W * .94, lines: 1 } };
   },
   mergeAt(x, y, P = this.mergePlace()) { return { x: P.x + x * P.s, y: P.base + y * P.s }; },

@@ -21,6 +21,15 @@ Fuat'ın kararı (26 Aralık 2026): üst menüden gidilen, yalnızca logolardan 
 - Marka, site, ad, e-posta, mesaj, dil ve gün saklanır. 180 gün sonra kendiliğinden silinir (günün ilk sayfa açılışında da çalışır), en çok 100 başvuru durur. Süre değişirse gizlilik metni `KEEP` değerinden kendiliğinden yenilenir.
 - Deneme adreslerinde veritabanı bağlı olmadığı için hiçbir şey kaydedilmez.
 
+## Paylaşılacak video
+
+Fuat'ın isteği (30 Aralık 2026): sponsor, sosyal medyada paylaşacağı videoyu kendisi oluşturabilsin.
+
+- Sayfada marka seçilir, 13 saniyelik dikey (1080 × 1920) video ziyaretçinin cihazında çizilir ve kaydedilir. Hiçbir yere gönderilmez. Yazılar sayfanın dilindedir.
+- Yalnızca `SPONSORS` listesindeki markalar seçilebilir. Yeni sponsor eklenince videosu kendiliğinden hazırdır, logosu yoksa adı yazılır. Serbest yazı alanı bilerek yoktur: sayfa herkese açıktır.
+- Sahneler `src/scripts/sponsor-film.js`, kayıt ve paylaşma `src/scripts/sponsor-video.js`. Müzik ve efektler oyunlardakilerdir, bize aittir.
+- Logo videoda büyük görünür: en az 1000 piksel genişlikte logo iste.
+
 ## Ödeme
 
 Fuat'ın kararı (26 Aralık 2026): sponsorlar PayPal ile ödesin. Yol: başvuru, ilkelere uygunluk, anlaşma, PayPal faturası, ödeme, yayın.
