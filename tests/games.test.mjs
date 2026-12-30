@@ -5568,6 +5568,23 @@ test('bulut kulesi: ekran dönünce kule durur, düz çizim hatasızdır, on dil
   for (const l of LANGS) { const o = (await import(`../src/i18n/diller/${l}.js`)).default; assert.deepEqual(Object.keys(o.play.versions.tower), Object.keys(Kule.RULES), l); assert.equal(o.play.towerWords.length, 10, l); assert.ok(o.play.towerDrive && o.play.touch.tower && o.games.tower); }
 });
 
+// --- Can bitince oynayan sahne ---
+test('can bitince sonuçtan önce kısa sahne oynar, süre bitince ve kendi sahnesi olan oyunda oynamaz', async () => {
+  const end = (id, mode, lost) => { const g = new Game(id, 1280, 720, null, { touch: true, mode }); g.wait = 0; if (lost) { g.lives = 1; g.lose(); } else g.finish(); return g; };
+  for (const [id, mode] of [['slice', 'klasik'], ['aim', 'kolay'], ['ball', 'klasik'], ['simon']]) {
+    const g = end(id, mode, true); assert.ok(g.over, id); assert.ok(g.endAt > g.clock + 2, `${id}: sonuç sahneden sonra gelir`); const seen = []; g.fallen = () => seen.push('sahne'); g.result = () => seen.push('sonuç');
+    const x = new Proxy({}, { get: (_, k) => k === 'measureText' ? () => ({ width: 9 }) : /Gradient/.test(String(k)) ? () => ({ addColorStop() {} }) : () => {}, set: () => true }); g[id + 'Draw'] = null; g.items = []; g.draw(x, 1 / 60); for (let i = 0; i < 200; i++) g.update(1 / 60, []); g.draw(x, 1 / 60); assert.deepEqual(seen, ['sahne', 'sonuç'], id);
+    const t = end(id, mode, true).turned(720, 1280, {}); assert.ok(t.fell != null && t.endAt > t.clock, `${id}: ekran dönünce sahne sürer`);
+  }
+  assert.equal(end('pop', 'klasik', false).fell, null, 'süre bitince can sahnesi yok'); for (const d of GAMES.filter(g => g.ownEnd)) {
+    const three = new Game(d.id, 1280, 720, null, { touch: true, mode: d.modes[0].id }); three.wait = 0; three.view = { scene: { shoot() {} } }; three.lives = 0; three.finish(); assert.equal(three.fell, null, d.id);
+    const flat = new Game(d.id, 1280, 720, null, { touch: true, mode: d.modes[0].id }); flat.wait = 0; flat.lives = 0; if (!flat.def.lives) continue; flat.finish(); assert.equal(flat.fell != null, d.goal !== false, `${d.id}: üç boyut yoksa ortak sahne oynar, hayvanlarda hiç oynamaz`); }
+  for (const l of LANGS) assert.ok((await import(`../src/i18n/diller/${l}.js`)).default.play.noLives, l);
+});
+test('can sahnesi hatasız çizilir ve resmi önceden yüklenir', () => {
+  const g = new Game('slice', 720, 1280, null, { touch: true, mode: 'klasik' }), calls = [], x = new Proxy({ globalAlpha: 1 }, { get: (o, k) => k in o ? o[k] : /Gradient/.test(String(k)) ? () => ({ addColorStop() {} }) : (...a) => { for (const v of a) if (typeof v === 'number') assert.ok(Number.isFinite(v), String(k)); calls.push(k); }, set: (o, k, v) => { o[k] = v; if (k === 'globalAlpha') assert.ok(v >= 0 && v <= 1.0001, `saydamlık ${v}`); return true; } }); g.wait = 0; g.lives = 1; g.lose();
+  for (let i = 0; i < 170; i++) { g.clock = g.fell + i / 60; g.fallen(x, () => calls.push('yazı')); } assert.ok(calls.includes('yazı')); assert.ok(artOf('slice').includes('robot-uzgun') && artOf('aim').includes('robot-uzgun')); assert.ok(!artOf('gears').includes('robot-uzgun'));
+});
 // Penaltı ustası: yapay oyuncu kalecinin vuruş anında duracağı yeri bekler, boş köşeye vurur; err metre olarak en çok sapması.
 const penBot = (mode, by = 'dokun', { W = 1280, H = 720, err = .3, secs = 600, stop = () => false } = {}) => {
   const g = new Game('penalty', W, H, null, { touch: by !== 'el', mode }), t = new Touch(), hand = { id: 1, hs: 90 }; g.wait = 0; let n = -1, off = [0, 0, 1], down = false, shut = 0;
