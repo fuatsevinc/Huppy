@@ -128,6 +128,7 @@ import '../engine/archer.js';
 import '../engine/billiard.js';
 import '../engine/pinball.js';
 import '../engine/clump.js';
+import '../engine/marble.js';
 import '../engine/brick.js';
 import '../engine/sling.js';
 import '../engine/balloons.js';
@@ -162,6 +163,7 @@ const CONTENT = {
   dodge: { slug: 'zipla-ve-egil', category: 'beden', color: '#0c94a6' },
   fight: { slug: 'yumruk-ve-tekme', category: 'beden', color: '#2a1f4a' },
   pose: { slug: 'poz-ver', category: 'beden', color: '#b14bff' },
+  marble: { slug: 'bilye-yolu', category: 'hizli', color: '#5a4fc4' },
   clump: { slug: 'yapiskan-top', category: 'hizli', color: '#1f9d6b' },
   pinball: { slug: 'robot-tilti', category: 'hizli', color: '#6a2fd0' },
   billiard: { slug: 'robot-bilardosu', category: 'hizli', color: '#0f7a58' },

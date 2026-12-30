@@ -131,6 +131,7 @@ import './archer.js';
 import './billiard.js';
 import './pinball.js';
 import './clump.js';
+import './marble.js';
 import './sling.js';
 import './balloons.js';
 import './rain.js';

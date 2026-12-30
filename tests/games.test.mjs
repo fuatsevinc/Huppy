@@ -77,6 +77,7 @@ import * as Archer from '../src/engine/archer.js';
 import * as Billiard from '../src/engine/billiard.js';
 import * as Pinball from '../src/engine/pinball.js';
 import * as Clump from '../src/engine/clump.js';
+import * as Marble from '../src/engine/marble.js';
 import * as Hoop from '../src/engine/hoops.js';
 import * as Golf from '../src/engine/golf.js';
 import { BIRDS, Land, project } from '../src/engine/flight.js';
@@ -6295,12 +6296,51 @@ test('yapışkan top: mor robot can götürür, top büyüyünce o da yapışır
 test('yapışkan top: her çiftlikte ahıra yetecek kadar eşya vardır ve hiçbiri başlangıç yerini kapatmaz', () => {
   for (let s = 0; s < 40; s++) { const L = Clump.farm(s * 13 + 5); assert.equal(L.filter(o => o.k === 'ahir').length, 1); assert.ok(L.filter(o => ['cilek', 'elma', 'havuc', 'mantar'].includes(o.k) && Math.hypot(o.x, o.z - 18) < 8).length >= 12, `çiftlik ${s}`); for (const o of L) { assert.ok(Math.abs(o.x) < Clump.HALF && Math.abs(o.z) < Clump.HALF, `${s} ${o.k}`); assert.ok(Math.hypot(o.x, o.z - 18) > 1, `${s} ${o.k} başlangıçta`); } }
 });
+// ---- Bilye yolu
+// Yapay oyuncu: steer() ileriye bakıp eğimi söyler. think kaç saniyede bir karar verdiği, err elinin ne kadar titrediği.
+const marbleBot = (mode, by, { W = 1280, H = 720, secs = 200, think = .1, err = .1, stop } = {}) => {
+  const g = new Game('marble', W, H, null, { touch: by !== 'el', mode }), t = new Touch(), r = Math.min(W, H) * .11; let wait = 0, a = { x: 0, y: 0 }; g.wait = 0; if (by === 'dokun') t.press(1, W / 2, H * .7);
+  for (let i = 0; i < 60 * secs && !g.over && !stop?.(g); i++) {
+    if (g.marble_ && (wait -= 1 / 60) <= 0) { wait = think; const q = Marble.steer(g.marble_), n = () => (Math.random() + Math.random() - 1) * err; a = { x: q.x + n(), y: q.y + n() }; }
+    if (by === 'el') { const e = v => v ? Math.sign(v) * (.08 + Math.min(1, Math.abs(v)) * .92) * .26 : 0, x = W * (.5 + e(a.x)), y = H * (.6 - e(a.y)); g.update(1 / 60, [{ id: 1, c: { x, y }, l: handUp([1, 1, 1, 1, 1], x, y, 90) }]); continue; }
+    if (by === 'tuş') { const f = i % 6 / 6; t.key('ArrowUp', a.y > .1 + f * .8, g); t.key('ArrowDown', a.y < -.1 - f * .8, g); t.key('ArrowLeft', a.x < -.05 - f * .7, g); t.key('ArrowRight', a.x > .05 + f * .7, g); } else t.move(1, W / 2 + a.x * r, H * .7 - a.y * r); g.update(1 / 60, t.hands(g, 1 / 60));
+  } return g;
+};
+test('bilye yolu: dikkatli oyuncu yıldız alır, hiç oynamayan yerinde kalır ve puan almaz', () => {
+  for (const mode of Object.keys(Marble.RULES)) { let one = 0, two = 0; for (const s of [2, 5, 8, 11]) { const g = seeded(s * 7919, () => marbleBot(mode, 'dokun', { secs: 420 })); if (g.score >= g.stars[0]) one++; if (g.score >= g.stars[1]) two++; } assert.equal(one, 4, `${mode} bir yıldız`); assert.ok(two >= 3, `${mode} iki yıldız: ${two}`); }
+  for (const mode of Object.keys(Marble.RULES)) seeded(7919 * 3, () => { const g = new Game('marble', 1280, 720, null, { touch: true, mode }), t = new Touch(); g.wait = 0; for (let i = 0; i < 60 * 10; i++) g.update(1 / 60, t.hands(g, 1 / 60)); assert.equal(g.score, 0, mode); assert.ok(Math.abs(g.marble_.ball.s - 2.6) < .5); if (mode === 'klasik') assert.equal(g.lives, 3); });
+});
+test('bilye yolu: el, dokunma ve tuşla her ekranda oynanır, sayılar bozulmaz', () => {
+  let s = 4011; for (const by of ['el', 'dokun', 'tuş']) for (const [W, H] of [[1280, 720], [720, 1280], [360, 740]]) for (const mode of Object.keys(Marble.RULES)) {
+    const g = seeded(s++ * 7919, () => marbleBot(mode, by, { W, H, secs: 30, stop: g => { const b = g.marble_?.ball; if (b) assert.ok([b.s, b.u, b.y, b.vs, b.vu, b.turn].every(Number.isFinite)); } })); assert.ok(g.score > 8, `${mode} ${by} ${W}: ${g.score}`);
+  }
+});
+// Kurulu yol: ilk bölümden istenen parçayı bulur, bilyeyi onun başından d metre ileriye koyar.
+const marbleAt = (mode, k, d, { no = 2, u = 0, vs = 0, pad = null, secs = 1, set = () => {} } = {}) => seeded(7 * 7919, () => { const g = new Game('marble', 1280, 720, null, { touch: true, mode }); g.wait = 0; g.update(1 / 60, []); const Q = g.marble_; Q.no = no; for (Q.seed = 1; Q.seed < 90; Q.seed++) { g.marbleStage(Q); if (Q.road.S.some(v => v.k === k)) break; } const n = Q.road.S.find(v => v.k === k); assert.ok(n, k); Q.road.cells = []; Q.road.stars = []; if (k !== 'mor') Q.road.mors = []; g.marblePut(Q, n.a + d); Object.assign(Q.ball, { u, vs, inv: 0 }); set(Q, g, n); g.marblePad = pad; for (let i = 0; i < secs * 60; i++) g.update(1 / 60, []); return { g, Q, n }; });
+test('bilye yolu: kenardan düşen bilye can götürür ve son kapıdan başlar, sakin sürümde düşmez', () => {
+  const right = { x: 1, y: 0 }, a = marbleAt('klasik', 'dar', 4, { pad: right, secs: 1.6 }); assert.equal(a.g.lives, 2); const c = marbleAt('klasik', 'dar', 4, { pad: right, secs: .1, set: Q => { Q.flag = 1; } }); c.g.marblePad = right; while (!(c.Q.fall > 0)) c.g.update(1 / 60, []); c.g.marblePad = null; while (c.Q.fall > 0) c.g.update(1 / 60, []); assert.equal(Marble.part(c.Q.road, c.Q.ball.s).flag, 1); assert.equal(c.g.lives, 2);
+  const e = marbleAt('klasik', 'dar', 4, { pad: right, secs: 1.6, set: (Q, g) => { g.lives = 1; } }); assert.equal(e.g.lives, 0); assert.equal(e.Q.fall, 0); assert.equal(Marble.part(e.Q.road, e.Q.ball.s).k, 'ada', 'bitiş sahnesi adada oynar');
+  const b = marbleAt('sakin', 'dar', 4, { pad: right, secs: 4 }); assert.equal(b.Q.fall, 0); assert.ok(Math.abs(b.Q.ball.u) <= b.n.w);
+});
+test('bilye yolu: hızlı bilye boşluğu aşar, yavaş bilye düşer, sakin sürümde karşıya geçer', () => {
+  const go = (mode, vs) => marbleAt(mode, 'ucur', vs > 3 ? 3.8 : 4.3, { vs, secs: 1.2 }); const f = go('klasik', 5.5); assert.equal(f.g.lives, 3); assert.ok(f.Q.ball.s > f.n.a + f.n.gap[1]); assert.equal(go('klasik', .8).g.lives, 2); const s = go('sakin', .8); assert.equal(s.Q.fall, 0); assert.ok(s.Q.ball.s > s.n.a + s.n.gap[0]);
+});
+test('bilye yolu: mor robota çarpan can kaybeder, sallanan kristal yalnızca iter', () => {
+  const m = marbleAt('klasik', 'mor', 7, { secs: .1, set: (Q, g) => { g.marbleFoes(Q, Marble.RULES.klasik, 0); const o = Q.road.mors[0]; Q.ball.s = o.s; Q.ball.u = o.u; } }); assert.equal(m.g.lives, 2); assert.ok(m.Q.road.mors[0].out > 0);
+  const k = marbleAt('klasik', 'sarkac', 0, { secs: .05, set: (Q, g, n) => { const p = n.traps[0]; Q.ball.s = n.a + p.d - .2; Q.ball.u = Marble.swing(p, Q.t) > 0 ? .5 : -.5; p.f = Math.asin(Q.ball.u / 1.75) - Q.t * p.w; } }); assert.equal(k.g.lives, 3); assert.ok(k.Q.ball.hit < .5);
+});
+test('bilye yolu: son kapıda puan gelir, iki bölümde bir can döner, yeni yol kurulur', () => {
+  const w = marbleAt('klasik', 'duz', 1, { no: 1, secs: 0, set: (Q, g) => { g.lives = 2; const e = Q.road.S.at(-1); g.marblePut(Q, e.a + 1.3); Q.flag = e.flag - 1; Q.ball.vs = 2; } }); for (let i = 0; i < 30; i++) w.g.update(1 / 60, []); assert.equal(w.g.score, 15); assert.equal(w.g.lives, 3); for (let i = 0; i < 60 * 3; i++) w.g.update(1 / 60, []); assert.equal(w.Q.no, 2); assert.equal(w.Q.flag, 0); assert.ok(w.Q.ball.s < 4);
+});
+test('bilye yolu: her yol kesintisizdir, piller ve yıldızlar yolun üstündedir', () => {
+  for (let s = 0; s < 60; s++) for (const no of [0, 1, 2, 3, 8]) for (const R of Object.values(Marble.RULES)) { const T = Marble.route(s * 13 + 5, no, R); for (let i = 1; i < T.S.length; i++) { assert.equal(T.S[i].a, T.S[i - 1].b); assert.ok(Math.abs(T.S[i].y0 - T.S[i - 1].y1) < 1e-9); } assert.ok(T.S.at(-1).end); for (const c of [...T.cells, ...T.stars]) { const n = Marble.part(T, c.s); assert.ok(Math.abs(c.u) < n.w, `${s} ${no} ${n.k}`); assert.ok(!n.gap || c.s < n.a + n.gap[0] || c.s > n.a + n.gap[1], `${s} ${no} boşlukta`); } }
+});
 test('hedef: puanın yanında sıradaki yıldız durur, bölümün hedefi varsa o yazar', () => {
   const g = new Game('penalty', 1280, 720, null, { touch: true }), S = g.mode.stars; assert.equal(g.aimStar().need, S[0]); g.score = S[0]; assert.equal(g.aimStar().need, S[1]); g.score = S[2]; assert.equal(g.aimStar().need, null); g.score = 3; g.target = 12; assert.equal(g.aimStar().need, 12); g.score = 12; assert.equal(g.aimStar().need, null);
   for (const d of GAMES) { if (d.free || d.held || d.bare || d.goal === false || !d.modes?.[0]?.stars) continue; const a = new Game(d.id, 390, 844, null, { touch: true }).aimStar(); assert.ok(a?.need > 0, d.id); }
 });
 test('yakalanma sahnesi: can bitince oynar ve sonra oyun biter; üç boyut yoksa ya da can varsa oynamaz', () => {
-  const own = GAMES.filter(d => d.ownEnd && !d.wild).map(d => d.id); for (const id of ['runner', 'copter', 'isles', 'hedge', 'strider', 'hopper', 'helix', 'climber', 'meteor', 'swing', 'jetpack', 'rhythm', 'leap', 'hoops', 'penalty', 'sled', 'soar', 'dash', 'barrel', 'trial', 'park', 'escort', 'hole', 'dew', 'area', 'patrol', 'lander', 'angler', 'archer', 'billiard', 'pinball', 'clump']) {
+  const own = GAMES.filter(d => d.ownEnd && !d.wild).map(d => d.id); for (const id of ['runner', 'copter', 'isles', 'hedge', 'strider', 'hopper', 'helix', 'climber', 'meteor', 'swing', 'jetpack', 'rhythm', 'leap', 'hoops', 'penalty', 'sled', 'soar', 'dash', 'barrel', 'trial', 'park', 'escort', 'hole', 'dew', 'area', 'patrol', 'lander', 'angler', 'archer', 'billiard', 'pinball', 'clump', 'marble']) {
     assert.ok(own.includes(id), id); const run = scene => { const g = new Game(id, 1280, 720, null, { touch: true }); g.wait = 0; if (scene) g.view = { scene: { shoot() {}, point: () => ({ x: 0, y: 0, s: 1 }) } }; g.lives = 1; g.lose(.9); let n = 0; while (!g.over && n < 900) { g.update(1 / 60, []); n++; } return [g, n / 60]; };
     const [a, long] = run(true), [b, short] = run(false); assert.ok(a.over && a.caught_ > 4, id); assert.ok(long > 5 && long < 5.4, `${id} ${long}`); assert.ok(b.over && !b.caught_ && short < 1.1, `${id} ${short}`);
     const t = a.turned(720, 1280, {}); assert.equal(t.caught_, a.caught_); } const c = new Game('hoops', 1280, 720, null, { touch: true, mode: 'sure' }); assert.equal(c.canCatch(), false);
