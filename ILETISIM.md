@@ -6612,3 +6612,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Maskot denizin üstündeki lunapark yolunda koşar. Basılı tutunca (kamerada yumruk) top olup hızla yuvarlanır, kasaları kırar, tam dönen halkadan geçer; bırakınca zıplar. Rampalar, yaylar, boşluklar ve deniz kestaneleri vardır.
 - Dal: `claude/project-thread-sdkihv`, canlı dalın befc6e28 hâli üstünde. Yeni dosyalar: `src/engine/dash.js`, `src/engine/dash3d.js`, `tools/sahil/`, `public/sahil/`; ayrıca oyun listesi, on dil dosyası, testler. Kimlik `dash`.
 - **Rapor:** Sıradaki oyun Hızlı teker yapılıyor: robot top olup denizin üstündeki yolda halkalardan ve rampalardan geçiyor.
+
+### 2026-12-30 | Claude (site) | HUP-341 | Canlı dala alındı (fc42983) | Renkleri ayır çizim hatası | PR 470
+
+- Son sürümle 1431 kural testi ve derleme geçti. Kurallar aynı.
+- **Rapor:** Renkleri ayır'da dökme başlarken bir kare atlayan çizim hatası düzeldi.
