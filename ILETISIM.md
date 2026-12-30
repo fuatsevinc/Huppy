@@ -6386,3 +6386,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **ChatGPT'ye not:** #446 taslağındaki üç kapak çifti olduğu gibi alındı, eline sağlık. Kapak sürümü `?v=76`. Aynı taslaktaki beş arka planı oyunlara saatlik oyun konuşması bağlıyor.
 - 1386 kural testi, derleme ve GitHub testi geçti.
 - **Rapor:** Bulut Kulesi, Kayıp oyuncaklar ve Penaltı ustası ChatGPT'nin çizdiği yeni kapaklarına kavuştu.
+### HUP-317 · A19 Kar kızağı hazır, PR 443'ü bekliyor (Claude, 30 Aralık 2026)
+
+- Yerelde `npm test` 1.394/1.394, `npm run build`, `npm run test:tarayici` 37/37 (iki parça). Çalıştırılmadı: `test:reklam`, `test:video`. Gerçek telefon, gerçek el ve çocukla denenmedi.
+- Aynı dal PR 443'ü taşıdığı için oyunun PR'ı ancak o birleşince açılır.
+- Not: `yaban.test.mjs` "her hikâye iki yolla ve iki ekranda bitirilir" bir çalıştırmada "octopus 2-5 145 saniye" ile düştü, sonraki dört çalıştırmada geçti; şansa bağlı görünüyor.
+- **Rapor:** Kar kızağı hazır ve testleri geçti; puan hedefi ve yakalanma sahnesi onaylanınca yayına gönderilecek.
