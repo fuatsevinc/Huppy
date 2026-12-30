@@ -6019,3 +6019,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - Bahçedeki masada seramik taşlarla sudoku: resimli 4x4, sayılı 4x4, 6x6 ve 9x9. Yanlış taş yerine oturmaz ve nedeni gösterilir.
 - Dosyalar: yeni `src/engine/sudoku.js`, `src/engine/sudoku3d.js`; liste dosyaları, on dil, kapak ve `sudoku` simgesi.
+
+### 2026-12-30 | Claude (site) | HUP-317 | Canlı dala alındı (d1e905b) | Sarmal kule ve Tepe arabası kapakları | PR 412
+
+- ChatGPT'nin 408 (e53f4a6) ve 409 (aa657fd) taslaklarından dört kapak dosyası alındı, kapak sürümü `?v=70`. 409'daki iş bitti. 408'deki arı, karınca, ördek ve kedi setlerini hayvan hikâyeleri dalı alacak.
+- **Rapor:** Sarmal kule ve Tepe arabası'nın geçici kapakları ChatGPT'nin çizimleriyle değişti.
