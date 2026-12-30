@@ -56,7 +56,7 @@ const image = url => new Promise((ok, no) => { const i = new Image(); i.onload =
 const tex = (i, wrap) => { const t = new Texture(i); t.colorSpace = NoColorSpace; t.minFilter = LinearMipmapLinearFilter; t.magFilter = LinearFilter; t.anisotropy = 4; if (wrap) t.wrapS = t.wrapT = RepeatWrapping; t.needsUpdate = true; return t; };
 
 export async function open(root, A) {
-  const meadow = A.stories.some(s => s.place === 'cayir'), at = n => image(`${root}yaban/${n}.webp?v=9`), names = [...new Set([...A.food, ...A.parts, ...A.trash, ...A.hunters, A.baby, A.behind, A.paw, A.home, A.low, A.rock, A.high, A.mound, A.treat, A.prey, A.hedge, A.fish, A.curl, A.spray, A.slide, A.stories.some(s => s.kind === 'sek') && 'tas', A.swim && (A.ring || 'halka'), ...(A.thirsty || []), ...A.stories.flatMap(s => s.foe || []), meadow && (A.tufts || 'otlar'), 'yaprak', ...[0, 1, 2, 3].map(i => `${A.hawk}-${i}`)])].filter(Boolean);
+  const meadow = A.stories.some(s => s.place === 'cayir'), at = n => image(`${root}yaban/${n}.webp?v=9`), names = [...new Set([...A.food, ...A.parts, ...A.trash, ...A.hunters, A.flier, A.baby, A.behind, A.paw, A.home, A.low, A.rock, A.high, A.mound, A.treat, A.prey, A.hedge, A.fish, A.curl, A.spray, A.slide, A.stories.some(s => s.kind === 'sek') && 'tas', A.swim && (A.ring || 'halka'), ...(A.thirsty || []), ...A.stories.flatMap(s => s.foe || []), meadow && (A.tufts || 'otlar'), 'yaprak', ...[0, 1, 2, 3].map(i => `${A.hawk}-${i}`)])].filter(Boolean);
   const sheet = {}, [bark, barkN, words, ...pics] = await Promise.all([at('kabuk'), at('kabuk-n'), import(`../i18n/yaban/${A.file}.js`).then(m => m.default), ...names.map(at)]);
   if (A.run) try { runs(pics_ => Object.assign(sheet, pics_), await at(`kos-${A.file}`)); } catch (e) { console.warn(e); }
   const all = { ...Object.fromEntries(names.map((n, i) => [n, pics[i]])), ...sheet }; const later = (n, put) => at(n).then(put).catch(e => console.warn(e)); if (A.run) later(`son-${A.file}`, i => slice(all, 'son-', i, 4, 2)); for (const n of [`${A.file}-yemek`, `${A.file}-kucak`]) later(n, i => { all[n] = i; });   // kavuşma sahnesinin resimleri oyunu bekletmez, arkadan gelir
@@ -188,7 +188,21 @@ class Wild {
     this.fast.value += ((Q.phase === 'oyna' && !still ? 1 : 0) - this.fast.value) * .06; this.mid.value.set(.5 + clamp(u.bend.value.x * 30, -.15, .15), .5 + Math.tan(tilt) / Math.tan(view(W, H).fov * Math.PI / 360) / 2);
     this.r.setRenderTarget(this.rt); this.r.render(this.s, this.cam); this.r.setRenderTarget(null); this.r.render(this.post, this.flat); return this.r.domElement;
   }
+  // Avcının resmi: kuşun ve köpekbalığının dört karesi vardır, öbürleri tek resimdir.
+  hunts(o, t) { return o.air && this.pics[o.art + '-0'] ? `${o.art}-${Math.floor(t * 9) % 4}` : o.art; }
+  // Can bitince: avcı uzaktan koşar, atlar, yakalar. Yerdeki avcı yavruyu patilerinin altında tutar, kuş alıp havalanır, köpekbalığı derine götürür. Kan yoktur.
+  caught(n, Q, t) {
+    const A = this.A, T = Q.t, by = Q.by, sea = A.swim && !A.fly, ease = u => { u = clamp(u, 0, 1); return u * u * (3 - 2 * u); }, p = .82 * clamp((A.runH || 1.32) / 1.32, .8, 1.3), h = sea ? 1.9 : by.air ? 1.5 : 1.75, a = ease(T / 1.3), u = clamp((T - 1.3) / .42, 0, 1), got = u >= 1, off = clamp((T - 2.3) / 2.2, 0, 1), scared = Math.sin(t * 34) * .018, sheet = by.air && !!this.pics[by.art + '-0'];
+    const z = got ? .22 + (sea ? off * 5 : 0) : T < 1.3 ? 15 - 12 * a : 3 - 2.78 * u, lift = by.air && !sea ? off * off * 1.1 : 0, y = sea ? .95 + (1 - a) * .5 : by.air ? 1.25 + (1 - a) * 4.5 + (got ? 0 : u * .1) + lift : h / 2 + (got ? Math.sin(t * 2.4) * .012 : T < 1.3 ? Math.abs(Math.sin(t * 9)) * .12 : Math.sin(u * Math.PI) * .75);
+    this.held = .5; this.put(n++, this.hunts(by, t), sea ? .45 : 0, y, z, h, { shade: by.air ? .3 : .75, tint: 1.05, wide: sheet && !sea ? h * 1.6 : 0, spin: got ? Math.sin(t * 2.2) * .02 : Math.sin(t * 9) * .04 });
+    if (!got) this.put(n++, A.swim ? 'kos-' + Math.floor(t * 8) % RUN : A.behind, scared, (A.swim ? .8 : p * .5) - (A.swim ? 0 : .06 * a), 0, p, { shade: .7 });
+    else if (by.air && !sea) this.put(n++, A.baby, Math.sin(t * 3) * .03, this.held = y - .28 - p * .3, .1, p * .85, { shade: .5 * (1 - off), spin: Math.sin(t * 3.4) * .14 });
+    else this.put(n++, A.baby, sea ? -.50 : .04, sea ? .60 : p * .34, sea ? z - .1 : 0, p * .85, { shade: sea ? 0 : .8, spin: (sea ? .5 : 1.35) + Math.sin(t * 5) * .05 * clamp(4 - T, 0, 1) });
+    if (!sea) for (let i = 0; i < 7; i++) { const v = (T - 1.66 - hash(i + 40) * .12) / .8; if (v > 0 && v < 1) this.put(n++, /kis|kurtgece|buz/.test(this.now.name) ? 'tozkar' : 'toz', (i - 3) * .28 * (1 + v), .2 + v * .45 * hash(i + 50), -.12, .6 + v * .9, { alpha: (1 - v) * .8, shade: 0 }); }
+    return n;
+  }
   draw(g, Q, S, t, W, H) {
+    if (Q.phase === 'yakalandi') { for (let n = this.caught(0, Q, t); n < this.things.length; n++) this.things[n].c.visible = this.things[n].d.visible = false; return; }
     let n = 0; const A = this.A, sea = A.swim && !A.fly, far = o => clamp((60 - o) / 12, 0, 1), list = Q.things.map(o => ({ o, z: o.z ?? o.at - Q.s })).filter(p => p.z > -.5 && p.z < 60).sort((a, b) => b.z - a.z);
     for (const { o, z } of list) {
       const al = far(z), hover = Math.sin(t * 2.6 + (o.at || 0)) * .05;
@@ -201,6 +215,7 @@ class Wild {
       else if (o.k === 'log') this.put(n++, o.art, 0, .3, z, .8, { wide: 5.6, alpha: al, shade: .7 });
       else if (o.k === 'fall') { const f = clamp((z - 7) / 9, 0, 1); this.put(n++, o.art, o.x, .42 + f * f * 9, z, .95, { wide: 2.5, spin: f * 1.6, alpha: al, shade: .25 + .5 * (1 - f) }); }
       else if (o.k === 'hawk') { const u = clamp((z - 1) / 13, 0, 1), f = Math.floor(t * 9) % 4, near = clamp((3.6 - z) / 1.9, 0, 1); /* dibe gelince solar ve yükselir, ekranı kaplamaz */ this.put(n++, `${A.hawk}-${u > .45 ? f : 1}`, o.x * (1 - u * .6) + Math.sin(u * 5) * u * 1.4, 1.05 + u * u * 6.5 + near * near * 1.3, z, 1.5, { spin: Math.sin(u * 6) * (sea ? .08 : .25), alpha: far(z + 14) * (1 - near), shade: .2 + .5 * (1 - u), wide: sea ? 0 : W > H ? 3 : 2.3, tint: sea ? 1 : .72 }); }
+      else if (o.k === 'hunter') { const run = o.air ? Math.sin(t * 3 + o.at) * .06 : Math.abs(Math.sin(t * 8 + o.at)) * .10, near = clamp((z + .2) / .8, 0, 1); this.put(n++, this.hunts(o, t), o.x, (o.air ? 1.0 : o.h / 2) + run, z, o.h, { spin: Math.sin(t * 8 + o.at) * (o.air ? .05 : .035), alpha: al * near, shade: o.air ? .3 : .65, wide: o.air && !sea && o.art === A.hawk ? 2 : 0, tint: 1.05 }); }
       else if (o.k === 'print') { const k = this.card(n++); k.c.visible = false; k.d.visible = true; k.d.position.set(o.x, .05, -z); k.d.scale.set(o.own ? .42 : .7, 1, o.own ? .55 : .9); k.mark.value = o.own ? 1 : 2; k.dark.value = al * (o.own ? .95 : .85); }
       else if (o.k === 'foe') { const bird = o.y0 > 0, run = Math.abs(Math.sin(t * 7 + o.x0)) * .08; this.put(n++, bird ? `${A.hawk}-${Math.floor(t * 8) % 4}` : o.art, o.x, o.y + o.h / 2 + (o.fled ? 0 : run), z, o.h, { spin: bird ? .1 * Math.sin(t * 3) : Math.sin(t * 7 + o.x0) * .035, alpha: al * (1 - clamp((o.out || 0) / .9, 0, 1)), shade: bird ? .3 : .6 }); }
       else if (o.k === 'snap') { const run = Math.abs(Math.sin(t * 9 + o.x)) * .10; this.put(n++, o.art, o.x, o.h / 2 + run, z, o.h, { spin: Math.sin(t * 9) * .04, alpha: al * (1 - clamp((o.out || 0) / .9, 0, 1)), shade: .6 }); }
