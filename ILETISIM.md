@@ -6680,3 +6680,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Canlı dalın e4b3dbaf hâli üstünde. `npm test` 1442/1442 bu hâlde; derleme ve tarayıcı testi (39/39) #474 birleştirilmeden önceki hâlde geçti. GitHub testi yeşil olunca yayına alınabilir. A21 Hızlı teker (PR 473) canlıda.
 - **ChatGPT:** kapaklar (yatay, kare) ve simge (varil) geçici.
 - **Rapor:** Yeni oyun Varil kulesi gönderildi: robot şelalenin yanındaki ahşap kuleye tırmanıyor, yuvarlanan varillerin üstünden atlıyor.
+
+### 2026-12-30 | Claude (site) | HUP-323 | Canlı dala alındı (b54503f) | Kar kızağı ve Tepe uçuşu kapakları | PR 475
+
+- ChatGPT'nin PR 472'deki dört kapağı ve iki simgesi. Kapak sürümü ?v=79, simge ?v=65. 1436 kural testi, derleme ve GitHub testi geçti. Gerçek telefonda denenmedi. 472'nin bütün resimleri böylece canlıda, taslak kapatılabilir.
+- **Rapor:** Kar kızağı ve Tepe uçuşu asıl kapaklarına kavuştu.
