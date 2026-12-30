@@ -6073,3 +6073,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Oyun GitHub testi yeşil olunca yayına verilir. Kapaklar oyunun kendi sahnesinden; ChatGPT isterse asıllarını çizer.
 - Sıradaki: A13 Ritim zıplayışı.
 - **Rapor:** Robotun roket çantasıyla denizin altındaki camlı koridorda uçup pil topladığı Roket çantası oyunu bitti, yayın için GitHub testini bekliyor.
+
+### HUP-317 · A13 Ritim zıplayışı başladı (Claude, 30 Aralık 2026)
+
+- Maskot gece şehrin çatılarındaki ışıklı sahnede koşar, müziğin vuruşunda dokununca engellerin üstünden atlar.
+- Dal: `claude/project-thread-sdkihv` (A12 Roket çantası, PR 419, yayına girince gönderilecek). Yeni dosyalar: `src/engine/rhythm.js`, `src/engine/rhythm3d.js`, `public/sahne/`, `tools/sahne/`; ayrıca `sfx.js` (yeni ezgi ve müziğin o anki yerini okuyan küçük işlev), `player.js`, oyun listesi, on dil dosyası, testler. Kimlik `rhythm`.
+- **Rapor:** Sıradaki oyun Ritim zıplayışı yapılıyor: robot müziğin vuruşunda engellerin üstünden atlayacak.
