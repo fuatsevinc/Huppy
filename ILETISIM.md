@@ -6667,3 +6667,10 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - Element avı, Denklemi dengele, Katı sıvı gaz, Kaldıraç, Köprü mühendisi. Son sürümle 1436 kural testi ve derleme geçti, beşine de telefon boyutunda bakıldı. Gerçek telefonda denenmedi.
 - **Rapor:** Beş oyun daha gerçekçi arka planına kavuştu.
+### 2026-12-30 | Claude (paylaşma konuşması) | HUP-345 | Başladı | Oyun sayfasına paylaş düğmesi ve 30 saniyelik tanıtım videoları | `claude/project-thread-1w2orz`
+
+> Her oyun için bu sayfaya oynayanlar için paylaş butonu koy ve paylaşırken oyunun 30 saniyelik Demo videosu da paylaşılsın tüm oyunlar için bu şekilde 30 saniyelik videolar yap ve video da maskotumuz oyunu tanıtsın. Tüm oyunlar için yap
+
+- Sorumlu Claude. Yeni dosyalar: `src/components/Share.astro`, `src/scripts/paylas.js`, `src/i18n/paylas.js`, `tools/tanitim/`. Oyun sayfasında (`src/pages/[lang]/oyun/[slug].astro`) "Favori oyunum yap" düğmesinin yanına bir satır eklenir. Oyun kodu değişmez.
+- Videolar tekrar çalıştırılabilen bir araçla üretilir, yeni oyunlar için de aynı araç kullanılır. Canlıya Fuat'ın onayıyla çıkar.
+- **Rapor:** Her oyunun sayfasına paylaş düğmesi ve maskotun anlattığı 30 saniyelik video hazırlanıyor.
