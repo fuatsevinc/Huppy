@@ -101,8 +101,8 @@ Object.assign(Game.prototype, {
     if (up && calm && !Q.air && (Q.armed || this.clock - Q.hopAt > 1.25)) { Q.air = true; Q.vy = HOP; Q.armed = false; Q.hopIn = 0; Q.hopAt = this.clock; this.say('whoosh'); }
     if (Q.air) { Q.y += Q.vy * dt; Q.vy -= FALL * dt; if (Q.y <= 0) { Q.y = 0; Q.vy = 0; Q.air = false; Q.land = .25; this.say('bounce', .6); } } Q.land = Math.max(0, (Q.land || 0) - dt);
   },
-  // Denizde el yukarı kalktıkça hayvan yükselir; el yoksa bulunduğu derinlikte kalır.
-  wildSwim(dt, hands, calm) { const Q = this.wild_, { H } = this; if (!this.touch && hands.length) { const y = hands.reduce((s, h) => s + h.c.y, 0) / hands.length; Q.deep = clamp((.80 - y / H) / .5, 0, 1) * DEEP; } if (this.arrow?.y) Q.deep = clamp((Q.deep ?? .8) - this.arrow.y * dt * 2.6, 0, DEEP); if (calm) Q.y += ((Q.deep ?? .8) - Q.y) * (1 - Math.exp(-dt * 5)); },
+  // Denizde ve gökte el yukarı kalktıkça hayvan yükselir; el yoksa bulunduğu yükseklikte kalır. Kıpırdamadan durulacak yerde kuş alçalır, kanatlarını açık tutup süzülür.
+  wildSwim(dt, hands, calm) { const Q = this.wild_, { H } = this; if (!this.touch && hands.length) { const y = hands.reduce((s, h) => s + h.c.y, 0) / hands.length; Q.deep = clamp((.80 - y / H) / .5, 0, 1) * DEEP; } if (this.arrow?.y) Q.deep = clamp((Q.deep ?? .8) - this.arrow.y * dt * 2.6, 0, DEEP); if (calm || this.wildDef().fly) Q.y += ((calm ? Q.deep ?? .8 : .3) - Q.y) * (1 - Math.exp(-dt * 5)); },
   // Kirpi bu hikâyelerde zıplamaz: el kalkınca kısa süre top gibi kıvrılır.
   wildRolls(S) { return S.kind === 'kivril' || S.kind === 'son' && !!this.wildDef().ball; },
   wildPut(o) { this.wild_.things.push({ y: 0, h: 1, ...o }); },
@@ -125,7 +125,7 @@ Object.assign(Game.prototype, {
   // 1-5 yuvayı koru: yaklaşanı eliyle kovar
   wild_koru(dt, hands, S) {
     const Q = this.wild_, A = this.wildDef(), left = S.goal - Q.got, on = Q.things.filter(o => o.k === 'foe' && !o.done); Q.spawn = (Q.spawn ?? .8) - dt;
-    if (Q.spawn <= 0 && on.length < Math.min(3, 1 + Q.got / 4 | 0 || 1) && left > on.length) { Q.spawn = Math.max(1, 2.1 - Q.got * .08); const free = [-1, 0, 1].filter(l => !on.some(o => o.lane === l)), lane = pick(free.length ? free : [0]), bird = A.swim || Math.random() < .28; this.wildPut({ k: 'foe', tap: true, art: bird ? A.hawk : pick(A.hunters), lane, x: lane * 2.5, z: 17, x0: lane * 2.5, y: bird ? 2 : 0, y0: bird ? 2.4 : 0, h: bird ? 1.6 : 1.7, t: 0 }); }
+    if (Q.spawn <= 0 && on.length < Math.min(3, 1 + Q.got / 4 | 0 || 1) && left > on.length) { Q.spawn = Math.max(1, 2.1 - Q.got * .08); const free = [-1, 0, 1].filter(l => !on.some(o => o.lane === l)), lane = pick(free.length ? free : [0]), bird = A.swim && !A.fly || Math.random() < .28; this.wildPut({ k: 'foe', tap: true, art: bird ? A.hawk : pick(A.hunters), lane, x: lane * 2.5, z: 17, x0: lane * 2.5, y: bird ? 2 : 0, y0: bird ? 2.4 : 0, h: bird ? 1.6 : 1.7, t: 0 }); }
     for (const o of on) { o.t += dt; const u = clamp(o.t / Math.max(4.2, 6.5 - Q.got * .14), 0, 1); o.z = 17 - u * 14; o.x = o.x0 * (1 - u * .6); o.y = o.y0 * (1 - u * .75); if (u >= 1) { o.done = o.t; o.fled = true; this.wildHurt(); } }
     this.wildTapped(dt, hands, o => { o.done = 1; o.fled = true; this.wildGood(o, 1, 'bonk'); });
     for (const o of Q.things) if (o.fled) { o.out = (o.out || 0) + dt; o.z += dt * 9; o.x += Math.sign(o.x || 1) * dt * 7; if (o.out > .9) o.gone = true; }
@@ -189,7 +189,7 @@ Object.assign(Game.prototype, {
   },
   wildTapped(dt, hands, f) { const T_ = this.wildTargets().sort((a, b) => a.o.z - b.o.z), i = this.wildPick(hands, T_, dt); if (i >= 0) f(T_[i].o); },
   // 2-1 yuva malzemesi topla, çöpe dokunma
-  wild_kur() { const A = this.wildDef(); this.wildWaves(WAVE * .95, (at, n) => { const [a, b] = mix(LANES), y = A.swim ? pick([.6, 1.15, 1.8]) : .3; this.wildPut({ k: 'food', art: A.parts[n % A.parts.length], at, x: a, y, h: .6 }); if (n) this.wildPut({ k: 'trash', art: pick(A.trash), at: at + rnd(-1, 1), x: b, y, h: .6 }); }); },
+  wild_kur() { const A = this.wildDef(); this.wildWaves(WAVE * .95, (at, n) => { const [a, b] = mix(LANES), y = A.swim ? pick([.6, 1.15, 1.8]) : .3; this.wildPut({ k: 'food', art: A.parts[n % A.parts.length], at, x: a, y, h: .6 }); if (n) this.wildPut({ k: 'trash', art: pick(A.trash), at: at + (A.swim ? rnd(.6, 1.4) : rnd(-1, 1)), x: b, y: A.swim ? (y > 1 ? .6 : 1.8) : y, h: .6 }); }); },
   // 2-2 fırtına: devrilen kütüklerden atla, düşen dallardan kaç
   wild_firtina(dt) { const Q = this.wild_; this.wildWaves(WAVE * 1.15, (at, n) => { if (n % 3 === 1) this.wildPut({ k: 'log', art: this.wildDef().low, at, x: 0, h: .62, wide: 5, goal: true }); else this.wildPut({ k: 'fall', art: this.wildDef().high, at, x: LANES[pick([0, 1, 2])], h: .9, wide: 2.2, goal: true }); }); if (Math.random() < dt * .16) { Q.bolt = 1; this.say('boom', .6); } },
   // 2-3 karın altındaki fındıkları koku izinden bul
@@ -231,7 +231,7 @@ Object.assign(Game.prototype, {
   wild_kay() { this.wildWaves(WAVE * 1.35, (at, n) => { const open = this.wildLane(); for (const x of LANES) if (x !== open) this.wildBlock(at, x); this.wildPut({ k: 'gate', at, x: open, h: .5, goal: true }); if (n % 2) this.wildFood(at + 5, open); }); },
   // Halka: denizde hava halkalarının içinden geçilir; her halka başka yolda ve başka derinliktedir. Kaçan halka can götürmez.
   wild_halka() { this.wildWaves(WAVE * .95, (at, n) => { const x = this.wildLane(); this.wildRing(at, x); if (n > 2 && n % 2) this.wildBlock(at, pick(LANES.filter(l => l !== x))); }); },
-  wildRing(at, x) { this.wildPut({ k: 'ring', art: 'halka', at, x, y: pick([.75, 1.25, 1.9]), h: 1.7 }); },
+  wildRing(at, x) { this.wildPut({ k: 'ring', art: this.wildDef().ring || 'halka', at, x, y: pick([.75, 1.25, 1.9]), h: 1.7 }); },
   // Kıvrıl: yırtıcı yoldan üstüne gelir, dikenli topu görünce kaçar.
   wild_kivril(dt) { this.wildWaves(WAVE * 1.7, (at, n) => { this.wildSnap(at); if (n) this.wildArc(at - 12, this.wildLane(), 2); }); this.wildSnaps(dt); },
   wildSnap(at) { this.wildPut({ k: 'snap', art: pick(this.wildDef().hunters), at, x: 0, h: 1.6 }); },
@@ -274,7 +274,7 @@ Object.assign(Game.prototype, {
   },
   wildSigns(x, Q, S) {
     const { W, H, U } = this, say = (t, c) => this.wildLine(x, t, H * (W > H ? S.place === 'tunel' ? .17 : .33 : .25), U * .072, c), next = Q.things.filter(o => !o.done && o.at !== undefined && o.at - Q.s > 0).sort((a, b) => a.at - b.at)[0], z = next ? next.at - Q.s : 99;
-    if (Q.watch) say(T.wildStill, Q.watch.t > .9 && Q.watch.t < 3.1 ? '#ff7a5a' : '#ffd766'); else if (S.kind === 'kaz') say(Q.scent ? T[S.hear || (S.sense === 'ses' ? 'wildHear' : 'wildSmell')] : T.wildWhere, '#fff'); else if (Q.things.some(o => o.k === 'hop' && o.at - Q.s < 2.7 && Math.abs(o.x - Q.px) < .85) && !Q.air) say(T.wildPounce, '#ffd766'); else if (next?.k === 'snap' && z < 6.8 && !Q.ball) say(T.wildCurl, '#ffd766'); else if (next && ['gap', 'log'].includes(next.k) && z < 7.5 && !Q.air) { if (!this.wildDef().swim) say(T.wildJump, '#ffd766'); else if (Q.y < .75) say(T.wildUp, '#ffd766'); } else if (next?.k === 'hawk' && z < 13) { const s = next.x === 0 ? 0 : -Math.sign(next.x); this.wildArrow(x, W / 2, H * .33, s); }
+    if (Q.watch) say(T.wildStill, Q.watch.t > .9 && Q.watch.t < 3.1 ? '#ff7a5a' : '#ffd766'); else if (S.kind === 'kaz') say(Q.scent ? T[S.hear || (S.sense === 'ses' ? 'wildHear' : 'wildSmell')] : T.wildWhere, '#fff'); else if (Q.things.some(o => o.k === 'hop' && o.at - Q.s < 2.7 && Math.abs(o.x - Q.px) < .85) && !Q.air) say(T.wildPounce, '#ffd766'); else if (next?.k === 'snap' && z < 6.8 && !Q.ball) say(T.wildCurl, '#ffd766'); else if (next && ['gap', 'log'].includes(next.k) && z < 7.5 && !Q.air) { if (!this.wildDef().swim) say(T.wildJump, '#ffd766'); else if (Q.y < .75) say(this.wildDef().fly ? T.wildRise : T.wildUp, '#ffd766'); } else if (next?.k === 'hawk' && z < 13) { const s = next.x === 0 ? 0 : -Math.sign(next.x); this.wildArrow(x, W / 2, H * .33, s); }
     else if (S.kind === 'halka' && Q.t < 7) say(T.wildRings, '#fff'); else if (S.kind === 'tunel' && Q.wave < 6 && Q.t < 9) say(T.wildLight, '#fff'); else if (S.kind === 'bul' && Q.wave < 5 && Q.t < 9) say(T.wildTracks, '#fff');
     if (S.kind === 'kuyruk' && Q.t < 7) say(T[S.sign || 'wildTail'], '#fff');
     if (S.kind === 'ulu') { this.wildHowl(x, Q); if (Q.answer) say(T.wildPack, '#cfe6ff'); }
