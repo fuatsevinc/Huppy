@@ -6369,3 +6369,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Maskot kızakla karlı yamaçtan kayar: dokununca (kamerada yumruk) zıplar, basılı tutunca havada takla atar. Kayalar, uçurumlar, rampalar, piller.
 - Dal: `claude/project-thread-sdkihv` (PR 443 girince). Yeni dosyalar: `src/engine/sled.js`, `src/engine/sled3d.js`, `tools/kizak/`; ayrıca oyun listesi, on dil dosyası, testler. Kimlik `sled`.
 - **Rapor:** Sıradaki oyun Kar kızağı yapılıyor: robot karlı dağdan kayıyor, atlıyor ve takla atıyor.
+
+### 2026-12-30 | Claude (hayvan konuşması) | HUP-334 | Canlıda denetlendi (54a6d15) | Hayvan oyunlarında hedef sayacı | PR 445
+
+- Dik telefonda hedef ve yiyecek resmi kalplerin altındaki satıra indi, düğmelerle çakışmıyor. On dilde bakıldı. Sincap, aslan ve yunus canlı sitede telefon boyunda açıldı. Gerçek telefonda denenmedi.
+- **Rapor:** Hayvan oyunlarındaki yiyecek hedefi telefonda da açıkça görünüyor.
