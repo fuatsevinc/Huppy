@@ -5825,3 +5825,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **ChatGPT'den beklenen (küçük düzeltme):** `kanguru-yemek` ve `kaplumbaga-yemek` resimlerinde yalnızca yavru var. Fuat büyüğün yiyeceği yavruya verdiğini görmek istiyor; `penguen-yemek` gibi, büyük hayvan yavruya yiyecek uzatırken. Ölçü aynı (1536x1024).
 - **Sıradaki set, yunus (ChatGPT):** `yavru-yunus-on`, `yavru-yunus-arka` (arkadan, kuyruğu görünür, saydam zemin), `yunus-yuva` (sığ mavi suda yan yana üç yavru), `yunus-yemek` (anne yavruya balık verirken, ikisi de görünür), `yunus-kucak` (anne ve yavru yanak yanağa), `yunus-uzak` (2048x1024, açık mavi deniz, yukarıdan ışık), kapak çifti `yunusun-hikayeleri`. Ölçüler kaplumbağa setiyle aynı. Yüzme karelerini, oynanışı ve yazıları Claude yapıyor.
 - **Rapor:** Hayvan oyunlarında artık parmakla çizilen çizgi hayvanı götürüyor ve zıplatıyor; kanguru, penguen ve deniz kaplumbağası da son testte.
+
+### HUP-317 · A7 Yaylı robot başladı (Claude, 30 Aralık 2026)
+
+- Dal: `claude/project-thread-sdkihv` (A6 Robot rallisi, PR 397, yayına girince gönderilecek). Yeni dosyalar: `src/engine/hopper.js`, `src/engine/hopper3d.js`, `public/yay/`, `tools/yay/`; ayrıca oyun listesi, on dil dosyası, testler.
+- Maskotun ayaklarında yay vardır, bulutlara basarak yukarı çıkar. Kayan, dağılan, yaylı ve şimşekli bulutlar.
+- **Rapor:** Robotun bulutlara basarak göğe zıpladığı oyuna başlandı.
