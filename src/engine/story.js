@@ -36,7 +36,7 @@ Object.assign(Game.prototype, {
   storyDraw(x) {
     const Q = this.story_; if (!Q || this.over) return; const { U, W, H } = this, P = this.storyPlace(), right = RULES[this.mode.id], t = this.clock, cam = !this.touch, won = Q.phase === 'won', opt = { spr: sticker };
     const txt = (s, X, Y, z, c, max, line = .22) => { x.font = `800 ${z}px ${FONT}`; const m = x.measureText(s).width || 1; if (m > max) x.font = `800 ${z * max / m}px ${FONT}`; x.textAlign = 'center'; x.textBaseline = 'middle'; if (line) { x.strokeStyle = INK; x.lineWidth = z * line; x.strokeText(s, X, Y); } x.fillStyle = c; x.fillText(s, X, Y); };
-    x.save(); x.lineCap = x.lineJoin = 'round'; if (!cam) { const g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#ff8f6b'); g.addColorStop(1, '#8a3fa8'); x.fillStyle = g; x.fillRect(0, 0, W, H); } this.handsBehind?.(x);
+    x.save(); x.lineCap = x.lineJoin = 'round'; if (!cam && !this.view?.fon) { const g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#ff8f6b'); g.addColorStop(1, '#8a3fa8'); x.fillStyle = g; x.fillRect(0, 0, W, H); } this.handsBehind?.(x);
     if (won && Q.t > .6) {
       // Film: kareler büyük gösterilir, altında hikâyenin cümlesi.
       const F = P.film, k = clamp(Math.floor((Q.t - .6) / FRAME), 0, right.length - 1), pop = 1 + .05 * Math.max(0, 1 - ((Q.t - .6) - k * FRAME) * 5); drawTale(x, Q.id, right[k], F.x, F.y - P.line.z * .3, F.s * pop, { ...opt, edge: '#ffcb2e' }); txt(T.storyLines[TALES.indexOf(Q.id)], P.line.x, P.line.y, P.line.z, '#fff', P.line.w);
