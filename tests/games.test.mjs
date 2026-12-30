@@ -44,6 +44,7 @@ import * as Racer from '../src/engine/racer.js';
 import * as Hopper from '../src/engine/hopper.js';
 import * as Helix from '../src/engine/helix.js';
 import * as Climber from '../src/engine/climber.js';
+import * as Meteor from '../src/engine/meteor.js';
 import { BIRDS, Land, project } from '../src/engine/flight.js';
 import { codeOf as depotCode, DEPOT, FIRST as FIRST_DEPOT, GOODS, newOrder as depotOrder } from '../src/engine/depot.js';
 import { keyOf as chessKey, legal as chessLegal, make as chessMake, robotMove as chessRobot, start as chessStart, verdict as chessEnd } from '../src/engine/chess-rules.js';
@@ -1087,6 +1088,11 @@ test('hava hokeyi: maç hep biter, robotlar yenilebilir, zor robot daha iyidir; 
 });
 
 test('hava hokeyi: ekran dönünce maç sürer', () => { const { g, Q } = icer('kolay'); Q.wins = [2, 1]; const d = g.turned(390, 844); d.wait = 0; d.update(1 / 60, []); assert.deepEqual(d.hockey_.wins, [2, 1]); const L = d.hockeyPlace().L; for (const o of [...d.hockey_.pucks, ...d.hockey_.mallets]) assert.ok(o.u > 0 && o.u < L); });
+
+test('hava hokeyi: üç boyutlu sahne varken parmak masaya kameranın gördüğü yerden iner', () => {
+  const { g, Q } = icer('iki'); let built = 0; g.view = { scene: { build: () => { built++; }, see: (u, v) => ({ x: 100 + u * 300 + v * 40, y: 200 + v * 250 }), from: (x, y) => { const v = (y - 200) / 250; return { u: (x - 100 - v * 40) / 300, v }; } } };
+  const P = g.hockeyPlace(), at = P.at(.6, .7), h = { hs: 90, l: Array.from({ length: 21 }, () => ({ ...at })) }; assert.ok(built > 0); Object.assign(Q.pucks[0], { u: 1.6, v: .2, wait: 9 }); for (let i = 0; i < 60; i++) g.update(1 / 60, [h]); assert.ok(Math.abs(Q.mallets[0].u - .6) < .01 && Math.abs(Q.mallets[0].v - .7) < .01, JSON.stringify(Q.mallets[0]));
+});
 
 // --- Boyama kitabı ---
 const painter = (mode, W = 1280, H = 720) => { const g = new Game('color', W, H, null, { touch: true, mode }), t = new Touch(), step = (n = 1) => { for (let i = 0; i < n; i++) g.update(1 / 60, t.hands(g, 1 / 60)); }; step(2); const place = i => { const l = labels(g.color_.id)[i], P = g.colorPlace(); return { x: P.x + l.x * P.S, y: P.y + l.y * P.S }; }; return { g, t, step, place }; };
@@ -5110,4 +5116,32 @@ test('tepe arabası: araba yere gömülmez, ters kalınca can gider ve doğrulur
 test('tepe arabası: ekran dönünce oyun sürer, on dilde yazıları vardır', async () => {
   const g = seeded(3, () => climberBot('klasik', 'gaz', { stop: g => g.t > 9 })), t = g.turned(720, 1280, {}); assert.equal(t.climber_.x, g.climber_.x); assert.equal(t.score, g.score);
   for (const l of LANGS) { const o = (await import(`../src/i18n/diller/${l}.js`)).default; assert.deepEqual(Object.keys(o.play.versions.climber), Object.keys(Climber.RULES), l); assert.ok(o.play.climberRush && o.play.climberCalm && o.play.touch.climber && o.games.climber); }
+});
+
+// Uzay kalkanı: sp geminin en çok hızı, err nişan hatası, by oynama biçimi. Yapay oyuncu en öndeki taşın biraz önüne gider.
+const meteorBot = (mode, by = 'sürükle', { W = 1280, H = 720, sp = 4, err = .8, idle = false, secs = 600, stop = () => false } = {}) => {
+  const g = new Game('meteor', W, H, null, { touch: by !== 'el', mode }), t = new Touch(), h = { id: 1, hs: 90, l: Array.from({ length: 21 }, () => ({ x: W / 2, y: H * .55 })), c: { x: W / 2, y: H * .55 } }; g.wait = 0; let to = 0;
+  for (let i = 0; i < secs * 60 && !g.over && !stop(g); i++) {
+    const Q = g.meteor_; let v = 0; if (Q && !idle) { if (i % 30 === 0) { const m = [...Q.rocks].sort((a, b) => a.r - b.r || Math.abs(Meteor.spot(Q, a).x - Q.x) - Math.abs(Meteor.spot(Q, b).x - Q.x))[0]; if (m) { const p = Meteor.spot(Q, m); to = p.x + Q.dir * 1.2 * p.z / Meteor.LIGHT + (Math.random() - .5) * err; } } const d = Math.max(-Meteor.HALF, Math.min(Meteor.HALF, to)) - Q.want; v = Math.sign(d) * Math.min(Math.abs(d), sp / 60); }
+    if (by === 'sürükle') { g.meteorBy = v; g.update(1 / 60, []); } else if (by === 'el') { h.c.x += v / Meteor.HALF * Math.min(W, H * 1.2) * .32; for (const p of h.l) p.x = h.c.x; g.update(1 / 60, [h]); } else { t.key('ArrowLeft', v < -.04, g); t.key('ArrowRight', v > .04, g); g.update(1 / 60, t.hands(g, 1 / 60)); }
+  }
+  return g;
+};
+test('uzay kalkanı: iyi oynayan yıldız alır, duran da biter, sakin sürümde parça düşmez', () => {
+  for (const s of [2, 5, 8]) { const g = seeded(s, () => meteorBot('klasik')); assert.ok(g.score >= g.stars[0], `${s}: ${g.score}`); assert.ok(g.over, 'dalgalar hızlanır, oyun biter'); const none = seeded(s, () => meteorBot('klasik', 'sürükle', { idle: true })); assert.ok(none.over, 'duranın da oyunu biter'); assert.ok(none.score < none.stars[1], none.score); }
+  let bits = 0; const calm = seeded(4, () => meteorBot('sakin', 'sürükle', { sp: 2.5, err: 1.2, stop: g => { bits += g.meteor_?.bits.length || 0; return false; } })); assert.equal(bits, 0); assert.ok(calm.over && calm.score >= calm.stars[0], calm.score);
+});
+test('uzay kalkanı: elle ve ok tuşlarıyla her sürüm oynanır, basınca gemi sıçramaz', () => {
+  let s = 31; for (const by of ['el', 'tuş']) for (const [W, H] of [[1280, 720], [720, 1280]]) for (const mode of Object.keys(Meteor.RULES)) { const g = seeded(s++, () => meteorBot(mode, by, { W, H, secs: 60 })); assert.ok(g.score >= 40, `${mode} ${by} ${W}: ${g.score}`); for (const k of ['x', 'z', 'ox', 'bank']) assert.ok(Number.isFinite(g.meteor_[k]), k); assert.ok(Math.abs(g.meteor_.x) <= Meteor.HALF); }
+  const g = new Game('meteor', 800, 600, null, { touch: true, mode: 'klasik' }), t = new Touch(), go = (n = 1) => { while (n--) g.update(1 / 60, t.hands(g, 1 / 60)); }; g.wait = 0; go(); t.press(1, 700, 300); go(); assert.equal(g.meteor_.want, 0); t.move(1, 600, 300); go(); assert.ok(g.meteor_.want < -1, g.meteor_.want); const w = g.meteor_.want; t.release(1); go(); t.press(2, 750, 300); go(); assert.ok(Math.abs(g.meteor_.want - w) < .01);
+});
+test('uzay kalkanı: ışık taşı dağıtır, demirli taş iki vuruş ister, kalkan parçayı tutar, üsse varan sıra can götürür', () => {
+  const make = (rocks, o = {}) => { const g = new Game('meteor', 1280, 720, null, { touch: true, mode: 'klasik' }); g.wait = 0; g.update(1 / 60, []); Object.assign(g.meteor_, { rocks: rocks.map(m => ({ c: 2.5, r: 0, hp: 1, hard: false, hit: 0, s: .5, ...m })), come: 0, z: 8, ox: 0, bits: [], shots: [], fire: 9, wait: 99, dir: 1, ...o }); return g; }, run = (g, n) => { while (n--) g.update(1 / 60, []); }, shot = () => ({ x: 0, z: 6, vx: 0 });
+  const a = seeded(1, () => { const g = make([{}, { c: 0, r: 3 }], { shots: [shot()] }); run(g, 12); return g; }); assert.equal(a.score, 1); assert.equal(a.meteor_.rocks.length, 1); const b = seeded(1, () => { const g = make([{ hp: 2, hard: true }, { c: 0, r: 3 }], { shots: [shot()] }); run(g, 12); return g; }); assert.equal(b.score, 0); assert.equal(b.meteor_.rocks[0].hp, 1);
+  const c = seeded(2, () => { const g = make([{ r: 4 }], { bits: [{ x: 0, z: 4, v: 5, s: 0 }] }); run(g, 30); return g; }); assert.equal(c.lives, 3); assert.equal(c.meteor_.domes[1].hp, 3); const d = seeded(2, () => { const g = make([{ r: 4 }], { bits: [{ x: 1.7, z: 4, v: 5, s: 0 }], x: 1.7, want: 1.7 }); run(g, 60); return g; }); assert.equal(d.lives, 2);
+  const e = seeded(3, () => { const g = make([{ r: 0 }, { r: 1 }], { z: 1.4 }); run(g, 2); return g; }); assert.equal(e.lives, 2); assert.ok(Meteor.spot(e.meteor_, e.meteor_.rocks[0]).z > 12); const f = seeded(3, () => { const g = make([{}], { shots: [shot()] }); run(g, 12); return g; }); assert.equal(f.score, 6); assert.equal(f.meteor_.no, 1);
+});
+test('uzay kalkanı: ekran dönünce oyun sürer, on dilde yazıları vardır', async () => {
+  const g = seeded(3, () => meteorBot('klasik', 'sürükle', { stop: g => g.t > 9 })), t = g.turned(720, 1280, {}); assert.equal(t.meteor_.x, g.meteor_.x); assert.equal(t.score, g.score);
+  for (const l of LANGS) { const o = (await import(`../src/i18n/diller/${l}.js`)).default; assert.deepEqual(Object.keys(o.play.versions.meteor), Object.keys(Meteor.RULES), l); assert.ok(o.play.meteorRush && o.play.meteorCalm && o.play.touch.meteor && o.games.meteor); }
 });

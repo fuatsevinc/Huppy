@@ -82,6 +82,7 @@ export const scenes = {
   cat: ['#ffd2a0','#b85a1c','yaban-kedi'],
   octopus: ['#f2a58c','#7a2a3a','yaban-ahtapot'],
   snake: ['#2fa58c','#17456f','robot-tamam robot-sevinc'],
+  meteor: ['#141238','#3a2f7a','uzay-gemisi'],
   climber: ['#8cc2ec','#d9ecfb','arazi-arabasi pil'],
   helix: ['#8cc2ec','#d9ecfb','sarmal robot-sevinc'],
   hopper: ['#4f8fe0','#bfe0fb','yayli robot-sevinc pil'],
@@ -592,6 +593,12 @@ export function paint(ctx, id, time, target) {
       if(t<meet){ const [a,b]=p(k); drawMini(x,a,b-Math.abs(Math.sin(time*4))*2,5.4,MINIS[7],{t:time,wave:true}); }
       x.beginPath(); for(let i=0;i<=n*4;i++){ const [a,b]=p(u0-i*.075); i?x.lineTo(a,b):x.moveTo(a,b); } x.lineJoin='round'; x.strokeStyle='#1c1430'; x.lineWidth=3.4; x.stroke(); x.strokeStyle='#5ff4ff'; x.lineWidth=1.5; x.stroke();
       for(let i=n;i>0;i--){ const [a,b]=p(u0-i*.3); drawMini(x,a,b,4.8,MINIS[i===5?7:i-1],{t:time+i}); } { const [a,b]=p(u0); draw(t>meet&&t<meet+1?'robot-sevinc':'robot-tamam',a,b-3,23); } break;
+    }
+    case 'meteor': {
+      // Göktaşları sıra sıra iner, geminin ışığı değen toza dönüşür.
+      for(let i=0;i<34;i++) { x.fillStyle='rgba(255,255,255,'+(.35+.3*sin(time*2+i))+')'; x.fillRect((i*37.7)%100,(i*23.3+time*3)%100,1,1); } const g=x.createRadialGradient(76,84,4,86,96,34); g.addColorStop(0,'#7fd0f0'); g.addColorStop(.7,'#2f6fb8'); g.addColorStop(1,'#142a5c'); x.fillStyle=g; x.beginPath(); x.arc(88,98,30,0,7); x.fill();
+      const n=Math.floor(time/1.1), u=time/1.1-n, slot=k=>k%3, sx=22+slot(n)*28, px=22+slot(n-1)*28, X=px+(sx-px)*Math.min(1,u*2.4); for(let r=0;r<2;r++) for(let c=0;c<3;c++) { const mx=22+c*28+sin(time*.9)*3, my=16+r*20, gone=r===1&&c===slot(n)&&u>.72; if(gone) { const k=(u-.72)/.28; for(let i=0;i<7;i++) { x.fillStyle='rgba(200,190,185,'+(1-k)+')'; x.beginPath(); x.arc(mx+Math.cos(i*.9)*k*14,my+sin(i*.9)*k*12,2.4*(1-k)+.4,0,7); x.fill(); } continue; } x.save(); x.translate(mx,my); x.rotate(time*.5+c+r); x.fillStyle='#8d847f'; x.beginPath(); for(let i=0;i<9;i++) { const a=i/9*6.283, q=8+sin(i*2.7+c*2+r)*1.4; x.lineTo(Math.cos(a)*q,sin(a)*q); } x.fill(); x.fillStyle='rgba(40,30,40,.35)'; for(const [a,b,q] of [[-2,-2,2.2],[3,1,1.6],[-1,4,1.3]]) { x.beginPath(); x.arc(a,b,q,0,7); x.fill(); } x.restore(); }
+      if(u>.45&&u<.74) { x.fillStyle='#8ff6ff'; x.fillRect(X-1,68-(u-.45)/.29*28,2,9); } draw('uzay-gemisi',X,80,36,0); break;
     }
     case 'climber': {
       // Araba tepeleri aşar, yol sola akar, pil toplanır.
