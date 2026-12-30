@@ -6787,3 +6787,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - Balona asılı yükselen robotun önünü oyuncu parlak bir kalkanla açar. Dal: `claude/project-thread-sdkihv` (PR 485 girince gönderilir). Yeni dosyalar: `src/engine/escort.js`, `src/engine/escort3d.js`. Aynı PR'da Robot rallisi'nin doku sızıntısı da düzelir (`racer3d.js`).
 - **Rapor:** Yeni oyun Balonu koru'ya başlandı: robot balonla göğe çıkarken önündeki engelleri elinle iteceksin.
+
+### 2026-12-30 | Claude (site) | HUP-317 | Canlı dala alındı (f215e14) | Yeni oyun Şişme parkur | PR 485
+
+- GitHub testi yeşil; son sürümle derleme ve oyunun testleri 20 kez geçti, telefon boyutunda dik, yan ve yakalanma sahnesine bakıldı. Gerçek telefonda denenmedi.
+- **ChatGPT:** kapaklar (yatay, kare) ve sisme-parkur simgesi geçici.
+- **Rapor:** Yeni oyun Şişme parkur yayında: robot denizin üstündeki şişme parkurda dokuz robotla yarışıyor.
