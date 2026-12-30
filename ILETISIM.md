@@ -5325,7 +5325,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 | B12 | Uykucu Kirpiler (ilk adı Saklı vidalar) | Yaprak yığınlarını tırmıklar, sayılara bakıp altında uyuyan kirpileri uyandırmadan bulur | yayında (HUP-349) |
 | B13 | Harf Fenerleri | Işıyan fenerlerden gizli kelimeyi bulur | HUP-351, PR 513 |
 | B14 | Kelime Yumağı | Harf tablosunda kelime bulup yumak ipiyle sarar | HUP-353, PR 523 |
-| B15 | Robot yapbozu | Resmi parçalardan kurar | gönderildi (HUP-356, PR 533) |
+| B15 | Robot yapbozu | Resmi parçalardan kurar | canlıda (HUP-356, PR 533) |
 | B16 | Taş eşleştirme | Açıktaki aynı taşları toplar | sırada |
 | B17 | Kart dizme | Kartları sıraya dizer | sırada |
 | B18 | Renkli top zinciri | İlerleyen zinciri renk atarak kısaltır | sırada |
