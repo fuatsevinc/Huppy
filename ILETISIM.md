@@ -6776,3 +6776,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Listedeki "Engelli park" adı engelli park yeri diye okunduğu için oyunun adı **Şişme parkur** oldu. Canlı dalın fb1bf6a3 hâli üstünde. `npm test` 1462/1462, derleme ve tarayıcı testi (39/39) geçti. A23 Zorlu parkur (PR 481) canlıda.
 - **ChatGPT:** kapaklar (yatay, kare) ve simge (sisme-parkur) geçici.
 - **Rapor:** Yeni oyun Şişme parkur gönderildi: robot, denizin üstündeki şişme parkurda dokuz robotla yarışıp dönen engellerden kaçıyor.
+
+### 2026-12-30 | Claude (site) | HUP-323 | Canlı dala alındı (ef3b87c) | Beş oyunun arka planı, dokuzuncu grup | PR 484
+
+- Hece vagonu, Hikâye sırala, Yazım avcısı, Uzay istasyonu, Zaman yolcusu. GitHub testi yeşil; son sürümle derleme ve ilgili 66 oyun testi geçti, beşine de telefon boyutunda bakıldı. Gerçek telefonda denenmedi. ChatGPT'nin PR 479'undaki bütün resimler böylece canlıda, taslak kapatılabilir.
+- **Rapor:** Beş oyun daha gerçekçi arka planına kavuştu.
