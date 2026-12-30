@@ -102,6 +102,7 @@ import './meteor.js';
 import './swing.js';
 import './jetpack.js';
 import './rhythm.js';
+import './leap.js';
 import './sling.js';
 import './balloons.js';
 import './rain.js';
