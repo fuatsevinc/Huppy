@@ -7,7 +7,7 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { raise } from './runner3d.js';
 import { Range } from './archer3d.js';
 import { Maskot, POSES, TALL as HIGH, stride } from './maskot3d.js';
-import { CLOUDS, COLS, PLANTS, ROWS } from './shield.js';
+import { CLOUDS, COLS, PLANTS, ROWS, cardRack, pixel } from './shield.js';
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v)), mix = (a, b, t) => a + (b - a) * t, soft = k => k * k * (3 - 2 * k), TAU = Math.PI * 2, hash = n => { const v = Math.sin(n * 127.1 + 11.7) * 43758.5453; return v - Math.floor(v); }, spring = u => u >= 1 ? 1 : 1 - Math.exp(-6 * u) * Math.cos(u * 11);
 const CELL = 1.5, MAN = 1.75, BOW = ['#ff4a3f', '#ff9d2e', '#ffe14a', '#3fcf6a', '#35a5ff', '#8a5af0'], X = c => (c - (COLS - 1) / 2) * CELL, Z = d => -d * CELL;
 export const open = root => raise(root, Nursery, ['ufuk', 'agac-0', 'agac-1', 'cam-0', 'cali'], 'ralli');
@@ -79,8 +79,8 @@ export class Nursery extends Range {
 
   // Kamera: bahçenin tamamı kartların ve göstergelerin dışında kalan yere sığar. cam: kamerayla oynanırken alttaki kayıt düğmesine de yer kalır.
   seat(W, H, cam = this.film3) {
-    this.film3 = cam; const key = W + 'x' + H + !!cam; if (this.seat3 === key) return; this.seat3 = key; this.W = W; this.H = H; const c = this.cam, tall = H > W, p = tall ? .80 : .52, w = COLS * CELL / 2 + .25; c.aspect = W / H; c.fov = tall ? 38 : 34; c.rotation.set(-p, 0, 0);
-    const box = tall ? { l: .02, r: .98, t: Math.max(H * .19, 132) / H + Math.min(W / 5.7, H * .085, 92) / H * 1.62, b: .90 } : { l: .10, r: .865, t: .17, b: cam ? .86 : .985 }, pts = [[-w, 0, .75], [w, 0, .75], [-w, 0, Z(5.6)], [w, 0, Z(5.6)], [0, 1.5, Z(6.6)], [0, 0, 2.1]].map(v => new Vector3(...v)), v = new Vector3(); let lo = 6, hi = 60, B; const look = D => { c.position.set(0, Math.sin(p) * D, Z(2.4) + Math.cos(p) * D); c.updateProjectionMatrix(); c.updateMatrixWorld(); B = { l: 9, r: -9, t: -9, b: 9 }; for (const q of pts) { v.copy(q).project(c); B.l = Math.min(B.l, v.x); B.r = Math.max(B.r, v.x); B.t = Math.max(B.t, v.y); B.b = Math.min(B.b, v.y); } };
+    this.film3 = cam; const key = [W, H, !!cam, pixel(W, H)].join(); if (this.seat3 === key) return; this.seat3 = key; this.W = W; this.H = H; const c = this.cam, tall = H > W, p = tall ? .80 : .52, w = COLS * CELL / 2 + .25; c.aspect = W / H; c.fov = tall ? 38 : 34; c.rotation.set(-p, 0, 0);
+    const rack = cardRack(W, H, 5), box = tall ? { l: .02, r: .98, t: Math.max(H * .19, 132) / H + Math.min(W / 5.7, H * .085, 92) / H * 1.62, b: .90 } : { l: .10, r: 1 - (rack.side + 8) / W, t: .17, b: cam ? .86 : .985 }, pts = [[-w, 0, .75], [w, 0, .75], [-w, 0, Z(5.6)], [w, 0, Z(5.6)], [0, 1.5, Z(6.6)], [0, 0, 2.1]].map(v => new Vector3(...v)), v = new Vector3(); let lo = 6, hi = 60, B; const look = D => { c.position.set(0, Math.sin(p) * D, Z(2.4) + Math.cos(p) * D); c.updateProjectionMatrix(); c.updateMatrixWorld(); B = { l: 9, r: -9, t: -9, b: 9 }; for (const q of pts) { v.copy(q).project(c); B.l = Math.min(B.l, v.x); B.r = Math.max(B.r, v.x); B.t = Math.max(B.t, v.y); B.b = Math.min(B.b, v.y); } };
     for (let i = 0; i < 40; i++) { const D = (lo + hi) / 2; look(D); if ((B.r - B.l) / 2 > box.r - box.l || (B.t - B.b) / 2 > box.b - box.t) lo = D; else hi = D; } look(hi); const sx = (box.l + box.r) - 1 - (B.l + B.r) / 2, sy = 1 - (box.t + box.b) - (B.t + B.b) / 2; c.projectionMatrix.elements[8] = -sx; c.projectionMatrix.elements[9] = -sy; c.projectionMatrixInverse.copy(c.projectionMatrix).invert(); this.lens3 = c.projectionMatrix.clone();
   }
   see(c, d, y = 0) { const v = this.v1.set(X(c), .1 + y * CELL, Z(d)).project(this.cam), x = v.x, k = this.v1.set(X(c) + CELL, .1 + y * CELL, Z(d)).project(this.cam); return { x: (x * .5 + .5) * this.W, y: (.5 - v.y * .5) * this.H, s: (k.x - x) * .5 * this.W }; }
