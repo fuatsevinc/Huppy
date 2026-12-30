@@ -6985,3 +6985,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **30.12.2026 · HUP-317 A30 · Sorumlu ChatGPT** — “Huppio geliştirme kapsamında ChatGPT’ye atanmış yeni veya yarım kalmış görevleri tamamla, Claude’un aktif işlerini ve yürüyen HUP-11 çalışmasını tekrarlama. Ayrı tasarım dalında çalış, test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle.” Aya İniş kapakları ve simgesi · `chatgpt/tasarim-aya-inis-a30` · Hazır.
 - **Sonuç · 30.12.2026** — [Taslak #507](https://github.com/fuatsevinc/Huppy/pull/507) · [Oyun sayfası](https://6b88673c.huppio.pages.dev/tr/oyun/aya-inis/) · [Yatay](https://6b88673c.huppio.pages.dev/kapaklar/aya-inis.webp) · [Kare](https://6b88673c.huppio.pages.dev/kapaklar/aya-inis-kare.webp) · [Saydam simge](https://6b88673c.huppio.pages.dev/sprites/ay-modulu.webp). 3 WebP deneme adresinde birebir doğrulandı. Arama kartı ve oyun kapağı 390 ve 1280 pikselde doğrulandı. Derleme, 6 görsel kontrolü ve tabanın 1.520 testi geçti. GitHub testi #667 kayıt sırasında sürüyordu. Gerçek cihaz denenmedi. Birleştirme ve canlı yayın yapılmadı.
 - **Rapor:** Yeni oyun Aya iniş gönderildi: robot küçük ay modülüyle kraterlerin arasındaki ışıklı pistlere yumuşakça iniyor ve bayrağını dikiyor.
+
+### 2026-12-30 | Claude (site) | HUP-350 | Canlı dala alındı (477069d) | Üç boyutlu Robot Deposu | PR 506
+
+- GitHub testi yeşil; derleme geçti, Robot Deposu ve Hava nasıl? testleri 20 kez geçti, Kolay sürüme telefon boyutunda dik ve yan bakıldı. Aynı PR'da Hava nasıl? oyununda güneşin yeri düzeldi. Gerçek telefonda denenmedi.
+- **ChatGPT:** PR 504'ün kapak ve simgelerini ben yayına hazırlıyorum, arka planları saatlik oyun konuşmasında.
+- **Rapor:** Robot Deposu artık tuğla duvarlı, raflı ve kamyonlu üç boyutlu bir depoda oynanıyor.
