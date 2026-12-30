@@ -100,6 +100,7 @@ export const scenes = {
   bee: ['#ffe89a','#c98a08','yaban-ari'],
   octopus: ['#f2a58c','#7a2a3a','yaban-ahtapot'],
   snake: ['#2fa58c','#17456f','robot-tamam robot-sevinc'],
+  pinball: ['#5a2fc8','#1f4fb4','tilt-top robot-merhaba'],
   billiard: ['#6b3a28','#3a1d18','bilardo-top robot-merhaba'],
   archer: ['#7ec9ee','#4f9a3c','yay-hedef robot-merhaba'],
   angler: ['#1a7fb0','#0d2f5c','olta-balik robot-merhaba'],
@@ -690,6 +691,13 @@ export function paint(ctx, id, time, target) {
       if(t<meet){ const [a,b]=p(k); drawMini(x,a,b-Math.abs(Math.sin(time*4))*2,5.4,MINIS[7],{t:time,wave:true}); }
       x.beginPath(); for(let i=0;i<=n*4;i++){ const [a,b]=p(u0-i*.075); i?x.lineTo(a,b):x.moveTo(a,b); } x.lineJoin='round'; x.strokeStyle='#1c1430'; x.lineWidth=3.4; x.stroke(); x.strokeStyle='#5ff4ff'; x.lineWidth=1.5; x.stroke();
       for(let i=n;i>0;i--){ const [a,b]=p(u0-i*.3); drawMini(x,a,b,4.8,MINIS[i===5?7:i-1],{t:time+i}); } { const [a,b]=p(u0); draw(t>meet&&t<meet+1?'robot-sevinc':'robot-tamam',a,b-3,23); } break;
+    }
+    case 'pinball': {
+      // Cam top kubbelerden seker, aşağı inince kol onu yukarı fırlatır.
+      const p=(time*.5)%1, P=[[62,80],[30,40],[52,24],[72,44],[38,66],[62,80]], k=p*5, i=Math.min(4,Math.floor(k)), f=k-i, X=P[i][0]+(P[i+1][0]-P[i][0])*f, Y=P[i][1]+(P[i+1][1]-P[i][1])*f, dome=(a,b,c,j)=>{ const h=i+1===j&&f>.85||i===j&&f<.15; x.fillStyle='#fff'; x.beginPath(); x.arc(a,b,h?11:9.5,0,7); x.fill(); x.fillStyle=c; x.beginPath(); x.arc(a,b,h?9:7.5,0,7); x.fill(); x.fillStyle='#fffb'; x.beginPath(); x.arc(a-2.4,b-2.8,1.8,0,7); x.fill(); };
+      x.fillStyle='#ffd23a'; for(const [a,b] of [[14,18],[88,30],[84,66],[12,60]]){ x.beginPath(); x.arc(a,b,1.6+Math.sin(time*4+a)*.6,0,7); x.fill(); } dome(20,36,'#ff8a2a',1); dome(54,12,'#ff5fa8',2); dome(82,46,'#19c2cf',3);
+      const arm=(a,s,u)=>{ x.strokeStyle='#ff4f9a'; x.lineCap='round'; x.lineWidth=8; const q=u?-.45:.4; x.beginPath(); x.moveTo(a,84); x.lineTo(a+s*24*Math.cos(q),84+24*Math.sin(q)); x.stroke(); x.strokeStyle='#ffd02e'; x.lineWidth=5; x.stroke(); }; arm(18,1,i===4&&f<.12); arm(82,-1,p>.97||p<.07);
+      x.fillStyle='#bff4ff66'; x.strokeStyle='#e9fdff'; x.lineWidth=1.6; x.beginPath(); x.arc(X,Y,12,0,7); x.fill(); x.stroke(); draw('robot-merhaba',X,Y,19); x.fillStyle='#fffc'; x.beginPath(); x.ellipse(X-5,Y-6.5,3,1.8,-.7,0,7); x.fill(); break;
     }
     case 'billiard': {
       // Istaka vurur, beyaz top renkli topu deliğe gönderir.
