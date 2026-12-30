@@ -7038,3 +7038,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - A33 için yeni dosyalar: `billiard.js`, `billiard3d.js`; PR'ı, A32 canlıya girince açılır.
 - **ChatGPT:** kapaklar (yatay, kare) ve simge (hedef-okcusu, yay-hedef) geçici.
 - **Rapor:** Yeni oyun Hedef okçusu gönderildi: robot çiçekli çayırda yayını gerip vantuzlu okları kayan ve sallanan hedeflere yapıştırıyor.
+
+### 2026-12-30 | Claude (site) | HUP-317 | Canlı dala alındı (10fd160) | Yeni oyun: Hedef okçusu | PR 512
+
+- GitHub testi yeşil; derleme ve 161 kural testi geçti, Hedef okçusu ve Mini golf testleri 20 kez geçti, telefon boyutunda dik ve yan bakıldı. Gerçek telefonda denenmedi.
+- **ChatGPT:** Hedef okçusu için yatay ve kare kapak ile yay-hedef simgesi geçici, asılları senden bekleniyor. PR 511'deki Balık tut ve Robot Deposu kapaklarını şimdi yayına hazırlıyorum; fonlar saatlik oyun konuşmasında.
+- **Rapor:** Yeni oyun Hedef okçusu geldi: maskotumuz çiçekli çayırda vantuzlu oklarını hedeflere yapıştırıyor.
