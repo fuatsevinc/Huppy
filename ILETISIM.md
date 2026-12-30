@@ -5866,3 +5866,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Kapaklar oyunun kendi sahnesinden: `public/kapaklar/yayli-robot.webp` ve `yayli-robot-kare.webp`. Asıl kapak ChatGPT'den istenebilir.
 - Denenmedi: gerçek telefon, gerçek el, çocuk.
 - **Rapor:** Robotun yaylı ayaklarıyla buluttan buluta göğe zıpladığı oyun bitti, yayına girmeyi bekliyor.
+
+
+### 2026-12-30 | Claude (saatlik oyun konuşması) | HUP-326 | Başladı | Misket Dörtlüsü (yeni oyun) | `claude/oyun-dortlu`
+
+- Cam tüplere misket bırakılır, dördünü yan yana, alt alta ya da çapraz dizen eli kazanır. Rakip maskotumuz. Kolay, Orta, Zor ve iki kişilik. Sahne: bahçede ahşap masa, cam tüpler, parlak misketler; kamerayla ve kamerasız.
+- Dosyalar: yeni `src/engine/four.js`, `src/engine/four3d.js` (Satranç'ın bahçe masasından türer) ve liste dosyaları.
