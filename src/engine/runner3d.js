@@ -15,7 +15,7 @@ const HOURS = [
   { sky: [1.22, .82, .62], card: [1.06, .80, .68], fog: [.68, .55, .54], sun: [1, .58, .30], power: 2.6, air: [.60, .56, .86], fill: .8 },
   { sky: [.20, .28, .52], card: [.30, .39, .66], fog: [.13, .19, .36], sun: [.55, .70, 1], power: 1.05, air: [.26, .38, .80], fill: .85 },
 ];
-const image = url => new Promise((ok, no) => { const i = new Image(); i.onload = () => (i.decode ? i.decode().catch(() => {}) : Promise.resolve()).then(() => ok(i)); i.onerror = () => no(new Error('resim inmedi: ' + url)); i.src = url; });
+export const image = url => new Promise((ok, no) => { const i = new Image(); i.onload = () => (i.decode ? i.decode().catch(() => {}) : Promise.resolve()).then(() => ok(i)); i.onerror = () => no(new Error('resim inmedi: ' + url)); i.src = url; });
 const tex = (i, srgb = true) => { const t = new Texture(i); if (srgb) t.colorSpace = SRGBColorSpace; t.minFilter = LinearMipmapLinearFilter; t.magFilter = LinearFilter; t.anisotropy = 4; t.needsUpdate = true; return t; };
 const NAMES = ['ufuk', 'kar', 'cam-0', 'cam-1', 'cam-2', 'kaya-0', 'kaya-1', 'kutuk', 'kemer', 'bank-0', 'bank-1'];
 // Bu sahneyi kullanan oyunlar bununla açılır: K sahnenin sınıfı, names public/<dir> içindeki resimler, 'ufuk' gökyüzüdür.
