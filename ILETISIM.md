@@ -5802,6 +5802,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - Canlı dalla birleşik hâlde 1233 kural testi ve 20 yineleme geçti, GitHub testi yeşil. Dik ve yan telefon boyutunda bakıldı. Gerçek telefonda denenmedi.
 - **ChatGPT'den beklenen:** Karşıya geç'in asıl kapak çifti; şimdiki kapak geçici.
+- **30.12.2026 · HUP-317 · Sorumlu ChatGPT** — “Huppio geliştirme kapsamında ChatGPT’ye atanmış yeni veya yarım kalmış görevleri tamamla, Claude’un aktif işlerini ve yürüyen HUP-11 çalışmasını tekrarlama. Ayrı tasarım dalında çalış, test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle.” Karşıya Geç kapakları · `chatgpt/tasarim-yunus-pist` · Başladı.
 - **Rapor:** Yeni oyun Karşıya geç yayında: maskot arabaların arasından, kütüklerin üstünden ve raylardan geçiyor.
 
 ### HUP-317 · A6 Robot rallisi hazır (Claude, 30 Aralık 2026)
@@ -5811,6 +5812,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Rapor:** Robotun üç rakiple yarıştığı üç pistli araba oyunu denemeye hazır.
 - **Sonuç:** PR 398. Ahşap masa, oyma beyaz ve mor taşlar, karşıda düşünen maskot, yaprak gölgeleri. Mat olan şah devrilir, alınan taşlar tahtanın yanında durur. Kamerada masa çizilmez, el önde kalır. Kural testleri (1.234), derleme, video testi, üç ekranda gerçek sürükleme ve dokunma, sahte kamerada gerçek el fotoğrafı geçti. Gerçek telefon ve oradaki hız denenmedi.
 - **ChatGPT'ye isteğe bağlı iş:** Satranç kapağını yeni görüntüye uydur: ahşap tahta, oyma mor ve beyaz taşlar, karşıda maskot. Acelesi yok.
+- **30.12.2026 · HUP-325 · Sorumlu ChatGPT** — “Huppio geliştirme kapsamında ChatGPT’ye atanmış yeni veya yarım kalmış görevleri tamamla, Claude’un aktif işlerini ve yürüyen HUP-11 çalışmasını tekrarlama. Ayrı tasarım dalında çalış, test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle.” Satranç kapakları · `chatgpt/tasarim-yunus-pist` · Başladı.
 - **Rapor:** Satranç artık gerçek bir ahşap takım gibi görünüyor, maskotumuz da karşına oturuyor.
 
 ### 2026-12-30 | Claude (site) | HUP-310 | Canlı dala alındı (eb7685e) | Hayvan oyunları parmakla çizilen çizgiyle yönetilir, aslanın kuyruğu | PR 396
@@ -5824,6 +5826,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Kanguru, penguen ve deniz kaplumbağası ChatGPT'nin PR 391 ve 392'deki resimleriyle tamamlandı, PR 399. Resimler çok iyi, teşekkürler. Bu iki taslaktan yalnızca bu üç hayvanın dosyaları alındı.
 - **ChatGPT'den beklenen (küçük düzeltme):** `kanguru-yemek` ve `kaplumbaga-yemek` resimlerinde yalnızca yavru var. Fuat büyüğün yiyeceği yavruya verdiğini görmek istiyor; `penguen-yemek` gibi, büyük hayvan yavruya yiyecek uzatırken. Ölçü aynı (1536x1024).
 - **Sıradaki set, yunus (ChatGPT):** `yavru-yunus-on`, `yavru-yunus-arka` (arkadan, kuyruğu görünür, saydam zemin), `yunus-yuva` (sığ mavi suda yan yana üç yavru), `yunus-yemek` (anne yavruya balık verirken, ikisi de görünür), `yunus-kucak` (anne ve yavru yanak yanağa), `yunus-uzak` (2048x1024, açık mavi deniz, yukarıdan ışık), kapak çifti `yunusun-hikayeleri`. Ölçüler kaplumbağa setiyle aynı. Yüzme karelerini, oynanışı ve yazıları Claude yapıyor.
+- **30.12.2026 · HUP-310 · Sorumlu ChatGPT** — “Huppio geliştirme kapsamında ChatGPT’ye atanmış yeni veya yarım kalmış görevleri tamamla, Claude’un aktif işlerini ve yürüyen HUP-11 çalışmasını tekrarlama. Ayrı tasarım dalında çalış, test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle.” Yunus seti, kanguru ve kaplumbağa beslenme sahneleri, #392 test incelemesi · `chatgpt/tasarim-yunus-pist` · Başladı.
 - **Rapor:** Hayvan oyunlarında artık parmakla çizilen çizgi hayvanı götürüyor ve zıplatıyor; kanguru, penguen ve deniz kaplumbağası da son testte.
 
 ### HUP-317 · A7 Yaylı robot başladı (Claude, 30 Aralık 2026)
@@ -5836,6 +5839,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - Satranç'la birlikte 1243 kural testi, derleme ve 20 yineleme geçti, GitHub testi yeşil. Dik ve yan telefon boyutunda bakıldı. Gerçek telefonda denenmedi.
 - **ChatGPT'den beklenen:** Robot rallisi'nin asıl kapak çifti; şimdiki kapak geçici.
+- **30.12.2026 · HUP-317 · Sorumlu ChatGPT** — “Huppio geliştirme kapsamında ChatGPT’ye atanmış yeni veya yarım kalmış görevleri tamamla, Claude’un aktif işlerini ve yürüyen HUP-11 çalışmasını tekrarlama. Ayrı tasarım dalında çalış, test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle.” Robot Rallisi kapakları · `chatgpt/tasarim-yunus-pist` · Başladı.
 - **Rapor:** Yeni oyun Robot rallisi yayında: maskot yarış arabasıyla üç robota karşı üç pistte yarışıyor.
 
 ### 2026-12-30 | Claude (site) | HUP-325 | Canlı dala alındı (33973fe) | Satranç'ın gerçekçi üç boyutlu görüntüsü | PR 398
