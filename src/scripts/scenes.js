@@ -26,6 +26,7 @@ import { drawBoard, drawPiece } from '../engine/checkers.js';
 import { drawMan } from '../engine/chess.js';
 import { drawMarble } from '../engine/four.js';
 import { drawTile } from '../engine/sudoku.js';
+import { drawBlock } from '../engine/blocks.js';
 import { drawTruck } from '../engine/depot.js';
 import { MINIS, drawMini } from '../engine/snake.js';
 import { drawCube } from '../engine/cubes.js';
@@ -71,6 +72,7 @@ export const scenes = {
   harvest: ['#f0a63c','#7c3a1a','elma limon üzüm karpuz hasat robot-sevinc robot-merhaba'],
   four: ['#6fb6e8','#2f7a45','robot-sevinc robot-merhaba'],
   sudoku: ['#7cc3d8','#2f7a45','elma limon uzum karpuz robot-sevinc robot-merhaba'],
+  blocks: ['#8fd0f7','#5f9a4a','robot-sevinc robot-merhaba'],
   deer: ['#f0b070','#7a4a24','yaban-geyik'],
   lion: ['#ffcf6b','#b06f1c','yaban-aslan'],
   elephant: ['#bfe3f2','#6f7f8c','yaban-fil'],
@@ -584,6 +586,13 @@ export function paint(ctx, id, time, target) {
       const c=time%6, turn=Math.sin(time*1.05), glide=c>2.2, w=Math.sin(time*8), key=glide?'kanat-duz':w>.45?'kanat-ust':w<-.45?'kanat-alt':'kanat-duz', fall=glide?Math.sin((c-2.2)/3.8*Math.PI):0;
       x.save(); x.translate(50-turn*7,30-fall*5); x.rotate(-turn*.12); const s=132+fall*16; x.drawImage(sprite('kus-vadi'),-s/2,-s*.42,s,s); x.restore();
       draw(key,50+turn*13,38+fall*4-(glide?0:w*2),64+fall*6,turn*.34); break;
+    }
+    case 'blocks': {
+      // Uzun blok boşluğa oturur, sıra çiçek açıp kalkar.
+      const t=time%4.6, s=7.4, X=c=>39+c*s, Y=r=>9+r*s, k=Math.min(1,Math.max(0,(t-.6)/.9)), e=k*k*(3-2*k), gone=Math.min(1,Math.max(0,(t-2)/.7));
+      x.beginPath(); x.roundRect(32.7,2.7,64.4,64.4,4); x.fillStyle='#54301a'; x.fill(); for(let i=0;i<64;i++){ x.fillStyle='#c99a5e'; x.fillRect(X(i%8)-3.4,Y(i>>3)-3.4,6.8,6.8); }
+      [[7,0,4],[7,1,4],[6,0,4],[7,5,1],[7,6,1],[7,7,1],[6,7,1],[2,0,2],[2,1,2],[3,1,2],[0,6,6],[0,7,6],[1,6,6],[1,7,6]].forEach(([r,c,k])=>drawBlock(x,X(c),Y(r),s,k)); [[5,0,0],[5,1,0],[5,2,3],[5,6,5],[5,7,5]].forEach(([r,c,k])=>{ if(gone<1) drawBlock(x,X(c),Y(r)-gone*9,s*(1-gone),k); });
+      if(gone<1) for(let c=0;c<3;c++) drawBlock(x,(10+c*s)+(X(3+c)-10-c*s)*e,(62)+(Y(5)-62)*e-Math.sin(e*3.14)*9-gone*9,s*(1-gone),6); draw(t>2?'robot-sevinc':'robot-merhaba',17,30-(t>2?Math.abs(Math.sin(t*7))*4:0),28); break;
     }
     case 'sudoku': {
       // Eksik iki taş sırayla yerine oturur.
