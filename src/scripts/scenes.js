@@ -96,6 +96,7 @@ export const scenes = {
   bee: ['#ffe89a','#c98a08','yaban-ari'],
   octopus: ['#f2a58c','#7a2a3a','yaban-ahtapot'],
   snake: ['#2fa58c','#17456f','robot-tamam robot-sevinc'],
+  escort: ['#8fd6ff','#e8324a','balonlu-robot'],
   park: ['#bfeaf7','#1b9fc0','sisme-parkur','robot-sevinc'],
   trial: ['#ffd9a0','#2a8f9c','dev-araba'],
   barrel: ['#7fc4a8','#2f6f4c','robot-sevinc'],
@@ -667,6 +668,13 @@ export function paint(ctx, id, time, target) {
       if(t<meet){ const [a,b]=p(k); drawMini(x,a,b-Math.abs(Math.sin(time*4))*2,5.4,MINIS[7],{t:time,wave:true}); }
       x.beginPath(); for(let i=0;i<=n*4;i++){ const [a,b]=p(u0-i*.075); i?x.lineTo(a,b):x.moveTo(a,b); } x.lineJoin='round'; x.strokeStyle='#1c1430'; x.lineWidth=3.4; x.stroke(); x.strokeStyle='#5ff4ff'; x.lineWidth=1.5; x.stroke();
       for(let i=n;i>0;i--){ const [a,b]=p(u0-i*.3); drawMini(x,a,b,4.8,MINIS[i===5?7:i-1],{t:time+i}); } { const [a,b]=p(u0); draw(t>meet&&t<meet+1?'robot-sevinc':'robot-tamam',a,b-3,23); } break;
+    }
+    case 'escort': {
+      // Yükselen balon, önünü açan kalkan ve yana savrulan toplar.
+      const g=x.createLinearGradient(0,0,0,100); g.addColorStop(0,'#4aa3ee'); g.addColorStop(1,'#d9f4ff'); x.fillStyle=g; x.fillRect(0,0,100,100); x.fillStyle='rgba(255,255,255,.8)';
+      for(let i=0;i<4;i++){ const y=(i*31+time*16)%130-15, q=i%2?82:16; x.beginPath(); x.ellipse(q,y,17,6,0,0,7); x.ellipse(q+6,y-5,9,6,0,0,7); x.fill(); }
+      const sx=50+13*Math.sin(time*2.2), up=(time*.55)%1; [['#ffab12',-1,.0],['#1fc386',1,.33],['#9a55ff',-1,.66]].forEach(([c,s,o])=>{ const p=(up+o)%1, out=Math.max(0,p-.32)*85; x.fillStyle=c; x.beginPath(); x.arc(50+s*(7+out),-8+p*62,6.5,0,7); x.fill(); x.fillStyle='rgba(255,255,255,.75)'; x.beginPath(); x.ellipse(50+s*(7+out),-8+p*62,2.4,6.5,p*6,0,7); x.fill(); });
+      draw('balonlu-robot',50+2*Math.sin(time*1.4),66,56,.05*Math.sin(time*1.6)); x.fillStyle='rgba(120,235,255,.4)'; x.strokeStyle='#ffd23a'; x.lineWidth=2.6; x.beginPath(); x.arc(sx,25,10,0,7); x.fill(); x.stroke(); break;
     }
     case 'park': {
       // Dönen kol, önünden kaçan robot ve deniz.

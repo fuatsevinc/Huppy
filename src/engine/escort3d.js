@@ -17,7 +17,7 @@ const HOLD = { t: [16, -4], k: [26, 38], a: [174, 174], w: [6, 6], e: [8, 8], le
 class Rise extends Coast {
   build() {
     super.build(); Object.assign(this.sun.shadow.camera, { left: -11, right: 11, top: 11, bottom: -11, near: 1, far: 80 }); this.sun.shadow.camera.updateProjectionMatrix(); this.man.root.scale.setScalar(TALLER / TALL); this.wheel3.visible = this.trailMesh.visible = false; for (const o of [...this.crabs, ...this.pads3, ...this.flags, this.crates, this.chips, ...this.spiky]) o.removeFromParent();
-    this.toys(); this.balloon(); this.guard3(); this.drift();
+    for (const o of this.near3) o.x += 9; this.toys(); this.balloon(); this.guard3(); this.drift();
   }
   // Oyuncaklar: her türün her rengi ayrı çizilir, desen küçük bir tuvaldedir.
   toys() {

@@ -14,7 +14,7 @@ export const OBJ = {
 };
 for (const o of Object.values(OBJ)) o.R = Math.max(...o.c.map(([x, y, r]) => Math.hypot(x, y) + r));
 const FLAT = ['robot-merhaba', 'robot-sevinc'];
-GAMES.push({ id: 'escort', icon: 'balonlu-robot', lives: 3, plain: true, ownEnd: true, load: root => import('./escort3d.js').then(m => m.open(root)).catch(async e => { await loadSprites(root, FLAT); throw e; }), art: ['pil'], modes: [{ id: 'klasik', stars: [40, 100, 200] }, { id: 'sure', how: 'escortRush', def: { lives: 0, time: 90 }, stars: [60, 100, 130] }, { id: 'sakin', how: 'escortCalm', def: { lives: 0, time: 90, calm: true }, stars: [30, 55, 75] }] });
+GAMES.push({ id: 'escort', icon: 'balonlu-robot', lives: 3, plain: true, ownEnd: true, load: root => import('./escort3d.js').then(m => m.open(root)).catch(async e => { await loadSprites(root, FLAT); throw e; }), art: ['pil'], modes: [{ id: 'klasik', stars: [40, 100, 200] }, { id: 'sure', how: 'escortRush', def: { lives: 0, time: 90 }, stars: [90, 120, 150] }, { id: 'sakin', how: 'escortCalm', def: { lives: 0, time: 90, calm: true }, stars: [40, 60, 75] }] });
 SPRITES.push('balonlu-robot', 'pil');
 // Kümeler: (r) => { h: boyu, list: [tür, x, y, açı, vx, vy, dönüş] }. r(i) 0 ile 1 arası sayı verir. hard: yalnızca ilerideki kümeler.
 export const SETS = {
@@ -80,7 +80,7 @@ Object.assign(Game.prototype, {
   },
 
   // ---- çizim: kamera balonla birlikte yükselir
-  escortPlace() { const { W, H } = this, s = Math.min(W / WIDE, H / 11.5), Q = this.escort_; return { s, x: W / 2, base: H * (H > W ? .66 : .64), cx: 0, cy: Q?.y ?? 0 }; },
+  escortPlace() { const { W, H } = this, s = Math.min(W / WIDE, H / 11.5), Q = this.escort_; return { s, x: W / 2, base: H * (H > W ? .66 : .59), cx: 0, cy: Q?.y ?? 0 }; },
   escortPoint(x, y) { const P = this.escortPlace(); return { x: P.x + (x - P.cx) * P.s, y: P.base - (y - P.cy) * P.s }; },
   escortDraw(x, dt = .016) {
     const Q = this.escort_ ||= this.escortStart(), { W, H } = this, art = this.view?.scene?.render?.({ Q, V: this.escortPlace(), W, H, t: this.clock, dt, end: this.ending > 0, calm: !!this.escortRules().calm }); this.deep_ = !!art; x.save(); if (art) { x.drawImage(art, 0, 0, W, H); if (!this.touch && this.view.frame) this.wildMirror(x); } else this.escortFlat(x, Q); x.restore();

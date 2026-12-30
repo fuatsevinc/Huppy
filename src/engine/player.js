@@ -117,6 +117,7 @@ import './dash.js';
 import './barrel.js';
 import './trial.js';
 import './park.js';
+import './escort.js';
 import './sling.js';
 import './balloons.js';
 import './rain.js';
