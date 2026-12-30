@@ -1,0 +1,35 @@
+name: Maskotun sesini topla
+# "Maskotun sesi" işinin ürettiği kayıtlardan denetimi geçenleri, işin çalıştığı çalışma dalına ekler. Canlı dala hiç yazmaz.
+# Çalıştırmak için bir çalışma dalında tools/ses/topla.txt içine o işin numarası yazılır.
+on:
+  push:
+    branches-ignore: [claude/project-thread-wfxere]
+    paths: ['tools/ses/topla.txt']
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: ses-topla-${{ github.ref }}
+jobs:
+  topla:
+    if: github.ref_type == 'branch' && github.ref_name != github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - id: is
+        run: |
+          no=$(tr -d '[:space:]' < tools/ses/topla.txt)
+          [[ "$no" =~ ^[0-9]+$ ]] && echo "no=$no" >> "$GITHUB_OUTPUT"
+      - uses: actions/download-artifact@v4
+        with: { pattern: 'ses-*', path: /tmp/kayit, run-id: "${{ steps.is.outputs.no }}", github-token: "${{ github.token }}" }
+      - run: python3 -I tools/ses/al.py /tmp/kayit | tee tools/ses/zayif.txt | tail -1
+      - env: { DAL: "${{ github.ref_name }}" }
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add public/ses tools/ses/zayif.txt
+          git diff --cached --quiet && exit 0
+          git commit -qm 'Maskotun ses kayıtları'
+          git pull -q --rebase origin "$DAL"
+          git push origin "HEAD:refs/heads/$DAL"

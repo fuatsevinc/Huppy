@@ -1,5 +1,5 @@
 name: Maskotun sesi
-# Oyunların okuduğu cümlelerden kaydı olmayanları on dilde üretir, dinleyip denetler ve paket olarak bırakır (depoya kendisi yazmaz).
+# Oyunların okuduğu cümlelerden kaydı olmayanları on dilde üretir, dinleyip denetler ve paket olarak bırakır; depoya ses-topla.yml ekler.
 # Çalıştırmak için bir çalışma dalında tools/ses/istek.txt değiştirilir. Ayrıntı: tools/ses/README.md
 on:
   push:

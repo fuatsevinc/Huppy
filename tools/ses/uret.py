@@ -45,7 +45,7 @@ def tidy(x, sr, longest=.42):
     """Baştaki ve sondaki sessizliği atar, içerideki uzun duraklamaları kısaltır."""
     on = loud(x, sr); i = np.flatnonzero(on); n = sr // 100
     if len(i) < 12: return None
-    x = x[max(0, i[0] - 3) * n:(i[-1] + 9) * n]; on = loud(x, sr); keep = np.ones(len(x), bool); c = 0
+    x = x[max(0, i[0] - 3) * n:(i[-1] + 13) * n]; on = loud(x, sr); keep = np.ones(len(x), bool); c = 0
     for k, v in enumerate(list(on) + [True]):
         if not v: c += 1; continue
         if c / 100 > longest and k > c: extra = c - int(longest * 100); mid = k - c // 2; a = (mid - extra // 2) * n; keep[a:a + extra * n] = False
@@ -68,7 +68,7 @@ def takes(text, lang, seed, say=None):
     word = is_word(text, lang) and not say; t = say or (words(int(text), lang) if text.isdigit() else text); t = re.sub(r'Huppio', {'tr': 'Huppiyo', 'ja': 'ハッピオ'}.get(lang, 'Huppio'), t); lead = word and seed % 4
     if word: t = t[0].upper() + t[1:] if lang != 'tr' or t[0] != 'i' else 'İ' + t[1:]
     end = '。' if lang == 'ja' else '.'; full = f'{LEAD[lang]} {t}{end}' if lead else t if re.search(r'[.!?。！？…]$', t) else t + end
-    x, sr = raw(full, lang, seed, .85 if word else 1); cuts = [tidy(c, sr) for c in (tails(x, sr) if lead else [x])]
+    x, sr = raw(full, lang, seed, .85 if word else (1, .88, .78)[(seed - 1) % 3])   # tutmayan cümle biraz yavaşlatılır; cuts = [tidy(c, sr) for c in (tails(x, sr) if lead else [x])]
     return [c for c in cuts if c is not None and len(c) > .2 * sr], sr, t
 def score(x, sr, t, lang, word):
     if x is None: return 0, ''
@@ -93,7 +93,7 @@ def main():
         # Üretim ve dinleme birlikte sürer: üretilenler sırayla dinlenir, geçmeyen yeniden söyletilir.
         with ThreadPoolExecutor(int(os.environ.get('SES_IS', 3))) as pool:
             for k, (q, (p, x, sr, h)) in enumerate(zip(todo, pool.map(lambda q: best(q['text'], lang, q.get('say')), todo))):
-                if x is not None: mp3(x, sr, f'{out}/{lang}/{q["name"]}.mp3')
+                if x is not None: mp3(x, sr, f'{out}/{lang}/{q["name"]}.mp3'); sf.write(f'{out}/{lang}/{q["name"]}.wav', x, sr) if os.environ.get('SES_WAV') else None
                 note.write(json.dumps(dict(name=q['name'], text=q['text'], p=round(p, 3), heard=h, dur=round(len(x) / sr, 2) if x is not None else 0), ensure_ascii=False) + '\n'); note.flush()
                 if k % 20 == 19: print(lang, k + 1, '/', len(todo), round(time.time() - t0), 'sn', flush=True)
 if __name__ == '__main__': main()
