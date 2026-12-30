@@ -6513,3 +6513,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Fuat kartta "Testler geçince yayınla" dedi (30 Aralık). Son sürümle birlikte 1404 kural testi ve derleme geçti; kart açma, puan birikmesi, bölüm geçme ve silme telefon boyutunda denendi. Kart açılmadan oyuncu kaydı yazılmıyor. Gerçek telefonda denenmedi.
 - PR 443'e not: `game.target` alanını artık player.js dolduruyor, birleştirirken puanın yanındaki hedefin bununla uyumu denetlenmeli.
 - **Rapor:** İsteyen oyuncu takma adla kart açıyor, puanları birikiyor, 26 oyunda on bölümlük hedefleri geçiyor.
+
+### 2026-12-30 | Claude (hesap konuşması) | HUP-335 | Yayında (c35ea8d2) | Oyuncu kartı, puan ve bölümler | PR 442
+
+- Fuat karttan onayladı. GitHub testlerinin hepsi geçti, kart sayfası ve oyun sayfasındaki bölümler huppio.com'da görüldü. Gerçek telefon ve hedeflerin zorluğu denenmedi.
+- **Rapor:** Oyuncu kartı, biriken puan ve 26 oyundaki bölüm hedefleri huppio.com'da yayında.
