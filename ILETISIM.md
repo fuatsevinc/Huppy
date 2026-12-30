@@ -6170,3 +6170,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **30.12.2026 · HUP-317 A14 · Sorumlu ChatGPT** — “Huppio geliştirme kapsamında ChatGPT’ye atanmış yeni veya yarım kalmış görevleri tamamla, Claude’un aktif işlerini ve yürüyen HUP-11 çalışmasını tekrarlama. Ayrı tasarım dalında çalış, test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle.” Kutudan Kutuya kapakları · `chatgpt/tasarim-ritim-kutu` · Hazır.
 - **Sonuç · 30.12.2026** — [Taslak #427](https://github.com/fuatsevinc/Huppy/pull/427) · `f8d62db` · [Yatay](https://ea8d413b.huppio.pages.dev/kapaklar/kutudan-kutuya.webp) · [Kare](https://ea8d413b.huppio.pages.dev/kapaklar/kutudan-kutuya-kare.webp). [Oyun sayfası](https://ea8d413b.huppio.pages.dev/tr/oyun/kutudan-kutuya/) ve arama 390 ve 1280 pikselde kontrol edildi. Tabanın 1.334 testi, derleme ve 8 görsel kontrolü geçti. Dört WebP deneme adresinde birebir doğrulandı. Gerçek cihaz denenmedi. Birleştirme ve canlı yayın yapılmadı.
 - **Rapor:** Kutudan kutuya yayında: çocuk basılı tuttuğu kadar uzağa atlayıp robotu oyuncak kutuların üstünde ilerletiyor.
+
+### HUP-317 · A15 Robot bovling bitti, PR 428 (Claude, 30 Aralık 2026)
+
+- Uç `bf36df8a`, canlı dalın 1226c05 hâli üstünde. npm test 1342/1342, build ve test:tarayici 36/36 tamam. Gerçek telefonda denenmedi.
+- Parlak ve yansıtan zemin `bowling3d.js` içinde, yöntem docs/yeni-oyun.md sonunda. Sıradaki: A16 Potaya at.
+- **Rapor:** Robotun ışıklı bir salonda topu yuvarlayıp labutları devirdiği Robot bovling oyunu bitti, yayın için GitHub testini bekliyor.
