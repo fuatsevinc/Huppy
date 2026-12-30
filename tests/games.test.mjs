@@ -2335,6 +2335,13 @@ test('gölgenin eşi: kamerada gölgenin üstüne gelince yerleşir, yanlışta 
 // --- Labirent Mimarı ---
 const architect = (mode, W = 1280, H = 720) => { const g = new Game('maze', W, H, null, { touch: true, mode }), t = new Touch(), step = (n = 1) => { for (let i = 0; i < n && !g.over; i++) g.update(1 / 60, t.hands(g, 1 / 60)); }; g.wait = 0; step(50); return { g, t, step }; };
 const turnTile = (s, i) => { const a = s.g.mazeAt(i); tap(s, a.x, a.y); s.step(3); };
+test('labirent mimarı: üç boyutlu bahçede dokunulan karo döner, sıralar birbirine karışmaz', () => {
+  // Sahne satırları basık gösterir: karolar geniş ama alçaktır.
+  const s = architect('kolay'), { g } = s, Q = g.maze_, n = Q.n; let seat = null; g.view = { scene: { seat(P) { seat = P; }, see: i => ({ x: 400 + i % n * 100, y: 200 + (i / n | 0) * 70, s: 100, r: 50, v: 35 }) } };
+  const i = free(n, Q.tiles, Q.side, 0).find(k => k >= n), was = Q.tiles.map(t => t.rot), a = g.mazeAt(i); assert.equal(seat.side, Q.side); assert.equal(seat.n, n);
+  // Karonun üst kenarına yakın dokunuş üstteki karoyu değil bu karoyu çevirir.
+  tap(s, a.x, a.y - 28); s.step(3); assert.deepEqual(Q.tiles.map((t, k) => t.rot !== was[k] ? k : -1).filter(k => k >= 0), [i]);
+});
 
 test('labirent mimarı: yeni tahtada yol hazır değildir, iki oyuncunun yolu yakın uzunluktadır, uzaklık doğru hesaplanır', t => {
   // Sabit tohum: labirentler her çalışmada aynıdır. Rastgeleyken 480 labirentte ortalama 27 takılma, yüzde bir olasılıkla 40'ı aşıyordu.
