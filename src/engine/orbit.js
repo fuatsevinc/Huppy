@@ -79,7 +79,7 @@ Object.assign(Game.prototype, {
   orbitDraw(x) {
     const Q = this.orbit_; if (!Q || this.over) return; const { U, W, H } = this, P = this.orbitPlace(), { S } = P, t = this.clock, cam = !this.touch, { q } = Q, plan = Q.phase === 'plan', at = p => this.orbitTo(p, P);
     const label = (s, X, Y, z, w, c = '#fff') => { x.font = `700 ${z}px ${FONT}`; const m = x.measureText(s).width || 1; if (m > w) x.font = `700 ${z * w / m}px ${FONT}`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.strokeStyle = INK; x.lineWidth = z * .22; x.strokeText(s, X, Y); x.fillStyle = c; x.fillText(s, X, Y); }, line = (pts, c, w, dash) => { if (pts.length < 2) return; x.beginPath(); pts.forEach((p, i) => { const a = at(p); i ? x.lineTo(a.x, a.y) : x.moveTo(a.x, a.y); }); x.setLineDash(dash || []); x.strokeStyle = c; x.lineWidth = w; x.stroke(); x.setLineDash([]); };
-    x.save(); x.lineCap = x.lineJoin = 'round'; if (cam) { x.fillStyle = '#120c3cb0'; x.fillRect(0, 0, W, H); } else space(x, W, H, t);
+    x.save(); x.lineCap = x.lineJoin = 'round'; if (cam) { x.fillStyle = '#120c3cb0'; x.fillRect(0, 0, W, H); } else if (!this.view?.fon) space(x, W, H, t);
     this.handsBehind?.(x);   // gerçek el uydunun ve gezegenin arkasında kalır
     if (this.mode.id === 'cember' && plan) line(q.path, '#ffffff66', U * .006, [U * .012, U * .02]); if (Q.phase === 'show') { line(q.path, INK, U * .02); line(q.path, '#3fe07a', U * .011); }
     for (const o of Q.old.slice(-2)) line(o, '#ff9fc070', U * .006); line(Q.trail, '#7fe9ff', U * .009);
