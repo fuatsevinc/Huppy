@@ -26,8 +26,8 @@ const GW = 562, GH = 1000, GX = (W - GW) / 2, GY = 20;
 async function play(t, f, k) {
   ground(t); const i = clamp(f - D.oyunBas, 0, D.kare - 1), g = await img(`/kare/${D.id}/${String(i + 1).padStart(4, '0')}.jpg`), s = GW / D.W;
   x.save(); x.translate(0, (1 - out(k)) * 60); x.fillStyle = '#fff'; box(GX - 7, GY - 7, GW + 14, GH + 14, 41); x.fill(); x.save(); box(GX, GY, GW, GH, 34); x.clip(); x.drawImage(g, GX, GY, GW, GH);
-  // Parmak: basılıyken belirir, kalkınca yavaşça söner.
-  let a = 0, p = null; for (let j = 0; j < 9; j++) { const q = D.parmak[i - j]; if (q) { p = D.parmak[i] || q; a = q[2] ? 1 : Math.max(a, 1 - j / 8); if (q[2]) { a = 1 - j / 9; break; } } } if (p && a > 0) hand(GX + p[0] * s, GY + p[1] * s, p[2], a); x.restore(); x.restore();
+  // Parmak: basmadan az önce belirir, kalktıktan sonra yavaşça söner; boşta beklerken görünmez.
+  let a = 0; const p = D.parmak[i] || D.parmak.slice(Math.max(0, i - 9), i).findLast(q => q); for (let j = -8; j < 10; j++) if (D.parmak[i - j]?.[2]) a = Math.max(a, j < 0 ? 1 + j / 9 : 1 - j / 10); if (p && a > 0) hand(GX + p[0] * s, GY + p[1] * s, p[2], a); x.restore(); x.restore();
   const say = D.soz.find(q => f >= q.a - 3 && f < q.b + 9), bx = 236, bw = 464, by = 1046, bh = 214; const n = say ? clamp((f - say.a + 3) / 6) * clamp((say.b + 9 - f) / 5) : 0;
   await bot('isaret', f, 122, 1148, 270, out(k)); x.save(); if (n > 0) { x.globalAlpha = n; x.fillStyle = '#fff'; box(bx, by, bw, bh, 34); x.fill(); x.beginPath(); x.moveTo(bx + 4, by + 84); x.lineTo(bx - 24, by + 112); x.lineTo(bx + 4, by + 126); x.fill(); text(say.t, bx + bw / 2, by + bh / 2 + 2, bw - 44, 500, 34, 5, '#1c1430', 1.2); } else { x.globalAlpha = clamp(k); text(D.ad, bx + bw / 2, by + bh / 2, bw - 20, 800, 52, 2, '#fff', 1.08); } x.restore();
 }

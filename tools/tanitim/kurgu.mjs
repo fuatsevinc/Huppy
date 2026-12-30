@@ -1,5 +1,5 @@
 // Tanıtım videosunu birleştirir: node tools/tanitim/kurgu.mjs <dil> <ham> <ses> <maskot> <çıktı> <oyun,oyun|hepsi> [aynı anda kaç]
-// ham: cek.mjs çıktısı. ses: her oyun için <oyun>/0.wav, 1.wav… (soz.mjs'deki cümleler sırasıyla). KARE=30,300 verilirse video yerine o kareleri yazar.
+// ham: cek.mjs çıktısı. ses: <oyun>-0.mp3, <oyun>-1.mp3… ve bütün oyunların ortak son cümlesi son.mp3 (soz.mjs --ses listesindeki adlar). KARE=30,300 verilirse video yerine o kareleri yazar.
 import { chromium } from 'playwright'; import { spawn, execFileSync } from 'node:child_process'; import { existsSync, readFileSync, mkdirSync, writeFileSync, mkdtempSync, rmSync, renameSync } from 'node:fs'; import { serve } from './sunucu.mjs'; import { lines, LINES } from './soz.mjs';
 const [, , LANG, RAW, VOICE, BOT, OUT, WHICH = 'hepsi', JOBS = 2] = process.argv, FPS = 30, ALL = 900, SR = 48000, L = lines(LANG), STILL = process.env.KARE?.split(',').map(Number);
 const pcm = f => { const b = execFileSync('ffmpeg', ['-v', 'error', '-i', f, '-ac', '1', '-ar', String(SR), '-f', 'f32le', '-'], { maxBuffer: 1 << 28 }); return new Float32Array(b.buffer.slice(b.byteOffset, b.byteOffset + b.length)); };
@@ -8,7 +8,7 @@ const trim = a => { const on = i => { let s = 0; for (let j = i; j < i + 480 && 
 // Açılış ve kapanışta çalan küçük ezgi, burada üretilir.
 function chime(mix, at, notes) { notes.forEach(([w, hz, g = 1]) => { const s = Math.round((at + w) * SR); for (let i = 0; i < SR * 1.4 && s + i < mix.length; i++) { const t = i / SR, v = (Math.sin(6.2832 * hz * t) + .35 * Math.sin(6.2832 * hz * 3.99 * t) * Math.exp(-t * 22)) * Math.exp(-t * 4.2) * Math.min(1, i / 90) * .075 * g; mix[s * 2 + i * 2] += v; mix[s * 2 + i * 2 + 1] += v; } }); }
 function plan(id) {
-  const q = L[id], info = JSON.parse(readFileSync(`${RAW}/${id}/bilgi.json`)), said = q.soz.map((t, i) => existsSync(`${VOICE}/${id}/${i}.wav`) ? { t, a: trim(pcm(`${VOICE}/${id}/${i}.wav`)) } : null); if (said.some(s => !s)) throw new Error('ses eksik'); if (info.n < 660) throw new Error('görüntü kısa: ' + info.n);
+  const q = L[id], info = JSON.parse(readFileSync(`${RAW}/${id}/bilgi.json`)), said = q.soz.map((t, i) => { const f = `${VOICE}/${i === q.soz.length - 1 ? 'son' : id + '-' + i}.mp3`; return existsSync(f) ? { t, a: trim(pcm(f)) } : null; }); if (said.some(s => !s)) throw new Error('ses eksik'); if (info.n < 660) throw new Error('görüntü kısa: ' + info.n);
   const dur = s => s.a.length / SR, first = said[0], last = said.at(-1), end = ALL / FPS - Math.max(3.7, dur(last) + .9), from = Math.max(.4 + dur(first) + .25, end - info.n / FPS + .05), S = Math.round(end * FPS), B = Math.round(from * FPS), put = [{ ...first, s: .4 }], mid = said.slice(1, -1); let t = from + .45;
   // Sığmayan cümle atlanır; hepsi sığıyorsa aralar açılır.
   const fit = []; let sum = 0; for (const m of mid) if (from + .45 + sum + dur(m) + fit.length * .35 < end - .3) { fit.push(m); sum += dur(m); } const gap = Math.min(2, (end - .3 - from - .45 - sum) / Math.max(1, fit.length)); for (const m of fit) { put.push({ ...m, s: t }); t += dur(m) + gap; } put.push({ ...last, s: end + .3 });

@@ -7,6 +7,6 @@ Yeni oyun ekleyince, `npm run build` sonrasında:
 1. `bash tools/tanitim/sec.sh <parça> <kaç parça>` kural testlerini dener, oyunu en iyi oynayan testi bulur. Sonra `node tools/tanitim/birlestir.mjs /tmp/secim-*.json` bunları `secim.json` içine yazar. Testi görüntüye uygun değilse `ek.js` içine kısa bir oynayış ekle.
 2. `node tools/tanitim/cek.mjs tr <ham> <oyun> 1` oyunun kendi görüntüsünü ve sesini çeker. Üç boyutlu oyun 8 dakika kadar sürer. Birkaç oyunu ayrı süreçlerde çek, hepsi tek tarayıcıda yavaşlar.
 3. `node tools/tanitim/maskot.mjs <maskot>` konuşan maskotun resimlerini bir kez çizer.
-4. `node tools/tanitim/soz.mjs tr <söz.json>` sözleri sitedeki yazılardan kurar. Her cümlenin sesi `<ses>/<oyun>/0.wav`, `1.wav`… olarak üretilir.
+4. `node tools/tanitim/soz.mjs tr <söz.json>` sözleri sitedeki yazılardan kurar. Sesleri `bash tools/ses/soyle.sh <ses kurulumu> <söz.json> <ses>/ tr` üretir (maskotun sesi, `tools/ses`).
 5. `node tools/tanitim/kurgu.mjs tr <ham> <ses> <maskot> <çıktı> <oyun>` videoyu birleştirir. `KARE=30,300` ile yalnızca o kareler yazılır, denetlemesi kolaydır.
 6. Videolar depoya konmaz. Yayındaki videolar `src/data/tanitim.js` içinde yazar; listede olmayan oyunda düğme yalnızca bağlantıyı paylaşır.

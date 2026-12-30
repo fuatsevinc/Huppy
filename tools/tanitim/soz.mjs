@@ -1,4 +1,4 @@
-// Maskotun söyleyeceği sözler: node tools/tanitim/soz.mjs <dil> <çıktı.json> . Oyunun sitedeki kendi yazılarından kurulur, yeni oyun için elle yazı gerekmez.
+// Maskotun söyleyeceği sözler: node tools/tanitim/soz.mjs <dil,dil> <çıktı.json> [oyun,oyun]. Oyunun sitedeki kendi yazılarından kurulur, yeni oyun için elle yazı gerekmez.
 import { writeFileSync } from 'node:fs'; import { catalog } from '../../src/data/catalog.js'; import { INFO } from '../../src/i18n/index.js';
 // ad, son: söylenen ilk ve son cümle. cagri, yol, ses: son karttaki yazılar. Sesin yapay zekâ ile üretildiğini yazmak ses modelinin lisansının şartıdır.
 export const LINES = {
@@ -20,4 +20,5 @@ export function lines(lang) {
   return Object.fromEntries(catalog(lang).map(g => { const say = s => !DULL[lang].test(s) && !/\d-\d|[()[\]]/.test(s) && s.length < 150, all = t => [...seg.segment(t)].map(s => s.segment.trim()).filter(Boolean), tell = [...all(g.about), ...g.steps.flatMap(all)].filter(say);
     return [g.id, { ad: g.name, slug: g.slug, renk: g.color, soz: [LINES[lang].ad.replace('{name}', g.name), g.how.replace(/[.。]$/, '') + stop, ...tell.slice(0, 5), LINES[lang].son] }]; }));
 }
-if (process.argv[1]?.endsWith('soz.mjs')) { const L = lines(process.argv[2]); writeFileSync(process.argv[3], JSON.stringify(L, null, 1)); console.log(Object.keys(L).length, 'oyun', Object.values(L).filter(l => l.soz.length < 4).map(l => l.ad).join(', ') || 'hepsinde en az dört cümle'); }
+// Çıktı, tools/ses/soyle.sh'nin okuduğu listedir: { tr: [{ name, text }] }. Son cümle bütün oyunlarda aynıdır, bir kez söylenir.
+if (process.argv[1]?.endsWith('soz.mjs')) { const [, , langs, file, only] = process.argv, o = {}; for (const l of langs.split(',')) { const L = lines(l), ids = only ? only.split(',') : Object.keys(L); o[l] = [{ name: 'son', text: LINES[l].son }, ...ids.flatMap(id => L[id].soz.slice(0, -1).map((text, i) => ({ name: `${id}-${i}`, text })))]; console.log(l, ids.length, 'oyun', o[l].length, 'cümle'); } writeFileSync(file, JSON.stringify(o)); }
