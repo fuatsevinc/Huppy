@@ -89,6 +89,7 @@ import '../engine/pour.js';
 import '../engine/vines.js';
 import '../engine/hoses.js';
 import '../engine/hogs.js';
+import '../engine/lantern.js';
 import '../engine/flight.js';
 import '../engine/crawl.js';
 import '../engine/wild.js';
@@ -248,6 +249,7 @@ const CONTENT = {
   vines: { slug: 'pil-salincagi', category: 'zihin', color: '#3f9a3a' },
   hoses: { slug: 'hortum-bahcesi', category: 'zihin', color: '#2f9e6a' },
   hogs: { slug: 'uykucu-kirpiler', category: 'zihin', color: '#c96a2b' },
+  lantern: { slug: 'harf-fenerleri', category: 'zihin', color: '#2f45a8' },
   depot: { slug: 'robot-deposu', category: 'zihin', color: '#a5652f' },
   chess: { slug: 'satranc', category: 'zihin', color: '#2d4f86' },
   checkers: { slug: 'dama', category: 'zihin', color: '#a5633a' },
