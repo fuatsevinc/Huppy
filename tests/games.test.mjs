@@ -49,6 +49,7 @@ import * as Meteor from '../src/engine/meteor.js';
 import * as Swing from '../src/engine/swing.js';
 import * as Jet from '../src/engine/jetpack.js';
 import * as Beat from '../src/engine/rhythm.js';
+import * as Leap from '../src/engine/leap.js';
 import { BIRDS, Land, project } from '../src/engine/flight.js';
 import { codeOf as depotCode, DEPOT, FIRST as FIRST_DEPOT, GOODS, newOrder as depotOrder } from '../src/engine/depot.js';
 import { keyOf as chessKey, legal as chessLegal, make as chessMake, robotMove as chessRobot, start as chessStart, verdict as chessEnd } from '../src/engine/chess-rules.js';
@@ -5282,4 +5283,34 @@ test('ritim zıplayışı: oyun duyulan müziğe uyar, müzik yoksa kendi vuruş
 test('ritim zıplayışı: ekran dönünce oyun sürer, on dilde yazıları vardır', async () => {
   const g = seeded(3, () => beatBot('klasik', 'dokun', { stop: g => g.t > 9 })), t = g.turned(720, 1280, {}); assert.equal(t.rhythm_.q, g.rhythm_.q); assert.equal(t.score, g.score);
   for (const l of LANGS) { const o = (await import(`../src/i18n/diller/${l}.js`)).default; assert.deepEqual(Object.keys(o.play.versions.rhythm), Object.keys(Beat.RULES), l); assert.ok(o.play.rhythmRush && o.play.rhythmCalm && o.play.touch.rhythm && o.games.rhythm); }
+});
+
+// Kutudan kutuya: yapay oyuncu sıradaki kutunun uzaklığı kadar basılı tutar; err birim olarak en çok sapması, by oynama biçimi.
+const leapBot = (mode, by = 'dokun', { W = 1280, H = 720, err = .15, idle = false, secs = 600, stop = () => false } = {}) => {
+  const g = new Game('leap', W, H, null, { touch: by !== 'el', mode }), t = new Touch(); g.wait = 0; let goal = null, rest = 0, was = false;
+  for (let i = 0; i < secs * 60 && !g.over && !stop(g); i++) {
+    const Q = g.leap_; if (Q && !idle) { if (goal === null) { if (!Q.fly && !Q.fall && !Q.back && ++rest > 18) { const n = Leap.spot(g.leapNext(Q), Q.t + .8 + Leap.FLY); goal = Math.hypot(n.x - Q.x, n.z - Q.z) + (Math.random() + Math.random() - 1) * err; rest = 0; } } else if (Q.power >= goal - Leap.RATE / 60 || Q.fly || Q.fall) goal = null; }
+    const on = goal !== null; if (by === 'el') { g.update(1 / 60, [fistHand(on, W, H)]); continue; } if (on !== was) { if (by === 'tuş') t.key(' ', on, g); else if (on) t.press(1, W / 2, H / 2); else t.release(1); was = on; } g.update(1 / 60, t.hands(g, 1 / 60));
+  }
+  return g;
+};
+test('kutudan kutuya: iyi oynayan yıldız alır, duranın oyunu biter', () => {
+  for (const s of [2, 5, 8]) { const g = seeded(s, () => leapBot('klasik', 'dokun', { err: .45, secs: 1200 })); assert.ok(g.over, 'kutular küçülür, oyun biter'); assert.ok(g.score >= g.stars[0], `${s}: ${g.score}`); const none = seeded(s, () => leapBot('klasik', 'dokun', { idle: true })); assert.ok(none.over, 'duranın da oyunu biter'); assert.equal(none.score, 0); }
+  for (const mode of ['sure', 'sakin']) { const g = seeded(4, () => leapBot(mode)), none = seeded(4, () => leapBot(mode, 'dokun', { idle: true })); assert.ok(g.over && g.score >= g.stars[0], `${mode}: ${g.score}`); assert.ok(none.over); assert.equal(none.score, 0); }
+});
+test('kutudan kutuya: elle, dokunarak ve tuşla, iki ekran yönünde oynanır', () => {
+  let s = 111; for (const by of ['el', 'dokun', 'tuş']) for (const [W, H] of [[1280, 720], [720, 1280]]) for (const mode of Object.keys(Leap.RULES)) { const g = seeded(s++, () => leapBot(mode, by, { W, H, secs: 40 })); assert.ok(g.score >= 12, `${mode} ${by} ${W}: ${g.score}`); for (const k of ['x', 'y', 'z', 'power']) assert.ok(Number.isFinite(g.leap_[k]), k); }
+});
+test('kutudan kutuya: her kutuya yetişilir, kutular üst üste gelmez', () => {
+  for (const mode of Object.keys(Leap.RULES)) seeded(9, () => { const g = new Game('leap', 1280, 720, null, { touch: true, mode }), Q = g.leapStart(), R = Leap.RULES[mode]; for (let i = 0; i < 300; i++) g.leapGrow(Q, R); Q.boxes.forEach((o, i) => { const n = Q.boxes[i + 1]; if (!n) return; const d = Math.hypot(n.x - o.x, n.z - o.z); assert.ok(d + (n.amp || 0) + (o.amp || 0) < Leap.FAR, `${mode} ${i}: ${d}`); assert.ok(d - (n.amp || 0) - (o.amp || 0) > (n.size + o.size) / 2, `${mode} ${i}: aralık`); assert.ok(!(n.amp && o.amp), 'iki kayan kutu yan yana gelmez'); }); });
+});
+test('kutudan kutuya: orta daha çok puan verir, hediye açılır, bekleyen düşer, düşen geri gelir', () => {
+  const make = (mode = 'klasik') => { const g = new Game('leap', 1280, 720, null, { touch: true, mode }); g.wait = 0; g.update(1 / 60, []); return g; }, run = (g, n, on = false) => { while (n--) { g.leapHold = on; g.update(1 / 60, []); } }, jump = (g, far) => { const Q = g.leap_; run(g, 2); while (Q.power < far - Leap.RATE / 120) run(g, 1, true); run(g, 45); }, gap = g => { const n = g.leapNext(g.leap_); return Math.hypot(n.x - g.leap_.x, n.z - g.leap_.z); };
+  const a = make('sakin'); jump(a, gap(a)); assert.equal(a.leap_.at, 1); assert.equal(a.score, 2, 'tam orta'); jump(a, gap(a)); assert.equal(a.score, 5, 'arka arkaya orta artar'); jump(a, gap(a) + .8); assert.equal(a.score, 6, 'kenar 1 puan');
+  const b = make('sakin'); jump(b, gap(b)); const s = b.score; b.leapHere(b.leap_).kind = 'hediye'; run(b, 120); assert.equal(b.score, s + 5); run(b, 200); assert.equal(b.score, s + 5, 'bir kez açılır');
+  const c = make(); run(c, 60 * 8); assert.equal(c.lives, 3); run(c, 90); assert.equal(c.lives, 2, 'çok beklenen kutu devrilir'); run(c, 120); assert.ok(!c.leap_.fall && c.leap_.y === 0, 'robot geri gelir'); const d = make('sakin'); for (let i = 0; i < 5; i++) { jump(d, 6); run(d, 150); } assert.ok(!d.over, 'sakin sürüm düşünce bitmez'); const e = make('sakin'); run(e, 60 * 20); assert.ok(!e.leap_.fall, 'sakin sürümde kutu devrilmez');
+});
+test('kutudan kutuya: ekran dönünce oyun sürer, on dilde yazıları vardır', async () => {
+  const g = seeded(3, () => leapBot('klasik', 'dokun', { stop: g => g.t > 9 })), t = g.turned(720, 1280, {}); assert.equal(t.leap_.at, g.leap_.at); assert.equal(t.score, g.score);
+  for (const l of LANGS) { const o = (await import(`../src/i18n/diller/${l}.js`)).default; assert.deepEqual(Object.keys(o.play.versions.leap), Object.keys(Leap.RULES), l); assert.ok(o.play.leapRush && o.play.leapCalm && o.play.touch.leap && o.games.leap); }
 });
