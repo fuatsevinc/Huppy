@@ -87,15 +87,19 @@ export const TUNES = {
   merak: tune({ bpm: 118, swing: .2, drum: 'şık', lead: 'marimba', bass: 'zıp' }, 'C Dm G C C Am Dm G F C F G F Em Dm G', [
     'e5 . . g5 . . e5 .', 'f5 . . a5 . f5 . .', 'd5 . . g5 . . b4 .', 'c5 . e5 . g5 . . .', 'e5 . . g5 . . c6 .', 'a5 . . e5 . c5 . .', 'd5 . f5 . a5 . f5 .', 'g5 . d5 . b4 . . .',
     'a5 . f5 . c5 . f5 .', 'g5 . e5 . c5 . . .', 'a5 . c6 . a5 . f5 .', 'g5 . b5 . d5 . . .', 'c6 . . a5 . . f5 .', 'b5 . . g5 . . e5 .', 'a5 . . f5 . . d5 .', 'g5 . a5 . b5 . . .']),
+  // Ritim: her vuruşta davul; ezginin vurgulu notaları vuruşun üstündedir. firm: efekt çalınca müzik kısılmaz, oyuncu vuruşu kaçırmasın.
+  ritim: tune({ bpm: 112, swing: 0, drum: 'koşu', lead: 'pulse', bass: 'koşu', firm: true }, 'Am G F C Am G F E F G Am C F G Am E', [
+    'a4 . e5 . a5 . e5 c5', 'g4 . d5 . g5 . d5 b4', 'f4 . c5 . f5 . e5 c5', 'g5 . e5 . c5 - . .', 'a4 . e5 . a5 . b5 c6', 'b5 . g5 . d5 . g5 .', 'a5 . f5 . c5 . f5 .', 'e5 . g#5 . b5 - . .',
+    'c6 . a5 a5 f5 . a5 .', 'd6 . b5 b5 g5 . b5 .', 'e6 . c6 . a5 . c6 e6', 'g5 . c6 . e6 - . .', 'f6 . c6 c6 a5 . c6 .', 'd6 . b5 b5 g5 . d6 .', 'c6 . e6 . a5 . e5 .', 'g#5 . b5 . e6 - . .']),
   sakin: tune({ bpm: 88, swing: 0, drum: '', lead: 'kutu', bass: '' }, 'C Em F C Am Dm G C', [
     'e5 . . g5 . . c6 .', 'b5 . . g5 . . . .', 'a5 . . f5 . . c5 .', 'e5 . . . g5 . . .', 'c6 . . a5 . . e5 .', 'f5 . . a5 . . . .', 'g5 . . d5 . . b4 .', 'c5 . . . . . . .']),
 };
 // Çocuğun dinlemesi ya da ritim tutması gereken oyunlarda müzik olmaz: çalgılar, renk hafızası, tel ve boya.
 const QUIET = new Set(['simon', 'free']), MOOD = {};
-for (const [t, ids] of Object.entries({ spor: 'runner kick keeper dodge fight hockey pong ball brick tug', neseli: 'four harvest depot snake timetrip syllables germs bridge lever statue weather catch pop slice mole aim rps row recycle', macera: 'jetpack swing meteor climber helix hopper racer strider hedge isles copter flight squirrel fox rabbit hedgehog bear wolf deer lion elephant kangaroo penguin turtle dolphin octopus eagle owl duck cat magnet graph sling rooms seek beam maze sea treasure compass route prism dig', sakin: 'cubes chess checkers eyes station typo story organs matter equation periodic orbit color foam slime trace shapes xray lamp' })) for (const id of ids.split(' ')) MOOD[id] = t;
+for (const [t, ids] of Object.entries({ ritim: 'rhythm', spor: 'runner kick keeper dodge fight hockey pong ball brick tug', neseli: 'four harvest depot snake timetrip syllables germs bridge lever statue weather catch pop slice mole aim rps row recycle', macera: 'jetpack swing meteor climber helix hopper racer strider hedge isles copter flight squirrel fox rabbit hedgehog bear wolf deer lion elephant kangaroo penguin turtle dolphin octopus eagle owl duck cat magnet graph sling rooms seek beam maze sea treasure compass route prism dig', sakin: 'cubes chess checkers eyes station typo story organs matter equation periodic orbit color foam slime trace shapes xray lamp' })) for (const id of ids.split(' ')) MOOD[id] = t;
 export const tuneOf = def => def.music || QUIET.has(def.id) ? null : MOOD[def.id] || 'merak';
 // Seviye arttıkça müzik biraz hızlanır, süreli oyunun son on saniyesinde koşturur.
-export const paceOf = g => 1 + .025 * ((g.level || 1) - 1) + (g.def.time && g.left > 0 && g.left <= 10 ? .12 : 0);
+export const paceOf = g => g.pace || 1 + .025 * ((g.level || 1) - 1) + (g.def.time && g.left > 0 && g.left <= 10 ? .12 : 0);
 
 const BED = .7, AHEAD = .3;
 Object.assign(Sound.prototype, {
@@ -105,7 +109,7 @@ Object.assign(Sound.prototype, {
     FX[name](kit(this, name === 'pop' ? .7 + k * .4 : k)); this.duck();
   },
   // Efekt çalarken müzik geri çekilir.
-  duck() { const g = this.bed?.duck.gain, t = this.ctx.currentTime; if (!g) return; g.cancelScheduledValues(t); g.setTargetAtTime(.5, t, .02); g.setTargetAtTime(1, t + .25, .2); },
+  duck() { const g = this.bed?.duck.gain, t = this.ctx.currentTime; if (!g || TUNES[this.tuneName]?.firm) return; g.cancelScheduledValues(t); g.setTargetAtTime(.5, t, .02); g.setTargetAtTime(1, t + .25, .2); },
   // Her karede çağrılır. name boşsa müzik yumuşakça susar. soft: mikrofon açıkken hoparlörden ikinci kez kaydedilmesin diye kısılır. pace: hız çarpanı.
   music(name, soft = false, pace = 1) {
     const c = this.ctx; if (c.state !== 'running') return; const t = c.currentTime;
@@ -115,6 +119,8 @@ Object.assign(Sound.prototype, {
     const S = TUNES[name], len = 30 / S.bpm / pace; if (B.at < t - .1) B.at = t + .05;   // kare atlanınca biriken notalar birden çalınmaz
     while (B.at < t + AHEAD) { this.bar(S, B.step++, B.at, len, B.fade); B.at += len; }
   },
+  // Şu an duyulan müziğin yeri, sekizlik olarak; müzik çalmıyorsa null. Vuruşa göre oynanan oyun kendini buna göre ayarlar.
+  heard(name, pace = 1) { const B = this.bed, c = this.ctx; return !B || this.tuneName !== name || c.state !== 'running' ? null : B.step - (B.at - c.currentTime + (c.outputLatency || c.baseLatency || 0)) / (30 / TUNES[name].bpm / pace); },
   // Dar darbe dalgası: eski oyun konsollarının parlak sesi.
   pulse() { if (this.wave) return this.wave; const n = 24, re = new Float32Array(n), im = new Float32Array(n); for (let i = 1; i < n; i++) re[i] = 2 / (i * Math.PI) * Math.sin(i * Math.PI * .25); return this.wave = this.ctx.createPeriodicWave(re, im); },
   // Parçanın bir sekizliği. Üç turda bir döner: önce yalın ezgi, sonra ikinci sesle, sonra ana bölümde ezgisiz; uzun oyunda bıktırmasın.
