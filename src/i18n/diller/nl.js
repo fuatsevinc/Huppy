@@ -55,7 +55,7 @@ export default {
     shareFail: 'Het deelscherm kon niet worden geopend, de video is gedownload. Je kunt hem in de app kiezen om te delen.', saved: 'Video gedownload. Je vindt hem in de map Downloads.', savedIos: 'Sta de download toe als de browser erom vraagt. De video komt in de map Downloads in de app Bestanden.', savePhotos: 'Bewaar in Foto’s', photosHint: 'Kies “Bewaar video” in het volgende scherm, dan komt de video in Foto’s.', savedApp: 'Video opgeslagen in de galerij.', shareHint: 'Tik op Delen. Daarna zie je WhatsApp, Instagram en de andere apps op je telefoon.', savedOpen: 'Video gedownload. {name} is geopend in een nieuw tabblad. Kies daar de video uit de map Downloads.',
     adBreak: 'Voorbeeld: hier komt de advertentie op volledig scherm tussen spelletjes', adGo: 'Verder',
     handShow: 'Laat je hand aan de camera zien', handWait: 'Laat je hand zien, het spel wacht', level: 'Level {n}', missed: 'Gemist', series: '{n} op rij!',
-    record: 'Nieuw record!', over: 'Spel afgelopen', toStar: 'Nog {p} tot ster {n}', allStars: 'Alle drie de sterren zijn van jou', longest: 'Langste reeks: {n}',
+    record: 'Nieuw record!', caught: 'Gevangen!', over: 'Spel afgelopen', toStar: 'Nog {p} tot ster {n}', allStars: 'Alle drie de sterren zijn van jou', longest: 'Langste reeks: {n}',
     notes: ['C', 'D', 'E', 'F', 'G', 'A', 'B'],
     // Kamerasız oynarken gösterilen kısa anlatım
     touch: {

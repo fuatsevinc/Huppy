@@ -82,3 +82,5 @@ Telli Hayvanlar oyununun uzun hayvanları da Blender ile üretilir: `python3 too
 - Sıra sıra ilerleyen, çok araçlı oyunlar için örnek `strider3d.js` (yol, dere, ray): zemin tek yüzeydir ve sıraların türünü küçük bir dokudan okur; araçlar, tren ve ağaçlar kameranın eğiminden çizilmiş resimlerdir. Resimler: `python3 tools/yol/yap.py [ad ...]`, çıktı `public/yol`; ölçüleri `olcu.json` dosyasından `strider3d.js` içindeki `SIZE` satırına geçirilir. Araçların boyası kırmızı çizilir, oyun istediği renge çevirir.
 - Resimlerdeki güneş soldan ve ileriden gelir (`SUN`). Sahnenin ışığı ve gölgeleri aynı yöne bakmalıdır.
 - Sahne ağır cihazda çözünürlüğünü ve gölgesini kendiliğinden düşürür.
+- Hedef: puanın altında sıradaki yıldızın puanı kendiliğinden yazar (`games.js` içinde `aimStar`). Kendi hedefini çizen oyun GAMES kaydına `goal: false` yazar. Sol üstte canların altı (`U * .25` yüksekliğine kadar) boş bırakılmalıdır.
+- Yakalanma sahnesi: `runner3d.js` içindeki Mountain sınıfından türeyen canlı oyun GAMES kaydına `ownEnd: true` yazarsa can bitince `caught3d.js` sahnesi kendi dünyasında oynar.

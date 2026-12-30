@@ -55,7 +55,7 @@ export default {
     shareFail: 'Das Teilen-Menü ließ sich nicht öffnen, das Video wurde gespeichert. Du kannst es in der App auswählen und teilen.', saved: 'Video gespeichert. Du findest es im Ordner Downloads.', savedIos: 'Wenn der Browser fragt, erlaube den Download. Das Video liegt dann in der App „Dateien“ im Ordner Downloads.', savePhotos: 'In Fotos sichern', photosHint: 'Wähle im nächsten Menü „Video sichern“, dann liegt das Video in „Fotos“.', savedApp: 'Video in der Galerie gespeichert.', shareHint: 'Tippe auf „Teilen“. Dann erscheinen WhatsApp, Instagram und die anderen Apps auf deinem Handy.', savedOpen: 'Video gespeichert. {name} ist in einem neuen Tab offen. Wähl dort das Video aus dem Ordner Downloads.',
     adBreak: 'Beispiel: Hier erscheint die ganzseitige Werbung zwischen den Spielen', adGo: 'Weiter',
     handShow: 'Zeig der Kamera deine Hand', handWait: 'Zeig deine Hand, das Spiel wartet', level: 'Level {n}', missed: 'Verpasst', series: '{n} in Folge!',
-    record: 'Neuer Rekord!', over: 'Spiel vorbei', toStar: 'Noch {p} bis Stern {n}', allStars: 'Alle drei Sterne gehören dir', longest: 'Längste Serie: {n}',
+    record: 'Neuer Rekord!', caught: 'Gefangen!', over: 'Spiel vorbei', toStar: 'Noch {p} bis Stern {n}', allStars: 'Alle drei Sterne gehören dir', longest: 'Längste Serie: {n}',
     notes: ['C', 'D', 'E', 'F', 'G', 'A', 'H'],
     // Kamerasız oynarken gösterilen kısa anlatım
     touch: {

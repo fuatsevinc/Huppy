@@ -55,7 +55,7 @@ export default {
     shareFail: '共有画面を開けなかったので、動画を保存しました。アプリの中から選んで共有できます。', saved: '動画を保存しました。ダウンロードフォルダにあります。', savedIos: 'ブラウザに聞かれたらダウンロードを許可してください。動画は「ファイル」アプリのダウンロードフォルダに入ります。', savePhotos: '写真に保存', photosHint: '次の画面で「ビデオを保存」を選ぶと、動画が「写真」に入ります。', savedApp: '動画をギャラリーに保存しました。', shareHint: '「共有」をタップすると、WhatsAppやInstagramなど、スマホに入っているアプリが表示されます。', savedOpen: '動画を保存しました。{name}を新しいタブで開きました。ダウンロードフォルダから動画を選んでください。',
     adBreak: '見本：ゲームの合間の全画面広告がここに表示されます', adGo: '続ける',
     handShow: 'カメラに手を見せてね', handWait: '手を見せてね。ゲームが待っているよ', level: 'レベル{n}', missed: 'ミス', series: '{n}回連続！',
-    record: '新記録！', over: 'ゲーム終了', toStar: '{n}つ目の星まであと{p}点', allStars: '星を3つ全部ゲット', longest: '最長連続：{n}',
+    record: '新記録！', caught: 'つかまった！', over: 'ゲーム終了', toStar: '{n}つ目の星まであと{p}点', allStars: '星を3つ全部ゲット', longest: '最長連続：{n}',
     notes: ['ド', 'レ', 'ミ', 'ファ', 'ソ', 'ラ', 'シ'],
     // Kamerasız oynarken gösterilen kısa anlatım
     touch: {

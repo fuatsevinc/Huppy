@@ -9,7 +9,7 @@ const clamp = (v, a, b) => Math.min(b, Math.max(a, v)), TAU = Math.PI * 2, STEP 
 export const BALL = .2, GOAL = { w: 2.6, h: 2.0, z: 9, post: .07, deep: 1.2 }, FLY = .66, RUN = .42, WALL = { z: 4.5, w: .30, h: 1.4 }, REACH = .40, FAR = 2.42, HIGH = 1.80, LOW = .22;   // GOAL.w: kalenin yarı eni, FLY: topun yolu, RUN: vuruş koşusu, REACH: kaleci elinin tuttuğu uzaklık, FAR HIGH LOW: hedefin gidebildiği yer
 export const RULES = { klasik: { lives: true, wall: 7 }, sure: { wall: 9 }, sakin: { calm: true, wall: 999 } };
 const FLAT = ['robot-merhaba', 'robot-sevinc'];
-GAMES.push({ id: 'penalty', icon: 'penaltici', lives: 3, plain: true, load: root => import('./penalty3d.js').then(m => m.open(root)).catch(async e => { await loadSprites(root, FLAT); throw e; }), modes: [{ id: 'klasik', stars: [15, 35, 70] }, { id: 'sure', how: 'penaltyRush', def: { lives: 0, time: 90 }, stars: [25, 50, 80] }, { id: 'sakin', how: 'penaltyCalm', def: { lives: 0, time: 90, calm: true }, stars: [25, 60, 90] }] });
+GAMES.push({ id: 'penalty', icon: 'penaltici', lives: 3, plain: true, ownEnd: true, load: root => import('./penalty3d.js').then(m => m.open(root)).catch(async e => { await loadSprites(root, FLAT); throw e; }), modes: [{ id: 'klasik', stars: [15, 35, 70] }, { id: 'sure', how: 'penaltyRush', def: { lives: 0, time: 90 }, stars: [25, 50, 80] }, { id: 'sakin', how: 'penaltyCalm', def: { lives: 0, time: 90, calm: true }, stars: [25, 60, 90] }] });
 SPRITES.push('penaltici');
 
 // n golden sonraki kaleci: tepki süresi, hızı, kale önünde ne kadar gezdiği.

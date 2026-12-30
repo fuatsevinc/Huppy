@@ -11,7 +11,7 @@ export const RULES = {
   sakin: { step: [1.4, .002, 1.7], wide: [1.5, .001, 1.3], move: .15, thin: 0, storm: 0, free: true },
 };
 const FLAT = ['robot-merhaba', 'robot-sevinc'];
-GAMES.push({ id: 'hopper', icon: 'yayli', lives: 3, plain: true, load: root => import('./hopper3d.js').then(m => m.open(root)).catch(async e => { await loadSprites(root, FLAT); throw e; }), art: ['pil'], modes: [{ id: 'klasik', stars: [40, 90, 160] }, { id: 'sure', how: 'hopperRush', def: { lives: 0, time: 75 }, stars: [50, 100, 150] }, { id: 'sakin', how: 'hopperCalm', def: { lives: 0, time: 75, calm: true }, stars: [50, 120, 200] }] });
+GAMES.push({ id: 'hopper', icon: 'yayli', lives: 3, plain: true, ownEnd: true, load: root => import('./hopper3d.js').then(m => m.open(root)).catch(async e => { await loadSprites(root, FLAT); throw e; }), art: ['pil'], modes: [{ id: 'klasik', stars: [40, 90, 160] }, { id: 'sure', how: 'hopperRush', def: { lives: 0, time: 75 }, stars: [50, 100, 150] }, { id: 'sakin', how: 'hopperCalm', def: { lives: 0, time: 75, calm: true }, stars: [50, 120, 200] }] });
 SPRITES.push('yayli', 'pil');
 // Bulutun o andaki yeri: kayanlar sağa sola gider.
 export const spot = (c, t) => c.amp ? c.x + Math.sin(t * c.v + c.at) * c.amp : c.x;

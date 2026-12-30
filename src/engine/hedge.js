@@ -14,7 +14,7 @@ export const RULES = { klasik: {}, pil: { free: true, loop: true }, sakin: { fre
 // Bulutların huyları: iz süren, önünü kesen, dalgın gezen, utangaç (yaklaşınca kaçan).
 export const MOODS = ['iz', 'on', 'dalgin', 'utangac'];
 const FLAT = ['robot-merhaba', 'robot-sevinc'];
-GAMES.push({ id: 'hedge', icon: 'simsir', lives: 3, plain: true, load: root => import('./hedge3d.js').then(m => m.open(root)).catch(async e => { await loadSprites(root, FLAT); throw e; }), art: ['pil'], modes: [{ id: 'klasik', stars: [60, 250, 600] }, { id: 'pil', how: 'hedgeHunt', def: { lives: 0, time: 90 }, stars: [70, 140, 230] }, { id: 'sakin', how: 'hedgeCalm', def: { lives: 0, calm: true }, stars: [100, 400, 750] }] });
+GAMES.push({ id: 'hedge', icon: 'simsir', lives: 3, plain: true, ownEnd: true, load: root => import('./hedge3d.js').then(m => m.open(root)).catch(async e => { await loadSprites(root, FLAT); throw e; }), art: ['pil'], modes: [{ id: 'klasik', stars: [60, 250, 600] }, { id: 'pil', how: 'hedgeHunt', def: { lives: 0, time: 90 }, stars: [70, 140, 230] }, { id: 'sakin', how: 'hedgeCalm', def: { lives: 0, calm: true }, stars: [100, 400, 750] }] });
 SPRITES.push('simsir', 'pil');
 
 // Labirent: sol yarı rastgele bir ağaç gibi açılır, sağ yarı onun aynasıdır; sonra çıkmaz yol kalmayana kadar çit kaldırılır. wall[z][x] true ise orada çit vardır.

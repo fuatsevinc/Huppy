@@ -9,7 +9,7 @@ export const RATE = 4.6, FAR = 6.4, FLY = .56, EXACT = .30, TIRED = 9, OPEN = 1.
 export const RULES = { klasik: { size: [2.3, .022, 1.25], gap: [2.9, 3.8, .035, 5.4], move: .3 }, sure: { size: [2.2, .012, 1.6], gap: [2.9, 4.0, .02, 4.9], move: .15, free: true }, sakin: { size: [2.6, 0, 2.6], gap: [3.1, 4.2, 0, 4.2], move: 0, free: true, calm: true } };
 export const KINDS = ['kup', 'kitap', 'davul', 'teneke', 'puf'], ROUND = { davul: true, teneke: true, puf: true }, DIR = [[1, 0], [0, -1]];
 const FLAT = ['robot-merhaba', 'robot-sevinc'];
-GAMES.push({ id: 'leap', icon: 'kutucu', lives: 3, plain: true, load: root => import('./leap3d.js').then(m => m.open(root)).catch(async e => { await loadSprites(root, FLAT); throw e; }), modes: [{ id: 'klasik', stars: [20, 60, 130] }, { id: 'sure', how: 'leapRush', def: { lives: 0, time: 90 }, stars: [40, 90, 150] }, { id: 'sakin', how: 'leapCalm', def: { lives: 0, time: 90, calm: true }, stars: [30, 70, 120] }] });
+GAMES.push({ id: 'leap', icon: 'kutucu', lives: 3, plain: true, ownEnd: true, load: root => import('./leap3d.js').then(m => m.open(root)).catch(async e => { await loadSprites(root, FLAT); throw e; }), modes: [{ id: 'klasik', stars: [20, 60, 130] }, { id: 'sure', how: 'leapRush', def: { lives: 0, time: 90 }, stars: [40, 90, 150] }, { id: 'sakin', how: 'leapCalm', def: { lives: 0, time: 90, calm: true }, stars: [30, 70, 120] }] });
 SPRITES.push('kutucu');
 // Kutunun t anındaki yeri: kayanlar yol boyunca ileri geri gider.
 export const spot = (o, t) => { const k = o.amp ? Math.sin(t * o.w + o.at) * o.amp : 0; return { x: o.x + DIR[o.dir][0] * k, z: o.z + DIR[o.dir][1] * k }; };
