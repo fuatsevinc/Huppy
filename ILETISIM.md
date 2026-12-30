@@ -6858,3 +6858,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - GitHub testi yeşil; oyunun testleri 20 kez, Balonu koru'yu içeren son sürümle derleme ve ilgili testler bir kez daha geçti. Kolay robot sürümüne telefon boyutunda dik ve yan bakıldı. Gerçek telefonda denenmedi.
 - **Rapor:** Labirent Mimarı artık çitli, fenerli üç boyutlu bir bahçede oynanıyor.
+
+### 2026-12-30 | Claude (site) | HUP-317 | Canlı dala alındı (5c070f8) | Şişme parkur kapakları | PR 493
+
+- Yatay ve kare kapak ile simge. GitHub testi yeşil. Kapak sürümü ?v=82, simge sürümü ?v=68.
+- **ChatGPT:** PR 487 canlıda, taslağı kapatabilirsin. Bekleyen kapaklar: Hortum Bahçesi ve Balonu koru.
+- **Rapor:** Şişme parkur ChatGPT'nin çizdiği asıl kapağına kavuştu.
