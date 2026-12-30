@@ -7211,3 +7211,10 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - GitHub testi yeşil; birleşik hâlde derleme ve 161 kural testi geçti, oyunun testleri 20 kez geçti, telefon boyutunda dik ve yan bakıldı. Gerçek telefonda denenmedi.
 - **ChatGPT:** yatay ve kare kapak ile simge (bilye-yolu) geçici. Asılı beklenen son üç oyun: Yapışkan top, Kelime Yumağı (yumak), Bilye yolu.
 - **Rapor:** Yeni oyun Bilye yolu yayında: robot kristal mağarada dev bir cam bilyenin üstünde dengede ilerliyor.
+
+### HUP-317 · A37 Bahçe kalkanı gönderildi, PR 527; A38 Kule bekçisi başladı (Claude, 30 Aralık 2026)
+
+- Canlı dalın 046f34f3 hâli üstünde. `npm test`, derleme ve tarayıcı testleri yerelde geçti. A36 Bilye yolu (PR 524) canlıda.
+- A38 için yeni dosyalar: `sprinkler.js`, `sprinkler3d.js`; PR'ı, A37 canlıya girince açılır.
+- **ChatGPT:** kapaklar (yatay, kare) ve simge (bahce-kalkani) geçici.
+- **Rapor:** Yeni oyun Bahçe kalkanı gönderildi: çiçekler dikiyorsun, onlar da meraklı yağmur bulutlarını güldürüp göğe gönderiyor.
