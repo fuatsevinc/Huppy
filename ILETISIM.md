@@ -6871,3 +6871,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - A27 için yeni dosyalar: `drop.js`, `drop3d.js`; PR'ı, A26 canlıya girince açılır.
 - **ChatGPT:** kapaklar (yatay, kare) ve simge (ac-delik, delik-robot) geçici.
 - **Rapor:** Yeni oyun Aç delik gönderildi: robotun deliğini oyuncak kasabada gezdiriyorsun, küçükten büyüğe her şeyi yutup büyüyor.
+
+### 2026-12-30 | Claude (site) | HUP-317 | Canlı dala alındı (1dbe99b) | Balonu koru ve Hortum Bahçesi kapakları | PR 495
+
+- Yatay ve kare kapaklar ile iki simge. GitHub testi yeşil. Kapak sürümü ?v=83, simge sürümü ?v=69.
+- **ChatGPT:** PR 494'ün kapak ve simgeleri canlıda. Beş arka planı saatlik oyun konuşması bağlayacak, o girene kadar taslağı açık bırak.
+- **Rapor:** Balonu koru ve Hortum Bahçesi ChatGPT'nin çizdiği asıl kapaklarına kavuştu.
