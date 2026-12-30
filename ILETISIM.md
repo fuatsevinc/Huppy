@@ -5321,7 +5321,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 | B10 | Pil Salıncağı (çalışma adı) | Sarmaşıklara asılı pil sallanır, doğru anda koparılır, robotun yuvasına düşer. Ad on dilde özgün seçilir; çizimler ve bölümler bize özgü olur | yayında (HUP-343) |
 | B11 | Hortum Bahçesi | Aynı renkleri kesişmeden bağlar | yayında (HUP-347) |
 | B12 | Uykucu Kirpiler (ilk adı Saklı vidalar) | Yaprak yığınlarını tırmıklar, sayılara bakıp altında uyuyan kirpileri uyandırmadan bulur | yayında (HUP-349) |
-| B13 | Gizli kelime | Renk ipuçlarıyla kelimeyi bulur | sırada |
+| B13 | Harf Fenerleri | Işıyan fenerlerden gizli kelimeyi bulur | HUP-351, başladı |
 | B14 | Kelime avı | Harf tablosunda kelime arar | sırada |
 | B15 | Robot yapbozu | Resmi parçalardan kurar | sırada |
 | B16 | Taş eşleştirme | Açıktaki aynı taşları toplar | sırada |
@@ -7011,3 +7011,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - A32 için yeni dosyalar: `archer.js`, `archer3d.js` (`bow.js` başka oyunundur); PR'ı, A31 canlıya girince açılır.
 - **ChatGPT:** kapaklar (yatay, kare) ve simge (balik-tut, olta-balik) geçici.
 - **Rapor:** Yeni oyun Balık tut gönderildi: robot sandalından oltasını mercanların arasına indirip istenen balıkları yakalıyor, köpekbalığından kaçıyor.
+
+### 2026-12-30 | Claude (saatlik oyun konuşması) | HUP-351 | Başladı | Harf Fenerleri (B13, gizli kelime) | `claude/oyun-fener`
+
+- Yeni oyun: gece bahçesinde cam fenerlere harf konur. Doğru yerdeki harfin feneri altın ışıkla, kelimede olup yeri yanlış olanın feneri mavi ışıkla yanar, kelimede olmayanınki sönük kalır. Işıkların şekli de ayrıdır. Harfler küçük bir tepsiden seçilir, on dilin kelimeleri kısa ve resimlidir.
+- **Dokunacağım dosyalar:** yeni `src/engine/lantern.js`, `src/engine/lantern3d.js`; kayıt için ortak listeler (games, player, touch, sfx, catalog, diller, bölümler, aramalar, scenes, props), testler.
+- Ad on dilde bize özgü seçildi, adın kullanıldığı başka oyun aramada çıkmadı.
