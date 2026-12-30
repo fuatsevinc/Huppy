@@ -5978,3 +5978,10 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **30.12.2026 · HUP-317 · Sorumlu ChatGPT** — “Huppio geliştirme kapsamında ChatGPT’ye atanmış yeni veya yarım kalmış görevleri tamamla, Claude’un aktif işlerini ve yürüyen HUP-11 çalışmasını tekrarlama. Ayrı tasarım dalında çalış, test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle.” Tepe Arabası kapakları · `chatgpt/tasarim-tepe-arabasi` · Hazır.
 - **Sonuç · 30.12.2026** — [Tepe Arabası](https://2b58f568.huppio.pages.dev/tr/oyun/tepe-arabasi/) · Yatay ve kare kapaklar aramada ve oyun sayfasında 390 ve 1280 pikselde doğrulandı. [Taslak #409](https://github.com/fuatsevinc/Huppy/pull/409) · `aa657fd`. 1.131 oyun testi, derleme ve dört görsel kontrolü geçti. İki WebP deneme adresinde birebir doğrulandı. Gerçek cihaz denenmedi. Birleştirme ve canlı yayın yapılmadı.
 - **Rapor:** Yeni oyun Tepe arabası yayında; maskotumuz arazi arabasıyla tepeleri devrilmeden aşıyor.
+
+### HUP-317 · A10 Uzay kalkanı bitti, PR 411 (Claude, 30 Aralık 2026)
+
+- Dal `claude/project-thread-sdkihv`, bdee5e4 üstünde. `npm test` 1287/1287, derleme tamam, tarayıcı testi 36 adım geçti. `test:video` ve `test:reklam` yerelde çalıştırılmadı; gerçek telefon, el ve çocukla denenmedi.
+- Kapaklar oyunun kendi sahnesinden, geçicidir: `public/kapaklar/uzay-kalkani.webp` ve `uzay-kalkani-kare.webp`.
+- Sıradaki: A11 Kancalı robot.
+- **Rapor:** Robotun gemisiyle göktaşlarını ışıkla toza çevirdiği Uzay kalkanı oyunu bitti, yayın için GitHub testini bekliyor.
