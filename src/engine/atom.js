@@ -59,7 +59,7 @@ Object.assign(Game.prototype, {
   // ---- çizim
   atomDraw(x) {
     const Q = this.atom_; if (!Q || this.over) return; const { U, W, H } = this, P = this.atomPlace(), { R } = P, t = this.clock, cam = !this.touch, won = Q.phase === 'won', easy = this.mode.id === 'kolay', txt = (s, X, Y, z, c, w = 0) => { x.font = `800 ${z}px ${FONT}`; let f = z; if (w) { const m = x.measureText(s).width || 1; if (m > w) x.font = `800 ${f = z * w / m}px ${FONT}`; } x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillStyle = c; x.fillText(s, X, Y); return f; };
-    x.save(); x.lineCap = x.lineJoin = 'round'; x.globalAlpha = cam ? .5 : 1; const g = x.createRadialGradient(P.x, P.y, 0, P.x, P.y, Math.max(W, H)); g.addColorStop(0, '#33277d'); g.addColorStop(1, '#110a30'); x.fillStyle = g; x.fillRect(0, 0, W, H); x.globalAlpha = 1;
+    x.save(); x.lineCap = x.lineJoin = 'round'; x.globalAlpha = cam ? .5 : 1; if (!this.view?.fon) { const g = x.createRadialGradient(P.x, P.y, 0, P.x, P.y, Math.max(W, H)); g.addColorStop(0, '#33277d'); g.addColorStop(1, '#110a30'); x.fillStyle = g; x.fillRect(0, 0, W, H); } x.globalAlpha = 1;
     this.handsBehind?.(x);   // kamerada gerçek el, parçacıkların arkasında
     // Kabuklar: dolu olan parlak çizilir.
     const n = { ...Q.have }; for (const f of Q.fly) if (f.i < n[f.k]) n[f.k] = f.i; let e = n.e; SHELLS.forEach((cap, s) => { if (s === 2 && Q.want.e < 11 && Q.have.e < 11) return; const full = e >= cap; e -= cap; x.beginPath(); x.arc(P.x, P.y, R * [.56, .77, .96][s], 0, TAU); x.strokeStyle = full ? '#8fe0ffcc' : '#ffffff55'; x.lineWidth = R * (full ? .02 : .012); if (!full) x.setLineDash([R * .05, R * .05]); x.stroke(); x.setLineDash([]); });
