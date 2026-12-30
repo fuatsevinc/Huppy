@@ -18,7 +18,7 @@ const dir = mkdtempSync(tmpdir() + '/sec-'), AT = `${OUT}-${part}.at`, SAVE = `$
 const save = () => { for (const id in best) best[id] = best[id].sort((a, b) => b.v - a.v).slice(0, 8); writeFileSync(SAVE, JSON.stringify(best)); };
 for (const file of FILES) {
   LIST = []; const f = `${dir}/${file}`; writeFileSync(f, await bundle(file)); await import(f); const L = LIST; let k = 0;
-  for (const [i, [name, fn]] of L.entries()) { if (EK && !name.startsWith('tanıtım')) continue; if (i % of != part) continue; if (++no < from) continue; writeFileSync(AT, String(no)); if (no % 8 === 0) save();
+  for (const [i, [name, fn]] of L.entries()) { if (EK && !name.startsWith('tanıtım')) continue; if (only && !only.split(',').some(o => String(fn).includes(o))) continue; if (i % of != part) continue; if (++no < from) continue; writeFileSync(AT, String(no)); if (no % 8 === 0) save();
     for (const pace of [0, 1]) for (const seed of [3]) {
       mon = []; made = 0; alt = 77; paceOn = pace; let q = seed * 7919; const old = Math.random; Math.random = () => (q = q * 48271 % 2147483647) / 2147483647; t0 = real();
       try { await fn(); } catch (e) { if (e !== __STOP && name.startsWith('tanıtım') && !pace) console.log(name, e.stack?.slice(0, 300)); } Math.random = old;

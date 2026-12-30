@@ -148,4 +148,6 @@
 "weather":{"file":"games.test.mjs","name":"hava nasıl: yanlışsız oynayan tam puan alır","pace":1,"seed":3,"n":0,"mode":"kolay"},
 "wolf":{"file":"yaban.test.mjs","name":"tanıtım: wolf","pace":0,"seed":3,"n":0,"mode":"1-1"},
 "words":{"file":"games.test.mjs","name":"kelime kur: harflere sırayla dokunarak sekiz kelime biter, tam puan ve üç yıldız","pace":0,"seed":3,"n":0,"mode":"golge"},
-"xray":{"file":"games.test.mjs","name":"röntgen merceği: kamerasız sürüklenen pencere açılır, çizgi aileyle bütün görevler yapılabilir","pace":1,"seed":3,"n":0,"mode":"gorev"}}
+"xray":{"file":"games.test.mjs","name":"röntgen merceği: kamerasız sürüklenen pencere açılır, çizgi aileyle bütün görevler yapılabilir","pace":1,"seed":3,"n":0,"mode":"gorev"},
+"barrel":{"file":"games.test.mjs","name":"varil kulesi: el, dokunuş ve tuşla, yatay ve dik ekranda oynanır; sayılar bozulmaz, listeler büyümez","pace":0,"seed":3,"n":19,"mode":"sure"},
+"vines":{"file":"games.test.mjs","name":"pil salıncağı: dört yolla da baştan sona oynanır, en yüksek puan alınır","pace":0,"seed":3,"n":0,"mode":"kolay"}}
