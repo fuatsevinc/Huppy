@@ -1,5 +1,5 @@
 # Karınca ve arı: yürüyen karınca, uçan arı, yavruları ve arının çiçekleri. Tüyler kos.py'deki gibi bir kez ekilir, her karede gövdeyle taşınır.
-# Kullanım: python3 bocek.py karinca|ari kos|yuru|on|arka klasör [kareler]   |   python3 bocek.py esya papatya|lavanta|polen|tohum|halka çıktı.png
+# Kullanım: python3 bocek.py karinca|ari|bocek|esekarisi kos|yuru|on|arka klasör [kareler]   |   python3 bocek.py esya papatya|lavanta|polen|tohum|halka çıktı.png
 import sys
 from pathlib import Path
 import kos
@@ -34,6 +34,8 @@ def rings(P, c, R):   # karın halka halka, arkası koyu kestane; halka araları
     c = kos.fade(c, (.050, .012, .008), g * np.clip(.35 + (y - .45) * 1.3, 0, .88)); s = np.clip((np.sin((y - .34) * 27) - .62) * 5, 0, 1) * g
     return kos.fade(c, (.50, .20, .085), s * .75)
 KINDS = {'karinca': dict(coat=(.30, .062, .028), legs=(.21, .040, .020), fur=.013, thick=.0012, gloss=.30, shade=1., count=26000, paint=rings),
+         'bocek': dict(coat=(.018, .040, .045), legs=(.012, .014, .016), belly=1.28, head=.94, fur=.012, thick=.0012, gloss=.18, shade=1., count=8000, foe=1, paint=lambda P, c, R: c * (1 + .5 * noise(P, 4) + .8 * np.clip(P[:, 2] - .7, 0, 1))[:, None]),
+         'esekarisi': dict(coat=(.72, .24, .018), fur=.018, thick=.0022, foe=1, shade=1., gloss=.4, paint=stripes),
          'ari': dict(coat=(.80, .44, .035), fur=.055, thick=.0034, paint=stripes)}
 def hide(r, ph):   # kabuk da tüyler gibi boyanır; karıncanınki parlaktır
     o = r.o; pose = r.form(o, ph); M = kos.moves(r.rest, pose); q = bpy.data.objects['govde']; n = len(q.data.vertices); v = np.empty(n * 3); q.data.vertices.foreach_get('co', v); v = v.reshape(-1, 3); w = kos.uncarry(M, kos.weights(pose, v), v); c, _, _ = kos.blend(r.rest, w); c = np.clip(o['paint'](w, c, None) * o.get('shade', .8), .002, .95)
@@ -51,27 +53,35 @@ def wings(ph, rest=False, tilt=.2, alpha=.30):   # her kanat bir çırpışta bi
                 mesh('kanat', A(V), F, None, m)
                 for q in (-.42, 0, .45):
                     pts = [root + d * L * u + e * wing(w, u) * q + n * .012 for u in (.02, .3, .6, .9)]; v, f, _ = surface(chain(pts, [.007, .006, .005, .003], (0, 0, 0), k=.002), .006); mesh('damar', v, f, None, vein)
+ANTS = ('karinca', 'bocek')
 def face(o, kind, z0=0):   # iri gözler, gülen ağız, pembe yanak
-    hd = o.get('head', 1); H = A([0, -.66 - .06 * (hd - 1), .84 + .16 * (hd - 1)]) if kind == 'karinca' else A([0, -.46, .88 + .06 * (hd - 1)]); R = (A([.255, .235, .235]) if kind == 'karinca' else A([.25, .22, .24])) * hd; on = lambda x, z, k=1.: H + A([x * R[0], -math.sqrt(max(.02, 1 - x * x - z * z)) * R[1] * k, z * R[2]])
+    hd = o.get('head', 1); H = A([0, -.66 - .06 * (hd - 1), .84 + .16 * (hd - 1)]) if kind in ANTS else A([0, -.46, .88 + .06 * (hd - 1)]); R = (A([.255, .235, .235]) if kind in ANTS else A([.25, .22, .24])) * hd; on = lambda x, z, k=1.: H + A([x * R[0], -math.sqrt(max(.02, 1 - x * x - z * z)) * R[1] * k, z * R[2]])
+    if o.get('foe'):   # avcı: kısık amber gözler, çatık kaş, kıskaç; korkutucu değil
+        for s in (1, -1):
+            c = on(.44 * s, .16, .93); r = .070 * hd; sphere(tuple(c), r, plain((.80, .42, .04), .1, Coat_Weight=1.), (1, .6, .85)); sphere(tuple(c + A([-.012 * s, -r * .45, 0])), r * .50, plain((.01, .008, .006), .05, Coat_Weight=1.), (.7, .4, 1.1))
+            brow = [on(.16 * s, .26, 1.09), on(.42 * s, .44, 1.09), on(.68 * s, .50, 1.06)]; v, f, _ = surface(chain(brow, [.022, .034, .020], (0, 0, 0), k=.01), .008); mesh('kas', v, f, None, plain((.012, .010, .010), .4))
+            jaw = [on(.34 * s, -.52, 1.0), on(.36 * s, -.72, 1.45), on(.06 * s, -.80, 1.75)]; v, f, _ = surface(chain(jaw, [.030, .024, .008], (0, 0, 0), k=.01), .008); mesh('kiskac', v, f, None, plain((.10, .045, .02), .3))
+        return
     for s in (1, -1):
         c = on(.40 * s, .10, .93); r = .088 * hd; sphere(tuple(c), r, plain((.90, .88, .84), .15, Coat_Weight=1.), (.86, .62, 1.12)); f = c + A([-.004 * s, -r * .40, -.004]); sphere(tuple(f), r * .70, plain((.055, .022, .008), .05, Coat_Weight=1.), (.86, .42, 1.12)); sphere(tuple(f + A([.016 * hd, -r * .25, .030 * hd])), r * .20, plain((1, 1, 1), .2, Emission_Color=(1, 1, 1, 1), Emission_Strength=1.5))
         ck = on(.66 * s, -.26, 1.0); sphere(tuple(ck), .050 * hd, plain((.75, .16, .10), .8, Alpha=.45), (1, .35, .8))
     pts = [on(x, -.36 - .12 * (1 - (x / .26) ** 2), 1.045) for x in np.linspace(-.26, .26, 9)]; v, f, _ = surface(chain(pts, [.010, .013, .014, .015, .015, .015, .014, .013, .010], (.10, .02, .015), k=.004), .006); mesh('agiz', v, f, None, plain((.10, .018, .014), .4))
 def draw(name, way, i=0, n=12):
     o = dict(KINDS[name]); young = way in ('on', 'arka'); front = way == 'on' or (name == 'ari' and way == 'yuru')
-    if young: o.update(head=1.42 if name == 'karinca' else 1.30, belly=.92)
+    if young: o.update(head=1.42 if name == 'karinca' else 1.30 if name == 'ari' else 1.12, belly=o.get('belly', .92))
     if way == 'yuru': o.update(gait=.6, head=1.10)
-    kos.body = ant if name == 'karinca' else bee; r = kos.Runner(o, o.get('count', 120000)); ph = i / n if way in ('kos', 'yuru') else None
+    kos.body = ant if name in ANTS else bee; r = kos.Runner(o, o.get('count', 120000)); ph = i / n if way in ('kos', 'yuru') else None
     if front: [bpy.data.objects.remove(q) for q in list(bpy.data.objects) if q.type == 'LIGHT']; sky((1, .95, .90), .85); sun((.55, .8, -.7), 3.4, (1, .93, .82), 8); sun((-.6, -.7, -.4), 2.2, (1, .86, .66), 12)
     else: kos.light()
     if young: stand = r.form; r.form = lambda q, p_=None: stand(q, None); r.frame(0.)
     else: r.frame(ph)
     hide(r, 0. if young else ph)
     if front: face(o, name)
-    if name == 'ari': wings(ph, rest=young, tilt=.75 if young or front else .2)
+    if name not in ANTS: wings(ph, rest=young, tilt=.75 if young or front else .2)
 def shot(name, way, path, i=0, n=12, size=360):
-    fresh(size, size, 44); draw(name, way, i, n); bug = name == 'ari'
-    if way == 'on': camera((1.7, -5.0, 1.75), (0, 0, .76 if bug else .70), 24)
+    fresh(size, size, 44); draw(name, way, i, n); bug = name not in ANTS
+    if way == 'on' and KINDS[name].get('foe'): camera((.9, -5.2, 1.5), (0, 0, .76 if bug else .66), 27)
+    elif way == 'on': camera((1.7, -5.0, 1.75), (0, 0, .76 if bug else .70), 24)
     elif way == 'arka': camera((-.9, 5.1, 2.1), (0, 0, .80 if bug else .68), 25)
     elif bug and way == 'yuru': camera((0, -5.2, 1.3), (0, 0, .92), 26)
     else: camera((0, 5.2, 2.35), (0, .05, .98 if bug else .62), 26 if bug else 23)

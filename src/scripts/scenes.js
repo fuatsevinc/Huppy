@@ -80,6 +80,8 @@ export const scenes = {
   owl: ['#8f93d8','#2c2f63','yaban-baykus'],
   duck: ['#9adfe0','#1f7a86','yaban-ordek'],
   cat: ['#ffd2a0','#b85a1c','yaban-kedi'],
+  ant: ['#d9ec9a','#a63a1c','yaban-karinca'],
+  bee: ['#ffe89a','#c98a08','yaban-ari'],
   octopus: ['#f2a58c','#7a2a3a','yaban-ahtapot'],
   snake: ['#2fa58c','#17456f','robot-tamam robot-sevinc'],
   meteor: ['#141238','#3a2f7a','uzay-gemisi'],
@@ -500,6 +502,16 @@ export function paint(ctx, id, time, target) {
       // Yavru kedi sallanır, yumak önünden yuvarlanıp geçer.
       const g=x.createLinearGradient(0,0,0,62); g.addColorStop(0,'#ffc58a'); g.addColorStop(.6,'#ffe6bd'); g.addColorStop(1,'#a9cf6a'); x.fillStyle=g; x.fillRect(0,0,100,62); oval('#8dbb52',50,66,74,16); for(const [X,Y,c] of [[8,50,'#f07fb0'],[17,55,'#fff'],[84,54,'#f07fb0'],[93,49,'#b98cf0']]) { line('#5d8f34',1.2,X,Y,X,Y+8); for(let i=0;i<5;i++) oval(c,X+Math.cos(i*1.257+time*.4)*2,Y+Math.sin(i*1.257+time*.4)*2,1.5,1.5); oval('#ffd84a',X,Y,1.1,1.1); }
       const v=(time*.28)%1, X=-10+v*120, hop=Math.abs(Math.sin(time*3))*2; draw('yaban-kedi',50+Math.sin(v*6.283)*3,34-hop,42,(v-.5)*.24); line('#168f8a',1,X-26,58,X,56); oval('#1fb0a8',X,53,5.4,5.4); x.strokeStyle='#0f7d78'; x.lineWidth=.8; for(let i=0;i<3;i++) { x.beginPath(); x.ellipse(X,53,5,1.9,v*18+i*1.05,0,7); x.stroke(); } break;
+    }
+    case 'ant': {
+      // Yavru karınca otların arasında yürür, yanından tohum taşıyan yaprak geçer.
+      const g=x.createLinearGradient(0,0,0,62); g.addColorStop(0,'#f6efb0'); g.addColorStop(.6,'#cfe58a'); g.addColorStop(1,'#6b9a3a'); x.fillStyle=g; x.fillRect(0,0,100,62); oval('#fff6c8',80,12,8,8); for(let i=0;i<9;i++) { const X=i*13-3, s=Math.sin(time*1.1+i)*2; x.fillStyle=i%2?'#8fbb4c':'#79a83e'; x.beginPath(); x.moveTo(X-3,62); x.quadraticCurveTo(X-1,38,X+s+4,18+i%3*7); x.quadraticCurveTo(X+4,40,X+4,62); x.fill(); } oval('#7a5230',50,66,78,14);
+      const v=(time*.22)%1; draw('yaban-karinca',46+Math.sin(time*.9)*7,33-Math.abs(Math.sin(time*5))*1.1,42,Math.sin(time*5)*.03); for(let i=0;i<3;i++) { const X=112-((v+i/3)%1)*124; oval('#5f8f1e',X,56,4.2,2.4); oval('#a9cf4a',X-.6,55.4,3.2,1.5); } break;
+    }
+    case 'bee': {
+      // Yavru arı çiçeklerin üstünde süzülür, arkasında uçuş çizgisi kalır.
+      const g=x.createLinearGradient(0,0,0,62); g.addColorStop(0,'#bfe6ff'); g.addColorStop(.62,'#fff3c4'); g.addColorStop(1,'#a9cf6a'); x.fillStyle=g; x.fillRect(0,0,100,62); oval('#8dbb52',50,66,74,15); for(const [X,Y,c] of [[8,48,'#b98cf0'],[20,53,'#fff'],[34,56,'#f07fb0'],[68,56,'#fff'],[82,52,'#b98cf0'],[94,47,'#f07fb0']]) { const s=Math.sin(time*1.3+X)*1; line('#5d8f34',1.2,X,62,X+s,Y); for(let i=0;i<6;i++) oval(c,X+s+Math.cos(i*1.047)*2.7,Y+Math.sin(i*1.047)*2.7,1.8,1.8); oval('#ffc93a',X+s,Y,1.6,1.6); }
+      const at=q=>[50+Math.sin(q*.9)*15,27+Math.sin(q*1.8)*5]; for(let i=1;i<9;i++) { const p=at(time-i*.16); x.globalAlpha=.5-i*.05; oval('#c98a08',p[0],p[1]+9,.7,.7); } x.globalAlpha=1; const p=at(time); draw('yaban-ari',p[0],p[1]+Math.sin(time*14)*.5,40,Math.cos(time*.9)*.12); break;
     }
     case 'owl': {
       // Baykuş dolunayın önünde sessizce süzülür, yıldızlar göz kırpar.
