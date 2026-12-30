@@ -5872,3 +5872,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - Cam tüplere misket bırakılır, dördünü yan yana, alt alta ya da çapraz dizen eli kazanır. Rakip maskotumuz. Kolay, Orta, Zor ve iki kişilik. Sahne: bahçede ahşap masa, cam tüpler, parlak misketler; kamerayla ve kamerasız.
 - Dosyalar: yeni `src/engine/four.js`, `src/engine/four3d.js` (Satranç'ın bahçe masasından türer) ve liste dosyaları.
+
+### HUP-317 · A8 Sarmal kule başladı (Claude, 30 Aralık 2026)
+
+- Dal: `claude/project-thread-sdkihv` (A7 Yaylı robot, PR 400, yayına girince gönderilecek). Yeni dosyalar: `src/engine/helix.js`, `src/engine/helix3d.js`, `public/sarmal/`, `tools/sarmal/`; ayrıca oyun listesi, on dil dosyası, testler. Kimlik `helix`.
+- Oyuncu kuleyi döndürür, zıplayan maskot katlardaki boşluklardan aşağı iner. Kızgın dilimlere basılmaz, üç kat art arda geçilince sıradaki kat kırılır.
+- **Rapor:** Robotun dönen bir kulenin boşluklarından aşağı indiği oyuna başlandı.
