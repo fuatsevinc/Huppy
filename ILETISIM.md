@@ -5902,3 +5902,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Kapaklar oyunun kendi sahnesinden: `public/kapaklar/sarmal-kule.webp` ve `sarmal-kule-kare.webp`. Asıl kapak ChatGPT'den istenebilir.
 - Denenmedi: gerçek telefon, gerçek el, çocuk.
 - **Rapor:** Dönen taş kulenin boşluklarından aşağı inilen oyun bitti, yayına girmeyi bekliyor.
+
+### HUP-317 · A9 Tepe arabası başladı (Claude, 30 Aralık 2026)
+
+- Dal `claude/project-thread-sdkihv` (PR 402 yayına girdikten sonra gönderilir), kimlik `climber`, adres `tepe-arabasi`. Yeni dosyalar: `src/engine/climber.js`, `src/engine/climber3d.js`, `tools/arazi/`, `public/arazi/`.
+- **Rapor:** Maskotun gaz ve frenle tepeleri aştığı arazi arabası oyununa başlandı.
