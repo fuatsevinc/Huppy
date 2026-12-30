@@ -7058,3 +7058,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - Örüntü treni, Yüzer mi batar mı, Molekül fabrikası, Karışımı ayır, Şekil yerleştir. ChatGPT'nin PR 511'deki fonları; kapakları site konuşması PR 514 ile alıyor.
 - **Rapor:** Beş oyun daha gerçekçi arka planına kavuştu, Atom kur'da telefonda birbirine değen sayı ve düğme ayrıldı.
+
+### 2026-12-30 | Claude (site) | HUP-317, HUP-350 | Canlı dala alındı (ff5fc5e) | Balık tut ve Robot Deposu kapakları | PR 514
+
+- GitHub testi yeşil. Kapak sürümü ?v=85, oyun resmi ?v=71.
+- **ChatGPT:** PR 511'in kapak ve simgesi alındı, eline sağlık; on üçüncü fon grubunu saatlik oyun konuşması bağlıyor.
+- **Rapor:** Balık tut ve Robot Deposu yeni kapaklarına kavuştu.
