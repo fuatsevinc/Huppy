@@ -13,9 +13,9 @@ export const ORGANS = [
 ];
 // tag: mercekteki organın adı hemen yazılır mı. clue: ad yerine görevi sorulur.
 export const RULES = { kolay: { tag: true, clue: false }, orta: { tag: false, clue: false }, zor: { tag: false, clue: true } };
-export const ROUNDS = ORGANS.length, HOLD = 1.1;
-const ORDER = ['akciger', 'karaciger', 'bagirsak', 'mide', 'kalp', 'beyin'], TOP = 1.3, LOW = 2.9, LOOK = { skin: '#e9b083', hair: '#4a2a1a', shirt: '#2f9be0' };
-GAMES.push({ id: 'organs', icon: 'organ', art: ['robot-dusun', 'robot-sevinc'], family: true, behind: true, modes: Object.keys(RULES).map(id => ({ id, stars: [8, 12, 16] })) });
+export const ROUNDS = ORGANS.length, HOLD = 1.1, ZOOM = 1.25;   // ZOOM: üç boyutlu mercek ortasına göre büyütür, ortadaki organ yerinde kalır
+const ORDER = ['akciger', 'karaciger', 'bagirsak', 'mide', 'kalp', 'beyin'], TOP = 1.5, LOW = 2.9, LOOK = { skin: '#e9b083', hair: '#4a2a1a', shirt: '#2f9be0' };
+GAMES.push({ id: 'organs', icon: 'organ', load: root => import('./organs3d.js').then(m => m.open(root)), art: ['robot-dusun', 'robot-sevinc'], family: true, behind: true, modes: Object.keys(RULES).map(id => ({ id, stars: [8, 12, 16] })) });
 SPRITES.push('organ');
 
 Object.assign(Game.prototype, {
@@ -28,7 +28,7 @@ Object.assign(Game.prototype, {
   // Gövdenin yeri: x, y çenenin altı; h birim; k aşağıya doğru sıkışma; side kişinin solu ekranda hangi yanda.
   organsBody() { const Q = this.organs_; return Q?.face && Q.own ? { ...Q.face, side: -1, own: true } : { ...this.organsPlace().body, k: 1, side: 1, own: false }; },
   organsAt([u, v]) { const b = this.organsBody(); return { x: b.x + u * b.side * b.h, y: b.y + v * b.h * (v > 0 ? b.k : 1) }; },
-  organsLens() { return clamp(this.organsBody().h * .72, this.U * .105, this.U * .2); },
+  organsLens() { return clamp(this.organsBody().h * .92, this.U * .125, this.U * .23); },
   organsFace(dt) {
     const Q = this.organs_; if (this.touch) return; const f = (this.faces || []).map(f => readFace(f.p)).sort((a, b) => b.h - a.h)[0]; if (!f) { if (Q.face && (Q.face.gone += dt) > 1) { Q.face = null; Q.own = false; } return; }
     const k = Math.min(1, (this.organsPlace().low - f.chin.y) / (LOW * f.h)), e = Q.face ? 1 - Math.exp(-dt * 14) : 1, o = Q.face || {}; Q.face = { x: mix(o.x ?? f.chin.x, f.chin.x, e), y: mix(o.y ?? f.chin.y, f.chin.y, e), h: mix(o.h ?? f.h, f.h, e), k: mix(o.k ?? k, k, e), gone: 0 };
@@ -51,18 +51,18 @@ Object.assign(Game.prototype, {
   organsWord() { const Q = this.organs_, w = T.organsWords; return Q.phase === 'won' ? w[Q.n === 3 ? 1 : 2] : Q.no < 2.2 ? w[3] : Q.face && !Q.own && Q.t % 6 > 3 ? w[4] : w[0]; },
 
   // ---- çizim
-  organsDraw(x) {
-    const Q = this.organs_; if (!Q || this.over) return; const { U, W, H } = this, P = this.organsPlace(), r = RULES[this.mode.id], t = this.clock, cam = !this.touch, B = this.organsBody(), won = Q.phase === 'won';
+  organsDraw(x, dt = 0) {
+    const Q = this.organs_; if (!Q || this.over) return; const { U, W, H } = this, P = this.organsPlace(), r = RULES[this.mode.id], t = this.clock, cam = !this.touch, B = this.organsBody(), won = Q.phase === 'won', S = this.view?.scene?.parts ? this.view.scene : null, spot = i => this.organsAt(ORGANS[i].c || ORGANS[i].at[0]), deep = o => S.render({ B, at: spot, W, H, t, dt, ...o });
     const txt = (str, X, Y, z, c, max = 0, line = 0) => { x.font = `800 ${z}px ${FONT}`; if (max) { const m = x.measureText(str).width || 1; if (m > max) x.font = `800 ${z * max / m}px ${FONT}`; } x.textAlign = 'center'; x.textBaseline = 'middle'; if (line) { x.strokeStyle = INK; x.lineWidth = z * line; x.strokeText(str, X, Y); } x.fillStyle = c; x.fillText(str, X, Y); };
-    x.save(); x.lineCap = x.lineJoin = 'round'; if (!cam) { const g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#8e6bff'); g.addColorStop(1, '#3a2391'); x.fillStyle = g; x.fillRect(0, 0, W, H); }
+    x.save(); x.lineCap = x.lineJoin = 'round'; if (!cam && !this.view?.fon) { const g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#8e6bff'); g.addColorStop(1, '#3a2391'); x.fillStyle = g; x.fillRect(0, 0, W, H); }
     this.handsBehind?.(x);   // gerçek el merceğin arkasında kalır
-    if (!B.own) drawChild(x, B, readFace(faceAt(B.x, B.y - B.h * .5, B.h, { open: won ? .12 : 0, shut: t % 4 > 3.85 })), H);
+    if (!B.own && S?.child?.naturalWidth) photoChild(x, S.child, B, H, t); else if (!B.own) drawChild(x, B, readFace(faceAt(B.x, B.y - B.h * .5, B.h, { open: won ? .12 : 0, shut: t % 4 > 3.85 })), H);
     const one = (i, big = 1) => { const o = ORGANS[i], p = this.organsAt(o.c || o.at[0]); drawOrgan(x, o.id, p.x, p.y, o.s * B.h * big, t, B.side); };
     // Bulunan organ gövdenin önünde büyüyüp durur. İpucu: yeri sarı yanıp söner.
-    if (won) one(Q.goal, 1.5 + .07 * Math.sin(t * 5)); else if (this.organsHint()) for (const a of ORGANS[Q.goal].at) { const p = this.organsAt(a); x.beginPath(); x.arc(p.x, p.y, B.h * (.2 + .04 * Math.sin(t * 7)), 0, TAU); x.strokeStyle = INK; x.lineWidth = U * .014; x.stroke(); x.strokeStyle = '#ffe14d'; x.lineWidth = U * .008; x.stroke(); }
+    if (won && S) { const p = spot(Q.goal), z = B.h * .95, g = x.createRadialGradient(p.x, p.y, 0, p.x, p.y, z); g.addColorStop(0, '#fff6d8e8'); g.addColorStop(.45, '#ffe9a890'); g.addColorStop(1, '#ffe9a800'); x.fillStyle = g; x.fillRect(p.x - z, p.y - z, z * 2, z * 2); x.drawImage(deep({ only: Q.goal }), 0, 0, W, H); } else if (won) one(Q.goal, 1.5 + .07 * Math.sin(t * 5)); else if (this.organsHint()) for (const a of ORGANS[Q.goal].at) { const p = this.organsAt(a); x.beginPath(); x.arc(p.x, p.y, B.h * (.2 + .04 * Math.sin(t * 7)), 0, TAU); x.strokeStyle = INK; x.lineWidth = U * .014; x.stroke(); x.strokeStyle = '#ffe14d'; x.lineWidth = U * .008; x.stroke(); }
     if (Q.lens && !won) {
-      const l = Q.lens, R = this.organsLens(); x.save(); x.beginPath(); x.arc(l.x, l.y, R, 0, TAU); x.fillStyle = '#fff0e2'; x.fill(); x.clip(); inside(x, B); for (const id of ORDER) one(ORGANS.findIndex(o => o.id === id)); x.restore();
-      x.beginPath(); x.moveTo(l.x + R * .74, l.y + R * .74); x.lineTo(l.x + R * 1.35, l.y + R * 1.35); for (const [c, w] of [[INK, .24], ['#3a7bff', .15]]) { x.strokeStyle = c; x.lineWidth = R * w; x.stroke(); } for (const [c, w] of [[INK, .15], ['#e8f0ff', .08]]) { x.beginPath(); x.arc(l.x, l.y, R, 0, TAU); x.strokeStyle = c; x.lineWidth = R * w; x.stroke(); }
+      const l = Q.lens, R = this.organsLens(); x.save(); x.beginPath(); x.arc(l.x, l.y, R, 0, TAU); x.fillStyle = S ? '#24324f' : '#fff0e2'; x.fill(); x.clip(); if (S) { const m = ZOOM, far = p => ({ x: l.x + (p.x - l.x) * m, y: l.y + (p.y - l.y) * m }); x.drawImage(deep({ B: { ...B, ...far(B), h: B.h * m }, at: i => far(spot(i)), box: { x: l.x - R, y: l.y - R, w: R * 2, h: R * 2 } }), 0, 0, W, H); } else { inside(x, B); for (const id of ORDER) one(ORGANS.findIndex(o => o.id === id)); } x.restore(); if (S) glass(x, l, R);
+      if (S) frame(x, l, R); else { x.beginPath(); x.moveTo(l.x + R * .74, l.y + R * .74); x.lineTo(l.x + R * 1.35, l.y + R * 1.35); for (const [c, w] of [[INK, .24], ['#3a7bff', .15]]) { x.strokeStyle = c; x.lineWidth = R * w; x.stroke(); } for (const [c, w] of [[INK, .15], ['#e8f0ff', .08]]) { x.beginPath(); x.arc(l.x, l.y, R, 0, TAU); x.strokeStyle = c; x.lineWidth = R * w; x.stroke(); } }
       if (Q.held > .12) { x.beginPath(); x.arc(l.x, l.y, R, -TAU / 4, -TAU / 4 + TAU * clamp(Q.held / HOLD, 0, 1)); x.strokeStyle = '#ffcb2e'; x.lineWidth = R * .11; x.stroke(); }
       const tag = r.tag ? Q.on : Q.no < 1.8 ? Q.tag : -1; if (tag >= 0) txt(T.organsNames[tag], clamp(l.x, U * .2, W - U * .2), l.y - R * 1.28 < P.text.y + U * .05 ? l.y + R * 1.3 : l.y - R * 1.28, U * .05, Q.no < 1.8 && tag === Q.tag ? '#ffc2cb' : '#fff', U * .5, .24);
     }
@@ -77,10 +77,24 @@ Object.assign(Game.prototype, {
     if (won) { box(T.organsNames[Q.goal], A.y, A.h * .32, U * .055, '#ffe14d'); box(T.organsFacts[Q.goal], A.y + A.h * .34, A.h * .66, U * .042, '#fff'); } else box((r.clue ? T.organsClues : T.organsFinds)[Q.goal], A.y, A.h, U * (r.clue ? .046 : .058), '#ffe14d');
   },
 });
+// Merceğin camı: kenarda koyuluk, üstte parlama.
+function glass(x, l, R) { const g = x.createRadialGradient(l.x, l.y, R * .7, l.x, l.y, R); g.addColorStop(0, '#0000'); g.addColorStop(1, '#10183a80'); x.fillStyle = g; x.beginPath(); x.arc(l.x, l.y, R, 0, TAU); x.fill(); x.strokeStyle = '#ffffff70'; x.lineWidth = R * .05; x.beginPath(); x.arc(l.x, l.y, R * .84, -2.6, -1.75); x.stroke(); }
+// Altın çerçeve ve ahşap sap.
+function frame(x, l, R) {
+  x.save(); x.translate(l.x, l.y); x.save(); x.rotate(TAU / 8); x.shadowColor = '#0008'; x.shadowBlur = R * .12; x.shadowOffsetY = R * .05; const metal = (y0, y1) => { const g = x.createLinearGradient(0, y0, 0, y1); for (const [k, c] of [[0, '#fff0b8'], [.3, '#e8b04a'], [.65, '#a86a18'], [1, '#f2c768']]) g.addColorStop(k, c); return g; }, w = x.createLinearGradient(0, -R * .12, 0, R * .12);
+  for (const [k, c] of [[0, '#c98a4c'], [.35, '#9a5a28'], [1, '#4f2810']]) w.addColorStop(k, c); x.fillStyle = metal(-R * .07, R * .07); x.fillRect(R * 1.0, -R * .07, R * .3, R * .14); x.fillStyle = w; x.beginPath(); x.roundRect(R * 1.24, -R * .12, R * .78, R * .24, R * .11); x.fill(); x.fillStyle = metal(-R * .125, R * .125); x.fillRect(R * 1.24, -R * .125, R * .08, R * .25); x.restore();
+  x.shadowColor = '#0008'; x.shadowBlur = R * .12; x.shadowOffsetY = R * .05; x.beginPath(); x.arc(0, 0, R, 0, TAU); x.strokeStyle = metal(-R, R); x.lineWidth = R * .13; x.stroke(); x.shadowColor = 'transparent'; for (const [r, c] of [[1.065, '#5a3508'], [.935, '#5a3508'], [1.02, '#fff3c8']]) { x.beginPath(); x.arc(0, 0, R * r, 0, TAU); x.strokeStyle = c; x.globalAlpha = c === '#fff3c8' ? .45 : .8; x.lineWidth = R * .014; x.stroke(); } x.restore();
+}
 // Çizilmiş çocuk: kollar gövdenin yanında, tişörtün altında şort.
 function drawChild(x, B, f, H) {
   const { h, x: X, y: Y } = B, L = h * .025; for (const s of [-1, 1]) { const arm = () => { x.beginPath(); x.moveTo(X + s * h * .56, Y + h * .36); x.quadraticCurveTo(X + s * h * .92, Y + h * .9, X + s * h * .9, Y + h * 1.95); }; for (const [c, w] of [[INK, .27], [LOOK.skin, .22]]) { arm(); x.strokeStyle = c; x.lineWidth = h * w; x.stroke(); } x.save(); x.beginPath(); x.rect(X - h * 2, Y, h * 4, h * 1.05); x.clip(); for (const [c, w] of [[INK, .36], [LOOK.shirt, .31]]) { arm(); x.strokeStyle = c; x.lineWidth = h * w; x.stroke(); } x.restore(); x.beginPath(); x.arc(X + s * h * .9, Y + h * 2.05, h * .15, 0, TAU); x.fillStyle = LOOK.skin; x.fill(); x.strokeStyle = INK; x.lineWidth = L; x.stroke(); }
   drawPerson(x, f, [], LOOK, H); x.beginPath(); x.rect(X - h * .62, Y + h * 2.95, h * 1.24, H); x.fillStyle = '#2b3c8f'; x.fill(); x.strokeStyle = INK; x.lineWidth = L; x.stroke();
+}
+// Resimdeki çocuk (public/organlar/cocuk.webp): çenesi ve boyu organların yerine oturur. Dik ve kısa ekranda bacaklar alt kenara kadar uzar.
+const PHOTO = { x: 500, chin: 406, unit: 264, hem: 1122 };
+function photoChild(x, img, B, H, t) {
+  const s = B.h / PHOTO.unit, w = img.naturalWidth, h = img.naturalHeight, X = B.x - PHOTO.x * s, cut = B.y + (PHOTO.hem - PHOTO.chin) * s, b = 1 + .006 * Math.sin(t * 1.6);
+  x.save(); x.translate(B.x, 0); x.scale(b, 1); x.translate(-B.x, 0); x.drawImage(img, 0, PHOTO.hem, w, h - PHOTO.hem, X, cut - 1, w * s, Math.max((h - PHOTO.hem) * s, H - cut) + 2); x.drawImage(img, 0, 0, w, PHOTO.hem, X, B.y - PHOTO.chin * s, w * s, PHOTO.hem * s); x.restore();
 }
 // Merceğin içindeki gövde: pembe zemin, omurga ve kaburgalar.
 function inside(x, B) {
