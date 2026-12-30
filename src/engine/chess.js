@@ -6,7 +6,7 @@ import { inCheck, keyOf, legal, make, robotMove, start, thinker, verdict, WORTH 
 import { T } from '../i18n/oyun.js';
 const TAU = Math.PI * 2, INK = '#1c1430', FONT = 'Rubik,system-ui,sans-serif', TEAM = [['#fff4dc', '#e0bd8a', '#a5713f'], ['#7a55e0', '#4c2fa6', '#c9b4ff']], WOOD = ['#5b8fc9', '#eaf3ff', '#2d4f86'], MODES = ['s1', 's2', 's3', 's4', 's5', 'iki'];
 export const WIN = 10, TIE = 5;
-GAMES.push({ id: 'chess', icon: 'satranc', art: ['robot-dusun', 'robot-sevinc', 'robot-uzgun', 'robot-merhaba'], front: true, modes: MODES.map(id => ({ id, stars: id === 'iki' ? [8, 16, 26] : [6, 16, 28] })) });
+GAMES.push({ id: 'chess', icon: 'satranc', art: ['robot-dusun', 'robot-sevinc', 'robot-uzgun', 'robot-merhaba'], front: true, load: root => import('./chess3d.js').then(m => m.open(root)), modes: MODES.map(id => ({ id, stars: id === 'iki' ? [8, 16, 26] : [6, 16, 28] })) });
 SPRITES.push('satranc');
 
 // ---- taşlar: 100 birimlik kutuda, ortası 0,0. kind: 1 piyon, 2 at, 3 fil, 4 kale, 5 vezir, 6 şah.
@@ -25,14 +25,17 @@ const side = v => v > 0 ? 0 : 1;
 
 Object.assign(Game.prototype, {
   chessPlace() { return boardPlace(this, 8); },
-  chessAt(i, P = this.chessPlace()) { return { x: P.x + (i % 8 + .5) * P.s, y: P.y + ((i >> 3) + .5) * P.s }; },
+  // Üç boyutlu sahne varsa kare onun ekrandaki yeridir; man: taşın gövdesi, tutulacak yer.
+  chessAt(i, P = this.chessPlace(), man = false) { const S = this.view?.scene; if (S?.see) { S.build(P, this.W, this.H, !this.touch); return S.see(i, man ? .8 : 0); } return { x: P.x + (i % 8 + .5) * P.s, y: P.y + ((i >> 3) + .5) * P.s }; },
   chessMine() { const Q = this.chess_; return Q.phase === 'oyun' && Q.t > .4 && Q.busy <= 0 && (this.mode.id === 'iki' || Q.S.turn > 0); },
   chessSpots() { const Q = this.chess_; if (!Q || !this.chessMine()) return []; const P = this.chessPlace(), c = this.chosen; return (c ? Q.moves.filter(m => m.from === c.at).map(m => m.to) : [...new Set(Q.moves.map(m => m.from))]).map(i => ({ ...this.chessAt(i, P), i, r: P.s * .5 })); },
   chessSet(S) { const o = this.chess_, seen = o?.seen || new Map(), k = keyOf(S); seen.set(k, (seen.get(k) || 0) + 1); Object.assign(this.chess_ ||= { got: [0, 0], gone: [], phase: 'oyun', t: 0, no: 9, crown: 9, busy: 0, idle: 0, over: false }, { S, seen, moves: legal(S), check: inCheck(S), think: 0, mind: null }); },
   chessDeal() { const S = start(); this.chess_ = null; this.chessSet(S); this.chess_.men = S.B.flatMap((v, at) => v ? [{ at, v, fixed: true }] : []); },
   chess(dt, hands) {
     this.stars = this.mode.stars; if (!this.chess_) this.chessDeal(); const Q = this.chess_, P = this.chessPlace(), duo = this.mode.id === 'iki'; Q.t += dt; Q.no += dt; Q.crown += dt; Q.busy -= dt; Q.gone = Q.gone.filter(g => (g.t += dt) < .5);
-    const mine = this.chessMine(), M = mine ? Q.moves : []; for (const m of Q.men) { const a = this.chessAt(m.at, P); m.hx = a.x; m.hy = a.y; m.r = P.s * .5; m.x ??= a.x; m.y ??= a.y; m.fixed = !M.some(v => v.from === m.at); }
+    const mine = this.chessMine(), M = mine ? Q.moves : []; for (const m of Q.men) { const a = this.chessAt(m.at, P, true); m.hx = a.x; m.hy = a.y; m.r = P.s * .5; m.x ??= a.x; m.y ??= a.y; m.fixed = !M.some(v => v.from === m.at); }
+    // Seçili taşın gideceği kareye dokunmak, o kareye taşan başka taşa dokunmaktan önce gelir.
+    const c = mine && this.touch && this.chosen, tap = c && hands.find(h => h.tap)?.l[8], aim = tap && M.filter(m => m.from === c.at).map(m => [m, this.chessAt(m.to, P)]).find(([, a]) => Math.hypot(a.x - tap.x, a.y - tap.y) < P.s * .42); if (aim) { this.chessMove(aim[0]); return; }
     for (const d of this.carry(dt, mine ? hands.filter(h => !h.lost) : [], Q.men)) {
       const to = M.filter(m => m.from === d.thing.at).map(m => [Math.hypot(this.chessAt(m.to, P).x - d.x, this.chessAt(m.to, P).y - d.y), m]).sort((a, b) => a[0] - b[0])[0]; if (to && to[0] < P.s * .7) { this.chessMove(to[1]); return; }
       const back = this.chessAt(d.thing.at, P); if (Math.hypot(back.x - d.x, back.y - d.y) > P.s * .7) { Q.no = 0; this.say('miss', .4); }
@@ -54,14 +57,22 @@ Object.assign(Game.prototype, {
 
   // ---- çizim
   chessDraw(x) {
-    const Q = this.chess_; if (!Q || this.over) return; const { U, W, H } = this, P = this.chessPlace(), { s } = P, t = this.clock, cam = !this.touch, duo = this.mode.id === 'iki', mine = this.chessMine(), held = this.chessHeld(), hint = this.chessHint(), cell = (i, c) => { const p = this.chessAt(i, P); x.fillStyle = c; x.fillRect(p.x - s / 2, p.y - s / 2, s, s); };
-    x.save(); x.lineCap = x.lineJoin = 'round'; x.save(); x.globalAlpha *= cam ? .38 : 1; const g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#24356f'); g.addColorStop(1, '#0f7f8a'); x.fillStyle = g; x.fillRect(0, 0, W, H); x.restore(); drawBoard(x, P.x, P.y, s, 8, cam ? .62 : 1, WOOD);
-    if (Q.last) { cell(Q.last.from, '#ffe14d55'); cell(Q.last.to, '#ffe14d77'); } if (Q.check) cell(Q.S.B.indexOf(6 * Q.S.turn), `rgba(255,60,80,${.55 + .25 * Math.sin(t * 7)})`); if (held) cell(held.at, '#3ed35c66');
-    const order = [...Q.men].sort((a, b) => (a === held) - (b === held) || a.y - b.y); for (const m of order) { const up = m === held, won = Q.phase === 'bitti' && Q.won === side(m.v), Y = m.y - (won ? Math.abs(Math.sin(t * 5 + m.at)) * s * .1 : 0); if (hint === m.at || mine && Q.check && !m.fixed) { x.beginPath(); x.arc(m.x, m.y, s * .46, 0, TAU); x.fillStyle = `rgba(255,225,77,${.5 + .25 * Math.sin(t * 7)})`; x.fill(); } if (up) for (const v of Q.moves) if (v.from === held.at) this.chessDot(x, v, P, t); drawMan(x, side(m.v), Math.abs(m.v), m.x, Y - s * .02, s * (up ? 1.12 : .96), up ? 1 : 0); }
-    for (const e of Q.gone) { const k = e.t / .5; x.save(); x.globalAlpha *= 1 - k; drawMan(x, side(e.v), Math.abs(e.v), e.x, e.y - k * s * .5, s * (.96 + k * .3)); x.restore(); }
+    const Q = this.chess_; if (!Q || this.over) return; const { U, W, H } = this, P = this.chessPlace(), { s } = P, t = this.clock, cam = !this.touch, duo = this.mode.id === 'iki', mine = this.chessMine(), held = this.chessHeld(), hint = this.chessHint();
+    const scene = this.view?.scene; x.save(); x.lineCap = x.lineJoin = 'round';
+    if (scene?.see) {
+      this.chessAt(0, P); const now = performance.now(), art = scene.render({ Q, held, mine, hint, duo, t, dt: Math.min(.1, (now - (this.chessLast || now)) / 1000) }); this.chessLast = now; if (cam) { x.fillStyle = '#1b2a2e60'; x.fillRect(0, 0, W, H); } x.globalAlpha = cam ? .82 : 1; x.drawImage(art, 0, 0, W, H); x.globalAlpha = 1;
+    } else this.chessFlat(x, { Q, P, s, t, cam, mine, held, hint });
     // Oyuncular ve aldıkları taşların değeri; sırası gelen büyür.
     const C = P.chips; for (const w of [0, 1]) { const on = Q.phase === 'bitti' ? Q.won === w : side(Q.S.turn) === w, h = C.h * (on ? 1.08 + .03 * Math.sin(t * 6) : .86), bw = h * 2, X = C.x + (w ? 1 : -1) * C.h * 1.16; x.save(); x.globalAlpha *= on ? 1 : .7; x.beginPath(); x.roundRect(X - bw / 2, C.y - h / 2, bw, h, h / 2); x.fillStyle = w ? '#4c2fa6' : '#8a6238'; x.fill(); x.strokeStyle = on ? '#fff' : INK; x.lineWidth = U * .006; x.stroke(); if (w && !duo) x.drawImage(sticker(Q.phase === 'bitti' ? Q.won === 1 ? 'robot-sevinc' : 'robot-uzgun' : 'robot-dusun'), X - bw * .5, C.y - h * .62, h * 1.15, h * 1.15); else drawMan(x, w, 6, X - bw * .24, C.y, h * .92); x.font = `800 ${h * .62}px ${FONT}`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillStyle = '#fff'; x.fillText(String(Q.got[w]), X + bw * .24, C.y + h * .04); x.restore(); }
     boardText(x, this.chessWord(), P.text, Q.no < 1 ? '#ffd0d6' : Q.check && Q.phase === 'oyun' ? '#ffe14d' : '#fff'); x.restore();
+  },
+  // Sahne açılamazsa düz çizim.
+  chessFlat(x, { Q, P, s, t, cam, mine, held, hint }) {
+    const { W, H } = this, cell = (i, c) => { const p = this.chessAt(i, P); x.fillStyle = c; x.fillRect(p.x - s / 2, p.y - s / 2, s, s); };
+    x.save(); x.globalAlpha *= cam ? .38 : 1; const g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#24356f'); g.addColorStop(1, '#0f7f8a'); x.fillStyle = g; x.fillRect(0, 0, W, H); x.restore(); drawBoard(x, P.x, P.y, s, 8, cam ? .62 : 1, WOOD);
+    if (Q.last) { cell(Q.last.from, '#ffe14d55'); cell(Q.last.to, '#ffe14d77'); } if (Q.check) cell(Q.S.B.indexOf(6 * Q.S.turn), `rgba(255,60,80,${.55 + .25 * Math.sin(t * 7)})`); if (held) cell(held.at, '#3ed35c66');
+    const order = [...Q.men].sort((a, b) => (a === held) - (b === held) || a.y - b.y); for (const m of order) { const up = m === held, won = Q.phase === 'bitti' && Q.won === side(m.v), Y = m.y - (won ? Math.abs(Math.sin(t * 5 + m.at)) * s * .1 : 0); if (hint === m.at || mine && Q.check && !m.fixed) { x.beginPath(); x.arc(m.x, m.y, s * .46, 0, TAU); x.fillStyle = `rgba(255,225,77,${.5 + .25 * Math.sin(t * 7)})`; x.fill(); } if (up) for (const v of Q.moves) if (v.from === held.at) this.chessDot(x, v, P, t); drawMan(x, side(m.v), Math.abs(m.v), m.x, Y - s * .02, s * (up ? 1.12 : .96), up ? 1 : 0); }
+    for (const e of Q.gone) { const k = e.t / .5; x.save(); x.globalAlpha *= 1 - k; drawMan(x, side(e.v), Math.abs(e.v), e.x, e.y - k * s * .5, s * (.96 + k * .3)); x.restore(); }
   },
   // Gidilebilen kare: boşsa nokta, taş alınacaksa halka.
   chessDot(x, m, P, t) { const p = this.chessAt(m.to, P), { s } = P, k = .03 * Math.sin(t * 6); x.beginPath(); x.arc(p.x, p.y, s * (m.eat === m.to ? .43 : .17 + k), 0, TAU); if (m.eat === m.to) { x.strokeStyle = INK; x.lineWidth = s * .13; x.stroke(); x.strokeStyle = '#ff5a6e'; x.lineWidth = s * .08; x.stroke(); } else { x.fillStyle = '#ffe14d'; x.fill(); x.strokeStyle = INK; x.lineWidth = s * .05; x.stroke(); } },
