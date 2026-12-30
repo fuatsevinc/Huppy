@@ -81,6 +81,7 @@ import * as Clump from '../src/engine/clump.js';
 import * as Marble from '../src/engine/marble.js';
 import * as Shield from '../src/engine/shield.js';
 import * as Sprinkler from '../src/engine/sprinkler.js';
+import * as Halo from '../src/engine/halo.js';
 import * as Hoop from '../src/engine/hoops.js';
 import * as Golf from '../src/engine/golf.js';
 import { BIRDS, Land, project } from '../src/engine/flight.js';
@@ -6427,12 +6428,55 @@ test('kart yerleri: kartlar ve pil sayacı sayfanın sürüm ve kayıt düğmele
     assert.ok(R.s >= 38 * k, `${w}x${h} ${n}: ${R.s / k}`); for (const [i, a] of all.entries()) { assert.ok(a[0] >= 0 && a[2] <= W && a[1] >= 0 && a[3] <= H, `${w}x${h} ${n} ${i} taşıyor`); for (const b of page) assert.ok(!hit(a, b), `${w}x${h} ${n} ${i} düğmenin altında`); for (const b of all.slice(i + 1)) assert.ok(!hit(a, b), `${w}x${h} ${n} ${i} üst üste`); if (!R.tall) assert.ok(a[0] >= W - R.side - 1); }
   }
 });
+// ---- Işık çemberi
+// Yapay oyuncu: wander() gölgelerden kaçar, ateş böceklerine gider; el, parmak ya da tuşla gerçek bir oyuncu gibi yönetir. lag: karar aralığı.
+const haloBot = (mode, by, { W = 1280, H = 720, secs = 700, lag = .15, care = 1, stop } = {}) => {
+  const g = new Game('halo', W, H, null, { touch: by !== 'el', mode }), t = new Touch(); let n = 0, d = [0, 0], down = false, keys = []; g.wait = 0;
+  for (let i = 0; i < 60 * secs && !g.over && !stop?.(g); i++) {
+    const Q = g.halo_, c = Q && g.haloPoint(Q.x, Q.y, .3); let at = { x: W / 2, y: H / 2 }; if (Q && !Q.pick && (n -= 1 / 60) <= 0) { n = lag; d = Halo.wander(Q, care); }
+    if (Q) at = Q.pick ? g.haloCards()[Q.id % Q.pick.length] : { x: haloEdge(c.x + d[0] * c.s * 2, W), y: haloEdge(c.y + d[1] * c.s * 2, H) };
+    if (by === 'el') { const l = handUp([0, 1, 0, 0, 0], W / 2, H / 2, 90), dx = at.x - l[8].x, dy = at.y - l[8].y; g.update(1 / 60, [{ id: 1, c: { x: at.x, y: at.y }, l: l.map(p => ({ ...p, x: p.x + dx, y: p.y + dy })) }]); continue; }
+    if (by === 'dokun') { if (Q?.pick) { if (down && i % 12 === 0) { t.release(1); down = false; } else if (!down && Q.t - Q.open > .6 && i % 12 === 6) { t.press(1, at.x, at.y); down = true; } } else if (!down) { t.press(1, at.x, at.y); down = true; } else t.move(1, at.x, at.y); }
+    else { const want = Q?.pick ? (i % 10 < 5 ? [String(1 + Q.id % Q.pick.length)] : []) : [d[0] > .35 ? 'ArrowRight' : d[0] < -.35 ? 'ArrowLeft' : '', d[1] > .35 ? 'ArrowDown' : d[1] < -.35 ? 'ArrowUp' : ''].filter(Boolean); for (const k of keys) if (!want.includes(k)) t.key(k, false, g); for (const k of want) if (!keys.includes(k)) t.key(k, true, g); keys = want; }
+    g.update(1 / 60, t.hands(g, 1 / 60));
+  } return g;
+};
+const haloEdge = (v, L) => Math.min(L - 4, Math.max(4, v));
+test('ışık çemberi: dikkatli oyuncu yıldız alır, yerinde duran almaz', () => {
+  for (const mode of Object.keys(Halo.RULES)) { let one = 0, two = 0; for (const s of [2, 5, 8, 11]) { const g = seeded(s * 7919, () => haloBot(mode, 'dokun')); assert.ok(g.over, `${mode} biter`); if (g.score >= g.stars[0]) one++; if (g.score >= g.stars[1]) two++; } assert.equal(one, 4, `${mode} bir yıldız`); assert.ok(two >= 2, `${mode} iki yıldız: ${two}`); }
+  for (const mode of Object.keys(Halo.RULES)) for (const s of [3, 6]) seeded(7919 * s, () => { const g = new Game('halo', 1280, 720, null, { touch: true, mode }), t = new Touch(); g.wait = 0; for (let i = 0; i < 60 * 200 && !g.over; i++) { if (g.halo_?.pick && i % 60 === 0) g.haloPad = { card: 1 }; g.update(1 / 60, i % 60 === 0 && g.halo_?.pick ? [] : t.hands(g, 1 / 60)); } assert.ok(g.over, mode); assert.ok(g.score < g.stars[0], `${mode} ${g.score}`); });
+});
+test('ışık çemberi: el, dokunma ve tuşla her ekranda oynanır, kart seçilir', () => {
+  let s = 6021; for (const by of ['el', 'dokun', 'tuş']) for (const [W, H] of [[1280, 720], [720, 1280], [360, 740]]) for (const mode of Object.keys(Halo.RULES)) {
+    const g = seeded(s++ * 7919, () => haloBot(mode, by, { W, H, secs: 45, stop: g => { const Q = g.halo_; if (Q) assert.ok(Number.isFinite(Q.x) && Number.isFinite(Q.vy) && Q.shades.every(o => Number.isFinite(o.x) && Number.isFinite(o.y))); } })), Q = g.halo_; assert.ok(Q.walk > 15, `${mode} ${by} ${W}: ${Q.walk}`); assert.ok(g.score > 5, `${mode} ${by} ${W}: ${g.score}`); assert.ok(Q.lv >= 1, `${mode} ${by} ${W} seviye`); assert.ok(!Q.pick || Q.t - Q.open < 3, `${mode} ${by} ${W} kart açık kaldı`);
+  }
+});
+// Kurulu bahçe: gölge gelmez, yalnızca verilenler durur.
+const haloAt = (mode, shades, secs, set = () => {}, touch = true) => seeded(9 * 7919, () => { const g = new Game('halo', 1280, 720, null, { touch, mode }); g.wait = 0; g.update(1 / 60, []); const Q = g.halo_; Q.spawn = 1e9; Q.safe = 0; Q.boss = 1e9; Q.gifts.isik = 0; Q.wait.isik = 1e9; Q.shades = shades.map(([k, x, y, hp = 1], id) => ({ id: id + 500, k, x, y, hp, all: hp, t: 0, hit: -9, px: 0, py: 0 })); set(Q, g); for (let i = 0; i < secs * 60; i++) g.update(1 / 60, []); return { g, Q }; });
+test('ışık çemberi: her ışık kendi işini yapar', () => {
+  const a = haloAt('klasik', [['is', 3, 0], ['is', -5, 0]], .6, Q => { Q.gifts.isik = 1; Q.wait.isik = 0; }); assert.equal(a.g.score, 1, 'en yakını vurur'); assert.ok(a.Q.shades[0].x < 0); assert.equal(a.Q.gems.length, 1);
+  const r = haloAt('klasik', [['is', 1.9, 0], ['is', -1.9, .3]], 1.4, Q => { Q.gifts.halka = 2; }); assert.equal(r.g.score, 2, 'dönen fenerler'); assert.equal(r.g.lives, 3); const w = haloAt('klasik', [['is', 2.4, 0], ['is', 0, 2.4], ['is', 7, 0]], .6, Q => { Q.gifts.dalga = 1; Q.wait.dalga = 0; }); assert.equal(w.g.score, 2, 'dalga yakındakilere değer'); const y = haloAt('klasik', [['is', 5, 0], ['is', 5.6, .4]], .8, Q => { Q.gifts.yildiz = 1; Q.wait.yildiz = 0; }); assert.equal(y.g.score, 2, 'yıldız düştüğü yeri aydınlatır');
+  const p = haloAt('klasik', [['iri', 3, 0, 6]], .7, Q => { Q.gifts.isik = 1; Q.wait.isik = 0; }); assert.equal(p.g.score, 0); assert.ok(p.Q.shades[0].hp < 6);
+});
+test('ışık çemberi: gölge klasikte can götürür, öbür sürümlerde ışığı söndürür', () => {
+  const k = haloAt('klasik', [['is', .5, 0]], .2); assert.equal(k.g.lives, 2); assert.ok(k.Q.safe > 0); assert.ok(Math.hypot(k.Q.shades[0].x, k.Q.shades[0].y) > 1, 'gölge geri itilir'); const l = haloAt('klasik', [['is', .5, 0]], .2, (Q, g) => { g.lives = 1; }); assert.ok(l.g.ending > 0 || l.g.over);
+  for (const m of ['sure', 'sakin']) { const c = haloAt(m, [['is', .5, 0]], .2, Q => { Q.gifts.halka = 5; }); assert.ok(!c.g.over && !(c.g.ending > 0)); assert.ok(c.Q.dark > 2); assert.equal(c.g.score, 0, 'ışık sönükken puan gelmez'); }
+  const b = haloAt('klasik', [['mor', 3, 0, 1]], .6, (Q, g) => { g.lives = 2; Q.gifts.isik = 1; Q.wait.isik = 0; }); assert.equal(b.g.score, 20); assert.equal(b.g.lives, 3, 'mor robotu yenen can kazanır');
+});
+test('ışık çemberi: şerit dolunca kart açılır; yürüyen parmak kart seçmez, kalp yalnızca can eksikse çıkar', () => {
+  const o = haloAt('klasik', [], .1, Q => { Q.xp = Halo.need(0); }); assert.equal(o.Q.pick.length, 3); assert.ok(o.Q.pick.includes('halka')); assert.equal(new Set(o.Q.pick).size, 3);
+  seeded(4 * 7919, () => { const g = new Game('halo', 1280, 720, null, { touch: true, mode: 'klasik' }), t = new Touch(); g.wait = 0; g.update(1 / 60, []); const Q = g.halo_, go = n => { for (let i = 0; i < n; i++) g.update(1 / 60, t.hands(g, 1 / 60)); }; Q.spawn = 1e9; const c = g.haloCards.call({ ...g, halo_: { ...Q, pick: ['isik', 'halka', 'dalga'] }, W: g.W, H: g.H })[1]; t.press(1, c.x, c.y); go(10); Q.xp = Halo.need(0); go(60); assert.ok(Q.pick); t.release(1); go(10); assert.ok(Q.pick, 'yürürken basılı parmak seçmez'); const k = Q.pick[1]; t.press(2, c.x, c.y); go(6); t.release(2); go(6); assert.equal(Q.pick, null); assert.equal(Q.gifts[k], 1 + (k === 'isik')); });
+  seeded(7 * 7919, () => { const g = new Game('halo', 1280, 720, null, { touch: true, mode: 'klasik' }); g.wait = 0; g.update(1 / 60, []); for (let i = 0; i < 60; i++) { g.haloOffer(g.halo_); assert.ok(!g.halo_.pick.includes('kalp')); } g.lives = 1; let n = 0; for (let i = 0; i < 60; i++) { g.haloOffer(g.halo_); n += g.halo_.pick.includes('kalp'); } assert.ok(n > 5); for (const [q, m] of Object.entries(Halo.GIFTS)) if (q !== 'kalp') g.halo_.gifts[q] = m; g.lives = 3; g.haloOffer(g.halo_); assert.equal(g.halo_.pick, null, 'hepsi doluysa kart açılmaz'); });
+});
+test('ışık çemberi: ekrandaki kartlar her boyda sığar ve birbirine binmez', () => {
+  for (const [W, H] of [[1280, 720], [720, 1280], [360, 740], [844, 390], [1280, 592]]) { const g = new Game('halo', W, H, null, { touch: true, mode: 'klasik' }); g.wait = 0; g.update(1 / 60, []); g.halo_.pick = ['isik', 'halka', 'dalga']; const L = g.haloCards(); L.forEach((q, i) => { assert.ok(q.x - q.s / 2 > 0 && q.x + q.s / 2 < W && q.y - q.s * .6 > 0 && q.y + q.s * .6 < H * .92, `${W}x${H}`); if (i) assert.ok(q.x - L[i - 1].x > q.s); }); }
+});
 test('hedef: puanın yanında sıradaki yıldız durur, bölümün hedefi varsa o yazar', () => {
   const g = new Game('penalty', 1280, 720, null, { touch: true }), S = g.mode.stars; assert.equal(g.aimStar().need, S[0]); g.score = S[0]; assert.equal(g.aimStar().need, S[1]); g.score = S[2]; assert.equal(g.aimStar().need, null); g.score = 3; g.target = 12; assert.equal(g.aimStar().need, 12); g.score = 12; assert.equal(g.aimStar().need, null);
   for (const d of GAMES) { if (d.free || d.held || d.bare || d.goal === false || !d.modes?.[0]?.stars) continue; const a = new Game(d.id, 390, 844, null, { touch: true }).aimStar(); assert.ok(a?.need > 0, d.id); }
 });
 test('yakalanma sahnesi: can bitince oynar ve sonra oyun biter; üç boyut yoksa ya da can varsa oynamaz', () => {
-  const own = GAMES.filter(d => d.ownEnd && !d.wild).map(d => d.id); for (const id of ['runner', 'copter', 'isles', 'hedge', 'strider', 'hopper', 'helix', 'climber', 'meteor', 'swing', 'jetpack', 'rhythm', 'leap', 'hoops', 'penalty', 'sled', 'soar', 'dash', 'barrel', 'trial', 'park', 'escort', 'hole', 'dew', 'area', 'patrol', 'lander', 'angler', 'archer', 'billiard', 'pinball', 'clump', 'marble', 'shield', 'sprinkler']) {
+  const own = GAMES.filter(d => d.ownEnd && !d.wild).map(d => d.id); for (const id of ['runner', 'copter', 'isles', 'hedge', 'strider', 'hopper', 'helix', 'climber', 'meteor', 'swing', 'jetpack', 'rhythm', 'leap', 'hoops', 'penalty', 'sled', 'soar', 'dash', 'barrel', 'trial', 'park', 'escort', 'hole', 'dew', 'area', 'patrol', 'lander', 'angler', 'archer', 'billiard', 'pinball', 'clump', 'marble', 'shield', 'sprinkler', 'halo']) {
     assert.ok(own.includes(id), id); const run = scene => { const g = new Game(id, 1280, 720, null, { touch: true }); g.wait = 0; if (scene) g.view = { scene: { shoot() {}, point: () => ({ x: 0, y: 0, s: 1 }) } }; g.lives = 1; g.lose(.9); let n = 0; while (!g.over && n < 900) { g.update(1 / 60, []); n++; } return [g, n / 60]; };
     const [a, long] = run(true), [b, short] = run(false); assert.ok(a.over && a.caught_ > 4, id); assert.ok(long > 5 && long < 5.4, `${id} ${long}`); assert.ok(b.over && !b.caught_ && short < 1.1, `${id} ${short}`);
     const t = a.turned(720, 1280, {}); assert.equal(t.caught_, a.caught_); } const c = new Game('hoops', 1280, 720, null, { touch: true, mode: 'sure' }); assert.equal(c.canCatch(), false);
