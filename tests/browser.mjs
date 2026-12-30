@@ -10,6 +10,7 @@ import { handAt } from '../src/engine/hand.js';
 import { bodyAt } from '../src/engine/body.js';
 import { FACE, faceAt } from '../src/engine/face.js';
 import { TOUCH } from '../src/engine/touch.js';
+import { PLAYER_TEXTS } from '../src/i18n/oyuncu.js';
 import { DatabaseSync } from 'node:sqlite';
 import { COMMENTS } from '../src/i18n/yorumlar.js';
 import * as yorum from '../functions/api/yorum.js';
@@ -88,6 +89,17 @@ const jobs = {
     await p.goto(URL_ + '/tr/'); await p.waitForSelector('#benim li'); assert.equal(await p.locator('#benim li').count(), 1); assert.match(await p.getAttribute('#ilk', 'href'), /balon-patlat/); assert.ok(await p.isHidden('#hatirla')); await shot(p, 'favori');
     await p.click('#unut2'); assert.deepEqual(await stored(), []); assert.ok(await p.isHidden('#benim') && await p.isVisible('#evet')); assert.match(await p.getAttribute('#ilk', 'href'), /robot-sapani/); assert.deepEqual(p.outside, []); await p.context().close();
   },
+  async 'oyuncu kartı oyun sonunda açılır, puan birikir, bölüm geçilir, sayfada görünür ve silinir'() {
+    const w = PLAYER_TEXTS.tr.end, stored = q => q.evaluate(() => Object.keys(localStorage).filter(k => !k.startsWith('rekor'))), p = await open('/tr/oyun/balon-patlat/', { width: 390, height: 844 }), end = async n => { await p.waitForFunction(() => window.__app.game.t > .3, null, { timeout: 60000 }); await p.evaluate(n => { const g = window.__app.game; g.score = n; g.finish(); }, n); await p.waitForSelector('#kazanc:visible', { timeout: 30000 }); };
+    assert.equal(await p.locator('#bolumler li').count(), 10); await shot(p, 'kart-oyun-sayfasi'); await p.click('#go2'); await p.click('#modes [data-v=klasik]'); assert.equal(await p.evaluate(() => window.__app.game.target), 10); await end(22);
+    assert.match(await p.textContent('#kazanc'), new RegExp(w.ask.slice(0, 12))); assert.deepEqual(await stored(p), []); await shot(p, 'kart-kazanc'); await p.setViewportSize({ width: 844, height: 390 }); await settle(p, 900); assert.ok(await p.isVisible('#kartac')); await shot(p, 'kart-kazanc-yatay0'); await p.setViewportSize({ width: 390, height: 844 }); await settle(p, 900); await p.click('#kartac'); assert.deepEqual(await stored(p), ['oyuncular']); assert.equal(await p.textContent('#kazanc small'), w.saved);
+    // Aynı tur ekran dönünce ikinci kez sayılmaz.
+    const saved = () => p.evaluate(() => JSON.parse(localStorage.oyuncular).kartlar[0]), first = await saved(); assert.equal(first.bolum['pop-klasik'], 2); await p.setViewportSize({ width: 844, height: 390 }); await settle(p, 900); assert.equal((await saved()).puan, first.puan); await shot(p, 'kart-kazanc-yatay'); await p.setViewportSize({ width: 390, height: 844 }); await settle(p, 900);
+    await p.click('#replay'); if (await p.isVisible('#pick')) await p.click('#modes [data-v=klasik]'); assert.ok(await p.isHidden('#kazanc')); assert.equal(await p.evaluate(() => window.__app.game.target), 30); await end(35); assert.ok((await saved()).puan > first.puan); await p.click('#exit'); assert.equal(await p.locator('#bolumler .gecti').count(), 3);
+    await p.goto(URL_ + '/tr/oyuncu/'); assert.ok(await p.isVisible('#kart')); assert.equal(await p.textContent('#gecilen'), '3'); assert.equal(await p.locator('#hedefler li:visible').count(), 6); assert.equal(await p.getAttribute('#hedefler li >> nth=0', 'data-key'), 'pop-klasik'); await shot(p, 'kart-sayfa-telefon'); await p.setViewportSize({ width: 1280, height: 900 }); await shot(p, 'kart-sayfa');
+    await p.click('#duzenle'); await p.fill('#ad', '<b>Ayı</b>'); await p.click('#ac .btn >> nth=0'); assert.equal(await p.textContent('#adi'), '<b>Ayı</b>'); await p.click('#ekle'); await p.fill('#ad', 'Tilki'); await p.click('#ac input[value=tilki]'); await p.click('#ac .btn >> nth=0'); assert.equal(await p.textContent('#puan'), '0'); assert.equal(await p.locator('.list button').count(), 2);
+    for (let i = 0; i < 2; i++) { await p.click('#sil'); await p.click('#evetsil'); } assert.ok(await p.isVisible('#ac') && await p.isHidden('#kart')); assert.deepEqual(await stored(p), []); await shot(p, 'kart-ac'); assert.deepEqual(p.outside, []); await p.context().close();
+  },
   async 'favori düğmesi oyunu ana sayfanın başına koyar, ikinci basış çıkarır'() {
     const p = await open('/tr/oyun/terazi/', { width: 390, height: 844 }), stored = () => p.evaluate(() => Object.keys(localStorage)); assert.deepEqual(await stored(), []); await p.click('#favori'); assert.equal(await p.textContent('#favori span'), texts('tr').ui.favRemove); assert.deepEqual(await stored(), ['favorilerim']); await shot(p, 'favori-dugme');
     await p.goto(URL_ + '/tr/'); await p.waitForSelector('#benim li[data-id=scale]'); assert.match(await p.getAttribute('#ilk', 'href'), /terazi/); assert.ok(await p.isVisible('#hatirla')); await shot(p, 'favori-ana');
@@ -102,7 +114,7 @@ const jobs = {
     const bad = [];
     await Promise.all([320, 390, 600, 768, 1440].map(async width => {
       const p = await open('/en/', { width, height: 800 });
-      for (const l of LANGS) for (const path of ['', 'oyun/tas-kagit-makas/', 'oyunlar/sinifta-hareket-molasi/', 'aileler/', 'ilkeler/', 'sponsorlar/', 'tv/', 'gizlilik/']) {
+      for (const l of LANGS) for (const path of ['', 'oyun/tas-kagit-makas/', 'oyunlar/sinifta-hareket-molasi/', 'aileler/', 'ilkeler/', 'sponsorlar/', 'oyuncu/', 'tv/', 'gizlilik/']) {
         await p.goto(`${URL_}/${l}/${path}`, { waitUntil: 'domcontentloaded' }); await p.click('.diller summary');
         const over = await p.evaluate(() => { const W = document.documentElement.clientWidth; return [...document.querySelectorAll('header *,main *,footer *')].filter(e => !e.closest('.band ul,.find ul,.mine ul,.skip')).map(e => [e.getBoundingClientRect(), e]).filter(([r]) => r.width && (r.right > W + 1 || r.left < -1)).map(([r, e]) => `${e.tagName}.${e.className} ${Math.round(r.right - W)}`)
           .concat(document.documentElement.scrollWidth > W ? `sayfa ${document.documentElement.scrollWidth - W}` : []).slice(0, 3); });
