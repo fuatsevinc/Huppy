@@ -6570,3 +6570,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - Fuat karttan onayladı. 1416 kural testi ve derleme geçti; Meyve kes (dik, yan), Bulut Kulesi ve Robot koşusu telefon boyutunda denendi, kendi sahnesi olan oyunda ortak sahne ikinci kez oynamıyor. Gerçek telefonda denenmedi.
 - **Rapor:** Canı olan öbür oyunlarda can bitince kalp kırılıyor, maskotun pili tükeniyor, sonra sonuç açılıyor.
+### HUP-317 · A20 Tepe uçuşu başladı (Claude, 30 Aralık 2026)
+
+- Kanatlı maskot çimenli tepelerden kayar: basılı tutunca (kamerada yumruk) ağırlaşıp hızlanır, bırakınca tepeden havalanıp süzülür. Klasikte arkadan fırtına bulutu kovalar.
+- Dal: `claude/project-thread-sdkihv` (PR 464 girince). Yeni dosyalar: `src/engine/soar.js`, `src/engine/soar3d.js`, `tools/tepe/`; ayrıca oyun listesi, on dil dosyası, testler. Kimlik `soar`.
+- **Rapor:** Sıradaki oyun Tepe uçuşu yapılıyor: kanatlı robot tepelerden hız alıp havada süzülüyor.
