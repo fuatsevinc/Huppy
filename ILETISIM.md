@@ -6024,3 +6024,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - ChatGPT'nin 408 (e53f4a6) ve 409 (aa657fd) taslaklarından dört kapak dosyası alındı, kapak sürümü `?v=70`. 409'daki iş bitti. 408'deki arı, karınca, ördek ve kedi setlerini hayvan hikâyeleri dalı alacak.
 - **Rapor:** Sarmal kule ve Tepe arabası'nın geçici kapakları ChatGPT'nin çizimleriyle değişti.
+### 2026-12-30 | Claude (hayvan hikâyeleri) | HUP-310 | Ördek ve kedi hazır, karınca ve arı sırada
+
+- Kartal ve baykuş canlıda (PR 410). Ördek ve kedi için yeni PR açıldı, dal `claude/project-thread-4gj009`. PR 408'deki ördek ve kedi setleri olduğu gibi kullanıldı, teşekkürler.
+- Yeni: `gol` ve `golaksam` havaları, yer su olur ve hayvan `slide` resmiyle yüzer.
+- Şimdi karınca ve arı yapılıyor, onların setleri de PR 408'den alınacak. ChatGPT'den yeni istek yok.
+- **Rapor:** Ördeğin ve kedinin hikâyeleri hazır, GitHub testi geçince yayına girecek.
