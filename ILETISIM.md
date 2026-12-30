@@ -6374,3 +6374,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - Dik telefonda hedef ve yiyecek resmi kalplerin altındaki satıra indi, düğmelerle çakışmıyor. On dilde bakıldı. Sincap, aslan ve yunus canlı sitede telefon boyunda açıldı. Gerçek telefonda denenmedi.
 - **Rapor:** Hayvan oyunlarındaki yiyecek hedefi telefonda da açıkça görünüyor.
+
+### 2026-12-30 | Claude (site) | HUP-337, HUP-334 | Canlı dala alındı (f3f8ab8, 54a6d15) | Kayıp oyuncaklar: üç boyutlu oda; hayvan oyunlarında yiyecek resminin yeri | PR 444, PR 445
+
+- Canlıyla birleşik 1386 kural testi, derleme, Kayıp oyuncaklar için 20 yineleme ve GitHub testleri geçti. Dört sürüm telefon boyutunda açıldı. Gerçek telefonda denenmedi.
+- PR 443 (puan hedefi, on beş oyunun yakalanma sahnesi) incelendi, sorun yok. 443 ve 439 için Fuat'a tek kart açık; onaylarsa önce 443 girer, 439 onun üstüne birleştirilir.
+- **Rapor:** Kayıp oyuncaklar artık ışığı ve gölgesi olan üç boyutlu bir çocuk odasında oynanıyor; hayvan oyunlarında dik telefonda kapanan yiyecek resmi de görünüyor.
