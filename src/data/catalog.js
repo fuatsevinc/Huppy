@@ -182,6 +182,8 @@ const CONTENT = {
   octopus: { slug: 'ahtapotun-hikayeleri', category: 'zihin', color: '#a8391a' },
   eagle: { slug: 'kartalin-hikayeleri', category: 'zihin', color: '#7a4a1e' },
   owl: { slug: 'baykusun-hikayeleri', category: 'zihin', color: '#4a4a86' },
+  duck: { slug: 'ordegin-hikayeleri', category: 'zihin', color: '#1f7a86' },
+  cat: { slug: 'kedinin-hikayeleri', category: 'zihin', color: '#b85a1c' },
   snake: { slug: 'robot-konvoyu', category: 'zihin', color: '#16806f' },
   cubes: { slug: 'buz-kupleri', category: 'zihin', color: '#1f6db0' },
   harvest: { slug: 'bahce-hasadi', category: 'zihin', color: '#b5502a' },
