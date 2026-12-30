@@ -76,6 +76,7 @@ import * as Angler from '../src/engine/angler.js';
 import * as Archer from '../src/engine/archer.js';
 import * as Billiard from '../src/engine/billiard.js';
 import * as Pinball from '../src/engine/pinball.js';
+import * as Clump from '../src/engine/clump.js';
 import * as Hoop from '../src/engine/hoops.js';
 import * as Golf from '../src/engine/golf.js';
 import { BIRDS, Land, project } from '../src/engine/flight.js';
@@ -6259,12 +6260,47 @@ test('robot tilti: düşen top can götürür, erken düşen bir kez geri gelir,
   for (const mode of Object.keys(Pinball.RULES)) for (const s of [-1, 1]) { const pad = { l: 0, r: 0 }, { Q, g } = pinballAt(mode, { u: Pinball.MID + s * .28, v: .62 }, .25, () => {}, pad); pad[s < 0 ? 'l' : 'r'] = 1; let top = 0; for (let i = 0; i < 50; i++) { g.update(1 / 60, []); top = Math.max(top, Q.ball.v); } assert.ok(top > 1, `${mode} ${s}: ${top}`); if (mode === 'sakin') assert.ok(Q.hold[0] && Q.hold[1], 'sakin sürümde iki kol birlikte kalkar'); }
   const k = new Game('pinball', 1280, 720, null, { mode: 'klasik' }), el = (x, shut, id) => ({ id, c: { x, y: 360 }, l: handUp(shut ? [0, 0, 0, 0, 0] : [1, 1, 1, 1, 1], x, 360, 90) }); k.wait = 0; k.update(1 / 60, [el(300, true, 1), el(900, false, 2)]); assert.deepEqual(k.pinball_.hold, [true, false]); k.update(1 / 60, [el(300, false, 1), el(900, true, 2)]); assert.deepEqual(k.pinball_.hold, [false, true]); k.update(1 / 60, []); assert.deepEqual(k.pinball_.hold, [false, false]);
 });
+// ---- Yapışkan top
+// Yapay oyuncu: toptan küçük en kârlı şeye döner, ulaşamadığını bir süre sonra bırakır. think kaç saniyede bir karar verdiği, err ne kadar şaştığı.
+const clumpBot = (mode, by, { W = 1280, H = 720, secs = 200, think = .4, err = .2, stop } = {}) => {
+  const g = new Game('clump', W, H, null, { touch: by !== 'el', mode }), t = new Touch(); let wait = 0, goal = null, off = 0, same = 0; g.wait = 0; if (by === 'dokun') t.press(1, W / 2, H * .7);
+  for (let i = 0; i < 60 * secs && !g.over && !stop?.(g); i++) {
+    const Q = g.clump_; let d = 0; if (Q) { if ((wait -= 1 / 60) <= 0) { wait = think; const n = Clump.seek(Q); if (n === goal) { if ((same += think) > 4) { Q.tired = n; same = 0; } } else same = 0; goal = n; off = (Math.random() + Math.random() - 1) * err; } const b = Q.ball; if (goal) { const a = Math.atan2(goal.x - b.x, b.z - goal.z) - b.a + off; d = Math.max(-1, Math.min(1, Math.atan2(Math.sin(a), Math.cos(a)) * 2.2)); } }
+    const x = W * (.5 + .3 * d); if (by === 'el') { g.update(1 / 60, [{ id: 1, c: { x, y: H * .5 }, l: handUp([1, 1, 1, 1, 1], x, H * .5, 90) }]); continue; } if (by === 'tuş') { t.key('ArrowUp', true, g); t.key('ArrowLeft', d < -.3, g); t.key('ArrowRight', d > .3, g); } else t.move(1, x, H * .7); g.update(1 / 60, t.hands(g, 1 / 60));
+  } return g;
+};
+test('yapışkan top: dikkatli oyuncu yıldız alır, hiç oynamayan yerinde kalır ve puan almaz', () => {
+  for (const mode of Object.keys(Clump.RULES)) { let one = 0, two = 0; for (const s of [2, 5, 8, 11]) { const g = seeded(s * 7919, () => clumpBot(mode, 'dokun', { secs: 420, think: .15, err: .08 })); if (g.score >= g.stars[0]) one++; if (g.score >= g.stars[1]) two++; } assert.equal(one, 4, `${mode} bir yıldız`); assert.ok(two >= 3, `${mode} iki yıldız: ${two}`); }
+  for (const mode of Object.keys(Clump.RULES)) seeded(7919 * 3, () => { const g = new Game('clump', 1280, 720, null, { touch: true, mode }), t = new Touch(); g.wait = 0; for (let i = 0; i < 60 * 10; i++) g.update(1 / 60, t.hands(g, 1 / 60)); assert.equal(g.score, 0, mode); assert.equal(g.clump_.ball.x, 0); assert.equal(g.clump_.ball.z, 18); });
+});
+test('yapışkan top: el, dokunma ve tuşla her ekranda oynanır, top çiftlikten çıkmaz', () => {
+  let s = 3011; for (const by of ['el', 'dokun', 'tuş']) for (const [W, H] of [[1280, 720], [720, 1280], [360, 740]]) for (const mode of Object.keys(Clump.RULES)) {
+    const g = seeded(s++ * 7919, () => clumpBot(mode, by, { W, H, secs: 30, stop: g => { const b = g.clump_?.ball; if (!b) return; assert.ok([b.x, b.z, b.r, b.a, b.v].every(Number.isFinite)); assert.ok(Math.abs(b.x) <= Clump.HALF && Math.abs(b.z) <= Clump.HALF); } })); assert.ok(g.score > 8, `${mode} ${by} ${W}: ${g.score}`); assert.ok(g.clump_.ball.r > Clump.FIRST, `${mode} ${by} ${W} büyür`);
+  }
+});
+// Kurulu çiftlik: yalnızca verilen eşyalar vardır, top kuzeye yürür.
+const clumpAt = (mode, items, { r = Clump.FIRST, secs = 1.5, set = () => {} } = {}) => seeded(9 * 7919, () => { const g = new Game('clump', 1280, 720, null, { touch: true, mode }); g.wait = 0; g.update(1 / 60, []); const Q = g.clump_; Object.assign(Q.ball, { x: 0, z: 10, r, see: r, a: 0, inv: 0 }); Q.foes = []; Q.items = items.map(([k, x, z], no) => ({ no, k, x, z, a: 0, tone: 0, shake: 0 })); set(Q, g); g.clumpPad = { dir: 0, go: true }; for (let i = 0; i < secs * 60; i++) g.update(1 / 60, []); return { g, Q }; });
+test('yapışkan top: yalnızca toptan küçük şey yapışır, orta boy eşya itilir, ağaç yerinde kalır', () => {
+  const e = clumpAt('sure', [['elma', 0, 8]]); assert.equal(e.g.score, 1); assert.equal(e.Q.stuck.length, 1); assert.ok(e.Q.ball.r > Clump.FIRST);
+  const k = clumpAt('sure', [['kabak', 0, 8.5]]); assert.equal(k.g.score, 0); assert.equal(k.Q.items.length, 1); assert.ok(Math.hypot(k.Q.items[0].x, k.Q.items[0].z - 8.5) > .05, 'kabak itilir'); const a = clumpAt('sure', [['agac', 0, 7]]); assert.equal(a.g.score, 0); assert.deepEqual([a.Q.items[0].x, a.Q.items[0].z], [0, 7]); assert.ok(Math.hypot(a.Q.ball.x, a.Q.ball.z - 7) > .5, 'top ağacın içine girmez');
+  for (const [n, K] of Object.entries(Clump.KINDS)) { const c = clumpAt('sure', [[n, 0, 9.2 - K.s / Clump.HOLD - K.s]], { r: K.s / Clump.HOLD + .02, secs: 1.2 }); assert.equal(c.g.score, K.p, n); }
+});
+test('yapışkan top: ahır yapışınca can geri gelir ve yeni çiftlik kurulur', () => {
+  const w = clumpAt('klasik', [['ahir', 0, 4]], { r: Clump.LAST, secs: 1, set: (Q, g) => { g.lives = 2; } }); assert.equal(w.g.score, 25); assert.equal(w.g.lives, 3); assert.ok(w.Q.win > 0); for (let i = 0; i < 60 * 4; i++) w.g.update(1 / 60, []); assert.equal(w.Q.no, 1); assert.ok(w.Q.items.length > 200); assert.ok(w.Q.ball.r < 1);
+});
+test('yapışkan top: mor robot can götürür, top büyüyünce o da yapışır; sakin sürümde yoktur', () => {
+  const foe = s => Q => { Q.age = 30; Q.foes = [{ x: 0, z: 8, a: 0, s, out: 0, back: 0, way: 0, no: 0 }]; }, h = clumpAt('klasik', [], { r: .6, set: foe(1) }); assert.equal(h.g.lives, 2); assert.equal(h.g.score, 0); assert.ok(h.Q.ball.r < .6); const f = clumpAt('klasik', [], { r: 2, set: foe(1) }); assert.equal(f.g.lives, 3); assert.equal(f.g.score, 10); assert.equal(f.Q.stuck.at(-1).k, 'mor');
+  const c = new Game('clump', 1280, 720, null, { touch: true, mode: 'sakin' }); c.wait = 0; c.update(1 / 60, []); for (let i = 0; i < 9; i++) { c.clump_.no = i; c.clumpFarm(c.clump_); assert.equal(c.clump_.foes.length, 0); }
+});
+test('yapışkan top: her çiftlikte ahıra yetecek kadar eşya vardır ve hiçbiri başlangıç yerini kapatmaz', () => {
+  for (let s = 0; s < 40; s++) { const L = Clump.farm(s * 13 + 5); assert.equal(L.filter(o => o.k === 'ahir').length, 1); assert.ok(L.filter(o => ['cilek', 'elma', 'havuc', 'mantar'].includes(o.k) && Math.hypot(o.x, o.z - 18) < 8).length >= 12, `çiftlik ${s}`); for (const o of L) { assert.ok(Math.abs(o.x) < Clump.HALF && Math.abs(o.z) < Clump.HALF, `${s} ${o.k}`); assert.ok(Math.hypot(o.x, o.z - 18) > 1, `${s} ${o.k} başlangıçta`); } }
+});
 test('hedef: puanın yanında sıradaki yıldız durur, bölümün hedefi varsa o yazar', () => {
   const g = new Game('penalty', 1280, 720, null, { touch: true }), S = g.mode.stars; assert.equal(g.aimStar().need, S[0]); g.score = S[0]; assert.equal(g.aimStar().need, S[1]); g.score = S[2]; assert.equal(g.aimStar().need, null); g.score = 3; g.target = 12; assert.equal(g.aimStar().need, 12); g.score = 12; assert.equal(g.aimStar().need, null);
   for (const d of GAMES) { if (d.free || d.held || d.bare || d.goal === false || !d.modes?.[0]?.stars) continue; const a = new Game(d.id, 390, 844, null, { touch: true }).aimStar(); assert.ok(a?.need > 0, d.id); }
 });
 test('yakalanma sahnesi: can bitince oynar ve sonra oyun biter; üç boyut yoksa ya da can varsa oynamaz', () => {
-  const own = GAMES.filter(d => d.ownEnd && !d.wild).map(d => d.id); for (const id of ['runner', 'copter', 'isles', 'hedge', 'strider', 'hopper', 'helix', 'climber', 'meteor', 'swing', 'jetpack', 'rhythm', 'leap', 'hoops', 'penalty', 'sled', 'soar', 'dash', 'barrel', 'trial', 'park', 'escort', 'hole', 'dew', 'area', 'patrol', 'lander', 'angler', 'archer', 'billiard', 'pinball']) {
+  const own = GAMES.filter(d => d.ownEnd && !d.wild).map(d => d.id); for (const id of ['runner', 'copter', 'isles', 'hedge', 'strider', 'hopper', 'helix', 'climber', 'meteor', 'swing', 'jetpack', 'rhythm', 'leap', 'hoops', 'penalty', 'sled', 'soar', 'dash', 'barrel', 'trial', 'park', 'escort', 'hole', 'dew', 'area', 'patrol', 'lander', 'angler', 'archer', 'billiard', 'pinball', 'clump']) {
     assert.ok(own.includes(id), id); const run = scene => { const g = new Game(id, 1280, 720, null, { touch: true }); g.wait = 0; if (scene) g.view = { scene: { shoot() {}, point: () => ({ x: 0, y: 0, s: 1 }) } }; g.lives = 1; g.lose(.9); let n = 0; while (!g.over && n < 900) { g.update(1 / 60, []); n++; } return [g, n / 60]; };
     const [a, long] = run(true), [b, short] = run(false); assert.ok(a.over && a.caught_ > 4, id); assert.ok(long > 5 && long < 5.4, `${id} ${long}`); assert.ok(b.over && !b.caught_ && short < 1.1, `${id} ${short}`);
     const t = a.turned(720, 1280, {}); assert.equal(t.caught_, a.caught_); } const c = new Game('hoops', 1280, 720, null, { touch: true, mode: 'sure' }); assert.equal(c.canCatch(), false);
