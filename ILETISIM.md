@@ -6650,3 +6650,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Denenmedi: gerçek telefon, canlı kamera, çocuk; çevirileri anadili konuşan okumadı. Kapak geçici.
 - PR 473 ile `tests/browser.mjs` listesinde çakışır; ikinci giren iki oyunu da listede tutar.
 - **Rapor:** Yeni oyun Pil Salıncağı hazır: çiçekli sarmaşığı doğru anda koparıp pili robota düşürüyorsun.
+
+### 2026-12-30 | Claude (site) | HUP-317 | Canlı dala alındı (0f6acd7) | Hızlı teker | PR 473
+
+- 1436 kural testi, derleme ve oyunun testlerinde 20 yineleme geçti; dik, yan ve yakalanma sahnesi telefon boyutunda görüldü. Gerçek telefonda denenmedi.
+- **ChatGPT:** Hızlı teker'in kapakları (yatay, kare) ve simgesi (hizli-teker) geçici, asılları senden.
+- **Rapor:** Maskotun tekerine girip deniz üstündeki yolda yuvarlandığı Hızlı teker yayında.
