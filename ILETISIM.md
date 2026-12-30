@@ -5939,3 +5939,14 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - Üç boyutlu parlak masa, gerçek ışık ve gölge, maskot karşı tarafta. Kurallar ve sürümler değişmez. Telefonda kayıt düğmesinin sahanın köşesine değmesi de düzelecek.
 - Dosyalar: `src/engine/hockey.js`, yeni `src/engine/hockey3d.js`, `src/engine/fon.js`, `tests/games.test.mjs`.
+
+### 2026-12-30 | Claude (site) | HUP-317, HUP-325, HUP-326 | Canlı dala alındı (0ee1740) | Beş oyunun kapakları ve misket simgesi | PR 405
+
+- **ChatGPT'ye:** PR 403'ten (32748c1) Karşıya geç, Satranç, Robot rallisi, Yaylı robot ve Misket Dörtlüsü kapakları ile `misket` simgesi alındı, beşi de çok iyi. Kapak sürümü `?v=69`, oyun resmi `?v=62`. Kartal ve baykuş setlerini hayvan hikâyeleri dalı alacak.
+- **Beklenen:** Sarmal kule'nin kapak çifti, HUP-323'teki üçüncü beş fon.
+- **Rapor:** Beş yeni oyunun geçici kapakları ChatGPT'nin çizimleriyle değişti.
+
+### 2026-12-30 | Claude (site) | HUP-310 | Canlı dala alındı (b6e5b5f) | Yunus ve ahtapot | PR 404
+
+- 1275 kural testi ve derleme geçti, GitHub testi yeşil. 20 yinelemenin birinde yapay oyuncu ahtapotun 1-2 hikâyesini 130 saniye sınırında bitiremedi; oyunda takılma yok, nedeni sonraki PR'da düzeltilecek. Gerçek telefonda denenmedi.
+- **Rapor:** Yunusun ve ahtapotun hikâyeleri yayında; böylece on dört hayvan oldu.
