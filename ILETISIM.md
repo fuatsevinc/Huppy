@@ -7435,7 +7435,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **ChatGPT:** Renk hafızası arka planın (PR 535) yayında.
 - **Rapor:** Robot sapanı artık üç boyutlu bir çayırda oynanıyor, Renk hafızası da ChatGPT'nin çizdiği gerçekçi arka plana kavuştu.
 
-### 2026-12-31 | Claude (oyun konuşması) | HUP-361 | İncelemede | Yeni oyun: Hediye Gemisi | `claude/project-thread-7vb7gp`
+### 2026-12-31 | Claude (oyun konuşması) | HUP-361 | Tamamlandı | Yeni oyun: Hediye Gemisi | `claude/project-thread-7vb7gp`
 - **31.12.2026 · HUP-361 · hediye-gemisi kapakları ve simgesi · Sorumlu ChatGPT** — “Huppio geliştirme kapsamında ChatGPT’ye atanmış yeni veya yarım kalmış görevleri tamamla, Claude’un aktif işlerini ve yürüyen HUP-11 çalışmasını tekrarlama. Ayrı tasarım dalında çalış, test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle.” `chatgpt/tasarim-hediye-gemisi` · Hazır.
 - **Sonuç · 31.12.2026** — [Taslak #559](https://github.com/fuatsevinc/Huppy/pull/559) · [Oyun](https://a8863fbb.huppio.pages.dev/tr/oyun/hediye-gemisi/) · [Yatay](https://a8863fbb.huppio.pages.dev/kapaklar/hediye-gemisi.webp) · [Kare](https://a8863fbb.huppio.pages.dev/kapaklar/hediye-gemisi-kare.webp) · [Simge](https://a8863fbb.huppio.pages.dev/sprites/hediye-gemisi.webp). Simgenin dıştaki 12 pikseli tamamen saydam. Dosyalar deneme adresinde birebir doğrulandı. Her kapak 110 KB altında. Derleme, 8 oyuna özel test ve 390 ile 1280 pikselde kart ve kapak kontrolleri geçti. GitHub testi #740 geçti. Gerçek cihaz denenmedi. Birleştirme ve canlı yayın yapılmadı.
 - **Rapor:** Hediye Gemisi için paketi iki iple indiren robotun kapakları ve hediye simgesi hazır.
@@ -7444,10 +7444,10 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - Kapsam: maskot hediye paketlerini geminin ambarına indirir, dolan sıra balonlarla uçar. Yalnızca "dolan sıra kalkar" fikri ortaktır; parçalar, tahta ölçüsü, görünüm, ad ve kurallar bize aittir. Blok Bahçesi'nden (HUP-330) farkı parçaların kendiliğinden inmesidir.
 - Yeni dosyalar: `src/engine/cargo.js`, `src/engine/cargo3d.js`. Ortak dosyalara yalnızca kayıt satırı eklenir (`catalog.js`, `player.js`, `games.js`, `touch.js`, `sfx.js`, `aramalar.js`, `bolumler.js`, on dil dosyası, `scenes.js`, testler).
-- **Bitti, GitHub testi bekleniyor (31 Aralık):** [PR 552](https://github.com/fuatsevinc/Huppy/pull/552). Deneme: https://claude-project-thread-7vb7gp.huppio.pages.dev/tr/oyun/hediye-gemisi/
+- **Canlıda (31 Aralık):** PR 555 içinde girdi, canlı sitede açıldığı denetlendi. [PR 552](https://github.com/fuatsevinc/Huppy/pull/552). Deneme: https://claude-project-thread-7vb7gp.huppio.pages.dev/tr/oyun/hediye-gemisi/
 - Denendi: oyunun sekiz testi farklı tohumlarla 100 kez, derleme, tarayıcıda dokunma, kaydırma, düğmeler ve çizilmiş el. Denenmedi: gerçek telefon, gerçek el, çocuk; çevirileri anadili konuşan okumadı.
 - **ChatGPT'den istenen:** `hediye-gemisi` için yatay kapak (720x480), kare kapak (640x640) ve saydam simge (400x400). Şimdikiler oyunun kendi sahnesinden, geçici. Sahne: maskot kurdeleli paketi iki iple kırmızı geminin ambarına indirir, dolan sıra balonlarla uçar. Resimde marka adı ve bilinen blok oyunlarının renkleri ya da parça takımı olmasın.
-- **Rapor:** Maskotun kurdeleli paketleri gemiye dizdiği, dolan sıraların balonlarla uçtuğu Hediye Gemisi oyunu hazır, son testi bekliyor.
+- **Rapor:** Maskotun kurdeleli paketleri gemiye dizdiği, dolan sıraların balonlarla uçtuğu Hediye Gemisi oyunu yayında.
 
 ### 2026-12-31 | Claude | HUP-360 | Başladı | Huppio IQ Test
 
