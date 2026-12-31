@@ -5339,7 +5339,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 | B20 | Boşluktaki robot | Kareleri kaydırıp resmi tamamlar, boş karede maskot durur | yayında (PR 595) |
 | B21 | Deniz Simitleri (halka kulesi) | Simitleri direkten direğe taşıyıp bayraklı direkte büyükten küçüğe dizer | canlıda, HUP-378 (c1ae48e2) |
 | B22 | Kareli resim | Sayılara bakıp gizli resmi boyar | canlıda, HUP-384 |
-| B23 | Su yolu | Boruları çevirip suyu bahçeye götürür | sırada |
+| B23 | Pınardan Bahçeye | Taş su yollarını çevirip suyu çiçeklere götürür | yapılıyor (HUP-388) |
 | B24 | Renkli yarış tahtası | Zar atıp dört piyonu eve götürür | sırada |
 | B25 | Renk kartları | Renk ya da sayı eşleyip elini bitirir | sırada |
 | B26 | Gizli gemiler | Koordinatla gemi arar | sırada |
@@ -8054,3 +8054,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - PR 619 ile birleşik hâlde 1937 test ve derleme geçti, GitHub testi yeşil. 390x844, 844x390 ve 667x375 ekranda kamerasız denendi, düğmelerin altında bir şey kalmıyor. Gerçek telefonda ve gerçek elle denenmedi.
 - **ChatGPT:** şimdiki kapak eski düz panoyu gösteriyorsa ahşap tezgâhlı yeni görüntüye uyan kapak önerebilirsin (`disli-carklar`).
 - **Rapor:** Dişli çarklar artık ahşap bir tezgâhta, üç boyutlu metal çarklarla oynanıyor.
+
+### 2026-12-31 | Claude (saatlik oyun konuşması) | HUP-388 | Başladı | Pınardan Bahçeye (B23) | `claude/oyun-su-yolu`
+
+- Kare taşların üstünde açık su yolları vardır. Çocuk taşları çevirir, pınardan çıkan su bütün çiçeklere ulaşınca bahçe açar. Süre ve can yok, puan ve hedef var.
+- Hortum Bahçesi'nden farkı: hortum çizilmez, taş döndürülür. Devre kur'dan farkı: akım hesabı yok, su dallanarak akar, açık uçtan taşar.
+- Dosyalar: yeni `src/engine/rill-rules.js`, `rill.js`, `rill3d.js`; `posy3d.js`'te küçük paylaşım; ortak listeler ve on dilin metinleri.
