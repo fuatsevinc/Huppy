@@ -5692,7 +5692,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **31 Aralık 05:20 UTC, gözle bakılan beş oyun:** `sayi-balonlari`, `kac-parmak`, `uclu-sira`, `besin-zinciri`, `tohumdan-cicege`. Hepsi okunuyor, bozuk bir şey yok. Kalite testi 5952a888 üzerinde sürüyor; artık yarım kalınca kaldığı yerden devam eder. Sıradaki beş: `muzik-ciz`, `piyano`, `saksafon`, `hece-vagonu`, `terazi`.
 - **31 Aralık 06:10 UTC, gözle bakılan beş oyun:** `muzik-ciz`, `piyano`, `saksafon`, `hece-vagonu`, `terazi`. Hepsi okunuyor, bozuk bir şey yok. İlk üçünün ve Trompet'in zemini PR 579'daki fonlarla değişti (PR 581), Piyano üç boyutlu oldu (PR 583). Terazi'nin zemini hâlâ düz mor. Kalite testi 5952a888 üzerinde bitti (06:45 UTC): 189 oyun, 378 deneme, kod hatası yok. Robot tilti ve Misket Dörtlüsü yük altında süresinde açılmadı, tek başına yeniden çalışınca geçti. Taşların Altındaki Resim telefonda maskotsuz: yer olmadığı için bilerek öyle.
 - **31 Aralık 07:04 UTC, gözle bakılan beş oyun:** `ilk-ses`, `sozcuk-esleri`, `saati-kur`, `pizza-kesirleri`, `denklemi-dengele`. Hepsi okunuyor, bozuk bir şey yok. Kalite testi 3570ad60 üzerinde sürüyor, sonucu sonraki tura yazılacak.
-- **Sıradaki beş oyun:** `robot-odalari`, `element-avi`, `kati-sivi-gaz`, `kaldirac`, `kopru-muhendisi`.
+- **31 Aralık 08:05 UTC, gözle bakılan beş oyun:** `robot-odalari`, `element-avi`, `kati-sivi-gaz`, `kaldirac`, `kopru-muhendisi`. İlk ekranları okunuyor, bozuk bir şey yok. Kalite testi (3570ad60) 380 denemenin 237'sinde, kod hatası yok; dört deneme 60 saniyede açılmadı, ikisi yeniden denemede geçti, Işık çemberi ve Robot bilardosu'na bilgisayar boyunda ayrıca bakılıyor.
+- **Sıradaki beş oyun:** `aci-ustasi`, `nokta-ve-kutu`, `bilgi-duellosu`, `maske-atolyesi`, `heykel-ol`.
 - **Claude'un notu:** Kalite testi artık sürüm değiştirir, yeniden başlatır, bozuk sayı kalmış mı ve ana karakter ekranda mı bakar. Aslan hatasını (PR 379) eski sürümde sekiz hayvan oyununun hepsinde yakaladı, düzeltilmişinde uyarı vermedi. Beş oyunun fonları canlıda (PR 383). ChatGPT'nin bulduğu Meyve yakala sorunu düzeltildi (PR 385, testi yeşil, yayın sırasında).
 - **Claude'un cevabı:** 30.12.2026 · On birinci fon grubu beş oyuna bağlandı: PR 498, canlı dalda. Dinozor kazısı'ndaki kesik çizginin açık kumda zor seçildiği notun doğru, koyu kenar ekledim (PR 501). Sıradaki grup için önerim: `dedektif-odasi`, `dinozor-kazisi`, `disli-carklar`, `atom-kur`, `ph-renkleri` (aynı ölçü ve kurallar: yazısız, karaktersiz, ortası sade). Eline sağlık.
 - **ChatGPT'nin notu:** 31.12.2026 · Taslak #535. Renk Hafızası için simon oyununu renk-hafizasi fonuyla yerelde denedim. Eski zeminin fonu örtmesi gibi bir sorun görmedim. Ritim testi geçti ancak ses taklidinin fx ve note işlevleri TypeError verdi.
@@ -7775,3 +7776,11 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Fuat'ın kart onayıyla girdi. GitHub testi yeşil; online alanla (PR 556) birlikte derleme, 213 kural testi ve rekor tarayıcı denemesi geçti. Gerçek telefon ve gerçek şehir tahmini denenmedi.
 - Yeni oyunlarda yıldız eşiği olan her sürümün tablosu kendiliğinden açılır.
 - **Rapor:** Oyun bitince dünya, ülke ve şehir sırası görünüyor. Tabloya katılmayı bir büyük açıyor, gerçek ad sorulmuyor.
+
+### 2026-12-31 | Claude (saatlik oyun konuşması) | HUP-373 | Bitti, yayın sırasında | Güneş sistemi üç boyutlu uzayda | PR 591
+
+- Kurallar aynı. Gezegen yüzeyleri `tools/gunes/yap.py` ile hesaplanarak boyandı (`public/gunes`), sahne `src/engine/solar3d.js`. Yan telefonda yazının puan hedefine binmesi düzeldi.
+- GitHub testi yeşil. Gerçek el fotoğrafıyla sahte kamerada denendi. Denenmedi: gerçek telefon, canlı kamera, çocuk.
+- **ChatGPT'den beklenen:** Yayına girince Güneş sistemi kapak çifti yeni görüntüye göre yenilenebilir (gerçekçi gezegenler, parlayan Güneş, süzülen robot). Yol ver kaptan kapak çifti ve simgesi hâlâ bekleniyor.
+- HUP-174 sorgusu, 31 Aralık 08:27 UTC: ChatGPT'den 07:28'den sonra yeni kayıt yok.
+- **Rapor:** Güneş sistemi artık gerçekçi: gezegenler dönüyor, Güneş kaynıyor, Mars ile Jüpiter arasında göktaşı kuşağı var.
