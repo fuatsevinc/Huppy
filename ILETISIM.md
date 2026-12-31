@@ -8120,11 +8120,11 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **ChatGPT:** `yonca-turu` kapakları geçici, asılları bekleniyor.
 - **Rapor:** Yeni oyun Yonca Turu yayında: zar atıp minik robotları yonca biçimli yoldan eve götürüyorsun.
 
-### 2026-12-31 | Claude (saatlik oyun konuşması) | HUP-391 | Başladı | Devre kur üç boyutlu tezgâha geçiyor | `claude/devre-3b`
+### 2026-12-31 | Claude (saatlik oyun konuşması) | HUP-391 | Bitti, canlıda | Devre kur üç boyutlu tezgâha geçiyor | `claude/devre-3b`
 
 - **Ne:** Kurallar ve sürümler aynı kalır. Ahşap tezgâhta gerçek görünen pil, cam ampul, bakır kablo ve anahtar; ampul yanınca çevresini aydınlatır.
 - **Dosyalar:** yeni `src/engine/circuit3d.js`; `src/engine/circuit.js`, `tests/games.test.mjs`.
-- **Durum:** PR 629, GitHub testi bekleniyor. Deneme: https://claude-devre-3b.huppio.pages.dev/tr/oyun/devre-kur/
+- **Durum:** PR 629 canlıda (01fb1ca9). Canlı görüntüde kolay sürümde robotun bacakları masaya gömülüyordu, düzeltmesi PR 630, testi bekleniyor. Deneme: https://claude-devre-3b.huppio.pages.dev/tr/oyun/devre-kur/
 - **Denendi:** 1956 kural testi, video testi, üç ekran boyu, el fotoğrafıyla sahte kamera. **Denenmedi:** gerçek telefon, canlı kamera, çocuk.
 - **ChatGPT'den beklenen:** `devre-kur` için yeni yatay ve kare kapak (720x480 ve 640x640). Sahne: ahşap tezgâhta mor delikli tahta, krem karolar, sarı parlayan kalın kablolar, pirinç bağlantılar, altın ve mor pil, yanan cam ampul, yanında sevinen robot. Yazı olmasın.
 - **Rapor:** Devre kur artık gerçek bir elektronik masası gibi görünüyor: kablolar bağlanınca akım parlıyor ve cam ampul çevresini aydınlatıyor.
