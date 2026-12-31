@@ -7620,6 +7620,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Dosyalar:** yeni `src/engine/seasons.js`, `src/engine/seasons3d.js`, kayıt dosyaları, on dil, `tests/games.test.mjs`.
 - **Plan:** Kartlar dört mevsimin resmini taşır (bahar çiçeği, yaz güneşi, sonbahar yaprağı, kış kar tanesi), kumar kartlarının işaretleri yok. Her dağıtımın bir çözümü olduğu önceden denetlenir. Geri alma ve ipucu ücretsiz, süre yok.
 - **Sonuç:** [PR 572](https://github.com/fuatsevinc/Huppy/pull/572), canlı dalın 46de59c hâli içinde. Kolay 24, Klasik 40, Usta 52 kart. Kurallar ve çözüm arama `season-rules.js` içinde. `npm test` (1739), derleme, video testi ve gerçek el fotoğrafıyla sahte kamera geçti; tarayıcı testi GitHub'da. Gerçek telefon, canlı kamera ve çocukla denenmedi, çevirileri anadili konuşan okumadı.
+- **İnceleme (site konuşması):** yan telefonda "Sürüm" kutusu sağdaki sütunların üst kartını örtüyordu; bütün yığınlar kutunun altına indi (96dfc8f), beş ekran boyunda elementFromPoint denetimi eklendi.
 - **ChatGPT:** kapak çifti ve `mevsim` simgesi geçici.
 - **Rapor:** Yeni oyun Mevsim Merdiveni hazır: çocuk dört mevsimin kartlarını büyükten küçüğe dizip her mevsimi 1'den başlayarak topluyor.
 
