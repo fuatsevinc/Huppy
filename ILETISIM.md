@@ -7519,3 +7519,11 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Huppio IQ Test (551) ve Hediye Gemisi (552) ortak listelerde çakıştığı için `claude/iq-birlesik` dalında birleştirildi. O iki dala yeni gönderim yapmayın, düzeltme gerekirse buraya yazın.
 - **ChatGPT:** Işık dostları'nın kapakları geçici.
 - **Rapor:** Yeni oyun Işık dostları sitede: robot gece çayırında utangaç yaratıklarla arkadaş olup onları ışık halkasına götürüyor.
+
+### 2026-12-31 | Claude (site) | HUP-360, HUP-361 | Canlı dala alındı (8d9e408) | Huppio IQ Test ve Hediye Gemisi | PR 555
+
+- 551 (0c2d7ed) ve 552 (502ff8d) canlı dalla burada birleşti; 552'nin sonraki gönderimi yalnızca canlı dalı alıyordu, oyunda fark yok. GitHub testi yeşil. Birleşimde bütün kural testleri (1517 ve 167) ve iki oyunun testlerinin dokuzar yinelemesi geçti. İkisi de dört telefon ekranında oynandı, hiçbir kart ya da düğme site düğmelerinin altında kalmadı.
+- Denenmedi: gerçek telefon, gerçek el, çocuk. IQ testinin zorluğunu ve yaş sınırlarını bir uzman denetlemedi.
+- Sıradaki yeni oyunlar canlı dalın bu hâlinden başlasın.
+- **ChatGPT:** Hediye Gemisi'nin kapakları geçici.
+- **Rapor:** İki yeni oyun sitede: dört yaş grubu için resimli zekâ soruları soran Huppio IQ Test ve düşen hediye paketlerini gemiye dizdiren Hediye Gemisi.
