@@ -54,8 +54,8 @@ function tools(R) {
   return kit = { R, strips, ball, glow };
 }
 // Karartılmış zemin: kenarlar koyu, ince ızgara, solda nota adları.
-function backdrop(W, H, U) {
-  const c = canvas(W, H), x = c.getContext('2d'), g = x.createRadialGradient(W / 2, H * .45, U * .2, W / 2, H * .5, Math.hypot(W, H) * .56); g.addColorStop(0, '#120a1838'); g.addColorStop(.6, '#120a1868'); g.addColorStop(1, '#0a0510c8'); x.fillStyle = g; x.fillRect(0, 0, W, H);
+function backdrop(W, H, U, fon) {
+  const c = canvas(W, H), x = c.getContext('2d'), g = x.createRadialGradient(W / 2, H * .45, U * .2, W / 2, H * .5, Math.hypot(W, H) * .56); g.addColorStop(0, '#120a1838'); g.addColorStop(.6, '#120a1868'); g.addColorStop(1, '#0a0510c8'); x.fillStyle = g; if (!fon) x.fillRect(0, 0, W, H);   // manzaranın ortası zaten koyudur
   x.fillStyle = '#ffffff16'; for (let i = 1; i < 8; i++) x.fillRect(W * i / 8, 0, 1, H); x.fillStyle = '#ffffff48'; for (const m of NOTES) if (m % 12 === 0) x.fillRect(0, H * heightOf(m), W, 1);
   x.textAlign = 'left'; x.textBaseline = 'middle'; for (const m of NOTES.slice(1, -1)) { x.font = `700 ${U * .02}px Rubik,system-ui,sans-serif`; x.fillStyle = m % 12 ? '#ffffff80' : '#ffffffe0'; x.fillText(noteText(m), U * .012, H * heightOf(m)); }
   return c;
@@ -124,7 +124,7 @@ Object.assign(Game.prototype, {
   // ---- görünüm
   sketchDraw(x, dt) {
     const S = this.sketchState(), { U, W, H } = this, v = this.view || {}, R = Math.max(5, Math.round(U * .014)), px = p => ({ x: p.x * W, y: p.y * H }), at = S.time % LOOP / LOOP, X = at * W;
-    v.dark ||= backdrop(W, H, U); x.drawImage(v.dark, 0, 0);
+    if (!v.dark || v.lit !== !!v.fon) v.dark = backdrop(W, H, U, v.lit = !!v.fon); x.drawImage(v.dark, 0, 0);
     // Biten kısımlar bir kez çizilip saklanır; her karede yalnızca yeni parça eklenir.
     if (!v.ink || v.ver !== S.ver) { v.ink = canvas(W, H); v.halo = canvas(W / 8, H / 8); v.ver = S.ver; for (const s of S.strokes) { s.inked = 0; s.capped = false; } }
     const ink = v.ink.getContext('2d'), halo = v.halo.getContext('2d');

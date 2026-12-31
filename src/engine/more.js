@@ -7,7 +7,7 @@ const seg = (p, a, b) => { const dx = b.x - a.x, dy = b.y - a.y, t = clamp(((p.x
 
 GAMES.splice(GAMES.findIndex(g => g.id === 'free') + 1, 0,
   { id: 'drums', music: true, icon: 'davul', free: true, tips: true },
-  { id: 'piano', music: true, icon: 'piyano', free: true, fingers: true, glass: true },
+  { id: 'piano', music: true, icon: 'piyano', free: true, fingers: true, glass: true, load: root => import('./piano3d.js').then(m => m.open(root)) },
   { id: 'wave', music: true, icon: 'dalga', free: true, fingers: true });
 GAMES.push(
   { id: 'simon', icon: 'renkler', lives: 3, tips: true },

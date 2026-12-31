@@ -1,5 +1,6 @@
 // Oyun nesneleri. Her resim 200 birimlik karede, ortası (0, 0) ve yarıçapı 80 olacak biçimde kurulur.
 import { THREE, V, G, at, ball, lathe, tube, bar, slab, box, blob, cap, egg, mat, texture, globe, render, cv, STUDIO, TAU, rand, reseed, lerp } from './kit.js';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { coin } from '../../src/engine/cashier.js';
 import { cut, outline } from '../../src/engine/jigsaw.js';
 import { ANIMALS } from './animals.js';
@@ -13,6 +14,8 @@ import { CLOTHES } from './clothes.js';
 import { MASKS } from './masks.js';
 import { earth, pin } from './atlas.js';
 import { hand, person } from './people.js';
+import { cardFace } from '../../src/engine/seasons.js';
+import { PAINT as LAMPS, sign as lampSign } from '../../src/engine/parade.js';
 const C = c => new THREE.Color(c), ring = (R, r, m) => new THREE.Mesh(new THREE.TorusGeometry(R, r, 24, 96), m), disc = (r, h, m, b = 4) => lathe([[0, h / 2], [r - b, h / 2], [r - b * .3, h / 2 - b * .3], [r, h / 2 - b], [r, -h / 2 + b], [r - b * .3, -h / 2 + b * .3], [r - b, -h / 2], [0, -h / 2]], m, false), face = m => { m.rotation.x = Math.PI / 2; return G(m); };
 const leaf = (x, y, z, a) => { const l = ball(1, mat('#3fbf4b', { roughness: .5 }), 32); return at(l, x, y, z, .3, .4, a, [25, 11, 4]); }, stem = (x, y, h = 24) => tube([V(x, y + 8), V(x + 1, y - h * .5), V(x + 7, y - h)], 4.5, mat('#6b4326'));
 const FRUIT = { elma: ['#e8203a', '#fff1cf'], portakal: ['#ff8412', '#ffab3a'], karpuz: ['#1f9440', '#ff4358'], limon: ['#ffd91f', '#fff08c'], erik: ['#6a22b8', '#ffbe5c'] };
@@ -293,6 +296,29 @@ export const PROPS = {
   'gezegen-kap': [() => {
     const cam = mat('#cfeaff', { transparent: true, opacity: .26, roughness: .05, clearcoat: 1, side: THREE.DoubleSide, depthWrite: false }), rim = mat('#58efff', { roughness: .2, clearcoat: 1 }), hoop = (y, r, w) => { const o = new THREE.Mesh(new THREE.TorusGeometry(r, w, 16, 90), rim); return at(o, 0, y, 0, Math.PI / 2 - .25); }, wall = at(new THREE.Mesh(new THREE.CylinderGeometry(70, 70, 132, 64, 1, true), cam), 0, 10, 0, .25);
     return G(at(G(PLANET_ART.jupiter()), -20, 36, 0, 0, 0, 0, .52), at(G(PLANET_ART.dunya()), 38, 48, 10, 0, 0, 0, .33), at(G(PLANET_ART.mars()), 30, 4, 10, 0, 0, 0, .25), at(G(PLANET_ART.gunes()), -4, -66, 0, 0, 0, 0, .3), wall, hoop(-54, 70, 5), at(disc(73, 14, mat('#e6ecf6', { roughness: .25, clearcoat: 1 })), 0, 82, 0, .25));
+  }],
+  // Turuncu küçük tekne: ahşap güverte, beyaz küpeşte, sarı bayrak, can simidi.
+  'liman-tekne': [() => {
+    const g = G(), sh = new THREE.Shape(); sh.moveTo(-86, 34); sh.quadraticCurveTo(-20, 22, 40, 28); sh.quadraticCurveTo(80, 34, 104, 56); sh.quadraticCurveTo(86, -10, 48, -34); sh.lineTo(-62, -34); sh.quadraticCurveTo(-84, -10, -86, 34);
+    const body = new THREE.ExtrudeGeometry(sh, { depth: 46, bevelEnabled: true, bevelThickness: 16, bevelSize: 9, bevelSegments: 8, curveSegments: 24 }); body.translate(0, 0, -23); g.add(new THREE.Mesh(body, mat('#ff5a1f'))); const rim = new THREE.CatmullRomCurve3([[-90, 38], [-20, 27], [40, 33], [82, 41], [108, 60]].map(([a, b]) => new THREE.Vector3(a, b, 34))); for (const z of [0, -68]) { const o = new THREE.Mesh(new THREE.TubeGeometry(rim, 40, 6.5, 12), mat('#ffffff')); o.position.z = z; g.add(o); }
+    g.add(at(new THREE.Mesh(new THREE.BoxGeometry(150, 8, 56), mat('#c98a4e', { roughness: .5 })), -8, -30, 0)); g.add(at(new THREE.Mesh(new THREE.BoxGeometry(52, 36, 44), mat('#fff4dd')), -8, -52, 0), at(new THREE.Mesh(new THREE.BoxGeometry(64, 8, 54), mat('#1f7be0')), -8, -74, 0), at(new THREE.Mesh(new THREE.BoxGeometry(34, 18, 46), mat('#5fc8ee', { roughness: .1 })), -6, -55, 0));
+    g.add(at(new THREE.Mesh(new THREE.CylinderGeometry(3, 3, 60, 12), mat('#ffffff')), -8, -104, 0)); const f = new THREE.Shape(); f.moveTo(0, 0); f.lineTo(44, -13); f.lineTo(0, -28); f.closePath(); g.add(at(new THREE.Mesh(new THREE.ExtrudeGeometry(f, { depth: 3, bevelEnabled: true, bevelSize: 1.5, bevelThickness: 1.5 }), mat('#ffcb2e')), -5, -132, 0)); const r = at(new THREE.Mesh(new THREE.TorusGeometry(15, 6.5, 16, 40), mat('#ffffff')), -46, -4, 44); g.add(r); for (let i = 0; i < 4; i++) { const q = new THREE.Mesh(new THREE.TorusGeometry(15, 7, 16, 12, .6), mat('#e5303f')); q.rotation.z = i * Math.PI / 2; q.position.copy(r.position); g.add(q); }
+    g.rotation.set(.22, -.5, .06); g.scale.setScalar(.88); g.position.y = -34; const o = G(); o.add(g); return o;
+  }],
+  // Üç renkli kâğıt fener, biri havalanmış.
+  'fener-alayi': [() => {
+    const g = G(), wood = mat('#6a4424', { roughness: .5 }); [[0, -44, -26, .98, 0], [1, 44, -26, .98, 0], [2, 0, 46, .98, 10]].forEach(([k, X, Y, s, Z]) => {
+      const c = document.createElement('canvas'); c.width = c.height = 512; const x = c.getContext('2d'); x.fillStyle = LAMPS[k]; x.fillRect(0, 0, 512, 512); const r = x.createRadialGradient(256, 280, 20, 256, 260, 256); r.addColorStop(0, '#fff3b0b0'); r.addColorStop(.6, '#fff3b010'); r.addColorStop(1, '#1a083050'); x.fillStyle = r; x.fillRect(0, 0, 512, 512); x.translate(256, 256); x.scale(215, 215); x.fillStyle = '#fff'; lampSign(x, k); const map = new THREE.CanvasTexture(c); map.colorSpace = THREE.SRGBColorSpace;
+      const p = []; for (let i = 0; i <= 18; i++) { const a = i / 18 * Math.PI; p.push(new THREE.Vector2(13 + Math.sin(a) ** .8 * 33, -Math.cos(a) * 40)); } const q = new THREE.LatheGeometry(p, 48), v = q.attributes.position; for (let i = 0; i < v.count; i++) q.attributes.uv.setXY(i, .5 + v.getX(i) / 96, .5 + v.getY(i) / 96); const l = G(new THREE.Mesh(q, new THREE.MeshPhysicalMaterial({ map, roughness: .4, clearcoat: .6, emissive: '#fff', emissiveMap: map, emissiveIntensity: .35 }))); for (const s of [-1, 1]) l.add(at(new THREE.Mesh(new THREE.CylinderGeometry(17, 17, 9, 28), wood), 0, s * 42, 0)); l.add(at(new THREE.Mesh(new THREE.TorusGeometry(9, 2.6, 10, 28), wood), 0, -53, 0)); l.scale.setScalar(s); g.add(at(l, X, Y, Z, 0, 0, [.12, -.12, 0][k])); }); return g;
+  }],
+  // Yelpaze gibi açılmış dört mevsim kartı.
+  mevsim: [() => {
+    const g = G(), W = 84, H = W * 1.36; [0, 3, 2, 1].forEach((s, i) => { const c = document.createElement('canvas'), k = 384; c.width = k; c.height = k * 1.36; const x = c.getContext('2d'), n = [3, 1, 4, 2][s]; cardFace(x, s * 13 + n - 1, k); const map = new THREE.CanvasTexture(c); map.colorSpace = THREE.SRGBColorSpace; map.anisotropy = 8; const p = G(), face = new THREE.Mesh(new THREE.PlaneGeometry(W - 1, H - 1), new THREE.MeshPhysicalMaterial({ map, transparent: true, roughness: .35, clearcoat: .5 })); p.add(new THREE.Mesh(new RoundedBoxGeometry(W + 2, H + 2, 5, 5, 2.4), mat('#fff8ea', { roughness: .4 })), at(face, 0, 0, 2.8)); const a = (1.5 - i) * .36; g.add(at(p, -Math.sin(a) * 88, Math.cos(a) * 88 - 78, i * 9, 0, 0, a)); }); g.rotation.set(-.12, -.22, 0); g.scale.setScalar(.88); return g;
+  }],
+  // Üst üste üç resimli taş.
+  taslar: [() => {
+    const g = G(), tint = ['#2fb0a2', '#ff9a3c', '#8d63e8']; for (const [i, X, Y, r] of [[0, -20, -46, -.06], [1, 16, -6, .05], [2, -4, 36, -.03]]) { const p = G(); p.add(at(new THREE.Mesh(new RoundedBoxGeometry(128, 20, 104, 5, 8), mat(tint[i], { roughness: .3, clearcoat: .8 })), 0, -9, 0), at(new THREE.Mesh(new RoundedBoxGeometry(128, 24, 104, 5, 9), mat('#fff4de', { roughness: .3, clearcoat: .8 })), 0, 9, 0)); g.add(at(p, X, Y, 0, 0, r * 3, 0)); }
+    const s = new THREE.Shape(); for (let i = 0; i < 10; i++) { const a = i * Math.PI / 5 + Math.PI / 2, q = i % 2 ? 17 : 38; s.lineTo(Math.cos(a) * q, Math.sin(a) * q); } g.add(at(new THREE.Mesh(new THREE.ExtrudeGeometry(s, { depth: 6, bevelEnabled: true, bevelThickness: 3, bevelSize: 3, bevelSegments: 4 }), mat('#ffc21a', { roughness: .3, clearcoat: .8 })), -4, 60, 0, -Math.PI / 2, 0, 0)); g.rotation.x = Math.PI; const all = G(g); all.rotation.set(.62, -.42, 0); return all;
   }],
   // Dört renkli yapboz parçası, biri yerine oturmak üzere havada.
   yapboz: [() => {

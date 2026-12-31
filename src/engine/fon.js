@@ -1,7 +1,7 @@
 // Kamerasız oyunda oyunun arkasındaki gerçekçi manzara (public/fon). Kamerayla oynarken inmez ve çizilmez.
 // at: manzaranın ufku ekranın neresine gelsin (yükseklik oranı); yer çizgisi olan oyunda manzara ona oturur.
 export const FON = {
-  keeper: { pic: 'kaleci' }, drums: { pic: 'bateri' }, pop: { pic: 'balon-patlat' }, slice: { pic: 'meyve-kes' }, harvest: { pic: 'meyve-kes' }, four: { pic: 'meyve-kes' }, vines: { pic: 'robot-sapani' }, hoses: { pic: 'meyve-kes' }, hogs: { pic: 'meyve-kes' }, lantern: { pic: 'yorunge' }, yarn: { pic: 'meyve-kes' }, jigsaw: { pic: 'meyve-kes' },
+  keeper: { pic: 'kaleci' }, drums: { pic: 'bateri' }, pop: { pic: 'balon-patlat' }, slice: { pic: 'meyve-kes' }, harvest: { pic: 'meyve-kes' }, four: { pic: 'meyve-kes' }, vines: { pic: 'robot-sapani' }, hoses: { pic: 'meyve-kes' }, hogs: { pic: 'meyve-kes' }, lantern: { pic: 'yorunge' }, yarn: { pic: 'meyve-kes' }, jigsaw: { pic: 'meyve-kes' }, tiles: { pic: 'meyve-kes' }, seasons: { pic: 'meyve-kes' },
   catch: { pic: 'meyve-yakala' }, mole: { pic: 'kostebek' }, ball: { pic: 'top-sektir' }, kick: { pic: 'ayakla-top-sektir' },
   dodge: { pic: 'zipla-ve-egil' }, fight: { pic: 'yumruk-ve-tekme' }, pose: { pic: 'poz-ver' }, brick: { pic: 'tugla-tuneli' }, aim: { pic: 'renkli-balon-atisi' }, pour: { pic: 'renkli-balon-atisi' },
   chain: { pic: 'besin-zinciri' }, grow: { pic: 'tohumdan-cicege' }, quiz: { pic: 'sayi-balonlari' }, count: { pic: 'kac-parmak' }, row: { pic: 'uclu-sira' },
@@ -16,6 +16,7 @@ export const FON = {
   train: { pic: 'oruntu-treni' }, float: { pic: 'yuzer-mi-batar-mi' }, molecule: { pic: 'molekul-fabrikasi' }, split: { pic: 'karisimi-ayir' }, shapes: { pic: 'sekil-yerlestir' },
   pairs: { pic: 'esini-bul' }, differ: { pic: 'farki-bul' }, puppet: { pic: 'golge-kuklasi' }, weather: { pic: 'hava-nasil' }, eyes: { pic: 'hayvan-gozu' },
   trace: { pic: 'havada-harf-ciz' }, color: { pic: 'boyama-kitabi' }, foam: { pic: 'kopuk-patlat' }, atlas: { pic: 'haritada-bul' }, rps: { pic: 'tas-kagit-makas' }, simon: { pic: 'renk-hafizasi' },
+  guitar: { pic: 'hava-gitari' }, violin: { pic: 'keman' }, beat: { pic: 'ritim-yagmuru' }, wave: { pic: 'sihirli-ses' }, scale: { pic: 'terazi' },   sketch: { pic: 'muzik-ciz' }, piano: { pic: 'piyano' }, sax: { pic: 'saksafon' }, trumpet: { pic: 'trompet' },
   sling: { pic: 'robot-sapani', far: { yatay: .57, dikey: .40 }, at: { yatay: .80, dikey: .66 } },
 };
 const V = 1, wayOf = (W, H) => W > H ? 'yatay' : 'dikey';

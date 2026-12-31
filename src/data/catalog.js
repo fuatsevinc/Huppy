@@ -95,6 +95,10 @@ import '../engine/yarn.js';
 import '../engine/panes.js';
 import '../engine/iq.js';
 import '../engine/jigsaw.js';
+import '../engine/tiles.js';
+import '../engine/seasons.js';
+import '../engine/parade.js';
+import '../engine/quay.js';
 import '../engine/flight.js';
 import '../engine/crawl.js';
 import '../engine/wild.js';
@@ -141,6 +145,10 @@ import '../engine/halo.js';
 import '../engine/voxel.js';
 import '../engine/beacon.js';
 import '../engine/glimmer.js';
+import '../engine/orchard.js';
+import '../engine/cottage.js';
+import '../engine/bistro.js';
+import '../engine/pamper.js';
 import '../engine/brick.js';
 import '../engine/sling.js';
 import '../engine/balloons.js';
@@ -175,6 +183,10 @@ const CONTENT = {
   dodge: { slug: 'zipla-ve-egil', category: 'beden', color: '#0c94a6' },
   fight: { slug: 'yumruk-ve-tekme', category: 'beden', color: '#2a1f4a' },
   pose: { slug: 'poz-ver', category: 'beden', color: '#b14bff' },
+  pamper: { slug: 'bebek-robota-bak', category: 'hizli', color: '#ff7fae' },
+  bistro: { slug: 'robotun-mutfagi', category: 'hizli', color: '#e8542f' },
+  cottage: { slug: 'robotun-evi', category: 'hizli', color: '#c8482f' },
+  orchard: { slug: 'robotun-bahcesi', category: 'hizli', color: '#4a8f2a' },
   glimmer: { slug: 'isik-dostlari', category: 'hizli', color: '#5a4fc8' },
   beacon: { slug: 'fener-adasi', category: 'hizli', color: '#1f8fc4' },
   voxel: { slug: 'blok-dunyasi', category: 'hizli', color: '#3f9a3a' },
@@ -286,6 +298,10 @@ const CONTENT = {
   panes: { slug: 'sayi-penceresi', category: 'zihin', color: '#2f6fc4' },
   yarn: { slug: 'kelime-yumagi', category: 'zihin', color: '#c0457a' },
   jigsaw: { slug: 'robot-yapbozu', category: 'zihin', color: '#1f8f9e' },
+  tiles: { slug: 'taslarin-altindaki-resim', category: 'zihin', color: '#7a56d8' },
+  seasons: { slug: 'mevsim-merdiveni', category: 'zihin', color: '#1f8a72' },
+  parade: { slug: 'fener-alayi', category: 'zihin', color: '#4a2f9e' },
+  quay: { slug: 'yol-ver-kaptan', category: 'zihin', color: '#0f7fb8' },
   depot: { slug: 'robot-deposu', category: 'zihin', color: '#a5652f' },
   chess: { slug: 'satranc', category: 'zihin', color: '#2d4f86' },
   checkers: { slug: 'dama', category: 'zihin', color: '#a5633a' },

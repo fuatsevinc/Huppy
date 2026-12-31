@@ -39,6 +39,10 @@ import { drawPeg, drawYarn } from '../engine/yarn.js';
 import { drawPanes, split } from '../engine/panes.js';
 import { drawFig } from '../engine/iq-cizim.js';
 import { cut as cutPuzzle, drawJig, scene as meadow } from '../engine/jigsaw.js';
+import { drawStone } from '../engine/tiles.js';
+import { cardBack, cardFace } from '../engine/seasons.js';
+import { drawPaper, drawSleeper } from '../engine/parade.js';
+import { HULL, drawBoat } from '../engine/quay.js';
 let puzzle3 = null;
 import { drawTruck } from '../engine/depot.js';
 import { MINIS, drawMini } from '../engine/snake.js';
@@ -86,6 +90,10 @@ export const scenes = {
   four: ['#6fb6e8','#2f7a45','robot-sevinc robot-merhaba'],
   iq: ['#9a7bf0','#3a2a96','robot-dusun robot-sevinc'],
   panes: ['#8fd3ff','#2f5fae','robot-sevinc robot-merhaba'],
+  quay: ['#7fdcf2','#0d5f9c','robot-sevinc robot-merhaba'],
+  parade: ['#6f5fd0','#191245','robot-sevinc robot-merhaba'],
+  seasons: ['#a5ecd8','#12604f','robot-sevinc robot-merhaba'],
+  tiles: ['#cdbcff','#5a3fb8','robot-sevinc elma h-kedi roket'],
   jigsaw: ['#8fe0e6','#1f7f8e','robot-sevinc robot-merhaba'],
   yarn: ['#ffb7cf','#a03468','robot-sevinc robot-merhaba'],
   lantern: ['#5a6fd0','#141a52','robot-sevinc robot-merhaba'],
@@ -113,6 +121,10 @@ export const scenes = {
   bee: ['#ffe89a','#c98a08','yaban-ari'],
   octopus: ['#f2a58c','#7a2a3a','yaban-ahtapot'],
   snake: ['#2fa58c','#17456f','robot-tamam robot-sevinc'],
+  pamper: ['#bfe6f2','#ff7fae','bebek-robota-bak robot-merhaba robot-sevinc'],
+  bistro: ['#8fd05a','#e8542f','robotun-mutfagi robot-merhaba robot-sevinc'],
+  cottage: ['#9fdcff','#6fae3a','robotun-evi robot-merhaba'],
+  orchard: ['#8fd6ff','#6fae3a','robotun-bahcesi robot-merhaba'],
   glimmer: ['#232c66','#1f5a48','isik-dostlari robot-merhaba'],
   beacon: ['#1f9bd0','#1b5f9a','fener-adasi robot-merhaba robot-sevinc'],
   voxel: ['#4a9af0','#e2553f','blok-dunyasi robot-merhaba'],
@@ -649,6 +661,28 @@ export function paint(ctx, id, time, target) {
       // Sayılar sırayla bulunur, camlar renklenir, sonunda balık görünür.
       if(!paneCard){ let k=5; paneCard=split(9,()=>(k=(k*16807)%2147483647)/2147483647); paneCard.forEach((c,i)=>{ c.k=(i*4+2)%9; }); } const t=time%5.4, n=t*2.4-.8, lit=i=>Math.min(1,Math.max(0,(n-paneCard[i].k)*2.2)), bob=Math.sin(time*2)*1.2; drawPanes(x,paneCard,'balik',58,44,37,lit,i=>lit(i)<.5?paneCard[i].k+1:''); draw(n>9?'robot-sevinc':'robot-merhaba',21,78+bob,38); break;
     }
+    case 'quay': {
+      // Yeşil tekne yukarı kayar, robotun teknesi açılan yoldan çıkar.
+      const t=time%4.2, e=v=>{ v=Math.min(1,Math.max(0,v)); return v*v*(3-2*v); }, up=e((t-.6)/.7), go=t>1.6?(t-1.6)**2*17:0, boat=(X,Y,a,l,c,me)=>{ x.save(); x.translate(X,Y); x.rotate(a); x.scale(20,20); drawBoat(x,l,c,me); x.restore(); };
+      boat(27,24+Math.sin(time*2)*.5,0,2,HULL[1]); boat(76,54-up*27,-Math.PI/2,2,HULL[2]); boat(50,82+Math.sin(time*2+1)*.5,0,3,HULL[4]); boat(32+go,56,0,2,HULL[0],true); draw(up>.9?'robot-sevinc':'robot-merhaba',27+go,49,27); break;
+    }
+    case 'parade': {
+      // Üçüncü mavi fener sıraya katılır, üçü birden göğe uçar.
+      const t=time%4.2, on=Math.min(1,Math.max(0,(t-.6)/.5)), up=Math.max(0,t-1.4), lamp=(k,X,Y,w)=>{ x.save(); x.translate(X,Y); x.scale(w,w); drawPaper(x,k); x.restore(); };
+      drawSleeper(x,88,72,21,false,time); [0,2,1,1].forEach((k,i)=>{ const fly=k===1?up*up*34:0; lamp(k,10+i*16,72-Math.abs(Math.sin(time*3+i))*1.5-fly,16); });
+      lamp(1,50+(58-50)*on,46+(72-46)*on-up*up*34,16); draw(up>.2?'robot-sevinc':'robot-merhaba',44,32,34); break;
+    }
+    case 'seasons': {
+      // Dört kart sırayla merdivene iner, sonra robot sevinir.
+      const t=time%4.4, w=27; const lay=(c,X,Y)=>{ x.save(); x.translate(X,Y); if(c<0) cardBack(x,w); else cardFace(x,c,w); x.restore(); };
+      lay(-1,66,8); [17,42,28,1].forEach((c,i)=>{ const u=Math.min(1,Math.max(0,(t-.3-i*.6)/.4)), e=u*u*(3-2*u); if(u>0) lay(c,66+(12-66)*e,8+(4+i*13-8)*e-Math.sin(e*Math.PI)*8); });
+      draw(t>2.7?'robot-sevinc':'robot-merhaba',72,66-(t>2.7?Math.abs(Math.sin(t*6))*4:0),40); break;
+    }
+    case 'tiles': {
+      // Aynı taşlar ikişer ikişer kalkar, altından robot çıkar.
+      const t=time%4.6, s=24, K=['elma','h-kedi','roket','h-kedi','roket','elma'], at=[.6,1.3,2,1.3,2,.6]; x.fillStyle='#6d4325'; x.fillRect(10,16,80,56); const g=x.createLinearGradient(0,19,0,69); g.addColorStop(0,'#5cc4ff'); g.addColorStop(.6,'#d6f4ff'); g.addColorStop(.62,'#6fce5b'); g.addColorStop(1,'#2f8f45'); x.fillStyle=g; x.fillRect(13,19,74,50); draw('robot-sevinc',50,45,46+(t>2.6?Math.abs(Math.sin(t*6))*3:0));
+      K.forEach((k,i)=>{ const u=(t-at[i])/.45, back=(t-4.1)/.4, on=back>0?Math.min(1,back):u<1?1:0; if(!on) return; x.save(); x.globalAlpha=back>0?on:u>0?1-u:1; drawStone(x,26+(i%3)*s,32+(i/3|0)*s-(u>0&&back<0?u*9:0),s,sprite(k),0); x.restore(); }); break;
+    }
     case 'jigsaw': {
       // Parçalar sırayla yerine oturur, resim tamamlanınca robot sevinir.
       if(!puzzle3){ const c=document.createElement('canvas'); c.width=360; c.height=240; meadow(c.getContext('2d'),360,240); let n=0; puzzle3={c,K:cutPuzzle(3,2,()=>(n=(n*37+11)%97)/97)}; }
@@ -744,6 +778,31 @@ export function paint(ctx, id, time, target) {
       if(t<meet){ const [a,b]=p(k); drawMini(x,a,b-Math.abs(Math.sin(time*4))*2,5.4,MINIS[7],{t:time,wave:true}); }
       x.beginPath(); for(let i=0;i<=n*4;i++){ const [a,b]=p(u0-i*.075); i?x.lineTo(a,b):x.moveTo(a,b); } x.lineJoin='round'; x.strokeStyle='#1c1430'; x.lineWidth=3.4; x.stroke(); x.strokeStyle='#5ff4ff'; x.lineWidth=1.5; x.stroke();
       for(let i=n;i>0;i--){ const [a,b]=p(u0-i*.3); drawMini(x,a,b,4.8,MINIS[i===5?7:i-1],{t:time+i}); } { const [a,b]=p(u0); draw(t>meet&&t<meet+1?'robot-sevinc':'robot-tamam',a,b-3,23); } break;
+    }
+    case 'pamper': {
+      // Biberon bebek robota gelir, robot sevinir, kalpler uçuşur.
+      x.fillStyle='#bfe6f2'; x.fillRect(0,0,100,100); x.fillStyle='rgba(255,255,255,.35)'; for(let i=0;i<8;i++) x.fillRect(i*14,0,7,74); x.fillStyle='#fffaf0'; x.fillRect(0,56,100,20); x.fillStyle='#e0a066'; x.fillRect(0,74,100,26); x.fillStyle='#6fc4ea'; x.beginPath(); x.ellipse(50,88,36,9,0,0,7); x.fill(); x.fillStyle='#ffd24a'; x.beginPath(); x.ellipse(50,88,23,5.6,0,0,7); x.fill();
+      const u=(time*.26)%1, w=Math.min(1,u/.3), k=w*w*(3-2*w), joy=u>.62, X=92-30*k+(joy?(u-.62)*110:0), Y=74-26*k; draw(joy?'robot-sevinc':'robot-merhaba',46,60-(joy?Math.abs(Math.sin(time*9))*5:0),52,joy?.07*Math.sin(time*9):0); x.save(); x.translate(X,Y); x.rotate(-.9*k); x.fillStyle='#fff'; x.beginPath(); x.roundRect(-5.5,-6,11,17,3.5); x.fill(); x.fillStyle='#8fd0ff'; x.fillRect(-5.5,1,11,4); x.fillStyle='#ff8fb8'; x.beginPath(); x.roundRect(-4.6,-9.5,9.2,4,1.4); x.fill(); x.fillStyle='#ffcfa8'; x.beginPath(); x.ellipse(0,-11.5,2.4,3.2,0,0,7); x.fill(); x.restore();
+      if(joy) for(let i=0;i<4;i++){ const p=((u-.62)/.38+i*.2)%1, a=22+i*17, b=50-p*36, r=4*Math.sin(p*3.14); x.fillStyle='#ff5f94'; x.beginPath(); x.moveTo(a,b+r); x.bezierCurveTo(a-r*1.6,b,a-r*.8,b-r*1.2,a,b-r*.4); x.bezierCurveTo(a+r*.8,b-r*1.2,a+r*1.6,b,a,b+r); x.fill(); } break;
+    }
+    case 'bistro': {
+      // Malzemeler sırayla hamura düşer, pizza tamamlanır.
+      const g=x.createLinearGradient(0,0,0,70); g.addColorStop(0,'#8fd6ff'); g.addColorStop(1,'#e6f8ff'); x.fillStyle=g; x.fillRect(0,0,100,100); x.fillStyle='#7cc04a'; x.beginPath(); x.ellipse(50,66,80,22,0,0,7); x.fill(); const u=(time*.24)%1, ok=u>.78; draw(ok?'robot-sevinc':'robot-merhaba',50,34-(ok?Math.abs(Math.sin(time*9))*4:0),50,ok?.06*Math.sin(time*9):0); x.fillStyle='#fff'; for(const [a,b,r] of [[42,8,5],[50,5,6.5],[58,8,5]]){ x.beginPath(); x.arc(a,b-(ok?Math.abs(Math.sin(time*9))*4:0),r,0,7); x.fill(); }
+      x.fillStyle='#e8bd80'; x.fillRect(0,58,100,34); x.fillStyle='#fdfaf0'; x.fillRect(0,92,100,8); x.fillStyle='#2fa8b8'; for(let i=0;i<10;i+=2) x.fillRect(i*10,92,10,8); const disc=(c,r)=>{ x.fillStyle=c; x.beginPath(); x.ellipse(50,75,r,r*.5,0,0,7); x.fill(); }; disc('#d99a48',28); disc('#f4cb86',26.5); if(u>.18) disc('#e0402c',22); if(u>.36) disc('#ffd65a',20.5);
+      for(let i=0;i<7;i++){ const p=(u-.44-i*.035)/.1; if(p<0) continue; const a=i*2.4, r=16*Math.sqrt((i+.5)/7), q=Math.min(1,p), X=50+Math.cos(a)*r, Y=75+Math.sin(a)*r*.5-(1-q*q)*42; x.fillStyle=i%2?'#e0341f':'#3f4a2a'; x.beginPath(); x.ellipse(X,Y,i%2?4:2.6,i%2?2.4:2,0,0,7); x.fill(); x.fillStyle=i%2?'#ff8a68':'#e8402f'; x.beginPath(); x.ellipse(X,Y,i%2?2.6:1,i%2?1.5:.8,0,0,7); x.fill(); } break;
+    }
+    case 'cottage': {
+      // Robot koltuğu taşır, oda dolunca lamba yanar.
+      const g=x.createLinearGradient(0,0,0,70); g.addColorStop(0,'#7cc9ff'); g.addColorStop(1,'#e2f6ff'); x.fillStyle=g; x.fillRect(0,0,100,100); x.fillStyle='#7cc04a'; x.fillRect(0,86,100,14); x.fillStyle='#d8482f'; x.beginPath(); x.moveTo(6,34); x.lineTo(20,12); x.lineTo(80,12); x.lineTo(94,34); x.fill(); x.fillStyle='#fff6e6'; x.fillRect(12,34,76,54);
+      const u=(time*.2)%1, on=u>.55&&u<.96, c=on?'#ffbd92':'#c98a68'; x.fillStyle=c; x.fillRect(15,38,70,46); x.fillStyle='#b97a48'; x.fillRect(15,80,70,5); x.fillStyle='#8fd6ff'; x.fillRect(22,46,14,14); x.strokeStyle='#fff'; x.lineWidth=1.6; x.strokeRect(22,46,14,14); x.beginPath(); x.moveTo(29,46); x.lineTo(29,60); x.moveTo(22,53); x.lineTo(36,53); x.stroke(); if(on){ const l=x.createRadialGradient(62,46,2,62,54,30); l.addColorStop(0,'rgba(255,232,150,.95)'); l.addColorStop(1,'rgba(255,232,150,0)'); x.fillStyle=l; x.fillRect(32,38,53,46); } x.fillStyle=on?'#ffe07a':'#d8b070'; x.beginPath(); x.moveTo(57,48); x.lineTo(60,42); x.lineTo(64,42); x.lineTo(67,48); x.fill();
+      const w=Math.min(1,u/.45), X=16+44*w, put=u>.5, sx=put?64:X, sy=put?80-Math.max(0,.56-u)*250:42; x.save(); x.globalAlpha=u>.96?(1-u)/.04:1; x.fillStyle='#ff7a4a'; x.beginPath(); x.roundRect(sx-13,sy-13,26,9,4); x.fill(); x.fillStyle='#ff9a6a'; x.beginPath(); x.roundRect(sx-11,sy-7,22,5,2); x.fill(); x.fillStyle='#e8602f'; x.beginPath(); x.roundRect(sx-15,sy-9,5,9,2); x.roundRect(sx+10,sy-9,5,9,2); x.fill(); x.restore();
+      draw('robot-merhaba',put?42:X,64-Math.abs(Math.sin(time*(put?5:8)))*2,32,0); break;
+    }
+    case 'orchard': {
+      // Filiz büyür, havuç olgunlaşır, robot onu toplar.
+      const g=x.createLinearGradient(0,0,0,60); g.addColorStop(0,'#7cc9ff'); g.addColorStop(1,'#e2f6ff'); x.fillStyle=g; x.fillRect(0,0,100,100); x.fillStyle='#ffe07a'; x.beginPath(); x.arc(82,16,8,0,7); x.fill(); x.fillStyle='#7cc04a'; x.beginPath(); x.ellipse(24,58,50,18,0,0,7); x.ellipse(84,60,46,16,0,0,7); x.fill(); x.fillStyle='#d8b07a'; x.fillRect(0,58,100,42); x.fillStyle='#a8683a'; x.beginPath(); x.roundRect(4,74,92,20,3); x.fill(); x.fillStyle='#5a3820'; x.beginPath(); x.roundRect(7,72,86,10,4); x.fill();
+      const u=(time*.22)%1; for(let i=0;i<4;i++){ const X=18+i*21, k=Math.max(0,Math.min(1,(u-.05-i*.03)/.4)), up=i===2?0:Math.max(0,Math.min(1,(u-.62-i*.08)/.12)), a=up>0&&u>.95?(1-u)/.05:1; if(k<=0) continue; x.save(); x.globalAlpha=a; x.translate(X,76-up*20); x.fillStyle='#ff8a2a'; x.beginPath(); x.moveTo(-5*k,0); x.quadraticCurveTo(0,-4*k,5*k,0); x.quadraticCurveTo(3*k,9*k*Math.max(.25,up),0,16*k*Math.max(.2,up)); x.quadraticCurveTo(-3*k,9*k*Math.max(.25,up),-5*k,0); x.fill(); x.fillStyle='#4fae3a'; for(const q of [-.55,0,.55]){ x.save(); x.rotate(q+.1*Math.sin(time*3+i)); x.beginPath(); x.ellipse(0,-9*k,2.4*k,8*k,0,0,7); x.fill(); x.restore(); } x.restore(); }
+      draw('robot-merhaba',20+60*Math.max(0,Math.min(1,(u-.55)/.4)),46-Math.abs(Math.sin(time*6))*2,36,0); if(u>.18&&u<.5) for(let i=0;i<9;i++){ const v=(time*1.6+i*.21)%1; x.fillStyle='rgba(90,180,255,.85)'; x.beginPath(); x.ellipse(14+i*9,50+v*22,1,2.4,0,0,7); x.fill(); } break;
     }
     case 'glimmer': {
       // Çalıdan çıkan yaratık robotun fenerini izler, kalbi dolar.
