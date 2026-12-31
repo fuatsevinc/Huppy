@@ -87,6 +87,7 @@ import * as Shield from '../src/engine/shield.js';
 import * as Sprinkler from '../src/engine/sprinkler.js';
 import * as Halo from '../src/engine/halo.js';
 import * as Voxel from '../src/engine/voxel.js';
+import * as Beacon from '../src/engine/beacon.js';
 import * as Hoop from '../src/engine/hoops.js';
 import * as Golf from '../src/engine/golf.js';
 import { BIRDS, Land, project } from '../src/engine/flight.js';
@@ -6520,12 +6521,47 @@ test('blok dünyası: serbest sürümde küp yana ve üste konur, silinir, ada d
 test('blok dünyası: kartlar ve döndürme düğmesi her boyda sığar ve birbirine binmez', () => {
   for (const [W, H] of [[1280, 720], [720, 1280], [360, 740], [844, 390], [1280, 592]]) for (const mode of ['klasik', 'serbest']) { const g = new Game('voxel', W, H, null, { touch: true, mode }); g.wait = 0; g.update(1 / 60, []); const P = g.voxelPlace(), L = [...P.cards, P.spin]; L.forEach((q, i) => { assert.ok(q.x - q.s / 2 >= 0 && q.x + q.s / 2 <= W && q.y - q.s / 2 >= 0 && q.y + q.s / 2 <= H, `${W}x${H} ${mode} ${i}`); for (const o of L.slice(i + 1)) assert.ok(Math.abs(o.x - q.x) >= (q.s + o.s) * .49 || Math.abs(o.y - q.y) >= (q.s + o.s) * .49, `${W}x${H} ${mode}`); }); }
 });
+// ---- Fener adası
+// Yapay oyuncu: advise() gidilecek kareyi söyler; oyuncu orayı elle ya da dokunarak gösterir, tuşla ise yolu kendisi yürür. lag: karar aralığı.
+const beaconBot = (mode, by, { W = 1280, H = 720, secs = 700, lag = .4, care = 1, stop } = {}) => {
+  const g = new Game('beacon', W, H, null, { touch: by !== 'el', mode }), t = new Touch(), hz = 30; let n = .5, down = false, keys = [], aim = { x: W / 2, y: H / 2 }; g.wait = 0;
+  for (let i = 0; i < hz * secs && !g.over && !stop?.(g); i++) {
+    const Q = g.beacon_, I = Q?.isle; if (down) { t.release(1); down = false; } if (Q && (n -= 1 / hz) <= 0) { n = lag; const c = Beacon.advise(Q, care); if (c) { const { F } = Beacon.flood(I, Math.round(Q.man.x), Math.round(Q.man.y), Q.keys), P = Beacon.track(I, F, ...c), far = P[Math.min(P.length - 1, 3)], p = g.beaconPoint(...far); aim = { x: Math.min(W - 4, Math.max(4, p.x)), y: Math.min(H - 4, Math.max(4, p.y)) }; if (by === 'dokun') { t.press(1, aim.x, aim.y); down = true; } } }
+    if (by === 'el') { const l = handUp([0, 1, 0, 0, 0], W / 2, H / 2, 90), dx = aim.x - l[8].x, dy = aim.y - l[8].y; g.update(1 / hz, [{ id: 1, c: { ...aim }, l: l.map(p => ({ ...p, x: p.x + dx, y: p.y + dy })) }]); continue; }
+    if (by === 'tuş' && Q) { const m = Q.man, c = Beacon.advise(Q, care), P = c ? Beacon.track(I, Beacon.flood(I, Math.round(m.x), Math.round(m.y), Q.keys).F, ...c) : [], to = P[1] || P[0] || [m.x, m.y], dx = to[0] - m.x, dy = to[1] - m.y, want = [dx > .12 ? 'ArrowRight' : dx < -.12 ? 'ArrowLeft' : '', dy > .12 ? 'ArrowDown' : dy < -.12 ? 'ArrowUp' : ''].filter(Boolean); for (const k of keys) if (!want.includes(k)) t.key(k, false, g); for (const k of want) if (!keys.includes(k)) t.key(k, true, g); keys = want; }
+    g.update(1 / hz, t.hands(g, 1 / hz));
+  } return g;
+};
+test('fener adası: her ada çözülür, anahtar kapısının arkasında kalmaz', () => {
+  for (let s = 1; s <= 240; s++) seeded(s * 7919, () => { const I = Beacon.island(s % 9), Q = { isle: I, keys: [], man: { x: I.man[0], y: I.man[1] } }; let done = false; assert.ok(Beacon.next(Q)); assert.notDeepEqual(Beacon.next(Q), [I.tower.dx, I.tower.dy], `ada ${s}: fener baştan açık olmaz`); for (let i = 0; i < 12 && !done; i++) { const n = Beacon.next(Q); assert.ok(n, `ada ${s} tıkandı`); Q.man = { x: n[0], y: n[1] }; if (n[0] === I.tower.dx && n[1] === I.tower.dy) { done = true; break; } const k = I.keys.findIndex(k => k.x === n[0] && k.y === n[1]); if (k >= 0) Q.keys.push(I.keys.splice(k, 1)[0].c); else I.buttons.find(b => b.x === n[0] && b.y === n[1]).door.open = true; } assert.ok(done, `ada ${s}`);
+    for (const d of I.doors) d.open = true; const { D } = Beacon.flood(I, ...I.man); for (const o of [...I.gems, ...I.chests, ...I.suns, ...I.foes]) assert.ok(D[o.x + o.y * I.W] >= 0, `ada ${s}: ulaşılmayan eşya`); });
+});
+test('fener adası: dikkatli oyuncu yıldız alır, yerinde duran almaz', () => {
+  for (const mode of Object.keys(Beacon.RULES)) { let one = 0, two = 0; const L = [2, 5, 8, 11]; for (const s of L) { const g = seeded(s * 7919, () => beaconBot(mode, 'dokun')); assert.ok(g.over, `${mode} biter`); if (g.score >= g.stars[0]) one++; if (g.score >= g.stars[1]) two++; } assert.equal(one, L.length, `${mode} bir yıldız`); assert.ok(two >= 2, `${mode} iki yıldız: ${two}`); const g = seeded(3 * 7919, () => { const g = new Game('beacon', 1280, 720, null, { touch: true, mode }); g.wait = 0; for (let i = 0; i < 30 * 260 && !g.over; i++) g.update(1 / 30, []); return g; }); assert.ok(g.over, `${mode} boşta biter`); assert.ok(g.score < g.stars[0]); }
+});
+test('fener adası: el, dokunma ve tuşla her ekranda oynanır', () => {
+  let s = 8100; for (const by of ['el', 'dokun', 'tuş']) for (const [W, H] of [[1280, 720], [720, 1280], [360, 740]]) for (const mode of ['klasik', 'sakin']) { const g = seeded(s++ * 7919, () => beaconBot(mode, by, { W, H, secs: 70, stop: g => { const m = g.beacon_?.man; if (m) assert.ok(Number.isFinite(m.x) && !g.beaconHit(g.beacon_.isle, m.x, m.y, .28), `${mode} ${by} duvara girdi`); } })); assert.ok(g.beacon_.no >= 1 || g.over, `${mode} ${by} ${W}: fener yanmadı`); assert.ok(g.score > 8, `${mode} ${by} ${W}: ${g.score}`); }
+});
+const beaconNew = (mode, s = 5) => seeded(s * 7919, () => { const g = new Game('beacon', 1280, 720, null, { touch: true, mode }); g.wait = 0; g.update(1 / 60, []); g.beacon_.isle.foes = []; g.beacon_.isle.gems = []; return g; });
+test('fener adası: kapı kendi anahtarıyla açılır, basma taşı köprüyü indirir', () => {
+  const g = beaconNew('klasik'), Q = g.beacon_, I = Q.isle, d = I.doors.find(d => d.k === 'kapi'), near = [[1, 0], [-1, 0], [0, 1], [0, -1]].map(([a, b]) => [d.x + a, d.y + b]).find(([x, y]) => Beacon.free(I, x, y)); Q.man.x = near[0]; Q.man.y = near[1]; run60(g, .2); assert.ok(!d.open); assert.equal(Q.want, d.c); Q.keys = [d.c]; const n = g.score; run60(g, .2); assert.ok(d.open); assert.deepEqual(Q.keys, []); assert.equal(g.score, n + 3);
+  const k = seeded(6 * 7919, () => { const g = new Game('beacon', 1280, 720, null, { touch: true, mode: 'klasik' }); g.wait = 0; g.update(1 / 60, []); g.beaconIsle(g.beacon_); return g; }), b = k.beacon_.isle.buttons[0]; assert.ok(b, 'ikinci adada köprü vardır'); assert.ok(!Beacon.free(k.beacon_.isle, b.door.x, b.door.y)); k.beacon_.man.x = b.x; k.beacon_.man.y = b.y; run60(k, .1); assert.ok(b.door.open && Beacon.free(k.beacon_.isle, b.door.x, b.door.y));
+});
+test('fener adası: mor robot klasikte can götürür, güneş onu uyutur, kovalama odada kalır', () => {
+  const foe = (mode, set = () => {}) => { const g = beaconNew(mode), Q = g.beacon_, I = Q.isle; Q.safe = 0; I.foes = [{ id: 0, r: I.start, x: Q.man.x + .5, y: Q.man.y, way: [I.man, I.man, I.man], n: 0, step: 0, face: 0, run: 0, nap: 0, path: null }]; set(g, Q, I); run60(g, .2); return { g, Q, f: I.foes[0] }; };
+  const a = foe('klasik'); assert.equal(a.g.lives, 2); assert.ok(a.Q.safe > 2); const b = foe('sure'); assert.ok(!b.g.over && b.Q.stun > 1); const c = foe('klasik', (g, Q) => { Q.glow = 5; }); assert.equal(c.g.lives, 3); assert.ok(c.f.nap > 8); assert.equal(c.g.score, 5); const d = foe('klasik', (g, Q, I) => { const f = I.foes[0]; f.x = I.man[0]; Q.man.x = -50; Q.man.y = -50; f.run = 2; }); assert.equal(d.g.lives, 3); assert.equal(d.f.run, 0);
+  assert.equal(seeded(4 * 7919, () => Beacon.island(5, Beacon.RULES.sakin)).foes.length, 0);
+});
+test('fener adası: fenere varınca ışık yanar, yeni ada gelir; dokunulan yere parmak kalkınca da yürünür', () => {
+  const g = beaconNew('klasik'), Q = g.beacon_, T = Q.isle.tower; Q.man.x = T.dx; Q.man.y = T.dy; run60(g, .1); assert.ok(Q.done > 0); assert.equal(g.score, 10); run60(g, 4.5); assert.equal(Q.no, 1); assert.ok(!(Q.done > 0));
+  const h = beaconNew('sakin'), t = new Touch(), P = h.beacon_, [x, y] = P.isle.man, c = [[1, 0], [-1, 0], [0, 1], [0, -1]].map(([a, b]) => [x + a, y + b]).find(([a, b]) => Beacon.free(P.isle, a, b)), p = h.beaconPoint(...c); t.press(1, p.x, p.y); h.update(1 / 60, t.hands(h, 1 / 60)); t.release(1); for (let i = 0; i < 60; i++) h.update(1 / 60, t.hands(h, 1 / 60)); assert.ok(Math.hypot(P.man.x - c[0], P.man.y - c[1]) < .2);
+});
 test('hedef: puanın yanında sıradaki yıldız durur, bölümün hedefi varsa o yazar', () => {
   const g = new Game('penalty', 1280, 720, null, { touch: true }), S = g.mode.stars; assert.equal(g.aimStar().need, S[0]); g.score = S[0]; assert.equal(g.aimStar().need, S[1]); g.score = S[2]; assert.equal(g.aimStar().need, null); g.score = 3; g.target = 12; assert.equal(g.aimStar().need, 12); g.score = 12; assert.equal(g.aimStar().need, null);
   for (const d of GAMES) { if (d.free || d.held || d.bare || d.goal === false || !d.modes?.[0]?.stars) continue; const a = new Game(d.id, 390, 844, null, { touch: true }).aimStar(); assert.ok(a?.need > 0, d.id); }
 });
 test('yakalanma sahnesi: can bitince oynar ve sonra oyun biter; üç boyut yoksa ya da can varsa oynamaz', () => {
-  const own = GAMES.filter(d => d.ownEnd && !d.wild).map(d => d.id); for (const id of ['runner', 'copter', 'isles', 'hedge', 'strider', 'hopper', 'helix', 'climber', 'meteor', 'swing', 'jetpack', 'rhythm', 'leap', 'hoops', 'penalty', 'sled', 'soar', 'dash', 'barrel', 'trial', 'park', 'escort', 'hole', 'dew', 'area', 'patrol', 'lander', 'angler', 'archer', 'billiard', 'pinball', 'clump', 'marble', 'shield', 'bike', 'sprinkler', 'halo', 'voxel']) {
+  const own = GAMES.filter(d => d.ownEnd && !d.wild).map(d => d.id); for (const id of ['runner', 'copter', 'isles', 'hedge', 'strider', 'hopper', 'helix', 'climber', 'meteor', 'swing', 'jetpack', 'rhythm', 'leap', 'hoops', 'penalty', 'sled', 'soar', 'dash', 'barrel', 'trial', 'park', 'escort', 'hole', 'dew', 'area', 'patrol', 'lander', 'angler', 'archer', 'billiard', 'pinball', 'clump', 'marble', 'shield', 'bike', 'sprinkler', 'halo', 'voxel', 'beacon']) {
     assert.ok(own.includes(id), id); const run = scene => { const g = new Game(id, 1280, 720, null, { touch: true }); g.wait = 0; if (scene) g.view = { scene: { shoot() {}, point: () => ({ x: 0, y: 0, s: 1 }) } }; g.lives = 1; g.lose(.9); let n = 0; while (!g.over && n < 900) { g.update(1 / 60, []); n++; } return [g, n / 60]; };
     const [a, long] = run(true), [b, short] = run(false); assert.ok(a.over && a.caught_ > 4, id); assert.ok(long > 5 && long < 5.4, `${id} ${long}`); assert.ok(b.over && !b.caught_ && short < 1.1, `${id} ${short}`);
     const t = a.turned(720, 1280, {}); assert.equal(t.caught_, a.caught_); } const c = new Game('hoops', 1280, 720, null, { touch: true, mode: 'sure' }); assert.equal(c.canCatch(), false);
