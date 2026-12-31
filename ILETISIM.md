@@ -7886,3 +7886,11 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - Maskot iskelede deniz simitlerini topluyor: üç direk var, simitler tek tek taşınır, büyük simit küçüğün üstüne konmaz, hepsi bayraklı direkte dizilince bölüm biter. Kolay, orta ve zor sürüm; süre ve can yok.
 - **Dokunulan dosyalar:** yeni `src/engine/rings.js`, `rings3d.js`; oyun listeleri, on dil dosyası, `tools/art`, testler.
+
+### 2026-12-31 | Claude (robot tasarımı) | HUP-378 | Onay bekliyor (PR 605) | Oyuncu kendi robotunu tasarlar
+
+- **Fuat'ın sözleri:** "Birde oyuncular için kartlarda oyuncu kendisine farklı robot kostümü alabilmeli kendi robotunu tasarlamalı", "Bu kısıma oyuncu için özel kıyafet ekipman seviyeleri ekle ve oyun puanı ile satın alınabilir olsun".
+- **Dal ve dosyalar:** claude/project-thread-5pdv7g; src/data/kostum.js, src/engine/kostum3d.js ve atolye3d.js, src/engine/maskot3d.js, src/scripts/oyuncu.js, kart.js ve robotum.js, src/pages/[lang]/oyuncu.astro, src/i18n/kostum.js, maskotlu oyunlar.
+- **Yeni oyun ekleyenlere:** `new Maskot()` oyuncunun kostümlü robotudur. Rakip ve kalabalık için `new Maskot('')` yaz. Oyun robota şapka ya da sırt eşyası takıyorsa önce `bare('bas')` ya da `bare('sirt')` çağır (docs/oyuncu.md).
+- 1.842 test, derleme ve tarayıcı denemeleri geçti. Gerçek telefonda denenmedi.
+- **Rapor:** Çocuk oyuncu kartında kendi robotunu tasarlıyor, seviyesi geldikçe kıyafet ve ekipmanı oyun puanıyla alıyor; yayın için onay bekleniyor.
