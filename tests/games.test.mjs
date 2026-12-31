@@ -7628,6 +7628,42 @@ test('sisteki tekneler: her sürüm sonuna kadar oynanır, düz çizim hatasızd
   } finally { globalThis.document = doc; }
 });
 
+// --- Gündüz Gece Taşları ---
+const Twin = await import('../src/engine/daynight.js');
+const twinSet = (mode = 'kolay', { W = 1280, H = 720, touch = true, seed = 7 } = {}) => { const g = new Game('daynight', W, H, null, { touch, mode }); g.wait = 0; g.daynightStart(skySeed(seed)); return g; };
+const twinRun = (g, sec, p = null) => { for (let i = 0; i < sec * 60; i++) g.update(1 / 60, p ? [posyTip(p)] : []); };
+const twinTap = (g, i) => { const p = g.daynightAt(i); g.update(1 / 60, [posyTip(p)]); g.update(1 / 60, []); };
+test('gündüz gece taşları: aradaki taşlar her yönde döner, uç taş yoksa dönmez, hamle listesi doğrudur', () => {
+  for (const n of [6, 8]) { const B = Twin.setup(n); assert.deepEqual(Twin.tally(B), [2, 2]); for (const v of [1, -1]) assert.deepEqual(Twin.legal(B, n, v).map(m => m.take.length), [1, 1, 1, 1]); }
+  // Ortadaki boş kareden sekiz yöne: her yönde bir ay, ucunda güneş.
+  const n = 6, B = Array(36).fill(0), at = (r, c) => r * n + c; for (let a = -1; a < 2; a++) for (let b = -1; b < 2; b++) if (a || b) { B[at(2 + a, 2 + b)] = -1; B[at(2 + a * 2, 2 + b * 2)] = 1; } const m = Twin.takes(B, n, at(2, 2), 1); assert.equal(m.length, 8); const D = Twin.put(B, { i: at(2, 2), take: m }, 1); assert.deepEqual(Twin.tally(D), [17, 0]); assert.deepEqual(Twin.tally(B), [8, 8], 'eski tahta değişmez');
+  const E = Array(36).fill(0); E[0] = -1; E[1] = -1; assert.equal(Twin.takes(E, n, 2, 1).length, 0, 'uçta taş yok'); E[4] = 1; E[5] = -1; assert.equal(Twin.takes(E, n, 6, 1).length, 0, 'sıra kenardan sarmaz'); assert.equal(Twin.takes(E, n, 0, 1).length, 0, 'dolu kare');
+  for (let seed = 1; seed < 30; seed++) { const rnd = skySeed(seed); let B = Twin.setup(8), v = 1, no = 0, k = 4; while (no < 2) { const M = Twin.legal(B, 8, v); if (!M.length) { no++; v = -v; continue; } no = 0; const m = M[rnd() * M.length | 0], [a, b] = Twin.tally(B), g = m.take.length; B = Twin.put(B, m, v); k++; assert.deepEqual(Twin.tally(B), v > 0 ? [a + g + 1, b - g] : [a - g, b + g + 1]); v = -v; } assert.ok(k <= 64); }
+});
+test('gündüz gece taşları: robotlar kurala uyar, zor robot köşeyi alır ve kolay robotu yener', () => {
+  const B = Twin.setup(8); B.fill(0); B[1] = 1; B[2] = -1; B[27] = 1; B[28] = -1; const m = Twin.robotMove('zor', B, 8, -1, () => .5); assert.equal(m.i, 0, 'köşe'); let won = 0;
+  for (let seed = 1; seed <= 6; seed++) { const rnd = skySeed(seed * 7919); let B = Twin.setup(6), v = 1, no = 0; while (no < 2) { if (!Twin.legal(B, 6, v).length) { no++; v = -v; continue; } no = 0; const q = Twin.robotMove(v > 0 ? 'kolay' : 'zor', B, 6, v, rnd, 12); assert.ok(Twin.takes(B, 6, q.i, v).length); B = Twin.put(B, q, v); v = -v; } const [a, b] = Twin.tally(B); if (b > a) won++; } assert.ok(won >= 5, 'zor robot ' + won);
+});
+test('gündüz gece taşları: dokununca taş konur ve sıra robota geçer, yanlış kare geçmez, kamerada parmak bekler, klavye gezer, ipucu yalnızca kolayda', () => {
+  for (const [W, H] of [[1280, 720], [640, 1385]]) { const g = twinSet('kolay', { W, H }), Q = g.daynight_, s = g.daynightSpots(); assert.equal(s.length, 4); twinTap(g, 0); assert.equal(Q.turn, 1); assert.equal(Q.word, 7); twinTap(g, s[0].i); assert.equal(Q.B[s[0].i], 1); assert.equal(g.score, 1); assert.equal(Q.turn, -1); assert.equal(g.daynightSpots().length, 0); twinRun(g, 3.4); assert.equal(Q.turn, 1); assert.equal(Q.men.length, 6); assert.ok(Q.men.every(m => m.v === Q.B[m.i])); }
+  const c = twinSet('orta', { touch: false }), p = c.daynightSpots()[1]; twinRun(c, .5, p); assert.equal(c.daynight_.men.length, 4); twinRun(c, .5, p); assert.equal(c.daynight_.men.length, 5);
+  const k = twinSet('iki'), put = a => { k.daynightPad = [a]; k.update(1 / 60, []); }; put([1, 0]); const at = k.daynight_.pad; assert.ok(at >= 0); put('sec'); assert.equal(k.daynight_.turn, -1); twinRun(k, 1.5); put([1, 0]); assert.equal(k.daynight_.pad, at + 1); assert.equal(k.daynight_.turn, -1, 'iki kişide robot oynamaz'); assert.equal(k.score, 4);
+  for (const mode of ['kolay', 'orta']) { const h = twinSet(mode); h.daynight_.idle = 9; assert.equal(h.daynightHint() >= 0, mode === 'kolay'); if (mode === 'kolay') assert.ok(h.daynightMoves().some(m => m.i === h.daynightHint())); }
+});
+test('gündüz gece taşları: yeri olmayan sırasını verir, sonuç doğru sayılır, kazanana 10 puan', () => {
+  const lay = (g, f) => { const Q = g.daynight_; Q.B = Q.B.map((_, i) => f(i)); Q.men = Q.B.flatMap((v, i) => v ? [{ i, v, was: v, t: 9, fresh: false }] : []); Q.moves = null; return Q; };
+  // Üst sıra: ay, ay, boş; robotun hiçbir yeri kalmaz ama oyuncunun kalır.
+  const g = twinSet('kolay'), Q = lay(g, i => ({ 0: 1, 1: -1, 12: 1, 13: -1 })[i] || 0); g.daynightPut(g.daynightMoves().find(m => m.i === 2)); assert.equal(Q.turn, 1); assert.equal(Q.word, 5); assert.equal(Q.phase, 'oyun'); Q.busy = 0; g.daynightPut(g.daynightMoves().find(m => m.i === 14)); assert.equal(Q.phase, 'bitti'); assert.equal(Q.won, 1); assert.equal(g.score, 2 + Twin.WIN); twinRun(g, 6); assert.ok(g.over);
+  const c = twinSet('orta'), R = lay(c, i => ({ 1: -1, 2: 1, 60: -1 })[i] || 0); c.daynightDo(0); assert.equal(R.B[0], 1); assert.equal(R.word, R.phase === 'bitti' ? R.word : 4);
+});
+test('gündüz gece taşları: her sürüm sonuna kadar oynanır, düz çizim hatasızdır, sahneye bilgi gider, ekran dönünce oyun sürer, on dilde yazıları vardır', async () => {
+  const doc = globalThis.document; try { const pen = new Proxy({}, { get: (o, k) => k in o ? o[k] : k === 'measureText' ? () => ({ width: 10 }) : /Gradient$/.test(String(k)) ? () => ({ addColorStop() {} }) : (...a) => { for (const v of a) if (typeof v === 'number') assert.ok(Number.isFinite(v), String(k)); }, set: (o, k, v) => { o[k] = v; return true; } }); globalThis.document = { createElement: () => ({ getContext: () => pen }) };
+    for (const mode of Object.keys(Twin.RULES)) for (let seed = 1; seed < 3; seed++) { let g = twinSet(mode, { seed }), n = 0; while (!g.over && n++ < 9000) { if (g.daynightMine()) { const M = g.daynightMoves(); g.daynightDo(M[n % M.length].i); } if (n === 200) { const at = JSON.stringify(g.daynight_.B); g = g.turned(640, 1385, { mode }); g.wait = 0; assert.equal(JSON.stringify(g.daynight_.B), at); } g.update(1 / 30, []); if (n % 15 === 0) g.daynightDraw(pen); } assert.ok(g.over, mode); const N = Twin.tally(g.daynight_.B); if (mode === 'iki') assert.equal(g.score, Math.max(...N)); assert.equal(g.daynight_.won, Math.sign(N[0] - N[1])); }
+    const g = twinSet('kolay'); let got; g.view = { scene: { stones: true, seat() {}, see: i => ({ x: i, y: i }), render: q => (got = q, {}) } }; g.daynightDraw(pen); assert.equal(got.moves.length, 4); assert.ok(got.flip > 0 && Number.isFinite(got.dt));
+  } finally { globalThis.document = doc; }
+  for (const l of LANGS) { const p = (await import(`../src/i18n/diller/${l}.js`)).default.play; assert.equal(p.daynightWords.length, 16, l); assert.ok(p.daynightWords[3].includes('{n}'), l); assert.deepEqual(Object.keys(p.versions.daynight), Object.keys(Twin.RULES), l); assert.ok(p.daynightWords.every(w => w.length <= 50), l); }
+});
+
 // --- Renk hafızası: gece göleti ---
 const { RULES: LOTUS, HUES } = await import('../src/engine/lotus.js');
 const pondGame = (mode, W = 1280, H = 720, touch = true) => { const g = new Game('simon', W, H, null, { touch, mode }), t = new Touch(), run = n => { while (n-- > 0) g.update(1 / 60, touch ? t.hands(g, 1 / 60) : []); }, tap = i => { const p = g.pads()[i]; t.press(1, p.x, p.y); run(2); t.release(1); run(14); }, turn = () => { let n = 0; while (!g.mine && !g.over && n++ < 3000) run(1); }; g.wait = 0; return { g, t, run, tap, turn }; };

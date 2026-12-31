@@ -50,6 +50,7 @@ import { PICS } from '../engine/posy-rules.js';
 import { drawRill } from '../engine/rill.js';
 import { skyBack, skyFace } from '../engine/cirrus.js';
 import { PAINT as SKIFF, drawGleam, drawMist, drawSkiff } from '../engine/fog.js';
+import { drawPlot, drawTwin } from '../engine/daynight.js';
 import { drawDie, drawPawn, drawRoad } from '../engine/clover.js';
 import { STONES } from '../engine/clover-rules.js';
 import { drawLotus } from '../engine/lotus.js';
@@ -102,6 +103,7 @@ export const scenes = {
   decoy: ['#2fb5a8','#1c2a6e','h-kedi h-kopek h-tavsan h-ayi robot-merhaba'],
   iq: ['#9a7bf0','#3a2a96','robot-dusun robot-sevinc'],
   panes: ['#8fd3ff','#2f5fae','robot-sevinc robot-merhaba'],
+  daynight: ['#ffb14a','#4a3fb5','robot-sevinc robot-dusun'],
   fog: ['#2b9fd0','#0f5f9c','robot-sevinc robot-dusun'],
   cirrus: ['#4aa3ea','#cdeaff','robot-sevinc robot-dusun'],
   clover: ['#7ccf4a','#dff5a8','robot-sevinc robot-merhaba'],
@@ -691,6 +693,11 @@ export function paint(ctx, id, time, target) {
     case 'panes': {
       // Sayılar sırayla bulunur, camlar renklenir, sonunda balık görünür.
       if(!paneCard){ let k=5; paneCard=split(9,()=>(k=(k*16807)%2147483647)/2147483647); paneCard.forEach((c,i)=>{ c.k=(i*4+2)%9; }); } const t=time%5.4, n=t*2.4-.8, lit=i=>Math.min(1,Math.max(0,(n-paneCard[i].k)*2.2)), bob=Math.sin(time*2)*1.2; drawPanes(x,paneCard,'balik',58,44,37,lit,i=>lit(i)<.5?paneCard[i].k+1:''); draw(n>9?'robot-sevinc':'robot-merhaba',21,78+bob,38); break;
+    }
+    case 'daynight': {
+      // Güneş taşı konur, aradaki aylar sırayla güneşe döner.
+      const t=time%4.2, s=19, X=4, Y=18; drawPlot(x,X,Y,s,4); const at=(r,c)=>[X+(c+.5)*s,Y+(r+.5)*s], turn=k=>Math.cos(Math.max(0,Math.min(1,(t-1.1-k*.22)*2.4))*Math.PI);
+      for(const [r,c,v] of [[0,0,1],[0,2,-1],[2,1,1],[2,2,-1],[1,0,1]]) drawTwin(x,...at(r,c),s*.9,v); [1,2].forEach(k=>{ const f=turn(k-1), up=1-Math.abs(f); drawTwin(x,at(1,k)[0],at(1,k)[1]-up*6,s*(.9+up*.2),-f||.08); }); if(t>.7){ const k=Math.min(1,(t-.7)*4); drawTwin(x,at(1,3)[0],at(1,3)[1]-(1-k)*18,s*.9,1); } draw(t>2.1?'robot-sevinc':'robot-dusun',90,72-(t>2.1?Math.abs(Math.sin(time*6))*3:0),26); break;
     }
     case 'fog': {
       // İki kareye fener tutulur, sis kalkar ve tekne görünür.

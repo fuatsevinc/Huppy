@@ -108,6 +108,7 @@ import '../engine/rill.js';
 import '../engine/clover.js';
 import '../engine/cirrus.js';
 import '../engine/fog.js';
+import '../engine/daynight.js';
 import '../engine/flight.js';
 import '../engine/crawl.js';
 import '../engine/wild.js';
@@ -327,6 +328,7 @@ const CONTENT = {
   clover: { slug: 'yonca-turu', category: 'zihin', color: '#2f9e44' },
   cirrus: { slug: 'bulut-destesi', category: 'zihin', color: '#2f7fd0' },
   fog: { slug: 'sisteki-tekneler', category: 'zihin', color: '#2a6fa8' },
+  daynight: { slug: 'gunduz-gece-taslari', category: 'zihin', color: '#4a3fb5' },
   depot: { slug: 'robot-deposu', category: 'zihin', color: '#a5652f' },
   chess: { slug: 'satranc', category: 'zihin', color: '#2d4f86' },
   checkers: { slug: 'dama', category: 'zihin', color: '#a5633a' },

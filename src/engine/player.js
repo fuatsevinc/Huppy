@@ -111,6 +111,7 @@ import './rill.js';
 import './clover.js';
 import './cirrus.js';
 import './fog.js';
+import './daynight.js';
 import './flight.js';
 import { WILD } from './wild-animals.js';
 import './wild.js';
