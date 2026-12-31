@@ -1,4 +1,6 @@
 // Çevrimiçi alan: kurallar, iletiler, bağlantı, odaya giriş ve metinler. Gerçek sunucu yerine sahte bağlantı kullanılır.
+import { actPlace, Stick, stickPlace } from '../src/engine/kol.js';
+import { Touch } from '../src/engine/touch.js';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -122,4 +124,20 @@ for (const l of LANGS) test(`${l} çevrimiçi metinleri eksiksiz`, () => {
   const o = ONLINE[l], all = JSON.stringify(o); assert.equal(o.text.length, 2); assert.doesNotMatch(all, /—|""/); if (l !== 'tr') assert.doesNotMatch(all, /[ğışİŞĞ]/, 'Türkçe yazı kalmış'); for (const s of [o.text[0], o.families]) assert.ok(s.includes('{g}') && s.includes('{v}')); assert.ok(o.text[1].includes('IP') && o.text[1].includes('Cloudflare'));
   assert.deepEqual(Object.keys(TOGETHER[l]), Object.keys(TOGETHER.tr)); for (const k of ['number', 'shown', 'bad', 'ask']) assert.ok(TOGETHER[l][k].includes('{n}')); assert.doesNotMatch(JSON.stringify(TOGETHER[l]), /—|""/);
   const v = texts(l).play.versions.snake.arena; assert.ok(v.includes('40') && v.length <= 18, v);
+});
+
+test('yön kolu: kol sürer, düğme turbodur, ikisi birbirine karışmaz, ekranın kalanı eskisi gibidir', () => {
+  for (const [W, H] of [[1280, 720], [640, 1280], [720, 960], [667, 375]]) {
+    const g = { id: 'snake', W, H, U: Math.min(W, H) }, s = new Stick(false), R = stickPlace(g), B = actPlace(g), pts = new Map(), press = (id, x, y) => pts.set(id, { x, y, x0: x, y0: y, on: true, fresh: true }), feed = () => { const o = s.feed(pts, g, true); for (const p of pts.values()) p.fresh = false; return o; };
+    assert.ok(R.x - R.r > 0 && R.y + R.r < H && B.x + B.r < W && B.y + B.r < H && B.x - B.r - R.x - R.r > g.U * .2, `${W}x${H} arada kayıt düğmesine yer kalır`);
+    press(1, R.x + R.r * .7, R.y); let o = feed(); assert.ok(o.dir.x > .99 && s.finger); Object.assign(pts.get(1), { x: R.x, y: R.y - R.r * 3 }); o = feed(); assert.ok(o.dir.y < -.95);
+    // Parmak uzaklaşınca kol arkasından gelir: geri dönmek için bütün yolu geri gitmek gerekmez.
+    pts.get(1).y += R.r * 1.5; assert.ok(feed().dir.y > .9); press(2, B.x, B.y); o = feed(); assert.ok(o.push && o.dir && !o.rest.length); pts.get(2).x = W / 2; pts.get(2).y = H / 3; assert.ok(feed().push, 'kayan parmak turboyu bırakmaz');
+    pts.delete(2); assert.equal(feed().push, false); pts.delete(1); assert.equal(feed().dir, null); press(3, W * .7, H * .3); o = feed(); assert.equal(o.dir, null); assert.equal(o.rest.length, 1);
+    pts.clear(); press(4, W * .38, H * .65); assert.equal(feed().dir, null); Object.assign(pts.get(4), { on: false, tapped: true, gone: true }); assert.deepEqual(feed().tap, { x: W * .38, y: H * .65 }); pts.clear(); pts.set(5, { x: R.x + 9, y: R.y, x0: R.x, y0: R.y, on: true, fresh: true, mouse: true }); assert.equal(feed().dir, null, 'farede kol yok');
+  }
+});
+test('yön kolu: konvoy alanında kol yön verir, bırakınca yön kalır, sağdaki düğme turbo yapar', () => {
+  Object.assign(T, playTexts('tr')); const g = new Game('snake', 640, 1280, null, { mode: 'arena', touch: true }), t = new Touch(), step = (n = 1) => { for (let i = 0; i < n; i++) g.update(1 / 60, t.hands(g, 1 / 60)); }; g.wait = 0; g.met = true; step(3); const A = g.arena_, R = stickPlace(g), B = actPlace(g); A.me.n = 9;
+  t.press(1, R.x - R.r * .6, R.y); step(2); assert.ok(g.kol); assert.ok(Math.abs(Math.abs(A.dir) - Math.PI) < .01); t.press(2, B.x, B.y); step(1); assert.equal(g.boost, true); assert.ok(Math.abs(Math.abs(A.dir) - Math.PI) < .01, 'turbo yönü değiştirmez'); t.release(2); step(2); assert.equal(g.boost, false); t.release(1); step(2); assert.ok(Math.abs(Math.abs(A.dir) - Math.PI) < .01); assert.equal(g.arrow, null); g.arenaShut();
 });
