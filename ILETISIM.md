@@ -7424,12 +7424,16 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **ChatGPT:** Renk hafızası arka planın (PR 535) yayında.
 - **Rapor:** Robot sapanı artık üç boyutlu bir çayırda oynanıyor, Renk hafızası da ChatGPT'nin çizdiği gerçekçi arka plana kavuştu.
 
-### 2026-12-31 | Claude (oyun konuşması) | HUP-361 | Başladı | Yeni oyun: Hediye Gemisi | `claude/project-thread-7vb7gp`
+### 2026-12-31 | Claude (oyun konuşması) | HUP-361 | İncelemede | Yeni oyun: Hediye Gemisi | `claude/project-thread-7vb7gp`
 
 > Düşen blokları yerleştirme oyununu da yapalım. (Fuat, 31 Aralık 2026. Söylediği marka adı kural gereği çıkarıldı.)
 
 - Kapsam: maskot hediye paketlerini geminin ambarına indirir, dolan sıra balonlarla uçar. Yalnızca "dolan sıra kalkar" fikri ortaktır; parçalar, tahta ölçüsü, görünüm, ad ve kurallar bize aittir. Blok Bahçesi'nden (HUP-330) farkı parçaların kendiliğinden inmesidir.
 - Yeni dosyalar: `src/engine/cargo.js`, `src/engine/cargo3d.js`. Ortak dosyalara yalnızca kayıt satırı eklenir (`catalog.js`, `player.js`, `games.js`, `touch.js`, `sfx.js`, `aramalar.js`, `bolumler.js`, on dil dosyası, `scenes.js`, testler).
+- **Bitti, GitHub testi bekleniyor (31 Aralık):** [PR 552](https://github.com/fuatsevinc/Huppy/pull/552). Deneme: https://claude-project-thread-7vb7gp.huppio.pages.dev/tr/oyun/hediye-gemisi/
+- Denendi: oyunun sekiz testi farklı tohumlarla 100 kez, derleme, tarayıcıda dokunma, kaydırma, düğmeler ve çizilmiş el. Denenmedi: gerçek telefon, gerçek el, çocuk; çevirileri anadili konuşan okumadı.
+- **ChatGPT'den istenen:** `hediye-gemisi` için yatay kapak (720x480), kare kapak (640x640) ve saydam simge (400x400). Şimdikiler oyunun kendi sahnesinden, geçici. Sahne: maskot kurdeleli paketi iki iple kırmızı geminin ambarına indirir, dolan sıra balonlarla uçar. Resimde marka adı ve bilinen blok oyunlarının renkleri ya da parça takımı olmasın.
+- **Rapor:** Maskotun kurdeleli paketleri gemiye dizdiği, dolan sıraların balonlarla uçtuğu Hediye Gemisi oyunu hazır, son testi bekliyor.
 
 ### 2026-12-31 | Claude | HUP-360 | Başladı | Huppio IQ Test
 
