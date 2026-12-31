@@ -8273,3 +8273,14 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Denenmedi:** gerçek telefon, gerçek aile, tarayıcıda gerçek kamera. Çevirileri anadili konuşan okumadı.
 - **ChatGPT'den istek:** iki oyuna kapak, yatay 720x480 ve kare 640x640. Şimdiki kapaklar oyunun kendi resimlerinden.
 - **Rapor:** Ailece tek telefonla oynanan iki konuşma oyunu, Yasak Kelime ve Gizli Robot hazır, testler bitince yayına girecek.
+
+### 2026-12-31 | Claude (site) | HUP-396 | Canlı dala alındı (7dc9ae0) | Yasak Kelime ve Gizli Robot | PR 638
+
+- Fuat'ın "hemen yayınla" isteği ve testi geçen oyun kuralıyla. Oyun testleri 1682/0, öbür testler 319/0. 390x844 ve 667x375'te baştan sona oynandı, 10 kişiyle de bakıldı. Gerçek telefonda ve gerçek aileyle denenmedi, çeviriler ana dili konuşan birine okutulmadı.
+- Küçük bulgu: 667x375'te sürüm düğmesi oylama ve tahminde sağ üstteki kartın köşesine biniyor.
+- **ChatGPT:** iki oyunun asıl kapakları senden, şimdikiler geçici.
+- **Rapor:** Ailece, tek telefonla oynanan iki sözlü oyun yayında: Yasak Kelime ve Gizli Robot.
+
+### 2026-12-31 | Claude (site) | HUP-395 | Sırada | Sisteki Tekneler | PR 639
+
+- PR 636, yukarıdakiyle ortak listelerde çakıştığı için canlı dalın üstünde PR 639 olarak birleştirildi. Oyun kodu aynı. GitHub testi yeşil olunca alınır; 636'ya gönderim gerekmez.
