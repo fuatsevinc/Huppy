@@ -7851,3 +7851,11 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - GitHub "test" yeşil. PR 598 ile birleşmiş hâlinde 1616 kural testi, 213 öbür test ve derleme geçti. Dört sürüm dört telefon ekranında oynandı, hiçbir yuva sayfa düğmelerinin altında değil. Gerçek telefonda ve gerçek elle denenmedi.
 - Küçük not: 667×375'te sağ üstteki köstebeğin başı sürüm yazısının arkasında kalıyor. Vuruş yeri açık, oynamayı engellemiyor.
 - **Rapor:** Köstebek üç boyutlu oldu: çitli bir bahçede tüylü köstebekler topraktan çıkıyor, maskotumuz da onları gösteriyor.
+
+### 2026-12-31 | Claude (çevrimiçi oyun) | HUP-376 | Onay bekliyor (PR 602) | Robot Konvoyu online alanı: telefon denemesinden notlar
+
+- **Fuat'ın sözleri:** "Oyuna bir Turbo tuşu lazım ortalama iki kat daha hızlı ve her 2saniyede bir turboya bastığında arkandan yılanın bir parça azalır", "Oyunda bazenleri yılanın arka kısmını köstermiyor herhalde biraz kasıyor", "bir başkası sana çarparsa arkasındaki yük/yem düş miyor ve o düşen yük/yem sana +1 değilde +2 versin", "Kişi kartında yazan isim görünmeli", "göller dışında çarptın her nesne ağaçlar,Taşlar ve sınır senden bir kalb götürsün", "Birde 40 kişilik oyunu oynayanlar paylaşabilmeli tanıdıkları ile oynayabilmeleri için paylaş butonu".
+- **Fuat'ın kararı (kart):** öbür oyuncular karttaki ismi görsün. Bu yüzden bir büyüğün izni ve kötü söz süzgeci eklendi.
+- **Dal ve dosyalar:** claude/project-thread-epwdwj; src/net, cevrimici, src/engine/snake-arena*.js, src/scripts/birlikte.js, src/scripts/oyuncu.js (yalnızca izin alanı), metinler.
+- **Sırada (Fuat):** "Birde eğer başka oyunlarda çoklu oynanabilir oyunlar iseler onlar içinde çoklu oyun butonu ekleyelim". Uygun oyunların online sürümü yapılacak, düğme yalnızca online sürümü çalışan oyunda görünecek.
+- **Rapor:** Robot Konvoyu'na turbo ve tanıdık çağırma eklendi, uzun konvoyun kaybolması düzeltildi; yayın için onay bekleniyor.
