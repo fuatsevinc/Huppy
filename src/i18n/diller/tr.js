@@ -256,6 +256,7 @@ export default {
       free: 'Resme dokunup boya, boş yerden çekip tel ger',
     },
     near: 'Yakından bak', nearBack: 'Oyuna dön', nearIn: 'Yaklaştır', nearOut: 'Uzaklaştır', nearNext: 'Sonraki', nearPrev: 'Önceki', nearHand: 'Elinle çevir, iki elini açınca yaklaşır', nearTouch: 'Parmağınla çevir, iki parmakla yaklaştır',
+    simonBack: 'Sondan başa doğru, ters sırayla dokun', simonCalm: 'Aynı sırayla dokun, yanılırsan çiçek yardım eder', simonTurn: 'Tersten söyle!',
     watch: 'İzle', turn: 'Sıra sende', rewatch: 'Tekrar izle', bravo: 'Bravo!',
     rpsCount: ['Taş', 'Kağıt', 'Makas', 'Göster!'], rpsResult: ['Berabere', 'Kazandın!', 'Kaybettin'], rpsHand: 'Elini göster', you: 'Sen', computer: 'Bilgisayar',
     bodyLost: 'Seni göremiyorum, ekrana dön', bodyFront: 'Kameranın karşısına geç', bodyFeet: 'Geri çekil, ayakların görünsün', bodyHead: 'Geri çekil, başın görünsün', bodyRight: 'Biraz sağa gel', bodyLeft: 'Biraz sola gel', bodyNear: 'Biraz yaklaş', bodyGood: 'Harika, öyle kal',
@@ -516,6 +517,7 @@ export default {
       catch: { klasik: 'Klasik: 60 saniye', liste: 'Meyve listesi: 3 can', sakin: 'Sakin: 2 yaş üstü' },
       pong: { klasik: 'Klasik: 3 can', surpriz: 'Sürprizli', cift: 'İki kişi', sakin: 'Sakin: yavaş top' },
       ball: { klasik: 'Klasik: 3 can', pota: 'Pota: içinden geçir', cok: 'Üç top birden', sakin: 'Sakin: balonlar' },
+      simon: { klasik: 'Klasik: aynı sıra', ters: 'Tersten: 8 yaş üstü', sakin: 'Sakin: 4 yaş üstü' },
       mole: { klasik: 'Klasik: 45 saniye', usta: 'Usta: kask ve saat', sayi: 'Sayılar: sırayla', sakin: 'Sakin: 3 yaş üstü' },
       slice: { klasik: 'Klasik: 3 can', sure: '60 saniye: buzlu', sakin: 'Sakin: 3 yaş üstü' },
       pop: { klasik: 'Klasik: 45 saniye', sakin: 'Sakin: 2 yaş üstü', renk: 'Renk avı: 3 can' },
@@ -1698,9 +1700,9 @@ export default {
     },
     simon: {
       name: 'Renk hafızası', how: 'Yanan renkleri aynı sırayla tekrarla',
-      about: 'Dört renk sırayla yanar, aynı sırayı ellerinle tekrarlarsın. Her turda diziye bir renk daha eklenir.',
+      about: 'Gece göletinde dört renkli nilüfer sırayla açılıp ışır, aynı sırayı ellerinle tekrarlarsın. Her turda diziye bir renk daha eklenir. Tersten sürümünde sondan başa gidersin; sakin sürümde can gitmez, yanılırsan doğru çiçek parlar.',
       steps: ['Yanan renkleri izle ve sırasını aklında tut.', '"Sıra sende" yazınca renklere aynı sırayla dokun.', 'Doğru bitirdiğin her tur, dizinin uzunluğu kadar puan verir.'],
-      tips: ['Renklerin ayrı sesleri var, sırayı ezgi gibi ezberle.', 'Renkleri içinden sesli say.', '7 saniye beklersen tur yanlış sayılır.'],
+      tips: ['Renklerin ayrı sesleri var, sırayı ezgi gibi ezberle.', 'Renkleri içinden sesli say.', '7 saniye beklersen tur yanlış sayılır. Sakin sürümde sıra yeniden gösterilir.'],
     },
     rps: {
       name: 'Taş kağıt makas', how: 'Üçe kadar say, elini göster, bilgisayarı yen',

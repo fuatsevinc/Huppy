@@ -45,6 +45,7 @@ import { drawPaper, drawSleeper } from '../engine/parade.js';
 import { HULL, drawBoat } from '../engine/quay.js';
 import { MIXES as NOOK, drawTile as nookTile, plate as nookPic } from '../engine/nook.js';
 import { drawRing } from '../engine/lido.js';
+import { drawLotus } from '../engine/lotus.js';
 let puzzle3 = null;
 import { drawTruck } from '../engine/depot.js';
 import { MINIS, drawMini } from '../engine/snake.js';
@@ -243,7 +244,7 @@ export const scenes = {
   seek:   ['#ffd9a8','#c98652','ayi ordek araba'],
   trace:  ['#2dd4bf','#0b5d57','yildiz'],
   quiz:   ['#ffa14a','#b83a12','sayi balon0 balon2'],
-  simon:  ['#6159c6','#191343','renk0 renk1 renk2 renk3'],
+  simon:  ['#2c6a86','#0b2436',''],
   rps:    ['#45d0ff','#2852b6','tas kagit makas'],
   free:   ['#704ced','#241154','']
 };
@@ -1638,8 +1639,7 @@ export function paint(ctx, id, time, target) {
       for(let i=0;i<4;i++) {
         const u=32+i%2*36,v=27+Math.floor(i/2)*36;
         const on=[0,3,1,2][Math.floor(t*4)]===i;
-        if(on) oval('white',u,v,18.5);
-        draw('renk'+i,u,v,on?35+2*sin(4*a):30);
+        drawLotus(x,u,v,on?18:15.5,i,on?1:0);
       }
       break;
     case 'rps':

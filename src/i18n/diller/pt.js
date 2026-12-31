@@ -254,6 +254,7 @@ export default {
       free: 'Toque em um desenho para pintar, arraste no vazio para esticar uma corda',
     },
     near: 'Ver de perto', nearBack: 'Voltar ao jogo', nearIn: 'Mais perto', nearOut: 'Mais longe', nearNext: 'Próximo', nearPrev: 'Anterior', nearHand: 'Gire com a mão, afaste as duas mãos para aproximar', nearTouch: 'Gire com um dedo, aproxime com dois dedos',
+    simonBack: 'Toque de trás para frente, da última à primeira', simonCalm: 'Mesma ordem, e as flores ajudam você', simonTurn: 'Agora ao contrário!',
     watch: 'Observe', turn: 'Sua vez', rewatch: 'Observe de novo', bravo: 'Muito bem!',
     rpsCount: ['Pedra', 'Papel', 'Tesoura', 'Já!'], rpsResult: ['Empate', 'Você ganhou!', 'Você perdeu'], rpsHand: 'Mostre a mão', you: 'Você', computer: 'Computador',
     bodyLost: 'Não vejo você, volte para a tela', bodyFront: 'Fique na frente da câmera', bodyFeet: 'Afaste-se para mostrar os pés', bodyHead: 'Afaste-se para mostrar a cabeça', bodyRight: 'Um pouco para a direita', bodyLeft: 'Um pouco para a esquerda', bodyNear: 'Chegue um pouco mais perto', bodyGood: 'Ótimo, fique assim',
@@ -514,6 +515,7 @@ export default {
       catch: { klasik: 'Clássico: 60 segundos', liste: 'Lista de frutas: 3 vidas', sakin: 'Calmo: a partir de 2 anos' },
       pong: { klasik: 'Clássico: 3 vidas', surpriz: 'Surpresas', cift: 'Dois jogadores', sakin: 'Calmo: bola lenta' },
       ball: { klasik: 'Clássico: 3 vidas', pota: 'Cesta: acerte dentro', cok: 'Três bolas', sakin: 'Calmo: balões' },
+      simon: { klasik: 'Clássico: mesma ordem', ters: 'De trás para frente: 8+', sakin: 'Calmo: a partir de 4 anos' },
       mole: { klasik: 'Clássico: 45 segundos', usta: 'Mestre: capacetes', sayi: 'Números em ordem', sakin: 'Calmo: a partir de 3 anos' },
       slice: { klasik: 'Clássico: 3 vidas', sure: '60 s: gelo', sakin: 'Calmo: 3+' },
       pop: { klasik: 'Clássico: 45 s', sakin: 'Calmo: 2+', renk: 'Caça às cores: 3 vidas' },
@@ -1696,9 +1698,9 @@ export default {
     },
     simon: {
       name: 'Memória das cores', how: 'Repita as cores na mesma ordem',
-      about: 'Quatro cores acendem uma após a outra e você repete a ordem com as mãos. A cada rodada entra mais uma cor.',
+      about: 'No lago, à noite, quatro ninfeias coloridas se abrem e brilham uma após a outra, e você repete a ordem com as mãos. A cada rodada entra mais uma cor. De trás para frente, você vai da última à primeira; na versão calma não perde vidas e a flor certa ajuda.',
       steps: ['Observe as cores que acendem e guarde a ordem.', 'Quando aparecer “Sua vez”, toque nas cores na mesma ordem.', 'Cada rodada certa vale tantos pontos quantas cores tem a sequência.'],
-      tips: ['Cada cor tem seu som: guarde a sequência como uma melodia.', 'Diga as cores baixinho.', 'Se esperar 7 segundos, a rodada conta como erro.'],
+      tips: ['Cada cor tem seu som: guarde a sequência como uma melodia.', 'Diga as cores baixinho.', 'Se esperar 7 segundos, a rodada conta como erro. Na versão calma, a sequência é mostrada de novo.'],
     },
     rps: {
       name: 'Pedra, papel e tesoura', how: 'Conte até três, mostre a mão, vença o computador',
