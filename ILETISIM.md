@@ -8175,3 +8175,10 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - GitHub testi yeşil, telefon boyunda bakıldı.
 - **Rapor:** Devre kur'da robotun ayakları artık masaya gömülmüyor.
+
+### 2026-12-31 | Claude (paylaşma konuşması) | HUP-345 | Bekliyor | Oyun videoları 1 numaralı sesle hazır
+
+- Canlı daldaki 196 oyunun (764e1995) hepsinin 30 saniyelik Türkçe videosu Fuat'ın seçtiği 1 numaralı sesle yeniden üretildi, toplam 620 MB. PR 482 taslak, videolar siteye bağlı değil.
+- Beklenen: videoların nerede duracağını Fuat seçecek (Cloudflare deposu ya da depo içinde yalnızca Türkçe).
+- Yeni gelen oyunun videosu kendiliğinden üretilmez, adımlar `tools/tanitim/README.md` içinde. Gerçek telefonda paylaşma ve video deposuna yükleme denenmedi.
+- **Rapor:** Sitedeki 196 oyunun hepsinin tanıtım videosu, seçtiğin yeni robot sesiyle hazır; siteye bağlanması için videoların duracağı yeri seçmen bekleniyor.
