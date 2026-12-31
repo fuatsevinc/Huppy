@@ -7177,3 +7177,8 @@ test('mevsim merdiveni: her ekranda kartlar, yuvalar ve düğmeler görünür, �
     S.cols[0] = Array.from({ length: P.L.top }, (_, i) => (i % 2 ? 0 : 13) + P.L.top - 1 - i); S.down[0] = 0; g.seasonsLay(P); const last = g.seasons_.all.get(S.cols[0].at(-1)); assert.ok(last.hy + P.h / 2 <= P.end + 1, 'uzun sütun sığar');
   }
 });
+test('mevsim merdiveni: yan telefonda bütün yığınlar sürüm kutusunun altından başlar', () => {
+  const was = [globalThis.innerWidth, globalThis.innerHeight]; try { for (const [w, h] of [[667, 375], [740, 360], [844, 390], [932, 430], [1280, 720]]) for (const mode of Object.keys(Season.SETS)) for (const touch of [true, false]) {
+    globalThis.innerWidth = w; globalThis.innerHeight = h; const g = seasonSet(mode, touch, 1280, Math.round(1280 * h / w)), P = g.seasonsPlace(), px = Math.max(g.W / w, g.H / h); for (const q of [...P.home, ...P.cols, ...(P.L.deck ? [P.deck, P.open] : [])]) assert.ok((q.y - P.h / 2) / px >= 116, `${w}x${h} ${mode}`); assert.ok(P.cols[0].y + P.h / 2 + P.h * .4 < P.end, 'uzun sütuna yer kalır'); for (const q of [...P.home, P.deck]) assert.ok(q.y + P.h / 2 < P.end + 1, `${w}x${h} ${mode} alt`);
+  } } finally { [globalThis.innerWidth, globalThis.innerHeight] = was; }
+});

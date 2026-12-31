@@ -323,6 +323,18 @@ const jobs = {
       await ctx.close();
     }
   },
+  async 'mevsim merdiveni: sayfanın düğmeleri kartların üst şeridini örtmez'() {
+    await Promise.all([[667, 375], [740, 360], [844, 390], [390, 844], [1280, 720]].map(async ([width, height]) => {
+      const ctx = await browser.newContext({ viewport: { width, height } }), p = await ctx.newPage(); watch(p, `mevsim ${width}`); await p.goto(URL_ + '/de/oyun/mevsim-merdiveni/'); await p.click('#go2'); await p.waitForSelector('#modes button');
+      for (const mode of ['kolay', 'klasik', 'usta']) {
+        if (await p.locator('#pick').isHidden()) await p.click('#ver'); await p.click(`#modes [data-v=${mode}]`); await p.waitForFunction(m => { const g = window.__app.game; return g.mode.id === m && g.seasons_?.L.top === { kolay: 6, klasik: 10, usta: 13 }[m] && g.wait <= 0; }, mode);
+        // Kartların sayısı üstteki şerittedir; yuvalar, deste ve oyunun düğmeleri de açıkta kalmalı.
+        const over = await p.evaluate(() => { const g = window.__app.game, P = g.seasonsPlace(), r = document.getElementById('out').getBoundingClientRect(), strip = q => [-.4, 0, .4].map(u => ({ x: q.x + u * P.w, y: q.y - P.h * .42 })), piles = [...P.home, ...P.cols, ...(P.L.deck ? [P.deck, P.open] : [])]; g.seasonsLay(P); return [...[...g.seasons_.all.values()].map(m => ({ x: m.hx, y: m.hy })), ...piles].flatMap(strip).concat(P.keys).map(q => document.elementFromPoint(r.left + q.x / g.W * r.width, r.top + q.y / g.H * r.height)?.closest('button,a')).filter(Boolean).map(b => b.id || b.textContent); });
+        assert.deepEqual([...new Set(over)], [], `${width}x${height} ${mode}`); await shot(p, `mevsim-${width}-${mode}`);
+      }
+      await ctx.close();
+    }));
+  },
   async 'bitiş ekranında düğmeler puanı ve yazıları örtmez'() {
     for (const lang of ['tr', 'de', 'vi']) {
       const ctx = await browser.newContext({ viewport: { width: 844, height: 390 } }), p = await ctx.newPage(); watch(p, 'bitiş ' + lang); await p.goto(URL_ + `/${lang}/oyun/balon-patlat/`); await p.click('#go2'); await p.waitForSelector('#modes button'); await p.click('#modes [data-v=klasik]'); await p.waitForFunction(() => window.__app.game.t > .2);
