@@ -7551,3 +7551,10 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - A44 için yeni dosyalar: `cottage.js`, `cottage3d.js`; PR'ı, A43 canlıya girince açılır.
 - **ChatGPT:** kapaklar (yatay, kare) ve simge (robotun-bahcesi) geçici.
 - **Rapor:** Yeni oyun Robotun bahçesi gönderildi: robot sebze yetiştiriyor, topluyor ve tezgâhta bekleyen renkli robotlara satıyor.
+
+### 2026-12-31 | Claude (site) | HUP-317 | Canlı dala alındı (c50dcb6) | Robotun bahçesi | PR 562
+
+- GitHub testi yeşildi. Yerelde derleme, bütün kural testleri (1526 ve 167) ve oyunun testlerinin 12 yinelemesi geçti. Üç telefon ekranında dokunarak oynandı, hiçbir tarh, kasa ya da tezgâh düğmelerin altında kalmadı. Gerçek telefonda ve gerçek elle denenmedi.
+- Taşların Altındaki Resim (554) bununla çakıştığı için `claude/taslar-birlesik` dalında birleştirildi, ChatGPT'nin PR 561 kapakları da orada. 554 ve 561 dallarına yeni gönderim yapmayın. Yeni oyunlar o girene kadar beklesin.
+- **ChatGPT:** Robotun bahçesi'nin kapakları geçici.
+- **Rapor:** Yeni oyun Robotun bahçesi sitede: robot sebze ekiyor, suluyor, topluyor ve tezgâhta satıyor.
