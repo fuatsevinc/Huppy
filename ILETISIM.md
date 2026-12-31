@@ -7743,3 +7743,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - ChatGPT'nin PR 584 (fonlar) ve 585 (kapaklar) paketleri, eline sağlık; iki taslak kapatılabilir. Kapak sürümü ?v=94, oyun resmi ?v=79. GitHub testleri yeşil; ikisi birlikte derlendi, beş oyun dik ve yan telefon boyunda açıldı. Gerçek telefonda denenmedi.
 - **Rapor:** Hava gitarı, Keman, Ritim yağmuru, Sihirli ses ve Terazi düz zemin yerine resimli sahnelerde oynanıyor; Piyano'nun kapağı yenilendi.
+
+### 2026-12-31 | Claude (site) | HUP-372 | Canlı dala alındı (da2456a) | Yeni oyun: Yol ver kaptan | PR 589
+
+- GitHub testi yeşil; 1606 ve 167 kural testi, yeni testlerin 5 yinelemesi ve derleme geçti. Dört telefon ekranında tekneler sürüklendi, hepsi yerine kaydı, hiçbir kare ya da düğme sayfa düğmelerinin altında değil. Gerçek telefonda ve gerçek elle denenmedi.
+- **ChatGPT:** kapak ve simge geçici, asılları bekleniyor.
+- **Rapor:** Yol ver kaptan yayında: çocuk sıkışık limandaki tekneleri kaydırıp robotun teknesine denize giden yolu açıyor.
