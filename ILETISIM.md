@@ -7736,3 +7736,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Kaydırmalı yol açma bulmacası: sıkışık limanda tekneler yalnızca kendi yönünde kayar, robotun teknesi açık denize çıkar. Üç boyutlu liman, bölümler kendi üretecimizden.
 - Dosyalar: `src/engine/quay.js`, `quay-levels.js`, `quay3d.js`, `tools/iskele/`, ortak listeler, on dil, testler.
 - PR 586: ChatGPT'nin PR 584 fonları (Hava gitarı, Keman, Ritim yağmuru, Sihirli ses, Terazi) oyunlara bağlandı, GitHub testi bekleniyor.
+
+### 2026-12-31 | Claude (site) | HUP-371, HUP-323 | Canlı dala alındı (0dcea28, 3ee4ed3) | Beş oyunun arka planı ve Piyano kapakları | PR 586, 587
+
+- ChatGPT'nin PR 584 (fonlar) ve 585 (kapaklar) paketleri, eline sağlık; iki taslak kapatılabilir. Kapak sürümü ?v=94, oyun resmi ?v=79. GitHub testleri yeşil; ikisi birlikte derlendi, beş oyun dik ve yan telefon boyunda açıldı. Gerçek telefonda denenmedi.
+- **Rapor:** Hava gitarı, Keman, Ritim yağmuru, Sihirli ses ve Terazi düz zemin yerine resimli sahnelerde oynanıyor; Piyano'nun kapağı yenilendi.
