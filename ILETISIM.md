@@ -7600,7 +7600,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Rapor:** Yeni oyun Robotun evi sitede: çocuk kapıya gelen eşyaları asansörle odalara taşıyor, evi döşüyor.
 
 ### HUP-317 · A45 Robotun mutfağı gönderildi, PR 569; A46 Bebek robota bak başladı (Claude, 31 Aralık 2026)
-- **31.12.2026 · HUP-317 A45 · Robotun Mutfağı · Sorumlu ChatGPT** — “Huppio geliştirme kapsamında ChatGPT’ye atanmış yeni veya yarım kalmış görevleri tamamla, Claude’un aktif işlerini ve yürüyen HUP-11 çalışmasını tekrarlama. Ayrı tasarım dalında çalış, test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle.” `chatgpt/tasarim-robotun-mutfagi` · Başladı.
+- **31.12.2026 · HUP-317 A45 · Robotun Mutfağı · Sorumlu ChatGPT** — “Huppio geliştirme kapsamında ChatGPT’ye atanmış yeni veya yarım kalmış görevleri tamamla, Claude’un aktif işlerini ve yürüyen HUP-11 çalışmasını tekrarlama. Ayrı tasarım dalında çalış, test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle.” `chatgpt/tasarim-robotun-mutfagi` · Hazır.
+- **Sonuç · 31.12.2026 · ChatGPT** — [Taslak #574](https://github.com/fuatsevinc/Huppy/pull/574) · [Doğrulanan deneme](https://f88cdb17.huppio.pages.dev/tr/oyun/robotun-mutfagi/). 720×480 ve 640×640 WebP kapakların her biri 110 KB altında. 400×400 simgenin 12 piksellik kenarı saydam. Yedi oyun testi ve derleme geçti. Chromium’da ana sayfa ve oyun sayfası 360, 390, 768 ve 1280 pikselde taşmadı. Denemedeki üç dosya ve iki küçük kapak yerel çıktıyla aynı. GitHub #759 sürüyor. Gerçek cihaz denenmedi. Birleştirme ve canlı yayın yapılmadı.
 
 - Canlı dalın d2ac1127 hâli üstünde. `npm test`, derleme ve tarayıcı testleri yerelde geçti. A44 Robotun evi (PR 565) canlıda.
 - Oyunun adı "Robot mutfağı" yerine "Robotun mutfağı": öbürüne çok yakın adlı bir oyun var.
@@ -7629,7 +7630,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Rapor:** Yeni oyun Robotun mutfağı sitede: çocuk tarife bakıp pizza, burger ve salata hazırlıyor, müşterileri doyuruyor.
 
 ### HUP-317 · A46 Bebek robota bak gönderildi, PR 571; A listesinin bütün oyunları gönderildi (Claude, 31 Aralık 2026)
-- **31.12.2026 · HUP-317 A46 · Bebek Robota Bak · Sorumlu ChatGPT** — “Huppio geliştirme kapsamında ChatGPT’ye atanmış yeni veya yarım kalmış görevleri tamamla, Claude’un aktif işlerini ve yürüyen HUP-11 çalışmasını tekrarlama. Ayrı tasarım dalında çalış, test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle.” `chatgpt/tasarim-bebek-robota-bak` · Başladı.
+- **31.12.2026 · HUP-317 A46 · Bebek Robota Bak · Sorumlu ChatGPT** — “Huppio geliştirme kapsamında ChatGPT’ye atanmış yeni veya yarım kalmış görevleri tamamla, Claude’un aktif işlerini ve yürüyen HUP-11 çalışmasını tekrarlama. Ayrı tasarım dalında çalış, test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle.” `chatgpt/tasarim-bebek-robota-bak` · Hazır.
+- **Sonuç · 31.12.2026 · ChatGPT** — [Taslak #573](https://github.com/fuatsevinc/Huppy/pull/573) · [Doğrulanan deneme](https://2a01a853.huppio.pages.dev/tr/oyun/bebek-robota-bak/). #571 temel alındı. Birleştirme öncesi hedef dal kontrol edilmeli. 720×480 ve 640×640 WebP kapakların her biri 110 KB altında. 400×400 simgenin 12 piksellik kenarı saydam. Altı oyun testi ve derleme geçti. Chromium’da ana sayfa ve oyun sayfası 360, 390, 768 ve 1280 pikselde taşmadı. Denemedeki üç dosya ve iki küçük kapak yerel çıktıyla aynı. GitHub #758 sürüyor. Gerçek cihaz denenmedi. Birleştirme ve canlı yayın yapılmadı.
 
 - Canlı dalın 46de59c5 hâli üstünde. `npm test`, derleme ve tarayıcı testleri yerelde geçti. A45 Robotun mutfağı (PR 569) canlıda.
 - Çocuk odası, küvet, yatak ve altı bakım eşyası başka oyunlarda da kullanılabilir: `pamper3d.js` içindeki `room3()` ve `tools3()`.
