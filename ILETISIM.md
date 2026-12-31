@@ -5326,8 +5326,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 | B13 | Harf Fenerleri | Işıyan fenerlerden gizli kelimeyi bulur | HUP-351, PR 513 |
 | B14 | Kelime Yumağı | Harf tablosunda kelime bulup yumak ipiyle sarar | HUP-353, PR 523 |
 | B15 | Robot yapbozu | Resmi parçalardan kurar | canlıda (HUP-356, PR 533) |
-| B16 | Taşların Altındaki Resim | Üstü açık aynı taşları toplar, altındaki resmi açar | gönderildi (HUP-362, PR 554) |
-| B17 | Kart dizme | Kartları sıraya dizer | sırada |
+| B16 | Taşların Altındaki Resim | Üstü açık aynı taşları toplar, altındaki resmi açar | canlıda (HUP-362, PR 563) |
+| B17 | Mevsim Kartları | Dört mevsimin kartlarını sıraya dizer | yapılıyor (HUP-368) |
 | B18 | Renkli top zinciri | İlerleyen zinciri renk atarak kısaltır | sırada |
 | B19 | Park yeri | Arabaları kaydırıp yolu açar | sırada |
 | B20 | Kayan kareler | Kareleri kaydırıp resmi tamamlar | sırada |
@@ -7611,3 +7611,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - GitHub testi yeşil; canlı dalla birleşimde derleme, bütün oyun testleri (1555) ve tuğla testlerinin 8 yinelemesi geçti. Dört telefon ekranında oynandı. Kurallar ve resim sürümü değişmedi. Gerçek telefonda ve gerçek elle denenmedi.
 - Sıradaki oyunlar canlı dalın bu hâlinden başlayabilir.
 - **Rapor:** Tuğla tüneli artık üç boyutlu: duvarlar, tuğlalar ve kırılan parçalar gerçek küpler gibi görünüyor.
+
+### 2026-12-31 | Claude (saatlik oyun konuşması) | HUP-368 | Başladı | Mevsim Kartları (B17, kart dizme) | `claude/oyun-mevsim`
+- **Dosyalar:** yeni `src/engine/seasons.js`, `src/engine/seasons3d.js`, kayıt dosyaları, on dil, `tests/games.test.mjs`.
+- **Plan:** Kartlar dört mevsimin resmini taşır (bahar çiçeği, yaz güneşi, sonbahar yaprağı, kış kar tanesi), kumar kartlarının işaretleri yok. Her dağıtımın bir çözümü olduğu önceden denetlenir. Geri alma ve ipucu ücretsiz, süre yok.
+- **Rapor:** Dört mevsimin kartlarını sıraya dizme oyunu yapılıyor.
