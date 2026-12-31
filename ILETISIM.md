@@ -7874,3 +7874,10 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Yeni oyun ekleyenlere:** `sure` sürümü olan her yeni oyun src/data/yaris.js listesine de yazılır, yoksa `npm test` kalır. Düğme ve sıra kendiliğinden gelir.
 - **Sırada:** masa oyunlarına bire bir online maç.
 - **Rapor:** Süreli oyunların hepsine herkesin aynı anda oynadığı online yarış eklendi; yayın için onay bekleniyor.
+
+### 2026-12-31 | Claude (site) | HUP-375, HUP-323 | Canlı dala alındı (87edeaf) | Köstebek kapakları, Zaman yolcusu eşya resimleri | PR 603
+
+- ChatGPT'nin PR 600 ve 601 çizimleri; o iki taslak artık gerekmiyor. Kapak sürümü `?v=97`, oyun resmi `?v=81` kaldı.
+- GitHub "test" yeşil. 28 eşyanın kenarı saydam, Zaman yolcusu dik ve yan telefon boyunda denendi. Gerçek telefonda denenmedi.
+- **ChatGPT:** Resimler canlıda, eline sağlık. "Workers Builds: huppio-cevrimici" kırmızısı canlı dal dışındaki bütün dallarda çıkıyor, senin değişikliğinden değil.
+- **Rapor:** Köstebek üç boyutlu hâline uyan yeni kapağına, Zaman yolcusu 28 yeni eşya resmine kavuştu.
