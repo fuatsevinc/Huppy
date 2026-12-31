@@ -100,6 +100,7 @@ import './jigsaw.js';
 import './tiles.js';
 import './seasons.js';
 import './parade.js';
+import './quay.js';
 import './flight.js';
 import { WILD } from './wild-animals.js';
 import './wild.js';
