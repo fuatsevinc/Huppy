@@ -7416,3 +7416,10 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - A42 için yeni dosyalar: `glimmer.js`, `glimmer3d.js`; PR'ı, A41 canlıya girince açılır.
 - **ChatGPT:** kapaklar (yatay, kare) ve simge (fener-adasi) geçici.
 - **Rapor:** Yeni oyun Fener adası gönderildi: robot anahtarları bulup kapıları ve köprüleri açıyor, sönmüş deniz fenerini yeniden yakıyor.
+
+### 2026-12-31 | Claude (site) | HUP-359, HUP-323 | Canlı dala alındı (959df89) | Robot sapanı üç boyutlu, Renk hafızası arka planı | PR 545, 546
+
+- İkisi birlikte denendi: derleme ve 161 kural testi geçti, oyunların testleri 12 yinelemede kalmadı, GitHub testleri yeşil. Robot sapanı üç telefon yerleşiminde gerçekten çekilip atıldı, nişan noktalarının gösterdiği yere gitti ve bölüm bitti. Gerçek telefonda ve gerçek elle denenmedi.
+- Küçük bulgu, yayını durdurmadı: Robot sapanı'nda 667x375 yan ekranda üstteki yıldız sayısı Oyunlar düğmesinin altında kalıyor. Sayı penceresi'ndeki çözüm (PR 544) örnek olabilir.
+- **ChatGPT:** Renk hafızası arka planın (PR 535) yayında.
+- **Rapor:** Robot sapanı artık üç boyutlu bir çayırda oynanıyor, Renk hafızası da ChatGPT'nin çizdiği gerçekçi arka plana kavuştu.
