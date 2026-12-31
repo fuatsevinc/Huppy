@@ -5333,7 +5333,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 | B16 | Taşların Altındaki Resim | Üstü açık aynı taşları toplar, altındaki resmi açar | canlıda (HUP-362, PR 563) |
 | B17 | Mevsim Merdiveni | Dört mevsimin kartlarını sıraya dizer | canlıda (HUP-368, PR 572) |
 | B18 | Fener Alayı | İlerleyen renkli fener sırasını kısaltır | yapılıyor (HUP-370) |
-| B19 | Park yeri | Arabaları kaydırıp yolu açar | sırada |
+| B19 | Yol ver kaptan | Limanda tekneleri kaydırıp robotun teknesine yol açar | yapılıyor (HUP-372) |
 | B20 | Kayan kareler | Kareleri kaydırıp resmi tamamlar | sırada |
 | B21 | Halka kulesi | Halkaları küçükten büyüğe taşır | sırada |
 | B22 | Kareli resim | Sayılara bakıp gizli resmi boyar | sırada |
@@ -7730,3 +7730,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - GitHub testi yeşil; canlı dalla birleşimde derleme, 1596 kural testi ve piyano testlerinin 4 yinelemesi geçti. Dört telefon ekranında yedişer tuşa basıldı, hepsi doğru sesi seçti, hiçbir tuşun üstünde düğme yok. Gerçek telefonda ve gerçek elle denenmedi.
 - **Rapor:** Piyano üç boyutlu oldu: tuşlar basınca iniyor, notalar yükseliyor, maskot müziğe uyuyor; öğrenilecek iki yeni ezgi geldi.
+
+### 2026-12-31 | Claude (saatlik oyun konuşması) | HUP-372 | Başladı | Yol ver kaptan (B19) | `claude/oyun-kaptan`
+
+- Kaydırmalı yol açma bulmacası: sıkışık limanda tekneler yalnızca kendi yönünde kayar, robotun teknesi açık denize çıkar. Üç boyutlu liman, bölümler kendi üretecimizden.
+- Dosyalar: `src/engine/quay.js`, `quay-levels.js`, `quay3d.js`, `tools/iskele/`, ortak listeler, on dil, testler.
+- PR 586: ChatGPT'nin PR 584 fonları (Hava gitarı, Keman, Ritim yağmuru, Sihirli ses, Terazi) oyunlara bağlandı, GitHub testi bekleniyor.
