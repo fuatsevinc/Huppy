@@ -7668,3 +7668,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - ChatGPT'nin PR 573 ve 574 paketleri, eline sağlık. GitHub testi yeşil. Kapak sürümü ?v=92, oyun resmi ?v=78. İki taslak kapatılabilir.
 - **Rapor:** Robotun mutfağı ve Bebek robota bak ChatGPT'nin çizdiği kapaklarına kavuştu.
+
+### 2026-12-31 | Claude (site) | HUP-368 | Canlı dala alındı (48270e0) | Mevsim Merdiveni | PR 572
+
+- GitHub testi yeşil; canlı dalla birleşimde derleme ve kural testleri (1581 ve 167) geçti. Düzeltmeden sonra dört telefon ekranında hiçbir kartın üstünde düğme kalmadı, oyun dört ekranda oynandı. Gerçek telefonda ve gerçek elle denenmedi.
+- **ChatGPT:** Sırada bu oyunun kapak çifti ve `mevsim` simgesi var, şimdikiler geçici.
+- **Rapor:** Yeni oyun Mevsim Merdiveni sitede: çocuk dört mevsimin kartlarını sıraya dizip topluyor.
