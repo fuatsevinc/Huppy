@@ -1,0 +1,19 @@
+// Rekorlara bakma ve uydurma puanı silme sayfası. İstatistik sayfasıyla aynı parola.
+import { games } from '../../src/server/sayac.js';
+import { FORM, guard, send } from '../../src/server/giris.js';
+import { decide, leaders } from '../../src/server/rekor.js';
+import { note } from '../../src/server/istatistik.js';
+import { desk } from '../../src/server/rekorlar.js';
+
+export async function onRequestGet({ request, env }) {
+  const no = await guard(request, env); if (no) return no;
+  try { return send(desk(await leaders(env.DB), await games(env, request.url)), 200, FORM); }
+  catch (e) { console.error(e); return send(note('Rekorlar okunamadı', 'Biraz sonra yeniden dene.'), 500); }
+}
+export async function onRequestPost({ request, env }) {
+  const no = await guard(request, env); if (no) return no;
+  // Tarayıcı parolayı kendiliğinden ekler; başka siteden gönderilen form bu yüzden reddedilir.
+  if (request.headers.get('origin') !== new URL(request.url).origin) return send(note('İşlem yapılmadı', 'Sayfayı yeniden açıp düğmeye bas.'), 403);
+  try { const f = new URLSearchParams(await request.text()); await decide(env.DB, f.get('is'), f); return new Response(null, { status: 303, headers: { Location: '/istatistik/rekorlar', 'Cache-Control': 'no-store' } }); }
+  catch (e) { console.error(e); return send(note('İşlem yapılamadı', 'Biraz sonra yeniden dene.'), 500); }
+}

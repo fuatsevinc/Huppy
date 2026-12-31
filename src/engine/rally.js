@@ -18,7 +18,9 @@ Object.assign(Game.prototype, {
   pongPlace() {
     const { U, W, H } = this, duo = this.pongRules().duo, side = duo && W > H;
     const q = side ? [W * .08, W * .9] : [H * (W > H ? .87 : .82), Math.max(H * .2, U * (W > H ? .345 : .52))];
-    return { side, q, lo: side ? U * .27 : 0, hi: side ? H * .97 : W, half: U * this.pongRules().half, at: (p, q) => side ? { x: q, y: p } : { x: p, y: q }, from: (x, y) => side ? { p: y, q: x } : { p: x, q: y } };
+    const P = { side, q, lo: side ? U * .27 : 0, hi: side ? H * .97 : W, half: U * this.pongRules().half, at: (p, q) => side ? { x: q, y: p } : { x: p, y: q }, from: (x, y) => side ? { p: y, q: x } : { p: x, q: y } };
+    // Üç boyutlu kortta elin ve efektlerin yeri sahneden okunur; kurallar aynı düz alanda çalışır.
+    const scene = this.view?.scene; if (scene?.aimAt) { scene.duo3 = !!duo; scene.aimAt(P, W, H, U); P.at = (p, q) => scene.see(p, q); P.from = (x, y) => scene.from(x, y); } return P;
   },
   pongStart(P) {
     // Sürümler gelmeden önceki rekor klasik sürümde kalır.
@@ -90,19 +92,28 @@ Object.assign(Game.prototype, {
     this.pops.push({ t: T.pongGifts[i], x: clamp(at.x, this.U * .35, this.W - this.U * .35), y: at.y, age: -.4, c: '#7dffea' }); this.burst(at.x, at.y, '#7dffea', 26, 1.2); this.say('star');
   },
   pongDraw(x) {
-    if (this.over && !this.demo) return; const { U, W, H, clock } = this, P = this.pongPlace(), Q = this.pong_, C = this.pongRules(), mid = (P.q[0] + P.q[1]) / 2, line = (p, q, a, b) => { const s = P.at(p, q), e = P.at(a, b); x.beginPath(); x.moveTo(s.x, s.y); x.lineTo(e.x, e.y); x.stroke(); };
+    const deep = !this.demo && this.view?.scene?.aimAt; if (this.over && !this.demo && !deep) return; const { U, W, H, clock } = this, P = this.pongPlace(), Q = deep ? this.pong_ ||= this.pongStart(P) : this.pong_, C = this.pongRules(), mid = (P.q[0] + P.q[1]) / 2;
+    const scene = deep && this.view.scene, now = performance.now(), dt = Math.min(.1, (now - (this.pongLast || now)) / 1000); this.pongLast = now;
+    if (scene) {
+      x.drawImage(scene.render({ Q, P, W, H, U, t: clock, dt, half: [P.half * (this.t < Q.big ? 1.6 : 1), P.half], duo: !!C.duo, end: this.over || this.ending > 0 || Q.end > 0 }), 0, 0, W, H);
+      if (!this.touch && this.view.frame) { x.save(); x.translate(-U * .02, H > W ? H * .37 - H + U * .36 : H * .43 - H + U * .2); this.wildMirror(x); x.restore(); }
+      for (const b of Q.balls) if (b.hold > 0) { const at = scene.see(b.p, b.q); x.strokeStyle = '#fff'; x.lineWidth = U * .008; x.beginPath(); x.arc(at.x, at.y, U * (.05 * at.k + b.hold * .09), 0, TAU); x.stroke(); }
+    } else this.pongFlat(x, P);
+    if (!Q || this.demo || this.over) return; if (this.t < Q.ice) { x.fillStyle = '#9fe8ff1c'; x.fillRect(-U * .1, -U * .1, W + U * .2, H + U * .2); }
+    const G = Q.gift; if (G) { const at = P.at(G.p, G.q), k = Math.min(1, (clock - G.born) * 4) * (at.k ?? 1), s = G.r * k * (1 + .05 * Math.sin(clock * 5)); x.fillStyle = '#0b3a5cd0'; x.strokeStyle = '#7dffea'; x.lineWidth = U * .008 * k; x.beginPath(); x.arc(at.x, at.y, s, 0, TAU); x.fill(); x.stroke(); x.drawImage(sprite(G.k), at.x - s * .75, at.y - s * .75, s * 1.5, s * 1.5); }
+    if (C.duo) for (const i of [0, 1]) { const at = P.side ? { x: Math.min(W / 2, W - U * .98) + (i ? 1 : -1) * U * (scene ? .19 : .1), y: U * .14 } : { x: W - U * .1, y: mid + (i ? -1 : 1) * U * .1 }, z = 1 + Q.glow[i] * .25; x.save(); x.translate(at.x, at.y); x.scale(z, z); x.fillStyle = TEAM[i]; x.strokeStyle = Q.glow[i] ? '#fff' : INK; x.lineWidth = U * .008; x.beginPath(); x.roundRect(-U * .07, -U * .055, U * .14, U * .11, U * .04); x.fill(); x.stroke(); x.font = `800 ${U * .085}px Rubik,system-ui,sans-serif`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillStyle = '#fff'; x.fillText(Q.wins[i], 0, U * .006); x.restore(); }
+    [['big', '#ffcb2e'], ['ice', '#7dffea']].filter(([k]) => this.t < Q[k]).forEach(([k, c], n) => { const y = U * (H > W ? .29 : .245) + n * U * .032; x.fillStyle = INK; x.beginPath(); x.roundRect(U * .045, y, U * .3, U * .022, U * .011); x.fill(); x.fillStyle = c; x.beginPath(); x.roundRect(U * .049, y + U * .004, Math.max(U * .014, U * .292 * (Q[k] - this.t) / LAST), U * .014, U * .007); x.fill(); });
+  },
+  // Sahne açılamazsa kullanılan düz çizim.
+  pongFlat(x, P) {
+    const { U, W, clock } = this, Q = this.pong_, C = this.pongRules(), mid = (P.q[0] + P.q[1]) / 2, line = (p, q, a, b) => { const s = P.at(p, q), e = P.at(a, b); x.beginPath(); x.moveTo(s.x, s.y); x.lineTo(e.x, e.y); x.stroke(); };
     // Gerçekçi kortun çizgileri resmin içindedir; iki kişide alanları yine orta çizgi ayırır.
     x.strokeStyle = '#ffffff70'; x.lineWidth = U * .006; if (C.duo || !this.view?.fon) { x.setLineDash([U * .03, U * .03]); line(P.lo, mid, P.hi, mid); x.setLineDash([]); } if (P.side) { x.strokeStyle = '#ffffff40'; line(P.lo, P.q[0], P.lo, P.q[1]); }
-    if (Q && this.t < Q.ice) { x.fillStyle = '#9fe8ff1c'; x.fillRect(-U * .1, -U * .1, W + U * .2, H + U * .2); }
-    const G = Q?.gift; if (G) { const at = P.at(G.p, G.q), k = Math.min(1, (clock - G.born) * 4), s = G.r * k * (1 + .05 * Math.sin(clock * 5)); x.fillStyle = '#0b3a5ce0'; x.strokeStyle = '#7dffea'; x.lineWidth = U * .008; x.beginPath(); x.arc(at.x, at.y, s, 0, TAU); x.fill(); x.stroke(); x.drawImage(sprite(G.k), at.x - s * .75, at.y - s * .75, s * 1.5, s * 1.5); }
     if (!C.duo && !this.demo) { const s = U * .15, f = Q && clock < Q.till ? Q.face : 'robot-merhaba'; x.drawImage(sprite(f), (Q ? Q.at[1] : W / 2) - s / 2, P.q[1] - s * 1.02 - Math.abs(Math.sin(clock * (f === 'robot-sevinc' ? 9 : 2))) * U * .01, s, s); }
     for (const i of [0, 1]) {
       const h = P.half * (!i && Q && this.t < Q.big ? 1.6 : 1), c = C.duo ? TEAM[i] : i ? '#ff3d5a' : '#ffcb2e', at = P.at(Q ? Q.at[i] : (P.lo + P.hi) / 2, P.q[i]); x.save(); x.translate(at.x, at.y); if (P.side) x.rotate(Math.PI / 2);
       const g = x.createLinearGradient(0, -U * .02, 0, U * .02); g.addColorStop(0, '#fff'); g.addColorStop(.35, c); g.addColorStop(1, c); for (const [f, e, o] of [['#0d0a1670', .006, .012], ['#fff', .006, 0], [g, 0, 0]]) { x.fillStyle = f; x.beginPath(); x.roundRect(-h - U * e, -U * (.018 + e - o), h * 2 + U * e * 2, U * (.036 + e * 2), U * .024); x.fill(); } x.restore();
     }
     for (const b of Q?.balls || []) { const at = P.at(b.p, b.q); if (b.hold > 0) { x.strokeStyle = '#fff'; x.lineWidth = U * .008; x.beginPath(); x.arc(at.x, at.y, U * (R + .012 + b.hold * .09), 0, TAU); x.stroke(); } drawBall(x, 'tenis', at.x, at.y, U * (R + .002), b.a, b, clock); }
-    if (!Q || this.demo) return;
-    if (C.duo) for (const i of [0, 1]) { const at = P.side ? { x: Math.min(W / 2, W - U * .98) + (i ? 1 : -1) * U * .1, y: U * .14 } : { x: W - U * .1, y: mid + (i ? -1 : 1) * U * .1 }, z = 1 + Q.glow[i] * .25; x.save(); x.translate(at.x, at.y); x.scale(z, z); x.fillStyle = TEAM[i]; x.strokeStyle = Q.glow[i] ? '#fff' : INK; x.lineWidth = U * .008; x.beginPath(); x.roundRect(-U * .07, -U * .055, U * .14, U * .11, U * .04); x.fill(); x.stroke(); x.font = `800 ${U * .085}px Rubik,system-ui,sans-serif`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillStyle = '#fff'; x.fillText(Q.wins[i], 0, U * .006); x.restore(); }
-    [['big', '#ffcb2e'], ['ice', '#7dffea']].filter(([k]) => this.t < Q[k]).forEach(([k, c], n) => { const y = U * (H > W ? .235 : .2) + n * U * .032; x.fillStyle = INK; x.beginPath(); x.roundRect(U * .045, y, U * .3, U * .022, U * .011); x.fill(); x.fillStyle = c; x.beginPath(); x.roundRect(U * .049, y + U * .004, Math.max(U * .014, U * .292 * (Q[k] - this.t) / LAST), U * .014, U * .007); x.fill(); });
   },
 });

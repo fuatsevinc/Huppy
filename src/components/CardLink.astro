@@ -5,9 +5,9 @@ const { lang } = Astro.params, t = PLAYER_TEXTS[lang];
 ---
 <a id="kartim" href={`/${lang}/oyuncu/`} data-ad={t.menu} data-yuz={JSON.stringify(faceUrls)} aria-label={t.menu}><img src={faceUrls['robot-merhaba']} width="36" height="36" alt=""><span>{t.menu}</span></a>
 <script>
-import { players } from '../scripts/oyuncu.js';
+import { players } from '../scripts/oyuncu.js'; import { portrait } from '../scripts/robotum.js';
 const a = document.getElementById('kartim'), faces = JSON.parse(a.dataset.yuz);
-function show() { const c = players.mine; a.querySelector('span').textContent = c ? c.ad : a.dataset.ad; a.setAttribute('aria-label', c ? `${a.dataset.ad}: ${c.ad}` : a.dataset.ad); a.querySelector('img').src = faces[c?.yuz || 'robot-merhaba']; }
+function show() { const c = players.mine; a.querySelector('span').textContent = c ? c.ad : a.dataset.ad; a.setAttribute('aria-label', c ? `${a.dataset.ad}: ${c.ad}` : a.dataset.ad); portrait(a.querySelector('img'), c, faces); }
 show(); addEventListener('huppio-kart', show); addEventListener('pageshow', show);
 </script>
 <style>

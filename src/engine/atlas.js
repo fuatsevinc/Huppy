@@ -82,7 +82,7 @@ Object.assign(Game.prototype, {
   atlasDraw(x) {
     const Q = this.atlas_; if (!Q || this.over) return; const { U, W, H } = this, P = this.atlasPlace(), C = this.atlasCam(), t = this.clock, cam = !this.touch, won = Q.phase === 'won', hint = this.atlasHint(), cities = RULES[this.mode.id].cities;
     const label = (s, X, Y, z, w, c = '#fff') => { x.font = `700 ${z}px ${FONT}`; const m = x.measureText(s).width || 1; if (m > w) x.font = `700 ${z * w / m}px ${FONT}`; const half = Math.min(m, w) / 2 + z * .2; X = clamp(X, half, W - half); x.textAlign = 'center'; x.textBaseline = 'middle'; x.strokeStyle = INK; x.lineWidth = z * .24; x.strokeText(s, X, Y); x.fillStyle = c; x.fillText(s, X, Y); };
-    x.save(); x.lineCap = x.lineJoin = 'round'; x.globalAlpha = cam ? .5 : 1; const g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#5cc3f5'); g.addColorStop(1, '#2a86d8'); x.fillStyle = g; x.fillRect(0, 0, W, H); x.globalAlpha = 1;
+    x.save(); x.lineCap = x.lineJoin = 'round'; x.globalAlpha = cam ? .5 : this.view?.fon ? .14 : 1; const g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#5cc3f5'); g.addColorStop(1, '#2a86d8'); x.fillStyle = g; x.fillRect(0, 0, W, H); x.globalAlpha = 1;
     this.handsBehind?.(x);   // kamerada gerçek el haritanın arkasında
     // Kıyılar binlerce noktadır: harita dururken bir kez çizilip saklanır.
     if (C.still) { const key = [Q.view, C.lon, C.lat, C.s, W, H, cam].join(); if (this.atlasKey !== key) { const c = this.atlasBase ||= document.createElement('canvas'); c.width = W; c.height = H; this.atlasLand(c.getContext('2d'), C, cam); this.atlasKey = key; } x.drawImage(this.atlasBase, 0, 0); } else this.atlasLand(x, C, cam);

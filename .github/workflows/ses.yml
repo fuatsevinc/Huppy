@@ -40,13 +40,13 @@ jobs:
       max-parallel: 14
       matrix:
         dil: ${{ fromJSON(needs.hazirlik.outputs.diller) }}
-        pay: [0/4, 1/4, 2/4, 3/4]
+        pay: [0/8, 1/8, 2/8, 3/8, 4/8, 5/8, 6/8, 7/8]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with: { name: hazirlik, path: paket }
       - run: mkdir -p ~/ses && cp paket/zonos3-server ~/ses/ && chmod +x ~/ses/zonos3-server && sudo apt-get install -qq -y ffmpeg >/dev/null && bash tools/ses/kur.sh ~/ses
-      - env: { SES_ILK: 4, SES_TUR: 9 }
+      - env: { SES_ILK: 1, SES_TUR: 7 }
         run: bash tools/ses/soyle.sh ~/ses paket/sozler.json cikti ${{ matrix.dil }} ${{ matrix.pay }}
       - if: always()
         run: echo "AD=ses-${{ matrix.dil }}-$(echo ${{ matrix.pay }} | cut -c1)" >> "$GITHUB_ENV"

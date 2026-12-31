@@ -23,7 +23,7 @@ export const RULES = {
   zor: { maps: [3, 0, 4, 0, 5, 0, 6, 0], named: true, facts: [0, 1, 2, 3, 4, 5, 6, 7, 9] },
   usta: { maps: [5, 0, 6, 0, 8, 0, 8, 0], facts: FACTS.map((_, i) => i) },
 };
-GAMES.push({ id: 'solar', icon: 'gezegenler', art: ['g-gunes', ...PLANETS.map(k => 'g-' + k), 'robot-dusun', 'robot-sevinc'], behind: true, modes: ['kolay', 'boy', 'zor', 'usta'].map(id => ({ id, stars: [10, 16, 22] })) });
+GAMES.push({ id: 'solar', icon: 'gezegenler', load: root => import('./solar3d.js').then(m => m.open(root)), art: ['g-gunes', ...PLANETS.map(k => 'g-' + k), 'robot-dusun', 'robot-sevinc'], behind: true, modes: ['kolay', 'boy', 'zor', 'usta'].map(id => ({ id, stars: [10, 16, 22] })) });
 SPRITES.push('gezegenler');
 // Sekiz tur: { put: yerine konacaklar }, { ask: soru } ya da { row: yan yana duranlar, big: en büyüğü mü sorulur, right: cevap }. Bir oyunda aynı cevap iki kez sorulmaz.
 export function newTrip(mode) {
@@ -46,8 +46,8 @@ Object.assign(Game.prototype, {
     const at = i => ({ x: W * (x0 + step * i), y: sun.y + (i % 2 ? dy : -dy) }), ty = wide ? H * (cam ? tiny ? .33 : .235 : tiny ? .85 : .765) : slim ? H - U * (.375 + .1 * k + (cam ? .04 : 0)) : H - U * (cam ? .4 : .33), r = U * (wide ? cam && tiny ? .055 : .062 : slim ? .055 + .05 * k : .05), rows = Math.ceil(n / cols), gap = slim ? W * .235 : wide && tiny ? W * (cam ? .076 : .105) : Math.min(W * .118, U * .2), rh = U * (.185 + .2 * k), mid = W * (wide && tiny ? cam ? .34 : .45 : .5);
     const tray = i => { const row = i / cols | 0, count = row < rows - 1 ? cols : n - cols * (rows - 1); return { x: mid + (i % cols - (count - 1) / 2) * gap, y: ty + (row - (rows - 1)) * rh }; };
     // Telefonun yan duruşunda sağ üst köşe düğmelerin ve sürüm adınındır; yazı onların soluna, iki satıra sığar.
-    const text = !wide ? { x: W * .5, y: U * (slim ? .55 : .465) - up, z: U * .05, w: W * .9 } : tiny ? { x: W * .27, y: H * .205, z: H * .055, w: W * .38 } : cam ? { x: W * .46, y: H * .085, z: H * .05, w: W * .44 } : { x: W * .4, y: H * .2, z: H * .055, w: W * .5 };
-    const stars = !wide ? { x: W * .5, y: U * (slim ? .45 : .36) - up, r: U * .034 } : { x: W * (tiny ? .27 : cam ? .17 : .4), y: H * .085, r: Math.min(H * .035, W * .022) };
+    const text = !wide ? { x: W * .5, y: U * (slim ? .55 : .465) - up, z: U * .05, w: W * .9 } : tiny ? { x: W * .325, y: H * .205, z: H * .055, w: W * .34 } : cam ? { x: W * .46, y: H * .085, z: H * .05, w: W * .44 } : { x: W * .4, y: H * .2, z: H * .055, w: W * .5 };
+    const stars = !wide ? { x: W * .5, y: U * (slim ? .45 : .36) - up, r: U * .034 } : { x: W * (tiny ? .325 : cam ? .17 : .4), y: H * .085, r: Math.min(H * .035, W * .022) };
     return { sun, at, tray, r, big, gap, ring: U * .056, card: wide ? { x: W / 2, y: H * (tiny ? .84 : .78), w: W * (tiny ? .68 : .74), h: H * .14, z: H * .048 } : { x: W / 2, y: slim ? H - U * (.45 + .1 * k) : H - U * .31, w: W * .92, h: U * (slim ? .28 : .135), z: U * (slim ? .058 : .05) }, text, stars, robot: wide && !tiny ? { x: W * .06, y: H * .9, z: H * .15 } : null };
   },
   // Gerçek boylar turu: gezegenler önce aynı boyda yan yana (e = 0), cevaptan sonra gerçek oranlarıyla (e = 1).
@@ -118,44 +118,53 @@ Object.assign(Game.prototype, {
 
   // ---- çizim
   solarDraw(x) {
-    const Q = this.solar_; if (!Q || this.over) return; const { U, W, H } = this, P = this.solarPlace(), t = this.clock, cam = !this.touch, won = Q.phase === 'won', R = RULES[this.mode.id], hint = this.solarHint(), S0 = P.sun, held = Q.things.find(o => this.carried(o)), aim = held ? this.solarOver(held) : -1;
-    const label = (s, X, Y, z, w, c = '#fff') => { x.font = `700 ${z}px ${FONT}`; const m = x.measureText(s).width || 1; if (m > w) x.font = `700 ${z * w / m}px ${FONT}`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.strokeStyle = INK; x.lineWidth = z * .22; x.strokeText(s, X, Y); x.fillStyle = c; x.fillText(s, X, Y); };
-    const planet = (k, X, Y, r) => { const s = r * 2.55 * (RINGED[k] || 1); x.drawImage(sticker('g-' + k), X - s / 2, Y - s / 2, s, s); };
-    x.save(); x.lineCap = x.lineJoin = 'round'; x.globalAlpha = cam ? .55 : 1; const g = x.createLinearGradient(0, 0, W, H); g.addColorStop(0, '#2a1a66'); g.addColorStop(1, '#0a0b2e'); x.fillStyle = g; x.fillRect(0, 0, W, H); x.globalAlpha = 1;
-    for (let i = 0; i < 70; i++) { x.globalAlpha = .35 + .35 * Math.sin(t * (1 + i % 3) + i); x.fillStyle = '#fff'; x.beginPath(); x.arc(W * ((i * .618 + .07) % 1), H * ((i * i * .137 + .03) % 1), U * (.0014 + i % 4 * .0008), 0, TAU); x.fill(); } x.globalAlpha = 1;
+    const Q = this.solar_; if (!Q || this.over) return; const { U, W, H } = this, P = this.solarPlace(), t = this.clock, cam = !this.touch, won = Q.phase === 'won', R = RULES[this.mode.id], hint = this.solarHint(), S0 = P.sun, scene = this.view?.scene?.solar ? this.view.scene : null, balls = [], late = [], held = Q.things.find(o => this.carried(o)), aim = held ? this.solarOver(held) : -1;
+    // Üç boyutlu sahnede gezegenler listeye yazılır ve hep birlikte çizilir; onların üstünde duran yazı ve halkalar (top) sonraya kalır.
+    const top = f => { if (scene) late.push(f); else f(); };
+    const label = (s, X, Y, z, w, c = '#fff') => top(() => { x.font = `700 ${z}px ${FONT}`; const m = x.measureText(s).width || 1; if (m > w) x.font = `700 ${z * w / m}px ${FONT}`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.strokeStyle = INK; x.lineWidth = z * .22; x.strokeText(s, X, Y); x.fillStyle = c; x.fillText(s, X, Y); });
+    const planet = (k, X, Y, r, o) => { if (scene) { balls.push({ k, x: X, y: Y, r, ...o }); return; } const s = r * 2.55 * (RINGED[k] || 1); x.drawImage(sticker('g-' + k), X - s / 2, Y - s / 2, s, s); };
+    x.save(); x.lineCap = x.lineJoin = 'round'; x.globalAlpha = cam ? scene ? .66 : .55 : 1; if (scene) { scene.seat(W, H, U); scene.sky(x, t); x.globalAlpha = 1; } else { const g = x.createLinearGradient(0, 0, W, H); g.addColorStop(0, '#2a1a66'); g.addColorStop(1, '#0a0b2e'); x.fillStyle = g; x.fillRect(0, 0, W, H); x.globalAlpha = 1;
+    for (let i = 0; i < 70; i++) { x.globalAlpha = .35 + .35 * Math.sin(t * (1 + i % 3) + i); x.fillStyle = '#fff'; x.beginPath(); x.arc(W * ((i * .618 + .07) % 1), H * ((i * i * .137 + .03) % 1), U * (.0014 + i % 4 * .0008), 0, TAU); x.fill(); } x.globalAlpha = 1; }
+    let star3 = null, belt = null;
     this.handsBehind?.(x);   // kamerada gerçek el gezegenlerin arkasında
     if (Q.row) { const e = won ? 1 - (1 - clamp((Q.t - .3) / 1.1, 0, 1)) ** 3 : 0, L = this.solarRow(e); for (const s of L) {
       const bad = Q.bad === s.id && Q.no < .7, lit = s.id === hint, dx = bad ? Math.sin(Q.no * 45) * U * .01 : 0, h = Q.hold[s.id] || 0; if (bad || lit) { x.beginPath(); x.arc(s.x + dx, s.y, s.hit * 1.08, 0, TAU); x.fillStyle = bad ? '#ff5a7080' : '#ffcb2e80'; x.fill(); } planet(s.id, s.x + dx, s.y, s.r);
-      if (h > .03 && cam) { x.beginPath(); x.arc(s.x, s.y, s.hit * 1.1, -TAU / 4, -TAU / 4 + TAU * clamp(h, 0, 1)); x.strokeStyle = '#ffcb2e'; x.lineWidth = U * .012; x.stroke(); }
+      if (h > .03 && cam) top(() => { x.beginPath(); x.arc(s.x, s.y, s.hit * 1.1, -TAU / 4, -TAU / 4 + TAU * clamp(h, 0, 1)); x.strokeStyle = '#ffcb2e'; x.lineWidth = U * .012; x.stroke(); });
       label(T.planets[PLANETS.indexOf(s.id)], s.x, s.low + U * .035, U * .038, s.w * .92, won && s.id === Q.right ? '#ffcb2e' : '#fff');
-    } } else if (won) this.solarParade(x, planet); else {
+    } } else if (won) ({ star: star3, belt } = this.solarParade(x, planet, scene)); else {
     const far = i => { const a = P.at(i); return Math.hypot(a.x - S0.x, a.y - S0.y); };
     PLANETS.forEach((k, i) => { const on = k === hint || i === aim; x.beginPath(); x.arc(S0.x, S0.y, far(i), 0, TAU); x.strokeStyle = on ? '#ffcb2ea0' : '#ffffff3c'; x.lineWidth = U * (on ? .006 : .0035); x.stroke(); });
-    const glow = x.createRadialGradient(S0.x, S0.y, S0.r * .6, S0.x, S0.y, S0.r * 1.8); glow.addColorStop(0, '#ffb30090'); glow.addColorStop(1, '#ffb30000'); x.fillStyle = glow; x.beginPath(); x.arc(S0.x, S0.y, S0.r * 1.8, 0, TAU); x.fill(); x.drawImage(sticker('g-gunes'), S0.x - S0.r * 1.28, S0.y - S0.r * 1.28, S0.r * 2.56, S0.r * 2.56);
+    if (scene) { const a = (far(3) + far(4)) / 2; star3 = S0; belt = { x: S0.x, y: S0.y, a, b: a, w: (far(4) - far(3)) * .30 }; } else { const glow = x.createRadialGradient(S0.x, S0.y, S0.r * .6, S0.x, S0.y, S0.r * 1.8); glow.addColorStop(0, '#ffb30090'); glow.addColorStop(1, '#ffb30000'); x.fillStyle = glow; x.beginPath(); x.arc(S0.x, S0.y, S0.r * 1.8, 0, TAU); x.fill(); x.drawImage(sticker('g-gunes'), S0.x - S0.r * 1.28, S0.y - S0.r * 1.28, S0.r * 2.56, S0.r * 2.56); }
     PLANETS.forEach((k, i) => {
       const a = P.at(i), r = P.big * SIZES[k], placed = Q.in.get(k), bad = Q.bad === k && Q.no < .7, dx = bad ? Math.sin(Q.no * 45) * P.ring * .12 : 0, lit = k === hint;
       if (placed === undefined) {
-        const s = P.ring * (lit || i === aim ? 1.1 + .06 * Math.sin(t * 7) : 1); x.beginPath(); x.arc(a.x + dx, a.y, s, 0, TAU); x.fillStyle = bad ? '#ff5a7060' : lit || i === aim ? '#ffcb2e60' : '#1a1450c0'; x.fill(); if (R.ghost) { x.globalAlpha = .38; planet(k, a.x + dx, a.y, r); x.globalAlpha = 1; } x.setLineDash([U * .016, U * .013]); x.strokeStyle = bad ? '#ff5a70' : lit || i === aim ? '#ffcb2e' : '#fff'; x.lineWidth = U * .006; x.stroke(); x.setLineDash([]); if (!R.ghost) label(i + 1, a.x + dx, a.y, P.ring * .95, P.ring * 1.6, '#ffffffc0');
-        const o = Q.things.find(o => o.aim === i && o.on > .05); if (o) { x.beginPath(); x.arc(a.x, a.y, s * 1.18, -TAU / 4, -TAU / 4 + TAU * clamp(o.on / HOLD, 0, 1)); x.strokeStyle = '#ffcb2e'; x.lineWidth = U * .012; x.stroke(); } return;
+        const s = Math.max(P.ring, scene && R.ghost ? r * 1.12 : 0) * (lit || i === aim ? 1.1 + .06 * Math.sin(t * 7) : 1); x.beginPath(); x.arc(a.x + dx, a.y, s, 0, TAU); x.fillStyle = bad ? '#ff5a7060' : lit || i === aim ? '#ffcb2e60' : scene ? '#2a2a7a70' : '#1a1450c0'; x.fill(); if (R.ghost) { x.globalAlpha = .38; planet(k, a.x + dx, a.y, r, { ghost: true }); x.globalAlpha = 1; } x.setLineDash([U * .016, U * .013]); x.strokeStyle = bad ? '#ff5a70' : lit || i === aim ? '#ffcb2e' : '#fff'; x.lineWidth = U * .006; x.stroke(); x.setLineDash([]); if (!R.ghost) label(i + 1, a.x + dx, a.y, P.ring * .95, P.ring * 1.6, '#ffffffc0');
+        const o = Q.things.find(o => o.aim === i && o.on > .05); if (o) top(() => { x.beginPath(); x.arc(a.x, a.y, s * 1.18, -TAU / 4, -TAU / 4 + TAU * clamp(o.on / HOLD, 0, 1)); x.strokeStyle = '#ffcb2e'; x.lineWidth = U * .012; x.stroke(); }); return;
       }
-      const pop = 1 + .35 * Math.max(0, 1 - (t - placed) / .35), h = Q.hold[k] || 0; if (lit || bad) { x.beginPath(); x.arc(a.x + dx, a.y, P.big * 1.12, 0, TAU); x.fillStyle = bad ? '#ff5a7080' : '#ffcb2e80'; x.fill(); } planet(k, a.x + dx, a.y + Math.sin(t * 1.4 + i) * U * .003, r * pop);
-      if (Q.peek?.k === k && Q.peek.t > .35) { x.beginPath(); x.arc(a.x, a.y, P.big * 1.1, -TAU / 4, -TAU / 4 + TAU * clamp((Q.peek.t - .35) / (PEEK - .35), 0, 1)); x.strokeStyle = '#4fe3ff'; x.lineWidth = U * .012; x.stroke(); }
-      if (h > .03 && cam) { x.beginPath(); x.arc(a.x, a.y, P.big * 1.1, -TAU / 4, -TAU / 4 + TAU * clamp(h, 0, 1)); x.strokeStyle = '#ffcb2e'; x.lineWidth = U * .012; x.stroke(); }
+      const pop = 1 + .35 * Math.max(0, 1 - (t - placed) / .35), h = Q.hold[k] || 0; if (lit || bad) { x.beginPath(); x.arc(a.x + dx, a.y, P.big * 1.12, 0, TAU); x.fillStyle = bad ? '#ff5a7080' : '#ffcb2e80'; x.fill(); } planet(k, a.x + dx, a.y + Math.sin(t * 1.4 + i) * U * .003, r * pop, { moon: true });
+      if (Q.peek?.k === k && Q.peek.t > .35) top(() => { x.beginPath(); x.arc(a.x, a.y, P.big * 1.1, -TAU / 4, -TAU / 4 + TAU * clamp((Q.peek.t - .35) / (PEEK - .35), 0, 1)); x.strokeStyle = '#4fe3ff'; x.lineWidth = U * .012; x.stroke(); });
+      if (h > .03 && cam) top(() => { x.beginPath(); x.arc(a.x, a.y, P.big * 1.1, -TAU / 4, -TAU / 4 + TAU * clamp(h, 0, 1)); x.strokeStyle = '#ffcb2e'; x.lineWidth = U * .012; x.stroke(); });
       if (R.named || Q.ask === undefined || Q.named.has(k)) label(T.planets[i], a.x, a.y + P.big * .98 + U * .016, U * .029, W > H ? W * .13 : W * .185);
     });
     }
     for (const o of Q.things) if (o !== held) { const on = this.chosen === o; if (on) { x.beginPath(); x.arc(o.x, o.y, o.r * (1.3 + .05 * Math.sin(t * 8)), 0, TAU); x.fillStyle = '#ffcb2e90'; x.fill(); } planet(o.kind, o.x, o.y + Math.sin(t * 2 + o.i) * U * .003, o.r * (.45 + .55 * SIZES[o.kind])); if (R.named) label(T.planets[PLANETS.indexOf(o.kind)], o.x, o.y + o.r * 1.32, U * .031, P.gap * .94, '#ffe9a0'); }
+    if (scene) {
+      if (held) planet(held.kind, held.x, held.y, Math.max(P.big * SIZES[held.kind], P.r * .8) * 1.12, { z: 5 });
+      x.drawImage(scene.render({ star: star3, balls, belt, robot: P.robot && { ...P.robot, joy: won }, t, dt: t - (this.solarSeen_ ?? t) }), 0, 0, W, H); this.solarSeen_ = t; for (const f of late.splice(0)) f();
+    }
     if (Q.ask !== undefined && !won) { const c = P.card, words = T.solarFacts[Q.ask], lines = wrap(x, words, c.z, c.w * .92, Math.floor(c.h * .9 / (c.z * 1.2))); x.beginPath(); x.roundRect(c.x - c.w / 2, c.y - c.h / 2, c.w, c.h, c.h * .2); x.fillStyle = '#fff'; x.fill(); x.strokeStyle = INK; x.lineWidth = U * .007; x.stroke(); x.font = `700 ${lines.z}px ${FONT}`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillStyle = INK; lines.forEach((s, i) => x.fillText(s, c.x, c.y + (i - (lines.length - 1) / 2) * lines.z * 1.2)); }
     const w = P.text, say = wrap(x, this.solarWord(), w.z, w.w, 2); say.forEach((s, i) => label(s, w.x, w.y + (i - (say.length - 1) / 2) * say.z * 1.22, say.z, w.w, Q.no < 2.4 && !won ? '#ffc0c8' : '#fff')); const n = this.solarStars(), S = P.stars; for (let i = 0; i < 3; i++) star(x, S.x + (i - 1) * S.r * 2.5, S.y, S.r * (won && i < n ? 1.15 + .1 * Math.sin(t * 9 + i) : 1), i < n ? '#ffcb2e' : '#ffffff40');
-    if (P.robot) { const { x: X, y: Y, z: s } = P.robot; x.drawImage(sticker(won ? 'robot-sevinc' : 'robot-dusun'), X - s / 2, Y - s / 2 + Math.sin(t * 2) * s * .03, s, s); }
-    if (held) planet(held.kind, held.x, held.y, Math.max(P.big * SIZES[held.kind], P.r * .8) * 1.12);
+    for (const f of late.splice(0)) f();
+    if (P.robot && !scene) { const { x: X, y: Y, z: s } = P.robot; x.drawImage(sticker(won ? 'robot-sevinc' : 'robot-dusun'), X - s / 2, Y - s / 2 + Math.sin(t * 2) * s * .03, s, s); }
+    if (held && !scene) planet(held.kind, held.x, held.y, Math.max(P.big * SIZES[held.kind], P.r * .8) * 1.12);
     x.restore();
   },
   // Tur bitince Güneş ortaya gelir, gezegenler çevresinde döner: yakın olan daha hızlı.
-  solarParade(x, planet) {
+  solarParade(x, planet, scene) {
     const { U, W, H } = this, Q = this.solar_, P = this.solarPlace(), e = 1 - (1 - clamp(Q.t / .7, 0, 1)) ** 3, S = P.sun, mid = (a, b) => a + (b - a) * e, wide = W > H, C = { x: mid(S.x, W / 2), y: mid(S.y, wide ? H * .54 : (P.text.y + H - U * .25) / 2) }, RX = W * .45, RY = wide ? H * .25 : Math.min(H * .3, W * .55), r = mid(S.r, U * (wide ? .06 : .075));
-    const list = PLANETS.map((k, i) => { const a = P.at(i), d = Math.hypot(a.x - S.x, a.y - S.y), q = (i + 2.4) / 9.4, rx = mid(d, RX * q), ry = mid(d, RY * q), th = Math.atan2(a.y - S.y, a.x - S.x) + i * .75 * e + Q.t * 2.6 * ((2.4 / (i + 2.4)) ** 1.2); x.beginPath(); x.ellipse(C.x, C.y, rx, ry, 0, 0, TAU); x.strokeStyle = '#ffffff50'; x.lineWidth = U * .0035; x.stroke(); return { k, y: Math.sin(th), X: C.x + Math.cos(th) * rx, Y: C.y + Math.sin(th) * ry }; }), show = p => planet(p.k, p.X, p.Y, P.big * SIZES[p.k] * mid(1, .72));
-    list.filter(p => p.y < 0).forEach(show); x.drawImage(sticker('g-gunes'), C.x - r * 1.28, C.y - r * 1.28, r * 2.56, r * 2.56); list.filter(p => p.y >= 0).forEach(show);
+    const list = PLANETS.map((k, i) => { const a = P.at(i), d = Math.hypot(a.x - S.x, a.y - S.y), q = (i + 2.4) / 9.4, rx = mid(d, RX * q), ry = mid(d, RY * q), th = Math.atan2(a.y - S.y, a.x - S.x) + i * .75 * e + Q.t * 2.6 * ((2.4 / (i + 2.4)) ** 1.2); x.beginPath(); x.ellipse(C.x, C.y, rx, ry, 0, 0, TAU); x.strokeStyle = '#ffffff50'; x.lineWidth = U * .0035; x.stroke(); return { k, rx, ry, y: Math.sin(th), X: C.x + Math.cos(th) * rx, Y: C.y + Math.sin(th) * ry }; }), show = p => planet(p.k, p.X, p.Y, P.big * SIZES[p.k] * mid(1, .72), { z: p.y * 4 * e, moon: true });
+    if (scene) { list.forEach(show); const [m, j] = [list[3], list[4]]; return { star: { ...C, r }, belt: { x: C.x, y: C.y, a: (m.rx + j.rx) / 2, b: (m.ry + j.ry) / 2, w: (j.rx - m.rx) * .28 } }; }
+    list.filter(p => p.y < 0).forEach(show); x.drawImage(sticker('g-gunes'), C.x - r * 1.28, C.y - r * 1.28, r * 2.56, r * 2.56); list.filter(p => p.y >= 0).forEach(show); return {};
   },
   // El arkada kaldığı için parmağın ucu küçük bir halkayla önde gösterilir.
   solarFront(x, hands) { const { U } = this; x.save(); for (const { l } of hands.filter(h => !h.lost)) for (const [c, w] of [[INK, .012], ['#ffe14d', .006]]) { x.beginPath(); x.arc(l[8].x, l[8].y, U * .022, 0, TAU); x.strokeStyle = c; x.lineWidth = U * w; x.stroke(); } x.restore(); },

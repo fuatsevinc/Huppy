@@ -8,6 +8,8 @@ import { WORDS } from '../../src/engine/lingo.js';
 import { WORDS as SYLLABLES } from '../../src/engine/syllables.js';
 import { BEINGS, linkText, might, plant } from '../../src/engine/chain.js';
 import { ATOMS, MOLECULES, counts, lines } from '../../src/engine/molecule.js';
+// Kırılan pencerelerde sayılan sayılar: [cam sayısı, adım] (panes.js, rounds ve steps).
+const PANES = [[15, 1], [12, 2], [15, 5], [18, 3]];
 const YABAN = new URL('../../src/i18n/yaban/', import.meta.url), wild = {};
 for (const f of readdirSync(YABAN).filter(f => f.endsWith('.js'))) wild[f] = (await import(new URL(f, YABAN))).default;
 const play = {}; for (const l of SPOKEN) play[l] = (await import(`../../src/i18n/diller/${l}.js`)).default.play;
@@ -16,7 +18,7 @@ export function phrases(lang) {
   const up = s => s.replace(/(^|[.!?。] *)(\p{Ll})/gu, (_, a, b) => a + b.toLocaleUpperCase(lang));
   for (const o of NAMES[lang]) add(o.word); for (const w of Object.values(WORDS[lang])) add(w); for (const w of SYLLABLES[lang]) add(w.parts.join(lang === 'vi' ? ' ' : ''));
   for (const s of [T.weatherShift, ...T.weatherWords, ...Object.values(T.weatherWhy), ...T.shapeNames, ...T.paintNames, ...T.splitSay, ...T.circuitSay, ...Object.values(T.homesWhy), ...T.elements, ...T.elementsMore]) add(s);
-  for (let n = 1; n <= 20; n++) add(String(n));
+  for (let n = 1; n <= 20; n++) add(String(n)); for (const [n, step] of PANES) for (let k = 1; k <= n; k++) add(String(k * step)); for (const s of Object.values(T.iqAsk)) add(s);
   add(T.eyesWords.at(-1)); T.eyesNames.forEach((n, i) => { if (i < 5) add(T.eyesWords[i]); add(`${n}: ${T.eyesFacts[i]}`); add(T.eyesWords.at(-2).replace('{a}', n)); }); add(T.eyesWords.at(-3));
   const M = T.chainMore, w = T.chainWords, E = T.chainEats; for (const s of [w[0], w[2], w[4], w[5], M[5]]) add(up(s));
   BEINGS.forEach((k, i) => { { const t = up(M[4].replace('{x}', T.beings[i])); add(t, t.replace(/\s?[:：]\s?/, lang === 'ja' ? '。' : '... ')); } if (E.who[i]) for (const q of [0, 1]) add(up(M[q].replace('{a}', E.who[i]))); });

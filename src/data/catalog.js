@@ -84,12 +84,24 @@ import '../engine/four.js';
 import '../engine/sudoku.js';
 import '../engine/blocks.js';
 import '../engine/tower.js';
+import '../engine/cargo.js';
 import '../engine/merge.js';
 import '../engine/pour.js';
 import '../engine/vines.js';
 import '../engine/hoses.js';
 import '../engine/hogs.js';
 import '../engine/lantern.js';
+import '../engine/yarn.js';
+import '../engine/panes.js';
+import '../engine/iq.js';
+import '../engine/jigsaw.js';
+import '../engine/tiles.js';
+import '../engine/seasons.js';
+import '../engine/parade.js';
+import '../engine/quay.js';
+import '../engine/nook.js';
+import '../engine/lido.js';
+import '../engine/posy.js';
 import '../engine/flight.js';
 import '../engine/crawl.js';
 import '../engine/wild.js';
@@ -127,12 +139,26 @@ import '../engine/angler.js';
 import '../engine/archer.js';
 import '../engine/billiard.js';
 import '../engine/pinball.js';
+import '../engine/clump.js';
+import '../engine/marble.js';
+import '../engine/shield.js';
+import '../engine/bike.js';
+import '../engine/sprinkler.js';
+import '../engine/halo.js';
+import '../engine/voxel.js';
+import '../engine/beacon.js';
+import '../engine/glimmer.js';
+import '../engine/orchard.js';
+import '../engine/cottage.js';
+import '../engine/bistro.js';
+import '../engine/pamper.js';
 import '../engine/brick.js';
 import '../engine/sling.js';
 import '../engine/balloons.js';
 import '../engine/catching.js';
 import '../engine/slicing.js';
 import '../engine/moles.js';
+import '../engine/lotus.js';
 import '../engine/bouncing.js';
 import '../engine/rally.js';
 import '../engine/juggle.js';
@@ -161,6 +187,19 @@ const CONTENT = {
   dodge: { slug: 'zipla-ve-egil', category: 'beden', color: '#0c94a6' },
   fight: { slug: 'yumruk-ve-tekme', category: 'beden', color: '#2a1f4a' },
   pose: { slug: 'poz-ver', category: 'beden', color: '#b14bff' },
+  pamper: { slug: 'bebek-robota-bak', category: 'hizli', color: '#ff7fae' },
+  bistro: { slug: 'robotun-mutfagi', category: 'hizli', color: '#e8542f' },
+  cottage: { slug: 'robotun-evi', category: 'hizli', color: '#c8482f' },
+  orchard: { slug: 'robotun-bahcesi', category: 'hizli', color: '#4a8f2a' },
+  glimmer: { slug: 'isik-dostlari', category: 'hizli', color: '#5a4fc8' },
+  beacon: { slug: 'fener-adasi', category: 'hizli', color: '#1f8fc4' },
+  voxel: { slug: 'blok-dunyasi', category: 'hizli', color: '#3f9a3a' },
+  halo: { slug: 'isik-cemberi', category: 'hizli', color: '#2b4a9c' },
+  sprinkler: { slug: 'kule-bekcisi', category: 'zihin', color: '#1f8fc4' },
+  bike: { slug: 'vadide-bisiklet', category: 'hizli', color: '#4d7f8f' },
+  shield: { slug: 'bahce-kalkani', category: 'zihin', color: '#2f8f3f' },
+  marble: { slug: 'bilye-yolu', category: 'hizli', color: '#5a4fc4' },
+  clump: { slug: 'yapiskan-top', category: 'hizli', color: '#1f9d6b' },
   pinball: { slug: 'robot-tilti', category: 'hizli', color: '#6a2fd0' },
   billiard: { slug: 'robot-bilardosu', category: 'hizli', color: '#0f7a58' },
   archer: { slug: 'hedef-okcusu', category: 'hizli', color: '#3f9a4c' },
@@ -252,12 +291,24 @@ const CONTENT = {
   sudoku: { slug: 'bahce-sudokusu', category: 'zihin', color: '#1f8a7a' },
   blocks: { slug: 'blok-bahcesi', category: 'zihin', color: '#d8743a' },
   tower: { slug: 'bulut-kulesi', category: 'zihin', color: '#3f8fd0' },
+  cargo: { slug: 'hediye-gemisi', category: 'zihin', color: '#d9412f' },
   merge: { slug: 'gezegen-birlestir', category: 'zihin', color: '#4a3fb8' },
   pour: { slug: 'renkleri-ayir', category: 'zihin', color: '#8a3fd0' },
   vines: { slug: 'pil-salincagi', category: 'zihin', color: '#3f9a3a' },
   hoses: { slug: 'hortum-bahcesi', category: 'zihin', color: '#2f9e6a' },
   hogs: { slug: 'uykucu-kirpiler', category: 'zihin', color: '#c96a2b' },
   lantern: { slug: 'harf-fenerleri', category: 'zihin', color: '#2f45a8' },
+  iq: { slug: 'huppio-iq-test', category: 'zihin', color: '#5b3bb8' },
+  panes: { slug: 'sayi-penceresi', category: 'zihin', color: '#2f6fc4' },
+  yarn: { slug: 'kelime-yumagi', category: 'zihin', color: '#c0457a' },
+  jigsaw: { slug: 'robot-yapbozu', category: 'zihin', color: '#1f8f9e' },
+  tiles: { slug: 'taslarin-altindaki-resim', category: 'zihin', color: '#7a56d8' },
+  seasons: { slug: 'mevsim-merdiveni', category: 'zihin', color: '#1f8a72' },
+  parade: { slug: 'fener-alayi', category: 'zihin', color: '#4a2f9e' },
+  quay: { slug: 'yol-ver-kaptan', category: 'zihin', color: '#0f7fb8' },
+  nook: { slug: 'bosluktaki-robot', category: 'zihin', color: '#12808a' },
+  lido: { slug: 'deniz-simitleri', category: 'zihin', color: '#0e8fc4' },
+  posy: { slug: 'cicekten-resim', category: 'zihin', color: '#3f9a3a' },
   depot: { slug: 'robot-deposu', category: 'zihin', color: '#a5652f' },
   chess: { slug: 'satranc', category: 'zihin', color: '#2d4f86' },
   checkers: { slug: 'dama', category: 'zihin', color: '#a5633a' },

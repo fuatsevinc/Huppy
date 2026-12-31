@@ -7,7 +7,8 @@ import numpy as np, soundfile as sf, sherpa_onnx as so
 from scipy.signal import resample_poly
 from concurrent.futures import ThreadPoolExecutor
 HERE = os.path.dirname(os.path.abspath(__file__)); URL = os.environ.get('SES_SUNUCU', 'http://127.0.0.1:1919'); ASR = os.environ.get('SES_ASR', '/tmp/tts/asr/sherpa-onnx-whisper-turbo')
-VOICE = base64.b64encode(open(HERE + '/maskot-ses.npy', 'rb').read()).decode(); LIVELY = {'delivery.conversational': 1.5, 'mood.valence': 1.5}
+VOICE = base64.b64encode(open(HERE + '/maskot-ses.npy', 'rb').read()).decode(); LIVELY = {'delivery.conversational': 2, 'mood.valence': 1.5}
+TON = 1.1   # ses kimliği yetişkin sesidir; bu kadar inceltilip hızlanır, hız ayarı aynı oranda düşürülür
 CODE = {'en': 'en_us', 'fr': 'fr_fr', 'pt': 'pt_br'}
 # Tek kelime yalnız söyletilince model bazen uydurur: önce kısa bir cümle söyler, aradaki duraktan kesilir.
 LEAD = {'tr': 'Dinle bakalım.', 'de': 'Hör mal zu.', 'en': 'Listen up.', 'fr': 'Écoute bien.', 'es': 'Escucha bien.', 'it': 'Ascolta bene.', 'nl': 'Luister goed.', 'pt': 'Escute bem.', 'vi': 'Nghe nhé.', 'ja': 'きいてね。'}
@@ -30,14 +31,14 @@ def flat(s, lang):
     if lang == 'tr': s = s.replace('I', 'ı').replace('İ', 'i')
     return re.sub(r'[\W_]', '', unicodedata.normalize('NFC', s).lower())
 def words(n, lang):
-    if lang == 'vi': d = 'không một hai ba bốn năm sáu bảy tám chín mười'.split(); return d[n] if n < 11 else 'mười ' + {5: 'lăm'}.get(n - 10, d[n - 10]) if n < 20 else 'hai mươi'
+    if lang == 'vi': d = 'không một hai ba bốn năm sáu bảy tám chín mười'.split(); return d[n] if n < 11 else 'mười ' + {5: 'lăm'}.get(n - 10, d[n - 10]) if n < 20 else d[n // 10] + ' mươi' + ('' if n % 10 == 0 else ' ' + {1: 'mốt', 5: 'lăm'}.get(n % 10, d[n % 10]))
     from num2words import num2words; return num2words(n, lang={'pt': 'pt_BR'}.get(lang, lang))
 def match(text, heard, lang):
     a, b = flat(text, lang), flat(heard, lang); half = len(b) // 2
     if len(b) > 1.6 * len(a) and difflib.SequenceMatcher(None, b[:half], b[half:], autojunk=False).ratio() > .9: b = b[:half]   # dinleyici bazen aynı cümleyi iki kez yazar; fazla uzun kaydı score() ayrıca eler
     return difflib.SequenceMatcher(None, a, b, autojunk=False).ratio()
 def raw(text, lang, seed, pace=1):
-    body = dict(text=text, language=CODE.get(lang, lang), stream=False, format='wav', seed=seed, speaker_embedding_base64=VOICE, speaker_mode='embedding', controls=LIVELY, condition_values={'speaking_rate': PACE[lang] * pace, 'loudness': -19}, silence_prefill_frames=0 if seed % 3 == 0 else 3, max_tokens=60 + len(text) * (4 if lang == 'ja' else 2))
+    body = dict(text=text, language=CODE.get(lang, lang), stream=False, format='wav', seed=seed, speaker_embedding_base64=VOICE, speaker_mode='embedding', controls=LIVELY, condition_values={'speaking_rate': PACE[lang] * pace / TON, 'loudness': -19}, silence_prefill_frames=0 if seed % 3 == 0 else 3, max_tokens=60 + len(text) * (4 if lang == 'ja' else 2))
     for k in range(3):
         try: return sf.read(io.BytesIO(urllib.request.urlopen(urllib.request.Request(URL + '/v2/generate', json.dumps(body).encode(), {'Content-Type': 'application/json'}), timeout=300).read()), dtype='float32')
         except urllib.error.HTTPError as e: raise RuntimeError(e.read()[:300])
@@ -72,7 +73,7 @@ def takes(text, lang, seed, say=None):
     if word: t = t[0].upper() + t[1:] if lang != 'tr' or t[0] != 'i' else 'İ' + t[1:]
     end = '。' if lang == 'ja' else '.'; full = f'{LEAD[lang]} {t}{end}' if lead else t if re.search(r'[.!?。！？…]$', t) else t + end
     x, sr = raw(full, lang, seed, .85 if word else (1, .88, .78)[(seed - 1) % 3])   # tutmayan cümle biraz yavaşlatılır
-    cuts = [tidy(c, sr) for c in (tails(x, sr) if lead else [x])]
+    x = resample_poly(x, 100, round(100 * TON)).astype('float32'); cuts = [tidy(c, sr) for c in (tails(x, sr) if lead else [x])]
     return [c for c in cuts if c is not None and len(c) > .2 * sr], sr, t
 def score(x, sr, t, lang, word):
     if x is None: return 0, ''

@@ -4,47 +4,25 @@
 // Dünya: x sağa, n ileri, y yukarı, birim metre. Görüntü park3d.js içindedir, cihaz onu açamazsa aşağıdaki düz çizim sürer.
 import { GAMES, Game, SPRITES, loadSprites, sprite, hasSprite } from './games.js';
 import { curled } from './swing.js';
+// Engeller ve parkurun ölçüleri ortak online parkurla (park-arena.js) aynıdır.
+import { BODY, floorOf, HALF, hitOf, KINDS, POLES, PULL, RAFT, REST, STEP, GAP, FIST, DISC, arm, ball, fist, gap, post, raft, solidOf } from '../net/hurdles.js';
+export * from '../net/hurdles.js';
 const TAU = Math.PI * 2, clamp = (v, a, b) => Math.min(b, Math.max(a, v)), hash = n => { const v = Math.sin(n * 127.1 + 11.7) * 43758.5453; return v - Math.floor(v); };
-export const HALF = 4.4, REST = 5, BODY = .38, END = 12, PULL = 22, STEP = 1 / 60, FOES = 9;   // HALF: yolun yarı eni. REST: iki engel arası boş yer. BODY: robotun yarıçapı. END: bitişten sonraki yer
+export const END = 12, FOES = 9;   // END: bitişten sonraki yer
 // run: oyuncunun hızı. pace: engellerin hızı (ilk, yarış başına artış, en çok). wit: rakibin engeli okuma payı.
 export const RULES = { klasik: { run: 6.2, pace: [.85, .12, 2.1], wit: .74 }, sure: { run: 6.8, pace: [.95, .05, 1.2], wit: .75, free: true }, sakin: { run: 5.2, pace: [.55, .02, .65], wit: .6, free: true, calm: true } };
 export const PRIZE = [20, 15, 12, 10, 8, 7, 6, 5, 4, 3];
-// L: engelin yol boyunca uzunluğu. sea: ortasında düşülecek boşluk var, sakin sürümde kullanılmaz.
-export const KINDS = { cark: { L: 10 }, sarkac: { L: 9 }, duvar: { L: 5 }, direk: { L: 5 }, sal: { L: 9, sea: true }, disk: { L: 9, sea: true }, yumruk: { L: 8 } };
 const FLAT = ['robot-merhaba', 'robot-sevinc'];
-GAMES.push({ id: 'park', icon: 'sisme-parkur', lives: 3, plain: true, ownEnd: true, load: root => import('./park3d.js').then(m => m.open(root)).catch(async e => { await loadSprites(root, FLAT); throw e; }), art: ['pil'], modes: [{ id: 'klasik', stars: [60, 150, 300] }, { id: 'sure', how: 'parkRush', def: { lives: 0, time: 90 }, stars: [90, 160, 210] }, { id: 'sakin', how: 'parkCalm', def: { lives: 0, time: 90, calm: true }, stars: [70, 120, 165] }] });
+GAMES.push({ id: 'park', icon: 'sisme-parkur', lives: 3, plain: true, ownEnd: true, load: root => import('./park3d.js').then(m => m.open(root)).catch(async e => { await loadSprites(root, FLAT); throw e; }), art: ['pil'], modes: [{ id: 'klasik', stars: [60, 150, 300] }, { id: 'sure', how: 'parkRush', def: { lives: 0, time: 90 }, stars: [90, 160, 210] }, { id: 'sakin', how: 'parkCalm', def: { lives: 0, time: 90, calm: true }, stars: [70, 120, 165] }, { id: 'arena', stars: [60, 200, 450], def: { lives: 4 } }] });
 SPRITES.push('sisme-parkur', 'pil');
-
-// ---- engellerin saate bağlı yerleri. u: engelin başından uzaklık
-export const arm = (o, t) => o.at + o.w * t;                                          // dönen kolun açısı
-export const ball = (o, i, t) => 3.3 * Math.sin(o.w * t + o.at + i * 2.1);              // sallanan topun yeri
-export const gap = (o, t) => 2.5 * Math.sin(o.w * .8 * t + o.at);                      // kayan duvarın açıklığı
-export const post = (o, i, t) => clamp(.5 + 1.5 * Math.sin(o.w * t + o.at + i * 1.9), 0, 1);   // direğin yüksekliği, 0 ile 1 arası
-export const raft = (o, i, t) => 2.1 * Math.sin(o.w * .75 * t + o.at + i * 2.4);        // salın yeri
-export const fist = (o, i, t) => { const u = ((o.w * t * .32 + o.at + i * .5) % 1 + 1) % 1; return u < .10 ? u / .10 : u < .30 ? 1 : u < .50 ? (.50 - u) / .20 : 0; };   // yumruğun uzaması
-export const GAP = 1.35, RAFT = 1.75, DISC = 4.5, FIST = 4.6, POLES = [-3.3, -1.1, 1.1, 3.3];
 
 export const zone = (Q, n) => Q.course.find(o => n >= o.n && n < o.n + o.L);
 // Basılan yer: yoksa null, varsa yerin kendi hızı.
-const STILL = { vx: 0, vn: 0 };
-export function floor(Q, x, n, t) {
-  if (n < -9 || n > Q.end + END) return null; const o = zone(Q, n), u = o ? n - o.n : 0;
-  if (o?.kind === 'sal') { const i = u < o.L / 2 ? 0 : 1, c = raft(o, i, t); return Math.abs(x - c) < RAFT + .15 ? { vx: (raft(o, i, t + .02) - c) / .02, vn: 0 } : null; }
-  if (o?.kind === 'disk') { const d = u - o.L / 2; return Math.hypot(x, d) < DISC + .1 ? { vx: -o.w * .55 * d, vn: o.w * .55 * x } : null; }
-  return Math.abs(x) < HALF + .15 ? STILL : null;
-}
+export function floor(Q, x, n, t) { if (n < -9 || n > Q.end + END) return null; const o = zone(Q, n); return floorOf(o, x, o ? n - o.n : 0, t); }
 // Çarpan engel: itme hızı döner.
-export function knock(Q, x, n, t) {
-  const o = zone(Q, n); if (!o) return null; const u = n - o.n;
-  if (o.kind === 'cark') { const d = u - o.L / 2, a = arm(o, t), r = x * Math.cos(a) + d * Math.sin(a), s = -x * Math.sin(a) + d * Math.cos(a); if (Math.abs(r) < 4.3 && Math.abs(s) < .24 + BODY) { const g = Math.sign(s) || 1, f = 4 + Math.abs(o.w * r); return { vx: -Math.sin(a) * g * f, vn: Math.cos(a) * g * f }; } }
-  if (o.kind === 'sarkac') for (const i of [0, 1]) { const c = ball(o, i, t), d = u - 2.5 - i * 4; if (Math.hypot(x - c, d) < 1.0 + BODY) { const v = Math.cos(o.w * t + o.at + i * 2.1); return { vx: (Math.sign(v) || 1) * (4 + 4 * Math.abs(v)), vn: d < 0 ? -3 : 2 }; } }
-  if (o.kind === 'yumruk') for (const i of [0, 1]) { const k = fist(o, i, t), s = i ? -1 : 1; if (k > .15 && Math.abs(u - 2.2 - i * 3.6) < .62 + BODY && s * x > HALF - FIST * k - BODY) return { vx: -s * 9, vn: -1 }; }
-  return null;
-}
+export function knock(Q, x, n, t) { const o = zone(Q, n); return o ? hitOf(o, x, n - o.n, t) : null; }
 // Geçilmeyen engel: duvar ve kalkık direk.
-export function solid(Q, x, n, t) {
-  const o = zone(Q, n); if (!o || Math.abs(n - o.n - o.L / 2) > .30 + BODY) return false; if (o.kind === 'duvar') return Math.abs(x - gap(o, t)) > GAP - BODY * .7; if (o.kind === 'direk') return POLES.some((c, i) => post(o, i, t) > .25 && Math.abs(x - c) < 1.0 + BODY * .6); return false;
-}
+export function solid(Q, x, n, t) { const o = zone(Q, n); return !!o && solidOf(o, x, n - o.n, t); }
 // Bir robotun küçük bir adımı. want: gitmek istediği x, go: koşuyor mu. Oyuncu, rakipler ve ileriyi deneyen akıl aynı kuralı kullanır.
 export function stride(Q, R, b, t, h, want, go) {
   b.inv = Math.max(0, b.inv - h); b.down = Math.max(0, b.down - h); b.t += h; const g = b.y >= -.001 && b.y < .05 ? floor(Q, b.x, b.n, t) : null, up = b.y > .05;
@@ -81,7 +59,7 @@ Object.assign(Game.prototype, {
     const l = hands.filter(h => !h.lost), h = l.find(h => h.id === Q.hand) || l[0]; Q.hand = h?.id ?? null; if (!h) return { want: me.x, go: false }; const k = curled(h.l); Q.fist = Q.fist ? k < 1.42 : k < 1.24; return { want: clamp((h.c.x / this.W - .5) / .30, -1, 1) * (HALF - .5), go: !Q.fist };
   },
   park(dt, hands) {
-    const Q = this.park_ ||= this.parkStart(), R = this.parkRules(), me = Q.me; this.stars = this.mode?.stars; const aim = this.parkAim(Q, hands); if (this.ending > 0) { if (me.fell && me.y > -3) { me.vy -= PULL * dt; me.y += me.vy * dt; } return; }
+    if (this.mode?.id === 'arena') { this.lap(dt, hands); return; } const Q = this.park_ ||= this.parkStart(), R = this.parkRules(), me = Q.me; this.stars = this.mode?.stars; const aim = this.parkAim(Q, hands); if (this.ending > 0) { if (me.fell && me.y > -3) { me.vy -= PULL * dt; me.y += me.vy * dt; } return; }
     if (Q.win > 0) { Q.win -= dt; if (Q.win <= 0) { Q.level++; this.parkRace(Q); this.banner = { t: `${Q.level + 1}`, at: this.clock }; this.say('go'); return; } }
     for (let left = Math.min(dt, .05); left > 1e-6; left -= STEP) { const h = Math.min(STEP, left); Q.t += h; this.parkMove(Q, R, me, h, Q.win > 0 ? { want: 0, go: me.n < Q.end + 5 } : aim, true); for (const b of Q.foes) this.parkMove(Q, R, b, h, b); this.parkCrowd(Q); }
     for (const b of Q.foes) if (!b.wet && (b.think -= dt) <= 0) { b.think = .22 + .12 * hash(b.t + b.no); if (b.done) { b.want = (b.no % 5 - 2) * 1.7; b.go = b.n < Q.end + 3 + (b.no % 3) * 1.6; continue; } if (b.dare > 0) { b.dare -= .3; continue; } const o = Q.course.find(o => b.n < o.n + o.L && b.n > o.n - 1.6); if (o && b.at !== o.no) { b.at = o.no; if (hash(b.no * 9.1 + o.no * 3.3 + Q.seed + Q.level) > b.wit) { b.dare = 1.6; b.go = true; b.want = clamp(b.x + (hash(b.t) - .5) * 3, -3, 3); continue; } } const p = plan(Q, R, b, Q.t, 1.6); b.want = clamp(p.want + (hash(b.no) - .5) * .5, -3.6, 3.6); b.go = p.go; }
@@ -103,7 +81,7 @@ Object.assign(Game.prototype, {
   // ---- çizim: kamera robotu arkadan ve yukarıdan izler
   parkPoint(x, n, up) { if (this.deep_) return this.view.scene.point(x, n, up, this.W, this.H); const { W, H } = this, L = this.park_.look || { x: 0, n: 0 }, d = Math.max(1.2, n - L.n + 9), s = Math.min(H * 1.05, W * 1.25) / d; return { x: W / 2 + (x - L.x) * s, y: H * .20 + (6.2 - up) * s, s }; },
   parkDraw(x, dt = .016) {
-    const Q = this.park_ ||= this.parkStart(), { W, H } = this, me = Q.me, L = Q.look ||= { x: me.x * .6, n: me.n }, e = 1 - Math.exp(-dt * 6); L.x += (me.x * .6 - L.x) * e; L.n += ((me.wet ? L.n : me.n) - L.n) * e; const art = this.view?.scene?.render?.({ Q, W, H, t: this.clock, dt, end: this.ending > 0, calm: !!this.parkRules().calm }); this.deep_ = !!art; x.save(); if (art) { x.drawImage(art, 0, 0, W, H); if (!this.touch && this.view.frame) this.wildMirror(x); } else this.parkFlat(x, Q); x.restore();
+    if (this.mode?.id === 'arena' && !this.lapReady()) return; const Q = this.park_ ||= this.parkStart(), { W, H } = this, me = Q.me, side = Q.vast ? .92 : .6; if (Q.vast && Q.look && Math.hypot(Q.look.n - me.n, Q.look.x - me.x) > 25) Q.look = null; const L = Q.look ||= { x: me.x * side, n: me.n }, e = 1 - Math.exp(-dt * 6); L.x += (me.x * side - L.x) * e; L.n += ((me.wet ? L.n : me.n) - L.n) * e; const art = this.view?.scene?.render?.({ Q, W, H, t: this.clock, dt, end: this.ending > 0, calm: !!this.parkRules().calm }); this.deep_ = !!art; x.save(); if (art) { x.drawImage(art, 0, 0, W, H); if (!this.touch && this.view.frame) this.wildMirror(x); } else if (Q.vast) this.lapFlat(x, Q); else this.parkFlat(x, Q); if (this.arena_) this.lapOver(x); x.restore();
   },
   parkFlat(x, Q) {
     const { W, H } = this, P = (a, n, u = 0) => this.parkPoint(a, n, u), L = Q.look, t = Q.t, g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#8fd8f5'); g.addColorStop(.2, '#d8f3fb'); g.addColorStop(.21, '#1b9fc0'); g.addColorStop(1, '#0d6f9c'); x.globalAlpha = this.touch ? 1 : .6; x.fillStyle = g; x.fillRect(0, 0, W, H); x.globalAlpha = 1;

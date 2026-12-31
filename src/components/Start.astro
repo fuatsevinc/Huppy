@@ -1,10 +1,11 @@
 ---
-import { texts } from '../i18n/index.js';
-const { ui } = texts(Astro.params.lang), { label = ui.start, touch = true } = Astro.props;   // touch: oyun kamerasız da oynanabiliyor mu
+import { texts } from '../i18n/index.js'; import { PARTY } from '../i18n/birlikte.js'; import { RACE } from '../i18n/yaris.js'; import { MATCH } from '../i18n/esles.js';
+const { ui, play } = texts(Astro.params.lang), { label = ui.start, touch = true, online = '', game = '' } = Astro.props;   // touch: oyun kamerasız da oynanabiliyor mu
 ---
-<button id="go" class="btn" data-ilk>{label}</button>{touch && <button id="go2" class="btn"><svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8a6 6 0 1 1 12 0M9 14V8a2 2 0 0 1 4 0v4l6 1q2 1 1 4l-2 5h-8l-6-7q-1-3 2-2l3 2"/></svg>{ui.startTouch}</button>}
+<button id="go" class="btn" data-ilk>{label}</button>{touch && <button id="go2" class="btn"><svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8a6 6 0 1 1 12 0M9 14V8a2 2 0 0 1 4 0v4l6 1q2 1 1 4l-2 5h-8l-6-7q-1-3 2-2l3 2"/></svg>{ui.startTouch}</button>}{online && <button id="go3" class="btn" data-v={online}><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.4"/><path d="M2.5 19.5c0-3.6 2.8-5.8 6.5-5.8s6.5 2.2 6.5 5.8M15.5 4.9a3.4 3.4 0 0 1 0 6.2M18 14.3c2.2.8 3.5 2.6 3.5 5.2"/></svg><span>{PARTY[Astro.params.lang].button}<small>{online === 'yaris' ? RACE[Astro.params.lang].small : online === 'esles' ? MATCH[Astro.params.lang].small : play.versions[game][online]}</small></span></button>}
 <p id="msg" role="status"></p>
 <style>
 #go{margin:0 12px 12px 0}.btn#go2{background:linear-gradient(#ddfff9,#67f4dc);color:var(--ink);box-shadow:inset 0 -4px #28b6ae;max-width:100%;padding:8px 18px;line-height:1.2}.btn#go2 svg{flex:none}.btn#go2:active{box-shadow:inset 0 3px #28b6ae}
+.btn#go3{display:flex;width:fit-content;max-width:100%;gap:12px;margin-top:12px;padding:8px 24px 8px 18px;background:#c4204a;color:#fff;text-align:left;line-height:1.2}#go3 svg{flex:none}#go3 small{display:block;font-size:15px;font-weight:600}
 #msg{margin-top:12px;font-weight:600}#msg:empty{display:none}
 </style>

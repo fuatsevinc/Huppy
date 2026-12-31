@@ -10,9 +10,11 @@ import { handAt } from '../src/engine/hand.js';
 import { bodyAt } from '../src/engine/body.js';
 import { FACE, faceAt } from '../src/engine/face.js';
 import { TOUCH } from '../src/engine/touch.js';
-import { PLAYER_TEXTS } from '../src/i18n/oyuncu.js';
+import { PLAYER_TEXTS } from '../src/i18n/oyuncu.js'; import { ROBOT_TEXTS } from '../src/i18n/kostum.js'; import { SETS, write } from '../src/data/kostum.js';
 import { DatabaseSync } from 'node:sqlite';
 import { COMMENTS } from '../src/i18n/yorumlar.js';
+import * as rekor from '../functions/api/rekor.js';
+import { RECORDS } from '../src/i18n/rekorlar.js';
 import * as yorum from '../functions/api/yorum.js';
 import { SPONSOR_TEXTS } from '../src/i18n/sponsorlar.js';
 import * as sponsor from '../functions/api/sponsor.js';
@@ -40,6 +42,8 @@ const hands = (p, pose = 'open', sway = .25, side = 0) => p.evaluate(([l, sway, 
 const person = p => p.evaluate(([a, b]) => { window.__app.poser.detectForVideo = () => ({ landmarks: [(performance.now() / 500 | 0) % 2 ? a : b] }); }, [{ ar: 20, al: 14 }, { ar: 110, fr: 130, tr: 26, sr: 6 }].map(q => bodyAt(q, .5 * 1280, .45 * 720, 420).map(o => ({ x: o.x / 1280, y: o.y / 720, visibility: 1 }))));
 // Oyun dokunuşu bir sonraki karede işler. Yavaş makinede kare seyrek çizilir, bu yüzden süreyle birlikte kare de beklenir.
 const settle = async (p, ms) => { await p.waitForTimeout(ms); await p.evaluate(() => new Promise(done => { let n = 3; const f = () => n-- ? requestAnimationFrame(f) : done(); f(); })); };
+// Üç boyutlu çizimi durdurur: görüntüsü denetlenmeyen denemede sayfa tıklamalara hemen cevap versin.
+const still = p => p.waitForFunction(() => { const s = window.__app.game?.view?.scene; if (!s?.r) return false; s.r.render = () => {}; return true; }, null, { timeout: 90000 });
 const shot = (p, n) => SHOTS && p.screenshot({ path: `${SHOTS}/${n}.jpg`, type: 'jpeg', quality: 80 });
 
 const jobs = {
@@ -89,6 +93,49 @@ const jobs = {
     await p.goto(URL_ + '/tr/'); await p.waitForSelector('#benim li'); assert.equal(await p.locator('#benim li').count(), 1); assert.match(await p.getAttribute('#ilk', 'href'), /balon-patlat/); assert.ok(await p.isHidden('#hatirla')); await shot(p, 'favori');
     await p.click('#unut2'); assert.deepEqual(await stored(), []); assert.ok(await p.isHidden('#benim') && await p.isVisible('#evet')); assert.match(await p.getAttribute('#ilk', 'href'), /robot-sapani/); assert.deepEqual(p.outside, []); await p.context().close();
   },
+  async 'ekran kartı görüntüyü kapatınca oyun düz çizimle sürer, üç boyut geri gelir'() {
+    const p = await open('/tr/', { width: 390, height: 844 }); await p.addInitScript(() => { const get = HTMLCanvasElement.prototype.getContext; window.kartlar = new Set(); HTMLCanvasElement.prototype.getContext = function (...a) { const x = get.apply(this, a); if (x && /webgl/.test(a[0])) window.kartlar.add(x); return x; }; });
+    await p.goto(URL_ + '/tr/oyun/robot-konvoyu/'); await p.click('#go2'); await p.click('#modes [data-v=klasik]'); await p.waitForFunction(() => window.kartlar.size === 1 && document.getElementById('wait').hidden, null, { timeout: 60000 }); await p.waitForTimeout(1500);
+    // Kar açık ve mavimsidir; düz çizimin zemini geri sayarken koyu mor, oyunda yeşildir.
+    const snow = () => p.evaluate(() => { const c = document.getElementById('out'), d = c.getContext('2d').getImageData(c.width * .2 | 0, c.height * .6 | 0, 40, 40).data; let r = 0, g = 0, b = 0; for (let i = 0; i < d.length; i += 4) { r += d[i]; g += d[i + 1]; b += d[i + 2]; } return b > g && r / (d.length / 4) > 130; });
+    for (let i = 0; i < 60 && !await snow(); i++) await p.waitForTimeout(500);
+    assert.equal(await snow(), true);
+    // Düz çizim kısa sürer; kaçmasın diye sayfa her karede kendisi bakar.
+    await p.evaluate(() => { window.duz = false; const look = () => { const c = document.getElementById('out'), d = c.getContext('2d').getImageData(c.width * .2 | 0, c.height * .6 | 0, 1, 1).data; if (d[2] < d[1] || d[0] < 130) window.duz = true; requestAnimationFrame(look); }; look(); for (const g of window.kartlar) g.getExtension('WEBGL_lose_context').loseContext(); });
+    await p.waitForFunction(() => window.duz, null, { timeout: 60000 }); await p.waitForFunction(() => window.kartlar.size === 2, null, { timeout: 60000 }); for (let i = 0; i < 40 && !await snow(); i++) await p.waitForTimeout(500); assert.equal(await snow(), true); await p.context().close();
+  },
+  async 'çoklu oyun düğmesi yarışa sokar, yarış bitince sıra ve yeni yarış gelir'() {
+    const p = await open('/tr/oyun/meyve-kes/', { width: 390, height: 844 }); await p.click('#go3'); await p.waitForSelector('#yaris:not([hidden])'); assert.ok(await p.locator('#yarliste li').count() >= 8); assert.equal(await p.locator('#pick').isVisible(), false); await shot(p, 'yaris-bekle');
+    await p.waitForSelector('#yaris', { state: 'hidden', timeout: 60000 }); await p.waitForFunction(() => /sıra/.test(document.getElementById('ver').textContent), null, { timeout: 60000 }); await p.click('#ver'); await p.waitForSelector('#modes [data-v=yaris][aria-current]'); await p.click('#modes [data-v=klasik]'); await p.waitForFunction(() => /Klasik/.test(document.getElementById('ver').textContent)); assert.equal(await p.locator('#yaris').isVisible(), false); await p.context().close();
+    const h = await open('/tr/'); assert.ok(await h.locator('.party li i.on').count() > 4); assert.equal(await h.locator('.party li').first().locator('b').textContent(), 'Robot Konvoyu'); await h.context().close();
+  },
+  async 'çoklu oyun düğmesi masa oyununda rakip arar, bağlantı yoksa robotla başlar'() {
+    const p = await open('/tr/oyun/uclu-sira/?masa=7', { width: 390, height: 844 }); assert.match(await p.textContent('#msg'), /maça çağırdı/); await p.click('#go3'); await p.waitForFunction(() => window.__app?.game?.duel?.robot && /Robot/.test(document.getElementById('ver').textContent), null, { timeout: 60000 }); assert.equal(await p.locator('#yaris').isVisible(), false);
+    await p.click('#ver'); await p.waitForSelector('#modes [data-v=yaris][aria-current]'); await p.click('#modes [data-v=kolay]'); await p.waitForFunction(() => !/Rakip/.test(document.getElementById('ver').textContent)); assert.equal(await p.evaluate(() => window.__app.game.duel), undefined); await p.context().close();
+  },
+  async 'büyüyen damla çoklu oyunda ortak yaprağı açar, ekran dönünce sürer, sürüm değişince kapanır'() {
+    const p = await open('/tr/oyun/buyuyen-damla/', { width: 390, height: 844 }); await p.click('#go3'); await p.waitForFunction(() => window.__app?.game?.arena_?.t > 0 && window.__app.game.dew_?.drops.length, null, { timeout: 90000 }); assert.equal(await p.evaluate(() => window.__app.game.arena_.total), 40); assert.ok(await p.isVisible('#cagir')); await shot(p, 'damla-alan');
+    await p.evaluate(() => { window.once = window.__app.game.arena_.link; }); await p.setViewportSize({ width: 844, height: 390 }); await p.waitForFunction(() => window.__app.game.W > window.__app.game.H && window.__app.game.arena_?.me, null, { timeout: 60000 }); assert.ok(await p.evaluate(() => window.__app.game.arena_.link === window.once)); await shot(p, 'damla-alan-yan');
+    await p.click('#ver'); await p.click('#modes [data-v=klasik]'); await p.waitForFunction(() => !window.__app.game.arena_ && window.once.shut, null, { timeout: 60000 }); assert.ok(await p.isHidden('#cagir')); assert.deepEqual(p.outside, []); await p.context().close();
+  },
+  async 'boya bölgesi çoklu oyunda ortak tuvali açar, sürüm değişince tek kişilik tuvale döner'() {
+    const p = await open('/tr/oyun/boya-bolgesi/', { width: 844, height: 390 }); await p.click('#go3'); await p.waitForFunction(() => window.__app?.game?.arena_?.t > 0 && window.__app.game.area_?.men.length, null, { timeout: 90000 }); assert.deepEqual(await p.evaluate(() => { const g = window.__app.game, Q = g.area_; return [g.arena_.total, Q.own.includes(1), Q.vast.x > 40]; }), [40, true, true]); await shot(p, 'boya-alan');
+    await p.click('#ver'); await p.click('#modes [data-v=klasik]'); await p.waitForFunction(() => { const g = window.__app.game; return !g.arena_ && g.area_ && !g.area_.vast && g.area_.men.length > 1; }, null, { timeout: 60000 }); await settle(p, 900); await shot(p, 'boya-tek'); assert.deepEqual(p.outside, []); await p.context().close();
+  },
+  async 'aç delik çoklu oyunda büyük kasabayı açar, sürüm değişince tek kişilik kasabaya döner'() {
+    const p = await open('/tr/oyun/ac-delik/', { width: 844, height: 390 }); await p.click('#go3'); await p.waitForFunction(() => window.__app?.game?.arena_?.t > 0 && window.__app.game.hole_?.items.length, null, { timeout: 180000 }); assert.deepEqual(await p.evaluate(() => { const g = window.__app.game, Q = g.hole_; return [g.arena_.total, Q.items.length > 10, Q.vast[0] > 50, g.arena_.town.list.length > 2000]; }), [40, true, true, true]); await shot(p, 'delik-alan');
+    await p.click('#ver'); await p.click('#modes [data-v=klasik]'); await p.waitForFunction(() => { const g = window.__app.game; return !g.arena_ && g.hole_ && !g.hole_.vast && g.hole_.holes.length > 1; }, null, { timeout: 60000 }); await settle(p, 900); await shot(p, 'delik-tek'); assert.deepEqual(p.outside, []); await p.context().close();
+  },
+  async 'şişme parkur çoklu oyunda üç kulvarlı halkayı açar, sürüm değişince tek kişilik parkura döner'() {
+    const p = await open('/tr/oyun/sisme-parkur/', { width: 844, height: 390 }); await p.click('#go3'); await p.waitForFunction(() => window.__app?.game?.arena_?.t > 0 && window.__app.game.park_?.slots && window.__app.game.deep_, null, { timeout: 90000 }); assert.deepEqual(await p.evaluate(() => { const g = window.__app.game, Q = g.park_, s = g.view.scene, at = g.lapSee({ x: 3, y: -Q.me.n - 5 }), b = s.spot3(at, g.W, g.H); return [g.arena_.total, Q.slots.length, s.rows3.some(r => r.R.visible) && s.rows3.some(r => !r.R.visible), Math.hypot(b.x - 3, b.n - Q.me.n - 5) < .2]; }), [40, 16, true, true]); await shot(p, 'parkur-alan');
+    await p.click('#ver'); await p.click('#modes [data-v=klasik]'); await p.waitForFunction(() => { const g = window.__app.game; return !g.arena_ && g.park_ && !g.park_.vast && g.park_.foes.length === 9; }, null, { timeout: 60000 }); await settle(p, 900); await shot(p, 'parkur-tek'); assert.deepEqual(p.outside, []); await p.context().close();
+  },
+  async 'paylaşılan bağlantı alanı doğrudan açar, takma ad ancak çarpma sorusundan sonra gösterilir'() {
+    const p = await open('/tr/oyun/robot-konvoyu/?alan=2-5', { width: 390, height: 844 }); await p.evaluate(() => localStorage.setItem('oyuncular', JSON.stringify({ kartlar: [{ id: 'k1', ad: 'Kaptan', yuz: 'tilki' }], secili: 'k1' }))); assert.match(await p.textContent('#msg'), /çağırdı/); await p.click('#go2');
+    await p.waitForFunction(() => window.__app?.game?.arena_?.me, null, { timeout: 180000 }); assert.ok(await p.isHidden('#pick')); p.setDefaultTimeout(90000); await still(p); await p.click('#cagir'); await p.click('#birgor'); const allowed = () => p.evaluate(() => JSON.parse(localStorage.oyuncular).kartlar[0].acik);
+    await p.fill('#birsay', '5'); await p.click('#birizin button'); assert.equal(await allowed(), undefined); const [a, b] = (await p.textContent('#bircarp')).match(/\d+/g); await p.fill('#birsay', String(a * b)); await p.click('#birizin button'); assert.equal(await allowed(), true); await p.waitForFunction(() => /Kaptan/.test(document.getElementById('birad').textContent)); await shot(p, 'birlikte');
+    await p.click('#birgor'); assert.equal(await allowed(), undefined); await p.click('#birkapat'); assert.ok(await p.isHidden('#birlikte')); await p.click('#ver'); await p.click('#modes [data-v=klasik]'); assert.ok(await p.isHidden('#cagir')); assert.deepEqual(p.outside, []); await p.context().close();
+  },
   async 'oyuncu kartı oyun sonunda açılır, puan birikir, bölüm geçilir, sayfada görünür ve silinir'() {
     const w = PLAYER_TEXTS.tr.end, stored = q => q.evaluate(() => Object.keys(localStorage).filter(k => !k.startsWith('rekor'))), p = await open('/tr/oyun/balon-patlat/', { width: 390, height: 844 }), end = async n => { await p.waitForFunction(() => window.__app.game.t > .3, null, { timeout: 60000 }); await p.evaluate(n => { const g = window.__app.game; g.score = n; g.finish(); }, n); await p.waitForSelector('#kazanc:visible', { timeout: 30000 }); };
     assert.equal(await p.locator('#bolumler li').count(), 10); await shot(p, 'kart-oyun-sayfasi'); await p.click('#go2'); await p.click('#modes [data-v=klasik]'); assert.equal(await p.evaluate(() => window.__app.game.target), 10); await end(22);
@@ -99,6 +146,19 @@ const jobs = {
     await p.goto(URL_ + '/tr/oyuncu/'); assert.ok(await p.isVisible('#kart')); assert.equal(await p.textContent('#gecilen'), '3'); assert.equal(await p.locator('#hedefler li:visible').count(), 6); assert.equal(await p.getAttribute('#hedefler li >> nth=0', 'data-key'), 'pop-klasik'); await shot(p, 'kart-sayfa-telefon'); await p.setViewportSize({ width: 1280, height: 900 }); await shot(p, 'kart-sayfa');
     await p.click('#duzenle'); await p.fill('#ad', '<b>Ayı</b>'); await p.click('#ac .btn >> nth=0'); assert.equal(await p.textContent('#adi'), '<b>Ayı</b>'); await p.click('#ekle'); await p.fill('#ad', 'Tilki'); await p.click('#ac input[value=tilki]'); await p.click('#ac .btn >> nth=0'); assert.equal(await p.textContent('#puan'), '0'); assert.equal(await p.locator('.list button').count(), 2);
     for (let i = 0; i < 2; i++) { await p.click('#sil'); await p.click('#evetsil'); } assert.ok(await p.isVisible('#ac') && await p.isHidden('#kart')); assert.deepEqual(await stored(p), []); await shot(p, 'kart-ac'); assert.deepEqual(p.outside, []); await p.context().close();
+  },
+  async 'oyuncu robotunu tasarlar, puanla kostüm alır, robot kartta ve oyunlarda görünür, kart silinince gider'() {
+    const w = ROBOT_TEXTS.tr, p = await open('/tr/oyuncu/', { width: 390, height: 844 }), saved = () => p.evaluate(() => JSON.parse(localStorage.oyuncular).kartlar[0]), kept = () => p.evaluate(async () => (await caches.has('robotum')) ? (await (await caches.open('robotum')).keys()).length : 0);
+    await p.fill('#ad', 'Tilki'); await p.click('#ac .btn >> nth=0'); await p.evaluate(() => { const d = JSON.parse(localStorage.oyuncular); d.kartlar[0].puan = 1450; localStorage.oyuncular = JSON.stringify(d); }); await p.reload(); assert.equal(await kept(), 0);
+    await p.click('#tasarla'); await p.waitForFunction(() => document.querySelector('[data-raf=hazir] button:last-child canvas').dataset.ok, null, { timeout: 60000 }); await shot(p, 'robot-telefon'); assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    const pick = n => p.click(`[data-hazir]:has-text("${w.sets[n]}")`), says = () => p.textContent('#giydir'); await pick('dinozor'); assert.equal(await says(), w.buy.replace('{n}', '1.100')); await pick('altin'); assert.ok(await p.isDisabled('#giydir')); assert.equal(await says(), w.lock.replace('{n}', '10'));   // 1.450 puan: 5. seviye
+    assert.deepEqual(await p.evaluate(() => [...document.querySelectorAll('[data-raf=hazir] h3')].map(h => [+h.dataset.seviye, h.classList.contains('kilitli')])), [[3, false], [4, false], [5, false], [6, true], [10, true]]);
+    await pick('dinozor'); await settle(p, 1500); await shot(p, 'robot-dinozor'); await p.click('#giydir'); await p.waitForSelector('#atolye', { state: 'hidden', timeout: 60000 }); assert.equal(await p.textContent('#hazirim'), w.saved);
+    const c = await saved(); assert.deepEqual([c.robot, c.yuz, c.harcanan, c.puan, c.dolap.length], [write(SETS[7].look), 'robotum', 1100, 1450, 3]); assert.equal(await kept(), 8); await p.waitForFunction(() => ['#yuz', '#kartim img'].every(q => document.querySelector(q).src.startsWith('blob:'))); await shot(p, 'robot-kart');
+    await p.click('#tasarla'); await pick('kahraman'); assert.equal(await says(), w.short.replace('{n}', '650')); await p.click('#kapat');   // seviyesi yeter, kalan 350 puanı yetmez
+    await p.setViewportSize({ width: 1280, height: 900 }); await p.click('#tasarla'); for (const k of ['renk', 'bas', 'kiyafet', 'sirt']) { await p.click(`[data-sekme=${k}]`); await settle(p, 2500); await shot(p, 'robot-' + k); } await p.click('#kapat');
+    await p.goto(URL_ + '/tr/oyun/kaleci/'); await p.click('#go2'); await p.waitForFunction(() => window.__app?.game, null, { timeout: 60000 }); if (await p.isVisible('#modes [data-v=klasik]')) await p.click('#modes [data-v=klasik]'); await settle(p, 2500); await shot(p, 'robot-kaleci'); assert.ok(await p.evaluate(() => performance.getEntriesByType('resource').every(e => !e.name.includes('maskot-cocuk'))), 'kendi robotu yerine maskot indi');
+    await p.goto(URL_ + '/tr/oyuncu/'); await p.click('#sil'); await p.click('#evetsil'); await p.waitForFunction(async () => !(await caches.has('robotum'))); assert.deepEqual(await p.evaluate(() => Object.keys(localStorage)), []); assert.deepEqual(p.outside, []); await p.context().close();
   },
   async 'favori düğmesi oyunu ana sayfanın başına koyar, ikinci basış çıkarır'() {
     const p = await open('/tr/oyun/terazi/', { width: 390, height: 844 }), stored = () => p.evaluate(() => Object.keys(localStorage)); assert.deepEqual(await stored(), []); await p.click('#favori'); assert.equal(await p.textContent('#favori span'), texts('tr').ui.favRemove); assert.deepEqual(await stored(), ['favorilerim']); await shot(p, 'favori-dugme');
@@ -116,7 +176,7 @@ const jobs = {
       const p = await open('/en/', { width, height: 800 });
       for (const l of LANGS) for (const path of ['', 'oyun/tas-kagit-makas/', 'oyunlar/sinifta-hareket-molasi/', 'aileler/', 'ilkeler/', 'sponsorlar/', 'oyuncu/', 'tv/', 'gizlilik/']) {
         await p.goto(`${URL_}/${l}/${path}`, { waitUntil: 'domcontentloaded' }); await p.click('.diller summary');
-        const over = await p.evaluate(() => { const W = document.documentElement.clientWidth; return [...document.querySelectorAll('header *,main *,footer *')].filter(e => !e.closest('.band ul,.find ul,.mine ul,.skip')).map(e => [e.getBoundingClientRect(), e]).filter(([r]) => r.width && (r.right > W + 1 || r.left < -1)).map(([r, e]) => `${e.tagName}.${e.className} ${Math.round(r.right - W)}`)
+        const over = await p.evaluate(() => { const W = document.documentElement.clientWidth; return [...document.querySelectorAll('header *,main *,footer *')].filter(e => !e.closest('.band ul,.party ul,.find ul,.mine ul,.skip')).map(e => [e.getBoundingClientRect(), e]).filter(([r]) => r.width && (r.right > W + 1 || r.left < -1)).map(([r, e]) => `${e.tagName}.${e.className} ${Math.round(r.right - W)}`)
           .concat(document.documentElement.scrollWidth > W ? `sayfa ${document.documentElement.scrollWidth - W}` : []).slice(0, 3); });
         if (over.length) bad.push(`${l}/${path} ${width}: ${over.join(', ')}`);
       }
@@ -228,7 +288,7 @@ const jobs = {
   },
   async 'televizyon sayfasında bütün oyunlar var, resme basınca o oyun başlar'() {
     const p = await open('/tr/tv/', { width: 1440, height: 780 }); assert.equal(await p.locator('.wall li').count(), CATALOG.length);
-    await p.click('[data-oyun=slice]'); await p.waitForSelector('#cam:not([hidden])', { timeout: 60000 }); assert.equal(await p.evaluate(() => window.__app.game.id), 'slice'); assert.ok(await p.isHidden('#menu')); if (await p.isVisible('#pick')) await p.click('#modes [data-v=klasik]');
+    await p.click('[data-oyun=slice]'); await p.waitForSelector('#cam:not([hidden])', { timeout: 60000 }); assert.equal(await p.evaluate(() => window.__app.game.id), 'slice'); assert.ok(await p.isHidden('#menu')); if (await p.isVisible('#pick')) await p.click('#modes [data-v=klasik]', { timeout: 120000 });   // takip açılırken yandaki üç boyutlu sahne işlemciyi doldurabilir, basış gecikir
     await p.keyboard.press('Escape'); await p.waitForSelector('#menu:not([hidden])'); await p.keyboard.press('Escape'); await p.click('#go'); await p.waitForSelector('#menu:not([hidden])', { timeout: 60000 }); await ready(p);
   },
   async 'telefonda dik ve yatay ekranda bütün oyunlara ve sürümlere ulaşılır'() {
@@ -253,7 +313,7 @@ const jobs = {
       await p.waitForFunction(() => window.__app.game.items.some(i => i.y < window.__app.H * .8), null, { timeout: 20000 });
       for (let i = 0; i < 12 && !(await p.evaluate(() => window.__app.game.score)); i++) { const b = await p.evaluate(() => { const g = window.__app.game, r = document.getElementById('out').getBoundingClientRect(), i = g.items.toSorted((a, b) => a.y - b.y)[0]; return i && { x: r.left + i.x / g.W * r.width, y: r.top + i.y / g.H * r.height }; }); if (b) await hit(b.x, b.y); await p.waitForTimeout(120); }
       assert.ok(await p.evaluate(() => window.__app.game.score > 0), name + ': balon patlamadı');
-      for (const id of ['squirrel', 'fox', 'rabbit', 'hedgehog', 'bear', 'wolf', 'deer', 'lion', 'elephant', 'kangaroo', 'penguin', 'turtle', 'dolphin', 'octopus', 'eagle', 'owl', 'duck', 'cat', 'ant', 'bee', 'sketch', 'crawl', 'aim', 'quiz', 'trace', 'seek', 'pairs', 'row', 'hockey', 'color', 'rooms', 'count', 'circuit', 'differ', 'beam', 'scale', 'pizza', 'hours', 'train', 'float', 'molecule', 'homes', 'recycle', 'words', 'sea', 'shade', 'maze', 'brick', 'runner', 'harvest', 'four', 'sudoku', 'blocks', 'tower', 'merge', 'pour', 'vines', 'hoses', 'hogs', 'lantern', 'copter', 'isles', 'hedge', 'strider', 'racer', 'hopper', 'helix', 'climber', 'meteor', 'swing', 'jetpack', 'rhythm', 'leap', 'bowling', 'hoops', 'golf', 'penalty', 'sled', 'soar', 'dash', 'barrel', 'trial', 'park', 'escort', 'hole', 'dew', 'area', 'patrol', 'lander', 'angler', 'archer', 'billiard', 'pinball', 'compass', 'puppet', 'route', 'cashier', 'treasure', 'tug', 'prism', 'gears', 'atom', 'acid', 'split', 'echo', 'chain', 'solar', 'atlas', 'grow', 'weather', 'onset', 'lingo', 'sleuth', 'dig', 'lamp', 'boxes', 'facts', 'mask', 'statue', 'angles', 'graph', 'lever', 'orbit', 'bridge', 'magnet', 'periodic', 'equation', 'matter', 'germs', 'organs', 'syllables', 'story', 'typo', 'station', 'timetrip', 'eyes', 'checkers', 'chess', 'depot', 'snake', 'cubes', 'flight', 'sling', 'xray', 'catch', 'slice', 'ball', 'mole', 'pong', 'simon', 'rps', 'beat', 'drums', 'piano', 'wave', 'kick', 'keeper', 'dodge', 'fight', 'slime']) { await p.evaluate(i => { window.__app.play(i); window.__app.game.wait = 0; }, id); await p.mouse.move(200, 420); await p.keyboard.down('ArrowRight'); await p.waitForTimeout(700); await p.keyboard.up('ArrowRight'); await hit(230, 400); await p.waitForTimeout(500); await shot(p, `dokun-${id}-${name}`); }
+      for (const id of ['squirrel', 'fox', 'rabbit', 'hedgehog', 'bear', 'wolf', 'deer', 'lion', 'elephant', 'kangaroo', 'penguin', 'turtle', 'dolphin', 'octopus', 'eagle', 'owl', 'duck', 'cat', 'ant', 'bee', 'sketch', 'crawl', 'aim', 'quiz', 'trace', 'seek', 'pairs', 'row', 'hockey', 'color', 'rooms', 'count', 'circuit', 'differ', 'beam', 'scale', 'pizza', 'hours', 'train', 'float', 'molecule', 'homes', 'recycle', 'words', 'sea', 'shade', 'maze', 'brick', 'runner', 'harvest', 'four', 'sudoku', 'blocks', 'cargo', 'tower', 'merge', 'pour', 'vines', 'hoses', 'hogs', 'lantern', 'yarn', 'panes', 'iq', 'jigsaw', 'tiles', 'seasons', 'parade', 'quay', 'nook', 'lido', 'posy', 'copter', 'isles', 'hedge', 'strider', 'racer', 'hopper', 'helix', 'climber', 'meteor', 'swing', 'jetpack', 'rhythm', 'leap', 'bowling', 'hoops', 'golf', 'penalty', 'sled', 'soar', 'dash', 'barrel', 'trial', 'park', 'escort', 'hole', 'dew', 'area', 'patrol', 'lander', 'angler', 'archer', 'billiard', 'pinball', 'clump', 'marble', 'shield', 'bike', 'sprinkler', 'halo', 'voxel', 'beacon', 'glimmer', 'orchard', 'cottage', 'bistro', 'pamper', 'compass', 'puppet', 'route', 'cashier', 'treasure', 'tug', 'prism', 'gears', 'atom', 'acid', 'split', 'echo', 'chain', 'solar', 'atlas', 'grow', 'weather', 'onset', 'lingo', 'sleuth', 'dig', 'lamp', 'boxes', 'facts', 'mask', 'statue', 'angles', 'graph', 'lever', 'orbit', 'bridge', 'magnet', 'periodic', 'equation', 'matter', 'germs', 'organs', 'syllables', 'story', 'typo', 'station', 'timetrip', 'eyes', 'checkers', 'chess', 'depot', 'snake', 'cubes', 'flight', 'sling', 'xray', 'catch', 'slice', 'ball', 'mole', 'pong', 'simon', 'rps', 'beat', 'drums', 'piano', 'wave', 'kick', 'keeper', 'dodge', 'fight', 'slime']) { await p.evaluate(i => { window.__app.play(i); window.__app.game.wait = 0; }, id); await p.mouse.move(200, 420); await p.keyboard.down('ArrowRight'); await p.waitForTimeout(700); await p.keyboard.up('ArrowRight'); await hit(230, 400); await p.waitForTimeout(500); await shot(p, `dokun-${id}-${name}`); }
       // Mikrop avının üç boyutlu sahnesi açılır, mercek çizilir, düğmesi büyütür.
       await p.click('#games'); await p.click('#g-germs'); await p.waitForFunction(() => window.__app.game.id === 'germs' && window.__app.game.view.scene?.parts[0], null, { timeout: 30000 }); await p.click('#modes button >> nth=0'); await p.evaluate(() => { window.__app.game.wait = 0; }); await p.waitForFunction(() => window.__app.game.germs_);
       { const at = f => p.evaluate(f => { const q = Function('g', 'return ' + f)(window.__app.game), r = document.getElementById('out').getBoundingClientRect(); return [r.left + q.x / window.__app.W * r.width, r.top + q.y / window.__app.H * r.height]; }, f); await p.mouse.move(...await at('({ x: g.W * .6, y: g.H * .8 })')); await p.mouse.down(); await settle(p, 300); await p.mouse.up(); const wide = await p.evaluate(() => window.__app.game.germs_.lens.R); await p.mouse.move(...await at('g.germsPads().find(b => b.s > 0)')); await p.mouse.down(); await settle(p, 900); await p.mouse.up(); assert.ok(await p.evaluate(R => window.__app.game.germs_.lens.R > R * 1.05, wide), name + ': mercek büyümedi'); await shot(p, `dokun-mercek-${name}`); }
@@ -330,6 +390,20 @@ const jobs = {
           await p.mouse.move(...a); await p.mouse.down(); await p.mouse.move((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, { steps: 4 }); if (!i) { await settle(p, 150); await shot(p, `sekil-${name}-${mode}-orta`); } await p.mouse.move(...b, { steps: 4 }); await settle(p, 250); await p.mouse.up(); await settle(p, 120);
         }
         assert.ok(await p.evaluate(() => { const B = window.__app.game.board; return B.slots ? B.pieces.every(q => q.fixed) : B.found.length === 1; }), `${name} ${mode} bitmedi`); if (mode === 'ilk') await settle(p, 1000); await shot(p, `sekil-${name}-${mode}-son`);
+      }
+      await ctx.close();
+    }
+  },
+  async 'mevsim merdiveni: sayfanın düğmeleri kartların üst şeridini örtmez'() {
+    for (const [width, height] of [[667, 375], [740, 360], [844, 390], [390, 844], [1280, 720]]) {
+      const ctx = await browser.newContext({ viewport: { width, height } }), p = await ctx.newPage(); watch(p, `mevsim ${width}`); await p.goto(URL_ + '/de/oyun/mevsim-merdiveni/'); await p.click('#go2'); await p.waitForSelector('#modes button');
+      for (const mode of ['kolay', 'klasik', 'usta']) {
+        if (await p.locator('#pick').isHidden()) await p.click('#ver'); await p.click(`#modes [data-v=${mode}]`);
+        // Yalnızca yerleşim denetlenir: ekran kartı olmayan makinede üç boyutlu çizim testi bekletmesin.
+        await p.waitForFunction(() => { const S = window.__app.game.view?.scene; if (S?.cards) S.render = () => S.r.domElement; return S?.cards; }, null, { timeout: 90000 }); await p.waitForFunction(m => { const g = window.__app.game; return g.mode.id === m && g.seasons_?.L.top === { kolay: 6, klasik: 10, usta: 13 }[m] && g.wait <= 0; }, mode, { timeout: 90000 });
+        // Kartların sayısı üstteki şerittedir; yuvalar, deste ve oyunun düğmeleri de açıkta kalmalı.
+        const over = await p.evaluate(() => { const g = window.__app.game, P = g.seasonsPlace(), r = document.getElementById('out').getBoundingClientRect(), strip = q => [-.4, 0, .4].map(u => ({ x: q.x + u * P.w, y: q.y - P.h * .42 })), piles = [...P.home, ...P.cols, ...(P.L.deck ? [P.deck, P.open] : [])]; g.seasonsLay(P); return [...[...g.seasons_.all.values()].map(m => ({ x: m.hx, y: m.hy })), ...piles].flatMap(strip).concat(P.keys).map(q => document.elementFromPoint(r.left + q.x / g.W * r.width, r.top + q.y / g.H * r.height)?.closest('button,a')).filter(Boolean).map(b => b.id || b.textContent); });
+        assert.deepEqual([...new Set(over)], [], `${width}x${height} ${mode}`); await shot(p, `mevsim-${width}-${mode}`);
       }
       await ctx.close();
     }
@@ -480,6 +554,31 @@ const jobs = {
     await p.click('.bildir'); await shot(p, 'yorum-bildir'); await p.click('.sikayet [value=kisisel]'); await p.waitForSelector('#yorum-bos:not([hidden])'); assert.equal(await p.textContent('#yorum-durum'), t.reported); assert.equal(rows()[0].durum, 'gizli');
     await p.goto(HOST + page); await p.locator('#yorumlar').scrollIntoViewIfNeeded(); await p.waitForTimeout(500); assert.equal(await p.locator('#yorum-liste li').count(), 0); await ctx.close();
   },
+  async 'rekor tablosu: oyun sonunda sıra, katılma, paylaşma, oyun sayfası, çıkma'() {
+    const HOST = 'https://deneme.huppio.pages.dev', sql = new DatabaseSync(':memory:'), prepare = q => { let v = []; const s = { bind: (...a) => { v = a; return s; }, all: async () => ({ results: sql.prepare(q).all(...v) }), run: async () => sql.prepare(q).run(...v) }; return s; };
+    const env = { DB: { prepare }, ASSETS: { fetch: () => fetch(URL_ + '/oyunlar.json') } }, t = RECORDS.tr, rows = () => sql.prepare('SELECT puan, ulke, sehir FROM rekor WHERE kim NOT LIKE \'r%\'').all().map(r => ({ ...r })), call = async (body, headers, cf = { country: 'DE', city: 'Hamburg' }) => { const request = new Request(HOST + '/api/rekor', { method: 'POST', body, headers }); Object.defineProperty(request, 'cf', { value: cf }); return rekor.onRequestPost({ env, request }); };
+    await call(JSON.stringify({ oyun: 'pop', surum: 'klasik', puan: 0 }), { origin: HOST, 'user-agent': 'x' }); [['sincap', 482, 'TR', 'İzmir', 71], ['ayi', 77, 'DE', 'Berlin', 58], ['ordek', 1204, 'JP', 'Osaka', 44], ['kirpi', 35, 'DE', 'Hamburg', 31], ['tavsan', 903, 'FR', 'Lyon', 12]].forEach(([yuz, sayi, ulke, sehir, puan], i) => sql.prepare("INSERT INTO rekor VALUES ('pop', 'klasik', 1, ?, ?, ?, ?, ?, ?, '2026-12-30')").run('r' + i, yuz, sayi, ulke, sehir, puan));
+    for (const size of [{ width: 390, height: 844 }, { width: 844, height: 390 }]) {
+      const tag = size.width > 500 ? 'yan' : 'dik', ctx = await browser.newContext({ viewport: size, hasTouch: true, userAgent: 'Mozilla/5.0 (iPhone)', permissions: ['clipboard-read', 'clipboard-write'] }), p = await ctx.newPage(); p.setDefaultTimeout(20000); watch(p, 'rekor');
+      await ctx.route(HOST + '/**', async r => {
+        const q = r.request(), u = new URL(q.url()), x = u.pathname === '/api/rekor' ? await call(q.postData(), await q.allHeaders()) : u.pathname.startsWith('/api/') ? new Response(null, { status: 204 }) : await fetch(URL_ + u.pathname + u.search), headers = Object.fromEntries(x.headers); delete headers['content-encoding']; delete headers['content-length'];
+        let body = Buffer.from(await x.arrayBuffer()); if (u.pathname.startsWith('/assets/') && u.pathname.endsWith('.js')) body = body.toString().replace(/location\.hostname===(["'`])localhost\1/, 'true');   // denemenin kullandığı __app yalnızca localhost'ta açılır
+        await r.fulfill({ status: x.status, headers, body }).catch(() => {});
+      });
+      const page = HOST + '/tr/oyun/balon-patlat/', finish = async n => { await p.evaluate(n => { const g = window.__app.game; g.wait = 0; g.score = n; g.finish(); }, n); await p.waitForSelector('#siralar:visible', { timeout: 20000 }); await p.waitForSelector('#siram:visible'); };
+      await p.goto(page); await p.click('#go2'); await ready(p); await p.click('#modes [data-v=klasik]'); await finish(50); assert.equal(await p.textContent('#siram'), 'Dünya #3 · Almanya #2 · Hamburg #1'); assert.deepEqual(rows(), [], 'katılmadan yazıldı'); await shot(p, `rekor-son-${tag}`);
+      const over = await p.evaluate(() => { const b = [...document.querySelectorAll('#again2 button,#kazanc')].filter(e => e.getClientRects().length).map(e => e.getBoundingClientRect()); return b.some((r, i) => r.left < 0 || r.top < 0 || r.right > innerWidth || r.bottom > innerHeight || b.some((q, j) => j > i && r.left < q.right - 1 && q.left < r.right - 1 && r.top < q.bottom - 1 && q.top < r.bottom - 1)); }); assert.ok(!over, tag + ' düğmeler üst üste');
+      await p.click('#siralar'); const box = p.locator('#siralama'); assert.equal(await box.locator('.r-sira').textContent(), '#3'); assert.equal(await box.locator('.r-liste li').count(), 5); assert.ok(await box.evaluate(e => e.scrollWidth <= e.clientWidth), 'yatay taşma'); await shot(p, `rekor-misafir-${tag}`);
+      await box.locator('.r-katil').click(); await box.locator('.r-sonuc').fill('1'); await box.locator('.r-form .ana').click(); assert.match(await box.locator('.r-durum').textContent(), /1/); assert.deepEqual(rows(), []); await shot(p, `rekor-katil-${tag}`);
+      const [a, b] = (await box.locator('.r-islem').textContent()).match(/\d+/g).map(Number); await box.locator('.r-sonuc').fill(String(a * b)); await box.locator('.r-form .ana').click(); await p.waitForFunction(s => document.querySelector('#siralama .r-durum').textContent === s, t.saved); assert.deepEqual(rows(), [{ puan: 50, ulke: 'DE', sehir: 'Hamburg' }]); assert.equal(await box.locator('.ben').count(), 1); await shot(p, `rekor-dunya-${tag}`);
+      await box.locator('[data-yer=ulke]').click(); assert.equal(await box.locator('.r-liste li').count(), 3); await box.locator('[data-yer=sehir]').click(); assert.equal(await box.locator('.r-liste li').count(), 2);
+      await p.evaluate(() => { window.gone = null; navigator.canShare = () => true; navigator.share = async d => { if (d.files?.length) window.gone ||= { text: d.text, file: d.files[0] }; }; }); await p.waitForFunction(() => { if (!window.gone) document.querySelector('#siralama .r-paylas').click(); return !!window.gone; }, null, { polling: 300 });
+      const card = await p.evaluate(async () => { const i = await createImageBitmap(window.gone.file), u = await new Promise(r => { const f = new FileReader(); f.onload = () => r(f.result); f.readAsDataURL(window.gone.file); }); return { w: i.width, h: i.height, u }; }); assert.deepEqual([card.w, card.h], [1080, 1350]); if (SHOTS) (await import('node:fs')).writeFileSync(`${SHOTS}/rekor-paylas.png`, Buffer.from(card.u.split(',')[1], 'base64'));
+      await p.keyboard.press('Escape'); assert.ok(await box.isHidden()); assert.ok(await p.isVisible('#cam')); await p.click('#replay'); await p.waitForFunction(() => !window.__app.game.over); assert.ok(await p.isHidden('#siralar')); await finish(20); assert.match(await p.textContent('#siram'), /Dünya #3/, 'en iyi puan geçerli'); assert.equal(rows()[0].puan, 50);
+      await p.goto(page); const part = p.locator('#rekorlar'); await part.scrollIntoViewIfNeeded(); await part.locator('[data-dokunma="1"]').click(); await part.locator('.ben').waitFor(); assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'yatay taşma'); await shot(p, `rekor-sayfa-${tag}`);
+      await part.locator('.r-cik').click(); await part.locator('.r-evet').click(); await p.waitForFunction(s => document.querySelector('#rekorlar .r-durum').textContent === s, t.left); assert.deepEqual(rows(), []); assert.equal(await p.evaluate(() => localStorage.getItem('siralama')), null); await ctx.close();
+    }
+  },
   async 'televizyon kumandayla kullanılır'() {
     // Kimse görünmez: havada bekleyen bir el, kumandadan önce başka oyun seçmesin.
     const p = await open('/tr/tv/', { width: 1920, height: 1080 }); await p.keyboard.press('Enter'); await p.waitForSelector('#menu:not([hidden])', { timeout: 60000 }); await ready(p); await p.evaluate(() => { window.__app.poser.detectForVideo = () => ({ landmarks: [] }); }); await p.waitForTimeout(400); await shot(p, 'tv'); assert.ok(await p.isHidden('#g-rps'));
@@ -490,18 +589,21 @@ const jobs = {
   },
 };
 let bad = 0;
+// Ortak alanların büyük üç boyutlu sahneleri (HEAVY) önce ve tek başına açılır: yanında başka deneme olursa ekran kartı olmayan makine dolar, sayfalar tıklamaya cevap veremez.
 // Aynı anda en çok iki sahne: el ve beden takibi işlemciyi doldurur, yavaş makinede oyun saati ilerleyemez ve süre dolar.
 // PARCA=1/2: denemelerin yalnızca bir bölümü çalışır. GitHub'da parçalar aynı anda çalışır, birlikte hepsini kapsar.
 const [part, parts] = (process.env.PARCA || '1/1').split('/').map(Number);
 if (!(part >= 1 && part <= parts)) throw new Error('PARCA 1/2 gibi olmalı');
 const queue = Object.entries(jobs).filter(([n], i) => n.includes(process.argv[2] || '') && i % parts === part - 1);
-await Promise.all(Array.from({ length: 2 }, async () => {
-  for (let job; (job = queue.shift());) {
+const HEAVY = /çoklu oyun|paylaşılan bağlantı|ekran kartı/, heavy = queue.filter(([n]) => HEAVY.test(n)), light = queue.filter(([n]) => !HEAVY.test(n));
+const run = async list => {
+  for (let job; (job = list.shift());) {
     const [n, f] = job;
     const opened = [];
     try { await mine.run(opened, f); console.log('✓ ' + n); } catch (e) { bad++; console.log('✗ ' + n + '\n  ' + e.message.split('\n').slice(0, 20).join('\n  ')); }
     await Promise.all(opened.map(c => c.close().catch(() => {})));
   }
-}));
+};
+await run(heavy); await Promise.all([run(light), run(light)]);
 if (errors.length) { bad++; console.log('Sayfa hataları:\n' + [...new Set(errors)].join('\n')); }
 await browser.close(); await srv.stop(); process.exit(bad ? 1 : 0);
