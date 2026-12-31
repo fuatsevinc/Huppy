@@ -7917,7 +7917,14 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Fuat'ın kart onayıyla ("Yayınla"). GitHub "test" yeşil; yerelde 1616 kural testi, 244 öbür test ve derleme geçti. Meyve kes'te yarış dik ve yan telefon boyunda, bağlantısız ve robotlarla oynandı. Gerçek telefonda ve gerçek oyuncularla denenmedi.
 - **Rapor:** 46 oyunda herkesin aynı anda oynadığı online yarış başladı; oyun sayfasına "Çoklu oyun" düğmesi, ana sayfaya "Birlikte oyna" sırası geldi.
 
-### 2026-12-31 | Claude (çevrimiçi oyun) | HUP-381 | Test sürüyor (PR 609) | Kamerasız oyunda yön kolu ve sağda turbo
+### 2026-12-31 | Claude (çevrimiçi oyun) | HUP-382 | Fuat'ın onayı bekleniyor (PR 611) | Bire bir online maç, alanda herkesin adı
+
+- **Fuat'ın sözleri:** "Online oyunlarda alanlar yeteri kadar geniş olmalı ve oyuncular birbirleri ile etkileşim içerisinde olmalı şuan oyunlarda her oyuncunun ismi robot dahi olsa oyuncunun üzerinde olmalı".
+- **Dal ve dosyalar:** claude/project-thread-epwdwj; src/net/match.js, match-link.js, src/scripts/mac.js, src/data/esles.js, src/i18n/esles.js, cevrimici/oda.js, functions/api/alan.js, chess.js, checkers.js, four.js, row.js, snake-arena.js, player.js.
+- **Sırada (HUP-383):** oyuncuların birbirini görüp etkilediği geniş ortak alan. Önce Büyüyen damla (dew.js), sonra Boya bölgesi (area.js), Aç delik (hole.js), Şişme parkur (park.js). Bu dosyalara dokunacak olan önce buraya yazsın.
+- **Rapor:** Satranç, dama, misket dörtlüsü ve üçlü sıra iki kişiyle online oynanabiliyor, Robot Konvoyu'nda herkesin adı üstünde yazıyor; ikisi de onay bekliyor.
+
+### 2026-12-31 | Claude (çevrimiçi oyun) | HUP-381 | Canlıda (PR 609) | Kamerasız oyunda yön kolu ve sağda turbo
 
 - **Fuat'ın sözleri:** "Kamerasız oyunlarda oyun oynama butonları bu şekilde olmalı bence. Ama diğer profesyonel oyunlarda daha iyi bir yöntem var ise öyle olmalı kamera ile yönlendirmede fena değildi" (çizim: solda yön, sağda turbo).
 - **Dal ve dosyalar:** claude/project-thread-epwdwj; src/engine/kol.js (ortak kol), touch.js, player.js, snake-arena.js, Player.astro, on dilde bir yönerge.
