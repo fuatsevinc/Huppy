@@ -84,6 +84,7 @@ import '../engine/four.js';
 import '../engine/sudoku.js';
 import '../engine/blocks.js';
 import '../engine/tower.js';
+import '../engine/cargo.js';
 import '../engine/merge.js';
 import '../engine/pour.js';
 import '../engine/vines.js';
@@ -92,6 +93,7 @@ import '../engine/hogs.js';
 import '../engine/lantern.js';
 import '../engine/yarn.js';
 import '../engine/panes.js';
+import '../engine/iq.js';
 import '../engine/jigsaw.js';
 import '../engine/flight.js';
 import '../engine/crawl.js';
@@ -273,12 +275,14 @@ const CONTENT = {
   sudoku: { slug: 'bahce-sudokusu', category: 'zihin', color: '#1f8a7a' },
   blocks: { slug: 'blok-bahcesi', category: 'zihin', color: '#d8743a' },
   tower: { slug: 'bulut-kulesi', category: 'zihin', color: '#3f8fd0' },
+  cargo: { slug: 'hediye-gemisi', category: 'zihin', color: '#d9412f' },
   merge: { slug: 'gezegen-birlestir', category: 'zihin', color: '#4a3fb8' },
   pour: { slug: 'renkleri-ayir', category: 'zihin', color: '#8a3fd0' },
   vines: { slug: 'pil-salincagi', category: 'zihin', color: '#3f9a3a' },
   hoses: { slug: 'hortum-bahcesi', category: 'zihin', color: '#2f9e6a' },
   hogs: { slug: 'uykucu-kirpiler', category: 'zihin', color: '#c96a2b' },
   lantern: { slug: 'harf-fenerleri', category: 'zihin', color: '#2f45a8' },
+  iq: { slug: 'huppio-iq-test', category: 'zihin', color: '#5b3bb8' },
   panes: { slug: 'sayi-penceresi', category: 'zihin', color: '#2f6fc4' },
   yarn: { slug: 'kelime-yumagi', category: 'zihin', color: '#c0457a' },
   jigsaw: { slug: 'robot-yapbozu', category: 'zihin', color: '#1f8f9e' },
