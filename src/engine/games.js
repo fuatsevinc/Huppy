@@ -36,7 +36,9 @@ export const SPRITES = ['bomba', 'yıldız', 'top', 'el', ...Object.keys(FRUIT).
 // Yuvarlanan topların 24 karesi; yalnızca o oyun açılınca iner.
 export const ROLLS = { ball: 'top-tur', kick: 'futbol-tur', keeper: 'yıldıztop-tur', pong: 'tenis-tur' };
 let home = null; const coming = {}, tried = new Set();
-const fetchSprite = n => coming[n] ??= (async () => { tried.add(n); const i = new Image(); i.src = home + spriteUrl(n); try { await i.decode(); cache[n] = i; } catch { console.warn('resim inmedi: ' + n); } finally { delete coming[n]; } })();
+// Oyuncunun tasarladığı robotun resimleri maskotunkilerin yerine geçer (src/scripts/robotum.js). own(ad) → { url, at } ya da null.
+let own = null; export const useOwn = f => { own = f; };
+const fetchSprite = n => coming[n] ??= (async () => { tried.add(n); const i = new Image(), mine = await own?.(n); i.src = mine?.url || home + spriteUrl(n); i.at = mine?.at; try { await i.decode(); cache[n] = i; } catch { console.warn('resim inmedi: ' + n); } finally { delete coming[n]; } })();
 export async function loadSprites(root, names) { home = root; await Promise.all(names.filter(n => !cache[n]).map(fetchSprite)); }
 // Oyunun açılmadan beklediği resimler: simgesi, kaydındaki art ve buradaki ortak resimler. Bütün oyunların resimleri beklenseydi her oyun 1,9 MB geç açılırdı.
 // Listede unutulan resim oyunda ilk istendiğinde iner; o ana kadar yerinde renkli daire görünür.

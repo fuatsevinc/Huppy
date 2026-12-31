@@ -1,7 +1,8 @@
 // Işık Pası'nın üç boyutlu denizi: mercanlı deniz dibi, güneş huzmeleri, balıklar, camlı iki denizaltı, ışıyan halka ve denizanaları.
 // Oyunun geçtiği düzlemde (z = 0) bir birim bir ekran pikselidir ve y aşağı doğru eksidir: beam.js'in hesapladığı yerler olduğu gibi kullanılır.
 import { AdditiveBlending, BackSide, CanvasTexture, CapsuleGeometry, CircleGeometry, ConeGeometry, CylinderGeometry, DirectionalLight, DoubleSide, ExtrudeGeometry, Group, HemisphereLight, LatheGeometry, Mesh, MeshBasicMaterial, MeshPhysicalMaterial, NeutralToneMapping, BufferAttribute, BufferGeometry, PerspectiveCamera, PlaneGeometry, PMREMGenerator, Points, RepeatWrapping, Scene, ShaderMaterial, Shape, SphereGeometry, Sprite, SpriteMaterial, SRGBColorSpace, Texture, TorusGeometry, Vector2, Vector3, WebGLRenderer } from 'three';
-import { Robot, pose } from '../../tools/maskot/robot.js';
+import { pose } from '../../tools/maskot/robot.js';
+import { dressed } from './kostum3d.js';
 const TAU = Math.PI * 2, clamp = (v, a, b) => Math.min(b, Math.max(a, v)), hash = n => { const v = Math.sin(n * 127.1 + 11.7) * 43758.5453; return v - Math.floor(v); };
 const PICS = ['uzak-derin', 'zemin-kum', 'mercanlar', 'mercan', 'sunger', 'kaya', 'denizotu', 'denizanasi', 'sardalya', 'gumusbalik'];
 export const seaPics = async root => {
@@ -38,7 +39,7 @@ export class Reef {
     // Yüzeyden inen güneş huzmeleri
     this.rays = new Mesh(new PlaneGeometry(1, 1), new ShaderMaterial({ transparent: true, depthWrite: false, blending: AdditiveBlending, uniforms: this.u, vertexShader: 'varying vec2 vU; void main(){ vU=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }', fragmentShader: WATER + 'varying vec2 vU; void main(){ float d=1.25-vU.y, a=(vU.x-.46)/(d+.35); float k=.5+.5*sin(a*19.+t*.23)*sin(a*31.-t*.31+1.); k*=.55+.45*sin(a*53.+t*.4); float f=smoothstep(.02,.95,vU.y)*k*k*(.05+.30*lit); gl_FragColor=vec4(vec3(.62,.95,1.)*f,f);' + OUT + '}' })); this.rays.renderOrder = 4; s.add(this.rays);
     this.plants(); this.fish = Array.from({ length: 26 }, (_, i) => this.pic(i % 13 < 8 ? 'sardalya' : 'gumusbalik', 2, i)); this.jelly = [0, 1].map(i => { const o = this.pic('denizanasi', 3, i * 3); o.material.uniforms.glow.value = .5; o.renderOrder = 10; return o; });
-    this.subs = ['#1f6fff', '#ff9a12'].map(c => this.sub(c)); this.bot = new Robot(); this.duck = this.rubber();
+    this.subs = ['#1f6fff', '#ff9a12'].map(c => this.sub(c)); this.bot = dressed(); this.duck = this.rubber();
     // Halka ve yıldız
     const gold = this.gold = new MeshPhysicalMaterial({ color: '#ffc02a', metalness: .35, roughness: .2, clearcoat: 1, emissive: '#ff9d00', emissiveIntensity: .55 }); this.hoop = new Group(); const tube = new Mesh(new TorusGeometry(.86, .17, 20, 60), gold), core = new Mesh(new TorusGeometry(.86, .075, 12, 60), new MeshBasicMaterial({ color: '#fffbe0', toneMapped: false })); core.position.z = .12; this.spin = new Group(); this.spin.add(tube, core); this.hoopGlow = this.flare('#ffdf70', 4.6); this.hoop.add(this.hoopGlow, this.spin); s.add(this.hoop);
     this.star = new Group(); this.starBody = new Mesh(star(.9), new MeshPhysicalMaterial({ color: '#ffd12e', roughness: .22, clearcoat: 1, emissive: '#ffa200', emissiveIntensity: .45 })); this.starGlow = this.flare('#ffe9a0', 3.6); this.star.add(this.starGlow, this.starBody); s.add(this.star);

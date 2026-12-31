@@ -10,7 +10,7 @@ import { handAt } from '../src/engine/hand.js';
 import { bodyAt } from '../src/engine/body.js';
 import { FACE, faceAt } from '../src/engine/face.js';
 import { TOUCH } from '../src/engine/touch.js';
-import { PLAYER_TEXTS } from '../src/i18n/oyuncu.js';
+import { PLAYER_TEXTS } from '../src/i18n/oyuncu.js'; import { ROBOT_TEXTS } from '../src/i18n/kostum.js'; import { SETS, write } from '../src/data/kostum.js';
 import { DatabaseSync } from 'node:sqlite';
 import { COMMENTS } from '../src/i18n/yorumlar.js';
 import * as rekor from '../functions/api/rekor.js';
@@ -101,6 +101,19 @@ const jobs = {
     await p.goto(URL_ + '/tr/oyuncu/'); assert.ok(await p.isVisible('#kart')); assert.equal(await p.textContent('#gecilen'), '3'); assert.equal(await p.locator('#hedefler li:visible').count(), 6); assert.equal(await p.getAttribute('#hedefler li >> nth=0', 'data-key'), 'pop-klasik'); await shot(p, 'kart-sayfa-telefon'); await p.setViewportSize({ width: 1280, height: 900 }); await shot(p, 'kart-sayfa');
     await p.click('#duzenle'); await p.fill('#ad', '<b>Ayı</b>'); await p.click('#ac .btn >> nth=0'); assert.equal(await p.textContent('#adi'), '<b>Ayı</b>'); await p.click('#ekle'); await p.fill('#ad', 'Tilki'); await p.click('#ac input[value=tilki]'); await p.click('#ac .btn >> nth=0'); assert.equal(await p.textContent('#puan'), '0'); assert.equal(await p.locator('.list button').count(), 2);
     for (let i = 0; i < 2; i++) { await p.click('#sil'); await p.click('#evetsil'); } assert.ok(await p.isVisible('#ac') && await p.isHidden('#kart')); assert.deepEqual(await stored(p), []); await shot(p, 'kart-ac'); assert.deepEqual(p.outside, []); await p.context().close();
+  },
+  async 'oyuncu robotunu tasarlar, puanla kostüm alır, robot kartta ve oyunlarda görünür, kart silinince gider'() {
+    const w = ROBOT_TEXTS.tr, p = await open('/tr/oyuncu/', { width: 390, height: 844 }), saved = () => p.evaluate(() => JSON.parse(localStorage.oyuncular).kartlar[0]), kept = () => p.evaluate(async () => (await caches.has('robotum')) ? (await (await caches.open('robotum')).keys()).length : 0);
+    await p.fill('#ad', 'Tilki'); await p.click('#ac .btn >> nth=0'); await p.evaluate(() => { const d = JSON.parse(localStorage.oyuncular); d.kartlar[0].puan = 1450; localStorage.oyuncular = JSON.stringify(d); }); await p.reload(); assert.equal(await kept(), 0);
+    await p.click('#tasarla'); await p.waitForFunction(() => document.querySelector('[data-raf=hazir] button:last-child canvas').dataset.ok, null, { timeout: 60000 }); await shot(p, 'robot-telefon'); assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    const pick = n => p.click(`[data-hazir]:has-text("${w.sets[n]}")`), says = () => p.textContent('#giydir'); await pick('dinozor'); assert.equal(await says(), w.buy.replace('{n}', '1.100')); await pick('altin'); assert.ok(await p.isDisabled('#giydir')); assert.equal(await says(), w.lock.replace('{n}', '10'));   // 1.450 puan: 5. seviye
+    assert.deepEqual(await p.evaluate(() => [...document.querySelectorAll('[data-raf=hazir] h3')].map(h => [+h.dataset.seviye, h.classList.contains('kilitli')])), [[3, false], [4, false], [5, false], [6, true], [10, true]]);
+    await pick('dinozor'); await settle(p, 1500); await shot(p, 'robot-dinozor'); await p.click('#giydir'); await p.waitForSelector('#atolye', { state: 'hidden', timeout: 60000 }); assert.equal(await p.textContent('#hazirim'), w.saved);
+    const c = await saved(); assert.deepEqual([c.robot, c.yuz, c.harcanan, c.puan, c.dolap.length], [write(SETS[7].look), 'robotum', 1100, 1450, 3]); assert.equal(await kept(), 8); await p.waitForFunction(() => ['#yuz', '#kartim img'].every(q => document.querySelector(q).src.startsWith('blob:'))); await shot(p, 'robot-kart');
+    await p.click('#tasarla'); await pick('kahraman'); assert.equal(await says(), w.short.replace('{n}', '650')); await p.click('#kapat');   // seviyesi yeter, kalan 350 puanı yetmez
+    await p.setViewportSize({ width: 1280, height: 900 }); await p.click('#tasarla'); for (const k of ['renk', 'bas', 'kiyafet', 'sirt']) { await p.click(`[data-sekme=${k}]`); await settle(p, 2500); await shot(p, 'robot-' + k); } await p.click('#kapat');
+    await p.goto(URL_ + '/tr/oyun/kaleci/'); await p.click('#go2'); await p.waitForFunction(() => window.__app?.game, null, { timeout: 60000 }); if (await p.isVisible('#modes [data-v=klasik]')) await p.click('#modes [data-v=klasik]'); await settle(p, 2500); await shot(p, 'robot-kaleci'); assert.ok(await p.evaluate(() => performance.getEntriesByType('resource').every(e => !e.name.includes('maskot-cocuk'))), 'kendi robotu yerine maskot indi');
+    await p.goto(URL_ + '/tr/oyuncu/'); await p.click('#sil'); await p.click('#evetsil'); await p.waitForFunction(async () => !(await caches.has('robotum'))); assert.deepEqual(await p.evaluate(() => Object.keys(localStorage)), []); assert.deepEqual(p.outside, []); await p.context().close();
   },
   async 'favori düğmesi oyunu ana sayfanın başına koyar, ikinci basış çıkarır'() {
     const p = await open('/tr/oyun/terazi/', { width: 390, height: 844 }), stored = () => p.evaluate(() => Object.keys(localStorage)); assert.deepEqual(await stored(), []); await p.click('#favori'); assert.equal(await p.textContent('#favori span'), texts('tr').ui.favRemove); assert.deepEqual(await stored(), ['favorilerim']); await shot(p, 'favori-dugme');

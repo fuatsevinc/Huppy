@@ -113,7 +113,7 @@ float fb(vec2 p){ return ns(p)*.5+ns(p*2.3+7.)*.3+ns(p*5.1+3.)*.2; }\n` + s.frag
   }
   // Süpürgeli mor robotlar.
   gang() {
-    this.rogues = Array.from({ length: 4 }, () => { const m = new Maskot(), g = new Group(), P = {}, broom = new Group(); m.bot.M.teal.color.set('#8a3ff0'); m.face('kararli'); this.put(P, 'tahta', new CylinderGeometry(.13, .13, 8.4, 10), 0, -.4, 0); this.put(P, 'mor', new RoundedBoxGeometry(2.4, .5, .8, 2, .15), 0, -4.7, 0); for (let i = 0; i < 26; i++) this.put(P, 'sari', new CylinderGeometry(.07, .10, 1.5, 5), -1.1 + (i % 13) * .183, -5.6, i > 12 ? .2 : -.2, i > 12 ? -.1 : .1, 0, (i % 13 - 6) * .03); this.join(P, this.mats3, broom); m.root.add(broom); g.add(m.root); g.visible = false; this.s.add(g); return { m, g, broom, step: 0 }; });
+    this.rogues = Array.from({ length: 4 }, () => { const m = new Maskot(''), g = new Group(), P = {}, broom = new Group(); m.bot.M.teal.color.set('#8a3ff0'); m.face('kararli'); this.put(P, 'tahta', new CylinderGeometry(.13, .13, 8.4, 10), 0, -.4, 0); this.put(P, 'mor', new RoundedBoxGeometry(2.4, .5, .8, 2, .15), 0, -4.7, 0); for (let i = 0; i < 26; i++) this.put(P, 'sari', new CylinderGeometry(.07, .10, 1.5, 5), -1.1 + (i % 13) * .183, -5.6, i > 12 ? .2 : -.2, i > 12 ? -.1 : .1, 0, (i % 13 - 6) * .03); this.join(P, this.mats3, broom); m.root.add(broom); g.add(m.root); g.visible = false; this.s.add(g); return { m, g, broom, step: 0 }; });
   }
   // Oyundaki noktanın ekrandaki yeri; y kameranın arkasında kalırsa kenara konur.
   spot(x, z, y, W, H) { const v = this.v1.set(x, y, z).project(this.cam); return v.z > 1 ? { x: W / 2, y: H * .5 } : { x: clamp((v.x * .5 + .5) * W, 0, W), y: clamp((.5 - v.y * .5) * H, 0, H) }; }

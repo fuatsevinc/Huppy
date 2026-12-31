@@ -1,7 +1,7 @@
 import { Renderer } from './render.js';
 import { loadHands, loadBody, loadFaces, loadObjects, Segmenter, Flow } from './vision.js';
 import { Strings, Sound, lineDist } from './strings.js';
-import { GAMES, Game, artOf, loadSprites, spriteUrl, ROLLS } from './games.js';
+import { GAMES, Game, artOf, loadSprites, spriteUrl, ROLLS, useOwn } from './games.js'; import { own2d, robotCode } from '../scripts/robotum.js';
 import './more.js';
 import './music.js';
 import './piano.js';
@@ -272,8 +272,9 @@ const scenes = {}; let stage = null; const held = id => !!GAMES.find(g => g.id =
 function own(id) { return GAMES.find(g => g.id === id).load; }
 // Aynı dosya iki kez istenirse tek indirme paylaşılır; inmeyen, sonraki istekte yeniden denenir.
 const jobs = {}, once = (name, run) => jobs[name] ??= run().catch(e => { delete jobs[name]; throw e; });
-const dressed = new Set();   // resimleri inen oyunlar
-async function dress(id) { await loadSprites(ROOT, [...artOf(id), ...(GAMES.find(g => g.id === id).body ? [KUKLA.cocuk] : [])]); dressed.add(id); }
+const dressed = new Set();   // resimleri inen oyunlar. Hava nasıl? oyununda giysileri oyun giydirir, robot orada bildiğimiz maskottur
+const robotWas = robotCode(); addEventListener('pageshow', e => { if (e.persisted && robotCode() !== robotWas) location.reload(); });   // geri tuşuyla dönünce yeni robot görünsün
+async function dress(id) { useOwn(id === 'weather' ? null : own2d); await loadSprites(ROOT, [...artOf(id), ...(GAMES.find(g => g.id === id).body ? [KUKLA.cocuk] : [])]); dressed.add(id); }
 // Oyunun gerektirdiği her şey birlikte iner: resimler, üç boyutlu sahne, takip.
 async function need(id) {
   const scene = (name, run) => once(name, () => run().catch(e => { console.error(e); return false; }));

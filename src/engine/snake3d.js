@@ -3,7 +3,8 @@
 // Çam, kaya ve dağ resimleri tools/doga ile hazırlanır (çoğunu ChatGPT çizdi).
 import { BackSide, BoxGeometry, BufferAttribute, BufferGeometry, CanvasTexture, CapsuleGeometry, Color, CylinderGeometry, DirectionalLight, DoubleSide, DynamicDrawUsage, Group, HemisphereLight, InstancedMesh, LinearFilter, LinearMipmapLinearFilter, Mesh, MeshBasicMaterial, MeshPhysicalMaterial, MeshStandardMaterial, NeutralToneMapping, Object3D, PCFSoftShadowMap, PerspectiveCamera, PlaneGeometry, PMREMGenerator, Points, RepeatWrapping, RingGeometry, Scene, ShaderMaterial, SphereGeometry, SRGBColorSpace, Texture, TorusGeometry, Vector2, Vector3, WebGLRenderer } from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import { Robot, pose, star } from '../../tools/maskot/robot.js';
+import { pose, star } from '../../tools/maskot/robot.js';
+import { dressed } from './kostum3d.js';
 import { MINIS } from './snake.js';
 
 const TAU = Math.PI * 2, clamp = (v, a, b) => Math.min(b, Math.max(a, v)), ease = t => t * t * (3 - 2 * t), hash = n => { const v = Math.sin(n * 127.1 + 11.7) * 43758.5453; return v - Math.floor(v); }, turn = a => ((a + Math.PI) % TAU + TAU) % TAU - Math.PI;
@@ -33,7 +34,7 @@ export class Winter {
     this.art = [side, far]; r = this.r = r || new WebGLRenderer({ antialias: true, powerPreference: 'high-performance' }); r.shadowMap.enabled = true; r.shadowMap.type = PCFSoftShadowMap; r.toneMapping = NeutralToneMapping; r.toneMappingExposure = .78;
     this.s = new Scene(); this.cam = new PerspectiveCamera(46, 1, 1, 900); this.scale = 1; this.slow = 0; this.o = new Object3D(); this.head = { x: 0, z: 0, yaw: 0, roll: 0, v: 0 }; this.lean = 0; this.eye = null; this.puffs = Array.from({ length: PUFFS }, () => ({ age: 9, life: 1 })); this.puff = 0;
     const wrap = (img, srgb = true) => { const t = new Texture(img); if (srgb) t.colorSpace = SRGBColorSpace; t.anisotropy = 8; t.minFilter = LinearMipmapLinearFilter; t.needsUpdate = true; return t; }; this.side = wrap(side); this.far = wrap(far);
-    this.light(); this.snow(); this.backdrop(); this.dust(); this.flakes(); this.bot = new Robot(); this.s.add(this.bot.root); if (!all) return;
+    this.light(); this.snow(); this.backdrop(); this.dust(); this.flakes(); this.bot = dressed(); this.s.add(this.bot.root); if (!all) return;
     this.minis(); this.crates(); this.rings(); this.star = new Mesh(star(1.5, .55), new MeshPhysicalMaterial({ color: '#ffb914', metalness: .25, roughness: .22, clearcoat: 1, emissive: '#ff9a00', emissiveIntensity: .55 })); this.star.castShadow = true; this.s.add(this.star);
   }
   light() {
@@ -136,7 +137,7 @@ export class Winter {
     const H = this.head, k = 1 - Math.exp(-dt * 9), v = hurt || S.end ? 0 : S.v / U, busy = S.go && v > .02;
     // Robot gittiği yöne döner, dönüşte bütün gövdesiyle yatar; beklerken oyuncuya bakar.
     const to = busy ? Math.atan2(Math.cos(S.ang), Math.sin(S.ang)) : 0, dy = turn(to - H.yaw), was = H.yaw; H.yaw = turn(H.yaw + dy * (1 - Math.exp(-dt * (busy ? 14 : 5)))); const spin = dt ? turn(H.yaw - was) / dt : 0; H.roll += (clamp(-spin * .16, -.5, .5) - H.roll) * k; H.v += (v - H.v) * k; const jump = S.end ? Math.abs(Math.sin(t * 7)) * 1.6 : S.happy < .45 ? Math.sin(S.happy / .45 * Math.PI) * .9 : 0, spinOut = hurt ? S.t * 9 * Math.exp(-S.t * 2.2) : 0;
-    const f = clamp(H.v / .35, 0, 1.3), sw = Math.sin(t * 6), hop = Math.sin(t * 3.1) * .1; this.bot.set(pose({ x: h.x, y: 1.72 + hop + jump * 1.1 - (hurt ? .35 : 0), z: h.z, yaw: H.yaw + spinOut, pitch: f * .34 + (hurt ? Math.sin(S.t * 24) * .12 : 0), roll: H.roll + (hurt ? Math.sin(S.t * 19) * .22 * Math.exp(-S.t) : 0), s: 1.16, hp: -f * .22, hy: clamp(dy, -.6, .6) * .7, hr: -H.roll * .45, face: hurt ? 'uzgun' : S.end || S.happy < .8 ? 'sevinc' : busy ? 'kararli' : 'mutlu', R: S.end || jump ? [-.95, .35, .25] : busy ? [-.86, -.5 + sw * .05, -.42 * f + .1] : [-.92, .12 + .1 * Math.sin(t * 7), .3], L: S.end || jump ? [.95, .35, .25] : busy ? [.86, -.5 - sw * .05, -.42 * f + .1] : [.84, -.72, .22] }), t, { vx: -spin * .05, blink: t % 3.7 < .13 ? 1 : 0 });
+    const f = clamp(H.v / .35, 0, 1.3), sw = Math.sin(t * 6), hop = Math.sin(t * 3.1) * .1; this.bot.sway(t, f); this.bot.set(pose({ x: h.x, y: 1.72 + hop + jump * 1.1 - (hurt ? .35 : 0), z: h.z, yaw: H.yaw + spinOut, pitch: f * .34 + (hurt ? Math.sin(S.t * 24) * .12 : 0), roll: H.roll + (hurt ? Math.sin(S.t * 19) * .22 * Math.exp(-S.t) : 0), s: 1.16, hp: -f * .22, hy: clamp(dy, -.6, .6) * .7, hr: -H.roll * .45, face: hurt ? 'uzgun' : S.end || S.happy < .8 ? 'sevinc' : busy ? 'kararli' : 'mutlu', R: S.end || jump ? [-.95, .35, .25] : busy ? [-.86, -.5 + sw * .05, -.42 * f + .1] : [-.92, .12 + .1 * Math.sin(t * 7), .3], L: S.end || jump ? [.95, .35, .25] : busy ? [.86, -.5 - sw * .05, -.42 * f + .1] : [.84, -.72, .22] }), t, { vx: -spin * .05, blink: t % 3.7 < .13 ? 1 : 0 });
     return { busy, f, spin, jump };
   }
   // g: oyun, cars: kuyruktaki robotların düz alandaki yerleri. Çizilmiş tuvali döndürür.
