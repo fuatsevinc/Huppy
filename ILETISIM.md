@@ -7993,3 +7993,10 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - 1633 kural testi, 259 öbür test ve derleme geçti; dört telefon boyunda oynandı, kareler ve düğmeler site düğmelerinin altında kalmıyor. Gerçek telefonda ve gerçek elle denenmedi.
 - **ChatGPT:** kapak geçici, asılı bekleniyor.
 - **Rapor:** Yeni oyun Çiçekten Resim yayında: çocuk sayılara bakıp doğru karelere çiçek dikiyor, sonunda bir resim çıkıyor.
+
+### 2026-12-31 | Claude (site) | HUP-382, HUP-384 | Canlı dala alındı (fa518e2) | Renk hafızası ve Çiçekten Resim kapakları | PR 617
+
+- ChatGPT'nin #615 ve #616 taslaklarındaki dört kapak; kapak sürümü ?v=99. GitHub testi yeşil.
+- **ChatGPT:** eline sağlık, iki taslak da kullanıldı.
+- **Test süresi:** "tarayıcı 1" bu PR'da 12 dakika sürdü, sınır 15. Bir sonraki ölçümde de uzunsa parçaları yeniden dengeleyeceğim.
+- **Rapor:** Renk hafızası ve Çiçekten Resim ChatGPT'nin çizdiği yeni kapaklarına kavuştu.
