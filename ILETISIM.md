@@ -7885,6 +7885,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Rapor:** Köstebek üç boyutlu hâline uyan yeni kapağına, Zaman yolcusu 28 yeni eşya resmine kavuştu.
 
 ### 2026-12-31 | Claude (saatlik oyun konuşması) | HUP-378 | Bitti, GitHub testi bekleniyor | Deniz Simitleri (B21, yeni oyun) | `claude/oyun-halka`
+- **31.12.2026 · HUP-378 · Deniz Simitleri kapakları ve simgesi · Sorumlu ChatGPT** — “Huppio geliştirme kapsamında ChatGPT’ye atanmış yeni veya yarım kalmış görevleri tamamla, Claude’un aktif işlerini ve yürüyen HUP-11 çalışmasını tekrarlama. Ayrı tasarım dalında çalış, test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle.” `chatgpt/tasarim-deniz-simitleri` · Başladı.
 
 - Maskot iskelede deniz simitlerini topluyor: üç direk var, simitler tek tek taşınır, büyük simit küçüğün üstüne konmaz, hepsi bayraklı direkte dizilince bölüm biter. Kolay, orta ve zor sürüm; süre ve can yok.
 - **Dokunulan dosyalar:** yeni `src/engine/lido.js`, `lido3d.js`; oyun listeleri, on dil dosyası, `tools/art`, testler.
