@@ -3,6 +3,8 @@
 // Saklanan hiçbir şey yoktur: oda ve takma adlar bellektedir, oyuncu çıkınca silinir. IP adresi ve tarayıcı bilgisi odaya aktarılmaz.
 import { Field, SEATS, TICK } from '../src/net/field.js';
 import { called, hear, hello, NAMED, names, pack, rules } from '../src/net/wire.js';
+import { Race, state, STEP, told } from '../src/net/race.js';
+import { RACES } from '../src/data/yaris.js';
 import { decent } from './suzgec.js';
 
 const ROOMS = 8;            // aynı anda en çok bu kadar oda (8 × 48 oyuncu)
@@ -15,6 +17,12 @@ export default {
     const rooms = env.YEREL ? env.ODA : env.ODA.jurisdiction('eu');   // odalar Avrupa Birliği'nde çalışır; yerel denemede bölge seçilemez
     // Önce paylaşılan bağlantıdaki oda; doluysa ya da yoksa baştan sırayla.
     const q = new URL(request.url).searchParams, want = +q.get('oda'), list = Array.from({ length: ROOMS }, (_, i) => i + 1); if (list.includes(want)) list.unshift(...list.splice(want - 1, 1));
+    // Yarış: önce bekleyen oda aranır; tanıdığının bağlantısıyla gelen, koşu sürse de onun odasında sıradaki yarışı bekler.
+    const game = q.get('yaris'); if (game) {
+      if (!Object.hasOwn(RACES, game)) return new Response('oyun yok', { status: 404 });
+      for (const all of [false, true]) for (const i of list) { const r = await rooms.get(rooms.idFromName(`yaris-${game}-${i}`)).fetch(`https://oda/?no=${i}&yaris=${game}${all || i === want ? '&bekle=1' : ''}`, { headers: { Upgrade: 'websocket' } }); if (r.status === 101) return r; }
+      return new Response('dolu', { status: 503 });
+    }
     for (const i of list) { const by = i === want && q.get('yan') || '', r = await rooms.get(rooms.idFromName('konvoy-' + i)).fetch(`https://oda/?no=${i}&yan=${by}`, { headers: { Upgrade: 'websocket' } }); if (r.status === 101) return r; }
     return new Response('dolu', { status: 503 });
   },
@@ -23,12 +31,24 @@ export default {
 export class Oda {
   constructor() { this.field = null; this.sockets = new Map(); this.names = new Map(); this.clock = 0; }
   fetch(request) {
+    const u = new URL(request.url).searchParams; if (u.get('yaris')) return this.race(u);
     if (this.sockets.size >= SEATS) return new Response('dolu', { status: 503 });
     this.field ??= new Field(Date.now() & 0xffffff); const q = new URL(request.url).searchParams, p = this.field.join(q.get('yan') ? { by: +q.get('yan') } : {}); if (!p) return new Response('dolu', { status: 503 });
     const [client, ws] = Object.values(new WebSocketPair()), me = { ws, count: 0, named: 0 }; ws.binaryType = 'arraybuffer'; ws.accept(); this.sockets.set(p.id, me);
     const out = () => this.out(p.id, me); ws.addEventListener('close', out); ws.addEventListener('error', out);
     ws.addEventListener('message', e => { if (++me.count > CHATTER) { this.out(p.id, me); return; } const b = typeof e.data === 'string' || e.data.byteLength > NAMED ? null : new Uint8Array(e.data), name = called(b); if (name != null && ++me.named <= RENAME) { this.call(p.id, me, name); return; } const m = hear(b); if (m) this.field?.steer(p.id, m.a, m.turbo); else this.out(p.id, me); });
     ws.send(rules(+q.get('no') || 0)); ws.send(hello(this.field, p.id)); if (this.names.size) ws.send(names(this.names)); if (!this.clock) { this.last = Date.now(); this.late = 0; this.clock = setInterval(() => this.tick(), TICK * 1000); } return new Response(null, { status: 101, webSocket: client });
+  }
+  // Yarış odası: oyuncudan yalnızca puanı, hazır olduğu ve bitirdiği gelir.
+  race(q) {
+    const R = this.field ??= new Race(q.get('yaris')); this.no = +q.get('no') || 0; if (!R.open && !q.get('bekle')) return new Response('koşu sürüyor', { status: 409 }); const p = R.join(); if (!p) return new Response('dolu', { status: 503 });
+    const [client, ws] = Object.values(new WebSocketPair()), me = { ws, count: 0, named: 0 }; ws.binaryType = 'arraybuffer'; ws.accept(); this.sockets.set(p.id, me); const out = () => this.out(p.id, me); ws.addEventListener('close', out); ws.addEventListener('error', out);
+    ws.addEventListener('message', e => { if (++me.count > CHATTER) { out(); return; } const b = typeof e.data === 'string' || e.data.byteLength > NAMED ? null : new Uint8Array(e.data), name = called(b); if (name != null && ++me.named <= RENAME) { this.call(p.id, me, name); return; } const m = told(b); if (m) this.field?.tell(p.id, m); else out(); });
+    ws.send(state(R, this.no)(p.id)); if (this.names.size) ws.send(names(this.names)); if (!this.clock) { this.last = Date.now(); this.clock = setInterval(() => this.lap(), STEP * 1000); } return new Response(null, { status: 101, webSocket: client });
+  }
+  lap() {
+    const now = Date.now(), dt = Math.min(2, (now - this.last) / 1000), R = this.field; this.last = now; if (!R) return; R.step(dt); const to = state(R, this.no);
+    for (const [id, me] of [...this.sockets]) { me.count = Math.max(0, me.count - CHATTER * dt); try { me.ws.send(to(id)); } catch { this.out(id, me); } } for (const id of R.lost()) { const me = this.sockets.get(id); if (me) this.out(id, me); }
   }
   // Süzgeçten geçmeyen ad kimseye gitmez; oyuncu numarasıyla görünür.
   call(id, me, name) { if (this.sockets.get(id) !== me) return; const ok = decent(name); if (ok) this.names.set(id, ok); else this.names.delete(id); this.share(); }

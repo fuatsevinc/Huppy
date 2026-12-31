@@ -12,7 +12,7 @@ export const clean = name => [...String(name ?? '').replace(/\s+/g, ' ').trim()]
 const count = v => Number.isFinite(v) && v > 0 ? Math.floor(v) : 0;
 const empty = () => ({ id: '', ad: '', yuz: FACES[0], puan: 0, yildiz: {}, bolum: {} });
 const table = (o, max) => Object.fromEntries(Object.entries(o && typeof o === 'object' && !Array.isArray(o) ? o : {}).map(([k, v]) => [k, Math.min(max, count(v))]));
-const card = c => c && typeof c === 'object' && typeof c.id === 'string' && c.id ? { id: c.id, ad: clean(c.ad), yuz: FACES.includes(c.yuz) ? c.yuz : FACES[0], puan: count(c.puan), yildiz: table(c.yildiz, 3), bolum: table(c.bolum, 10), ...(c.acik === true && { acik: true }) } : null;
+const card = c => c && typeof c === 'object' && typeof c.id === 'string' && c.id ? { id: c.id, ad: clean(c.ad), yuz: FACES.includes(c.yuz) ? c.yuz : FACES[0], puan: count(c.puan), yildiz: table(c.yildiz, 3), bolum: table(c.bolum, 10), ...((c.acik === true || c.acik === 2) && { acik: c.acik }) } : null;
 
 export class Players {
   constructor(store = () => localStorage) { this.store = store; this.guest = empty(); }
@@ -29,7 +29,8 @@ export class Players {
   choose(id) { const d = this.read(); if (!d.kartlar.some(c => c.id === id)) return false; d.secili = id; return this.write(d); }
   edit(id, ad, yuz) { const d = this.read(), c = d.kartlar.find(c => c.id === id); if (!c) return false; const was = c.ad; c.ad = clean(ad) || c.ad; if (c.ad !== was) delete c.acik; if (FACES.includes(yuz)) c.yuz = yuz; return this.write(d); }
   // Bir büyüğün izni: takma ad çevrimiçi oyunda öbür oyunculara görünsün. İzin o ad içindir, ad değişirse yeniden sorulur.
-  reveal(id, on) { const d = this.read(), c = d.kartlar.find(c => c.id === id); if (!c) return false; if (on) c.acik = true; else delete c.acik; return this.write(d); }
+  // on: true yalnızca Robot Konvoyu alanı, 2 bütün online oyunlar için verilen izindir.
+  reveal(id, on) { const d = this.read(), c = d.kartlar.find(c => c.id === id); if (!c) return false; if (on) c.acik = on === 2 ? 2 : true; else delete c.acik; return this.write(d); }
   remove(id) { const d = this.read(); d.kartlar = d.kartlar.filter(c => c.id !== id); if (d.secili === id) d.secili = d.kartlar[0]?.id || ''; return this.write(d); }
   // Sıradaki bölüm: { no, goal }. Bölümü olmayan oyunda ya da hepsi geçilince null.
   next(id, mode, stars) { if (!stars || !staged(id, mode)) return null; const no = (this.card.bolum[`${id}-${mode}`] || 0) + 1, goal = targets(stars)[no - 1]; return goal ? { no, goal } : null; }

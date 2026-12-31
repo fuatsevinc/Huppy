@@ -1,6 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro'; import Row from '../../components/Row.astro'; import AdSlot from '../../components/AdSlot.astro';
-import Texts from '../../components/Texts.astro'; import Remember from '../../components/Remember.astro'; import { groups, groupGames, TEXTS } from '../../i18n/bolumler.js'; import { SEARCH } from '../../i18n/aramalar.js'; import { square, hero } from '../../data/resimler.js';
+import Texts from '../../components/Texts.astro'; import Party from '../../components/Party.astro'; import Remember from '../../components/Remember.astro'; import { groups, groupGames, TEXTS } from '../../i18n/bolumler.js'; import { SEARCH } from '../../i18n/aramalar.js'; import { square, hero } from '../../data/resimler.js';
 import { catalog, categories } from '../../data/catalog.js'; import { popular, order, front as pickFront } from '../../data/populer.js'; import { SITE } from '../../config/site.js'; import { texts, langPaths } from '../../i18n/index.js'; import { QUESTIONS } from '../../i18n/sorular.js'; import { APP, APP_TEXTS } from '../../i18n/uygulama.js';
 export const getStaticPaths = langPaths;
 const { lang } = Astro.params, { site, ui } = texts(lang), POPULAR = await popular(), CATALOG = order(catalog(lang), POPULAR), CATEGORIES = categories(lang);
@@ -17,7 +17,7 @@ const show = [...front, ...CATALOG.filter(g => !front.includes(g))].slice(0, 7);
 const GROUPS = groups(lang), group = id => GROUPS.find(g => g.id === id), LONG = 12;
 const fromGroup = (id, color) => ({ id, title: group(id).name, color, more: group(id).url, games: groupGames(id, CATALOG) });
 const fromCategory = (id, page) => { const c = CATEGORIES.find(c => c.id === id); return { id, title: c.name, note: c.note, color: BANDS[id], more: group(page).url, games: CATALOG.filter(g => g.category === id) }; };
-const ROWS = [fromGroup('kucukler', '#ffd9b8'), fromCategory('beden', 'beden'), fromCategory('hizli', 'el'), fromCategory('muzik', 'muzik'), fromGroup('matematik', '#ffe39a'), fromGroup('fen', '#a9e4ef'), fromGroup('zeka', '#cfd0ff'), fromGroup('ikili', '#ffc6d9')];
+const ROWS = [fromGroup('kucukler', '#ffd9b8'), fromCategory('beden', 'beden'), fromCategory('hizli', 'el'), fromCategory('muzik', 'muzik'), fromGroup('matematik', '#ffe39a'), fromGroup('fen', '#a9e4ef'), fromGroup('zeka', '#cfd0ff')];
 // Aramada bulunması için: oyunun adı, aranan adı, anlatımı ve bölümleri.
 const words = g => [g.name, SEARCH[lang][g.id], g.how, ...GROUPS.filter(k => k.id !== 'el' && groupGames(k.id, CATALOG).includes(g)).map(k => k.name)].filter(Boolean).join(' ');
 const [showAll, foundText] = [ui.showAll.replace('{n}', CATALOG.length), ui.found];
@@ -40,6 +40,7 @@ const [showAll, foundText] = [ui.showAll.replace('{n}', CATALOG.length), ui.foun
       <label><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><input id="ara" type="search" placeholder={ui.search} aria-label={ui.search} autocomplete="off" enterkeyhint="search" maxlength="40"></label>
       <nav aria-label={TEXTS[lang].more}><ul>{GROUPS.map(g => <li><a href={g.url} style={`--accent:${g.color}`}>{g.name}</a></li>)}</ul></nav>
     </div>
+    <Party games={CATALOG} />
     <div class="shelf">
       <div class="wall-title"><h2>{ui.featured}</h2><button id="motion" type="button" data-stop={ui.motionStop} data-start={ui.motionStart} hidden>{ui.motionStop}</button></div>
       <ul class="vitrin">{show.map((g, i) => <li><a class="sq" href={`/${lang}/oyun/${g.slug}/`}><img data-game={g.id === 'pop' ? undefined : g.id} {...square(g.slug)} sizes={i ? '(max-width:760px) 46vw, (max-width:1240px) 19vw, 230px' : '(max-width:760px) 92vw, (max-width:1240px) 38vw, 470px'} width="640" height="640" alt="" loading="eager">{g.id === 'pop' && <canvas id="tanitim" aria-hidden="true"></canvas>}<span>{g.name}</span></a></li>)}</ul>
@@ -106,7 +107,7 @@ canvas{display:block;width:100%;aspect-ratio:1;background:#2a1f4a}
 .all{padding-block:36px 8px}.all h2{margin-bottom:16px}
 .wall{grid-template-columns:repeat(6,minmax(0,1fr));row-gap:20px}.wall.kisa li:nth-child(n+19){display:none}
 #goster{display:flex;margin:26px auto 0}
-:global(.araniyor>:not(.hero,.all)),.araniyor .say,.araniyor .shelf,.araniyor nav,.araniyor #goster,.araniyor .all h2{display:none}.araniyor .wall.kisa li{display:block}.araniyor .hero{padding-block:18px}.araniyor .find{margin:0}.araniyor .all{min-height:60vh;padding-top:18px}
+:global(.araniyor>:not(.hero,.all)),.araniyor .say,.araniyor .shelf,.araniyor :global(.party),.araniyor nav,.araniyor #goster,.araniyor .all h2{display:none}.araniyor .wall.kisa li{display:block}.araniyor .hero{padding-block:18px}.araniyor .find{margin:0}.araniyor .all{min-height:60vh;padding-top:18px}
 #bulunan{font-weight:600;margin-bottom:14px}#bulunan:empty{display:none}
 .tv{background:#1e5fe0;color:#fff;padding-block:44px}.tv .wrap{display:flex;flex-wrap:wrap;gap:22px 40px;align-items:center;justify-content:space-between}.tv p{margin-top:10px;max-width:56ch}
 @media(max-width:760px){.vitrin{grid-template-columns:repeat(2,minmax(0,1fr))}.vitrin span{font-size:16px;padding:22px 11px 10px}.vitrin li:first-child span{font-size:24px}.wall{grid-template-columns:repeat(3,minmax(0,1fr))}.wall b{font-size:14px;margin-top:7px}.find{margin-bottom:18px}.find nav{margin-inline:calc(var(--pad)*-1)}.find ul{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-inline:var(--pad)}.find li{flex:none}#motion{font-size:13px;padding:6px 12px}.wall-title h2{font-size:23px}.mine-head p{display:none}}

@@ -80,7 +80,7 @@ Object.assign(Game.prototype, {
   arenaSee(o, P = this.snakePlace(), up = 1) { const s = this.arenaScene(); if (s?.f) return s.look(o, up); const e = this.arena_.eye || o; return { x: P.x + P.w / 2 + (o.x - e.x) * P.r, y: P.y + P.h / 2 + (o.y - e.y) * P.r }; },
   arenaAt(p, P = this.snakePlace()) { const s = this.arenaScene(); if (s?.f) return s.point(p); const e = this.arena_.eye || this.arena_.me; return { x: e.x + (p.x - P.x - P.w / 2) / P.r, y: e.y + (p.y - P.y - P.h / 2) / P.r }; },
   arenaWord() { const A = this.arena_, w = T.arena; if (!A?.me) return w.wait; if (A.hurt != null) return this.lives > 0 ? w.hit : w.last; if (A.dir == null) return this.touch ? w.goTouch : w.goHand; if (A.me.soft && A.t < 12) return w.safe; if (A.t > 14 && A.t < 40 && !A.boosted && A.link.fast && A.me.n > 3) return this.touch ? w.boost : w.fist; if (A.first) return w.first; return A.t < 14 ? w.care : ''; },
-  arenaName(p) { const w = T.arena; const A = this.arena_; if (p.id === A.id) return A.name && !recording() ? A.name : w.me; return A.names.get(p.id) || fill(p.bot ? w.bot : w.player, { n: p.id + 1 }); },
+  arenaName(p) { const w = T.arena; const A = this.arena_; if (p.id === A.id) return A.name && !recording() ? A.name : w.me; return !recording() && A.names.get(p.id) || fill(p.bot ? w.bot : w.player, { n: p.id + 1 }); },
   // Adını göstermeyen oyuncunun öbür ekranlardaki yazısı.
   arenaNumber() { return fill(T.arena.player, { n: (this.arena_?.id ?? 0) + 1 }); },
 
