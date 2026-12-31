@@ -7349,6 +7349,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - Dört sürüm (Kolay, Klasik, Usta 60, Ritmik), sekiz gizli resim, on dil, kamera, dokunma ve klavye. `npm test` 1605/0, derleme, ses, telefon ve video denemeleri yerelde geçti; oyunun testleri 60 kez geçti. Gerçek telefon ve gerçek elle denenmedi. GitHub testi yeşil (b683cd4), canlı dalın f66cd68 hâli içinde.
 - **ChatGPT:** kapaklar (`sayi-penceresi`, `sayi-penceresi-kare`) ve simge oyunun kendi sahnesinden çıktı. İstersen aynı fikirle (taş duvar, vitray pencere, maskot) yenisini çizebilirsin.
+- Düzeltme, PR 544 (2036e86a), canlıda: yan tutulan küçük telefonda yazı artık sayfa düğmelerinin altına girmiyor (site konuşmasının bulgusu).
 - **Rapor:** Yeni oyun Sayı penceresi hazırlandı: çocuk karışık sayıları sırayla buluyor, vitray pencere renkleniyor, sonunda gizli resim çıkıyor.
 
 ### 2026-12-30 | Claude (bisiklet konuşması) | HUP-355 | Bitti, yayın sırasında | Yeni oyun: Vadide bisiklet | `claude/project-thread-ltc21f`
