@@ -3,7 +3,7 @@
 // Site değişince (reklam, üyelik, yeni cihaz) buradaki cevaplar da güncellenir.
 export const QUESTIONS = {
   tr: {
-    home: 'Ücretsiz oyunlar: kamerayla ya da dokunarak oyna', homeText: 'Tarayıcıda açılan ücretsiz oyunlar. Kameranla elini ve vücudunu oynat ya da kamerasız, dokunarak oyna. İndirme yok, üyelik yok.',
+    home: 'Ücretsiz online oyunlar: kamerayla ya da dokunarak', homeText: 'Tarayıcıda açılan ücretsiz oyunlar. Kameranla elini ve vücudunu oynat ya da kamerasız, dokunarak oyna. İndirme yok, üyelik yok.',
     title: 'Sık sorulan sorular', description: 'Huppio nedir, ücretsiz mi, kamera şart mı, çocuklar için güvenli mi? Kısa ve açık cevaplar.',
     qa: [
       ['Huppio nedir?', 'Huppio, tarayıcıda açılan ücretsiz bir oyun sitesidir. Oyunlar cihazın kamerasıyla elini ya da bütün vücudunu izler, böylece kumanda olmadan hareket ederek oynarsın.'],
@@ -16,7 +16,7 @@ export const QUESTIONS = {
     ],
   },
   de: {
-    home: 'Kostenlose Spiele: mit Kamera oder per Touch', homeText: 'Kostenlose Spiele direkt im Browser. Spiel mit Hand und Körper vor der Kamera oder ohne Kamera per Touch. Kein Download, keine Anmeldung.',
+    home: 'Kostenlose Online-Spiele mit Kamera oder per Touch', homeText: 'Kostenlose Spiele direkt im Browser. Spiel mit Hand und Körper vor der Kamera oder ohne Kamera per Touch. Kein Download, keine Anmeldung.',
     title: 'Häufige Fragen', description: 'Was ist Huppio, was kostet es, brauche ich eine Kamera, ist es für Kinder geeignet? Kurze, klare Antworten.',
     qa: [
       ['Was ist Huppio?', 'Huppio ist eine kostenlose Spieleseite im Browser. Die Spiele erkennen über die Kamera deine Hand oder deinen ganzen Körper, sodass du ohne Controller durch Bewegung spielst.'],
@@ -29,7 +29,7 @@ export const QUESTIONS = {
     ],
   },
   en: {
-    home: 'Free games to play with your camera or by touch', homeText: 'Free games that open in your browser. Play with your hands and body in front of the camera, or by touch without one. No download, no sign-up.',
+    home: 'Free online games: play by camera or touch', homeText: 'Free games that open in your browser. Play with your hands and body in front of the camera, or by touch without one. No download, no sign-up.',
     title: 'Frequently asked questions', description: 'What is Huppio, is it free, do I need a camera, is it suitable for children? Short, clear answers.',
     qa: [
       ['What is Huppio?', 'Huppio is a free website with games that run in your browser. The games use your device’s camera to follow your hand or your whole body, so you play by moving, without a controller.'],
@@ -42,7 +42,7 @@ export const QUESTIONS = {
     ],
   },
   fr: {
-    home: 'Jeux gratuits avec la caméra ou au toucher', homeText: 'Des jeux gratuits dans ton navigateur. Joue avec tes mains et ton corps devant la caméra, ou sans caméra au toucher. Sans téléchargement ni inscription.',
+    home: 'Jeux gratuits en ligne, avec caméra ou au toucher', homeText: 'Des jeux gratuits dans ton navigateur. Joue avec tes mains et ton corps devant la caméra, ou sans caméra au toucher. Sans téléchargement ni inscription.',
     title: 'Questions fréquentes', description: 'Qu’est-ce que Huppio, est-ce gratuit, faut-il une caméra, est-ce adapté aux enfants ? Des réponses courtes et claires.',
     qa: [
       ['Qu’est-ce que Huppio ?', 'Huppio est un site de jeux gratuits qui s’ouvrent dans le navigateur. La caméra de l’appareil suit ta main ou tout ton corps, et tu joues en bougeant, sans manette.'],
@@ -55,7 +55,7 @@ export const QUESTIONS = {
     ],
   },
   es: {
-    home: 'Juegos gratis con la cámara o tocando la pantalla', homeText: 'Juegos gratis que se abren en el navegador. Juega con las manos y el cuerpo ante la cámara, o sin cámara y tocando. Sin descargas ni registro.',
+    home: 'Juegos gratis online con cámara o táctiles', homeText: 'Juegos gratis que se abren en el navegador. Juega con las manos y el cuerpo ante la cámara, o sin cámara y tocando. Sin descargas ni registro.',
     title: 'Preguntas frecuentes', description: '¿Qué es Huppio, es gratis, hace falta una cámara, sirve para niños? Respuestas cortas y claras.',
     qa: [
       ['¿Qué es Huppio?', 'Huppio es una web de juegos gratis que se abren en el navegador. La cámara del dispositivo sigue tu mano o todo tu cuerpo, así que juegas moviéndote, sin mando.'],
@@ -68,7 +68,7 @@ export const QUESTIONS = {
     ],
   },
   it: {
-    home: 'Giochi gratis con la fotocamera o con il tocco', homeText: 'Giochi gratis che si aprono nel browser. Gioca con le mani e il corpo davanti alla fotocamera, o senza, con il tocco. Niente download né registrazione.',
+    home: 'Giochi gratis online con fotocamera o tocco', homeText: 'Giochi gratis che si aprono nel browser. Gioca con le mani e il corpo davanti alla fotocamera, o senza, con il tocco. Niente download né registrazione.',
     title: 'Domande frequenti', description: 'Che cos’è Huppio, è gratis, serve una fotocamera, è adatto ai bambini? Risposte brevi e chiare.',
     qa: [
       ['Che cos’è Huppio?', 'Huppio è un sito di giochi gratis che si aprono nel browser. La fotocamera del dispositivo segue la tua mano o tutto il corpo, così giochi muovendoti, senza controller.'],
@@ -81,7 +81,7 @@ export const QUESTIONS = {
     ],
   },
   nl: {
-    home: 'Gratis spelletjes met je camera of met aanraken', homeText: 'Gratis spelletjes in je browser. Speel met je handen en lichaam voor de camera, of zonder camera met aanraken. Geen download, geen account.',
+    home: 'Gratis online spelletjes met camera of aanraken', homeText: 'Gratis spelletjes in je browser. Speel met je handen en lichaam voor de camera, of zonder camera met aanraken. Geen download, geen account.',
     title: 'Veelgestelde vragen', description: 'Wat is Huppio, is het gratis, heb ik een camera nodig, is het geschikt voor kinderen? Korte, duidelijke antwoorden.',
     qa: [
       ['Wat is Huppio?', 'Huppio is een gratis site met spelletjes die in je browser openen. De camera van je apparaat volgt je hand of je hele lichaam, dus je speelt door te bewegen, zonder controller.'],
@@ -94,7 +94,7 @@ export const QUESTIONS = {
     ],
   },
   pt: {
-    home: 'Jogos grátis com a câmera ou por toque', homeText: 'Jogos grátis que abrem no navegador. Jogue com as mãos e o corpo na frente da câmera, ou sem câmera, por toque. Sem baixar nada e sem cadastro.',
+    home: 'Jogos online grátis com câmera ou toque', homeText: 'Jogos grátis que abrem no navegador. Jogue com as mãos e o corpo na frente da câmera, ou sem câmera, por toque. Sem baixar nada e sem cadastro.',
     title: 'Perguntas frequentes', description: 'O que é o Huppio, é grátis, precisa de câmera, serve para crianças? Respostas curtas e claras.',
     qa: [
       ['O que é o Huppio?', 'O Huppio é um site de jogos grátis que abrem no navegador. A câmera do aparelho acompanha sua mão ou seu corpo todo, e você joga se movimentando, sem controle.'],
@@ -107,7 +107,7 @@ export const QUESTIONS = {
     ],
   },
   vi: {
-    home: 'Trò chơi miễn phí: chơi bằng camera hoặc chạm', homeText: 'Trò chơi miễn phí mở ngay trên trình duyệt. Chơi bằng tay và cơ thể trước camera, hoặc chạm màn hình khi không dùng camera. Không cần tải, không cần đăng ký.',
+    home: 'Trò chơi online miễn phí: camera hoặc chạm', homeText: 'Trò chơi miễn phí mở ngay trên trình duyệt. Chơi bằng tay và cơ thể trước camera, hoặc chạm màn hình khi không dùng camera. Không cần tải, không cần đăng ký.',
     title: 'Câu hỏi thường gặp', description: 'Huppio là gì, có miễn phí không, có cần camera không, có hợp với trẻ em không? Câu trả lời ngắn gọn và rõ ràng.',
     qa: [
       ['Huppio là gì?', 'Huppio là trang web miễn phí với các trò chơi chạy trên trình duyệt. Trò chơi dùng camera của thiết bị để theo dõi bàn tay hoặc toàn thân, nên bạn chơi bằng cử động, không cần tay cầm.'],
@@ -120,7 +120,7 @@ export const QUESTIONS = {
     ],
   },
   ja: {
-    home: '無料ゲーム：カメラでもタッチでもあそべる', homeText: 'ブラウザですぐに始まる無料ゲーム。カメラの前で手や全身を使って、またはカメラなしのタッチ操作であそべます。ダウンロードも登録もいりません。',
+    home: '無料オンラインゲーム：カメラでもタッチでもあそべる', homeText: 'ブラウザですぐに始まる無料ゲーム。カメラの前で手や全身を使って、またはカメラなしのタッチ操作であそべます。ダウンロードも登録もいりません。',
     title: 'よくある質問', description: 'Huppioとは？無料？カメラは必要？子どもでもあそべる？短くわかりやすく答えます。',
     qa: [
       ['Huppioとは何ですか？', 'Huppioは、ブラウザであそべる無料のゲームサイトです。端末のカメラが手や全身の動きを追うので、コントローラーなしで、体を動かしてあそべます。'],
