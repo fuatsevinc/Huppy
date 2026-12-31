@@ -15,6 +15,7 @@ import { MASKS } from './masks.js';
 import { earth, pin } from './atlas.js';
 import { hand, person } from './people.js';
 import { cardFace } from '../../src/engine/seasons.js';
+import { skyFace } from '../../src/engine/cirrus.js';
 import { PAINT as LAMPS, sign as lampSign } from '../../src/engine/parade.js';
 const C = c => new THREE.Color(c), ring = (R, r, m) => new THREE.Mesh(new THREE.TorusGeometry(R, r, 24, 96), m), disc = (r, h, m, b = 4) => lathe([[0, h / 2], [r - b, h / 2], [r - b * .3, h / 2 - b * .3], [r, h / 2 - b], [r, -h / 2 + b], [r - b * .3, -h / 2 + b * .3], [r - b, -h / 2], [0, -h / 2]], m, false), face = m => { m.rotation.x = Math.PI / 2; return G(m); };
 const leaf = (x, y, z, a) => { const l = ball(1, mat('#3fbf4b', { roughness: .5 }), 32); return at(l, x, y, z, .3, .4, a, [25, 11, 4]); }, stem = (x, y, h = 24) => tube([V(x, y + 8), V(x + 1, y - h * .5), V(x + 7, y - h)], 4.5, mat('#6b4326'));
@@ -377,6 +378,11 @@ export const PROPS = {
   'pil-dali': [() => {
     const g1 = mat('#4c9a2c', { roughness: .4, clearcoat: .6 }), B = G(at(disc(30, 74, mat('#22304c', { roughness: .22, clearcoat: 1 }), 8), 0, 0), at(disc(31.5, 34, mat('#2ee58a', { roughness: .15, clearcoat: 1, emissive: '#0fa050', emissiveIntensity: .5 }), 3), 0, 4), at(disc(13, 12, mat('#ffc13a', { metalness: .7, roughness: .22 }), 3), 0, -43), at(slab([[8, -20], [-16, 4], [-2, 4], [-8, 20], [16, -4], [2, -4]], 6, 2, mat('#ffd11a', { roughness: .2, clearcoat: 1 })), 0, 4, 33)), leaf = (X, Y, r) => at(ball(1, g1), X, Y, 6, 0, 0, r, [17, 8, 3]), bud = (X, Y, c) => G(...[0, 1, 2, 3, 4].map(i => at(ball(8, mat(c, { roughness: .35, clearcoat: .6 })), X + Math.cos(i * 1.257) * 9, Y + Math.sin(i * 1.257) * 9, 10, 0, 0, 0, [1, 1, .5])), at(ball(6, mat('#fff3b0')), X, Y, 15));
     return G(tube([V(-46, -84), V(-34, -52), V(-12, -22), V(8, -4)], 6, g1), leaf(-54, -58, .5), leaf(-24, -56, -.7), leaf(-32, -26, .6), bud(-38, -62, '#ff6f9f'), bud(-12, -24, '#b98cff'), at(B, 24, 34, 0, 0, 0, -.42));
+  }],
+  // Bulut Destesi: yelpaze gibi açılmış üç kart, önünde bir bulut.
+  'bulut-kart': [() => {
+    const g = G(), W = 92, H = 128, card = (h, v, X, y, Z, r) => { const [c, k] = cv(368, 512), box = new THREE.Mesh(new RoundedBoxGeometry(W, H, 7, 6, 3.4), mat('#ffffff', { roughness: .4 })); skyFace(k, h * 20 + v, 368); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; const f = new THREE.Mesh(new THREE.PlaneGeometry(W, H * (368 * 1.36 / 512) ), new THREE.MeshPhysicalMaterial({ map: t, transparent: true, roughness: .35, clearcoat: .6 })); f.position.z = 3.8; t.repeat.set(1, 368 * 1.36 / 512); t.offset.set(0, 1 - 368 * 1.36 / 512); const o = G(); o.add(box, f); o.position.set(X, y, Z); o.rotation.z = r; g.add(o); }; card(1, 3, -46, 12, 0, .34); card(3, 7, 46, 12, 10, -.34); card(0, 5, 0, 26, 24, 0);
+    for (const [x, y, z, r] of [[-48, -58, 44, 24], [-18, -48, 52, 33], [20, -52, 54, 30], [50, -60, 44, 22], [0, -66, 58, 26]]) { const m = new THREE.Mesh(new THREE.SphereGeometry(r, 40, 28), mat('#f4faff', { roughness: .7 })); m.position.set(x, y, z); g.add(m); } g.rotation.y = -.10; g.scale.setScalar(.80); const o = G(); o.add(g); return o;
   }],
   // Yonca Turu: parlak dört yapraklı yoncanın önünde bir zar.
   'yonca-zar': [() => {
