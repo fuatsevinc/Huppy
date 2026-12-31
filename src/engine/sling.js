@@ -1,5 +1,6 @@
 // Robot sapanı: havadaki sapanın lastiği elle tutulup çekilir, bırakınca top robot uçar ve kulelerdeki uyuyan yıldızları uyandırır.
 // Kamerada çimdik ya da yumruk tutar, parmaklar açılınca fırlatır. Dokunarak sürüklenir; klavyede oklar nişan alır, Enter atar.
+// Görüntü sling3d.js içindeki üç boyutlu çayırdır; açılamayan cihazda buradaki düz çizim kalır.
 // Sahnenin ölçüsü ekrandan bağımsızdır: 13 birim genişlik, yer y = 0, yukarısı eksi.
 import { closed, grip } from './carry.js';
 import { GAMES, Game, SPRITES, sprite } from './games.js';
@@ -42,7 +43,7 @@ export const LEVELS = [
 const PLAN = { kolay: [0, 1, 2, 3, 4, 5, 6, 7], cam: [12, 13, 14, 15, 16, 17, 18, 19], usta: [4, 5, 6, 7, 8, 9, 10, 11] };
 // Bütün yıldızlar bir yıldız eder; ikinci ve üçüncü yıldız artan robotlarla gelir.
 const goals = id => { const n = PLAN[id].reduce((s, k) => s + LEVELS[k].stars.length, 0) * 10; return [n * .6 | 0, n + 20, n + 50]; };
-GAMES.push({ id: 'sling', icon: 'sapan', art: [...Object.values(BOTS).map(b => b.art), 'robot-sevinc', 'robot-uzgun'], front: true, modes: [{ id: 'kolay', stars: goals('kolay') }, { id: 'cam', stars: goals('cam') }, { id: 'usta', def: { lives: 3 }, stars: goals('usta') }] });
+GAMES.push({ id: 'sling', icon: 'sapan', art: [...Object.values(BOTS).map(b => b.art), 'robot-sevinc', 'robot-uzgun'], front: true, load: root => import('./sling3d.js').then(m => m.open(root)), modes: [{ id: 'kolay', stars: goals('kolay') }, { id: 'cam', stars: goals('cam') }, { id: 'usta', def: { lives: 3 }, stars: goals('usta') }] });
 SPRITES.push('sapan');
 
 export function build(k) {
@@ -69,7 +70,15 @@ export function advance(w, dt) {
 
 Object.assign(Game.prototype, {
   // Dik ekranda kenar boşlukları kırpılır, kuleler büyür.
-  slingView() { const { W, H } = this, tall = H > W, s = tall ? W / 12.5 : Math.min(W / WIDE, H / 7.2), x = tall ? -s * .15 : (W - WIDE * s) / 2, y = tall ? H * .74 : H * .875; return { s, x, y, px: p => ({ x: x + p.x * s, y: y + p.y * s }) }; },
+  slingView() { const { W, H } = this, tall = H > W, s = tall ? W / 12.5 : Math.min(W / WIDE, H / 7.2), x = tall ? -s * .15 : (W - WIDE * s) / 2, y = tall ? H * .74 : H * .875, E = this.sling_?.eye, k = E?.k || 1;
+    // Üç boyutlu sahnede kamera uçan robota biraz yaklaşır: robotun ekrandaki yeri değişmez, çevresi büyür.
+    const S = s * k, X = E ? x + E.x * s - E.x * S : x, Y = E ? y + E.y * s - E.y * S : y; return { s: S, x: X, y: Y, base: s, tall, px: p => ({ x: X + p.x * S, y: Y + p.y * S }) };
+  },
+  slingDeep() { return !!this.view?.scene?.friend; },
+  slingEye(dt) {
+    const S = this.sling_, E = S.eye ||= S.tries || !this.slingDeep() ? { k: 1, x: 9.5, y: -1 } : { k: 1.32, x: 9.5, y: -1 }; if (!this.slingDeep()) { E.k = 1; return; }
+    const b = S.phase === 'uçuş' && S.main, to = b ? 1.13 : S.phase === 'bitti' ? 1.1 : 1, e = 1 - Math.exp(-dt * (b ? 1.6 : S.phase === 'nişan' ? 4 : 2)); E.k += (to - E.k) * e; if (Math.abs(E.k - to) < .002) E.k = to; if (b) { const q = 1 - Math.exp(-dt * 3); E.x += (clamp(b.x, 6, 10.5) - E.x) * q; E.y += (clamp(b.y, -2.6, -.6) - E.y) * q; }
+  },
   slingLoad(at, tries = 0) {
     const k = PLAN[this.mode.id][at], L = LEVELS[k], old = this.sling_; if (tries) this.score = old.base;
     // Canı olmayan sürümlerde her yeni denemede bir robot fazladan gelir.
@@ -105,7 +114,7 @@ Object.assign(Game.prototype, {
   },
   slingPower() { const S = this.sling_, b = S.main; if (!b || b.used || b.hit || b.kind === 'n' || b.age < .12) return; const more = power(S.w, b), p = this.slingView().px(b); S.taught[b.kind] = true; this.burst(p.x, p.y, BOTS[b.kind].c, 18); this.say(more.length ? 'pop' : 'slice', 1.2); },
   sling(dt, hands) {
-    if (!this.sling_) this.slingLoad(0); this.stars = this.mode.stars; const S = this.sling_, V = this.slingView(); S.t += dt; S.idle += dt; S.shake += dt;
+    if (!this.sling_) this.slingLoad(0); this.stars = this.mode.stars; const S = this.sling_, V = this.slingView(); S.t += dt; S.idle += dt; S.shake += dt; this.slingEye(dt);
     this.slingHands(dt, hands); this.fire_ = false; S.acc = Math.min(S.acc + dt, .13);
     while (S.acc >= STEP) {
       S.acc -= STEP; const { woke, hits, gone, broken } = advance(S.w, STEP);
@@ -132,8 +141,8 @@ Object.assign(Game.prototype, {
 
   // ---- çizim
   slingBot(x, kind, X, Y, r, a = 0) { const s = r / 80 * 200; x.save(); x.translate(X, Y); x.rotate(a); x.drawImage(sprite(BOTS[kind].art), -s / 2, -s / 2, s, s); x.restore(); },
-  slingDraw(x) {
-    const S = this.sling_; if (!S || this.over) return; const V = this.slingView(), { W, H } = this, t = this.clock, fin = (f, w = .05, c = INK) => { x.fillStyle = f; x.fill(); if (w) { x.strokeStyle = c; x.lineWidth = w; x.stroke(); } };
+  slingDraw(x, dt = 0) {
+    const S = this.sling_, real = this.slingDeep(); if (!S || this.over && !real) return; const V = this.slingView(), { W, H } = this, t = this.clock; if (real) { this.slingScene(x, S, V, dt); return; } const fin = (f, w = .05, c = INK) => { x.fillStyle = f; x.fill(); if (w) { x.strokeStyle = c; x.lineWidth = w; x.stroke(); } };
     x.save(); x.translate(V.x, V.y); x.scale(V.s, V.s); x.lineCap = x.lineJoin = 'round'; const L = -V.x / V.s - 1, Wd = W / V.s + 2, deep = (H - V.y) / V.s + 1;
     // Yer: kamerada yarı saydam bir şerit, kamerasız oyunda tepeli bir çayır.
     // Manzara inmişse çayır ondadır; yalnızca kulelerin bastığı yer belli edilir.
@@ -150,16 +159,33 @@ Object.assign(Game.prototype, {
       const w = b.hw * 2, h = b.hh * 2, r = Math.min(.09, Math.min(w, h) * .25), m = Math.min(w, h) * .2; x.save(); x.translate(b.x, b.y); x.rotate(b.a); x.beginPath(); x.roundRect(-b.hw + .02, -b.hh + .02, w - .04, h - .04, r); fin(b.c); x.beginPath(); x.roundRect(-b.hw + m, -b.hh + m, w - 2 * m, h - 2 * m, r * .7); x.fillStyle = '#ffffff30'; x.fill(); x.strokeStyle = '#ffffff70'; x.lineWidth = .045; x.beginPath(); x.moveTo(-b.hw + .1, -b.hh + .075); x.lineTo(b.hw - .1, -b.hh + .075); x.stroke(); x.fillStyle = '#1c143026'; x.fillRect(-b.hw + .05, b.hh - .1, w - .1, .06); x.restore();
     } else if (b.type === 'yıldız') this.slingStar(x, b.x, b.y, b.r, b.a, t, S.w.bodies.some(o => o.type === 'robot' && Math.hypot(o.x - b.x, o.y - b.y) < 2.4));
     // Önceki atışın izi: nişanı ona bakarak düzeltirsin.
-    if (S.phase === 'nişan') for (const p of S.trail) { x.beginPath(); x.arc(p.x, p.y, .06, 0, TAU); x.fillStyle = '#ffffffb0'; x.fill(); x.strokeStyle = '#1c143080'; x.lineWidth = .025; x.stroke(); }
+    this.slingTrail(x, S);
     this.slingFork(x, false); if (this.touch || !S.grip) this.slingBand(x); this.slingFork(x, true);
     for (const b of S.w.bodies) if (b.type === 'robot') { const v = Math.hypot(b.vx, b.vy); if (!b.hit && v > 4) for (let i = 1; i < 5; i++) { x.globalAlpha = .28 - i * .055; x.beginPath(); x.arc(b.x - b.vx * i * .022, b.y - b.vy * i * .022, b.r * (1 - i * .12), 0, TAU); x.fillStyle = b.used && b.kind === 'r' ? '#ffd23f' : '#fff'; x.fill(); } x.globalAlpha = 1; this.slingBot(x, b.kind, b.x, b.y, b.r, b.hit ? b.a : Math.atan2(b.vy, b.vx) * .5); }
     for (const g of S.glass) { x.save(); x.globalAlpha = Math.min(1, (1 - g.t) * 2); x.translate(g.x, g.y); x.rotate(g.a); x.beginPath(); x.moveTo(-g.r, g.r * .6); x.lineTo(g.r * .2, -g.r); x.lineTo(g.r, g.r * .7); x.closePath(); fin('#c9f4ff', .03); x.restore(); }
     for (const d of S.dust) { x.globalAlpha = .5 * (1 - d.t * 2); x.beginPath(); x.arc(d.x, d.y, .1 + d.t * .4, 0, TAU); x.fillStyle = '#fff'; x.fill(); } x.globalAlpha = 1;
     for (const u of S.up) { const k = u.t / 1.2, r = .42 * (1 + Math.sin(Math.min(1, u.t * 4) * Math.PI) * .6), s = r / 80 * 200; x.save(); x.globalAlpha = Math.min(1, (1 - k) * 3); x.translate(u.x, u.y - k * 2.2); x.rotate(u.a * (1 - k) + k * 5); x.drawImage(sprite('yıldız'), -s / 2, -s / 2, s, s); x.restore(); }
-    // Uzun süre dokunmayana hareket gösterilir: el robotu tutar, geri çeker.
-    if (S.phase === 'nişan' && !S.grip && !S.aim && S.idle > (S.shots ? 9 : 1.2)) { const k = (t * .45) % 1, e = clamp((k - .15) / .5, 0, 1), g = e * e * (3 - 2 * e); x.globalAlpha = k < .1 ? k * 10 : k > .8 ? (1 - k) * 5 : 1; x.drawImage(sprite('el'), REST.x - 1.5 * g - .5, REST.y + .7 * g - .1, 1.2, 1.2); x.globalAlpha = 1; }
+    this.slingShow(x, S, t);
     x.restore(); this.slingHud(x, S, V);
   },
+  // Üç boyutlu sahne: iz, nişan noktaları, uyku harfleri ve el, sahnenin üstüne düz çizilir.
+  slingScene(x, S, V, dt) {
+    const { W, H } = this, t = this.clock, P = S.phase, aim = P === 'nişan' && S.queue.length ? S.queue[0] : null, end = this.over || this.ending > 0, sad = P === 'olmadı' || end, now = this.view.frame && !this.touch;
+    const near = b => S.w.bodies.some(o => o.type === 'robot' && Math.hypot(o.x - b.x, o.y - b.y) < 2.4), art = this.view.scene.render({ S, V, W, H, t, dt, aim, near, wait: P === 'nişan' ? S.queue.slice(1) : S.queue, snap: P === 'nişan' ? 0 : Math.exp(-S.shake * 7) * Math.cos(S.shake * 38), hop: aim && S.t < .25 && !S.grip ? Math.sin(S.t * 4 * Math.PI) * .3 : 0, mood: sad ? 'saskin' : P === 'bitti' || S.up.length ? 'sevinc' : null });
+    x.drawImage(art, 0, 0, W, H); if (now) this.wildMirror(x); if (this.over) return; x.save(); x.translate(V.x, V.y); x.scale(V.s, V.s); x.lineCap = x.lineJoin = 'round'; this.slingTrail(x, S); if (aim) this.slingDots(x, S);
+    for (const b of S.w.bodies) if (b.type === 'yıldız' && !near(b)) this.slingZ(x, b.x, b.y, b.r, t);
+    this.slingShow(x, S, t); x.restore(); this.slingHud(x, S, V);
+  },
+  slingTrail(x, S) { if (S.phase === 'nişan') for (const p of S.trail) { x.beginPath(); x.arc(p.x, p.y, .06, 0, TAU); x.fillStyle = '#ffffffb0'; x.fill(); x.strokeStyle = '#1c143080'; x.lineWidth = .025; x.stroke(); } },
+  slingDots(x, S) {
+      // Nişan noktaları: kolayda yolun tamamı, ortada çoğu, ustada yalnız başı görünür.
+      const { x: X, y: Y } = REST, p = S.pull, l = Math.hypot(p.x, p.y); if (l > .4 && p.x < -.12) { const v = speedOf(p), end = { kolay: 1.5, cam: 1, usta: .42 }[this.mode.id]; for (let q = .06, i = 0; q < end; q += .07, i++) { const a = X + p.x + v.vx * q, b = Y + p.y + v.vy * q + 5 * q * q; if (b > -.05) break; x.beginPath(); x.arc(a, b, .085 * (1 - q / end * .5), 0, TAU); x.fillStyle = i % 2 ? '#fff' : '#ffcb2e'; x.fill(); x.strokeStyle = INK; x.lineWidth = .03; x.stroke(); } }
+  },
+  slingShow(x, S, t) {
+    // Uzun süre dokunmayana hareket gösterilir: el robotu tutar, geri çeker.
+    if (S.phase === 'nişan' && !S.grip && !S.aim && S.idle > (S.shots ? 9 : 1.2)) { const k = (t * .45) % 1, e = clamp((k - .15) / .5, 0, 1), g = e * e * (3 - 2 * e); x.globalAlpha = k < .1 ? k * 10 : k > .8 ? (1 - k) * 5 : 1; x.drawImage(sprite('el'), REST.x - 1.5 * g - .5, REST.y + .7 * g - .1, 1.2, 1.2); x.globalAlpha = 1; }
+  },
+  slingZ(x, X, Y, r, t) { const z = (t * .5 + X) % 1, a = X + r * (.7 + z * .5), b = Y - r * (.8 + z * .7); x.save(); x.globalAlpha = Math.sin(z * Math.PI); x.font = `800 ${r * (.5 + z * .3)}px Rubik,system-ui,sans-serif`; x.lineJoin = 'round'; x.lineWidth = r * .14; x.strokeStyle = INK; x.strokeText('z', a, b); x.fillStyle = '#fff'; x.fillText('z', a, b); x.restore(); },
   slingGlass(x, b) {
     const w = b.hw * 2, h = b.hh * 2; x.save(); x.translate(b.x, b.y); x.rotate(b.a); x.beginPath(); x.roundRect(-b.hw + .02, -b.hh + .02, w - .04, h - .04, .06); x.fillStyle = '#a9ecffa0'; x.fill(); x.strokeStyle = INK; x.lineWidth = .05; x.stroke(); x.save(); x.clip(); x.fillStyle = '#ffffff90'; const k = Math.min(w, h);
     for (const [u, q] of [[-.35, .16], [.02, .07]]) { x.beginPath(); x.moveTo(k * u + h * .3, -b.hh); x.lineTo(k * (u + q) + h * .3, -b.hh); x.lineTo(k * (u + q) - h * .3, b.hh); x.lineTo(k * u - h * .3, b.hh); x.fill(); } x.restore(); x.beginPath(); x.roundRect(-b.hw + .07, -b.hh + .07, w - .14, h - .14, .04); x.strokeStyle = '#ffffffb0'; x.lineWidth = .035; x.stroke(); x.restore();
@@ -172,7 +198,7 @@ Object.assign(Game.prototype, {
   slingStar(x, X, Y, r, a, t, near) {
     const s = r * .98 / 80 * 200; x.save(); x.translate(X, Y); x.beginPath(); x.arc(0, 0, r, 0, TAU); x.fillStyle = '#8fe4ff66'; x.fill(); x.rotate(a); x.drawImage(sprite('yıldız'), -s / 2, -s / 2, s, s); x.strokeStyle = INK; x.lineWidth = r * .1; for (const k of [-1, 1]) { x.beginPath(); if (near) { x.arc(k * r * .24, r * .02, r * .13, 0, TAU); x.fillStyle = INK; x.fill(); x.beginPath(); x.arc(k * r * .24 - r * .04, -r * .03, r * .045, 0, TAU); x.fillStyle = '#fff'; x.fill(); } else { x.arc(k * r * .24, r * .02, r * .12, .2, Math.PI - .2); x.stroke(); } } x.beginPath(); x.arc(0, r * (near ? .3 : .26), r * (near ? .1 : .06), 0, TAU); x.fillStyle = INK; x.fill(); x.rotate(-a);
     x.beginPath(); x.arc(0, 0, r, 0, TAU); x.strokeStyle = '#e9fbff'; x.lineWidth = r * .11; x.stroke(); x.beginPath(); x.arc(0, 0, r * .8, -2.6, -1.8); x.strokeStyle = '#fff'; x.lineWidth = r * .14; x.stroke();
-    if (near) { x.restore(); return; } const z = (t * .5 + X) % 1; x.globalAlpha = Math.sin(z * Math.PI); x.font = `800 ${r * (.5 + z * .3)}px Rubik,system-ui,sans-serif`; x.lineWidth = r * .14; x.strokeStyle = INK; x.strokeText('z', r * (.7 + z * .5), -r * (.8 + z * .7)); x.fillStyle = '#fff'; x.fillText('z', r * (.7 + z * .5), -r * (.8 + z * .7)); x.restore();
+    if (near) { x.restore(); return; } x.restore(); this.slingZ(x, X, Y, r, t);
   },
   // front: yalnız öndeki çatal. Lastik iki çatalın arasında gerilir.
   slingFork(x, front) {
@@ -185,8 +211,7 @@ Object.assign(Game.prototype, {
     const S = this.sling_, { x: X, y: Y } = REST, snap = S.phase === 'nişan' ? 0 : Math.exp(-S.shake * 7) * Math.cos(S.shake * 38), aim = S.phase === 'nişan' && S.queue.length, p = aim ? S.pull : { x: -S.pull.x * .35 * -snap, y: -S.pull.y * .35 * -snap }, l = Math.hypot(p.x, p.y), u = l > .05 ? { x: p.x / l, y: p.y / l } : { x: -1, y: 0 }, cx = X + p.x + u.x * R * .8, cy = Y + p.y + u.y * R * .8, w = .2 - .09 * l / PULL;
     const line = k => { for (const [e, c] of [[.07, INK], [0, k > 0 ? '#c41f3c' : '#ff3d5a']]) { x.strokeStyle = c; x.lineWidth = w + e; x.beginPath(); x.moveTo(X + k * .42, Y - .12); x.lineTo(aim ? cx : X + p.x, aim ? cy : Y + p.y); x.stroke(); } };
     line(1); if (aim) {
-      // Nişan noktaları: kolayda yolun tamamı, ortada çoğu, ustada yalnız başı görünür.
-      if (l > .4 && p.x < -.12) { const v = speedOf(p), end = { kolay: 1.5, cam: 1, usta: .42 }[this.mode.id]; for (let q = .06, i = 0; q < end; q += .07, i++) { const a = X + p.x + v.vx * q, b = Y + p.y + v.vy * q + 5 * q * q; if (b > -.05) break; x.beginPath(); x.arc(a, b, .085 * (1 - q / end * .5), 0, TAU); x.fillStyle = i % 2 ? '#fff' : '#ffcb2e'; x.fill(); x.strokeStyle = INK; x.lineWidth = .03; x.stroke(); } }
+      this.slingDots(x, S);
       const hop = S.t < .25 && !S.grip ? Math.sin(S.t * 4 * Math.PI) * .3 : 0; this.slingBot(x, S.queue[0], X + p.x, Y + p.y - hop, R, l > .3 ? Math.atan2(-p.y, -p.x) * .5 : 0);
       if (l > .2) { x.strokeStyle = INK; x.lineWidth = .17; x.beginPath(); x.arc(X + p.x, Y + p.y, R, Math.atan2(p.y, p.x) - .55, Math.atan2(p.y, p.x) + .55); x.stroke(); x.strokeStyle = '#7a3b1d'; x.lineWidth = .11; x.stroke(); }
     } line(-1);
@@ -200,9 +225,14 @@ Object.assign(Game.prototype, {
       // Yatay ekranda uzun ipucu sağdaki düğmelerin altına girmesin diye küçülür.
       let size = Math.min(U * .052, W / tip.length * 1.6); if (!tall) { x.font = `800 ${size}px Rubik,system-ui,sans-serif`; size *= Math.min(1, W * .5 / x.measureText(tip).width); }
       text(tip, W * (tall ? .5 : .4), tall ? Math.max(H * .3, y + U * .1) : H * .19, size, '#ffe27a'); }
-    if (S.phase === 'bitti' || S.phase === 'olmadı') { const won = S.phase === 'bitti', k = clamp(S.t * 4, 0, 1), squat = tall && H < W * 1.7, s = U * (squat ? .26 : .34) * k, q = sprite(won ? 'robot-sevinc' : 'robot-uzgun'), c = squat ? y + U * .2 : H * .36; x.drawImage(q, W / 2 - s / 2, c - s / 2 - (won ? Math.abs(Math.sin(this.clock * 7)) * U * .04 : 0), s, s); if (!won) text(T.slingAgain, W / 2, c + U * (squat ? .18 : .22), U * .06, '#ffe27a'); }
+    if (S.phase === 'bitti' || S.phase === 'olmadı') { const won = S.phase === 'bitti', k = clamp(S.t * 4, 0, 1), squat = tall && H < W * 1.7, s = U * (squat ? .26 : .34) * k, q = sprite(won ? 'robot-sevinc' : 'robot-uzgun'), c = squat ? y + U * .2 : H * .36; if (!this.slingDeep()) x.drawImage(q, W / 2 - s / 2, c - s / 2 - (won ? Math.abs(Math.sin(this.clock * 7)) * U * .04 : 0), s, s); if (!won) text(T.slingAgain, W / 2, c + U * (squat ? .18 : .22), U * .06, '#ffe27a'); }
     x.restore();
   },
   // Kamerada çekilen robot ve lastik elin de önündedir.
-  slingFront(x) { const S = this.sling_; if (!S || this.over || this.touch || !S.grip) return; const V = this.slingView(); x.save(); x.translate(V.x, V.y); x.scale(V.s, V.s); x.lineCap = x.lineJoin = 'round'; this.slingBand(x); this.slingFork(x, true); x.restore(); },
+  slingFront(x) { const S = this.sling_; if (!S || this.over || this.touch || !S.grip) return; const V = this.slingView(), scene = this.slingDeep() && this.view.scene;
+    if (scene) {
+      const { W, H } = this, p = S.pull, l = Math.hypot(p.x, p.y) || 1, c = V.px({ x: REST.x + p.x, y: REST.y + p.y }), k = V.px({ x: REST.x + p.x * (1 + .3 / l), y: REST.y + p.y * (1 + .3 / l) }), w = V.s * .085; x.save(); x.beginPath(); x.arc(c.x, c.y, V.s * R * 1.32, 0, TAU);
+      for (const i of [0, 1]) { const a = scene.tip(i, W, H), d = Math.hypot(k.x - a.x, k.y - a.y) || 1, u = (k.y - a.y) / d * w, v = -(k.x - a.x) / d * w; x.moveTo(a.x + u, a.y + v); x.lineTo(k.x + u, k.y + v); x.lineTo(k.x - u, k.y - v); x.lineTo(a.x - u, a.y - v); x.closePath(); }
+      x.clip(); x.drawImage(scene.r.domElement, 0, 0, W, H); x.restore(); return;
+    } x.save(); x.translate(V.x, V.y); x.scale(V.s, V.s); x.lineCap = x.lineJoin = 'round'; this.slingBand(x); this.slingFork(x, true); x.restore(); },
 });

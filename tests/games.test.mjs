@@ -1805,6 +1805,12 @@ test('röntgen merceği: kamerasız sürüklenen pencere açılır, çizgi ailey
 // --- Robot sapanı ---
 const slingGame = (mode = 'kolay', W = 1280, H = 720) => { const g = new Game('sling', W, H, null, { touch: true, mode }), t = new Touch(), step = (n = 1) => { for (let i = 0; i < n && !g.over; i++) g.update(1 / 60, t.hands(g, 1 / 60)); }; g.wait = 0; step(4); return { g, t, step }; };
 const fling = ({ g, t, step }, pull) => { const V = g.slingView(), a = V.px(REST), b = { x: a.x + pull.x * V.s, y: a.y + pull.y * V.s }; t.press(1, a.x, a.y); step(2); assert.ok(g.sling_.grip); for (let i = 1; i <= 8; i++) { t.move(1, a.x + (b.x - a.x) * i / 8, a.y + (b.y - a.y) * i / 8); step(); } step(3); t.release(1); step(2); };
+test('robot sapanı: kamera uçan robota yaklaşır, nişanda yerine döner ve el her zaman robotu bulur', () => {
+  const s = slingGame(), { g, step } = s; let seen = null; g.view = { scene: { friend() {}, render: o => { seen = o; return {}; }, r: { domElement: {} }, tip: () => ({ x: 0, y: 0 }) } }; g.slingLoad(0); step(); const E = g.sling_.eye; assert.ok(E.k > 1.2, 'bölüm yakından açılmalı');
+  const a = g.slingView(), base = { ...a, px: null }, at = a.px(E), plain = { x: at.x, y: at.y }; E.k = 1; const b = g.slingView().px(E); assert.ok(Math.hypot(b.x - plain.x, b.y - plain.y) < 1e-6, 'bakılan yer ekranda kaymamalı'); assert.ok(base.s > base.base); step(240); assert.equal(E.k, 1);
+  fling(s, { x: -1.6, y: .3 }); let most = 1; for (let i = 0; i < 1200 && g.sling_.phase !== 'nişan' && g.sling_.phase !== 'bitti'; i++) { step(); most = Math.max(most, g.sling_.eye.k); } assert.ok(most > 1.03 && most < 1.14, String(most));
+  const x = new Proxy({}, { get: (t, k) => k in t ? t[k] : k === 'measureText' ? () => ({ width: 10 }) : () => ({ addColorStop() {} }), set: (t, k, v) => (t[k] = v, true) }); const old = globalThis.document; globalThis.document = { createElement: () => ({ getContext: () => x }) }; try { g.slingDraw(x, 1 / 60); assert.ok(seen && seen.V.base > 0 && seen.wait.length <= g.sling_.queue.length); g.over = true; seen = null; g.slingDraw(x, 1 / 60); assert.ok(seen, 'oyun bitince sahne kararmamalı'); } finally { globalThis.document = old; }
+});
 const sleepers = w => w.bodies.filter(b => b.type === 'yıldız').length;
 
 test('robot sapanı: kuleler kendiliğinden devrilmez, yıldızlar kendiliğinden uyanmaz', () => {
