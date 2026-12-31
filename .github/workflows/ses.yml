@@ -46,7 +46,7 @@ jobs:
       - uses: actions/download-artifact@v4
         with: { name: hazirlik, path: paket }
       - run: mkdir -p ~/ses && cp paket/zonos3-server ~/ses/ && chmod +x ~/ses/zonos3-server && sudo apt-get install -qq -y ffmpeg >/dev/null && bash tools/ses/kur.sh ~/ses
-      - env: { SES_ILK: 1, SES_TUR: 7 }
+      - env: { SES_ILK: 12, SES_TUR: 9 }
         run: bash tools/ses/soyle.sh ~/ses paket/sozler.json cikti ${{ matrix.dil }} ${{ matrix.pay }}
       - if: always()
         run: echo "AD=ses-${{ matrix.dil }}-$(echo ${{ matrix.pay }} | cut -c1)" >> "$GITHUB_ENV"
