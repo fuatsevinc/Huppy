@@ -19,7 +19,7 @@ export class Together {
   get arena() { const g = this.game(), r = this.race; if (r) return { link: r.link, seen: r.link.online && r.link.names.get(r.link.s?.me), n: r.number(), slow: !r.link.online }; const A = !this.T.race && g?.mode?.id === 'arena' ? g.arena_ : null; return A ? { link: A.link, seen: A.link.online && A.names.get(A.id), n: g.arenaNumber(), slow: A.t <= 3 } : null; }
   recall() { this.game()?.arenaCall?.(); this.day?.named(); }
   rest(on) { const g = this.game(); if (g) g.arenaRest = on; if (this.day) this.day.resting = on && this.day.at === 'bekle'; }
-  fit() { this.$('cagir').hidden = !this.arena || !!import.meta.env?.PUBLIC_UYGULAMA; if (!this.arena) this.close(); }
+  fit() { this.$('cagir').hidden = !(this.race || !this.T.race && this.game()?.mode?.id === 'arena') || !!import.meta.env?.PUBLIC_UYGULAMA; if (!this.arena) this.close(); }
   open() { if (!this.arena) return; this.rest(true); this.$('birsoz').textContent = ''; this.$('birizin').hidden = true; this.$('birlikte').hidden = false; this.show(); this.$('birpay').focus({ preventScroll: true }); this.watch = setInterval(() => this.show(), 700); }
   close() { clearInterval(this.watch); this.rest(false); if (this.$('birlikte').hidden) return; this.$('birlikte').hidden = true; document.activeElement?.blur(); }
 
