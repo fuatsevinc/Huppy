@@ -35,6 +35,17 @@ Robot Konvoyu'nun "Online: 40 kişi" sürümünde 40 ve daha çok oyuncu aynı b
 - **Oda:** 48 kişilik, en çok 8 oda. Biri dolunca öbürü açılır. Hepsi doluysa, sunucu yoksa ya da bağlantı koparsa oyun aynı alanda robotlarla sürer ve bunu ekranda yazar.
 - **Hile:** konumu, puanı ve çarpışmayı sunucu hesaplar. Saniyede 40'tan çok ya da bozuk ileti gönderen çıkarılır.
 
+## Öbür ortak alanlar
+
+Ortak alanı olan oyunlar `src/net/worlds.js` içinde yazılıdır. Hepsi Robot Konvoyu ile aynı odayı (`cevrimici/oda.js`), bağlantıyı (`src/net/link.js`), adları, sıralamayı ve haritayı (`src/engine/snake-arena.js`) kullanır; yalnızca kuralları ve iletileri kendilerinindir. Sunucuya `?alan=<oyun>` ile bağlanılır.
+
+- **Büyüyen damla:** kurallar `src/net/pond.js`, ekran `src/engine/dew-arena.js`. Yaprak tek kişilik oyundakinin yaklaşık yedi katıdır. Büyük damla küçüğünü yutar, boyu yakın olanlar birbirini iter, turbo damlayı fırlatır ve biraz suyunu bırakır, dikenler büyük damlayı dağıtır.
+- **Boya bölgesi:** kurallar `src/net/mural.js`, ekran `src/engine/area-arena.js`. Tuval tek kişilik oyundakinin yaklaşık altı katıdır. Herkes aynı tuvali boyar, başkasının boyasını kapabilir; açık çizgisinin üstünden geçilen baştan başlar, geçen 10 puan alır. Değişen kareler ardışık parçalar olarak gider; tuvalin tamamı yalnızca girişte gönderilir (yaklaşık 11 KB).
+- **Aç delik:** kurallar `src/net/burrow.js`, ekran `src/engine/hole-arena.js`. Kasaba 140 adadır, tek kişilik oyundakinin yaklaşık on iki katıdır. Eşyayı önce kapan yutar ve büyür, eşya bir süre sonra yerine döner; büyük delik küçüğünü yutar, boyu yakın olanlar birbirini iter, turbo deliği fırlatır ve biraz küçültür. Kasaba tohumdan kurulur, bu yüzden iletide yalnızca eşyanın numarası gider; arabaların yeri saatten hesaplanır.
+- **Giden bilgi:** yön, turbo ve bir büyük bütün online oyunlar için izin verdiyse takma ad. Öbür oyuncular damlanın ve deliğin yerini ve büyüklüğünü, Boya bölgesi'nde robotun yerini, çizgisini ve boyasını görür. Hiçbiri saklanmaz.
+- **Eski sunucu:** site ile sunucu aynı anda yenilenmez. Sunucunun ilk iletisindeki alan türü (`KIND`) tutmazsa oyun cihazda robotlarla sürer.
+- **Yeni alan eklemek:** `Field` ile aynı işlevleri veren bir sınıf, `worlds.js` satırı, `src/data/online.js` içinde `arena`, oyunun ekranı, on dilde `AREA` metinleri ve testler.
+
 ## Online yarış
 
 - **Akış:** 8 saniyelik geri sayım, süreli oyun, sonuç. Koşu sürerken gelen sıradaki yarışı bekler; tanımadığı biri ise bekleyen başka bir odaya girer. Bitirmeyen en çok 15 saniye beklenir.

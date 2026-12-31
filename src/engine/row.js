@@ -22,7 +22,7 @@ export function robotMove(mode, B, who = 1, order = [[], []]) {
 }
 
 Object.assign(Game.prototype, {
-  rowPlace() { const { U, W, H } = this, tall = H > W, S = tall ? Math.min(W * .88, H * .5) : H * .64, x = W / 2 - S / 2, y = tall ? H * .57 - S / 2 : H * .235, s = S / 3; return { S, s, x, y, at: Array.from({ length: 9 }, (_, i) => ({ x: x + (i % 3 + .5) * s, y: y + ((i / 3 | 0) + .5) * s })), chips: tall ? { x: W / 2, y: U * .45 } : { x: W * .44, y: H * .115 } }; },
+  rowPlace() { const { U, W, H } = this, tall = H > W, S = tall ? Math.min(W * .88, H * .5) : H * .64, x = W / 2 - S / 2, y = tall ? H * .57 - S / 2 : H * .235, s = S / 3; return { S, s, x, y, at: Array.from({ length: 9 }, (_, i) => ({ x: x + (i % 3 + .5) * s, y: y + ((i / 3 | 0) + .5) * s })), chips: tall ? { x: W / 2, y: U * .45 } : { x: W * (this.duel ? .37 : .44), y: H * .115 } }; },
   rowSpots() { const P = this.rowPlace(); return P.at.map((p, i) => ({ ...p, i, r: P.s * .5 })); },
   // Elin başlayanı her turda değişir.
   rowDeal() { const o = this.row_, round = (o?.round ?? -1) + 1; this.row_ = { B: Array(9).fill(null), age: Array(9).fill(0), hold: Array(9).fill(0), order: [[], []], round, turn: (round + (this.duel?.first === false ? 1 : 0)) % 2, wins: o?.wins || [0, 0], line: null, think: 1, end: 0, moves: 0, last: false }; },
