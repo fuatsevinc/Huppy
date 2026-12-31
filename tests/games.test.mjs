@@ -91,6 +91,7 @@ import * as Voxel from '../src/engine/voxel.js';
 import * as Beacon from '../src/engine/beacon.js';
 import * as Glimmer from '../src/engine/glimmer.js';
 import * as Orchard from '../src/engine/orchard.js';
+import * as Cottage from '../src/engine/cottage.js';
 import * as Hoop from '../src/engine/hoops.js';
 import * as Golf from '../src/engine/golf.js';
 import { BIRDS, Land, project } from '../src/engine/flight.js';
@@ -6633,12 +6634,49 @@ test('robotun bahçesi: gün bitince yeni sebze gelir, dolu çanta boşaltılır
   Q.hold = [999, 999, 999]; Q.guests = [null, null, null]; Q.bag = Array(Orchard.BAG).fill(0); const n = g.score; orchardGo(g, 'tezgah', 0, 2); assert.deepEqual(Q.bag, []); assert.equal(g.score, n + Orchard.BAG);
   Object.assign(Q.beds[3], { st: 'olgun', k: 2 }); const t = g.turned(720, 1280, {}); t.wait = 0; run60(t, 1); assert.ok(t.orchard_.P.tall); assert.equal(t.orchard_.beds[3].k, 2); assert.equal(t.orchard_.kinds, 4);
 });
+// ---- Robotun evi
+// Yapay oyuncu: advise() sıradaki işi söyler; oyuncu o yere dokunur, elini oraya götürür ya da oklarla yürür.
+const cottageBot = (mode, by, { W = 1280, H = 720, secs = 700, lag = .5, stop } = {}) => {
+  const g = new Game('cottage', W, H, null, { touch: by !== 'el', mode }), t = new Touch(), hz = 30; let n = 0, down = false, keys = [], aim = { x: W / 2, y: H * .02 }, job = null; g.wait = 0;
+  for (let i = 0; i < hz * secs && !g.over && !stop?.(g); i++) {
+    const Q = g.cottage_; if (Q && (n -= 1 / hz) <= 0) { n = lag; job = Cottage.advise(Q); if (job) { const s = Cottage.place(Q.P, job), p = g.cottagePoint(s.x, s.y + .6); aim = { x: p.x, y: p.y }; } if (by === 'dokun') { if (down) t.release(1); down = false; if (job) { t.press(1, aim.x, aim.y); down = true; } } }
+    if (by === 'el') { const l = handUp([0, 1, 0, 0, 0], W / 2, H / 2, 90), dx = aim.x - l[8].x, dy = aim.y - l[8].y; g.update(1 / hz, [{ id: 1, c: { ...aim }, l: l.map(p => ({ ...p, x: p.x + dx, y: p.y + dy })) }]); continue; }
+    if (by === 'tuş' && Q) { let want = []; if (job) { const m = Q.man, to = Cottage.place(Q.P, job), same = Math.abs(m.y - to.y) < .05, dx = (same ? to.x : Q.P.lift) - m.x; want = Math.abs(dx) > .15 ? [dx > 0 ? 'ArrowRight' : 'ArrowLeft'] : same ? [] : [to.y > m.y ? 'ArrowUp' : 'ArrowDown']; } for (const k of keys) if (!want.includes(k)) t.key(k, false, g); for (const k of want) if (!keys.includes(k)) t.key(k, true, g); keys = want; }
+    g.update(1 / hz, t.hands(g, 1 / hz));
+  } return g;
+};
+test('robotun evi: dikkatli oyuncu yıldız alır, yerinde duran almaz ama oyun biter', () => {
+  for (const mode of Object.keys(Cottage.RULES)) { let two = 0; const L = [2, 5, 8, 11, 14]; for (const s of L) { const g = seeded(s * 7919, () => cottageBot(mode, 'dokun')); assert.ok(g.over, `${mode} biter`); assert.ok(g.score >= g.stars[0], `${mode} bir yıldız: ${g.score}`); if (g.score >= g.stars[1]) two++; } assert.ok(two >= 3, `${mode} iki yıldız: ${two}`); const g = seeded(3 * 7919, () => { const g = new Game('cottage', 1280, 720, null, { touch: true, mode }); g.wait = 0; for (let i = 0; i < 30 * 240 && !g.over; i++) g.update(1 / 30, []); return g; }); assert.ok(g.over, `${mode} boşta biter`); assert.ok(g.score < g.stars[0], `${mode} boşta ${g.score}`); }
+});
+test('robotun evi: el, dokunma ve tuşla her ekranda oynanır', () => {
+  let s = 8500; for (const by of ['el', 'dokun', 'tuş']) for (const [W, H] of [[1280, 720], [720, 1280], [591, 1280]]) for (const mode of ['klasik', 'sakin']) { const g = seeded(s++ * 7919, () => cottageBot(mode, by, { W, H, secs: 60, stop: g => { const m = g.cottage_?.man; if (m) { assert.ok(Number.isFinite(m.x + m.y)); const p = g.cottagePoint(m.x, m.y); assert.ok(p.x > 0 && p.x < W && p.y > 0 && p.y < H, 'robot ekranda kalır'); } } })); assert.ok(g.score >= 12, `${mode} ${by} ${W}: ${g.score}`); }
+});
+const cottageNew = (mode, W = 1280, H = 720) => { const g = seeded(5 * 7919, () => { const g = new Game('cottage', W, H, null, { touch: true, mode }); g.wait = 0; g.update(1 / 60, []); return g; }), Q = g.cottage_; Q.next = 999; Q.wait = 999; Q.porch = [null, null, null, null]; return { g, Q }; }, cottageTap = (g, x, y, secs) => { const p = g.cottagePoint(x, y); g.cottagePad = { x: p.x, y: p.y }; g.update(1 / 60, []); g.cottagePad = null; run60(g, secs); };
+test('robotun evi: kapıdan alınan eşya asansörle odasına gider, oda dolunca arkadaş taşınır', () => {
+  const { g, Q } = cottageNew('klasik'), P = Q.P, i = Cottage.ITEMS.findIndex(t => t.k === 'dolap'), r = Cottage.ITEMS[i].room; Q.porch[1] = i; cottageTap(g, P.porch[1].x, .5, 2); assert.equal(Q.bag, i); assert.ok(Q.porch.every(k => k == null));
+  // Doğru odanın herhangi bir yerine dokunmak yeter.
+  cottageTap(g, P.rooms[r].x - 1.2, P.rooms[r].y + 1.5, 5); assert.equal(Q.bag, null); assert.ok(Q.set[i]); assert.equal(g.score, 3); assert.equal(Q.man.y, P.rooms[r].y);
+  Cottage.ITEMS.forEach((t, j) => { if (t.room === r && j !== i) Q.set[j] = true; }); Q.set[i] = false; Q.bag = i; cottageTap(g, P.rooms[r].x, P.rooms[r].y + 1, 3); assert.ok(Q.pals[r]); assert.equal(g.score, 3 + 9);
+});
+test('robotun evi: yanlış odada eşya elde kalır ve seri biter', () => { const { g, Q } = cottageNew('klasik'), P = Q.P; Q.bag = 0; g.series = 5; cottageTap(g, P.rooms[2].x, 1, 4); assert.equal(Q.bag, 0); assert.equal(g.series, 0); assert.equal(g.score, 0); assert.equal(g.lives, 3); });
+test('robotun evi: kapı dolunca eşya geri döner, can yalnızca Klasik sürümde azalır', () => {
+  for (const [mode, lives] of [['klasik', 2], ['sure', 0], ['sakin', 0]]) { const { g, Q } = cottageNew(mode); Q.porch = [0, 1, 2, 3]; Q.next = .01; run60(g, .5); assert.equal(g.lives, lives, mode); assert.ok(!g.over); assert.deepEqual(Q.porch, [0, 1, 2, 3]); }
+});
+test('robotun evi: mor robot eşyayı alır, robot yanına varınca kaçar', () => {
+  const foe = near => { const { g, Q } = cottageNew('klasik'), i = 4, p = Q.P.slots[i]; Q.set[i] = true; Object.assign(Q.man, near ? { x: p.x - .5, y: p.y } : { x: Q.P.lift, y: Q.P.low }); Q.foe = { i, x: p.x + .25, y: p.y, st: 'gel', grab: 0, t: 0 }; run60(g, near ? .3 : 2.6); return { g, Q, i }; };
+  const a = foe(false); assert.equal(a.g.lives, 2); assert.ok(!a.Q.set[a.i]); const b = foe(true); assert.equal(b.g.lives, 3); assert.equal(b.g.score, 3); assert.ok(b.Q.set[b.i]); assert.equal(b.Q.foe.st, 'git');
+  seeded(6 * 7919, () => cottageBot('sakin', 'dokun', { secs: 90, stop: g => { assert.ok(!g.cottage_?.foe); } }));
+});
+test('robotun evi: ev dolunca yeni ev gelir, ekran dönünce oyun sürer', () => {
+  const { g, Q } = cottageNew('klasik'); Q.set.fill(true); Q.set[3] = false; Q.bag = 3; cottageTap(g, Q.P.rooms[1].x, 1, 3.2); assert.ok(Q.done > 0); assert.equal(g.score, 3 + 6 + 15); run60(g, 4.2); assert.equal(Q.home, 1); assert.ok(Q.set.every(v => !v)); assert.equal(Q.porch.filter(k => k != null).length, 1);
+  Q.set[7] = true; Q.bag = 9; const t = g.turned(720, 1280, {}); t.wait = 0; run60(t, 1); assert.ok(t.cottage_.P.tall); assert.ok(t.cottage_.set[7]); assert.equal(t.cottage_.bag, 9); assert.equal(t.cottage_.home, 1); assert.deepEqual(t.cottage_.P, Cottage.plan(720, 1280));
+});
 test('hedef: puanın yanında sıradaki yıldız durur, bölümün hedefi varsa o yazar', () => {
   const g = new Game('penalty', 1280, 720, null, { touch: true }), S = g.mode.stars; assert.equal(g.aimStar().need, S[0]); g.score = S[0]; assert.equal(g.aimStar().need, S[1]); g.score = S[2]; assert.equal(g.aimStar().need, null); g.score = 3; g.target = 12; assert.equal(g.aimStar().need, 12); g.score = 12; assert.equal(g.aimStar().need, null);
   for (const d of GAMES) { if (d.free || d.held || d.bare || d.goal === false || !d.modes?.[0]?.stars) continue; const a = new Game(d.id, 390, 844, null, { touch: true }).aimStar(); assert.ok(a?.need > 0, d.id); }
 });
 test('yakalanma sahnesi: can bitince oynar ve sonra oyun biter; üç boyut yoksa ya da can varsa oynamaz', () => {
-  const own = GAMES.filter(d => d.ownEnd && !d.wild).map(d => d.id); for (const id of ['runner', 'copter', 'isles', 'hedge', 'strider', 'hopper', 'helix', 'climber', 'meteor', 'swing', 'jetpack', 'rhythm', 'leap', 'hoops', 'penalty', 'sled', 'soar', 'dash', 'barrel', 'trial', 'park', 'escort', 'hole', 'dew', 'area', 'patrol', 'lander', 'angler', 'archer', 'billiard', 'pinball', 'clump', 'marble', 'shield', 'bike', 'sprinkler', 'halo', 'voxel', 'beacon', 'glimmer', 'orchard']) {
+  const own = GAMES.filter(d => d.ownEnd && !d.wild).map(d => d.id); for (const id of ['runner', 'copter', 'isles', 'hedge', 'strider', 'hopper', 'helix', 'climber', 'meteor', 'swing', 'jetpack', 'rhythm', 'leap', 'hoops', 'penalty', 'sled', 'soar', 'dash', 'barrel', 'trial', 'park', 'escort', 'hole', 'dew', 'area', 'patrol', 'lander', 'angler', 'archer', 'billiard', 'pinball', 'clump', 'marble', 'shield', 'bike', 'sprinkler', 'halo', 'voxel', 'beacon', 'glimmer', 'orchard', 'cottage']) {
     assert.ok(own.includes(id), id); const run = scene => { const g = new Game(id, 1280, 720, null, { touch: true }); g.wait = 0; if (scene) g.view = { scene: { shoot() {}, point: () => ({ x: 0, y: 0, s: 1 }) } }; g.lives = 1; g.lose(.9); let n = 0; while (!g.over && n < 900) { g.update(1 / 60, []); n++; } return [g, n / 60]; };
     const [a, long] = run(true), [b, short] = run(false); assert.ok(a.over && a.caught_ > 4, id); assert.ok(long > 5 && long < 5.4, `${id} ${long}`); assert.ok(b.over && !b.caught_ && short < 1.1, `${id} ${short}`);
     const t = a.turned(720, 1280, {}); assert.equal(t.caught_, a.caught_); } const c = new Game('hoops', 1280, 720, null, { touch: true, mode: 'sure' }); assert.equal(c.canCatch(), false);

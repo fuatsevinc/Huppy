@@ -143,6 +143,7 @@ import '../engine/voxel.js';
 import '../engine/beacon.js';
 import '../engine/glimmer.js';
 import '../engine/orchard.js';
+import '../engine/cottage.js';
 import '../engine/brick.js';
 import '../engine/sling.js';
 import '../engine/balloons.js';
@@ -177,6 +178,7 @@ const CONTENT = {
   dodge: { slug: 'zipla-ve-egil', category: 'beden', color: '#0c94a6' },
   fight: { slug: 'yumruk-ve-tekme', category: 'beden', color: '#2a1f4a' },
   pose: { slug: 'poz-ver', category: 'beden', color: '#b14bff' },
+  cottage: { slug: 'robotun-evi', category: 'hizli', color: '#c8482f' },
   orchard: { slug: 'robotun-bahcesi', category: 'hizli', color: '#4a8f2a' },
   glimmer: { slug: 'isik-dostlari', category: 'hizli', color: '#5a4fc8' },
   beacon: { slug: 'fener-adasi', category: 'hizli', color: '#1f8fc4' },

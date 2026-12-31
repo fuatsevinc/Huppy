@@ -8,7 +8,8 @@ import { Nursery } from './shield3d.js';
 import { Maskot, POSES, TALL as HIGH, stride } from './maskot3d.js';
 import { CROPS } from './orchard.js';
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v)), mix = (a, b, t) => a + (b - a) * t, soft = k => k * k * (3 - 2 * k), TAU = Math.PI * 2, hash = n => { const v = Math.sin(n * 127.1 + 11.7) * 43758.5453; return v - Math.floor(v); }, spring = u => u >= 1 ? 1 : 1 - Math.exp(-6 * u) * Math.cos(u * 11);
-const MAN = 1.7, SOIL = .24, GUEST = ['#ff7a62', '#ffb52e', '#5fc46a', '#4f8ff0', '#ff7fb6'];
+export const GUEST = ['#ff7a62', '#ffb52e', '#5fc46a', '#4f8ff0', '#ff7fb6'];
+const MAN = 1.7, SOIL = .24;
 // Tarhtaki bitkilerin yeri ve her bitkide sebzelerin durduğu nokta: [x, y, z, boy, yatma].
 const ROWS = [[-.48, -.34], [0, -.34], [.48, -.34], [-.48, .30], [0, .30], [.48, .30]], TWO = [[-.36, 0], [.36, 0]], FOUR = [[-.38, -.30], [.38, -.30], [-.38, .32], [.38, .32]];
 const BED = [{ at: ROWS, s: 1, fruit: [[0, .0, 0, 1.15, 0]] }, { at: TWO, s: 1, fruit: [[-.20, .30, .18, .95, 0], [.17, .44, .20, .9, 0], [.02, .62, .13, .85, 0], [-.06, .16, .28, .85, 0]] }, { at: [[-.46, -.05], [0, .12], [.46, -.05]], s: 1, fruit: [[.12, .52, .10, .95, -.35], [-.12, .72, .08, .85, .35]] }, { at: TWO, s: 1, fruit: [[-.20, .34, .20, .95, .12], [.18, .40, .20, 1, -.12], [.0, .54, .16, .85, 0]] }, { at: FOUR, s: 1, fruit: [[-.16, .10, .17, 1.0, .5], [.16, .09, .16, 1.05, -.5], [.02, .14, .22, .95, 0]] }, { at: [[0, .02]], s: 1, fruit: [[0, .0, .05, 1.35, 0]] }];
@@ -78,11 +79,11 @@ float fb(vec2 p){ return ns(p)*.5+ns(p*2.3+7.)*.3+ns(p*5.1+3.)*.2; }\n` + s.frag
     this.part('tane', 24, t => t('#f4d38a', new SphereGeometry(.028, 7, 5).scale(1, 1.5, .7), 0, 0, 0));
   }
   // Bekleyen üç müşteri ve mor robot.
-  folk3() {
-    const make = size => { const m = new Maskot(); m.root.traverse(o => { if (o.isMesh && o !== m.bot.visor && !o.geometry.groups.length) o.geometry = thin(o.geometry, .16 / (o.getWorldScale(this.v1).x || 1)); }); m.root.scale.setScalar(MAN * size / HIGH); m.root.visible = false; this.s.add(m.root);
+  folk3(n = 3, cell = .16) {
+    const make = size => { const m = new Maskot(); m.root.traverse(o => { if (o.isMesh && o !== m.bot.visor && !o.geometry.groups.length) o.geometry = thin(o.geometry, cell / (o.getWorldScale(this.v1).x || 1)); }); m.root.scale.setScalar(MAN * size / HIGH); m.root.visible = false; this.s.add(m.root);
       // Şapka ve atkı kendi rengindedir; robotları yukarıdan da ayırt ettirir.
       const L = {}, look = m.dress3 = new MeshStandardMaterial({ color: '#7a3ff0', roughness: .7, side: DoubleSide }), hat = new Group(); this.put(L, 'bez', new LatheGeometry([[.001, 1.25], [.6, 1.22], [1.05, 1.0], [1.32, .5], [1.42, .02], [2.15, -.12], [2.2, -.05], [1.45, .1]].map(q => new Vector2(...q)), 32), 0, 0, 0); this.put(L, 'kusak', new TorusGeometry(1.42, .13, 8, 36).rotateX(Math.PI / 2), 0, .18, 0); this.join(L, { bez: look, kusak: this.mats3.beyaz }, hat); hat.position.set(0, 1.95, -.55); hat.rotation.x = -.34; m.neck.add(hat); const K = {}, scarf = new Group(); this.put(K, 'bez', new TorusGeometry(1.0, .34, 10, 32).rotateX(Math.PI / 2), 0, -.42, .1); this.put(K, 'bez', new CapsuleGeometry(.3, 1.0, 5, 12), .5, -1.2, 1.05, -.12, 0, .16); this.join(K, { bez: look }, scarf); m.neck.add(scarf); return m; };
-    this.guests3 = [0, 1, 2].map(() => make(.94)); this.foe3 = make(.95); this.foe3.bot.M.teal.color.set('#8a3ff0');
+    this.guests3 = Array.from({ length: n }, () => make(.94)); this.foe3 = make(.95); this.foe3.bot.M.teal.color.set('#8a3ff0');
   }
 
   // Kamera: bütün bahçe göstergelerin ve kayıt düğmesinin dışında kalan yere sığar.
