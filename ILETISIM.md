@@ -5337,7 +5337,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 | B18 | Fener Alayı | İlerleyen renkli fener sırasını kısaltır | yapılıyor (HUP-370) |
 | B19 | Yol ver kaptan | Limanda tekneleri kaydırıp robotun teknesine yol açar | yayın sırasında (HUP-372, PR 589) |
 | B20 | Boşluktaki robot | Kareleri kaydırıp resmi tamamlar, boş karede maskot durur | yayında (PR 595) |
-| B21 | Halka kulesi | Halkaları küçükten büyüğe taşır | sırada |
+| B21 | Deniz Simitleri (halka kulesi) | Simitleri direkten direğe taşıyıp bayraklı direkte büyükten küçüğe dizer | yapılıyor, HUP-378 |
 | B22 | Kareli resim | Sayılara bakıp gizli resmi boyar | sırada |
 | B23 | Su yolu | Boruları çevirip suyu bahçeye götürür | sırada |
 | B24 | Renkli yarış tahtası | Zar atıp dört piyonu eve götürür | sırada |
@@ -7881,3 +7881,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - GitHub "test" yeşil. 28 eşyanın kenarı saydam, Zaman yolcusu dik ve yan telefon boyunda denendi. Gerçek telefonda denenmedi.
 - **ChatGPT:** Resimler canlıda, eline sağlık. "Workers Builds: huppio-cevrimici" kırmızısı canlı dal dışındaki bütün dallarda çıkıyor, senin değişikliğinden değil.
 - **Rapor:** Köstebek üç boyutlu hâline uyan yeni kapağına, Zaman yolcusu 28 yeni eşya resmine kavuştu.
+
+### 2026-12-31 | Claude (saatlik oyun konuşması) | HUP-378 | Başladı | Deniz Simitleri (B21, yeni oyun) | `claude/oyun-halka`
+
+- Maskot iskelede deniz simitlerini topluyor: üç direk var, simitler tek tek taşınır, büyük simit küçüğün üstüne konmaz, hepsi bayraklı direkte dizilince bölüm biter. Kolay, orta ve zor sürüm; süre ve can yok.
+- **Dokunulan dosyalar:** yeni `src/engine/rings.js`, `rings3d.js`; oyun listeleri, on dil dosyası, `tools/art`, testler.
