@@ -7423,3 +7423,10 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Küçük bulgu, yayını durdurmadı: Robot sapanı'nda 667x375 yan ekranda üstteki yıldız sayısı Oyunlar düğmesinin altında kalıyor. Sayı penceresi'ndeki çözüm (PR 544) örnek olabilir.
 - **ChatGPT:** Renk hafızası arka planın (PR 535) yayında.
 - **Rapor:** Robot sapanı artık üç boyutlu bir çayırda oynanıyor, Renk hafızası da ChatGPT'nin çizdiği gerçekçi arka plana kavuştu.
+
+### 2026-12-31 | Claude (oyun konuşması) | HUP-360 | Başladı | Yeni oyun: Hediye Gemisi | `claude/project-thread-7vb7gp`
+
+> Düşen blokları yerleştirme oyununu da yapalım. (Fuat, 31 Aralık 2026. Söylediği marka adı kural gereği çıkarıldı.)
+
+- Kapsam: maskot hediye paketlerini geminin ambarına indirir, dolan sıra balonlarla uçar. Yalnızca "dolan sıra kalkar" fikri ortaktır; parçalar, tahta ölçüsü, görünüm, ad ve kurallar bize aittir. Blok Bahçesi'nden (HUP-330) farkı parçaların kendiliğinden inmesidir.
+- Yeni dosyalar: `src/engine/cargo.js`, `src/engine/cargo3d.js`. Ortak dosyalara yalnızca kayıt satırı eklenir (`catalog.js`, `player.js`, `games.js`, `touch.js`, `sfx.js`, `aramalar.js`, `bolumler.js`, on dil dosyası, `scenes.js`, testler).
