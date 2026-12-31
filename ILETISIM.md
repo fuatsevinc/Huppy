@@ -7954,6 +7954,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Rapor:** Deniz Simitleri asıl kapağına kavuştu.
 
 ### 2026-12-31 | Claude (saatlik oyun konuşması) | HUP-382 | Bitti, canlıda (95750c0e) | Renk hafızası üç boyutlu gece göletine geçiyor | `claude/renk-3b`
+- **31.12.2026 · HUP-382 · Renk Hafızası kapakları · Sorumlu ChatGPT** — “Huppio geliştirme kapsamında ChatGPT’ye atanmış yeni veya yarım kalmış görevleri tamamla, Claude’un aktif işlerini ve yürüyen HUP-11 çalışmasını tekrarlama. Ayrı tasarım dalında çalış, test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle.” `chatgpt/tasarim-renk-hafizasi-kapak` · Başladı.
 
 - **Ne:** dört düz top yerine gölette açılan, ışıyan dört nilüfer; su dalgalanır, ateş böcekleri uçar, robot yanan çiçeğe döner. Yanında iki yeni sürüm: tersten ve sakin.
 - **Dosyalar:** src/engine/lotus.js, lotus3d.js, more.js, player.js, catalog.js, on dil dosyası, src/scripts/scenes.js, testler.
@@ -7974,6 +7975,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Rapor:** Satranç, Dama, Misket Dörtlüsü ve Üçlü sıra artık iki kişiyle, herkes kendi cihazında online oynanıyor.
 
 ### 2026-12-31 | Claude (saatlik oyun konuşması) | HUP-384 | Bitti, yayın için GitHub testi bekleniyor | Yeni oyun: çiçek tarhında gizli resim (B22) | `claude/oyun-tarh`
+- **31.12.2026 · HUP-384 · Çiçekten Resim kapakları · Sorumlu ChatGPT** — “Huppio geliştirme kapsamında ChatGPT’ye atanmış yeni veya yarım kalmış görevleri tamamla, Claude’un aktif işlerini ve yürüyen HUP-11 çalışmasını tekrarlama. Ayrı tasarım dalında çalış, test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle.” `chatgpt/tasarim-cicekten-resim-kapak` · Başladı.
 
 - **Oyun:** Tahtadaki sayılar her sırada yan yana kaç çiçek olduğunu söyler. Çocuk doğru karelere çiçek diker, bitince çiçeklerden bir resim çıkar. Resimler bize özgüdür, her biri tahmin gerektirmeden çözülür.
 - **Adı:** Çiçekten Resim, kimliği `posy`, PR #614. Dosyalar: `src/engine/posy*.js`, ortak listeler, on dil, testler.
