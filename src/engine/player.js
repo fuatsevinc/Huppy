@@ -185,7 +185,7 @@ import { T, fill, nameOf, howOf, versionName } from '../i18n/oyun.js';
 import { ROOT, pageUrl } from '../scripts/root.js';
 import { adBetweenGames } from '../scripts/ads.js';
 import { moveFocus } from '../scripts/spatial.js';
-import { counter } from '../scripts/sayac.js'; import { live as ranked } from '../scripts/rekor.js'; import { Board, line } from '../scripts/tablo.js'; import { versionId } from '../data/rekor.js'; import { memory } from '../scripts/hatirla.js'; import { players } from '../scripts/oyuncu.js'; import { STARS } from '../data/hedefler.js'; import { carry } from '../scripts/kaynak.js';
+import { counter } from '../scripts/sayac.js'; import { live as ranked } from '../scripts/rekor.js'; import { Board, line } from '../scripts/tablo.js'; import { versionId, CLOSED } from '../data/rekor.js'; import { memory } from '../scripts/hatirla.js'; import { players } from '../scripts/oyuncu.js'; import { STARS } from '../data/hedefler.js'; import { carry } from '../scripts/kaynak.js';
 
 const $ = id => document.getElementById(id), clamp = (v, a, b) => Math.min(b, Math.max(a, v)), dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
 const video = $('src'), out = $('out'), hud = $('hud'), ox = out.getContext('2d', { alpha: false }), hx = hud.getContext('2d');
@@ -460,7 +460,7 @@ function showWin(r) {
 const slugOf = id => shell.dataset.slugs.split(' ').find(s => s.startsWith(id + ':')).split(':')[1], ranks = ranked ? new Board($('siralama').querySelector('.rekor'), () => ({ name: nameOf(mode), slug: slugOf(mode) })) : null;
 function noRank() { if (ranks) ranks.turn++; $('siram').textContent = ''; $('siralar').hidden = true; closeRanks(); }
 async function rankTurn() {
-  if (!ranks || game.mode?.id === 'arena') return; const d = await ranks.show({ oyun: game.id, surum: versionId(game.kind, game.mode), dokunma: game.touch ? 1 : 0, puan: game.score }); if (!d) return;
+  if (!ranks || game.mode?.id === 'arena' || CLOSED.includes(game.id)) return; const d = await ranks.show({ oyun: game.id, surum: versionId(game.kind, game.mode), dokunma: game.touch ? 1 : 0, puan: game.score }); if (!d) return;
   $('siram').textContent = line(d); $('siralar').hidden = false;
 }
 function closeRanks() { if ($('siralama').hidden) return; $('siralama').hidden = true; if (tv) $('siralar').focus(); }

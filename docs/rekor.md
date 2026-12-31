@@ -12,7 +12,7 @@ Puanı olan her oyunun tüm zamanlar tablosu vardır: dünya, ülke ve şehir. O
 | Yönetici sayfası (`/istatistik/rekorlar`) | `functions/istatistik/rekorlar.js`, `src/server/rekorlar.js` |
 | Yazılar, gizlilik ve çerez metinleri, on dilde | `src/i18n/rekorlar.js` |
 
-- **Ayrı tablolar:** her sürümün ve kamerasız oynamanın tablosu ayrıdır, çünkü puanları karşılaştırılamaz. Cihazdaki rekor da böyle ayrılır (`Game.key`). Yıldız eşiği olmayan oyunun (çalgılar, boyama) tablosu yoktur. Çevrimiçi alan (`arena`) alınmaz.
+- **Ayrı tablolar:** her sürümün ve kamerasız oynamanın tablosu ayrıdır, çünkü puanları karşılaştırılamaz. Cihazdaki rekor da böyle ayrılır (`Game.key`). Yıldız eşiği olmayan oyunun (çalgılar, boyama) tablosu yoktur. Çevrimiçi alan (`arena`) alınmaz. Huppio IQ Test'in tablosu yoktur (`CLOSED`): sürümleri yaş grubudur, puanla birlikte çocuğun yaşı da saklanırdı.
 - **Yeni oyun:** ek iş yoktur, yıldız eşiği yazılan her sürümün tablosu kendiliğinden açılır.
 - **Katılmayan oyuncu:** puanı yalnızca sırasını hesaplamak için gönderilir, saklanmaz.
 - **Katılan oyuncu:** çarpma sorusu cevaplanınca cihazda rastgele bir numara oluşur. Her sürüm için tek satır saklanır: en iyi puan, hazır ad (“Tilki 482”), ülke, şehir, gün ve numaranın özeti. IP adresi, gerçek ad ve saat yazılmaz.

@@ -1,6 +1,6 @@
 // Rekor tablosu: kurallar, sıralama, silme, yönetici sayfası, cihazdaki kayıt, çeviriler. Veritabanı yerine Node'un SQLite'ı kullanılır.
 import { test } from 'node:test'; import assert from 'node:assert/strict'; import { readFileSync } from 'node:fs'; import { DatabaseSync } from 'node:sqlite';
-import { CATALOG } from '../src/data/catalog.js'; import { GAMES, Game } from '../src/engine/games.js'; import { STARS } from '../src/data/hedefler.js'; import { FACES, HIGH, LOW, SHOWN, versionId, versions } from '../src/data/rekor.js';
+import { CATALOG } from '../src/data/catalog.js'; import { GAMES, Game } from '../src/engine/games.js'; import { STARS } from '../src/data/hedefler.js'; import { CLOSED, FACES, HIGH, LOW, SHOWN, versionId, versions } from '../src/data/rekor.js';
 import { RECORDS } from '../src/i18n/rekorlar.js'; import { LANGS } from '../src/i18n/ulkeler.js'; import { day } from '../src/server/sayac.js'; import { DAILY, KEEP, place, sweep } from '../src/server/rekor.js';
 import { KEY, Seats, anyone, live } from '../src/scripts/rekor.js'; import { FACES as CARD } from '../src/scripts/oyuncu.js';
 import { onRequestPost as post } from '../functions/api/rekor.js'; import { onRequestGet as desk, onRequestPost as act } from '../functions/istatistik/rekorlar.js';
@@ -48,7 +48,8 @@ test('yönetici sayfası parolasız açılmaz, uydurma puan silinince sıradaki 
 });
 test('veritabanı olmayan deneme adresinde uydurma rakip görünmez', async () => { const s = setup(); delete s.env.DB; const [, d] = await s.send(turn(50, 1)); assert.equal(d.deneme, true); assert.deepEqual(at(d), { dunya: [1, 1], ulke: [1, 1], sehir: [1, 1] }); assert.equal(d.yerler.dunya.liste.length, 1); assert.deepEqual((await s.send(turn(50)))[1].yerler.dunya.liste, []); assert.equal((await s.send({ sil: true, no: id(1) }))[0], 200); });
 test('puanlı her oyunun tablosu vardır, sürüm kimliği cihazdaki rekorla aynıdır, sınır yıldızların çok üstündedir', () => {
-  for (const g of GAMES) { const scored = !!(STARS[g.id] || g.modes?.some(m => m.stars)); assert.equal(Object.keys(KNOWN[g.id].tablo).length > 0, scored, g.id); for (const k of g.kinds || [null]) for (const m of g.modes || [null]) { const v = versionId(k, m), key = Game.key(g.id, k, m, false); assert.equal(!k && !m ? `rekor-${g.id}` : `rekor-${g.id}-${v}`, key); if (m?.stars) assert.ok(KNOWN[g.id].tablo[v] >= m.stars.at(-1) * 30); } }
+  for (const g of GAMES) { const scored = !CLOSED.includes(g.id) && !!(STARS[g.id] || g.modes?.some(m => m.stars)); assert.equal(Object.keys(KNOWN[g.id].tablo).length > 0, scored, g.id); for (const k of g.kinds || [null]) for (const m of g.modes || [null]) { const v = versionId(k, m), key = Game.key(g.id, k, m, false); assert.equal(!k && !m ? `rekor-${g.id}` : `rekor-${g.id}-${v}`, key); if (m?.stars && scored) assert.ok(KNOWN[g.id].tablo[v] >= m.stars.at(-1) * 30); } }
+  assert.deepEqual(KNOWN.iq.tablo, {}, 'yaş grubu sunucuya gitmez');
   assert.deepEqual(versions({ modes: [{ id: 'klasik', stars: [1, 2, 3] }, { id: 'arena', stars: [1, 2, 3] }] }), { klasik: 300 });
 });
 test('cihaz kaydı: katılmadan yazılmaz, kartların yeri ayrıdır, bozuk kayıt oyunu bozmaz', () => {
