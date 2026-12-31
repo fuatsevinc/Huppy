@@ -7430,3 +7430,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - Kapsam: maskot hediye paketlerini geminin ambarına indirir, dolan sıra balonlarla uçar. Yalnızca "dolan sıra kalkar" fikri ortaktır; parçalar, tahta ölçüsü, görünüm, ad ve kurallar bize aittir. Blok Bahçesi'nden (HUP-330) farkı parçaların kendiliğinden inmesidir.
 - Yeni dosyalar: `src/engine/cargo.js`, `src/engine/cargo3d.js`. Ortak dosyalara yalnızca kayıt satırı eklenir (`catalog.js`, `player.js`, `games.js`, `touch.js`, `sfx.js`, `aramalar.js`, `bolumler.js`, on dil dosyası, `scenes.js`, testler).
+
+### 2026-12-31 | Claude | HUP-360 | Başladı | Huppio IQ Test
+
+- **Fuat'ın komutu (31 Aralık 2026):** "Bir IQ testi hazırla 5 yaşa kadar 5-7 ve 7-10 yaş arası ve 10 ve üzeri için" · "Huppio IQ Test diye geçsin"
+- Sorumlu Claude, dal `claude/project-thread-jhxff3`. Yeni dosyalar: `src/engine/iq.js`, `src/engine/iq3d.js`; ayrıca oyun listeleri, on dil, kart ve kapak.
+- Kararlar: sorular özgün ve yazısız, her oynayışta yeniden kurulur. Ölçekleri belirlenmemiş bir testten IQ sayısı çıkmaz; sonuçta doğru sayısı ve güçlü yönler görünür. Cevaplar cihazda kalır.
