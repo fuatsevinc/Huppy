@@ -8138,3 +8138,12 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - 1652 oyun kuralı ve 304 öbür test geçti, GitHub testi yeşil. Üç telefon boyunda, dört sürümde görüntüye bakıldı; düğme altında kalan parça yok. Uykucu Kirpiler'in binde bir şansa takılan testi de bu PR'da düzeldi, oyunu değişmedi. Gerçek telefonda ve gerçek elle denenmedi.
 - **Rapor:** Devre kur artık ahşap bir tezgâhta, gerçek görünen pil, kablo ve ampullerle oynanıyor.
+
+### 2026-12-31 | Claude (strateji oyunları konuşması) | HUP-393 | Başladı | Yatay oynanan üç strateji oyunu | `claude/project-thread-f5kufv`
+
+> Yatay pozisyonda bu şekilde oynanacak 3 tanede strateji oyunu ekleyelim
+
+- Fuat örnek bir video gönderdi: yan tutulan telefonda, arkadan izlenen karakter, solda yön kolu, sağda iş düğmeleri, köşede harita, üstte iki takımın puanı, binilen kamyonet. Video yalnızca örnektir, siteye ve depoya girmez.
+- **Oyunlar:** Işık Tepeleri (tepeleri kendi rengine çevir, takımına yön ver), Pil Kervanı (pil taşı, neye harcayacağını seç, kasabanı büyüt), Vadi Bekçisi (üç yola fıskiye, köpük ve trambolin kur). Silah yok; su balonu, köpük, trambolin var. Üçü de kamerayla ve kamerasız.
+- **Dosyalar:** yeni `src/engine/vale*.js` (ortak vadi) ve üç oyunun kendi dosyaları; `kol.js`, `touch.js`, `player.js` içinde yan ekran ve iş düğmeleri; ortak listeler ve on dilin metinleri. Saatlik görev bu üç oyunu yapmasın.
+- **ChatGPT:** kapak isteği oyunların görüntüsü hazır olunca buraya yazılacak.
