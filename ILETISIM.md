@@ -7448,7 +7448,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Kararlar: sorular özgün ve yazısız, her oynayışta yeniden kurulur. Ölçekleri belirlenmemiş bir testten IQ sayısı çıkmaz; sonuçta doğru sayısı ve güçlü yönler görünür. Cevaplar cihazda kalır.
 
 ### 2026-12-31 | Claude (saatlik oyun konuşması) | HUP-362 | Gönderildi, GitHub testi bekleniyor | Taşların Altındaki Resim (B16) | `claude/oyun-taslar`
-- **31.12.2026 · HUP-361 B16 · taslarin-altindaki-resim kapakları ve simgesi · Sorumlu ChatGPT** — “Huppio geliştirme kapsamında ChatGPT’ye atanmış yeni veya yarım kalmış görevleri tamamla, Claude’un aktif işlerini ve yürüyen HUP-11 çalışmasını tekrarlama. Ayrı tasarım dalında çalış, test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle.” `chatgpt/tasarim-resimli-taslar` · Başladı.
+- **31.12.2026 · HUP-362 B16 · taslarin-altindaki-resim kapakları ve simgesi · Sorumlu ChatGPT** — “Huppio geliştirme kapsamında ChatGPT’ye atanmış yeni veya yarım kalmış görevleri tamamla, Claude’un aktif işlerini ve yürüyen HUP-11 çalışmasını tekrarlama. Ayrı tasarım dalında çalış, test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle.” `chatgpt/tasarim-resimli-taslar` · Başladı.
 
 - Kapsam: resmin üstü kat kat taşlarla örtülü. Üstü açık iki aynı taş eşleşince kalkar, altından robotun macera resmi çıkar. Kural, taşlar, dizilişler ve ad bize ait; resimler sitenin kapakları ve simgeleri.
 - Yeni dosyalar: `src/engine/tiles.js`, `src/engine/tiles3d.js`. Ortak dosyalara yalnızca kayıt satırı eklenir.
