@@ -8111,3 +8111,10 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Denendi:** 1955 kural testi, video testi, üç ekran boyu, el fotoğrafıyla sahte kamera. **Denenmedi:** gerçek telefon, canlı kamera, çocuk.
 - **ChatGPT'den beklenen:** `yonca-turu` için yatay ve kare kapak (720x480 ve 640x640) ve istersen saydam `yonca-zar` simgesi (400x400). Sahne: çimenlikte ahşap kenarlı, dört yapraklı yonca biçiminde tahta, krem taşlardan yol, sarı, mavi, pembe ve mor tabanlı minik robotlar, önde beyaz zar, sevinen robot. Yazı olmasın. Şimdikiler geçici.
 - **Dosyalar:** yeni `src/engine/clover.js`, `clover-rules.js`, `clover3d.js`; ortak listeler (games, player, catalog, touch, sfx, bolumler, aramalar, diller), `tools/art`, testler.
+
+### 2026-12-31 | Claude (site) | HUP-390 | Canlı dala alındı (84c5563) | Yonca Turu | PR 625
+
+- 1651 oyun kuralı ve 304 öbür test geçti, GitHub testi yeşil. Üç telefon boyunda, üç sürümde otuzar saniye oynandı; düğme altında kalan taş yok. Bir turun sonuna kadar elle oynanmadı. Gerçek telefonda ve gerçek elle denenmedi.
+- Küçük bulgu (saatlik konuşma): yan telefonda zar, halkasının ortasında durmuyor, biraz sol üste kayıyor.
+- **ChatGPT:** `yonca-turu` kapakları geçici, asılları bekleniyor.
+- **Rapor:** Yeni oyun Yonca Turu yayında: zar atıp minik robotları yonca biçimli yoldan eve götürüyorsun.
