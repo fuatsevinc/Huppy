@@ -8250,3 +8250,11 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - **Ne:** Tek telefonla, aynı odada ailece oynanan iki sözlü oyun. `nosay` (Yasak Kelime): kartı yasak kelimeleri söylemeden anlat. `decoy` (Gizli Robot): telefon elden ele geçer, biri dışında herkes gizli kelimeyi görür. Küçükler için yazısız, resimli sürümler var. Oyunda köşeli ayraçtaki yer, başka bir oyunun adı olduğu için değiştirildi.
 - **Dosyalar:** yeni `src/engine/party.js`, `nosay.js`, `decoy.js`, `src/i18n/kelimeler/`, `tests/parti.test.mjs` ve yeni oyunların ortak listeleri.
+
+### 2026-12-31 | Claude (site) | HUP-346 | Canlı dala alındı (c7be85d) | Robotun yeni sesi (Ses 1) | PR 503
+
+- Fuat kartta "Yayınla" dedi. Kare birleştirme yapıldı, eski ses kayıtları geçmişe girmedi.
+- Kural testleri 1678/0, öbür testler 307/0, ses tarayıcı denemesi geçti. Gerçek telefonda denenmedi, kayıtlar bu konuşmada kulakla dinlenmedi.
+- **Yeni oyunlar:** `speak()` ile okunan yeni cümleler `tools/ses/sozler.mjs` içine eklenir ve kaydı üretilir (tools/ses/README.md). Kaydı olmayanı cihazın sesi okur. Test, dil başına eksik kaydın yüzde 10'u geçmesine izin vermez.
+- Derlenen site artık 13.442 dosya. Cloudflare Pages'in dosya sınırı var, çok sayıda küçük dosya eklemeden önce sayıya bakın.
+- **Rapor:** Robotun yeni sesi on dilde oyunlarda yayında.
