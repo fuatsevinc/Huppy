@@ -36,6 +36,7 @@ import { FOUR, lines as fourLines, open as fourOpen, robotDrop, rowOf as fourRow
 import { FULL as SUDOKU_FULL, SUDOKU, FIRST as SUDOKU_FIRST, AGAIN as SUDOKU_AGAIN, clash as sudokuClash, fits as sudokuFits, groups as sudokuGroups, next as sudokuNext, puzzle as sudokuPuzzle, solve as sudokuSolve } from '../src/engine/sudoku.js';
 import { BLOCKS, PIECES, allFit, best as bestBlock, deal as dealBlocks, fullLines, garden as blockGarden, linesOf, places as blockPlaces, reward as blockReward, worth as blockWorth } from '../src/engine/blocks.js';
 import * as Kule from '../src/engine/tower.js';
+import * as Gemi from '../src/engine/cargo.js';
 import * as Kap from '../src/engine/merge.js';
 import * as Tup from '../src/engine/pour.js';
 import * as Vine from '../src/engine/vines.js';
@@ -6889,6 +6890,62 @@ test('vadide bisiklet: engel can götürür, sakin yolda yalnızca yavaşlatır;
 test('vadide bisiklet: her sırada geçilecek boş bir şerit vardır, yollar sırayla değişir', () => {
   for (let s = 1; s < 40; s++) seeded(s * 7919, () => { const g = new Game('bike', 1280, 720, null, { touch: true, mode: 'vadi' }), Q = g.bikeStart(); for (let k = 0; k < 40; k++) { Q.s = k * 100; g.bikeGrow(Q, Bike.RULES.vadi); const rows = new Map(); for (const o of Q.things) if (o.no >= 0) rows.set(o.no, [...rows.get(o.no) || [], o]); for (const r of rows.values()) { assert.ok(r.length < 3); const open = Bike.LANES.filter(x => r.every(o => Math.abs(o.x - x) > 1.6)); assert.ok(open.length); assert.ok(Q.cells.some(c => Math.abs(c.s - r[0].s) < 9 && open.includes(c.x)) || r[0].s < Q.s + 3); } } });
   const seen = new Set(); for (let i = 0; i < 3; i++) seen.add(new Game('bike', 1280, 720, null, { touch: true, mode: 'sure' }).bikeStart().place); assert.equal(seen.size, 3); assert.equal(new Game('bike', 1280, 720, null, { touch: true, mode: 'koy' }).bikeStart().place, 'koy');
+});
+
+// --- Hediye Gemisi ---
+// Yapay oyuncu: her paket için iyi bir yer seçer, orada bırakır; slip, yanlış sütuna bırakma payıdır. slow: hızlandırmadan bekler.
+const cargoBot = (mode, by = 'tuş', { W = 1280, H = 720, slip = 0, slow = false, secs = 900, stop = () => false, reload } = {}) => {
+  const g = new Game('cargo', W, H, null, { touch: by !== 'el', mode }), t = new Touch(), hand = { id: 1, hs: 90 }, R = Gemi.RULES[mode]; g.wait = 0; g.met = true; let turn = null, aim = null, n = 0, fist = 0, down = null, y = H * .45, x = W / 2, wait = 0;
+  for (let i = 0; i < secs * 60 && !g.over && !stop(g); i++) {
+    const Q = g.cargo_, p = Q?.p; let act = '';
+    if (p && p !== turn) { turn = p; n = 0; wait = 0; aim = Gemi.plan(Q.B, R.w, R.h, p.k); if (Math.random() < slip) aim.c = Math.max(0, Math.min(R.w - Gemi.PARCELS[p.k][aim.r].w, aim.c + (Math.random() < .5 ? -1 : 1))); }
+    if (p && Q.phase === 'in') { const lap = by === 'tuş' ? Math.abs(Math.round(Q.want) - aim.c) : Math.abs(p.x - aim.c); wait = lap || p.x !== aim.c ? 0 : wait + 1; if (Q.fast) act = ''; else if (p.r !== aim.r && n < 8) act = 'dön'; else if (lap) act = 'git'; else if (!slow && wait > 6) act = 'in'; }
+    if (by === 'tuş') { t.key('ArrowUp', false, g); t.key('ArrowLeft', false, g); t.key('ArrowRight', false, g); t.key('ArrowDown', act === 'in' || !!Q?.fast, g); if (i % 2) { if (act === 'dön') { t.key('ArrowUp', true, g); n++; } if (act === 'git') t.key(aim.c > Math.round(Q.want) ? 'ArrowRight' : 'ArrowLeft', true, g); } }
+    else if (by === 'dokun') {
+      if (down) { down.f++; if (down.kind === 'tap' && down.f > 2) { t.release(1); down = null; } else if (down.kind === 'git') { if (act !== 'git') { t.release(1); down = null; } else { const s = g.cargoPlace().s; down.x += Math.sign(aim.c - p.x) * s * .34; t.move(1, down.x, down.y); } } else if (down?.kind === 'in') { down.y += H * .03; t.move(1, down.x, down.y); if (down.f > 8) { t.release(1); down = null; } } }
+      else if (act && i % 4 === 0) { const kind = act === 'dön' ? 'tap' : act; down = { kind, f: 0, x: W / 2, y: H * .4 }; t.press(1, down.x, down.y); if (act === 'dön') n++; }
+    } else {
+      const b = p && Gemi.PARCELS[p.k][p.r], span = Math.min(W, H * 1.2) * .6; if (p) x = W / 2 + ((aim.c + b.w / 2) / R.w - .5) * span; if (act === 'dön' && fist < -14) { fist = 8; n++; } fist--; y += ((act === 'in' || Q?.fast ? H * .45 + Math.min(W, H) * .24 : H * .45) - y) * .3; const f = fist > 0 ? 0 : 1, l = handUp([f, f, f, f, f], x, y, 90); g.update(1 / 60, [Object.assign(hand, { l, c: { x, y } })]); continue;
+    }
+    g.update(1 / 60, t.hands(g, 1 / 60));
+  }
+  return g;
+};
+const cargoAt = (mode, rows, k = 0) => { const g = new Game('cargo', 1280, 720, null, { touch: true, mode }), R = Gemi.RULES[mode]; g.wait = 0; g.met = true; g.update(1 / 60, []); const Q = g.cargo_; let id = 1e6; const own = {}; [...rows].reverse().forEach((s, r) => [...s].forEach((v, c) => { if (v !== '.') Q.B[r * R.w + c] = { id: v === 'x' ? ++id : own[v] ||= ++id, k: 0, pil: false, key: true, age: 1, dy: 0 }; })); Object.assign(Q.p, { k, r: 0, pil: -1 }); return { g, Q, R, map: () => { const out = []; for (let r = 0; r < rows.length; r++) out.unshift(Array.from({ length: R.w }, (_, c) => Q.B[r * R.w + c] ? '#' : '.').join('')); return out; } }; };
+const cargoTill = (g, f, secs = 12) => { for (let i = 0; i < secs * 60 && !f(g.cargo_); i++) g.update(1 / 60, []); assert.ok(f(g.cargo_), 'beklenen an gelmedi'); };
+test('hediye gemisi: paketler dört duruşta aynı gözleri kaplar, dönüşte ambardan taşmaz', () => {
+  assert.equal(Gemi.PARCELS.length, Gemi.PAPER.length); for (const P of Gemi.PARCELS) { assert.equal(P.length, 4); for (const p of P) { assert.equal(p.cells.length, P[0].cells.length); assert.equal(new Set(p.cells.map(String)).size, p.cells.length); assert.ok(p.cells.every(([x, y]) => x >= 0 && y >= 0 && x < p.w && y < p.h)); assert.ok(p.w <= 3 && p.h <= 3); } }
+  for (const mode of Object.keys(Gemi.RULES)) for (let k = 0; k < Gemi.PARCELS.length; k++) for (const side of [-1, 1]) { const { g, Q, R } = cargoAt(mode, ['.'.repeat(Gemi.RULES[mode].w)], k); for (let i = 0; i < 240 && Q.p?.k === k; i++) { g.cargoPad = { step: side, turn: i % 9 ? 0 : 1 }; g.update(1 / 60, []); if (Q.p) for (const [x, y] of g.cargoShape().cells) assert.ok(Q.p.x + x >= 0 && Q.p.x + x < R.w && Q.p.y + y > -1e-6, `${mode} ${k}`); } }
+});
+test('hediye gemisi: dolan sıra uçar, dayanağı kalmayan paket düşer ve zincir kurar', () => {
+  // Alttaki sıra dolunca üstteki tek paket iner, altındaki boşluğu doldurup ikinci sırayı tamamlar.
+  const a = cargoAt('minik', ['x....', 'xxxx.'], 0); a.g.cargoPad = {}; a.Q.p.x = a.Q.sx = a.Q.want = 4; a.g.cargoPad.drop = 1; cargoTill(a.g, Q => Q.rows === 1); cargoTill(a.g, Q => Q.p); assert.deepEqual(a.map(), ['.....', '#....']); assert.equal(a.g.score, Gemi.worth(1));
+  const b = cargoAt('minik', ['x....', 'x.xxx', '.xxxx'], 0); b.Q.p.x = b.Q.sx = b.Q.want = 1; b.g.cargoPad = { drop: 1 }; cargoTill(b.g, Q => Q.rows === 2); assert.equal(b.g.score, Gemi.worth(1) + Gemi.worth(1, 1)); assert.deepEqual(b.map(), ['.....', '.....', '.....']);
+  const B = Array(5 * 6).fill(null), put = (c, r, id) => { B[r * 5 + c] = { id, dy: 0 }; }; put(0, 1, 1); put(0, 2, 1); put(1, 2, 1); put(1, 0, 2); put(4, 4, 3); assert.ok(Gemi.sink(B, 5)); assert.ok(B[0] && B[5] && B[6]?.id === 1 && B[1].id === 2 && B[3 * 5 + 4].id === 3); while (Gemi.sink(B, 5)); assert.equal(B[4].id, 3); assert.equal(B[4].dy, 4);
+  put(3, 0, 9); put(3, 2, 9); Gemi.split(B, 5); assert.notEqual(B[3].id, B[13].id); assert.equal(B[0].id, B[5].id); assert.equal(B[5].id, B[6].id); assert.deepEqual([1, 2, 3, 4].map(n => Gemi.worth(n)), [5, 15, 30, 50]); assert.ok(Gemi.worth(1, 2) > Gemi.worth(1, 1));
+});
+test('hediye gemisi: basılı kalan aşağı oku yalnızca o paketi hızlandırır', () => {
+  const g = new Game('cargo', 1280, 720, null, { touch: true, mode: 'klasik' }), t = new Touch(), step = n => { while (n--) g.update(1 / 60, t.hands(g, 1 / 60)); }; g.wait = 0; g.met = true; step(40); const Q = g.cargo_, first = Q.p.id; t.key('ArrowDown', true, g); step(3); assert.ok(Q.fast); step(60); assert.notEqual(Q.p.id, first); assert.ok(!Q.fast); const second = Q.p.id; step(90); assert.equal(Q.p.id, second); t.key('ArrowDown', false, g); step(2); t.key('ArrowDown', true, g); step(2); assert.ok(Q.fast);
+});
+test('hediye gemisi: ambar taşınca can gider, sakin gemilerde robot yer açar ve can gitmez', () => {
+  for (const mode of Object.keys(Gemi.RULES)) seeded(3 * 7919, () => { const g = new Game('cargo', 1280, 720, null, { touch: true, mode }), R = Gemi.RULES[mode]; g.wait = 0; g.met = true; let helps = 0; for (let i = 0; i < 60 * 600 && !g.over && helps < 5; i++) { g.cargoPad = { drop: 1 }; g.update(1 / 60, []); helps = g.cargo_.helps; } if (R.goal) { assert.ok(!g.over && helps === 5, mode); assert.ok(g.score < 40, `${mode} ${g.score}`); } else { assert.ok(g.over); assert.equal(g.lives, 0); assert.ok(g.score < g.stars[0]); } });
+});
+test('hediye gemisi: iyi oyuncu üç yıldız alır, sakin gemiler hedefe varınca biter', () => {
+  for (const s of [3, 5]) { const g = seeded(s * 7919, () => cargoBot('klasik', 'tuş', { secs: 420, stop: g => g.score >= 400 })); assert.ok(g.score >= 400, `klasik ${g.score}`); assert.ok(g.cargo_.port > 2); }
+  for (const mode of ['sakin', 'minik']) for (const s of [2, 4, 6, 8]) { const g = seeded(s * 7919, () => cargoBot(mode, 'dokun', { slip: s % 4 ? .2 : 0, secs: 400 })); assert.ok(g.over, mode); assert.ok(g.cargo_.rows >= Gemi.RULES[mode].goal); assert.ok(g.score >= g.stars[1] * .9, `${mode} ${g.score}`); }
+});
+test('hediye gemisi: el, parmak ve tuşlarla iki yönde de oynanır', () => {
+  let s = 31; for (const by of ['el', 'dokun', 'tuş']) for (const [W, H] of [[1280, 720], [720, 1280]]) for (const mode of Object.keys(Gemi.RULES)) { const g = seeded(s++ * 7919, () => cargoBot(mode, by, { W, H, secs: 45, stop: g => { const p = g.cargo_?.p; if (p) assert.ok([p.x, p.y].every(Number.isFinite)); return false; } })), n = g.cargo_.rows; assert.ok(n >= (mode === 'klasik' ? 6 : 5), `${by} ${W}x${H} ${mode}: ${n} sıra`); assert.ok(g.cargo_.helps < 2, `${by} ${mode}: ${g.cargo_.helps} kez taştı`); }
+});
+test('hediye gemisi: ambar, düğmeler ve sıradaki paket ekranda kalır, birbirini ve kayıt düğmesini örtmez', () => {
+  for (const [W, H] of [[1280, 720], [1280, 640], [720, 1280], [640, 1280], [960, 1280], [1280, 960]]) for (const touch of [true, false]) for (const mode of Object.keys(Gemi.RULES)) {
+    const g = new Game('cargo', W, H, null, { touch, mode }), P = g.cargoPlace(), R = Gemi.RULES[mode], U = g.U, name = `${W}x${H} ${touch} ${mode}`, L = P.x, X = P.x + R.w * P.s, top = P.y - R.h * P.s; assert.ok(L >= 0 && X <= W && P.y <= H && top - 4.2 * P.s >= 0, name); assert.ok(P.s >= 28, `${name}: göz ${P.s}`);
+    assert.equal(P.keys.length, touch ? 2 : 0); for (const k of P.keys) { assert.ok(k.r >= U * .09 && k.x - k.r >= 0 && k.x + k.r <= W && k.y + k.r <= H, name); assert.ok(k.y - k.r > P.y || k.x + k.r < L || k.x - k.r > X, `${name}: düğme ambarda`); assert.ok(Math.hypot(k.x - (W - U * .13), k.y - (H - U * .13)) > k.r + U * .06, `${name}: kayıt`); }
+    const N = P.next; assert.ok(N.x + N.r <= W && (N.x - N.r > X || N.y + N.r < top), `${name}: sıradaki`); if (!touch) assert.ok(P.wide ? X < W / 2 - H * .06 : P.y < H - U * .2, `${name}: kayıt düğmesi`);
+  }
+});
+test('hediye gemisi: on dilde yazılar tamdır', async () => {
+  for (const l of LANGS) { const o = (await import(`../src/i18n/diller/${l}.js`)).default; assert.equal(new Set(o.play.cargoWords).size, 11, l); assert.ok([3, 4].every(i => o.play.cargoWords[i].includes('{n}')), l); assert.deepEqual(Object.keys(o.play.versions.cargo), Object.keys(Gemi.RULES), l); assert.ok(o.play.touch.cargo, l); }
 });
 
 // ---- Taşların Altındaki Resim
