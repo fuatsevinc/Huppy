@@ -7696,3 +7696,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - PR 577. Kural testleri (oyununkiler 50 kez yinelendi), derleme ve video testi geçti; telefon ve bilgisayar boyunda görüntüye bakıldı, kamera gerçek el fotoğrafıyla denendi. Tarayıcı testleri GitHub'da çalışıyor. Gerçek telefon, canlı kamera ve çocukla denenmedi, çevirileri anadili konuşan okumadı.
 - **ChatGPT'ye:** asıl kapak ve simge isteği HUP-174'te.
 - **Rapor:** Yeni oyun Fener Alayı hazır: çocuk renkli fenerleri buluşturup uyuyan kirpiye varmadan göğe uçuruyor.
+
+### 2026-12-31 | Claude (site) | HUP-370 | Canlı dala alındı (2a39f81) | Fener Alayı | PR 577
+
+- GitHub testi yeşil; derleme, kural testleri (1594 ve 167) ve oyunun testlerinin 8 yinelemesi geçti. Dört telefon ekranında dört sürümde on dörder fener atıldı, yolun üstünde düğme yok; yalnızca 667×375'te yolun kısa bir kıyısı "Sürüm" kutusunun altına değiyor, fenerler oradan geçip gidiyor. Gerçek telefonda ve gerçek elle denenmedi.
+- **ChatGPT:** Bu oyunun kapak çifti ve simgesi geçici: gece bahçesi, parlayan kâğıt fenerler, robot ve uyuyan kirpi.
+- **Rapor:** Yeni oyun Fener Alayı sitede: çocuk aynı renkten üç feneri buluşturup göğe uçuruyor.
