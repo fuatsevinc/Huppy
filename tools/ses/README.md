@@ -13,7 +13,7 @@ Tek cümle, örneğin video için: `bash tools/ses/soyle.sh ~/ses --soyle tr "Me
 
 ## Nasıl çalışır
 
-- Ses kimliği `maskot-ses.npy`: robotun ilk yapay sesinden çıkarıldı, gerçek bir kişiye ait değildir. Bütün dillerde aynıdır.
+- Ses kimliği `maskot-ses.npy`: ZONOS3-Mini ile gelen hazır "Leonor" sesi (Apache 2.0). Kaydı kimin okuduğu belirtilmemiş; bu yüzden sesin yapay zekâ ile üretildiği sitede ve videolarda yazar. Bütün dillerde aynıdır. `uret.py` içindeki `TON` sesi 1,1 kat inceltir.
 - Her kayıt Whisper ile geri dinlenir; yazıya uymuyorsa yeniden söyletilir. Uzun duraklar 0,42 saniyeye iner, ses düzeyi eşitlenir.
 - Tek kelimeler kısa bir girişten sonra söyletilip kesilir; model yalnız kelimede bazen söz uydurur.
 - Sesin yapay zekâ ile üretildiği sitede (Sık sorulan sorular) ve videoların sonunda yazar. Bu, lisansın şartıdır.
