@@ -45,7 +45,7 @@ export const coat = (L, w) => w === 0 ? TEAMS[0][0] : L.team && w === 2 ? MATE :
 Object.assign(Game.prototype, {
   cirrusDeal(rnd = this.cirrus_?.rnd || Math.random) {
     const old = this.cirrus_, L = DECKS[this.mode?.id] || DECKS.kolay, stage = (old?.stage ?? -1) + 1, S = deal(L, rnd, L.men === 2 ? stage % 2 : stage % L.men), all = new Map(), P = this.cirrusPlace(L); for (const c of [...S.deck, ...S.pile, ...S.hands.flat()]) all.set(c, { c, x: P.deck.x, y: P.deck.y, k: 1, a: 0, no: 9, seed: rnd() - .5 });
-    this.cirrus_ = { rnd, L, S, all, stage, phase: 'dagit', t: 0, think: 0, idle: 0, word: -1, no: 9, over: null, dwell: 0, press: false, pad: null, joy: 0, sad: 0, taken: null, wins: old?.wins || 0, end: 0, deal: .5 + L.men * L.hand * .07 }; let i = 0; for (let k = 0; k < Math.max(L.hand, L.foe); k++) for (const H of S.hands) if (H[k] !== undefined) all.get(H[k]).wait = .2 + i++ * .07; all.get(S.pile[0]).wait = .3 + i * .07;
+    this.cirrus_ = { rnd, L, S, all, stage, phase: 'dagit', t: 0, think: 0, idle: 0, word: -1, no: 9, over: null, dwell: 0, press: false, pad: null, joy: 0, sad: 0, taken: null, wins: old?.wins || 0, end: 0, deal: .5 + L.men * L.hand * .07 }; let i = 0; for (let k = 0; k < Math.max(L.hand, L.foe); k++) for (const H of S.hands) if (H[k] !== undefined) all.get(H[k]).wait = .2 + i++ * .07; all.get(S.pile[0]).wait = .3 + i * .07; this.cirrusLay(P);   // sahne bu karede çizilir, yeni kartlar yerini şimdiden bilsin
   },
   cirrusPlace(L = this.cirrus_?.L || DECKS.kolay) {
     const { U, W, H } = this, cam = !this.touch, px = pixel(W, H), high = H > W, n = L.men - 1; let w, hand, pile, deck, seats, text, bot, k, pick;
