@@ -87,6 +87,7 @@ export class Lab extends Works {
     });
     for (; lamp < 4; lamp++) { const b = this.bulbs[lamp]; b.g.visible = false; b.on = 0; }
     for (const o of all) { o.visible = o.count > 0; o.instanceMatrix.needsUpdate = true; if (o.instanceColor) o.instanceColor.needsUpdate = true; }
-    this.cheer(joy, sad, tip, t, dt); this.r.render(this.s, this.cam); return this.r.domElement;
+    this.cheer(joy, sad, tip, t, dt); this.lean.position.y += .2 * this.home.k * TALL;   // yatık duran robotun ayakları masaya gömülmesin
+    this.r.render(this.s, this.cam); return this.r.domElement;
   }
 }
