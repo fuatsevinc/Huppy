@@ -90,6 +90,7 @@ import * as Halo from '../src/engine/halo.js';
 import * as Voxel from '../src/engine/voxel.js';
 import * as Beacon from '../src/engine/beacon.js';
 import * as Glimmer from '../src/engine/glimmer.js';
+import * as Orchard from '../src/engine/orchard.js';
 import * as Hoop from '../src/engine/hoops.js';
 import * as Golf from '../src/engine/golf.js';
 import { BIRDS, Land, project } from '../src/engine/flight.js';
@@ -6594,12 +6595,50 @@ test('ışık dostları: sayfa dolunca yeni sayfa açılır, ekran dönünce oyu
   const { g, Q, p } = glimmerNew('klasik'); Q.met = [0, 2, 3, 4, 5]; p.st = 'izle'; p.x = Q.home.x; p.y = Q.home.y; g.update(1 / 60, []); assert.ok(Q.done > 0); assert.equal(g.score, 15); run60(g, 4.2); assert.equal(Q.page, 1); assert.deepEqual(Q.met, []); assert.deepEqual(Glimmer.pageKinds(1), [6, 7, 8, 9, 10, 11]); assert.equal(new Set(Glimmer.pageKinds(2)).size, 6);
   g.glimmer_.met = [7]; const t = g.turned(720, 1280, {}); t.wait = 0; run60(t, 1); assert.deepEqual(t.glimmer_.met, [7]); assert.ok(t.glimmer_.tall); assert.deepEqual(t.glimmer_.home, Glimmer.home(720, 1280));
 });
+// ---- Robotun bahçesi
+// Yapay oyuncu: advise() sıradaki işi söyler; oyuncu o yere dokunur, elini oraya götürür ya da oklarla yürür.
+const orchardBot = (mode, by, { W = 1280, H = 720, secs = 700, lag = .5, stop } = {}) => {
+  const g = new Game('orchard', W, H, null, { touch: by !== 'el', mode }), t = new Touch(), hz = 30; let n = 0, down = false, keys = [], aim = { x: W / 2, y: H / 2 }, job = null; g.wait = 0;
+  for (let i = 0; i < hz * secs && !g.over && !stop?.(g); i++) {
+    const Q = g.orchard_; if (Q && (n -= 1 / hz) <= 0) { n = lag; job = Orchard.advise(Q); const s = Orchard.spots(Q).find(o => o.k === job.k && o.i === job.i), p = g.orchardPoint(s.x, s.y); aim = { x: p.x, y: p.y }; if (by === 'dokun') { if (down) t.release(1); t.press(1, aim.x, aim.y); down = true; } }
+    if (by === 'el') { const l = handUp([0, 1, 0, 0, 0], W / 2, H / 2, 90), dx = aim.x - l[8].x, dy = aim.y - l[8].y; g.update(1 / hz, [{ id: 1, c: { ...aim }, l: l.map(p => ({ ...p, x: p.x + dx, y: p.y + dy })) }]); continue; }
+    if (by === 'tuş' && Q && job) { const m = Q.man, to = Orchard.stand(Q.P, job), lane = Q.P.lanes.reduce((a, b) => Math.abs(b - m.x) < Math.abs(a - m.x) ? b : a), row = Math.abs(m.y - to.y) < .2, tx = row || job.k === 'kasa' ? to.x : lane, side = Math.abs(tx - m.x) > .15, bed = Q.P.beds.find(b => Math.abs(b.y - m.y) < .84), dx = side && !bed || !side && row ? tx - m.x : 0, dy = side ? (bed ? m.y - bed.y || 1 : 0) : row ? 0 : to.y - m.y, want = [dx > .12 ? 'ArrowRight' : dx < -.12 ? 'ArrowLeft' : '', dy > 0 ? 'ArrowDown' : dy < 0 ? 'ArrowUp' : ''].filter(Boolean); for (const k of keys) if (!want.includes(k)) t.key(k, false, g); for (const k of want) if (!keys.includes(k)) t.key(k, true, g); keys = want; }
+    g.update(1 / hz, t.hands(g, 1 / hz));
+  } return g;
+};
+test('robotun bahçesi: dikkatli oyuncu yıldız alır, yerinde duran almaz ama oyun biter', () => {
+  for (const mode of Object.keys(Orchard.RULES)) { let two = 0; const L = [2, 5, 8, 11, 14]; for (const s of L) { const g = seeded(s * 7919, () => orchardBot(mode, 'dokun')); assert.ok(g.over, `${mode} biter`); assert.ok(g.score >= g.stars[0], `${mode} bir yıldız: ${g.score}`); if (g.score >= g.stars[1]) two++; } assert.ok(two >= 3, `${mode} iki yıldız: ${two}`); const g = seeded(3 * 7919, () => { const g = new Game('orchard', 1280, 720, null, { touch: true, mode }); g.wait = 0; for (let i = 0; i < 30 * 240 && !g.over; i++) g.update(1 / 30, []); return g; }); assert.ok(g.over, `${mode} boşta biter`); assert.ok(g.score < g.stars[0], `${mode} boşta ${g.score}`); }
+});
+test('robotun bahçesi: el, dokunma ve tuşla her ekranda oynanır', () => {
+  let s = 8400; for (const by of ['el', 'dokun', 'tuş']) for (const [W, H] of [[1280, 720], [720, 1280], [591, 1280]]) for (const mode of ['klasik', 'sakin']) { const g = seeded(s++ * 7919, () => orchardBot(mode, by, { W, H, secs: 60, stop: g => { const m = g.orchard_?.man; if (m) { assert.ok(Number.isFinite(m.x + m.y)); const p = g.orchardPoint(m.x, m.y); assert.ok(p.x > 0 && p.x < W && p.y > 0 && p.y < H, 'robot ekranda kalır'); } } })); assert.ok(g.score >= 10, `${mode} ${by} ${W}: ${g.score}`); }
+});
+const orchardNew = (mode, W = 1280, H = 720) => { const g = seeded(5 * 7919, () => { const g = new Game('orchard', W, H, null, { touch: true, mode }); g.wait = 0; g.update(1 / 60, []); return g; }), Q = g.orchard_; Q.hold = [999, 999, 999]; Q.guests = [null, null, null]; Q.wait = 999; return { g, Q }; }, orchardGo = (g, k, i, secs) => { g.orchard_.to = { k, i }; run60(g, secs); };
+test('robotun bahçesi: ekilen tohum filizlenir, sulanınca büyür, toplanınca satılır', () => {
+  const { g, Q } = orchardNew('klasik'); orchardGo(g, 'kasa', 1, 3); assert.equal(Q.seed, 1); orchardGo(g, 'tarh', 5, 3); assert.equal(Q.beds[5].k, 1); assert.equal(Q.beds[5].st, 'filiz'); Q.to = null; Q.man.x = -Q.P.edge; run60(g, 4); assert.equal(Q.beds[5].st, 'susuz'); run60(g, 5); assert.equal(Q.beds[5].st, 'susuz', 'susuz filiz bekler'); orchardGo(g, 'tarh', 5, 3); assert.equal(Q.beds[5].st, 'buyur'); run60(g, 4.5); assert.deepEqual(Q.bag, [1]); assert.equal(g.score, 1);
+  Q.guests[0] = { id: 9, i: 0, want: [1], got: [false], st: 'bekle', t: Q.t, left: 1, all: 60 }; orchardGo(g, 'tezgah', 0, 3); assert.deepEqual(Q.bag, []); assert.equal(Q.sold, 1); assert.equal(g.score, 1 + 2 + 3);
+});
+test('robotun bahçesi: oklarla yürüyen robot tarhın köşesinde takılmaz', () => {
+  const { g, Q } = orchardNew('sakin'), t = new Touch(); Q.man.x = 0; Q.man.y = -1.42; t.key('ArrowRight', true, g); for (let i = 0; i < 120; i++) g.update(1 / 60, t.hands(g, 1 / 60)); assert.ok(Q.man.x > Q.P.edge - .2, `x ${Q.man.x}`);
+});
+test('robotun bahçesi: çok bekleyen müşteri gider, can yalnızca Klasik sürümde azalır', () => {
+  for (const [mode, lives] of [['klasik', 2], ['sure', 0], ['sakin', 0]]) { const { g, Q } = orchardNew(mode); Q.guests[1] = { id: 9, i: 1, want: [0], got: [false], st: 'bekle', t: Q.t, left: .01, all: 60 }; run60(g, 1); assert.equal(g.lives, lives, mode); assert.ok(!g.over); assert.equal(Q.guests[1].st, mode === 'sakin' ? 'bekle' : 'git'); }
+});
+test('robotun bahçesi: mor robot olgun sebzeyi kapar, robot yanına varınca kaçar', () => {
+  const foe = near => { const { g, Q } = orchardNew('klasik'), b = Q.P.beds[7], y = b.y + Orchard.STEP / 2; Object.assign(Q.beds[7], { st: 'olgun', k: 2 }); Q.man.x = near ? b.x - 1 : -Q.P.edge; Q.man.y = y; Q.foe = { i: 7, s: 1, x: b.x + .6, y, st: 'gel', t: 0, step: 0, face: 0, grab: 0 }; run60(g, near ? .3 : 2.5); return { g, Q }; };
+  const a = foe(false); assert.equal(a.g.lives, 2); assert.equal(a.Q.beds[7].st, 'bos'); const b = foe(true); assert.equal(b.g.lives, 3); assert.equal(b.g.score, 3); assert.equal(b.Q.beds[7].st, 'olgun'); assert.equal(b.Q.foe.st, 'git');
+  seeded(6 * 7919, () => orchardBot('sakin', 'dokun', { secs: 90, stop: g => { assert.ok(!g.orchard_?.foe); } }));
+});
+test('robotun bahçesi: gün bitince yeni sebze gelir, dolu çanta boşaltılır, ekran dönünce oyun sürer', () => {
+  const { g, Q } = orchardNew('klasik'); Q.sold = Orchard.DAY - 1; Q.bag = [0]; Q.guests[0] = { id: 9, i: 0, want: [0], got: [false], st: 'bekle', t: Q.t, left: .1, all: 60 }; orchardGo(g, 'tezgah', 0, 3); assert.ok(Q.done > 0); assert.equal(g.score, 12); run60(g, 4); assert.equal(Q.day, 1); assert.equal(Q.kinds, 4); assert.equal(Q.sold, 0);
+  Q.hold = [999, 999, 999]; Q.guests = [null, null, null]; Q.bag = Array(Orchard.BAG).fill(0); const n = g.score; orchardGo(g, 'tezgah', 0, 2); assert.deepEqual(Q.bag, []); assert.equal(g.score, n + Orchard.BAG);
+  Object.assign(Q.beds[3], { st: 'olgun', k: 2 }); const t = g.turned(720, 1280, {}); t.wait = 0; run60(t, 1); assert.ok(t.orchard_.P.tall); assert.equal(t.orchard_.beds[3].k, 2); assert.equal(t.orchard_.kinds, 4);
+});
 test('hedef: puanın yanında sıradaki yıldız durur, bölümün hedefi varsa o yazar', () => {
   const g = new Game('penalty', 1280, 720, null, { touch: true }), S = g.mode.stars; assert.equal(g.aimStar().need, S[0]); g.score = S[0]; assert.equal(g.aimStar().need, S[1]); g.score = S[2]; assert.equal(g.aimStar().need, null); g.score = 3; g.target = 12; assert.equal(g.aimStar().need, 12); g.score = 12; assert.equal(g.aimStar().need, null);
   for (const d of GAMES) { if (d.free || d.held || d.bare || d.goal === false || !d.modes?.[0]?.stars) continue; const a = new Game(d.id, 390, 844, null, { touch: true }).aimStar(); assert.ok(a?.need > 0, d.id); }
 });
 test('yakalanma sahnesi: can bitince oynar ve sonra oyun biter; üç boyut yoksa ya da can varsa oynamaz', () => {
-  const own = GAMES.filter(d => d.ownEnd && !d.wild).map(d => d.id); for (const id of ['runner', 'copter', 'isles', 'hedge', 'strider', 'hopper', 'helix', 'climber', 'meteor', 'swing', 'jetpack', 'rhythm', 'leap', 'hoops', 'penalty', 'sled', 'soar', 'dash', 'barrel', 'trial', 'park', 'escort', 'hole', 'dew', 'area', 'patrol', 'lander', 'angler', 'archer', 'billiard', 'pinball', 'clump', 'marble', 'shield', 'bike', 'sprinkler', 'halo', 'voxel', 'beacon', 'glimmer']) {
+  const own = GAMES.filter(d => d.ownEnd && !d.wild).map(d => d.id); for (const id of ['runner', 'copter', 'isles', 'hedge', 'strider', 'hopper', 'helix', 'climber', 'meteor', 'swing', 'jetpack', 'rhythm', 'leap', 'hoops', 'penalty', 'sled', 'soar', 'dash', 'barrel', 'trial', 'park', 'escort', 'hole', 'dew', 'area', 'patrol', 'lander', 'angler', 'archer', 'billiard', 'pinball', 'clump', 'marble', 'shield', 'bike', 'sprinkler', 'halo', 'voxel', 'beacon', 'glimmer', 'orchard']) {
     assert.ok(own.includes(id), id); const run = scene => { const g = new Game(id, 1280, 720, null, { touch: true }); g.wait = 0; if (scene) g.view = { scene: { shoot() {}, point: () => ({ x: 0, y: 0, s: 1 }) } }; g.lives = 1; g.lose(.9); let n = 0; while (!g.over && n < 900) { g.update(1 / 60, []); n++; } return [g, n / 60]; };
     const [a, long] = run(true), [b, short] = run(false); assert.ok(a.over && a.caught_ > 4, id); assert.ok(long > 5 && long < 5.4, `${id} ${long}`); assert.ok(b.over && !b.caught_ && short < 1.1, `${id} ${short}`);
     const t = a.turned(720, 1280, {}); assert.equal(t.caught_, a.caught_); } const c = new Game('hoops', 1280, 720, null, { touch: true, mode: 'sure' }); assert.equal(c.canCatch(), false);
