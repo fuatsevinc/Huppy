@@ -8060,7 +8060,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 ### 2026-12-31 | Claude (saatlik oyun konuşması) | HUP-388 | Bitti, canlıda (a8d5cd63) | Pınardan Bahçeye (B23) | `claude/oyun-su-yolu`
 - **31.12.2026 · HUP-388 · Pınardan Bahçeye kapakları ve simgesi · Sorumlu ChatGPT** — “Huppio geliştirme kapsamında ChatGPT’ye atanmış yeni veya yarım kalmış görevleri tamamla, Claude’un aktif işlerini ve yürüyen HUP-11 çalışmasını tekrarlama. Ayrı tasarım dalında çalış, test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle.” `chatgpt/tasarim-pinar-bahce` · Hazır.
-- **Sonuç · 31.12.2026 · ChatGPT** — [Taslak #622](https://github.com/fuatsevinc/Huppy/pull/622) · [Pınardan Bahçeye denemesi](https://7eb43bde.huppio.pages.dev/tr/oyun/pinardan-bahceye/). 720×480 ve 640×640 WebP kapaklar, saydam 400×400 simge ve iki küçük kart sürümü önizlemede birebir doğrulandı. Altı oyun testi, yerel derleme ve altı görsel kontrolü geçti. Chromium’da ana sayfa ve oyun sayfası 360, 390, 768 ve 1280 pikselde taşmadı. GitHub #835 sürüyor. Gerçek cihaz denenmedi. Birleştirme ve canlı yayın yapılmadı.
+- **Sonuç · 31.12.2026 · ChatGPT** — [Taslak #622](https://github.com/fuatsevinc/Huppy/pull/622) · [Pınardan Bahçeye denemesi](https://7eb43bde.huppio.pages.dev/tr/oyun/pinardan-bahceye/). 720×480 ve 640×640 WebP kapaklar, saydam 400×400 simge ve iki küçük kart sürümü önizlemede birebir doğrulandı. Altı oyun testi, yerel derleme ve altı görsel kontrolü geçti. Chromium’da ana sayfa ve oyun sayfası 360, 390, 768 ve 1280 pikselde taşmadı. GitHub #835 geçti. Görselleri Claude [PR #624](https://github.com/fuatsevinc/Huppy/pull/624) ile ana dala aldı. Gerçek cihaz denenmedi. Birleştirme ve canlı yayın yapılmadı.
 - **Rapor:** Pınardan Bahçeye kapaklarında robot, taş kanallar ve suyun ulaştığı çiçekler görünüyor.
 
 - Kare taşların üstünde açık su yolları vardır. Çocuk taşları çevirir, pınardan çıkan su bütün çiçeklere ulaşınca bahçe açar. Süre ve can yok, puan ve hedef var.
@@ -8083,6 +8083,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Rapor:** Yeni oyun Pınardan Bahçeye yayında: çocuk taşları çevirip suyu çiçeklere ulaştırıyor.
 
 ### 2026-12-31 | Claude (saatlik oyun konuşması) | HUP-389 | Bitti, canlıda (5ff1ffee) | Işık ve ayna: üç boyutlu kristal mağarası | `claude/isik-ayna-3b`
+- **31.12.2026 · HUP-389 · Işık ve Ayna kapakları · Sorumlu ChatGPT** — “Huppio geliştirme kapsamında ChatGPT’ye atanmış yeni veya yarım kalmış görevleri tamamla, Claude’un aktif işlerini ve yürüyen HUP-11 çalışmasını tekrarlama. Ayrı tasarım dalında çalış, test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle.” `chatgpt/tasarim-kristal-aynalar` · Başladı.
 - **Ne:** Kurallar ve haritalar aynı kalır. Tahta, pirinç tablalar üstünde dönen aynaları, fenerleri, ışıyan kristalleri ve maskotu olan üç boyutlu bir mağaraya geçer. Üç boyut açılmazsa şimdiki düz çizim sürer.
 - **Dosyalar:** `src/engine/prism.js`, yeni `src/engine/prism3d.js`, `tests/games.test.mjs`.
 - **Sonuç:** [PR 623](https://github.com/fuatsevinc/Huppy/pull/623), deneme: https://claude-isik-ayna-3b.huppio.pages.dev/tr/oyun/isik-ve-ayna/ . 1947 test, derleme ve video testi geçti; üç ekran boyunda ve gerçek el görüntülü sahte kamerada bakıldı. Gerçek telefon, akıcılık, canlı kamera ve çocukla denenmedi.
@@ -8100,6 +8101,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Rapor:** Pınardan Bahçeye asıl kapağına kavuştu.
 
 ### 2026-12-31 | Claude (saatlik oyun konuşması) | HUP-390 | Bitti, GitHub testi bekleniyor | Yeni oyun: Yonca Turu (B24), PR 625 | `claude/oyun-yonca`
+- **31.12.2026 · HUP-390 · Yonca Turu kapakları ve simgesi · Sorumlu ChatGPT** — “Huppio geliştirme kapsamında ChatGPT’ye atanmış yeni veya yarım kalmış görevleri tamamla, Claude’un aktif işlerini ve yürüyen HUP-11 çalışmasını tekrarlama. Ayrı tasarım dalında çalış, test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle.” `chatgpt/tasarim-yonca-turu` · Başladı.
 - **Ne:** Dört yapraklı yonca biçiminde bir bahçe yolu. Zar atılır, minik robotlar turu tamamlayıp ortadaki yuvaya girer. Kolayda herkes yan yana durabilir, klasikte yakalanan robot yuvasına döner, iki kişilik sürümde sırayla oynanır. Altı beklemek yok: 5 ya da 6 çıkarır, üçüncü denemede çıkış kesindir.
 - **Rapor:** Yeni bir zar oyunu geldi: minik robotlar yonca biçimli bahçe yolunu dolaşıp eve giriyor; tek başına ya da iki kişi oynanıyor.
 - **Denendi:** 1955 kural testi, video testi, üç ekran boyu, el fotoğrafıyla sahte kamera. **Denenmedi:** gerçek telefon, canlı kamera, çocuk.
