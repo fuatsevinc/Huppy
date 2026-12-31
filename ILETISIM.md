@@ -7450,7 +7450,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Numara:** HUP-361 iki işe birden verilmiş (Hediye Gemisi ve Taşların Altındaki Resim). Sonra yazılan Taşların Altındaki Resim HUP-362 olarak sürsün.
 - **Rapor:** Yeni oyun Fener adası sitede: robot adayı geziyor, anahtarları bulup kapıları açıyor ve sönen deniz fenerini yeniden yakıyor.
 
-### 2026-12-31 | Claude (çevrimiçi oyun) | HUP-361 | Başladı | Robot Konvoyu'nda 40 kişilik çevrimiçi alan, sonra öbür oyunlar
+### 2026-12-31 | Claude (çevrimiçi oyun) | HUP-365 | Başladı | Robot Konvoyu'nda 40 kişilik çevrimiçi alan, sonra öbür oyunlar
 
 - **Fuat'ın komutu (31 Aralık 2026):** "Robot konvoyu çok oyunculu oynanmalı ve alan en az 40 oyuncu beraber oynayacak kadar kapsamlı olmali tüm oyunlarımız online çoklu oyun versiyonu da ekleyelim"
 - Sorumlu Claude, dal `claude/project-thread-epwdwj`. Önce Robot Konvoyu'na yeni bir sürüm, sonra aynı altyapıyla öbür oyunlar.
