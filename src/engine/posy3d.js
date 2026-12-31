@@ -9,10 +9,10 @@ import { image, paint } from './snake3d.js';
 import { HUES } from './posy-rules.js';
 const TAU = Math.PI * 2, FLAT = -Math.PI / 2, MAX = 100, WILD = 70, TUFTS = 120, FOV = 30, clamp = (v, a, b) => Math.min(b, Math.max(a, v)), hash = n => { const v = Math.sin(n * 127.1 + 11.7) * 43758.5453; return v - Math.floor(v); };
 // Açılırken hafif büyüyüp yerine oturur.
-const spring = u => u <= 0 ? 0 : u >= 1 ? 1 : 1 + 2.4 * (u - 1) ** 3 + 1.4 * (u - 1) ** 2;
+export const spring = u => u <= 0 ? 0 : u >= 1 ? 1 : 1 + 2.4 * (u - 1) ** 3 + 1.4 * (u - 1) ** 2;
 export async function open(root) { return new Bed(await Promise.all(['cit/cimen.webp?v=1'].map(n => image(root + n)))); }
 const tex = (i, k) => { const t = new Texture(i); t.colorSpace = SRGBColorSpace; t.wrapS = t.wrapT = RepeatWrapping; t.repeat.set(k, k); t.anisotropy = 4; t.needsUpdate = true; return t; };
-const tint = (g, f) => { g = g.index ? g.toNonIndexed() : g; g.deleteAttribute('uv'); const P = g.attributes.position, C = []; for (let i = 0; i < P.count; i++) C.push(...f(P.getX(i), P.getY(i), P.getZ(i))); g.setAttribute('color', new Float32BufferAttribute(C, 3)); return g; };
+export const tint = (g, f) => { g = g.index ? g.toNonIndexed() : g; g.deleteAttribute('uv'); const P = g.attributes.position, C = []; for (let i = 0; i < P.count; i++) C.push(...f(P.getX(i), P.getY(i), P.getZ(i))); g.setAttribute('color', new Float32BufferAttribute(C, 3)); return g; };
 // Taç yaprağı: kökü ortada, ucu yuvarlak ve hafif kalkık. Kökte koyu, uçta açık; rengi her çiçek kendi verir.
 function petal(l, w, lift, curl) {
   const g = new PlaneGeometry(2, 1, 2, 5), P = g.attributes.position; for (let i = 0; i < P.count; i++) { const u = P.getX(i), v = P.getY(i) + .5, q = w * Math.sin(Math.PI * Math.min(.985, .10 + .80 * v ** .9)) ** .7 * (v > .99 ? .55 : 1); P.setXYZ(i, u * q, Math.sin(lift) * v * l + curl * v * v * l - u * u * q * .28, Math.cos(lift) * v * l + (v > .99 ? (1 - u * u) * l * .06 : 0)); } g.computeVertexNormals(); return tint(g, (x, y, z) => { const v = clamp(Math.hypot(x, z) / l, 0, 1), k = .42 + .58 * v ** .8; return [k, k, k]; });
@@ -30,6 +30,7 @@ export class Bed extends Garden {
   table() { this.yard = new Group(); this.s.add(this.yard); }
   board() { this.posy = true; this.leaves.visible = false; this.cam.fov = FOV; const k = this.sun; k.color.set('#fff0d2'); k.intensity = 3.1; k.position.set(-9, 20, -8); k.shadow.radius = 3; this.s.environmentIntensity = .72; }
   men() { this.d = new Object3D(); this.c = new Color(); }
+  get fives() { return 5; }   // beşte bir kalın çıta
   dress([grass]) {
     const s = this.s, d = this.d, mesh = (g, m, p = s) => { const o = new Mesh(g, m); o.castShadow = o.receiveShadow = true; p.add(o); return o; }, inst = (g, m, n, p = s) => { const o = new InstancedMesh(g, m, n); o.castShadow = o.receiveShadow = true; o.frustumCulled = false; o.count = 0; p.add(o); return o; };
     const lawn = this.lawn = mesh(new PlaneGeometry(160, 160).rotateX(FLAT), new MeshStandardMaterial({ map: tex(grass, 26), roughness: .95, color: '#e6f2c8' }), this.yard); lawn.position.y = -.55; lawn.castShadow = false;
@@ -49,7 +50,7 @@ export class Bed extends Garden {
     const q = this.sun.shadow.camera, half = Math.max(W, H) / P.s / 2 + 2; q.left = q.bottom = -half; q.right = q.top = half; q.near = 2; q.far = 60; q.updateProjectionMatrix();
     // Kasa: sayıların durduğu tahta ve toprağı çeviren çıtalar.
     for (const o of [...this.box.children]) { o.geometry.dispose(); o.removeFromParent(); } const { s, n } = P, a = this.at(P.x, P.y), g = this.at(P.gx, P.gy), w = P.w / s, h = P.h / s, add = (geo, m, x, y, z) => { const o = new Mesh(geo, m); o.position.set(x, y, z); o.castShadow = o.receiveShadow = true; this.box.add(o); return o; }; add(new RoundedBoxGeometry(w, .5, h, 4, .12), this.deck, a.x + w / 2, -.27, a.z + h / 2);
-    const bar = (x, z, l, up, y = .07, t = .12) => add(new RoundedBoxGeometry(up ? t : l, .26, up ? l : t, 2, .05), this.rimed, x, y, z); for (const e of [-.05, n + .05]) { bar(g.x + n / 2, g.z + e, n + .22, false); bar(g.x + e, g.z + n / 2, n + .22, true); } for (let k = 5; k < n; k += 5) { bar(g.x + n / 2, g.z + k, n, false, .04, .06); bar(g.x + k, g.z + n / 2, n, true, .04, .06); }
+    const bar = (x, z, l, up, y = .07, t = .12) => add(new RoundedBoxGeometry(up ? t : l, .26, up ? l : t, 2, .05), this.rimed, x, y, z); for (const e of [-.05, n + .05]) { bar(g.x + n / 2, g.z + e, n + .22, false); bar(g.x + e, g.z + n / 2, n + .22, true); } for (let k = this.fives; k < n; k += 5) { bar(g.x + n / 2, g.z + k, n, false, .04, .06); bar(g.x + k, g.z + n / 2, n, true, .04, .06); }
     this.tiles.count = 0; for (let i = 0; i < n * n; i++) { const x = g.x + i % n + .5, z = g.z + (i / n | 0) + .5; this.put(this.tiles, x, -.03, z, 1, (hash(i) * 4 | 0) * TAU / 4);  } this.tiles.instanceMatrix.needsUpdate = true; this.turf = -1;
     // Çimenlik: tarhın ve maskotun dışında kalan yere otlar ve yaban çiçekleri serpilir.
     this.yard.visible = !P.cam; const b = P.bot, X = W / s / 2, Z = H / s / 2; this.tufts.count = this.wild.count = this.wildH.count = 0; const clear = (x, z, m) => x < a.x - m || x > a.x + w + m || z < a.z - m || z > a.z + h + m, k = clamp(110 * W / 1280 / s * 1.0, .5, 1.3); for (let i = 0; i < TUFTS * 2 && this.tufts.count < TUFTS; i++) { const x = (hash(i * 1.7) * 2 - 1) * X * 1.05, z = (hash(i * 2.9 + 4) * 2 - 1) * Z * 1.05; if (clear(x, z, .45 + k * .4)) this.put(this.tufts, x, -.55, z, k * (.7 + hash(i) * .5), hash(i + 3) * TAU); }
@@ -70,9 +71,12 @@ export class Bed extends Garden {
       if (end > .3 && v !== 1) for (let j = 0; j < 3; j++) { const k = spring(clamp((end - .3 - hash(i + j) * .5) * 1.8, 0, 1)); if (k > .01) this.put(this.grow, x + (hash(i * 3 + j) - .5) * .56, .06, z + (hash(i * 5 + j) - .5) * .56, k * .72, hash(i + j * 7) * TAU); }
     }
     for (const o of L) { o.visible = o.count > 0; o.instanceMatrix.needsUpdate = true; if (o.instanceColor) o.instanceColor.needsUpdate = true; }
-    // Kelebekler bahçede dolaşır; resim çıkınca çevresinde döner.
-    const X = W / P.s / 2, Z = H / P.s / 2, cx = g.x + n / 2, cz = g.z + n / 2, big = clamp(90 / P.s, .8, 1.7); this.flies.forEach((f, i) => { const r = f.r + t * (.22 + i * .03), done = end >= 0 ? clamp(end * .8, 0, 1) : 0, wx = Math.sin(r) * X * .93, wz = Math.cos(r) * Z * .93, a = t * .9 + i * TAU / 4, x = wx + (cx + Math.cos(a) * n * .60 - wx) * done, z = wz + (cz + Math.sin(a) * n * .60 - wz) * done, dx = x - (f.x ?? x), dz = z - (f.z ?? z); f.x = x; f.z = z; if (Math.hypot(dx, dz) > .001) f.face = Math.atan2(-dx, -dz); f.g.position.set(x, 1.1 + .25 * Math.sin(t * 3 + i), z); f.g.rotation.y = f.face || 0; f.g.scale.setScalar(big); const b = Math.sin(t * 13 + i * 2) * .75 + .25; f.W[0].rotation.z = b; f.W[1].rotation.z = -b; f.g.visible = !P.cam || end >= 0; });
+    this.flutter(n, g, P, W, H, t, end);
     if (this.lean.visible) this.cheer(Q, t, dt); this.r.render(this.s, this.cam); return this.r.domElement;
+  }
+  // Kelebekler bahçede dolaşır; resim çıkınca çevresinde döner.
+  flutter(n, g, P, W, H, t, end) {
+    const X = W / P.s / 2, Z = H / P.s / 2, cx = g.x + n / 2, cz = g.z + n / 2, big = clamp(90 / P.s, .8, 1.7); this.flies.forEach((f, i) => { const r = f.r + t * (.22 + i * .03), done = end >= 0 ? clamp(end * .8, 0, 1) : 0, wx = Math.sin(r) * X * .93, wz = Math.cos(r) * Z * .93, a = t * .9 + i * TAU / 4, x = wx + (cx + Math.cos(a) * n * .60 - wx) * done, z = wz + (cz + Math.sin(a) * n * .60 - wz) * done, dx = x - (f.x ?? x), dz = z - (f.z ?? z); f.x = x; f.z = z; if (Math.hypot(dx, dz) > .001) f.face = Math.atan2(-dx, -dz); f.g.position.set(x, 1.1 + .25 * Math.sin(t * 3 + i), z); f.g.rotation.y = f.face || 0; f.g.scale.setScalar(big); const b = Math.sin(t * 13 + i * 2) * .75 + .25; f.W[0].rotation.z = b; f.W[1].rotation.z = -b; f.g.visible = !P.cam || end >= 0; });
   }
   // Maskot tepeden bakışta sırtüstü eğik durur, yüzü oyuncuya bakar.
   cheer(Q, t, dt) {
