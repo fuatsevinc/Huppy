@@ -110,7 +110,7 @@ Object.assign(Game.prototype, {
     w.at = 0; Q.tip = null; Q.joy = 1.4; const P = this.yarnPlace(), S = this.yarnScene(P), m = this.yarnCell(w.cells[w.cells.length >> 1], P, S); this.gain(w.help ? HELPED : FOUND, m.x, m.y); this.bestSeries = Math.max(this.bestSeries, ++this.series); for (const c of w.cells) { const p = this.yarnCell(c, P, S); this.burst(p.x, p.y, w.c, 5); } this.say('star', 1 + this.series * .03); this.yarnTell(w); this.yarnSay(5);
     if (Q.words.every(w => w.at !== null)) { Q.phase = 'son'; Q.end = 0; this.say('level'); }
   },
-  yarnTell(w) { const Q = this.yarn_; if (globalThis.speechSynthesis && this.sound) speak([WORDS[Q.lang][w.pic]], Q.lang); },
+  yarnTell(w) { const Q = this.yarn_; if (this.sound) speak([WORDS[Q.lang][w.pic]], Q.lang); },
   yarnSay(i) { const Q = this.yarn_; Q.note = i; Q.no = 0; },
   // Kart kelimeyi söyler. İpucu önce ilk harfi, ikinci basışta son harfi de gösterir.
   yarnPress(key) {

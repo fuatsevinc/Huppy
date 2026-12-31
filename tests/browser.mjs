@@ -327,6 +327,17 @@ const jobs = {
       await p.click('#go2'); await p.click('#games'); await shot(p, `dokun-menu-${name}`); assert.equal(await p.locator('#list button').count(), TOUCH.size);
       assert.equal(await p.evaluate(() => window.asked), 0, 'kamera istendi'); assert.deepEqual(got.filter(u => /\.task|vision_|wasm/.test(u) || /^http/.test(u) && !u.startsWith(URL_)), []); await ctx.close();
   }])),
+  async 'maskotun sesi: oyun cümleyi kayıttan okur, cihaz sesine düşmez'() {
+    const ctx = await browser.newContext({ viewport: { width: 1280, height: 720 } }), p = await ctx.newPage(), got = []; watch(p, 'maskotun sesi'); p.on('response', r => { if (r.url().includes('/ses/')) got.push(r.status() + ' ' + r.url()); });
+    await p.addInitScript(() => { window.read = []; const old = speechSynthesis.speak; SpeechSynthesis.prototype.speak = function (u) { if (u.text.trim()) window.read.push(u.text); return old.call(this, u); }; });
+    await p.goto(URL_ + '/tr/oyun/hava-nasil/'); await p.click('#go2'); await p.waitForSelector('#modes button'); await p.click('#modes button >> nth=0'); await p.waitForFunction(() => window.__app.game.sound?.ctx.state === 'running' && window.__app.game.weather_);
+    const loud = await p.evaluate(async text => {
+      const g = window.__app.game, c = g.sound.ctx, made = c.createBufferSource.bind(c), wait = ms => new Promise(r => setTimeout(r, ms)); let long = 0, peak = 0;
+      c.createBufferSource = () => { const s = made(), start = s.start.bind(s); s.start = (...a) => { if (s.buffer?.duration > .5) { const d = s.buffer.getChannelData(0); long = s.buffer.duration; peak = d.reduce((m, v) => Math.max(m, Math.abs(v)), 0); } return start(...a); }; return s; };
+      window.read.length = 0; g.weatherSay(text, text); for (let i = 0; i < 100 && !long; i++) await wait(100); return { long, peak, read: window.read };
+    }, 'Yağmur yağıyor! Ne giyelim?');
+    assert.ok(loud.long > .8 && loud.long < 6, 'kayıt çalmadı: ' + JSON.stringify([loud, got])); assert.ok(loud.peak > .1, 'kayıt sessiz'); assert.deepEqual(loud.read, []); await ctx.close();
+  },
   // Kural testleri sahte ses kullanır ve oyun ses hatasını yutar; bu yüzden sesler burada gerçek motorla çalınıp ölçülür.
   async 'sesler: her çalgı gerçek ses motorunda hatasız çalar ve duyulur'() {
     const ctx = await browser.newContext({ viewport: { width: 1280, height: 720 } }), p = await ctx.newPage(); watch(p, 'sesler'); await p.goto(URL_ + '/tr/oyun/hava-gitari/'); await p.click('#go2'); await p.waitForSelector('#modes button'); await p.click('#modes [data-v=serbest]'); await p.waitForFunction(() => window.__app.game.sound?.ctx.state === 'running');
@@ -595,9 +606,9 @@ const jobs = {
 let bad = 0;
 // Ortak alanların büyük üç boyutlu sahneleri (HEAVY) önce ve tek başına açılır: yanında başka deneme olursa ekran kartı olmayan makine dolar, sayfalar tıklamaya cevap veremez.
 // Aynı anda en çok iki sahne: el ve beden takibi işlemciyi doldurur, yavaş makinede oyun saati ilerleyemez ve süre dolar.
-// PARCA=1/2: denemelerin yalnızca bir bölümü çalışır. GitHub'da parçalar aynı anda çalışır, birlikte hepsini kapsar.
+// PARCA=1/3: denemelerin yalnızca bir bölümü çalışır. GitHub'da parçalar aynı anda çalışır, birlikte hepsini kapsar.
 const [part, parts] = (process.env.PARCA || '1/1').split('/').map(Number);
-if (!(part >= 1 && part <= parts)) throw new Error('PARCA 1/2 gibi olmalı');
+if (!(part >= 1 && part <= parts)) throw new Error('PARCA 1/3 gibi olmalı');
 const queue = Object.entries(jobs).filter(([n], i) => n.includes(process.argv[2] || '') && i % parts === part - 1);
 const HEAVY = /yan tutulan|çoklu oyun|paylaşılan bağlantı|ekran kartı/, heavy = queue.filter(([n]) => HEAVY.test(n)), light = queue.filter(([n]) => !HEAVY.test(n));
 const run = async list => {

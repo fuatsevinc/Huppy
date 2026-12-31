@@ -8,7 +8,7 @@ import { boardText } from './checkers.js';
 import { AGES, AREAS, THINGS, test } from './iq-sorular.js';
 import { drawFig, word } from './iq-cizim.js';
 import { pixel } from './shield.js';
-import { hush, speak, voiceFor } from './speak.js';
+import { canSpeak, hush, speak } from './speak.js';
 import { fill, T } from '../i18n/oyun.js';
 
 const TAU = Math.PI * 2, INK = '#1c1430', clamp = (v, a, b) => Math.min(b, Math.max(a, v));
@@ -29,8 +29,8 @@ Object.assign(Game.prototype, {
     const Q = this.iq_; if (Q.i + 1 >= Q.list.length) { this.finish(); return; } Q.i++; Q.q = Q.list[Q.i]; Q.phase = Q.q.flash ? 'bak' : 'sor'; Q.t = 0; Q.age = 0; Q.picked = null; Q.pad = null; Q.dwell = 0; Q.stay = Q.over; Q.said = null;
   },
   iqAsk() { const Q = this.iq_, w = T.iqAsk; return Q.phase === 'bak' ? w.look : w[Q.q.ask]; },
-  iqSay() { const t = this.iqAsk(); if (this.sound && globalThis.speechSynthesis) speak([t], page()); },
-  iqVoice() { return !!(this.sound && globalThis.speechSynthesis && voiceFor(page())); },
+  iqSay() { const t = this.iqAsk(); if (this.sound) speak([t], page()); },
+  iqVoice() { return !!(this.sound && canSpeak(page())); },
 
   // Ekrandaki yerler: yazı, soru tahtası, kartlar, robotun durduğu masa.
   iqPlace() {
