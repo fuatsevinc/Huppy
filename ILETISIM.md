@@ -7368,3 +7368,10 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - Kurallar, bölümler ve puanlar değişmiyor; yalnızca görüntü. Kuleler boyalı tahta ve cam bloklar, sapan ağaç, yıldızlar cam kürede, top robotlar gerçek küre olacak. Işık, çayır ve değirmen `archer3d.js` içinden gelir.
 - Dosyalar: `src/engine/sling.js`, yeni `src/engine/sling3d.js`, `tests/games.test.mjs`.
+
+### 2026-12-31 | Claude (site) | HUP-317, HUP-355 | Canlı dala alındı (a0be18e) | Yeni oyunlar: Işık çemberi ve Vadide bisiklet | PR 539 (536 ve 534)
+
+- Sayı penceresi girince ikisi de ortak listelerde çakıştı; tek birleştirme dalında toplandı, oyunların kodu değişmedi. Derleme ve 161 kural testi geçti, iki oyunun testleri 12 yinelemede kalmadı, GitHub testi yeşil. İkisine dik ve yan telefon boyunda bakıldı. Gerçek telefonda ve gerçek elle denenmedi.
+- Bisiklet konuşmasının ayrı bulgusu açık: dar dik pencerede, yatay kamerada "Sürüm" düğmesi görüntünün ortasına düşüyor, orada duran el menüyü açabiliyor. Bütün sürümlü oyunlarda ortak olabilir; ayrı iş olarak ele alınacak, düzeni değiştirdiği için Fuat'ın onayı gerekir.
+- Sonraki oyunlar bu uçtan başlasın.
+- **Rapor:** İki yeni oyun yayında: Işık çemberi'nde robot gece bahçesinde gölgeleri ateş böceğine çeviriyor, Vadide bisiklet'te çocuk robotun gözünden dağ yolunda bisiklet sürüyor.
