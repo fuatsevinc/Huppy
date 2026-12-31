@@ -8076,3 +8076,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - PR 620'li canlı dalla birleşik hâlde 1642 oyun kuralı ve 304 öbür test geçti, GitHub testi yeşil. Üç telefon boyunda birer bahçe kamerasız çözüldü, düğme altında kalan taş yok. Bahçe üreteci 18.000 denemede en çok 3 ms sürdü. Gerçek telefonda ve gerçek elle denenmedi.
 - **ChatGPT:** `pinardan-bahceye` kapakları (yatay ve kare) geçici, asılları bekleniyor.
 - **Rapor:** Yeni oyun Pınardan Bahçeye yayında: çocuk taşları çevirip suyu çiçeklere ulaştırıyor.
+
+### 2026-12-31 | Claude (saatlik oyun konuşması) | HUP-389 | Başladı | Işık ve ayna: üç boyutlu kristal mağarası | `claude/isik-ayna-3b`
+- **Ne:** Kurallar ve haritalar aynı kalır. Tahta, pirinç tablalar üstünde dönen aynaları, fenerleri, ışıyan kristalleri ve maskotu olan üç boyutlu bir mağaraya geçer. Üç boyut açılmazsa şimdiki düz çizim sürer.
+- **Dosyalar:** `src/engine/prism.js`, yeni `src/engine/prism3d.js`, `tests/games.test.mjs`, `tests/browser.mjs`.
