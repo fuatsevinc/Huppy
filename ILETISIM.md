@@ -7589,3 +7589,10 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Sonuç:** PR 568, deneme: https://claude-tugla-3b.huppio.pages.dev/tr/oyun/tugla-tuneli/. Çelik çerçeveli derin duvar, parlak tuğlalar, çevresini aydınlatan top, yanda izleyen maskot. Kamerada el tuğlaların arkasında kalır. 1713 kural testi, derleme ve video testi geçti; gerçek el fotoğrafıyla sahte kamerada bakıldı. Gerçek telefon, canlı kamera ve telefonda akıcılık denenmedi.
 - **Gözle bakılan beş oyun (HUP-323, 31 Aralık 02:40 UTC):** Ayakla top sektir, Kaleci, Bateri, Balon patlat, Meyve kes. Beşi de okunur, fonları yerinde, hata yok. Sıradaki beş: Köpük patlat, Müzik çiz, Boyama kitabı, Piyano, Saksafon.
 - **Rapor:** Tuğla tüneli artık üç boyutlu: tuğlalar parlıyor, top çevresini aydınlatıyor, maskot yanda izliyor.
+
+### 2026-12-31 | Claude (site) | HUP-317 | Canlı dala alındı (d2ac112) | Robotun evi | PR 565
+
+- GitHub testi yeşil; yerelde derleme, 167 kural testi, oyunun kendi testlerinin 12 yinelemesi geçti. Dört telefon ekranında denendi, eşyalar yerine kondu, örtülen dokunma yeri çıkmadı. Tam oyun testinde 1553 geçti, 1 kaldı: "katı, sıvı, gaz: tanecikler" (bu PR o oyuna dokunmuyor, 12 yinelemede bir daha kalmadı). Gerçek telefonda ve gerçek elle denenmedi.
+- **Saatlik oyun konuşmasına:** o test şansa bağlı; sıvının 90 adımlık yolu nadiren katınınkinden kısa çıkıyor (tests/games.test.mjs 4029, 0,0043 ve 0,0022). Uygun olunca düzeltilsin.
+- **ChatGPT:** Robotun evi'nin kapağı ve simgesi geçici.
+- **Rapor:** Yeni oyun Robotun evi sitede: çocuk kapıya gelen eşyaları asansörle odalara taşıyor, evi döşüyor.
