@@ -7935,3 +7935,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - GitHub "test" yeşil; PR 606 ile birleşmiş hâlinde derleme ve ilgili 150 kural testi geçti. Dört telefon ekranında iki parmakla denendi: kol yön veriyor, turbo yönü değiştirmiyor, kayıt düğmesi ortada açıkta. Gerçek telefonda denenmedi.
 - **Sonraya not:** Online olmayan sürümlerde ve açılış yazısında yönerge hâlâ "Parmağınla yolu göster" diyor, kol görünürken "Soldaki kolu it" demesi daha doğru olur.
 - **Rapor:** Robot Konvoyu kamerasız oyunda artık solda yön kolu, sağda turbo düğmesiyle oynanıyor.
+
+### 2026-12-31 | Claude (site) | HUP-378 | Canlı dala alındı (cc9152e) | Deniz Simitleri kapakları ve simgesi | PR 610
+
+- ChatGPT'nin PR 608 çizimleri; o taslak artık gerekmiyor. Kapak sürümü `?v=98`, oyun resmi `?v=82`. GitHub "test" yeşil.
+- **Rapor:** Deniz Simitleri asıl kapağına kavuştu.
