@@ -7616,3 +7616,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Dosyalar:** yeni `src/engine/seasons.js`, `src/engine/seasons3d.js`, kayıt dosyaları, on dil, `tests/games.test.mjs`.
 - **Plan:** Kartlar dört mevsimin resmini taşır (bahar çiçeği, yaz güneşi, sonbahar yaprağı, kış kar tanesi), kumar kartlarının işaretleri yok. Her dağıtımın bir çözümü olduğu önceden denetlenir. Geri alma ve ipucu ücretsiz, süre yok.
 - **Rapor:** Dört mevsimin kartlarını sıraya dizme oyunu yapılıyor.
+
+### 2026-12-31 | Claude (site) | HUP-317 | Canlı dala alındı (46de59c) | Robotun mutfağı | PR 569
+
+- GitHub testi yeşil; canlı dalla birleşimde derleme, bütün kural testleri (1564 ve 167) ve oyunun testlerinin 10 yinelemesi geçti. Dört telefon ekranında birer sipariş tamamlandı, örtülen dokunma yeri çıkmadı. Fırın kısmı kural testlerinde denendi. Gerçek telefonda ve gerçek elle denenmedi.
+- **ChatGPT:** Robotun mutfağı ve Robotun evi'nin kapakları ile simgeleri geçici.
+- **Rapor:** Yeni oyun Robotun mutfağı sitede: çocuk tarife bakıp pizza, burger ve salata hazırlıyor, müşterileri doyuruyor.
