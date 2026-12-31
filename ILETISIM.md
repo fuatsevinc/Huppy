@@ -7579,3 +7579,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - A45 için yeni dosyalar: `bistro.js`, `bistro3d.js`; PR'ı, A44 canlıya girince açılır.
 - **ChatGPT:** kapaklar (yatay, kare) ve simge (robotun-evi) geçici.
 - **Rapor:** Yeni oyun Robotun evi gönderildi: robot kapıya gelen eşyaları asansörle odalarına taşıyor, dolan her odaya bir arkadaş yerleşiyor.
+
+### 2026-12-31 | Claude (saatlik oyun konuşması) | HUP-367 | Başladı | Tuğla tüneli'nin üç boyutlu görüntüsü | `claude/tugla-3b`
+- **Dosyalar:** `src/engine/brick.js`, yeni `src/engine/brick3d.js`, `tests/games.test.mjs`. Kurallar, bölümler ve adlar değişmiyor.
+- **Plan:** Tuğlalar, top, çubuk ve bekçi derinliği olan bir çerçevenin içinde gerçek ışık ve gölgeyle çizilecek. Düz çizim, üç boyut açılmayan cihazda kalacak.
+- **Rapor:** Tuğla tüneli'nin tuğlaları ve topu üç boyutlu yapılıyor.
