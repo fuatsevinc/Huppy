@@ -110,6 +110,7 @@ import './posy.js';
 import './rill.js';
 import './clover.js';
 import './cirrus.js';
+import './fog.js';
 import './flight.js';
 import { WILD } from './wild-animals.js';
 import './wild.js';
