@@ -130,7 +130,7 @@ export class Winter {
 
   // Yavaş cihazda önce çözünürlük, sonra gölge küçülür.
   adapt(dt) {
-    if (dt > .036 && dt < .2) this.slow++; else this.slow = Math.max(0, this.slow - 2); if (this.slow > 45) { this.slow = 0; if (this.scale > .6) this.scale -= .14; else if (this.sun.shadow.mapSize.x > 1024) { this.sun.shadow.mapSize.set(1024, 1024); this.sun.shadow.map?.dispose(); this.sun.shadow.map = null; } }
+    if (dt > (this.lag || .036) && dt < .2) this.slow++; else this.slow = Math.max(0, this.slow - 2); if (this.slow > 45) { this.slow = 0; if (this.scale > .6) this.scale -= .14; else if (this.sun.shadow.mapSize.x > 1024) { this.sun.shadow.mapSize.set(1024, 1024); this.sun.shadow.map?.dispose(); this.sun.shadow.map = null; } }
   }
   // Maskotun duruşu: yönü, yatışı, zıplayışı ve yüzü.
   drive(h, S, U, t, dt, hurt) {

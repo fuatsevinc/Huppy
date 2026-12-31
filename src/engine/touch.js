@@ -36,6 +36,8 @@ export class Touch {
     if (!down) { this.held.delete(k); if (hit && this.cur) { this.cur.tapped = this.cur.on; this.cur.on = false; } return !!arrow || hit; }
     // Hokeyde, Işık Pası'nda, Tuğla tüneli'nde ve Hava tenisi'nde tuşlar imleci değil, doğrudan tokmağı ya da denizaltıyı götürür: W A S D soldaki, oklar sağdaki oyuncunun.
     if (DUO.has(g.id) && (arrow || hit)) { this.held.add(k); return true; }
+    // Konvoyun çevrimiçi alanında boşluk ve Enter turbodur.
+    if (g.id === 'snake' && g.arena_ && hit) { this.held.add(k); return true; }
     // Robot koşusunda oklar doğrudan robotu oynatır; boşluk ve Enter zıplatır.
     if (g.id === 'runner' && (arrow || hit)) { if (!this.held.has(k)) g.runnerDo(...(arrow || [0, -1])); this.held.add(k); return true; }
     // Bulut adalarında sağ ve sol ok basılı tutulur; yukarı ok, boşluk ve Enter zıplatır.
@@ -363,6 +365,7 @@ export class Touch {
     if (g.id === 'sling') { const a = [...this.held].map(k => ARROWS[k]).filter(Boolean), c = this.cur; g.arrow = a.length ? { x: a.reduce((s, v) => s + v[0], 0), y: a.reduce((s, v) => s + v[1], 0) } : null; g.fire_ = !!c?.hit; if (c) { c.hit = false; pts.splice(0, pts.length, ...pts.filter(p => p !== c)); } }
     // Açı ustasında oklar çeneyi döndürür, kaldıraçta robotu ya da desteği kaydırır, yörüngede hız okunu çeker; Enter cevap verir.
     // Konvoyda oklar yönü verir; o sırada duran fare imleci unutulur, yoksa tuş bırakılınca robot geri dönerdi.
+    if (g.id === 'snake') g.boost = this.held.has(' ') || this.held.has('Enter') || pts.some(p => p.mouse && p.on);
     if ((g.id === 'snake' || g.id === 'flight') && [...this.held].some(k => ARROWS[k])) { for (const [id, p] of this.points) if (!p.on) this.points.delete(id); pts.splice(0, pts.length, ...pts.filter(p => p.on)); }
     if (g.id === 'angles' && !g.angle_?.cards || g.id === 'lever' || g.id === 'orbit' || g.id === 'cubes' || g.id === 'snake' || g.id === 'flight') { const a = [...this.held].map(k => ARROWS[k]).filter(Boolean), c = this.cur; g.arrow = a.length ? { x: a.reduce((s, v) => s + v[0], 0), y: a.reduce((s, v) => s + v[1], 0) } : null; g.fire_ = !!c?.hit; if (c) { c.hit = false; pts.splice(0, pts.length, ...pts.filter(p => p !== c)); } }
     // Buz Küpleri'nde parmak basılan yerden bir yöne kayınca küpler o yana gider; her basış bir kez kaydırır.
