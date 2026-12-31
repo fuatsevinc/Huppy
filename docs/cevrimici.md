@@ -1,6 +1,6 @@
 # Çevrimiçi oyun
 
-Robot Konvoyu'nun "Online: 40 kişi" sürümünde 40 ve daha çok oyuncu aynı büyük kar ovasında konvoy uzatır. Süreli sürümü olan oyunlarda ise "Online yarış" vardır: herkes aynı oyunu aynı anda oynar, puanlar canlı sıralanır.
+Robot Konvoyu'nun "Online: 40 kişi" sürümünde 40 ve daha çok oyuncu aynı büyük kar ovasında konvoy uzatır. Süreli sürümü olan oyunlarda ise "Online yarış" vardır: herkes aynı oyunu aynı anda oynar, puanlar canlı sıralanır. Satranç, dama, misket dörtlüsü ve üçlü sırada "Online maç" vardır: iki kişi kendi cihazından aynı tahtada oynar.
 
 | Parça | Dosya |
 |---|---|
@@ -14,6 +14,8 @@ Robot Konvoyu'nun "Online: 40 kişi" sürümünde 40 ve daha çok oyuncu aynı b
 | Takma ad süzgeci (yalnızca sunucuda) | `cevrimici/suzgec.js` |
 | Yarışın kuralları ve iletileri | `src/net/race.js`, `src/net/race-link.js`, `src/data/yaris.js` |
 | Yarışın ekranı ve metinleri | `src/scripts/yaris.js`, `src/i18n/yaris.js` |
+| Bire bir maçın masaları ve bağlantısı | `src/net/match.js`, `src/net/match-link.js`, `src/data/esles.js` |
+| Maçın ekranı ve metinleri | `src/scripts/mac.js`, `src/i18n/esles.js` |
 | Online oyun listesi, "Birlikte oyna" sırası | `src/data/online.js`, `src/components/Party.astro` |
 | Gizlilik, aile ve pencere metinleri | `src/i18n/cevrimici.js` |
 
@@ -40,6 +42,14 @@ Robot Konvoyu'nun "Online: 40 kişi" sürümünde 40 ve daha çok oyuncu aynı b
 - **Hile:** oyun oyuncunun cihazında oynandığı için puan sunucuda doğrulanmaz. Yarış saklanmaz, rekor tablosuna süreli sürüm olarak her zamanki yolla girer.
 - **Yeni oyun:** `sure` sürümü olan her oyun `src/data/yaris.js` listesine yazılır; düğme, sıra ve sürüm kendiliğinden gelir. Eksik kalırsa `npm test` söyler.
 - **Sürüm uyumu:** sunucu yarışı bilmiyorsa ilk iletisi `[5]` olmaz; yarış o zaman cihazda robotlarla kurulur.
+
+## Bire bir maç
+
+- **Akış:** oyuncu bekleyen birinin karşısına oturur. 12 saniyede kimse gelmezse robot oynar; tanıdığını çağıran, tanıdığı gelene ya da kendisi "Robotla oyna" deyene kadar bekler ve masasına yabancı oturmaz. Bağlantı `?masa=17` biçimindedir. Her yeni maçta ilk oynayan değişir.
+- **Giden bilgi:** oyunun kimliği, "hazırım", "tanıdığımı bekliyorum", hamle; bağlantıyla gelindiyse masa numarası; yarıştaki izinle takma ad. Yalnızca karşıdaki oyuncuya geçer, saklanmaz.
+- **Hamle:** sunucu anlamını bilmez, sırasını tutar. Alan taraf kendi kurallarıyla denetler; kural dışı hamlede, rakip çıkınca ya da sırası gelip 90 saniye oynamayınca robot sürdürür ve ekranda yazar. İki taraf da kendini altta görür.
+- **Rekor:** maç rekor tablosuna gönderilmez.
+- **Yeni oyun:** `src/data/esles.js` listesine yazılır; motorda robotun oynadığı yere `duel.take()`, kendi hamlesine `duel.put()` eklenir, `tests/esles.test.mjs` içine oynayan eklenir.
 
 ## Cloudflare kurulumu (bir kez)
 
