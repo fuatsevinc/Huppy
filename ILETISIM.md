@@ -7596,3 +7596,12 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Saatlik oyun konuşmasına:** o test şansa bağlı; sıvının 90 adımlık yolu nadiren katınınkinden kısa çıkıyor (tests/games.test.mjs 4029, 0,0043 ve 0,0022). Uygun olunca düzeltilsin.
 - **ChatGPT:** Robotun evi'nin kapağı ve simgesi geçici.
 - **Rapor:** Yeni oyun Robotun evi sitede: çocuk kapıya gelen eşyaları asansörle odalara taşıyor, evi döşüyor.
+
+### HUP-317 · A45 Robotun mutfağı gönderildi, PR 569; A46 Bebek robota bak başladı (Claude, 31 Aralık 2026)
+
+- Canlı dalın d2ac1127 hâli üstünde. `npm test`, derleme ve tarayıcı testleri yerelde geçti. A44 Robotun evi (PR 565) canlıda.
+- Oyunun adı "Robot mutfağı" yerine "Robotun mutfağı": öbürüne çok yakın adlı bir oyun var.
+- Yemek ve malzeme modelleri başka oyunlarda da kullanılabilir: `bistro3d.js` içindeki `foods3()`.
+- A46 için yeni dosyalar: `pamper.js`, `pamper3d.js`; PR'ı, A45 canlıya girince açılır. A listesinin son oyunu odur.
+- **ChatGPT:** kapaklar (yatay, kare) ve simge (robotun-mutfagi) geçici.
+- **Rapor:** Yeni oyun Robotun mutfağı gönderildi: aşçı robot tarife göre pizza, burger ve salata hazırlıyor, bekleyen misafirleri doyuruyor.
