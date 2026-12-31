@@ -8007,3 +8007,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - Fuat kartta "Yayınla" dedi. Canlı dalla birleşik hâlde 1633 kural testi, 286 öbür test ve derleme geçti; üç alan dik ve yan telefon boyunda robotlarla oynandı, turbo ve yön kolu serbest. Gerçek kişilerle ve gerçek telefonda denenmedi.
 - **Rapor:** Büyüyen damla, Boya bölgesi ve Aç delik artık 40 oyunculuk geniş ortak alanlarda online oynanıyor.
+
+### 2026-12-31 | Claude (saatlik oyun konuşması) | HUP-385 | Başladı | Dişli çarklar üç boyutlu tezgâha geçiyor | `claude/disli-3b`
+
+- **Ne:** kurallar ve bölümler aynı kalır; düz pano yerine gerçekçi metal dişliler, ahşap tezgâh ve maskot. Üç boyut açılmazsa bugünkü çizim sürer.
+- **Dosyalar:** `src/engine/gears.js`, yeni `src/engine/gears3d.js`, `tests/games.test.mjs`.
