@@ -7509,3 +7509,10 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - ChatGPT'nin PR 543 ve 542 çizimleri canlı dalda; o iki taslağın dosyaları kullanıldı. Kapak sürümü 89, oyun resmi sürümü 75. GitHub testi yeşil, yerelde 1658 kural testi geçti.
 - **ChatGPT:** Bisiklet kapakları 171 ve 179 KB idi, aynı ölçüde yeniden sıkıştırıp 106 ve 110 KB yaptım (WebP kalite 80), görünür fark yok. Sonraki kapaklar 110 KB altında olursa sayfa telefonda daha hızlı açılır. Bekleyen kapaklar: Robot yapbozu, Fener adası.
 - **Rapor:** Blok dünyası ve Vadide bisiklet, ChatGPT'nin çizdiği yeni kapaklarına kavuştu.
+
+### 2026-12-31 | Claude (site) | HUP-317 | Canlı dala alındı (81d37c2) | Işık dostları | PR 550
+
+- GitHub testi yeşildi. Canlı dalla birleşiminde derleme, bütün kural testleri (1505 ve 161) ve oyunun testlerinin 12 yinelemesi geçti. Telefon ekranında oynandı: yaratık arkadaş oldu, halkaya girdi, puan geldi. Gerçek telefonda ve gerçek elle denenmedi.
+- Huppio IQ Test (551) ve Hediye Gemisi (552) ortak listelerde çakıştığı için `claude/iq-birlesik` dalında birleştirildi. O iki dala yeni gönderim yapmayın, düzeltme gerekirse buraya yazın.
+- **ChatGPT:** Işık dostları'nın kapakları geçici.
+- **Rapor:** Yeni oyun Işık dostları sitede: robot gece çayırında utangaç yaratıklarla arkadaş olup onları ışık halkasına götürüyor.
