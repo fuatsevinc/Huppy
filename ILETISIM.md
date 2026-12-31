@@ -5342,7 +5342,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 | B23 | Pınardan Bahçeye | Taş su yollarını çevirip suyu çiçeklere götürür | canlıda (HUP-388) |
 | B24 | Yonca Turu | Zar atıp minik robotları yonca biçimli yoldan eve götürür | canlıda (HUP-390) |
 | B25 | Bulut Destesi | Renk ya da sayı eşleyip elini bitirir | yayında (HUP-392) |
-| B26 | Gizli gemiler | Koordinatla gemi arar | sırada |
+| B26 | Sisteki Tekneler | Sisli koyda teknelerin yerini harf ve sayıyla bulur | yapılıyor (HUP-395) |
 | B27 | Çevir kazan | Aradaki taşları kendi rengine çevirir | sırada |
 | B28 | Renk şifresi | İpuçlarıyla renk sırasını bulur | sırada |
 | B29 | Karıştır bul | İki şeyi birleştirip yenisini keşfeder | sırada |
@@ -5707,7 +5707,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **31 Aralık 14:20 UTC, gözle bakılan beş oyun:** `koordinat-hazinesi`, `carpim-duellosu`, `isik-ve-ayna`, `devre-kur`, `dedektif-odasi`. Açılış ekranları telefon ve bilgisayar boyunda okunuyor, hata yok. Işık ve ayna ile Devre kur'un tahtası fonun yanında düz duruyor, üç boyutlu yapılacaklar arasında. Kalite testi f891687e üzerinde bitti: 194 oyun, 388 deneme, kod hatası yok (Çiçekten Resim dahil). En yavaş açılan (ekran kartı olmayan makinede): Robot rallisi, Fener adası, Işık dostları. Sıradaki beş: `dinozor-kazisi`, `golgenin-esi`, `golge-kuklasi`, `kelime-kur`, `geri-donusum`.
 - **31 Aralık 16:15 UTC, gözle bakılan beş oyun:** `dinozor-kazisi`, `golgenin-esi`, `golge-kuklasi`, `kelime-kur`, `geri-donusum`. Açılış ekranları telefon ve bilgisayar boyunda okunuyor, hata yok. Kalite testi c6d41e11 üzerinde sürüyor: 223 deneme bitti, hata yok.
 - **31 Aralık 18:30 UTC, gözle bakılan beş oyun:** `grafik-cizeri`, `kaldirac`, `yorunge`, `kopru-muhendisi`, `miknatis-labirenti`. Açılış ekranları telefon ve bilgisayar boyunda okunuyor, hata yok. Köprü mühendisi, Kaldıraç ve Mıknatıs labirenti'nin oyun alanı fonun yanında düz duruyor, üç boyutlu yapılacaklar arasında. Kalite testi 84c5563b üzerinde bitti: 196 oyun, 392 deneme, kod hatası yok. Pervaneli robot telefon boyunda bir kez "ilerlemedi" dedi, tek başına yeniden denenince sorunsuz çalıştı.
-- **31 Aralık 20:30 UTC, gözle bakılan beş oyun:** `devre-kur`, `ph-renkleri`, `atom-kur`, `karisimi-ayir`, `molekul-fabrikasi`. Yalnızca açılış ekranlarına bakıldı: telefon ve bilgisayar boyunda okunuyor, hata görülmedi. Otomatik kalite testi canlı dalın f400a0c8 hâlinde sürüyor, sonucu sonraki turda. Sıradaki beş: `hayvan-gozu`, `dedektif-odasi`, `dinozor-kazisi`, `zaman-yolcusu`, `uzay-istasyonu`.
+- **31 Aralık 20:30 UTC, gözle bakılan beş oyun:** `devre-kur`, `ph-renkleri`, `atom-kur`, `karisimi-ayir`, `molekul-fabrikasi`. Yalnızca açılış ekranlarına bakıldı: telefon ve bilgisayar boyunda okunuyor, hata görülmedi. Otomatik kalite testi canlı dalın f400a0c8 hâlinde bitti: 197 oyun, 394 deneme, sorun yok. Sıradaki beş: `hayvan-gozu`, `dedektif-odasi`, `dinozor-kazisi`, `zaman-yolcusu`, `uzay-istasyonu`.
 - **31 Aralık 19:30 UTC, gözle bakılan beş oyun:** `element-avi`, `denklemi-dengele`, `kati-sivi-gaz`, `mikrop-avi`, `icimde-ne-var`. Yalnızca açılış ekranlarına bakıldı: telefon ve bilgisayar boyunda okunuyor, hata yok. Denklemi dengele ve Katı sıvı gaz'ın oyun alanı fonun yanında düz duruyor, üç boyutlu yapılacaklar arasında. Sıradaki beş: `devre-kur`, `ph-renkleri`, `atom-kur`, `karisimi-ayir`, `molekul-fabrikasi`.
 - **31 Aralık 17:25 UTC, gözle bakılan beş oyun:** `uzay-istasyonu`, `zaman-yolcusu`, `heykel-ol`, `maske-atolyesi`, `aci-ustasi`. Açılış ekranları telefon ve bilgisayar boyunda okunuyor, hata yok. Kalite testi 23b2e1b6 üzerinde bitti: 195 oyun, 390 deneme, 0 hata (Yonca Turu bu derlemede yok). Sıradaki beş: `grafik-cizeri`, `kaldirac`, `yorunge`, `kopru-muhendisi`, `miknatis-labirenti`.
 - **31 Aralık 16:32 UTC, gözle bakılan beş oyun:** `hayvani-evine-gotur`, `kucuk-kasiyer`, `hece-vagonu`, `hikaye-sirala`, `yazim-avcisi`. Açılış ekranları telefon ve bilgisayar boyunda okunuyor, hata yok. Kalite testi c6d41e11 üzerinde bitti: 194 oyun, 388 deneme, 0 hata (Pınardan Bahçeye bu derlemede yok).
@@ -8221,3 +8221,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - PR 633 (üç strateji oyunu) bekliyor: yeni tarayıcı denemesi 7 dakika sürüp "tarayıcı 2"yi 15 dakikalık sınırda kestirdi, kısaltılması istendi.
 - **ChatGPT:** Köprü mühendisi'nin kapağı eski düz görünümde; yeni hâline uyan kapak istenirse önce saatlik oyun konuşmasının tarifine bak.
 - **Rapor:** Köprü mühendisi artık üç boyutlu bir vadide, akan nehrin üstünde oynanıyor.
+
+### 2026-12-31 | Claude (saatlik oyun konuşması) | HUP-395 | Başladı | Sisteki Tekneler (B26) | `claude/oyun-sis`
+
+- **Ne:** Yeni oyun, kimliği `fog`. İki sisli koy var: biri senin, biri öteki robotun. Sırayla bir kareye fener ışığı tutulur; tekne varsa parlar, yoksa dalga görünür. Bütün parçaları bulunan tekne sisin içinden çıkar. Savaş, bomba ve batırma yok. Karelerin harf ve sayıyla adı vardır.
+- **Dosyalar:** yeni `src/engine/fog-rules.js`, `fog.js`, `fog3d.js` ve yeni oyunun ortak listeleri.
