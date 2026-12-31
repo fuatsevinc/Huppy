@@ -2,7 +2,7 @@
 import { bodyAt, drawBody } from './body.js';
 import { handAt } from './hand.js';
 import { WILD } from './wild-animals.js';
-import { STICK, Stick } from './kol.js';
+import { Stick, sticks } from './kol.js';
 import { Mood, drawKukla, drawLines } from './kukla.js';
 const TAU = Math.PI * 2, clamp = (v, a, b) => Math.min(b, Math.max(a, v)), RPS = { taş: 'point', kağıt: 'open', makas: 'scissors' };
 
@@ -38,7 +38,7 @@ export class Touch {
     // Hokeyde, Işık Pası'nda, Tuğla tüneli'nde ve Hava tenisi'nde tuşlar imleci değil, doğrudan tokmağı ya da denizaltıyı götürür: W A S D soldaki, oklar sağdaki oyuncunun.
     if (DUO.has(g.id) && (arrow || hit)) { this.held.add(k); return true; }
     // Konvoyun çevrimiçi alanında boşluk ve Enter turbodur.
-    if (g.id === 'snake' && g.arena_ && hit) { this.held.add(k); return true; }
+    if (g.arena_ && (hit || arrow && g.id === 'dew')) { this.held.add(k); return true; }
     // Robot koşusunda oklar doğrudan robotu oynatır; boşluk ve Enter zıplatır.
     if (g.id === 'runner' && (arrow || hit)) { if (!this.held.has(k)) g.runnerDo(...(arrow || [0, -1])); this.held.add(k); return true; }
     // Bulut adalarında sağ ve sol ok basılı tutulur; yukarı ok, boşluk ve Enter zıplatır.
@@ -269,7 +269,7 @@ export class Touch {
       const p = [...this.points.values()].filter(p => p.on).at(-1), d = [0, 1].map(i => clamp([...this.held].reduce((s, k) => s + (ARROWS[k]?.[i] || 0), 0), -1, 1)); g.areaPad = p ? { x: p.x, y: p.y } : d[0] || d[1] ? { dir: d } : null; for (const q of this.points.values()) if (!q.on) q.tapped = false; this.active(g, dt); return [];
     }
     // Büyüyen damla ilk parmağın durduğu yere doğru kayar, ikinci parmak fırlatır.
-    if (g.id === 'dew') {
+    if (g.id === 'dew' && g.mode?.id !== 'arena') {
       const on = [...this.points.values()].filter(p => p.on), p = on[0], d = [0, 1].map(i => clamp([...this.held].reduce((s, k) => s + (ARROWS[k]?.[i] || 0), 0), -1, 1)), go = !!this.dewGo || on.length > (this.dewOn || 0) && on.length > 1; this.dewOn = on.length; this.dewGo = false; const was = g.dewPad?.go; g.dewPad = { ...(p ? { x: p.x, y: p.y } : d[0] || d[1] ? { dir: d } : {}), go: go || !!was }; for (const q of this.points.values()) if (!q.on) q.tapped = false; this.active(g, dt); return [];
     }
     // Aç delikte delik parmağın durduğu yere doğru kayar, parmak uzaklaştıkça hızlanır.
@@ -354,7 +354,7 @@ export class Touch {
     if (g.wild_) this.line(g, dt);
     if (g.id === 'isles') { g.push_ = this.walk(g, dt); this.active(g, dt); return []; }
     // Yön kolu: parmaklar silinmeden önce bakılır, kolu ve düğmeyi tutanlar oyuna yer olarak gitmez.
-    const lever = STICK.has(g.id) ? this.stick.feed(this.points, g, g.id === 'snake' && !!g.arena_) : null; g.kol = !!lever && this.stick.finger; if (lever?.tap) this.taps.push(lever.tap);
+    const lever = sticks(g.id, g.mode?.id) ? this.stick.feed(this.points, g, !!g.arena_) : null; g.kol = !!lever && this.stick.finger; if (lever?.tap) this.taps.push(lever.tap);
     const pts = this.active(g, dt).filter(p => !lever || p.mouse || p === this.cur || lever.rest.includes(p)), taps = this.taps.map(p => ({ ...p, hit: true })); this.taps = [];
     // Pervaneli robotta her basış, parmağın yerine bakmadan robotu iter.
     if (g.id === 'rhythm') { for (const p of pts) if (p.hit) g.rhythmTap(); return []; }
@@ -370,9 +370,9 @@ export class Touch {
     if (g.id === 'sling') { const a = [...this.held].map(k => ARROWS[k]).filter(Boolean), c = this.cur; g.arrow = a.length ? { x: a.reduce((s, v) => s + v[0], 0), y: a.reduce((s, v) => s + v[1], 0) } : null; g.fire_ = !!c?.hit; if (c) { c.hit = false; pts.splice(0, pts.length, ...pts.filter(p => p !== c)); } }
     // Açı ustasında oklar çeneyi döndürür, kaldıraçta robotu ya da desteği kaydırır, yörüngede hız okunu çeker; Enter cevap verir.
     // Konvoyda oklar yönü verir; o sırada duran fare imleci unutulur, yoksa tuş bırakılınca robot geri dönerdi.
-    if (g.id === 'snake') g.boost = this.held.has(' ') || this.held.has('Enter') || lever.push || pts.some(p => p.mouse && p.on);
-    if ((g.id === 'snake' || g.id === 'flight') && [...this.held].some(k => ARROWS[k])) { for (const [id, p] of this.points) if (!p.on) this.points.delete(id); pts.splice(0, pts.length, ...pts.filter(p => p.on)); }
-    if (g.id === 'angles' && !g.angle_?.cards || g.id === 'lever' || g.id === 'orbit' || g.id === 'cubes' || g.id === 'snake' || g.id === 'flight') { const a = [...this.held].map(k => ARROWS[k]).filter(Boolean), c = this.cur; g.arrow = a.length ? { x: a.reduce((s, v) => s + v[0], 0), y: a.reduce((s, v) => s + v[1], 0) } : null; g.fire_ = !!c?.hit; if (c) { c.hit = false; pts.splice(0, pts.length, ...pts.filter(p => p !== c)); } }
+    const convoy = g.id === 'snake' || g.mode?.id === 'arena'; if (convoy) g.boost = this.held.has(' ') || this.held.has('Enter') || lever.push || pts.some(p => p.mouse && p.on);
+    if ((convoy || g.id === 'flight') && [...this.held].some(k => ARROWS[k])) { for (const [id, p] of this.points) if (!p.on) this.points.delete(id); pts.splice(0, pts.length, ...pts.filter(p => p.on)); }
+    if (g.id === 'angles' && !g.angle_?.cards || g.id === 'lever' || g.id === 'orbit' || g.id === 'cubes' || convoy || g.id === 'flight') { const a = [...this.held].map(k => ARROWS[k]).filter(Boolean), c = this.cur; g.arrow = a.length ? { x: a.reduce((s, v) => s + v[0], 0), y: a.reduce((s, v) => s + v[1], 0) } : null; g.fire_ = !!c?.hit; if (c) { c.hit = false; pts.splice(0, pts.length, ...pts.filter(p => p !== c)); } }
     if (lever?.dir) { g.arrow = lever.dir; pts.length = taps.length = 0; }
     // Buz Küpleri'nde parmak basılan yerden bir yöne kayınca küpler o yana gider; her basış bir kez kaydırır.
     if (g.id === 'cubes') { g.flick = null; for (const p of new Set([...pts, ...this.points.values()])) { const dx = p.x - p.x0, dy = p.y - p.y0; if ((p.on || p.tapped) && !p.swiped && Math.hypot(dx, dy) > U * .05) { p.swiped = true; g.flick = { x: dx, y: dy }; } p.tapped = false; } return []; }

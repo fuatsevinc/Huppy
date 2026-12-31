@@ -4,18 +4,18 @@
 // Dünya: x sağa, z oyuncuya doğru, birim santim; yaprağın ortası (0, 0). m damlanın suyu, yarıçapı size(m). Görüntü dew3d.js içindedir, cihaz onu açamazsa aşağıdaki düz çizim sürer; ikisi de dewCam kamerasını kullanır.
 import { GAMES, Game, SPRITES, loadSprites, sprite, hasSprite } from './games.js';
 import { curled } from './swing.js';
+import { BURR, EDGE, FIRST, LX, LZ, size, speed } from '../net/pond.js';
 const TAU = Math.PI * 2, INK = '#1c1430', clamp = (v, a, b) => Math.min(b, Math.max(a, v)), hash = n => { const v = Math.sin(n * 127.1 + 11.7) * 43758.5453; return v - Math.floor(v); };
-export const LX = 26, LZ = 18, FOV = 30, TILT = 60 * Math.PI / 180, FIRST = 4, GOAL = 46, FOOD = 125, BURR = 1.45, EDGE = 1.18;   // GOAL: yaprağı bitiren su. EDGE: yutmak için gereken fark
-export const size = m => .42 * Math.sqrt(m);
+export const FOV = 30, TILT = 60 * Math.PI / 180, GOAL = 46, FOOD = 125;   // GOAL: yaprağı bitiren su
+export { BURR, EDGE, FIRST, LX, LZ, size };
 // foes: renkli damla sayısı (ilk, yaprak başına artış, en çok); quick: hız çarpanı; big: oyuncuya göre en büyük boy.
 export const RULES = { klasik: { foes: [7, 1, 11], quick: .74, big: 2.4 }, sure: { foes: [8, 1, 10], quick: .74, big: 2, free: true, grow: 1.4 }, sakin: { foes: [7, 0, 7], quick: .5, big: .7, free: true, calm: true, grow: 1.6 } };
 // Yaprağın içi: kenara uzaklık. 0 ortası, 1 kenarı.
 export const inside = (x, z) => Math.pow(Math.abs(x / LX), 2.6) + Math.pow(Math.abs(z / LZ), 2.6);
 const keep = (o, r) => { const k = inside(o.x, o.z), top = 1 - Math.min(.5, r * .10); if (k > top) { const s = Math.pow(top / k, 1 / 2.6); o.x *= s; o.z *= s; return true; } return false; };
 const FLAT = ['robot-merhaba', 'robot-sevinc'];
-GAMES.push({ id: 'dew', icon: 'damla-robot', lives: 3, plain: true, ownEnd: true, load: root => import('./dew3d.js').then(m => m.open(root)).catch(async e => { await loadSprites(root, FLAT); throw e; }), art: [], modes: [{ id: 'klasik', stars: [60, 150, 300] }, { id: 'sure', how: 'dewRush', def: { lives: 0, time: 90 }, stars: [40, 90, 160] }, { id: 'sakin', how: 'dewCalm', def: { lives: 0, time: 90, calm: true }, stars: [80, 180, 300] }] });
+GAMES.push({ id: 'dew', icon: 'damla-robot', lives: 3, plain: true, ownEnd: true, load: root => import('./dew3d.js').then(m => m.open(root)).catch(async e => { await loadSprites(root, FLAT); throw e; }), art: [], modes: [{ id: 'klasik', stars: [60, 150, 300] }, { id: 'sure', how: 'dewRush', def: { lives: 0, time: 90 }, stars: [40, 90, 160] }, { id: 'sakin', how: 'dewCalm', def: { lives: 0, time: 90, calm: true }, stars: [80, 180, 300] }, { id: 'arena', stars: [40, 120, 250], def: { lives: 3 } }] });   // arena: çevrimiçi ortak yaprak, dew-arena.js ve net/pond.js
 SPRITES.push('damla-robot');
-const speed = m => 7.6 / Math.pow(m, .16);
 // Damlanın gideceği yön: büyüğünden kaçar, küçüğünü kovalar, yoksa çevresindeki en bol çiye gider. Hem renkli damlalar hem testteki yapay oyuncu kullanır.
 export function seek(Q, me) {
   let fx = 0, fz = 0, fear = 0, best = null; const r = size(me.m); for (const o of Q.drops) { if (o === me || o.gone > 0 || me.foe && o.foe) continue; const dx = o.x - me.x, dz = o.z - me.z, d = Math.hypot(dx, dz) || 1, near = d - size(o.m) - r; if (o.m > me.m * EDGE && !(me.inv > 0) && near < 2.6) { const w = 1 / Math.max(.2, near); fx -= dx / d * w; fz -= dz / d * w; fear += w; } else if (me.m > o.m * EDGE && !(o.inv > 0) && near < (me.foe ? 5 : 7)) { const v = 3 / (near + 1.2); if (!best || v > best.v) best = { x: o.x, z: o.z, v }; } }
@@ -42,7 +42,7 @@ Object.assign(Game.prototype, {
     const o = this.dewPoint(Q.me.x, Q.me.z), dx = p.x - o.x, dy = (p.y - o.y) * 1.12, d = Math.hypot(dx, dy), k = clamp((d / Math.min(this.W, this.H) - .03) / .17, 0, 1); return d ? [dx / d * k, dy / d * k, go] : [0, 0, go];
   },
   dew(dt, hands) {
-    const Q = this.dew_ ||= this.dewStart(), R = this.dewRules(), me = Q.me; this.stars = this.mode?.stars; if (this.ending > 0) return; Q.t += dt; Q.age += dt; const h = Math.min(dt, .05); if (Q.win > 0) { Q.win -= dt; if (Q.win <= 0) { Q.level++; this.dewLeaf(Q); this.say('go'); return; } }
+    if (this.mode?.id === 'arena') { this.pond(dt, hands); return; } const Q = this.dew_ ||= this.dewStart(), R = this.dewRules(), me = Q.me; this.stars = this.mode?.stars; if (this.ending > 0) return; Q.t += dt; Q.age += dt; const h = Math.min(dt, .05); if (Q.win > 0) { Q.win -= dt; if (Q.win <= 0) { Q.level++; this.dewLeaf(Q); this.say('go'); return; } }
     const [ax, az, go] = this.dewAim(Q, hands);
     for (const o of Q.drops) {
       o.look += (size(o.m) - o.look) * (1 - Math.exp(-h * 8)); o.inv = Math.max(0, o.inv - h); o.rest = Math.max(0, o.rest - h); o.dash = Math.max(0, o.dash - h); if (o.gone > 0) { o.gone -= h; if (o.gone <= 0 && !o.foe) this.dewBack(Q); continue; }
@@ -71,15 +71,15 @@ Object.assign(Game.prototype, {
   dewBack(Q) { const p = this.dewSpot(Q, 0, 1), far = Array.from({ length: 12 }, () => this.dewSpot(Q)).concat(p).map(p => ({ p, d: Math.min(99, ...Q.drops.filter(o => o.foe && !(o.gone > 0)).map(o => Math.hypot(o.x - p.x, o.z - p.z) - size(o.m))) })).sort((a, b) => b.d - a.d)[0].p, me = Q.me; Object.assign(me, { x: far.x, z: far.z, vx: 0, vz: 0, m: Math.max(FIRST, me.m * .6), look: .1, inv: 2.5, gone: 0, by: null, dash: 0 }); },
 
   // ---- çizim: kamera yukarıdan eğik bakar, damla büyüdükçe uzaklaşır
-  dewSpan(Q) { const s = 7.6 + size(Q.me.m) * 3.4; return Math.max(s, s * .72 * this.H / this.W); },
+  dewSpan(Q) { const s = Q.wide ? 11.5 + size(Q.me.m) * 3.1 : 7.6 + size(Q.me.m) * 3.4; return Math.max(s, s * .72 * this.H / this.W); },
   dewCam() { const Q = this.dew_, view = Q?.zoom || (Q ? Q.zoom = this.dewSpan(Q) : 9), d = view / 2 / Math.tan(FOV * Math.PI / 360), c = Q?.look || { x: 0, z: 0 }; return { x: c.x, y: Math.sin(TILT) * d, z: c.z + Math.cos(TILT) * d, view, d, tx: c.x, tz: c.z }; },
   dewPoint(x, z, y = 0) { const C = this.dewCam(), s = Math.sin(TILT), c = Math.cos(TILT), a = y - C.y, b = z - C.z, deep = Math.max(.1, -a * s - b * c), k = this.H / 2 / Math.tan(FOV * Math.PI / 360) / deep; return { x: this.W / 2 + (x - C.x) * k, y: this.H / 2 - (a * c - b * s) * k, s: k }; },
   dewDraw(x, dt = .016) {
-    const Q = this.dew_ ||= this.dewStart(), { W, H } = this, art = this.view?.scene?.render?.({ Q, C: this.dewCam(), W, H, t: this.clock, dt, end: this.ending > 0, calm: !!this.dewRules().calm }); this.deep_ = !!art; x.save(); if (art) { x.drawImage(art, 0, 0, W, H); if (!this.touch && this.view.frame) this.wildMirror(x); } else this.dewFlat(x, Q); x.restore();
+    if (this.mode?.id === 'arena' && !this.pondReady()) return; const Q = this.dew_ ||= this.dewStart(), { W, H } = this, art = this.view?.scene?.render?.({ Q, C: this.dewCam(), W, H, t: this.clock, dt, end: this.ending > 0, calm: !!this.dewRules().calm }); this.deep_ = !!art; x.save(); if (art) { x.drawImage(art, 0, 0, W, H); if (!this.touch && this.view.frame) this.wildMirror(x); } else this.dewFlat(x, Q); x.restore(); if (this.arena_) this.pondOver(x);
   },
   dewFlat(x, Q) {
     const { W, H } = this, at = (a, b) => this.dewPoint(a, b), ball = (o, r, fill, line) => { const p = at(o.x, o.z); if (p.x < -r * p.s || p.x > W + r * p.s || p.y < -r * p.s || p.y > H + r * p.s) return p; x.fillStyle = fill; x.strokeStyle = line; x.lineWidth = Math.max(1.5, p.s * .06); x.beginPath(); x.arc(p.x, p.y, r * p.s, 0, TAU); x.fill(); x.stroke(); return p; };
-    x.globalAlpha = this.touch ? 1 : .6; x.fillStyle = '#1f4a2a'; x.fillRect(0, 0, W, H); x.fillStyle = '#58b04a'; x.beginPath(); for (let i = 0; i < 80; i++) { const a = i / 80 * TAU, c = Math.cos(a), s = Math.sin(a), k = Math.pow(Math.pow(Math.abs(c), 2.6) + Math.pow(Math.abs(s), 2.6), -1 / 2.6), p = at(c * k * LX, s * k * LZ); x.lineTo(p.x, p.y); } x.fill(); x.globalAlpha = 1;
+    x.globalAlpha = this.touch ? 1 : .6; x.fillStyle = '#1f4a2a'; x.fillRect(0, 0, W, H); x.fillStyle = '#58b04a'; x.beginPath(); for (let i = 0; i < 80; i++) { const a = i / 80 * TAU, c = Math.cos(a), s = Math.sin(a), k = Math.pow(Math.pow(Math.abs(c), 2.6) + Math.pow(Math.abs(s), 2.6), -1 / 2.6), p = at(c * k * LX * (Q.wide || 1), s * k * LZ * (Q.wide || 1)); x.lineTo(p.x, p.y); } x.fill(); x.globalAlpha = 1;
     for (const f of Q.food) ball(f, size(f.m), f.pil ? '#4dffa0' : 'rgba(200,245,255,.85)', '#7fcfe8'); for (const b of Q.burrs) ball(b, BURR * .8, '#8a5a2c', INK); for (const o of [...Q.drops].sort((a, b) => a.m - b.m)) { if (o.gone > 0) continue; const p = ball(o, o.look, o.foe ? ['#ff6f9c', '#ffab2e', '#a874ff', '#c6e02f', '#ff7a4a'][o.tone] : 'rgba(110,215,255,.75)', o.foe && o.m > Q.me.m * EDGE ? '#ff2b4e' : '#ffffff'); if (!o.foe && hasSprite('robot-merhaba')) { const k = o.look * p.s * 1.5; x.drawImage(sprite('robot-merhaba'), p.x - k / 2, p.y - k / 2, k, k); } }
   },
 });
