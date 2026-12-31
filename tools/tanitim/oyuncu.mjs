@@ -33,7 +33,9 @@ export const WRAP = `
   };
   globalThis.__setGame = g => { now = g; };
 })();`;
+// Testlerin en üstündeki `const X = await import('…')` satırları tarayıcı paketinde çalışmaz, düz import'a çevrilir.
+const still = s => { const up = []; s = s.replace(/^(?:const|let) .*await import\(.*$/gm, l => l.replace(/await import\((['"][^'"]+['"])\)/g, (_, q) => (up.push(`import * as __ust${up.length} from ${q};`), `__ust${up.length - 1}`))); return up.join('\n') + '\n' + s; };
 export async function bundle(file, format = 'esm') {
-  const { rolldown } = await import('rolldown'), dir = mkdtempSync(tmpdir() + '/oyuncu-'), f = dir + '/' + file.replace('.test', ''); writeFileSync(f, source(file, format === 'esm'));
+  const { rolldown } = await import('rolldown'), dir = mkdtempSync(tmpdir() + '/oyuncu-'), f = dir + '/' + file.replace('.test', ''); writeFileSync(f, still(source(file, format === 'esm')));
   const b = await rolldown({ input: f, platform: format === 'esm' ? 'node' : 'browser', onLog: () => {}, plugins: [{ name: 'kok', load: q => q === '\0bos' ? 'export default {}; export const spawnSync = () => ({}), execFileSync = () => "", tmpdir = () => "", join = () => "", fileURLToPath = () => "";' : null, resolveId: q => format !== 'esm' && (q.startsWith('node:') || q === 'sharp') ? '\0bos' : q.startsWith('/src/') || q.startsWith('/tools/') ? ROOT + q.slice(1) : null }], resolve: { modules: [ROOT + 'node_modules'] } }); const out = (await b.generate({ format, name: 'OYUNCU', codeSplitting: false })).output[0].code; await b.close(); return out;
 }
