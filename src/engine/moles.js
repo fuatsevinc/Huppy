@@ -89,8 +89,14 @@ Object.assign(Game.prototype, {
     x.save(); x.translate(X, Y); x.rotate(a); x.lineJoin = 'round'; x.strokeStyle = INK; x.lineWidth = r * .06; x.fillStyle = '#ffcb2e'; x.beginPath(); x.moveTo(-r * .7, 0); x.bezierCurveTo(-r * .72, -r * .82, r * .72, -r * .82, r * .7, 0); x.closePath(); x.fill(); x.stroke();
     x.fillStyle = '#fff3b8'; x.beginPath(); x.ellipse(-r * .32, -r * .34, r * .1, r * .17, .5, 0, TAU); x.fill(); x.fillStyle = '#ff8a14'; x.beginPath(); x.roundRect(-r * .11, -r * .68, r * .22, r * .66, r * .08); x.fill(); x.stroke(); x.fillStyle = '#ffb21a'; x.beginPath(); x.roundRect(-r * .84, -r * .07, r * 1.68, r * .18, r * .09); x.fill(); x.stroke(); x.restore();
   },
+  // Üç boyutlu bahçe (mole3d.js); açılmazsa aşağıdaki düz çizim sürer.
+  moleScene(x, scene, A, S, hint) {
+    const { W, H, U, clock } = this, dt = clock - (S.drawn ?? clock); S.drawn = clock; scene.seat(A, W, H, U, !this.touch);
+    const mood = this.flash > .1 ? 'oops' : this.t < S.until || A.some(a => a.stun > 0) || S.wait > 0 ? 'joy' : ''; x.drawImage(scene.render({ holes: A, hats: S.hats, hint, mood, t: clock, dt }), 0, 0, W, H);
+  },
   moleDraw(x) {
     const { clock } = this, A = this.holes(), S = this.mole_, hint = S.list && S.idle > 5 ? S.list[S.at] : null;
+    const scene = this.view?.scene?.moles ? this.view.scene : null; if (scene) return this.moleScene(x, scene, A, S, hint);
     for (const a of A) {
       const { r } = a, q = r * 1.12 * 2.5; x.drawImage(sprite('çukur'), a.x - q / 2, a.y - q / 2, q, q); if (a.up <= .03) continue;
       const s = r * 2.1, top = a.y + r * .15 - s * .92 * a.up, hit = a.stun > 0, sq = hit ? Math.sin(a.stun / .4 * Math.PI) * .16 : 0, dx = a.no ? Math.sin(a.no * 40) * r * .1 : 0, name = a.bad ? 'kirpi' : a.gold ? 'altınköstebek' : a.kind === 'saat' ? 'saat' : 'köstebek';
