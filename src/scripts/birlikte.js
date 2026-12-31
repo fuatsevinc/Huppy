@@ -5,15 +5,16 @@ import { fill } from '../i18n/oyun.js';
 import { players } from './oyuncu.js';
 
 export class Together {
-  // day: online yarış (scripts/yaris.js); yarışta pencere aynı işi onun bağlantısıyla yapar.
+  // day: açık online yarışı ya da maçı veren işlev (scripts/yaris.js, scripts/mac.js); pencere aynı işi onun bağlantısıyla yapar.
   constructor($, game, day) {
-    this.$ = $; this.game = game; this.day = day; this.T = JSON.parse($('birlikte').dataset.yazi); this.called = !!meet.at;
+    this.$ = $; this.game = game; this.days = day; this.T = JSON.parse($('birlikte').dataset.yazi); this.called = !!meet.at;
     $('cagir').onclick = () => this.open(); $('birkapat').onclick = () => this.close(); $('birpay').onclick = () => this.send(); $('birgor').onclick = () => this.turn();
     $('birlikte').onclick = e => { if (e.target === $('birlikte')) this.close(); }; $('birlikte').onkeydown = e => { e.stopPropagation(); if (e.key === 'Escape') this.close(); };
     $('birizin').onsubmit = e => { e.preventDefault(); this.allow(); };
     // Kart başka sekmede açılırsa dönünce ad burada da görünür.
     addEventListener('storage', () => { this.recall(); if (!$('birlikte').hidden) this.show(); });
   }
+  get day() { return this.days?.(); }
   get shown() { return !this.$('birlikte').hidden; }
   get race() { return this.T.race && this.day?.on && this.day.link.game === this.T.race ? this.day : null; }
   get arena() { const g = this.game(), r = this.race; if (r) return { link: r.link, seen: r.link.online && r.link.names.get(r.link.s?.me), n: r.number(), slow: !r.link.online }; const A = !this.T.race && g?.mode?.id === 'arena' ? g.arena_ : null; return A ? { link: A.link, seen: A.link.online && A.names.get(A.id), n: g.arenaNumber(), slow: A.t <= 3 } : null; }
@@ -38,7 +39,7 @@ export class Together {
     if (c) players.reveal(c.id, T.race ? 2 : true); this.asked = performance.now(); $('birizin').hidden = true; this.recall(); this.show(); $('birgor').focus({ preventScroll: true });
   }
   async send() {
-    const { $, T } = this, L = this.arena?.link, spot = L?.spot() || '1', url = `${location.origin}${location.pathname}?alan=${spot}`, note = L?.online ? '' : T.late; $('birsoz').textContent = note;
+    const { $, T } = this, L = this.arena?.link, spot = L?.spot() || '1', url = `${location.origin}${location.pathname}?${L?.param || 'alan'}=${spot}`, note = L?.online ? '' : T.late; $('birsoz').textContent = note;
     if (navigator.share && matchMedia('(pointer: coarse)').matches) { try { await navigator.share({ text: T.text, url }); return; } catch (e) { if (e.name === 'AbortError') return; console.warn(e); } }
     try { await navigator.clipboard.writeText(`${T.text} ${url}`); $('birsoz').textContent = [T.copied, note].filter(Boolean).join(' '); } catch { $('birsoz').textContent = `${T.text} ${url}`; }
   }

@@ -25,18 +25,18 @@ Object.assign(Game.prototype, {
   rowPlace() { const { U, W, H } = this, tall = H > W, S = tall ? Math.min(W * .88, H * .5) : H * .64, x = W / 2 - S / 2, y = tall ? H * .57 - S / 2 : H * .235, s = S / 3; return { S, s, x, y, at: Array.from({ length: 9 }, (_, i) => ({ x: x + (i % 3 + .5) * s, y: y + ((i / 3 | 0) + .5) * s })), chips: tall ? { x: W / 2, y: U * .45 } : { x: W * .44, y: H * .115 } }; },
   rowSpots() { const P = this.rowPlace(); return P.at.map((p, i) => ({ ...p, i, r: P.s * .5 })); },
   // Elin başlayanı her turda değişir.
-  rowDeal() { const o = this.row_, round = (o?.round ?? -1) + 1; this.row_ = { B: Array(9).fill(null), age: Array(9).fill(0), hold: Array(9).fill(0), order: [[], []], round, turn: round % 2, wins: o?.wins || [0, 0], line: null, think: 1, end: 0, moves: 0, last: false }; },
+  rowDeal() { const o = this.row_, round = (o?.round ?? -1) + 1; this.row_ = { B: Array(9).fill(null), age: Array(9).fill(0), hold: Array(9).fill(0), order: [[], []], round, turn: (round + (this.duel?.first === false ? 1 : 0)) % 2, wins: o?.wins || [0, 0], line: null, think: 1, end: 0, moves: 0, last: false }; },
   row(dt, hands) {
     this.stars = this.mode.stars; if (!this.row_) this.rowDeal(); const Q = this.row_; for (let i = 0; i < 9; i++) if (Q.B[i] !== null) Q.age[i] += dt;
     if (Q.end > 0) { if ((Q.end -= dt) <= 0) { if (Q.last) { Q.end = .001; this.finish(); } else this.rowDeal(); } return; }
-    if (this.mode.id !== 'iki' && Q.turn === 1) { if ((Q.think -= dt) <= 0) { Q.think = .8; this.rowPut(robotMove(this.mode.id, Q.B, 1, Q.order)); } return; }
+    if (this.mode.id !== 'iki' && Q.turn === 1) { const d = this.duel?.take(); if (d === null) return; if (d !== undefined) { if (d < 9 && Q.B[d] === null) this.rowPut(d); else this.duel.gone(); return; } if ((Q.think -= dt) <= 0) { Q.think = .8; this.rowPut(robotMove(this.mode.id, Q.B, 1, Q.order)); } return; }
     for (const { i, x, y, r } of this.rowSpots()) {
       const on = Q.B[i] === null && hands.some(h => Math.abs(h.l[8].x - x) < r * .9 && Math.abs(h.l[8].y - y) < r * .9 && (!this.touch || h.tap)); if (!on) { Q.hold[i] = Math.max(0, Q.hold[i] - dt * 3); continue; }
       Q.hold[i] += dt; if (this.touch || Q.hold[i] >= HOLD) { this.rowPut(i); return; }
     }
   },
   rowPut(i) {
-    const Q = this.row_, who = Q.turn, P = this.rowPlace(), solo = this.mode.id !== 'iki'; Q.hold.fill(0);
+    const Q = this.row_, who = Q.turn, P = this.rowPlace(), solo = this.mode.id !== 'iki'; Q.hold.fill(0); if (!who) this.duel?.put(i);
     if (this.mode.id === 'kayan' && Q.order[who].length === 3) { const o = Q.order[who].shift(); Q.B[o] = null; }
     Q.B[i] = who; Q.age[i] = 0; Q.order[who].push(i); Q.moves++; this.say('pop', who ? .8 : 1.1); this.burst(P.at[i].x, P.at[i].y, TEAM[who], 8, .5);
     const w = winner(Q.B), draw = !w && (!Q.B.includes(null) || Q.moves >= 40); if (!w && !draw) { Q.turn = 1 - who; Q.think = .8; return; }
@@ -59,7 +59,7 @@ Object.assign(Game.prototype, {
     if (Q.line) { const a = P.at[Q.line[0]], b = P.at[Q.line[2]], f = clamp((2 - Q.end) * 3, 0, 1); for (const [c, w] of [[INK, .1], ['#7dff9b', .06]]) { x.strokeStyle = c; x.lineWidth = s * w; x.beginPath(); x.moveTo(a.x, a.y); x.lineTo(a.x + (b.x - a.x) * f, a.y + (b.y - a.y) * f); x.stroke(); } }
     // Oyuncular ve kazandıkları eller. Sırası gelen büyür, robotun anteni vardır.
     for (const i of [0, 1]) {
-      const on = Q.end > 0 ? Q.line && Q.B[Q.line[0]] === i : Q.turn === i, w = U * .25, h = U * .12 * (on ? 1.1 + .03 * Math.sin(t0 * 6) : .9), cx = P.chips.x + (i ? 1 : -1) * U * .14, Y = P.chips.y, q = h * 1.02, bot = i && this.mode.id !== 'iki'; x.globalAlpha = on ? 1 : .65;
+      const on = Q.end > 0 ? Q.line && Q.B[Q.line[0]] === i : Q.turn === i, w = U * .25, h = U * .12 * (on ? 1.1 + .03 * Math.sin(t0 * 6) : .9), cx = P.chips.x + (i ? 1 : -1) * U * .14, Y = P.chips.y, q = h * 1.02, bot = i && this.mode.id !== 'iki' && (!this.duel || this.duel.robot); x.globalAlpha = on ? 1 : .65;
       box(cx - w / 2, Y - h / 2, w, h, h / 2, TEAM[i], on ? '#fff' : INK, U * .008); x.drawImage(sprite(TOY[i]), cx - w / 2 + h * .04, Y - q / 2, q, q);
       if (bot) { const X = cx - w / 2 + h * .55; x.strokeStyle = INK; x.lineWidth = U * .006; x.beginPath(); x.moveTo(X, Y - h * .38); x.lineTo(X, Y - h * .62); x.stroke(); x.fillStyle = '#ffcb2e'; x.beginPath(); x.arc(X, Y - h * .66, h * .09, 0, TAU); x.fill(); x.stroke(); }
       for (let k = 0; k < WINS; k++) { x.fillStyle = k < Q.wins[i] ? '#ffcb2e' : '#0004'; x.beginPath(); x.arc(cx + w * (.07 + k * .145), Y, h * .13, 0, TAU); x.fill(); } x.globalAlpha = 1;
