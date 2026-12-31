@@ -19,13 +19,13 @@ const recording = () => !!globalThis.document?.querySelector?.('#cam.kayit');
 const mix = (a, b, k) => ({ x: a.x + (b.x - a.x) * k, y: a.y + (b.y - a.y) * k });
 
 const turned = Game.prototype.turned;
-// Öbür ortak alanların kendi işlevleri, oyunun kimliğiyle: keep, fix, see, at, land ve isteğe bağlı hear, spot (haritadaki yeri), free (turbo hep açık), high (adlar ekranın üstüne kadar yazılır). Yoksa Robot Konvoyu'nunkiler çalışır.
+// Öbür ortak alanların kendi işlevleri, oyunun kimliğiyle: keep, fix, see, at, land ve isteğe bağlı hear, spot (haritadaki yeri), free (turbo hep açık), worn (robotlar görünür, oyuncunun tasarımı da gider), high (adlar ekranın üstüne kadar yazılır). Yoksa Robot Konvoyu'nunkiler çalışır.
 export const KITS = {};
 Object.assign(Game.prototype, {
   // Ekran dönünce bağlantı ve alan sürer.
   turned(...a) { const g = turned.apply(this, a); if (this.arena_) g.arena_ = this.arena_; return g; },
   arenaOpen() {
-    const A = this.arena_ = { food: new Map(), snaps: [], me: null, dir: undefined, happy: 9, t: 0, falls: null, got: null, top: [], map: [], names: new Map(), people: 0, total: 0, rank: 0, eye: null, clock: 0, lead: null, off: 0 };
+    const A = this.arena_ = { food: new Map(), snaps: [], me: null, dir: undefined, happy: 9, t: 0, falls: null, got: null, top: [], map: [], names: new Map(), looks: new Map(), people: 0, total: 0, rank: 0, eye: null, clock: 0, lead: null, off: 0 };
     A.link = new Link(m => this.arenaHear(A, m), address(), WORLDS[this.id]); A.link.keep = KITS[this.id] ? () => this[KITS[this.id].keep](A) : () => A.me && A.me.state === 'yuru' ? { x: A.me.x, y: A.me.y, n: A.me.n, got: A.got || 0, falls: A.falls || 0 } : { n: A.me?.n || 0, got: A.got || 0, falls: A.falls || 0 };
     this.arenaCall(A);
     // Oyundan çıkınca player.js arenaShut çağırır; bu da ekranı kapatılıp unutulan oyun içindir.
@@ -33,11 +33,11 @@ Object.assign(Game.prototype, {
   },
   arenaShut(A = this.arena_) { if (!A) return; clearInterval(A.guard); A.link.close(); if (this.arena_ === A && !this.over) this.arena_ = null; },
   // Karttaki takma ad: oyuncu kendi ekranında hep görür. Öbür oyunculara ancak bir büyük izin verdiyse gider (player.js).
-  arenaCall(A = this.arena_) { if (!A) return; const c = players.mine; A.name = c?.ad || ''; A.link.call((this.id === 'snake' ? c?.acik : c?.acik === 2) ? c.ad : ''); },
+  arenaCall(A = this.arena_) { if (!A) return; const c = players.mine; A.name = c?.ad || ''; A.link.call((this.id === 'snake' ? c?.acik : c?.acik === 2) ? c.ad : ''); if (this.id === 'snake' || KITS[this.id]?.worn) A.link.wear(c?.robot || ''); },
   arenaHear(A, m) {
     if (KITS[this.id]?.hear) this[KITS[this.id].hear](A, m);
-    if (m.kind === 'rules') return; if (m.kind === 'names') { A.names = m.names; return; }
-    if (m.kind === 'hello') { A.names = new Map(); A.got = A.falls = null; A.id = m.id; A.food = new Map(m.food.map(f => [f.id, { ...f, age: 1 }])); A.snaps = []; A.lead = null; A.base = null; if (A.me) A.me.fix = true; return; }
+    if (m.kind === 'rules') return; if (m.kind === 'names') { A.names = m.names; return; } if (m.kind === 'looks') { A.looks = m.looks; return; }
+    if (m.kind === 'hello') { A.names = new Map(); A.looks = new Map(); A.got = A.falls = null; A.id = m.id; A.food = new Map(m.food.map(f => [f.id, { ...f, age: 1 }])); A.snaps = []; A.lead = null; A.base = null; if (A.me) A.me.fix = true; return; }
     for (const f of m.add) A.food.set(f.id, { ...f, age: 0 }); for (const id of m.del) A.food.delete(id); Object.assign(A, { top: m.top, map: m.map, people: m.people, total: m.total, rank: m.rank });
     // Sunucunun saati: iletiler dalgalı gelse de görüntü düzgün akar.
     const now = performance.now() / 1000; if (A.base == null) { A.base = 0; A.ms = m.ms; } else { A.base += ((m.ms - A.ms) & 65535) / 1000; A.ms = m.ms; } const lead = now - A.base; A.lead = A.lead == null || lead < A.lead || lead > A.lead + 1 ? lead : A.lead + (lead - A.lead) * .02;
@@ -56,7 +56,7 @@ Object.assign(Game.prototype, {
   // Ötekilerin çizileceği an: gelen son iletiden biraz geride.
   arenaOthers(A) {
     const S = A.snaps, t = performance.now() / 1000 - (A.lead ?? 0) - LATE; if (!S.length) return []; let i = S.length - 1; while (i > 0 && S[i - 1].at >= t) i--; const b = S[i], a = S[i - 1] || b, k = b.at > a.at ? clamp((t - a.at) / (b.at - a.at), 0, 1) : 1;
-    return [...b.near.values()].filter(p => p.id !== A.id).map(p => { const q = a.near.get(p.id); if (!q || D(p, q) > 5) return p; return { ...p, ...mix(q, p, k), ang: q.ang + wrap(p.ang - q.ang) * k, ...(p.h != null && { h: q.h + (p.h - q.h) * k }), cars: p.cars.map((c, j) => q.cars[j] ? mix(q.cars[j], c, k) : c) }; });
+    return [...b.near.values()].filter(p => p.id !== A.id).map(p => { p.look = A.looks.get(p.id) || ''; const q = a.near.get(p.id); if (!q || D(p, q) > 5) return p; return { ...p, ...mix(q, p, k), ang: q.ang + wrap(p.ang - q.ang) * k, ...(p.h != null && { h: q.h + (p.h - q.h) * k }), cars: p.cars.map((c, j) => q.cars[j] ? mix(q.cars[j], c, k) : c) }; });
   },
 
   arena(dt, hands) {
@@ -84,7 +84,7 @@ Object.assign(Game.prototype, {
   arenaScene() { const s = this.view?.scene; return s?.arena ? s.arena() : null; },
   arenaSee(o, P = this.snakePlace(), up = 1) { if (KITS[this.id]) return this[KITS[this.id].see](o, up); const s = this.arenaScene(); if (s?.f) return s.look(o, up); const e = this.arena_.eye || o; return { x: P.x + P.w / 2 + (o.x - e.x) * P.r, y: P.y + P.h / 2 + (o.y - e.y) * P.r }; },
   arenaAt(p, P = this.snakePlace()) { if (KITS[this.id]) return this[KITS[this.id].at](p); const s = this.arenaScene(); if (s?.f) return s.point(p); const e = this.arena_.eye || this.arena_.me; return { x: e.x + (p.x - P.x - P.w / 2) / P.r, y: e.y + (p.y - P.y - P.h / 2) / P.r }; },
-  arenaWord() { const A = this.arena_, w = T.arena; if (!A?.me) return w.wait; if (A.hurt != null) return this.lives > 0 ? w.hit : w.last; if (A.dir == null) return this.kol ? w.goStick : this.touch ? w.goTouch : w.goHand; if (A.me.soft && A.t < 12) return w.safe; if (A.t > 14 && A.t < 40 && !A.boosted && A.link.fast && A.me.n > 3) return this.touch ? w.boost : w.fist; if (A.first) return w.first; return A.t < 14 ? w.care : ''; },
+  arenaWord() { const A = this.arena_, w = T.arena; if (!A?.me) return w.wait; if (A.hurt != null) return this.lives > 0 ? w.hit : w.last; if (A.dir == null) return this.wait > 0 ? '' : this.kol ? w.goStick : this.touch ? w.goTouch : w.goHand; if (A.me.soft && A.t < 12) return w.safe; if (A.t > 14 && A.t < 40 && !A.boosted && A.link.fast && A.me.n > 3) return this.touch ? w.boost : w.fist; if (A.first) return w.first; return A.t < 14 ? w.care : ''; },
   arenaName(p) { const w = T.arena; const A = this.arena_; if (p.id === A.id) return A.name && !recording() ? A.name : w.me; return !recording() && A.names.get(p.id) || fill(p.bot ? w.bot : w.player, { n: p.id + 1 }); },
   // Adını göstermeyen oyuncunun öbür ekranlardaki yazısı.
   arenaNumber() { return fill(T.arena.player, { n: (this.arena_?.id ?? 0) + 1 }); },

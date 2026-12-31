@@ -11,7 +11,7 @@ import { T } from '../i18n/oyun.js';
 
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v)), { HX, HY, N, run } = M_, SLOTS = 8, STEP = 5, ROW = M_.NX;   // STEP: pencere kaç karede bir kayar
 const tint = (id, me) => id === me ? 1 : 2 + id % 8;
-KITS.area = { keep: 'muralKeep', fix: 'pondFix', see: 'muralSee', at: 'muralAt', land: 'muralLand', hear: 'muralHear' };
+KITS.area = { keep: 'muralKeep', fix: 'pondFix', see: 'muralSee', at: 'muralAt', land: 'muralLand', hear: 'muralHear', worn: true };
 Object.assign(Game.prototype, {
   muralKeep(A) { const M = A.me; return M ? { ...(M.state === 'yuru' && { x: M.x, y: M.y }), got: A.got || 0, falls: A.falls || 0 } : {}; },
   muralStart() { const N = NX * NZ; return { seed: 1, n: 0, t: 0, level: 0, lost: 0, win: 0, zoom: 0, no: 0, share: 0, vast: { x: HX, z: HY }, ox: 1e9, oz: 0, own: new Uint8Array(N), line: new Uint8Array(N), when: new Float32Array(N).fill(-9), me: null, men: [], slots: Array(SLOTS).fill(null), cells: [], look: null, all: new Map() }; },
@@ -33,7 +33,7 @@ Object.assign(Game.prototype, {
   muralShow(A, Q, h) {
     const M = A.me, live = new Set(), me = Q.me ||= { id: 1, tone: 1, face: 0, step: 0 }; Object.assign(me, { x: M.x, z: M.y, vx: M.vx || 0, vz: M.vy || 0, gone: M.state === 'yuru' ? 0 : 1, inv: M.soft ? 1 : 0, fast: M.dash > 0 || M.fast > 0 ? 1 : 0 }); me.step += Math.hypot(me.vx, me.vz) * h;
     const seen = this.arenaOthers(A).filter(p => !p.down).sort((a, b) => D(a, M) - D(b, M)).slice(0, SLOTS); for (const p of seen) live.add(p.id); for (let i = 0; i < SLOTS; i++) if (Q.slots[i] && !live.has(Q.slots[i].no)) Q.slots[i] = null;
-    for (const p of seen) { let o = Q.slots.find(o => o?.no === p.id); if (!o) { const i = Q.slots.indexOf(null); o = Q.slots[i] = { no: p.id, id: p.id + 2, slot: i + 1, tone: tint(p.id, A.id), x: p.x, z: p.y, vx: 0, vz: 0, face: Math.PI / 2 - p.ang, step: 0, gone: 0 }; } const k = Math.max(h, .001); o.vx += (clamp((p.x - o.x) / k, -12, 12) - o.vx) * .25; o.vz += (clamp((p.y - o.z) / k, -12, 12) - o.vz) * .25; o.x = p.x; o.z = p.y; o.inv = p.soft ? 1 : 0; o.step += Math.hypot(o.vx, o.vz) * h; }
+    for (const p of seen) { let o = Q.slots.find(o => o?.no === p.id); if (!o) { const i = Q.slots.indexOf(null); o = Q.slots[i] = { no: p.id, id: p.id + 2, slot: i + 1, tone: tint(p.id, A.id), x: p.x, z: p.y, vx: 0, vz: 0, face: Math.PI / 2 - p.ang, step: 0, gone: 0 }; } const k = Math.max(h, .001); o.vx += (clamp((p.x - o.x) / k, -12, 12) - o.vx) * .25; o.vz += (clamp((p.y - o.z) / k, -12, 12) - o.vz) * .25; o.look = p.look; o.x = p.x; o.z = p.y; o.inv = p.soft ? 1 : 0; o.step += Math.hypot(o.vx, o.vz) * h; }
     Q.men = [me, ...Q.slots.filter(Boolean)]; Q.cells = [...A.food.values()].filter(f => Math.abs(f.x - M.x) < LX && Math.abs(f.y - M.y) < LZ).slice(0, 10).map(f => ({ x: f.x, z: f.y, born: f.born ??= Q.t - 1 }));
     if (!Q.look || Math.hypot(Q.look.x - M.x, Q.look.z - M.y) > 20) Q.look = { x: M.x, z: M.y }; const k = 1 - Math.exp(-h * 4.5); Q.look.x += (clamp(M.x, 5 - HX, HX - 5) - Q.look.x) * k; Q.look.z += (clamp(M.y, 4 - HY, HY - 4) - Q.look.z) * k;
     // Pencere kamerayla kayar; yukarısı uzağı gösterdiği için biraz yukarıdadır.
@@ -54,5 +54,5 @@ Object.assign(Game.prototype, {
   muralOver(x) {
     const A = this.arena_, M = A.me; if (!M || this.caught_) return; const P = this.snakePlace(), others = this.arenaOthers(A).filter(p => this.area_.slots.some(o => o?.no === p.id)); this.arenaTags(x, M.state === 'yuru' ? [...others, M] : others, P); if (this.kol && A.dir != null && A.hurt == null) this.arenaArrow(x, A, P); this.arenaBoard(x, A, P); if (this.touch) this.arenaButton(x, A); const s = this.muralWord(); if (s) boardText(x, s, P.text, A.hurt != null ? '#ffd0d6' : '#fff');
   },
-  muralWord() { const A = this.arena_, w = T.mural, a = T.arena; if (A.hurt != null) return this.lives > 0 ? w.hit : w.last; if (A.dir == null) return this.kol ? a.goStick : this.touch ? a.goTouch : a.goHand; if (A.t < 9) return w.draw; if (A.t < 17) return w.cut; if (A.t < 36 && !A.boosted && A.link.fast) return this.touch ? w.boost : w.fist; return A.first ? w.first : ''; },
+  muralWord() { const A = this.arena_, w = T.mural, a = T.arena; if (A.hurt != null) return this.lives > 0 ? w.hit : w.last; if (A.dir == null) return this.wait > 0 ? '' : this.kol ? a.goStick : this.touch ? a.goTouch : a.goHand; if (A.t < 9) return w.draw; if (A.t < 17) return w.cut; if (A.t < 36 && !A.boosted && A.link.fast) return this.touch ? w.boost : w.fist; return A.first ? w.first : ''; },
 });

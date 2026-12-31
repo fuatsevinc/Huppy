@@ -47,6 +47,7 @@ import { MIXES as NOOK, drawTile as nookTile, plate as nookPic } from '../engine
 import { drawRing } from '../engine/lido.js';
 import { drawPosy } from '../engine/posy.js';
 import { PICS } from '../engine/posy-rules.js';
+import { drawRill } from '../engine/rill.js';
 import { drawLotus } from '../engine/lotus.js';
 let puzzle3 = null;
 import { drawTruck } from '../engine/depot.js';
@@ -95,6 +96,7 @@ export const scenes = {
   four: ['#6fb6e8','#2f7a45','robot-sevinc robot-merhaba'],
   iq: ['#9a7bf0','#3a2a96','robot-dusun robot-sevinc'],
   panes: ['#8fd3ff','#2f5fae','robot-sevinc robot-merhaba'],
+  rill: ['#7ccf4a','#dff5a8','robot-sevinc robot-merhaba'],
   posy: ['#7ccf4a','#dff5a8','robot-sevinc robot-merhaba'],
   lido: ['#18a4dc','#7ff0e4','robot-sevinc robot-merhaba'],
   nook: ['#e6b06a','#8c5327','robot-sevinc robot-merhaba'],
@@ -668,6 +670,11 @@ export function paint(ctx, id, time, target) {
     case 'panes': {
       // Sayılar sırayla bulunur, camlar renklenir, sonunda balık görünür.
       if(!paneCard){ let k=5; paneCard=split(9,()=>(k=(k*16807)%2147483647)/2147483647); paneCard.forEach((c,i)=>{ c.k=(i*4+2)%9; }); } const t=time%5.4, n=t*2.4-.8, lit=i=>Math.min(1,Math.max(0,(n-paneCard[i].k)*2.2)), bob=Math.sin(time*2)*1.2; drawPanes(x,paneCard,'balik',58,44,37,lit,i=>lit(i)<.5?paneCard[i].k+1:''); draw(n>9?'robot-sevinc':'robot-merhaba',21,78+bob,38); break;
+    }
+    case 'rill': {
+      // Ortadaki taş iki kez döner, su pınardan çiçeğe varır.
+      const t=time%4.6, s=25, X0=9, Y0=22, turn=Math.min(1,Math.max(0,(t-.5)*4))+Math.min(1,Math.max(0,(t-1.3)*4)), go=i=>t<1.6?0:Math.min(1,Math.max(0,(t-1.6-i*.22)*6)), done=t>2.5; x.fillStyle='#8a5328'; x.beginPath(); x.roundRect(X0-3,Y0-3,s*2+6,s*2+6,4); x.fill();
+      [['S',1,1],['L',turn,go(0)],['E',2,0,'y'],['E',0,go(1),'p']].forEach(([k,rot,wet,hue],i)=>{ if(i===2){ x.fillStyle='#69b93f'; x.fillRect(X0,Y0+s,s,s); return; } const X=X0+(i%2+.5)*s, Y=Y0+((i>>1)+.5)*s; drawRill(x,X,Y,s,{k,rot},rot,wet); if(hue) drawPosy(x,X,Y-(done?Math.abs(Math.sin((t-2.5)*6))*1.5:0),s*.42,hue,.3+.7*wet); if(k==='S') for(let j=0;j<5;j++){ const u=(time*1.3+j/5)%1, a=j*2.4; x.beginPath(); x.arc(X+Math.cos(a)*u*5,Y+Math.sin(a)*u*5,1.2,0,7); x.fillStyle='#e8fbff'; x.fill(); } }); draw(done?'robot-sevinc':'robot-merhaba',83,84-(done?Math.abs(Math.sin(time*6))*4:0),28); break;
     }
     case 'posy': {
       // Çiçekler sırayla açar, sonunda ördek çıkar.

@@ -102,6 +102,7 @@ import '../engine/quay.js';
 import '../engine/nook.js';
 import '../engine/lido.js';
 import '../engine/posy.js';
+import '../engine/rill.js';
 import '../engine/flight.js';
 import '../engine/crawl.js';
 import '../engine/wild.js';
@@ -309,6 +310,7 @@ const CONTENT = {
   nook: { slug: 'bosluktaki-robot', category: 'zihin', color: '#12808a' },
   lido: { slug: 'deniz-simitleri', category: 'zihin', color: '#0e8fc4' },
   posy: { slug: 'cicekten-resim', category: 'zihin', color: '#3f9a3a' },
+  rill: { slug: 'pinardan-bahceye', category: 'zihin', color: '#1f8fd0' },
   depot: { slug: 'robot-deposu', category: 'zihin', color: '#a5652f' },
   chess: { slug: 'satranc', category: 'zihin', color: '#2d4f86' },
   checkers: { slug: 'dama', category: 'zihin', color: '#a5633a' },
