@@ -2,19 +2,16 @@
 // Klasik: üç can. Kendinden büyük mor delik yutarsa bir can gider, kaleyi yutunca yeni kasabaya geçilir. Süreli: 90 saniye, yutulunca küçülünür. Sakin: rakip yok, delik çabuk büyür.
 // Dünya: x sağa, z oyuncuya doğru, birim karış; kasabanın ortası (0, 0). Görüntü hole3d.js içindedir, cihaz onu açamazsa aşağıdaki düz çizim sürer; ikisi de holeCam kamerasını kullanır.
 import { GAMES, Game, SPRITES, loadSprites, sprite, hasSprite } from './games.js';
+import { BX, BY, KINDS, LANE } from '../net/burrow.js';
 const TAU = Math.PI * 2, INK = '#1c1430', clamp = (v, a, b) => Math.min(b, Math.max(a, v)), hash = n => { const v = Math.sin(n * 127.1 + 11.7) * 43758.5453; return v - Math.floor(v); };
-export const HX = 18, HZ = 14, FOV = 30, TILT = 56 * Math.PI / 180, ROADX = [-9, 0, 9], ROADZ = [-4.6, 4.6], LANE = .52;
+export const HX = 18, HZ = 14, FOV = 30, TILT = 56 * Math.PI / 180, ROADX = [-9, 0, 9], ROADZ = [-4.6, 4.6];
 // Deliğin boyları ve o boya gelmek için yutulması gereken puan.
 export const SIZE = [.5, .74, 1.04, 1.45, 1.95, 2.75], NEED = [0, 14, 46, 100, 165, 225];
 // rivals: mor delik sayısı (ilk, kasaba başına artış, en çok), quick: hızları, grow: oyuncunun büyüme çarpanı.
 export const RULES = { klasik: { rivals: [1, 1, 4], quick: 2.5, grow: 1 }, sure: { rivals: [1, .5, 2], quick: 2.5, grow: 1.5, free: true }, sakin: { rivals: [0, 0, 0], quick: 0, grow: 1.7, free: true, calm: true } };
-// Kasabadakiler: r sığacağı delik, h boyu, p puanı.
-export const KINDS = {
-  misket: { r: .16, h: .3, p: 1 }, kup: { r: .26, h: .4, p: 1 }, cicek: { r: .2, h: .5, p: 1 }, koni: { r: .32, h: .7, p: 2 }, ordek: { r: .42, h: .75, p: 2 }, top: { r: .5, h: .95, p: 2 },
-  araba: { r: .72, h: .7, p: 3 }, agac: { r: .66, h: 2, p: 3 }, ev: { r: 1.15, h: 1.9, p: 5 }, otobus: { r: 1.2, h: 1.1, p: 5 }, kule: { r: 1.5, h: 4.2, p: 8 }, degirmen: { r: 1.5, h: 3.6, p: 8 }, kale: { r: 2.4, h: 3.8, p: 20 },
-};
+export { KINDS } from '../net/burrow.js';   // kasabadakiler: ortak kasabayla (hole-arena.js) aynı
 const FLAT = ['robot-merhaba', 'robot-sevinc'];
-GAMES.push({ id: 'hole', icon: 'delik-robot', lives: 3, plain: true, ownEnd: true, load: root => import('./hole3d.js').then(m => m.open(root)).catch(async e => { await loadSprites(root, FLAT); throw e; }), art: [], modes: [{ id: 'klasik', stars: [150, 350, 800] }, { id: 'sure', how: 'holeRush', def: { lives: 0, time: 90 }, stars: [90, 200, 320] }, { id: 'sakin', how: 'holeCalm', def: { lives: 0, time: 90, calm: true }, stars: [100, 220, 340] }] });
+GAMES.push({ id: 'hole', icon: 'delik-robot', lives: 3, plain: true, ownEnd: true, load: root => import('./hole3d.js').then(m => m.open(root)).catch(async e => { await loadSprites(root, FLAT); throw e; }), art: [], modes: [{ id: 'klasik', stars: [150, 350, 800] }, { id: 'sure', how: 'holeRush', def: { lives: 0, time: 90 }, stars: [90, 200, 320] }, { id: 'sakin', how: 'holeCalm', def: { lives: 0, time: 90, calm: true }, stars: [100, 220, 340] }, { id: 'arena', stars: [80, 250, 600], def: { lives: 3 } }] });   // arena: çevrimiçi ortak kasaba, hole-arena.js ve net/burrow.js
 SPRITES.push('delik-robot');
 // Kasabayı kurar: dört sütun, üç sıra ada; adaların arası yol. Kale ortadaki iki adadan birindedir.
 export function town(seed) {
@@ -52,7 +49,7 @@ Object.assign(Game.prototype, {
   },
   holePull(Q, p) { const o = this.holePoint(Q.me.x, Q.me.z), dx = p.x - o.x, dy = (p.y - o.y) * 1.15, d = Math.hypot(dx, dy), k = clamp((d / Math.min(this.W, this.H) - .03) / .17, 0, 1); return d ? [dx / d * k, dy / d * k] : [0, 0]; },
   hole(dt, hands) {
-    const Q = this.hole_ ||= this.holeStart(), R = this.holeRules(), me = Q.me; this.stars = this.mode?.stars; if (this.ending > 0) return; Q.t += dt; Q.age += dt; const h = Math.min(dt, .05);
+    if (this.mode?.id === 'arena') { this.burrow(dt, hands); return; } const Q = this.hole_ ||= this.holeStart(), R = this.holeRules(), me = Q.me; this.stars = this.mode?.stars; if (this.ending > 0) return; Q.t += dt; Q.age += dt; const h = Math.min(dt, .05);
     if (Q.win > 0) { Q.win -= dt; if (Q.win <= 0) { Q.level++; this.holeTown(Q); this.say('go'); } }
     const [ax, az] = this.holeAim(Q, hands);
     for (const o of Q.holes) {
@@ -83,14 +80,14 @@ Object.assign(Game.prototype, {
   holeBack(Q, o) { const far = [[-13, -4.6], [13, -4.6], [-13, 4.6], [13, 4.6], [0, 4.6], [0, -4.6]].map(([x, z]) => ({ x, z, d: Math.min(...Q.holes.filter(h => h !== o && !(h.gone > 0)).map(h => Math.hypot(h.x - x, h.z - z)), 99) })).sort((a, b) => b.d - a.d)[0]; Object.assign(o, { x: far.x, z: far.z, vx: 0, vz: 0, gone: 0, inv: 2.5, wide: .1, by: null }); if (o.rival) { o.size = Math.max(0, Q.me.size - 2); o.food = NEED[o.size]; } },
 
   // ---- çizim: kamera yukarıdan eğik bakar, delik büyüdükçe uzaklaşır
-  holeSpan(Q) { const s = 6.6 + radius(Q.me) * 4.6; return Math.max(s, s * .72 * this.H / this.W); },
+  holeSpan(Q) { const s = 6.6 + (Q.vast ? Q.me.big : radius(Q.me)) * 4.6; if (Q.vast) return s * clamp(this.H / this.W * .8, 1, 1.45); return Math.max(s, s * .72 * this.H / this.W); },
   holeCam() { const Q = this.hole_, view = Q?.zoom || (Q ? Q.zoom = this.holeSpan(Q) : 9), d = view / 2 / Math.tan(FOV * Math.PI / 360), c = Q?.look || { x: 0, z: 0 }; return { x: c.x, y: Math.sin(TILT) * d, z: c.z + Math.cos(TILT) * d, view, d, tx: c.x, tz: c.z }; },
   holePoint(x, z, y = 0) { const C = this.holeCam(), s = Math.sin(TILT), c = Math.cos(TILT), a = y - C.y, b = z - C.z, deep = Math.max(.1, -a * s - b * c), k = this.H / 2 / Math.tan(FOV * Math.PI / 360) / deep; return { x: this.W / 2 + (x - C.x) * k, y: this.H / 2 - (a * c - b * s) * k, s: k }; },
   holeDraw(x, dt = .016) {
-    const Q = this.hole_ ||= this.holeStart(), { W, H } = this, art = this.view?.scene?.render?.({ Q, C: this.holeCam(), W, H, t: this.clock, dt, end: this.ending > 0, calm: !!this.holeRules().calm }); this.deep_ = !!art; x.save(); if (art) { x.drawImage(art, 0, 0, W, H); if (!this.touch && this.view.frame) this.wildMirror(x); } else this.holeFlat(x, Q); x.restore();
+    if (this.mode?.id === 'arena' && !this.burrowReady()) return; const Q = this.hole_ ||= this.holeStart(), { W, H } = this, art = this.view?.scene?.render?.({ Q, C: this.holeCam(), W, H, t: this.clock, dt, end: this.ending > 0, calm: !!this.holeRules().calm }); this.deep_ = !!art; x.save(); if (art) { x.drawImage(art, 0, 0, W, H); if (!this.touch && this.view.frame) this.wildMirror(x); } else this.holeFlat(x, Q); if (this.arena_) this.burrowOver(x); x.restore();
   },
   holeFlat(x, Q) {
-    const { W, H } = this, at = (a, b, y) => this.holePoint(a, b, y), lift = Math.sin(TILT); x.globalAlpha = this.touch ? 1 : .6; x.fillStyle = '#8fd07a'; x.fillRect(0, 0, W, H); x.globalAlpha = 1; x.strokeStyle = '#7f8796'; for (const X of ROADX) { const a = at(X, -HZ - 1), b = at(X, HZ + 1); x.lineWidth = at(X, Q.look.z).s * 2; x.beginPath(); x.moveTo(a.x, a.y); x.lineTo(b.x, b.y); x.stroke(); } for (const Z of ROADZ) { const a = at(-HX - 1, Z), b = at(HX + 1, Z); x.lineWidth = a.s * 1.7; x.beginPath(); x.moveTo(a.x, a.y); x.lineTo(b.x, b.y); x.stroke(); }
+    const { W, H } = this, at = (a, b, y) => this.holePoint(a, b, y), lift = Math.sin(TILT); x.globalAlpha = this.touch ? 1 : .6; x.fillStyle = '#8fd07a'; x.fillRect(0, 0, W, H); x.globalAlpha = 1; x.strokeStyle = '#7f8796'; const [xs, zs, hx, hz] = Q.vast ? [[-1, 0, 1, 2, -2].map(i => (Math.round(Q.look.x / BX) + i) * BX), [-1, 0, 1, 2, -2].map(i => (Math.round(Q.look.z / BY) + i) * BY), ...Q.vast] : [ROADX, ROADZ, HX, HZ]; for (const X of xs) { if (Math.abs(X) >= hx) continue; const a = at(X, Math.max(-hz - 1, Q.look.z - 30)), b = at(X, Math.min(hz + 1, Q.look.z + 12)); x.lineWidth = at(X, Q.look.z).s * 2; x.beginPath(); x.moveTo(a.x, a.y); x.lineTo(b.x, b.y); x.stroke(); } for (const Z of zs) { if (Math.abs(Z) >= hz) continue; const a = at(-hx - 1, Z), b = at(hx + 1, Z); x.lineWidth = a.s * 1.7; x.beginPath(); x.moveTo(a.x, a.y); x.lineTo(b.x, b.y); x.stroke(); }
     for (const o of Q.holes) { if (o.gone > 0) continue; const p = at(o.x, o.z), r = o.wide * p.s; x.fillStyle = '#120a24'; x.strokeStyle = o.rival ? '#a25bff' : '#21d4e6'; x.lineWidth = Math.max(3, p.s * .1); x.beginPath(); x.ellipse(p.x, p.y, r, r * lift, 0, 0, TAU); x.fill(); x.stroke(); }
     x.lineWidth = 2; x.strokeStyle = INK; for (const o of [...Q.items].sort((a, b) => a.z - b.z)) { if (o.y < -1) continue; const K = KINDS[o.k], p = at(o.x, o.z), u = at(o.x, o.z, K.h), r = K.r * .8 * p.s * (1 + Math.min(0, o.y) * .5); if (p.x < -r * 2 || p.x > W + r * 2 || p.y < -r || p.y > H + r * 4) continue; x.fillStyle = ['#ff5a5f', '#ffb52e', '#3ec28f', '#4a8dff', '#a86bff', '#ff7fc0'][o.tone]; x.beginPath(); if (o.k === 'top' || o.k === 'misket' || o.k === 'agac') x.arc(p.x, (p.y + u.y) / 2, r, 0, TAU); else x.roundRect(p.x - r, u.y, r * 2, p.y - u.y + r * .5, r * .2); x.fill(); x.stroke(); }
     if (Q.me.gone <= 0 && hasSprite('robot-merhaba')) { const p = at(Q.me.x, Q.me.z - Q.me.wide), k = p.s * (.7 + Q.me.wide * .6); x.drawImage(sprite('robot-merhaba'), p.x - k / 2, p.y - k * .8, k, k); }

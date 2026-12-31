@@ -15,8 +15,8 @@ export const called = b => b?.length >= 1 && b.length <= NAMED && b[0] === 4 ? R
 // Odadaki bütün adlar: [4, kaç kişi, (numara, uzunluk, ad)…]
 export const names = all => { const w = new Pen(256).u8(4).u8(all.size); for (const [id, name] of all) { const b = WORDS.encode(name).slice(0, NAMED - 1); w.u8(id).u8(b.length).raw(b); } return w.end(); };
 
-class Pen { constructor(n = 1024) { this.b = new Uint8Array(n); this.i = 0; } room(n) { if (this.i + n > this.b.length) { const b = new Uint8Array(Math.max(this.b.length * 2, this.i + n)); b.set(this.b); this.b = b; } } u8(v) { this.room(1); this.b[this.i++] = v; return this; } u16(v) { this.room(2); this.b[this.i++] = v >> 8 & 255; this.b[this.i++] = v & 255; return this; } raw(b) { this.room(b.length); this.b.set(b, this.i); this.i += b.length; return this; } end() { return this.b.slice(0, this.i); } }
-class Eye { constructor(b) { this.b = b; this.i = 0; } u8() { if (this.i >= this.b.length) throw new RangeError('ileti kısa'); return this.b[this.i++]; } u16() { return this.u8() << 8 | this.u8(); } }
+export class Pen { constructor(n = 1024) { this.b = new Uint8Array(n); this.i = 0; } room(n) { if (this.i + n > this.b.length) { const b = new Uint8Array(Math.max(this.b.length * 2, this.i + n)); b.set(this.b); this.b = b; } } u8(v) { this.room(1); this.b[this.i++] = v; return this; } u16(v) { this.room(2); this.b[this.i++] = v >> 8 & 255; this.b[this.i++] = v & 255; return this; } raw(b) { this.room(b.length); this.b.set(b, this.i); this.i += b.length; return this; } end() { return this.b.slice(0, this.i); } }
+export class Eye { constructor(b) { this.b = b; this.i = 0; } u8() { if (this.i >= this.b.length) throw new RangeError('ileti kısa'); return this.b[this.i++]; } u16() { return this.u8() << 8 | this.u8(); } }
 const xy = (w, p) => w.u16(Math.round(p.x * K)).u16(Math.round(p.y * K));
 
 const foods = (w, l) => { w.u16(l.length); for (const f of l) xy(w.u16(f.id), f).u8(f.c | (f.v > 1 ? 8 : 0)); return w; };

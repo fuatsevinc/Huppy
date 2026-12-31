@@ -6049,7 +6049,7 @@ test('aç delik: küçüğü yutar, büyüğü sallar, büyük mor delik bir can
 });
 test('aç delik: dönünce kaldığı yerden sürer, yazıları on dilde var', async () => {
   const g = seeded(3, () => holeBot('klasik', 'dokun', { stop: g => g.t > 9 })), t = g.turned(720, 1280, {}); assert.equal(t.hole_.me.x, g.hole_.me.x); assert.equal(t.score, g.score);
-  for (const l of LANGS) { const o = (await import(`../src/i18n/diller/${l}.js`)).default; assert.deepEqual(Object.keys(o.play.versions.hole), Object.keys(Hole.RULES), l); assert.ok(o.play.holeRush && o.play.holeCalm && o.play.touch.hole && o.games.hole); }
+  for (const l of LANGS) { const o = (await import(`../src/i18n/diller/${l}.js`)).default; assert.deepEqual(Object.keys(o.play.versions.hole), [...Object.keys(Hole.RULES), 'arena'], l); assert.ok(o.play.holeRush && o.play.holeCalm && o.play.touch.hole && o.games.hole); }
 });
 // ---- Büyüyen damla
 // Yapay oyuncu, renkli damlaların izlediği yolu seçen işlevle (seek) oynar; every karede bir karar verir.
@@ -6087,7 +6087,7 @@ test('büyüyen damla: ikinci parmak, boşluk ve yumruk fırlatır; kestane yaln
 });
 test('büyüyen damla: dönünce kaldığı yerden sürer, yazıları on dilde var', async () => {
   const g = seeded(3, () => dewBot('klasik', 'dokun', { stop: g => g.t > 9 })), t = g.turned(720, 1280, {}); assert.equal(t.dew_.me.x, g.dew_.me.x); assert.equal(t.score, g.score);
-  for (const l of LANGS) { const o = (await import(`../src/i18n/diller/${l}.js`)).default; assert.deepEqual(Object.keys(o.play.versions.dew), Object.keys(Dew.RULES), l); assert.ok(o.play.dewRush && o.play.dewCalm && o.play.touch.dew && o.games.dew); }
+  for (const l of LANGS) { const o = (await import(`../src/i18n/diller/${l}.js`)).default; assert.deepEqual(Object.keys(o.play.versions.dew), [...Object.keys(Dew.RULES), 'arena'], l); assert.ok(o.play.dewRush && o.play.dewCalm && o.play.touch.dew && o.games.dew); }
 });
 // ---- Boya bölgesi
 // Yapay oyuncu, rakiplerin yolunu seçen işlevle (guide) oynar; every karede bir karar verir.
@@ -6121,7 +6121,7 @@ test('boya bölgesi: çizgisi kesilen durur, kendi rengindekine dokunulmaz, tuva
 });
 test('boya bölgesi: dönünce kaldığı yerden sürer, yazıları on dilde var', async () => {
   const g = seeded(3, () => areaBot('klasik', 'dokun', { stop: g => g.t > 9 })), t = g.turned(720, 1280, {}); assert.equal(t.area_.me.x, g.area_.me.x); assert.equal(t.score, g.score);
-  for (const l of LANGS) { const o = (await import(`../src/i18n/diller/${l}.js`)).default; assert.deepEqual(Object.keys(o.play.versions.area), Object.keys(Area.RULES), l); assert.ok(o.play.areaRush && o.play.areaCalm && o.play.touch.area && o.games.area); }
+  for (const l of LANGS) { const o = (await import(`../src/i18n/diller/${l}.js`)).default; assert.deepEqual(Object.keys(o.play.versions.area), [...Object.keys(Area.RULES), 'arena'], l); assert.ok(o.play.areaRush && o.play.areaCalm && o.play.touch.area && o.games.area); }
 });
 // ---- Göktaşı devriyesi
 // Yapay oyuncu: yaklaşan şeyden kaçar, değilse en yakın kayaya döner. Nişanı küçük bir payla şaşar.

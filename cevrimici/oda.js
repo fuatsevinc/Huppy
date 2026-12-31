@@ -1,8 +1,9 @@
 // Çevrimiçi oyun odası (Cloudflare Worker ve Durable Object). Siteden ayrı yayınlanır, kurulumu docs/cevrimici.md içinde.
 // Dışarıya açık bir adresi yoktur; oyuncular siteye bağlanır, functions/api/alan.js bağlantıyı buraya geçirir.
 // Saklanan hiçbir şey yoktur: oda ve takma adlar bellektedir, oyuncu çıkınca silinir. IP adresi ve tarayıcı bilgisi odaya aktarılmaz.
-import { Field, SEATS, TICK } from '../src/net/field.js';
-import { called, hear, hello, NAMED, names, pack, rules } from '../src/net/wire.js';
+import { SEATS, TICK } from '../src/net/field.js';
+import { called, hear, NAMED, names } from '../src/net/wire.js';
+import { WORLDS } from '../src/net/worlds.js';
 import { Race, state, STEP, told } from '../src/net/race.js';
 import { Tables, state as board, told as heard } from '../src/net/match.js';
 import { RACES } from '../src/data/yaris.js';
@@ -27,7 +28,9 @@ export default {
       for (const all of [false, true]) for (const i of list) { const r = await rooms.get(rooms.idFromName(`yaris-${game}-${i}`)).fetch(`https://oda/?no=${i}&yaris=${game}${all || i === want ? '&bekle=1' : ''}`, { headers: { Upgrade: 'websocket' } }); if (r.status === 101) return r; }
       return new Response('dolu', { status: 503 });
     }
-    for (const i of list) { const by = i === want && q.get('yan') || '', r = await rooms.get(rooms.idFromName('konvoy-' + i)).fetch(`https://oda/?no=${i}&yan=${by}`, { headers: { Upgrade: 'websocket' } }); if (r.status === 101) return r; }
+    // Ortak alan: her oyunun kendi odaları vardır; oyun yazmıyorsa Robot Konvoyu'dur.
+    const area = q.get('alan') || 'snake'; if (!Object.hasOwn(WORLDS, area)) return new Response('oyun yok', { status: 404 });
+    for (const i of list) { const by = i === want && q.get('yan') || '', r = await rooms.get(rooms.idFromName(WORLDS[area].room + i)).fetch(`https://oda/?no=${i}&yan=${by}&alan=${area}`, { headers: { Upgrade: 'websocket' } }); if (r.status === 101) return r; }
     return new Response('dolu', { status: 503 });
   },
 };
@@ -37,11 +40,11 @@ export class Oda {
   fetch(request) {
     const u = new URL(request.url).searchParams; if (u.get('esles')) return this.pair(+u.get('no') || 0); if (u.get('yaris')) return this.race(u);
     if (this.sockets.size >= SEATS) return new Response('dolu', { status: 503 });
-    this.field ??= new Field(Date.now() & 0xffffff); const q = new URL(request.url).searchParams, p = this.field.join(q.get('yan') ? { by: +q.get('yan') } : {}); if (!p) return new Response('dolu', { status: 503 });
+    const W = this.world = WORLDS[u.get('alan')] || WORLDS.snake; this.field ??= W.make(Date.now() & 0xffffff); const q = new URL(request.url).searchParams, p = this.field.join(q.get('yan') ? { by: +q.get('yan') } : {}); if (!p) return new Response('dolu', { status: 503 });
     const [client, ws] = Object.values(new WebSocketPair()), me = { ws, count: 0, named: 0 }; ws.binaryType = 'arraybuffer'; ws.accept(); this.sockets.set(p.id, me);
     const out = () => this.out(p.id, me); ws.addEventListener('close', out); ws.addEventListener('error', out);
     ws.addEventListener('message', e => { if (++me.count > CHATTER) { this.out(p.id, me); return; } const b = typeof e.data === 'string' || e.data.byteLength > NAMED ? null : new Uint8Array(e.data), name = called(b); if (name != null && ++me.named <= RENAME) { this.call(p.id, me, name); return; } const m = hear(b); if (m) this.field?.steer(p.id, m.a, m.turbo); else this.out(p.id, me); });
-    ws.send(rules(+q.get('no') || 0)); ws.send(hello(this.field, p.id)); if (this.names.size) ws.send(names(this.names)); if (!this.clock) { this.last = Date.now(); this.late = 0; this.clock = setInterval(() => this.tick(), TICK * 1000); } return new Response(null, { status: 101, webSocket: client });
+    ws.send(W.rules(+q.get('no') || 0)); ws.send(W.hello(this.field, p.id)); if (this.names.size) ws.send(names(this.names)); if (!this.clock) { this.last = Date.now(); this.late = 0; this.clock = setInterval(() => this.tick(), TICK * 1000); } return new Response(null, { status: 101, webSocket: client });
   }
   // Yarış odası: oyuncudan yalnızca puanı, hazır olduğu ve bitirdiği gelir.
   race(q) {
@@ -72,6 +75,6 @@ export class Oda {
   // Saat geç kalırsa adım büyütülmez, birkaç küçük adım atılır; çok geç kalırsa aradaki süre atlanır.
   tick() {
     const now = Date.now(); this.late = Math.min(.3, this.late + (now - this.last) / 1000); this.last = now;
-    while (this.late >= TICK * .9 && this.field) { this.late -= TICK; const F = this.field; F.step(TICK); const to = pack(F); for (const [id, me] of [...this.sockets]) { me.count = Math.max(0, me.count - CHATTER * TICK); try { const b = to(id); if (b) me.ws.send(b); } catch { this.out(id, me); } } for (const id of F.lost()) { const me = this.sockets.get(id); if (me) this.out(id, me); } }
+    while (this.late >= TICK * .9 && this.field) { this.late -= TICK; const F = this.field; F.step(TICK); const to = this.world.pack(F); for (const [id, me] of [...this.sockets]) { me.count = Math.max(0, me.count - CHATTER * TICK); try { const b = to(id); if (b) me.ws.send(b); } catch { this.out(id, me); } } for (const id of F.lost()) { const me = this.sockets.get(id); if (me) this.out(id, me); } }
   }
 }

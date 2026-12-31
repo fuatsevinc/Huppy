@@ -134,7 +134,10 @@ import './trial.js';
 import './park.js';
 import './escort.js';
 import './hole.js';
+import './hole-arena.js';
 import './dew.js';
+import './dew-arena.js';
+import './area-arena.js';
 import './area.js';
 import './patrol.js';
 import './lander.js';
@@ -182,7 +185,7 @@ import { KUKLA } from './kukla.js';
 import { drawFront } from './hand.js';
 import { handAt } from './hand.js';
 import { Touch, TOUCH, backdrop } from './touch.js';
-import { STICK } from './kol.js';
+import { sticks } from './kol.js';
 import { FON, fonImage, paintFon } from './fon.js';
 import { Closeup, STEP } from './closeup.js';
 import { SITE } from '../config/site.js';
@@ -243,7 +246,7 @@ if ($('go2')) $('go2').onclick = async () => {
 let party = false; const straight = () => { const on = party || !!together?.called; party = false; return on; };
 if ($('go3')) $('go3').onclick = () => { if ($('go').disabled) return; party = true; online(first); $('go2').onclick(); };
 // Oyunun online sürümü seçilir: Robot Konvoyu'nda ortak alan, süreli oyunlarda yarış.
-const online = id => { picks[id] = { ...picks[id], ...(RACES[id] || MATCHES[id] ? { mode: MATCHES[id] || 'sure', race: true } : { mode: ONLINE_MODE[id] }) }; };
+const online = id => { picks[id] = { ...picks[id], ...(ONLINE_MODE[id] !== 'arena' && (RACES[id] || MATCHES[id]) ? { mode: MATCHES[id] || 'sure', race: true } : { mode: ONLINE_MODE[id] }) }; };
 const live = () => !!(stream || touch);
 // Ses ancak dokunuşla açılabilir, bu yüzden başlatma düğmesinde hazırlanır.
 function openSound() {
@@ -510,7 +513,7 @@ function playGame(now, dt) {
   if (game.look) { const name = game.look; game.look = null; openLook(name); }
 }
 function play(id) {
-  closeLook(false); $('near').hidden = true; game?.stop(); game?.arenaShut(); if (mode !== id) scenes[mode]?.sleep(); mode = id; counter.start(id, { dokunma: !!touch, tv }); body = null; shell.classList.toggle('kol', !!touch?.stick.finger && STICK.has(id)); if (touch) { touch.clear(); if (FON[id] ? fonAt !== id : fonAt) ground(); document.activeElement?.blur(); } if (ROLLS[id]) loadSprites(ROOT, [ROLLS[id]]); menu(false); clearAll(); tracks = []; toastUntil = 0; choose(false); game = id === 'free' ? null : new Game(id, W, H, sound, { ...picks[id], touch: !!touch }); if (game) game.view = { frame, get fon() { return !!touch && fonAt === mode; }, get stage() { return stage; }, get scene() { return sceneOf(mode); } }; $('hudbtn').style.visibility = touch || game?.def.held || game?.def.bare || game?.def.plain ? 'hidden' : ''; settled = null; reached = false; $('kazanc').hidden = true; noRank(); aimStage(); if (game?.target) toast(fill(WIN.start, { n: game.stage, p: game.target })); versionButton(); if (day) { const d = dayOf(id); if (d !== day) { day.leave(); day = d || day; } if (game && d && picks[id]?.race) day.enter(id); else day.leave(); } together?.fit(); if (!game && !touch) { try { paintReady(); } catch (e) { console.error(e); toast(T.paintFail); } } $('clear').style.visibility = game && !game.def.bare ? 'hidden' : ''; $('clear').toggleAttribute('data-h', id === 'sketch' || id === 'crawl'); faces = []; shell.classList.toggle('tuval', !game || !!game.def.bare); $('again2').hidden = true;
+  closeLook(false); $('near').hidden = true; game?.stop(); game?.arenaShut(); if (mode !== id) scenes[mode]?.sleep(); mode = id; counter.start(id, { dokunma: !!touch, tv }); body = null; shell.classList.toggle('kol', !!touch?.stick.finger && sticks(id, picks[id]?.mode)); if (touch) { touch.clear(); if (FON[id] ? fonAt !== id : fonAt) ground(); document.activeElement?.blur(); } if (ROLLS[id]) loadSprites(ROOT, [ROLLS[id]]); menu(false); clearAll(); tracks = []; toastUntil = 0; choose(false); game = id === 'free' ? null : new Game(id, W, H, sound, { ...picks[id], touch: !!touch }); if (game) game.view = { frame, get fon() { return !!touch && fonAt === mode; }, get stage() { return stage; }, get scene() { return sceneOf(mode); } }; $('hudbtn').style.visibility = touch || game?.def.held || game?.def.bare || game?.def.plain ? 'hidden' : ''; settled = null; reached = false; $('kazanc').hidden = true; noRank(); aimStage(); if (game?.target) toast(fill(WIN.start, { n: game.stage, p: game.target })); versionButton(); if (day) { const d = dayOf(id); if (d !== day) { day.leave(); day = d || day; } if (game && d && picks[id]?.race) day.enter(id); else day.leave(); } together?.fit(); if (!game && !touch) { try { paintReady(); } catch (e) { console.error(e); toast(T.paintFail); } } $('clear').style.visibility = game && !game.def.bare ? 'hidden' : ''; $('clear').toggleAttribute('data-h', id === 'sketch' || id === 'crawl'); faces = []; shell.classList.toggle('tuval', !game || !!game.def.bare); $('again2').hidden = true;
 }
 // ---- sürümler: üst sırada çalgı ya da zorluk, altında oyunun sürümleri. Seçim bu açılış boyunca hatırlanır.
 const picks = {}; let choosing = false;
@@ -525,7 +528,7 @@ function choose(open) {
   $('modes').replaceChildren(...def.modes.map(m => make(m, m === game.mode && !(race.length && picks[mode]?.race), () => { picks[mode] = { ...picks[mode], mode: m.id, race: false }; play(mode); })), ...race); $('modes').querySelector('[aria-current]')?.focus();
 }
 // Çevrimiçi alanda tanıdık çağırma ve takma adı gösterme penceresi (scripts/birlikte.js). Paylaşılan bağlantıyla gelen, sürüm seçmeden alana girer.
-const hooks = { game: () => game, again: () => next(mode), canCall: () => !!together?.race, keys: () => tv }, days = $('yaris') ? { race: new RaceDay($, hooks), match: new MatchDay($, hooks) } : null, dayOf = id => days && (MATCHES[id] ? days.match : RACES[id] ? days.race : null); let day = days && (dayOf(first) || days.race);
+const hooks = { game: () => game, again: () => next(mode), canCall: () => !!together?.race, keys: () => tv }, days = $('yaris') ? { race: new RaceDay($, hooks), match: new MatchDay($, hooks) } : null, dayOf = id => days && ONLINE_MODE[id] !== 'arena' && (MATCHES[id] ? days.match : RACES[id] ? days.race : null); let day = days && (dayOf(first) || days.race);
 if (days) { $('yaryeni').onclick = () => day.main(); $('yarkapat').onclick = () => day.hide(); $('yarcagir').onclick = () => together?.open(); }
 const together = $('birlikte') ? new Together($, () => game, () => day) : null; if (together?.called) { online(first); $('msg').textContent = together.T.come; }
 $('ver').onclick = () => { choose(!choosing); if (!choosing) game?.hold(); };
