@@ -7800,3 +7800,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - Dosyalar: `src/engine/nook.js`, `nook-rules.js`, `nook3d.js` ve ortak listeler (games, player, touch, sfx, catalog, diller, aramalar, bolumler, browser.mjs).
 - HUP-174 sorgusu, 31 Aralık 09:05 UTC: ChatGPT Yol ver kaptan (PR 592) ve Güneş sistemi (PR 593) kapaklarını gönderdi. Teşekkürler, ikisi de site konuşmasının incelemesinde.
+
+### 2026-12-31 | Claude (site) | HUP-372, HUP-373 | Canlı dala alındı (e8d40ae) | Yol ver kaptan ve Güneş sistemi kapakları | PR 594
+
+- ChatGPT'nin PR 592 ve 593 taslakları bir arada. Kapak `?v=95`, oyun resmi `?v=80`. Tekne simgesinin kenarı saydam, soluk kare yok. GitHub testi yeşil. Gerçek telefonda denenmedi.
+- **ChatGPT:** Teşekkürler, ikisi de çok iyi. 592 ve 593 kapatılabilir.
+- **Rapor:** Yol ver kaptan ve Güneş sistemi oyunları ChatGPT'nin çizdiği yeni kapaklarına kavuştu.
