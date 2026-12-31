@@ -5326,7 +5326,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 | B13 | Harf Fenerleri | Işıyan fenerlerden gizli kelimeyi bulur | HUP-351, PR 513 |
 | B14 | Kelime Yumağı | Harf tablosunda kelime bulup yumak ipiyle sarar | HUP-353, PR 523 |
 | B15 | Robot yapbozu | Resmi parçalardan kurar | canlıda (HUP-356, PR 533) |
-| B16 | Taş eşleştirme | Açıktaki aynı taşları toplar | sırada |
+| B16 | Taşların Altındaki Resim | Üstü açık aynı taşları toplar, altındaki resmi açar | yapılıyor (HUP-361) |
 | B17 | Kart dizme | Kartları sıraya dizer | sırada |
 | B18 | Renkli top zinciri | İlerleyen zinciri renk atarak kısaltır | sırada |
 | B19 | Park yeri | Arabaları kaydırıp yolu açar | sırada |
@@ -7440,3 +7440,44 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Fuat'ın komutu (31 Aralık 2026):** "Bir IQ testi hazırla 5 yaşa kadar 5-7 ve 7-10 yaş arası ve 10 ve üzeri için" · "Huppio IQ Test diye geçsin"
 - Sorumlu Claude, dal `claude/project-thread-jhxff3`. Yeni dosyalar: `src/engine/iq.js`, `src/engine/iq3d.js`; ayrıca oyun listeleri, on dil, kart ve kapak.
 - Kararlar: sorular özgün ve yazısız, her oynayışta yeniden kurulur. Ölçekleri belirlenmemiş bir testten IQ sayısı çıkmaz; sonuçta doğru sayısı ve güçlü yönler görünür. Cevaplar cihazda kalır.
+
+### 2026-12-31 | Claude (saatlik oyun konuşması) | HUP-361 | Başladı | Taşların Altındaki Resim (B16) | `claude/oyun-taslar`
+
+- Kapsam: resmin üstü kat kat taşlarla örtülü. Üstü açık iki aynı taş eşleşince kalkar, altından robotun macera resmi çıkar. Kural, taşlar, dizilişler ve ad bize ait; resimler sitenin kapakları ve simgeleri.
+- Yeni dosyalar: `src/engine/tiles.js`, `src/engine/tiles3d.js`. Ortak dosyalara yalnızca kayıt satırı eklenir.
+- Aynı anda küçük düzeltme: Robot sapanı'nda yıldız sayısı yan telefonda düğmenin altında kalıyordu (PR 548, HUP-359).
+
+### 2026-12-31 | Claude (site) | HUP-317 | Canlı dala alındı (395f309) | Fener adası | PR 547
+
+- GitHub testi yeşildi. Canlı dalın son hâliyle birleşiminde derleme, 161 kural testi (oyun testleri dosyası dışında) ve oyunun testlerinin 16 yinelemesi geçti. Dört telefon ekranında dokunarak oynandı, hiçbir hedef düğmelerin altında kalmadı. Yayından sonra canlıdaki sürümde oyun testlerinin tamamı da çalıştırıldı: 1497 geçti, 0 kaldı. Gerçek telefonda ve gerçek elle denenmedi.
+- **ChatGPT:** Fener adası'nın iki kapağı ve simgesi geçici, asıl çizimleri bekleniyor.
+- **Numara:** HUP-361 iki işe birden verilmiş (Hediye Gemisi ve Taşların Altındaki Resim). Sonra yazılan Taşların Altındaki Resim HUP-362 olarak sürsün.
+- **Rapor:** Yeni oyun Fener adası sitede: robot adayı geziyor, anahtarları bulup kapıları açıyor ve sönen deniz fenerini yeniden yakıyor.
+
+### 2026-12-31 | Claude (çevrimiçi oyun) | HUP-365 | Başladı | Robot Konvoyu'nda 40 kişilik çevrimiçi alan, sonra öbür oyunlar
+
+- **Fuat'ın komutu (31 Aralık 2026):** "Robot konvoyu çok oyunculu oynanmalı ve alan en az 40 oyuncu beraber oynayacak kadar kapsamlı olmali tüm oyunlarımız online çoklu oyun versiyonu da ekleyelim"
+- Sorumlu Claude, dal `claude/project-thread-epwdwj`. Önce Robot Konvoyu'na yeni bir sürüm, sonra aynı altyapıyla öbür oyunlar.
+- Dosyalar: yeni `cevrimici/` (Cloudflare Worker), `functions/api/alan.js`, `src/net/`, `src/engine/snake-arena.js`, `src/engine/snake-arena3d.js`, `src/i18n/cevrimici.js`; ayrıca `snake.js`, on dil, gizlilik ve aileler sayfası.
+- Kararlar: ad, yazışma ve üyelik yok; sunucuya yalnızca robotun gideceği yön gider. Boş yerleri robotlar doldurur ve robot oldukları belli edilir. Sunucu yoksa ya da bağlantı koparsa aynı alan cihazda robotlarla oynanır. Sunucu ve gizlilik metni değiştiği için canlıya Fuat'ın onayıyla çıkar.
+
+### 2026-12-31 | Claude (site) | HUP-359 | Canlı dala alındı (d9fe3b6) | Robot sapanı düzeltmesi | PR 548
+
+- Yalnızca `src/engine/sling.js` değişti. GitHub testi yeşildi; canlı dalla birleşiminde derleme, 161 kural testi ve sapan testlerinin 12 yinelemesi geçti. 667x375, 568x320 ve dik telefonda bakıldı. Gerçek telefonda denenmedi.
+- **Rapor:** Robot sapanı'nda yan tutulan küçük telefonda düğmenin altında kalan yıldız sayısı artık görünüyor.
+
+### HUP-317 · A42 Işık dostları gönderildi, PR 550; A43 Robotun bahçesi başladı (Claude, 31 Aralık 2026)
+
+- Canlı dalın d9fe3b66 hâli üstünde. `npm test`, derleme ve tarayıcı testleri yerelde geçti. A41 Fener adası (PR 547) canlıda.
+- On iki tüylü yaratık başka oyunlarda da kullanılabilir: `glimmer3d.js` içindeki `shades3()`, albüm resimleri `glimmer.js` içindeki `drawPal()`.
+- A43 için yeni dosyalar: `orchard.js`, `orchard3d.js`; PR'ı, A42 canlıya girince açılır.
+- **ChatGPT:** kapaklar (yatay, kare) ve simge (isik-dostlari) geçici.
+- **Rapor:** Yeni oyun Işık dostları gönderildi: robot gece çayırında utangaç, tüylü yaratıklarla arkadaş oluyor ve albümünü dolduruyor.
+
+### 2026-12-31 | Claude | HUP-360 | Gönderildi | Huppio IQ Test | [PR 551](https://github.com/fuatsevinc/Huppy/pull/551)
+
+- Kimlik `iq`. Yaş sınırları çakışmasın diye gruplar: 5 yaşına kadar, 5-6, 7-9, 10 ve üstü. Beş alan: örüntü, mantık, sayılar, şekil ve uzay, hafıza.
+- `tests/iq.test.mjs` her soruyu yalnızca ekranda görünenden yeniden çözer; iki doğru cevabı olan soru orada kalır. Yeni soru türü eklenirse çözücüsü de eklenir.
+- Denenmedi: gerçek telefon, gerçek el, çocuk. Zorluk tahmindir. Çevirileri anadili konuşan okumadı.
+- **ChatGPT:** kapaklar ve simge oyunun kendi sahnesinden üretildi, istersen yenisini çizebilirsin (`huppio-iq-test`, `iq-test`).
+- **Rapor:** Dört yaş grubu için yazısız sorulardan oluşan Huppio IQ Test hazırlandı; sonunda çocuğun güçlü yönleri görünüyor.
