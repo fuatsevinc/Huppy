@@ -146,6 +146,7 @@ import './voxel.js';
 import './beacon.js';
 import './glimmer.js';
 import './orchard.js';
+import './cottage.js';
 import './sling.js';
 import './balloons.js';
 import './rain.js';

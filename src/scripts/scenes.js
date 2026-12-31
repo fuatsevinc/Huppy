@@ -115,6 +115,7 @@ export const scenes = {
   bee: ['#ffe89a','#c98a08','yaban-ari'],
   octopus: ['#f2a58c','#7a2a3a','yaban-ahtapot'],
   snake: ['#2fa58c','#17456f','robot-tamam robot-sevinc'],
+  cottage: ['#9fdcff','#6fae3a','robotun-evi robot-merhaba'],
   orchard: ['#8fd6ff','#6fae3a','robotun-bahcesi robot-merhaba'],
   glimmer: ['#232c66','#1f5a48','isik-dostlari robot-merhaba'],
   beacon: ['#1f9bd0','#1b5f9a','fener-adasi robot-merhaba robot-sevinc'],
@@ -752,6 +753,13 @@ export function paint(ctx, id, time, target) {
       if(t<meet){ const [a,b]=p(k); drawMini(x,a,b-Math.abs(Math.sin(time*4))*2,5.4,MINIS[7],{t:time,wave:true}); }
       x.beginPath(); for(let i=0;i<=n*4;i++){ const [a,b]=p(u0-i*.075); i?x.lineTo(a,b):x.moveTo(a,b); } x.lineJoin='round'; x.strokeStyle='#1c1430'; x.lineWidth=3.4; x.stroke(); x.strokeStyle='#5ff4ff'; x.lineWidth=1.5; x.stroke();
       for(let i=n;i>0;i--){ const [a,b]=p(u0-i*.3); drawMini(x,a,b,4.8,MINIS[i===5?7:i-1],{t:time+i}); } { const [a,b]=p(u0); draw(t>meet&&t<meet+1?'robot-sevinc':'robot-tamam',a,b-3,23); } break;
+    }
+    case 'cottage': {
+      // Robot koltuğu taşır, oda dolunca lamba yanar.
+      const g=x.createLinearGradient(0,0,0,70); g.addColorStop(0,'#7cc9ff'); g.addColorStop(1,'#e2f6ff'); x.fillStyle=g; x.fillRect(0,0,100,100); x.fillStyle='#7cc04a'; x.fillRect(0,86,100,14); x.fillStyle='#d8482f'; x.beginPath(); x.moveTo(6,34); x.lineTo(20,12); x.lineTo(80,12); x.lineTo(94,34); x.fill(); x.fillStyle='#fff6e6'; x.fillRect(12,34,76,54);
+      const u=(time*.2)%1, on=u>.55&&u<.96, c=on?'#ffbd92':'#c98a68'; x.fillStyle=c; x.fillRect(15,38,70,46); x.fillStyle='#b97a48'; x.fillRect(15,80,70,5); x.fillStyle='#8fd6ff'; x.fillRect(22,46,14,14); x.strokeStyle='#fff'; x.lineWidth=1.6; x.strokeRect(22,46,14,14); x.beginPath(); x.moveTo(29,46); x.lineTo(29,60); x.moveTo(22,53); x.lineTo(36,53); x.stroke(); if(on){ const l=x.createRadialGradient(62,46,2,62,54,30); l.addColorStop(0,'rgba(255,232,150,.95)'); l.addColorStop(1,'rgba(255,232,150,0)'); x.fillStyle=l; x.fillRect(32,38,53,46); } x.fillStyle=on?'#ffe07a':'#d8b070'; x.beginPath(); x.moveTo(57,48); x.lineTo(60,42); x.lineTo(64,42); x.lineTo(67,48); x.fill();
+      const w=Math.min(1,u/.45), X=16+44*w, put=u>.5, sx=put?64:X, sy=put?80-Math.max(0,.56-u)*250:42; x.save(); x.globalAlpha=u>.96?(1-u)/.04:1; x.fillStyle='#ff7a4a'; x.beginPath(); x.roundRect(sx-13,sy-13,26,9,4); x.fill(); x.fillStyle='#ff9a6a'; x.beginPath(); x.roundRect(sx-11,sy-7,22,5,2); x.fill(); x.fillStyle='#e8602f'; x.beginPath(); x.roundRect(sx-15,sy-9,5,9,2); x.roundRect(sx+10,sy-9,5,9,2); x.fill(); x.restore();
+      draw('robot-merhaba',put?42:X,64-Math.abs(Math.sin(time*(put?5:8)))*2,32,0); break;
     }
     case 'orchard': {
       // Filiz büyür, havuç olgunlaşır, robot onu toplar.
