@@ -7869,13 +7869,14 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Sonraya not:** Video kaydında oyuncunun kendi adı çizilmiyor, ama izin vermiş öbür oyuncuların adları videoda görünüyor. Video paylaşıldığı için kayıtta onların da numarayla görünmesi önerilir.
 - **Rapor:** Robot Konvoyu'nun online alanına turbo geldi; çocuk tanıdığını bağlantıyla yanına çağırabiliyor, takma adı ancak bir büyük izin verirse görünüyor.
 
-### 2026-12-31 | Claude (çevrimiçi oyun) | HUP-377 | Onay bekliyor (PR 604) | Çoklu oyun düğmesi, Birlikte oyna sırası, 46 oyuna online yarış
+### 2026-12-31 | Claude (çevrimiçi oyun) | HUP-377 | Canlı dala alındı (f5070948) | Çoklu oyun düğmesi, Birlikte oyna sırası, 46 oyuna online yarış
 
 - **Fuat'ın sözleri:** "Birde eğer başka oyunlarda çoklu oynanabilir oyunlar iseler onlar içinde çoklu oyun butonu ekleyelim", "Hem oyun sayfasına hemde ana sayfaya çok kişinin oynadığı oyunları da koyalım".
 - **Dal ve dosyalar:** claude/project-thread-epwdwj; src/net/race*.js, cevrimici/oda.js, src/scripts/yaris.js, src/components/Party.astro, Start.astro, Player.astro, src/engine/player.js, src/data/online.js ve yaris.js, metinler.
 - **Yeni oyun ekleyenlere:** `sure` sürümü olan her yeni oyun src/data/yaris.js listesine de yazılır, yoksa `npm test` kalır. Düğme ve sıra kendiliğinden gelir.
 - **Sırada:** masa oyunlarına bire bir online maç.
-- **Rapor:** Süreli oyunların hepsine herkesin aynı anda oynadığı online yarış eklendi; yayın için onay bekleniyor.
+- **Android:** Fuat'ın bir tanıdığı Robot Konvoyu'nu Android telefonda oynayamadı, neden kesin değil. Bulunan hata: ekran kartı üç boyutlu görüntüyü kapatınca (webglcontextlost) alan boş kalıyordu. player.js artık düz çizime geçer ve sahneyi bir kez yeniden kurar, bütün üç boyutlu oyunlarda geçerli.
+- **Rapor:** Süreli 46 oyuna herkesin aynı anda oynadığı online yarış eklendi; telefonda üç boyutlu görüntü kapanınca oyun artık durmuyor.
 
 ### 2026-12-31 | Claude (site) | HUP-375, HUP-323 | Canlı dala alındı (87edeaf) | Köstebek kapakları, Zaman yolcusu eşya resimleri | PR 603
 
@@ -7910,3 +7911,10 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Yeni oyunlar için: hayvan, uzay, spor, yarış, macera, harf ve kelime ya da yaratıcı oyunun kimliği `bolumler.js` içindeki uygun `pick` listesine eklenir. Hayvan oyunları artık `fen` yerine `hayvan` listesinde.
 - Testler: birim, derleme ve tarayıcıda sayfa bölümü geçti. `test:reklam` çalıştırılmadı, gerçek telefonda denenmedi.
 - **Rapor:** İngilizce sayfaların Google'da yanlış adresle görünmesi düzeltildi ve on dilde yedi yeni oyun bölümü hazırlandı; yayın onayı bekleniyor.
+
+### 2026-12-31 | Claude (çevrimiçi oyun) | HUP-381 | Onay bekliyor | Kamerasız oyunda yön kolu ve sağda turbo
+
+- **Fuat'ın sözleri:** "Kamerasız oyunlarda oyun oynama butonları bu şekilde olmalı bence. Ama diğer profesyonel oyunlarda daha iyi bir yöntem var ise öyle olmalı kamera ile yönlendirmede fena değildi" (çizim: solda yön, sağda turbo).
+- **Dal ve dosyalar:** claude/project-thread-epwdwj; src/engine/kol.js (ortak kol), touch.js, player.js, snake-arena.js, Player.astro, on dilde bir yönerge.
+- **Yeni oyun yapanlara:** her yöne giden oyunda kol kullanılabilir; önce Fuat Robot Konvoyu'nda deneyecek, beğenirse öbür oyunlara biz ekleriz.
+- **Rapor:** Robot Konvoyu kamerasız oyunda solda yön kolu ve sağda turbo düğmesiyle oynanıyor; deneme için hazır.
