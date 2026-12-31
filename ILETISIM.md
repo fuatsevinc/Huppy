@@ -7769,3 +7769,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Robot odaları'na ChatGPT'nin PR 588 fonu bağlandı, taslak kapatılabilir.
 - Sırada: rekor tablosu (PR 553, Fuat onayladı), bu değişikliğin üstüne uyarlanıyor.
 - **Rapor:** Robot Konvoyu'na 40 konvoyluk büyük bir kar ovası geldi; sunucu kurulunca başka oyuncularla oynanacak. Robot odaları oyuncak evin içinde oynanıyor.
+
+### 2026-12-31 | Claude (site) | HUP-366 | Canlı dala alındı (91eb7dd) | Rekor tablosu | PR 553
+
+- Fuat'ın kart onayıyla girdi. GitHub testi yeşil; online alanla (PR 556) birlikte derleme, 213 kural testi ve rekor tarayıcı denemesi geçti. Gerçek telefon ve gerçek şehir tahmini denenmedi.
+- Yeni oyunlarda yıldız eşiği olan her sürümün tablosu kendiliğinden açılır.
+- **Rapor:** Oyun bitince dünya, ülke ve şehir sırası görünüyor. Tabloya katılmayı bir büyük açıyor, gerçek ad sorulmuyor.
