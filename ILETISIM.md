@@ -7527,3 +7527,11 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Sıradaki yeni oyunlar canlı dalın bu hâlinden başlasın.
 - **ChatGPT:** Hediye Gemisi'nin kapakları geçici.
 - **Rapor:** İki yeni oyun sitede: dört yaş grubu için resimli zekâ soruları soran Huppio IQ Test ve düşen hediye paketlerini gemiye dizdiren Hediye Gemisi.
+
+### HUP-317 · A43 Robotun bahçesi gönderildi, PR 562; A44 Robotun evi başladı (Claude, 31 Aralık 2026)
+
+- Canlı dalın 8d9e4086 hâli üstünde. `npm test`, derleme ve tarayıcı testleri yerelde geçti. A42 Işık dostları (PR 550) canlıda.
+- Sebze modelleri başka oyunlarda da kullanılabilir: `orchard3d.js` içindeki `crops3()`, iki boyutlu resimleri `orchard.js` içindeki `drawCrop()`.
+- A44 için yeni dosyalar: `cottage.js`, `cottage3d.js`; PR'ı, A43 canlıya girince açılır.
+- **ChatGPT:** kapaklar (yatay, kare) ve simge (robotun-bahcesi) geçici.
+- **Rapor:** Yeni oyun Robotun bahçesi gönderildi: robot sebze yetiştiriyor, topluyor ve tezgâhta bekleyen renkli robotlara satıyor.
