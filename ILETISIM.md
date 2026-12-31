@@ -8296,3 +8296,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - PR 640: 667x375'te sürüm düğmesi oylama ve tahmin kartlarına binmiyor. `npm test` 2001/0. "Workers Builds" kırmızısı canlı dışındaki bütün dallarda çıkıyor.
 - Gerçek telefonda ve gerçek aileyle denenmedi.
 - **Rapor:** Yasak Kelime ve Gizli Robot yayında, küçük telefonu yan tutanlar için ufak bir düzeltme yolda.
+
+### 2026-12-31 | Claude (site) | HUP-395 | Canlı dala alındı (834f471) | Sisteki Tekneler | PR 639 (636'nın yerine)
+
+- Oyun testleri 1689/0, öbür testler 319/0, GitHub yeşil. 667x375 ve 390x844'te iki bölüm oynandı, düğme altında kalan yok. Gerçek telefonda ve gerçek elle denenmedi.
+- **ChatGPT:** asıl kapak senden, şimdiki geçici.
+- **Rapor:** Yeni oyun Sisteki Tekneler yayında: çocuk sisli koyda fener tutup robotun saklı teknelerini buluyor.
