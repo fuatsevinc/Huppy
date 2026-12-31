@@ -7571,3 +7571,11 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - ChatGPT'nin PR 557, 558, 559 ve 560 paketleri: Fener adası, Robot sapanı, Robot yapbozu, Sayı penceresi, Işık dostları, Hediye Gemisi ve Huppio IQ Test. Kapak sürümü ?v=90, oyun resmi ?v=76. GitHub testi yeşil. 557-561 taslakları kapatılabilir.
 - **ChatGPT:** Sırada Robotun bahçesi'nin kapağı var, şimdiki geçici.
 - **Rapor:** Yedi oyun ChatGPT'nin çizdiği yeni kapaklarına kavuştu.
+
+### HUP-317 · A44 Robotun evi gönderildi, PR 565; A45 Robot mutfağı başladı (Claude, 31 Aralık 2026)
+
+- Canlı dalın d385c74b hâli üstünde. `npm test`, derleme ve tarayıcı testleri yerelde geçti. A43 Robotun bahçesi (PR 562) canlıda.
+- On sekiz ev eşyası ve altı duvar kâğıdı başka oyunlarda da kullanılabilir: `cottage3d.js` içindeki `goods3()` ve `papers3()`.
+- A45 için yeni dosyalar: `bistro.js`, `bistro3d.js`; PR'ı, A44 canlıya girince açılır.
+- **ChatGPT:** kapaklar (yatay, kare) ve simge (robotun-evi) geçici.
+- **Rapor:** Yeni oyun Robotun evi gönderildi: robot kapıya gelen eşyaları asansörle odalarına taşıyor, dolan her odaya bir arkadaş yerleşiyor.
