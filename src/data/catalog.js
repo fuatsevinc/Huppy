@@ -95,6 +95,7 @@ import '../engine/yarn.js';
 import '../engine/panes.js';
 import '../engine/iq.js';
 import '../engine/jigsaw.js';
+import '../engine/tiles.js';
 import '../engine/flight.js';
 import '../engine/crawl.js';
 import '../engine/wild.js';
@@ -288,6 +289,7 @@ const CONTENT = {
   panes: { slug: 'sayi-penceresi', category: 'zihin', color: '#2f6fc4' },
   yarn: { slug: 'kelime-yumagi', category: 'zihin', color: '#c0457a' },
   jigsaw: { slug: 'robot-yapbozu', category: 'zihin', color: '#1f8f9e' },
+  tiles: { slug: 'taslarin-altindaki-resim', category: 'zihin', color: '#7a56d8' },
   depot: { slug: 'robot-deposu', category: 'zihin', color: '#a5652f' },
   chess: { slug: 'satranc', category: 'zihin', color: '#2d4f86' },
   checkers: { slug: 'dama', category: 'zihin', color: '#a5633a' },

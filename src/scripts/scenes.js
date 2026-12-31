@@ -39,6 +39,7 @@ import { drawPeg, drawYarn } from '../engine/yarn.js';
 import { drawPanes, split } from '../engine/panes.js';
 import { drawFig } from '../engine/iq-cizim.js';
 import { cut as cutPuzzle, drawJig, scene as meadow } from '../engine/jigsaw.js';
+import { drawStone } from '../engine/tiles.js';
 let puzzle3 = null;
 import { drawTruck } from '../engine/depot.js';
 import { MINIS, drawMini } from '../engine/snake.js';
@@ -86,6 +87,7 @@ export const scenes = {
   four: ['#6fb6e8','#2f7a45','robot-sevinc robot-merhaba'],
   iq: ['#9a7bf0','#3a2a96','robot-dusun robot-sevinc'],
   panes: ['#8fd3ff','#2f5fae','robot-sevinc robot-merhaba'],
+  tiles: ['#cdbcff','#5a3fb8','robot-sevinc elma h-kedi roket'],
   jigsaw: ['#8fe0e6','#1f7f8e','robot-sevinc robot-merhaba'],
   yarn: ['#ffb7cf','#a03468','robot-sevinc robot-merhaba'],
   lantern: ['#5a6fd0','#141a52','robot-sevinc robot-merhaba'],
@@ -649,6 +651,11 @@ export function paint(ctx, id, time, target) {
     case 'panes': {
       // Sayılar sırayla bulunur, camlar renklenir, sonunda balık görünür.
       if(!paneCard){ let k=5; paneCard=split(9,()=>(k=(k*16807)%2147483647)/2147483647); paneCard.forEach((c,i)=>{ c.k=(i*4+2)%9; }); } const t=time%5.4, n=t*2.4-.8, lit=i=>Math.min(1,Math.max(0,(n-paneCard[i].k)*2.2)), bob=Math.sin(time*2)*1.2; drawPanes(x,paneCard,'balik',58,44,37,lit,i=>lit(i)<.5?paneCard[i].k+1:''); draw(n>9?'robot-sevinc':'robot-merhaba',21,78+bob,38); break;
+    }
+    case 'tiles': {
+      // Aynı taşlar ikişer ikişer kalkar, altından robot çıkar.
+      const t=time%4.6, s=24, K=['elma','h-kedi','roket','h-kedi','roket','elma'], at=[.6,1.3,2,1.3,2,.6]; x.fillStyle='#6d4325'; x.fillRect(10,16,80,56); const g=x.createLinearGradient(0,19,0,69); g.addColorStop(0,'#5cc4ff'); g.addColorStop(.6,'#d6f4ff'); g.addColorStop(.62,'#6fce5b'); g.addColorStop(1,'#2f8f45'); x.fillStyle=g; x.fillRect(13,19,74,50); draw('robot-sevinc',50,45,46+(t>2.6?Math.abs(Math.sin(t*6))*3:0));
+      K.forEach((k,i)=>{ const u=(t-at[i])/.45, back=(t-4.1)/.4, on=back>0?Math.min(1,back):u<1?1:0; if(!on) return; x.save(); x.globalAlpha=back>0?on:u>0?1-u:1; drawStone(x,26+(i%3)*s,32+(i/3|0)*s-(u>0&&back<0?u*9:0),s,sprite(k),0); x.restore(); }); break;
     }
     case 'jigsaw': {
       // Parçalar sırayla yerine oturur, resim tamamlanınca robot sevinir.

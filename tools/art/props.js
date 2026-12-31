@@ -1,5 +1,6 @@
 // Oyun nesneleri. Her resim 200 birimlik karede, ortası (0, 0) ve yarıçapı 80 olacak biçimde kurulur.
 import { THREE, V, G, at, ball, lathe, tube, bar, slab, box, blob, cap, egg, mat, texture, globe, render, cv, STUDIO, TAU, rand, reseed, lerp } from './kit.js';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { coin } from '../../src/engine/cashier.js';
 import { cut, outline } from '../../src/engine/jigsaw.js';
 import { ANIMALS } from './animals.js';
@@ -293,6 +294,11 @@ export const PROPS = {
   'gezegen-kap': [() => {
     const cam = mat('#cfeaff', { transparent: true, opacity: .26, roughness: .05, clearcoat: 1, side: THREE.DoubleSide, depthWrite: false }), rim = mat('#58efff', { roughness: .2, clearcoat: 1 }), hoop = (y, r, w) => { const o = new THREE.Mesh(new THREE.TorusGeometry(r, w, 16, 90), rim); return at(o, 0, y, 0, Math.PI / 2 - .25); }, wall = at(new THREE.Mesh(new THREE.CylinderGeometry(70, 70, 132, 64, 1, true), cam), 0, 10, 0, .25);
     return G(at(G(PLANET_ART.jupiter()), -20, 36, 0, 0, 0, 0, .52), at(G(PLANET_ART.dunya()), 38, 48, 10, 0, 0, 0, .33), at(G(PLANET_ART.mars()), 30, 4, 10, 0, 0, 0, .25), at(G(PLANET_ART.gunes()), -4, -66, 0, 0, 0, 0, .3), wall, hoop(-54, 70, 5), at(disc(73, 14, mat('#e6ecf6', { roughness: .25, clearcoat: 1 })), 0, 82, 0, .25));
+  }],
+  // Üst üste üç resimli taş.
+  taslar: [() => {
+    const g = G(), tint = ['#2fb0a2', '#ff9a3c', '#8d63e8']; for (const [i, X, Y, r] of [[0, -20, -46, -.06], [1, 16, -6, .05], [2, -4, 36, -.03]]) { const p = G(); p.add(at(new THREE.Mesh(new RoundedBoxGeometry(128, 20, 104, 5, 8), mat(tint[i], { roughness: .3, clearcoat: .8 })), 0, -9, 0), at(new THREE.Mesh(new RoundedBoxGeometry(128, 24, 104, 5, 9), mat('#fff4de', { roughness: .3, clearcoat: .8 })), 0, 9, 0)); g.add(at(p, X, Y, 0, 0, r * 3, 0)); }
+    const s = new THREE.Shape(); for (let i = 0; i < 10; i++) { const a = i * Math.PI / 5 + Math.PI / 2, q = i % 2 ? 17 : 38; s.lineTo(Math.cos(a) * q, Math.sin(a) * q); } g.add(at(new THREE.Mesh(new THREE.ExtrudeGeometry(s, { depth: 6, bevelEnabled: true, bevelThickness: 3, bevelSize: 3, bevelSegments: 4 }), mat('#ffc21a', { roughness: .3, clearcoat: .8 })), -4, 60, 0, -Math.PI / 2, 0, 0)); g.rotation.x = Math.PI; const all = G(g); all.rotation.set(.62, -.42, 0); return all;
   }],
   // Dört renkli yapboz parçası, biri yerine oturmak üzere havada.
   yapboz: [() => {
