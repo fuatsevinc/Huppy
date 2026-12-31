@@ -91,7 +91,7 @@ test('ekran: kart ve düğmeler her ekrana sığar, üst üste binmez, dokunulac
     const { g, Q } = open(id, mode, W, H, touch), q = Q(); if (id === 'nosay') Object.assign(q, { teams: n, pts: Array(n).fill(0), card: CARDS[0] }); else { q.n = n; q.pts = Array(n).fill(0); g.decoyDeal(seeded(n)); }
     for (const phase of id === 'nosay' ? ['kur', 'hazir', 'anlat', 'ozet'] : ['kur', 'ver', 'anlat', 'karar', 'oy', 'ac', 'tahmin', 'son']) {
       q.phase = phase; const P = g.partyPlace(), L = [P.board, ...P.buttons].filter(Boolean), at = `${id} ${mode} ${W}x${H} ${touch} ${phase} ${n}`; for (const b of L) assert.ok(b.x - b.w / 2 >= 0 && b.x + b.w / 2 <= W && b.y - b.h / 2 > P.text.y && b.y + b.h / 2 <= H, at + JSON.stringify(b));
-      L.forEach((a, k) => L.slice(k + 1).forEach(b => assert.ok(Math.abs(a.x - b.x) >= (a.w + b.w) / 2 - .01 || Math.abs(a.y - b.y) >= (a.h + b.h) / 2 - .01, at + a.id + b.id))); for (const b of P.buttons) assert.ok(Math.min(b.w, b.h) > Math.min(W, H) * .1, `${at} ${b.id} ${Math.round(b.w)}x${Math.round(b.h)}`);
+      if (P.wide) for (const b of P.buttons) assert.ok(b.y - b.h / 2 >= P.pill - .01, at + ' sürüm düğmesinin altında'); L.forEach((a, k) => L.slice(k + 1).forEach(b => assert.ok(Math.abs(a.x - b.x) >= (a.w + b.w) / 2 - .01 || Math.abs(a.y - b.y) >= (a.h + b.h) / 2 - .01, at + a.id + b.id))); for (const b of P.buttons) assert.ok(Math.min(b.w, b.h) > Math.min(W, H) * .1, `${at} ${b.id} ${Math.round(b.w)}x${Math.round(b.h)}`);
     }
   } fresh();
 });

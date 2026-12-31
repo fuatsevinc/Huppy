@@ -49,7 +49,7 @@ Object.assign(Game.prototype, {
   },
   // Kart üstte (yanda), düğmeler altta (sağda). pill: sağ üstteki sürüm düğmesinin altı, yandaki düğmeler oradan başlar. rows: her satırdaki düğmeler; share: düğmelere kalan pay.
   partyLay(rows, { share = .3, board = true } = {}) {
-    const R = this.partyRoom(), g = this.U * .025, w = R.x1 - R.x0, h = R.y1 - R.y0, side = R.wide && board; if (R.cam && !side) share *= 1.3; const bw = side ? w * Math.max(.30, share) : w, bh = side ? h : board ? h * share : h, x0 = side ? R.x1 - bw : R.x0, y0 = side ? Math.max(R.y0, R.pill) : R.y1 - bh, rh = ((side ? R.y1 - y0 : bh) - g * (rows.length - 1)) / rows.length, buttons = [];
+    const R = this.partyRoom(); if (R.wide && !board) R.y0 = Math.max(R.y0, R.pill); const g = this.U * .025, w = R.x1 - R.x0, h = R.y1 - R.y0, side = R.wide && board; if (R.cam && !side) share *= 1.3; const bw = side ? w * Math.max(.30, share) : w, bh = side ? h : board ? h * share : h, x0 = side ? R.x1 - bw : R.x0, y0 = side ? Math.max(R.y0, R.pill) : R.y1 - bh, rh = ((side ? R.y1 - y0 : bh) - g * (rows.length - 1)) / rows.length, buttons = [];
     rows.forEach((L, r) => { const cw = (bw - g * (L.length - 1)) / L.length; L.forEach((b, i) => { if (b) buttons.push({ ...b, x: x0 + (i + .5) * cw + i * g, y: y0 + (r + .5) * rh + r * g, w: cw, h: Math.min(rh, side || !board ? this.U * .5 : rh) }); }); });
     const e = this.U * .03, B = !board ? null : side ? { x: R.x0 + (w - bw - g * 2) / 2, y: (R.y0 + R.y1) / 2, w: w - bw - g * 2 - e * 2, h: h - e * 2 } : { x: this.W / 2, y: R.y0 + (h - bh - g) / 2, w: w - e * 2, h: h - bh - g - e * 2 }; return { ...R, board: B, buttons };
   },
