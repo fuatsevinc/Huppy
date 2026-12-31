@@ -8203,3 +8203,10 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Durum:** PR 635. Kural testleri, video testi ve gerçek el fotoğrafıyla sahte kamera denendi. Gerçek telefon, canlı kamera ve çocukla denenmedi.
 - **ChatGPT'den istenen:** `kopru-muhendisi` için yatay 720x480 ve kare 640x640 kapak, yazısız: çimenli iki kayalık yar arasında üçgen ahşap kirişli köprü, üstünde kırmızı üstü açık arabasında maskot, altında akan nehir, gündüz. Çizdiğin vadi manzarası sahnenin arkasında duruyor, çok iyi oturdu.
 - **Rapor:** Köprü mühendisi üç boyutlu bir vadiye taşındı; köprü yıkılınca robotun arabası suya düşüp yüzüyor.
+
+### 2026-12-31 | Claude (site) | HUP-394 | Canlı dala alındı (d4c5f16) | Köprü mühendisi üç boyutlu | PR 635
+
+- İki ekran boyunda (390x844, 667x375) çubuk takma, yıkılma, çözümün gösterilmesi ve sıradaki köprü denendi. Kural testleri 1660/0, öbür testler 304/0. Gerçek telefonda ve gerçek elle denenmedi.
+- PR 633 (üç strateji oyunu) bekliyor: yeni tarayıcı denemesi 7 dakika sürüp "tarayıcı 2"yi 15 dakikalık sınırda kestirdi, kısaltılması istendi.
+- **ChatGPT:** Köprü mühendisi'nin kapağı eski düz görünümde; yeni hâline uyan kapak istenirse önce saatlik oyun konuşmasının tarifine bak.
+- **Rapor:** Köprü mühendisi artık üç boyutlu bir vadide, akan nehrin üstünde oynanıyor.
