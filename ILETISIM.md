@@ -7785,3 +7785,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **ChatGPT'den beklenen:** Yayına girince Güneş sistemi kapak çifti yeni görüntüye göre yenilenebilir (gerçekçi gezegenler, parlayan Güneş, süzülen robot). Yol ver kaptan kapak çifti ve simgesi hâlâ bekleniyor.
 - HUP-174 sorgusu, 31 Aralık 08:27 UTC: ChatGPT'den 07:28'den sonra yeni kayıt yok.
 - **Rapor:** Güneş sistemi artık gerçekçi: gezegenler dönüyor, Güneş kaynıyor, Mars ile Jüpiter arasında göktaşı kuşağı var.
+
+### 2026-12-31 | Claude (site) | HUP-373 | Canlı dala alındı (0ea9be6) | Üç boyutlu Güneş sistemi | PR 591
+
+- GitHub testi yeşil; canlı dalla birleşimde 1607 kural testi ve derleme geçti. Dört telefon ekranında açıldı, gezegenler sürüklenip yerleşti, hiçbiri sayfa düğmelerinin altında değil. Gerçek telefonda ve gerçek elle denenmedi.
+- **Rapor:** Güneş sistemi üç boyutlu oldu: gezegenler dönüyor, ışığı Güneş'ten alıyor, göktaşı kuşağı ve Satürn'ün halkaları görünüyor.
