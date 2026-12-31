@@ -9,7 +9,7 @@ import { D } from '../net/field.js';
 import { fill, T } from '../i18n/oyun.js';
 
 const TAU = Math.PI * 2, clamp = (v, a, b) => Math.min(b, Math.max(a, v)), TONES = ['#ff4b4b', '#ffae1f', '#4a7dff', '#a55bff', '#ff6fb1', '#3fbf5a', '#ff7a2e', '#5cc9ff', '#e8d23a'];
-KITS.park = { keep: 'lapKeep', fix: 'lapFix', hear: 'lapHear', see: 'lapSee', at: 'lapAt', land: 'lapLand', spot: p => ring(p.x, p.y), free: true, high: true };
+KITS.park = { keep: 'lapKeep', fix: 'lapFix', hear: 'lapHear', see: 'lapSee', at: 'lapAt', land: 'lapLand', spot: p => ring(p.x, p.y), free: true, high: true, worn: true };
 const body = () => ({ x: 0, n: 0, y: 0, vx: 0, vn: 0, step: 0, down: 0, inv: 0, wet: 0, done: 0, fell: false });
 Object.assign(Game.prototype, {
   lapKeep(A) { const M = A.me; return M ? { ...(M.state === 'yuru' && { x: M.x, y: M.y }), m: M.n, got: A.got || 0, falls: A.falls || 0 } : {}; },
@@ -44,7 +44,7 @@ Object.assign(Game.prototype, {
     const M = A.me, me = Q.me; Q.t = t; if (A.track && Q.track !== A.track) { Q.track = A.track; Q.slots = A.track.slots; Q.course = A.track.slots; } M.walk = (M.walk || 0) + Math.hypot(M.vx, M.vy) * h; Object.assign(me, { x: M.x, n: -M.y, y: M.h, vx: M.vx, vn: -M.vy, step: M.walk, down: M.down, inv: M.soft && A.dir != null ? 1 : 0, wet: M.state === 'yuru' ? 0 : 1, fell: M.state !== 'yuru' });
     const live = new Set(), others = this.arenaOthers(A).map(p => ({ ...p, n: this.lapFar(-p.y) })).filter(p => p.n - me.n > -9 && p.n - me.n < 60).sort((a, b) => Math.abs(a.n - me.n) - Math.abs(b.n - me.n)).slice(0, MOB); for (const p of others) live.add(p.id);
     for (const [id, b] of Q.all) if (!live.has(id)) { Q.all.delete(id); Q.free.push(b.spot); Object.assign(b, { n: me.n - 60, y: -9, gone: true }); }
-    for (const p of others) { let b = Q.all.get(p.id); if (!b) { b = Q.foes[Q.free[0]]; const spot = Q.free.shift(); while (Q.foes.length <= spot) Q.foes.push({ ...body(), n: me.n - 60, y: -9 }); b = Q.foes[spot]; Object.assign(b, body(), { spot, x: p.x, n: p.n, y: p.h, gone: false, face3: undefined, wave: p.down }); Q.all.set(p.id, b); } const k = Math.max(h, .001), vx = clamp((p.x - b.x) / k, -14, 14), vn = clamp((p.n - b.n) / k, -14, 14); b.vx += (vx - b.vx) * .25; b.vn += (vn - b.vn) * .25; b.step += Math.hypot(b.vx, b.vn) * h; b.down = p.tumble ? Math.max(.1, (b.down || .75) - h) : 0; Object.assign(b, { id: p.id, x: p.x, n: p.n, y: p.h, wet: p.down ? 1 : 0 }); }
+    for (const p of others) { let b = Q.all.get(p.id); if (!b) { b = Q.foes[Q.free[0]]; const spot = Q.free.shift(); while (Q.foes.length <= spot) Q.foes.push({ ...body(), n: me.n - 60, y: -9 }); b = Q.foes[spot]; Object.assign(b, body(), { spot, x: p.x, n: p.n, y: p.h, gone: false, face3: undefined, wave: p.down }); Q.all.set(p.id, b); } const k = Math.max(h, .001), vx = clamp((p.x - b.x) / k, -14, 14), vn = clamp((p.n - b.n) / k, -14, 14); b.vx += (vx - b.vx) * .25; b.vn += (vn - b.vn) * .25; b.step += Math.hypot(b.vx, b.vn) * h; b.down = p.tumble ? Math.max(.1, (b.down || .75) - h) : 0; Object.assign(b, { id: p.id, look: p.look, x: p.x, n: p.n, y: p.h, wet: p.down ? 1 : 0 }); }
     Q.cells = []; if (A.track) for (const c of A.track.cells) { if (A.gone.has(c.no) || A.took?.has(c.no)) continue; const n = this.lapFar(-c.y); if (n < me.n - 7 || n > me.n + 60) continue; if (M.state === 'yuru' && M.h > -.1 && Math.hypot(c.x - me.x, n - me.n) < .8) { this.lapPick(A, c.no); continue; } Q.cells.push({ x: c.x, n }); }
   },
   lapSee(o, up = 0) { const mine = o.id === this.arena_.id && o === this.arena_.me; const n = mine ? -o.y : this.lapFar(-o.y), q = this.parkPoint(o.x, n, (up ? 2.35 : 0) + Math.max(-2, o.h || 0)); q.behind = n < this.park_.look?.n - 6; return q; },
@@ -72,7 +72,7 @@ Object.assign(Game.prototype, {
     for (const c of Q.cells) put(c.n, () => { const p = P(c.x, c.n, .7), s = p.s * .8; if (hasSprite('pil')) x.drawImage(sprite('pil'), p.x - s / 2, p.y - s / 2, s, s); }); for (const b of [Q.me, ...Q.foes]) if (b.y > -4) put(b.n, () => { const p = P(b.x, b.n, b.y), s = p.s * 1.9; if (b !== Q.me) dot(b.x, b.n, b.y + .1, .5, TONES[b.id % 9]); if (hasSprite('robot-merhaba')) x.drawImage(sprite('robot-merhaba'), p.x - s / 2, p.y - s, s, s); }); list.sort((a, b) => b[0] - a[0]).forEach(q => q[1]());
   },
   lapWord() {
-    const A = this.arena_, w = T.lap, a = T.arena; if (A.hurt != null) return this.lives > 0 ? w.hit : w.last; if (A.cheer > 0 && A.podium?.length) return fill(w.win, { n: this.arenaName(A.podium[0]) }); if (A.dir == null) return this.kol ? a.goStick : this.touch ? a.goTouch : a.goHand; if (A.heat <= 10) return fill(w.left, { n: A.heat });
+    const A = this.arena_, w = T.lap, a = T.arena; if (A.hurt != null) return this.lives > 0 ? w.hit : w.last; if (A.cheer > 0 && A.podium?.length) return fill(w.win, { n: this.arenaName(A.podium[0]) }); if (A.dir == null) return this.wait > 0 ? '' : this.kol ? a.goStick : this.touch ? a.goTouch : a.goHand; if (A.heat <= 10) return fill(w.left, { n: A.heat });
     if (A.t < 9) return w.eat; if (A.t < 17) return w.care; if (A.t < 40 && !A.boosted && A.link.fast) return this.touch ? w.boost : w.fist; return A.rank === 1 && A.me.n > 40 ? w.first : '';
   },
 });

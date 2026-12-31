@@ -1,8 +1,8 @@
 // Çevrimiçi oyun odası (Cloudflare Worker ve Durable Object). Siteden ayrı yayınlanır, kurulumu docs/cevrimici.md içinde.
 // Dışarıya açık bir adresi yoktur; oyuncular siteye bağlanır, functions/api/alan.js bağlantıyı buraya geçirir.
-// Saklanan hiçbir şey yoktur: oda ve takma adlar bellektedir, oyuncu çıkınca silinir. IP adresi ve tarayıcı bilgisi odaya aktarılmaz.
+// Saklanan hiçbir şey yoktur: oda, takma adlar ve robot tasarımları bellektedir, oyuncu çıkınca silinir. IP adresi ve tarayıcı bilgisi odaya aktarılmaz.
 import { SEATS, TICK } from '../src/net/field.js';
-import { called, hear, NAMED, names } from '../src/net/wire.js';
+import { called, hear, looks, NAMED, names, worn } from '../src/net/wire.js';
 import { WORLDS } from '../src/net/worlds.js';
 import { Race, state, STEP, told } from '../src/net/race.js';
 import { Tables, state as board, told as heard } from '../src/net/match.js';
@@ -12,7 +12,7 @@ import { decent } from './suzgec.js';
 
 const ROOMS = 8;            // aynı anda en çok bu kadar oda (8 × 48 oyuncu)
 const CHATTER = 40;                // bir oyuncunun saniyede gönderebileceği en çok ileti
-const RENAME = 6;                  // bir bağlantıda takma ad en çok bu kadar değişir
+const RENAME = 6;                  // bir bağlantıda takma ad ve robot tasarımı en çok bu kadar değişir
 
 export default {
   async fetch(request, env) {
@@ -36,15 +36,15 @@ export default {
 };
 
 export class Oda {
-  constructor() { this.field = null; this.sockets = new Map(); this.names = new Map(); this.clock = 0; }
+  constructor() { this.field = null; this.sockets = new Map(); this.names = new Map(); this.looks = new Map(); this.clock = 0; }
   fetch(request) {
     const u = new URL(request.url).searchParams; if (u.get('esles')) return this.pair(+u.get('no') || 0); if (u.get('yaris')) return this.race(u);
     if (this.sockets.size >= SEATS) return new Response('dolu', { status: 503 });
     const W = this.world = WORLDS[u.get('alan')] || WORLDS.snake; this.field ??= W.make(Date.now() & 0xffffff); const q = new URL(request.url).searchParams, p = this.field.join(q.get('yan') ? { by: +q.get('yan') } : {}); if (!p) return new Response('dolu', { status: 503 });
-    const [client, ws] = Object.values(new WebSocketPair()), me = { ws, count: 0, named: 0 }; ws.binaryType = 'arraybuffer'; ws.accept(); this.sockets.set(p.id, me);
+    const [client, ws] = Object.values(new WebSocketPair()), me = { ws, count: 0, named: 0, dressed: 0 }; ws.binaryType = 'arraybuffer'; ws.accept(); this.sockets.set(p.id, me);
     const out = () => this.out(p.id, me); ws.addEventListener('close', out); ws.addEventListener('error', out);
-    ws.addEventListener('message', e => { if (++me.count > CHATTER) { this.out(p.id, me); return; } const b = typeof e.data === 'string' || e.data.byteLength > NAMED ? null : new Uint8Array(e.data), name = called(b); if (name != null && ++me.named <= RENAME) { this.call(p.id, me, name); return; } const m = hear(b); if (m) this.field?.steer(p.id, m.a, m.turbo); else this.out(p.id, me); });
-    ws.send(W.rules(+q.get('no') || 0)); ws.send(W.hello(this.field, p.id)); if (this.names.size) ws.send(names(this.names)); if (!this.clock) { this.last = Date.now(); this.late = 0; this.clock = setInterval(() => this.tick(), TICK * 1000); } return new Response(null, { status: 101, webSocket: client });
+    ws.addEventListener('message', e => { if (++me.count > CHATTER) { this.out(p.id, me); return; } const b = typeof e.data === 'string' || e.data.byteLength > NAMED ? null : new Uint8Array(e.data), name = called(b); if (name != null && ++me.named <= RENAME) { this.call(p.id, me, name); return; } const look = worn(b); if (look != null && ++me.dressed <= RENAME) { this.wear(p.id, me, look); return; } const m = hear(b); if (m) this.field?.steer(p.id, m.a, m.turbo); else this.out(p.id, me); });
+    ws.send(new Uint8Array([...W.rules(+q.get('no') || 0), 1])); ws.send(W.hello(this.field, p.id)); if (this.names.size) ws.send(names(this.names)); if (this.looks.size) ws.send(looks(this.looks)); if (!this.clock) { this.last = Date.now(); this.late = 0; this.clock = setInterval(() => this.tick(), TICK * 1000); } return new Response(null, { status: 101, webSocket: client });
   }
   // Yarış odası: oyuncudan yalnızca puanı, hazır olduğu ve bitirdiği gelir.
   race(q) {
@@ -70,8 +70,10 @@ export class Oda {
   }
   // Süzgeçten geçmeyen ad kimseye gitmez; oyuncu numarasıyla görünür.
   call(id, me, name) { if (this.sockets.get(id) !== me) return; const ok = decent(name); if (ok) this.names.set(id, ok); else this.names.delete(id); this.share(); }
-  share() { const b = names(this.names); for (const [id, me] of [...this.sockets]) try { me.ws.send(b); } catch { this.out(id, me); } }
-  out(id, me) { if (this.sockets.get(id) !== me) return; this.sockets.delete(id); const had = this.names.delete(id); try { me.ws.close(1000); } catch { /* zaten kapalı */ } this.field?.leave(id); if (!this.sockets.size) { clearInterval(this.clock); this.clock = 0; this.field = null; } else if (had) this.share(); }
+  wear(id, me, look) { if (this.sockets.get(id) !== me) return; if (look) this.looks.set(id, look); else this.looks.delete(id); this.show(); }
+  show() { this.share(looks(this.looks)); }
+  share(b = names(this.names)) { for (const [id, me] of [...this.sockets]) try { me.ws.send(b); } catch { this.out(id, me); } }
+  out(id, me) { if (this.sockets.get(id) !== me) return; this.sockets.delete(id); const had = this.names.delete(id), bare = this.looks.delete(id); try { me.ws.close(1000); } catch { /* zaten kapalı */ } this.field?.leave(id); if (!this.sockets.size) { clearInterval(this.clock); this.clock = 0; this.field = null; } else { if (had) this.share(); if (bare) this.show(); } }
   // Saat geç kalırsa adım büyütülmez, birkaç küçük adım atılır; çok geç kalırsa aradaki süre atlanır.
   tick() {
     const now = Date.now(); this.late = Math.min(.3, this.late + (now - this.last) / 1000); this.last = now;

@@ -2898,6 +2898,14 @@ test('ışık ve ayna: tahta ve fenerler ekrana sığar, aynalar seçilecek kada
   for (const mode in MIRRORS) for (const [W, H] of [[1280, 720], [1280, 640], [1280, 590], [960, 720], [640, 1280], [720, 1280], [720, 960]]) { const g = new Game('prism', W, H, null, { touch: true, mode }), P = g.prismPlace(), m = `${mode} ${W}x${H}`; assert.ok(P.s > g.U * .115, `${m} ${P.s / g.U}`); assert.ok(P.x - P.s * .95 >= 0 && P.x + P.s * 6.95 <= (W > H ? W * .77 : W), m); assert.ok(P.y > (W > H ? H * .16 : P.stars.y + P.stars.r) && P.y + P.s * 5 < H * .88, `${m} ${P.y}`); }
 });
 
+test('ışık ve ayna: üç boyutlu sahne her karede güncel haritayı alır, sahne yoksa düz çizim sürer', () => {
+  const calls = [], x = new Proxy({ canvas: {} }, { get: (o, k) => k in o ? o[k] : k === 'measureText' ? () => ({ width: 10 }) : /Gradient$/.test(k) ? () => ({ addColorStop() {} }) : () => calls.push(k), set: () => true });
+  const s = mirrorer('zor'), { g } = s, Q = g.prism_; g.clock = 1; g.view = { fon: true, scene: null }; const flat = []; g.prismFlat = (...a) => flat.push(a[3]); const had = globalThis.document; globalThis.document = { createElement: () => ({ width: 0, height: 0, getContext: () => x }) };
+  try { g.prismDraw(x); assert.deepEqual(flat, [-1]); delete g.prismFlat; const plain = calls.length; g.prismDraw(x); assert.ok(calls.length > plain + 50);
+    const got = [], seen = []; g.view.scene = { prism: true, render: a => (got.push(a), {}), see: m => (seen.push(m), { x: 7, y: 8, k: 1 }) }; Q.idle = 31; Q.hold = { 1: .5 }; g.prismDraw(x); assert.equal(got.length, 1); assert.equal(got[0].Q, Q); assert.equal(got[0].hint, g.prismHint()); assert.ok(got[0].hint >= 0 && !got[0].cam && got[0].dt >= 0); assert.deepEqual(seen, [Q.level.mirrors[1]]);
+  } finally { globalThis.document = had; }
+});
+
 // --- Dişli çarklar ---
 const gearer = (mode, W = 1280, H = 720) => { const g = new Game('gears', W, H, null, { touch: true, mode }), t = new Touch(), step = (n = 1) => { for (let i = 0; i < n && !g.over; i++) g.update(1 / 60, t.hands(g, 1 / 60)); }; g.wait = 0; step(2); return { g, t, step }; };
 const peg = (s, c) => { const p = s.g.gearsAt(c); tap(s, p.x, p.y); s.step(1); };
@@ -2933,6 +2941,14 @@ test('dişli çarklar: makine ekrana sığar, delikler seçilecek kadar büyük'
 // --- Atom kur ---
 const atomer = (mode, W = 1280, H = 720) => { const g = new Game('atom', W, H, null, { touch: true, mode }), t = new Touch(), step = (n = 1) => { for (let i = 0; i < n && !g.over; i++) g.update(1 / 60, t.hands(g, 1 / 60)); }; g.wait = 0; step(2); return { g, t, step }; };
 const particle = (s, id) => { const b = s.g.atomSpots().find(b => b.id === id); tap(s, b.x, b.y); s.step(1); };
+
+test('dişli çarklar: üç boyutlu sahne her karede güncel makineyi alır, sahne yoksa düz çizim sürer', () => {
+  const calls = [], x = new Proxy({ canvas: {} }, { get: (o, k) => k in o ? o[k] : k === 'measureText' ? () => ({ width: 10 }) : k === 'createLinearGradient' ? () => ({ addColorStop() {} }) : () => calls.push(k), set: () => true });
+  const s = gearer('zor'), { g } = s, Q = g.gears_; g.clock = 1; g.view = { fon: true }; const flat = []; g.gearsFlat = (...a) => flat.push(a[3]); g.view.scene = null; const had = globalThis.document; globalThis.document = { createElement: () => ({ width: 0, height: 0, getContext: () => x }) };
+  try { g.gearsDraw(x); assert.deepEqual(flat, [-1]); delete g.gearsFlat; const plain = calls.length; g.gearsDraw(x); assert.ok(calls.length > plain + 50);
+    const got = []; g.view.scene = { gears: true, render: a => (got.push(a), {}), see: () => ({ x: 7, y: 8, k: 1 }) }; Q.idle = 31; Q.hold = { [Q.level.pegs[0]]: .5 }; g.gearsDraw(x); assert.equal(got.length, 1); assert.equal(got[0].Q, Q); assert.equal(got[0].hint, g.gearsHint()); assert.ok(got[0].hint >= 0 && !got[0].cam && got[0].dt >= 0);
+  } finally { globalThis.document = had; }
+});
 
 test('atom kur: parçacık sayıları, yük yazısı ve kabuklar doğru', () => {
   assert.deepEqual(atomNeed([6, 12]), { p: 6, n: 6, e: 6 }); assert.deepEqual(atomNeed([11, 23, 1]), { p: 11, n: 12, e: 10 }); assert.deepEqual(atomNeed([8, 16, -2]), { p: 8, n: 8, e: 10 }); assert.deepEqual([1, 2, -1, -3, 0].map(chargeText), ['⁺', '²⁺', '⁻', '³⁻', '']); assert.deepEqual([0, 1, 2, 9, 10].map(i => shellOf(i).s), [0, 0, 1, 1, 2]);
@@ -4732,7 +4748,7 @@ test('poz ver: oynarken kameraya yaklaşan oyuncudan görüntünün dışına uz
   for (let i = 0; i < 300; i++) near.add(g.posePick(0, { x: 195, y: 500 }).n); assert.ok(!near.has(0) && !near.has(1), 'yakında yana açılan kol sorulmaz'); assert.ok(near.size > 2);
 });
 test('poz ver: pozlar kolaydan zora gider, aynı poz hemen geri gelmez, kolayda yalnızca kollar istenir', () => {
-  for (let k = 0; k < 10; k++) { const seen = []; poseCam('klasik', g => { if (g.want && seen.at(-1) !== g.want) seen.push(g.want); return g.want || {}; }, 1500); assert.ok(seen.slice(0, 3).every(q => q.level === 0)); assert.ok(seen.length > 14, 'poz ' + seen.length); assert.ok(seen.some(q => q.level === 1) && seen.some(q => q.level === 2)); for (let i = 1; i < seen.length; i++) assert.notEqual(seen[i].n, seen[i - 1].n); }
+  for (let k = 1; k <= 10; k++) { const seen = []; seeded(k * 7919, () => poseCam('klasik', g => { if (g.want && seen.at(-1) !== g.want) seen.push(g.want); return g.want || {}; }, 1500)); assert.ok(seen.slice(0, 3).every(q => q.level === 0)); assert.ok(seen.length > 14, 'poz ' + seen.length); assert.ok(seen.some(q => q.level === 1) && seen.some(q => q.level === 2)); for (let i = 1; i < seen.length; i++) assert.notEqual(seen[i].n, seen[i - 1].n); }
   const s = poseCam('kolay', g => { if (g.want) assert.equal(g.want.level, 0); return { ...g.want, tr: 25, sr: 25, tl: 25, sl: 25 }; }, 2000); assert.ok(s.g.over); assert.ok(s.g.score > 30, 'bacak duruşu kolayda sayılmamalı ' + s.g.score);
 });
 test('poz ver: süre bitince neyin eksik olduğu yazar, kolayda can gitmez', () => {
@@ -7422,6 +7438,41 @@ test('çiçekten resim: tarh, sayılar ve düğmeler her ekranda sığar, sayfa 
 test('çiçekten resim: ipuçlarını izleyen oyun üç resimle biter, yanlışsız oyun tam puandır, ekran dönünce tarh aynı kalır', () => {
   const doc = globalThis.document; try { const pen = new Proxy({}, { get: (o, k) => k in o ? o[k] : k === 'measureText' ? () => ({ width: 10 }) : () => ({ addColorStop() {} }), set: (o, k, v) => { o[k] = v; return true; } }); globalThis.document = { createElement: () => ({ getContext: () => pen }) };
     ['kolay', 'orta', 'zor'].forEach((mode, s) => seeded((s + 3) * 7919, () => { let g = new Game('posy', 1280, 720, null, { touch: true, mode }), n = 0; const seen = []; g.wait = 0; while (!g.over && n++ < 6000) { const Q = g.posy_; if (Q?.phase === 'oyna' && n % 3 === 0) { const m = Posy.next(Q.n, Q.C, Q.set); assert.ok(m); g.posyPut(m.i, m.v); if (g.posy_.phase === 'son') seen.push(Q.name); } if (n === 12) { const at = JSON.stringify(Q.set); g = g.turned(640, 1385, { mode }); g.wait = 0; assert.equal(JSON.stringify(g.posy_.set), at); } g.update(1 / 30, []); if (n % 10 === 0) g.posyDraw(pen); } assert.ok(g.over, mode); assert.equal(g.score, Posy.most(mode)); assert.equal(new Set(seen).size, 3, 'resimler yinelenmez'); assert.ok(g.stars.at(-1) < Posy.most(mode)); }));
+  } finally { globalThis.document = doc; }
+});
+
+// --- Pınardan Bahçeye ---
+const Rill = { ...await import('../src/engine/rill-rules.js'), ...await import('../src/engine/rill.js') };
+const rillSet = (mode = 'kolay', { W = 1280, H = 720, touch = true, seed = 1 } = {}) => { const g = new Game('rill', W, H, null, { touch, mode }); g.wait = 0; seeded(seed * 7919, () => g.rillDeal()); return g; };
+const rillRun = (g, s, p) => { for (let i = 0; i < s * 60; i++) g.update(1 / 60, p ? [posyTip(p)] : []); };
+const rillSolve = g => { const Q = g.rill_; for (let i, n = 0; n < 200 && (i = Rill.clue(Q)) >= 0; n++) g.rillTurn(i); };
+test('pınardan bahçeye: su yalnızca birbirine bakan uçlardan geçer, açık uçtan taşar', () => {
+  const t = (k, rot) => ({ k, rot }), n = 3, tiles = [t('S', 1), t('L', 2), null, null, t('T', 3), t('E', 3), null, null, null];
+  let F = Rill.flow(n, tiles); assert.deepEqual([...F.wet.keys()], [0, 1, 4, 5]); assert.deepEqual(F.leaks, [{ i: 4, e: 3 }]); assert.equal(F.wet.get(5).d, 3); tiles[4] = t('L', 0); F = Rill.flow(n, tiles); assert.ok(F.wet.has(5)); assert.deepEqual(F.leaks, []); tiles[1].rot = 3; F = Rill.flow(n, tiles); assert.deepEqual([...F.wet.keys()], [0, 1]); assert.deepEqual(F.leaks, [{ i: 1, e: 0 }]); tiles[1].rot = 0; F = Rill.flow(n, tiles); assert.deepEqual([...F.wet.keys()], [0]); assert.deepEqual(F.leaks, [{ i: 0, e: 1 }]);
+  assert.equal(Rill.need(t('I', 0), 2), 0); assert.equal(Rill.need(t('I', 1), 0), 1); assert.equal(Rill.need(t('L', 3), 1), 2); assert.equal(Rill.need(t('E', 1), 0), 0); assert.deepEqual(Rill.shape([3, 0]), { k: 'L', rot: 3 }); assert.deepEqual(Rill.shape([1, 3]), { k: 'I', rot: 1 }); assert.deepEqual(Rill.shape([0, 1, 3]), { k: 'T', rot: 3 });
+});
+test('pınardan bahçeye: her bahçenin taşmayan çözümü vardır, hiçbiri çözülmüş başlamaz', () => {
+  for (const { sets } of Object.values(Rill.PLOTS)) for (const q of sets) for (let s = 1; s < 60; s++) { const G = seeded(s * 7919, () => Rill.garden(q)), at = [q.n, q.k, s].join(), F = Rill.flow(G.n, G.sol); assert.equal(F.leaks.length, 0, at); assert.ok(G.goals.length === q.k && G.goals.every(g => F.wet.has(g) && G.tiles[g].k === 'E'), at); assert.equal(F.wet.size, G.sol.filter(Boolean).length, at); assert.ok(F.wet.size >= q.size[0] && F.wet.size <= q.size[1], at); assert.ok(G.goals.every(g => !Rill.flow(G.n, G.tiles).wet.has(g)), at); let n = 0, i; while ((i = Rill.clue(G)) >= 0) { G.tiles[i].rot = (G.tiles[i].rot + 1) % 4; n++; } assert.equal(n, G.par, at); }
+});
+test('pınardan bahçeye: dokunuş çevirir, pınar dönmez, su ulaşınca çiçek 10 puan verir; açık uç yalnızca kolayda sorun olmaz', () => {
+  for (const [W, H] of [[1280, 720], [640, 1385]]) { const g = rillSet('kolay', { W, H }), Q = g.rill_, tap = p => { g.update(1 / 60, [posyTip(p)]); g.update(1 / 60, []); }, i = Q.tiles.findIndex(Rill.turns), r = Q.tiles[i].rot; tap(g.rillCell(i)); assert.equal(Q.tiles[i].rot, (r + 1) % 4); g.update(1 / 60, [posyTip(g.rillCell(i))]); rillRun(g, .5, g.rillCell(i)); assert.equal(Q.moves, 2, 'basılı tutmak bir kez çevirir'); g.update(1 / 60, []); tap(g.rillCell(Q.root)); assert.equal(Q.moves, 2); assert.equal(Q.word, 8); tap(g.rillPlace().keys[0]); assert.equal(Q.helps, 1); assert.equal(Q.hint, Rill.clue(Q)); rillSolve(g); assert.equal(g.score, 0, 'su yolda'); rillRun(g, 2.5); assert.equal(Q.phase, 'son'); assert.equal(Q.drunk.size, 2); assert.ok(g.score >= 40 && g.score <= 65); }
+  for (const [mode, end] of [['kolay', 'son'], ['orta', 'oyna']]) { const g = rillSet(mode), Q = g.rill_; rillSolve(g); const j = [...Q.F.wet.keys()].find(i => Q.tiles[i].k === 'L' || Q.tiles[i].k === 'I'); Q.tiles[j] = { ...Q.tiles[j], k: 'T' }; for (let r = 0; r < 4; r++) { Q.tiles[j].rot = Q.tiles[j].turn = r; Q.F = Rill.flow(Q.n, Q.tiles); if (Q.F.leaks.length && Q.goals.every(k => Q.F.wet.has(k))) break; } assert.ok(Q.F.leaks.length); rillRun(g, 2.6); assert.equal(Q.phase, end, mode); Q.no = 9; if (end === 'oyna') assert.equal(g.rillWord(), ORGAN_T.rillWords[3]); }
+});
+test('pınardan bahçeye: kamerada bekleyen parmak çevirir, klavye gezer ve çevirir', () => {
+  { const g = rillSet('kolay', { touch: false }), Q = g.rill_, i = Q.tiles.findIndex(Rill.turns), p = g.rillCell(i); rillRun(g, .3, p); assert.equal(Q.moves, 0); rillRun(g, .3, p); assert.equal(Q.moves, 1); rillRun(g, .6, p); assert.equal(Q.moves, 1, 'ikinci dönüş daha geç'); rillRun(g, .4, p); assert.equal(Q.moves, 2); rillRun(g, 1.2, g.rillPlace().keys[0]); assert.equal(Q.helps, 1); }
+  { const g = rillSet(), Q = g.rill_, put = k => { g.rillPad = [k]; g.update(1 / 60, []); }; put([1, 0]); assert.equal(Q.pad, Q.tiles.findIndex(Rill.turns)); put('cevir'); assert.equal(Q.moves, 1); const at = Q.pad; put([0, 1]); assert.equal(Q.pad, at + Q.n < Q.n ** 2 ? at + Q.n : at); put('ipucu'); assert.ok(Q.hint !== null); }
+});
+test('pınardan bahçeye: bahçe ve düğme her ekranda sığar, sayfa düğmelerinin altına girmez', async () => {
+  const was = [globalThis.innerWidth, globalThis.innerHeight]; try { for (const [w, h] of [[390, 844], [360, 640], [844, 390], [667, 375], [1280, 720], [820, 1180], [1024, 768], [1920, 1080]]) for (const touch of [true, false]) for (const mode of ['kolay', 'orta', 'zor']) for (let stage = 0; stage < 3; stage++) {
+    globalThis.innerWidth = w; globalThis.innerHeight = h; const k = 1280 / Math.max(w, h), g = new Game('rill', w * k, h * k, null, { touch, mode }); g.wait = 0; seeded((stage + 5) * 7919, () => { for (let i = 0; i <= stage; i++) g.rillDeal(); }); const P = g.rillPlace(), at = [w, h, touch, mode, stage].join(), px = v => v / k, right = px(P.x + P.w), top = px(P.y), low = px(P.y + P.h);
+    assert.ok(px(P.s) > (touch ? 40 : 31), at + ' kare ' + px(P.s)); assert.ok(P.x >= 0 && right <= w && top > 0 && low <= h, at); if (w > h) { assert.ok(right <= w - 300 || top >= 60, at + ' düğmeler'); assert.ok(right <= w - 200 || top >= 112, at + ' sürüm'); if (!touch) assert.ok(low < h - 70, at + ' kayıt'); } else { assert.ok(top > 160, at); assert.ok(px(P.text.y) > 118, at); }
+    for (const q of P.keys) { assert.ok(q.x - q.r > 0 && q.x + q.r < g.W && q.y + q.r < g.H && px(q.r) > 15, at); assert.ok(q.x + q.r < P.x || q.y - q.r > P.y + P.h, at + ' düğme bahçede'); } for (const s of g.rillSpots()) assert.equal(g.rillAt(s, P), s.k ?? s.i, at);
+  } } finally { [globalThis.innerWidth, globalThis.innerHeight] = was; }
+  for (const l of ['tr', 'de', 'en', 'fr', 'es', 'it', 'nl', 'pt', 'vi', 'ja']) { const find = o => o?.rillWords ? o : o && typeof o === 'object' ? Object.values(o).map(find).find(Boolean) : null, t = find({ ...(await import(`../src/i18n/diller/${l}.js`)) }); assert.equal(t.rillWords.length, 9, l); }
+});
+test('pınardan bahçeye: ipuçlarını izleyen oyun üç bahçeyle biter, az çeviren tam puan alır, ekran dönünce bahçe aynı kalır', () => {
+  const doc = globalThis.document; try { const pen = new Proxy({}, { get: (o, k) => k in o ? o[k] : k === 'measureText' ? () => ({ width: 10 }) : () => ({ addColorStop() {} }), set: (o, k, v) => { o[k] = v; return true; } }); globalThis.document = { createElement: () => ({ getContext: () => pen }) };
+    ['kolay', 'orta', 'zor'].forEach((mode, s) => seeded((s + 3) * 7919, () => { let g = new Game('rill', 1280, 720, null, { touch: true, mode }), n = 0; g.wait = 0; while (!g.over && n++ < 6000) { const Q = g.rill_; if (Q?.phase === 'oyna' && n % 3 === 0) { const i = Rill.clue(Q); if (i >= 0) g.rillTurn(i); } if (n === 12) { const at = JSON.stringify(g.rill_.tiles); g = g.turned(640, 1385, { mode }); g.wait = 0; assert.equal(JSON.stringify(g.rill_.tiles), at); } g.update(1 / 30, []); if (n % 10 === 0) g.rillDraw(pen); } assert.ok(g.over, mode); assert.equal(g.score, Rill.most(mode)); assert.ok(g.stars.at(-1) < Rill.most(mode)); }));
   } finally { globalThis.document = doc; }
 });
 

@@ -22,7 +22,8 @@ Robot Konvoyu'nun "Online: 40 kişi" sürümünde 40 ve daha çok oyuncu aynı b
 ## Kurallar
 
 - **Bağlantı:** yalnızca oyuncu bu sürümü seçip başlayınca kurulur, oyundan çıkınca kapanır. Yalnızca yayındaki sitede ve deneme adreslerinde aranır; telefon uygulaması bağlanmaz.
-- **Giden bilgi:** robotun döneceği yön, turbo ya da "dur"; paylaşılan bağlantıyla gelindiyse oda ve yer numarası; bir büyük izin verdiyse karttaki takma ad. Başka bilgi eklenirse gizlilik metni on dilde değişir ve Fuat'a sorulur. Kamera görüntüsü ve el noktaları hiçbir zaman gitmez.
+- **Giden bilgi:** robotun döneceği yön, turbo ya da "dur"; paylaşılan bağlantıyla gelindiyse oda ve yer numarası; oyuncu robotunu tasarladıysa altı karakterlik tasarım kodu; bir büyük izin verdiyse karttaki takma ad. Başka bilgi eklenirse gizlilik metni on dilde değişir ve Fuat'a sorulur. Kamera görüntüsü ve el noktaları hiçbir zaman gitmez.
+- **Robot tasarımı:** `[5, kod]` (`src/data/kostum.js`, geçersiz kod boş sayılır). Yalnızca ortak alanlarda gider; sunucu bildiğini ilk iletinin dördüncü baytıyla söyler. Oyuncuya en yakın dört tasarım giyinik çizilir (`src/engine/konuk3d.js`, zayıf telefonda iki), ötekiler kalabalıktaki gibi. Robotun görünmediği damlada ve delikte kod hiç gitmez (`KITS` içinde `worn`).
 - **Adlar:** alandaki herkesin, robotların da adı kendi üstünde yazar; izin verilmemişse "Oyuncu 7" görünür.
 - **Görünen bilgi:** "Oyuncu 7" gibi bir sıra numarası ya da izinli takma ad, renk, yer, konvoyun uzunluğu. Sohbet, işaretle anlaşma yoktur ve eklenmez.
 - **Takma ad (Fuat'ın kararı, 31 Aralık 2026):** karttaki ad serbest yazıldığı için kendiliğinden gitmez. "Birlikte oynayın" penceresinde bir büyük çarpma sorusunu yanıtlayıp izin verir; izin kartta `acik` alanında durur, ad değişince düşer, aynı yerden geri alınır. Sunucu adı süzer (`decent`); geçmeyen ad kimseye gösterilmez. Çarpma sorusu bir eşiktir, kimlik doğrulaması değildir: DSGVO madde 8 için yetip yetmediği avukata sorulacak. Video kaydedilirken ne oyuncunun ne öbürlerinin adı yazılır, numarayla görünürler.
@@ -30,7 +31,7 @@ Robot Konvoyu'nun "Online: 40 kişi" sürümünde 40 ve daha çok oyuncu aynı b
 - **Çarpma:** başka konvoya, ağaca, kayaya ya da çite çarpan bir can ve konvoyunun yarısını kaybeder; göl zarar vermez. Kaybedilen her iki robottan biri yere düşer, toplayana iki sayılır.
 - **Turbo:** hız iki katına çıkar, basınca ve her iki saniyede bir robot arkada kalır. Kamerasızda düğme, farede basılı tuş, klavyede boşluk, kamerada yumruk.
 - **Sürüm uyumu:** site ile Worker aynı anda yenilenmez, eski sayfa açık kalabilir. Yeni bilgi eskisinin bilmediği boş bitlere yazılır; turbo ve ad ancak sunucu `[3]` iletisini gönderince yollanır.
-- **Saklanan:** hiçbir şey. Oda ve takma adlar bellektedir, çıkanınki silinir. IP adresi ve tarayıcı bilgisi odaya geçirilmez, Worker'ın günlüğü kapalıdır.
+- **Saklanan:** hiçbir şey. Oda, takma adlar ve robot tasarımları bellektedir, çıkanınki silinir. IP adresi ve tarayıcı bilgisi odaya geçirilmez, Worker'ın günlüğü kapalıdır.
 - **Robotlar:** alan hiç boş kalmaz, robotlar 40'a tamamlar. İnsan geldikçe azalırlar ve listede "Robot" diye yazılırlar; insan gibi gösterilmezler.
 - **Oda:** 48 kişilik, en çok 8 oda. Biri dolunca öbürü açılır. Hepsi doluysa, sunucu yoksa ya da bağlantı koparsa oyun aynı alanda robotlarla sürer ve bunu ekranda yazar.
 - **Hile:** konumu, puanı ve çarpışmayı sunucu hesaplar. Saniyede 40'tan çok ya da bozuk ileti gönderen çıkarılır.
