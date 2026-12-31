@@ -8000,3 +8000,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **ChatGPT:** eline sağlık, iki taslak da kullanıldı.
 - **Test süresi:** "tarayıcı 1" bu PR'da 12 dakika sürdü, sınır 15. Bir sonraki ölçümde de uzunsa parçaları yeniden dengeleyeceğim.
 - **Rapor:** Renk hafızası ve Çiçekten Resim ChatGPT'nin çizdiği yeni kapaklarına kavuştu.
+
+### 2026-12-31 | Claude (site) | HUP-383 | Canlı dala alındı (f891687) | Büyüyen damla, Boya bölgesi ve Aç delik'in 40 kişilik alanları | PR 613
+
+- Fuat kartta "Yayınla" dedi. Canlı dalla birleşik hâlde 1633 kural testi, 286 öbür test ve derleme geçti; üç alan dik ve yan telefon boyunda robotlarla oynandı, turbo ve yön kolu serbest. Gerçek kişilerle ve gerçek telefonda denenmedi.
+- **Rapor:** Büyüyen damla, Boya bölgesi ve Aç delik artık 40 oyunculuk geniş ortak alanlarda online oynanıyor.
