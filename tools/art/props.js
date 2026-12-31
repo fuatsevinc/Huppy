@@ -297,6 +297,11 @@ export const PROPS = {
     const cam = mat('#cfeaff', { transparent: true, opacity: .26, roughness: .05, clearcoat: 1, side: THREE.DoubleSide, depthWrite: false }), rim = mat('#58efff', { roughness: .2, clearcoat: 1 }), hoop = (y, r, w) => { const o = new THREE.Mesh(new THREE.TorusGeometry(r, w, 16, 90), rim); return at(o, 0, y, 0, Math.PI / 2 - .25); }, wall = at(new THREE.Mesh(new THREE.CylinderGeometry(70, 70, 132, 64, 1, true), cam), 0, 10, 0, .25);
     return G(at(G(PLANET_ART.jupiter()), -20, 36, 0, 0, 0, 0, .52), at(G(PLANET_ART.dunya()), 38, 48, 10, 0, 0, 0, .33), at(G(PLANET_ART.mars()), 30, 4, 10, 0, 0, 0, .25), at(G(PLANET_ART.gunes()), -4, -66, 0, 0, 0, 0, .3), wall, hoop(-54, 70, 5), at(disc(73, 14, mat('#e6ecf6', { roughness: .25, clearcoat: 1 })), 0, 82, 0, .25));
   }],
+  // Direkte üç deniz simidi.
+  'simit-kule': [() => {
+    const g = G(), put = (geo, c, y, o = {}) => { const m = new THREE.Mesh(geo, mat(c, o)); m.position.y = y; g.add(m); return m; }; put(new THREE.CylinderGeometry(92, 100, 22, 64), '#fff3da', -86); put(new THREE.CylinderGeometry(12, 12, 200, 32), '#ffc02e', 10); put(new THREE.SphereGeometry(20, 32, 24), '#ffc02e', 112);
+    [[66, 26, '#2b86ff', -48], [50, 25, '#ff3d6e', 0], [35, 23, '#ffd726', 46]].forEach(([R, r, c, y], n) => { put(new THREE.TorusGeometry(R, r, 28, 80).rotateX(Math.PI / 2), c, y, { roughness: .18 }); for (let i = 0; i < 4; i++) { const m = put(new THREE.TorusGeometry(R, r + .8, 28, 20, .5).rotateX(Math.PI / 2), '#ffffff', y, { roughness: .18 }); m.rotation.y = i / 4 * TAU + n * .7; } }); g.rotation.set(.42, .2, -.08); g.scale.setScalar(.76); g.position.y = 12; const o = G(); o.add(g); return o;
+  }],
   // Üç resimli kare ve parlayan boşluk.
   'bos-kare': [() => {
     const g = G(), tile = (X, Y, c, f) => { const o = G(), b = new THREE.Mesh(new RoundedBoxGeometry(92, 92, 30, 6, 12), mat('#f4e2bd')); o.add(b); const top = new THREE.Mesh(new RoundedBoxGeometry(80, 80, 10, 5, 5), mat(c, { roughness: .15 })); top.position.z = 14; o.add(top); f?.(o); o.position.set(X, Y, 0); g.add(o); return o; }, put = (o, geo, c, X, Y, Z = 22) => { const m = new THREE.Mesh(geo, mat(c)); m.position.set(X, Y, Z); o.add(m); return m; };
