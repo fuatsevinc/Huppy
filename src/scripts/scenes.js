@@ -48,6 +48,8 @@ import { drawRing } from '../engine/lido.js';
 import { drawPosy } from '../engine/posy.js';
 import { PICS } from '../engine/posy-rules.js';
 import { drawRill } from '../engine/rill.js';
+import { drawDie, drawPawn, drawRoad } from '../engine/clover.js';
+import { STONES } from '../engine/clover-rules.js';
 import { drawLotus } from '../engine/lotus.js';
 let puzzle3 = null;
 import { drawTruck } from '../engine/depot.js';
@@ -96,6 +98,7 @@ export const scenes = {
   four: ['#6fb6e8','#2f7a45','robot-sevinc robot-merhaba'],
   iq: ['#9a7bf0','#3a2a96','robot-dusun robot-sevinc'],
   panes: ['#8fd3ff','#2f5fae','robot-sevinc robot-merhaba'],
+  clover: ['#7ccf4a','#dff5a8','robot-sevinc robot-merhaba'],
   rill: ['#7ccf4a','#dff5a8','robot-sevinc robot-merhaba'],
   posy: ['#7ccf4a','#dff5a8','robot-sevinc robot-merhaba'],
   lido: ['#18a4dc','#7ff0e4','robot-sevinc robot-merhaba'],
@@ -670,6 +673,10 @@ export function paint(ctx, id, time, target) {
     case 'panes': {
       // Sayılar sırayla bulunur, camlar renklenir, sonunda balık görünür.
       if(!paneCard){ let k=5; paneCard=split(9,()=>(k=(k*16807)%2147483647)/2147483647); paneCard.forEach((c,i)=>{ c.k=(i*4+2)%9; }); } const t=time%5.4, n=t*2.4-.8, lit=i=>Math.min(1,Math.max(0,(n-paneCard[i].k)*2.2)), bob=Math.sin(time*2)*1.2; drawPanes(x,paneCard,'balik',58,44,37,lit,i=>lit(i)<.5?paneCard[i].k+1:''); draw(n>9?'robot-sevinc':'robot-merhaba',21,78+bob,38); break;
+    }
+    case 'clover': {
+      // Zar durur, sarı robot gelen sayı kadar taş ilerler.
+      const t=time%4.2, X=37, Y=48, R=27, v=4, roll=t<.8, k=Math.min(v,Math.max(0,(t-1)/.42)), i=k|0, u=k-i, a=STONES[(2+i)%32], b=STONES[(3+i)%32], done=t>2.8; drawRoad(x,X,Y,R); drawPawn(x,X+STONES[21].x*R,Y+STONES[21].y*R-1,4.4,2); drawPawn(x,X+(a.x+(b.x-a.x)*u)*R,Y+(a.y+(b.y-a.y)*u)*R-1.5-Math.sin(Math.PI*u)*5,5.6,0,done); drawDie(x,82,24-(roll?Math.abs(Math.sin(t*9))*7*(1-t/.8):0),16,roll?1+(t*13|0)%6:v,roll?t*7:.15); draw(done?'robot-sevinc':'robot-merhaba',84,84-(done?Math.abs(Math.sin(time*6))*4:0),26); break;
     }
     case 'rill': {
       // Ortadaki taş iki kez döner, su pınardan çiçeğe varır.
