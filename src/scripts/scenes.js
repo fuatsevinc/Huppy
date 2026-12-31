@@ -45,6 +45,8 @@ import { drawPaper, drawSleeper } from '../engine/parade.js';
 import { HULL, drawBoat } from '../engine/quay.js';
 import { MIXES as NOOK, drawTile as nookTile, plate as nookPic } from '../engine/nook.js';
 import { drawRing } from '../engine/lido.js';
+import { drawPosy } from '../engine/posy.js';
+import { PICS } from '../engine/posy-rules.js';
 import { drawLotus } from '../engine/lotus.js';
 let puzzle3 = null;
 import { drawTruck } from '../engine/depot.js';
@@ -93,6 +95,7 @@ export const scenes = {
   four: ['#6fb6e8','#2f7a45','robot-sevinc robot-merhaba'],
   iq: ['#9a7bf0','#3a2a96','robot-dusun robot-sevinc'],
   panes: ['#8fd3ff','#2f5fae','robot-sevinc robot-merhaba'],
+  posy: ['#7ccf4a','#dff5a8','robot-sevinc robot-merhaba'],
   lido: ['#18a4dc','#7ff0e4','robot-sevinc robot-merhaba'],
   nook: ['#e6b06a','#8c5327','robot-sevinc robot-merhaba'],
   quay: ['#7fdcf2','#0d5f9c','robot-sevinc robot-merhaba'],
@@ -665,6 +668,11 @@ export function paint(ctx, id, time, target) {
     case 'panes': {
       // Sayılar sırayla bulunur, camlar renklenir, sonunda balık görünür.
       if(!paneCard){ let k=5; paneCard=split(9,()=>(k=(k*16807)%2147483647)/2147483647); paneCard.forEach((c,i)=>{ c.k=(i*4+2)%9; }); } const t=time%5.4, n=t*2.4-.8, lit=i=>Math.min(1,Math.max(0,(n-paneCard[i].k)*2.2)), bob=Math.sin(time*2)*1.2; drawPanes(x,paneCard,'balik',58,44,37,lit,i=>lit(i)<.5?paneCard[i].k+1:''); draw(n>9?'robot-sevinc':'robot-merhaba',21,78+bob,38); break;
+    }
+    case 'posy': {
+      // Çiçekler sırayla açar, sonunda ördek çıkar.
+      const p=PICS.find(q=>q.name==='ordek'), t=time%5, s=14, X0=20, Y0=12, done=t>3.2; let k=0; x.fillStyle='#8a5328'; x.beginPath(); x.roundRect(X0-3,Y0-3,s*5+6,s*5+6,4); x.fill();
+      p.hue.forEach((c,i)=>{ const X=X0+(i%5+.5)*s, Y=Y0+((i/5|0)+.5)*s; x.fillStyle=(i%5+(i/5|0))%2?'#5b3820':'#6d4628'; x.fillRect(X-s/2,Y-s/2,s,s); if(c) drawPosy(x,X,Y-(done?Math.max(0,Math.sin((t-3.2)*7-i*.3))*1.5:0),s*.47,c,Math.min(1,Math.max(0,(t-.2-(k++)*.18)*4))); }); draw(done?'robot-sevinc':'robot-merhaba',85,84-(done?Math.abs(Math.sin(time*6))*4:0),26); break;
     }
     case 'lido': {
       // Küçük simit direkten kalkar, bayraklı direkteki kulenin üstüne iner.
