@@ -85,6 +85,7 @@ import * as Bike from '../src/engine/bike.js';
 import * as Shield from '../src/engine/shield.js';
 import * as Sprinkler from '../src/engine/sprinkler.js';
 import * as Halo from '../src/engine/halo.js';
+import * as Voxel from '../src/engine/voxel.js';
 import * as Hoop from '../src/engine/hoops.js';
 import * as Golf from '../src/engine/golf.js';
 import { BIRDS, Land, project } from '../src/engine/flight.js';
@@ -6474,12 +6475,50 @@ test('ışık çemberi: şerit dolunca kart açılır; yürüyen parmak kart se�
 test('ışık çemberi: ekrandaki kartlar her boyda sığar ve birbirine binmez', () => {
   for (const [W, H] of [[1280, 720], [720, 1280], [360, 740], [844, 390], [1280, 592]]) { const g = new Game('halo', W, H, null, { touch: true, mode: 'klasik' }); g.wait = 0; g.update(1 / 60, []); g.halo_.pick = ['isik', 'halka', 'dalga']; const L = g.haloCards(); L.forEach((q, i) => { assert.ok(q.x - q.s / 2 > 0 && q.x + q.s / 2 < W && q.y - q.s * .6 > 0 && q.y + q.s * .6 < H * .92, `${W}x${H}`); if (i) assert.ok(q.x - L[i - 1].x > q.s); }); }
 });
+// ---- Blok dünyası
+// Yapay oyuncu: advise() ne yapılacağını söyler, oyuncu orayı elle, dokunarak ya da tuşla gösterir. think: karar aralığı.
+const voxelSpot = (g, at) => { const Q = g.voxel_; if (at === 'don') return g.voxelPlace().spin; if (at[0] === 'k') return g.voxelPlace().cards.find(k => 'k' + k.k === at); if (at[0] === 'm') { const m = Q.mors.find(m => 'm' + m.id === at); return m && g.voxelPoint(m.x, .35, m.z); } return g.voxelPoint(...Voxel.place(at)); };
+const voxelBot = (mode, by, { W = 1280, H = 720, secs = 700, think = 1, stop } = {}) => {
+  const g = new Game('voxel', W, H, null, { touch: by !== 'el', mode }), t = new Touch(), hz = 30; let n = .5, down = false, key = null, aim = { x: W / 2, y: H * .95 }; g.wait = 0;
+  for (let i = 0; i < hz * secs && !g.over && !stop?.(g); i++) {
+    const Q = g.voxel_; let at = null; if (by === 'el') { if (Q) at = Voxel.advise(Q); const p = at !== null && voxelSpot(g, at); if (p) aim = p; const l = handUp([0, 1, 0, 0, 0], W / 2, H / 2, 90), dx = aim.x - l[8].x, dy = aim.y - l[8].y; g.update(1 / hz, [{ id: 1, c: { x: aim.x, y: aim.y }, l: l.map(p => ({ ...p, x: p.x + dx, y: p.y + dy })) }]); continue; }
+    if (key) { t.key(key, false, g); key = null; } if (down) { t.release(1); down = false; } else if (Q && (n -= 1 / hz) <= 0 && (at = Voxel.advise(Q)) !== null) { n = think * (.7 + Math.random() * .6); if (by === 'dokun') { const p = voxelSpot(g, at); t.press(1, p.x, p.y); down = true; } else { key = at[0] === 'k' ? String(1 + Object.keys(Voxel.CUBES).indexOf(at.slice(1))) : ' '; if (key === ' ' && at[0] !== 'm') { const L = Voxel.gaps(Q); if (L.find(o => o.i === Q.pad)?.k !== Q.pick) Q.pad = at; } t.key(key, true, g); } }
+    g.update(1 / hz, t.hands(g, 1 / hz));
+  } return g;
+};
+test('blok dünyası: dikkatli oyuncu yıldız alır, yerinde duran almaz', () => {
+  for (const mode of ['klasik', 'sure']) { let two = 0; for (const s of [2, 5, 8]) { const g = seeded(s * 7919, () => voxelBot(mode, 'dokun')); assert.ok(g.over, `${mode} biter`); assert.ok(g.score >= g.stars[0], `${mode} bir yıldız: ${g.score}`); if (g.score >= g.stars[1]) two++; } assert.ok(two >= 2, `${mode} iki yıldız: ${two}`); }
+  for (const mode of Object.keys(Voxel.RULES)) { const g = seeded(3 * 7919, () => { const g = new Game('voxel', 1280, 720, null, { touch: true, mode }); g.wait = 0; for (let i = 0; i < 30 * 260 && !g.over; i++) g.update(1 / 30, []); return g; }); assert.ok(g.over, mode); assert.ok(g.score < g.stars[0]); }
+});
+test('blok dünyası: el, dokunma ve tuşla her ekranda oynanır', () => {
+  let s = 7100; for (const by of ['el', 'dokun', 'tuş']) for (const [W, H] of [[1280, 720], [720, 1280], [360, 740]]) for (const mode of ['klasik', 'sure']) { const g = seeded(s++ * 7919, () => voxelBot(mode, by, { W, H, secs: 40 })); assert.ok(g.score > 12, `${mode} ${by} ${W}: ${g.score}`); assert.ok(g.voxel_.no >= 1, `${mode} ${by} ${W} yapı bitmedi`); }
+});
+test('blok dünyası: kalıplar yerden başlar, adaya sığar ve boşlukta küp bırakmaz', () => {
+  assert.equal(Voxel.ORDER.length, 11); for (const [name, L] of Object.entries(Voxel.PLANS)) { const has = new Set(L.map(c => c.slice(0, 3).join())); assert.equal(has.size, L.length); assert.equal(Math.min(...L.map(c => c[1])), 0, name); for (const [x, y, z, k] of L) { assert.ok(k in Voxel.CUBES); assert.ok(Math.abs(x) <= Voxel.MID && Math.abs(z) <= Voxel.MID && y < Voxel.TALL, name); } const seen = new Set(L.filter(c => !c[1]).map(c => c.slice(0, 3).join())), go = [...seen]; while (go.length) { const [x, y, z] = go.pop().split(',').map(Number); for (const [a, b, c] of [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]]) { const q = [x + a, y + b, z + c].join(); if (has.has(q) && !seen.has(q)) { seen.add(q); go.push(q); } } } assert.equal(seen.size, has.size, `${name} parçaları bağlı`); }
+});
+const voxelNew = (mode, touch = true) => { const g = new Game('voxel', 1280, 720, null, { touch, mode }); g.wait = 0; g.update(1 / 60, []); g.voxel_.next = 1e9; return g; }, run60 = (g, secs) => { for (let i = 0; i < secs * 60; i++) g.update(1 / 60, []); };
+test('blok dünyası: yanlış renk konmaz, kat bitmeden üstü açılmaz, biten yapı kendi adasına gider', () => seeded(5 * 7919, () => {
+  const g = voxelNew('klasik'), Q = g.voxel_, first = Voxel.gaps(Q)[0]; g.voxelAct(Q, 'k' + Object.keys(Voxel.CUBES).find(k => k !== first.k)); assert.equal(g.voxelAct(Q, first.i), false); assert.equal(g.score, 0); assert.equal(g.lives, 3); assert.equal(Q.bad.k, first.k);
+  const total = Q.plan.length; let y = 0; for (let i = 0; i < 200 && !(Q.done > 0); i++) { const L = Voxel.gaps(Q); assert.ok(L.every(c => c.y === L[0].y) && L[0].y >= y); y = L[0].y; g.voxelAct(Q, Voxel.advise(Q)); } assert.equal(g.score, total + 5 + Math.floor(total / 6)); assert.equal(Q.town.length, 1); run60(g, 3); assert.equal(Q.no, 1); assert.deepEqual(Q.cells, {});
+}));
+test('blok dünyası: mor robot küp ve can götürür, dokununca kaçar', () => {
+  for (const [mode, lives] of [['klasik', 2], ['sure', 0]]) seeded(6 * 7919, () => { const g = voxelNew(mode), Q = g.voxel_; for (let i = 0; i < 8 && Object.keys(Q.cells).length < 2; i++) g.voxelAct(Q, Voxel.advise(Q)); const n = Object.keys(Q.cells).length; Q.next = 0; run60(g, 9); assert.equal(Object.keys(Q.cells).length, n - 1, mode); assert.equal(g.lives, lives); assert.ok(!g.over); });
+  seeded(6 * 7919, () => { const g = voxelNew('klasik'), Q = g.voxel_; Q.next = 0; run60(g, 2); const m = Q.mors[0], p = g.voxelPoint(m.x, .35, m.z); assert.equal(g.voxelAt(p), 'm' + m.id); g.voxelAct(Q, 'm' + m.id); assert.equal(g.score, 3); run60(g, 9); assert.equal(g.lives, 3); assert.equal(Q.mors.length, 0); });
+});
+test('blok dünyası: serbest sürümde küp yana ve üste konur, silinir, ada dönünce de doğru yere gider', () => {
+  const g = voxelNew('serbest'), Q = g.voxel_, tap = (x, y) => { g.voxelAct(Q, g.voxelAt({ x, y })); }; assert.ok(!Q.plan.length); for (const turn of [0, 1, 2, 3]) { Q.cells = {}; Q.turn = turn; Q.yaw = turn * Math.PI / 2; const p = g.voxelPoint(5, -.5, 5); tap(p.x, p.y); assert.deepEqual(Object.keys(Q.cells).map(Number), [Voxel.cell(5, 0, 5)], `dönüş ${turn}`); const q = g.voxelPoint(5, .5, 5); tap(q.x, q.y); assert.ok(Q.cells[Voxel.cell(5, 1, 5)], `üst ${turn}`); }
+  const n = g.score; g.voxelAct(Q, 'ksil'); const q = g.voxelPoint(5, 1.5, 5); tap(q.x, q.y); assert.equal(Object.keys(Q.cells).length, 1); g.voxelAct(Q, 'ktas'); for (let i = 0; i < 6; i++) { g.voxelAct(Q, Voxel.cell(1, 0, 1)); Q.pick = 'sil'; g.voxelAct(Q, Voxel.cell(1, 0, 1)); Q.pick = 'tas'; } assert.equal(g.score, n, 'koyup silmek puan getirmez');
+  const h = Voxel.strike({ [Voxel.cell(5, 0, 5)]: 'tas' }, [5, .1, 30], [0, 0, -1]); assert.deepEqual([h.x, h.y, h.z, ...h.n], [5, 0, 5, 0, 0, 1]); assert.equal(Voxel.strike({}, [40, 5, 5], [0, -1, 0]), null);
+});
+test('blok dünyası: kartlar ve döndürme düğmesi her boyda sığar ve birbirine binmez', () => {
+  for (const [W, H] of [[1280, 720], [720, 1280], [360, 740], [844, 390], [1280, 592]]) for (const mode of ['klasik', 'serbest']) { const g = new Game('voxel', W, H, null, { touch: true, mode }); g.wait = 0; g.update(1 / 60, []); const P = g.voxelPlace(), L = [...P.cards, P.spin]; L.forEach((q, i) => { assert.ok(q.x - q.s / 2 >= 0 && q.x + q.s / 2 <= W && q.y - q.s / 2 >= 0 && q.y + q.s / 2 <= H, `${W}x${H} ${mode} ${i}`); for (const o of L.slice(i + 1)) assert.ok(Math.abs(o.x - q.x) >= (q.s + o.s) * .49 || Math.abs(o.y - q.y) >= (q.s + o.s) * .49, `${W}x${H} ${mode}`); }); }
+});
 test('hedef: puanın yanında sıradaki yıldız durur, bölümün hedefi varsa o yazar', () => {
   const g = new Game('penalty', 1280, 720, null, { touch: true }), S = g.mode.stars; assert.equal(g.aimStar().need, S[0]); g.score = S[0]; assert.equal(g.aimStar().need, S[1]); g.score = S[2]; assert.equal(g.aimStar().need, null); g.score = 3; g.target = 12; assert.equal(g.aimStar().need, 12); g.score = 12; assert.equal(g.aimStar().need, null);
   for (const d of GAMES) { if (d.free || d.held || d.bare || d.goal === false || !d.modes?.[0]?.stars) continue; const a = new Game(d.id, 390, 844, null, { touch: true }).aimStar(); assert.ok(a?.need > 0, d.id); }
 });
 test('yakalanma sahnesi: can bitince oynar ve sonra oyun biter; üç boyut yoksa ya da can varsa oynamaz', () => {
-  const own = GAMES.filter(d => d.ownEnd && !d.wild).map(d => d.id); for (const id of ['runner', 'copter', 'isles', 'hedge', 'strider', 'hopper', 'helix', 'climber', 'meteor', 'swing', 'jetpack', 'rhythm', 'leap', 'hoops', 'penalty', 'sled', 'soar', 'dash', 'barrel', 'trial', 'park', 'escort', 'hole', 'dew', 'area', 'patrol', 'lander', 'angler', 'archer', 'billiard', 'pinball', 'clump', 'marble', 'shield', 'bike', 'sprinkler', 'halo']) {
+  const own = GAMES.filter(d => d.ownEnd && !d.wild).map(d => d.id); for (const id of ['runner', 'copter', 'isles', 'hedge', 'strider', 'hopper', 'helix', 'climber', 'meteor', 'swing', 'jetpack', 'rhythm', 'leap', 'hoops', 'penalty', 'sled', 'soar', 'dash', 'barrel', 'trial', 'park', 'escort', 'hole', 'dew', 'area', 'patrol', 'lander', 'angler', 'archer', 'billiard', 'pinball', 'clump', 'marble', 'shield', 'bike', 'sprinkler', 'halo', 'voxel']) {
     assert.ok(own.includes(id), id); const run = scene => { const g = new Game(id, 1280, 720, null, { touch: true }); g.wait = 0; if (scene) g.view = { scene: { shoot() {}, point: () => ({ x: 0, y: 0, s: 1 }) } }; g.lives = 1; g.lose(.9); let n = 0; while (!g.over && n < 900) { g.update(1 / 60, []); n++; } return [g, n / 60]; };
     const [a, long] = run(true), [b, short] = run(false); assert.ok(a.over && a.caught_ > 4, id); assert.ok(long > 5 && long < 5.4, `${id} ${long}`); assert.ok(b.over && !b.caught_ && short < 1.1, `${id} ${short}`);
     const t = a.turned(720, 1280, {}); assert.equal(t.caught_, a.caught_); } const c = new Game('hoops', 1280, 720, null, { touch: true, mode: 'sure' }); assert.equal(c.canCatch(), false);
