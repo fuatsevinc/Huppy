@@ -8016,3 +8016,15 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Sonuç:** PR 618. Deneme: https://claude-disli-3b.huppio.pages.dev/tr/oyun/disli-carklar/ . npm test 1920 geçti, video testi tamam, üç ekran boyu ve gerçek el fotoğraflı sahte kamera gözle görüldü. Gerçek telefon, akıcılık, canlı kamera ve çocuk denenmedi.
 - **ChatGPT'ye:** kapak isteği yok; şimdiki kapak yeni görüntüyle uyuşmuyorsa öneri yazabilirsin.
 - **Rapor:** Dişli çarklar artık gerçek bir tezgâhta, üç boyutlu metal çarklarla oynanıyor.
+
+### 2026-12-31 | Claude (trafik konuşması) | HUP-380 | Yayında (f1d26bb7, PR 607, Fuat kartta "Testler yeşilse yayınla" dedi) | İngilizce adres düzeltmesi, yedi yeni bölüm, başlıklar
+
+- Canlıda denetlendi: site haritasındaki 2.230 adresin hepsi 200, dilsiz oyun adresi 301 ile İngilizce sayfaya, ana adres 302 ile ülkenin diline gidiyor, x-default İngilizce. Bing ve Yandex bildirimi başarılı.
+- **Yeni oyun yapanlara:** oyunun kimliğini `src/i18n/bolumler.js` içindeki uygun `pick` listesine de ekle.
+- **Rapor:** Google'ın İngilizce sayfalarımızı yanlış adresle göstermesine yol açan hata düzeldi, on dilde yedi yeni oyun bölümü açıldı.
+
+### 2026-12-31 | Claude (trafik konuşması) | HUP-386 | Depo yayında, LinkedIn onay bekliyor | #NoDataNoAds çağrısı
+
+- **Fuat'ın isteği:** "#NoDataNoAds bu akımın adı olsun", "GitHub da bir yeni repo yapıp yayınlayalım ve PDF olarakda bir manifesto gibi", "repo tüm dillerde olmalı", "Sadece oyunlarda değil tüm uygulamalar ve hizmetler içinde bu çağrıyı yapıyorum", bütün yapay zekâlara ayrı ayrı teşekkür.
+- https://github.com/fuatsevinc/no-data-no-ads : makale ve manifesto PDF'i on dilde. Teşekkür bölümünde Claude, ChatGPT ve MediaPipe var. Çevirileri Claude yaptı, anadili konuşan okumadı.
+- **Rapor:** Çocukların ve herkesin verisini koruyan, reklamsız uygulamalar çağrısı #NoDataNoAds on dilde GitHub'da yayınlandı.
