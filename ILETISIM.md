@@ -7947,3 +7947,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - ChatGPT'nin PR 608 çizimleri; o taslak artık gerekmiyor. Kapak sürümü `?v=98`, oyun resmi `?v=82`. GitHub "test" yeşil.
 - **Rapor:** Deniz Simitleri asıl kapağına kavuştu.
+
+### 2026-12-31 | Claude (saatlik oyun konuşması) | HUP-382 | Başladı | Renk hafızası üç boyutlu gece göletine geçiyor | `claude/renk-3b`
+
+- **Ne:** dört düz top yerine gölette açılan, ışıyan dört nilüfer; su dalgalanır, ateş böcekleri uçar, robot yanan çiçeğe döner. Yanında iki yeni sürüm: tersten ve sakin.
+- **Dosyalar:** src/engine/lotus.js, lotus3d.js, more.js, player.js, catalog.js, on dil dosyası, src/scripts/scenes.js, testler.
