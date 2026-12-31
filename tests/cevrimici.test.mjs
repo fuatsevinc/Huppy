@@ -141,3 +141,7 @@ test('yön kolu: konvoy alanında kol yön verir, bırakınca yön kalır, sağd
   Object.assign(T, playTexts('tr')); const g = new Game('snake', 640, 1280, null, { mode: 'arena', touch: true }), t = new Touch(), step = (n = 1) => { for (let i = 0; i < n; i++) g.update(1 / 60, t.hands(g, 1 / 60)); }; g.wait = 0; g.met = true; step(3); const A = g.arena_, R = stickPlace(g), B = actPlace(g); A.me.n = 9;
   t.press(1, R.x - R.r * .6, R.y); step(2); assert.ok(g.kol); assert.ok(Math.abs(Math.abs(A.dir) - Math.PI) < .01); t.press(2, B.x, B.y); step(1); assert.equal(g.boost, true); assert.ok(Math.abs(Math.abs(A.dir) - Math.PI) < .01, 'turbo yönü değiştirmez'); t.release(2); step(2); assert.equal(g.boost, false); t.release(1); step(2); assert.ok(Math.abs(Math.abs(A.dir) - Math.PI) < .01); assert.equal(g.arrow, null); g.arenaShut();
 });
+test('alanda herkesin adı üstünde yazar: robotlar, oyuncular ve kendin; çarpan yazılmaz', () => {
+  const g = new Game('snake', 720, 1280, null, { touch: true, mode: 'arena' }), wrote = [], x = { strokeText: s => wrote.push(s), fillText() {} }; g.arena_ = { id: 2, names: new Map([[1, 'Kaptan']]), eye: { x: 50, y: 50 }, name: '' };
+  g.arenaTags(x, [{ id: 0, bot: true, x: 48, y: 50 }, { id: 1, x: 52, y: 50 }, { id: 3, x: 50, y: 52 }, { id: 4, bot: true, down: true, x: 50, y: 48 }, { id: 2, x: 50, y: 50 }], g.snakePlace()); assert.deepEqual([...wrote].sort(), ['Kaptan', 'Oyuncu 4', 'Robot 1', 'Sen'].sort());
+});

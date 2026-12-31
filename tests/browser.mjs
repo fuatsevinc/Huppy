@@ -107,6 +107,10 @@ const jobs = {
     await p.waitForSelector('#yaris', { state: 'hidden', timeout: 60000 }); await p.waitForFunction(() => /sıra/.test(document.getElementById('ver').textContent), null, { timeout: 60000 }); await p.click('#ver'); await p.waitForSelector('#modes [data-v=yaris][aria-current]'); await p.click('#modes [data-v=klasik]'); await p.waitForFunction(() => /Klasik/.test(document.getElementById('ver').textContent)); assert.equal(await p.locator('#yaris').isVisible(), false); await p.context().close();
     const h = await open('/tr/'); assert.ok(await h.locator('.party li i.on').count() > 4); assert.equal(await h.locator('.party li').first().locator('b').textContent(), 'Robot Konvoyu'); await h.context().close();
   },
+  async 'çoklu oyun düğmesi masa oyununda rakip arar, bağlantı yoksa robotla başlar'() {
+    const p = await open('/tr/oyun/uclu-sira/?masa=7', { width: 390, height: 844 }); assert.match(await p.textContent('#msg'), /maça çağırdı/); await p.click('#go3'); await p.waitForFunction(() => window.__app?.game?.duel?.robot && /Robot/.test(document.getElementById('ver').textContent), null, { timeout: 60000 }); assert.equal(await p.locator('#yaris').isVisible(), false);
+    await p.click('#ver'); await p.waitForSelector('#modes [data-v=yaris][aria-current]'); await p.click('#modes [data-v=kolay]'); await p.waitForFunction(() => !/Rakip/.test(document.getElementById('ver').textContent)); assert.equal(await p.evaluate(() => window.__app.game.duel), undefined); await p.context().close();
+  },
   async 'paylaşılan bağlantı alanı doğrudan açar, takma ad ancak çarpma sorusundan sonra gösterilir'() {
     const p = await open('/tr/oyun/robot-konvoyu/?alan=2-5', { width: 390, height: 844 }); await p.evaluate(() => localStorage.setItem('oyuncular', JSON.stringify({ kartlar: [{ id: 'k1', ad: 'Kaptan', yuz: 'tilki' }], secili: 'k1' }))); assert.match(await p.textContent('#msg'), /çağırdı/); await p.click('#go2');
     await p.waitForFunction(() => window.__app?.game?.arena_?.me, null, { timeout: 90000 }); assert.ok(await p.isHidden('#pick')); await p.click('#cagir'); await p.click('#birgor'); const allowed = () => p.evaluate(() => JSON.parse(localStorage.oyuncular).kartlar[0].acik);
@@ -252,7 +256,7 @@ const jobs = {
   },
   async 'televizyon sayfasında bütün oyunlar var, resme basınca o oyun başlar'() {
     const p = await open('/tr/tv/', { width: 1440, height: 780 }); assert.equal(await p.locator('.wall li').count(), CATALOG.length);
-    await p.click('[data-oyun=slice]'); await p.waitForSelector('#cam:not([hidden])', { timeout: 60000 }); assert.equal(await p.evaluate(() => window.__app.game.id), 'slice'); assert.ok(await p.isHidden('#menu')); if (await p.isVisible('#pick')) await p.click('#modes [data-v=klasik]');
+    await p.click('[data-oyun=slice]'); await p.waitForSelector('#cam:not([hidden])', { timeout: 60000 }); assert.equal(await p.evaluate(() => window.__app.game.id), 'slice'); assert.ok(await p.isHidden('#menu')); if (await p.isVisible('#pick')) await p.click('#modes [data-v=klasik]', { timeout: 120000 });   // takip açılırken yandaki üç boyutlu sahne işlemciyi doldurabilir, basış gecikir
     await p.keyboard.press('Escape'); await p.waitForSelector('#menu:not([hidden])'); await p.keyboard.press('Escape'); await p.click('#go'); await p.waitForSelector('#menu:not([hidden])', { timeout: 60000 }); await ready(p);
   },
   async 'telefonda dik ve yatay ekranda bütün oyunlara ve sürümlere ulaşılır'() {

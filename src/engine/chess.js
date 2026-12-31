@@ -30,7 +30,7 @@ Object.assign(Game.prototype, {
   chessMine() { const Q = this.chess_; return Q.phase === 'oyun' && Q.t > .4 && Q.busy <= 0 && (this.mode.id === 'iki' || Q.S.turn > 0); },
   chessSpots() { const Q = this.chess_; if (!Q || !this.chessMine()) return []; const P = this.chessPlace(), c = this.chosen; return (c ? Q.moves.filter(m => m.from === c.at).map(m => m.to) : [...new Set(Q.moves.map(m => m.from))]).map(i => ({ ...this.chessAt(i, P), i, r: P.s * .5 })); },
   chessSet(S) { const o = this.chess_, seen = o?.seen || new Map(), k = keyOf(S); seen.set(k, (seen.get(k) || 0) + 1); Object.assign(this.chess_ ||= { got: [0, 0], gone: [], phase: 'oyun', t: 0, no: 9, crown: 9, busy: 0, idle: 0, over: false }, { S, seen, moves: legal(S), check: inCheck(S), think: 0, mind: null }); },
-  chessDeal() { const S = start(); this.chess_ = null; this.chessSet(S); this.chess_.men = S.B.flatMap((v, at) => v ? [{ at, v, fixed: true }] : []); },
+  chessDeal() { const S = start(); if (this.duel?.first === false) S.turn = -1; this.chess_ = null; this.chessSet(S); this.chess_.men = S.B.flatMap((v, at) => v ? [{ at, v, fixed: true }] : []); },
   chess(dt, hands) {
     this.stars = this.mode.stars; if (!this.chess_) this.chessDeal(); const Q = this.chess_, P = this.chessPlace(), duo = this.mode.id === 'iki'; Q.t += dt; Q.no += dt; Q.crown += dt; Q.busy -= dt; Q.gone = Q.gone.filter(g => (g.t += dt) < .5);
     const mine = this.chessMine(), M = mine ? Q.moves : []; for (const m of Q.men) { const a = this.chessAt(m.at, P, true); m.hx = a.x; m.hy = a.y; m.r = P.s * .5; m.x ??= a.x; m.y ??= a.y; m.fixed = !M.some(v => v.from === m.at); }
@@ -41,10 +41,13 @@ Object.assign(Game.prototype, {
       const back = this.chessAt(d.thing.at, P); if (Math.hypot(back.x - d.x, back.y - d.y) > P.s * .7) { Q.no = 0; this.say('miss', .4); }
     }
     if (Q.phase === 'bitti') { if (Q.t > 3.6 && !Q.over) { Q.over = true; this.finish(); } return; } if (duo || Q.S.turn > 0) { Q.idle = this.grips?.size ? 0 : Q.idle + dt; return; }
-    if (Q.busy > 0) return; Q.think += dt; Q.best ||= (Q.mind ||= thinker(Q.S, MODES.indexOf(this.mode.id), Q.seen))(9); if (Q.best && Q.think > .8) { const m = Q.best; Q.best = null; this.chessMove(m); }
+    if (Q.busy > 0) return;
+    // Online maçta herkes kendi taşlarını altta görür; tahta dikine aynalanır, vezir ve şah aynı sütunda kalır.
+    const d = this.duel?.take(); if (d === null) return; if (d !== undefined) { const m = Q.moves.find(m => m.from === (d >> 6 ^ 56) && m.to === (d & 63 ^ 56)); if (m) this.chessMove(m); else this.duel.gone(); return; }
+    Q.think += dt; Q.best ||= (Q.mind ||= thinker(Q.S, MODES.indexOf(this.mode.id), Q.seen))(9); if (Q.best && Q.think > .8) { const m = Q.best; Q.best = null; this.chessMove(m); }
   },
   chessMove(m) {
-    const Q = this.chess_, who = side(Q.S.turn), duo = this.mode.id === 'iki', man = Q.men.find(v => v.at === m.from), was = man.v, N = make(Q.S, m), p = this.chessAt(m.to); Q.busy = who && !duo ? .55 : .3; Q.idle = 0; Q.last = m; this.chosen = null; this.say('tick', .9);
+    const Q = this.chess_, who = side(Q.S.turn), duo = this.mode.id === 'iki', man = Q.men.find(v => v.at === m.from), was = man.v, N = make(Q.S, m), p = this.chessAt(m.to); Q.busy = who && !duo ? .55 : .3; if (!who) this.duel?.put(m.from << 6 | m.to); Q.idle = 0; Q.last = m; this.chosen = null; this.say('tick', .9);
     if (m.eat >= 0) { const e = Q.men.find(v => v.at === m.eat), a = this.chessAt(m.eat), n = WORTH[Math.abs(e.v)]; Q.men.splice(Q.men.indexOf(e), 1); Q.gone.push({ x: a.x, y: a.y, v: e.v, t: 0 }); Q.got[who] += n; this.burst(a.x, a.y, TEAM[1 - who][1], 14, .8); this.say('pop'); if (duo) this.score = Math.max(...Q.got); else if (!who) this.gain(n, a.x, a.y); }
     man.at = m.to; man.v = N.B[m.to]; if (m.rook) Q.men.find(v => v.at === m.rook[0]).at = m.rook[1]; if (man.v !== was) { Q.crown = 0; this.burst(p.x, p.y, '#ffcb2e', 18, .9); this.chime(9, .5); }
     this.chessSet(N); const end = verdict(N, Q.seen, Q.moves); if (!end) { if (Q.check) this.say('whistle', .25); return; }
@@ -53,7 +56,7 @@ Object.assign(Game.prototype, {
   // İpucu: ilk iki seviyede uzun beklenince iyi bir taş parlar.
   chessHint() { const Q = this.chess_; if (!['s1', 's2'].includes(this.mode.id) || !this.chessMine() || Q.idle < 12) return -1; return Q.tip?.S === Q.S ? Q.tip.at : (Q.tip = { S: Q.S, at: robotMove(Q.S, 2, Q.seen).from }).at; },
   chessHeld() { const Q = this.chess_; return Q.men.find(m => this.carried(m)) || this.chosen; },
-  chessWord() { const Q = this.chess_, w = T.chessWords, duo = this.mode.id === 'iki', held = this.chessHeld(); if (Q.phase === 'bitti') return Q.won < 0 ? w[Q.end === 'pat' ? 6 : 5] : w[(duo ? 9 : 3) + Q.won]; if (Q.crown < 1.8) return w[11]; if (!duo && Q.S.turn < 0) return w[1]; if (held) return T.chessHow[Math.abs(held.v) - 1]; if (Q.check) return w[2]; return w[duo ? 7 + side(Q.S.turn) : 0]; },
+  chessWord() { const Q = this.chess_, w = T.chessWords, duo = this.mode.id === 'iki', held = this.chessHeld(), d = this.duel?.word(Q.phase === 'bitti' ? Q.won : null, Q.S.turn < 0); if (d) return d; if (Q.phase === 'bitti') return Q.won < 0 ? w[Q.end === 'pat' ? 6 : 5] : w[(duo ? 9 : 3) + Q.won]; if (Q.crown < 1.8) return w[11]; if (!duo && Q.S.turn < 0) return w[1]; if (held) return T.chessHow[Math.abs(held.v) - 1]; if (Q.check) return w[2]; return w[duo ? 7 + side(Q.S.turn) : 0]; },
 
   // ---- çizim
   chessDraw(x) {

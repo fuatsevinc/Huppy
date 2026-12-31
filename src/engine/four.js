@@ -49,20 +49,20 @@ Object.assign(Game.prototype, {
   fourMine() { const Q = this.four_; return Q.phase === 'oyna' && Q.busy <= 0 && (this.mode.id === 'iki' || Q.turn > 0); },
   // Sayı tuşları ve kumanda için tüpler.
   fourSpots() { const Q = this.four_; if (!Q || !this.fourMine()) return []; const P = this.fourPlace(); return [...Array(P.n).keys()].map(c => ({ ...this.fourAt(c, P.m / 2 - .5, P), i: c, r: P.s * .5 })); },
-  fourDeal() { const o = this.four_, { n, m } = FOUR[this.mode.id], round = (o?.round ?? -1) + 1; this.four_ = { n, m, B: Array(n * m).fill(0), balls: [], round, turn: round % 2 ? -1 : 1, wins: o?.wins || [0, 0], col: -1, hold: 0, last: -1, phase: 'oyna', t: 0, busy: .5, think: 0, line: null, no: 9, over: false, aim: (n - 1) / 2 }; },
+  fourDeal() { const o = this.four_, { n, m } = FOUR[this.mode.id], round = (o?.round ?? -1) + 1; this.four_ = { n, m, B: Array(n * m).fill(0), balls: [], round, turn: (round + (this.duel?.first === false ? 1 : 0)) % 2 ? -1 : 1, wins: o?.wins || [0, 0], col: -1, hold: 0, last: -1, phase: 'oyna', t: 0, busy: .5, think: 0, line: null, no: 9, over: false, aim: (n - 1) / 2 }; },
   fourColumn(p, P) { const c = Math.floor((p.x - P.x) / P.s); return p.x > P.x - P.s * .4 && p.x < P.x + P.w + P.s * .4 && p.y > P.y - P.s * 1.6 && p.y < P.y + P.h + P.s * .8 ? clamp(c, 0, P.n - 1) : -1; },
   four(dt, hands) {
     this.stars = this.mode.stars; if (!this.four_) this.fourDeal(); const Q = this.four_, P = this.fourPlace(), duo = this.mode.id === 'iki'; Q.t += dt; Q.no += dt; Q.busy -= dt;
     for (const b of Q.balls) { b.age += dt; if (b.y > b.r || b.v) { b.v -= 34 * dt; b.y += b.v * dt; if (b.y <= b.r) { b.y = b.r; if (b.v < -4) this.say('tick', clamp(-b.v / 16, .3, 1)); b.v = b.v < -5 ? -b.v * .3 : 0; } } }
     if (Q.phase === 'son') { if (Q.t > 3 && !Q.over) { if (Math.max(...Q.wins) >= WINS || Q.round >= ROUNDS - 1) { Q.over = true; this.finish(); } else this.fourDeal(); } return; }
-    if (!this.fourMine()) { Q.col = -1; Q.hold = 0; if (duo || Q.turn > 0 || Q.busy > 0) return; Q.think += dt; Q.pick ??= robotDrop(this.mode.id, Q.B); if (Q.think > .75) this.fourDrop(Q.pick); return; }
+    if (!this.fourMine()) { Q.col = -1; Q.hold = 0; if (duo || Q.turn > 0 || Q.busy > 0) return; const d = this.duel?.take(); if (d === null) return; if (d !== undefined) { if (d < Q.n && rowOf(Q.B, Q.n, Q.m, d) >= 0) this.fourDrop(d); else this.duel.gone(); return; } Q.think += dt; Q.pick ??= robotDrop(this.mode.id, Q.B); if (Q.think > .75) this.fourDrop(Q.pick); return; }
     const h = hands.filter(h => !h.lost).map(h => this.fourColumn(h.l[8], P)).find(c => c >= 0) ?? -1;
     // Dokunurken parmak kalkınca, kamerada parmak tüpün önünde durunca misket düşer. Aynı tüpe ikinci kez bırakmak için daha uzun beklenir.
     if (this.touch) { const was = Q.col; Q.col = h; if (h >= 0) Q.aim = h; else if (was >= 0 && !hands.length) this.fourDrop(was); return; }
     if (h !== Q.col) { Q.col = h; Q.hold = 0; if (h !== Q.last) Q.last = -1; } if (h < 0) return; Q.aim = h; Q.hold += dt / (h === Q.last ? AGAIN : HOLD); if (Q.hold >= 1) { Q.hold = 0; this.fourDrop(h); }
   },
   fourDrop(c) {
-    const Q = this.four_, { n, m } = Q, r = rowOf(Q.B, n, m, c), duo = this.mode.id === 'iki', who = Q.turn; if (r < 0) { Q.no = 0; this.say('miss', .5); return; }
+    const Q = this.four_, { n, m } = Q, r = rowOf(Q.B, n, m, c), duo = this.mode.id === 'iki', who = Q.turn; if (r < 0) { Q.no = 0; this.say('miss', .5); return; } if (who > 0) this.duel?.put(c);
     Q.B[c + r * n] = who; Q.balls.push({ c, r, who, y: m + .75, v: 0, age: 0 }); Q.col = -1; Q.hold = 0; Q.last = c; Q.think = 0; Q.pick = null; Q.busy = .55; this.say('pop', who > 0 ? 1.1 : .8); const line = winner(Q.B, n, m), full = !open(Q.B, n, m).length; if (!line && !full) { Q.turn = -who; return; }
     const k = who > 0 ? 0 : 1, mid = this.fourAt((n - 1) / 2, m / 2); Object.assign(Q, { phase: 'son', t: 0, line, who: line ? who : 0 }); if (line) Q.wins[k]++; if (duo) this.score = Math.max(...Q.wins) * WIN; else if (!line) this.gain(TIE, mid.x, mid.y); else if (who > 0) this.gain(WIN, mid.x, mid.y);
     if (line && (duo || who > 0)) { this.confetti(); this.say('star'); if (!duo) this.bestSeries = Math.max(this.bestSeries, ++this.series); } else { if (line) this.series = 0; this.say(line ? 'miss' : 'tick', .6); }
@@ -70,7 +70,7 @@ Object.assign(Game.prototype, {
   // Rakip üç yapmışsa önünü kesecek tüp; kolay sürümde parlar.
   fourAlarm() { const Q = this.four_; if (this.mode.id === 'zor' || !this.fourMine()) return { mine: [], stop: [] }; const key = Q.balls.length + ':' + Q.round; if (Q.alarm?.key !== key) Q.alarm = { key, mine: wins(Q.B, Q.n, Q.m, Q.turn), stop: wins(Q.B, Q.n, Q.m, -Q.turn) }; return Q.alarm; },
   fourWord() {
-    const Q = this.four_, w = T.fourWords, duo = this.mode.id === 'iki'; if (Q.phase === 'son') return !Q.who ? w[6] : duo ? w[Q.who > 0 ? 9 : 10] : w[Q.who > 0 ? 4 : 5]; if (!duo && Q.turn < 0) return w[2];
+    const Q = this.four_, w = T.fourWords, duo = this.mode.id === 'iki', d = this.duel?.word(Q.phase === 'son' ? Q.who > 0 ? 0 : Q.who < 0 ? 1 : -1 : null, Q.turn < 0); if (d) return d; if (Q.phase === 'son') return !Q.who ? w[6] : duo ? w[Q.who > 0 ? 9 : 10] : w[Q.who > 0 ? 4 : 5]; if (!duo && Q.turn < 0) return w[2];
     if (duo) return w[Q.turn > 0 ? 7 : 8]; const A = this.fourAlarm(); return A.mine.length ? w[11] : A.stop.length ? w[3] : w[this.touch ? 1 : 0];
   },
 
