@@ -1,0 +1,23 @@
+de 0.444 5 -> Fence
+de 0.5 Gelb -> Galp.
+de 0.533 Sechseck -> Sexe. Sexe. Sexe. Sex
+de 0.286 Kuh -> 9
+de 0.4 Uhr -> Ua.
+de 0.571 Ball -> Bao
+de 0.848 Raupe: lebt woanders -> Raupen, lebtwanden.
+de 0.4 Ei -> Hey!
+de 0.848 Algen: lebt woanders -> Again, lebt wanders.
+de 0.839 Maus: lebt woanders -> Mouse let wonders.
+en 0.5 bee -> B
+en 0.4 seal -> See you.
+es 0.5 Rosa -> Hose
+es 0.571 17 -> 10 ziachii
+fr 0.848 Manchot : vit ailleurs -> Manchou, Vitaille.
+fr 0.824 Il neige ! Que met-on ? -> Il meige. Qui metton ?
+fr 0.444 chien -> C'est
+fr 0.833 Le nid est sauvé. Laisse les tas de feuilles au jardin, un hérisson y  -> L'himi est sauvée. Laisse l'état du feuille au jardin. En erissant il 
+fr 0.8 Algues : vit ailleurs -> Auges Vitaiers !
+fr 0.722 Que retire cet outil ? -> Que retire 7 ou 2.
+fr 0.634 Le manteau te tient chaud -> L'hémantou de chien chou.
+fr 0.837 Le krill mange les algues -> Le crié un mange les algues.
+alındı 3854 zayıf 22
