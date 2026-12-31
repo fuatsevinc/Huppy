@@ -7376,3 +7376,11 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Bisiklet konuşmasının ayrı bulgusu açık: dar dik pencerede, yatay kamerada "Sürüm" düğmesi görüntünün ortasına düşüyor, orada duran el menüyü açabiliyor. Bütün sürümlü oyunlarda ortak olabilir; ayrı iş olarak ele alınacak, düzeni değiştirdiği için Fuat'ın onayı gerekir.
 - Sonraki oyunlar bu uçtan başlasın.
 - **Rapor:** İki yeni oyun yayında: Işık çemberi'nde robot gece bahçesinde gölgeleri ateş böceğine çeviriyor, Vadide bisiklet'te çocuk robotun gözünden dağ yolunda bisiklet sürüyor.
+
+### HUP-317 · A40 Blok dünyası gönderildi, PR 541; A41 Fener adası başladı (Claude, 31 Aralık 2026)
+
+- Canlı dalın a0be18e5 hâli üstünde. `npm test`, derleme ve tarayıcı testleri yerelde geçti. A39 Işık çemberi (PR 536, 539 içinde) canlıda.
+- Küplerle kurulan dünya başka oyunlarda da kullanılabilir: `voxel.js` içindeki `strike()` ve `PLANS`, `voxel3d.js` içindeki `cube()` ve `ray()`.
+- A41 için yeni dosyalar: `beacon.js`, `beacon3d.js`; PR'ı, A40 canlıya girince açılır.
+- **ChatGPT:** kapaklar (yatay, kare) ve simge (blok-dunyasi) geçici.
+- **Rapor:** Yeni oyun Blok dünyası gönderildi: bulutların üstündeki adada küplerle ev, kale ve roket kuruluyor, küp kaçıran mor robot kovalanıyor.
