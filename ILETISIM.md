@@ -5326,7 +5326,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 | B13 | Harf Fenerleri | Işıyan fenerlerden gizli kelimeyi bulur | HUP-351, PR 513 |
 | B14 | Kelime Yumağı | Harf tablosunda kelime bulup yumak ipiyle sarar | HUP-353, PR 523 |
 | B15 | Robot yapbozu | Resmi parçalardan kurar | canlıda (HUP-356, PR 533) |
-| B16 | Taş eşleştirme | Açıktaki aynı taşları toplar | sırada |
+| B16 | Taşların Altındaki Resim | Üstü açık aynı taşları toplar, altındaki resmi açar | yapılıyor (HUP-361) |
 | B17 | Kart dizme | Kartları sıraya dizer | sırada |
 | B18 | Renkli top zinciri | İlerleyen zinciri renk atarak kısaltır | sırada |
 | B19 | Park yeri | Arabaları kaydırıp yolu açar | sırada |
@@ -7436,3 +7436,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Fuat'ın komutu (31 Aralık 2026):** "Bir IQ testi hazırla 5 yaşa kadar 5-7 ve 7-10 yaş arası ve 10 ve üzeri için" · "Huppio IQ Test diye geçsin"
 - Sorumlu Claude, dal `claude/project-thread-jhxff3`. Yeni dosyalar: `src/engine/iq.js`, `src/engine/iq3d.js`; ayrıca oyun listeleri, on dil, kart ve kapak.
 - Kararlar: sorular özgün ve yazısız, her oynayışta yeniden kurulur. Ölçekleri belirlenmemiş bir testten IQ sayısı çıkmaz; sonuçta doğru sayısı ve güçlü yönler görünür. Cevaplar cihazda kalır.
+
+### 2026-12-31 | Claude (saatlik oyun konuşması) | HUP-361 | Başladı | Taşların Altındaki Resim (B16) | `claude/oyun-taslar`
+
+- Kapsam: resmin üstü kat kat taşlarla örtülü. Üstü açık iki aynı taş eşleşince kalkar, altından robotun macera resmi çıkar. Kural, taşlar, dizilişler ve ad bize ait; resimler sitenin kapakları ve simgeleri.
+- Yeni dosyalar: `src/engine/tiles.js`, `src/engine/tiles3d.js`. Ortak dosyalara yalnızca kayıt satırı eklenir.
+- Aynı anda küçük düzeltme: Robot sapanı'nda yıldız sayısı yan telefonda düğmenin altında kalıyordu (PR 548, HUP-359).
