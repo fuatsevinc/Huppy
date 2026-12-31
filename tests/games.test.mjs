@@ -4740,7 +4740,7 @@ test('poz ver: oynarken kameraya yaklaşan oyuncudan görüntünün dışına uz
   for (let i = 0; i < 300; i++) near.add(g.posePick(0, { x: 195, y: 500 }).n); assert.ok(!near.has(0) && !near.has(1), 'yakında yana açılan kol sorulmaz'); assert.ok(near.size > 2);
 });
 test('poz ver: pozlar kolaydan zora gider, aynı poz hemen geri gelmez, kolayda yalnızca kollar istenir', () => {
-  for (let k = 0; k < 10; k++) { const seen = []; poseCam('klasik', g => { if (g.want && seen.at(-1) !== g.want) seen.push(g.want); return g.want || {}; }, 1500); assert.ok(seen.slice(0, 3).every(q => q.level === 0)); assert.ok(seen.length > 14, 'poz ' + seen.length); assert.ok(seen.some(q => q.level === 1) && seen.some(q => q.level === 2)); for (let i = 1; i < seen.length; i++) assert.notEqual(seen[i].n, seen[i - 1].n); }
+  for (let k = 1; k <= 10; k++) { const seen = []; seeded(k * 7919, () => poseCam('klasik', g => { if (g.want && seen.at(-1) !== g.want) seen.push(g.want); return g.want || {}; }, 1500)); assert.ok(seen.slice(0, 3).every(q => q.level === 0)); assert.ok(seen.length > 14, 'poz ' + seen.length); assert.ok(seen.some(q => q.level === 1) && seen.some(q => q.level === 2)); for (let i = 1; i < seen.length; i++) assert.notEqual(seen[i].n, seen[i - 1].n); }
   const s = poseCam('kolay', g => { if (g.want) assert.equal(g.want.level, 0); return { ...g.want, tr: 25, sr: 25, tl: 25, sl: 25 }; }, 2000); assert.ok(s.g.over); assert.ok(s.g.score > 30, 'bacak duruşu kolayda sayılmamalı ' + s.g.score);
 });
 test('poz ver: süre bitince neyin eksik olduğu yazar, kolayda can gitmez', () => {

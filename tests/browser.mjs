@@ -42,6 +42,8 @@ const hands = (p, pose = 'open', sway = .25, side = 0) => p.evaluate(([l, sway, 
 const person = p => p.evaluate(([a, b]) => { window.__app.poser.detectForVideo = () => ({ landmarks: [(performance.now() / 500 | 0) % 2 ? a : b] }); }, [{ ar: 20, al: 14 }, { ar: 110, fr: 130, tr: 26, sr: 6 }].map(q => bodyAt(q, .5 * 1280, .45 * 720, 420).map(o => ({ x: o.x / 1280, y: o.y / 720, visibility: 1 }))));
 // Oyun dokunuşu bir sonraki karede işler. Yavaş makinede kare seyrek çizilir, bu yüzden süreyle birlikte kare de beklenir.
 const settle = async (p, ms) => { await p.waitForTimeout(ms); await p.evaluate(() => new Promise(done => { let n = 3; const f = () => n-- ? requestAnimationFrame(f) : done(); f(); })); };
+// Üç boyutlu çizimi durdurur: görüntüsü denetlenmeyen denemede sayfa tıklamalara hemen cevap versin.
+const still = p => p.waitForFunction(() => { const s = window.__app.game?.view?.scene; if (!s?.r) return false; s.r.render = () => {}; return true; }, null, { timeout: 90000 });
 const shot = (p, n) => SHOTS && p.screenshot({ path: `${SHOTS}/${n}.jpg`, type: 'jpeg', quality: 80 });
 
 const jobs = {
@@ -126,7 +128,7 @@ const jobs = {
   },
   async 'paylaşılan bağlantı alanı doğrudan açar, takma ad ancak çarpma sorusundan sonra gösterilir'() {
     const p = await open('/tr/oyun/robot-konvoyu/?alan=2-5', { width: 390, height: 844 }); await p.evaluate(() => localStorage.setItem('oyuncular', JSON.stringify({ kartlar: [{ id: 'k1', ad: 'Kaptan', yuz: 'tilki' }], secili: 'k1' }))); assert.match(await p.textContent('#msg'), /çağırdı/); await p.click('#go2');
-    await p.waitForFunction(() => window.__app?.game?.arena_?.me, null, { timeout: 90000 }); assert.ok(await p.isHidden('#pick')); await p.click('#cagir'); await p.click('#birgor'); const allowed = () => p.evaluate(() => JSON.parse(localStorage.oyuncular).kartlar[0].acik);
+    await p.waitForFunction(() => window.__app?.game?.arena_?.me, null, { timeout: 180000 }); assert.ok(await p.isHidden('#pick')); p.setDefaultTimeout(90000); await still(p); await p.click('#cagir'); await p.click('#birgor'); const allowed = () => p.evaluate(() => JSON.parse(localStorage.oyuncular).kartlar[0].acik);
     await p.fill('#birsay', '5'); await p.click('#birizin button'); assert.equal(await allowed(), undefined); const [a, b] = (await p.textContent('#bircarp')).match(/\d+/g); await p.fill('#birsay', String(a * b)); await p.click('#birizin button'); assert.equal(await allowed(), true); await p.waitForFunction(() => /Kaptan/.test(document.getElementById('birad').textContent)); await shot(p, 'birlikte');
     await p.click('#birgor'); assert.equal(await allowed(), undefined); await p.click('#birkapat'); assert.ok(await p.isHidden('#birlikte')); await p.click('#ver'); await p.click('#modes [data-v=klasik]'); assert.ok(await p.isHidden('#cagir')); assert.deepEqual(p.outside, []); await p.context().close();
   },
@@ -572,13 +574,15 @@ const jobs = {
   },
 };
 let bad = 0;
+// Ortak alanların büyük üç boyutlu sahneleri (HEAVY) tek sırada, birbiri ardına açılır: ikisi birden ekran kartı olmayan makineyi doldurur, sayfa tıklamaya cevap veremez.
 // Aynı anda en çok iki sahne: el ve beden takibi işlemciyi doldurur, yavaş makinede oyun saati ilerleyemez ve süre dolar.
 // PARCA=1/2: denemelerin yalnızca bir bölümü çalışır. GitHub'da parçalar aynı anda çalışır, birlikte hepsini kapsar.
 const [part, parts] = (process.env.PARCA || '1/1').split('/').map(Number);
 if (!(part >= 1 && part <= parts)) throw new Error('PARCA 1/2 gibi olmalı');
 const queue = Object.entries(jobs).filter(([n], i) => n.includes(process.argv[2] || '') && i % parts === part - 1);
-await Promise.all(Array.from({ length: 2 }, async () => {
-  for (let job; (job = queue.shift());) {
+const HEAVY = /çoklu oyun|paylaşılan bağlantı|ekran kartı/, next = lane => { const i = queue.findIndex(([n]) => HEAVY.test(n) === !lane); return i >= 0 ? queue.splice(i, 1)[0] : lane ? null : queue.shift(); };
+await Promise.all(Array.from({ length: 2 }, async (_, lane) => {
+  for (let job; (job = next(lane));) {
     const [n, f] = job;
     const opened = [];
     try { await mine.run(opened, f); console.log('✓ ' + n); } catch (e) { bad++; console.log('✗ ' + n + '\n  ' + e.message.split('\n').slice(0, 20).join('\n  ')); }
