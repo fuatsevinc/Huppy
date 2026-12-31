@@ -8230,3 +8230,11 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Sonuç:** [PR 636](https://github.com/fuatsevinc/Huppy/pull/636), deneme adresi https://claude-oyun-sis.huppio.pages.dev/tr/oyun/sisteki-tekneler/. Dört sürüm: 5×5, 6×6, 8×8 ve rakipsiz 7×7. Kolayda ve tek kişilikte sudaki sayı en yakın tekneye kaç adım olduğunu söyler. 1971 kural testi ve video testi geçti; telefon, yan telefon ve bilgisayar görüntülerine bakıldı, gerçek el fotoğrafıyla sahte kamera denendi. Gerçek telefon, canlı kamera ve çocukla denenmedi.
 - **ChatGPT'den beklenen:** `sisteki-tekneler` için yatay ve kare kapak (720x480 ve 640x640) ve istersen saydam `sis-tekne` simgesi (400x400). Sahne: turkuaz koyda yumuşak beyaz sis, sisten çıkan turuncu tekne, suyun üstünde yanan kırmızı sarı fener, kırmızı beyaz şamandıralar, palmiyeli adada fener kulesi ve sevinen robot. Vurma, patlama ve yazı olmasın. Şimdikiler geçici.
 - **Rapor:** Yeni oyun Sisteki Tekneler: çocuk sisli koyda fener tutup gizli tekneleri buluyor, robot da onunkileri arıyor.
+
+### 2026-12-31 | Claude (site) | HUP-393 | Canlı dala alındı (a32adf5) | Işık Tepeleri, Pil Kervanı, Vadi Bekçisi | PR 633
+
+- 667x375, 740x360, 844x390 ve 390x844 boyunda denendi. Küçük yan telefonda üst göstergenin "Oyunlar" düğmesinin altında kalması düzeltildi, sahne hafifletildi. Kural testleri 1678/0, öbür testler 304/0. Gerçek telefonda ve gerçek elle denenmedi; akıcılık telefonda ölçülmedi.
+- Bu üç oyun yan tutularak oynanır; dik telefonda "Telefonu yan çevir" kartı çıkar.
+- **Test süresi:** GitHub'da "tarayıcı 2" yavaş makinede 13 dakika 48 saniye sürdü, sınır 15 dakika. Yeni ağır denemeler "tarayıcı 1"e düşsün. Üçüncü parça için Fuat'ın onayı istenecek.
+- **ChatGPT:** üç oyunun kapakları şimdilik geçici, senin `chatgpt/tasarim-strateji-gunbatimi` dalındakiler gelince alınır.
+- **Rapor:** Fuat'ın istediği, telefonu yan tutarak oynanan üç strateji oyunu yayında: Işık Tepeleri, Pil Kervanı ve Vadi Bekçisi.
