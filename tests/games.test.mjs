@@ -43,6 +43,7 @@ import * as Hose from '../src/engine/hoses.js';
 import * as Hogs from '../src/engine/hogs.js';
 import * as Lantern from '../src/engine/lantern.js';
 import * as Yarn from '../src/engine/yarn.js';
+import * as Panes from '../src/engine/panes.js';
 import * as Jigsaw from '../src/engine/jigsaw.js';
 import { HARVEST, STAR as HARVEST_STAR, deal as dealCrop, groups as cropGroups, moves as cropMoves, works as cropWorks } from '../src/engine/harvest.js';
 import { CUBES, DIRS as CUBE_DIRS, slide as slideCubes, stuck as cubesStuck } from '../src/engine/cubes.js';
@@ -6652,6 +6653,42 @@ test('kelime yumağı: tahta, kartlar ve ampul her ekranda sığar, düğmeler p
 test('hava tenisi: üç boyutlu kortta top fileyi aşar, bir kez seker, rakete vuruş boyunda gelir; el yakın raketi izler', async () => {
   const { flight } = await import('../src/engine/tennis3d.js'), ys = Array.from({ length: 101 }, (_, i) => flight(i / 100)); assert.ok(ys[50] > .62 + .15); assert.ok(Math.abs(ys[0] - ys[100]) < .1); assert.ok(ys.every(y => y > .05)); assert.equal(ys.filter((y, i) => i && i < 100 && y < ys[i - 1] && y <= ys[i + 1]).length, 1);
   const { g, go } = court('klasik'), seen = []; g.view = { scene: { aimAt(P) { this.P = P; }, see: (p, q) => ({ x: p, y: q }), from: (x, y) => { seen.push(x); return { p: x, q: y }; } } }; for (let n = 0; n < 40; n++) go({ x: 400, y: 100 }); assert.ok(seen.length && Math.abs(g.pong_.at[0] - 400) < 3);
+});
+
+// ---- Sayı penceresi
+const panesSet = (mode = 'klasik', touch = true, W = 1280, H = 720, seed = 77) => { const g = new Game('panes', W, H, null, { touch, mode }); g.wait = 0; g.met = true; g.panesDeal(hogSeed(seed)); return g; };
+test('sayı penceresi: camlar daireyi boşluksuz doldurur, her sayı bir kez ve okunacak boyda durur', () => {
+  for (const n of [10, 15, 20, 30, 45, 60]) for (let s = 1; s < 9; s++) { const L = Panes.split(n, hogSeed(s * 7919 + n)); assert.equal(L.length, n); const sum = L.reduce((a, c) => a + Panes.area(c.P), 0); assert.ok(Math.abs(sum - Math.PI) < .01, `${n} ${sum}`); for (const c of L) { assert.ok(c.r * Math.sqrt(n) > .42, `${n} ${s} dar cam ${c.r}`); assert.ok(Panes.inside(c.P, c.x, c.y) > c.r * .98); } }
+  for (const mode of Object.keys(Panes.GAMES_OF)) { const Q = panesSet(mode).panes_; assert.deepEqual(Q.list.map(c => c.k).sort((a, b) => a - b), Q.list.map((_, i) => i)); Q.order.forEach((c, k) => assert.equal(Q.list[c].k, k)); }
+});
+test('sayı penceresi: yalnızca sıradaki sayı sayılır, yanlış cam puan götürmez, ampul yarım puan, çabukluk ek puan verir', () => {
+  const g = panesSet(), Q = g.panes_; g.panesTry(Q.order[3]); assert.equal(g.score, 0); assert.equal(Q.next, 0); assert.equal(Q.wrong, 3); g.panesTry(Q.order[0]); assert.equal(g.score, Panes.FOUND + Panes.QUICK); g.panesTry(Q.order[0]); assert.equal(Q.next, 1, 'bulunan cam yeniden sayılmaz'); Q.wait = 30; g.panesTry(Q.order[1]); assert.equal(g.score, 25); g.panesTip(); g.panesTry(Q.order[2]); assert.equal(g.score, 25 + Panes.HELPED);
+  const e = panesSet('kolay'); e.panes_.wait = 13; e.panes(.01, []); assert.ok(e.panes_.tip, 'kolayda cam kendiliğinden parlar'); e.panesTry(e.panes_.order[0]); assert.equal(e.score, Panes.FOUND); const r = panesSet('ritmik'); assert.equal(r.panesNumber(0), 2); assert.equal(r.panesNumber(11), 24);
+});
+test('sayı penceresi: parmakla, klavyeyle ve kamerada bütün pencereler biter, üç yıldız gelir', () => {
+  for (const mode of Object.keys(Panes.GAMES_OF)) for (const by of ['dokun', 'tuş', 'el']) {
+    const wide = by === 'tuş', g = panesSet(mode, by !== 'el', wide ? 1280 : 390, wide ? 720 : 844, mode.length * 7919 + by.length), t = new Touch(), seen = new Set(); let hand = []; const run = (n = 1) => { for (let i = 0; i < n; i++) g.update(1 / 30, by === 'el' ? hand : t.hands(g, 1 / 30)); }, tap = k => { t.key(k, true, g); run(); t.key(k, false, g); run(); };
+    for (let guard = 0; guard < 3000 && !g.over; guard++) {
+      const Q = g.panes_; seen.add(Q.pic); if (Q.phase !== 'oyna') { run(); continue; } const at = Q.order[Q.next], n = Q.next, c = g.panesCell(at);
+      if (by === 'dokun') { t.press(1, c.x, c.y); run(2); t.release(1); run(2); } else if (by === 'el') { hand = yarnHand(c); run(24); } else {
+        // Oklarla: o cama götüren yol aranır, klavye her cama ulaşabilmeli.
+        if (Q.pad === null) tap('ArrowUp'); const from = Q.pad, keys = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }, way = new Map([[from, []]]), line = [from]; while (line.length && !way.has(at)) { const p = line.shift(); for (const [k, move] of Object.entries(keys)) { Q.pad = p; g.panesPad = [{ move }]; g.panesKeys(Q); if (!way.has(Q.pad)) { way.set(Q.pad, [...way.get(p), k]); line.push(Q.pad); } } } Q.pad = from; assert.ok(way.has(at), `${mode} klavye ${at} camına ulaşamıyor`); for (const k of way.get(at)) tap(k); assert.equal(Q.pad, at); tap(' ');
+      }
+      assert.equal(Q.next, n + 1, `${mode} ${by} ${n}`);
+    }
+    assert.ok(g.over, `${mode} ${by}`); assert.equal(seen.size, Panes.GAMES_OF[mode].rounds.length, 'resimler yinelenmez'); assert.ok(g.score >= g.stars[2], `${mode} ${by} ${g.score}`);
+  }
+});
+test('sayı penceresi: pencere, levha ve ampul her ekranda sığar, her cam kendi yerinden seçilir, ekran dönünce ilerleme kalır', () => {
+  for (const [W, H] of [[1280, 720], [720, 1280], [1280, 591], [591, 1280], [844, 390], [390, 844], [768, 1024], [1024, 768], [1920, 1080], [360, 640], [576, 1024]]) for (const touch of [true, false]) for (const mode of Object.keys(Panes.GAMES_OF)) {
+    const g = panesSet(mode, touch, W, H), P = g.panesPlace(), b = P.board, at = [W, H, touch, mode].join(), out = b.r * 1.125; assert.ok(b.x - out >= -1 && b.x + out <= W + 1 && b.y - out > 0 && b.y + out <= H, at); for (const o of [P.card, P.key]) { assert.ok(o.x - o.r >= 0 && o.x + o.r <= W && o.y - o.r >= 0 && o.y + o.r <= H, at); assert.ok(Math.hypot(o.x - b.x, o.y - b.y) > b.r + o.r * .9, at + ' pencereye değmez'); } assert.ok(P.key.x - P.card.x > P.key.r + P.card.r, at); assert.ok(P.steps.x - P.steps.w / 2 >= 0 && P.steps.x + P.steps.w / 2 <= W, at);
+    if (!touch) { if (H > W) assert.ok(b.y + out <= H - g.U * .29, at + ' kayıt düğmesi'); else assert.ok(Math.hypot(b.x - W / 2, b.y - H * .93) > b.r + H * .05, at + ' kayıt düğmesi'); }
+    g.panes_.list.forEach((_, i) => assert.equal(g.panesAt(g.panesCell(i, P), P), i, at));
+  }
+  const g = panesSet('usta', true, 390, 844); for (let i = 0; i < 7; i++) g.panesTry(g.panes_.order[i]); const t = g.turned(844, 390, {}); assert.equal(t.panes_.next, 7); assert.equal(t.score, g.score);
+});
+test('sayı penceresi: kamerada camların üstünden geçmek saymaz, sınırda titreyen parmak bekleyişi bozmaz', () => {
+  const g = panesSet('klasik', false), Q = g.panes_, step = (p, n = 1) => { for (let i = 0; i < n; i++) g.update(1 / 30, yarnHand(p)); }; for (let i = 1; i < Q.n; i++) step(g.panesCell(Q.order[i]), 6); assert.equal(Q.next, 0); assert.equal(Q.bad, null); const c = g.panesCell(Q.order[0]); step(c, 3); for (let i = 0; i < 20 && !Q.next; i++) step({ x: c.x + (i % 2 ? 1 : -1) * c.r * .9, y: c.y }); assert.equal(Q.next, 1);
 });
 
 // ---- Robot yapbozu
