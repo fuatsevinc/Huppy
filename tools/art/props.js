@@ -15,6 +15,7 @@ import { MASKS } from './masks.js';
 import { earth, pin } from './atlas.js';
 import { hand, person } from './people.js';
 import { cardFace } from '../../src/engine/seasons.js';
+import { PAINT as LAMPS, sign as lampSign } from '../../src/engine/parade.js';
 const C = c => new THREE.Color(c), ring = (R, r, m) => new THREE.Mesh(new THREE.TorusGeometry(R, r, 24, 96), m), disc = (r, h, m, b = 4) => lathe([[0, h / 2], [r - b, h / 2], [r - b * .3, h / 2 - b * .3], [r, h / 2 - b], [r, -h / 2 + b], [r - b * .3, -h / 2 + b * .3], [r - b, -h / 2], [0, -h / 2]], m, false), face = m => { m.rotation.x = Math.PI / 2; return G(m); };
 const leaf = (x, y, z, a) => { const l = ball(1, mat('#3fbf4b', { roughness: .5 }), 32); return at(l, x, y, z, .3, .4, a, [25, 11, 4]); }, stem = (x, y, h = 24) => tube([V(x, y + 8), V(x + 1, y - h * .5), V(x + 7, y - h)], 4.5, mat('#6b4326'));
 const FRUIT = { elma: ['#e8203a', '#fff1cf'], portakal: ['#ff8412', '#ffab3a'], karpuz: ['#1f9440', '#ff4358'], limon: ['#ffd91f', '#fff08c'], erik: ['#6a22b8', '#ffbe5c'] };
@@ -295,6 +296,12 @@ export const PROPS = {
   'gezegen-kap': [() => {
     const cam = mat('#cfeaff', { transparent: true, opacity: .26, roughness: .05, clearcoat: 1, side: THREE.DoubleSide, depthWrite: false }), rim = mat('#58efff', { roughness: .2, clearcoat: 1 }), hoop = (y, r, w) => { const o = new THREE.Mesh(new THREE.TorusGeometry(r, w, 16, 90), rim); return at(o, 0, y, 0, Math.PI / 2 - .25); }, wall = at(new THREE.Mesh(new THREE.CylinderGeometry(70, 70, 132, 64, 1, true), cam), 0, 10, 0, .25);
     return G(at(G(PLANET_ART.jupiter()), -20, 36, 0, 0, 0, 0, .52), at(G(PLANET_ART.dunya()), 38, 48, 10, 0, 0, 0, .33), at(G(PLANET_ART.mars()), 30, 4, 10, 0, 0, 0, .25), at(G(PLANET_ART.gunes()), -4, -66, 0, 0, 0, 0, .3), wall, hoop(-54, 70, 5), at(disc(73, 14, mat('#e6ecf6', { roughness: .25, clearcoat: 1 })), 0, 82, 0, .25));
+  }],
+  // Üç renkli kâğıt fener, biri havalanmış.
+  'fener-alayi': [() => {
+    const g = G(), wood = mat('#6a4424', { roughness: .5 }); [[0, -44, -26, .98, 0], [1, 44, -26, .98, 0], [2, 0, 46, .98, 10]].forEach(([k, X, Y, s, Z]) => {
+      const c = document.createElement('canvas'); c.width = c.height = 512; const x = c.getContext('2d'); x.fillStyle = LAMPS[k]; x.fillRect(0, 0, 512, 512); const r = x.createRadialGradient(256, 280, 20, 256, 260, 256); r.addColorStop(0, '#fff3b0b0'); r.addColorStop(.6, '#fff3b010'); r.addColorStop(1, '#1a083050'); x.fillStyle = r; x.fillRect(0, 0, 512, 512); x.translate(256, 256); x.scale(215, 215); x.fillStyle = '#fff'; lampSign(x, k); const map = new THREE.CanvasTexture(c); map.colorSpace = THREE.SRGBColorSpace;
+      const p = []; for (let i = 0; i <= 18; i++) { const a = i / 18 * Math.PI; p.push(new THREE.Vector2(13 + Math.sin(a) ** .8 * 33, -Math.cos(a) * 40)); } const q = new THREE.LatheGeometry(p, 48), v = q.attributes.position; for (let i = 0; i < v.count; i++) q.attributes.uv.setXY(i, .5 + v.getX(i) / 96, .5 + v.getY(i) / 96); const l = G(new THREE.Mesh(q, new THREE.MeshPhysicalMaterial({ map, roughness: .4, clearcoat: .6, emissive: '#fff', emissiveMap: map, emissiveIntensity: .35 }))); for (const s of [-1, 1]) l.add(at(new THREE.Mesh(new THREE.CylinderGeometry(17, 17, 9, 28), wood), 0, s * 42, 0)); l.add(at(new THREE.Mesh(new THREE.TorusGeometry(9, 2.6, 10, 28), wood), 0, -53, 0)); l.scale.setScalar(s); g.add(at(l, X, Y, Z, 0, 0, [.12, -.12, 0][k])); }); return g;
   }],
   // Yelpaze gibi açılmış dört mevsim kartı.
   mevsim: [() => {

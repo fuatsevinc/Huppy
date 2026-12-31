@@ -12,6 +12,7 @@ import { HELP as SAX_HELP, LEARN as SAX_LEARN, LONGEST as SAX_LONGEST, HORN, HOR
 import { STRUM_SONGS, slots } from '../src/engine/strum.js';
 import { BOW_NOTES, BOW_SONGS } from '../src/engine/bow.js';
 import { EFFECTS, TUNES, paceOf, tuneOf } from '../src/engine/sfx.js';
+import { JOKER as LAMP_JOKER, PAINT as LAMP_COLORS, WIND as LAMP_WIND, flyers, insert as addLamp, march, newRow as lampLine } from '../src/engine/parade.js';
 import { sameColor, loose, hits, robots, RAINBOW, BOMB, ROBOT, newBoard as aimBoard } from '../src/engine/aim.js';
 import { newQuestion } from '../src/engine/quiz.js';
 import { strokes, symbols } from '../src/engine/trace.js';
@@ -7190,4 +7191,51 @@ test('mevsim merdiveni: yan telefonda bütün yığınlar sürüm kutusunun alt�
   const was = [globalThis.innerWidth, globalThis.innerHeight]; try { for (const [w, h] of [[667, 375], [740, 360], [844, 390], [932, 430], [1280, 720]]) for (const mode of Object.keys(Season.SETS)) for (const touch of [true, false]) {
     globalThis.innerWidth = w; globalThis.innerHeight = h; const g = seasonSet(mode, touch, 1280, Math.round(1280 * h / w)), P = g.seasonsPlace(), px = Math.max(g.W / w, g.H / h); for (const q of [...P.home, ...P.cols, ...(P.L.deck ? [P.deck, P.open] : [])]) assert.ok((q.y - P.h / 2) / px >= 116, `${w}x${h} ${mode}`); assert.ok(P.cols[0].y + P.h / 2 + P.h * .4 < P.end, 'uzun sütuna yer kalır'); for (const q of [...P.home, P.deck]) assert.ok(q.y + P.h / 2 < P.end + 1, `${w}x${h} ${mode} alt`);
   } } finally { [globalThis.innerWidth, globalThis.innerHeight] = was; }
+});
+
+// Fener Alayı: sırayı harflerle kurar, ilk harf en arkadaki fenerdir; nokta boşluktur.
+const lampRow = (str, from = 10) => ({ row: [...str].flatMap((c, i) => c === '.' ? [] : [{ k: +c, s: from + i, e: 0 }]), combo: 0, stage: 1, colors: 3, cur: 0, next: 1, enter: false }), lampStr = Q => Q.row.map(b => b.k).join('');
+const lampGame = (str, o = {}) => { const g = new Game('parade', o.W || 1280, o.H || 720, null, { touch: o.touch ?? true, mode: o.mode || 'kolay' }); g.wait = 0; run(g, .05, []); g.par_ = { ...lampRow(str, o.from), N: g.par_?.N }; return g; };
+
+test('fener alayı: fener araya girer, en az üç aynı renk uçar', () => {
+  const Q = lampRow('0112'), b = addLamp(Q, 1, 1, false); assert.equal(lampStr(Q), '01112'); assert.deepEqual(Q.row.map(v => v.s), [10, 11, 12, 13, 14]); assert.equal(flyers(Q, b).length, 3);
+  const R = lampRow('0012'); assert.equal(flyers(R, addLamp(R, 1, 3, true)).length, 0, 'iki aynı renk uçmaz'); assert.equal(lampStr(R), '00121'); const G = lampRow('01..1'), c = addLamp(G, 1, 1, true); assert.equal(G.row.at(-1).s, 14, 'boşluk varken öndekiler itilmez'); assert.equal(flyers(G, c).length, 0);
+  const J = lampRow('20011'); assert.equal(flyers(J, addLamp(J, LAMP_JOKER, 2, true)).length, 5, 'ışıltılı fener iki yanındakileri uçurur');
+});
+test('fener alayı: boşluğun iki ucu aynı renkse sıra kapanır, üç olunca uçar', () => {
+  const g = lampGame('200122'); g.par_.row.splice(3, 1); run(g, .6, []); assert.equal(lampStr(g.par_), '20022'); assert.ok(g.par_.row[3].s - g.par_.row[2].s > 1.5, 'farklı renkler beklenir');
+  const h = lampGame('0112..2..1100'); let n = 0; for (let i = 0; i < 200; i++) n += march(h.par_, .3, 1 / 30).length; assert.ok(n >= 1); const k = lampGame('0011.10'); run(k, .8, []); assert.equal(k.level, 2, 'zincirleme: birler uçar, buluşan sıfırlar da uçar'); assert.ok(k.score >= 26);
+});
+test('fener alayı: her dağıtımda baştan üçlü yoktur, sıra bölümle uzar', () => { for (let s = 1; s < 40; s++) seeded(s * 7919, () => { const Q = lampLine({ colors: 3, count: 20 }, 1 + s % 9), l = lampStr(Q); assert.ok(!/(.)\1\1/.test(l), l); assert.ok(Q.row.length <= 40 && Q.row.every((b, i) => b.s === i - Q.row.length)); assert.ok(Math.max(...Q.row.map(b => b.k)) < LAMP_COLORS.length); }); });
+test('fener alayı: kirpiye varınca can gider, sıra geri çekilir; sakin sürümde hiç varmaz', () => {
+  const g = lampGame('010101'); const at = g.par_.N - .02; g.par_.row.forEach((b, i, a) => { b.s = at - (a.length - 1 - i); }); run(g, .2, []); assert.equal(g.lives, 2); assert.ok(g.par_.row.at(-1).s < g.par_.N * .5); assert.ok(g.par_.woke > -1); run(g, 2, []); assert.equal(g.lives, 2);
+  const c = new Game('parade', 640, 1385, null, { touch: true, mode: 'sakin' }); c.wait = 0; for (let i = 0; i < 30 * 400; i++) c.update(1 / 30, []); assert.ok(!c.over && c.par_.row.at(-1).s < c.par_.N * .85); const z = lampGame('01'); z.lives = 1; z.par_.row.forEach((b, i) => { b.s = z.par_.N - 1.01 + i; }); run(z, .2, []); assert.ok(z.over && z.fell !== null, 'can bitince ortak bitiş sahnesi oynar');
+});
+test('fener alayı: rüzgâr feneri sırayı geri iter, seri ödül getirir', () => {
+  const g = lampGame('010101', { from: 20 }), was = g.par_.row.at(-1).s; g.paradeLand(LAMP_WIND, { i: 2, b: g.par_.row[2], p: g.paradeSee(g.par_.row[2]), x: 0, y: 0 }); assert.equal(g.par_.row.at(-1).s, was - 8); assert.equal(g.par_.row.length, 6);
+  const gift = n => { const h = lampGame('200122'); h.series = n; h.paradeUp(h.par_.row.slice(1, 3), 0); return [h.par_.cur, h.par_.next]; }; assert.ok(gift(2).includes(LAMP_JOKER)); assert.ok(gift(5).includes(LAMP_WIND)); assert.ok(gift(3).every(k => k < LAMP_JOKER));
+});
+test('fener alayı: dokununca atar, robota dokununca renk değişir, son fener de uçunca bölüm geçer', () => {
+  const g = lampGame('00', { from: 12 }); g.par_.cur = 0; g.par_.next = 2; const L = g.paradePlace().L; g.shot = { x: L.x, y: L.y }; run(g, 1 / 30, []); assert.equal(g.par_.cur, 2); g.shot = { x: L.x + 5, y: L.y }; run(g, 1 / 30, []); assert.equal(g.par_.cur, 0);
+  const p = g.paradeSee(g.par_.row[1]); g.shot = { x: p.x, y: p.y }; run(g, 1 / 30, []); g.shot = null; run(g, 1.5, []); assert.equal(g.level, 2); assert.ok(g.score >= 23);
+  const m = lampGame('01', { from: 12 }), P = m.paradePlace(); m.par_.row = m.par_.row.slice(0, 1); m.par_.cur = 1; const q = m.paradeSee(m.par_.row[0]); m.shot = { x: 2 * P.L.x - q.x, y: 2 * P.L.y - q.y }; run(m, 1 / 30, []); m.shot = null; run(m, 2, []); assert.equal(m.lives, 3); assert.equal(m.ball_, null); assert.equal(m.par_.row.length, 1, 'boşa giden fener ceza getirmez');
+});
+test('fener alayı: kamerada parmak nişan alır, kısa durunca atar, küçük fenerin üstünde durunca renk değişir', () => {
+  const g = lampGame('010101', { touch: false, from: 14 }), P = g.paradePlace(), tip = (x, y) => { const h = hand(x, y), d = { x: h.l[8].x - x, y: h.l[8].y - y }; h.l = h.l.map(p => ({ ...p, x: p.x - d.x, y: p.y - d.y })); return [h]; }; g.par_.cur = 2; const p = g.paradeSee(g.par_.row[3]), n = g.par_.row.length; run(g, .5, tip(p.x, p.y)); assert.ok(!g.ball_ && g.par_.row.length === n); run(g, 1.6, tip(p.x, p.y)); assert.equal(g.par_.row.length, n + 1);
+  const [a, b] = [g.par_.cur, g.par_.next = (g.par_.cur + 1) % 3], N = g.paradeNext(); run(g, .8, tip(N.x, N.y)); assert.equal(g.par_.cur, b); assert.equal(g.par_.next, a); run(g, 1.5, tip(N.x, N.y)); assert.equal(g.par_.cur, b, 'parmak ayrılmadan yeniden değişmez'); void P;
+});
+test('fener alayı: yol her ekranda sığar, şeritler üst üste binmez, düğmelerin altına girmez', () => {
+  const was = [globalThis.innerWidth, globalThis.innerHeight]; try { for (const [w, h] of [[390, 844], [844, 390], [667, 375], [1280, 720], [820, 1180], [360, 640]]) for (const touch of [true, false]) for (let stage = 1; stage <= 5; stage++) {
+    globalThis.innerWidth = w; globalThis.innerHeight = h; const k = 1280 / Math.max(w, h), W = w * k, H = h * k, g = new Game('parade', W, H, null, { touch, mode: 'kolay' }); g.wait = 0; run(g, .05, []); g.level = stage; g.par_ = { ...lampLine(g.mode, stage), cur: 0, next: 1 }; const P = g.paradePlace(), at = [w, h, touch, stage].join(); assert.ok(P.N > 36 && P.N <= 62.1, at + ' boy ' + P.N); assert.ok(P.d / k > (Math.min(w, h) < 380 ? 19 : 24), at + ' fener ' + P.d / k);
+    for (const [x, y] of P.pts) { assert.ok(x > P.d * .4 && x < W - P.d * .4 && y > P.d * .4 && y < H - P.d * .4, at + ' taşma'); const X = x / k, Y = y / k, r = P.d / k * .45; if (touch) { assert.ok(!(X + r > w - 305 && w > h && Y - r < 60), at + ' düğme'); assert.ok(!(X + r > w - 165 && Y - r < 112), at + ' sürüm kutusu ' + X + ' ' + Y); assert.ok(!(X + r > w - 70 && Y + r > h - 70), at + ' çekim düğmesi'); } }
+    P.pts.forEach((p, i) => { for (let j = i + 25; j < P.pts.length; j += 3) assert.ok(Math.hypot(p[0] - P.pts[j][0], p[1] - P.pts[j][1]) > P.d * .8, at + ' şerit ' + Math.hypot(p[0] - P.pts[j][0], p[1] - P.pts[j][1]) / P.d); assert.ok(Math.hypot(p[0] - P.L.x, p[1] - P.L.y) > P.d * 1.5, at + ' robot'); });
+  } } finally { [globalThis.innerWidth, globalThis.innerHeight] = was; if (was[0] === undefined) { delete globalThis.innerWidth; delete globalThis.innerHeight; } }
+});
+test('fener alayı: telefon dönünce sıra aynı kalır, kirpiye uzaklığın oranı korunur', () => { const g = lampGame('010120', { from: 20 }), r = g.par_.row.at(-1).s / g.par_.N, t = g.turned(640, 1385, { mode: 'kolay' }); run(t, .05, []); assert.equal(lampStr(t.par_), '010120'); assert.ok(Math.abs(t.par_.row.at(-1).s / t.par_.N - r) < .01); });
+test('fener alayı: üç boyutlu sahneye bütün fenerler gider, rastgele oyunda sayı bozulmaz', () => {
+  const doc = globalThis.document; try { const pen = new Proxy({}, { get: (o, k) => k in o ? o[k] : () => ({ addColorStop() {} }), set: (o, k, v) => { o[k] = v; return true; } }); globalThis.document = { createElement: () => ({ getContext: () => pen }) };
+    for (let s = 1; s <= 8; s++) seeded(s * 7919, () => { const tall = s % 2, g = new Game('parade', tall ? 640 : 1280, tall ? 1385 : 720, null, { touch: true, mode: ['kolay', 'orta', 'zor', 'sakin'][s % 4] }), seen = []; g.wait = 0; g.view = { scene: { lanterns: true, seat() {}, draw: (x, o) => seen.push(o) } };
+      for (let i = 0; i < 30 * 120 && !g.over; i++) { g.shot = i % 25 ? null : { x: Math.random() * g.W, y: Math.random() * g.H }; g.update(1 / 30, []); if (i % 40 === 0) { g.paradeDraw(pen); const o = seen.at(-1), l = g.par_.row; assert.ok(o.list.length >= 2); assert.ok(o.list.concat(o.ups).every(q => [q.x, q.y].every(Number.isFinite) && q.k >= 0 && q.k < 8)); for (let j = 1; j < l.length; j++) assert.ok(l[j].s - l[j - 1].s > .999, 'fenerler üst üste'); } } assert.ok(g.score > 0);
+      g.view = {}; });
+  } finally { globalThis.document = doc; }
 });

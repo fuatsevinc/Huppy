@@ -97,6 +97,7 @@ import '../engine/iq.js';
 import '../engine/jigsaw.js';
 import '../engine/tiles.js';
 import '../engine/seasons.js';
+import '../engine/parade.js';
 import '../engine/flight.js';
 import '../engine/crawl.js';
 import '../engine/wild.js';
@@ -298,6 +299,7 @@ const CONTENT = {
   jigsaw: { slug: 'robot-yapbozu', category: 'zihin', color: '#1f8f9e' },
   tiles: { slug: 'taslarin-altindaki-resim', category: 'zihin', color: '#7a56d8' },
   seasons: { slug: 'mevsim-merdiveni', category: 'zihin', color: '#1f8a72' },
+  parade: { slug: 'fener-alayi', category: 'zihin', color: '#4a2f9e' },
   depot: { slug: 'robot-deposu', category: 'zihin', color: '#a5652f' },
   chess: { slug: 'satranc', category: 'zihin', color: '#2d4f86' },
   checkers: { slug: 'dama', category: 'zihin', color: '#a5633a' },
