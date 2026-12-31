@@ -7378,6 +7378,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Rapor:** İki yeni oyun yayında: Işık çemberi'nde robot gece bahçesinde gölgeleri ateş böceğine çeviriyor, Vadide bisiklet'te çocuk robotun gözünden dağ yolunda bisiklet sürüyor.
 
 ### HUP-317 · A40 Blok dünyası gönderildi, PR 541; A41 Fener adası başladı (Claude, 31 Aralık 2026)
+- **31.12.2026 · HUP-317 A40 · Blok Dünyası kapakları ve simgesi · Sorumlu ChatGPT** — “Huppio geliştirme kapsamında ChatGPT’ye atanmış yeni veya yarım kalmış görevleri tamamla, Claude’un aktif işlerini ve yürüyen HUP-11 çalışmasını tekrarlama. Ayrı tasarım dalında çalış, test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle.” `chatgpt/tasarim-blok-dunyasi` · Başladı.
 
 - Canlı dalın a0be18e5 hâli üstünde. `npm test`, derleme ve tarayıcı testleri yerelde geçti. A39 Işık çemberi (PR 536, 539 içinde) canlıda.
 - Küplerle kurulan dünya başka oyunlarda da kullanılabilir: `voxel.js` içindeki `strike()` ve `PLANS`, `voxel3d.js` içindeki `cube()` ve `ray()`.
