@@ -84,6 +84,7 @@ import '../engine/four.js';
 import '../engine/sudoku.js';
 import '../engine/blocks.js';
 import '../engine/tower.js';
+import '../engine/cargo.js';
 import '../engine/merge.js';
 import '../engine/pour.js';
 import '../engine/vines.js';
@@ -274,6 +275,7 @@ const CONTENT = {
   sudoku: { slug: 'bahce-sudokusu', category: 'zihin', color: '#1f8a7a' },
   blocks: { slug: 'blok-bahcesi', category: 'zihin', color: '#d8743a' },
   tower: { slug: 'bulut-kulesi', category: 'zihin', color: '#3f8fd0' },
+  cargo: { slug: 'hediye-gemisi', category: 'zihin', color: '#d9412f' },
   merge: { slug: 'gezegen-birlestir', category: 'zihin', color: '#4a3fb8' },
   pour: { slug: 'renkleri-ayir', category: 'zihin', color: '#8a3fd0' },
   vines: { slug: 'pil-salincagi', category: 'zihin', color: '#3f9a3a' },

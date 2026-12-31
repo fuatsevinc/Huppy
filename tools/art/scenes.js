@@ -6,6 +6,7 @@ import { MINIS, drawMini } from '../../src/engine/snake.js';
 import { drawCube } from '../../src/engine/cubes.js';
 import { drawBlock } from '../../src/engine/blocks.js';
 import { drawFloor } from '../../src/engine/tower.js';
+import { drawGift } from '../../src/engine/cargo.js';
 import { KINDS, SIZE } from '../../src/engine/merge.js';
 import { drawVial } from '../../src/engine/pour.js';
 import { drawCell, drawVine } from '../../src/engine/vines.js';
@@ -162,6 +163,10 @@ export const ART = {
   tower: () => ({ wall: null, bg(x) {
     const g = x.createLinearGradient(0, 0, 0, 800); g.addColorStop(0, '#2f7fd6'); g.addColorStop(.6, '#9fd6f7'); g.addColorStop(1, '#ffe3c2'); x.fillStyle = g; x.fillRect(0, 0, 1200, 800); x.fillStyle = '#ffffffc0'; for (const [a, b, k] of [[130, 640, 1.3], [1050, 560, 1.4], [930, 180, .8], [240, 200, .8], [600, 790, 2.2]]) { x.beginPath(); for (const [p, q, u, v] of [[0, 0, 130, 42], [50, -30, 70, 50], [-45, -20, 60, 40]]) { x.moveTo(a + (p + u) * k, b + q * k); x.ellipse(a + p * k, b + q * k, u * k, v * k, 0, 0, Math.PI * 2); } x.fill(); }
     const s = 118; [[4, 830], [1, 830 - 166], [0, 830 - 332]].forEach(([k, y], i) => drawFloor(x, k, 650 + [0, 8, -4][i], y, s)); x.strokeStyle = '#1c1430'; x.lineWidth = 9; x.beginPath(); x.moveTo(700, -10); x.lineTo(700, 34); x.lineTo(590, 92); x.moveTo(700, 34); x.lineTo(810, 92); x.stroke(); drawFloor(x, 2, 700, 262, s, .05); x.drawImage(bots.sevinc, 215, 300, 350, 350); }, g: G() }),
+  cargo: () => ({ wall: null, bg(x) {
+    const g = x.createLinearGradient(0, 0, 0, 800); g.addColorStop(0, '#3f9be0'); g.addColorStop(1, '#d5f0ff'); x.fillStyle = g; x.fillRect(0, 0, 1200, 800); x.fillStyle = '#1b8fb0'; x.fillRect(0, 690, 1200, 110); const s = 96, X = c => 380 + c * s, Y = r => 730 - r * s;
+    x.fillStyle = '#d9412f'; x.strokeStyle = '#1c1430'; x.lineWidth = 9; x.lineJoin = 'round'; x.beginPath(); x.moveTo(130, 440); x.lineTo(1130, 420); x.lineTo(1010, 780); x.lineTo(240, 780); x.closePath(); x.fill(); x.stroke(); x.fillStyle = '#12303f'; x.fillRect(X(0) - 10, Y(4.2), s * 5 + 20, s * 4.2 + 10);
+    drawGift(x, 2, [[0, 0], [1, 0], [2, 0]], X(1.5), Y(.5), s); drawGift(x, 5, [[0, 0], [1, 0], [0, 1]], X(4), Y(1), s, { pil: 2 }); drawGift(x, 0, [[0, 0], [1, 0]], X(1), Y(1.5), s); drawGift(x, 3, [[0, 0], [0, 1], [1, 0]], X(3), Y(4.2), s); x.strokeStyle = '#ffd35a'; x.lineWidth = 8; x.beginPath(); x.moveTo(X(2.2), Y(5.2)); x.lineTo(X(2.7), Y(6)); x.moveTo(X(3.2), Y(5.2)); x.lineTo(X(3), Y(6)); x.stroke(); x.drawImage(bots.sevinc, X(3) - 150, 0, 260, 260); }, g: G() }),
   blocks: () => ({ wall: null, bg(x) {
     const g = x.createLinearGradient(0, 0, 0, 800); g.addColorStop(0, '#8fd0f7'); g.addColorStop(.5, '#6fae57'); g.addColorStop(.6, '#b57a42'); g.addColorStop(1, '#7a4a26'); x.fillStyle = g; x.fillRect(0, 0, 1200, 800); const s = 108, X = c => 440 + c * s, Y = r => 130 + r * s;
     x.save(); x.translate(84, 62); x.scale(.86, .86); x.beginPath(); x.roundRect(360, 50, 700, 700, 40); x.fillStyle = '#54301a'; x.fill(); for (let i = 0; i < 36; i++) { x.beginPath(); x.roundRect(X(i % 6) - 50, Y(i / 6 | 0) - 50, 100, 100, 16); x.fillStyle = '#c99a5e'; x.fill(); x.fillStyle = '#3a1c0830'; x.fillRect(X(i % 6) - 50, Y(i / 6 | 0) - 50, 100, 12); }
