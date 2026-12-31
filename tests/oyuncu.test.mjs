@@ -1,7 +1,8 @@
 // Oyuncu kartı, puan, bölümler ve yazıları.
 import { test } from 'node:test'; import assert from 'node:assert/strict'; import { readFileSync, existsSync } from 'node:fs';
-import { Players, KEY, MAX, FACES, PAY, need, levelOf, clean, badges } from '../src/scripts/oyuncu.js'; import { STAGED, STARS, MODE, targets, staged } from '../src/data/hedefler.js';
+import { Players, KEY, MAX, FACES, PAY, need, levelOf, clean, badges, purse, OWN } from '../src/scripts/oyuncu.js'; import { STAGED, STARS, MODE, targets, staged } from '../src/data/hedefler.js';
 import { CATALOG } from '../src/data/catalog.js'; import { GAMES } from '../src/engine/games.js'; import { spriteFile } from '../src/engine/games.js'; import { PLAYER_TEXTS } from '../src/i18n/oyuncu.js'; import { LANGS } from '../src/i18n/index.js';
+import { PARTS, SETS, WORN, valid, write, read as read_, known, itemId, level, price, setLevel, missing } from '../src/data/kostum.js'; import { ROBOT_TEXTS } from '../src/i18n/kostum.js';
 const read = p => readFileSync(new URL('../' + p, import.meta.url), 'utf8'), S = [10, 20, 40];
 const make = (start = {}) => { const box = new Map(Object.entries(start)); return { box, p: new Players(() => ({ getItem: k => box.get(k) ?? null, setItem: (k, v) => box.set(k, v), removeItem: k => box.delete(k) })) }; };
 
@@ -38,4 +39,25 @@ test('kart yazıları her dilde tam, yer tutucular aynı, sayfa yönlendirmede v
   for (const l of LANGS) { const o = new Map(flat(PLAYER_TEXTS[l])); assert.deepEqual([...o.keys()], [...tr.keys()], l); for (const [k, v] of o) { assert.ok(v, `${l} ${k}`); assert.equal(holes(v), holes(tr.get(k)), `${l} ${k}`); if (l !== 'tr') assert.doesNotMatch(v, /[ğışİŞĞ]/, `${l} ${k}`); assert.doesNotMatch(v, /—/); } assert.ok(o.get('description').length <= 160, l); }
   assert.ok(JSON.parse(read('public/_routes.json')).include.includes('/oyuncu/*')); assert.ok(read('src/pages/sitemap.xml.js').includes("'/oyuncu/'")); for (const f of FACES) assert.ok(existsSync(new URL('../public/' + spriteFile(f), import.meta.url)), f);
 });
-test('kart sunucuya gönderilmez', () => { for (const f of ['oyuncu', 'kart']) assert.doesNotMatch(read(`src/scripts/${f}.js`), /fetch|sendBeacon|XMLHttp|WebSocket|cookie/); });
+test('robot kodu: bozuk ve sade tasarım boştur, her parça koda yazılıp okunur', () => {
+  for (const bad of [undefined, null, 7, '', '000000', '00000', '0000000', 'zzzzzz', '00000Z', '<b>abc']) assert.equal(valid(bad), '', String(bad));
+  for (const [k, list] of Object.entries(PARTS)) for (let i = 1; i < list.length; i++) { const code = write({ [k]: i }); assert.equal(valid(code), code); assert.equal(read_(code)[k], i); } assert.ok(Object.values(PARTS).every(l => l.length <= 36));
+  for (const p of WORN) { assert.equal(PARTS[p][0][1], 0); assert.equal(new Set(PARTS[p].map(x => x[0])).size, PARTS[p].length); for (let i = 1; i < PARTS[p].length; i++) assert.ok(known(itemId(p, i))); } for (const s of SETS) assert.ok(valid(write(s.look)), s.id); assert.equal(known('x1'), false); assert.equal(known('bz'), false);
+});
+test('kostüm puanla alınır: yetmezse alınmaz, seviye düşmez, alınan ikinci kez ödenmez', () => {
+  const { p } = make(); assert.equal(p.dress('k1', '100000'), false); p.create('A', 'ayi'); p.finish('pop', MODE, 20, S); const was = p.mine.puan, hero = write(SETS[0].look); assert.ok(was < 1000); assert.equal(p.dress('k1', hero), false); assert.equal(p.mine.robot, ''); assert.equal(p.mine.harcanan, 0);
+  assert.ok(p.dress('k1', '110110')); assert.deepEqual([p.mine.yuz, p.mine.harcanan], [OWN, 0]);   // renk, kasket ve atkı bedava
+  const cat = write({ bas: 3 }); assert.ok(p.dress('k1', cat)); assert.deepEqual([p.mine.harcanan, purse(p.mine), p.mine.puan, p.mine.dolap], [80, was - 80, was, ['b3']]); p.dress('k1', ''); assert.equal(p.mine.yuz, FACES[0]); assert.ok(p.dress('k1', cat)); assert.equal(p.mine.harcanan, 80);
+  p.create('B', 'tilki'); assert.deepEqual([p.mine.robot, p.mine.dolap], ['', []]); const c = make({ [KEY]: '{"kartlar":[{"id":"k1","ad":"A","yuz":"robotum","robot":"zz","dolap":["b3","b3","q9",4],"puan":10,"harcanan":99}]}' }).p.mine; assert.deepEqual([c.yuz, c.robot, c.dolap, purse(c)], [FACES[0], '', ['b3'], 0]);
+});
+test('kıyafet ve ekipman seviyelidir: puanı yetse de seviyesi gelmeyen alamaz', () => {
+  for (const p of WORN) for (const [n, cost, at] of PARTS[p]) { assert.ok(at >= 1 && Number.isInteger(at), n); assert.equal(cost === 0, at === 1, n); assert.ok(cost <= need(at), `${n}: seviyeye yeni gelen, puanını harcamadıysa alabilmeli`); }
+  const wear = (puan, code) => { const { p } = make({ [KEY]: JSON.stringify({ kartlar: [{ id: 'k1', ad: 'A', yuz: 'ayi', puan }] }) }); return p.dress('k1', code); }, gold = write({ bas: 15 }), at = need(level('bas', 15));
+  assert.equal(wear(at - 1, gold), false); assert.ok(at - 1 > price('bas', 15)); assert.ok(wear(at, gold)); for (const s of SETS) { const cost = missing(s.look, []).cost, up = need(setLevel(s.look)); assert.ok(wear(Math.max(up, cost), write(s.look)), s.id); assert.equal(wear(Math.max(up, cost) - 1, write(s.look)), false, s.id); }
+});
+test('robot yazıları her dilde tam, her parçanın adı ve çizimi var', () => {
+  const flat = (o, at = '') => Object.entries(o).flatMap(([k, v]) => typeof v === 'object' ? flat(v, at + k + '.') : [[at + k, v]]), tr = new Map(flat(ROBOT_TEXTS.tr)), holes = s => (s.match(/\{\w+\}/g) || []).join(), src = read('src/engine/kostum3d.js'); assert.deepEqual(Object.keys(ROBOT_TEXTS).sort(), [...LANGS].sort());
+  for (const l of LANGS) { const o = new Map(flat(ROBOT_TEXTS[l])); assert.deepEqual([...o.keys()], [...tr.keys()], l); for (const [k, v] of o) { assert.ok(v.trim(), `${l} ${k}`); assert.equal(holes(v), holes(tr.get(k)), `${l} ${k}`); if (l !== 'tr') assert.doesNotMatch(v, /[ğışİŞĞ]/, `${l} ${k}`); } }
+  for (const p of WORN) { assert.deepEqual(PARTS[p].map(x => x[0]), Object.keys(ROBOT_TEXTS.tr[p])); for (const [n] of PARTS[p].slice(1)) assert.match(src, new RegExp(`\\b${n}(\\(k, g|: old)`), n); } assert.deepEqual(SETS.map(s => s.id), Object.keys(ROBOT_TEXTS.tr.sets));
+});
+test('kart sunucuya gönderilmez', () => { for (const f of ['oyuncu', 'kart', 'robotum']) assert.doesNotMatch(read(`src/scripts/${f}.js`), /fetch|sendBeacon|XMLHttp|WebSocket|cookie/); });

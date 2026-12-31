@@ -68,7 +68,7 @@ export class Nursery extends Range {
     this.part('semsiye', 12, t => { for (let i = 0; i < 8; i++) t(i % 2 ? '#ffffff' : '#ff5a4a', new SphereGeometry(.92, 6, 12, i * TAU / 8, TAU / 8, 0, Math.PI * .42).scale(1, .72, 1), 0, .30, 0); t('#ffc02e', new SphereGeometry(.06, 12, 10), 0, .98, 0); t('#8a5a30', new CylinderGeometry(.03, .03, .5, 10), 0, .7, 0); });
     this.part('atki', 12, t => { t('#ff8a2e', new TorusGeometry(.60, .09, 10, 40).rotateX(Math.PI / 2), 0, -.28, .05); for (const [x, a] of [[.1, .5], [-.08, .2]]) t('#ffb03e', new RoundedBoxGeometry(.18, .06, .62, 2, .02), .5 + x, -.24, -.62, a * .5, -.4 + a, 0); });
     this.part('damla', 240, t => t('#8fd4ff', new SphereGeometry(.028, 8, 6).scale(1, 3.6, 1), 0, 0, 0), { transparent: true, opacity: .8, roughness: .1, clearcoat: 1 });
-    this.rogue3 = new Maskot(); this.rogue3.bot.M.teal.color.set('#8a3ff0'); this.rogue3.root.scale.setScalar(MAN * .92 / HIGH); this.rogue3.face('kararli'); this.rogue3.root.visible = false; this.s.add(this.rogue3.root);
+    this.rogue3 = new Maskot(''); this.rogue3.bot.M.teal.color.set('#8a3ff0'); this.rogue3.root.scale.setScalar(MAN * .92 / HIGH); this.rogue3.face('kararli'); this.rogue3.root.visible = false; this.s.add(this.rogue3.root);
   }
   extras3() {
     // Üflenen köpükler: ışığı yansıtan ince küreler.

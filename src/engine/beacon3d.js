@@ -18,7 +18,7 @@ export class Cape extends Dusk {
   build() {
     this.bend.value.set(0, 0); this.dummy = new Object3D(); this.v1 = new Vector3(); this.ink = new Color(); this.parts3 = {}; this.tick3 = { value: 0 }; this.cam.far = 120; this.s.fog.color.set('#a9dcf2'); this.s.fog.near = 30; this.s.fog.far = 70; this.s.background = this.s.fog.color; this.r.shadowMap.enabled = true; Object.assign(this.sun.shadow, { bias: -.0006, normalBias: .035, radius: 3 }); this.man.root.scale.setScalar(MAN / HIGH);
     this.sun.color.set('#ffe6bd'); this.sun.intensity = 3.2; this.sun.castShadow = true; this.fill.color.set('#cbe6ff'); this.fill.groundColor.set('#9ab08a'); this.fill.intensity = 1.1; this.back.color.set('#fff0dc'); this.back.intensity = .45; this.s.environmentIntensity = .5; this.dotTint.value.set('#ffffff');
-    this.water3(); this.walls3(); this.gear3(); this.tower3(); this.lights3(); this.rogues3 = Array.from({ length: 6 }, () => { const q = new Maskot(); q.bot.M.teal.color.set('#8a3ff0'); q.root.scale.setScalar(MAN * .94 / HIGH); q.face('kararli'); q.root.visible = false; this.s.add(q.root); return q; });
+    this.water3(); this.walls3(); this.gear3(); this.tower3(); this.lights3(); this.rogues3 = Array.from({ length: 6 }, () => { const q = new Maskot(''); q.bot.M.teal.color.set('#8a3ff0'); q.root.scale.setScalar(MAN * .94 / HIGH); q.face('kararli'); q.root.visible = false; this.s.add(q.root); return q; });
   }
   // Deniz ve dereler tek yüzeydir; derinliği haritadan okur, kıyıda köpürür.
   water3() {

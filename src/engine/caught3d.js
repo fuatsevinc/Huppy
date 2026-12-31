@@ -8,7 +8,7 @@ function mesh() { const c = document.createElement('canvas'); c.width = c.height
 // Birimler maskotun kendi birimidir (boyu 10,6); bütün takım maskotun boyuna göre küçültülür.
 export class Catcher {
   constructor(scene) {
-    this.scene = scene; const B = this.box = new Group(), k = this.foe = new Maskot(), M = k.bot.M; M.teal.color.set('#8a3ff0'); k.root.traverse(o => { o.castShadow = false; });
+    this.scene = scene; const B = this.box = new Group(), k = this.foe = new Maskot(''), M = k.bot.M; M.teal.color.set('#8a3ff0'); k.root.traverse(o => { o.castShadow = false; });
     const grey = new MeshLambertMaterial({ color: '#4b4560' }), gold = new MeshLambertMaterial({ color: '#ffb51f' }), wing = new MeshLambertMaterial({ color: '#ffcb2e', side: DoubleSide });
     const mast = new Mesh(new CylinderGeometry(.13, .13, 1.5, 10), grey); mast.position.y = 11.2; this.fan = new Group(); this.fan.position.y = 11.9; for (const a of [0, 1, 2]) { const w = new Mesh(new CylinderGeometry(.42, .42, 3.4, 12), wing); w.scale.z = .12; w.rotation.set(Math.PI / 2 - .2, 0, a * Math.PI * 2 / 3, 'YXZ'); const g = new Group(); w.rotation.set(Math.PI / 2, 0, 0); w.scale.set(1, 1, .14); w.position.z = 1.7; g.add(w); g.rotation.y = a * Math.PI * 2 / 3; this.fan.add(g); } this.fan.add(new Mesh(new SphereGeometry(.36, 16, 12), gold)); k.root.add(mast, this.fan);
     this.rig = new Group(); this.rig.add(k.root); B.add(this.rig);

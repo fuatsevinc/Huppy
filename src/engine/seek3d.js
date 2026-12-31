@@ -2,7 +2,8 @@
 // Kurallar seek.js'te düz ekranda kalır. pin() her eşyayı, derinliği ne olursa olsun, seek.js'in hesapladığı ekran noktasına oturtur.
 import { BackSide, BoxGeometry, BufferAttribute, CircleGeometry, CylinderGeometry, DirectionalLight, DoubleSide, Group, HemisphereLight, Mesh, MeshBasicMaterial, MeshPhysicalMaterial, MeshStandardMaterial, NeutralToneMapping, PCFSoftShadowMap, PerspectiveCamera, PlaneGeometry, PMREMGenerator, RepeatWrapping, Scene, ShaderMaterial, Shape, ShapeGeometry, SphereGeometry, SRGBColorSpace, CanvasTexture, TorusGeometry, Vector3, WebGLRenderer } from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
-import { Robot, pose } from '../../tools/maskot/robot.js';
+import { pose } from '../../tools/maskot/robot.js';
+import { dressed } from './kostum3d.js';
 import { MAPLE, OAK, WALNUT, wood } from './chess3d.js';
 import { paint } from './snake3d.js';
 const TAU = Math.PI * 2, clamp = (v, a, b) => Math.min(b, Math.max(a, v)), hash = n => { const v = Math.sin(n * 127.1 + 11.7) * 43758.5453; return v - Math.floor(v); };
@@ -14,7 +15,7 @@ const cloth = (c, line) => paint(256, 256, x => { x.fillStyle = c; x.fillRect(0,
 export class Room {
   constructor() {
     const r = this.r = new WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' }); r.shadowMap.enabled = true; r.shadowMap.type = PCFSoftShadowMap; r.shadowMap.autoUpdate = false; r.toneMapping = NeutralToneMapping; r.toneMappingExposure = 1; r.setClearColor(0, 0);
-    this.s = new Scene(); this.cam = new PerspectiveCamera(20, 1, 1, 100); this.scale = 1; this.slow = 0; this.n = 0; this.light(); this.walls(); this.things(); this.toys = new Map(); this.bot = new Robot(); this.s.add(this.bot.root);
+    this.s = new Scene(); this.cam = new PerspectiveCamera(20, 1, 1, 100); this.scale = 1; this.slow = 0; this.n = 0; this.light(); this.walls(); this.things(); this.toys = new Map(); this.bot = dressed(); this.s.add(this.bot.root);
   }
   light() {
     // Cilada görünen çevre: açık renkli oda, solda büyük pencere.
