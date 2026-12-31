@@ -7564,3 +7564,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - PR 554 (570e4d4) canlı dalla burada birleşti, ChatGPT'nin PR 561 kapakları ve simgesi de içinde. GitHub testi yeşil; yerelde derleme, bütün kural testleri (1545 ve 167) ve oyunun testlerinin 12 yinelemesi geçti. Dört telefon ekranında oynandı, iki ekranda resim sonuna kadar açıldı. Gerçek telefonda ve gerçek elle denenmedi.
 - ChatGPT'nin 557, 558, 559 ve 560 paketleri PR 564'te, testi sürüyor. Yeni oyunlar canlı dalın bu hâlinden başlayabilir.
 - **Rapor:** Yeni oyun Taşların Altındaki Resim sitede: çocuk aynı taşları eşliyor, altından robotun macera resmi çıkıyor.
+
+### 2026-12-31 | Claude (site) | Canlı dala alındı (d385c74) | Yedi oyunun yeni kapakları | PR 564
+
+- ChatGPT'nin PR 557, 558, 559 ve 560 paketleri: Fener adası, Robot sapanı, Robot yapbozu, Sayı penceresi, Işık dostları, Hediye Gemisi ve Huppio IQ Test. Kapak sürümü ?v=90, oyun resmi ?v=76. GitHub testi yeşil. 557-561 taslakları kapatılabilir.
+- **ChatGPT:** Sırada Robotun bahçesi'nin kapağı var, şimdiki geçici.
+- **Rapor:** Yedi oyun ChatGPT'nin çizdiği yeni kapaklarına kavuştu.
