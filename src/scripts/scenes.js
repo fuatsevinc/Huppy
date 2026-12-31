@@ -117,6 +117,7 @@ export const scenes = {
   bee: ['#ffe89a','#c98a08','yaban-ari'],
   octopus: ['#f2a58c','#7a2a3a','yaban-ahtapot'],
   snake: ['#2fa58c','#17456f','robot-tamam robot-sevinc'],
+  bistro: ['#8fd05a','#e8542f','robotun-mutfagi robot-merhaba robot-sevinc'],
   cottage: ['#9fdcff','#6fae3a','robotun-evi robot-merhaba'],
   orchard: ['#8fd6ff','#6fae3a','robotun-bahcesi robot-merhaba'],
   glimmer: ['#232c66','#1f5a48','isik-dostlari robot-merhaba'],
@@ -761,6 +762,12 @@ export function paint(ctx, id, time, target) {
       if(t<meet){ const [a,b]=p(k); drawMini(x,a,b-Math.abs(Math.sin(time*4))*2,5.4,MINIS[7],{t:time,wave:true}); }
       x.beginPath(); for(let i=0;i<=n*4;i++){ const [a,b]=p(u0-i*.075); i?x.lineTo(a,b):x.moveTo(a,b); } x.lineJoin='round'; x.strokeStyle='#1c1430'; x.lineWidth=3.4; x.stroke(); x.strokeStyle='#5ff4ff'; x.lineWidth=1.5; x.stroke();
       for(let i=n;i>0;i--){ const [a,b]=p(u0-i*.3); drawMini(x,a,b,4.8,MINIS[i===5?7:i-1],{t:time+i}); } { const [a,b]=p(u0); draw(t>meet&&t<meet+1?'robot-sevinc':'robot-tamam',a,b-3,23); } break;
+    }
+    case 'bistro': {
+      // Malzemeler sırayla hamura düşer, pizza tamamlanır.
+      const g=x.createLinearGradient(0,0,0,70); g.addColorStop(0,'#8fd6ff'); g.addColorStop(1,'#e6f8ff'); x.fillStyle=g; x.fillRect(0,0,100,100); x.fillStyle='#7cc04a'; x.beginPath(); x.ellipse(50,66,80,22,0,0,7); x.fill(); const u=(time*.24)%1, ok=u>.78; draw(ok?'robot-sevinc':'robot-merhaba',50,34-(ok?Math.abs(Math.sin(time*9))*4:0),50,ok?.06*Math.sin(time*9):0); x.fillStyle='#fff'; for(const [a,b,r] of [[42,8,5],[50,5,6.5],[58,8,5]]){ x.beginPath(); x.arc(a,b-(ok?Math.abs(Math.sin(time*9))*4:0),r,0,7); x.fill(); }
+      x.fillStyle='#e8bd80'; x.fillRect(0,58,100,34); x.fillStyle='#fdfaf0'; x.fillRect(0,92,100,8); x.fillStyle='#2fa8b8'; for(let i=0;i<10;i+=2) x.fillRect(i*10,92,10,8); const disc=(c,r)=>{ x.fillStyle=c; x.beginPath(); x.ellipse(50,75,r,r*.5,0,0,7); x.fill(); }; disc('#d99a48',28); disc('#f4cb86',26.5); if(u>.18) disc('#e0402c',22); if(u>.36) disc('#ffd65a',20.5);
+      for(let i=0;i<7;i++){ const p=(u-.44-i*.035)/.1; if(p<0) continue; const a=i*2.4, r=16*Math.sqrt((i+.5)/7), q=Math.min(1,p), X=50+Math.cos(a)*r, Y=75+Math.sin(a)*r*.5-(1-q*q)*42; x.fillStyle=i%2?'#e0341f':'#3f4a2a'; x.beginPath(); x.ellipse(X,Y,i%2?4:2.6,i%2?2.4:2,0,0,7); x.fill(); x.fillStyle=i%2?'#ff8a68':'#e8402f'; x.beginPath(); x.ellipse(X,Y,i%2?2.6:1,i%2?1.5:.8,0,0,7); x.fill(); } break;
     }
     case 'cottage': {
       // Robot koltuğu taşır, oda dolunca lamba yanar.
