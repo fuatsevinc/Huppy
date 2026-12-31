@@ -226,15 +226,18 @@ $('go').onclick = async () => {
   video.srcObject = stream; await video.play().catch(() => {});
   msg.textContent = T.preparing; await art;
   shell.hidden = false; document.body.classList.add('oyunda'); msg.textContent = ''; go.disabled = false;
-  setup(); play(id); watch(); if (!pick) menu(true); else choose(!together?.called); if (!loaded(id)) load(id, job); running = true; wakeSound(); lastT = -1; requestAnimationFrame(tick);
+  setup(); play(id); watch(); if (!pick) menu(true); else choose(!straight()); if (!loaded(id)) load(id, job); running = true; wakeSound(); lastT = -1; requestAnimationFrame(tick);
 };
 // Kamerasız başlangıç: izin istenmez, takip modeli inmez.
 if ($('go2')) $('go2').onclick = async () => {
   if ($('go').disabled) return; $('go').disabled = $('go2').disabled = true; $('msg').textContent = T.preparing;
   openSound();
   const id = first || 'pop'; touch = new Touch(); await dress(id); shell.hidden = false; shell.classList.add('dokun'); document.body.classList.add('oyunda'); $('msg').textContent = ''; $('go').disabled = $('go2').disabled = false;
-  setup(); play(id); if (first) choose(!together?.called); else menu(true); if (!loaded(id)) load(id); running = true; wakeSound(); lastDraw = performance.now(); requestAnimationFrame(tick);
+  setup(); play(id); if (first) choose(!straight()); else menu(true); if (!loaded(id)) load(id); running = true; wakeSound(); lastDraw = performance.now(); requestAnimationFrame(tick);
 };
+// "Çoklu oyun" düğmesi: sürüm sormadan, kamerasız olarak online sürüme girer. Kamerayla oynayan aynı sürümü listeden seçer.
+let party = false; const straight = () => { const on = party || !!together?.called; party = false; return on; };
+if ($('go3')) $('go3').onclick = () => { if ($('go').disabled) return; party = true; (picks[first] ||= {}).mode = $('go3').dataset.v; $('go2').onclick(); };
 const live = () => !!(stream || touch);
 // Ses ancak dokunuşla açılabilir, bu yüzden başlatma düğmesinde hazırlanır.
 function openSound() {

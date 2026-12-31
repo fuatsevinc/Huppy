@@ -1,0 +1,19 @@
+---
+// Birlikte oynanan oyunların yana kayan sırası: ana sayfada ve oyun sayfasında. Hangi oyunların online olduğu: src/data/online.js
+import { square } from '../data/resimler.js'; import { ONLINE_MODE, together } from '../data/online.js'; import { PARTY } from '../i18n/birlikte.js'; import { groups, groupGames } from '../i18n/bolumler.js'; import { APP } from '../i18n/uygulama.js';
+const { games, not = '' } = Astro.props, { lang } = Astro.params, T = PARTY[lang], more = groups(lang).find(g => g.id === 'ikili');
+const list = together(games, groupGames('ikili', games)).filter(g => g.id !== not).slice(0, 12);
+---
+<section class="party" id="birlikte-oyna" aria-labelledby="partybas">
+  <h2 id="partybas">{T.head}</h2><p>{T.note}</p>
+  <ul>{list.map(g => { const on = !APP && ONLINE_MODE[g.id]; return <li><a href={`/${lang}/oyun/${g.slug}/`}><img {...square(g.slug)} sizes="(max-width:853px) 128px, 170px" width="640" height="640" alt="" loading="lazy"><i class:list={{ on }}>{on ? T.online : T.pair}</i><b>{g.name}</b></a></li>; })}<li class="hepsi"><a href={more.url}>{more.name} <span aria-hidden="true">→</span></a></li></ul>
+</section>
+<style>
+.party{background:linear-gradient(115deg,#0b5f58,#12857b);color:#fff;border-radius:28px;padding:20px 0 16px;margin-bottom:24px;overflow:hidden}
+h2,p{padding-inline:20px}p{margin-top:4px;opacity:.94}
+ul{list-style:none;display:flex;gap:14px;margin:10px 0 0;padding:6px 20px 8px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-inline:20px;scrollbar-width:none}
+li{flex:0 0 clamp(124px,13vw,170px);scroll-snap-align:start}a{position:relative;display:block;color:#fff;text-decoration:none}img{display:block;width:100%;height:auto;border-radius:22px}
+i{position:absolute;left:8px;top:8px;max-width:calc(100% - 16px);padding:5px 12px;border-radius:14px;background:#fff;color:var(--ink);font:700 14px/1.2 Rubik,system-ui,sans-serif}i.on{background:var(--sun)}
+b{display:block;margin-top:8px;font-size:16px;line-height:1.2;overflow-wrap:break-word;hyphens:auto}a:focus-visible{outline:4px solid #fff;outline-offset:3px;border-radius:22px}
+.hepsi{display:grid;align-items:center;align-self:flex-start;aspect-ratio:1}.hepsi a{display:grid;place-content:center;min-height:56px;padding:10px 14px;border:3px solid #fff;border-radius:28px;font-weight:700;text-align:center}
+</style>
