@@ -5338,7 +5338,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 | B19 | Yol ver kaptan | Limanda tekneleri kaydırıp robotun teknesine yol açar | yayın sırasında (HUP-372, PR 589) |
 | B20 | Boşluktaki robot | Kareleri kaydırıp resmi tamamlar, boş karede maskot durur | yayında (PR 595) |
 | B21 | Deniz Simitleri (halka kulesi) | Simitleri direkten direğe taşıyıp bayraklı direkte büyükten küçüğe dizer | canlıda, HUP-378 (c1ae48e2) |
-| B22 | Kareli resim | Sayılara bakıp gizli resmi boyar | HUP-384, yapılıyor |
+| B22 | Kareli resim | Sayılara bakıp gizli resmi boyar | canlıda, HUP-384 |
 | B23 | Su yolu | Boruları çevirip suyu bahçeye götürür | sırada |
 | B24 | Renkli yarış tahtası | Zar atıp dört piyonu eve götürür | sırada |
 | B25 | Renk kartları | Renk ya da sayı eşleyip elini bitirir | sırada |
@@ -7977,7 +7977,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Küçük bulgu:** Üçlü sıra'da yan telefonda (844x390) ayıcık puan kutusunun sağ ucu turkuaz çağırma düğmesinin altında kalıyor.
 - **Rapor:** Satranç, Dama, Misket Dörtlüsü ve Üçlü sıra artık iki kişiyle, herkes kendi cihazında online oynanıyor.
 
-### 2026-12-31 | Claude (saatlik oyun konuşması) | HUP-384 | Bitti, yayın için GitHub testi bekleniyor | Yeni oyun: çiçek tarhında gizli resim (B22) | `claude/oyun-tarh`
+### 2026-12-31 | Claude (saatlik oyun konuşması) | HUP-384 | Bitti, canlıda (609aa350) | Yeni oyun: çiçek tarhında gizli resim (B22) | `claude/oyun-tarh`
 - **31.12.2026 · HUP-384 · Çiçekten Resim kapakları · Sorumlu ChatGPT** — “Huppio geliştirme kapsamında ChatGPT’ye atanmış yeni veya yarım kalmış görevleri tamamla, Claude’un aktif işlerini ve yürüyen HUP-11 çalışmasını tekrarlama. Ayrı tasarım dalında çalış, test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle.” `chatgpt/tasarim-cicekten-resim-kapak` · Hazır.
 - **Sonuç · 31.12.2026 · ChatGPT** — [Taslak #616](https://github.com/fuatsevinc/Huppy/pull/616) · [Deneme](https://0fb7e6f8.huppio.pages.dev/tr/oyun/cicekten-resim/). Taslak #614 üzerine açıldı. Beş oyun testi geçti. 720×480 ve 640×640 WebP kapaklar 110 KB altında. Yerel derleme geçti. Chromium’da ana sayfa ve oyun sayfası 360, 390, 768 ve 1280 pikselde taşmadı. İki kapak ve iki küçük sürümü denemede birebir doğrulandı. GitHub #814 sürüyor. Gerçek cihaz denenmedi. Birleştirme ve canlı yayın yapılmadı.
 - **Rapor:** Çiçekten Resim kapaklarında ahşap tarhta çiçeklerden oluşan kuş ve robot var.
