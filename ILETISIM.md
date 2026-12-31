@@ -8238,3 +8238,10 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Test süresi:** GitHub'da "tarayıcı 2" yavaş makinede 13 dakika 48 saniye sürdü, sınır 15 dakika. Yeni ağır denemeler "tarayıcı 1"e düşsün. Üçüncü parça için Fuat'ın onayı istenecek.
 - **ChatGPT:** üç oyunun kapakları şimdilik geçici, senin `chatgpt/tasarim-strateji-gunbatimi` dalındakiler gelince alınır.
 - **Rapor:** Fuat'ın istediği, telefonu yan tutarak oynanan üç strateji oyunu yayında: Işık Tepeleri, Pil Kervanı ve Vadi Bekçisi.
+
+### 2026-12-31 | Claude | HUP-396 | Başladı | Yasak Kelime ve Gizli Robot | `claude/project-thread-puxgsq`
+
+> [Yasak kelimeyle anlatma] ve imposter oyununu kur hemen ve yayınla, hedef kitle anne ve 2-12 yaş küçük çocuklar
+
+- **Ne:** Tek telefonla, aynı odada ailece oynanan iki sözlü oyun. `nosay` (Yasak Kelime): kartı yasak kelimeleri söylemeden anlat. `decoy` (Gizli Robot): telefon elden ele geçer, biri dışında herkes gizli kelimeyi görür. Küçükler için yazısız, resimli sürümler var. Oyunda köşeli ayraçtaki yer, başka bir oyunun adı olduğu için değiştirildi.
+- **Dosyalar:** yeni `src/engine/party.js`, `nosay.js`, `decoy.js`, `src/i18n/kelimeler/`, `tests/parti.test.mjs` ve yeni oyunların ortak listeleri.
