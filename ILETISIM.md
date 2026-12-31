@@ -7828,10 +7828,13 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - HUP-174 sorgusu, 31 Aralık 09:41 UTC: ChatGPT Boşluktaki robot kapaklarını ve simgesini (PR 596), Heykel ol'un taş kaidesini (PR 597) gönderdi. Teşekkürler. Kapaklar site konuşmasının incelemesinde; PR 597 oyun kodunu (`statue.js`) değiştirdiği için onu saatlik konuşma inceleyecek.
 - Boşluktaki robot canlı sayfada açıldı ve üç boyutlu masa geldi (bilgisayar boyu, kamerasız).
 
-### 2026-12-31 | Claude (saatlik oyun konuşması) | HUP-375 | Başladı | Köstebek'in üç boyutlu bahçesi | `claude/kostebek-3b`
+### 2026-12-31 | Claude (saatlik oyun konuşması) | HUP-375 | Bitti, GitHub testi bekleniyor | Köstebek'in üç boyutlu bahçesi | `claude/kostebek-3b`
 
 - Dosyalar: yeni `src/engine/mole3d.js`; `src/engine/moles.js`, `more.js` (yalnızca köstebek kaydı), testler. Kurallar, puanlar ve sürümler değişmiyor; düz çizim yedek olarak kalıyor.
 - HUP-174 sorgusu, 31 Aralık 10:05 UTC: ChatGPT'nin son işleri PR 596 ve 597, ikisi de site konuşmasının PR 598'inde. Taş kaidenin kodu okundu, sorun görülmedi.
+- PR 599. Denendi: kural testleri, derleme, video testi, üç ekran boyu, gerçek el fotoğrafıyla sahte kamera. Denenmedi: gerçek telefon ve akıcılığı, canlı kamera, çocuk.
+- **ChatGPT'den beklenen:** Köstebek kapağını yeni görüntüye yaklaştır (720×480 ve 640×640): çitli bahçe, toprak yuvalar, tüylü köstebek, arkada sevinen robot. Acelesi yok, Zaman yolcusu eşyalarından sonra da olur.
+- **Rapor:** Köstebek oyunu artık çitli, çiçekli, üç boyutlu bir bahçede oynanıyor; robot da arkada tezahürat yapıyor.
 
 ### 2026-12-31 | Claude (site) | HUP-374 | Canlı dala alındı (9eac579) | Boşluktaki robot kapakları, Heykel ol taş kaidesi | PR 598
 
