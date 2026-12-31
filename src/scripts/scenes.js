@@ -109,6 +109,7 @@ export const scenes = {
   bee: ['#ffe89a','#c98a08','yaban-ari'],
   octopus: ['#f2a58c','#7a2a3a','yaban-ahtapot'],
   snake: ['#2fa58c','#17456f','robot-tamam robot-sevinc'],
+  beacon: ['#1f9bd0','#1b5f9a','fener-adasi robot-merhaba robot-sevinc'],
   voxel: ['#4a9af0','#e2553f','blok-dunyasi robot-merhaba'],
   halo: ['#1f3a7a','#1d5a48','isik-cemberi robot-merhaba'],
   sprinkler: ['#35b8d8','#e6c07c','kule-bekcisi robot-merhaba pil'],
@@ -725,6 +726,13 @@ export function paint(ctx, id, time, target) {
       if(t<meet){ const [a,b]=p(k); drawMini(x,a,b-Math.abs(Math.sin(time*4))*2,5.4,MINIS[7],{t:time,wave:true}); }
       x.beginPath(); for(let i=0;i<=n*4;i++){ const [a,b]=p(u0-i*.075); i?x.lineTo(a,b):x.moveTo(a,b); } x.lineJoin='round'; x.strokeStyle='#1c1430'; x.lineWidth=3.4; x.stroke(); x.strokeStyle='#5ff4ff'; x.lineWidth=1.5; x.stroke();
       for(let i=n;i>0;i--){ const [a,b]=p(u0-i*.3); drawMini(x,a,b,4.8,MINIS[i===5?7:i-1],{t:time+i}); } { const [a,b]=p(u0); draw(t>meet&&t<meet+1?'robot-sevinc':'robot-tamam',a,b-3,23); } break;
+    }
+    case 'beacon': {
+      // Robot anahtarı alır, kapı açılır, fener yanıp döner.
+      const g=x.createLinearGradient(0,0,0,100); g.addColorStop(0,'#123a78'); g.addColorStop(1,'#1f9bd0'); x.fillStyle=g; x.fillRect(0,0,100,100); const u=(time*.22)%1, lit=u>.62; x.fillStyle='#f2d999'; x.beginPath(); x.ellipse(50,86,58,24,0,0,7); x.fill(); x.fillStyle='#6cc04a'; x.beginPath(); x.ellipse(50,86,51,19,0,0,7); x.fill(); x.strokeStyle='rgba(255,255,255,.7)'; x.lineWidth=1.4; for(let i=0;i<3;i++){ const y=48+i*6; x.beginPath(); for(let a=0;a<=100;a+=5) x.lineTo(a,y+Math.sin(a*.2+time*2+i)*1.2); x.stroke(); }
+      if(lit){ x.save(); x.translate(74,26); for(const s of [0,Math.PI]){ x.rotate(s+Math.sin(time*1.6)*.35); const b=x.createRadialGradient(0,0,2,0,0,80); b.addColorStop(0,'rgba(255,232,140,.95)'); b.addColorStop(1,'rgba(255,232,140,0)'); x.fillStyle=b; x.beginPath(); x.moveTo(0,0); x.lineTo(-85,-20); x.lineTo(-85,20); x.fill(); } x.restore(); }
+      const q=(c,...p)=>{ x.fillStyle=c; x.beginPath(); for(const [a,b] of p) x.lineTo(a,b); x.fill(); }; q('#fbfaf5',[68,32],[80,32],[84,78],[64,78]); q('#e2463c',[67,42],[81,42],[82,53],[66,53]); q('#e2463c',[65.2,64],[82.8,64],[84,78],[64,78]); x.fillStyle=lit?'#ffe14a':'#6d7fa8'; x.fillRect(69.5,21,9,10); x.fillStyle='#38415f'; x.fillRect(65,30,18,2.6); q('#e2463c',[66,21],[82,21],[74,11]);
+      const X=14+Math.min(1,u/.62)*38, has=u>.28; x.save(); x.translate(has?X+4:31,has?40:66+Math.sin(time*4)*2); x.rotate(-.7); x.strokeStyle='#ffc02e'; x.lineWidth=3; x.lineCap='round'; x.beginPath(); x.arc(-4,0,3.2,0,7); x.moveTo(-.6,0); x.lineTo(8,0); x.moveTo(5,0); x.lineTo(5,3); x.moveTo(8,0); x.lineTo(8,3.4); if(!lit) x.stroke(); x.restore(); draw(lit?'robot-sevinc':'robot-merhaba',X,68-Math.abs(Math.sin(time*(lit?7:9)))*(lit?6:2),34,Math.sin(time*5)*.05); break;
     }
     case 'voxel': {
       // Adada küpler sırayla düşüp ev olur, robot yanında zıplar.
