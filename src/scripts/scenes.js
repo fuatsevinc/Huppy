@@ -36,6 +36,7 @@ import { drawHog, drawNum, drawPile } from '../engine/hogs.js';
 import { drawLantern, drawLetter } from '../engine/lantern.js';
 import { drawPeg, drawYarn } from '../engine/yarn.js';
 import { drawPanes, split } from '../engine/panes.js';
+import { drawFig } from '../engine/iq-cizim.js';
 import { cut as cutPuzzle, drawJig, scene as meadow } from '../engine/jigsaw.js';
 let puzzle3 = null;
 import { drawTruck } from '../engine/depot.js';
@@ -82,6 +83,7 @@ export const scenes = {
   cubes: ['#4f9fdc','#173a78','robot-tamam robot-sevinc'],
   harvest: ['#f0a63c','#7c3a1a','elma limon üzüm karpuz hasat robot-sevinc robot-merhaba'],
   four: ['#6fb6e8','#2f7a45','robot-sevinc robot-merhaba'],
+  iq: ['#9a7bf0','#3a2a96','robot-dusun robot-sevinc'],
   panes: ['#8fd3ff','#2f5fae','robot-sevinc robot-merhaba'],
   jigsaw: ['#8fe0e6','#1f7f8e','robot-sevinc robot-merhaba'],
   yarn: ['#ffb7cf','#a03468','robot-sevinc robot-merhaba'],
@@ -635,6 +637,11 @@ export function paint(ctx, id, time, target) {
       const c=time%6, turn=Math.sin(time*1.05), glide=c>2.2, w=Math.sin(time*8), key=glide?'kanat-duz':w>.45?'kanat-ust':w<-.45?'kanat-alt':'kanat-duz', fall=glide?Math.sin((c-2.2)/3.8*Math.PI):0;
       x.save(); x.translate(50-turn*7,30-fall*5); x.rotate(-turn*.12); const s=132+fall*16; x.drawImage(sprite('kus-vadi'),-s/2,-s*.42,s,s); x.restore();
       draw(key,50+turn*13,38+fall*4-(glide?0:w*2),64+fall*6,turn*.34); break;
+    }
+    case 'iq': {
+      // Örüntü tamamlanır: robot düşünür, doğru kart soru işaretinin yerine geçer.
+      const t=time%4.4, ok=t>2.2, card=(X,Y,s,c)=>{ x.fillStyle='#fffdf6'; x.beginPath(); x.roundRect(X-s/2,Y-s/2,s,s,s*.14); x.fill(); x.lineWidth=1.4; x.strokeStyle=c; x.stroke(); }, F=(s,c)=>({k:'shape',s,c}), row=[F('yildiz',1),F('daire',0),F('yildiz',1),ok?F('daire',0):{k:'ask'}];
+      row.forEach((f,i)=>{ card(16+i*22.6,19,20,'#8a5a2a'); drawFig(x,f,16+i*22.6,19,18*(ok&&i===3?1+.12*Math.max(0,Math.sin((t-2.2)*7))*Math.exp(2.2-t):1)); }); [F('ucgen',2),F('daire',0)].forEach((f,i)=>{ const hit=ok&&i; card(57+i*25,50,22,hit?'#1fae54':'#8a5a2a'); drawFig(x,f,57+i*25,50,19); }); draw(ok?'robot-sevinc':'robot-dusun',25,58-(ok?Math.abs(Math.sin(t*6))*3:0),42); break;
     }
     case 'panes': {
       // Sayılar sırayla bulunur, camlar renklenir, sonunda balık görünür.
