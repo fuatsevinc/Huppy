@@ -2,7 +2,7 @@
 // Bağlantı ancak oyuncu çevrimiçi sürümü seçip oyuna başlayınca kurulur, oyundan çıkınca kapanır.
 import { counts } from '../scripts/sayac.js';
 import { SEATS, TICK } from './field.js';
-import { call, say } from './wire.js';
+import { call, say, wear } from './wire.js';
 import { WORLDS } from './worlds.js';
 
 export const PATH = '/api/alan', WAIT = 5000;
@@ -18,21 +18,23 @@ export const meet = { at: invite(globalThis.location?.search || '') || table(glo
 const RETRY = 8000;
 
 export class Link {
-  constructor(hear, url = address(), world = WORLDS.snake) { this.world = world; this.hear = hear; this.url = url && typeof WebSocket === 'function' ? url : ''; this.online = false; this.ready = false; this.fast = false; this.room = 0; this.name = ''; this.tried = 0; this.sent = 0; this.was = undefined; this.shut = false; if (this.url) this.dial(); else this.home(); }
+  constructor(hear, url = address(), world = WORLDS.snake) { this.world = world; this.hear = hear; this.url = url && typeof WebSocket === 'function' ? url : ''; this.online = false; this.ready = false; this.fast = false; this.room = 0; this.name = ''; this.look = ''; this.dress = false; this.tried = 0; this.sent = 0; this.was = undefined; this.shut = false; if (this.url) this.dial(); else this.home(); }
   dial() {
     const m = meet.at, w = this.world, q = [w.query && 'alan=' + w.query, m && `oda=${m.room}${m.seat == null ? '' : `&yan=${m.seat}`}`].filter(Boolean).join('&'); let ws, open = false, rules = null; try { ws = this.ws = new WebSocket(this.url + (q && '?' + q)); } catch { if (!this.field) this.home(); return; } ws.binaryType = 'arraybuffer';
     const lost = () => { clearTimeout(this.wait); if (this.ws !== ws) return; this.ws = null; this.online = false; if (!this.shut && !this.field) this.home(this.keep?.()); };
     this.wait = setTimeout(() => { if (!open) { lost(); ws.close(); } }, WAIT); ws.onclose = ws.onerror = lost;
     ws.onmessage = e => {
-      if (this.ws !== ws) return; let m = null; try { m = w.unpack(new Uint8Array(e.data)); } catch (x) { console.warn(x); } if (!m) return; if (m.kind === 'rules') { rules = m; return; }
+      if (this.ws !== ws) return; let m = null; try { m = w.unpack(new Uint8Array(e.data)); } catch (x) { console.warn(x); } if (!m) return; if (m.kind === 'rules') { rules = m; rules.wear = new Uint8Array(e.data)[3] > 0; return; }
       if (m.kind === 'hello' && w.kind > 1 && rules?.v !== w.kind) { lost(); ws.close(); return; }
-      if (m.kind === 'hello') { open = this.ready = this.online = true; clearTimeout(this.wait); this.field = null; this.fast = !!rules?.turbo; this.room = rules?.room || 0; this.id = m.id; this.was = undefined; if (meet.at && this.room) meet.at.room = this.room; if (this.fast && this.name) ws.send(call(this.name)); } this.hear(m);
+      if (m.kind === 'hello') { open = this.ready = this.online = true; clearTimeout(this.wait); this.field = null; this.fast = !!rules?.turbo; this.room = rules?.room || 0; this.id = m.id; this.was = undefined; if (meet.at && this.room) meet.at.room = this.room; if (this.fast && this.name) ws.send(call(this.name)); this.dress = !!rules?.wear; if (this.dress && this.look) ws.send(wear(this.look)); } this.hear(m);
     };
   }
   // Cihazdaki alan. from: bağlantı koptuysa oyuncunun kaldığı yer ve konvoyu.
   home(from) { const w = this.world; this.field = w.make(Math.random() * 1e9 | 0); this.me = this.field.join(from).id; this.late = 0; this.ready = true; this.online = false; this.fast = true; this.room = 0; this.hear(w.unpack(w.hello(this.field, this.me))); this.hear(w.unpack(w.pack(this.field)(this.me))); }
   // Öbür oyunculara görünecek ad; boşsa görünmez.
   call(name) { if (name === this.name) return; this.name = name; if (this.online && this.fast && this.ws?.readyState === 1) this.ws.send(call(name)); }
+  // Oyuncunun robot tasarımı; sunucu tasarımı bilmiyorsa gönderilmez.
+  wear(code) { if (code === this.look) return; this.look = code; if (this.online && this.dress && this.ws?.readyState === 1) this.ws.send(wear(code)); }
   // Paylaşılacak yer. Paylaşan da bu odaya bağlı kalır.
   spot() { if (!this.online || !this.room) return String(meet.at?.room || 1); meet.at = { room: this.room, seat: null }; return `${this.room}-${this.id}`; }
   // Her karede çağrılır: yönü bildirir (değişince en çok saniyede on, değişmese de saniyede bir), cihazdaki alanı yürütür.

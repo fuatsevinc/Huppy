@@ -68,5 +68,5 @@ Object.assign(Game.prototype, {
   burrowOver(x) {
     const A = this.arena_, M = A.me; if (!M || this.caught_) return; const P = this.snakePlace(), others = this.arenaOthers(A).filter(p => !p.down); x.save(); this.arenaTags(x, M.state === 'yuru' ? [...others, M] : others, P); if (this.kol && A.dir != null && A.hurt == null) this.arenaArrow(x, A, P); this.arenaBoard(x, A, P); if (this.touch) this.arenaButton(x, A); const s = this.burrowWord(); if (s) boardText(x, s, P.text, A.hurt != null ? '#ffd0d6' : '#fff'); x.restore();
   },
-  burrowWord() { const A = this.arena_, w = T.burrow, a = T.arena; if (A.hurt != null) return this.lives > 0 ? w.hit : w.last; if (A.dir == null) return this.kol ? a.goStick : this.touch ? a.goTouch : a.goHand; if (A.t < 9) return w.eat; if (A.t < 17) return w.care; if (A.t < 40 && !A.boosted && A.link.fast) return this.touch ? w.boost : w.fist; return A.first ? w.first : ''; },
+  burrowWord() { const A = this.arena_, w = T.burrow, a = T.arena; if (A.hurt != null) return this.lives > 0 ? w.hit : w.last; if (A.dir == null) return this.wait > 0 ? '' : this.kol ? a.goStick : this.touch ? a.goTouch : a.goHand; if (A.t < 9) return w.eat; if (A.t < 17) return w.care; if (A.t < 40 && !A.boosted && A.link.fast) return this.touch ? w.boost : w.fist; return A.first ? w.first : ''; },
 });

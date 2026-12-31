@@ -6,6 +6,7 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { image } from './runner3d.js';
 import { Coast } from './dash3d.js';
+import { GUESTS, Guests, thin, wearAs } from './konuk3d.js';
 import { Maskot, POSES, TALL, stride as pace } from './maskot3d.js';
 import { EDGE, LOOP, OPEN, PITCH, SLOT } from '../net/lap.js';
 import { DISC, END, FIST, FOES, GAP, HALF, KINDS, MOB, POLES, RAFT, arm, ball, fist, gap, post, raft } from './park.js';
@@ -15,13 +16,6 @@ const LIST = [...[0, 1].map(i => ['palmiye-' + i, 'sahil/palmiye-' + i]), ...[0,
 const RIVAL = ['#ff4b4b', '#ffae1f', '#4a7dff', '#a55bff', '#ff6fb1', '#3fbf5a', '#ff7a2e', '#5cc9ff', '#e8d23a'];
 const FLOORS = ['#ffd65c', '#8fe0ff', '#c3a6ff', '#a5ecc0'];
 export async function open(root) { const pics = await Promise.all(LIST.map(([, f]) => image(`${root}${f}.webp?v=1`))); return new Park(Object.fromEntries(LIST.map(([n], i) => [n, pics[i]]))); }
-
-// Aynı küçük küpün içine ve aynı renge düşen noktaları birleştirir: kalabalıkta küçük görünen robotlar telefonu yormasın.
-function thin(g, cell) {
-  const P = g.attributes.position.array, N = g.attributes.normal.array, C = g.attributes.color.array, at = new Map(), p = [], n = [], c = [], k = [], ix = []; for (let i = 0; i < P.length; i += 3) { const key = [P[i], P[i + 1], P[i + 2]].map(v => Math.round(v / cell)).join() + '|' + C[i].toFixed(2) + C[i + 1].toFixed(2) + C[i + 2].toFixed(2); let j = at.get(key); if (j === undefined) { at.set(key, j = k.length); k.push(0); p.push(0, 0, 0); n.push(0, 0, 0); c.push(C[i], C[i + 1], C[i + 2]); } k[j]++; for (let q = 0; q < 3; q++) { p[j * 3 + q] += P[i + q]; n[j * 3 + q] += N[i + q]; } ix.push(j); }
-  k.forEach((v, j) => { const l = Math.hypot(n[j * 3], n[j * 3 + 1], n[j * 3 + 2]) || 1; for (let q = 0; q < 3; q++) { p[j * 3 + q] /= v; n[j * 3 + q] /= l; } }); const I = []; for (let i = 0; i < ix.length; i += 3) { const [a, b, d] = [ix[i], ix[i + 1], ix[i + 2]]; if (a !== b && b !== d && a !== d) I.push(a, b, d); }
-  const o = new BufferGeometry(); o.setAttribute('position', new BufferAttribute(new Float32Array(p), 3)); o.setAttribute('normal', new BufferAttribute(new Float32Array(n), 3)); o.setAttribute('color', new BufferAttribute(new Float32Array(c), 3)); o.setIndex(I); return o;
-}
 
 export class Park extends Coast {
   build() {
@@ -97,7 +91,7 @@ export class Park extends Coast {
   }
   gait(b, t, done) { if (b.wet || b.y > .4) return POSES.zipla; if (b.down > 0) return POSES.sendele; const v = Math.hypot(b.vx, b.vn); if (v > .8) return pace(b.step * 1.75, .45 + .09 * v); if (done) return POSES.sevin; const q = structuredClone(POSES.dur); q.y += .05 * Math.sin(t * 2.6 + b.x); q.lean = 3; return q; }
   others(Q, h, t, e) {
-    const P = this.puppet, R = P.root; for (const q of this.team) q.o.count = Q.foes.length; Q.foes.forEach((b, i) => { if (b.gone) { R.scale.setScalar(1e-4); R.position.set(b.x, -9, -b.n); R.updateMatrixWorld(true); for (const q of this.team) q.o.setMatrixAt(i, q.j.matrixWorld); this.gaits[i] = null; return; } if (b.id != null && this.dyes?.[i] !== b.id) { (this.dyes ||= [])[i] = b.id; for (const q of this.team) { q.o.setColorAt(i, new Color(RIVAL[b.id % 9]).lerp(new Color(1, 1, 1), q.tint ? 0 : .52)); q.o.instanceColor.needsUpdate = true; } } P.pose = this.gaits[i]; P.move(this.gait(b, t, b.done), P.pose ? e(18) : 1); this.gaits[i] = P.pose; const v = Math.hypot(b.vx, b.vn), to = b.done && v < .8 ? 0 : v > .8 && b.down <= 0 ? Math.PI - Math.atan2(b.vx, b.vn) : b.face3 ?? Math.PI; b.face3 ??= Math.PI; b.face3 += Math.atan2(Math.sin(to - b.face3), Math.cos(to - b.face3)) * e(10); const hop = b.done && v < .8 ? Math.abs(Math.sin(t * 6 + i)) * .3 : 0; R.position.set(b.x, b.y + hop, -b.n); R.rotation.set(b.down > 0 ? -.9 * Math.sin(clamp(b.down / .85, 0, 1) * Math.PI) : 0, b.face3, 0); const S3 = this.stage3; R.scale.setScalar(S3 && Math.hypot(b.x - S3.x, b.n - S3.n) < 4 ? 1e-4 : MAN * .94 / TALL); R.updateMatrixWorld(true); for (const q of this.team) q.o.setMatrixAt(i, q.j.matrixWorld); if (b.wet && !b.wave) this.splash(b); b.wave = b.wet > 0; }); for (const q of this.team) q.o.instanceMatrix.needsUpdate = true;
+    const P = this.puppet, R = P.root, own = Q.vast ? (this.guests ||= new Guests(this.s, true)).pick(Q.foes.filter(b => !b.gone && b.look).map(b => ({ id: b.id, look: b.look, d: Math.hypot(b.x - Q.me.x, b.n - Q.me.n) })), h, this.scale < .75 ? 2 : GUESTS) : null; for (const q of this.team) q.o.count = Q.foes.length; Q.foes.forEach((b, i) => { if (b.gone) { R.scale.setScalar(1e-4); R.position.set(b.x, -9, -b.n); R.updateMatrixWorld(true); for (const q of this.team) q.o.setMatrixAt(i, q.j.matrixWorld); this.gaits[i] = null; return; } if (b.id != null && this.dyes?.[i] !== b.id) { (this.dyes ||= [])[i] = b.id; for (const q of this.team) { q.o.setColorAt(i, new Color(RIVAL[b.id % 9]).lerp(new Color(1, 1, 1), q.tint ? 0 : .52)); q.o.instanceColor.needsUpdate = true; } } P.pose = this.gaits[i]; P.move(this.gait(b, t, b.done), P.pose ? e(18) : 1); this.gaits[i] = P.pose; const v = Math.hypot(b.vx, b.vn), to = b.done && v < .8 ? 0 : v > .8 && b.down <= 0 ? Math.PI - Math.atan2(b.vx, b.vn) : b.face3 ?? Math.PI; b.face3 ??= Math.PI; b.face3 += Math.atan2(Math.sin(to - b.face3), Math.cos(to - b.face3)) * e(10); const hop = b.done && v < .8 ? Math.abs(Math.sin(t * 6 + i)) * .3 : 0; R.position.set(b.x, b.y + hop, -b.n); R.rotation.set(b.down > 0 ? -.9 * Math.sin(clamp(b.down / .85, 0, 1) * Math.PI) : 0, b.face3, 0); const S3 = this.stage3; R.scale.setScalar(S3 && Math.hypot(b.x - S3.x, b.n - S3.n) < 4 ? 1e-4 : MAN * .94 / TALL); if (own?.has(b.id)) wearAs(own.get(b.id), P); R.updateMatrixWorld(true); for (const q of this.team) q.o.setMatrixAt(i, q.j.matrixWorld); if (b.wet && !b.wave) this.splash(b); b.wave = b.wet > 0; }); for (const q of this.team) q.o.instanceMatrix.needsUpdate = true;
   }
   splash(b) { for (let j = 0; j < 3; j++) this.puff(b.x + (j - 1) * .4, SEA + 3.5, -b.n, 12, 2.6, .3); }
   hero(Q, h, t, e, end) {

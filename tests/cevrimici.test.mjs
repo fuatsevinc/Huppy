@@ -5,7 +5,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { BURN, cars, D, Field, FULL, PLACES, SEATS, SIZE, speed, TICK, walk } from '../src/net/field.js';
-import { call, called, hear, hello, names, pack, rules, say, unpack } from '../src/net/wire.js';
+import { call, called, hear, hello, looks, names, pack, rules, say, unpack, wear, worn } from '../src/net/wire.js';
 import { invite, Link, meet } from '../src/net/link.js';
 import { decent } from '../cevrimici/suzgec.js';
 import { Oda } from '../cevrimici/oda.js';
@@ -70,6 +70,14 @@ test('oda: ad süzülüp herkese gider, çıkınca silinir; bozuk ileti göndere
 });
 test('çevrimiçi alan: sessiz kalan durur, uzun süre sessiz kalan odadan çıkarılır', () => {
   const F = new Field(7919, false), p = F.join(); F.steer(p.id, 0); run(F, 5); assert.equal(p.aim, null); assert.deepEqual(F.lost(), []); run(F, 45); assert.deepEqual(F.lost(), [p.id]); F.steer(p.id, NaN); assert.equal(p.want, null);
+});
+test('robot tasarımı: geçerli kod odaya yayılır, bozuk kod boş sayılır, çıkınca silinir; eski sunucuya gitmez', () => {
+  assert.equal(worn(wear('012b81')), '012b81'); assert.equal(worn(wear('')), ''); assert.equal(worn(wear('zzzzzz')), ''); assert.equal(worn(new Uint8Array([5, 1])), null); assert.equal(worn(say(1)), null); assert.deepEqual([...unpack(looks(new Map([[7, '012b81']]))).looks], [[7, '012b81']]);
+  class Sock { constructor() { this.on = {}; this.out = []; } accept() {} addEventListener(k, f) { this.on[k] = f; } send(b) { this.out.push(b[0] === 3 ? { wear: b[3] } : unpack(new Uint8Array(b))); } close() { this.shut = true; } say(b) { this.on.message({ data: b.slice().buffer }); } }
+  const R = globalThis.Response, made = []; globalThis.WebSocketPair = class { constructor() { this[0] = {}; this[1] = new Sock(); made.push(this[1]); } }; globalThis.Response = class { constructor(b, o) { Object.assign(this, o); } }; const o = new Oda(), join = () => o.fetch({ url: 'https://oda/?no=1&yan=' }), last = s => [...s.out.filter(m => m.looks).at(-1).looks.values()]; try {
+    join(); join(); const [a, b] = made; assert.equal(a.out[0].wear, 1); a.say(wear('012b81')); assert.deepEqual(last(b), ['012b81']); join(); assert.deepEqual(last(made[2]), ['012b81']); a.on.close(); assert.deepEqual(last(b), []); for (let i = 0; i < 8; i++) b.say(wear('012b81')); assert.ok(b.shut, 'tasarım değiştirme sınırı');
+  } finally { clearInterval(o.clock); globalThis.Response = R; delete globalThis.WebSocketPair; }
+  return faked(() => { const F = new Field(7919), p = F.join(), go = b => { const L = new Link(() => {}, 'ws://deneme'), w = Fake.all.at(-1); L.wear('012b81'); w.readyState = 1; w.onmessage({ data: new Uint8Array(b).buffer }); w.open(F, p.id); L.close(); return w.sent.map(worn).filter(Boolean); }; assert.deepEqual(go([3, 1, 2]), []); assert.deepEqual(go([3, 1, 2, 1]), ['012b81']); });
 });
 test('çevrimiçi iletiler: oyuncudan yön, turbo ve izinli ad gider, bozuk ileti sayılmaz', () => {
   for (const a of [-3.1, -1, 0, .5, 3.1]) { const b = say(a); assert.equal(b.length, 3); assert.ok(Math.abs(hear(b).a - a) < .001); } assert.deepEqual([...say(null)], [2]); assert.deepEqual(hear(say(null)), { a: null, turbo: false }); assert.equal(hear(say(1, true)).turbo, true); assert.equal(hear(say(1)).turbo, false);
