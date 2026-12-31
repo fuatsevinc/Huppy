@@ -1,5 +1,5 @@
 // Zaman yolcusu: zaman makinesi bir çağa gider, o çağa ait olmayan nesne yakalanıp geri gönderilir.
-import { GAMES, Game, SPRITES, sticker } from './games.js';
+import { GAMES, Game, SPRITES, hasSprite, sticker } from './games.js';
 import { T } from '../i18n/oyun.js';
 const TAU = Math.PI * 2, INK = '#1c1430', FONT = 'Rubik,system-ui,sans-serif', clamp = (v, a, b) => Math.min(b, Math.max(a, v)), mix = (a, b, f) => a + (b - a) * f, pickOne = a => a[Math.floor(Math.random() * a.length)], mixed = a => a.map(v => [Math.random(), v]).sort((p, q) => p[0] - q[0]).map(p => p[1]);
 // Çağlar eskiden yeniye. Sırası dil dosyalarındaki timetripEras ile aynıdır. year: o çağın yılı (eksi: milattan önce).
@@ -54,6 +54,20 @@ const DRAW = {
   laptop() { box(-32, -34, 64, 48, '#3b4358', 5); box(-26, -28, 52, 36, '#6fd3f7', 2, 2.5); line([[-18, -16], [2, -16]], '#fff', 4); line([[-18, -6], [14, -6]], '#fff', 4); poly([[-32, 16], [32, 16], [46, 34], [-46, 34]], '#c9cfe6'); line([[-26, 22], [26, 22]], '#6a7190', 4); line([[-10, 29], [10, 29]], '#6a7190', 4); },
 };
 export const DRAWN = new Set(Object.keys(DRAW));
+// Yalnızca ekrandaki eşyaları indir. Resim gelene kadar veya yüklenemezse
+// eski çizimi göster. Vitrin ve kapak üreticisi drawThing kullanmayı sürdürür.
+function drawGameThing(ctx, id, x, y, size) {
+  if (DRAW[id]) {
+    const key = 'zaman/' + id;
+    const image = sticker(key);
+    if (hasSprite(key)) {
+      ctx.drawImage(image, x - size * .58, y - size * .58, size * 1.16, size * 1.16);
+      return;
+    }
+  }
+  drawThing(ctx, id, x, y, size);
+}
+
 export function drawThing(ctx, id, X, Y, s, spr = sticker) { if (!DRAW[id]) { const im = spr(id); if (im) ctx.drawImage(im, X - s * .52, Y - s * .52, s * 1.04, s * 1.04); return; } c = ctx; c.save(); c.translate(X, Y); c.scale(s / 100, s / 100); c.lineCap = c.lineJoin = 'round'; DRAW[id](); c.restore(); }
 // Zaman kapısı: dönen sarmal ve saat.
 export function drawGate(x, X, Y, s, t, fast = 0) {
@@ -91,8 +105,8 @@ Object.assign(Game.prototype, {
     const txt = (v, X, Y, z, f, max, l = .22) => { x.font = `800 ${z}px ${FONT}`; const m = x.measureText(v).width || 1; if (m > max) x.font = `800 ${z * max / m}px ${FONT}`; x.textAlign = 'center'; x.textBaseline = 'middle'; if (l) { x.strokeStyle = INK; x.lineWidth = z * l; x.strokeText(v, X, Y); } x.fillStyle = f; x.fillText(v, X, Y); };
     x.save(); x.lineCap = x.lineJoin = 'round'; if (!this.view?.fon) { x.save(); x.globalAlpha *= cam ? .38 : 1; const g = x.createLinearGradient(0, 0, 0, H * .8); g.addColorStop(0, E.sky[0]); g.addColorStop(1, E.sky[1]); x.fillStyle = g; x.fillRect(0, 0, W, H); x.fillStyle = E.land; x.beginPath(); x.moveTo(0, H); for (let i = 0; i <= 20; i++) x.lineTo(W * i / 20, H * .78 + Math.sin(i * .8 + Q.e * 2) * H * .022); x.lineTo(W, H); x.closePath(); x.fill(); x.restore(); } this.handsBehind?.(x);
     const G = P.gate; drawGate(x, G.x, G.y, G.s, t, Q.fly ? 1 : 0); if (W > H) { const z = G.s * .62; x.drawImage(sticker(won ? 'robot-sevinc' : 'robot-merhaba'), G.x - z / 2, G.y - z / 2 + Math.sin(t * 2.5) * z * .04, z, z); }
-    P.cells.forEach((p, i) => { if (Q.got.includes(i)) return; const id = Q.items[i], bad = Q.bad === i && Q.no < .5 ? Math.sin(Q.no * 45) * p.s * .04 : 0, glow = hint && Q.odd.includes(id), held = Q.hold[i] || 0, k = clamp((Q.t - .45 - i * .07) * 4 + (won ? 9 : 0), 0, 1), X = p.x + bad, Y = p.y + Math.sin(t * 1.7 + i * 1.9) * p.s * .015; if (!k) return; x.beginPath(); x.arc(X, Y, p.s * .5 * k, 0, TAU); x.fillStyle = glow ? '#ffe14dc0' : Q.bad === i && Q.no < 1 ? '#ff8f9dc0' : '#ffffff8c'; x.fill(); x.strokeStyle = glow ? '#ffcb2e' : Q.bad === i && Q.no < 1 ? '#ff5a6e' : '#ffffffd0'; x.lineWidth = p.s * .025; x.stroke(); drawThing(x, id, X, Y, p.s * .76 * k); if (held) { x.beginPath(); x.arc(X, Y, p.s * .48, -TAU / 4, -TAU / 4 + TAU * held); for (const [f, w] of [[INK, .08], ['#ffcb2e', .05]]) { x.strokeStyle = f; x.lineWidth = p.s * w; x.stroke(); } } });
-    if (Q.fly) { const f = Q.fly, k = clamp(f.t / .8, 0, 1), e = k * k, a = (1 - k) * Math.sin(k * 9) * f.s * .3; x.save(); x.translate(mix(f.x, G.x, e), mix(f.y, G.y, e) + a); x.rotate(k * 6); drawThing(x, f.id, 0, 0, f.s * .76 * (1 - e * .85)); x.restore(); }
+    P.cells.forEach((p, i) => { if (Q.got.includes(i)) return; const id = Q.items[i], bad = Q.bad === i && Q.no < .5 ? Math.sin(Q.no * 45) * p.s * .04 : 0, glow = hint && Q.odd.includes(id), held = Q.hold[i] || 0, k = clamp((Q.t - .45 - i * .07) * 4 + (won ? 9 : 0), 0, 1), X = p.x + bad, Y = p.y + Math.sin(t * 1.7 + i * 1.9) * p.s * .015; if (!k) return; x.beginPath(); x.arc(X, Y, p.s * .5 * k, 0, TAU); x.fillStyle = glow ? '#ffe14dc0' : Q.bad === i && Q.no < 1 ? '#ff8f9dc0' : '#ffffff8c'; x.fill(); x.strokeStyle = glow ? '#ffcb2e' : Q.bad === i && Q.no < 1 ? '#ff5a6e' : '#ffffffd0'; x.lineWidth = p.s * .025; x.stroke(); drawGameThing(x, id, X, Y, p.s * .76 * k); if (held) { x.beginPath(); x.arc(X, Y, p.s * .48, -TAU / 4, -TAU / 4 + TAU * held); for (const [f, w] of [[INK, .08], ['#ffcb2e', .05]]) { x.strokeStyle = f; x.lineWidth = p.s * w; x.stroke(); } } });
+    if (Q.fly) { const f = Q.fly, k = clamp(f.t / .8, 0, 1), e = k * k, a = (1 - k) * Math.sin(k * 9) * f.s * .3; x.save(); x.translate(mix(f.x, G.x, e), mix(f.y, G.y, e) + a); x.rotate(k * 6); drawGameThing(x, f.id, 0, 0, f.s * .76 * (1 - e * .85)); x.restore(); }
     // Yeni çağa geçerken zaman kapısı ekranı kaplar.
     if (Q.t < .9 && !won) { const k = Q.t / .9, r = Math.hypot(W, H) * .62 * (1 - k); if (r > 2) { x.save(); x.beginPath(); x.arc(W / 2, H * .55, r, 0, TAU); x.clip(); drawGate(x, W / 2, H * .55, Math.max(W, H) * 1.5, t, 1); x.restore(); } }
     if (cam && Q.at && !won) for (const [f, w] of [[INK, .014], ['#ffcb2e', .008]]) { x.beginPath(); x.arc(Q.at.x, Q.at.y, U * .03, 0, TAU); x.strokeStyle = f; x.lineWidth = U * w; x.stroke(); }
