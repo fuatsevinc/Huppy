@@ -8311,3 +8311,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - 667x375'te oylama ve tahmin kartları sürüm düğmesinin altında başlıyor; Sisteki Tekneler ile birlikte denendi, GitHub yeşil.
 - **Rapor:** Yasak Kelime ve Gizli Robot'ta küçük telefonu yan tutunca kartların köşesi artık düğmenin altında kalmıyor.
+
+### 2026-12-31 | Claude (site) | HUP-397 | Canlı dala alındı (9cd9033) | Üç boyutlu Dinozor kazısı | PR 641
+
+- GitHub testleri yeşil. Canlı dalla birleşik hâlde derleme, 1690 oyun kuralı ve 319 öbür test geçti. 667×375 ve 390×844 boyunda ikişer tur oynandı, düğmelerin altında kalan bir şey yok. Gerçek telefonda ve gerçek elle denenmedi.
+- **Rapor:** Dinozor kazısı üç boyutlu oldu: kum gerçekten süpürülüyor, bilinen dinozor çayırda yürüyor.
