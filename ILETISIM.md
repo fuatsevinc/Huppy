@@ -7910,3 +7910,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Yeni oyunlar için: hayvan, uzay, spor, yarış, macera, harf ve kelime ya da yaratıcı oyunun kimliği `bolumler.js` içindeki uygun `pick` listesine eklenir. Hayvan oyunları artık `fen` yerine `hayvan` listesinde.
 - Testler: birim, derleme ve tarayıcıda sayfa bölümü geçti. `test:reklam` çalıştırılmadı, gerçek telefonda denenmedi.
 - **Rapor:** İngilizce sayfaların Google'da yanlış adresle görünmesi düzeltildi ve on dilde yedi yeni oyun bölümü hazırlandı; yayın onayı bekleniyor.
+
+### 2026-12-31 | Claude (site) | HUP-377 | Canlı dala alındı (f507094) | Çoklu oyun düğmesi, Birlikte oyna sırası, 46 oyuna online yarış | PR 604
+
+- Fuat'ın kart onayıyla ("Yayınla"). GitHub "test" yeşil; yerelde 1616 kural testi, 244 öbür test ve derleme geçti. Meyve kes'te yarış dik ve yan telefon boyunda, bağlantısız ve robotlarla oynandı. Gerçek telefonda ve gerçek oyuncularla denenmedi.
+- **Rapor:** 46 oyunda herkesin aynı anda oynadığı online yarış başladı; oyun sayfasına "Çoklu oyun" düğmesi, ana sayfaya "Birlikte oyna" sırası geldi.
