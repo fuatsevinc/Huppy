@@ -53,7 +53,7 @@ export class Strand extends Coast {
     this.part('damla', 1100, t => t('#7fd6ff', new SphereGeometry(.06, 10, 8)), { transparent: true, opacity: .86, roughness: .05, emissive: '#2aa8ff', emissiveIntensity: .28, clearcoat: 1 }); this.part('kar', 500, t => t('#ffffff', new SphereGeometry(.07, 8, 6)), { transparent: true, opacity: .9, roughness: .8, emissive: '#bfe6ff', emissiveIntensity: .35 });
     // Zeplin: mor uzun balon, altında sepet, üstünde mor robot.
     this.part('zeplin', 3, t => { t('#8a4ff0', new SphereGeometry(.62, 36, 24).scale(1.55, 1, 1), 0, .2, 0, 0, 0, 0, '#5a2ab8'); for (const a of [-.55, 0, .55]) { const r = .63 * Math.sqrt(1 - (a / .97) ** 2); t('#ffc93e', new TorusGeometry(r, .03, 8, 40).rotateY(Math.PI / 2), a, .2, 0); } for (const a of [0, 1, 2, 3]) t('#ffc93e', new RoundedBoxGeometry(.34, .32, .05, 2, .02), -.98, .2 + Math.sin(a * TAU / 4) * .28, Math.cos(a * TAU / 4) * .28, -a * TAU / 4 + Math.PI / 2); t('#a5703c', new RoundedBoxGeometry(.62, .22, .36, 3, .06), 0, -.52, 0); }, { roughness: .2, clearcoat: 1 });
-    this.rogue3 = new Maskot(); this.rogue3.bot.M.teal.color.set('#8a3ff0'); this.rogue3.root.scale.setScalar(1.05 / HIGH); this.rogue3.face('kararli'); this.rogue3.root.visible = false; this.s.add(this.rogue3.root);
+    this.rogue3 = new Maskot(''); this.rogue3.bot.M.teal.color.set('#8a3ff0'); this.rogue3.root.scale.setScalar(1.05 / HIGH); this.rogue3.face('kararli'); this.rogue3.root.visible = false; this.s.add(this.rogue3.root);
   }
   // ---- fıskiyeler: taş kaide, gövde, dönen baş. Yüksek basamakta altın halka ve yıldız eklenir.
   jets3() {

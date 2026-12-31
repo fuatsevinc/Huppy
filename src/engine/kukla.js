@@ -10,7 +10,7 @@ const HANDS = { keeper: 'eldiven', fight: 'yumruk' };
 // a noktasından b noktasına uzanan parçanın yönü ve uzunluğu; parça resimde aşağı bakar.
 const turn = (a, b) => Math.atan2(b.y - a.y, b.x - a.x) - Math.PI / 2;
 export function drawKukla(x, p, S, { who = 'cocuk', face = 'bak', hands = 'el', tilt = 0, bob = 0 } = {}) {
-  const name = KUKLA[who]; if (!hasSprite(name)) return false; const img = sprite(name), { at, ppu } = SHEETS[who], k = S / 10 / ppu;
+  const name = KUKLA[who]; if (!hasSprite(name)) return false; const img = sprite(name), { ppu } = SHEETS[who], at = img.at || SHEETS[who].at, k = S / 10 / ppu;   // at: oyuncunun kendi robotunda parçaların yeri farklıdır
   // sx yana, sy uzunluğuna ölçek. Eksi sx parçayı aynalar.
   const part = (n, o, rot, sx = 1, sy = 1) => { const [a, b, w, h, u, v] = at[n]; x.save(); x.translate(o.x, o.y); x.rotate(rot); x.scale(sx * k, sy * k); x.drawImage(img, a, b, w, h, -u, -v, w, h); x.restore(); };
   // Uzuv eklemin altında uzar; omuz ve kalça yuvarlağı bozulmasın diye üstü hep aynı boydadır.
@@ -18,6 +18,7 @@ export function drawKukla(x, p, S, { who = 'cocuk', face = 'bak', hands = 'el', 
   const long = (n, o, rot, sx, sy) => { const [a, b, w, h, u, v] = at[n]; x.save(); x.translate(o.x, o.y); x.rotate(rot); x.scale(sx * k, sy * k); x.drawImage(img, a, b + v - 1, w, h - v + 1, -u, -1, w, h - v + 1); x.restore(); };
   const limb = (n, a, b, L, s) => { const r = turn(a, b); cap(n, a, r, s); long(n, a, r, s, Math.max(.35, Math.hypot(b.x - a.x, b.y - a.y) / (S * L))); };
   x.save(); x.imageSmoothingQuality = 'high'; const sh = mid(p[11], p[12]), hip = mid(p[23], p[24]), sides = [[1, 0], [-1, 1]];
+  if (at.sirt) part('sirt', sh, turn(sh, hip));
   for (const [s, o] of sides) { const a = p[27 + o], h = p[29 + o], t = p[31 + o], d = Math.sign(t.x - h.x) || s; limb('uyluk', p[23 + o], p[25 + o], .27, s); part('ayak', a, Math.max(-.7, Math.min(.7, Math.atan((t.y - h.y) / (Math.abs(t.x - h.x) || 1)))) * d, d); limb('baldir', p[25 + o], a, .28, s); }
   part('govde', sh, turn(sh, hip), 1, Math.hypot(hip.x - sh.x, hip.y - sh.y) / (S * .33));
   part(face, { x: p[0].x, y: p[0].y - bob * S }, turn(sh, hip) + tilt);

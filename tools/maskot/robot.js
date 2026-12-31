@@ -7,9 +7,10 @@ const RX = 1, RY = .83, RZ = .9;
 
 // ---- malzemeler
 const phys = o => new THREE.MeshPhysicalMaterial({ roughness: .28, clearcoat: 1, clearcoatRoughness: .06, ...o });
-export const mats = () => ({
-  white: phys({ color: '#fffafc' }), teal: phys({ color: '#0cb8ae', roughness: .2 }), dark: phys({ color: '#23233a', roughness: .35, metalness: .3 }), metal: phys({ color: '#6d6f92', roughness: .25, metalness: .8 }),
-  gold: phys({ color: '#ffb52b', roughness: .2, metalness: .75 }), glow: new THREE.MeshBasicMaterial({ color: '#5ff4ff', toneMapped: false }), orange: phys({ color: '#ff7a1f' }), red: phys({ color: '#e8203f' }), purple: phys({ color: '#7a2cf0' }), yellow: phys({ color: '#ffc91f' }), cloth: new THREE.MeshPhysicalMaterial({ color: '#d81f3c', roughness: .75, sheen: 1, sheenColor: new THREE.Color('#ff8a9a'), side: THREE.DoubleSide }), wood: phys({ color: '#d79a57', roughness: .5 }),
+// look: oyuncunun seçtiği renkler { white, teal, light }; verilmezse maskotun kendi renkleri.
+export const mats = (look = {}) => ({
+  white: phys({ color: look.white || '#fffafc' }), teal: phys({ color: look.teal || '#0cb8ae', roughness: .2 }), dark: phys({ color: '#23233a', roughness: .35, metalness: .3 }), metal: phys({ color: '#6d6f92', roughness: .25, metalness: .8 }),
+  gold: phys({ color: '#ffb52b', roughness: .2, metalness: .75 }), glow: new THREE.MeshBasicMaterial({ color: look.light || '#5ff4ff', toneMapped: false }), orange: phys({ color: '#ff7a1f' }), red: phys({ color: '#e8203f' }), purple: phys({ color: '#7a2cf0' }), yellow: phys({ color: '#ffc91f' }), cloth: new THREE.MeshPhysicalMaterial({ color: '#d81f3c', roughness: .75, sheen: 1, sheenColor: new THREE.Color('#ff8a9a'), side: THREE.DoubleSide }), wood: phys({ color: '#d79a57', roughness: .5 }),
 });
 
 // ---- geometri yardımcıları
@@ -37,9 +38,9 @@ export const FACES = {
   mutlu: { e: 'arc', m: 'smile' }, sevinc: { e: 'arc', m: 'big' }, bak: { e: 'oval', m: 'smile' }, gulumse: { e: 'oval', m: 'line' }, saskin: { e: 'big', m: 'o' }, dusun: { e: 'oval', m: 'side' }, uyku: { e: 'closed', m: 'tiny' }, goz: { e: 'wink', m: 'big' }, kararli: { e: 'brave', m: 'line' }, yildiz: { e: 'star', m: 'big' }, kalp: { e: 'heart', m: 'smile' }, uzgun: { e: 'sad', m: 'frown' }, islik: { e: 'arc', m: 'o' },
 };
 const FW = 1024, FH = 768, fxX = x => FW / 2 + x * 560, fxY = y => FH / 2 - (y + .1) * 560;
-export function drawFace(x, name, { look = [0, 0], blink = 0, talk = 0 } = {}) {
+export function drawFace(x, name, { look = [0, 0], blink = 0, talk = 0, ink: tone = '' } = {}) {
   const f = FACES[name]; x.setTransform(1, 0, 0, 1, 0, 0); x.fillStyle = '#05040f'; x.fillRect(0, 0, FW, FH); const g = x.createRadialGradient(FW / 2, FH * .62, 40, FW / 2, FH * .55, 560); g.addColorStop(0, '#121233'); g.addColorStop(1, '#04030c'); x.fillStyle = g; x.fillRect(0, 0, FW, FH);
-  const ink = (w, c = '#52f3ff') => { x.strokeStyle = x.fillStyle = c; x.lineWidth = w; x.lineCap = x.lineJoin = 'round'; x.shadowColor = '#12b9ff'; x.shadowBlur = 34; };
+  const ink = (w, c = tone || '#52f3ff') => { x.strokeStyle = x.fillStyle = c; x.lineWidth = w; x.lineCap = x.lineJoin = 'round'; x.shadowColor = tone || '#12b9ff'; x.shadowBlur = 34; };
   for (const s of [-1, 1]) {
     x.save(); x.translate(fxX(s * .37 + look[0] * .1), fxY(.02 + look[1] * .08)); ink(34); let e = f.e; if (e === 'wink') e = s > 0 ? 'closedUp' : 'oval'; const sq = 1 - blink * .92; if (e !== 'arc' && e !== 'closed' && e !== 'closedUp') x.scale(1, Math.max(.08, sq));
     x.beginPath();
@@ -77,17 +78,18 @@ export const pose = o => ({ ...REST, ...o });
 export function mix(a, b, t) { const m = (p, q) => Array.isArray(p) ? p.map((v, i) => lerp(v, q[i], t)) : typeof p === 'number' ? lerp(p, q, t) : t < .5 ? p : q; return Object.fromEntries(Object.keys(REST).map(k => [k, m(a[k], b[k])])); }
 
 export class Robot {
-  constructor() {
-    const M = this.M = mats(), root = this.root = new THREE.Group(), add = (p, geo, mat, x = 0, y = 0, z = 0) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); m.castShadow = m.receiveShadow = !(mat === M.glow); p.add(m); return m; }; this.add = add;
+  constructor(look = {}) {
+    this.light = look.light || ''; const LIT = look.light || CYAN, M = this.M = mats(look), root = this.root = new THREE.Group(), add = (p, geo, mat, x = 0, y = 0, z = 0) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); m.castShadow = m.receiveShadow = !(mat === M.glow); p.add(m); return m; }; this.add = add;
     // gövde
     const body = this.body = new THREE.Group(); root.add(body); body.scale.set(1.1, 1.06, 1);
     const prof = [[.001, -1.0], [.17, -.975], [.32, -.88], [.44, -.7], [.495, -.48], [.47, -.27], [.37, -.1], [.24, 0]], curve = new THREE.SplineCurve(prof.map(p => new THREE.Vector2(...p))), tab = curve.getPoints(200), R = y => { let i = tab.findIndex(p => p.y >= y); if (i < 1) i = 1; const a = tab[i - 1], b = tab[i]; return lerp(a.x, b.x, (y - a.y) / (b.y - a.y || 1)); };
     const on = off => (a, y) => V(Math.sin(a) * (R(y) + off), y, Math.cos(a) * (R(y) + off));
+    this.on = (a, v, off = 0) => on(off)(a, Math.min(-.01, lerp(-.06, -.84, v)));   // gövdenin yüzeyi: v boyundan (0) kemere (1); kıyafetler buna oturur
     add(body, lathe(prof, 80), M.white); add(body, new THREE.LatheGeometry(tab.filter(p => p.y < -.86).map(p => new THREE.Vector2(p.x + .012, p.y - .004)), 64), M.teal); add(body, new THREE.TorusGeometry(R(-.86) + .004, .014, 10, 64), M.dark, 0, -.86).rotation.x = Math.PI / 2;
     for (const s of [-1, 1]) { const o = t => { const c = Math.cos(t), n = Math.sin(t); return [s * (1.25 + .42 * Math.sign(c) * Math.abs(c) ** .75), -.62 + (.19 + .05 * c) * Math.sign(n) * Math.abs(n) ** .75]; }, m = add(body, patch(o, on(.014), [s * 1.25, -.62]), M.teal.clone()); m.material.side = THREE.DoubleSide; add(body, edge(o, on(.006), .011), M.dark); }
     add(body, line(Array.from({ length: 20 }, (_, i) => on(.001)(-.95 + i / 19 * 1.9, -.7 + Math.cos(i / 19 * TAU) * .03)), .006, 60), M.metal);
     add(body, new THREE.TorusGeometry(.3, .062, 18, 64), M.teal, 0, -.055).rotation.x = Math.PI / 2; add(body, new THREE.CylinderGeometry(.2, .24, .2, 40), M.dark, 0, .03);
-    const chest = this.chest = new THREE.Group(); chest.position.set(0, -.4, R(-.4) + .005); chest.rotation.x = .02; body.add(chest); const dsk = add(chest, rounded(.18, .17, .05, .02), M.teal); dsk.rotation.x = Math.PI / 2; add(chest, new THREE.TorusGeometry(.108, .024, 14, 48), M.glow, 0, 0, .03); this.chestGlow = glow(.62, CYAN, .5); this.chestGlow.position.z = .09; chest.add(this.chestGlow);
+    const chest = this.chest = new THREE.Group(); chest.position.set(0, -.4, R(-.4) + .005); chest.rotation.x = .02; body.add(chest); const dsk = add(chest, rounded(.18, .17, .05, .02), M.teal); dsk.rotation.x = Math.PI / 2; add(chest, new THREE.TorusGeometry(.108, .024, 14, 48), M.glow, 0, 0, .03); this.chestGlow = glow(.62, LIT, .5); this.chestGlow.position.z = .09; chest.add(this.chestGlow);
     // girdap
     const sw = this.swirl = new THREE.Group(); sw.position.y = -1.1; const tilt = new THREE.Group(); tilt.rotation.x = .32; tilt.add(sw); body.add(tilt); sw.position.z = -.28; const arc = (r, w, y, a0, len, tilt) => { const n = 60, g = new THREE.TorusGeometry(r, w, 8, n, len), c = [], p = g.attributes.position; for (let j = 0; j <= 8; j++) for (let i = 0; i <= n; i++) { const k = Math.sin(i / n * Math.PI) ** .7; c.push(.16 * k, .78 * k, k); } g.setAttribute('color', new THREE.Float32BufferAttribute(c, 3)); g.rotateX(Math.PI / 2); g.rotateY(a0); const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ vertexColors: true, blending: THREE.AdditiveBlending, transparent: true, depthWrite: false, toneMapped: false })); m.position.y = y; m.rotation.z = tilt; sw.add(m); };
     arc(.5, .03, .1, 0, 5, .04); arc(.4, .026, -.06, 3.4, 5, -.05); arc(.26, .022, -.2, 1.2, 5, .05); const sg = glow(1.25, '#1f8dff', .5); sg.position.y = .02; sw.add(sg);
@@ -99,8 +101,8 @@ export class Robot {
     this.visor = add(head, vg, phys({ color: '#000', emissive: '#fff', emissiveMap: this.ftex, roughness: .12, clearcoatRoughness: .03, envMapIntensity: .75 })); add(head, edge(visorLine, front(.004), .036), M.white); head.children.at(-1).receiveShadow = head.children.at(-1).castShadow = false; add(head, edge(t => { const [x, y] = visorLine(t); return [x * .972, (y + .1) * .96 - .1]; }, front(.012), .013), M.dark);
     add(head, patch(crownLine, top(.016), [0, .16]), M.teal.clone()).material.side = THREE.DoubleSide; add(head, edge(crownLine, top(.008), .014), M.teal); 
     for (const s of [-1, 1]) add(head, line(Array.from({ length: 14 }, (_, i) => top(.002)(s * (.4 + Math.sin(i / 13 * Math.PI) * .05), -.2 + i / 13 * .42)), .022), M.dark);
-    for (const s of [-1, 1]) { const e = new THREE.Group(); e.position.set(s * .93, -.03, -.06); e.rotation.z = -s * Math.PI / 2; e.rotation.y = 0; head.add(e); add(e, rounded(.39, .37, .16, .04), M.metal); add(e, rounded(.36, .33, .16, .04), M.dark, 0, .06); add(e, rounded(.32, .29, .12, .04), M.white, 0, .12); add(e, rounded(.225, .21, .08, .03), M.teal, 0, .165); const t = add(e, new THREE.TorusGeometry(.245, .034, 14, 64), M.glow, 0, .18); t.rotation.x = Math.PI / 2; const g = glow(1.05, CYAN, .42); g.position.y = .24; e.add(g); }
-    const ant = this.ant = new THREE.Group(); ant.position.set(0, RY - .02, -.12); head.add(ant); add(ant, rounded(.07, .05, .06, .015), M.metal, 0, .02); add(ant, new THREE.CylinderGeometry(.017, .024, .26, 16), M.metal, 0, .15); this.bulb = add(ant, new THREE.SphereGeometry(.092, 32, 24), phys({ color: '#39dff0', emissive: '#19c9e6', emissiveIntensity: .8 }), 0, .34); this.antGlow = glow(.75, CYAN, .6); this.antGlow.position.y = .34; ant.add(this.antGlow);
+    for (const s of [-1, 1]) { const e = new THREE.Group(); e.position.set(s * .93, -.03, -.06); e.rotation.z = -s * Math.PI / 2; e.rotation.y = 0; head.add(e); add(e, rounded(.39, .37, .16, .04), M.metal); add(e, rounded(.36, .33, .16, .04), M.dark, 0, .06); add(e, rounded(.32, .29, .12, .04), M.white, 0, .12); add(e, rounded(.225, .21, .08, .03), M.teal, 0, .165); const t = add(e, new THREE.TorusGeometry(.245, .034, 14, 64), M.glow, 0, .18); t.rotation.x = Math.PI / 2; const g = glow(1.05, LIT, .42); g.position.y = .24; e.add(g); }
+    const ant = this.ant = new THREE.Group(); ant.position.set(0, RY - .02, -.12); head.add(ant); add(ant, rounded(.07, .05, .06, .015), M.metal, 0, .02); add(ant, new THREE.CylinderGeometry(.017, .024, .26, 16), M.metal, 0, .15); this.bulb = add(ant, new THREE.SphereGeometry(.092, 32, 24), phys({ color: look.light || '#39dff0', emissive: look.light || '#19c9e6', emissiveIntensity: .8 }), 0, .34); this.antGlow = glow(.75, LIT, .6); this.antGlow.position.y = .34; ant.add(this.antGlow);
     // kollar
     this.arm = {}; for (const [k, s] of [['R', -1], ['L', 1]]) {
       const sh = V(s * .5, -.22, .02), up = new THREE.Group(), lo = new THREE.Group(), hand = makeHand(M, s); root.add(up, lo, hand); hand.scale.setScalar(1.32); hand.traverse(o => { o.castShadow = o.receiveShadow = true; }); const collar = add(root, new THREE.TorusGeometry(.135, .045, 14, 40), M.teal, s * .45, -.2, .02); collar.rotation.set(0, Math.PI / 2 - s * .15, 0);
@@ -120,7 +122,7 @@ export class Robot {
       a.up.position.copy(a.sh); a.up.quaternion.setFromUnitVectors(y, el.clone().sub(a.sh).normalize()); a.lo.position.copy(el); const f = w.clone().sub(el).normalize(); a.lo.quaternion.setFromUnitVectors(y, f);
       const pn = V(...p[k + 'p']), z = pn.addScaledVector(f, -pn.dot(f)).normalize(), x = new THREE.Vector3().crossVectors(f, z); a.hand.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(x, f, z)); a.hand.position.copy(w); a.hand.rotateX(p[k + 'b'][0]); a.hand.rotateZ(p[k + 'b'][1]); a.hand.curl(p[k + 'c']);
     }
-    const f = extra.face || p.face, key = [f, ...p.look.map(v => v.toFixed(2)), (extra.blink || 0).toFixed(2), (extra.talk || 0).toFixed(2)].join(); if (key !== this.key) { this.key = key; drawFace(this.fx, f, { look: p.look, blink: extra.blink, talk: extra.talk }); this.ftex.needsUpdate = true; } this.visor.material.emissiveIntensity = lit;
+    const f = extra.face || p.face, key = [f, ...p.look.map(v => v.toFixed(2)), (extra.blink || 0).toFixed(2), (extra.talk || 0).toFixed(2)].join(); if (key !== this.key) { this.key = key; drawFace(this.fx, f, { look: p.look, blink: extra.blink, talk: extra.talk, ink: this.light }); this.ftex.needsUpdate = true; } this.visor.material.emissiveIntensity = lit;
   }
   // Aksesuar: ad → ilk kullanımda kurulur, sonra yalnızca gösterilir.
   wear(...names) { for (const n of names) if (!this.props[n]) { const { at, g } = PROPS[n](this); at.add(g); g.traverse(o => { if (o.isMesh && !o.material.toneMapped === false) o.castShadow = true; }); this.props[n] = g; } for (const n in this.props) this.props[n].visible = names.includes(n); }
@@ -161,4 +163,4 @@ export function light(renderer, scene) {
 export function handPoints(bot, k) {
   const h = bot.arm[k].hand, P = (o, b) => o.localToWorld(V(0, b, .05)), chain = f => [P(f, 0), P(f.b, 0), P(f.b, .06), P(f.b, .1)]; bot.root.updateMatrixWorld(true); return [P(h, -.02), ...chain(h.thumb), ...h.fingers.flatMap(chain)];
 }
-export { THREE, star, line, V };
+export { THREE, star, line, lathe, patch, phys, V };

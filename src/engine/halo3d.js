@@ -74,7 +74,7 @@ export class Dusk extends Range {
     this.part('mor', 4, t => { fur(t, 420, 1.0, .30, '#35186e', '#6a35b8', .78); for (let i = 0; i < 7; i++) { const a = i / 7 * TAU + .45; t('#ffc84a', new ConeGeometry(.12, .34, 10), Math.sin(a) * .66, 1.66, Math.cos(a) * .66, Math.cos(a) * .5, 0, -Math.sin(a) * .5, '#d8862a'); } for (const s of [-1, 1]) t('#2a1258', new SphereGeometry(.24, 12, 8).scale(1, .6, 1.4), s * .5, .10, .55); }, M);
     // Gözler yukarı bakar ki tepeden de görünsün. Dört türün gözü aynı parçadır, boyu değişir.
     const eye = new MeshBasicMaterial({ vertexColors: true, color: '#fffbe0' }); this.part('goz', 160, t => { for (const s of [-1, 1]) { t('#fff0a0', new SphereGeometry(.118, 12, 8).scale(1, 1.18, .5), s * .15, 0, 0); t('#1a1030', new SphereGeometry(.058, 8, 6).scale(1, 1.25, .5), s * .135, -.01, .045); t('#ffffff', new SphereGeometry(.022, 6, 4), s * .135 + .025, .045, .075); } }, eye); this.part('agiz', 160, t => { t('#ff9dc0', new SphereGeometry(.045, 10, 8).scale(1.4, .8, .4), 0, 0, 0); }, eye);
-    this.rogues3 = [0, 1].map(() => { const m = new Maskot(); m.bot.M.teal.color.set('#8a3ff0'); m.root.scale.setScalar(MAN * .86 / HIGH); m.face('kararli'); m.root.visible = false; this.s.add(m.root); return m; });
+    this.rogues3 = [0, 1].map(() => { const m = new Maskot(''); m.bot.M.teal.color.set('#8a3ff0'); m.root.scale.setScalar(MAN * .86 / HIGH); m.face('kararli'); m.root.visible = false; this.s.add(m.root); return m; });
   }
   // ---- ışıklar: ateş böcekleri, top ışıklar, dönen fenerler, dalgalar, düşen yıldızlar
   lights3() {
