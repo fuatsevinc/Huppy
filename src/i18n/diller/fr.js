@@ -254,6 +254,7 @@ export default {
       free: 'Touche une image pour la peindre, glisse dans le vide pour tendre une corde',
     },
     near: 'Regarder de près', nearBack: 'Retour au jeu', nearIn: 'Plus près', nearOut: 'Plus loin', nearNext: 'Suivant', nearPrev: 'Précédent', nearHand: 'Tourne avec la main, écarte les deux mains pour zoomer', nearTouch: 'Tourne avec un doigt, zoome avec deux doigts',
+    simonBack: 'Touche-les à l’envers, de la fin au début', simonCalm: 'Même ordre, et les fleurs t’aident', simonTurn: 'À l’envers !',
     watch: 'Regarde', turn: 'À toi', rewatch: 'Regarde encore', bravo: 'Bravo !',
     rpsCount: ['Pierre', 'Feuille', 'Ciseaux', 'Montre !'], rpsResult: ['Égalité', 'Gagné !', 'Perdu'], rpsHand: 'Montre ta main', you: 'Toi', computer: 'Ordinateur',
     bodyLost: 'Je ne te vois plus, reviens', bodyFront: 'Place-toi devant la caméra', bodyFeet: 'Recule, on doit voir tes pieds', bodyHead: 'Recule, on doit voir ta tête', bodyRight: 'Un peu à droite', bodyLeft: 'Un peu à gauche', bodyNear: 'Approche-toi un peu', bodyGood: 'Parfait, reste comme ça',
@@ -514,6 +515,7 @@ export default {
       catch: { klasik: 'Classique : 60 secondes', liste: 'Liste de fruits : 3 vies', sakin: 'Calme : dès 2 ans' },
       pong: { klasik: 'Classique : 3 vies', surpriz: 'Surprises', cift: 'Deux joueurs', sakin: 'Balle lente' },
       ball: { klasik: 'Classique : 3 vies', pota: 'Panier : vise dedans', cok: 'Trois ballons', sakin: 'Baudruches lentes' },
+      simon: { klasik: 'Classique : même ordre', ters: 'À l’envers : dès 8 ans', sakin: 'Calme : dès 4 ans' },
       mole: { klasik: 'Classique : 45 secondes', usta: 'Expert : casques', sayi: 'Nombres en ordre', sakin: 'Calme : dès 3 ans' },
       slice: { klasik: 'Classique : 3 vies', sure: '60 s : glace', sakin: 'Calme : 3 ans +' },
       pop: { klasik: 'Classique : 45 s', sakin: 'Calme : 2 ans +', renk: 'Chasse aux couleurs : 3 vies' },
@@ -1696,9 +1698,9 @@ export default {
     },
     simon: {
       name: 'Mémoire des couleurs', how: 'Répète les couleurs dans le même ordre',
-      about: 'Quatre couleurs s’allument l’une après l’autre et tu répètes l’ordre avec les mains. À chaque tour, une couleur s’ajoute.',
+      about: 'Sur l’étang, la nuit, quatre nénuphars colorés s’ouvrent et brillent l’un après l’autre, et tu répètes l’ordre avec les mains. À chaque tour, une couleur s’ajoute. À l’envers, tu vas de la fin au début ; en version calme, tu ne perds pas de vie et la bonne fleur t’aide.',
       steps: ['Regarde les couleurs s’allumer et retiens l’ordre.', 'Quand « À toi » s’affiche, touche les couleurs dans le même ordre.', 'Chaque tour réussi rapporte autant de points que la suite a de couleurs.'],
-      tips: ['Chaque couleur a son propre son : retiens la suite comme une mélodie.', 'Répète les couleurs dans ta tête.', 'Si tu attends 7 secondes, le tour est perdu.'],
+      tips: ['Chaque couleur a son propre son : retiens la suite comme une mélodie.', 'Répète les couleurs dans ta tête.', 'Si tu attends 7 secondes, le tour est perdu. En version calme, la suite est simplement remontrée.'],
     },
     rps: {
       name: 'Pierre feuille ciseaux', how: 'Compte jusqu’à trois, montre ta main, bats l’ordinateur',

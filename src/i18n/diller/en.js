@@ -254,6 +254,7 @@ export default {
       free: 'Tap a picture to paint it, drag on empty space to make a string',
     },
     near: 'Look closely', nearBack: 'Back to the game', nearIn: 'Closer', nearOut: 'Farther', nearNext: 'Next', nearPrev: 'Previous', nearHand: 'Turn it with your hand, spread both hands to zoom', nearTouch: 'Turn it with a finger, zoom with two fingers',
+    simonBack: 'Touch them in reverse, from last to first', simonCalm: 'Same order, and the flowers help you', simonTurn: 'Now backwards!',
     watch: 'Watch', turn: 'Your turn', rewatch: 'Watch again', bravo: 'Well done!',
     rpsCount: ['Rock', 'Paper', 'Scissors', 'Show!'], rpsResult: ['Draw', 'You win!', 'You lose'], rpsHand: 'Show your hand', you: 'You', computer: 'Computer',
     bodyLost: 'I can’t see you, come back', bodyFront: 'Stand in front of the camera', bodyFeet: 'Step back to show your feet', bodyHead: 'Step back to show your head', bodyRight: 'Move a little to the right', bodyLeft: 'Move a little to the left', bodyNear: 'Come a little closer', bodyGood: 'Great, stay there',
@@ -514,6 +515,7 @@ export default {
       catch: { klasik: 'Classic: 60 seconds', liste: 'Fruit list: 3 lives', sakin: 'Calm: 2 and up' },
       pong: { klasik: 'Classic: 3 lives', surpriz: 'Surprises', cift: 'Two players', sakin: 'Calm: slow ball' },
       ball: { klasik: 'Classic: 3 lives', pota: 'Hoop: drop it in', cok: 'Three balls', sakin: 'Calm: balloons' },
+      simon: { klasik: 'Classic: same order', ters: 'Backwards: 8 and up', sakin: 'Calm: 4 and up' },
       mole: { klasik: 'Classic: 45 seconds', usta: 'Expert: helmets', sayi: 'Numbers in order', sakin: 'Calm: 3 and up' },
       slice: { klasik: 'Classic: 3 lives', sure: '60 seconds: ice', sakin: 'Calm: 3 and up' },
       pop: { klasik: 'Classic: 45 s', sakin: 'Calm: 2 and up', renk: 'Color hunt: 3 lives' },
@@ -1696,9 +1698,9 @@ export default {
     },
     simon: {
       name: 'Colour memory', how: 'Repeat the colours in the same order',
-      about: 'Four colours light up one after another and you repeat the order with your hands. Each round adds one more colour.',
+      about: 'Four coloured water lilies open and glow one after another on a pond at night, and you repeat the order with your hands. Each round adds one more colour. In the backwards version you go from last to first; in the calm version you lose no lives and the right flower helps you.',
       steps: ['Watch the colours light up and remember the order.', 'When it says “Your turn”, touch the colours in the same order.', 'Each round you get right gives as many points as the sequence is long.'],
-      tips: ['Each colour has its own sound, so remember the order like a tune.', 'Say the colours to yourself.', 'If you wait 7 seconds, the round counts as wrong.'],
+      tips: ['Each colour has its own sound, so remember the order like a tune.', 'Say the colours to yourself.', 'If you wait 7 seconds, the round counts as wrong. In the calm version the order is simply shown again.'],
     },
     rps: {
       name: 'Rock paper scissors', how: 'Count to three, show your hand, beat the computer',
