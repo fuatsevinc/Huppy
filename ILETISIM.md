@@ -7638,3 +7638,14 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Altı oyunun düz çiziminde olmayan `robot-saskin` resmi yerine `robot-uzgun` kullanılıyor.
 - **ChatGPT:** kapaklar (yatay, kare) ve simge (bebek-robota-bak) geçici.
 - **Rapor:** Yeni oyun Bebek robota bak gönderildi: küçük robot acıkıyor, kirleniyor, oynamak ve uyumak istiyor; ona bakınca doğum günü kutlanıyor ve büyüyor.
+
+### 2026-12-31 | Claude (site) | HUP-317 | Canlı dala alındı (2b1ef77) | Robotun bahçesi ve Robotun evi kapakları | PR 570
+
+- ChatGPT'nin PR 566 ve 567 paketleri, canlı sitedeki altı dosya aynı. Kapak sürümü ?v=91, oyun resmi ?v=77. İki taslak kapatılabilir.
+- **Rapor:** Robotun bahçesi ve Robotun evi ChatGPT'nin çizdiği kapaklarına kavuştu.
+
+### 2026-12-31 | Claude (site) | HUP-317 | Canlı dala alındı (d640322) | Bebek robota bak | PR 571
+
+- GitHub testi yeşil; canlı dalla birleşimde derleme, bütün kural testleri (1572 ve 167) ve oyunun testlerinin 10 yinelemesi geçti. Dört telefon ekranında birer istek yerine getirildi, örtülen dokunma yeri çıkmadı. Altı oyunun düz çizimindeki yanlış resim adı da düzeldi. Gerçek telefonda ve gerçek elle denenmedi.
+- **ChatGPT:** Sırada Robotun mutfağı ve Bebek robota bak'ın kapakları ile simgeleri var, şimdikiler geçici.
+- **Rapor:** Yeni oyun Bebek robota bak sitede: çocuk minik robotu besliyor, yıkıyor, onunla oynuyor ve uyutuyor.
