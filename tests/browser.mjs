@@ -568,6 +568,14 @@ const jobs = {
       await part.locator('.r-cik').click(); await part.locator('.r-evet').click(); await p.waitForFunction(s => document.querySelector('#rekorlar .r-durum').textContent === s, t.left); assert.deepEqual(rows(), []); assert.equal(await p.evaluate(() => localStorage.getItem('siralama')), null); await ctx.close();
     }
   },
+  async 'televizyon kumandayla kullanılır'() {
+    // Kimse görünmez: havada bekleyen bir el, kumandadan önce başka oyun seçmesin.
+    const p = await open('/tr/tv/', { width: 1920, height: 1080 }); await p.keyboard.press('Enter'); await p.waitForSelector('#menu:not([hidden])', { timeout: 60000 }); await ready(p); await p.evaluate(() => { window.__app.poser.detectForVideo = () => ({ landmarks: [] }); }); await p.waitForTimeout(400); await shot(p, 'tv'); assert.ok(await p.isHidden('#g-rps'));
+    await p.keyboard.press('ArrowDown'); const id = await p.evaluate(() => document.activeElement.id); await p.keyboard.press('Enter'); await p.waitForFunction(i => window.__app.game?.id === i || i === 'free', id.slice(2));
+    // Sürümü olan oyunda ilk Geri sürüm seçimini kapatır, oyun açık kalır; sonraki Geri menüyü açar.
+    if (await p.isVisible('#pick')) { await p.keyboard.press('Escape'); await p.waitForSelector('#pick', { state: 'hidden' }); assert.ok(await p.isHidden('#menu')); }
+    await p.keyboard.press('Escape'); await p.waitForSelector('#menu:not([hidden])'); await p.keyboard.press('Escape'); assert.ok(await p.isHidden('#cam'));
+  },
   async 'yan tutulan strateji oyunları: dik telefonda uyarı çıkar ve oyun bekler, yan dönünce sürer, kol robotu yürütür'() {
     const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true }), p = await ctx.newPage(); watch(p, 'yan'); const time = () => p.evaluate(() => window.__app.game.t);
     for (const [slug, id] of [['isik-tepeleri', 'hilltop'], ['pil-kervani', 'caravan'], ['vadi-bekcisi', 'warden']]) {
@@ -582,14 +590,6 @@ const jobs = {
       for (const [width, height] of [[667, 375], [740, 360]]) { await p.setViewportSize({ width, height }); await settle(p, 700); assert.ok(await p.evaluate(() => { const g = window.__app.game, r = document.getElementById('out').getBoundingClientRect(); return r.left + (g.valeMid() + g.U * .215) * r.width / window.__app.W <= document.getElementById('topbar').getBoundingClientRect().left; }), `${id} ${width}`); await shot(p, `yan-${id}-${width}`); } await p.setViewportSize({ width: 844, height: 390 }); await settle(p, 300);
     }
     await p.setViewportSize({ width: 390, height: 844 }); await p.waitForSelector('#yan:not([hidden])'); await p.click('#yangec'); await p.waitForSelector('#yan', { state: 'hidden' }); const b = await time(); await p.waitForFunction(b => window.__app.game.t > b + .2, b, { timeout: 60000 }); await shot(p, 'yan-dik'); await ctx.close();
-  },
-  async 'televizyon kumandayla kullanılır'() {
-    // Kimse görünmez: havada bekleyen bir el, kumandadan önce başka oyun seçmesin.
-    const p = await open('/tr/tv/', { width: 1920, height: 1080 }); await p.keyboard.press('Enter'); await p.waitForSelector('#menu:not([hidden])', { timeout: 60000 }); await ready(p); await p.evaluate(() => { window.__app.poser.detectForVideo = () => ({ landmarks: [] }); }); await p.waitForTimeout(400); await shot(p, 'tv'); assert.ok(await p.isHidden('#g-rps'));
-    await p.keyboard.press('ArrowDown'); const id = await p.evaluate(() => document.activeElement.id); await p.keyboard.press('Enter'); await p.waitForFunction(i => window.__app.game?.id === i || i === 'free', id.slice(2));
-    // Sürümü olan oyunda ilk Geri sürüm seçimini kapatır, oyun açık kalır; sonraki Geri menüyü açar.
-    if (await p.isVisible('#pick')) { await p.keyboard.press('Escape'); await p.waitForSelector('#pick', { state: 'hidden' }); assert.ok(await p.isHidden('#menu')); }
-    await p.keyboard.press('Escape'); await p.waitForSelector('#menu:not([hidden])'); await p.keyboard.press('Escape'); assert.ok(await p.isHidden('#cam'));
   },
 };
 let bad = 0;
