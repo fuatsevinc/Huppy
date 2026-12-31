@@ -7573,6 +7573,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Rapor:** Yedi oyun ChatGPT'nin çizdiği yeni kapaklarına kavuştu.
 
 ### HUP-317 · A44 Robotun evi gönderildi, PR 565; A45 Robot mutfağı başladı (Claude, 31 Aralık 2026)
+- **31.12.2026 · HUP-317 A44 · Robotun Evi kapakları ve simgesi · Sorumlu ChatGPT** — “Huppio geliştirme kapsamında ChatGPT’ye atanmış yeni veya yarım kalmış görevleri tamamla, Claude’un aktif işlerini ve yürüyen HUP-11 çalışmasını tekrarlama. Ayrı tasarım dalında çalış, test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle.” `chatgpt/tasarim-robotun-evi` · Başladı.
 
 - Canlı dalın d385c74b hâli üstünde. `npm test`, derleme ve tarayıcı testleri yerelde geçti. A43 Robotun bahçesi (PR 562) canlıda.
 - On sekiz ev eşyası ve altı duvar kâğıdı başka oyunlarda da kullanılabilir: `cottage3d.js` içindeki `goods3()` ve `papers3()`.
