@@ -2,15 +2,15 @@
 // Her ayna iki yöne bakar. Zor sürümdeki cam ayna ışığı ikiye böler: bir kısmı geçer, bir kısmı yansır.
 // İki kişilik sürümde iki renk ışık vardır, her kristal kendi rengini ister; oyuncular birlikte çözer.
 import { GAMES, Game, SPRITES, sticker } from './games.js';
-const TAU = Math.PI * 2, INK = '#1c1430', LIGHT = ['#ffd23f', '#4fd8ff'], clamp = (v, a, b) => Math.min(b, Math.max(a, v)), mix = a => [...a].sort(() => Math.random() - .5);
-export const HOLD = .55, COLS = 6, ROWS = 5;
+const TAU = Math.PI * 2, INK = '#1c1430', clamp = (v, a, b) => Math.min(b, Math.max(a, v)), mix = a => [...a].sort(() => Math.random() - .5);
+export const HOLD = .55, COLS = 6, ROWS = 5, LIGHT = ['#ffd23f', '#4fd8ff'];
 // Her satır bir harita: ayna sayısı, en az kaç çevirme gerektiği, kaya sayısı, bölen cam sayısı.
 export const RULES = {
   kolay: { maps: [[2, 1, 0], [2, 1, 1], [3, 1, 2], [3, 2, 2], [4, 2, 2], [4, 2, 3], [5, 3, 3], [5, 3, 3]] },
   zor: { maps: [[4, 2, 2], [4, 2, 2, 1], [5, 2, 2, 1], [5, 3, 3, 1], [6, 3, 3, 1], [6, 3, 3, 1], [7, 3, 3, 1], [7, 4, 3, 1]] },
   iki: { lights: 2, maps: [[3, 1, 0], [4, 2, 1], [4, 2, 2], [5, 2, 2], [5, 3, 2], [6, 3, 3], [6, 3, 3], [7, 3, 3]] },
 };
-GAMES.push({ id: 'prism', icon: 'ayna', art: ['tas', 'robot-dusun', 'robot-sevinc'], behind: true, modes: [{ id: 'kolay', stars: [10, 16, 22] }, { id: 'zor', stars: [9, 15, 21] }, { id: 'iki', stars: [10, 16, 22] }] });
+GAMES.push({ id: 'prism', icon: 'ayna', art: ['tas', 'robot-dusun', 'robot-sevinc'], behind: true, load: root => import('./prism3d.js').then(m => m.open(root)), modes: [{ id: 'kolay', stars: [10, 16, 22] }, { id: 'zor', stars: [9, 15, 21] }, { id: 'iki', stars: [10, 16, 22] }] });
 SPRITES.push('ayna');
 
 // Yönler: 0 yukarı, 1 sağ, 2 aşağı, 3 sol. Ayna 0 iken "/", 1 iken "\" durur.
@@ -71,22 +71,27 @@ Object.assign(Game.prototype, {
 
   // ---- çizim
   prismDraw(x) {
-    const Q = this.prism_; if (!Q || this.over) return; const { U, W, H } = this, P = this.prismPlace(), { s } = P, L = Q.level, t = this.clock, cam = !this.touch, won = Q.phase === 'won', pic = (k, X, Y, z) => x.drawImage(sticker(k), X - z / 2, Y - z / 2, z, z);
-    x.save(); x.lineCap = x.lineJoin = 'round'; if (!this.view?.fon) { x.globalAlpha = cam ? .5 : 1; const g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#241a55'); g.addColorStop(1, '#0f0b2c'); x.fillStyle = g; x.fillRect(0, 0, W, H); x.globalAlpha = 1; }
+    const Q = this.prism_; if (!Q || this.over) return; const { U, W, H } = this, P = this.prismPlace(), { s } = P, L = Q.level, t = this.clock, cam = !this.touch, won = Q.phase === 'won', S = this.view?.scene?.prism ? this.view.scene : null, hint = this.prismHint();
+    x.save(); x.lineCap = x.lineJoin = 'round'; if (!this.view?.fon && !(S && !cam)) { x.globalAlpha = cam ? .5 : 1; const g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#241a55'); g.addColorStop(1, '#0f0b2c'); x.fillStyle = g; x.fillRect(0, 0, W, H); x.globalAlpha = 1; }
     this.handsBehind?.(x);   // kamerada gerçek el, aynaların ve ışığın arkasında
+    if (S) { const now = performance.now(), art = S.render({ Q, P, W, H, t, hint, cam, dt: Math.min(.1, (now - (this.prismLast || now)) / 1000) }); this.prismLast = now; x.drawImage(art, 0, 0, W, H); } else this.prismFlat(x, Q, P, hint);
+    for (const i in Q.hold) { const h = Q.hold[i]; if (h < .03) continue; const c = S ? S.see(L.mirrors[i], .3) : this.prismAt(L.mirrors[i]); for (const [col, w] of [[INK, .12], ['#ffcb2e', .07]]) { x.beginPath(); x.arc(c.x, c.y, s * .46, -TAU / 4, -TAU / 4 + TAU * clamp(h, 0, 1)); x.strokeStyle = col; x.lineWidth = s * w; x.stroke(); } }
+    const n = this.prismStars(); for (let i = 0; i < 3; i++) star(x, P.stars.x + (i - 1) * P.stars.r * 2.5, P.stars.y, P.stars.r * (won && i < n ? 1.15 + .1 * Math.sin(t * 9 + i) : 1), i < n ? '#ffcb2e' : '#ffffff30'); if (P.robot && !S) { const { z } = P.robot; x.drawImage(sticker(won ? 'robot-sevinc' : 'robot-dusun'), P.robot.x - z / 2, P.robot.y - z / 2 + Math.sin(t * 2) * z * .02, z, z); }
+    x.restore();
+  },
+  // Üç boyut açılmazsa kullanılan düz çizim.
+  prismFlat(x, Q, P, hint) {
+    const { U } = this, { s } = P, L = Q.level, t = this.clock, cam = !this.touch, won = Q.phase === 'won', pic = (k, X, Y, z) => x.drawImage(sticker(k), X - z / 2, Y - z / 2, z, z);
     x.globalAlpha = cam ? .55 : 1; x.beginPath(); x.roundRect(P.x - s * .08, P.y - s * .08, s * (COLS + .16), s * (ROWS + .16), s * .18); x.fillStyle = '#17103d'; x.fill(); x.strokeStyle = '#5a48a8'; x.lineWidth = U * .006; x.stroke(); for (let i = 0; i < COLS * ROWS; i++) { const c = this.prismAt({ x: i % COLS, y: i / COLS | 0 }); x.beginPath(); x.roundRect(c.x - s * .46, c.y - s * .46, s * .92, s * .92, s * .12); x.fillStyle = (i + (i / COLS | 0)) % 2 ? '#2d2266' : '#352a75'; x.fill(); } x.globalAlpha = 1;
     // Işık: geniş ve soluk bir parıltı, üstünde renkli çizgi, ortasında akan beyaz çekirdek.
     const T = trace(L, Q.ways), pt = p => ({ x: P.x + (p.x + .5) * s, y: P.y + (p.y + .5) * s }); for (const [w, a, core] of [[.34, .16], [.2, .3], [.1, 1], [.035, 1, true]]) for (const o of T.segs) { const a0 = pt(o.from), b = pt(o.to); x.globalAlpha = a; x.strokeStyle = core ? '#ffffff' : LIGHT[o.c]; x.lineWidth = s * w * (won ? 1.25 : 1); if (core) { x.setLineDash([s * .22, s * .16]); x.lineDashOffset = -t * s * 1.6; } x.beginPath(); x.moveTo(a0.x, a0.y); x.lineTo(b.x, b.y); x.stroke(); x.setLineDash([]); } x.globalAlpha = 1;
     for (const r of L.rocks) { const c = this.prismAt(r); pic('tas', c.x, c.y, s * .92); }
     L.lamps.forEach((l, i) => { const c = pt(l); lamp(x, c.x, c.y, s, l.d === 1 ? 1 : -1, LIGHT[i]); });
     L.gems.forEach((o, i) => { const c = this.prismAt(o), on = T.lit.has(i), z = s * (on ? .4 + .02 * Math.sin(t * 6) : .34); if (on) { const q = x.createRadialGradient(c.x, c.y, 0, c.x, c.y, s * .85); q.addColorStop(0, LIGHT[o.c] + 'c0'); q.addColorStop(1, LIGHT[o.c] + '00'); x.fillStyle = q; x.fillRect(c.x - s, c.y - s, s * 2, s * 2); } gem(x, c.x, c.y - (won ? Math.abs(Math.sin(Q.t * 7)) * s * .15 : 0), z, LIGHT[o.c], on); });
-    const hint = this.prismHint(); L.mirrors.forEach((m, i) => {
-      const c = this.prismAt(m), a = (Q.look[i] ? Q.look[i] : 0) * TAU / 4, h = Q.hold[i], hot = i === hint; x.beginPath(); x.arc(c.x, c.y, s * .43, 0, TAU); x.fillStyle = hot ? `rgba(255,225,77,${.3 + .2 * Math.sin(t * 6)})` : '#ffffff1c'; x.fill(); x.strokeStyle = hot ? '#ffe14d' : m.glass ? '#ff9ce6' : '#b9a9ff'; x.lineWidth = s * (hot ? .06 : .035); x.stroke();
+    L.mirrors.forEach((m, i) => {
+      const c = this.prismAt(m), a = (Q.look[i] ? Q.look[i] : 0) * TAU / 4, hot = i === hint; x.beginPath(); x.arc(c.x, c.y, s * .43, 0, TAU); x.fillStyle = hot ? `rgba(255,225,77,${.3 + .2 * Math.sin(t * 6)})` : '#ffffff1c'; x.fill(); x.strokeStyle = hot ? '#ffe14d' : m.glass ? '#ff9ce6' : '#b9a9ff'; x.lineWidth = s * (hot ? .06 : .035); x.stroke();
       x.save(); x.translate(c.x, c.y); x.rotate(-TAU / 8 + a); for (const [w, col, k] of [[.2, INK, .37], [.13, m.glass ? '#ff9ce6' : '#c9d6ee', .37], [.055, m.glass ? '#ffe6fa' : '#ffffff', .33]]) { x.strokeStyle = col; x.lineWidth = s * w; if (m.glass && w < .1) x.setLineDash([s * .07, s * .12]); x.beginPath(); x.moveTo(-s * k, 0); x.lineTo(s * k, 0); x.stroke(); x.setLineDash([]); } x.restore();
-      if (h > .03) for (const [col, w] of [[INK, .12], ['#ffcb2e', .07]]) { x.beginPath(); x.arc(c.x, c.y, s * .46, -TAU / 4, -TAU / 4 + TAU * clamp(h, 0, 1)); x.strokeStyle = col; x.lineWidth = s * w; x.stroke(); }
     });
-    const n = this.prismStars(); for (let i = 0; i < 3; i++) star(x, P.stars.x + (i - 1) * P.stars.r * 2.5, P.stars.y, P.stars.r * (won && i < n ? 1.15 + .1 * Math.sin(t * 9 + i) : 1), i < n ? '#ffcb2e' : '#ffffff30'); if (P.robot) pic(won ? 'robot-sevinc' : 'robot-dusun', P.robot.x, P.robot.y + Math.sin(t * 2) * P.robot.z * .02, P.robot.z);
-    x.restore();
   },
   // El arkada kaldığı için parmağın ucu küçük bir halkayla önde gösterilir.
   prismFront(x, hands) { const { U } = this; x.save(); for (const { l } of hands) for (const [c, w] of [[INK, .012], ['#ffe14d', .006]]) { x.beginPath(); x.arc(l[8].x, l[8].y, U * .022, 0, TAU); x.strokeStyle = c; x.lineWidth = U * w; x.stroke(); } x.restore(); },
