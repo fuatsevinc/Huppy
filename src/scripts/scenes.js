@@ -40,6 +40,7 @@ import { drawPanes, split } from '../engine/panes.js';
 import { drawFig } from '../engine/iq-cizim.js';
 import { cut as cutPuzzle, drawJig, scene as meadow } from '../engine/jigsaw.js';
 import { drawStone } from '../engine/tiles.js';
+import { cardBack, cardFace } from '../engine/seasons.js';
 let puzzle3 = null;
 import { drawTruck } from '../engine/depot.js';
 import { MINIS, drawMini } from '../engine/snake.js';
@@ -87,6 +88,7 @@ export const scenes = {
   four: ['#6fb6e8','#2f7a45','robot-sevinc robot-merhaba'],
   iq: ['#9a7bf0','#3a2a96','robot-dusun robot-sevinc'],
   panes: ['#8fd3ff','#2f5fae','robot-sevinc robot-merhaba'],
+  seasons: ['#a5ecd8','#12604f','robot-sevinc robot-merhaba'],
   tiles: ['#cdbcff','#5a3fb8','robot-sevinc elma h-kedi roket'],
   jigsaw: ['#8fe0e6','#1f7f8e','robot-sevinc robot-merhaba'],
   yarn: ['#ffb7cf','#a03468','robot-sevinc robot-merhaba'],
@@ -652,6 +654,12 @@ export function paint(ctx, id, time, target) {
     case 'panes': {
       // Sayılar sırayla bulunur, camlar renklenir, sonunda balık görünür.
       if(!paneCard){ let k=5; paneCard=split(9,()=>(k=(k*16807)%2147483647)/2147483647); paneCard.forEach((c,i)=>{ c.k=(i*4+2)%9; }); } const t=time%5.4, n=t*2.4-.8, lit=i=>Math.min(1,Math.max(0,(n-paneCard[i].k)*2.2)), bob=Math.sin(time*2)*1.2; drawPanes(x,paneCard,'balik',58,44,37,lit,i=>lit(i)<.5?paneCard[i].k+1:''); draw(n>9?'robot-sevinc':'robot-merhaba',21,78+bob,38); break;
+    }
+    case 'seasons': {
+      // Dört kart sırayla merdivene iner, sonra robot sevinir.
+      const t=time%4.4, w=27; const lay=(c,X,Y)=>{ x.save(); x.translate(X,Y); if(c<0) cardBack(x,w); else cardFace(x,c,w); x.restore(); };
+      lay(-1,66,8); [17,42,28,1].forEach((c,i)=>{ const u=Math.min(1,Math.max(0,(t-.3-i*.6)/.4)), e=u*u*(3-2*u); if(u>0) lay(c,66+(12-66)*e,8+(4+i*13-8)*e-Math.sin(e*Math.PI)*8); });
+      draw(t>2.7?'robot-sevinc':'robot-merhaba',72,66-(t>2.7?Math.abs(Math.sin(t*6))*4:0),40); break;
     }
     case 'tiles': {
       // Aynı taşlar ikişer ikişer kalkar, altından robot çıkar.

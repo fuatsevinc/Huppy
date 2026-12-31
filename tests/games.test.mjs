@@ -47,6 +47,7 @@ import * as Yarn from '../src/engine/yarn.js';
 import * as Panes from '../src/engine/panes.js';
 import * as Jigsaw from '../src/engine/jigsaw.js';
 import * as Tiles from '../src/engine/tiles.js';
+import * as Season from '../src/engine/season-rules.js';
 import { HARVEST, STAR as HARVEST_STAR, deal as dealCrop, groups as cropGroups, moves as cropMoves, works as cropWorks } from '../src/engine/harvest.js';
 import { CUBES, DIRS as CUBE_DIRS, slide as slideCubes, stuck as cubesStuck } from '../src/engine/cubes.js';
 import { COURSE as RACE, newRow as runRow, RUNS } from '../src/engine/runner.js';
@@ -7071,4 +7072,43 @@ test('taşların altındaki resim: her ekranda tahta ve düğmeler sığar, yaz�
     for (const k of P.keys) { assert.ok(k.x - k.r >= 0 && k.x + k.r <= W && k.y + k.r <= H, at); assert.ok(W > H ? k.x - k.r > B.x + B.w : k.y + k.r < high, at + ' düğme'); assert.ok(Math.abs(k.y - P.text.y) > k.r + P.text.z * .5, at + ' yazı'); }
   }
   for (const l of LANGS) { const o = (await import(`../src/i18n/diller/${l}.js`)).default; assert.equal(new Set(o.play.tilesWords).size, 10, l); assert.deepEqual(Object.keys(o.play.versions.tiles), Object.keys(Tiles.SIZES), l); }
+});
+
+// ---- Mevsim Merdiveni
+const seasonSet = (mode = 'klasik', touch = true, W = 1280, H = 720, seed = 5) => { const g = new Game('seasons', W, H, null, { touch, mode }); g.wait = 0; g.met = true; g.seasonsStart(hogSeed(seed * 7919)); for (let i = 0; i < 600 && g.seasons_.phase !== 'oyna'; i++) g.update(1 / 60, touch ? [] : jigHand({ x: W * .5, y: H - 3 }, false)); return g; };
+const seasonIds = S => [...S.cols.flat(), ...S.deck, ...S.open, ...S.home.flatMap((n, s) => Array.from({ length: n }, (_, k) => s * 13 + k))].sort((a, b) => a - b);
+test('mevsim merdiveni: her dağıtımın çözümü kurallara uyar, hiçbir kart kaybolmaz', () => {
+  for (const [id, L] of Object.entries(Season.SETS)) for (let n = 1; n <= 6; n++) {
+    const { S, path } = Season.deal(L, hogSeed(n * 7919)), T = Season.copy(S), all = seasonIds(S); assert.equal(all.length, L.top * 4, id); assert.equal(new Set(all).size, all.length); assert.ok(path, id);
+    for (const m of path) { assert.ok(Season.legal(L, T, m)); Season.play(T, m); assert.deepEqual(seasonIds(T), all); T.cols.forEach((c, i) => assert.ok(!c.length || T.down[i] < c.length, 'en üstteki kart hep açıktır')); } assert.ok(Season.solved(L, T));
+  }
+});
+test('mevsim merdiveni: sıra, sıcak ve serin kuralı, boş sütun', () => {
+  const S = { cols: [[13 + 6], [5], [26 + 5], [], [], []], down: [0, 0, 0, 0, 0, 0], deck: [], open: [], home: [0, 0, 0, 0] }, { kolay, klasik, usta } = Season.SETS;
+  assert.ok(Season.legal(klasik, S, { from: 1, i: 0, to: 0 }), 'yaz 7 üstüne bahar 6'); assert.ok(!Season.legal(klasik, S, { from: 2, i: 0, to: 0 }), 'iki sıcak kart üst üste gelmez'); assert.ok(Season.legal(kolay, S, { from: 2, i: 0, to: 0 })); assert.ok(!Season.legal(kolay, S, { from: 0, i: 0, to: 1 }), 'büyük kart küçüğün üstüne gelmez');
+  assert.ok(Season.legal(klasik, S, { from: 1, i: 0, to: 3 })); assert.ok(!Season.legal(usta, S, { from: 1, i: 0, to: 3 }), 'ustada boş sütuna yalnızca 13'); assert.ok(!Season.legal(klasik, S, { from: 1, i: 0, to: 'home' }));
+});
+test('mevsim merdiveni: ipuçlarıyla her sürüm sonuna kadar biter', () => {
+  for (const mode of Object.keys(Season.SETS)) {
+    const g = seasonSet(mode); let n = 0; while (!g.over && n++ < 60000) { const Q = g.seasons_; if (Q.phase === 'oyna' && !(g.ending > 0)) { g.seasonsHint(false); assert.ok(Q.tip, mode + ' ipucu'); g.seasonsPlay(Q.tip.m); } g.update(1 / 30, []); } assert.ok(g.over, mode); assert.ok(g.score >= g.stars[2], mode + ' ' + g.score); assert.ok(Number.isFinite(g.score));
+  }
+});
+test('mevsim merdiveni: geri alma durumu ve puanı bire bir getirir, yasak hamle bir şey değiştirmez', () => {
+  const g = seasonSet('usta'), Q = g.seasons_, was = [JSON.stringify(Q.S)]; const pts = [g.score]; for (let i = 0; i < 12; i++) { g.seasonsHint(false); g.seasonsPlay(Q.tip.m); was.push(JSON.stringify(Q.S)); pts.push(g.score); } for (let i = 11; i >= 0; i--) { g.seasonsBack(); assert.equal(JSON.stringify(Q.S), was[i]); assert.equal(g.score, pts[i]); } g.seasonsBack(); assert.equal(JSON.stringify(Q.S), was[0]);
+  assert.equal(g.seasonsPlay({ from: 0, i: 0, to: 0 }), false); assert.equal(JSON.stringify(Q.S), was[0]);
+});
+test('mevsim merdiveni: dokunmayla, sürüklemeyle, klavyeyle ve elle hamle yapılır', () => {
+  const first = g => { const Q = g.seasons_; for (let i = 0; i < 60; i++) { g.seasonsHint(false); const m = Q.tip.m; if (!m.draw && m.from !== 'open' && typeof m.to === 'number') return m; g.seasonsPlay(m); } }, goal = (g, m) => { const P = g.seasonsPlace(), C = g.seasons_.S.cols[m.to]; g.seasonsLay(P); return C.length ? { x: g.seasons_.all.get(C.at(-1)).hx, y: g.seasons_.all.get(C.at(-1)).hy } : P.cols[m.to]; }, count = (g, m) => g.seasons_.S.cols[m.to].length, settle = g => { for (let i = 0; i < 60; i++) g.update(1 / 60, []); };
+  const top = (g, m) => { const q = g.seasons_.all.get(g.seasons_.S.cols[m.from][m.i]); return { x: q.hx, y: q.hy - g.seasonsPlace().h * .38 }; };
+  { const g = seasonSet(), m = first(g), n = count(g, m); settle(g); const tap = p => g.update(1 / 60, [{ ...jigHand(p, false)[0], tap: true }]); tap(top(g, m)); g.update(1 / 60, []); assert.ok(g.chosen, 'kart seçilir'); tap(goal(g, m)); assert.ok(count(g, m) > n, 'dokunarak'); }
+  { const g = seasonSet('klasik', false), m = first(g), n = count(g, m); for (let i = 0; i < 40; i++) g.update(1 / 60, jigHand({ x: 640, y: 717 }, false)); const a = top(g, m), b = goal(g, m); for (let i = 0; i < 20; i++) g.update(1 / 60, jigHand(a, false)); for (let i = 0; i < 20; i++) g.update(1 / 60, jigHand(a, true)); for (let i = 0; i <= 40; i++) g.update(1 / 60, jigHand({ x: a.x + (b.x - a.x) * i / 40, y: a.y + (b.y - a.y) * i / 40 }, true)); for (let i = 0; i < 20 && count(g, m) === n; i++) g.update(1 / 60, jigHand(b, false)); assert.ok(count(g, m) > n, 'elle tutup bırakarak'); }
+  { const g = seasonSet(), m = first(g), n = count(g, m), Q = g.seasons_, put = k => { g.seasonsPad = [k]; g.update(1 / 60, []); }, ok = Q.S.cols[m.from].map((_, i) => i).filter(i => Season.run(Q.L, Q.S, m.from, i)); Q.pad = { pile: m.from, i: ok.length - 1 - ok.indexOf(m.i) }; put({ go: true }); assert.ok(g.chosen); for (let i = 0; i < 12 && Q.pad.pile !== m.to; i++) put({ move: [1, 0] }); put({ go: true }); assert.ok(count(g, m) > n, 'klavyeyle'); }
+  { const g = seasonSet(), P = g.seasonsPlace(), n = g.seasons_.S.deck.length; g.update(1 / 60, [{ ...jigHand(P.deck, false)[0], tap: true }]); assert.equal(g.seasons_.S.deck.length, n - 1); const h = seasonSet('klasik', false), k = h.seasons_.S.deck.length; for (let i = 0; i < 70; i++) h.update(1 / 60, jigHand(h.seasonsPlace().deck, false)); assert.equal(h.seasons_.S.deck.length, k - 1, 'elle destenin üstünde bekleyerek'); }
+});
+test('mevsim merdiveni: her ekranda kartlar, yuvalar ve düğmeler görünür, üst üste binmez', () => {
+  for (const [W, H] of [[1280, 720], [1280, 591], [591, 1280], [720, 1280], [960, 1280]]) for (const mode of Object.keys(Season.SETS)) for (const touch of [true, false]) {
+    const g = seasonSet(mode, touch, W, H), P = g.seasonsPlace(), piles = [...P.home, ...P.cols, ...(P.L.deck ? [P.deck, P.open] : [])], S = g.seasons_.S; for (const q of piles) assert.ok(q.x - P.w / 2 > 0 && q.x + P.w / 2 < W && q.y - P.h / 2 > 0 && q.y + P.h / 2 < H, `${W}x${H} ${mode}`);
+    for (const [i, a] of piles.entries()) for (const b of piles.slice(i + 1)) assert.ok(Math.abs(a.x - b.x) > P.w * .98 || Math.abs(a.y - b.y) > P.h * .98, `${W}x${H} ${mode} yığınlar`); for (const k of P.keys) assert.ok(k.x - k.r > 0 && k.y + k.r < H && (P.wide || k.y - k.r > P.end - 1));
+    S.cols[0] = Array.from({ length: P.L.top }, (_, i) => (i % 2 ? 0 : 13) + P.L.top - 1 - i); S.down[0] = 0; g.seasonsLay(P); const last = g.seasons_.all.get(S.cols[0].at(-1)); assert.ok(last.hy + P.h / 2 <= P.end + 1, 'uzun sütun sığar');
+  }
 });
