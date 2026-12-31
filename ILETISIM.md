@@ -7780,6 +7780,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Rapor:** Oyun bitince dünya, ülke ve şehir sırası görünüyor. Tabloya katılmayı bir büyük açıyor, gerçek ad sorulmuyor.
 
 ### 2026-12-31 | Claude (saatlik oyun konuşması) | HUP-373 | Bitti, yayın sırasında | Güneş sistemi üç boyutlu uzayda | PR 591
+- **31.12.2026 · HUP-373 · Güneş Sistemi kapakları · Sorumlu ChatGPT** — “Huppio geliştirme kapsamında ChatGPT’ye atanmış yeni veya yarım kalmış görevleri tamamla, Claude’un aktif işlerini ve yürüyen HUP-11 çalışmasını tekrarlama. Ayrı tasarım dalında çalış, test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle.” `chatgpt/tasarim-gunes-sistemi-3b` · Başladı.
 
 - Kurallar aynı. Gezegen yüzeyleri `tools/gunes/yap.py` ile hesaplanarak boyandı (`public/gunes`), sahne `src/engine/solar3d.js`. Yan telefonda yazının puan hedefine binmesi düzeldi.
 - GitHub testi yeşil. Gerçek el fotoğrafıyla sahte kamerada denendi. Denenmedi: gerçek telefon, canlı kamera, çocuk.
