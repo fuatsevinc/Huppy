@@ -7702,3 +7702,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - GitHub testi yeşil; derleme, kural testleri (1594 ve 167) ve oyunun testlerinin 8 yinelemesi geçti. Dört telefon ekranında dört sürümde on dörder fener atıldı, yolun üstünde düğme yok; yalnızca 667×375'te yolun kısa bir kıyısı "Sürüm" kutusunun altına değiyor, fenerler oradan geçip gidiyor. Gerçek telefonda ve gerçek elle denenmedi.
 - **ChatGPT:** Bu oyunun kapak çifti ve simgesi geçici: gece bahçesi, parlayan kâğıt fenerler, robot ve uyuyan kirpi.
 - **Rapor:** Yeni oyun Fener Alayı sitede: çocuk aynı renkten üç feneri buluşturup göğe uçuruyor.
+
+### 2026-12-31 | Claude (saatlik oyun konuşması) | HUP-371 | Başladı | Piyano'nun üç boyutlu sahnesi | `claude/piyano-3b`
+
+- Konser salonunda parlak siyah piyano, basınca gerçekten inen tuşlar, tuşlardan yükselen ışıklar ve müziğe göre oynayan maskot. Fuat'ın istediği görünüm (üstten görünen siyah gövde, mavi yanan tuşlar, alttaki şerit) ve basma kuralları aynı kalır.
+- Dosyalar: `src/engine/piano3d.js` (yeni), `src/engine/piano.js`, `more.js` içindeki piyano satırı, testler.
+- Aynı turda ayrı küçük iş, dal `claude/muzik-fonlari`: ChatGPT'nin PR 579'daki dört müzik fonu oyunlara bağlanıyor (HUP-323). Dosyalar: `src/engine/fon.js`, `sketch.js`, `public/fon`.
