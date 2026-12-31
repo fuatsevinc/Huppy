@@ -7,6 +7,10 @@ import './pour.js';
 import { boardText } from './checkers.js';
 import { hush, speak } from './speak.js';
 import { fill, T } from '../i18n/oyun.js';
+import { pixel } from './shield.js';
+
+// Yan ekranda sağ üstteki sayfa düğmelerinin kapladığı yer, gerçek pikselle (en uzunu Hollandaca). Yazı buraya girmez.
+const BAR = 305;
 const TAU = Math.PI * 2, INK = '#15235c', FONT = 'Rubik,system-ui,sans-serif', clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 export const FOUND = 10, HELPED = 5, QUICK = 5, HOLD = .6, SLIP = 1.1;
 // rounds: pencerelerdeki cam sayısı, cam: kamerada (parmak ucu daha kaba olduğu için camlar büyük). quick: bu süreden önce bulunan sayı fazladan puan getirir (0: süre yok). say: bulunan sayı sesli okunur. steps: kaçar kaçar sayılacağı.
@@ -95,7 +99,7 @@ Object.assign(Game.prototype, {
   panesStars() { const B = this.panesGame(), n = l => l.reduce((a, v) => a + v, 0), k = this.touch ? 1 : n(B.cam) / n(B.rounds); return B.stars.map(v => Math.round(v * k / 10) * 10); },
   panesNumber(k) { return (k + 1) * this.panes_.step; },
   panesPlace() {
-    const { U, W, H } = this, cam = !this.touch, wide = W > H; if (wide) { const r = Math.min(H * (cam ? .385 : .395), (W - H * .45) / 2.28), x = Math.max(r * 1.15, Math.min(W * (cam ? .30 : .40), W - H * .45 - r * 1.12)), y = H * .95 - r * 1.09, L = x + r * 1.12, m = (L + W) / 2; return { wide, cam, board: { x, y, r }, card: { x: m - H * .04, y: H * .445, r: H * .105 }, key: { x: m + H * .155, y: H * .445, r: H * .060 }, steps: { x: m, y: H * .60, w: Math.min((W - L) * .74, H * .46), h: H * .026 }, text: { x: W * .39, y: H * .058, z: H * .046, w: W * .43, lines: 1 }, bot: { x: m - H * .02, y: H * .855 } }; }
+    const { U, W, H } = this, cam = !this.touch, wide = W > H; if (wide) { const from = W * .175, to = Math.min(W * .605, W - BAR * pixel(W, H)); const r = Math.min(H * (cam ? .385 : .395), (W - H * .45) / 2.28), x = Math.max(r * 1.15, Math.min(W * (cam ? .30 : .40), W - H * .45 - r * 1.12)), y = H * .95 - r * 1.09, L = x + r * 1.12, m = (L + W) / 2; return { wide, cam, board: { x, y, r }, card: { x: m - H * .04, y: H * .445, r: H * .105 }, key: { x: m + H * .155, y: H * .445, r: H * .060 }, steps: { x: m, y: H * .60, w: Math.min((W - L) * .74, H * .46), h: H * .026 }, text: { x: (from + to) / 2, y: H * .058, z: H * (to < W * .6 ? .041 : .046), w: to - from, lines: to < W * .6 ? 2 : 1 }, bot: { x: m - H * .02, y: H * .855 } }; }
     const top = U * (H > W * 1.4 ? .29 : .23), low = H - U * (cam ? .32 : H > W * 1.5 ? .15 : .03), head = U * .30, r = Math.min(W * .445, (low - top - head) / 2.25), free = low - top - head - r * 2.25, y = top + head + r * 1.125 + free * .30, cy = top + head * .60 + free * .12; return { wide, cam, board: { x: W / 2, y, r }, card: { x: W / 2, y: cy, r: U * .095 }, key: { x: W / 2 + U * .24, y: cy, r: U * .060 }, steps: { x: W / 2 - U * .30, y: cy, w: U * .26, h: U * .026 }, text: { x: W / 2, y: top + U * .035, z: U * .048, w: W * .94, lines: 1 }, bot: !cam && H - y - r > U * .30 ? { x: W / 2, y: 0 } : null };
   },
   panesCell(i, P = this.panesPlace()) { const c = this.panes_.list[i], b = P.board; return { x: b.x + c.x * b.r, y: b.y + c.y * b.r, r: c.r * b.r }; },

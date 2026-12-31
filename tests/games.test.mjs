@@ -6651,6 +6651,16 @@ test('kelime yumağı: tahta, kartlar ve ampul her ekranda sığar, düğmeler p
     const g = yarnSet(mode, touch, W, H), P = g.yarnPlace(), B = P.board, at = [W, H, touch, mode].join(); assert.ok(B.x >= 0 && B.y > 0 && B.x + B.w <= W && B.y + B.h <= H, at); assert.ok(P.C > (W > H ? 26 : 30), at + ' ' + P.C); if (!touch) { assert.ok(P.C > g.U * .075, at + ' kamera ' + P.C / g.U); if (H > W) assert.ok(B.y + B.h <= H - g.U * .29, 'kayıt düğmesi'); } for (const c of P.cards) { assert.ok(c.x - c.w / 2 >= 0 && c.x + c.w / 2 <= W && c.y + c.h / 2 <= H, at); assert.ok(c.x - c.w / 2 > B.x + B.w || c.x + c.w / 2 < B.x || c.y + c.h / 2 <= B.y + 1, at + ' kart tahtaya değmez'); for (const d of P.cards) if (d.i > c.i) assert.ok(Math.abs(d.x - c.x) >= c.w * .98 || Math.abs(d.y - c.y) >= c.h * .98, at); } const k = P.key; assert.ok(k.x + k.r <= W && k.y + k.r <= H && k.y - k.r >= 0, at); for (const c of P.cards) assert.ok(Math.abs(c.x - k.x) > c.w / 2 + k.r * .9 || Math.abs(c.y - k.y) > c.h / 2 + k.r * .9, at + ' ampul karta değmez'); for (const i of g.yarn_.G.keys()) assert.equal(g.yarnAt(g.yarnCell(i)), i);
   }
 });
+test('Sayı penceresi: yan tutulan telefonda yazı sayfa düğmelerinin altına girmez', () => {
+  const had = ['innerWidth', 'innerHeight'].map(k => [k, Object.getOwnPropertyDescriptor(globalThis, k)]);
+  try {
+    for (const [w, h] of [[568, 320], [667, 375], [844, 390], [1280, 720]]) for (const touch of [true, false]) {
+      Object.assign(globalThis, { innerWidth: w, innerHeight: h });
+      const W = 1280, H = Math.round(1280 * h / w), L = Object.assign(Object.create(Game.prototype), { W, H, U: Math.min(W, H), touch }).panesPlace().text, px = W / w;
+      assert.ok((L.x + L.w / 2) / px <= w - 300, `${w}: yazı düğmelere giriyor`); assert.ok(L.w / px > 150, `${w}: yazıya yer kalmadı`);
+    }
+  } finally { for (const [k, d] of had) if (d) Object.defineProperty(globalThis, k, d); else delete globalThis[k]; }
+});
 test('hava tenisi: üç boyutlu kortta top fileyi aşar, bir kez seker, rakete vuruş boyunda gelir; el yakın raketi izler', async () => {
   const { flight } = await import('../src/engine/tennis3d.js'), ys = Array.from({ length: 101 }, (_, i) => flight(i / 100)); assert.ok(ys[50] > .62 + .15); assert.ok(Math.abs(ys[0] - ys[100]) < .1); assert.ok(ys.every(y => y > .05)); assert.equal(ys.filter((y, i) => i && i < 100 && y < ys[i - 1] && y <= ys[i + 1]).length, 1);
   const { g, go } = court('klasik'), seen = []; g.view = { scene: { aimAt(P) { this.P = P; }, see: (p, q) => ({ x: p, y: q }), from: (x, y) => { seen.push(x); return { p: x, q: y }; } } }; for (let n = 0; n < 40; n++) go({ x: 400, y: 100 }); assert.ok(seen.length && Math.abs(g.pong_.at[0] - 400) < 3);
