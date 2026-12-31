@@ -22,7 +22,7 @@ test('ülke tablosu düzgün', () => { assert.ok(COUNTRIES.size > 240); for (con
 
 test('sunucu yönlendirmesi adresi ve aramayı korur, önbelleğe girmez', () => {
   const go = (path, headers) => onRequest({ request: new Request('https://ornek.dev' + path, { headers }) });
-  const r = go('/oyun/kaleci/?a=1', { 'cf-ipcountry': 'DE' }); assert.equal(r.status, 302); assert.equal(r.headers.get('location'), '/de/oyun/kaleci/?a=1'); assert.match(r.headers.get('cache-control'), /no-store/);
+  const r = go('/oyun/kaleci/?a=1', { 'cf-ipcountry': 'DE' }); assert.equal(r.status, 301); assert.equal(go('/', { 'cf-ipcountry': 'DE' }).status, 302); assert.equal(r.headers.get('location'), '/de/oyun/kaleci/?a=1'); assert.match(r.headers.get('cache-control'), /no-store/);
   assert.equal(go('/', { 'cf-ipcountry': 'DE', cookie: 'a=b; dil=tr' }).headers.get('location'), '/tr/'); assert.equal(go('/', { 'cf-ipcountry': 'DE', cookie: 'mdil=tr' }).headers.get('location'), '/de/');
 });
 test('www ve eski adres huppio.com’a gider, deneme adresleri yerinde kalır', () => {

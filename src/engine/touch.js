@@ -2,25 +2,26 @@
 import { bodyAt, drawBody } from './body.js';
 import { handAt } from './hand.js';
 import { WILD } from './wild-animals.js';
+import { Stick, sticks } from './kol.js';
 import { Mood, drawKukla, drawLines } from './kukla.js';
 const TAU = Math.PI * 2, clamp = (v, a, b) => Math.min(b, Math.max(a, v)), RPS = { taş: 'point', kağıt: 'open', makas: 'scissors' };
 
 // Kamerasız oynanan oyunlar. Fuat'ın kararı: her oyun kamerasız da oynanır, yeni oyun bu listeye de eklenir (testi var).
-export const TOUCH = new Set([...WILD, 'sketch', 'crawl', 'catch', 'pop', 'quiz', 'trace', 'seek', 'pairs', 'row', 'hockey', 'color', 'rooms', 'count', 'circuit', 'differ', 'beam', 'scale', 'pizza', 'hours', 'train', 'float', 'molecule', 'homes', 'recycle', 'words', 'sea', 'shade', 'maze', 'brick', 'runner', 'copter', 'isles', 'hedge', 'strider', 'racer', 'hopper', 'helix', 'climber', 'meteor', 'swing', 'jetpack', 'rhythm', 'merge', 'leap', 'bowling', 'hoops', 'golf', 'penalty', 'sled', 'soar', 'dash', 'barrel', 'trial', 'park', 'escort', 'hole', 'dew', 'area', 'patrol', 'lander', 'angler', 'compass', 'puppet', 'route', 'cashier', 'treasure', 'tug', 'prism', 'gears', 'atom', 'acid', 'split', 'echo', 'chain', 'solar', 'atlas', 'grow', 'weather', 'onset', 'lingo', 'sleuth', 'dig', 'lamp', 'boxes', 'facts', 'mask', 'statue', 'angles', 'graph', 'lever', 'orbit', 'bridge', 'magnet', 'periodic', 'equation', 'matter', 'germs', 'organs', 'syllables', 'story', 'typo', 'station', 'timetrip', 'eyes', 'checkers', 'chess', 'depot', 'snake', 'cubes', 'harvest', 'four', 'pour', 'vines', 'hoses', 'hogs', 'sudoku', 'blocks', 'tower', 'flight', 'sling', 'xray', 'slice', 'ball', 'mole', 'pong', 'simon', 'rps', 'beat', 'drums', 'piano', 'wave', 'kick', 'keeper', 'dodge', 'fight', 'foam', 'sax', 'trumpet', 'guitar', 'violin', 'pose', 'free', 'shapes', 'slime', 'aim']);
+export const TOUCH = new Set([...WILD, 'posy', 'lido', 'nook', 'quay', 'parade', 'sketch', 'crawl', 'catch', 'pop', 'quiz', 'trace', 'seek', 'pairs', 'row', 'hockey', 'color', 'rooms', 'count', 'circuit', 'differ', 'beam', 'scale', 'pizza', 'hours', 'train', 'float', 'molecule', 'homes', 'recycle', 'words', 'sea', 'shade', 'maze', 'brick', 'runner', 'copter', 'isles', 'hedge', 'strider', 'racer', 'hopper', 'helix', 'climber', 'meteor', 'swing', 'jetpack', 'rhythm', 'merge', 'leap', 'bowling', 'hoops', 'golf', 'penalty', 'sled', 'soar', 'dash', 'barrel', 'trial', 'park', 'escort', 'hole', 'dew', 'area', 'patrol', 'lander', 'angler', 'archer', 'billiard', 'pinball', 'clump', 'marble', 'shield', 'bike', 'sprinkler', 'halo', 'voxel', 'beacon', 'glimmer', 'orchard', 'cottage', 'bistro', 'pamper', 'compass', 'puppet', 'route', 'cashier', 'treasure', 'tug', 'prism', 'gears', 'atom', 'acid', 'split', 'echo', 'chain', 'solar', 'atlas', 'grow', 'weather', 'onset', 'lingo', 'sleuth', 'dig', 'lamp', 'boxes', 'facts', 'mask', 'statue', 'angles', 'graph', 'lever', 'orbit', 'bridge', 'magnet', 'periodic', 'equation', 'matter', 'germs', 'organs', 'syllables', 'story', 'typo', 'station', 'timetrip', 'eyes', 'checkers', 'chess', 'depot', 'snake', 'cubes', 'harvest', 'four', 'pour', 'vines', 'hoses', 'hogs', 'seasons', 'tiles', 'jigsaw', 'yarn', 'panes', 'iq', 'lantern', 'sudoku', 'blocks', 'tower', 'cargo', 'flight', 'sling', 'xray', 'slice', 'ball', 'mole', 'pong', 'simon', 'rps', 'beat', 'drums', 'piano', 'wave', 'kick', 'keeper', 'dodge', 'fight', 'foam', 'sax', 'trumpet', 'guitar', 'violin', 'pose', 'free', 'shapes', 'slime', 'aim']);
 // Farenin basmadan da el sayıldığı oyunlar. Ötekilerde tıklamak gerekir, yoksa üstünden geçmek vuruş olurdu.
-const HOVER = new Set([...WILD, 'snake', 'flight', 'catch', 'eyes', 'station', 'syllables', 'organs', 'germs', 'matter', 'magnet', 'aim', 'seek', 'slice', 'ball', 'pong', 'kick', 'keeper', 'foam', 'hockey', 'beam', 'brick', 'dig', 'lamp', 'statue']);
+const HOVER = new Set([...WILD, 'snake', 'flight', 'catch', 'eyes', 'station', 'syllables', 'organs', 'germs', 'matter', 'magnet', 'parade', 'aim', 'seek', 'slice', 'ball', 'pong', 'kick', 'keeper', 'foam', 'hockey', 'beam', 'brick', 'dig', 'lamp', 'statue']);
 const DUO = new Set(['hockey', 'beam', 'brick', 'pong']);
 const ARROWS = { ArrowUp: [0, -1], ArrowDown: [0, 1], ArrowLeft: [-1, 0], ArrowRight: [1, 0], w: [0, -1], s: [0, 1], a: [-1, 0], d: [1, 0] };
 // Sayı tuşlarıyla doğrudan vurulan yerler.
-const spots = g => ({ crawl: () => g.crawlSpots(), depot: () => g.depotSpots(), four: () => g.fourSpots(), pour: () => g.pourSpots(), vines: () => g.vinesSpots(), hoses: () => g.hosesSpots(), hogs: () => g.hogsSpots(), sudoku: () => g.sudokuSpots(), blocks: () => g.blocksSpots(), snake: () => g.snakeSpots(), chess: () => g.chessSpots(), checkers: () => g.checkersSpots(), eyes: () => g.eyesSpots(), timetrip: () => g.timetripSpots(), station: () => g.stationSpots(), typo: () => g.typoSpots(), story: () => g.storySpots(), syllables: () => g.syllablesSpots(), color: () => g.colorSpots(), count: () => g.countSpots(), circuit: () => g.circuitSpots(), differ: () => g.differSpots(), beam: () => g.beamSpots(), scale: () => g.scaleSpots(), pizza: () => g.pizzaSpots(), hours: () => g.hoursSpots(), train: () => g.trainSpots(), float: () => g.floatSpots(), molecule: () => g.moleculeSpots(), homes: () => g.homesSpots(), recycle: () => g.recycleSpots(), words: () => g.wordsSpots(), sea: () => g.seaSpots(), shade: () => g.shadeSpots(), maze: () => g.mazeSpots(), compass: () => g.compassSpots(), puppet: () => g.puppetSpots(), route: () => g.routeSpots(), cashier: () => g.cashierSpots(), treasure: () => g.treasureSpots(), tug: () => g.tugSpots(), prism: () => g.prismSpots(), gears: () => g.gearsSpots(), atom: () => g.atomSpots(), acid: () => g.acidSpots(), split: () => g.splitSpots(), echo: () => g.echoSpots(), chain: () => g.chainSpots(), solar: () => g.solarSpots(), atlas: () => g.atlasSpots(), grow: () => g.growSpots(), weather: () => g.weatherSpots(), onset: () => g.onsetSpots(), lingo: () => g.lingoSpots(), sleuth: () => g.sleuthSpots(), dig: () => g.digSpots(), lamp: () => g.lampSpots(), boxes: () => g.boxesSpots(), facts: () => g.factsSpots(), mask: () => g.maskSpots(), statue: () => g.statueSpots(), angles: () => g.angleSpots(), graph: () => g.graphSpots(), lever: () => g.leverSpots(), orbit: () => g.orbitSpots(), bridge: () => g.bridgeSpots(), magnet: () => g.magnetSpots(), periodic: () => g.periodicSpots(), equation: () => g.equationSpots(), matter: () => g.matterSpots(), row: () => g.rowSpots(), pairs: () => g.pairsSpots(), seek: () => g.seekSpots(), quiz: () => g.quizSpots(), simon: () => g.pads(), mole: () => g.holes().map(h => ({ x: h.x, y: h.y - h.r * .5 })), piano: () => g.pianoSpots(), drums: () => g.drumSet(), beat: () => g.rings(), rps: () => g.choices(), shapes: () => g.board?.slots ? [...g.board.pieces, ...g.board.slots] : [], sax: () => g.touchKeys(), trumpet: () => g.touchKeys(), guitar: () => g.touchKeys(), violin: () => g.touchKeys(), ...Object.fromEntries(WILD.map(id => [id, () => g.wildSpots()])) })[g.id]?.() || [];
+const spots = g => ({ posy: () => g.posySpots(), lido: () => g.lidoSpots(), nook: () => g.nookSpots(), quay: () => g.quaySpots(), crawl: () => g.crawlSpots(), depot: () => g.depotSpots(), four: () => g.fourSpots(), pour: () => g.pourSpots(), vines: () => g.vinesSpots(), hoses: () => g.hosesSpots(), hogs: () => g.hogsSpots(), shield: () => g.shieldSpots(), sprinkler: () => g.sprinklerSpots(), voxel: () => g.voxelSpots(), beacon: () => g.beaconSpots(), glimmer: () => g.glimmerSpots(), orchard: () => g.orchardSpots(), cottage: () => g.cottageSpots(), bistro: () => g.bistroSpots(), pamper: () => g.pamperSpots(), lantern: () => g.lanternSpots(), yarn: () => g.yarnSpots(), panes: () => g.panesSpots(), iq: () => g.iqSpots(), jigsaw: () => g.jigsawSpots(), tiles: () => g.tilesSpots(), seasons: () => g.seasonsSpots(), sudoku: () => g.sudokuSpots(), blocks: () => g.blocksSpots(), cargo: () => g.cargoSpots(), snake: () => g.snakeSpots(), chess: () => g.chessSpots(), checkers: () => g.checkersSpots(), eyes: () => g.eyesSpots(), timetrip: () => g.timetripSpots(), station: () => g.stationSpots(), typo: () => g.typoSpots(), story: () => g.storySpots(), syllables: () => g.syllablesSpots(), color: () => g.colorSpots(), count: () => g.countSpots(), circuit: () => g.circuitSpots(), differ: () => g.differSpots(), beam: () => g.beamSpots(), scale: () => g.scaleSpots(), pizza: () => g.pizzaSpots(), hours: () => g.hoursSpots(), train: () => g.trainSpots(), float: () => g.floatSpots(), molecule: () => g.moleculeSpots(), homes: () => g.homesSpots(), recycle: () => g.recycleSpots(), words: () => g.wordsSpots(), sea: () => g.seaSpots(), shade: () => g.shadeSpots(), maze: () => g.mazeSpots(), compass: () => g.compassSpots(), puppet: () => g.puppetSpots(), route: () => g.routeSpots(), cashier: () => g.cashierSpots(), treasure: () => g.treasureSpots(), tug: () => g.tugSpots(), prism: () => g.prismSpots(), gears: () => g.gearsSpots(), atom: () => g.atomSpots(), acid: () => g.acidSpots(), split: () => g.splitSpots(), echo: () => g.echoSpots(), chain: () => g.chainSpots(), solar: () => g.solarSpots(), atlas: () => g.atlasSpots(), grow: () => g.growSpots(), weather: () => g.weatherSpots(), onset: () => g.onsetSpots(), lingo: () => g.lingoSpots(), sleuth: () => g.sleuthSpots(), dig: () => g.digSpots(), lamp: () => g.lampSpots(), boxes: () => g.boxesSpots(), facts: () => g.factsSpots(), mask: () => g.maskSpots(), statue: () => g.statueSpots(), angles: () => g.angleSpots(), graph: () => g.graphSpots(), lever: () => g.leverSpots(), orbit: () => g.orbitSpots(), bridge: () => g.bridgeSpots(), magnet: () => g.magnetSpots(), periodic: () => g.periodicSpots(), equation: () => g.equationSpots(), matter: () => g.matterSpots(), row: () => g.rowSpots(), pairs: () => g.pairsSpots(), seek: () => g.seekSpots(), quiz: () => g.quizSpots(), simon: () => g.pads(), mole: () => g.holes().map(h => ({ x: h.x, y: h.y - h.r * .5 })), piano: () => g.pianoSpots(), drums: () => g.drumSet(), beat: () => g.rings(), rps: () => g.choices(), shapes: () => g.board?.slots ? [...g.board.pieces, ...g.board.slots] : [], sax: () => g.touchKeys(), trumpet: () => g.touchKeys(), guitar: () => g.touchKeys(), violin: () => g.touchKeys(), ...Object.fromEntries(WILD.map(id => [id, () => g.wildSpots()])) })[g.id]?.() || [];
 
 // Kuklanın uçları: tip gövde noktası, a ve b bodyAt açıları, from omuz ya da kalça.
 const JOINTS = [{ tip: 19, a: 'ar', b: 'fr', from: 11, l1: .18, l2: .23, side: 1 }, { tip: 20, a: 'al', b: 'fl', from: 12, l1: .18, l2: .23, side: -1 }, { tip: 27, a: 'tr', b: 'sr', from: 23, l1: .27, l2: .28, side: 1 }, { tip: 28, a: 'tl', b: 'sl', from: 24, l1: .27, l2: .28, side: -1 }];
 
 export class Touch {
-  constructor() { this.clear(); }
+  constructor() { this.stick = new Stick(); this.clear(); }
   // Yeni oyun, menü ya da duraklama: basılı kalan hiçbir şey sonrakine taşınmaz.
-  clear() { this.points = new Map(); this.held = new Set(); this.taps = []; this.cur = null; this.x = null; this.prev = null; this.side = 1; this.lane = 0; this.up = null; this.down = 0; this.last = null; this.pick = 'taş'; this.q = null; this.mood = null; this.grab = null; this.wheel = 0; this.carry = null; }
+  clear() { this.stick.clear(); this.points = new Map(); this.held = new Set(); this.taps = []; this.cur = null; this.x = null; this.prev = null; this.side = 1; this.lane = 0; this.up = null; this.down = 0; this.last = null; this.pick = 'taş'; this.q = null; this.mood = null; this.grab = null; this.wheel = 0; this.carry = null; }
 
   // ---- parmak ve fare. x, y oyun pikselidir.
   press(id, x, y, mouse = false) { this.cur = null; this.points.set(id, { ...this.points.get(id), last: null, drag: false, x, y, x0: x, y0: y, mouse, on: true, fresh: true, track: null, gone: false, swiped: false }); }
@@ -36,6 +37,8 @@ export class Touch {
     if (!down) { this.held.delete(k); if (hit && this.cur) { this.cur.tapped = this.cur.on; this.cur.on = false; } return !!arrow || hit; }
     // Hokeyde, Işık Pası'nda, Tuğla tüneli'nde ve Hava tenisi'nde tuşlar imleci değil, doğrudan tokmağı ya da denizaltıyı götürür: W A S D soldaki, oklar sağdaki oyuncunun.
     if (DUO.has(g.id) && (arrow || hit)) { this.held.add(k); return true; }
+    // Konvoyun çevrimiçi alanında boşluk ve Enter turbodur.
+    if (g.arena_ && (hit || arrow && g.id !== 'snake')) { this.held.add(k); return true; }
     // Robot koşusunda oklar doğrudan robotu oynatır; boşluk ve Enter zıplatır.
     if (g.id === 'runner' && (arrow || hit)) { if (!this.held.has(k)) g.runnerDo(...(arrow || [0, -1])); this.held.add(k); return true; }
     // Bulut adalarında sağ ve sol ok basılı tutulur; yukarı ok, boşluk ve Enter zıplatır.
@@ -56,16 +59,59 @@ export class Touch {
     if (g.id === 'jetpack' && (arrow || hit)) { if (k !== 'ArrowDown') this.held.add(k); return true; }
     // Bulut Kulesi'nde boşluk ve Enter katı bırakır, sağ ve sol ok vinci götürür.
     if (g.id === 'tower' && (arrow || hit)) { if (hit && !this.held.has(k)) (g.towerPad ||= {}).go = true; this.held.add(k); return true; }
+    // Hediye Gemisi'nde sağ ve sol ok paketi götürür, yukarı ok, boşluk ve Enter çevirir, aşağı ok hızlı indirir.
+    if (g.id === 'cargo' && (arrow || hit)) { if (!this.held.has(k)) { const P = g.cargoPad ||= {}; if (hit || arrow[1] < 0) P.turn = 1; else if (arrow[0]) { P.step = arrow[0]; P.hold = 0; } } this.held.add(k); return true; }
     // Gezegen Birleştir'de sağ ve sol ok daireyi götürür, boşluk ve Enter gezegeni bırakır.
     if (g.id === 'merge' && (arrow || hit)) { if (hit && !this.held.has(k)) (g.mergePad ||= {}).go = true; this.held.add(k); return true; }
     // Hortum Bahçesi'nde oklar kareleri gezer, boşluk ve Enter hortumu tutar ya da bırakır.
     if (g.id === 'hoses' && (arrow || hit)) { if (hit ? !this.held.has(k) : true) g.hosesPad = hit ? { go: true } : { move: arrow }; this.held.add(k); return true; }
     // Uykucu Kirpiler'de oklar kareleri gezer, boşluk ve Enter tırmıklar, M işaret koyar.
+    if (g.id === 'halo') { if (g.halo_?.pick) { if (!this.held.has(k)) g.haloPad = arrow ? { move: arrow[0] || arrow[1] } : hit ? { go: true } : /^[1-3]$/.test(k) ? { card: +k } : null; this.held.add(k); return !!(arrow || hit || /^[1-3]$/.test(k)); } if (arrow) { this.held.add(k); return true; } }
+    if (['beacon', 'glimmer', 'orchard', 'cottage'].includes(g.id) && arrow) { this.held.add(k); return true; }
+    // Robotun mutfağında oklar kapları ve fırını gezer, boşluk ve Enter seçer, rakamlar kabın kendisidir.
+    if (g.id === 'bistro' && (arrow || hit || /^[0-9]$/.test(k))) { if (arrow || !this.held.has(k)) g.bistroPad = arrow ? { move: arrow } : hit ? { go: true } : { card: (+k + 9) % 10 }; this.held.add(k); return true; }
+    // Bebek robota bak'ta oklar raftaki eşyaları gezer, boşluk ve Enter eşyayı robota götürür.
+    if (g.id === 'pamper' && (arrow || hit)) { g.pamperPad = arrow ? { move: arrow } : { go: true }; this.held.add(k); return true; }
+    if (g.id === 'voxel' && (arrow || hit || /^[0-7rR]$/.test(k))) { if (arrow || !this.held.has(k)) g.voxelPad = arrow ? { move: arrow } : hit ? { go: true } : /^[0rR]$/.test(k) ? { turn: true } : { card: +k }; this.held.add(k); return true; }
+    if (g.id === 'sprinkler' && (arrow || hit || /^[1-4]$/.test(k))) { if (arrow || !this.held.has(k)) g.sprinklerPad = arrow ? { move: arrow } : hit ? { go: true } : { card: +k }; this.held.add(k); return true; }
+    if (g.id === 'shield' && (arrow || hit || /^[1-5]$/.test(k))) { if (arrow || !this.held.has(k)) g.shieldPad = arrow ? { move: arrow } : hit ? { go: true } : { card: +k }; this.held.add(k); return true; }
     if (g.id === 'hogs' && (arrow || hit || k === 'm')) { if (arrow || !this.held.has(k)) g.hogsPad = arrow ? { move: arrow } : hit ? { go: true } : { sign: true }; this.held.add(k); return true; }
+    // Harf Fenerleri'nde harfler yazılır, geri tuşu siler, oklar tepside gezer, boşluk ve Enter seçer ya da yakar.
+    if (g.id === 'lantern' && (arrow || hit || k === 'Backspace' || /^\p{L}$/u.test(k))) { if (arrow || !this.held.has(k)) (g.lanternPad ||= []).push(arrow ? { move: arrow } : hit ? { go: true } : k === 'Backspace' ? { back: true } : { letter: k }); this.held.add(k); return true; }
+    // Sayı penceresi'nde oklar camları gezer, boşluk ve Enter seçer, ? ipucu verir.
+    if (g.id === 'panes' && (arrow || hit || k === '?')) { if (arrow || !this.held.has(k)) (g.panesPad ||= []).push(arrow ? { move: arrow } : hit ? { go: true } : { tip: true }); this.held.add(k); return true; }
+    // Huppio IQ Test'te oklar kartları gezer, boşluk ve Enter seçer, 1-4 doğrudan seçer.
+    if (g.id === 'iq' && (arrow || hit || /^[1-4]$/.test(k))) { if (arrow || !this.held.has(k)) (g.iqPad ||= []).push(arrow ? { move: arrow } : hit ? { go: true } : { card: +k }); this.held.add(k); return true; }
+    // Kelime Yumağı'nda oklar düğmeleri gezer, boşluk ve Enter ilk ve son harfi seçer, geri tuşu vazgeçer, ? ipucu verir.
+    if (g.id === 'yarn' && (arrow || hit || k === 'Backspace' || k === '?')) { if (arrow || !this.held.has(k)) (g.yarnPad ||= []).push(arrow ? { move: arrow } : hit ? { go: true } : k === '?' ? { tip: true } : { back: true }); this.held.add(k); return true; }
+    // Robot yapbozu'nda oklar parçayı ve yeri seçer, boşluk ve Enter alır ve koyar, geri tuşu bırakır, B resmi, ? yeri gösterir.
+    if (g.id === 'jigsaw' && (arrow || hit || k === 'Backspace' || k === '?' || k === 'b' || k === 'B')) { if (arrow || !this.held.has(k)) (g.jigsawPad ||= []).push(arrow ? { move: arrow } : hit ? { go: true } : k === '?' ? { tip: true } : k === 'Backspace' ? { back: true } : { look: true }); this.held.add(k); return true; }
+    // Taşların Altındaki Resim'de oklar açık taşlarda gezer, boşluk ve Enter seçer, geri tuşu bırakır, K karıştırır, ? bir çift gösterir.
+    if (g.id === 'tiles' && (arrow || hit || k === 'Backspace' || k === '?' || k === 'k' || k === 'K')) { if (arrow || !this.held.has(k)) (g.tilesPad ||= []).push(arrow ? { move: arrow } : hit ? { go: true } : k === '?' ? { tip: true } : k === 'Backspace' ? { back: true } : { mix: true }); this.held.add(k); return true; }
+    // Mevsim Merdiveni'nde oklar yığınlarda ve kartlarda gezer, boşluk ve Enter alır ve koyar, geri tuşu hamleyi siler, D desteden çeker, ? sıradaki hamleyi gösterir.
+    if (g.id === 'seasons' && (arrow || hit || k === 'Backspace' || k === '?' || k === 'd' || k === 'D')) { if (arrow || !this.held.has(k)) (g.seasonsPad ||= []).push(arrow ? { move: arrow } : hit ? { go: true } : k === '?' ? { tip: true } : k === 'Backspace' ? { back: true } : { draw: true }); this.held.add(k); return true; }
+    // Çiçekten Resim'de oklar gezer, boşluk ve Enter diker, X taş koyar, ? ipucu verir.
+    if (g.id === 'posy' && (arrow || hit || k === 'x' || k === '?')) { if (arrow || !this.held.has(k)) (g.posyPad ||= []).push(arrow || (hit ? 'dik' : k === 'x' ? 'tas' : 'ipucu')); this.held.add(k); return true; }
+    // Deniz Simitleri'nde 1, 2, 3 direği seçer, geri tuşu hamleyi siler, ? ipucu verir.
+    if (g.id === 'lido' && (/^[123]$/.test(k) || k === 'Backspace' || k === '?')) { if (!this.held.has(k)) (g.lidoPad ||= []).push(k === '?' ? 'ipucu' : k === 'Backspace' ? 'geri' : k - 1); this.held.add(k); return true; }
+    // Boşluktaki robot'ta oklar robotu yürütür, geri tuşu hamleyi siler, ? ipucu verir.
+    if (g.id === 'nook' && (arrow || k === 'Backspace' || k === '?')) { if (!this.held.has(k)) (g.nookPad ||= []).push(arrow ? { move: arrow } : k === '?' ? { tip: true } : { back: true }); this.held.add(k); return true; }
+    // Yol ver kaptan'da oklar tekneleri gezer ve tutulan tekneyi kaydırır, boşluk ve Enter tutar ya da bırakır, geri tuşu hamleyi siler, ? ipucu verir.
+    if (g.id === 'quay' && (arrow || hit || k === 'Backspace' || k === '?')) { if (arrow || !this.held.has(k)) (g.quayPad ||= []).push(arrow ? { move: arrow } : hit ? { go: true } : k === '?' ? { tip: true } : { back: true }); this.held.add(k); return true; }
     // Pil Salıncağı'nda oklar sarmaşığı seçer, boşluk ve Enter koparır.
     if (g.id === 'vines' && (arrow || hit)) { if (!this.held.has(k)) { const P = g.vinesPad ||= { swipes: [], taps: [] }; if (hit) P.go = true; else P.move = arrow[0] || arrow[1]; } this.held.add(k); return true; }
     // Kancalı robotta boşluk, Enter ve oklar basılı kaldıkça ip tutulur.
     if (g.id === 'swing' && (arrow || hit)) { this.held.add(k); return true; }
+    // Bilye yolunda oklar yolu eğer.
+    if (g.id === 'marble' && arrow) { this.held.add(k); return true; }
+    // Yapışkan topta yukarı ok yürütür, sol ve sağ oklar çevirir.
+    if (g.id === 'clump' && (arrow || hit)) { this.held.add(k); return true; }
+    // Robot tiltinde sol ve sağ ok kendi kolunu, boşluk tuşu ikisini kaldırır.
+    if (g.id === 'pinball' && (arrow || hit)) { this.held.add(k); return true; }
+    // Robot bilardosunda oklar ıstakayı çevirir, boşluk tuşu gerer.
+    if (g.id === 'billiard' && (arrow || hit)) { this.held.add(k); return true; }
+    // Hedef okçusunda oklar nişanı kaydırır, boşluk tuşu yayı gerer.
+    if (g.id === 'archer' && (arrow || hit)) { this.held.add(k); return true; }
     // Balık tutta oklar kancayı yüzdürür.
     if (g.id === 'angler' && arrow) { this.held.add(k); return true; }
     // Aya iniş oklarla da oynanır: yukarı ok motoru yakar, yan oklar modülü eğer.
@@ -77,11 +123,11 @@ export class Touch {
     // Büyüyen damla oklarla kayar, boşluk ve Enter fırlatır.
     if (g.id === 'dew' && (arrow || hit)) { if (hit) { if (!this.held.has(k)) this.dewGo = true; } this.held.add(k); return true; }
     // Aç delik oklarla da gezer.
-    if (g.id === 'hole' && arrow) { this.held.add(k); return true; }
+    if (g.id === 'hole' && arrow && !g.arena_) { this.held.add(k); return true; }
     // Balonu koru'da oklar basılı kaldıkça kalkanı gezdirir.
     if (g.id === 'escort' && arrow) { this.held.add(k); return true; }
     // Şişme parkurda her tuş basılı kaldıkça robot koşar.
-    if (g.id === 'park' && (arrow || hit)) { this.held.add(k); return true; }
+    if (g.id === 'park' && !g.arena_ && (arrow || hit)) { this.held.add(k); return true; }
     // Varil kulesinde her tuş zıplatır, basılı kaldıkça robot bekler.
     if (g.id === 'barrel' && (arrow || hit)) { this.held.add(k); return true; }
     // Hızlı tekerde her tuş basılı kaldıkça robot yuvarlanır, bırakınca zıplar.
@@ -99,6 +145,7 @@ export class Touch {
     // Yaylı robotta sağ ve sol ok basılı kaldıkça robot o yana gider.
     if (g.id === 'hopper' && arrow) { this.held.add(k); return true; }
     // Robot rallisinde sağ ve sol ok basılı kaldıkça direksiyon o yana kırılır.
+    if (g.id === 'bike' && arrow) { this.held.add(k); return true; }
     if (g.id === 'racer' && arrow) { this.held.add(k); return true; }
     // Karşıya geçte her ok basışı bir adımdır; boşluk da ileri götürür.
     if (g.id === 'strider' && (arrow || k === ' ')) { if (!this.held.has(k)) g.striderGo(!arrow || arrow[1] < 0 ? 0 : arrow[0] < 0 ? 1 : arrow[1] > 0 ? 2 : 3); this.held.add(k); return true; }
@@ -134,7 +181,7 @@ export class Touch {
     // Bahçe Hasadı: ürün komşusuna doğru kaydırılır (flick) ya da iki ürüne sırayla dokunulur (poke). Klavyede imleç gezer.
     if (g.id === 'harvest') { g.flick = g.poke = null; g.focus = this.cur; for (const p of [...this.points.values(), ...(this.cur ? [this.cur] : [])]) { const dx = p.x - p.x0, dy = p.y - p.y0, key = p === this.cur; if (!key && (p.on || p.tapped) && !p.swiped && Math.hypot(dx, dy) > U * .05) { p.swiped = true; g.flick = { x0: p.x0, y0: p.y0, x: dx, y: dy }; } else if (p.tapped && !p.swiped) g.poke = { x: p.x, y: p.y }; p.tapped = false; } }
     // Balon atışı bırakınca olur: kalkan parmağın yeri oyuna ayrıca verilir.
-    if (g.id === 'aim') { const up = [...this.points.values(), this.cur].find(p => p?.tapped); g.shot = up ? { x: up.x, y: up.y } : null; if (up) up.tapped = false; }
+    if (g.id === 'aim' || g.id === 'parade') { const up = [...this.points.values(), this.cur].find(p => p?.tapped); g.shot = up ? { x: up.x, y: up.y } : null; if (up) up.tapped = false; }
     // Robot koşusunda kaydırmak hareketi yapar; kenara dokunmak o yana geçirir, ortaya dokunmak zıplatır. Kalkan parmak active içinde silinir, bu yüzden dokunuşa ondan önce bakılır.
     if (g.id === 'runner') { for (const p of this.points.values()) { const dx = p.x - p.x0, dy = p.y - p.y0; if (p.on && !p.swiped && Math.hypot(dx, dy) > U * .05) { p.swiped = true; Math.abs(dx) > Math.abs(dy) ? g.runnerDo(dx, 0) : g.runnerDo(0, dy); } else if (p.tapped) { const k = p.x / g.W; g.runnerDo(...k < .34 ? [-1, 0] : k > .66 ? [1, 0] : [0, -1]); } p.tapped = false; } this.active(g, dt); return []; }
     // Penaltı ustasında parmağın yeri hedeftir, kalkması vuruştur; yorumu penalty.js yapar.
@@ -168,10 +215,44 @@ export class Touch {
         if (p.on && p.fresh) { p.long = 0; p.done = !drive; if (!drive) P.go = true; } if (p.on) { p.long = (p.long || 0) + dt; if (drive) P.x = p.x; } else if (p.tapped) { if (!p.done && (!drive || p.long > .2)) P.go = true; p.tapped = p.done = false; } }
       this.active(g, dt); return [];
     }
+    // Hediye Gemisi'nde parmak yana kayınca paket kayar, dokununca döner, aşağı çekilince hızla iner. İki düğme de aynı işi yapar.
+    if (g.id === 'cargo') {
+      const P = g.cargoPad ||= {}, V = g.cargoPlace(), pad = p => V.keys.findIndex(k => Math.hypot(k.x - p.x, k.y - p.y) < k.r * 1.2); P.dir = clamp([...this.held].reduce((s, k) => s + (ARROWS[k]?.[0] || 0), 0), -1, 1); P.down = [...this.held].some(k => ARROWS[k]?.[1] > 0); P.lit = (P.lit || [0, 0]).map(v => Math.max(0, v - dt));
+      for (const p of this.points.values()) {
+        if (p.fresh && (p.on || p.tapped)) { p.old = 0; p.sx = p.x0; p.far = 0; p.key = pad({ x: p.x0, y: p.y0 }); if (p.key >= 0) { P[p.key ? 'drop' : 'turn'] = 1; P.lit[p.key] = .15; } } if (p.key >= 0) { p.tapped = false; continue; }
+        const dx = p.x - p.x0, dy = p.y - p.y0; p.far = Math.max(p.far || 0, Math.hypot(dx, dy)); if (p.on || p.tapped) { p.old = (p.old || 0) + dt; if (!p.swiped && dy > U * .09 && dy > Math.abs(dx) * 1.5 && p.old < .45) { p.swiped = true; p.tapped = false; P.drop = 1; } else if (!p.swiped && p.far > U * .025) { P.dx = (P.dx || 0) + (p.x - (p.sx ?? p.x)) / V.s; p.sx = p.x; } }
+        if (p.tapped) { if (p.far <= U * .025 && p.old < .4) P.turn = 1; p.tapped = false; }
+      }
+      this.active(g, dt); return [];
+    }
     // Gezegen Birleştir'de daire parmağın altına gider, parmak kalkınca gezegen düşer; kısa dokunuş da dokunulan yere bırakır.
     if (g.id === 'merge') {
       const P = g.mergePad ||= {}; P.dir = [...this.held].reduce((s, k) => s + (ARROWS[k]?.[0] || 0), 0); if (this.held.size) P.x = null; for (const p of this.points.values()) { if (p.on) P.x = p.x; else if (p.tapped) { P.x = p.x; P.go = true; p.tapped = false; } }
       this.active(g, dt); return [];
+    }
+    // Bilye yolunda parmağın bastığı yer orta sayılır; oradan ne yana kayarsa yol o yana eğilir.
+    if (g.id === 'marble') {
+      const p = [...this.points.values()].find(p => p.on), d = [0, 1].map(i => clamp([...this.held].reduce((s, k) => s + (ARROWS[k]?.[i] || 0), 0), -1, 1)), r = Math.min(g.W, g.H) * .11; if (p) { const o = { x: p.x0, y: p.y0 }; g.marblePad = { x: clamp((p.x - o.x) / r, -1, 1), y: clamp((o.y - p.y) / r, -1, 1), at: o }; } else g.marblePad = d[0] || d[1] ? { x: d[0] * .75, y: -d[1] * .85 } : null;
+      for (const q of this.points.values()) q.tapped = false; this.active(g, dt); return [];
+    }
+    // Yapışkan topta parmak basılıyken top yürür, parmağın yeri dönüşü verir.
+    if (g.id === 'clump') {
+      const p = [...this.points.values()].find(p => p.on), dir = (this.held.has('ArrowRight') ? 1 : 0) - (this.held.has('ArrowLeft') ? 1 : 0), go = dir || this.held.has('ArrowUp') || this.held.has(' ') || this.held.has('Enter'); g.clumpPad = go ? { dir, go: true } : { on: !!p, x: p ? p.x : g.W / 2 };
+      this.active(g, dt); return [];
+    }
+    // Robot tiltinde basılan yarı o taraftaki kolu kaldırır; iki parmak ikisini birden.
+    if (g.id === 'pinball') {
+      const P = g.pinballPad ||= { l: 0, r: 0 }, both = this.held.has(' ') || this.held.has('Enter') || this.held.has('ArrowUp'); P.l = both || this.held.has('ArrowLeft') ? 1 : 0; P.r = both || this.held.has('ArrowRight') ? 1 : 0; for (const p of this.points.values()) { if (p.on || p.tapped) P[p.x < g.W / 2 ? 'l' : 'r'] = 1; p.tapped = false; }
+      this.active(g, dt); return [];
+    }
+    // Robot bilardosunda ekrana basan parmak ıstakayı tutar; çekiş ve bırakma billiard.js içinde yorumlanır.
+    if (g.id === 'billiard') {
+      const P = g.billiardPad ||= { held: 0, go: 0, turn: 0 }, ready = g.billiard_?.phase === 'hazir', hold = this.held.has(' ') || this.held.has('Enter'), n = [...this.points].filter(([, p]) => p.on).at(-1); P.on = !!n; if (n) Object.assign(P, { x: n[1].x, y: n[1].y, id: n[0] + ':' + n[1].x0 + ':' + n[1].y0 }); P.dir = clamp([...this.held].reduce((s, k) => s + (ARROWS[k]?.[0] || 0) + (ARROWS[k]?.[1] || 0), 0), -1, 1); P.turn = P.dir ? P.turn + dt : 0; P.slow = P.turn < .3 || P.held > 0; for (const p of this.points.values()) p.tapped = false;
+      if (hold && ready) P.held += dt; else { if (P.held > 0 && ready) P.go = 1; P.held = 0; } this.active(g, dt); return [];
+    }
+    // Hedef okçusunda basılı parmak yayı gerer; kısa dokunuş dokunulan yere kendiliğinden atar.
+    if (g.id === 'archer') {
+      const P = g.archerPad ||= {}, p = [...this.points.values()].filter(p => p.on).at(-1); for (const q of this.points.values()) { if (q.on) q.old = (q.old || 0) + dt; else { if (q.tapped && (q.old || 0) < .3) P.tap = { x: q.x, y: q.y }; q.tapped = false; q.old = 0; } } P.on = !!p; if (p) Object.assign(P, { x: p.x, y: p.y, old: p.old }); P.key = this.held.has(' ') || this.held.has('Enter'); const d = [0, 1].map(i => clamp([...this.held].reduce((s, k) => s + (ARROWS[k]?.[i] || 0), 0), -1, 1)); P.dir = d[0] || d[1] ? d : null; this.active(g, dt); return [];
     }
     // Balık tutta kanca parmağın olduğu yana yüzer.
     if (g.id === 'angler') {
@@ -186,15 +267,28 @@ export class Touch {
       const p = [...this.points.values()].filter(p => p.on).at(-1), d = [0, 1].map(i => clamp([...this.held].reduce((s, k) => s + (ARROWS[k]?.[i] || 0), 0), -1, 1)); g.patrolPad = p ? { x: p.x, y: p.y } : d[0] || d[1] ? { dir: d, k: .6 } : null; for (const q of this.points.values()) if (!q.on) q.tapped = false; this.active(g, dt); return [];
     }
     // Boya bölgesinde robot parmağın durduğu yere koşar, parmak kalkınca durur.
-    if (g.id === 'area') {
+    if (g.id === 'area' && g.mode?.id !== 'arena') {
       const p = [...this.points.values()].filter(p => p.on).at(-1), d = [0, 1].map(i => clamp([...this.held].reduce((s, k) => s + (ARROWS[k]?.[i] || 0), 0), -1, 1)); g.areaPad = p ? { x: p.x, y: p.y } : d[0] || d[1] ? { dir: d } : null; for (const q of this.points.values()) if (!q.on) q.tapped = false; this.active(g, dt); return [];
     }
     // Büyüyen damla ilk parmağın durduğu yere doğru kayar, ikinci parmak fırlatır.
-    if (g.id === 'dew') {
+    if (g.id === 'dew' && g.mode?.id !== 'arena') {
       const on = [...this.points.values()].filter(p => p.on), p = on[0], d = [0, 1].map(i => clamp([...this.held].reduce((s, k) => s + (ARROWS[k]?.[i] || 0), 0), -1, 1)), go = !!this.dewGo || on.length > (this.dewOn || 0) && on.length > 1; this.dewOn = on.length; this.dewGo = false; const was = g.dewPad?.go; g.dewPad = { ...(p ? { x: p.x, y: p.y } : d[0] || d[1] ? { dir: d } : {}), go: go || !!was }; for (const q of this.points.values()) if (!q.on) q.tapped = false; this.active(g, dt); return [];
     }
     // Aç delikte delik parmağın durduğu yere doğru kayar, parmak uzaklaştıkça hızlanır.
-    if (g.id === 'hole') {
+    // Bebek robota bak'ta basılan eşya parmağı izler; tuş basılıysa eşya robotun üstünde kalır.
+    if (g.id === 'pamper') { const L = [...this.points.values()], p = L.filter(p => p.on || p.tapped).at(-1); if (p) g.pamperPad = { x: p.x, y: p.y, fresh: !!p.fresh }; else if (this.held.has(' ') || this.held.has('Enter')) g.pamperPad ||= { go: true }; for (const q of L) if (!q.on) q.tapped = false; this.active(g, dt); return []; }
+    // Robotun mutfağında her dokunuş bir seçimdir.
+    // Boşluktaki robot: kare dokunulduğu an kayar, kaydırma hareketi de aynı işi görür.
+    if (g.id === 'nook') { for (const p of [...this.points.values(), ...this.taps.map(p => ({ x0: p.x, y0: p.y, fresh: true, on: true }))]) { if (p.fresh && (p.on || p.tapped)) g.nookTap(p.x0, p.y0); if (!p.on) p.tapped = false; } this.taps = []; this.active(g, dt); return []; }
+    if (g.id === 'bistro') { for (const p of this.points.values()) { if (p.fresh && (p.on || p.tapped)) g.bistroTap(p.x0, p.y0); if (!p.on) p.tapped = false; } this.active(g, dt); return []; }
+    // Robotun evinde, Robotun bahçesinde, Işık dostlarında ve Fener adasında dokunulan yer hedef olur, parmak kalkınca da robot oraya yürür. Oklar basılı kaldıkça yön verir.
+    if (['beacon', 'glimmer', 'orchard', 'cottage'].includes(g.id)) { const L = [...this.points.values()], p = L.filter(p => p.on || p.tapped).at(-1), d = [0, 1].map(i => clamp([...this.held].reduce((s, k) => s + (ARROWS[k]?.[i] || 0), 0), -1, 1)); g[g.id + 'Pad'] = p ? { x: p.x, y: p.y } : d[0] || d[1] ? { dir: d } : null; for (const q of L) if (!q.on) q.tapped = false; this.active(g, dt); return []; }
+    // Işık çemberinde robot basılı parmağa doğru yürür. Kart açılınca yalnızca o andan sonra basan parmak seçer.
+    if (g.id === 'halo') {
+      const L = [...this.points.values()], pick = g.halo_?.pick; if (pick) { const p = L.find(p => p.on && !p.old); g.haloPress = p ? { x: p.x, y: p.y } : null; } else { g.haloPress = null; for (const p of L) p.old = p.on; const p = L.filter(p => p.on).at(-1), d = [0, 1].map(i => clamp([...this.held].reduce((s, k) => s + (ARROWS[k]?.[i] || 0), 0), -1, 1)); g.haloPad = p ? { x: p.x, y: p.y } : d[0] || d[1] ? { dir: d } : null; }
+      for (const q of L) if (!q.on) q.tapped = false; this.active(g, dt); return [];
+    }
+    if (g.id === 'hole' && g.mode?.id !== 'arena') {
       const p = [...this.points.values()].filter(p => p.on).at(-1), d = [0, 1].map(i => clamp([...this.held].reduce((s, k) => s + (ARROWS[k]?.[i] || 0), 0), -1, 1)); g.holePad = p ? { x: p.x, y: p.y } : d[0] || d[1] ? { dir: d } : null; for (const q of this.points.values()) if (!q.on) q.tapped = false; this.active(g, dt); return [];
     }
     // Balonu koru'da kalkan parmağın biraz üstünde gider; parmak kalkınca olduğu yerde durur.
@@ -202,7 +296,7 @@ export class Touch {
       const p = [...this.points.values()].filter(p => p.on).at(-1), d = [0, 1].map(i => clamp([...this.held].reduce((s, k) => s + (ARROWS[k]?.[i] || 0), 0), -1, 1)); g.escortPad = p ? { x: p.x, y: p.y } : d[0] || d[1] ? { dir: [d[0], -d[1]] } : null; for (const q of this.points.values()) if (!q.on) q.tapped = false; this.active(g, dt); return [];
     }
     // Şişme parkurda parmağın durduğu yer robotun gideceği yerdir; basılıyken koşar, bırakınca bekler. Oklar yana kaydırır, aşağı ok bekletir.
-    if (g.id === 'park') {
+    if (g.id === 'park' && g.mode?.id !== 'arena') {
       const P = g.parkPad ||= { x: 0, go: false }, p = [...this.points.values()].filter(p => p.on).at(-1), k = [...this.held].reduce((s, k) => s + (ARROWS[k]?.[0] || 0), 0), down = [...this.held].some(k => ARROWS[k]?.[1] > 0); if (p) P.x = clamp((p.x - g.W / 2) / (Math.min(g.W, U * 1.6) * .36), -1, 1); else if (k) P.x = clamp(P.x + Math.sign(k) * dt * 2.2, -1, 1); P.go = !!p || (this.held.size > 0 && !down); for (const q of this.points.values()) if (!q.on) q.tapped = false; this.active(g, dt); return [];
     }
     // Varil kulesinde ekrana dokunmak zıplatır, basılı tutmak bekletir.
@@ -241,6 +335,10 @@ export class Touch {
       this.active(g, dt); return [];
     }
     // Robot rallisinde basılı parmak ortadan ne kadar uzaksa araba o kadar döner.
+    // Bisiklette parmağın ortadan uzaklığı gidonu çevirir; oklar da olur.
+    if (g.id === 'bike') {
+      const p = [...this.points.values()].filter(p => p.on).at(-1), k = [...this.held].reduce((s, k) => s + (ARROWS[k]?.[0] || 0), 0), d = p ? (p.x - g.W / 2) / (Math.min(g.W, U * 1.6) * .34) : 0; g.bikeWheel = k ? Math.sign(k) : Math.abs(d) < .08 ? 0 : clamp(d, -1, 1); for (const p of this.points.values()) if (!p.on) p.tapped = false; this.active(g, dt); return [];
+    }
     if (g.id === 'racer') {
       const p = [...this.points.values()].filter(p => p.on).at(-1), k = [...this.held].reduce((s, k) => s + (ARROWS[k]?.[0] || 0), 0), d = p ? (p.x - g.W / 2) / (Math.min(g.W, U * 1.6) * .3) : 0; g.racerWheel = k ? Math.sign(k) : Math.abs(d) < .12 ? 0 : clamp(d, -1, 1); for (const p of this.points.values()) if (!p.on) p.tapped = false;
       this.active(g, dt); return [];
@@ -257,7 +355,9 @@ export class Touch {
     }
     if (g.wild_) this.line(g, dt);
     if (g.id === 'isles') { g.push_ = this.walk(g, dt); this.active(g, dt); return []; }
-    const pts = this.active(g, dt), taps = this.taps.map(p => ({ ...p, hit: true })); this.taps = [];
+    // Yön kolu: parmaklar silinmeden önce bakılır, kolu ve düğmeyi tutanlar oyuna yer olarak gitmez.
+    const lever = sticks(g.id, g.mode?.id) ? this.stick.feed(this.points, g, !!g.arena_) : null; g.kol = !!lever && this.stick.finger; if (lever?.tap) this.taps.push(lever.tap);
+    const pts = this.active(g, dt).filter(p => !lever || p.mouse || p === this.cur || lever.rest.includes(p)), taps = this.taps.map(p => ({ ...p, hit: true })); this.taps = [];
     // Pervaneli robotta her basış, parmağın yerine bakmadan robotu iter.
     if (g.id === 'rhythm') { for (const p of pts) if (p.hit) g.rhythmTap(); return []; }
     if (g.id === 'copter') { for (const p of pts) if (p.hit) g.copterPush(); return []; }
@@ -265,15 +365,17 @@ export class Touch {
     if (g.def.held) { const s = spots(g); g.pts = [...pts, ...taps, ...[...this.held].flatMap(k => s['1234567890'.indexOf(k)] || [])]; return []; }
     // Ritim yağmurunda uzun topu sayı tuşunu basılı tutmak da tutar.
     if (g.id === 'beat') g.keys_ = new Set([...this.held].map(k => '1234567890'.indexOf(k)).filter(i => i >= 0));
-    if (g.id === 'aim') { g.pts = pts; return []; }
+    if (g.id === 'aim' || g.id === 'parade') { g.pts = pts; return []; }
     // Harf çizerken ok tuşları imleci değil, çizginin üstündeki kalemi yürütür.
     if (g.id === 'trace') { const a = [...this.held].map(k => ARROWS[k]).filter(Boolean), x = a.reduce((s, v) => s + v[0], 0), y = a.reduce((s, v) => s + v[1], 0), l = Math.hypot(x, y); g.arrow = l ? { x: x / l, y: y / l } : null; if (l && this.cur) pts.splice(0, pts.length, ...pts.filter(p => p !== this.cur)); }
     // Sapanda oklar imleci değil, lastiği çeker; Enter bırakır.
     if (g.id === 'sling') { const a = [...this.held].map(k => ARROWS[k]).filter(Boolean), c = this.cur; g.arrow = a.length ? { x: a.reduce((s, v) => s + v[0], 0), y: a.reduce((s, v) => s + v[1], 0) } : null; g.fire_ = !!c?.hit; if (c) { c.hit = false; pts.splice(0, pts.length, ...pts.filter(p => p !== c)); } }
     // Açı ustasında oklar çeneyi döndürür, kaldıraçta robotu ya da desteği kaydırır, yörüngede hız okunu çeker; Enter cevap verir.
     // Konvoyda oklar yönü verir; o sırada duran fare imleci unutulur, yoksa tuş bırakılınca robot geri dönerdi.
-    if ((g.id === 'snake' || g.id === 'flight') && [...this.held].some(k => ARROWS[k])) { for (const [id, p] of this.points) if (!p.on) this.points.delete(id); pts.splice(0, pts.length, ...pts.filter(p => p.on)); }
-    if (g.id === 'angles' && !g.angle_?.cards || g.id === 'lever' || g.id === 'orbit' || g.id === 'cubes' || g.id === 'snake' || g.id === 'flight') { const a = [...this.held].map(k => ARROWS[k]).filter(Boolean), c = this.cur; g.arrow = a.length ? { x: a.reduce((s, v) => s + v[0], 0), y: a.reduce((s, v) => s + v[1], 0) } : null; g.fire_ = !!c?.hit; if (c) { c.hit = false; pts.splice(0, pts.length, ...pts.filter(p => p !== c)); } }
+    const convoy = g.id === 'snake' || g.mode?.id === 'arena'; if (convoy) g.boost = this.held.has(' ') || this.held.has('Enter') || lever.push || pts.some(p => p.mouse && p.on);
+    if ((convoy || g.id === 'flight') && [...this.held].some(k => ARROWS[k])) { for (const [id, p] of this.points) if (!p.on) this.points.delete(id); pts.splice(0, pts.length, ...pts.filter(p => p.on)); }
+    if (g.id === 'angles' && !g.angle_?.cards || g.id === 'lever' || g.id === 'orbit' || g.id === 'cubes' || convoy || g.id === 'flight') { const a = [...this.held].map(k => ARROWS[k]).filter(Boolean), c = this.cur; g.arrow = a.length ? { x: a.reduce((s, v) => s + v[0], 0), y: a.reduce((s, v) => s + v[1], 0) } : null; g.fire_ = !!c?.hit; if (c) { c.hit = false; pts.splice(0, pts.length, ...pts.filter(p => p !== c)); } }
+    if (lever?.dir) { g.arrow = lever.dir; pts.length = taps.length = 0; }
     // Buz Küpleri'nde parmak basılan yerden bir yöne kayınca küpler o yana gider; her basış bir kez kaydırır.
     if (g.id === 'cubes') { g.flick = null; for (const p of new Set([...pts, ...this.points.values()])) { const dx = p.x - p.x0, dy = p.y - p.y0; if ((p.on || p.tapped) && !p.swiped && Math.hypot(dx, dy) > U * .05) { p.swiped = true; g.flick = { x: dx, y: dy }; } p.tapped = false; } return []; }
     if (g.id === 'harvest') return [];

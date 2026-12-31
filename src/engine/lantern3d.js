@@ -1,0 +1,77 @@
+// Harf Fenerleri'nin üç boyutlu gece bahçesi: iplere asılı cam fenerler, ay, çit ve ateş böcekleri. Altın fenerler yandıkça bahçe aydınlanır.
+// Kurallar ve dokunma yerleri lantern.js'te düz ekranda kalır; pin() (seek3d.js) her parçayı oradaki ekran noktasına oturtur. Harfleri lantern.js fenerlerin üstüne yazar.
+import { AdditiveBlending, BackSide, BufferAttribute, BufferGeometry, CatmullRomCurve3, CircleGeometry, Color, CylinderGeometry, DirectionalLight, DoubleSide, HemisphereLight, InstancedMesh, LatheGeometry, Mesh, MeshBasicMaterial, MeshPhysicalMaterial, MeshStandardMaterial, Object3D, PlaneGeometry, PMREMGenerator, PointLight, Points, PointsMaterial, RepeatWrapping, Scene, ShaderMaterial, SphereGeometry, SplineCurve, SRGBColorSpace, Texture, TorusGeometry, TubeGeometry, Vector2, Vector3 } from 'three';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { pose } from '../../tools/maskot/robot.js';
+import { OAK, wood } from './chess3d.js';
+import { Room } from './seek3d.js';
+import { image, paint } from './snake3d.js';
+import { GLOW } from './lantern.js';
+const TAU = Math.PI * 2, MAX = 52, FLIES = 46, hash = n => { const v = Math.sin(n * 127.1 + 11.7) * 43758.5453; return v - Math.floor(v); };
+export async function open(root) { const o = new Dusk(); o.dress(await Promise.all(['yaban/yaprakli-bahar.webp?v=9', 'cit/cimen.webp?v=1', 'cit/cicek.webp?v=1'].map(n => image(root + n)))); return o; }
+const tex = i => { const t = new Texture(i); t.colorSpace = SRGBColorSpace; t.wrapS = t.wrapT = RepeatWrapping; t.anisotropy = 4; t.needsUpdate = true; return t; };
+const quarter = (g, k) => { const u = g.attributes.uv; for (let i = 0; i < u.count; i++) u.setXY(i, (k % 2 + u.getX(i)) / 2, (1 - (k >> 1) + u.getY(i)) / 2); return g; };
+
+class Dusk extends Room {
+  light() {
+    // Camda ve pirinçte görünen çevre: lacivert gök, bir yanda ay ışığı, altta ılık parıltı.
+    const e = new Scene(); e.add(new Mesh(new SphereGeometry(50, 32, 20), new ShaderMaterial({ side: BackSide, vertexShader: 'varying vec3 p; void main(){ p=normalize(position); gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }', fragmentShader: 'varying vec3 p; void main(){ vec3 d=normalize(p); vec3 c=mix(vec3(.16,.12,.10),vec3(.20,.28,.62),smoothstep(-.5,.7,d.y)); c+=vec3(.75,.86,1.)*smoothstep(.90,.97,dot(d,normalize(vec3(-.55,.6,.58))))*9.; c+=vec3(1.,.62,.25)*smoothstep(.86,.98,dot(d,normalize(vec3(.6,-.35,.7))))*2.; gl_FragColor=vec4(c,1.); }' })));
+    const p = new PMREMGenerator(this.r); this.s.environment = p.fromScene(e, .02).texture; this.s.environmentIntensity = .9; p.dispose();
+    const k = this.sun = new DirectionalLight('#9fb8ff', 1.7); this.warm = new PointLight('#ffb347', 0, 0, 1); this.cool = new PointLight('#58c4ff', 0, 0, 1); this.s.add(k, k.target, this.warm, this.cool, new HemisphereLight('#7088d8', '#16301f', .85));
+  }
+  walls() {
+    this.sky = new Mesh(new PlaneGeometry(1, 1), new MeshBasicMaterial({ toneMapped: false, map: paint(1024, 1024, x => {
+      const g = x.createLinearGradient(0, 0, 0, 1024); g.addColorStop(0, '#0d1240'); g.addColorStop(.45, '#26357f'); g.addColorStop(.72, '#5a5fa6'); g.addColorStop(.86, '#c08a9a'); g.addColorStop(1, '#e8ab84'); x.fillStyle = g; x.fillRect(0, 0, 1024, 1024);
+      for (let i = 0; i < 230; i++) { const y = hash(i * 3.1) ** 1.4 * 700; x.globalAlpha = (.25 + hash(i * 7) * .75) * (1 - y / 760); x.fillStyle = i % 5 ? '#fff' : '#ffe6b0'; x.beginPath(); x.arc(hash(i) * 1024, y, .6 + hash(i * 5) ** 3 * 2.2, 0, TAU); x.fill(); } x.globalAlpha = 1;
+      x.filter = 'blur(14px)'; for (let i = 0; i < 26; i++) { x.globalAlpha = .10; x.fillStyle = '#d8c6ff'; x.beginPath(); x.ellipse(hash(i * 2) * 1024, 470 + hash(i * 4) * 300, 90 + hash(i) * 150, 9 + hash(i * 9) * 14, 0, 0, TAU); x.fill(); } x.globalAlpha = 1; x.filter = 'blur(3px)'; for (const [c, y, a, q] of [['#4a5496', 800, 60, 5], ['#2c3a6c', 850, 46, 9]]) { x.fillStyle = c; x.beginPath(); x.moveTo(-20, 1040); for (let X = -20; X < 1060; X += 16) x.lineTo(X, y - a * (Math.sin(X / 1024 * q * 3 + q) * .5 + .5) - hash(X + q) * 9); x.lineTo(1060, 1040); x.fill(); } x.filter = 'none';
+    }) })); this.s.add(this.sky);
+    // Ay: açık yüzünde resim durur.
+    this.moon = new Mesh(new CircleGeometry(1, 64), new MeshBasicMaterial({ toneMapped: false, map: paint(512, 512, x => { const g = x.createRadialGradient(210, 200, 40, 256, 256, 260); g.addColorStop(0, '#fffbe8'); g.addColorStop(.7, '#fbeebc'); g.addColorStop(1, '#e6cd8c'); x.fillStyle = g; x.fillRect(0, 0, 512, 512); for (let i = 0; i < 15; i++) { const X = hash(i * 5) * 512, y = hash(i * 9) * 512, r = 12 + hash(i) * 38; x.globalAlpha = .13; x.fillStyle = '#b99a55'; x.beginPath(); x.arc(X, y, r, 0, TAU); x.fill(); } }) })); this.ring = this.glow(1.9); this.s.add(this.ring, this.moon);
+  }
+  glow(k) { this.soft ||= paint(256, 256, x => { const g = x.createRadialGradient(128, 128, 0, 128, 128, 128); g.addColorStop(0, '#fff'); g.addColorStop(.25, '#999'); g.addColorStop(.55, '#333'); g.addColorStop(1, '#000'); x.fillStyle = g; x.fillRect(0, 0, 256, 256); }); return new Mesh(new PlaneGeometry(2 * k, 2 * k), new MeshBasicMaterial({ map: this.soft, blending: AdditiveBlending, transparent: true, depthWrite: false, toneMapped: false, color: '#8a7a4a' })); }
+  things() {
+    const inst = (g, m) => { const o = new InstancedMesh(g, m, MAX); o.frustumCulled = false; o.setColorAt(0, new Color('#fff')); this.s.add(o); return o; }, lathe = p => new LatheGeometry(new SplineCurve(p.map(q => new Vector2(...q))).getPoints(36), 36), body = [[.20, -.36], [.33, -.30], [.375, -.12], [.38, .06], [.34, .24], [.20, .34]];
+    const plain = g => { g = g.index ? g.toNonIndexed() : g; g.deleteAttribute('uv'); return g; }, cap = (r, h, y, k = .8) => plain(new CylinderGeometry(r * k, r, h, 32).translate(0, y, 0)), foot = (r, h, y) => plain(new CylinderGeometry(r, r * .8, h, 32).translate(0, y, 0));
+    // Işık fenerin içindedir; ortası parlak, altı ve üstü daha koyudur.
+    this.core = inst(lathe(body.map(([r, y]) => [r * .93, y * .97])), new MeshBasicMaterial({ toneMapped: false, map: paint(8, 256, x => { const g = x.createLinearGradient(0, 0, 0, 256); g.addColorStop(0, '#8a8a8a'); g.addColorStop(.35, '#e8e8e8'); g.addColorStop(.6, '#fff'); g.addColorStop(1, '#9a9a9a'); x.fillStyle = g; x.fillRect(0, 0, 8, 256); }) }));
+    this.brass = inst(mergeGeometries([cap(.25, .07, .37), cap(.17, .07, .43, .5), foot(.25, .07, -.38), foot(.15, .05, -.43), plain(new TorusGeometry(.075, .02, 10, 24).translate(0, .53, 0)), ...[0, 1, 2, 3, 4, 5].map(i => { const c = new CatmullRomCurve3(body.map(([r, y]) => new Vector3(r + .008, y, 0))); return plain(new TubeGeometry(c, 16, .012, 6).rotateY(i / 6 * TAU + TAU / 12)); })]), new MeshPhysicalMaterial({ color: '#d99a3e', metalness: .85, roughness: .3, clearcoat: .4 }));
+    this.glass = inst(lathe(body), new MeshPhysicalMaterial({ color: '#cfe0ff', transparent: true, opacity: .13, roughness: .06, metalness: 0, clearcoat: 1, envMapIntensity: 2.2, depthWrite: false }));
+    this.halo = inst(new PlaneGeometry(2.3, 2.3).translate(0, 0, -.5), this.glow(1).material.clone()); this.halo.material.color.set('#fff'); this.halo.renderOrder = -1; this.o = new Object3D(); this.tone = new Color(); this.lights = [new Color('#26305e'), new Color(GLOW[1]), new Color('#ffb210').multiplyScalar(1.12)]; this.empty = new Color('#5c6ca6');
+    this.rope = new MeshStandardMaterial({ color: '#c9a675', roughness: .9 }); this.pole = new MeshStandardMaterial({ map: paint(256, 1024, x => wood(x, 0, 0, 256, 1024, OAK, 4, true)), roughness: .7 });
+    const F = this.flies = new Points(new BufferGeometry(), new PointsMaterial({ map: this.soft, blending: AdditiveBlending, transparent: true, depthWrite: false, color: '#d8ff7a', toneMapped: false })); F.geometry.setAttribute('position', new BufferAttribute(new Float32Array(FLIES * 3), 3)); F.frustumCulled = false; this.s.add(F);
+  }
+  dress([bush, grass, bloom]) {
+    const leafy = new MeshStandardMaterial({ map: tex(bush), alphaTest: .4, roughness: .8, side: DoubleSide, color: '#b8c8c0' }), G = tex(grass); this.lawn = new Mesh(new PlaneGeometry(1, 1).rotateX(-Math.PI / 2), new MeshStandardMaterial({ map: G, roughness: .95, color: '#a8c0a8' })); this.turf = G; this.s.add(this.lawn);
+    this.bushes = [0, 1, 2, 3].map(k => { const o = new InstancedMesh(quarter(new PlaneGeometry(1, 1), k), leafy, 14); o.frustumCulled = false; this.s.add(o); return o; }); const b = tex(bloom); this.blooms = new InstancedMesh(new PlaneGeometry(1, 1), new MeshStandardMaterial({ map: b, alphaTest: .4, roughness: .7, side: DoubleSide }), 16); this.blooms.frustumCulled = false; this.s.add(this.blooms);
+  }
+  build(P, W, H, U, cam) {
+    const id = [W, H, cam, P.n].join(); if (id === this.id) return; this.id = id; this.W = W; this.H = H; const D = this.D = H * 2.7, c = this.cam, wide = P.wide; Object.assign(c, { fov: 2 * Math.atan(H / 2 / D) * 180 / Math.PI, aspect: W / H, near: D * .08, far: D * 3 }); c.position.set(0, 0, D); c.updateProjectionMatrix(); for (const o of this.all || []) { this.s.remove(o); o.geometry.dispose(); } this.all = []; const back = -U * .9, d = this.o;
+    this.pin(this.sky, W / 2, H / 2, back * 1.6); this.sky.scale.x *= W * 1.04; this.sky.scale.y *= H * 1.04; for (const m of [this.sky, this.lawn, this.blooms, ...this.bushes]) if (m) m.visible = !cam;
+    // Yer ve çit: çimen öne doğru uzanır, arkasında çalılar durur.
+    const fy = H * (wide ? .80 : .86), low = H / 2 - H * (wide ? 1.12 : 1.06); if (this.lawn) {
+      this.lawn.position.set(0, low, back + D * .3); this.lawn.scale.set(W * 2.4, 1, D * .62); this.turf.repeat.set(W * 2.4 / (U * .5), D * .62 / (U * .5)); const bz = back * 1.2, k = (D - bz) / D, z = U * (wide ? .42 : .40);
+      for (let j = 0; j < 4; j++) { const o = this.bushes[j]; for (let i = 0; i < 14; i++) { const n = i * 4 + j, s = z * (.8 + hash(n) * .55); d.position.set(((n + .5) / 56 - .5) * W * 1.3 * k, (H / 2 - fy) * k + (hash(n * 3) - .4) * z * .5 - (n % 2) * z * .25, bz + (n % 2) * U * .14 + hash(n) * U * .05); d.rotation.set(0, 0, (hash(n * 7) - .5) * .5); d.scale.set(s * (i % 2 ? 1 : -1), s, 1); d.updateMatrix(); o.setMatrixAt(i, d.matrix); } o.instanceMatrix.needsUpdate = true; }
+      for (let i = 0; i < 16; i++) { const s = U * (.13 + hash(i) * .06), q = (D - bz * .6) / D; d.position.set(((i + hash(i * 5) * .7) / 16 - .47) * W * 1.1 * q, (H / 2 - H * (wide ? .93 : .97)) * q + hash(i * 3) * U * .06, bz * .6 + hash(i * 2) * U * .1); d.rotation.set(0, 0, 0); d.scale.set(s, s, 1); d.updateMatrix(); this.blooms.setMatrixAt(i, d.matrix); } this.blooms.instanceMatrix.needsUpdate = true;
+    }
+    this.pin(this.moon, P.moon.x, P.moon.y, -U * .3); this.moon.scale.multiplyScalar(P.moon.r * 1.06); this.ring.visible = !cam; this.pin(this.ring, P.moon.x, P.moon.y, -U * .34); this.ring.scale.multiplyScalar(P.moon.r * 1.06);
+    // İpler: her sıranın kendi ipi vardır, fenerin halkasından geçer. Geniş ekranda sağdaki direğe bağlanır.
+    const left = wide ? -W * .04 : -W * .06, right = wide ? P.X + W * .254 : W * 1.06; this.lines = Array.from({ length: P.R + 1 }, (_, j) => { const s = j ? P.q : P.s, C = j && P.OX || P.X, from = j && P.OX ? P.moon.x + P.moon.r * 1.1 : left, y = (j ? P.past(j - 1) : P.big) - s * .56, half = P.n * s / 2, pts = [[Math.min(from, C - half * 1.08), y - s * .32], [C - half * 1.04, y - s * .03], [C, y + s * .015], [C + half * 1.04, y - s * .03], [right, y - s * .30]].map(([X, Y]) => new Vector3(X - W / 2, H / 2 - Y, 0)), o = new Mesh(new TubeGeometry(new CatmullRomCurve3(pts), 60, Math.max(1.1, s * .018), 8), this.rope); this.s.add(o); this.all.push(o); return o; });
+    if (wide) { const top = P.past(P.R - 1) - P.q * 1.5, h = H * 1.02 - top, o = new Mesh(new CylinderGeometry(H * .013, H * .017, h, 20), this.pole); o.position.set(right - W / 2, H / 2 - top - h / 2, -H * .006); const knob = new Mesh(new SphereGeometry(H * .022, 24, 16), this.brass.material); knob.position.set(right - W / 2, H / 2 - top + H * .012, 0); this.s.add(o, knob); this.all.push(o, knob); }
+    this.sun.position.set(-W * .5, H * .8, D * .5); this.warm.position.set(P.X - W / 2, H / 2 - P.big, U * .55); this.cool.position.copy(this.warm.position); this.flies.material.size = U * .034; this.U = U;
+  }
+  render({ row, past, rows, P, W, H, U, cam, Q, t, dt }) {
+    if (dt > .036 && dt < .2) this.slow++; else this.slow = Math.max(0, this.slow - 2); if (this.slow > 45 && this.scale > .6) { this.scale -= .14; this.slow = 0; } this.size(W, H); this.build(P, W, H, U, cam); this.lines.forEach((l, j) => { l.visible = j <= rows; });
+    const d = this.o, L = [this.core, this.brass, this.glass, this.halo]; let n = 0, gold = 0, blue = 0, m = 0;
+    for (const r of [...row, ...past]) {
+      const s = r.s * (1 + r.pop) * .97, lit = r.m ? r.on : 0, k = 1 + .05 * Math.sin(t * 9 + r.x * .05) * Math.sin(t * 5.3 + r.y); d.position.set(r.x - W / 2, H / 2 - r.y, 0); d.rotation.set(0, 0, r.a); d.scale.setScalar(s); d.position.x -= Math.sin(r.a) * s * .5; d.updateMatrix(); for (const o of L.slice(0, 3)) o.setMatrixAt(n, d.matrix);
+      const base = r.m === 0 ? this.lights[0] : this.empty; this.tone.copy(base); if (r.m) this.tone.lerp(this.lights[r.m], lit).multiplyScalar(1 + (k - 1) * lit); else if (r.m === 0) this.tone.copy(this.empty).lerp(this.lights[0], r.on); this.core.setColorAt(n, this.tone); n++; if (r.m === 2) gold += lit * r.s; if (r.m === 1) blue += lit * r.s;
+      if (lit > .02) { d.position.z = -r.s * .1; d.rotation.z = 0; d.updateMatrix(); this.halo.setMatrixAt(m, d.matrix); this.halo.setColorAt(m++, this.tone.copy(this.lights[r.m]).multiplyScalar(.62 * lit * k)); }
+    }
+    for (const o of L) { o.count = o === this.halo ? m : n; o.visible = o.count > 0; o.instanceMatrix.needsUpdate = true; if (o.instanceColor) o.instanceColor.needsUpdate = true; } this.halo.visible = m > 0 && !cam;
+    // Işık uzaklıkla azalır; ölçek piksel olduğundan güç ekranla büyür.
+    this.warm.intensity += (U * 1.3 * Math.min(1.6, gold / (P.s * 3)) - this.warm.intensity) * Math.min(1, dt * 4); this.cool.intensity += (U * .8 * Math.min(1.4, blue / (P.s * 3)) - this.cool.intensity) * Math.min(1, dt * 4);
+    const f = this.flies.geometry.attributes.position, near = Q.phase === 'son' && Q.won ? 1 : 0; for (let i = 0; i < FLIES; i++) { const a = t * (.15 + hash(i) * .25) + i * 7, X = (hash(i * 3) - .5) * W * 1.05 + Math.sin(a * 2.1) * U * .08, y = (hash(i * 5) - .62) * H * .9 + Math.cos(a * 1.7) * U * .06, on = Math.sin(t * (1 + hash(i)) + i * 2.1) > -.35 || near; f.setXYZ(i, X, on && !cam ? y : -H * 9, -U * .25 + hash(i * 9) * U * .2); } f.needsUpdate = true;
+    const B = P.bot, joy = Q.joy > 0, sad = Q.sad > 0, wait = Q.phase === 'yan', blink = t % 4.1 < .13 ? 1 : 0; this.bot.root.visible = !!B && !(P.wide && H < 430); if (B) this.bot.set(pose({ x: B.x - W / 2, y: H / 2 - B.y + (joy ? Math.abs(Math.sin(t * 7)) * B.s * .22 : Math.sin(t * 1.9) * B.s * .05), z: U * .05, s: B.s * .78, hy: joy ? 0 : -.25, hp: wait ? .12 : 0, hr: joy ? Math.sin(t * 7) * .1 : Math.sin(t) * .04, face: joy ? 'sevinc' : sad ? 'saskin' : Q.idle > 8 ? 'dusun' : 'gulumse', look: wait ? [-.5, -.6] : [-.3, -.1], R: joy ? [-.8, .6, .3] : [-.72, -.5, .3], L: joy ? [.8, .6, .3] : [.66, .2 + Math.sin(t * 3) * .06, .45] }), t, { blink });
+    this.r.render(this.s, this.cam); return this.r.domElement;
+  }
+}

@@ -4,6 +4,7 @@ import '../engine/balloons.js';
 import '../engine/catching.js';
 import '../engine/slicing.js';
 import '../engine/moles.js';
+import '../engine/lotus.js';
 import '../engine/bouncing.js';
 import '../engine/rally.js';
 import { handAt } from '../engine/hand.js';

@@ -3,13 +3,14 @@
 // Çam, kaya ve dağ resimleri tools/doga ile hazırlanır (çoğunu ChatGPT çizdi).
 import { BackSide, BoxGeometry, BufferAttribute, BufferGeometry, CanvasTexture, CapsuleGeometry, Color, CylinderGeometry, DirectionalLight, DoubleSide, DynamicDrawUsage, Group, HemisphereLight, InstancedMesh, LinearFilter, LinearMipmapLinearFilter, Mesh, MeshBasicMaterial, MeshPhysicalMaterial, MeshStandardMaterial, NeutralToneMapping, Object3D, PCFSoftShadowMap, PerspectiveCamera, PlaneGeometry, PMREMGenerator, Points, RepeatWrapping, RingGeometry, Scene, ShaderMaterial, SphereGeometry, SRGBColorSpace, Texture, TorusGeometry, Vector2, Vector3, WebGLRenderer } from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import { Robot, pose, star } from '../../tools/maskot/robot.js';
+import { pose, star } from '../../tools/maskot/robot.js';
+import { dressed } from './kostum3d.js';
 import { MINIS } from './snake.js';
 
 const TAU = Math.PI * 2, clamp = (v, a, b) => Math.min(b, Math.max(a, v)), ease = t => t * t * (3 - 2 * t), hash = n => { const v = Math.sin(n * 127.1 + 11.7) * 43758.5453; return v - Math.floor(v); }, turn = a => ((a + Math.PI) % TAU + TAU) % TAU - Math.PI;
-const SUN = new Vector3(-.80, .50, -.34).normalize(), MAX = 44, PUFFS = 150;
+export const SUN = new Vector3(-.80, .50, -.34).normalize(), MAX = 44, PUFFS = 150;
 // kis-yan.webp içindeki yerler: x, y, en, boy (tools/doga/paket.py yazar).
-const TREES = [[8, 196, 464, 820], [488, 472, 464, 544], [968, 28, 464, 988]], ROCKS = [[1518, 8, 452, 496], [1448, 608, 592, 408]], ATLAS = [2048, 1024];
+export const TREES = [[8, 196, 464, 820], [488, 472, 464, 544], [968, 28, 464, 988]], ROCKS = [[1518, 8, 452, 496], [1448, 608, 592, 408]], ATLAS = [2048, 1024];
 export const image = src => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => no(new Error('resim yok: ' + src)); i.src = src; });
 export const paint = (w, h, f) => { const c = document.createElement('canvas'); c.width = w; c.height = h; f(c.getContext('2d'), c); const t = new CanvasTexture(c); t.colorSpace = SRGBColorSpace; t.anisotropy = 4; return t; };
 
@@ -28,11 +29,12 @@ const at = (g, x, y, z) => g.translate(x, y, z);
 
 export class Winter {
   // all: false ise yalnızca ışık, kar, gökyüzü, savrulan ve yağan kar kurulur (başka karlı oyunlar buradan türer).
-  constructor(side, far, all = true) {
-    const r = this.r = new WebGLRenderer({ antialias: true, powerPreference: 'high-performance' }); r.shadowMap.enabled = true; r.shadowMap.type = PCFSoftShadowMap; r.toneMapping = NeutralToneMapping; r.toneMappingExposure = .78;
+  // r: başka bir sahnenin çizicisi (aynı oyunun iki sahnesi tek çiziciyi paylaşır).
+  constructor(side, far, all = true, r = null) {
+    this.art = [side, far]; r = this.r = r || new WebGLRenderer({ antialias: true, powerPreference: 'high-performance' }); r.shadowMap.enabled = true; r.shadowMap.type = PCFSoftShadowMap; r.toneMapping = NeutralToneMapping; r.toneMappingExposure = .78;
     this.s = new Scene(); this.cam = new PerspectiveCamera(46, 1, 1, 900); this.scale = 1; this.slow = 0; this.o = new Object3D(); this.head = { x: 0, z: 0, yaw: 0, roll: 0, v: 0 }; this.lean = 0; this.eye = null; this.puffs = Array.from({ length: PUFFS }, () => ({ age: 9, life: 1 })); this.puff = 0;
     const wrap = (img, srgb = true) => { const t = new Texture(img); if (srgb) t.colorSpace = SRGBColorSpace; t.anisotropy = 8; t.minFilter = LinearMipmapLinearFilter; t.needsUpdate = true; return t; }; this.side = wrap(side); this.far = wrap(far);
-    this.light(); this.snow(); this.backdrop(); this.dust(); this.flakes(); this.bot = new Robot(); this.s.add(this.bot.root); if (!all) return;
+    this.light(); this.snow(); this.backdrop(); this.dust(); this.flakes(); this.bot = dressed(); this.s.add(this.bot.root); if (!all) return;
     this.minis(); this.crates(); this.rings(); this.star = new Mesh(star(1.5, .55), new MeshPhysicalMaterial({ color: '#ffb914', metalness: .25, roughness: .22, clearcoat: 1, emissive: '#ff9a00', emissiveIntensity: .55 })); this.star.castShadow = true; this.s.add(this.star);
   }
   light() {
@@ -82,11 +84,15 @@ export class Winter {
   ground_(X, Y) { const v = new Vector3(X / this.W * 2 - 1, 1 - Y / this.H * 2, .5).unproject(this.cam).sub(this.cam.position).normalize(), c = this.cam.position, k = v.y < -.03 ? -c.y / v.y : 400; return { x: c.x + v.x * k, z: Math.max(-this.d - 60, c.z + v.z * k) }; }
   aim(o) { const q = this.ground_(o.x, o.y); return { x: (q.x + this.w / 2) * this.P.r + this.P.x, y: (q.z + this.d) * this.P.r + this.P.y }; }
   forest() {
-    this.wood?.geometry.dispose(); if (this.wood) this.s.remove(this.wood); const { w, d } = this, pos = [], uv = [], nor = [], idx = [], list = []; const tall = this.H > this.W, add = (x, z, h, r, flip) => list.push({ x, z, h, r, flip });
+    const { w, d } = this, list = [], add = (x, z, h, r, flip) => list.push({ x, z, h, r, flip });
     const n = Math.round((w + 40) / 2.9); for (let row = 0; row < 3; row++) for (let i = 0; i < n; i++) { const k = i + row * 57, x = -(w + 40) / 2 + (i + .5 + (hash(k) - .5) * .8) * (w + 40) / n; const gap = Math.abs(x - w * .10) / (w * .24); if (hash(k + 9) < [.45, .25, .15][row] || gap < 1 && (row || hash(k + 4) < .8)) continue; add(x, -d - 3.6 - row * 3.4 - hash(k + 3) * 2, 6.5 + hash(k + 5) * 6 + row * 1.5, TREES[Math.floor(hash(k + 7) * 3)], hash(k + 2) > .5); }
     for (const s of [-1, 1]) for (let i = 0; i < d / 2; i++) { const k = i * 2 + (s > 0) + 300, z = -d + 1.5 + i * 2 + hash(k), out = 4.4 + hash(k + 1) * 10; if (z > -d * .12) continue; add(s * (w / 2 + out), z, 8 + hash(k + 5) * 7, TREES[Math.floor(hash(k + 7) * 3)], hash(k + 2) > .5); }
     for (let i = 0; i < 9; i++) { const s = i % 2 ? 1 : -1, z = -d * (.1 + .1 * i), k = i + 500; add(s * (w / 2 + 3.4 + hash(k)), z, 1.7 + hash(k + 1) * 1.6, ROCKS[i % 2], hash(k + 2) > .5); } for (let i = 0; i < 6; i++) add((hash(i + 600) - .5) * w, -d - 3.1, 1.4 + hash(i + 610), ROCKS[i % 2], i % 3 > 0);
-    // Resimler kameraya dönük durur, dibi karın içine biraz gömülür.
+    this.plant(list);
+  }
+  // Resimler kameraya dönük durur, dibi karın içine biraz gömülür.
+  plant(list) {
+    this.wood?.geometry.dispose(); if (this.wood) this.s.remove(this.wood); const pos = [], uv = [], nor = [], idx = [];
     const tilt = Math.min(.5, this.f.p * .45), [AW, AH] = ATLAS; list.sort((a, b) => a.z - b.z); for (const { x, z, h, r, flip } of list) { const b = pos.length / 3, W2 = h * r[2] / r[3] / 2, y = this.land(x, z) - h * (r === ROCKS[0] || r === ROCKS[1] ? .1 : .035); for (const [u, v] of [[0, 0], [1, 0], [1, 1], [0, 1]]) { pos.push(x + (u - .5) * 2 * W2, y + v * h * Math.cos(tilt), z - v * h * Math.sin(tilt)); const U = flip ? 1 - u : u; uv.push((r[0] + U * r[2]) / AW, 1 - (r[1] + (1 - v) * r[3]) / AH); nor.push(0, 1, 0); } idx.push(b, b + 1, b + 2, b, b + 2, b + 3); }
     const g = new BufferGeometry(); g.setAttribute('position', new BufferAttribute(new Float32Array(pos), 3)); g.setAttribute('uv', new BufferAttribute(new Float32Array(uv), 2)); g.setAttribute('normal', new BufferAttribute(new Float32Array(nor), 3)); g.setIndex(idx);
     this.wood = new Mesh(g, this.leaf ||= new MeshBasicMaterial({ map: this.side, alphaTest: .35, transparent: true, side: DoubleSide, toneMapped: false, color: '#ffffff' })); this.wood.castShadow = true; this.wood.frustumCulled = false; this.wood.renderOrder = 1; this.s.add(this.wood);
@@ -119,16 +125,25 @@ export class Winter {
   flakes() {
     const n = 260, p = new Float32Array(n * 3), k = new Float32Array(n); for (let i = 0; i < n; i++) { p.set([hash(i), hash(i + 400), hash(i + 900)], i * 3); k[i] = hash(i + 77); } const g = new BufferGeometry(); g.setAttribute('position', new BufferAttribute(p, 3)); g.setAttribute('k', new BufferAttribute(k, 1)); this.fall = new Points(g, new ShaderMaterial({ transparent: true, depthWrite: false, uniforms: { t: { value: 0 }, H: { value: 700 }, box: { value: new Vector3(60, 24, 40) }, c: { value: new Vector3() } }, vertexShader: 'attribute float k; uniform float t,H; uniform vec3 box,c; varying float a; void main(){ vec3 q=fract(position+vec3(sin(t*.5+k*40.)*.012+t*.012,-t*(.05+k*.05),0.)-c/box); vec4 p=viewMatrix*vec4((q-.5)*box+c,1.); a=smoothstep(3.,9.,-p.z)*.85; gl_Position=projectionMatrix*p; gl_PointSize=max(1.5,(.10+k*.13)*H/-p.z); }', fragmentShader: 'varying float a; void main(){ vec2 p=gl_PointCoord*2.-1.; float d=dot(p,p); if(d>1.) discard; gl_FragColor=vec4(1.,1.,1.,(1.-d)*a); }' })); this.fall.frustumCulled = false; this.fall.renderOrder = 4; this.s.add(this.fall);
   }
-  size(W, H) { const k = Math.min(1, 1500 / Math.max(W, H)) * this.scale, w = Math.round(W * k), h = Math.round(H * k), c = this.r.domElement; if (c.width !== w || c.height !== h) { this.r.setPixelRatio(1); this.r.setSize(w, h, false); this.spray.material.uniforms.H.value = this.fall.material.uniforms.H.value = h / this.tan; } }
+  size(W, H) { const k = Math.min(1, 1500 / Math.max(W, H)) * this.scale, w = Math.round(W * k), h = Math.round(H * k), c = this.r.domElement; if (c.width !== w || c.height !== h) { this.r.setPixelRatio(1); this.r.setSize(w, h, false); } this.spray.material.uniforms.H.value = this.fall.material.uniforms.H.value = h / this.tan; }
   put(m, i, x, y, z, yaw, s, sy = s, pitch = 0, roll = 0) { const o = this.o; o.position.set(x, y, z); o.rotation.set(pitch, yaw, roll, 'YXZ'); o.scale.set(s, sy, s); o.updateMatrix(); m.setMatrixAt(i, o.matrix); }
 
-  // g: oyun, cars: kuyruktaki robotların düz alandaki yerleri. Çizilmiş tuvali döndürür.
-  render({ g, S, cars, t, dt, hurt }) {
-    if (dt > .036 && dt < .2) this.slow++; else this.slow = Math.max(0, this.slow - 2); if (this.slow > 45) { this.slow = 0; if (this.scale > .6) this.scale -= .14; else if (this.sun.shadow.mapSize.x > 1024) { this.sun.shadow.mapSize.set(1024, 1024); this.sun.shadow.map?.dispose(); this.sun.shadow.map = null; } }
-    this.size(this.W, this.H); const h = this.world(S.head), H = this.head, k = 1 - Math.exp(-dt * 9), v = hurt || S.end ? 0 : S.v / g.U, busy = S.go && v > .02;
+  // Yavaş cihazda önce çözünürlük, sonra gölge küçülür, sonra gölge kapanır. Bunlar da yetmezse (saniyede on kareden az) weak olur ve oyun düz çizime geçer.
+  adapt(dt) {
+    if (dt > (this.lag || .036)) this.slow += Math.min(4, dt / .04); else this.slow = Math.max(0, this.slow - 2); if (this.slow > 45) { this.slow = 0; if (this.scale > .6) this.scale -= .14; else if (this.sun.shadow.mapSize.x > 1024) { this.sun.shadow.mapSize.set(1024, 1024); this.sun.shadow.map?.dispose(); this.sun.shadow.map = null; } else if (this.sun.castShadow) this.sun.castShadow = false; else if (this.scale > .4) this.scale -= .1; else if (dt > .1) this.weak = true; }
+  }
+  // Maskotun duruşu: yönü, yatışı, zıplayışı ve yüzü.
+  drive(h, S, U, t, dt, hurt) {
+    const H = this.head, k = 1 - Math.exp(-dt * 9), v = hurt || S.end ? 0 : S.v / U, busy = S.go && v > .02;
     // Robot gittiği yöne döner, dönüşte bütün gövdesiyle yatar; beklerken oyuncuya bakar.
     const to = busy ? Math.atan2(Math.cos(S.ang), Math.sin(S.ang)) : 0, dy = turn(to - H.yaw), was = H.yaw; H.yaw = turn(H.yaw + dy * (1 - Math.exp(-dt * (busy ? 14 : 5)))); const spin = dt ? turn(H.yaw - was) / dt : 0; H.roll += (clamp(-spin * .16, -.5, .5) - H.roll) * k; H.v += (v - H.v) * k; const jump = S.end ? Math.abs(Math.sin(t * 7)) * 1.6 : S.happy < .45 ? Math.sin(S.happy / .45 * Math.PI) * .9 : 0, spinOut = hurt ? S.t * 9 * Math.exp(-S.t * 2.2) : 0;
-    const f = clamp(H.v / .35, 0, 1.3), sw = Math.sin(t * 6), hop = Math.sin(t * 3.1) * .1; this.bot.set(pose({ x: h.x, y: 1.72 + hop + jump * 1.1 - (hurt ? .35 : 0), z: h.z, yaw: H.yaw + spinOut, pitch: f * .34 + (hurt ? Math.sin(S.t * 24) * .12 : 0), roll: H.roll + (hurt ? Math.sin(S.t * 19) * .22 * Math.exp(-S.t) : 0), s: 1.16, hp: -f * .22, hy: clamp(dy, -.6, .6) * .7, hr: -H.roll * .45, face: hurt ? 'uzgun' : S.end || S.happy < .8 ? 'sevinc' : busy ? 'kararli' : 'mutlu', R: S.end || jump ? [-.95, .35, .25] : busy ? [-.86, -.5 + sw * .05, -.42 * f + .1] : [-.92, .12 + .1 * Math.sin(t * 7), .3], L: S.end || jump ? [.95, .35, .25] : busy ? [.86, -.5 - sw * .05, -.42 * f + .1] : [.84, -.72, .22] }), t, { vx: -spin * .05, blink: t % 3.7 < .13 ? 1 : 0 });
+    const f = clamp(H.v / .35, 0, 1.3), sw = Math.sin(t * 6), hop = Math.sin(t * 3.1) * .1; this.bot.sway(t, f); this.bot.set(pose({ x: h.x, y: 1.72 + hop + jump * 1.1 - (hurt ? .35 : 0), z: h.z, yaw: H.yaw + spinOut, pitch: f * .34 + (hurt ? Math.sin(S.t * 24) * .12 : 0), roll: H.roll + (hurt ? Math.sin(S.t * 19) * .22 * Math.exp(-S.t) : 0), s: 1.16, hp: -f * .22, hy: clamp(dy, -.6, .6) * .7, hr: -H.roll * .45, face: hurt ? 'uzgun' : S.end || S.happy < .8 ? 'sevinc' : busy ? 'kararli' : 'mutlu', R: S.end || jump ? [-.95, .35, .25] : busy ? [-.86, -.5 + sw * .05, -.42 * f + .1] : [-.92, .12 + .1 * Math.sin(t * 7), .3], L: S.end || jump ? [.95, .35, .25] : busy ? [.86, -.5 - sw * .05, -.42 * f + .1] : [.84, -.72, .22] }), t, { vx: -spin * .05, blink: t % 3.7 < .13 ? 1 : 0 });
+    return { busy, f, spin, jump };
+  }
+  // g: oyun, cars: kuyruktaki robotların düz alandaki yerleri. Çizilmiş tuvali döndürür.
+  render({ g, S, cars, t, dt, hurt }) {
+    this.adapt(dt);
+    this.size(this.W, this.H); const h = this.world(S.head), H = this.head, { busy, f, spin, jump } = this.drive(h, S, g.U, t, dt, hurt);
     // Küçük robotlar: karda yuvarlanır gibi iner çıkar, önündekine bakar, dönüşte yatar.
     let n = 0, was_ = h; const mini = (x, y, z, yaw, s, c, sq = 1, roll = 0, pitch = 0) => { if (n >= MAX) return; for (const m of [this.body, this.rest, this.glow]) this.put(m, n, x, y, z, yaw, s, s * sq, pitch, roll); this.body.setColorAt(n++, this.tones[c]); };
     cars.forEach((c, i) => { const q = this.world(c), yaw = Math.atan2(was_.x - q.x, was_.z - q.z), wave = Math.sin(t * 9 - i * .9), up = S.end ? Math.abs(Math.sin(S.end * 7 - i * .45)) * 1.5 : busy ? Math.max(0, wave) * .22 : 0, sq = 1 + (busy ? wave * .055 : 0), pop = S.happy < .06 * (i + 3) && S.happy > .06 * i ? 1.22 : 1; mini(q.x, .98 + up, q.z, S.end ? 0 : yaw, pop * .98, S.cars[i], sq, hurt ? Math.sin(S.t * 30 + i) * .25 * Math.exp(-S.t * 1.5) : 0, busy ? .12 : 0); const o = this.o, dx = was_.x - q.x, dz = was_.z - q.z; o.position.set((q.x + was_.x) / 2, .62 + up * .5, (q.z + was_.z) / 2); o.rotation.set(0, Math.atan2(dx, dz), 0); o.scale.set(1, 1, Math.hypot(dx, dz)); o.updateMatrix(); this.wire.setMatrixAt(i, o.matrix); was_ = q; }); this.wire.count = cars.length;

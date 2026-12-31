@@ -7,12 +7,12 @@ const seg = (p, a, b) => { const dx = b.x - a.x, dy = b.y - a.y, t = clamp(((p.x
 
 GAMES.splice(GAMES.findIndex(g => g.id === 'free') + 1, 0,
   { id: 'drums', music: true, icon: 'davul', free: true, tips: true },
-  { id: 'piano', music: true, icon: 'piyano', free: true, fingers: true, glass: true },
+  { id: 'piano', music: true, icon: 'piyano', free: true, fingers: true, glass: true, load: root => import('./piano3d.js').then(m => m.open(root)) },
   { id: 'wave', music: true, icon: 'dalga', free: true, fingers: true });
 GAMES.push(
-  { id: 'simon', icon: 'renkler', lives: 3, tips: true },
-  { id: 'mole', icon: 'köstebek', time: 45, tips: true, art: ['saat', 'yıldız'], modes: [{ id: 'klasik', stars: [8, 20, 35] }, { id: 'usta', how: 'moleMaster', stars: [20, 45, 75] }, { id: 'sayi', how: 'moleNumbers', def: { time: 60, calm: true }, stars: [15, 35, 60] }, { id: 'sakin', how: 'moleCalm', def: { time: 60, calm: true }, stars: [10, 25, 40] }] },   // kuralları moles.js içinde
-  { id: 'pong', icon: 'raket', lives: 3, art: ['robot-merhaba', 'robot-sevinc', 'robot-uzgun', 'buz'], modes: [{ id: 'klasik', stars: [10, 25, 50] }, { id: 'surpriz', how: 'pongSurprise', stars: [15, 35, 70] }, { id: 'cift', how: 'pongDuo', def: { lives: 0 }, stars: [10, 25, 50] }, { id: 'sakin', how: 'pongCalm', def: { lives: 0, time: 60, calm: true }, stars: [5, 12, 20] }] },   // kuralları rally.js içinde
+  { id: 'simon', icon: 'renkler', lives: 3, tips: true, load: root => import('./lotus3d.js').then(m => m.open(root)), modes: [{ id: 'klasik', stars: [3, 10, 21] }, { id: 'ters', how: 'simonBack', stars: [3, 10, 21] }, { id: 'sakin', how: 'simonCalm', def: { lives: 0, time: 75, calm: true }, stars: [3, 6, 15] }] },   // kuralları lotus.js içinde
+  { id: 'mole', icon: 'köstebek', time: 45, tips: true, load: root => import('./mole3d.js').then(m => m.open(root)), art: ['saat', 'yıldız'], modes: [{ id: 'klasik', stars: [8, 20, 35] }, { id: 'usta', how: 'moleMaster', stars: [20, 45, 75] }, { id: 'sayi', how: 'moleNumbers', def: { time: 60, calm: true }, stars: [15, 35, 60] }, { id: 'sakin', how: 'moleCalm', def: { time: 60, calm: true }, stars: [10, 25, 40] }] },   // kuralları moles.js içinde
+  { id: 'pong', icon: 'raket', lives: 3, plain: true, load: root => import('./tennis3d.js').then(m => m.open(root)), art: ['robot-merhaba', 'robot-sevinc', 'robot-uzgun', 'buz'], modes: [{ id: 'klasik', stars: [10, 25, 50] }, { id: 'surpriz', how: 'pongSurprise', stars: [15, 35, 70] }, { id: 'cift', how: 'pongDuo', def: { lives: 0 }, stars: [10, 25, 50] }, { id: 'sakin', how: 'pongCalm', def: { lives: 0, time: 60, calm: true }, stars: [5, 12, 20] }] },   // kuralları rally.js içinde
   { id: 'rps', icon: 'makas', lives: 3, fingers: true });
 
 // ---- sesler
@@ -69,23 +69,6 @@ Object.assign(Game.prototype, {
     for (const l of this.lines || []) for (const [w, a] of [[.05, .18], [.02, .4], [.006, 1]]) { x.globalAlpha = a * (.25 + .75 * l.v); x.strokeStyle = l.c; x.lineWidth = U * w; x.beginPath(); for (let i = 0; i <= 80; i++) { const X = W * i / 80, e = Math.exp(-(((X - l.x) / (W * .3)) ** 2)), Y = l.y + Math.sin(i * (.25 + l.step * .06) - this.clock * 14) * U * .085 * l.v * (.25 + e); i ? x.lineTo(X, Y) : x.moveTo(X, Y); } x.stroke(); }
     x.restore();
   },
-
-  // ---- renk hafızası
-  pads() { const { U, W, H } = this, wide = W > H; return this.set ||= [['#ff3d5a', 330], ['#1e7bff', 392], ['#ffcb2e', 494], ['#1fc24a', 587]].map(([c, f], i) => ({ i, c, f, x: W * (i % 2 ? (wide ? .72 : .75) : (wide ? .28 : .25)), y: H * (i < 2 ? (wide ? .38 : .4) : (wide ? .76 : .66)), r: U * (wide ? .15 : .17), hit: 0 })); },
-  simon(dt, hands) {
-    const P = this.pads(), light = p => { p.hit = 1; try { this.sound?.note(p.f, .8, .7); } catch (e) { console.warn(e); } };
-    for (const p of P) p.hit = Math.max(0, p.hit - dt * 2.4); if (!this.seq) { this.seq = [Math.random() * 4 | 0]; this.show = 0; this.next = .6; }
-    const hits = this.strikes(hands, P, dt, (p, a, b) => seg(p, a, b) < p.r); this.next -= dt;
-    if (this.show < this.seq.length) { this.phase = T.watch; if (this.next <= 0) { light(P[this.seq[this.show++]]); this.next = Math.max(.38, .75 - this.seq.length * .03); this.at = 0; } return; }
-    if (this.next > 0) return; if (this.phase !== T.turn) { this.phase = T.turn; this.idle = 0; } this.idle += dt;
-    const wrong = () => { this.shake = .3; this.show = 0; this.next = 1.2; this.phase = T.rewatch; this.lose(); };
-    if (this.idle > 7) { wrong(); return; }
-    for (const [p] of hits) {
-      this.idle = 0; if (p.i !== this.seq[this.at]) { wrong(); return; }
-      light(p); this.burst(p.x, p.y, p.c, 12, .7); if (++this.at === this.seq.length) { this.gain(this.seq.length, p.x, p.y); this.seq.push(Math.random() * 4 | 0); this.show = 0; this.next = 1.1; this.phase = T.bravo; return; }
-    }
-  },
-  simonDraw(x) { const { U, W, H } = this; for (const p of this.pads()) { const r = p.r * (1 + p.hit * .1), s = r * 2.5; if (p.hit > .02) { x.globalAlpha = p.hit; const g = x.createRadialGradient(p.x, p.y, r * .8, p.x, p.y, r * 1.6); g.addColorStop(0, p.c); g.addColorStop(1, p.c + '00'); x.fillStyle = g; x.beginPath(); x.arc(p.x, p.y, r * 1.6, 0, TAU); x.fill(); } x.globalAlpha = .72 + p.hit * .28; x.drawImage(sprite('renk' + p.i), p.x - s / 2, p.y - s / 2, s, s); x.globalAlpha = 1; if (p.hit > .1) { x.globalAlpha = p.hit * .55; x.fillStyle = '#fff'; x.beginPath(); x.arc(p.x, p.y, r * .92, 0, TAU); x.fill(); x.globalAlpha = 1; } } if (this.wait <= 0 && !this.over) this.label(x, this.phase || '', W / 2, H * (W > H ? .57 : .53), U * .07); },
 
   // ---- taş kağıt makas
   rps(dt, hands) {

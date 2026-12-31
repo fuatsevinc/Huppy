@@ -6,7 +6,7 @@ import './more.js';
 const TAU = Math.PI * 2, clamp = (v, a, b) => Math.min(b, Math.max(a, v)), pickOne = a => a[Math.random() * a.length | 0];
 // colors: ilk tahtadaki renk sayısı, misses: ilk bölümde kaç boşa atıştan sonra yeni sıra iner (0: hiç inmez), far: nişan çizgisinin görünen payı.
 // robots: bölüm, asılı kalan robotların hepsi kurtulunca biter. floor: can gitmez, bu kadar tahta sonra oyun biter. cols ve limit: tahtanın eni ve dolabileceği sıra.
-GAMES.push({ id: 'aim', icon: 'atış', lives: 3, art: ['robot-merhaba', 'robot-sevinc', 'robot-uzgun', 'robot-dusun'], modes: [{ id: 'kolay', colors: 3, misses: 7, far: 1, stars: [80, 300, 600] }, { id: 'orta', colors: 4, misses: 6, far: 1, stars: [80, 300, 600] }, { id: 'zor', colors: 5, misses: 5, far: .45, stars: [60, 200, 450] }, { id: 'kurtar', how: 'aimSave', robots: true, colors: 4, misses: 7, far: 1, stars: [100, 350, 700] }, { id: 'sakin', def: { lives: 0, calm: true }, floor: 6, cols: 7, limit: 7, colors: 3, misses: 0, far: 1, stars: [100, 220, 330] }] });
+GAMES.push({ id: 'aim', icon: 'atış', lives: 3, load: root => import('./aim3d.js').then(m => m.open(root)), art: ['robot-merhaba', 'robot-sevinc', 'robot-uzgun', 'robot-dusun'], modes: [{ id: 'kolay', colors: 3, misses: 7, far: 1, stars: [80, 300, 600] }, { id: 'orta', colors: 4, misses: 6, far: 1, stars: [80, 300, 600] }, { id: 'zor', colors: 5, misses: 5, far: .45, stars: [60, 200, 450] }, { id: 'kurtar', how: 'aimSave', robots: true, colors: 4, misses: 7, far: 1, stars: [100, 350, 700] }, { id: 'sakin', def: { lives: 0, calm: true }, floor: 6, cols: 7, limit: 7, colors: 3, misses: 0, far: 1, stars: [100, 220, 330] }] });
 
 const STEP = Math.sqrt(3) / 2, SIDE = 1.25;   // SIDE: nişanın yana en çok açılması, radyan
 const PAINT = ['#ff3d5a', '#1e7bff', '#ffcb2e', '#1fc24a', '#b14bff', '#ff8a14'];
@@ -81,7 +81,7 @@ Object.assign(Game.prototype, {
   },
   // Robot kurtulur: bir balona tutunup yükselir.
   aimFree(p) { this.falls.push({ ...p, k: ROBOT, up: true, seed: Math.random() * 6, vx: 0, vy: 0 }); this.gain(10, p.x, p.y); this.burst(p.x, p.y, '#7dffea', 18, 1.1); this.aimMood('robot-sevinc', 2.5); this.say('star'); },
-  aimFire() { const B = this.board; this.ball_ = { k: B.cur, ...this.aimPath(this.angle), go: 0 }; B.cur = B.next; B.next = nextColor(B); this.swapped = 0; this.hold_ = 0; this.fired = this.angle; this.say('launch', 1.2); },
+  aimFire() { const B = this.board; this.ball_ = { k: B.cur, ...this.aimPath(this.angle), go: 0 }; B.cur = B.next; B.next = nextColor(B); this.swapped = 0; this.hold_ = 0; this.fired = this.angle; this.kick_ = this.clock; this.say('launch', 1.2); },
   aimNext() { const { L, d } = this.aimPlace(); return { x: L.x + d * 1.75, y: L.y + d * .12 }; },
   aimSwap() { const B = this.board; [B.cur, B.next] = [B.next, B.cur]; this.swapped = 0; this.say('tick'); },
   aim(dt, hands) {
@@ -107,6 +107,7 @@ Object.assign(Game.prototype, {
     const b = this.ball_; if (!b) return; b.go += this.H * 2 * dt / b.s; if (b.go < b.pts.length - 1) return; this.ball_ = null; this.aimLand(b);
   },
   aimLand({ k, spot: [r, c] }) {
+    this.thud_ = { ...this.aimAt(r, c), t: this.clock };
     const B = this.board, { d } = this.aimPlace(); while (B.rows.length <= r) B.rows.push(Array(B.cols).fill(null)); B.rows[r][c] = k; const hit = hits(B, r, c), at = this.aimAt(r, c);
     if (!hit.length) { B.miss++; this.series = 0; this.say('catch', .7); if (this.aimMisses() && B.miss >= this.aimMisses()) this.aimRow(); }
     else {
@@ -133,27 +134,36 @@ Object.assign(Game.prototype, {
     this.gain(20, this.W / 2, this.H * .4); this.confetti(); this.say('cheer'); this.aimMood('robot-sevinc', 3); if (this.level >= this.mode.floor) { this.party = 6; this.finish(); return; }
     this.level++; this.board = newBoard(this.mode, this.level); this.board.slide = this.board.rows.length; this.banner = { t: fill(T.level, { n: this.level }), at: this.clock };
   },
+  // Üç boyutlu sahneye verilenler: konan balonun çevresi kısa süre yaylanır, uçan balon gittiği yöne uzar.
+  aimScene(x, scene, low, wait, nx) {
+    const { W, H } = this, B = this.board, P = this.aimPlace(), { d, L } = P, t = this.clock, list = [], cages = [], add = (k, X, Y, s = 1, o) => k === ROBOT ? cages.push({ x: X, y: Y }) : list.push({ k, x: X, y: Y, s, ...o }), u = this.thud_, age = u ? t - u.t : 9;
+    B.rows.forEach((row, r) => row.forEach((k, c) => { if (k === null) return; const p = this.aimAt(r, c); if (age < .5) { const X = p.x - u.x, Y = p.y - u.y, far = Math.hypot(X, Y) / d; if (far > .1 && far < 3.2) { const f = Math.sin(age * 22) * Math.exp(-age * 8) * .13 * d / far; p.x += X / far / d * f; p.y += Y / far / d * f; } } add(k, p.x, p.y); }));
+    for (const f of this.falls || []) if (f.up) add(2, f.x, f.y - d * 1.25, .8); else add(f.k, f.x, f.y, 1, { z: .6, tilt: f.vx / d * .06 });
+    const fly = this.ball_; if (fly) { const i = Math.min(fly.go, fly.pts.length - 1) | 0, p = fly.pts[i], q = fly.pts[Math.max(0, i - 1)]; add(fly.k, p.x, p.y, 1, { long: .08, tilt: i ? Math.atan2(p.x - q.x, q.y - p.y) * -1 : 0 }); }
+    add(B.cur, L.x + (nx - L.x) * (1 - wait), L.y, .65 + .35 * wait, { z: .3 }); add(B.next, nx + (L.x - nx) * (1 - wait) * .5, L.y + d * .12, .66, { z: .3 });
+    const f = this.face_, name = f && f.till > t ? f.name : '', kick = t - (this.kick_ ?? -9); scene.seat(P, W, H); scene.draw(x, { list, cages, face: sprite('robot-merhaba'), gun: { a: this.angle || 0, back: kick < .3 ? Math.sin(kick / .3 * Math.PI) * .22 : 0, x: L.x, y: L.y }, mood: name === 'robot-sevinc' ? 'joy' : name === 'robot-uzgun' ? 'sad' : low ? 'low' : '', t, dt: t - (this.aimSeen_ ?? t), robot: { x: L.x - d * (this.aimMisses() ? 3.6 : 2.3), y: L.y - d * .2, s: .52, look: clamp(this.angle || 0, -.6, .6) } }); this.aimSeen_ = t;
+  },
   aimDraw(x) {
     if (!this.board || this.over && !this.demo) return; const { U, H } = this, B = this.board, P = this.aimPlace(), { d, x0, x1, top, line, L } = P, put = (k, X, Y, s = d) => k === ROBOT ? cage(x, X, Y, s, this.clock) : x.drawImage(ball(k), X - s * .58, Y - s * .58, s * 1.16, s * 1.16);
-    x.fillStyle = '#0d0a1675'; x.beginPath(); x.roundRect(x0 - U * .008, -U * .1, x1 - x0 + U * .016, H + U * .2, U * .02); x.fill();
+    const scene = this.view?.scene?.balloons ? this.view.scene : null, wait = Math.min(1, this.swapped * 6), nx = this.aimNext().x; x.fillStyle = scene ? '#0d0a164a' : '#0d0a1675'; x.beginPath(); x.roundRect(x0 - U * .008, -U * .1, x1 - x0 + U * .016, H + U * .2, U * .02); x.fill();
     const low = B.rows.length >= B.limit - 1; x.strokeStyle = low ? '#ff5a6e' : '#ffffff60'; x.lineWidth = U * .005 * (low ? 1.6 : 1); x.setLineDash([U * .02, U * .016]); x.beginPath(); x.moveTo(x0, line); x.lineTo(x1, line); x.stroke(); x.setLineDash([]);
-    x.save(); x.beginPath(); x.rect(x0, top - d * .1, x1 - x0, H); x.clip(); B.rows.forEach((row, r) => row.forEach((k, c) => { if (k !== null) { const p = this.aimAt(r, c); put(k, p.x, p.y); } })); x.restore();
-    for (const f of this.falls || []) if (f.up) { x.strokeStyle = '#ffffffc0'; x.lineWidth = d * .04; x.beginPath(); x.moveTo(f.x, f.y - d * .3); x.lineTo(f.x, f.y - d * .9); x.stroke(); put(2, f.x, f.y - d * 1.25, d * .8); pose(x, 'robot-sevinc', f.x, f.y, d * 1.25); } else put(f.k, f.x, f.y);
+    if (scene) this.aimScene(x, scene, low, wait, nx); else { x.save(); x.beginPath(); x.rect(x0, top - d * .1, x1 - x0, H); x.clip(); B.rows.forEach((row, r) => row.forEach((k, c) => { if (k !== null) { const p = this.aimAt(r, c); put(k, p.x, p.y); } })); x.restore(); }
+    for (const f of this.falls || []) if (f.up) { x.strokeStyle = '#ffffffc0'; x.lineWidth = d * .04; x.beginPath(); x.moveTo(f.x, f.y - d * .3); x.lineTo(f.x, f.y - d * .9); x.stroke(); if (!scene) put(2, f.x, f.y - d * 1.25, d * .8); pose(x, 'robot-sevinc', f.x, f.y, d * 1.25); } else if (!scene) put(f.k, f.x, f.y);
     const fly = this.ball_, a = this.angle || 0;
     if (!fly && !(this.wait > 0)) {
       const { pts, s, spot } = this.aimPath(a), n = Math.max(6, pts.length * this.mode.far | 0), gap = Math.max(2, Math.round(d * .42 / s)), move = this.clock * 3 % 1; x.fillStyle = '#fff';
-      for (let i = gap * (1.6 + move); i < n; i += gap) { const p = pts[i | 0]; if (!p) break; x.globalAlpha = .9 - .5 * i / n; x.beginPath(); x.arc(p.x, p.y, d * .075, 0, TAU); x.fill(); } x.globalAlpha = 1;
+      for (let i = gap * ((scene ? 3.2 : 1.6) + move); i < n; i += gap) { const p = pts[i | 0]; if (!p) break; x.globalAlpha = .9 - .5 * i / n; x.beginPath(); x.arc(p.x, p.y, d * .075, 0, TAU); x.fill(); } x.globalAlpha = 1;
       if (this.mode.far === 1 && spot) { const p = this.aimAt(...spot); x.globalAlpha = .55; put(B.cur, p.x, p.y, d * .92); x.globalAlpha = 1; x.strokeStyle = '#fff'; x.lineWidth = d * .05; x.beginPath(); x.arc(p.x, p.y, d * .46, 0, TAU); x.stroke(); }
     }
-    if (fly) { const i = Math.min(fly.go, fly.pts.length - 1), p = fly.pts[i | 0]; put(fly.k, p.x, p.y); }
+    if (fly && !scene) { const i = Math.min(fly.go, fly.pts.length - 1), p = fly.pts[i | 0]; put(fly.k, p.x, p.y); }
     // Atıcı: nişana dönen kısa bir namlu, içinde atılacak balon, yanında sıradaki.
-    x.save(); x.translate(L.x, L.y); x.rotate(a); x.fillStyle = '#ffcb2e'; x.strokeStyle = '#1c1430'; x.lineWidth = d * .07; x.beginPath(); x.moveTo(-d * .34, -d * 1.02); x.lineTo(d * .34, -d * 1.02); x.lineTo(d * .62, 0); x.arc(0, 0, d * .66, .1, Math.PI - .1); x.closePath(); x.fill(); x.stroke(); x.restore();
-    const k = Math.min(1, this.swapped * 6), nx = this.aimNext().x; put(B.cur, L.x + (nx - L.x) * (1 - k), L.y, d * (.65 + .35 * k)); put(B.next, nx + (L.x - nx) * (1 - k) * .5, L.y + d * .12, d * .66);
+    if (!scene) { x.save(); x.translate(L.x, L.y); x.rotate(a); x.fillStyle = '#ffcb2e'; x.strokeStyle = '#1c1430'; x.lineWidth = d * .07; x.beginPath(); x.moveTo(-d * .34, -d * 1.02); x.lineTo(d * .34, -d * 1.02); x.lineTo(d * .62, 0); x.arc(0, 0, d * .66, .1, Math.PI - .1); x.closePath(); x.fill(); x.stroke(); x.restore();
+    put(B.cur, L.x + (nx - L.x) * (1 - wait), L.y, d * (.65 + .35 * wait)); put(B.next, nx + (L.x - nx) * (1 - wait) * .5, L.y + d * .12, d * .66); }
     { x.strokeStyle = '#fff'; x.lineWidth = d * .06; x.lineCap = 'round'; for (const s of [1, -1]) { const X = L.x + d * 1.06, Y = L.y + d * (.12 + s * .13); x.beginPath(); x.moveTo(X - s * d * .15, Y); x.lineTo(X + s * d * .15, Y); x.lineTo(X + s * d * .05, Y - d * .09); x.stroke(); } }
     // Yeni sıraya kalan boşa atış hakkı.
     for (let i = 0, n = this.aimMisses(); i < n; i++) { x.fillStyle = i < n - B.miss ? '#fff' : '#ffffff35'; x.beginPath(); x.arc(L.x - d * (1.15 + (i % 4) * .36), L.y + d * ((i / 4 | 0) * .36 - .05), d * .1, 0, TAU); x.fill(); }
     // Atıcının yanındaki robot olanlara sevinir, üzülür.
-    { const f = this.face_, n = f && f.till > this.clock ? f.name : low ? 'robot-dusun' : 'robot-merhaba', up = n === 'robot-sevinc' ? Math.abs(Math.sin(this.clock * 9)) * d * .2 : Math.sin(this.clock * 2.4) * d * .05; pose(x, n, L.x - d * (this.aimMisses() ? 3.6 : 2.3), L.y - d * .25 - up, d * 1.8); }
+    if (!scene) { const f = this.face_, n = f && f.till > this.clock ? f.name : low ? 'robot-dusun' : 'robot-merhaba', up = n === 'robot-sevinc' ? Math.abs(Math.sin(this.clock * 9)) * d * .2 : Math.sin(this.clock * 2.4) * d * .05; pose(x, n, L.x - d * (this.aimMisses() ? 3.6 : 2.3), L.y - d * .25 - up, d * 1.8); }
     if (this.over_ > 0 && this.over_ < .6) { const N = this.aimNext(); x.strokeStyle = '#ffcb2e'; x.lineWidth = d * .1; x.beginPath(); x.arc(N.x, N.y, d * .5, -TAU / 4, -TAU / 4 + TAU * this.over_ / .6); x.stroke(); }
     // Kamerada beklemenin dolduğunu parmağın çevresindeki halka gösterir.
     if (!this.touch && this.pointing && this.mark && !fly) { const f = clamp((this.hold_ || 0) / this.need_, 0, 1), r = U * .045; for (const [c, w, e] of [['#1c143090', .018, 1], ['#ffcb2e', .012, f]]) { x.strokeStyle = c; x.lineWidth = U * w; x.beginPath(); x.arc(this.mark.x, this.mark.y, r, -TAU / 4, -TAU / 4 + TAU * e); x.stroke(); } }
