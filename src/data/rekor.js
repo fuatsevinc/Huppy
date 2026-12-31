@@ -8,7 +8,8 @@ export const face = v => FACES.includes(v), number = v => Number.isInteger(v) &&
 export const versionId = (kind, mode) => [kind?.id, mode?.id].filter(Boolean).join('-') || 'tek';
 // Yıldız eşiği olan her sürümün tablosu vardır; değer kabul edilen en yüksek puandır. Çevrimiçi alan (arena) öbür sürümlerle karşılaştırılamaz.
 // Huppio IQ Test'in sürümleri yaş gruplarıdır: puanı saklamak çocuğun yaşını da ülke ve şehriyle birlikte saklamak olurdu, bu yüzden tablosu yoktur.
-export const CLOSED = ['iq'];
+// Yasak Kelime ile Gizli Robot'ta puanı oyun değil aile verir, oyuncu sayısı da her seferinde değişir; dünya sırası anlamsız olurdu.
+export const CLOSED = ['iq', 'nosay', 'decoy'];
 export function versions(game, fallback) {
   if (CLOSED.includes(game.id)) return {};
   const list = game.modes || [null], out = {};

@@ -96,6 +96,8 @@ import './lantern.js';
 import './yarn.js';
 import './panes.js';
 import './iq.js';
+import './nosay.js';
+import './decoy.js';
 import './jigsaw.js';
 import './tiles.js';
 import './seasons.js';

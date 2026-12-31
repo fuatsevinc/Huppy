@@ -94,6 +94,8 @@ import '../engine/lantern.js';
 import '../engine/yarn.js';
 import '../engine/panes.js';
 import '../engine/iq.js';
+import '../engine/nosay.js';
+import '../engine/decoy.js';
 import '../engine/jigsaw.js';
 import '../engine/tiles.js';
 import '../engine/seasons.js';
@@ -308,6 +310,8 @@ const CONTENT = {
   hogs: { slug: 'uykucu-kirpiler', category: 'zihin', color: '#c96a2b' },
   lantern: { slug: 'harf-fenerleri', category: 'zihin', color: '#2f45a8' },
   iq: { slug: 'huppio-iq-test', category: 'zihin', color: '#5b3bb8' },
+  nosay: { slug: 'yasak-kelime', category: 'zihin', color: '#c9283f' },
+  decoy: { slug: 'gizli-robot', category: 'zihin', color: '#17877f' },
   panes: { slug: 'sayi-penceresi', category: 'zihin', color: '#2f6fc4' },
   yarn: { slug: 'kelime-yumagi', category: 'zihin', color: '#c0457a' },
   jigsaw: { slug: 'robot-yapbozu', category: 'zihin', color: '#1f8f9e' },
