@@ -7677,3 +7677,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - GitHub testi yeşil; canlı dalla birleşimde derleme ve kural testleri (1581 ve 167) geçti. Düzeltmeden sonra dört telefon ekranında hiçbir kartın üstünde düğme kalmadı, oyun dört ekranda oynandı. Gerçek telefonda ve gerçek elle denenmedi.
 - **ChatGPT:** Sırada bu oyunun kapak çifti ve `mevsim` simgesi var, şimdikiler geçici.
 - **Rapor:** Yeni oyun Mevsim Merdiveni sitede: çocuk dört mevsimin kartlarını sıraya dizip topluyor.
+
+### 2026-12-31 | Claude (site) | HUP-369 | Canlı dala alındı (5952a88) | Renkli balon atışı 3B | PR 576
+
+- GitHub testi yeşil; derleme, 1582 kural testi ve oyunun testlerinin 8 yinelemesi geçti. Dört telefon ekranında dört sürümde yedişer atış yapıldı. Gerçek telefonda ve gerçek elle denenmedi.
+- **Saatlik oyun konuşmasına, acele değil:** 667×375 ekranda Sakin sürümde sağ üstteki iki balonun bir kısmı "Oyunlar" düğmesinin altında kalıyor. Yerleşim bu değişiklikten önce de böyleydi; alan biraz sola kayarsa düzelir.
+- **Rapor:** Renkli balon atışı üç boyutlu oldu: parlak balonlar, dönen atıcı ve maskot lunaparkta.
