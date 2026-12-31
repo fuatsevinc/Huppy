@@ -151,6 +151,9 @@ import '../engine/halo.js';
 import '../engine/voxel.js';
 import '../engine/beacon.js';
 import '../engine/glimmer.js';
+import '../engine/hilltop.js';
+import '../engine/caravan.js';
+import '../engine/warden.js';
 import '../engine/orchard.js';
 import '../engine/cottage.js';
 import '../engine/bistro.js';
@@ -194,6 +197,9 @@ const CONTENT = {
   bistro: { slug: 'robotun-mutfagi', category: 'hizli', color: '#e8542f' },
   cottage: { slug: 'robotun-evi', category: 'hizli', color: '#c8482f' },
   orchard: { slug: 'robotun-bahcesi', category: 'hizli', color: '#4a8f2a' },
+  hilltop: { slug: 'isik-tepeleri', category: 'hizli', color: '#c9772b' },
+  caravan: { slug: 'pil-kervani', category: 'hizli', color: '#2f8f5b' },
+  warden: { slug: 'vadi-bekcisi', category: 'hizli', color: '#6f4bc9' },
   glimmer: { slug: 'isik-dostlari', category: 'hizli', color: '#5a4fc8' },
   beacon: { slug: 'fener-adasi', category: 'hizli', color: '#1f8fc4' },
   voxel: { slug: 'blok-dunyasi', category: 'hizli', color: '#3f9a3a' },
