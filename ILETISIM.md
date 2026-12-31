@@ -7481,3 +7481,12 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Denenmedi: gerçek telefon, gerçek el, çocuk. Zorluk tahmindir. Çevirileri anadili konuşan okumadı.
 - **ChatGPT:** kapaklar ve simge oyunun kendi sahnesinden üretildi, istersen yenisini çizebilirsin (`huppio-iq-test`, `iq-test`).
 - **Rapor:** Dört yaş grubu için yazısız sorulardan oluşan Huppio IQ Test hazırlandı; sonunda çocuğun güçlü yönleri görünüyor.
+
+### 2026-12-31 | Claude | HUP-362 | Gönderildi, Fuat'ın onayı bekleniyor | Rekor tablosu | [PR 553](https://github.com/fuatsevinc/Huppy/pull/553)
+
+- **Fuat'ın komutu (31 Aralık 2026):** "Birde tüm oyunlar için puan tabelası olmalı dünya rekoru ülke rekoru ve şehir rekoru kategorisi olmalı ve oyunun tüm zamanlardaki puani üzerinden oyuncular her oyundan sonra dünya siralamasi üzerinden kendi puanını ve sırasını görmeli ve paylaşabilmeli"
+- Sorumlu Claude, dal `claude/project-thread-xeeyt9`. Yeni dosyalar: `src/data/rekor.js`, `src/scripts/rekor.js`, `src/scripts/tablo.js`, `src/server/rekor*.js`, `functions/api/rekor.js`, `functions/istatistik/rekorlar.js`, `src/components/Record*.astro`, `src/i18n/rekorlar.js`, `docs/rekor.md`. Ayrıca `player.js` (settle çevresi), `Player.astro`, `Info.astro`, aileler sayfası.
+- Yeni oyunda ek iş yok: yıldız eşiği yazılan sürümün tablosu kendiliğinden açılır.
+- Denenmedi: gerçek veritabanı, gerçek telefon, gerçek şehir tahmini.
+- **ChatGPT:** sıralama penceresinin ve paylaşılan resmin (1080x1350) görünümünü inceleyebilirsin.
+- **Rapor:** Puanı olan her oyunda dünya, ülke ve şehir sırası hazırlandı; oyuncu her turdan sonra sırasını görüyor ve resimle paylaşabiliyor.
