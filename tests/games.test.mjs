@@ -92,6 +92,7 @@ import * as Beacon from '../src/engine/beacon.js';
 import * as Glimmer from '../src/engine/glimmer.js';
 import * as Orchard from '../src/engine/orchard.js';
 import * as Cottage from '../src/engine/cottage.js';
+import * as Bistro from '../src/engine/bistro.js';
 import * as Hoop from '../src/engine/hoops.js';
 import * as Golf from '../src/engine/golf.js';
 import { BIRDS, Land, project } from '../src/engine/flight.js';
@@ -6671,12 +6672,45 @@ test('robotun evi: ev dolunca yeni ev gelir, ekran dönünce oyun sürer', () =>
   const { g, Q } = cottageNew('klasik'); Q.set.fill(true); Q.set[3] = false; Q.bag = 3; cottageTap(g, Q.P.rooms[1].x, 1, 3.2); assert.ok(Q.done > 0); assert.equal(g.score, 3 + 6 + 15); run60(g, 4.2); assert.equal(Q.home, 1); assert.ok(Q.set.every(v => !v)); assert.equal(Q.porch.filter(k => k != null).length, 1);
   Q.set[7] = true; Q.bag = 9; const t = g.turned(720, 1280, {}); t.wait = 0; run60(t, 1); assert.ok(t.cottage_.P.tall); assert.ok(t.cottage_.set[7]); assert.equal(t.cottage_.bag, 9); assert.equal(t.cottage_.home, 1); assert.deepEqual(t.cottage_.P, Cottage.plan(720, 1280));
 });
+// ---- Robotun mutfağı
+// Yapay oyuncu: advise() sıradaki işi söyler; oyuncu oraya dokunur, parmağını orada tutar ya da oklarla gidip boşluğa basar.
+const bistroBot = (mode, by, { W = 1280, H = 720, secs = 500, lag = .8, stop } = {}) => {
+  const g = new Game('bistro', W, H, null, { touch: by !== 'el', mode }), t = new Touch(), hz = 30; let n = 0, aim = { x: W / 2, y: H * .02 }, down = false; g.wait = 0;
+  for (let i = 0; i < hz * secs && !g.over && !stop?.(g); i++) {
+    const Q = g.bistro_; if (down) { t.release(1); down = false; }
+    if (Q && (n -= 1 / hz) <= 0) { n = by === 'el' ? .55 : lag; const a = Bistro.advise(Q), at = a && Bistro.spots(Q).findIndex(s => s.k === a.k && s.i === a.i); aim = { x: W / 2, y: H * .02 }; if (a) { const s = Bistro.spots(Q)[at], p = g.bistroPoint(s.x, s.y, .15);
+      if (by === 'dokun') { t.press(1, p.x, p.y); down = true; } else if (by === 'el') { if (!Q.wasOut) { Q.wasOut = true; n = .12; } else { Q.wasOut = false; aim = p; } } else { const k = Q.pad === at ? ' ' : at === 10 ? 'ArrowUp' : Q.pad === 10 ? 'ArrowDown' : at % 5 !== Q.pad % 5 ? at % 5 > Q.pad % 5 ? 'ArrowRight' : 'ArrowLeft' : at > Q.pad ? 'ArrowDown' : 'ArrowUp'; t.key(k, true, g); t.key(k, false, g); n = .15; } } }
+    if (by === 'el') { const l = handUp([0, 1, 0, 0, 0], W / 2, H / 2, 90), dx = aim.x - l[8].x, dy = aim.y - l[8].y; g.update(1 / hz, [{ id: 1, c: { ...aim }, l: l.map(p => ({ ...p, x: p.x + dx, y: p.y + dy })) }]); } else g.update(1 / hz, t.hands(g, 1 / hz));
+  } return g;
+};
+test('robotun mutfağı: dikkatli oyuncu yıldız alır, yerinde duran almaz ama oyun biter', () => {
+  for (const mode of Object.keys(Bistro.RULES)) { let two = 0; for (const s of [2, 5, 8, 11, 14]) { const g = seeded(s * 7919, () => bistroBot(mode, 'dokun')); if (mode !== 'klasik') assert.ok(g.over, `${mode} biter`); assert.ok(g.score >= g.stars[0], `${mode} bir yıldız: ${g.score}`); if (g.score >= g.stars[1]) two++; } assert.ok(two >= 3, `${mode} iki yıldız: ${two}`); const g = seeded(3 * 7919, () => { const g = new Game('bistro', 1280, 720, null, { touch: true, mode }); g.wait = 0; for (let i = 0; i < 30 * 240 && !g.over; i++) g.update(1 / 30, []); return g; }); assert.ok(g.over, `${mode} boşta biter`); assert.equal(g.score, 0); }
+});
+test('robotun mutfağı: el, dokunma ve tuşla her ekranda oynanır', () => {
+  let s = 8700; for (const by of ['el', 'dokun', 'tuş']) for (const [W, H] of [[1280, 720], [720, 1280], [591, 1280]]) for (const mode of ['klasik', 'sakin']) { const g = seeded(s++ * 7919, () => bistroBot(mode, by, { W, H, secs: 60 })); assert.ok(g.score >= 20, `${mode} ${by} ${W}: ${g.score}`); for (const p of g.bistroSpots()) assert.ok(p.x > 0 && p.x < W && p.y > 0 && p.y < H, 'yerler ekranda kalır'); }
+});
+const bistroNew = (mode, d = 0, W = 1280, H = 720) => { const g = seeded(5 * 7919, () => { const g = new Game('bistro', W, H, null, { touch: true, mode }); g.wait = 0; g.update(1 / 60, []); return g; }), Q = g.bistro_; Q.hold = [999, 999, 999]; Q.id = 1; Q.guests = [{ d, list: [[0, 1, 2, 4], [5, 6, 7], [7, 8, 4]][d], id: 0, i: 0, st: 'bekle', t: 0, left: 1, all: 60 }, null, null]; run60(g, .05); return { g, Q, o: Q.guests[0] }; }, bistroPut = (g, k, i) => { const s = Bistro.spots(g.bistro_).find(s => s.k === k && s.i === i), p = g.bistroPoint(s.x, s.y, .15); g.bistroTap(p.x, p.y); run60(g, .05); };
+test('robotun mutfağı: malzemeler sırayla konur, yanlış malzeme sabrı azaltır', () => {
+  const { g, Q, o } = bistroNew('klasik'); assert.equal(Q.cur, 0); bistroPut(g, 'kap', 0); assert.equal(Q.put, 1); assert.equal(g.score, 1); g.series = 4; const left = o.left; bistroPut(g, 'kap', 9); assert.equal(Q.put, 1); assert.equal(g.score, 1); assert.equal(g.series, 0); assert.ok(o.left < left - .06); assert.equal(g.lives, 3);
+});
+test('robotun mutfağı: pizza fırına girer, yeşilde çıkınca müşteriye gider', () => {
+  const { g, Q, o } = bistroNew('klasik'); for (const f of o.list) bistroPut(g, 'kap', f); assert.equal(g.score, 4); run60(g, .6); assert.ok(Q.oven); assert.equal(Q.cur, -1); bistroPut(g, 'firin', 0); assert.ok(Q.oven, 'erken çıkmaz'); while (!Bistro.ripe(Q)) run60(g, .05); bistroPut(g, 'firin', 0); assert.equal(Q.oven, null); assert.equal(o.st, 'git'); assert.ok(o.glad); assert.equal(Q.sold, 1); assert.ok(g.score >= 8);
+});
+test('robotun mutfağı: salata fırına girmez', () => { const { g, Q, o } = bistroNew('klasik', 2); for (const f of o.list) bistroPut(g, 'kap', f); run60(g, .6); assert.equal(Q.oven, null); assert.ok(o.glad); assert.equal(Q.sold, 1); });
+test('robotun mutfağı: yanan yemek ve giden müşteri yalnızca Klasik sürümde can götürür', () => {
+  for (const [mode, lives] of [['klasik', 2], ['sure', 0], ['sakin', 0]]) {
+    const a = bistroNew(mode); for (const f of a.o.list) bistroPut(a.g, 'kap', f); run60(a.g, 7); assert.equal(a.g.lives, lives, mode); if (mode === 'sakin') assert.ok(Bistro.ripe(a.Q), 'sakin sürümde yeşilde bekler'); else { assert.equal(a.Q.oven, null); assert.equal(a.Q.cur, 0, 'yemek yeniden yapılır'); assert.equal(a.Q.put, 0); }
+    const b = bistroNew(mode); b.o.left = .001; run60(b.g, .3); assert.equal(b.g.lives, lives, mode); assert.equal(b.o.st, mode === 'sakin' ? 'bekle' : 'git'); }
+});
+test('robotun mutfağı: beş siparişte gün biter, ekran dönünce oyun sürer', () => {
+  const { g, Q, o } = bistroNew('klasik', 2); Q.sold = 4; for (const f of o.list) bistroPut(g, 'kap', f); run60(g, .6); assert.ok(Q.done > 0); run60(g, 4); assert.equal(Q.day, 1); assert.equal(Q.sold, 0); run60(g, 3); assert.ok(Q.guests.some(Boolean)); const t = g.turned(720, 1280, {}); t.wait = 0; run60(t, .5); assert.ok(t.bistro_.P.tall); assert.equal(t.bistro_.day, 1); assert.deepEqual(t.bistro_.P, Bistro.plan(720, 1280));
+});
 test('hedef: puanın yanında sıradaki yıldız durur, bölümün hedefi varsa o yazar', () => {
   const g = new Game('penalty', 1280, 720, null, { touch: true }), S = g.mode.stars; assert.equal(g.aimStar().need, S[0]); g.score = S[0]; assert.equal(g.aimStar().need, S[1]); g.score = S[2]; assert.equal(g.aimStar().need, null); g.score = 3; g.target = 12; assert.equal(g.aimStar().need, 12); g.score = 12; assert.equal(g.aimStar().need, null);
   for (const d of GAMES) { if (d.free || d.held || d.bare || d.goal === false || !d.modes?.[0]?.stars) continue; const a = new Game(d.id, 390, 844, null, { touch: true }).aimStar(); assert.ok(a?.need > 0, d.id); }
 });
 test('yakalanma sahnesi: can bitince oynar ve sonra oyun biter; üç boyut yoksa ya da can varsa oynamaz', () => {
-  const own = GAMES.filter(d => d.ownEnd && !d.wild).map(d => d.id); for (const id of ['runner', 'copter', 'isles', 'hedge', 'strider', 'hopper', 'helix', 'climber', 'meteor', 'swing', 'jetpack', 'rhythm', 'leap', 'hoops', 'penalty', 'sled', 'soar', 'dash', 'barrel', 'trial', 'park', 'escort', 'hole', 'dew', 'area', 'patrol', 'lander', 'angler', 'archer', 'billiard', 'pinball', 'clump', 'marble', 'shield', 'bike', 'sprinkler', 'halo', 'voxel', 'beacon', 'glimmer', 'orchard', 'cottage']) {
+  const own = GAMES.filter(d => d.ownEnd && !d.wild).map(d => d.id); for (const id of ['runner', 'copter', 'isles', 'hedge', 'strider', 'hopper', 'helix', 'climber', 'meteor', 'swing', 'jetpack', 'rhythm', 'leap', 'hoops', 'penalty', 'sled', 'soar', 'dash', 'barrel', 'trial', 'park', 'escort', 'hole', 'dew', 'area', 'patrol', 'lander', 'angler', 'archer', 'billiard', 'pinball', 'clump', 'marble', 'shield', 'bike', 'sprinkler', 'halo', 'voxel', 'beacon', 'glimmer', 'orchard', 'cottage', 'bistro']) {
     assert.ok(own.includes(id), id); const run = scene => { const g = new Game(id, 1280, 720, null, { touch: true }); g.wait = 0; if (scene) g.view = { scene: { shoot() {}, point: () => ({ x: 0, y: 0, s: 1 }) } }; g.lives = 1; g.lose(.9); let n = 0; while (!g.over && n < 900) { g.update(1 / 60, []); n++; } return [g, n / 60]; };
     const [a, long] = run(true), [b, short] = run(false); assert.ok(a.over && a.caught_ > 4, id); assert.ok(long > 5 && long < 5.4, `${id} ${long}`); assert.ok(b.over && !b.caught_ && short < 1.1, `${id} ${short}`);
     const t = a.turned(720, 1280, {}); assert.equal(t.caught_, a.caught_); } const c = new Game('hoops', 1280, 720, null, { touch: true, mode: 'sure' }); assert.equal(c.canCatch(), false);
