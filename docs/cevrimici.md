@@ -23,6 +23,7 @@ Robot Konvoyu'nun "Online: 40 kişi" sürümünde 40 ve daha çok oyuncu aynı b
 
 - **Bağlantı:** yalnızca oyuncu bu sürümü seçip başlayınca kurulur, oyundan çıkınca kapanır. Yalnızca yayındaki sitede ve deneme adreslerinde aranır; telefon uygulaması bağlanmaz.
 - **Giden bilgi:** robotun döneceği yön, turbo ya da "dur"; paylaşılan bağlantıyla gelindiyse oda ve yer numarası; bir büyük izin verdiyse karttaki takma ad. Başka bilgi eklenirse gizlilik metni on dilde değişir ve Fuat'a sorulur. Kamera görüntüsü ve el noktaları hiçbir zaman gitmez.
+- **Adlar:** alandaki herkesin, robotların da adı kendi üstünde yazar; izin verilmemişse "Oyuncu 7" görünür.
 - **Görünen bilgi:** "Oyuncu 7" gibi bir sıra numarası ya da izinli takma ad, renk, yer, konvoyun uzunluğu. Sohbet, işaretle anlaşma yoktur ve eklenmez.
 - **Takma ad (Fuat'ın kararı, 31 Aralık 2026):** karttaki ad serbest yazıldığı için kendiliğinden gitmez. "Birlikte oynayın" penceresinde bir büyük çarpma sorusunu yanıtlayıp izin verir; izin kartta `acik` alanında durur, ad değişince düşer, aynı yerden geri alınır. Sunucu adı süzer (`decent`); geçmeyen ad kimseye gösterilmez. Çarpma sorusu bir eşiktir, kimlik doğrulaması değildir: DSGVO madde 8 için yetip yetmediği avukata sorulacak. Video kaydedilirken ne oyuncunun ne öbürlerinin adı yazılır, numarayla görünürler.
 - **Tanıdık çağırma:** bağlantı `?alan=3-17` biçimindedir: üçüncü oda, 17 numaranın yanı. Kişiye ait bilgi taşımaz. Oda doluysa gelen başka odaya girer. Paylaşan ya da çağrılan koparsa sayfa açık kaldıkça aynı odaya yeniden bağlanır.
