@@ -5,11 +5,15 @@ import { boardText } from './checkers.js';
 import { drawMini, MINIS } from './snake.js';
 import { cars, D, mark, PLACES, SIZE, walk, wrap } from '../net/field.js';
 import { Link } from '../net/link.js';
+import { players } from '../scripts/oyuncu.js';
+import { curled } from './swing.js';
 import { fill, T } from '../i18n/oyun.js';
 
 const TAU = Math.PI * 2, INK = '#1c1430', clamp = (v, a, b) => Math.min(b, Math.max(a, v)), LATE = .13, HOLD = 40;
 // Her konvoyun iki rengi vardır; 48 oyuncunun hiçbiri ötekiyle aynı ikiliyi almaz.
 export const pair = id => [id % 8, (id % 8 + 1 + (id / 8 | 0)) % 8];
+// Video kaydedilirken oyuncunun kendi adı çizilmez: video başkalarıyla paylaşılabilir.
+const recording = () => !!globalThis.document?.querySelector?.('#cam.kayit');
 const mix = (a, b, k) => ({ x: a.x + (b.x - a.x) * k, y: a.y + (b.y - a.y) * k });
 
 const turned = Game.prototype.turned;
@@ -17,14 +21,18 @@ Object.assign(Game.prototype, {
   // Ekran dönünce bağlantı ve alan sürer.
   turned(...a) { const g = turned.apply(this, a); if (this.arena_) g.arena_ = this.arena_; return g; },
   arenaOpen() {
-    const A = this.arena_ = { food: new Map(), snaps: [], me: null, dir: undefined, happy: 9, t: 0, falls: null, got: null, top: [], map: [], people: 0, total: 0, rank: 0, eye: null, clock: 0, lead: null, off: 0 };
+    const A = this.arena_ = { food: new Map(), snaps: [], me: null, dir: undefined, happy: 9, t: 0, falls: null, got: null, top: [], map: [], names: new Map(), people: 0, total: 0, rank: 0, eye: null, clock: 0, lead: null, off: 0 };
     A.link = new Link(m => this.arenaHear(A, m)); A.link.keep = () => A.me && A.me.state === 'yuru' ? { x: A.me.x, y: A.me.y, n: A.me.n, got: A.got || 0, falls: A.falls || 0 } : { n: A.me?.n || 0, got: A.got || 0, falls: A.falls || 0 };
+    this.arenaCall(A);
     // Oyundan çıkınca player.js arenaShut çağırır; bu da ekranı kapatılıp unutulan oyun içindir.
     A.seen = performance.now(); A.guard = setInterval(() => { if (performance.now() - A.seen > HOLD * 1000) this.arenaShut(A); }, 5000); A.guard.unref?.(); return A;
   },
   arenaShut(A = this.arena_) { if (!A) return; clearInterval(A.guard); A.link.close(); if (this.arena_ === A && !this.over) this.arena_ = null; },
+  // Karttaki takma ad: oyuncu kendi ekranında hep görür. Öbür oyunculara ancak bir büyük izin verdiyse gider (player.js).
+  arenaCall(A = this.arena_) { if (!A) return; const c = players.mine; A.name = c?.ad || ''; A.link.call(c?.acik ? c.ad : ''); },
   arenaHear(A, m) {
-    if (m.kind === 'hello') { A.id = m.id; A.food = new Map(m.food.map(f => [f.id, { ...f, age: 1 }])); A.snaps = []; A.lead = null; A.base = null; if (A.me) A.me.fix = true; return; }
+    if (m.kind === 'rules') return; if (m.kind === 'names') { A.names = m.names; return; }
+    if (m.kind === 'hello') { A.names = new Map(); A.got = A.falls = null; A.id = m.id; A.food = new Map(m.food.map(f => [f.id, { ...f, age: 1 }])); A.snaps = []; A.lead = null; A.base = null; if (A.me) A.me.fix = true; return; }
     for (const f of m.add) A.food.set(f.id, { ...f, age: 0 }); for (const id of m.del) A.food.delete(id); Object.assign(A, { top: m.top, map: m.map, people: m.people, total: m.total, rank: m.rank });
     // Sunucunun saati: iletiler dalgalı gelse de görüntü düzgün akar.
     const now = performance.now() / 1000; if (A.base == null) { A.base = 0; A.ms = m.ms; } else { A.base += ((m.ms - A.ms) & 65535) / 1000; A.ms = m.ms; } const lead = now - A.base; A.lead = A.lead == null || lead < A.lead || lead > A.lead + 1 ? lead : A.lead + (lead - A.lead) * .02;
@@ -48,23 +56,33 @@ Object.assign(Game.prototype, {
 
   arena(dt, hands) {
     this.stars = this.mode.stars; const A = this.arena_ || this.arenaOpen(), M = A.me, P = this.snakePlace(); A.t += dt; A.happy += dt; A.seen = performance.now(); if (!M) return;
-    this.arenaAim(A, hands, P); A.link.step(dt, A.dir ?? null, performance.now()); const me = A.me; me.aim = A.dir ?? null; if (me.state === 'yuru') walk(me, dt, me.pace); else mark(me);
+    this.arenaAim(A, this.arenaTurbo(A, hands), P); A.link.step(dt, A.dir ?? null, performance.now(), A.turbo); const me = A.me; me.aim = A.dir ?? null; me.turbo = A.turbo; if (me.state === 'yuru') walk(me, dt, me.pace); else mark(me);
     for (const f of A.food.values()) f.age += dt;
     if (A.gain) { const at = this.arenaSee(me, P); this.series = (this.series || 0) + A.gain; this.bestSeries = Math.max(this.bestSeries, this.series); this.gain(A.gain, at.x, at.y); this.burst(at.x, at.y, MINIS[pair(A.id)[0]], 10); this.chime([0, 2, 4, 7, 9, 12][this.series % 6], .6); A.gain = 0; A.happy = 0; }
     if (A.fell) { A.fell = false; A.hurt = 0; this.shake = .3; const at = this.arenaSee(me, P); this.burst(at.x, at.y, '#ffd21f', 18); this.lose(1.3); } if (A.hurt != null && (A.hurt += dt) > 1.7) A.hurt = null;
-    if (A.rank === 1 && !A.first && me.n > 9) { A.first = true; this.confetti(); this.say('star'); } else if (A.rank > 3) A.first = false;
+    A.first = A.rank === 1 && me.n > 9; if (A.first && !A.crowned) { A.crowned = true; this.confetti(); this.say('star'); } else if (A.rank > 3) A.crowned = false;
+  },
+  // Turbo: dokunarak oynarken sol alttaki düğme, farede basılı tuş, klavyede boşluk (touch.js), kamerada yumruk. Düğmenin üstündeki parmak yönü değiştirmez.
+  arenaPad() { const { U, W, H } = this, r = U * (H > W ? .095 : .1); return { x: U * (H > W ? .05 : .42) + r, y: H - U * .05 - r, r }; },   // yan ekranda sol kenar sıralamanın ve haritanındır
+  arenaTurbo(A, hands) {
+    const B = this.arenaPad(), was = A.turbo; let on = !!this.boost; const l = hands.filter(h => !h.lost);
+    if (this.touch) hands = hands.filter(h => { if (h.lost || Math.hypot(h.l[8].x - B.x, h.l[8].y - B.y) > B.r * 1.25) return true; on = true; return false; });
+    else { const h = l.find(h => h.id === A.hand) || l[0]; A.hand = h?.id ?? null; const k = h ? curled(h.l) : 9; A.fist = A.fist ? k < 1.42 : k < 1.24; on ||= A.fist; }
+    A.turbo = on && !this.arenaRest && A.link.fast && A.me.n > 0 && A.dir != null && A.me.state === 'yuru'; if (A.turbo && !was) { this.chime(12, .4); A.boosted = true; } return hands;
   },
   // Parmağın gösterdiği yön. Dokunarak oynarken parmak kalkınca robot aynı yöne gider; kamerada el inince durur.
   arenaAim(A, hands, P) {
-    const M = A.me; if (this.arrow?.x || this.arrow?.y) { A.dir = Math.atan2(this.arrow.y, this.arrow.x); return; } const seen = hands.filter(h => !h.lost).map(h => this.arenaAt(h.l[8], P)).sort((a, b) => Math.abs(wrap(Math.atan2(a.y - M.y, a.x - M.x) - M.ang)) - Math.abs(wrap(Math.atan2(b.y - M.y, b.x - M.x) - M.ang)))[0];
+    const M = A.me; if (this.arenaRest) { A.dir = null; return; } if (this.arrow?.x || this.arrow?.y) { A.dir = Math.atan2(this.arrow.y, this.arrow.x); return; } const seen = hands.filter(h => !h.lost).map(h => this.arenaAt(h.l[A.fist ? 9 : 8], P)).sort((a, b) => Math.abs(wrap(Math.atan2(a.y - M.y, a.x - M.x) - M.ang)) - Math.abs(wrap(Math.atan2(b.y - M.y, b.x - M.x) - M.ang)))[0];
     if (!seen) { if (!this.touch) A.dir = null; return; } if (D(seen, M) > 1.6) A.dir = Math.atan2(seen.y - M.y, seen.x - M.x);
   },
   // Alandaki yer ile ekrandaki yer arası. Üç boyut yoksa alana tam tepeden bakılır.
   arenaScene() { const s = this.view?.scene; return s?.arena ? s.arena() : null; },
   arenaSee(o, P = this.snakePlace(), up = 1) { const s = this.arenaScene(); if (s?.f) return s.look(o, up); const e = this.arena_.eye || o; return { x: P.x + P.w / 2 + (o.x - e.x) * P.r, y: P.y + P.h / 2 + (o.y - e.y) * P.r }; },
   arenaAt(p, P = this.snakePlace()) { const s = this.arenaScene(); if (s?.f) return s.point(p); const e = this.arena_.eye || this.arena_.me; return { x: e.x + (p.x - P.x - P.w / 2) / P.r, y: e.y + (p.y - P.y - P.h / 2) / P.r }; },
-  arenaWord() { const A = this.arena_, w = T.arena; if (!A?.me) return w.wait; if (A.hurt != null) return this.lives > 0 ? w.hit : w.last; if (A.dir == null) return this.touch ? w.goTouch : w.goHand; if (A.me.soft && A.t < 12) return w.safe; if (A.first) return w.first; return A.t < 14 ? w.care : ''; },
-  arenaName(p) { const w = T.arena; return p.id === this.arena_.id ? w.me : fill(p.bot ? w.bot : w.player, { n: p.id + 1 }); },
+  arenaWord() { const A = this.arena_, w = T.arena; if (!A?.me) return w.wait; if (A.hurt != null) return this.lives > 0 ? w.hit : w.last; if (A.dir == null) return this.touch ? w.goTouch : w.goHand; if (A.me.soft && A.t < 12) return w.safe; if (A.t > 14 && A.t < 40 && !A.boosted && A.link.fast && A.me.n > 3) return this.touch ? w.boost : w.fist; if (A.first) return w.first; return A.t < 14 ? w.care : ''; },
+  arenaName(p) { const w = T.arena; const A = this.arena_; if (p.id === A.id) return A.name && !recording() ? A.name : w.me; return A.names.get(p.id) || fill(p.bot ? w.bot : w.player, { n: p.id + 1 }); },
+  // Adını göstermeyen oyuncunun öbür ekranlardaki yazısı.
+  arenaNumber() { return fill(T.arena.player, { n: (this.arena_?.id ?? 0) + 1 }); },
 
   arenaDraw(x) {
     if (this.over) { this.arenaShut(); return; } const A = this.arena_ || this.arenaOpen(), P = this.snakePlace(), { U, W, H } = this, t = this.clock, hurt = A.hurt != null, M = A.me, now = performance.now(), dt = clamp((now - (A.drawn || now)) / 1000, 0, .1); A.drawn = now; A.seen = now; if (!A.t && !A.link.field) A.link.step(0, null, now);
@@ -73,10 +91,14 @@ Object.assign(Game.prototype, {
     x.save(); if (scene && M) {
       scene.stage(P, W, H, !!this.touch); x.drawImage(scene.show({ A, M, mine, others, t, dt, hurt, U }), 0, 0, W, H); if (cam) { x.globalAlpha *= .55; this.handsBehind?.(x); x.globalAlpha = 1; }
     } else this.arenaFlat(x, A, P, mine, others, t);
-    if (M) { this.arenaTags(x, others, P); this.arenaBoard(x, A, P); } if (cam && this.view?.frame) this.wildMirror?.(x);
+    if (M) { this.arenaTags(x, A.name && !recording() && M.state === 'yuru' ? [...others, M] : others, P); this.arenaBoard(x, A, P); if (this.touch) this.arenaButton(x, A); } if (cam && this.view?.frame) this.wildMirror?.(x);
     const s = this.arenaWord(); if (s) boardText(x, s, P.text, hurt ? '#ffd0d6' : '#fff'); x.restore();
   },
   // Gerçek oyuncuların üstünde numarası yazar; robotların üstünde yazı yoktur. Sıralama ve haritanın üstüne ad yazılmaz.
+  arenaButton(x, A) {
+    const B = this.arenaPad(), can = A.link.fast && A.me.n > 0, r = B.r * (A.turbo ? .93 : 1), z = r * .36; x.save(); x.globalAlpha *= can ? .95 : .4; x.fillStyle = A.turbo ? '#ff7a1c' : '#7a2cff'; x.strokeStyle = '#fff'; x.lineWidth = r * .09; x.beginPath(); x.arc(B.x, B.y, r, 0, TAU); x.fill(); x.stroke();
+    x.fillStyle = '#ffcb2e'; x.beginPath(); for (const [i, [a, b]] of [[.12, -.72], [-.34, .06], [-.04, .06], [-.14, .5], [.34, -.2], [.04, -.2]].entries()) x[i ? 'lineTo' : 'moveTo'](B.x + a * r, B.y + b * r - r * .02); x.closePath(); x.fill(); x.font = `800 ${z}px Rubik,system-ui,sans-serif`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.lineJoin = 'round'; x.lineWidth = z * .3; x.strokeStyle = INK; x.strokeText('Turbo', B.x, B.y + r * .66); x.fillStyle = '#fff'; x.fillText('Turbo', B.x, B.y + r * .66); x.restore();
+  },
   arenaTags(x, others, P) { const { U, W, H } = this, z = U * .03; x.font = `700 ${z}px Rubik,system-ui,sans-serif`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.lineJoin = 'round'; for (const p of others) { if (p.bot || p.down) continue; const q = this.arenaSee(p, P, 4.6); if (q.x < 0 || q.x > W || q.y < P.y || q.y > H || q.behind) continue; const B = this.arena_.panel; if (B && q.x - z * 3 < B.x && q.y > B.top && q.y < B.y) continue; x.lineWidth = z * .3; x.strokeStyle = INK; const s = this.arenaName(p); x.strokeText(s, q.x, q.y); x.fillStyle = '#ffe27a'; x.fillText(s, q.x, q.y); } },
   // Solda sıralama, altında küçük harita ve alandaki oyuncu sayısı. Kamerada, yan ekranda sol alt köşe aynanındır; harita sıralamanın yanına geçer.
   arenaBoard(x, A) {
@@ -91,7 +113,7 @@ Object.assign(Game.prototype, {
   arenaFlat(x, A, P, mine, others, t) {
     const { U, W, H } = this, r = P.r, M = A.me; if (!this.touch) x.globalAlpha = .8; x.fillStyle = '#dbe8fa'; x.fillRect(0, 0, W, H); x.globalAlpha = 1; this.handsBehind?.(x); if (!M) return; const at = o => this.arenaSee(o, P), a = at({ x: 0, y: 0 }), b = at({ x: SIZE, y: SIZE }); x.strokeStyle = '#7a5231'; x.lineWidth = r * .5; x.strokeRect(a.x, a.y, b.x - a.x, b.y - a.y);
     for (const o of PLACES) { const p = at(o); x.beginPath(); x.arc(p.x, p.y, o.r * r, 0, TAU); x.fillStyle = o.kind === 'gölet' ? '#a9d3f5' : o.kind === 'koru' ? '#4c8a63' : '#98a1b5'; x.fill(); } const on = p => p.x > -r * 3 && p.x < W + r * 3 && p.y > -r * 3 && p.y < H + r * 3;
-    for (const f of A.food.values()) { const p = at(f); if (on(p)) drawMini(x, p.x, p.y - Math.abs(Math.sin(t * 3 + f.id)) * r * .3, r * Math.min(1, f.age * 4), MINIS[f.c], { t: t + f.id, wave: true }); }
+    for (const f of A.food.values()) { const p = at(f); if (on(p)) drawMini(x, p.x, p.y - Math.abs(Math.sin(t * 3 + f.id)) * r * .3, r * (f.v > 1 ? 1.35 : 1) * Math.min(1, f.age * 4), MINIS[f.c], { t: t + f.id, wave: true }); }
     const train = (p, list, me) => { const c = pair(p.id); x.globalAlpha = p.soft ? .55 : 1; for (let k = list.length; --k >= 0;) { const q = at(list[k]); if (on(q)) drawMini(x, q.x, q.y, r, MINIS[c[k % 2]], { t: t + k, a: p.ang }); } const q = at(p); if (on(q)) { if (me && this.roomsBot) this.roomsBot(x, A.hurt != null ? 'robot-uzgun' : A.happy < .7 ? 'robot-sevinc' : 'robot-tamam', q.x, q.y - r * .7, r * 5, { t, seed: 1, tilt: Math.cos(p.ang) * .15 }); else drawMini(x, q.x, q.y, r * 1.6, MINIS[c[0]], { t, a: p.ang, hurt: p.down }); } x.globalAlpha = 1; };
     for (const p of others) train(p, p.cars, false); train(M, mine, true);
   },
