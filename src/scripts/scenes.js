@@ -48,6 +48,7 @@ import { drawRing } from '../engine/lido.js';
 import { drawPosy } from '../engine/posy.js';
 import { PICS } from '../engine/posy-rules.js';
 import { drawRill } from '../engine/rill.js';
+import { skyBack, skyFace } from '../engine/cirrus.js';
 import { drawDie, drawPawn, drawRoad } from '../engine/clover.js';
 import { STONES } from '../engine/clover-rules.js';
 import { drawLotus } from '../engine/lotus.js';
@@ -98,6 +99,7 @@ export const scenes = {
   four: ['#6fb6e8','#2f7a45','robot-sevinc robot-merhaba'],
   iq: ['#9a7bf0','#3a2a96','robot-dusun robot-sevinc'],
   panes: ['#8fd3ff','#2f5fae','robot-sevinc robot-merhaba'],
+  cirrus: ['#4aa3ea','#cdeaff','robot-sevinc robot-dusun'],
   clover: ['#7ccf4a','#dff5a8','robot-sevinc robot-merhaba'],
   rill: ['#7ccf4a','#dff5a8','robot-sevinc robot-merhaba'],
   posy: ['#7ccf4a','#dff5a8','robot-sevinc robot-merhaba'],
@@ -676,6 +678,10 @@ export function paint(ctx, id, time, target) {
     case 'panes': {
       // Sayılar sırayla bulunur, camlar renklenir, sonunda balık görünür.
       if(!paneCard){ let k=5; paneCard=split(9,()=>(k=(k*16807)%2147483647)/2147483647); paneCard.forEach((c,i)=>{ c.k=(i*4+2)%9; }); } const t=time%5.4, n=t*2.4-.8, lit=i=>Math.min(1,Math.max(0,(n-paneCard[i].k)*2.2)), bob=Math.sin(time*2)*1.2; drawPanes(x,paneCard,'balik',58,44,37,lit,i=>lit(i)<.5?paneCard[i].k+1:''); draw(n>9?'robot-sevinc':'robot-merhaba',21,78+bob,38); break;
+    }
+    case 'cirrus': {
+      // Eldeki uygun kart ortaya uçar, dönüp açık karta oturur.
+      const t=time%3.6, k=Math.min(1,Math.max(0,(t-.7)/.7)), e=k*k*(3-2*k), put=(f,X,Y,w,r)=>{x.save();x.translate(X,Y);x.rotate(r);x.translate(-w/2,-w*.68);f(w);x.restore();}; put(w=>skyBack(x,w),20,29,20,-.1); put(w=>skyFace(x,45,w),50,29,22,.06); [23,5,64].forEach((c,i)=>put(w=>skyFace(x,c,w),16+i*21,76,20,(i-1)*.12)); put(w=>skyFace(x,47,w),79+(50-79)*e,76+(29-76)*e-Math.sin(Math.PI*k)*9,20+2*e,.24-.3*e); draw(t>1.4?'robot-sevinc':'robot-dusun',83,30-(t>1.4?Math.abs(Math.sin(time*6))*3:0),26); break;
     }
     case 'clover': {
       // Zar durur, sarı robot gelen sayı kadar taş ilerler.

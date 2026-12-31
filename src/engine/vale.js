@@ -4,6 +4,7 @@
 import { Game } from './games.js';
 import { actPlace } from './kol.js';
 import { curled } from './swing.js';
+import { pixel } from './shield.js';
 import { T, fill } from '../i18n/oyun.js';
 export const TAU = Math.PI * 2, clamp = (v, a, b) => Math.min(b, Math.max(a, v)), hash = n => { const v = Math.sin(n * 127.1 + 11.7) * 43758.5453; return v - Math.floor(v); }, far = (a, b) => Math.hypot(a.x - b.x, a.z - b.z), turnOf = v => Math.atan2(Math.sin(v), Math.cos(v));
 const INK = '#1c1430', mix = (a, b, k) => a + (b - a) * k, soft = v => { v = clamp(v, 0, 1); return v * v * (3 - 2 * v); };
@@ -157,7 +158,7 @@ Object.assign(Game.prototype, {
     const me = Q.me; if (awake(me) && me.hp < me.full) { const p = this.valePoint(me.x, me.y + TALL + (me.car ? 1.2 : .5), me.z), r = U * .015; for (let i = 0; i < me.full; i++) { x.fillStyle = i < me.hp ? '#5fe3ff' : '#ff5a6e'; x.strokeStyle = INK; x.lineWidth = r * .4; x.beginPath(); x.arc(p.x + (i - (me.full - 1) / 2) * r * 2.6, p.y, r, 0, TAU); x.stroke(); x.fill(); } }
     if (!this.touch) { const c = this.valeRing(); x.save(); x.globalAlpha = .5; x.strokeStyle = '#fff'; x.lineWidth = U * .006; x.setLineDash([U * .02, U * .016]); x.beginPath(); x.arc(c.x, c.y, c.r, 0, TAU); x.stroke(); x.restore(); }
     for (const b of this.valeButtons()) this.valeKey(x, b, Q);
-    const n = Q.note, age = n ? Q.t - n.at : 9; if (n && age < n.s) { x.save(); x.globalAlpha *= Math.min(1, (n.s - age) * 3, age * 8); this.valeWord(x, n.t, W / 2, U * (tall ? .86 : .345), U * (tall ? .05 : .056), n.c, 'center', W * (tall ? .92 : .5)); x.restore(); }
+    const n = Q.note, age = n ? Q.t - n.at : 9; if (n && age < n.s) { x.save(); x.globalAlpha *= Math.min(1, (n.s - age) * 3, age * 8); this.valeWord(x, n.t, W / 2, tall ? U * .86 : Math.max(U * .345, 134 * pixel(W, H)), U * (tall ? .05 : .056), n.c, 'center', W * (tall ? .92 : .5)); x.restore(); }
   },
   valeKey(x, b, Q) {
     const r = b.r, hot = Q.dwell[b.id] > 0; x.save(); x.globalAlpha *= b.off ? .42 : .96; x.translate(b.x, b.y); x.beginPath(); x.arc(0, 0, r, 0, TAU); x.fillStyle = b.off ? '#3a3352' : b.c; x.fill(); const g = x.createLinearGradient(0, -r, 0, r); g.addColorStop(0, '#ffffff55'); g.addColorStop(.55, '#ffffff00'); x.fillStyle = g; x.fill(); x.lineWidth = r * .09; x.strokeStyle = '#fff'; x.stroke(); if (b.wait > .02) { x.fillStyle = '#0d0a1680'; x.beginPath(); x.moveTo(0, 0); x.arc(0, 0, r * .94, -Math.PI / 2, -Math.PI / 2 + TAU * Math.min(1, b.wait)); x.fill(); }
@@ -193,7 +194,9 @@ Object.assign(Game.prototype, {
     x.save(); x.globalAlpha *= .93; x.fillStyle = c; x.strokeStyle = '#fff'; x.lineWidth = r * .14; x.beginPath(); x.arc(X, Y, r, 0, TAU); x.fill(); x.stroke(); if (!out) { x.beginPath(); x.moveTo(X - r * .35, Y + r * 1.15); x.lineTo(X + r * .35, Y + r * 1.15); x.lineTo(X, Y + r * 1.6); x.closePath(); x.fill(); } else { const s = X > W / 2 ? 1 : -1; x.beginPath(); x.moveTo(X + s * r * 1.15, Y - r * .4); x.lineTo(X + s * r * 1.6, Y); x.lineTo(X + s * r * 1.15, Y + r * .4); x.closePath(); x.fill(); } this.valeIcon(x, icon, X, Y, r * .6); x.restore(); const d = Math.round(far(o, this.vale_.me)); if (d > 6) this.valeWord(x, d + ' m', X, Y + r * (out ? 1.5 : 2.1), r * .7);
   },
   // İki takımın puanı: ortada, aralarında yazı.
-  valeScore(x, a, b, mid, need) { const { U, W, H } = this, tall = H > W, z = U * .062, w = U * (tall ? .16 : .13), X = W / 2, Y = U * (tall ? .385 : .075), g = U * (tall ? .1 : .085); for (const [s, v, c] of [[-1, a, TEAM[1]], [1, b, TEAM[2]]]) { const l = X + (s < 0 ? -g - w : g); x.fillStyle = '#0d0a16a0'; x.beginPath(); x.roundRect(l, Y - z * .68, w, z * 1.36, z * .4); x.fill(); x.save(); x.clip(); x.fillStyle = c; const k = clamp(v / need, 0, 1) * w; x.fillRect(s < 0 ? l + w - k : l, Y - z, k, z * 2); x.restore(); x.lineWidth = U * .005; x.strokeStyle = '#fff'; x.stroke(); this.valeWord(x, Math.floor(v), l + w / 2, Y + z * .04, z, '#fff'); } this.valeWord(x, mid, X, Y, z * .72, '#ffcb2e', 'center', g * 1.8); },
+  // Üstteki göstergenin ortası: küçük yan telefonda sayfanın sağ üstteki düğmelerinin altında kalmasın diye sola kayar.
+  valeMid() { const { U, W, H } = this; return H > W ? W / 2 : Math.min(W / 2, W - 326 * pixel(W, H) - U * .22); },
+  valeScore(x, a, b, mid, need) { const { U, W, H } = this, tall = H > W, z = U * .062, w = U * (tall ? .16 : .13), X = this.valeMid(), Y = U * (tall ? .385 : .075), g = U * (tall ? .1 : .085); for (const [s, v, c] of [[-1, a, TEAM[1]], [1, b, TEAM[2]]]) { const l = X + (s < 0 ? -g - w : g); x.fillStyle = '#0d0a16a0'; x.beginPath(); x.roundRect(l, Y - z * .68, w, z * 1.36, z * .4); x.fill(); x.save(); x.clip(); x.fillStyle = c; const k = clamp(v / need, 0, 1) * w; x.fillRect(s < 0 ? l + w - k : l, Y - z, k, z * 2); x.restore(); x.lineWidth = U * .005; x.strokeStyle = '#fff'; x.stroke(); this.valeWord(x, Math.floor(v), l + w / 2, Y + z * .04, z, '#fff'); } this.valeWord(x, mid, X, Y, z * .72, '#ffcb2e', 'center', g * 1.8); },
   // Üç boyut yoksa: yukarıdan bakan sade çizim yerine aynı kameradan zemin, ağaçlar ve robotlar.
   valeFlat(x, Q) {
     const { W, H } = this, M = Q.M, C = this.valeCam(), hor = clamp(H / 2 - Math.tan(C.p) * H / 2 / Math.tan(C.fov * Math.PI / 360), 0, H); x.globalAlpha = this.touch ? 1 : .75; x.fillStyle = '#ffd9b8'; x.fillRect(0, 0, W, hor + 2); x.fillStyle = '#86b14a'; x.fillRect(0, hor, W, H - hor); const at = (a, b, y = 0) => this.valePoint(a, rise(M, a, b) + y, b); x.globalAlpha = 1;
