@@ -41,6 +41,7 @@ import { drawFig } from '../engine/iq-cizim.js';
 import { cut as cutPuzzle, drawJig, scene as meadow } from '../engine/jigsaw.js';
 import { drawStone } from '../engine/tiles.js';
 import { cardBack, cardFace } from '../engine/seasons.js';
+import { drawPaper, drawSleeper } from '../engine/parade.js';
 let puzzle3 = null;
 import { drawTruck } from '../engine/depot.js';
 import { MINIS, drawMini } from '../engine/snake.js';
@@ -88,6 +89,7 @@ export const scenes = {
   four: ['#6fb6e8','#2f7a45','robot-sevinc robot-merhaba'],
   iq: ['#9a7bf0','#3a2a96','robot-dusun robot-sevinc'],
   panes: ['#8fd3ff','#2f5fae','robot-sevinc robot-merhaba'],
+  parade: ['#6f5fd0','#191245','robot-sevinc robot-merhaba'],
   seasons: ['#a5ecd8','#12604f','robot-sevinc robot-merhaba'],
   tiles: ['#cdbcff','#5a3fb8','robot-sevinc elma h-kedi roket'],
   jigsaw: ['#8fe0e6','#1f7f8e','robot-sevinc robot-merhaba'],
@@ -656,6 +658,12 @@ export function paint(ctx, id, time, target) {
     case 'panes': {
       // Sayılar sırayla bulunur, camlar renklenir, sonunda balık görünür.
       if(!paneCard){ let k=5; paneCard=split(9,()=>(k=(k*16807)%2147483647)/2147483647); paneCard.forEach((c,i)=>{ c.k=(i*4+2)%9; }); } const t=time%5.4, n=t*2.4-.8, lit=i=>Math.min(1,Math.max(0,(n-paneCard[i].k)*2.2)), bob=Math.sin(time*2)*1.2; drawPanes(x,paneCard,'balik',58,44,37,lit,i=>lit(i)<.5?paneCard[i].k+1:''); draw(n>9?'robot-sevinc':'robot-merhaba',21,78+bob,38); break;
+    }
+    case 'parade': {
+      // Üçüncü mavi fener sıraya katılır, üçü birden göğe uçar.
+      const t=time%4.2, on=Math.min(1,Math.max(0,(t-.6)/.5)), up=Math.max(0,t-1.4), lamp=(k,X,Y,w)=>{ x.save(); x.translate(X,Y); x.scale(w,w); drawPaper(x,k); x.restore(); };
+      drawSleeper(x,88,72,21,false,time); [0,2,1,1].forEach((k,i)=>{ const fly=k===1?up*up*34:0; lamp(k,10+i*16,72-Math.abs(Math.sin(time*3+i))*1.5-fly,16); });
+      lamp(1,50+(58-50)*on,46+(72-46)*on-up*up*34,16); draw(up>.2?'robot-sevinc':'robot-merhaba',44,32,34); break;
     }
     case 'seasons': {
       // Dört kart sırayla merdivene iner, sonra robot sevinir.
