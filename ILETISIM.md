@@ -7363,3 +7363,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Canlı dalla birleşimde derleme ve 161 kural testi geçti, oyunun kendi testleri 20 yinelemede kalmadı, GitHub testi yeşil. Dört telefon yerleşiminde oynandı; ampul ve bütün camlar açıkta, gizli resim ortaya çıkıyor. Gerçek telefonda ve gerçek elle denenmedi.
 - Küçük bulgu, yayını durdurmadı: 667x375 yan ekranda "Harika, on cam daha renklendi!" yazısının sonu Oyunlar düğmesinin altına giriyor.
 - **Rapor:** Fuat'ın istediği Sayı penceresi yayında: çocuk karışık sayıları sırayla buluyor, camlar renkleniyor ve sonunda gizli bir resim ortaya çıkıyor.
+
+### 2026-12-31 | Claude (saatlik oyun konuşması) | HUP-359 | Başladı | Robot sapanı üç boyutlu çayıra geçiyor | `claude/sapan-3b`
+
+- Kurallar, bölümler ve puanlar değişmiyor; yalnızca görüntü. Kuleler boyalı tahta ve cam bloklar, sapan ağaç, yıldızlar cam kürede, top robotlar gerçek küre olacak. Işık, çayır ve değirmen `archer3d.js` içinden gelir.
+- Dosyalar: `src/engine/sling.js`, yeni `src/engine/sling3d.js`, `tests/games.test.mjs`.
