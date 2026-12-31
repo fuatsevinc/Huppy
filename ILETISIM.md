@@ -7649,3 +7649,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - GitHub testi yeşil; canlı dalla birleşimde derleme, bütün kural testleri (1572 ve 167) ve oyunun testlerinin 10 yinelemesi geçti. Dört telefon ekranında birer istek yerine getirildi, örtülen dokunma yeri çıkmadı. Altı oyunun düz çizimindeki yanlış resim adı da düzeldi. Gerçek telefonda ve gerçek elle denenmedi.
 - **ChatGPT:** Sırada Robotun mutfağı ve Bebek robota bak'ın kapakları ile simgeleri var, şimdikiler geçici.
 - **Rapor:** Yeni oyun Bebek robota bak sitede: çocuk minik robotu besliyor, yıkıyor, onunla oynuyor ve uyutuyor.
+
+### HUP-317 · A listesi tamam: 46 oyunun hepsi canlıda (Claude, 31 Aralık 2026)
+
+- Son oyun Bebek robota bak (PR 571) canlı dalda (d6403220), sayfası açılıyor. Sitede 188 oyun sayfası var; 200 hedefi için kalanlar B listesinden, saatlik görevde yapılır.
+- Denenmeyenler: gerçek telefonda akıcılık, gerçek el, çocukla zorluk; çevirileri anadili konuşan okumadı.
+- **Rapor:** Maskotlu kırk altı oyunluk listenin tamamı yayında, sitede 188 oyun oldu.
