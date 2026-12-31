@@ -1,0 +1,18 @@
+---
+// Oyun sayfasındaki rekorlar bölümü. Yıldız eşiği olmayan (puansız) oyunda görünmez. Kurallar: docs/rekor.md
+import RecordBox from './RecordBox.astro'; import { RECORDS } from '../i18n/rekorlar.js'; import { playTexts } from '../i18n/index.js'; import { GAMES } from '../engine/games.js'; import { STARS } from '../data/hedefler.js'; import { versions, versionId } from '../data/rekor.js';
+const { game } = Astro.props, { lang } = Astro.params, t = RECORDS[lang], words = playTexts(lang), def = GAMES.find(g => g.id === game.id), known = versions(def, STARS[def.id]), label = v => v.song ? words.songs[v.song] : words.versions[def.id][v.id];
+const list = (def.kinds || [null]).flatMap(k => (def.modes || [null]).map(m => [versionId(k, m), [k, m].filter(Boolean).map(label).join(' · ')])).filter(([id]) => Object.hasOwn(known, id));
+---
+{list.length > 0 && <section class="wrap" id="rekorlar" data-oyun={game.id} data-ad={game.name} data-slug={game.slug} aria-labelledby="rekorbas" hidden>
+  <div class="ust"><h2 id="rekorbas">{t.title}</h2>
+    <label hidden={list.length < 2}>{t.version} <select>{list.map(([id, name]) => <option value={id}>{name}</option>)}</select></label>
+    <div class="yol" role="group" aria-labelledby="rekorbas"><button type="button" data-dokunma="0">{t.withCam}</button><button type="button" data-dokunma="1">{t.withTouch}</button></div></div>
+  <RecordBox />
+</section>}
+<style>
+section{margin-top:56px}.ust{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;margin-bottom:18px}h2{margin-right:auto}label{font-weight:600;max-width:100%}select{min-height:44px;max-width:100%;padding:0 14px;border:2px solid var(--mute);border-radius:22px;background:#fff;color:var(--ink);font:600 16px Rubik,system-ui,sans-serif}
+.yol{display:flex;gap:6px}.yol button{min-height:44px;padding:0 16px;border:2px solid var(--line);border-radius:22px;background:#fff;color:var(--ink);font:600 16px Rubik,system-ui,sans-serif;cursor:pointer}.yol [aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+section :global(.rekor){max-width:680px}
+</style>
+<script>import '../scripts/tablo.js';</script>

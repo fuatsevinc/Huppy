@@ -13,6 +13,8 @@ import { TOUCH } from '../src/engine/touch.js';
 import { PLAYER_TEXTS } from '../src/i18n/oyuncu.js';
 import { DatabaseSync } from 'node:sqlite';
 import { COMMENTS } from '../src/i18n/yorumlar.js';
+import * as rekor from '../functions/api/rekor.js';
+import { RECORDS } from '../src/i18n/rekorlar.js';
 import * as yorum from '../functions/api/yorum.js';
 import { SPONSOR_TEXTS } from '../src/i18n/sponsorlar.js';
 import * as sponsor from '../functions/api/sponsor.js';
@@ -482,6 +484,31 @@ const jobs = {
     await p.goto(HOST + page); await p.locator('#yorumlar').scrollIntoViewIfNeeded(); await p.waitForSelector('#yorum-liste li'); assert.equal(await p.textContent('#yorum-liste .metin'), text); await shot(p, 'yorum-yayinda');
     await p.click('.bildir'); await shot(p, 'yorum-bildir'); await p.click('.sikayet [value=kisisel]'); await p.waitForSelector('#yorum-bos:not([hidden])'); assert.equal(await p.textContent('#yorum-durum'), t.reported); assert.equal(rows()[0].durum, 'gizli');
     await p.goto(HOST + page); await p.locator('#yorumlar').scrollIntoViewIfNeeded(); await p.waitForTimeout(500); assert.equal(await p.locator('#yorum-liste li').count(), 0); await ctx.close();
+  },
+  async 'rekor tablosu: oyun sonunda sıra, katılma, paylaşma, oyun sayfası, çıkma'() {
+    const HOST = 'https://deneme.huppio.pages.dev', sql = new DatabaseSync(':memory:'), prepare = q => { let v = []; const s = { bind: (...a) => { v = a; return s; }, all: async () => ({ results: sql.prepare(q).all(...v) }), run: async () => sql.prepare(q).run(...v) }; return s; };
+    const env = { DB: { prepare }, ASSETS: { fetch: () => fetch(URL_ + '/oyunlar.json') } }, t = RECORDS.tr, rows = () => sql.prepare('SELECT puan, ulke, sehir FROM rekor WHERE kim NOT LIKE \'r%\'').all().map(r => ({ ...r })), call = async (body, headers, cf = { country: 'DE', city: 'Hamburg' }) => { const request = new Request(HOST + '/api/rekor', { method: 'POST', body, headers }); Object.defineProperty(request, 'cf', { value: cf }); return rekor.onRequestPost({ env, request }); };
+    await call(JSON.stringify({ oyun: 'pop', surum: 'klasik', puan: 0 }), { origin: HOST, 'user-agent': 'x' }); [['sincap', 482, 'TR', 'İzmir', 71], ['ayi', 77, 'DE', 'Berlin', 58], ['ordek', 1204, 'JP', 'Osaka', 44], ['kirpi', 35, 'DE', 'Hamburg', 31], ['tavsan', 903, 'FR', 'Lyon', 12]].forEach(([yuz, sayi, ulke, sehir, puan], i) => sql.prepare("INSERT INTO rekor VALUES ('pop', 'klasik', 1, ?, ?, ?, ?, ?, ?, '2026-12-30')").run('r' + i, yuz, sayi, ulke, sehir, puan));
+    for (const size of [{ width: 390, height: 844 }, { width: 844, height: 390 }]) {
+      const tag = size.width > 500 ? 'yan' : 'dik', ctx = await browser.newContext({ viewport: size, hasTouch: true, userAgent: 'Mozilla/5.0 (iPhone)', permissions: ['clipboard-read', 'clipboard-write'] }), p = await ctx.newPage(); p.setDefaultTimeout(20000); watch(p, 'rekor');
+      await ctx.route(HOST + '/**', async r => {
+        const q = r.request(), u = new URL(q.url()), x = u.pathname === '/api/rekor' ? await call(q.postData(), await q.allHeaders()) : u.pathname.startsWith('/api/') ? new Response(null, { status: 204 }) : await fetch(URL_ + u.pathname + u.search), headers = Object.fromEntries(x.headers); delete headers['content-encoding']; delete headers['content-length'];
+        let body = Buffer.from(await x.arrayBuffer()); if (u.pathname.startsWith('/assets/') && u.pathname.endsWith('.js')) body = body.toString().replace(/location\.hostname===(["'`])localhost\1/, 'true');   // denemenin kullandığı __app yalnızca localhost'ta açılır
+        await r.fulfill({ status: x.status, headers, body }).catch(() => {});
+      });
+      const page = HOST + '/tr/oyun/balon-patlat/', finish = async n => { await p.evaluate(n => { const g = window.__app.game; g.wait = 0; g.score = n; g.finish(); }, n); await p.waitForSelector('#siralar:visible', { timeout: 20000 }); await p.waitForSelector('#siram:visible'); };
+      await p.goto(page); await p.click('#go2'); await ready(p); await p.click('#modes [data-v=klasik]'); await finish(50); assert.equal(await p.textContent('#siram'), 'Dünya #3 · Almanya #2 · Hamburg #1'); assert.deepEqual(rows(), [], 'katılmadan yazıldı'); await shot(p, `rekor-son-${tag}`);
+      const over = await p.evaluate(() => { const b = [...document.querySelectorAll('#again2 button,#kazanc')].filter(e => e.getClientRects().length).map(e => e.getBoundingClientRect()); return b.some((r, i) => r.left < 0 || r.top < 0 || r.right > innerWidth || r.bottom > innerHeight || b.some((q, j) => j > i && r.left < q.right - 1 && q.left < r.right - 1 && r.top < q.bottom - 1 && q.top < r.bottom - 1)); }); assert.ok(!over, tag + ' düğmeler üst üste');
+      await p.click('#siralar'); const box = p.locator('#siralama'); assert.equal(await box.locator('.r-sira').textContent(), '#3'); assert.equal(await box.locator('.r-liste li').count(), 5); assert.ok(await box.evaluate(e => e.scrollWidth <= e.clientWidth), 'yatay taşma'); await shot(p, `rekor-misafir-${tag}`);
+      await box.locator('.r-katil').click(); await box.locator('.r-sonuc').fill('1'); await box.locator('.r-form .ana').click(); assert.match(await box.locator('.r-durum').textContent(), /1/); assert.deepEqual(rows(), []); await shot(p, `rekor-katil-${tag}`);
+      const [a, b] = (await box.locator('.r-islem').textContent()).match(/\d+/g).map(Number); await box.locator('.r-sonuc').fill(String(a * b)); await box.locator('.r-form .ana').click(); await p.waitForFunction(s => document.querySelector('#siralama .r-durum').textContent === s, t.saved); assert.deepEqual(rows(), [{ puan: 50, ulke: 'DE', sehir: 'Hamburg' }]); assert.equal(await box.locator('.ben').count(), 1); await shot(p, `rekor-dunya-${tag}`);
+      await box.locator('[data-yer=ulke]').click(); assert.equal(await box.locator('.r-liste li').count(), 3); await box.locator('[data-yer=sehir]').click(); assert.equal(await box.locator('.r-liste li').count(), 2);
+      await p.evaluate(() => { window.gone = null; navigator.canShare = () => true; navigator.share = async d => { window.gone = { text: d.text, file: d.files[0] }; }; }); await p.waitForFunction(async () => { document.querySelector('#siralama .r-paylas').click(); await new Promise(r => setTimeout(r, 200)); return window.gone; });
+      const card = await p.evaluate(async () => { const i = await createImageBitmap(window.gone.file), u = await new Promise(r => { const f = new FileReader(); f.onload = () => r(f.result); f.readAsDataURL(window.gone.file); }); return { w: i.width, h: i.height, u }; }); assert.deepEqual([card.w, card.h], [1080, 1350]); if (SHOTS) (await import('node:fs')).writeFileSync(`${SHOTS}/rekor-paylas.png`, Buffer.from(card.u.split(',')[1], 'base64'));
+      await p.keyboard.press('Escape'); assert.ok(await box.isHidden()); assert.ok(await p.isVisible('#cam')); await p.click('#replay'); await p.waitForFunction(() => !window.__app.game.over); assert.ok(await p.isHidden('#siralar')); await finish(20); assert.match(await p.textContent('#siram'), /Dünya #3/, 'en iyi puan geçerli'); assert.equal(rows()[0].puan, 50);
+      await p.goto(page); const part = p.locator('#rekorlar'); await part.scrollIntoViewIfNeeded(); await part.locator('[data-dokunma="1"]').click(); await part.locator('.ben').waitFor(); assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'yatay taşma'); await shot(p, `rekor-sayfa-${tag}`);
+      await part.locator('.r-cik').click(); await part.locator('.r-evet').click(); await p.waitForFunction(s => document.querySelector('#rekorlar .r-durum').textContent === s, t.left); assert.deepEqual(rows(), []); assert.equal(await p.evaluate(() => localStorage.getItem('siralama')), null); await ctx.close();
+    }
   },
   async 'televizyon kumandayla kullanılır'() {
     // Kimse görünmez: havada bekleyen bir el, kumandadan önce başka oyun seçmesin.

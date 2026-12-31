@@ -14,7 +14,8 @@
 - **Puan:** biten her tur 5, turdaki her yıldız 10, ilk kez alınan her yıldız 20, geçilen her bölüm 30 puan. Puanı sıfır kalan tur sayılmaz. Seviye n için toplam 50 · n · (n − 1) puan gerekir.
 - **Bölümler:** puanı açık uçlu oyunların klasik sürümünde on hedef vardır, hedefler oyunun yıldız eşiklerinden hesaplanır. Oyun eklemek için kimliğini `STAGED` listesine yaz. Oynarken geçerli hedef `game.target`, bölüm numarası `game.stage` alanındadır.
 - **Kardeşler:** bir cihazda en çok altı kart olur.
-- **Bilerek konmayanlar:** herkese açık sıralama, gün serisi, süresi dolan ödül, bildirim ve satın alınan puan. Avrupa Komisyonu'nun küçükleri koruma kılavuzu, aşırı kullanıma iten seri gibi özelliklerin kapalı olmasını önerir ([özet](https://www.taylorwessing.com/en/insights-and-events/insights/2025/07/rd-european-commission-guidelines-on-protection-of-minors-under-the-digital-services-act)); mikro ve küçük işletmeler kapsam dışıdır, yine de buna uyuyoruz.
+- **Sıralama:** dünya, ülke ve şehir tablosu ayrıdır, isteyen katılır ([rekor.md](rekor.md)). Karttaki takma ad oraya gitmez.
+- **Bilerek konmayanlar:** gün serisi, süresi dolan ödül, bildirim ve satın alınan puan. Avrupa Komisyonu'nun küçükleri koruma kılavuzu, aşırı kullanıma iten seri gibi özelliklerin kapalı olmasını önerir ([özet](https://www.taylorwessing.com/en/insights-and-events/insights/2025/07/rd-european-commission-guidelines-on-protection-of-minors-under-the-digital-services-act)); mikro ve küçük işletmeler kapsam dışıdır, yine de buna uyuyoruz.
 
 ## Neden sunucuda hesap yok
 
