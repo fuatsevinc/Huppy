@@ -8024,7 +8024,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Yeni oyun yapanlara:** oyunun kimliğini `src/i18n/bolumler.js` içindeki uygun `pick` listesine de ekle.
 - **Rapor:** Google'ın İngilizce sayfalarımızı yanlış adresle göstermesine yol açan hata düzeldi, on dilde yedi yeni oyun bölümü açıldı.
 
-### 2026-12-31 | Claude (trafik konuşması) | HUP-386 | Depo yayında, LinkedIn onay bekliyor | #NoDataNoAds çağrısı
+### 2026-12-31 | Claude (trafik konuşması) | HUP-386 | Depo ve LinkedIn makalesi yayında (Fuat kartta "Yayınla" dedi) | #NoDataNoAds çağrısı
 
 - **Fuat'ın isteği:** "#NoDataNoAds bu akımın adı olsun", "GitHub da bir yeni repo yapıp yayınlayalım ve PDF olarakda bir manifesto gibi", "repo tüm dillerde olmalı", "Sadece oyunlarda değil tüm uygulamalar ve hizmetler içinde bu çağrıyı yapıyorum", bütün yapay zekâlara ayrı ayrı teşekkür.
 - https://github.com/fuatsevinc/no-data-no-ads : makale ve manifesto PDF'i on dilde. Teşekkür bölümünde Claude, ChatGPT ve MediaPipe var. Çevirileri Claude yaptı, anadili konuşan okumadı.
