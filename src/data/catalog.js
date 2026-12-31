@@ -91,6 +91,7 @@ import '../engine/hoses.js';
 import '../engine/hogs.js';
 import '../engine/lantern.js';
 import '../engine/yarn.js';
+import '../engine/panes.js';
 import '../engine/jigsaw.js';
 import '../engine/flight.js';
 import '../engine/crawl.js';
@@ -268,6 +269,7 @@ const CONTENT = {
   hoses: { slug: 'hortum-bahcesi', category: 'zihin', color: '#2f9e6a' },
   hogs: { slug: 'uykucu-kirpiler', category: 'zihin', color: '#c96a2b' },
   lantern: { slug: 'harf-fenerleri', category: 'zihin', color: '#2f45a8' },
+  panes: { slug: 'sayi-penceresi', category: 'zihin', color: '#2f6fc4' },
   yarn: { slug: 'kelime-yumagi', category: 'zihin', color: '#c0457a' },
   jigsaw: { slug: 'robot-yapbozu', category: 'zihin', color: '#1f8f9e' },
   depot: { slug: 'robot-deposu', category: 'zihin', color: '#a5652f' },
