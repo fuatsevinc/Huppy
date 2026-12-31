@@ -72,7 +72,7 @@ Object.assign(Game.prototype, {
     for (const c of Q.cells) put(c.n, () => { const p = P(c.x, c.n, .7), s = p.s * .8; if (hasSprite('pil')) x.drawImage(sprite('pil'), p.x - s / 2, p.y - s / 2, s, s); }); for (const b of [Q.me, ...Q.foes]) if (b.y > -4) put(b.n, () => { const p = P(b.x, b.n, b.y), s = p.s * 1.9; if (b !== Q.me) dot(b.x, b.n, b.y + .1, .5, TONES[b.id % 9]); if (hasSprite('robot-merhaba')) x.drawImage(sprite('robot-merhaba'), p.x - s / 2, p.y - s, s, s); }); list.sort((a, b) => b[0] - a[0]).forEach(q => q[1]());
   },
   lapWord() {
-    const A = this.arena_, w = T.lap, a = T.arena; if (A.hurt != null) return this.lives > 0 ? w.hit : w.last; if (A.cheer > 0 && A.podium?.length) return fill(w.win, { n: this.arenaName(A.podium[0]) }); if (A.dir == null) return this.kol ? a.goStick : this.touch ? a.goTouch : a.goHand; if (A.heat <= 10) return fill(w.left, { n: A.heat });
+    const A = this.arena_, w = T.lap, a = T.arena; if (A.hurt != null) return this.lives > 0 ? w.hit : w.last; if (A.cheer > 0 && A.podium?.length) return fill(w.win, { n: this.arenaName(A.podium[0]) }); if (A.dir == null) return this.wait > 0 ? '' : this.kol ? a.goStick : this.touch ? a.goTouch : a.goHand; if (A.heat <= 10) return fill(w.left, { n: A.heat });
     if (A.t < 9) return w.eat; if (A.t < 17) return w.care; if (A.t < 40 && !A.boosted && A.link.fast) return this.touch ? w.boost : w.fist; return A.rank === 1 && A.me.n > 40 ? w.first : '';
   },
 });
