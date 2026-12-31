@@ -44,6 +44,8 @@ globalThis.window ??= globalThis;
   const oyna = window.oyna, film = (id, mode, kind, old) => test('tanıtım: ' + id, () => {
     for (const k in A()) delete A()[k]; Object.assign(A(), { x: 0, y: 0, T: 0, job: null, rest: .3 }); const g = new Game(id, 720, 1280, null, { touch: true, mode, kind }), t = new Touch(); g.wait = Math.min(g.wait, .3); g.met = true;
     if (JOB[id]) window.PLAN_[id] = JOB[id];
+    // Resimli yapbozlar: deneme turu bütün resimleri indirir, çekimde boş resim kalmaz.
+    if (globalThis.document) ({ jigsaw: () => Jigsaw.PICS.forEach(p => Jigsaw.photo(p)), tiles: () => (Tiles.PICS || Jigsaw.PICS).forEach(p => Tiles.photo(p, true)), nook: () => Nook.PICS.forEach(p => Nook.photo(p, Nook.MIXES[mode])) })[id]?.();
     for (let i = 0; i < 60 * 60 && !g.over; i++) { if (TICK[id]) { if (g.wait <= 0) { A().T += 1 / 60; TICK[id](g, t, 1 / 60); } } else oyna(g, t, 1 / 60, id); if (g.def.body) g.body = t.body(g, 1 / 60); g.update(1 / 60, g.def.body ? [] : t.hands(g, 1 / 60)); }
   });
   Object.assign(window, { STROKES: Object.fromEntries([...'ABCÇDEFGĞHIİJKLMNOÖPRSŞTUÜVYZ'].map(c => { try { return [c, strokes(c)]; } catch { return [c, null]; } })), LABELS: Object.fromEntries(Object.keys(PICTURES).map(k => [k, labels(k)])), AREAS: Object.fromEntries(Object.keys(PICTURES).map(k => [k, PICTURES[k].areas.map(a => a[1])])) });

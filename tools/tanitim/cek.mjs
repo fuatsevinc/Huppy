@@ -46,7 +46,7 @@ async function one(id) {
   await p.waitForFunction(() => (document.getElementById('modes button') || true) && window.__app && !window.__app.waiting, null, { timeout: 120000 }); await p.evaluate(() => document.querySelector('#modes button')?.click()); await p.waitForFunction(id => !window.__app.waiting && (id === 'free' || window.__app.game), id); await p.waitForTimeout(1200);
   await p.evaluate(PAGE); await p.waitForTimeout(150); await p.evaluate(() => { window.__T = 0; }); await p.addScriptTag({ content: codes[P.file] });
   const A = { id, name: P.name, at: P.n ?? 0, pace: P.pace, seed: P.seed, keep: STEP };
-  if (!process.env.TEK) { await p.evaluate(([A, n]) => window.__run(A, n, 12, 0), [A, N]); await p.waitForTimeout(700); } const from = await p.evaluate(() => window.__T);
+  if (!process.env.TEK) { await p.evaluate(([A, n]) => window.__run(A, n, 12, 0), [A, N]); await p.waitForTimeout(['jigsaw', 'tiles', 'nook'].includes(id) ? 6000 : 700); } const from = await p.evaluate(() => window.__T);
   const r = await p.evaluate(([A, n, l]) => window.__run(A, n, 1, l), [A, N, lead]), dir = `${OUT}/${id}`; rmSync(dir, { recursive: true, force: true }); mkdirSync(dir, { recursive: true });
   // Kareler doğrudan küçük bir ara videoya yazılır, diskte resim kalmaz.
   const ff = STEP === 1 && spawn('ffmpeg', ['-v', 'error', '-y', '-f', 'image2pipe', '-c:v', 'mjpeg', '-framerate', String(FPS), '-i', '-', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '14', '-pix_fmt', 'yuv420p', dir + '/oyun.mp4']);
