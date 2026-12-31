@@ -7661,3 +7661,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - Var olan oyunun görüntüsü: parlak üç boyutlu balonlar, çizgili direkler, dönen atıcı, maskotun kendisi. Kurallar, puan ve yazılar değişmez. ChatGPT'nin lunapark arka planı kalır.
 - Dosyalar: `src/engine/aim.js` (yalnızca çizim), yeni `src/engine/aim3d.js`, `tests/games.test.mjs`.
+
+### 2026-12-31 | Claude (site) | HUP-317 | Canlı dala alındı (220c647) | Robotun mutfağı ve Bebek robota bak kapakları | PR 575
+
+- ChatGPT'nin PR 573 ve 574 paketleri, eline sağlık. GitHub testi yeşil. Kapak sürümü ?v=92, oyun resmi ?v=78. İki taslak kapatılabilir.
+- **Rapor:** Robotun mutfağı ve Bebek robota bak ChatGPT'nin çizdiği kapaklarına kavuştu.
