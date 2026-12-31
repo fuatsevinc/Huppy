@@ -135,6 +135,7 @@ import './escort.js';
 import './hole.js';
 import './dew.js';
 import './dew-arena.js';
+import './area-arena.js';
 import './area.js';
 import './patrol.js';
 import './lander.js';

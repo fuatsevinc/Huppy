@@ -6121,7 +6121,7 @@ test('boya bölgesi: çizgisi kesilen durur, kendi rengindekine dokunulmaz, tuva
 });
 test('boya bölgesi: dönünce kaldığı yerden sürer, yazıları on dilde var', async () => {
   const g = seeded(3, () => areaBot('klasik', 'dokun', { stop: g => g.t > 9 })), t = g.turned(720, 1280, {}); assert.equal(t.area_.me.x, g.area_.me.x); assert.equal(t.score, g.score);
-  for (const l of LANGS) { const o = (await import(`../src/i18n/diller/${l}.js`)).default; assert.deepEqual(Object.keys(o.play.versions.area), Object.keys(Area.RULES), l); assert.ok(o.play.areaRush && o.play.areaCalm && o.play.touch.area && o.games.area); }
+  for (const l of LANGS) { const o = (await import(`../src/i18n/diller/${l}.js`)).default; assert.deepEqual(Object.keys(o.play.versions.area), [...Object.keys(Area.RULES), 'arena'], l); assert.ok(o.play.areaRush && o.play.areaCalm && o.play.touch.area && o.games.area); }
 });
 // ---- Göktaşı devriyesi
 // Yapay oyuncu: yaklaşan şeyden kaçar, değilse en yakın kayaya döner. Nişanı küçük bir payla şaşar.

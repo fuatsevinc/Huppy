@@ -38,7 +38,7 @@ export class Touch {
     // Hokeyde, Işık Pası'nda, Tuğla tüneli'nde ve Hava tenisi'nde tuşlar imleci değil, doğrudan tokmağı ya da denizaltıyı götürür: W A S D soldaki, oklar sağdaki oyuncunun.
     if (DUO.has(g.id) && (arrow || hit)) { this.held.add(k); return true; }
     // Konvoyun çevrimiçi alanında boşluk ve Enter turbodur.
-    if (g.arena_ && (hit || arrow && g.id === 'dew')) { this.held.add(k); return true; }
+    if (g.arena_ && (hit || arrow && g.id !== 'snake')) { this.held.add(k); return true; }
     // Robot koşusunda oklar doğrudan robotu oynatır; boşluk ve Enter zıplatır.
     if (g.id === 'runner' && (arrow || hit)) { if (!this.held.has(k)) g.runnerDo(...(arrow || [0, -1])); this.held.add(k); return true; }
     // Bulut adalarında sağ ve sol ok basılı tutulur; yukarı ok, boşluk ve Enter zıplatır.
@@ -265,7 +265,7 @@ export class Touch {
       const p = [...this.points.values()].filter(p => p.on).at(-1), d = [0, 1].map(i => clamp([...this.held].reduce((s, k) => s + (ARROWS[k]?.[i] || 0), 0), -1, 1)); g.patrolPad = p ? { x: p.x, y: p.y } : d[0] || d[1] ? { dir: d, k: .6 } : null; for (const q of this.points.values()) if (!q.on) q.tapped = false; this.active(g, dt); return [];
     }
     // Boya bölgesinde robot parmağın durduğu yere koşar, parmak kalkınca durur.
-    if (g.id === 'area') {
+    if (g.id === 'area' && g.mode?.id !== 'arena') {
       const p = [...this.points.values()].filter(p => p.on).at(-1), d = [0, 1].map(i => clamp([...this.held].reduce((s, k) => s + (ARROWS[k]?.[i] || 0), 0), -1, 1)); g.areaPad = p ? { x: p.x, y: p.y } : d[0] || d[1] ? { dir: d } : null; for (const q of this.points.values()) if (!q.on) q.tapped = false; this.active(g, dt); return [];
     }
     // Büyüyen damla ilk parmağın durduğu yere doğru kayar, ikinci parmak fırlatır.

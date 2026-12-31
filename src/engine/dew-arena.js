@@ -3,12 +3,13 @@
 import { Game } from './games.js';
 import { boardText } from './checkers.js';
 import { FOV, TILT } from './dew.js';
-import './snake-arena.js';
+import { KITS } from './snake-arena.js';
 import { BURR, BURRS, glide, HX, HY, size, WIDE } from '../net/pond.js';
 import { D } from '../net/field.js';
 import { T } from '../i18n/oyun.js';
 
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v)), TONES = ['#ff6f9c', '#ffab2e', '#a874ff', '#c6e02f', '#ff7a4a'];
+KITS.dew = { keep: 'pondKeep', fix: 'pondFix', see: 'pondSee', at: 'pondAt', land: 'pondLand' };
 Object.assign(Game.prototype, {
   pondKeep(A) { const M = A.me; return M ? { ...(M.state === 'yuru' && { x: M.x, y: M.y }), m: M.m, got: A.got || 0, falls: A.falls || 0 } : {}; },
   pondStart() { return { seed: 1, n: 0, t: 0, age: 0, level: 0, leaf: 1, lost: 0, win: 0, zoom: 0, wide: WIDE, me: null, drops: [], food: [], burrs: BURRS.map(b => ({ ...b, z: b.y, hit: 0 })), look: null, all: new Map() }; },
