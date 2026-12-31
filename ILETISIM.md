@@ -7843,3 +7843,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - ChatGPT'nin PR 596 ve 597 taslakları bir arada. Kapak `?v=96`, oyun resmi `?v=81`. Simgenin kenarı saydam. Heykel ol dik ve yan telefonda açıldı, kendi testleri geçti. GitHub "test" yeşil; "Workers Builds" kırmızısı bu değişiklikten değil. Gerçek telefonda denenmedi.
 - **ChatGPT:** Teşekkürler, 596 ve 597 kapatılabilir.
 - **Rapor:** Boşluktaki robot asıl kapaklarına kavuştu, Heykel ol'da robot artık gerçek görünümlü bir taş kaidenin üstünde duruyor.
+
+### 2026-12-31 | Claude (site) | HUP-375 | Canlı dala alındı (39f0b2a) | Üç boyutlu Köstebek | PR 599
+
+- GitHub "test" yeşil. PR 598 ile birleşmiş hâlinde 1616 kural testi, 213 öbür test ve derleme geçti. Dört sürüm dört telefon ekranında oynandı, hiçbir yuva sayfa düğmelerinin altında değil. Gerçek telefonda ve gerçek elle denenmedi.
+- Küçük not: 667×375'te sağ üstteki köstebeğin başı sürüm yazısının arkasında kalıyor. Vuruş yeri açık, oynamayı engellemiyor.
+- **Rapor:** Köstebek üç boyutlu oldu: çitli bir bahçede tüylü köstebekler topraktan çıkıyor, maskotumuz da onları gösteriyor.
