@@ -91,6 +91,22 @@ const jobs = {
     await p.goto(URL_ + '/tr/'); await p.waitForSelector('#benim li'); assert.equal(await p.locator('#benim li').count(), 1); assert.match(await p.getAttribute('#ilk', 'href'), /balon-patlat/); assert.ok(await p.isHidden('#hatirla')); await shot(p, 'favori');
     await p.click('#unut2'); assert.deepEqual(await stored(), []); assert.ok(await p.isHidden('#benim') && await p.isVisible('#evet')); assert.match(await p.getAttribute('#ilk', 'href'), /robot-sapani/); assert.deepEqual(p.outside, []); await p.context().close();
   },
+  async 'ekran kartı görüntüyü kapatınca oyun düz çizimle sürer, üç boyut geri gelir'() {
+    const p = await open('/tr/', { width: 390, height: 844 }); await p.addInitScript(() => { const get = HTMLCanvasElement.prototype.getContext; window.kartlar = new Set(); HTMLCanvasElement.prototype.getContext = function (...a) { const x = get.apply(this, a); if (x && /webgl/.test(a[0])) window.kartlar.add(x); return x; }; });
+    await p.goto(URL_ + '/tr/oyun/robot-konvoyu/'); await p.click('#go2'); await p.click('#modes [data-v=klasik]'); await p.waitForFunction(() => window.kartlar.size === 1 && document.getElementById('wait').hidden, null, { timeout: 60000 }); await p.waitForTimeout(1500);
+    // Kar açık ve mavimsidir; düz çizimin zemini geri sayarken koyu mor, oyunda yeşildir.
+    const snow = () => p.evaluate(() => { const c = document.getElementById('out'), d = c.getContext('2d').getImageData(c.width * .2 | 0, c.height * .6 | 0, 40, 40).data; let r = 0, g = 0, b = 0; for (let i = 0; i < d.length; i += 4) { r += d[i]; g += d[i + 1]; b += d[i + 2]; } return b > g && r / (d.length / 4) > 130; });
+    for (let i = 0; i < 60 && !await snow(); i++) await p.waitForTimeout(500);
+    assert.equal(await snow(), true);
+    // Düz çizim kısa sürer; kaçmasın diye sayfa her karede kendisi bakar.
+    await p.evaluate(() => { window.duz = false; const look = () => { const c = document.getElementById('out'), d = c.getContext('2d').getImageData(c.width * .2 | 0, c.height * .6 | 0, 1, 1).data; if (d[2] < d[1] || d[0] < 130) window.duz = true; requestAnimationFrame(look); }; look(); for (const g of window.kartlar) g.getExtension('WEBGL_lose_context').loseContext(); });
+    await p.waitForFunction(() => window.duz, null, { timeout: 60000 }); await p.waitForFunction(() => window.kartlar.size === 2, null, { timeout: 60000 }); for (let i = 0; i < 40 && !await snow(); i++) await p.waitForTimeout(500); assert.equal(await snow(), true); await p.context().close();
+  },
+  async 'çoklu oyun düğmesi yarışa sokar, yarış bitince sıra ve yeni yarış gelir'() {
+    const p = await open('/tr/oyun/meyve-kes/', { width: 390, height: 844 }); await p.click('#go3'); await p.waitForSelector('#yaris:not([hidden])'); assert.ok(await p.locator('#yarliste li').count() >= 8); assert.equal(await p.locator('#pick').isVisible(), false); await shot(p, 'yaris-bekle');
+    await p.waitForSelector('#yaris', { state: 'hidden', timeout: 60000 }); await p.waitForFunction(() => /sıra/.test(document.getElementById('ver').textContent), null, { timeout: 60000 }); await p.click('#ver'); await p.waitForSelector('#modes [data-v=yaris][aria-current]'); await p.click('#modes [data-v=klasik]'); await p.waitForFunction(() => /Klasik/.test(document.getElementById('ver').textContent)); assert.equal(await p.locator('#yaris').isVisible(), false); await p.context().close();
+    const h = await open('/tr/'); assert.ok(await h.locator('.party li i.on').count() > 4); assert.equal(await h.locator('.party li').first().locator('b').textContent(), 'Robot Konvoyu'); await h.context().close();
+  },
   async 'paylaşılan bağlantı alanı doğrudan açar, takma ad ancak çarpma sorusundan sonra gösterilir'() {
     const p = await open('/tr/oyun/robot-konvoyu/?alan=2-5', { width: 390, height: 844 }); await p.evaluate(() => localStorage.setItem('oyuncular', JSON.stringify({ kartlar: [{ id: 'k1', ad: 'Kaptan', yuz: 'tilki' }], secili: 'k1' }))); assert.match(await p.textContent('#msg'), /çağırdı/); await p.click('#go2');
     await p.waitForFunction(() => window.__app?.game?.arena_?.me, null, { timeout: 90000 }); assert.ok(await p.isHidden('#pick')); await p.click('#cagir'); await p.click('#birgor'); const allowed = () => p.evaluate(() => JSON.parse(localStorage.oyuncular).kartlar[0].acik);
@@ -124,7 +140,7 @@ const jobs = {
       const p = await open('/en/', { width, height: 800 });
       for (const l of LANGS) for (const path of ['', 'oyun/tas-kagit-makas/', 'oyunlar/sinifta-hareket-molasi/', 'aileler/', 'ilkeler/', 'sponsorlar/', 'oyuncu/', 'tv/', 'gizlilik/']) {
         await p.goto(`${URL_}/${l}/${path}`, { waitUntil: 'domcontentloaded' }); await p.click('.diller summary');
-        const over = await p.evaluate(() => { const W = document.documentElement.clientWidth; return [...document.querySelectorAll('header *,main *,footer *')].filter(e => !e.closest('.band ul,.find ul,.mine ul,.skip')).map(e => [e.getBoundingClientRect(), e]).filter(([r]) => r.width && (r.right > W + 1 || r.left < -1)).map(([r, e]) => `${e.tagName}.${e.className} ${Math.round(r.right - W)}`)
+        const over = await p.evaluate(() => { const W = document.documentElement.clientWidth; return [...document.querySelectorAll('header *,main *,footer *')].filter(e => !e.closest('.band ul,.party ul,.find ul,.mine ul,.skip')).map(e => [e.getBoundingClientRect(), e]).filter(([r]) => r.width && (r.right > W + 1 || r.left < -1)).map(([r, e]) => `${e.tagName}.${e.className} ${Math.round(r.right - W)}`)
           .concat(document.documentElement.scrollWidth > W ? `sayfa ${document.documentElement.scrollWidth - W}` : []).slice(0, 3); });
         if (over.length) bad.push(`${l}/${path} ${width}: ${over.join(', ')}`);
       }

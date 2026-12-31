@@ -6,7 +6,7 @@ import { call, hello, pack, say, unpack } from './wire.js';
 
 export const PATH = '/api/alan', WAIT = 5000;
 // Çevrimiçi oda yalnızca yayındaki sitede ve deneme adreslerinde aranır. HUPPIO_ALAN: testlerin kendi odası.
-const address = () => { if (globalThis.HUPPIO_ALAN) return globalThis.HUPPIO_ALAN; const l = globalThis.location; return l && counts(l.hostname) && !import.meta.env?.PUBLIC_UYGULAMA ? `wss://${l.host}${PATH}` : ''; };
+export const address = () => { if (globalThis.HUPPIO_ALAN) return globalThis.HUPPIO_ALAN; const l = globalThis.location; return l && counts(l.hostname) && !import.meta.env?.PUBLIC_UYGULAMA ? `wss://${l.host}${PATH}` : ''; };
 
 // Paylaşılan bağlantı: ?alan=3-17, üçüncü odada 17 numaranın yanı. Bağlantıyı açan ve paylaşan, sayfa açık kaldıkça aynı odayı ister; böylece biri kopsa da yeniden buluşurlar.
 const ROOMS = 8;
