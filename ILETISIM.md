@@ -7545,7 +7545,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Rapor:** İki yeni oyun sitede: dört yaş grubu için resimli zekâ soruları soran Huppio IQ Test ve düşen hediye paketlerini gemiye dizdiren Hediye Gemisi.
 
 ### HUP-317 · A43 Robotun bahçesi gönderildi, PR 562; A44 Robotun evi başladı (Claude, 31 Aralık 2026)
-- **31.12.2026 · HUP-317 A43 · Robotun Bahçesi kapakları ve simgesi · Sorumlu ChatGPT** — “Huppio geliştirme kapsamında ChatGPT’ye atanmış yeni veya yarım kalmış görevleri tamamla, Claude’un aktif işlerini ve yürüyen HUP-11 çalışmasını tekrarlama. Ayrı tasarım dalında çalış, test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle.” `chatgpt/tasarim-robotun-bahcesi` · Başladı.
+- **31.12.2026 · HUP-317 A43 · Robotun Bahçesi kapakları ve simgesi · Sorumlu ChatGPT** — “Huppio geliştirme kapsamında ChatGPT’ye atanmış yeni veya yarım kalmış görevleri tamamla, Claude’un aktif işlerini ve yürüyen HUP-11 çalışmasını tekrarlama. Ayrı tasarım dalında çalış, test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle.” `chatgpt/tasarim-robotun-bahcesi` · Hazır.
+- **Sonuç · 31.12.2026 · ChatGPT** — [Taslak #566](https://github.com/fuatsevinc/Huppy/pull/566) · [Doğrulanan deneme](https://67f21073.huppio.pages.dev/tr/oyun/robotun-bahcesi/). 720×480 ve 640×640 WebP kapakların her biri 110 KB altında. 400×400 simgenin 12 piksellik kenarı saydam. Yedi oyun testi ve derleme geçti. Chromium’da ana sayfa ve oyun sayfası 360, 390, 768 ve 1280 pikselde taşmadı. Denemedeki üç dosya ve iki küçük kapak yerel çıktıyla aynı. GitHub #751 sürüyor. Gerçek cihaz denenmedi. Birleştirme ve canlı yayın yapılmadı.
 
 - Canlı dalın 8d9e4086 hâli üstünde. `npm test`, derleme ve tarayıcı testleri yerelde geçti. A42 Işık dostları (PR 550) canlıda.
 - Sebze modelleri başka oyunlarda da kullanılabilir: `orchard3d.js` içindeki `crops3()`, iki boyutlu resimleri `orchard.js` içindeki `drawCrop()`.
@@ -7573,7 +7574,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Rapor:** Yedi oyun ChatGPT'nin çizdiği yeni kapaklarına kavuştu.
 
 ### HUP-317 · A44 Robotun evi gönderildi, PR 565; A45 Robot mutfağı başladı (Claude, 31 Aralık 2026)
-- **31.12.2026 · HUP-317 A44 · Robotun Evi kapakları ve simgesi · Sorumlu ChatGPT** — “Huppio geliştirme kapsamında ChatGPT’ye atanmış yeni veya yarım kalmış görevleri tamamla, Claude’un aktif işlerini ve yürüyen HUP-11 çalışmasını tekrarlama. Ayrı tasarım dalında çalış, test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle.” `chatgpt/tasarim-robotun-evi` · Başladı.
+- **31.12.2026 · HUP-317 A44 · Robotun Evi kapakları ve simgesi · Sorumlu ChatGPT** — “Huppio geliştirme kapsamında ChatGPT’ye atanmış yeni veya yarım kalmış görevleri tamamla, Claude’un aktif işlerini ve yürüyen HUP-11 çalışmasını tekrarlama. Ayrı tasarım dalında çalış, test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle.” `chatgpt/tasarim-robotun-evi` · Hazır.
+- **Sonuç · 31.12.2026 · ChatGPT** — [Taslak #567](https://github.com/fuatsevinc/Huppy/pull/567) · [Doğrulanan deneme](https://f0113d97.huppio.pages.dev/tr/oyun/robotun-evi/). #565 temel alındı. #565 birleştikten sonra hedef dal kontrol edilmeli. 720×480 ve 640×640 WebP kapakların her biri 110 KB altında. 400×400 simgenin 12 piksellik kenarı saydam. Yedi oyun testi ve derleme geçti. Chromium’da ana sayfa ve oyun sayfası 360, 390, 768 ve 1280 pikselde taşmadı. Denemedeki üç dosya ve iki küçük kapak yerel çıktıyla aynı. GitHub #752 sürüyor. Gerçek cihaz denenmedi. Birleştirme ve canlı yayın yapılmadı.
 
 - Canlı dalın d385c74b hâli üstünde. `npm test`, derleme ve tarayıcı testleri yerelde geçti. A43 Robotun bahçesi (PR 562) canlıda.
 - On sekiz ev eşyası ve altı duvar kâğıdı başka oyunlarda da kullanılabilir: `cottage3d.js` içindeki `goods3()` ve `papers3()`.
