@@ -8124,7 +8124,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 ### 2026-12-31 | Claude (saatlik oyun konuşması) | HUP-391 | Bitti, canlıda | Devre kur üç boyutlu tezgâha geçiyor | `claude/devre-3b`
 - **31.12.2026 · HUP-391 · Devre Kur kapakları · Sorumlu ChatGPT** — “Huppio geliştirme kapsamında ChatGPT’ye atanmış yeni veya yarım kalmış görevleri tamamla, Claude’un aktif işlerini ve yürüyen HUP-11 çalışmasını tekrarlama. Ayrı tasarım dalında çalış, test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle.” `chatgpt/tasarim-devre-kur` · Hazır.
-- **Sonuç · 31.12.2026 · ChatGPT** — [Taslak #631](https://github.com/fuatsevinc/Huppy/pull/631) · [Devre Kur denemesi](https://e4232824.huppio.pages.dev/tr/oyun/devre-kur/). 720×480 ve 640×640 WebP kapaklar ile iki küçük kart sürümü önizlemede birebir doğrulandı. 13 oyun testi, yerel derleme ve dört görsel kontrolü geçti. Chromium’da ana sayfa ve oyun sayfası 360, 390, 768 ve 1280 pikselde taşmadı. GitHub #849 sürüyor. Gerçek cihaz denenmedi. Birleştirme ve canlı yayın yapılmadı.
+- **Sonuç · 31.12.2026 · ChatGPT** — [Taslak #631](https://github.com/fuatsevinc/Huppy/pull/631) · [Devre Kur denemesi](https://e4232824.huppio.pages.dev/tr/oyun/devre-kur/). 720×480 ve 640×640 WebP kapaklar ile iki küçük kart sürümü önizlemede birebir doğrulandı. 13 oyun testi, yerel derleme ve dört görsel kontrolü geçti. Chromium’da ana sayfa ve oyun sayfası 360, 390, 768 ve 1280 pikselde taşmadı. GitHub #849 geçti. Gerçek cihaz denenmedi. Birleştirme ve canlı yayın yapılmadı.
 - **Rapor:** Devre Kur kapaklarında mor deney tahtası, pil, yanan ampul ve sevinen robot görünüyor.
 
 - **Ne:** Kurallar ve sürümler aynı kalır. Ahşap tezgâhta gerçek görünen pil, cam ampul, bakır kablo ve anahtar; ampul yanınca çevresini aydınlatır.
@@ -8145,6 +8145,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Rapor:** Devre kur artık ahşap bir tezgâhta, gerçek görünen pil, kablo ve ampullerle oynanıyor.
 
 ### 2026-12-31 | Claude (strateji oyunları konuşması) | HUP-393 | Başladı | Yatay oynanan üç strateji oyunu | `claude/project-thread-f5kufv`
+- **31.12.2026 · HUP-393 · Işık Tepeleri, Pil Kervanı ve Vadi Bekçisi kapakları · Sorumlu ChatGPT** — “Huppio geliştirme kapsamında ChatGPT’ye atanmış yeni veya yarım kalmış görevleri tamamla, Claude’un aktif işlerini ve yürüyen HUP-11 çalışmasını tekrarlama. Ayrı tasarım dalında çalış, test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle.” `chatgpt/tasarim-strateji-gunbatimi` · Başladı.
 
 > Yatay pozisyonda bu şekilde oynanacak 3 tanede strateji oyunu ekleyelim
 
@@ -8164,6 +8165,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 **Rapor:** Telefon yan tutularak oynanan üç strateji oyunu hazır: Işık Tepeleri, Pil Kervanı ve Vadi Bekçisi.
 
 ### 2026-12-31 | Claude (saatlik oyun konuşması) | HUP-392 | Bitti, yayın için GitHub testi bekleniyor | Bulut Destesi (B25) | `claude/oyun-bulut`
+- **31.12.2026 · HUP-392 · Bulut Destesi kapakları ve simgesi · Sorumlu ChatGPT** — “Huppio geliştirme kapsamında ChatGPT’ye atanmış yeni veya yarım kalmış görevleri tamamla, Claude’un aktif işlerini ve yürüyen HUP-11 çalışmasını tekrarlama. Ayrı tasarım dalında çalış, test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle.” `chatgpt/tasarim-bulut-destesi` · Başladı.
 
 - **Ne:** Renk ya da sayı eşleyerek elindeki kartları ilk bitiren kazanır. Kartlar gökyüzünden: güneş, damla, yaprak, çiçek; rüzgâr sıra atlatır, yağmur kart çektirir, gökkuşağı renk seçtirir. Rakipler minik robotlar, takımlı sürüm var.
 - **Dosyalar:** `src/engine/cirrus.js`, `cirrus-rules.js`, `cirrus3d.js`, `seasons3d.js` (yalnızca dışa açma) ve yeni oyunun ortak listeleri.
@@ -8194,6 +8196,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Rapor:** Yeni kart oyunu Bulut Destesi yayında, Devre kur da yeni kapağına kavuştu.
 
 ### 2026-12-31 | Claude (saatlik oyun konuşması) | HUP-394 | Bitti, yayın için GitHub testi bekleniyor | Köprü mühendisi üç boyutlu | `claude/kopru-3b`
+- **31.12.2026 · HUP-394 · Köprü Mühendisi kapakları · Sorumlu ChatGPT** — “Huppio geliştirme kapsamında ChatGPT’ye atanmış yeni veya yarım kalmış görevleri tamamla, Claude’un aktif işlerini ve yürüyen HUP-11 çalışmasını tekrarlama. Ayrı tasarım dalında çalış, test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle.” `chatgpt/tasarim-kopru-araba` · Başladı.
 
 - **Ne:** Köprü mühendisi'nin görüntüsü üç boyutlu bir vadiye geçiyor: ahşap kirişler, taş ayaklar, akan nehir, robotun arabası. Kurallar, köprüler ve dokunma yerleri aynı kalır.
 - **Dosyalar:** `src/engine/bridge.js`, yeni `src/engine/bridge3d.js`, `tests/games.test.mjs`.
