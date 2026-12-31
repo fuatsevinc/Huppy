@@ -13,7 +13,7 @@ export const QUESTIONS = {
       ['Kameramın görüntüsü bir yere gönderiliyor mu?', 'Hayır. Görüntü cihazında işlenir, internete gönderilmez ve kaydedilmez. Video yalnızca kayıt düğmesine basarsan çekilir ve sen paylaşmadıkça cihazında kalır.'],
       ['Çocuklar oynayabilir mi?', 'Evet, bir büyüğün bilgisiyle. Küçük çocukların yanında bir yetişkin olsun, hareketli oyunlardan önce çevreyi boşaltın. Videoyu siteden paylaşma adımı bir büyüğe sorulan soruyla açılır.'],
       ['Televizyonda oynanır mı?', 'Evet. Kameralı bir bilgisayarı HDMI kablosuyla televizyona bağla ve iki üç metre geri çekil. Televizyonun kendi tarayıcısı çoğu modelde kamera açamaz.'],
-      ['Robotun sesi gerçek mi?', 'Hayır. Huppio robotunun sesi yapay zekâ ile üretildi, gerçek bir kişinin ya da çocuğun sesi değildir. Cümleler önceden kaydedilir, oynarken hiçbir yere bir şey gönderilmez.'],
+      ['Robotun sesi gerçek mi?', 'Hayır. Huppio robotunun sesi yapay zekâ ile üretildi, kimse okumadı. Cümleler önceden kaydedilir, oynarken hiçbir yere bir şey gönderilmez.'],
     ],
   },
   de: {
@@ -27,7 +27,7 @@ export const QUESTIONS = {
       ['Wird mein Kamerabild irgendwohin gesendet?', 'Nein. Das Bild wird auf deinem Gerät verarbeitet, nicht ins Internet gesendet und nicht gespeichert. Ein Video entsteht nur, wenn du auf Aufnahme drückst, und bleibt auf dem Gerät, bis du es teilst.'],
       ['Dürfen Kinder spielen?', 'Ja, mit Wissen der Eltern. Bei kleinen Kindern sollte ein Erwachsener dabei sein, und vor Bewegungsspielen braucht es freien Platz. Das Teilen von Videos auf der Seite öffnet sich erst nach einer Frage an Erwachsene.'],
       ['Kann ich auf dem Fernseher spielen?', 'Ja. Verbinde einen Computer mit Kamera per HDMI-Kabel mit dem Fernseher und geh zwei bis drei Meter zurück. Der eigene Browser des Fernsehers kann bei den meisten Modellen keine Kamera öffnen.'],
-      ['Ist die Stimme des Roboters echt?', 'Nein. Die Stimme des Huppio-Roboters wurde mit künstlicher Intelligenz erzeugt und gehört keinem echten Menschen oder Kind. Die Sätze sind vorab aufgenommen, beim Spielen wird dafür nichts verschickt.'],
+      ['Ist die Stimme des Roboters echt?', 'Nein. Die Stimme des Huppio-Roboters wurde mit künstlicher Intelligenz erzeugt, niemand hat die Sätze eingesprochen. Die Sätze sind vorab aufgenommen, beim Spielen wird dafür nichts verschickt.'],
     ],
   },
   en: {
@@ -41,7 +41,7 @@ export const QUESTIONS = {
       ['Is my camera picture sent anywhere?', 'No. The picture is processed on your device, is not sent over the internet and is not saved. A video is made only if you press record, and it stays on your device until you share it.'],
       ['Can children play?', 'Yes, with their parents’ knowledge. Young children should have an adult nearby, and the space should be cleared before active games. Sharing a video from the site opens only after a question meant for grown-ups.'],
       ['Can I play on my TV?', 'Yes. Connect a computer with a camera to the TV with an HDMI cable and step back two or three metres. On most models the TV’s own browser cannot open a camera.'],
-      ['Is the robot’s voice real?', 'No. The Huppio robot’s voice was made with artificial intelligence and does not belong to a real person or child. The sentences are recorded in advance, so nothing is sent anywhere while you play.'],
+      ['Is the robot’s voice real?', 'No. The Huppio robot’s voice was made with artificial intelligence, nobody read the sentences aloud. The sentences are recorded in advance, so nothing is sent anywhere while you play.'],
     ],
   },
   fr: {
@@ -55,7 +55,7 @@ export const QUESTIONS = {
       ['L’image de ma caméra est-elle envoyée quelque part ?', 'Non. L’image est traitée sur ton appareil, n’est pas envoyée sur Internet et n’est pas enregistrée. Une vidéo n’est créée que si tu lances l’enregistrement, et elle reste sur l’appareil tant que tu ne la partages pas.'],
       ['Les enfants peuvent-ils jouer ?', 'Oui, avec l’accord de leurs parents. Un adulte doit rester près des plus jeunes et l’espace doit être dégagé avant les jeux de mouvement. Le partage d’une vidéo depuis le site ne s’ouvre qu’après une question destinée aux adultes.'],
       ['Peut-on jouer sur la télévision ?', 'Oui. Relie un ordinateur avec caméra à la télévision par un câble HDMI et recule de deux ou trois mètres. Sur la plupart des modèles, le navigateur de la télévision ne peut pas ouvrir de caméra.'],
-      ['La voix du robot est-elle réelle ?', 'Non. La voix du robot Huppio a été créée par intelligence artificielle et n’est celle d’aucune personne ni d’aucun enfant. Les phrases sont enregistrées à l’avance, rien n’est envoyé pendant le jeu.'],
+      ['La voix du robot est-elle réelle ?', 'Non. La voix du robot Huppio a été créée par intelligence artificielle, personne n’a lu les phrases. Les phrases sont enregistrées à l’avance, rien n’est envoyé pendant le jeu.'],
     ],
   },
   es: {
@@ -69,7 +69,7 @@ export const QUESTIONS = {
       ['¿Se envía la imagen de mi cámara a algún sitio?', 'No. La imagen se procesa en tu dispositivo, no se envía por internet y no se guarda. Solo se crea un vídeo si pulsas grabar, y se queda en el dispositivo hasta que lo compartas.'],
       ['¿Pueden jugar los niños?', 'Sí, con el conocimiento de sus padres. Los más pequeños deben tener cerca a un adulto y hay que despejar el espacio antes de los juegos de movimiento. Compartir un vídeo desde la web solo se abre tras una pregunta para adultos.'],
       ['¿Se puede jugar en la televisión?', 'Sí. Conecta un ordenador con cámara al televisor con un cable HDMI y aléjate dos o tres metros. En la mayoría de los modelos, el navegador del televisor no puede abrir una cámara.'],
-      ['¿La voz del robot es real?', 'No. La voz del robot de Huppio se creó con inteligencia artificial y no es de ninguna persona ni de ningún niño. Las frases están grabadas de antemano y no se envía nada mientras juegas.'],
+      ['¿La voz del robot es real?', 'No. La voz del robot de Huppio se creó con inteligencia artificial, nadie leyó las frases. Las frases están grabadas de antemano y no se envía nada mientras juegas.'],
     ],
   },
   it: {
@@ -83,7 +83,7 @@ export const QUESTIONS = {
       ['L’immagine della mia fotocamera viene inviata da qualche parte?', 'No. L’immagine viene elaborata sul tuo dispositivo, non viene inviata su internet e non viene salvata. Un video si crea solo se premi registra, e resta sul dispositivo finché non lo condividi.'],
       ['I bambini possono giocare?', 'Sì, se i genitori lo sanno. I più piccoli devono avere un adulto vicino e bisogna liberare lo spazio prima dei giochi di movimento. La condivisione di un video dal sito si apre solo dopo una domanda per adulti.'],
       ['Si può giocare sulla TV?', 'Sì. Collega un computer con fotocamera alla TV con un cavo HDMI e allontanati di due o tre metri. Nella maggior parte dei modelli il browser della TV non può aprire una fotocamera.'],
-      ['La voce del robot è vera?', 'No. La voce del robot di Huppio è stata creata con l’intelligenza artificiale e non appartiene a una persona o a un bambino reale. Le frasi sono registrate in anticipo, mentre giochi non viene inviato nulla.'],
+      ['La voce del robot è vera?', 'No. La voce del robot di Huppio è stata creata con l’intelligenza artificiale, nessuno ha letto le frasi. Le frasi sono registrate in anticipo, mentre giochi non viene inviato nulla.'],
     ],
   },
   nl: {
@@ -97,7 +97,7 @@ export const QUESTIONS = {
       ['Wordt mijn camerabeeld ergens naartoe gestuurd?', 'Nee. Het beeld wordt op je apparaat verwerkt, niet over het internet verstuurd en niet opgeslagen. Er komt alleen een video als je op opnemen drukt, en die blijft op je apparaat tot je hem deelt.'],
       ['Mogen kinderen spelen?', 'Ja, als hun ouders het weten. Bij jonge kinderen hoort een volwassene in de buurt en voor beweegspelletjes moet er ruimte vrij zijn. Een video delen vanaf de site kan pas na een vraag voor volwassenen.'],
       ['Kan ik op de tv spelen?', 'Ja. Sluit een computer met camera met een HDMI-kabel aan op de tv en ga twee tot drie meter achteruit. De browser van de tv zelf kan bij de meeste modellen geen camera openen.'],
-      ['Is de stem van de robot echt?', 'Nee. De stem van de Huppio-robot is met kunstmatige intelligentie gemaakt en is niet van een echt persoon of kind. De zinnen zijn vooraf opgenomen, tijdens het spelen wordt daarvoor niets verstuurd.'],
+      ['Is de stem van de robot echt?', 'Nee. De stem van de Huppio-robot is met kunstmatige intelligentie gemaakt, niemand heeft de zinnen ingesproken. De zinnen zijn vooraf opgenomen, tijdens het spelen wordt daarvoor niets verstuurd.'],
     ],
   },
   pt: {
@@ -111,7 +111,7 @@ export const QUESTIONS = {
       ['A imagem da minha câmera é enviada para algum lugar?', 'Não. A imagem é processada no seu aparelho, não é enviada pela internet e não é salva. Um vídeo só é feito se você apertar gravar, e ele fica no aparelho até você compartilhar.'],
       ['Crianças podem jogar?', 'Sim, com o conhecimento dos pais. Crianças pequenas devem ter um adulto por perto, e o espaço deve estar livre antes dos jogos de movimento. Compartilhar um vídeo pelo site só abre depois de uma pergunta para adultos.'],
       ['Dá para jogar na televisão?', 'Sim. Ligue um computador com câmera à televisão com um cabo HDMI e afaste-se dois ou três metros. Na maioria dos modelos, o navegador da própria televisão não consegue abrir uma câmera.'],
-      ['A voz do robô é real?', 'Não. A voz do robô da Huppio foi criada com inteligência artificial e não é de nenhuma pessoa nem de nenhuma criança. As frases são gravadas antes, nada é enviado enquanto você joga.'],
+      ['A voz do robô é real?', 'Não. A voz do robô da Huppio foi criada com inteligência artificial, ninguém leu as frases. As frases são gravadas antes, nada é enviado enquanto você joga.'],
     ],
   },
   vi: {
@@ -125,7 +125,7 @@ export const QUESTIONS = {
       ['Hình ảnh camera có bị gửi đi đâu không?', 'Không. Hình ảnh được xử lý trên thiết bị của bạn, không gửi qua internet và không được lưu. Video chỉ được tạo khi bạn nhấn nút quay, và ở lại trên thiết bị cho đến khi bạn chia sẻ.'],
       ['Trẻ em có chơi được không?', 'Được, khi cha mẹ biết. Trẻ nhỏ nên có người lớn ở gần, và cần dọn trống xung quanh trước các trò vận động. Việc chia sẻ video từ trang chỉ mở sau một câu hỏi dành cho người lớn.'],
       ['Có chơi được trên TV không?', 'Được. Nối máy tính có camera với TV bằng cáp HDMI và lùi lại hai hoặc ba mét. Trên hầu hết các loại TV, trình duyệt của TV không mở được camera.'],
-      ['Giọng của robot có phải giọng thật không?', 'Không. Giọng của robot Huppio được tạo bằng trí tuệ nhân tạo, không phải giọng của người lớn hay trẻ em có thật. Các câu được ghi sẵn, không có gì được gửi đi khi bạn chơi.'],
+      ['Giọng của robot có phải giọng thật không?', 'Không. Giọng của robot Huppio được tạo bằng trí tuệ nhân tạo, không có ai đọc các câu này. Các câu được ghi sẵn, không có gì được gửi đi khi bạn chơi.'],
     ],
   },
   ja: {
@@ -139,7 +139,7 @@ export const QUESTIONS = {
       ['カメラの映像はどこかに送られますか？', '送られません。映像は端末の中で処理され、インターネットに送られることも、保存されることもありません。動画は録画ボタンを押したときだけ作られ、共有するまで端末の中に残ります。'],
       ['子どももあそべますか？', 'はい。保護者の方に伝えたうえであそんでください。小さなお子さまは大人が近くで見守り、体を動かすゲームの前にはまわりを片づけてください。サイトからの動画の共有は、大人向けの問題に答えると使えます。'],
       ['テレビでもあそべますか？', 'はい。カメラ付きのパソコンをHDMIケーブルでテレビにつなぎ、2〜3メートルはなれてください。ほとんどのテレビでは、内蔵ブラウザからカメラを開けません。'],
-      ['ロボットの声は本物の人の声ですか？', 'いいえ。Huppioのロボットの声はAIで作ったもので、実在の人や子どもの声ではありません。文は前もって録音してあり、遊んでいる間にどこかへ送られるものはありません。'],
+      ['ロボットの声は本物の人の声ですか？', 'いいえ。Huppioのロボットの声はAIで作ったもので、だれかが文を読んだものではありません。文は前もって録音してあり、遊んでいる間にどこかへ送られるものはありません。'],
     ],
   },
 };
