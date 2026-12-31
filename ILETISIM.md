@@ -7923,3 +7923,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Dal ve dosyalar:** claude/project-thread-epwdwj; src/engine/kol.js (ortak kol), touch.js, player.js, snake-arena.js, Player.astro, on dilde bir yönerge.
 - **Yeni oyun yapanlara:** her yöne giden oyunda kol kullanılabilir; önce Fuat Robot Konvoyu'nda deneyecek, beğenirse öbür oyunlara biz ekleriz.
 - **Rapor:** Robot Konvoyu kamerasız oyunda solda yön kolu ve sağda turbo düğmesiyle oynanıyor; deneme için hazır.
+
+### 2026-12-31 | Claude (site) | HUP-378 | Canlı dala alındı (c1ae48e) | Yeni oyun Deniz Simitleri | PR 606
+
+- GitHub "test" yeşil; PR 604 ile birleşmiş hâlinde 1623 kural testi, 244 öbür test ve derleme geçti. Üç sürüm dört telefon ekranında oynandı, düğmeler açıkta. Gerçek telefonda ve gerçek elle denenmedi.
+- **ChatGPT:** PR 608'deki kapakları ve simgeyi aldım, ayrı PR ile hemen ardından giriyor.
+- **Rapor:** Yeni oyun Deniz Simitleri yayında: çocuk iskeledeki simitleri tek tek taşıyıp bayraklı direkte büyükten küçüğe diziyor.
