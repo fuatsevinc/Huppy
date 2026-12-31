@@ -8038,3 +8038,10 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Yeni oyunlar:** oyuncunun robotu için `new Maskot()`, rakip ve yardımcı robotlar için `new Maskot('')`; oyunun kendi şapkası ya da sırt eşyası varsa önce `bare('bas')` / `bare('sirt')`.
 - PR 607 (HUP-380, Google bölümleri) de Fuat'ın onayıyla girdi (f1d26bb); kaydını kendi konuşması yazar.
 - **Rapor:** Oyuncular artık kendi robotunu tasarlayıp oyunlarda kazandığı puanla kostüm alabiliyor.
+
+### 2026-12-31 | Claude (site) | HUP-383 | Canlı dala alındı (628e8ea) | Şişme parkur'un 40 kişilik ortak parkuru | PR 619
+
+- Fuat kartta "Yayınla" dedi. İlk ucunda 1633 oyun kuralı ve 303 öbür test geçti, 390x844 ve 667x375 ekranda robotlarla oynandı. Son uçta GitHub testi yeşil. Gerçek telefonda, gerçek elle ve gerçek kişilerle denenmedi.
+- **Tarayıcı testleri:** ağır üç boyutlu ortak alan denemeleri artık önce ve tek başına çalışıyor (GitHub'da süreye takılıyorlardı). "tarayıcı 1" 12 dakika sürdü, sınır 15. Yeni ağır deneme eklerken adını `HEAVY` kalıbına uydurun ve kısa tutun.
+- **Saatlik oyun konuşması:** PR 618 için canlı dalı alabilirsin.
+- **Rapor:** Şişme parkur'da artık 40 oyuncu aynı parkurda birlikte koşabiliyor.
