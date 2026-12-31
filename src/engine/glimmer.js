@@ -11,7 +11,7 @@ export const PALS = [
   { c: '#6fe6e8', d: '#1f98a8', shy: 1.3, warm: .9, v: 3.5 }, { c: '#ff7f78', d: '#c03848', shy: .9, warm: .7, v: 2.9 }, { c: '#b4e06a', d: '#5f9a28', shy: 1.1, warm: .8, v: 3.2 }, { c: '#f2f6ff', d: '#9fb0dc', shy: 1.0, warm: .8, v: 3.0 }, { c: '#7f86e8', d: '#343a90', shy: 1.4, warm: .7, v: 3.4 }, { c: '#fff0e0', d: '#ff8fb0', shy: 1.2, warm: .7, v: 3.2 }];
 export const PAGE = 6, FAR = 3, NEAR = 2.3, RUN = 3.3, LAMP = 1.9;
 export const RULES = { klasik: { lives: true, foe: 1, fear: 1, many: 1 }, sure: { foe: .9, fear: .9, many: 1.5 }, sakin: { foe: 0, fear: 0, many: 1 } };
-const FLAT = ['robot-merhaba', 'robot-sevinc', 'robot-saskin'];
+const FLAT = ['robot-merhaba', 'robot-sevinc', 'robot-uzgun'];
 GAMES.push({ id: 'glimmer', icon: 'isik-dostlari', lives: 3, plain: true, ownEnd: true, load: root => import('./glimmer3d.js').then(m => m.open(root)).catch(async e => { await loadSprites(root, FLAT); throw e; }), art: [], modes: [{ id: 'klasik', stars: [10, 90, 180] }, { id: 'sure', how: 'glimmerRush', def: { lives: 0, time: 120 }, stars: [20, 100, 180] }, { id: 'sakin', how: 'glimmerCalm', def: { lives: 0, time: 180, calm: true }, stars: [50, 190, 290] }] });
 SPRITES.push('isik-dostlari');
 
@@ -99,7 +99,7 @@ Object.assign(Game.prototype, {
   },
   glimmerFlat(x, Q) {
     const { W, H } = this, u = this.glimmerPoint(0, 0).s, at = (o, h = 0) => this.glimmerPoint(o.x, o.y, h), ball = (o, r, c, h = 0) => { const p = at(o, h); x.fillStyle = c; x.beginPath(); x.arc(p.x, p.y, r * u, 0, TAU); x.fill(); return p; }; if (this.touch) { x.fillStyle = '#1c3f3a'; x.fillRect(0, 0, W, H); } ball(Q.home, 1.6, '#ffe98a40'); ball(Q.home, 1.3, '#ffe98a40'); for (const p of Q.pals) if (p.st !== 'cali') { const q = at(p, .4); drawPal(x, p.k, q.x, q.y, u * .95, true, p.gold); } for (const b of Q.bush) { const s = b.shake > Q.t ? .08 * Math.sin(Q.t * 40) : 0; for (const [a, c, r] of [[-.4, .1, .5], [.4, .1, .5], [0, -.2, .6]]) ball({ x: b.x + a + s, y: b.y + c }, r, '#2f7a4c'); }
-    if (Q.foe) { const p = ball(Q.foe, .5, '#8a3ff0', .4); x.fillStyle = '#fff'; for (const s of [-1, 1]) { x.beginPath(); x.arc(p.x + s * u * .18, p.y - u * .06, u * .1, 0, TAU); x.fill(); } } ball(Q.man, LAMP, '#ffe98a30'); const p = at(Q.man), im = sprite(Q.sad > 0 ? 'robot-saskin' : Q.joy > 0 ? 'robot-sevinc' : 'robot-merhaba'); if (im) x.drawImage(im, p.x - u * .8, p.y - u * 1.3, u * 1.6, u * 1.6); else ball(Q.man, .45, '#fff');
+    if (Q.foe) { const p = ball(Q.foe, .5, '#8a3ff0', .4); x.fillStyle = '#fff'; for (const s of [-1, 1]) { x.beginPath(); x.arc(p.x + s * u * .18, p.y - u * .06, u * .1, 0, TAU); x.fill(); } } ball(Q.man, LAMP, '#ffe98a30'); const p = at(Q.man), im = sprite(Q.sad > 0 ? 'robot-uzgun' : Q.joy > 0 ? 'robot-sevinc' : 'robot-merhaba'); if (im) x.drawImage(im, p.x - u * .8, p.y - u * 1.3, u * 1.6, u * 1.6); else ball(Q.man, .45, '#fff');
   },
 });
 function heart(x, X, Y, r, k, t) { x.save(); x.translate(X, Y); const b = 1 + (k > .02 ? .06 * Math.sin(t * 10) : 0); x.scale(b, b); const path = () => { x.beginPath(); x.moveTo(0, r * .95); x.bezierCurveTo(-r * 1.6, -r * .05, -r * .85, -r * 1.25, 0, -r * .48); x.bezierCurveTo(r * .85, -r * 1.25, r * 1.6, -r * .05, 0, r * .95); }; path(); x.fillStyle = '#1c2450c0'; x.fill(); x.save(); x.clip(); x.fillStyle = '#ff5a86'; x.fillRect(-r * 1.4, r - r * 1.95 * k, r * 2.8, r * 2.2); x.restore(); path(); x.strokeStyle = '#fff'; x.lineWidth = r * .18; x.stroke(); x.restore(); }

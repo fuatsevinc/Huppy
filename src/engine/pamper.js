@@ -1,0 +1,106 @@
+// Bebek robota bak: küçük robot ne isterse balonunda gösterir. Raftaki eşya alınıp ona götürülür: elma yedirilir, süt içirilir, sünger ve duşla yıkanır, topla oynanır, battaniyeyle uyutulur.
+// Eşya robotun üstünde tutuldukça halka dolar. Yanlış eşya başını sallatır. İstek çok bekletilirse robot ağlar. Beş istekte doğum günü olur, robot biraz büyür.
+// Dünya: x sağa, z öne, h yukarı. El ve dokunma ekran noktasıdır; pamperPoint() dünyayı ekrana çevirir. Üç boyutlu oda pamper3d.js içindedir, açılamazsa düz çizim sürer.
+import { GAMES, Game, SPRITES, loadSprites, sprite } from './games.js';
+import { pixel } from './shield.js';
+const TAU = Math.PI * 2, clamp = (v, a, b) => Math.min(b, Math.max(a, v)), INK = '#1c2450';
+// long: eşyanın robotun üstünde kalması gereken saniye. at: hangi köşede. aim: robotun neresine.
+export const TOOLS = [{ k: 'elma', long: 1.1, at: 'hali', aim: 'agiz' }, { k: 'sut', long: 1.3, at: 'hali', aim: 'agiz' }, { k: 'sunger', long: 1.5, at: 'kuvet', aim: 'govde' }, { k: 'dus', long: 1.2, at: 'kuvet', aim: 'bas' }, { k: 'top', long: 1.4, at: 'hali', aim: 'govde' }, { k: 'battaniye', long: .8, at: 'yatak', aim: 'govde' }];
+export const DAY = 5, SLEEP = 2.2, BIG = 1.36;   // BIG: robotun odadaki boyu, yükseklikler bununla çarpılır
+export const RULES = { klasik: { lives: true, wait: 1, hint: 3 }, sure: { wait: .9, hint: 3 }, sakin: { wait: 0, hint: .3 } };
+const FLAT = ['robot-merhaba', 'robot-sevinc', 'robot-uzgun', 'robot-uyku'];
+GAMES.push({ id: 'pamper', icon: 'bebek-robota-bak', lives: 3, plain: true, ownEnd: true, load: root => import('./pamper3d.js').then(m => m.open(root)).catch(async e => { await loadSprites(root, FLAT).catch(() => {}); throw e; }), art: [], modes: [{ id: 'klasik', stars: [25, 230, 370] }, { id: 'sure', how: 'pamperRush', def: { lives: 0, time: 120 }, stars: [60, 160, 225] }, { id: 'sakin', how: 'pamperCalm', def: { lives: 0, time: 180, calm: true }, stars: [80, 240, 340] }] });
+SPRITES.push('bebek-robota-bak');
+
+// Yerleşim: yatay ekranda küvet solda, yatak sağda; dik ekranda ikisi de arkada durur. Raf en öndedir.
+export function plan(W, H) {
+  const tall = H > W, g = tall ? 1.22 : 1.5; return { tall, a: tall ? 2.35 : 4.75, hali: { x: 0, z: tall ? .5 : .2 }, kuvet: { x: tall ? -1.3 : -3.35, z: tall ? -2.1 : -.5 }, yatak: { x: tall ? 1.25 : 3.35, z: tall ? -2.2 : -.6 }, wall: tall ? -3.5 : -2.2, shelf: tall ? 2.6 : 2.5, tools: TOOLS.map((_, i) => tall ? { x: (i % 3 - 1) * 1.45, z: 2.45 + (i / 3 | 0) * 1.0, h: .62 - (i / 3 | 0) * .30 } : { x: (i - 2.5) * g, z: 2.5, h: .55 }) };
+}
+export const grown = day => Math.min(1, .74 + day * .065);
+// İstek: bir ya da birkaç eşya. Yıkanma iki adımdır, uyku hep sona kalır.
+export function wish(day, last = null, r = Math.random) { const one = [[0], [1], [2, 3], [4], [5]].filter(q => q.join() !== last), n = 1 + (r() < Math.min(.7, day * .3)) + (r() < Math.min(.4, (day - 2) * .15)), L = []; while (L.length < n && one.length) L.push(one.splice(Math.floor(r() * one.length), 1)[0]); return L.sort((a, b) => (a[0] === 5) - (b[0] === 5)).flat(); }
+export const next = Q => Q.want ? Q.want.list.filter((k, i) => !Q.want.got[i]) : [];
+// Bu eşya şu an işe yarar mı: duş süngerden sonra, battaniye en sonda gelir.
+export const fits = (Q, k) => { const L = next(Q); return L.includes(k) && !(k === 3 && L.includes(2)) && !(k === 5 && L.length > 1); };
+export const aim = (Q, k) => { const p = Q.man, g = Q.grow, h = { agiz: 1.42, govde: .95, bas: 2.05 }[TOOLS[k].aim]; return Q.lie > .5 ? { x: p.x, z: p.z + .3, h: 1.7 } : { x: p.x, z: p.z + .4, h: h * g * BIG + (Q.spot === 'kuvet' ? .75 : 0) }; };
+export function advise(Q) { return next(Q).find(k => fits(Q, k)) ?? null; }
+
+Object.assign(Game.prototype, {
+  pamperRules() { return RULES[this.mode?.id] || RULES.klasik; },
+  pamperStart() { const P = plan(this.W, this.H); return { t: 0, P, day: 0, sold: 0, want: null, gap: .6, id: 0, last: null, spot: 'hali', man: { x: 0, z: P.hali.z, go: false, step: 0, face: 0 }, lie: 0, grow: grown(0), hold: null, at: null, work: 0, linger: 0, pad: 0, nap: 0, joy: 0, sad: 0, no: 0, done: 0, dirt: 0, foam: 0, pops: [], since: 0, dwell: 0 }; },
+  pamperScene() { const S = this.view?.scene; if (!S?.seat) return null; S.seat(this.W, this.H, this.pamper_.P, !this.touch); return S; },
+  pamperPoint(x, z, h = 0) { const S = this.pamperScene(); if (S) return S.see(x, z, h); const { W, H } = this, P = this.pamper_.P, k = Math.min(W / (P.a * 2 + .4), H * .72 / (P.tall ? 6.6 : 5.0)); return { x: W / 2 + x * k, y: H * .92 - ((P.tall ? 3.6 : 3.1) - z * (P.tall ? .95 : .55) - (P.tall ? 0 : 1.3) + h) * k, s: k }; },
+  pamperTool(i) { const b = this.pamper_.P.tools[i]; return this.pamperPoint(b.x, b.z, b.h + .3); },
+  pamperSpots() { const Q = this.pamper_; if (!Q || this.over || Q.done > 0) return []; return TOOLS.map((_, i) => { const q = this.pamperTool(i); return { x: q.x, y: q.y, r: q.s * .55, i }; }); },
+  pamperNear(x, y) { let best = null, d = .72; TOOLS.forEach((_, i) => { const q = this.pamperTool(i), v = Math.hypot(q.x - x, q.y - y) / q.s; if (v < d) { d = v; best = i; } }); return best; },
+  pamperTake(Q, i) { if (Q.hold === i) return; Q.hold = i; Q.work = 0; Q.wrong = false; this.say('pop', .5); },
+
+  pamper(dt, hands) {
+    const Q = this.pamper_ ||= this.pamperStart(), R = this.pamperRules(), h = Math.min(dt, .05); this.stars = this.mode?.stars; Q.t += h; if (this.ending > 0) return; if (Q.P.tall !== this.H > this.W) { Q.P = plan(this.W, this.H); Object.assign(Q.man, Q.P[Q.spot]); }
+    for (const k of ['joy', 'sad', 'no']) Q[k] = Math.max(0, Q[k] - h); Q.pops = Q.pops.filter(p => Q.t - p.t < 1); Q.grow += (grown(Q.day) - Q.grow) * (1 - Math.exp(-h * 3));
+    if (Q.done > 0) { if ((Q.done -= h) <= 0) { Q.sold = 0; Q.gap = .4; } this.pamperWalk(Q, h, 'hali'); return; }
+    this.pamperHand(Q, h, hands); if (Q.nap > 0) { if ((Q.nap -= h) <= 0) { Q.joy = .9; this.pamperDone(Q); } return; }
+    if (!Q.want) { this.pamperWalk(Q, h, 'hali'); if ((Q.gap -= h) <= 0) { const list = Q.id ? wish(Q.day, Q.last) : [0]; Q.last = list.join(); Q.want = { list, got: list.map(() => false), left: 1, all: (11 + list.length * 6) * Math.max(.2, 1 - Q.day * .14), id: Q.id++, t: Q.t }; Q.dirt = list.includes(2) ? 1 : 0; Q.foam = 0; Q.since = Q.t; this.say('tick', .8); } return; }
+    const L = next(Q), k = L.find(k => fits(Q, k)); this.pamperWalk(Q, h, TOOLS[k].at); this.pamperCare(Q, h);
+    if (R.wait && Q.want && Q.nap <= 0) { Q.want.left -= h * R.wait / Q.want.all; if (Q.want.left <= 0) { Q.want = null; Q.gap = 1.6; Q.sad = 1.5; Q.dirt = Q.foam = 0; Q.work = 0; this.series = 0; this.say('howl', .5); if (R.lives) { this.shake = .2; this.lose(1); } } }
+  },
+  // El: parmak rafta bir eşyanın üstünde kısa durunca onu alır. Dokunmada basınca alınır, parmak kalkınca eşya elde kalır. Tuşlarda eşya seçilir, boşluk onu robota götürür.
+  pamperHand(Q, h, hands) {
+    const K = this.pamperPad; this.pamperPad = null; Q.linger = Math.max(0, Q.linger - h);
+    if (this.touch) {
+      if (K?.x !== undefined) { const i = this.pamperNear(K.x, K.y); Q.keys = false; if (K.fresh && i !== null) this.pamperTake(Q, i); Q.at = { x: K.x, y: K.y }; Q.linger = K.fresh ? .75 : Math.max(Q.linger, .12); }
+      else if (K) { Q.keys = true; if (K.go) { if (Q.hold !== Q.pad) this.pamperTake(Q, Q.pad); const a = aim(Q, Q.hold), p = this.pamperPoint(a.x, a.z, a.h); Q.at = { x: p.x, y: p.y }; Q.linger = .75; } else { const c = Q.P.tall ? 3 : 6, x = clamp(Q.pad % c + K.move[0], 0, c - 1), y = clamp((Q.pad / c | 0) + K.move[1], 0, 6 / c - 1); Q.pad = y * c + x; this.say('tick', 1.1); } }
+      if (Q.linger <= 0) Q.at = null; return;
+    }
+    const l = hands.find(o => o.id === Q.who && !o.lost) || hands.find(o => !o.lost); Q.who = l?.id ?? null; const p = l?.l[8]; Q.at = p ? { x: p.x, y: p.y } : null; const i = p ? this.pamperNear(p.x, p.y) : null; if (i !== Q.over) { Q.over = i; Q.dwell = 0; } if (i === null || i === Q.hold) return; if ((Q.dwell += h) > (Q.hold === null ? .2 : .4)) this.pamperTake(Q, i);
+  },
+  pamperWalk(Q, h, to) {
+    const m = Q.man, T = Q.P[to], dx = T.x - m.x, dz = T.z - m.z, d = Math.hypot(dx, dz), v = 4.6 * h; m.go = d > .02; Q.spot = d < .3 ? to : 'yol'; if (m.go) { m.face = Math.atan2(dx, dz); m.step += v; const k = Math.min(1, v / d); m.x += dx * k; m.z += dz * k; } const lie = to === 'yatak' && Q.spot === 'yatak' ? 1 : 0; Q.lie += (lie - Q.lie) * (1 - Math.exp(-h * 9));
+  },
+  pamperOn(Q) { if (Q.hold === null || !Q.at || Q.man.go) return false; const a = aim(Q, Q.hold), p = this.pamperPoint(a.x, a.z, a.h), b = this.pamperPoint(Q.man.x, Q.man.z + .3, Q.lie > .5 ? 1.7 : 1.0 * Q.grow * BIG); return Math.min(Math.hypot(p.x - Q.at.x, p.y - Q.at.y), Math.hypot(b.x - Q.at.x, (b.y - Q.at.y) * .7)) < p.s * 1.2; },
+  pamperCare(Q, h) {
+    const on = Q.on = this.pamperOn(Q), k = Q.hold; if (!on) { Q.wrong = false; Q.work = Math.max(0, Q.work - h * .4); return; }
+    if (!fits(Q, k)) { if (Q.want.got[Q.want.list.indexOf(k)]) return; if (!Q.wrong) { Q.wrong = true; Q.no = .7; Q.bad = k; this.series = 0; this.say('miss', .6); } return; }
+    const was = Q.work; Q.work += h / TOOLS[k].long; if ((was * 4 | 0) !== (Q.work * 4 | 0) && Q.work < 1) { if (k === 0) this.say('tick', .4); else if (k === 4) this.say('bounce', .4); else if (k === 2 || k === 3) this.say('splash', .4); else this.say('pop', .4); } if (k === 2) { Q.dirt = Math.max(0, 1 - Q.work); Q.foam = Math.min(1, Q.work * 1.3); } if (k === 3) Q.foam = Math.max(0, 1 - Q.work); if (Q.work < 1) return;
+    const W = Q.want, a = aim(Q, k), n = 2 + (W.left > .6 ? 2 : W.left > .3 ? 1 : 0); W.got[W.list.findIndex((v, i) => v === k && !W.got[i])] = true; Q.work = 0; Q.hold = null; Q.since = Q.t; Q.ate = { k, t: Q.t }; this.gain(n); Q.pops.push({ ...a, k: '+' + n, t: Q.t }); const q = this.pamperPoint(a.x, a.z, a.h); this.burst(q.x, q.y, '#ffd84a', 14); this.say('catch'); if (k === 5) { Q.nap = SLEEP; return; } Q.joy = .7; if (!next(Q).length) this.pamperDone(Q);
+  },
+  pamperDone(Q) {
+    Q.want = null; Q.gap = Math.max(.5, 1.1 - Q.day * .1); Q.sold++; this.series++; this.bestSeries = Math.max(this.bestSeries, this.series); this.gain(2); Q.joy = 1; Q.dirt = Q.foam = 0; const a = this.pamperPoint(Q.man.x, Q.man.z, 2.2); this.burst(a.x, a.y, '#ff8fb8', 20); this.say('star'); if (Q.sold < DAY) return; Q.day++; Q.done = 4; Q.hold = null; this.gain(10); this.say('level'); this.say('cheer');
+  },
+
+  // ---- çizim
+  pamperDraw(x, dt = .016) {
+    const Q = this.pamper_ ||= this.pamperStart(), { W, H } = this, end = this.over || this.ending > 0, S = this.pamperScene(), art = S?.render?.({ Q, W, H, t: this.clock, dt, end }), R = this.pamperRules(); x.save(); if (art) { x.drawImage(art, 0, 0, W, H); if (!this.touch && this.view.frame) this.wildMirror(x); } else this.pamperFlat(x, Q); if (end) { x.restore(); return; }
+    x.lineCap = x.lineJoin = 'round'; const P = Q.P, U = clamp(Math.min(W, H) * .036, 14, 27), tick = (X, Y, r, c = '#1fae5a') => { x.strokeStyle = c; x.lineWidth = r * .36; x.beginPath(); x.moveTo(X - r * .6, Y); x.lineTo(X - r * .1, Y + r * .5); x.lineTo(X + r * .65, Y - r * .6); x.stroke(); };
+    if (Q.want && Q.nap <= 0) {
+      const w = Q.want, low = R.wait && w.left < .28, n = w.list.length, u = U * (P.tall ? 1.9 : 2), q = this.pamperPoint(Q.man.x, Q.man.z, (Q.lie > .5 ? 2.3 : 2.4 * Q.grow * BIG) + (Q.spot === 'kuvet' ? .2 : 0)), bw = u * (n * 1.15 + .3), bh = u * (R.wait ? 1.62 : 1.34), sh = low ? Math.sin(this.clock * 22) * u * .05 : 0, bx = clamp(q.x - bw / 2, 8, W - bw - 8) + sh, by = Math.max(P.tall ? Math.max(H * .19, 132) + U : U * 2.2, q.y - bh - u * .35); x.fillStyle = low ? '#ffe3dc' : '#fffdf4'; x.strokeStyle = INK; x.lineWidth = u * .06; x.beginPath(); x.arc(q.x, by + bh + u * .16, u * .11, 0, TAU); x.fill(); x.stroke(); x.beginPath(); x.roundRect(bx, by, bw, bh, u * .4); x.fill(); x.stroke();
+      w.list.forEach((k, i) => { const X = bx + u * (.72 + i * 1.15), Y = by + u * .66, on = fits(Q, k) && !w.got[i]; if (on) { x.fillStyle = '#ffd52e88'; x.beginPath(); x.arc(X, Y, u * .54, 0, TAU); x.fill(); } x.globalAlpha = w.got[i] ? .35 : 1; drawTool(x, k, X, Y, u * (on ? .88 + .05 * Math.sin(this.clock * 6) : .74)); x.globalAlpha = 1; if (w.got[i]) tick(X, Y, u * .34); }); if (R.wait) { const X = bx + u * .3, Y = by + bh - u * .30, l = bw - u * .6; x.fillStyle = '#1c245030'; x.beginPath(); x.roundRect(X, Y, l, u * .16, u * .08); x.fill(); x.fillStyle = w.left > .5 ? '#2fbf62' : low ? '#f0412f' : '#ffab1f'; x.beginPath(); x.roundRect(X, Y, Math.max(u * .16, l * clamp(w.left, 0, 1)), u * .16, u * .08); x.fill(); }
+      const k = advise(Q); if (k !== null && Q.hold !== k && Q.t - Q.since > R.hint) { const b = P.tools[k], p = this.pamperPoint(b.x, b.z, b.h + 1.0 + .08 * Math.sin(this.clock * 7)), r = p.s * .22; x.fillStyle = '#ffd52e'; x.strokeStyle = INK; x.lineWidth = r * .24; x.beginPath(); x.moveTo(p.x - r * .4, p.y - r); x.lineTo(p.x + r * .4, p.y - r); x.lineTo(p.x + r * .4, p.y); x.lineTo(p.x + r, p.y); x.lineTo(p.x, p.y + r * 1.1); x.lineTo(p.x - r, p.y); x.lineTo(p.x - r * .4, p.y); x.closePath(); x.fill(); x.stroke(); }
+      // Doğru eşya elde ama robottan uzaktaysa nereye götürüleceği halkayla gösterilir; robotun üstünde halka dolar.
+      if (Q.hold !== null && fits(Q, Q.hold) && !Q.man.go) { const a = aim(Q, Q.hold), p = this.pamperPoint(a.x, a.z, a.h), r = p.s * .62; x.lineWidth = r * .17; x.strokeStyle = '#1c245088'; x.beginPath(); x.arc(p.x, p.y, r, 0, TAU); x.stroke(); x.strokeStyle = '#ffffff'; x.lineWidth = r * .09; x.setLineDash([r * .3, r * .22]); x.beginPath(); x.arc(p.x, p.y, r, this.clock, this.clock + TAU); x.stroke(); x.setLineDash([]); if (Q.work > .02) { x.strokeStyle = '#43e07a'; x.lineWidth = r * .18; x.beginPath(); x.arc(p.x, p.y, r, -TAU / 4, -TAU / 4 + TAU * clamp(Q.work, 0, 1)); x.stroke(); } }
+    }
+    if (Q.nap > 0) { const q = this.pamperPoint(Q.man.x - .5, Q.man.z, 2.2); x.font = `800 ${U * 1.7}px Rubik, system-ui, sans-serif`; x.textAlign = 'center'; for (let i = 0; i < 3; i++) { const u = (this.clock * .5 + i / 3) % 1; x.globalAlpha = Math.sin(u * Math.PI); x.fillStyle = '#fff'; x.strokeStyle = INK; x.lineWidth = U * .3; const X = q.x + Math.sin(u * 5 + i) * U, Y = q.y - u * U * 4; x.strokeText('z', X, Y); x.fillText('z', X, Y); } x.globalAlpha = 1; }
+    if (Q.no > 0) { const a = this.pamperPoint(Q.man.x, Q.man.z, 2.2 * Q.grow * BIG), r = U * .9; x.fillStyle = '#f0412f'; x.beginPath(); x.arc(a.x + U * 2.4, a.y + U, r, 0, TAU); x.fill(); x.strokeStyle = '#fff'; x.lineWidth = r * .28; x.beginPath(); for (const s of [-1, 1]) { x.moveTo(a.x + U * 2.4 - r * .4, a.y + U - s * r * .4); x.lineTo(a.x + U * 2.4 + r * .4, a.y + U + s * r * .4); } x.stroke(); }
+    if (this.touch && Q.keys || !this.touch && Q.over !== null && Q.over !== undefined && Q.over !== Q.hold) { const q = this.pamperTool(this.touch ? Q.pad : Q.over), r = q.s * .56; x.strokeStyle = INK; x.lineWidth = r * .16; x.beginPath(); x.arc(q.x, q.y, r, 0, TAU); x.stroke(); x.strokeStyle = '#ffe14a'; x.lineWidth = r * .09; x.stroke(); }
+    for (const o of Q.pops) { const v = Q.t - o.t, q = this.pamperPoint(o.x, o.z, o.h + .5 + v * .8), r = q.s * .24; x.globalAlpha = 1 - v * v; x.font = `800 ${r * 2}px Rubik, system-ui, sans-serif`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.strokeStyle = INK; x.lineWidth = r * .4; x.strokeText(o.k, q.x, q.y); x.fillStyle = '#ffe14a'; x.fillText(o.k, q.x, q.y); x.globalAlpha = 1; }
+    // Doğum gününe kaç istek kaldı: kalpler dolar.
+    const pip = U * (DAY + 1.9), y = P.tall ? Math.max(H * .19, 132) : U * 1.1, right = P.tall ? W : W - 292 * pixel(W, H), a = (P.tall ? W / 2 : Math.min(W / 2, right - pip / 2)) - pip / 2, heart = (X, Y, r) => { x.beginPath(); x.moveTo(X, Y + r * .9); x.bezierCurveTo(X - r * 1.5, Y - r * .1, X - r * .8, Y - r * 1.1, X, Y - r * .4); x.bezierCurveTo(X + r * .8, Y - r * 1.1, X + r * 1.5, Y - r * .1, X, Y + r * .9); x.fill(); }; x.fillStyle = Q.done > 0 ? '#c98a12e8' : '#1a2250d0'; x.strokeStyle = 'rgba(255,255,255,.85)'; x.lineWidth = U * .08; x.beginPath(); x.roundRect(a, y - U * .7, pip, U * 1.4, U * .6); x.fill(); x.stroke(); drawCake(x, a + U * .95, y, U * 1.1); for (let i = 0; i < DAY; i++) { x.fillStyle = i < Q.sold ? '#ff6f9f' : '#ffffff33'; heart(a + U * (2.1 + i), y, U * .32); } x.restore();
+  },
+  pamperFlat(x, Q) {
+    const { W, H } = this, P = Q.P, s = this.pamperPoint(0, 0).s, box = (X, Z, h, w, t, c, r = .15) => { const p = this.pamperPoint(X, Z, h); x.fillStyle = c; x.beginPath(); x.roundRect(p.x - w * s / 2, p.y - t * s / 2, w * s, t * s, r * s); x.fill(); return p; }; if (this.touch) { x.fillStyle = '#ffd9b8'; x.fillRect(0, 0, W, H); x.fillStyle = '#d9a066'; const f = this.pamperPoint(0, P.wall).y; x.fillRect(0, f, W, H - f); } { const p = this.pamperPoint(P.hali.x, P.hali.z); x.fillStyle = '#8fd0f0'; x.beginPath(); x.ellipse(p.x, p.y, s * 1.3, s * .45, 0, 0, TAU); x.fill(); } box(P.yatak.x, P.yatak.z, .55, 2.3, .8, '#9a7cf0');
+    const p = this.pamperPoint(Q.man.x, Q.man.z, (Q.lie > .5 ? 1.2 : .95) * Q.grow * BIG), k = s * 2.2 * BIG * Q.grow, im = sprite(Q.sad > 0 || Q.no > 0 ? 'robot-uzgun' : Q.joy > 0 || Q.done > 0 ? 'robot-sevinc' : 'robot-merhaba'); x.save(); x.translate(p.x, p.y); if (Q.lie > .5) x.rotate(-TAU / 4 * Q.lie); if (im) x.drawImage(im, -k / 2, -k / 2, k, k); else { x.fillStyle = '#fff'; x.beginPath(); x.arc(0, 0, k * .4, 0, TAU); x.fill(); } x.restore(); for (let i = 0; i < 6 && Q.dirt > 0; i++) { x.globalAlpha = Q.dirt; x.fillStyle = '#8a5628'; x.beginPath(); x.arc(p.x + Math.cos(i * 2.4) * k * .22, p.y + Math.sin(i * 2.4) * k * .28, k * .05, 0, TAU); x.fill(); } x.globalAlpha = 1; box(P.kuvet.x, P.kuvet.z + .3, .4, 2.1, .8, '#ffffff', .3);
+    P.tools.forEach((b, i) => { if (!P.tall || i % 3 === 1) box(P.tall ? 0 : b.x, b.z, b.h - .15, P.tall ? 4.6 : 1.5, .3, '#b97a3c', .06); }); P.tools.forEach((b, i) => { if (Q.hold === i && Q.at) return; const q = this.pamperTool(i); drawTool(x, i, q.x, q.y - (Q.hold === i ? s * .2 : 0), s * .75); }); if (Q.hold !== null && Q.at) drawTool(x, Q.hold, Q.at.x, Q.at.y, s * .85);
+  },
+});
+export function drawCake(x, X, Y, s) { x.save(); x.translate(X, Y); x.scale(s, s); x.fillStyle = '#ffd9a0'; x.beginPath(); x.roundRect(-.42, -.02, .84, .42, .08); x.fill(); x.fillStyle = '#ff8fb8'; x.beginPath(); x.roundRect(-.42, -.12, .84, .22, .1); x.fill(); x.fillStyle = '#fff'; for (const a of [-.25, 0, .25]) x.fillRect(a - .035, -.36, .07, .25); x.fillStyle = '#ffb52e'; for (const a of [-.25, 0, .25]) { x.beginPath(); x.ellipse(a, -.42, .045, .08, 0, 0, TAU); x.fill(); } x.restore(); }
+// Eşya resmi: istek balonu ve düz çizim.
+export function drawTool(x, k, X, Y, s) {
+  x.save(); x.translate(X, Y); x.scale(s, s); x.lineCap = x.lineJoin = 'round'; const o = (f, a, b, rx, ry = rx, q = 0) => { x.fillStyle = f; x.beginPath(); x.ellipse(a, b, rx, ry, q, 0, TAU); x.fill(); }, box = (f, a, b, w, h, r) => { x.fillStyle = f; x.beginPath(); x.roundRect(a - w / 2, b - h / 2, w, h, r); x.fill(); };
+  if (k === 0) { o('#e8322a', -.14, .08, .28, .34); o('#e8322a', .14, .08, .28, .34); o('#ff7a62', -.2, -.04, .08, .12, .4); x.strokeStyle = '#6a4220'; x.lineWidth = .06; x.beginPath(); x.moveTo(0, -.2); x.quadraticCurveTo(.02, -.34, .08, -.42); x.stroke(); o('#4fae3a', .2, -.34, .14, .07, -.4); }
+  else if (k === 1) { box('#ffffff', 0, .14, .44, .62, .14); box('#bfe6ff', 0, .14, .44, .16, .02); box('#ff8fb8', 0, -.22, .36, .14, .05); o('#ffc9a0', 0, -.34, .12, .12); o('#ffc9a0', 0, -.44, .06, .08); x.strokeStyle = '#9ab8cc'; x.lineWidth = .03; x.beginPath(); for (const y of [.28, .36]) { x.moveTo(.06, y); x.lineTo(.18, y); } x.stroke(); }
+  else if (k === 2) { box('#ffc92e', 0, .12, .84, .44, .14); box('#ffdf6a', 0, .02, .84, .24, .12); for (const [a, b, r] of [[-.24, .1, .06], [0, .2, .05], [.22, .08, .07], [.1, .0, .035]]) o('#d99a12', a, b, r); for (const [a, b, r] of [[-.22, -.2, .14], [.02, -.28, .17], [.24, -.18, .12]]) { o('#ffffff', a, b, r); o('#c9ecff', a + r * .3, b + r * .3, r * .5); } }
+  else if (k === 3) { x.strokeStyle = '#9aa6ba'; x.lineWidth = .11; x.beginPath(); x.moveTo(.4, .34); x.lineTo(.3, -.26); x.quadraticCurveTo(.2, -.42, -.04, -.32); x.stroke(); x.save(); x.translate(-.1, -.2); x.rotate(-.25); box('#6fc4ea', 0, 0, .5, .16, .08); x.restore(); x.strokeStyle = '#4fb4ff'; x.lineWidth = .06; for (const [a, b] of [[-.32, .06], [-.14, .02], [.04, -.02], [-.38, .28], [-.18, .26], [.02, .22]]) { x.beginPath(); x.moveTo(a, b); x.lineTo(a - .03, b + .12); x.stroke(); } }
+  else if (k === 4) { o('#ffffff', 0, 0, .42); ['#ff5a4a', '#ffd24a', '#4f8ff0'].forEach((c, i) => { x.fillStyle = c; x.beginPath(); x.moveTo(0, 0); const a = i * TAU / 3 - .4; x.arc(0, 0, .42, a, a + TAU / 6); x.closePath(); x.fill(); }); o('#ffffff', 0, 0, .10); o('#ffffff70', -.16, -.18, .09, .06, -.6); }
+  else { box('#7f5fe0', 0, .16, .86, .44, .12); box('#9a7cf0', 0, .02, .86, .34, .12); box('#e2d6ff', 0, -.12, .86, .14, .06); for (const [a, b] of [[-.26, .2], [.02, .26], [.28, .16]]) { x.fillStyle = '#ffe79a'; x.beginPath(); for (let i = 0; i < 10; i++) { const q = -Math.PI / 2 + i * Math.PI / 5, r = i % 2 ? .04 : .09; x.lineTo(a + Math.cos(q) * r, b + Math.sin(q) * r); } x.fill(); } }
+  x.restore();
+}
