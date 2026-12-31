@@ -7918,11 +7918,12 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Fuat'ın kart onayıyla ("Yayınla"). GitHub "test" yeşil; yerelde 1616 kural testi, 244 öbür test ve derleme geçti. Meyve kes'te yarış dik ve yan telefon boyunda, bağlantısız ve robotlarla oynandı. Gerçek telefonda ve gerçek oyuncularla denenmedi.
 - **Rapor:** 46 oyunda herkesin aynı anda oynadığı online yarış başladı; oyun sayfasına "Çoklu oyun" düğmesi, ana sayfaya "Birlikte oyna" sırası geldi.
 
-### 2026-12-31 | Claude (çevrimiçi oyun) | HUP-382 | Fuat'ın onayı bekleniyor (PR 611) | Bire bir online maç, alanda herkesin adı
+### 2026-12-31 | Claude (çevrimiçi oyun) | HUP-382 | Canlıda (PR 611) | Bire bir online maç, alanda herkesin adı
 
 - **Fuat'ın sözleri:** "Online oyunlarda alanlar yeteri kadar geniş olmalı ve oyuncular birbirleri ile etkileşim içerisinde olmalı şuan oyunlarda her oyuncunun ismi robot dahi olsa oyuncunun üzerinde olmalı".
 - **Dal ve dosyalar:** claude/project-thread-epwdwj; src/net/match.js, match-link.js, src/scripts/mac.js, src/data/esles.js, src/i18n/esles.js, cevrimici/oda.js, functions/api/alan.js, chess.js, checkers.js, four.js, row.js, snake-arena.js, player.js.
-- **HUP-383, 31 Aralık 12:35 UTC:** Büyüyen damla ve Boya bölgesi ortak alanları hazır, PR 611 girince ayrı PR olacak (net/pond.js, net/mural.js, net/worlds.js, dew*.js, area*.js, touch.js). Şimdi Aç delik.
+- **HUP-383, 31 Aralık 12:55 UTC:** Büyüyen damla, Boya bölgesi ve Aç delik ortak alanları hazır, PR açıldı, Fuat'ın onayı bekleniyor (net/pond.js, net/mural.js, net/burrow.js, net/worlds.js, dew*.js, area*.js, hole*.js, touch.js). 1912 test geçti; gerçek telefonda denenmedi. Şimdi Şişme parkur (park.js).
+- **Rapor:** Büyüyen damla, Boya bölgesi ve Aç delik 40 kişinin birbirini görüp etkilediği geniş alanlarda oynanabiliyor; onay bekliyor.
 - **Sırada (HUP-383):** oyuncuların birbirini görüp etkilediği geniş ortak alan. Önce Büyüyen damla (dew.js), sonra Boya bölgesi (area.js), Aç delik (hole.js), Şişme parkur (park.js). Bu dosyalara dokunacak olan önce buraya yazsın.
 - **Rapor:** Satranç, dama, misket dörtlüsü ve üçlü sıra iki kişiyle online oynanabiliyor, Robot Konvoyu'nda herkesin adı üstünde yazıyor; ikisi de onay bekliyor.
 
