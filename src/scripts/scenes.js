@@ -29,6 +29,7 @@ import { drawVial } from '../engine/pour.js';
 import { drawTile } from '../engine/sudoku.js';
 import { drawBlock } from '../engine/blocks.js';
 import { drawFloor } from '../engine/tower.js';
+import { drawGift } from '../engine/cargo.js';
 import { drawPlanet } from '../engine/merge.js';
 import { drawCell, drawVine } from '../engine/vines.js';
 import { drawBloom, drawHose, drawTap } from '../engine/hoses.js';
@@ -93,6 +94,7 @@ export const scenes = {
   sudoku: ['#7cc3d8','#2f7a45','elma limon uzum karpuz robot-sevinc robot-merhaba'],
   blocks: ['#8fd0f7','#5f9a4a','robot-sevinc robot-merhaba'],
   tower: ['#4f9fe6','#d5f0ff','robot-sevinc robot-merhaba'],
+  cargo: ['#3f9be0','#d5f0ff','robot-sevinc robot-merhaba'],
   merge: ['#1b1f66','#5a3aa0','g-dunya g-neptun g-saturn g-venus g-mars robot-sevinc robot-merhaba'],
   deer: ['#f0b070','#7a4a24','yaban-geyik'],
   lion: ['#ffcf6b','#b06f1c','yaban-aslan'],
@@ -677,6 +679,14 @@ export function paint(ctx, id, time, target) {
       const t=time%3.4, go=Math.min(1,Math.max(0,(t-.9)/.45)), on=go>=1, k=on?Math.min(1,(t-1.35)*5):0; x.fillStyle='#ffffff1e'; x.strokeStyle='#bfeaff'; x.lineWidth=1.4; x.lineJoin='round'; x.beginPath(); x.moveTo(20,34); x.lineTo(20,95); x.lineTo(80,95); x.lineTo(80,34); x.fill(); x.stroke();
       drawPlanet(x,6,66,81,13); drawPlanet(x,2,27.5,88,6.5); drawPlanet(x,1,52.5,60,5); if(!on){ drawPlanet(x,3,41,86,8.4); drawPlanet(x,3,40,33+44.5*go*go*.82,8.4); } else { if(t<1.8){ x.globalAlpha=1-(t-1.35)/.45; x.strokeStyle='#9fd0ff'; x.lineWidth=1.6; x.beginPath(); x.arc(41,79,11+(t-1.35)*26,0,7); x.stroke(); x.globalAlpha=1; } drawPlanet(x,4,41,82.5,8+3.4*k); }
       draw(on?'robot-sevinc':'robot-merhaba',40,15-(on?Math.abs(Math.sin(t*7))*3:0),26); break;
+    }
+    case 'cargo': {
+      // Paket ambardaki boşluğa iner, dolan sıra balonlarla uçar.
+      const t=time%4.2, s=9.4, X=c=>31+c*s, Y=r=>78-r*s, go=Math.min(1,Math.max(0,(t-.5)/1.1)), on=go>=1, up=t>2?(t-2)*(t-2)*26:0, y=6-go*5;
+      x.fillStyle='#1b8fb0'; x.fillRect(-20,84,160,30); x.fillStyle='#d9412f'; x.strokeStyle='#1c1430'; x.lineWidth=1.2; x.lineJoin='round'; x.beginPath(); x.moveTo(8,50); x.lineTo(98,48); x.lineTo(87,92); x.lineTo(20,92); x.closePath(); x.fill(); x.stroke(); x.fillStyle='#12303f'; x.fillRect(X(0)-1,Y(6),s*5+2,s*6+1);
+      drawGift(x,2,[[0,0],[1,0],[2,0]],X(1.5),Y(.5),s); drawGift(x,5,[[0,0]],X(4.5),Y(.5),s); if(up<120){ drawGift(x,0,[[0,0],[1,0]],X(1),Y(1.5)-up,s); drawGift(x,1,[[0,0]],X(4.5),Y(1.5)-up,s); }
+      drawGift(x,3,[[0,0],[0,1],[1,0]],X(3),Y(y+1)-(on?up:0),s); if(on&&t>1.9) [[.5,'#ffd84d'],[2,'#19b5b5'],[3.5,'#8d54e8'],[4.5,'#ff7a2f']].forEach(([c,k])=>{ x.strokeStyle='#fff'; x.lineWidth=.6; x.beginPath(); x.moveTo(X(c),Y(2)-up); x.lineTo(X(c),Y(3)-up); x.stroke(); x.fillStyle=k; x.beginPath(); x.ellipse(X(c),Y(3.4)-up,3.6,4.4,0,0,7); x.fill(); });
+      if(!on){ x.strokeStyle='#ffd35a'; x.lineWidth=.9; x.beginPath(); x.moveTo(X(3)-6,Y(y+2)); x.lineTo(X(3)-3,Y(y+2)-7); x.moveTo(X(3)+6,Y(y+2)); x.lineTo(X(3)+3,Y(y+2)-7); x.stroke(); } draw(on?'robot-sevinc':'robot-merhaba',X(3),Math.max(2,Y(y+2)-20)-(on?4+Math.abs(Math.sin(t*7))*3:0),24); break;
     }
     case 'tower': {
       // Kat kancadan düşer, kulenin üstüne oturur; robot kancada sevinir.

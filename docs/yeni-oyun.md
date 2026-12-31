@@ -108,3 +108,4 @@ Telli Hayvanlar oyununun uzun hayvanları da Blender ile üretilir: `python3 too
 - Sahne ağır cihazda çözünürlüğünü ve gölgesini kendiliğinden düşürür.
 - Hedef: puanın altında sıradaki yıldızın puanı kendiliğinden yazar (`games.js` içinde `aimStar`). Kendi hedefini çizen oyun GAMES kaydına `goal: false` yazar. Sol üstte canların altı (`U * .25` yüksekliğine kadar) boş bırakılmalıdır.
 - Yakalanma sahnesi: `runner3d.js` içindeki Mountain sınıfından türeyen canlı oyun GAMES kaydına `ownEnd: true` yazarsa can bitince `caught3d.js` sahnesi kendi dünyasında oynar.
+- Tahtası ekranda kare kalması gereken ama çevresi derin görünen oyun için örnek `cargo3d.js`: kamera tahtaya tam karşıdan bakar, `setViewOffset` merceği aşağı kaydırır; böylece güverte ve deniz yukarıdan görünürken gözler hiç eğilmez. `parcel()` hücrelerden kurulan paketi, desenini, kurdelesini ve fiyongunu tek seferde çizilen kalıplarla dizer.
