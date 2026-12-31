@@ -42,6 +42,7 @@ import { cut as cutPuzzle, drawJig, scene as meadow } from '../engine/jigsaw.js'
 import { drawStone } from '../engine/tiles.js';
 import { cardBack, cardFace } from '../engine/seasons.js';
 import { drawPaper, drawSleeper } from '../engine/parade.js';
+import { HULL, drawBoat } from '../engine/quay.js';
 let puzzle3 = null;
 import { drawTruck } from '../engine/depot.js';
 import { MINIS, drawMini } from '../engine/snake.js';
@@ -89,6 +90,7 @@ export const scenes = {
   four: ['#6fb6e8','#2f7a45','robot-sevinc robot-merhaba'],
   iq: ['#9a7bf0','#3a2a96','robot-dusun robot-sevinc'],
   panes: ['#8fd3ff','#2f5fae','robot-sevinc robot-merhaba'],
+  quay: ['#7fdcf2','#0d5f9c','robot-sevinc robot-merhaba'],
   parade: ['#6f5fd0','#191245','robot-sevinc robot-merhaba'],
   seasons: ['#a5ecd8','#12604f','robot-sevinc robot-merhaba'],
   tiles: ['#cdbcff','#5a3fb8','robot-sevinc elma h-kedi roket'],
@@ -658,6 +660,11 @@ export function paint(ctx, id, time, target) {
     case 'panes': {
       // Sayılar sırayla bulunur, camlar renklenir, sonunda balık görünür.
       if(!paneCard){ let k=5; paneCard=split(9,()=>(k=(k*16807)%2147483647)/2147483647); paneCard.forEach((c,i)=>{ c.k=(i*4+2)%9; }); } const t=time%5.4, n=t*2.4-.8, lit=i=>Math.min(1,Math.max(0,(n-paneCard[i].k)*2.2)), bob=Math.sin(time*2)*1.2; drawPanes(x,paneCard,'balik',58,44,37,lit,i=>lit(i)<.5?paneCard[i].k+1:''); draw(n>9?'robot-sevinc':'robot-merhaba',21,78+bob,38); break;
+    }
+    case 'quay': {
+      // Yeşil tekne yukarı kayar, robotun teknesi açılan yoldan çıkar.
+      const t=time%4.2, e=v=>{ v=Math.min(1,Math.max(0,v)); return v*v*(3-2*v); }, up=e((t-.6)/.7), go=t>1.6?(t-1.6)**2*17:0, boat=(X,Y,a,l,c,me)=>{ x.save(); x.translate(X,Y); x.rotate(a); x.scale(20,20); drawBoat(x,l,c,me); x.restore(); };
+      boat(27,24+Math.sin(time*2)*.5,0,2,HULL[1]); boat(76,54-up*27,-Math.PI/2,2,HULL[2]); boat(50,82+Math.sin(time*2+1)*.5,0,3,HULL[4]); boat(32+go,56,0,2,HULL[0],true); draw(up>.9?'robot-sevinc':'robot-merhaba',27+go,49,27); break;
     }
     case 'parade': {
       // Üçüncü mavi fener sıraya katılır, üçü birden göğe uçar.
