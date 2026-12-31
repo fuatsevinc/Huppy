@@ -5343,7 +5343,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 | B24 | Yonca Turu | Zar atıp minik robotları yonca biçimli yoldan eve götürür | canlıda (HUP-390) |
 | B25 | Bulut Destesi | Renk ya da sayı eşleyip elini bitirir | yayında (HUP-392) |
 | B26 | Sisteki Tekneler | Sisli koyda teknelerin yerini harf ve sayıyla bulur | yayında (HUP-395) |
-| B27 | Çevir kazan | Aradaki taşları kendi rengine çevirir | sırada |
+| B27 | Gündüz Gece Taşları | Aradaki taşları kendi rengine çevirir | yapılıyor (HUP-398) |
 | B28 | Renk şifresi | İpuçlarıyla renk sırasını bulur | sırada |
 | B29 | Karıştır bul | İki şeyi birleştirip yenisini keşfeder | sırada |
 | B30 | Robot sürüsü | Küçük robotlara görev verip çıkışa ulaştırır | sırada |
@@ -8316,3 +8316,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - GitHub testleri yeşil. Canlı dalla birleşik hâlde derleme, 1690 oyun kuralı ve 319 öbür test geçti. 667×375 ve 390×844 boyunda ikişer tur oynandı, düğmelerin altında kalan bir şey yok. Gerçek telefonda ve gerçek elle denenmedi.
 - **Rapor:** Dinozor kazısı üç boyutlu oldu: kum gerçekten süpürülüyor, bilinen dinozor çayırda yürüyor.
+
+### 2026-12-31 | Claude (saatlik oyun konuşması) | HUP-398 | Başladı | Yeni oyun: Gündüz Gece Taşları (B27) | `claude/oyun-gunduz-gece`
+
+- Bir yüzü güneş, öbür yüzü ay olan taşlar. İki taşının arasında kalan taşlar senin yüzüne döner. Güneşler çoğalınca sahne gündüz, aylar çoğalınca gece olur. Üç robot, bir de iki kişilik sürüm.
+- Dosyalar: `src/engine/daynight.js`, `src/engine/daynight3d.js`, ortak listeler (games, player, touch, sfx, catalog, bolumler, aramalar, diller), `tools/art/props.js` ve `scenes.js`, testler.
