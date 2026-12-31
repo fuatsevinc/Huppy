@@ -97,6 +97,8 @@ export const scenes = {
   cubes: ['#4f9fdc','#173a78','robot-tamam robot-sevinc'],
   harvest: ['#f0a63c','#7c3a1a','elma limon üzüm karpuz hasat robot-sevinc robot-merhaba'],
   four: ['#6fb6e8','#2f7a45','robot-sevinc robot-merhaba'],
+  nosay: ['#ff7b6b','#7a1436','h-ari robot-merhaba robot-sevinc'],
+  decoy: ['#2fb5a8','#1c2a6e','h-kedi h-kopek h-tavsan h-ayi robot-merhaba'],
   iq: ['#9a7bf0','#3a2a96','robot-dusun robot-sevinc'],
   panes: ['#8fd3ff','#2f5fae','robot-sevinc robot-merhaba'],
   cirrus: ['#4aa3ea','#cdeaff','robot-sevinc robot-dusun'],
@@ -669,6 +671,15 @@ export function paint(ctx, id, time, target) {
       const c=time%6, turn=Math.sin(time*1.05), glide=c>2.2, w=Math.sin(time*8), key=glide?'kanat-duz':w>.45?'kanat-ust':w<-.45?'kanat-alt':'kanat-duz', fall=glide?Math.sin((c-2.2)/3.8*Math.PI):0;
       x.save(); x.translate(50-turn*7,30-fall*5); x.rotate(-turn*.12); const s=132+fall*16; x.drawImage(sprite('kus-vadi'),-s/2,-s*.42,s,s); x.restore();
       draw(key,50+turn*13,38+fall*4-(glide?0:w*2),64+fall*6,turn*.34); break;
+    }
+    case 'nosay': {
+      // Kart anlatılır: yasaklar çizilir, sonra bilinir.
+      const t=time%4.2, ok=t>2.7; x.fillStyle='#fffdf6'; x.beginPath(); x.roundRect(37,8,54,84,7); x.fill(); draw('h-ari',64,30,34); ['#ffd0d6','#ffd0d6'].forEach((c,i)=>{ const Y=60+i*15; x.fillStyle=c; x.beginPath(); x.roundRect(43,Y-5.5,42,11,4); x.fill(); const k=Math.min(1,Math.max(0,(t-.6-i*.6)*4)); x.fillStyle='#b98a94'; x.beginPath(); x.roundRect(55,Y-1.8,24,3.6,1.8); x.fill(); if(k>0){ x.strokeStyle='#d92c48'; x.lineWidth=1.7; x.beginPath(); x.arc(49,Y,3.3*k,0,7); x.moveTo(49-2.3*k,Y-2.3*k); x.lineTo(49+2.3*k,Y+2.3*k); x.stroke(); } });
+      if(ok){ x.fillStyle='#1fae54'; x.beginPath(); x.arc(88,13,8*Math.min(1,(t-2.7)*5),0,7); x.fill(); x.strokeStyle='#fff'; x.lineWidth=2.4; x.beginPath(); x.moveTo(84,13); x.lineTo(87,16); x.lineTo(92.5,9.5); x.stroke(); } draw(ok?'robot-sevinc':'robot-merhaba',21,62-(ok?Math.abs(Math.sin(t*6))*3:0),38); break;
+    }
+    case 'decoy': {
+      // Dört oyuncudan biri dönüp gizli robot çıkar.
+      const t=time%4.4, k=Math.min(1,Math.max(0,(t-1.8)*2.2)), flip=Math.abs(Math.cos(k*Math.PI)); ['h-kedi','h-kopek','h-tavsan','h-ayi'].forEach((n,i)=>{ const X=28+i%2*44, Y=27+(i>>1)*45, me=i===1; x.save(); x.translate(X,Y); if(me) x.scale(Math.max(.04,flip),1); x.fillStyle=me&&k>.5?'#bff3ea':'#fffdf6'; x.beginPath(); x.roundRect(-19,-20,38,40,7); x.fill(); x.lineWidth=1.8; x.strokeStyle=me&&k>.5?'#ffcb2e':['#7a4be0','#e08a00','#dc2b62','#17977f'][i]; x.stroke(); x.restore(); if(!me||flip>.35) draw(me&&k>.5?'robot-merhaba':n,X,Y,31*(me?flip:1)); }); break;
     }
     case 'iq': {
       // Örüntü tamamlanır: robot düşünür, doğru kart soru işaretinin yerine geçer.
