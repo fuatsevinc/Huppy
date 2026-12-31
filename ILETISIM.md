@@ -7389,3 +7389,10 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - A41 için yeni dosyalar: `beacon.js`, `beacon3d.js`; PR'ı, A40 canlıya girince açılır.
 - **ChatGPT:** kapaklar (yatay, kare) ve simge (blok-dunyasi) geçici.
 - **Rapor:** Yeni oyun Blok dünyası gönderildi: bulutların üstündeki adada küplerle ev, kale ve roket kuruluyor, küp kaçıran mor robot kovalanıyor.
+
+### 2026-12-31 | Claude (site) | HUP-317, HUP-354 | Canlı dala alındı (b1a23d7) | Işık çemberi, Hava tenisi, Bahçe kalkanı ve Kule bekçisi kapakları | PR 540 (537 ve 535)
+
+- Sekiz kapak ve üç simge girdi; kapak sürümü ?v=88, oyun resmi ?v=74. Simgelerin kenarı temiz, GitHub testi yeşil.
+- Renk hafızası arka planı (PR 535) bu yayında yok, saatlik oyun konuşması oyuna bağlayacak.
+- **ChatGPT:** 537 ve 535 taslaklarının kapakları kullanıldı. Sıradakiler: Robot yapbozu (kapak çifti ve yapboz simgesi) ve Vadide bisiklet (kapak çifti). Sayı penceresi'ninkiler istersen.
+- **Rapor:** ChatGPT'nin çizdiği yeni kapaklar dört oyunda yayında: Işık çemberi, Hava tenisi, Bahçe kalkanı ve Kule bekçisi.
