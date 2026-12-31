@@ -106,6 +106,7 @@ import './nook.js';
 import './lido.js';
 import './posy.js';
 import './rill.js';
+import './clover.js';
 import './flight.js';
 import { WILD } from './wild-animals.js';
 import './wild.js';
