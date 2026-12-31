@@ -19,7 +19,7 @@ const recording = () => !!globalThis.document?.querySelector?.('#cam.kayit');
 const mix = (a, b, k) => ({ x: a.x + (b.x - a.x) * k, y: a.y + (b.y - a.y) * k });
 
 const turned = Game.prototype.turned;
-// Öbür ortak alanların kendi işlevleri, oyunun kimliğiyle: keep, fix, see, at, land ve isteğe bağlı hear. Yoksa Robot Konvoyu'nunkiler çalışır.
+// Öbür ortak alanların kendi işlevleri, oyunun kimliğiyle: keep, fix, see, at, land ve isteğe bağlı hear, spot (haritadaki yeri), free (turbo hep açık), high (adlar ekranın üstüne kadar yazılır). Yoksa Robot Konvoyu'nunkiler çalışır.
 export const KITS = {};
 Object.assign(Game.prototype, {
   // Ekran dönünce bağlantı ve alan sürer.
@@ -56,7 +56,7 @@ Object.assign(Game.prototype, {
   // Ötekilerin çizileceği an: gelen son iletiden biraz geride.
   arenaOthers(A) {
     const S = A.snaps, t = performance.now() / 1000 - (A.lead ?? 0) - LATE; if (!S.length) return []; let i = S.length - 1; while (i > 0 && S[i - 1].at >= t) i--; const b = S[i], a = S[i - 1] || b, k = b.at > a.at ? clamp((t - a.at) / (b.at - a.at), 0, 1) : 1;
-    return [...b.near.values()].filter(p => p.id !== A.id).map(p => { const q = a.near.get(p.id); if (!q || D(p, q) > 5) return p; return { ...p, ...mix(q, p, k), ang: q.ang + wrap(p.ang - q.ang) * k, cars: p.cars.map((c, j) => q.cars[j] ? mix(q.cars[j], c, k) : c) }; });
+    return [...b.near.values()].filter(p => p.id !== A.id).map(p => { const q = a.near.get(p.id); if (!q || D(p, q) > 5) return p; return { ...p, ...mix(q, p, k), ang: q.ang + wrap(p.ang - q.ang) * k, ...(p.h != null && { h: q.h + (p.h - q.h) * k }), cars: p.cars.map((c, j) => q.cars[j] ? mix(q.cars[j], c, k) : c) }; });
   },
 
   arena(dt, hands) {
@@ -73,7 +73,7 @@ Object.assign(Game.prototype, {
     const B = this.arenaPad(), was = A.turbo; let on = !!this.boost; const l = hands.filter(h => !h.lost);
     if (this.touch) hands = hands.filter(h => { if (h.lost || Math.hypot(h.l[8].x - B.x, h.l[8].y - B.y) > B.r * 1.25) return true; on = true; return false; });
     else { const h = l.find(h => h.id === A.hand) || l[0]; A.hand = h?.id ?? null; const k = h ? curled(h.l) : 9; A.fist = A.fist ? k < 1.42 : k < 1.24; on ||= A.fist; }
-    A.turbo = on && !this.arenaRest && A.link.fast && A.me.n > 0 && A.dir != null && A.me.state === 'yuru'; if (A.turbo && !was) { this.chime(12, .4); A.boosted = true; } return hands;
+    A.turbo = on && !this.arenaRest && A.link.fast && (A.me.n > 0 || KITS[this.id]?.free) && A.dir != null && A.me.state === 'yuru'; if (A.turbo && !was) { this.chime(12, .4); A.boosted = true; } return hands;
   },
   // Parmağın gösterdiği yön. Dokunarak oynarken parmak kalkınca robot aynı yöne gider; kamerada el inince durur.
   arenaAim(A, hands, P) {
@@ -100,13 +100,13 @@ Object.assign(Game.prototype, {
     const s = this.arenaWord(); if (s) boardText(x, s, P.text, hurt ? '#ffd0d6' : '#fff'); x.restore();
   },
   arenaButton(x, A) {
-    const B = this.arenaPad(), can = A.link.fast && A.me.n > 0, r = B.r * (A.turbo ? .93 : 1), z = r * .36; x.save(); x.globalAlpha *= can ? .95 : .4; x.fillStyle = A.turbo ? '#ff7a1c' : '#7a2cff'; x.strokeStyle = '#fff'; x.lineWidth = r * .09; x.beginPath(); x.arc(B.x, B.y, r, 0, TAU); x.fill(); x.stroke();
+    const B = this.arenaPad(), can = A.link.fast && (A.me.n > 0 || KITS[this.id]?.free), r = B.r * (A.turbo ? .93 : 1), z = r * .36; x.save(); x.globalAlpha *= can ? .95 : .4; x.fillStyle = A.turbo ? '#ff7a1c' : '#7a2cff'; x.strokeStyle = '#fff'; x.lineWidth = r * .09; x.beginPath(); x.arc(B.x, B.y, r, 0, TAU); x.fill(); x.stroke();
     x.fillStyle = '#ffcb2e'; x.beginPath(); for (const [i, [a, b]] of [[.12, -.72], [-.34, .06], [-.04, .06], [-.14, .5], [.34, -.2], [.04, -.2]].entries()) x[i ? 'lineTo' : 'moveTo'](B.x + a * r, B.y + b * r - r * .02); x.closePath(); x.fill(); x.font = `800 ${z}px Rubik,system-ui,sans-serif`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.lineJoin = 'round'; x.lineWidth = z * .3; x.strokeStyle = INK; x.strokeText('Turbo', B.x, B.y + r * .66); x.fillStyle = '#fff'; x.fillText('Turbo', B.x, B.y + r * .66); x.restore();
   },
   // Kolla oynarken robotun önündeki ok, gidilen yönü gösterir: göz koldan ayrı, robotun üstündedir.
   arenaArrow(x, A, P) { const M = A.me, at = k => this.arenaSee({ x: M.x + Math.cos(A.dir) * k, y: M.y + Math.sin(A.dir) * k }, P), a = at(5), b = at(6.5), z = this.U * .03; if (a.behind || b.behind) return; x.save(); x.translate(a.x, a.y); x.rotate(Math.atan2(b.y - a.y, b.x - a.x)); x.beginPath(); x.moveTo(z, 0); x.lineTo(-z * .7, -z * .9); x.lineTo(-z * .25, 0); x.lineTo(-z * .7, z * .9); x.closePath(); x.lineJoin = 'round'; x.lineWidth = z * .35; x.strokeStyle = INK; x.stroke(); x.fillStyle = '#ffcb2e'; x.fill(); x.restore(); },
   // Herkesin adı üstünde yazar (Fuat, 31 Aralık 2026): kendin ve gerçek oyuncular sarı ve büyük, robotlar açık mavi ve küçük. Sıralama ve haritanın üstüne ad yazılmaz.
-  arenaTags(x, others, P) { const { U, W, H } = this, A = this.arena_; x.textAlign = 'center'; x.textBaseline = 'middle'; x.lineJoin = 'round'; for (const p of [...others].sort((a, b) => !!b.bot - !!a.bot)) { if (p.down) continue; const z = U * (p.bot ? .032 : .037); x.font = `700 ${z}px Rubik,system-ui,sans-serif`; const q = this.arenaSee(p, P, 4.6); if (q.x < 0 || q.x > W || q.y < P.y || q.y > H || q.behind) continue; const B = A.panel; if (B && q.x - z * 3 < B.x && q.y > B.top && q.y < B.y) continue; x.lineWidth = z * .3; x.strokeStyle = INK; const s = this.arenaName(p); x.strokeText(s, q.x, q.y); x.fillStyle = p.bot ? '#dbe8ff' : p.id === A.id ? '#ffcb2e' : '#ffe27a'; x.fillText(s, q.x, q.y); } },
+  arenaTags(x, others, P) { const { U, W, H } = this, A = this.arena_; x.textAlign = 'center'; x.textBaseline = 'middle'; x.lineJoin = 'round'; for (const p of [...others].sort((a, b) => !!b.bot - !!a.bot)) { if (p.down) continue; const z = U * (p.bot ? .032 : .037); x.font = `700 ${z}px Rubik,system-ui,sans-serif`; const q = this.arenaSee(p, P, 4.6); if (q.x < 0 || q.x > W || q.y < (KITS[this.id]?.high ? U * (H > W ? .4 : .2) : P.y) || q.y > H || q.behind) continue; const B = A.panel; if (B && p.id !== A.id && q.x - z * 3 < B.x && q.y > B.top && q.y < B.y) continue; x.lineWidth = z * .3; x.strokeStyle = INK; const s = this.arenaName(p); x.strokeText(s, q.x, q.y); x.fillStyle = p.bot ? '#dbe8ff' : p.id === A.id ? '#ffcb2e' : '#ffe27a'; x.fillText(s, q.x, q.y); } },
   // Küçük haritanın ölçüsü ve engelleri; x ve y'ye ox, oy eklenince sol üst köşe sıfır olur.
   arenaLand() { return { dot: '#5a628099', w: SIZE, h: SIZE, ox: 0, oy: 0, color: '#e9f1ffb0', places: PLACES.map(o => ({ ...o, c: o.kind === 'gölet' ? '#7fb6ee' : o.kind === 'koru' ? '#4c8a63' : '#8b93a6' })), tone: id => MINIS[pair(id)[0]] }; },
   // Solda sıralama, altında küçük harita ve alandaki oyuncu sayısı. Kamerada, yan ekranda sol alt köşe aynanındır; harita sıralamanın yanına geçer.
@@ -115,7 +115,7 @@ Object.assign(Game.prototype, {
     const lines = list.map((p, i) => ({ ...p, i: i + 1 })); if (!list.some(p => p.id === A.id)) lines.push({ id: A.id, bot: false, n: A.me.n, i: A.rank }); x.fillStyle = '#0d0a1699'; x.beginPath(); x.roundRect(X, Y, wide, row * lines.length + z * .7, z * .6); x.fill(); x.font = `700 ${z * .92}px Rubik,system-ui,sans-serif`; x.textBaseline = 'middle';
     lines.forEach((p, i) => { const y = Y + z * .35 + row * (i + .5), me = p.id === A.id, c = me ? '#ffcb2e' : p.bot ? '#c9d4ee' : '#fff'; x.fillStyle = G.tone(p.id, me); x.beginPath(); x.arc(X + z * 1.9, y, z * .34, 0, TAU); x.fill(); text(p.i, X + z * 1.2, y, c, 'right'); text(this.arenaName(p), X + z * 2.5, y, c, 'left', wide - z * 4.9); text(p.n, X + wide - z * .5, y, c, 'right'); });
     const s = U * (H > W ? .17 : .19) * (G.w > G.h ? 1.25 : 1), side = !this.touch && W > H || this.kol && (W > H || H < U * 1.75), mx = side ? X + wide + z * .7 : X, my = side ? Y : Y + row * lines.length + z * 1.4, sh = s * G.h / G.w; x.fillStyle = G.color; x.beginPath(); x.roundRect(mx, my, s, sh, s * .08); x.fill(); x.strokeStyle = '#0d0a1699'; x.lineWidth = U * .005; x.stroke(); const k = s / G.w, dot = (p, r, c) => { x.fillStyle = c; x.beginPath(); x.arc(mx + clamp((p.x + G.ox) * k, 2, s - 2), my + clamp((p.y + G.oy) * k, 2, sh - 2), r, 0, TAU); x.fill(); };
-    G.draw?.(x, mx, my, s, sh); for (const o of G.places) dot(o, o.r * k, o.c); for (const p of A.map) if (p.id !== A.id) dot(p, U * (p.bot ? .0035 : .006), p.bot ? G.dot : '#e0245e'); dot(A.me, U * .0085, INK); dot(A.me, U * .006, '#ffb400');
+    G.draw?.(x, mx, my, s, sh); for (const o of G.places) dot(o, o.r * k, o.c); for (const p of A.map) if (p.id !== A.id) dot(p, U * (p.bot ? .0035 : .006), p.bot ? G.dot : '#e0245e'); const own = KITS[this.id]?.spot?.(A.me) || A.me; dot(own, U * .0085, INK); dot(own, U * .006, '#ffb400');
     x.font = `700 ${z * .92}px Rubik,system-ui,sans-serif`; x.lineJoin = 'round'; x.lineWidth = z * .25; x.strokeStyle = INK; const L = A.link.online ? [fill(w.people, { n: A.people }), ...(A.total > A.people ? [fill(w.bots, { n: A.total - A.people })] : [])] : [w.offline]; A.panel = { x: mx + Math.max(side ? s : wide, s) + z, y: my + sh + z * 2.6, top: Y - z }; L.forEach((l, i) => { const m = x.measureText(l).width, most = Math.max(wide, U * .42); x.save(); x.translate(mx, my + sh + z * (.9 + i * 1.15)); if (m > most) x.scale(most / m, 1); x.textAlign = 'left'; x.strokeText(l, 0, 0); x.fillStyle = i ? '#c9d4ee' : '#fff'; x.fillText(l, 0, 0); x.restore(); });
   },
   // Üç boyut açılamazsa: tam tepeden düz çizim.

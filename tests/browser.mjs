@@ -42,6 +42,8 @@ const hands = (p, pose = 'open', sway = .25, side = 0) => p.evaluate(([l, sway, 
 const person = p => p.evaluate(([a, b]) => { window.__app.poser.detectForVideo = () => ({ landmarks: [(performance.now() / 500 | 0) % 2 ? a : b] }); }, [{ ar: 20, al: 14 }, { ar: 110, fr: 130, tr: 26, sr: 6 }].map(q => bodyAt(q, .5 * 1280, .45 * 720, 420).map(o => ({ x: o.x / 1280, y: o.y / 720, visibility: 1 }))));
 // Oyun dokunuşu bir sonraki karede işler. Yavaş makinede kare seyrek çizilir, bu yüzden süreyle birlikte kare de beklenir.
 const settle = async (p, ms) => { await p.waitForTimeout(ms); await p.evaluate(() => new Promise(done => { let n = 3; const f = () => n-- ? requestAnimationFrame(f) : done(); f(); })); };
+// Üç boyutlu çizimi durdurur: görüntüsü denetlenmeyen denemede sayfa tıklamalara hemen cevap versin.
+const still = p => p.waitForFunction(() => { const s = window.__app.game?.view?.scene; if (!s?.r) return false; s.r.render = () => {}; return true; }, null, { timeout: 90000 });
 const shot = (p, n) => SHOTS && p.screenshot({ path: `${SHOTS}/${n}.jpg`, type: 'jpeg', quality: 80 });
 
 const jobs = {
@@ -121,12 +123,16 @@ const jobs = {
     await p.click('#ver'); await p.click('#modes [data-v=klasik]'); await p.waitForFunction(() => { const g = window.__app.game; return !g.arena_ && g.area_ && !g.area_.vast && g.area_.men.length > 1; }, null, { timeout: 60000 }); await settle(p, 900); await shot(p, 'boya-tek'); assert.deepEqual(p.outside, []); await p.context().close();
   },
   async 'aç delik çoklu oyunda büyük kasabayı açar, sürüm değişince tek kişilik kasabaya döner'() {
-    const p = await open('/tr/oyun/ac-delik/', { width: 844, height: 390 }); await p.click('#go3'); await p.waitForFunction(() => window.__app?.game?.arena_?.t > 0 && window.__app.game.hole_?.items.length, null, { timeout: 90000 }); assert.deepEqual(await p.evaluate(() => { const g = window.__app.game, Q = g.hole_; return [g.arena_.total, Q.items.length > 10, Q.vast[0] > 50, g.arena_.town.list.length > 2000]; }), [40, true, true, true]); await shot(p, 'delik-alan');
+    const p = await open('/tr/oyun/ac-delik/', { width: 844, height: 390 }); await p.click('#go3'); await p.waitForFunction(() => window.__app?.game?.arena_?.t > 0 && window.__app.game.hole_?.items.length, null, { timeout: 180000 }); assert.deepEqual(await p.evaluate(() => { const g = window.__app.game, Q = g.hole_; return [g.arena_.total, Q.items.length > 10, Q.vast[0] > 50, g.arena_.town.list.length > 2000]; }), [40, true, true, true]); await shot(p, 'delik-alan');
     await p.click('#ver'); await p.click('#modes [data-v=klasik]'); await p.waitForFunction(() => { const g = window.__app.game; return !g.arena_ && g.hole_ && !g.hole_.vast && g.hole_.holes.length > 1; }, null, { timeout: 60000 }); await settle(p, 900); await shot(p, 'delik-tek'); assert.deepEqual(p.outside, []); await p.context().close();
+  },
+  async 'şişme parkur çoklu oyunda üç kulvarlı halkayı açar, sürüm değişince tek kişilik parkura döner'() {
+    const p = await open('/tr/oyun/sisme-parkur/', { width: 844, height: 390 }); await p.click('#go3'); await p.waitForFunction(() => window.__app?.game?.arena_?.t > 0 && window.__app.game.park_?.slots && window.__app.game.deep_, null, { timeout: 90000 }); assert.deepEqual(await p.evaluate(() => { const g = window.__app.game, Q = g.park_, s = g.view.scene, at = g.lapSee({ x: 3, y: -Q.me.n - 5 }), b = s.spot3(at, g.W, g.H); return [g.arena_.total, Q.slots.length, s.rows3.some(r => r.R.visible) && s.rows3.some(r => !r.R.visible), Math.hypot(b.x - 3, b.n - Q.me.n - 5) < .2]; }), [40, 16, true, true]); await shot(p, 'parkur-alan');
+    await p.click('#ver'); await p.click('#modes [data-v=klasik]'); await p.waitForFunction(() => { const g = window.__app.game; return !g.arena_ && g.park_ && !g.park_.vast && g.park_.foes.length === 9; }, null, { timeout: 60000 }); await settle(p, 900); await shot(p, 'parkur-tek'); assert.deepEqual(p.outside, []); await p.context().close();
   },
   async 'paylaşılan bağlantı alanı doğrudan açar, takma ad ancak çarpma sorusundan sonra gösterilir'() {
     const p = await open('/tr/oyun/robot-konvoyu/?alan=2-5', { width: 390, height: 844 }); await p.evaluate(() => localStorage.setItem('oyuncular', JSON.stringify({ kartlar: [{ id: 'k1', ad: 'Kaptan', yuz: 'tilki' }], secili: 'k1' }))); assert.match(await p.textContent('#msg'), /çağırdı/); await p.click('#go2');
-    await p.waitForFunction(() => window.__app?.game?.arena_?.me, null, { timeout: 90000 }); assert.ok(await p.isHidden('#pick')); await p.click('#cagir'); await p.click('#birgor'); const allowed = () => p.evaluate(() => JSON.parse(localStorage.oyuncular).kartlar[0].acik);
+    await p.waitForFunction(() => window.__app?.game?.arena_?.me, null, { timeout: 180000 }); assert.ok(await p.isHidden('#pick')); p.setDefaultTimeout(90000); await still(p); await p.click('#cagir'); await p.click('#birgor'); const allowed = () => p.evaluate(() => JSON.parse(localStorage.oyuncular).kartlar[0].acik);
     await p.fill('#birsay', '5'); await p.click('#birizin button'); assert.equal(await allowed(), undefined); const [a, b] = (await p.textContent('#bircarp')).match(/\d+/g); await p.fill('#birsay', String(a * b)); await p.click('#birizin button'); assert.equal(await allowed(), true); await p.waitForFunction(() => /Kaptan/.test(document.getElementById('birad').textContent)); await shot(p, 'birlikte');
     await p.click('#birgor'); assert.equal(await allowed(), undefined); await p.click('#birkapat'); assert.ok(await p.isHidden('#birlikte')); await p.click('#ver'); await p.click('#modes [data-v=klasik]'); assert.ok(await p.isHidden('#cagir')); assert.deepEqual(p.outside, []); await p.context().close();
   },
@@ -555,7 +561,7 @@ const jobs = {
       await box.locator('.r-katil').click(); await box.locator('.r-sonuc').fill('1'); await box.locator('.r-form .ana').click(); assert.match(await box.locator('.r-durum').textContent(), /1/); assert.deepEqual(rows(), []); await shot(p, `rekor-katil-${tag}`);
       const [a, b] = (await box.locator('.r-islem').textContent()).match(/\d+/g).map(Number); await box.locator('.r-sonuc').fill(String(a * b)); await box.locator('.r-form .ana').click(); await p.waitForFunction(s => document.querySelector('#siralama .r-durum').textContent === s, t.saved); assert.deepEqual(rows(), [{ puan: 50, ulke: 'DE', sehir: 'Hamburg' }]); assert.equal(await box.locator('.ben').count(), 1); await shot(p, `rekor-dunya-${tag}`);
       await box.locator('[data-yer=ulke]').click(); assert.equal(await box.locator('.r-liste li').count(), 3); await box.locator('[data-yer=sehir]').click(); assert.equal(await box.locator('.r-liste li').count(), 2);
-      await p.evaluate(() => { window.gone = null; navigator.canShare = () => true; navigator.share = async d => { window.gone = { text: d.text, file: d.files[0] }; }; }); await p.waitForFunction(async () => { document.querySelector('#siralama .r-paylas').click(); await new Promise(r => setTimeout(r, 200)); return window.gone; });
+      await p.evaluate(() => { window.gone = null; navigator.canShare = () => true; navigator.share = async d => { if (d.files?.length) window.gone ||= { text: d.text, file: d.files[0] }; }; }); await p.waitForFunction(() => { if (!window.gone) document.querySelector('#siralama .r-paylas').click(); return !!window.gone; }, null, { polling: 300 });
       const card = await p.evaluate(async () => { const i = await createImageBitmap(window.gone.file), u = await new Promise(r => { const f = new FileReader(); f.onload = () => r(f.result); f.readAsDataURL(window.gone.file); }); return { w: i.width, h: i.height, u }; }); assert.deepEqual([card.w, card.h], [1080, 1350]); if (SHOTS) (await import('node:fs')).writeFileSync(`${SHOTS}/rekor-paylas.png`, Buffer.from(card.u.split(',')[1], 'base64'));
       await p.keyboard.press('Escape'); assert.ok(await box.isHidden()); assert.ok(await p.isVisible('#cam')); await p.click('#replay'); await p.waitForFunction(() => !window.__app.game.over); assert.ok(await p.isHidden('#siralar')); await finish(20); assert.match(await p.textContent('#siram'), /Dünya #3/, 'en iyi puan geçerli'); assert.equal(rows()[0].puan, 50);
       await p.goto(page); const part = p.locator('#rekorlar'); await part.scrollIntoViewIfNeeded(); await part.locator('[data-dokunma="1"]').click(); await part.locator('.ben').waitFor(); assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'yatay taşma'); await shot(p, `rekor-sayfa-${tag}`);
@@ -572,18 +578,21 @@ const jobs = {
   },
 };
 let bad = 0;
+// Ortak alanların büyük üç boyutlu sahneleri (HEAVY) önce ve tek başına açılır: yanında başka deneme olursa ekran kartı olmayan makine dolar, sayfalar tıklamaya cevap veremez.
 // Aynı anda en çok iki sahne: el ve beden takibi işlemciyi doldurur, yavaş makinede oyun saati ilerleyemez ve süre dolar.
 // PARCA=1/2: denemelerin yalnızca bir bölümü çalışır. GitHub'da parçalar aynı anda çalışır, birlikte hepsini kapsar.
 const [part, parts] = (process.env.PARCA || '1/1').split('/').map(Number);
 if (!(part >= 1 && part <= parts)) throw new Error('PARCA 1/2 gibi olmalı');
 const queue = Object.entries(jobs).filter(([n], i) => n.includes(process.argv[2] || '') && i % parts === part - 1);
-await Promise.all(Array.from({ length: 2 }, async () => {
-  for (let job; (job = queue.shift());) {
+const HEAVY = /çoklu oyun|paylaşılan bağlantı|ekran kartı/, heavy = queue.filter(([n]) => HEAVY.test(n)), light = queue.filter(([n]) => !HEAVY.test(n));
+const run = async list => {
+  for (let job; (job = list.shift());) {
     const [n, f] = job;
     const opened = [];
     try { await mine.run(opened, f); console.log('✓ ' + n); } catch (e) { bad++; console.log('✗ ' + n + '\n  ' + e.message.split('\n').slice(0, 20).join('\n  ')); }
     await Promise.all(opened.map(c => c.close().catch(() => {})));
   }
-}));
+};
+await run(heavy); await Promise.all([run(light), run(light)]);
 if (errors.length) { bad++; console.log('Sayfa hataları:\n' + [...new Set(errors)].join('\n')); }
 await browser.close(); await srv.stop(); process.exit(bad ? 1 : 0);

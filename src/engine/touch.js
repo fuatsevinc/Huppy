@@ -127,7 +127,7 @@ export class Touch {
     // Balonu koru'da oklar basılı kaldıkça kalkanı gezdirir.
     if (g.id === 'escort' && arrow) { this.held.add(k); return true; }
     // Şişme parkurda her tuş basılı kaldıkça robot koşar.
-    if (g.id === 'park' && (arrow || hit)) { this.held.add(k); return true; }
+    if (g.id === 'park' && !g.arena_ && (arrow || hit)) { this.held.add(k); return true; }
     // Varil kulesinde her tuş zıplatır, basılı kaldıkça robot bekler.
     if (g.id === 'barrel' && (arrow || hit)) { this.held.add(k); return true; }
     // Hızlı tekerde her tuş basılı kaldıkça robot yuvarlanır, bırakınca zıplar.
@@ -296,7 +296,7 @@ export class Touch {
       const p = [...this.points.values()].filter(p => p.on).at(-1), d = [0, 1].map(i => clamp([...this.held].reduce((s, k) => s + (ARROWS[k]?.[i] || 0), 0), -1, 1)); g.escortPad = p ? { x: p.x, y: p.y } : d[0] || d[1] ? { dir: [d[0], -d[1]] } : null; for (const q of this.points.values()) if (!q.on) q.tapped = false; this.active(g, dt); return [];
     }
     // Şişme parkurda parmağın durduğu yer robotun gideceği yerdir; basılıyken koşar, bırakınca bekler. Oklar yana kaydırır, aşağı ok bekletir.
-    if (g.id === 'park') {
+    if (g.id === 'park' && g.mode?.id !== 'arena') {
       const P = g.parkPad ||= { x: 0, go: false }, p = [...this.points.values()].filter(p => p.on).at(-1), k = [...this.held].reduce((s, k) => s + (ARROWS[k]?.[0] || 0), 0), down = [...this.held].some(k => ARROWS[k]?.[1] > 0); if (p) P.x = clamp((p.x - g.W / 2) / (Math.min(g.W, U * 1.6) * .36), -1, 1); else if (k) P.x = clamp(P.x + Math.sign(k) * dt * 2.2, -1, 1); P.go = !!p || (this.held.size > 0 && !down); for (const q of this.points.values()) if (!q.on) q.tapped = false; this.active(g, dt); return [];
     }
     // Varil kulesinde ekrana dokunmak zıplatır, basılı tutmak bekletir.
