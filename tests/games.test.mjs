@@ -842,6 +842,15 @@ test('köstebek: sakin sürümde kirpi çıkmaz, duran el de bulur; eski rekor k
   try { assert.equal(burrow('klasik').g.best, 33); assert.equal(burrow('usta').g.best, 0); } finally { Object.defineProperty(globalThis, 'localStorage', { configurable: true, value: old }); }
   for (const [W, H] of [[1280, 720], [390, 844], [844, 390], [768, 1024]]) { const g = burrow('usta', W, H).g; for (const a of g.holes()) { assert.ok(a.y - a.r * 2 > g.U * .2, `${W}x${H}`); assert.ok(a.y + a.r < H); } }
 });
+test('köstebek: üç boyutlu bahçe aynı yuvaları alır, vuruş yeri değişmez; açılmazsa düz çizim sürer', () => {
+  const drawn = [], seats = [], x = new Proxy({}, { get: (o, k) => k in o ? o[k] : k === 'drawImage' ? (...a) => drawn.push(a) : () => {}, set: (o, k, v) => (o[k] = v, true) }), pic = {}; let got;
+  for (const [W, H] of [[1280, 720], [390, 844]]) for (const touch of [true, false]) {
+    const s = burrow('usta', W, H, touch), { g } = s, scene = { moles: true, seat: (...a) => seats.push(a), render: q => { got = q; return pic; } }; g.view = { scene }; const a = rise(g, 2, 'kask'), b = rise(g, 4, 'kirpi'); g.moleDraw(x);
+    assert.deepEqual(drawn.at(-1), [pic, 0, 0, W, H]); assert.equal(seats.at(-1).at(-1), !touch, 'kamerada bahçe zemini çizilmez'); assert.equal(got.holes[2], a); assert.ok(got.holes[2].helmet && got.holes[4].bad && b.up === 1); assert.equal(got.dt, 0); assert.equal(got.mood, '');
+    if (touch) s.go(a.x, a.y - a.r, { tap: true }); else whack(s, a); assert.equal(g.score, 1); g.moleDraw(x); assert.equal(got.hats.length, 1); assert.ok(!got.holes[2].helmet && got.dt > 0); a.life = 0; a.stun = .3; g.moleDraw(x); assert.equal(got.mood, 'joy'); g.flash = 1; g.moleDraw(x); assert.equal(got.mood, 'oops');
+  }
+  const s = burrow('sayi', 1280, 720, true); let shown = 0; s.g.view = { scene: { moles: true, seat() {}, render: q => (got = q, pic) } }; for (let n = 0; n < 60 * 7; n++) { s.go(5, 5); s.g.moleDraw(x); if (got.hint) shown = got.hint; } assert.equal(shown, 1, 'takılınca sıradaki parlar');
+});
 test('köstebek: bütün sürümler baştan sona oynanır, yazılar on dilde var', async () => {
   for (const mode of Object.keys(MOLES)) for (const [W, H] of [[1280, 720], [390, 844]]) {
     const s = burrow(mode, W, H), { g } = s, S = g.mole_, seen = new Set(); g.next = 0; for (let k = 0; k < 900 && !g.over; k++) { for (const a of g.holes()) if (a.life) seen.add(a.kind); const t = g.holes().filter(a => a.life > 0 && a.up > .5 && !a.bad && (a.n == null || a.n === S.list[S.at]))[0]; if (t) whack(s, t); for (let n = 0; n < 12 && !g.over; n++) s.go(5, 5); }
