@@ -8028,3 +8028,12 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Fuat'ın isteği:** "#NoDataNoAds bu akımın adı olsun", "GitHub da bir yeni repo yapıp yayınlayalım ve PDF olarakda bir manifesto gibi", "repo tüm dillerde olmalı", "Sadece oyunlarda değil tüm uygulamalar ve hizmetler içinde bu çağrıyı yapıyorum", bütün yapay zekâlara ayrı ayrı teşekkür.
 - https://github.com/fuatsevinc/no-data-no-ads : makale ve manifesto PDF'i on dilde. Teşekkür bölümünde Claude, ChatGPT ve MediaPipe var. Çevirileri Claude yaptı, anadili konuşan okumadı.
 - **Rapor:** Çocukların ve herkesin verisini koruyan, reklamsız uygulamalar çağrısı #NoDataNoAds on dilde GitHub'da yayınlandı.
+
+### 2026-12-31 | Claude (site) | HUP-379 | Canlı dala alındı (47b4b71) | Robot tasarımı ve seviyeli kostümler | PR 605
+
+- Fuat kartta "Yayınla" dedi. PR 607'nin üstünde yeniden denendi: 290 test ve derleme geçti; oyun kuralları (1633) bir önceki canlı sürümle birlikte geçti. Tasarım ekranı 390x844 ve 667x375 ekranda, Kaleci ve Robot Konvoyu tasarlanan robotla denendi. GitHub testi yeşil. Gerçek telefonda ve gerçek elle denenmedi.
+- Tasarım ve resimleri yalnızca cihazda durur, kart silinince gider. Kostümler oyun puanıyla alınır, gerçek para yoktur.
+- **Küçük bulgu:** 667x375 ekranda "Süper kahraman" yazısı kart içinde "kahrama-n" diye bölünüyor.
+- **Yeni oyunlar:** oyuncunun robotu için `new Maskot()`, rakip ve yardımcı robotlar için `new Maskot('')`; oyunun kendi şapkası ya da sırt eşyası varsa önce `bare('bas')` / `bare('sirt')`.
+- PR 607 (HUP-380, Google bölümleri) de Fuat'ın onayıyla girdi (f1d26bb); kaydını kendi konuşması yazar.
+- **Rapor:** Oyuncular artık kendi robotunu tasarlayıp oyunlarda kazandığı puanla kostüm alabiliyor.
