@@ -136,6 +136,7 @@ import '../engine/shield.js';
 import '../engine/bike.js';
 import '../engine/sprinkler.js';
 import '../engine/halo.js';
+import '../engine/voxel.js';
 import '../engine/brick.js';
 import '../engine/sling.js';
 import '../engine/balloons.js';
@@ -170,6 +171,7 @@ const CONTENT = {
   dodge: { slug: 'zipla-ve-egil', category: 'beden', color: '#0c94a6' },
   fight: { slug: 'yumruk-ve-tekme', category: 'beden', color: '#2a1f4a' },
   pose: { slug: 'poz-ver', category: 'beden', color: '#b14bff' },
+  voxel: { slug: 'blok-dunyasi', category: 'hizli', color: '#3f9a3a' },
   halo: { slug: 'isik-cemberi', category: 'hizli', color: '#2b4a9c' },
   sprinkler: { slug: 'kule-bekcisi', category: 'zihin', color: '#1f8fc4' },
   bike: { slug: 'vadide-bisiklet', category: 'hizli', color: '#4d7f8f' },
