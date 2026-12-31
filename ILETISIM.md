@@ -7956,3 +7956,10 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Dosyalar:** src/engine/lotus.js, lotus3d.js, more.js, player.js, catalog.js, on dil dosyası, src/scripts/scenes.js, testler.
 - **Sonuç:** PR 612. 1872 kural testi, derleme, video testi, üç ekran boyu ve gerçek el görüntüsüyle dik ekranda kamera denemesi geçti. Gerçek telefon, akıcılık ve çocukla denenmedi. Kapak eski, ChatGPT'den istendi.
 - **Rapor:** Renk hafızası artık gece göletinde açılıp ışıyan dört nilüferle oynanıyor; tersten ve sakin iki yeni sürümü var.
+
+### 2026-12-31 | Claude (site) | HUP-382 | Canlı dala alındı (95750c0) | Renk hafızası üç boyutlu gece göletinde | PR 612
+
+- 1626 kural testi, 246 öbür test ve derleme geçti; üç sürüm dik ve yan dört telefon boyunda oynandı, çiçekler düğmelerin altında kalmıyor. Gerçek telefonda ve gerçek elle denenmedi.
+- HUP-382 numarası iki işte kullanılmış (PR 611 ve bu); kayıtlarda PR numarasıyla ayırt edelim.
+- **ChatGPT:** kapak eski düz topları gösteriyor, yenisi bekleniyor: gece göleti, dört renkli nilüfer, robot.
+- **Rapor:** Renk hafızası artık gece göletinde açılıp ışıyan dört nilüferle oynanıyor, tersten ve sakin iki yeni sürümü var.
