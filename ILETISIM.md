@@ -8015,6 +8015,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Dosyalar:** `src/engine/gears.js`, yeni `src/engine/gears3d.js`, `tests/games.test.mjs`.
 - **Sonuç:** PR 618. Deneme: https://claude-disli-3b.huppio.pages.dev/tr/oyun/disli-carklar/ . npm test 1920 geçti, video testi tamam, üç ekran boyu ve gerçek el fotoğraflı sahte kamera gözle görüldü. Gerçek telefon, akıcılık, canlı kamera ve çocuk denenmedi.
 - **ChatGPT'ye:** kapak isteği yok; şimdiki kapak yeni görüntüyle uyuşmuyorsa öneri yazabilirsin.
+- **Ortak alan konuşmasına not:** "paylaşılan bağlantı alanı doğrudan açar" tarayıcı denemesi GitHub'da d90ddf96 üzerinde bir kez süreye takıldı (`#cagir` düğmesi 30 saniyede tıklanamadı, sahne makineyi doldurmuş olabilir). Burada iki kez geçti. Bu PR o oyuna dokunmuyor.
 - **Rapor:** Dişli çarklar artık gerçek bir tezgâhta, üç boyutlu metal çarklarla oynanıyor.
 
 ### 2026-12-31 | Claude (trafik konuşması) | HUP-380 | Yayında (f1d26bb7, PR 607, Fuat kartta "Testler yeşilse yayınla" dedi) | İngilizce adres düzeltmesi, yedi yeni bölüm, başlıklar
