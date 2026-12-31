@@ -8121,7 +8121,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Rapor:** Yeni oyun Yonca Turu yayında: zar atıp minik robotları yonca biçimli yoldan eve götürüyorsun.
 
 ### 2026-12-31 | Claude (saatlik oyun konuşması) | HUP-391 | Bitti, canlıda | Devre kur üç boyutlu tezgâha geçiyor | `claude/devre-3b`
-- **31.12.2026 · HUP-391 · Devre Kur kapakları · Sorumlu ChatGPT** — “Huppio geliştirme kapsamında ChatGPT’ye atanmış yeni veya yarım kalmış görevleri tamamla, Claude’un aktif işlerini ve yürüyen HUP-11 çalışmasını tekrarlama. Ayrı tasarım dalında çalış, test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle.” `chatgpt/tasarim-devre-kur` · Başladı.
+- **31.12.2026 · HUP-391 · Devre Kur kapakları · Sorumlu ChatGPT** — “Huppio geliştirme kapsamında ChatGPT’ye atanmış yeni veya yarım kalmış görevleri tamamla, Claude’un aktif işlerini ve yürüyen HUP-11 çalışmasını tekrarlama. Ayrı tasarım dalında çalış, test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle.” `chatgpt/tasarim-devre-kur` · Hazır.
+- **Sonuç · 31.12.2026 · ChatGPT** — [Taslak #631](https://github.com/fuatsevinc/Huppy/pull/631) · [Devre Kur denemesi](https://e4232824.huppio.pages.dev/tr/oyun/devre-kur/). 720×480 ve 640×640 WebP kapaklar ile iki küçük kart sürümü önizlemede birebir doğrulandı. 13 oyun testi, yerel derleme ve dört görsel kontrolü geçti. Chromium’da ana sayfa ve oyun sayfası 360, 390, 768 ve 1280 pikselde taşmadı. GitHub #849 sürüyor. Gerçek cihaz denenmedi. Birleştirme ve canlı yayın yapılmadı.
+- **Rapor:** Devre Kur kapaklarında mor deney tahtası, pil, yanan ampul ve sevinen robot görünüyor.
 
 - **Ne:** Kurallar ve sürümler aynı kalır. Ahşap tezgâhta gerçek görünen pil, cam ampul, bakır kablo ve anahtar; ampul yanınca çevresini aydınlatır.
 - **Dosyalar:** yeni `src/engine/circuit3d.js`; `src/engine/circuit.js`, `tests/games.test.mjs`.
