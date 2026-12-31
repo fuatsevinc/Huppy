@@ -94,11 +94,12 @@ const jobs = {
   async 'ekran kartı görüntüyü kapatınca oyun düz çizimle sürer, üç boyut geri gelir'() {
     const p = await open('/tr/', { width: 390, height: 844 }); await p.addInitScript(() => { const get = HTMLCanvasElement.prototype.getContext; window.kartlar = new Set(); HTMLCanvasElement.prototype.getContext = function (...a) { const x = get.apply(this, a); if (x && /webgl/.test(a[0])) window.kartlar.add(x); return x; }; });
     await p.goto(URL_ + '/tr/oyun/robot-konvoyu/'); await p.click('#go2'); await p.click('#modes [data-v=klasik]'); await p.waitForFunction(() => window.kartlar.size === 1 && document.getElementById('wait').hidden, null, { timeout: 60000 }); await p.waitForTimeout(1500);
-    // Kar mavimsidir, düz çizimin zemini yeşildir.
-    const snow = () => p.evaluate(() => { const c = document.getElementById('out'), d = c.getContext('2d').getImageData(c.width * .2 | 0, c.height * .6 | 0, 40, 40).data; let b = 0, g = 0; for (let i = 0; i < d.length; i += 4) { b += d[i + 2]; g += d[i + 1]; } return b > g; });
+    // Kar açık ve mavimsidir; düz çizimin zemini geri sayarken koyu mor, oyunda yeşildir.
+    const snow = () => p.evaluate(() => { const c = document.getElementById('out'), d = c.getContext('2d').getImageData(c.width * .2 | 0, c.height * .6 | 0, 40, 40).data; let r = 0, g = 0, b = 0; for (let i = 0; i < d.length; i += 4) { r += d[i]; g += d[i + 1]; b += d[i + 2]; } return b > g && r / (d.length / 4) > 130; });
+    for (let i = 0; i < 60 && !await snow(); i++) await p.waitForTimeout(500);
     assert.equal(await snow(), true);
     // Düz çizim kısa sürer; kaçmasın diye sayfa her karede kendisi bakar.
-    await p.evaluate(() => { window.duz = false; const look = () => { const c = document.getElementById('out'), d = c.getContext('2d').getImageData(c.width * .2 | 0, c.height * .6 | 0, 1, 1).data; if (d[2] < d[1]) window.duz = true; requestAnimationFrame(look); }; look(); for (const g of window.kartlar) g.getExtension('WEBGL_lose_context').loseContext(); });
+    await p.evaluate(() => { window.duz = false; const look = () => { const c = document.getElementById('out'), d = c.getContext('2d').getImageData(c.width * .2 | 0, c.height * .6 | 0, 1, 1).data; if (d[2] < d[1] || d[0] < 130) window.duz = true; requestAnimationFrame(look); }; look(); for (const g of window.kartlar) g.getExtension('WEBGL_lose_context').loseContext(); });
     await p.waitForFunction(() => window.duz, null, { timeout: 60000 }); await p.waitForFunction(() => window.kartlar.size === 2, null, { timeout: 60000 }); for (let i = 0; i < 40 && !await snow(); i++) await p.waitForTimeout(500); assert.equal(await snow(), true); await p.context().close();
   },
   async 'çoklu oyun düğmesi yarışa sokar, yarış bitince sıra ve yeni yarış gelir'() {
