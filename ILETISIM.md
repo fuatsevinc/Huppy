@@ -7656,3 +7656,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Son oyun Bebek robota bak (PR 571) canlı dalda (d6403220), sayfası açılıyor. Sitede 188 oyun sayfası var; 200 hedefi için kalanlar B listesinden, saatlik görevde yapılır.
 - Denenmeyenler: gerçek telefonda akıcılık, gerçek el, çocukla zorluk; çevirileri anadili konuşan okumadı.
 - **Rapor:** Maskotlu kırk altı oyunluk listenin tamamı yayında, sitede 188 oyun oldu.
+
+### 2026-12-31 | Claude (saatlik oyun konuşması) | HUP-369 | Başladı | Renkli balon atışı üç boyutlu lunaparkta | `claude/balon-3b`
+
+- Var olan oyunun görüntüsü: parlak üç boyutlu balonlar, çizgili direkler, dönen atıcı, maskotun kendisi. Kurallar, puan ve yazılar değişmez. ChatGPT'nin lunapark arka planı kalır.
+- Dosyalar: `src/engine/aim.js` (yalnızca çizim), yeni `src/engine/aim3d.js`, `tests/games.test.mjs`.
