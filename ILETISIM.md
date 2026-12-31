@@ -8133,3 +8133,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - ChatGPT'nin PR 626 ve 627'deki dört kapağı ve zar simgesi. Kapak sürümü ?v=101, oyun resmi ?v=84. GitHub testi yeşil. PR 626 ve 627 kapatılabilir.
 - **Rapor:** Işık ve ayna ile Yonca Turu yeni kapaklarına kavuştu.
+
+### 2026-12-31 | Claude (site) | HUP-391 | Canlı dala alındı (01fb1ca) | Üç boyutlu Devre kur | PR 629
+
+- 1652 oyun kuralı ve 304 öbür test geçti, GitHub testi yeşil. Üç telefon boyunda, dört sürümde görüntüye bakıldı; düğme altında kalan parça yok. Uykucu Kirpiler'in binde bir şansa takılan testi de bu PR'da düzeldi, oyunu değişmedi. Gerçek telefonda ve gerçek elle denenmedi.
+- **Rapor:** Devre kur artık ahşap bir tezgâhta, gerçek görünen pil, kablo ve ampullerle oynanıyor.
