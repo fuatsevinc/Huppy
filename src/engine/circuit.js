@@ -10,7 +10,7 @@ import { hush, speak } from './speak.js';
 const TAU = Math.PI * 2, INK = '#1c1430', clamp = (v, a, b) => Math.min(b, Math.max(a, v)), pickOne = a => a[Math.random() * a.length | 0];
 const mixed = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const ART = ['robot-merhaba', 'robot-sevinc', 'robot-uzgun', 'robot-dusun', 'robot-uyku', 'robot-tamam'], STARS = [8, 14, 19];
-GAMES.push({ id: 'circuit', icon: 'devre', art: ART, front: true, modes: ['kolay', 'orta', 'zor', 'usta', 'tahmin'].map(id => ({ id, stars: STARS })) });
+GAMES.push({ id: 'circuit', icon: 'devre', art: ART, front: true, load: root => import('./circuit3d.js').then(m => m.open(root)), modes: ['kolay', 'orta', 'zor', 'usta', 'tahmin'].map(id => ({ id, stars: STARS })) });
 SPRITES.push('devre');
 const { stop } = Game.prototype;
 
@@ -30,7 +30,7 @@ export const next = (n, i, d) => { const r = (i / n | 0) + [-1, 0, 1, 0][d], c =
 const same = (t, rot) => { const a = ends(t), b = ENDS[t.k].map(e => (e + rot) % 4); return a.every(e => b.includes(e)); };
 
 // Akım: her kablo küçük, her lamba 1 birim dirençtir; pilin iç direnci vardır. Düğüm gerilimleri doğrusal denklemle bulunur.
-const WIRE = .005, INNER = .1, SHORT = 3, LIT = .1;
+const WIRE = .005, INNER = .1, SHORT = 3; export const LIT = .1;
 export function flow(n, tiles) {
   const at = [], links = []; let N = 0; const node = (i, e) => at[i][ends(tiles[i]).indexOf(e)];
   tiles.forEach((t, i) => { if (!t) return; const e = ENDS[t.k]; if (turns(t)) { const id = N++; at[i] = e.map(() => id); } else at[i] = e.map(() => N++); });
@@ -183,14 +183,20 @@ Object.assign(Game.prototype, {
       x.fillStyle = on ? `rgb(255,${225 + b * 20 | 0},${150 - b * 60 | 0})` : '#e9e6f7'; x.strokeStyle = INK; x.lineWidth = s * .035; x.beginPath(); x.arc(0, -s * .06, r, 0, TAU); x.fill(); x.stroke(); x.strokeStyle = on ? '#ff8a14' : '#8a83a8'; x.lineWidth = s * .03; x.lineCap = x.lineJoin = 'round'; x.beginPath(); [[-.38, .55], [-.38, -.05], [-.13, .2], [0, -.12], [.13, .2], [.38, -.05], [.38, .55]].forEach(([a, y], k) => x[k ? 'lineTo' : 'moveTo'](a * r, y * r - s * .06)); x.stroke(); x.fillStyle = '#ffffffb0'; x.beginPath(); x.ellipse(-r * .42, -r * .7, r * .2, r * .32, .6, 0, TAU); x.fill();
     }
   },
+  // Üç boyutlu tezgâh: aynı ölçülerle çizilir, yazılar ve düğmeler üstüne gelir.
+  circuitScene(x, scene, f, off) {
+    const Q = this.circuit_, { U, W, H } = this, P = this.circuitPlace(), { S } = P, G = P.guide, h = P.tools.hint, now = performance.now(), dt = Math.min(.1, (now - (this.circuitLast || now)) / 1000); this.circuitLast = now;
+    const avoid = [{ x: P.x + S / 2, y: P.y + S / 2, w: S * 1.1, h: S * 1.1 }, P.text, { x: G.x, y: G.y, w: G.s, h: G.s * 1.05 }, { ...P.chips, w: U * .6, h: U * .08 }, { x: W * .11, y: U * .12, w: W * .22, h: U * .24 }, { x: W * (H > W ? .72 : .89), y: U * .12, w: W * (H > W ? .56 : .24), h: U * (H > W ? .26 : .22) }, { x: W, y: H, w: U * .36, h: U * .36 }, ...(P.cards || []), ...(h ? [{ ...h, w: P.r * 2.4, h: P.r * 2.4 }] : [])];
+    x.drawImage(scene.render({ Q, f, P: { ...P, s: S / P.n, robot: { x: G.x, y: G.y + G.s * (P.tall ? .08 : .03), z: G.s * (P.tall ? .86 : .94) }, avoid }, W, H, t: this.clock, dt, cam: !this.touch, joy: Q.ask ? !off && Q.ok : !!Q.won, sad: Q.ask ? !off && !Q.ok : f.short, tip: Q.ask ? off : Q.idle > 14 }), 0, 0, W, H);
+  },
   circuitDraw(x) {
     const Q = this.circuit_; if (!Q || this.over) return; const { U, W, H } = this, P = this.circuitPlace(), { S, n } = P, s = S / n, t = this.clock, m = S * .022, main = x;
     // Kamerada pano yarı saydamdır; kablolar ve lambalar dolu çizilir.
-    const off = Q.ask && Q.said === null, f0 = off ? Q.dark ||= DARK(Q.tiles) : Q.f, see = this.touch ? 1 : .6; x.save(); if (see < 1) { const c = this.sheet ||= document.createElement('canvas'); if (c.width !== W || c.height !== H) { c.width = W; c.height = H; } x = c.getContext('2d'); x.clearRect(0, 0, W, H); }
+    const off = Q.ask && Q.said === null, f0 = off ? Q.dark ||= DARK(Q.tiles) : Q.f, see = this.touch ? 1 : .6, scene = this.view?.scene?.lab ? this.view.scene : null; x.save(); if (scene) this.circuitScene(x, scene, f0, off); else { if (see < 1) { const c = this.sheet ||= document.createElement('canvas'); if (c.width !== W || c.height !== H) { c.width = W; c.height = H; } x = c.getContext('2d'); x.clearRect(0, 0, W, H); }
     x.fillStyle = INK; x.beginPath(); x.roundRect(P.x - m, P.y - m, S + m * 2, S + m * 2, S * .05); x.fill();
     for (let i = 0; i < n * n; i++) { const a = this.circuitAt(i), T = Q.tiles[i], can = turns(T) || T?.k === 'sw', f = clamp(Q.t * 4 - (i % n + (i / n | 0)) / n, 0, 1), k = s * .94 * f; if (!f) continue; x.fillStyle = !T ? '#2b2150' : can ? Q.won ? '#d8f7df' : '#f3f0ff' : '#cfc6f2'; x.beginPath(); x.roundRect(a.x - k / 2, a.y - k / 2, k, k, s * .13); x.fill(); }
     if (see < 1) { x = main; x.globalAlpha = see; x.drawImage(this.sheet, 0, 0); x.globalAlpha = 1; }
-    if (Q.t > .35) { for (const lamps of [false, true]) Q.tiles.forEach((T, i) => { if (!T || (T.k === 'lamp') !== lamps) return; if (T.k === 'sw') { const to = T.on ? 0 : .7; T.lever = (T.lever ?? to) + (to - (T.lever ?? to)) * .25; } const a = this.circuitAt(i); x.save(); x.translate(a.x, a.y); this.circuitTile(x, T, i, s, f0, t); x.restore(); }); }
+    if (Q.t > .35) { for (const lamps of [false, true]) Q.tiles.forEach((T, i) => { if (!T || (T.k === 'lamp') !== lamps) return; if (T.k === 'sw') { const to = T.on ? 0 : .7; T.lever = (T.lever ?? to) + (to - (T.lever ?? to)) * .25; } const a = this.circuitAt(i); x.save(); x.translate(a.x, a.y); this.circuitTile(x, T, i, s, f0, t); x.restore(); }); } }
     // Kameradaki işaretin altındaki parça, sorudaki ampul ve cevaptan sonra yolu kesen yer çerçevelenir.
     const frame = (i, c, z) => { const a = this.circuitAt(i); z *= s; for (const [k, w] of [['#fff', .1], [c, .055]]) { x.strokeStyle = k; x.lineWidth = s * w; x.beginPath(); x.roundRect(a.x - z, a.y - z, z * 2, z * 2, s * .13); x.stroke(); } };
     if (Q.ask) { if (!off && Q.ask.at >= 0) frame(Q.ask.at, '#e5203a', .46); frame(Q.ask.mark, '#ffb81c', .46 + .03 * Math.sin(t * 6)); } else if (!this.touch && typeof Q.on === 'number' && !Q.won) frame(Q.on, '#7a5cff', .45);
@@ -198,7 +204,7 @@ Object.assign(Game.prototype, {
     // Kısa devrede pilin üstünde şimşek çakar.
     if (f0.short) { const a = this.circuitAt(Q.tiles.findIndex(T => T?.k === 'bat')), q = s * (.34 + .04 * Math.sin(t * 18)); x.save(); x.translate(a.x, a.y); x.fillStyle = '#ff3d2e'; x.strokeStyle = '#fff'; x.lineWidth = s * .05; x.lineJoin = 'round'; x.beginPath(); [[.15, -1], [-.6, .15], [-.08, .15], [-.2, 1], [.6, -.2], [.08, -.2]].forEach(([u, v], k) => x[k ? 'lineTo' : 'moveTo'](u * q, v * q)); x.closePath(); x.stroke(); x.fill(); x.restore(); }
     const total = Q.ask ? GUESSES : BOARDS; for (let i = 0; i < total; i++) { const X = P.chips.x + (i - (total - 1) / 2) * U * (Q.ask ? .048 : .062), on = i < Q.k || i === Q.k && (Q.won || Q.said !== null); x.fillStyle = on ? '#ffd84d' : i === Q.k ? '#fff' : '#ffffff60'; x.strokeStyle = INK; x.lineWidth = U * .006; x.beginPath(); x.arc(X, P.chips.y, U * .02, 0, TAU); x.fill(); x.stroke(); }
-    const G = P.guide, mood = Q.ask ? off ? 'robot-dusun' : Q.ok ? 'robot-sevinc' : 'robot-uzgun' : Q.won ? 'robot-sevinc' : Q.f.short ? 'robot-uzgun' : Q.idle > 14 ? 'robot-uyku' : Q.t < 1.8 ? 'robot-merhaba' : Object.values(Q.f.lamps).some(v => v > LIT) ? 'robot-tamam' : 'robot-dusun'; this.roomsBot(x, mood, G.x, G.y, G.s, { t, seed: 1, tilt: Q.shock > .3 ? Math.sin(t * 40) * .08 : 0, jump: Q.won ? Math.abs(Math.sin(t * 8)) * .1 : 0 });
+    const G = P.guide, mood = Q.ask ? off ? 'robot-dusun' : Q.ok ? 'robot-sevinc' : 'robot-uzgun' : Q.won ? 'robot-sevinc' : Q.f.short ? 'robot-uzgun' : Q.idle > 14 ? 'robot-uyku' : Q.t < 1.8 ? 'robot-merhaba' : Object.values(Q.f.lamps).some(v => v > LIT) ? 'robot-tamam' : 'robot-dusun'; if (!scene) this.roomsBot(x, mood, G.x, G.y, G.s, { t, seed: 1, tilt: Q.shock > .3 ? Math.sin(t * 40) * .08 : 0, jump: Q.won ? Math.abs(Math.sin(t * 8)) * .1 : 0 });
     if (Q.ask) P.cards.forEach((c, i) => {
       const right = !off && (i === 0) === Q.ask.answer, bad = !off && Q.said === i && !right, z = Math.min(c.h * .62, c.w * .42), tall = c.h > c.w * .6, label = T.circuitSay[SAY[i ? 'no' : 'yes']]; x.save(); x.globalAlpha = off || right || bad ? 1 : .55; x.fillStyle = right ? '#d9f8d0' : bad ? '#ffd0d0' : '#fff'; x.strokeStyle = right ? '#2fae58' : bad ? '#e5203a' : INK; x.lineWidth = U * (right || bad ? .011 : .007); x.beginPath(); x.roundRect(c.x - c.w / 2, c.y - c.h / 2, c.w, c.h, c.h * .16); x.fill(); x.stroke();
       const F = wrapText(x, label, tall ? c.w * .9 : c.w - z * 1.5, tall ? c.h * .3 : c.h * .7, U * .05); x.save(); x.translate(tall ? c.x : c.x - c.w / 2 + z * .85, tall ? c.y - c.h * .14 : c.y); this.circuitTile(x, { k: 'lamp', rot: 0, a: 0, bare: true }, 0, z * 1.35, { lamps: i ? {} : { 0: .7 }, out: [[0, 0, 0, 0]], side: [[0, 0]] }, t); x.restore();

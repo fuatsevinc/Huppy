@@ -1404,6 +1404,16 @@ test('devre: kamerada yakın el panonun en altına yetişir, uzak elde işaret p
   const g = new Game('circuit', 1280, 720, null, { mode: 'kolay' }), one = (id, x, y, more = {}) => ({ id, hs: 60, l: Array.from({ length: 21 }, (_, i) => ({ x, y: i ? y : y + 40 })), ...more }), go = (n, ...hs) => { for (let i = 0; i < n; i++) g.update(1 / 60, hs); }; g.wait = 0; go(60, one(1, 30, 80)); const Q = g.circuit_, i = Q.tiles.findIndex(t => t && 'ILT'.includes(t.k)), p = g.circuitAt(i), rot = Q.tiles[i].rot; assert.ok(Math.abs(g.circuitPen(one(1, p.x, p.y)).y - p.y) < 1);
   go(60, one(1, p.x, p.y, { lost: true })); assert.equal(Q.tiles[i].rot, rot); go(35, one(2, 30, 80), one(1, p.x, p.y)); assert.equal(Q.tiles[i].rot, rot + 1 & 3, 'boşta duran ilk el engellemez');
 });
+test('devre: üç boyutlu tezgâh aynı ölçülerle çizilir, açılmazsa düz pano çizilir', () => {
+  const old = globalThis.document, ctx = () => new Proxy({}, { get: (o, k) => k in o ? o[k] : k === 'measureText' ? t => ({ width: t.length * 9 }) : /Gradient$/.test(k) ? () => ({ addColorStop() {} }) : () => {}, set: (o, k, v) => (o[k] = v, true) }); globalThis.document = { createElement: () => ({ getContext: ctx, width: 0, height: 0 }) };
+  try {
+    for (const [mode, touch] of [['orta', true], ['orta', false], ['tahmin', true]]) {
+      const g = new Game('circuit', 1280, 720, null, { touch, mode }); g.wait = 0; for (let i = 0; i < 40; i++) g.update(1 / 60, touch ? [] : [{ id: 1, hs: 60, l: Array.from({ length: 21 }, () => ({ x: 20, y: 700 })) }]); let flat = 0, got; const { circuitTile } = g; g.circuitTile = (...a) => { flat++; return circuitTile.apply(g, a); }; g.roomsBot = () => {}; g.circuitDraw(ctx()); assert.ok(flat > 5); flat = 0;
+      g.view = { scene: { lab: true, render: a => (got = a, {}) } }; g.circuitDraw(ctx()); const P = g.circuitPlace(), Q = g.circuit_; assert.equal(flat, mode === 'tahmin' ? 2 : 0, 'yalnızca cevap kartlarındaki ampuller düz çizilir'); assert.ok(Math.abs(got.P.s * Q.n - P.S) < 1e-6); assert.equal(got.cam, !touch); assert.ok(!got.joy && !got.sad); assert.ok(got.P.avoid.every(b => [b.x, b.y, b.w, b.h].every(Number.isFinite)));
+      if (mode === 'tahmin') { assert.deepEqual(Object.keys(got.f.lamps), [], 'cevaptan önce ampul yanmaz'); g.circuitGuess(Q.ask.answer ? 1 : 0); g.circuitDraw(ctx()); assert.ok(got.sad && !got.joy); assert.equal(got.f, Q.f); }
+    }
+  } finally { globalThis.document = old; }
+});
 test('devre: pano, yazı, düğme ve kartlar ekrana sığar, birbirine ve telefonun düğmelerine binmez', () => {
   const { innerWidth, innerHeight } = globalThis;
   try {
@@ -6914,7 +6924,8 @@ test('uykucu kirpiler: parmakla, klavyeyle ve kamerada bütün bahçeler biter',
   }
 });
 test('uykucu kirpiler: uyanan kirpi can götürür, canlar bitince oyun biter, işaretli yığın tırmıklanmaz', () => {
-  const g = hogSet('usta'), t = new Touch(), run = (n = 1) => { for (let i = 0; i < n; i++) g.update(1 / 60, t.hands(g, 1 / 60)); }; g.hogsTap(14); const Q = g.hogs_, H = [...Q.hogs], p = g.hogsCell(H[0]);
+  // Binde bir bahçe ilk dokunuşla bütünüyle açılır; o bahçede işaretlenecek yığın kalmaz, yenisi kurulur.
+  let g; do { g = hogSet('usta'); g.hogsTap(14); } while (g.hogs_.phase !== 'oyna'); const t = new Touch(), run = (n = 1) => { for (let i = 0; i < n; i++) g.update(1 / 60, t.hands(g, 1 / 60)); }, Q = g.hogs_, H = [...Q.hogs], p = g.hogsCell(H[0]);
   t.press(1, p.x, p.y); run(40); assert.ok(Q.signs.has(H[0]), 'basılı tutunca işaret'); t.release(1); run(2); assert.ok(Q.signs.has(H[0]), 'bırakınca işaret kalır'); g.hogsTap(H[0]); assert.equal(g.lives, 3); t.key('m', true, g); t.key('m', false, g); run(2); assert.ok(Q.signs.size, 'M tuşu');
   g.hogsKey('isaret'); g.hogsTap(H[0]); assert.ok(!Q.signs.has(H[0])); g.hogsKey('isaret'); for (const i of H.slice(0, 3)) { Q.signs.delete(i); g.hogsTap(i); } assert.equal(g.lives, 0); run(240); assert.ok(g.over);
 });
@@ -7473,6 +7484,44 @@ test('pınardan bahçeye: bahçe ve düğme her ekranda sığar, sayfa düğmele
 test('pınardan bahçeye: ipuçlarını izleyen oyun üç bahçeyle biter, az çeviren tam puan alır, ekran dönünce bahçe aynı kalır', () => {
   const doc = globalThis.document; try { const pen = new Proxy({}, { get: (o, k) => k in o ? o[k] : k === 'measureText' ? () => ({ width: 10 }) : () => ({ addColorStop() {} }), set: (o, k, v) => { o[k] = v; return true; } }); globalThis.document = { createElement: () => ({ getContext: () => pen }) };
     ['kolay', 'orta', 'zor'].forEach((mode, s) => seeded((s + 3) * 7919, () => { let g = new Game('rill', 1280, 720, null, { touch: true, mode }), n = 0; g.wait = 0; while (!g.over && n++ < 6000) { const Q = g.rill_; if (Q?.phase === 'oyna' && n % 3 === 0) { const i = Rill.clue(Q); if (i >= 0) g.rillTurn(i); } if (n === 12) { const at = JSON.stringify(g.rill_.tiles); g = g.turned(640, 1385, { mode }); g.wait = 0; assert.equal(JSON.stringify(g.rill_.tiles), at); } g.update(1 / 30, []); if (n % 10 === 0) g.rillDraw(pen); } assert.ok(g.over, mode); assert.equal(g.score, Rill.most(mode)); assert.ok(g.stars.at(-1) < Rill.most(mode)); }));
+  } finally { globalThis.document = doc; }
+});
+
+// --- Yonca Turu ---
+const Clover = await import('../src/engine/clover-rules.js'); const { GOAL: C_GOAL, CATCH: C_CATCH, FIRST: C_FIRST } = await import('../src/engine/clover.js');
+const cloverSet = (mode = 'kolay', { W = 1280, H = 720, touch = true, seed = 7 } = {}) => { const g = new Game('clover', W, H, null, { touch, mode }); g.wait = 0; let r = seed * 7919 % 2147483647; g.cloverDeal(() => (r = r * 48271 % 2147483647) / 2147483647); return g; };
+const cloverRun = (g, s, p) => { for (let i = 0; i < s * 60; i++) g.update(1 / 60, p ? [posyTip(p)] : []); }, cloverUntil = (g, f, p) => { for (let i = 0; i < 3000 && !f(g.clover_); i++) g.update(1 / 60, p ? [posyTip(p)] : []); assert.ok(f(g.clover_)); }, cloverTap = (g, p) => { g.update(1 / 60, [posyTip(p)]); g.update(1 / 60, []); };
+test('yonca turu: yol kapalıdır, taşlar eşit aralıklıdır, herkes kendi evine 31 taş sonra varır', () => {
+  const S = Clover.STONES; assert.equal(S.length, 32); S.forEach((p, i) => { const q = S[(i + 1) % 32], d = Math.hypot(p.x - q.x, p.y - q.y); assert.ok(d > .21 && d < .27, i + ' ' + d); for (let j = 0; j < i; j++) assert.ok(Math.hypot(p.x - S[j].x, p.y - S[j].y) > .21, i + ',' + j); });
+  const L = Clover.RACES.orta; L.seats.forEach((seat, w) => { const from = Clover.stone(L, w, 0), last = S[Clover.stone(L, w, 31)], b = Clover.berth(seat, 1, 2); assert.ok(Clover.safe(from)); assert.equal((from + 31) % 32, Clover.stone(L, w, 31)); assert.ok(Math.hypot(last.x - b.x, last.y - b.y) < .3, 'ev yolu son taşın yanında'); });
+  for (const { seats, men } of Object.values(Clover.RACES)) { const all = seats.flatMap(s => Array.from({ length: men }, (_, i) => [Clover.nest(s, i, men), Clover.berth(s, i, men)]).flat()).concat(S); all.forEach((p, i) => all.slice(0, i).forEach(q => assert.ok(Math.hypot(p.x - q.x, p.y - q.y) > .13))); }
+});
+test('yonca turu: çıkış, üçüncü deneme, yakalama, güvenli taş ve fazla gelen zar', () => {
+  const S = Clover.start(Clover.RACES.orta); assert.deepEqual(Clover.moves(S, 3), [{ i: 0, from: 0, to: 3 }]); assert.equal(Clover.moves(S, 6).length, 2); S.at[0] = [-1, -1]; for (const n of [0, 1]) { S.turn = 0; assert.equal(Clover.moves(S, 3).length, 0, 'deneme ' + n); assert.equal(Clover.next(S, 3, false), false); } S.turn = 0; assert.equal(Clover.moves(S, 3).length, 2, 'üçüncü deneme kesin çıkar'); Clover.play(S, { i: 0, from: -1, to: 0 }); assert.equal(S.tries[0], 0);
+  S.at = [[8, -1], [2, -1], [-1, -1], [-1, -1]]; S.turn = 0; assert.equal(Clover.stone(S.L, 0, 10), Clover.stone(S.L, 1, 2)); assert.deepEqual(Clover.play(S, { i: 0, from: 8, to: 10 }), [{ who: 1, i: 0, from: 2 }]); assert.equal(S.at[1][0], -1); S.at = [[4, -1], [0, -1], [-1, -1], [-1, -1]]; assert.deepEqual(Clover.prey(S, 0, 8), [], 'çıkış taşında kimse yakalanmaz');
+  S.at[0] = [30, 32]; assert.deepEqual(Clover.moves(S, 6), [{ i: 0, from: 30, to: 32 }]); Clover.play(S, { i: 0, from: 30, to: 32 }); assert.ok(Clover.done(S, 0)); const K = Clover.start(Clover.RACES.kolay); assert.equal(Clover.moves(K, 1).length, 2); K.at = [[4, -1], [20, -1]]; assert.deepEqual(Clover.prey(K, 0, 20 - 16 + 32), []); K.turn = 0; assert.equal(Clover.next(K, 6, true), true); assert.equal(Clover.next(K, 6, true), true); assert.equal(Clover.next(K, 6, true), false, 'üst üste en çok iki kez daha');
+});
+test('yonca turu: dokunuş zarı atar, tek seçenekte robot kendi gider, iki seçenekte seçilir; ev 10, yakalama 3 puan', () => {
+  for (const [W, H] of [[1280, 720], [640, 1385]]) {
+    const g = cloverSet('orta', { W, H }), Q = g.clover_; cloverTap(g, g.cloverPlace().die); assert.equal(Q.phase, 'don'); Q.die = 3; cloverUntil(g, q => q.S.turn === 1); assert.equal(Q.S.at[0][0], 3); cloverUntil(g, q => q.S.turn === 0 && q.phase === 'zar');
+    Q.S.at = [[8, 30], [-1, 2], [-1, -1], [-1, -1]]; g.cloverRoll(2); cloverUntil(g, q => q.phase === 'sec'); cloverRun(g, 1); assert.equal(Q.phase, 'sec', 'iki seçenek bekler'); assert.equal(g.cloverSpots().length, 2); const p = g.cloverSpots()[0]; cloverTap(g, p); cloverUntil(g, q => q.S.turn === 1); assert.equal(Q.S.at[0][0], 10); assert.equal(Q.S.at[1][1], -1); assert.equal(g.score, C_CATCH);
+    cloverUntil(g, q => q.S.turn === 0 && q.phase === 'zar'); Q.S.at[0] = [32, 30]; Q.home[0] = [0]; g.cloverRoll(5); cloverUntil(g, q => q.phase === 'son'); assert.equal(g.score, C_CATCH + C_GOAL + C_FIRST); assert.equal(Q.won, 0); cloverRun(g, 4); assert.ok(g.over);
+  }
+});
+test('yonca turu: kamerada bekleyen parmak atar ve seçer, klavye gezer, altı bir daha attırır', () => {
+  const g = cloverSet('kolay', { touch: false }), Q = g.clover_, die = g.cloverPlace().die; cloverRun(g, .4, die); assert.equal(Q.phase, 'zar'); cloverRun(g, .3, die); assert.equal(Q.phase, 'don'); Q.die = 6; cloverUntil(g, q => q.phase === 'sec'); const s = g.cloverSpots().find(s => s.i === 1); cloverRun(g, .8, s); cloverUntil(g, q => q.phase === 'zar'); assert.equal(Q.S.at[0][1], 0); assert.equal(Q.S.turn, 0, 'altı bir hak daha verir');
+  const k = cloverSet('kolay'), R = k.clover_, put = a => { k.cloverPad = [a]; k.update(1 / 60, []); }; put('sec'); assert.equal(R.phase, 'don'); R.die = 4; cloverUntil(k, q => q.phase === 'sec'); put([1, 0]); assert.equal(R.pad, 0); put([1, 0]); assert.equal(R.pad, 1); put([1, 0]); assert.equal(R.pad, 0); put('sec'); assert.equal(R.phase, 'git'); cloverUntil(k, q => q.S.turn === 1); assert.equal(R.S.at[0][0], 4);
+});
+test('yonca turu: tahta, zar ve yazı her ekranda sığar, sayfa düğmelerinin altına girmez, on dilde yazıları vardır', async () => {
+  const was = [globalThis.innerWidth, globalThis.innerHeight]; try { for (const [w, h] of [[390, 844], [360, 640], [844, 390], [667, 375], [1280, 720], [820, 1180], [1024, 768], [1920, 1080]]) for (const touch of [true, false]) {
+    globalThis.innerWidth = w; globalThis.innerHeight = h; const k = 1280 / Math.max(w, h), g = cloverSet('zor', { W: w * k, H: h * k, touch }), P = g.cloverPlace(), px = v => v / k, b = P.box, at = [w, h, touch].join(), right = px(b.x + b.w), low = px(b.y + b.h), top = px(b.y); assert.ok(b.x >= 0 && right <= w && top > 0 && low <= h, at); assert.ok(px(Math.min(b.w, b.h * 1.1)) > (h < 500 ? 230 : 300), at + ' tahta ' + px(b.w) + 'x' + px(b.h));
+    if (w > h) { assert.ok(right <= w - 300 || top >= 60, at); assert.ok(right <= w - 200 || top >= 112, at); if (!touch) assert.ok(low < h - 70, at + ' kayıt'); } else { assert.ok(top > 155, at); assert.ok(px(P.text.y) > 118, at); if (!touch) assert.ok(px(P.die.y + P.die.r) < h - 85, at + ' zar kayıtta'); } const d = P.die; assert.ok(d.x - d.r > 0 && d.y + d.r < g.H && px(d.r) > 24, at + ' zar'); assert.ok(d.x + d.r < b.x || d.y - d.r > b.y + b.h, at + ' zar tahtada'); assert.ok(d.x + d.r < g.W - 80 * k || d.y + d.r < g.H - 80 * k, at + ' kayıt düğmesi'); assert.equal(g.cloverAt(d, P), 'zar'); if (P.bot) assert.ok(P.bot.y - P.bot.k * .9 > (w > h ? d.y + d.r : b.y + b.h * .8), at + ' maskot');
+  } } finally { [globalThis.innerWidth, globalThis.innerHeight] = was; }
+  for (const l of ['tr', 'de', 'en', 'fr', 'es', 'it', 'nl', 'pt', 'vi', 'ja']) { const find = o => o?.cloverWords ? o : o && typeof o === 'object' ? Object.values(o).map(find).find(Boolean) : null, t = find({ ...(await import(`../src/i18n/diller/${l}.js`)) }); assert.equal(t.cloverWords.length, 15, l); }
+});
+test('yonca turu: her sürüm sonuna kadar oynanır, düz çizim hatasızdır, ekran dönünce oyun sürer, yarışı kazanan son yıldızı alır', () => {
+  const doc = globalThis.document; try { const pen = new Proxy({}, { get: (o, k) => k in o ? o[k] : k === 'measureText' ? () => ({ width: 10 }) : /Gradient$/.test(String(k)) ? () => ({ addColorStop() {} }) : (...a) => { for (const v of a) if (typeof v === 'number') assert.ok(Number.isFinite(v), String(k)); }, set: (o, k, v) => { o[k] = v; return true; } }); globalThis.document = { createElement: () => ({ getContext: () => pen }) };
+    for (const mode of Object.keys(Clover.RACES)) for (let seed = 1; seed < 5; seed++) { let g = cloverSet(mode, { seed }), n = 0; while (!g.over && n++ < 30000) { const Q = g.clover_; if (g.cloverMine()) { if (Q.phase === 'zar') g.cloverRoll(); else if (Q.phase === 'sec') g.cloverGo(Clover.best(Q.S, Q.M)); } if (n === 90) { const at = JSON.stringify(Q.S); g = g.turned(640, 1385, { mode }); g.wait = 0; assert.equal(JSON.stringify(g.clover_.S), at); } g.update(1 / 30, []); if (n % 9 === 0) g.cloverDraw(pen); } const Q = g.clover_; assert.ok(g.over, mode); assert.ok(Q.S.at[Q.won].every(p => p === 32)); if (mode === 'iki' || Q.won === 0) assert.ok(g.score >= Q.L.men * C_GOAL + C_FIRST && g.score >= g.stars.at(-1), mode); else assert.equal(g.score, Q.home[0].length * C_GOAL + Q.got * C_CATCH); }
   } finally { globalThis.document = doc; }
 });
 
