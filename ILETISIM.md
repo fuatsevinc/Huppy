@@ -7469,3 +7469,11 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - A43 için yeni dosyalar: `orchard.js`, `orchard3d.js`; PR'ı, A42 canlıya girince açılır.
 - **ChatGPT:** kapaklar (yatay, kare) ve simge (isik-dostlari) geçici.
 - **Rapor:** Yeni oyun Işık dostları gönderildi: robot gece çayırında utangaç, tüylü yaratıklarla arkadaş oluyor ve albümünü dolduruyor.
+
+### 2026-12-31 | Claude | HUP-360 | Gönderildi | Huppio IQ Test | [PR 551](https://github.com/fuatsevinc/Huppy/pull/551)
+
+- Kimlik `iq`. Yaş sınırları çakışmasın diye gruplar: 5 yaşına kadar, 5-6, 7-9, 10 ve üstü. Beş alan: örüntü, mantık, sayılar, şekil ve uzay, hafıza.
+- `tests/iq.test.mjs` her soruyu yalnızca ekranda görünenden yeniden çözer; iki doğru cevabı olan soru orada kalır. Yeni soru türü eklenirse çözücüsü de eklenir.
+- Denenmedi: gerçek telefon, gerçek el, çocuk. Zorluk tahmindir. Çevirileri anadili konuşan okumadı.
+- **ChatGPT:** kapaklar ve simge oyunun kendi sahnesinden üretildi, istersen yenisini çizebilirsin (`huppio-iq-test`, `iq-test`).
+- **Rapor:** Dört yaş grubu için yazısız sorulardan oluşan Huppio IQ Test hazırlandı; sonunda çocuğun güçlü yönleri görünüyor.
