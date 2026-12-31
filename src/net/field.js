@@ -75,7 +75,7 @@ export class Field {
     for (const p of live) if (p.state === 'yuru' && p.still <= DOZE) for (const f of this.meals(p, 2.5)) { this.food.delete(f.id); this.news.push({ del: f.id }); p.n++; p.got++; }
     while (this.food.size < FOOD) this.drop();
   }
-  crash(p) { p.state = 'carpti'; p.t = 0; p.v = 0; p.aim = null; const c = p.cars; this.scatter(c.slice(c.length >> 1), 99); p.n = p.n + 1 >> 1; p.falls = (p.falls || 0) + 1; p.trail = [{ x: p.x, y: p.y }]; }
+  crash(p) { p.state = 'carpti'; p.t = 0; p.v = 0; p.aim = null; const c = p.cars || cars(p); this.scatter(c.slice(c.length >> 1), 99); p.n = p.n + 1 >> 1; p.falls = (p.falls || 0) + 1; p.trail = [{ x: p.x, y: p.y }]; }
   around(p, r) { const out = [], g = this.grid; for (let i = (p.x - r) / CELL | 0; i <= ((p.x + r) / CELL | 0); i++) for (let j = (p.y - r) / CELL | 0; j <= ((p.y + r) / CELL | 0); j++) for (const c of g.get(i * 64 + j) || []) if (D(c, p) < r) out.push(c); return out; }
   meals(p, r) { const out = []; for (const f of this.food.values()) if (Math.abs(f.x - p.x) < r && D(f, p) < r) out.push(f); return out; }
   // Robotların aklı: yakındaki küçük robota gider, önüne konvoy çıkarsa döner. Bilerek kimsenin önünü kesmez.

@@ -65,7 +65,7 @@ export const TEXTS = {
     ikili: {
       name: 'İki kişilik', head: 'Aynı ekranda iki kişilik oyunlar', description: 'Arkadaşınla ya da ailenle aynı ekranda oyna: hava hokeyi, üçlü sıra, kart eşleştirme, çarpım yarışı. Ücretsiz, üyelik ve indirme yok.',
       intro: 'Tek ekran iki oyuncuya yeter. Kiminde yarışır, kiminde birlikte çözersiniz.',
-      qa: [['İki kişilik oyun nasıl açılır?', 'Oyunu başlatınca sürümler arasından iki kişilik olanı seçin. Bazı oyunlarda sırayla, bazılarında aynı anda oynarsınız.'], ['İnternetten başkalarıyla oynanır mı?', 'Hayır. İki oyuncu da aynı ekranın başındadır, yabancılarla eşleşme ve sohbet yoktur.']],
+      qa: [['İki kişilik oyun nasıl açılır?', 'Oyunu başlatınca sürümler arasından iki kişilik olanı seçin. Bazı oyunlarda sırayla, bazılarında aynı anda oynarsınız.'], ['İnternetten başkalarıyla oynanır mı?', 'Bu sayfadaki sürümlerde hayır: iki oyuncu da aynı ekranın başındadır, yabancılarla eşleşme yoktur. İnternetten birlikte oynanan sürümlerin adında “Online” yazar; onlarda da sohbet ve ad yoktur.']],
     },
   },
   de: {
@@ -113,7 +113,7 @@ export const TEXTS = {
     ikili: {
       name: 'Zu zweit', head: 'Spiele für zwei an einem Bildschirm', description: 'Spielt zu zweit an einem Bildschirm: Airhockey, Drei in einer Reihe, Paare finden, Einmaleins-Duell. Kostenlos, ohne Anmeldung und Download.',
       intro: 'Ein Bildschirm reicht für zwei. Mal tretet ihr gegeneinander an, mal löst ihr etwas gemeinsam.',
-      qa: [['Wie starten wir ein Spiel zu zweit?', 'Startet das Spiel und wählt die Variante für zwei. In manchen Spielen seid ihr abwechselnd dran, in anderen gleichzeitig.'], ['Spielt man mit Fremden im Internet?', 'Nein. Beide sitzen oder stehen vor demselben Bildschirm, es gibt keine Spielersuche und keinen Chat.']],
+      qa: [['Wie starten wir ein Spiel zu zweit?', 'Startet das Spiel und wählt die Variante für zwei. In manchen Spielen seid ihr abwechselnd dran, in anderen gleichzeitig.'], ['Spielt man mit Fremden im Internet?', 'In den Varianten auf dieser Seite nicht: Beide sitzen oder stehen vor demselben Bildschirm, es gibt keine Spielersuche. Varianten fürs Internet haben „Online“ im Namen; auch dort gibt es keinen Chat und keine Namen.']],
     },
   },
   en: {
@@ -161,7 +161,7 @@ export const TEXTS = {
     ikili: {
       name: 'Two players', head: 'Two player games on one screen', description: 'Play with a friend or your family on one screen: air hockey, three in a row, matching pairs, a times table duel. Free, no sign-up, no download.',
       intro: 'One screen is enough for two. In some games you compete, in others you solve things together.',
-      qa: [['How do we start a two player game?', 'Start the game and choose the version for two players. In some games you take turns, in others you both play at once.'], ['Do we play with strangers online?', 'No. Both players are at the same screen, and there is no matchmaking and no chat.']],
+      qa: [['How do we start a two player game?', 'Start the game and choose the version for two players. In some games you take turns, in others you both play at once.'], ['Do we play with strangers online?', 'Not in the versions on this page: both players are at the same screen and there is no matchmaking. Versions played over the internet have “Online” in their name, and those have no chat and no names either.']],
     },
   },
   fr: {
@@ -209,7 +209,7 @@ export const TEXTS = {
     ikili: {
       name: 'À deux', head: 'Jeux à deux sur le même écran', description: 'Jouez à deux sur un seul écran : air hockey, trois en ligne, paires, duel de tables de multiplication. Gratuit, sans inscription.',
       intro: 'Un seul écran suffit pour deux. Parfois vous vous affrontez, parfois vous cherchez ensemble.',
-      qa: [['Comment lancer une partie à deux ?', 'Démarrez le jeu et choisissez la version pour deux joueurs. Dans certains jeux vous jouez à tour de rôle, dans d’autres en même temps.'], ['Joue-t-on avec des inconnus en ligne ?', 'Non. Les deux joueurs sont devant le même écran, il n’y a ni recherche d’adversaire ni chat.']],
+      qa: [['Comment lancer une partie à deux ?', 'Démarrez le jeu et choisissez la version pour deux joueurs. Dans certains jeux vous jouez à tour de rôle, dans d’autres en même temps.'], ['Joue-t-on avec des inconnus en ligne ?', 'Pas dans les versions de cette page : les deux joueurs sont devant le même écran, sans recherche d’adversaire. Les versions jouées par internet portent la mention « En ligne » ; elles n’ont ni chat ni noms.']],
     },
   },
   es: {
@@ -257,7 +257,7 @@ export const TEXTS = {
     ikili: {
       name: 'Para dos', head: 'Juegos para dos en la misma pantalla', description: 'Jugad dos en una sola pantalla: hockey de aire, tres en línea, parejas, duelo de multiplicar. Gratis, sin registro ni descargas.',
       intro: 'Con una pantalla basta para dos. En unos juegos competís y en otros resolvéis juntos.',
-      qa: [['¿Cómo empezamos una partida para dos?', 'Iniciad el juego y elegid la versión para dos jugadores. En unos juegos vais por turnos y en otros jugáis a la vez.'], ['¿Se juega con desconocidos por internet?', 'No. Los dos jugadores están ante la misma pantalla y no hay búsqueda de rivales ni chat.']],
+      qa: [['¿Cómo empezamos una partida para dos?', 'Iniciad el juego y elegid la versión para dos jugadores. En unos juegos vais por turnos y en otros jugáis a la vez.'], ['¿Se juega con desconocidos por internet?', 'En las versiones de esta página, no: los dos jugadores están ante la misma pantalla y no hay búsqueda de rivales. Las versiones que se juegan por internet llevan «En línea» en el nombre; tampoco tienen chat ni nombres.']],
     },
   },
   it: {
@@ -305,7 +305,7 @@ export const TEXTS = {
     ikili: {
       name: 'In due', head: 'Giochi per due sullo stesso schermo', description: 'Giocate in due su un solo schermo: air hockey, tre in fila, coppie, duello di tabelline. Gratis, senza registrazione né download.',
       intro: 'Uno schermo basta per due. In alcuni giochi vi sfidate, in altri risolvete insieme.',
-      qa: [['Come si avvia una partita in due?', 'Avviate il gioco e scegliete la versione per due giocatori. In alcuni giochi si va a turni, in altri si gioca insieme.'], ['Si gioca con sconosciuti su internet?', 'No. I due giocatori sono davanti allo stesso schermo, senza ricerca di avversari e senza chat.']],
+      qa: [['Come si avvia una partita in due?', 'Avviate il gioco e scegliete la versione per due giocatori. In alcuni giochi si va a turni, in altri si gioca insieme.'], ['Si gioca con sconosciuti su internet?', 'Nelle versioni di questa pagina no: i due giocatori sono davanti allo stesso schermo, senza ricerca di avversari. Le versioni giocate via internet hanno “Online” nel nome; anche lì non ci sono chat né nomi.']],
     },
   },
   nl: {
@@ -353,7 +353,7 @@ export const TEXTS = {
     ikili: {
       name: 'Met zijn tweeën', head: 'Spelletjes voor twee op één scherm', description: 'Speel samen op één scherm: airhockey, drie op een rij, paren zoeken, tafelduel. Gratis, zonder account en zonder download.',
       intro: 'Eén scherm is genoeg voor twee. Soms speel je tegen elkaar, soms los je samen iets op.',
-      qa: [['Hoe starten we een spel voor twee?', 'Start het spel en kies de versie voor twee spelers. In sommige spellen ben je om de beurt, in andere speel je tegelijk.'], ['Speel je met vreemden op internet?', 'Nee. Beide spelers zitten of staan voor hetzelfde scherm, er worden geen tegenstanders gezocht en er is geen chat.']],
+      qa: [['Hoe starten we een spel voor twee?', 'Start het spel en kies de versie voor twee spelers. In sommige spellen ben je om de beurt, in andere speel je tegelijk.'], ['Speel je met vreemden op internet?', 'In de versies op deze pagina niet: beide spelers zitten of staan voor hetzelfde scherm en er worden geen tegenstanders gezocht. Versies via internet hebben ‘Online’ in de naam; ook daar is geen chat en zijn er geen namen.']],
     },
   },
   pt: {
@@ -401,7 +401,7 @@ export const TEXTS = {
     ikili: {
       name: 'Para dois', head: 'Jogos para dois na mesma tela', description: 'Joguem em dupla em uma só tela: hóquei de ar, três em linha, pares, duelo da tabuada. Grátis, sem cadastro e sem baixar nada.',
       intro: 'Uma tela basta para dois. Em alguns jogos vocês competem, em outros resolvem juntos.',
-      qa: [['Como começar um jogo para dois?', 'Iniciem o jogo e escolham a versão para dois jogadores. Em alguns jogos vocês se revezam, em outros jogam ao mesmo tempo.'], ['Joga-se com estranhos pela internet?', 'Não. Os dois jogadores ficam diante da mesma tela, sem busca de adversários e sem chat.']],
+      qa: [['Como começar um jogo para dois?', 'Iniciem o jogo e escolham a versão para dois jogadores. Em alguns jogos vocês se revezam, em outros jogam ao mesmo tempo.'], ['Joga-se com estranhos pela internet?', 'Nas versões desta página, não: os dois jogadores ficam diante da mesma tela, sem busca de adversários. As versões jogadas pela internet têm “Online” no nome; nelas também não há chat nem nomes.']],
     },
   },
   vi: {
@@ -449,7 +449,7 @@ export const TEXTS = {
     ikili: {
       name: 'Hai người', head: 'Trò chơi hai người trên cùng màn hình', description: 'Chơi cùng bạn bè hoặc gia đình trên một màn hình: khúc côn cầu, ba quân thẳng hàng, tìm cặp, đấu bảng nhân. Miễn phí, không cần đăng ký.',
       intro: 'Một màn hình là đủ cho hai người. Có trò thi đấu với nhau, có trò cùng nhau giải.',
-      qa: [['Mở trò chơi hai người thế nào?', 'Bắt đầu trò chơi rồi chọn bản dành cho hai người. Có trò chơi lần lượt, có trò cả hai chơi cùng lúc.'], ['Có chơi với người lạ trên mạng không?', 'Không. Cả hai người chơi đều ở trước cùng một màn hình, không ghép đối thủ và không có trò chuyện.']],
+      qa: [['Mở trò chơi hai người thế nào?', 'Bắt đầu trò chơi rồi chọn bản dành cho hai người. Có trò chơi lần lượt, có trò cả hai chơi cùng lúc.'], ['Có chơi với người lạ trên mạng không?', 'Các phiên bản trên trang này thì không: cả hai người chơi đều ở trước cùng một màn hình, không ghép đối thủ. Phiên bản chơi qua internet có chữ “Trực tuyến” trong tên; ở đó cũng không có trò chuyện và không có tên.']],
     },
   },
   ja: {
@@ -497,7 +497,7 @@ export const TEXTS = {
     ikili: {
       name: '2人であそぶ', head: '同じ画面であそべる2人用ゲーム', description: '友だちや家族と1つの画面で。エアホッケー、3つならべ、ペアさがし、九九の対決。無料、登録もダウンロードもなし。',
       intro: '画面が1つあれば2人であそべます。競争するゲームも、力を合わせるゲームもあります。',
-      qa: [['2人用はどうやって始めますか？', 'ゲームを始めて、2人用の版を選んでください。順番にあそぶゲームと、同時にあそぶゲームがあります。'], ['ネットで知らない人とあそびますか？', 'いいえ。2人とも同じ画面の前であそびます。対戦相手をさがす機能もチャットもありません。']],
+      qa: [['2人用はどうやって始めますか？', 'ゲームを始めて、2人用の版を選んでください。順番にあそぶゲームと、同時にあそぶゲームがあります。'], ['ネットで知らない人とあそびますか？', 'このページの版ではあそびません。2人とも同じ画面の前であそび、対戦相手をさがす機能もありません。インターネットであそぶ版には、名前に「オンライン」と書いてあります。そこにもチャットや名前はありません。']],
     },
   },
 };

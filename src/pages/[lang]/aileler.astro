@@ -1,8 +1,8 @@
 ---
-import Answers from '../../components/Answers.astro'; import { FAMILIES } from '../../i18n/aileler.js'; import { ADS } from '../../config/site.js'; import { SPONSOR_TEXTS } from '../../i18n/sponsorlar.js'; import { APP } from '../../i18n/uygulama.js'; import { COMMENTS } from '../../i18n/yorumlar.js'; import { PLAYER_TEXTS } from '../../i18n/oyuncu.js'; import { langPaths, fill } from '../../i18n/index.js';
+import Answers from '../../components/Answers.astro'; import { FAMILIES } from '../../i18n/aileler.js'; import { ADS } from '../../config/site.js'; import { SPONSOR_TEXTS } from '../../i18n/sponsorlar.js'; import { APP } from '../../i18n/uygulama.js'; import { COMMENTS } from '../../i18n/yorumlar.js'; import { PLAYER_TEXTS } from '../../i18n/oyuncu.js'; import { ONLINE } from '../../i18n/cevrimici.js'; import { langPaths, texts, fill } from '../../i18n/index.js';
 export const getStaticPaths = langPaths;
 const { lang } = Astro.params, t = FAMILIES[lang], ads = ADS.publisherId ? t.adsOn : APP ? t.adsOff : SPONSOR_TEXTS[lang].noAds;
-// İlk cevap çocuğun sitede kimlerle karşılaştığıdır; sitede yorumlar da olduğu için oraya eklenir. İkincisi hangi bilgilerin istendiğidir; oyuncu kartı oraya eklenir.
-const gap = lang === 'ja' ? '' : ' ', more = i => i === 1 ? gap + PLAYER_TEXTS[lang].families : i || APP ? '' : gap + COMMENTS[lang].families;
+// İlk cevap çocuğun sitede kimlerle karşılaştığıdır; sitede online oyun ve yorumlar da olduğu için oraya eklenir. İkincisi hangi bilgilerin istendiğidir; oyuncu kartı oraya eklenir.
+const gap = lang === 'ja' ? '' : ' ', more = i => i === 1 ? gap + PLAYER_TEXTS[lang].families : i || APP ? '' : gap + fill(ONLINE[lang].families, { g: texts(lang).games.snake.name, v: texts(lang).play.versions.snake.arena }) + gap + COMMENTS[lang].families;
 ---
 <Answers text={{ ...t, qa: t.qa.map(([q, a], i) => [q, fill(a, { ads }) + more(i)]) }} />
