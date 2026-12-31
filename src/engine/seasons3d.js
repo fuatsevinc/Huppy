@@ -12,7 +12,7 @@ const card = (w, h, r, S = Shape) => { const s = new S(), a = w / 2, b = h / 2; 
 // Yüzün doku noktaları kartın köşelerine oturur.
 const sheet = up => { const g = new ShapeGeometry(card(CW, CH, CW * .1), 6), p = g.attributes.position, u = g.attributes.uv; for (let i = 0; i < p.count; i++) u.setXY(i, p.getX(i) / CW + .5, p.getY(i) / CH + .5); if (!up) g.rotateY(Math.PI); return g.rotateX(FLAT).translate(0, (up ? 1 : -1) * (THIN / 2 + .002), 0); };
 
-class Deck extends Puzzle {
+export class Deck extends Puzzle {
   board() {
     const rim = this.rim = new MeshPhysicalMaterial({ map: paint(1024, 64, x => wood(x, 0, 0, 1024, 64, ['#6a3d20', '#2c1609', '#99683c'], 9)), roughness: .4, clearcoat: .6, clearcoatRoughness: .25, transparent: true });
     const map = paint(1024, 1024, x => { const g = x.createRadialGradient(512, 420, 80, 512, 512, 760); g.addColorStop(0, '#2c9c84'); g.addColorStop(1, '#135247'); x.fillStyle = g; x.fillRect(0, 0, 1024, 1024); for (let i = 0; i < 16000; i++) { const v = Math.sin(i * 91.7) * 43758.5, u = Math.sin(i * 47.3) * 9631.7; x.fillStyle = i % 2 ? '#ffffff0b' : '#0000000d'; x.fillRect((v - Math.floor(v)) * 1024, (u - Math.floor(u)) * 1024, 2, 3); } });
