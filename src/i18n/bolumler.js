@@ -13,8 +13,15 @@ const GROUPS = {
   kucukler: { slug: 'kucukler', color: '#c2410c', pick: ['foam', 'pop', 'catch', 'drums', 'piano', 'wave'] },
   sinif: { slug: 'sinifta-hareket-molasi', color: '#0b7a72', pick: ['pose', 'statue', 'dodge', 'keeper', 'kick', 'pop', 'simon'] },
   matematik: { slug: 'matematik', color: '#a8431a', pick: ['quiz', 'count', 'shapes', 'train', 'hours', 'cashier', 'scale', 'pizza', 'tug', 'treasure', 'angles', 'graph', 'cubes', 'panes'] },
-  fen: { slug: 'fen-ve-doga', color: '#1d6fa8', pick: ['flight', 'squirrel', 'fox', 'rabbit', 'hedgehog', 'bear', 'wolf', 'deer', 'lion', 'elephant', 'kangaroo', 'penguin', 'turtle', 'dolphin', 'octopus', 'eagle', 'owl', 'duck', 'cat', 'ant', 'bee', 'solar', 'facts', 'float', 'grow', 'dig', 'recycle', 'homes', 'weather', 'chain', 'circuit', 'split', 'molecule', 'atom', 'acid', 'lever', 'orbit', 'bridge', 'magnet', 'periodic', 'equation', 'matter', 'germs', 'organs', 'station', 'eyes'] },
+  fen: { slug: 'fen-ve-doga', color: '#1d6fa8', pick: ['solar', 'facts', 'float', 'grow', 'dig', 'recycle', 'homes', 'weather', 'chain', 'circuit', 'split', 'molecule', 'atom', 'acid', 'lever', 'orbit', 'bridge', 'magnet', 'periodic', 'equation', 'matter', 'germs', 'organs', 'station', 'eyes'] },
   zeka: { slug: 'zeka-ve-bulmaca', color: '#5b3bb8', pick: ['iq', 'maze', 'rooms', 'route', 'boxes', 'sleuth', 'prism', 'gears', 'pairs', 'simon', 'differ', 'shade', 'seek', 'story', 'typo', 'timetrip', 'depot', 'snake', 'cubes', 'harvest', 'four', 'sudoku', 'blocks', 'tower', 'cargo', 'merge', 'pour', 'vines', 'hoses', 'hogs', 'lantern', 'yarn', 'panes', 'jigsaw', 'tiles', 'seasons', 'parade', 'quay', 'nook', 'chess', 'checkers', 'row'] },
+  hayvan: { slug: 'hayvan-oyunlari', color: '#2f7d32', pick: ['fox', 'cat', 'lion', 'dolphin', 'wolf', 'rabbit', 'bear', 'squirrel', 'flight', 'elephant', 'penguin', 'eagle', 'hedgehog', 'deer', 'kangaroo', 'turtle', 'octopus', 'owl', 'duck', 'ant', 'bee', 'eyes', 'homes', 'lamp'] },
+  uzay: { slug: 'uzay-oyunlari', color: '#3949ab', pick: ['solar', 'lander', 'meteor', 'patrol', 'orbit', 'station', 'merge'] },
+  spor: { slug: 'top-ve-spor', color: '#00796b', pick: ['keeper', 'penalty', 'kick', 'hoops', 'bowling', 'golf', 'pong', 'hockey', 'billiard', 'archer', 'ball', 'angler'] },
+  yaris: { slug: 'araba-ve-yaris', color: '#c62828', pick: ['racer', 'climber', 'trial', 'bike', 'sled', 'park', 'dash'] },
+  macera: { slug: 'macera-ve-ziplama', color: '#b45309', pick: ['runner', 'isles', 'beacon', 'hopper', 'swing', 'jetpack', 'copter', 'hedge', 'strider', 'leap', 'barrel', 'soar', 'rhythm', 'halo', 'park', 'dash'] },
+  kelime: { slug: 'harf-ve-kelime', color: '#7b1fa2', pick: ['words', 'trace', 'onset', 'syllables', 'lantern', 'yarn', 'typo', 'story', 'lingo'] },
+  yaratici: { slug: 'yarat-ve-susle', color: '#ad1457', pick: ['bistro', 'cottage', 'voxel', 'pamper', 'orchard', 'color', 'mask', 'slime', 'free', 'sketch'] },
   // Yalnızca aynı ekranda iki kişilik sürümü olan oyunlar.
   ikili: { slug: 'iki-kisilik', color: '#b02a6b', pick: ['hockey', 'pong', 'row', 'chess', 'checkers', 'boxes', 'depot', 'pairs', 'facts', 'tug', 'maze', 'beam', 'compass', 'cashier', 'treasure', 'route', 'sleuth', 'lingo'] },
 };
@@ -67,6 +74,41 @@ export const TEXTS = {
       intro: 'Tek ekran iki oyuncuya yeter. Kiminde yarışır, kiminde birlikte çözersiniz.',
       qa: [['İki kişilik oyun nasıl açılır?', 'Oyunu başlatınca sürümler arasından iki kişilik olanı seçin. Bazı oyunlarda sırayla, bazılarında aynı anda oynarsınız.'], ['İnternetten başkalarıyla oynanır mı?', 'Bu sayfadaki sürümlerde hayır: iki oyuncu da aynı ekranın başındadır, yabancılarla eşleşme yoktur. İnternetten birlikte oynanan sürümlerin adında “Online” yazar; onlarda da sohbet yoktur, takma ad ancak bir büyük izin verirse görünür.']],
     },
+    hayvan: {
+      name: 'Hayvanlar', head: 'Hayvan oyunları: aslan, kedi, yunus ve ötekiler', description: 'Tilki, aslan, kedi, yunus ya da kartal ol, ormanda, denizde ve gökyüzünde gez, yavrularını koru. Ücretsiz hayvan oyunları, kamerayla ya da dokunarak.',
+      intro: 'Dünyaya bir hayvanın gözünden bak: yiyecek ara, saklan, uç ya da yüz ve yavrularına bak. Her hayvanın ayrı bir oyunu var.',
+      qa: [['Hangi hayvanlar var?', 'Ormandan tilki, sincap, ayı ve kurt, sıcak ülkelerden aslan, fil ve kanguru, denizden yunus, ahtapot ve kaplumbağa, gökten kartal, baykuş ve arı var.'], ['Hayvanlar hakkında ne öğrenilir?', '{eyes} hayvanların dünyayı nasıl gördüğünü, {homes} hangi hayvanın nerede yaşadığını anlatır.']],
+    },
+    uzay: {
+      name: 'Uzay', head: 'Çocuklar için uzay oyunları', description: 'Gezegenleri sırala, Ay’a in, uydu fırlat, uzay istasyonu kur, göktaşlarını dağıt. Ücretsiz uzay oyunları, kamerayla ya da dokunarak, tarayıcıda.',
+      intro: 'Burada hem uzayı öğrenir hem gemi kullanırsın. Bazı oyunlar bilgi ister, bazıları hızlı bir el.',
+      qa: [['Uzayı öğreten oyunlar hangileri?', '{solar} gezegenlerin sırasını, {orbit} uyduların nasıl döndüğünü, {station} bir uzay istasyonunun parçalarını konu alır.'], ['Hangi oyunlarda gemi kullanılır?', '{meteor} ve {patrol} oyunlarında göktaşlarını dağıtırsın, {lander} oyununda Ay’a yumuşak iniş yaparsın.']],
+    },
+    spor: {
+      name: 'Top ve spor', head: 'Spor oyunları: futbol, basket, bovling, tenis', description: 'Kaleyi koru, penaltı at, potaya at, bovling, mini golf, tenis ve bilardo oyna. Ücretsiz spor oyunları, kamerayla ya da dokunarak, indirme yok.',
+      intro: 'Topu elinle atar, ayağınla sektirir ya da bütün vücudunla kurtarırsın. Hepsi tarayıcıda açılır.',
+      qa: [['Hangi oyunlarda gerçekten hareket ederim?', '{kick} ve {keeper} bütün vücudunu izler, ayağa kalkman gerekir. Ötekilerde elin yeter.'], ['İki kişiyle oynanan var mı?', 'Evet, {pong} ve {hockey} aynı ekranda iki kişiyle de oynanır.']],
+    },
+    yaris: {
+      name: 'Araba ve yarış', head: 'Araba, bisiklet ve yarış oyunları', description: 'Yarış arabası, dev tekerlekli kamyon, bisiklet ve kızak sür, engelleri aş. Ücretsiz yarış oyunları, elini oynatarak ya da dokunarak, indirme yok.',
+      intro: 'Direksiyon senin elin. Kiminde rakipleri geçersin, kiminde aracı devirmeden yolun sonuna varırsın.',
+      qa: [['Hangi araçlar var?', '{racer} yarış arabası, {climber} arazi arabası, {trial} dev tekerlekli kamyon, {bike} bisiklet, {sled} kızak oyunudur.'], ['Direksiyonum yok, nasıl sürerim?', 'Kamera açıkken elini oynatırsın. Kamerasız oynamak için “{touch}” düğmesine bas, sonra parmağını ya da fareyi kullan.']],
+    },
+    macera: {
+      name: 'Macera ve zıplama', head: 'Zıplama, koşu ve macera oyunları', description: 'Koş, zıpla, iple sallan, roketle uç, labirentten çık, adayı keşfet. Ücretsiz macera oyunları, kamerayla ya da dokunarak, indirme yok.',
+      intro: 'Robotu sen yönetirsin: kütüklerin üstünden atla, bulutlara çık, anahtarları bul.',
+      qa: [['Benim de zıplamam gerekir mi?', 'Hayır, bu oyunlarda robotu elinle yönetirsin. Kendin zıplamak istersen {dodge} oyununu aç.'], ['Keşfetmeyi sevenlere hangisi uygun?', '{beacon} oyununda anahtar arar, kapı ve köprü açarsın. {hedge} oyununda labirentte yol bulursun.']],
+    },
+    kelime: {
+      name: 'Harf ve kelime', head: 'Harf ve kelime oyunları', description: 'Harf yaz, ilk sesi bul, heceleri birleştir, gizli kelimeyi çöz, yazım yanlışını yakala. Ücretsiz kelime oyunları, kamerayla ya da dokunarak.',
+      intro: 'İlk harflerden yazım kurallarına kadar okuma yazmanın her adımı için bir oyun var.',
+      qa: [['Okumayı yeni öğrenen hangisiyle başlasın?', '{trace} harflerin yazılışını, {onset} sözcüğün ilk sesini çalıştırır. Sonra {syllables} ve {words} gelir.'], ['İyi okuyanlar ne oynasın?', '{typo}, {yarn} ve {lantern} daha çok dikkat ister. Yabancı dil çalışmak için {lingo} var.']],
+    },
+    yaratici: {
+      name: 'Yarat ve süsle', head: 'Yemek, ev süsleme ve boyama oyunları', description: 'Yemek pişir, evi döşe, bahçe kur, bebek robota bak, resim boya, maske yap. Ücretsiz yaratıcı oyunlar, kamerayla ya da dokunarak, indirme yok.',
+      intro: 'Burada kazanmaktan çok yapmak önemli: pişir, süsle, boya, kur.',
+      qa: [['Resim yapmayı sevenlere hangisi uygun?', '{color} hazır resimleri boyatır, {free} havada serbest çizdirir, {mask} hayvan maskesi yaptırır.'], ['Ev ve bakım oyunları hangileri?', '{cottage} evi döşetir, {bistro} yemek pişirtir, {orchard} sebze yetiştirtir, {pamper} bebek robota baktırır.']],
+    },
   },
   de: {
     more: 'Spielbereiche',
@@ -115,6 +157,41 @@ export const TEXTS = {
       intro: 'Ein Bildschirm reicht für zwei. Mal tretet ihr gegeneinander an, mal löst ihr etwas gemeinsam.',
       qa: [['Wie starten wir ein Spiel zu zweit?', 'Startet das Spiel und wählt die Variante für zwei. In manchen Spielen seid ihr abwechselnd dran, in anderen gleichzeitig.'], ['Spielt man mit Fremden im Internet?', 'In den Varianten auf dieser Seite nicht: Beide sitzen oder stehen vor demselben Bildschirm, es gibt keine Spielersuche. Varianten fürs Internet haben „Online“ im Namen; auch dort gibt es keinen Chat, und ein Spitzname erscheint nur, wenn ein Erwachsener es erlaubt.']],
     },
+    hayvan: {
+      name: 'Tiere', head: 'Tierspiele: Löwe, Katze, Delfin und mehr', description: 'Sei Fuchs, Löwe, Katze, Delfin oder Adler, streife durch Wald, Meer und Himmel und beschütze deine Jungen. Kostenlos, mit Kamera oder per Touch.',
+      intro: 'Sieh die Welt mit den Augen eines Tieres: Such Futter, versteck dich, flieg oder schwimm und kümmere dich um die Jungen. Jedes Tier hat sein eigenes Spiel.',
+      qa: [['Welche Tiere gibt es?', 'Aus dem Wald Fuchs, Eichhörnchen, Bär und Wolf, aus warmen Ländern Löwe, Elefant und Känguru, aus dem Meer Delfin, Krake und Schildkröte, aus der Luft Adler, Eule und Biene.'], ['Was lernt man über Tiere?', '„{eyes}“ zeigt, wie Tiere die Welt sehen, und „{homes}“, welches Tier wo lebt.']],
+    },
+    uzay: {
+      name: 'Weltraum', head: 'Weltraumspiele für Kinder', description: 'Planeten ordnen, auf dem Mond landen, Satelliten starten, eine Raumstation bauen. Kostenlose Weltraumspiele im Browser, mit Kamera oder per Touch.',
+      intro: 'Hier lernst du das Weltall kennen und steuerst selbst ein Raumschiff. Manche Spiele brauchen Wissen, andere eine schnelle Hand.',
+      qa: [['Welche Spiele erklären den Weltraum?', 'In „{solar}“ geht es um die Reihenfolge der Planeten, in „{orbit}“ um Satelliten und in „{station}“ um die Teile einer Raumstation.'], ['Wo steuere ich ein Raumschiff?', 'In „{meteor}“ und „{patrol}“ räumst du Felsbrocken aus dem Weg, in „{lander}“ landest du sanft auf dem Mond.']],
+    },
+    spor: {
+      name: 'Ball und Sport', head: 'Sportspiele: Fußball, Basketball, Bowling, Tennis', description: 'Halt das Tor, schieß Elfmeter, wirf Körbe, spiel Bowling, Minigolf, Tennis und Billard. Kostenlose Sportspiele, mit Kamera oder per Touch.',
+      intro: 'Du wirfst den Ball mit der Hand, hältst ihn mit dem Fuß hoch oder wehrst ihn mit dem ganzen Körper ab. Alles läuft im Browser.',
+      qa: [['Bei welchen Spielen bewege ich mich richtig?', '„{kick}“ und „{keeper}“ folgen deinem ganzen Körper, dafür stehst du auf. Bei den anderen reicht deine Hand.'], ['Gibt es Spiele für zwei?', 'Ja, „{pong}“ und „{hockey}“ könnt ihr auch zu zweit an einem Bildschirm spielen.']],
+    },
+    yaris: {
+      name: 'Autos und Rennen', head: 'Autospiele, Fahrradspiele und Rennspiele', description: 'Fahr Rennauto, Truck mit Riesenrädern, Fahrrad und Schlitten und meistere Hindernisse. Kostenlose Rennspiele, mit der Hand oder per Touch gesteuert.',
+      intro: 'Deine Hand ist das Lenkrad. Mal überholst du andere, mal kommst du ans Ziel, ohne umzukippen.',
+      qa: [['Welche Fahrzeuge gibt es?', 'In „{racer}“ fährst du ein Rennauto, in „{climber}“ einen Geländewagen, in „{trial}“ einen Truck mit Riesenrädern, in „{bike}“ ein Fahrrad und in „{sled}“ einen Schlitten.'], ['Wie lenke ich ohne Lenkrad?', 'Mit Kamera bewegst du deine Hand. Ohne Kamera tippst du auf „{touch}“ und steuerst mit dem Finger oder der Maus.']],
+    },
+    macera: {
+      name: 'Abenteuer und Springen', head: 'Jump-and-Run-Spiele und Abenteuerspiele', description: 'Lauf, spring, schwing am Seil, flieg mit dem Raketenrucksack und erkunde eine Insel. Kostenlose Abenteuerspiele, mit Kamera oder per Touch.',
+      intro: 'Du steuerst den Roboter: Spring über Baumstämme, hüpf auf Wolken und finde die Schlüssel.',
+      qa: [['Muss ich selbst springen?', 'Nein, hier steuerst du den Roboter mit der Hand. Wenn du selbst springen willst, starte „{dodge}“.'], ['Was passt, wenn ich gern entdecke?', 'In „{beacon}“ suchst du Schlüssel und öffnest Tore und Brücken. In „{hedge}“ findest du den Weg durchs Labyrinth.']],
+    },
+    kelime: {
+      name: 'Buchstaben und Wörter', head: 'Buchstabenspiele und Wortspiele für Kinder', description: 'Buchstaben schreiben, Anlaute hören, Silben verbinden, geheime Wörter erraten, Fehler finden. Kostenlos, mit Kamera oder per Touch.',
+      intro: 'Vom ersten Buchstaben bis zur Rechtschreibung gibt es für jeden Schritt beim Lesen und Schreiben ein Spiel.',
+      qa: [['Womit fangen Leseanfänger an?', '„{trace}“ übt das Schreiben der Buchstaben, „{onset}“ den ersten Laut eines Wortes. Danach kommen „{syllables}“ und „{words}“.'], ['Was passt für gute Leser?', '„{typo}“, „{yarn}“ und „{lantern}“ brauchen mehr Aufmerksamkeit. Für Fremdsprachen gibt es „{lingo}“.']],
+    },
+    yaratici: {
+      name: 'Kochen und Gestalten', head: 'Kochspiele, Einrichtungsspiele und Malspiele', description: 'Koch Gerichte, richte ein Haus ein, leg einen Garten an, pflege ein Roboterbaby, male Bilder aus. Kostenlos, mit Kamera oder per Touch.',
+      intro: 'Hier zählt das Machen mehr als das Gewinnen: kochen, schmücken, malen, bauen.',
+      qa: [['Was passt für Kinder, die gern malen?', 'In „{color}“ malst du Bilder aus, in „{free}“ zeichnest du frei in der Luft und in „{mask}“ bastelst du Tiermasken.'], ['Welche Spiele drehen sich um Haus und Pflege?', 'In „{cottage}“ richtest du ein Haus ein, in „{bistro}“ kochst du, in „{orchard}“ ziehst du Gemüse und in „{pamper}“ versorgst du ein Roboterbaby.']],
+    },
   },
   en: {
     more: 'Game collections',
@@ -144,7 +221,7 @@ export const TEXTS = {
       qa: [['How do I run the break?', 'Start with the pose game, because the whole class can copy each pose on the spot. The camera follows one player, so swap players after each round.'], ['Are pictures of pupils sent anywhere?', 'No, motion tracking runs inside the browser and there is no sign-up. Leave video recording off and follow your school’s camera rules.'], ['What should I prepare?', 'Open the game once before the lesson so the tracking files are downloaded. Clear space around the player and check that they fit in the picture from head to toe.']],
     },
     matematik: {
-      name: 'Maths', head: 'Maths games for kids', description: 'Count, add, multiply, learn fractions with pizza, set the clock, give change. Free maths games, played by camera or touch, no sign-up.',
+      name: 'Math', head: 'Math games for kids', description: 'Count, add, multiply, learn fractions with pizza, set the clock, give change. Free maths games, played by camera or touch, no sign-up.',
       intro: 'From counting to times tables, from fractions to coordinates, each game has its own topic. You point at the answer, and if it is wrong you see the right one or try again.',
       qa: [['Which game should we start with?', 'If you are learning to count, start with {count}. {quiz} is good for adding and subtracting, {pizza} for fractions and {tug} for times tables.'], ['Can I play without a camera?', 'Yes. Every game has a “{touch}” button, and then you play by touch or with a mouse.']],
     },
@@ -162,6 +239,41 @@ export const TEXTS = {
       name: 'Two players', head: 'Two player games on one screen', description: 'Play with a friend or your family on one screen: air hockey, three in a row, matching pairs, a times table duel. Free, no sign-up, no download.',
       intro: 'One screen is enough for two. In some games you compete, in others you solve things together.',
       qa: [['How do we start a two player game?', 'Start the game and choose the version for two players. In some games you take turns, in others you both play at once.'], ['Do we play with strangers online?', 'Not in the versions on this page: both players are at the same screen and there is no matchmaking. Versions played over the internet have “Online” in their name, and those have no chat either; a nickname is shown only if a grown-up allows it.']],
+    },
+    hayvan: {
+      name: 'Animals', head: 'Animal games: lion, cat, dolphin and more', description: 'Be a fox, lion, cat, dolphin or eagle, explore forest, sea and sky and protect your young. Free animal games, by camera or touch.',
+      intro: 'See the world through an animal’s eyes: look for food, hide, fly or swim and care for your young. Every animal has its own game.',
+      qa: [['Which animals can I play?', 'Fox, squirrel, bear and wolf from the forest, lion, elephant and kangaroo from warm lands, dolphin, octopus and turtle from the sea, and eagle, owl and bee from the air.'], ['What can you learn about animals?', '{eyes} shows how animals see the world, and {homes} is about which animal lives where.']],
+    },
+    uzay: {
+      name: 'Space', head: 'Space games for kids', description: 'Put the planets in order, land on the moon, launch satellites, build a space station. Free space games in your browser, by camera or touch.',
+      intro: 'Learn about space and fly a ship yourself. Some games need knowledge, others a quick hand.',
+      qa: [['Which games teach about space?', '{solar} is about the order of the planets, {orbit} about how satellites circle, and {station} about the parts of a space station.'], ['Where do I fly a ship?', 'In {meteor} and {patrol} you clear rocks out of the way, and in {lander} you land softly on the moon.']],
+    },
+    spor: {
+      name: 'Ball and sports', head: 'Sports games: soccer, basketball, bowling, tennis', description: 'Guard the goal, take penalties, shoot hoops, play bowling, mini golf, tennis and pool. Free sports games, by camera or touch, no download.',
+      intro: 'Throw the ball with your hand, keep it up with your foot or save it with your whole body. Everything runs in your browser.',
+      qa: [['Which games really get me moving?', '{kick} and {keeper} follow your whole body, so you stand up for them. For the others your hand is enough.'], ['Are there games for two?', 'Yes, {pong} and {hockey} also work with two players on one screen.']],
+    },
+    yaris: {
+      name: 'Cars and racing', head: 'Car games, bike games and racing games', description: 'Drive a race car, a big-wheel truck, a bike and a sled and get past the obstacles. Free racing games, steered by hand or touch, no download.',
+      intro: 'Your hand is the steering wheel. Sometimes you overtake others, sometimes you just need to reach the end without tipping over.',
+      qa: [['What can I drive?', '{racer} has a race car, {climber} an off-road buggy, {trial} a truck on giant wheels, {bike} a bike and {sled} a sled.'], ['How do I steer without a wheel?', 'With the camera on, you move your hand. Without a camera, press “{touch}” and use your finger or the mouse.']],
+    },
+    macera: {
+      name: 'Adventure and jumping', head: 'Running, jumping and adventure games', description: 'Run, jump, swing on a rope, fly with a jetpack, find the way out of a maze, explore an island. Free adventure games, by camera or touch.',
+      intro: 'You guide the robot: leap over logs, hop up the clouds and find the keys.',
+      qa: [['Do I have to jump myself?', 'No, in these games you guide the robot with your hand. If you want to jump yourself, open {dodge}.'], ['Which one is good for explorers?', 'In {beacon} you look for keys and open gates and bridges. In {hedge} you find your way through a maze.']],
+    },
+    kelime: {
+      name: 'Letters and words', head: 'Letter games and word games for kids', description: 'Trace letters, find first sounds, join syllables, guess the hidden word, spot spelling mistakes. Free word games, by camera or touch.',
+      intro: 'From the first letters to spelling, there is a game for each step of learning to read and write.',
+      qa: [['Where should new readers start?', '{trace} practises writing letters and {onset} the first sound of a word. {syllables} and {words} come next.'], ['What suits good readers?', '{typo}, {yarn} and {lantern} need more attention. For learning another language there is {lingo}.']],
+    },
+    yaratici: {
+      name: 'Create and decorate', head: 'Cooking, decorating and coloring games', description: 'Cook a meal, decorate a house, grow a garden, care for a baby robot, color pictures, make masks. Free creative games, by camera or touch.',
+      intro: 'Here making things matters more than winning: cook, decorate, color and build.',
+      qa: [['Which are good for children who love drawing?', '{color} has pictures to fill in, {free} lets you draw freely in the air, and in {mask} you make animal masks.'], ['Which games are about home and care?', 'In {cottage} you decorate a house, in {bistro} you cook, in {orchard} you grow vegetables and in {pamper} you look after a baby robot.']],
     },
   },
   fr: {
@@ -211,6 +323,41 @@ export const TEXTS = {
       intro: 'Un seul écran suffit pour deux. Parfois vous vous affrontez, parfois vous cherchez ensemble.',
       qa: [['Comment lancer une partie à deux ?', 'Démarrez le jeu et choisissez la version pour deux joueurs. Dans certains jeux vous jouez à tour de rôle, dans d’autres en même temps.'], ['Joue-t-on avec des inconnus en ligne ?', 'Pas dans les versions de cette page : les deux joueurs sont devant le même écran, sans recherche d’adversaire. Les versions jouées par internet portent la mention « En ligne » ; elles n’ont pas de chat non plus, et un surnom n’apparaît que si un adulte l’autorise.']],
     },
+    hayvan: {
+      name: 'Animaux', head: 'Jeux d’animaux : lion, chat, dauphin et autres', description: 'Deviens renard, lion, chat, dauphin ou aigle, explore la forêt, la mer et le ciel, protège tes petits. Gratuit, avec ou sans caméra.',
+      intro: 'Vois le monde avec les yeux d’un animal : cherche à manger, cache-toi, vole ou nage et prends soin de tes petits. Chaque animal a son propre jeu.',
+      qa: [['Quels animaux y a-t-il ?', 'De la forêt, le renard, l’écureuil, l’ours et le loup. Des pays chauds, le lion, l’éléphant et le kangourou. De la mer, le dauphin, la pieuvre et la tortue. Du ciel, l’aigle, la chouette et l’abeille.'], ['Qu’apprend-on sur les animaux ?', '« {eyes} » montre comment les animaux voient le monde, et « {homes} » où vit chaque animal.']],
+    },
+    uzay: {
+      name: 'Espace', head: 'Jeux sur l’espace pour enfants', description: 'Range les planètes, pose-toi sur la Lune, lance des satellites, construis une station spatiale. Jeux gratuits en ligne, avec ou sans caméra.',
+      intro: 'Ici, tu découvres l’espace et tu pilotes toi-même un vaisseau. Certains jeux demandent des connaissances, d’autres une main rapide.',
+      qa: [['Quels jeux expliquent l’espace ?', '« {solar} » parle de l’ordre des planètes, « {orbit} » des satellites et « {station} » des parties d’une station spatiale.'], ['Où peut-on piloter un vaisseau ?', 'Dans « {meteor} » et « {patrol} », tu écartes les rochers. Dans « {lander} », tu te poses en douceur sur la Lune.']],
+    },
+    spor: {
+      name: 'Ballon et sport', head: 'Jeux de sport : foot, basket, bowling, tennis', description: 'Garde le but, tire des penaltys, marque des paniers, joue au bowling, au mini-golf, au tennis et au billard. Gratuit, avec ou sans caméra.',
+      intro: 'Tu lances le ballon à la main, tu jongles avec le pied ou tu arrêtes le tir avec tout ton corps. Tout se passe dans le navigateur.',
+      qa: [['Quels jeux font vraiment bouger ?', '« {kick} » et « {keeper} » suivent tout ton corps, il faut donc se lever. Pour les autres, la main suffit.'], ['Y a-t-il des jeux à deux ?', 'Oui, « {pong} » et « {hockey} » se jouent aussi à deux sur le même écran.']],
+    },
+    yaris: {
+      name: 'Voitures et courses', head: 'Jeux de voiture, de vélo et de course', description: 'Conduis une voiture de course, un camion à roues géantes, un vélo et une luge. Jeux de course gratuits en ligne, avec ou sans caméra.',
+      intro: 'Ta main sert de volant. Parfois tu dépasses les autres, parfois il faut arriver au bout sans se renverser.',
+      qa: [['Que peut-on conduire ?', 'Une voiture de course dans « {racer} », un tout-terrain dans « {climber} », un camion à roues géantes dans « {trial} », un vélo dans « {bike} » et une luge dans « {sled} ».'], ['Comment diriger sans volant ?', 'Avec la caméra, tu bouges la main. Sans caméra, appuie sur « {touch} » et utilise ton doigt ou la souris.']],
+    },
+    macera: {
+      name: 'Aventure et sauts', head: 'Jeux d’aventure, de course et de saut', description: 'Cours, saute, balance-toi à une corde, vole en jetpack, sors du labyrinthe, explore une île. Jeux d’aventure gratuits, avec ou sans caméra.',
+      intro: 'Tu guides le robot : saute par-dessus les troncs, monte sur les nuages et trouve les clés.',
+      qa: [['Dois-je sauter moi-même ?', 'Non, dans ces jeux tu guides le robot avec la main. Pour sauter toi-même, ouvre « {dodge} ».'], ['Lequel choisir si on aime explorer ?', 'Dans « {beacon} », tu cherches des clés et tu ouvres des portes et des ponts. Dans « {hedge} », tu trouves ton chemin dans un labyrinthe.']],
+    },
+    kelime: {
+      name: 'Lettres et mots', head: 'Jeux de lettres et de mots pour enfants', description: 'Trace des lettres, trouve le premier son, assemble des syllabes, devine le mot caché, repère les fautes. Gratuit, avec ou sans caméra.',
+      intro: 'Des premières lettres à l’orthographe, il y a un jeu pour chaque étape de la lecture et de l’écriture.',
+      qa: [['Par quoi commencer quand on apprend à lire ?', '« {trace} » fait écrire les lettres, « {onset} » fait écouter le premier son d’un mot. Viennent ensuite « {syllables} » et « {words} ».'], ['Et pour ceux qui lisent bien ?', '« {typo} », « {yarn} » et « {lantern} » demandent plus d’attention. Pour une langue étrangère, il y a « {lingo} ».']],
+    },
+    yaratici: {
+      name: 'Créer et décorer', head: 'Jeux de cuisine, de décoration et de coloriage', description: 'Cuisine, décore une maison, cultive un jardin, occupe-toi d’un bébé robot, colorie, fabrique des masques. Gratuit, avec ou sans caméra.',
+      intro: 'Ici, faire compte plus que gagner : cuisine, décore, colorie, construis.',
+      qa: [['Lesquels choisir quand on aime dessiner ?', '« {color} » propose des images à colorier, « {free} » laisse dessiner librement en l’air, et « {mask} » fait créer des masques d’animaux.'], ['Quels jeux parlent de maison et de soins ?', '« {cottage} » fait décorer une maison, « {bistro} » cuisiner, « {orchard} » cultiver des légumes et « {pamper} » prendre soin d’un bébé robot.']],
+    },
   },
   es: {
     more: 'Colecciones de juegos',
@@ -258,6 +405,41 @@ export const TEXTS = {
       name: 'Para dos', head: 'Juegos para dos en la misma pantalla', description: 'Jugad dos en una sola pantalla: hockey de aire, tres en línea, parejas, duelo de multiplicar. Gratis, sin registro ni descargas.',
       intro: 'Con una pantalla basta para dos. En unos juegos competís y en otros resolvéis juntos.',
       qa: [['¿Cómo empezamos una partida para dos?', 'Iniciad el juego y elegid la versión para dos jugadores. En unos juegos vais por turnos y en otros jugáis a la vez.'], ['¿Se juega con desconocidos por internet?', 'En las versiones de esta página, no: los dos jugadores están ante la misma pantalla y no hay búsqueda de rivales. Las versiones que se juegan por internet llevan «En línea» en el nombre; tampoco tienen chat, y un apodo solo aparece si una persona adulta lo permite.']],
+    },
+    hayvan: {
+      name: 'Animales', head: 'Juegos de animales: león, gato, delfín y más', description: 'Sé un zorro, un león, un gato, un delfín o un águila, explora bosque, mar y cielo y protege a tus crías. Gratis, con cámara o tocando la pantalla.',
+      intro: 'Mira el mundo con los ojos de un animal: busca comida, escóndete, vuela o nada y cuida de tus crías. Cada animal tiene su propio juego.',
+      qa: [['¿Qué animales hay?', 'Del bosque, el zorro, la ardilla, el oso y el lobo. De tierras cálidas, el león, el elefante y el canguro. Del mar, el delfín, el pulpo y la tortuga. Del aire, el águila, la lechuza y la abeja.'], ['¿Qué se aprende sobre los animales?', '«{eyes}» muestra cómo ven el mundo los animales y «{homes}», dónde vive cada uno.']],
+    },
+    uzay: {
+      name: 'Espacio', head: 'Juegos del espacio para niños', description: 'Ordena los planetas, aterriza en la Luna, lanza satélites, monta una estación espacial. Juegos gratis online, con cámara o tocando la pantalla.',
+      intro: 'Aquí aprendes sobre el espacio y pilotas tu propia nave. Unos juegos piden saber y otros, una mano rápida.',
+      qa: [['¿Qué juegos enseñan sobre el espacio?', '«{solar}» trata del orden de los planetas, «{orbit}» de los satélites y «{station}» de las partes de una estación espacial.'], ['¿Dónde se pilota una nave?', 'En «{meteor}» y «{patrol}» apartas las rocas, y en «{lander}» aterrizas con suavidad en la Luna.']],
+    },
+    spor: {
+      name: 'Balón y deportes', head: 'Juegos de deportes: fútbol, baloncesto, bolos', description: 'Para goles, tira penaltis, encesta, juega a los bolos, minigolf, tenis y billar. Juegos de deportes gratis, con cámara o tocando la pantalla.',
+      intro: 'Lanzas la pelota con la mano, le das toques con el pie o paras con todo el cuerpo. Todo funciona en el navegador.',
+      qa: [['¿Con cuáles me muevo de verdad?', '«{kick}» y «{keeper}» siguen todo tu cuerpo, así que hay que ponerse de pie. En los demás basta la mano.'], ['¿Hay juegos para dos?', 'Sí, a «{pong}» y «{hockey}» también pueden jugar dos en la misma pantalla.']],
+    },
+    yaris: {
+      name: 'Coches y carreras', head: 'Juegos de coches, bicis y carreras', description: 'Conduce un coche de carreras, un camión de ruedas gigantes, una bici y un trineo. Juegos de carreras gratis, con cámara o tocando la pantalla.',
+      intro: 'Tu mano es el volante. Unas veces adelantas a los demás y otras tienes que llegar al final sin volcar.',
+      qa: [['¿Qué se puede conducir?', 'Un coche de carreras en «{racer}», un todoterreno en «{climber}», un camión de ruedas gigantes en «{trial}», una bici en «{bike}» y un trineo en «{sled}».'], ['¿Cómo conduzco sin volante?', 'Con la cámara, mueves la mano. Sin cámara, pulsa «{touch}» y usa el dedo o el ratón.']],
+    },
+    macera: {
+      name: 'Aventura y saltos', head: 'Juegos de aventuras, correr y saltar', description: 'Corre, salta, balancéate en una cuerda, vuela con cohetes, sal del laberinto, explora una isla. Gratis, con cámara o tocando la pantalla.',
+      intro: 'Tú guías al robot: salta troncos, sube por las nubes y encuentra las llaves.',
+      qa: [['¿Tengo que saltar yo?', 'No, en estos juegos guías al robot con la mano. Si quieres saltar tú, abre «{dodge}».'], ['¿Cuál va bien si me gusta explorar?', 'En «{beacon}» buscas llaves y abres puertas y puentes. En «{hedge}» encuentras el camino en un laberinto.']],
+    },
+    kelime: {
+      name: 'Letras y palabras', head: 'Juegos de letras y palabras para niños', description: 'Traza letras, busca el primer sonido, une sílabas, adivina la palabra, caza faltas de ortografía. Gratis, con cámara o tocando la pantalla.',
+      intro: 'Desde las primeras letras hasta la ortografía, hay un juego para cada paso de leer y escribir.',
+      qa: [['¿Por dónde empieza quien aprende a leer?', '«{trace}» practica la escritura de las letras y «{onset}», el primer sonido de la palabra. Después vienen «{syllables}» y «{words}».'], ['¿Y para quien ya lee bien?', '«{typo}», «{yarn}» y «{lantern}» piden más atención. Para otro idioma está «{lingo}».']],
+    },
+    yaratici: {
+      name: 'Crear y decorar', head: 'Juegos de cocina, decorar y colorear', description: 'Cocina, decora una casa, cultiva un huerto, cuida a un robot bebé, colorea y crea máscaras. Gratis, con cámara o tocando la pantalla.',
+      intro: 'Aquí importa más hacer que ganar: cocina, decora, colorea y construye.',
+      qa: [['¿Cuáles van bien si me gusta dibujar?', 'En «{color}» coloreas dibujos, en «{free}» dibujas libremente en el aire y en «{mask}» creas máscaras de animales.'], ['¿Qué juegos son de casa y cuidados?', 'En «{cottage}» decoras una casa, en «{bistro}» cocinas, en «{orchard}» cultivas verduras y en «{pamper}» cuidas a un robot bebé.']],
     },
   },
   it: {
@@ -307,6 +489,41 @@ export const TEXTS = {
       intro: 'Uno schermo basta per due. In alcuni giochi vi sfidate, in altri risolvete insieme.',
       qa: [['Come si avvia una partita in due?', 'Avviate il gioco e scegliete la versione per due giocatori. In alcuni giochi si va a turni, in altri si gioca insieme.'], ['Si gioca con sconosciuti su internet?', 'Nelle versioni di questa pagina no: i due giocatori sono davanti allo stesso schermo, senza ricerca di avversari. Le versioni giocate via internet hanno “Online” nel nome; anche lì non c’è chat, e un soprannome appare solo se un adulto lo permette.']],
     },
+    hayvan: {
+      name: 'Animali', head: 'Giochi di animali: leone, gatto, delfino e altri', description: 'Diventa volpe, leone, gatto, delfino o aquila, esplora bosco, mare e cielo e proteggi i tuoi cuccioli. Gratis, con fotocamera o tocco.',
+      intro: 'Guarda il mondo con gli occhi di un animale: cerca cibo, nasconditi, vola o nuota e prenditi cura dei piccoli. Ogni animale ha il suo gioco.',
+      qa: [['Quali animali ci sono?', 'Dal bosco volpe, scoiattolo, orso e lupo, dai paesi caldi leone, elefante e canguro, dal mare delfino, polpo e tartaruga, dal cielo aquila, barbagianni e ape.'], ['Che cosa si impara sugli animali?', '“{eyes}” mostra come gli animali vedono il mondo, “{homes}” dove vive ognuno.']],
+    },
+    uzay: {
+      name: 'Spazio', head: 'Giochi sullo spazio per bambini', description: 'Ordina i pianeti, atterra sulla Luna, lancia satelliti, costruisci una stazione spaziale. Giochi gratis online, con fotocamera o tocco.',
+      intro: 'Qui scopri lo spazio e piloti una navicella. Alcuni giochi chiedono conoscenze, altri una mano veloce.',
+      qa: [['Quali giochi spiegano lo spazio?', '“{solar}” parla dell’ordine dei pianeti, “{orbit}” dei satelliti e “{station}” delle parti di una stazione spaziale.'], ['Dove si pilota una navicella?', 'In “{meteor}” e “{patrol}” togli di mezzo le rocce, in “{lander}” atterri piano sulla Luna.']],
+    },
+    spor: {
+      name: 'Palla e sport', head: 'Giochi di sport: calcio, basket, bowling, tennis', description: 'Para i tiri, calcia i rigori, fai canestro, gioca a bowling, minigolf, tennis e biliardo. Giochi sportivi gratis, con fotocamera o tocco.',
+      intro: 'Lanci la palla con la mano, palleggi con il piede o pari con tutto il corpo. Tutto funziona nel browser.',
+      qa: [['Con quali giochi mi muovo davvero?', '“{kick}” e “{keeper}” seguono tutto il corpo, quindi bisogna alzarsi in piedi. Per gli altri basta la mano.'], ['Ci sono giochi per due?', 'Sì, “{pong}” e “{hockey}” si giocano anche in due sullo stesso schermo.']],
+    },
+    yaris: {
+      name: 'Auto e corse', head: 'Giochi di auto, bici e corse', description: 'Guida un’auto da corsa, un camion dalle ruote giganti, una bici e una slitta. Giochi di corse gratis, con fotocamera o tocco.',
+      intro: 'La tua mano è il volante. A volte superi gli altri, a volte devi arrivare in fondo senza ribaltarti.',
+      qa: [['Che cosa si può guidare?', 'Un’auto da corsa in “{racer}”, un fuoristrada in “{climber}”, un camion dalle ruote giganti in “{trial}”, una bici in “{bike}” e una slitta in “{sled}”.'], ['Come si guida senza volante?', 'Con la fotocamera muovi la mano. Senza, premi “{touch}” e usa il dito o il mouse.']],
+    },
+    macera: {
+      name: 'Avventura e salti', head: 'Giochi di avventura, corsa e salti', description: 'Corri, salta, dondola su una corda, vola con il jetpack, esci dal labirinto, esplora un’isola. Giochi gratis, con fotocamera o tocco.',
+      intro: 'Guidi tu il robot: salta i tronchi, sali sulle nuvole e trova le chiavi.',
+      qa: [['Devo saltare anch’io?', 'No, in questi giochi guidi il robot con la mano. Se vuoi saltare tu, apri “{dodge}”.'], ['Quale va bene per chi ama esplorare?', 'In “{beacon}” cerchi chiavi e apri cancelli e ponti. In “{hedge}” trovi la strada in un labirinto.']],
+    },
+    kelime: {
+      name: 'Lettere e parole', head: 'Giochi di lettere e parole per bambini', description: 'Traccia le lettere, trova il primo suono, unisci le sillabe, indovina la parola nascosta, scova gli errori. Gratis, con fotocamera o tocco.',
+      intro: 'Dalle prime lettere all’ortografia, c’è un gioco per ogni passo della lettura e della scrittura.',
+      qa: [['Da dove comincia chi impara a leggere?', '“{trace}” allena a scrivere le lettere, “{onset}” il primo suono della parola. Poi vengono “{syllables}” e “{words}”.'], ['E per chi legge già bene?', '“{typo}”, “{yarn}” e “{lantern}” chiedono più attenzione. Per una lingua straniera c’è “{lingo}”.']],
+    },
+    yaratici: {
+      name: 'Crea e decora', head: 'Giochi di cucina, arredamento e colorare', description: 'Cucina, arreda una casa, coltiva un orto, accudisci un robot bebè, colora disegni e crea maschere. Gratis, con fotocamera o tocco.',
+      intro: 'Qui conta più fare che vincere: cucina, decora, colora e costruisci.',
+      qa: [['Quali vanno bene per chi ama disegnare?', 'In “{color}” colori i disegni, in “{free}” disegni liberamente in aria e in “{mask}” crei maschere di animali.'], ['Quali giochi parlano di casa e cura?', 'In “{cottage}” arredi una casa, in “{bistro}” cucini, in “{orchard}” coltivi verdure e in “{pamper}” accudisci un robot bebè.']],
+    },
   },
   nl: {
     more: 'Spelcollecties',
@@ -354,6 +571,41 @@ export const TEXTS = {
       name: 'Met zijn tweeën', head: 'Spelletjes voor twee op één scherm', description: 'Speel samen op één scherm: airhockey, drie op een rij, paren zoeken, tafelduel. Gratis, zonder account en zonder download.',
       intro: 'Eén scherm is genoeg voor twee. Soms speel je tegen elkaar, soms los je samen iets op.',
       qa: [['Hoe starten we een spel voor twee?', 'Start het spel en kies de versie voor twee spelers. In sommige spellen ben je om de beurt, in andere speel je tegelijk.'], ['Speel je met vreemden op internet?', 'In de versies op deze pagina niet: beide spelers zitten of staan voor hetzelfde scherm en er worden geen tegenstanders gezocht. Versies via internet hebben ‘Online’ in de naam; ook daar is geen chat, en een bijnaam verschijnt alleen als een volwassene dat toestaat.']],
+    },
+    hayvan: {
+      name: 'Dieren', head: 'Dierenspelletjes: leeuw, kat, dolfijn en meer', description: 'Wees een vos, leeuw, kat, dolfijn of adelaar, ontdek bos, zee en lucht en bescherm je jongen. Gratis dierenspelletjes, met camera of aanraken.',
+      intro: 'Bekijk de wereld door de ogen van een dier: zoek eten, verstop je, vlieg of zwem en zorg voor je jongen. Elk dier heeft een eigen spel.',
+      qa: [['Welke dieren zijn er?', 'Uit het bos de vos, eekhoorn, beer en wolf, uit warme landen de leeuw, olifant en kangoeroe, uit zee de dolfijn, octopus en schildpad, en uit de lucht de adelaar, uil en bij.'], ['Wat leer je over dieren?', '‘{eyes}’ laat zien hoe dieren de wereld zien en ‘{homes}’ waar elk dier woont.']],
+    },
+    uzay: {
+      name: 'Ruimte', head: 'Ruimtespelletjes voor kinderen', description: 'Zet planeten op volgorde, land op de maan, lanceer satellieten, bouw een ruimtestation. Gratis online spelletjes, met camera of aanraken.',
+      intro: 'Hier leer je over de ruimte en bestuur je zelf een schip. Het ene spel vraagt kennis, het andere een snelle hand.',
+      qa: [['Welke spellen leren je iets over de ruimte?', '‘{solar}’ gaat over de volgorde van de planeten, ‘{orbit}’ over satellieten en ‘{station}’ over de delen van een ruimtestation.'], ['Waar bestuur ik een ruimteschip?', 'In ‘{meteor}’ en ‘{patrol}’ ruim je rotsen op, in ‘{lander}’ land je zacht op de maan.']],
+    },
+    spor: {
+      name: 'Bal en sport', head: 'Sportspelletjes: voetbal, basketbal, bowlen, tennis', description: 'Verdedig het doel, neem penalty’s, gooi ballen in de basket, speel bowlen, minigolf, tennis en biljart. Gratis, met camera of aanraken.',
+      intro: 'Je gooit de bal met je hand, houdt hem hoog met je voet of stopt hem met je hele lichaam. Alles werkt in je browser.',
+      qa: [['Bij welke spellen beweeg ik echt?', '‘{kick}’ en ‘{keeper}’ volgen je hele lichaam, dus daarvoor sta je op. Bij de andere is je hand genoeg.'], ['Zijn er spellen voor twee?', 'Ja, ‘{pong}’ en ‘{hockey}’ kun je ook met zijn tweeën op één scherm spelen.']],
+    },
+    yaris: {
+      name: 'Auto’s en racen', head: 'Autospelletjes, fietsspelletjes en racespelletjes', description: 'Rijd in een raceauto, een truck met reuzenwielen, op een fiets en een slee. Gratis racespelletjes, met camera of aanraken, zonder download.',
+      intro: 'Je hand is het stuur. Soms haal je anderen in, soms moet je het einde halen zonder om te vallen.',
+      qa: [['Waarin kun je rijden?', 'In ‘{racer}’ in een raceauto, in ‘{climber}’ in een terreinwagen, in ‘{trial}’ in een truck met reuzenwielen, in ‘{bike}’ op een fiets en in ‘{sled}’ op een slee.'], ['Hoe stuur ik zonder stuur?', 'Met de camera beweeg je je hand. Zonder camera druk je op ‘{touch}’ en gebruik je je vinger of de muis.']],
+    },
+    macera: {
+      name: 'Avontuur en springen', head: 'Spelletjes met rennen, springen en avontuur', description: 'Ren, spring, slinger aan een touw, vlieg met een jetpack, vind de weg uit het doolhof, verken een eiland. Gratis, met camera of aanraken.',
+      intro: 'Jij stuurt de robot: spring over boomstammen, hup over de wolken en vind de sleutels.',
+      qa: [['Moet ik zelf springen?', 'Nee, hier stuur je de robot met je hand. Wil je zelf springen, open dan ‘{dodge}’.'], ['Wat past bij wie graag ontdekt?', 'In ‘{beacon}’ zoek je sleutels en open je poorten en bruggen. In ‘{hedge}’ vind je de weg in een doolhof.']],
+    },
+    kelime: {
+      name: 'Letters en woorden', head: 'Letterspelletjes en woordspelletjes', description: 'Schrijf letters, vind de eerste klank, maak woorden van lettergrepen, raad het woord, zoek spelfouten. Gratis, met camera of aanraken.',
+      intro: 'Van de eerste letters tot spelling: voor elke stap van leren lezen en schrijven is er een spel.',
+      qa: [['Waar begint wie net leert lezen?', '‘{trace}’ oefent letters schrijven, ‘{onset}’ de eerste klank van een woord. Daarna komen ‘{syllables}’ en ‘{words}’.'], ['En voor wie al goed leest?', '‘{typo}’, ‘{yarn}’ en ‘{lantern}’ vragen meer aandacht. Voor een andere taal is er ‘{lingo}’.']],
+    },
+    yaratici: {
+      name: 'Maken en versieren', head: 'Kookspelletjes, inrichten en kleuren', description: 'Kook, richt een huis in, maak een moestuin, verzorg een babyrobot, kleur platen en maak maskers. Gratis, met camera of aanraken.',
+      intro: 'Hier telt maken meer dan winnen: koken, versieren, kleuren en bouwen.',
+      qa: [['Wat past bij kinderen die graag tekenen?', 'In ‘{color}’ kleur je platen in, in ‘{free}’ teken je vrij in de lucht en in ‘{mask}’ maak je dierenmaskers.'], ['Welke spellen gaan over huis en verzorgen?', 'In ‘{cottage}’ richt je een huis in, in ‘{bistro}’ kook je, in ‘{orchard}’ kweek je groente en in ‘{pamper}’ verzorg je een babyrobot.']],
     },
   },
   pt: {
@@ -403,6 +655,41 @@ export const TEXTS = {
       intro: 'Uma tela basta para dois. Em alguns jogos vocês competem, em outros resolvem juntos.',
       qa: [['Como começar um jogo para dois?', 'Iniciem o jogo e escolham a versão para dois jogadores. Em alguns jogos vocês se revezam, em outros jogam ao mesmo tempo.'], ['Joga-se com estranhos pela internet?', 'Nas versões desta página, não: os dois jogadores ficam diante da mesma tela, sem busca de adversários. As versões jogadas pela internet têm “Online” no nome; nelas também não há chat, e um apelido só aparece se um adulto permitir.']],
     },
+    hayvan: {
+      name: 'Animais', head: 'Jogos de animais: leão, gato, golfinho e mais', description: 'Seja raposa, leão, gato, golfinho ou águia, explore floresta, mar e céu e proteja seus filhotes. Jogos grátis, com câmera ou toque.',
+      intro: 'Veja o mundo com os olhos de um animal: procure comida, esconda-se, voe ou nade e cuide dos filhotes. Cada animal tem o seu jogo.',
+      qa: [['Quais animais existem?', 'Da floresta, raposa, esquilo, urso e lobo. De terras quentes, leão, elefante e canguru. Do mar, golfinho, polvo e tartaruga. Do céu, águia, coruja e abelha.'], ['O que se aprende sobre os animais?', '“{eyes}” mostra como os animais enxergam o mundo e “{homes}”, onde cada um vive.']],
+    },
+    uzay: {
+      name: 'Espaço', head: 'Jogos do espaço para crianças', description: 'Ordene os planetas, pouse na Lua, lance satélites, monte uma estação espacial. Jogos grátis online, com câmera ou toque.',
+      intro: 'Aqui você aprende sobre o espaço e pilota a sua nave. Alguns jogos pedem conhecimento, outros uma mão rápida.',
+      qa: [['Quais jogos ensinam sobre o espaço?', '“{solar}” fala da ordem dos planetas, “{orbit}” dos satélites e “{station}” das partes de uma estação espacial.'], ['Onde se pilota uma nave?', 'Em “{meteor}” e “{patrol}” você tira as rochas do caminho, e em “{lander}” pousa com calma na Lua.']],
+    },
+    spor: {
+      name: 'Bola e esporte', head: 'Jogos de esporte: futebol, basquete, boliche', description: 'Defenda o gol, bata pênaltis, faça cestas, jogue boliche, minigolfe, tênis e bilhar. Jogos de esporte grátis, com câmera ou toque.',
+      intro: 'Você lança a bola com a mão, faz embaixadinha com o pé ou defende com o corpo todo. Tudo funciona no navegador.',
+      qa: [['Com quais eu me mexo de verdade?', '“{kick}” e “{keeper}” seguem o corpo todo, então é preciso ficar de pé. Nos outros basta a mão.'], ['Há jogos para dois?', 'Sim, “{pong}” e “{hockey}” também podem ser jogados em dupla na mesma tela.']],
+    },
+    yaris: {
+      name: 'Carros e corridas', head: 'Jogos de carros, bicicleta e corrida', description: 'Dirija um carro de corrida, um caminhão de rodas gigantes, uma bicicleta e um trenó. Jogos de corrida grátis, com câmera ou toque.',
+      intro: 'A sua mão é o volante. Às vezes você ultrapassa os outros, às vezes precisa chegar ao fim sem tombar.',
+      qa: [['O que dá para dirigir?', 'Um carro de corrida em “{racer}”, um buggy em “{climber}”, um caminhão de rodas gigantes em “{trial}”, uma bicicleta em “{bike}” e um trenó em “{sled}”.'], ['Como dirijo sem volante?', 'Com a câmera, você move a mão. Sem câmera, toque em “{touch}” e use o dedo ou o mouse.']],
+    },
+    macera: {
+      name: 'Aventura e pulos', head: 'Jogos de aventura, corrida e pulos', description: 'Corra, pule, balance na corda, voe com mochila a jato, saia do labirinto, explore uma ilha. Jogos grátis, com câmera ou toque.',
+      intro: 'Você guia o robô: pule troncos, suba pelas nuvens e ache as chaves.',
+      qa: [['Eu também preciso pular?', 'Não, nestes jogos você guia o robô com a mão. Se quiser pular de verdade, abra “{dodge}”.'], ['Qual é bom para quem gosta de explorar?', 'Em “{beacon}” você procura chaves e abre portões e pontes. Em “{hedge}” acha o caminho em um labirinto.']],
+    },
+    kelime: {
+      name: 'Letras e palavras', head: 'Jogos de letras e palavras para crianças', description: 'Trace letras, ache o primeiro som, junte sílabas, descubra a palavra escondida, encontre erros. Jogos grátis, com câmera ou toque.',
+      intro: 'Das primeiras letras à ortografia, há um jogo para cada passo da leitura e da escrita.',
+      qa: [['Por onde começa quem está aprendendo a ler?', '“{trace}” treina a escrita das letras e “{onset}”, o primeiro som da palavra. Depois vêm “{syllables}” e “{words}”.'], ['E para quem já lê bem?', '“{typo}”, “{yarn}” e “{lantern}” pedem mais atenção. Para outra língua há “{lingo}”.']],
+    },
+    yaratici: {
+      name: 'Criar e decorar', head: 'Jogos de cozinhar, decorar e colorir', description: 'Cozinhe, decore uma casa, cuide de uma horta e de um robô bebê, pinte desenhos e crie máscaras. Jogos grátis, com câmera ou toque.',
+      intro: 'Aqui fazer vale mais do que ganhar: cozinhe, decore, pinte e construa.',
+      qa: [['Quais são bons para quem gosta de desenhar?', 'Em “{color}” você pinta desenhos, em “{free}” desenha livremente no ar e em “{mask}” cria máscaras de animais.'], ['Quais jogos são de casa e cuidados?', 'Em “{cottage}” você decora uma casa, em “{bistro}” cozinha, em “{orchard}” cultiva legumes e em “{pamper}” cuida de um robô bebê.']],
+    },
   },
   vi: {
     more: 'Bộ sưu tập trò chơi',
@@ -450,6 +737,41 @@ export const TEXTS = {
       name: 'Hai người', head: 'Trò chơi hai người trên cùng màn hình', description: 'Chơi cùng bạn bè hoặc gia đình trên một màn hình: khúc côn cầu, ba quân thẳng hàng, tìm cặp, đấu bảng nhân. Miễn phí, không cần đăng ký.',
       intro: 'Một màn hình là đủ cho hai người. Có trò thi đấu với nhau, có trò cùng nhau giải.',
       qa: [['Mở trò chơi hai người thế nào?', 'Bắt đầu trò chơi rồi chọn bản dành cho hai người. Có trò chơi lần lượt, có trò cả hai chơi cùng lúc.'], ['Có chơi với người lạ trên mạng không?', 'Các phiên bản trên trang này thì không: cả hai người chơi đều ở trước cùng một màn hình, không ghép đối thủ. Phiên bản chơi qua internet có chữ “Trực tuyến” trong tên; ở đó cũng không có trò chuyện, biệt danh chỉ hiện khi người lớn cho phép.']],
+    },
+    hayvan: {
+      name: 'Động vật', head: 'Trò chơi động vật: sư tử, mèo, cá heo', description: 'Hóa thân thành cáo, sư tử, mèo, cá heo hay đại bàng, khám phá rừng, biển, bầu trời và bảo vệ con nhỏ. Miễn phí, bằng camera hoặc chạm.',
+      intro: 'Nhìn thế giới qua mắt một con vật: tìm thức ăn, ẩn nấp, bay hoặc bơi và chăm sóc con nhỏ. Mỗi con vật có một trò chơi riêng.',
+      qa: [['Có những con vật nào?', 'Trong rừng có cáo, sóc, gấu và sói. Ở xứ nóng có sư tử, voi và chuột túi. Dưới biển có cá heo, bạch tuộc và rùa. Trên trời có đại bàng, cú và ong.'], ['Học được gì về động vật?', '“{eyes}” cho thấy động vật nhìn thế giới ra sao, còn “{homes}” nói về nơi ở của từng con vật.']],
+    },
+    uzay: {
+      name: 'Vũ trụ', head: 'Trò chơi vũ trụ cho trẻ em', description: 'Xếp các hành tinh, đáp xuống Mặt Trăng, phóng vệ tinh, xây trạm vũ trụ. Trò chơi online miễn phí, bằng camera hoặc chạm.',
+      intro: 'Ở đây bạn vừa tìm hiểu vũ trụ vừa tự lái tàu. Có trò cần kiến thức, có trò cần bàn tay nhanh.',
+      qa: [['Trò nào dạy về vũ trụ?', '“{solar}” nói về thứ tự các hành tinh, “{orbit}” về vệ tinh và “{station}” về các bộ phận của trạm vũ trụ.'], ['Trò nào được lái tàu?', 'Trong “{meteor}” và “{patrol}” bạn dọn các tảng đá, còn trong “{lander}” bạn đáp nhẹ xuống Mặt Trăng.']],
+    },
+    spor: {
+      name: 'Bóng và thể thao', head: 'Trò chơi thể thao: bóng đá, bóng rổ, bowling', description: 'Giữ khung thành, đá phạt đền, ném bóng rổ, chơi bowling, gôn mini, tennis và bi-a. Miễn phí, bằng camera hoặc chạm, không cần tải.',
+      intro: 'Bạn ném bóng bằng tay, tâng bóng bằng chân hoặc cản bóng bằng cả cơ thể. Tất cả chạy ngay trên trình duyệt.',
+      qa: [['Trò nào giúp vận động thật sự?', '“{kick}” và “{keeper}” theo dõi cả cơ thể nên bạn cần đứng dậy. Các trò khác chỉ cần bàn tay.'], ['Có trò cho hai người không?', 'Có, “{pong}” và “{hockey}” chơi được hai người trên cùng một màn hình.']],
+    },
+    yaris: {
+      name: 'Xe và đua', head: 'Trò chơi đua xe, lái xe và xe đạp', description: 'Lái xe đua, xe tải bánh khổng lồ, xe đạp và xe trượt tuyết, vượt chướng ngại vật. Trò chơi đua xe miễn phí, bằng camera hoặc chạm.',
+      intro: 'Bàn tay bạn chính là vô lăng. Có trò phải vượt đối thủ, có trò phải về đích mà không bị lật.',
+      qa: [['Lái được những xe nào?', '“{racer}” có xe đua, “{climber}” có xe địa hình, “{trial}” có xe tải bánh khổng lồ, “{bike}” có xe đạp và “{sled}” có xe trượt tuyết.'], ['Không có vô lăng thì lái thế nào?', 'Khi bật camera, bạn di chuyển bàn tay. Không dùng camera thì nhấn “{touch}” rồi dùng ngón tay hoặc chuột.']],
+    },
+    macera: {
+      name: 'Phiêu lưu và nhảy', head: 'Trò chơi chạy, nhảy và phiêu lưu', description: 'Chạy, nhảy, đu dây, bay bằng ba lô tên lửa, thoát mê cung, khám phá đảo. Trò chơi phiêu lưu miễn phí, bằng camera hoặc chạm.',
+      intro: 'Bạn điều khiển robot: nhảy qua khúc gỗ, leo lên mây và tìm chìa khóa.',
+      qa: [['Tôi có phải nhảy thật không?', 'Không, trong các trò này bạn điều khiển robot bằng tay. Nếu muốn tự nhảy, hãy mở “{dodge}”.'], ['Trò nào hợp với người thích khám phá?', 'Trong “{beacon}” bạn tìm chìa khóa, mở cổng và cầu. Trong “{hedge}” bạn tìm đường trong mê cung.']],
+    },
+    kelime: {
+      name: 'Chữ và từ', head: 'Trò chơi chữ cái và từ ngữ cho trẻ', description: 'Viết chữ cái, tìm âm đầu, ghép tiếng, đoán từ bí mật, tìm lỗi chính tả. Trò chơi chữ miễn phí, bằng camera hoặc chạm.',
+      intro: 'Từ những chữ cái đầu tiên đến chính tả, mỗi bước học đọc và viết đều có một trò chơi.',
+      qa: [['Bé mới học đọc nên bắt đầu với trò nào?', '“{trace}” luyện viết chữ cái, “{onset}” luyện âm đầu của từ. Sau đó là “{syllables}” và “{words}”.'], ['Bé đọc tốt thì chơi gì?', '“{typo}”, “{yarn}” và “{lantern}” cần chú ý nhiều hơn. Để học ngoại ngữ thì có “{lingo}”.']],
+    },
+    yaratici: {
+      name: 'Sáng tạo và trang trí', head: 'Trò chơi nấu ăn, trang trí nhà và tô màu', description: 'Nấu ăn, trang trí nhà, làm vườn, chăm robot em bé, tô màu tranh, làm mặt nạ. Miễn phí, bằng camera hoặc chạm, không cần tải.',
+      intro: 'Ở đây, làm ra thứ gì đó quan trọng hơn chiến thắng: nấu, trang trí, tô màu và xây dựng.',
+      qa: [['Bé thích vẽ nên chơi trò nào?', '“{color}” có tranh để tô màu, “{free}” cho vẽ tự do trong không trung, còn “{mask}” để làm mặt nạ con vật.'], ['Trò nào về nhà cửa và chăm sóc?', '“{cottage}” để trang trí nhà, “{bistro}” để nấu ăn, “{orchard}” để trồng rau và “{pamper}” để chăm robot em bé.']],
     },
   },
   ja: {
@@ -499,6 +821,41 @@ export const TEXTS = {
       intro: '画面が1つあれば2人であそべます。競争するゲームも、力を合わせるゲームもあります。',
       qa: [['2人用はどうやって始めますか？', 'ゲームを始めて、2人用の版を選んでください。順番にあそぶゲームと、同時にあそぶゲームがあります。'], ['ネットで知らない人とあそびますか？', 'このページの版ではあそびません。2人とも同じ画面の前であそび、対戦相手をさがす機能もありません。インターネットであそぶ版には、名前に「オンライン」と書いてあります。そこにもチャットはなく、ニックネームはおとなが許可したときだけ表示されます。']],
     },
+    hayvan: {
+      name: 'どうぶつ', head: '動物ゲーム：ライオン、ネコ、イルカなど', description: 'キツネ、ライオン、ネコ、イルカ、ワシになって、森や海や空をめぐり、子どもを守ろう。無料の動物ゲーム、カメラでもタッチでも。',
+      intro: '動物の目で世界を見てみましょう。食べものをさがし、かくれ、飛んだり泳いだりして子どもの世話をします。動物ごとに1つのゲームがあります。',
+      qa: [['どんな動物がいますか？', '森のキツネ、リス、クマ、オオカミ、あたたかい国のライオン、ゾウ、カンガルー、海のイルカ、タコ、ウミガメ、空のワシ、フクロウ、ハチがいます。'], ['動物について何が学べますか？', '「{eyes}」では動物に世界がどう見えるか、「{homes}」ではどの動物がどこにすむかがわかります。']],
+    },
+    uzay: {
+      name: 'うちゅう', head: '子ども向けの宇宙ゲーム', description: '惑星をならべる、月に着陸する、人工衛星を打ち上げる、宇宙ステーションを作る。無料の宇宙ゲーム、カメラでもタッチでも。',
+      intro: '宇宙について学びながら、自分で宇宙船も動かせます。知識を使うゲームも、すばやい手が大切なゲームもあります。',
+      qa: [['宇宙のことが学べるのはどれですか？', '「{solar}」は惑星の順番、「{orbit}」は人工衛星、「{station}」は宇宙ステーションの部品のゲームです。'], ['宇宙船を動かせるのはどれですか？', '「{meteor}」と「{patrol}」では岩をどかし、「{lander}」では月にそっと着陸します。']],
+    },
+    spor: {
+      name: 'ボールとスポーツ', head: 'スポーツゲーム：サッカー、バスケ、ボウリング', description: 'ゴールを守る、PKをける、シュートを決める。ボウリング、ミニゴルフ、テニス、ビリヤードも。無料、カメラでもタッチでも。',
+      intro: '手で投げたり、足でリフティングしたり、体全体で止めたり。すべてブラウザで動きます。',
+      qa: [['本当に体を動かせるのはどれですか？', '「{kick}」と「{keeper}」は体全体の動きを見るので、立ってあそびます。ほかのゲームは手だけで大丈夫です。'], ['2人であそべるものはありますか？', 'はい。「{pong}」と「{hockey}」は同じ画面で2人でもあそべます。']],
+    },
+    yaris: {
+      name: '車とレース', head: '車、自転車、レースのゲーム', description: 'レースカー、大きなタイヤのトラック、自転車、ソリを運転して障害物をこえよう。無料のレースゲーム、カメラでもタッチでも。',
+      intro: 'あなたの手がハンドルです。相手を追いぬくゲームも、たおれずにゴールをめざすゲームもあります。',
+      qa: [['どんな乗りものがありますか？', '「{racer}」はレースカー、「{climber}」はオフロードカー、「{trial}」は大きなタイヤのトラック、「{bike}」は自転車、「{sled}」はソリです。'], ['ハンドルなしでどう運転しますか？', 'カメラを使うときは手を動かします。カメラなしなら「{touch}」を押して、指かマウスで動かします。']],
+    },
+    macera: {
+      name: '冒険とジャンプ', head: '走る、とぶ、冒険するアクションゲーム', description: '走る、ジャンプする、ロープでゆれる、ロケットで飛ぶ、迷路をぬける、島を探検する。無料の冒険ゲーム、カメラでもタッチでも。',
+      intro: 'ロボットを動かすのはあなたです。丸太をとびこえ、雲にのぼり、かぎを見つけましょう。',
+      qa: [['自分もジャンプしますか？', 'いいえ、これらのゲームでは手でロボットを動かします。自分でジャンプしたいときは「{dodge}」を開いてください。'], ['探検が好きな子にはどれがいいですか？', '「{beacon}」ではかぎをさがし、門や橋を開きます。「{hedge}」では迷路の道を見つけます。']],
+    },
+    kelime: {
+      name: '文字とことば', head: '子ども向けの文字とことばのゲーム', description: '文字をなぞる、はじめの音を見つける、音をつなぐ、かくれたことばを当てる。無料のことばゲーム、カメラでもタッチでも。',
+      intro: 'はじめての文字から正しい書き方まで、読み書きの段階ごとにゲームがあります。',
+      qa: [['読み始めた子はどれから始めますか？', '「{trace}」は文字の書き方、「{onset}」はことばのはじめの音の練習です。次は「{syllables}」と「{words}」です。'], ['よく読める子にはどれがいいですか？', '「{typo}」「{yarn}」「{lantern}」はもっと注意がいります。外国語には「{lingo}」があります。']],
+    },
+    yaratici: {
+      name: 'つくる・かざる', head: '料理、もようがえ、ぬりえのゲーム', description: '料理をする、家をかざる、畑を育てる、赤ちゃんロボットの世話をする、ぬりえをする。無料、カメラでもタッチでもあそべます。',
+      intro: '勝つことより、作ることを楽しむゲームです。料理して、かざって、ぬって、組み立てましょう。',
+      qa: [['絵が好きな子にはどれがいいですか？', '「{color}」はぬりえ、「{free}」は空中で自由にお絵かき、「{mask}」は動物のお面づくりです。'], ['家やお世話のゲームはどれですか？', '「{cottage}」は家のかざりつけ、「{bistro}」は料理、「{orchard}」は野菜づくり、「{pamper}」は赤ちゃんロボットのお世話です。']],
+    },
   },
 };
 
@@ -508,7 +865,7 @@ const link = (id, lang) => { const t = TEXTS[lang][id]; return { id, slug: GROUP
 export const groups = lang => GROUP_IDS.map(id => link(id, lang));
 export const groupGames = (id, games) => { const { pick, match } = GROUPS[id]; return pick ? pick.map(p => games.find(g => g.id === p)) : games.filter(match); };
 // Oyun sayfasının üstündeki yol için: oyunun asıl bölümü.
-export const homeGroup = (game, lang) => link(['beden', 'muzik'].includes(game.category) ? game.category : ['matematik', 'fen', 'zeka'].find(id => GROUPS[id].pick.includes(game.id)) || 'el', lang);
+export const homeGroup = (game, lang) => link(['beden', 'muzik'].includes(game.category) ? game.category : ['hayvan', 'uzay', 'matematik', 'fen', 'kelime', 'spor', 'yaris', 'macera', 'yaratici', 'zeka'].find(id => GROUPS[id].pick.includes(game.id)) || 'el', lang);
 // Oyun sayfasının altındaki öneriler: aynı bölümde bu oyundan sonra gelenler, yetmezse sıradaki öteki oyunlar. Sıra döner, böylece her oyuna başka oyunlardan bağlantı gelir.
 export function neighbours(game, games, n) {
   const after = list => { const i = list.indexOf(game); return [...list.slice(i + 1), ...list.slice(0, i)]; };

@@ -6,7 +6,7 @@ import '@fontsource/rubik/latin-800.css'; import '@fontsource/rubik/latin-ext-80
 import '../styles/site.css';
 // Rubik'te Vietnamca harf yok. Vietnamca sayfada aynı adla Nunito verilir, böylece oyun ekranındaki yazılar da onu kullanır. Japoncada cihazın kendi yazı tipi görünür.
 import viLatin from '@fontsource-variable/nunito/files/nunito-latin-wght-normal.woff2?url'; import viExt from '@fontsource-variable/nunito/files/nunito-vietnamese-wght-normal.woff2?url';
-import { SITE, ADS } from '../config/site.js'; import Languages from '../components/Languages.astro'; import CardLink from '../components/CardLink.astro'; import { texts, bare, LANGS, INFO } from '../i18n/index.js'; import { groups, TEXTS } from '../i18n/bolumler.js'; import { QUESTIONS } from '../i18n/sorular.js'; import { FAMILIES } from '../i18n/aileler.js'; import { PRINCIPLES } from '../i18n/ilkeler.js'; import { SPONSOR_TEXTS } from '../i18n/sponsorlar.js'; import { APP, APP_TEXTS } from '../i18n/uygulama.js'; import { CATALOG } from '../data/catalog.js';
+import { SITE, ADS } from '../config/site.js'; import Languages from '../components/Languages.astro'; import CardLink from '../components/CardLink.astro'; import { texts, bare, fallback, LANGS, INFO } from '../i18n/index.js'; import { groups, TEXTS } from '../i18n/bolumler.js'; import { QUESTIONS } from '../i18n/sorular.js'; import { FAMILIES } from '../i18n/aileler.js'; import { PRINCIPLES } from '../i18n/ilkeler.js'; import { SPONSOR_TEXTS } from '../i18n/sponsorlar.js'; import { APP, APP_TEXTS } from '../i18n/uygulama.js'; import { CATALOG } from '../data/catalog.js';
 const { lang } = Astro.params, { site, ui } = texts(lang), to = p => `/${lang}${p}`;
 const { title, description = site.description, image = `/og/${lang}.jpg`, wide = false, schema = null, noindex = false } = Astro.props;
 const full = title ? `${title} | ${SITE.name}` : `${SITE.name}: ${site.title}`;
@@ -31,7 +31,7 @@ const nav = [[to('/'), ui.games], ...(APP ? [] : [[to('/tv/'), ui.tv]]), [to('/n
 {!APP && SITE.googleVerification && <meta name="google-site-verification" content={SITE.googleVerification}>}
 {ADS.publisherId && <meta name="google-adsense-account" content={ADS.publisherId}>}
 {abs(here) && <link rel="canonical" href={abs(here)}>}
-{!noindex && abs(here) && <>{LANGS.map(l => <link rel="alternate" hreflang={l} href={abs(`/${l}${bare(here)}`)}>)}<link rel="alternate" hreflang="x-default" href={abs(bare(here))}></>}
+{!noindex && abs(here) && <>{LANGS.map(l => <link rel="alternate" hreflang={l} href={abs(`/${l}${bare(here)}`)}>)}<link rel="alternate" hreflang="x-default" href={abs(fallback(bare(here)))}></>}
 <meta property="og:type" content="website"><meta property="og:locale" content={INFO[lang].locale}><meta property="og:site_name" content={SITE.name}>
 <meta property="og:title" content={full}><meta property="og:description" content={description}>
 {abs(image) && <><meta property="og:image" content={abs(image)}><meta property="og:url" content={abs(here)}><meta name="twitter:card" content="summary_large_image"></>}
