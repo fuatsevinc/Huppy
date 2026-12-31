@@ -109,6 +109,7 @@ export const scenes = {
   bee: ['#ffe89a','#c98a08','yaban-ari'],
   octopus: ['#f2a58c','#7a2a3a','yaban-ahtapot'],
   snake: ['#2fa58c','#17456f','robot-tamam robot-sevinc'],
+  halo: ['#1f3a7a','#1d5a48','isik-cemberi robot-merhaba'],
   sprinkler: ['#35b8d8','#e6c07c','kule-bekcisi robot-merhaba pil'],
   shield: ['#6cc4f0','#5aa84a','bahce-kalkani robot-merhaba pil'],
   marble: ['#3a2f8f','#16808f','bilye-yolu robot-merhaba yildiz'],
@@ -722,6 +723,13 @@ export function paint(ctx, id, time, target) {
       if(t<meet){ const [a,b]=p(k); drawMini(x,a,b-Math.abs(Math.sin(time*4))*2,5.4,MINIS[7],{t:time,wave:true}); }
       x.beginPath(); for(let i=0;i<=n*4;i++){ const [a,b]=p(u0-i*.075); i?x.lineTo(a,b):x.moveTo(a,b); } x.lineJoin='round'; x.strokeStyle='#1c1430'; x.lineWidth=3.4; x.stroke(); x.strokeStyle='#5ff4ff'; x.lineWidth=1.5; x.stroke();
       for(let i=n;i>0;i--){ const [a,b]=p(u0-i*.3); drawMini(x,a,b,4.8,MINIS[i===5?7:i-1],{t:time+i}); } { const [a,b]=p(u0); draw(t>meet&&t<meet+1?'robot-sevinc':'robot-tamam',a,b-3,23); } break;
+    }
+    case 'halo': {
+      // Robotun çevresinde fenerler döner; gölge yaklaşır, ışık değince ateş böceğine dönüşür.
+      const u=(time*.34)%1, glow=(a,b,r,c)=>{ const g=x.createRadialGradient(a,b,0,a,b,r); g.addColorStop(0,c); g.addColorStop(1,'rgba(255,200,80,0)'); x.fillStyle=g; x.beginPath(); x.arc(a,b,r,0,7); x.fill(); }, dot=(a,b,r,c)=>{ x.fillStyle=c; x.beginPath(); x.arc(a,b,r,0,7); x.fill(); }; for(let i=0;i<22;i++) dot((i*37)%100,(i*53)%100,1.3,['#ffffff','#ff9fd0','#9fb4ff'][i%3]); glow(50,54,46,'rgba(255,214,110,.75)');
+      const shade=(a,b,r,c)=>{ x.fillStyle=c; x.beginPath(); for(let i=0;i<=28;i++){ const q=i/28*Math.PI*2, z=r*(i%2?1.18:.95); x.lineTo(a+Math.cos(q)*z,b+Math.sin(q)*z); } x.fill(); for(const s of [-1,1]){ dot(a+s*r*.38,b-r*.1,r*.30,'#fff0a0'); dot(a+s*r*.34,b-r*.06,r*.15,'#1a1030'); } };
+      for(const [d,f,c] of [[.4,0,'#4c3ba0'],[2.6,.36,'#8a3f98'],[4.5,.68,'#2f7ab8']]){ const q=(u+f)%1, R=60-q*42, a=50+Math.cos(d+q*.5)*R, b=54+Math.sin(d+q*.5)*R*.86; if(q<.72) shade(a,b,7.5,c); else { const w=(q-.72)/.28; glow(a,b,9*(1-w)+4,'rgba(255,225,90,.95)'); dot(a+(50-a)*w,b+(54-b)*w,2.2,'#ffe14a'); } }
+      for(let i=0;i<3;i++){ const q=time*1.8+i*2.094, a=50+Math.cos(q)*27, b=56+Math.sin(q)*21; glow(a,b,9,'rgba(255,170,50,.8)'); dot(a,b,3.4,'#ffb02e'); dot(a,b,2,'#fff3b0'); } draw('robot-merhaba',50,54,44,Math.sin(time*3)*.05); break;
     }
     case 'sprinkler': {
       // Balon yoldan gelir, fıskiyenin suyu her değdiğinde rengi değişir.

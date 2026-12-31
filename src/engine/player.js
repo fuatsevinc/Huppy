@@ -137,6 +137,7 @@ import './clump.js';
 import './marble.js';
 import './shield.js';
 import './sprinkler.js';
+import './halo.js';
 import './sling.js';
 import './balloons.js';
 import './rain.js';
