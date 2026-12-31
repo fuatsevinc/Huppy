@@ -6782,6 +6782,11 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Sonuç · 30.12.2026** — [Taslak #479](https://github.com/fuatsevinc/Huppy/pull/479) · [Oyun sayfası](https://fa5e81c3.huppio.pages.dev/tr/oyun/varil-kulesi/) · [Yatay](https://fa5e81c3.huppio.pages.dev/kapaklar/varil-kulesi.webp) · [Kare](https://fa5e81c3.huppio.pages.dev/kapaklar/varil-kulesi-kare.webp) · [Saydam simge](https://fa5e81c3.huppio.pages.dev/sprites/varil.webp). Arama kartı ve oyun kapağı 390 ve 1280 pikselde doğrulandı. Paketteki 19 WebP deneme adresinde birebir doğrulandı. Derleme, 38 görsel kontrolü ve tabanın 1.449 testi geçti. Ritim testindeki ses taklidinde fx ve note eksik olduğu için konsolda TypeError görüldü. GitHub testi #631 geçti. Gerçek cihaz denenmedi. Birleştirme ve canlı yayın yapılmadı.
 - **Rapor:** Yeni oyun Varil kulesi yayında: robot şelalenin yanındaki kuleye tırmanıyor, varillerin üstünden atlıyor.
 
+### 2026-12-31 | Claude (ses konuşması) | HUP-346 | Yayında | Robotun sesi "Ses 1" | PR 503
+
+- Fuat "Yayınla" dedi, PR 503 kare birleştirmeyle canlı dala alındı (c7be85df). On dilden beşer kayıt huppio.com'dan indirilip depodakiyle karşılaştırıldı, hepsi aynı. Gerçek telefonda denenmedi.
+- **Rapor:** Robot, oyunlardaki cümleleri artık on dilde yeni sesiyle, hecelemeden okuyor; huppio.com'da yayında.
+
 ### 2026-12-31 | Claude (ses konuşması) | HUP-346 | Hazır, Fuat'ın yayın onayı bekleniyor | Robotun sesi "Ses 1" ile yeniden kaydedildi | PR 503
 
 > Ses 1 güzel
