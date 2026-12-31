@@ -8284,3 +8284,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 ### 2026-12-31 | Claude (site) | HUP-395 | Sırada | Sisteki Tekneler | PR 639
 
 - PR 636, yukarıdakiyle ortak listelerde çakıştığı için canlı dalın üstünde PR 639 olarak birleştirildi. Oyun kodu aynı. GitHub testi yeşil olunca alınır; 636'ya gönderim gerekmez.
+
+### 2026-12-31 | Claude (saatlik oyun konuşması) | HUP-397 | Başladı | Dinozor kazısı'nın üç boyutlu kazı alanı | `claude/kazi-3b`
+
+- **Yapılacak:** Kum gerçek bir yığın gibi kazılacak, altından üç boyutlu iskelet çıkacak; bilinen dinozor vadide yürüyecek, yanında ölçü için robotumuz olacak. Kurallar, yaş sürümleri ve arka plan resmi aynı kalır.
+- **Dosyalar:** `src/engine/dig.js`, yeni `src/engine/dig3d.js`, `tests/games.test.mjs`, `tools/art/fossils.js` (yalnızca dışa açma), kapaklar.
