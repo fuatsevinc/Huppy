@@ -3219,6 +3219,20 @@ test('güneş sistemi: gezegenler, tabla ve yazılar ekrana sığar, birbirine b
     for (const b of B) { assert.ok(b.x - b.r > 0 && b.x + b.r < W && b.y + b.r * 1.35 < H * .885, `${m} tabla ${b.y}`); assert.ok(b.y - b.r * .85 > low - 1, `${m} tabla üst ${b.y - b.r} ${low}`); for (const c of B) if (c !== b) assert.ok(D(b, c) > b.r * 1.4, m); } if (Q.ask !== undefined) { assert.ok(P.card.y - P.card.h / 2 > low - 1, `${m} kart ${P.card.y - P.card.h / 2} ${low}`); assert.ok(P.card.y + P.card.h / 2 < H * .88, m); } }
 });
 
+test('güneş sistemi: üç boyutlu sahneye her gezegen bir kez, doğru yerde gider; sahne yoksa düz çizilir', () => {
+  for (const k of [...PLANETS, 'bulut', 'halka']) assert.ok(existsSync(new URL(`../public/gunes/${k}.webp`, import.meta.url)), k);
+  const doc = globalThis.document, soft = new Proxy({}, { get: (o, k) => k in o ? o[k] : () => ({ addColorStop() {} }), set: (o, k, v) => { o[k] = v; return true; } }); globalThis.document = { createElement: () => ({ getContext: () => soft }) };
+  try { for (const touch of [true, false]) for (const [W, H] of [[1280, 720], [720, 1560]]) for (const mode in TRIPS) {
+    const calls = [], seen = [], pen = new Proxy({}, { get: (o, k) => k in o ? o[k] : (...a) => { calls.push([k, ...a]); return k === 'measureText' ? { width: 10 } : { addColorStop() {} }; }, set: (o, k, v) => { o[k] = v; return true; } }), art = {};
+    const g = new Game('solar', W, H, null, { touch, mode }); g.wait = 0; g.met = true; g.solarDeal(); g.view = { scene: { solar: true, seat() {}, sky() {}, render: o => { seen.push(o); return art; } } }; g.solarDraw(pen); const Q = g.solar_, P = g.solarPlace(), one = seen.at(-1), solid = one.balls.filter(b => !b.ghost), m = `${mode} ${W} ${touch}`;
+    assert.equal(calls.filter(c => c[0] === 'drawImage').length, 1, `${m}: düz resim çizilmez`); assert.equal(new Set(solid.map(b => b.k)).size, solid.length, m);
+    const words = calls.map((c, i) => c[0] === 'fillText' ? i : -1).filter(i => i >= 0), blit = calls.findIndex(c => c[0] === 'drawImage'); assert.ok(words.every(i => i > blit), `${m}: yazılar gezegenlerin üstünde`);
+    if (Q.row) { assert.deepEqual(solid.map(b => b.k), Q.row); assert.equal(one.star, null); } else { assert.equal(solid.length, 8, m); assert.equal(one.star.x, P.sun.x); for (const b of solid.filter(b => Q.in.has(b.k))) { const a = P.at(PLANETS.indexOf(b.k)); assert.ok(Math.hypot(a.x - b.x, a.y - b.y) < g.U * .01, b.k); } assert.equal(one.balls.length - solid.length, TRIPS[mode].ghost ? Q.things.length : 0); const far = i => Math.hypot(P.at(i).x - P.sun.x, P.at(i).y - P.sun.y); assert.ok(one.belt.a - one.belt.w > far(3) && one.belt.a + one.belt.w < far(4), 'kuşak Mars ile Jüpiter arasında'); }
+    if (!Q.row) { for (const o of [...Q.things]) g.solarPut(o, PLANETS.indexOf(o.kind)); g.solar_.t = 1; g.solarDraw(pen); const won = seen.at(-1); assert.equal(won.balls.length, 8); assert.ok(won.star && won.belt.a > 0 && won.belt.b > 0, m); }
+    g.view = null; calls.length = 0; g.solarDraw(pen); assert.ok(calls.filter(c => c[0] === 'drawImage').length > 1, `${m}: sahnesiz düz çizim`);
+  } } finally { globalThis.document = doc; }
+});
+
 // --- Haritada bul ---
 const mapper = (mode, W = 1280, H = 720) => { const g = new Game('atlas', W, H, null, { touch: true, mode }), t = new Touch(), step = (n = 1) => { for (let i = 0; i < n && !g.over; i++) g.update(1 / 60, t.hands(g, 1 / 60)); }; g.wait = 0; step(60); return { g, t, step }; };
 const pointAt = (s, k) => { const p = s.g.atlasXY(spotOf(k)); tap(s, p.x, p.y); s.step(2); };
