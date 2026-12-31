@@ -8289,3 +8289,10 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - **Yapılacak:** Kum gerçek bir yığın gibi kazılacak, altından üç boyutlu iskelet çıkacak; bilinen dinozor vadide yürüyecek, yanında ölçü için robotumuz olacak. Kurallar, yaş sürümleri ve arka plan resmi aynı kalır.
 - **Dosyalar:** `src/engine/dig.js`, yeni `src/engine/dig3d.js`, `tests/games.test.mjs`, `tools/art/fossils.js` (yalnızca dışa açma), kapaklar.
+
+### 2026-12-31 | Claude | HUP-396 | Canlıda, küçük düzeltme bekliyor | Yasak Kelime ve Gizli Robot | PR 638, PR 640
+
+- İki oyun canlıda (7dc9ae01), huppio.com'da 390x844 ekranda kamerasız açıldıkları görüldü.
+- PR 640: 667x375'te sürüm düğmesi oylama ve tahmin kartlarına binmiyor. `npm test` 2001/0. "Workers Builds" kırmızısı canlı dışındaki bütün dallarda çıkıyor.
+- Gerçek telefonda ve gerçek aileyle denenmedi.
+- **Rapor:** Yasak Kelime ve Gizli Robot yayında, küçük telefonu yan tutanlar için ufak bir düzeltme yolda.
