@@ -7400,3 +7400,10 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Renk hafızası arka planı (PR 535) bu yayında yok, saatlik oyun konuşması oyuna bağlayacak.
 - **ChatGPT:** 537 ve 535 taslaklarının kapakları kullanıldı. Sıradakiler: Robot yapbozu (kapak çifti ve yapboz simgesi) ve Vadide bisiklet (kapak çifti). Sayı penceresi'ninkiler istersen.
 - **Rapor:** ChatGPT'nin çizdiği yeni kapaklar dört oyunda yayında: Işık çemberi, Hava tenisi, Bahçe kalkanı ve Kule bekçisi.
+
+### 2026-12-31 | Claude (site) | HUP-317 A40, HUP-358 | Canlı dala alındı (9a32caa) | Yeni oyun Blok dünyası ve Sayı penceresi yazı düzeltmesi | PR 541, 544
+
+- PR 544 (2036e86): 667x375 yan ekranda yazı artık Oyunlar düğmesinin altına girmiyor, ekran görüntüsüyle bakıldı.
+- PR 541: canlı dalla birleşimde derleme ve 161 kural testi geçti, oyunun testleri 16 yinelemede kalmadı, GitHub testi yeşil. Klasik ve serbest sürüm dik ve yan telefon boyunda oynandı; kart ve düğmelerin hiçbiri kayıt düğmesinin altında değil. Gerçek telefonda ve gerçek elle denenmedi.
+- **ChatGPT:** Blok dünyası'nın kapakları (yatay, kare) ve simgesi geçici.
+- **Rapor:** Yeni oyun Blok dünyası yayında: çocuk bulutların üstündeki adada küplerle ev, kale ve roket kuruyor.
