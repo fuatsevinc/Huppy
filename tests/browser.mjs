@@ -574,20 +574,21 @@ const jobs = {
   },
 };
 let bad = 0;
-// Ortak alanların büyük üç boyutlu sahneleri (HEAVY) tek sırada, birbiri ardına açılır: ikisi birden ekran kartı olmayan makineyi doldurur, sayfa tıklamaya cevap veremez.
+// Ortak alanların büyük üç boyutlu sahneleri (HEAVY) önce ve tek başına açılır: yanında başka deneme olursa ekran kartı olmayan makine dolar, sayfalar tıklamaya cevap veremez.
 // Aynı anda en çok iki sahne: el ve beden takibi işlemciyi doldurur, yavaş makinede oyun saati ilerleyemez ve süre dolar.
 // PARCA=1/2: denemelerin yalnızca bir bölümü çalışır. GitHub'da parçalar aynı anda çalışır, birlikte hepsini kapsar.
 const [part, parts] = (process.env.PARCA || '1/1').split('/').map(Number);
 if (!(part >= 1 && part <= parts)) throw new Error('PARCA 1/2 gibi olmalı');
 const queue = Object.entries(jobs).filter(([n], i) => n.includes(process.argv[2] || '') && i % parts === part - 1);
-const HEAVY = /çoklu oyun|paylaşılan bağlantı|ekran kartı/, next = lane => { const i = queue.findIndex(([n]) => HEAVY.test(n) === !lane); return i >= 0 ? queue.splice(i, 1)[0] : lane ? null : queue.shift(); };
-await Promise.all(Array.from({ length: 2 }, async (_, lane) => {
-  for (let job; (job = next(lane));) {
+const HEAVY = /çoklu oyun|paylaşılan bağlantı|ekran kartı/, heavy = queue.filter(([n]) => HEAVY.test(n)), light = queue.filter(([n]) => !HEAVY.test(n));
+const run = async list => {
+  for (let job; (job = list.shift());) {
     const [n, f] = job;
     const opened = [];
     try { await mine.run(opened, f); console.log('✓ ' + n); } catch (e) { bad++; console.log('✗ ' + n + '\n  ' + e.message.split('\n').slice(0, 20).join('\n  ')); }
     await Promise.all(opened.map(c => c.close().catch(() => {})));
   }
-}));
+};
+await run(heavy); await Promise.all([run(light), run(light)]);
 if (errors.length) { bad++; console.log('Sayfa hataları:\n' + [...new Set(errors)].join('\n')); }
 await browser.close(); await srv.stop(); process.exit(bad ? 1 : 0);
