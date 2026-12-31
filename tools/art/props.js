@@ -297,6 +297,13 @@ export const PROPS = {
     const cam = mat('#cfeaff', { transparent: true, opacity: .26, roughness: .05, clearcoat: 1, side: THREE.DoubleSide, depthWrite: false }), rim = mat('#58efff', { roughness: .2, clearcoat: 1 }), hoop = (y, r, w) => { const o = new THREE.Mesh(new THREE.TorusGeometry(r, w, 16, 90), rim); return at(o, 0, y, 0, Math.PI / 2 - .25); }, wall = at(new THREE.Mesh(new THREE.CylinderGeometry(70, 70, 132, 64, 1, true), cam), 0, 10, 0, .25);
     return G(at(G(PLANET_ART.jupiter()), -20, 36, 0, 0, 0, 0, .52), at(G(PLANET_ART.dunya()), 38, 48, 10, 0, 0, 0, .33), at(G(PLANET_ART.mars()), 30, 4, 10, 0, 0, 0, .25), at(G(PLANET_ART.gunes()), -4, -66, 0, 0, 0, 0, .3), wall, hoop(-54, 70, 5), at(disc(73, 14, mat('#e6ecf6', { roughness: .25, clearcoat: 1 })), 0, 82, 0, .25));
   }],
+  // Üç resimli kare ve parlayan boşluk.
+  'bos-kare': [() => {
+    const g = G(), tile = (X, Y, c, f) => { const o = G(), b = new THREE.Mesh(new RoundedBoxGeometry(92, 92, 30, 6, 12), mat('#f4e2bd')); o.add(b); const top = new THREE.Mesh(new RoundedBoxGeometry(80, 80, 10, 5, 5), mat(c, { roughness: .15 })); top.position.z = 14; o.add(top); f?.(o); o.position.set(X, Y, 0); g.add(o); return o; }, put = (o, geo, c, X, Y, Z = 22) => { const m = new THREE.Mesh(geo, mat(c)); m.position.set(X, Y, Z); o.add(m); return m; };
+    const tray = new THREE.Mesh(new RoundedBoxGeometry(222, 222, 26, 6, 13), mat('#7a4724')); tray.position.z = -26; g.add(tray);
+    tile(-50, 50, '#4db8ff', o => { put(o, new THREE.SphereGeometry(20, 32, 20).scale(1, 1, .4), '#ffd23a', 8, 6); }); tile(50, 50, '#4db8ff', o => { put(o, new THREE.SphereGeometry(15, 24, 16).scale(1.5, .8, .4), '#ffffff', 4, 4); put(o, new THREE.SphereGeometry(12, 24, 16).scale(1, 1, .4), '#ffffff', -6, 12); }); tile(-50, -50, '#5cc85a', o => { put(o, new THREE.SphereGeometry(9, 20, 14).scale(1, 1, .5), '#ffcf2e', 0, 4, 24); for (let i = 0; i < 6; i++) { const a = i / 6 * TAU; put(o, new THREE.SphereGeometry(10, 20, 14).scale(1, 1, .4), '#ff5c8a', Math.cos(a) * 17, 4 + Math.sin(a) * 17); } });
+    const hole = new THREE.Mesh(new RoundedBoxGeometry(88, 88, 8, 4, 4), mat('#19d3d8', { emissive: '#12b9c4', emissiveIntensity: .7 })); hole.position.set(50, -50, -12); g.add(hole); g.rotation.set(-.42, .38, .10); g.scale.setScalar(.76); const o = G(); o.add(g); return o;
+  }],
   // Turuncu küçük tekne: ahşap güverte, beyaz küpeşte, sarı bayrak, can simidi.
   'liman-tekne': [() => {
     const g = G(), sh = new THREE.Shape(); sh.moveTo(-86, 34); sh.quadraticCurveTo(-20, 22, 40, 28); sh.quadraticCurveTo(80, 34, 104, 56); sh.quadraticCurveTo(86, -10, 48, -34); sh.lineTo(-62, -34); sh.quadraticCurveTo(-84, -10, -86, 34);
