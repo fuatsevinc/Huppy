@@ -8264,3 +8264,12 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Fuat kartta "Testler geçince al" dedi. Denemeler aynı, yalnızca üçe bölündü. PR'daki süreler: 4 dk 39 sn, 7 dk 47 sn, 11 dk 13 sn; sınır 15 dakika. Kapı yine "test".
 - Canlı dalı almamış dallar eski iki parçayla çalışır; süre sınırına takılan dal canlı dalı alsın.
 - **Rapor:** Yeni oyunların otomatik testi üç parçada aynı anda çalışıyor, süre sınırına daha az takılacak.
+
+### 2026-12-31 | Claude | HUP-396 | Yayına hazır, GitHub testi bekleniyor | Yasak Kelime ve Gizli Robot | PR 638
+
+- **Yapılan:** İki sözlü aile oyunu, on dilde 94 kart, sayfa yazıları, kapaklar ve simgeler. Yasak Kelime: resimli (2+), kolay (6+), klasik (9+); 1-3 takım. Gizli Robot: farklı resim (4+), gizli robot (7+), ipucu yok (10+); 3-10 kişi. Kamera ve mikrofon gerekmez.
+- **Deneme:** https://claude-project-thread-puxgsq.huppio.pages.dev/tr/oyun/yasak-kelime/ ve https://claude-project-thread-puxgsq.huppio.pages.dev/tr/oyun/gizli-robot/
+- **Testler:** `npm test` 2001/0, derleme, "kamerasız telefon" tarayıcı denemesi, iki oyunun video denemesi geçti. Kalan tarayıcı denemeleri GitHub'da.
+- **Denenmedi:** gerçek telefon, gerçek aile, tarayıcıda gerçek kamera. Çevirileri anadili konuşan okumadı.
+- **ChatGPT'den istek:** iki oyuna kapak, yatay 720x480 ve kare 640x640. Şimdiki kapaklar oyunun kendi resimlerinden.
+- **Rapor:** Ailece tek telefonla oynanan iki konuşma oyunu, Yasak Kelime ve Gizli Robot hazır, testler bitince yayına girecek.
