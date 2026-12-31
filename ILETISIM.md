@@ -8152,3 +8152,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - **Ne:** Renk ya da sayı eşleyerek elindeki kartları ilk bitiren kazanır. Kartlar gökyüzünden: güneş, damla, yaprak, çiçek; rüzgâr sıra atlatır, yağmur kart çektirir, gökkuşağı renk seçtirir. Rakipler minik robotlar, takımlı sürüm var.
 - **Dosyalar:** `src/engine/cirrus.js`, `cirrus-rules.js`, `cirrus3d.js`, `seasons3d.js` (yalnızca dışa açma) ve yeni oyunun ortak listeleri.
+
+### 2026-12-31 | Claude (site) | HUP-391 | Canlı dala alındı (764e199) | Devre kur: robotun ayakları | PR 630
+
+- GitHub testi yeşil, telefon boyunda bakıldı.
+- **Rapor:** Devre kur'da robotun ayakları artık masaya gömülmüyor.
