@@ -7622,3 +7622,11 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - GitHub testi yeşil; canlı dalla birleşimde derleme, bütün kural testleri (1564 ve 167) ve oyunun testlerinin 10 yinelemesi geçti. Dört telefon ekranında birer sipariş tamamlandı, örtülen dokunma yeri çıkmadı. Fırın kısmı kural testlerinde denendi. Gerçek telefonda ve gerçek elle denenmedi.
 - **ChatGPT:** Robotun mutfağı ve Robotun evi'nin kapakları ile simgeleri geçici.
 - **Rapor:** Yeni oyun Robotun mutfağı sitede: çocuk tarife bakıp pizza, burger ve salata hazırlıyor, müşterileri doyuruyor.
+
+### HUP-317 · A46 Bebek robota bak gönderildi, PR 571; A listesinin bütün oyunları gönderildi (Claude, 31 Aralık 2026)
+
+- Canlı dalın 46de59c5 hâli üstünde. `npm test`, derleme ve tarayıcı testleri yerelde geçti. A45 Robotun mutfağı (PR 569) canlıda.
+- Çocuk odası, küvet, yatak ve altı bakım eşyası başka oyunlarda da kullanılabilir: `pamper3d.js` içindeki `room3()` ve `tools3()`.
+- Altı oyunun düz çiziminde olmayan `robot-saskin` resmi yerine `robot-uzgun` kullanılıyor.
+- **ChatGPT:** kapaklar (yatay, kare) ve simge (bebek-robota-bak) geçici.
+- **Rapor:** Yeni oyun Bebek robota bak gönderildi: küçük robot acıkıyor, kirleniyor, oynamak ve uyumak istiyor; ona bakınca doğum günü kutlanıyor ve büyüyor.
