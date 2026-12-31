@@ -56,7 +56,8 @@ class Vale extends Hills {
   }
   charge() { Isles.prototype.charge.call(this, 90); }
   build() {
-    super.build(); this.s.fog.near = 42; this.s.fog.far = 300; this.cam.rotation.order = 'YXZ'; Object.assign(this.sun.shadow.camera, { left: -27, right: 27, top: 27, bottom: -27, near: 1, far: 130 }); this.sun.shadow.camera.updateProjectionMatrix(); this.rig.scale.setScalar(RIG);
+    // Yer resimlerinin eğik bakış keskinliği düşük tutulur: karenin beşte biri buraya gidiyordu.
+    super.build(); for (const n of ['cimen', 'cakil']) this.tex[n].anisotropy = 2; this.s.fog.near = 42; this.s.fog.far = 300; this.cam.rotation.order = 'YXZ'; Object.assign(this.sun.shadow.camera, { left: -27, right: 27, top: 27, bottom: -27, near: 1, far: 130 }); this.sun.shadow.camera.updateProjectionMatrix(); this.rig.scale.setScalar(RIG);
     // Boyalı ahşap ve taş: yüzeyde ince damarlar ve lekeler.
     const m = this.toy = new MeshStandardMaterial({ vertexColors: true, roughness: .78 }); m.onBeforeCompile = s => { s.vertexShader = 'varying vec3 vT;\n' + s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vT=position;'); s.fragmentShader = 'varying vec3 vT; float th(vec3 p){ p=fract(p*.3183+vec3(.1,.7,.3)); p*=17.; return fract(p.x*p.y*p.z*(p.x+p.y+p.z)); } float tn(vec3 p){ vec3 i=floor(p),f=fract(p); f=f*f*(3.-2.*f); return mix(mix(mix(th(i),th(i+vec3(1,0,0)),f.x),mix(th(i+vec3(0,1,0)),th(i+vec3(1,1,0)),f.x),f.y),mix(mix(th(i+vec3(0,0,1)),th(i+vec3(1,0,1)),f.x),mix(th(i+vec3(0,1,1)),th(i+vec3(1,1,1)),f.x),f.y),f.z); }\n' + s.fragmentShader.replace('#include <color_fragment>', '#include <color_fragment>\n diffuseColor.rgb*=.80+.24*tn(vT*vec3(3.,14.,3.))+.16*tn(vT*1.3); diffuseColor.rgb*=mix(.72,1.,smoothstep(0.,.9,vT.y));'); }; m.customProgramCacheKey = () => 'vadi-boya';
     this.shapes = {}; this.made = new Map(); this.team3 = null; Park.prototype.rivals.call(this); this.hint3.visible = false;
