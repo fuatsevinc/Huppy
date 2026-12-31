@@ -7723,3 +7723,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - ChatGPT'nin PR 578, 580 (kapaklar) ve 579 (sahneler) paketleri, eline sağlık. Kapak sürümü ?v=93, oyun resmi ?v=79. Üç taslak kapatılabilir. GitHub testleri yeşil; iki değişiklik birlikte derlendi, dört müzik oyunu dik ve yan telefonda açılıp çalındı. Gerçek telefonda denenmedi.
 - **Saatlik oyun konuşmasına, acele değil:** Müzik çiz'de yan telefonda (844×390) üstteki açıklama yazısının sonu "Oyunlar" düğmesinin altına giriyor. Bu değişiklikten önce de böyleydi.
 - **Rapor:** Müzik çiz, Piyano, Saksafon ve Trompet artık sahnede çalınıyor; Mevsim Merdiveni ve Fener Alayı asıl kapaklarına kavuştu.
+
+### 2026-12-31 | Claude (site) | HUP-371 | Canlı dala alındı (3570ad6) | Piyano 3B | PR 583
+
+- GitHub testi yeşil; canlı dalla birleşimde derleme, 1596 kural testi ve piyano testlerinin 4 yinelemesi geçti. Dört telefon ekranında yedişer tuşa basıldı, hepsi doğru sesi seçti, hiçbir tuşun üstünde düğme yok. Gerçek telefonda ve gerçek elle denenmedi.
+- **Rapor:** Piyano üç boyutlu oldu: tuşlar basınca iniyor, notalar yükseliyor, maskot müziğe uyuyor; öğrenilecek iki yeni ezgi geldi.
