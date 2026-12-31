@@ -43,6 +43,7 @@ import { drawStone } from '../engine/tiles.js';
 import { cardBack, cardFace } from '../engine/seasons.js';
 import { drawPaper, drawSleeper } from '../engine/parade.js';
 import { HULL, drawBoat } from '../engine/quay.js';
+import { MIXES as NOOK, drawTile as nookTile, plate as nookPic } from '../engine/nook.js';
 let puzzle3 = null;
 import { drawTruck } from '../engine/depot.js';
 import { MINIS, drawMini } from '../engine/snake.js';
@@ -90,6 +91,7 @@ export const scenes = {
   four: ['#6fb6e8','#2f7a45','robot-sevinc robot-merhaba'],
   iq: ['#9a7bf0','#3a2a96','robot-dusun robot-sevinc'],
   panes: ['#8fd3ff','#2f5fae','robot-sevinc robot-merhaba'],
+  nook: ['#e6b06a','#8c5327','robot-sevinc robot-merhaba'],
   quay: ['#7fdcf2','#0d5f9c','robot-sevinc robot-merhaba'],
   parade: ['#6f5fd0','#191245','robot-sevinc robot-merhaba'],
   seasons: ['#a5ecd8','#12604f','robot-sevinc robot-merhaba'],
@@ -660,6 +662,13 @@ export function paint(ctx, id, time, target) {
     case 'panes': {
       // Sayılar sırayla bulunur, camlar renklenir, sonunda balık görünür.
       if(!paneCard){ let k=5; paneCard=split(9,()=>(k=(k*16807)%2147483647)/2147483647); paneCard.forEach((c,i)=>{ c.k=(i*4+2)%9; }); } const t=time%5.4, n=t*2.4-.8, lit=i=>Math.min(1,Math.max(0,(n-paneCard[i].k)*2.2)), bob=Math.sin(time*2)*1.2; drawPanes(x,paneCard,'balik',58,44,37,lit,i=>lit(i)<.5?paneCard[i].k+1:''); draw(n>9?'robot-sevinc':'robot-merhaba',21,78+bob,38); break;
+    }
+    case 'nook': {
+      // Robot boşluktan boşluğa atlar, üstünden atladığı kare yerine kayar.
+      const s=27, t=time%4.4, step=Math.min(3,t/.9|0), e=v=>{ v=Math.min(1,Math.max(0,v)); return v*v*(3-2*v); }, way=[4,5,8,8], u=step<2?e((t-step*.9)/.4):1, im=nookPic('uzay-kalkani',NOOK.orta), at=i=>[50+(i%3-1)*s,51+((i/3|0)-1)*s], from=way[step], to=way[Math.min(2,step+1)];
+      x.fillStyle='#54301a'; x.beginPath(); x.roundRect(50-s*1.5-3,51-s*1.5-3,s*3+6,s*3+6,4); x.fill(); x.fillStyle='#0c3f4c'; x.fillRect(50-s*1.5,51-s*1.5,s*3,s*3);
+      const cells=[0,1,2,3,-1,4,6,7,5]; for(let k=0;k<step&&k<2;k++){ cells[way[k]]=cells[way[k+1]]; cells[way[k+1]]=-1; } cells.forEach((v,i)=>{ if(v<0) return; let [X,Y]=at(i); if(step<2&&i===to){ const [a,b]=at(from); X+=(a-X)*u; Y+=(b-Y)*u; } nookTile(x,im,NOOK.orta,v,X,Y,s); });
+      const done=t>2.3; if(done) nookTile(x,im,NOOK.orta,8,at(8)[0],at(8)[1]-(1-e((t-2.3)/.3))*12,s); const [a,b]=at(from),[c,d]=at(to), X=a+(c-a)*u, Y=b+(d-b)*u-Math.sin(u*Math.PI)*9-(done?Math.abs(Math.sin(time*6))*5:0); draw(done?'robot-sevinc':'robot-merhaba',X,Y-1,25); break;
     }
     case 'quay': {
       // Yeşil tekne yukarı kayar, robotun teknesi açılan yoldan çıkar.
