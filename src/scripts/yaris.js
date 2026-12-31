@@ -6,7 +6,10 @@ import { fill } from '../i18n/oyun.js';
 import { players } from './oyuncu.js';
 
 export class RaceDay {
-  constructor($, hooks) { this.$ = $; this.hooks = hooks; this.T = JSON.parse($('yaris').dataset.yazi); this.link = null; this.at = ''; this.seen = ''; this.resting = false; $('yaryeni').onclick = () => hooks.again(); $('yarkapat').onclick = () => { this.shutBoard = true; this.board(); }; $('yarcagir').onclick = () => hooks.call(); }
+  constructor($, hooks, text = 'yazi') { this.$ = $; this.hooks = hooks; this.T = JSON.parse($('yaris').dataset[text]); this.link = null; this.at = ''; this.seen = ''; this.resting = false; }
+  // Düğmeler: yeni yarış, kapat.
+  main() { this.hooks.again(); }
+  hide() { this.shutBoard = true; this.board(); }
   get on() { return !!this.link; }
   // Oyun ancak yarış başlayınca başlar.
   get holding() { return this.on && this.at === 'bekle'; }
@@ -35,7 +38,7 @@ export class RaceDay {
     const { $, T } = this, box = $('yaris'), show = this.on && !this.shutBoard && (this.at === 'bekle' || this.at === 'son') && !this.resting; if (box.hidden === show) { box.hidden = !show; if (show && this.at === 'son' && this.hooks.keys()) $('yaryeni').focus({ preventScroll: true }); } if (this.on) { const t = this.label(); if ($('ver').textContent !== t) $('ver').textContent = t; } if (!show) return;
     const s = this.link.s, wait = this.at === 'bekle'; box.className = wait ? 'once' : ''; const p = this.place(), run = s?.phase === 1, going = !wait && run && s.round === this.round, off = !!s && !this.link.online;
     const head = wait ? !s ? T.dial : run ? fill(T.rest, { n: s.left + 8 }) : fill(T.wait, { n: s.left }) : p?.r === 1 && !going ? T.won : p ? fill(T.place, p) : T.final, note = off ? T.off : going ? T.going : '';
-    const rows = (wait ? s ? this.list() : [] : this.last || []).slice(0, 40), key = JSON.stringify([head, note, rows.map(r => [r.id, r.score, r.rank]), [...this.link.names]]); $('yarkapat').hidden = $('yaryeni').hidden = wait; $('yarcagir').hidden = !this.hooks.canCall(); if (key === this.seen) return; this.seen = key;
+    const rows = (wait ? s ? this.list() : [] : this.last || []).slice(0, 40), key = JSON.stringify([head, note, rows.map(r => [r.id, r.score, r.rank]), [...this.link.names]]); $('yarkapat').hidden = $('yaryeni').hidden = wait; $('yarcagir').hidden = !this.hooks.canCall(); if (key === this.seen) return; this.seen = key; $('yaryeni').textContent = T.again; $('yarkapat').textContent = T.close; $('yarcagir').textContent = T.call;
     $('yarbas').textContent = head; $('yarnot').textContent = note;
     $('yarliste').replaceChildren(...rows.map(r => { const li = document.createElement('li'), me = r.id === s?.me; li.className = me ? 'ben' : r.bot ? 'robot' : ''; const cell = (t, v) => { const e = document.createElement(t); e.textContent = v; return e; }; if (!wait) li.append(cell('i', r.rank)); li.append(cell('span', me ? T.you : r.bot ? fill(T.bot, { n: r.id + 1 }) : this.link.names.get(r.id) || fill(T.player, { n: r.id + 1 }))); if (!wait) li.append(cell('b', r.score)); return li; }));
     $('yarliste').className = wait ? 'bekle' : ''; if (!wait) $('yarliste').querySelector('.ben')?.scrollIntoView({ block: 'nearest' });

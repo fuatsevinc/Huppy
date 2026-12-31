@@ -187,7 +187,7 @@ import { T, fill, nameOf, howOf, versionName } from '../i18n/oyun.js';
 import { ROOT, pageUrl } from '../scripts/root.js';
 import { adBetweenGames } from '../scripts/ads.js';
 import { moveFocus } from '../scripts/spatial.js';
-import { Together } from '../scripts/birlikte.js'; import { RaceDay } from '../scripts/yaris.js'; import { RACES } from '../data/yaris.js'; import { ONLINE_MODE } from '../data/online.js';
+import { Together } from '../scripts/birlikte.js'; import { RaceDay } from '../scripts/yaris.js'; import { MatchDay } from '../scripts/mac.js'; import { RACES } from '../data/yaris.js'; import { MATCHES } from '../data/esles.js'; import { ONLINE_MODE } from '../data/online.js';
 import { counter } from '../scripts/sayac.js'; import { live as ranked } from '../scripts/rekor.js'; import { Board, line } from '../scripts/tablo.js'; import { versionId, CLOSED } from '../data/rekor.js'; import { memory } from '../scripts/hatirla.js'; import { players } from '../scripts/oyuncu.js'; import { STARS } from '../data/hedefler.js'; import { carry } from '../scripts/kaynak.js';
 
 const $ = id => document.getElementById(id), clamp = (v, a, b) => Math.min(b, Math.max(a, v)), dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
@@ -240,7 +240,7 @@ if ($('go2')) $('go2').onclick = async () => {
 let party = false; const straight = () => { const on = party || !!together?.called; party = false; return on; };
 if ($('go3')) $('go3').onclick = () => { if ($('go').disabled) return; party = true; online(first); $('go2').onclick(); };
 // Oyunun online sürümü seçilir: Robot Konvoyu'nda ortak alan, süreli oyunlarda yarış.
-const online = id => { picks[id] = { ...picks[id], ...(RACES[id] ? { mode: 'sure', race: true } : { mode: ONLINE_MODE[id] }) }; };
+const online = id => { picks[id] = { ...picks[id], ...(RACES[id] || MATCHES[id] ? { mode: MATCHES[id] || 'sure', race: true } : { mode: ONLINE_MODE[id] }) }; };
 const live = () => !!(stream || touch);
 // Ses ancak dokunuşla açılabilir, bu yüzden başlatma düğmesinde hazırlanır.
 function openSound() {
@@ -475,7 +475,7 @@ function showWin(r) {
 const slugOf = id => shell.dataset.slugs.split(' ').find(s => s.startsWith(id + ':')).split(':')[1], ranks = ranked ? new Board($('siralama').querySelector('.rekor'), () => ({ name: nameOf(mode), slug: slugOf(mode) })) : null;
 function noRank() { if (ranks) ranks.turn++; $('siram').textContent = ''; $('siralar').hidden = true; closeRanks(); }
 async function rankTurn() {
-  if (!ranks || game.mode?.id === 'arena' || CLOSED.includes(game.id)) return; const d = await ranks.show({ oyun: game.id, surum: versionId(game.kind, game.mode), dokunma: game.touch ? 1 : 0, puan: game.score }); if (!d) return;
+  if (!ranks || game.duel || game.mode?.id === 'arena' || CLOSED.includes(game.id)) return; const d = await ranks.show({ oyun: game.id, surum: versionId(game.kind, game.mode), dokunma: game.touch ? 1 : 0, puan: game.score }); if (!d) return;
   $('siram').textContent = line(d); $('siralar').hidden = false;
 }
 function closeRanks() { if ($('siralama').hidden) return; $('siralama').hidden = true; if (tv) $('siralar').focus(); }
@@ -506,7 +506,7 @@ function playGame(now, dt) {
   if (game.look) { const name = game.look; game.look = null; openLook(name); }
 }
 function play(id) {
-  closeLook(false); $('near').hidden = true; game?.stop(); game?.arenaShut(); if (mode !== id) scenes[mode]?.sleep(); mode = id; counter.start(id, { dokunma: !!touch, tv }); body = null; shell.classList.toggle('kol', !!touch?.stick.finger && STICK.has(id)); if (touch) { touch.clear(); if (FON[id] ? fonAt !== id : fonAt) ground(); document.activeElement?.blur(); } if (ROLLS[id]) loadSprites(ROOT, [ROLLS[id]]); menu(false); clearAll(); tracks = []; toastUntil = 0; choose(false); game = id === 'free' ? null : new Game(id, W, H, sound, { ...picks[id], touch: !!touch }); if (game) game.view = { frame, get fon() { return !!touch && fonAt === mode; }, get stage() { return stage; }, get scene() { return sceneOf(mode); } }; $('hudbtn').style.visibility = touch || game?.def.held || game?.def.bare || game?.def.plain ? 'hidden' : ''; settled = null; reached = false; $('kazanc').hidden = true; noRank(); aimStage(); if (game?.target) toast(fill(WIN.start, { n: game.stage, p: game.target })); versionButton(); if (day) { if (game && RACES[id] && picks[id]?.race) day.enter(id); else day.leave(); } together?.fit(); if (!game && !touch) { try { paintReady(); } catch (e) { console.error(e); toast(T.paintFail); } } $('clear').style.visibility = game && !game.def.bare ? 'hidden' : ''; $('clear').toggleAttribute('data-h', id === 'sketch' || id === 'crawl'); faces = []; shell.classList.toggle('tuval', !game || !!game.def.bare); $('again2').hidden = true;
+  closeLook(false); $('near').hidden = true; game?.stop(); game?.arenaShut(); if (mode !== id) scenes[mode]?.sleep(); mode = id; counter.start(id, { dokunma: !!touch, tv }); body = null; shell.classList.toggle('kol', !!touch?.stick.finger && STICK.has(id)); if (touch) { touch.clear(); if (FON[id] ? fonAt !== id : fonAt) ground(); document.activeElement?.blur(); } if (ROLLS[id]) loadSprites(ROOT, [ROLLS[id]]); menu(false); clearAll(); tracks = []; toastUntil = 0; choose(false); game = id === 'free' ? null : new Game(id, W, H, sound, { ...picks[id], touch: !!touch }); if (game) game.view = { frame, get fon() { return !!touch && fonAt === mode; }, get stage() { return stage; }, get scene() { return sceneOf(mode); } }; $('hudbtn').style.visibility = touch || game?.def.held || game?.def.bare || game?.def.plain ? 'hidden' : ''; settled = null; reached = false; $('kazanc').hidden = true; noRank(); aimStage(); if (game?.target) toast(fill(WIN.start, { n: game.stage, p: game.target })); versionButton(); if (day) { const d = dayOf(id); if (d !== day) { day.leave(); day = d || day; } if (game && d && picks[id]?.race) day.enter(id); else day.leave(); } together?.fit(); if (!game && !touch) { try { paintReady(); } catch (e) { console.error(e); toast(T.paintFail); } } $('clear').style.visibility = game && !game.def.bare ? 'hidden' : ''; $('clear').toggleAttribute('data-h', id === 'sketch' || id === 'crawl'); faces = []; shell.classList.toggle('tuval', !game || !!game.def.bare); $('again2').hidden = true;
 }
 // ---- sürümler: üst sırada çalgı ya da zorluk, altında oyunun sürümleri. Seçim bu açılış boyunca hatırlanır.
 const picks = {}; let choosing = false;
@@ -517,12 +517,13 @@ function choose(open) {
   const make = (v, on, click) => { const b = document.createElement('button'); b.dataset.h = ''; b.textContent = v.name || versionName(mode, v); b.dataset.v = v.id; if (on) b.setAttribute('aria-current', 'true'); b.onclick = click; return b; };
   $('ptitle').textContent = nameOf(mode); $('kinds').hidden = $('ktitle').hidden = !def.kinds; $('ktitle').textContent = T.versions[mode].title || '';
   $('kinds').replaceChildren(...(def.kinds || []).map(k => make(k, k === game.kind, () => { game.kind = k; (picks[mode] ||= {}).kind = k.id; for (const b of $('kinds').children) b.toggleAttribute('aria-current', b.dataset.v === k.id); })));
-  const race = day && RACES[mode] ? [make({ id: 'yaris', name: day.T.mode }, !!picks[mode]?.race, () => { picks[mode] = { ...picks[mode], mode: 'sure', race: true }; play(mode); })] : [];
+  const race = dayOf(mode) ? [make({ id: 'yaris', name: dayOf(mode).T.mode }, !!picks[mode]?.race, () => { online(mode); play(mode); })] : [];
   $('modes').replaceChildren(...def.modes.map(m => make(m, m === game.mode && !(race.length && picks[mode]?.race), () => { picks[mode] = { ...picks[mode], mode: m.id, race: false }; play(mode); })), ...race); $('modes').querySelector('[aria-current]')?.focus();
 }
 // Çevrimiçi alanda tanıdık çağırma ve takma adı gösterme penceresi (scripts/birlikte.js). Paylaşılan bağlantıyla gelen, sürüm seçmeden alana girer.
-const day = $('yaris') ? new RaceDay($, { game: () => game, again: () => next(mode), call: () => together?.open(), canCall: () => !!together?.race, keys: () => tv }) : null;
-const together = $('birlikte') ? new Together($, () => game, day) : null; if (together?.called) { online(first); $('msg').textContent = together.T.come; }
+const hooks = { game: () => game, again: () => next(mode), canCall: () => !!together?.race, keys: () => tv }, days = $('yaris') ? { race: new RaceDay($, hooks), match: new MatchDay($, hooks) } : null, dayOf = id => days && (MATCHES[id] ? days.match : RACES[id] ? days.race : null); let day = days && (dayOf(first) || days.race);
+if (days) { $('yaryeni').onclick = () => day.main(); $('yarkapat').onclick = () => day.hide(); $('yarcagir').onclick = () => together?.open(); }
+const together = $('birlikte') ? new Together($, () => game, () => day) : null; if (together?.called) { online(first); $('msg').textContent = together.T.come; }
 $('ver').onclick = () => { choose(!choosing); if (!choosing) game?.hold(); };
 function menu(open) {
   closeLook(false);
