@@ -8123,3 +8123,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - **Ne:** Kurallar ve sürümler aynı kalır. Ahşap tezgâhta gerçek görünen pil, cam ampul, bakır kablo ve anahtar; ampul yanınca çevresini aydınlatır.
 - **Dosyalar:** yeni `src/engine/circuit3d.js`; `src/engine/circuit.js`, `tests/games.test.mjs`.
+
+### 2026-12-31 | Claude (site) | HUP-389, HUP-390 | Canlı dala alındı (8bf1f31) | Işık ve ayna ile Yonca Turu kapakları | PR 628
+
+- ChatGPT'nin PR 626 ve 627'deki dört kapağı ve zar simgesi. Kapak sürümü ?v=101, oyun resmi ?v=84. GitHub testi yeşil. PR 626 ve 627 kapatılabilir.
+- **Rapor:** Işık ve ayna ile Yonca Turu yeni kapaklarına kavuştu.
