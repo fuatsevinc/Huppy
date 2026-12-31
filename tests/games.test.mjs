@@ -2898,6 +2898,14 @@ test('ışık ve ayna: tahta ve fenerler ekrana sığar, aynalar seçilecek kada
   for (const mode in MIRRORS) for (const [W, H] of [[1280, 720], [1280, 640], [1280, 590], [960, 720], [640, 1280], [720, 1280], [720, 960]]) { const g = new Game('prism', W, H, null, { touch: true, mode }), P = g.prismPlace(), m = `${mode} ${W}x${H}`; assert.ok(P.s > g.U * .115, `${m} ${P.s / g.U}`); assert.ok(P.x - P.s * .95 >= 0 && P.x + P.s * 6.95 <= (W > H ? W * .77 : W), m); assert.ok(P.y > (W > H ? H * .16 : P.stars.y + P.stars.r) && P.y + P.s * 5 < H * .88, `${m} ${P.y}`); }
 });
 
+test('ışık ve ayna: üç boyutlu sahne her karede güncel haritayı alır, sahne yoksa düz çizim sürer', () => {
+  const calls = [], x = new Proxy({ canvas: {} }, { get: (o, k) => k in o ? o[k] : k === 'measureText' ? () => ({ width: 10 }) : /Gradient$/.test(k) ? () => ({ addColorStop() {} }) : () => calls.push(k), set: () => true });
+  const s = mirrorer('zor'), { g } = s, Q = g.prism_; g.clock = 1; g.view = { fon: true, scene: null }; const flat = []; g.prismFlat = (...a) => flat.push(a[3]); const had = globalThis.document; globalThis.document = { createElement: () => ({ width: 0, height: 0, getContext: () => x }) };
+  try { g.prismDraw(x); assert.deepEqual(flat, [-1]); delete g.prismFlat; const plain = calls.length; g.prismDraw(x); assert.ok(calls.length > plain + 50);
+    const got = [], seen = []; g.view.scene = { prism: true, render: a => (got.push(a), {}), see: m => (seen.push(m), { x: 7, y: 8, k: 1 }) }; Q.idle = 31; Q.hold = { 1: .5 }; g.prismDraw(x); assert.equal(got.length, 1); assert.equal(got[0].Q, Q); assert.equal(got[0].hint, g.prismHint()); assert.ok(got[0].hint >= 0 && !got[0].cam && got[0].dt >= 0); assert.deepEqual(seen, [Q.level.mirrors[1]]);
+  } finally { globalThis.document = had; }
+});
+
 // --- Dişli çarklar ---
 const gearer = (mode, W = 1280, H = 720) => { const g = new Game('gears', W, H, null, { touch: true, mode }), t = new Touch(), step = (n = 1) => { for (let i = 0; i < n && !g.over; i++) g.update(1 / 60, t.hands(g, 1 / 60)); }; g.wait = 0; step(2); return { g, t, step }; };
 const peg = (s, c) => { const p = s.g.gearsAt(c); tap(s, p.x, p.y); s.step(1); };
