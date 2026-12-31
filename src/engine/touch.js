@@ -121,7 +121,7 @@ export class Touch {
     // Büyüyen damla oklarla kayar, boşluk ve Enter fırlatır.
     if (g.id === 'dew' && (arrow || hit)) { if (hit) { if (!this.held.has(k)) this.dewGo = true; } this.held.add(k); return true; }
     // Aç delik oklarla da gezer.
-    if (g.id === 'hole' && arrow) { this.held.add(k); return true; }
+    if (g.id === 'hole' && arrow && !g.arena_) { this.held.add(k); return true; }
     // Balonu koru'da oklar basılı kaldıkça kalkanı gezdirir.
     if (g.id === 'escort' && arrow) { this.held.add(k); return true; }
     // Şişme parkurda her tuş basılı kaldıkça robot koşar.
@@ -286,7 +286,7 @@ export class Touch {
       const L = [...this.points.values()], pick = g.halo_?.pick; if (pick) { const p = L.find(p => p.on && !p.old); g.haloPress = p ? { x: p.x, y: p.y } : null; } else { g.haloPress = null; for (const p of L) p.old = p.on; const p = L.filter(p => p.on).at(-1), d = [0, 1].map(i => clamp([...this.held].reduce((s, k) => s + (ARROWS[k]?.[i] || 0), 0), -1, 1)); g.haloPad = p ? { x: p.x, y: p.y } : d[0] || d[1] ? { dir: d } : null; }
       for (const q of L) if (!q.on) q.tapped = false; this.active(g, dt); return [];
     }
-    if (g.id === 'hole') {
+    if (g.id === 'hole' && g.mode?.id !== 'arena') {
       const p = [...this.points.values()].filter(p => p.on).at(-1), d = [0, 1].map(i => clamp([...this.held].reduce((s, k) => s + (ARROWS[k]?.[i] || 0), 0), -1, 1)); g.holePad = p ? { x: p.x, y: p.y } : d[0] || d[1] ? { dir: d } : null; for (const q of this.points.values()) if (!q.on) q.tapped = false; this.active(g, dt); return [];
     }
     // Balonu koru'da kalkan parmağın biraz üstünde gider; parmak kalkınca olduğu yerde durur.

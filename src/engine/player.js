@@ -133,6 +133,7 @@ import './trial.js';
 import './park.js';
 import './escort.js';
 import './hole.js';
+import './hole-arena.js';
 import './dew.js';
 import './dew-arena.js';
 import './area-arena.js';

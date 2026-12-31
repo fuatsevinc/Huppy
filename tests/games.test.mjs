@@ -6049,7 +6049,7 @@ test('aç delik: küçüğü yutar, büyüğü sallar, büyük mor delik bir can
 });
 test('aç delik: dönünce kaldığı yerden sürer, yazıları on dilde var', async () => {
   const g = seeded(3, () => holeBot('klasik', 'dokun', { stop: g => g.t > 9 })), t = g.turned(720, 1280, {}); assert.equal(t.hole_.me.x, g.hole_.me.x); assert.equal(t.score, g.score);
-  for (const l of LANGS) { const o = (await import(`../src/i18n/diller/${l}.js`)).default; assert.deepEqual(Object.keys(o.play.versions.hole), Object.keys(Hole.RULES), l); assert.ok(o.play.holeRush && o.play.holeCalm && o.play.touch.hole && o.games.hole); }
+  for (const l of LANGS) { const o = (await import(`../src/i18n/diller/${l}.js`)).default; assert.deepEqual(Object.keys(o.play.versions.hole), [...Object.keys(Hole.RULES), 'arena'], l); assert.ok(o.play.holeRush && o.play.holeCalm && o.play.touch.hole && o.games.hole); }
 });
 // ---- Büyüyen damla
 // Yapay oyuncu, renkli damlaların izlediği yolu seçen işlevle (seek) oynar; every karede bir karar verir.

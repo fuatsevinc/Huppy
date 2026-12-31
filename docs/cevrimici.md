@@ -41,7 +41,8 @@ Ortak alanı olan oyunlar `src/net/worlds.js` içinde yazılıdır. Hepsi Robot 
 
 - **Büyüyen damla:** kurallar `src/net/pond.js`, ekran `src/engine/dew-arena.js`. Yaprak tek kişilik oyundakinin yaklaşık yedi katıdır. Büyük damla küçüğünü yutar, boyu yakın olanlar birbirini iter, turbo damlayı fırlatır ve biraz suyunu bırakır, dikenler büyük damlayı dağıtır.
 - **Boya bölgesi:** kurallar `src/net/mural.js`, ekran `src/engine/area-arena.js`. Tuval tek kişilik oyundakinin yaklaşık altı katıdır. Herkes aynı tuvali boyar, başkasının boyasını kapabilir; açık çizgisinin üstünden geçilen baştan başlar, geçen 10 puan alır. Değişen kareler ardışık parçalar olarak gider; tuvalin tamamı yalnızca girişte gönderilir (yaklaşık 11 KB).
-- **Giden bilgi:** yön, turbo ve bir büyük bütün online oyunlar için izin verdiyse takma ad. Öbür oyuncular damlanın yerini ve büyüklüğünü, Boya bölgesi'nde robotun yerini, çizgisini ve boyasını görür. Hiçbiri saklanmaz.
+- **Aç delik:** kurallar `src/net/burrow.js`, ekran `src/engine/hole-arena.js`. Kasaba 140 adadır, tek kişilik oyundakinin yaklaşık on iki katıdır. Eşyayı önce kapan yutar ve büyür, eşya bir süre sonra yerine döner; büyük delik küçüğünü yutar, boyu yakın olanlar birbirini iter, turbo deliği fırlatır ve biraz küçültür. Kasaba tohumdan kurulur, bu yüzden iletide yalnızca eşyanın numarası gider; arabaların yeri saatten hesaplanır.
+- **Giden bilgi:** yön, turbo ve bir büyük bütün online oyunlar için izin verdiyse takma ad. Öbür oyuncular damlanın ve deliğin yerini ve büyüklüğünü, Boya bölgesi'nde robotun yerini, çizgisini ve boyasını görür. Hiçbiri saklanmaz.
 - **Eski sunucu:** site ile sunucu aynı anda yenilenmez. Sunucunun ilk iletisindeki alan türü (`KIND`) tutmazsa oyun cihazda robotlarla sürer.
 - **Yeni alan eklemek:** `Field` ile aynı işlevleri veren bir sınıf, `worlds.js` satırı, `src/data/online.js` içinde `arena`, oyunun ekranı, on dilde `AREA` metinleri ve testler.
 
