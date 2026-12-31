@@ -14,10 +14,132 @@ es 0.5 Rosa -> Hose
 es 0.571 17 -> 10 ziachii
 fr 0.848 Manchot : vit ailleurs -> Manchou, Vitaille.
 fr 0.824 Il neige ! Que met-on ? -> Il meige. Qui metton ?
+fr 0.5 œuf -> F
+fr 0.545 Rouge -> Mouche
+fr 0.667 Phoque : vit ailleurs -> Fokie, Viertaier.
 fr 0.444 chien -> C'est
+fr 0.807 Les gants gardent tes mains au chaud -> Les gens gardent, tes mains aussi.
+fr 0.842 H: 3,  N: 1  =  NH₃ -> Hidrogen 3 azot
 fr 0.833 Le nid est sauvé. Laisse les tas de feuilles au jardin, un hérisson y  -> L'himi est sauvée. Laisse l'état du feuille au jardin. En erissant il 
+fr 0.571 8 -> Oui.
 fr 0.8 Algues : vit ailleurs -> Auges Vitaiers !
+fr 0.444 Croix -> Quoi
+fr 0.769 Krill : vit ailleurs -> Kril Vitaïr
+fr 0.571 clé -> Clay
+fr 0.774 Orque : vit ailleurs -> Orqué, Vitchayers.
 fr 0.722 Que retire cet outil ? -> Que retire 7 ou 2.
+fr 0.5 Cœur -> Care
 fr 0.634 Le manteau te tient chaud -> L'hémantou de chien chou.
 fr 0.837 Le krill mange les algues -> Le crié un mange les algues.
-alındı 3854 zayıf 22
+fr 0.846 Le krill ne mange pas le poisson -> L'équipe ne mange pas le poisson.
+fr 0.769 Le phoque mange le krill -> L'infoque mange le criou.
+fr 0.8 Renard : vit ailleurs -> Hénar Vitaiers.
+fr 0.836 Les fourmis vivent ensemble dans leur nid -> Les formis vivent et ensemble de l'erne.
+fr 0.786 Il pleut ! Que met-on ? -> Il pleau qui met.
+fr 0.848 Belle récolte. La langue du chat est rugueuse, elle lui sert de peigne -> Belle récote La langue chère guse, elle sert de peine
+fr 0.667 Herbe : vit ailleurs -> Erbi, vite aïe.
+fr 0.816 Le krill ne mange pas le phoque -> Je crie une imange pas le foque.
+fr 0.837 Le manchot mange le krill. Moins de nourriture : la faim arrive. -> Le Manschot mange le criou Mains de nourriture lafain arrive.
+it 0.5 Rosa -> Hose
+it 0.847 Il serpente scarseggia. Chi avrà fame? -> E serpentesca sedia, che avrà fame.
+it 0.571 Cerchio -> Sérquio
+it 0.737 Il krill mangia le alghe -> Io crì mangiale aughi.
+it 0.5 foca -> Fuck.
+it 0.571 10 -> Dì
+it 0.839 Topo: vive altrove -> Topo, vive a outrovi.
+it 0.829 Il pesce mangia il krill -> Il pesce mangiare il crio.
+it 0.842 Il pesce mangia le alghe -> Il pece manja le aughe.
+it 0.828 Il krill scarseggia. Chi aumenterà? -> E il crius carceggia, che aumenterà.
+ja 0.841 おなかいっぱい。タコには心ぞうが三つあり、血は青い色をしています。 -> お腹いっぱい、タコにはシロゾウが3つあり、血は青い色をしています。
+ja 0.848 夜になって、子どもが一ぴきいません！小さな足あとを追いかけよう。 -> 夜になって子供が一匹いません。小さな足跡を追いかけよう。
+ja 0.75 N: 2  =  N₂ -> 地層に
+ja 0.8 H: 3,  N: 1  =  NH₃ -> 水素三至素一
+ja 0.848 C: 1,  H: 4,  N: 2,  O: 1  =  CH₄N₂O -> 酸素1水素4-2酸素1
+ja 0.5 つき -> 月
+ja 0.571 フッ素 -> ふっそ
+ja 0.833 夜なのに、子どもが一ぴきいません！小さな足あとをたどろう。 -> 夜なのに子供が一匹いません。小さな足跡をたどろう。
+ja 0.818 ひなたちが暗やみでまいごです！小さく光る足あとを追いかけよう。 -> ヒナたちが暗闇で迷子です。小さく光る足跡を追いかけよう。
+ja 0.75 C: 1,  O: 2  =  CO₂ -> 酸素イ酸素
+ja 0.615 C: 2,  H: 6  =  C₂H₆ -> 炭素2
+nl 0.836 Wat haalt dit gereedschap eruit? -> Wat haalt dit gereedschap bij ied?
+nl 0.821 De rups eet de arend niet -> Du hoops eet de are niet.
+nl 0.714 De muis eet de sprinkhaan -> Je moet het dus prijnk aan.
+nl 0.571 vis -> Lies.
+nl 0.846 De arend eet de sprinkhaan niet -> Die arendede springt haar niet.
+nl 0.718 De arend eet de rups niet -> Jarent eten roeps niet.
+nl 0.571 vos -> Post
+nl 0.826 De muis eet de zangvogel niet -> De moest et zangvogel niet.
+nl 0.308 vogel -> Uwvaasje.
+nl 0.839 De zonnebril beschermt je ogen -> De zonnebril beschermt je oging. De zonnebr
+nl 0.703 De muis eet de arend niet -> De moois eij de Areni.
+nl 0.837 De regenjas houdt je droog -> De regentjes houten drog.
+nl 0.833 De rups eet de sprinkhaan niet -> De roeps eet de spring kanit.
+nl 0.4 ei -> Hey!
+nl 0.842 De vos eet de arend niet -> De vozeet gearent niet.
+nl 0.78 De rups eet de slang niet -> Je hoops het de slang niet.
+nl 0.8 De muis eet de kikker niet -> Ge muis i et te kikernit.
+nl 0.808 De sprinkhaan eet de arend niet -> Je spring kan het die aren't niet.
+nl 0.844 De muis eet het konijn niet -> Gehmo is het het konijn niet.
+nl 0.792 De sprinkhaan eet de rups niet -> De spring gaan eider op niet. De spring gaan eider op niet.
+nl 0.776 De sjaal houdt je nek warm -> De sjaal hoort je nek warm. De sjaal
+pt 0.333 Rosa -> Há
+pt 0.824 Quantos são? -> Quantos...
+pt 0.571 Azul -> Azo.
+pt 0.4 Roxo -> Mói chó.
+pt 0.5 foca -> Fuck.
+pt 0.5 Azul-claro -> Azul claro. Azul claro. Azul claro
+pt 0.571 pato -> Bat
+vi 0.735 Cáo ăn sâu bướm. Loài bị ăn nay sẽ nhiều lên. -> Cao ăn sâu bường, lại bị ăn này xanh nhiều lên.
+vi 0.462 rắn -> Rắn. Rắn. Rắn. R
+vi 0.571 Sáng -> Sẽn
+vi 0.839 Ốc sên: kính nào là đúng? -> Kính nào là đúng?
+vi 0.545 Beryli -> Ellie
+vi 0.812 Rắn: kính nào là đúng? -> Anh, kinh nào là đúng?
+vi 0.793 Ếch ăn chuột. Thức ăn ít đi nên sẽ bị đói. -> H. Ăn. Chụt. Thực ăn ít để ý nên sẽ bị đổi.
+vi 0.571 chim -> Cìm
+vi 0.78 Chim cánh cụt không ăn tảo -> Xin cánh cút không ăn tạo.
+vi 0.545 Chim nhỏ ăn cỏ -> Cìm nhé, anh cà.
+vi 0.571 N: 2  =  N₂ -> Ní tư hay.
+vi 0.4 9 -> C
+vi 0.807 Cáo ăn ếch. Thức ăn ít đi nên sẽ bị đói. -> Cáu ăn ich, thức ăn ít dienen sẽ bị đôi.
+vi 0.833 C: 2,  H: 2  =  C₂H₂ -> Carbon High Hydro High
+vi 0.837 C: 1,  H: 2,  O: 3  =  H₂CO₃ -> Carbon mốt, hydro high, oxy.
+vi 0.5 Natri -> NET
+vi 0.8 C: 1,  H: 4  =  CH₄ -> CABON MOT HYDRO
+vi 0.621 H: 3,  N: 1  =  NH₃ -> Hidro bà nít tâmut
+vi 0.765 Ếch: sống ở nơi khác -> Lại tình sống ở nơi khác.
+vi 0.4 Nâu -> No.
+vi 0.364 mũ len -> Mouver
+vi 0.286 Neon -> Nêu
+vi 0.4 bướm -> B
+vi 0.75 C: 3,  H: 8  =  C₃H₈ -> Cárbon bá hidrotán
+vi 0.831 Cá voi sát thủ ăn hải cẩu. Thức ăn ít đi nên sẽ bị đói. -> Cá vôi xa thu ăn, hải cầu. Thức ăn ít đi nên sẽ bị đòi.
+vi 0.222 Argon -> Hạ gó.
+vi 0.571 kính râm -> Kinh dân
+vi 0.786 Cá ít đi. Con nào sẽ đói? -> Con nào sẽ đói?
+vi 0.5 Nitơ -> Ní tớ
+vi 0.429 chìa khóa -> Chị hoa
+vi 0.571 thìa -> Thế
+vi 0.5 Đỏ -> Đo.
+vi 0.286 cáo -> Khảo
+vi 0.444 Lithi -> Líti
+vi 0.4 Ếch ăn châu chấu -> Pei tàn cho cho
+vi 0.091 3 -> Hãy subscribe cho kênh G
+vi 0.789 Cá voi sát thủ ăn hải cẩu -> Cà vôi sát thù ăn hải cầu
+vi 0.831 Ếch ăn sâu bướm. Loài bị ăn nay sẽ nhiều lên. -> H. An sâu bường. Loài bị ăn này sẽ nhiều lên.
+vi 0.571 Vàng -> Vạn
+vi 0.571 bóng -> Bon
+vi 0.833 C: 2,  H: 4,  O: 2  =  C₂H₄O₂ -> Carbon High Hydro Bon Oxy High
+vi 0.815 C: 1,  O: 2  =  CO₂ -> Carbon, mốt, oxy.
+vi 0.333 thỏ -> Tàu
+vi 0.545 Ô che mưa cho bạn -> Ô chì mạchà
+vi 0.828 Rắn ăn ếch. Loài bị ăn nay sẽ nhiều lên. -> Dàn ăn ích, loài bị ấn này sẽ nhiều lên.
+vi 0.545 Ếch ăn sâu bướm -> Ich an so bơm.
+vi 0.56 Ếch không ăn thỏ -> Ich t hong an ta.
+vi 0.4 Clo -> Cô
+vi 0.769 H: 2,  O: 2  =  H₂O₂ -> Hydro High Oxy
+vi 0.743 C: 2,  H: 6  =  C₂H₆ -> Carbon High Hidro Sal
+vi 0.571 Nhôm -> Nhớ
+vi 0.571 nhện -> Nên
+vi 0.844 Nhuyễn thể không ăn hải cẩu -> Nguyễn thầy không ăn hải cầu.
+alındı 8306 zayıf 144
