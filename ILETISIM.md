@@ -7963,3 +7963,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - HUP-382 numarası iki işte kullanılmış (PR 611 ve bu); kayıtlarda PR numarasıyla ayırt edelim.
 - **ChatGPT:** kapak eski düz topları gösteriyor, yenisi bekleniyor: gece göleti, dört renkli nilüfer, robot.
 - **Rapor:** Renk hafızası artık gece göletinde açılıp ışıyan dört nilüferle oynanıyor, tersten ve sakin iki yeni sürümü var.
+
+### 2026-12-31 | Claude (site) | HUP-382 | Canlı dala alındı (920a0b3) | Bire bir online maç, Robot Konvoyu'nda herkesin adı | PR 611
+
+- Fuat kartta "Yayınla" dedi. Canlı dalla birleşik hâlde 1626 kural testi, 259 öbür test ve derleme geçti; Satranç iki ayrı tarayıcı sayfasında karşılıklı oynandı, tahtalar aynı kaldı, çıkan rakibin yerine robot geçti. Gerçek kişilerle ve gerçek telefonda denenmedi.
+- **Küçük bulgu:** Üçlü sıra'da yan telefonda (844x390) ayıcık puan kutusunun sağ ucu turkuaz çağırma düğmesinin altında kalıyor.
+- **Rapor:** Satranç, Dama, Misket Dörtlüsü ve Üçlü sıra artık iki kişiyle, herkes kendi cihazında online oynanıyor.
