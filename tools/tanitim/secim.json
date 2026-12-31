@@ -190,4 +190,5 @@
 "posy":{"file":"games.test.mjs","name":"tanıtım: posy","pace":0,"seed":3,"n":0,"mode":"kolay"},
 "quay":{"file":"games.test.mjs","name":"tanıtım: quay","pace":0,"seed":3,"n":0,"mode":"kolay"},
 "tiles":{"file":"games.test.mjs","name":"tanıtım: tiles","pace":0,"seed":3,"n":0,"mode":"kolay"},
-"yarn":{"file":"games.test.mjs","name":"tanıtım: yarn","pace":0,"seed":3,"n":0,"mode":"kolay"}}
+"yarn":{"file":"games.test.mjs","name":"tanıtım: yarn","pace":0,"seed":3,"n":0,"mode":"kolay"},
+"rill":{"file":"games.test.mjs","name":"tanıtım: rill","pace":0,"seed":3,"n":0,"mode":"orta"}}
