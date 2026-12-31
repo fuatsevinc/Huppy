@@ -2,6 +2,7 @@
 import { boardText } from './checkers.js';
 import { GAMES, Game, SPRITES, sticker } from './games.js';
 import './rooms.js';
+import './snake-arena.js';
 import { T } from '../i18n/oyun.js';
 const TAU = Math.PI * 2, INK = '#1c1430', clamp = (v, a, b) => Math.min(b, Math.max(a, v)), D = (a, b) => Math.hypot(a.x - b.x, a.y - b.y), wrap = a => ((a + Math.PI) % TAU + TAU) % TAU - Math.PI;
 export const MINIS = ['#ff4d5e', '#ff9a1f', '#ffd21f', '#3fc95a', '#1fc4c9', '#3a8bff', '#9a5bff', '#ff6fbf'];
@@ -10,19 +11,19 @@ export const CONVOY = { sakin: { goal: 20, v0: .24, dv: .002, top: .28, turn: 5.
 const STARS = { sakin: [6, 12, 20], klasik: [10, 20, 34], engelli: [8, 18, 30] };
 // Kutuların yerleri, alanın eni ve boyu 1 sayılarak. Alanın ortası hep boştur: robot oradan başlar.
 export const CRATES = [[], [[.25, .3], [.75, .7]], [[.2, .5], [.8, .5], [.5, .16]], [[.25, .25], [.75, .25], [.25, .75], [.75, .75]], [[.18, .35], [.18, .65], [.82, .35], [.82, .65], [.5, .14]], [[.33, .2], [.67, .2], [.33, .8], [.67, .8], [.12, .5], [.88, .5]], [[.2, .2], [.3, .2], [.7, .8], [.8, .8], [.8, .3], [.2, .7]]];
-GAMES.push({ id: 'snake', icon: 'konvoy', art: ['robot-merhaba', 'robot-tamam', 'robot-sevinc', 'robot-uzgun', 'yıldız'], behind: true, load: root => import('./snake3d.js').then(m => m.open(root)), modes: Object.entries(CONVOY).map(([id, r]) => ({ id, stars: STARS[id], def: r.crash ? { lives: 3 } : {} })) });
+GAMES.push({ id: 'snake', icon: 'konvoy', art: ['robot-merhaba', 'robot-tamam', 'robot-sevinc', 'robot-uzgun', 'yıldız'], behind: true, load: async root => { const [m, a] = await Promise.all([import('./snake3d.js'), import('./snake-arena3d.js')]), s = await m.open(root); s.arena = () => s.big ||= a.open(s); return s; }, modes: [...Object.entries(CONVOY).map(([id, r]) => ({ id, stars: STARS[id], def: r.crash ? { lives: 3 } : {} })), { id: 'arena', stars: [15, 40, 80], def: { lives: 3 } }] });   // arena: çevrimiçi alan, kuralları snake-arena.js ve net/field.js içinde
 SPRITES.push('konvoy');
 
 Object.assign(Game.prototype, {
   snakePlace() {
     const { U, W, H, touch } = this, tall = H > W, slim = H > W * 1.5, tiny = Math.min(globalThis.innerWidth || 999, globalThis.innerHeight || 999) < 500, top = tall ? U * (slim ? .6 : .5) : H * (tiny ? .33 : .22), end = tall ? H - U * (slim ? .3 : .24) : H * (touch ? .965 : .885), x = W * .02;
     const P = { x, y: top, w: W * .96, h: end - top, r: U * .034, box: U * .075, tiny, low: touch ? 1 : clamp((H - U * .45 - top) / (end - top), .3, 1), text: tall ? { x: W / 2, y: U * (slim ? .5 : .42), z: U * .05, w: W * .92, lines: 1 } : { x: W * (tiny ? .35 : .4), y: H * (tiny ? .2 : .12), z: H * .05, w: W * (tiny ? .37 : .42), lines: 2 } };
-    const scene = this.view?.scene; if (scene) { scene.build(P, W, H, !!touch, this.mode.id); P.low = scene.near; } return P;
+    const scene = this.mode.id !== 'arena' && this.view?.scene; if (scene) { scene.build(P, W, H, !!touch, this.mode.id); P.low = scene.near; } return P;
   },
   // Üç boyutlu sahne açıksa düz alandaki yer ekranda başka yere düşer; sahne yoksa ikisi aynıdır.
   snakeSee(o, up = 1) { const s = this.view?.scene; return s ? s.see(o, up) : o; },
   snakeAt(o, P = this.snakePlace()) { return { x: P.x + o.u * P.w, y: P.y + o.v * P.h }; },
-  snakeSpots() { const S = this.snake_, P = S && this.snakePlace(); return S && !S.end ? S.food.map(f => this.snakeSee(this.snakeAt(f, P))) : []; },
+  snakeSpots() { if (this.mode.id === 'arena') return []; const S = this.snake_, P = S && this.snakePlace(); return S && !S.end ? S.food.map(f => this.snakeSee(this.snakeAt(f, P))) : []; },
   // Kuyruktaki k. robotun yeri; iz o kadar uzamadıysa null.
   snakeCar(k, P = this.snakePlace()) {
     const S = this.snake_, T = S.trail; let need = (k + 1) * P.r * 2.05 + P.r * .5, a = S.head; for (const b of T) { const d = D(a, b); if (d >= need) { const f = need / d; return { x: a.x + (b.x - a.x) * f, y: a.y + (b.y - a.y) * f, a: Math.atan2(a.y - b.y, a.x - b.x) }; } need -= d; a = b; } return null;
@@ -51,7 +52,7 @@ Object.assign(Game.prototype, {
     if (S.aim?.key) S.aim = null; if (seen) { const m = P.r * 5, out = seen.x < P.x || seen.x > P.x + P.w || seen.y < P.y || seen.y > P.y + P.h; S.aim = out ? { x: clamp(seen.x, P.x + m, P.x + P.w - m), y: clamp(seen.y, P.y + m, P.y + P.h - m) } : { x: seen.x, y: seen.y }; } else if (!this.touch) S.aim = null; return !!seen;
   },
   snake(dt, hands) {
-    this.stars = this.mode.stars; if (!this.snake_) this.snakeDeal(); const S = this.snake_, R = CONVOY[this.mode.id], P = this.snakePlace(), calm = !R.crash; if (S.W && (S.W !== this.W || S.H !== this.H)) this.snakeStart(P); S.W = this.W; S.H = this.H; S.t += dt; S.happy += dt; S.fresh += dt;
+    if (this.mode.id === 'arena') { this.arena(dt, hands); return; } this.stars = this.mode.stars; if (!this.snake_) this.snakeDeal(); const S = this.snake_, R = CONVOY[this.mode.id], P = this.snakePlace(), calm = !R.crash; if (S.W && (S.W !== this.W || S.H !== this.H)) this.snakeStart(P); S.W = this.W; S.H = this.H; S.t += dt; S.happy += dt; S.fresh += dt;
     for (const f of S.food) f.age += dt; for (const c of S.crates) { c.age += dt; if (c.age > 1.9 && c.age < 2.1 && D(this.snakeAt(c, P), S.head) < P.box + P.r) c.age = 1.9; } if (S.star && (S.star.left -= dt) <= 0) S.star = null;
     if (S.end) { S.end += dt; if (S.end > 2.6) this.finish(); return; } if (S.phase === 'carpti') { if (S.t > 1.2 && this.lives > 0) { S.cars.length = Math.ceil(S.cars.length / 2); this.snakeStart(P); } return; }
     // Robot yola parmak gösterilince çıkar. Kamerada el kaybolursa yavaşlayıp durur, çocuk görmeden duvara gitmez.
@@ -70,7 +71,7 @@ Object.assign(Game.prototype, {
 
   // ---- çizim
   snakeDraw(x) {
-    const S = this.snake_; if (!S || this.over) return; const { U, W, H } = this, P = this.snakePlace(), t = this.clock, cam = !this.touch, { r } = P, hurt = S.phase === 'carpti', cars = this.snakeCars(P), h = S.head;
+    if (this.mode.id === 'arena') { this.arenaDraw(x); return; } const S = this.snake_; if (!S || this.over) return; const { U, W, H } = this, P = this.snakePlace(), t = this.clock, cam = !this.touch, { r } = P, hurt = S.phase === 'carpti', cars = this.snakeCars(P), h = S.head;
     const scene = this.view?.scene; if (scene) {
       const now = performance.now(), art = scene.render({ g: this, S, cars, t, dt: Math.min(.1, (now - (this.snakeLast || now)) / 1000), hurt }); this.snakeLast = now; x.save(); x.drawImage(art, 0, 0, W, H); if (cam) { x.globalAlpha *= .55; this.handsBehind?.(x); x.globalAlpha = 1; this.wildMirror?.(x); }
       // Ekranın dışında kalan robotu kenardaki ok gösterir.
