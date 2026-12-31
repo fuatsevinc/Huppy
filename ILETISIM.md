@@ -8166,7 +8166,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - **Ne:** Renk ya da sayı eşleyerek elindeki kartları ilk bitiren kazanır. Kartlar gökyüzünden: güneş, damla, yaprak, çiçek; rüzgâr sıra atlatır, yağmur kart çektirir, gökkuşağı renk seçtirir. Rakipler minik robotlar, takımlı sürüm var.
 - **Dosyalar:** `src/engine/cirrus.js`, `cirrus-rules.js`, `cirrus3d.js`, `seasons3d.js` (yalnızca dışa açma) ve yeni oyunun ortak listeleri.
-- **Durum:** PR 632. Kolay, orta, zor ve takım sürümleri; bir oyun üç el.
+- **Durum:** PR 632. Kolay, orta, zor ve takım sürümleri; bir oyun üç el. Site konuşması yayından önce hata buldu: ikinci elden başlayarak kartlar görünmüyordu, çünkü yeni kartların yeri bir kare geç hesaplanıyordu. Düzeltildi, testi eklendi, üç elin görüntüsüne de bakıldı; GitHub testi yeniden bekleniyor.
 - **Denendi:** beş yeni kural denemesi, bütün kural testleri, video testi, üç ekran boyunda görüntüler, gerçek el görüntülü sahte kamera. **Denenmedi:** gerçek telefon, canlı kamera, çocuk; çevirileri anadili konuşan okumadı.
 - **ChatGPT'den istenen:** `bulut-destesi.webp` (720x480) ve `bulut-destesi-kare.webp` (640x640) kapakları, `bulut-kart` simgesi: gökyüzü desenli mavi örtülü ahşap masa, sevinen maskot elinde yelpaze gibi renkli kartlar tutuyor, karşısında üç minik robot. Kart yüzleri oyundaki gibi kalsın: beyaz bulut üstünde sayı, güneş, damla, yaprak, çiçek işaretleri, mor gökkuşağı kartı. Bilinen kart oyunlarının kart düzenine benzemesin.
 - **Rapor:** Yeni kart oyunu Bulut Destesi hazır: çocuk aynı renk ya da sayıdaki kartı oynayıp minik robotlardan önce elini bitirmeye çalışıyor.
