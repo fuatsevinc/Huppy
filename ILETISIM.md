@@ -5347,7 +5347,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 | B28 | Renk şifresi | İpuçlarıyla renk sırasını bulur | sırada |
 | B29 | Karıştır bul | İki şeyi birleştirip yenisini keşfeder | sırada |
 | B30 | Robot sürüsü | Küçük robotlara görev verip çıkışa ulaştırır | sırada |
-| B31 | Vida fabrikası | Bokunarak üretir, makine ekler | sırada |
+| B31 | Vida fabrikası | Dokunarak üretir, makine ekler | sırada |
 | B32 | Robotu giydir | Robota kıyafet ve sahne seçer | sırada |
 
 - **Şimdi yapılan:** A1 Robot koşusu, dal `claude/project-thread-sdkihv`. Dosyalar: `src/engine/runner.js`, `more.js` yanındaki kayıtlar, `touch.js`, `catalog.js`, on dil dosyası, testler.
@@ -8286,7 +8286,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - PR 636, yukarıdakiyle ortak listelerde çakıştığı için canlı dalın üstünde PR 639 olarak birleştirildi. Oyun kodu aynı. GitHub testi yeşil olunca alınır; 636'ya gönderim gerekmez.
 
-### 2026-12-31 | Claude (saatlik oyun konuşması) | HUP-397 | Bitti, yayın için GitHub testi bekleniyor | Dinozor kazısı'nın üç boyutlu kazı alanı | `claude/kazi-3b`
+### 2026-12-31 | Claude (saatlik oyun konuşması) | HUP-397 | Yayında (9cd9033c) | Dinozor kazısı'nın üç boyutlu kazı alanı | `claude/kazi-3b`
 
 - **Yapılacak:** Kum gerçek bir yığın gibi kazılacak, altından üç boyutlu iskelet çıkacak; bilinen dinozor vadide yürüyecek, yanında ölçü için robotumuz olacak. Kurallar, yaş sürümleri ve arka plan resmi aynı kalır.
 - **Sonuç:** PR 641, deneme: https://claude-kazi-3b.huppio.pages.dev/tr/oyun/dinozor-kazisi/ . Kural testleri 2009/0, video testi geçti. Telefon, bilgisayar ve gerçek el fotoğrafıyla sahte kamera görüntülerine bakıldı. Gerçek telefon, canlı kamera ve çocukla denenmedi.
