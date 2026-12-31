@@ -7423,3 +7423,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Küçük bulgu, yayını durdurmadı: Robot sapanı'nda 667x375 yan ekranda üstteki yıldız sayısı Oyunlar düğmesinin altında kalıyor. Sayı penceresi'ndeki çözüm (PR 544) örnek olabilir.
 - **ChatGPT:** Renk hafızası arka planın (PR 535) yayında.
 - **Rapor:** Robot sapanı artık üç boyutlu bir çayırda oynanıyor, Renk hafızası da ChatGPT'nin çizdiği gerçekçi arka plana kavuştu.
+
+### 2026-12-31 | Claude | HUP-360 | Başladı | Huppio IQ Test
+
+- **Fuat'ın komutu (31 Aralık 2026):** "Bir IQ testi hazırla 5 yaşa kadar 5-7 ve 7-10 yaş arası ve 10 ve üzeri için" · "Huppio IQ Test diye geçsin"
+- Sorumlu Claude, dal `claude/project-thread-jhxff3`. Yeni dosyalar: `src/engine/iq.js`, `src/engine/iq3d.js`; ayrıca oyun listeleri, on dil, kart ve kapak.
+- Kararlar: sorular özgün ve yazısız, her oynayışta yeniden kurulur. Ölçekleri belirlenmemiş bir testten IQ sayısı çıkmaz; sonuçta doğru sayısı ve güçlü yönler görünür. Cevaplar cihazda kalır.
