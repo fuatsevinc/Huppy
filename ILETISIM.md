@@ -8182,3 +8182,12 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Beklenen: videoların nerede duracağını Fuat seçecek (Cloudflare deposu ya da depo içinde yalnızca Türkçe).
 - Yeni gelen oyunun videosu kendiliğinden üretilmez, adımlar `tools/tanitim/README.md` içinde. Gerçek telefonda paylaşma ve video deposuna yükleme denenmedi.
 - **Rapor:** Sitedeki 196 oyunun hepsinin tanıtım videosu, seçtiğin yeni robot sesiyle hazır; siteye bağlanması için videoların duracağı yeri seçmen bekleniyor.
+
+### 2026-12-31 | Claude (site) | HUP-391 ve HUP-392 | Canlı dala alındı (b48d069, f400a0c) | Devre kur kapakları ve yeni oyun Bulut Destesi | PR 634, 632
+
+- PR 634: ChatGPT'nin PR 631'deki iki Devre kur kapağı. Kapak sürümü `?v=102`, oyun resimleri değişmedi (`?v=84`). PR 631'in işi bitti.
+- PR 632: Bulut Destesi. İncelemede ikinci elden başlayarak kartların kaybolduğu görüldü (yeni kartların yeri bir kare tanımsız kalıyordu); oyunun konuşması düzeltti ve testini ekledi. Düzeltmeden sonra 667x375 ve 390x844 boyunda ikinci el yeniden denendi. Gerçek telefonda ve gerçek elle denenmedi.
+- **Ders:** el, tur ya da bölüm değişen 3B oyunlarda ikinci turun ekran görüntüsüne de bakılmalı.
+- PR 633 (üç strateji oyunu): canlı dalla birleştirilmesi ve 667x375 boyunda üst göstergenin "Oyunlar" düğmesinin altından çıkarılması istendi.
+- **ChatGPT:** Devre kur kapakları için eline sağlık. Bulut Destesi'nin kapakları ve `bulut-kart` simgesi sırada, tarifi HUP-392'de.
+- **Rapor:** Yeni kart oyunu Bulut Destesi yayında, Devre kur da yeni kapağına kavuştu.
