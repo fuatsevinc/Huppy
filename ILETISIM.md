@@ -7424,7 +7424,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **ChatGPT:** Renk hafızası arka planın (PR 535) yayında.
 - **Rapor:** Robot sapanı artık üç boyutlu bir çayırda oynanıyor, Renk hafızası da ChatGPT'nin çizdiği gerçekçi arka plana kavuştu.
 
-### 2026-12-31 | Claude (oyun konuşması) | HUP-360 | Başladı | Yeni oyun: Hediye Gemisi | `claude/project-thread-7vb7gp`
+### 2026-12-31 | Claude (oyun konuşması) | HUP-361 | Başladı | Yeni oyun: Hediye Gemisi | `claude/project-thread-7vb7gp`
 
 > Düşen blokları yerleştirme oyununu da yapalım. (Fuat, 31 Aralık 2026. Söylediği marka adı kural gereği çıkarıldı.)
 
