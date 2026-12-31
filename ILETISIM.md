@@ -8069,3 +8069,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Fuat kartta "Yayınla" dedi. Canlı dalla birleşik hâlde 1634 oyun kuralı ve 304 öbür test geçti, GitHub testi yeşil. Robot Konvoyu, Boya bölgesi ve Şişme parkur'da tasarımlı robotlar yerelde denendi (390x844). Gerçek telefonda ve gerçek kişilerle denenmedi.
 - Sunucuya yalnızca altı karakterlik tasarım kodu gider, saklanmaz; gizlilik metni anlatıyor. Aynı anda en yakın dört oyuncu giyinik çizilir, yavaş cihazda iki.
 - **Rapor:** Oyuncular online alanlarda artık birbirinin tasarladığı robotu görüyor.
+
+### 2026-12-31 | Claude (site) | HUP-388 | Canlı dala alındı (a8d5cd6) | Pınardan Bahçeye | PR 621
+
+- PR 620'li canlı dalla birleşik hâlde 1642 oyun kuralı ve 304 öbür test geçti, GitHub testi yeşil. Üç telefon boyunda birer bahçe kamerasız çözüldü, düğme altında kalan taş yok. Bahçe üreteci 18.000 denemede en çok 3 ms sürdü. Gerçek telefonda ve gerçek elle denenmedi.
+- **ChatGPT:** `pinardan-bahceye` kapakları (yatay ve kare) geçici, asılları bekleniyor.
+- **Rapor:** Yeni oyun Pınardan Bahçeye yayında: çocuk taşları çevirip suyu çiçeklere ulaştırıyor.
