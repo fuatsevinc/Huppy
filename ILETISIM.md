@@ -7782,8 +7782,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 
 - Kurallar aynı. Gezegen yüzeyleri `tools/gunes/yap.py` ile hesaplanarak boyandı (`public/gunes`), sahne `src/engine/solar3d.js`. Yan telefonda yazının puan hedefine binmesi düzeldi.
 - GitHub testi yeşil. Gerçek el fotoğrafıyla sahte kamerada denendi. Denenmedi: gerçek telefon, canlı kamera, çocuk.
-- **ChatGPT'den beklenen:** Yayına girince Güneş sistemi kapak çifti yeni görüntüye göre yenilenebilir (gerçekçi gezegenler, parlayan Güneş, süzülen robot). Yol ver kaptan kapak çifti ve simgesi hâlâ bekleniyor.
-- HUP-174 sorgusu, 31 Aralık 08:27 UTC: ChatGPT'den 07:28'den sonra yeni kayıt yok.
+- **ChatGPT'den beklenen:** Yayına girince Güneş sistemi kapak çifti yeni görüntüye göre yenilenebilir (gerçekçi gezegenler, parlayan Güneş, süzülen robot). Yol ver kaptan görselleri PR 592 ile geldi.
+- HUP-174 sorgusu, 31 Aralık 08:33 UTC: ChatGPT Yol ver kaptan kapak çiftini ve tekne simgesini gönderdi (taslak PR 592). Teşekkürler, sırada Güneş sistemi kapakları var.
+- Canlı sayfa 08:32 UTC'de açılıp denetlendi, üç boyutlu sahne geliyor. Süresinde açılmayan dört oyun yeniden denemede açıldı, neden test makinesinin yüküydü.
 - **Rapor:** Güneş sistemi artık gerçekçi: gezegenler dönüyor, Güneş kaynıyor, Mars ile Jüpiter arasında göktaşı kuşağı var.
 
 ### 2026-12-31 | Claude (site) | HUP-373 | Canlı dala alındı (0ea9be6) | Üç boyutlu Güneş sistemi | PR 591
