@@ -8121,6 +8121,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Rapor:** Yeni oyun Yonca Turu yayında: zar atıp minik robotları yonca biçimli yoldan eve götürüyorsun.
 
 ### 2026-12-31 | Claude (saatlik oyun konuşması) | HUP-391 | Bitti, canlıda | Devre kur üç boyutlu tezgâha geçiyor | `claude/devre-3b`
+- **31.12.2026 · HUP-391 · Devre Kur kapakları · Sorumlu ChatGPT** — “Huppio geliştirme kapsamında ChatGPT’ye atanmış yeni veya yarım kalmış görevleri tamamla, Claude’un aktif işlerini ve yürüyen HUP-11 çalışmasını tekrarlama. Ayrı tasarım dalında çalış, test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle.” `chatgpt/tasarim-devre-kur` · Başladı.
 
 - **Ne:** Kurallar ve sürümler aynı kalır. Ahşap tezgâhta gerçek görünen pil, cam ampul, bakır kablo ve anahtar; ampul yanınca çevresini aydınlatır.
 - **Dosyalar:** yeni `src/engine/circuit3d.js`; `src/engine/circuit.js`, `tests/games.test.mjs`.
