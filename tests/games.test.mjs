@@ -1404,6 +1404,16 @@ test('devre: kamerada yakın el panonun en altına yetişir, uzak elde işaret p
   const g = new Game('circuit', 1280, 720, null, { mode: 'kolay' }), one = (id, x, y, more = {}) => ({ id, hs: 60, l: Array.from({ length: 21 }, (_, i) => ({ x, y: i ? y : y + 40 })), ...more }), go = (n, ...hs) => { for (let i = 0; i < n; i++) g.update(1 / 60, hs); }; g.wait = 0; go(60, one(1, 30, 80)); const Q = g.circuit_, i = Q.tiles.findIndex(t => t && 'ILT'.includes(t.k)), p = g.circuitAt(i), rot = Q.tiles[i].rot; assert.ok(Math.abs(g.circuitPen(one(1, p.x, p.y)).y - p.y) < 1);
   go(60, one(1, p.x, p.y, { lost: true })); assert.equal(Q.tiles[i].rot, rot); go(35, one(2, 30, 80), one(1, p.x, p.y)); assert.equal(Q.tiles[i].rot, rot + 1 & 3, 'boşta duran ilk el engellemez');
 });
+test('devre: üç boyutlu tezgâh aynı ölçülerle çizilir, açılmazsa düz pano çizilir', () => {
+  const old = globalThis.document, ctx = () => new Proxy({}, { get: (o, k) => k in o ? o[k] : k === 'measureText' ? t => ({ width: t.length * 9 }) : /Gradient$/.test(k) ? () => ({ addColorStop() {} }) : () => {}, set: (o, k, v) => (o[k] = v, true) }); globalThis.document = { createElement: () => ({ getContext: ctx, width: 0, height: 0 }) };
+  try {
+    for (const [mode, touch] of [['orta', true], ['orta', false], ['tahmin', true]]) {
+      const g = new Game('circuit', 1280, 720, null, { touch, mode }); g.wait = 0; for (let i = 0; i < 40; i++) g.update(1 / 60, touch ? [] : [{ id: 1, hs: 60, l: Array.from({ length: 21 }, () => ({ x: 20, y: 700 })) }]); let flat = 0, got; const { circuitTile } = g; g.circuitTile = (...a) => { flat++; return circuitTile.apply(g, a); }; g.roomsBot = () => {}; g.circuitDraw(ctx()); assert.ok(flat > 5); flat = 0;
+      g.view = { scene: { lab: true, render: a => (got = a, {}) } }; g.circuitDraw(ctx()); const P = g.circuitPlace(), Q = g.circuit_; assert.equal(flat, mode === 'tahmin' ? 2 : 0, 'yalnızca cevap kartlarındaki ampuller düz çizilir'); assert.ok(Math.abs(got.P.s * Q.n - P.S) < 1e-6); assert.equal(got.cam, !touch); assert.ok(!got.joy && !got.sad); assert.ok(got.P.avoid.every(b => [b.x, b.y, b.w, b.h].every(Number.isFinite)));
+      if (mode === 'tahmin') { assert.deepEqual(Object.keys(got.f.lamps), [], 'cevaptan önce ampul yanmaz'); g.circuitGuess(Q.ask.answer ? 1 : 0); g.circuitDraw(ctx()); assert.ok(got.sad && !got.joy); assert.equal(got.f, Q.f); }
+    }
+  } finally { globalThis.document = old; }
+});
 test('devre: pano, yazı, düğme ve kartlar ekrana sığar, birbirine ve telefonun düğmelerine binmez', () => {
   const { innerWidth, innerHeight } = globalThis;
   try {
