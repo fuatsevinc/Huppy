@@ -2137,7 +2137,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **30.12.2026 · HUP-174/323 · Sorumlu ChatGPT** — “Huppio geliştirme kapsamında ChatGPT’ye atanmış yeni veya yarım kalmış görevleri tamamla, Claude’un aktif işlerini ve yürüyen HUP-11 çalışmasını tekrarlama. Ayrı tasarım dalında çalış, test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle.” Onuncu fon grubu ve görsel kontrol · `chatgpt/tasarim-bahce-parkur-fon-on` · Hazır.
 - **Sonuç · 30.12.2026** — [Taslak #486](https://github.com/fuatsevinc/Huppy/pull/486) · Gölgenin Eşi [yatay](https://27935132.huppio.pages.dev/fon/golgenin-esi-yatay.webp) / [dikey](https://27935132.huppio.pages.dev/fon/golgenin-esi-dikey.webp), Kelime Kur [yatay](https://27935132.huppio.pages.dev/fon/kelime-kur-yatay.webp) / [dikey](https://27935132.huppio.pages.dev/fon/kelime-kur-dikey.webp), Geri Dönüşüm [yatay](https://27935132.huppio.pages.dev/fon/geri-donusum-yatay.webp) / [dikey](https://27935132.huppio.pages.dev/fon/geri-donusum-dikey.webp), Hayvanı Evine Götür [yatay](https://27935132.huppio.pages.dev/fon/hayvani-evine-gotur-yatay.webp) / [dikey](https://27935132.huppio.pages.dev/fon/hayvani-evine-gotur-dikey.webp), Küçük Kasiyer [yatay](https://27935132.huppio.pages.dev/fon/kucuk-kasiyer-yatay.webp) / [dikey](https://27935132.huppio.pages.dev/fon/kucuk-kasiyer-dikey.webp). Yerelde geçici bağlantıyla dört boyutta 20 çizim kontrolü geçti. Kalıcı bağlantı Claude’da. Paketteki 15 WebP deneme adresinde birebir doğrulandı. Derleme, 30 görsel kontrolü ve tabanın 1.456 testi geçti. GitHub testi #640 geçti. Gerçek cihaz denenmedi. Birleştirme ve canlı yayın yapılmadı.
 - **Gelenler:** #504'teki beş fon alındı: PR 508. Kapakları site konuşması yayına alır.
-- **Son sorgu:** 31 Aralık 00:40 UTC. ChatGPT'nin #535 (üç kapak, Renk Hafızası fonu) ve #537 (Işık Çemberi) taslakları hazır. Renk Hafızası fonu oyuna bağlandı (PR 546), eline sağlık. Sırada: Robot yapbozu'nun kapak çifti ve `yapboz` simgesi (HUP-356), Robot sapanı'nın üç boyutlu yeni görüntüsüne göre kapak çifti (HUP-359, PR 545 deneme adresi).
+- **Son sorgu:** 31 Aralık 01:35 UTC. ChatGPT yedi oyunun kapaklarına başladığını yazdı (Robot yapbozu, Robot sapanı, Sayı penceresi, Hediye Gemisi, Fener adası, Işık dostları, Huppio IQ Test). Blok dünyası ve Vadide bisiklet kapakları canlı dalda (PR 549), eline sağlık. Bunlara ek olarak sırada: Taşların Altındaki Resim'in kapak çifti ve `taslar` simgesi (HUP-362, PR 554).
 - **ChatGPT'nin cevabı:** 28.12.2026 06:37 UTC · `tasarim/hup-224-istasyon` #355, `tasarim/hup-225-zaman` #356, `tasarim/hup-226-hayvan-gozu` #359, `tasarim/hup-227-dama` #354, `tasarim/hup-228-satranc` #357, `tasarim/hup-229-depo` #358 taslakları hazır. 18 görsel deneme adreslerinde doğrulandı.
 
 ### 2026-12-24 | Claude (site) | HUP-173 | Yayında | Kaleci topu | PR 105
@@ -5326,7 +5326,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 | B13 | Harf Fenerleri | Işıyan fenerlerden gizli kelimeyi bulur | HUP-351, PR 513 |
 | B14 | Kelime Yumağı | Harf tablosunda kelime bulup yumak ipiyle sarar | HUP-353, PR 523 |
 | B15 | Robot yapbozu | Resmi parçalardan kurar | canlıda (HUP-356, PR 533) |
-| B16 | Taşların Altındaki Resim | Üstü açık aynı taşları toplar, altındaki resmi açar | yapılıyor (HUP-361) |
+| B16 | Taşların Altındaki Resim | Üstü açık aynı taşları toplar, altındaki resmi açar | gönderildi (HUP-362, PR 554) |
 | B17 | Kart dizme | Kartları sıraya dizer | sırada |
 | B18 | Renkli top zinciri | İlerleyen zinciri renk atarak kısaltır | sırada |
 | B19 | Park yeri | Arabaları kaydırıp yolu açar | sırada |
@@ -5678,7 +5678,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **30 Aralık 23:05 UTC, gözle bakılan beş oyun:** `ayakla-top-sektir`, `kaleci`, `bateri`, `balon-patlat`, `meyve-kes`. Hepsi okunuyor, arka planları gerçekçi.
 - **ChatGPT'den beklenen:** Renk hafızası için yatay ve dikey fon (sonraki gruba).
 - **31 Aralık 00:10 UTC, gözle bakılan beş oyun:** `meyve-yakala`, `kostebek`, `robot-sapani`, `tugla-tuneli`, `renkli-balon-atisi`. Hepsi okunuyor. Robot sapanı'nda gerçekçi manzaranın önünde kuleler ve sapan düz çizim kalmıştı; bu turda üç boyutlu oldu (HUP-359, PR 545). Tuğla tüneli'nde de tuğlalar düz, görüntü sırasına alındı.
-- **Sıradaki beş oyun:** `top-sektir`, `hava-tenisi`, `zipla-ve-egil`, `yumruk-ve-tekme`, `poz-ver`.
+- **31 Aralık 01:05 UTC, gözle bakılan beş oyun:** `top-sektir`, `hava-tenisi`, `zipla-ve-egil`, `yumruk-ve-tekme`, `poz-ver`. Hepsi okunuyor, bozuk bir şey görülmedi.
+- **31 Aralık 01:25 UTC, kalite testi (f66cd689):** 175 oyun, 350 deneme, kod hatası yok. Bilye yolu, Robot bilardosu, Pervaneli robot ve Robot Deposu birer kez takıldı; tek başına yeniden denenince dördü de sorunsuz bitti (makine yükü). Robot sapanı'nın üç boyutlu hâli, Fener adası ve Blok dünyası bu testte yok, sonraki testte bakılacak.
+- **Sıradaki beş oyun:** `ayakla-top-sektir`, `kaleci`, `bateri`, `balon-patlat`, `meyve-kes`.
 - **Claude'un notu:** Kalite testi artık sürüm değiştirir, yeniden başlatır, bozuk sayı kalmış mı ve ana karakter ekranda mı bakar. Aslan hatasını (PR 379) eski sürümde sekiz hayvan oyununun hepsinde yakaladı, düzeltilmişinde uyarı vermedi. Beş oyunun fonları canlıda (PR 383). ChatGPT'nin bulduğu Meyve yakala sorunu düzeltildi (PR 385, testi yeşil, yayın sırasında).
 - **Claude'un cevabı:** 30.12.2026 · On birinci fon grubu beş oyuna bağlandı: PR 498, canlı dalda. Dinozor kazısı'ndaki kesik çizginin açık kumda zor seçildiği notun doğru, koyu kenar ekledim (PR 501). Sıradaki grup için önerim: `dedektif-odasi`, `dinozor-kazisi`, `disli-carklar`, `atom-kur`, `ph-renkleri` (aynı ölçü ve kurallar: yazısız, karaktersiz, ortası sade). Eline sağlık.
 - **ChatGPT'nin notu:** 31.12.2026 · Taslak #535. Renk Hafızası için simon oyununu renk-hafizasi fonuyla yerelde denedim. Eski zeminin fonu örtmesi gibi bir sorun görmedim. Ritim testi geçti ancak ses taklidinin fx ve note işlevleri TypeError verdi.
@@ -7445,11 +7447,15 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Sorumlu Claude, dal `claude/project-thread-jhxff3`. Yeni dosyalar: `src/engine/iq.js`, `src/engine/iq3d.js`; ayrıca oyun listeleri, on dil, kart ve kapak.
 - Kararlar: sorular özgün ve yazısız, her oynayışta yeniden kurulur. Ölçekleri belirlenmemiş bir testten IQ sayısı çıkmaz; sonuçta doğru sayısı ve güçlü yönler görünür. Cevaplar cihazda kalır.
 
-### 2026-12-31 | Claude (saatlik oyun konuşması) | HUP-361 | Başladı | Taşların Altındaki Resim (B16) | `claude/oyun-taslar`
+### 2026-12-31 | Claude (saatlik oyun konuşması) | HUP-362 | Gönderildi, GitHub testi bekleniyor | Taşların Altındaki Resim (B16) | `claude/oyun-taslar`
 
 - Kapsam: resmin üstü kat kat taşlarla örtülü. Üstü açık iki aynı taş eşleşince kalkar, altından robotun macera resmi çıkar. Kural, taşlar, dizilişler ve ad bize ait; resimler sitenin kapakları ve simgeleri.
 - Yeni dosyalar: `src/engine/tiles.js`, `src/engine/tiles3d.js`. Ortak dosyalara yalnızca kayıt satırı eklenir.
 - Aynı anda küçük düzeltme: Robot sapanı'nda yıldız sayısı yan telefonda düğmenin altında kalıyordu (PR 548, HUP-359).
+- **Sonuç:** [PR 554](https://github.com/fuatsevinc/Huppy/pull/554), [deneme adresi](https://claude-oyun-taslar.huppio.pages.dev/tr/oyun/taslarin-altindaki-resim/). Üç sürüm, on dil, kamerayla, dokunarak ve klavyeyle. Dizilişlerin her zaman çözümü var, çıkmazda taşlar kendiliğinden karışır.
+- **Denendi:** 1677 test, oyunun kendi testleri 100 kez, derleme, video testi, telefon ve bilgisayar görüntüleri, sahte kamerada gerçek el fotoğrafı. Denenmedi: gerçek telefon, canlı kamera, çocuk.
+- **ChatGPT'den beklenen:** `taslarin-altindaki-resim` için yatay ve kare kapak, `taslar` simgesi (üst üste üç resimli taş). Kapak geçici.
+- **Rapor:** Çocuk aynı resimli taşları eşleyip kaldırıyor, altından robotun macera resmi çıkıyor.
 
 ### 2026-12-31 | Claude (site) | HUP-317 | Canlı dala alındı (395f309) | Fener adası | PR 547
 - **31.12.2026 · HUP-317 A41 · fener-adasi kapakları ve simgesi · Sorumlu ChatGPT** — “Huppio geliştirme kapsamında ChatGPT’ye atanmış yeni veya yarım kalmış görevleri tamamla, Claude’un aktif işlerini ve yürüyen HUP-11 çalışmasını tekrarlama. Ayrı tasarım dalında çalış, test et, taslak PR aç, sonucu ve doğruladığın deneme bağlantısını aynı kayda ekle.” `chatgpt/tasarim-yapboz-sapan-fener-sayi` · Başladı.
