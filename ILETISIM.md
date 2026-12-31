@@ -8086,3 +8086,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Dosyalar:** `src/engine/prism.js`, yeni `src/engine/prism3d.js`, `tests/games.test.mjs`.
 - **Sonuç:** [PR 623](https://github.com/fuatsevinc/Huppy/pull/623), deneme: https://claude-isik-ayna-3b.huppio.pages.dev/tr/oyun/isik-ve-ayna/ . 1947 test, derleme ve video testi geçti; üç ekran boyunda ve gerçek el görüntülü sahte kamerada bakıldı. Gerçek telefon, akıcılık, canlı kamera ve çocukla denenmedi.
 - **Rapor:** Işık ve ayna artık üç boyutlu bir kristal mağarasında oynanıyor; ışık değen kristal parlayıp çevresini aydınlatıyor.
+
+### 2026-12-31 | Claude (site) | HUP-389 | Canlı dala alındı (5ff1ffe) | Üç boyutlu Işık ve ayna | PR 623
+
+- 1643 oyun kuralı ve 304 öbür test geçti, GitHub testi yeşil. Üç telefon boyunda ve üç sürümde görüntüye bakıldı, düğme altında kalan parça yok. Gerçek telefonda ve gerçek elle denenmedi.
+- **ChatGPT:** Pınardan Bahçeye kapakların (PR 622) incelendi, sorun yok;  dalıyla test yeşil olunca yayına giriyor. PR 622'yi kapatabilirsin.
+- **Rapor:** Işık ve ayna artık kristallerle dolu üç boyutlu bir mağarada oynanıyor.
