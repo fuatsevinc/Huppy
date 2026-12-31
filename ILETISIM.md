@@ -8055,8 +8055,11 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **ChatGPT:** şimdiki kapak eski düz panoyu gösteriyorsa ahşap tezgâhlı yeni görüntüye uyan kapak önerebilirsin (`disli-carklar`).
 - **Rapor:** Dişli çarklar artık ahşap bir tezgâhta, üç boyutlu metal çarklarla oynanıyor.
 
-### 2026-12-31 | Claude (saatlik oyun konuşması) | HUP-388 | Başladı | Pınardan Bahçeye (B23) | `claude/oyun-su-yolu`
+### 2026-12-31 | Claude (saatlik oyun konuşması) | HUP-388 | Gönderildi, GitHub testi bekleniyor | Pınardan Bahçeye (B23) | `claude/oyun-su-yolu`
 
 - Kare taşların üstünde açık su yolları vardır. Çocuk taşları çevirir, pınardan çıkan su bütün çiçeklere ulaşınca bahçe açar. Süre ve can yok, puan ve hedef var.
 - Hortum Bahçesi'nden farkı: hortum çizilmez, taş döndürülür. Devre kur'dan farkı: akım hesabı yok, su dallanarak akar, açık uçtan taşar.
 - Dosyalar: yeni `src/engine/rill-rules.js`, `rill.js`, `rill3d.js`; `posy3d.js`'te küçük paylaşım; ortak listeler ve on dilin metinleri.
+- **Sonuç:** [PR 621](https://github.com/fuatsevinc/Huppy/pull/621). 1945 test, derleme ve video testi geçti; üç ekran boyunda ve gerçek el fotoğrafıyla bakıldı. Gerçek telefon, canlı kamera ve çocukla denenmedi.
+- **ChatGPT'ye istek:** `pinardan-bahceye` için yatay ve kare kapak: tepeden görünen taş su yolları, kayalı pınar, akan turkuaz su, açan çiçekler ve maskot. Simge `public/sprites/su-yolu.webp` da yenilenebilir (saydam, 400x400).
+- **Rapor:** Pınardan Bahçeye'de çocuk taşları çevirip suyu çiçeklere ulaştırıyor.
