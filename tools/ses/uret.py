@@ -32,6 +32,7 @@ def flat(s, lang):
     if lang == 'tr': s = s.replace('I', 'ı').replace('İ', 'i')
     return re.sub(r'[\W_]', '', unicodedata.normalize('NFC', s).lower())
 def words(n, lang):
+    if n > 10 ** 9 or (lang == 'vi' and n > 99): return ' '.join(words(int(c), lang) for c in str(n))   # dinleyicinin uydurduğu büyük sayı
     if lang == 'vi': d = 'không một hai ba bốn năm sáu bảy tám chín mười'.split(); return d[n] if n < 11 else 'mười ' + {5: 'lăm'}.get(n - 10, d[n - 10]) if n < 20 else d[n // 10] + ' mươi' + ('' if n % 10 == 0 else ' ' + {1: 'mốt', 5: 'lăm'}.get(n % 10, d[n % 10]))
     from num2words import num2words; return num2words(n, lang={'pt': 'pt_BR'}.get(lang, lang))
 def match(text, heard, lang):
