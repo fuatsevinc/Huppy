@@ -94,6 +94,7 @@ import * as Glimmer from '../src/engine/glimmer.js';
 import * as Orchard from '../src/engine/orchard.js';
 import * as Cottage from '../src/engine/cottage.js';
 import * as Bistro from '../src/engine/bistro.js';
+import * as Pamper from '../src/engine/pamper.js';
 import * as Hoop from '../src/engine/hoops.js';
 import * as Golf from '../src/engine/golf.js';
 import { BIRDS, Land, project } from '../src/engine/flight.js';
@@ -6715,12 +6716,42 @@ test('robotun mutfağı: yanan yemek ve giden müşteri yalnızca Klasik sürüm
 test('robotun mutfağı: beş siparişte gün biter, ekran dönünce oyun sürer', () => {
   const { g, Q, o } = bistroNew('klasik', 2); Q.sold = 4; for (const f of o.list) bistroPut(g, 'kap', f); run60(g, .6); assert.ok(Q.done > 0); run60(g, 4); assert.equal(Q.day, 1); assert.equal(Q.sold, 0); run60(g, 3); assert.ok(Q.guests.some(Boolean)); const t = g.turned(720, 1280, {}); t.wait = 0; run60(t, .5); assert.ok(t.bistro_.P.tall); assert.equal(t.bistro_.day, 1); assert.deepEqual(t.bistro_.P, Bistro.plan(720, 1280));
 });
+// ---- Bebek robota bak
+// Yapay oyuncu: advise() sıradaki eşyayı söyler; oyuncu onu raftan alır, robotun üstünde tutar.
+const pamperBot = (mode, by, { W = 1280, H = 720, secs = 500, lag = .8 } = {}) => {
+  const g = new Game('pamper', W, H, null, { touch: by !== 'el', mode }), t = new Touch(), hz = 30; let n = 0, on = false, aim = { x: W / 2, y: H * .02 }; g.wait = 0;
+  for (let i = 0; i < hz * secs && !g.over; i++) {
+    const Q = g.pamper_, k = Q && Pamper.advise(Q), have = Q && Q.hold !== null && Pamper.fits(Q, Q.hold); n -= 1 / hz; aim = { x: W / 2, y: H * .02 };
+    if (Q && k !== null && by === 'tuş') { if (n <= 0) { const c = Q.P.tall ? 3 : 6, x = k % c - Q.pad % c, y = (k / c | 0) - (Q.pad / c | 0), q = x ? x > 0 ? 'ArrowRight' : 'ArrowLeft' : y ? y > 0 ? 'ArrowDown' : 'ArrowUp' : ' '; t.key(q, true, g); if (q !== ' ') t.key(q, false, g); n = .2; } } else if (by === 'tuş') t.key(' ', false, g);
+    if (Q && k !== null && by !== 'tuş') { const a = have && Pamper.aim(Q, Q.hold), p = have ? g.pamperPoint(a.x, a.z, a.h) : g.pamperTool(k); if (by === 'el') aim = p; else if (!on && n <= 0 && !have) { t.press(1, p.x, p.y); on = true; n = lag; } else if (on && have && n <= 0) t.move(1, p.x, p.y); }
+    if (on && (k === null || !have && n <= 0)) { t.release(1); on = false; n = lag; }
+    if (by === 'el') { const l = handUp([0, 1, 0, 0, 0], W / 2, H / 2, 90), dx = aim.x - l[8].x, dy = aim.y - l[8].y; g.update(1 / hz, [{ id: 1, c: { ...aim }, l: l.map(p => ({ ...p, x: p.x + dx, y: p.y + dy })) }]); } else g.update(1 / hz, t.hands(g, 1 / hz));
+  } return g;
+};
+test('bebek robota bak: dikkatli oyuncu yıldız alır, yerinde duran almaz ama oyun biter', () => {
+  for (const mode of Object.keys(Pamper.RULES)) { let two = 0; for (const s of [2, 5, 8, 11, 14]) { const g = seeded(s * 7919, () => pamperBot(mode, 'dokun', { lag: .5 })); assert.ok(g.over, `${mode} biter`); assert.ok(g.score >= g.stars[0], `${mode} bir yıldız: ${g.score}`); if (g.score >= g.stars[1]) two++; } assert.ok(two >= 3, `${mode} iki yıldız: ${two}`); const g = seeded(3 * 7919, () => { const g = new Game('pamper', 1280, 720, null, { touch: true, mode }); g.wait = 0; for (let i = 0; i < 30 * 240 && !g.over; i++) g.update(1 / 30, []); return g; }); assert.ok(g.over, `${mode} boşta biter`); assert.equal(g.score, 0); }
+});
+test('bebek robota bak: el, dokunma ve tuşla her ekranda oynanır', () => {
+  let s = 8800; for (const by of ['el', 'dokun', 'tuş']) for (const [W, H] of [[1280, 720], [720, 1280], [591, 1280]]) for (const mode of ['klasik', 'sakin']) { const g = seeded(s++ * 7919, () => pamperBot(mode, by, { W, H, secs: 60 })); assert.ok(g.score >= 25, `${mode} ${by} ${W}: ${g.score}`); const L = g.pamperSpots(); for (const p of L) assert.ok(p.x > 0 && p.x < W && p.y > 0 && p.y < H, 'eşyalar ekranda kalır'); }
+});
+const pamperNew = (mode, list, W = 1280, H = 720) => { const g = seeded(5 * 7919, () => { const g = new Game('pamper', W, H, null, { touch: true, mode }); g.wait = 0; g.update(1 / 60, []); return g; }), Q = g.pamper_; Q.want = { list, got: list.map(() => false), left: 1, all: 60, id: 0, t: 0 }; Q.gap = .5; run60(g, 2); return { g, Q }; }, pamperUse = (g, k, secs = 2) => { const Q = g.pamper_, q = g.pamperTool(k); g.pamperPad = { x: q.x, y: q.y, fresh: true }; g.update(1 / 60, []); for (let i = 0; i < secs * 60 && Q.hold === k; i++) { const a = Pamper.aim(Q, k), p = g.pamperPoint(a.x, a.z, a.h); g.pamperPad = { x: p.x, y: p.y }; g.update(1 / 60, []); } };
+test('bebek robota bak: önce sünger sonra duş, yanlış eşya can götürmez', () => {
+  const { g, Q } = pamperNew('klasik', [2, 3]); g.series = 4; pamperUse(g, 3); assert.equal(g.score, 0); assert.equal(g.series, 0); assert.equal(g.lives, 3); pamperUse(g, 2); assert.equal(g.score, 4); assert.deepEqual(Q.want.got, [true, false]); pamperUse(g, 3); assert.equal(Q.want, null); assert.equal(g.score, 4 + 4 + 2); assert.equal(Q.sold, 1);
+});
+test('bebek robota bak: battaniye en sonda gelir, robot uyuyup uyanır', () => {
+  for (let i = 0; i < 60; i++) { const L = seeded((i + 3) * 7919, () => Pamper.wish(i % 8)), b = L.indexOf(5); assert.ok(L.length && (b < 0 || b === L.length - 1)); const s = L.indexOf(2), d = L.indexOf(3); assert.equal(s < 0, d < 0); assert.ok(s < 0 || d === s + 1); }
+  const { g, Q } = pamperNew('klasik', [0, 5]); assert.ok(!Pamper.fits(Q, 5)); pamperUse(g, 0); run60(g, 3); assert.equal(Q.spot, 'yatak'); pamperUse(g, 5); assert.ok(Q.nap > 0); assert.equal(Q.sold, 0); run60(g, Pamper.SLEEP + .2); assert.equal(Q.sold, 1); assert.ok(Q.nap <= 0);
+});
+test('bebek robota bak: çok bekleyen robot yalnızca Klasik sürümde can götürür', () => { for (const [mode, lives] of [['klasik', 2], ['sure', 0], ['sakin', 0]]) { const { g, Q } = pamperNew(mode, [1]); Q.want.left = .001; run60(g, .3); assert.equal(g.lives, lives, mode); assert.equal(Q.want === null, mode !== 'sakin', mode); } });
+test('bebek robota bak: beş istekte doğum günü olur, ekran dönünce oyun sürer', () => {
+  const { g, Q } = pamperNew('klasik', [0]), was = Q.grow; Q.sold = 4; pamperUse(g, 0); assert.ok(Q.done > 0); assert.equal(Q.day, 1); assert.equal(g.score, 4 + 2 + 10); run60(g, 4.2); assert.equal(Q.sold, 0); assert.ok(Q.grow > was + .05); const t = g.turned(720, 1280, {}); t.wait = 0; run60(t, .5); assert.ok(t.pamper_.P.tall); assert.equal(t.pamper_.day, 1); assert.deepEqual(t.pamper_.P, Pamper.plan(720, 1280));
+});
 test('hedef: puanın yanında sıradaki yıldız durur, bölümün hedefi varsa o yazar', () => {
   const g = new Game('penalty', 1280, 720, null, { touch: true }), S = g.mode.stars; assert.equal(g.aimStar().need, S[0]); g.score = S[0]; assert.equal(g.aimStar().need, S[1]); g.score = S[2]; assert.equal(g.aimStar().need, null); g.score = 3; g.target = 12; assert.equal(g.aimStar().need, 12); g.score = 12; assert.equal(g.aimStar().need, null);
   for (const d of GAMES) { if (d.free || d.held || d.bare || d.goal === false || !d.modes?.[0]?.stars) continue; const a = new Game(d.id, 390, 844, null, { touch: true }).aimStar(); assert.ok(a?.need > 0, d.id); }
 });
 test('yakalanma sahnesi: can bitince oynar ve sonra oyun biter; üç boyut yoksa ya da can varsa oynamaz', () => {
-  const own = GAMES.filter(d => d.ownEnd && !d.wild).map(d => d.id); for (const id of ['runner', 'copter', 'isles', 'hedge', 'strider', 'hopper', 'helix', 'climber', 'meteor', 'swing', 'jetpack', 'rhythm', 'leap', 'hoops', 'penalty', 'sled', 'soar', 'dash', 'barrel', 'trial', 'park', 'escort', 'hole', 'dew', 'area', 'patrol', 'lander', 'angler', 'archer', 'billiard', 'pinball', 'clump', 'marble', 'shield', 'bike', 'sprinkler', 'halo', 'voxel', 'beacon', 'glimmer', 'orchard', 'cottage', 'bistro']) {
+  const own = GAMES.filter(d => d.ownEnd && !d.wild).map(d => d.id); for (const id of ['runner', 'copter', 'isles', 'hedge', 'strider', 'hopper', 'helix', 'climber', 'meteor', 'swing', 'jetpack', 'rhythm', 'leap', 'hoops', 'penalty', 'sled', 'soar', 'dash', 'barrel', 'trial', 'park', 'escort', 'hole', 'dew', 'area', 'patrol', 'lander', 'angler', 'archer', 'billiard', 'pinball', 'clump', 'marble', 'shield', 'bike', 'sprinkler', 'halo', 'voxel', 'beacon', 'glimmer', 'orchard', 'cottage', 'bistro', 'pamper']) {
     assert.ok(own.includes(id), id); const run = scene => { const g = new Game(id, 1280, 720, null, { touch: true }); g.wait = 0; if (scene) g.view = { scene: { shoot() {}, point: () => ({ x: 0, y: 0, s: 1 }) } }; g.lives = 1; g.lose(.9); let n = 0; while (!g.over && n < 900) { g.update(1 / 60, []); n++; } return [g, n / 60]; };
     const [a, long] = run(true), [b, short] = run(false); assert.ok(a.over && a.caught_ > 4, id); assert.ok(long > 5 && long < 5.4, `${id} ${long}`); assert.ok(b.over && !b.caught_ && short < 1.1, `${id} ${short}`);
     const t = a.turned(720, 1280, {}); assert.equal(t.caught_, a.caught_); } const c = new Game('hoops', 1280, 720, null, { touch: true, mode: 'sure' }); assert.equal(c.canCatch(), false);
