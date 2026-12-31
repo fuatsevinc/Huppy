@@ -5,6 +5,7 @@
 import { closed, grip } from './carry.js';
 import { GAMES, Game, SPRITES, sprite } from './games.js';
 import { World, box, disc } from './physics.js';
+import { pixel } from './shield.js';
 import { T } from '../i18n/oyun.js';
 const TAU = Math.PI * 2, INK = '#1c1430', clamp = (v, a, b) => Math.min(b, Math.max(a, v)), STEP = 1 / 120, WIDE = 13;
 export const REST = { x: 4.4, y: -2.15 }, PULL = 1.9, FAST = 13.5, R = .36;
@@ -216,8 +217,10 @@ Object.assign(Game.prototype, {
       if (l > .2) { x.strokeStyle = INK; x.lineWidth = .17; x.beginPath(); x.arc(X + p.x, Y + p.y, R, Math.atan2(p.y, p.x) - .55, Math.atan2(p.y, p.x) + .55); x.stroke(); x.strokeStyle = '#7a3b1d'; x.lineWidth = .11; x.stroke(); }
     } line(-1);
   },
+  // Yan tutulan telefonda bölüm noktaları ve yıldız sayısı, sağ üstteki düğmelere (305 sayfa pikseli) girmeyecek kadar sola kayar.
+  slingRow() { const { U, W, H } = this; return H > W ? W * .4 : Math.min(W * .42, W - 305 * pixel(W, H) - U * .34); },
   slingHud(x, S, V) {
-    const { U, W, H } = this, tall = H > W, y = tall ? Math.max(U * .37, H * .2 + U * .115) : H * .065, plan = PLAN[this.mode.id], X = tall ? W * .4 : W * .42, text = (t, a, b, s, c = '#fff') => { x.font = `800 ${s}px Rubik,system-ui,sans-serif`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.lineJoin = 'round'; x.lineWidth = s * .2; x.strokeStyle = INK; x.strokeText(t, a, b); x.fillStyle = c; x.fillText(t, a, b); };
+    const { U, W, H } = this, tall = H > W, y = tall ? Math.max(U * .37, H * .2 + U * .115) : H * .065, plan = PLAN[this.mode.id], X = this.slingRow(), text = (t, a, b, s, c = '#fff') => { x.font = `800 ${s}px Rubik,system-ui,sans-serif`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.lineJoin = 'round'; x.lineWidth = s * .2; x.strokeStyle = INK; x.strokeText(t, a, b); x.fillStyle = c; x.fillText(t, a, b); };
     x.save(); plan.forEach((_, i) => { x.beginPath(); x.arc(X + (i - (plan.length - 1) / 2) * U * .042, y, U * .014, 0, TAU); x.fillStyle = i < S.at || i === S.at && S.phase === 'bitti' ? '#3ed35c' : i === S.at ? '#ffcb2e' : '#ffffff70'; x.fill(); x.strokeStyle = INK; x.lineWidth = U * .005; x.stroke(); });
     const n = S.w.bodies.filter(b => b.type === 'yıldız').length, sx = X + U * .235, z = U * .085; x.drawImage(sprite('yıldız'), sx - z / 2, y - z / 2, z, z); text(n, sx + U * .062, y + U * .003, U * .05);
     // Yeni güç ilk geldiğinde nasıl kullanılacağı yazar.
