@@ -2465,6 +2465,15 @@ test('tuğla tüneli: parmak, fare ve ok tuşları çubuğu götürür; ekran d�
 test('tuğla tüneli: tahta ve çubuk ekrana sığar', () => {
   for (const [W, H] of [[1280, 720], [1280, 640], [1280, 590], [640, 1280], [720, 1280], [390, 844], [720, 960], [960, 720]]) { const g = wallGame('kolay', W, H), P = g.brickPlace(), m = `${W}x${H}`; assert.ok(P.x >= 0 && P.x + P.w <= W, m); assert.ok(P.y > 0 && P.y + (P.pad + 1) * P.s <= H * (H > W ? .915 : .89), m); if (W > H) assert.ok(P.x + P.w <= W * .73 && P.x > g.U * .23, m); else assert.ok(P.y > g.U * .22, m); }
 });
+test('tuğla tüneli: üç boyutlu sahneye her karede doğru bilgi gider', () => {
+  const none = () => {}, grad = { addColorStop: none }, x = new Proxy({}, { get: (o, k) => k in o ? o[k] : /Gradient/.test(String(k)) ? () => grad : k === 'measureText' ? () => ({ width: 10 }) : none, set: (o, k, v) => { o[k] = v; return true; } });
+  for (const touch of [true, false]) for (const mode of ['kolay', 'usta', 'sakin']) {
+    const g = new Game('brick', 1280, 720, null, { touch, mode }), calls = [], seats = []; let hands = 0; g.handsBehind = touch ? null : () => { hands++; }; g.view = { scene: { bricks: true, seat: (...a) => seats.push(a), draw: (c, o) => { calls.push(o); o.between(); } } }; g.wait = 0;
+    for (let i = 0; i < 200; i++) { g.update(1 / 60, [{ ...putPad(g, 18)[0], c: { x: g.brickPlace().x + 18 * g.brickPlace().s, y: 600 } }]); g.brickDraw(x); } const o = calls.at(-1), S = g.brick_;
+    assert.equal(calls.length, 200); assert.equal(o.cam, !touch); assert.equal(seats.at(-1)[3], !touch); assert.equal(o.S, S); assert.equal(o.wide, g.brickWide()); assert.equal(o.guards.length, S.guards.length); assert.ok(o.dt > .01 && o.dt < .03); assert.equal(hands, touch ? 0 : 200); assert.ok(!S.pic, 'düz tahta boşuna çizilmemeli');
+    S.wide = 1; g.clock = Math.PI * 1.5 / 16; g.brickDraw(x); assert.equal(calls.at(-1).wide, BRICKING[mode].pad, 'süresi biten uzun çubuk yanıp söner');
+  }
+});
 test('tuğla tüneli: yan tutulan telefonda tahta düğmelerin altında kalmaz', () => {
   const w = globalThis.innerWidth, h = globalThis.innerHeight; Object.assign(globalThis, { innerWidth: 844, innerHeight: 390 }); try { const g = wallGame('kolay', 1280, 590), P = g.brickPlace(); assert.ok(P.x + P.w <= 1280 - 590 * .85); assert.ok(P.x > 590 * .23); } finally { Object.assign(globalThis, { innerWidth: w, innerHeight: h }); }
 });
