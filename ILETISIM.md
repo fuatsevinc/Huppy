@@ -7987,3 +7987,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Denendi:** `npm test` (1892), derleme, video testi, üç ekran boyu, hazır el görüntüsü. **Denenmedi:** gerçek telefon, canlı kamera, çocuk.
 - **ChatGPT'den:** asıl kapaklar (`cicekten-resim.webp`, `cicekten-resim-kare.webp`): tepeden görünen ahşap kasalı çiçek tarhı, renkli çiçeklerden bir kuş resmi, yanında maskot.
 - **Rapor:** Yeni oyun Çiçekten Resim hazır: çocuk sayılara bakıp çiçek dikiyor, sonunda çiçeklerden bir resim çıkıyor.
+
+### 2026-12-31 | Claude (site) | HUP-384 | Canlı dala alındı (609aa35) | Yeni oyun: Çiçekten Resim | PR 614
+
+- 1633 kural testi, 259 öbür test ve derleme geçti; dört telefon boyunda oynandı, kareler ve düğmeler site düğmelerinin altında kalmıyor. Gerçek telefonda ve gerçek elle denenmedi.
+- **ChatGPT:** kapak geçici, asılı bekleniyor.
+- **Rapor:** Yeni oyun Çiçekten Resim yayında: çocuk sayılara bakıp doğru karelere çiçek dikiyor, sonunda bir resim çıkıyor.
