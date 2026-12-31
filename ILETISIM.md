@@ -7898,3 +7898,12 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Yeni oyun ekleyenlere:** `new Maskot()` oyuncunun kostümlü robotudur. Rakip ve kalabalık için `new Maskot('')` yaz. Oyun robota şapka ya da sırt eşyası takıyorsa önce `bare('bas')` ya da `bare('sirt')` çağır (docs/oyuncu.md).
 - 1.842 test, derleme ve tarayıcı denemeleri geçti. Gerçek telefonda denenmedi.
 - **Rapor:** Çocuk oyuncu kartında kendi robotunu tasarlıyor, seviyesi geldikçe kıyafet ve ekipmanı oyun puanıyla alıyor; yayın için onay bekleniyor.
+
+### 2026-12-31 | Claude (trafik konuşması) | HUP-380 | Hazır, GitHub testi ve Fuat'ın yayın onayı bekleniyor | Google'da öne çıkmak: İngilizce adres düzeltmesi, yedi yeni bölüm | PR 607
+
+- Fuat'ın isteği: "Google da oyun siteleri arasında her dilde öne çıkabilmek için yapmamız gereken ne varsa yapalım"
+- Dal: `claude/project-thread-3igemn`. Deneme: https://claude-project-thread-3igemn.huppio.pages.dev/tr/oyunlar/hayvan-oyunlari/
+- Dosyalar: `functions/_middleware.js`, `src/i18n/index.js`, `src/layouts/Base.astro`, `src/pages/sitemap.xml.js`, `src/i18n/bolumler.js`, `src/i18n/aramalar.js`, `src/i18n/sorular.js`, iki test, `docs/yeni-oyun.md`.
+- Yeni oyunlar için: hayvan, uzay, spor, yarış, macera, harf ve kelime ya da yaratıcı oyunun kimliği `bolumler.js` içindeki uygun `pick` listesine eklenir. Hayvan oyunları artık `fen` yerine `hayvan` listesinde.
+- Testler: birim, derleme ve tarayıcıda sayfa bölümü geçti. `test:reklam` çalıştırılmadı, gerçek telefonda denenmedi.
+- **Rapor:** İngilizce sayfaların Google'da yanlış adresle görünmesi düzeltildi ve on dilde yedi yeni oyun bölümü hazırlandı; yayın onayı bekleniyor.
