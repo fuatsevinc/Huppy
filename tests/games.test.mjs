@@ -2934,6 +2934,14 @@ test('dişli çarklar: makine ekrana sığar, delikler seçilecek kadar büyük'
 const atomer = (mode, W = 1280, H = 720) => { const g = new Game('atom', W, H, null, { touch: true, mode }), t = new Touch(), step = (n = 1) => { for (let i = 0; i < n && !g.over; i++) g.update(1 / 60, t.hands(g, 1 / 60)); }; g.wait = 0; step(2); return { g, t, step }; };
 const particle = (s, id) => { const b = s.g.atomSpots().find(b => b.id === id); tap(s, b.x, b.y); s.step(1); };
 
+test('dişli çarklar: üç boyutlu sahne her karede güncel makineyi alır, sahne yoksa düz çizim sürer', () => {
+  const calls = [], x = new Proxy({ canvas: {} }, { get: (o, k) => k in o ? o[k] : k === 'measureText' ? () => ({ width: 10 }) : k === 'createLinearGradient' ? () => ({ addColorStop() {} }) : () => calls.push(k), set: () => true });
+  const s = gearer('zor'), { g } = s, Q = g.gears_; g.clock = 1; g.view = { fon: true }; const flat = []; g.gearsFlat = (...a) => flat.push(a[3]); g.view.scene = null; const had = globalThis.document; globalThis.document = { createElement: () => ({ width: 0, height: 0, getContext: () => x }) };
+  try { g.gearsDraw(x); assert.deepEqual(flat, [-1]); delete g.gearsFlat; const plain = calls.length; g.gearsDraw(x); assert.ok(calls.length > plain + 50);
+    const got = []; g.view.scene = { gears: true, render: a => (got.push(a), {}), see: () => ({ x: 7, y: 8, k: 1 }) }; Q.idle = 31; Q.hold = { [Q.level.pegs[0]]: .5 }; g.gearsDraw(x); assert.equal(got.length, 1); assert.equal(got[0].Q, Q); assert.equal(got[0].hint, g.gearsHint()); assert.ok(got[0].hint >= 0 && !got[0].cam && got[0].dt >= 0);
+  } finally { globalThis.document = had; }
+});
+
 test('atom kur: parçacık sayıları, yük yazısı ve kabuklar doğru', () => {
   assert.deepEqual(atomNeed([6, 12]), { p: 6, n: 6, e: 6 }); assert.deepEqual(atomNeed([11, 23, 1]), { p: 11, n: 12, e: 10 }); assert.deepEqual(atomNeed([8, 16, -2]), { p: 8, n: 8, e: 10 }); assert.deepEqual([1, 2, -1, -3, 0].map(chargeText), ['⁺', '²⁺', '⁻', '³⁻', '']); assert.deepEqual([0, 1, 2, 9, 10].map(i => shellOf(i).s), [0, 0, 1, 1, 2]);
   for (const mode in ATOM_RULES) for (const list of ATOM_RULES[mode]) for (const a of list) { const n = atomNeed(a); for (const k of ['p', 'n', 'e']) assert.ok(n[k] >= 0 && n[k] <= ATOM_MOST[k]); assert.equal(!!a[2], mode === 'iyon'); if (mode === 'iyon') assert.ok([0, 2, 10].includes(n.e)); assert.ok(ATOM_SYMBOLS[a[0] - 1]); }
