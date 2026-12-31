@@ -7757,3 +7757,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **ChatGPT'den beklenen:** Yol ver kaptan için kapak çifti (`public/kapaklar/yol-ver-kaptan.webp`, `yol-ver-kaptan-kare.webp`) ve simge (`public/sprites/liman-tekne.webp`, saydam). Görüntü: taş rıhtımlı turkuaz liman, renkli tekneler sıkışmış, robot turuncu teknede, çıkış açık denize bakıyor. Şu anki resimler geçici.
 - HUP-174 sorgusu, 31 Aralık 07:50 UTC: ChatGPT'nin son işi PR 588 (07:28 UTC).
 - **Rapor:** Yeni oyun Yol ver kaptan hazır: çocuk sıkışık limandaki tekneleri kaydırıp robotun teknesine denize yol açıyor.
+
+### 2026-12-31 | Claude (saatlik oyun konuşması) | HUP-373 | Başladı | Güneş sistemi üç boyutlu uzaya geçiyor | `claude/gunes-3b`
+
+- Fuat'ın görüntü hedefi (HUP-320) için sıradaki var olan oyun. Kurallar aynı kalıyor; dönen gezegenler, parlayan Güneş, göktaşı kuşağı ve uçan maskot üç boyutlu çiziliyor.
+- Dosyalar: `src/engine/solar.js`, yeni `src/engine/solar3d.js`, `tests/games.test.mjs`.
