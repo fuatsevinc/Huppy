@@ -1,6 +1,6 @@
 # Çevrimiçi oyun
 
-Robot Konvoyu'nun "Online: 40 kişi" sürümünde 40 ve daha çok oyuncu aynı büyük kar ovasında konvoy uzatır. Başka oyunlar eklenirken aynı parçalar kullanılır.
+Robot Konvoyu'nun "Online: 40 kişi" sürümünde 40 ve daha çok oyuncu aynı büyük kar ovasında konvoy uzatır. Süreli sürümü olan oyunlarda ise "Online yarış" vardır: herkes aynı oyunu aynı anda oynar, puanlar canlı sıralanır.
 
 | Parça | Dosya |
 |---|---|
@@ -12,6 +12,9 @@ Robot Konvoyu'nun "Online: 40 kişi" sürümünde 40 ve daha çok oyuncu aynı b
 | Oyun ve görüntü | `src/engine/snake-arena.js`, `src/engine/snake-arena3d.js` |
 | Tanıdık çağırma ve ad izni penceresi | `src/scripts/birlikte.js`, `src/components/Player.astro` (`#birlikte`) |
 | Takma ad süzgeci (yalnızca sunucuda) | `cevrimici/suzgec.js` |
+| Yarışın kuralları ve iletileri | `src/net/race.js`, `src/net/race-link.js`, `src/data/yaris.js` |
+| Yarışın ekranı ve metinleri | `src/scripts/yaris.js`, `src/i18n/yaris.js` |
+| Online oyun listesi, "Birlikte oyna" sırası | `src/data/online.js`, `src/components/Party.astro` |
 | Gizlilik, aile ve pencere metinleri | `src/i18n/cevrimici.js` |
 
 ## Kurallar
@@ -28,6 +31,15 @@ Robot Konvoyu'nun "Online: 40 kişi" sürümünde 40 ve daha çok oyuncu aynı b
 - **Robotlar:** alan hiç boş kalmaz, robotlar 40'a tamamlar. İnsan geldikçe azalırlar ve listede "Robot" diye yazılırlar; insan gibi gösterilmezler.
 - **Oda:** 48 kişilik, en çok 8 oda. Biri dolunca öbürü açılır. Hepsi doluysa, sunucu yoksa ya da bağlantı koparsa oyun aynı alanda robotlarla sürer ve bunu ekranda yazar.
 - **Hile:** konumu, puanı ve çarpışmayı sunucu hesaplar. Saniyede 40'tan çok ya da bozuk ileti gönderen çıkarılır.
+
+## Online yarış
+
+- **Akış:** 8 saniyelik geri sayım, süreli oyun, sonuç. Koşu sürerken gelen sıradaki yarışı bekler; tanımadığı biri ise bekleyen başka bir odaya girer. Bitirmeyen en çok 15 saniye beklenir.
+- **Giden bilgi:** oyunun kimliği, puan, "hazırım" ve "bitirdim"; bağlantıyla gelindiyse oda numarası; bir büyük izin verdiyse takma ad. Robot Konvoyu için verilen ad izni yarışa sayılmaz, yarışta bir kez daha sorulur (`acik: 2`).
+- **Robotlar:** 8 yarışçıya tamamlar, puanları oyunun iki yıldız puanına göredir ve "Robot" diye yazılır.
+- **Hile:** oyun oyuncunun cihazında oynandığı için puan sunucuda doğrulanmaz. Yarış saklanmaz, rekor tablosuna süreli sürüm olarak her zamanki yolla girer.
+- **Yeni oyun:** `sure` sürümü olan her oyun `src/data/yaris.js` listesine yazılır; düğme, sıra ve sürüm kendiliğinden gelir. Eksik kalırsa `npm test` söyler.
+- **Sürüm uyumu:** sunucu yarışı bilmiyorsa ilk iletisi `[5]` olmaz; yarış o zaman cihazda robotlarla kurulur.
 
 ## Cloudflare kurulumu (bir kez)
 

@@ -2,7 +2,7 @@
 // Birlikte oynanan oyunların yana kayan sırası: ana sayfada ve oyun sayfasında. Hangi oyunların online olduğu: src/data/online.js
 import { square } from '../data/resimler.js'; import { ONLINE_MODE, together } from '../data/online.js'; import { PARTY } from '../i18n/birlikte.js'; import { groups, groupGames } from '../i18n/bolumler.js'; import { APP } from '../i18n/uygulama.js';
 const { games, not = '' } = Astro.props, { lang } = Astro.params, T = PARTY[lang], more = groups(lang).find(g => g.id === 'ikili');
-const list = together(games, groupGames('ikili', games)).filter(g => g.id !== not).slice(0, 12);
+const list = together(games, groupGames('ikili', games)).filter(g => g.id !== not).slice(0, 14);
 ---
 <section class="party" id="birlikte-oyna" aria-labelledby="partybas">
   <h2 id="partybas">{T.head}</h2><p>{T.note}</p>

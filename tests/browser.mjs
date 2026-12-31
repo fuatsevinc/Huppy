@@ -91,6 +91,11 @@ const jobs = {
     await p.goto(URL_ + '/tr/'); await p.waitForSelector('#benim li'); assert.equal(await p.locator('#benim li').count(), 1); assert.match(await p.getAttribute('#ilk', 'href'), /balon-patlat/); assert.ok(await p.isHidden('#hatirla')); await shot(p, 'favori');
     await p.click('#unut2'); assert.deepEqual(await stored(), []); assert.ok(await p.isHidden('#benim') && await p.isVisible('#evet')); assert.match(await p.getAttribute('#ilk', 'href'), /robot-sapani/); assert.deepEqual(p.outside, []); await p.context().close();
   },
+  async 'çoklu oyun düğmesi yarışa sokar, yarış bitince sıra ve yeni yarış gelir'() {
+    const p = await open('/tr/oyun/meyve-kes/', { width: 390, height: 844 }); await p.click('#go3'); await p.waitForSelector('#yaris:not([hidden])'); assert.ok(await p.locator('#yarliste li').count() >= 8); assert.equal(await p.locator('#pick').isVisible(), false); await shot(p, 'yaris-bekle');
+    await p.waitForSelector('#yaris', { state: 'hidden', timeout: 60000 }); await p.waitForFunction(() => /sıra/.test(document.getElementById('ver').textContent), null, { timeout: 60000 }); await p.click('#ver'); await p.waitForSelector('#modes [data-v=yaris][aria-current]'); await p.click('#modes [data-v=klasik]'); await p.waitForFunction(() => /Klasik/.test(document.getElementById('ver').textContent)); assert.equal(await p.locator('#yaris').isVisible(), false); await p.context().close();
+    const h = await open('/tr/'); assert.ok(await h.locator('.party li i.on').count() > 4); assert.equal(await h.locator('.party li').first().locator('b').textContent(), 'Robot Konvoyu'); await h.context().close();
+  },
   async 'paylaşılan bağlantı alanı doğrudan açar, takma ad ancak çarpma sorusundan sonra gösterilir'() {
     const p = await open('/tr/oyun/robot-konvoyu/?alan=2-5', { width: 390, height: 844 }); await p.evaluate(() => localStorage.setItem('oyuncular', JSON.stringify({ kartlar: [{ id: 'k1', ad: 'Kaptan', yuz: 'tilki' }], secili: 'k1' }))); assert.match(await p.textContent('#msg'), /çağırdı/); await p.click('#go2');
     await p.waitForFunction(() => window.__app?.game?.arena_?.me, null, { timeout: 90000 }); assert.ok(await p.isHidden('#pick')); await p.click('#cagir'); await p.click('#birgor'); const allowed = () => p.evaluate(() => JSON.parse(localStorage.oyuncular).kartlar[0].acik);
