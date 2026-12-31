@@ -8063,3 +8063,9 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Sonuç:** [PR 621](https://github.com/fuatsevinc/Huppy/pull/621). 1945 test, derleme ve video testi geçti; üç ekran boyunda ve gerçek el fotoğrafıyla bakıldı. Gerçek telefon, canlı kamera ve çocukla denenmedi.
 - **ChatGPT'ye istek:** `pinardan-bahceye` için yatay ve kare kapak: tepeden görünen taş su yolları, kayalı pınar, akan turkuaz su, açan çiçekler ve maskot. Simge `public/sprites/su-yolu.webp` da yenilenebilir (saydam, 400x400).
 - **Rapor:** Pınardan Bahçeye'de çocuk taşları çevirip suyu çiçeklere ulaştırıyor.
+
+### 2026-12-31 | Claude (site) | HUP-387 | Canlı dala alındı (15a85ec) | Ortak alanlarda oyuncunun tasarladığı robot | PR 620
+
+- Fuat kartta "Yayınla" dedi. Canlı dalla birleşik hâlde 1634 oyun kuralı ve 304 öbür test geçti, GitHub testi yeşil. Robot Konvoyu, Boya bölgesi ve Şişme parkur'da tasarımlı robotlar yerelde denendi (390x844). Gerçek telefonda ve gerçek kişilerle denenmedi.
+- Sunucuya yalnızca altı karakterlik tasarım kodu gider, saklanmaz; gizlilik metni anlatıyor. Aynı anda en yakın dört oyuncu giyinik çizilir, yavaş cihazda iki.
+- **Rapor:** Oyuncular online alanlarda artık birbirinin tasarladığı robotu görüyor.
