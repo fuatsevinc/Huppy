@@ -6924,7 +6924,8 @@ test('uykucu kirpiler: parmakla, klavyeyle ve kamerada bütün bahçeler biter',
   }
 });
 test('uykucu kirpiler: uyanan kirpi can götürür, canlar bitince oyun biter, işaretli yığın tırmıklanmaz', () => {
-  const g = hogSet('usta'), t = new Touch(), run = (n = 1) => { for (let i = 0; i < n; i++) g.update(1 / 60, t.hands(g, 1 / 60)); }; g.hogsTap(14); const Q = g.hogs_, H = [...Q.hogs], p = g.hogsCell(H[0]);
+  // Binde bir bahçe ilk dokunuşla bütünüyle açılır; o bahçede işaretlenecek yığın kalmaz, yenisi kurulur.
+  let g; do { g = hogSet('usta'); g.hogsTap(14); } while (g.hogs_.phase !== 'oyna'); const t = new Touch(), run = (n = 1) => { for (let i = 0; i < n; i++) g.update(1 / 60, t.hands(g, 1 / 60)); }, Q = g.hogs_, H = [...Q.hogs], p = g.hogsCell(H[0]);
   t.press(1, p.x, p.y); run(40); assert.ok(Q.signs.has(H[0]), 'basılı tutunca işaret'); t.release(1); run(2); assert.ok(Q.signs.has(H[0]), 'bırakınca işaret kalır'); g.hogsTap(H[0]); assert.equal(g.lives, 3); t.key('m', true, g); t.key('m', false, g); run(2); assert.ok(Q.signs.size, 'M tuşu');
   g.hogsKey('isaret'); g.hogsTap(H[0]); assert.ok(!Q.signs.has(H[0])); g.hogsKey('isaret'); for (const i of H.slice(0, 3)) { Q.signs.delete(i); g.hogsTap(i); } assert.equal(g.lives, 0); run(240); assert.ok(g.over);
 });
