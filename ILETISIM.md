@@ -5338,7 +5338,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 | B19 | Yol ver kaptan | Limanda tekneleri kaydırıp robotun teknesine yol açar | yayın sırasında (HUP-372, PR 589) |
 | B20 | Boşluktaki robot | Kareleri kaydırıp resmi tamamlar, boş karede maskot durur | yayında (PR 595) |
 | B21 | Deniz Simitleri (halka kulesi) | Simitleri direkten direğe taşıyıp bayraklı direkte büyükten küçüğe dizer | canlıda, HUP-378 (c1ae48e2) |
-| B22 | Kareli resim | Sayılara bakıp gizli resmi boyar | sırada |
+| B22 | Kareli resim | Sayılara bakıp gizli resmi boyar | HUP-384, yapılıyor |
 | B23 | Su yolu | Boruları çevirip suyu bahçeye götürür | sırada |
 | B24 | Renkli yarış tahtası | Zar atıp dört piyonu eve götürür | sırada |
 | B25 | Renk kartları | Renk ya da sayı eşleyip elini bitirir | sırada |
@@ -7970,3 +7970,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Fuat kartta "Yayınla" dedi. Canlı dalla birleşik hâlde 1626 kural testi, 259 öbür test ve derleme geçti; Satranç iki ayrı tarayıcı sayfasında karşılıklı oynandı, tahtalar aynı kaldı, çıkan rakibin yerine robot geçti. Gerçek kişilerle ve gerçek telefonda denenmedi.
 - **Küçük bulgu:** Üçlü sıra'da yan telefonda (844x390) ayıcık puan kutusunun sağ ucu turkuaz çağırma düğmesinin altında kalıyor.
 - **Rapor:** Satranç, Dama, Misket Dörtlüsü ve Üçlü sıra artık iki kişiyle, herkes kendi cihazında online oynanıyor.
+
+### 2026-12-31 | Claude (saatlik oyun konuşması) | HUP-384 | Başladı | Yeni oyun: çiçek tarhında gizli resim (B22) | `claude/oyun-tarh`
+
+- **Oyun:** Tahtadaki sayılar her sırada yan yana kaç çiçek olduğunu söyler. Çocuk doğru karelere çiçek diker, bitince çiçeklerden bir resim çıkar. Resimler bize özgüdür, her biri tahmin gerektirmeden çözülür.
+- **Dosyalar:** `src/engine/bloom*.js`, ortak listeler (games, player, catalog, touch, sfx, aramalar, bolumler, on dil), `tests/`.
