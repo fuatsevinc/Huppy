@@ -3574,6 +3574,12 @@ test('dinozor kazısı: duran çocuğa kalan toprak gösterilir, bilinince film 
   const s = digging('kolay'), { g } = s, Q = g.dig_, S = g.digPlace().site; for (let r = 0; r < 6; r++) { const y = S.y - S.h / 2 + S.h * (r + .5) / 12; g.digSweep({ x: S.x - S.w * .45, y }, { x: S.x + S.w * .45, y: y + 1 }); } assert.ok(Q.dug > .3 && Q.dug < .7); assert.ok(g.digLeft().v > 0); sweepAll(s, () => Q.phase !== 'kaz'); s.step(60); pickDino(s, Q.me); assert.equal(Q.phase, 'won'); s.step(30); assert.equal(g.dig_, Q); s.step(60); tap(s, S.x, S.y); s.step(2); assert.notEqual(g.dig_, Q);
 });
 
+test('dinozor kazısı: üç boyutlu sahnede önce çukur, bilinince yürüyen dinozor çizilir; sahne inmezse düz çizim sürer', () => {
+  const old = globalThis.document, x = new Proxy({}, { get: (_, k) => k === 'measureText' ? () => ({ width: 50 }) : k === 'createImageData' ? (w, h) => ({ data: new Uint8ClampedArray(w * h * 4) }) : /Gradient$/.test(String(k)) ? () => ({ addColorStop() {} }) : () => {}, set: () => true }); globalThis.document = { createElement: () => ({ getContext: () => x, width: 0, height: 0 }) };
+  try { for (const mode in DIG_RULES) for (const touch of [true, false]) { const g = new Game('dig', 1280, 720, null, { touch, mode }), seen = [], view = { scene: { digs: true, dig: o => (seen.push(['dig', o]), {}), walk: o => (seen.push(['walk', o]), {}) } }; g.wait = 0; g.digDeal(); g.view = view; g.digDraw(x); assert.equal(seen.length, 1); const [k, o] = seen[0]; assert.equal(k, 'dig'); assert.equal(o.head, mode === 'bas'); assert.equal(!!o.tip && !!o.trail, mode !== 'zor'); assert.ok(o.h > 100);
+    const S = g.digPlace().site; g.digSweep({ x: S.x - S.w * .3, y: S.y }, { x: S.x + S.w * .3, y: S.y + 1 }); assert.ok(Math.abs(g.dig_.tip.u * S.h - S.w * .3) < 1); g.digPick(g.dig_.cards.indexOf(g.dig_.me)); g.dig_.t = 2; seen.length = 0; g.digDraw(x); assert.deepEqual(seen.map(v => v[0]), ['walk']); g.view = {}; g.digDraw(x); g.view = { scene: null }; g.digDraw(x); assert.equal(seen.length, 1); } } finally { globalThis.document = old; }
+});
+
 // --- Sihirli fener ---
 const lighting = (mode, W = 1280, H = 720) => { const g = new Game('lamp', W, H, null, { touch: true, mode }), t = new Touch(), step = (n = 1) => { for (let i = 0; i < n && !g.over; i++) g.update(1 / 60, t.hands(g, 1 / 60)); }; g.wait = 0; step(60); return { g, t, step }; };
 const lightOn = (s, id) => { const b = s.g.lampSpots().find(b => b.id === id); assert.ok(b, id); tap(s, b.x, b.y); s.step(2); };
