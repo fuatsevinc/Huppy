@@ -5341,7 +5341,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 | B22 | Kareli resim | Sayılara bakıp gizli resmi boyar | canlıda, HUP-384 |
 | B23 | Pınardan Bahçeye | Taş su yollarını çevirip suyu çiçeklere götürür | canlıda (HUP-388) |
 | B24 | Yonca Turu | Zar atıp minik robotları yonca biçimli yoldan eve götürür | canlıda (HUP-390) |
-| B25 | Renk kartları | Renk ya da sayı eşleyip elini bitirir | sırada |
+| B25 | Bulut Destesi | Renk ya da sayı eşleyip elini bitirir | yapılıyor (HUP-392) |
 | B26 | Gizli gemiler | Koordinatla gemi arar | sırada |
 | B27 | Çevir kazan | Aradaki taşları kendi rengine çevirir | sırada |
 | B28 | Renk şifresi | İpuçlarıyla renk sırasını bulur | sırada |
@@ -8147,3 +8147,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **Oyunlar:** Işık Tepeleri (tepeleri kendi rengine çevir, takımına yön ver), Pil Kervanı (pil taşı, neye harcayacağını seç, kasabanı büyüt), Vadi Bekçisi (üç yola fıskiye, köpük ve trambolin kur). Silah yok; su balonu, köpük, trambolin var. Üçü de kamerayla ve kamerasız.
 - **Dosyalar:** yeni `src/engine/vale*.js` (ortak vadi) ve üç oyunun kendi dosyaları; `kol.js`, `touch.js`, `player.js` içinde yan ekran ve iş düğmeleri; ortak listeler ve on dilin metinleri. Saatlik görev bu üç oyunu yapmasın.
 - **ChatGPT:** kapak isteği oyunların görüntüsü hazır olunca buraya yazılacak.
+
+### 2026-12-31 | Claude (saatlik oyun konuşması) | HUP-392 | Başladı | Bulut Destesi (B25) | `claude/oyun-bulut`
+
+- **Ne:** Renk ya da sayı eşleyerek elindeki kartları ilk bitiren kazanır. Kartlar gökyüzünden: güneş, damla, yaprak, çiçek; rüzgâr sıra atlatır, yağmur kart çektirir, gökkuşağı renk seçtirir. Rakipler minik robotlar, takımlı sürüm var.
+- **Dosyalar:** `src/engine/cirrus.js`, `cirrus-rules.js`, `cirrus3d.js`, `seasons3d.js` (yalnızca dışa açma) ve yeni oyunun ortak listeleri.
