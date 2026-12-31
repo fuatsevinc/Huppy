@@ -13,7 +13,7 @@ const R = .42, STEP = .24, MANY = 14, HOLD = 1.5;
 const C = { r: '#ff4d6a', o: '#ff9a2e', y: '#ffd23f', g: '#3ccf6e', t: '#22c7cf', b: '#3d8bff', p: '#a566ff', k: '#ff7ac8', w: '#f4f7ff', d: '#2b2358' };
 const RAIN = [C.r, C.o, C.y, C.g, C.t, C.b, C.p], inside = (x, y, cx, cy, rx, ry) => ((x - cx) / rx) ** 2 + ((y - cy) / ry) ** 2 <= 1;
 const heart = (x, y, cx, cy, s) => { const u = (x - cx) / s, v = (cy - y) / s; return (u * u + v * v - 1) ** 3 - u * u * v ** 3 <= 0; };
-const PAINT = {
+export const PAINT = {
   kusak: (x, y) => RAIN[(y - 1) / 26 * 7 | 0], capraz: (x, y) => RAIN[((x + y) / 4 | 0) % 7], dalga: (x, y) => [C.b, C.t, C.w][((y + Math.sin(x / 3) * 1.6) / 2.4 | 0) % 3],
   kalp: (x, y) => heart(x, y, 8.5, 9.5, 5) || heart(x, y, 26.5, 9.5, 5) ? C.r : (x + y) % 2 ? C.k : '#ffa3d9', halka: (x, y) => RAIN[(Math.hypot(x - 17.5, y - 14) / 2.8 | 0) % 7],
   robot: (x, y) => inside(x, y, 12.5, 9.5, 1.8, 2.7) || inside(x, y, 22.5, 9.5, 1.8, 2.7) || inside(x, y, 17.5, 12, 3.6, 2.6) && y > 12.5 ? '#5ff5ee' : inside(x, y, 17.5, 10, 11.5, 6.6) ? C.d : inside(x, y, 17.5, 10.5, 15, 9.6) ? C.w : x === 17 || x === 18 ? C.y : C.t,
@@ -53,7 +53,7 @@ export function readLevel(k) {
   return { g, gold, guards, mouths, total: g.reduce((n, v) => n + (v >= BRICK), 0) };
 }
 const goals = id => { const n = RULES[id].plan.reduce((s, k) => s + readLevel(k).total, 0); return [n * .25 | 0, n * .6 | 0, n]; };
-GAMES.push({ id: 'brick', icon: 'tuğla', lives: 3, art: ['robot-sevinc', 'robot-merhaba'], behind: true, modes: Object.keys(RULES).map(id => ({ id, stars: goals(id), ...RULES[id].floor && { def: { lives: 0, calm: true } } })) });
+GAMES.push({ id: 'brick', icon: 'tuğla', lives: 3, art: ['robot-sevinc', 'robot-merhaba'], behind: true, load: root => import('./brick3d.js').then(m => m.open(root)), modes: Object.keys(RULES).map(id => ({ id, stars: goals(id), ...RULES[id].floor && { def: { lives: 0, calm: true } } })) });
 SPRITES.push('tuğla');
 
 Object.assign(Game.prototype, {
@@ -164,30 +164,32 @@ Object.assign(Game.prototype, {
   brickDraw(x) {
     const S = this.brick_; if (!S || this.over) return; const { U, W, H } = this, P = this.brickPlace(), M = RULES[this.mode.id], { s } = P, X = u => P.x + u * s, Y = v => P.y + v * s, low = Y(P.pad + 1.4), t = this.clock;
     x.save(); if (this.touch && !this.view?.fon) { const g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#2a1a63'); g.addColorStop(1, '#120a30'); x.fillStyle = g; x.fillRect(0, 0, W, H); }
+    const scene = this.view?.scene?.bricks ? this.view.scene : null, pad = S.wide > 0 && S.wide < 2 && Math.sin(t * 16) < 0 ? M.pad : this.brickWide();
+    if (scene) { scene.seat(P, W, H, !this.touch); scene.draw(x, { S, W, H, cam: !this.touch, t, dt: this.brickSeen_ === undefined ? 0 : t - this.brickSeen_, wide: pad, guards: S.guards.map(o => this.brickGuard(o)), between: () => { this.handsBehind?.(x); x.globalAlpha = .3; x.fillStyle = '#0d0826'; x.fillRect(P.x, P.y, P.w, low - P.y); x.globalAlpha = 1; } }); this.brickSeen_ = t; } else {
     x.globalAlpha = this.touch ? .55 : .62; x.fillStyle = '#0d0826'; x.fillRect(P.x, P.y, P.w, low - P.y); x.globalAlpha = 1;
     this.handsBehind?.(x);   // kamerada gerçek el: tahtanın önünde, tuğlaların, topun ve çubuğun arkasında
     // El biraz karartılır; beyaz top ve çubuk önünde kolay seçilir.
     if (!this.touch) { x.globalAlpha = .38; x.fillStyle = '#0d0826'; x.fillRect(P.x, P.y, P.w, low - P.y); x.globalAlpha = 1; }
     x.fillStyle = '#8d86b8'; for (const u of [P.x, P.x + P.w - s * .3]) x.fillRect(u, Y(ROWS), s * .3, low - Y(ROWS));
     // Yüzlerce kare her seferinde yeniden çizilmez: bölüm bir kez hazırlanır, kırılan kare silinir.
-    if (S.s !== s || !S.pic) { S.s = s; S.pic = this.brickPaint(s); S.dirty = []; } if (S.dirty.length) { const c = S.pic.getContext('2d'); for (const i of S.dirty) c.clearRect(i % COLS * s, (i / COLS | 0) * s, s, s); S.dirty = []; } x.drawImage(S.pic, P.x, P.y);
+    if (S.s !== s || !S.pic) { S.s = s; S.pic = this.brickPaint(s); S.dirty = []; } if (S.dirty.length) { const c = S.pic.getContext('2d'); for (const i of S.dirty) c.clearRect(i % COLS * s, (i / COLS | 0) * s, s, s); S.dirty = []; } x.drawImage(S.pic, P.x, P.y); }
     // Üstteki çizgi, bölümün ne kadarının bittiğini gösterir.
     const f = clamp((1 - S.left / S.total) / M.clear, 0, 1), bh = Math.max(4, s * .55); x.fillStyle = '#0d0826c0'; x.fillRect(P.x, P.y - bh - 3, P.w, bh); x.fillStyle = f >= 1 ? '#3ed35c' : '#ff5a6e'; x.fillRect(P.x, P.y - bh - 3, P.w * f, bh);
-    for (const o of S.guards) { const q = this.brickGuard(o), g = s * .06; x.fillStyle = INK; x.fillRect(X(q.x), Y(q.y), q.w * s, q.h * s); x.fillStyle = '#ff2e4d'; x.fillRect(X(q.x) + g, Y(q.y) + g, q.w * s - g * 2, q.h * s - g * 2); x.fillStyle = '#ffffff70'; x.fillRect(X(q.x) + g, Y(q.y) + g, q.w * s - g * 2, s * .18); }
-    for (const c of S.chips) { x.save(); x.globalAlpha = 1 - c.t / .7; x.translate(X(c.x), Y(c.y)); x.rotate(c.a); x.fillStyle = c.c; x.fillRect(-s * .36, -s * .36, s * .72, s * .72); x.restore(); } x.globalAlpha = 1;
+    if (!scene) for (const o of S.guards) { const q = this.brickGuard(o), g = s * .06; x.fillStyle = INK; x.fillRect(X(q.x), Y(q.y), q.w * s, q.h * s); x.fillStyle = '#ff2e4d'; x.fillRect(X(q.x) + g, Y(q.y) + g, q.w * s - g * 2, q.h * s - g * 2); x.fillStyle = '#ffffff70'; x.fillRect(X(q.x) + g, Y(q.y) + g, q.w * s - g * 2, s * .18); }
+    if (!scene) for (const c of S.chips) { x.save(); x.globalAlpha = 1 - c.t / .7; x.translate(X(c.x), Y(c.y)); x.rotate(c.a); x.fillStyle = c.c; x.fillRect(-s * .36, -s * .36, s * .72, s * .72); x.restore(); } x.globalAlpha = 1;
     // Kalkan: çubuğun altındaki parlak çizgi.
     if (M.floor || S.shield) { const y = Y(P.pad + FLOOR), lit = Math.max(0, 1 - (t - (S.saved ?? -9)) * 3); x.strokeStyle = lit ? '#fff' : '#5ff5ee'; x.globalAlpha = .55 + .15 * Math.sin(t * 4) + lit * .3; x.lineWidth = s * (.32 + lit * .3); x.beginPath(); x.moveTo(P.x, y); x.lineTo(P.x + P.w, y); x.stroke(); x.globalAlpha = 1; }
     // Topun ineceği yer.
     if (M.guide && !S.done) { const b = S.balls.filter(b => !b.held && b.vy > 0 && b.y >= ROWS && b.y < P.pad - 1).sort((a, b) => b.y - a.y)[0]; if (b) { const u = X(this.brickLanding(b, P)), v = Y(P.pad - .1); x.fillStyle = '#ffcb2e'; x.globalAlpha = .85; x.beginPath(); x.moveTo(u, v); x.lineTo(u - s * .8, v - s * 1.3); x.lineTo(u + s * .8, v - s * 1.3); x.fill(); x.globalAlpha = 1; } }
     for (const o of S.gifts) this.brickGiftDraw(x, o, X(o.x), Y(o.y), s * 1.35);
     // Çubuk ve bekleyen topun geri sayımı. Uzun çubuk süresi bitmeden yanıp söner.
-    const pw = (S.wide > 0 && S.wide < 2 && Math.sin(t * 16) < 0 ? M.pad : this.brickWide()) * s, px = X(S.pad.x), py = Y(P.pad) + S.pad.hit * s * .25, ph = s * 1.05; x.fillStyle = '#0006'; x.beginPath(); x.roundRect(px - pw / 2, py + s * .3, pw, ph, ph / 2); x.fill(); const g = x.createLinearGradient(0, py, 0, py + ph); g.addColorStop(0, '#ff9aa6'); g.addColorStop(.45, '#ff4d63'); g.addColorStop(1, '#c81f3c'); x.fillStyle = g; x.strokeStyle = '#fff'; x.lineWidth = Math.max(1.5, s * .14); x.beginPath(); x.roundRect(px - pw / 2, py, pw, ph, ph / 2); x.fill(); x.stroke();
+    if (!scene) { const pw = pad * s, px = X(S.pad.x), py = Y(P.pad) + S.pad.hit * s * .25, ph = s * 1.05; x.fillStyle = '#0006'; x.beginPath(); x.roundRect(px - pw / 2, py + s * .3, pw, ph, ph / 2); x.fill(); const g = x.createLinearGradient(0, py, 0, py + ph); g.addColorStop(0, '#ff9aa6'); g.addColorStop(.45, '#ff4d63'); g.addColorStop(1, '#c81f3c'); x.fillStyle = g; x.strokeStyle = '#fff'; x.lineWidth = Math.max(1.5, s * .14); x.beginPath(); x.roundRect(px - pw / 2, py, pw, ph, ph / 2); x.fill(); x.stroke(); }
     for (const b of S.balls) {
-      const r = s * .56; b.trail.forEach((q, i) => { x.globalAlpha = (i + 1) / b.trail.length * .32; x.fillStyle = b.fire > 0 ? '#ff9a2e' : '#7ff3ff'; x.beginPath(); x.arc(X(q.x), Y(q.y), r * (.35 + .5 * i / b.trail.length), 0, TAU); x.fill(); }); x.globalAlpha = 1;
-      x.fillStyle = b.fire > 0 ? '#ff9a2e80' : '#7ff3ff45'; x.beginPath(); x.arc(X(b.x), Y(b.y), r * 1.8, 0, TAU); x.fill(); x.fillStyle = '#fff'; x.beginPath(); x.arc(X(b.x), Y(b.y), r, 0, TAU); x.fill();
+      const r = s * .56; if (scene) { const g = x.createRadialGradient(X(b.x), Y(b.y), r * .8, X(b.x), Y(b.y), r * 2.6), k = b.fire > 0 ? '255,150,40' : '120,240,255'; g.addColorStop(0, `rgba(${k},.5)`); g.addColorStop(1, `rgba(${k},0)`); x.fillStyle = g; x.beginPath(); x.arc(X(b.x), Y(b.y), r * 2.6, 0, TAU); x.arc(X(b.x), Y(b.y), r * .9, 0, TAU, true); x.fill(); } else { b.trail.forEach((q, i) => { x.globalAlpha = (i + 1) / b.trail.length * .32; x.fillStyle = b.fire > 0 ? '#ff9a2e' : '#7ff3ff'; x.beginPath(); x.arc(X(q.x), Y(q.y), r * (.35 + .5 * i / b.trail.length), 0, TAU); x.fill(); }); x.globalAlpha = 1;
+      x.fillStyle = b.fire > 0 ? '#ff9a2e80' : '#7ff3ff45'; x.beginPath(); x.arc(X(b.x), Y(b.y), r * 1.8, 0, TAU); x.fill(); x.fillStyle = '#fff'; x.beginPath(); x.arc(X(b.x), Y(b.y), r, 0, TAU); x.fill(); }
       if (b.held) { const e = clamp(1 - S.hold / HOLD, 0, 1); x.strokeStyle = '#ffcb2e'; x.lineWidth = s * .3; x.beginPath(); x.arc(X(b.x), Y(b.y), s * 1.7, -TAU / 4, -TAU / 4 + TAU * e); x.stroke(); x.setLineDash([s * .5, s * .7]); x.lineWidth = s * .16; x.globalAlpha = .7; x.beginPath(); x.moveTo(X(b.x), Y(b.y - 2.2)); x.lineTo(X(b.x), Y(ROWS)); x.stroke(); x.setLineDash([]); x.globalAlpha = 1; }
     }
-    if (S.done > .9) { const e = clamp((S.done - .9) * 4, 0, 1); this.roomsBot(x, 'robot-sevinc', X(COLS / 2), Y(ROWS / 2), Math.min(U * .42, P.w * .6) * e, { t, seed: 1, jump: Math.abs(Math.sin(t * 7)) * .1 }); }
+    if (!scene && S.done > .9) { const e = clamp((S.done - .9) * 4, 0, 1); this.roomsBot(x, 'robot-sevinc', X(COLS / 2), Y(ROWS / 2), Math.min(U * .42, P.w * .6) * e, { t, seed: 1, jump: Math.abs(Math.sin(t * 7)) * .1 }); }
     x.restore();
   },
   brickGiftDraw(x, o, X, Y, r) {
