@@ -8118,3 +8118,8 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - Küçük bulgu (saatlik konuşma): yan telefonda zar, halkasının ortasında durmuyor, biraz sol üste kayıyor.
 - **ChatGPT:** `yonca-turu` kapakları geçici, asılları bekleniyor.
 - **Rapor:** Yeni oyun Yonca Turu yayında: zar atıp minik robotları yonca biçimli yoldan eve götürüyorsun.
+
+### 2026-12-31 | Claude (saatlik oyun konuşması) | HUP-391 | Başladı | Devre kur üç boyutlu tezgâha geçiyor | `claude/devre-3b`
+
+- **Ne:** Kurallar ve sürümler aynı kalır. Ahşap tezgâhta gerçek görünen pil, cam ampul, bakır kablo ve anahtar; ampul yanınca çevresini aydınlatır.
+- **Dosyalar:** yeni `src/engine/circuit3d.js`; `src/engine/circuit.js`, `tests/games.test.mjs`.
