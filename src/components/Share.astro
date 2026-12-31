@@ -1,0 +1,35 @@
+---
+// Oyun sayfasındaki "Paylaş" düğmesi ve 30 saniyelik tanıtım videosunun penceresi. Davranışı: src/scripts/paylas.js
+// Videosu olan oyunlar src/data/tanitim.js içindedir, videoları functions/tanitim verir. Videosu olmayan oyunda yalnızca bağlantı paylaşılır.
+import { SHARE } from '../i18n/paylas.js'; import { fill } from '../i18n/index.js'; import { SITE } from '../config/site.js'; import { APP } from '../i18n/uygulama.js'; import { FILMS } from '../data/tanitim.js';
+const { game } = Astro.props, { lang } = Astro.params, T = SHARE[lang], put = s => fill(s, { name: game.name });
+const film = !APP && FILMS[lang]?.includes(game.id) ? `/tanitim/${lang}/${game.id}.mp4?v=${FILMS.surum}` : '';
+---
+<button id="paylas" type="button" aria-haspopup="dialog"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 15V3.5M7.5 7.5 12 3l4.5 4.5M6 11H4.5v9.5h15V11H18"/></svg><span>{T.btn}</span></button>
+<dialog id="paylas-pencere" aria-labelledby="paylas-baslik" class:list={{ filmli: film }} data-film={film} data-ad={`huppio-${game.slug}.mp4`} data-url={`${SITE.url || ''}/${lang}/oyun/${game.slug}/`} data-baslik={game.name} data-metin={put(T.text)} data-yazi={JSON.stringify({ wait: T.wait, fail: T.fail, linkDone: T.linkDone, linkFail: T.linkFail, saved: T.saved })}>
+  <div class="ic">
+    <h2 id="paylas-baslik">{put(T.head)}</h2>
+    {film && <video id="paylas-film" width="720" height="1280" poster={`/kapaklar/${game.slug}.webp?v=101`} controls playsinline preload="none"></video>}
+    <div class="dugmeler">
+      {film && <button id="paylas-gonder" type="button" class="ana" hidden>{T.send}</button>}
+      <button id="paylas-adres" type="button" class:list={{ ana: !film }} hidden>{T.sendLink}</button>
+      <button id="paylas-kopya" type="button">{T.link}</button>
+      {film && <button id="paylas-indir" type="button" disabled>{T.save}</button>}
+      <button id="paylas-kapat" type="button" class="duz">{T.close}</button>
+    </div>
+    <p id="paylas-durum" role="status"></p>
+    {film && <p class="not">{T.ai}</p>}
+  </div>
+</dialog>
+<script>import '../scripts/paylas.js';</script>
+<style>
+#paylas{display:flex;align-items:center;gap:10px;max-width:100%;min-height:52px;margin-top:12px;padding:6px 22px 6px 18px;border:3px solid #fff;border-radius:28px;background:#0004;color:#fff;font:700 17px/1.2 Rubik,system-ui,sans-serif;text-align:left;cursor:pointer}
+#paylas:hover{background:#0007}svg{flex:none;width:26px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+dialog{width:min(420px,calc(100vw - 24px));max-width:none;max-height:calc(100dvh - 24px);margin:auto;padding:0;border:0;border-radius:28px;background:#fff;color:var(--ink);overflow:auto}
+dialog::backdrop{background:#150c2ed9}.ic{padding:20px}h2{margin:0 0 14px;font-size:22px;line-height:1.25;text-align:center}
+video{display:block;width:auto;max-width:100%;height:auto;max-height:max(230px,calc(100dvh - 400px));aspect-ratio:9/16;margin:0 auto 14px;border-radius:18px;background:#150c2e;object-fit:contain}
+.dugmeler{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.dugmeler button{min-height:50px;padding:6px 12px;border:2px solid var(--ink);border-radius:25px;background:#fff;color:var(--ink);font:700 16px/1.2 Rubik,system-ui,sans-serif;cursor:pointer}
+.dugmeler [hidden]{display:none}.dugmeler .ana{grid-column:1/-1;border-color:var(--sun);background:var(--sun);min-height:56px;font-size:18px}.dugmeler button:disabled{opacity:.5;cursor:default}.dugmeler .duz{grid-column:1/-1;border-color:transparent;min-height:44px}
+dialog:not(.filmli) .dugmeler{grid-template-columns:minmax(0,1fr)}
+p{margin:10px 0 0;text-align:center;font-weight:600;overflow-wrap:anywhere}p:empty{display:none}.not{font-size:14px;font-weight:400;line-height:1.4}
+</style>

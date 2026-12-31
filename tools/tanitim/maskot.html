@@ -1,0 +1,15 @@
+<!doctype html><meta charset=utf-8><body style="margin:0"><script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script>
+<script type=module>
+import { THREE, Robot, light, pose } from '../maskot/robot.js'; import { POSES } from './pozlar.js';
+const gl = new THREE.WebGLRenderer({ alpha: true, antialias: true, preserveDrawingBuffer: true }); gl.shadowMap.enabled = true; gl.shadowMap.type = THREE.PCFSoftShadowMap; gl.toneMapping = THREE.NeutralToneMapping; gl.setClearColor('#000', 0);
+const sc = new THREE.Scene(), cam = new THREE.PerspectiveCamera(24, 1, .1, 60); light(gl, sc); const b = new Robot(); sc.add(b.root); b.wear(); cam.position.set(0, .4, 9.4); cam.lookAt(0, .31, 0);
+// talk: ağız kapalıyken küçük, konuşurken büyük çizilsin diye eksiden başlar.
+// Döngü dört saniyedir (120 kare); bütün hareketler bu sürede başa döner. agiz: 0 kapalı, 1 yarım, 2 açık.
+const TAU = Math.PI * 2; window.ciz = (poz, i, agiz, size) => {
+  gl.setSize(size, size, false); const t = i / 30, s = (n, a, g = 0) => Math.sin(t / 4 * TAU * n + g) * a, P = structuredClone(POSES[poz]);
+  P.R = [P.R[0] + s(1, .03), P.R[1] + s(2, .035), P.R[2]]; P.L = [P.L[0] + s(1, .03, 1), P.L[1] + s(2, .035, 2), P.L[2]];
+  if (poz === 'merhaba') P.R[0] += s(5, .14); if (poz === 'sevinc') { P.R[1] += s(4, .1); P.L[1] += s(4, .1, .6); }
+  P.y = s(1, .04) + agiz * .012; P.hp = (P.hp || 0) + s(1, .03) - agiz * .02; P.hr = (P.hr || 0) + s(1, .05, 1); if (poz === 'isaret') P.yaw = .16 + s(1, .06);
+  b.set(pose(P), Math.round(t * 1000) / 1000, { blink: i % 90 > 84 && i % 90 < 89 ? 1 : 0, talk: [-1.43, -.29, .86][agiz] }); gl.render(sc, cam); return gl.domElement.toDataURL('image/webp', .92);
+}; window.hazir = 1;
+</script>

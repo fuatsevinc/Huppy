@@ -1,0 +1,46 @@
+<!doctype html><meta charset=utf-8><style>
+@font-face{font-family:R;font-weight:500;src:url(/node_modules/@fontsource/rubik/files/rubik-latin-ext-500-normal.woff2);unicode-range:U+100-130,U+132-2FF}
+@font-face{font-family:R;font-weight:500;src:url(/node_modules/@fontsource/rubik/files/rubik-latin-500-normal.woff2);unicode-range:U+0-FF,U+131,U+2000-206F}
+@font-face{font-family:R;font-weight:800;src:url(/node_modules/@fontsource/rubik/files/rubik-latin-ext-800-normal.woff2);unicode-range:U+100-130,U+132-2FF}
+@font-face{font-family:R;font-weight:800;src:url(/node_modules/@fontsource/rubik/files/rubik-latin-800-normal.woff2);unicode-range:U+0-FF,U+131,U+2000-206F}
+@font-face{font-family:N;font-weight:200 900;src:url(/node_modules/@fontsource-variable/nunito/files/nunito-vietnamese-wght-normal.woff2);unicode-range:U+102-103,U+110-111,U+128-129,U+168-169,U+1A0-1A1,U+1AF-1B0,U+300-301,U+303-304,U+308-309,U+323,U+329,U+1EA0-1EF9,U+20AB}
+@font-face{font-family:N;font-weight:200 900;src:url(/node_modules/@fontsource-variable/nunito/files/nunito-latin-wght-normal.woff2);unicode-range:U+0-FF,U+131,U+2000-206F}
+</style><canvas id=c width=720 height=1280></canvas>
+<script>
+// Bir tanıtım videosunun karelerini çizer. Üç bölüm: maskot oyunu tanıtır, oyun oynanırken anlatır, sonunda çağırır.
+const W = 720, H = 1280, FPS = 30, c = document.getElementById('c'), x = c.getContext('2d'), clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), out = k => 1 - (1 - clamp(k)) ** 3, back = k => { k = clamp(k); return 1 + 2.2 * (k - 1) ** 3 + 1.2 * (k - 1) ** 2; };
+const pics = new Map(), img = u => { if (!pics.has(u)) pics.set(u, new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => no(new Error('resim yok ' + u)); i.src = u; })); return pics.get(u); };
+let D, F; const font = (w, s) => `${w} ${s}px ${F}`, JA = /[\u3040-\u30ff\u4e00-\u9fff]/;
+function rows(t, wide, w, size, max, least = 20) { const words = JA.test(t) ? [...new Intl.Segmenter('ja', { granularity: 'word' }).segment(t)].map(s => s.segment) : t.split(/(?<= )/); for (; ; size -= 1) { x.font = font(w, size); const l = ['']; for (const q of words) { if (l.at(-1) && x.measureText((l.at(-1) + q).trimEnd()).width > wide) l.push(''); l[l.length - 1] += q; } if (size <= least || l.length <= max && l.every(s => x.measureText(s.trimEnd()).width <= wide)) return { size, l: l.map(s => s.trimEnd()) }; } }
+function text(t, cx, cy, wide, w, size, max, color, step = 1.16) { const q = rows(t, wide, w, size, max); x.font = font(w, q.size); x.fillStyle = color; x.textAlign = 'center'; x.textBaseline = 'middle'; q.l.forEach((s, i) => x.fillText(s, cx, cy + (i - (q.l.length - 1) / 2) * q.size * step)); return q; }
+const box = (a, b, w, h, r) => { x.beginPath(); x.roundRect(a, b, w, h, r); };
+function ground(t) { x.fillStyle = D.renk; x.fillRect(0, 0, W, H); const g = x.createLinearGradient(0, 0, W * .5, H); g.addColorStop(0, '#ffffff26'); g.addColorStop(.35, '#1c143022'); g.addColorStop(1, '#1c1430cc'); x.fillStyle = g; x.fillRect(0, 0, W, H); for (let i = 0; i < 9; i++) { const p = Math.sin(i * 91.7) * .5 + .5; x.fillStyle = '#ffffff0f'; x.beginPath(); x.arc(((i * 211) % W) + Math.sin(t * .5 + i) * 26, ((p * H + H - t * (14 + i * 3)) % (H + 240) + H + 240) % (H + 240) - 120, 40 + p * 90, 0, 7); x.fill(); } }
+const logo = (a, b, s) => { x.save(); x.translate(a, b); x.scale(s / 64, s / 64); x.fillStyle = '#1c1430'; box(0, 0, 64, 64, 18); x.fill(); x.lineCap = 'round'; x.strokeStyle = '#ffcb2e'; x.lineWidth = 6; x.beginPath(); x.arc(32, 32, 24, -Math.PI / 2, Math.PI); x.stroke(); x.strokeStyle = '#fff'; x.lineWidth = 13; x.beginPath(); x.moveTo(32, 56); x.lineTo(32, 32); x.stroke(); x.fillStyle = '#ff3d5a'; x.beginPath(); x.arc(32, 31, 3.4, 0, 7); x.fill(); x.restore(); };
+const bot = async (pose, f, cx, cy, s, k = 1) => { const i = await img(`/maskot/${pose}-${f % 120}-${D.agiz[f] || 0}.webp`); x.save(); x.globalAlpha *= clamp(k * 2); x.drawImage(i, cx - s / 2, cy - s / 2 + (1 - k) * 120, s, s); x.restore(); };
+function hand(px, py, on, k) { x.save(); x.translate(px, py); x.globalAlpha *= k; if (on) { x.strokeStyle = '#fff'; x.lineWidth = 5; x.beginPath(); x.arc(0, 0, 25, 0, 7); x.stroke(); x.fillStyle = '#ffffff44'; x.fill(); } x.rotate(-.35); x.scale(on ? .92 : 1, on ? .92 : 1); x.fillStyle = '#fff'; x.strokeStyle = '#1c1430'; x.lineWidth = 4; x.lineJoin = 'round'; x.beginPath(); x.moveTo(-9, 6); x.quadraticCurveTo(0, -8, 9, 6); x.lineTo(9, 38); x.lineTo(34, 45); x.quadraticCurveTo(44, 49, 41, 62); x.lineTo(33, 96); x.lineTo(-10, 96); x.lineTo(-33, 66); x.quadraticCurveTo(-36, 53, -22, 55); x.lineTo(-9, 63); x.closePath(); x.fill(); x.stroke(); x.restore(); }
+async function intro(t, f) {
+  ground(t); const k = back(t / .5), cover = await img(`/public/kapaklar/${D.slug}.webp`), w = 600, h = 400; x.save(); x.translate(W / 2, 244); x.scale(k, k); x.fillStyle = '#fff'; box(-w / 2 - 9, -h / 2 - 9, w + 18, h + 18, 42); x.fill(); box(-w / 2, -h / 2, w, h, 34); x.clip(); const z = 1 + t * .012; x.drawImage(cover, -w / 2 * z, -h / 2 * z, w * z, h * z); x.restore();
+  await bot('merhaba', f, W / 2, 985, 640, out(t / .55)); const n = out((t - .25) / .5); if (n > 0) { x.save(); x.globalAlpha = n; text(D.ad, W / 2, 562 + (1 - n) * 40, 640, 800, 78, 2, '#fff', 1.05); x.restore(); }
+}
+const GW = 562, GH = 1000, GX = (W - GW) / 2, GY = 20;
+async function play(t, f, k) {
+  ground(t); const i = clamp(f - D.oyunBas, 0, D.kare - 1), g = await img(`/kare/${D.id}/${String(i + 1).padStart(4, '0')}.jpg`), s = GW / D.W;
+  x.save(); x.translate(0, (1 - out(k)) * 60); x.fillStyle = '#fff'; box(GX - 7, GY - 7, GW + 14, GH + 14, 41); x.fill(); x.save(); box(GX, GY, GW, GH, 34); x.clip(); x.drawImage(g, GX, GY, GW, GH);
+  // Parmak: basmadan az önce belirir, kalktıktan sonra yavaşça söner; boşta beklerken görünmez.
+  let a = 0; const p = D.parmak[i] || D.parmak.slice(Math.max(0, i - 9), i).findLast(q => q); for (let j = -8; j < 10; j++) if (D.parmak[i - j]?.[2]) a = Math.max(a, j < 0 ? 1 + j / 9 : 1 - j / 10); if (p && a > 0) hand(GX + p[0] * s, GY + p[1] * s, p[2], a); x.restore(); x.restore();
+  const say = D.soz.find(q => f >= q.a - 3 && f < q.b + 9), bx = 236, bw = 464, by = 1046, bh = 214; const n = say ? clamp((f - say.a + 3) / 6) * clamp((say.b + 9 - f) / 5) : 0;
+  await bot('isaret', f, 122, 1148, 270, out(k)); x.save(); if (n > 0) { x.globalAlpha = n; x.fillStyle = '#fff'; box(bx, by, bw, bh, 34); x.fill(); x.beginPath(); x.moveTo(bx + 4, by + 84); x.lineTo(bx - 24, by + 112); x.lineTo(bx + 4, by + 126); x.fill(); text(say.t, bx + bw / 2, by + bh / 2 + 2, bw - 44, 500, 34, 5, '#1c1430', 1.2); } else { x.globalAlpha = clamp(k); text(D.ad, bx + bw / 2, by + bh / 2, bw - 20, 800, 52, 2, '#fff', 1.08); } x.restore();
+}
+async function end(t, f) {
+  ground(t + 9); await bot('sevinc', f, W / 2, 432, 740, out(t / .5)); const n = out((t - .1) / .45); x.save(); x.globalAlpha = n; x.translate(0, (1 - n) * 40); text(D.cagri, W / 2, 846, 650, 800, 84, 2, '#fff', 1.05); x.restore();
+  const k = back((t - .35) / .45); if (t > .35) { x.save(); x.translate(W / 2, 992); x.scale(k, k); x.fillStyle = '#fff'; box(-240, -58, 480, 116, 58); x.fill(); logo(-206, -38, 76); x.font = font(800, 54); x.fillStyle = '#1c1430'; x.textAlign = 'left'; x.textBaseline = 'middle'; x.fillText('huppio.com', -114, 3, 320); x.restore(); }
+  const m = out((t - .6) / .5); x.save(); x.globalAlpha = m; text(D.yol, W / 2, 1098, 640, 500, 34, 1, '#fff'); x.globalAlpha = m * .85; text(D.ses, W / 2, 1222, 640, 500, 23, 2, '#fff'); x.restore();
+}
+window.kur = async d => { D = d; F = d.dil === 'vi' ? 'N, sans-serif' : d.dil === 'ja' ? 'R, "M PLUS Rounded 1c", "Noto Sans CJK JP", sans-serif' : 'R, sans-serif'; for (const k of pics.keys()) if (!k.startsWith('/maskot')) pics.delete(k); await Promise.all([500, 800].map(w => document.fonts.load(font(w, 40), d.ad + d.ses))); };
+window.kare = async f => { const t = f / FPS, B = D.bas, S = D.son, fade = 8; x.globalAlpha = 1;
+  if (f < B) await intro(t, f); else if (f < S) await play(t, f, (f - B) / 14 + .3); else await end((f - S) / FPS, f);
+  // Bölümler arasında kısa bir ışık geçişi olur.
+  for (const q of [B, S]) { const d = Math.abs(f - q + .5); if (d < fade) { x.fillStyle = `rgba(255,255,255,${(1 - d / fade) * .8})`; x.fillRect(0, 0, W, H); } }
+  pics.delete(`/kare/${D.id}/${String(f - D.oyunBas + 1).padStart(4, '0')}.jpg`); return c.toDataURL('image/jpeg', .93).slice(23); };
+window.kareler = async (a, n) => { for (let i = a; i < a + n + 12; i++) { const j = i - D.oyunBas; if (j >= 0 && j < D.kare) img(`/kare/${D.id}/${String(j + 1).padStart(4, '0')}.jpg`).catch(() => {}); } const o = []; for (let i = a; i < a + n; i++) o.push(await kare(i)); return o; };
+</script>
