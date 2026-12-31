@@ -72,7 +72,7 @@ Object.assign(Game.prototype, {
   checkersMoves() { const Q = this.checkers_; return Q.moves ||= legal(Q.B, Q.n, Q.turn, Q.chain); },
   // Sayı tuşları: önce oynayabilen taşlar, taş seçilince gidebileceği kareler.
   checkersSpots() { const Q = this.checkers_; if (!Q || !this.checkersMine()) return []; const M = this.checkersMoves(), P = this.checkersPlace(), c = this.chosen; return (c ? M.filter(m => m.from === c.at).map(m => m.to) : [...new Set(M.map(m => m.from))]).map(i => ({ ...this.checkersAt(i, P), i, r: P.s * .5 })); },
-  checkersDeal() { const R = RULES[this.mode.id], B = setup(R.n, R.rows); this.checkers_ = { n: R.n, B, men: B.flatMap((v, at) => v ? [{ at, v, fixed: true }] : []), turn: 0, chain: -1, moves: null, got: [0, 0], quiet: 0, plan: null, think: 0, busy: 0, idle: 0, again: 9, crown: 9, no: 9, gone: [], phase: 'oyun', t: 0, over: false }; },
+  checkersDeal() { const R = RULES[this.mode.id], B = setup(R.n, R.rows); this.checkers_ = { n: R.n, B, men: B.flatMap((v, at) => v ? [{ at, v, fixed: true }] : []), turn: this.duel?.first === false ? 1 : 0, chain: -1, moves: null, got: [0, 0], quiet: 0, plan: null, think: 0, busy: 0, idle: 0, again: 9, crown: 9, no: 9, gone: [], phase: 'oyun', t: 0, over: false }; },
   checkers(dt, hands) {
     this.stars = this.mode.stars; if (!this.checkers_) this.checkersDeal(); const Q = this.checkers_, P = this.checkersPlace(), duo = this.mode.id === 'iki'; Q.t += dt; Q.again += dt; Q.crown += dt; Q.no += dt; Q.busy -= dt; Q.gone = Q.gone.filter(g => (g.t += dt) < .5);
     for (const m of Q.men) { const a = this.checkersAt(m.at, P, true); m.hx = a.x; m.hy = a.y; m.r = P.s * .5; m.x ??= a.x; m.y ??= a.y; }
@@ -84,10 +84,13 @@ Object.assign(Game.prototype, {
     }
     if (Q.phase === 'bitti') { if (Q.t > 3.2 && !Q.over) { Q.over = true; this.finish(); } return; }
     if (duo || Q.turn === 0) { Q.idle = this.grips?.size ? 0 : Q.idle + dt; return; }
-    if (Q.busy > 0) return; if (!Q.plan) { if ((Q.think += dt) < .7) return; Q.plan = [...robotTurn(this.mode.id, Q.B, Q.n, 1).path]; } this.checkersStep(Q.plan.shift());
+    if (Q.busy > 0) return;
+    // Online maçta rakip kendi tahtasını alttan görür: kareler yarım tur dönüktür.
+    const d = this.duel?.take(); if (d === null) return; if (d !== undefined) { const turn = i => Q.n * Q.n - 1 - i, m = this.checkersMoves().find(m => m.from === turn(d >> 6) && m.to === turn(d & 63)); if (m) this.checkersStep(m); else this.duel.gone(); return; }
+    if (!Q.plan) { if ((Q.think += dt) < .7) return; Q.plan = Q.chain >= 0 ? [this.checkersMoves()[0]] : [...robotTurn(this.mode.id, Q.B, Q.n, 1).path]; } this.checkersStep(Q.plan.shift());
   },
   checkersStep(m) {
-    const Q = this.checkers_, who = Q.turn, duo = this.mode.id === 'iki', R = play(Q.B, Q.n, m), man = Q.men.find(v => v.at === m.from), p = this.checkersAt(m.to); Q.B = R.B; man.at = m.to; man.v = R.B[m.to]; Q.moves = null; Q.idle = 0; Q.think = 0; Q.busy = who && !duo ? .5 : .25; Q.last = m; this.chosen = null; Q.quiet++; this.say('tick', .9);
+    const Q = this.checkers_, who = Q.turn, duo = this.mode.id === 'iki', R = play(Q.B, Q.n, m), man = Q.men.find(v => v.at === m.from), p = this.checkersAt(m.to); Q.B = R.B; man.at = m.to; man.v = R.B[m.to]; Q.moves = null; Q.idle = 0; Q.think = 0; Q.busy = who && !duo ? .5 : .25; if (!who) this.duel?.put(m.from << 6 | m.to); Q.last = m; this.chosen = null; Q.quiet++; this.say('tick', .9);
     if (m.eat >= 0) { const e = Q.men.find(v => v.at === m.eat), a = this.checkersAt(m.eat, undefined, true); Q.men.splice(Q.men.indexOf(e), 1); Q.gone.push({ x: a.x, y: a.y, v: e.v, t: 0 }); Q.got[who]++; Q.quiet = 0; this.burst(a.x, a.y, TEAM[1 - who][0], 14, .8); this.say('pop'); if (duo) this.score = Math.max(...Q.got); else if (!who) this.gain(1, a.x, a.y); }
     if (R.crown) { Q.crown = 0; Q.quiet = 0; this.burst(p.x, p.y, '#ffcb2e', 18, .9); this.chime(9, .5); }
     if (R.on) { Q.chain = m.to; Q.again = 0; return; } Q.chain = -1; Q.plan = null; Q.turn = 1 - who;
@@ -98,7 +101,7 @@ Object.assign(Game.prototype, {
   checkersMust() { return this.checkersMine() && this.checkersMoves()[0]?.eat >= 0; },
   // İpucu: kolay sürümde uzun beklenince iyi bir taş parlar.
   checkersHint() { const Q = this.checkers_; if (this.mode.id !== 'kolay' || !this.checkersMine() || Q.idle < 8) return -1; return Q.tip?.B === Q.B ? Q.tip.at : (Q.tip = { B: Q.B, at: robotTurn('orta', Q.B, Q.n, 0, 30).path[0].from }).at; },
-  checkersWord() { const Q = this.checkers_, w = T.checkersWords, duo = this.mode.id === 'iki'; if (Q.phase === 'bitti') return w[Q.won < 0 ? 6 : (duo ? 9 : 4) + Q.won]; if (Q.crown < 1.8) return w[11]; if (!duo && Q.turn) return w[1]; if (Q.chain >= 0) return w[3]; if (this.checkersMust()) return w[2]; return w[duo ? 7 + Q.turn : 0]; },
+  checkersWord() { const Q = this.checkers_, w = T.checkersWords, duo = this.mode.id === 'iki', d = this.duel?.word(Q.phase === 'bitti' ? Q.won : null, Q.turn === 1); if (d) return d; if (Q.phase === 'bitti') return w[Q.won < 0 ? 6 : (duo ? 9 : 4) + Q.won]; if (Q.crown < 1.8) return w[11]; if (!duo && Q.turn) return w[1]; if (Q.chain >= 0) return w[3]; if (this.checkersMust()) return w[2]; return w[duo ? 7 + Q.turn : 0]; },
 
   // ---- çizim
   checkersDraw(x) {

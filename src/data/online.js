@@ -1,0 +1,8 @@
+// Online oynanan oyunlar ve online sürümleri. Yalnızca sunucusu çalışan sürüm yazılır: "Çoklu oyun" düğmesi, ana sayfadaki ve oyun sayfasındaki "Birlikte oyna" sırası buradan dolar.
+import { RACES } from './yaris.js';
+import { MATCHES } from './esles.js';
+
+export const ONLINE_MODE = { snake: 'arena', ...Object.fromEntries(Object.keys(RACES).map(id => [id, 'yaris'])), ...Object.fromEntries(Object.keys(MATCHES).map(id => [id, 'esles'])) };
+// Birlikte oynanan oyunlar: önce online olanlar, sonra aynı ekranda iki kişilik olanlar. games: sıralı liste, pair: iki kişilik bölümünün oyunları.
+// Online oyun çoktur; iki kişiliklere de yer kalsın diye önce onu yazılır: Robot Konvoyu, bire bir maçlar, sonra yarışlar.
+export const together = (games, pair) => { const rank = g => g.id === 'snake' ? 0 : MATCHES[g.id] ? 1 : 2, on = games.filter(g => ONLINE_MODE[g.id]).sort((a, b) => rank(a) - rank(b)); return [...on.slice(0, 10), ...pair.filter(g => !ONLINE_MODE[g.id]), ...on.slice(10)]; };

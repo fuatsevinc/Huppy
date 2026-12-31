@@ -128,9 +128,9 @@ export class Winter {
   size(W, H) { const k = Math.min(1, 1500 / Math.max(W, H)) * this.scale, w = Math.round(W * k), h = Math.round(H * k), c = this.r.domElement; if (c.width !== w || c.height !== h) { this.r.setPixelRatio(1); this.r.setSize(w, h, false); } this.spray.material.uniforms.H.value = this.fall.material.uniforms.H.value = h / this.tan; }
   put(m, i, x, y, z, yaw, s, sy = s, pitch = 0, roll = 0) { const o = this.o; o.position.set(x, y, z); o.rotation.set(pitch, yaw, roll, 'YXZ'); o.scale.set(s, sy, s); o.updateMatrix(); m.setMatrixAt(i, o.matrix); }
 
-  // Yavaş cihazda önce çözünürlük, sonra gölge küçülür.
+  // Yavaş cihazda önce çözünürlük, sonra gölge küçülür, sonra gölge kapanır. Bunlar da yetmezse (saniyede on kareden az) weak olur ve oyun düz çizime geçer.
   adapt(dt) {
-    if (dt > (this.lag || .036) && dt < .2) this.slow++; else this.slow = Math.max(0, this.slow - 2); if (this.slow > 45) { this.slow = 0; if (this.scale > .6) this.scale -= .14; else if (this.sun.shadow.mapSize.x > 1024) { this.sun.shadow.mapSize.set(1024, 1024); this.sun.shadow.map?.dispose(); this.sun.shadow.map = null; } }
+    if (dt > (this.lag || .036)) this.slow += Math.min(4, dt / .04); else this.slow = Math.max(0, this.slow - 2); if (this.slow > 45) { this.slow = 0; if (this.scale > .6) this.scale -= .14; else if (this.sun.shadow.mapSize.x > 1024) { this.sun.shadow.mapSize.set(1024, 1024); this.sun.shadow.map?.dispose(); this.sun.shadow.map = null; } else if (this.sun.castShadow) this.sun.castShadow = false; else if (this.scale > .4) this.scale -= .1; else if (dt > .1) this.weak = true; }
   }
   // Maskotun duruşu: yönü, yatışı, zıplayışı ve yüzü.
   drive(h, S, U, t, dt, hurt) {

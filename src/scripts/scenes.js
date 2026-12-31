@@ -44,6 +44,10 @@ import { cardBack, cardFace } from '../engine/seasons.js';
 import { drawPaper, drawSleeper } from '../engine/parade.js';
 import { HULL, drawBoat } from '../engine/quay.js';
 import { MIXES as NOOK, drawTile as nookTile, plate as nookPic } from '../engine/nook.js';
+import { drawRing } from '../engine/lido.js';
+import { drawPosy } from '../engine/posy.js';
+import { PICS } from '../engine/posy-rules.js';
+import { drawLotus } from '../engine/lotus.js';
 let puzzle3 = null;
 import { drawTruck } from '../engine/depot.js';
 import { MINIS, drawMini } from '../engine/snake.js';
@@ -91,6 +95,8 @@ export const scenes = {
   four: ['#6fb6e8','#2f7a45','robot-sevinc robot-merhaba'],
   iq: ['#9a7bf0','#3a2a96','robot-dusun robot-sevinc'],
   panes: ['#8fd3ff','#2f5fae','robot-sevinc robot-merhaba'],
+  posy: ['#7ccf4a','#dff5a8','robot-sevinc robot-merhaba'],
+  lido: ['#18a4dc','#7ff0e4','robot-sevinc robot-merhaba'],
   nook: ['#e6b06a','#8c5327','robot-sevinc robot-merhaba'],
   quay: ['#7fdcf2','#0d5f9c','robot-sevinc robot-merhaba'],
   parade: ['#6f5fd0','#191245','robot-sevinc robot-merhaba'],
@@ -241,7 +247,7 @@ export const scenes = {
   seek:   ['#ffd9a8','#c98652','ayi ordek araba'],
   trace:  ['#2dd4bf','#0b5d57','yildiz'],
   quiz:   ['#ffa14a','#b83a12','sayi balon0 balon2'],
-  simon:  ['#6159c6','#191343','renk0 renk1 renk2 renk3'],
+  simon:  ['#2c6a86','#0b2436',''],
   rps:    ['#45d0ff','#2852b6','tas kagit makas'],
   free:   ['#704ced','#241154','']
 };
@@ -662,6 +668,17 @@ export function paint(ctx, id, time, target) {
     case 'panes': {
       // Sayılar sırayla bulunur, camlar renklenir, sonunda balık görünür.
       if(!paneCard){ let k=5; paneCard=split(9,()=>(k=(k*16807)%2147483647)/2147483647); paneCard.forEach((c,i)=>{ c.k=(i*4+2)%9; }); } const t=time%5.4, n=t*2.4-.8, lit=i=>Math.min(1,Math.max(0,(n-paneCard[i].k)*2.2)), bob=Math.sin(time*2)*1.2; drawPanes(x,paneCard,'balik',58,44,37,lit,i=>lit(i)<.5?paneCard[i].k+1:''); draw(n>9?'robot-sevinc':'robot-merhaba',21,78+bob,38); break;
+    }
+    case 'posy': {
+      // Çiçekler sırayla açar, sonunda ördek çıkar.
+      const p=PICS.find(q=>q.name==='ordek'), t=time%5, s=14, X0=20, Y0=12, done=t>3.2; let k=0; x.fillStyle='#8a5328'; x.beginPath(); x.roundRect(X0-3,Y0-3,s*5+6,s*5+6,4); x.fill();
+      p.hue.forEach((c,i)=>{ const X=X0+(i%5+.5)*s, Y=Y0+((i/5|0)+.5)*s; x.fillStyle=(i%5+(i/5|0))%2?'#5b3820':'#6d4628'; x.fillRect(X-s/2,Y-s/2,s,s); if(c) drawPosy(x,X,Y-(done?Math.max(0,Math.sin((t-3.2)*7-i*.3))*1.5:0),s*.47,c,Math.min(1,Math.max(0,(t-.2-(k++)*.18)*4))); }); draw(done?'robot-sevinc':'robot-merhaba',85,84-(done?Math.abs(Math.sin(time*6))*4:0),26); break;
+    }
+    case 'lido': {
+      // Küçük simit direkten kalkar, bayraklı direkteki kulenin üstüne iner.
+      const t=time%3.8, e=v=>{ v=Math.min(1,Math.max(0,v)); return v*v*(3-2*v); }, s=17, base=82, up=e(t/.5), go=e((t-.5)/.7), down=e((t-1.2)/.35), done=t>1.6; x.fillStyle='#d09a5f'; x.fillRect(0,72,100,28); x.fillStyle='#fff6e2'; x.fillRect(0,71,100,2.5);
+      const pole=(X,a,b,c)=>{ x.lineCap='round'; x.strokeStyle='#1c1430'; x.lineWidth=5; x.beginPath(); x.moveTo(X,a); x.lineTo(X,b); x.stroke(); x.strokeStyle=c; x.lineWidth=3; x.stroke(); }, ring=(X,y,v,c,top)=>{ drawRing(x,X,y,s,v,4,{front:false}); if(y>38) pole(X,y,Math.max(38,y-7),c); drawRing(x,X,y,s,v,4,{back:false}); };
+      pole(25,base,38,'#fff6e2'); pole(69,base,38,'#ffd23a'); const hop=k=>done?Math.max(0,Math.sin((t-1.6)*7-k*.6))*2:0; [3,2,1].forEach((v,k)=>ring(69,base-4-k*8.5-hop(k),v,'#ffd23a')); const X=25+44*go, y=base-4+(26-base+4)*up+(base-4-3*8.5-26)*down-hop(3); ring(X,y,0,go<.5?'#fff6e2':'#ffd23a'); draw(done?'robot-sevinc':'robot-merhaba',26,80-(done?Math.abs(Math.sin(time*6))*4:0),30); break;
     }
     case 'nook': {
       // Robot boşluktan boşluğa atlar, üstünden atladığı kare yerine kayar.
@@ -1630,8 +1647,7 @@ export function paint(ctx, id, time, target) {
       for(let i=0;i<4;i++) {
         const u=32+i%2*36,v=27+Math.floor(i/2)*36;
         const on=[0,3,1,2][Math.floor(t*4)]===i;
-        if(on) oval('white',u,v,18.5);
-        draw('renk'+i,u,v,on?35+2*sin(4*a):30);
+        drawLotus(x,u,v,on?18:15.5,i,on?1:0);
       }
       break;
     case 'rps':

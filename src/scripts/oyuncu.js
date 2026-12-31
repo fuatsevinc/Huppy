@@ -13,7 +13,7 @@ export const clean = name => [...String(name ?? '').replace(/\s+/g, ' ').trim()]
 const count = v => Number.isFinite(v) && v > 0 ? Math.floor(v) : 0;
 const empty = () => ({ id: '', ad: '', yuz: FACES[0], puan: 0, yildiz: {}, bolum: {}, robot: '', dolap: [], harcanan: 0 });
 const table = (o, max) => Object.fromEntries(Object.entries(o && typeof o === 'object' && !Array.isArray(o) ? o : {}).map(([k, v]) => [k, Math.min(max, count(v))]));
-const card = c => c && typeof c === 'object' && typeof c.id === 'string' && c.id ? { id: c.id, ad: clean(c.ad), yuz: FACES.includes(c.yuz) || c.yuz === OWN && valid(c.robot) ? c.yuz : FACES[0], puan: count(c.puan), yildiz: table(c.yildiz, 3), bolum: table(c.bolum, 10), robot: valid(c.robot), dolap: [...new Set(Array.isArray(c.dolap) ? c.dolap : [])].filter(known), harcanan: Math.min(count(c.harcanan), count(c.puan)), ...(c.acik === true && { acik: true }) } : null;
+const card = c => c && typeof c === 'object' && typeof c.id === 'string' && c.id ? { id: c.id, ad: clean(c.ad), yuz: FACES.includes(c.yuz) || c.yuz === OWN && valid(c.robot) ? c.yuz : FACES[0], puan: count(c.puan), yildiz: table(c.yildiz, 3), bolum: table(c.bolum, 10), robot: valid(c.robot), dolap: [...new Set(Array.isArray(c.dolap) ? c.dolap : [])].filter(known), harcanan: Math.min(count(c.harcanan), count(c.puan)), ...((c.acik === true || c.acik === 2) && { acik: c.acik }) } : null;
 // Kostüme harcanabilen puan. Seviye ve rozetler toplam puana bakar, alışverişle düşmez.
 export const purse = c => c.puan - c.harcanan;
 
@@ -32,7 +32,8 @@ export class Players {
   choose(id) { const d = this.read(); if (!d.kartlar.some(c => c.id === id)) return false; d.secili = id; return this.write(d); }
   edit(id, ad, yuz) { const d = this.read(), c = d.kartlar.find(c => c.id === id); if (!c) return false; const was = c.ad; c.ad = clean(ad) || c.ad; if (c.ad !== was) delete c.acik; if (FACES.includes(yuz) || yuz === OWN && c.robot) c.yuz = yuz; return this.write(d); }
   // Bir büyüğün izni: takma ad çevrimiçi oyunda öbür oyunculara görünsün. İzin o ad içindir, ad değişirse yeniden sorulur.
-  reveal(id, on) { const d = this.read(), c = d.kartlar.find(c => c.id === id); if (!c) return false; if (on) c.acik = true; else delete c.acik; return this.write(d); }
+  // on: true yalnızca Robot Konvoyu alanı, 2 bütün online oyunlar için verilen izindir.
+  reveal(id, on) { const d = this.read(), c = d.kartlar.find(c => c.id === id); if (!c) return false; if (on) c.acik = on === 2 ? 2 : true; else delete c.acik; return this.write(d); }
   // Robotu giydirir; alınmamış parçaların puanını düşer. Puan ya da seviye yetmezse, kart yoksa hiçbir şey değişmez ve false döner.
   dress(id, code) {
     const d = this.read(), c = d.kartlar.find(c => c.id === id); if (!c) return false; const buy = missing(look(code), c.dolap); if (buy.cost > purse(c) || buy.level > levelOf(c.puan)) return false;

@@ -102,6 +102,8 @@ import './seasons.js';
 import './parade.js';
 import './quay.js';
 import './nook.js';
+import './lido.js';
+import './posy.js';
 import './flight.js';
 import { WILD } from './wild-animals.js';
 import './wild.js';
@@ -159,6 +161,7 @@ import './rain.js';
 import './catching.js';
 import './slicing.js';
 import './moles.js';
+import './lotus.js';
 import './bouncing.js';
 import './rally.js';
 import './juggle.js';
@@ -179,6 +182,7 @@ import { KUKLA } from './kukla.js';
 import { drawFront } from './hand.js';
 import { handAt } from './hand.js';
 import { Touch, TOUCH, backdrop } from './touch.js';
+import { STICK } from './kol.js';
 import { FON, fonImage, paintFon } from './fon.js';
 import { Closeup, STEP } from './closeup.js';
 import { SITE } from '../config/site.js';
@@ -186,7 +190,7 @@ import { T, fill, nameOf, howOf, versionName } from '../i18n/oyun.js';
 import { ROOT, pageUrl } from '../scripts/root.js';
 import { adBetweenGames } from '../scripts/ads.js';
 import { moveFocus } from '../scripts/spatial.js';
-import { Together } from '../scripts/birlikte.js';
+import { Together } from '../scripts/birlikte.js'; import { RaceDay } from '../scripts/yaris.js'; import { MatchDay } from '../scripts/mac.js'; import { RACES } from '../data/yaris.js'; import { MATCHES } from '../data/esles.js'; import { ONLINE_MODE } from '../data/online.js';
 import { counter } from '../scripts/sayac.js'; import { live as ranked } from '../scripts/rekor.js'; import { Board, line } from '../scripts/tablo.js'; import { versionId, CLOSED } from '../data/rekor.js'; import { memory } from '../scripts/hatirla.js'; import { players } from '../scripts/oyuncu.js'; import { STARS } from '../data/hedefler.js'; import { carry } from '../scripts/kaynak.js';
 
 const $ = id => document.getElementById(id), clamp = (v, a, b) => Math.min(b, Math.max(a, v)), dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
@@ -226,15 +230,20 @@ $('go').onclick = async () => {
   video.srcObject = stream; await video.play().catch(() => {});
   msg.textContent = T.preparing; await art;
   shell.hidden = false; document.body.classList.add('oyunda'); msg.textContent = ''; go.disabled = false;
-  setup(); play(id); watch(); if (!pick) menu(true); else choose(!together?.called); if (!loaded(id)) load(id, job); running = true; wakeSound(); lastT = -1; requestAnimationFrame(tick);
+  setup(); play(id); watch(); if (!pick) menu(true); else choose(!straight()); if (!loaded(id)) load(id, job); running = true; wakeSound(); lastT = -1; requestAnimationFrame(tick);
 };
 // Kamerasız başlangıç: izin istenmez, takip modeli inmez.
 if ($('go2')) $('go2').onclick = async () => {
   if ($('go').disabled) return; $('go').disabled = $('go2').disabled = true; $('msg').textContent = T.preparing;
   openSound();
   const id = first || 'pop'; touch = new Touch(); await dress(id); shell.hidden = false; shell.classList.add('dokun'); document.body.classList.add('oyunda'); $('msg').textContent = ''; $('go').disabled = $('go2').disabled = false;
-  setup(); play(id); if (first) choose(!together?.called); else menu(true); if (!loaded(id)) load(id); running = true; wakeSound(); lastDraw = performance.now(); requestAnimationFrame(tick);
+  setup(); play(id); if (first) choose(!straight()); else menu(true); if (!loaded(id)) load(id); running = true; wakeSound(); lastDraw = performance.now(); requestAnimationFrame(tick);
 };
+// "Çoklu oyun" düğmesi: sürüm sormadan, kamerasız olarak online sürüme girer. Kamerayla oynayan aynı sürümü listeden seçer.
+let party = false; const straight = () => { const on = party || !!together?.called; party = false; return on; };
+if ($('go3')) $('go3').onclick = () => { if ($('go').disabled) return; party = true; online(first); $('go2').onclick(); };
+// Oyunun online sürümü seçilir: Robot Konvoyu'nda ortak alan, süreli oyunlarda yarış.
+const online = id => { picks[id] = { ...picks[id], ...(RACES[id] || MATCHES[id] ? { mode: MATCHES[id] || 'sure', race: true } : { mode: ONLINE_MODE[id] }) }; };
 const live = () => !!(stream || touch);
 // Ses ancak dokunuşla açılabilir, bu yüzden başlatma düğmesinde hazırlanır.
 function openSound() {
@@ -273,13 +282,20 @@ const scenes = {}; let stage = null; const held = id => !!GAMES.find(g => g.id =
 function own(id) { return GAMES.find(g => g.id === id).load; }
 // Aynı dosya iki kez istenirse tek indirme paylaşılır; inmeyen, sonraki istekte yeniden denenir.
 const jobs = {}, once = (name, run) => jobs[name] ??= run().catch(e => { delete jobs[name]; throw e; });
+// Telefonun ekran kartı belleği dolunca üç boyutlu görüntüyü kapatabilir (Android'de sık). Oyun o an düz çizimle sürer, sahne bir kez yeniden kurulur; yine kapanırsa düz çizim kalır.
+const gone = new WeakSet(), sceneOf = id => { const s = scenes[id]; return s && !gone.has(s) && !s.weak && !s.big?.weak ? s : null; };
+function guard(id, s, again = true) {
+  s?.r?.domElement?.addEventListener('webglcontextlost', () => {
+    if (gone.has(s)) return; gone.add(s); console.warn('üç boyutlu görüntü kapandı: ' + id); if (again) setTimeout(async () => { try { const n = await own(id)(ROOT); guard(id, n, false); scenes[id] = n; } catch (e) { console.warn(e); } }, 1500);
+  });
+}
 const dressed = new Set();   // resimleri inen oyunlar. Hava nasıl? oyununda giysileri oyun giydirir, robot orada bildiğimiz maskottur
 const robotWas = robotCode(); addEventListener('pageshow', e => { if (e.persisted && robotCode() !== robotWas) location.reload(); });   // geri tuşuyla dönünce yeni robot görünsün
 async function dress(id) { useOwn(id === 'weather' ? null : own2d); await loadSprites(ROOT, [...artOf(id), ...(GAMES.find(g => g.id === id).body ? [KUKLA.cocuk] : [])]); dressed.add(id); }
 // Oyunun gerektirdiği her şey birlikte iner: resimler, üç boyutlu sahne, takip.
 async function need(id) {
   const scene = (name, run) => once(name, () => run().catch(e => { console.error(e); return false; }));
-  await Promise.all([dress(id), held(id) && scene('stage', () => import('./stage3d.js').then(m => new m.Stage(2, 2))).then(s => { stage = s; }), own(id) && scene('sahne ' + id, () => own(id)(ROOT)).then(s => { scenes[id] = s; }), !touch && follow(id)]);
+  await Promise.all([dress(id), held(id) && scene('stage', () => import('./stage3d.js').then(m => new m.Stage(2, 2))).then(s => { stage = s; }), own(id) && scene('sahne ' + id, () => own(id)(ROOT)).then(s => { scenes[id] = s; guard(id, s); }), !touch && follow(id)]);
 }
 async function follow(id) {
   const share = p => { $('wbar').style.width = p * 100 + '%'; };
@@ -314,7 +330,7 @@ function stopCamera() { stream?.getTracks().forEach(t => t.stop()); stream = nul
 // Oyundan çıkınca kamera kapanır. İçeride başka oyuna geçildiyse onun sayfasına gidilir.
 function exit() {
   if (rec) { rec.m.stop(); return; } noRank();
-  closeLook(false); together?.close(); counter.flush(); running = false; game?.stop(); game?.arenaShut(); stopCamera(); touch = null; shell.classList.remove('dokun'); calm(); hold(false); loading = ''; menuOpen = false; $('menu').hidden = true; shell.classList.remove('liste'); choose(false); $('cursor').hidden = true; shell.hidden = true; document.body.classList.remove('oyunda'); closeSound();
+  closeLook(false); together?.close(); day?.leave(); counter.flush(); running = false; game?.stop(); game?.arenaShut(); stopCamera(); touch = null; shell.classList.remove('dokun'); calm(); hold(false); loading = ''; menuOpen = false; $('menu').hidden = true; shell.classList.remove('liste'); choose(false); $('cursor').hidden = true; shell.hidden = true; document.body.classList.remove('oyunda'); closeSound();
   if (document.fullscreenElement) document.exitFullscreen();
   if (first && mode !== first) location.href = carry(pageUrl(document.documentElement.lang + '/oyun/' + shell.dataset.slugs.split(' ').find(s => s.startsWith(mode + ':')).split(':')[1] + '/')); else $('go').focus();
 }
@@ -339,7 +355,7 @@ const screenSize = () => { const r = clamp(innerWidth / innerHeight, .5, 2); ret
 // Telefon dönünce ölçüler değişir. Puan, can ve süre korunur; alan yeni ekrana göre kurulur ve oyun geri sayımla sürer.
 function rotate() {
   setup(); body = null; tracks = []; if (!game) return;
-  const was = game; game.stop(); game = game.turned(W, H, picks[mode]); if (settled === was) settled = game; aimStage(); game.view = { frame, get fon() { return !!touch && fonAt === mode; }, get stage() { return stage; }, get scene() { return scenes[mode] || null; } };
+  const was = game; game.stop(); game = game.turned(W, H, picks[mode]); if (settled === was) settled = game; aimStage(); game.view = { frame, get fon() { return !!touch && fonAt === mode; }, get stage() { return stage; }, get scene() { return sceneOf(mode); } };
 }
 // Nesne boyama yalnızca "Tel ve boya" açılınca hazırlanır; öbür oyunlar 6 MB daha az indirir.
 let segModel = null;
@@ -463,7 +479,7 @@ function showWin(r) {
 const slugOf = id => shell.dataset.slugs.split(' ').find(s => s.startsWith(id + ':')).split(':')[1], ranks = ranked ? new Board($('siralama').querySelector('.rekor'), () => ({ name: nameOf(mode), slug: slugOf(mode) })) : null;
 function noRank() { if (ranks) ranks.turn++; $('siram').textContent = ''; $('siralar').hidden = true; closeRanks(); }
 async function rankTurn() {
-  if (!ranks || game.mode?.id === 'arena' || CLOSED.includes(game.id)) return; const d = await ranks.show({ oyun: game.id, surum: versionId(game.kind, game.mode), dokunma: game.touch ? 1 : 0, puan: game.score }); if (!d) return;
+  if (!ranks || game.duel || game.mode?.id === 'arena' || CLOSED.includes(game.id)) return; const d = await ranks.show({ oyun: game.id, surum: versionId(game.kind, game.mode), dokunma: game.touch ? 1 : 0, puan: game.score }); if (!d) return;
   $('siram').textContent = line(d); $('siralar').hidden = false;
 }
 function closeRanks() { if ($('siralama').hidden) return; $('siralama').hidden = true; if (tv) $('siralar').focus(); }
@@ -474,7 +490,7 @@ $('kartac').onclick = () => { const c = players.create(fill(WIN.auto, { n: 1 }),
 // ---- oyunlar
 function playGame(now, dt) {
   if (look) { playLook(now, dt); return; }
-  const on = !menuOpen && !choosing && !waiting && !trouble;
+  if (!menuOpen && !choosing && !waiting && !trouble) day?.tick(dt, now); const on = !menuOpen && !choosing && !waiting && !trouble && !day?.holding;
   if (touch) { if (on && !game.over) { if (game.def.body) { body = touch.body(game, dt); tracks = []; } else tracks = touch.hands(game, dt); } else tracks = []; }
   else if (game.def.family) trackFamily(now); else (usesBody(mode) ? trackBody : trackHands)(now); for (const t of tracks) { t.aim = t.size = t.grab = null; t.onStrip = t.busy = false; }
   if (on) { const t = game.t; game.body = body; game.faces = faces; game.update(Math.min(dt, .12), game.def.body ? [] : tracks); counter.add(game.t - t); }
@@ -486,15 +502,15 @@ function playGame(now, dt) {
   const live = !touch && !choosing && !game.over, front = game.def.front && live, behind = game.def.behind && live, glass = game.def.glass && live;
   // Piyanoda ve Robot odaları'nda (glass) el yarı saydamdır: hem parmaklar hem altındaki tuşlar ya da kareler görünür.
   game.handsBehind = behind ? x => { drawFront(x, frame, seenHands(), W, H); if (hudInVideo) x.drawImage(hud, 0, 0); } : null;
-  if (touch) { if (now > toastUntil) hint(''); } else if (game.def.held || game.def.bare) { hx.clearRect(0, 0, W, H); if (now > toastUntil) hint(''); } else { drawHud(now, dt); if (hudInVideo && !front && !behind) ox.drawImage(hud, 0, 0); } if (!choosing) game.draw(ox, dt); if (front) { drawFront(ox, frame, seenHands(), W, H); if (hudInVideo) ox.drawImage(hud, 0, 0); } if (glass) { ox.globalAlpha = .5; drawFront(ox, frame, seenHands(), W, H); ox.globalAlpha = 1; } if (front || behind || glass) game[mode + 'Front']?.(ox, tracks); if (touch && (!game.def.body || mode === 'pose') && game.id !== 'rps' && game.id !== 'sling' && game.id !== 'angles' && game.id !== 'sketch' && game.id !== 'organs' && game.id !== 'syllables' && game.id !== 'story' && game.id !== 'typo' && game.id !== 'station' && game.id !== 'timetrip' && game.id !== 'eyes' && game.id !== 'checkers' && game.id !== 'chess' && game.id !== 'depot' && game.id !== 'snake' && game.id !== 'cubes' && game.id !== 'harvest' && game.id !== 'four' && game.id !== 'pour' && game.id !== 'vines' && game.id !== 'hoses' && game.id !== 'hogs' && game.id !== 'lantern' && game.id !== 'yarn' && game.id !== 'panes' && game.id !== 'iq' && game.id !== 'jigsaw' && game.id !== 'tiles' && game.id !== 'seasons' && game.id !== 'sudoku' && game.id !== 'blocks' && game.id !== 'tower' && game.id !== 'cargo' && game.id !== 'merge' && game.id !== 'flight' && game.id !== 'crawl' && !WILD.includes(game.id)) touch.drawPoints(ox, tracks, U);
+  if (touch) { if (now > toastUntil) hint(''); } else if (game.def.held || game.def.bare) { hx.clearRect(0, 0, W, H); if (now > toastUntil) hint(''); } else { drawHud(now, dt); if (hudInVideo && !front && !behind) ox.drawImage(hud, 0, 0); } if (!choosing) { game.draw(ox, dt); if (game.kol && !game.over) touch?.stick.draw(ox, game); } if (front) { drawFront(ox, frame, seenHands(), W, H); if (hudInVideo) ox.drawImage(hud, 0, 0); } if (glass) { ox.globalAlpha = .5; drawFront(ox, frame, seenHands(), W, H); ox.globalAlpha = 1; } if (front || behind || glass) game[mode + 'Front']?.(ox, tracks); if (touch && (!game.def.body || mode === 'pose') && game.id !== 'rps' && game.id !== 'sling' && game.id !== 'angles' && game.id !== 'sketch' && game.id !== 'organs' && game.id !== 'syllables' && game.id !== 'story' && game.id !== 'typo' && game.id !== 'station' && game.id !== 'timetrip' && game.id !== 'eyes' && game.id !== 'checkers' && game.id !== 'chess' && game.id !== 'depot' && game.id !== 'snake' && game.id !== 'cubes' && game.id !== 'harvest' && game.id !== 'four' && game.id !== 'pour' && game.id !== 'vines' && game.id !== 'hoses' && game.id !== 'hogs' && game.id !== 'lantern' && game.id !== 'yarn' && game.id !== 'panes' && game.id !== 'iq' && game.id !== 'jigsaw' && game.id !== 'tiles' && game.id !== 'seasons' && game.id !== 'sudoku' && game.id !== 'blocks' && game.id !== 'tower' && game.id !== 'cargo' && game.id !== 'merge' && game.id !== 'flight' && game.id !== 'crawl' && !WILD.includes(game.id)) touch.drawPoints(ox, tracks, U);
   // Oyun biterken havada olan el düğmeye yanlışlıkla basmasın diye düğmeler biraz sonra çıkar.
-  $('film').textContent = rec ? T.filmEnd : T.film; $('again2').hidden = !game.over || menuOpen || choosing || game.clock - game.endAt < 1.3; settle(); $('near').hidden = !nearList().length; finishFrame(now);
+  $('film').textContent = rec ? T.filmEnd : T.film; $('again2').hidden = !game.over || menuOpen || choosing || game.clock - game.endAt < 1.3 || day?.at === 'son' && !$('yaris').hidden; settle(); $('near').hidden = !nearList().length; finishFrame(now);
   // Hayvan hikâyelerinde sıradaki bölüm kendiliğinden gelir; düğme ve yeniden oynama onu izler.
   if (game.wild_ && picks[mode]?.mode !== game.mode.id) { (picks[mode] ||= {}).mode = game.mode.id; versionButton(); }
   if (game.look) { const name = game.look; game.look = null; openLook(name); }
 }
 function play(id) {
-  closeLook(false); $('near').hidden = true; game?.stop(); game?.arenaShut(); if (mode !== id) scenes[mode]?.sleep(); mode = id; counter.start(id, { dokunma: !!touch, tv }); body = null; if (touch) { touch.clear(); if (FON[id] ? fonAt !== id : fonAt) ground(); document.activeElement?.blur(); } if (ROLLS[id]) loadSprites(ROOT, [ROLLS[id]]); menu(false); clearAll(); tracks = []; toastUntil = 0; choose(false); game = id === 'free' ? null : new Game(id, W, H, sound, { ...picks[id], touch: !!touch }); if (game) game.view = { frame, get fon() { return !!touch && fonAt === mode; }, get stage() { return stage; }, get scene() { return scenes[mode] || null; } }; $('hudbtn').style.visibility = touch || game?.def.held || game?.def.bare || game?.def.plain ? 'hidden' : ''; settled = null; reached = false; $('kazanc').hidden = true; noRank(); aimStage(); if (game?.target) toast(fill(WIN.start, { n: game.stage, p: game.target })); versionButton(); together?.fit(); if (!game && !touch) { try { paintReady(); } catch (e) { console.error(e); toast(T.paintFail); } } $('clear').style.visibility = game && !game.def.bare ? 'hidden' : ''; $('clear').toggleAttribute('data-h', id === 'sketch' || id === 'crawl'); faces = []; shell.classList.toggle('tuval', !game || !!game.def.bare); $('again2').hidden = true;
+  closeLook(false); $('near').hidden = true; game?.stop(); game?.arenaShut(); if (mode !== id) scenes[mode]?.sleep(); mode = id; counter.start(id, { dokunma: !!touch, tv }); body = null; shell.classList.toggle('kol', !!touch?.stick.finger && STICK.has(id)); if (touch) { touch.clear(); if (FON[id] ? fonAt !== id : fonAt) ground(); document.activeElement?.blur(); } if (ROLLS[id]) loadSprites(ROOT, [ROLLS[id]]); menu(false); clearAll(); tracks = []; toastUntil = 0; choose(false); game = id === 'free' ? null : new Game(id, W, H, sound, { ...picks[id], touch: !!touch }); if (game) game.view = { frame, get fon() { return !!touch && fonAt === mode; }, get stage() { return stage; }, get scene() { return sceneOf(mode); } }; $('hudbtn').style.visibility = touch || game?.def.held || game?.def.bare || game?.def.plain ? 'hidden' : ''; settled = null; reached = false; $('kazanc').hidden = true; noRank(); aimStage(); if (game?.target) toast(fill(WIN.start, { n: game.stage, p: game.target })); versionButton(); if (day) { const d = dayOf(id); if (d !== day) { day.leave(); day = d || day; } if (game && d && picks[id]?.race) day.enter(id); else day.leave(); } together?.fit(); if (!game && !touch) { try { paintReady(); } catch (e) { console.error(e); toast(T.paintFail); } } $('clear').style.visibility = game && !game.def.bare ? 'hidden' : ''; $('clear').toggleAttribute('data-h', id === 'sketch' || id === 'crawl'); faces = []; shell.classList.toggle('tuval', !game || !!game.def.bare); $('again2').hidden = true;
 }
 // ---- sürümler: üst sırada çalgı ya da zorluk, altında oyunun sürümleri. Seçim bu açılış boyunca hatırlanır.
 const picks = {}; let choosing = false;
@@ -502,13 +518,16 @@ function versionButton() { const v = !!game?.def.modes; $('ver').hidden = !v; if
 function choose(open) {
   closeLook(false);
   const def = game?.def; choosing = open && !!def?.modes; $('pick').hidden = !choosing; shell.classList.toggle('secim', choosing); if (!choosing) return; game.stop(); toastUntil = 0; hint('');
-  const make = (v, on, click) => { const b = document.createElement('button'); b.dataset.h = ''; b.textContent = versionName(mode, v); b.dataset.v = v.id; if (on) b.setAttribute('aria-current', 'true'); b.onclick = click; return b; };
+  const make = (v, on, click) => { const b = document.createElement('button'); b.dataset.h = ''; b.textContent = v.name || versionName(mode, v); b.dataset.v = v.id; if (on) b.setAttribute('aria-current', 'true'); b.onclick = click; return b; };
   $('ptitle').textContent = nameOf(mode); $('kinds').hidden = $('ktitle').hidden = !def.kinds; $('ktitle').textContent = T.versions[mode].title || '';
   $('kinds').replaceChildren(...(def.kinds || []).map(k => make(k, k === game.kind, () => { game.kind = k; (picks[mode] ||= {}).kind = k.id; for (const b of $('kinds').children) b.toggleAttribute('aria-current', b.dataset.v === k.id); })));
-  $('modes').replaceChildren(...def.modes.map(m => make(m, m === game.mode, () => { (picks[mode] ||= {}).mode = m.id; play(mode); }))); $('modes').querySelector('[aria-current]')?.focus();
+  const race = dayOf(mode) ? [make({ id: 'yaris', name: dayOf(mode).T.mode }, !!picks[mode]?.race, () => { online(mode); play(mode); })] : [];
+  $('modes').replaceChildren(...def.modes.map(m => make(m, m === game.mode && !(race.length && picks[mode]?.race), () => { picks[mode] = { ...picks[mode], mode: m.id, race: false }; play(mode); })), ...race); $('modes').querySelector('[aria-current]')?.focus();
 }
 // Çevrimiçi alanda tanıdık çağırma ve takma adı gösterme penceresi (scripts/birlikte.js). Paylaşılan bağlantıyla gelen, sürüm seçmeden alana girer.
-const together = $('birlikte') ? new Together($, () => game) : null; if (together?.called) { (picks.snake ||= {}).mode = 'arena'; $('msg').textContent = together.T.come; }
+const hooks = { game: () => game, again: () => next(mode), canCall: () => !!together?.race, keys: () => tv }, days = $('yaris') ? { race: new RaceDay($, hooks), match: new MatchDay($, hooks) } : null, dayOf = id => days && (MATCHES[id] ? days.match : RACES[id] ? days.race : null); let day = days && (dayOf(first) || days.race);
+if (days) { $('yaryeni').onclick = () => day.main(); $('yarkapat').onclick = () => day.hide(); $('yarcagir').onclick = () => together?.open(); }
+const together = $('birlikte') ? new Together($, () => game, () => day) : null; if (together?.called) { online(first); $('msg').textContent = together.T.come; }
 $('ver').onclick = () => { choose(!choosing); if (!choosing) game?.hold(); };
 function menu(open) {
   closeLook(false);

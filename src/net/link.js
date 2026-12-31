@@ -6,12 +6,14 @@ import { call, hello, pack, say, unpack } from './wire.js';
 
 export const PATH = '/api/alan', WAIT = 5000;
 // Çevrimiçi oda yalnızca yayındaki sitede ve deneme adreslerinde aranır. HUPPIO_ALAN: testlerin kendi odası.
-const address = () => { if (globalThis.HUPPIO_ALAN) return globalThis.HUPPIO_ALAN; const l = globalThis.location; return l && counts(l.hostname) && !import.meta.env?.PUBLIC_UYGULAMA ? `wss://${l.host}${PATH}` : ''; };
+export const address = () => { if (globalThis.HUPPIO_ALAN) return globalThis.HUPPIO_ALAN; const l = globalThis.location; return l && counts(l.hostname) && !import.meta.env?.PUBLIC_UYGULAMA ? `wss://${l.host}${PATH}` : ''; };
 
 // Paylaşılan bağlantı: ?alan=3-17, üçüncü odada 17 numaranın yanı. Bağlantıyı açan ve paylaşan, sayfa açık kaldıkça aynı odayı ister; böylece biri kopsa da yeniden buluşurlar.
 const ROOMS = 8;
 export const invite = q => { const m = /^([1-8])(?:-(\d{1,2}))?$/.exec(new URLSearchParams(q).get('alan') || ''); return m && +m[1] <= ROOMS ? { room: +m[1], seat: m[2] != null && +m[2] < SEATS ? +m[2] : null } : null; };
-export const meet = { at: invite(globalThis.location?.search || '') };
+// Bire bir maçta bağlantı yalnızca masayı söyler: ?masa=17
+export const table = q => { const n = /^[1-9]\d?$/.exec(new URLSearchParams(q).get('masa') || ''); return n ? { room: +n[0], seat: null } : null; };
+export const meet = { at: invite(globalThis.location?.search || '') || table(globalThis.location?.search || '') };
 const RETRY = 8000;
 
 export class Link {
