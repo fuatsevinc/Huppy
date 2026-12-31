@@ -111,6 +111,7 @@ export const scenes = {
   bee: ['#ffe89a','#c98a08','yaban-ari'],
   octopus: ['#f2a58c','#7a2a3a','yaban-ahtapot'],
   snake: ['#2fa58c','#17456f','robot-tamam robot-sevinc'],
+  glimmer: ['#232c66','#1f5a48','isik-dostlari robot-merhaba'],
   beacon: ['#1f9bd0','#1b5f9a','fener-adasi robot-merhaba robot-sevinc'],
   voxel: ['#4a9af0','#e2553f','blok-dunyasi robot-merhaba'],
   halo: ['#1f3a7a','#1d5a48','isik-cemberi robot-merhaba'],
@@ -736,6 +737,13 @@ export function paint(ctx, id, time, target) {
       if(t<meet){ const [a,b]=p(k); drawMini(x,a,b-Math.abs(Math.sin(time*4))*2,5.4,MINIS[7],{t:time,wave:true}); }
       x.beginPath(); for(let i=0;i<=n*4;i++){ const [a,b]=p(u0-i*.075); i?x.lineTo(a,b):x.moveTo(a,b); } x.lineJoin='round'; x.strokeStyle='#1c1430'; x.lineWidth=3.4; x.stroke(); x.strokeStyle='#5ff4ff'; x.lineWidth=1.5; x.stroke();
       for(let i=n;i>0;i--){ const [a,b]=p(u0-i*.3); drawMini(x,a,b,4.8,MINIS[i===5?7:i-1],{t:time+i}); } { const [a,b]=p(u0); draw(t>meet&&t<meet+1?'robot-sevinc':'robot-tamam',a,b-3,23); } break;
+    }
+    case 'glimmer': {
+      // Çalıdan çıkan yaratık robotun fenerini izler, kalbi dolar.
+      const g=x.createLinearGradient(0,0,0,100); g.addColorStop(0,'#1b2356'); g.addColorStop(.55,'#23407a'); g.addColorStop(.56,'#1f6a4a'); g.addColorStop(1,'#12402f'); x.fillStyle=g; x.fillRect(0,0,100,100); x.fillStyle='#fff3c4'; x.beginPath(); x.arc(80,17,8,0,7); x.fill(); for(let i=0;i<9;i++){ x.globalAlpha=.4+.6*Math.abs(Math.sin(time*1.6+i*1.7)); x.fillStyle=i%2?'#fff':'#d8ff7a'; x.beginPath(); x.arc((i*37+8)%100,i%2?6+(i*13)%34:62+(i*17)%32,i%2?.8:1.4,0,7); x.fill(); } x.globalAlpha=1;
+      const u=(time*.2)%1, ball=(X,Y,r,c)=>{ x.fillStyle=c; x.beginPath(); x.arc(X,Y,r,0,7); x.fill(); }, sh=u<.2?Math.sin(time*36)*1.4:0; for(const [a,b,r] of [[-9,3,9],[9,3,9],[0,-4,11]]) ball(20+a+sh,66+b,r,'#2f8a54'); for(let i=0;i<6;i++) ball(12+i*3.4+sh,58+(i*7)%13,1.5,['#ff6f8e','#ffd05a','#7fd8ff'][i%3]);
+      const rx=78-Math.max(0,Math.min(1,(u-.1)/.25))*26+Math.max(0,(u-.55)/.45)*30, px=u<.2?24:u<.55?34:34+(u-.55)/.45*30, lamp=x.createRadialGradient(rx-8,78,2,rx-8,78,26); lamp.addColorStop(0,'rgba(255,226,130,.75)'); lamp.addColorStop(1,'rgba(255,226,130,0)'); x.fillStyle=lamp; x.fillRect(0,40,100,60); draw('robot-merhaba',rx,68-Math.abs(Math.sin(time*7))*1.5,34,0);
+      if(u>.12){ const y=74-Math.abs(Math.sin(time*(u>.55?9:4)))*(u>.55?5:1.5), k=Math.min(1,(u-.12)/.08); x.save(); x.translate(px,y); x.scale(k,k); for(const s of [-1,1]){ x.save(); x.rotate(s*.25); x.fillStyle='#ff9fc4'; x.beginPath(); x.ellipse(s*3,-12,2.6,7,0,0,7); x.fill(); x.fillStyle='#ffd6e6'; x.beginPath(); x.ellipse(s*3,-12,1.2,4.6,0,0,7); x.fill(); x.restore(); } ball(0,0,9.5,'#ff9fc4'); for(const s of [-1,1]){ ball(s*3.6,-.5,1.9,'#1a1c3a'); ball(s*3.6+.6,-1.2,.7,'#fff'); ball(s*6,2.6,1.4,'#ff6f9a'); } x.strokeStyle='#1a1c3a'; x.lineWidth=.9; x.beginPath(); x.arc(0,2,1.6,.2,2.9); x.stroke(); x.restore(); if(u>.36){ const r=3.4+.4*Math.sin(time*8), Y=y-24; x.fillStyle='#ff5a86'; x.beginPath(); x.moveTo(px,Y+r); x.bezierCurveTo(px-r*1.7,Y,px-r*.9,Y-r*1.3,px,Y-r*.45); x.bezierCurveTo(px+r*.9,Y-r*1.3,px+r*1.7,Y,px,Y+r); x.fill(); } } break;
     }
     case 'beacon': {
       // Robot anahtarı alır, kapı açılır, fener yanıp döner.
