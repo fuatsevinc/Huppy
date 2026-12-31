@@ -8081,7 +8081,7 @@ Kodu Claude düzeltir: çevirileri trafik konuşması, oyunları site konuşmas�
 - **ChatGPT:** `pinardan-bahceye` kapakları (yatay ve kare) geçici, asılları bekleniyor.
 - **Rapor:** Yeni oyun Pınardan Bahçeye yayında: çocuk taşları çevirip suyu çiçeklere ulaştırıyor.
 
-### 2026-12-31 | Claude (saatlik oyun konuşması) | HUP-389 | Bitti, yayın için GitHub testi bekleniyor | Işık ve ayna: üç boyutlu kristal mağarası | `claude/isik-ayna-3b`
+### 2026-12-31 | Claude (saatlik oyun konuşması) | HUP-389 | Bitti, canlıda (5ff1ffee) | Işık ve ayna: üç boyutlu kristal mağarası | `claude/isik-ayna-3b`
 - **Ne:** Kurallar ve haritalar aynı kalır. Tahta, pirinç tablalar üstünde dönen aynaları, fenerleri, ışıyan kristalleri ve maskotu olan üç boyutlu bir mağaraya geçer. Üç boyut açılmazsa şimdiki düz çizim sürer.
 - **Dosyalar:** `src/engine/prism.js`, yeni `src/engine/prism3d.js`, `tests/games.test.mjs`.
 - **Sonuç:** [PR 623](https://github.com/fuatsevinc/Huppy/pull/623), deneme: https://claude-isik-ayna-3b.huppio.pages.dev/tr/oyun/isik-ve-ayna/ . 1947 test, derleme ve video testi geçti; üç ekran boyunda ve gerçek el görüntülü sahte kamerada bakıldı. Gerçek telefon, akıcılık, canlı kamera ve çocukla denenmedi.
